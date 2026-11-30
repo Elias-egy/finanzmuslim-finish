@@ -28,7 +28,7 @@ import {
   depotOffen,
   depotAnzahl,
   depotMeisteHalalId,
-  depotOhneZinsen,
+  depotOhneZinsenSatz,
   depotSiegerId,
   depotVorn,
   nachteil,
@@ -82,11 +82,7 @@ export const DepotRatgeber = ({
       <RText>
         Kannst du ein Depot ohne Zinsen führen, und wie viele Halal-Anlagen kaufst du dort? Dazu kommen die Kosten.
       </RText>
-      <RText>
-        {depotOhneZinsen} der {depotAnzahl} Depots kannst du ohne Zinsen nutzen.
-        {depotAbgeraten.length > 0 &&
-          ` Bei ${depotAbgeraten.length} zahlt der Anbieter Zinsen, die sich nicht abschalten lassen: Sie stehen ganz hinten.`}
-      </RText>
+      <RText>{depotOhneZinsenSatz()}</RText>
       <RHinweis titel="Depot und Broker meinen hier dasselbe">
         Der Broker führt deine Käufe aus, im Depot liegen deine Anlagen. Fast jeder Broker bietet beides an, darum
         vergleichen wir sie zusammen.
@@ -233,7 +229,7 @@ export const DepotRatgeber = ({
       />
       {depotOffen > 0 && (
         <RText>
-          Bei {depotOffen} Depots steht der Zins auf „Offen“: Der Anbieter schreibt dazu bisher nichts, wir fragen nach.
+          Bei {depotOffen} Depots steht der Zins auf „Offen“. Wir fragen dort nach.
         </RText>
       )}
       <p className="mt-3 text-[18px] leading-[28px]">
@@ -281,7 +277,7 @@ export const DepotRatgeber = ({
             <AccordionTrigger className="gap-4 px-4 py-3.5 text-left text-[18px] font-semibold leading-6 hover:no-underline [&>svg]:h-5 [&>svg]:w-5">
               {item.frage}
             </AccordionTrigger>
-            <AccordionContent className="px-4 text-[18px] leading-[28px] text-foreground">{item.antwort}</AccordionContent>
+            <AccordionContent forceMount className="px-4 text-[18px] leading-[28px] text-foreground">{item.antwort}</AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>

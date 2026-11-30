@@ -296,7 +296,8 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   { von: "/dein-investment-start", nach: "/dein-investmentstart" },
   // Invesco Physical Gold II hat noch kein Shariah-Zertifikat (aufgelegt 16.06.2026, das Zertifikat vom 01.06.2026
   // nennt nur Gold ETC und Silver ETC). Raus aus der Datenbank am 21.09.2026, die alte Adresse zeigt auf Gold ETC.
-  { von: "/halal-anlagen/invesco-physical-gold-ii", nach: "/halal-anlagen/invesco-physical-gold-etc" },
+  // SEO90: ohne noindex (seo: true), damit Google die Signale der alten Adresse an das Ziel weitergibt; noindex auf einer Weiterleitung sagt das Gegenteil.
+  { von: "/halal-anlagen/invesco-physical-gold-ii", nach: "/halal-anlagen/invesco-physical-gold-etc", seo: true },
   { von: "/wissen/was-ist-riba", nach: "/blog/zinsen-im-islam" },
   { von: "/reinigungsrechner", nach: "/bereinigungsrechner" },
   // RN6 (15.11.2026, Elias: „Check ersetzt Quiz“): das alte Quiz führt in den Halal-Finanz-Check.
@@ -317,7 +318,8 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   // AG4 (23.11.2026, Elias: „bei der Anmeldung zum Guide kriegt man jetzt nur noch einen … finanzmuslim.com/guide“):
   // Es gibt einen Guide, den Halal Starter Guide. Jede alte Guide-Adresse führt auf /guide. Die alten PDF-Dateien
   // bleiben liegen (ein statischer Hoster kann ein PDF nicht umleiten) und enthalten jetzt denselben Guide.
-  { von: "/halal-guide", nach: "/guide" },
+  // SEO90: /halal-guide hatte 127 Einblendungen in 90 Tagen; ohne noindex (seo: true), damit die Signale auf /guide übergehen.
+  { von: "/halal-guide", nach: "/guide", seo: true },
   { von: "/gratis/guide", nach: "/guide" },
   { von: "/anfaengerguide", nach: "/guide" },
   ...ALTE_GUIDE_SCHLUESSEL.map((s) => ({ von: `/dein-guide/${s}`, nach: "/guide" })),

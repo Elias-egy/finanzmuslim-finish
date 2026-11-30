@@ -37,9 +37,15 @@ describe("Seite /guide", () => {
     expect(festeRouten.some((x) => x.pfad === "/halal-guide")).toBe(false);
   });
 
+  it("/halal-guide und die alte Gold-Adresse leiten ohne noindex weiter (seo: true, SEO90)", () => {
+    expect(weiterleitungen.find((w) => w.von === "/halal-guide")?.seo).toBe(true);
+    expect(weiterleitungen.find((w) => w.von === "/halal-anlagen/invesco-physical-gold-ii")?.seo).toBe(true);
+  });
+
   it("alle alten Guide-Adressen führen auf /guide, ohne eigene Seite und ohne Schlüsselseite", () => {
     for (const von of ["/halal-guide", "/gratis/guide", "/anfaengerguide", ...ALTE_GUIDE_SCHLUESSEL.map((s) => `/dein-guide/${s}`)]) {
-      expect(weiterleitungen, von).toContainEqual({ von, nach: "/guide" });
+      // SEO90: /halal-guide hatte 127 Einblendungen und leitet ohne noindex (seo: true), damit die Signale auf /guide übergehen.
+      expect(weiterleitungen, von).toContainEqual(von === "/halal-guide" ? { von, nach: "/guide", seo: true } : { von, nach: "/guide" });
       expect(nichtIndexiert, von).not.toContain(von);
     }
     expect(ALTE_GUIDE_SCHLUESSEL).toEqual(expect.arrayContaining(["start-2026", "aufbau-2026", "tiefe-2026"]));

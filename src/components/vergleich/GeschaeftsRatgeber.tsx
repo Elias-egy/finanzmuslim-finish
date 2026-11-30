@@ -19,14 +19,15 @@ import {
   type RatgeberEintrag,
 } from "./VergleichsRatgeber";
 import { zahlwort } from "@/data/anzahlen";
-import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
 import {
   bestFuer,
   fuerWen,
   geschaeftsAnbieter,
   geschaeftsAnzahl,
+  geschaeftsKostenlos,
   geschaeftsKt,
   geschaeftsName,
+  geschaeftsOffen,
   geschaeftsOhneZinsen,
   geschaeftsSieger,
   geschaeftsTop,
@@ -53,6 +54,7 @@ const EINTRAEGE: RatgeberEintrag[] = [
   { id: "konten-im-test", titel: "Konten im Test" },
   { id: "geschaeftskonto-kosten", titel: "Was kostet ein Geschäftskonto?" },
   { id: "worauf-achten", titel: "Worauf du als Muslim achtest" },
+  { id: "kostenloses-geschaeftskonto", titel: "Kostenloses Geschäftskonto" },
   { id: "kt-bank", titel: "KT Bank: Islamic-Konto" },
   { id: "welches-konto", titel: "Welches Konto passt zu dir?" },
   { id: "geschaeftskonto-eroeffnen", titel: "Konto eröffnen" },
@@ -82,7 +84,6 @@ export const GeschaeftsRatgeber = ({
   const sieger = geschaeftsSieger;
   /* Kasten „Nummer 1“ und Auszeichnung nur mit Partnerlink (Elias, 08.11.2026), die Liste und das Fazit nicht. */
   const siegerKasten = sieger?.link ? sieger : null;
-  const offen = geschaeftskontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "unbekannt").length;
   const kt = geschaeftsKt;
   return (
     <VergleichsRatgeber eintraege={EINTRAEGE} nummerEins={siegerKasten} auszeichnung={auszeichnung}>
@@ -104,8 +105,7 @@ export const GeschaeftsRatgeber = ({
         jedem zählen vier Dinge: Zinsen auf dem Guthaben, Dispo ab Start, eine Karte ohne Kredit und die Kosten. Bei{" "}
         {geschaeftsOhneZinsen} der {geschaeftsAnzahl} Konten schreibt der Anbieter selbst, dass das Hauptkonto keinen
         Guthabenzins zahlt.
-        {offen > 0 &&
-          ` Bei ${offen} schreibt der Anbieter dazu nichts Ausdrückliches: Das ist kein Urteil, die Zeile steht auf „Offen“, und wir fragen nach.`}
+        {geschaeftsOffen > 0 && ` Bei ${geschaeftsOffen} steht der Zins auf „Offen“, und wir fragen nach.`}
       </RText>
       <RHinweis titel="Ein Zinskonto daneben? Eröffne es nicht">
         Bei vielen Geschäftskonten kommt der Zins nur über ein Tagesgeld, ein Zinskonto oder einen Geldmarktfonds daneben. Die
@@ -166,6 +166,23 @@ export const GeschaeftsRatgeber = ({
         Eine Kreditkarte ist ein Kredit, den du später zurückzahlst. Mit einer Debitkarte zahlst du nur von deinem Guthaben.
         Alle {zahlwort(geschaeftsTop.length)} Konten vorn haben eine Debitkarte.
       </RText>
+
+      {/* SEO90 K4: „kostenloses geschäftskonto“ (2.400 Suchen) als eigener Abschnitt, gleicher Aufbau wie „Kostenloses Girokonto im Vergleich“.
+          Der zweite Satz steht wortgleich in der Antwort auf „Was kostet ein Geschäftskonto?“. Zwischen den beiden Tabellen steht Text. */}
+      {geschaeftsKostenlos.length > 0 && (
+        <>
+          <RH2 id="kostenloses-geschaeftskonto">Kostenloses Geschäftskonto im Vergleich</RH2>
+          <RText>
+            Bei {geschaeftsKostenlos.length} Konten ohne Zinsen kostet die Kontoführung 0 € im Monat. Dazu kommen je nach Konto Kosten für
+            Buchungen, Bargeld und weitere Karten.
+          </RText>
+          <RTabelle
+            unterschrift="Geschäftskonten ohne Zinsen und ohne Kontoführung"
+            kopf={["Konto", "Buchungen", "Debitkarte", "Unterkonten", "Für"]}
+            zeilen={geschaeftsKostenlos.map((a) => [geschaeftsName(a), wert(a, "buchungen"), wert(a, "debitkarte"), wert(a, "unterkonten"), fuerWen(a)])}
+          />
+        </>
+      )}
 
       {kt && (
         <>
@@ -252,7 +269,7 @@ export const GeschaeftsRatgeber = ({
             <AccordionTrigger className="gap-4 px-4 py-3.5 text-left text-[18px] font-semibold leading-6 hover:no-underline [&>svg]:h-5 [&>svg]:w-5">
               {item.frage}
             </AccordionTrigger>
-            <AccordionContent className="px-4 text-[18px] leading-[28px] text-foreground">{item.antwort}</AccordionContent>
+            <AccordionContent forceMount className="px-4 text-[18px] leading-[28px] text-foreground">{item.antwort}</AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>

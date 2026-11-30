@@ -174,6 +174,14 @@ export const anzahlHalalGeprueft = (anbieter: RohAnbieter[], zeilen: VergleichsZ
   ).length;
 };
 
+/**
+ * Wie viele Angebote „ohne Zinsen nutzbar“ sind. Eine Zählung für die Kennzahl im Kopf, den Ratgeber, die FAQ und die Meta-Beschreibung
+ * (SEO90: Kopf „50“ gegen Text „51 der 57“). Zählt wie das Kriterium auf der Seite: das Guthaben liegt ohne Zins (Ampel grün) oder der Zins
+ * lässt sich abschalten (gelb). Offen und „Zinsen nicht abschaltbar“ zählen nicht.
+ */
+export const anzahlOhneZinsen = (anbieter: RohAnbieter[]): number =>
+  anbieter.filter((a) => a.werte.zinsfreiAbStart === "gut" || a.werte.zinsfreiAbStart === "teils").length;
+
 /** Die Halal-Zeilen einer Liste, für Filter und Zählungen. */
 export const halalZeilen = (zeilen: VergleichsZeile[]) =>
   zeilen.filter((z) => z.gruppe === "halal" && z.art === "ampel");

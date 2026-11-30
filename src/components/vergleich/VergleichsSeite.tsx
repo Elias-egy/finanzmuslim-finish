@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { ArrowRight, Search, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import eliasAutor from "@/assets/elias-autor.webp";
-import Seo, { vergleichJsonLd } from "@/components/Seo";
+import Seo, { LINKEDIN_ELIAS, vergleichJsonLd } from "@/components/Seo";
 import {
   Accordion,
   AccordionContent,
@@ -24,6 +24,7 @@ import type { VergleichsZeile } from "./vergleichTypen";
 import {
   baueSpalten,
   anzahlHalalGeprueft,
+  anzahlOhneZinsen,
   meisteHalalVon,
   type RohAnbieter,
 } from "@/data/vergleichHelfer";
@@ -93,6 +94,19 @@ const KASTEN_NEBEN_KOPF = "lg:row-start-2 lg:mt-6";
  */
 const RASTER_KOPF_FF = "xl:grid-cols-[minmax(0,1fr)_628px]";
 const AUTOR_KASTEN = "flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3";
+/** Name mit Link auf /ueber-mich und LinkedIn (SEO90, Checkliste A4: Autor mit Foto und Link zu LinkedIn). */
+const AutorZeile = () => (
+  <span className="block text-foreground">
+    <Link to="/ueber-mich" rel="author" className="font-semibold underline underline-offset-[3px] hover:text-primary">
+      Elias El-Gendy
+    </Link>
+    {" · "}
+    <a href={LINKEDIN_ELIAS} target="_blank" rel="noopener noreferrer me" className="underline underline-offset-[3px] hover:text-primary">
+      LinkedIn
+    </a>
+  </span>
+);
+
 export type VergleichsSeiteProps = {
   pfad: string;
   brotkrumen: string;
@@ -171,6 +185,11 @@ export type VergleichsSeiteProps = {
   /** Beiträge aus dem Blog, die zu diesem Vergleich gehören (RN19): Rücklink der Ketten Beitrag, Vergleich, Anbieter. */
   weiterlesen?: { to: string; name: string; text: string }[];
   schluss: string;
+  /** „Das Wichtigste“ direkt unter dem Titel (SEO90, Elias 25.11.: „Lass erstmal das Wichtigste, kein Call to Action“): drei bis fünf Sätze, nur aus den Daten
+      der Seite oder aus Sätzen, die ohnehin auf ihr stehen. Ohne Angabe kein Block. Kein Knopf. */
+  wichtigstes?: string[];
+  /** Tag der ersten Veröffentlichung („TT.MM.JJJJ“): erscheint im Autorenkasten und als `datePublished` im Schema (SEO90, Checkliste A5). */
+  veroeffentlicht?: string;
   /** Nur Ansicht A3 (lokal): die ganze Datendatei, damit versteckte Angebote grau einsortiert stehen. */
   ansichtAlle?: RohAnbieter[];
 };
@@ -208,6 +227,8 @@ export const VergleichsSeite = ({
   ratgeber: ratgeberDe,
   weiterlesen: weiterlesenDe,
   schluss,
+  wichtigstes,
+  veroeffentlicht,
   ansichtAlle: ansichtAlleDe,
   einleitung: einleitungDe,
 }: VergleichsSeiteProps) => {
@@ -425,6 +446,7 @@ export const VergleichsSeite = ({
           path: seoPfad,
           faq,
           stand,
+          veroeffentlicht,
           anbieter: spalten.map((sp) => sp.anbieter),
         })}
         brotkrumen={[
@@ -465,11 +487,33 @@ export const VergleichsSeite = ({
             <div className={`mt-4 ${AUTOR_KASTEN} lg:inline-flex lg:pr-6 ${kopfFF ? "xl:hidden" : ""}`}>
               <img src={eliasAutor} alt="Elias El-Gendy" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
               <p className="text-[15px] leading-snug">
-                <span className="block font-semibold text-foreground">Elias El-Gendy</span>
+                <AutorZeile />
+                {veroeffentlicht && <span className="block text-muted-foreground">Veröffentlicht am: {datumLang(veroeffentlicht)}</span>}
                 <span className="text-muted-foreground">Aktualisiert am: {datumLang(stand)}</span>
               </p>
             </div>
           </header>
+
+          {/* SEO90 (D5, G7, K9): „Das Wichtigste“ gleich unter dem Titel, kein Knopf (Elias 25.11.). Handy: wie die Einleitung unter der Liste,
+              damit die erste Karte auf dem ersten Bildschirm bleibt; im Quelltext steht der Block trotzdem vorn. */}
+          {wichtigstes && wichtigstes.length > 0 && land === "de" && (
+            <section
+              aria-labelledby="das-wichtigste"
+              className={`${NACH_LISTE} mt-8 max-w-3xl border-l-2 border-primary bg-muted px-5 py-5 lg:order-none lg:mt-6`}
+            >
+              <h2 id="das-wichtigste" className="text-[22px] font-bold leading-tight text-foreground">
+                Das Wichtigste
+              </h2>
+              <ul className="mt-3 space-y-2.5 text-[16px] leading-[1.55] text-foreground">
+                {wichtigstes.map((punkt) => (
+                  <li key={punkt} className="flex gap-3">
+                    <span className="mt-[9px] h-1.5 w-1.5 shrink-0 bg-primary" aria-hidden />
+                    <span>{punkt}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {vorneweg && <div className="mt-5 max-w-3xl">{vorneweg}</div>}
 
@@ -529,7 +573,7 @@ export const VergleichsSeite = ({
             <>
               {[
                 { Icon: Search, zahl: anbieter.length, text: `Überprüfte ${einheit}` },
-                { Icon: ShieldCheck, zahl: anbieter.filter((a) => a.werte.zinsfreiAbStart === "gut").length, text: "Ohne Zinsen nutzbar" },
+                { Icon: ShieldCheck, zahl: anzahlOhneZinsen(anbieter), text: "Ohne Zinsen nutzbar" },
               ].map(({ Icon, zahl, text }) => (
                 <div key={text} className="hidden flex-col items-center justify-start rounded-lg border border-border bg-card px-3 pb-4 pt-6 text-center xl:flex">
                   <p className="flex items-center gap-2 text-[28px] font-semibold leading-none text-foreground">
@@ -542,7 +586,8 @@ export const VergleichsSeite = ({
               <div className={`hidden ${AUTOR_KASTEN} xl:col-span-2 xl:col-start-1 xl:row-start-2 xl:flex`}>
                 <img src={eliasAutor} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
                 <p className="text-[16px] leading-snug">
-                  <span className="block text-foreground">Elias El-Gendy</span>
+                  <AutorZeile />
+                  {veroeffentlicht && <span className="block text-muted-foreground">Veröffentlicht am: {datumLang(veroeffentlicht)}</span>}
                   <span className="text-muted-foreground">Aktualisiert am: {datumLang(stand)}</span>
                 </p>
               </div>
@@ -705,7 +750,7 @@ export const VergleichsSeite = ({
                 <AccordionTrigger className="text-left text-[16px] font-semibold">
                   {item.frage}
                 </AccordionTrigger>
-                <AccordionContent className="text-[15px] leading-relaxed text-muted-foreground">
+                <AccordionContent forceMount className="text-[15px] leading-relaxed text-muted-foreground">
                   {item.antwort}
                 </AccordionContent>
               </AccordionItem>

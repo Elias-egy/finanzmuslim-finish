@@ -1,7 +1,7 @@
 import { DEPOT_FINANZ_MAX, DEPOT_ZEILEN } from "@/data/brokerVergleich";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { kostenKurz } from "@/data/kostenKurz";
-import { meisteHalalVon, type RohAnbieter } from "@/data/vergleichHelfer";
+import { anzahlOhneZinsen, meisteHalalVon, type RohAnbieter } from "@/data/vergleichHelfer";
 import { kreditKurz, kreditSache, zinsHinweis } from "@/data/zinsHinweise";
 import { etfListe, sparplanAuf } from "@/data/halalEtfListe";
 import { rangfolge } from "@/lib/rangfolge";
@@ -37,8 +37,15 @@ export const depotAbgeraten = rang.gerankt
   .map((b) => ({ anbieter: b.anbieter, grund: "Zinsen nicht abschaltbar" }));
 export const depotOffen = rang.gerankt.filter((b) => zins(b.anbieter) !== "gut" && zins(b.anbieter) !== "teils" && zins(b.anbieter) !== "schlecht").length;
 export const depotAnzahl = depotAnzeige.length;
-export const depotOhneZinsen = rang.gerankt.filter((b) => zins(b.anbieter) === "gut" || zins(b.anbieter) === "teils").length;
+export const depotOhneZinsen = anzahlOhneZinsen(depotAnzeige);
 export const tradeRepublic = depotAnzeige.find((a) => a.id === "trade-republic-depot");
+
+/** „39 der 70 Depots kannst du ohne Zinsen nutzen. Bei 11 zahlt der Anbieter Zinsen, …“: ein Satz für den Ratgeber und „Das Wichtigste“. */
+export const depotOhneZinsenSatz = (): string =>
+  `${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen.` +
+  (depotAbgeraten.length > 0
+    ? ` Bei ${depotAbgeraten.length} zahlt der Anbieter Zinsen, die sich nicht abschalten lassen: Sie stehen ganz hinten.`
+    : "");
 
 const ZAEHL: Record<string, [string, string]> = {
   halalEtfsFonds: ["Halal-ETFs und Fonds", "Halal-ETFs und Fonds"],
@@ -239,3 +246,22 @@ export const depotFragen = (): Array<{ frage: string; antwort: string }> => {
   // Abschnitt „So eröffnest du dein Depot“ dasselbe sagen.
   return f;
 };
+
+/** Niedrigste Sparrate eines ETF-Sparplans in der ganzen Liste, in Euro, aus den Daten („1€ bis 5.000€“ wird 1; „0€ bis unbegrenzt“ ist keine Rate und zählt nicht). Ohne Angabe null. */
+export const depotSparplanAb = (): number | null => {
+  const werte = depotAnzeige.map((a) => erstesEuro(String(a.werte.sparrate ?? ""))).filter((v): v is number => v !== null && v > 0);
+  return werte.length ? Math.min(...werte) : null;
+};
+
+/**
+ * „Das Wichtigste“ unter dem Titel (SEO90, D5): Platz 1 mit Grund, Zahl der Depots und wie viele ohne Zinsen, was du für null Zinsen tust,
+ * wie die Note entsteht. Jeder Satz steht auf der Seite schon (Sieger-Satz, Zählsatz, Schritt 3, FAQ „Welches Depot hat die geringsten
+ * Kosten?“), neu ist nur die Stelle. Kein Knopf.
+ */
+export const depotWichtigstes = (): string[] =>
+  [
+    depotSiegerSatz() ?? "",
+    depotOhneZinsenSatz(),
+    "Lehne Zinsen und Kredit ab, wo der Broker sie anbietet.",
+    "Halal und Kosten zählen in unserer Note je zur Hälfte.",
+  ].filter(Boolean);

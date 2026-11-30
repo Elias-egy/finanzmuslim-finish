@@ -7,8 +7,9 @@ import { ISLAMIC_KONTO_FILTER } from "@/data/islamicKonto";
 import { sortiertSatzGeschaeft } from "@/data/reihenfolgeText";
 import { GESCHAEFT_FAQ } from "@/data/geschaeftskontoFaq";
 import { GeschaeftsRatgeber } from "@/components/vergleich/GeschaeftsRatgeber";
-import { geschaeftsFragen } from "@/data/geschaeftsRatgeber";
+import { geschaeftsFragen, geschaeftsWichtigstes } from "@/data/geschaeftsRatgeber";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
+import { anzahlOhneZinsen } from "@/data/vergleichHelfer";
 
 /**
  * Geschäftskonto-Vergleich (VG2, 23.11.2026, Elias: „Geschäftskonto könnte aber noch ganz oben sein.“). Aufbau wie
@@ -22,11 +23,22 @@ import { siegerDerSeite } from "@/lib/vergleichAssistent";
  */
 const AKTUALISIERT = "23.11.2026";
 const MONAT_JAHR = AKTUALISIERT.slice(3).replace(".", "/");
+/** Erster Commit der Seite (23.11.2026). Die Seite ist noch nicht live: Beim Livegang hier den Tag setzen (sichtbar als „Veröffentlicht am“, datePublished im Schema). */
+const VEROEFFENTLICHT = "23.11.2026";
 
 const ANZAHL = geschaeftskontoAnzeige.length;
 const ANBIETER = new Set(geschaeftskontoAnzeige.map((a) => a.haus ?? a.id)).size;
-const BELEGT = geschaeftskontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "gut").length;
+/** Eine Zählung für Kopf, Meta und Kennzahlen (SEO90): dieselbe Funktion wie in VergleichsSeite. */
+const OHNE_ZINSEN = anzahlOhneZinsen(geschaeftskontoAnzeige);
 const OFFEN = geschaeftskontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "unbekannt").length;
+
+/**
+ * SEO90 K2: Title und Meta nach einer Regel: Hauptwort „Geschäftskonto Vergleich“ (15.000 Suchen, Ahrefs 25.11.) plus Jahr plus „für Muslime“, kein
+ * Doppelpunkt, Title unter 60 Zeichen. Meta mit Hauptwort, Zahl der Konten und Anbieter, wie viele ohne Zinsen nutzbar (nur die, bei denen der Anbieter
+ * es schreibt, nicht die offenen) und dem Nutzen, 150 bis 160 Zeichen. Alle Zahlen kommen aus den Daten.
+ */
+const SEO_TITEL = "Geschäftskonto Vergleich 2026 für Muslime | finanzmuslim";
+const SEO_TEXT = `Geschäftskonto Vergleich 2026 für Muslime: ${ANZAHL} Konten von ${ANBIETER} Anbietern geprüft, ${OHNE_ZINSEN} davon ohne Zinsen nutzbar. Mit Filter nach Rechtsform und Kosten in Euro.`;
 
 /** Die Nummer 1 gibt es als Kasten nur mit Partnerlink. Ohne Link bleibt die Liste gerankt, der Kasten fehlt. */
 const SIEGER_HAT_LINK = Boolean(siegerDerSeite(geschaeftskontoAnzeige, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.link);
@@ -47,11 +59,11 @@ const ReihenfolgeSatz = () => (
 const Reihenfolge = () => (
   <section className="mt-4 rounded-lg border border-border px-4 py-3 lg:mt-10 lg:px-6 lg:py-5">
     <p className="text-[14px] leading-snug text-muted-foreground lg:hidden">
-      Zuerst Konten mit belegt zinsfreiem Hauptkonto, dann Konten mit offener Zins-Frage. Dazu zählen Halal-Merkmale und Kosten je zur Hälfte.
+      Zuerst Konten mit zinsfreiem Hauptkonto, dann Konten mit offener Zins-Frage. Dazu zählen Halal-Merkmale und Kosten je zur Hälfte.
     </p>
-    <p className="hidden text-[16px] font-bold text-foreground lg:block">Sortiert nach Zins-Beleg, dann nach Halal-Merkmalen und Kosten</p>
+    <p className="hidden text-[16px] font-bold text-foreground lg:block">Sortiert nach Zins, dann nach Halal-Merkmalen und Kosten</p>
     <p className="mt-1 hidden text-[15px] leading-[24px] text-muted-foreground lg:block">
-      Zuerst stehen Konten, bei denen der Anbieter belegt, dass das Hauptkonto keinen Guthabenzins zahlt. Danach folgen die Konten, bei denen
+      Zuerst stehen Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt. Danach folgen die Konten, bei denen
       das noch offen ist, ganz hinten, wer Zinsen zahlt. In jeder Gruppe zählen Halal-Merkmale (Zinsen, Dispo, Karte ohne Kredit) und Kosten
       (Kontoführung, Buchungen, Bargeld, Karte, Unterkonten, Buchhaltung, Einlagensicherung) je zur Hälfte.{" "}
       <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
@@ -88,16 +100,16 @@ const VergleichGeschaeftskonto = () => (
     brotkrumen="Geschäftskonto-Vergleich"
     titel="Geschäftskonto-Vergleich 2026"
     untertitel={`Die besten Geschäftskonten für Muslime ${MONAT_JAHR}`}
-    seoTitel="Geschäftskonto-Vergleich 2026: ohne Zinsen, ohne Dispo"
-    seoText={`${ANZAHL} Geschäftskonten von ${ANBIETER} Anbietern für Selbstständige, Freiberufler und GmbH: zuerst die ohne Guthabenzins, ohne Dispo ab Start und mit Debitkarte. Kosten und Konditionen im Vergleich.`}
+    seoTitel={SEO_TITEL}
+    seoText={SEO_TEXT}
     einheit="Konten"
     auszeichnungen={AUSZEICHNUNGEN}
     einleitung={
       <>
         <p>Selbstständige, Freiberufler und Gründer einer GmbH oder UG trennen mit einem Geschäftskonto Privates und Geschäftliches.</p>
         <p>
-          Hier stehen alle Geschäftskonten von Finanzfluss und das GeschäftsKonto der KT Bank. Vorn die Konten, bei denen der Anbieter belegt, dass es keinen Guthabenzins gibt, dann die,
-          bei denen das noch offen ist. Dazu Dispo, Karte und die Kosten, wie bei Finanzfluss gewichtet.
+          Hier stehen {ANZAHL} Geschäftskonten von {ANBIETER} Anbietern. Vorn die Konten, bei denen der Anbieter schreibt, dass es keinen Guthabenzins gibt, dann die,
+          bei denen das noch offen ist. Dazu Dispo, Karte und die Kosten. Mit dem Filter findest du das Konto für deine Rechtsform.
         </p>
       </>
     }
@@ -113,13 +125,14 @@ const VergleichGeschaeftskonto = () => (
     kennzahlen={[
       { zahl: ANZAHL, text: "Konten im Vergleich" },
       { zahl: ANBIETER, text: "Anbieter" },
-      { zahl: BELEGT, text: "belegt ohne Zinsen nutzbar" },
+      { zahl: OHNE_ZINSEN, text: "ohne Zinsen nutzbar" },
       { zahl: OFFEN, text: "Zinsen noch offen" },
     ]}
     filter={FILTER}
     stand={AKTUALISIERT}
-    standHinweis="Halal-Merkmale beim Anbieter belegt, wo ein Beleg steht, Kosten laut Finanzfluss vom 11.11.2026"
-    quellenHinweis={`Kosten und Konditionen: Finanzfluss-Vergleich Geschäftskonto, Stand 11.11.2026. Zinsen, Dispo und Karte: beim Anbieter belegt, Stand 23.11.2026. Aufgenommen sind alle Tarife des Finanzfluss-Vergleichs. Zusätzlich ist die KT Bank drin (Angaben von kt-bank.de, Stand 23.11.2026). Wo der Anbieter zum Zins auf dem Hauptkonto nichts Ausdrückliches schreibt, steht „Offen“, und wir fragen nach.${MIT_PARTNER ? " Bei einigen Anbietern erhalten wir eine Vergütung, wenn du über unseren Link ein Konto eröffnest (Werbung)." : ""}`}
+    veroeffentlicht={VEROEFFENTLICHT}
+    wichtigstes={geschaeftsWichtigstes()}
+    quellenHinweis={`Kosten und Konditionen: Finanzfluss-Vergleich Geschäftskonto, Stand 11.11.2026. Zinsen, Dispo und Karte: beim Anbieter geprüft, Stand 23.11.2026. Aufgenommen sind alle Tarife des Finanzfluss-Vergleichs. Zusätzlich ist die KT Bank drin (Angaben von kt-bank.de, Stand 23.11.2026).${MIT_PARTNER ? " Bei einigen Anbietern erhalten wir eine Vergütung, wenn du über unseren Link ein Konto eröffnest (Werbung)." : ""}`}
     kriterienTitel="Worauf wir bei Geschäftskonten achten"
     kriterien={KRITERIEN}
     faq={FAQ}

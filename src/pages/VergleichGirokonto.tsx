@@ -3,7 +3,7 @@ import { GIRO_ZEILEN, GIRO_FINANZ_MAX } from "@/data/girokontoVergleich";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { BESONDERS_JE_PRODUKT } from "@/data/girokontoBesondersDaten";
 import { GiroRatgeber } from "@/components/vergleich/GiroRatgeber";
-import { giroFragen } from "@/data/giroRatgeber";
+import { giroFragen, giroOhneDispo, giroOhneZinsen, giroVorn, giroWichtigstes, kontofuehrung } from "@/data/giroRatgeber";
 import { Link } from "react-router-dom";
 import { ISLAMIC_KONTO_FILTER } from "@/data/islamicKonto";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
@@ -16,6 +16,18 @@ const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Girokonto" };
  */
 const AKTUALISIERT = "15.11.2026";
 const MONAT_JAHR = AKTUALISIERT.slice(3).replace(".", "/");
+/** Erster Commit der Seite (17.08.2026), sichtbar als „Veröffentlicht am“ und als datePublished (SEO90, G6; Checkliste A5). */
+const VEROEFFENTLICHT = "17.08.2026";
+
+/**
+ * SEO90 G2: Title und Meta nach einer Regel: Hauptwort „Girokonto Vergleich“ (14.000 Suchen, Ahrefs 26.11.) plus Jahr plus „für Muslime“, kein
+ * Doppelpunkt, Title unter 60 Zeichen. Meta mit Hauptwort, Zahl der Konten und zwei Zahlen aus den Daten (ohne Zinsen nutzbar, ohne Dispo ab
+ * Start) und dem Platz-1-Satz aus den Daten, 150 bis 160 Zeichen. Alle Zahlen kommen aus derselben Quelle wie die Kennzahl im Kopf und der Text.
+ */
+const SEO_TITEL = "Girokonto Vergleich 2026 für Muslime | finanzmuslim";
+const SEO_TEXT = `Girokonto Vergleich 2026 für Muslime: ${girokontoAnzeige.length} Konten geprüft, ${giroOhneZinsen} ohne Zinsen nutzbar, ${giroOhneDispo} ohne Dispo ab Start.${
+  giroVorn[0] ? ` Platz 1 ist ${giroVorn[0].name} mit ${kontofuehrung(giroVorn[0])}.` : ""
+}`;
 
 /** „Besonders“ je Konto: nur, was Finanzfluss unter „Besondere Eigenschaften“ nennt (`girokontoBesondersDaten.ts`). */
 const BESONDERS: Record<string, string[]> = Object.fromEntries(
@@ -86,9 +98,9 @@ const VergleichGirokonto = () => (
     brotkrumen="Girokonto-Vergleich"
     titel="Girokonto-Vergleich 2026"
     untertitel={`Das beste Girokonto für Muslime ${MONAT_JAHR}`}
-    seoTitel="Girokonto-Vergleich 2026: Die besten Halal-Girokonten"
+    seoTitel={SEO_TITEL}
     auszeichnungen={AUSZEICHNUNGEN}
-    seoText={`Welches Girokonto ist halal? ${girokontoAnzeige.length} Konten im Vergleich: ohne Guthabenzins, ohne Dispo ab Start und mit Karte ohne Kreditrahmen.`}
+    seoText={SEO_TEXT}
     einheit="Konten"
     einleitung={
       <>
@@ -116,8 +128,9 @@ const VergleichGirokonto = () => (
     finanzMax={GIRO_FINANZ_MAX}
     filter={FILTER}
     stand={AKTUALISIERT}
-    standHinweis="Halal-Merkmale geprüft, Konditionen vom 14.09.2026, Gebühren im Ausland vom 19.09.2026"
-    quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026, Gebühren im Ausland und „Besonders“ Stand 19.09.2026. Kontoführung beim Anbieter geprüft, Stand 27.09.2026. Halal-Merkmale: beim Anbieter geprüft. Wo noch kein Beleg steht, steht „Offen“, das ist kein Urteil, und wir fragen nach."
+    veroeffentlicht={VEROEFFENTLICHT}
+    wichtigstes={giroWichtigstes()}
+    quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026, Gebühren im Ausland und „Besonders“ Stand 19.09.2026. Kontoführung beim Anbieter geprüft, Stand 27.09.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={KRITERIEN}
     faq={FAQ}
     ratgeber={<GiroRatgeber auszeichnung={AUSZEICHNUNGEN.nummerEins} kriterien={KRITERIEN} faq={FAQ} />}

@@ -26,6 +26,8 @@ export const geschaeftsReihe: RohAnbieter[] = [
 export const geschaeftsAnzahl = geschaeftskontoAnzeige.length;
 export const geschaeftsAnbieter = new Set(geschaeftskontoAnzeige.map((a) => a.haus ?? a.id)).size;
 export const geschaeftsOhneZinsen = geschaeftskontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "gut").length;
+/** Konten, bei denen der Anbieter zum Zins auf dem Hauptkonto nichts Ausdrückliches schreibt (Zeile „Offen“, kein Urteil). */
+export const geschaeftsOffen = geschaeftskontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "unbekannt").length;
 
 /**
  * Je Haus das erste Konto der Rangfolge (zwei N26-Tarife nebeneinander helfen dem Leser nicht, SEO84), nur Konten ohne
@@ -42,6 +44,15 @@ export const geschaeftsTop: RohAnbieter[] = (() => {
   }
   return aus.slice(0, 5);
 })();
+
+/**
+ * „Kostenloses Geschäftskonto“ (SEO90, K4; „kostenloses geschäftskonto“ 2.400 Suchen): Konten ohne Guthabenzins, deren Kontoführung 0 € im Monat
+ * kostet, in der Reihenfolge der Tabelle. Nur Konten mit „ohne Zinsen nutzbar“, wie beim Girokonto („Bei … Konten ohne Zinsen kostet die
+ * Kontoführung 0 €“), nicht die offenen und nicht Wise.
+ */
+export const geschaeftsKostenlos: RohAnbieter[] = geschaeftsReihe.filter(
+  (a) => a.werte.kontofuehrung === "0 €" && a.werte.zinsfreiAbStart === "gut",
+);
 
 export const geschaeftsKt = geschaeftskontoAnzeige.find((a) => a.haus === "kt-bank") ?? null;
 export const geschaeftsKonto = (id: string) => geschaeftskontoAnzeige.find((a) => a.id === id);
@@ -130,10 +141,27 @@ export const geschaeftsFragen = (): Array<{ frage: string; antwort: string }> =>
     antwort:
       "Zinsen sind Riba, und Riba ist im Islam verboten. Darum stehen in unserem Vergleich zuerst Konten, deren Guthaben nicht verzinst wird. Zahlt ein Anbieter Zinsen auf das Guthaben, steht sein Konto ganz hinten.",
   });
-  f.push({
-    frage: "Wie kann ich ein KT Bank Geschäftskonto eröffnen?",
-    antwort:
-      "Nur persönlich in einer Filiale der KT Bank. Die Bank schreibt, dass ihre Geschäftskundenberater dort die Eröffnung mit dir machen. Eine Online-Eröffnung für das Geschäftskonto nennt sie nicht.",
-  });
+  // SEO90 (K6, höchstens 10 Fragen): „Wie kann ich ein KT Bank Geschäftskonto eröffnen?“ fiel weg. Die Antwort (nur persönlich in einer Filiale) steht im Abschnitt
+  // „Das KT Bank Geschäftskonto als Islamic-Konto“ und in Schritt 3 von „So eröffnest du dein Geschäftskonto“.
   return f;
+};
+
+/**
+ * „Das Wichtigste“ unter dem Titel (SEO90, K9): Platz 1 aus dem Abschnitt „Kurz gesagt“, Zahl der Konten und wie viele ohne Zinsen, was „Offen“
+ * heißt, wovon die Wahl abhängt, was du mit dem Zinskonto daneben tust. Jeder Satz steht auf der Seite schon, neu ist nur die Stelle. Kein Knopf.
+ */
+export const geschaeftsWichtigstes = (): string[] => {
+  const a = geschaeftsSieger;
+  const sieger = a
+    ? `Das beste Geschäftskonto für Muslime in unserem Vergleich ist ${geschaeftsName(a)}.${
+        a.werte.zinsfreiAbStart === "gut" && a.werte.keinDispoAbStart === "gut" ? " Das Guthaben wird nicht verzinst, und ab Start gibt es keinen Dispo." : ""
+      }`
+    : "";
+  return [
+    sieger,
+    `Wir haben ${geschaeftsAnzahl} Geschäftskonten von ${geschaeftsAnbieter} Anbietern angesehen. Bei ${geschaeftsOhneZinsen} der ${geschaeftsAnzahl} Konten schreibt der Anbieter selbst, dass das Hauptkonto keinen Guthabenzins zahlt.`,
+    geschaeftsOffen > 0 ? `Bei ${geschaeftsOffen} Konten steht der Zins auf „Offen“. Wir fragen dort nach.` : "",
+    "Das passende Konto hängt vor allem an deiner Rechtsform und daran, ob du Bargeld einzahlst.",
+    "Ein Tagesgeld, Zinskonto oder einen Geldmarktfonds, der mitkommt, eröffnest du nicht.",
+  ].filter(Boolean);
 };

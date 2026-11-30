@@ -27,6 +27,8 @@ const DEFAULT_OG = `${SITE}/og-default.jpg`;
  *  die vollen Knoten stehen auf /ueber-mich (Person) und der Startseite (Organization). */
 export const PERSON_ID = `${SITE}/ueber-mich#elias`;
 export const ORGANISATION_ID = `${SITE}/#organization`;
+/** LinkedIn-Profil von Elias, an einer Stelle (Autorenkasten der Vergleiche, Schema, Organisation). */
+export const LINKEDIN_ELIAS = "https://www.linkedin.com/in/elias-el-gendy";
 
 /** Erzeugt oder aktualisiert ein <meta>-Tag im <head>. */
 const setMeta = (attr: "name" | "property", key: string, content: string) => {
@@ -217,13 +219,27 @@ export const vergleichJsonLd = (opts: {
   faq: { frage: string; antwort: string }[];
   /** Datenstand der Seite wie sichtbar ("14.09.2026"), wird dateModified. */
   stand?: string;
+  /** Tag der ersten Veröffentlichung ("TT.MM.JJJJ"), wird datePublished. Mit Angabe steht auch Elias als `author` (Person) im WebPage-Knoten. */
+  veroeffentlicht?: string;
   /** Anbieter in der Reihenfolge, wie die Tabelle sie beim Öffnen zeigt (SCHEMA.md Vergleich), wird ItemList. */
   anbieter?: string[];
 }) => [
   {
     ...webPage(opts.titel, opts.beschreibung, `${SITE}${opts.path}`),
     ...(opts.headline ? { headline: opts.headline } : {}),
+    ...(standIso(opts.veroeffentlicht) ? { datePublished: standIso(opts.veroeffentlicht) } : {}),
     ...(standIso(opts.stand) ? { dateModified: standIso(opts.stand) } : {}),
+    ...(standIso(opts.veroeffentlicht)
+      ? {
+          author: {
+            "@type": "Person",
+            "@id": PERSON_ID,
+            name: "Elias El-Gendy",
+            url: `${SITE}/ueber-mich`,
+            sameAs: [LINKEDIN_ELIAS],
+          },
+        }
+      : {}),
   },
   ...(opts.anbieter?.length
     ? [
@@ -313,7 +329,7 @@ export const organizationJsonLd = {
     url: `${SITE}/ueber-mich`,
     jobTitle: "Gruender",
     knowsAbout: ["Halal Investieren", "Islamic Finance", "ETF", "Sukuk", "Riba"],
-    sameAs: ["https://www.linkedin.com/in/elias-el-gendy"],
+    sameAs: [LINKEDIN_ELIAS],
   },
   sameAs: [
     "https://www.instagram.com/finanz.muslim/",

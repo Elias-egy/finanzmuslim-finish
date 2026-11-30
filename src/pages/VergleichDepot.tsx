@@ -4,7 +4,7 @@ import { DEPOT_ZEILEN, DEPOT_FILTER, DEPOT_FINANZ_MAX, brokerVergleich } from "@
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { juengsterStand } from "@/lib/juengsterStand";
 import { DepotRatgeber } from "@/components/vergleich/DepotRatgeber";
-import { depotFragen } from "@/data/depotRatgeber";
+import { depotFragen, depotOhneZinsen, depotSparplanAb, depotWichtigstes } from "@/data/depotRatgeber";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
 import { ReihenfolgeGeaendert } from "@/components/vergleich/VergleichsBausteine";
 
@@ -12,6 +12,23 @@ import { ReihenfolgeGeaendert } from "@/components/vergleich/VergleichsBausteine
    Der Doppel-Kasten „Unsere zwei Nummer 1“ (A11) ist abgelöst; `meisteHalal` bleibt, greift aber nur, wenn ein anderer als
    Platz 1 die meisten Halal-Anlagen hat. */
 const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Depot", meisteHalal: "Meiste Halal-Anlagen" };
+
+/** Datenstand und Monatsstempel der Unterzeile („Das beste Depot für Muslime 11/2026“) aus derselben Stelle, nie von Hand (SEO90, D6). */
+const STAND = juengsterStand(depotAnzeige, "23.11.2026");
+const MONAT_JAHR = STAND.slice(3).replace(".", "/");
+/** Erster Commit der Seite (11.08.2026), sichtbar als „Veröffentlicht am“ und als datePublished (SEO90, D4; Checkliste A5). */
+const VEROEFFENTLICHT = "11.08.2026";
+
+/**
+ * SEO90 D1: Title, H1 und Meta beginnen mit dem Hauptwort „Depot Vergleich“ (3.700 Suchen gegen 700 bei „bestes depot“, Ahrefs 26.11., KEYWORD-LANDKARTE
+ * Regel 1: der Titel nimmt die Schreibweise mit den meisten Suchen). „Das beste Depot für Muslime“ steht in der Unterzeile. Kein Doppelpunkt
+ * (Regelbuch seo-und-blog, Nie). Die Zahlen kommen aus den Daten. Title unter 60, Meta 150 bis 160 Zeichen (Test vergleichDepotKopf).
+ */
+const SEO_TITEL = "Depot Vergleich 2026 für Muslime | finanzmuslim";
+const sparplanAb = depotSparplanAb();
+const SEO_TEXT = `Depot Vergleich 2026 für Muslime: ${depotAnzeige.length} Depots geprüft, ${depotOhneZinsen} davon ohne Zinsen nutzbar. Dazu Halal-ETFs, Sukuk, Gold, Kosten in Euro${
+  sparplanAb !== null ? ` und Sparplan ab ${String(sparplanAb).replace(".", ",")} €` : ""
+} im Blick.`;
 
 const ReihenfolgeSatz = () => (
   <>
@@ -78,12 +95,12 @@ const VergleichDepot = () => (
   <VergleichsSeite
     pfad="/vergleich/depot"
     brotkrumen="Depot-Vergleich"
-    titel="Bestes Depot für Muslime 2026"
-    untertitel="Depot-Vergleich: Die besten Halal-Depots"
-    seoTitel="Bestes Depot für Muslime 2026: Depot-Vergleich"
-    schemaHeadline="Bestes Depot für Muslime 2026"
+    titel="Depot-Vergleich 2026"
+    untertitel={`Das beste Depot für Muslime ${MONAT_JAHR}`}
+    seoTitel={SEO_TITEL}
+    schemaHeadline="Depot-Vergleich 2026"
     auszeichnungen={AUSZEICHNUNGEN}
-    seoText={`Bestes Depot für Muslime 2026: ${depotAnzeige.length} Depots im Vergleich. Ohne Zinsen nutzbar, ohne Kredit ab Start, dazu welche Halal-ETFs, Sukuk und Edelmetalle du kaufst.`}
+    seoText={SEO_TEXT}
     einheit="Depots"
     einleitung={
       <>
@@ -116,9 +133,10 @@ const VergleichDepot = () => (
     kategorie="depot"
     finanzMax={DEPOT_FINANZ_MAX}
     filter={DEPOT_FILTER}
-    stand={juengsterStand(depotAnzeige, "23.11.2026")}
-    standHinweis="Halal-Merkmale beim Anbieter geprüft, wo ein Beleg steht, Konditionen vom 14.09.2026, 19 neue Tarife vom 23.11.2026"
-    quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026, die 19 neuen Tarife Stand 23.11.2026. Halal-Merkmale: beim Anbieter geprüft. Wo noch kein Beleg steht, steht „Offen“, das ist kein Urteil, und wir fragen nach."
+    stand={STAND}
+    veroeffentlicht={VEROEFFENTLICHT}
+    wichtigstes={depotWichtigstes()}
+    quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026, die 19 neuen Tarife Stand 23.11.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={KRITERIEN}
     faq={FAQ}
     weiterlesen={[

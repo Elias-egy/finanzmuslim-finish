@@ -37,6 +37,7 @@ import {
   giroOhneMindesteingang,
   giroOhneMindesteingangAnzahl,
   giroOhneZinsen,
+  giroOhneZinsenSatz,
   giroSiegerId,
   giroSiegerSatz,
   giroTop3,
@@ -125,11 +126,7 @@ export const GiroRatgeber = ({
         Liegt dein Geld ab Start ohne Zinsen, wird dir kein Dispo eingeräumt, und kommt die Karte ohne Kredit? Dazu kommen die
         Kosten.
       </RText>
-      <RText>
-        {giroOhneZinsen} der {giroAnzahl} Konten kannst du ohne Zinsen nutzen.
-        {giroAbgeraten.length > 0 &&
-          ` Bei ${giroAbgeraten.length} zahlt der Anbieter Zinsen, die sich nicht abschalten lassen: Sie stehen ganz hinten.`}
-      </RText>
+      <RText>{giroOhneZinsenSatz()}</RText>
       <RHinweis titel="Ein Tagesgeld kommt oft dazu: ignoriere es">
         Oft legt die Bank mit dem Girokonto ein Tagesgeld an. Zahle dort nichts ein, dann bleibt dein Konto ohne Zinsen.
       </RHinweis>
@@ -367,7 +364,7 @@ export const GiroRatgeber = ({
       />
       {giroOffen > 0 && (
         <RText>
-          Bei {giroOffen} Konten steht der Zins auf „Offen“: Der Anbieter schreibt dazu bisher nichts, wir fragen nach.
+          Bei {giroOffen} Konten steht der Zins auf „Offen“. Wir fragen dort nach.
         </RText>
       )}
       <p className="mt-3 text-[18px] leading-[28px]">
@@ -401,7 +398,7 @@ export const GiroRatgeber = ({
             <AccordionTrigger className="gap-4 px-4 py-3.5 text-left text-[18px] font-semibold leading-6 hover:no-underline [&>svg]:h-5 [&>svg]:w-5">
               {item.frage}
             </AccordionTrigger>
-            <AccordionContent className="px-4 text-[18px] leading-[28px] text-foreground">{item.antwort}</AccordionContent>
+            <AccordionContent forceMount className="px-4 text-[18px] leading-[28px] text-foreground">{item.antwort}</AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>
