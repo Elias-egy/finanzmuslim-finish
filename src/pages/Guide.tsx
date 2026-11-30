@@ -12,13 +12,17 @@ import GuideAnmeldung from "@/components/optin/GuideAnmeldung";
  * „in 30 Sekunden“ und dem Hinweis, dass Elias per Mail erreichbar ist (statt „free call“), kleines Produktbild
  * (Titelseite und zwei Innenseiten, ohne Foto von Elias), Vorname, E-Mail, Knopf „Guide schicken“. Sonst nichts.
  * AG4-06 (24.11.2026): der Block steht als Bauteil in components/optin/GuideAnmeldung.tsx, die Startseite nutzt dasselbe.
+ * SEO92 (Elias 30.11.2026 auf die Frage „Soll die Guide-Seite bei Google gefunden werden?“: „Ich glaube nicht. Nein, ich würde
+ * mal sagen nicht.“): noindex, raus aus Sitemap und llms.txt, wie jedes Freebie (Regelbuch seo-und-blog „Freebies bei Google aus“).
+ * Title ohne Doppelpunkt (Regelbuch seo-und-blog Nie).
  */
 const Guide = () => (
   <div className="min-h-screen bg-background">
     <Seo
-      title="Halal Starter Guide: kostenlos als PDF | finanzmuslim"
+      title="Halal Starter Guide kostenlos als PDF | finanzmuslim"
       description="Der kostenlose Halal Starter Guide auf 14 Seiten: Zinsen im Alltag erkennen, Bankkonto ohne Zinsen, erstes Depot und die häufigsten Fehler. Per Mail als PDF."
       path="/guide"
+      noindex
       brotkrumen={[{ name: "Halal Starter Guide", path: "/guide" }]}
     />
 

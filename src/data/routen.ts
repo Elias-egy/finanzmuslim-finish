@@ -79,7 +79,7 @@ const rechner = (pfad: string, datei: string): Route => ({
 /** Alles außer den Anlagen-Detailseiten. Reihenfolge = Reihenfolge im XML. */
 export const festeRouten: Route[] = [
   { pfad: "/", quelle: ["src/pages/Index.tsx"], changefreq: "weekly", prioritaet: "1.0" },
-  { pfad: "/guide", quelle: ["src/pages/Guide.tsx"], changefreq: "weekly", prioritaet: "0.9" },
+  // /guide steht nicht mehr hier: noindex seit SEO92 (Elias 30.11.2026: „Nein, ich würde mal sagen nicht.“), siehe nichtIndexiert.
 
   { pfad: "/halal-anlagen", quelle: ["src/pages/HalalAnlagen.tsx", "src/data/halalAnlagen.ts"], changefreq: "weekly", prioritaet: "0.9" },
   { pfad: "/vergleiche", quelle: ["src/pages/Vergleiche.tsx"], changefreq: "monthly", prioritaet: "0.8" },
@@ -246,6 +246,9 @@ export const nichtIndexiert: string[] = [
   // Opt-in-Seite (DM), Danke-Seite und volle Fassung je gesperrtem Freebie, siehe src/data/optin.ts
   ...optinAdressen(),
   "/newsletter/archiv",
+  // Halal Starter Guide (SEO92, Elias 30.11.2026 auf „Soll die Guide-Seite bei Google gefunden werden?“: „Nein, ich würde mal sagen
+  // nicht.“): Anmeldeseite wie jedes Freebie bei Google aus, Leser kommen über Instagram, Mails und Startseite.
+  "/guide",
   ...ausgaben.map(ausgabePfad),
   // Halal-Finanz-Check (RN5, RN7): Ziel fast jedes Knopfs der Seite. Ohne eigene Datei antwortete der Hoster mit 404,
   // nur das Skript der Fehlerseite zeigte die Seite doch. Jetzt vorgerendert mit noindex (RN19).
@@ -318,8 +321,8 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   // AG4 (23.11.2026, Elias: „bei der Anmeldung zum Guide kriegt man jetzt nur noch einen … finanzmuslim.com/guide“):
   // Es gibt einen Guide, den Halal Starter Guide. Jede alte Guide-Adresse führt auf /guide. Die alten PDF-Dateien
   // bleiben liegen (ein statischer Hoster kann ein PDF nicht umleiten) und enthalten jetzt denselben Guide.
-  // SEO90: /halal-guide hatte 127 Einblendungen in 90 Tagen; ohne noindex (seo: true), damit die Signale auf /guide übergehen.
-  { von: "/halal-guide", nach: "/guide", seo: true },
+  // SEO92: /guide ist noindex (Elias 30.11.2026), darum gibt /halal-guide keine Signale mehr weiter und setzt wieder noindex.
+  { von: "/halal-guide", nach: "/guide" },
   { von: "/gratis/guide", nach: "/guide" },
   { von: "/anfaengerguide", nach: "/guide" },
   ...ALTE_GUIDE_SCHLUESSEL.map((s) => ({ von: `/dein-guide/${s}`, nach: "/guide" })),
@@ -341,6 +344,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/tools", grund: "Zweitschreibweise von /rechner" },
   { pfad: "/dein-investmentstart", grund: "setzt noindex" },
   { pfad: "/dein-investmentstart/:partner", grund: "Startseite je Partner, setzt noindex" },
+  { pfad: "/guide", grund: "Anmeldeseite Halal Starter Guide, setzt noindex (SEO92, Elias 30.11.2026: bei Google aus)" },
   { pfad: "/halal-guide", grund: "Weiterleitung auf /guide (AG4), gehört nicht in den Index" },
   { pfad: "/gratis/guide", grund: "Weiterleitung auf /guide (AG4), gehört nicht in den Index" },
   { pfad: "/anfaengerguide", grund: "Weiterleitung auf /guide (AG4), gehört nicht in den Index" },

@@ -30,22 +30,22 @@ describe("Seite /guide", () => {
     localStorage.clear();
   });
 
-  it("steht in den festen Routen, ist indexierbar und hat eine eigene Quelldatei", () => {
-    const r = festeRouten.find((x) => x.pfad === "/guide");
-    expect(r?.quelle).toEqual(["src/pages/Guide.tsx"]);
-    expect(nichtIndexiert).not.toContain("/guide");
+  // SEO92 (Elias 30.11.2026: „Nein, ich würde mal sagen nicht.“): /guide bei Google aus, vorgerendert mit noindex.
+  it("ist vorgerendert mit noindex, nicht in der Sitemap und nicht in llms.txt (SEO92)", () => {
+    expect(festeRouten.some((x) => x.pfad === "/guide")).toBe(false);
+    expect(nichtIndexiert).toContain("/guide");
     expect(festeRouten.some((x) => x.pfad === "/halal-guide")).toBe(false);
+    expect(readFileSync("public/llms.txt", "utf8")).not.toContain("(/guide)");
   });
 
-  it("/halal-guide und die alte Gold-Adresse leiten ohne noindex weiter (seo: true, SEO90)", () => {
-    expect(weiterleitungen.find((w) => w.von === "/halal-guide")?.seo).toBe(true);
+  it("/halal-guide leitet wieder mit noindex weiter (Ziel ist noindex), die alte Gold-Adresse ohne (seo: true)", () => {
+    expect(weiterleitungen.find((w) => w.von === "/halal-guide")?.seo).toBeUndefined();
     expect(weiterleitungen.find((w) => w.von === "/halal-anlagen/invesco-physical-gold-ii")?.seo).toBe(true);
   });
 
   it("alle alten Guide-Adressen führen auf /guide, ohne eigene Seite und ohne Schlüsselseite", () => {
     for (const von of ["/halal-guide", "/gratis/guide", "/anfaengerguide", ...ALTE_GUIDE_SCHLUESSEL.map((s) => `/dein-guide/${s}`)]) {
-      // SEO90: /halal-guide hatte 127 Einblendungen und leitet ohne noindex (seo: true), damit die Signale auf /guide übergehen.
-      expect(weiterleitungen, von).toContainEqual(von === "/halal-guide" ? { von, nach: "/guide", seo: true } : { von, nach: "/guide" });
+      expect(weiterleitungen, von).toContainEqual({ von, nach: "/guide" });
       expect(nichtIndexiert, von).not.toContain(von);
     }
     expect(ALTE_GUIDE_SCHLUESSEL).toEqual(expect.arrayContaining(["start-2026", "aufbau-2026", "tiefe-2026"]));
