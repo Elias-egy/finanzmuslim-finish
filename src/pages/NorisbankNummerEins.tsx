@@ -3,11 +3,13 @@ import { ArrowRight, Check } from "lucide-react";
 import Seo from "@/components/Seo";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
+import { Sterne } from "@/components/vergleich/VergleichsBausteine";
 import {
   KONTEN_IM_VERGLEICH,
   NORIS_GRUPPEN,
   NORIS_KURZ,
   NORIS_NOTE,
+  NORIS_NOTE_WERT,
   NORIS_OUT,
   NORIS_PLATZ,
   NORIS_SCHRITTE,
@@ -85,7 +87,11 @@ const NorisbankNummerEins = () => (
               </p>
             </div>
             <p className="mt-3 text-[15px] leading-snug text-foreground md:text-[16px]">
-              Platz {NORIS_PLATZ} von {KONTEN_IM_VERGLEICH} im Girokonto-Vergleich, <b className="whitespace-nowrap">{NORIS_NOTE}</b>
+              Platz {NORIS_PLATZ} von {KONTEN_IM_VERGLEICH} im Girokonto-Vergleich,{" "}
+              <span className="inline-flex items-center gap-2 whitespace-nowrap align-middle">
+                <b>{NORIS_NOTE}</b>
+                <Sterne note={NORIS_NOTE_WERT} />
+              </span>
             </p>
           </div>
 
@@ -166,7 +172,10 @@ const NorisbankNummerEins = () => (
           <div className="mt-3 rounded-lg border border-border bg-card p-4">
             <div className="flex items-center gap-3">
               <AnbieterLogo name={NR2.name} domain={NR2.domain} gross />
-              <span className="ml-auto shrink-0 text-[14px] font-semibold text-foreground">{NR2.note}</span>
+              <span className="ml-auto flex shrink-0 flex-col items-end gap-1 text-[14px] font-semibold text-foreground">
+                {NR2.note}
+                <Sterne note={NR2.noteWert} />
+              </span>
             </div>
             <p className="mt-2 text-[15px] font-bold text-foreground">
               {NR2.name} {NR2.produkt}

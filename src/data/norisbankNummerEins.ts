@@ -36,6 +36,8 @@ const treffer = ergebnis.passt.find((t) => t.anbieter.id === NORIS_ID);
 /** Platz im Girokonto-Vergleich, so wie die Vergleichsseite sortiert. Der Test hält fest, dass es Platz 1 ist. */
 export const NORIS_PLATZ = ergebnis.passt.findIndex((t) => t.anbieter.id === NORIS_ID) + 1;
 export const KONTEN_IM_VERGLEICH = girokontoAnzeige.length;
+/** Note als Zahl für die Sterne wie im Vergleich (Elias, 30.11.2026: „die Sterne immer dazu packen“). */
+export const NORIS_NOTE_WERT = treffer?.note?.gesamt ?? null;
 export const NORIS_NOTE = `${noteWort(treffer?.note?.gesamt ?? null)} (${noteZahl(treffer?.note?.gesamt ?? null)})`;
 
 /** Werte genau wie im Vergleich, damit Seite und Vergleich nie auseinanderlaufen. */
@@ -55,6 +57,7 @@ export const NR2 = {
   /** /out/<kurzname> wie im Vergleich. */
   link: zweiter?.anbieter.link ?? "",
   note: `${noteWort(zweiter?.note?.gesamt ?? null)} (${noteZahl(zweiter?.note?.gesamt ?? null)})`,
+  noteWert: zweiter?.note?.gesamt ?? null,
   werte: zweiterWerte,
   /** Drei Zeilen, nur aus den Werten des Vergleichs; Grund wie auf /vorlagen/girokonto-bonus. */
   punkte: [
