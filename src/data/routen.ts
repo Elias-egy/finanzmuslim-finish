@@ -219,6 +219,8 @@ export const nichtIndexiert: string[] = [
   "/check",
   // DM2 (30.11.2026): Brücke „Meine Nummer 1: Sparkassen Broker“ zum Verschicken in DMs, nicht im Hauptsystem.
   "/sparkassen-broker",
+  // DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“ zum Verschicken in DMs. Ohne Eintrag hier keine eigene Datei, der Hoster antwortet mit 404.
+  "/norisbank",
   // Freebie „Halal-Anlagen-Liste“ (nur für Instagram, Elias SEO19: „Freebies müssen nicht SEO-optimiert sein“) trug „Halal Anlagen
   // Liste“ im Title und teilte sich mit der Datenbank dieselben Suchen (Search Console 90 Tage: 154 Einblendungen dort,
   // 287 auf /halal-anlagen, beide auf Position 40 bis 90). Seitenkarte: Datenbank ist die Seite, die Vorlage der Trichter, bei Google aus (RN19).
