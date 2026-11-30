@@ -116,6 +116,13 @@ erlaubt, wenn drei Bedingungen stimmen
 Seitlich wischen für alle Spalten
 Die erste Frage ist nie „wie hoch ist der Zins“, sondern „wer gibt mir hier eigentlich Geld“.
 Wenn dir jemand Geld gibt, damit du das Auto bezahlen kannst, und mehr Geld zurückhaben will, ist das ein verzinstes Darlehen. Wenn dir jemand das Auto gibt und dafür in Raten bezahlt werden will, ist das ein Kaufvertrag. Der Unterschied sieht auf dem Kontoauszug fast gleich aus und ist islamisch der ganze Unterschied.
+Warum die Bankfinanzierung nicht geht
+Die klassische Autofinanzierung ist ein Darlehen. Die Bank überweist dem Händler den Kaufpreis, du zahlst der Bank über Jahre mehr zurück, als sie überwiesen hat. Genau diese Struktur meinen Gelehrte, wenn sie von Riba sprechen: Geld gegen mehr Geld. Bei einem Darlehen ist die Zeit der Grund für den Aufschlag.
+Macht es einen Unterschied, ob es die eigene Bank ist oder die Bank des Herstellers?
+Für dich als Käufer nicht. Bei einer fremden Bank ist der Fall eindeutig: Sie gibt Geld und bekommt mehr zurück. Bei der hauseigenen Autobank eines Konzerns gibt es unter Gelehrten eine Debatte darüber, ob eine hundertprozentige Tochtergesellschaft überhaupt eine eigenständige Person ist oder nur der Geldbeutel des Konzerns. Wäre sie nur der Geldbeutel, wäre es kein Geschäft zwischen zwei Personen und damit auch keine Riba im engeren Sinn.
+Beide Auffassungen kommen beim Endverbraucher trotzdem am selben Punkt heraus. Der Vertrag, den du unterschreibst, enthält in beiden Fällen einen Zinssatz, Verzugszinsen und einen Eigentumsvorbehalt. Er bleibt deshalb auch dann nicht in Ordnung, wenn die Riba-Frage im Konzerninneren offen bleibt.
+Warum diese Debatte hier trotzdem steht
+Weil sie dir im Autohaus begegnen wird. Manche Verkäufer erklären, die Hausbank sei „nur der Hersteller selbst" und deshalb unproblematisch. Das ist keine Erfindung, es ist eine verkürzte Wiedergabe einer echten Gelehrtendebatte. Nur ändert sie nichts an dem Papier, das du unterschreibst.
 Depots für deine Ersparnisse
 Werbung
 Traders Place
@@ -133,13 +140,6 @@ Sparplan auf iShares MSCI World Islamic
 Halal ETFs aus unserer Liste: 7 von 8
 Zinsen aufs Guthaben: 0 %
 Zum Angebot*
-Warum die Bankfinanzierung nicht geht
-Die klassische Autofinanzierung ist ein Darlehen. Die Bank überweist dem Händler den Kaufpreis, du zahlst der Bank über Jahre mehr zurück, als sie überwiesen hat. Genau diese Struktur meinen Gelehrte, wenn sie von Riba sprechen: Geld gegen mehr Geld. Bei einem Darlehen ist die Zeit der Grund für den Aufschlag.
-Macht es einen Unterschied, ob es die eigene Bank ist oder die Bank des Herstellers?
-Für dich als Käufer nicht. Bei einer fremden Bank ist der Fall eindeutig: Sie gibt Geld und bekommt mehr zurück. Bei der hauseigenen Autobank eines Konzerns gibt es unter Gelehrten eine Debatte darüber, ob eine hundertprozentige Tochtergesellschaft überhaupt eine eigenständige Person ist oder nur der Geldbeutel des Konzerns. Wäre sie nur der Geldbeutel, wäre es kein Geschäft zwischen zwei Personen und damit auch keine Riba im engeren Sinn.
-Beide Auffassungen kommen beim Endverbraucher trotzdem am selben Punkt heraus. Der Vertrag, den du unterschreibst, enthält in beiden Fällen einen Zinssatz, Verzugszinsen und einen Eigentumsvorbehalt. Er bleibt deshalb auch dann nicht in Ordnung, wenn die Riba-Frage im Konzerninneren offen bleibt.
-Warum diese Debatte hier trotzdem steht
-Weil sie dir im Autohaus begegnen wird. Manche Verkäufer erklären, die Hausbank sei „nur der Hersteller selbst" und deshalb unproblematisch. Das ist keine Erfindung, es ist eine verkürzte Wiedergabe einer echten Gelehrtendebatte. Nur ändert sie nichts an dem Papier, das du unterschreibst.
 Null Prozent ist kein Ausweg
 Im Schaufenster steht „0 % Finanzierung“. Kein Zins, also kein Problem, oder?
 Das ist eine verbreitete Masche, über die auch Hourani spricht (ilmCast Ep. 21, 00:32:18). Bei einer Null-Prozent-Aktion rechnet der Händler aus, was die Bank an Zinsen verdient hätte, und schlägt diesen Betrag auf den Kaufpreis. Danach steht im Vertrag null Prozent, und der Aufschlag steckt im Preis.

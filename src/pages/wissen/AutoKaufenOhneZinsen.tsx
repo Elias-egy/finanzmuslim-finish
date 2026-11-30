@@ -500,8 +500,6 @@ const AutoKaufenOhneZinsen = () => {
                   </Inhalt>
                 </section>
 
-                <AnbieterKasten titel="Depots für deine Ersparnisse" anbieter={ANBIETER} />
-
                 <section className="mt-14">
                   <Ueber id="bank" />
                   <Inhalt>
@@ -534,6 +532,8 @@ const AutoKaufenOhneZinsen = () => {
 
                   </Inhalt>
                 </section>
+
+                <AnbieterKasten titel="Depots für deine Ersparnisse" anbieter={ANBIETER} />
 
                 <section className="mt-14">
                   <Ueber id="null-prozent" />
