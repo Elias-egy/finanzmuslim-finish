@@ -10,6 +10,7 @@ import { DepotInhalt } from "./DepotKarten";
 import { STIL_BLAU } from "./karteStil";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import type { VergleichsSpalte, VergleichsZeile } from "./vergleichTypen";
+import { FLATEX_RISIKO, flatexWertHinweis, istFlatexLink } from "@/data/flatexHinweise";
 import { landPfad } from "@/lib/land";
 import { useLand } from "@/lib/useLand";
 
@@ -98,7 +99,10 @@ const gruende = (anbieter: RohAnbieter, zeilen: VergleichsZeile[]) => {
   const kosten = zeilen
     .filter((z) => z.gruppe === "kosten" && z.imRaster && typeof anbieter.werte[z.key] === "string")
     .slice(0, 2)
-    .map((z): Punkt => ({ key: z.key, text: `${z.label}: ${kostenKurz(anbieter.id, z.key) ?? anbieter.werte[z.key]}` }));
+    .map((z): Punkt => {
+      const fuss = flatexWertHinweis(anbieter.id, z.key);
+      return { key: z.key, text: `${z.label}: ${kostenKurz(anbieter.id, z.key) ?? anbieter.werte[z.key]}${fuss ? ` (${fuss})` : ""}` };
+    });
   return { halal, kosten };
 };
 
@@ -222,6 +226,7 @@ export const NummerEins = ({
               halalSukuk: wert("halalSukuk"),
               depotgebuehr: wert("depotgebuehr"),
               orderkosten: kostenKurz(anbieter.id, "orderkosten") ?? wert("orderkosten"),
+              anbieterId: anbieter.id,
             }}
           />
           </div>
@@ -246,6 +251,11 @@ export const NummerEins = ({
             >
               Zum Angebot*
             </Link>
+            {istFlatexLink(anbieter.link) && (
+              <p className="mt-1.5 text-center text-[16px] leading-snug text-foreground" data-flatex-risiko>
+                {FLATEX_RISIKO}
+              </p>
+            )}
           </div>
         )}
         {/* Prüfung 2 (S-2): am Handy unter dem Knopf, damit „Zum Angebot“ im ersten Schirm bleibt wie in Deutschland.
@@ -343,13 +353,20 @@ export const ZweiNummerEins = ({
               ))}
             </ul>
             {anbieter.link && (
-              <Link
-                to={anbieter.link}
-                rel="sponsored nofollow"
-                className="mt-auto flex min-h-[44px] w-full items-center justify-center rounded-md bg-primary px-2 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
-              >
-                Zum Angebot*
-              </Link>
+              <div className="mt-auto">
+                <Link
+                  to={anbieter.link}
+                  rel="sponsored nofollow"
+                  className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-primary px-2 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+                >
+                  Zum Angebot*
+                </Link>
+                {istFlatexLink(anbieter.link) && (
+                  <p className="mt-1.5 text-center text-[15px] leading-snug text-foreground" data-flatex-risiko>
+                    {FLATEX_RISIKO}
+                  </p>
+                )}
+              </div>
             )}
             <BonusSchild anbieterId={anbieter.id} />
             {spalte && (

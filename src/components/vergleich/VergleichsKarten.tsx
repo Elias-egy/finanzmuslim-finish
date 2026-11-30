@@ -96,6 +96,7 @@ export const depotWerteVon = (spalte: VergleichsSpalte): DepotWerte => ({
   halalSukuk: spalte.werte.halalSukuk?.text,
   depotgebuehr: spalte.werte.depotgebuehr?.text,
   orderkosten: spalte.werte.orderkosten?.kurz ?? spalte.werte.orderkosten?.text,
+  anbieterId: spalte.id,
 });
 
 /** Girokonto-Karte: die Werte aus den Zellen der Spalte, damit Kacheln und Tabelle dasselbe sagen. */

@@ -2399,7 +2399,7 @@ export const startPartner: StartPartner[] = [
       },
       {
         titel: "Keine Depotgebühr",
-        text: "Das Depot kostet nichts, exkl. Verwahrgebühr für Xetra-Gold, ADRs, GDRs. Eine Order kostet 5,90 €, an einigen Handelsplätzen kommen 2 € Fremdkosten dazu. ETF-Sparpläne kosten 0 € zzgl. marktüblicher Spreads, Zuwendungen, Produktkosten.",
+        text: "Das Depot kostet nichts, exkl. Verwahrgebühr für Xetra-Gold, ADRs, GDRs. Eine Order kostet 5,90 €, an einigen Handelsplätzen kommen 2 € Fremdkosten dazu. ETF-Sparpläne kosten 0 € zzgl. marktüblicher Spreads, Zuwendungen und Produktkosten.",
       },
     ],
     checklisteTitel: ["3 Regeln halten dein flatex-Depot", "riba-frei"],

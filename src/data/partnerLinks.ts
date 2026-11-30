@@ -125,7 +125,7 @@ export const partnerLinks: PartnerLink[] = [
     anbieter: "Tide",
     ziel: "/dein-investmentstart/tide",
     aktiv: true,
-    notiz: "FinanceQuality, Programm 2001, Werbemittel 24773 (tide Geschäftskonto Textlink), leitet am 25.11.2026 auf tide.co/de-DE/SPARTIDE/ (Zielseite wirbt mit Tagesgeld-Zins, die Konten selbst sind belegt zinsfrei, Elias VG8-01 25.11.2026: Wenn die Konten keine Zinsen haben, dann ist es okay). Provision laut FQ-Programmliste 120 Euro CPO. Ziel per curl geprüft.",
+    notiz: "FinanceQuality, Programm 2001, Werbemittel 24773 (tide Geschäftskonto Textlink), leitet am 25.11.2026 auf tide.co/de-DE/SPARTIDE/ (Zielseite wirbt mit Tagesgeld-Zins, die Konten selbst sind belegt zinsfrei, Elias VG8-01 25.11.2026: Wenn die Konten keine Zinsen haben, dann ist es okay). Provision laut FQ-Programmliste 120 Euro CPO. Ziel per curl geprüft. VG17 (30.11.2026): Der Code SPARTIDE250 (250 € Cashback bei 400 € Spend) läuft am 30.11.2026 aus, Tide bittet, Code und Werbemittel zu entfernen (FinanceQuality-Mail 30.11.2026, Vault data/vergleiche-ausbau/vg17/mails/INBOX-1191.txt). Auf der Seite stehen weder Code noch Cashback; das Linkziel tide.co/de-DE/SPARTIDE/ bleibt, bis FinanceQuality ein neues Werbemittel nennt (neue Aktion folgt laut Tide).",
   },
   {
     kurzname: "vivid-business",

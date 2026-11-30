@@ -36,6 +36,7 @@ import { brokerVergleich } from "@/data/brokerVergleich";
 import { depotWerte, type DepotWahl, type DepotWerte } from "@/data/depotSuche";
 import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 import { ROYAL_MINT } from "@/data/royalMint";
+import { FLATEX_RISIKO, FLATEX_VERWAHR } from "@/data/flatexHinweise";
 
 import {
   ANLAGE_SATZ,
@@ -316,7 +317,8 @@ const kontoErgebnis = (a: Antworten, quelle: CheckQuelle, fassung: Fassung): Kon
   };
 };
 
-const FLATEX_PFLICHT = "Bei flatex lehnst du bei der Eröffnung den Kreditrahmen ab.";
+/* flatex (financeAds, 30.11.2026): zu jeder 0-€-Depotgebühr die Fußnote, an jedem Knopf der Risikohinweis. Beides steht in der Zeile unter dem Knopf. */
+const FLATEX_PFLICHT = `Bei flatex lehnst du bei der Eröffnung den Kreditrahmen ab. Depotgebühr ${FLATEX.depotgebuehr}, ${FLATEX_VERWAHR}. ${FLATEX_RISIKO}`;
 
 /** „Übertrag ohne Gebühren“: flatex FAQ Depotübertrag „Unsererseits werden für die Übertragung keine Gebühren erhoben“, Smartbroker+ „Der Übertrag innerhalb Deutschlands ist komplett kostenfrei“ (brokerStart.ts, wechselUrl). */
 const WECHSEL_VORTEIL: Record<"fl" | "sb", string> = {

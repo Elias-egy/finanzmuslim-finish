@@ -4,6 +4,7 @@ import { ArrowRight, Check, X } from "lucide-react";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import { CHECK, TOP3 } from "@/data/depotTop3";
 import { depotNummerEinsZiel } from "@/lib/depotNummerEins";
+import { FLATEX_RISIKO, FLATEX_VERWAHR, istFlatexDepot, istFlatexLink } from "@/data/flatexHinweise";
 
 type Props = {
   /** Überschrift des Blocks; ohne sie steht der Block unter der Überschrift der Seite. */
@@ -160,6 +161,12 @@ const DepotAufruf = ({
                       {/* Ein kurzer Wert bricht nicht in sich um („9 von 12“ nicht als „9 von“ und „12“); ein langer
                           (Consorsbank-Order „4,95 € + 0,25% (min. …)“) darf umbrechen. */}
                       {p.wert && <span className={p.wert.length <= 16 ? "whitespace-nowrap" : ""}> {p.wert}</span>}
+                      {/* flatex (financeAds, 30.11.2026): zu „Depotgebühr 0 €“ die Fußnote. */}
+                      {istFlatexDepot(d.id) && p.text.startsWith("Depotgebühr") && p.wert === "0 €" && (
+                        <span className="block text-[15px] leading-snug text-foreground" data-partner-fussnote>
+                          {FLATEX_VERWAHR}
+                        </span>
+                      )}
                     </span>
                   </li>
                 ))}
@@ -172,6 +179,11 @@ const DepotAufruf = ({
               >
                 Zum Angebot*
               </Link>
+              {(istFlatexDepot(d.id) || istFlatexLink(d.link)) && (
+                <p className="mt-2 text-center text-[17px] leading-snug text-foreground" data-flatex-risiko>
+                  {FLATEX_RISIKO}
+                </p>
+              )}
             </div>
           </li>
         ))}

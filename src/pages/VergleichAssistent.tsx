@@ -9,6 +9,7 @@ import { AnbieterLogo } from "@/components/AnbieterLogo";
 import { BonusSchild } from "@/components/vergleich/VergleichsBausteine";
 import { HinweisKasten } from "@/components/vergleich/HinweisKasten";
 import { motive, type MotivName } from "@/components/motive";
+import { FLATEX_RISIKO, istFlatexLink } from "@/data/flatexHinweise";
 import {
   aktiveFragen,
   auswahlAus,
@@ -292,6 +293,11 @@ const Weiter = ({ t, baustein, gross }: { t: Treffer; baustein: Baustein; gross?
         Zum Angebot
       </Link>
       <p className="mt-1 text-center text-[11px] text-muted-foreground">Anzeige</p>
+      {istFlatexLink(t.anbieter.link) && (
+        <p className={`mt-1 text-center leading-snug text-foreground ${gross ? "text-[17px]" : "text-[14px]"}`} data-flatex-risiko>
+          {FLATEX_RISIKO}
+        </p>
+      )}
       <BonusSchild anbieterId={t.anbieter.id} />
     </div>
   ) : (

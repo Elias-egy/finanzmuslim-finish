@@ -12,6 +12,7 @@ import { steuersoftwareVergleich, STEUER_ZEILEN } from "@/data/steuersoftwareVer
 import { halalAnlagen, type Kategorie } from "@/data/halalAnlagen";
 import type { StartPartner } from "@/data/investmentStart";
 import { baueSpalten } from "@/data/vergleichHelfer";
+import { flatexWertHinweis } from "@/data/flatexHinweise";
 
 /**
  * „Dein Check“ auf der Startseite je Partner (Elias, 15.09.2026): Halal-Merkmale, Kosten und bei Depots die
@@ -48,14 +49,16 @@ const KATEGORIE_TITEL: { titel: string; kategorien: Kategorie[] }[] = [
 const Zeile = ({
   zeile,
   wert,
+  anbieterId,
 }: {
   zeile: VergleichsZeile;
   wert: Parameters<typeof ZellInhalt>[0]["wert"];
+  anbieterId?: string;
 }) => (
   <div className="flex items-center justify-between gap-4 border-b border-border py-3 last:border-b-0">
     <span className="text-[15px] text-foreground/85">{zeile.label}</span>
     <span className="min-w-0 text-right text-[15px] font-semibold [&_svg]:mx-0">
-      <ZellInhalt wert={wert} art={zeile.art} mitQuelle teilsText={zeile.teilsText} />
+      <ZellInhalt wert={wert} art={zeile.art} mitQuelle teilsText={zeile.teilsText} zusatz={flatexWertHinweis(anbieterId, zeile.key)} />
     </span>
   </div>
 );
@@ -115,7 +118,7 @@ const AnbieterCheck = ({ partner }: { partner: StartPartner }) => {
             <h3 className="text-[17px] font-bold text-foreground">Kosten</h3>
             <div className="mt-2">
               {kosten.map((z) => (
-                <Zeile key={z.key} zeile={z} wert={spalte.werte[z.key]} />
+                <Zeile key={z.key} zeile={z} wert={spalte.werte[z.key]} anbieterId={roh.id} />
               ))}
             </div>
           </div>

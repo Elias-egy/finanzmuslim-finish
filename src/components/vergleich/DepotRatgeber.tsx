@@ -36,6 +36,21 @@ import {
   vorteile,
 } from "@/data/depotRatgeber";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
+import { flatexWertHinweis } from "@/data/flatexHinweise";
+import { FussnoteZeile } from "./VergleichsBausteine";
+
+/** flatex (financeAds, 30.11.2026): unter „ohne Depotgebühr“ und „ETF-Sparplan 0 €“ die Pflichtzeile, bei allen anderen nur der Wert. */
+const mitFussnote = (anbieterId: string, key: string, wert: string) => {
+  const hinweis = wert === "–" ? undefined : flatexWertHinweis(anbieterId, key);
+  return hinweis ? (
+    <>
+      {wert}
+      <FussnoteZeile text={hinweis} />
+    </>
+  ) : (
+    wert
+  );
+};
 
 const EINTRAEGE: RatgeberEintrag[] = [
   { id: "beste-halal-depots", titel: "Die besten Halal-Depots" },
@@ -160,9 +175,9 @@ export const DepotRatgeber = ({
         kopf={["Depot", "Depotgebühr", "Order", "ETF-Sparplan"]}
         zeilen={depotVorn.map((a) => [
           a.name,
-          String(a.werte.depotgebuehr ?? "–"),
+          mitFussnote(a.id, "depotgebuehr", String(a.werte.depotgebuehr ?? "–")),
           kostenKurz(a.id, "orderkosten") ?? String(a.werte.orderkosten ?? "–"),
-          String(a.werte.etfSparplanKosten ?? "–"),
+          mitFussnote(a.id, "etfSparplanKosten", String(a.werte.etfSparplanKosten ?? "–")),
         ])}
       />
 

@@ -34,6 +34,8 @@ const NEU: Record<string, number> = {
 const MAILRUNDE_GRUEN = ["bunq", "finom", "holvi", "postbank", "deutsche-bank"];
 /** VG16 (30.11.2026): Kontist grün (Hilfe-Artikel vom 11.02.2026, Elias: „Der Beleg reicht“), Qonto je Plan (Starter und Basic grün, ab Smart rot). */
 const OFFENE = Object.keys(NEU).filter((h) => h !== "wise" && h !== "kontist" && h !== "qonto" && !MAILRUNDE_GRUEN.includes(h));
+/** VG17 (30.11.2026): Commerzbank nennt in der Mitteilung an Partner vom 20.11.2026 für Klassik und Premium 3,75 % p.a. Guthabenverzinsung: rot. Premium Plus und GründerAngebot bleiben offen. */
+const COMMERZ_ROT = ["commerzbank-klassikgeschaeftskonto", "commerzbank-premiumgeschaeftskonto"];
 const QONTO_GRUEN = ["qonto-starter", "qonto-basic"];
 /** VG3 KT Bank (23.11.2026): kein Tarif aus dem Finanzfluss-Vergleich, Werte von kt-bank.de. */
 const KT_HAUS = "kt-bank";
@@ -71,7 +73,8 @@ describe("Geschäftskonto: Daten", () => {
         const q = a.quellen?.[k];
         expect(q?.url, `${a.id} ${k}`).toMatch(/^https:\/\//);
         // VG12 (25.11.2026): Antworten aus der Mailrunde tragen ihr Datum.
-        expect(["23.11.2026", "25.11.2026", "26.11.2026", "27.11.2026", "30.11.2026"], `${a.id} ${k}`).toContain(q?.stand);
+        // VG17: Commerzbank-Mitteilung an Partner vom 20.11.2026.
+        expect(["20.11.2026", "23.11.2026", "25.11.2026", "26.11.2026", "27.11.2026", "30.11.2026"], `${a.id} ${k}`).toContain(q?.stand);
         // Ein gesetzter Wert (grün, rot) trägt ein wörtliches Zitat. Ein offener Wert nur, wo es etwas Wörtliches gibt.
         if (a.werte[k] !== "unbekannt") expect(q?.hinweis, `${a.id} ${k}`).toContain("„");
       }
@@ -99,7 +102,15 @@ describe("Geschäftskonto: Daten", () => {
   });
 
   it("stellt den Zins bei den 5 offenen Häusern auf offen (kein Urteil), bei Wise und den Qonto-Plänen ab Smart auf rot, nie auf grün", () => {
-    for (const a of geschaeftskontoVergleich.filter((x) => OFFENE.includes(x.haus!))) expect(a.werte.zinsfreiAbStart, a.id).toBe("unbekannt");
+    for (const a of geschaeftskontoVergleich.filter((x) => OFFENE.includes(x.haus!))) {
+      expect(a.werte.zinsfreiAbStart, a.id).toBe(COMMERZ_ROT.includes(a.id) ? "schlecht" : "unbekannt");
+    }
+    // VG17: Commerzbank Klassik und Premium rot, Beleg ist die Mitteilung des Anbieters an Partner vom 20.11.2026 (financeAds).
+    for (const id of COMMERZ_ROT) {
+      const q = geschaeftskontoVergleich.find((x) => x.id === id)!.quellen!.zinsfreiAbStart;
+      expect(q.stand, id).toBe("20.11.2026");
+      expect(q.hinweis, id).toContain("„Geschäftskonto Klassik, sowie Geschäftskonto Premium mit 3,75% p.a. Guthabenverzinsung (bisher 2,75% p.a. Guthabenverzinsung) - Aktionszeitraum/Laufzeit bis auf weiteres.“");
+    }
     for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "wise")) expect(a.werte.zinsfreiAbStart, a.id).toBe("schlecht");
     // VG16 (30.11.2026): Qonto Preisseite, Guthabenzinsen direkt auf dem Geschäftskonto ab Smart (Elias: „die Tarife sollen rot werden“), Starter und Basic ohne.
     for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "qonto")) expect(a.werte.zinsfreiAbStart, a.id).toBe(QONTO_GRUEN.includes(a.id) ? "gut" : "schlecht");
@@ -295,13 +306,13 @@ describe("Geschäftskonto: Rangfolge", () => {
     for (const b of r.gerankt) expect(b.note, b.anbieter.id).toBeGreaterThan(0);
   });
 
-  it("ordnet in drei Stufen: erst belegt ohne Zins (54: 29, KT GeschäftsKonto, VG12 bunq 4 und Finom 3, VG14 Holvi 4 und Postbank 4, VG16 Deutsche Bank 4, Kontist 3, Qonto Starter und Basic), dann offen (12), ganz hinten belegt mit Zins (Wise und Qonto ab Smart, 6)", () => {
+  it("ordnet in drei Stufen: erst belegt ohne Zins (54: 29, KT GeschäftsKonto, VG12 bunq 4 und Finom 3, VG14 Holvi 4 und Postbank 4, VG16 Deutsche Bank 4, Kontist 3, Qonto Starter und Basic), dann offen (10), ganz hinten belegt mit Zins (Wise, Qonto ab Smart und seit VG17 Commerzbank Klassik und Premium, 8)", () => {
     const r = rang(geschaeftskontoAnzeige);
     const stufen = r.gerankt.map((b) => stufe(b.anbieter));
     expect(stufen).toEqual([...stufen].sort((x, y) => x - y));
     expect(stufen.filter((x) => x === 0)).toHaveLength(54);
-    expect(stufen.filter((x) => x === 1)).toHaveLength(12);
-    expect(stufen.filter((x) => x === 2)).toHaveLength(6);
+    expect(stufen.filter((x) => x === 1)).toHaveLength(10);
+    expect(stufen.filter((x) => x === 2)).toHaveLength(8);
     expect(r.gerankt[71].anbieter.haus).toBe("wise");
     expect(r.gerankt[71].platz).toBe(72);
     // Innerhalb jeder Stufe steht die Liste nach Note.
@@ -424,9 +435,9 @@ describe("Geschäftskonto: Sätze zu Zinsen", () => {
     for (const s of ALLE_ZINS_SAETZE) expect(s).not.toMatch(/[–—]/);
   });
 
-  it("sagt bei den 12 offenen Tarifen neutral „Noch offen“ und nennt den Anbieter, ohne Urteil und ohne Gedankenstrich", () => {
+  it("sagt bei den 10 offenen Tarifen neutral „Noch offen“ und nennt den Anbieter, ohne Urteil und ohne Gedankenstrich", () => {
     const offene = geschaeftskontoAnzeige.filter((x) => x.werte.zinsfreiAbStart === "unbekannt");
-    expect(offene).toHaveLength(12);
+    expect(offene).toHaveLength(10);
     for (const a of offene) {
       const s = zinsHinweis("geschaeftskonto", a)!;
       expect(s, a.id).toMatch(/^Noch offen: Wir fragen bei .+ nach, ob das Konto ohne Zinsen läuft\./);
@@ -434,10 +445,16 @@ describe("Geschäftskonto: Sätze zu Zinsen", () => {
       expect(s, a.id).not.toMatch(/haram|halal|unerlaubt|verboten|[–—]/i);
     }
     for (const s of ALLE_OFFENEN_SAETZE) expect(s).not.toMatch(/[–—!]|Ticket|Gegenprobe|Chrome/i);
-    // Commerzbank: die Landingpage wirbt groß mit dem Tagesgeld, das steht im Satz, im Wortlaut.
-    const comm = zinsHinweis("geschaeftskonto", geschaeftskontoAnzeige.find((x) => x.id === "commerzbank-premiumgeschaeftskonto")!)!;
+    // Commerzbank Premium Plus (offen): die Landingpage wirbt groß mit dem Tagesgeld, das steht im Satz, im Wortlaut.
+    const comm = zinsHinweis("geschaeftskonto", geschaeftskontoAnzeige.find((x) => x.id === "commerzbank-premiumgeschaeftskonto-plus")!)!;
     expect(comm).toContain("„3,75% p.a. Guthabenszins“");
     expect(comm).toContain("Tagesgeldkonto");
+    // VG17: Commerzbank Klassik und Premium sind rot, der Satz nennt die Mitteilung vom 20.11.2026 und das Ende ganz hinten.
+    for (const id of COMMERZ_ROT) {
+      const rot = zinsHinweis("geschaeftskonto", geschaeftskontoAnzeige.find((x) => x.id === id)!)!;
+      expect(rot, id).toContain("3,75 % p.a. Guthabenverzinsung");
+      expect(rot, id).toContain("20.11.2026");
+    }
     // Postbank: seit VG14 schriftlich ohne Zins, das Zitat der Mail steht im Beleg.
     const pb = geschaeftskontoAnzeige.find((x) => x.id === "postbank-business-giro")!;
     expect(zinsHinweis("geschaeftskonto", pb)).toContain("verzinst dein Geschäftskonto nicht");
@@ -579,7 +596,8 @@ describe("Geschäftskonto: Reihenfolge nach VG16 (Elias, 30.11.2026: „erstmal 
       "n26-business-smart", "n26-business-standard", "vivid-business-free-start", "vivid-freelance-standard", "n26-business-go",
       "vivid-business-basic", "vivid-freelance-prime", "n26-business-metal", "accountable-geschaeftskonto", "grenke-business-professional",
     ]);
-    expect(r.gerankt.slice(66).map((b) => b.anbieter.haus).sort()).toEqual(["qonto", "qonto", "qonto", "qonto", "qonto", "wise"]);
-    for (const b of r.gerankt.slice(66)) expect(b.anbieter.werte.zinsfreiAbStart).toBe("schlecht");
+    // VG17: dazu Commerzbank Klassik und Premium (Mitteilung des Anbieters vom 20.11.2026: 3,75 % p.a. Guthabenverzinsung).
+    expect(r.gerankt.slice(64).map((b) => b.anbieter.haus).sort()).toEqual(["commerzbank", "commerzbank", "qonto", "qonto", "qonto", "qonto", "qonto", "wise"]);
+    for (const b of r.gerankt.slice(64)) expect(b.anbieter.werte.zinsfreiAbStart).toBe("schlecht");
   });
 });

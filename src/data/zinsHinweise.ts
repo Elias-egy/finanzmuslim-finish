@@ -304,6 +304,20 @@ const HAUS: Record<string, Eintrag> = {
 
 /** Ausnahme je Angebot, geht dem Haus vor. */
 const ANGEBOT: Record<string, Eintrag> = {
+  // VG17 (30.11.2026): Commerzbank-Mitteilung an Partner vom 20.11.2026 (financeAds): Geschäftskonto Klassik und Premium mit 3,75 % p.a.
+  // Guthabenverzinsung (Wortlaut in `quellen.zinsfreiAbStart`). Premium Plus und GründerAngebot bleiben offen (Haus-Satz oben).
+  "commerzbank-klassikgeschaeftskonto": {
+    geschaeftskonto: {
+      bei: "schlecht",
+      satz: "Laut Commerzbank gibt es auf dem Geschäftskonto Klassik 3,75 % p.a. Guthabenverzinsung (Mitteilung vom 20.11.2026). Das Konto steht deshalb ganz hinten.",
+    },
+  },
+  "commerzbank-premiumgeschaeftskonto": {
+    geschaeftskonto: {
+      bei: "schlecht",
+      satz: "Laut Commerzbank gibt es auf dem Geschäftskonto Premium 3,75 % p.a. Guthabenverzinsung (Mitteilung vom 20.11.2026). Das Konto steht deshalb ganz hinten.",
+    },
+  },
   // VG16 (30.11.2026): Qonto zahlt Guthabenzinsen erst ab dem Plan Smart (Qonto-Seite zu den Guthabenzinsen).
   "qonto-starter": { geschaeftskonto: gut("Im Plan Starter zahlt Qonto keine Guthabenzinsen. Bleib bei diesem Plan: Ab Smart laufen Zinsen auf dem Geschäftskonto.") },
   "qonto-basic": { geschaeftskonto: gut("Im Plan Basic zahlt Qonto keine Guthabenzinsen. Bleib bei diesem Plan: Ab Smart laufen Zinsen auf dem Geschäftskonto.") },
@@ -375,11 +389,15 @@ export const kreditSache = (
  * oben „200 € Prämie und 2,5% p.a. aufs Tagesgeld“; Bedingung der Prämie „Abschluss eines Top-Zinskontos (Tagesgeld)
  * bei gleichzeitigem Abschluss eines Top-Girokontos“; „Sie schließen das Tagesgeldkonto automatisch mit dem
  * Top-Girokonto ab“.
+ * VG17 (30.11.2026): Die 200-€-Willkommensprämie ist seit 23.11.2026 beendet (norisbank-Affiliate-Team über financeAds, Mail vom
+ * 20.11.2026, „Entfernt Hinweise auf die 200-€-Willkommensprämie aus euren Produktbeschreibungen, Vergleichsseiten und
+ * Werbemitteln“; Vault data/vergleiche-ausbau/vg17/mails/Spam-36.txt). Die Sätze nennen sie nicht mehr. Die 2,5 % aufs Tagesgeld
+ * sind mit Beleg vom 15.11.2026 gesetzt; ein neues Angebot ab 01.12.2026 ist noch nicht bekannt, die Landeseite danach neu lesen.
  */
 const LANDESEITE: Record<string, { lang: string; kurz: string }> = {
   "norisbank-top-girokonto": {
-    lang: "Auf der norisbank-Seite stehen oben 200 € Prämie und 2,5 % aufs Tagesgeld. Beides hängt am Tagesgeldkonto, das automatisch mit eröffnet wird: Zahl dort nichts ein.",
-    kurz: "200 € Prämie und 2,5 % gelten fürs Tagesgeld. Zahl dort nichts ein.",
+    lang: "Auf der norisbank-Seite steht oben ein Tagesgeld mit 2,5 %. Es hängt am Tagesgeldkonto, das automatisch mit eröffnet wird: Zahl dort nichts ein.",
+    kurz: "2,5 % gelten fürs Tagesgeld. Zahl dort nichts ein.",
   },
 };
 

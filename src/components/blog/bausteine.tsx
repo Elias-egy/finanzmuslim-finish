@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Check, ChevronDown, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
 import Aufruf from "@/components/Aufruf";
+import { FLATEX_RISIKO, istFlatexLink } from "@/data/flatexHinweise";
 
 /**
  * Bausteine aller Blogbeiträge im Aufbau von /blog/halal-etf (Elias SEO48, 04.11.2026: „beste Halal ETFs kannst du alles
@@ -371,6 +372,11 @@ export const AnbieterKasten = ({ titel, anbieter }: { titel: string; anbieter: A
             >
               Zum Angebot*
             </a>
+            {istFlatexLink(d.out) && (
+              <p className="text-[16px] leading-snug text-foreground" data-flatex-risiko>
+                {FLATEX_RISIKO}
+              </p>
+            )}
           </div>
         </div>
       ))}

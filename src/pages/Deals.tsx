@@ -7,6 +7,7 @@ import { brokerVergleich } from "@/data/brokerVergleich";
 import { girokontoVergleich } from "@/data/girokontoVergleich";
 import { kryptoVergleich } from "@/data/kryptoVergleich";
 import AnbieterLogo from "@/components/AnbieterLogo";
+import { FLATEX_RISIKO, istFlatexLink } from "@/data/flatexHinweise";
 import { Check, Copy, Gift, TicketPercent } from "lucide-react";
 
 /** Beworben wird nur, wer ab Start zinsfrei ist. Boni von anderen stehen nur neben ihrem Eintrag im Vergleich. */
@@ -93,13 +94,21 @@ const DealCard = ({ deal }: { deal: Deal }) => {
 
       {/* Bedingungen stehen beim Anbieter, nicht hier als graue Kleinschrift (Elias 06.11.2026, SEO63). */}
       {ctaUrl ? (
-        <Link
-          to={ctaUrl}
-          rel="sponsored nofollow"
-          className="mt-auto inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-base font-semibold text-primary-foreground hover:bg-primary-hover transition-colors min-h-[48px]"
-        >
-          Zum Angebot*
-        </Link>
+        <div className="mt-auto flex flex-col gap-2">
+          <Link
+            to={ctaUrl}
+            rel="sponsored nofollow"
+            className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-base font-semibold text-primary-foreground hover:bg-primary-hover transition-colors min-h-[48px]"
+          >
+            Zum Angebot*
+          </Link>
+          {/* flatex (financeAds, 30.11.2026): an jedem flatex-Knopf der Risikohinweis in Textgröße. */}
+          {istFlatexLink(ctaUrl) && (
+            <p className="text-base leading-snug text-foreground" data-flatex-risiko>
+              {FLATEX_RISIKO}
+            </p>
+          )}
+        </div>
       ) : (
         <Link
           to={BEREICHE.find((b) => b.id === deal.bereich)?.vergleich ?? "/vergleiche"}

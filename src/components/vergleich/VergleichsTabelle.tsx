@@ -14,6 +14,7 @@ import {
 } from "./VergleichsBausteine";
 import { hatEinzelheiten, type VergleichsSpalte, type VergleichsZeile } from "./vergleichTypen";
 import { istMindestens } from "@/lib/platzAnsicht";
+import { flatexWertHinweis } from "@/data/flatexHinweise";
 import { stilVon } from "./karteStil";
 
 /** Ansicht A3 (nur Localhost, `?ansicht=a3`): Farbe einer Zelle „So entsteht der Platz“. */
@@ -415,7 +416,7 @@ export const VergleichsTabelle = ({
                       ) : z.key === "__angebot" ? (
                         angebot(s)
                       ) : (
-                        <ZellInhalt wert={s.werte[z.key]} art={z.art} teilsText={z.teilsText} />
+                        <ZellInhalt wert={s.werte[z.key]} art={z.art} teilsText={z.teilsText} zusatz={flatexWertHinweis(s.id, z.key)} />
                       )}
                     </div>
                   ))}

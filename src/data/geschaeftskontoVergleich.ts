@@ -347,6 +347,21 @@ const commerzbank = (seite: string, kartenseite: string, kartenzitat: string | n
     : offen(COMMERZ_KONTEN, "Commerzbank Geschäftskonten", COMMERZ_OHNE_SEITE),
 });
 
+/**
+ * VG17 (30.11.2026): Das Commerzbank-Affiliate-Team schreibt seinen Partnern am 20.11.2026 über financeAds, dass das Geschäftskonto
+ * Klassik und das Geschäftskonto Premium mit 3,75 % p.a. Guthabenverzinsung laufen (vorher 2,75 %). Das ist der Beleg des Anbieters
+ * (Wortlaut im Vault unter data/vergleiche-ausbau/vg17/mails/Spam-31.txt): Das Guthaben auf diesen zwei Konten wird verzinst, also rot
+ * (Zinsen ab Start ohne Abschalten). Premium Plus und GründerAngebot nennt die Mail nicht, sie bleiben offen.
+ */
+const COMMERZ_ZINS_MAIL: Quelle = {
+  url: "https://www.financeads.net/partnerprogramme/commerzbank/",
+  stand: "20.11.2026",
+  anzeige: "Commerzbank, Mitteilung an Partner vom 20.11.2026",
+  hinweis:
+    "Mitteilung des Commerzbank-Affiliate-Teams an ihre Partner über financeAds vom 20.11.2026 („Commerzbank / 3,75% Guthabenverzinsung beim Geschäftskonto“): „Geschäftskonto Klassik, sowie Geschäftskonto Premium mit 3,75% p.a. Guthabenverzinsung (bisher 2,75% p.a. Guthabenverzinsung) - Aktionszeitraum/Laufzeit bis auf weiteres.“",
+};
+const commerzbankMitZins = (h: Halal): Halal => ({ ...h, zinsfreiAbStart: COMMERZ_ZINS_MAIL });
+
 const TARGO_PLV = "https://www.targobank.de/de/download/Preisubersicht.pdf";
 const TARGOBANK: Halal = {
   zinsfreiAbStart: offen(
@@ -870,8 +885,8 @@ const TARIFE: Tarif[] = [
   { id: "deutsche-bank-business-premiumkonto", haus: "deutsche-bank", name: "Deutsche Bank", produkt: "Business PremiumKonto", domain: "deutsche-bank.de", partner: "deutsche-bank-business", halal: deutscheBank(dbKarte("„Zwei Deutsche Bank Card Business (Debitkarte) und zwei BusinessCard (Kreditkarten) inklusive“")), karte: "gut", zeile: "Deutsche Bank Business PremiumKonto", kosten: ke({ f: 39.9, frei: 0, kb: 0.1, debit: 0, ab: e(0), ein: e(0), unter: 1, buch: HBCI5, sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
   { id: "deutsche-bank-gruenderkonto", haus: "deutsche-bank", name: "Deutsche Bank", produkt: "Gründerkonto", domain: "deutsche-bank.de", partner: "deutsche-bank-business", halal: deutscheBank(dbKarte("„Bis zu 2 Deutsche Bank Card Business (Debitkarte) inkl.“")), karte: "gut", zeile: "Deutsche Bank Gründerkonto", kosten: ke({ f: 24.9, frei: 0, kb: 0.2, debit: 0, ab: e(0), ein: e(0), unter: 0, buch: [...HBCI5, "eigenes Tool"], sich: "ja" }), kontofuehrungZusatz: "(im ersten Jahr 0 €)", fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
 
-  { id: "commerzbank-klassikgeschaeftskonto", haus: "commerzbank", name: "Commerzbank", produkt: "KlassikGeschäftskonto", domain: "commerzbank.de", halal: commerzbank(COMMERZ_KLASSIK, COMMERZ_KLASSIK, "„Girocard mit Visa-Funktion (Debitkarte)“"), zins: "unbekannt", karte: "gut", zeile: "Commerzbank KlassikGeschäftskonto", kosten: ke({ f: 15.9, frei: 10, kb: 0.2, debit: 5.9, ab: e(2.5), ein: e(2.5), unter: 0, buch: HBCI5, sich: "ja" }), kontofuehrungZusatz: "(im ersten Jahr 0 €)", fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
-  { id: "commerzbank-premiumgeschaeftskonto", haus: "commerzbank", name: "Commerzbank", produkt: "PremiumGeschäftskonto", domain: "commerzbank.de", halal: commerzbank(COMMERZ_PREMIUM, COMMERZ_KONTEN, "„Girocard mit Visa-Funktion (Debitkarte)“"), zins: "unbekannt", karte: "gut", zeile: "Commerzbank PremiumGeschäftskonto", kosten: ke({ f: 34.9, frei: 50, kb: 0.15, debit: 0, ab: e(2.5), ein: e(2.5), unter: 0, buch: HBCI5, sich: "ja" }), kontofuehrungZusatz: "(in den ersten 2 Jahren 8,90 €)", fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
+  { id: "commerzbank-klassikgeschaeftskonto", haus: "commerzbank", name: "Commerzbank", produkt: "KlassikGeschäftskonto", domain: "commerzbank.de", halal: commerzbankMitZins(commerzbank(COMMERZ_KLASSIK, COMMERZ_KLASSIK, "„Girocard mit Visa-Funktion (Debitkarte)“")), zins: "schlecht", karte: "gut", zeile: "Commerzbank KlassikGeschäftskonto", kosten: ke({ f: 15.9, frei: 10, kb: 0.2, debit: 5.9, ab: e(2.5), ein: e(2.5), unter: 0, buch: HBCI5, sich: "ja" }), kontofuehrungZusatz: "(im ersten Jahr 0 €)", fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
+  { id: "commerzbank-premiumgeschaeftskonto", haus: "commerzbank", name: "Commerzbank", produkt: "PremiumGeschäftskonto", domain: "commerzbank.de", halal: commerzbankMitZins(commerzbank(COMMERZ_PREMIUM, COMMERZ_KONTEN, "„Girocard mit Visa-Funktion (Debitkarte)“")), zins: "schlecht", karte: "gut", zeile: "Commerzbank PremiumGeschäftskonto", kosten: ke({ f: 34.9, frei: 50, kb: 0.15, debit: 0, ab: e(2.5), ein: e(2.5), unter: 0, buch: HBCI5, sich: "ja" }), kontofuehrungZusatz: "(in den ersten 2 Jahren 8,90 €)", fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
   { id: "commerzbank-premiumgeschaeftskonto-plus", haus: "commerzbank", name: "Commerzbank", produkt: "PremiumGeschäftskonto Plus", domain: "commerzbank.de", halal: commerzbank(COMMERZ_PREMIUM, COMMERZ_KONTEN, "„2 Girocards mit Visa-Funktion (Debitkarte)“"), zins: "unbekannt", karte: "gut", zeile: "Commerzbank PremiumGeschäftskonto Plus", kosten: ke({ f: 54.9, frei: 250, kb: 0.1, debit: 0, ab: e(0), ein: e(0), unter: 0, buch: HBCI5, sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
   { id: "commerzbank-gruenderangebot", haus: "commerzbank", name: "Commerzbank", produkt: "GründerAngebot", domain: "commerzbank.de", halal: commerzbank(COMMERZ_KONTEN, COMMERZ_KONTEN, null), zins: "unbekannt", dispo: "unbekannt", karte: "unbekannt", zeile: "Commerzbank GründerAngebot", kosten: ke({ f: 34.9, frei: 50, kb: 0.15, debit: 0, ab: e(2.5), ein: e(2.5), unter: 0, buch: HBCI5, sich: "ja" }), kontofuehrungZusatz: "(in den ersten 2 Jahren 8,90 €)", fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
 

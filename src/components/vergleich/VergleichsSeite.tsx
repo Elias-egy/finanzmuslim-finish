@@ -673,7 +673,8 @@ export const VergleichsSeite = ({
         <p className={`${BREIT} mt-6 text-[13px] text-muted-foreground`}>
           {quellenHinweis}
         </p>
-        <p className={`${BREIT} mt-2 text-[13px] text-muted-foreground`}>
+        {/* Depot-Vergleich (flatex, financeAds 30.11.2026): Hinweise mindestens so groß wie der Text darum (16 px, Textfarbe). */}
+        <p className={`${BREIT} mt-2 ${depot ? "text-[16px] leading-snug text-foreground" : "text-[13px] text-muted-foreground"}`}>
           * Mit Stern markierte Links sind Werbe- oder Affiliate-Links. Wenn du
           darüber ein Produkt abschließt, erhalte ich eine Provision. Für dich
           entstehen dadurch keine Mehrkosten.{" "}
@@ -731,7 +732,7 @@ export const VergleichsSeite = ({
         <WeitereVergleiche pfad={pfad} land={land} className={`${AM_ENDE} ${BREIT}`} />
 
         <p
-          className={`${AM_ENDE} ${BREIT} mt-12 text-[13px] leading-relaxed text-muted-foreground`}
+          className={`${AM_ENDE} ${BREIT} mt-12 leading-relaxed ${depot ? "text-[16px] text-foreground" : "text-[13px] text-muted-foreground"}`}
         >
           {schluss}
         </p>
