@@ -32,7 +32,7 @@ const NICHTS = "Du musst nichts einstellen.";
  */
 const offen = (haus: string, was: string): Hinweis => ({
   bei: "unbekannt",
-  satz: `Noch offen: Wir fragen bei ${haus} nach, ob das Konto ohne Zinsen läuft. ${was}`,
+  satz: `Noch offen: Wir fragen bei ${haus} nach, ob das Konto ohne Zinsen läuft. ${was} Der Platz kann sich nach der Antwort ändern.`,
 });
 const ohneZins = (konto: string) => gut(`Dein Guthaben auf dem ${konto} wird nicht verzinst. ${NICHTS}`);
 const nullProzent = (konto?: string) =>
@@ -229,17 +229,16 @@ const HAUS: Record<string, Eintrag> = {
     // VG14 (26.11.2026): Holvi Support schriftlich, keine Verzinsung auf dem Geschäftskonto.
     geschaeftskonto: gut("Holvi verzinst dein Geschäftskonto nicht. Rendite gibt es nur in einem Geldmarktfonds, den du selbst aktivieren müsstest: Lass ihn aus."),
   },
+  // VG16 (30.11.2026): Preisseite von Qonto, ab dem Plan Smart Guthabenzinsen direkt auf dem Geschäftskonto (Elias: rot). Starter und Basic: eigene Sätze unter `ANGEBOT`.
   qonto: {
-    geschaeftskonto: offen(
-      "Qonto",
-      "Der Rahmenvertrag sagt: „Ein positiver Saldo auf einem Girokonto des Kunden kann, wenn eine bestimmte Höhe überschritten wird, dazu führen, dass Qonto zusätzliche Kosten für die Kontoführung entstehen.“ Zinsen gibt es nur, wenn du selbst in einen Geldmarktfonds anlegst: Lege dort nichts an.",
-    ),
+    geschaeftskonto: {
+      bei: "schlecht",
+      satz: "Ab dem Plan Smart zahlt Qonto Guthabenzinsen direkt auf das Geschäftskonto. Du schaltest sie in der App ein, in diesem Plan bis zur Obergrenze des Plans.",
+    },
   },
+  // VG16 (30.11.2026): Hilfe-Center von Kontist, Artikel vom 11.02.2026: „Da bei Kontist by Shine keine Zinsen oder andere Kapitalerträge anfallen“.
   kontist: {
-    geschaeftskonto: offen(
-      "Kontist",
-      "Kontist und die Partnerbank Solaris nennen keinen Guthabenzins. Die Solaris schreibt ein Entgelt: „ein Verwahrentgelt i.H.v 0,5% p.a. auf die den Allgemeinen Freibetrag übersteigenden Einlagen“, bei Geschäftskunden ab 100.000 €.",
-    ),
+    geschaeftskonto: gut(`Kontist zahlt keine Zinsen auf dein Guthaben. ${NICHTS}`),
   },
   finom: {
     // VG12 (25.11.2026): Finom Support schriftlich, keine Zinsen auf dem normalen Geschäftskonto.
@@ -295,16 +294,19 @@ const HAUS: Record<string, Eintrag> = {
   /* Läuft ab Start, abschaltbar */
   wise: {
     ...dreiKategorien(abschaltbar("Wise zahlt ab dem Start jeden Monat Cashback auf dein Guthaben. Melde dich davon ab: Das geht jederzeit.")),
-    // Belegt mit Zins (Hilfe-Artikel, Wortlaut in `quellen.zinsfreiAbStart`). Ob es sich abschalten lässt, ist offen.
+    // Belegt mit Zins (Hilfe-Artikel und Mitteilung von Wise, Wortlaut in `quellen.zinsfreiAbStart`), automatisch angemeldet, Abmeldung jederzeit.
     geschaeftskonto: {
       bei: "schlecht",
-      satz: "Wise zahlt laut Hilfe-Artikel jeden Monat Cashback auf dein Guthaben in EUR, GBP und USD. Ob du es abschalten kannst, ist offen.",
+      satz: "Wise zahlt jeden Monat automatisch Cashback auf dein Guthaben in EUR, GBP und USD. Abmelden geht jederzeit.",
     },
   },
 };
 
 /** Ausnahme je Angebot, geht dem Haus vor. */
 const ANGEBOT: Record<string, Eintrag> = {
+  // VG16 (30.11.2026): Qonto zahlt Guthabenzinsen erst ab dem Plan Smart (Qonto-Seite zu den Guthabenzinsen).
+  "qonto-starter": { geschaeftskonto: gut("Im Plan Starter zahlt Qonto keine Guthabenzinsen. Bleib bei diesem Plan: Ab Smart laufen Zinsen auf dem Geschäftskonto.") },
+  "qonto-basic": { geschaeftskonto: gut("Im Plan Basic zahlt Qonto keine Guthabenzinsen. Bleib bei diesem Plan: Ab Smart laufen Zinsen auf dem Geschäftskonto.") },
   "bux-basic": gut(
     "BUX Basic hat 0 % Zinsen auf dein Guthaben. Bleib bei Basic: In BUX Plus und BUX Prime laufen Zinsen ab dem Start.",
   ),

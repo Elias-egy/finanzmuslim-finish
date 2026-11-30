@@ -579,7 +579,7 @@ const RUNDE_VG10: Record<string, Anfrage> = {
   ], naechsterSchritt: "Antwort abwarten; ohne Antwort am 02.12. (Erstmail 25.11.) oder 03.12. (26.11.) der andere Weg (MAILREGELN Abschnitt 5)." },
   "kontist": { anbieter: "Kontist", vorgaenge: [
     { datum: "26.11.2026", richtung: "raus", kanal: "Mail", adresse: "support@kontist.com", kern: "Mailrunde VG10: Zins und Dispo oder Kredit ab Eröffnung (Ja oder Nein). Betreff: finanzmuslim.com: eine kurze Frage an Kontist", von: "elias@finanzmuslim.com" },
-  ], naechsterSchritt: "Antwort abwarten; ohne Antwort am 02.12. (Erstmail 25.11.) oder 03.12. (26.11.) der andere Weg (MAILREGELN Abschnitt 5)." },
+  ], naechsterSchritt: "Zins und Dispo sind über das Hilfe-Center von Kontist belegt (Artikel vom 11.02.2026 und 01.07.2026, gelesen 30.11.2026), VG16. Keine Antwort mehr nötig, keine Nachfrage. Partnerweg (Impact) bleibt Sache der Partnerliste." },
   "luzerner-kantonalbank": { anbieter: "Luzerner Kantonalbank", vorgaenge: [
     { datum: "26.11.2026", richtung: "raus", kanal: "Mail", adresse: "info@lukb.ch", kern: "Mailrunde VG10: Zins und Dispo oder Kredit ab Eröffnung (Ja oder Nein); Kaufbarkeit je ISIN (IE000929U2U9, IE00B27YCN58, IE00BMYMHS24, XS2115336336) mit Sparplan; Partnerprogramm. Betreff: finanzmuslim.com: kurze Fragen an Luzerner Kantonalbank", von: "elias@finanzmuslim.com" },
   ], naechsterSchritt: "Antwort abwarten; ohne Antwort am 02.12. (Erstmail 25.11.) oder 03.12. (26.11.) der andere Weg (MAILREGELN Abschnitt 5)." },
@@ -626,7 +626,7 @@ const RUNDE_VG10: Record<string, Anfrage> = {
   ], naechsterSchritt: "Antwort abwarten; ohne Antwort am 02.12. (Erstmail 25.11.) oder 03.12. (26.11.) der andere Weg (MAILREGELN Abschnitt 5)." },
   "qonto": { anbieter: "Qonto", vorgaenge: [
     { datum: "26.11.2026", richtung: "raus", kanal: "Mail", adresse: "hallo@qonto.eu", kern: "Mailrunde VG10: Zins und Dispo oder Kredit ab Eröffnung (Ja oder Nein). Betreff: finanzmuslim.com: eine kurze Frage an Qonto", von: "elias@finanzmuslim.com" },
-  ], naechsterSchritt: "Antwort abwarten; ohne Antwort am 02.12. (Erstmail 25.11.) oder 03.12. (26.11.) der andere Weg (MAILREGELN Abschnitt 5)." },
+  ], naechsterSchritt: "Zins, Dispo und Karte sind über die Seiten von Qonto belegt (Preisseite, Guthabenzinsen, Firmenkarten, gelesen 30.11.2026), VG16. Keine Nachfrage zu Zins oder Karte nötig. Partnerzugang (affiliate@qonto.com) ist ein eigener Weg und bleibt offen." },
   "raiffeisen-oberosterreich-und-niederoste": { anbieter: "Raiffeisen OÖ (Börse Live, Bank Direkt)", vorgaenge: [
     { datum: "26.11.2026", richtung: "raus", kanal: "Mail", adresse: "service@bankdirekt.at", kern: "Mailrunde VG10: Zins und Dispo oder Kredit ab Eröffnung (Ja oder Nein); Kaufbarkeit je ISIN (IE000929U2U9, IE000LFC57H7, IE000UOXRAM8, IE00B27YCN58, IE00BMYMHS24, XS2115336336) mit Sparplan; Partnerprogramm. Betreff: finanzmuslim.com: kurze Fragen zu Börse Live und Bank Direkt", von: "elias@finanzmuslim.com" },
     { datum: "26.11.2026", richtung: "rein", kanal: "Mail", adresse: "kundenservice@raiffeisenbank.at", kern: "Automatische Eingangsbestätigung der Raiffeisenlandesbank NÖ-Wien. Es wird auf hohes Anfragevolumen und mögliche Verzögerung hingewiesen, inhaltlich wird nichts beantwortet. Beleg: ~/rebrand/data/vergleiche/belege/raiffeisen-oberosterreich-und-niederoste/2026-11-26-22884442.txt", automatisch: true },

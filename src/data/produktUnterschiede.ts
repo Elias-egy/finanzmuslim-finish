@@ -9,7 +9,7 @@
  * Vault `data/vervollstaendigung/fundstellen/M-unterschiede-*.md`.
  */
 /** Je Vergleich eine eigene Liste: Dieselbe Kennung gibt es als Depot und als Girokonto (`revolut-standard`, `vivid-standard`). */
-export type UnterschiedKategorie = "depot" | "girokonto" | "krypto";
+export type UnterschiedKategorie = "depot" | "girokonto" | "krypto" | "geschaeftskonto";
 
 export type ProduktUnterschied = {
   /** Die Frage, die der Kasten beantwortet, z. B. „Depot oder Pure Depot“. */
@@ -30,6 +30,7 @@ export const OHNE_UNTERSCHIED: Record<UnterschiedKategorie, Record<string, strin
       "Die Zelle nennt 7,90 € im Monat, die Gebührentabelle 9,90 € (7,90 € nur im Paket für 12 Monate): vivid/98-kontopreis-2026-09-27-gebuehren.txt Z. 11, 21-23, vivid/97-kontopreis-2026-09-27-prime.txt Z. 35",
   },
   krypto: {},
+  geschaeftskonto: {},
 };
 
 export const PRODUKT_UNTERSCHIEDE: Record<UnterschiedKategorie, Record<string, ProduktUnterschied>> = {
@@ -265,6 +266,335 @@ export const PRODUKT_UNTERSCHIEDE: Record<UnterschiedKategorie, Record<string, P
       titel: "Kraken Standard oder Pro",
       satz: "Du handelst an der Börse von Kraken und zahlst in der ersten Stufe höchstens 0,80 % je Order. Mit mehr Handelsvolumen sinkt der Satz.",
       beleg: "Vault raw/2026-10-13-krypto-gebuehrenseiten-anbieter.md Zeilen K5-K7 (kraken.com/de-de/features/fee-schedule, 13.10.2026)",
+    },
+  },
+  // Geschäftskonto (VG16, 30.11.2026): Je Tarif eines Hauses mit mehreren Tarifen, was ihn von den anderen unterscheidet. Die Werte stammen aus dem
+  // Finanzfluss-Vergleich Geschäftskonto (Stand 11.11.2026), dieselben wie in der Tabelle und in der Note. Gleiche Werte werden offen gesagt.
+  geschaeftskonto: {
+    "bunq-free-business": {
+      titel: "Die vier Konten von bunq",
+      satz: "Kostet nichts im Monat, jede Buchung kostet 0,13 €. Dazu: 3 Unterkonten, Bargeld abheben kostet 2,99 €, Bargeld einzahlen kostet 0,5 %.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „bunq Free Business“, Stand 11.11.2026",
+    },
+    "bunq-core-business": {
+      titel: "Die vier Konten von bunq",
+      satz: "Kostet 7,99 € im Monat, 250 Buchungen im Jahr sind frei, danach 0,13 €. Dazu: 5 Unterkonten, Bargeld abheben kostet 0,99 €, Bargeld einzahlen kostet nichts.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „bunq Core Business“, Stand 11.11.2026",
+    },
+    "bunq-pro-business": {
+      titel: "Die vier Konten von bunq",
+      satz: "Kostet 13,99 € im Monat, 250 Buchungen im Jahr sind frei, danach 0,13 €. Dazu: 25 Unterkonten, Bargeld abheben kostet nichts, Bargeld einzahlen kostet 0,5 %.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „bunq Pro Business“, Stand 11.11.2026",
+    },
+    "bunq-elite-business": {
+      titel: "Die vier Konten von bunq",
+      satz: "Kostet 23,99 € im Monat, 500 Buchungen im Jahr sind frei, danach 0,13 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „bunq Elite Business“, Stand 11.11.2026",
+    },
+    "commerzbank-klassikgeschaeftskonto": {
+      titel: "Die vier Konten von Commerzbank",
+      satz: "Kostet 15,90 € im Monat, im ersten Jahr 0 €, 10 Buchungen im Monat sind frei, danach 0,20 €. Dazu: die Debitkarte kostet 5,90 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Commerzbank KlassikGeschäftskonto“, Stand 11.11.2026",
+    },
+    "commerzbank-gruenderangebot": {
+      titel: "Die vier Konten von Commerzbank",
+      satz: "Kostet 34,90 € im Monat, in den ersten 2 Jahren 8,90 €, 50 Buchungen im Monat sind frei, danach 0,15 €. Sonst gleich wie PremiumGeschäftskonto.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Commerzbank GründerAngebot“, Stand 11.11.2026",
+    },
+    "commerzbank-premiumgeschaeftskonto": {
+      titel: "Die vier Konten von Commerzbank",
+      satz: "Kostet 34,90 € im Monat, in den ersten 2 Jahren 8,90 €, 50 Buchungen im Monat sind frei, danach 0,15 €. Sonst gleich wie GründerAngebot.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Commerzbank PremiumGeschäftskonto“, Stand 11.11.2026",
+    },
+    "commerzbank-premiumgeschaeftskonto-plus": {
+      titel: "Die vier Konten von Commerzbank",
+      satz: "Kostet 54,90 € im Monat, 250 Buchungen im Monat sind frei, danach 0,10 €. Dazu: Bargeld abheben kostet nichts, Bargeld einzahlen kostet nichts.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Commerzbank PremiumGeschäftskonto Plus“, Stand 11.11.2026",
+    },
+    "deutsche-bank-business-basickonto": {
+      titel: "Die vier Konten der Deutschen Bank",
+      satz: "Kostet 14,90 € im Monat, jede Buchung kostet 0,30 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Deutsche Bank Business BasicKonto“, Stand 11.11.2026",
+    },
+    "deutsche-bank-business-classickonto": {
+      titel: "Die vier Konten der Deutschen Bank",
+      satz: "Kostet 24,90 € im Monat, jede Buchung kostet 0,20 €. Sonst gleich wie Gründerkonto.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Deutsche Bank Business ClassicKonto“, Stand 11.11.2026",
+    },
+    "deutsche-bank-gruenderkonto": {
+      titel: "Die vier Konten der Deutschen Bank",
+      satz: "Kostet 24,90 € im Monat, im ersten Jahr 0 €, jede Buchung kostet 0,20 €. Sonst gleich wie Business ClassicKonto.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Deutsche Bank Gründerkonto“, Stand 11.11.2026",
+    },
+    "deutsche-bank-business-premiumkonto": {
+      titel: "Die vier Konten der Deutschen Bank",
+      satz: "Kostet 39,90 € im Monat, jede Buchung kostet 0,10 €. Dazu: ein Unterkonto.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Deutsche Bank Business PremiumKonto“, Stand 11.11.2026",
+    },
+    "finom-solo": {
+      titel: "Die drei Konten von Finom",
+      satz: "Kostet nichts im Monat, alle Buchungen sind frei. Dazu: die Debitkarte kostet 3 €, Bargeld abheben kostet 1 %, nur für Freiberufler und Gewerbe.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Finom Solo“, Stand 11.11.2026",
+    },
+    "finom-basic": {
+      titel: "Die drei Konten von Finom",
+      satz: "Kostet 10,71 € im Monat, alle Buchungen sind frei. Dazu: die Debitkarte ist dabei, Bargeld abheben kostet nichts.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Finom Basic“, Stand 11.11.2026",
+    },
+    "finom-smart": {
+      titel: "Die drei Konten von Finom",
+      satz: "Kostet 28,56 € im Monat, alle Buchungen sind frei. In den Kriterien dieses Vergleichs bietet es nicht mehr als Basic.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Finom Smart“, Stand 11.11.2026",
+    },
+    "fyrst-base": {
+      titel: "Die drei Konten von FYRST",
+      satz: "Kostet nichts im Monat, 50 Buchungen im Monat sind frei, danach 0,19 €. Dazu: keine Unterkonten, Bargeld einzahlen kostet 3 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „FYRST BASE“, Stand 11.11.2026",
+    },
+    "fyrst-complete": {
+      titel: "Die drei Konten von FYRST",
+      satz: "Kostet 10 € im Monat, 75 Buchungen im Monat sind frei, danach 0,08 €. Dazu: ein Unterkonto, Bargeld einzahlen kostet 2,50 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Fyrst Complete (Gründerkonto)“, Stand 11.11.2026",
+    },
+    "fyrst-premium": {
+      titel: "Die drei Konten von FYRST",
+      satz: "Kostet 24 € im Monat, jede Buchung kostet 0,04 €. Dazu: 5 Unterkonten.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Fyrst Premium“, Stand 11.11.2026",
+    },
+    "grenke-business": {
+      titel: "Die drei Konten von Grenke",
+      satz: "Kostet nichts im Monat, 50 Buchungen im Monat sind frei, danach 0,10 €. Dazu: keine Debitkarte, Bargeld abheben geht nicht, nur für Freiberufler und Gewerbe.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Grenke Business“, Stand 11.11.2026",
+    },
+    "grenke-business-professional": {
+      titel: "Die drei Konten von Grenke",
+      satz: "Kostet 7,90 € im Monat, 100 Buchungen im Monat sind frei, danach 0,10 €. Dazu: die Debitkarte ist dabei, Bargeld abheben kostet an fremden Automaten eine Gebühr.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Grenke Business Professional“, Stand 11.11.2026",
+    },
+    "grenke-business-premium": {
+      titel: "Die drei Konten von Grenke",
+      satz: "Kostet 14,90 € im Monat, 200 Buchungen im Monat sind frei, danach 0,10 €. In den Kriterien dieses Vergleichs bietet es nicht mehr als Business Professional.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Grenke Business Premium“, Stand 11.11.2026",
+    },
+    "holvi-flex": {
+      titel: "Die vier Konten von Holvi",
+      satz: "Kostet nichts im Monat, jede Buchung kostet 0,25 €. Dazu: keine Unterkonten, Bargeld einzahlen geht nicht.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Holvi Flex“, Stand 11.11.2026",
+    },
+    "holvi-lite": {
+      titel: "Die vier Konten von Holvi",
+      satz: "Kostet 5,36 € im Monat, 100 Buchungen im Monat sind frei, danach 0,25 €. Dazu: 2 Unterkonten, Bargeld einzahlen kostet 2,5 %.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Holvi Lite“, Stand 11.11.2026",
+    },
+    "holvi-pro": {
+      titel: "Die vier Konten von Holvi",
+      satz: "Kostet 10,71 € im Monat, alle Buchungen sind frei. Dazu: 5 Unterkonten, Bargeld abheben kostet 2 %, Bargeld einzahlen kostet 2 %.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Holvi Pro“, Stand 11.11.2026",
+    },
+    "holvi-business": {
+      titel: "Die vier Konten von Holvi",
+      satz: "Kostet 70,21 € im Monat, alle Buchungen sind frei. Dazu: 15 Unterkonten, Bargeld abheben kostet nichts.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Holvi Business“, Stand 11.11.2026",
+    },
+    "ing-geschaeftskonto-s": {
+      titel: "Die drei Konten von ING",
+      satz: "Kostet nichts im Monat, jede Buchung kostet 0,30 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „ING Geschäftskonto Tarif S“, Stand 11.11.2026",
+    },
+    "ing-geschaeftskonto-m": {
+      titel: "Die drei Konten von ING",
+      satz: "Kostet 4,90 € im Monat, jede Buchung kostet 0,20 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „ING Geschäftskonto Tarif M“, Stand 11.11.2026",
+    },
+    "ing-geschaeftskonto-l": {
+      titel: "Die drei Konten von ING",
+      satz: "Kostet 14,90 € im Monat, jede Buchung kostet 0,10 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „ING Geschäftskonto Tarif L“, Stand 11.11.2026",
+    },
+    "kontist-free": {
+      titel: "Die drei Konten von Kontist",
+      satz: "Kostet nichts im Monat, 5 Buchungen im Monat sind frei, danach 0,40 €. Dazu: keine Unterkonten.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Kontist Free“, Stand 11.11.2026",
+    },
+    "kontist-start": {
+      titel: "Die drei Konten von Kontist",
+      satz: "Kostet 13,09 € im Monat, 30 Buchungen im Monat sind frei, danach 0,40 €. Dazu: 3 Unterkonten.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Kontist Start“, Stand 11.11.2026",
+    },
+    "kontist-plus": {
+      titel: "Die drei Konten von Kontist",
+      satz: "Kostet 29,75 € im Monat, 100 Buchungen im Monat sind frei, danach 0,40 €. Dazu: 5 Unterkonten.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Kontist Plus“, Stand 11.11.2026",
+    },
+    "lexware-solo": {
+      titel: "Die zwei Konten von Lexware",
+      satz: "Kostet 21,18 € im Monat mit Lexware Office, alle Buchungen sind frei. Dazu: 2 Unterkonten.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Lexware Solo“, Stand 11.11.2026",
+    },
+    "lexware-plus": {
+      titel: "Die zwei Konten von Lexware",
+      satz: "Kostet 33,08 € im Monat mit Lexware Office, alle Buchungen sind frei. Dazu: 4 Unterkonten.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Lexware Plus“, Stand 11.11.2026",
+    },
+    "n26-business-standard": {
+      titel: "Die vier Konten von N26",
+      satz: "Kostet nichts im Monat, alle Buchungen sind frei. Dazu: keine Unterkonten, 2 Bargeldabhebungen im Monat sind frei.",
+      beleg: "N26 Preisliste (Version 4.5, 19.11.2026, https://docs.n26.com/legal/01+DE/01+Account/de/13account-pricelist-de.pdf), Finanzfluss-Vergleich Geschäftskonto Stand 11.11.2026",
+    },
+    "n26-business-smart": {
+      titel: "Die vier Konten von N26",
+      satz: "Kostet 4,90 € im Monat, alle Buchungen sind frei. Dazu: 10 Unterkonten, 3 Bargeldabhebungen im Monat sind frei und eine physische Mastercard.",
+      beleg: "N26 Preisliste (Version 4.5, 19.11.2026, https://docs.n26.com/legal/01+DE/01+Account/de/13account-pricelist-de.pdf), Finanzfluss-Vergleich Geschäftskonto Stand 11.11.2026",
+    },
+    "n26-business-go": {
+      titel: "Die vier Konten von N26",
+      satz: "Kostet 9,90 € im Monat, alle Buchungen sind frei. Dazu: 10 Unterkonten und 5 Bargeldabhebungen im Monat frei.",
+      beleg: "N26 Preisliste (Version 4.5, 19.11.2026, https://docs.n26.com/legal/01+DE/01+Account/de/13account-pricelist-de.pdf), Finanzfluss-Vergleich Geschäftskonto Stand 11.11.2026",
+    },
+    "n26-business-metal": {
+      titel: "Die vier Konten von N26",
+      satz: "Kostet 16,90 € im Monat, alle Buchungen sind frei. Dazu: 10 Unterkonten, 8 Bargeldabhebungen im Monat frei und 0,5 % Cashback auf Kartenzahlungen.",
+      beleg: "N26 Preisliste (Version 4.5, 19.11.2026, https://docs.n26.com/legal/01+DE/01+Account/de/13account-pricelist-de.pdf), Finanzfluss-Vergleich Geschäftskonto Stand 11.11.2026",
+    },
+    "postbank-business-giro": {
+      titel: "Die vier Konten von Postbank",
+      satz: "Kostet 12,90 € im Monat, jede Buchung kostet 0,28 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Postbank Business Giro“, Stand 11.11.2026",
+    },
+    "postbank-business-giro-aktiv": {
+      titel: "Die vier Konten von Postbank",
+      satz: "Kostet 16,90 € im Monat, jede Buchung kostet 0,22 €. Sonst gleich wie Gründerkonto.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Postbank Business Giro aktiv“, Stand 11.11.2026",
+    },
+    "postbank-gruenderkonto": {
+      titel: "Die vier Konten von Postbank",
+      satz: "Kostet 16,90 € im Monat, im ersten Jahr 0 €, jede Buchung kostet 0,22 €. Sonst gleich wie Business Giro aktiv.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Postbank Gründerkonto“, Stand 11.11.2026",
+    },
+    "postbank-business-giro-aktiv-plus": {
+      titel: "Die vier Konten von Postbank",
+      satz: "Kostet 24,90 € im Monat, jede Buchung kostet 0,12 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Postbank Business Giro aktiv plus“, Stand 11.11.2026",
+    },
+    "qonto-starter": {
+      titel: "Die sieben Konten von Qonto",
+      satz: "Kostet nichts im Monat, 5 Buchungen im Monat sind frei, danach 0,20 €. Dazu: die Debitkarte kostet 5 €, nur für Freiberufler und Gewerbe.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Qonto Starter“, Stand 11.11.2026",
+    },
+    "qonto-basic": {
+      titel: "Die sieben Konten von Qonto",
+      satz: "Kostet 10,71 € im Monat, 30 Buchungen im Monat sind frei, danach 0,20 €. Dazu: die Debitkarte ist dabei, nur für Freiberufler und Gewerbe.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Qonto Basic“, Stand 11.11.2026",
+    },
+    "qonto-smart": {
+      titel: "Die sieben Konten von Qonto",
+      satz: "Kostet 22,61 € im Monat, 60 Buchungen im Monat sind frei, danach 0,20 €. Dazu: ein Unterkonto.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Qonto Smart“, Stand 11.11.2026",
+    },
+    "qonto-premium": {
+      titel: "Die sieben Konten von Qonto",
+      satz: "Kostet 46,41 € im Monat, 200 Buchungen im Monat sind frei, danach 0,10 €. Dazu: 4 Unterkonten.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Qonto Premium“, Stand 11.11.2026",
+    },
+    "qonto-essential": {
+      titel: "Die sieben Konten von Qonto",
+      satz: "Kostet 58,31 € im Monat, 150 Buchungen im Monat sind frei, danach 0,15 €. Dazu: 9 Unterkonten.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Qonto Essential“, Stand 11.11.2026",
+    },
+    "qonto-business": {
+      titel: "Die sieben Konten von Qonto",
+      satz: "Kostet 117,81 € im Monat, 500 Buchungen im Monat sind frei, danach 0,15 €. Dazu: 29 Unterkonten; in den Kriterien dieses Vergleichs bietet es nicht mehr als Essential.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Qonto Business“, Stand 11.11.2026",
+    },
+    "qonto-enterprise": {
+      titel: "Die sieben Konten von Qonto",
+      satz: "Kostet 236,81 € im Monat, 10.000 Buchungen im Monat sind frei, danach 0,10 €. Dazu: 99 Unterkonten.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Qonto Enterprise“, Stand 11.11.2026",
+    },
+    "revolut-business-basic": {
+      titel: "Die drei Konten von Revolut",
+      satz: "Kostet 10 € im Monat, 10 Buchungen im Monat sind frei, danach 0,20 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Revolut Business Basic“, Stand 11.11.2026",
+    },
+    "revolut-business-grow": {
+      titel: "Die drei Konten von Revolut",
+      satz: "Kostet 30 € im Monat, 100 Buchungen im Monat sind frei, danach 0,20 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Revolut Business Grow“, Stand 11.11.2026",
+    },
+    "revolut-business-scale": {
+      titel: "Die drei Konten von Revolut",
+      satz: "Kostet 90 € im Monat, 1.000 Buchungen im Monat sind frei, danach 0,20 €. In den Kriterien dieses Vergleichs bietet es nicht mehr als Business Grow.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Revolut Business Scale“, Stand 11.11.2026",
+    },
+    "targobank-business-konto-plus": {
+      titel: "Die drei Konten von Targobank",
+      satz: "Kostet 9,90 € im Monat, jede Buchung kostet 0,20 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Targobank Business-Konto Plus“, Stand 11.11.2026",
+    },
+    "targobank-business-konto-komfort": {
+      titel: "Die drei Konten von Targobank",
+      satz: "Kostet 14,90 € im Monat, 30 Buchungen im Monat sind frei, danach 0,15 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Targobank Business-Konto Komfort“, Stand 11.11.2026",
+    },
+    "targobank-business-konto-premium": {
+      titel: "Die drei Konten von Targobank",
+      satz: "Kostet 26,90 € im Monat, 75 Buchungen im Monat sind frei, danach 0,10 €.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Targobank Business-Konto Premium“, Stand 11.11.2026",
+    },
+    "tide-lite": {
+      titel: "Die zwei Konten von Tide",
+      satz: "Kostet nichts im Monat, 5 Buchungen im Monat sind frei, danach 0,20 €. Dazu: keine Unterkonten.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Tide Geschäftskonto“, Stand 11.11.2026",
+    },
+    "tide-smart": {
+      titel: "Die zwei Konten von Tide",
+      satz: "Kostet 9,99 € im Monat, 75 Buchungen im Monat sind frei, danach 0,20 €. Dazu: 5 Unterkonten.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Tide Smart Plan“, Stand 11.11.2026",
+    },
+    "vivid-business-free-start": {
+      titel: "Die neun Konten von Vivid",
+      satz: "Kostet nichts im Monat, alle Buchungen sind frei. Sonst gleich wie Freelance Standard, aber nur für Gesellschaften wie GbR, UG und GmbH.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Vivid Business Free Start“, Stand 11.11.2026",
+    },
+    "vivid-freelance-standard": {
+      titel: "Die neun Konten von Vivid",
+      satz: "Kostet nichts im Monat, alle Buchungen sind frei. Sonst gleich wie Business Free Start, aber nur für Freiberufler und Gewerbe.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Vivid Freelance Standard“, Stand 11.11.2026",
+    },
+    "vivid-business-basic": {
+      titel: "Die neun Konten von Vivid",
+      satz: "Kostet 8,21 € im Monat, alle Buchungen sind frei. Dazu: nur für Gesellschaften wie GbR, UG und GmbH; in den Kriterien dieses Vergleichs bietet es nicht mehr als Business Free Start.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Vivid Business Basic“, Stand 11.11.2026",
+    },
+    "vivid-freelance-prime": {
+      titel: "Die neun Konten von Vivid",
+      satz: "Kostet 8,21 € im Monat, alle Buchungen sind frei. Dazu: nur für Freiberufler und Gewerbe; in den Kriterien dieses Vergleichs bietet es nicht mehr als Freelance Standard.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Vivid Freelance Prime“, Stand 11.11.2026",
+    },
+    "vivid-business-pro": {
+      titel: "Die neun Konten von Vivid",
+      satz: "Kostet 22,49 € im Monat, alle Buchungen sind frei. Dazu: nur für Gesellschaften wie GbR, UG und GmbH; in den Kriterien dieses Vergleichs bietet es nicht mehr als Business Basic.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Vivid Business Pro“, Stand 11.11.2026",
+    },
+    "vivid-freelance-pro": {
+      titel: "Die neun Konten von Vivid",
+      satz: "Kostet 22,49 € im Monat, alle Buchungen sind frei. Dazu: nur für Freiberufler und Gewerbe; in den Kriterien dieses Vergleichs bietet es nicht mehr als Freelance Prime.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Vivid Freelance Pro“, Stand 11.11.2026",
+    },
+    "vivid-freelance-pro-plus": {
+      titel: "Die neun Konten von Vivid",
+      satz: "Kostet 48,79 € im Monat, alle Buchungen sind frei. Dazu: nur für Freiberufler und Gewerbe; in den Kriterien dieses Vergleichs bietet es nicht mehr als Freelance Pro.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Vivid Freelance Pro+“, Stand 11.11.2026",
+    },
+    "vivid-business-enterprise": {
+      titel: "Die neun Konten von Vivid",
+      satz: "Kostet 94,01 € im Monat, alle Buchungen sind frei. Dazu: Bargeld abheben kostet 1 %, nur für Gesellschaften wie GbR, UG und GmbH; in den Kriterien dieses Vergleichs bietet es nicht mehr als Business Pro.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Vivid Business Enterprise“, Stand 11.11.2026",
+    },
+    "vivid-business-enterprise-plus": {
+      titel: "Die neun Konten von Vivid",
+      satz: "Kostet 296,31 € im Monat, alle Buchungen sind frei. Dazu: Bargeld abheben kostet nichts, nur für Gesellschaften wie GbR, UG und GmbH; in den Kriterien dieses Vergleichs bietet es nicht mehr als Business Pro.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Vivid Business Enterprise+“, Stand 11.11.2026",
     },
   },
 };
