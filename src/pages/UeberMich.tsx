@@ -67,7 +67,9 @@ const UeberMich = () => (
         <img
           src={portrait}
           alt="Elias El-Gendy, Gründer von finanzmuslim"
-          className="mx-auto aspect-[4/5] w-full max-w-[240px] rounded-lg object-cover md:max-w-none"
+          width={720}
+          height={900}
+          className="mx-auto aspect-[4/5] h-auto w-full max-w-[240px] rounded-lg object-cover md:max-w-none"
         />
         <div>
           <span className="badge-note">Über mich</span>

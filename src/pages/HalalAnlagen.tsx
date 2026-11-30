@@ -21,6 +21,7 @@ import {
 } from "@/lib/kurse";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { anlageSchluessel, halalAnlagen, type Anlage } from "@/data/halalAnlagen";
+import { suchname } from "@/data/anlageSuchname";
 import { regionFuer } from "@/data/anlageRegion";
 import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 import { inGruppen, type Gruppe } from "@/lib/anlageGruppen";
@@ -91,7 +92,8 @@ const Karte = ({ a, zeitraum, gruppe }: { a: Anlage; zeitraum: ZeitraumWert; gru
       <Link to={`/halal-anlagen/${a.slug}`} className="flex items-center gap-3">
         <AnlageLogo a={a} />
         <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-semibold text-foreground">{a.name}</span>
+          {/* SEO92, Plan 3.4: Ankertext ist der Suchname der Anlage (Ahrefs), nicht der Datenname. */}
+          <span className="block text-[15px] font-semibold text-foreground">{suchname(a)}</span>
           <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">
             {a.kuerzel ?? a.isin}
           </span>
@@ -226,7 +228,7 @@ const HalalAnlagen = () => {
             itemListElement: halalAnlagen.map((a, i) => ({
               "@type": "ListItem",
               position: i + 1,
-              name: a.name,
+              name: suchname(a),
               url: `https://finanzmuslim.com/halal-anlagen/${a.slug}`,
             })),
           },
@@ -384,7 +386,7 @@ const HalalAnlagen = () => {
                                 onClick={(e) => e.stopPropagation()}
                                 className="block text-[15px] font-semibold text-foreground hover:text-primary"
                               >
-                                {a.name}
+                                {suchname(a)}
                               </Link>
                               <p className="mt-0.5 text-[13px] text-muted-foreground">
                                 {a.kuerzel ?? a.isin}
@@ -445,6 +447,29 @@ const HalalAnlagen = () => {
 
           </>
         )}
+
+        {/* SEO92, Plan 3.1 und 3.6: Die Frage, die der Katalog-Suche („aktien katalog die man nach dem islam kaufen kann“, Search Console
+            Platz 9 für den Hub) entspricht. Kurze Antwort, Zahl je Gruppe aus den Daten, nichts hart geschrieben. Steht unter der Liste,
+            damit die erste Anlage auf dem Handy früh im Bild bleibt. */}
+        <section className="mt-10 rounded-lg border border-border bg-card p-6 md:p-8" aria-labelledby="welche-anlagen">
+          <h2 id="welche-anlagen" className="text-xl font-bold text-foreground">
+            Welche Anlagen kann ich als Muslim kaufen?
+          </h2>
+          <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
+            Hier stehen {halalAnlagen.length} Anlagen, zu denen wir einen Nachweis gefunden haben. Nach Art sortiert:
+          </p>
+          <ul className="mt-3 grid max-w-3xl gap-2 sm:grid-cols-2" data-testid="anlagen-je-gruppe">
+            {inGruppen(halalAnlagen).map(({ gruppe, anlagen }) => (
+              <li
+                key={gruppe.key}
+                className="flex items-baseline justify-between gap-3 rounded-lg border border-border px-4 py-3 text-[16px]"
+              >
+                <span className="font-semibold text-foreground">{gruppe.titel}</span>
+                <span className="text-muted-foreground">{anlagen.length}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* Woher die Renditen kommen */}
         <section className="mt-8 rounded-lg border border-border bg-card p-6 md:p-8">

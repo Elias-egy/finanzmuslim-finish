@@ -2,6 +2,12 @@ import { halalAnlagen, type Anlage } from "@/data/halalAnlagen";
 import { NACHWEIS } from "@/data/anlagenNachweis";
 import { ANLAGEN_KAUFBAR, type AnlageKaufbar } from "@/data/anlagenKaufbar";
 import { depotAnzeige } from "@/data/anzeige/depot";
+import { SUCHNAME } from "@/data/anlageSuchname";
+import { kennungFuer } from "@/data/anlageKennungen";
+import { sparplanBei } from "@/data/anlageKaufTabelle";
+import { ROYAL_MINT, ROYAL_MINT_SPARPLAN } from "@/data/royalMint";
+
+export { suchname } from "@/data/anlageSuchname";
 
 /**
  * Titel, H1, Meta, Antwortsatz, FAQ und Verknüpfungen der Anlage-Detailseiten (RN19).
@@ -72,17 +78,7 @@ const kuerzen = (kandidaten: string[], min: number, max: number): string => {
  * (Allgemeinwort mit Kurs-Absicht, gewinnbar ist nur die Frage), Bitcoin (eigener Beitrag), BNP (Nachweis nur 2020).
  * Bericht ~/.claude/handoffs/seo90-setup/a-anlagen-titel.md; Guide D4, D26, D49.
  */
-const SUCHNAME: Record<string, string> = {
-  "ishares-msci-world-islamic": "iShares MSCI World Islamic ETF",
-  "ishares-msci-usa-islamic": "iShares MSCI USA Islamic ETF",
-  "ishares-usd-sukuk-ucits-etf": "iShares USD Sukuk ETF",
-  "royal-mint-responsibly-sourced-physical-gold": "Royal Mint Physical Gold",
-  "invesco-msci-acwi-islamic-m-series": "Invesco MSCI ACWI Islamic ETF",
-  "hanetf-saturna-al-kawthar-global-focused-equity": "HANetf Saturna Al-Kawthar ETF",
-  "franklin-shariah-technology-fund-a-acc-usd": "Franklin Shariah Technology Fund",
-  "hsbc-msci-emerging-markets-islamic-screened-capped": "HSBC MSCI Emerging Markets Islamic",
-  "invesco-dow-jones-islamic-global-developed-markets": "Invesco Dow Jones Islamic Global Developed",
-};
+// Die Tabelle SUCHNAME steht in anlageSuchname.ts, damit auch der Hub sie lesen kann, ohne diese Datei samt Depot-Daten zu laden.
 
 /** Name in der H1, wo die gesuchte Schreibweise vom Datennamen abweicht. */
 const H1NAME: Record<string, string> = {
@@ -232,7 +228,12 @@ export const faqFuer = (a: Anlage): FaqEintrag[] => {
     faq.push({ q: `Was kostet ${a.name} im Jahr?`, a: `Die laufenden Kosten betragen ${a.kostenLabel} pro Jahr.` });
   }
   if (a.isin) {
-    faq.push({ q: `Welche ISIN hat ${a.name}?`, a: `Die ISIN lautet ${a.isin}.` });
+    // SEO92: Die WKN steht neben der ISIN, nur wo die Daten sie haben (anlageKennungen.ts); Finanzfluss beantwortet beides in einer Frage.
+    const wkn = kennungFuer(a.isin)?.wkn;
+    faq.push({
+      q: wkn ? `Welche ISIN und WKN hat ${a.name}?` : `Welche ISIN hat ${a.name}?`,
+      a: wkn ? `Die ISIN lautet ${a.isin}, die WKN ${wkn}.` : `Die ISIN lautet ${a.isin}.`,
+    });
   }
   const kaufbar = a.isin ? ANLAGEN_KAUFBAR[a.isin] : undefined;
   if (kaufbar && kaufbar.kaufbar.length > 0) {
@@ -248,7 +249,46 @@ export const faqFuer = (a: Anlage): FaqEintrag[] => {
       a: `Laut Wertpapiersuche oder Produktliste ist sie bei ${kaufbar.kaufbar.length} ${kaufbar.kaufbar.length === 1 ? "Anbieter" : "Anbietern"} kaufbar.${zinsen} Die ganze Liste steht im Abschnitt Kaufen. Nicht bei jedem Anbieter haben wir die Kaufbarkeit geprüft.`,
     });
   }
+  // SEO92, Plan 3.3 Punkt 8: die drei Fragen, die Finanzfluss je Anlage beantwortet, Antworten nur aus den Daten der Anlage.
+  if (!istKrypto(a) && a.ertrag) {
+    faq.push({
+      q: `Schüttet ${a.name} aus?`,
+      a:
+        a.ertrag === "ausschuettend"
+          ? `Ja, ${a.ertragDetail ?? "ausschüttend"}. ${ERTRAG_ERKLAERUNG.ausschuettend}.`
+          : `Nein, ${a.ertragDetail ?? "thesaurierend"}. ${ERTRAG_ERKLAERUNG.thesaurierend}.`,
+    });
+  }
+  if (!istKrypto(a) && a.groesse) {
+    faq.push({
+      q: `Wie hoch ist das Fondsvolumen von ${a.name}?`,
+      a: `Das Fondsvolumen beträgt ${a.groesse}${a.groesseStand ? ` (${a.groesseStand})` : ""}.`,
+    });
+  }
+  if (kaufbar && kaufbar.kaufbar.length > 0) {
+    faq.push({ q: `Wo gibt es einen Sparplan auf ${a.name}?`, a: sparplanAntwort(a, kaufbar) });
+  }
   return faq;
+};
+
+/** Was die Ertragsverwendung bedeutet, ein Satz je Art. Steht auf der Anlage-Seite bei den Basisinfos und in der FAQ. */
+export const ERTRAG_ERKLAERUNG = {
+  thesaurierend: "Gewinne bleiben im Fonds und werden wieder angelegt",
+  ausschuettend: "Gewinne werden dir aufs Konto ausgezahlt",
+} as const;
+
+/**
+ * Antwort auf „Wo gibt es einen Sparplan auf …?“. Nennt nur Anbieter, bei denen ein Portal (Finanzfluss, justETF, finanzen.net, Finanztip) den
+ * Sparplan auf genau diese Anlage nennt (Kaufbar-Liste, belegart „portal“; beim Royal Mint dazu `ROYAL_MINT_SPARPLAN`). Wo keine solche Angabe
+ * vorliegt, steht das als offen da, nicht als „gibt es nicht“ (Leser-Skill: eine Lücke erscheint nie als Tatsache).
+ */
+const sparplanAntwort = (a: Anlage, kaufbar: AnlageKaufbar): string => {
+  const namen = [...new Set([...sparplanBei(kaufbar), ...(a.isin === ROYAL_MINT ? ROYAL_MINT_SPARPLAN : [])])];
+  if (namen.length > 0) {
+    return `Einen Sparplan auf ${a.name} gibt es laut großen Vergleichsportalen bei ${namen.join(", ")}. Bei den übrigen Anbietern haben wir den Sparplan nicht einzeln geprüft. Alle Anbieter stehen im Abschnitt Kaufen.`;
+  }
+  const n = kaufbar.kaufbar.length;
+  return `Eine Angabe zum Sparplan auf ${a.name} haben wir noch nicht. Kaufen kannst du sie bei ${n} ${n === 1 ? "Anbieter" : "Anbietern"}, die Liste steht im Abschnitt Kaufen.`;
 };
 
 /**

@@ -10,6 +10,9 @@ const v = vorlageBySlug("baraka-blocker")!;
 const BarakaBlocker = () => (
   <>
     <Seo
+      /* SEO92: Freebie bei Google aus (Regelbuch seo-und-blog „Freebies bei Google aus“, 31.10.; Elias 30.11. zum Guide); Links zählen weiter. */
+      noindex
+      noindexFolgen
       title="Zehn Dinge, die deiner Baraka im Weg stehen | finanzmuslim"
       description="Zehn belegte Rizq-Blocker aus Quran und Sunnah, mit Fundstelle und dem, was stattdessen geht. Nicht mehr bekommen, sondern weniger verlieren."
       path="/vorlagen/baraka-blocker"

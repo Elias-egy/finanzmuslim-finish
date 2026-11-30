@@ -2,7 +2,8 @@ import { useState, type ReactNode } from "react";
 import { ArrowRight, Search, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import eliasAutor from "@/assets/elias-autor.webp";
-import Seo, { LINKEDIN_ELIAS, vergleichJsonLd } from "@/components/Seo";
+import Seo, { vergleichJsonLd } from "@/components/Seo";
+import { AUTOR_KASTEN, AutorZeile } from "@/components/vergleich/AutorZeile";
 import {
   Accordion,
   AccordionContent,
@@ -93,19 +94,7 @@ const KASTEN_NEBEN_KOPF = "lg:row-start-2 lg:mt-6";
  * Kennzahlen je 170 px, Kasten 252 px, zusammen 628 px.
  */
 const RASTER_KOPF_FF = "xl:grid-cols-[minmax(0,1fr)_628px]";
-const AUTOR_KASTEN = "flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3";
-/** Name mit Link auf /ueber-mich und LinkedIn (SEO90, Checkliste A4: Autor mit Foto und Link zu LinkedIn). */
-const AutorZeile = () => (
-  <span className="block text-foreground">
-    <Link to="/ueber-mich" rel="author" className="font-semibold underline underline-offset-[3px] hover:text-primary">
-      Elias El-Gendy
-    </Link>
-    {" · "}
-    <a href={LINKEDIN_ELIAS} target="_blank" rel="noopener noreferrer me" className="underline underline-offset-[3px] hover:text-primary">
-      LinkedIn
-    </a>
-  </span>
-);
+// AUTOR_KASTEN und AutorZeile stehen seit SEO92 in AutorZeile.tsx (die Anlage-Seiten nutzen sie auch).
 
 export type VergleichsSeiteProps = {
   pfad: string;
@@ -153,7 +142,7 @@ export type VergleichsSeiteProps = {
   depot?: boolean;
   /** Woher die Kosten und Konditionen stammen, steht unter der Tabelle. */
   quellenHinweis: string;
-  kriterien: Array<{ titel: string; text: string }>;
+  kriterien: Array<{ titel: string; text: ReactNode }>;
   /**
    * Überschrift über den Kriterien. Standard ist die Halal-Fassung. Ein
    * Vergleich ohne Halal-Frage, etwa Steuersoftware, setzt hier seine eigene.

@@ -74,7 +74,7 @@ geprüft".
 - [Dispo und Schulden](/blog/dispo-und-schulden): Zwei Wege aus dem Minus.
 - [Halal Kredit](/blog/halal-kredit): Murabaha, Idschara,
   Muscharaka, Qard hasan.
-- [Auto kaufen ohne Zinsen](/blog/auto-kaufen-ohne-zinsen): Der Weg, der ohne Bank auskommt.
+- [Auto kaufen ohne Zinsen](/blog/auto-kaufen-ohne-zinsen-halal): Der Weg, der ohne Bank auskommt.
 - [Haus kaufen ohne Zinsen](/blog/haus-kaufen-ohne-zinsen): Die Wege zur
   islamkonformen Immobilienfinanzierung.
 - [Ist Ratenzahlung haram?](/blog/ratenzahlung-haram): Wann Raten zur Zinsfalle werden.
@@ -91,10 +91,7 @@ geprüft".
 
 ## Vorlagen
 
-- [Alle Vorlagen](/vorlagen): Kostenlose Vorlagen. Die Bestseller gibt es ganz gegen E-Mail, Spickzettel und Baraka-Blocker sofort.
-- [Halal Vertrags-Check](/vorlagen/vertrags-ampel): Zwölf Alltagsverträge, grün, gelb oder rot. Zwei Verträge mit Farbe offen, alle gegen E-Mail.
 - [100 Halal-Aktien](/vorlagen/top-100-halal-aktien): 100 bekannte Aktien, alle halal nach Musaffa-Einzelprüfung. Sechs offen, alle gegen E-Mail.
-- [Dua für was?](/vorlagen/rizq): 14 Duas für Rizq nach Anliegen, mit Arabisch und Fundstelle. Drei offen, alle gegen E-Mail.
 - [Aktien-Check](/vorlagen/aktien-check): Spickzettel für die Prüfung einer Aktie.
 
 ## Weiteres

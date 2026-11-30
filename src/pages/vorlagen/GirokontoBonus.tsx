@@ -88,6 +88,9 @@ const GirokontoBonus = () => {
   return (
     <>
       <Seo
+        /* SEO92: Freebie bei Google aus (Regelbuch seo-und-blog „Freebies bei Google aus“, 31.10.; Elias 30.11. zum Guide); Links zählen weiter. */
+        noindex
+        noindexFolgen
         title="Meine Top 3 Girokonten ohne Zinsen | finanzmuslim"
         description={`Aus ${KONTEN_GETESTET} Bankkonten verglichen: norisbank, BBBank und Consorsbank ohne Zinsen, mit Kosten, Bargeld und 50 € Startprämie bei der BBBank.`}
         path="/vorlagen/girokonto-bonus"

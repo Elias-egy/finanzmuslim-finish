@@ -376,7 +376,7 @@ export const AppBilder = ({
   platzhalter,
   quelle,
 }: {
-  bilder: { src: string; alt: string; text: string }[];
+  bilder: { src: string; alt: string; text: string; breite: number; hoehe: number }[];
   /** Nur in der Vorschau: Platz markieren, solange Elias' Bilder fehlen. Live steht dann nichts. */
   platzhalter?: string;
   /** Woher die Bilder sind, eine Zeile darunter. */
@@ -392,6 +392,8 @@ export const AppBilder = ({
               src={b.src}
               alt={b.alt}
               title={b.text}
+              width={b.breite}
+              height={b.hoehe}
               loading="lazy"
               className="mx-auto h-auto w-full max-w-[274px] rounded-lg border border-border"
             />

@@ -23,6 +23,9 @@ const AN_DER_KANTE = 3;
 const Rizq = () => (
   <>
     <Seo
+      /* SEO92: Freebie bei Google aus (Regelbuch seo-und-blog „Freebies bei Google aus“, 31.10.; Elias 30.11. zum Guide); Links zählen weiter. */
+      noindex
+      noindexFolgen
       title="Dua für Rizq: 14 Bittgebete mit Quelle und Übersetzung"
       description="Finde das Dua für dein Anliegen: Arbeit, Schulden oder eine Entscheidung. Drei Bittgebete offen, alle 14 mit Arabisch und Fundstelle gegen deine E-Mail."
       path="/vorlagen/rizq"

@@ -29,6 +29,8 @@ import { join, extname, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 import { routenLaden } from "./routen-laden.mjs";
+import { aufNoindex } from "./noindex-robots.mjs";
+import { dateModifiedAusHtml, lastmodAnwenden } from "./sitemap-lastmod.mjs";
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(WURZEL, "dist");
@@ -69,10 +71,11 @@ const TYPEN = {
  * Datei, die selbst erst erzeugt werden muss. Eine Quelle, zwei Verbraucher.
  */
 const adressenLesen = async () => {
-  const { alleRouten, nichtIndexiert, weiterleitungen } = await routenLaden();
+  const { alleRouten, nichtIndexiert, noindexFolgen, weiterleitungen } = await routenLaden();
   return {
     indexierbar: alleRouten().map((r) => r.pfad),
     nichtIndexiert,
+    noindexFolgen,
     weiterleitungen,
   };
 };
@@ -183,12 +186,6 @@ const aufraeumen = (html, pfad = "") => {
   return aus;
 };
 
-/** Setzt robots auf noindex, egal was die Seite selbst gesetzt hat. */
-const aufNoindex = (html) =>
-  /<meta name="robots"/.test(html)
-    ? html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, nofollow">')
-    : html.replace(/<head>/i, '<head><meta name="robots" content="noindex, nofollow">');
-
 /**
  * Dateiname je Adresse. Seit 16.09.2026 <pfad>.html statt <pfad>/index.html.
  *
@@ -208,6 +205,8 @@ export const dateiFuer = (pfad) =>
  * der Hoster zuerst die Datei blog.html oder den Ordner ansieht, liegt die
  * Seite dort zusaetzlich als blog/index.html. Beide Fassungen sind gleich
  * und tragen denselben Canonical ohne Schraegstrich.
+ * SEO92 geprueft und bewusst behalten: live antwortet /blog/ mit 200 (curl 30.11.2026), ohne die Zweitdatei gaebe es dort
+ * eine 404. Gleicher Inhalt mit Canonical auf /blog ist fuer Google keine Doppelung.
  */
 let knoten = new Set();
 
@@ -251,7 +250,7 @@ const main = async () => {
     throw new Error(text + "Zum bewussten Ueberspringen: PRERENDER_OPTIONAL=1");
   }
 
-  const { indexierbar, nichtIndexiert, weiterleitungen } = await adressenLesen();
+  const { indexierbar, nichtIndexiert, noindexFolgen, weiterleitungen } = await adressenLesen();
   const adressen = [...indexierbar, ...nichtIndexiert];
   const alle = [...adressen, ...weiterleitungen.map((w) => w.von)];
   knoten = new Set(adressen.filter((p) => p !== "/" && alle.some((a) => a.startsWith(`${p}/`))));
@@ -277,6 +276,8 @@ const main = async () => {
   let fertig = 0;
 
   const selbstGesperrt = [];
+  /* Datum je Adresse aus dem Schema der fertig gerenderten Seite, fuer das lastmod der Sitemap (SEO92). */
+  const datumJePfad = new Map();
   for (const pfad of adressen) {
     try {
       // Speicher je Adresse leeren: sonst backt eine Seite die Kennung der vorigen ins HTML (Hermes, PRUEFUNG-2 Befund B).
@@ -296,7 +297,9 @@ const main = async () => {
         await seite.evaluate(() => "<!DOCTYPE html>\n" + document.documentElement.outerHTML),
         pfad,
       );
-      await schreiben(pfad, nichtIndexiert.includes(pfad) ? aufNoindex(html) : html);
+      await schreiben(pfad, nichtIndexiert.includes(pfad) ? aufNoindex(html, noindexFolgen.includes(pfad)) : html);
+      const datum = dateModifiedAusHtml(html);
+      if (datum) datumJePfad.set(pfad, datum);
       /* Eine Seite der Sitemap, die sich heute selbst auf noindex setzt (/deals ohne laufenden Bonus). */
       if (indexierbar.includes(pfad) && /<meta name="robots" content="[^"]*noindex/i.test(html)) selbstGesperrt.push(pfad);
       fertig += 1;
@@ -366,6 +369,15 @@ const main = async () => {
     });
     await writeFile(sitemapDatei, ohne, "utf8");
     process.stdout.write(`\nAus der Sitemap genommen, weil die Seite heute noindex traegt: ${selbstGesperrt.join(", ")}\n`);
+  }
+
+  /* lastmod = Datum, das die Seite selbst zeigt (SEO92): Hat die gerenderte Seite ein dateModified im Schema, ersetzt es
+     das git-Datum aus scripts/sitemap.mjs. Sonst stand bei „Aktualisiert 5. September 2026“ ein lastmod vom Tag, an dem
+     sich nur die gemeinsame Vorlage geaendert hatte. Seiten ohne dateModified behalten das git-Datum. */
+  if (existsSync(sitemapDatei)) {
+    const { xml, geaendert } = lastmodAnwenden(await readFile(sitemapDatei, "utf8"), datumJePfad);
+    await writeFile(sitemapDatei, xml, "utf8");
+    process.stdout.write(`\nlastmod der Sitemap an das sichtbare Datum angeglichen: ${geaendert.length} Adressen geaendert, ${datumJePfad.size} Seiten mit dateModified\n`);
   }
 
   process.stdout.write(

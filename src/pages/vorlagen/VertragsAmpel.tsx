@@ -30,6 +30,9 @@ const AN_DER_KANTE = 3;
 const VertragsAmpel = () => (
   <>
     <Seo
+      /* SEO92: Freebie bei Google aus (Regelbuch seo-und-blog „Freebies bei Google aus“, 31.10.; Elias 30.11. zum Guide); Links zählen weiter. */
+      noindex
+      noindexFolgen
       title="Welche Verträge sind halal? 12 Verträge im Check"
       description="Welche Verträge halal sind: zwölf Alltagsverträge mit klarer Farbe und der Bedingung dahinter. Kreditkarte, Versicherung, Ratenzahlung, Leasing, Depot."
       path="/vorlagen/vertrags-ampel"

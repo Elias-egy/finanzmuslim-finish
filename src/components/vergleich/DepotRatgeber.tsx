@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, X } from "lucide-react";
 import {
@@ -66,7 +67,7 @@ export const DepotRatgeber = ({
   faq,
 }: {
   auszeichnungen: { nummerEins: string; meisteHalal: string };
-  kriterien: Array<{ titel: string; text: string }>;
+  kriterien: Array<{ titel: string; text: ReactNode }>;
   faq: Array<{ frage: string; antwort: string }>;
 }) => {
   const sieger = depotVorn.find((a) => a.id === depotSiegerId) ?? null;

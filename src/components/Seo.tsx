@@ -49,6 +49,12 @@ export type SeoProps = {
   /** Absolute URL. Ohne Angabe das Standard-Teaserbild. */
   image?: string;
   noindex?: boolean;
+  /**
+   * Nur mit `noindex`: Die Seite bleibt aus dem Index, ihre Links zählen aber weiter („noindex, follow“ statt „noindex, nofollow“).
+   * SEO92, Plan 2026-11-30-seo89-anlagen-seiten-strategie.md Abschnitt 3.6: Das Freebie /vorlagen/halal-anlagen gibt so seine
+   * Links auf den Hub und die Anlagen weiter. Alle anderen noindex-Seiten bleiben bei „nofollow“.
+   */
+  noindexFolgen?: boolean;
   /** Structured Data (JSON-LD). Ein Objekt oder mehrere. */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Stufen ohne "Start", das steht immer vorn. Ergibt eine BreadcrumbList. */
@@ -85,7 +91,7 @@ const breadcrumb = (stufen: { name: string; path: string }[]) => ({
   })),
 });
 
-const Seo = ({ title, description, path, image, noindex, jsonLd, brotkrumen, alternates, locale = "de_DE" }: SeoProps) => {
+const Seo = ({ title, description, path, image, noindex, noindexFolgen, jsonLd, brotkrumen, alternates, locale = "de_DE" }: SeoProps) => {
   const url = `${SITE}${path}`;
   const og = image ?? DEFAULT_OG;
 
@@ -107,7 +113,7 @@ const Seo = ({ title, description, path, image, noindex, jsonLd, brotkrumen, alt
     document.title = title;
 
     setMeta("name", "description", description);
-    setMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow");
+    setMeta("name", "robots", noindex ? (noindexFolgen ? "noindex, follow" : "noindex, nofollow") : "index, follow");
 
     setMeta("property", "og:type", "website");
     setMeta("property", "og:site_name", "finanzmuslim");
@@ -129,7 +135,7 @@ const Seo = ({ title, description, path, image, noindex, jsonLd, brotkrumen, alt
       document.head.appendChild(link);
     }
     link.href = url;
-  }, [title, description, url, og, noindex, locale]);
+  }, [title, description, url, og, noindex, noindexFolgen, locale]);
 
   // hreflang der Länderversionen. Beim Routenwechsel räumt die Aufräumfunktion sie weg, sonst stünden die Verweise der
   // vorigen Seite im <head> der nächsten.
@@ -355,7 +361,26 @@ export const anlageJsonLd = (opts: {
   /** Name der Stelle, wo es keine Prüfstelle im engen Sinn gibt (Berater, Index). Standard „Shariah-Prüfstelle“. */
   rolle?: string;
   krypto: boolean;
+  /** Wertpapierkennnummer, nur wo die Daten sie haben (anlageKennungen.ts). Wird zweiter `identifier` neben der ISIN (SEO92). */
+  wkn?: string;
+  /** Datenstand der Seite wie sichtbar („TT.MM.JJJJ“): wird `dateModified` und, mit Elias als `author`, im WebPage-Knoten gesetzt (SEO92, Plan 3.5). */
+  stand?: string;
 }) => [
+  ...(standIso(opts.stand)
+    ? [
+        {
+          ...webPage(opts.name, opts.beschreibung, `${SITE}${opts.path}`),
+          dateModified: standIso(opts.stand),
+          author: {
+            "@type": "Person",
+            "@id": PERSON_ID,
+            name: "Elias El-Gendy",
+            url: `${SITE}/ueber-mich`,
+            sameAs: [LINKEDIN_ELIAS],
+          },
+        },
+      ]
+    : []),
   {
     "@context": "https://schema.org",
     "@type": "FinancialProduct",
@@ -363,7 +388,16 @@ export const anlageJsonLd = (opts: {
     description: opts.beschreibung,
     url: `${SITE}${opts.path}`,
     category: opts.krypto ? "Kryptowährung" : "Fonds",
-    ...(opts.isin ? { identifier: { "@type": "PropertyValue", propertyID: "ISIN", value: opts.isin } } : {}),
+    ...(opts.isin
+      ? {
+          identifier: opts.wkn
+            ? [
+                { "@type": "PropertyValue", propertyID: "ISIN", value: opts.isin },
+                { "@type": "PropertyValue", propertyID: "WKN", value: opts.wkn },
+              ]
+            : { "@type": "PropertyValue", propertyID: "ISIN", value: opts.isin },
+        }
+      : {}),
     provider: { "@type": "Organization", name: opts.anbieter },
     ...(opts.zertifizierer.includes("noch nicht geprüft")
       ? {}

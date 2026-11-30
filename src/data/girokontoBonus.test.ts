@@ -7,7 +7,7 @@ import { werteAus } from "@/lib/vergleichAssistent";
 import { deals } from "./deals";
 import { findPartnerLink } from "./partnerLinks";
 import { istGueltigeQuelle } from "@/lib/attribution";
-import { festeRouten } from "./routen";
+import { festeRouten, nichtIndexiert, noindexFolgen } from "./routen";
 
 const vergleich = (id: string) => girokontoAnzeige.find((a) => a.id === id)!;
 const rang = werteAus(girokontoAnzeige, "girokonto", GIRO_FINANZ_MAX, { wuensche: [], gewichte: [] }).passt;
@@ -69,8 +69,11 @@ describe("Girokonto-Unterseite /vorlagen/girokonto-bonus (H15 5c)", () => {
     for (const s of Object.values(GIRO_BONUS_SRC)) expect(istGueltigeQuelle(s), s).toBe(true);
   });
 
-  it("steht als Vorlage in der Sitemap", () => {
-    expect(festeRouten.some((r) => r.pfad === "/vorlagen/girokonto-bonus")).toBe(true);
+  // SEO92: Freebies bei Google aus (Regelbuch seo-und-blog, 31.10.), vorgerendert mit „noindex, follow“.
+  it("ist vorgerendert, aber nicht in der Sitemap (noindex, follow)", () => {
+    expect(festeRouten.some((r) => r.pfad === "/vorlagen/girokonto-bonus")).toBe(false);
+    expect(nichtIndexiert).toContain("/vorlagen/girokonto-bonus");
+    expect(noindexFolgen).toContain("/vorlagen/girokonto-bonus");
   });
 
   it("enthält weder Amanah noch Gedankenstriche in den Seitentexten", () => {

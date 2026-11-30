@@ -13,6 +13,10 @@
  * als keins: Google vergleicht es mit dem, was es beim Abruf sieht, und
  * ignoriert das Feld dauerhaft, wenn es nicht stimmt.
  *
+ * Ausnahme (SEO92): Trägt die fertig gerenderte Seite ein dateModified im Schema, ersetzt scripts/prerender.mjs beim
+ * Build in der ausgelieferten dist/sitemap.xml das git-Datum durch genau dieses Datum (scripts/sitemap-lastmod.mjs),
+ * damit lastmod und das sichtbare „Aktualisiert“ übereinstimmen. public/sitemap.xml behält das git-Datum.
+ *
  * Aufruf: node scripts/sitemap.mjs
  */
 import { execFile } from "node:child_process";

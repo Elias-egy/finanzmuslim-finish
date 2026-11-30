@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
@@ -40,16 +41,24 @@ const RM_DEPOTS = [
       .map((a) => [a.name, a]),
   ).values(),
 ];
+/**
+ * SEO92, Plan 2026-11-30-seo89-anlagen-seiten-strategie.md Abschnitt 3.4 (Guide D36: ein Produktname gehört genau einer Seite):
+ * Die Überschrift trägt nicht mehr den Produktnamen, der gehört der Anlage-Seite. Hier steht der Name nur noch als Link darauf.
+ */
+const RM_PFAD = `/halal-anlagen/${RM.slug}`;
 const RM_GRUENDE = ["Barren und Münzen lieferbar", "Shariah-zertifiziert", "Gewinn nach 1 Jahr steuerfrei"];
 
 const NummerEinsGold = () => (
   <section aria-labelledby="nummer-eins-gold" className="rounded-lg border border-border bg-card p-4 md:p-5">
-    <p className="text-[13px] font-semibold uppercase tracking-wide text-violet">Unsere Nummer 1 bei Gold</p>
+    <p className="text-[13px] font-semibold uppercase tracking-wide text-violet">Unsere Nummer 1</p>
     <h2 id="nummer-eins-gold" className="mt-1 text-[20px] font-bold leading-snug text-foreground md:text-[22px]">
-      Royal Mint Gold-ETC
+      Unser Favorit für Gold
     </h2>
     <p className="mt-1 text-[14px] text-muted-foreground">
-      {RM.anbieter} · <span className="hidden md:inline">ISIN {RM.isin} · </span>
+      <Link to={RM_PFAD} className="font-semibold text-foreground underline underline-offset-[3px] hover:text-primary">
+        Royal Mint Gold-ETC
+      </Link>{" "}
+      · {RM.anbieter} · <span className="hidden md:inline">ISIN {RM.isin} · </span>
       {RM.kostenLabel} im Jahr
     </p>
     <ul className="mt-2 space-y-1 md:mt-3 md:space-y-1.5">
@@ -73,13 +82,32 @@ const NummerEinsGold = () => (
       </ul>
     </div>
     <Link
-      to={`/halal-anlagen/${RM.slug}`}
+      to={RM_PFAD}
       className="mt-3 inline-block md:mt-4 text-[15px] font-semibold text-primary hover:underline"
     >
       Kosten, Kurs und Zertifikat ansehen
     </Link>
   </section>
 );
+
+/** Die drei ETC-Häuser der Zeile „Zertifizierter ETC im Depot“ als Links auf ihre Gold-Seiten (SEO92, Plan 3.4), der Text bleibt wie er war. */
+const ETC_LINKS: Record<string, string> = {
+  "Royal Mint": RM_PFAD,
+  Invesco: "/halal-anlagen/invesco-physical-gold-etc",
+  WisdomTree: "/halal-anlagen/wisdomtree-physical-gold",
+};
+const mitEtcLinks = (text: string): ReactNode =>
+  text.includes("Royal Mint")
+    ? text.split(/(Royal Mint|Invesco|WisdomTree)/).map((teil, i) =>
+        ETC_LINKS[teil] ? (
+          <Link key={i} to={ETC_LINKS[teil]} className="font-semibold text-primary hover:underline">
+            {teil}
+          </Link>
+        ) : (
+          teil
+        ),
+      )
+    : text;
 
 const WegeBlock = () => (
   <section className="mt-14">
@@ -99,7 +127,7 @@ const WegeBlock = () => (
             {w.name}
             <span className="block text-[14px] font-normal text-muted-foreground">{w.produkt}</span>
           </>,
-          w.werte.anbieter,
+          typeof w.werte.anbieter === "string" ? mitEtcLinks(w.werte.anbieter) : w.werte.anbieter,
           w.werte.kosten,
           w.werte.steuer,
         ])}
@@ -112,12 +140,28 @@ const RohstoffeBlock = () => (
   <section className="mt-10 max-w-3xl">
     <h2 className="text-2xl font-bold text-foreground">Silber, Platin und die anderen Rohstoffe</h2>
     <p className="mt-3 text-[17px] leading-[26px] text-foreground/90">
-      Für <strong className="font-semibold">Silber</strong> gilt dieselbe Sonderregel wie für Gold:
+      Für{" "}
+      <strong className="font-semibold">
+        <Link to="/halal-anlagen/wisdomtree-physical-silver" className="text-primary hover:underline">
+          Silber
+        </Link>
+      </strong>{" "}
+      gilt dieselbe Sonderregel wie für Gold:
       Zahlung und Übergabe müssen zusammenfallen. Die drei Wege gelten für Silber unverändert, nur
       der Nisab ist ein anderer.
     </p>
     <p className="mt-4 text-[17px] leading-[26px] text-foreground/90">
-      Bei <strong className="font-semibold">Platin und Palladium</strong> ist es einfacher, und das
+      Bei{" "}
+      <strong className="font-semibold">
+        <Link to="/halal-anlagen/wisdomtree-physical-platinum" className="text-primary hover:underline">
+          Platin
+        </Link>{" "}
+        und{" "}
+        <Link to="/halal-anlagen/wisdomtree-physical-palladium" className="text-primary hover:underline">
+          Palladium
+        </Link>
+      </strong>{" "}
+      ist es einfacher, und das
       überrascht die meisten. Sie gehören nicht zu den Waren, für die diese Sonderregel überhaupt
       gilt. Sie werden behandelt wie Kupfer, Weizen oder ein Auto: ein normaler Kauf, bei dem eine
       spätere Lieferung kein Problem ist. Das Gremium, das die WisdomTree-Produkte prüft, führt
@@ -187,8 +231,11 @@ const VergleichEdelmetalle = () => (
       <>
         <p>
           Gold und Silber kaufst du im Depot als Wertpapier, das physisch hinterlegt ist: Hinter
-          jedem Anteil liegen Barren im Tresor. Beim Royal-Mint-ETC kannst du dir das Gold sogar als
-          Barren oder Münze ausliefern lassen.
+          jedem Anteil liegen Barren im Tresor. Beim{" "}
+          <Link to={RM_PFAD} className="font-semibold text-primary hover:underline">
+            Royal-Mint-ETC
+          </Link>{" "}
+          kannst du dir das Gold sogar als Barren oder Münze ausliefern lassen.
         </p>
         <p>
           Für Muslime entscheiden zwei Punkte: Liegt dein Geld dort ohne Zinsen, und welche Gold-

@@ -130,19 +130,12 @@ export const festeRouten: Route[] = [
   wissenBeitrag("trading-forex-cfd", "TradingForexCfd.tsx"),
   wissenBeitrag("zakat-auf-aktien-etf-krypto", "ZakatAufAktienEtfKrypto.tsx"),
 
-  { pfad: "/vorlagen", quelle: ["src/pages/Vorlagen.tsx", "src/data/vorlagen.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // /vorlagen/halal-anlagen steht nicht mehr hier: noindex, siehe nichtIndexiert (RN19).
-  vorlage("vertrags-ampel", "VertragsAmpel.tsx"),
   vorlage("aktien-check", "AktienCheck.tsx"),
-  vorlage("rizq", "Rizq.tsx"),
-  vorlage("baraka-blocker", "BarakaBlocker.tsx"),
   vorlage("top-100-halal-aktien", "Top100HalalAktien.tsx"),
-  vorlage("gold-check", "GoldCheck.tsx"),
-  vorlage("auto-abo-check", "AutoAboCheck.tsx"),
-  // Girokonto-Freebie als offene Unterseite (H15 5c, 05.11.2026): Ziel der Halal-News und des Videos mit den 50 Euro.
-  vorlage("girokonto-bonus", "GirokontoBonus.tsx"),
-  // Broker-Freebie (BT1, 13.11.2026): Ziel des Kommentar-Worts BROKER, Aufbau wie die Girokonto-Unterseite.
-  vorlage("broker-vergleich", "BrokerVergleich.tsx"),
+  // SEO92: Übersicht /vorlagen und die Freebies Vertrags-Ampel, Rizq, Baraka-Blocker, Gold-Check, Auto-Abo-Check,
+  // Girokonto-Bonus und Broker-Vergleich stehen nicht mehr hier: „Freebies bei Google aus“ (31.10.), siehe FREEBIES_AUS.
+  // Aktien-Check und Top 100 bleiben, bis /blog/halal-aktien live ist (Plan seo89-anlagen-seiten-strategie 3.6).
 
   // RN19 (19.11.2026, Elias RN18-20): „alles Mögliche findest du bei Dokumente“. Hauptwort „depotübertrag formular“.
   { pfad: "/dokumente", quelle: ["src/pages/Dokumente.tsx", "src/data/dokumente.ts"], changefreq: "monthly", prioritaet: "0.8" },
@@ -226,6 +219,22 @@ export const alleRouten = (): Route[] => [...festeRouten, ...landRouten(), ...an
  * Diese Seiten werden vorgerendert wie jede andere, setzen aber noindex und
  * stehen nicht in der Sitemap.
  */
+/**
+ * Freebies, die bei Google aus sind (SEO92, Regelbuch seo-und-blog „Freebies bei Google aus“, Elias 31.10.2026; am 30.11.2026
+ * für den Guide bestätigt: „Nein, ich würde mal sagen nicht.“). Search Console 90 Tage: zusammen 7 Klicks. Sie kommen über
+ * Instagram, ManyChat und Mails. Vorgerendert mit „noindex, follow“, damit ihre Links auf Vergleiche und Beiträge weiter zählen.
+ */
+export const FREEBIES_AUS: string[] = [
+  "/vorlagen",
+  "/vorlagen/vertrags-ampel",
+  "/vorlagen/rizq",
+  "/vorlagen/baraka-blocker",
+  "/vorlagen/gold-check",
+  "/vorlagen/auto-abo-check",
+  "/vorlagen/girokonto-bonus",
+  "/vorlagen/broker-vergleich",
+];
+
 export const nichtIndexiert: string[] = [
   ...landEntwuerfe(),
   ...(deals.length === 0 ? ["/deals"] : []),
@@ -249,6 +258,7 @@ export const nichtIndexiert: string[] = [
   // Halal Starter Guide (SEO92, Elias 30.11.2026 auf „Soll die Guide-Seite bei Google gefunden werden?“: „Nein, ich würde mal sagen
   // nicht.“): Anmeldeseite wie jedes Freebie bei Google aus, Leser kommen über Instagram, Mails und Startseite.
   "/guide",
+  ...FREEBIES_AUS,
   ...ausgaben.map(ausgabePfad),
   // Halal-Finanz-Check (RN5, RN7): Ziel fast jedes Knopfs der Seite. Ohne eigene Datei antwortete der Hoster mit 404,
   // nur das Skript der Fehlerseite zeigte die Seite doch. Jetzt vorgerendert mit noindex (RN19).
@@ -264,6 +274,13 @@ export const nichtIndexiert: string[] = [
   BF_TEASER_PFAD,
   BF_VOLL_PFAD,
 ];
+
+/**
+ * Von den nicht indexierten Adressen die, deren Links trotzdem zählen sollen („noindex, follow“). Alle anderen setzen
+ * „noindex, nofollow“. Die Seite setzt das selbst über `Seo` (`noindexFolgen`), scripts/prerender.mjs liest diese Liste, damit
+ * der Build es nicht wieder auf „nofollow“ zurücksetzt. SEO92, Plan 2026-11-30-seo89-anlagen-seiten-strategie.md Abschnitt 3.6.
+ */
+export const noindexFolgen: string[] = ["/vorlagen/halal-anlagen", ...FREEBIES_AUS];
 
 /**
  * Adressen, die nur weiterleiten. Auf einem statischen Hoster gibt es kein
@@ -344,6 +361,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/tools", grund: "Zweitschreibweise von /rechner" },
   { pfad: "/dein-investmentstart", grund: "setzt noindex" },
   { pfad: "/dein-investmentstart/:partner", grund: "Startseite je Partner, setzt noindex" },
+  ...FREEBIES_AUS.map((pfad) => ({ pfad, grund: "Freebie bei Google aus, setzt noindex, follow (SEO92)" })),
   { pfad: "/guide", grund: "Anmeldeseite Halal Starter Guide, setzt noindex (SEO92, Elias 30.11.2026: bei Google aus)" },
   { pfad: "/halal-guide", grund: "Weiterleitung auf /guide (AG4), gehört nicht in den Index" },
   { pfad: "/gratis/guide", grund: "Weiterleitung auf /guide (AG4), gehört nicht in den Index" },

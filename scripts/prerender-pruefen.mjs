@@ -13,6 +13,8 @@ import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readdirSync, readFileSync } from "node:fs";
+import { dateModifiedAusHtml } from "./sitemap-lastmod.mjs";
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(WURZEL, "dist");
@@ -122,6 +124,12 @@ const main = async () => {
 
   const ergebnisse = [];
   const fehlend = [];
+  const lastmods = new Map(
+    [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]+)<\/lastmod>)?/g)].map((m) => [
+      new URL(m[1]).pathname.replace(/\/+$/, "") || "/",
+      m[2] ?? null,
+    ]),
+  );
 
   for (const pfad of pfade) {
     const datei = pfad === "/" ? join(DIST, "index.html") : join(DIST, `${pfad}.html`);
@@ -129,8 +137,33 @@ const main = async () => {
       fehlend.push(pfad);
       continue;
     }
-    ergebnisse.push(pruefeSeite(pfad, await readFile(datei, "utf8")));
+    const seitenHtml = await readFile(datei, "utf8");
+    const ergebnis = pruefeSeite(pfad, seitenHtml);
+    /* lastmod der Sitemap muss das Datum sein, das die Seite selbst traegt (SEO92). */
+    const sichtbar = dateModifiedAusHtml(seitenHtml);
+    if (sichtbar && lastmods.get(pfad) !== sichtbar) {
+      ergebnis.maengel.push(`lastmod ${lastmods.get(pfad) ?? "fehlt"} in der Sitemap, die Seite traegt dateModified ${sichtbar}`);
+    }
+    ergebnisse.push(ergebnis);
   }
+
+  /* Knotenseiten liegen bewusst als x.html und x/index.html (damit /blog/ mit Schraegstrich antwortet). Beide muessen
+     gleich sein, sonst haengt die ausgelieferte Fassung davon ab, welche Datei GitHub Pages zuerst nimmt (SEO92). */
+  const doppelteDateien = [];
+  const durchsuchen = (ordner, relativ = "") => {
+    for (const eintrag of readdirSync(ordner, { withFileTypes: true })) {
+      const rel = `${relativ}/${eintrag.name}`;
+      if (eintrag.isDirectory()) durchsuchen(join(ordner, eintrag.name), rel);
+      else if (
+        eintrag.name === "index.html" &&
+        relativ &&
+        existsSync(join(DIST, `${relativ}.html`)) &&
+        readFileSync(join(DIST, `${relativ}.html`), "utf8") !== readFileSync(join(ordner, eintrag.name), "utf8")
+      )
+        doppelteDateien.push(relativ);
+    }
+  };
+  durchsuchen(DIST);
 
   // Eindeutigkeit
   const zaehle = (feld) => {
@@ -151,6 +184,10 @@ const main = async () => {
   if (kaputt.length) {
     console.log(`\nMÄNGEL (${kaputt.length} Seiten):`);
     kaputt.forEach((e) => console.log(`  ${e.pfad}\n    - ${e.maengel.join("\n    - ")}`));
+  }
+  if (doppelteDateien.length) {
+    console.log(`\nUNGLEICHE DOPPELDATEIEN (${doppelteDateien.length}), x.html und x/index.html weichen ab:`);
+    doppelteDateien.forEach((p) => console.log(`  ${p}`));
   }
   if (doppelteTitel.length) {
     console.log(`\nDOPPELTE TITEL (${doppelteTitel.length}):`);
@@ -176,7 +213,7 @@ const main = async () => {
     console.log(`  Text enthält Fehlerhinweis: ${/gibt es nicht|404/i.test(text) ? "ja" : "NEIN"}`);
   }
 
-  const alleOk = !fehlend.length && !kaputt.length && !doppelteTitel.length && !doppelteCanonicals.length;
+  const alleOk = !fehlend.length && !kaputt.length && !doppelteDateien.length && !doppelteTitel.length && !doppelteCanonicals.length;
   console.log(`\n${alleOk ? "ALLES SAUBER" : "NACHARBEIT NÖTIG"}`);
   if (!alleOk) process.exit(1);
 };

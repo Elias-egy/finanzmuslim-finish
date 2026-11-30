@@ -21,6 +21,9 @@ const AN_DER_KANTE = 3;
 const GoldCheck = () => (
   <>
     <Seo
+      /* SEO92: Freebie bei Google aus (Regelbuch seo-und-blog „Freebies bei Google aus“, 31.10.; Elias 30.11. zum Guide); Links zählen weiter. */
+      noindex
+      noindexFolgen
       title="Gold kaufen halal? Der Gold-Check für zehn Wege"
       description="Prüfe, welcher Weg zu Gold halal ist: Barren, Sparplan und Altgold beim Juwelier. Zu jedem Weg das Urteil, der Grund und ein Beispiel."
       path="/vorlagen/gold-check"

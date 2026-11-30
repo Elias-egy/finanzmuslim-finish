@@ -43,6 +43,9 @@ export const AnbieterLogo = ({
   const mass = schriftzug && gross ? logoMass(schriftzug, LOGO_MASSE[schriftzug.datei]) : undefined;
   if (schriftzug && mass && !fehler) {
     const [x0, y0, x1, y1] = mass.ausschnitt;
+    /* Natürliche Größe der Datei (SEO92): als width und height nur Seitenverhältnis für den Browser, die Darstellung
+       bestimmt weiter das style unten (Breite und Höhe in Prozent des Rahmens), darum ändert sich optisch nichts. */
+    const [bildBreite, bildHoehe] = LOGO_MASSE[schriftzug.datei].bild;
     return (
       <span
         className={`flex h-9 w-[134px] max-w-full shrink-0 items-center justify-center rounded-[4px] ${
@@ -57,6 +60,8 @@ export const AnbieterLogo = ({
           <img
             src={schriftzug.datei}
             alt={`${name} Logo`}
+            width={bildBreite}
+            height={bildHoehe}
             loading="lazy"
             data-ohne-platte
             onError={() => setFehler(true)}
@@ -106,6 +111,8 @@ export const AnbieterLogo = ({
         <img
           src={url}
           alt={`${name} Logo`}
+          width={gross ? 48 : klein ? 24 : 40}
+          height={gross ? 48 : klein ? 24 : 40}
           loading="lazy"
           onError={() => setFehler(true)}
           className="h-full w-full object-contain"

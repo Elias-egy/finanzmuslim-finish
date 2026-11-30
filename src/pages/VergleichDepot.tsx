@@ -47,7 +47,16 @@ const KRITERIEN = [
   },
   {
     titel: "Halal-Anlagen",
-    text: "Wie viele Halal-ETFs und Fonds, Sukuk und Edelmetalle aus unserem Halal-Anlagen-Vergleich kannst du dort kaufen? Ein Halal-ETF zählt doppelt, Royal Mint Gold wie ein ETF.",
+    // SEO92, Plan 3.4: die Anlage, die hier als Beispiel steht, ist mit Namen verlinkt (Text unverändert).
+    text: (
+      <>
+        Wie viele Halal-ETFs und Fonds, Sukuk und Edelmetalle aus unserem Halal-Anlagen-Vergleich kannst du dort kaufen? Ein Halal-ETF zählt doppelt,{" "}
+        <Link to="/halal-anlagen/royal-mint-responsibly-sourced-physical-gold" className="font-semibold text-primary hover:underline">
+          Royal Mint Gold
+        </Link>{" "}
+        wie ein ETF.
+      </>
+    ),
   },
   {
     titel: "Kein Kredit ab Start",

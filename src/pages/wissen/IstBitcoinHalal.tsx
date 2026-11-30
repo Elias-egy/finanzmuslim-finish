@@ -1,6 +1,7 @@
 import Seo, { beitragJsonLd } from "@/components/Seo";
 import BeitragSeite, { type BeitragAbschnitt, type BeitragFrage } from "@/components/BeitragSeite";
 import { IlluHandel, IlluKryptoDrei } from "@/components/illu";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import {
   B,
   Bild,
@@ -245,7 +246,8 @@ const abschnitte: BeitragAbschnitt[] = [
         <p>
           Und eine Beobachtung aus der Praxis: Die meisten, die nach Krypto fragen, haben noch kein Depot und
           keine Rücklage. Wer beim Aufbau ganz vorne steht, fährt fast immer besser damit, zuerst das Fundament
-          zu legen, statt mit dem schwankendsten Baustein anzufangen.
+          zu legen, statt mit dem schwankendsten Baustein anzufangen. Bei wem du ohne Zinsen startest und was es
+          kostet, siehst du unter <L to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</L>.
         </p>
         <Merksatz>Erst das Fundament, dann die Beimischung. Nie umgekehrt.</Merksatz>
       </>

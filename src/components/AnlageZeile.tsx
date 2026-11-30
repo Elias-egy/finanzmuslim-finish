@@ -41,6 +41,10 @@ export const AnlageLogo = ({ a, gross = false }: { a: Anlage; gross?: boolean })
         <img
           src={url}
           alt={`${a.anbieter} Logo`}
+          /* SEO92, Plan Abschnitt 3 Schritt 3: Maße am Bild gegen Layoutsprünge. Gleich der Kachel (h-12 oder h-10),
+             Aussehen unverändert, weil das Bild per CSS auf Kachelgröße gestreckt bleibt. */
+          width={gross ? 48 : 40}
+          height={gross ? 48 : 40}
           loading="lazy"
           onError={() => setFehler(true)}
           className="h-full w-full object-contain"

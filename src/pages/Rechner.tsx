@@ -82,6 +82,8 @@ const Rechner = () => (
         <img
           src={rechnerRender}
           alt="Taschenrechner mit Geldscheinen und Münzen"
+          width={1000}
+          height={750}
           className="h-auto w-full max-w-[240px] shrink-0 select-none md:max-w-[280px]"
           draggable={false}
         />

@@ -6,7 +6,7 @@ import { DEPOT_FINANZ_MAX, brokerVergleich } from "./brokerVergleich";
 import { werteAus } from "@/lib/vergleichAssistent";
 import { findPartnerLink } from "./partnerLinks";
 import { istGueltigeQuelle } from "@/lib/attribution";
-import { festeRouten } from "./routen";
+import { festeRouten, nichtIndexiert, noindexFolgen } from "./routen";
 
 const vergleich = (id: string) => depotAnzeige.find((a) => a.id === id)!;
 const roh = (id: string) => brokerVergleich.find((a) => a.id === id)!;
@@ -79,8 +79,11 @@ describe("Broker-Freebie /vorlagen/broker-vergleich (BT1, 13.11.2026)", () => {
     for (const k of BROKER_KARTEN) expect(brokerLink(k.out, k.src)).toBe(`/out/${k.out}?src=${k.src}`);
   });
 
-  it("steht als Vorlage in der Sitemap", () => {
-    expect(festeRouten.some((r) => r.pfad === "/vorlagen/broker-vergleich")).toBe(true);
+  // SEO92: Freebies bei Google aus (Regelbuch seo-und-blog, 31.10.), vorgerendert mit „noindex, follow“.
+  it("ist vorgerendert, aber nicht in der Sitemap (noindex, follow)", () => {
+    expect(festeRouten.some((r) => r.pfad === "/vorlagen/broker-vergleich")).toBe(false);
+    expect(nichtIndexiert).toContain("/vorlagen/broker-vergleich");
+    expect(noindexFolgen).toContain("/vorlagen/broker-vergleich");
   });
 
   it("nennt keine Prämie, keinen 60-Euro-Bonus, kein Amanah und hat keine Gedankenstriche in den Seitentexten", () => {

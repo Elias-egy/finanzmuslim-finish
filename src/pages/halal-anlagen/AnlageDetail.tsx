@@ -7,14 +7,18 @@ import AbschnittsNavigation, { type Abschnitt } from "@/components/anlage/Abschn
 import AnlageKurschart from "@/components/anlage/AnlageKurschart";
 import AnlageRenditerechner from "@/components/anlage/AnlageRenditerechner";
 import FaktenRaster from "@/components/anlage/FaktenRaster";
-import KaufbarListe from "@/components/anlage/KaufbarListe";
+import KaufTabelle from "@/components/anlage/KaufTabelle";
 import KopierWert from "@/components/anlage/KopierWert";
 import MonetarisierungsPlatz from "@/components/anlage/MonetarisierungsPlatz";
 import VerfuegbarBei from "@/components/anlage/VerfuegbarBei";
 import { AufteilungsBalken } from "@/components/anlage/Zusammensetzung";
+import Wertentwicklung from "@/components/anlage/Wertentwicklung";
+import { AUTOR_KASTEN, AutorZeile, datumLang } from "@/components/vergleich/AutorZeile";
+import eliasAutor from "@/assets/elias-autor.webp";
 import { AnlageLogo } from "@/components/AnlageZeile";
 import { anlageBySlug } from "@/data/halalAnlagen";
 import {
+  ERTRAG_ERKLAERUNG,
   antwortSatz,
   faqFuer,
   fragtHalal,
@@ -28,22 +32,22 @@ import {
 } from "@/data/anlageSeo";
 import { etfListe } from "@/data/halalEtfListe";
 import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
+import { kaufTabelleFuer } from "@/data/anlageKaufTabelle";
+import { kennungFuer } from "@/data/anlageKennungen";
 import { zusammensetzungFuer } from "@/data/zusammensetzung";
 import { regionFuer } from "@/data/anlageRegion";
 import { NACHWEIS } from "@/data/anlagenNachweis";
 import { kursFuerAnlage, kursQuelle, kursStand } from "@/lib/kurse";
 
-const erklaerung: Record<string, string> = {
-  thesaurierend: "Gewinne bleiben im Fonds und werden wieder angelegt",
-  ausschuettend: "Gewinne werden dir aufs Konto ausgezahlt",
-};
+const erklaerung: Record<string, string> = ERTRAG_ERKLAERUNG;
 
 const abschnitte: Abschnitt[] = [
   { id: "kurs", label: "Kurs" },
   { id: "halal", label: "Halal" },
+  // SEO92: Kaufen steht gleich nach Halal (Plan 3.3 Punkt 2: erster Aufruf im oberen Drittel, Knopf ist der Star), nicht mehr ganz unten.
+  { id: "kaufen", label: "Kaufen" },
   { id: "basisinfos", label: "Basisinfos" },
   { id: "zusammensetzung", label: "Zusammensetzung" },
-  { id: "kaufen", label: "Kaufen" },
 ];
 
 /** Eine Zeile nur, wenn ein Wert vorliegt. Krypto hat keine Fondsgröße und
@@ -96,6 +100,8 @@ const AnlageDetail = () => {
     u?.includes("msci.com/index/methodology"),
   );
   const kaufbar = anlage.isin ? ANLAGEN_KAUFBAR[anlage.isin] : undefined;
+  const kennung = kennungFuer(anlage.isin);
+  const kaufDaten = kaufbar ? kaufTabelleFuer(anlage, kaufbar) : undefined;
   const hatZusammensetzung =
     !!zus && ((zus.positionen?.length ?? 0) > 0 || (zus.laender?.length ?? 0) > 0 || (zus.branchen?.length ?? 0) > 0);
 
@@ -130,6 +136,9 @@ const AnlageDetail = () => {
               : `${anlage.name} mit Kursverlauf, ${anlage.kostenLabel} laufenden Kosten pro Jahr und dem Nachweis, den wir zur Shariah-Einordnung gefunden haben.`,
             path: `/halal-anlagen/${anlage.slug}`,
             isin: anlage.isin,
+            wkn: kennung?.wkn,
+            // SEO92, Plan 3.5: dateModified und Autor im Schema, dasselbe Datum steht sichtbar im Autorenkasten.
+            stand: kursStand,
             anbieter: anlage.anbieter,
             zertifizierer: anlage.zertifizierer,
             rolle: NACHWEIS[anlage.slug]?.rolle,
@@ -201,8 +210,11 @@ const AnlageDetail = () => {
           )}
 
           {anlage.isin && (
-            <div className="mt-4">
+            <div className="mt-4 flex flex-wrap gap-2">
               <KopierWert label="ISIN" wert={anlage.isin} />
+              {/* SEO92, Plan 3.3 Punkt 1: WKN und Kürzel neben der ISIN, nur wo die Daten sie haben (anlageKennungen.ts, Royal Mint: Kürzel aus halalAnlagen.ts). */}
+              <KopierWert label="WKN" wert={kennung?.wkn} />
+              <KopierWert label={kennung?.xetra ? "Xetra" : "Kürzel"} wert={kennung?.xetra ?? (istKrypto ? undefined : anlage.kuerzel)} />
             </div>
           )}
 
@@ -228,6 +240,16 @@ const AnlageDetail = () => {
               </Link>
             </p>
           )}
+
+          {/* SEO92, Plan 3.3 Punkt 7 (Guide D46, D47): Autor mit LinkedIn und sichtbares Stand-Datum, derselbe Baustein wie auf den
+              Vergleichsseiten. Das Datum ist der Stand der Kursdaten, dieselbe Zahl wie dateModified im Schema. */}
+          <div className={`mt-5 inline-flex ${AUTOR_KASTEN}`}>
+            <img src={eliasAutor} alt="Elias El-Gendy" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
+            <p className="text-[15px] leading-snug">
+              <AutorZeile />
+              <span className="text-muted-foreground">Aktualisiert am: {datumLang(kursStand)}</span>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -249,6 +271,9 @@ const AnlageDetail = () => {
                 quelle={kursQuelle}
                 stand={kursStand}
               />
+            </div>
+            <div className="mt-6">
+              <Wertentwicklung kurs={kurs} stand={kursStand} />
             </div>
             <div className="mt-6">
               <AnlageRenditerechner kurs={kurs} name={anlage.name} />
@@ -356,6 +381,38 @@ const AnlageDetail = () => {
           </div>
         </section>
 
+        {/* 5 — Wo kaufen: Anbieter aus der Wertpapiersuche (bauen.py), Kosten und „ohne Zinsen nutzbar“ aus dem Depot-Vergleich, Knopf mit Partnerlink (SEO92, Plan 3.3 Punkt 2) */}
+        {kaufbar && (
+          <section id="kaufen" className="section-card scroll-mt-32">
+            <div className="section-inner">
+              <h2 className="text-[22px] font-bold text-foreground md:text-[28px]">
+                Wo du sie kaufen kannst
+              </h2>
+              <p className="mt-2 text-[15px] text-muted-foreground">
+                Sieh, bei welchen Depots die Anlage kaufbar ist: geprüft in der Wertpapiersuche oder
+                Produktliste des Anbieters.
+              </p>
+              <div className="mt-4">
+                {kaufDaten && <KaufTabelle daten={kaufDaten} />}
+              </div>
+              <div className="mt-6 rounded-lg border border-border bg-card p-4 md:p-5">
+                <p className="text-[17px] font-bold text-foreground">Welches Depot passt zu dir</p>
+                <p className="mt-1 text-[15px] text-muted-foreground">
+                  Beantworte ein paar Fragen: Du siehst, welches Depot zu dir passt.
+                </p>
+                <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <Aufruf to="/check?quelle=quiz" className="block sm:inline-block">
+                    Passendes Depot finden
+                  </Aufruf>
+                  <Link to="/vergleich/depot" className="text-[15px] font-semibold text-primary hover:underline">
+                    Alle Depots vergleichen
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* 5 — Basisinformationen */}
         <section id="basisinfos" className="section-card scroll-mt-32">
           <div className="section-inner">
@@ -425,10 +482,40 @@ const AnlageDetail = () => {
                 klammer="die Nummer, mit der du sie im Depot findest"
               />
               <Zeile
+                label="WKN"
+                wert={kennung?.wkn}
+                klammer="die kürzere Nummer, mit der du sie im Depot findest"
+              />
+              <Zeile
+                label="Xetra-Kürzel"
+                wert={kennung?.xetra}
+                klammer="damit findest du sie im Xetra-Handel"
+              />
+              <Zeile
                 label="Kürzel"
                 wert={istKrypto ? anlage.kuerzel : undefined}
                 klammer="damit findest du die Münze bei deinem Anbieter"
               />
+            </div>
+            {/* SEO92, Plan 3.3 Punkt 4: die beiden Rechner beim Abschnitt Ausschüttung, ein Satz je Link, keine neue Halal-Aussage.
+                Beschreibung wie auf den Rechner-Seiten selbst („welchen Anteil deiner Erträge du weitergibst“, „berechne deine Zakat“). */}
+            <div className="mt-5 space-y-2 text-[15px] leading-[24px] text-muted-foreground">
+              {(anlage.kategorie === "aktien" || anlage.kategorie === "sukuk") && (
+                <p>
+                  Welchen Teil einer Ausschüttung du weitergibst, rechnest du im{" "}
+                  <Link to="/bereinigungsrechner" className="font-semibold text-primary hover:underline">
+                    Bereinigungsrechner
+                  </Link>{" "}
+                  aus.
+                </p>
+              )}
+              <p>
+                Die Zakat auf {anlage.name} rechnest du im{" "}
+                <Link to="/zakat-rechner" className="font-semibold text-primary hover:underline">
+                  Zakat-Rechner
+                </Link>{" "}
+                aus.
+              </p>
             </div>
           </div>
         </section>
@@ -468,38 +555,6 @@ const AnlageDetail = () => {
                       quelle={zus.quelle}
                     />
                   )}
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* 7 — Wo kaufen: aus der Wertpapiersuche der Anbieter, erzeugt von bauen.py */}
-        {kaufbar && (
-          <section id="kaufen" className="section-card scroll-mt-32">
-            <div className="section-inner">
-              <h2 className="text-[22px] font-bold text-foreground md:text-[28px]">
-                Wo du sie kaufen kannst
-              </h2>
-              <p className="mt-2 text-[15px] text-muted-foreground">
-                Sieh, bei welchen Depots die Anlage kaufbar ist: geprüft in der Wertpapiersuche oder
-                Produktliste des Anbieters.
-              </p>
-              <div className="mt-4">
-                <KaufbarListe kaufbar={kaufbar} />
-              </div>
-              <div className="mt-6 rounded-lg border border-border bg-card p-4 md:p-5">
-                <p className="text-[17px] font-bold text-foreground">Welches Depot passt zu dir</p>
-                <p className="mt-1 text-[15px] text-muted-foreground">
-                  Beantworte ein paar Fragen: Du siehst, welches Depot zu dir passt.
-                </p>
-                <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <Aufruf to="/check?quelle=quiz" className="block sm:inline-block">
-                    Passendes Depot finden
-                  </Aufruf>
-                  <Link to="/vergleich/depot" className="text-[15px] font-semibold text-primary hover:underline">
-                    Alle Depots vergleichen
-                  </Link>
                 </div>
               </div>
             </div>

@@ -71,6 +71,9 @@ const BrokerVergleich = () => {
   return (
     <>
       <Seo
+        /* SEO92: Freebie bei Google aus (Regelbuch seo-und-blog „Freebies bei Google aus“, 31.10.; Elias 30.11. zum Guide); Links zählen weiter. */
+        noindex
+        noindexFolgen
         title="Meine Top 3 Halal Broker im Vergleich | finanzmuslim"
         description="Aus über 30 Brokern verglichen: flatex, Smartbroker+ und Traders Place mit Islamic ETFs, Gold, Sukuk und Kosten. Dazu Scalable Capital als Honorable Mention."
         path="/vorlagen/broker-vergleich"

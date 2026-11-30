@@ -9,6 +9,9 @@ import MotivBild from "@/components/MotivBild";
 const Vorlagen = () => (
   <main className="bg-background">
     <Seo
+      /* SEO92: Freebie bei Google aus (Regelbuch seo-und-blog „Freebies bei Google aus“, 31.10.; Elias 30.11. zum Guide); Links zählen weiter. */
+      noindex
+      noindexFolgen
       title="Kostenlose Listen: halal Anlagen, haram Verträge, Aktien"
       description="Hol dir die 100 Halal-Aktien, zwölf Verträge im Halal-Check und die kaufbaren Halal-Anlagen gegen deine E-Mail. Spickzettel und Baraka-Blocker sind offen."
       path="/vorlagen"

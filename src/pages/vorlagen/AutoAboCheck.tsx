@@ -30,6 +30,9 @@ const AN_DER_KANTE = 4;
 const AutoAboCheck = () => (
   <>
     <Seo
+      /* SEO92: Freebie bei Google aus (Regelbuch seo-und-blog „Freebies bei Google aus“, 31.10.; Elias 30.11. zum Guide); Links zählen weiter. */
+      noindex
+      noindexFolgen
       title="Auto-Abo statt Leasing: welcher Anbieter halal passt"
       description="Prüfe Auto-Abos als Alternative zu Autokredit und Leasing: FINN, SIXT+ und Hersteller-Abos. Zu jedem Anbieter das Urteil und der Wortlaut aus den eigenen AGB."
       path="/vorlagen/auto-abo-check"

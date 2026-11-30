@@ -293,6 +293,8 @@ const Index = () => {
             <img
               src={eliasCutout}
               alt=""
+              width={1218}
+              height={1291}
               className={
                 MIT_OS
                   ? "absolute left-[29%] top-[-4%] h-[170%] w-auto max-w-none -translate-x-1/2"
@@ -320,6 +322,8 @@ const Index = () => {
               <img
                 src={eliasCutout}
                 alt=""
+                width={1218}
+                height={1291}
                 className="h-[calc((100%-60px)*1.53)] w-full object-cover object-top"
                 loading="eager"
               />
@@ -463,7 +467,9 @@ const Index = () => {
             <img
               src={rechnerRender}
               alt="Taschenrechner mit Geldscheinen und Münzen"
-              className="mx-auto max-h-[200px] w-auto object-contain lg:order-2 lg:max-h-none lg:w-[420px]"
+              width={1000}
+              height={750}
+              className="mx-auto h-auto max-h-[200px] w-auto object-contain lg:order-2 lg:max-h-none lg:w-[420px]"
               loading="lazy"
             />
             <div className="lg:order-1">
