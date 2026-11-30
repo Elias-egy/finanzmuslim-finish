@@ -321,6 +321,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/out/:kurzname", grund: "Partner-Weiterleitung, gehört nicht in den Index" },
   { pfad: "/weiter/:kurzname", grund: "Partner-Weiterleitung für Knöpfe, die Werbeblocker sonst verstecken" },
   { pfad: "/depot-nummer-1", grund: "Weiterleitung auf die Nummer 1 des Depot-Vergleichs (Guides), gehört nicht in den Index" },
+  { pfad: "/norisbank", grund: "Seite „Warum die Norisbank meine Nummer 1 ist“ für die DMs (DM2), nimmt dem Girokonto-Vergleich die Suchen weg, setzt noindex" },
   { pfad: "/vorlagen/halal-anlagen", grund: "Freebie-Liste nur für Instagram, nimmt der Datenbank /halal-anlagen die Suchen weg, setzt noindex (RN19)" },
   { pfad: BF_TEASER_PFAD, grund: "Freebie zum Video 26 boykottfreie Halal-Aktien, nur ueber den Link aus dem Video, setzt noindex (RN20)" },
   { pfad: BF_VOLL_PFAD, grund: "volle Liste des Freebies Halal und boykottfrei, geheimer Pfad, setzt noindex (RN20)" },

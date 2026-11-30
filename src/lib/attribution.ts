@@ -149,6 +149,11 @@ export const VALID_SRC = [
   "gbnoris",
   "gbconsors",
   "gballe",
+  // DM2: Seite /norisbank („Warum die Norisbank meine Nummer 1 ist“), drei Knöpfe (src/data/norisbankNummerEins.ts NORIS_SRC).
+  "nr1noris1",
+  "nr1noris2",
+  "nr1noris3",
+  "nr1noris2nd",
   // BT1: Broker-Freebie /vorlagen/broker-vergleich, je Stelle (src/data/brokerFreebie.ts BROKER_SRC).
   "bvsb",
   "bvfx",
