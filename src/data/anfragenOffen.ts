@@ -1,9 +1,8 @@
 // Erzeugt von scripts/anfragen-offen.ts aus src/data/anfragenLog.ts. Nicht von Hand ändern.
 // Nur Hausschlüssel, keine Adressen oder Ticketnummern. Wird von der Rangfolge gelesen.
-export const ANFRAGEN_STAND = "26.11.2026";
+export const ANFRAGEN_STAND = "30.11.2026";
 
 export const OFFENE_ANFRAGEN: ReadonlySet<string> = new Set([
-  "1822direkt",
   "alternative-bank-schweiz",
   "bank-cler-und-zak",
   "bank-zweiplus",
@@ -26,7 +25,6 @@ export const OFFENE_ANFRAGEN: ReadonlySet<string> = new Set([
   "commerzbank",
   "consorsbank",
   "cornertrader",
-  "dadat-bank",
   "degiro",
   "denizbank-osterreich",
   "dkb",
@@ -39,7 +37,6 @@ export const OFFENE_ANFRAGEN: ReadonlySet<string> = new Set([
   "gls",
   "graubundner-kantonalbank",
   "habib-bank-ag-zurich",
-  "haspa",
   "hvb",
   "hypo-landesbanken",
   "hypothekarbank-lenzburg",
@@ -47,12 +44,16 @@ export const OFFENE_ANFRAGEN: ReadonlySet<string> = new Set([
   "klarna",
   "kontist",
   "luzerner-kantonalbank",
+  "maxblue",
   "migros-bank",
+  "n26",
   "neon",
+  "norisbank",
   "oberbank",
   "obwaldner-kantonalbank",
   "pax-bank",
   "plus500",
+  "postbank",
   "postfinance",
   "qonto",
   "raiffeisen-oberosterreich-und-niederoste",
@@ -60,9 +61,6 @@ export const OFFENE_ANFRAGEN: ReadonlySet<string> = new Set([
   "regiobank-solothurn",
   "santander",
   "saxo-bank",
-  "sbroker",
-  "scalable",
-  "scalable-prime",
   "schaffhauser-kantonalbank",
   "schwyzer-kantonalbank",
   "sparkasse-schwyz",
