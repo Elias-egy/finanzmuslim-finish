@@ -1,5 +1,6 @@
 import { depotAnzeige } from "@/data/anzeige/depot";
-import { DEPOT_ZEILEN } from "@/data/brokerVergleich";
+import { DEPOT_ZEILEN, DEPOT_FINANZ_MAX } from "@/data/brokerVergleich";
+import { rangfolge } from "@/lib/rangfolge";
 import { baueSpalten } from "@/data/vergleichHelfer";
 import type { VergleichsSpalte } from "@/components/vergleich/vergleichTypen";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
@@ -37,6 +38,8 @@ export type KaufZeile = {
   zinsen: ZinsStand;
   /** Partnerlink (/out/…), nie bei „abgeraten“. */
   link?: string;
+  /** Platz im Depot-Vergleich (1 = unsere Nummer 1), nur zum Sortieren. */
+  platz?: number;
   /** Zusatz aus der Kaufbar-Liste, etwa „ohne Ausgabeaufschlag“. */
   hinweis?: string;
   /** Ein Portal (Finanzfluss, justETF, finanzen.net, Finanztip) nennt den Sparplan auf diese Anlage bei diesem Anbieter. */
@@ -55,6 +58,11 @@ export type KaufTabelle = {
 
 let spaltenCache: VergleichsSpalte[] | undefined;
 /** Die Spalten des Depot-Vergleichs, einmal gebaut. */
+let platzCache: Map<string, number> | undefined;
+/** Platz je Anbieter-Kennung im Depot-Vergleich, gleiche Rechnung wie depotRatgeber.ts (SEO92: Nummer 1 steht oben). */
+const depotPlatz = (): Map<string, number> =>
+  (platzCache ??= new Map(rangfolge(depotAnzeige, "depot", { finanzMax: DEPOT_FINANZ_MAX }).gerankt.map((b) => [b.anbieter.id, b.platz])));
+
 const depotSpalten = (): VergleichsSpalte[] => (spaltenCache ??= baueSpalten(depotAnzeige, DEPOT_ZEILEN, "depot"));
 
 const stufe: Record<ZinsStand, number> = { gut: 0, teils: 1, offen: 2, schlecht: 3 };
@@ -109,11 +117,17 @@ export const kaufTabelleFuer = (a: Anlage, kaufbar: AnlageKaufbar): KaufTabelle 
       sparplan: zelle(s, "etfSparplanKosten"),
       zinsen,
       link: s.link && !s.abgeraten && zinsen !== "schlecht" ? s.link : undefined,
+      platz: depotPlatz().get(s.id),
     };
   });
-  // Reihenfolge: grün mit Partnerlink zuerst (der Knopf ist der Star), dann grün ohne Link, abschaltbar, offen, zuletzt rot. Innerhalb gleich bleibt die Reihenfolge der Kaufbar-Liste.
+  // Reihenfolge: grün mit Partnerlink zuerst (der Knopf ist der Star), dann grün ohne Link, abschaltbar, offen, zuletzt rot.
+  // Innerhalb gleich nach Platz im Depot-Vergleich (SEO92: unsere Nummer 1 oben), sonst Reihenfolge der Kaufbar-Liste.
   const rang = (z: KaufZeile) => stufe[z.zinsen] * 2 + (z.link ? 0 : 1);
-  const sortiert = zeilen.map((z, i) => ({ z, i })).sort((x, y) => rang(x.z) - rang(y.z) || x.i - y.i).map((x) => x.z);
+  const platzVon = (z: KaufZeile) => z.platz ?? Number.MAX_SAFE_INTEGER;
+  const sortiert = zeilen
+    .map((z, i) => ({ z, i }))
+    .sort((x, y) => rang(x.z) - rang(y.z) || platzVon(x.z) - platzVon(y.z) || x.i - y.i)
+    .map((x) => x.z);
   const boerse = kennungFuer(a.isin)?.boersengehandelt !== false;
   return {
     zeilen: sortiert,
