@@ -169,6 +169,11 @@ export const VALID_SRC = [
   "doksc",
   "doknb",
   "dokbb",
+  // DM2 (30.11.2026): Unterseite /sparkassen-broker, je Stelle (src/data/sparkassenBroker.ts SB_SRC).
+  "sbkopf",
+  "sbwarum",
+  "sbnr2",
+  "sbende",
 ] as const;
 
 /**

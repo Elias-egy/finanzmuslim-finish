@@ -97,6 +97,7 @@ const VorlageGoldCheck = lazy(() => import("./pages/vorlagen/GoldCheck.tsx"));
 const VorlageAutoAboCheck = lazy(() => import("./pages/vorlagen/AutoAboCheck.tsx"));
 const VorlageGirokontoBonus = lazy(() => import("./pages/vorlagen/GirokontoBonus.tsx"));
 const VorlageBrokerVergleich = lazy(() => import("./pages/vorlagen/BrokerVergleich.tsx"));
+const SparkassenBroker = lazy(() => import("./pages/SparkassenBroker.tsx"));
 const Newsletter = lazy(() => import("./pages/Newsletter.tsx"));
 const NewsletterArchiv = lazy(() => import("./pages/NewsletterArchiv.tsx"));
 const NewsletterAusgabe = lazy(() => import("./pages/NewsletterAusgabe.tsx"));
@@ -198,6 +199,7 @@ const App = () => (
             <Route path="/depot-nummer-1" element={<DepotNummerEins />} />
             {/* DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“, Seite für die DMs, noindex. */}
             <Route path="/norisbank" element={<NorisbankNummerEins />} />
+            <Route path="/sparkassen-broker" element={<SparkassenBroker />} />
             <Route path="/vergleich/girokonto" element={<VergleichGirokonto />} />
             <Route path="/vergleich/krypto" element={<VergleichKrypto />} />
             <Route path="/vergleich/screening-apps" element={<VergleichScreener />} />
