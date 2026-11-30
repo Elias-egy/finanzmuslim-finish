@@ -110,8 +110,26 @@ const seite = (id: string, out: string): DepotSeite => {
   };
 };
 
-export const NR1 = seite("s-broker-direkt-depot", "s-broker");
-export const NR2 = seite("smartbroker-plus-depot", "smartbroker");
+/**
+ * Platz und Note nach dem Dezember-Update, schon jetzt gesetzt (Elias, DM2 30.11.2026: „Pack schon mal die Bewertung nach
+ * dem Update … als hätten wir die Seite geupdatet. … Sparkasse auf 1“). Quelle: Rechnung nach Elias' Kriterien VG4-03,
+ * Artefakt https://claude.ai/code/artifact/982fab93-64fd-4bca-9962-a977c226815f Version 5 (~/rebrand/vg4-artefakt/index.html,
+ * Tabelle „Die Reihenfolge nach deinen neuen Kriterien“, 24.11.2026): 1 S Broker 4,5, 4 Smartbroker+ 4,4. Elias nannte 4,8;
+ * belegt ist 4,5. Laufzettel vg4-sbroker-dezember-dach-mitnehmen.md Schritt 4 (vor VG4-03) hatte 4,55.
+ * Nach dem Release kommen Platz und Note wieder aus dem Vergleich: DEZEMBER entfernen.
+ */
+export const DEZEMBER = {
+  "s-broker-direkt-depot": { platz: 1, noteWert: 4.5 },
+  "smartbroker-plus-depot": { platz: 4, noteWert: 4.4 },
+} as const;
+
+const mitDezember = (d: DepotSeite): DepotSeite => {
+  const dez = DEZEMBER[d.id as keyof typeof DEZEMBER];
+  return dez ? { ...d, platz: dez.platz, noteWert: dez.noteWert, note: `${noteWort(dez.noteWert)} (${noteZahl(dez.noteWert)})` } : d;
+};
+
+export const NR1 = mitDezember(seite("s-broker-direkt-depot", "s-broker"));
+export const NR2 = mitDezember(seite("smartbroker-plus-depot", "smartbroker"));
 export const DEPOTS_IM_VERGLEICH = depotAnzeige.length;
 
 /** Vier Punkte mit Haken im Kopf, nur aus den Werten oben. */
