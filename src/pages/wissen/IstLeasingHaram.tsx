@@ -531,13 +531,13 @@ const IstLeasingHaram = () => {
               <span>Ist Leasing haram?</span>
             </nav>
 
-            <article className="mt-8">
-              <h1 className="font-titel mt-3 text-[32px] leading-[1.1] text-foreground md:text-[42px]">
+            <article className="mt-6">
+              <h1 className="font-titel mt-2 text-[32px] leading-[1.1] text-foreground md:text-[42px]">
                 {TITEL}
               </h1>
               <p className="mt-4 max-w-[600px] text-[18px] leading-[1.5] text-foreground/75">
                 {beispielWert()
-                  ? `300 € Leasingrate, drei Jahre lang: Am Ende gehört dir nichts. Als Sparplan im Depot wären es heute rund ${beispielWert()}. Das übliche Leasing fällt fast immer durch.`
+                  ? `300 € Leasingrate, drei Jahre lang: Am Ende gehört dir nichts. Als Sparplan im Depot wären es heute rund ${beispielWert()}.`
                   : "Woran du es im Vertrag erkennst, was stattdessen geht und was deine Rate im Depot gebracht hätte."}
               </p>
               <div data-vorlage="autorzeile" className="mt-6 flex items-start justify-between gap-4 border-b border-border pb-6">

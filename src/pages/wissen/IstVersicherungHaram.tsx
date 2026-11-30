@@ -710,7 +710,7 @@ const IstVersicherungHaram = () => {
                   <p>
                     Sind Versicherungen haram? Eine Versicherung, die du freiwillig abschließt, sieht die große Mehrheit der Gelehrten als haram. Was dir der
                     Staat oder dein Beruf vorschreibt, ist ausgenommen, etwa die Krankenversicherung. Eine islamische Versicherung gab es in Deutschland
-                    Anfang 2026 nicht zu kaufen.
+                    im April 2026 nicht zu kaufen.
                   </p>
                 </Text>
 
