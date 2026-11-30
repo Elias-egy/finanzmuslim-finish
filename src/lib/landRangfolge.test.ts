@@ -59,5 +59,9 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
     expect(festeOrdnung(d.anbieter, d.reihenfolge!, "depot", rangfolge(d.anbieter, "depot")).siegerId).toBeNull();
     const g = SCHWEIZ.girokonto;
     expect(festeOrdnung(g.anbieter, g.reihenfolge!, "girokonto", rangfolge(g.anbieter, "girokonto")).siegerId).toBe("n26-standard-ch");
+    // VG16: 20 Privatkonten, feste Reihenfolge aus dem Plan (Abschnitt 4.2), neon auf Platz 2, Appenzeller zuletzt.
+    const og = festeOrdnung(g.anbieter, g.reihenfolge!, "girokonto", rangfolge(g.anbieter, "girokonto"));
+    expect(og.platz.get("neon-free-ch")).toBe(2);
+    expect(og.platz.get("appkb-privatkonto-ch")).toBe(20);
   });
 });

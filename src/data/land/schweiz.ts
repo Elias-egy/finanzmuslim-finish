@@ -1,5 +1,6 @@
 /**
- * Schweiz-Version der Vergleiche (DACH1, 23.11.2026). HANDGEPFLEGT, Stand 23.11.2026. Beträge in CHF direkt im Wert, wo die
+ * Schweiz-Version der Vergleiche (DACH1, 23.11.2026). HANDGEPFLEGT, Stand 30.11.2026 (VG16: Privatkonto 20, Depot 9, beide
+ * weiter Entwurf). Beträge in CHF direkt im Wert, wo die
  * Quelle CHF nennt (Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026; Preislisten der Banken). Reihenfolge nach der
  * Rangfolge-Entscheidung DACH1. flatex trägt die Halal-Belege des deutschen Vergleichs (dasselbe Depot, Wohnsitz außerhalb
  * Deutschlands laut flatex möglich). Krypto, Edelmetalle und ETF-Sparplan bleiben „in Vorbereitung“, bis sie belegt sind.
@@ -10,10 +11,10 @@ export const SCHWEIZ: LandDaten = {
   "depot": {
     /* Prüfung DACH1 M-3 (23.11.2026): bis flatex-CH-Vergütung, Saxo-Zinssatz und die Lücken geklärt sind „In Vorbereitung“. */
     entwurf: true,
-    stand: "23.11.2026",
-    quellenHinweis: "Basis: Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, Preise in CHF; eigene Halal-Prüfung mit Anbieter-Belegen. flatex: Halal-Belege des deutschen Vergleichs, dasselbe Depot.",
+    stand: "30.11.2026",
+    quellenHinweis: "Basis: Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, Preise in CHF; eigene Halal-Prüfung mit Anbieter-Belegen. flatex: Halal-Belege des deutschen Vergleichs, dasselbe Depot. neon invest, Yuh, PostFinance, Migros Bank, DEGIRO und Zürcher Kantonalbank: Preise aus dem Finanzfluss Broker-Vergleich Schweiz und den Preislisten der Anbieter, Zins, Kredit und Papiere aus Seiten der Anbieter, gelesen am 30.11.2026. Was ein Anbieter nicht belegt, steht als offen.",
     einleitung: ["Hier stehen Depots, die du mit Wohnsitz in der Schweiz eröffnen kannst. Die Preise stehen in CHF, wo der Anbieter sie so nennt.", "Für Muslime entscheiden zwei Punkte: Liegt dein Geld ohne Zinsen, und welche Halal-ETFs, Sukuk und Edelmetalle kannst du dort kaufen?"],
-    reihenfolge: ["flatex-depot-ch", "saxo-depot-ch", "swissquote-depot-ch"],
+    reihenfolge: ["flatex-depot-ch", "neon-invest-depot-ch", "swissquote-depot-ch", "yuh-depot-ch", "saxo-depot-ch", "degiro-depot-ch", "postfinance-etrading-depot-ch", "migros-bank-depot-ch", "zkb-depot-ch"],
     anteilN: {"halalEtfsFonds": 10, "halalSukuk": 1, "halalEdelmetalle": 0},
     anbieter: [
       {
@@ -285,16 +286,546 @@ export const SCHWEIZ: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {}
+      },
+      {
+        "id": "neon-invest-depot-ch",
+        "name": "neon",
+        "produkt": "invest",
+        "domain": "neon-free.ch",
+        "haus": "neon",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "halalEtfsFonds": "0 von 10",
+          "halalSukuk": "0 von 1",
+          "kreditAbStart": "gut",
+          "depotgebuehr": "0 CHF",
+          "orderkosten": "0,5 %, mindestens 1 CHF",
+          "etfSparplanKosten": "0 %",
+          "sparrate": "ab 1 CHF",
+          "intervalle": "Monat",
+          "handelsplaetze": "CH",
+          "appIos": "4,5 / 5",
+          "kundenservice": "Chat"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://static-assets.neon-free.ch/legal/Prices/neon_services_and_prices_DE.pdf",
+            "stand": "01.10.2026",
+            "hinweis": "neon Dienstleistungspreise (PDF, „Stand: 1. Oktober 2026“, gelesen 30.11.2026), Tabelle neon-Konto: „Zins auf Guthaben 0% 0% 0% 0%“ (free, plus, global, metal). neon FAQ (https://www.neon-free.ch/en/faq/do-i-receive-interest-with-neon, gelesen 30.11.2026): „Since 01.12.2024, there is no longer any interest on Spaces balances.“ Die FAQ führt das auf den Leitzins der SNB von null Prozent zurück, deshalb Tabellenwert mit Vorbehalt."
+          },
+          "halalEtfsFonds": {
+            "url": "https://static-assets.neon-free.ch/website/asset_list.json",
+            "stand": "30.11.2026",
+            "hinweis": "Öffentliche Asset-Liste von neon (529 Einträge, ISIN-genau, am 30.11.2026 geladen): keine der zehn Halal-ETFs unserer Liste ist enthalten (IE00B27YCN58, IE00B27YCP72, IE00B296QM64, IE000UOXRAM8, IE000LFC57H7, IE000X9FTI22, IE000I5NV504, IE000AGFZM58, IE0009BC6K22, IE00BMYMHS24). Schriftlich von neon (Julia Hagenbuch, Senior Growth Manager, Mail vom 27.11.2026) auf die Frage nach Einmalkauf in der Schweiz: „IE00B27YCN58: Nein“."
+          },
+          "halalSukuk": {
+            "url": "https://static-assets.neon-free.ch/website/asset_list.json",
+            "stand": "30.11.2026",
+            "hinweis": "Öffentliche Asset-Liste von neon (529 Einträge, am 30.11.2026 geladen): iShares USD Sukuk (IE000929U2U9) ist nicht enthalten. Nicht gesondert angefragt."
+          },
+          "kreditAbStart": {
+            "url": "https://www.neon-free.ch/",
+            "stand": "27.11.2026",
+            "hinweis": "neon, Mail von Julia Hagenbuch (Senior Growth Manager) vom 27.11.2026: „Nein, neon bietet keinen Dispo oder Kredit an. Man kann ausschliesslich so viel ausgeben, wie als Guthaben auf dem Konto vorhanden ist.“ Beleg ~/rebrand/data/vergleiche/belege/neon/2026-11-27-8f265e54.txt."
+          },
+          "depotgebuehr": {
+            "url": "https://www.neon-free.ch/en/faq/what-fees-do-i-pay-when-i-invest",
+            "stand": "30.11.2026",
+            "hinweis": "neon FAQ, gelesen 30.11.2026: „There are no custody fees with us“. Dienstleistungspreise Stand 1. Oktober 2026, neon invest: Depotgebühr „-“."
+          },
+          "orderkosten": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. neon: 0,5 % je Transaktion für Schweizer Aktien und alle ETFs, Mindestgebühr 1 CHF außerhalb des Sparplans (neon FAQ, gelesen 30.11.2026: „For all ETFs and Swiss shares, you pay 0.5% of the purchase or sale price per transaction“), dazu Schweizer Stempelsteuer"
+          },
+          "etfSparplanKosten": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: ausgewählte ETFs (11 Stück) sind kostenlos besparbar, die Gebühr wird zunächst abgebucht und nach 2 Tagen von neon zurückerstattet; Sparpläne auf 240 Aktien (Gebühr 1 %) und 59 weitere ETFs (Gebühr 0,5 %) kosten"
+          },
+          "sparrate": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "intervalle": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "handelsplaetze": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: 1 Handelsplatz (BX Swiss)"
+          },
+          "appIos": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "kundenservice": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          }
+        },
+        "finanzPunkte": {
+          "depotgebuehr": 16,
+          "etfSparplanProzent": 6,
+          "etfSparplanPauschal": 4,
+          "orderProzent": 1.5,
+          "orderPauschal": 6,
+          "mindestsparrate": 3,
+          "maximalsparrate": 0,
+          "intervalle": 0.5,
+          "handelsplaetze": 1,
+          "kapest": 0,
+          "kundenservice": 1,
+          "app": 5,
+          "abzug": 0
+        },
+        "halalAnlagenPunkte": {
+          "halalEtfsFonds": 0,
+          "halalSukuk": 0
+        }
+      },
+      {
+        "id": "yuh-depot-ch",
+        "name": "Yuh",
+        "produkt": "Invest",
+        "domain": "yuh.com",
+        "haus": "yuh",
+        "werte": {
+          "zinsfreiAbStart": null,
+          "halalEtfsFonds": null,
+          "halalSukuk": null,
+          "kreditAbStart": "gut",
+          "depotgebuehr": "0 CHF",
+          "orderkosten": "0,5 %, mindestens 1 CHF",
+          "etfSparplanKosten": "0 %",
+          "sparrate": "ab 10 CHF",
+          "intervalle": "Woche, Monat",
+          "handelsplaetze": "CH",
+          "appIos": "4,5 / 5",
+          "kundenservice": "Telefon, Chat"
+        },
+        "quellen": {
+          "kreditAbStart": {
+            "url": "https://www.yuh.com/de/app/invest/",
+            "stand": "30.11.2026",
+            "hinweis": "Yuh, Seite Invest (gelesen 30.11.2026): „Keine kreditgestützten oder komplexen Produkte. So kannst du nicht mehr verlieren, als du investiert hast“. Yuh, Seite Sparen (https://www.yuh.com/de/app/save/, gelesen 30.11.2026): „Kontoüberzug? Kennen wir nicht. Du kannst nur so viel ausgeben, wie du effektiv auf dem Konto hast.“"
+          },
+          "depotgebuehr": {
+            "url": "https://www.yuh.com/en/pricing/",
+            "stand": "30.11.2026",
+            "hinweis": "Yuh Preise, Bereich Invest (gelesen 30.11.2026): „Custody fees“ „Free“."
+          },
+          "orderkosten": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Yuh Preise (gelesen 30.11.2026): „Securities (up to 10’000 CHF)“ „Minimum fee of 1 CHF“ „0.50%“"
+          },
+          "etfSparplanKosten": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: ausgewählte ETFs (15 Stück) sind kostenlos besparbar, für andere ETFs fällt eine Gebühr von 0,5 % an; Yuh: „Recurring «buy» orders on eligible ETFs“ „Free“, Liste der zulässigen ETFs im AGB-Anhang"
+          },
+          "sparrate": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "intervalle": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "handelsplaetze": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: 1 Handelsplatz (CH)"
+          },
+          "appIos": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "kundenservice": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          }
+        },
+        "finanzPunkte": {
+          "depotgebuehr": 16,
+          "etfSparplanProzent": 6,
+          "etfSparplanPauschal": 4,
+          "orderProzent": 1.5,
+          "orderPauschal": 6,
+          "mindestsparrate": 2,
+          "maximalsparrate": 0,
+          "intervalle": 1.0,
+          "handelsplaetze": 1,
+          "kapest": 0,
+          "kundenservice": 3,
+          "app": 5,
+          "abzug": 0
+        },
+        "halalAnlagenPunkte": {}
+      },
+      {
+        "id": "degiro-depot-ch",
+        "name": "DEGIRO",
+        "produkt": "Schweiz",
+        "domain": "degiro.ch",
+        "haus": "degiro-ch",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "halalEtfsFonds": "6 von 10 bestätigt",
+          "halalSukuk": "1 von 1",
+          "kreditAbStart": "gut",
+          "depotgebuehr": "0 CHF",
+          "orderkosten": "6 CHF an der SIX",
+          "etfSparplanKosten": "nicht möglich",
+          "sparrate": "kein Sparplan",
+          "intervalle": "kein Sparplan",
+          "handelsplaetze": "CH, EU, USA, Sonstige",
+          "appIos": "4,3 / 5",
+          "kundenservice": "Telefon"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.degiro.ch/helpdesk/de/ueberweisungen-und-geld/zahlt-degiro-zinsen-auf-nicht-investiertes-bargeld",
+            "stand": "30.11.2026",
+            "hinweis": "DEGIRO Schweiz, Helpdesk (gelesen 30.11.2026): „Derzeit zahlen wir keine Zinsen auf nicht investiertes Bargeld, das auf Ihrem Geldkonto gehalten wird.“ „Derzeit“ ist keine Zusage, deshalb Vorbehalt."
+          },
+          "kreditAbStart": {
+            "url": "https://www.degiro.ch/anlegen/wertpapierkredit",
+            "stand": "30.11.2026",
+            "hinweis": "DEGIRO Schweiz, Wertpapierkredit (gelesen 30.11.2026): „Du kannst einen Wertpapierkredit in deinem Konto aktivieren, nachdem du die vorvertraglichen Informationen geprüft, den Eignungstest bestanden und die Bedingungen akzeptiert hast“. Der Kredit entsteht also nicht mit der Kontoeröffnung."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.degiro.ch/preise/etf-core-selection",
+            "stand": "30.11.2026",
+            "hinweis": "DEGIRO Schweiz, Liste „ETF Kernauswahl“ (die handelbaren ETFs mit 0 € Provision, ISIN-genau, gelesen 30.11.2026) führt sechs der zehn Halal-ETFs: IE00B27YCN58 (iShares MSCI World Islamic), IE00B296QM64 (iShares MSCI USA Islamic), IE000UOXRAM8 (Invesco Dow Jones Islamic Global Developed Markets), IE000X9FTI22 (HSBC MSCI World Islamic), IE000I5NV504 (HSBC MSCI USA Islamic), IE000AGFZM58 (HSBC MSCI Europe Islamic). Nicht in dieser Liste: IE00B27YCP72, IE000LFC57H7, IE0009BC6K22, IE00BMYMHS24; ob sie außerhalb der Kernauswahl kaufbar sind, steht dort nicht."
+          },
+          "halalSukuk": {
+            "url": "https://www.degiro.ch/preise/etf-core-selection",
+            "stand": "30.11.2026",
+            "hinweis": "DEGIRO Schweiz, Liste „ETF Kernauswahl“ (gelesen 30.11.2026): „iShares USD Sukuk UCITS ETF USD (Dist)“, IE000929U2U9."
+          },
+          "depotgebuehr": {
+            "url": "https://www.degiro.ch/preise",
+            "stand": "01.10.2025",
+            "hinweis": "DEGIRO Schweiz, Preise (gelesen 30.11.2026, „Letztes Update: 01-10-2025“): „Depotgebühren GEBÜHR € 0“."
+          },
+          "orderkosten": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. DEGIRO Schweiz, Preise: SIX Swiss Exchange „PROVISION CHF 5 + BEARBEITUNG CHF 1“"
+          },
+          "etfSparplanKosten": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: „nicht möglich“; DEGIRO bietet keinen Sparplan"
+          },
+          "sparrate": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: kein Sparplan"
+          },
+          "intervalle": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: kein Sparplan"
+          },
+          "handelsplaetze": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "appIos": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "kundenservice": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          }
+        },
+        "finanzPunkte": {
+          "depotgebuehr": 16,
+          "etfSparplanProzent": 0,
+          "etfSparplanPauschal": 0,
+          "orderProzent": 3,
+          "orderPauschal": 0,
+          "mindestsparrate": 0,
+          "maximalsparrate": 0,
+          "intervalle": 0.0,
+          "handelsplaetze": 2,
+          "kapest": 0,
+          "kundenservice": 2,
+          "app": 5,
+          "abzug": 0
+        },
+        "halalAnlagenPunkte": {
+          "halalEtfsFonds": 6,
+          "halalSukuk": 1
+        }
+      },
+      {
+        "id": "postfinance-etrading-depot-ch",
+        "name": "PostFinance",
+        "produkt": "E-Trading",
+        "domain": "postfinance.ch",
+        "haus": "postfinance",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "halalEtfsFonds": null,
+          "halalSukuk": null,
+          "kreditAbStart": null,
+          "depotgebuehr": "72 CHF",
+          "orderkosten": "12 CHF an der SIX",
+          "etfSparplanKosten": "1 %, mindestens 1 CHF",
+          "sparrate": "ab 1 CHF",
+          "intervalle": "Woche, Zweiwöchentlich, Monat, Zweimonatlich, Quartal",
+          "handelsplaetze": "CH, EU, USA",
+          "appIos": "4,4 / 5",
+          "kundenservice": "Telefon, Chat"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.postfinance.ch/en/private/investing/solutions/online-trading/e-trading/brokerage-fees-and-other-charges.html",
+            "stand": "30.11.2026",
+            "hinweis": "PostFinance E-Trading, Courtagen und weitere Gebühren (gelesen 30.11.2026): „Interest rates for e-trading accounts: Credit interest all currencies: No interest“. Preisliste „Prices and conditions for e-trading, As at 1 January 2026, Subject to price changes“ (https://www.postfinance.ch/content/dam/pfch/doc/480_499/482_22_en.pdf): „Credit interest (all currencies) No interest“."
+          },
+          "depotgebuehr": {
+            "url": "https://www.postfinance.ch/content/dam/pfch/doc/480_499/482_22_en.pdf",
+            "stand": "01.01.2026",
+            "hinweis": "PostFinance, Preisliste E-Trading, „As at 1 January 2026“ (gelesen 30.11.2026): „Custody account fee CHF 18 per quarter“ und „Free trades CHF 18 trading credits per quarter“ („Unused credits will expire at the end of the quarter.“). Macht 72 CHF im Jahr, als Handelsguthaben verrechenbar."
+          },
+          "orderkosten": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: je nach Volumen 6 bis 300 CHF an der SIX; PostFinance Preisliste: 1.000 CHF = 12 CHF"
+          },
+          "etfSparplanKosten": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. PostFinance, ETF-Sparplan (https://www.postfinance.ch/en/private/investing/investments/etf/etf-saving-plan.html, gelesen 30.11.2026): „A saving plan costs 1% on the investment amount to execute (minimum fees CHF 1).“ Die Depotgebühr bleibt"
+          },
+          "sparrate": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "intervalle": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "handelsplaetze": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: CH 3, EU 12, USA 3 Handelsplätze"
+          },
+          "appIos": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "kundenservice": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          }
+        },
+        "finanzPunkte": {
+          "depotgebuehr": 0,
+          "etfSparplanProzent": 4,
+          "etfSparplanPauschal": 4,
+          "orderProzent": 3,
+          "orderPauschal": 0,
+          "mindestsparrate": 3,
+          "maximalsparrate": 0,
+          "intervalle": 2.5,
+          "handelsplaetze": 2,
+          "kapest": 0,
+          "kundenservice": 3,
+          "app": 5,
+          "abzug": 0
+        },
+        "halalAnlagenPunkte": {}
+      },
+      {
+        "id": "migros-bank-depot-ch",
+        "name": "Migros Bank",
+        "produkt": "E-Banking-Depot",
+        "domain": "migrosbank.ch",
+        "haus": "migros-bank",
+        "werte": {
+          "zinsfreiAbStart": null,
+          "halalEtfsFonds": null,
+          "halalSukuk": null,
+          "kreditAbStart": null,
+          "depotgebuehr": "0,23 % im Jahr, mindestens 50 CHF",
+          "orderkosten": "40 CHF an der SIX",
+          "etfSparplanKosten": "0 %",
+          "sparrate": "ab 50 CHF",
+          "intervalle": "Monat, Quartal, Jahr",
+          "handelsplaetze": "CH, EU, USA, Sonstige",
+          "appIos": "4,5 / 5",
+          "kundenservice": "Telefon, Chat"
+        },
+        "quellen": {
+          "depotgebuehr": {
+            "url": "https://www.migrosbank.ch/de/dam/downloads/de/broschuere/preis-broschuere.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "Migros Bank, Broschüre „Preise für Dienstleistungen“ (gelesen 30.11.2026), Kapitalmarktanlagen, Aktien und andere Anlagen: „Verwahrung … Volumen unter CHF 750’000, jährlich 0,230%“, „Mindestens jährlich CHF 50 je Depot“, „Die Preise sind zuzüglich Mehrwertsteuer.“ Finanzfluss zeigt 0,25 %, mindestens 54 CHF (mit Mehrwertsteuer)."
+          },
+          "orderkosten": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Migros Bank (gleiche Broschüre): „Kauf/Verkauf über E-Banking (wenn verfügbar) CHF 40“, ab 01.01.2027 flexibles Preismodell (Inland 0 bis 1.000 CHF = CHF 5)"
+          },
+          "etfSparplanKosten": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: Sparplan nur mit Migros-Bank-Fonds, kein ETF-Sparplan („auf Migros Bank Fonds beschränkt“)"
+          },
+          "sparrate": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "intervalle": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "handelsplaetze": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "appIos": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "kundenservice": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          }
+        },
+        "finanzPunkte": {
+          "depotgebuehr": 0,
+          "etfSparplanProzent": 6,
+          "etfSparplanPauschal": 4,
+          "orderProzent": 3,
+          "orderPauschal": 0,
+          "mindestsparrate": 0,
+          "maximalsparrate": 0,
+          "intervalle": 1.5,
+          "handelsplaetze": 2,
+          "kapest": 0,
+          "kundenservice": 3,
+          "app": 5,
+          "abzug": 0
+        },
+        "halalAnlagenPunkte": {}
+      },
+      {
+        "id": "zkb-depot-ch",
+        "name": "Zürcher Kantonalbank",
+        "produkt": "eTrading",
+        "domain": "zkb.ch",
+        "haus": "zkb",
+        "werte": {
+          "zinsfreiAbStart": null,
+          "halalEtfsFonds": null,
+          "halalSukuk": null,
+          "kreditAbStart": null,
+          "depotgebuehr": "0,30 % im Jahr je Position (Ausland 0,40 %), mindestens 50 CHF je Depot",
+          "orderkosten": "0,5 %, mindestens 50 CHF",
+          "etfSparplanKosten": "nicht möglich",
+          "sparrate": "kein Sparplan",
+          "intervalle": "kein Sparplan",
+          "handelsplaetze": "CH, EU, USA, Sonstige",
+          "appIos": "4,8 / 5",
+          "kundenservice": "Telefon"
+        },
+        "quellen": {
+          "depotgebuehr": {
+            "url": "https://www.zkb.ch/media/zkb/dokumente/legal/preisuebersichten/preisuebersicht-anlagegeschaeft.pdf",
+            "stand": "01.10.2025",
+            "hinweis": "Zürcher Kantonalbank, „Preisübersicht Anlagegeschäft, Preise ab Oktober 2025“ (gelesen 30.11.2026): „Im Inland verwahrte Wertschriften 0,30% p.a. (mind. CHF 3.– / Monat)“, „Im Ausland verwahrte Wertschriften 0,40% p.a. (mind. CHF 4.– / Monat)“, „Pro Depot CHF 50.– p.a.“ (Mindestpreis); „Kunden mit Domizil Schweiz … wird darauf die Mehrwertsteuer … belastet“. Finanzfluss zeigt 1,3 %, mindestens 54 CHF und weicht damit ab."
+          },
+          "orderkosten": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. ZKB Preisübersicht Anlagegeschäft: Aktien und andere börsengehandelte Papiere Schweiz, digitale Kanäle, bis CHF 100’000: „0,50%“, „Mindestgebühr CHF 50.–“"
+          },
+          "etfSparplanKosten": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: „nicht möglich“"
+          },
+          "sparrate": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: kein Sparplan"
+          },
+          "intervalle": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF. Finanzfluss: kein Sparplan"
+          },
+          "handelsplaetze": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "appIos": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          },
+          "kundenservice": {
+            "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
+            "stand": "30.11.2026",
+            "hinweis": "Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, gelesen am 30.11.2026, Preise in CHF"
+          }
+        },
+        "finanzPunkte": {
+          "depotgebuehr": 0,
+          "etfSparplanProzent": 0,
+          "etfSparplanPauschal": 0,
+          "orderProzent": 1.5,
+          "orderPauschal": 6,
+          "mindestsparrate": 0,
+          "maximalsparrate": 0,
+          "intervalle": 0.0,
+          "handelsplaetze": 2,
+          "kapest": 0,
+          "kundenservice": 2,
+          "app": 5,
+          "abzug": 0
+        },
+        "halalAnlagenPunkte": {}
       }
     ],
   },
   "girokonto": {
     /* Prüfung DACH1 M-3 (23.11.2026): bis flatex-CH-Vergütung, Saxo-Zinssatz und die Lücken geklärt sind „In Vorbereitung“. */
     entwurf: true,
-    stand: "23.11.2026",
-    quellenHinweis: "Basis: Preislisten und Bedingungen der Banken für die Schweiz, gelesen am 23.11.2026. Eigene Halal-Prüfung mit Anbieter-Belegen.",
+    stand: "30.11.2026",
+    quellenHinweis: "Basis: Preislisten und Bedingungen der Banken für die Schweiz, gelesen am 23.11.2026. Yuh, PostFinance, Raiffeisen, Zürcher, Berner, Luzerner, St. Galler, Waadtländer, Basler, Basellandschaftliche, Schaffhauser und Appenzeller Kantonalbank, Valiant, Alternative Bank Schweiz und BPS (Suisse): Preislisten, Zinsseiten und Konditionen der Banken, gelesen am 30.11.2026. Bei den meisten steht der Zins als Tabellenwert 0 % in der Zinsliste der Bank. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Privatkonten, die du mit Wohnsitz in der Schweiz eröffnen kannst.", "Für Muslime entscheiden drei Punkte: Liegt dein Geld ohne Zinsen, gibt es keinen Überzug ab Start, und kommt die Karte ohne Kreditrahmen?"],
-    reihenfolge: ["n26-standard-ch", "neon-free-ch", "migros-bank-privatkonto-ch", "ubs-privatkonto-easy-ch", "revolut-standard-ch"],
+    reihenfolge: ["n26-standard-ch", "neon-free-ch", "ubs-privatkonto-easy-ch", "revolut-standard-ch", "yuh-konto-ch", "postfinance-privatkonto-ch", "raiffeisen-privatkonto-ch", "migros-bank-privatkonto-ch", "zkb-privatkonto-ch", "bekb-privatkonto-ch", "lukb-privatkonto-ch", "sgkb-privatkonto-ch", "bcv-privatkonto-ch", "valiant-privatkonto-ch", "bkb-privatkonto-ch", "blkb-privatkonto-ch", "shkb-privatkonto-ch", "abs-privatkonto-ch", "bps-suisse-privatkonto-ch", "appkb-privatkonto-ch"],
     anbieter: [
       {
         "id": "n26-standard-ch",
@@ -853,6 +1384,1376 @@ export const SCHWEIZ: LandDaten = {
           "app": 2,
           "ident": 0,
           "ohneBedingung": 4,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "yuh-konto-ch",
+        "name": "Yuh",
+        "produkt": "Konto",
+        "domain": "yuh.com",
+        "haus": "yuh",
+        "werte": {
+          "zinsfreiAbStart": null,
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "0 CHF",
+          "debitkarte": "Debit Mastercard, 0 CHF",
+          "applePay": true,
+          "abhebungen": "1 Bezug je Kalenderwoche gratis, danach 1,90 CHF",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": "4,90 CHF je Bezug",
+          "auslandFremdAbheben": "4,90 CHF je Bezug",
+          "auslandFremdZahlen": "0 %, dazu 0,95 % Wechselkurs",
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon, Chat",
+          "filialen": null,
+          "appIos": "4,7 / 5"
+        },
+        "quellen": {
+          "karteOhneKredit": {
+            "url": "https://www.yuh.com/en/pricing/",
+            "stand": "30.11.2026",
+            "hinweis": "Yuh Preisseite, Abschnitt „Debit Mastercard“: „Physical card, delivered to your door – Free“, „Virtual card, available in your app – Free“. Die Bank nennt die Karte Debit Mastercard."
+          },
+          "kontofuehrung": {
+            "url": "https://www.yuh.com/en/pricing/",
+            "stand": "30.11.2026",
+            "hinweis": "Yuh Preisseite, „Fee-free bank account“: „Account with Swiss IBAN – Free“, „Account management – Free“."
+          },
+          "debitkarte": {
+            "url": "https://www.yuh.com/en/pricing/",
+            "stand": "30.11.2026",
+            "hinweis": "Yuh Preisseite: „Debit Mastercard“, „Physical card, delivered to your door – Free“."
+          },
+          "applePay": {
+            "url": "https://www.yuh.com/en/pay/",
+            "stand": "30.11.2026",
+            "hinweis": "Yuh, Seite Pay: „Make fast, private and secure payments with Apple Pay, Google Pay, Samsung Pay or Swatch Pay.“"
+          },
+          "abhebungen": {
+            "url": "https://www.yuh.com/en/pricing/",
+            "stand": "30.11.2026",
+            "hinweis": "Yuh Preisseite: „ATM withdrawal in Switzerland – 1 free withdrawal per week“, Fußnote: „One free withdrawal per calendar week starting on Monday. 1.90 CHF per subsequent withdrawal.“"
+          },
+          "auslandAbheben": {
+            "url": "https://www.yuh.com/en/pricing/",
+            "stand": "30.11.2026",
+            "hinweis": "Yuh Preisseite: „ATM withdrawal abroad … 4.90 CHF per withdrawal“."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.yuh.com/en/pricing/",
+            "stand": "30.11.2026",
+            "hinweis": "Yuh Preisseite: „ATM withdrawal abroad … 4.90 CHF per withdrawal“ (Yuh hat keine eigenen Automaten, die Zeile gilt für jeden Automaten im Ausland)."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://www.yuh.com/en/pricing/",
+            "stand": "30.11.2026",
+            "hinweis": "Yuh Preisseite: „Foreign transaction fee on card payments – 0%“, „Currency exchange fee, charged only when a currency is exchanged – 0.95%“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.yuh.com/en/pricing/",
+            "stand": "30.11.2026",
+            "hinweis": "Yuh Preisseite, Bank Transfers: „Bank transfers in Switzerland and Liechtenstein in 13 currencies – Free“, „SEPA transfers in EUR – Free“."
+          },
+          "kundenservice": {
+            "url": "https://www.yuh.com/en/pricing/",
+            "stand": "30.11.2026",
+            "hinweis": "Yuh Preisseite, Customer Care: „Phone support – Free“, „Message support – Free“, „In-app chat support – Free“."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/yuh-deine-app-dein-geld/id1493935010",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „Yuh – Deine App. Dein Geld.“ (Swissquote), Bewertung 4,68 von 5 aus 23.484 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 15,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 4,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "postfinance-privatkonto-ch",
+        "name": "PostFinance",
+        "produkt": "Privatkonto (Paket Smart)",
+        "domain": "postfinance.ch",
+        "haus": "postfinance",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "5 CHF im Monat (Paket Smart)",
+          "debitkarte": "PostFinance Card (Debitkarte), im Paket enthalten",
+          "applePay": true,
+          "abhebungen": "gratis an Postomaten, in Poststellen und bei Migros, Coop Pronto, Denner",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": "5 CHF je Bezug",
+          "auslandFremdAbheben": "5 CHF je Bezug",
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": true,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": "4,4 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.postfinance.ch/en/subject/current-interest-rates.html",
+            "stand": "30.11.2026",
+            "hinweis": "PostFinance, Zinsseite, Konten für den Zahlungsverkehr: „Private account in CHF … Interest in CHF 0.00%“, „Valid since 1 August 2025“. Paketseite: „The current interest rate for the private account in CHF is 0.00%.“ Tabellenwert, kein Satz „unverzinst“."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.postfinance.ch/en/private/paying-saving/accounts/personal-account-chf.html",
+            "stand": "30.11.2026",
+            "hinweis": "PostFinance, Privatkonto CHF: „wish to shop online without a credit card using a free debit card“, „The PostFinance Card in CHF is included free of charge.“, „The PostFinance Card combined with Debit Mastercard® enables you to withdraw cash worldwide“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.postfinance.ch/en/private/paying-saving/banking-packages/banking-packages-for-adults.html",
+            "stand": "30.11.2026",
+            "hinweis": "PostFinance, Bankpakete: „Smart CHF 5/month“ mit „Private account in CHF, EUR or a foreign currency“ und „PostFinance Card“. Privatkonto Seite: „Private accounts are part of the Smart and SmartPlus banking packages.“ und „PostFinance only offers private and savings accounts and the PostFinance Card as part of one of the two banking packages.“ Ermäßigung: „If you combine Smart with a PostFinance mortgage, life insurance or invested assets, the banking package is free of charge.“ Für Wohnsitz im Ausland: „CHF 25/month per account“."
+          },
+          "debitkarte": {
+            "url": "https://www.postfinance.ch/en/private/paying-saving/accounts/personal-account-chf.html",
+            "stand": "30.11.2026",
+            "hinweis": "PostFinance, Privatkonto CHF: „The PostFinance Card in CHF is included free of charge.“ und „The PostFinance Card in Swiss francs is free of charge and comes with your private account in Swiss francs.“"
+          },
+          "applePay": {
+            "url": "https://www.postfinance.ch/en/private/paying-saving/banking-packages/banking-packages-for-adults.html",
+            "stand": "30.11.2026",
+            "hinweis": "PostFinance, Paket Smart, Mobile payment: „For example, PostFinance TWINT, Apple Pay and Google Pay.“"
+          },
+          "abhebungen": {
+            "url": "https://www.postfinance.ch/en/private/paying-saving/banking-packages/banking-packages-for-adults.html",
+            "stand": "30.11.2026",
+            "hinweis": "PostFinance, Paket Smart, Cash withdrawals with the PostFinance Card: „At Postomats, in Swiss Post branches and with third-party partners (free of charge)“, „With Migros, in the Coop Pronto shops and in Denner, you can withdraw your cash free of charge.“ Fremde Banken: „At third-party banks (CHF 2/withdrawal)“."
+          },
+          "auslandAbheben": {
+            "url": "https://www.postfinance.ch/en/private/paying-saving/banking-packages/banking-packages-for-adults.html",
+            "stand": "30.11.2026",
+            "hinweis": "PostFinance, Paket Smart: „At banks abroad (CHF 5/withdrawal)“."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.postfinance.ch/en/private/paying-saving/banking-packages/banking-packages-for-adults.html",
+            "stand": "30.11.2026",
+            "hinweis": "PostFinance, Paket Smart: „At banks abroad (CHF 5/withdrawal)“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.postfinance.ch/en/private/paying-saving/accounts/personal-account-chf.html",
+            "stand": "30.11.2026",
+            "hinweis": "PostFinance, Privatkonto CHF, FAQ: „Electronic payments and standing orders (via e-finance/PostFinance App) and setting up standing orders online (in e-finance/PostFinance App) are free of charge within Switzerland.“"
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/postfinance-app/id386766642",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „PostFinance App“ (Die Schweizerische Post), Bewertung 4,37 von 5 aus 49.321 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 3,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "raiffeisen-privatkonto-ch",
+        "name": "Raiffeisen (Raiffeisenbank Zürich)",
+        "produkt": "Privatkonto",
+        "domain": "raiffeisen.ch",
+        "haus": "raiffeisen",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "60 CHF im Jahr (5 CHF im Monat)",
+          "debitkarte": "Visa Debit Card, 48 CHF im Jahr",
+          "applePay": true,
+          "abhebungen": "gratis an Raiffeisen-Geldautomaten, 12 Bezüge im Jahr an Fremdbank-Automaten",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": "4,50 CHF je Bezug",
+          "auslandFremdAbheben": "4,50 CHF je Bezug",
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon",
+          "filialen": null,
+          "appIos": "4,7 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.raiffeisen.ch/content/dam/www/zuerich/pdf-neu/zinsen-preise/konto-zinsen-pk-2026-ab-01-01-2026-de.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenbank Zürich, Konten und Zinssätze Privatkunden, „Gültig ab 1. November 2025 (Änderungen vorbehalten)“: Privatkonto „zinslos“. Produktseite (raiffeisen.ch/zuerich/…/privatkonto.html): „Zinssatz 0,000%“ und „Die Guthabenverzinsung kann sich verändern, der Zinssatz richtet sich nach dem Geld- und Kapitalmarkt“. Gilt für die Raiffeisenbank Zürich, andere Raiffeisenbanken setzen eigene Sätze."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.raiffeisen.ch/rch/de/privatkunden/konten-und-bezahlen/visa-debit.html",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisen, Visa Debit Card: „Im Gegensatz zur Kreditkarte wird das Bankkonto bei Zahlungen mit der Visa Debit Card direkt belastet.“"
+          },
+          "kontofuehrung": {
+            "url": "https://www.raiffeisen.ch/content/dam/www/zuerich/pdf-neu/zinsen-preise/dienstleistungspreise-privatkunden-ab-01-2026-de.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenbank Zürich, Dienstleistungspreise Privatkunden, gültig ab 1. Januar 2026: Spalte Privatkonto CHF/EUR, „Kontoführungsgebühr pro Jahr: CHF 60.–“. Produktseite: „Kontoführungsgebühr CHF 60.– pro Jahr“. Für Mitglieder: „kostenlos/CHF 60.–“ unter Bedingung (Mitgliedschaft)."
+          },
+          "debitkarte": {
+            "url": "https://www.raiffeisen.ch/content/dam/www/zuerich/pdf-neu/zinsen-preise/dienstleistungspreise-privatkunden-ab-01-2026-de.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenbank Zürich, Dienstleistungspreise Privatkunden, gültig ab 1. Januar 2026: „Kartengebühr pro Jahr Visa Debit Card: CHF 48.–“ (Spalte Privatkonto CHF/EUR); für Mitglieder im 1. Jahr kostenlos."
+          },
+          "applePay": {
+            "url": "https://www.raiffeisen.ch/zuerich/de/privatkunden/konten-und-bezahlen/mobiles-bezahlen.html",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenbank Zürich, Mobiles Bezahlen: „Sie können Ihre Raiffeisen Debit-, Kredit- & Prepaidkarte ganz einfach bei mobilen Bezahllösungen wie Google Pay, Apple Pay und Samsung Pay hinterlegen.“"
+          },
+          "abhebungen": {
+            "url": "https://www.raiffeisen.ch/content/dam/www/zuerich/pdf-neu/zinsen-preise/dienstleistungspreise-privatkunden-ab-01-2026-de.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenbank Zürich, Dienstleistungspreise Privatkunden, Debitkarten, Bargeldbezug: „an Raiffeisen Geldautomaten in CHF und EUR in der Schweiz: kostenlos“; „an Fremdbank-Geldautomaten in CHF in der Schweiz: CHF 2.–“ (Privatkonto)."
+          },
+          "auslandAbheben": {
+            "url": "https://www.raiffeisen.ch/content/dam/www/zuerich/pdf-neu/zinsen-preise/dienstleistungspreise-privatkunden-ab-01-2026-de.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenbank Zürich, Dienstleistungspreise Privatkunden, Debitkarten: „an Geldautomaten im Ausland: CHF 4.50“."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.raiffeisen.ch/content/dam/www/zuerich/pdf-neu/zinsen-preise/dienstleistungspreise-privatkunden-ab-01-2026-de.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenbank Zürich, Dienstleistungspreise Privatkunden, Debitkarten: „an Geldautomaten im Ausland: CHF 4.50“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.raiffeisen.ch/content/dam/www/zuerich/pdf-neu/zinsen-preise/dienstleistungspreise-privatkunden-ab-01-2026-de.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenbank Zürich, Dienstleistungspreise Privatkunden, Zahlungen Inland, Zahlungen via E-Banking: „Zahlung mit Kontonummer oder IBAN: kostenlos“."
+          },
+          "kundenservice": {
+            "url": "https://www.raiffeisen.ch/content/dam/www/zuerich/pdf-neu/zinsen-preise/dienstleistungspreise-privatkunden-ab-01-2026-de.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenbank Zürich, Kopfzeile der Dienstleistungspreise: „T 043 244 78 78“ (Telefon der Bank)."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/raiffeisen/id1613493180",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „Raiffeisen“ (Raiffeisen Schweiz Genossenschaft), Bewertung 4,73 von 5 aus 23.458 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 3,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "zkb-privatkonto-ch",
+        "name": "Zürcher Kantonalbank",
+        "produkt": "Privatkonto",
+        "domain": "zkb.ch",
+        "haus": "zkb",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "0 CHF (bis zu 3 Privatkonten)",
+          "debitkarte": "ZKB Visa Debit Card, gebührenpflichtig",
+          "applePay": true,
+          "abhebungen": null,
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": null,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": "4,8 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.zkb.ch/de/private/konten-karten/privatkonten/privatkonto.html",
+            "stand": "30.11.2026",
+            "hinweis": "ZKB, Privatkonto CHF, Leistungen und Konditionen, Zinsen: „Zinssatz Zinsstufe 0,000% unbeschränkt“, „Letzte Änderung: 16.02.2015, 07:00“."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.zkb.ch/de/private/konten-karten/privatkonten/privatkonto.html",
+            "stand": "30.11.2026",
+            "hinweis": "ZKB, Privatkonto CHF, Zusatzleistungen: „Kostenlose Kontokarte sowie weitere gebührenpflichtige Karten der Zürcher Kantonalbank (ZKB Visa Debit Card, Kreditkarten)“. Die Bank nennt die Karte Visa Debit Card."
+          },
+          "kontofuehrung": {
+            "url": "https://www.zkb.ch/de/private/konten-karten/privatkonten/privatkonto.html",
+            "stand": "30.11.2026",
+            "hinweis": "ZKB, Privatkonto CHF, Preise Kontoführung: „Bis zu 3 Privatkonten ohne Kontoführungsgebühr und jedes weitere Privatkonto für CHF 1.– pro Monat.“"
+          },
+          "debitkarte": {
+            "url": "https://www.zkb.ch/de/private/konten-karten/privatkonten/privatkonto.html",
+            "stand": "30.11.2026",
+            "hinweis": "ZKB, Privatkonto CHF: „weitere gebührenpflichtige Karten der Zürcher Kantonalbank (ZKB Visa Debit Card, Kreditkarten)“. Die Höhe der Gebühr steht auf dieser Seite nicht."
+          },
+          "applePay": {
+            "url": "https://www.zkb.ch/de/private/digitales-banking/mobile-banking/mobiles-bezahlen.html",
+            "stand": "30.11.2026",
+            "hinweis": "ZKB, Mobiles Bezahlen: „Hinterlegen Sie Ihre Karte einfach in Ihrer digitalen Wallet wie Apple Pay, Google Pay oder Samsung Pay“ und „Das Einrichten von Apple Pay ist mit der ZKB Visa Debit Card und allen Kreditkarten möglich.“"
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/zkb-mobile-banking/id428937855",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „ZKB Mobile Banking“ (Zuercher Kantonalbank), Bewertung 4,76 von 5 aus 120.932 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 15,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 0,
+          "einzahlen": 0,
+          "mobilesBezahlen": 8,
+          "sepa": 0,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 4,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "bekb-privatkonto-ch",
+        "name": "Berner Kantonalbank",
+        "produkt": "Privatkonto",
+        "domain": "bekb.ch",
+        "haus": "bekb",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "30 CHF im Jahr (2,50 CHF im Monat)",
+          "debitkarte": "Debit Mastercard, 50 CHF im Jahr",
+          "applePay": true,
+          "abhebungen": "gratis an Bancomaten von Kantonalbanken in CHF",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": true,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": "4,7 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.bekb.ch/services/zinsen-und-boerseninformationen/zinssaetze",
+            "stand": "30.11.2026",
+            "hinweis": "BEKB, Zinssätze, Zahlungskonten für Privatkunden: „Privatkonto Zinssatz Gültig bis Unverzinst Unbeschränkt Änderungen bleiben vorbehalten.“"
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.bekb.ch/privatkunden/konten-und-karten/zahlungskonten/privatkonto",
+            "stand": "30.11.2026",
+            "hinweis": "BEKB, Privatkonto: „Kreditmöglichkeiten Nicht vorgesehen, Kontoüberziehungszinssatz 9%“."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.bekb.ch/de/privatkunden/konten-und-karten/bankkarten-und-kreditkarten/debit-mastercard",
+            "stand": "30.11.2026",
+            "hinweis": "BEKB, Debit Mastercard: „Sämtliche Zahlungen und Bargeldbezüge werden direkt von Ihrem BEKB-Konto abgebucht.“ Die Karte heißt Debit Mastercard. Privatkonto-Seite: „Das Privatkonto kann bei Bedarf mit weiteren Dienstleistungen wie Debit- und Kreditkarten oder Sparkonten ergänzt werden.“"
+          },
+          "kontofuehrung": {
+            "url": "https://www.bekb.ch/privatkunden/konten-und-karten/zahlungskonten/privatkonto",
+            "stand": "30.11.2026",
+            "hinweis": "BEKB, Privatkonto: „Kontoführung CHF 30.–/Jahr“, „Kontoeröffnung/-saldierung Kostenlos“."
+          },
+          "debitkarte": {
+            "url": "https://www.bekb.ch/privatkunden/konten-und-karten/zahlungskonten/privatkonto",
+            "stand": "30.11.2026",
+            "hinweis": "BEKB, Privatkonto, Karten: „Debit Mastercard CHF 50.–/Jahr“."
+          },
+          "applePay": {
+            "url": "https://www.bekb.ch/de/privatkunden/e-banking-apps/mobiles-banking/apple-pay",
+            "stand": "30.11.2026",
+            "hinweis": "BEKB, Apple Pay: „Fügen Sie Ihre Karte zu Apple Pay hinzu.“ und „Unsere Debit Mastercard“. Google Pay ist auf der BEKB-Seite nicht genannt."
+          },
+          "abhebungen": {
+            "url": "https://www.bekb.ch/de/privatkunden/konten-und-karten/bankkarten-und-kreditkarten/debit-mastercard",
+            "stand": "30.11.2026",
+            "hinweis": "BEKB, Debit Mastercard, Bargeldbezug an Bancomaten, Inland in CHF: „bei einer Kantonalbank kostenlos“, „übrige Banken CHF 2.–/Bezug“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.bekb.ch/privatkunden/konten-und-karten/zahlungskonten/privatkonto",
+            "stand": "30.11.2026",
+            "hinweis": "BEKB, Privatkonto, Zahlungen: „Inland in CHF E-Banking: kostenlos“, „Dauerauftrag: kostenlos“; SEPA-Zahlungen im E-Banking „kostenlos oder gemäss Preisübersicht“."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/bekb-app-mobile-banking/id1055344866",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „BEKB App – Mobile Banking“ (BEKB | BCBE), Bewertung 4,73 von 5 aus 27.664 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 5,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 4,
+          "sepa": 10,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "lukb-privatkonto-ch",
+        "name": "Luzerner Kantonalbank",
+        "produkt": "Privatkonto",
+        "domain": "lukb.ch",
+        "haus": "lukb",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "3 CHF im Monat (ab 26 Jahren)",
+          "debitkarte": "Visa Debit",
+          "applePay": true,
+          "abhebungen": null,
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": null,
+          "kundenservice": "Telefon",
+          "filialen": null,
+          "appIos": "4,7 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.lukb.ch/.dam/c1efa61d-26cb-4e7d-9055-710245fc51dc/LUKB-Zinssaetze-im-Ueberblick-passiv.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "LUKB, Zinssätze im Überblick, „Konten zum Zahlen (gültig ab 1. Juli 2025)“: „Privat- und Geschäftskonto CHF 0.000 %“. Produktübersicht (Stand 01.12.2024): „Privatkonto CHF: 0.000 %“ und „Die Zinssätze können von der LUKB jederzeit angepasst werden.“"
+          },
+          "karteOhneKredit": {
+            "url": "https://www.lukb.ch/.dam/44c758a3-2f4f-4f93-bfd5-485575f5b452/LUKB-Privatkonto-Produktuebersicht.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "LUKB, Privatkonto Produktübersicht, Ergänzende Produkte: „Visa-Debitkarte CHF/EUR“, getrennt von „Kreditkarte CHF/EUR/USD“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.lukb.ch/.dam/44c758a3-2f4f-4f93-bfd5-485575f5b452/LUKB-Privatkonto-Produktuebersicht.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "LUKB, Privatkonto Produktübersicht (Stand 01.12.2024): „Privatpersonen (Privatkonto CHF ab 26 Jahren)“, „Kontoführung: CHF 3.00 pro Monat“, „CHF 2.00 pro Monat bei einem durchschnittlichen monatlichen Gesamtvermögen ab CHF 10'000.00“, „kostenlos für Kunden mit: einer LUKB-Hypothek …“."
+          },
+          "debitkarte": {
+            "url": "https://www.lukb.ch/.dam/44c758a3-2f4f-4f93-bfd5-485575f5b452/LUKB-Privatkonto-Produktuebersicht.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "LUKB, Privatkonto Produktübersicht: „Visa-Debitkarte CHF/EUR“ als ergänzendes Produkt. Der Preis steht im Dokument nicht."
+          },
+          "applePay": {
+            "url": "https://www.lukb.ch/private/zahlen-sparen/mobile-payment",
+            "stand": "30.11.2026",
+            "hinweis": "LUKB, Mobile Payment: „Verwenden Sie Apple Pay mit unseren Visa Debit- und Kreditkarten.“ und „Verwenden Sie Google Pay mit unseren Visa Debit- und Kreditkarten.“"
+          },
+          "kundenservice": {
+            "url": "https://www.lukb.ch/.dam/44c758a3-2f4f-4f93-bfd5-485575f5b452/LUKB-Privatkonto-Produktuebersicht.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "LUKB, Produktübersicht, Fußzeile: „Beratungscenter: Tel. +41 (0) 844 822 811“."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/lukb-e-banking/id1263856292",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „LUKB E-Banking“ (Luzerner Kantonalbank AG), Bewertung 4,75 von 5 aus 7.462 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 5,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 0,
+          "einzahlen": 0,
+          "mobilesBezahlen": 8,
+          "sepa": 0,
+          "support": 5,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "sgkb-privatkonto-ch",
+        "name": "St. Galler Kantonalbank",
+        "produkt": "Privatkonto",
+        "domain": "sgkb.ch",
+        "haus": "sgkb",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "0 CHF",
+          "debitkarte": "Debitkarte, 50 CHF im Jahr",
+          "applePay": true,
+          "abhebungen": "gratis an Kantonalbank-Bancomaten in CHF",
+          "bargeldEinzahlen": "kostenlos in CHF",
+          "auslandAbheben": "5 CHF je Bezug",
+          "auslandFremdAbheben": "5 CHF je Bezug",
+          "auslandFremdZahlen": "1,25 %, höchstens 1,50 CHF",
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon",
+          "filialen": null,
+          "appIos": "4,6 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.sgkb.ch/.dam/3fbaecf1-9e90-4be5-8c3a-9671a5cbdf26/sgkb-factsheet-privatkonto.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "SGKB, Factsheet Privatkonto, „Stand: November 2025 | Änderungen vorbehalten“: „Zinssatz 0.000 % p.a.“."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.sgkb.ch/.dam/4c4dedd0-3ce2-420b-bb95-700e1257b7b7/preise-sgkb-konten-karten-geldverkehr-finanzieren.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "SGKB, Die Dienstleistungen und Preise für Bankgeschäfte, gültig ab 01. Juli 2026, Abschnitt „Debitkarten“: „Preisübersicht Debitkarten“, „Debitkarte … Jahresgebühr pro Karte CHF 50.–“, getrennt von „Kreditkarten“. Factsheet Privatkonto: „Konto für Debit- und Kreditkarten sowie TWINT“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.sgkb.ch/.dam/4c4dedd0-3ce2-420b-bb95-700e1257b7b7/preise-sgkb-konten-karten-geldverkehr-finanzieren.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "SGKB, Preise, gültig ab 01. Juli 2026, Konten zum Zahlen: „Privatkonto – Kostenlos“. Factsheet: „Kontoführung kostenlos“."
+          },
+          "debitkarte": {
+            "url": "https://www.sgkb.ch/.dam/4c4dedd0-3ce2-420b-bb95-700e1257b7b7/preise-sgkb-konten-karten-geldverkehr-finanzieren.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "SGKB, Preise, gültig ab 01. Juli 2026, Debitkarten: „Jahresgebühr pro Karte CHF 50.–“ (Debitkarte Stu/You: kostenlos)."
+          },
+          "applePay": {
+            "url": "https://www.sgkb.ch/de/privatkunden/mobiles-bezahlen",
+            "stand": "30.11.2026",
+            "hinweis": "SGKB, Mobiles Bezahlen, Weitere Produkte für bargeldloses Bezahlen: Apple Pay mit „Visa Debit ✓“ und Google Pay mit „Visa Debit ✓“."
+          },
+          "abhebungen": {
+            "url": "https://www.sgkb.ch/.dam/4c4dedd0-3ce2-420b-bb95-700e1257b7b7/preise-sgkb-konten-karten-geldverkehr-finanzieren.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "SGKB, Preise, Debitkarten, Bargeldbezug in der Schweiz: „CHF-Bezüge an Kantonalbank-Bancomaten Kostenlos“, „CHF-Bezüge an Fremd-Bancomaten CHF 2.–“."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://www.sgkb.ch/.dam/4c4dedd0-3ce2-420b-bb95-700e1257b7b7/preise-sgkb-konten-karten-geldverkehr-finanzieren.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "SGKB, Preise, Debitkarten, Bargeldeinzahlungen: „CHF Kostenlos“, „EUR auf CHF-Konto Kostenlos“."
+          },
+          "auslandAbheben": {
+            "url": "https://www.sgkb.ch/.dam/4c4dedd0-3ce2-420b-bb95-700e1257b7b7/preise-sgkb-konten-karten-geldverkehr-finanzieren.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "SGKB, Preise, Debitkarten, Bargeldbezüge im Ausland: „Bancomaten im Ausland CHF 5.–“."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.sgkb.ch/.dam/4c4dedd0-3ce2-420b-bb95-700e1257b7b7/preise-sgkb-konten-karten-geldverkehr-finanzieren.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "SGKB, Preise, Debitkarten, Bargeldbezüge im Ausland: „Bancomaten im Ausland CHF 5.–“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://www.sgkb.ch/.dam/4c4dedd0-3ce2-420b-bb95-700e1257b7b7/preise-sgkb-konten-karten-geldverkehr-finanzieren.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "SGKB, Preise, Debitkarten, Einkäufe vor Ort: „im Ausland 1.25 %, max. CHF 1.50“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.sgkb.ch/.dam/4c4dedd0-3ce2-420b-bb95-700e1257b7b7/preise-sgkb-konten-karten-geldverkehr-finanzieren.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "SGKB, Preise, Zahlungsverkehr: „Via E-Banking / eBill Kostenlos“, „Dauerauftrag via E-Banking Kostenlos“."
+          },
+          "kundenservice": {
+            "url": "https://www.sgkb.ch/.dam/3fbaecf1-9e90-4be5-8c3a-9671a5cbdf26/sgkb-factsheet-privatkonto.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "SGKB, Factsheet Privatkonto: „Haben Sie Fragen? … 0844 811 811“."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/sgkb-ihre-finanzbegleiterin/id417699737",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „SGKB – Ihre Finanzbegleiterin“ (St.Galler Kantonalbank AG), Bewertung 4,57 von 5 aus 11.676 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 15,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 3,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 4,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "bcv-privatkonto-ch",
+        "name": "Banque Cantonale Vaudoise",
+        "produkt": "Privatkonto (Formule Directe)",
+        "domain": "bcv.ch",
+        "haus": "bcv",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "3,50 CHF im Monat",
+          "debitkarte": "Visa Debit, im Monatspreis enthalten",
+          "applePay": null,
+          "abhebungen": "gratis an Bancomaten der BCV und anderer Kantonalbanken",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": null,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": "4,6 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.bcv.ch/content/dam/bcv/brochure---flyer/40-710-Affiche-Taux-Comptes-web.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BCV, Taux des comptes, „Dès le 1er mai 2026“: „Comptes privés … Formule Directe 0,00%“. Fußnote: „Les taux, conditions et prestations sont modifiables en tout temps et sans préavis.“"
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.bcv.ch/content/dam/bcv/brochure---flyer/40-710-Affiche-Taux-Comptes-web.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BCV, Taux des comptes, Fußnote: „Les dépassements autorisés par la Banque sont soumis à conditions et ils doivent faire l’objet d’un accord écrit particulier.“ (Übersetzung: Von der Bank bewilligte Überschreitungen unterliegen Bedingungen und brauchen eine besondere schriftliche Vereinbarung.) Dazu: „Tout découvert enregistré sur un compte de la gamme entraîne la perception d’un intérêt débiteur, calculé selon les taux du marché mais au maximum de 12%“."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.bcv.ch/content/dam/bcv/brochure---flyer/42-558_Brochure-Tarifs-web.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BCV, Brochure Tarifs, „Valables dès le 1er juillet 2026“, Comptes privés, Formule Directe: „Cartes Visa Debit – Cotisation annuelle: Incluse dans le forfait“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.bcv.ch/content/dam/bcv/brochure---flyer/42-558_Brochure-Tarifs-web.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BCV, Brochure Tarifs, gültig ab 1. Juli 2026, Comptes privés Personnes individuelles, Formule Directe: „Forfait mensuel CHF 3,50“, „Offert dès CHF 10 000 d’avoirs globaux“, „6 premiers mois offerts“, „Salariés, particuliers et indépendants dès 30 ans“."
+          },
+          "debitkarte": {
+            "url": "https://www.bcv.ch/content/dam/bcv/brochure---flyer/42-558_Brochure-Tarifs-web.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BCV, Brochure Tarifs, gültig ab 1. Juli 2026, Formule Directe: „Cartes Visa Debit – Cotisation annuelle: Incluse dans le forfait“, „Une carte par titulaire/mandataire, mais au maximum deux cartes par formule“."
+          },
+          "abhebungen": {
+            "url": "https://www.bcv.ch/content/dam/bcv/brochure---flyer/42-558_Brochure-Tarifs-web.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BCV, Brochure Tarifs, Formule Directe: „Retrait CHF/EUR aux bancomats BCV et des banques cantonales: Inclus“; „Retrait CHF aux bancomats d’autres banques en Suisse: CHF 3 par retrait“."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/bcv/id483412167",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „BCV“ (Banque Cantonale Vaudoise), Bewertung 4,62 von 5 aus 62.427 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 3,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 0,
+          "sepa": 0,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "valiant-privatkonto-ch",
+        "name": "Valiant",
+        "produkt": "Privatkonto",
+        "domain": "valiant.ch",
+        "haus": "valiant",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "5 CHF im Monat (0 CHF im Lila Set), ab 28 Jahren gratis nur im Set",
+          "debitkarte": "Debit Mastercard",
+          "applePay": null,
+          "abhebungen": null,
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": null,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": "4,6 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.valiant.ch/en/privatkunden/zahlen-konten-privatkonto",
+            "stand": "30.11.2026",
+            "hinweis": "Valiant, Privatkonto, Zinsen: „Zinssatz von 0,000% bis CHF 25 000.00“, „Über CHF 25 000.00: 0,000%“, „Letzte Zinssatzänderung: 15 July 2026 – Änderungen vorbehalten.“"
+          },
+          "karteOhneKredit": {
+            "url": "https://www.valiant.ch/en/privatkunden/zahlen-karten",
+            "stand": "30.11.2026",
+            "hinweis": "Valiant, Karten: „Debit Mastercard®: Möchten Sie rund um die Uhr bargeldlos zahlen oder Geld abheben? … Mit der Debit Mastercard bleiben Sie unabhängig und flexibel.“ Privatkonto-Seite: „Bargeldlos zahlen mit Debit Mastercard® und Kreditkarte oder TWINT“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.valiant.ch/en/privatkunden/zahlen-konten-privatkonto",
+            "stand": "30.11.2026",
+            "hinweis": "Valiant, Privatkonto, Konditionen: „Kostenlose Kontoführung im Lila Set ansonsten CHF 5.00/Monat“; „Zahlungskonto für alle Privatkundinnen und -kunden ab 28 Jahren jetzt gratis im Lila Set enthalten.“"
+          },
+          "debitkarte": {
+            "url": "https://www.valiant.ch/en/privatkunden/zahlen-karten",
+            "stand": "30.11.2026",
+            "hinweis": "Valiant, Karten: „Debit Mastercard®“. Der Preis steht auf dieser Seite nicht."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/valiant/id1573392361",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „Valiant“ (Valiant Holding AG), Bewertung 4,56 von 5 aus 14.447 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 3,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 0,
+          "einzahlen": 0,
+          "mobilesBezahlen": 0,
+          "sepa": 0,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "bkb-privatkonto-ch",
+        "name": "Basler Kantonalbank",
+        "produkt": "Privatkonto",
+        "domain": "bkb.ch",
+        "haus": "bkb",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "0 CHF (ein Konto je Kundenbeziehung)",
+          "debitkarte": "Visa Debit, 0 CHF (eine Karte je Kundenbeziehung)",
+          "applePay": true,
+          "abhebungen": "gratis an Bancomaten von Bank Cler und allen Kantonalbanken",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": true,
+          "kundenservice": null,
+          "filialen": true,
+          "appIos": "4,6 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.bkb.ch/de/privatkunden/konten-und-karten/konditionen-und-zinssaetze",
+            "stand": "30.11.2026",
+            "hinweis": "BKB, Konditionen und Zinssätze, Zahlen: „Privatkonto* 0,000 % Verzinsungslimite Keine“. Die Seite trägt kein Datum, die Bank schreibt: „Konditionenänderungen sind jederzeit möglich“."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.bkb.ch/de/privatkunden/konten-und-karten/privatkonten/privatkonto",
+            "stand": "30.11.2026",
+            "hinweis": "BKB, Privatkonto: „Mit dabei ist die gratis Visa Debit, mit der Sie im In- und Ausland bargeldlos und kontaktlos bezahlen.“ und „Visa Debit: 1 Visa Debit je Kundenbeziehung: kostenlose Jahresgebühr“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.bkb.ch/de/privatkunden/konten-und-karten/privatkonten/privatkonto",
+            "stand": "30.11.2026",
+            "hinweis": "BKB, Privatkonto: „Kostenlose Kontoführung bei einem Privatkonto“; „Kontoführung: 1 Konto je Kundenbeziehung kostenlos … Jedes weitere Konto CHF 1 pro Monat.“"
+          },
+          "debitkarte": {
+            "url": "https://www.bkb.ch/de/privatkunden/konten-und-karten/privatkonten/privatkonto",
+            "stand": "30.11.2026",
+            "hinweis": "BKB, Privatkonto: „Eine kostenlose Visa Debit“; „1 Visa Debit je Kundenbeziehung: kostenlose Jahresgebühr. Jede weitere Karte: gebührenpflichtig“."
+          },
+          "applePay": {
+            "url": "https://www.bkb.ch/de/digital-banking/mobile-payment",
+            "stand": "30.11.2026",
+            "hinweis": "BKB, Mobile Payment: „Apple Pay: Bezahlen Sie weltweit kontaktlos mit Ihren Apple-Geräten.“ „Google Pay™: Mit Google Pay können Sie an Millionen Orten schnell und einfach zahlen“."
+          },
+          "abhebungen": {
+            "url": "https://www.bkb.ch/de/privatkunden/konten-und-karten/privatkonten/privatkonto",
+            "stand": "30.11.2026",
+            "hinweis": "BKB, Privatkonto, Bezüge an Geldautomaten in der Schweiz: „Kostenlose Bezüge an Bancomaten der Bank Cler und aller Kantonalbanken, an allen anderen Geldautomaten CHF 2“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.bkb.ch/de/privatkunden/konten-und-karten/privatkonten/privatkonto",
+            "stand": "30.11.2026",
+            "hinweis": "BKB, Privatkonto: „Zahlungsaufträge Inland in CHF: Kostenlos per Digital Banking in CHF“; „Daueraufträge Inland in CHF: Alle Zahlungen kostenlos“."
+          },
+          "filialen": {
+            "url": "https://www.bkb.ch/de/privatkunden/konten-und-karten/privatkonten/privatkonto",
+            "stand": "30.11.2026",
+            "hinweis": "BKB, Privatkonto, Seitenfuß: „Filialen und Bancomaten: Wir sind überall in Ihrer Nähe.“"
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/bkb-digital-banking/id6445919680",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „BKB Digital Banking“ (Basler Kantonalbank), Bewertung 4,60 von 5 aus 5.361 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 15,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 4,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "blkb-privatkonto-ch",
+        "name": "Basellandschaftliche Kantonalbank",
+        "produkt": "Privatkonto",
+        "domain": "blkb.ch",
+        "haus": "blkb",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "5 CHF im Monat (0 CHF ab 10.000 CHF Vermögen, mit Hypothek oder bis 25 Jahre)",
+          "debitkarte": "Visa Debit, 40 CHF im Jahr",
+          "applePay": true,
+          "abhebungen": "gratis an Kantonalbank-Bancomaten in CHF",
+          "bargeldEinzahlen": "kostenlos",
+          "auslandAbheben": "5 CHF je Bezug",
+          "auslandFremdAbheben": "5 CHF je Bezug",
+          "auslandFremdZahlen": "0 CHF",
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon",
+          "filialen": null,
+          "appIos": "4,6 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.blkb.ch/dam/pdf/konto/Zinssaetze_Privatpersonen.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BLKB, Zinssätze CHF, „Ab 1. Mai 2026“: „Privatkonto 0,00%“. Zinsseite blkb.ch/kundencenter/zinssaetze-und-gebuehren/konten: „Privatkonto 0.000%“."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.blkb.ch/dam/pdf/prospekte/de/preise-und-konditionen-private.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BLKB, Preise und Konditionen Private (9.26), Debitkarten: „Visa Debit … Jahresgebühr Hauptkarte CHF 40.–“; Apple Pay-Seite: „Jetzt mit Ihrer Visa Debit oder Kreditkarte der BLKB.“ Die Bank führt die Visa Debit als Debitkarte, getrennt von der Kreditkarte."
+          },
+          "kontofuehrung": {
+            "url": "https://www.blkb.ch/dam/pdf/prospekte/de/preise-und-konditionen-private.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BLKB, Preise und Konditionen Private (9.26), Privatkonto: „Kontoführung spesenfrei – wenn das Gesamtvermögen … jederzeit mehr als CHF 10 000.– beträgt – wenn BLKB-Hypothek oder BLKB-Baukredit vorhanden – für Personen, die maximal 25 Jahre alt sind – wenn Digifolio vorhanden. Sonst: Kontoführung CHF 5.– pro Monat“."
+          },
+          "debitkarte": {
+            "url": "https://www.blkb.ch/dam/pdf/prospekte/de/preise-und-konditionen-private.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BLKB, Preise und Konditionen Private (9.26), Debitkarten: „Visa Debit Jahresgebühr Hauptkarte CHF 40.–“ („bis 25 Jahre bzw. mit Privatkonto Studierende: kostenlos“)."
+          },
+          "applePay": {
+            "url": "https://www.blkb.ch/privatpersonen/konten/mobile-payment.html",
+            "stand": "30.11.2026",
+            "hinweis": "BLKB, Mobile Payment: „Entdecken Sie die vielfältigen mobilen Bezahllösungen wie BLKB TWINT oder Apple Pay.“ Auswahl: „Apple Pay“, „Google Pay“, „Samsung Pay“; „Mit Apple Pay bezahlen … Jetzt mit Ihrer Visa Debit oder Kreditkarte der BLKB.“"
+          },
+          "abhebungen": {
+            "url": "https://www.blkb.ch/dam/pdf/prospekte/de/preise-und-konditionen-private.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BLKB, Preise und Konditionen Private (9.26), Debitkarten: „Bargeldbezug in CHF an Kantonalbank-Bancomaten kostenlos“, „an Bancomaten anderer Institute in der Schweiz CHF 2.–“."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://www.blkb.ch/dam/pdf/prospekte/de/preise-und-konditionen-private.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BLKB, Preise und Konditionen Private (9.26), Privatkonto: „Barbezüge/Bareinzahlungen kostenlos“."
+          },
+          "auslandAbheben": {
+            "url": "https://www.blkb.ch/dam/pdf/prospekte/de/preise-und-konditionen-private.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BLKB, Preise und Konditionen Private (9.26), Debitkarten: „Bargeldbezug an Bancomaten im Ausland (Landeswährung) CHF 5.–“."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.blkb.ch/dam/pdf/prospekte/de/preise-und-konditionen-private.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BLKB, Preise und Konditionen Private (9.26), Debitkarten: „Bargeldbezug an Bancomaten im Ausland (Landeswährung) CHF 5.–“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://www.blkb.ch/dam/pdf/prospekte/de/preise-und-konditionen-private.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BLKB, Preise und Konditionen Private (9.26), Debitkarten: „Einkauf in Fremdwährungen oder im Ausland kostenlos“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.blkb.ch/dam/pdf/prospekte/de/preise-und-konditionen-private.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BLKB, Preise und Konditionen Private (9.26), Zahlungsausgang, Zahlungen E-Banking: „Einzel-Zahlungsauftrag Inland kostenlos“; „Einzel-Zahlungsauftrag SEPA-Standard Ausland kostenlos“."
+          },
+          "kundenservice": {
+            "url": "https://www.blkb.ch/dam/pdf/prospekte/de/preise-und-konditionen-private.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BLKB, Preise und Konditionen Private (9.26), Kontakt: „+41 61 925 94 94 kundencenter@blkb.ch“."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/blkb-banking/id644269055",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „BLKB Banking“ (Basellandschaftliche Kantonalbank), Bewertung 4,61 von 5 aus 16.178 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 3,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 3,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "shkb-privatkonto-ch",
+        "name": "Schaffhauser Kantonalbank",
+        "produkt": "Privatkonto CHF",
+        "domain": "shkb.ch",
+        "haus": "shkb",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "0 CHF",
+          "debitkarte": "Visa Debit-Karte CHF, 30 CHF im Jahr",
+          "applePay": null,
+          "abhebungen": "gratis an Kantonalbank-Bancomaten in CHF",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": null,
+          "kundenservice": "Telefon",
+          "filialen": true,
+          "appIos": "3,4 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.shkb.ch/358-privatkonto-chf",
+            "stand": "30.11.2026",
+            "hinweis": "SHKB, Privatkonto CHF, Details und Konditionen: „Zinssatz pro Jahr 0.00%“."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.shkb.ch/358-privatkonto-chf",
+            "stand": "30.11.2026",
+            "hinweis": "SHKB, Privatkonto CHF: „Kontoüberzug: Das Konto wird auf Guthabenbasis geführt – Überzüge sind nicht möglich“."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.shkb.ch/358-privatkonto-chf",
+            "stand": "30.11.2026",
+            "hinweis": "SHKB, Privatkonto CHF, Zusatzoptionen: „Visa Debit-Karte CHF 30/Jahr“; „haben Sie die Möglichkeit rund um die Uhr mit unserer Visa Debit-Karte an allen Kantonalbank-Bancomaten … gebührenfrei Schweizer Franken zu beziehen“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.shkb.ch/358-privatkonto-chf",
+            "stand": "30.11.2026",
+            "hinweis": "SHKB, Privatkonto CHF: „Kontoführung kostenlos“; „Privatkonto CHF kostenlos“. Hinweis: „Für Kunden mit Wohnsitz ausserhalb der Schweiz fallen zusätzliche Gebühren an“."
+          },
+          "debitkarte": {
+            "url": "https://www.shkb.ch/358-privatkonto-chf",
+            "stand": "30.11.2026",
+            "hinweis": "SHKB, Privatkonto CHF, Zusatzoptionen: „Visa Debit-Karte CHF CHF 30/Jahr“."
+          },
+          "abhebungen": {
+            "url": "https://www.shkb.ch/358-privatkonto-chf",
+            "stand": "30.11.2026",
+            "hinweis": "SHKB, Privatkonto CHF: „mit unserer Visa Debit-Karte an allen Kantonalbank-Bancomaten in Schaffhausen und der ganzen Schweiz gebührenfrei Schweizer Franken zu beziehen“."
+          },
+          "kundenservice": {
+            "url": "https://www.shkb.ch/358-privatkonto-chf",
+            "stand": "30.11.2026",
+            "hinweis": "SHKB, Privatkonto CHF: „Für Kündigungen wenden Sie sich bitte an Ihren Kundenberater oder an das Contact Center unter der Nummer +41 52 635 22 22.“"
+          },
+          "filialen": {
+            "url": "https://www.shkb.ch/358-privatkonto-chf",
+            "stand": "30.11.2026",
+            "hinweis": "SHKB, Privatkonto CHF: „Lieber persönlich vorbeikommen, um das erste Konto zu eröffnen, oder innert 10 Minuten online …? … Vor Ort eröffnen“."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/shkb-mobile-banking/id6749684419",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „SHKB Mobile Banking“ (Schaffhauser Kantonalbank), Bewertung 3,43 von 5 aus 28 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 15,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 0,
+          "sepa": 0,
+          "support": 5,
+          "kontowechsel": 2,
+          "app": 0.667,
+          "ident": 0,
+          "ohneBedingung": 4,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "abs-privatkonto-ch",
+        "name": "Alternative Bank Schweiz",
+        "produkt": "Alltagskonto",
+        "domain": "abs.ch",
+        "haus": "abs",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "48 CHF im Jahr (4 CHF im Monat)",
+          "debitkarte": "Debit Mastercard, 40 CHF im Jahr",
+          "applePay": null,
+          "abhebungen": "10 Bezüge im Monat gratis, danach 3 CHF",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": "5 CHF je Bezug",
+          "auslandFremdAbheben": "5 CHF je Bezug",
+          "auslandFremdZahlen": "1,50 CHF je Einkauf",
+          "sepaKostenlos": false,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": "3,9 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.abs.ch/de/download/konditionenundgebuehrenpdf",
+            "stand": "30.11.2026",
+            "hinweis": "ABS, Konditionen und Gebühren, „gültig ab 1. Oktober 2026“, Für den Alltag: Alltagskonto „Zinssatz 0%“ (Alltagskonto Plus 0,0125 % nur mit mindestens 10 ABS-Aktien, anderes Konto)."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.abs.ch/de/download/konditionenundgebuehrenpdf",
+            "stand": "30.11.2026",
+            "hinweis": "ABS, Konditionen und Gebühren, gültig ab 1. Oktober 2026, Alltagskonto: „Kontoüberzüge sind nicht erlaubt.“ Fußnote: „Es wird ein Überzugszins von 10 % erhoben.“"
+          },
+          "karteOhneKredit": {
+            "url": "https://www.abs.ch/de/download/konditionenundgebuehrenpdf",
+            "stand": "30.11.2026",
+            "hinweis": "ABS, Konditionen und Gebühren, gültig ab 1. Oktober 2026: „Optional: Debit Mastercard CHF 40.— pro Jahr“, Abschnitt „Debit Mastercard, E-Banking, weiteres“: „Karteneinsatz Inland Bargeldlos bezahlen: kostenlos“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.abs.ch/de/download/konditionenundgebuehrenpdf",
+            "stand": "30.11.2026",
+            "hinweis": "ABS, Konditionen und Gebühren, gültig ab 1. Oktober 2026: Alltagskonto „Kontoführungsgebühren CHF 48.— pro Jahr“."
+          },
+          "debitkarte": {
+            "url": "https://www.abs.ch/de/download/konditionenundgebuehrenpdf",
+            "stand": "30.11.2026",
+            "hinweis": "ABS, Konditionen und Gebühren, gültig ab 1. Oktober 2026: Alltagskonto „Optional: Debit Mastercard CHF 40.— pro Jahr“."
+          },
+          "abhebungen": {
+            "url": "https://www.abs.ch/de/download/konditionenundgebuehrenpdf",
+            "stand": "30.11.2026",
+            "hinweis": "ABS, Konditionen und Gebühren, Debit Mastercard, Karteneinsatz Inland: „Bargeld beziehen 10 mal pro Monat: kostenlos, weitere Bezüge: CHF 3.— pro Bezug“."
+          },
+          "auslandAbheben": {
+            "url": "https://www.abs.ch/de/download/konditionenundgebuehrenpdf",
+            "stand": "30.11.2026",
+            "hinweis": "ABS, Konditionen und Gebühren, Debit Mastercard, Karteneinsatz Ausland: „Bargeld beziehen: CHF 5.— pro Bezug“."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.abs.ch/de/download/konditionenundgebuehrenpdf",
+            "stand": "30.11.2026",
+            "hinweis": "ABS, Konditionen und Gebühren, Debit Mastercard, Karteneinsatz Ausland: „Bargeld beziehen: CHF 5.— pro Bezug“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://www.abs.ch/de/download/konditionenundgebuehrenpdf",
+            "stand": "30.11.2026",
+            "hinweis": "ABS, Konditionen und Gebühren, Debit Mastercard, Karteneinsatz Ausland: „Bargeldlos bezahlen: CHF 1.50 pro Einkauf“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.abs.ch/de/download/konditionenundgebuehrenpdf",
+            "stand": "30.11.2026",
+            "hinweis": "ABS, Konditionen und Gebühren, Zahlungsverkehr: „Inland in CHF: Im E-Banking, pro Auftrag kostenlos“; „Europa in EUR (SEPA-Zahlung): CHF 6.—“."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/abs-banking/id6743162985",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „ABS Banking“ (Alternative Bank Schweiz AG), Bewertung 3,87 von 5 aus 15 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 3,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 0,
+          "sepa": 0,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 0.667,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "bps-suisse-privatkonto-ch",
+        "name": "BPS (Suisse)",
+        "produkt": "Conto corrente per privati",
+        "domain": "bps-suisse.ch",
+        "haus": "bps-suisse",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "5 CHF im Monat",
+          "debitkarte": "Debit Mastercard, 5 CHF im Monat",
+          "applePay": null,
+          "abhebungen": "gratis an Bancomaten in der Schweiz",
+          "bargeldEinzahlen": null,
+          "auslandAbheben": "3 CHF je Vorgang",
+          "auslandFremdAbheben": "3 CHF je Vorgang",
+          "auslandFremdZahlen": "3 CHF je Vorgang",
+          "sepaKostenlos": null,
+          "kundenservice": "Telefon",
+          "filialen": null,
+          "appIos": "3,8 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.bps-suisse.ch/pdf/bpsDoc_tassi_interesse_1.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BPS (Suisse), Tassi di interesse, „dal 1° luglio 2025“: „Conto corrente per privati – Nessuna remunerazione“ (Übersetzung: keine Verzinsung)."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.bps-suisse.ch/",
+            "stand": "25.11.2026",
+            "hinweis": "Schriftliche Antwort der BPS (Suisse), Call Center, vom 25.11.2026 auf die Frage „Wird bei Ihrem Privatkonto ein Dispo, eine Überziehung oder ein Kredit automatisch mit der Eröffnung eingeräumt?“: „Nein, es gibt keine Überziehung bei der Eröffnung eine Konto“."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.bps-suisse.ch/debit_mastercard.shtml",
+            "stand": "30.11.2026",
+            "hinweis": "BPS (Suisse), Debit Mastercard: „La nuova generazione di carte di debito consente di prelevare al Bancomat in qualsiasi momento, pagare gli acquisti senza contanti …“, „Addebiti diretti sul conto collegato“ (Übersetzung: Die neue Generation von Debitkarten …, direkte Belastung des verknüpften Kontos)."
+          },
+          "kontofuehrung": {
+            "url": "https://www.bps-suisse.ch/conto_corrente_privati.shtml",
+            "stand": "30.11.2026",
+            "hinweis": "BPS (Suisse), Conto corrente per privati: „Spese di tenuta conto CHF 5.-- mensili“ (Übersetzung: Kontoführungsgebühr 5 CHF monatlich)."
+          },
+          "debitkarte": {
+            "url": "https://www.bps-suisse.ch/debit_mastercard.shtml",
+            "stand": "30.11.2026",
+            "hinweis": "BPS (Suisse), Debit Mastercard, Costi e condizioni: „Costo mensile CHF 5.-- (inclusa nel Pacchetto PassparTu)“ (Übersetzung: monatlich 5 CHF, im Paket PassparTu enthalten)."
+          },
+          "abhebungen": {
+            "url": "https://www.bps-suisse.ch/debit_mastercard.shtml",
+            "stand": "30.11.2026",
+            "hinweis": "BPS (Suisse), Debit Mastercard: „Prelevamenti gratuiti presso i Bancomat in Svizzera“, „Prelevamenti e acquisti in negozio gratuiti in Svizzera“ (Übersetzung: Bezüge an Bancomaten in der Schweiz gratis)."
+          },
+          "auslandAbheben": {
+            "url": "https://www.bps-suisse.ch/debit_mastercard.shtml",
+            "stand": "30.11.2026",
+            "hinweis": "BPS (Suisse), Debit Mastercard: „Prelevamenti e acquisti in negozio gratuiti in Svizzera (all'estero: CHF 3.-- per operazione)“."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.bps-suisse.ch/debit_mastercard.shtml",
+            "stand": "30.11.2026",
+            "hinweis": "BPS (Suisse), Debit Mastercard: „(all'estero: CHF 3.-- per operazione)“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://www.bps-suisse.ch/debit_mastercard.shtml",
+            "stand": "30.11.2026",
+            "hinweis": "BPS (Suisse), Debit Mastercard: „(all'estero: CHF 3.-- per operazione)“ für Bezüge und Einkäufe im Laden."
+          },
+          "kundenservice": {
+            "url": "https://www.bps-suisse.ch/pdf/bpsDoc_tassi_interesse_1.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "BPS (Suisse), Tassi di interesse, Call Center: „00800 800 767 76“; Direct Banking „Tel. +41 58 855 00 60“."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/gobanking/id1489753717",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „GoBanking“ (Banca Popolare di Sondrio (Suisse) SA), Bewertung 3,75 von 5 aus 8 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 3,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 0,
+          "sepa": 0,
+          "support": 5,
+          "kontowechsel": 0,
+          "app": 0.667,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "appkb-privatkonto-ch",
+        "name": "Appenzeller Kantonalbank",
+        "produkt": "Privatkonto",
+        "domain": "appkb.ch",
+        "haus": "appkb",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "12 CHF im Jahr (1 CHF im Monat)",
+          "debitkarte": "Debit Mastercard, 40 CHF im Jahr",
+          "applePay": true,
+          "abhebungen": "gratis an allen Bancomaten in der Schweiz",
+          "bargeldEinzahlen": "kostenlos in CHF",
+          "auslandAbheben": "5 CHF je Bezug",
+          "auslandFremdAbheben": "5 CHF je Bezug",
+          "auslandFremdZahlen": "1,50 CHF je Einkauf",
+          "sepaKostenlos": null,
+          "kundenservice": "Telefon",
+          "filialen": null,
+          "appIos": "4,5 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.appkb.ch/private/zahlen/private-zinssaetze-rueckzuege",
+            "stand": "30.11.2026",
+            "hinweis": "Appenzeller Kantonalbank, Zinssätze Private: „Privatkonto 0.000 %“ („Zur Abwicklung des Zahlungsverkehrs und für Wertschriftengeschäfte“). Die Seite trägt kein „gültig ab“-Datum."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.appkb.ch/",
+            "stand": "25.11.2026",
+            "hinweis": "Schriftliche Antwort der Appenzeller Kantonalbank (Sandro Meier, Stv. Leiter Privatkundenberatung) vom 25.11.2026 auf die Frage „Wird bei Ihrem Konto oder Depot ein Dispo, eine Überziehung oder ein Kredit automatisch mit der Eröffnung eingeräumt?“: „Nein, wir gewähren keine Überzüge.“"
+          },
+          "karteOhneKredit": {
+            "url": "https://www.appkb.ch/private/zahlen-sparen/karten/debit-mastercard",
+            "stand": "30.11.2026",
+            "hinweis": "Appenzeller Kantonalbank, Debit Mastercard: „Mit der Debitkarte der Appenzeller Kantonalbank können Sie weltweit bezahlen, Bargeld beziehen oder online einkaufen.“ Jahresgebühr „CHF 40.–“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.appkb.ch/hilfe-kontakte/services/konditionen/konditionen-zahlen-sparen/private/konditionen-kontofuehrung-zahlen",
+            "stand": "30.11.2026",
+            "hinweis": "Appenzeller Kantonalbank, Konditionen Kontoführung Zahlen: „Kontoführung (jährlich) … Privatkonto CHF 12.00“, „Kontoeröffnung und Saldierungen alle Kontoarten kostenlos“."
+          },
+          "debitkarte": {
+            "url": "https://www.appkb.ch/private/zahlen-sparen/karten/debit-mastercard",
+            "stand": "30.11.2026",
+            "hinweis": "Appenzeller Kantonalbank, Debit Mastercard, Leistungen und Konditionen: „Jahresgebühr CHF 40.–“."
+          },
+          "applePay": {
+            "url": "https://www.appkb.ch/private/zahlen-sparen/zahlen/mobiles-bezahlen",
+            "stand": "30.11.2026",
+            "hinweis": "Appenzeller Kantonalbank, Mobiles Bezahlen: „Google Pay: Mit Google Pay bezahlen Sie schnell und einfach auf Websites, in Apps und in Geschäften.“ „Apple Pay: Mit Apple Pay bezahlen Sie bequem und sicher mit iPhone, iPad, Mac oder Apple Watch.“"
+          },
+          "abhebungen": {
+            "url": "https://www.appkb.ch/private/zahlen-sparen/karten/debit-mastercard",
+            "stand": "30.11.2026",
+            "hinweis": "Appenzeller Kantonalbank, Debit Mastercard: „Kostenlose Bargeldbezüge an allen Bancomaten in der Schweiz“, „Bargeldbezug Inland: Kostenlos“."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://www.appkb.ch/hilfe-kontakte/services/konditionen/konditionen-zahlen-sparen/private/konditionen-kontofuehrung-zahlen",
+            "stand": "30.11.2026",
+            "hinweis": "Appenzeller Kantonalbank, Konditionen Kontoführung Zahlen: „Ein- und Auszahlungen: Konten CHF kostenlos“; „Kunden anderer Kantonalbanken (nur CHF) 10.–“."
+          },
+          "auslandAbheben": {
+            "url": "https://www.appkb.ch/private/zahlen-sparen/karten/debit-mastercard",
+            "stand": "30.11.2026",
+            "hinweis": "Appenzeller Kantonalbank, Debit Mastercard: „Bargeldbezug Ausland CHF 5.– pro Bargeldbezug“."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.appkb.ch/private/zahlen-sparen/karten/debit-mastercard",
+            "stand": "30.11.2026",
+            "hinweis": "Appenzeller Kantonalbank, Debit Mastercard: „Bargeldbezug Ausland CHF 5.– pro Bargeldbezug“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://www.appkb.ch/private/zahlen-sparen/karten/debit-mastercard",
+            "stand": "30.11.2026",
+            "hinweis": "Appenzeller Kantonalbank, Debit Mastercard: „Bargeldloses Bezahlen im Ausland CHF 1.50“."
+          },
+          "kundenservice": {
+            "url": "https://www.appkb.ch/hilfe-kontakte/services/konditionen/konditionen-zahlen-sparen/private/konditionen-kontofuehrung-zahlen",
+            "stand": "30.11.2026",
+            "hinweis": "Appenzeller Kantonalbank, Fußzeile: „Hauptsitz Bankgasse 2, 9050 Appenzell, 071 788 88 88, kantonalbank@appkb.ch“."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/ch/app/appkb-mobile-banking/id6736655866",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Schweiz, App „APPKB - Mobile Banking“ (Appenzeller Kantonalbank), Bewertung 4,52 von 5 aus 981 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple (country=ch)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 7.5,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 3,
+          "mobilesBezahlen": 8,
+          "sepa": 0,
+          "support": 5,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 0,
           "ausland": 0.0,
           "abzug": 0
         }

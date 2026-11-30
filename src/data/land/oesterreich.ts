@@ -1430,11 +1430,11 @@ export const OESTERREICH: LandDaten = {
   },
   "girokonto": {
     entwurf: false,
-    stand: "23.11.2026",
-    quellenHinweis: "Basis: Preisblätter und Entgeltinformationen der Banken für Österreich, gelesen am 23.11.2026; DKB mit den Belegen des deutschen Vergleichs. Auswahl angelehnt an den Capitalo Girokonto-Vergleich, Stand 12.11.2026. Eigene Halal-Prüfung mit Anbieter-Belegen.",
+    stand: "30.11.2026",
+    quellenHinweis: "Basis: Preisblätter und Entgeltinformationen der Banken für Österreich, gelesen am 23.11.2026; DKB mit den Belegen des deutschen Vergleichs. Auswahl angelehnt an den Capitalo Girokonto-Vergleich, Stand 12.11.2026. DADAT, Bank Austria, Raiffeisenlandesbank NÖ-Wien und Bank Direkt: Preisblätter, Entgeltinformationen und Konditionenseiten der Banken, gelesen am 30.11.2026; bei DADAT dazu die Mail vom 27.11.2026 zum Verrechnungskonto des Depots. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Girokonten für Wohnsitz in Österreich: ohne Zinsen, ohne Überziehungsrahmen ab Start und mit Karte ohne Kreditrahmen."],
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Kein Guthabenzins und kein verzinstes Unterkonto, oder lässt sich beides abschalten?"}, {"titel": "Keine Überziehung ab Start", "text": "Wird dir nach der Eröffnung kein Überziehungsrahmen eingeräumt?"}, {"titel": "Karte ohne Kredit", "text": "Ist die Standardkarte ohne Kreditrahmen und ohne Teilzahlung?"}],
-    reihenfolge: ["n26-standard-at", "easybank-easy-gratis-at", "dkb-girokonto-at", "trade-republic-girokonto-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at"],
+    reihenfolge: ["n26-standard-at", "easybank-easy-gratis-at", "dkb-girokonto-at", "trade-republic-girokonto-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "dadat-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at", "bank-direkt-gehaltskonto-at"],
     anbieter: [
       {
         "id": "n26-standard-at",
@@ -2034,6 +2034,468 @@ export const OESTERREICH: LandDaten = {
           "ident": 0,
           "ohneBedingung": 0,
           "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "dadat-girokonto-at",
+        "name": "DADAT Bank",
+        "produkt": "Girokonto (ohne Gehaltseingang)",
+        "domain": "dad.at",
+        "haus": "dadat",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "5,38 €",
+          "debitkarte": "Mastercard, 15,18 € im Jahr",
+          "applePay": true,
+          "abhebungen": "Unbegrenzt",
+          "bargeldEinzahlen": "nur an einem Automaten in Wien (Bank Burgenland), dort 0 €",
+          "auslandAbheben": "0 €",
+          "auslandFremdAbheben": "3,04 € + 0,75 %",
+          "auslandFremdZahlen": "1,82 € + 0,75 %",
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon",
+          "filialen": null,
+          "appIos": "2,6 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.dad.at/medien/dateien/pdf/konditionenblatt-konditionen",
+            "stand": "30.11.2026",
+            "hinweis": "DADAT Konditionenblatt, Stand November 2026, abgerufen 30.11.2026, Punkt 4.3 „GIROKONTO (ohne Eingang)“: „HABENZINSSATZ 0 % p.a. variabel“. Girokonto-Seite dad.at/konto-karte/girokonto/girokonto: „Habenzinssatz 0% p.a. variabel“. DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „Konto ohne Habenzins: Ja, unser normales Girokonto wird ohne Habenzins geführt.“ Nicht gemeint ist das Gehaltskonto: Es hat „0 % p.a. variabel zzgl. 0,01 % Bonuszins p.a. bis auf Weiteres“ (Konditionenblatt 4.1)."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.dad.at/medien/dateien/pdf/dadat-vzkg-entgeltinfo-girokonto.pdf",
+            "stand": "10.06.2026",
+            "hinweis": "Entgeltinformation Girokonto der Schelhammer Capital Bank AG (DADAT), Datum 10.06.2026, abgerufen 30.11.2026: „Eingeräumte Kontoüberziehung Sollzinsen p.a. variabel 6,8%“ und „Überschreitung des Überziehungsrahmens Sollzinsen p.a. variabel Dienst nicht verfügbar“. Ob ein Rahmen ab Start eingeräumt wird, steht dort nicht. Die Mail der DADAT vom 27.11.2026 (Ticket 2026112574002762) betraf die stille Überziehung am Verrechnungskonto des Depots, nicht das Girokonto: „Ja, diese kann bei Eröffnung ausgeschlossen werden. Wir möchten jedoch darauf hinweisen, dass wir uns vorbehalten, dies jederzeit wieder zurückzunehmen.“ Für das Girokonto offen."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.dad.at/konto-karte/karte/debit-mastercard",
+            "stand": "30.11.2026",
+            "hinweis": "DADAT Seite Debit Mastercard, abgerufen 30.11.2026: „Die Beträge werden direkt von Ihrem Girokonto abgebucht, sodass Sie jederzeit den Überblick über Ihre Ausgaben behalten.“ Entgeltinformation Girokonto, 10.06.2026: „Bereitstellung einer Debitkarte Jährlich EUR 15,18“. Eine Kreditkarte ist ein getrenntes Zusatzprodukt (Visa von card complete)."
+          },
+          "kontofuehrung": {
+            "url": "https://www.dad.at/medien/dateien/pdf/dadat-vzkg-entgeltinfo-girokonto.pdf",
+            "stand": "10.06.2026",
+            "hinweis": "Entgeltinformation Girokonto der Schelhammer Capital Bank AG (DADAT), Datum 10.06.2026, abgerufen 30.11.2026: „Kontoführung Monatlich; Beinhaltet Buchungsposten EUR 5,38“ und „Jährliche Gesamtentgelte EUR 64,56“. Konditionenblatt, Stand November 2026, 4.3: „KONTOFÜHRUNG € 5,38 pro Monat“. Mit Gehalts-, Lohn- oder Pensionseingang ab 1.000 € gilt das Gehaltskonto (kostenlos, aber mit 0,01 % Bonuszins); das ist ein anderes Konto und hier nicht gerechnet."
+          },
+          "debitkarte": {
+            "url": "https://www.dad.at/medien/dateien/pdf/dadat-vzkg-entgeltinfo-girokonto.pdf",
+            "stand": "10.06.2026",
+            "hinweis": "Entgeltinformation Girokonto, Datum 10.06.2026, abgerufen 30.11.2026: „Bereitstellung einer Debitkarte Jährlich EUR 15,18“. Konditionenblatt, Stand November 2026, 4.3: „DEBIT MASTERCARD 1. INHABER € 15,18 p.a.“"
+          },
+          "applePay": {
+            "url": "https://www.dad.at/konto-karte/digitales-bezahlen/apple-pay",
+            "stand": "30.11.2026",
+            "hinweis": "DADAT Seite Apple Pay, abgerufen 30.11.2026: „Apple Pay ist die einfache und komplett mobile Art mit Ihrer DADAT Bankomatkarte zu bezahlen.“ Girokonto-Seite: „Kontaktloses Bezahlen Per Apple Pay & Android-Smartphone“. Google Pay-Seite: „Verwenden Sie Ihre Debitkarte in Kombination mit Google Pay“."
+          },
+          "abhebungen": {
+            "url": "https://www.dad.at/medien/dateien/pdf/konditionenblatt-konditionen",
+            "stand": "30.11.2026",
+            "hinweis": "DADAT Konditionenblatt, Stand November 2026, abgerufen 30.11.2026, 4.1: „GELDBEHEBUNGEN & KARTENZAHLUNGEN MIT DER DEBIT MASTERCARD IM EU-RAUM NUR IN EURO SEITENS DER DADAT kostenlos“. Entgeltinformation Girokonto, 10.06.2026: „Bargeldbehebung am Fremd-Geldausgabeautomat EUR 0,00“ mit Fußnote „Der Betrag kann, je nach Anbieter variieren.“ Eine Höchstzahl nennt DADAT nicht; Tageslimit am Bankomat 400 € (4.4)."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://www.dad.at/medien/dateien/pdf/konditionenblatt-konditionen",
+            "stand": "30.11.2026",
+            "hinweis": "DADAT Konditionenblatt, Stand November 2026, abgerufen 30.11.2026, 4.7: „HYPO-BANK BURGENLAND Aktiengesellschaft, Goldschmiedgasse 3-5, 1010 Wien (ausschließlich zu den Öffnungszeiten möglich) EIN- UND AUSZAHLUNGSAUTOMAT (BIS MAX. € 4.995,–) kostenlos“. Entgeltinformation Girokonto, 10.06.2026: „Bargeldeinzahlung am fremden Geldausgabeautomat Dienst nicht verfügbar“. Seite Debit Mastercard: Einzahlung „in der Bank Burgenland Filiale in Wien in der Goldschmiedgasse 3 (24h Foyer) kostenfrei bis zu € 4.995,- pro Transaktion“."
+          },
+          "auslandAbheben": {
+            "url": "https://www.dad.at/medien/dateien/pdf/konditionenblatt-konditionen",
+            "stand": "30.11.2026",
+            "hinweis": "DADAT Konditionenblatt, Stand November 2026, abgerufen 30.11.2026, 4.1: Geldbehebungen mit der Debit Mastercard im EU-Raum in Euro „seitens der DADAT kostenlos“ (Entgelte fremder Betreiber nicht genannt)."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.dad.at/medien/dateien/pdf/konditionenblatt-konditionen",
+            "stand": "30.11.2026",
+            "hinweis": "DADAT Konditionenblatt, Stand November 2026, abgerufen 30.11.2026, 4.1: „TRANSAKTIONSENTGELT FÜR GELDBEHEBUNGEN MIT DER DEBIT MASTERCARD IM SONSTIGEN AUSLAND € 3,04 zzgl. 0,75% des behobenen Geldbetrages pro Transaktion“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://www.dad.at/medien/dateien/pdf/konditionenblatt-konditionen",
+            "stand": "30.11.2026",
+            "hinweis": "DADAT Konditionenblatt, Stand November 2026, abgerufen 30.11.2026, 4.1: „TRANSAKTIONSENTGELT FÜR KARTENZAHLUNGEN MIT DER DEBIT MASTERCARD IM SONSTIGEN AUSLAND € 1,82 zzgl. 0,75% des Zahlungsbetrages pro Transaktion“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.dad.at/medien/dateien/pdf/dadat-vzkg-entgeltinfo-girokonto.pdf",
+            "stand": "10.06.2026",
+            "hinweis": "Entgeltinformation Girokonto, Datum 10.06.2026, abgerufen 30.11.2026: „Überweisung elektronisch EUR 0,00“."
+          },
+          "kundenservice": {
+            "url": "https://www.dad.at/konto-karte/girokonto/girokonto",
+            "stand": "30.11.2026",
+            "hinweis": "DADAT Girokonto-Seite, abgerufen 30.11.2026: „Service- & Orderhotline: 050 - 33 66 99“, „Öffnungszeiten Mo - Fr 8:00 - 16:30 Uhr“, „Rückruf anfordern“. Einen Chat nennt die Seite nicht."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/dadat-banking/id1272801108",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Österreich, App „DADAT Banking“ (Schelhammer Capital Bank AG), Bewertung 2,62 von 5 aus 55 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple. Die Bank verlinkt diese App selbst (dad.at/boerse-depot/features/apps): „Mit der DADAT Banking App haben Sie alle Funktionen des Bankings auch auf dem Smartphone und Tablet zur Verfügung“. Die Trading-App der Bank hat 4,5 von 5, gehört aber zum Depot."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 0,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 1.5,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 2,
+          "app": 0,
+          "ident": 2,
+          "ohneBedingung": 0,
+          "ausland": 4.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "bank-austria-online-konto-at",
+        "name": "UniCredit Bank Austria",
+        "produkt": "Online-Konto",
+        "domain": "bankaustria.at",
+        "haus": "bank-austria",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "teils",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "2,73 €",
+          "debitkarte": "Mastercard, 0 €",
+          "applePay": true,
+          "abhebungen": "Unbegrenzt am Geldautomaten, an der Kassa 4,10 €",
+          "bargeldEinzahlen": "Kostenlos am Bargeld-Manager, an der Kassa 4,10 €",
+          "auslandAbheben": "0 €",
+          "auslandFremdAbheben": "2,30 € + 0,80 %",
+          "auslandFremdZahlen": "1,40 € + 0,80 %",
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon",
+          "filialen": true,
+          "appIos": "4,4 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.bankaustria.at/files/Flugblatt_Kontopreise.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Austria Flugblatt „Die Konten der Bank Austria“ (Stand: Juli 2026), abgerufen 30.11.2026, nach Online-Konto, GoGreen-Konto und Relax-Konto: „Zinssätze für Privatkonten der Bank Austria … Habenzinssatz 0,000 % p. a.“. Aushang Preise und Konditionen der Privatkonten, gültig ab 1. September 2026: „Habenzinssatz fix 0,000 % p. a.“ (Zeile bei den Gehalts- und Pensionskonten)."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.bankaustria.at/files/Entgeltinformation_Online-Konto.pdf",
+            "stand": "01.09.2026",
+            "hinweis": "Bank Austria Entgeltinformation Online-Konto, Datum 01.09.2026, abgerufen 30.11.2026: „eingeräumte Kontoüberziehung Dienst nicht verfügbar“ und „Überschreitung des Überziehungsrahmens Sollzinssatz 11,625 % p.a. (variabel)“. Gelb, weil eine Überschreitung ohne Antrag nicht ausgeschlossen ist."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.bankaustria.at/files/Entgeltinformation_Online-Konto.pdf",
+            "stand": "01.09.2026",
+            "hinweis": "Bank Austria Entgeltinformation Online-Konto, Datum 01.09.2026, abgerufen 30.11.2026: „Bereitstellung einer Debitkarte (inkludiert im Dienstleistungspaket)“. Aushang Privatkonten, Online-Konto, Inkludiert: „1 BankCard (Debitkarte)“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.bankaustria.at/files/Entgeltinformation_Online-Konto.pdf",
+            "stand": "01.09.2026",
+            "hinweis": "Bank Austria Entgeltinformation Online-Konto, Datum 01.09.2026, abgerufen 30.11.2026: „Kontoführung [Online-Konto] pro Quartal EUR 8,19“ und „Jährliche Gesamtentgelte EUR 32,76“. Aushang Privatkonten, gültig ab 1. September 2026: „Kontoführungsentgelt pro Quartal 8,19, entspricht pro Monat 2,73“. Für Neukunden bis 31.12.2026 im ersten Jahr 0 € (Flugblatt, Stand Juli 2026); hier nicht gerechnet."
+          },
+          "debitkarte": {
+            "url": "https://www.bankaustria.at/debitkarte.jsp",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Austria Seite Debitkarte, abgerufen 30.11.2026: „Sie können mit Ihrer neuen Debitkarte (BankCard) zusätzlich überall zahlen, wo Mastercard akzeptiert wird“. Entgeltinformation Online-Konto, 01.09.2026: „Bereitstellung einer Debitkarte (inkludiert im Dienstleistungspaket)“."
+          },
+          "applePay": {
+            "url": "https://www.bankaustria.at/apple-pay.jsp",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Austria Seite Apple Pay, abgerufen 30.11.2026: „Nutzen Sie alle Vorteile Ihrer Debitkarte (BankCard) , Debitkarte (MegaCard) oder Bank Austria Kreditkarte mit Apple Pay.“ Seite Google Pay: „Nutzen Sie alle Vorteile Ihrer Debitkarte (BankCard) … mit Google Pay.“"
+          },
+          "abhebungen": {
+            "url": "https://www.bankaustria.at/files/Entgeltinformation_Online-Konto.pdf",
+            "stand": "01.09.2026",
+            "hinweis": "Bank Austria Entgeltinformation Online-Konto, Datum 01.09.2026, abgerufen 30.11.2026: „Bargeldbehebung am Geldausgabeautomat der Bank Austria (inkludiert im Dienstleistungspaket)“ und „an der Kassa EUR 4,10“. Aushang Service- und Debitkarte, Stand 01. Juli 2026: „Bargeldbehebung im Rahmen des Debitkarten-Service - im Inland bzw. innerhalb der EU in EUR … kostenlos“. Eine Höchstzahl nennt die Bank nicht."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://www.bankaustria.at/files/Entgeltinformation_Online-Konto.pdf",
+            "stand": "01.09.2026",
+            "hinweis": "Bank Austria Entgeltinformation Online-Konto, Datum 01.09.2026, abgerufen 30.11.2026: „Bargeldeinzahlung am Bargeldmanager (inkludiert im Dienstleistungspaket)“ und „an der Kassa (wenn Bargeldmanager in der Filiale vorhanden ist) EUR 4,10“."
+          },
+          "auslandAbheben": {
+            "url": "https://www.bankaustria.at/files/preise_konditionen_servicekarten_debitkarten_de.pdf",
+            "stand": "01.07.2026",
+            "hinweis": "Bank Austria Aushang Service- und Debitkarte, Stand 01. Juli 2026, abgerufen 30.11.2026: „Bargeldbehebung im Rahmen des Debitkarten-Service - im Inland bzw. innerhalb der EU in EUR und in Schweden in Schwedischen Kronen kostenlos“."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.bankaustria.at/files/preise_konditionen_servicekarten_debitkarten_de.pdf",
+            "stand": "01.07.2026",
+            "hinweis": "Bank Austria Aushang Service- und Debitkarte, Stand 01. Juli 2026, abgerufen 30.11.2026: „im Ausland in anderer Währung, oder in EUR außerhalb der EU 2,30 plus 0,80 % des behobenen Betrages / Transaktion“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://www.bankaustria.at/files/preise_konditionen_servicekarten_debitkarten_de.pdf",
+            "stand": "01.07.2026",
+            "hinweis": "Bank Austria Aushang Service- und Debitkarte, Stand 01. Juli 2026, abgerufen 30.11.2026: „Unbare Zahlung im Rahmen des Debitkarten-Service … im Ausland in anderer Währung oder in EUR außerhalb der EU 1,40 plus 0,80 % des Zahlungsbetrages / Transaktion“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.bankaustria.at/files/Entgeltinformation_Online-Konto.pdf",
+            "stand": "01.09.2026",
+            "hinweis": "Bank Austria Entgeltinformation Online-Konto, Datum 01.09.2026, abgerufen 30.11.2026: „Überweisung im Internetbanking (inkludiert im Dienstleistungspaket)“; am Schalter, mittels SmartBanking und am Konto-Manager „EUR 4,10“."
+          },
+          "kundenservice": {
+            "url": "https://www.bankaustria.at/hilfe-kontakt.jsp",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Austria Seite Hilfe und Kontakt, abgerufen 30.11.2026: „Telefonkontakt für Privatkund:innen 24h Serviceline Für allgemeine Anfragen zu unseren Produkten und Services Tel.: +43 (0) 50505-25“. Im Online-Konto inkludiert: „24h ServiceLine“ (Entgeltinformation)."
+          },
+          "filialen": {
+            "url": "https://www.bankaustria.at/files/Entgeltinformation_Online-Konto.pdf",
+            "stand": "01.09.2026",
+            "hinweis": "Bank Austria Entgeltinformation Online-Konto, Datum 01.09.2026, abgerufen 30.11.2026: „Überweisung am Schalter EUR 4,10“ und „Bargeldbehebung an der Kassa EUR 4,10“, die Bank führt also Filialen mit Schalter und Kassa."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/bank-austria-mobilebanking/id425126662",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Österreich, App „Bank Austria MobileBanking“ (UniCredit Bank Austria AG), Bewertung 4,40 von 5 aus 103.909 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple. Die Bank verlinkt diese App selbst (bankaustria.at/mobilebanking-app.jsp)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 5,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 3,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 2,
+          "app": 2,
+          "ident": 2,
+          "ohneBedingung": 0,
+          "ausland": 4.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "raiffeisen-girokonto-smart-at",
+        "name": "Raiffeisenlandesbank NÖ-Wien",
+        "produkt": "Girokonto Bonus Smart (gilt für Raiffeisen Wien/NÖ-Wien, nicht für alle Raiffeisenbanken)",
+        "domain": "raiffeisen.at",
+        "haus": "raiffeisen-noe-wien",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "teils",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "2,99 €",
+          "debitkarte": "Debitkarte, 0 €",
+          "applePay": true,
+          "abhebungen": "Unbegrenzt am Geldautomaten, am Schalter 4,50 €",
+          "bargeldEinzahlen": "Kostenlos am Selbstbedienungs-Gerät, am Schalter 4,50 €",
+          "auslandAbheben": "0 €",
+          "auslandFremdAbheben": "2 € + 1 %",
+          "auslandFremdZahlen": "1,50 € + 1 %",
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon",
+          "filialen": true,
+          "appIos": "4,2 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.raiffeisen.at/content/dam/rbg/retail/regional/noew/rlb/privatkunden/konto-karte/girokonto/Girokonto-smart-preisblatt.pdf.coredownload.inline.pdf",
+            "stand": "10.11.2025",
+            "hinweis": "Raiffeisenlandesbank Niederösterreich-Wien AG, Preisblatt „Mein Bonus Gehalts- & Pensionskonto SMART“ (so heißt das Girokonto Bonus Smart im Preisblatt), Datum 10.11.2025, abgerufen 30.11.2026: „Verzinsung von Guthaben Habenzinssatz p.a. fix 0,000 %“. Gilt für die Raiffeisenlandesbank NÖ-Wien, andere Raiffeisenbanken haben eigene Konditionen."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.raiffeisen.at/content/dam/rbg/retail/regional/noew/rlb/privatkunden/konto-karte/girokonto/Girokonto-smart-preisblatt.pdf.coredownload.inline.pdf",
+            "stand": "10.11.2025",
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Preisblatt Girokonto Bonus Smart, Datum 10.11.2025, abgerufen 30.11.2026: „Sollzinssatz p.a. fix, wenn ein Überziehungsrahmen ausdrücklich vereinbart wird, aktuell 9,990 %“ und „Es besteht kein Anspruch auf Überschreitungen.“ Zusatzblatt: „Der Kontoinhaber hat keinen Anspruch darauf, dass die Raiffeisenbank eine Überschreitung zulässt.“ Gelb, weil eine Überschreitung ohne Antrag nicht ausgeschlossen ist."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.raiffeisen.at/noew/rlb/de/privatkunden/konto-karten/girokonto/smart.html",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Seite Girokonto Bonus Smart, abgerufen 30.11.2026: „Ihre Debitkarte ist kostenlos inkludiert - bequem und sicher weltweit bezahlen und Geld beheben.“ Preisblatt, Datum 10.11.2025: „1 Debitkarte inkludiert 0,00“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.raiffeisen.at/content/dam/rbg/retail/regional/noew/rlb/privatkunden/konto-karte/girokonto/rechtliches/EntgeltinformationBonusKontoSMART0926.pdf.coredownload.inline.pdf",
+            "stand": "10.11.2025",
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Entgeltinformation „Mein Bonus Gehalts- & Pensionskonto SMART“, Datum 10.11.2025, abgerufen 30.11.2026: „Kontoführung monatlich EUR 2,99 *“ und „Jährliche Gesamtentgelte EUR 35,88 *“. Seite Girokonto Bonus Smart: „Im 1. Jahr ohne Kontoführungsgebühren“, „Danach nur 2,99€/ Monat“ (Neukundenjahr hier nicht gerechnet)."
+          },
+          "debitkarte": {
+            "url": "https://www.raiffeisen.at/content/dam/rbg/retail/regional/noew/rlb/privatkunden/konto-karte/girokonto/Girokonto-smart-preisblatt.pdf.coredownload.inline.pdf",
+            "stand": "10.11.2025",
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Preisblatt Girokonto Bonus Smart, Datum 10.11.2025, abgerufen 30.11.2026: „1 Debitkarte inkludiert 0,00“. Weitere Karten: „Bereitstellung einer Debitkarte Zweitkarte 36,77“ (jährlich)."
+          },
+          "applePay": {
+            "url": "https://www.raiffeisen.at/noew/rlb/de/privatkunden/konto-karten/girokonto/smart.html",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Seite Girokonto Bonus Smart, abgerufen 30.11.2026: „Ganz einfach und überall mit Debitkarte, Apple Pay oder Google Pay™ auf Ihrem Smartphone bezahlen.“"
+          },
+          "abhebungen": {
+            "url": "https://www.raiffeisen.at/content/dam/rbg/retail/regional/noew/rlb/privatkunden/konto-karte/girokonto/Girokonto-smart-preisblatt.pdf.coredownload.inline.pdf",
+            "stand": "10.11.2025",
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Preisblatt Girokonto Bonus Smart, Datum 10.11.2025, abgerufen 30.11.2026, SEPA-Zahlungen und Bargeldtransaktionen innerhalb des EU/EWR-Raums: „Bargeldbehebung am Raiffeisen GAA (Österreich) 0,00“, „Bargeldbehebung am Fremd-Geldausgabeautomat 0,00“, „Bargeldbehebung am Schalter 4,50“. Eine Höchstzahl nennt die Bank nicht."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://www.raiffeisen.at/content/dam/rbg/retail/regional/noew/rlb/privatkunden/konto-karte/girokonto/Girokonto-smart-preisblatt.pdf.coredownload.inline.pdf",
+            "stand": "10.11.2025",
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Preisblatt Girokonto Bonus Smart, Datum 10.11.2025, abgerufen 30.11.2026: „Bargeldeinzahlung am Selbstbedienungs-Gerät 0,00“ und „Bargeldeinzahlung am Schalter 4,50“."
+          },
+          "auslandAbheben": {
+            "url": "https://www.raiffeisen.at/content/dam/rbg/retail/regional/noew/rlb/privatkunden/konto-karte/girokonto/Girokonto-smart-preisblatt.pdf.coredownload.inline.pdf",
+            "stand": "10.11.2025",
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Preisblatt Girokonto Bonus Smart, Datum 10.11.2025, abgerufen 30.11.2026, innerhalb des EU/EWR-Raums: „Bargeldbehebung am Fremd-Geldausgabeautomat 0,00“."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.raiffeisen.at/content/dam/rbg/retail/regional/noew/rlb/privatkunden/konto-karte/girokonto/rechtliches/ZusatzblattVerbraucher01012026.pdf.coredownload.inline.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Erweitertes Preisblatt (Zusatzblatt Verbraucher, Datei 01012026), abgerufen 30.11.2026: „Bargeldbehebung mit Debitkarte … an Geldausgabeautomaten in EU aber nicht in EUR (ausgenommen SEK), übriges Ausland weltweit EUR 2,00 zuzüglich 1% des auf EUR umgerechneten Betrages“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://www.raiffeisen.at/content/dam/rbg/retail/regional/noew/rlb/privatkunden/konto-karte/girokonto/rechtliches/ZusatzblattVerbraucher01012026.pdf.coredownload.inline.pdf",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Erweitertes Preisblatt (Zusatzblatt Verbraucher, Datei 01012026), abgerufen 30.11.2026: „Zahlung mit Debitkarte (POS) … in EU aber nicht in EUR (ausgenommen SEK), übriges Ausland weltweit EUR 1,50 zzgl. 1% des auf EUR umgerechneten Betrages“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.raiffeisen.at/content/dam/rbg/retail/regional/noew/rlb/privatkunden/konto-karte/girokonto/Girokonto-smart-preisblatt.pdf.coredownload.inline.pdf",
+            "stand": "10.11.2025",
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Preisblatt Girokonto Bonus Smart, Datum 10.11.2025, abgerufen 30.11.2026: „Überweisung elektronisch 0,00“."
+          },
+          "kundenservice": {
+            "url": "https://www.raiffeisen.at/noew/rlb/de/privatkunden/konto-karten/girokonto/smart.html",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Seite Girokonto Bonus Smart, abgerufen 30.11.2026: „Unser Raiffeisen Kundenservice ist telefonisch für Sie da. Mo – Fr 7:00 – 21:00 Uhr“."
+          },
+          "filialen": {
+            "url": "https://www.raiffeisen.at/noew/rlb/de/privatkunden/konto-karten/girokonto/smart.html",
+            "stand": "30.11.2026",
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Seite Girokonto Bonus Smart, abgerufen 30.11.2026: „Besuchen Sie uns in einer unserer zahlreichen Filialen in Wien.“"
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/mein-elba-app/id1370298530",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Österreich, App „Mein ELBA-App“ (Raiffeisen e-force GmbH), Bewertung 4,18 von 5 aus 23.030 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple. Die Bank verlinkt diese App auf der Seite Girokonto Bonus Smart („Mobiles Banking rund um die Uhr mit der Mein ELBA-App“); sie gilt für alle Raiffeisenbanken."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 5,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 3,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 2,
+          "app": 2,
+          "ident": 2,
+          "ohneBedingung": 0,
+          "ausland": 4.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "bank-direkt-gehaltskonto-at",
+        "name": "Bank Direkt",
+        "produkt": "Gehaltskonto",
+        "domain": "bankdirekt.at",
+        "haus": "bank-direkt",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "teils",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "10,05 €, 0 € ab 1.500 € Gehalts- oder Pensionseingang",
+          "debitkarte": "Visa, 0 €",
+          "applePay": true,
+          "abhebungen": "Unbegrenzt",
+          "bargeldEinzahlen": "am Schalter 3,91 €",
+          "auslandAbheben": "0 €",
+          "auslandFremdAbheben": "1,82 € + 0,75 %",
+          "auslandFremdZahlen": "1,09 € + 0,75 %",
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon",
+          "filialen": null,
+          "appIos": "4,3 / 5"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.bankdirekt.at/de/service/konditionen.html",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Direkt (Raiffeisenlandesbank OÖ), Seite Konditionen, Reiter Girokonto & Karten, abgerufen 30.11.2026, Zinssätze: „Habenzinssatz p.a. 0,000 %“."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.bankdirekt.at/de/service/konditionen.html",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Direkt, Seite Konditionen, abgerufen 30.11.2026, Zinssätze: „Sollzinssatz p.a. 6,900 %“ und „Überschreitungszinssatz p.a. 3,800 %“. Seite Giro & Karten, Gehaltskonto: „Flexibler Kontorahmen“, Zeile „Kontorahmen“ beim Gehaltskonto „Ausgewählt“. Ob der Rahmen ab Start eingeräumt wird oder nur auf Antrag, nennen die gelesenen Seiten nicht. Gelb, weil ein Rahmen und eine Überschreitung vorgesehen sind."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.bankdirekt.at/de/produkte/giro-und-karten/bankomatkarte.html",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Direkt, Seite Bankomatkarte, abgerufen 30.11.2026: „Eine Debitkarte ist bei unserem Girokonto (Gehaltskonto, Pensionskonto oder Studentenkonto) kostenlos inkludiert.“ Die Kreditkarten (Classic, Gold, Platinum) sind getrennte Zusatzprodukte."
+          },
+          "kontofuehrung": {
+            "url": "https://www.bankdirekt.at/de/produkte/giro-und-karten/kostenloses-gehaltskonto.html",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Direkt, Seite Kostenloses Gehaltskonto, abgerufen 30.11.2026: „Gratis Kontoführung für Privatpersonen mit Hauptwohnsitz und Lebensmittelpunkt in Österreich bei monatlichem Gehaltseingang von mind. 1.500,00 EUR, ansonsten werden 10,05 EUR/Monat verrechnet.“ Seite Konditionen: „Kontoführung monatlich … bei monatlichem Gehalts- oder Pensionseingang von mind. EUR 1.500,-- pro Monat oder für StudentInnen bis zum 27. Geburtstag oder bei Führung eines Wertpapierdepots … kostenlos ansonsten pro Monat EUR 10,05“. Bei 1.000 € Geldeingang ist die Bedingung nicht erfüllt."
+          },
+          "debitkarte": {
+            "url": "https://www.bankdirekt.at/de/produkte/giro-und-karten/kostenloses-gehaltskonto.html",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Direkt, Seite Kostenloses Gehaltskonto, abgerufen 30.11.2026: „Gratis Debitkarte“. Seite Bankomatkarte: „überall dort einkaufen, wo Visa akzeptiert wird“."
+          },
+          "applePay": {
+            "url": "https://www.bankdirekt.at/de/online-und-mobile-banking/mobile-payment/apple-pay.html",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Direkt, Seite Apple Pay, abgerufen 30.11.2026: „Bezahlen Sie mit Ihrer Debitkarte und Apple Pay“. Seite Google Pay, Titel: „Raiffeisen Karte mit Google Pay™ nutzen“."
+          },
+          "abhebungen": {
+            "url": "https://www.bankdirekt.at/de/service/konditionen.html",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Direkt, Seite Konditionen, Debitkarten, abgerufen 30.11.2026: „Bargeldbehebung in EUR am Bankomat im EWR-Raum kostenlos“. Eine Höchstzahl nennt die Bank nicht."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://www.bankdirekt.at/de/service/konditionen.html",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Direkt, Seite Konditionen, Buchungsentgelte, abgerufen 30.11.2026: „Manuelle Buchung am Schalter (Überweisung, Bargeldbehebung, Bargeldeinzahlung) EUR 3,91“. Einen Einzahlautomaten nennt die Seite nicht."
+          },
+          "auslandAbheben": {
+            "url": "https://www.bankdirekt.at/de/service/konditionen.html",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Direkt, Seite Konditionen, abgerufen 30.11.2026: „Bargeldbehebung in EUR am Bankomat im EWR-Raum kostenlos“."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.bankdirekt.at/de/service/konditionen.html",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Direkt, Seite Konditionen, abgerufen 30.11.2026: „Bargeldbehebung am Bankomat außerhalb der Europäischen Währungsunion … EUR 1,82 + 0,75 % vom Betrag“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://www.bankdirekt.at/de/service/konditionen.html",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Direkt, Seite Konditionen, abgerufen 30.11.2026: „Zahlungen mit Debitkarte außerhalb der Europäischen Währungsunion … EUR 1,09 + 0,75 % vom Betrag“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.bankdirekt.at/de/service/konditionen.html",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Direkt, Seite Konditionen, Buchungsentgelte, abgerufen 30.11.2026: „Elektronische Überweisung über das Internetbanking im Inland / SEPA-Raum (Überweisung elektronisch, Dauerauftrag, Gutschrift, Lastschrift, Zahlung mitDebitkarte, P2P-Senden, P2P-Eingang) kostenlos“."
+          },
+          "kundenservice": {
+            "url": "https://www.bankdirekt.at/de/ueber-uns/kontakt.html",
+            "stand": "30.11.2026",
+            "hinweis": "Bank Direkt, Seite Kontakt, abgerufen 30.11.2026: „Telefonische Erreichbarkeit Tel: +43 (0) 599 34000 075 … Bankwerktage 7:00 - 21:00 Uhr, Samstags 9:00 - 17:00 Uhr“."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/bank-direkt-mein-elba-app/id445570122",
+            "stand": "30.11.2026",
+            "hinweis": "App Store Österreich, App „Bank Direkt Mein ELBA-App“ (bankdirekt.at AG), Bewertung 4,28 von 5 aus 130 Bewertungen, abgerufen am 30.11.2026 über die öffentliche iTunes-Suche von Apple. Die Bank verlinkt diese App selbst (bankdirekt.at, „Die Bank Direkt App für iOS und Android“)."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": -1,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 1.5,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 2,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 4.0,
           "abzug": 0
         }
       }
