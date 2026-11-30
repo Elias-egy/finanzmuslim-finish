@@ -86,6 +86,8 @@ export const festeRouten: Route[] = [
   { pfad: "/vergleich/screening-apps", quelle: ["src/pages/VergleichScreener.tsx", "src/data/screenerVergleich.ts"], changefreq: "monthly", prioritaet: "0.9" },
   { pfad: "/vergleich/steuersoftware", quelle: ["src/pages/VergleichSteuersoftware.tsx", "src/data/steuersoftwareVergleich.ts"], changefreq: "monthly", prioritaet: "0.9" },
   { pfad: "/vergleich/edelmetalle", quelle: ["src/pages/VergleichEdelmetalle.tsx", "src/data/edelmetallVergleich.ts"], changefreq: "monthly", prioritaet: "0.9" },
+  // DM2 (30.11.2026): Unterseite „Meine Nummer 1: Sparkassen Broker“ für DMs, Nummer 2 Smartbroker+.
+  { pfad: "/sparkassen-broker", quelle: ["src/pages/SparkassenBroker.tsx", "src/data/sparkassenBroker.ts"], changefreq: "monthly", prioritaet: "0.7" },
   { pfad: "/vergleiche/methodik", quelle: ["src/pages/VergleichMethodik.tsx", "src/lib/bewertung.ts"], changefreq: "monthly", prioritaet: "0.6" },
 
   { pfad: "/rechner", quelle: ["src/pages/Rechner.tsx"], changefreq: "monthly", prioritaet: "0.7" },
