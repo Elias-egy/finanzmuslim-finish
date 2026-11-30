@@ -67,7 +67,7 @@ const kuerzen = (kandidaten: string[], min: number, max: number): string => {
  * SEO90 (30.11.2026, Elias: „Du musst wissen, was besser bei SEO ist … Da ist ja eben deine Kompetenz gefragt“,
  * raw/2026-11-30-elias-seo90-01-anlagen-titel-kompetenz-setup-top-niveau.md): Title und H1 beginnen mit dem Namen in der
  * Schreibweise mit den meisten Suchen (Ahrefs DE: wisdomtree physical silver 700, msci world islamic 400 usw.), direkt
- * danach „halal?“. „Halal“ hinter einem Anbieternamen tippt kaum jemand (SUCHWOERTER.md Z. 145), darum gewinnt der Name
+ * danach „halal?“, ohne Doppelpunkt (Regelbuch seo-und-blog Nie Z. 140, 03.11.: „Titel nie mit Doppelpunkt“). „Halal“ hinter einem Anbieternamen tippt kaum jemand (SUCHWOERTER.md Z. 145), darum gewinnt der Name
  * die Suchen und „halal?“ den Klick unserer Leser. „Ist … halal?“ bleibt erste H2 und erste FAQ-Frage. Ausnahmen: Krypto
  * (Allgemeinwort mit Kurs-Absicht, gewinnbar ist nur die Frage), Bitcoin (eigener Beitrag), BNP (Nachweis nur 2020).
  * Bericht ~/.claude/handoffs/seo90-setup/a-anlagen-titel.md; Guide D4, D26, D49.
@@ -98,19 +98,19 @@ export const nameVorn = (a: Anlage) => fragtHalal(a) && !istKrypto(a);
 export const seoTitel = (a: Anlage): string => {
   const n = a.name;
   const k = TITEL_NAME[a.slug] ?? n;
-  if (hatEigenenBeitrag(a)) return kuerzen([`${n}: Kurs und Sharia-Analyse | finanzmuslim`, `${n}: Kurs und Sharia-Analyse`], 0, 59);
+  if (hatEigenenBeitrag(a)) return kuerzen([`${n} mit Kurs und Sharia-Analyse | finanzmuslim`, `${n} mit Kurs und Sharia-Analyse`], 0, 59);
   if (!fragtHalal(a)) {
-    const kandidaten = [`${n}: Kurs und Nachweis | finanzmuslim`, `${n}: Kurs und Nachweis`, `${k}: Kurs und Nachweis`];
+    const kandidaten = [`${n} mit Kurs und Nachweis | finanzmuslim`, `${n} mit Kurs und Nachweis`, `${k} mit Kurs und Nachweis`];
     return kandidaten.find((x) => x.length <= 59) ?? kandidaten[kandidaten.length - 1];
   }
   if (nameVorn(a)) {
     const s = SUCHNAME[a.slug] ?? n;
     const kandidaten = [
-      `${s}: halal? Kurs, Kosten, Nachweis`,
-      `${s}: halal? Kurs und Nachweis`,
-      `${s}: halal? Kurs, Kosten`,
-      `${s}: halal? Nachweis`,
-      `${s}: halal?`,
+      `${s} halal? Kurs, Kosten, Nachweis`,
+      `${s} halal? Kurs und Nachweis`,
+      `${s} halal? Kurs, Kosten`,
+      `${s} halal? Nachweis`,
+      `${s} halal?`,
     ];
     return kandidaten.find((t) => t.length <= 59) ?? kandidaten[kandidaten.length - 1];
   }
@@ -176,14 +176,14 @@ export const seoBeschreibung = (a: Anlage): string => {
   const kaufbarText = zahlAnbieter > 1 ? `, kaufbar bei ${zahlAnbieter} Anbietern` : "";
   return kuerzen(
     [
-      `${n}: halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}${kaufbarText}, Kurs in Euro.`,
-      `${n}: halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}${kaufbarText}.`,
-      `${n}: halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}, Kursverlauf.`,
-      `${n}: halal? Nachweis: ${nachweisKurz(a)}. ${isin} und ${kostenText(a)}.`,
-      `${n}: halal? Nachweis: ${nachweisKurz(a)}. Dazu ISIN, Kosten und Kursverlauf.`,
-      `${n}: halal? Nachweis: ${nachweisKurz(a)}. ${isin}.`,
-      `${n}: halal? Nachweis: ${nachweisKurz(a)}.`,
-      `${SUCHNAME[a.slug] ?? TITEL_NAME[a.slug] ?? n}: halal? Nachweis: ${nachweisKurz(a)}.`,
+      `${n} halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}${kaufbarText}, Kurs in Euro.`,
+      `${n} halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}${kaufbarText}.`,
+      `${n} halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}, Kursverlauf.`,
+      `${n} halal? Nachweis: ${nachweisKurz(a)}. ${isin} und ${kostenText(a)}.`,
+      `${n} halal? Nachweis: ${nachweisKurz(a)}. Dazu ISIN, Kosten und Kursverlauf.`,
+      `${n} halal? Nachweis: ${nachweisKurz(a)}. ${isin}.`,
+      `${n} halal? Nachweis: ${nachweisKurz(a)}.`,
+      `${SUCHNAME[a.slug] ?? TITEL_NAME[a.slug] ?? n} halal? Nachweis: ${nachweisKurz(a)}.`,
     ],
     120,
     160,
@@ -194,10 +194,10 @@ export const seoBeschreibung = (a: Anlage): string => {
 export const h1Text = (a: Anlage): string => {
   if (nameVorn(a)) {
     const name = H1NAME[a.slug] ?? a.name;
-    const lang = `${name}: Halal-Nachweis, Kosten und Kurs`;
-    return lang.length <= 78 ? lang : `${name}: Halal-Nachweis und Kosten`;
+    const lang = `${name} mit Halal-Nachweis, Kosten und Kurs`;
+    return lang.length <= 80 ? lang : `${name} mit Halal-Nachweis und Kosten`;
   }
-  return fragtHalal(a) ? `Ist ${a.name} halal?` : hatEigenenBeitrag(a) ? `${a.name}: Kurs und Sharia-Analyse` : `${a.name}: Kurs und Nachweis`;
+  return fragtHalal(a) ? `Ist ${a.name} halal?` : hatEigenenBeitrag(a) ? `${a.name} mit Kurs und Sharia-Analyse` : `${a.name} mit Kurs und Nachweis`;
 };
 
 /** Erste H2 über dem Antwortsatz, wo die H1 die Frage nicht selbst stellt (SEO90). */
