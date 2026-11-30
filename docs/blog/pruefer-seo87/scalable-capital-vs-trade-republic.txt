@@ -43,7 +43,7 @@ Sukuk
 Order
 1 €
 Was du tust
-Trade Republic zahlt Zinsen auf dein Cash, wenn die Zinsfunktion in der App an ist. Schau nach, dass sie aus ist.
+Trade Republic zahlt Zinsen auf dein Cash erst, wenn du die Zinsfunktion in der App einschaltest. Lass sie aus.
 Zum Eintrag
 2 von 2, wischen
 Auf dieser Seite Scalable Capital vs Trade Republic: Für Muslime liegt Scalable Capital vorn. Dort kaufst du 8 der 12 Halal-ETFs und Fonds und alle 3 Sukuk aus unserem Vergleich. Bei Trade Republic sind es 6 und 1.
@@ -54,7 +54,7 @@ Scalable Capital führt bei den Halal-ETFs. Dort kaufst du 8 der 12 Halal-ETFs u
 Bei Sukuk ist der Abstand größer. Bei Scalable Capital kaufst du alle 3 Sukuk, bei Trade Republic 1. Sukuk sind islamische Anleihen.
 Gold und Silber sind gleich. Bei beiden kaufst du alle 7 Gold- und Silber-ETCs. ETCs sind Wertpapiere auf Gold oder Silber, die du wie ETFs kaufst.
 Die Kosten sind fast gleich. Depot und ETF-Sparplan kosten bei beiden 0 €. Eine Order kostet bei Scalable Capital 0,99 €, bei Trade Republic 1 €.
-Zinsen lässt du bei beiden aus. Bei Scalable Capital hat dein Guthaben auf dem Verrechnungskonto (dem Konto im Depot, auf dem dein Geld liegt) 0 % Zinsen. Aktiviere das Tagesgeld nicht. Trade Republic zahlt Zinsen auf dein Cash, wenn die Zinsfunktion in der App an ist. Schau nach, dass sie aus ist.
+Zinsen lässt du bei beiden aus. Bei Scalable Capital hat dein Guthaben auf dem Verrechnungskonto (dem Konto im Depot, auf dem dein Geld liegt) 0 % Zinsen. Aktiviere das Tagesgeld nicht. Trade Republic zahlt Zinsen auf dein Cash erst, wenn du die Zinsfunktion in der App einschaltest. Lass sie aus.
 Scalable Capital vs Trade Republic im Vergleich
 Die Tabelle zeigt, was du bei Scalable Capital und Trade Republic kaufst und zahlst. Verglichen haben wir dieselben Punkte wie im Depot-Vergleich: wie viele Halal-ETFs und Fonds, Sukuk und Gold-ETCs du kaufst, was Order und Sparplan kosten, wie oft der Sparplan läuft, wo du handelst und ob dein Guthaben Zinsen bringt. Die Reihenfolge richtet sich danach, ob du das Depot ohne Zinsen nutzen kannst und was du dort halal kaufst, nicht nach Rendite. Wie wir bewerten, steht in der Methodik unserer Vergleiche .
 Kriterium
@@ -157,7 +157,7 @@ Ob dein Depot halal ist, hängt unter anderem davon ab, was du kaufst, ob dein G
 Scalable Capital vs Trade Republic Tagesgeld und Zinsen: das lässt du aus
 Zinsen sind Riba, und Riba ist im Islam verboten. Darum zählt bei jedem Depot, was mit dem Geld passiert, das noch nicht angelegt ist.
 Bei Scalable Capital hat dein Guthaben auf dem Verrechnungskonto 0 % Zinsen. Aktiviere das Tagesgeld nicht. Das Tagesgeld ist ein eigenes Konto mit eigener IBAN, das du aktiv wählst und befüllst.
-Trade Republic zahlt Zinsen auf dein Cash, wenn die Zinsfunktion in der App an ist. Schau nach, dass sie aus ist. Wie du die Zinsen abschaltest, steht Schritt für Schritt unter Trade Republic Alternative .
+Trade Republic zahlt Zinsen auf dein Cash erst, wenn du die Zinsfunktion in der App einschaltest. Lass sie aus. Wie du die Zinsen abschaltest, steht Schritt für Schritt unter Trade Republic Alternative .
 Wie du dein erstes Depot Schritt für Schritt aufsetzt, steht auch in meinem kostenlosen Halal Starter Guide .
 Scalable Capital Halal ETF und Trade Republic: welche gibt es?
 Beide führen iShares MSCI World Islamic, iShares MSCI Emerging Markets Islamic, iShares MSCI USA Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic und HANetf Saturna Al-Kawthar. Nur bei Scalable Capital kommen Comgest Growth Europe und Franklin Shariah Technology Fund dazu. Was die Fonds kosten und wie sie geprüft sind, steht unter Beste Halal ETFs 2026 . Die vier HSBC Islamic ETFs kaufst du bei keinem von beiden.
@@ -182,7 +182,7 @@ Scalable Capital liegt in unserem Vergleich vorn: Dort kaufst du 8 der 12 Halal-
 Scalable vs Trade Republic: Wer ist günstiger?
 Fast gleich. Depot und ETF-Sparplan kosten bei beiden 0 €. Eine einzelne Order kostet bei Scalable Capital 0,99 € und bei Trade Republic 1 €.
 Scalable Capital vs Trade Republic Zinsen: Wer zahlt Zinsen auf mein Guthaben?
-Zinsen sind Riba, und Riba ist im Islam verboten. Bei Scalable Capital hat dein Guthaben auf dem Verrechnungskonto 0 % Zinsen. Aktiviere das Tagesgeld nicht. Trade Republic zahlt Zinsen auf dein Cash, wenn die Zinsfunktion in der App an ist. Schau nach, dass sie aus ist.
+Zinsen sind Riba, und Riba ist im Islam verboten. Bei Scalable Capital hat dein Guthaben auf dem Verrechnungskonto 0 % Zinsen. Aktiviere das Tagesgeld nicht. Trade Republic zahlt Zinsen auf dein Cash erst, wenn du die Zinsfunktion in der App einschaltest. Lass sie aus.
 Scalable Capital Tagesgeld Zinsen aktivieren?
 Nein. Das Tagesgeld ist bei Scalable Capital ein eigenes Konto mit eigener IBAN, das du aktiv wählst und befüllst: Aktiviere es nicht. Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen.
 Scalable oder Trade Republic für Anfänger?

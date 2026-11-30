@@ -9,10 +9,12 @@ import {
   Scale,
   CreditCard,
   Gem,
+  Laptop,
   ListChecks,
   MessageSquare,
   PiggyBank,
   Sprout,
+  Store,
   TrendingUp,
   Wallet,
   type LucideIcon,
@@ -45,17 +47,24 @@ const ICONS: Record<string, LucideIcon> = {
   "betrag:unter50": PiggyBank,
   "betrag:50bis200": Banknote,
   "betrag:ueber200": Gem,
+  // SEO89: Geschäftskonto-Check (/check/geschaeftskonto, geschaeftskontoCheck.ts), derselbe Chat mit eigenen Fragen.
+  "rechtsform:freiberufler": Laptop,
+  "rechtsform:gewerbe": Store,
+  "rechtsform:gesellschaft": Building2,
+  "bargeld:ja": Banknote,
+  "bargeld:nein": CreditCard,
+  "wichtig:unterkonten": PiggyBank,
+  "wichtig:kosten": Coins,
 };
 
-export const CheckKopf = ({ nummer, gesamt }: { nummer: number; gesamt: number }) => (
+/** `zeile` ersetzt die Zeile unter dem Namen (Geschäftskonto-Check: „Hat 72 Geschäftskonten verglichen“). */
+export const CheckKopf = ({ nummer, gesamt, zeile }: { nummer: number; gesamt: number; zeile?: string }) => (
   <header className="hc-chat-kopf" data-d="ein">
     <div className="hc-chat-wer">
       <img src="/elias-el-gendy.webp" alt="" width={44} height={44} />
       <div>
         <b>Elias</b>
-        <span>
-          Hat {DEPOTS_GETESTET} Depots und {KONTEN_GETESTET} Konten getestet
-        </span>
+        <span>{zeile ?? `Hat ${DEPOTS_GETESTET} Depots und ${KONTEN_GETESTET} Konten getestet`}</span>
       </div>
     </div>
     <ol className="hc-striche" aria-label={`Frage ${nummer} von ${gesamt}`}>
@@ -69,7 +78,8 @@ export const CheckKopf = ({ nummer, gesamt }: { nummer: number; gesamt: number }
 const verzug = (s: number): CSSProperties => ({ animationDelay: `${s}s` });
 
 type Props = {
-  frage: Frage;
+  /** Eine Frage des Checks oder des Geschäftskonto-Checks (gleicher Aufbau, eigene Kennungen). */
+  frage: Pick<Frage, "warum" | "titel" | "optionen"> & { id: string };
   nummer: number;
   gesamt: number;
   gewaehlt: string | null;
@@ -79,6 +89,8 @@ type Props = {
   antwort?: ReactNode;
   /** Erste Blase statt frage.warum (nach „Noch unsicher“). */
   warum?: string;
+  /** Zeile im Kopf statt „Hat 35 Depots und 54 Konten getestet“. */
+  kopfZeile?: string;
 };
 
 /** Das Schwänzchen an der letzten Blase, Pfad und Lage aus dem Original. */
@@ -88,10 +100,10 @@ const Schwanz = () => (
   </svg>
 );
 
-const CheckChat = ({ frage, nummer, gesamt, gewaehlt, onWaehle, onZurueck, antwort, warum }: Props) => (
+const CheckChat = ({ frage, nummer, gesamt, gewaehlt, onWaehle, onZurueck, antwort, warum, kopfZeile }: Props) => (
   <section className="hc-chat" key={frage.id} aria-live="polite">
     <div className="hc-fenster">
-      <CheckKopf nummer={nummer} gesamt={gesamt} />
+      <CheckKopf nummer={nummer} gesamt={gesamt} zeile={kopfZeile} />
       <div className="hc-faden">
         <div className="hc-reihe" data-d="blase" style={verzug(0.2)}>
           <span className="hc-reihe-platz" />

@@ -7,6 +7,7 @@ import { startPartner, startSeiteOffen } from "./investmentStart";
 import { deals } from "./deals";
 import { PLAN_PFAD } from "./portfolioPlan";
 import { QUIZ_PFAD } from "./portfolioQuizPfad";
+import { GESCHAEFT_CHECK_PFAD } from "./geschaeftskontoCheckPfad";
 import { BOYKOTT_PFAD } from "./boykottListe";
 import { BF_TEASER_PFAD, BF_VOLL_PFAD } from "./boykottfreiPfad";
 import { GOLD_PFAD } from "./goldPlan";
@@ -249,6 +250,9 @@ export const nichtIndexiert: string[] = [
   // Halal-Finanz-Check (RN5, RN7): Ziel fast jedes Knopfs der Seite. Ohne eigene Datei antwortete der Hoster mit 404,
   // nur das Skript der Fehlerseite zeigte die Seite doch. Jetzt vorgerendert mit noindex (RN19).
   "/check",
+  // Geschäftskonto-Check (SEO89, Elias SEO89-01: „Nur diesen Funnel.“): eigene Fragerunde, Ziel von „Match finden“ auf den
+  // Geschäftskonto-Seiten, vorgerendert mit noindex wie /check.
+  GESCHAEFT_CHECK_PFAD,
   // Freebie „Halal-Anlagen-Liste“ (nur für Instagram, Elias SEO19: „Freebies müssen nicht SEO-optimiert sein“) trug „Halal Anlagen
   // Liste“ im Title und teilte sich mit der Datenbank dieselben Suchen (Search Console 90 Tage: 154 Einblendungen dort,
   // 287 auf /halal-anlagen, beide auf Position 40 bis 90). Seitenkarte: Datenbank ist die Seite, die Vorlage der Trichter, bei Google aus (RN19).
@@ -366,6 +370,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: BF_TEASER_PFAD, grund: "Freebie zum Video 26 boykottfreie Halal-Aktien, nur ueber den Link aus dem Video, setzt noindex (RN20)" },
   { pfad: BF_VOLL_PFAD, grund: "volle Liste des Freebies Halal und boykottfrei, geheimer Pfad, setzt noindex (RN20)" },
   { pfad: "/check", grund: "Halal-Finanz-Check mit Verkaufsseite vor den Fragen (RN5, RN7), setzt noindex" },
+  { pfad: GESCHAEFT_CHECK_PFAD, grund: "Geschäftskonto-Check, eigene Fragerunde nur für Geschäftskonten (SEO89), setzt noindex" },
   { pfad: "/vergleich/girokonto/studenten", grund: "Weiterleitung auf /vergleich/girokonto (VG8-02), ohne noindex" },
   { pfad: "/vergleich/girokonto/umrah-und-urlaub", grund: "Weiterleitung auf /vergleich/girokonto (VG8-02), ohne noindex" },
   { pfad: "/vergleich/start", grund: "Weiterleitung auf /check?quelle=quiz (RN6), gehört nicht in den Index" },

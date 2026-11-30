@@ -48,7 +48,8 @@ type Props = {
 /** Umfang des Rings bei r 44: 2 · π · 44. */
 const RING_UMFANG = 276.5;
 
-const Ring = ({ e }: { e: Ergebnis }) => {
+/** Exportiert für den Geschäftskonto-Check (SEO89), der nur die Passung mitgibt. */
+export const Ring = ({ e }: { e: { passung: number } }) => {
   const prozent = e.passung;
   const ring = (
     <div
@@ -90,7 +91,7 @@ const Antworten = ({ a }: { a: Antworten }) => (
 
 // RN16 (Elias RN16-01: „ich würde die nicht mit dem Kreis machen, sondern einfach grüne Häkchen wie sonst auch … man sieht direkt das
 // Grün“): schlichter grüner Haken ohne Kreis, wie im Vergleich.
-const Haken = ({ zeilen }: { zeilen: string[] }) => (
+export const Haken = ({ zeilen }: { zeilen: string[] }) => (
   <ul className="hc-erg-haken">
     {zeilen.map((v) => (
       <li key={v}>
@@ -110,7 +111,7 @@ const Knopf = ({ e, text }: { e: Ergebnis; text?: string }) =>
     </a>
   ) : null;
 
-const Leute = () => {
+export const Leute = () => {
   const bilder = leuteBilder(import.meta.env.DEV);
   return (
     <figure className="hc-leute">

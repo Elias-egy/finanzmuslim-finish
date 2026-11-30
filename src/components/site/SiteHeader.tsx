@@ -7,6 +7,7 @@ import { navGroups, type NavEntry } from "@/components/site/navData";
 import { cn } from "@/lib/utils";
 import { useThema } from "@/lib/thema";
 import { ereignis } from "@/lib/messung";
+import { geschaeftCheckLink, istGeschaeftskontoSeite } from "@/data/geschaeftskontoCheckPfad";
 
 // Nacht-Tempo (RN25L, 20.11.2026): Die Suche trägt die ganze Anlagendatenbank (rund 35 KB) und wird erst beim
 // ersten Antippen der Lupe geladen; Berühren oder Fokus holen sie schon vorher.
@@ -86,6 +87,9 @@ export const SiteHeader = () => {
   const kopfZiel = KOPF_ZIEL[pathname] ?? KOPF_STANDARD;
   /* DACH1 Prüfung 2 (S-7): Der Check empfiehlt deutsche Angebote. Auf Länderseiten (/at, /ch) steht der Knopf nicht. */
   const landSeite = /^\/(at|ch)(\/|$)/.test(pathname);
+  /* SEO89 (Elias SEO89-01: „die Leute, die Geschäftskonten wollen, nur das bekommen. Nur diesen Funnel.“): auf Geschäftskonto-Seiten
+     führt „Match finden“ in den Geschäftskonto-Check, nie in den allgemeinen Check. */
+  const geschaeftSeite = istGeschaeftskontoSeite(pathname);
   const { dunkel, umschalten } = useThema();
   const [eng, setEng] = useState(false);
   useEffect(() => {
@@ -274,7 +278,10 @@ export const SiteHeader = () => {
                 {/* RN5 Phase 1: derselbe Knopf führt zum Halal-Finanz-Check, Text „Investiere halal“ (startseite-und-navigation,
                     Gilt 04.11.: „lieber sowas wie investiere halal“). */}
                 {!landSeite && (
-                <a href={MIT_OS ? "/investment-os/" : "/check?quelle=kopf"} className="hidden rounded-full min-[900px]:inline-block">
+                <a
+                  href={MIT_OS ? "/investment-os/" : geschaeftSeite ? geschaeftCheckLink("kopf") : "/check?quelle=kopf"}
+                  className="hidden rounded-full min-[900px]:inline-block"
+                >
                   <span className="flex h-11 items-center whitespace-nowrap rounded-full bg-white px-5 text-[15px] font-semibold text-primary transition-transform active:scale-[.97]">
                     {MIT_OS ? "Halal-Investment-OS" : "Match finden"}
                   </span>
@@ -401,7 +408,7 @@ export const SiteHeader = () => {
 
               {!landSeite && (
               <a
-                href={MIT_OS ? "/investment-os/" : "/check?quelle=menue"}
+                href={MIT_OS ? "/investment-os/" : geschaeftSeite ? geschaeftCheckLink("menue") : "/check?quelle=menue"}
                 onClick={() => setMobileOpen(false)}
                 className="mt-4 mb-6 flex min-h-[48px] items-center justify-center rounded-full bg-primary px-5 text-[16px] font-semibold text-primary-foreground"
               >

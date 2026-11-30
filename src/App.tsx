@@ -46,6 +46,8 @@ const QuizZumCheck = () => {
   return <Navigate to={checkZielAusVorhaben(new URLSearchParams(search).get("vorhaben"))} replace />;
 };
 const HalalFinanzCheck = lazy(() => import("./pages/HalalFinanzCheck.tsx"));
+// SEO89: eigene Fragerunde nur für Geschäftskonten (Elias SEO89-01: „Nur diesen Funnel.“).
+const GeschaeftskontoCheck = lazy(() => import("./pages/GeschaeftskontoCheck.tsx"));
 const VergleichMethodik = lazy(() => import("./pages/VergleichMethodik.tsx"));
 const Rechner = lazy(() => import("./pages/Rechner.tsx"));
 const Vergleiche = lazy(() => import("./pages/Vergleiche.tsx"));
@@ -202,6 +204,8 @@ const App = () => (
             <Route path="/vergleich/start" element={<QuizZumCheck />} />
             {/* RN5: Halal-Finanz-Check, Einstiege ?quelle=aktienliste|halal-anlagen|boykottliste|homepage */}
             <Route path="/check" element={<HalalFinanzCheck />} />
+            {/* SEO89: Geschäftskonto-Check, eigener Funnel, Einstiege ?quelle=kopf|menue */}
+            <Route path="/check/geschaeftskonto" element={<GeschaeftskontoCheck />} />
             <Route path="/vergleich/depot" element={<VergleichDepot />} />
             <Route path="/depot-nummer-1" element={<DepotNummerEins />} />
             <Route path="/vergleich/girokonto" element={<VergleichGirokonto />} />

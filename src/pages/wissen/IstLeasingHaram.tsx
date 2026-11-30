@@ -628,9 +628,6 @@ const IstLeasingHaram = () => {
                   </ul>
                 </section>
 
-
-                <GoogleKasten />
-
                 <section className="mt-14">
                   <Ueber id="fuenf-punkte" />
                   <Text>
@@ -655,6 +652,9 @@ const IstLeasingHaram = () => {
                   />
                   <Kernsatz>Wem das Auto gehört, der trägt sein Risiko. Schiebt der Vertrag es dir zu, ist es keine Miete mehr.</Kernsatz>
                 </section>
+
+                {/* SEO89: Google-Kasten erst nach der ersten Tabelle (RB 117), wie /blog/auto-kaufen-ohne-zinsen-halal. */}
+                <GoogleKasten />
 
                 <AnbieterKasten titel="Depots für deine Rate" anbieter={ANBIETER} />
 

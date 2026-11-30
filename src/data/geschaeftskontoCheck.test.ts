@@ -1,0 +1,196 @@
+import { describe, expect, it } from "vitest";
+import {
+  GESCHAEFT_CHECK_PFAD,
+  GESCHAEFT_SRC,
+  G_FRAGEN,
+  G_PASSUNG_MAX,
+  gErgebnisAus,
+  gFragenGesamt,
+  gKandidaten,
+  gLadenTexte,
+  gMatch,
+  gNaechsteFrage,
+  gPassung,
+  gQuelleAus,
+  gSrc,
+  istGeschaeftskontoSeite,
+  passtRechtsform,
+  type GAntworten,
+  type GQuelle,
+} from "@/data/geschaeftskontoCheck";
+import { geschaeftsAnzahl, geschaeftsReihe, geschaeftsWasPasst } from "@/data/geschaeftsRatgeber";
+import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
+import { FRAGEN, UEBERSCHRIFT, UNTERZEILE, UNSICHER_SATZ } from "@/data/halalFinanzCheckKern";
+import { istGueltigeQuelle } from "@/lib/attribution";
+import { alleRouten, bewusstDraussen, nichtIndexiert } from "@/data/routen";
+
+/**
+ * Geschäftskonto-Check (SEO89, Elias SEO89-01: „die Leute, die Geschäftskonten wollen, nur das bekommen. Nur diesen Funnel.“).
+ * Das Match kommt immer aus den Daten des Vergleichs, nie von Hand; die Wege decken genau die Zeilen der Ratgeber-Tabelle.
+ */
+const ALLE_WEGE: GAntworten[] = (["freiberufler", "gewerbe", "gesellschaft"] as const).flatMap((rechtsform) => [
+  { rechtsform, bargeld: "ja" as const },
+  { rechtsform, bargeld: "nein" as const, wichtig: "unterkonten" as const },
+  { rechtsform, bargeld: "nein" as const, wichtig: "kosten" as const },
+]);
+
+describe("Fragen und Weg", () => {
+  it("Rechtsform, dann Bargeld; „Was ist dir wichtiger?“ nur nach „Selten oder nie“", () => {
+    expect(gNaechsteFrage({})).toBe("rechtsform");
+    expect(gNaechsteFrage({ rechtsform: "gewerbe" })).toBe("bargeld");
+    expect(gNaechsteFrage({ rechtsform: "gewerbe", bargeld: "nein" })).toBe("wichtig");
+    expect(gNaechsteFrage({ rechtsform: "gewerbe", bargeld: "ja" })).toBeNull();
+    expect(gNaechsteFrage({ rechtsform: "gewerbe", bargeld: "nein", wichtig: "kosten" })).toBeNull();
+    expect(gFragenGesamt({})).toBe(3);
+    expect(gFragenGesamt({ rechtsform: "freiberufler", bargeld: "ja" })).toBe(2);
+  });
+
+  it("jede Frage hat eine erste Blase, einen Titel und zwei bis drei Antworten; die erste grüßt mit „Assalamu alaikum“ und nennt die Zahl der Konten im Vergleich", () => {
+    for (const f of Object.values(G_FRAGEN)) {
+      expect(f.warum.length).toBeGreaterThan(10);
+      expect(f.titel).toMatch(/\?$/);
+      expect(f.optionen.length).toBeGreaterThanOrEqual(2);
+      expect(f.optionen.length).toBeLessThanOrEqual(3);
+    }
+    expect(G_FRAGEN.rechtsform.warum).toBe(
+      `Assalamu alaikum! Ich habe ${geschaeftsAnzahl} Geschäftskonten verglichen und bei jedem auf Zinsen, Dispo, Karte und Kosten geachtet.`,
+    );
+  });
+
+  it("die Quelle aus der Adresse: kopf und menue, alles andere läuft als homepage", () => {
+    expect(gQuelleAus("kopf")).toBe("kopf");
+    expect(gQuelleAus("menue")).toBe("menue");
+    expect(gQuelleAus("quiz")).toBe("homepage");
+    expect(gQuelleAus(null)).toBe("homepage");
+  });
+});
+
+describe("Match aus den Daten des Vergleichs", () => {
+  it("Kandidaten sind nur Konten mit allen drei Halal-Merkmalen grün und aktivem Partnerlink, in der Reihenfolge des Vergleichs", () => {
+    const k = gKandidaten();
+    expect(k.length).toBeGreaterThan(0);
+    for (const a of k) {
+      expect(a.werte.zinsfreiAbStart).toBe("gut");
+      expect(a.werte.keinDispoAbStart).toBe("gut");
+      expect(a.werte.karteOhneKredit).toBe("gut");
+      expect(a.link).toMatch(/^\/out\//);
+    }
+    const plaetze = k.map((a) => geschaeftsReihe.indexOf(a));
+    expect([...plaetze].sort((x, y) => x - y)).toEqual(plaetze);
+  });
+
+  it("jeder Weg führt zu einem Konto, das die Rechtsform eröffnen darf, und kein Konto ohne Link oder ohne grünen Beleg kommt heraus (auch nicht die KT Bank)", () => {
+    for (const a of ALLE_WEGE) {
+      const m = gMatch(a)!;
+      expect(m, JSON.stringify(a)).toBeTruthy();
+      expect(passtRechtsform(m, a.rechtsform!)).toBe(true);
+      expect(m.link).toBeTruthy();
+      expect(m.haus).not.toBe("kt-bank");
+    }
+  });
+
+  it("die Wege decken die Tabelle „Welches Geschäftskonto ohne Zinsen passt zu dir?“ des Ratgebers", () => {
+    const tabelle = new Map(geschaeftsWasPasst.map((z) => [z.wenn, z.a.id]));
+    const erwartet: [GAntworten, string][] = [
+      [{ rechtsform: "freiberufler", bargeld: "nein", wichtig: "unterkonten" }, "Freiberufler oder Gewerbe bist und Unterkonten für die Steuer willst"],
+      [{ rechtsform: "gewerbe", bargeld: "nein", wichtig: "kosten" }, "Freiberufler oder Gewerbe bist und im Monat nichts zahlen willst"],
+      [{ rechtsform: "gesellschaft", bargeld: "nein", wichtig: "kosten" }, "eine GbR, UG oder GmbH führst"],
+      [{ rechtsform: "gewerbe", bargeld: "ja" }, "Bargeld einzahlen willst, ohne dafür zu zahlen"],
+    ];
+    for (const [a, wenn] of erwartet) {
+      if (!tabelle.has(wenn)) continue;
+      expect(gMatch(a)?.id, wenn).toBe(tabelle.get(wenn));
+    }
+  });
+
+  it("die Antworten wirken: Bargeld ja nimmt ein Konto mit Einzahlen 0 €, nichts zahlen eins mit 0 € Kontoführung, Unterkonten eins mit Unterkonten", () => {
+    expect(gMatch({ rechtsform: "freiberufler", bargeld: "ja" })!.werte.einzahlen).toBe("0 €");
+    expect(gMatch({ rechtsform: "freiberufler", bargeld: "nein", wichtig: "kosten" })!.werte.kontofuehrung).toBe("0 €");
+    expect(gMatch({ rechtsform: "freiberufler", bargeld: "nein", wichtig: "unterkonten" })!.werte.unterkonten).not.toBe("Keine");
+  });
+
+  it("passt kein Konto zu allen Antworten, fallen erst „wichtiger“, dann Bargeld weg; die Rechtsform bleibt", () => {
+    const ohneBargeld = geschaeftsReihe.map((a) => ({ ...a, werte: { ...a.werte, einzahlen: "Nicht möglich" } }));
+    const m = gMatch({ rechtsform: "gesellschaft", bargeld: "ja" }, ohneBargeld)!;
+    expect(m).toBeTruthy();
+    expect(passtRechtsform(m, "gesellschaft")).toBe(true);
+  });
+
+  it("ein Konto ohne Partnerlink wird nie Match, auch wenn es vorn liegt", () => {
+    const ersterOhneLink = geschaeftsReihe.map((a, i) => (i === 0 ? { ...a, link: undefined } : a));
+    const m = gMatch({ rechtsform: "freiberufler", bargeld: "nein", wichtig: "unterkonten" }, ersterOhneLink)!;
+    expect(m.id).not.toBe(geschaeftsReihe[0].id);
+    expect(m.link).toBeTruthy();
+  });
+});
+
+describe("Ergebnis", () => {
+  it("Überschrift, Satz aus den Antworten, Preis und Haken kommen aus den Daten; ein Knopf „Konto eröffnen“ über /out mit Kennung", () => {
+    const e = gErgebnisAus({ rechtsform: "freiberufler", bargeld: "nein", wichtig: "unterkonten" }, "kopf")!;
+    expect(e.ueberschrift).toBe(`Dein Match: ein Geschäftskonto bei ${e.anbieter.name}`);
+    expect(e.satz).toMatch(/^Du bist Freiberufler und willst Unterkonten für die Steuer\. Dafür passt /);
+    expect(e.preis).toMatch(/ im Monat$/);
+    expect(e.vorteile[0]).toMatch(/^Unterkonten: /);
+    expect(e.vorteile).toContain("Ohne Zinsen nutzbar");
+    expect(e.vorteile.length).toBeLessThanOrEqual(4);
+    expect(e.knopf).toBe("Konto eröffnen");
+    expect(e.link).toBe(`${e.anbieter.link}?src=${gSrc("kopf", e.anbieter)}`);
+    expect(gErgebnisAus({ rechtsform: "freiberufler" }, "kopf")).toBeNull();
+  });
+
+  it("die Passung ist gerechnet, höchstens 98, und hängt am Konto (nicht fest)", () => {
+    const werte = new Set<number>();
+    for (const a of ALLE_WEGE) {
+      const e = gErgebnisAus(a, "homepage")!;
+      expect(e.passung).toBeGreaterThan(50);
+      expect(e.passung).toBeLessThanOrEqual(G_PASSUNG_MAX);
+      werte.add(e.passung);
+    }
+    expect(werte.size).toBeGreaterThan(1);
+    // Ein Konto ohne Bargeld-Einzahlung passt zu „Ja, regelmäßig“ schlechter als eins mit Einzahlen 0 €.
+    const mitBar = gMatch({ rechtsform: "gewerbe", bargeld: "ja" })!;
+    const ohneBar = geschaeftskontoAnzeige.find((a) => a.werte.einzahlen === "Nicht möglich" && a.werte.gewerbe === true)!;
+    expect(gPassung(mitBar, { rechtsform: "gewerbe", bargeld: "ja" })).toBeGreaterThan(gPassung(ohneBar, { rechtsform: "gewerbe", bargeld: "ja" }));
+  });
+
+  it("die Kennung hat die Form fg + Einstieg + Anbieter und wird von der Zuordnung angenommen", () => {
+    for (const q of ["kopf", "menue", "homepage"] as GQuelle[])
+      for (const a of ALLE_WEGE) {
+        const e = gErgebnisAus(a, q)!;
+        const src = new URL(e.link, "https://finanzmuslim.com").searchParams.get("src")!;
+        expect(src).toMatch(GESCHAEFT_SRC);
+        expect(istGueltigeQuelle(src)).toBe(true);
+        expect(src.length).toBeLessThanOrEqual(20);
+      }
+  });
+
+  it("der Ladescreen zählt bis zur Zahl der Geschäftskonten im Vergleich und hat genau vier Zeilen", () => {
+    const t = gLadenTexte({ rechtsform: "gesellschaft", bargeld: "nein", wichtig: "kosten" });
+    expect(t.zaehlerMax).toBe(geschaeftsAnzahl);
+    expect(t.schritte).toHaveLength(4);
+    expect(t.schritte[2]).toContain("{n} von {max}");
+  });
+});
+
+describe("Getrennte Wege", () => {
+  it("die allgemeine Fragerunde zeigt nichts zu Geschäftskonten", () => {
+    const texte = [
+      ...Object.values(FRAGEN).flatMap((f) => [f.warum, f.titel, ...f.optionen.flatMap((o) => [o.titel, o.unter ?? ""])]),
+      ...Object.values(UEBERSCHRIFT),
+      UNTERZEILE,
+      UNSICHER_SATZ,
+    ].join(" ");
+    expect(texte).not.toMatch(/Geschäft|Gewerbe|GmbH|Freiberuf|Business/i);
+  });
+
+  it("nur die Geschäftskonto-Seite gilt als Geschäftskonto-Seite", () => {
+    expect(istGeschaeftskontoSeite("/vergleich/geschaeftskonto")).toBe(true);
+    for (const p of ["/vergleich/girokonto", "/vergleich/depot", "/", "/check", "/blog/girokonto-ohne-zinsen"]) expect(istGeschaeftskontoSeite(p)).toBe(false);
+  });
+
+  it("die neue Adresse wird vorgerendert mit noindex, steht nicht in der Sitemap und ist bewusst draußen eingetragen", () => {
+    expect(nichtIndexiert).toContain(GESCHAEFT_CHECK_PFAD);
+    expect(alleRouten().map((r) => r.pfad)).not.toContain(GESCHAEFT_CHECK_PFAD);
+    expect(bewusstDraussen.map((b) => b.pfad)).toContain(GESCHAEFT_CHECK_PFAD);
+  });
+});

@@ -223,7 +223,8 @@ const main = async () => {
       const st = zielStatus(z);
       if (st === "weiterleitung") f(pfad, `Link auf Weiterleitung ${z} -> ${weiterl.get(z) ?? "?"}`);
       else if (st === "wissen") f(pfad, `Link auf alte Adresse ${z}`);
-      else if (st === "noindex" && z !== "/check" && z !== "/vorlagen/halal-anlagen") hinweis.push(`${pfad}: Link auf noindex-Seite ${z}`);
+      // SEO89: der Geschäftskonto-Check ist wie /check ein gewolltes Ziel mit noindex.
+      else if (st === "noindex" && z !== "/check" && z !== "/check/geschaeftskonto" && z !== "/vorlagen/halal-anlagen") hinweis.push(`${pfad}: Link auf noindex-Seite ${z}`);
       else if (st === "404") f(pfad, `Link auf nicht ausgelieferte Seite ${z}`);
     }
   }
