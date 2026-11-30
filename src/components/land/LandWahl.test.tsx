@@ -149,7 +149,8 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
         expect(findStartPartner(k), k).toBeUndefined();
       }
     }
-    for (const a of alle) expect(a.link ?? "", a.id).not.toMatch(/easybank/);
+    // VG17 (30.11.2026): Der Girokonto-Link von easybank ist frei (Eintrag sichtbar, Zins und Überziehung belegt), der Depot-Link ruht (Halal-Angaben offen).
+    for (const a of alle) expect(a.link ?? "", a.id).not.toMatch(/easybank-depot/);
   });
 
   it("zählt nur in Österreich zugelassene Papiere (VG13: vier Halal-ETFs laut justETF Österreich) und zeigt Text statt eines Bruchs", () => {

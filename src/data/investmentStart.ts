@@ -2564,6 +2564,114 @@ export const startPartner: StartPartner[] = [
       },
     ],
   },
+  /* VG17 (30.11.2026): flatex Österreich, financeAds 335 angenommen. Zahlen aus src/data/land/oesterreich.ts (flatex-depot-at), nie die
+     deutschen (12 Halal-ETFs, 22 Anlagen). Pflichthinweise von flatex (Liste „AT / DE“, financeAds, 30.11.2026) stehen im Text der Seite:
+     Fußnote zur Verwahrgebühr bei 0 €, Kostenhinweis beim Sparplan 0 €, „Investieren birgt Verlustrisiken.“ unter den Fakten. */
+  {
+    kurzname: "flatex-at",
+    anbieter: "flatex",
+    kurz: "flatex",
+    domain: "flatex.de",
+    markenfarbe: "#F47323",
+    art: "depot",
+    pfad: "/dein-investmentstart/flatex-at",
+    link: START_LINKS["flatex-at"],
+    pflichthinweis: "Investieren birgt Verlustrisiken.",
+    titel: ["In 10 Minuten steht", "dein Depot."],
+    knopf: "Bei flatex eröffnen →",
+    videoHinweis: true,
+    chips: ["Steuereinfach", "Wiener Börse", "ETFs und Gold", "Sparpläne"],
+    fakten: [
+      {
+        titel: "Guthaben ohne Zinsen",
+        text: "Das Preis- und Leistungsverzeichnis der flatex Niederlassung Österreich nennt ab 20.11.2026: „Guthabenzins (freibleibend) 0,00 % p.a.“",
+      },
+      {
+        titel: "Halal-Anlagen für Österreich",
+        text: "Laut broker-test.at gibt es bei flatex Österreich den iShares MSCI World Islamic und den Saturna Al-Kawthar, laut Finanzfluss den Royal Mint Gold-ETC.",
+      },
+      {
+        titel: "Keine Depotgebühr",
+        text: "Das Depot kostet nichts, exkl. Verwahrgebühr für Xetra-Gold, ADRs, GDRs. Eine Order kostet 5,90 €, ein ETF-Sparplan 1,50 € je Ausführung, über 700 Premium-Sparpläne 0 € zzgl. marktüblicher Spreads, Zuwendungen und Produktkosten.",
+      },
+    ],
+    checklisteTitel: ["2 Regeln halten dein flatex-Depot", "riba-frei"],
+    checkliste: [
+      {
+        titel: "Keine Zinsangebote annehmen.",
+        text: "Bietet dir flatex später Zinsen an, lehne ab. Dein Depot funktioniert ohne.",
+      },
+      derivate,
+    ],
+    faqs: [
+      allgemeineFaq,
+      {
+        q: "Kann ich mit Wohnsitz in Österreich eröffnen?",
+        a: "Ja. flatex führt Kunden in Österreich über die Niederlassung Österreich der flatexDEGIRO Bank SE und hat dafür ein eigenes Partnerprogramm.",
+      },
+      {
+        q: "Führt flatex die Steuer für mich ab?",
+        a: "Laut Finanzfluss führt flatex die KESt in Österreich für dich ab.",
+      },
+      {
+        q: "Warum zeigt das Video Scalable Capital?",
+        a: "Das Video zeigt die Einrichtung am Beispiel Scalable. Kontoeröffnung, Ausweis bestätigen, Geld einzahlen und erste Anlage wählen laufen bei flatex genauso ab, nur die Menüs heißen anders.",
+      },
+      boerseFaq,
+    ],
+  },
+  /* VG17 (30.11.2026): BAWAG KontoBox Small, financeAds 500 angenommen. Zahlen und Zitate aus src/data/land/oesterreich.ts (bawag-kontobox-small-at). */
+  {
+    kurzname: "bawag-kontobox-small-at",
+    anbieter: "BAWAG",
+    kurz: "BAWAG",
+    domain: "bawag.at",
+    markenfarbe: "#990000",
+    art: "girokonto",
+    pfad: "/dein-investmentstart/bawag-kontobox-small-at",
+    link: START_LINKS["bawag-kontobox-small-at"],
+    titel: ["Dein zinsfreies", "Girokonto."],
+    knopf: "Bei BAWAG eröffnen →",
+    videoHinweis: false,
+    chips: ["Debitkarte inklusive", "6 Monate gratis", "Mit Filialen"],
+    schritte: [
+      { titel: "Konto online beantragen", text: "Auf der BAWAG-Seite wählst du die KontoBox Small und füllst den Antrag aus." },
+      { titel: "Identität bestätigen", text: "Die Bank führt dich durch die Bestätigung deines Ausweises." },
+      { titel: "Kontokarte nutzen", text: "Die Kontokarte ist eine Debitkarte und bucht direkt vom Konto ab." },
+    ],
+    fakten: [
+      {
+        titel: "Guthaben ohne Zinsen",
+        text: "Laut Preisblatt der BAWAG gibt es auf das Guthaben „Habenzinssatz 0,00% p.a.“. Du musst nichts abschalten.",
+      },
+      {
+        titel: "Debitkarte, keine Kreditkarte",
+        text: "Die Kontokarte der KontoBox Small ist eine Debitkarte ohne Kreditrahmen. Eine Kreditkarte gibt es laut BAWAG nur in der KontoBox Large oder gegen Entgelt.",
+      },
+      {
+        titel: "6 Monate gratis",
+        text: "Die KontoBox Small kostet 6,08 € im Monat, die ersten 6 Monate sind gratis. Eine Automaten-Transaktion im Monat ist inklusive, jede weitere kostet 0,51 €.",
+      },
+    ],
+    checklisteTitel: ["2 Regeln halten dein BAWAG-Konto", "riba-frei"],
+    checkliste: [
+      {
+        titel: "Das Konto im Plus halten.",
+        text: "Laut BAWAG gibt es bei der KontoBox Small keine eingeräumte Überziehung. Eine Überschreitung kostet 12,50 % Sollzinsen.",
+      },
+      {
+        titel: "Kein Sparprodukt und keinen Kredit dazu abschließen.",
+        text: "BAWAG bietet auch verzinste Sparprodukte und Kredite an. Das Konto funktioniert ohne.",
+      },
+    ],
+    faqs: [
+      allgemeineFaq,
+      {
+        q: "Ist ein Girokonto überhaupt halal?",
+        a: "Ein Girokonto ohne Zinsen und ohne genutzten Kredit ist nach den gängigen Gelehrten-Standards erlaubt. Entscheidend sind die 2 Regeln aus der Checkliste.",
+      },
+    ],
+  },
   {
     kurzname: "dkb-girokonto-at",
     anbieter: "DKB",

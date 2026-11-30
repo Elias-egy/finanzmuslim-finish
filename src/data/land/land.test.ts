@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { partnerLinks } from "@/data/partnerLinks";
+import { START_LINKS } from "@/data/startLinks";
+import { startPartner } from "@/data/investmentStart";
+import { kurznameZurueckgestellt } from "./zurueckgestellt";
 import { landFreigegeben, landHatFreigegebenes, landVergleich, landSchluessel, hatLandVersion } from "./index";
 import { LAND_VERGLEICHE, landVonKurzname } from "./typen";
 import { OESTERREICH } from "./oesterreich";
@@ -305,5 +308,52 @@ describe("Schweiz VG17: Beschlüsse und Belege", () => {
     expect(z.werte.sepaKostenlos).toBe(true);
     expect(z.quellen?.debitkarte?.url).toMatch(/preisuebersicht-konditionen-privatkunden\.pdf$/);
     expect(z.quellen?.debitkarte?.hinweis).toMatch(/16\.11\.2026/);
+  });
+});
+
+/* VG17 (30.11.2026): Links der am 30.11.2026 bei financeAds angenommenen Programme (flatex AT 335, BAWAG 500, easybank 338). */
+describe("Österreich VG17: neue Partnerlinks", () => {
+  const eintrag = (liste: typeof OESTERREICH.depot, id: string) => liste.anbieter.find((a) => a.id === id)!;
+
+  it("flatex Depot und Gold tragen den Textlink 12949 über /out/flatex-at, nie den deutschen", () => {
+    expect(eintrag(OESTERREICH.depot, "flatex-depot-at").link).toBe("/out/flatex-at");
+    expect(eintrag(OESTERREICH.edelmetalle, "flatex-depot-gold-at").link).toBe("/out/flatex-at");
+    expect(START_LINKS["flatex-at"]).toBe("https://www.financeads.net/tc.php?t=87591C33512949T");
+    expect(START_LINKS["flatex-at"]).not.toBe(START_LINKS["flatex"]);
+    expect(partnerLinks.find((p) => p.kurzname === "flatex-at")).toMatchObject({ aktiv: true, land: "at" });
+    // flatex steht nicht im Sparplan und nicht im Krypto Österreichs: dort gibt es keinen Eintrag und keinen Link.
+    expect(OESTERREICH["etf-sparplan"].anbieter.some((a) => /flatex/.test(a.id))).toBe(false);
+    expect(OESTERREICH.krypto.anbieter.some((a) => /flatex/.test(a.id))).toBe(false);
+  });
+
+  it("flatex-Pflichthinweise stehen an jeder Depotgebühr 0 € und jedem Sparplan 0 € der Österreich-Einträge und auf der Startseite", () => {
+    for (const [liste, id] of [[OESTERREICH.depot, "flatex-depot-at"], [OESTERREICH.edelmetalle, "flatex-depot-gold-at"]] as const) {
+      const w = eintrag(liste, id).werte;
+      expect(w.depotgebuehr, id).toMatch(/exkl\. Verwahrgebühr für Xetra-Gold, ADRs, GDRs/);
+      expect(w.etfSparplanKosten, id).toMatch(/zzgl\. marktüblicher Spreads, Zuwendungen und Produktkosten/);
+    }
+    const s = startPartner.find((p) => p.kurzname === "flatex-at")!;
+    expect(s.pflichthinweis).toBe("Investieren birgt Verlustrisiken.");
+    expect(JSON.stringify(s.fakten)).toMatch(/exkl\. Verwahrgebühr für Xetra-Gold, ADRs, GDRs/);
+    expect(JSON.stringify(s.fakten)).toMatch(/zzgl\. marktüblicher Spreads, Zuwendungen und Produktkosten/);
+    expect(JSON.stringify(s)).not.toMatch(/CFD|Forex|Gutschein/i);
+  });
+
+  it("BAWAG KontoBox Small und easybank easy gratis tragen ihren Link, easybank Depot bleibt ohne (Halal-Angaben offen)", () => {
+    expect(eintrag(OESTERREICH.girokonto, "bawag-kontobox-small-at").link).toBe("/out/bawag-kontobox-small-at");
+    expect(START_LINKS["bawag-kontobox-small-at"]).toBe("https://www.financeads.net/tc.php?t=87591C500114260T");
+    expect(eintrag(OESTERREICH.girokonto, "easybank-easy-gratis-at").link).toBe("/out/easybank-girokonto-at");
+    expect(kurznameZurueckgestellt("easybank-girokonto-at")).toBe(false);
+    expect(eintrag(OESTERREICH.depot, "easybank-depot-at").link).toBeUndefined();
+    expect(kurznameZurueckgestellt("easybank-depot-at")).toBe(true);
+  });
+
+  it("Scalable und Smartbroker+ ruhen weiter, Vivid Business ist nur als inaktive Notiz hinterlegt", () => {
+    expect(kurznameZurueckgestellt("scalable-at")).toBe(true);
+    expect(kurznameZurueckgestellt("smartbroker-at")).toBe(true);
+    expect(partnerLinks.find((p) => p.kurzname === "scalable-at")?.notiz).toMatch(/abgelehnt/);
+    const v = partnerLinks.find((p) => p.kurzname === "vivid-business");
+    expect(v?.aktiv).toBe(false);
+    expect(Object.keys(START_LINKS)).not.toContain("vivid-business");
   });
 });

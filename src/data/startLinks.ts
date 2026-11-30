@@ -59,6 +59,12 @@ export const START_LINKS = {
   "smartbroker-at": "https://www.financeads.net/tc.php?t=87591C296855636T",
   "easybank-depot-at": "https://www.financeads.net/tc.php?t=87591C338104034T",
   "easybank-girokonto-at": "https://www.financeads.net/tc.php?t=87591C338111906T",
+  // VG17 (30.11.2026), financeAds, angenommen am 30.11.2026: flatex Online-Broker (AT) Programm 335, Textlink Depot 12949
+  // (leitet auf flatex.at). Der Krypto-Textlink 129606 (https://www.financeads.net/tc.php?t=87591C335129606T, leitet auf
+  // flatex.at/produkte-handel/produkte/krypto) steht hier nicht: Die Länderliste Österreich hat keinen Krypto-Eintrag für flatex.
+  "flatex-at": "https://www.financeads.net/tc.php?t=87591C33512949T",
+  // BAWAG, Programm 500, Textlink KontoBox Small 114260 (leitet auf bawag.at/bawag/privatkunden/konto-karte/kontobox-small).
+  "bawag-kontobox-small-at": "https://www.financeads.net/tc.php?t=87591C500114260T",
   "finst-at": "https://www.financeads.net/tc.php?t=87591C5710135756T",
 } as const satisfies Record<string, string>;
 

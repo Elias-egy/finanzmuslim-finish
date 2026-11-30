@@ -354,16 +354,17 @@ export const partnerLinks: PartnerLink[] = [
   },
   /* ------------------------------------------------------------------ Österreich und Schweiz (DACH1, 23.11.2026)
      Nur angenommene Programme. Beantragt und noch ohne Link (Knopf „Beim Anbieter direkt abschließbar“ wie in Deutschland):
-     flatex Österreich (financeAds 335), DADAT (FinanceQuality 1563 und 1560), DKB über
-     financeAds (103). Ohne Programm: Trade Republic, Bitpanda, bank99, BAWAG, neon, Saxo, Swissquote, Migros Bank, UBS,
-     Revolut Schweiz, Bitvavo. Nachtrag nach Annahme: Liste in bau-daten.md im Arbeitsordner DACH1. */
+     DADAT (FinanceQuality 1563 und 1560), DKB über financeAds (103). Ohne Programm: Trade Republic, Bitpanda, bank99, neon,
+     Saxo, Swissquote, Migros Bank, UBS, Revolut Schweiz, Bitvavo. Nachtrag nach Annahme: Liste in bau-daten.md im
+     Arbeitsordner DACH1. VG17 (30.11.2026): flatex Österreich (financeAds 335) und BAWAG (financeAds 500) sind angenommen
+     und hier eingetragen. */
   {
     kurzname: "scalable-at",
     anbieter: "Scalable Capital",
     ziel: "/dein-investmentstart/scalable-at",
     /* DACH1 Prüfung 2: zurückgestellt, bis der Beleg da ist (src/data/land/zurueckgestellt.ts). */
     aktiv: !kurznameZurueckgestellt("scalable-at"),
-    notiz: "Link erst nach Annahme von financeAds 1428 (Scalable Österreich). Scalable Affiliate-Team, Mail vom 26.11.2026: „Bitte beachte, dass Du für die Bewerbung von Österreich erst beim österreichischen Partnerprogramm zugelassen werden musst. … Mit deinen DE Textlinks, darfst Du AT nicht bewerben.“ (~/rebrand/data/vergleiche/belege/scalable/2026-11-26-2a27dea4.txt). Bis dahin zurückgestellt (src/data/land/zurueckgestellt.ts).",
+    notiz: "Link ruht. financeAds 1428 (Scalable Österreich) steht seit 30.11.2026 im Portal auf „abgelehnt“ (Grund steht im Portal nicht). Scalable Affiliate-Team, Mail vom 26.11.2026: „Bitte beachte, dass Du für die Bewerbung von Österreich erst beim österreichischen Partnerprogramm zugelassen werden musst. … Mit deinen DE Textlinks, darfst Du AT nicht bewerben.“ (~/rebrand/data/vergleiche/belege/scalable/2026-11-26-2a27dea4.txt). Der Link hier ist der deutsche Direktlink (PartnerID 1017), für Österreich nicht erlaubt. Zurückgestellt (src/data/land/zurueckgestellt.ts), bis Scalable den Weg für Österreich freigibt (Frage an Scalable nach Elias' „senden“).",
     land: "at",
   },
   {
@@ -380,7 +381,7 @@ export const partnerLinks: PartnerLink[] = [
     ziel: "/dein-investmentstart/smartbroker-at",
     /* VG16 (30.11.2026): zurückgestellt wie Scalable, bis financeAds den Link für Österreich bestätigt (src/data/land/zurueckgestellt.ts). */
     aktiv: !kurznameZurueckgestellt("smartbroker-at"),
-    notiz: "financeAds, Programm 2968 (Gebiet DE und AT), Produkt „Kurzantrag AT“ 60 €. Ein eigenes AT-Werbemittel ist nicht erkennbar, der Textlink 55636 ist der deutsche. Scalable hat am 26.11.2026 deutsche Textlinks für Österreich verboten. Bis financeAds den Link für Österreich bestätigt, zurückgestellt.",
+    notiz: "financeAds, Programm 2968 (Gebiet DE und AT), Produkt „Kurzantrag AT“ 60 €. Ein eigenes AT-Werbemittel ist nicht erkennbar, der Textlink 55636 ist der deutsche (Lauf 2, 30.11.2026, eingeloggt: auch 117306, 122832 und 124479 führen auf get.smartbrokerplus.de, also dieselbe deutsche Seite; ein AT-Werbemittel zum Provisionsposten „Kurzantrag AT“ gibt es nicht). Scalable hat am 26.11.2026 deutsche Textlinks für Österreich verboten. Bis financeAds den Link für Österreich bestätigt, zurückgestellt.",
     land: "at",
   },
   {
@@ -408,22 +409,44 @@ export const partnerLinks: PartnerLink[] = [
     land: "at",
   },
   {
+    kurzname: "flatex-at",
+    anbieter: "flatex",
+    ziel: "/dein-investmentstart/flatex-at",
+    aktiv: !kurznameZurueckgestellt("flatex-at"),
+    notiz: "financeAds, Programm 335 (flatex Online-Broker AT), angenommen 30.11.2026 (Lauf 2, eingeloggt). Textlink Depot 12949, leitet am 30.11.2026 auf flatex.at (utm_campaign=at_87591). 70,00 € je Sale (fix), 30 Tage Cookie. Bedingungen wörtlich: „Keine Bewerbung von CFD und FX/Forex (Währungshandel) gewünscht. Keine Provisionsweitergabe. Eine Bewerbung von flatex Aktionen auf Gutscheinportalen ist nicht gewünscht.“ Disclaimer von flatex Pflicht (Nichtbeachtung kann zum Ausschluss führen): Liste „AT / DE“ mit Fußnote „exkl. Verwahrgebühr für Xetra-Gold, ADRs, GDRs“ bei jeder Depotgebühr 0 €, Kostenhinweis „zzgl. marktüblicher Spreads, Zuwendungen und Produktkosten“ beim Sparplan 0 € und „Investieren birgt Verlustrisiken.“ an jedem Knopf (Bericht data/vergleiche-ausbau/vg17/pflichten-seite-2026-11-30.md im Vault). Nicht eingebaut, weil es keinen Krypto-Eintrag für flatex in Österreich gibt: Krypto-Textlink 129606 https://www.financeads.net/tc.php?t=87591C335129606T (leitet auf flatex.at/produkte-handel/produkte/krypto). Nie den deutschen flatex-Link (Programm 130) für Österreich nehmen.",
+    land: "at",
+  },
+  {
     kurzname: "easybank-depot-at",
     anbieter: "easybank",
     ziel: "/dein-investmentstart/easybank-depot-at",
     /* DACH1 Prüfung 2: zurückgestellt, bis der Beleg da ist (src/data/land/zurueckgestellt.ts). */
     aktiv: !kurznameZurueckgestellt("easybank-depot-at"),
-    notiz: "financeAds, Programm 338 (angenommen 23.11.2026), Textlink Depot 104034, Ziel easybank.at/easybank/anlegen/wertpapierdepot. Nie Sparkonto, Kredit oder Businesskonto.",
+    notiz: "financeAds, Programm 338 (angenommen 23.11.2026), Textlink Depot 104034, Ziel easybank.at/easybank/anlegen/wertpapierdepot (am 30.11.2026 erneut per curl geprüft). Nie Sparkonto, Kredit oder Businesskonto. Zurückgestellt (VG17, 30.11.2026): Der Eintrag steht mit „offen“ im Depot-Vergleich, aber ohne Kaufbeleg für Halal-ETFs, Sukuk und Royal Mint; ein Link an einem Eintrag ohne diese Angaben kommt nicht rein (Regelbuch vergleiche-und-rangfolge.md, Gilt 12.10.). Kommt der Beleg (Mail 6 an easybank), löscht eine Zeile in zurueckgestellt.ts den Eintrag.",
     land: "at",
   },
   {
     kurzname: "easybank-girokonto-at",
     anbieter: "easybank",
     ziel: "/dein-investmentstart/easybank-girokonto-at",
-    /* DACH1 Prüfung 2: zurückgestellt, bis der Beleg da ist (src/data/land/zurueckgestellt.ts). */
     aktiv: !kurznameZurueckgestellt("easybank-girokonto-at"),
-    notiz: "financeAds, Programm 338, Textlink Girokonto easy gratis 111906, Ziel easybank.at/easybank/konto/easy-gratis.",
+    notiz: "financeAds, Programm 338, Textlink Girokonto easy gratis 111906, Ziel easybank.at/easybank/konto/easy-gratis (am 30.11.2026 erneut per curl geprüft). Seit VG17 (30.11.2026) aktiv: Der Eintrag steht in der Girokonto-Liste Österreich (Platz 7), Zins 0 % und Überziehung (gelb wie bei den anderen) sind belegt. Weitere Textlinks von 338 nicht eingebaut: Girokonto 107654, 111908, 111910, 111912; Studentenkonto 109140; Sparkonto 109164, 111614; Kredit 112608; Businesskonto 128900.",
     land: "at",
+  },
+  {
+    kurzname: "bawag-kontobox-small-at",
+    anbieter: "BAWAG",
+    ziel: "/dein-investmentstart/bawag-kontobox-small-at",
+    aktiv: !kurznameZurueckgestellt("bawag-kontobox-small-at"),
+    notiz: "financeAds, Programm 500 (BAWAG), angenommen 30.11.2026 (Lauf 2, eingeloggt). Textlink KontoBox Small 114260, leitet am 30.11.2026 auf bawag.at/bawag/privatkunden/konto-karte/kontobox-small. 45,00 € je Sale, 60 Tage Cookie. Bedingungen wörtlich: „SEA ist nicht gestattet: Keine Schaltung von Keywords unter Verwendung der Marke \"Bawag\" und sämtliche Falschschreibweisen. Keine direkte Weiterleitung auf eine URL von Bawag. Keine Provisionsweitergabe. Keine Adware. Kein Post-View-Tracking / Cookie Dropping.“ Weitere Textlinks, nicht eingebaut, weil kein Eintrag dazu in der Girokonto-Liste steht: Online-Konto 118424 (…/konto-karte/online-konto), Konto Box Large 114258 (…/kontobox-large), Business 128898 (150 € je Sale, Geschäftskonto), SparBox Fix 112118 und Flex 112120, Kredit 112124.",
+    land: "at",
+  },
+  {
+    kurzname: "vivid-business",
+    anbieter: "Vivid Business",
+    ziel: "/dein-investmentstart/vivid-business",
+    aktiv: false,
+    notiz: "financeAds, Programm 3448 (Vivid Money - Business), angenommen 30.11.2026, nur Gebiet Deutschland (nicht AT, nicht CH). Textlinks Geschäftskonto 120568 https://www.financeads.net/tc.php?t=87591C3448120568T (120 € je Sale) und Freelancer-Konto 120606 https://www.financeads.net/tc.php?t=87591C3448120606T (60 € je Sale), 60 Tage Cookie. Nicht eingebaut (Auftrag der Hauptsitzung vom 30.11.2026): Die Zielseite wirbt laut Stand 25.11.2026 mit Zins. Das Konto selbst ist im Geschäftskonto-Vergleich als zinsfrei belegt (geschaeftskontoVergleich.ts, VIVID, AGB Ziffer 3.10), nach der Regel vom 25.11. (Zinswerbung der Zielseite ist okay, wenn das Konto belegt zinsfrei ist) wäre der Link also einbaubar; das ist eine Entscheidung der Hauptsitzung, nicht dieser Notiz. Bedingung wörtlich: „SEA ist nicht gestattet: Keine Schaltung von Keywords unter Verwendung der Marke \"Vivid Money\" ... Keine direkte Weiterleitung auf eine URL der Vivid Money. Keine Direkte Weiterleitung auf eine Kunden-Werben-Kunden-URL von Vivid Money. Keine Provisionsweitergabe. Keine Adware. Kein Post-View-Tracking / Cookie Dropping.“ Inaktiv, bis es eine Startseite gibt und der Link freigegeben ist.",
   },
   {
     kurzname: "finst-at",
