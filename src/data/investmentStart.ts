@@ -2289,8 +2289,7 @@ export const startPartner: StartPartner[] = [
     pfad: "/dein-investmentstart/scalable-at",
     link: START_LINKS["scalable-at"],
     risikoUrl: "https://de.scalable.capital/risiko",
-    /* Prüfung DACH1 M-1: Für Österreich ist nur das getrennte Tagesgeld belegt, zum Verrechnungskonto fehlt der Beleg. */
-    zinsBelegFehlt: true,
+    /* VG16 (30.11.2026): Zins schriftlich belegt (Scalable, Mail 26.11.2026). Seite bleibt aus, bis financeAds 1428 angenommen ist. */
     titel: ["In 10 Minuten steht", "dein Depot."],
     knopf: "Bei Scalable eröffnen →",
     videoHinweis: false,
@@ -2321,7 +2320,7 @@ export const startPartner: StartPartner[] = [
       allgemeineFaq,
       {
         q: "Bleibt mein Guthaben ohne Zinsen?",
-        a: "Für das Verrechnungskonto in Österreich liegt uns noch kein Beleg von Scalable vor. Im Depot-Vergleich für Österreich bleibt das Feld deshalb offen, bis Scalable es bestätigt.",
+        a: "Ja. Scalable hat uns am 26.11.2026 geschrieben: „Zinsen gibt es nur im separaten Tagesgeldkonto.“ Eröffne das Tagesgeld nicht.",
       },
       {
         q: "Kann ich mit Wohnsitz in Österreich eröffnen?",

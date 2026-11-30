@@ -19,15 +19,15 @@ import { leereListe, type LandDaten } from "./typen";
  */
 const ANLAGEN_ANZEIGE = {
   halalEtfsFonds: { "4 von 4": "Alle 4 Halal-ETFs", "3 von 4": "3 Halal-ETFs", "2 von 4": "2 Halal-ETFs", "1 von 4": "World Islamic" },
-  halalSukuk: { "1 von 1": "USD Sukuk" },
+  halalSukuk: { "1 von 1": "USD Sukuk", "0 von 1": "nicht kaufbar" },
   halalEdelmetalle: { "1 von 1": "Royal Mint Gold" },
 };
 
 export const OESTERREICH: LandDaten = {
   "depot": {
     entwurf: false,
-    stand: "25.11.2026",
-    quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026; eigene Halal-Prüfung mit Anbieter-Belegen. Traders Place, Smartbroker+ und DKB: Belege des deutschen Vergleichs, dasselbe Depot. Kaufbare Halal-ETFs bei Trade Republic, Trading 212 und N26: justETF Österreich, Stand 11/2026. Trading 212, Bitpanda, N26 und Erste Bank: Zeilen aus dem Finanzfluss-Vergleich Österreich, Preise von N26 und Erste Bank aus ihren eigenen Preisblättern. Bank Direkt und Börse Live (beide Raiffeisenlandesbank Oberösterreich): Konditionen der Bank, Stand Oktober 2026. Was ein Anbieter nicht belegt, steht als offen.",
+    stand: "30.11.2026",
+    quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026; eigene Halal-Prüfung mit Anbieter-Belegen. Traders Place, Smartbroker+ und DKB: Belege des deutschen Vergleichs, dasselbe Depot. Kaufbare Halal-ETFs bei Trade Republic, Trading 212 und N26: justETF Österreich, Stand 11/2026. Trading 212, Bitpanda, N26 und Erste Bank: Zeilen aus dem Finanzfluss-Vergleich Österreich, Preise von N26 und Erste Bank aus ihren eigenen Preisblättern. Bank Direkt und Börse Live (beide Raiffeisenlandesbank Oberösterreich): Konditionen der Bank, Stand Oktober 2026. DADAT: Zins und Papiere schriftlich von der Bank (Mail vom 27.11.2026). Was ein Anbieter nicht belegt, steht als offen.",
     /* Prüfung 2 (S-2): ein Satz, er steht am Handy unter der Liste. */
     einleitung: ["Hier stehen Depots, die du mit Wohnsitz in Österreich eröffnen kannst. Steuereinfach heißt: Die Bank führt die KESt für dich ab."],
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Ein Ja steht nur mit Beleg des Anbieters. Fehlt der Beleg, steht Offen und wir fragen nach."}, {"titel": "Halal-Anlagen für Österreich", "text": "Kannst du dort die vier Halal-ETFs kaufen, die in Österreich zugelassen sind, dazu den iShares USD Sukuk und den Royal Mint Gold-ETC? Gezählt wird nur, was in Österreich zum Vertrieb zugelassen ist."}],
@@ -498,7 +498,6 @@ export const OESTERREICH: LandDaten = {
         "produkt": "Free Broker",
         "domain": "scalable.capital",
         "haus": "scalable-at",
-        "link": "/out/scalable-at",
         "werte": {
           "zinsfreiAbStart": "gut",
           "halalEtfsFonds": "3 von 4",
@@ -578,7 +577,7 @@ export const OESTERREICH: LandDaten = {
           "zinsfreiAbStart": {
             "url": "https://at.scalable.capital/country-annex-austria",
             "stand": "25.11.2026",
-            "hinweis": "Länderanhang Österreich der Scalable Capital Bank GmbH Zweigniederlassung Österreich (Kundendokumente ab 20.11.2026), Preis- und Leistungsverzeichnis Österreich, Verzinsung von Guthaben: „Verrechnungskonten: 0,00 % p.a.“ Zinsübersicht Österreich (at.scalable.capital/zinsuebersicht, gelesen 25.11.2026): Verrechnungskonten „0 % p.a.“, mit und ohne PRIME+. Zinsen gibt es nur auf dem Tagesgeld, einem eigenen Konto (Hilfe Österreich, help.scalable.capital/de-AT, „Wie eröffne ich das Tagesgeldkonto?“): „Nach der Eröffnung erhält Ihr Tagesgeldkonto eine eigene IBAN.“ und für den Zins „müssen Sie Guthaben aktiv auf dieses Konto einzahlen“."
+            "hinweis": "Länderanhang Österreich der Scalable Capital Bank GmbH Zweigniederlassung Österreich (Kundendokumente ab 20.11.2026), Preis- und Leistungsverzeichnis Österreich, Verzinsung von Guthaben: „Verrechnungskonten: 0,00 % p.a.“ Zinsübersicht Österreich (at.scalable.capital/zinsuebersicht, gelesen 25.11.2026): Verrechnungskonten „0 % p.a.“, mit und ohne PRIME+. Zinsen gibt es nur auf dem Tagesgeld, einem eigenen Konto (Hilfe Österreich, help.scalable.capital/de-AT, „Wie eröffne ich das Tagesgeldkonto?“): „Nach der Eröffnung erhält Ihr Tagesgeldkonto eine eigene IBAN.“ und für den Zins „müssen Sie Guthaben aktiv auf dieses Konto einzahlen“. Scalable Affiliate-Team, Mail vom 26.11.2026 auf unsere Frage zum Verrechnungskonto in Österreich: „der Mechanismus ist in allen Ländern gleich: Zinsen gibt es nur im separaten Tagesgeldkonto.“ Beleg ~/rebrand/data/vergleiche/belege/scalable/2026-11-26-2a27dea4.txt."
           }
         },
         "finanzPunkte": {
@@ -610,9 +609,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "dadat",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": null,
-          "halalSukuk": null,
-          "halalEdelmetalle": null,
+          "halalEtfsFonds": "1 von 4",
+          "halalSukuk": "0 von 1",
+          "halalEdelmetalle": "1 von 1",
           "depotgebuehr": "0 €",
           "orderkosten": "1,90 € + 0,1 % (Wiener Börse 3,90 € + 0,13 %)",
           "etfSparplanKosten": "0,75 €",
@@ -672,7 +671,22 @@ export const OESTERREICH: LandDaten = {
           "zinsfreiAbStart": {
             "url": "https://www.dad.at/service/service/konditionen",
             "stand": "23.11.2026",
-            "hinweis": "DADAT Konditionen, Verrechnungskonto: „Habenzinssatz 0,00%“."
+            "hinweis": "DADAT Konditionen, Verrechnungskonto: „Habenzinssatz 0,00%“. DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „Konto ohne Habenzins: Ja, unser normales Girokonto wird ohne Habenzins geführt.“ und „Stille Überziehung am Verrechnungskonto: Ja, diese kann bei Eröffnung ausgeschlossen werden. Wir möchten jedoch darauf hinweisen, dass wir uns vorbehalten, dies jederzeit wieder zurückzunehmen.“ Beleg ~/rebrand/data/vergleiche/belege/dadat-bank/2026-11-27-b71cdfb4.txt."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.dad.at/",
+            "stand": "27.11.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic (IE00B27YCN58). DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762), Frage „Einmalkauf ja oder nein“: „IE00B27YCN58 – iShares MSCI World Islamic UCITS ETF: Ja“, „IE000LFC57H7 – Invesco MSCI ACWI Islamic M-Series UCITS ETF: Nein“. Invesco Dow Jones Islamic (IE000UOXRAM8) und Saturna Al-Kawthar (IE00BMYMHS24) sind nicht gefragt und zählen nicht. Gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich."
+          },
+          "halalSukuk": {
+            "url": "https://www.dad.at/",
+            "stand": "27.11.2026",
+            "hinweis": "Nicht kaufbar. DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „IE000929U2U9 – iShares USD Sukuk UCITS ETF: Nein“."
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.dad.at/",
+            "stand": "27.11.2026",
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „XS2115336336 – Royal Mint Responsibly Sourced Physical Gold ETC: Ja“. In Österreich registriert laut HANetf (Registrations: Austria)."
           }
         },
         "finanzPunkte": {
@@ -690,7 +704,11 @@ export const OESTERREICH: LandDaten = {
           "app": 5,
           "abzug": 0
         },
-        "halalAnlagenPunkte": {}
+        "halalAnlagenPunkte": {
+          "halalEtfsFonds": 1,
+          "halalSukuk": 0,
+          "halalEdelmetalle": 1
+        }
       },
       {
         "id": "easybank-depot-at",
@@ -2422,10 +2440,10 @@ export const OESTERREICH: LandDaten = {
   },
   "edelmetalle": {
     entwurf: false,
-    stand: "23.11.2026",
+    stand: "30.11.2026",
     quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026. Royal Mint Gold-ETC: in Österreich registriert laut HANetf, kaufbar laut justETF Österreich (Stand 11/2026) oder laut deutschem Vergleich bei demselben Depot. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Depots, in denen du mit Wohnsitz in Österreich den Royal Mint Gold-ETC kaufen kannst. Hinter jedem Anteil liegt echtes Gold, Barren und Münzen lassen sich ausliefern.", "Wie Gewinne aus dem Gold-ETC in Österreich besteuert werden, klärst du am besten mit einem Steuerberater."],
-    reihenfolge: ["traders-place-depot-gold-at", "smartbroker-plus-depot-gold-at", "trade-republic-depot-gold-at", "dkb-depot-gold-at"],
+    reihenfolge: ["traders-place-depot-gold-at", "smartbroker-plus-depot-gold-at", "trade-republic-depot-gold-at", "dkb-depot-gold-at", "flatex-depot-gold-at", "scalable-capital-depot-gold-at", "dadat-depot-gold-at"],
     untertitel: "Welcher Broker passt, wenn du Gold islamkonform kaufen willst",
     seoText: "Wo kannst du Gold halal kaufen? {anzahl} Depots für Österreich im Vergleich: ohne Zinsen nutzbar, mit dem Royal Mint Gold-ETC und den Kosten pro Kauf.",
     anteilN: {"halalEtfsFonds": 4, "halalSukuk": 1, "halalEdelmetalle": 1},
@@ -2808,16 +2826,355 @@ export const OESTERREICH: LandDaten = {
           "halalEdelmetalle": 1
         },
         "link": "/out/dkb-depot-at"
+      },
+      {
+        "id": "flatex-depot-gold-at",
+        "name": "flatex",
+        "produkt": "Depot",
+        "domain": "flatex.de",
+        "haus": "flatex-at",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "halalEtfsFonds": "2 von 4",
+          "halalSukuk": null,
+          "halalEdelmetalle": "1 von 1",
+          "depotgebuehr": "0 €",
+          "orderkosten": "5,90 € bis 3.500 € Ordervolumen (Wien und Deutschland)",
+          "etfSparplanKosten": "1,50 € je Ausführung, über 700 Premium-Sparpläne 0 €",
+          "sparrate": "25 € bis unbegrenzt",
+          "intervalle": "Monat, Quartal, Halbjahr, Jahr",
+          "handelsplaetze": "AT, Europa (ex-AT), USA, Sonstige, OTC",
+          "kapest": true,
+          "appIos": "4,6 / 5",
+          "kundenservice": "E-Mail, Telefon",
+          "royalMint": "ja"
+        },
+        "quellen": {
+          "depotgebuehr": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "sparrate": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "intervalle": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "handelsplaetze": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "kapest": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "appIos": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "kundenservice": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "zinsfreiAbStart": {
+            "url": "https://konto.flatex.de/formularcenter_at_bank/public/5100100.pdf",
+            "stand": "23.11.2026",
+            "hinweis": "Preis- und Leistungsverzeichnis der flatexDEGIRO Bank SE Niederlassung Österreich, gültig ab 20.11.2026: „Guthabenzins (freibleibend) 0,00 % p.a.“"
+          },
+          "orderkosten": {
+            "url": "https://www.flatex.at/preise/",
+            "stand": "23.11.2026",
+            "hinweis": "flatex.at, Preise: 5,90 € je Order bis 3.500 € Ordervolumen an den Börsen Wien und Deutschland."
+          },
+          "etfSparplanKosten": {
+            "url": "https://www.flatex.at/preise/",
+            "stand": "23.11.2026",
+            "hinweis": "flatex.at, Preise: Sparplan 1,50 € je Ausführung, über 700 Premium-Sparpläne ohne Ausführungsgebühr."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.broker-test.at/depot/flatex/",
+            "stand": "18.09.2025",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. broker-test.at, Antwort des Autors vom 18.09.2025 zu flatex Österreich: „IE00B27YCN58 | IE00BMYMHS24 Den ersten ETF gibt es auch als Sparplan, den zweiten ETF leider nur als Kauf über den Handelsplatz.“ In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
+            "stand": "25.11.2026",
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Finanzfluss Informer, gelesen am 25.11.2026: „Den HANetf The Royal Mint Physical Gold ETC Securities kannst du bei 1822direkt, Bitpanda, Consorsbank, DKB, Flatex, Flatex AT, Freedom24, N26, S Broker, Scalable Capital, Trade Republic, Trading 212 und comdirect mit einem Sparplan besparen.“ Flatex AT steht dort als eigener Broker neben Flatex. Wer das Papier im Sparplan führt, verkauft es auch einzeln. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+          },
+          "royalMint": {
+            "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
+            "stand": "25.11.2026",
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Finanzfluss Informer, gelesen am 25.11.2026: „Den HANetf The Royal Mint Physical Gold ETC Securities kannst du bei 1822direkt, Bitpanda, Consorsbank, DKB, Flatex, Flatex AT, Freedom24, N26, S Broker, Scalable Capital, Trade Republic, Trading 212 und comdirect mit einem Sparplan besparen.“ Flatex AT steht dort als eigener Broker neben Flatex. Wer das Papier im Sparplan führt, verkauft es auch einzeln. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+          }
+        },
+        "finanzPunkte": {
+          "depotgebuehr": 16,
+          "etfSparplanProzent": 6,
+          "etfSparplanPauschal": 1.333,
+          "orderProzent": 3,
+          "orderPauschal": 0,
+          "mindestsparrate": 1,
+          "maximalsparrate": 1,
+          "intervalle": 2.0,
+          "handelsplaetze": 2,
+          "kapest": 9,
+          "kundenservice": 4,
+          "app": 5,
+          "abzug": 0
+        },
+        "halalAnlagenPunkte": {
+          "halalEtfsFonds": 2,
+          "halalEdelmetalle": 1
+        }
+      },
+      {
+        "id": "scalable-capital-depot-gold-at",
+        "name": "Scalable Capital",
+        "produkt": "Free Broker",
+        "domain": "scalable.capital",
+        "haus": "scalable-at",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "halalEtfsFonds": "3 von 4",
+          "halalSukuk": "1 von 1",
+          "halalEdelmetalle": "1 von 1",
+          "depotgebuehr": "0 €",
+          "orderkosten": "0,99 € (gettex), Xetra 1,99 €",
+          "etfSparplanKosten": "0 €",
+          "sparrate": "1 € bis 5.000 €",
+          "intervalle": "Monat, Zweimonatlich, Quartal, Halbjahr, Jahr",
+          "handelsplaetze": "Europa (ex-AT)",
+          "kapest": true,
+          "appIos": "4,6 / 5",
+          "kundenservice": "E-Mail, Telefon, Chat",
+          "royalMint": "ja"
+        },
+        "quellen": {
+          "depotgebuehr": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "etfSparplanKosten": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "sparrate": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "intervalle": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "handelsplaetze": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "appIos": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "kundenservice": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "kapest": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026: „Steuereinfach für Neukunden“."
+          },
+          "orderkosten": {
+            "url": "https://at.scalable.capital/trading-gebuehren",
+            "stand": "23.11.2026",
+            "hinweis": "Scalable Capital Österreich, Trading-Gebühren: 0,99 € je Order über gettex, Xetra 1,99 €."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
+            "stand": "23.11.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital bei IE00B27YCN58, IE000LFC57H7 und IE00BMYMHS24; beim Invesco Dow Jones Islamic nicht genannt. In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+          },
+          "halalSukuk": {
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
+            "stand": "23.11.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital. In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
+            "stand": "23.11.2026",
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+          },
+          "royalMint": {
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
+            "stand": "23.11.2026",
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+          },
+          "zinsfreiAbStart": {
+            "url": "https://at.scalable.capital/country-annex-austria",
+            "stand": "25.11.2026",
+            "hinweis": "Länderanhang Österreich der Scalable Capital Bank GmbH Zweigniederlassung Österreich (Kundendokumente ab 20.11.2026), Preis- und Leistungsverzeichnis Österreich, Verzinsung von Guthaben: „Verrechnungskonten: 0,00 % p.a.“ Zinsübersicht Österreich (at.scalable.capital/zinsuebersicht, gelesen 25.11.2026): Verrechnungskonten „0 % p.a.“, mit und ohne PRIME+. Zinsen gibt es nur auf dem Tagesgeld, einem eigenen Konto (Hilfe Österreich, help.scalable.capital/de-AT, „Wie eröffne ich das Tagesgeldkonto?“): „Nach der Eröffnung erhält Ihr Tagesgeldkonto eine eigene IBAN.“ und für den Zins „müssen Sie Guthaben aktiv auf dieses Konto einzahlen“. Scalable Affiliate-Team, Mail vom 26.11.2026 auf unsere Frage zum Verrechnungskonto in Österreich: „der Mechanismus ist in allen Ländern gleich: Zinsen gibt es nur im separaten Tagesgeldkonto.“ Beleg ~/rebrand/data/vergleiche/belege/scalable/2026-11-26-2a27dea4.txt."
+          }
+        },
+        "finanzPunkte": {
+          "depotgebuehr": 16,
+          "etfSparplanProzent": 6,
+          "etfSparplanPauschal": 4,
+          "orderProzent": 3,
+          "orderPauschal": 4,
+          "mindestsparrate": 3,
+          "maximalsparrate": 0.667,
+          "intervalle": 2.5,
+          "handelsplaetze": 1,
+          "kapest": 9,
+          "kundenservice": 5,
+          "app": 5,
+          "abzug": 0
+        },
+        "halalAnlagenPunkte": {
+          "halalEtfsFonds": 3,
+          "halalSukuk": 1,
+          "halalEdelmetalle": 1
+        }
+      },
+      {
+        "id": "dadat-depot-gold-at",
+        "name": "DADAT",
+        "produkt": "Depot",
+        "domain": "dad.at",
+        "haus": "dadat",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "halalEtfsFonds": "1 von 4",
+          "halalSukuk": "0 von 1",
+          "halalEdelmetalle": "1 von 1",
+          "depotgebuehr": "0 €",
+          "orderkosten": "1,90 € + 0,1 % (Wiener Börse 3,90 € + 0,13 %)",
+          "etfSparplanKosten": "0,75 €",
+          "sparrate": "10 € bis unbegrenzt",
+          "intervalle": "Monat, Quartal",
+          "handelsplaetze": "AT, Europa (ex-AT), USA, Sonstige, OTC",
+          "kapest": true,
+          "appIos": "4,5 / 5",
+          "kundenservice": "E-Mail, Telefon, Chat",
+          "royalMint": "ja"
+        },
+        "quellen": {
+          "depotgebuehr": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "orderkosten": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "etfSparplanKosten": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "sparrate": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "intervalle": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "handelsplaetze": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "kapest": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "appIos": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "kundenservice": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "zinsfreiAbStart": {
+            "url": "https://www.dad.at/service/service/konditionen",
+            "stand": "23.11.2026",
+            "hinweis": "DADAT Konditionen, Verrechnungskonto: „Habenzinssatz 0,00%“. DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „Konto ohne Habenzins: Ja, unser normales Girokonto wird ohne Habenzins geführt.“ und „Stille Überziehung am Verrechnungskonto: Ja, diese kann bei Eröffnung ausgeschlossen werden. Wir möchten jedoch darauf hinweisen, dass wir uns vorbehalten, dies jederzeit wieder zurückzunehmen.“ Beleg ~/rebrand/data/vergleiche/belege/dadat-bank/2026-11-27-b71cdfb4.txt."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.dad.at/",
+            "stand": "27.11.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic (IE00B27YCN58). DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762), Frage „Einmalkauf ja oder nein“: „IE00B27YCN58 – iShares MSCI World Islamic UCITS ETF: Ja“, „IE000LFC57H7 – Invesco MSCI ACWI Islamic M-Series UCITS ETF: Nein“. Invesco Dow Jones Islamic (IE000UOXRAM8) und Saturna Al-Kawthar (IE00BMYMHS24) sind nicht gefragt und zählen nicht. Gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich."
+          },
+          "halalSukuk": {
+            "url": "https://www.dad.at/",
+            "stand": "27.11.2026",
+            "hinweis": "Nicht kaufbar. DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „IE000929U2U9 – iShares USD Sukuk UCITS ETF: Nein“."
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.dad.at/",
+            "stand": "27.11.2026",
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „XS2115336336 – Royal Mint Responsibly Sourced Physical Gold ETC: Ja“. In Österreich registriert laut HANetf (Registrations: Austria)."
+          },
+          "royalMint": {
+            "url": "https://www.dad.at/",
+            "stand": "27.11.2026",
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „XS2115336336 – Royal Mint Responsibly Sourced Physical Gold ETC: Ja“. In Österreich registriert laut HANetf (Registrations: Austria)."
+          }
+        },
+        "finanzPunkte": {
+          "depotgebuehr": 16,
+          "etfSparplanProzent": 6,
+          "etfSparplanPauschal": 2.667,
+          "orderProzent": 1.5,
+          "orderPauschal": 2,
+          "mindestsparrate": 2,
+          "maximalsparrate": 1,
+          "intervalle": 1.0,
+          "handelsplaetze": 2,
+          "kapest": 9,
+          "kundenservice": 5,
+          "app": 5,
+          "abzug": 0
+        },
+        "halalAnlagenPunkte": {
+          "halalEtfsFonds": 1,
+          "halalSukuk": 0,
+          "halalEdelmetalle": 1
+        }
       }
     ],
   },
   "etf-sparplan": {
     entwurf: false,
-    stand: "23.11.2026",
+    stand: "30.11.2026",
     quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026; Sparplan-Angebote für Österreich laut justETF, Stand 11/2026. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Depots, in denen der ETF-Sparplan für Kunden in Österreich nichts kostet und Halal-ETFs kaufbar sind.", "Gezählt wird der iShares MSCI World Islamic: Für ihn bestätigt BlackRock die Zulassung in Österreich."],
     kriterien: [{"titel": "Sparplan kostenlos", "text": "Die Ausführung des ETF-Sparplans kostet 0 €, ganz oder bei den großen Fondsgesellschaften. Nur solche Depots stehen hier."}, {"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Nur mit Beleg des Anbieters steht ein Depot hier."}, {"titel": "Halal-ETF für Österreich", "text": "Kannst du dort den iShares MSCI World Islamic besparen? Für ihn bestätigt BlackRock die Zulassung in Österreich."}],
-    reihenfolge: ["traders-place-sparplan-at", "smartbroker-plus-sparplan-at", "trade-republic-sparplan-at"],
+    reihenfolge: ["traders-place-sparplan-at", "smartbroker-plus-sparplan-at", "trade-republic-sparplan-at", "scalable-capital-sparplan-at", "n26-sparplan-at"],
     anteilN: {"halalEtfsFonds": 4, "halalSukuk": 1, "halalEdelmetalle": 1},
     anzeige: ANLAGEN_ANZEIGE,
     anbieter: [
@@ -3103,6 +3460,222 @@ export const OESTERREICH: LandDaten = {
           "halalEtfsFonds": 4,
           "halalSukuk": 1,
           "halalEdelmetalle": 1
+        }
+      },
+      {
+        "id": "scalable-capital-sparplan-at",
+        "name": "Scalable Capital",
+        "produkt": "Free Broker",
+        "domain": "scalable.capital",
+        "haus": "scalable-at",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "halalEtfsFonds": "3 von 4",
+          "halalSukuk": "1 von 1",
+          "halalEdelmetalle": "1 von 1",
+          "depotgebuehr": "0 €",
+          "orderkosten": "0,99 € (gettex), Xetra 1,99 €",
+          "etfSparplanKosten": "0 €",
+          "sparrate": "1 € bis 5.000 €",
+          "intervalle": "Monat, Zweimonatlich, Quartal, Halbjahr, Jahr",
+          "handelsplaetze": "Europa (ex-AT)",
+          "kapest": true,
+          "appIos": "4,6 / 5",
+          "kundenservice": "E-Mail, Telefon, Chat"
+        },
+        "quellen": {
+          "depotgebuehr": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "etfSparplanKosten": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "sparrate": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "intervalle": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "handelsplaetze": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "appIos": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "kundenservice": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
+          },
+          "kapest": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "23.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026: „Steuereinfach für Neukunden“."
+          },
+          "orderkosten": {
+            "url": "https://at.scalable.capital/trading-gebuehren",
+            "stand": "23.11.2026",
+            "hinweis": "Scalable Capital Österreich, Trading-Gebühren: 0,99 € je Order über gettex, Xetra 1,99 €."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
+            "stand": "23.11.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital bei IE00B27YCN58, IE000LFC57H7 und IE00BMYMHS24; beim Invesco Dow Jones Islamic nicht genannt. In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+          },
+          "halalSukuk": {
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
+            "stand": "23.11.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital. In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
+            "stand": "23.11.2026",
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+          },
+          "zinsfreiAbStart": {
+            "url": "https://at.scalable.capital/country-annex-austria",
+            "stand": "25.11.2026",
+            "hinweis": "Länderanhang Österreich der Scalable Capital Bank GmbH Zweigniederlassung Österreich (Kundendokumente ab 20.11.2026), Preis- und Leistungsverzeichnis Österreich, Verzinsung von Guthaben: „Verrechnungskonten: 0,00 % p.a.“ Zinsübersicht Österreich (at.scalable.capital/zinsuebersicht, gelesen 25.11.2026): Verrechnungskonten „0 % p.a.“, mit und ohne PRIME+. Zinsen gibt es nur auf dem Tagesgeld, einem eigenen Konto (Hilfe Österreich, help.scalable.capital/de-AT, „Wie eröffne ich das Tagesgeldkonto?“): „Nach der Eröffnung erhält Ihr Tagesgeldkonto eine eigene IBAN.“ und für den Zins „müssen Sie Guthaben aktiv auf dieses Konto einzahlen“. Scalable Affiliate-Team, Mail vom 26.11.2026 auf unsere Frage zum Verrechnungskonto in Österreich: „der Mechanismus ist in allen Ländern gleich: Zinsen gibt es nur im separaten Tagesgeldkonto.“ Beleg ~/rebrand/data/vergleiche/belege/scalable/2026-11-26-2a27dea4.txt."
+          }
+        },
+        "finanzPunkte": {
+          "depotgebuehr": 16,
+          "etfSparplanProzent": 6,
+          "etfSparplanPauschal": 4,
+          "orderProzent": 3,
+          "orderPauschal": 4,
+          "mindestsparrate": 3,
+          "maximalsparrate": 0.667,
+          "intervalle": 2.5,
+          "handelsplaetze": 1,
+          "kapest": 9,
+          "kundenservice": 5,
+          "app": 5,
+          "abzug": 0
+        },
+        "halalAnlagenPunkte": {
+          "halalEtfsFonds": 3,
+          "halalSukuk": 1,
+          "halalEdelmetalle": 1
+        }
+      },
+      {
+        "id": "n26-sparplan-at",
+        "name": "N26",
+        "produkt": "Aktien und ETFs",
+        "domain": "n26.com",
+        "haus": "n26",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "halalEtfsFonds": "1 von 4",
+          "halalSukuk": null,
+          "halalEdelmetalle": null,
+          "depotgebuehr": "0 €",
+          "orderkosten": "0,90 €",
+          "etfSparplanKosten": "0 €",
+          "sparrate": "1 € bis unbegrenzt",
+          "intervalle": "Monat, Quartal, Halbjahr, Jahr",
+          "handelsplaetze": "DE",
+          "kapest": false,
+          "appIos": "4,6 / 5",
+          "kundenservice": "Chat"
+        },
+        "quellen": {
+          "depotgebuehr": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "25.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 25.11.2026: Zeile „N26 Standard Depot“, Depotgebühr (p.a.): „0€“"
+          },
+          "etfSparplanKosten": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "25.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 25.11.2026: Zeile „N26 Standard Depot“, Ausführungskosten ETF-Sparplan: „0€“"
+          },
+          "sparrate": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "25.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 25.11.2026: Zeile „N26 Standard Depot“, Sparrate: „1€ bis unbegrenzt“"
+          },
+          "intervalle": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "25.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 25.11.2026: Zeile „N26 Standard Depot“, Ausführungsintervalle: angehakt: Monat, Quartal, Halbjahr, Jahr"
+          },
+          "handelsplaetze": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "25.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 25.11.2026: Zeile „N26 Standard Depot“, Handelsplätze: angehakt: DE"
+          },
+          "kapest": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "25.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 25.11.2026: Zeile „N26 Standard Depot“, Steuereinfach in Österreich: Kreuz (nicht steuereinfach)"
+          },
+          "appIos": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "25.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 25.11.2026: Zeile „N26 Standard Depot“, App-Bewertung: „4,6 / 5“"
+          },
+          "kundenservice": {
+            "url": "https://www.finanzfluss.de/vergleich/depot-oesterreich/",
+            "stand": "25.11.2026",
+            "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 25.11.2026: Zeile „N26 Standard Depot“, Kundenservice: Kanäle laut Symbolen: Chat"
+          },
+          "orderkosten": {
+            "url": "https://n26.com/de-at/aktien-und-etfs",
+            "stand": "25.11.2026",
+            "hinweis": "N26 Aktien und ETFs, gelesen am 25.11.2026: „Für den Kauf oder Verkauf von Aktien, ETFs und ETCs fällt eine pauschale Ordergebühr von 0,90 € an.“ Finanzfluss Österreich (Stand 01.10.2026) nennt 0 €, die Seite von N26 gilt. Kosten Wien-Order laut Finanzfluss „nicht möglich“."
+          },
+          "zinsfreiAbStart": {
+            "url": "https://n26.com/de-at/sparkonto",
+            "stand": "25.11.2026",
+            "hinweis": "N26 Sparkonto-Seite, gelesen am 25.11.2026: „Dein Hauptkonto nutzt du für alltägliche Transaktionen und Zahlungen, dein Geld wird jedoch nicht verzinst.“ und „Die Zinsen werden nur auf dein Guthaben auf diesem separaten Tagesgeldkonto gezahlt.“ Das Anlagekonto für Aktien und ETFs steht in der App neben dem Hauptkonto (n26.com/de-at/aktien-und-etfs: „Finanzkonten für das Hauptkonto, Aktien und ETFs und Kryptowährungen“)."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
+            "stand": "25.11.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: N26 mit 0,00 € je Sparrate und 0,00 € Depotgebühr, neben Scalable Capital, Trade Republic, Trading 212, Bitpanda, Smartbroker und flatex.at. In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+          },
+          "halalSukuk": {
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
+            "stand": "25.11.2026",
+            "hinweis": "Offen: iShares USD Sukuk (IE000929U2U9). justETF Österreich, Sparplan-Angebote für Österreich, gelesen am 25.11.2026: Die Tabelle nennt nur Scalable Capital, Trade Republic und Bitpanda, N26 steht nicht dabei. Frage an N26."
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
+            "stand": "25.11.2026",
+            "hinweis": "Offen: Royal Mint Physical Gold ETC (XS2115336336). Widerspruch der Quellen: Das Finanzfluss Informer nennt N26 unter den Brokern mit Sparplan („… Flatex AT, Freedom24, N26, S Broker …“), aber ohne Hinweis auf Österreich; justETF Österreich (Sparplan-Angebote, gelesen am 25.11.2026) nennt für Österreich nur Scalable Capital, Trade Republic, Trading 212 und Bitpanda, nicht N26. Frage an N26."
+          }
+        },
+        "finanzPunkte": {
+          "depotgebuehr": 16,
+          "etfSparplanProzent": 6,
+          "etfSparplanPauschal": 4,
+          "orderProzent": 3,
+          "orderPauschal": 4,
+          "mindestsparrate": 3,
+          "maximalsparrate": 1,
+          "intervalle": 2.0,
+          "handelsplaetze": 1,
+          "kapest": 0,
+          "kundenservice": 1,
+          "app": 5,
+          "abzug": 0
+        },
+        "halalAnlagenPunkte": {
+          "halalEtfsFonds": 1
         }
       }
     ],

@@ -62,8 +62,9 @@ describe("Länderseite ohne Liste (DACH1)", () => {
     const { container } = zeige("/at/vergleich/depot", <VergleichDepot />);
     expect(container.textContent).toContain("Steuereinfach (KESt wird abgeführt)");
     expect(container.textContent).toContain("flatex");
-    // Prüfung 2: DADAT ist zurückgestellt (Halal-Kauf ohne Beleg).
-    expect(container.textContent).not.toContain("DADAT");
+    // VG16 (30.11.2026): DADAT ist zurück (Zins und Papiere schriftlich, Mail 27.11.2026); easybank bleibt zurückgestellt.
+    expect(container.textContent).toContain("DADAT");
+    expect(container.textContent).not.toContain("easybank");
     expect(container.textContent).not.toContain("norisbank");
     expect(container.textContent).not.toContain("Comdirect");
   });
@@ -100,7 +101,8 @@ describe("Länderseite ohne Liste (DACH1)", () => {
     zeige("/at/vergleich/depot", <VergleichDepot />);
     const beschreibung = document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
     // VG7 (25.11.2026): Scalable ist mit dem Zinsbeleg für Österreich wieder im Depot, also 6. VG8-01 (25.11.2026): dazu Trading 212, Bitpanda, N26, Erste Bank, Bank Direkt und Börse Live (offen ist nicht draußen), also 12.
-    expect(beschreibung).toContain("12 Depots für Österreich");
+    // VG16 (30.11.2026): DADAT zurück, also 13.
+    expect(beschreibung).toContain("13 Depots für Österreich");
     expect(beschreibung).not.toContain("38");
     expect(beschreibung).not.toContain("Kredit ab Start");
   });
@@ -113,11 +115,14 @@ describe("Nummer 1 in Österreich (DACH1, Prüfung S-1)", () => {
     expect(kasten?.textContent).toContain("Traders Place nicht steuereinfach");
   });
 
-  it("nennt Scalable in Österreich nur im Depot, nicht bei Edelmetallen und ETF-Sparplan (Prüfung M-1)", () => {
+  it("führt Scalable in Österreich mit Zinsbeleg in Depot, Edelmetallen und ETF-Sparplan, aber ohne Link (VG16)", () => {
     expect(landFreigegeben("at", "/vergleich/edelmetalle")).toBe(true);
-    for (const pfad of ["/vergleich/edelmetalle", "/vergleich/etf-sparplan"]) {
+    // VG16 (30.11.2026): Scalable schrieb am 26.11.2026 „Zinsen gibt es nur im separaten Tagesgeldkonto.“ und „Mit deinen DE Textlinks, darfst Du AT nicht bewerben.“
+    for (const pfad of ["/vergleich/depot", "/vergleich/edelmetalle", "/vergleich/etf-sparplan"]) {
       const liste = landVergleich("at", pfad);
-      expect(liste?.anbieter.some((a) => /scalable/i.test(a.id)), pfad).toBe(false);
+      const s = liste?.anbieter.find((a) => /scalable/i.test(a.id));
+      expect(s, pfad).toBeDefined();
+      expect(s?.link, pfad).toBeUndefined();
     }
     // VG7 (25.11.2026): Der Zinsbeleg für Österreich liegt vor (Preis- und Leistungsverzeichnis Österreich „Verrechnungskonten: 0,00 % p.a.“), Scalable steht wieder im Depot.
     expect(landVergleich("at", "/vergleich/depot")?.anbieter.some((a) => /scalable/i.test(a.id))).toBe(true);
@@ -151,7 +156,8 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
       expect(liste.anteilN, pfad).toEqual({ halalEtfsFonds: 4, halalSukuk: 1, halalEdelmetalle: 1 });
       for (const a of liste.anbieter) {
         expect([null, "1 von 4", "2 von 4", "3 von 4", "4 von 4"], `${a.id} halalEtfsFonds`).toContain(a.werte.halalEtfsFonds ?? null);
-        for (const k of ["halalSukuk", "halalEdelmetalle"]) expect([null, "1 von 1"], `${a.id} ${k}`).toContain(a.werte[k] ?? null);
+        // VG16: „0 von 1“ heißt laut Anbieter nicht kaufbar (DADAT Sukuk), die Seite zeigt „nicht kaufbar“.
+        for (const k of ["halalSukuk", "halalEdelmetalle"]) expect([null, "1 von 1", "0 von 1"], `${a.id} ${k}`).toContain(a.werte[k] ?? null);
       }
     }
     const { container } = zeige("/at/vergleich/depot", <VergleichDepot />);

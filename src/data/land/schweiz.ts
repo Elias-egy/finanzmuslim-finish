@@ -423,7 +423,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "neon",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": null,
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF",
           "debitkarte": "Debit Mastercard",
@@ -439,6 +439,11 @@ export const SCHWEIZ: LandDaten = {
           "appIos": "4,5 / 5"
         },
         "quellen": {
+          "keinDispoAbStart": {
+            "url": "https://www.neon-free.ch/",
+            "stand": "27.11.2026",
+            "hinweis": "neon, Mail von Julia Hagenbuch (Senior Growth Manager) vom 27.11.2026: „Nein, neon bietet keinen Dispo oder Kredit an. Man kann ausschliesslich so viel ausgeben, wie als Guthaben auf dem Konto vorhanden ist.“ Beleg ~/rebrand/data/vergleiche/belege/neon/2026-11-27-8f265e54.txt."
+          },
           "filialen": {
             "url": "https://www.neon-free.ch/en/blog/the-neon-customer-service-completely-without-branch",
             "stand": "26.11.2026",

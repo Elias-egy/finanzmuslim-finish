@@ -363,7 +363,7 @@ export const partnerLinks: PartnerLink[] = [
     ziel: "/dein-investmentstart/scalable-at",
     /* DACH1 Prüfung 2: zurückgestellt, bis der Beleg da ist (src/data/land/zurueckgestellt.ts). */
     aktiv: !kurznameZurueckgestellt("scalable-at"),
-    notiz: "Scalable-Direktprogramm (PartnerID 1017), derselbe Link wie scalable. Konditionen Abschnitt 6: „Nur Neukunden mit DE/AT-Wohnsitz“ (Vault-Kopie Finanzmuslim Arbeit/1_FINANZMUSLIM/referenz/scalable/SCALABLE_KONDITIONEN.md, Zeile 62). Der financeAds-Antrag 1428 ist damit nicht nötig.",
+    notiz: "Link erst nach Annahme von financeAds 1428 (Scalable Österreich). Scalable Affiliate-Team, Mail vom 26.11.2026: „Bitte beachte, dass Du für die Bewerbung von Österreich erst beim österreichischen Partnerprogramm zugelassen werden musst. … Mit deinen DE Textlinks, darfst Du AT nicht bewerben.“ (~/rebrand/data/vergleiche/belege/scalable/2026-11-26-2a27dea4.txt). Bis dahin zurückgestellt (src/data/land/zurueckgestellt.ts).",
     land: "at",
   },
   {
