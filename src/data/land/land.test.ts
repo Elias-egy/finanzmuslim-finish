@@ -176,6 +176,10 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(OESTERREICH.girokonto.entwurf).toBe(false);
     expect(SCHWEIZ.girokonto.anbieter).toHaveLength(20);
     expect(SCHWEIZ.depot.anbieter).toHaveLength(9);
+    expect(SCHWEIZ.edelmetalle.anbieter).toHaveLength(2);
+    expect(SCHWEIZ.edelmetalle.entwurf).toBe(true);
+    expect(SCHWEIZ.krypto.anbieter).toHaveLength(0);
+    expect(SCHWEIZ["etf-sparplan"].anbieter).toHaveLength(0);
     expect(SCHWEIZ.girokonto.entwurf).toBe(true);
     expect(SCHWEIZ.depot.entwurf).toBe(true);
     for (const l of [OESTERREICH.girokonto, SCHWEIZ.girokonto, SCHWEIZ.depot]) expect(l.stand).toBe("30.11.2026");
@@ -186,11 +190,14 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     for (const l of [OESTERREICH.girokonto, SCHWEIZ.girokonto, SCHWEIZ.depot]) {
       expect([...(l.reihenfolge ?? [])].sort()).toEqual(l.anbieter.map((a) => a.id).sort());
     }
-    expect(SCHWEIZ.girokonto.reihenfolge!.slice(0, 5)).toEqual(["n26-standard-ch", "neon-free-ch", "ubs-privatkonto-easy-ch", "revolut-standard-ch", "yuh-konto-ch"]);
-    expect(SCHWEIZ.girokonto.reihenfolge!.at(-1)).toBe("appkb-privatkonto-ch");
-    expect(SCHWEIZ.depot.reihenfolge!.slice(0, 3)).toEqual(["flatex-depot-ch", "neon-invest-depot-ch", "swissquote-depot-ch"]);
+    // VG17: Reihenfolge = Ergebnis von rangfolge() (Stufe, Note), Beweis im Test „Schweiz: feste Reihenfolge“ in landRangfolge.test.ts.
+    expect(SCHWEIZ.girokonto.reihenfolge!.slice(0, 5)).toEqual(["n26-standard-ch", "ubs-privatkonto-easy-ch", "neon-free-ch", "zkb-privatkonto-ch", "migros-bank-privatkonto-ch"]);
+    expect(SCHWEIZ.girokonto.reihenfolge!.at(-1)).toBe("yuh-konto-ch");
+    expect(SCHWEIZ.depot.reihenfolge!.slice(0, 3)).toEqual(["trading-212-depot-ch", "flatex-depot-ch", "degiro-depot-ch"]);
     expect(SCHWEIZ.depot.reihenfolge!.at(-1)).toBe("zkb-depot-ch");
-    expect(OESTERREICH.girokonto.reihenfolge!.slice(-4)).toEqual(NEU_AT);
+    // VG16 (30.11.2026, Rangfolge): Die Reihenfolge folgt der Note, die vier neuen Konten stehen darin, nicht mehr am Ende.
+    for (const id of NEU_AT) expect(OESTERREICH.girokonto.reihenfolge, id).toContain(id);
+    expect(OESTERREICH.girokonto.reihenfolge!.at(-1)).toBe("dadat-girokonto-at");
   });
 
   it("neue Einträge: kein Link, keine Hilfsfelder, keine ausgeblendeten Zeilen, Abheben nie 5 ohne Beleg einer Höchstzahl", () => {
@@ -225,7 +232,78 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(abs.werte.sepaKostenlos).toBe(false);
     expect(abs.finanzPunkte?.sepa).toBe(0);
     const degiro = SCHWEIZ.depot.anbieter.find((a) => a.id === "degiro-depot-ch")!;
+    // VG17: HSBC USA Islamic ist laut HSBC-Factsheet in der Schweiz zum Vertrieb zugelassen, DEGIRO führt sechs von zehn.
     expect(degiro.werte.halalEtfsFonds).toBe("6 von 10 bestätigt");
     expect(degiro.halalAnlagenPunkte?.halalEtfsFonds).toBe(6);
+  });
+});
+
+/* VG17 (30.11.2026): Schweiz, Reihenfolge und Beschlüsse von Elias vom 30.11.2026. */
+describe("Schweiz VG17: Beschlüsse und Belege", () => {
+  const alle = () => [SCHWEIZ.depot, SCHWEIZ.girokonto, SCHWEIZ.edelmetalle].flatMap((l) => l.anbieter);
+
+  it("keine automatisch verzinsende Bank, kein Cornèrtrader, kein Anbieter mit CFD", () => {
+    for (const a of alle()) {
+      expect(a.id, a.id).not.toMatch(/linth|cic|zak|cler|cornertrader|etoro|xtb/);
+      expect(a.werte.zinsfreiAbStart, a.id).not.toBe("schlecht");
+    }
+  });
+
+  it("kein Text spricht von Tabellenwert, Vorbehalt oder Widerspruch (nur das Endergebnis)", () => {
+    for (const l of [SCHWEIZ.depot, SCHWEIZ.girokonto, SCHWEIZ.edelmetalle]) {
+      const text = JSON.stringify([l.quellenHinweis, l.einleitung, l.kriterien, l.anbieter.map((a) => a.quellen)]);
+      expect(text).not.toMatch(/Tabellenwert|Vorbehalt|Widerspruch|widerspricht|keine Zulassung|Länderwiderspruch|kein Schweizer Vertreter|weder Vertreter/);
+    }
+  });
+
+  it("Trading 212 steht im Depot: Zins nur nach Aktivierung, Schweiz in der Länderliste des Anbieters", () => {
+    const t = SCHWEIZ.depot.anbieter.find((a) => a.id === "trading-212-depot-ch")!;
+    expect(t.werte.zinsfreiAbStart).toBe("gut");
+    expect(t.quellen?.zinsfreiAbStart?.hinweis).toMatch(/Enable/);
+    expect(t.quellen?.zinsfreiAbStart?.hinweis).toMatch(/Switzerland/);
+    expect(t.link).toBeUndefined();
+  });
+
+  it("gezählt werden zehn Halal-ETFs (auch HSBC USA, Factsheet Art. 120 KAG), ein Sukuk, Royal Mint mit Beleg", () => {
+    for (const l of [SCHWEIZ.depot, SCHWEIZ.edelmetalle]) {
+      expect(l.anteilN).toEqual({ halalEtfsFonds: 10, halalSukuk: 1, halalEdelmetalle: 1 });
+    }
+    for (const a of SCHWEIZ.edelmetalle.anbieter) {
+      expect(a.werte.halalEdelmetalle, a.id).toBe("1 von 1");
+      expect(a.werte.royalMint, a.id).toBe("ja");
+      expect(a.quellen?.halalEdelmetalle?.hinweis, a.id).toMatch(/HANetf nennt die Schweiz/);
+      expect(a.quellen?.halalEdelmetalle?.hinweis, a.id).toMatch(/Trading 212|Flatex/);
+    }
+    // Royal Mint im Depot nur dort „1 von 1“, wo ein Kaufbeleg steht.
+    for (const a of SCHWEIZ.depot.anbieter) {
+      if (a.werte.halalEdelmetalle === "1 von 1") expect(a.quellen?.halalEdelmetalle?.hinweis, a.id).toMatch(/Kaufbar: Royal Mint/);
+    }
+  });
+
+  it("Saxo steht nicht im Depot: Zins läuft laut eigener Seite automatisch", () => {
+    expect(SCHWEIZ.depot.anbieter.some((a) => a.id === "saxo-depot-ch")).toBe(false);
+  });
+
+  it("ein Dispo-Maßstab: gut nur mit Ausschluss oder Vereinbarung, gelb bei Überzugszins ohne Bindung, sonst offen", () => {
+    const w = (id: string) => SCHWEIZ.girokonto.anbieter.find((a) => a.id === id)!;
+    for (const id of ["yuh-konto-ch", "postfinance-privatkonto-ch", "ubs-privatkonto-easy-ch", "bcv-privatkonto-ch", "bekb-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBe("gut");
+    for (const id of ["migros-bank-privatkonto-ch", "raiffeisen-privatkonto-ch", "zkb-privatkonto-ch", "lukb-privatkonto-ch", "bkb-privatkonto-ch"]) {
+      expect(w(id).werte.keinDispoAbStart, id).toBe("teils");
+      expect(w(id).quellen?.keinDispoAbStart?.hinweis, id).toMatch(/Überzug nicht ausgeschlossen|ohne Antrag nicht ausgeschlossen/);
+    }
+    for (const id of ["sgkb-privatkonto-ch", "blkb-privatkonto-ch", "valiant-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBeNull();
+    // Jede gesetzte Ampel hat Adresse und Zitat.
+    for (const a of SCHWEIZ.girokonto.anbieter) {
+      if (a.werte.keinDispoAbStart == null) continue;
+      expect(a.quellen?.keinDispoAbStart?.url, a.id).toMatch(/^https:\/\//);
+      expect(a.quellen?.keinDispoAbStart?.hinweis ?? "", a.id).toMatch(/[„"]/);
+    }
+  });
+
+  it("ZKB: Preise aus der Preisübersicht ab 16.11.2026", () => {
+    const z = SCHWEIZ.girokonto.anbieter.find((a) => a.id === "zkb-privatkonto-ch")!;
+    expect(z.werte.sepaKostenlos).toBe(true);
+    expect(z.quellen?.debitkarte?.url).toMatch(/preisuebersicht-konditionen-privatkunden\.pdf$/);
+    expect(z.quellen?.debitkarte?.hinweis).toMatch(/16\.11\.2026/);
   });
 });

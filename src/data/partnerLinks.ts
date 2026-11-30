@@ -378,8 +378,9 @@ export const partnerLinks: PartnerLink[] = [
     kurzname: "smartbroker-at",
     anbieter: "Smartbroker+",
     ziel: "/dein-investmentstart/smartbroker-at",
-    aktiv: true,
-    notiz: "financeAds, Programm 2968 (Gebiet DE und AT), Produkt „Kurzantrag AT“ 60 €. Ein eigenes AT-Werbemittel ist nicht erkennbar, deshalb derselbe Textlink wie in Deutschland (55636). AT-Tracking mit financeAds klären.",
+    /* VG16 (30.11.2026): zurückgestellt wie Scalable, bis financeAds den Link für Österreich bestätigt (src/data/land/zurueckgestellt.ts). */
+    aktiv: !kurznameZurueckgestellt("smartbroker-at"),
+    notiz: "financeAds, Programm 2968 (Gebiet DE und AT), Produkt „Kurzantrag AT“ 60 €. Ein eigenes AT-Werbemittel ist nicht erkennbar, der Textlink 55636 ist der deutsche. Scalable hat am 26.11.2026 deutsche Textlinks für Österreich verboten. Bis financeAds den Link für Österreich bestätigt, zurückgestellt.",
     land: "at",
   },
   {

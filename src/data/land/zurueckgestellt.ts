@@ -19,12 +19,16 @@ export type Zurueckgestellt = {
 };
 
 export const ZURUECKGESTELLT: Zurueckgestellt[] = [
-  { ids: ["easybank-depot-at"], kurznamen: ["easybank-depot-at"], grund: "Halal-ETFs, Sukuk und Royal Mint ohne Kaufbeleg", offen: "Mail 6 an easybank offen" },
-  { ids: ["easybank-easy-gratis-at"], kurznamen: ["easybank-girokonto-at"], grund: "Überziehungsrahmen ab Start ohne Beleg", offen: "Mail 6 an easybank offen" },
+  /* VG16 (30.11.2026, Elias: erst alle Anbieter geordnet, Partnerlinks danach): easybank steht jetzt mit „offen“ in den Listen
+     (offen ist nicht draußen), sein Partnerlink und seine Startseite bleiben bis dahin aus. */
+  { ids: [], kurznamen: ["easybank-depot-at"], grund: "Partnerlink folgt nach der Reihenfolge; Halal-ETFs, Sukuk und Royal Mint ohne Kaufbeleg", offen: "Mail 6 an easybank offen" },
+  { ids: [], kurznamen: ["easybank-girokonto-at"], grund: "Partnerlink folgt nach der Reihenfolge; Überschreitung ohne Antrag nicht ausgeschlossen (gelb)", offen: "Mail 6 an easybank offen" },
+  /* VG16 (30.11.2026, Elias: „Automatisch verzinst kann raus.“): Erste Bank zahlt auf dem Verrechnungskonto automatisch 0,010 %. */
+  { ids: ["erste-bank-selfinvest-depot-at"], kurznamen: [], grund: "Habenzins 0,010 % wird automatisch gezahlt, ein Abschalten ist nicht belegt", offen: "Antwort der Erste Bank auf die Frage nach einem Konto ohne Habenzins (Vorgang 4697845)" },
   /* VG16 (30.11.2026): Zins und Papiere belegt (Mail 27.11.2026), Link nur für Deutschland erlaubt. */
   { ids: [], kurznamen: ["scalable-at"], grund: "Scalable 26.11.2026: „Mit deinen DE Textlinks, darfst Du AT nicht bewerben.“", offen: "financeAds 1428 (Scalable Österreich) in Prüfung" },
-  { ids: ["bank99-smartkonto99-at"], kurznamen: [], grund: "Überziehungsrahmen ab Start ohne Beleg (Konditionenblatt nennt 9,99 % Sollzins)", offen: "Frage an bank99 (recherche-at.md Abschnitt 7) noch nicht geschickt" },
-  { ids: ["bawag-kontobox-small-at"], kurznamen: [], grund: "Überziehungsrahmen ab Start ohne Beleg (Preisblatt nennt Sollzinssatz 12,50 %); Kontokarte seit 25.11.2026 belegt", offen: "Mail 11 an BAWAG offen" },
+  /* VG16 (30.11.2026, Zweitprüfung): Smartbroker+ nutzt den deutschen financeAds-Textlink 55636, ein Beleg für Österreich fehlt; Scalable hat am 26.11.2026 deutsche Textlinks für Österreich verboten. Eintrag und Note bleiben, Link und Startseite ruhen. */
+  { ids: [], kurznamen: ["smartbroker-at"], grund: "Deutscher financeAds-Textlink 55636, für Österreich nicht belegt (Programm 2968, Produkt „Kurzantrag AT“, AT-Tracking offen); Scalable verbot am 26.11.2026 deutsche Textlinks für Österreich", offen: "Frage an die financeAds-Betreuung (E5), ob der Link für Neukunden mit Wohnsitz Österreich zählt" },
   { ids: ["trade-republic-krypto-at"], kurznamen: [], grund: "Echte Coins, Auszahlung auf eigene Wallet und Bezahlmodell für Österreich ohne Beleg", offen: "Mail 2 an Trade Republic offen, die Krypto-Fragen dort ergänzen" },
 ];
 

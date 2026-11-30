@@ -62,9 +62,10 @@ describe("Länderseite ohne Liste (DACH1)", () => {
     const { container } = zeige("/at/vergleich/depot", <VergleichDepot />);
     expect(container.textContent).toContain("Steuereinfach (KESt wird abgeführt)");
     expect(container.textContent).toContain("flatex");
-    // VG16 (30.11.2026): DADAT ist zurück (Zins und Papiere schriftlich, Mail 27.11.2026); easybank bleibt zurückgestellt.
+    // VG16 (30.11.2026): DADAT ist zurück (Zins und Papiere schriftlich, Mail 27.11.2026); easybank steht mit „offen“ in der Liste (offen ist nicht draußen), die Erste Bank fehlt, weil ihr Habenzins automatisch läuft.
     expect(container.textContent).toContain("DADAT");
-    expect(container.textContent).not.toContain("easybank");
+    expect(container.textContent).toContain("easybank");
+    expect(container.textContent).not.toContain("Erste Bank");
     expect(container.textContent).not.toContain("norisbank");
     expect(container.textContent).not.toContain("Comdirect");
   });
@@ -109,7 +110,8 @@ describe("Länderseite ohne Liste (DACH1)", () => {
 });
 
 describe("Nummer 1 in Österreich (DACH1, Prüfung S-1)", () => {
-  it("sagt im Kasten offen, dass Traders Place in Österreich nicht steuereinfach ist", () => {
+  it("sagt im Kasten offen, dass die Nummer 1 in Österreich nicht steuereinfach ist", () => {
+    // VG16 (30.11.2026): Smartbroker+ und Traders Place sind gleich gut, aber der deutsche Smartbroker-Link ruht für Österreich; Platz 1 hat nur, wer einen Link mit belegtem Gebiet hat.
     const { container } = zeige("/at/vergleich/depot", <VergleichDepot />);
     const kasten = container.querySelector('[data-steuer-hinweis="at"]');
     expect(kasten?.textContent).toContain("Traders Place nicht steuereinfach");
@@ -204,5 +206,22 @@ describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
       unmount();
     }
     expect(landFreigegeben("ch", "/vergleich/girokonto")).toBe(false);
+  });
+
+  it("VG17: auch Privatkonto und Edelmetalle der Schweiz bleiben bis zur Freigabe von Elias „In Vorbereitung“, obwohl Daten da sind", () => {
+    expect(landVergleich("ch", "/vergleich/edelmetalle")?.anbieter.length).toBe(2);
+    expect(landVergleich("ch", "/vergleich/girokonto")?.anbieter.length).toBe(20);
+    expect(landVergleich("ch", "/vergleich/depot")?.anbieter.length).toBe(9);
+    for (const [pfad, Seite] of [
+      ["/ch/vergleich/edelmetalle", <VergleichEdelmetalle key="e" />],
+      ["/ch/vergleich/girokonto", <VergleichGirokonto key="g" />],
+    ] as const) {
+      const { container, unmount } = zeige(pfad, Seite);
+      expect(container.textContent, pfad).toContain("In Vorbereitung");
+      expect(container.querySelectorAll("table").length, pfad).toBe(0);
+      unmount();
+    }
+    expect(landFreigegeben("ch", "/vergleich/edelmetalle")).toBe(false);
+    expect(landFreigegeben("ch", "/vergleich/etf-sparplan")).toBe(false);
   });
 });

@@ -3,7 +3,10 @@ import { festeOrdnung } from "./landRangfolge";
 import { rangfolge } from "./rangfolge";
 import { OESTERREICH } from "@/data/land/oesterreich";
 import { SCHWEIZ } from "@/data/land/schweiz";
-import { DEPOT_FINANZ_MAX, GIRO_FINANZ_MAX } from "@/data/finanzMax";
+import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GIRO_FINANZ_MAX, KRYPTO_FINANZ_MAX } from "@/data/finanzMax";
+import { finanzMaxFuerLand } from "@/data/land/landTexte";
+import { idZurueckgestellt, kurznameZurueckgestellt } from "@/data/land/zurueckgestellt";
+import { anzeigeNote } from "./anzeigeNote";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
 const depot = (id: string, link: boolean, zins: "gut" | "teils" | null = "gut"): RohAnbieter => ({
@@ -44,14 +47,54 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
     expect(festeOrdnung([gut, schwach], ["b", "a"], "depot", r).noteZeigen).toBe(false);
   });
 
-  it("Österreich: Traders Place steht vorn, solange flatex keinen Link hat; N26 führt das Girokonto", () => {
+  it("Österreich: Traders Place führt das Depot (Link mit belegtem Gebiet), Trade Republic steht dahinter, solange er keinen Link hat, Smartbroker+ ruht ohne Link; N26 führt das Girokonto", () => {
     const d = OESTERREICH.depot;
     const od = festeOrdnung(d.anbieter, d.reihenfolge!, "depot", rangfolge(d.anbieter, "depot", { finanzMax: DEPOT_FINANZ_MAX }));
     expect(od.siegerId).toBe("traders-place-depot-at");
-    expect(od.platz.get("flatex-depot-at")).toBe(2);
+    expect(od.platz.get("trade-republic-depot-at")).toBe(2);
+    expect(od.platz.get("smartbroker-plus-depot-at")).toBe(3);
+    expect(d.anbieter.find((a) => a.id === "smartbroker-plus-depot-at")?.link).toBeUndefined();
+    expect(kurznameZurueckgestellt("smartbroker-at")).toBe(true);
     const g = OESTERREICH.girokonto;
     const og = festeOrdnung(g.anbieter, g.reihenfolge!, "girokonto", rangfolge(g.anbieter, "girokonto", { finanzMax: GIRO_FINANZ_MAX }));
     expect(og.siegerId).toBe("n26-standard-at");
+  });
+
+  /* VG16 Rangfolge (30.11.2026, Elias: „Nicht, dass ich nach einer Woche die ganze Rangfolge hin und her wechsle“): Die feste
+     Reihenfolge Österreichs ist die Reihenfolge der Note. Einzige Abweichung: Platz 1 braucht einen eigenen Link (Regel 6).
+     Steigt die angezeigte Note irgendwo, dann nur hinter Platz 1 und nur bei einem Anbieter ohne Link. Sobald dieser einen Link
+     hat, kommt er ohne Änderung der Reihenfolge nach vorn. */
+  it("Österreich: Reihenfolge folgt der Note, Ausnahme nur der Link auf Platz 1", () => {
+    const listen = [
+      ["depot", "depot", DEPOT_FINANZ_MAX],
+      ["girokonto", "girokonto", GIRO_FINANZ_MAX],
+      ["krypto", "krypto", KRYPTO_FINANZ_MAX],
+      ["edelmetalle", "edelmetall", EDELMETALL_FINANZ_MAX],
+      ["etf-sparplan", "depot", DEPOT_FINANZ_MAX],
+    ] as const;
+    for (const [schluessel, kategorie, max] of listen) {
+      const l = OESTERREICH[schluessel];
+      const anbieter = l.anbieter.filter((a) => !idZurueckgestellt(a.id));
+      const rang = rangfolge(anbieter, kategorie, { finanzMax: finanzMaxFuerLand(max, "at"), anteilN: l.anteilN });
+      const o = festeOrdnung(anbieter, l.reihenfolge!, kategorie, rang);
+      const nachPlatz = [...anbieter].sort((p, q) => o.platz.get(p.id)! - o.platz.get(q.id)!);
+      const note = new Map(rang.gerankt.map((b) => [b.anbieter.id, anzeigeNote(b.note)]));
+      expect(rang.nichtBewertet, schluessel).toEqual([]);
+      // Zweitprüfung VG16: Platz 1 hat in jeder Liste einen Link (auch im Gold, wo Regel 6 nicht von selbst greift) und keiner trägt einen ruhenden Link.
+      expect(nachPlatz[0].link, `${schluessel}: Platz 1 braucht einen Link`).toBeTruthy();
+      for (const a of anbieter) if (a.link) expect(kurznameZurueckgestellt(a.link.replace("/out/", "")), `${a.id} Link ruht`).toBe(false);
+      for (let i = 1; i < nachPlatz.length; i++) {
+        const vor = note.get(nachPlatz[i - 1].id)!;
+        const jetzt = note.get(nachPlatz[i].id)!;
+        if (jetzt > vor) {
+          expect(i, `${schluessel}: ${nachPlatz[i].id} steigt`).toBe(1);
+          expect(nachPlatz[i].link, `${schluessel}: ${nachPlatz[i].id} ohne Link`).toBeUndefined();
+          expect(nachPlatz[0].link, `${schluessel}: Platz 1 mit Link`).toBeTruthy();
+        }
+      }
+      // Mit steigender Note nur hinter Platz 1: Die Noten ab Platz 2 fallen nie.
+      for (let i = 2; i < nachPlatz.length; i++) expect(note.get(nachPlatz[i].id)!, `${schluessel} Platz ${i + 1}`).toBeLessThanOrEqual(note.get(nachPlatz[i - 1].id)!);
+    }
   });
 
   it("Schweiz: Depot ohne Partnerlink hat keine Nummer 1, Privatkonto führt N26", () => {
@@ -59,9 +102,30 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
     expect(festeOrdnung(d.anbieter, d.reihenfolge!, "depot", rangfolge(d.anbieter, "depot")).siegerId).toBeNull();
     const g = SCHWEIZ.girokonto;
     expect(festeOrdnung(g.anbieter, g.reihenfolge!, "girokonto", rangfolge(g.anbieter, "girokonto")).siegerId).toBe("n26-standard-ch");
-    // VG16: 20 Privatkonten, feste Reihenfolge aus dem Plan (Abschnitt 4.2), neon auf Platz 2, Appenzeller zuletzt.
+    // VG17: 20 Privatkonten in der Reihenfolge der Rangfolge-Regel; UBS (4,41) vor neon (4,37), Yuh zuletzt (Zins offen).
     const og = festeOrdnung(g.anbieter, g.reihenfolge!, "girokonto", rangfolge(g.anbieter, "girokonto"));
-    expect(og.platz.get("neon-free-ch")).toBe(2);
-    expect(og.platz.get("appkb-privatkonto-ch")).toBe(20);
+    expect(og.platz.get("ubs-privatkonto-easy-ch")).toBe(2);
+    expect(og.platz.get("neon-free-ch")).toBe(3);
+    expect(og.platz.get("yuh-konto-ch")).toBe(20);
+  });
+
+  /* VG17 (Elias 30.11.2026: „nicht, dass ich nach einer Woche die ganze Rangfolge hin und her wechsle“): Die feste Reihenfolge
+     der Schweizer Listen ist genau die Reihenfolge, die `rangfolge()` aus den belegten Zellen errechnet. Ändert sich eine Zelle,
+     rückt nur dieser Eintrag nach derselben Regel, nie nach Gefühl. Schlägt dieser Test an, wurde ein Wert oder eine Reihenfolge von Hand geändert. */
+  it.each([
+    ["depot", "depot", DEPOT_FINANZ_MAX],
+    ["girokonto", "girokonto", GIRO_FINANZ_MAX],
+    ["edelmetalle", "edelmetall", EDELMETALL_FINANZ_MAX],
+  ] as const)("Schweiz %s: Reihenfolge entspricht der Rangfolge-Regel", (schluessel, kategorie, max) => {
+    const l = SCHWEIZ[schluessel];
+    const r = rangfolge(l.anbieter, kategorie, { finanzMax: finanzMaxFuerLand(max, "ch"), anteilN: l.anteilN });
+    expect(r.nichtBewertet.map((b) => b.anbieter.id), "jeder Eintrag hat eine Note").toEqual([]);
+    expect(l.reihenfolge).toEqual(r.gerankt.map((b) => b.anbieter.id));
+  });
+
+  it("Schweiz Edelmetalle: ohne Partnerlink keine Nummer 1", () => {
+    const e = SCHWEIZ.edelmetalle;
+    const r = rangfolge(e.anbieter, "edelmetall", { finanzMax: finanzMaxFuerLand(EDELMETALL_FINANZ_MAX, "ch"), anteilN: e.anteilN });
+    expect(festeOrdnung(e.anbieter, e.reihenfolge!, "edelmetall", r).siegerId).toBeNull();
   });
 });
