@@ -45,11 +45,11 @@ const FAQ = [
   // sind kein Minuspunkt“, Elias 14.09.2026, Mitschrift, kein Wortlaut), nicht ein Gelehrten-Urteil. Dass Hebel zu benutzen haram ist, steht bei Hourani,
   // ~/hourani/positionen/forex-trading.md, ilmCast Ep. 17, 00:16:02. Ein Beleg für „solange du sie nicht nutzen musst“ als Halal-Aussage liegt nicht vor:
   // SEO87 Halal-Prüfer: Satz ersetzt; Hourani forex-trading.md Ep. 17, 00:16:02 (Hebel), 00:18:13 (CFD); aktien.md Ep. 18, 01:18:56 (Margin), 01:15:04 (Derivate,
-  // Optionen). „kein Minuspunkt“ ist Bewertungsregel (VergleichMethodik.tsx:104-106), Elias' Wortlaut dazu fehlt noch (Frage an Elias).
+  // Optionen). SEO89: Satz „Hebelprodukte zählen nicht als Minuspunkt“ entfernt, Elias 30.11.2026: „Das sollte nicht im öffentlichen Vergleich sein.“ (Vault raw/2026-11-30-elias-seo89-01-antworten-wartet-auf-dich.md); die Regel gilt intern weiter.
   {
     frage: "Woran erkenne ich, ob ein Broker für Muslime geeignet ist?",
     antwort:
-      "Entscheidend ist, ob du das Depot ohne Zinsen nutzen kannst, also ohne Zins auf dem Guthaben. Dazu zählt, wie viele Halal-Anlagen du dort kaufen kannst. Dass ein Broker auch Hebelprodukte anbietet, zählt in unserer Reihenfolge nicht als Minuspunkt: Wir prüfen, ob du ohne sie auskommst, nicht ob es sie gibt. Nutzen solltest du sie nicht, denn Hebel, Margin, CFDs und Derivate wie Optionen gelten als haram.",
+      "Entscheidend ist, ob du das Depot ohne Zinsen nutzen kannst, also ohne Zins auf dem Guthaben. Dazu zählt, wie viele Halal-Anlagen du dort kaufen kannst. Hebelprodukte solltest du nicht nutzen, denn Hebel, Margin, CFDs und Derivate wie Optionen gelten als haram.",
   },
   // SEO86 Beleg-Kommentar (MUSS 8): OFFEN, Halal-Prüfer entscheidet. Gefunden ist nur das Verwandte: Für Dividenden von Firmen mit kleinem Zinsanteil nennt MSCI
   // „given to charity“ (MSCI Islamic Index Series Methodology, Dezember 2025, Abschnitt 2.3, im Repo docs/blog/halal-etf-seo45-entwurf.txt.belege.md Z. 126).

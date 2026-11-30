@@ -136,11 +136,6 @@ const VergleichKrypto = () => (
           "Weil die Zahl nichts trennt. Fast jede Börse führt Bitcoin, Ether, XRP und Chainlink, und es gibt weit mehr Münzen, die nach denselben Maßstäben zulässig wären. Eine Zahl wie vier von vier würde den Eindruck erwecken, es gäbe genau vier erlaubte Münzen. Wir prüfen stattdessen, ob du dort echte Coins bekommst.",
       },
       {
-        frage: "Warum ist ein Hebelangebot kein Minuspunkt?",
-        antwort:
-          "Fast jede Börse bietet Hebel, Futures oder Staking an. Entscheidend ist, ob du sie nutzen musst. Wir prüfen deshalb nur, ob du ab Start ohne Zins echte Coins kaufen kannst.",
-      },
-      {
         frage: "Was heißt Auszahlung auf die eigene Wallet?",
         antwort:
           "Du überträgst deine Coins von der Börse auf eine Wallet, deren Schlüssel nur du hast. Damit gehört dir der Coin tatsächlich, und nicht nur ein Anspruch gegenüber der Börse. Manche Anbieter im Vergleich lassen das nicht zu, sie halten die Coins für dich in Verwahrung.",

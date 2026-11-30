@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
@@ -54,7 +55,7 @@ type Props = {
   /** Ohne eigene Überschrift, wenn die Seite drumherum schon eine hat (z. B. /guide). */
   ohneUeberschrift?: boolean;
   /** Ein Satz direkt unter dem Knopf (z. B. „Ich schicke dir den Guide direkt zu.“). */
-  knopfHinweis?: string;
+  knopfHinweis?: ReactNode;
 };
 
 /**

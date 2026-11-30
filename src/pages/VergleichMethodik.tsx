@@ -88,7 +88,7 @@ const VergleichMethodik = () => (
       </header>
 
       <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
-        <h2 className="text-2xl font-bold text-foreground">Drei Regeln</h2>
+        <h2 className="text-2xl font-bold text-foreground">Zwei Regeln</h2>
         <p>
           <strong>Erstens: ohne Zinsen nutzbar.</strong> Ein Anbieter bekommt nur eine Note, wenn
           dein Guthaben ohne Zins liegt oder du die Zinsen abschalten kannst. Startet das Konto mit
@@ -99,11 +99,6 @@ const VergleichMethodik = () => (
           <strong>Zweitens: Halal und Kosten zählen gleich.</strong> Die Note setzt sich zu{" "}
           {prozent(GEWICHT_HALAL)} aus den übrigen Halal-Merkmalen und zu {prozent(GEWICHT_FINANZ)} aus
           Kosten und Konditionen zusammen. Ein weiteres Kriterium gibt es nicht, auch im Depot-, Girokonto- und Edelmetall-Vergleich nicht.
-        </p>
-        <p>
-          <strong>Drittens: Haram-Angebote sind kein Minuspunkt.</strong> Fast jeder Anbieter hat auch
-          Hebelprodukte, Kredite oder Zinsprodukte im Programm. Wir prüfen, ob du ohne sie auskommst,
-          nicht ob es sie gibt.
         </p>
       </section>
 

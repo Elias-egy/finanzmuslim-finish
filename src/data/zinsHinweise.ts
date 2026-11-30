@@ -265,9 +265,10 @@ const HAUS: Record<string, Eintrag> = {
 
   /* Zinsen, Staking oder Earn erst nach eigenem Einschalten: aus lassen */
   trading212: gut("Zinsen laufen erst, wenn du sie selbst aktivierst. Lass sie aus."),
-  /* SEO87 (Halal-Prüfer SEO86 Gelb A, wortgleich): Die TR-Zinsseite sagt „Aktiviere die Zinsfunktion“ und „Deaktivieren“, aber nicht,
-     dass die Funktion von Anfang an aus ist. Darum kein „erst wenn du sie aktivierst“. */
-  "trade-republic": gut("Trade Republic zahlt Zinsen auf dein Cash, wenn die Zinsfunktion in der App an ist. Schau nach, dass sie aus ist."),
+  /* SEO87 (Halal-Prüfer SEO86 Gelb A): Die TR-Zinsseite sagt „Aktiviere die Zinsfunktion“ und „Deaktivieren“.
+     SEO89: Elias 30.11.2026 „Trill Republic zahlt keine Zinsen im direkten Sinne, nur wenn man es anschaltet.“
+     (Vault raw/2026-11-30-elias-seo89-01-antworten-wartet-auf-dich.md); deckt sich mit „Aktiviere die Zinsfunktion“. */
+  "trade-republic": gut("Trade Republic zahlt Zinsen auf dein Cash erst, wenn du die Zinsfunktion in der App einschaltest. Lass sie aus."),
   justtrade: {
     depot: nullProzent(),
     krypto: gut("Dein Guthaben wird nicht verzinst. Staking läuft erst, wenn du es aktivierst: Lass es aus."),

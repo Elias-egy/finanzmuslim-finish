@@ -23,7 +23,7 @@ const Guide = () => (
     />
 
     <main>
-      <GuideAnmeldung />
+      <GuideAnmeldung voll />
     </main>
   </div>
 );
