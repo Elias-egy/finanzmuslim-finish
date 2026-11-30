@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import Seo from "@/components/Seo";
 import CheckChat from "@/components/CheckChat";
 import CheckLaden, { LADEN_VORHANG_MS } from "@/components/CheckLaden";
@@ -125,6 +125,9 @@ const GeschaeftskontoCheck = () => {
           kopfZeile={KOPF_ZEILE}
         />
       )}
+
+      {/* SEO89 Seiten-Prüfer S5: ohne Treffer nie eine leere Seite, sondern zurück in den Geschäftskonto-Vergleich */}
+      {!frageId && !ergebnis && <Navigate to={VERGLEICH} replace />}
 
       {ergebnis && (
         <div {...({ inert: laden === "an" ? "" : undefined } as Record<string, string | undefined>)}>

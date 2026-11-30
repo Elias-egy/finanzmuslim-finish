@@ -18,7 +18,7 @@ import { GESCHAEFT_FINANZ_MAX } from "@/data/finanzMax";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import type { GEinstieg } from "@/data/geschaeftskontoCheckPfad";
-import { geschaeftsAnzahl, geschaeftsName, geschaeftsReihe, kontofuehrung, siegerMerkmale, unterkonten, vorteile } from "@/data/geschaeftsRatgeber";
+import { geschaeftsAnzahl, geschaeftsName, geschaeftsReihe, kontofuehrung, unterkonten, vorteile } from "@/data/geschaeftsRatgeber";
 
 export { GESCHAEFT_CHECK_PFAD, geschaeftCheckLink, istGeschaeftskontoSeite } from "@/data/geschaeftskontoCheckPfad";
 
@@ -204,15 +204,18 @@ const RECHTSFORM_SATZ: Record<GRechtsform, string> = {
   gewerbe: "Du hast ein Gewerbe",
   gesellschaft: "Du führst eine GbR, UG oder GmbH",
 };
-const reihe = (n: string[]) => (n.length < 2 ? (n[0] ?? "") : `${n.slice(0, -1).join(", ")} und ${n[n.length - 1]}`);
 
 /** Der Haken zur eigenen Antwort steht zuerst, dann die Häkchen des Vergleichs (geschaeftsRatgeber.ts vorteile), höchstens vier. */
 const gVorteile = (k: RohAnbieter, a: GAntworten): string[] => {
   const vorn: string[] = [];
-  if (a.bargeld === "ja") vorn.push(bargeldFrei(k) ? "Bargeld einzahlen ohne Gebühr" : `Bargeld einzahlen: ${w(k, "einzahlen")}`);
+  // SEO89 Seiten-Prüfer S4: nie ein grüner Haken auf „Bargeld einzahlen: Nicht möglich“
+  if (a.bargeld === "ja" && bargeldFrei(k)) vorn.push("Bargeld einzahlen ohne Gebühr");
   if (a.wichtig === "unterkonten" && hatUnterkonten(k)) vorn.push(`Unterkonten: ${unterkonten(k)}`);
   if (a.wichtig === "kosten" && ohneGrundgebuehr(k)) vorn.push("Kostenlose Kontoführung");
-  const alle = [...vorn, ...vorteile(k).map((v) => v.text)];
+  // SEO89 Seiten-Prüfer S2: Halal als ein Haken, danach Leistung und Kosten (woerter-und-ton Z. 41)
+  const halal = k.werte.zinsfreiAbStart === "gut" && k.werte.keinDispoAbStart === "gut" ? ["Ohne Zinsen und ohne Dispo"] : [];
+  const rest = vorteile(k).map((v) => v.text).filter((t) => !["Ohne Zinsen nutzbar", "Kein Dispo ab Start"].includes(t));
+  const alle = [...vorn, ...halal, ...rest];
   return alle.filter((v, i) => alle.indexOf(v) === i).slice(0, 4);
 };
 
@@ -222,21 +225,24 @@ export const gErgebnisAus = (a: GAntworten, quelle: GQuelle, reiheDaten: RohAnbi
   if (!k || !k.link || !a.rechtsform) return null;
   const wunsch =
     a.bargeld === "ja"
-      ? " und zahlst Bargeld ein"
+      ? bargeldFrei(k)
+        ? " und zahlst Bargeld ein"
+        : ""
       : a.wichtig === "unterkonten"
         ? " und willst Unterkonten für die Steuer"
         : a.wichtig === "kosten"
           ? " und willst im Monat nichts zahlen"
           : "";
-  const merkmale = siegerMerkmale(k);
   return {
     anbieter: k,
-    ueberschrift: `Dein Match: ein Geschäftskonto bei ${k.name}`,
-    satz: `${RECHTSFORM_SATZ[a.rechtsform]}${wunsch}. Dafür passt ${geschaeftsName(k)}${merkmale.length ? `: ${reihe(merkmale)}` : ""}.`,
+    ueberschrift: `Dein Match: ein ${ohneGrundgebuehr(k) ? "kostenloses " : ""}Geschäftskonto bei ${k.name}`,
+    // SEO89 Seiten-Prüfer S1: ein Satz, in dem sich der Leser wiederfindet, ohne die Haken darunter zu wiederholen
+    satz: `${RECHTSFORM_SATZ[a.rechtsform]}${wunsch}. Dafür passt ${geschaeftsName(k)}.`,
     kartenTitel: geschaeftsName(k),
     preis: kontofuehrung(k),
     vorteile: gVorteile(k, a),
-    pflicht: zinsHinweis("geschaeftskonto", k),
+    // SEO89 Seiten-Prüfer S3: keine graue Zeile ohne Handlung; „Eröffne es nicht.“ (Tagesgeld) bleibt
+    pflicht: ((p) => (p && !p.includes("Du musst nichts einstellen") ? p : undefined))(zinsHinweis("geschaeftskonto", k)),
     knopf: "Konto eröffnen",
     link: gOutLink(quelle, k),
     passung: gPassung(k, a),

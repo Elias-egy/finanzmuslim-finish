@@ -131,7 +131,7 @@ describe("Ergebnis", () => {
     expect(e.satz).toMatch(/^Du bist Freiberufler und willst Unterkonten für die Steuer\. Dafür passt /);
     expect(e.preis).toMatch(/ im Monat$/);
     expect(e.vorteile[0]).toMatch(/^Unterkonten: /);
-    expect(e.vorteile).toContain("Ohne Zinsen nutzbar");
+    expect(e.vorteile).toContain("Ohne Zinsen und ohne Dispo");
     expect(e.vorteile.length).toBeLessThanOrEqual(4);
     expect(e.knopf).toBe("Konto eröffnen");
     expect(e.link).toBe(`${e.anbieter.link}?src=${gSrc("kopf", e.anbieter)}`);

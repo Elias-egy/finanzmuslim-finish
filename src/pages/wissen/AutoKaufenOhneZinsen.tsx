@@ -216,7 +216,7 @@ const FRAGEN: { frage: string; antwort: string }[] = [
   {
     frage: "Ist eine Null-Prozent-Finanzierung erlaubt?",
     antwort:
-      "Nicht, wenn eine Bank dahintersteht. Ein Gelehrter beschreibt den Trick so: Der Zinsbetrag, den die Bank verdient hätte, auf den Kaufpreis aufgeschlagen. Ob der Aufschlag als Prozentsatz gerechnet oder als Summe in den Preis geschrieben wird, ändert nichts daran, dass eine Bank Geld gibt und mehr zurückbekommt.",
+      "Nicht, wenn eine Bank dahintersteht. Ein Gelehrter beschreibt den Trick so: Der Zinsbetrag, den die Bank verdient hätte, wird auf den Kaufpreis aufgeschlagen. Ob der Aufschlag als Prozentsatz gerechnet oder als Summe in den Preis geschrieben wird, ändert nichts daran, dass eine Bank Geld gibt und mehr zurückbekommt.",
   },
   {
     frage: "Darf ein Auto in Raten teurer sein als bar?",
