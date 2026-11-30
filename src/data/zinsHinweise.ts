@@ -104,10 +104,8 @@ const HAUS: Record<string, Eintrag> = {
   sumup: gut(`SumUp verzinst dein Guthaben nicht. ${NICHTS}`),
   "deutsche-bank": {
     ...dreiKategorien(nullProzent("Girokonto")),
-    geschaeftskonto: offen(
-      "der Deutschen Bank",
-      "Preisverzeichnis, Kontomodelle und AGB nennen keinen Guthabenzins für das Geschäftskonto. Zinsen gibt es auf dem eigenen Business Tagesgeld: Eröffne es nicht.",
-    ),
+    // VG16 (30.11.2026): Deutsche Bank Kundenservice schriftlich (27.11.2026), Zahlungsverkehrskonten für Geschäftskunden nicht verzinst.
+    geschaeftskonto: gut("Die Deutsche Bank verzinst dein Geschäftskonto nicht. Zinsen gibt es nur auf einem eigenen Einlagenkonto: Eröffne es nicht."),
   },
   hvb: {
     girokonto: gut(`Auf dem Girokonto gibt es keine Guthabenzinsen. ${NICHTS}`),

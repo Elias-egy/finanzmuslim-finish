@@ -107,6 +107,20 @@ export const partnerLinks: PartnerLink[] = [
     notiz: "FinanceQuality, Kampagne 1782 (N26), Werbemittel 24750 (Business Smart), leitet am 25.11.2026 auf n26.com/de-de/geschaeftskonto, die Geschäftskonto-Seite mit allen vier Business-Tarifen. Werbemittel aus dem Portal gelesen von VG8 (25.11.2026), Ziel per curl geprüft. Gilt für alle vier N26-Business-Tarife im Geschäftskonto-Vergleich (eigene Werbemittel gäbe es für Standard 24751, Metal 24749, Kontenvergleich 24748).",
   },
   {
+    kurzname: "postbank-business",
+    anbieter: "Postbank",
+    ziel: "/dein-investmentstart/postbank-business",
+    aktiv: true,
+    notiz: "financeAds, Programm 426 (angenommen), Textlink Geschäftskonten-Übersicht 87591C42645576T; leitet am 30.11.2026 auf postbank.de/geschaeftskunden/lp/business-giro-tagesgeld.html (Zielseite wirbt mit Tagesgeld, die Geschäftskonten selbst sind schriftlich zinsfrei, Mail business@postbank.de 26.11.2026; Elias VG8-01: dann okay). Provision laut Programm: Business Giro 115 €, aktiv 150 €, aktiv plus 230 €, Gründerkonto 150 € (Neukunden). Ohne Sub-ID (financeAds-Regel). Ziel per curl geprüft (VG16).",
+  },
+  {
+    kurzname: "deutsche-bank-business",
+    anbieter: "Deutsche Bank",
+    ziel: "/dein-investmentstart/deutsche-bank-business",
+    aktiv: true,
+    notiz: "financeAds, Programm 472 (angenommen), Textlink Geschäftskonten-Übersicht 87591C47285480T; leitet am 30.11.2026 auf deutsche-bank.de/gk/produktloesungen/konto-karte/geschaeftskonten.html. Konten schriftlich zinsfrei (online.service@db.com, 27.11.2026). Provision laut Programm: BasicKonto 100 €, ClassicKonto 120 €, PremiumKonto 150 € (Neukunden, 60 Tage); Preise steigen zum 01.01.2027 (financeAds-Rundmail 20.11.2026). Ohne Sub-ID (financeAds-Regel). Ziel per curl geprüft (VG16).",
+  },
+  {
     kurzname: "tide",
     anbieter: "Tide",
     ziel: "/dein-investmentstart/tide",

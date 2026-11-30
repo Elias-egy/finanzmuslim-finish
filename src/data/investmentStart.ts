@@ -1899,6 +1899,64 @@ export const startPartner: StartPartner[] = [
     ],
   },
   {
+    // VG16 (30.11.2026): financeAds Postbank 426. Zins schriftlich (Mail 26.11.2026), Dispo und Karte aus geschaeftskontoVergleich.ts (POSTBANK).
+    kurzname: "postbank-business",
+    anbieter: "Postbank",
+    kurz: "Postbank",
+    domain: "postbank.de",
+    markenfarbe: "#FFCC00",
+    art: "girokonto",
+    pfad: "/dein-investmentstart/postbank-business",
+    link: START_LINKS["postbank-business"],
+    titel: ["Dein zinsfreies", "Geschäftskonto."],
+    knopf: "Bei der Postbank eröffnen →",
+    videoHinweis: false,
+    chips: ["Debitkarte inklusive", "Deutsche IBAN", "Filialen", "Für Selbstständige"],
+    fakten: [
+      { titel: "Guthaben ohne Zinsen", text: "Die Postbank hat uns am 26.11.2026 geschrieben: „Guthaben auf Geschäftskonten wird nicht verzinst.“" },
+      { titel: "Kein Dispo ab Start", text: "Eine Kreditlinie gibt es nur, wenn du sie selbst beantragst." },
+      { titel: "Debitkarte inklusive", text: "Zum Konto gehört die Postbank Card Business. Sie bucht nur ab, was auf dem Konto liegt." },
+    ],
+    checklisteTitel: ["2 Regeln halten dein Postbank-Konto", "riba-frei"],
+    checkliste: [
+      { titel: "Tagesgeld nicht eröffnen.", text: "Die Postbank wirbt mit einem Business Tagesgeld. Das ist ein eigenes Konto mit Zinsen. Dein Geschäftskonto funktioniert ohne." },
+      { titel: "Keine Kreditlinie beantragen.", text: "Ohne Antrag gibt es keinen Kredit. Bleib im Guthaben und nutz die Debitkarte." },
+    ],
+    faqs: [
+      allgemeineFaq,
+      { q: "Gibt es auf dem Konto Zinsen?", a: "Nein. Die Postbank hat uns am 26.11.2026 geschrieben: „Guthaben auf Geschäftskonten wird nicht verzinst.“" },
+    ],
+  },
+  {
+    // VG16 (30.11.2026): financeAds Deutsche Bank 472. Zins schriftlich (Mail 27.11.2026), Dispo und Karte aus geschaeftskontoVergleich.ts (deutscheBank).
+    kurzname: "deutsche-bank-business",
+    anbieter: "Deutsche Bank",
+    kurz: "Deutsche Bank",
+    domain: "deutsche-bank.de",
+    markenfarbe: "#0018A8",
+    art: "girokonto",
+    pfad: "/dein-investmentstart/deutsche-bank-business",
+    link: START_LINKS["deutsche-bank-business"],
+    titel: ["Dein zinsfreies", "Geschäftskonto."],
+    knopf: "Bei der Deutschen Bank eröffnen →",
+    videoHinweis: false,
+    chips: ["Debitkarte inklusive", "Deutsche IBAN", "Filialen", "Für Selbstständige"],
+    fakten: [
+      { titel: "Guthaben ohne Zinsen", text: "Die Deutsche Bank hat uns am 27.11.2026 geschrieben: „Zahlungsverkehrskonten für Geschäftskunden der Deutschen Bank sind nicht verzinst.“" },
+      { titel: "Kein Dispo ab Start", text: "Eine Geschäftskreditlinie gibt es nur, wenn du sie selbst beantragst." },
+      { titel: "Debitkarte inklusive", text: "Zu jedem Geschäftskonto gehört die Deutsche Bank Card Business. Sie bucht nur ab, was auf dem Konto liegt." },
+    ],
+    checklisteTitel: ["2 Regeln halten dein Deutsche-Bank-Konto", "riba-frei"],
+    checkliste: [
+      { titel: "Kein Tagesgeld und keine Kreditkarte nutzen.", text: "Zinsen gibt es nur auf einem eigenen Einlagenkonto. Im PremiumKonto sind Kreditkarten dabei: Bezahl mit der Debitkarte." },
+      { titel: "Keine Kreditlinie beantragen.", text: "Ohne Antrag gibt es keinen Kredit. Bleib im Guthaben." },
+    ],
+    faqs: [
+      allgemeineFaq,
+      { q: "Gibt es auf dem Konto Zinsen?", a: "Nein. Die Deutsche Bank hat uns am 27.11.2026 geschrieben: „Zahlungsverkehrskonten für Geschäftskunden der Deutschen Bank sind nicht verzinst.“" },
+    ],
+  },
+  {
     // VG6-04 (25.11.2026): FinanceQuality N26 1782, Business-Werbemittel. Zins und Guthabenkonto aus den N26-AGB
     // (geschaeftskontoVergleich.ts, Konstante N26), Kosten aus dem Geschäftskonto-Vergleich.
     kurzname: "n26-business",

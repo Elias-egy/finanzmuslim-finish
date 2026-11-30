@@ -24,6 +24,9 @@ export const START_LINKS = {
   "n26-business": "https://c.neqty.net/trck/eclick/d7289e91a9dbd18913cb4e1ded7f4674?subid={SUBID}",
   "bbbank": "https://c.neqty.net/trck/eclick/5a913135bf2744d85558983a6eb6625b?subid={SUBID}",
   // VG8-02 (25.11.2026): FinanceQuality Tide 2001, Werbemittel 24773, Ziel tide.co/de-DE/SPARTIDE/; Vivid Business 2036, Werbemittel 390901, Ziel vivid.money/de-de/business/.
+  // VG16 (30.11.2026): financeAds Postbank 426 und Deutsche Bank 472, je Textlink Geschäftskonten-Übersicht, ohne Sub-ID.
+  "postbank-business": "https://www.financeads.net/tc.php?t=87591C42645576T",
+  "deutsche-bank-business": "https://www.financeads.net/tc.php?t=87591C47285480T",
   "tide": "https://c.neqty.net/trck/eclick/c08c6723e82961bd3f02ae4edc5abe59?subid={SUBID}",
   "vivid-business": "https://c.neqty.net/trck/eclick/924275e3267970f8844f88ae4fb97113f6a09cb885187376?subid={SUBID}",
   "joe-broker": "https://www.financeads.net/tc.php?t=87591C5496129308T",
