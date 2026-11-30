@@ -146,7 +146,7 @@ export const partnerLinks: PartnerLink[] = [
     anbieter: "bunq",
     ziel: "/dein-investmentstart/bunq",
     aktiv: true,
-    notiz: "financeAds, Programm 3156, Textlink 123231 (Sign up in 5 minutes, Tarif waehlt der Nutzer). Angenommen 24.09.2026.",
+    notiz: "financeAds, Programm 3156, Textlink 123231 (Sign up in 5 minutes, Tarif waehlt der Nutzer). Angenommen 24.09.2026. Business-Werbemittel bei financeAds 3156 gefunden: 87591C315659038T, 87591C3156103536T, 87591C3156103538T; benutzt wird der private Textlink 123231 für alle Tarife. Austausch erst nach Prüfung, welches Werbemittel welchen Tarif meint (VG16).",
   },
   {
     kurzname: "joe-broker",
