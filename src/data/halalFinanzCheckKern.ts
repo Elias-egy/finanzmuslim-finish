@@ -223,7 +223,7 @@ export const UNSICHER_SATZ = "Kein Problem. Dann fang mit dem Konto an, das ist 
 export const FRAGEN: Record<FrageId, Frage> = {
   ziel: {
     id: "ziel",
-    warum: `Salam! Ich habe ${DEPOTS_GETESTET} Depots und ${KONTEN_GETESTET} Girokonten selbst getestet, um Muslimen zu helfen, und will dir nur das zeigen, was wirklich zu dir passt.`,
+    warum: `Assalamu alaikum! Ich habe ${DEPOTS_GETESTET} Depots und ${KONTEN_GETESTET} Girokonten selbst getestet, um Muslimen zu helfen, und will dir nur das zeigen, was wirklich zu dir passt.`,
     titel: "Was suchst du gerade?",
     optionen: [
       { wert: "konto", titel: "Neues Bankkonto", etikett: ETIKETT },

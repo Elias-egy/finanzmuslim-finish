@@ -578,7 +578,7 @@ const InvestmentStartSeite = ({ partner }: { partner: StartPartner }) => {
               </span>
               <h2 className="headline text-3xl md:text-4xl mt-4">Wer führt dich hier durch?</h2>
               <p className="mt-4 text-muted-foreground leading-relaxed text-[15px] md:text-base">
-                Salam, ich bin Elias, Gründer von finanzmuslim. Über 10.000 Muslime lernen bei finanzmuslim, wie
+                Assalamu alaikum, ich bin Elias, Gründer von finanzmuslim. Über 10.000 Muslime lernen bei finanzmuslim, wie
                 islamkonformes Investieren wirklich funktioniert: ehrlich, mit klaren Quellen, ohne Schönreden.
               </p>
               <div className="mt-5 flex items-center justify-center md:justify-start gap-4 text-[12px] text-muted-foreground">

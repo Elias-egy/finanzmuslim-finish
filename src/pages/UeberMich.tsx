@@ -71,7 +71,7 @@ const UeberMich = () => (
         />
         <div>
           <span className="badge-note">Über mich</span>
-          <h1 className="headline mt-5 text-4xl leading-[1.05] md:text-[52px]">Salam, ich bin Elias</h1>
+          <h1 className="headline mt-5 text-4xl leading-[1.05] md:text-[52px]">Assalamu alaikum, ich bin Elias</h1>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-[17px]">
             Ich habe finanzmuslim gegründet und betreibe es unabhängig. Hier erkläre ich, wie Muslime in
             Deutschland ihr Geld anlegen können, ohne Zinsen und ohne sich etwas schönzureden.

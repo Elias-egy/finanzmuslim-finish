@@ -153,7 +153,7 @@ describe("Verkaufsseite", () => {
 });
 
 describe("Chat", () => {
-  it("erste Frage wie im Original: Kopf mit Elias und „Hat 35 Depots und 54 Konten getestet“, Salam-Blase, „Was suchst du gerade?“, drei Antworten, Zurück", async () => {
+  it("erste Frage wie im Original: Kopf mit Elias und „Hat 35 Depots und 54 Konten getestet“, Gruß-Blase, „Was suchst du gerade?“, drei Antworten, Zurück", async () => {
     const { container } = zeige("/check?art=konto&schritt=fragen");
     expect(container.querySelector(".hc-chat-kopf")?.textContent).toContain("Elias");
     expect(container.querySelector(".hc-chat-kopf")?.textContent).toContain("Hat 35 Depots und 54 Konten getestet");
@@ -162,7 +162,7 @@ describe("Chat", () => {
     const blasen = container.querySelectorAll(".hc-chat .hc-sprech");
     expect(blasen).toHaveLength(2);
     expect(blasen[0].textContent).toBe(
-      "Salam! Ich habe 35 Depots und 54 Girokonten selbst getestet, um Muslimen zu helfen, und will dir nur das zeigen, was wirklich zu dir passt.",
+      "Assalamu alaikum! Ich habe 35 Depots und 54 Girokonten selbst getestet, um Muslimen zu helfen, und will dir nur das zeigen, was wirklich zu dir passt.",
     );
     expect(titel()).toBe("Was suchst du gerade?");
     expect([...container.querySelectorAll(".hc-wahlen .hc-wahl")].map((b) => b.textContent)).toEqual([

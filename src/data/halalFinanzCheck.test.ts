@@ -64,7 +64,7 @@ describe("Halal-Finanz-Check, zwei Arten auf einem Gerüst (RN8)", () => {
     expect(naechsteFrage({})).toBe("ziel");
     expect(FRAGEN.ziel.titel).toBe("Was suchst du gerade?");
     expect(FRAGEN.ziel.warum).toBe(
-      "Salam! Ich habe 35 Depots und 54 Girokonten selbst getestet, um Muslimen zu helfen, und will dir nur das zeigen, was wirklich zu dir passt.",
+      "Assalamu alaikum! Ich habe 35 Depots und 54 Girokonten selbst getestet, um Muslimen zu helfen, und will dir nur das zeigen, was wirklich zu dir passt.",
     );
     expect(FRAGEN.ziel.optionen.map((o) => o.titel)).toEqual(["Neues Bankkonto", "Depot zum Investieren", "Noch unsicher"]);
     expect(artVon({ ziel: "konto" })).toBe("konto");
@@ -187,8 +187,8 @@ describe("Halal-Finanz-Check, zwei Arten auf einem Gerüst (RN8)", () => {
     for (const f of Object.values(FRAGEN)) {
       expect(f.warum.length, f.id).toBeGreaterThan(10);
       expect(f.warum, f.id).not.toMatch(/–|—/);
-      // Ausrufezeichen nur im Gruß „Salam!“ der ersten Frage (Elias' Wortlaut RN8-06).
-      expect(f.warum.replace(/^Salam!/, ""), f.id).not.toMatch(/!/);
+      // Ausrufezeichen nur im Gruß „Assalamu alaikum!“ der ersten Frage (RN8-06, Gruß nach Regel 23.11. AG1-03).
+      expect(f.warum.replace(/^Assalamu alaikum!/, ""), f.id).not.toMatch(/!/);
     }
     expect(ANGEBOTE_GETESTET).toBe(89);
   });
