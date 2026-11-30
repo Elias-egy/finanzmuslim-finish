@@ -60,7 +60,6 @@ export const OFFENE_ANFRAGEN: ReadonlySet<string> = new Set([
   "raiffeisen-schweiz",
   "regiobank-solothurn",
   "santander",
-  "saxo-bank",
   "schaffhauser-kantonalbank",
   "schwyzer-kantonalbank",
   "sparkasse-schwyz",
