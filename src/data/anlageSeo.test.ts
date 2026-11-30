@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { halalAnlagen } from "./halalAnlagen";
-import { antwortSatz, faqFuer, fragtHalal, h1Text, kaufbarOhneZinsenRot, seoBeschreibung, seoTitel, verwandteAnlagen } from "./anlageSeo";
+import { antwortSatz, faqFuer, fragtHalal, frageH2, h1Text, nameVorn, kaufbarOhneZinsenRot, seoBeschreibung, seoTitel, verwandteAnlagen } from "./anlageSeo";
 import { NACHWEIS } from "./anlagenNachweis";
 import { ANLAGEN_KAUFBAR } from "./anlagenKaufbar";
 import { depotAnzeige } from "./anzeige/depot";
@@ -22,16 +22,36 @@ describe("Anlage-Detailseiten, SEO", () => {
     expect(titel.size).toBe(halalAnlagen.length);
   });
 
-  it("H1, Title und Meta tragen die Frage; nur Bitcoin (eigener Beitrag) und der BNP Islamic Fund (Nachweis nur von 2020) haben sie bewusst nicht", () => {
+  it("SEO90: Name vorn, „halal?“ dahinter; Krypto behält die Frage vorn; Bitcoin und BNP ohne Frage", () => {
     for (const a of halalAnlagen) {
       if (!fragtHalal(a)) {
         expect(["bitcoin", "bnp-paribas-islamic-fund-hilal-income-classic-c"]).toContain(a.slug);
+        expect(frageH2(a)).toBeNull();
         continue;
       }
-      expect(h1Text(a)).toBe(`Ist ${a.name} halal?`);
-      expect(seoTitel(a)).toContain("halal?");
-      expect(seoBeschreibung(a).startsWith("Ist ")).toBe(true);
+      if (!nameVorn(a)) {
+        expect(a.kategorie).toBe("krypto");
+        expect(h1Text(a)).toBe(`Ist ${a.name} halal?`);
+        expect(seoBeschreibung(a).startsWith("Ist ")).toBe(true);
+        expect(frageH2(a)).toBeNull();
+        continue;
+      }
+      const titel = seoTitel(a);
+      const nameImTitel = titel.split(": halal?")[0];
+      expect(titel, a.slug).toMatch(/^[^:]+: halal\?/);
+      expect(h1Text(a).toLowerCase().startsWith(nameImTitel.toLowerCase().replace(/ etf$/, "")) || h1Text(a).startsWith(nameImTitel.split(" ")[0]), a.slug).toBe(true);
+      expect(h1Text(a), a.slug).toMatch(/: Halal-Nachweis/);
+      expect(seoBeschreibung(a).startsWith(`${a.name}: halal?`) || seoBeschreibung(a).includes(": halal? Nachweis:"), a.slug).toBe(true);
+      expect(frageH2(a)).toBe(`Ist ${a.name} halal?`);
     }
+  });
+
+  it("SEO90: Elias' Beispiele beginnen mit dem gesuchten Namen", () => {
+    const silber = halalAnlagen.find((x) => x.slug === "wisdomtree-physical-silver")!;
+    const world = halalAnlagen.find((x) => x.slug === "ishares-msci-world-islamic")!;
+    expect(seoTitel(silber)).toBe("WisdomTree Physical Silver: halal? Kurs, Kosten, Nachweis");
+    expect(seoTitel(world)).toBe("iShares MSCI World Islamic ETF: halal? Kurs und Nachweis");
+    expect(h1Text(world)).toBe("iShares MSCI World Islamic ETF: Halal-Nachweis, Kosten und Kurs");
   });
 
   it("keine Gedankenstriche und kein eigenes Urteil im Antwortsatz", () => {

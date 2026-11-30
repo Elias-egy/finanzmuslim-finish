@@ -6,7 +6,7 @@ import { depotAnzeige } from "@/data/anzeige/depot";
 /**
  * Titel, H1, Meta, Antwortsatz, FAQ und Verknüpfungen der Anlage-Detailseiten (RN19).
  *
- * Warum: Wer sucht, tippt „ist <Name> halal“. Vorher stand auf keiner Detailseite diese Frage in Title, H1 oder Meta,
+ * Warum (RN19, seit SEO90 umgestellt, siehe SUCHNAME): Wer sucht, tippt „ist <Name> halal“. Vorher stand auf keiner Detailseite diese Frage in Title, H1 oder Meta,
  * nur „Kurs, Kosten und Halal-Einordnung“ hinter einem 90 Zeichen langen Namen. Alles hier kommt aus den Daten der
  * Anlage (`halalAnlagen.ts`, `anlagenNachweis.ts`, `anlagenKaufbar.ts`). Es steht kein eigenes Urteil darin: Der Satz
  * nennt, welchen Nachweis es gibt und wer ihn ausgestellt hat, und sagt, dass die Prüfstelle einstuft, nicht wir.
@@ -63,7 +63,38 @@ const kuerzen = (kandidaten: string[], min: number, max: number): string => {
   return [...kandidaten].filter((k) => k.length <= max).sort((x, y) => y.length - x.length)[0] ?? kandidaten[kandidaten.length - 1];
 };
 
-/** Title-Tag, unter 60 Zeichen. Beginnt wortgleich mit der H1. */
+/**
+ * SEO90 (30.11.2026, Elias: „Du musst wissen, was besser bei SEO ist … Da ist ja eben deine Kompetenz gefragt“,
+ * raw/2026-11-30-elias-seo90-01-anlagen-titel-kompetenz-setup-top-niveau.md): Title und H1 beginnen mit dem Namen in der
+ * Schreibweise mit den meisten Suchen (Ahrefs DE: wisdomtree physical silver 700, msci world islamic 400 usw.), direkt
+ * danach „halal?“. „Halal“ hinter einem Anbieternamen tippt kaum jemand (SUCHWOERTER.md Z. 145), darum gewinnt der Name
+ * die Suchen und „halal?“ den Klick unserer Leser. „Ist … halal?“ bleibt erste H2 und erste FAQ-Frage. Ausnahmen: Krypto
+ * (Allgemeinwort mit Kurs-Absicht, gewinnbar ist nur die Frage), Bitcoin (eigener Beitrag), BNP (Nachweis nur 2020).
+ * Bericht ~/.claude/handoffs/seo90-setup/a-anlagen-titel.md; Guide D4, D26, D49.
+ */
+const SUCHNAME: Record<string, string> = {
+  "ishares-msci-world-islamic": "iShares MSCI World Islamic ETF",
+  "ishares-msci-usa-islamic": "iShares MSCI USA Islamic ETF",
+  "ishares-usd-sukuk-ucits-etf": "iShares USD Sukuk ETF",
+  "royal-mint-responsibly-sourced-physical-gold": "Royal Mint Physical Gold",
+  "invesco-msci-acwi-islamic-m-series": "Invesco MSCI ACWI Islamic ETF",
+  "hanetf-saturna-al-kawthar-global-focused-equity": "HANetf Saturna Al-Kawthar ETF",
+  "franklin-shariah-technology-fund-a-acc-usd": "Franklin Shariah Technology Fund",
+  "hsbc-msci-emerging-markets-islamic-screened-capped": "HSBC MSCI Emerging Markets Islamic",
+  "invesco-dow-jones-islamic-global-developed-markets": "Invesco Dow Jones Islamic Global Developed",
+};
+
+/** Name in der H1, wo die gesuchte Schreibweise vom Datennamen abweicht. */
+const H1NAME: Record<string, string> = {
+  "ishares-msci-world-islamic": "iShares MSCI World Islamic ETF",
+  "ishares-msci-usa-islamic": "iShares MSCI USA Islamic ETF",
+  "royal-mint-responsibly-sourced-physical-gold": "Royal Mint Responsibly Sourced Physical Gold",
+};
+
+/** Name vorn, „halal?“ dahinter: alle Anlagen mit Frage außer Krypto. */
+export const nameVorn = (a: Anlage) => fragtHalal(a) && !istKrypto(a);
+
+/** Title-Tag, unter 60 Zeichen. Beginnt mit dem Namen wie die H1 (bei Krypto mit der Frage wie die H1). */
 export const seoTitel = (a: Anlage): string => {
   const n = a.name;
   const k = TITEL_NAME[a.slug] ?? n;
@@ -71,6 +102,17 @@ export const seoTitel = (a: Anlage): string => {
   if (!fragtHalal(a)) {
     const kandidaten = [`${n}: Kurs und Nachweis | finanzmuslim`, `${n}: Kurs und Nachweis`, `${k}: Kurs und Nachweis`];
     return kandidaten.find((x) => x.length <= 59) ?? kandidaten[kandidaten.length - 1];
+  }
+  if (nameVorn(a)) {
+    const s = SUCHNAME[a.slug] ?? n;
+    const kandidaten = [
+      `${s}: halal? Kurs, Kosten, Nachweis`,
+      `${s}: halal? Kurs und Nachweis`,
+      `${s}: halal? Kurs, Kosten`,
+      `${s}: halal? Nachweis`,
+      `${s}: halal?`,
+    ];
+    return kandidaten.find((t) => t.length <= 59) ?? kandidaten[kandidaten.length - 1];
   }
   const kandidaten = [
     `Ist ${n} halal? Nachweis und Kosten | finanzmuslim`,
@@ -129,23 +171,37 @@ export const seoBeschreibung = (a: Anlage): string => {
     );
   }
   const isin = a.isin ? `ISIN ${a.isin}` : "";
+  // SEO90: Meta möglichst 150 bis 160 Zeichen (Checkliste); die Zahl der Anbieter kommt aus anlagenKaufbar.ts und bleibt so aktuell.
+  const zahlAnbieter = a.isin ? (ANLAGEN_KAUFBAR[a.isin]?.kaufbar.length ?? 0) : 0;
+  const kaufbarText = zahlAnbieter > 1 ? `, kaufbar bei ${zahlAnbieter} Anbietern` : "";
   return kuerzen(
     [
-      `Ist ${n} halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}, Kursverlauf.`,
-      `Ist ${n} halal? Nachweis: ${nachweisKurz(a)}. ${isin} und ${kostenText(a)}.`,
-      `Ist ${n} halal? Nachweis: ${nachweisKurz(a)}. Dazu ISIN, Kosten und Kursverlauf.`,
-      `Ist ${n} halal? Nachweis: ${nachweisKurz(a)}. ${isin}.`,
-      `Ist ${n} halal? Nachweis: ${nachweisKurz(a)}.`,
-      `Ist ${TITEL_NAME[a.slug] ?? n} halal? Nachweis: ${nachweisKurz(a)}.`,
+      `${n}: halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}${kaufbarText}, Kurs in Euro.`,
+      `${n}: halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}${kaufbarText}.`,
+      `${n}: halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}, Kursverlauf.`,
+      `${n}: halal? Nachweis: ${nachweisKurz(a)}. ${isin} und ${kostenText(a)}.`,
+      `${n}: halal? Nachweis: ${nachweisKurz(a)}. Dazu ISIN, Kosten und Kursverlauf.`,
+      `${n}: halal? Nachweis: ${nachweisKurz(a)}. ${isin}.`,
+      `${n}: halal? Nachweis: ${nachweisKurz(a)}.`,
+      `${SUCHNAME[a.slug] ?? TITEL_NAME[a.slug] ?? n}: halal? Nachweis: ${nachweisKurz(a)}.`,
     ],
     120,
     160,
   );
 };
 
-/** Die H1: dieselbe Frage wie im Title. */
-export const h1Text = (a: Anlage): string =>
-  fragtHalal(a) ? `Ist ${a.name} halal?` : hatEigenenBeitrag(a) ? `${a.name}: Kurs und Sharia-Analyse` : `${a.name}: Kurs und Nachweis`;
+/** Die H1: beginnt wie der Title mit dem Namen (SEO90); Krypto behält die Frage. */
+export const h1Text = (a: Anlage): string => {
+  if (nameVorn(a)) {
+    const name = H1NAME[a.slug] ?? a.name;
+    const lang = `${name}: Halal-Nachweis, Kosten und Kurs`;
+    return lang.length <= 78 ? lang : `${name}: Halal-Nachweis und Kosten`;
+  }
+  return fragtHalal(a) ? `Ist ${a.name} halal?` : hatEigenenBeitrag(a) ? `${a.name}: Kurs und Sharia-Analyse` : `${a.name}: Kurs und Nachweis`;
+};
+
+/** Erste H2 über dem Antwortsatz, wo die H1 die Frage nicht selbst stellt (SEO90). */
+export const frageH2 = (a: Anlage): string | null => (nameVorn(a) ? `Ist ${a.name} halal?` : null);
 
 export type FaqEintrag = { q: string; a: string };
 

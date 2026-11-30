@@ -20,6 +20,7 @@ import {
   fragtHalal,
   hatEigenenBeitrag,
   h1Text,
+  frageH2,
   seoBeschreibung,
   seoTitel,
   verwandteAnlagen,
@@ -183,8 +184,12 @@ const AnlageDetail = () => {
             </div>
           </div>
 
+          {/* SEO90: Steht der Name vorn in der H1, stellt die erste H2 die Frage direkt über dem Antwortsatz. */}
+          {frageH2(anlage) && (
+            <h2 className="mt-6 text-[20px] font-bold leading-[1.2] text-foreground md:text-[24px]">{frageH2(anlage)}</h2>
+          )}
           {/* Kurze, belegte Antwort gleich unter der Frage (RN19): nur der Nachweis aus den Daten, kein eigenes Urteil. */}
-          <p className="mt-4 max-w-2xl text-[17px] leading-[1.5] text-foreground">
+          <p className={`${frageH2(anlage) ? "mt-2" : "mt-4"} max-w-2xl text-[17px] leading-[1.5] text-foreground`}>
             {antwortSatz(anlage)}
           </p>
           {hatEigenenBeitrag(anlage) && (
