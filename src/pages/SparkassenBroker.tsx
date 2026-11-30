@@ -1,48 +1,52 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import Seo from "@/components/Seo";
-import eliasCutout from "@/assets/elias-freigestellt.webp";
+import AnbieterLogo from "@/components/AnbieterLogo";
 import { DEPOTS_IM_VERGLEICH, NR1, NR2, SB_PFAD, SB_SRC, sbLink, type DepotSeite, type Merkmal } from "@/data/sparkassenBroker";
 import { ereignis } from "@/lib/messung";
 
 /**
- * /sparkassen-broker: „Meine Nummer 1: Sparkassen Broker“, darunter Smartbroker+ als Nummer 2 (Elias, DM2 30.11.2026,
- * Vault raw/2026-11-30-elias-dm2-02-antworten-runde1-und-unterseiten.md). Für DMs statt des ganzen Depot-Vergleichs.
- * Erster Schirm wie die Startseite („Es soll wie die Hauptseite aussehen, wo jetzt ein Broker“): Platte mit Titel,
- * Unterzeile, Foto von Elias, Knopf. Darunter die Gründe nach den Kriterien des Vergleichs (Halal, Kosten, Alltag), der
- * Knopf ein zweites Mal, die Anlagen als unscheinbare blaue Links zur Datenbank, dann die Nummer 2. Keine andere
- * Konkurrenz neben dem Knopf. Alle Werte aus `src/data/sparkassenBroker.ts`.
+ * /sparkassen-broker: kleine Brücken-Unterseite zum Verschicken, „Meine Nummer 1: Sparkassen Broker“, darunter
+ * Smartbroker+ als Nummer 2. Nicht im Hauptsystem: kein Link von der Seite, nicht in der Sitemap, noindex.
+ * Elias, 30.11.2026 (DM2): „Mach es doch wie meine alten Unterseiten. … das sieht ja Katastrophe aus mit dem Bild vorne.
+ * Das sieht ja aus wie meine Hauptseite. … eine kleine Unterseite wieder … was eigentlich die Brücke war, dass wir sie
+ * trotzdem haben zum Verschicken, auch wenn sie nicht im Hauptsystem ist. Aber dass man sie so formuliert, dass sie den
+ * Vorverkauf anständig macht, und dann halt die Nummer 2 noch zeigt.“
+ * Form wie die alte Brücke /dein-investmentstart/s-broker (Kopf mittig, Titel mit blauer zweiter Zeile, Anbieter-Schild,
+ * Knopf mit Werbe- und Risikozeile, Check-Karten), kein Foto, kein Video. Werte aus `src/data/sparkassenBroker.ts`.
  */
 
 const klick = (d: DepotSeite, stelle: string) =>
   ereignis("partner_klick", { anbieter: d.out, knopf: stelle, weg: "out", von: "sparkassen-broker" });
 
-const Knopf = ({ d, stelle, text }: { d: DepotSeite; stelle: string; text: string }) => (
-  <a
-    href={sbLink(d.out, stelle)}
-    rel="sponsored noopener"
-    onClick={() => klick(d, stelle)}
-    className="btn-spark h-14 w-full text-[18px] sm:w-full"
-    data-sb-knopf={stelle}
-  >
-    {text}*
-    <ArrowRight className="h-5 w-5" aria-hidden />
-  </a>
+/** Knopf wie der CtaBlock der alten Brücke: Werbezeile darüber, Risikozeile darunter. */
+const Knopf = ({ d, stelle, text, zeilen = true }: { d: DepotSeite; stelle: string; text: string; zeilen?: boolean }) => (
+  <div className="flex flex-col items-center gap-3">
+    {zeilen && <p className="text-[14px] leading-tight text-muted-foreground">Werbung/Affiliate-Link. Gleiche Konditionen, keine Mehrkosten.</p>}
+    <a
+      href={sbLink(d.out, stelle)}
+      rel="sponsored noopener"
+      onClick={() => klick(d, stelle)}
+      className="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg bg-primary px-8 py-4 text-[17px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover sm:w-auto sm:min-w-[380px] md:text-[18px]"
+      data-sb-knopf={stelle}
+    >
+      {text} →
+    </a>
+    {zeilen && <p className="text-[14px] leading-tight text-muted-foreground">Kapitalanlagen bergen Risiken.</p>}
+  </div>
 );
 
-/** Eine Gruppe von Gründen: Überschrift, darunter Zeilen mit grünem Haken, Wert fett rechts. */
-const Gruppe = ({ titel, zeilen }: { titel: string; zeilen: Merkmal[] }) => (
-  <div>
-    <h3 className="text-[18px] font-extrabold text-foreground">{titel}</h3>
-    <ul className="mt-2 divide-y divide-border rounded-lg border border-border bg-card">
+/** Eine Karte mit Haken je Zeile, Wert fett rechts. */
+const Karte = ({ titel, zeilen }: { titel: string; zeilen: Merkmal[] }) => (
+  <div className="card-surface p-5 md:p-6">
+    <h3 className="text-[17px] font-bold text-foreground">{titel}</h3>
+    <ul className="mt-2">
       {zeilen.map((z) => (
-        <li key={z.titel} className="flex items-start gap-3 px-4 py-3">
-          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gain text-white dark:text-[#0B0D12]">
-            <Check className="h-4 w-4" strokeWidth={3} aria-hidden />
-          </span>
-          <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3 text-[17px] leading-snug text-foreground">
+        <li key={z.titel} className="flex items-start gap-3 border-b border-border py-3 last:border-b-0">
+          <Check className="mt-0.5 h-5 w-5 shrink-0 text-gain" strokeWidth={3} aria-hidden />
+          <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3 text-[16px] leading-snug text-foreground">
             <span>{z.titel}</span>
-            <b className="text-right font-extrabold">{z.wert}</b>
+            <b className="text-right font-bold">{z.wert}</b>
           </span>
         </li>
       ))}
@@ -54,148 +58,132 @@ const SparkassenBroker = () => (
   <>
     <Seo
       title="Meine Nummer 1: Sparkassen Broker | finanzmuslim"
-      description={`Warum der S Broker meine Nummer 1 für Muslime ist: ${NR1.halal[0].wert} Islamic ETFs und Fonds, Sukuk, Gold, Depot ${NR1.kosten[0].wert}, Order ${NR1.order}. Dazu Smartbroker+ als Nummer 2.`}
+      description={`Warum der S Broker meine Nummer 1 ist: ohne Zinsen, ${NR1.halal[0].wert} Islamic ETFs und Fonds, Depot ${NR1.kosten[0].wert}, Order ${NR1.order}. Dazu Smartbroker+ als Nummer 2.`}
       path={SB_PFAD}
-      brotkrumen={[{ name: "Sparkassen Broker", path: SB_PFAD }]}
+      noindex
     />
     <main className="bg-background" data-seite="sparkassen-broker">
-      <div className="container space-y-10 py-4 md:space-y-14 md:py-6">
-        {/* 1. Erster Schirm wie die Startseite: Platte, Titel, Unterzeile, Foto, Knopf. */}
-        <section
-          className="relative flex flex-col overflow-hidden rounded-2xl bg-hero px-4 pb-6 pt-8 kurz:pt-6 md:rounded-lg md:bg-card md:px-10 md:py-12 lg:min-h-[480px] lg:justify-center lg:px-12"
-          data-sb-kopf
-        >
-          <div className="mx-auto w-full max-w-[1200px]">
-            <div className="max-w-[600px]">
-              <h1 className="text-[34px] font-bold leading-[1.1] tracking-tight text-foreground [text-wrap:balance] md:text-[56px] md:leading-[64px]">
-                Meine Nummer 1:
-                <br /> Sparkassen Broker
-              </h1>
-              <p className="mt-3 text-[17px] leading-[26px] text-muted-foreground [text-wrap:balance] md:mt-5 md:text-[22px] md:leading-[32px]">
-                Islamic ETFs, Sukuk und Gold, dein Guthaben ohne Zinsen. Depot und Sparplan kosten {NR1.kosten[0].wert}.
-              </p>
-              <div className="mt-4 flex items-end gap-3 md:mt-6">
-                <span className="pb-px text-[16px] font-semibold leading-none text-muted-foreground">bei</span>
-                <img src="/logos/sbroker.de.png" alt="S Broker" width={180} height={30} className="h-[26px] w-auto rounded dark:bg-white dark:px-1.5 md:h-[32px]" />
-              </div>
-
-              {/* Handy: Foto zwischen Logo und Knopf wie auf der Startseite, Name leise daneben. */}
-              <div className="relative mt-2 h-[200px] overflow-hidden kurz:h-[150px] [@media(max-height:600px)]:h-[110px] lg:hidden" aria-hidden>
-                <img src={eliasCutout} alt="" className="absolute left-[30%] top-[-12%] h-[230%] w-auto max-w-none -translate-x-1/2" loading="eager" />
-                <div className="absolute right-1 top-[42%] whitespace-nowrap">
-                  <p className="text-[14px] font-bold leading-5 text-foreground">Elias El-Gendy</p>
-                  <p className="text-[12px] leading-4 text-muted-foreground">{DEPOTS_IM_VERGLEICH} Depots verglichen</p>
-                </div>
-              </div>
-
-              <div className="relative z-10 mt-0 lg:mt-8 lg:max-w-[420px]">
-                <Knopf d={NR1} stelle={SB_SRC.kopf} text="Beim S Broker eröffnen" />
-              </div>
-            </div>
+      {/* Kopf wie die alte Brücke: mittig, Titel, Anbieter-Schild, Knopf. */}
+      <section className="container pb-8 pt-8 md:pb-12 md:pt-12" data-sb-kopf>
+        <div className="mx-auto max-w-[820px] text-center">
+          <h1 className="headline text-[30px] leading-[1.06] text-foreground sm:text-[38px] md:text-[46px]">
+            Meine Nummer 1:<br />
+            <span className="text-primary">der Sparkassen Broker.</span>
+          </h1>
+          <div className="mt-4 flex justify-center">
+            <p className="inline-flex items-center gap-2 rounded-lg border border-border bg-card py-1 pl-1 pr-4 text-[14px] font-semibold text-foreground md:text-[15px]">
+              <span className="-m-1 scale-[0.8]">
+                <AnbieterLogo name={NR1.name} domain={NR1.domain} />
+              </span>
+              bei {NR1.name}
+            </p>
           </div>
-
-          {/* Laptop: freigestelltes Foto rechts, bündig auf der Unterkante, Schild wie auf der Startseite. */}
-          <div className="pointer-events-none absolute bottom-0 right-6 hidden h-[calc(100%-32px)] max-h-[505px] w-[440px] max-w-[48%] lg:block xl:right-[calc((100%-1200px)/2)] xl:w-[500px]">
-            <div className="h-full w-full overflow-hidden">
-              <img src={eliasCutout} alt="" className="h-[calc(100%*1.45)] w-full object-cover object-top" loading="eager" />
-            </div>
-            <div className="absolute bottom-10 right-0 rounded-lg border border-border bg-card px-4 py-3">
-              <p className="text-[15px] font-bold text-foreground">Elias El-Gendy</p>
-              <p className="text-[13px] text-muted-foreground">{DEPOTS_IM_VERGLEICH} Depots verglichen</p>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. Warum die Nummer 1: die Kriterien des Depot-Vergleichs. */}
-        <section className="mx-auto w-full max-w-[720px]" data-sb-warum>
-          <h2 className="text-[28px] font-extrabold leading-tight text-foreground md:text-[36px]">Warum der S Broker meine Nummer 1 ist</h2>
-          <p className="mt-2 text-[18px] leading-snug text-foreground">
-            Gerade für kleine Beträge: Sparplan ab {NR1.sparplanAb} ohne Kosten, eine Order kostet {NR1.order}.
+          <p className="mx-auto mt-5 max-w-[560px] text-[17px] leading-snug text-foreground md:text-[19px]">
+            Ohne Zinsen, Islamic ETFs, Sukuk und Gold, Depot und Sparplan für {NR1.kosten[0].wert}. Gerade für kleine Beträge: Sparplan
+            ab {NR1.sparplanAb}, eine Order kostet {NR1.order}.
           </p>
+          <div className="mt-6">
+            <Knopf d={NR1} stelle={SB_SRC.kopf} text="Beim S Broker eröffnen" />
+          </div>
+        </div>
+      </section>
 
-          <div className="mt-5 rounded-lg border-2 border-gain/40 bg-gain-soft p-4" data-sb-zinsen>
-            <p className="text-[18px] font-extrabold text-foreground">Ohne Zinsen</p>
-            <p className="mt-1 text-[17px] leading-snug text-foreground">{NR1.zinsen}</p>
+      {/* Vorverkauf: die Kriterien des Depot-Vergleichs mit Haken. */}
+      <section className="bg-background py-10 md:py-14" data-sb-warum>
+        <div className="container max-w-[960px]">
+          <div className="text-center">
+            <h2 className="headline text-3xl md:text-4xl">Warum der S Broker meine Nummer 1 ist</h2>
+            <p className="mx-auto mt-3 max-w-xl text-[16px] text-muted-foreground md:text-[17px]">
+              Dieselben Kriterien wie in meinem Vergleich von {DEPOTS_IM_VERGLEICH} Depots.
+            </p>
           </div>
 
-          <div className="mt-6 grid gap-6">
-            <Gruppe titel="Halal-Anlagen" zeilen={NR1.halal} />
-            <Gruppe titel="Kosten" zeilen={NR1.kosten} />
-            <Gruppe titel="Alltag" zeilen={NR1.alltag} />
+          <div className="mx-auto mt-8 max-w-[720px] rounded-lg border-2 border-gain/40 bg-gain-soft p-5" data-sb-zinsen>
+            <p className="flex items-center gap-2 text-[17px] font-bold text-foreground">
+              <Check className="h-5 w-5 shrink-0 text-gain" strokeWidth={3} aria-hidden />
+              Ohne Zinsen nutzbar
+            </p>
+            <p className="mt-1 text-[16px] leading-snug text-foreground">{NR1.zinsen}</p>
           </div>
 
-          <p className="mt-6 text-[17px] leading-snug text-foreground">
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <Karte titel="Halal-Anlagen" zeilen={NR1.halal} />
+            <Karte titel="Kosten" zeilen={NR1.kosten} />
+          </div>
+          <div className="mt-4">
+            <Karte titel="Alltag" zeilen={NR1.alltag} />
+          </div>
+
+          <p className="mx-auto mt-6 max-w-[720px] text-center text-[16px] leading-snug text-foreground">
             <b>Schon ein Depot?</b> Der Depotübertrag innerhalb Deutschlands kostet nichts. Deine Anlagen ziehen um, wie sie sind.
           </p>
 
-          <div className="mt-6">
+          <div className="mt-8">
             <Knopf d={NR1} stelle={SB_SRC.warum} text="Beim S Broker eröffnen" />
           </div>
 
-          {/* Für alle, die es genau wissen wollen: die Anlagen unscheinbar als blaue Links zur Datenbank. */}
-          <details className="group mt-6" data-sb-anlagen>
-            <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-1 text-[16px] font-semibold text-primary">
-              Alle {NR1.anlagen.length} Halal-Anlagen beim S Broker
-              <ArrowRight className="h-4 w-4 transition-transform group-open:rotate-90" aria-hidden />
+          {/* Für alle, die es genau wissen wollen: unscheinbar, ein Klick führt zur Datenbank. */}
+          <details className="group mx-auto mt-8 max-w-[720px] card-surface p-5 md:p-6" data-sb-anlagen>
+            <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 text-[17px] font-bold text-foreground">
+              Diese {NR1.anlagen.length} Halal-Anlagen gibt es beim S Broker
+              <span className="text-primary transition-transform group-open:rotate-180" aria-hidden>
+                ↓
+              </span>
             </summary>
-            <ul className="mt-2 space-y-1.5 text-[15px] leading-snug">
+            <div className="mt-3 flex flex-wrap gap-2">
               {NR1.anlagen.map((a) => (
-                <li key={a.slug}>
-                  <Link to={`/halal-anlagen/${a.slug}`} className="text-primary underline-offset-4 hover:underline">
-                    {a.name}
-                  </Link>
-                </li>
+                <Link
+                  key={a.slug}
+                  to={`/halal-anlagen/${a.slug}`}
+                  className="rounded-lg border border-border bg-card px-3 py-1.5 text-[14px] text-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  {a.name}
+                </Link>
               ))}
-            </ul>
+            </div>
           </details>
-        </section>
+        </div>
+      </section>
 
-        {/* 3. Die Nummer 2. */}
-        <section className="mx-auto w-full max-w-[720px]" data-sb-nr2>
-          <h2 className="text-[26px] font-extrabold leading-tight text-foreground md:text-[32px]">Meine Nummer 2: Smartbroker+</h2>
-          <div className="mt-4 rounded-lg border border-border bg-card p-4 md:p-6">
-            <img
-              src="/bilder/logos/smartbroker-plus-wortmarke.svg"
-              alt="Smartbroker+"
-              width={210}
-              height={25}
-              className="h-[22px] w-auto rounded dark:box-content dark:bg-white dark:px-1.5 dark:py-1"
-            />
-            <p className="mt-3 text-[17px] leading-snug text-foreground">
-              Alle {NR2.halal[1].wert.split(" von ")[1]} Sukuk, Sparplan schon ab {NR2.sparplanAb}.
-            </p>
-            <ul className="mt-3 grid gap-x-6 gap-y-2 text-[16px] leading-snug text-foreground sm:grid-cols-2">
+      {/* Die Nummer 2, klein. */}
+      <section className="bg-background pb-10 md:pb-14" data-sb-nr2>
+        <div className="container max-w-[720px]">
+          <div className="card-surface p-5 md:p-6">
+            <div className="flex items-center gap-3">
+              <AnbieterLogo name={NR2.name} domain={NR2.domain} />
+              <h2 className="text-[20px] font-bold leading-tight text-foreground md:text-[22px]">Meine Nummer 2: {NR2.name}</h2>
+            </div>
+            <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-[15px] leading-snug text-foreground sm:grid-cols-2">
               {[...NR2.halal, ...NR2.kosten].map((z) => (
                 <li key={z.titel} className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-gain" strokeWidth={3} aria-hidden />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-gain" strokeWidth={3} aria-hidden />
                   <span>
                     {z.titel}: <b>{z.wert}</b>
                   </span>
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-[16px] leading-snug text-foreground">{NR2.zinsen}</p>
+            <p className="mt-3 text-[15px] leading-snug text-foreground">{NR2.zinsen}</p>
             <div className="mt-4">
-              <Knopf d={NR2} stelle={SB_SRC.nr2} text="Bei Smartbroker+ eröffnen" />
+              <Knopf d={NR2} stelle={SB_SRC.nr2} text="Bei Smartbroker+ eröffnen" zeilen={false} />
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 4. Wer alles sehen will, und der Hinweis zu den Links. */}
-        <section className="mx-auto w-full max-w-[720px] pb-8" data-sb-ende>
-          <Link
-            to={`/vergleich/depot?src=${SB_SRC.vergleich}`}
-            className="inline-flex min-h-[44px] items-center gap-1 text-[16px] font-semibold text-primary hover:underline"
-          >
-            Alle {DEPOTS_IM_VERGLEICH} Depots im Vergleich
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-          <p className="mt-4 text-[14px] leading-snug text-foreground/80" data-werbehinweis>
-            * Werbung: Eröffnest du über meinen Link ein Depot, bekomme ich eine Provision, für dich ohne Mehrkosten. Keine
-            Anlageberatung. Zahlen aus meinem Depot-Vergleich. Investieren birgt Verlustrisiken.
+      {/* Schluss wie die alte Brücke: noch einmal der Knopf, dann der Hinweis. */}
+      <section className="border-t border-border bg-background py-10 md:py-14" data-sb-ende>
+        <div className="container max-w-2xl text-center">
+          <h2 className="headline text-2xl md:text-3xl">Bereit? Dann jetzt, in einem Rutsch.</h2>
+          <div className="mt-6">
+            <Knopf d={NR1} stelle={SB_SRC.ende} text="Beim S Broker eröffnen" />
+          </div>
+          <p className="mt-8 text-[13px] leading-relaxed text-muted-foreground" data-werbehinweis>
+            Keine Anlageberatung. Diese Seite enthält Werbung/Affiliate-Links zu S Broker und Smartbroker+. Zahlen aus meinem
+            Depot-Vergleich. <Link to="/wie-ich-geld-verdiene" className="underline underline-offset-2">Wie ich Geld verdiene</Link>
           </p>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   </>
 );

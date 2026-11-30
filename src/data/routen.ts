@@ -86,8 +86,6 @@ export const festeRouten: Route[] = [
   { pfad: "/vergleich/screening-apps", quelle: ["src/pages/VergleichScreener.tsx", "src/data/screenerVergleich.ts"], changefreq: "monthly", prioritaet: "0.9" },
   { pfad: "/vergleich/steuersoftware", quelle: ["src/pages/VergleichSteuersoftware.tsx", "src/data/steuersoftwareVergleich.ts"], changefreq: "monthly", prioritaet: "0.9" },
   { pfad: "/vergleich/edelmetalle", quelle: ["src/pages/VergleichEdelmetalle.tsx", "src/data/edelmetallVergleich.ts"], changefreq: "monthly", prioritaet: "0.9" },
-  // DM2 (30.11.2026): Unterseite „Meine Nummer 1: Sparkassen Broker“ für DMs, Nummer 2 Smartbroker+.
-  { pfad: "/sparkassen-broker", quelle: ["src/pages/SparkassenBroker.tsx", "src/data/sparkassenBroker.ts"], changefreq: "monthly", prioritaet: "0.7" },
   { pfad: "/vergleiche/methodik", quelle: ["src/pages/VergleichMethodik.tsx", "src/lib/bewertung.ts"], changefreq: "monthly", prioritaet: "0.6" },
 
   { pfad: "/rechner", quelle: ["src/pages/Rechner.tsx"], changefreq: "monthly", prioritaet: "0.7" },
@@ -219,6 +217,8 @@ export const nichtIndexiert: string[] = [
   // Halal-Finanz-Check (RN5, RN7): Ziel fast jedes Knopfs der Seite. Ohne eigene Datei antwortete der Hoster mit 404,
   // nur das Skript der Fehlerseite zeigte die Seite doch. Jetzt vorgerendert mit noindex (RN19).
   "/check",
+  // DM2 (30.11.2026): Brücke „Meine Nummer 1: Sparkassen Broker“ zum Verschicken in DMs, nicht im Hauptsystem.
+  "/sparkassen-broker",
   // Freebie „Halal-Anlagen-Liste“ (nur für Instagram, Elias SEO19: „Freebies müssen nicht SEO-optimiert sein“) trug „Halal Anlagen
   // Liste“ im Title und teilte sich mit der Datenbank dieselben Suchen (Search Console 90 Tage: 154 Einblendungen dort,
   // 287 auf /halal-anlagen, beide auf Position 40 bis 90). Seitenkarte: Datenbank ist die Seite, die Vorlage der Trichter, bei Google aus (RN19).
@@ -322,6 +322,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/reinigungsrechner", grund: "Weiterleitung auf /bereinigungsrechner, seit 05.09.2026 umbenannt" },
   { pfad: "/out/:kurzname", grund: "Partner-Weiterleitung, gehört nicht in den Index" },
   { pfad: "/weiter/:kurzname", grund: "Partner-Weiterleitung für Knöpfe, die Werbeblocker sonst verstecken" },
+  { pfad: "/sparkassen-broker", grund: "Brücke zum Verschicken in DMs (DM2), nicht im Hauptsystem, setzt noindex" },
   { pfad: "/depot-nummer-1", grund: "Weiterleitung auf die Nummer 1 des Depot-Vergleichs (Guides), gehört nicht in den Index" },
   { pfad: "/vorlagen/halal-anlagen", grund: "Freebie-Liste nur für Instagram, nimmt der Datenbank /halal-anlagen die Suchen weg, setzt noindex (RN19)" },
   { pfad: BF_TEASER_PFAD, grund: "Freebie zum Video 26 boykottfreie Halal-Aktien, nur ueber den Link aus dem Video, setzt noindex (RN20)" },

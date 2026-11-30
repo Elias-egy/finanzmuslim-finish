@@ -18,12 +18,12 @@ import { zinsHinweis } from "@/data/zinsHinweise";
 
 export const SB_PFAD = "/sparkassen-broker";
 
-/** Kennungen der Stellen (`src/lib/attribution.ts`): Knopf oben, Knopf nach den Gründen, Nummer 2, Link zum Vergleich. */
+/** Kennungen der Stellen (`src/lib/attribution.ts`): Knopf oben, Knopf nach den Gründen, Nummer 2, Knopf am Schluss. */
 export const SB_SRC = {
   kopf: "sbkopf",
   warum: "sbwarum",
   nr2: "sbnr2",
-  vergleich: "sballe",
+  ende: "sbende",
 } as const;
 
 export type Merkmal = { titel: string; wert: string };

@@ -168,7 +168,7 @@ export const VALID_SRC = [
   "sbkopf",
   "sbwarum",
   "sbnr2",
-  "sballe",
+  "sbende",
 ] as const;
 
 /**
