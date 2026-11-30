@@ -15,6 +15,12 @@ import { depotAnzeige } from "@/data/anzeige/depot";
 import { anlagenMitLink } from "@/data/brokerStart";
 import { kostenKurz } from "@/data/kostenKurz";
 import { zinsHinweis } from "@/data/zinsHinweise";
+import { DEPOT_FINANZ_MAX } from "@/data/brokerVergleich";
+import { noteWort, noteZahl } from "@/components/vergleich/vergleichTypen";
+import { werteAus } from "@/lib/vergleichAssistent";
+
+/** Reihenfolge und Noten genau wie im Depot-Vergleich (dieselbe Rechnung wie depotTop3.ts). */
+const ERGEBNIS = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] });
 
 export const SB_PFAD = "/sparkassen-broker";
 
@@ -43,6 +49,10 @@ export type DepotSeite = {
   /** Für die Kurzzeilen: Sparplan ab, Order. */
   sparplanAb: string;
   order: string;
+  /** Platz im Depot-Vergleich, Note als Zahl (für die Sterne) und als Text wie im Vergleich. */
+  platz: number;
+  noteWert: number | null;
+  note: string;
 };
 
 const eur = (s: string) => s.replace(/(\d)\s?€/g, "$1 €");
@@ -55,6 +65,7 @@ const seite = (id: string, out: string): DepotSeite => {
   const w = a.werte as Record<string, unknown>;
   const text = (k: string) => String(w[k] ?? "");
   const zinsen = zinsHinweis("depot", a);
+  const noteWert = ERGEBNIS.passt.find((t) => t.anbieter.id === id)?.note?.gesamt ?? null;
   if (w.zinsfreiAbStart !== "gut" || !zinsen) throw new Error(`Ohne Beleg „ohne Zinsen“: ${id}`);
   const sparplanAb = eur(text("sparrate").match(/^([\d.,]+\s?€)/)?.[1] ?? "");
   const order = eur(kostenKurz(id, "orderkosten") ?? text("orderkosten"));
@@ -93,12 +104,33 @@ const seite = (id: string, out: string): DepotSeite => {
     anlagen: anlagenMitLink(id),
     sparplanAb,
     order,
+    platz: ERGEBNIS.passt.findIndex((t) => t.anbieter.id === id) + 1,
+    noteWert,
+    note: `${noteWort(noteWert)} (${noteZahl(noteWert)})`,
   };
 };
 
 export const NR1 = seite("s-broker-direkt-depot", "s-broker");
 export const NR2 = seite("smartbroker-plus-depot", "smartbroker");
 export const DEPOTS_IM_VERGLEICH = depotAnzeige.length;
+
+/** Vier Punkte mit Haken im Kopf, nur aus den Werten oben. */
+export const NR1_KURZ = [
+  "Ohne Zinsen nutzbar",
+  `${NR1.halal[0].wert} Islamic ETFs und Fonds, ${NR1.halal[2].wert} Gold und Silber`,
+  `Depot ${NR1.kosten[0].wert}, Sparplan ab ${NR1.sparplanAb} ohne Kosten`,
+  `Eine Order kostet ${NR1.order}`,
+];
+
+/**
+ * Drei Schritte. Die alte Brücke /dein-investmentstart/s-broker hat keine Schritte; Schritt 1 und 3 stehen wortgleich im
+ * Depot-Vergleich unter „So eröffnest du dein Depot“ (Schritt 2 und 4), Schritt 2 ist der Zins-Satz des S Broker von oben.
+ */
+export const NR1_SCHRITTE: { titel: string; text: string }[] = [
+  { titel: "Antrag ausfüllen", text: "Fülle den Antrag aus und bestätige deinen Ausweis per Video oder online." },
+  { titel: "Ohne Zinsen bleiben", text: NR1.zinsen },
+  { titel: "Sparplan einrichten", text: "Überweise Geld auf dein Verrechnungskonto und richte deinen Sparplan ein." },
+];
 
 /** Link wie im Broker-Freebie: Partnerweg des Vergleichs plus Kennung der Stelle. */
 export const sbLink = (out: string, src: string) => `/out/${out}?src=${src}`;
