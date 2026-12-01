@@ -538,6 +538,9 @@ const AutoKaufenOhneZinsen = () => {
                       Ohne Zinsen kommst du auf drei Wegen an ein Auto: bar bezahlen, in Raten direkt beim Händler ohne Bank oder über Murabaha, wenn der Anbieter
                       das Auto wirklich besitzt. Alle drei stehen unten Schritt für Schritt.
                     </p>
+                    <p>
+                      Für den ersten Weg sparst du vorher an. Wo deine Ersparnisse bis dahin wachsen können, siehst du unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
+                    </p>
 
                     <Frage>Beim Händler liegen mehrere Angebote auf dem Tisch. Welches davon ist überhaupt eine Frage?</Frage>
                     <p>
@@ -941,6 +944,10 @@ const AutoKaufenOhneZinsen = () => {
                       ]}
                     />
                     <p>
+                      Wann du den Kaufpreis zusammen hast, rechnet der <TL to="/sparzielrechner">Sparzielrechner</TL> aus: Kaufpreis und Betrag im
+                      Monat eingeben, dann siehst du, wann du am Ziel bist.
+                    </p>
+                    <p>
                       Bis du genug gespart hast, kannst du das Geld halal anlegen. Welche Depots dafür passen, siehst du unter{" "}
                       <Link to="/vergleich/depot" className="font-medium text-primary underline underline-offset-2 hover:no-underline">
                         {ANKER_VERGLEICH["/vergleich/depot"]}
@@ -955,7 +962,7 @@ const AutoKaufenOhneZinsen = () => {
                   etikett="Rechner"
                   titel="Was kostet der Autokredit?"
                   text="Rechne aus, wie viel Zinsen in der Rate stecken. Danach siehst du, wie schnell du stattdessen sparst."
-                  ziel="/zinsrechner-kredit"
+                  ziel="/kreditkostenrechner"
                   knopf="Zum Kreditkostenrechner"
                 />
 

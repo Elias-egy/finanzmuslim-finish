@@ -245,7 +245,15 @@ const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
   },
   { lead: "Pflicht ist ausgenommen.", text: "Krankenkasse, Kfz-Haftpflicht und vorgeschriebene Berufsversicherungen schließt du ab, weil du keine Wahl hast." },
   { lead: "Freiwillig nur in einer Notlage.", text: "Die Vollkasko ist nie eine, bei der Teilkasko kann es eine sein. Das klärst du mit einem Gelehrten." },
-  { lead: "Ersparnisse gehören dir.", text: "Was du sonst als Beitrag zahlst, legst du halal an. Der Rechner weiter unten zeigt, was daraus wird." },
+  {
+    lead: "Ersparnisse gehören dir.",
+    text: (
+      <>
+        Was du sonst als Beitrag zahlst, legst du halal an. Der Rechner weiter unten zeigt, was daraus wird. Wo du das anlegst, siehst du
+        unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
+      </>
+    ),
+  },
 ];
 
 const FRAGEN: { frage: string; antwort: string }[] = [

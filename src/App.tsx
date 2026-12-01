@@ -186,8 +186,7 @@ const App = () => (
             <Route path="/inflationsrechner" element={<Inflationsrechner />} />
             <Route path="/bereinigungsrechner" element={<Bereinigungsrechner />} />
             <Route path="/auswanderungsrechner" element={<Auswanderungsrechner />} />
-            <Route path="/zinsrechner-kredit" element={<Kreditkostenrechner />} />
-            <Route path="/kreditkostenrechner" element={<AlteAdresse />} />
+            <Route path="/kreditkostenrechner" element={<Kreditkostenrechner />} />
             <Route path="/budgetrechner" element={<Budgetrechner />} />
             <Route path="/sparzielrechner" element={<Sparzielrechner />} />
             <Route path="/zakat-rechner" element={<Zakatrechner />} />

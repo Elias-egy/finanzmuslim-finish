@@ -139,7 +139,7 @@ const Sparzielrechner = () => (
       }
       weitereRechner={[
         { name: "Budgetrechner", desc: "wie viel im Monat wirklich frei ist.", to: "/budgetrechner" },
-        { name: "Zinsrechner Kredit", desc: "was der Kredit statt des Sparens kosten würde.", to: "/zinsrechner-kredit" },
+        { name: "Kreditkostenrechner", desc: "was der Kredit statt des Sparens kosten würde.", to: "/kreditkostenrechner" },
         { name: "Zakat-Rechner", desc: "was einmal im Jahr auf das Ersparte fällt.", to: "/zakat-rechner" },
       ]}
     >

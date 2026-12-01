@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ChevronDown } from "lucide-react";
 import Seo from "@/components/Seo";
+import { kursFuerKrypto, kursStand, renditeText } from "@/lib/kurse";
 import eliasPortrait from "@/assets/elias-autor.webp";
 import { PLATZ1 } from "@/lib/polster";
 import { etfListe, etfsBei } from "@/data/halalEtfListe";
@@ -23,6 +24,7 @@ import {
   PROFILE,
   Seitenleiste,
   SITE,
+  Tabelle,
   Text,
   TL,
   useAktiv,
@@ -37,6 +39,9 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
  * und der Sharia-Analyse des Shariyah Review Bureau (shariyah.net, gelesen 01.12.2026); auf der Seite ohne Gelehrtennamen.
  * Begleitdatei docs/blog/pruefer-seo93/ist-bitcoin-halal.txt.belege.md. Werbung nur Depot (Regelbuch seo-und-blog Nie:
  * „Keine Werbung für Krypto und Prüf-Apps“).
+ * SEO94 (h6, 01.12.2026): 11 Ersatzsätze des Halal-Prüfers wortgleich (~/.claude/handoffs/seo93-pruefberichte/halal-ist-bitcoin-halal.md),
+ * Seiten-Prüfer M1 (eigene Zahl aus src/data/kurse.json im Einstieg und als Tabelle), M2 (Gelehrte als Tabelle, kürzer), S1, S2, S3, S5, S8, S9, S10;
+ * Nebenwörter „ist bitcoin haram“ (60) und „ist krypto haram“ (50) als H2 (h4-chance-je-seite.md).
  */
 
 const PFAD = "/blog/ist-bitcoin-halal";
@@ -59,13 +64,13 @@ const ABSCHNITTE: Abschnitt[] = [
   /** Überschrift der Karten-Reihe (bausteine KartenReihe, id kurzer-vergleich), darum nur im Inhaltsverzeichnis. */
   { id: "kurzer-vergleich", titel: "3 Arten von Krypto auf einen Blick", leiste: true, kurz: "3 Arten von Krypto" },
   { id: "das-wichtigste", titel: "Das Wichtigste", leiste: true },
-  { id: "uebersicht", titel: "Ist Bitcoin haram? Die Übersicht", leiste: true, kurz: "Was geht, was nicht" },
-  { id: "wer-sagt-was", titel: "Ist Krypto haram? Wer erlaubt, wer verbietet", leiste: true, kurz: "Wer erlaubt, wer verbietet" },
-  { id: "waehrung-oder-ware", titel: "Ist Bitcoin eine Währung oder eine Ware?", leiste: true, kurz: "Währung oder Ware" },
-  { id: "argumente", titel: "Ist Krypto halal? Welche Argumente zählen", leiste: true, kurz: "Welche Argumente zählen" },
+  { id: "uebersicht", titel: "Ist Bitcoin haram?", leiste: true, kurz: "Was geht, was nicht" },
+  { id: "wer-sagt-was", titel: "Ist Krypto haram?", leiste: true, kurz: "Wer erlaubt, wer verbietet" },
+  { id: "waehrung-oder-ware", titel: "Ist Bitcoin eine Währung?", leiste: true, kurz: "Währung oder Ware" },
+  { id: "argumente", titel: "Ist Krypto halal?", leiste: true, kurz: "Welche Argumente zählen" },
   { id: "wenn-du-kaufst", titel: "Wenn du Bitcoin kaufen willst", leiste: true, kurz: "Wenn du kaufen willst" },
   { id: "haeufige-fragen", titel: "Häufige Fragen", leiste: true },
-  { id: "naechster-schritt", titel: "Dein nächster Schritt: das passende Depot" },
+  { id: "naechster-schritt", titel: "Dein nächster Schritt" },
 ];
 const titelVon = (id: string) => ABSCHNITTE.find((a) => a.id === id)!.titel;
 const LEISTE = ABSCHNITTE.filter((a) => a.leiste);
@@ -77,16 +82,8 @@ const Ueber = ({ id }: { id: string }) => <H2 id={id}>{titelVon(id)}</H2>;
 
 type Ton = "gruen" | "gelb" | "rot";
 
-/** Drei Arten von Krypto (ilmCast Ep. 17, 00:49:31 bis 00:53:16), Etiketten nach C6. */
+/** Drei Arten von Krypto (ilmCast Ep. 17, 00:49:31 bis 00:53:16), Etiketten nach C6. Reihenfolge nach Seiten-Prüfer S3: was der Leser sucht zuerst. */
 const ARTEN: { art: string; marke: string; ton: Ton; was: string; warum: string; ziel: string }[] = [
-  {
-    art: "Digitales Zentralbankgeld",
-    marke: "klar erlaubt",
-    ton: "gruen",
-    was: "Ein digitaler Euro oder Dollar, ausgegeben von einer Zentralbank",
-    warum: "Der Staat steht für den Wert, also gelten die Regeln für Geld.",
-    ziel: "waehrung-oder-ware",
-  },
   {
     art: "Bitcoin und Ether",
     marke: "je nach Gelehrtem",
@@ -103,6 +100,14 @@ const ARTEN: { art: string; marke: string; ton: Ton; was: string; warum: string;
     warum: "Eine Wette auf die Nachfrage. Der eine gewinnt, was der andere verliert.",
     ziel: "uebersicht",
   },
+  {
+    art: "Digitales Zentralbankgeld",
+    marke: "klar erlaubt",
+    ton: "gruen",
+    was: "Ein digitaler Euro oder Dollar, ausgegeben von einer Zentralbank",
+    warum: "Der Staat steht für den Wert, also gelten die Regeln für Geld.",
+    ziel: "waehrung-oder-ware",
+  },
 ];
 
 /** Was du mit Bitcoin machst. Einordnung je Zeile aus der Begleitdatei (ilmCast Ep. 17). */
@@ -117,7 +122,7 @@ const TUN: { tun: string; marke: string; ton: Ton; warum: string }[] = [
     tun: "Mit Hebel handeln",
     marke: "fällt weg",
     ton: "rot",
-    warum: "Der Hebel ist ein Darlehen vom Broker. Die Gelehrten sind sich einig, dass er haram ist.",
+    warum: "Der Hebel ist ein Darlehen vom Broker. Ein Gelehrter nennt das haram, egal in welcher Form. Beim Devisenhandel spricht er sogar von Einstimmigkeit der Gelehrten.",
   },
   {
     tun: "CFDs auf den Bitcoin-Kurs",
@@ -150,43 +155,88 @@ const ANBIETER = DREIER.map((d) => ({
 }));
 
 const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
-  { lead: "Für Bitcoin gibt es eine Sharia-Analyse.", text: "Ein Prüfbüro aus Bahrain hat nichts gefunden, was gegen die Scharia spricht." },
+  {
+    lead: "Für Bitcoin gibt es eine Sharia-Analyse.",
+    text: "Drei Gelehrte eines Prüfbüros aus Bahrain haben nach ihren eigenen Maßstäben nichts gefunden, was gegen die Scharia spricht.",
+  },
   { lead: "Die Gelehrten sind trotzdem uneins.", text: "Manche erlauben Bitcoin, einige Fatwa-Räte verbieten es." },
   { lead: "Die Schwankung ist kein Grund.", text: "Etwas Erlaubtes kann genauso schwanken wie etwas Verbotenes." },
-  { lead: "Hebel und Meme-Coins fallen weg.", text: "Den Hebel sehen alle Gelehrten als haram, Meme-Coins gelten als Wette." },
-  { lead: "Erst das Depot, dann Krypto.", text: "Krypto schwankt am stärksten. Fang mit einem Sparplan an und misch Bitcoin höchstens dazu." },
+  { lead: "Hebel und Meme-Coins fallen weg.", text: "Den Hebel nennt ein Gelehrter haram, weil der Broker dir Geld leiht. Meme-Coins sieht er als Wette." },
+  {
+    lead: "Erst das Depot, dann Krypto.",
+    text: (
+      <>
+        Krypto schwankt am stärksten. Fang mit einem Sparplan an und misch Bitcoin höchstens dazu. Welche Depots dafür passen, siehst du unter{" "}
+        <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
+      </>
+    ),
+  },
 ];
 
-const FRAGEN: { frage: string; antwort: string }[] = [
+/** `link` erscheint nur auf der Seite hinter der Antwort, das Schema bleibt reiner Text (Seiten-Prüfer S8). */
+const FRAGEN: { frage: string; antwort: string; link?: { to: string; text: string } }[] = [
   {
     frage: "Ist Bitcoin halal oder haram?",
     antwort:
-      "Beides wird vertreten. Eine Sharia-Analyse aus Bahrain findet keinen Einwand gegen Bitcoin, einige Fatwa-Räte verbieten es. Andere Gelehrte zählen es zu den zweifelhaften Dingen, solange kein großes Gremium entschieden hat.",
+      "Beides wird vertreten. Eine Sharia-Analyse aus Bahrain findet keinen Einwand gegen Bitcoin, einige Fatwa-Räte verbieten es. Ein Gelehrter zählt es zu den zweifelhaften Dingen, bis ein großes Gremium endgültig entschieden hat.",
   },
   {
     frage: "Ist Krypto verboten?",
     antwort:
-      "Nicht überall. Fatwa-Räte in einigen Ländern, etwa in Ägypten und der Türkei, haben Krypto verboten. Das große internationale Fiqh-Gremium hat sich noch nicht geäußert.",
+      "Nicht nach allen Gelehrten. Fatwa-Räte in einigen Ländern, etwa in Ägypten und der Türkei, haben Krypto verboten. Das große internationale Fiqh-Gremium hatte sich nach Aussage eines Gelehrten (Stand Januar 2026) noch nicht dazu geäußert.",
   },
   {
     frage: "Ist Ethereum halal?",
     antwort:
-      "Ether steht in derselben Gruppe wie Bitcoin. Dasselbe Prüfbüro aus Bahrain hat auch Ethereum geprüft und keinen Einwand gefunden, die Gelehrten sind sich aber genauso uneins.",
+      "Ether steht in derselben Gruppe wie Bitcoin. Die Gelehrten desselben Prüfbüros aus Bahrain haben auch Ethereum geprüft und nach ihren Maßstäben keinen Einwand gefunden. Unter Gelehrten ist die Frage aber genauso offen.",
   },
   {
     frage: "Sind Meme-Coins halal?",
     antwort:
-      "Nein. Hinter ihnen steht kein Projekt, der Preis hängt nur daran, ob nach dir noch jemand kauft. Die Gelehrten sehen das als Wette und damit als haram.",
+      "Nein. Hinter ihnen steht kein Projekt, der Preis hängt nur daran, ob nach dir noch jemand kauft. Ein Gelehrter nennt das eine Wette, bei der die einen durch den Verlust der anderen gewinnen, und damit haram. Nach seinen Worten nennen die Gelehrten Meme-Coins generell haram.",
   },
   {
     frage: "Ist Bitcoin eine Aktie?",
     antwort:
       "Nein. Mit einer Aktie kaufst du einen Teil einer Firma, hinter Bitcoin steht keine Firma. Wann Aktien halal sind, steht im Beitrag Sind Aktien haram.",
+    link: { to: "/blog/sind-aktien-haram", text: "Sind Aktien haram?" },
   },
   {
     frage: "Muss ich auf Bitcoin Zakat zahlen?",
     antwort:
-      "Ja. Krypto zählt zur Zakat, mit 2,5 Prozent, egal ob man Bitcoin als Währung oder als Ware sieht. Fällig wird sie, wenn dein Vermögen ein volles Mondjahr über dem Nisab liegt.",
+      "Ja. Krypto zählt zur Zakat, mit 2,5 Prozent, egal ob man Bitcoin als Währung oder als Ware sieht.",
+    link: { to: "/blog/zakat-auf-aktien-etf-krypto", text: "Zakat auf Krypto" },
+  },
+];
+
+/** Seiten-Prüfer M1: eigene Zahl statt erfundener Szene. Bitcoin in Euro aus src/data/kurse.json (Yahoo Finance), zur Bauzeit gerechnet
+ *  wie beispielWert() in IstLeasingHaram.tsx. 500 € vor einem Jahr, heute auf 10 € gerundet. */
+const BTC = kursFuerKrypto("Bitcoin");
+const BTC_500 = BTC?.r1j != null ? `${(Math.round((500 * (1 + BTC.r1j / 100)) / 10) * 10).toLocaleString("de-DE")} €` : null;
+
+/** Vier Stimmen zu Bitcoin, je Zeile wortgleich die Sätze aus dem Halal-Prüfbericht SEO93 (Seiten-Prüfer M2: Tabelle statt Fließtext). */
+const STIMMEN: { wer: string; wie: string; warum: string }[] = [
+  {
+    wer: "Shariyah Review Bureau, Bahrain",
+    wie: "kein Einwand",
+    warum:
+      "Drei Gelehrte für das Shariyah Review Bureau aus Bahrain haben Bitcoin geprüft und nach ihren Maßstäben nichts gefunden, was gegen die Scharia spricht. Sie nennen es selbst eine vorläufige Analyse, keine Fatwa.",
+  },
+  { wer: "Einzelne Gelehrte und ein Gremium", wie: "erlauben", warum: "Es gibt auch Gelehrte und ein Gremium, die Bitcoin erlauben." },
+  {
+    wer: "Fatwa-Räte in Ägypten und der Türkei",
+    wie: "verbieten",
+    warum: "Fatwa-Räte in einigen Ländern, etwa in Ägypten und der Türkei, haben Krypto verboten.",
+  },
+  {
+    wer: "Andere Gelehrte",
+    wie: "raten ab",
+    warum: "Andere Gelehrte raten ab. Ein Gelehrter zählt Bitcoin zu den zweifelhaften Dingen, bis ein großes Gremium endgültig entschieden hat.",
+  },
+  {
+    wer: "Internationales Fiqh-Gremium",
+    wie: "noch offen",
+    warum: "Das große internationale Fiqh-Gremium hatte sich nach Aussage eines Gelehrten (Stand Januar 2026) noch nicht dazu geäußert.",
   },
 ];
 
@@ -310,9 +360,9 @@ const IstBitcoinHalal = () => {
             </nav>
 
             <article className="mt-6">
-              <h1 className="font-titel mt-2 text-[32px] leading-[1.1] text-foreground md:text-[42px]">{TITEL}</h1>
+              <h1 className="font-titel mt-2 text-[32px] leading-[1.07] tracking-[-0.03em] text-foreground [text-wrap:balance] md:text-[42px]">{TITEL}</h1>
               <p className="mt-4 max-w-[600px] text-[18px] leading-[1.5] text-foreground/75">
-                Was erlaubt ist, was sicher wegfällt und womit du besser anfängst.
+                Für Bitcoin gibt es eine Sharia-Analyse ohne Einwand. Hebel und Meme-Coins fallen sicher weg.
               </p>
               <div data-vorlage="autorzeile" className="mt-6 flex items-start justify-between gap-4 border-b border-border pb-6">
                 <div className="flex gap-3">
@@ -372,8 +422,10 @@ const IstBitcoinHalal = () => {
               <div className="mt-8">
                 <Text>
                   <p>
-                    Dein Kumpel zeigt dir am Handy, was aus seinen 500 € in Bitcoin geworden ist. Du überlegst, ob du mitmachst. Aber darfst du das als
-                    Muslim überhaupt?
+                    {BTC_500
+                      ? `Dein Kumpel zeigt dir am Handy seine Bitcoin. Aus 500 €, die er vor einem Jahr gekauft hat, sind heute rund ${BTC_500} geworden.`
+                      : "Dein Kumpel zeigt dir am Handy seine Bitcoin."}{" "}
+                    Du überlegst, ob du mitmachst. Aber darfst du das als Muslim überhaupt?
                   </p>
                   <p>
                     Ist Bitcoin halal? Für Bitcoin gibt es eine Sharia-Analyse ohne Einwand, die Gelehrten sind sich trotzdem uneins. Sicher wegfallen der
@@ -417,55 +469,25 @@ const IstBitcoinHalal = () => {
 
                 <section className="mt-14">
                   <Ueber id="wer-sagt-was" />
-                  <Text>
-                    <p>
-                      <Fett>Dafür:</Fett> Das Shariyah Review Bureau aus Bahrain hat Bitcoin geprüft und nichts gefunden, was gegen die Scharia spricht. Das Büro
-                      nennt es selbst eine vorläufige Analyse, keine Fatwa. Es gibt auch Gelehrte und ein Gremium, die Bitcoin erlauben.
-                    </p>
-                    <p>
-                      <Fett>Dagegen:</Fett> Fatwa-Räte in einigen Ländern, etwa in Ägypten und der Türkei, haben Krypto verboten. Andere Gelehrte zählen
-                      Bitcoin zu den zweifelhaften Dingen und raten ab, solange kein großes Gremium entschieden hat.
-                    </p>
-                    <p>
-                      Das große internationale Fiqh-Gremium hat sich noch nicht geäußert. Darum gibt es heute keine Antwort, die für alle gilt.
-                    </p>
-                  </Text>
+                  <KartenTabelle
+                    kopf={["Wer", "Einordnung", "Warum"]}
+                    zeilen={STIMMEN.map((z) => ({ schluessel: z.wer, werte: [z.wer, z.wie, z.warum] }))}
+                  />
+                  <Kernsatz>Darum gibt es heute keine Antwort, die für alle gilt.</Kernsatz>
                 </section>
 
                 <section className="mt-14">
                   <Ueber id="waehrung-oder-ware" />
                   <Text>
-                    <p>An dieser Frage hängt fast alles. Die Gelehrten antworten verschieden.</p>
                     <p>
                       <Fett>Eher eine Währung.</Fett> Ein großer Gelehrter tendiert dazu, dass Bitcoin einer Währung am nächsten ist. Nur hat es kaum ein Land
                       als Geld anerkannt.
                     </p>
                     <p>
-                      <Fett>Eher eine Ware.</Fett> Andere große Gelehrte sehen Bitcoin als virtuelle Handelsware, also als etwas, das man kaufen und verkaufen
-                      kann.
+                      <Fett>Eher eine Ware.</Fett> Andere große Gelehrte tendieren dazu, dass Bitcoin eine virtuelle Handelsware ist, also eine Ware und kein Geld.
                     </p>
                     <p>
-                      Klar ist der Fall beim digitalen Zentralbankgeld. Gibt eine Zentralbank einen digitalen Euro aus, steht der Staat für den Wert. Dann ist es
-                      Geld wie jedes andere und es gelten dieselben Regeln.
-                    </p>
-                  </Text>
-                </section>
-
-                <section className="mt-14">
-                  <Ueber id="argumente" />
-                  <Text>
-                    <p>Drei Argumente hörst du oft. Zwei davon tragen nicht.</p>
-                    <p>
-                      <Fett>Die Schwankung.</Fett> Bitcoin schwankt heftig, das stimmt. Das macht es nicht haram, denn etwas Erlaubtes kann genauso
-                      schwanken wie etwas Verbotenes.
-                    </p>
-                    <p>
-                      <Fett>Keine Deckung, kein Staat.</Fett> Auch Papiergeld ist nicht durch einen echten Wert gedeckt. Gegen Bitcoin als Ware ist das kein
-                      starkes Argument.
-                    </p>
-                    <p>
-                      <Fett>Wohin es führt.</Fett> Das ist der Einwand mit Gewicht. Die Sorge: Gilt Bitcoin als erlaubt, greifen viele bald zu jeder Krypto bis
-                      zu den Meme-Coins. Wer fragt, ob Krypto investieren haram ist, sollte diesen Punkt kennen.
+                      Klar ist der Fall beim digitalen Zentralbankgeld. Der Staat steht für den Wert, also gelten die Regeln für Geld.
                     </p>
                   </Text>
                 </section>
@@ -480,6 +502,25 @@ const IstBitcoinHalal = () => {
                 />
 
                 <section className="mt-14">
+                  <Ueber id="argumente" />
+                  <Text>
+                    <p>Drei Argumente hörst du oft. Die Schwankung zählt nicht, die fehlende Deckung nur, wenn man Bitcoin als Währung sieht.</p>
+                    <p>
+                      <Fett>Die Schwankung.</Fett> Bitcoin schwankt heftig, das stimmt. Das macht es nicht haram, denn etwas Erlaubtes kann genauso
+                      schwanken wie etwas Verbotenes.
+                    </p>
+                    <p>
+                      <Fett>Keine Deckung, kein Staat.</Fett> Auch Papiergeld ist nicht durch einen echten Wert gedeckt. Gegen Bitcoin als Ware ist das kein
+                      starkes Argument.
+                    </p>
+                    <p>
+                      <Fett>Wohin es führt.</Fett> Das ist der Einwand mit Gewicht. Die Sorge: Gilt Bitcoin als erlaubt, greifen viele bald zu jeder Krypto bis
+                      zu den Meme-Coins.
+                    </p>
+                  </Text>
+                </section>
+
+                <section className="mt-14">
                   <Ueber id="wenn-du-kaufst" />
                   <Text>
                     <p>
@@ -489,8 +530,29 @@ const IstBitcoinHalal = () => {
                       <Fett>Lass den Hebel weg.</Fett> Er ist ein Darlehen vom Broker und damit raus, egal wie Bitcoin selbst eingeordnet wird.
                     </p>
                     <p>
-                      <Fett>Nur Geld, das du lange nicht brauchst.</Fett> Krypto schwankt am stärksten. Steht dein Depot noch nicht, fang dort an.
+                      <Fett>Nur Geld, das du lange nicht brauchst.</Fett> Krypto schwankt am stärksten. Steht dein Depot noch nicht, fang dort an. Das Depot
+                      ist für deinen Sparplan, nicht für Bitcoin.
                     </p>
+                  </Text>
+                  {BTC && (
+                    <Tabelle
+                      kopf={[{ titel: "Kurs" }, { titel: "6 Monate", rechts: true }, { titel: "1 Jahr", rechts: true }, { titel: "5 Jahre", rechts: true }]}
+                      zeilen={[
+                        {
+                          schluessel: "bitcoin",
+                          name: "Bitcoin",
+                          unter: "in Euro",
+                          zellen: [BTC.r6m, BTC.r1j, BTC.r5j].map((w, i) => (
+                            <span key={i} className={w == null ? "text-muted-foreground" : w < 0 ? "text-loss" : "text-gain"}>
+                              {renditeText(w) ?? "–"}
+                            </span>
+                          )),
+                        },
+                      ]}
+                      quelle={`Yahoo Finance, Kurse in Euro, Stand ${kursStand}.`}
+                    />
+                  )}
+                  <Text>
                     <p>
                       Kurs und Sharia-Analyse findest du unter <TL to="/halal-anlagen/bitcoin">Bitcoin in der Anlagen-Datenbank</TL>.
                     </p>
@@ -506,7 +568,15 @@ const IstBitcoinHalal = () => {
                           <h3 className="text-[18px] font-semibold leading-snug text-foreground">{f.frage}</h3>
                           <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-foreground transition-transform group-open:rotate-180" aria-hidden />
                         </summary>
-                        <p className="pb-5 text-[17px] leading-[1.65] text-foreground/75">{f.antwort}</p>
+                        <p className="pb-5 text-[17px] leading-[1.65] text-foreground/75">
+                          {f.antwort}
+                          {f.link && (
+                            <>
+                              {" "}
+                              Mehr dazu: <TL to={f.link.to}>{f.link.text}</TL>
+                            </>
+                          )}
+                        </p>
                       </details>
                     ))}
                   </div>
