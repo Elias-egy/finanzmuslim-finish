@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { LandKnopf } from "@/components/land/LandKnopf";
 import { ArrowRight, Check, Timer } from "lucide-react";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import { depotAnzeige } from "@/data/anzeige/depot";
@@ -165,6 +166,8 @@ const AktienAufruf = ({ link, fassung = "a" }: Props) => (
         Alle Depots im Vergleich
         <ArrowRight className="h-4 w-4" aria-hidden />
       </Link>
+      {/* VG21: Besucher aus Österreich bekommen zusätzlich den Knopf zum Vergleich ihres Landes (Plan Schritt 8a). */}
+      <LandKnopf kategorie="depot" className="mt-3 w-full" />
     </div>
     )}
 

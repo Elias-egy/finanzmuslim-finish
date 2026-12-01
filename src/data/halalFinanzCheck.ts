@@ -729,9 +729,15 @@ const QUELLE_KURZ: Record<CheckQuelle, string> = {
   guide: "gd",
   klartext: "kt",
 };
-export const CHECK_SRC = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt)(fl|sb|no|bb)[zx]?[ab]?$/;
+// VG21: „at“ steht für die Empfehlungen im Österreich-Match (src/data/landCheck.ts), ein Anbieter-Kürzel für alle; welcher Anbieter, sagt /out/<kurzname>.
+export const CHECK_SRC = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt)(fl|sb|no|bb|at)[zx]?[ab]?$/;
 export const checkSrc = (quelle: CheckQuelle, anbieter: Anbieter, fassung: Fassung = "a", zusatz?: "z" | "x"): string =>
   `fc${QUELLE_KURZ[quelle]}${anbieter.kurz}${zusatz ?? ""}${fassung}`;
+/** Kennung und Link im Österreich-Match: gleiche Form wie `checkSrc`, Anbieter-Kürzel „at“; der Kurzname ist ein Link aus der Österreich-Liste. */
+export const checkSrcLand = (quelle: CheckQuelle, fassung: Fassung = "a", zusatz?: "z" | "x"): string =>
+  `fc${QUELLE_KURZ[quelle]}at${zusatz ?? ""}${fassung}`;
+export const outLinkLand = (kurzname: string, quelle: CheckQuelle, fassung: Fassung = "a", zusatz?: "z" | "x"): string =>
+  `/out/${kurzname}?src=${checkSrcLand(quelle, fassung, zusatz)}`;
 export const outLink = (quelle: CheckQuelle, anbieter: Anbieter, fassung: Fassung = "a", zusatz?: "z" | "x"): string =>
   `/out/${anbieter.out}?src=${checkSrc(quelle, anbieter, fassung, zusatz)}`;
 

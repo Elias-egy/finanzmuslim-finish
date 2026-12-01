@@ -33,6 +33,7 @@
  * 50:50-Test (Elias RN7-02/03): Fassung a drei Fragen, Fassung b auf dem Depot-Weg eine mehr („Wie viel möchtest du im Monat anlegen?“,
  * ändert das Ergebnis nicht). Die Fassung steht am Ende der Kennung am Partnerlink (a oder b), damit Abschlüsse je Fassung zählbar sind.
  */
+import type { Land } from "@/lib/land";
 import { BONUS_KONTEN, type BonusKonto } from "@/data/girokontoBonus";
 import { BROKER_KARTEN, type BrokerKarte } from "@/data/brokerFreebie";
 import type { Fassung } from "@/lib/abTest";
@@ -387,11 +388,13 @@ export const ersteFrage = (_art?: Art): FrageId => "ziel";
  * „Was ist dir wichtiger?“ und „Worin willst du investieren?“, in Fassung b zuletzt der Monatsbetrag. Ohne art zuerst
  * „Was suchst du gerade?“.
  */
-export const naechsteFrage = (a: Antworten, fassung: Fassung = "a"): FrageId | null => {
+export const naechsteFrage = (a: Antworten, fassung: Fassung = "a", land: Land = "de"): FrageId | null => {
   const art = artVon(a);
   if (!art) return "ziel";
   if (art === "konto") {
     if (!a.zahlung) return "zahlung";
+    // VG21: In Österreich entfällt „Bei welcher Bank bist du heute?“ (die Suchleiste kennt nur deutsche Banken); keine neue Frage.
+    if (land !== "de") return null;
     return a.bank ? null : "bank";
   }
   if (!a.hatDepot) return "hatDepot";
@@ -404,11 +407,11 @@ export const naechsteFrage = (a: Antworten, fassung: Fassung = "a"): FrageId | n
 };
 
 /** Zahl der Fragen auf dem Weg, den die Antworten bisher nehmen (für den Fortschritt). */
-export const fragenGesamt = (a: Antworten, fassung: Fassung = "a"): number => {
+export const fragenGesamt = (a: Antworten, fassung: Fassung = "a", land: Land = "de"): number => {
   const art = artVon(a);
   const vorn = a.ziel || !a.art ? 1 : 0;
   if (!art) return 3;
-  if (art === "konto") return vorn + 2;
+  if (art === "konto") return vorn + (land === "de" ? 2 : 1);
   // Hast du schon ein Depot, Was ist dir wichtiger, Worin willst du investieren; bei „Ja“ dazu „Wo hast du dein Depot?“.
   const haupt = a.hatDepot === "ja" ? 4 : 3;
   return vorn + haupt + (mitBetrag(fassung) ? 1 : 0);

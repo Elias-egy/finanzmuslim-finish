@@ -1,8 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
 import { Flagge } from "@/components/land/Flagge";
 import { landHatFreigegebenes } from "@/data/land";
-import { LAENDER, LAND_LISTE, landPfad, merkeLand, type Land } from "@/lib/land";
+import { LAENDER, LAND_LISTE, landPfad, landWechselAbfrage, merkeLand, type Land } from "@/lib/land";
+import { ereignis } from "@/lib/messung";
 import { useLand } from "@/lib/useLand";
+
 
 /**
  * Länder, die die Wahl zeigt: Deutschland immer, ein anderes Land erst, wenn mindestens einer seiner Vergleiche öffentlich
@@ -29,11 +31,14 @@ export const LandWahl = ({ className = "" }: { className?: string }) => {
           return (
             <li key={land}>
               <Link
-                to={`${landPfad(pathname, land)}${search}`}
+                to={`${landPfad(pathname, land)}${landWechselAbfrage(search, land)}`}
                 /* replace: Die Zurück-Taste führt dorthin, wo der Besucher vor der Seite war, nie auf die eben abgewählte
                    Fassung, die ihn mit der gemerkten Wahl gleich wieder umstellen würde. */
                 replace
-                onClick={() => merkeLand(land)}
+                onClick={() => {
+                  merkeLand(land);
+                  ereignis("land_wechsel", { von: aktuell, nach: land, stelle: "wahl" });
+                }}
                 aria-current={aktiv ? "true" : undefined}
                 aria-label={LAENDER[land].name}
                 title={LAENDER[land].name}

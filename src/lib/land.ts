@@ -126,35 +126,60 @@ export const erkenneLand = (sprachen: readonly string[], zeitzone: string | null
 };
 
 /**
- * Merkzettel für „die automatische Erkennung lief in dieser Sitzung schon“, damit die Zurück-Taste nie gefangen wird. Gilt
- * nur für die Erkennung, nie für eine gemerkte Wahl.
+ * Merkzettel „diese Sitzung wurde automatisch umgestellt“. Seit VG21 (01.12.2026) unbenutzt: Die Erkennung rechnet bei jedem
+ * Aufruf neu und braucht keinen Sitzungs-Merkzettel mehr (`fm_land_geprueft` ist weg).
  */
-export const SITZUNG_GEPRUEFT = "fm_land_geprueft";
-/** Merkzettel für „diese Sitzung wurde automatisch umgestellt“, der Hinweis unter der Länderwahl liest ihn. */
 export const SITZUNG_AUTO = "fm_land_auto";
 
-/**
- * Entscheidet, ob ein Besucher auf einer deutschen Vergleichsseite zur Länderversion gehört.
- * Reine Entscheidung ohne Nebenwirkung; `LandErkennung` führt sie aus.
- *
- * - Eine gemerkte Wahl gewinnt immer und gilt auf jeder Seite, auch mehrmals in derselben Sitzung (Prüfung DACH1 M-4:
- *   wer Österreich gewählt hat, sieht auf jeder weiteren Vergleichsseite die Österreich-Version; wer Deutschland gewählt
- *   hat, bleibt bei Deutschland).
- * - Ohne Wahl entscheidet die Erkennung, und die nur einmal je Sitzung (`schonGeprueft`), damit die Zurück-Taste nie
- *   gefangen wird.
- * - Nie bei Robotern, nie auf einer Länderseite, nie wenn die Länderversion noch nicht fertig ist.
- */
-export const zielLand = (opt: {
-  aktuell: Land;
-  gemerkt: Land | null;
-  erkannt: Land;
-  robot: boolean;
-  schonGeprueft: boolean;
-  verfuegbar: (land: Land) => boolean;
-}): Land | null => {
-  if (opt.robot || opt.aktuell !== "de") return null;
-  if (!opt.gemerkt && opt.schonGeprueft) return null;
-  const wunsch = opt.gemerkt ?? opt.erkannt;
-  if (wunsch === "de" || !opt.verfuegbar(wunsch)) return null;
-  return wunsch;
+/** Parameter in der Adresse, der das Land festlegt: `?land=de` hebt jede Umstellung auf (auch bei gesperrten Cookies). */
+export const LAND_PARAMETER = "land";
+
+/** Das Land aus `?land=…` in einer Abfrage (`location.search`), sonst null. Nur de, at, ch. */
+export const landAusAbfrage = (search: string): Land | null => {
+  const wert = new URLSearchParams(search).get(LAND_PARAMETER);
+  return istLand(wert) ? wert : null;
 };
+
+/**
+ * Abfrage für den Wechsel in ein Land (VG21): Deutschland trägt `?land=de`, damit die stille Erkennung nicht zurückstellt, auch
+ * wenn Cookies gesperrt sind. Ein anderes Land trägt kein `?land=`.
+ */
+export const landWechselAbfrage = (search: string, land: Land): string => {
+  const params = new URLSearchParams(search);
+  if (land === "de") params.set("land", "de");
+  else params.delete("land");
+  const text = params.toString();
+  return text ? `?${text}` : "";
+};
+
+/**
+ * Das Land, das dieser Besucher sieht (VG21, 01.12.2026, Elias VG19-05/-06: Besucher aus Österreich still erkennen, nie fragen).
+ * Reine Funktion, kein Dienst von außen, keine IP-Abfrage: Reihenfolge `?land=` in der Adresse, gemerkte Wahl (Cookie
+ * `fm_land`), Zeichen des Browsers (Sprache, Zeitzone), sonst Deutschland. Roboter sehen immer Deutschland. Ein Land ohne
+ * fertigen Vergleich (heute die Schweiz, Entwurf) wird zu Deutschland, so führt die Erkennung nie auf eine Seite „in
+ * Vorbereitung“.
+ */
+export type BesucherLandOptionen = {
+  suche: string;
+  cookie: string;
+  sprachen: readonly string[];
+  zeitzone: string | null | undefined;
+  userAgent: string;
+  webdriver?: boolean;
+  hatFreigegebenes: (land: Land) => boolean;
+};
+
+/** Woher das Besucherland kommt, für die Messung (`land_quelle`). */
+export type LandQuelle = "robot" | "abfrage" | "cookie" | "zeichen" | "standard";
+
+export const besucherLandMitQuelle = (opt: BesucherLandOptionen): { land: Land; quelle: LandQuelle } => {
+  if (istRobot(opt.userAgent, opt.webdriver)) return { land: "de", quelle: "robot" };
+  const abfrage = landAusAbfrage(opt.suche);
+  const cookie = abfrage ? null : landAusCookie(opt.cookie);
+  const land = abfrage ?? cookie ?? erkenneLand(opt.sprachen, opt.zeitzone);
+  const quelle: LandQuelle = abfrage ? "abfrage" : cookie ? "cookie" : land === "de" ? "standard" : "zeichen";
+  if (land !== "de" && !opt.hatFreigegebenes(land)) return { land: "de", quelle: "standard" };
+  return { land, quelle };
+};
+
+export const besucherLand = (opt: BesucherLandOptionen): Land => besucherLandMitQuelle(opt).land;

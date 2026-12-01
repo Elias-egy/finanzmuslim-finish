@@ -4,7 +4,7 @@ import { checkZielAusVorhaben } from "@/lib/checkZiel";
 import { captureSrc } from "@/lib/attribution";
 import Layout from "@/components/site/Layout";
 import Einwilligung from "@/components/site/Einwilligung";
-import { LandErkennung } from "@/components/land/LandErkennung";
+import { LandWeiche } from "@/components/land/LandWeiche";
 import { merkeHerkunft, merkeSeite } from "@/lib/messung";
 import { ladePartnerSprung, partnerKlick } from "@/lib/partnerKlick";
 import { BF_TEASER_PFAD, BF_VOLL_PFAD } from "@/data/boykottfreiPfad";
@@ -162,11 +162,11 @@ const App = () => (
       <BrowserRouter>
         <SrcCapture />
         <PartnerSprung />
-        <LandErkennung />
         <ScrollToTop />
         <Einwilligung />
         <Layout>
         <Suspense fallback={routeFallback}>
+          <LandWeiche>
           <Routes>
             {/* Öffentlich zugängliche Seiten (Launch: 23.7.26) */}
             <Route path="/impressum" element={<Impressum />} />
@@ -305,6 +305,7 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </LandWeiche>
         </Suspense>
         </Layout>
       </BrowserRouter>

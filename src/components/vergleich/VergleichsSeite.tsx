@@ -35,6 +35,7 @@ import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { ANSICHT_A3, ansichtA3, platzZeilen, type AnsichtEintrag } from "@/lib/platzAnsicht";
 import { KreditWarnung } from "@/components/KreditWarnung";
 import { LandWahl } from "@/components/land/LandWahl";
+import { LandZeile } from "@/components/land/LandZeile";
 import { LandInVorbereitung } from "@/components/land/LandInVorbereitung";
 import { freigegebeneLaender, hatLandVersion, landFreigegeben, landVergleich } from "@/data/land";
 import { BEISPIEL_EINTRAG } from "@/data/land/beispiel";
@@ -447,6 +448,8 @@ export const VergleichsSeite = ({
           ) : (
             <VergleichsBrotkrumen titel={brotkrumen} />
           )}
+          {/* VG21: Besucher in einer Länderfassung sehen, welche Fassung da ist, und kommen mit einem Tipp zu Deutschland. */}
+          <LandZeile land={land} className="mt-2" />
           {beispiel && (
             <p className="mt-3 rounded-lg border border-warning/50 bg-warning/10 px-4 py-2 text-[14px] text-foreground">
               Nur Entwicklung: erfundene Beispieldaten, nicht live.

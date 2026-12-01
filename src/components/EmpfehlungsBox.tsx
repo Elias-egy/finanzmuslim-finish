@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { LandKnopf } from "@/components/land/LandKnopf";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import { hatLogos, logosFuer } from "@/lib/anbieterLogos";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
@@ -76,6 +77,8 @@ const EmpfehlungsBox = ({
         >
           Zu {anbieter}
         </Link>
+        {/* VG21: Besucher aus Österreich bekommen zusätzlich den Knopf zum Vergleich ihres Landes (Plan Schritt 8a). */}
+        <LandKnopf ziel={fertigeVergleiche[kategorie]} className="mt-3" />
         {istFlatexLink(linkZiel) && (
           <p className="mt-2 text-[16px] leading-snug text-foreground" data-flatex-risiko>
             {FLATEX_RISIKO}

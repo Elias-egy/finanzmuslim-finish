@@ -1,3 +1,5 @@
+import { besucherLandJetzt } from "@/lib/besucherLand";
+import { landZiel } from "@/lib/landWeiche";
 import { ereignis, jetzigeSeite } from "@/lib/messung";
 
 /**
@@ -18,7 +20,7 @@ export const ladePartnerSprung = (): Promise<void> =>
   });
 
 export const partnerKlick = (e: MouseEvent): void => {
-  if (!sprung || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
   if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
   let url: URL;
@@ -31,6 +33,20 @@ export const partnerKlick = (e: MouseEvent): void => {
   const treffer = url.pathname.match(/^\/out\/([^/]+)\/?$/);
   if (!treffer) return;
   const kurzname = decodeURIComponent(treffer[1]);
+  // VG21: Ein deutscher Vergleichs-Link führt einen Besucher aus Österreich nicht zum deutschen Anbieter, sondern in den
+  // Österreich-Vergleich (`landZiel`). Das gilt auch für einen einfachen Link (ein Laden von /out/<name> ginge über die statische
+  // Weiterleitungsseite und umginge die Weiche), darum wechselt der Knopf selbst, mit der Abfrage (?src=) im Gepäck.
+  const land = besucherLandJetzt();
+  if (land !== "de") {
+    const umstellung = landZiel(url.pathname, land, window.location.pathname);
+    if (umstellung) {
+      e.preventDefault();
+      ereignis("land_umstellung", { land, quelle: "knopf", von: jetzigeSeite(), ziel: umstellung });
+      window.location.assign(`${umstellung}${url.search}`);
+      return;
+    }
+  }
+  if (!sprung) return;
   const ergebnis = sprung.outZiel(kurzname, url.search);
   if (!ergebnis) return;
   e.preventDefault();
@@ -39,6 +55,7 @@ export const partnerKlick = (e: MouseEvent): void => {
     weg: "out",
     ...(ergebnis.direkt ? { direkt: true } : {}),
     sofort: true,
+    land,
     von: jetzigeSeite(),
   });
   window.location.assign(ergebnis.ziel);

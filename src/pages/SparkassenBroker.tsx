@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import Seo from "@/components/Seo";
 import AnbieterLogo from "@/components/AnbieterLogo";
+import { NurDeutschlandZeile } from "@/components/land/LandKnopf";
 import { Sterne } from "@/components/vergleich/VergleichsBausteine";
 import {
   DEPOTS_IM_VERGLEICH,
@@ -70,6 +71,10 @@ const SparkassenBroker = () => (
       noindex
     />
     <main className="bg-background" data-seite="sparkassen-broker">
+      {/* VG21: Besucher aus Österreich sehen oben, dass das Angebot nur für Deutschland gilt, und den Weg zu ihren Depots. */}
+      <div className="container pt-4 empty:hidden">
+        <NurDeutschlandZeile kategorie="depot" />
+      </div>
       {/* S1: Titel mit Anbieter, Platz und Note mit Sternen, vier Punkte, erster Knopf */}
       <section className="bg-background text-foreground" data-sb-kopf>
         <div className="container pb-10 pt-8 md:pb-14 md:pt-12">

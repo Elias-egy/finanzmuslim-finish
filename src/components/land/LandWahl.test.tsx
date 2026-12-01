@@ -48,7 +48,7 @@ describe("Länderwahl (DACH1)", () => {
     const links = [...container.querySelectorAll("a")] as HTMLAnchorElement[];
     // Schweiz: seit VG20 (01.12.2026, Elias: „Schweiz an sich mal draußen lassen“) ist kein Vergleich der Schweiz öffentlich, deshalb steht die Flagge nicht da.
     expect(links.map((a) => a.textContent)).toEqual(["DE", "AT"]);
-    expect(links.map((a) => a.getAttribute("href"))).toEqual(["/vergleich/depot", "/at/vergleich/depot"]);
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(["/vergleich/depot?land=de", "/at/vergleich/depot"]);
     expect(links.map((a) => a.getAttribute("aria-current"))).toEqual([null, "true"]);
     expect(container.querySelectorAll("svg").length).toBe(2);
     expect(links[1].getAttribute("aria-label")).toBe("Österreich");
@@ -227,9 +227,9 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
   it("führt auf keiner AT-Seite in den Blog, die Methodik oder den deutschen Check, und sagt nie „Dispo“ oder „Silber“", () => {
     for (const [pfad, Seite] of AT_SEITEN) {
       const { container, unmount } = zeige(pfad, Seite);
-      // Die Flagge „DE“ der Länderwahl führt gewollt zur deutschen Fassung, alle anderen Links bleiben in Österreich.
+      // Die Flagge „DE“ der Länderwahl und „Deutschland ansehen“ in der Zeile über dem Vergleich führen gewollt zur deutschen Fassung, alle anderen Links bleiben in Österreich.
       const links = [...container.querySelectorAll("a")]
-        .filter((a) => !a.closest('nav[aria-label="Land wählen"]'))
+        .filter((a) => !a.closest('nav[aria-label="Land wählen"]') && !a.closest("[data-land-zeile]"))
         .map((a) => a.getAttribute("href") ?? "");
       for (const l of links) {
         expect(l, pfad).not.toMatch(/^\/(blog|halal-anlagen|check|vergleiche\/methodik)/);

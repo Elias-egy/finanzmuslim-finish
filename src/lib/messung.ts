@@ -4,6 +4,8 @@
 // Aufnahmen mit verdeckten Eingabefeldern und die festen Ereignisse unten.
 import type { PostHog } from "posthog-js";
 import { gemerkteKampagne, gemerkteQuelle, gemerkteStelle } from "@/lib/attribution";
+import { besucherLandJetztMitQuelle } from "@/lib/besucherLand";
+import { landAusPfad, ohneLandPraefix } from "@/lib/land";
 
 /** Projekt-Schlüssel aus eu.posthog.com (öffentlich, beginnt mit phc_). Leer: keine Messung, kein Banner. */
 export const POSTHOG_SCHLUESSEL = "phc_mczwwWCDJH2pb8x7o9vpKhgCTzt694E3NHEZieQvELPY";
@@ -45,7 +47,11 @@ export type Ereignis =
   // RN16-09 (17.11.2026): Knopf „Match finden“ im Check-Kasten eines Freebies.
   | "freebie_check_klick"
   // RN5: 50:50-Test, einmal je Besucher und Test (src/lib/abTest.ts).
-  | "ab_zuteilung";
+  | "ab_zuteilung"
+  // VG21 (01.12.2026): stille Ländererkennung. land_umstellung: die Weiche stellt eine deutsche Adresse auf die Länderfassung
+  // um; land_wechsel: der Besucher tippt in der Zeile „Vergleich für Österreich“ auf Deutschland oder wählt ein Land.
+  | "land_umstellung"
+  | "land_wechsel";
 
 const speicher = (): Storage | null => {
   try {
@@ -78,7 +84,18 @@ export const merkeHerkunft = (): void => {
   const quelle = gemerkteQuelle();
   const stelle = gemerkteStelle();
   const mail_kampagne = gemerkteKampagne();
-  ph.register({ ...(quelle ? { quelle } : {}), ...(stelle ? { stelle } : {}), ...(mail_kampagne ? { mail_kampagne } : {}) });
+  // VG21: Welches Land der Besucher bekommt, woher das Zeichen kam und welche Fassung die Seite zeigt. Nur gerechnet im Browser,
+  // nur Kürzel (de, at, ch); keine IP-Abfrage.
+  const land = besucherLandJetztMitQuelle();
+  const seite = typeof window === "undefined" ? "de" : landAusPfad(window.location.pathname);
+  ph.register({
+    ...(quelle ? { quelle } : {}),
+    ...(stelle ? { stelle } : {}),
+    ...(mail_kampagne ? { mail_kampagne } : {}),
+    land_besucher: land.land,
+    land_quelle: land.quelle,
+    land_seite: seite,
+  });
 };
 let laedt: Promise<void> | null = null;
 
@@ -134,6 +151,7 @@ export const merkeSeite = (pfad: string): void => {
   if (pfad === seiteJetzt) return;
   seiteDavor = seiteJetzt;
   seiteJetzt = pfad;
+  if (ph) ph.register({ land_seite: landAusPfad(pfad) });
   if (!seiteDavor && typeof document !== "undefined") {
     // Voller Seitenaufruf (Link mit neuem Laden): die Seite davor steht nur im Referrer.
     try {
@@ -144,7 +162,8 @@ export const merkeSeite = (pfad: string): void => {
     }
   }
   // Klick in einen Vergleich: von welcher Seite (Freebie, Blog, Startseite) kam der Wechsel.
-  if (pfad.startsWith("/vergleich") && seiteDavor && !seiteDavor.startsWith("/vergleich")) {
+  // VG21: auch die Länderfassungen (/at/vergleich/…) zählen.
+  if (ohneLandPraefix(pfad).startsWith("/vergleich") && seiteDavor && !ohneLandPraefix(seiteDavor).startsWith("/vergleich")) {
     ereignis("vergleich_klick", { von: seiteDavor, ziel: pfad });
   }
 };

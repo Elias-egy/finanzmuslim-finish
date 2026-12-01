@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { LandKnopf } from "@/components/land/LandKnopf";
 import { ArrowRight, Check, X } from "lucide-react";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import { CHECK, TOP3 } from "@/data/depotTop3";
@@ -195,6 +196,8 @@ const DepotAufruf = ({
         {alle.text}
         <ArrowRight className="h-4 w-4" aria-hidden />
       </Link>
+      {/* VG21: Besucher aus Österreich bekommen zusätzlich den Knopf zum Vergleich ihres Landes (Plan Schritt 8a). */}
+      <LandKnopf ziel={alle.ziel} className="mt-3 w-full" />
       <p className="mt-1 text-[12px] leading-snug text-muted-foreground">
         * Werbung: Eröffnest du über meinen Link ein Depot, bekomme ich eine Provision, ohne Mehrkosten für dich.
       </p>
