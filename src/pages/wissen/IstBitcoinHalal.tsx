@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import Seo from "@/components/Seo";
 import { kursFuerKrypto, kursStand, renditeText } from "@/lib/kurse";
 import eliasPortrait from "@/assets/elias-autor.webp";
@@ -10,13 +10,12 @@ import {
   AnbieterKasten,
   AutorAufruf,
   BIO,
+  Bildschirm,
+  DasWichtigste,
   Etikett,
   GoogleKasten,
   H2,
   INSTAGRAM,
-  Karte,
-  KartenReihe,
-  KartenTabelle,
   Kernsatz,
   LINKEDIN,
   LINKEDIN_FIRMA,
@@ -26,7 +25,10 @@ import {
   SITE,
   Tabelle,
   Text,
+  Themenwort,
+  Titelbild,
   TL,
+  UrteilTabelle,
   useAktiv,
   YOUTUBE,
 } from "@/components/blog/bausteine";
@@ -61,14 +63,14 @@ const KNOPF = "Halal anlegen";
 
 type Abschnitt = { id: string; titel: string; leiste?: boolean; kurz?: string };
 const ABSCHNITTE: Abschnitt[] = [
-  /** Überschrift der Karten-Reihe (bausteine KartenReihe, id kurzer-vergleich), darum nur im Inhaltsverzeichnis. */
-  { id: "kurzer-vergleich", titel: "3 Arten von Krypto auf einen Blick", leiste: true, kurz: "3 Arten von Krypto" },
+  /* SEO97 (Muster): Karten-Reihe „3 Arten von Krypto“ entfällt, die drei Arten stehen als Tabelle unter „Ist Krypto haram?“ (Konzept 3c). */
   { id: "das-wichtigste", titel: "Das Wichtigste", leiste: true },
   { id: "uebersicht", titel: "Ist Bitcoin haram?", leiste: true, kurz: "Was geht, was nicht" },
   { id: "wer-sagt-was", titel: "Ist Krypto haram?", leiste: true, kurz: "Wer erlaubt, wer verbietet" },
   { id: "waehrung-oder-ware", titel: "Ist Bitcoin eine Währung?", leiste: true, kurz: "Währung oder Ware" },
   { id: "argumente", titel: "Ist Krypto halal?", leiste: true, kurz: "Welche Argumente zählen" },
-  { id: "wenn-du-kaufst", titel: "Wenn du Bitcoin kaufen willst", leiste: true, kurz: "Wenn du kaufen willst" },
+  /* SEO97: H2 als Leserfrage (Konzept 6c), vorher „Wenn du Bitcoin kaufen willst“; der Abschnitt nennt drei Dinge, auf die du achtest. */
+  { id: "wenn-du-kaufst", titel: "Worauf musst du beim Kauf achten?", leiste: true, kurz: "Wenn du kaufen willst" },
   { id: "haeufige-fragen", titel: "Häufige Fragen", leiste: true },
   { id: "naechster-schritt", titel: "Dein nächster Schritt" },
 ];
@@ -359,11 +361,12 @@ const IstBitcoinHalal = () => {
               <span>Ist Bitcoin halal?</span>
             </nav>
 
-            <article className="mt-6">
-              <h1 className="font-titel mt-2 text-[32px] leading-[1.07] tracking-[-0.03em] text-foreground [text-wrap:balance] md:text-[42px]">{TITEL}</h1>
-              <p className="mt-4 max-w-[600px] text-[18px] leading-[1.5] text-foreground/75">
-                Für Bitcoin gibt es eine Sharia-Analyse ohne Einwand. Hebel und Meme-Coins fallen sicher weg.
-              </p>
+            <article>
+              {/* SEO97 Muster (Elias SEO94-02 „Bild vorne, Key Takeaways und dann geht es einfach los“): Kopf wie
+                  frontal.so/blog/linkedin-b2b-lead-generation. Der graue Satz unter der H1 entfällt wie bei Frontal; derselbe Satz
+                  steht wortgleich im Einstieg und in „Das Wichtigste“. */}
+              <Themenwort>Krypto</Themenwort>
+              <h1 className="font-titel mt-3 text-[32px] leading-[1.07] tracking-[-0.03em] text-foreground [text-wrap:balance] md:text-[42px]">{TITEL}</h1>
               <div data-vorlage="autorzeile" className="mt-6 flex items-start justify-between gap-4 border-b border-border pb-6">
                 <div className="flex gap-3">
                   <img src={eliasPortrait} alt="Elias El-Gendy" width={48} height={48} className="h-12 w-12 shrink-0 object-cover" />
@@ -383,29 +386,9 @@ const IstBitcoinHalal = () => {
                 </div>
               </div>
 
-              {/* Kurzvergleich direkt nach der Autorzeile wie frontal (Tor S-REIHENFOLGE-KOPF, Skill seo-beitrag Schritt 10). */}
-              <div className="mt-8">
-                <KartenReihe etikett="Kurzer Vergleich" titel="3 Arten von Krypto auf einen Blick" anzahl={ARTEN.length}>
-                  {ARTEN.map((a, i) => (
-                    <Karte key={a.art} nummer={i + 1} kopf={a.art} erste={i === 0}>
-                      <Marke ton={a.ton}>{a.marke}</Marke>
-                      <Etikett className="mt-4">Was es ist</Etikett>
-                      <p className="mt-1 text-[15px] leading-snug text-foreground">{a.was}</p>
-                      <Etikett className="mt-3">Warum</Etikett>
-                      <p className="mt-1 text-[15px] font-semibold leading-snug text-foreground">{a.warum}</p>
-                      <a
-                        href={`#${a.ziel}`}
-                        className="mb-4 mt-5 flex min-h-[44px] items-center justify-center gap-1.5 border border-border bg-muted/60 py-2.5 font-mono text-[12px] uppercase tracking-[0.12em] text-foreground transition-colors hover:border-foreground sm:mt-auto"
-                      >
-                        Zum Abschnitt
-                        <ArrowDown className="h-3.5 w-3.5" aria-hidden />
-                      </a>
-                    </Karte>
-                  ))}
-                </KartenReihe>
-              </div>
+              <Titelbild themenwort="Krypto" titel={TITEL} alt="Titelbild: Ist Bitcoin halal? Der komplette Guide 2026, finanzmuslim Blog" />
 
-              <nav aria-label="Auf dieser Seite" className="mt-7 border-y border-border xl:hidden">
+              <nav aria-label="Auf dieser Seite" className="mt-6 border-y border-border xl:hidden">
                 <button
                   type="button"
                   onClick={() => setOffen((v) => !v)}
@@ -417,6 +400,8 @@ const IstBitcoinHalal = () => {
                 </button>
                 {offen && <div className="pb-3">{inhalt}</div>}
               </nav>
+
+              <DasWichtigste id="das-wichtigste" titel={titelVon("das-wichtigste")} punkte={WICHTIGSTES} />
 
               {/* Einstieg als kleine Szene wie frontal, die Antwort in den ersten 100 Wörtern */}
               <div className="mt-8">
@@ -433,31 +418,15 @@ const IstBitcoinHalal = () => {
                   </p>
                 </Text>
 
-                <section className="mt-10 border-l-2 border-primary bg-muted px-5 py-6 md:px-8 md:py-7">
-                  <Ueber id="das-wichtigste" />
-                  <ul className="mt-5 space-y-3.5 text-[16px] leading-[1.6] text-foreground/75">
-                    {WICHTIGSTES.map((w) => (
-                      <li key={w.lead} className="flex gap-3">
-                        <span className="mt-[10px] h-1.5 w-1.5 shrink-0 bg-primary" aria-hidden />
-                        <span>
-                          <Fett>{w.lead}</Fett> {w.text}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-
                 <section className="mt-14">
                   <Ueber id="uebersicht" />
                   <Text>
                     <p>Bei Bitcoin zählt, was du damit machst. Beim Kaufen sind die Gelehrten uneins, einiges andere fällt sicher weg.</p>
                   </Text>
-                  <KartenTabelle
+                  {/* SEO97: Tabelle auch am Handy als Tabelle ohne Wischen (vorher KartenTabelle, am Handy je Zeile eine Karte). */}
+                  <UrteilTabelle
                     kopf={["Was du machst", "Einordnung", "Warum"]}
-                    zeilen={TUN.map((t) => ({
-                      schluessel: t.tun,
-                      werte: [t.tun, <Marke ton={t.ton}>{t.marke}</Marke>, t.warum],
-                    }))}
+                    zeilen={TUN.map((t) => ({ schluessel: t.tun, name: t.tun, marke: <Marke ton={t.ton}>{t.marke}</Marke>, warum: t.warum }))}
                   />
                   <Kernsatz>Ob Bitcoin erlaubt ist, ist offen. Dass Hebel und Wetten wegfallen, ist es nicht.</Kernsatz>
                 </section>
@@ -469,9 +438,20 @@ const IstBitcoinHalal = () => {
 
                 <section className="mt-14">
                   <Ueber id="wer-sagt-was" />
-                  <KartenTabelle
+                  {/* SEO97: die drei Arten aus der früheren Karten-Reihe oben, Sätze wortgleich aus ARTEN (Konzept 3c: Tabelle statt Kacheln). */}
+                  <Text>
+                    <p>Krypto ist nicht gleich Krypto. Bei drei Arten fällt die Antwort verschieden aus:</p>
+                  </Text>
+                  <UrteilTabelle
+                    kopf={["Art", "Einordnung", "Warum"]}
+                    zeilen={ARTEN.map((a) => ({ schluessel: a.art, name: a.art, unter: a.was, marke: <Marke ton={a.ton}>{a.marke}</Marke>, warum: a.warum }))}
+                  />
+                  <Text>
+                    <p>Bei Bitcoin selbst gehen die Stimmen auseinander:</p>
+                  </Text>
+                  <UrteilTabelle
                     kopf={["Wer", "Einordnung", "Warum"]}
-                    zeilen={STIMMEN.map((z) => ({ schluessel: z.wer, werte: [z.wer, z.wie, z.warum] }))}
+                    zeilen={STIMMEN.map((z) => ({ schluessel: z.wer, name: z.wer, marke: z.wie, warum: z.warum }))}
                   />
                   <Kernsatz>Darum gibt es heute keine Antwort, die für alle gilt.</Kernsatz>
                 </section>
@@ -534,6 +514,18 @@ const IstBitcoinHalal = () => {
                       ist für deinen Sparplan, nicht für Bitcoin.
                     </p>
                   </Text>
+                  {/* SEO97: echter Bildschirm (Konzept 3d Art 1). Quelle: google.com/search?q=bitcoin+kurs+euro, Zeitraum 1 J., in Elias' Chrome
+                      am 01.12.2026 aufgenommen (Ausschnitt der Kursanzeige, 2-fach). */}
+                  <Text>
+                    <p>So stark schwankte Bitcoin im letzten Jahr:</p>
+                  </Text>
+                  <Bildschirm
+                    src="/blog/muster/bitcoin-kurs-ein-jahr-google.webp"
+                    alt="Bitcoin-Kurs in Euro über ein Jahr bei Google: 55.938,77 Euro am 1. Dezember 2026, 24,33 Prozent weniger als vor einem Jahr, dazwischen zwischen rund 52.000 und 83.000 Euro"
+                    breite={1368}
+                    hoehe={848}
+                    quelle="Bitcoin in Euro über ein Jahr, Kursanzeige bei Google, aufgenommen am 01.12.2026."
+                  />
                   {BTC && (
                     <Tabelle
                       kopf={[{ titel: "Kurs" }, { titel: "6 Monate", rechts: true }, { titel: "1 Jahr", rechts: true }, { titel: "5 Jahre", rechts: true }]}

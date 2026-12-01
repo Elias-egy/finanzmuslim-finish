@@ -730,3 +730,150 @@ export const Tauschbild = ({
     </figure>
   );
 };
+
+/* ------------------------------------------------------------------ */
+/* Muster SEO97 (01.12.2026): Kopf wie frontal.so/blog/linkedin-b2b-lead-generation                    */
+/* Konzept data/seo/plan/2026-12-01-seo94-konzept-beitraege.md im Vault, Abschnitt 3a Nr. 2, 3c, 3d.   */
+/* ------------------------------------------------------------------ */
+
+/** Feine Bögen links und rechts wie im Titelbild von Frontal, hier hell auf Weiß (Konzept 3a Nr. 2: „feines Linienmuster“). */
+const TitelbildLinien = () => {
+  const boegen = Array.from({ length: 9 }, (_, i) => 260 + i * 46);
+  return (
+    <svg viewBox="0 0 1900 1000" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
+      <g fill="none" stroke="hsl(var(--primary))" strokeWidth="1.4" opacity="0.22">
+        {boegen.map((r) => (
+          <circle key={`l${r}`} cx={-60} cy={500} r={r} />
+        ))}
+        {boegen.map((r) => (
+          <circle key={`r${r}`} cx={1960} cy={500} r={r} />
+        ))}
+      </g>
+      <g stroke="hsl(var(--foreground))" strokeWidth="1.2" opacity="0.14">
+        <line x1="410" y1="0" x2="410" y2="1000" />
+        <line x1="1490" y1="0" x2="1490" y2="1000" />
+        <line x1="0" y1="150" x2="1900" y2="150" />
+        <line x1="0" y1="850" x2="1900" y2="850" />
+      </g>
+      <g stroke="hsl(var(--foreground))" strokeWidth="2" opacity="0.45">
+        {[
+          [410, 150],
+          [1490, 150],
+          [410, 850],
+          [1490, 850],
+        ].map(([x, y]) => (
+          <g key={`${x}-${y}`}>
+            <line x1={x - 14} y1={y} x2={x + 14} y2={y} />
+            <line x1={x} y1={y - 14} x2={x} y2={y + 14} />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+};
+
+/**
+ * Titelbild vorne, direkt nach der Autorzeile (Elias SEO94-02: „einfach nur ein Bild vorne, Key Takeaways und dann geht es
+ * einfach los“; Vorbild frontal-7step-1440-kopf.jpg, 720 × 378). Weiße Kachel 1,9 : 1 im finanzmuslim-Look, Themenwort,
+ * Titel groß in Serifen, kleine Wortmarke, feines Linienmuster; kein Foto, keine bunte Illustration. Schrift wächst mit der
+ * Breite (Containereinheiten), damit die Kachel am Handy wie ein Bild verkleinert aussieht.
+ */
+export const Titelbild = ({ themenwort, titel, alt }: { themenwort: string; titel: string; alt: string }) => (
+  <figure
+    data-vorlage="titelbild"
+    role="img"
+    aria-label={alt}
+    className="relative mt-8 aspect-[1.9/1] w-full overflow-hidden border border-border bg-background [container-type:inline-size]"
+  >
+    <TitelbildLinien />
+    <div className="absolute inset-y-0 left-[21.6%] right-[19%] flex flex-col" aria-hidden="true">
+      <p className="mt-[3.2cqw] text-[2.9cqw] font-bold leading-none tracking-[-0.02em] text-primary">finanzmuslim</p>
+      <div className="flex flex-1 flex-col justify-center">
+        <span className="w-fit border border-primary/40 px-[0.9cqw] py-[0.35cqw] font-mono text-[1.7cqw] uppercase leading-none tracking-[0.14em] text-primary">
+          {themenwort}
+        </span>
+        <p className="font-titel mt-[1.6cqw] text-[5.3cqw] leading-[1.08] tracking-[-0.02em] text-foreground [text-wrap:balance]">{titel}</p>
+      </div>
+      <p className="mb-[2.6cqw] font-mono text-[1.6cqw] uppercase tracking-[0.14em] text-muted-foreground">finanzmuslim.com/blog</p>
+    </div>
+  </figure>
+);
+
+/** Kleines Themenwort über der H1 wie bei Frontal („LINKEDIN“). */
+export const Themenwort = ({ children }: { children: ReactNode }) => (
+  <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.14em] text-primary">{children}</p>
+);
+
+/** „Das Wichtigste“ direkt unter dem Titelbild: hellgrauer Grund, dünne Linie links (Konzept 3a Nr. 3, Frontal Key Takeaways). */
+export const DasWichtigste = ({ id, titel, punkte }: { id: string; titel: string; punkte: { lead: string; text: ReactNode }[] }) => (
+  <section className="mt-8 border-l-2 border-primary bg-muted px-5 py-6 md:px-8 md:py-7">
+    <H2 id={id}>{titel}</H2>
+    <ul className="mt-5 space-y-3.5 text-[16px] leading-[1.6] text-foreground/75">
+      {punkte.map((w) => (
+        <li key={w.lead} className="flex gap-3">
+          <span className="mt-[10px] h-1.5 w-1.5 shrink-0 bg-primary" aria-hidden />
+          <span>
+            <strong className="font-semibold text-foreground">{w.lead}</strong> {w.text}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+);
+
+/**
+ * Tabelle „Was / geht das? / warum“ statt Kachel-Reihe (Konzept 3c: „Dinge mit zwei oder mehr gleichen Merkmalen → Tabelle“).
+ * Am Laptop drei Spalten. Am Handy ohne Wischen: Name und Einordnung nebeneinander, der Grund darunter über die volle Breite
+ * (die Zeile wird ein Raster, die Spaltenüberschrift „Warum“ steht dann nicht mehr über einer eigenen Spalte).
+ */
+export const UrteilTabelle = ({
+  kopf,
+  zeilen,
+}: {
+  kopf: [string, string, string];
+  zeilen: { schluessel: string; name: ReactNode; unter?: ReactNode; marke: ReactNode; warum: ReactNode }[];
+}) => (
+  <div className="mt-5 max-w-[720px] border border-border">
+    <table role="table" className="block w-full border-collapse text-[15px] sm:table">
+      <thead role="rowgroup" className="block sm:table-header-group">
+        <tr role="row" className="grid grid-cols-[minmax(0,1fr)_auto] bg-muted text-left sm:table-row">
+          {kopf.map((k, i) => (
+            <th
+              key={k}
+              scope="col"
+              role="columnheader"
+              className={`px-3 py-3 align-bottom font-mono text-[12px] font-normal uppercase tracking-[0.08em] text-muted-foreground sm:px-4 ${
+                i === 2 ? "hidden sm:table-cell" : ""
+              } ${i === 1 ? "text-right sm:text-left" : ""}`}
+            >
+              {k}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody role="rowgroup" className="block sm:table-row-group">
+        {zeilen.map((z) => (
+          <tr key={z.schluessel} role="row" className="grid grid-cols-[minmax(0,1fr)_auto] border-t border-border sm:table-row">
+            <th scope="row" role="rowheader" className="px-3 pb-1 pt-3 text-left align-top font-normal sm:w-[34%] sm:px-4 sm:py-3.5">
+              <span className="block font-semibold leading-snug text-foreground">{z.name}</span>
+              {z.unter && <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{z.unter}</span>}
+            </th>
+            <td role="cell" className="whitespace-nowrap px-3 pb-1 pt-3 text-right align-top sm:w-[22%] sm:px-4 sm:py-3.5 sm:text-left">{z.marke}</td>
+            <td role="cell" className="col-span-2 px-3 pb-3 pt-1 align-top leading-snug text-foreground/80 sm:px-4 sm:py-3.5">{z.warum}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+);
+
+/**
+ * Echter Bildschirm einer öffentlichen Seite (Konzept 3d Art 1, Vorbild Frontal 7-Step „LinkedIn-Profil“): volle Spaltenbreite,
+ * keine runden Ecken, kein Schatten, dünner hellgrauer Rand, weil die Seiten selbst weiß sind; Quelle in einer Zeile darunter.
+ */
+export const Bildschirm = ({ src, alt, breite, hoehe, quelle }: { src: string; alt: string; breite: number; hoehe: number; quelle: ReactNode }) => (
+  <figure data-vorlage="bildschirm" className="mt-6 max-w-[664px]">
+    <img src={src} alt={alt} width={breite} height={hoehe} loading="lazy" decoding="async" className="block h-auto w-full border border-border" />
+    <figcaption className="mt-2 text-[13px] leading-snug text-muted-foreground">{quelle}</figcaption>
+  </figure>
+);

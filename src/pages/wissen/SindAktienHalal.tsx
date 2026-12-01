@@ -12,14 +12,14 @@ import {
   AnbieterKasten,
   AutorAufruf,
   BIO,
+  Bildschirm,
+  DasWichtigste,
   Etikett,
   euro,
   GoogleKasten,
   H2,
   H3,
   INSTAGRAM,
-  Karte,
-  KartenReihe,
   Kernsatz,
   LINKEDIN,
   LINKEDIN_FIRMA,
@@ -27,9 +27,11 @@ import {
   PROFILE,
   Seitenleiste,
   SITE,
-  Tabelle,
   Text,
+  Themenwort,
+  Titelbild,
   TL,
+  UrteilTabelle,
   useAktiv,
   Werbung,
   YOUTUBE,
@@ -65,18 +67,18 @@ const KNOPF = "Halal anlegen";
 
 type Abschnitt = { id: string; titel: string; leiste?: boolean; kurz?: string };
 const ABSCHNITTE: Abschnitt[] = [
-  /** Überschrift der Karten-Reihe (bausteine KartenReihe, id kurzer-vergleich), darum nur im Inhaltsverzeichnis. Elias SEO63: wie frontal „Quick Compare“ gleich unter dem Kopf. */
-  { id: "kurzer-vergleich", titel: "5 Wege an der Börse auf einen Blick", leiste: true, kurz: "5 Wege an der Börse" },
+  /* SEO97 (Muster): Karten-Reihe „5 Wege an der Börse“ entfällt, die 5 Wege stehen als Tabelle unter „Die Übersicht“ (Konzept 3c). */
   { id: "das-wichtigste", titel: "Das Wichtigste", leiste: true },
-  { id: "uebersicht", titel: "Aktien halal oder haram? Die Übersicht", leiste: true, kurz: "Halal oder haram" },
+  { id: "uebersicht", titel: "Aktien halal oder haram? Die Übersicht", leiste: true, kurz: "5 Wege an der Börse" },
   { id: "aktien-halal", titel: "Sind Aktien halal?", leiste: true, kurz: "Sind Aktien halal?" },
   { id: "welche-aktien", titel: "Welche Aktien sind halal und welche haram?", leiste: true, kurz: "Welche Aktien haram sind" },
   { id: "zinsen", titel: "Wie viel Zinsen darf eine Firma haben?", leiste: true, kurz: "Die Regeln für Zinsen" },
-  { id: "rechner", titel: "Konto oder Halal ETF: Was wäre aus deinem Geld geworden?", leiste: true, kurz: "Rechner mit echten Kursen" },
+  /* SEO97: H2 als Leserfrage ohne Doppelpunkt (Konzept 6c, Wortlaut nach Finanzfluss „Lohnt es sich …?“), vorher „Konto oder Halal ETF: Was wäre aus deinem Geld geworden?“. */
+  { id: "rechner", titel: "Lohnt es sich, als Muslim in Aktien zu investieren?", leiste: true, kurz: "Rechner mit echten Kursen" },
   { id: "nicht-selbst-pruefen", titel: "Musst du das alles selbst prüfen?", leiste: true, kurz: "Halal ETF oder Prüf-App" },
   { id: "trading", titel: "Ist Trading haram?", leiste: true, kurz: "Ist Trading haram?" },
   { id: "haeufige-fragen", titel: "Häufige Fragen", leiste: true },
-  { id: "naechster-schritt", titel: "Dein nächster Schritt: das passende Depot" },
+  { id: "naechster-schritt", titel: "Dein nächster Schritt" },
 ];
 const titelVon = (id: string) => ABSCHNITTE.find((a) => a.id === id)!.titel;
 const LEISTE = ABSCHNITTE.filter((a) => a.leiste);
@@ -692,9 +694,10 @@ const SindAktienHalal = () => {
               <span>Sind Aktien haram?</span>
             </nav>
 
-            <article className="mt-8">
-              {/* Elias SEO63 „Halte dich immer wieder an dem Vergleich“: Kopf wie frontal.so/blog/best-gtm-agencies und /blog/ist-versicherung-haram:
-                  ein Titel, Autorzeile, gleich der Kurzvergleich, keine Häkchen. */}
+            <article>
+              {/* SEO97 Muster (Elias SEO94-02 „Bild vorne, Key Takeaways und dann geht es einfach los“): Kopf wie
+                  frontal.so/blog/linkedin-b2b-lead-generation, Themenwort, Titel, Autorzeile, Titelbild, Das Wichtigste. */}
+              <Themenwort>Aktien</Themenwort>
               <h1 className="font-titel mt-3 text-[32px] leading-[1.07] tracking-[-0.03em] text-foreground [text-wrap:balance] md:text-[42px]">{TITEL}</h1>
               <div data-vorlage="autorzeile" className="mt-6 flex items-start justify-between gap-4 border-b border-border pb-6">
                 <div className="flex gap-3">
@@ -715,34 +718,9 @@ const SindAktienHalal = () => {
                 </div>
               </div>
 
-              <div className="mt-8">
-                <KartenReihe etikett="Kurzer Vergleich" titel="5 Wege an der Börse auf einen Blick" anzahl={WEGE.length}>
-                  {WEGE.map((w, i) => (
-                    <Karte key={w.weg} nummer={i + 1} kopf={w.weg} erste={i === 0}>
-                      <Marke ton={w.ton}>{w.marke}</Marke>
-                      <div className="mt-3 flex h-10 items-center">{w.logos}</div>
-                      {w.logos && <p className="mt-1 min-h-[1.375em] text-[14px] leading-snug text-foreground/70">{w.hinweis ?? ""}</p>}
-                      <Etikett className="mt-4">Besonders</Etikett>
-                      <p className="font-titel mt-1.5 min-h-[2.4em] text-[19px] leading-[1.2] text-foreground">{w.besonders}</p>
-                      <Etikett className="mt-4">Du kaufst</Etikett>
-                      <p className="mt-1 text-[15px] leading-snug text-foreground">{w.kaufst}</p>
-                      <Etikett className="mt-3">Haken</Etikett>
-                      <p className="mt-1 text-[15px] leading-snug text-foreground">{w.haken}</p>
-                      <Etikett className="mt-3">Passt für</Etikett>
-                      <p className="mt-1 text-[15px] font-semibold leading-snug text-foreground">{w.passt}</p>
-                      <a
-                        href={`#${w.ziel}`}
-                        className="mb-4 mt-5 flex min-h-[44px] items-center justify-center gap-1.5 border border-border bg-muted/60 py-2.5 font-mono text-[12px] uppercase tracking-[0.12em] text-foreground transition-colors hover:border-foreground sm:mt-auto"
-                      >
-                        Zum Abschnitt
-                        <ArrowDown className="h-3.5 w-3.5" aria-hidden />
-                      </a>
-                    </Karte>
-                  ))}
-                </KartenReihe>
-              </div>
+              <Titelbild themenwort="Aktien" titel={TITEL} alt="Titelbild: Sind Aktien haram? Der komplette Guide 2026, finanzmuslim Blog" />
 
-              <nav aria-label="Auf dieser Seite" className="mt-10 border-y border-border xl:hidden">
+              <nav aria-label="Auf dieser Seite" className="mt-6 border-y border-border xl:hidden">
                 <button
                   type="button"
                   onClick={() => setOffen((v) => !v)}
@@ -754,6 +732,8 @@ const SindAktienHalal = () => {
                 </button>
                 {offen && <div className="pb-3">{inhalt}</div>}
               </nav>
+
+              <DasWichtigste id="das-wichtigste" titel={titelVon("das-wichtigste")} punkte={WICHTIGSTES} />
 
               {/* Einstieg als kleine Szene mit dem Kollegen (Elias SEO61), die Antwort in den ersten 100 Wörtern, die Zahl aus dem Rechner */}
               <div className="mt-8">
@@ -770,32 +750,20 @@ const SindAktienHalal = () => {
                   </p>
                 </Text>
 
-                <section className="mt-10 border-l-2 border-primary bg-muted px-5 py-6 md:px-8 md:py-7">
-                  <Ueber id="das-wichtigste" />
-                  <ul className="mt-5 space-y-3.5 text-[16px] leading-[1.6] text-foreground/75">
-                    {WICHTIGSTES.map((w) => (
-                      <li key={w.lead} className="flex gap-3">
-                        <span className="mt-[10px] h-1.5 w-1.5 shrink-0 bg-primary" aria-hidden />
-                        <span>
-                          <strong className="font-semibold text-foreground">{w.lead}</strong> {w.text}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-
                 <section className="mt-14">
                   <Ueber id="uebersicht" />
                   <Text>
                     <p>An der Börse kaufst du einen von fünf Wegen. Halal sind Anteile an Firmen, deren Geschäft und Finanzen halal sind. Haram sind Zins und Wette.</p>
                   </Text>
-                  <Tabelle
-                    kopf={[{ titel: "Weg an der Börse" }, { titel: "Einordnung", eng: true }]}
+                  {/* SEO97: statt Karten-Reihe oben eine Tabelle Weg / geht das? / warum (Konzept 3c), Sätze wortgleich aus WEGE. */}
+                  <UrteilTabelle
+                    kopf={["Weg an der Börse", "Geht das?", "Warum"]}
                     zeilen={WEGE.map((w) => ({
                       schluessel: w.weg,
                       name: <a href={`#${w.ziel}`} className="underline decoration-border underline-offset-[3px] hover:text-primary">{w.weg}</a>,
                       unter: `Du kaufst ${w.kaufst}`,
-                      zellen: [<Marke key="m" ton={w.ton}>{w.marke}</Marke>],
+                      marke: <Marke ton={w.ton}>{w.marke}</Marke>,
+                      warum: `${w.besonders}. ${w.haken}.`,
                     }))}
                   />
                 </section>
@@ -894,6 +862,18 @@ const SindAktienHalal = () => {
                       Nein. Die Regeln sind klar, und meist prüft sie schon jemand für dich. Du musst nur wissen, wo.
                     </p>
                   </Text>
+                  {/* SEO97: echter Bildschirm (Konzept 3d Art 1). Quelle: ishares.com/de/privatanleger/de/produkte/251394/ishares-msci-world-islamic-ucits-etf-iusd,
+                      in Elias' Chrome am 01.12.2026 aufgenommen (Ausschnitt Name und Kennzahlen der Produktseite, 2-fach). Der Fonds ist Platz 1 der Halal-ETF-Liste (PLATZ1). */}
+                  <Text>
+                    <p>So sieht ein zertifizierter Halal ETF beim Anbieter aus, hier der iShares MSCI World Islamic:</p>
+                  </Text>
+                  <Bildschirm
+                    src="/blog/muster/ishares-msci-world-islamic-factsheet.webp"
+                    alt="Produktseite des iShares MSCI World Islamic UCITS ETF bei iShares: Kurs 63,62 US-Dollar am 30.11.2026, ausschüttend, seit Jahresbeginn 9,12 Prozent im Plus"
+                    breite={1356}
+                    hoehe={896}
+                    quelle="Produktseite des iShares MSCI World Islamic (ISIN IE00B27YCN58) bei iShares, aufgenommen am 01.12.2026."
+                  />
                   <div className="mt-6 grid max-w-[664px] gap-3 sm:grid-cols-2">
                     <div className="flex flex-col border border-border bg-card p-5">
                       <div className="flex items-center justify-between gap-3">
