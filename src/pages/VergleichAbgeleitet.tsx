@@ -6,6 +6,10 @@ import { ReihenfolgeGeaendert } from "@/components/vergleich/VergleichsBausteine
 import { juengsterStand } from "@/lib/juengsterStand";
 import { etfSparplanDepots } from "@/data/abgeleiteteVergleiche";
 import type { VergleichsZeile } from "@/components/vergleich/vergleichTypen";
+import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
+import { RText } from "@/components/vergleich/VergleichsRatgeber";
+import { siegerDerSeite } from "@/lib/vergleichAssistent";
+import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 
 /**
  * Der ETF-Sparplan-Vergleich aus den Daten des Depot-Vergleichs (Elias, 23.11.2026, VG1, Auswahl in
@@ -13,8 +17,6 @@ import type { VergleichsZeile } from "@/components/vergleich/vergleichTypen";
  * „Ja, beide sollen raus, Studenten.“), ihre Adressen leiten auf /vergleich/girokonto.
  */
 
-const AKTUALISIERT = "23.11.2026";
-const MONAT_JAHR = AKTUALISIERT.slice(3).replace(".", "/");
 
 const ReihenfolgeSatz = ({ was }: { was?: "Depot" | "Girokonto" }) => (
   <>
@@ -34,12 +36,15 @@ const mitVorn = (zeilen: VergleichsZeile[], vorn: string[]): VergleichsZeile[] =
 
 /* ------------------------------------------------------------ ETF-Sparplan */
 
+/* SEO93-04 (Elias 01.12.2026, Vergleich wie Finanzfluss mit Beschreibungsblock darunter): „Was ist ein ETF-Sparplan?“ steht jetzt als erster
+   Abschnitt des Blocks (wie „Was ist ein Girokonto?“ bei Finanzfluss), nicht mehr doppelt in den Fragen. Text unverändert. */
+const WAS_IST_SPARPLAN =
+  "Du legst fest, wie viel jeden Monat automatisch in einen ETF fließt, zum Beispiel 50 €. Das Depot kauft dann von selbst. So baust du Vermögen auf, ohne jeden Monat daran zu denken.";
+
+/** Platz 1 aus derselben Ordnung wie die Liste oben, nie von Hand. */
+const SPARPLAN_SIEGER = siegerDerSeite(etfSparplanDepots, "depot", DEPOT_FINANZ_MAX);
+
 const SPARPLAN_FAQ = [
-  {
-    frage: "Was ist ein ETF-Sparplan?",
-    antwort:
-      "Du legst fest, wie viel jeden Monat automatisch in einen ETF fließt, zum Beispiel 50 €. Das Depot kauft dann von selbst. So baust du Vermögen auf, ohne jeden Monat daran zu denken.",
-  },
   {
     frage: "Kann ich jeden Halal-ETF als Sparplan besparen?",
     antwort:
@@ -53,13 +58,20 @@ const SPARPLAN_FAQ = [
   { frage: "Wie entsteht die Reihenfolge?", antwort: reihenfolgeAntwort("Depot") },
 ];
 
+const SPARPLAN_KRITERIEN = [
+  { titel: "Sparplan kostenlos", text: "Die Ausführung des ETF-Sparplans kostet 0 €, ganz oder bei den großen Fondsgesellschaften. Nur solche Depots stehen hier." },
+  { titel: "Ohne Zinsen nutzbar", text: "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Geht beides nicht, gibt es keine Note." },
+  { titel: "Halal-Anlagen", text: "Wie viele Halal-ETFs und Fonds, Sukuk und Edelmetalle aus unserem Halal-Anlagen-Vergleich kannst du dort kaufen? Ein Halal-ETF zählt doppelt, Royal Mint Gold wie ein ETF." },
+  { titel: "Kein Kredit ab Start", text: "Räumt dir das Depot ab der Eröffnung einen Kredit ein, zählen die Halal-Merkmale 10 % weniger." },
+];
+
 export const VergleichEtfSparplan = () => (
   <VergleichsSeite
     pfad="/vergleich/etf-sparplan"
     brotkrumen="ETF-Sparplan-Vergleich"
     titel="ETF-Sparplan-Vergleich 2026"
-    untertitel={`Die besten Sparplan-Depots für Muslime ${MONAT_JAHR}`}
-    seoTitel="ETF-Sparplan-Vergleich 2026: Halal-ETFs kostenlos besparen"
+    untertitel={`Die besten Sparplan-Depots für Muslime ${UPDATE_MONAT}`}
+    seoTitel="ETF Sparplan Vergleich 2026 für Muslime | finanzmuslim"
     auszeichnungen={{ nummerEins: "Bestes Sparplan-Depot" }}
     seoText={`${etfSparplanDepots.length} Depots mit kostenlosem ETF-Sparplan, in denen du Halal-ETFs kaufen kannst: ohne Zinsen nutzbar, ab 1 € im Monat.`}
     einheit="Depots"
@@ -80,13 +92,31 @@ export const VergleichEtfSparplan = () => (
     stand={juengsterStand(etfSparplanDepots, "14.09.2026")}
     standHinweis="Halal-Merkmale geprüft, Konditionen vom 14.09.2026"
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026. Halal-Merkmale: beim Anbieter geprüft."
-    kriterien={[
-      { titel: "Sparplan kostenlos", text: "Die Ausführung des ETF-Sparplans kostet 0 €, ganz oder bei den großen Fondsgesellschaften. Nur solche Depots stehen hier." },
-      { titel: "Ohne Zinsen nutzbar", text: "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Geht beides nicht, gibt es keine Note." },
-      { titel: "Halal-Anlagen", text: "Wie viele Halal-ETFs und Fonds, Sukuk und Edelmetalle aus unserem Halal-Anlagen-Vergleich kannst du dort kaufen? Ein Halal-ETF zählt doppelt, Royal Mint Gold wie ein ETF." },
-      { titel: "Kein Kredit ab Start", text: "Räumt dir das Depot ab der Eröffnung einen Kredit ein, zählen die Halal-Merkmale 10 % weniger." },
-    ]}
+    kriterien={SPARPLAN_KRITERIEN}
     faq={SPARPLAN_FAQ}
+    ratgeber={
+      <BeschreibungsBlock
+        abschnitte={[
+          {
+            id: "was-ist-ein-etf-sparplan",
+            titel: "Was ist ein ETF-Sparplan?",
+            inhalt: (
+              <>
+                <RText>{WAS_IST_SPARPLAN}</RText>
+                {SPARPLAN_SIEGER && (
+                  <RText>In unserem ETF-Sparplan-Vergleich liegt {SPARPLAN_SIEGER.name} vorn.</RText>
+                )}
+              </>
+            ),
+          },
+        ]}
+        kriterienTitel="So vergleichen wir die Sparplan-Depots"
+        kriterien={SPARPLAN_KRITERIEN}
+        faq={SPARPLAN_FAQ}
+        nummerEins={SPARPLAN_SIEGER}
+        auszeichnung="Bestes Sparplan-Depot"
+      />
+    }
     weiterlesen={[
       { to: "/vergleich/depot", name: "Depot-Vergleich", text: "Alle Depots im Vergleich." },
       { to: "/blog/halal-etf", name: "Beste Halal ETFs 2026", text: "Acht Halal ETFs mit Kosten und Rendite." },

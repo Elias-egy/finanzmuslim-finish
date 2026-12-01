@@ -4,6 +4,10 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import VergleichDepot from "./VergleichDepot";
 import VergleichGirokonto from "./VergleichGirokonto";
 import VergleichGeschaeftskonto from "./VergleichGeschaeftskonto";
+import VergleichEdelmetalle from "./VergleichEdelmetalle";
+import VergleichKrypto from "./VergleichKrypto";
+import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
+import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
@@ -14,7 +18,11 @@ import { giroFragen } from "@/data/giroRatgeber";
 // SEO90 (30.11.2026): Die drei Vergleiche tragen das Hauptwort mit den meisten Suchen vorn (Ahrefs 25./26.11.: „depot vergleich“ 3.700 gegen „bestes depot“ 700,
 // „girokonto vergleich“ 14.000, „geschäftskonto vergleich“ 15.000). SEO81 (25.11.) hatte das Depot auf „bestes depot“ umgestellt, das war überholt.
 // Title: Hauptwort, Jahr, „für Muslime“, „| finanzmuslim“, unter 60 Zeichen, nie ein Doppelpunkt (Regelbuch seo-und-blog, Nie). Meta 150 bis 160 Zeichen.
-describe("Vergleiche: Kopf, Meta, Das Wichtigste, Autor, Schema, FAQ im Quelltext", () => {
+// SEO93-04 (01.12.2026), Elias: „Es gibt einen Unterschied zwischen Blog oder ich mache einen Girokonto-Vergleich wie bei Finanzfluss. Und darunter noch
+// sozusagen ein Beschreibungsblock.“ (Vault raw/2026-12-01-elias-seo93-04-vergleich-wie-finanzfluss-kein-blog-dezember-update.md). Die Blog-Bausteine aus
+// SEO90 (Das Wichtigste, Autor mit LinkedIn, Veröffentlicht und Aktualisiert, datePublished und author im Schema) sind auf Vergleichen verboten; oben
+// H1 und Unterzeile mit dem Monat des Updates, dann der Vergleich, darunter der Beschreibungsblock mit Inhaltsverzeichnis.
+describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Beschreibungsblock, FAQ im Quelltext", () => {
   beforeAll(() => {
     // jsdom kennt keine Beobachter; die Tabelle braucht sie nur für die Scroll-Stelle.
     const leer = class {
@@ -69,29 +77,6 @@ describe("Vergleiche: Kopf, Meta, Das Wichtigste, Autor, Schema, FAQ im Quelltex
         expect(m).not.toMatch(/[–—]/);
       });
 
-      it("Das Wichtigste steht gleich unter dem Titel, ohne Knopf, und alle Sätze enthalten keinen Gedankenstrich", () => {
-        const { container } = zeige(Seite, pfad);
-        const block = container.querySelector("#das-wichtigste")?.closest("section");
-        expect(block).not.toBeNull();
-        expect(block!.querySelectorAll("li").length).toBeGreaterThanOrEqual(3);
-        expect(block!.querySelectorAll("li").length).toBeLessThanOrEqual(5);
-        expect(block!.querySelector("a, button")).toBeNull();
-        expect(block!.textContent).not.toMatch(/[–—]/);
-        const h1El = container.querySelector("h1")!;
-        expect(h1El.compareDocumentPosition(block!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-      });
-
-      it("Autorenkasten mit Link zu LinkedIn, Veröffentlicht und Aktualisiert; Schema mit Autor, datePublished und dateModified", () => {
-        const { container } = zeige(Seite, pfad);
-        expect(container.querySelector('a[href="https://www.linkedin.com/in/elias-el-gendy"]')).not.toBeNull();
-        expect(container.textContent).toMatch(/Veröffentlicht am: \d{1,2}\. \w+ 2026/);
-        expect(container.textContent).toMatch(/Aktualisiert am: \d{1,2}\. \w+ 2026/);
-        const k = webPage();
-        expect(k?.datePublished).toMatch(/^2026-\d\d-\d\d$/);
-        expect(k?.dateModified).toMatch(/^2026-\d\d-\d\d$/);
-        expect(k?.author?.["@type"]).toBe("Person");
-        expect(k?.author?.name).toBe("Elias El-Gendy");
-      });
 
       it("Schema: headline im WebPage-Knoten ist die H1 (falls gesetzt)", () => {
         const { container } = zeige(Seite, pfad);
@@ -109,6 +94,74 @@ describe("Vergleiche: Kopf, Meta, Das Wichtigste, Autor, Schema, FAQ im Quelltex
         expect(fragen.length).toBeLessThanOrEqual(10);
         const sichtbar = (container.textContent ?? "").replace(/\s+/g, " ");
         for (const f of fragen) expect(sichtbar, f.name).toContain(f.acceptedAnswer.text.replace(/\s+/g, " "));
+      });
+    });
+  }
+
+  /* SEO93-04: alle Vergleiche der Vorschau (Deutschland). */
+  const ALLE = [
+    { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot" },
+    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto" },
+    { name: "Geschäftskonto", Seite: VergleichGeschaeftskonto, pfad: "/vergleich/geschaeftskonto" },
+    { name: "Edelmetalle", Seite: VergleichEdelmetalle, pfad: "/vergleich/edelmetalle" },
+    { name: "Krypto", Seite: VergleichKrypto, pfad: "/vergleich/krypto" },
+    { name: "ETF-Sparplan", Seite: VergleichEtfSparplan, pfad: "/vergleich/etf-sparplan" },
+  ];
+
+  for (const { name, Seite, pfad } of ALLE) {
+    describe(`${name}: Vergleich wie Finanzfluss, kein Blog (SEO93-04)`, () => {
+      it("kein „Das Wichtigste“, kein Autor mit LinkedIn, kein „Veröffentlicht“ oder „Aktualisiert“, kein November", () => {
+        const { container } = zeige(Seite, pfad);
+        const text = container.textContent ?? "";
+        expect(container.querySelector("#das-wichtigste")).toBeNull();
+        expect(text).not.toContain("Das Wichtigste");
+        expect(container.querySelector('a[href*="linkedin.com"]')).toBeNull();
+        expect(container.querySelector('a[rel~="author"]')).toBeNull();
+        expect(text).not.toMatch(/Veröffentlicht am|Aktualisiert am/);
+        expect(text).not.toMatch(/November 2026|11\/2026/);
+      });
+
+      it("Title und H1 ohne Doppelpunkt, Title unter 60 Zeichen mit „| finanzmuslim“", () => {
+        const { container } = zeige(Seite, pfad);
+        expect(container.querySelector("h1")?.textContent).not.toContain(":");
+        expect(document.title).not.toContain(":");
+        expect(document.title.length).toBeLessThan(60);
+        expect(document.title.endsWith(" | finanzmuslim")).toBe(true);
+      });
+
+      it("direkt unter der H1 steht als H2 die Unterzeile mit dem Monat des Updates", () => {
+        const { container } = zeige(Seite, pfad);
+        const unter = container.querySelector("h1")?.nextElementSibling;
+        expect(unter?.tagName).toBe("H2");
+        expect(unter?.textContent).toContain(UPDATE_MONAT);
+      });
+
+      it("Schema: dateModified ja, datePublished und author nein", () => {
+        zeige(Seite, pfad);
+        const k = webPage();
+        expect(k?.dateModified).toMatch(/^2026-\d\d-\d\d$/);
+        expect(k?.datePublished).toBeUndefined();
+        expect(k?.author).toBeUndefined();
+      });
+
+      it("oben der Vergleich, darunter der Beschreibungsblock mit Inhaltsverzeichnis und den Fragen im Quelltext", () => {
+        const { container } = zeige(Seite, pfad);
+        const text = (container.textContent ?? "").replace(/\s+/g, " ");
+        const h1 = text.indexOf(container.querySelector("h1")!.textContent!);
+        const fussnote = text.indexOf("Mit Stern markierte Links");
+        const verzeichnis = container.querySelector('aside[aria-label="Inhaltsverzeichnis"]');
+        expect(verzeichnis).not.toBeNull();
+        const ersterAbschnitt = verzeichnis!.querySelector("a")!.getAttribute("href")!.slice(1);
+        const block = text.indexOf(container.querySelector(`[id="${ersterAbschnitt}"]`)!.textContent!.replace(/\s+/g, " "), fussnote);
+        expect(h1).toBeGreaterThanOrEqual(0);
+        expect(fussnote).toBeGreaterThan(h1);
+        expect(block).toBeGreaterThan(fussnote);
+        const faq = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
+          .flatMap((s) => JSON.parse(s.textContent ?? "[]"))
+          .find((k) => k["@type"] === "FAQPage");
+        for (const f of faq.mainEntity as { name: string; acceptedAnswer: { text: string } }[]) {
+          expect(text, f.name).toContain(f.acceptedAnswer.text.replace(/\s+/g, " "));
+        }
       });
     });
   }
@@ -132,8 +185,9 @@ describe("Vergleiche: Kopf, Meta, Das Wichtigste, Autor, Schema, FAQ im Quelltex
     expect(text).not.toMatch(new RegExp(`${n - 1} ?Ohne Zinsen nutzbar`));
   });
 
-  it("Depot: der Monatsstempel der Unterzeile folgt dem Datenstand, das Hauptwort steht vorn", () => {
+  it("Depot: die Unterzeile trägt den Monat des Dezember-Updates (SEO93-04), das Hauptwort steht vorn", () => {
     const { container } = zeige(VergleichDepot, "/vergleich/depot");
-    expect(container.textContent).toMatch(/Das beste Depot für Muslime \d{2}\/2026/);
+    expect(container.textContent).toContain(`Das beste Depot für Muslime ${UPDATE_MONAT}`);
+    expect(UPDATE_MONAT).toBe("12/2026");
   });
 });

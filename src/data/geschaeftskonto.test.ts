@@ -462,7 +462,7 @@ describe("Geschäftskonto: Seite", () => {
 
   it("trägt Titel und Unterzeile wie Finanzfluss", () => {
     expect(html).toContain("Geschäftskonto-Vergleich 2026");
-    expect(html).toContain("Die besten Geschäftskonten für Muslime 11/2026");
+    expect(html).toContain("Die besten Geschäftskonten für Muslime 12/2026");
   });
 
   it("zeigt mit Link an Platz 1 (N26 Business, VG6-04) den Kasten und trägt alle Konten mit den Kennzahlen 72, 37 und 34 (VG3 KT Bank) und „Offen“ in den Zellen", () => {

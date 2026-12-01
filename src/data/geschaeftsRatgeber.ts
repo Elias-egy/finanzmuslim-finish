@@ -145,23 +145,3 @@ export const geschaeftsFragen = (): Array<{ frage: string; antwort: string }> =>
   // „Das KT Bank Geschäftskonto als Islamic-Konto“ und in Schritt 3 von „So eröffnest du dein Geschäftskonto“.
   return f;
 };
-
-/**
- * „Das Wichtigste“ unter dem Titel (SEO90, K9): Platz 1 aus dem Abschnitt „Kurz gesagt“, Zahl der Konten und wie viele ohne Zinsen, was „Offen“
- * heißt, wovon die Wahl abhängt, was du mit dem Zinskonto daneben tust. Jeder Satz steht auf der Seite schon, neu ist nur die Stelle. Kein Knopf.
- */
-export const geschaeftsWichtigstes = (): string[] => {
-  const a = geschaeftsSieger;
-  const sieger = a
-    ? `Das beste Geschäftskonto für Muslime in unserem Vergleich ist ${geschaeftsName(a)}.${
-        a.werte.zinsfreiAbStart === "gut" && a.werte.keinDispoAbStart === "gut" ? " Das Guthaben wird nicht verzinst, und ab Start gibt es keinen Dispo." : ""
-      }`
-    : "";
-  return [
-    sieger,
-    `Wir haben ${geschaeftsAnzahl} Geschäftskonten von ${geschaeftsAnbieter} Anbietern angesehen. Bei ${geschaeftsOhneZinsen} der ${geschaeftsAnzahl} Konten schreibt der Anbieter selbst, dass das Hauptkonto keinen Guthabenzins zahlt.`,
-    geschaeftsOffen > 0 ? `Bei ${geschaeftsOffen} Konten steht der Zins auf „Offen“. Wir fragen dort nach.` : "",
-    "Das passende Konto hängt vor allem an deiner Rechtsform und daran, ob du Bargeld einzahlst.",
-    "Ein Tagesgeld, Zinskonto oder einen Geldmarktfonds, der mitkommt, eröffnest du nicht.",
-  ].filter(Boolean);
-};
