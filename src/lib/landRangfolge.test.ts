@@ -73,15 +73,19 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
     // VG19-03 (Elias 01.12.2026: „Smartbroker+ auf 2“): beste Note nach Platz 1, auch ohne Link.
     expect(od.platz.get("smartbroker-plus-depot-at")).toBe(2);
     expect(od.platz.get("trade-republic-depot-at")).toBe(3);
-    expect(od.platz.get("dkb-depot-at")).toBe(7);
-    expect(od.platz.get("flatex-depot-at")).toBe(8);
+    // VG20 (Elias 01.12.2026, flatex Österreich wie Deutschland): flatex (4,2) rückt nach Trade Republic auf 4, Bitpanda (Sukuk 0 von 1) steht auf 7, die DKB auf 8.
+    expect(od.platz.get("flatex-depot-at")).toBe(4);
+    expect(od.platz.get("bitpanda-depot-at")).toBe(7);
+    expect(od.platz.get("dkb-depot-at")).toBe(8);
     expect(d.anbieter.find((a) => a.id === "smartbroker-plus-depot-at")?.link).toBeUndefined();
     expect(kurznameZurueckgestellt("smartbroker-at")).toBe(true);
     const g = OESTERREICH.girokonto;
     const og = festeOrdnung(g.anbieter, g.reihenfolge!, "girokonto", rangfolge(g.anbieter, "girokonto", { finanzMax: GIRO_FINANZ_MAX }));
-    expect(og.siegerId).toBe("n26-standard-at");
-    expect(og.platz.get("dkb-girokonto-at")).toBe(2);
+    // VG20 (Elias 01.12.2026, Überziehung wie Deutschland): DKB grün, DKB und N26 mit gleicher Note, beide mit Link; DKB nach der Rechnung D6 vor N26.
+    expect(og.siegerId).toBe("dkb-girokonto-at");
+    expect(og.platz.get("n26-standard-at")).toBe(2);
     expect(og.platz.get("trade-republic-girokonto-at")).toBe(3);
+    expect(og.noteZeigen, "Girokonto Österreich zeigt die Noten").toBe(true);
   });
 
   /* VG16 Rangfolge (30.11.2026, Elias: „Nicht, dass ich nach einer Woche die ganze Rangfolge hin und her wechsle“): Die feste
@@ -138,10 +142,24 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
       return [...anbieter].sort((p, q) => o.platz.get(p.id)! - o.platz.get(q.id)!).map((a) => a.id);
     };
     expect(platz("depot", "depot", DEPOT_FINANZ_MAX)).toEqual([
-      "traders-place-depot-at", "smartbroker-plus-depot-at", "trade-republic-depot-at", "scalable-capital-depot-at", "trading-212-depot-at", "bitpanda-depot-at",
-      "dkb-depot-at", "flatex-depot-at", "n26-depot-at", "dadat-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at",
+      "traders-place-depot-at", "smartbroker-plus-depot-at", "trade-republic-depot-at", "flatex-depot-at", "scalable-capital-depot-at", "trading-212-depot-at",
+      "bitpanda-depot-at", "dkb-depot-at", "n26-depot-at", "dadat-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at",
     ]);
-    expect(platz("girokonto", "girokonto", GIRO_FINANZ_MAX).slice(0, 2)).toEqual(["n26-standard-at", "dkb-girokonto-at"]);
+    expect(platz("girokonto", "girokonto", GIRO_FINANZ_MAX)).toEqual([
+      "dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at",
+      "easybank-easy-gratis-at", "bank-direkt-gehaltskonto-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "dadat-girokonto-at",
+    ]);
+    // VG20: Depot, Gold und Sparplan stehen ab Platz 2 nach Note, die Note steigt nie (Traders Place bleibt auf 1).
+    for (const [schluessel, kategorie, max] of [["depot", "depot", DEPOT_FINANZ_MAX], ["edelmetalle", "edelmetall", EDELMETALL_FINANZ_MAX], ["etf-sparplan", "depot", DEPOT_FINANZ_MAX]] as const) {
+      const l = OESTERREICH[schluessel];
+      const anbieter = l.anbieter.filter((a) => !idZurueckgestellt(a.id));
+      const rang = rangfolge(anbieter, kategorie, { finanzMax: finanzMaxFuerLand(max, "at"), anteilN: l.anteilN });
+      const o = festeOrdnung(anbieter, l.reihenfolge!, kategorie, rang);
+      const note = new Map(rang.gerankt.map((b) => [b.anbieter.id, b.note]));
+      const ids = [...anbieter].sort((p, q) => o.platz.get(p.id)! - o.platz.get(q.id)!).map((a) => a.id);
+      for (let i = 2; i < ids.length; i++) expect(note.get(ids[i])!, `${schluessel}: ${ids[i]} steigt nicht`).toBeLessThanOrEqual(note.get(ids[i - 1])!);
+    }
+    expect(platz("edelmetalle", "edelmetall", EDELMETALL_FINANZ_MAX).slice(0, 4)).toEqual(["traders-place-depot-gold-at", "trade-republic-depot-gold-at", "smartbroker-plus-depot-gold-at", "flatex-depot-gold-at"]);
     expect(platz("edelmetalle", "edelmetall", EDELMETALL_FINANZ_MAX).slice(0, 2)).toEqual(["traders-place-depot-gold-at", "trade-republic-depot-gold-at"]);
     // Lücke: kein zweiter Anbieter mit Link, Platz 2 bleibt nach Note (flatex AT steht nicht im Sparplan: 1,50 € je Ausführung, kein Beleg für den iShares World Islamic).
     expect(platz("etf-sparplan", "depot", DEPOT_FINANZ_MAX).slice(0, 2)).toEqual(["traders-place-sparplan-at", "smartbroker-plus-sparplan-at"]);

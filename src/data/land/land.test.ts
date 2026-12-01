@@ -9,6 +9,8 @@ import { OESTERREICH } from "./oesterreich";
 import { SCHWEIZ } from "./schweiz";
 import { BEISPIEL_EINTRAG } from "./beispiel";
 import { alleRouten, bewusstDraussen, landEntwuerfe, nichtIndexiert } from "@/data/routen";
+import { zeilenFuerLand } from "./landTexte";
+import { zinsDispoZeile } from "@/components/vergleich/GiroKarten";
 
 const LISTEN = [
   ["at", OESTERREICH],
@@ -174,7 +176,7 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     ...NEU_CH_DEPOT.map((id) => SCHWEIZ.depot.anbieter.find((a) => a.id === id)),
   ];
 
-  it("zählt Einträge; Schweiz: nur das Privatkonto ist seit VG18 öffentlich, der Rest bleibt Entwurf", () => {
+  it("zählt Einträge; Schweiz: seit VG20 ganz draußen (Elias 01.12.2026), alle Listen Entwurf", () => {
     expect(OESTERREICH.girokonto.anbieter).toHaveLength(10);
     expect(OESTERREICH.girokonto.entwurf).toBe(false);
     expect(SCHWEIZ.girokonto.anbieter).toHaveLength(20);
@@ -183,7 +185,8 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(SCHWEIZ.edelmetalle.entwurf).toBe(true);
     expect(SCHWEIZ.krypto.anbieter).toHaveLength(0);
     expect(SCHWEIZ["etf-sparplan"].anbieter).toHaveLength(0);
-    expect(SCHWEIZ.girokonto.entwurf, "VG18: Privatkonto Schweiz öffentlich (Elias 01.12.2026)").toBe(false);
+    expect(SCHWEIZ.girokonto.entwurf, "VG20: Schweiz ganz draußen (Elias 01.12.2026: „Schweiz an sich mal draußen lassen“)").toBe(true);
+    expect(landHatFreigegebenes("ch")).toBe(false);
     expect(SCHWEIZ.depot.entwurf).toBe(true);
     for (const l of [OESTERREICH.girokonto, SCHWEIZ.girokonto, SCHWEIZ.depot]) expect(l.stand).toBe("30.11.2026");
     expect(SCHWEIZ.depot.anbieter.some((a) => a.id === "revolut-depot-ch"), "Revolut Depot CH: fast nichts belegt, nicht eingebaut").toBe(false);
@@ -348,7 +351,7 @@ describe("Österreich VG17: neue Partnerlinks", () => {
     expect(kurznameZurueckgestellt("easybank-depot-at")).toBe(true);
   });
 
-  it("Scalable und Smartbroker+ ruhen weiter, Vivid Business über financeAds 3448 ist nur als inaktive Notiz hinterlegt (der aktive Link ist der von FinanceQuality)", () => {
+  it("Scalable und Smartbroker+ ruhen weiter, Vivid Business läuft seit VG20 über financeAds 3448 (Textlink 120568 unter dem Kurznamen vivid-business), der Eintrag vivid-business-financeads bleibt inaktive Notiz", () => {
     expect(kurznameZurueckgestellt("scalable-at")).toBe(true);
     expect(kurznameZurueckgestellt("smartbroker-at")).toBe(true);
     expect(partnerLinks.find((p) => p.kurzname === "scalable-at")?.notiz).toMatch(/abgelehnt/);
@@ -356,5 +359,72 @@ describe("Österreich VG17: neue Partnerlinks", () => {
     expect(v?.aktiv).toBe(false);
     expect(partnerLinks.find((p) => p.kurzname === "vivid-business")?.aktiv).toBe(true);
     expect(Object.keys(START_LINKS)).not.toContain("vivid-business-financeads");
+    expect(START_LINKS["vivid-business"]).toBe("https://www.financeads.net/tc.php?t=87591C3448120568T");
+  });
+});
+
+describe("Österreich nach VG20 (Elias 01.12.2026)", () => {
+  const at = (liste: typeof OESTERREICH.depot, id: string) => liste.anbieter.find((a) => a.id === id)!;
+
+  it("flatex Österreich zählt wie Deutschland: 6 von 6, 1 von 1, 8 von 8, mit Punkten", () => {
+    for (const [liste, id] of [[OESTERREICH.depot, "flatex-depot-at"], [OESTERREICH.edelmetalle, "flatex-depot-gold-at"]] as const) {
+      const a = at(liste, id);
+      expect(a.werte.halalEtfsFonds).toBe("6 von 6");
+      expect(a.werte.halalSukuk).toBe("1 von 1");
+      expect(a.werte.halalEdelmetalle).toBe("8 von 8");
+      // vier ETFs zählen 1, die beiden Fonds mit Ausgabeaufschlag halb: 5; Sukuk 1; Edelmetalle 8
+      expect(a.halalAnlagenPunkte).toEqual({ halalEtfsFonds: 5, halalSukuk: 1, halalEdelmetalle: 8 });
+      expect(a.quellen!.halalEdelmetalle.url).toBe("https://www.flatex.at/produkte-handel/produkte/edelmetalle/");
+      expect(a.quellen!.halalEdelmetalle.stand).toBe("01.12.2026");
+      expect(a.quellen!.halalSukuk.hinweis).toContain("Elias wertet sie wie Deutschland (01.12.2026)");
+      expect(a.quellen!.halalEtfsFonds.hinweis).toContain("07.10.2026");
+    }
+  });
+
+  it("Bitpanda: iShares USD Sukuk zählt nicht (0 von 1), solange kein Beleg von Bitpanda vorliegt", () => {
+    for (const [liste, id] of [[OESTERREICH.depot, "bitpanda-depot-at"], [OESTERREICH.edelmetalle, "bitpanda-depot-gold-at"], [OESTERREICH["etf-sparplan"], "bitpanda-sparplan-at"]] as const) {
+      const a = at(liste, id);
+      expect(a.werte.halalSukuk, id).toBe("0 von 1");
+      expect(a.halalAnlagenPunkte?.halalSukuk, id).toBe(0);
+      expect(a.quellen!.halalSukuk.hinweis, id).toContain("Finanzfluss");
+    }
+  });
+
+  it("Girokonto: Überziehung wie Deutschland, sechs Banken grün mit dem Zusatz zur Überschreitung, Bank Direkt gelb, DADAT offen", () => {
+    const g = OESTERREICH.girokonto;
+    for (const id of ["dkb-girokonto-at", "easybank-easy-gratis-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at"]) {
+      expect(at(g, id).werte.keinDispoAbStart, id).toBe("gut");
+    }
+    for (const id of ["easybank-easy-gratis-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at"]) {
+      expect(at(g, id).quellen!.keinDispoAbStart.hinweis, id).toContain("Überschreitung nur als Preisposition, keine eingeräumte Überziehung");
+    }
+    expect(at(g, "dkb-girokonto-at").quellen!.keinDispoAbStart.url).toBe("https://www.dkb.de/privatkunden/girokonto");
+    expect(at(g, "bank-direkt-gehaltskonto-at").werte.keinDispoAbStart).toBe("teils");
+    expect(at(g, "dadat-girokonto-at").werte.keinDispoAbStart).toBeNull();
+    expect(g.reihenfolge).toEqual([
+      "dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at",
+      "easybank-easy-gratis-at", "bank-direkt-gehaltskonto-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "dadat-girokonto-at",
+    ]);
+  });
+
+  it("Schweiz ist ganz draußen: kein Vergleich freigegeben, keine Länderwahl, keine Sitemap", () => {
+    for (const pfad of Object.keys(LAND_VERGLEICHE)) expect(landFreigegeben("ch", pfad), pfad).toBe(false);
+    expect(landHatFreigegebenes("ch")).toBe(false);
+    for (const liste of Object.values(SCHWEIZ)) expect(liste.entwurf).toBe(true);
+  });
+
+  it("Traders Place: Kosten ETF-Sparplan in Kurzform wie in Deutschland", () => {
+    for (const [liste, id] of [[OESTERREICH.depot, "traders-place-depot-at"], [OESTERREICH.edelmetalle, "traders-place-depot-gold-at"], [OESTERREICH["etf-sparplan"], "traders-place-sparplan-at"]] as const) {
+      expect(at(liste, id).werte.etfSparplanKosten, id).toBe("0€");
+    }
+  });
+
+  it("Gelb bei der Überziehung heißt in Österreich und der Schweiz „Überschreitung möglich“, in Deutschland bleibt „abschaltbar“", () => {
+    const zeile = { key: "keinDispoAbStart", label: "Kein Dispo ab Start", art: "ampel" } as Parameters<typeof zeilenFuerLand>[0][number];
+    expect(zeilenFuerLand([zeile], "at")[0].teilsText).toBe("Überschreitung möglich");
+    expect(zeilenFuerLand([zeile], "ch")[0].teilsText).toBe("Überschreitung möglich");
+    expect(zeilenFuerLand([zeile], "de")[0].teilsText).toBeUndefined();
+    expect(zinsDispoZeile("gut", "teils", "Überziehung", true).text).toBe("Ohne Zinsen, Überschreitung möglich");
+    expect(zinsDispoZeile("gut", "teils", "Dispo").text).toBe("Ohne Zinsen, Dispo abschaltbar");
   });
 });

@@ -7,7 +7,9 @@
  * Belegregel: Deutsche Produkte, die Kunden in Österreich nehmen (Traders Place, Smartbroker+, DKB), tragen die Belege des
  * deutschen Vergleichs, Abweichungen in Österreich stehen dabei (nicht steuereinfach). Österreichische Niederlassungen
  * (flatex, Trade Republic, Scalable) tragen nur Belege für Österreich. Fehlt einer, steht null („noch nicht geprüft“), nie
- * grün ohne Zitat. Der Royal-Mint-Vorteil „nach einem Jahr steuerfrei“ gilt in Österreich nicht belegt und steht hier nie.
+ * grün ohne Zitat. Ausnahme flatex (Elias VG20-01, 01.12.2026, „Ja, wie Deutschland“): flatex Österreich ist dieselbe Bank
+ * (flatexDEGIRO Bank SE, Niederlassung Österreich), ACWI und Sukuk tragen deshalb den Beleg von flatex Deutschland (Mail 07.10.2026),
+ * die Edelmetalle die Seite flatex.at (01.12.2026). Der Royal-Mint-Vorteil „nach einem Jahr steuerfrei“ gilt in Österreich nicht belegt und steht hier nie.
  */
 import { leereListe, type LandDaten } from "./typen";
 
@@ -64,7 +66,7 @@ export const OESTERREICH: LandDaten = {
     /* Prüfung 2 (S-2): ein Satz, er steht am Handy unter der Liste. */
     einleitung: ["Hier stehen Depots, die du mit Wohnsitz in Österreich eröffnen kannst. Steuereinfach heißt: Die Bank führt die KESt für dich ab."],
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Ein Ja steht nur mit Beleg des Anbieters. Fehlt der Beleg, steht Offen und wir fragen nach."}, {"titel": "Halal-Anlagen für Österreich", "text": "Kannst du dort die sechs Halal-ETFs und Fonds, den Sukuk-ETF und die acht Edelmetall-ETCs kaufen, die in Österreich zugelassen sind? Gezählt wird nur, was in Österreich zum Vertrieb zugelassen ist."}],
-    reihenfolge: ["traders-place-depot-at", "smartbroker-plus-depot-at", "trade-republic-depot-at", "scalable-capital-depot-at", "trading-212-depot-at", "bitpanda-depot-at", "dkb-depot-at", "flatex-depot-at", "n26-depot-at", "dadat-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at", "erste-bank-selfinvest-depot-at"],
+    reihenfolge: ["traders-place-depot-at", "smartbroker-plus-depot-at", "trade-republic-depot-at", "flatex-depot-at", "scalable-capital-depot-at", "trading-212-depot-at", "bitpanda-depot-at", "dkb-depot-at", "n26-depot-at", "dadat-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at", "erste-bank-selfinvest-depot-at"],
     anteilN: {"halalEtfsFonds": 6, "halalSukuk": 1, "halalEdelmetalle": 8},
     seoText: "Welches Depot ist halal? {anzahl} Depots für Österreich im Vergleich: ohne Zinsen nutzbar, steuereinfach mit KESt, und welche Halal-ETFs, Sukuk und Gold-ETCs dort kaufbar sind.",
     anbieter: [
@@ -77,9 +79,9 @@ export const OESTERREICH: LandDaten = {
         "link": "/out/flatex-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "5 von 6",
-          "halalSukuk": null,
-          "halalEdelmetalle": "1 von 8",
+          "halalEtfsFonds": "6 von 6",
+          "halalSukuk": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €, exkl. Verwahrgebühr für Xetra-Gold, ADRs, GDRs",
           "orderkosten": "5,90 € bis 3.500 € Ordervolumen (Wien und Deutschland)",
           "etfSparplanKosten": "1,50 € je Ausführung, über 700 Premium-Sparpläne 0 € zzgl. marktüblicher Spreads, Zuwendungen und Produktkosten",
@@ -144,17 +146,17 @@ export const OESTERREICH: LandDaten = {
           "halalEtfsFonds": {
             "url": "https://www.flatex.at/produkte-handel/produkte/etfs/ergebnisse/?tx_ftfondssearch_search%5Bisin%5D=IE00B27YCN58&tx_ftfondssearch_search%5Bcategory%5D=-1",
             "stand": "01.12.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S, Franklin Shariah Technology Fund. Offen: Invesco MSCI ACWI Islamic. flatex.at Fondsfinder, je ISIN abgefragt am 01.12.2026: iShares MSCI World Islamic, Invesco Dow Jones Islamic, Saturna, Comgest und Franklin mit „Sparplanfähig: Ja“. Invesco MSCI ACWI Islamic: kein Ergebnis, der Fondsfinder führt aber nur Fonds und ETFs und ist kein Beweis gegen einen Börsenkauf, deshalb offen. Den Ausgabeaufschlag der beiden Fonds belegt flatex für Österreich nicht, sie zählen darum in der Note wie bei vollem Aufschlag halb. " + AT_ETF_UNIVERSUM
+            "hinweis": "Kaufbar: alle sechs. flatex.at Fondsfinder, je ISIN abgefragt am 01.12.2026: iShares MSCI World Islamic, Invesco Dow Jones Islamic, Saturna, Comgest und Franklin mit „Sparplanfähig: Ja“. Invesco MSCI ACWI Islamic (IE000LFC57H7): kein Ergebnis im Fondsfinder, der nur sparplanfähige Produkte führt; Beleg ist die Antwort von flatex Deutschland vom 07.10.2026 (Mail, info@flatex.de): „diese aktuell bei flatex handelbar … Die Produkte können regulär online gekauft werden“. flatex Österreich ist dieselbe Bank (flatexDEGIRO Bank SE, Niederlassung Österreich); Elias wertet sie wie Deutschland (01.12.2026). Den Ausgabeaufschlag der beiden Fonds belegt flatex für Österreich nicht, sie zählen darum in der Note wie bei vollem Aufschlag halb. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
-            "url": "https://www.flatex.at/produkte-handel/produkte/etfs/ergebnisse/?tx_ftfondssearch_search%5Bisin%5D=IE000929U2U9&tx_ftfondssearch_search%5Bcategory%5D=-1",
-            "stand": "01.12.2026",
-            "hinweis": "Offen: iShares USD Sukuk. flatex.at Fondsfinder, abgefragt am 01.12.2026: kein Ergebnis. Das zeigt nur, dass der Fonds nicht in der Fondssuche steht; ob flatex Österreich den Börsenkauf anbietet, ist offen. Die Bestätigung für flatex Deutschland gilt laut flatex nur für Deutschland (07.10.2026). " + AT_SUKUK_UNIVERSUM
+            "url": "https://www.flatex.de/",
+            "stand": "07.10.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). Beleg: Antwort von flatex Deutschland vom 07.10.2026 (Mail, info@flatex.de): „diese aktuell bei flatex handelbar … Die Produkte können regulär online gekauft werden“. Der flatex.at Fondsfinder führt den Fonds nicht, er listet nur sparplanfähige Produkte. flatex Österreich ist dieselbe Bank (flatexDEGIRO Bank SE, Niederlassung Österreich); Elias wertet sie wie Deutschland (01.12.2026). " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
-            "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC. Offen: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver. Royal Mint: Finanzfluss Informer, gelesen am 25.11.2026: „Flatex AT“ steht dort als eigener Broker neben Flatex. Die sieben Invesco- und WisdomTree-ETCs: Der flatex.at Fondsfinder (abgefragt am 01.12.2026) führt nur Fonds und ETFs, ein Beleg für Österreich fehlt, deshalb offen. Der deutsche Beleg gilt für Österreich nicht automatisch. " + AT_METALL_UNIVERSUM
+            "url": "https://www.flatex.at/produkte-handel/produkte/edelmetalle/",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: alle acht Edelmetall-ETCs. flatex.at, Seite Edelmetalle, Tabellen Gold ETCs und Silber ETCs, abgerufen am 01.12.2026: Invesco Physical Gold (IE00B579F325), Invesco Physical Silver (IE00B43VDT70), WisdomTree Physical Gold (JE00B1VS3770), Core Physical Gold (JE00BN2CJ301), Physical Swiss Gold (JE00B588CD74), Physical Silver (JE00B1VS3333), Core Physical Silver (JE00BQRFDY49), Royal Mint (XS2115336336). " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -173,8 +175,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 4,
-          "halalEdelmetalle": 1
+          "halalEtfsFonds": 5,
+          "halalSukuk": 1,
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -190,7 +193,7 @@ export const OESTERREICH: LandDaten = {
           "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0€",
           "orderkosten": "0,95€ je Order unter 500€, ab 500€: 0€",
-          "etfSparplanKosten": "0€ bei Amundi, DWS, DJE, Xtrackers, iShares und Vanguard, sonst 0,50€",
+          "etfSparplanKosten": "0€",
           "sparrate": "1€ bis 7.500€",
           "intervalle": "Woche, Zweiwöchentlich, Monat, Zweimonatlich, Quartal, Halbjahr, Jahr",
           "kundenservice": "E-Mail, Telefon, Chat",
@@ -827,17 +830,17 @@ export const OESTERREICH: LandDaten = {
           "halalEtfsFonds": {
             "url": "https://www.easybank.at/easybank/anlegen/sparplaene/etf-sparplan",
             "stand": "01.12.2026",
-            "hinweis": "Offen: alle 6 Papiere. easybank, ETF-Sparplan-Seite: war am 01.12.2026 nicht erreichbar (Wartungsseite, HTTP 502). Anfrage an easybank offen. " + AT_ETF_UNIVERSUM
+            "hinweis": "Offen: alle 6 Papiere. Sparplan: nein, belegt. easybank, ETF-Sparplanseite (abgerufen am 01.12.2026, 144 ISIN) enthält keines dieser Papiere, easybank Markets zeigt bei allen das eigene Feld „Sparplan: Nein“. Einmalkauf: easybank nennt keine Instrumentenliste, Antwort der Bank offen. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
             "url": "https://www.easybank.at/easybank/anlegen/sparplaene/etf-sparplan",
             "stand": "01.12.2026",
-            "hinweis": "Offen: iShares USD Sukuk. easybank, ETF-Sparplan-Seite: war am 01.12.2026 nicht erreichbar (Wartungsseite, HTTP 502). Anfrage an easybank offen. " + AT_SUKUK_UNIVERSUM
+            "hinweis": "Offen: iShares USD Sukuk. Sparplan: nein, belegt. easybank, ETF-Sparplanseite (abgerufen am 01.12.2026, 144 ISIN) enthält keines dieser Papiere, easybank Markets zeigt bei allen das eigene Feld „Sparplan: Nein“. Einmalkauf: easybank nennt keine Instrumentenliste, Antwort der Bank offen. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
             "url": "https://www.easybank.at/easybank/anlegen/sparplaene/etf-sparplan",
             "stand": "01.12.2026",
-            "hinweis": "Offen: alle 8 Papiere. easybank, ETF-Sparplan-Seite: war am 01.12.2026 nicht erreichbar (Wartungsseite, HTTP 502). Anfrage an easybank offen. " + AT_METALL_UNIVERSUM
+            "hinweis": "Offen: alle 8 Papiere. Sparplan: nein, belegt. easybank, ETF-Sparplanseite (abgerufen am 01.12.2026, 144 ISIN) enthält keines dieser Papiere, easybank Markets zeigt bei allen das eigene Feld „Sparplan: Nein“. Einmalkauf: easybank nennt keine Instrumentenliste, Antwort der Bank offen. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -975,7 +978,7 @@ export const OESTERREICH: LandDaten = {
         "werte": {
           "zinsfreiAbStart": "gut",
           "halalEtfsFonds": "3 von 6",
-          "halalSukuk": "1 von 1",
+          "halalSukuk": "0 von 1",
           "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "1 €",
@@ -1046,7 +1049,7 @@ export const OESTERREICH: LandDaten = {
           "halalSukuk": {
             "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
             "stand": "01.12.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), abgerufen am 01.12.2026; ein Portal-Beleg, Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App), Fonds führt Bitpanda laut broker-test.at nicht. Invesco MSCI ACWI Islamic steht in keiner Liste, offen. " + AT_SUKUK_UNIVERSUM
+            "hinweis": "Nicht im Angebot belegt: iShares USD Sukuk (IE000929U2U9). Finanzfluss (gelesen am 01.12.2026) nennt Bitpanda für diesen Fonds nicht, sondern N26, Scalable Capital, Trade Republic und finanzen.net zero; im Vault-Register steht Bitpanda für diese ISIN unter „nicht im Angebot“ (07.11.2026). justETF Österreich führt Bitpanda dort im Sparplan-Block, widerspricht also; solange Bitpanda selbst nichts belegt, zählt der Sukuk nicht (Elias: keine Widersprüche online). Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App). " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
             "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
@@ -1071,7 +1074,7 @@ export const OESTERREICH: LandDaten = {
         },
         "halalAnlagenPunkte": {
           "halalEtfsFonds": 3,
-          "halalSukuk": 1,
+          "halalSukuk": 0,
           "halalEdelmetalle": 8
         }
       },
@@ -1494,10 +1497,10 @@ export const OESTERREICH: LandDaten = {
   "girokonto": {
     entwurf: false,
     stand: "30.11.2026",
-    quellenHinweis: "Basis: Preisblätter und Entgeltinformationen der Banken für Österreich, gelesen am 23.11.2026; DKB mit den Belegen des deutschen Vergleichs. Auswahl angelehnt an den Capitalo Girokonto-Vergleich, Stand 12.11.2026. DADAT, Bank Austria, Raiffeisenlandesbank NÖ-Wien und Bank Direkt: Preisblätter, Entgeltinformationen und Konditionenseiten der Banken, gelesen am 30.11.2026; bei DADAT dazu die Mail vom 27.11.2026 zum Verrechnungskonto des Depots. easybank, bank99 und BAWAG: Preisblätter und Entgeltinformationen, gelesen am 23.11.2026; bei ihnen steht „Überziehung ab Start“ auf gelb, weil eine Überschreitung ohne Antrag nicht ausgeschlossen ist. Eigene Halal-Prüfung mit Anbieter-Belegen.",
+    quellenHinweis: "Basis: Preisblätter und Entgeltinformationen der Banken für Österreich, gelesen am 23.11.2026; DKB mit den Belegen des deutschen Vergleichs. Auswahl angelehnt an den Capitalo Girokonto-Vergleich, Stand 12.11.2026. DADAT, Bank Austria, Raiffeisenlandesbank NÖ-Wien und Bank Direkt: Preisblätter, Entgeltinformationen und Konditionenseiten der Banken, gelesen am 30.11.2026; bei DADAT dazu die Mail vom 27.11.2026 zum Verrechnungskonto des Depots. easybank, bank99 und BAWAG: Preisblätter und Entgeltinformationen, gelesen am 23.11.2026. Überziehung wie in Deutschland (Elias VG20-01, 01.12.2026): Steht im Preisblatt „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“ oder nur auf Vereinbarung, steht „Überziehung ab Start“ auf grün; eine Überschreitung ist dort nur eine Preisposition, keine eingeräumte Überziehung. Bank Direkt bleibt gelb, bis die Bank sagt, ob der Rahmen ab Start gilt. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Girokonten für Wohnsitz in Österreich: ohne Zinsen, ohne Überziehungsrahmen ab Start und mit Karte ohne Kreditrahmen."],
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Kein Guthabenzins und kein verzinstes Unterkonto, oder lässt sich beides abschalten?"}, {"titel": "Keine Überziehung ab Start", "text": "Wird dir nach der Eröffnung kein Überziehungsrahmen eingeräumt?"}, {"titel": "Karte ohne Kredit", "text": "Ist die Standardkarte ohne Kreditrahmen und ohne Teilzahlung?"}],
-    reihenfolge: ["n26-standard-at", "trade-republic-girokonto-at", "dkb-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at", "bank-direkt-gehaltskonto-at", "easybank-easy-gratis-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "dadat-girokonto-at"],
+    reihenfolge: ["dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at", "easybank-easy-gratis-at", "bank-direkt-gehaltskonto-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "dadat-girokonto-at"],
     anbieter: [
       {
         "id": "n26-standard-at",
@@ -1627,7 +1630,7 @@ export const OESTERREICH: LandDaten = {
         "link": "/out/easybank-girokonto-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 € ab 400 € Gehaltseingang oder unter 27, sonst 14,70 € im Quartal",
           "debitkarte": "easy karte, 0 €",
@@ -1646,7 +1649,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.easybank.at/resource/blob/49910/fb63393bb3e31ba9322dd3a9f9a11377/rechtliche-bedingungen-konditionen-und-informationen-easy-gratis-data.pdf",
             "stand": "23.11.2026",
-            "hinweis": "easybank, Preisblatt easy gratis, Stand 14. Oktober 2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“ und „Zinsen bei Überschreitung 12,50% p.a.“ Gelb, weil eine Überschreitung ohne Antrag nicht ausgeschlossen ist."
+            "hinweis": "easybank, Preisblatt easy gratis, Stand 14. Oktober 2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“ und „Zinsen bei Überschreitung 12,50% p.a.“ Überschreitung nur als Preisposition, keine eingeräumte Überziehung."
           },
           "zinsfreiAbStart": {
             "url": "https://www.easybank.at/resource/blob/49330/58e8bb9ab6f54f0bcdc2bd68ba7df2ca/easy-gratis-data.pdf",
@@ -1726,7 +1729,7 @@ export const OESTERREICH: LandDaten = {
         "link": "/out/dkb-girokonto-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 € ab 700 € Geldeingang oder unter 28, sonst 4,50 €",
           "debitkarte": "VISA, 0€",
@@ -1748,9 +1751,9 @@ export const OESTERREICH: LandDaten = {
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: 2 Einlagen auf Konten - Guthabenzinsen (variabel) für Guthaben auf dem Girokonto, Girokonto u18 und Basiskonto 0,00% p. a. Für Wohnsitz Österreich: Programm „DKB Girokonto Österreich“ bei FinanceQuality, laut Beschreibung der DKB abschließbar, Legitimation nur per VideoIdent (gelesen 23.11.2026). Verzinst werden bei der DKB nur die getrennten Tagesgeld- und Sparkonten, nicht das Girokonto selbst; eine eigene Fassung für Österreich haben wir nicht gefunden."
           },
           "keinDispoAbStart": {
-            "url": "https://www.dkb.de/fragen-antworten/ich-habe-mein-konto-ueberzogen-was-muss-ich-tun",
-            "stand": "23.09.2026",
-            "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: Für dein Girokonto haben wir dir in der Regel einen Dispokredit eingeräumt. Bis zu diesem Betrag darfst du mit deinem Girokonto ins Minus gehen. Hast du keinen Dispokredit, darfst du das Girokonto nur im Guthaben führen. Gelb statt rot nach Elias’ Regel vom 28.09.2026: Ein Dispo macht ein Konto nicht haram wie Zinsen, zählt aber in die Wertung."
+            "url": "https://www.dkb.de/privatkunden/girokonto",
+            "stand": "01.12.2026",
+            "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich. DKB auf der Girokonto-Seite, abgerufen 01.12.2026: „Dein Girokonto startet ohne Dispokredit.“ und am 23.11.2026: „Starte sicher als Guthabenkonto. Dein neues Girokonto startet auf Guthabenbasis – für volle Transparenz und Kontrolle ab dem ersten Tag. Aktuell kannst du noch keinen Dispokredit beantragen.“ Ein Kredit nur auf eigenen Antrag zählt als erfüllt (wie in Deutschland). Die DKB nennt keinen eigenen Satz für Wohnsitz Österreich; Elias (VG20-01, 01.12.2026): Überziehung in Österreich wie in Deutschland."
           },
           "karteOhneKredit": {
             "url": "https://www.dkb.de/fragen-antworten/was-muss-ich-zum-girokonto-wissen",
@@ -1927,7 +1930,7 @@ export const OESTERREICH: LandDaten = {
         "haus": "bank99",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "1,99 €",
           "debitkarte": "Debitkarte, 0 €",
@@ -1946,7 +1949,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://assets.bank99.at/documents/b99-entgeltinfo/w214_entgeltinfo_smartkonto99.pdf",
             "stand": "23.11.2026",
-            "hinweis": "bank99, Entgeltinformation smartkonto99, Stand 1.2.2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“, „Überschreitung 9,99% p.a. (fix)“ und „Überschreitung des Überziehungsrahmens 4,5% p.a. (fix)“. Gelb, weil eine Überschreitung ohne Antrag nicht ausgeschlossen ist."
+            "hinweis": "bank99, Entgeltinformation smartkonto99, Stand 1.2.2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“, „Überschreitung 9,99% p.a. (fix)“ und „Überschreitung des Überziehungsrahmens 4,5% p.a. (fix)“. Überschreitung nur als Preisposition, keine eingeräumte Überziehung."
           },
           "zinsfreiAbStart": {
             "url": "https://assets.bank99.at/documents/w225-konditionen_konto99.pdf",
@@ -2021,7 +2024,7 @@ export const OESTERREICH: LandDaten = {
         "link": "/out/bawag-kontobox-small-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "6,08 €, die ersten 6 Monate 0 €",
           "debitkarte": "Kontokarte (Debitkarte), inkludiert",
@@ -2040,7 +2043,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bawag.at/resource/blob/82726/cd91c392da56dc2f8335da4c2e9e3023/for-kontobox-small-data.pdf",
             "stand": "23.11.2026",
-            "hinweis": "BAWAG, Entgeltinformation KontoBox Small, Stand 01.07.2025: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“. Konditionenübersicht, Stand 23.9.2026: Sollzinssatz 12,50 %. Gelb, weil eine Überschreitung ohne Antrag nicht ausgeschlossen ist."
+            "hinweis": "BAWAG, Entgeltinformation KontoBox Small, Stand 01.07.2025: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“. Konditionenübersicht, Stand 23.9.2026: Sollzinssatz 12,50 %. Überschreitung nur als Preisposition, keine eingeräumte Überziehung."
           },
           "zinsfreiAbStart": {
             "url": "https://www.bawag.at/resource/blob/17844/fc3015a250213d6d43c8e3e32ce4f36a/giro-preisblatt-kontoboxen-neukunden-data.pdf",
@@ -2237,7 +2240,7 @@ export const OESTERREICH: LandDaten = {
         "haus": "bank-austria",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "2,73 €",
           "debitkarte": "Mastercard, 0 €",
@@ -2261,7 +2264,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bankaustria.at/files/Entgeltinformation_Online-Konto.pdf",
             "stand": "01.09.2026",
-            "hinweis": "Bank Austria Entgeltinformation Online-Konto, Datum 01.09.2026, abgerufen 30.11.2026: „eingeräumte Kontoüberziehung Dienst nicht verfügbar“ und „Überschreitung des Überziehungsrahmens Sollzinssatz 11,625 % p.a. (variabel)“. Gelb, weil eine Überschreitung ohne Antrag nicht ausgeschlossen ist."
+            "hinweis": "Bank Austria Entgeltinformation Online-Konto, Datum 01.09.2026, abgerufen 30.11.2026: „eingeräumte Kontoüberziehung Dienst nicht verfügbar“ und „Überschreitung des Überziehungsrahmens Sollzinssatz 11,625 % p.a. (variabel)“. Überschreitung nur als Preisposition, keine eingeräumte Überziehung."
           },
           "karteOhneKredit": {
             "url": "https://www.bankaustria.at/files/Entgeltinformation_Online-Konto.pdf",
@@ -2355,7 +2358,7 @@ export const OESTERREICH: LandDaten = {
         "haus": "raiffeisen-noe-wien",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "teils",
+          "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "2,99 €",
           "debitkarte": "Debitkarte, 0 €",
@@ -2379,7 +2382,7 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.raiffeisen.at/content/dam/rbg/retail/regional/noew/rlb/privatkunden/konto-karte/girokonto/Girokonto-smart-preisblatt.pdf.coredownload.inline.pdf",
             "stand": "10.11.2025",
-            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Preisblatt Girokonto Bonus Smart, Datum 10.11.2025, abgerufen 30.11.2026: „Sollzinssatz p.a. fix, wenn ein Überziehungsrahmen ausdrücklich vereinbart wird, aktuell 9,990 %“ und „Es besteht kein Anspruch auf Überschreitungen.“ Zusatzblatt: „Der Kontoinhaber hat keinen Anspruch darauf, dass die Raiffeisenbank eine Überschreitung zulässt.“ Gelb, weil eine Überschreitung ohne Antrag nicht ausgeschlossen ist."
+            "hinweis": "Raiffeisenlandesbank NÖ-Wien, Preisblatt Girokonto Bonus Smart, Datum 10.11.2025, abgerufen 30.11.2026: „Sollzinssatz p.a. fix, wenn ein Überziehungsrahmen ausdrücklich vereinbart wird, aktuell 9,990 %“ und „Es besteht kein Anspruch auf Überschreitungen.“ Zusatzblatt: „Der Kontoinhaber hat keinen Anspruch darauf, dass die Raiffeisenbank eine Überschreitung zulässt.“ Überschreitung nur als Preisposition, keine eingeräumte Überziehung."
           },
           "karteOhneKredit": {
             "url": "https://www.raiffeisen.at/noew/rlb/de/privatkunden/konto-karten/girokonto/smart.html",
@@ -2984,7 +2987,7 @@ export const OESTERREICH: LandDaten = {
     stand: "01.12.2026",
     quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026. Royal Mint Gold-ETC: in Österreich registriert laut HANetf, kaufbar laut Liste des Anbieters, justETF Österreich oder laut deutschem Vergleich bei demselben Depot. Die sieben Edelmetall-ETCs von Invesco und WisdomTree: Österreich genannt in den Prospekten der Emittenten (04.06.2026 und 06.03.2026). Halal-ETFs und Fonds: Zulassung laut FMA-Register, abgefragt am 01.12.2026. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Depots, in denen du mit Wohnsitz in Österreich den Royal Mint Gold-ETC kaufen kannst. Hinter jedem Anteil liegt echtes Gold, Barren und Münzen lassen sich ausliefern.", "Wie Gewinne aus dem Gold-ETC in Österreich besteuert werden, klärst du am besten mit einem Steuerberater."],
-    reihenfolge: ["traders-place-depot-gold-at", "trade-republic-depot-gold-at", "smartbroker-plus-depot-gold-at", "scalable-capital-depot-gold-at", "bitpanda-depot-gold-at", "trading-212-depot-gold-at", "dkb-depot-gold-at", "flatex-depot-gold-at", "dadat-depot-gold-at"],
+    reihenfolge: ["traders-place-depot-gold-at", "trade-republic-depot-gold-at", "smartbroker-plus-depot-gold-at", "flatex-depot-gold-at", "scalable-capital-depot-gold-at", "bitpanda-depot-gold-at", "trading-212-depot-gold-at", "dkb-depot-gold-at", "dadat-depot-gold-at"],
     untertitel: "Welcher Broker passt, wenn du Gold islamkonform kaufen willst",
     seoText: "Wo kannst du Gold halal kaufen? {anzahl} Depots für Österreich im Vergleich: ohne Zinsen nutzbar, mit dem Royal Mint Gold-ETC und den Kosten pro Kauf.",
     anteilN: {"halalEtfsFonds": 6, "halalSukuk": 1, "halalEdelmetalle": 8},
@@ -3003,7 +3006,7 @@ export const OESTERREICH: LandDaten = {
           "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0€",
           "orderkosten": "0,95€ je Order unter 500€, ab 500€: 0€",
-          "etfSparplanKosten": "0€ bei Amundi, DWS, DJE, Xtrackers, iShares und Vanguard, sonst 0,50€",
+          "etfSparplanKosten": "0€",
           "sparrate": "1€ bis 7.500€",
           "intervalle": "Woche, Zweiwöchentlich, Monat, Zweimonatlich, Quartal, Halbjahr, Jahr",
           "kundenservice": "E-Mail, Telefon, Chat",
@@ -3380,9 +3383,9 @@ export const OESTERREICH: LandDaten = {
         "link": "/out/flatex-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "5 von 6",
-          "halalSukuk": null,
-          "halalEdelmetalle": "1 von 8",
+          "halalEtfsFonds": "6 von 6",
+          "halalSukuk": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €, exkl. Verwahrgebühr für Xetra-Gold, ADRs, GDRs",
           "orderkosten": "5,90 € bis 3.500 € Ordervolumen (Wien und Deutschland)",
           "etfSparplanKosten": "1,50 € je Ausführung, über 700 Premium-Sparpläne 0 € zzgl. marktüblicher Spreads, Zuwendungen und Produktkosten",
@@ -3448,22 +3451,22 @@ export const OESTERREICH: LandDaten = {
           "royalMint": {
             "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
             "stand": "25.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Finanzfluss Informer, gelesen am 25.11.2026: „Den HANetf The Royal Mint Physical Gold ETC Securities kannst du bei 1822direkt, Bitpanda, Consorsbank, DKB, Flatex, Flatex AT, Freedom24, N26, S Broker, Scalable Capital, Trade Republic, Trading 212 und comdirect mit einem Sparplan besparen.“ Flatex AT steht dort als eigener Broker neben Flatex. Wer das Papier im Sparplan führt, verkauft es auch einzeln. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Finanzfluss Informer, gelesen am 25.11.2026: „Den HANetf The Royal Mint Physical Gold ETC Securities kannst du bei 1822direkt, Bitpanda, Consorsbank, DKB, Flatex, Flatex AT, Freedom24, N26, S Broker, Scalable Capital, Trade Republic, Trading 212 und comdirect mit einem Sparplan besparen.“ Flatex AT steht dort als eigener Broker neben Flatex. Wer das Papier im Sparplan führt, verkauft es auch einzeln. In Österreich registriert laut HANetf (Registrations: Austria). Alle acht ETCs stehen laut flatex.at-Seite Edelmetalle (01.12.2026) zum Kauf, siehe Zelle Edelmetalle."
           },
           "halalEtfsFonds": {
             "url": "https://www.flatex.at/produkte-handel/produkte/etfs/ergebnisse/?tx_ftfondssearch_search%5Bisin%5D=IE00B27YCN58&tx_ftfondssearch_search%5Bcategory%5D=-1",
             "stand": "01.12.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S, Franklin Shariah Technology Fund. Offen: Invesco MSCI ACWI Islamic. flatex.at Fondsfinder, je ISIN abgefragt am 01.12.2026: iShares MSCI World Islamic, Invesco Dow Jones Islamic, Saturna, Comgest und Franklin mit „Sparplanfähig: Ja“. Invesco MSCI ACWI Islamic: kein Ergebnis, der Fondsfinder führt aber nur Fonds und ETFs und ist kein Beweis gegen einen Börsenkauf, deshalb offen. Den Ausgabeaufschlag der beiden Fonds belegt flatex für Österreich nicht, sie zählen darum in der Note wie bei vollem Aufschlag halb. " + AT_ETF_UNIVERSUM
+            "hinweis": "Kaufbar: alle sechs. flatex.at Fondsfinder, je ISIN abgefragt am 01.12.2026: iShares MSCI World Islamic, Invesco Dow Jones Islamic, Saturna, Comgest und Franklin mit „Sparplanfähig: Ja“. Invesco MSCI ACWI Islamic (IE000LFC57H7): kein Ergebnis im Fondsfinder, der nur sparplanfähige Produkte führt; Beleg ist die Antwort von flatex Deutschland vom 07.10.2026 (Mail, info@flatex.de): „diese aktuell bei flatex handelbar … Die Produkte können regulär online gekauft werden“. flatex Österreich ist dieselbe Bank (flatexDEGIRO Bank SE, Niederlassung Österreich); Elias wertet sie wie Deutschland (01.12.2026). Den Ausgabeaufschlag der beiden Fonds belegt flatex für Österreich nicht, sie zählen darum in der Note wie bei vollem Aufschlag halb. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
-            "url": "https://www.flatex.at/produkte-handel/produkte/etfs/ergebnisse/?tx_ftfondssearch_search%5Bisin%5D=IE000929U2U9&tx_ftfondssearch_search%5Bcategory%5D=-1",
-            "stand": "01.12.2026",
-            "hinweis": "Offen: iShares USD Sukuk. flatex.at Fondsfinder, abgefragt am 01.12.2026: kein Ergebnis. Das zeigt nur, dass der Fonds nicht in der Fondssuche steht; ob flatex Österreich den Börsenkauf anbietet, ist offen. Die Bestätigung für flatex Deutschland gilt laut flatex nur für Deutschland (07.10.2026). " + AT_SUKUK_UNIVERSUM
+            "url": "https://www.flatex.de/",
+            "stand": "07.10.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). Beleg: Antwort von flatex Deutschland vom 07.10.2026 (Mail, info@flatex.de): „diese aktuell bei flatex handelbar … Die Produkte können regulär online gekauft werden“. Der flatex.at Fondsfinder führt den Fonds nicht, er listet nur sparplanfähige Produkte. flatex Österreich ist dieselbe Bank (flatexDEGIRO Bank SE, Niederlassung Österreich); Elias wertet sie wie Deutschland (01.12.2026). " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
-            "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC. Offen: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver. Royal Mint: Finanzfluss Informer, gelesen am 25.11.2026: „Flatex AT“ steht dort als eigener Broker neben Flatex. Die sieben Invesco- und WisdomTree-ETCs: Der flatex.at Fondsfinder (abgefragt am 01.12.2026) führt nur Fonds und ETFs, ein Beleg für Österreich fehlt, deshalb offen. Der deutsche Beleg gilt für Österreich nicht automatisch. " + AT_METALL_UNIVERSUM
+            "url": "https://www.flatex.at/produkte-handel/produkte/edelmetalle/",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: alle acht Edelmetall-ETCs. flatex.at, Seite Edelmetalle, Tabellen Gold ETCs und Silber ETCs, abgerufen am 01.12.2026: Invesco Physical Gold (IE00B579F325), Invesco Physical Silver (IE00B43VDT70), WisdomTree Physical Gold (JE00B1VS3770), Core Physical Gold (JE00BN2CJ301), Physical Swiss Gold (JE00B588CD74), Physical Silver (JE00B1VS3333), Core Physical Silver (JE00BQRFDY49), Royal Mint (XS2115336336). " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -3482,8 +3485,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 4,
-          "halalEdelmetalle": 1
+          "halalEtfsFonds": 5,
+          "halalSukuk": 1,
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -3725,7 +3729,7 @@ export const OESTERREICH: LandDaten = {
         "werte": {
           "zinsfreiAbStart": "gut",
           "halalEtfsFonds": "3 von 6",
-          "halalSukuk": "1 von 1",
+          "halalSukuk": "0 von 1",
           "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "1 €",
@@ -3802,7 +3806,7 @@ export const OESTERREICH: LandDaten = {
           "halalSukuk": {
             "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
             "stand": "01.12.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), abgerufen am 01.12.2026; ein Portal-Beleg, Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App), Fonds führt Bitpanda laut broker-test.at nicht. Invesco MSCI ACWI Islamic steht in keiner Liste, offen. " + AT_SUKUK_UNIVERSUM
+            "hinweis": "Nicht im Angebot belegt: iShares USD Sukuk (IE000929U2U9). Finanzfluss (gelesen am 01.12.2026) nennt Bitpanda für diesen Fonds nicht, sondern N26, Scalable Capital, Trade Republic und finanzen.net zero; im Vault-Register steht Bitpanda für diese ISIN unter „nicht im Angebot“ (07.11.2026). justETF Österreich führt Bitpanda dort im Sparplan-Block, widerspricht also; solange Bitpanda selbst nichts belegt, zählt der Sukuk nicht (Elias: keine Widersprüche online). Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App). " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
             "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
@@ -3827,7 +3831,7 @@ export const OESTERREICH: LandDaten = {
         },
         "halalAnlagenPunkte": {
           "halalEtfsFonds": 3,
-          "halalSukuk": 1,
+          "halalSukuk": 0,
           "halalEdelmetalle": 8
         }
       },
@@ -3970,7 +3974,7 @@ export const OESTERREICH: LandDaten = {
           "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0€",
           "orderkosten": "0,95€ je Order unter 500€, ab 500€: 0€",
-          "etfSparplanKosten": "0€ bei Amundi, DWS, DJE, Xtrackers, iShares und Vanguard, sonst 0,50€",
+          "etfSparplanKosten": "0€",
           "sparrate": "1€ bis 7.500€",
           "intervalle": "Woche, Zweiwöchentlich, Monat, Zweimonatlich, Quartal, Halbjahr, Jahr",
           "kundenservice": "E-Mail, Telefon, Chat",
@@ -4467,7 +4471,7 @@ export const OESTERREICH: LandDaten = {
         "werte": {
           "zinsfreiAbStart": "gut",
           "halalEtfsFonds": "3 von 6",
-          "halalSukuk": "1 von 1",
+          "halalSukuk": "0 von 1",
           "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "1 €",
@@ -4538,7 +4542,7 @@ export const OESTERREICH: LandDaten = {
           "halalSukuk": {
             "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
             "stand": "01.12.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), abgerufen am 01.12.2026; ein Portal-Beleg, Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App), Fonds führt Bitpanda laut broker-test.at nicht. Invesco MSCI ACWI Islamic steht in keiner Liste, offen. " + AT_SUKUK_UNIVERSUM
+            "hinweis": "Nicht im Angebot belegt: iShares USD Sukuk (IE000929U2U9). Finanzfluss (gelesen am 01.12.2026) nennt Bitpanda für diesen Fonds nicht, sondern N26, Scalable Capital, Trade Republic und finanzen.net zero; im Vault-Register steht Bitpanda für diese ISIN unter „nicht im Angebot“ (07.11.2026). justETF Österreich führt Bitpanda dort im Sparplan-Block, widerspricht also; solange Bitpanda selbst nichts belegt, zählt der Sukuk nicht (Elias: keine Widersprüche online). Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App). " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
             "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
@@ -4563,7 +4567,7 @@ export const OESTERREICH: LandDaten = {
         },
         "halalAnlagenPunkte": {
           "halalEtfsFonds": 3,
-          "halalSukuk": 1,
+          "halalSukuk": 0,
           "halalEdelmetalle": 8
         }
       },

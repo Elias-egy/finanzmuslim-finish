@@ -20,6 +20,16 @@ const ZEILEN_WORT: Record<Land, Record<string, string>> = {
 };
 
 /**
+ * Wort der gelben Ampel je Zeile und Land (Elias VG20-01, 01.12.2026): In Österreich und der Schweiz ist bei Gelb nichts eingeräumt, das Preisblatt nennt
+ * nur den Zins bei einer Überschreitung. „abschaltbar“ passt dort nicht. Deutschland behält das Standardwort.
+ */
+const ZEILEN_TEILS: Record<Land, Record<string, string>> = {
+  de: {},
+  at: { keinDispoAbStart: "Überschreitung möglich" },
+  ch: { keinDispoAbStart: "Überschreitung möglich" },
+};
+
+/**
  * Zeilen, die es im Land nicht gibt. Schweiz: keine Kapitalertragsteuer, also auch kein Abführen. Beide Länder: eine
  * App-Bewertung statt zwei, weil Finanzfluss Österreich und Schweiz nur eine Zahl je Anbieter nennen (`appIos` trägt
  * sie, beim Girokonto aus deutschen Belegen beide Zahlen in einem Wert). Finanzfluss Österreich und Schweiz zeigen keine
@@ -60,6 +70,7 @@ export const zeilenFuerLand = (zeilen: VergleichsZeile[], land: Land): Vergleich
   zeilen
     .filter((z) => !ZEILEN_WEG[land].includes(z.key))
     .map((z) => (ZEILEN_WORT[land][z.key] ? { ...z, label: ZEILEN_WORT[land][z.key] } : z))
+    .map((z) => (ZEILEN_TEILS[land][z.key] ? { ...z, teilsText: ZEILEN_TEILS[land][z.key] } : z))
     .map((z) => (ZEILEN_HINWEIS[land][z.key] ? { ...z, hinweis: ZEILEN_HINWEIS[land][z.key] } : z));
 
 /**

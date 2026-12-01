@@ -2063,7 +2063,7 @@ export const startPartner: StartPartner[] = [
     ],
   },
   {
-    // VG8-02 (25.11.2026): FinanceQuality Vivid Business 2036, Werbemittel 390901. Sätze nur aus den Belegen in
+    // VG8-02 (25.11.2026): FinanceQuality Vivid Business 2036, Werbemittel 390901, seit VG20 (01.12.2026) financeAds 3448, Textlink 120568. Sätze nur aus den Belegen in
     // geschaeftskontoVergleich.ts (Konstante VIVID), keine Bonus-Beträge.
     kurzname: "vivid-business",
     anbieter: "Vivid",
@@ -2609,7 +2609,7 @@ export const startPartner: StartPartner[] = [
       {
         /* Prüfung DACH1 M-2: Zählung für Österreich (nur dort zugelassene Papiere, src/data/land/oesterreich.ts), nie die deutsche. */
         titel: "Halal-Anlagen für Österreich",
-        text: "Laut der Wertpapiersuche von Traders Place handelbar: die vier Halal-ETFs, die in Österreich zugelassen sind (iShares MSCI World Islamic, Invesco Dow Jones Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar), dazu iShares USD Sukuk und Royal Mint Gold-ETC. Für diese sechs bestätigen die Herausgeber die Zulassung in Österreich.",
+        text: "Laut der Wertpapiersuche von Traders Place handelbar: fünf der sechs Halal-ETFs und Fonds, die in Österreich zugelassen sind (iShares MSCI World Islamic, Invesco Dow Jones Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar, Comgest Growth Europe S), dazu iShares USD Sukuk und die acht Edelmetall-ETCs. Der Franklin Shariah Technology Fund steht dort nicht im Angebot. Für diese Papiere liegt die Zulassung in Österreich vor.",
       },
       {
         titel: "Guthaben ohne Zinsen",
@@ -2662,7 +2662,7 @@ export const startPartner: StartPartner[] = [
       {
         titel: "Halal-Anlagen kaufbar",
         /* Prüfung DACH1 M-2 und Prüfung 2: nur Papiere mit Zulassungsbeleg des Herausgebers für Österreich. */
-        text: "Bei Smartbroker+ kaufbar: die vier Halal-ETFs, die in Österreich zugelassen sind (iShares MSCI World Islamic, Invesco Dow Jones Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar), dazu iShares USD Sukuk und Royal Mint Gold-ETC. Für diese sechs bestätigen die Herausgeber die Zulassung in Österreich.",
+        text: "Bei Smartbroker+ kaufbar: alle sechs Halal-ETFs und Fonds, die in Österreich zugelassen sind (iShares MSCI World Islamic, Invesco Dow Jones Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar, Comgest Growth Europe S, Franklin Shariah Technology Fund), dazu iShares USD Sukuk und die acht Edelmetall-ETCs. Für diese Papiere liegt die Zulassung in Österreich vor.",
       },
       {
         titel: "Nicht steuereinfach",
