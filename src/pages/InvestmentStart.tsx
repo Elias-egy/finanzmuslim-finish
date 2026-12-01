@@ -1,3 +1,4 @@
+import { NurDeutschlandZeile } from "@/components/land/LandKnopf";
 import { useEffect, useRef, useState } from "react";
 import { ereignis } from "@/lib/messung";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
@@ -289,6 +290,14 @@ const InvestmentStartSeite = ({ partner }: { partner: StartPartner }) => {
         path={partner.pfad}
         noindex
       />
+
+      {/* VG21: Besucher aus Österreich sehen oben, dass das Angebot nur für Deutschland gilt, und den Weg zu ihrem Vergleich.
+          Österreich-Seiten (Kurzname -at) und Steuer oder App tragen sie nie. */}
+      {!/-(at|ch)$/.test(partner.kurzname) && (istDepot || istKrypto || partner.art === "girokonto") && (
+        <div className="container pt-4 empty:hidden">
+          <NurDeutschlandZeile kategorie={istDepot ? "depot" : istKrypto ? "krypto" : "girokonto"} />
+        </div>
+      )}
 
       {/* S1 — Hero */}
       <section
