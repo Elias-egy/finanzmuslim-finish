@@ -165,6 +165,36 @@ export const giroIdents = Array.from(
   new Set(giroVorn.flatMap((a) => text(a, "ident").split(",").map((s) => s.trim()).filter(Boolean))),
 );
 
+/* H9 (01.12.2026), Elias VG19-01 („guck auch nochmal den Blogbeitrag darunter von Finanzfluss an … Da gibt es auch da ist so viel“): Zahlen für die
+   neuen Abschnitte (Bargeld, Ausländer, Welches Konto passt), alle aus derselben Liste wie die Tabelle. */
+/** Konten, bei denen du kein Bargeld einzahlen kannst. */
+export const giroOhneEinzahlen = girokontoAnzeige.filter((a) => text(a, "bargeldEinzahlen") === "nicht möglich").length;
+/** Konten, die du mit einem Foto von Ausweis und Gesicht in der App eröffnest. */
+export const giroFotoIdent = girokontoAnzeige.filter((a) => /Ausweisfoto|Ausweis-Scan/.test(text(a, "ident"))).length;
+/** Konten, die Post-Ident anbieten. */
+export const giroPostIdent = girokontoAnzeige.filter((a) => text(a, "ident").includes("Post-Ident")).length;
+/** Konten mit Apple Pay oder Google Pay. */
+export const giroApplePay = girokontoAnzeige.filter((a) => a.werte.applePay === true).length;
+/** Konten mit Filialen. */
+export const giroMitFiliale = girokontoAnzeige.filter((a) => a.werte.filialen === true).length;
+/** Konten, bei denen du unbegrenzt kostenlos abhebst. */
+export const giroUnbegrenztAbheben = girokontoAnzeige.filter((a) => text(a, "abhebungen") === "Unbegrenzt").length;
+/** Spanne des Mindesteingangs bei den Konten vorn, etwa „500 € und 1.000 €“. Ohne zwei Werte null. */
+export const giroEingangSpanne = (): { von: string; bis: string } | null => {
+  const werte = giroVorn
+    .map((a) => mindestEingang(a))
+    .filter((w): w is string => !!w)
+    .map((w) => ({ w, n: Number(w.replace(/[^\d]/g, "")) }))
+    .sort((p, q) => p.n - q.n);
+  if (werte.length < 2 || werte[0].n === werte[werte.length - 1].n) return null;
+  return { von: werte[0].w, bis: werte[werte.length - 1].w };
+};
+/** Spanne der Altersgrenzen der Konten für junge Leute, etwa 28 bis 31. Ohne Werte null. */
+export const giroAlterSpanne = (): { von: number; bis: number } | null => {
+  const g = giroJung.map(altersGrenze).filter((n): n is number => n !== null);
+  return g.length ? { von: Math.min(...g), bis: Math.max(...g) } : null;
+};
+
 /** Merkmale eines Kontos, die ein Leser sofort versteht, aus den Daten: für den Sieger-Satz und das Fazit. */
 export const giroMerkmale = (a: RohAnbieter): string[] =>
   [

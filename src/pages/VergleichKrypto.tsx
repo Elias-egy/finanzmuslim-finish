@@ -4,7 +4,7 @@ import { KRYPTO_ZEILEN, KRYPTO_FILTER, KRYPTO_FINANZ_MAX } from "@/data/kryptoVe
 import { kryptoAnzeige } from "@/data/anzeige/krypto";
 import { juengsterStand } from "@/lib/juengsterStand";
 import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
-import { RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
+import { RH3, RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 
 /**
@@ -69,6 +69,129 @@ const ArtenText = () => (
       </Link>
       .
     </RText>
+  </>
+);
+
+/* ------------------------------------------------------------------------------------------------------------------------------------
+ * H9 (01.12.2026), Elias VG19-01: „guck auch nochmal den Blogbeitrag darunter von Finanzfluss an … Da gibt es auch da ist so viel“. Neue Abschnitte:
+ * Was ist eine Krypto-Börse?, Börse, Broker oder App?, Wie sicher sind deine Coins?, Kosten beim Krypto-Kauf. Keine Werbung, kein Kasten der
+ * Nummer 1, kein Partnerlink (Regelbuch seo-und-blog, Nie: keine Werbung für Krypto), kein Gelehrten-Hinweis (Regelbuch woerter-und-ton, Nie).
+ * „schwankt am stärksten … freiwillig und mit Vorsicht“ nach Elias (woerter-und-ton, Gilt, 28.10.). Zahlen aus `kryptoAnzeige`.
+ * ------------------------------------------------------------------------------------------------------------------------------------ */
+const N = kryptoAnzeige.length;
+const zaehl = (pruef: (a: (typeof kryptoAnzeige)[number]) => boolean) => kryptoAnzeige.filter(pruef).length;
+const w = (a: (typeof kryptoAnzeige)[number], k: string) => String(a.werte[k] ?? "");
+const ECHTE_COINS = zaehl((a) => a.werte.echteCoins === "gut");
+const EIGENE_WALLET = zaehl((a) => a.werte.eigeneWallet === "gut");
+const MICA = zaehl((a) => w(a, "regulierung").startsWith("MiCA-Lizenz"));
+const TOTP = zaehl((a) => w(a, "sicherheit").includes("TOTP"));
+const KOSTEN_SICHTBAR = zaehl((a) => w(a, "transparenteKosten") === "ja");
+const MIT_SPARPLAN = zaehl((a) => a.werte.sparplan === true);
+const NUR_EIN_COIN = zaehl((a) => w(a, "anzahlCoins") === "1");
+const euro = (s: string) => {
+  const m = /(\d+(?:,\d+)?)\s?€/.exec(s);
+  return m ? Number(m[1].replace(",", ".")) : null;
+};
+const alsEuro = (n: number) => `${n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+const spanne = (k: string) => {
+  const v = kryptoAnzeige.map((a) => euro(w(a, k))).filter((x): x is number => x !== null);
+  return v.length ? { von: alsEuro(Math.min(...v)), bis: alsEuro(Math.max(...v)) } : null;
+};
+const KOSTEN_500 = spanne("gesamtkosten");
+const AUSZAHLUNG = spanne("auszahlungBitcoin");
+const MEISTE_COINS = Math.max(0, ...kryptoAnzeige.map((a) => Number(/^(\d+)/.exec(w(a, "anzahlCoins"))?.[1] ?? 0)));
+
+const BoerseText = () => (
+  <>
+    <RText>
+      Auf einer Krypto-Börse treffen sich Käufer und Verkäufer von Coins. Du zahlst Euro ein und kaufst dafür Bitcoin, Ether
+      oder andere Münzen.
+    </RText>
+    <RText>
+      Daneben gibt es Anbieter, die dir Coins direkt verkaufen, statt dich mit anderen Käufern zusammenzubringen. In der App
+      sieht das für dich fast gleich aus.
+    </RText>
+    <RText>
+      In unserem Vergleich stehen {N} Angebote. Bei {ECHTE_COINS} davon kaufst du echte Coins statt eines Zertifikats auf den
+      Kurs.
+    </RText>
+    <RText>Krypto schwankt am stärksten. Darum kaufst du sie nur freiwillig und mit Vorsicht.</RText>
+  </>
+);
+
+const ArtText = () => (
+  <>
+    <RText>Krypto kaufst du heute an drei Arten von Orten. Sie unterscheiden sich bei Auswahl und Bedienung.</RText>
+    <RH3 id="krypto-boerse">Krypto-Börse</RH3>
+    <RText>
+      Eine reine Krypto-Börse hat die größte Auswahl, in unserem Vergleich bis zu {MEISTE_COINS} Coins und mehr. Für
+      Einsteiger wirkt die Oberfläche dafür oft unübersichtlich.
+    </RText>
+    <RH3 id="broker-mit-krypto">Broker mit Krypto</RH3>
+    <RText>
+      Manche Broker bieten Krypto neben Aktien und ETFs an. Dann hast du alles in einer App. Schau dort genau hin, ob du
+      echte Coins bekommst oder nur ein Wertpapier auf den Kurs.
+    </RText>
+    <RH3 id="krypto-app">Krypto-App</RH3>
+    <RText>
+      Manche Apps beschränken sich auf wenige Coins. {NUR_EIN_COIN > 0 && `${NUR_EIN_COIN} Angebote in unserem Vergleich führen nur einen einzigen Coin. `}
+      Sie sind einfach zu bedienen und oft für Sparpläne gemacht.
+    </RText>
+  </>
+);
+
+/* Quellen, gelesen 01.12.2026: Einlagensicherung gilt für Guthaben auf Konten, https://www.gesetze-im-internet.de/einsig/__2.html (§ 2 Abs. 3
+   EinSiG); MiCA, Verordnung (EU) 2023/1114, https://eur-lex.europa.eu/eli/reg/2023/1114/oj (Zulassung von Krypto-Dienstleistern durch eine
+   Behörde eines EU-Landes). Zahlen aus den Zeilen „Auszahlung auf eigene Wallet“, „Regulierung“, „Sicherheitsfeatures“. */
+const SicherText = () => (
+  <>
+    <RText>
+      Kaufst du bei einer Börse, verwahrt sie deine Coins für dich. Das ist bequem, aber du vertraust ihr dein Geld an.
+    </RText>
+    <RText>
+      Mehr Kontrolle hast du mit einer eigenen Wallet. Den Schlüssel dazu hast nur du. Verlierst du ihn, kommst du an deine
+      Coins nicht mehr heran.
+    </RText>
+    <RText>
+      Bei {EIGENE_WALLET} der {N} Angebote kannst du deine Coins auf eine eigene Wallet übertragen.
+    </RText>
+    <RText>
+      Eine Zulassung nach der EU-Regel MiCA haben {MICA} Anbieter. Damit steht der Anbieter unter der Aufsicht einer Behörde
+      in der EU.
+    </RText>
+    <RText>
+      Die gesetzliche Einlagensicherung bis 100.000 € gilt für Geld auf Bankkonten, nicht für Coins. Fällt der Kurs, schützt
+      dich keine Behörde.
+    </RText>
+    <RText>
+      Schütze dein Konto mit einer Bestätigung per App. Bei {TOTP} Angeboten geht das mit einer Authenticator-App, das ist
+      sicherer als ein Code per SMS.
+    </RText>
+  </>
+);
+
+const KostenText = () => (
+  <>
+    {KOSTEN_500 && (
+      <RText>
+        Ein Kauf über 500 € kostet in unserem Vergleich zwischen {KOSTEN_500.von} und {KOSTEN_500.bis}. Der Unterschied
+        zwischen zwei Anbietern ist also groß.
+      </RText>
+    )}
+    <RText>
+      Dazu zählen Gebühren und der Spread, also der Unterschied zwischen Kauf- und Verkaufskurs. Bei manchen Apps steckt der
+      größte Teil der Kosten im Spread.
+    </RText>
+    <RText>
+      Nur bei {KOSTEN_SICHTBAR} der {N} Angebote siehst du die Kosten schon vor der Anmeldung.
+    </RText>
+    {AUSZAHLUNG && (
+      <RText>
+        Willst du Bitcoin auf deine eigene Wallet holen, kostet das je nach Anbieter zwischen {AUSZAHLUNG.von} und{" "}
+        {AUSZAHLUNG.bis}.
+      </RText>
+    )}
+    <RText>Einen Sparplan auf Krypto bieten {MIT_SPARPLAN} der {N} Angebote.</RText>
   </>
 );
 
@@ -167,7 +290,13 @@ const VergleichKrypto = () => (
     faq={FAQ}
     ratgeber={
       <BeschreibungsBlock
-        abschnitte={[{ id: "krypto-arten", titel: "Welche Arten von Krypto ausfallen", inhalt: <ArtenText /> }]}
+        abschnitte={[
+          { id: "was-ist-eine-krypto-boerse", titel: "Was ist eine Krypto-Börse?", inhalt: <BoerseText /> },
+          { id: "boerse-broker-app", titel: "Börse, Broker oder App?", inhalt: <ArtText /> },
+          { id: "coins-sicher", titel: "Wie sicher sind deine Coins?", inhalt: <SicherText /> },
+          { id: "krypto-kosten", titel: "Kosten", ueberschrift: "Kosten beim Krypto-Kauf", inhalt: <KostenText /> },
+          { id: "krypto-arten", titel: "Welche Arten von Krypto ausfallen", inhalt: <ArtenText /> },
+        ]}
         kriterienTitel="So vergleichen wir die Krypto-Börsen"
         kriterien={KRITERIEN}
         faq={FAQ}

@@ -31,6 +31,7 @@ export const BeschreibungsBlock = ({
   faq,
   nummerEins,
   auszeichnung,
+  methodik = true,
 }: {
   abschnitte: BeschreibungsAbschnitt[];
   kriterienTitel: string;
@@ -38,6 +39,8 @@ export const BeschreibungsBlock = ({
   faq: Array<{ frage: string; antwort: string }>;
   nummerEins?: RohAnbieter | null;
   auszeichnung?: string;
+  /** Link „So entsteht die Bewertung“. Länderseiten setzen `false`: die Methodik zählt deutsch (DACH1 Prüfung 2, S-7). */
+  methodik?: boolean;
 }) => {
   const eintraege: RatgeberEintrag[] = [
     ...abschnitte.map((a) => ({ id: a.id, titel: a.titel })),
@@ -57,11 +60,13 @@ export const BeschreibungsBlock = ({
 
       <RH2 id="so-vergleichen-wir">{kriterienTitel}</RH2>
       <RListe punkte={kriterien} />
-      <p className="mt-3 text-[18px] leading-[28px]">
-        <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
-          So entsteht die Bewertung
-        </Link>
-      </p>
+      {methodik && (
+        <p className="mt-3 text-[18px] leading-[28px]">
+          <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
+            So entsteht die Bewertung
+          </Link>
+        </p>
+      )}
 
       {faq.length > 0 && (
         <>

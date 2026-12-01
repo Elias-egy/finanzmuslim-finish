@@ -28,6 +28,14 @@ import {
   giroOffen,
   giroAuslandListe,
   giroAnzahl,
+  giroAlterSpanne,
+  giroApplePay,
+  giroEingangSpanne,
+  giroFotoIdent,
+  giroMitFiliale,
+  giroOhneEinzahlen,
+  giroPostIdent,
+  giroUnbegrenztAbheben,
   giroBeideKarten,
   giroIdents,
   giroJung,
@@ -78,16 +86,27 @@ const Nimm = ({ a, text }: { a: RohAnbieter; text?: string }) => {
  * „Konten im Test“, „Wie funktioniert unser Girokonto-Vergleich?“, „Häufig gestellte Fragen“; RN1, 12.11.2026).
  */
 
+/* H9 (01.12.2026), Elias VG19-01: „guck auch nochmal den Blogbeitrag darunter von Finanzfluss an … Da gibt es auch da ist so viel“. Ergänzt, was
+   Finanzfluss /vergleich/girokonto hat (17 H2, rund 4.100 Wörter, h7 Abschnitt 1) und wir nicht: ohne Mindesteingang und junge Leute als eigene H2,
+   für Selbstständige, mit Schufa-Eintrag (Basiskonto), für Ausländer, Wie gehe ich vor, kündigen. „Girokonto ohne Zinsen“ bleibt beim Beitrag
+   /blog/girokonto-ohne-zinsen (Landkarte D24), hier nur der Link. */
 const EINTRAEGE: RatgeberEintrag[] = [
   { id: "beste-halal-girokonten", titel: "Das beste Girokonto" },
   { id: "was-ist-ein-girokonto", titel: "Was ist ein Girokonto?" },
   { id: "konten-im-test", titel: "Konten im Test" },
   { id: "girokonto-kosten", titel: "Kostenloses Girokonto" },
+  { id: "ohne-mindesteingang", titel: "Ohne Mindesteingang" },
   { id: "zinsen-und-dispo", titel: "Zinsen und Dispo" },
   { id: "welche-karte", titel: "Welche Karte?" },
   { id: "geld-abheben-im-ausland", titel: "Geld abheben im Ausland" },
+  { id: "junge-leute", titel: "Für junge Leute und Studenten" },
+  { id: "selbststaendige", titel: "Für Selbstständige" },
+  { id: "schufa", titel: "Trotz Schufa-Eintrag" },
+  { id: "auslaender", titel: "Für Ausländer" },
+  { id: "welches-girokonto-passt", titel: "Welches Konto passt zu dir?" },
   { id: "girokonto-eroeffnen", titel: "Konto eröffnen" },
   { id: "girokonto-wechseln", titel: "Konto wechseln" },
+  { id: "girokonto-kuendigen", titel: "Konto kündigen" },
   { id: "girokonto-sicher", titel: "Wie sicher ist dein Konto?" },
   { id: "nicht-empfohlen", titel: "Nicht empfohlen" },
   { id: "so-vergleichen-wir", titel: "So vergleichen wir" },
@@ -115,6 +134,8 @@ export const GiroRatgeber = ({
 }) => {
   const sieger = giroVorn.find((a) => a.id === giroSiegerId) ?? null;
   const siegerSatz = giroSiegerSatz();
+  const spanne = giroEingangSpanne();
+  const alter = giroAlterSpanne();
   return (
     <VergleichsRatgeber eintraege={EINTRAEGE} nummerEins={sieger} auszeichnung={auszeichnung}>
       <RH2 id="beste-halal-girokonten" gross>
@@ -138,6 +159,20 @@ export const GiroRatgeber = ({
         Ein Girokonto ist das Konto für deinen Alltag. Dein Gehalt kommt dort an, Miete und Lastschriften gehen von dort ab.
       </RText>
       <RText>Mit der Karte zahlst du im Laden und hebst Bargeld ab.</RText>
+      <RText>
+        Das Wort kommt vom italienischen giro, also Kreislauf. Gemeint ist das Geld, das hereinkommt und wieder hinausgeht.
+      </RText>
+      <RText>
+        Ohne Girokonto bekommst du kein Gehalt und zahlst keine Miete per Lastschrift. Auch für dein{" "}
+        <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">
+          Depot
+        </Link>{" "}
+        brauchst du eins, denn von dort überweist du das Geld, das du anlegen willst.
+      </RText>
+      <RText>
+        Girokonto und Depot sind also zwei verschiedene Dinge. Auf dem Girokonto liegt Geld für den Alltag, im Depot liegen
+        Wertpapiere wie Halal-ETFs. Viele haben beides, oft bei zwei verschiedenen Anbietern.
+      </RText>
       <RText>
         Für Muslime kommt eine Frage dazu: Liegt dein Geld ohne Zinsen, und wird dir kein Dispo eingeräumt? Genau das
         prüfen wir bei jedem Konto.
@@ -169,6 +204,19 @@ export const GiroRatgeber = ({
       <RText>
         Kostenlos heißt bei den meisten Banken: 0 € Kontoführung, wenn jeden Monat genug Geld eingeht oder du jung bist.
       </RText>
+      {/* H9: Kostenarten als Liste wie im Depot-Block („Welche Kosten können entstehen?“ bei Finanzfluss). */}
+      <RText>Beim Girokonto können diese Kosten anfallen:</RText>
+      <RListe
+        punkte={[
+          {
+            titel: "Kontoführung",
+            text: `Der feste Preis im Monat. Bei ${giroOhneMindesteingangAnzahl} Konten ohne Zinsen ist er immer 0 €, bei vielen anderen nur mit Bedingung.`,
+          },
+          { titel: "Karten", text: "Girocard und Debitkarte kosten bei manchen Banken extra, oft ein bis zwei Euro im Monat." },
+          { titel: "Bargeld", text: "Abheben an fremden Automaten und Einzahlen kosten bei vielen Konten eine Gebühr." },
+          { titel: "Ausland", text: "Abheben und Bezahlen in einer anderen Währung kostet oft einen Anteil vom Betrag." },
+        ]}
+      />
       <RText>So viel zahlst du bei den {giroVorn.length} Konten vorn im Vergleich.</RText>
       <RTabelle
         unterschrift="Kosten der Girokonten vorn im Vergleich"
@@ -182,12 +230,31 @@ export const GiroRatgeber = ({
         ])}
       />
 
+      <RText>
+        Schau dabei auch auf die Karten. Bei manchen Konten kostet die Girocard extra, bei anderen die Debitkarte. In der
+        Tabelle steht beides in eigenen Spalten.
+      </RText>
+
+      {/* H9: wie Finanzfluss „ohne Mindestgehaltseingang“ als eigene H2 (vorher H3). */}
       {giroOhneMindesteingang.length > 0 && (
         <>
-          <RH3 id="ohne-mindesteingang">Kostenloses Girokonto ohne Mindesteingang</RH3>
+          <RH2 id="ohne-mindesteingang">Kostenloses Girokonto ohne Mindesteingang</RH2>
+          <RText>
+            Beim Mindesteingang muss jeden Monat ein bestimmter Betrag auf dem Konto ankommen, meist dein Gehalt. Kommt
+            weniger, kostet die Kontoführung Geld.
+          </RText>
+          {spanne && (
+            <RText>
+              Bei den Konten vorn in unserem Vergleich liegt diese Grenze zwischen {spanne.von} und {spanne.bis} im Monat.
+            </RText>
+          )}
           <RText>
             Bei {giroOhneMindesteingangAnzahl} Konten ohne Zinsen kostet die Kontoführung 0 €, egal wie viel Geld eingeht.
             Das passt, wenn dein Gehalt auf ein anderes Konto kommt.
+          </RText>
+          <RText>
+            Auch wenn du wenig oder unregelmäßig Geld bekommst, etwa im Minijob, bist du mit einem solchen Konto auf der
+            sicheren Seite.
           </RText>
           <ul className="mt-6">
             {giroOhneMindesteingang.map((a) => (
@@ -208,25 +275,6 @@ export const GiroRatgeber = ({
         </>
       )}
 
-      {giroJung.length > 0 && (
-        <>
-          <RH3 id="junge-leute">Girokonto für junge Leute</RH3>
-          <RText>
-            Bist du jung, zahlst du bei diesen Konten nichts, auch ohne Gehalt. Danach gilt der Mindesteingang.
-          </RText>
-          <RTabelle
-            unterschrift="Kostenlos für junge Leute"
-            kopf={["Konto", "Kostenlos unter", "Danach 0 € ab", "Sonst"]}
-            zeilen={giroJung.map((a) => [
-              <Nimm key={a.id} a={a} />,
-              `${altersGrenze(a)} Jahren`,
-              mindestEingang(a) ? `${mindestEingang(a)} Eingang` : "–",
-              sonstPreis(a) ? `${sonstPreis(a)} im Monat` : "–",
-            ])}
-          />
-        </>
-      )}
-
       <RH2 id="zinsen-und-dispo">Zinsen und Dispo beim Girokonto</RH2>
       <RText>
         Für Muslime zählen zwei Dinge, die in normalen Vergleichen fehlen: Zinsen auf dein Guthaben und der Dispo. Beides
@@ -238,6 +286,10 @@ export const GiroRatgeber = ({
       <RText>
         Manche Banken zahlen Zinsen auf das Guthaben, und Zinsen sind Riba. {giroOhneZinsen} der {giroAnzahl} Konten kannst
         du ohne Zinsen nutzen.
+      </RText>
+      <RText>
+        Wirbt eine Bank mit Zinsen, gilt der Zins meist für ein Tagesgeld daneben und nicht für das Girokonto selbst. Schau
+        darum in unserer Tabelle nach, was beim Konto gilt.
       </RText>
       <RText>
         Kommt ein Tagesgeld mit dem Konto, zahle dort nichts ein. Wie du dein Konto in zehn Minuten umstellst, steht im
@@ -253,6 +305,10 @@ export const GiroRatgeber = ({
       </RText>
       <RText>
         Bei {giroOhneDispo} der {giroAnzahl} Konten bekommst du ab Start keinen Dispo, bei den übrigen lässt er sich abschalten.
+      </RText>
+      <RText>
+        Hast du schon einen Dispo, schreib der Bank, dass du ihn kündigen willst. Bei manchen Banken stellst du ihn auch in der
+        App auf 0 €.
       </RText>
       <RText>
         Was du tun kannst, wenn schon ein Dispo im Minus steht, liest du in{" "}
@@ -271,6 +327,7 @@ export const GiroRatgeber = ({
 
       <RH2 id="welche-karte">Welche Karte brauchst du?</RH2>
       <RText>Mit der Girocard zahlst du in fast jedem Laden in Deutschland und hebst Geld ab.</RText>
+      <RText>Viele nennen sie noch EC-Karte. Gemeint ist dieselbe Karte, die du an der Kasse in den Leser steckst oder hinhältst.</RText>
       <RText>
         Die Debitkarte von Visa oder Mastercard brauchst du online, im Ausland und für Apple Pay oder Google Pay.
       </RText>
@@ -280,6 +337,19 @@ export const GiroRatgeber = ({
           {reihe(giroBeideKarten.slice(0, 3).map((a) => a.name))}.
         </RText>
       )}
+      <RText>
+        Für Online-Käufe und Zahlungen im Ausland reicht heute meist die Debitkarte. Sie zieht das Geld direkt von deinem
+        Konto ab, einen Kreditrahmen brauchst du dafür nicht.
+      </RText>
+      <RH3 id="bargeld">Bargeld abheben und einzahlen</RH3>
+      <RText>
+        Abheben ist meist kein Problem. Bei {giroUnbegrenztAbheben} der {giroAnzahl} Konten hebst du unbegrenzt kostenlos ab,
+        bei vielen anderen einige Male im Monat.
+      </RText>
+      <RText>
+        Einzahlen ist schwieriger. Bei {giroOhneEinzahlen} der {giroAnzahl} Konten kannst du gar kein Bargeld einzahlen.
+        Andere nehmen dafür eine Gebühr, oft an der Kasse im Supermarkt.
+      </RText>
 
       <RH2 id="geld-abheben-im-ausland">Geld abheben im Ausland</RH2>
       <RText>
@@ -299,8 +369,202 @@ export const GiroRatgeber = ({
         In unserer Note zählt jede dieser drei Gebühren ein Drittel des Kriteriums „Ausland“. Den vollen Punkt gibt es nur
         bei 0 €.
       </RText>
+      <RText>
+        Ein Tipp für den Automaten im Ausland: Wähle immer die Landeswährung, also Riyal oder Lira statt Euro. Sonst rechnet
+        der Automat selbst um, und das ist meist teurer.
+      </RText>
+      <RText>
+        Für die Umrah nimm am besten zwei Karten mit. Geht eine am Automaten nicht, hast du noch die andere.
+      </RText>
+      <RText>
+        Kleine Prozente summieren sich. Nimmt dein Konto 1,5 % für Zahlungen in Fremdwährung, zahlst du bei 1.000 € Ausgaben auf
+        der Reise 15 € extra.
+      </RText>
+
+      {/* H9: wie Finanzfluss „Girokonto für junge Leute“ als eigene H2 (vorher H3), mit „Studenten“ (die Adresse
+          /vergleich/girokonto-studenten leitet seit VG8-02 hierher). Quelle Eltern-Satz: https://www.gesetze-im-internet.de/bgb/__107.html
+          (§ 107 BGB, Einwilligung des gesetzlichen Vertreters), gelesen 01.12.2026. */}
+      {giroJung.length > 0 && (
+        <>
+          <RH2 id="junge-leute">Girokonto für junge Leute und Studenten</RH2>
+          <RText>
+            Bist du jung, zahlst du bei diesen Konten nichts, auch ohne Gehalt. Danach gilt der Mindesteingang.
+          </RText>
+          {alter && (
+            <RText>
+              Die Altersgrenze liegt bei den Konten hier zwischen {alter.von} und {alter.bis} Jahren. Es zählt nur dein Alter,
+              ein Studentenausweis ist keine Bedingung.
+            </RText>
+          )}
+          <RTabelle
+            unterschrift="Kostenlos für junge Leute"
+            kopf={["Konto", "Kostenlos unter", "Danach 0 € ab", "Sonst"]}
+            zeilen={giroJung.map((a) => [
+              <Nimm key={a.id} a={a} />,
+              `${altersGrenze(a)} Jahren`,
+              mindestEingang(a) ? `${mindestEingang(a)} Eingang` : "–",
+              sonstPreis(a) ? `${sonstPreis(a)} im Monat` : "–",
+            ])}
+          />
+          <RText>
+            Merk dir den Geburtstag, an dem die Grenze endet. Ab dann kostet das Konto Geld, wenn nicht genug Gehalt eingeht.
+            Als Azubi zählt dein Ausbildungsgehalt dabei als Geldeingang.
+          </RText>
+          <RText>
+            Bist du noch keine 18, brauchst du für das Konto die Zustimmung deiner Eltern. Das schreibt das Gesetz vor.
+          </RText>
+          <RText>
+            Viele Eltern eröffnen das erste Konto zusammen mit ihrem Kind. So lernt es früh, mit eigenem Geld umzugehen.
+          </RText>
+        </>
+      )}
+
+      {/* H9: wie Finanzfluss „Girokonto für Selbstständige“. Keine Zahl aus dem Geschäftskonto-Vergleich, damit die Seite dessen Daten nicht lädt. */}
+      <RH2 id="selbststaendige">Girokonto für Selbstständige</RH2>
+      <RText>
+        Du arbeitest als Freiberufler oder hast ein Gewerbe angemeldet. Dann fragst du dich, ob dein privates Girokonto
+        reicht.
+      </RText>
+      <RText>
+        Für Freiberufler und Einzelunternehmer ist ein eigenes Geschäftskonto keine Pflicht. Viele Banken verbieten in ihren
+        Bedingungen aber, das private Konto geschäftlich zu nutzen. Lies das nach, bevor die erste Rechnung bezahlt wird.
+      </RText>
+      <RText>
+        Ein zweites Konto trennt Privates und Geschäftliches. Das spart dir Zeit bei der Steuer. Führst du eine GmbH oder UG,
+        brauchst du ohnehin ein Konto auf den Namen der Firma.
+      </RText>
+      <RText>
+        Ein Geschäftskonto kann auch mehr als ein Girokonto. Viele bieten Unterkonten für die Steuer und eine Verbindung zu
+        deinem Buchhaltungsprogramm.
+      </RText>
+      <RText>
+        Welche Geschäftskonten ohne Zinsen und ohne Dispo ab Start laufen, zeigt unser{" "}
+        <Link to="/vergleich/geschaeftskonto" className="font-semibold text-primary hover:underline">
+          Geschäftskonto-Vergleich
+        </Link>
+        .
+      </RText>
+
+      {/* H9: wie Finanzfluss „Girokonto mit Schufa-Eintrag“. Quellen, gelesen 01.12.2026:
+          https://www.gesetze-im-internet.de/zkg/__31.html (Pflicht zum Basiskonto, Angebot spätestens zehn Geschäftstage nach dem Antrag),
+          https://www.gesetze-im-internet.de/zkg/__34.html (Ablehnung nur aus den Gründen der §§ 35 bis 37, dort kein Schufa-Grund),
+          https://www.gesetze-im-internet.de/zkg/__38.html („Zahlungsdienste ohne Kreditgeschäft“),
+          https://www.gesetze-im-internet.de/zkg/__41.html (Entgelt „muss angemessen sein“). */}
+      <RH2 id="schufa">Girokonto trotz Schufa-Eintrag</RH2>
+      <RText>
+        Viele Banken fragen bei der Eröffnung die Schufa ab. Steht dort ein negativer Eintrag, lehnen sie den Antrag oft ab.
+      </RText>
+      <RH3 id="basiskonto">Dein Recht auf ein Basiskonto</RH3>
+      <RText>
+        Ein Girokonto bekommst du trotzdem. Jede Bank, die Konten für Privatkunden anbietet, muss dir ein Basiskonto
+        eröffnen.
+      </RText>
+      <RText>
+        Ablehnen darf sie nur aus wenigen Gründen, die im Zahlungskontengesetz stehen. Ein schlechter Schufa-Eintrag gehört
+        nicht dazu.
+      </RText>
+      <RText>
+        Die Bank muss dir das Konto spätestens zehn Geschäftstage nach deinem Antrag anbieten. Frag dafür ausdrücklich nach
+        dem Basiskonto.
+      </RText>
+      <RText>
+        Mit dem Basiskonto bekommst du dein Gehalt und zahlst deine Rechnungen. Das Gesetz beschreibt es als Konto ohne
+        Kreditgeschäft, einen Dispo bekommst du darauf in der Regel nicht.
+      </RText>
+      <RText>Kostenlos ist es oft nicht. Die Gebühr muss aber angemessen sein, auch das steht im Gesetz.</RText>
+      {/* Quelle: https://www.gesetze-im-internet.de/zpo/__850k.html (§ 850k Abs. 1 ZPO: jederzeit, auch bei negativem Saldo, nur auf
+          Guthabenbasis), gelesen 01.12.2026. */}
+      <RH3 id="p-konto">Wenn eine Pfändung droht</RH3>
+      <RText>
+        Liegt eine Pfändung vor oder droht sie, kannst du jedes Girokonto in ein Pfändungsschutzkonto umwandeln lassen. Das
+        geht jederzeit, auch wenn dein Konto im Minus steht.
+      </RText>
+      <RText>
+        Ein Pfändungsschutzkonto läuft nur auf Guthabenbasis, also ohne Dispo. Ein Grundbetrag für deinen Alltag bleibt dann
+        geschützt.
+      </RText>
+      <RText>
+        Läuft dein Basiskonto eine Weile ohne Probleme, frag die Bank, ob sie es in ein normales Girokonto umwandelt.
+      </RText>
+
+      {/* H9: wie Finanzfluss „Girokonto für Ausländer“. Quelle Basiskonto für alle mit rechtmäßigem Aufenthalt in der EU, auch Asylsuchende:
+          https://www.gesetze-im-internet.de/zkg/__31.html (§ 31 Abs. 1 ZKG), gelesen 01.12.2026. Ident-Zahlen aus der Zeile „Ident-Verfahren“. */}
+      <RH2 id="auslaender">Girokonto für Ausländer und Neu in Deutschland</RH2>
+      <RText>
+        Du bist neu in Deutschland, zum Studium oder zur Arbeit. Ein Girokonto brauchst du fast sofort, oft schon für den
+        Mietvertrag.
+      </RText>
+      <RText>
+        Dafür brauchst du einen gültigen Ausweis oder Reisepass und eine Adresse in Deutschland. Die Steuer-ID kommt nach
+        der Anmeldung per Post, du kannst sie meist nachreichen.
+      </RText>
+      <RText>
+        Kommst du aus einem Land außerhalb der EU, will die Bank manchmal auch deinen Aufenthaltstitel sehen. Halte ihn bei der
+        Eröffnung bereit.
+      </RText>
+      <RText>
+        Bei {giroFotoIdent} der {giroAnzahl} Konten reicht ein Foto von Ausweis und Gesicht in der App. Bei {giroPostIdent}{" "}
+        Konten geht auch Post-Ident in einer Filiale der Post. Klappt die Prüfung per Video mit deinem Pass nicht, frag nach
+        diesem Weg.
+      </RText>
+      <RText>
+        Lehnt dich jede Bank ab, hilft das Basiskonto. Das Recht darauf hat jeder, der sich rechtmäßig in der EU aufhält,
+        auch Asylsuchende.
+      </RText>
+      <RText>
+        Schickst du Geld an deine Familie in der Heimat, schau auf die{" "}
+        <a href="#geld-abheben-im-ausland" className="font-semibold text-primary hover:underline">
+          Gebühren im Ausland
+        </a>{" "}
+        weiter oben.
+      </RText>
+
+      {/* H9: wie Finanzfluss „Wie gehe ich vor?“, als Fragen an den Leser. Zahlen aus den Daten. */}
+      <RH2 id="welches-girokonto-passt">Welches Girokonto passt zu dir?</RH2>
+      <RText>
+        Beantworte dir vor der Eröffnung diese Fragen. Dann findest du in der Tabelle oben schnell dein Konto.
+      </RText>
+      <RListe
+        punkte={[
+          {
+            titel: "Wie viel Geld kommt jeden Monat an?",
+            text: "Liegt dein Gehalt unter der Grenze für den Mindesteingang, nimm ein Konto, das ohne Bedingung 0 € kostet.",
+          },
+          ...(alter
+            ? [{ titel: "Wie alt bist du?", text: `Unter ${alter.bis} Jahren sind einige Konten kostenlos, auch ohne Gehalt.` }]
+            : []),
+          {
+            titel: "Zahlst du Bargeld ein?",
+            text: `Bei ${giroOhneEinzahlen} der ${giroAnzahl} Konten geht das nicht. Brauchst du es, achte auf die Zeile „Bargeld einzahlen“.`,
+          },
+          {
+            titel: "Brauchst du eine Filiale?",
+            text: `${giroMitFiliale} der ${giroAnzahl} Konten haben Filialen. Der Filter „Mit Filialen“ zeigt dir nur diese.`,
+          },
+          {
+            titel: "Reist du oft?",
+            text: "Für Umrah oder den Urlaub zählen die Gebühren im Ausland mehr als die Kontoführung.",
+          },
+          {
+            titel: "Zahlst du mit dem Handy?",
+            text: `Apple Pay oder Google Pay gibt es bei ${giroApplePay} der ${giroAnzahl} Konten.`,
+          },
+          {
+            titel: "Willst du auch anlegen?",
+            text: "Manche Banken bieten Girokonto und Depot zusammen. Ob du das Depot dort ohne Zinsen nutzen kannst, zeigt der Depot-Vergleich.",
+          },
+        ]}
+      />
+      <RText>
+        Am meisten zählen meist die ersten beiden Fragen. Sie entscheiden, ob dich das Konto jeden Monat etwas kostet oder
+        nicht.
+      </RText>
 
       <RH2 id="girokonto-eroeffnen">So eröffnest du dein Girokonto</RH2>
+      <RText>
+        Du brauchst deinen Ausweis oder Reisepass, eine Adresse in Deutschland und ein Handy mit Kamera. Die Steuer-ID fragt
+        die Bank im Antrag ab.
+      </RText>
       <RListe
         punkte={[
           { titel: "Schritt 1", text: "Wähle das Konto im Vergleich oben und tippe auf den Knopf zum Anbieter." },
@@ -318,6 +582,15 @@ export const GiroRatgeber = ({
         Bei {giroMitWechsel} der {giroAnzahl} Konten gibt es einen Kontowechsel-Service. Er meldet Arbeitgeber, Lastschriften
         und Daueraufträge für dich um.
       </RText>
+      {/* Quelle: https://www.gesetze-im-internet.de/zkg/__20.html (§ 20 ZKG, Kontenwechselhilfe, nicht bei Banken außerhalb Deutschlands),
+          gelesen 01.12.2026. */}
+      <RText>
+        Banken mit Sitz in Deutschland müssen dir beim Wechsel helfen, so steht es im Zahlungskontengesetz. Bei Banken aus
+        anderen Ländern meldest du deine neue IBAN selbst.
+      </RText>
+      <RText>
+        Lass das alte Konto nach dem Wechsel noch ein paar Wochen offen. So fängst du Zahlungen auf, die noch dorthin gehen.
+      </RText>
       <RListe
         punkte={[
           { titel: "Neues Konto zuerst", text: "Eröffne das neue Konto, bevor du das alte kündigst." },
@@ -326,9 +599,44 @@ export const GiroRatgeber = ({
         ]}
       />
 
+      {/* H9: wie Finanzfluss „Wie kündige ich mein Girokonto?“. Quelle: https://www.gesetze-im-internet.de/bgb/__675h.html (§ 675h Abs. 1:
+          jederzeit, Frist höchstens ein Monat; Abs. 4: kein Entgelt für die Kündigung), gelesen 01.12.2026. „sparkasse alternative“ aus der
+          Keyword-Landkarte (Nebenwort von /vergleich/girokonto). */}
+      <RH2 id="girokonto-kuendigen">Girokonto kündigen</RH2>
+      <RText>
+        Ein Girokonto kannst du jederzeit kündigen. Eine Frist von mehr als einem Monat darf die Bank nicht verlangen, und für
+        die Kündigung selbst darf sie kein Geld nehmen.
+      </RText>
+      <RText>
+        Kündige erst, wenn alles auf dem neuen Konto läuft. Prüfe vorher, ob noch Lastschriften oder Daueraufträge vom alten
+        Konto abgehen.
+      </RText>
+      <RText>
+        Steht das alte Konto im Minus, gleiche es vorher aus. Ein Restguthaben überweist dir die Bank auf das neue Konto.
+        Kam mit dem Konto ein Tagesgeld, kündigst du es gleich mit.
+      </RText>
+      <RText>
+        Suchst du eine Alternative zur Sparkasse oder zu deiner Hausbank, findest du in der Tabelle oben Konten mit 0 €
+        Kontoführung.
+      </RText>
+
       <RH2 id="girokonto-sicher">Wie sicher ist dein Girokonto?</RH2>
       <RText>Dein Guthaben auf dem Girokonto ist wie bei jeder Bank in der EU bis 100.000 € gesetzlich abgesichert.</RText>
       <RText>Geht die Bank pleite, bekommst du dein Geld bis zu dieser Summe zurück.</RText>
+      {/* Quelle: https://www.gesetze-im-internet.de/einsig/__8.html (§ 8 Abs. 1 EinSiG, 100 000 Euro) und Richtlinie 2014/49/EU Art. 6
+          (gleiche Deckungssumme in jedem EU-Land), https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32014L0049, gelesen 01.12.2026. */}
+      <RText>
+        Sitzt die Bank in einem anderen EU-Land, greift die Einlagensicherung dieses Landes. Auch dort sind es bis zu 100.000 €
+        je Kunde und Bank.
+      </RText>
+      <RText>
+        Die größere Gefahr im Alltag ist Betrug. Gib deine PIN und deine TAN nie am Telefon oder per Mail weiter. Deine Bank
+        fragt danach nie.
+      </RText>
+      <RText>
+        Schalte die Bestätigung per App ein und schau regelmäßig in deine Umsätze. Siehst du eine fremde Abbuchung, ruf sofort
+        bei deiner Bank an und lass die Karte sperren.
+      </RText>
 
       <RH2 id="nicht-empfohlen">Diese Girokonten empfehlen wir nicht</RH2>
       <RText>
@@ -382,6 +690,10 @@ export const GiroRatgeber = ({
             .
           </RText>
           <RText>Prüfe vor dem Abschluss nur, ob du die Bedingung für 0 € Kontoführung erfüllst.</RText>
+          <RText>
+            Für die meisten reicht ein Konto mit 0 € Kontoführung, einer kostenlosen Karte und ohne Dispo ab Start. Welches
+            das für dich ist, hängt vor allem an deinem Geldeingang und deinem Alter.
+          </RText>
           {sieger.link && sieger.werte.zinsfreiAbStart !== "schlecht" && (
             <div className="mt-6 max-w-sm">
               <AngebotsKnopf link={sieger.link} />
