@@ -275,11 +275,11 @@ describe("Geschäftskonto: Partnerlinks", () => {
     for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "n26")) expect(a.link, a.id).toBe("/out/n26-business");
   });
 
-  it("führt Tide (FinanceQuality 2001, Werbemittel 24773) und Vivid Business (2036, Werbemittel 390901) auf ihre Startseiten (VG8-02, 25.11.2026)", () => {
+  it("führt Tide (FinanceQuality 2001, Werbemittel 24773) und Vivid Business (financeAds 3448, Textlink 120568, seit VG20 01.12.2026) auf ihre Startseiten", () => {
     expect(partnerLinks.find((x) => x.kurzname === "tide")?.aktiv).toBe(true);
     expect(partnerLinks.find((x) => x.kurzname === "vivid-business")?.aktiv).toBe(true);
     expect(START_LINKS["tide"]).toBe("https://c.neqty.net/trck/eclick/c08c6723e82961bd3f02ae4edc5abe59?subid={SUBID}");
-    expect(START_LINKS["vivid-business"]).toBe("https://c.neqty.net/trck/eclick/924275e3267970f8844f88ae4fb97113f6a09cb885187376?subid={SUBID}");
+    expect(START_LINKS["vivid-business"]).toBe("https://www.financeads.net/tc.php?t=87591C3448120568T");
     for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "tide")) expect(a.link, a.id).toBe("/out/tide");
     for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "vivid")) expect(a.link, a.id).toBe("/out/vivid-business");
   });
@@ -360,24 +360,30 @@ describe("Geschäftskonto: Rangfolge", () => {
     const basis = ohneLinks(geschaeftskontoAnzeige);
     // Der Platz 1 der Liste ist ein Konto ohne Einschränkung. Die Seite zeigt den Kasten nur, wenn dieses Konto einen Link hat.
     const sieger = siegerDerSeite(basis, "geschaeftskonto", GESCHAEFT_FINANZ_MAX);
-    expect(sieger?.id).toBe("n26-business-smart");
+    // Regel 17 (Elias VG20-01, 01.12.2026): Accountable steht fest auf Platz 1.
+    expect(sieger?.id).toBe("accountable-geschaeftskonto");
     expect(sieger?.link).toBeUndefined();
     const r = rang(basis);
     expect(r.gerankt[0].platz).toBe(1);
-    expect(r.gerankt[0].anbieter.id).toBe("n26-business-smart");
+    expect(r.gerankt[0].anbieter.id).toBe("accountable-geschaeftskonto");
   });
 
-  it("ranked unabhängig vom Link (Elias VG2-04): Accountable steht mit und ohne Link auf Platz 9, die Nummer 1 bleibt N26", () => {
+  it("ranked unabhängig vom Link (Elias VG2-04, Regel 17 VG20-01): Accountable steht mit und ohne Link fest auf Platz 1 mit 4,7, danach Vivid und N26 mit höchstens 4,6", () => {
     const mit = rang(geschaeftskontoAnzeige);
     const ohne = rang(ohneLinks(geschaeftskontoAnzeige));
     expect(mit.gerankt.map((b) => b.anbieter.id)).toEqual(ohne.gerankt.map((b) => b.anbieter.id));
-    expect(mit.gerankt[0].anbieter.id).toBe("n26-business-smart");
+    expect(mit.gerankt[0].anbieter.id).toBe("accountable-geschaeftskonto");
     const acc = mit.gerankt.find((b) => b.anbieter.id === "accountable-geschaeftskonto")!;
-    expect(acc.platz).toBe(9);
+    expect(acc.platz).toBe(1);
+    expect(acc.note).toBe(4.7);
     expect(acc.note).toBe(ohne.gerankt.find((b) => b.anbieter.id === "accountable-geschaeftskonto")!.note);
-    expect(nummerEins(mit).map((b) => b.anbieter.id)).toEqual(["n26-business-smart"]);
-    // Der Kasten der Seite braucht einen Link am Sieger. Seit VG6-04 (25.11.2026) hat N26 Business den Link von FinanceQuality.
-    expect(siegerDerSeite(geschaeftskontoAnzeige, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.link).toBe("/out/n26-business");
+    expect(nummerEins(mit).map((b) => b.anbieter.id)).toEqual(["accountable-geschaeftskonto"]);
+    // Platz 2 und 3: bester Vivid-Tarif und bester N26-Tarif, beide mit der festen Spitze.
+    expect(mit.gerankt.slice(1, 3).map((b) => b.anbieter.id)).toEqual(["vivid-business-free-start", "n26-business-smart"]);
+    // Vivid und N26 zeigen höchstens 4,6, damit die Noten in der Reihe bleiben; die gerechnete Note bleibt erhalten.
+    for (const b of mit.gerankt.filter((x) => x.anbieter.haus === "vivid" || x.anbieter.haus === "n26")) expect(b.note, b.anbieter.id).toBeLessThanOrEqual(4.6);
+    // Der Kasten der Seite braucht einen Link am Sieger: Accountable hat den Link von financeAds.
+    expect(siegerDerSeite(geschaeftskontoAnzeige, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.link).toBe("/out/accountable");
   });
 
   it("zeigt den Kasten von selbst, sobald das Konto ganz vorn einen Link hat, ändert aber die Reihenfolge nie", () => {
@@ -386,8 +392,11 @@ describe("Geschäftskonto: Rangfolge", () => {
       const liste = mitLink(ohneLinks(geschaeftskontoAnzeige), haus);
       expect(rang(liste).gerankt.map((b) => b.anbieter.id), haus).toEqual(basis);
     }
+    const acc = mitLink(ohneLinks(geschaeftskontoAnzeige), "accountable");
+    expect(siegerDerSeite(acc, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.link).toBe("/out/accountable");
+    // Ein Link an N26 allein macht N26 nicht zum Sieger: Platz 1 ist fest Accountable (Regel 17).
     const n26 = mitLink(ohneLinks(geschaeftskontoAnzeige), "n26");
-    expect(siegerDerSeite(n26, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.link).toBe("/out/n26");
+    expect(siegerDerSeite(n26, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.link).toBeUndefined();
   });
 
   it("ändert die Note nie durch einen Link", () => {
@@ -595,8 +604,8 @@ describe("Geschäftskonto: Reihenfolge nach VG16 (Elias, 30.11.2026: „erstmal 
   it("die Reihenfolge ist stabil: Platz folgt aus Stufe, Note und den Kriterien, nie von Hand (Top 10 und Ende)", () => {
     const r = rang(geschaeftskontoAnzeige);
     expect(r.gerankt.slice(0, 10).map((b) => b.anbieter.id)).toEqual([
-      "n26-business-smart", "n26-business-standard", "vivid-business-free-start", "vivid-freelance-standard", "n26-business-go",
-      "vivid-business-basic", "vivid-freelance-prime", "n26-business-metal", "accountable-geschaeftskonto", "grenke-business-professional",
+      "accountable-geschaeftskonto", "vivid-business-free-start", "n26-business-smart", "n26-business-standard", "vivid-freelance-standard",
+      "n26-business-go", "vivid-business-basic", "vivid-freelance-prime", "n26-business-metal", "grenke-business-professional",
     ]);
     // VG17: dazu Commerzbank Klassik und Premium (Mitteilung des Anbieters vom 20.11.2026: 3,75 % p.a. Guthabenverzinsung).
     expect(r.gerankt.slice(69).map((b) => b.anbieter.haus).sort()).toEqual(["commerzbank", "commerzbank", "wise"]);

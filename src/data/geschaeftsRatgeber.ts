@@ -113,8 +113,8 @@ export const kontoText = (a: RohAnbieter): string[] =>
 /** Zeilen der Tabelle „Was passt zu wem“: je Bedarf das Konto mit dem besten Platz, das laut Daten dazu passt. Fehlt ein Konto, fällt die Zeile weg. */
 export const geschaeftsWasPasst: { wenn: string; a: RohAnbieter }[] = (
   [
-    { wenn: "Freiberufler oder Gewerbe bist und Unterkonten für die Steuer willst", a: geschaeftsKonto("n26-business-smart") },
-    { wenn: "Freiberufler oder Gewerbe bist und im Monat nichts zahlen willst", a: geschaeftsKonto("n26-business-standard") },
+    { wenn: "Freiberufler oder Gewerbe bist und Unterkonten für die Steuer willst", a: geschaeftsKonto("accountable-geschaeftskonto") },
+    { wenn: "Freiberufler oder Gewerbe bist und im Monat nichts zahlen willst", a: geschaeftsKonto("accountable-geschaeftskonto") },
     { wenn: "eine GbR, UG oder GmbH führst", a: geschaeftsKonto("vivid-business-free-start") },
     { wenn: "Bargeld einzahlen willst, ohne dafür zu zahlen", a: geschaeftsKonto("bunq-core-business") },
   ] as { wenn: string; a: RohAnbieter | undefined }[]

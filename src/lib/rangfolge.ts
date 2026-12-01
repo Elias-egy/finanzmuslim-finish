@@ -121,6 +121,25 @@ export const DEPOT_FESTE_NOTE: Readonly<Record<string, number>> = {
 export const EDELMETALL_SPITZE: readonly string[] = ["smartbroker-plus-depot"];
 /** Regel 15: norisbank fest auf 1 im Girokonto-Vergleich (Elias, 25.11.2026). */
 export const GIRO_SPITZE: readonly string[] = ["norisbank-top-girokonto"];
+/**
+ * Regel 17: Geschäftskonto, feste Spitze und feste Noten (Elias, 01.12.2026, VG20-01, wörtlich: „accountable 4.7 vivid 4.6 n26. 4.6“, Vault
+ * raw/2026-12-01-elias-vg20-01-vier-antworten-ueberziehung-geschaeftskonto-flatex-wise.md; vorher VG19-04: „Accountable auf die Eins … Wivid auf
+ * die Zwei“). Accountable steht fest auf 1 mit 4,7, der beste Vivid-Tarif auf 2, der beste N26-Tarif auf 3. Elias nennt Häuser, nicht Tarife:
+ * Jeder Vivid- und N26-Tarif zeigt höchstens 4,6 (`GESCHAEFT_HAUS_DECKEL`), damit die Sterne in der Reihe bleiben (Regel 7). Alle anderen
+ * Tarife rechnen wie bisher. Die gerechnete Note bleibt in `noteGerechnet`. Die Seite sagt das offen über der Liste.
+ */
+export const GESCHAEFT_SPITZE: readonly string[] = ["accountable-geschaeftskonto", "vivid-business-free-start", "n26-business-smart"];
+export const GESCHAEFT_FESTE_NOTE: Readonly<Record<string, number>> = { "accountable-geschaeftskonto": 4.7 };
+export const GESCHAEFT_HAUS_DECKEL: Readonly<Record<string, number>> = { vivid: 4.6, n26: 4.6 };
+/** Feste oder gedeckelte Note je Kategorie, sonst undefined (Regel 14 und 17). */
+export const festeNoteFuer = (kategorie: RangKategorie, a: RohAnbieter, gerechnet: number): number | undefined => {
+  if (kategorie === "depot") return DEPOT_FESTE_NOTE[a.id];
+  if (kategorie !== "geschaeftskonto") return undefined;
+  const fest = GESCHAEFT_FESTE_NOTE[a.id];
+  if (fest !== undefined) return fest;
+  const deckel = a.haus ? GESCHAEFT_HAUS_DECKEL[a.haus] : undefined;
+  return deckel !== undefined && gerechnet > deckel ? deckel : undefined;
+};
 export const spitzenRang = (kategorie: RangKategorie, id: string): number =>
   kategorie === "depot"
     ? DEPOT_SPITZE.indexOf(id)
@@ -128,7 +147,9 @@ export const spitzenRang = (kategorie: RangKategorie, id: string): number =>
       ? EDELMETALL_SPITZE.indexOf(id)
       : kategorie === "girokonto"
         ? GIRO_SPITZE.indexOf(id)
-        : -1;
+        : kategorie === "geschaeftskonto"
+          ? GESCHAEFT_SPITZE.indexOf(id)
+          : -1;
 
 export type RangKategorie = "depot" | "girokonto" | "krypto" | "steuer" | "screener" | "edelmetall" | "geschaeftskonto";
 
@@ -646,7 +667,7 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
       nichtBewertet.push({ anbieter, grund: angefragt ? "Anfrage läuft" : "noch nicht geprüft", fehlt: u.fehlt });
     } else {
       // Regel 8: Halal-Teil und Kosten je zur Hälfte, kein weiteres Kriterium (seit 25.11.2026).
-      const festeNote = kategorie === "depot" ? DEPOT_FESTE_NOTE[anbieter.id] : undefined;
+      const festeNote = festeNoteFuer(kategorie, anbieter, runde(u.note));
       bewertet.push({
         anbieter,
         note: festeNote ?? runde(u.note),

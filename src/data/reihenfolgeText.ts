@@ -48,7 +48,15 @@ export const reihenfolgeAntwort = (was: "Depot" | "Konto"): string =>
  * Geschäftskonto (VG2, 23.11.2026): Die Note besteht je zur Hälfte aus Halal-Merkmalen und Kosten. „Bei meinen Lesern beliebt“
  * gibt es hier nicht, weil es keine Eröffnungen über unsere Links gibt. Fehlt es in der Rechnung, steht es auch nicht im Text.
  */
+/**
+ * Regel 17 der Rangfolge (Elias VG20-01, 01.12.2026): Die ersten drei Plätze im Geschäftskonto und die Noten von Accountable, Vivid und
+ * N26 legt Elias selbst fest. Gleiche Pflicht wie beim Depot (UWG § 5b Abs. 2): Der Leser erfährt es über der Liste.
+ */
+export const SPITZE_SATZ_GESCHAEFT =
+  "Die ersten drei Plätze und die Noten von Accountable, Vivid und N26 lege ich selbst fest. Alle anderen Konten rechnet die Seite nach Halal-Merkmalen und Kosten.";
+
 export const sortiertSatzGeschaeft = (): string =>
+  `${SPITZE_SATZ_GESCHAEFT} ` +
   "Zuerst stehen Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt, danach die mit offener Zins-Frage, ganz hinten, wer Zinsen zahlt. " +
   "Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte. Was wir an einem Konto verdienen, zählt nie.";
 
@@ -58,7 +66,8 @@ export const reihenfolgeAntwortGeschaeft = (): string =>
     "Zu den Halal-Merkmalen zählen Zinsen, Dispo und Karte ohne Kredit. Jedes prüfen wir beim Anbieter.",
     "Zu den Kosten zählen Kontoführung, Buchungen, Bargeld, Debitkarte, Unterkonten, Buchhaltung und Einlagensicherung, wie bei Finanzfluss gewichtet, ohne Tagesgeld.",
     "Zinsen, Aktionszinsen und Renditen von Geldmarktfonds zählen nie als Vorteil.",
-    "Wie viel wir an einem Konto verdienen, zählt für die Note nie.",
+    "Wie viel wir an einem Konto verdienen, zählt für die gerechnete Note nie.",
+    SPITZE_SATZ_GESCHAEFT,
     "Die Liste steht in drei Gruppen: zuerst alle Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt, danach alle, bei denen der Anbieter dazu nichts Ausdrückliches schreibt („Offen“), ganz hinten, wer Zinsen auf das Guthaben zahlt. In jeder Gruppe entscheidet die Note. Nur die ersten beiden Plätze stehen bei Konten mit unserem Link, wenn es einen zweiten gibt, bei dem wir den Zins geprüft haben; alle übrigen stehen nach Note.",
     "Was der Anbieter bei Dispo oder Karte nicht ausdrücklich schreibt, zählt als nicht erfüllt, bis wir es beim Anbieter geprüft haben.",
   ].join(" ");
