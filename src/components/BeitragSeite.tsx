@@ -242,20 +242,17 @@ const BeitragSeite = ({
                 <div className="flex gap-3">
                   <img src={eliasPortrait} alt="Elias El-Gendy" width={48} height={48} className="h-12 w-12 shrink-0 object-cover" />
                   <div className="leading-snug">
-                    <Link
-                      to="/ueber-mich"
-                      rel="author"
+                    {/* SEO95: wie die Vergleiche und die neuen Beiträge (Elias VG19-01): Name verlinkt auf LinkedIn, das Wort „LinkedIn“ steht nicht da. */}
+                    <a
+                      href={LINKEDIN}
+                      target="_blank"
+                      rel="author noopener noreferrer me"
                       className="text-[15px] font-semibold text-foreground underline underline-offset-[3px] hover:text-primary"
                     >
                       Elias El-Gendy
-                    </Link>
+                    </a>
                     <p className="mt-0.5 font-mono text-[12px] text-muted-foreground">{lesezeit} Min. Lesezeit</p>
-                    <p className="mt-2 text-[14px] text-foreground/75">
-                      Gründer von finanzmuslim ·{" "}
-                      <a href={LINKEDIN} target="_blank" rel="noopener noreferrer me" className="underline underline-offset-[3px] hover:text-primary">
-                        LinkedIn
-                      </a>
-                    </p>
+                    <p className="mt-2 text-[14px] text-foreground/75">Gründer von finanzmuslim</p>
                   </div>
                 </div>
                 <div className="text-right font-mono text-[12px] leading-relaxed text-muted-foreground">
