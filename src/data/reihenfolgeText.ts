@@ -40,8 +40,8 @@ export const reihenfolgeAntwort = (was: "Depot" | "Konto"): string =>
     `Die Liste steht in drei Gruppen: zuerst alle ${was === "Depot" ? "Depots" : "Konten"}, bei denen der Anbieter belegt, dass dein Guthaben ohne Zinsen liegt oder sich der Zins abschalten lässt, danach alle, bei denen er dazu nichts belegt („Offen“, kein Urteil, wir fragen nach), ganz hinten, wer Zinsen zahlt, die sich nicht abschalten lassen. In jeder Gruppe zählt die Note, die du siehst. Bei gleicher Note steht zuerst, was du über unseren Link eröffnen kannst.`,
     "Was nicht belegt ist, zählt 0 Punkte und wird nie geschätzt.",
     was === "Depot"
-      ? "Platz 1 bekommt nur ein Depot ohne Zinsen ab Start, das du über unseren Link eröffnen kannst."
-      : "Platz 1 bekommt nur ein Konto, das ohne Zinsen, ohne Dispo und ohne Kartenkredit startet und das du über unseren Link eröffnen kannst.",
+      ? "Platz 1 bekommt nur ein Depot ohne Zinsen ab Start, das du über unseren Link eröffnen kannst. Auch Platz 2 steht bei einem Depot mit unserem Link, wenn es ein zweites gibt, bei dem der Zins belegt aus oder abschaltbar ist; alle übrigen stehen nach Note."
+      : "Platz 1 bekommt nur ein Konto, das ohne Zinsen, ohne Dispo und ohne Kartenkredit startet und das du über unseren Link eröffnen kannst. Auch Platz 2 steht bei einem Konto mit unserem Link, wenn es ein zweites gibt, bei dem der Zins belegt aus oder abschaltbar ist; alle übrigen stehen nach Note.",
   ].join(" ");
 
 /**
@@ -59,6 +59,6 @@ export const reihenfolgeAntwortGeschaeft = (): string =>
     "Zu den Kosten zählen Kontoführung, Buchungen, Bargeld, Debitkarte, Unterkonten, Buchhaltung und Einlagensicherung, wie bei Finanzfluss gewichtet, ohne Tagesgeld.",
     "Zinsen, Aktionszinsen und Renditen von Geldmarktfonds zählen nie als Vorteil.",
     "Wie viel wir an einem Konto verdienen, zählt für die Note nie.",
-    "Die Liste steht in drei Gruppen: zuerst alle Konten, bei denen der Anbieter belegt, dass das Hauptkonto keinen Guthabenzins zahlt, danach alle, bei denen er dazu nichts Ausdrückliches schreibt („Offen“, kein Urteil, wir fragen nach), ganz hinten, wer Zinsen auf das Guthaben zahlt. In jeder Gruppe entscheidet die Note, ein Link ändert nichts daran.",
+    "Die Liste steht in drei Gruppen: zuerst alle Konten, bei denen der Anbieter belegt, dass das Hauptkonto keinen Guthabenzins zahlt, danach alle, bei denen er dazu nichts Ausdrückliches schreibt („Offen“, kein Urteil, wir fragen nach), ganz hinten, wer Zinsen auf das Guthaben zahlt. In jeder Gruppe entscheidet die Note. Nur die ersten beiden Plätze stehen bei Konten mit unserem Link, wenn es einen zweiten mit belegtem Zins gibt; alle übrigen stehen nach Note.",
     "Was der Anbieter bei Dispo oder Karte nicht ausdrücklich belegt, zählt als nicht erfüllt, bis er es belegt.",
   ].join(" ");

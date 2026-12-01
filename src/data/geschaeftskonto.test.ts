@@ -32,11 +32,11 @@ const NEU: Record<string, number> = {
 /** VG12 (25.11.2026): bunq und Finom schriftlich ohne Zins aufs Geschäftskonto (Mailrunde VG10). */
 /** VG14 (26.11.2026): Holvi und Postbank schriftlich ohne Zins aufs Geschäftskonto. VG16 (30.11.2026): Deutsche Bank (Mail 27.11.). */
 const MAILRUNDE_GRUEN = ["bunq", "finom", "holvi", "postbank", "deutsche-bank"];
-/** VG16 (30.11.2026): Kontist grün (Hilfe-Artikel vom 11.02.2026, Elias: „Der Beleg reicht“), Qonto je Plan (Starter und Basic grün, ab Smart rot). */
+/** VG16 (30.11.2026): Kontist grün (Hilfe-Artikel vom 11.02.2026, Elias: „Der Beleg reicht“), Qonto je Plan (VG18, 01.12.2026, Elias: „Grün“ ab Tarif Smart, Zinsen nur nach Einschalten in der App: alle sieben Pläne grün). */
 const OFFENE = Object.keys(NEU).filter((h) => h !== "wise" && h !== "kontist" && h !== "qonto" && !MAILRUNDE_GRUEN.includes(h));
 /** VG17 (30.11.2026): Commerzbank nennt in der Mitteilung an Partner vom 20.11.2026 für Klassik und Premium 3,75 % p.a. Guthabenverzinsung: rot. Premium Plus und GründerAngebot bleiben offen. */
 const COMMERZ_ROT = ["commerzbank-klassikgeschaeftskonto", "commerzbank-premiumgeschaeftskonto"];
-const QONTO_GRUEN = ["qonto-starter", "qonto-basic"];
+const QONTO_GRUEN = ["qonto-starter", "qonto-basic", "qonto-smart", "qonto-premium", "qonto-essential", "qonto-business", "qonto-enterprise"];
 /** VG3 KT Bank (23.11.2026): kein Tarif aus dem Finanzfluss-Vergleich, Werte von kt-bank.de. */
 const KT_HAUS = "kt-bank";
 const ausFinanzfluss = (liste: RohAnbieter[]) => liste.filter((a) => a.haus !== KT_HAUS);
@@ -101,7 +101,7 @@ describe("Geschäftskonto: Daten", () => {
     }
   });
 
-  it("stellt den Zins bei den 5 offenen Häusern auf offen (kein Urteil), bei Wise und den Qonto-Plänen ab Smart auf rot, nie auf grün", () => {
+  it("stellt den Zins bei den 5 offenen Häusern auf offen (kein Urteil), bei Wise auf rot, bei allen sieben Qonto-Plänen auf grün (Zinsen nur nach Einschalten in der App)", () => {
     for (const a of geschaeftskontoVergleich.filter((x) => OFFENE.includes(x.haus!))) {
       expect(a.werte.zinsfreiAbStart, a.id).toBe(COMMERZ_ROT.includes(a.id) ? "schlecht" : "unbekannt");
     }
@@ -112,8 +112,8 @@ describe("Geschäftskonto: Daten", () => {
       expect(q.hinweis, id).toContain("„Geschäftskonto Klassik, sowie Geschäftskonto Premium mit 3,75% p.a. Guthabenverzinsung (bisher 2,75% p.a. Guthabenverzinsung) - Aktionszeitraum/Laufzeit bis auf weiteres.“");
     }
     for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "wise")) expect(a.werte.zinsfreiAbStart, a.id).toBe("schlecht");
-    // VG16 (30.11.2026): Qonto Preisseite, Guthabenzinsen direkt auf dem Geschäftskonto ab Smart (Elias: „die Tarife sollen rot werden“), Starter und Basic ohne.
-    for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "qonto")) expect(a.werte.zinsfreiAbStart, a.id).toBe(QONTO_GRUEN.includes(a.id) ? "gut" : "schlecht");
+    // VG18 (01.12.2026): Qonto Preisseite, Guthabenzinsen ab Smart nur nach Einschalten in der App (Elias: „Grün“), Starter und Basic ohne; am 30.11. war es rot, ersetzt.
+    for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "qonto")) expect(a.werte.zinsfreiAbStart, a.id).toBe("gut");
     // VG16: Kontist grün mit dem Hilfe-Artikel vom 11.02.2026, Dispo über das Hilfe-Center.
     for (const a of geschaeftskontoVergleich.filter((x) => x.haus === "kontist")) {
       expect(a.werte.zinsfreiAbStart, a.id).toBe("gut");
@@ -123,8 +123,8 @@ describe("Geschäftskonto: Daten", () => {
     // VG3 KT Bank: 29 erste Tarife plus das KT GeschäftsKonto (Zins im Antrag wörtlich belegt).
     // VG12: dazu 4 Tarife bunq und 3 Tarife Finom, schriftlich belegt.
     for (const a of geschaeftskontoVergleich.filter((x) => MAILRUNDE_GRUEN.includes(x.haus!))) expect(a.werte.zinsfreiAbStart, a.id).toBe("gut");
-    // VG14: dazu 4 Tarife Holvi und 4 Tarife Postbank.
-    expect(geschaeftskontoVergleich.filter((a) => a.werte.zinsfreiAbStart === "gut")).toHaveLength(54);
+    // VG14: dazu 4 Tarife Holvi und 4 Tarife Postbank. VG18: dazu die fünf Qonto-Pläne ab Smart (grün, Zinsen nur nach Einschalten in der App).
+    expect(geschaeftskontoVergleich.filter((a) => a.werte.zinsfreiAbStart === "gut")).toHaveLength(59);
     // Wo der Bericht Dispo oder Karte nicht belegt, steht „offen“, nirgends rot.
     const offen = geschaeftskontoVergleich.filter((a) => !HAEUSER.includes(a.haus!) && (a.werte.keinDispoAbStart === "unbekannt" || a.werte.karteOhneKredit === "unbekannt")).map((a) => a.haus);
     // VG3 KT Bank: Auch beim KT GeschäftsKonto steht die Karte auf offen (die Bedingungen der Bank widersprechen sich).
@@ -306,13 +306,13 @@ describe("Geschäftskonto: Rangfolge", () => {
     for (const b of r.gerankt) expect(b.note, b.anbieter.id).toBeGreaterThan(0);
   });
 
-  it("ordnet in drei Stufen: erst belegt ohne Zins (54: 29, KT GeschäftsKonto, VG12 bunq 4 und Finom 3, VG14 Holvi 4 und Postbank 4, VG16 Deutsche Bank 4, Kontist 3, Qonto Starter und Basic), dann offen (10), ganz hinten belegt mit Zins (Wise, Qonto ab Smart und seit VG17 Commerzbank Klassik und Premium, 8)", () => {
+  it("ordnet in drei Stufen: erst belegt ohne Zins (59: 29, KT GeschäftsKonto, VG12 bunq 4 und Finom 3, VG14 Holvi 4 und Postbank 4, VG16 Deutsche Bank 4, Kontist 3, Qonto alle sieben Pläne seit VG18), dann offen (10), ganz hinten belegt mit Zins (Wise und seit VG17 Commerzbank Klassik und Premium, 3)", () => {
     const r = rang(geschaeftskontoAnzeige);
     const stufen = r.gerankt.map((b) => stufe(b.anbieter));
     expect(stufen).toEqual([...stufen].sort((x, y) => x - y));
-    expect(stufen.filter((x) => x === 0)).toHaveLength(54);
+    expect(stufen.filter((x) => x === 0)).toHaveLength(59);
     expect(stufen.filter((x) => x === 1)).toHaveLength(10);
-    expect(stufen.filter((x) => x === 2)).toHaveLength(8);
+    expect(stufen.filter((x) => x === 2)).toHaveLength(3);
     expect(r.gerankt[71].anbieter.haus).toBe("wise");
     expect(r.gerankt[71].platz).toBe(72);
     // Innerhalb jeder Stufe steht die Liste nach Note.
@@ -330,8 +330,8 @@ describe("Geschäftskonto: Rangfolge", () => {
     expect(r.gerankt[71].halal).toBe(0);
     expect(r.gerankt[71].kosten).toBeGreaterThan(0);
     // Ein offener Dispo oder eine offene Karte zählt 0 Punkte (KT Bank: Karte offen, Halal-Teil 2,5 statt 5). Qonto: Dispo und Karte belegt,
-    // Starter und Basic haben 5, ab Smart zahlt Qonto Zinsen auf dem Konto, der Halal-Teil ist 0 (VG16).
-    for (const b of r.gerankt.filter((x) => x.anbieter.haus === "qonto")) expect(b.halal, b.anbieter.id).toBe(QONTO_GRUEN.includes(b.anbieter.id) ? 5 : 0);
+    // alle sieben Pläne haben 5 (VG18: ab Smart laufen Zinsen nur nach Einschalten in der App).
+    for (const b of r.gerankt.filter((x) => x.anbieter.haus === "qonto")) expect(b.halal, b.anbieter.id).toBe(5);
     for (const b of r.gerankt.filter((x) => x.anbieter.haus === "kontist")) expect(b.halal, b.anbieter.id).toBe(5);
     // Alle übrigen offenen Konten mit belegter Dispo und Karte rechnen wie zinsfreie (Faktor 1): fyrst-base hat 5.
     expect(r.gerankt.find((x) => x.anbieter.id === "fyrst-base")!.halal).toBe(5);
@@ -350,8 +350,8 @@ describe("Geschäftskonto: Rangfolge", () => {
       expect(b.anbieter.quellen!.karteOhneKredit.hinweis, b.anbieter.id).toContain("„Girocard – 0,00 Euro 0,00 Euro“");
       expect(b.anbieter.quellen!.debitkarte.url, b.anbieter.id).toContain("grenke_bank_PLV");
     }
-    // Das KT GeschäftsKonto (Karte offen, Halal-Teil ebenfalls 2,5) und Grenke Business stehen am Ende der belegten Stufe (Platz 53 und 54).
-    expect(r.gerankt.slice(52, 54).map((b) => b.anbieter.id).sort()).toEqual(["grenke-business", "kt-bank-geschaeftskonto"]);
+    // Das KT GeschäftsKonto (Karte offen, Halal-Teil ebenfalls 2,5) und Grenke Business stehen am Ende der belegten Stufe (Platz 58 und 59, seit VG18).
+    expect(r.gerankt.slice(57, 59).map((b) => b.anbieter.id).sort()).toEqual(["grenke-business", "kt-bank-geschaeftskonto"]);
     // Auch mit Partnerlink bleibt Grenke von Platz 1 weg.
     expect(rang(mitLink(geschaeftskontoAnzeige, "grenke")).gerankt[0].anbieter.haus).not.toBe("grenke");
   });
@@ -505,7 +505,7 @@ describe("Geschäftskonto: Seite", () => {
     expect(html).toContain("Die besten Geschäftskonten für Muslime 11/2026");
   });
 
-  it("zeigt mit Link an Platz 1 (N26 Business, VG6-04) den Kasten und trägt alle Konten mit den Kennzahlen 72, 54 und 12 (VG3 KT Bank, VG14, VG16) und „Offen“ in den Zellen", () => {
+  it("zeigt mit Link an Platz 1 (N26 Business, VG6-04) den Kasten und trägt alle Konten mit den Kennzahlen 72, 59 und 12 (VG3 KT Bank, VG14, VG16, VG18) und „Offen“ in den Zellen", () => {
     expect(html).toContain('aria-label="Bestes Geschäftskonto"');
     expect(html).toContain("Offen");
     expect(html).toContain("Wise");
@@ -515,7 +515,7 @@ describe("Geschäftskonto: Seite", () => {
     const text = html.replace(/<svg.*?<\/svg>/gs, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
     // Mit Kasten zeigt die Seite die Kennzahlen im Kopf wie die anderen Vergleiche (72 überprüft, 45 ohne Zinsen nutzbar).
     expect(text).toMatch(/72 Überprüfte Konten/);
-    expect(text).toMatch(/54 Ohne Zinsen nutzbar/);
+    expect(text).toMatch(/59 Ohne Zinsen nutzbar/);
     expect(text).toContain("Zusätzlich ist die KT Bank drin (Angaben von kt-bank.de, Stand 23.11.2026)");
   });
 
@@ -540,7 +540,7 @@ describe("Geschäftskonto: Seite", () => {
 });
 
 describe("Geschäftskonto: Reihenfolge nach VG16 (Elias, 30.11.2026: „erstmal alle Anbieter geordnet sortiert und anständig begründet“)", () => {
-  it("Qonto: Starter und Basic ohne Guthabenzinsen (Qonto-Seite), ab Smart rot mit der Zeile der Preisseite, Karte als Debit Mastercard belegt", () => {
+  it("Qonto: Starter und Basic ohne Guthabenzinsen (Qonto-Seite), ab Smart grün mit der Zeile der Preisseite und dem Satz zur Aktivierung in der App, Karte als Debit Mastercard belegt", () => {
     const qonto = geschaeftskontoVergleich.filter((a) => a.haus === "qonto");
     expect(qonto).toHaveLength(7);
     for (const a of qonto) {
@@ -548,7 +548,7 @@ describe("Geschäftskonto: Reihenfolge nach VG16 (Elias, 30.11.2026: „erstmal 
       expect(a.quellen!.karteOhneKredit.hinweis, a.id).toContain("„Qonto bietet physische und virtuelle Debit Mastercard Karten an.“");
       expect(a.quellen!.zinsfreiAbStart.stand, a.id).toBe("30.11.2026");
     }
-    for (const id of QONTO_GRUEN) {
+    for (const id of QONTO_GRUEN.slice(0, 2)) {
       const q = qonto.find((a) => a.id === id)!.quellen!.zinsfreiAbStart;
       expect(q.hinweis).toContain("„Guthabenzinsen gibt es ab dem Smart Plan für berechtigte Kund:innen.“");
     }
@@ -556,7 +556,9 @@ describe("Geschäftskonto: Reihenfolge nach VG16 (Elias, 30.11.2026: „erstmal 
     expect(smart.url).toBe("https://qonto.com/de/pricing");
     expect(smart.hinweis).toContain("„Bis zu 50.000 €: 5 % Zinsen p.a. für Neukund:innen für 2 Monate, danach 1,5 % p.a. variabel“");
     expect(zinsHinweis("geschaeftskonto", geschaeftskontoAnzeige.find((a) => a.id === "qonto-starter")!)).toMatch(/Starter zahlt Qonto keine Guthabenzinsen/);
-    expect(zinsHinweis("geschaeftskonto", geschaeftskontoAnzeige.find((a) => a.id === "qonto-smart")!)).toMatch(/Guthabenzinsen direkt auf das Geschäftskonto/);
+    expect(smart.hinweis).toContain("Aktivierung in der App erforderlich");
+    for (const a of qonto) expect(a.werte.zinsfreiAbStart, a.id).toBe("gut");
+    expect(zinsHinweis("geschaeftskonto", geschaeftskontoAnzeige.find((a) => a.id === "qonto-smart")!)).toMatch(/nur, wenn du sie in der App einschaltest/);
   });
 
   it("Lesertexte nennen keinen Widerspruch zwischen Quellen, nur das Ergebnis (Elias 30.11.2026), die Zitate bleiben", () => {
@@ -597,7 +599,7 @@ describe("Geschäftskonto: Reihenfolge nach VG16 (Elias, 30.11.2026: „erstmal 
       "vivid-business-basic", "vivid-freelance-prime", "n26-business-metal", "accountable-geschaeftskonto", "grenke-business-professional",
     ]);
     // VG17: dazu Commerzbank Klassik und Premium (Mitteilung des Anbieters vom 20.11.2026: 3,75 % p.a. Guthabenverzinsung).
-    expect(r.gerankt.slice(64).map((b) => b.anbieter.haus).sort()).toEqual(["commerzbank", "commerzbank", "qonto", "qonto", "qonto", "qonto", "qonto", "wise"]);
-    for (const b of r.gerankt.slice(64)) expect(b.anbieter.werte.zinsfreiAbStart).toBe("schlecht");
+    expect(r.gerankt.slice(69).map((b) => b.anbieter.haus).sort()).toEqual(["commerzbank", "commerzbank", "wise"]);
+    for (const b of r.gerankt.slice(69)) expect(b.anbieter.werte.zinsfreiAbStart).toBe("schlecht");
   });
 });

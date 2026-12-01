@@ -229,12 +229,9 @@ const HAUS: Record<string, Eintrag> = {
     // VG14 (26.11.2026): Holvi Support schriftlich, keine Verzinsung auf dem Geschäftskonto.
     geschaeftskonto: gut("Holvi verzinst dein Geschäftskonto nicht. Rendite gibt es nur in einem Geldmarktfonds, den du selbst aktivieren müsstest: Lass ihn aus."),
   },
-  // VG16 (30.11.2026): Preisseite von Qonto, ab dem Plan Smart Guthabenzinsen direkt auf dem Geschäftskonto (Elias: rot). Starter und Basic: eigene Sätze unter `ANGEBOT`.
+  // VG18 (01.12.2026, Elias: „Grün“ ab Tarif Smart): Preisseite von Qonto, ab dem Plan Smart Guthabenzinsen, aber nur nach Einschalten in der App („Aktivierung in der App erforderlich“). Starter und Basic: eigene Sätze unter `ANGEBOT`.
   qonto: {
-    geschaeftskonto: {
-      bei: "schlecht",
-      satz: "Ab dem Plan Smart zahlt Qonto Guthabenzinsen direkt auf das Geschäftskonto. Du schaltest sie in der App ein, in diesem Plan bis zur Obergrenze des Plans.",
-    },
+    geschaeftskonto: gut("Ab dem Plan Smart zahlt Qonto Guthabenzinsen nur, wenn du sie in der App einschaltest. Lass sie aus, dann läuft das Konto ohne Zinsen."),
   },
   // VG16 (30.11.2026): Hilfe-Center von Kontist, Artikel vom 11.02.2026: „Da bei Kontist by Shine keine Zinsen oder andere Kapitalerträge anfallen“.
   kontist: {
@@ -319,8 +316,8 @@ const ANGEBOT: Record<string, Eintrag> = {
     },
   },
   // VG16 (30.11.2026): Qonto zahlt Guthabenzinsen erst ab dem Plan Smart (Qonto-Seite zu den Guthabenzinsen).
-  "qonto-starter": { geschaeftskonto: gut("Im Plan Starter zahlt Qonto keine Guthabenzinsen. Bleib bei diesem Plan: Ab Smart laufen Zinsen auf dem Geschäftskonto.") },
-  "qonto-basic": { geschaeftskonto: gut("Im Plan Basic zahlt Qonto keine Guthabenzinsen. Bleib bei diesem Plan: Ab Smart laufen Zinsen auf dem Geschäftskonto.") },
+  "qonto-starter": { geschaeftskonto: gut("Im Plan Starter zahlt Qonto keine Guthabenzinsen. Ab Smart gibt es Zinsen nur, wenn du sie in der App einschaltest.") },
+  "qonto-basic": { geschaeftskonto: gut("Im Plan Basic zahlt Qonto keine Guthabenzinsen. Ab Smart gibt es Zinsen nur, wenn du sie in der App einschaltest.") },
   "bux-basic": gut(
     "BUX Basic hat 0 % Zinsen auf dein Guthaben. Bleib bei Basic: In BUX Plus und BUX Prime laufen Zinsen ab dem Start.",
   ),
