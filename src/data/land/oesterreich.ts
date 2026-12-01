@@ -49,9 +49,10 @@ const AT_METALL_UNIVERSUM =
  * 3a. VG18 (01.12.2026, Elias: „Wir wollen die ersten 1-2 Plätze auf jeden Fall als Link haben.“): Auch Platz 2 trägt einen Link, wenn es einen gibt
  *    (Zins belegt aus oder abschaltbar, keine rote Grundlage); `festeOrdnung` holt ihn nach vorn, alle anderen bleiben nach Note. Wo kein zweiter Link
  *    besteht (Sparplan, Krypto), bleibt Platz 2 nach Note, bis eine Zusage kommt. Bitpanda Krypto steht nicht mehr auf der Seite (`zurueckgestellt.ts`).
- * 3b. VG19 (01.12.2026, Elias: „Trade Republic auf 2“, Vault raw/2026-12-01-elias-vg19-02-tr-platz-2-at-fq-neu-beantragen.md): Im Depot, im Gold und im
- *    ETF-Sparplan steht Trade Republic auf Platz 2, auch ohne eigenen Link (Impact in Prüfung, FinanceQuality neu beantragt). Platz 1 bleibt Traders Place, alle
- *    anderen stehen nach Note; die DKB ist nicht mehr auf 2 gezwungen. Die Ausnahme steht in `landRangfolge.ts` (`PLATZ_ZWEI_OHNE_LINK_AT`).
+ * 3b. VG19 (01.12.2026, Elias: „Trade Republic auf 2“, dann nach der Recherche „Smartbroker+ auf 2“, Vault raw/2026-12-01-elias-vg19-02-… und
+ *    raw/2026-12-01-elias-vg19-03-smartbroker-platz-2-at.md): Im Depot, im Gold und im ETF-Sparplan steht ab Platz 2 jeder nach Note, auch ohne eigenen Link.
+ *    Depot und Sparplan: Smartbroker+ (4,6) auf 2, Trade Republic auf 3; Gold: Trade Republic (4,5) auf 2. Platz 1 bleibt Traders Place. Die DKB ist nicht
+ *    mehr auf 2 gezwungen. Die Ausnahme steht in `landRangfolge.ts` (`LISTEN_NACH_NOTE_AT`).
  * 4. Automatisch verzinste Anbieter stehen nicht auf der Seite (Erste Bank, `zurueckgestellt.ts`), 0,000 % im Preisblatt und
  *    Zins nur nach Aktivierung (Trade Republic, Trading 212) zählen als ohne Zinsen.
  */
@@ -63,7 +64,7 @@ export const OESTERREICH: LandDaten = {
     /* Prüfung 2 (S-2): ein Satz, er steht am Handy unter der Liste. */
     einleitung: ["Hier stehen Depots, die du mit Wohnsitz in Österreich eröffnen kannst. Steuereinfach heißt: Die Bank führt die KESt für dich ab."],
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Ein Ja steht nur mit Beleg des Anbieters. Fehlt der Beleg, steht Offen und wir fragen nach."}, {"titel": "Halal-Anlagen für Österreich", "text": "Kannst du dort die sechs Halal-ETFs und Fonds, den Sukuk-ETF und die acht Edelmetall-ETCs kaufen, die in Österreich zugelassen sind? Gezählt wird nur, was in Österreich zum Vertrieb zugelassen ist."}],
-    reihenfolge: ["traders-place-depot-at", "trade-republic-depot-at", "smartbroker-plus-depot-at", "scalable-capital-depot-at", "trading-212-depot-at", "bitpanda-depot-at", "dkb-depot-at", "flatex-depot-at", "n26-depot-at", "dadat-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at", "erste-bank-selfinvest-depot-at"],
+    reihenfolge: ["traders-place-depot-at", "smartbroker-plus-depot-at", "trade-republic-depot-at", "scalable-capital-depot-at", "trading-212-depot-at", "bitpanda-depot-at", "dkb-depot-at", "flatex-depot-at", "n26-depot-at", "dadat-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at", "erste-bank-selfinvest-depot-at"],
     anteilN: {"halalEtfsFonds": 6, "halalSukuk": 1, "halalEdelmetalle": 8},
     seoText: "Welches Depot ist halal? {anzahl} Depots für Österreich im Vergleich: ohne Zinsen nutzbar, steuereinfach mit KESt, und welche Halal-ETFs, Sukuk und Gold-ETCs dort kaufbar sind.",
     anbieter: [
@@ -3953,7 +3954,7 @@ export const OESTERREICH: LandDaten = {
     quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026; Sparplan-Angebote für Österreich laut justETF, Stand 11/2026. Halal-ETFs und Fonds: Zulassung laut FMA-Register, abgefragt am 01.12.2026; kaufbar nach den Listen der Anbieter (Stand 01.12.2026). Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Depots, in denen der ETF-Sparplan für Kunden in Österreich nichts kostet und Halal-ETFs kaufbar sind.", "Gezählt werden die sechs Halal-ETFs und Fonds, die in Österreich zugelassen sind."],
     kriterien: [{"titel": "Sparplan kostenlos", "text": "Die Ausführung des ETF-Sparplans kostet 0 €, ganz oder bei den großen Fondsgesellschaften. Nur solche Depots stehen hier."}, {"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Nur mit Beleg des Anbieters steht ein Depot hier."}, {"titel": "Halal-ETF für Österreich", "text": "Kannst du dort den iShares MSCI World Islamic besparen? Für ihn bestätigt BlackRock die Zulassung in Österreich. Gezählt werden alle sechs Halal-ETFs und Fonds mit Zulassung für Österreich."}],
-    reihenfolge: ["traders-place-sparplan-at", "trade-republic-sparplan-at", "smartbroker-plus-sparplan-at", "scalable-capital-sparplan-at", "trading-212-sparplan-at", "bitpanda-sparplan-at", "n26-sparplan-at"],
+    reihenfolge: ["traders-place-sparplan-at", "smartbroker-plus-sparplan-at", "trade-republic-sparplan-at", "scalable-capital-sparplan-at", "trading-212-sparplan-at", "bitpanda-sparplan-at", "n26-sparplan-at"],
     anteilN: {"halalEtfsFonds": 6, "halalSukuk": 1, "halalEdelmetalle": 8},
     anbieter: [
       {

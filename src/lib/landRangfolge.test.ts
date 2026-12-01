@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { festeOrdnung, PLATZ_ZWEI_OHNE_LINK_AT } from "./landRangfolge";
+import { festeOrdnung, LISTEN_NACH_NOTE_AT } from "./landRangfolge";
 import { rangfolge } from "./rangfolge";
 import { OESTERREICH } from "@/data/land/oesterreich";
 import { SCHWEIZ } from "@/data/land/schweiz";
@@ -33,20 +33,15 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
     expect([...festeOrdnung(zins, ["a", "b", "c"], "depot", rangfolge(zins, "depot")).platz.entries()]).toEqual([["a", 1], ["b", 2], ["c", 3]]);
   });
 
-  it("Ausnahme Österreich (Elias VG19-02, „Trade Republic auf 2“): Trade Republic steht auf 2 ohne Link, ein anderer mit Link rückt nicht davor; ohne die Ausnahme-ID gilt Regel 16", () => {
-    const tr = depot("trade-republic-depot-at", false);
-    const liste = [depot("a", true), depot("b", false), depot("c", true), tr];
-    const o = festeOrdnung(liste, ["a", "b", "c", "trade-republic-depot-at"], "depot", rangfolge(liste, "depot"));
-    expect([...o.platz.entries()]).toEqual([["a", 1], ["trade-republic-depot-at", 2], ["b", 3], ["c", 4]]);
-    // Dieselbe Liste mit einer anderen ID ohne Link: Regel 16 holt „c“ (mit Link) auf Platz 2.
+  it("Ausnahme Österreich (Elias VG19-02/-03): in Depot, Gold und Sparplan ab Platz 2 nach Note, ein anderer mit Link rückt nicht vor; sonst gilt Regel 16", () => {
+    const liste = [depot("traders-place-depot-at", true), depot("b", false), depot("c", true), depot("x", false)];
+    const o = festeOrdnung(liste, ["traders-place-depot-at", "b", "c", "x"], "depot", rangfolge(liste, "depot"));
+    expect([...o.platz.entries()]).toEqual([["traders-place-depot-at", 1], ["b", 2], ["c", 3], ["x", 4]]);
+    // Dieselbe Liste ohne die Österreich-Kennung: Regel 16 holt „c“ (mit Link) auf Platz 2.
     const andere = [depot("a", true), depot("b", false), depot("c", true), depot("x", false)];
     const p = festeOrdnung(andere, ["a", "b", "c", "x"], "depot", rangfolge(andere, "depot"));
     expect([...p.platz.entries()]).toEqual([["a", 1], ["c", 2], ["b", 3], ["x", 4]]);
-    // Hat Trade Republic später einen Link, bleibt er auf 2.
-    const mitLink = [depot("a", true), depot("b", true), depot("trade-republic-depot-at", true)];
-    expect(festeOrdnung(mitLink, ["a", "b", "trade-republic-depot-at"], "depot", rangfolge(mitLink, "depot")).platz.get("trade-republic-depot-at")).toBe(2);
-    // Die Ausnahme gilt nur für die drei Österreich-Listen.
-    expect([...PLATZ_ZWEI_OHNE_LINK_AT].sort()).toEqual(["trade-republic-depot-at", "trade-republic-depot-gold-at", "trade-republic-sparplan-at"]);
+    expect([...LISTEN_NACH_NOTE_AT].sort()).toEqual(["traders-place-depot-at", "traders-place-depot-gold-at", "traders-place-sparplan-at"]);
   });
 
   it("ohne Link bei allen: kein Kasten „Nummer 1“", () => {
@@ -70,13 +65,14 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
     expect(festeOrdnung([gut, schwach], ["b", "a"], "depot", r).noteZeigen).toBe(false);
   });
 
-  it("Österreich: Traders Place führt das Depot (Link mit belegtem Gebiet), Trade Republic steht auf 2 (Elias VG19-02), Smartbroker+ ruht ohne Link; N26 führt das Girokonto", () => {
+  it("Österreich: Traders Place führt das Depot (Link mit belegtem Gebiet), Smartbroker+ steht auf 2 ohne Link (Elias VG19-03), Trade Republic auf 3; N26 führt das Girokonto", () => {
     const d = OESTERREICH.depot;
     const od = festeOrdnung(d.anbieter, d.reihenfolge!, "depot", rangfolge(d.anbieter, "depot", { finanzMax: DEPOT_FINANZ_MAX }));
     expect(od.siegerId).toBe("traders-place-depot-at");
     // VG19-02 (01.12.2026, Elias: „Trade Republic auf 2“): Platz 2 ohne Link, die DKB ist nicht mehr auf 2 gezwungen und steht nach ihrer Note.
-    expect(od.platz.get("trade-republic-depot-at")).toBe(2);
-    expect(od.platz.get("smartbroker-plus-depot-at")).toBe(3);
+    // VG19-03 (Elias 01.12.2026: „Smartbroker+ auf 2“): beste Note nach Platz 1, auch ohne Link.
+    expect(od.platz.get("smartbroker-plus-depot-at")).toBe(2);
+    expect(od.platz.get("trade-republic-depot-at")).toBe(3);
     expect(od.platz.get("dkb-depot-at")).toBe(7);
     expect(od.platz.get("flatex-depot-at")).toBe(8);
     expect(d.anbieter.find((a) => a.id === "smartbroker-plus-depot-at")?.link).toBeUndefined();
@@ -113,8 +109,9 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
       for (const a of anbieter) if (a.link) expect(kurznameZurueckgestellt(a.link.replace("/out/", "")), `${a.id} Link ruht`).toBe(false);
       // VG18 (Elias 01.12.2026): Platz 2 hat einen Link, wo es einen zweiten gibt (Sparplan und Krypto Österreich: Lücke, kein zweiter Link).
       const mitLinkAnzahl = anbieter.filter((a) => a.link).length;
-      // VG19-02 (Elias 01.12.2026: „Trade Republic auf 2“): Im Depot, Gold und Sparplan Österreich steht Trade Republic auf 2, auch ohne Link (Ausnahme von Regel 16).
-      if (["depot", "edelmetalle", "etf-sparplan"].includes(schluessel)) expect(PLATZ_ZWEI_OHNE_LINK_AT.has(nachPlatz[1].id), `${schluessel}: Trade Republic auf 2`).toBe(true);
+      // VG19-02/-03 (Elias 01.12.2026: „Trade Republic auf 2“, „Smartbroker+ auf 2“): Im Depot, Gold und Sparplan Österreich steht auf 2 die beste Note nach Platz 1, auch ohne Link.
+      const zweiteNachNote: Record<string, string> = { depot: "smartbroker-plus-depot-at", edelmetalle: "trade-republic-depot-gold-at", "etf-sparplan": "smartbroker-plus-sparplan-at" };
+      if (zweiteNachNote[schluessel]) expect(nachPlatz[1].id, `${schluessel}: beste Note auf 2`).toBe(zweiteNachNote[schluessel]);
       else if (mitLinkAnzahl >= 2) expect(nachPlatz[1].link, `${schluessel}: Platz 2 braucht einen Link`).toBeTruthy();
       for (let i = 1; i < nachPlatz.length; i++) {
         const vor = note.get(nachPlatz[i - 1].id)!;
@@ -132,7 +129,7 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
   });
 
   /* VG18 (Elias 01.12.2026: „Wir wollen die ersten 1-2 Plätze auf jeden Fall als Link haben.“): angezeigte Plätze 1 und 2 je Liste. */
-  it("Österreich Dezember: Platz 1 mit Link, Platz 2 Trade Republic in Depot, Gold und Sparplan (VG19-02), sonst Platz 2 mit Link, wo es zwei Links gibt", () => {
+  it("Österreich Dezember: Platz 1 mit Link, Platz 2 nach Note in Depot, Gold und Sparplan (VG19-02/-03), sonst Platz 2 mit Link, wo es zwei Links gibt", () => {
     const platz = (schluessel: "depot" | "girokonto" | "krypto" | "edelmetalle" | "etf-sparplan", kategorie: "depot" | "girokonto" | "krypto" | "edelmetall", max: Record<string, number>) => {
       const l = OESTERREICH[schluessel];
       const anbieter = l.anbieter.filter((a) => !idZurueckgestellt(a.id));
@@ -141,13 +138,13 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
       return [...anbieter].sort((p, q) => o.platz.get(p.id)! - o.platz.get(q.id)!).map((a) => a.id);
     };
     expect(platz("depot", "depot", DEPOT_FINANZ_MAX)).toEqual([
-      "traders-place-depot-at", "trade-republic-depot-at", "smartbroker-plus-depot-at", "scalable-capital-depot-at", "trading-212-depot-at", "bitpanda-depot-at",
+      "traders-place-depot-at", "smartbroker-plus-depot-at", "trade-republic-depot-at", "scalable-capital-depot-at", "trading-212-depot-at", "bitpanda-depot-at",
       "dkb-depot-at", "flatex-depot-at", "n26-depot-at", "dadat-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at",
     ]);
     expect(platz("girokonto", "girokonto", GIRO_FINANZ_MAX).slice(0, 2)).toEqual(["n26-standard-at", "dkb-girokonto-at"]);
     expect(platz("edelmetalle", "edelmetall", EDELMETALL_FINANZ_MAX).slice(0, 2)).toEqual(["traders-place-depot-gold-at", "trade-republic-depot-gold-at"]);
     // Lücke: kein zweiter Anbieter mit Link, Platz 2 bleibt nach Note (flatex AT steht nicht im Sparplan: 1,50 € je Ausführung, kein Beleg für den iShares World Islamic).
-    expect(platz("etf-sparplan", "depot", DEPOT_FINANZ_MAX).slice(0, 2)).toEqual(["traders-place-sparplan-at", "trade-republic-sparplan-at"]);
+    expect(platz("etf-sparplan", "depot", DEPOT_FINANZ_MAX).slice(0, 2)).toEqual(["traders-place-sparplan-at", "smartbroker-plus-sparplan-at"]);
     // Bitpanda Krypto ist raus (Elias 01.12.2026), übrig sind Finst mit Link und Bitvavo ohne.
     expect(platz("krypto", "krypto", KRYPTO_FINANZ_MAX)).toEqual(["finst-standard-at", "bitvavo-standard-at"]);
     expect(idZurueckgestellt("bitpanda-standard-at")).toBe(true);

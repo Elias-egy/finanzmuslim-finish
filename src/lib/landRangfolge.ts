@@ -13,11 +13,11 @@ import { BASIS, LINK_VORRANG, type RangKategorie, type Rangliste } from "@/lib/r
  *   alle anderen behalten ihre Reihenfolge.
  * - Regel 16 (Elias, 01.12.2026): Auch Platz 2 bekommt einen Eintrag mit eigenem Link, wenn es einen gibt (Zins belegt aus oder abschaltbar,
  *   keine rote Grundlage); alle anderen behalten ihre Reihenfolge.
- * - Ausnahme Österreich (Elias, 01.12.2026, VG19-02, wörtlich: „Trade Republic auf 2“, Vault raw/2026-12-01-elias-vg19-02-tr-platz-2-at-fq-neu-beantragen.md):
- *   Im Depot-, Edelmetall- und ETF-Sparplan-Vergleich Österreich steht Trade Republic auf Platz 2, obwohl er dort noch keinen eigenen Partnerlink hat
- *   (Impact in Prüfung, FinanceQuality neu beantragt). Platz 1 bleibt der Eintrag mit gültigem Link (Traders Place), alle anderen folgen nach Note.
- *   Die Ausnahme ersetzt für diese drei Listen die Regel 16; sie gilt nur für die IDs in `PLATZ_ZWEI_OHNE_LINK_AT`. Girokonto, Krypto, Deutschland
- *   und die Schweiz behalten Regel 16.
+ * - Ausnahme Österreich (Elias, 01.12.2026, VG19-02 „Trade Republic auf 2“ und VG19-03 „Smartbroker+ auf 2“, Vault
+ *   raw/2026-12-01-elias-vg19-02-tr-platz-2-at-fq-neu-beantragen.md, raw/2026-12-01-elias-vg19-03-smartbroker-platz-2-at.md): Im Depot-,
+ *   Edelmetall- und ETF-Sparplan-Vergleich Österreich gilt Regel 16 nicht. Platz 1 bleibt der Eintrag mit gültigem Link (Traders Place),
+ *   ab Platz 2 steht jeder nach Note, auch ohne Link (Depot und Sparplan: Smartbroker+, Edelmetalle: Trade Republic). Erkannt werden die drei
+ *   Listen an `LISTEN_NACH_NOTE_AT`. Girokonto, Krypto, Deutschland und die Schweiz behalten Regel 16.
  * - Regel 7 (Elias A11: „die Sterne dürfen ja nicht in der falschen Reihenfolge sein“): Die Note steht nur, wenn jeder
  *   Eintrag eine hat und sie in der festen Reihenfolge nie steigt. Sonst zeigt die Seite Plätze ohne Note.
  */
@@ -41,10 +41,10 @@ const ohneEinschraenkung = (a: RohAnbieter, kategorie: RangKategorie, rang: Rang
 };
 
 /**
- * Ausnahme zu Regel 16 (Elias, 01.12.2026, VG19-02: „Trade Republic auf 2“): Diese Einträge stehen auf Platz 2, auch ohne eigenen Link. Nur Österreich,
- * nur Depot, Edelmetalle und ETF-Sparplan. Hat Trade Republic später einen Link, ändert sich an der Reihenfolge nichts.
+ * Ausnahme zu Regel 16 (Elias, 01.12.2026, VG19-02/-03): In diesen drei Österreich-Listen (erkannt an ihrem Platz-1-Eintrag) steht ab Platz 2
+ * jeder nach Note, ohne dass ein Eintrag mit Link nach vorn gezogen wird.
  */
-export const PLATZ_ZWEI_OHNE_LINK_AT: ReadonlySet<string> = new Set(["trade-republic-depot-at", "trade-republic-depot-gold-at", "trade-republic-sparplan-at"]);
+export const LISTEN_NACH_NOTE_AT: ReadonlySet<string> = new Set(["traders-place-depot-at", "traders-place-depot-gold-at", "traders-place-sparplan-at"]);
 
 export const festeOrdnung = (
   anbieter: readonly RohAnbieter[],
@@ -67,11 +67,9 @@ export const festeOrdnung = (
   // ihre Reihenfolge nach Note. Gibt es keinen, bleibt Platz 2 nach Note (Lücke, bis eine Zusage kommt).
   const basisKategorie = kategorie === "depot" || kategorie === "girokonto" || kategorie === "krypto" ? BASIS[kategorie] : [];
   const platzZweiOk = (a: RohAnbieter) => Boolean(a.link) && a.werte.zinsfreiAbStart === "gut" && !basisKategorie.some((k) => a.werte[k] === "schlecht");
-  // Ausnahme Österreich (VG19-02): Trade Republic steht auf Platz 2, auch ohne Link; dann zieht Regel 16 niemand anderen nach vorn.
-  const ausnahme = liste.findIndex((a, i) => i > 0 && PLATZ_ZWEI_OHNE_LINK_AT.has(a.id));
-  if (liste.length > 2 && liste[0].link && ausnahme > 0) {
-    if (ausnahme > 1) liste.splice(1, 0, ...liste.splice(ausnahme, 1));
-  } else if (liste.length > 2 && liste[0].link && !liste[1].link) {
+  // Ausnahme Österreich (VG19-02/-03): in diesen Listen ab Platz 2 nach Note, Regel 16 zieht niemanden nach vorn.
+  const nachNote = liste.some((a) => LISTEN_NACH_NOTE_AT.has(a.id));
+  if (!nachNote && liste.length > 2 && liste[0].link && !liste[1].link) {
     const zweiter = liste.findIndex((a, i) => i > 1 && platzZweiOk(a));
     if (zweiter > 1) liste.splice(1, 0, ...liste.splice(zweiter, 1));
   }
