@@ -138,7 +138,7 @@ const VergleichKrypto = () => (
     titel="Krypto-Börsen-Vergleich 2026"
     untertitel={`Die besten Krypto-Börsen für Muslime ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
-    seoText={`Welche Krypto-Börse lässt sich ohne Zinsen nutzen? ${kryptoAnzeige.length} Angebote im Vergleich: echte Coins, Auszahlung auf die eigene Wallet, Kosten.`}
+    seoText={`Krypto Börsen Vergleich 2026 für Muslime: ${kryptoAnzeige.length} Angebote ohne Zinsen nutzbar, mit echten Coins, Auszahlung auf die eigene Wallet und den Kosten je Kauf in Euro.`}
     einheit="Börsen"
     einleitung={
       <>

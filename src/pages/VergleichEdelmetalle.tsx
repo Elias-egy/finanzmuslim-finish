@@ -305,7 +305,7 @@ const VergleichEdelmetalle = () => (
     titel="Halal Gold kaufen 2026"
     untertitel={`Die besten Depots für Gold und Silber ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
-    seoText={`Wo kannst du Gold halal kaufen? ${edelmetallAnzeige.length} Depots im Vergleich: ohne Zinsen nutzbar, mit geprüften Gold- und Silber-ETCs und den Kosten pro Kauf.`}
+    seoText={`Halal Gold kaufen 2026: ${edelmetallAnzeige.length} Depots im Vergleich, ohne Zinsen nutzbar, mit geprüften Gold- und Silber-ETCs, Favorit Royal Mint und den Kosten pro Kauf in Euro.`}
     einheit="Depots"
     einleitung={
       <>

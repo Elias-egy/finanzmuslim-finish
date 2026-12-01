@@ -118,7 +118,7 @@ export const GiroRatgeber = ({
   return (
     <VergleichsRatgeber eintraege={EINTRAEGE} nummerEins={sieger} auszeichnung={auszeichnung}>
       <RH2 id="beste-halal-girokonten" gross>
-        Das beste Girokonto 2026 für Muslime
+        Bestes Girokonto für Muslime im Überblick
       </RH2>
       {siegerSatz && <RText>{siegerSatz}</RText>}
       <RText>Ich habe {giroAnzahl} Konten verglichen. Drei Fragen stehen vorn.</RText>

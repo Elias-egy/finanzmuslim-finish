@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { ArrowRight, Search, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import Seo, { vergleichJsonLd } from "@/components/Seo";
+import { UPDATE_TAG } from "@/data/vergleichUpdate";
 import {
   Accordion,
   AccordionContent,
@@ -236,6 +237,11 @@ export const VergleichsSeite = ({
   const finanzMax = land === "de" || !finanzMaxDe ? finanzMaxDe : finanzMaxFuerLand(finanzMaxDe, land);
   const stand = land === "de" ? standDe : (eigeneListe?.stand ?? standDe);
   const standHinweis = land === "de" ? standHinweisDe : undefined;
+  /* Seitenstand ist der Tag des Monats-Updates (SEO94, frischer Prüfer h8 M1: oben „12/2026“, unten „Stand: 23.11.2026“ widersprach sich;
+     Elias 01.12.2026 „warum November?“). Der ältere Datenstand der Anbieter bleibt ehrlich als eigener Satz sichtbar. */
+  const tagZahl = (t: string) => t.split(".").reverse().join("");
+  const seitenStand = !/^\d{2}\.\d{2}\.\d{4}$/.test(stand) || tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
+  const datenStandSatz = stand !== seitenStand ? ` Anbieterdaten zuletzt geprüft am ${stand}.` : "";
   const quellenHinweis = land === "de" ? quellenHinweisDe : (eigeneListe?.quellenHinweis ?? "");
   const ansichtAlle = land === "de" ? ansichtAlleDe : undefined;
   const ratgeber = land === "de" ? ratgeberDe : undefined;
@@ -417,7 +423,7 @@ export const VergleichsSeite = ({
           headline: schemaHeadline,
           path: seoPfad,
           faq,
-          stand,
+          stand: seitenStand,
           anbieter: spalten.map((sp) => sp.anbieter),
         })}
         brotkrumen={[
@@ -660,7 +666,7 @@ export const VergleichsSeite = ({
           * Mit Stern markierte Links sind Werbe- oder Affiliate-Links. Wenn du
           darüber ein Produkt abschließt, erhalte ich eine Provision. Für dich
           entstehen dadurch keine Mehrkosten.{" "}
-          {standHinweis ? `Stand: ${stand}. ${standHinweis}.` : `Stand: ${stand}.`}
+          {`Stand: ${seitenStand}.${datenStandSatz}`}{standHinweis ? ` ${standHinweis}.` : ""}
           {land === "de" && (
             <>
               {" "}
