@@ -2127,7 +2127,7 @@ export const startPartner: StartPartner[] = [
     titel: ["Dein zinsfreies", "Girokonto."],
     knopf: "Bei Commerzbank eröffnen →",
     videoHinweis: false,
-    chips: ["Filialen", "Debitkarte 0 €", "Apple Pay", "50 € Startguthaben"],
+    chips: ["Filialen", "Debitkarte 0 €", "Apple Pay"],
     schritte: [
       { titel: "Antrag ausfüllen", text: "Du beantragst das GiroKonto auf der Seite der Commerzbank." },
       { titel: "Per Video- oder Post-Ident bestätigen", text: "Ausweis in die Kamera halten oder in der Postfiliale vorzeigen." },
@@ -2141,10 +2141,6 @@ export const startPartner: StartPartner[] = [
       {
         titel: "Kein Dispo ab Start",
         text: "Einen Dispo richtet die Commerzbank auf Wunsch und bei ausreichender Bonität ein. Ohne Antrag gibt es keinen.",
-      },
-      {
-        titel: "Startguthaben 50 €",
-        text: "Die Commerzbank wirbt für das GiroKonto mit 50 € Startguthaben. Lies die Bedingungen der Bank vor dem Antrag.",
       },
     ],
     checklisteTitel: ["2 Regeln halten dein Commerzbank-Konto", "riba-frei"],
