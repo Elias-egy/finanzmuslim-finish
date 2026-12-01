@@ -89,6 +89,9 @@ import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
  *    noten-fest.md im Vault): Wer in `DEPOT_FESTE_NOTE` steht, zeigt diese Note statt der gerechneten (`noteGerechnet` behält sie). Die
  *    Seite sagt das offen über der Liste (`SPITZE_SATZ_DEPOT`). Im Edelmetall steht Smartbroker+ fest vorn (`EDELMETALL_SPITZE`), die Note
  *    bleibt dort gerechnet.
+ * 16. Platz 1 und 2 mit Partnerlink (Elias, 01.12.2026, VG18, wörtlich: „Wir wollen die ersten 1-2 Plätze auf jeden Fall als Link haben.“,
+ *    raw/2026-12-01-elias-vg18-02-plan-release-heute-logins-einmal.md im Vault): Platz 2 ist der beste Eintrag nach Platz 1, der einen Link hat, Zins
+ *    belegt aus oder abschaltbar und keine rote Grundlage (`PLATZ_ZWEI_MIT_LINK`); alle übrigen stehen nach Note. Gibt es keinen, bleibt Platz 2 nach Note.
  * 15. Girokonto, feste Spitze (Elias, 25.11.2026, wörtlich: „Und im Girokonto-Vergleich steht BB Bank auf Platz 1. Und lass uns da gucken,
  *    nicht BB Bank, Norris Bank, sorry … Aber also erstmal Norris Bank, BB Bank, Consobank“): norisbank steht fest auf Platz 1
  *    (`GIRO_SPITZE`), alle anderen danach nach Note wie bisher. Die Note bleibt gerechnet. Die Seite sagt das offen über der Liste
@@ -251,6 +254,13 @@ export const KREDIT_NIE_PLATZ_EINS: ReadonlySet<RangKategorie> = new Set<RangKat
 /** Vergleiche, in denen bei gleicher Sternzahl der eigene Link zuerst steht (Regel 2). */
 // Geschäftskonto nicht mehr (Elias, 23.11.2026, VG2-04: „unabhängig vom Link“, raw/2026-11-23-elias-vg2-04-alle-anbieter-rein-eine-mailrunde-dach.md).
 export const LINK_VORRANG: ReadonlySet<RangKategorie> = new Set<RangKategorie>(["depot", "girokonto", "krypto"]);
+
+/** Regel 16: Vergleiche, in denen Platz 2 wie Platz 1 einen Partnerlink hat (Elias, 01.12.2026: „Wir wollen die ersten 1-2 Plätze auf jeden Fall als Link haben.“). */
+export const PLATZ_ZWEI_MIT_LINK: ReadonlySet<RangKategorie> = new Set<RangKategorie>(["depot", "girokonto", "krypto", "edelmetall", "geschaeftskonto"]);
+
+/** Regel 16: Wer auf Platz 2 nachrücken darf: eigener Link, Zins belegt aus oder abschaltbar, keine rote Grundlage (`BASIS`). */
+export const platzZweiTauglich = (kategorie: RangKategorie, a: RohAnbieter): boolean =>
+  Boolean(a.link) && a.werte.zinsfreiAbStart === "gut" && !(BASIS[kategorie as keyof typeof BASIS] ?? []).some((k) => a.werte[k] === "schlecht");
 
 /** Regel 9: 0 belegt zinsfrei, 1 offen, 2 belegt mit Zins. */
 export const geschaeftStufe = (a: RohAnbieter): number => (a.werte[TOR] === "gut" ? 0 : a.werte[TOR] === "schlecht" ? 2 : 1);
@@ -666,12 +676,20 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
   const ersterFrei = mitLink >= 0 ? mitLink : bewertet.findIndex((b) => b.uneingeschraenkt);
   if (ersterFrei > 0) bewertet.unshift(...bewertet.splice(ersterFrei, 1));
   const vorgezogen = ersterFrei > 0;
+  // Regel 16 (Elias, 01.12.2026, VG18): Platz 1 und 2 haben einen Partnerlink. Hat Platz 2 keinen, rückt der Beste dahinter nach vorn, der einen
+  // hat, Zins belegt aus oder abschaltbar ("gut") und keine rote Grundlage. Alle anderen behalten ihre Reihenfolge. Gibt es keinen, bleibt Platz 2 nach Note.
+  const zweiterMitLink =
+    PLATZ_ZWEI_MIT_LINK.has(kategorie) && bewertet.length > 2 && Boolean(bewertet[0].anbieter.link) && !bewertet[1].anbieter.link
+      ? bewertet.findIndex((b, i) => i > 1 && platzZweiTauglich(kategorie, b.anbieter))
+      : -1;
+  if (zweiterMitLink > 1) bewertet.splice(1, 0, ...bewertet.splice(zweiterMitLink, 1));
+  const zweitVorgezogen = zweiterMitLink > 1;
 
   const gerankt: Bewertet[] = [];
   bewertet.forEach((b, i) => {
     const vorher = gerankt[i - 1];
     const inSpitze = spitzenRang(kategorie, b.anbieter.id) >= 0 || (vorher && spitzenRang(kategorie, vorher.anbieter.id) >= 0);
-    const platz = vorher && !inSpitze && !(vorgezogen && i === 1) && gleichauf(vorher, b) === 0 ? vorher.platz : i + 1;
+    const platz = vorher && !inSpitze && !(vorgezogen && i === 1) && !(zweitVorgezogen && i === 1) && gleichauf(vorher, b) === 0 ? vorher.platz : i + 1;
     gerankt.push({ ...b, platz });
   });
 

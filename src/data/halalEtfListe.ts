@@ -80,7 +80,7 @@ const ETF_ROH: EtfEintrag[] = [
     rendite1J: "+24,42 %",
     rendite3J: "+62,30 %",
     rendite5J: "+75,47 %",
-    sparplanBei: ["Smartbroker+", "Scalable PRIME+", "flatex", "comdirect", "Consorsbank", "ING", "finanzen.net zero", "1822direkt", "und 6 weitere"],
+    sparplanBei: ["Smartbroker+", "Scalable PRIME+", "flatex", "comdirect", "Consorsbank", "ING", "Finanzen invest", "1822direkt", "und 6 weitere"],
     absaetze: [
       "Der iShares MSCI World Islamic ist der bekannteste Halal ETF in Deutschland. Er kauft die großen Firmen aus Industrieländern, ohne Banken, Versicherungen und alles, was bei der Shariah-Prüfung durchfällt.",
       "Er ist seit Dezember 2007 am Markt und mit 1,6 Mrd. € der größte Fonds dieser Liste. So gibt es echte Zahlen aus fast zwei Jahrzehnten, auch aus schlechten Jahren.",
@@ -130,7 +130,7 @@ const ETF_ROH: EtfEintrag[] = [
     rendite1J: "+28,67 %",
     rendite3J: "+69,45 %",
     rendite5J: "+89,56 %",
-    sparplanBei: ["Smartbroker+", "flatex", "1822direkt", "finanzen.net zero", "finvesto", "tradegate.direct", "Scalable PRIME+", "GLS Bank"],
+    sparplanBei: ["Smartbroker+", "flatex", "1822direkt", "Finanzen invest", "finvesto", "tradegate.direct", "Scalable PRIME+", "GLS Bank"],
     absaetze: [
       "Er kauft nur Firmen aus den USA, geprüft nach denselben Regeln und vom selben Gremium bei iShares wie Platz 1.",
       "Seit Dezember 2007 am Markt, 609 Mio. € groß. Er kostet 0,30 % im Jahr, also 30 € bei 10.000 €.",
@@ -154,7 +154,7 @@ const ETF_ROH: EtfEintrag[] = [
     rendite1J: "+40,88 %",
     rendite3J: "+94,87 %",
     rendite5J: "+68,76 %",
-    sparplanBei: ["Smartbroker+", "flatex", "1822direkt", "Consorsbank", "finanzen.net zero", "finvesto", "tradegate.direct", "Scalable PRIME+", "GLS Bank"],
+    sparplanBei: ["Smartbroker+", "flatex", "1822direkt", "Consorsbank", "Finanzen invest", "finvesto", "tradegate.direct", "Scalable PRIME+", "GLS Bank"],
     absaetze: [
       "Er kauft Firmen aus Schwellenländern wie China und Indien, die in Platz 1 fehlen, geprüft vom selben Gremium bei iShares wie Platz 1.",
       "Die Schwankung ist groß. 2024 lag er bei minus 2,06 %, 2025 bei plus 32,08 %. Darum steht er hier als Beimischung neben einem Welt-ETF, nicht als einziger ETF.",
@@ -228,7 +228,7 @@ const ETF_ROH: EtfEintrag[] = [
     rendite1J: "+8,13 %",
     rendite3J: "+57,27 %",
     rendite5J: "+39,89 %",
-    sparplanBei: ["flatex", "1822direkt", "comdirect", "finanzen.net zero", "tradegate.direct", "Scalable PRIME+", "comdirect Pure", "Targobank"],
+    sparplanBei: ["flatex", "1822direkt", "comdirect", "Finanzen invest", "tradegate.direct", "Scalable PRIME+", "comdirect Pure", "Targobank"],
     absaetze: [
       "Dieser ETF ist aktiv. Ein Fondsmanagement wählt die Firmen selbst aus, statt einem Index zu folgen.",
       "Das hat seinen Preis: 0,75 % im Jahr, also 75 € bei 10.000 €. Mit 19 Mio. € ist er außerdem der kleinste Fonds der Liste.",
@@ -252,7 +252,7 @@ const ETF_ROH: EtfEintrag[] = [
     rendite1J: "+1,62 %",
     rendite3J: null,
     rendite5J: null,
-    sparplanBei: ["Scalable", "finanzen.net zero", "tradegate.direct", "Scalable PRIME+"],
+    sparplanBei: ["Scalable", "Finanzen invest", "tradegate.direct", "Scalable PRIME+"],
     absaetze: [
       "Sukuk sind das islamische Gegenstück zu Anleihen. Statt Zinsen bekommst du einen Anteil an Erträgen aus echten Werten.",
       "Der ETF kauft in US-Dollar. Darum schwankt sein Wert in Euro mit dem Dollarkurs, 2025 lag er bei minus 5,04 %.",

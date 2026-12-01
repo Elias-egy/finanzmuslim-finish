@@ -33,12 +33,12 @@ describe("Gold-Plan", () => {
     expect(grammText(30.05)).toBe("30");
   });
 
-  it("die Zahl bei finanzen.net zero stimmt mit den Kaufbar-Daten, jedes Stück mit Anbieter-Beleg", () => {
+  it("die Zahl bei Finanzen invest stimmt mit den Kaufbar-Daten, jedes Stück mit Anbieter-Beleg", () => {
     const ja = GOLD_ISINS.filter((i) =>
-      ANLAGEN_KAUFBAR[i]?.kaufbar.some((k) => k.anbieter === "finanzen.net zero" && k.beleg.quelle === "anbieter"),
+      ANLAGEN_KAUFBAR[i]?.kaufbar.some((k) => k.anbieter === "Finanzen invest" && k.beleg.quelle === "anbieter"),
     );
-    const nicht = GOLD_ISINS.filter((i) => ANLAGEN_KAUFBAR[i]?.nichtImAngebot.includes("finanzen.net zero"));
-    const zero = BEKANNTE_GOLD.find((d) => d.name === "finanzen.net zero")!;
+    const nicht = GOLD_ISINS.filter((i) => ANLAGEN_KAUFBAR[i]?.nichtImAngebot.includes("Finanzen invest"));
+    const zero = BEKANNTE_GOLD.find((d) => d.name === "Finanzen invest")!;
     expect(ja.length + nicht.length).toBe(GOLD_ISINS.length);
     expect(zero.gross).toBe(`${ja.length} von ${GOLD_ISINS.length}`);
   });

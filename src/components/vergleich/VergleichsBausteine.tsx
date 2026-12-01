@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Info, Minus, Star, TriangleAlert, X } from "lucide-react";
 import { dealFuer, schildText } from "@/data/deals";
 import { FLATEX_VERZICHT, WECHSEL_UNTERLAGEN } from "@/data/wechselUnterlagen";
+import { flatexWertHinweis, istFlatexLink, FLATEX_RISIKO } from "@/data/flatexHinweise";
 import { ereignis } from "@/lib/messung";
 import { sterne } from "@/lib/anzeigeNote";
 import { Link } from "react-router-dom";
@@ -256,7 +257,7 @@ export const AngebotsKnopf = ({
       </div>
     );
   }
-  return (
+  const knopf = (
     <Link
       to={link}
       rel="sponsored nofollow"
@@ -265,6 +266,18 @@ export const AngebotsKnopf = ({
       Zum Angebot*
     </Link>
   );
+  /* flatex (financeAds, 30.11.2026): an jedem Knopf der Risikohinweis, deutlich sichtbar und in der Schriftgröße des Knopftextes. */
+  if (istFlatexLink(link)) {
+    return (
+      <div className="w-full">
+        {knopf}
+        <p className={`mt-1.5 text-center leading-snug text-foreground ${klein ? "text-[15px]" : "text-[14px]"}`} data-flatex-risiko>
+          {FLATEX_RISIKO}
+        </p>
+      </div>
+    );
+  }
+  return knopf;
 };
 
 /* ------------------------------------------------------------------ Werte */
@@ -275,6 +288,13 @@ const ampelFarbe: Record<CheckStatus, string> = {
   teils: "bg-warning",
   schlecht: "bg-destructive",
 };
+
+/** Fußnote eines Partners unter einem Wert: lesbar (12 px, Textfarbe), nie als graue Kleinschrift. */
+export const FussnoteZeile = ({ text }: { text: string }) => (
+  <span className="mt-0.5 block text-[12px] font-normal leading-snug text-foreground" data-partner-fussnote>
+    {text}
+  </span>
+);
 
 /**
  * Eine Zelle. Kennt Freitext, Ampel und Haken und zeigt nur den Wert: Leser sehen das Ergebnis,
@@ -287,11 +307,14 @@ export const ZellInhalt = ({
   art,
   mitQuelle = false,
   teilsText = "abschaltbar",
+  zusatz,
 }: {
   wert?: Zellwert;
   art: string;
   mitQuelle?: boolean;
   teilsText?: string;
+  /** Pflichtfußnote des Partners direkt unter dem Wert (flatex, `src/data/flatexHinweise.ts`), 12 px, in Textfarbe. */
+  zusatz?: string;
 }) => {
   if (art === "ampel") {
     const status = wert?.status ?? "unbekannt";
@@ -319,6 +342,7 @@ export const ZellInhalt = ({
     return (
       <span className="inline-flex flex-col gap-0.5">
         <span className="text-foreground">{wert.text}</span>
+        {zusatz && <FussnoteZeile text={zusatz} />}
         {wert.quelle.url ? (
           <a
             href={wert.quelle.url}
@@ -336,7 +360,14 @@ export const ZellInhalt = ({
   }
 
   return wert?.text ? (
-    <span className="text-foreground">{wert.kurz ?? wert.text}</span>
+    zusatz ? (
+      <span className="block">
+        <span className="text-foreground">{wert.kurz ?? wert.text}</span>
+        <FussnoteZeile text={zusatz} />
+      </span>
+    ) : (
+      <span className="text-foreground">{wert.kurz ?? wert.text}</span>
+    )
   ) : (
     <span className="text-muted-foreground" aria-label="ohne Angabe">{KEINE_ANGABE}</span>
   );
@@ -503,7 +534,7 @@ export const ProduktDetails = ({
               <HinweisPunkt text={z.hinweis} />
             </dt>
             <dd className="text-right">
-              <ZellInhalt wert={spalte.werte[z.key]} art={z.art} teilsText={z.teilsText} />
+              <ZellInhalt wert={spalte.werte[z.key]} art={z.art} teilsText={z.teilsText} zusatz={flatexWertHinweis(spalte.id, z.key)} />
             </dd>
           </div>
         ))}

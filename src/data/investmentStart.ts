@@ -1899,6 +1899,64 @@ export const startPartner: StartPartner[] = [
     ],
   },
   {
+    // VG16 (30.11.2026): financeAds Postbank 426. Zins schriftlich (Mail 26.11.2026), Dispo und Karte aus geschaeftskontoVergleich.ts (POSTBANK).
+    kurzname: "postbank-business",
+    anbieter: "Postbank",
+    kurz: "Postbank",
+    domain: "postbank.de",
+    markenfarbe: "#FFCC00",
+    art: "girokonto",
+    pfad: "/dein-investmentstart/postbank-business",
+    link: START_LINKS["postbank-business"],
+    titel: ["Dein zinsfreies", "Geschäftskonto."],
+    knopf: "Bei der Postbank eröffnen →",
+    videoHinweis: false,
+    chips: ["Debitkarte inklusive", "Deutsche IBAN", "Filialen", "Für Selbstständige"],
+    fakten: [
+      { titel: "Guthaben ohne Zinsen", text: "Die Postbank hat uns am 26.11.2026 geschrieben: „Guthaben auf Geschäftskonten wird nicht verzinst.“" },
+      { titel: "Kein Dispo ab Start", text: "Eine Kreditlinie gibt es nur, wenn du sie selbst beantragst." },
+      { titel: "Debitkarte inklusive", text: "Zum Konto gehört die Postbank Card Business. Sie bucht nur ab, was auf dem Konto liegt." },
+    ],
+    checklisteTitel: ["2 Regeln halten dein Postbank-Konto", "riba-frei"],
+    checkliste: [
+      { titel: "Tagesgeld nicht eröffnen.", text: "Die Postbank wirbt mit einem Business Tagesgeld. Das ist ein eigenes Konto mit Zinsen. Dein Geschäftskonto funktioniert ohne." },
+      { titel: "Keine Kreditlinie beantragen.", text: "Ohne Antrag gibt es keinen Kredit. Bleib im Guthaben und nutz die Debitkarte." },
+    ],
+    faqs: [
+      allgemeineFaq,
+      { q: "Gibt es auf dem Konto Zinsen?", a: "Nein. Die Postbank hat uns am 26.11.2026 geschrieben: „Guthaben auf Geschäftskonten wird nicht verzinst.“" },
+    ],
+  },
+  {
+    // VG16 (30.11.2026): financeAds Deutsche Bank 472. Zins schriftlich (Mail 27.11.2026), Dispo und Karte aus geschaeftskontoVergleich.ts (deutscheBank).
+    kurzname: "deutsche-bank-business",
+    anbieter: "Deutsche Bank",
+    kurz: "Deutsche Bank",
+    domain: "deutsche-bank.de",
+    markenfarbe: "#0018A8",
+    art: "girokonto",
+    pfad: "/dein-investmentstart/deutsche-bank-business",
+    link: START_LINKS["deutsche-bank-business"],
+    titel: ["Dein zinsfreies", "Geschäftskonto."],
+    knopf: "Bei der Deutschen Bank eröffnen →",
+    videoHinweis: false,
+    chips: ["Debitkarte inklusive", "Deutsche IBAN", "Filialen", "Für Selbstständige"],
+    fakten: [
+      { titel: "Guthaben ohne Zinsen", text: "Die Deutsche Bank hat uns am 27.11.2026 geschrieben: „Zahlungsverkehrskonten für Geschäftskunden der Deutschen Bank sind nicht verzinst.“" },
+      { titel: "Kein Dispo ab Start", text: "Eine Geschäftskreditlinie gibt es nur, wenn du sie selbst beantragst." },
+      { titel: "Debitkarte inklusive", text: "Zu jedem Geschäftskonto gehört die Deutsche Bank Card Business. Sie bucht nur ab, was auf dem Konto liegt." },
+    ],
+    checklisteTitel: ["2 Regeln halten dein Deutsche-Bank-Konto", "riba-frei"],
+    checkliste: [
+      { titel: "Kein Tagesgeld und keine Kreditkarte nutzen.", text: "Zinsen gibt es nur auf einem eigenen Einlagenkonto. Im PremiumKonto sind Kreditkarten dabei: Bezahl mit der Debitkarte." },
+      { titel: "Keine Kreditlinie beantragen.", text: "Ohne Antrag gibt es keinen Kredit. Bleib im Guthaben." },
+    ],
+    faqs: [
+      allgemeineFaq,
+      { q: "Gibt es auf dem Konto Zinsen?", a: "Nein. Die Deutsche Bank hat uns am 27.11.2026 geschrieben: „Zahlungsverkehrskonten für Geschäftskunden der Deutschen Bank sind nicht verzinst.“" },
+    ],
+  },
+  {
     // VG6-04 (25.11.2026): FinanceQuality N26 1782, Business-Werbemittel. Zins und Guthabenkonto aus den N26-AGB
     // (geschaeftskontoVergleich.ts, Konstante N26), Kosten aus dem Geschäftskonto-Vergleich.
     kurzname: "n26-business",
@@ -2341,7 +2399,7 @@ export const startPartner: StartPartner[] = [
       },
       {
         titel: "Keine Depotgebühr",
-        text: "Das Depot kostet nichts, exkl. Verwahrgebühr für Xetra-Gold, ADRs, GDRs. Eine Order kostet 5,90 €, an einigen Handelsplätzen kommen 2 € Fremdkosten dazu. ETF-Sparpläne kosten 0 € zzgl. marktüblicher Spreads, Zuwendungen, Produktkosten.",
+        text: "Das Depot kostet nichts, exkl. Verwahrgebühr für Xetra-Gold, ADRs, GDRs. Eine Order kostet 5,90 €, an einigen Handelsplätzen kommen 2 € Fremdkosten dazu. ETF-Sparpläne kosten 0 € zzgl. marktüblicher Spreads, Zuwendungen und Produktkosten.",
       },
     ],
     checklisteTitel: ["3 Regeln halten dein flatex-Depot", "riba-frei"],
@@ -2494,8 +2552,7 @@ export const startPartner: StartPartner[] = [
     pfad: "/dein-investmentstart/scalable-at",
     link: START_LINKS["scalable-at"],
     risikoUrl: "https://de.scalable.capital/risiko",
-    /* Prüfung DACH1 M-1: Für Österreich ist nur das getrennte Tagesgeld belegt, zum Verrechnungskonto fehlt der Beleg. */
-    zinsBelegFehlt: true,
+    /* VG16 (30.11.2026): Zins schriftlich belegt (Scalable, Mail 26.11.2026). Seite bleibt aus, bis financeAds 1428 angenommen ist. */
     titel: ["In 10 Minuten steht", "dein Depot."],
     knopf: "Bei Scalable eröffnen →",
     videoHinweis: false,
@@ -2526,7 +2583,7 @@ export const startPartner: StartPartner[] = [
       allgemeineFaq,
       {
         q: "Bleibt mein Guthaben ohne Zinsen?",
-        a: "Für das Verrechnungskonto in Österreich liegt uns noch kein Beleg von Scalable vor. Im Depot-Vergleich für Österreich bleibt das Feld deshalb offen, bis Scalable es bestätigt.",
+        a: "Ja. Scalable hat uns am 26.11.2026 geschrieben: „Zinsen gibt es nur im separaten Tagesgeldkonto.“ Eröffne das Tagesgeld nicht.",
       },
       {
         q: "Kann ich mit Wohnsitz in Österreich eröffnen?",
@@ -2552,7 +2609,7 @@ export const startPartner: StartPartner[] = [
       {
         /* Prüfung DACH1 M-2: Zählung für Österreich (nur dort zugelassene Papiere, src/data/land/oesterreich.ts), nie die deutsche. */
         titel: "Halal-Anlagen für Österreich",
-        text: "Laut der Wertpapiersuche von Traders Place handelbar: iShares MSCI World Islamic, iShares USD Sukuk und Royal Mint Gold-ETC. Für diese drei bestätigen die Herausgeber die Zulassung in Österreich.",
+        text: "Laut der Wertpapiersuche von Traders Place handelbar: die vier Halal-ETFs, die in Österreich zugelassen sind (iShares MSCI World Islamic, Invesco Dow Jones Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar), dazu iShares USD Sukuk und Royal Mint Gold-ETC. Für diese sechs bestätigen die Herausgeber die Zulassung in Österreich.",
       },
       {
         titel: "Guthaben ohne Zinsen",
@@ -2605,7 +2662,7 @@ export const startPartner: StartPartner[] = [
       {
         titel: "Halal-Anlagen kaufbar",
         /* Prüfung DACH1 M-2 und Prüfung 2: nur Papiere mit Zulassungsbeleg des Herausgebers für Österreich. */
-        text: "Bei Smartbroker+ kaufbar: iShares MSCI World Islamic, iShares USD Sukuk und Royal Mint Gold-ETC. Für diese drei bestätigen die Herausgeber die Zulassung in Österreich.",
+        text: "Bei Smartbroker+ kaufbar: die vier Halal-ETFs, die in Österreich zugelassen sind (iShares MSCI World Islamic, Invesco Dow Jones Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar), dazu iShares USD Sukuk und Royal Mint Gold-ETC. Für diese sechs bestätigen die Herausgeber die Zulassung in Österreich.",
       },
       {
         titel: "Nicht steuereinfach",
@@ -2760,6 +2817,114 @@ export const startPartner: StartPartner[] = [
       {
         titel: "Kein Sparkonto und keine Kreditkarte mit Teilzahlung.",
         text: "Beides bringt Zinsen ins Spiel. Die Debitkarte reicht für alles im Alltag.",
+      },
+    ],
+    faqs: [
+      allgemeineFaq,
+      {
+        q: "Ist ein Girokonto überhaupt halal?",
+        a: "Ein Girokonto ohne Zinsen und ohne genutzten Kredit ist nach den gängigen Gelehrten-Standards erlaubt. Entscheidend sind die 2 Regeln aus der Checkliste.",
+      },
+    ],
+  },
+  /* VG17 (30.11.2026): flatex Österreich, financeAds 335 angenommen. Zahlen aus src/data/land/oesterreich.ts (flatex-depot-at), nie die
+     deutschen (12 Halal-ETFs, 22 Anlagen). Pflichthinweise von flatex (Liste „AT / DE“, financeAds, 30.11.2026) stehen im Text der Seite:
+     Fußnote zur Verwahrgebühr bei 0 €, Kostenhinweis beim Sparplan 0 €, „Investieren birgt Verlustrisiken.“ unter den Fakten. */
+  {
+    kurzname: "flatex-at",
+    anbieter: "flatex",
+    kurz: "flatex",
+    domain: "flatex.de",
+    markenfarbe: "#F47323",
+    art: "depot",
+    pfad: "/dein-investmentstart/flatex-at",
+    link: START_LINKS["flatex-at"],
+    pflichthinweis: "Investieren birgt Verlustrisiken.",
+    titel: ["In 10 Minuten steht", "dein Depot."],
+    knopf: "Bei flatex eröffnen →",
+    videoHinweis: true,
+    chips: ["Steuereinfach", "Wiener Börse", "ETFs und Gold", "Sparpläne"],
+    fakten: [
+      {
+        titel: "Guthaben ohne Zinsen",
+        text: "Das Preis- und Leistungsverzeichnis der flatex Niederlassung Österreich nennt ab 20.11.2026: „Guthabenzins (freibleibend) 0,00 % p.a.“",
+      },
+      {
+        titel: "Halal-Anlagen für Österreich",
+        text: "Laut broker-test.at gibt es bei flatex Österreich den iShares MSCI World Islamic und den Saturna Al-Kawthar, laut Finanzfluss den Royal Mint Gold-ETC.",
+      },
+      {
+        titel: "Keine Depotgebühr",
+        text: "Das Depot kostet nichts, exkl. Verwahrgebühr für Xetra-Gold, ADRs, GDRs. Eine Order kostet 5,90 €, ein ETF-Sparplan 1,50 € je Ausführung, über 700 Premium-Sparpläne 0 € zzgl. marktüblicher Spreads, Zuwendungen und Produktkosten.",
+      },
+    ],
+    checklisteTitel: ["2 Regeln halten dein flatex-Depot", "riba-frei"],
+    checkliste: [
+      {
+        titel: "Keine Zinsangebote annehmen.",
+        text: "Bietet dir flatex später Zinsen an, lehne ab. Dein Depot funktioniert ohne.",
+      },
+      derivate,
+    ],
+    faqs: [
+      allgemeineFaq,
+      {
+        q: "Kann ich mit Wohnsitz in Österreich eröffnen?",
+        a: "Ja. flatex führt Kunden in Österreich über die Niederlassung Österreich der flatexDEGIRO Bank SE und hat dafür ein eigenes Partnerprogramm.",
+      },
+      {
+        q: "Führt flatex die Steuer für mich ab?",
+        a: "Laut Finanzfluss führt flatex die KESt in Österreich für dich ab.",
+      },
+      {
+        q: "Warum zeigt das Video Scalable Capital?",
+        a: "Das Video zeigt die Einrichtung am Beispiel Scalable. Kontoeröffnung, Ausweis bestätigen, Geld einzahlen und erste Anlage wählen laufen bei flatex genauso ab, nur die Menüs heißen anders.",
+      },
+      boerseFaq,
+    ],
+  },
+  /* VG17 (30.11.2026): BAWAG KontoBox Small, financeAds 500 angenommen. Zahlen und Zitate aus src/data/land/oesterreich.ts (bawag-kontobox-small-at). */
+  {
+    kurzname: "bawag-kontobox-small-at",
+    anbieter: "BAWAG",
+    kurz: "BAWAG",
+    domain: "bawag.at",
+    markenfarbe: "#990000",
+    art: "girokonto",
+    pfad: "/dein-investmentstart/bawag-kontobox-small-at",
+    link: START_LINKS["bawag-kontobox-small-at"],
+    titel: ["Dein zinsfreies", "Girokonto."],
+    knopf: "Bei BAWAG eröffnen →",
+    videoHinweis: false,
+    chips: ["Debitkarte inklusive", "6 Monate gratis", "Mit Filialen"],
+    schritte: [
+      { titel: "Konto online beantragen", text: "Auf der BAWAG-Seite wählst du die KontoBox Small und füllst den Antrag aus." },
+      { titel: "Identität bestätigen", text: "Die Bank führt dich durch die Bestätigung deines Ausweises." },
+      { titel: "Kontokarte nutzen", text: "Die Kontokarte ist eine Debitkarte und bucht direkt vom Konto ab." },
+    ],
+    fakten: [
+      {
+        titel: "Guthaben ohne Zinsen",
+        text: "Laut Preisblatt der BAWAG gibt es auf das Guthaben „Habenzinssatz 0,00% p.a.“. Du musst nichts abschalten.",
+      },
+      {
+        titel: "Debitkarte, keine Kreditkarte",
+        text: "Die Kontokarte der KontoBox Small ist eine Debitkarte ohne Kreditrahmen. Eine Kreditkarte gibt es laut BAWAG nur in der KontoBox Large oder gegen Entgelt.",
+      },
+      {
+        titel: "6 Monate gratis",
+        text: "Die KontoBox Small kostet 6,08 € im Monat, die ersten 6 Monate sind gratis. Eine Automaten-Transaktion im Monat ist inklusive, jede weitere kostet 0,51 €.",
+      },
+    ],
+    checklisteTitel: ["2 Regeln halten dein BAWAG-Konto", "riba-frei"],
+    checkliste: [
+      {
+        titel: "Das Konto im Plus halten.",
+        text: "Laut BAWAG gibt es bei der KontoBox Small keine eingeräumte Überziehung. Eine Überschreitung kostet 12,50 % Sollzinsen.",
+      },
+      {
+        titel: "Kein Sparprodukt und keinen Kredit dazu abschließen.",
+        text: "BAWAG bietet auch verzinste Sparprodukte und Kredite an. Das Konto funktioniert ohne.",
       },
     ],
     faqs: [

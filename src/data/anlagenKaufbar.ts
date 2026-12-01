@@ -111,7 +111,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
         }
       },
       {
-        "anbieter": "finanzen.net zero",
+        "anbieter": "Finanzen invest",
         "haus": "finanzen-net-zero",
         "beleg": {
           "url": "https://mein.finanzen-zero.net/handelbare-produkte",
@@ -482,7 +482,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
       "comdirect",
       "comdirect Pure Depot",
       "Fidelity",
-      "finanzen.net zero",
+      "Finanzen invest",
       "finvesto",
       "GLS Bank",
       "ING",
@@ -618,7 +618,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
       "comdirect",
       "comdirect Pure Depot",
       "Fidelity",
-      "finanzen.net zero",
+      "Finanzen invest",
       "finvesto",
       "GLS Bank",
       "ING",
@@ -742,7 +742,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
       "comdirect",
       "comdirect Pure Depot",
       "Fidelity",
-      "finanzen.net zero",
+      "Finanzen invest",
       "finvesto",
       "GLS Bank",
       "ING",
@@ -941,7 +941,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
       "Bux Plus",
       "Bux Prime",
       "Fidelity",
-      "finanzen.net zero",
+      "Finanzen invest",
       "finvesto",
       "ING",
       "maxblue Wertpapier-Sparplan",
@@ -1232,7 +1232,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
       "Bux Basic",
       "Bux Plus",
       "Bux Prime",
-      "finanzen.net zero",
+      "Finanzen invest",
       "finvesto",
       "maxblue Wertpapier-Sparplan",
       "WillBe"
@@ -1420,7 +1420,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
       "comdirect",
       "comdirect Pure Depot",
       "Fidelity",
-      "finanzen.net zero",
+      "Finanzen invest",
       "finvesto",
       "ING",
       "JOE Broker Depot",
@@ -1600,7 +1600,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
         }
       },
       {
-        "anbieter": "finanzen.net zero",
+        "anbieter": "Finanzen invest",
         "haus": "finanzen-net-zero",
         "beleg": {
           "url": "https://mein.finanzen-zero.net/handelbare-produkte",
@@ -2004,7 +2004,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
         }
       },
       {
-        "anbieter": "finanzen.net zero",
+        "anbieter": "Finanzen invest",
         "haus": "finanzen-net-zero",
         "beleg": {
           "url": "https://mein.finanzen-zero.net/handelbare-produkte",
@@ -2386,7 +2386,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
         }
       },
       {
-        "anbieter": "finanzen.net zero",
+        "anbieter": "Finanzen invest",
         "haus": "finanzen-net-zero",
         "beleg": {
           "url": "https://mein.finanzen-zero.net/handelbare-produkte",
@@ -2903,7 +2903,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
       "Bux Prime",
       "comdirect Pure Depot",
       "Fidelity",
-      "finanzen.net zero",
+      "Finanzen invest",
       "finvesto",
       "justTRADE",
       "maxblue Wertpapier-Sparplan",
@@ -2965,7 +2965,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
         }
       },
       {
-        "anbieter": "finanzen.net zero",
+        "anbieter": "Finanzen invest",
         "haus": "finanzen-net-zero",
         "beleg": {
           "url": "https://mein.finanzen-zero.net/handelbare-produkte",
@@ -3487,7 +3487,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
       "Bitpanda",
       "comdirect Pure Depot",
       "Fidelity",
-      "finanzen.net zero",
+      "Finanzen invest",
       "finvesto",
       "justTRADE",
       "WillBe"
@@ -3582,7 +3582,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
         }
       },
       {
-        "anbieter": "finanzen.net zero",
+        "anbieter": "Finanzen invest",
         "haus": "finanzen-net-zero",
         "beleg": {
           "url": "https://mein.finanzen-zero.net/handelbare-produkte",
@@ -3947,7 +3947,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
         }
       },
       {
-        "anbieter": "finanzen.net zero",
+        "anbieter": "Finanzen invest",
         "haus": "finanzen-net-zero",
         "beleg": {
           "url": "https://mein.finanzen-zero.net/handelbare-produkte",
@@ -4270,7 +4270,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
         }
       },
       {
-        "anbieter": "finanzen.net zero",
+        "anbieter": "Finanzen invest",
         "haus": "finanzen-net-zero",
         "beleg": {
           "url": "https://mein.finanzen-zero.net/handelbare-produkte",
@@ -4564,7 +4564,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
         }
       },
       {
-        "anbieter": "finanzen.net zero",
+        "anbieter": "Finanzen invest",
         "haus": "finanzen-net-zero",
         "beleg": {
           "url": "https://mein.finanzen-zero.net/handelbare-produkte",
@@ -4830,7 +4830,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
         }
       },
       {
-        "anbieter": "finanzen.net zero",
+        "anbieter": "Finanzen invest",
         "haus": "finanzen-net-zero",
         "beleg": {
           "url": "https://mein.finanzen-zero.net/handelbare-produkte",
@@ -5096,7 +5096,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
         }
       },
       {
-        "anbieter": "finanzen.net zero",
+        "anbieter": "Finanzen invest",
         "haus": "finanzen-net-zero",
         "beleg": {
           "url": "https://mein.finanzen-zero.net/handelbare-produkte",
@@ -5451,7 +5451,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
       "Bux Plus",
       "Bux Prime",
       "comdirect Pure Depot",
-      "finanzen.net zero",
+      "Finanzen invest",
       "finvesto Wertpapierdepot",
       "justTRADE",
       "maxblue Wertpapier-Sparplan",
@@ -5608,7 +5608,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
       "Bux Prime",
       "comdirect Pure Depot",
       "Consorsbank",
-      "finanzen.net zero",
+      "Finanzen invest",
       "finvesto",
       "finvesto Wertpapierdepot",
       "justTRADE",
@@ -5686,7 +5686,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
         }
       },
       {
-        "anbieter": "finanzen.net zero",
+        "anbieter": "Finanzen invest",
         "haus": "finanzen-net-zero",
         "beleg": {
           "url": "https://mein.finanzen-zero.net/handelbare-produkte",
@@ -5868,6 +5868,19 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
   },
   "XS2115336336": {
     "kaufbar": [
+      {
+        "anbieter": "Finanzen invest",
+        "haus": "finanzen-net-zero",
+        "beleg": {
+          "url": "https://www.finanzen.net/zero/",
+          "stand": "26.11.2026",
+          "quelle": "anbieter",
+          "domains": [
+            "finanzen.net",
+            "finanzen-zero.net"
+          ]
+        }
+      },
       {
         "anbieter": "1822direkt",
         "haus": "1822direkt",
@@ -6132,7 +6145,7 @@ const ANLAGEN_KAUFBAR_ROH: Record<string, AnlageKaufbar> = {
     ],
     "nichtImAngebot": [
       "Bitpanda",
-      "finanzen.net zero",
+      "Finanzen invest",
       "XTB"
     ],
     "stand": "28.09.2026"

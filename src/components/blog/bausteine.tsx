@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { Check, ChevronDown, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
 import Aufruf from "@/components/Aufruf";
+import { FLATEX_RISIKO, istFlatexLink } from "@/data/flatexHinweise";
+import { KreditWarnung } from "@/components/KreditWarnung";
 
 /**
  * Bausteine aller Blogbeiträge im Aufbau von /blog/halal-etf (Elias SEO48, 04.11.2026: „beste Halal ETFs kannst du alles
@@ -427,7 +429,7 @@ export const Video = ({ id, titel, bild, kapitel }: { id: string; titel: string;
 /** Ohne `logo` lädt das runde Logo über die Domain wie in den Vergleichen (AnbieterLogo). */
 /** `hinweis` ist ein kleiner grüner Zusatz neben dem Namen, der zieht (Elias SEO63: BBBank „50 € Startprämie“, nicht „Angebot“). */
 export type Anbieter = { name: string; logo?: string; domain?: string; out: string; zeilen: string[]; hinweis?: string };
-export const AnbieterKasten = ({ titel, anbieter }: { titel: string; anbieter: Anbieter[] }) => (
+export const AnbieterKasten = ({ titel, anbieter, kreditWarnung = false }: { titel: string; anbieter: Anbieter[]; kreditWarnung?: boolean }) => (
   <aside aria-label={titel} className="mt-12">
     <div className="flex items-start justify-between gap-3">
       <p className="font-titel text-[23px] leading-tight text-foreground md:text-[25px]">{titel}</p>
@@ -465,10 +467,16 @@ export const AnbieterKasten = ({ titel, anbieter }: { titel: string; anbieter: A
             >
               Zum Angebot*
             </a>
+            {istFlatexLink(d.out) && (
+              <p className="text-[16px] leading-snug text-foreground" data-flatex-risiko>
+                {FLATEX_RISIKO}
+              </p>
+            )}
           </div>
         </div>
       ))}
     </div>
+    {kreditWarnung && <KreditWarnung className="mt-3" />}
   </aside>
 );
 

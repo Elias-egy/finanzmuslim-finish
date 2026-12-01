@@ -15,6 +15,7 @@ import { ALTE_GUIDE_SCHLUESSEL } from "@/data/alteGuideAdressen";
 const Index = lazy(() => import("./pages/Index.tsx"));
 const InvestmentStart = lazy(() => import("./pages/InvestmentStart.tsx"));
 const DepotNummerEins = lazy(() => import("./pages/DepotNummerEins.tsx"));
+const NorisbankNummerEins = lazy(() => import("./pages/NorisbankNummerEins.tsx"));
 const Guide = lazy(() => import("./pages/Guide.tsx"));
 const Impressum = lazy(() => import("./pages/Impressum.tsx"));
 const Datenschutz = lazy(() => import("./pages/Datenschutz.tsx"));
@@ -104,6 +105,7 @@ const VorlageGoldCheck = lazy(() => import("./pages/vorlagen/GoldCheck.tsx"));
 const VorlageAutoAboCheck = lazy(() => import("./pages/vorlagen/AutoAboCheck.tsx"));
 const VorlageGirokontoBonus = lazy(() => import("./pages/vorlagen/GirokontoBonus.tsx"));
 const VorlageBrokerVergleich = lazy(() => import("./pages/vorlagen/BrokerVergleich.tsx"));
+const SparkassenBroker = lazy(() => import("./pages/SparkassenBroker.tsx"));
 const Newsletter = lazy(() => import("./pages/Newsletter.tsx"));
 const NewsletterArchiv = lazy(() => import("./pages/NewsletterArchiv.tsx"));
 const NewsletterAusgabe = lazy(() => import("./pages/NewsletterAusgabe.tsx"));
@@ -209,6 +211,9 @@ const App = () => (
             <Route path="/check/geschaeftskonto" element={<GeschaeftskontoCheck />} />
             <Route path="/vergleich/depot" element={<VergleichDepot />} />
             <Route path="/depot-nummer-1" element={<DepotNummerEins />} />
+            {/* DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“, Seite für die DMs, noindex. */}
+            <Route path="/norisbank" element={<NorisbankNummerEins />} />
+            <Route path="/sparkassen-broker" element={<SparkassenBroker />} />
             <Route path="/vergleich/girokonto" element={<VergleichGirokonto />} />
             <Route path="/vergleich/krypto" element={<VergleichKrypto />} />
             <Route path="/vergleich/screening-apps" element={<VergleichScreener />} />

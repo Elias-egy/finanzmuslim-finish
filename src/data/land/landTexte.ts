@@ -30,7 +30,7 @@ const ZEILEN_WORT: Record<Land, Record<string, string>> = {
 const ZEILEN_WEG: Record<Land, string[]> = {
   de: [],
   at: ["appAndroid", "aktienSparplanKosten", "bank", "girocard", "geldautomaten", "kontowechsel", "ident", "gold", "silber"],
-  ch: ["kapest", "appAndroid", "aktienSparplanKosten", "bank", "girocard", "geldautomaten", "kontowechsel", "ident", "halalEdelmetalle", "gold", "silber"],
+  ch: ["kapest", "appAndroid", "aktienSparplanKosten", "bank", "girocard", "geldautomaten", "kontowechsel", "ident", "gold", "silber"],
 };
 
 /**
@@ -50,6 +50,7 @@ const ZEILEN_HINWEIS: Record<Land, Record<string, string>> = {
   ch: {
     royalMint: "Unsere Nummer 1 bei Gold: Barren und Münzen lassen sich ausliefern, und ein jährliches Shariah-Zertifikat liegt vor.",
     halalEtfsFonds: "Gezählt werden nur Halal-ETFs aus unserem Vergleich, die in der Schweiz zum Vertrieb zugelassen sind.",
+    halalEdelmetalle: "Gezählt wird nur der Royal Mint Gold-ETC: HANetf nennt die Schweiz bei den Registrierungen.",
     halalSukuk: "Gezählt wird nur der iShares USD Sukuk, der in der Schweiz zum Vertrieb zugelassen ist.",
   },
 };
@@ -88,12 +89,12 @@ export const LAND_SPRACHE: Record<Exclude<Land, "de">, LandSprache> = {
     seoZusatz: "Österreich",
     einleitung: "Hier steht die Auswahl für Österreich: Anbieter, die du dort nutzen kannst, mit eigener Rangfolge und eigenen Links.",
     rangHinweis:
-      "Unsere Rangfolge für Österreich: Zuerst zählt, was ohne Zinsen nutzbar und beim Anbieter belegt ist, dann die Kosten. Sind Anbieter fast gleich gut, steht vorn, wer uns für eine Eröffnung mehr zahlt.",
+      "Unsere Rangfolge für Österreich: Voraussetzung ist ein Konto ohne Zinsen, belegt vom Anbieter. Die Note besteht je zur Hälfte aus dem Halal-Teil (kaufbare Halal-Anlagen, beim Girokonto keine Überziehung ab Start und Karte ohne Kredit) und aus den Kosten. Platz 1 bekommt nur ein Anbieter mit einem Partnerlink, der in Österreich gilt.",
   },
   ch: {
     seoZusatz: "Schweiz",
     einleitung: "Hier steht die Auswahl für die Schweiz: Anbieter, die du dort nutzen kannst, mit eigener Rangfolge, eigenen Links und Preisen in CHF.",
     rangHinweis:
-      "Unsere Rangfolge für die Schweiz: Zuerst zählt, was ohne Zinsen nutzbar und beim Anbieter belegt ist, dann die Kosten. Sind Anbieter fast gleich gut, steht vorn, wer uns für eine Eröffnung mehr zahlt.",
+      "Unsere Rangfolge für die Schweiz: Zuerst zählt, was ohne Zinsen nutzbar und beim Anbieter belegt ist, dann die Kosten.",
   },
 };

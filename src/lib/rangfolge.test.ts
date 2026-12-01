@@ -638,20 +638,22 @@ describe("rangfolge: eigener Link bei gleicher Sternzahl (Regel 2, Elias 06.10.2
     expect(ids(nummerEins(r))).toEqual(["b"]);
   });
 
-  it("hebt mit Link nie über eine höhere Sternzahl, außer auf Platz 1 (Regel 6)", () => {
+  it("hebt mit Link nie über eine höhere Sternzahl, außer auf Platz 1 (Regel 6) und Platz 2 (Regel 16)", () => {
     // c: Kosten 5 × 60 / 100 = 3, Note 4, also 4 Sterne. a hat 5. Platz 1 nur mit Link (Elias 08.11.2026, A11:
     // „wir können nicht etwas auf die 1 packen, wo wir keinen Link haben“), dahinter wieder nach der Note.
     const c = krypto("c", {}, { finanzPunkte: { gebuehren: 60 }, link: "/out/c" });
     const d = krypto("d", {}, { finanzPunkte: { gebuehren: 50 }, link: "/out/d" });
     expect(ids(rKrypto([c, a]).gerankt)).toEqual(["c", "a"]);
-    expect(ids(rKrypto([d, c, a]).gerankt)).toEqual(["c", "a", "d"]);
+    // Regel 16 (Elias, 01.12.2026): Platz 2 hat ebenfalls einen Link, deshalb steht d vor a.
+    expect(ids(rKrypto([d, c, a]).gerankt)).toEqual(["c", "d", "a"]);
   });
 
   it("ordnet unter mehreren mit Link nach der Note", () => {
     // d: Kosten 4,6, Note 4,8, 5 Sterne, mit Link. b hat 4,9.
     const d = krypto("d", {}, { finanzPunkte: { gebuehren: 92 }, link: "/out/d" });
     // Angezeigt a 5,0, b 4,9, d 4,8: nach der angezeigten Note (A11), b als erster mit Link auf Platz 1.
-    expect(ids(rKrypto([a, d, b]).gerankt)).toEqual(["b", "a", "d"]);
+    // Regel 16 (Elias, 01.12.2026): d als zweiter Eintrag mit Link rückt auf Platz 2.
+    expect(ids(rKrypto([a, d, b]).gerankt)).toEqual(["b", "d", "a"]);
   });
 
   it("teilt den Platz nur bei gleichem Link-Stand", () => {
@@ -898,13 +900,14 @@ describe("Feinwert: Kleinigkeiten entscheiden nur bei sonst gleichem Stand (Elia
 });
 
 describe("Regel 7 und 8: angezeigte Note, Halal und Kosten je zur Hälfte, kein „Bei meinen Lesern beliebt“ mehr (Elias, 08.11.2026 A11; 25.11.2026 VG5-05)", () => {
-  it("ordnet nach angezeigter Note absteigend, nur Platz 1 darf vorgezogen sein (Regel 6)", () => {
+  it("ordnet nach angezeigter Note absteigend, nur Platz 1 (Regel 6) und Platz 2 (Regel 16) dürfen vorgezogen sein", () => {
     for (const kategorie of ["depot", "girokonto", "krypto"] as const) {
       const liste = { depot: brokerVergleich, girokonto: girokontoVergleich, krypto: kryptoVergleich }[kategorie];
       const r = rangfolge(liste, kategorie);
       stufenAufsteigend(kategorie, r);
       // Die feste Spitze im Depot (Regel 13) steht nach Elias' Wahl, nicht nach Note.
-      r.gerankt.slice(1).forEach((x, i) => i > 0 && spitzenRang(kategorie, x.anbieter.id) < 0 && spitzenRang(kategorie, r.gerankt[i].anbieter.id) < 0 && gleicheStufe(kategorie, x.anbieter, r.gerankt[i].anbieter) && expect(anzeigeNote(x.note), x.anbieter.id).toBeLessThanOrEqual(anzeigeNote(r.gerankt[i].note)));
+      // Regel 16 (01.12.2026): Platz 2 darf mit Link vorgezogen sein, der Vergleich der Noten beginnt hinter Platz 2 (dort steht der Rest wie vorher nach Note).
+      r.gerankt.slice(1).forEach((x, i) => i > 1 && spitzenRang(kategorie, x.anbieter.id) < 0 && spitzenRang(kategorie, r.gerankt[i].anbieter.id) < 0 && gleicheStufe(kategorie, x.anbieter, r.gerankt[i].anbieter) && expect(anzeigeNote(x.note), x.anbieter.id).toBeLessThanOrEqual(anzeigeNote(r.gerankt[i].note)));
     }
   });
   it("Sterne in Reihe: im Depot und Girokonto fällt die angezeigte Note von Platz zu Platz nie, auch Platz 1 nicht (Elias A10); im Depot erst hinter der festen Spitze (Regel 13, VG5-03)", () => {
@@ -1044,5 +1047,32 @@ describe("Regel 12: Halal-ETF doppelt, Royal Mint wie ein ETF, Kredit und Dispo 
     expect(sb.werte.kreditAbStart ?? null).toBeNull();
     // 2 × 8 + 3 + 7 + 2 = 28 von 36, Halal 3,89
     expect(halalPunkte(sb)).toEqual({ punkte: 28, max: 36 });
+  });
+});
+
+describe("Regel 16: Platz 1 und 2 mit Partnerlink (Elias, 01.12.2026, VG18)", () => {
+  const rK = (liste: RohAnbieter[]) => rangfolge(liste, "krypto", { finanzMax: MAX_KRYPTO });
+  const mitLink = (a: RohAnbieter): RohAnbieter => ({ ...a, link: `/out/${a.id}` });
+  it("holt den besten Eintrag mit Link auf Platz 2, wenn Platz 2 keinen hat; alle übrigen bleiben nach Note", () => {
+    const a = mitLink(krypto("a", {}, { finanzPunkte: { gebuehren: 90 } }));
+    const b = krypto("b", {}, { finanzPunkte: { gebuehren: 80 } });
+    const c = mitLink(krypto("c", {}, { finanzPunkte: { gebuehren: 50 } }));
+    const d = krypto("d", {}, { finanzPunkte: { gebuehren: 40 } });
+    const r = rK([d, c, b, a]);
+    expect(r.gerankt.map((x) => x.anbieter.id)).toEqual(["a", "c", "b", "d"]);
+    expect(r.gerankt.map((x) => x.platz)).toEqual([1, 2, 3, 4]);
+  });
+  it("lässt Platz 2 nach Note, wenn kein zweiter Eintrag einen Link hat (Lücke)", () => {
+    const a = mitLink(krypto("a", {}, { finanzPunkte: { gebuehren: 90 } }));
+    const b = krypto("b", {}, { finanzPunkte: { gebuehren: 80 } });
+    const c = krypto("c", {}, { finanzPunkte: { gebuehren: 50 } });
+    expect(rK([c, b, a]).gerankt.map((x) => x.anbieter.id)).toEqual(["a", "b", "c"]);
+  });
+  it("stellt keinen Eintrag mit belegtem Zins oder roter Grundlage auf Platz 2, nur weil er einen Link hat", () => {
+    const a = mitLink(krypto("a", {}, { finanzPunkte: { gebuehren: 90 } }));
+    const b = krypto("b", {}, { finanzPunkte: { gebuehren: 80 } });
+    const verzinst = mitLink(krypto("c", { zinsfreiAbStart: "teils" }, { finanzPunkte: { gebuehren: 70 } }));
+    const rot = mitLink(krypto("d", { zinsfreiesModell: "schlecht" }, { finanzPunkte: { gebuehren: 60 } }));
+    expect(rK([a, b, verzinst, rot]).gerankt[1].anbieter.id).toBe("b");
   });
 });

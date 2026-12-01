@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { AnlageKaufbar } from "@/data/anlagenKaufbar";
+import { FLATEX_RISIKO, istFlatexLink } from "@/data/flatexHinweise";
 
 /** Was die Liste anzeigt. `AnlageKaufbar` passt, der Ausschnitt der Vorlage liefert nur diese Felder. */
 export type KaufbarAnzeige = {
@@ -15,7 +16,7 @@ export const DEPOT_PARTNER: Record<string, string> = {
   DKB: "dkb-depot",
   finvesto: "finvesto",
   comdirect: "comdirect-depot",
-  "finanzen.net zero": "finanzen-net-zero",
+  "Finanzen invest": "finanzen-net-zero",
 };
 
 export const WERBE_FUSSNOTE =
@@ -55,6 +56,12 @@ const KaufbarListe = ({ kaufbar, kompakt = false }: { kaufbar: KaufbarAnzeige; k
           );
         })}
       </ul>
+    )}
+    {/* flatex (financeAds, 30.11.2026): an jedem flatex-Knopf der Risikohinweis. Heute hat flatex hier keinen Partnerlink (DEPOT_PARTNER), die Zeile greift, sobald einer eingetragen wird. */}
+    {kaufbar.kaufbar.some((k) => istFlatexLink(DEPOT_PARTNER[k.anbieter] ? `/out/${DEPOT_PARTNER[k.anbieter]}` : undefined)) && (
+      <p className="mt-2 text-[14px] leading-snug text-foreground" data-flatex-risiko>
+        {FLATEX_RISIKO}
+      </p>
     )}
     {!kompakt && kaufbar.kaufbar.some((k) => DEPOT_PARTNER[k.anbieter]) && (
       <p className="mt-3 text-[13px] text-muted-foreground">{WERBE_FUSSNOTE}</p>

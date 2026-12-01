@@ -540,7 +540,7 @@ const GeschaeftskontoFuerMuslime = () => {
                 </section>
 
                 {/* Erster Anbieter-Kasten nach den Kernfragen, zwischen einem Viertel und einem Drittel (Elias SEO55, SEO67) */}
-                <AnbieterKasten titel="Geschäftskonten für Muslime ohne Zinsen" anbieter={DREIER} />
+                <AnbieterKasten titel="Geschäftskonten für Muslime ohne Zinsen" anbieter={DREIER} kreditWarnung />
 
                 <section className="mt-14">
                   <Ueber id="konten" />
@@ -644,7 +644,7 @@ const GeschaeftskontoFuerMuslime = () => {
                   </Text>
                 </section>
 
-                <AnbieterKasten titel="Geschäftskonten für Muslime ohne Zinsen" anbieter={DREIER} />
+                <AnbieterKasten titel="Geschäftskonten für Muslime ohne Zinsen" anbieter={DREIER} kreditWarnung />
 
                 <aside className="mt-12 border border-border p-5 md:p-6" aria-labelledby="ueber-den-autor">
                   <Etikett>

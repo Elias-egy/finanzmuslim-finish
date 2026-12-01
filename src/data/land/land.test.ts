@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { partnerLinks } from "@/data/partnerLinks";
+import { START_LINKS } from "@/data/startLinks";
+import { startPartner } from "@/data/investmentStart";
+import { kurznameZurueckgestellt } from "./zurueckgestellt";
 import { landFreigegeben, landHatFreigegebenes, landVergleich, landSchluessel, hatLandVersion } from "./index";
 import { LAND_VERGLEICHE, landVonKurzname } from "./typen";
 import { OESTERREICH } from "./oesterreich";
@@ -153,5 +156,205 @@ describe("Länderlisten: nur im Land zugelassene Papiere zählen (DACH1, Korrekt
         }
       }
     }
+  });
+});
+
+/* VG16 (30.11.2026): vier Girokonten Österreich, fünfzehn Privatkonten und sechs Depots Schweiz aus den geprüften Helferdaten. */
+describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
+  const NEU_AT = ["dadat-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at", "bank-direkt-gehaltskonto-at"];
+  const NEU_CH_GIRO = [
+    "yuh-konto-ch", "postfinance-privatkonto-ch", "raiffeisen-privatkonto-ch", "zkb-privatkonto-ch", "bekb-privatkonto-ch", "lukb-privatkonto-ch",
+    "sgkb-privatkonto-ch", "bcv-privatkonto-ch", "valiant-privatkonto-ch", "bkb-privatkonto-ch", "blkb-privatkonto-ch", "shkb-privatkonto-ch",
+    "abs-privatkonto-ch", "bps-suisse-privatkonto-ch", "appkb-privatkonto-ch",
+  ];
+  const NEU_CH_DEPOT = ["neon-invest-depot-ch", "yuh-depot-ch", "postfinance-etrading-depot-ch", "migros-bank-depot-ch", "degiro-depot-ch", "zkb-depot-ch"];
+  const NEUE = [
+    ...NEU_AT.map((id) => OESTERREICH.girokonto.anbieter.find((a) => a.id === id)),
+    ...NEU_CH_GIRO.map((id) => SCHWEIZ.girokonto.anbieter.find((a) => a.id === id)),
+    ...NEU_CH_DEPOT.map((id) => SCHWEIZ.depot.anbieter.find((a) => a.id === id)),
+  ];
+
+  it("zählt Einträge; Schweiz: nur das Privatkonto ist seit VG18 öffentlich, der Rest bleibt Entwurf", () => {
+    expect(OESTERREICH.girokonto.anbieter).toHaveLength(10);
+    expect(OESTERREICH.girokonto.entwurf).toBe(false);
+    expect(SCHWEIZ.girokonto.anbieter).toHaveLength(20);
+    expect(SCHWEIZ.depot.anbieter).toHaveLength(9);
+    expect(SCHWEIZ.edelmetalle.anbieter).toHaveLength(2);
+    expect(SCHWEIZ.edelmetalle.entwurf).toBe(true);
+    expect(SCHWEIZ.krypto.anbieter).toHaveLength(0);
+    expect(SCHWEIZ["etf-sparplan"].anbieter).toHaveLength(0);
+    expect(SCHWEIZ.girokonto.entwurf, "VG18: Privatkonto Schweiz öffentlich (Elias 01.12.2026)").toBe(false);
+    expect(SCHWEIZ.depot.entwurf).toBe(true);
+    for (const l of [OESTERREICH.girokonto, SCHWEIZ.girokonto, SCHWEIZ.depot]) expect(l.stand).toBe("30.11.2026");
+    expect(SCHWEIZ.depot.anbieter.some((a) => a.id === "revolut-depot-ch"), "Revolut Depot CH: fast nichts belegt, nicht eingebaut").toBe(false);
+  });
+
+  it("die feste Reihenfolge nennt jeden Anbieter genau einmal, auch im Entwurf", () => {
+    for (const l of [OESTERREICH.girokonto, SCHWEIZ.girokonto, SCHWEIZ.depot]) {
+      expect([...(l.reihenfolge ?? [])].sort()).toEqual(l.anbieter.map((a) => a.id).sort());
+    }
+    // VG17: Reihenfolge = Ergebnis von rangfolge() (Stufe, Note), Beweis im Test „Schweiz: feste Reihenfolge“ in landRangfolge.test.ts.
+    expect(SCHWEIZ.girokonto.reihenfolge!.slice(0, 5)).toEqual(["n26-standard-ch", "ubs-privatkonto-easy-ch", "neon-free-ch", "zkb-privatkonto-ch", "migros-bank-privatkonto-ch"]);
+    expect(SCHWEIZ.girokonto.reihenfolge!.at(-1)).toBe("yuh-konto-ch");
+    expect(SCHWEIZ.depot.reihenfolge!.slice(0, 3)).toEqual(["trading-212-depot-ch", "flatex-depot-ch", "degiro-depot-ch"]);
+    expect(SCHWEIZ.depot.reihenfolge!.at(-1)).toBe("zkb-depot-ch");
+    // VG16 (30.11.2026, Rangfolge): Die Reihenfolge folgt der Note, die vier neuen Konten stehen darin, nicht mehr am Ende.
+    for (const id of NEU_AT) expect(OESTERREICH.girokonto.reihenfolge, id).toContain(id);
+    expect(OESTERREICH.girokonto.reihenfolge!.at(-1)).toBe("dadat-girokonto-at");
+  });
+
+  it("neue Einträge: kein Link, keine Hilfsfelder, keine ausgeblendeten Zeilen, Abheben nie 5 ohne Beleg einer Höchstzahl", () => {
+    for (const a of NEUE) {
+      expect(a, "Eintrag fehlt").toBeTruthy();
+      expect(a!.link, `${a!.id} Link`).toBeUndefined();
+      expect(Object.keys(a!).filter((k) => k.startsWith("_")), a!.id).toEqual([]);
+      expect(a!.werte, a!.id).not.toHaveProperty("kontowechsel");
+      expect(a!.werte, a!.id).not.toHaveProperty("ident");
+      expect(a!.finanzPunkte?.abheben, `${a!.id} abheben`).not.toBe(5);
+    }
+  });
+
+  it("jede Ampel der neuen Girokonten hat Adresse und Zitat; offen bleibt null", () => {
+    for (const a of NEUE.filter((x) => x && "keinDispoAbStart" in x.werte)) {
+      for (const k of ["zinsfreiAbStart", "keinDispoAbStart", "karteOhneKredit"]) {
+        const w = a!.werte[k];
+        if (w === null || w === undefined) continue;
+        expect(a!.quellen?.[k]?.url, `${a!.id} ${k}`).toMatch(/^https:\/\//);
+        expect(a!.quellen?.[k]?.hinweis?.length ?? 0, `${a!.id} ${k}`).toBeGreaterThan(20);
+      }
+    }
+  });
+
+  it("Einzelfälle: DADAT Girokonto Überziehung offen, ABS SEPA nicht kostenlos, DEGIRO zählt wie flatex", () => {
+    const dadat = OESTERREICH.girokonto.anbieter.find((a) => a.id === "dadat-girokonto-at")!;
+    expect(dadat.werte.keinDispoAbStart).toBeNull();
+    expect(dadat.werte.zinsfreiAbStart).toBe("gut");
+    expect(dadat.quellen?.keinDispoAbStart?.hinweis).toMatch(/6,8%/);
+    expect(dadat.quellen?.keinDispoAbStart?.hinweis).toMatch(/Verrechnungskonto des Depots/);
+    const abs = SCHWEIZ.girokonto.anbieter.find((a) => a.id === "abs-privatkonto-ch")!;
+    expect(abs.werte.sepaKostenlos).toBe(false);
+    expect(abs.finanzPunkte?.sepa).toBe(0);
+    const degiro = SCHWEIZ.depot.anbieter.find((a) => a.id === "degiro-depot-ch")!;
+    // VG17: HSBC USA Islamic ist laut HSBC-Factsheet in der Schweiz zum Vertrieb zugelassen, DEGIRO führt sechs von zehn.
+    expect(degiro.werte.halalEtfsFonds).toBe("6 von 10 bestätigt");
+    expect(degiro.halalAnlagenPunkte?.halalEtfsFonds).toBe(6);
+  });
+});
+
+/* VG17 (30.11.2026): Schweiz, Reihenfolge und Beschlüsse von Elias vom 30.11.2026. */
+describe("Schweiz VG17: Beschlüsse und Belege", () => {
+  const alle = () => [SCHWEIZ.depot, SCHWEIZ.girokonto, SCHWEIZ.edelmetalle].flatMap((l) => l.anbieter);
+
+  it("keine automatisch verzinsende Bank, kein Cornèrtrader, kein Anbieter mit CFD", () => {
+    for (const a of alle()) {
+      expect(a.id, a.id).not.toMatch(/linth|cic|zak|cler|cornertrader|etoro|xtb/);
+      expect(a.werte.zinsfreiAbStart, a.id).not.toBe("schlecht");
+    }
+  });
+
+  it("kein Text spricht von Tabellenwert, Vorbehalt oder Widerspruch (nur das Endergebnis)", () => {
+    for (const l of [SCHWEIZ.depot, SCHWEIZ.girokonto, SCHWEIZ.edelmetalle]) {
+      const text = JSON.stringify([l.quellenHinweis, l.einleitung, l.kriterien, l.anbieter.map((a) => a.quellen)]);
+      expect(text).not.toMatch(/Tabellenwert|Vorbehalt|Widerspruch|widerspricht|keine Zulassung|Länderwiderspruch|kein Schweizer Vertreter|weder Vertreter/);
+    }
+  });
+
+  it("Trading 212 steht im Depot: Zins nur nach Aktivierung, Schweiz in der Länderliste des Anbieters", () => {
+    const t = SCHWEIZ.depot.anbieter.find((a) => a.id === "trading-212-depot-ch")!;
+    expect(t.werte.zinsfreiAbStart).toBe("gut");
+    expect(t.quellen?.zinsfreiAbStart?.hinweis).toMatch(/Enable/);
+    expect(t.quellen?.zinsfreiAbStart?.hinweis).toMatch(/Switzerland/);
+    expect(t.link).toBeUndefined();
+  });
+
+  it("gezählt werden zehn Halal-ETFs (auch HSBC USA, Factsheet Art. 120 KAG), ein Sukuk, Royal Mint mit Beleg", () => {
+    for (const l of [SCHWEIZ.depot, SCHWEIZ.edelmetalle]) {
+      expect(l.anteilN).toEqual({ halalEtfsFonds: 10, halalSukuk: 1, halalEdelmetalle: 1 });
+    }
+    for (const a of SCHWEIZ.edelmetalle.anbieter) {
+      expect(a.werte.halalEdelmetalle, a.id).toBe("1 von 1");
+      expect(a.werte.royalMint, a.id).toBe("ja");
+      expect(a.quellen?.halalEdelmetalle?.hinweis, a.id).toMatch(/HANetf nennt die Schweiz/);
+      expect(a.quellen?.halalEdelmetalle?.hinweis, a.id).toMatch(/Trading 212|Flatex/);
+    }
+    // Royal Mint im Depot nur dort „1 von 1“, wo ein Kaufbeleg steht.
+    for (const a of SCHWEIZ.depot.anbieter) {
+      if (a.werte.halalEdelmetalle === "1 von 1") expect(a.quellen?.halalEdelmetalle?.hinweis, a.id).toMatch(/Kaufbar: Royal Mint/);
+    }
+  });
+
+  it("Saxo steht nicht im Depot: Zins läuft laut eigener Seite automatisch", () => {
+    expect(SCHWEIZ.depot.anbieter.some((a) => a.id === "saxo-depot-ch")).toBe(false);
+  });
+
+  it("ein Dispo-Maßstab: gut nur mit Ausschluss oder Vereinbarung, gelb bei Überzugszins ohne Bindung, sonst offen", () => {
+    const w = (id: string) => SCHWEIZ.girokonto.anbieter.find((a) => a.id === id)!;
+    for (const id of ["yuh-konto-ch", "postfinance-privatkonto-ch", "ubs-privatkonto-easy-ch", "bcv-privatkonto-ch", "bekb-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBe("gut");
+    for (const id of ["migros-bank-privatkonto-ch", "raiffeisen-privatkonto-ch", "zkb-privatkonto-ch", "lukb-privatkonto-ch", "bkb-privatkonto-ch"]) {
+      expect(w(id).werte.keinDispoAbStart, id).toBe("teils");
+      expect(w(id).quellen?.keinDispoAbStart?.hinweis, id).toMatch(/Überzug nicht ausgeschlossen|ohne Antrag nicht ausgeschlossen/);
+    }
+    for (const id of ["sgkb-privatkonto-ch", "blkb-privatkonto-ch", "valiant-privatkonto-ch"]) expect(w(id).werte.keinDispoAbStart, id).toBeNull();
+    // Jede gesetzte Ampel hat Adresse und Zitat.
+    for (const a of SCHWEIZ.girokonto.anbieter) {
+      if (a.werte.keinDispoAbStart == null) continue;
+      expect(a.quellen?.keinDispoAbStart?.url, a.id).toMatch(/^https:\/\//);
+      expect(a.quellen?.keinDispoAbStart?.hinweis ?? "", a.id).toMatch(/[„"]/);
+    }
+  });
+
+  it("ZKB: Preise aus der Preisübersicht ab 16.11.2026", () => {
+    const z = SCHWEIZ.girokonto.anbieter.find((a) => a.id === "zkb-privatkonto-ch")!;
+    expect(z.werte.sepaKostenlos).toBe(true);
+    expect(z.quellen?.debitkarte?.url).toMatch(/preisuebersicht-konditionen-privatkunden\.pdf$/);
+    expect(z.quellen?.debitkarte?.hinweis).toMatch(/16\.11\.2026/);
+  });
+});
+
+/* VG17 (30.11.2026): Links der am 30.11.2026 bei financeAds angenommenen Programme (flatex AT 335, BAWAG 500, easybank 338). */
+describe("Österreich VG17: neue Partnerlinks", () => {
+  const eintrag = (liste: typeof OESTERREICH.depot, id: string) => liste.anbieter.find((a) => a.id === id)!;
+
+  it("flatex Depot und Gold tragen den Textlink 12949 über /out/flatex-at, nie den deutschen", () => {
+    expect(eintrag(OESTERREICH.depot, "flatex-depot-at").link).toBe("/out/flatex-at");
+    expect(eintrag(OESTERREICH.edelmetalle, "flatex-depot-gold-at").link).toBe("/out/flatex-at");
+    expect(START_LINKS["flatex-at"]).toBe("https://www.financeads.net/tc.php?t=87591C33512949T");
+    expect(START_LINKS["flatex-at"]).not.toBe(START_LINKS["flatex"]);
+    expect(partnerLinks.find((p) => p.kurzname === "flatex-at")).toMatchObject({ aktiv: true, land: "at" });
+    // flatex steht nicht im Sparplan und nicht im Krypto Österreichs: dort gibt es keinen Eintrag und keinen Link.
+    expect(OESTERREICH["etf-sparplan"].anbieter.some((a) => /flatex/.test(a.id))).toBe(false);
+    expect(OESTERREICH.krypto.anbieter.some((a) => /flatex/.test(a.id))).toBe(false);
+  });
+
+  it("flatex-Pflichthinweise stehen an jeder Depotgebühr 0 € und jedem Sparplan 0 € der Österreich-Einträge und auf der Startseite", () => {
+    for (const [liste, id] of [[OESTERREICH.depot, "flatex-depot-at"], [OESTERREICH.edelmetalle, "flatex-depot-gold-at"]] as const) {
+      const w = eintrag(liste, id).werte;
+      expect(w.depotgebuehr, id).toMatch(/exkl\. Verwahrgebühr für Xetra-Gold, ADRs, GDRs/);
+      expect(w.etfSparplanKosten, id).toMatch(/zzgl\. marktüblicher Spreads, Zuwendungen und Produktkosten/);
+    }
+    const s = startPartner.find((p) => p.kurzname === "flatex-at")!;
+    expect(s.pflichthinweis).toBe("Investieren birgt Verlustrisiken.");
+    expect(JSON.stringify(s.fakten)).toMatch(/exkl\. Verwahrgebühr für Xetra-Gold, ADRs, GDRs/);
+    expect(JSON.stringify(s.fakten)).toMatch(/zzgl\. marktüblicher Spreads, Zuwendungen und Produktkosten/);
+    expect(JSON.stringify(s)).not.toMatch(/CFD|Forex|Gutschein/i);
+  });
+
+  it("BAWAG KontoBox Small und easybank easy gratis tragen ihren Link, easybank Depot bleibt ohne (Halal-Angaben offen)", () => {
+    expect(eintrag(OESTERREICH.girokonto, "bawag-kontobox-small-at").link).toBe("/out/bawag-kontobox-small-at");
+    expect(START_LINKS["bawag-kontobox-small-at"]).toBe("https://www.financeads.net/tc.php?t=87591C500114260T");
+    expect(eintrag(OESTERREICH.girokonto, "easybank-easy-gratis-at").link).toBe("/out/easybank-girokonto-at");
+    expect(kurznameZurueckgestellt("easybank-girokonto-at")).toBe(false);
+    expect(eintrag(OESTERREICH.depot, "easybank-depot-at").link).toBeUndefined();
+    expect(kurznameZurueckgestellt("easybank-depot-at")).toBe(true);
+  });
+
+  it("Scalable und Smartbroker+ ruhen weiter, Vivid Business über financeAds 3448 ist nur als inaktive Notiz hinterlegt (der aktive Link ist der von FinanceQuality)", () => {
+    expect(kurznameZurueckgestellt("scalable-at")).toBe(true);
+    expect(kurznameZurueckgestellt("smartbroker-at")).toBe(true);
+    expect(partnerLinks.find((p) => p.kurzname === "scalable-at")?.notiz).toMatch(/abgelehnt/);
+    const v = partnerLinks.find((p) => p.kurzname === "vivid-business-financeads");
+    expect(v?.aktiv).toBe(false);
+    expect(partnerLinks.find((p) => p.kurzname === "vivid-business")?.aktiv).toBe(true);
+    expect(Object.keys(START_LINKS)).not.toContain("vivid-business-financeads");
   });
 });

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import { hatLogos, logosFuer } from "@/lib/anbieterLogos";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { FLATEX_RISIKO, istFlatexLink } from "@/data/flatexHinweise";
 
 export type EmpfehlungsBoxProps = {
   /** Zum Beispiel "Depot" oder "Girokonto". */
@@ -75,6 +76,11 @@ const EmpfehlungsBox = ({
         >
           Zu {anbieter}
         </Link>
+        {istFlatexLink(linkZiel) && (
+          <p className="mt-2 text-[16px] leading-snug text-foreground" data-flatex-risiko>
+            {FLATEX_RISIKO}
+          </p>
+        )}
       </aside>
     );
   }

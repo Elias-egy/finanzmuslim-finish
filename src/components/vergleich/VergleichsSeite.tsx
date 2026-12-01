@@ -32,6 +32,7 @@ import {
 import { LINK_VORRANG, rangfolge, type RangKategorie } from "@/lib/rangfolge";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { ANSICHT_A3, ansichtA3, platzZeilen, type AnsichtEintrag } from "@/lib/platzAnsicht";
+import { KreditWarnung } from "@/components/KreditWarnung";
 import { LandWahl } from "@/components/land/LandWahl";
 import { LandInVorbereitung } from "@/components/land/LandInVorbereitung";
 import { freigegebeneLaender, hatLandVersion, landFreigegeben, landVergleich } from "@/data/land";
@@ -711,7 +712,8 @@ export const VergleichsSeite = ({
         <p className={`${BREIT} mt-6 text-[13px] text-muted-foreground`}>
           {quellenHinweis}
         </p>
-        <p className={`${BREIT} mt-2 text-[13px] text-muted-foreground`}>
+        {/* Depot-Vergleich (flatex, financeAds 30.11.2026): Hinweise mindestens so groß wie der Text darum (16 px, Textfarbe). */}
+        <p className={`${BREIT} mt-2 ${depot ? "text-[16px] leading-snug text-foreground" : "text-[13px] text-muted-foreground"}`}>
           * Mit Stern markierte Links sind Werbe- oder Affiliate-Links. Wenn du
           darüber ein Produkt abschließt, erhalte ich eine Provision. Für dich
           entstehen dadurch keine Mehrkosten.{" "}
@@ -725,6 +727,10 @@ export const VergleichsSeite = ({
             </>
           )}
         </p>
+
+        {/* CCD II (gilt seit 20.11.2026, financeAds, DKB, norisbank, Deutsche Bank, Postbank): Wo der Dispo eines Partner-Kontos genannt wird und
+            daneben ein Partnerknopf steht (Girokonto, Geschäftskonto, auch Länderseiten), der Warnhinweis in Textgröße. */}
+        {(kategorie === "girokonto" || kategorie === "geschaeftskonto") && <KreditWarnung className={`${BREIT} mt-3`} />}
 
         {zusatz && <div className={`${AM_ENDE} ${BREIT}`}>{zusatz}</div>}
 
@@ -769,7 +775,7 @@ export const VergleichsSeite = ({
         <WeitereVergleiche pfad={pfad} land={land} className={`${AM_ENDE} ${BREIT}`} />
 
         <p
-          className={`${AM_ENDE} ${BREIT} mt-12 text-[13px] leading-relaxed text-muted-foreground`}
+          className={`${AM_ENDE} ${BREIT} mt-12 leading-relaxed ${depot ? "text-[16px] text-foreground" : "text-[13px] text-muted-foreground"}`}
         >
           {schluss}
         </p>

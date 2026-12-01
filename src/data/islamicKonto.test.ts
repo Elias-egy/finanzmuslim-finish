@@ -45,7 +45,10 @@ describe("Islamic-Konto (KT Bank)", () => {
     const ohne = rangfolge(ohneMerkmal(geschaeftskontoAnzeige), "geschaeftskonto", { finanzMax: GESCHAEFT_FINANZ_MAX }).gerankt;
     expect(mit.map((b) => [b.anbieter.id, b.platz, b.note])).toEqual(ohne.map((b) => [b.anbieter.id, b.platz, b.note]));
     // VG12 (25.11.2026): bunq (4) und Finom (3) jetzt belegt ohne Zins, die belegte Stufe wächst von 30 auf 37, KT Bank (Karte offen) bleibt an ihrem Ende.
-    expect(mit.find((b) => b.anbieter.id === "kt-bank-geschaeftskonto")!.platz).toBe(35);
+    // VG14 (26.11.2026): Holvi (4) und Postbank (4) dazu, die belegte Stufe hat 45 Tarife, KT Bank bleibt an ihrem Ende.
+    // VG16 (30.11.2026): Deutsche Bank (4) dazu, die belegte Stufe hat 49 Tarife, KT Bank bleibt an ihrem Ende.
+    // VG16 (30.11.2026): dazu Kontist (3) und Qonto Starter und Basic, die belegte Stufe hat 54 Tarife. VG18 (01.12.2026): dazu Qonto ab Smart (5), 59 Tarife.
+    expect(mit.find((b) => b.anbieter.id === "kt-bank-geschaeftskonto")!.platz).toBe(58);
   });
 
   it("Rangfolge und Plätze sind mit und ohne Merkmal gleich (Girokonto)", () => {

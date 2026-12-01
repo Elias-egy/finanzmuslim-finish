@@ -37,11 +37,11 @@ describe("Länderwahl (DACH1)", () => {
   it("zeigt die Länder mit öffentlichem Vergleich mit Flagge, der aktuelle ist markiert und jeder Eintrag ist ein Link auf dieselbe Seite", () => {
     const { container } = zeige("/at/vergleich/depot", <LandWahl />);
     const links = [...container.querySelectorAll("a")] as HTMLAnchorElement[];
-    // Schweiz: alle Vergleiche „In Vorbereitung“ (Prüfung DACH1 M-3), deshalb keine Flagge.
-    expect(links.map((a) => a.textContent)).toEqual(["DE", "AT"]);
-    expect(links.map((a) => a.getAttribute("href"))).toEqual(["/vergleich/depot", "/at/vergleich/depot"]);
-    expect(links.map((a) => a.getAttribute("aria-current"))).toEqual([null, "true"]);
-    expect(container.querySelectorAll("svg").length).toBe(2);
+    // Schweiz: seit VG18 (01.12.2026) nur das Privatkonto öffentlich, deshalb steht die Flagge da; die Depotseite der Schweiz bleibt „In Vorbereitung“.
+    expect(links.map((a) => a.textContent)).toEqual(["DE", "AT", "CH"]);
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(["/vergleich/depot", "/at/vergleich/depot", "/ch/vergleich/depot"]);
+    expect(links.map((a) => a.getAttribute("aria-current"))).toEqual([null, "true", null]);
+    expect(container.querySelectorAll("svg").length).toBe(3);
     expect(links[1].getAttribute("aria-label")).toBe("Österreich");
   });
 });
@@ -62,8 +62,10 @@ describe("Länderseite ohne Liste (DACH1)", () => {
     const { container } = zeige("/at/vergleich/depot", <VergleichDepot />);
     expect(container.textContent).toContain("Steuereinfach (KESt wird abgeführt)");
     expect(container.textContent).toContain("flatex");
-    // Prüfung 2: DADAT ist zurückgestellt (Halal-Kauf ohne Beleg).
-    expect(container.textContent).not.toContain("DADAT");
+    // VG16 (30.11.2026): DADAT ist zurück (Zins und Papiere schriftlich, Mail 27.11.2026); easybank steht mit „offen“ in der Liste (offen ist nicht draußen), die Erste Bank fehlt, weil ihr Habenzins automatisch läuft.
+    expect(container.textContent).toContain("DADAT");
+    expect(container.textContent).toContain("easybank");
+    expect(container.textContent).not.toContain("Erste Bank");
     expect(container.textContent).not.toContain("norisbank");
     expect(container.textContent).not.toContain("Comdirect");
   });
@@ -77,7 +79,10 @@ describe("Länderseite ohne Liste (DACH1)", () => {
   it("Übersicht Schweiz: Kacheln ohne fertige Version stehen grau, kein Link in eine leere Seite", () => {
     const { container } = zeige("/ch/vergleiche", <Vergleiche />);
     const links = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href") ?? "");
-    for (const pfad of ["/vergleich/depot", "/vergleich/girokonto", "/vergleich/krypto", "/vergleich/edelmetalle", "/vergleich/etf-sparplan"]) {
+    // VG18: Das Privatkonto (Girokonto) der Schweiz ist öffentlich, die übrigen Kacheln bleiben grau.
+    expect(landFreigegeben("ch", "/vergleich/girokonto")).toBe(true);
+    expect(links.includes("/ch/vergleich/girokonto")).toBe(true);
+    for (const pfad of ["/vergleich/depot", "/vergleich/krypto", "/vergleich/edelmetalle", "/vergleich/etf-sparplan"]) {
       expect(landFreigegeben("ch", pfad), pfad).toBe(false);
       expect(links.includes(`/ch${pfad}`), pfad).toBe(false);
     }
@@ -99,27 +104,33 @@ describe("Länderseite ohne Liste (DACH1)", () => {
   it("die Österreich-Depotseite zählt in der Beschreibung ihre eigenen Depots (Prüfung S-3)", () => {
     zeige("/at/vergleich/depot", <VergleichDepot />);
     const beschreibung = document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
-    expect(beschreibung).toContain("5 Depots für Österreich");
+    // VG7 (25.11.2026): Scalable ist mit dem Zinsbeleg für Österreich wieder im Depot, also 6. VG8-01 (25.11.2026): dazu Trading 212, Bitpanda, N26, Erste Bank, Bank Direkt und Börse Live (offen ist nicht draußen), also 12.
+    // VG16 (30.11.2026): DADAT zurück, also 13.
+    expect(beschreibung).toContain("13 Depots für Österreich");
     expect(beschreibung).not.toContain("38");
     expect(beschreibung).not.toContain("Kredit ab Start");
   });
 });
 
 describe("Nummer 1 in Österreich (DACH1, Prüfung S-1)", () => {
-  it("sagt im Kasten offen, dass Traders Place in Österreich nicht steuereinfach ist", () => {
+  it("sagt im Kasten offen, dass die Nummer 1 in Österreich nicht steuereinfach ist", () => {
+    // VG16 (30.11.2026): Smartbroker+ und Traders Place sind gleich gut, aber der deutsche Smartbroker-Link ruht für Österreich; Platz 1 hat nur, wer einen Link mit belegtem Gebiet hat.
     const { container } = zeige("/at/vergleich/depot", <VergleichDepot />);
     const kasten = container.querySelector('[data-steuer-hinweis="at"]');
     expect(kasten?.textContent).toContain("Traders Place nicht steuereinfach");
   });
 
-  it("nennt Scalable in Österreich nur im Depot, nicht bei Edelmetallen und ETF-Sparplan (Prüfung M-1)", () => {
+  it("führt Scalable in Österreich mit Zinsbeleg in Depot, Edelmetallen und ETF-Sparplan, aber ohne Link (VG16)", () => {
     expect(landFreigegeben("at", "/vergleich/edelmetalle")).toBe(true);
-    for (const pfad of ["/vergleich/edelmetalle", "/vergleich/etf-sparplan"]) {
+    // VG16 (30.11.2026): Scalable schrieb am 26.11.2026 „Zinsen gibt es nur im separaten Tagesgeldkonto.“ und „Mit deinen DE Textlinks, darfst Du AT nicht bewerben.“
+    for (const pfad of ["/vergleich/depot", "/vergleich/edelmetalle", "/vergleich/etf-sparplan"]) {
       const liste = landVergleich("at", pfad);
-      expect(liste?.anbieter.some((a) => /scalable/i.test(a.id)), pfad).toBe(false);
+      const s = liste?.anbieter.find((a) => /scalable/i.test(a.id));
+      expect(s, pfad).toBeDefined();
+      expect(s?.link, pfad).toBeUndefined();
     }
-    // Prüfung 2: Scalable ist auch im Depot zurückgestellt, bis der Zinsbeleg für Österreich da ist.
-    expect(landVergleich("at", "/vergleich/depot")?.anbieter.some((a) => /scalable/i.test(a.id))).toBe(false);
+    // VG7 (25.11.2026): Der Zinsbeleg für Österreich liegt vor (Preis- und Leistungsverzeichnis Österreich „Verrechnungskonten: 0,00 % p.a.“), Scalable steht wieder im Depot.
+    expect(landVergleich("at", "/vergleich/depot")?.anbieter.some((a) => /scalable/i.test(a.id))).toBe(true);
   });
 });
 
@@ -141,19 +152,24 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
         expect(findStartPartner(k), k).toBeUndefined();
       }
     }
-    for (const a of alle) expect(a.link ?? "", a.id).not.toMatch(/scalable|easybank/);
+    // VG17 (30.11.2026): Der Girokonto-Link von easybank ist frei (Eintrag sichtbar, Zins und Überziehung belegt), der Depot-Link ruht (Halal-Angaben offen).
+    for (const a of alle) expect(a.link ?? "", a.id).not.toMatch(/easybank-depot/);
   });
 
-  it("zählt nur Papiere mit Zulassungsbeleg des Herausgebers und zeigt ihren Namen statt eines Bruchs", () => {
+  it("zählt nur in Österreich zugelassene Papiere (VG13: vier Halal-ETFs laut justETF Österreich) und zeigt Text statt eines Bruchs", () => {
     for (const pfad of ["/vergleich/depot", "/vergleich/edelmetalle", "/vergleich/etf-sparplan"]) {
       const liste = landVergleich("at", pfad)!;
-      expect(liste.anteilN, pfad).toEqual({ halalEtfsFonds: 1, halalSukuk: 1, halalEdelmetalle: 1 });
-      for (const a of liste.anbieter)
-        for (const k of ["halalEtfsFonds", "halalSukuk", "halalEdelmetalle"]) expect([null, "1 von 1"], `${a.id} ${k}`).toContain(a.werte[k] ?? null);
+      expect(liste.anteilN, pfad).toEqual({ halalEtfsFonds: 4, halalSukuk: 1, halalEdelmetalle: 1 });
+      for (const a of liste.anbieter) {
+        expect([null, "1 von 4", "2 von 4", "3 von 4", "4 von 4"], `${a.id} halalEtfsFonds`).toContain(a.werte.halalEtfsFonds ?? null);
+        // VG16: „0 von 1“ heißt laut Anbieter nicht kaufbar (DADAT Sukuk), die Seite zeigt „nicht kaufbar“.
+        for (const k of ["halalSukuk", "halalEdelmetalle"]) expect([null, "1 von 1", "0 von 1"], `${a.id} ${k}`).toContain(a.werte[k] ?? null);
+      }
     }
     const { container } = zeige("/at/vergleich/depot", <VergleichDepot />);
-    expect(container.textContent).toContain("World Islamic");
-    expect(container.textContent).not.toContain("1 von 1");
+    expect(container.textContent).toContain("Alle 4 Halal-ETFs");
+    // „1 von 12 Angeboten“ (Seitenzähler) enthält „1 von 1“: nur die Anlagenzählung „1 von 1“ ohne weitere Ziffer ist verboten.
+    expect(container.textContent).not.toMatch(/1 von 1(?!\d)/);
     expect(container.textContent).not.toMatch(/von 4|bestätigt|mind\./);
   });
 
@@ -185,7 +201,7 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
 });
 
 describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
-  it("die Schweizer Depot- und Girokonto-Seite zeigen trotz Daten nur „In Vorbereitung“", () => {
+  it("die Schweizer Depot-Seite zeigt trotz Daten nur „In Vorbereitung“, das Privatkonto ist seit VG18 öffentlich", () => {
     for (const [pfad, Seite] of [["/ch/vergleich/depot", <VergleichDepot key="d" />]] as const) {
       const { container, unmount } = zeige(pfad, Seite);
       expect(container.textContent).toContain("In Vorbereitung");
@@ -193,6 +209,26 @@ describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
       expect(container.querySelectorAll("table").length).toBe(0);
       unmount();
     }
-    expect(landFreigegeben("ch", "/vergleich/girokonto")).toBe(false);
+    expect(landFreigegeben("ch", "/vergleich/girokonto")).toBe(true);
+  });
+
+  it("VG17/VG18: Edelmetalle der Schweiz bleiben bis zur Freigabe von Elias „In Vorbereitung“, das Privatkonto ist seit 01.12.2026 öffentlich (Elias: „Nur Privatkonto“)", () => {
+    expect(landVergleich("ch", "/vergleich/edelmetalle")?.anbieter.length).toBe(2);
+    expect(landVergleich("ch", "/vergleich/girokonto")?.anbieter.length).toBe(20);
+    expect(landVergleich("ch", "/vergleich/depot")?.anbieter.length).toBe(9);
+    for (const [pfad, Seite] of [
+      ["/ch/vergleich/edelmetalle", <VergleichEdelmetalle key="e" />],
+    ] as const) {
+      const { container, unmount } = zeige(pfad, Seite);
+      expect(container.textContent, pfad).toContain("In Vorbereitung");
+      expect(container.querySelectorAll("table").length, pfad).toBe(0);
+      unmount();
+    }
+    const privat = zeige("/ch/vergleich/girokonto", <VergleichGirokonto key="g" />);
+    expect(privat.container.textContent).not.toContain("In Vorbereitung");
+    expect(privat.container.textContent).toContain("N26");
+    privat.unmount();
+    expect(landFreigegeben("ch", "/vergleich/edelmetalle")).toBe(false);
+    expect(landFreigegeben("ch", "/vergleich/etf-sparplan")).toBe(false);
   });
 });

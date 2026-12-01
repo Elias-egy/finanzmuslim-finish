@@ -1,5 +1,5 @@
 import type { RohAnbieter } from "@/data/vergleichHelfer";
-import { ANTEIL_N, BASIS, depotGleichstand, depotHalal, LINK_VORRANG, rangfolge, spitzenRang, vorrang, type Bewertet, type RangKategorie } from "@/lib/rangfolge";
+import { ANTEIL_N, BASIS, depotGleichstand, depotHalal, LINK_VORRANG, PLATZ_ZWEI_MIT_LINK, platzZweiTauglich, rangfolge, spitzenRang, vorrang, type Bewertet, type RangKategorie } from "@/lib/rangfolge";
 import { finanzNote } from "@/lib/vergleichLeser";
 
 export { ANTEIL_N, BASIS, finanzNote };
@@ -259,6 +259,12 @@ export const werteAus = (
   const mitLink = passt.findIndex((t) => !t.kredit && (!LINK_VORRANG.has(kategorie) || Boolean(t.anbieter.link)));
   const ersterFrei = auswahl.prioritaet?.nachHalal ? 0 : mitLink >= 0 ? mitLink : passt.findIndex((t) => !t.kredit);
   if (ersterFrei > 0) passt.unshift(...passt.splice(ersterFrei, 1));
+  // Regel 16 der Rangfolge (Elias, 01.12.2026): Platz 2 hat wie Platz 1 einen Link, solange der Leser nichts gewählt hat. Mit Antworten entscheiden seine Wünsche.
+  const ohneWahl = !auswahl.prioritaet && auswahl.wuensche.length === 0 && (auswahl.anlagen?.length ?? 0) === 0 && auswahl.gewichte.length === 0;
+  if (ohneWahl && PLATZ_ZWEI_MIT_LINK.has(kategorie) && passt.length > 2 && passt[0].anbieter.link && !passt[1].anbieter.link) {
+    const zweiter = passt.findIndex((t, i) => i > 1 && !t.kredit && platzZweiTauglich(kategorie, t.anbieter));
+    if (zweiter > 1) passt.splice(1, 0, ...passt.splice(zweiter, 1));
+  }
   ungeprueft.sort((p, q) => p.ungeprueft.length - q.ungeprueft.length || position.get(p.anbieter.id)! - position.get(q.anbieter.id)!);
 
   return { passt, ungeprueft, raus };

@@ -7,10 +7,12 @@ import { BASIS, LINK_VORRANG, type RangKategorie, type Rangliste } from "@/lib/r
  * 08.11. bis 15.11.2026 setzte (`LESER_REIHENFOLGE` und `leserZuerst` in `src/lib/rangfolge.ts`, Commit 55cb5c8): die
  * genannten Einträge in dieser Reihenfolge vorn, danach der Rest. Die Note rechnet `rangfolge()` wie in Deutschland.
  *
- * Es bleiben zwei deutsche Regeln:
+ * Es bleiben drei deutsche Regeln:
  * - Regel 6 (Elias A11: „nicht etwas auf die 1 packen, wo wir keinen Link haben“): Platz 1 bekommt nur ein Eintrag mit
  *   eigenem Link und ohne Einschränkung. Erfüllt der erste der Liste das nicht, rückt der erste, der es erfüllt, nach vorn,
  *   alle anderen behalten ihre Reihenfolge.
+ * - Regel 16 (Elias, 01.12.2026): Auch Platz 2 bekommt einen Eintrag mit eigenem Link, wenn es einen gibt (Zins belegt aus oder abschaltbar,
+ *   keine rote Grundlage); alle anderen behalten ihre Reihenfolge.
  * - Regel 7 (Elias A11: „die Sterne dürfen ja nicht in der falschen Reihenfolge sein“): Die Note steht nur, wenn jeder
  *   Eintrag eine hat und sie in der festen Reihenfolge nie steigt. Sonst zeigt die Seite Plätze ohne Note.
  */
@@ -48,6 +50,16 @@ export const festeOrdnung = (
   const geeignet = (a: RohAnbieter) => ohneEinschraenkung(a, kategorie, rang) && (!mussLink || Boolean(a.link));
   const erster = liste.findIndex(geeignet);
   if (erster > 0) liste.unshift(...liste.splice(erster, 1));
+
+  // Regel 16 (Elias, 01.12.2026, VG18: „Wir wollen die ersten 1-2 Plätze auf jeden Fall als Link haben.“): Hat Platz 2 keinen Link, rückt der beste
+  // Eintrag dahinter nach vorn, der einen Link hat, Zins belegt aus oder abschaltbar („gut“) und keine rote Grundlage. Alle anderen behalten
+  // ihre Reihenfolge nach Note. Gibt es keinen, bleibt Platz 2 nach Note (Lücke, bis eine Zusage kommt).
+  const basisKategorie = kategorie === "depot" || kategorie === "girokonto" || kategorie === "krypto" ? BASIS[kategorie] : [];
+  const platzZweiOk = (a: RohAnbieter) => Boolean(a.link) && a.werte.zinsfreiAbStart === "gut" && !basisKategorie.some((k) => a.werte[k] === "schlecht");
+  if (liste.length > 2 && liste[0].link && !liste[1].link) {
+    const zweiter = liste.findIndex((a, i) => i > 1 && platzZweiOk(a));
+    if (zweiter > 1) liste.splice(1, 0, ...liste.splice(zweiter, 1));
+  }
 
   const platz = new Map(liste.map((a, i) => [a.id, i + 1]));
   const siegerId = liste.length > 0 && geeignet(liste[0]) && Boolean(liste[0].link) ? liste[0].id : null;

@@ -5,6 +5,7 @@ import Seo from "@/components/Seo";
 import Aufruf from "@/components/Aufruf";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
 import { ereignis } from "@/lib/messung";
+import { FLATEX_RISIKO, istFlatexLink } from "@/data/flatexHinweise";
 import {
   DOKUMENTE,
   DOKUMENTE_BESCHREIBUNG,
@@ -76,6 +77,12 @@ const KartenKnopf = ({ karte, gross = false }: { karte: DokKarte; gross?: boolea
       <Aufruf to={kartenAdresse(karte)} gross={gross} className="block w-full sm:w-auto">
         {karte.knopf}
       </Aufruf>
+      {/* flatex (financeAds, 30.11.2026): an jedem flatex-Knopf der Risikohinweis in Textgröße. */}
+      {istFlatexLink(kartenAdresse(karte)) && (
+        <p className="mt-2 text-[16px] leading-snug text-foreground" data-flatex-risiko>
+          {FLATEX_RISIKO}
+        </p>
+      )}
     </span>
   );
 };
