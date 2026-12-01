@@ -34,8 +34,7 @@ import { bankPreis, bankRoh, bankWerte, produktRoh, produktWerte, type BankAmpel
 import type { Kontopreis } from "@/data/kontopreise";
 import { brokerVergleich } from "@/data/brokerVergleich";
 import { depotWerte, type DepotWahl, type DepotWerte } from "@/data/depotSuche";
-import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
-import { ROYAL_MINT } from "@/data/royalMint";
+import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
 
 import {
   ANLAGE_SATZ,
@@ -331,7 +330,9 @@ const WECHSEL_VORTEIL: Record<"fl" | "sb", string> = {
  */
 const ROYAL_HAUS: Record<DepotKurz, string> = { fl: "flatex", sb: "smartbroker", tp: "traders-place" };
 export const royalMintKaufbar = (kurz: DepotKurz): boolean =>
-  Boolean(ANLAGEN_KAUFBAR[ROYAL_MINT]?.kaufbar.some((k) => k.haus === ROYAL_HAUS[kurz] || (k.haeuser ?? []).includes(ROYAL_HAUS[kurz])));
+  // Kurzliste statt ANLAGEN_KAUFBAR (SEO93): sonst lädt jedes Freebie mit dem Match-Kasten die ganze Kaufbar-Liste samt Belegen,
+  // auch die gesperrte Vorlage /vorlagen/halal-anlagen (scripts/schranke-pruefen.mjs). rangfolge.test.ts hält beide Listen gleich.
+  ROYAL_MINT_HAEUSER.includes(ROYAL_HAUS[kurz]);
 
 type VorteilsKey = "etfs" | "gold-sukuk" | "gold" | "royal" | "sparplan" | "gebuehr" | "order";
 
