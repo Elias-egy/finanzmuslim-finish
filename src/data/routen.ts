@@ -387,6 +387,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/blog/ist-versicherung-haram", grund: "Weiterleitung auf /blog/sind-versicherungen-haram (SEO69), ohne noindex" },
   { pfad: "/blog/halal-kredit-ohne-zinsen", grund: "Weiterleitung auf /blog/halal-kredit (SEO69), ohne noindex" },
   { pfad: "/blog/auto-kaufen-ohne-zinsen", grund: "Weiterleitung auf /blog/auto-kaufen-ohne-zinsen-halal (SEO86), ohne noindex" },
+  { pfad: "/kreditkostenrechner", grund: "Weiterleitung auf /zinsrechner-kredit (SEO93, Hauptwort zinsrechner kredit), ohne noindex" },
   { pfad: "/wissen/halal-etfs", grund: "Weiterleitung auf /blog/halal-etf (SEO24), ohne noindex" },
   { pfad: "/reinigungsrechner", grund: "Weiterleitung auf /bereinigungsrechner, seit 05.09.2026 umbenannt" },
   { pfad: "/out/:kurzname", grund: "Partner-Weiterleitung, gehört nicht in den Index" },
