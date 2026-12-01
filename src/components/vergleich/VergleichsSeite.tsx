@@ -1,7 +1,9 @@
 import { useState, type ReactNode } from "react";
 import { ArrowRight, Search, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import eliasAutor from "@/assets/elias-autor.webp";
 import Seo, { vergleichJsonLd } from "@/components/Seo";
+import { AUTOR_KASTEN, AutorName, datumLang } from "@/components/vergleich/AutorZeile";
 import { UPDATE_TAG } from "@/data/vergleichUpdate";
 import {
   Accordion,
@@ -82,8 +84,8 @@ const KASTEN_NEBEN_KOPF = "lg:row-start-2 lg:mt-6";
 /**
  * Girokonto und Depot am Laptop wie Finanzfluss (Elias PH5-01, 16.11.2026): rechts neben dem Text zwei Kennzahlen, ganz rechts
  * der schmale Kasten der Nummer 1, alles auf Höhe der Unterzeile. Gemessen bei Finanzfluss 1440 px: Kennzahlen je 170 px,
- * Kasten 252 px, zusammen 628 px. Seit SEO93-04 (Elias 01.12.2026, „Vergleiche sind kein Blog“) ohne Autorenkasten, ohne
- * „Veröffentlicht am“ und „Aktualisiert am“; der Monat des Updates steht in der Unterzeile (src/data/vergleichUpdate.ts).
+ * Kasten 252 px, zusammen 628 px. Darunter der Autor mit Bild und „Aktualisiert am“ (SEO94, Elias VG19-01), ohne „Veröffentlicht am“
+ * und ohne das Wort „LinkedIn“; der Monat des Updates steht in der Unterzeile (src/data/vergleichUpdate.ts).
  */
 const RASTER_KOPF_FF = "xl:grid-cols-[minmax(0,1fr)_628px]";
 
@@ -424,6 +426,7 @@ export const VergleichsSeite = ({
           path: seoPfad,
           faq,
           stand: seitenStand,
+          autor: true,
           anbieter: spalten.map((sp) => sp.anbieter),
         })}
         brotkrumen={[
@@ -455,13 +458,23 @@ export const VergleichsSeite = ({
           <header className="mt-4 max-w-3xl lg:mt-6">
             {/* Wie Finanzfluss (/vergleich/girokonto, /vergleich/depot, 01.12.2026 am DOM gelesen): H1 mit Jahr, darunter als H2 die
                 Unterzeile mit dem Monat des Updates („Das beste Girokonto 12/2026“). SEO93-04 (Elias 01.12.2026): Vergleiche sind kein Blog,
-                darum hier kein „Das Wichtigste“, kein Autor mit LinkedIn, kein „Veröffentlicht“ oder „Aktualisiert“. */}
+                darum hier kein „Das Wichtigste“ und kein „Veröffentlicht“. Autor mit Bild seit SEO94 (VG19-01). */}
             <h1 className="text-[34px] font-semibold leading-[1.1] tracking-tight text-foreground md:text-[48px]">
               {(!beispiel && eigeneListe?.titel) || titel}
             </h1>
             <h2 className="mt-3 text-[20px] font-normal leading-snug text-foreground md:text-[26px]">
               {(!beispiel && eigeneListe?.untertitel) || untertitel}
             </h2>
+            {/* SEO94 (Elias 01.12.2026, VG19-01, ersetzt für den Autor die Lesart SEO93-04): „Da muss doch mein Bild stehen. Aber ich mochte
+                einfach nur diesen LinkedIn-Link nicht … aktualisiert am 1. Dezember.“ Bild, Name mit Link auf LinkedIn, ohne das Wort, nur
+                „Aktualisiert am“, kein „Veröffentlicht“. Wie live (10.11.2026) und wie Finanzfluss (Autorkasten mit Datum). */}
+            <div className={`mt-4 ${AUTOR_KASTEN} lg:inline-flex lg:pr-6 ${kopfFF ? "xl:hidden" : ""}`}>
+              <img src={eliasAutor} alt="Elias El-Gendy" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
+              <p className="text-[15px] leading-snug">
+                <AutorName />
+                <span className="text-muted-foreground">Aktualisiert am: {datumLang(seitenStand)}</span>
+              </p>
+            </div>
           </header>
 
           {vorneweg && <div className="mt-5 max-w-3xl">{vorneweg}</div>}
@@ -517,7 +530,7 @@ export const VergleichsSeite = ({
           }`}
         >
           {kopfFF && (
-            /* Nur ab `xl`: zwei Kennzahlen wie Finanzfluss („56 Überprüfte Produkte“). Kein Autorenkasten (SEO93-04). */
+            /* Nur ab `xl`: zwei Kennzahlen wie Finanzfluss („56 Überprüfte Produkte“), darunter der Autor (SEO94, Elias VG19-01). */
             <>
               {[
                 { Icon: Search, zahl: anbieter.length, text: `Überprüfte ${einheit}` },
@@ -531,6 +544,13 @@ export const VergleichsSeite = ({
                   <p className="mt-2 text-[16px] leading-snug text-foreground">{text}</p>
                 </div>
               ))}
+              <div className={`hidden ${AUTOR_KASTEN} xl:col-span-2 xl:col-start-1 xl:row-start-2 xl:flex`}>
+                <img src={eliasAutor} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
+                <p className="text-[16px] leading-snug">
+                  <AutorName />
+                  <span className="text-muted-foreground">Aktualisiert am: {datumLang(seitenStand)}</span>
+                </p>
+              </div>
             </>
           )}
           {sieger && zweiter && (

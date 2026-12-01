@@ -22,6 +22,9 @@ import { giroFragen } from "@/data/giroRatgeber";
 // sozusagen ein Beschreibungsblock.“ (Vault raw/2026-12-01-elias-seo93-04-vergleich-wie-finanzfluss-kein-blog-dezember-update.md). Die Blog-Bausteine aus
 // SEO90 (Das Wichtigste, Autor mit LinkedIn, Veröffentlicht und Aktualisiert, datePublished und author im Schema) sind auf Vergleichen verboten; oben
 // H1 und Unterzeile mit dem Monat des Updates, dann der Vergleich, darunter der Beschreibungsblock mit Inhaltsverzeichnis.
+// SEO94 (01.12.2026), Elias VG19-01: „Da muss doch mein Bild stehen. Aber ich mochte einfach nur diesen LinkedIn-Link nicht … Schreibt einfach
+// eliasel gendy und wenn man raufklickt, kommt man auf mein LinkedIn … aktualisiert am 1. Dezember.“ Autor mit Bild und „Aktualisiert am“ ist zurück,
+// der Name führt auf LinkedIn, das Wort „LinkedIn“ steht nirgends; „Veröffentlicht“ bleibt weg. Schema: author ja, datePublished nein.
 describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Beschreibungsblock, FAQ im Quelltext", () => {
   beforeAll(() => {
     // jsdom kennt keine Beobachter; die Tabelle braucht sie nur für die Scroll-Stelle.
@@ -110,15 +113,19 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
 
   for (const { name, Seite, pfad } of ALLE) {
     describe(`${name}: Vergleich wie Finanzfluss, kein Blog (SEO93-04)`, () => {
-      it("kein „Das Wichtigste“, kein Autor mit LinkedIn, kein „Veröffentlicht“ oder „Aktualisiert“, kein November", () => {
+      it("kein „Das Wichtigste“, kein „Veröffentlicht“, kein November; Autor mit Bild, Name führt auf LinkedIn ohne das Wort, „Aktualisiert am“ Dezember", () => {
         const { container } = zeige(Seite, pfad);
         const text = container.textContent ?? "";
         expect(container.querySelector("#das-wichtigste")).toBeNull();
         expect(text).not.toContain("Das Wichtigste");
-        expect(container.querySelector('a[href*="linkedin.com"]')).toBeNull();
-        expect(container.querySelector('a[rel~="author"]')).toBeNull();
-        expect(text).not.toMatch(/Veröffentlicht am|Aktualisiert am/);
+        expect(text).not.toContain("LinkedIn");
+        expect(text).not.toMatch(/Veröffentlicht am/);
         expect(text).not.toMatch(/November 2026|11\/2026/);
+        const namen = [...container.querySelectorAll('a[href*="linkedin.com"]')];
+        expect(namen.length).toBeGreaterThan(0);
+        for (const a of namen) expect(a.textContent?.trim()).toBe("Elias El-Gendy");
+        expect(container.querySelector('img[src*="elias-autor"]')).not.toBeNull();
+        expect(text).toContain("Aktualisiert am: 1. Dezember 2026");
       });
 
       it("Title und H1 ohne Doppelpunkt, Title unter 60 Zeichen mit „| finanzmuslim“", () => {
@@ -136,12 +143,12 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         expect(unter?.textContent).toContain(UPDATE_MONAT);
       });
 
-      it("Schema: dateModified ja, datePublished und author nein", () => {
+      it("Schema: dateModified und author ja, datePublished nein", () => {
         zeige(Seite, pfad);
         const k = webPage();
         expect(k?.dateModified).toMatch(/^2026-\d\d-\d\d$/);
         expect(k?.datePublished).toBeUndefined();
-        expect(k?.author).toBeUndefined();
+        expect(k?.author?.name).toBe("Elias El-Gendy");
       });
 
       it("oben der Vergleich, darunter der Beschreibungsblock mit Inhaltsverzeichnis und den Fragen im Quelltext", () => {
