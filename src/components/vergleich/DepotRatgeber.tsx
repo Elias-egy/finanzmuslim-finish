@@ -36,6 +36,7 @@ import {
   etfKostenBeispiel,
   sparplanStart,
   depotMeisteHalalId,
+  depotOhneZinsen,
   depotOhneZinsenSatz,
   depotSiegerId,
   depotVorn,
@@ -45,6 +46,7 @@ import {
   depotSiegerSatz,
   vorteile,
 } from "@/data/depotRatgeber";
+import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
 
 /* H9 (01.12.2026), Elias VG19-01: „guck auch nochmal den Blogbeitrag darunter von Finanzfluss an. Was ist ein Depot? Sowas. Da gibt es auch da ist
    so viel“. Neu nach Finanzfluss /vergleich/depot (9 H2, rund 2.050 Wörter, h7 Abschnitt 1): Was ist ein Depot?, Wie findest du das passende Depot?,
@@ -52,8 +54,9 @@ import {
 const EINTRAEGE: RatgeberEintrag[] = [
   { id: "beste-halal-depots", titel: "Die besten Halal-Depots" },
   { id: "was-ist-ein-depot", titel: "Was ist ein Depot?" },
+  { id: "worauf-achten", titel: "Worauf achten Muslime?" },
   { id: "broker-vergleich", titel: "Welcher Broker passt?" },
-  { id: "passendes-depot", titel: "Das passende Depot finden" },
+  { id: "passendes-depot", titel: "Welches Depot passt?" },
   { id: "halal-anlagen-kaufen", titel: "Halal-ETFs, Sukuk und Gold" },
   { id: "depot-kosten", titel: "Depot-Kosten im Vergleich" },
   { id: "depot-sicher", titel: "Wie sicher ist dein Depot?" },
@@ -118,8 +121,7 @@ export const DepotRatgeber = ({
         du kaufst. Dorthin kommt es zurück, wenn du verkaufst.
       </RText>
       <RText>
-        Auf dieses Verrechnungskonto schaust du als Muslim genau. Manche Broker zahlen dort Zinsen auf dein Guthaben. Darum
-        steht in unserem Vergleich bei jedem Depot, ob du es ohne Zinsen nutzen kannst.
+        Auf dieses Verrechnungskonto schaust du als Muslim genau. Worauf noch, steht im nächsten Abschnitt.
       </RText>
       <RHinweis titel="Depot und Broker meinen hier dasselbe">
         Der Broker führt deine Käufe aus, im Depot liegen deine Anlagen. Fast jeder Broker bietet beides an, darum
@@ -141,6 +143,42 @@ export const DepotRatgeber = ({
         Ein Depot ist kein Sparbuch. Der Wert deiner Anlagen steigt und fällt mit der Börse. Mit einem Aktien-ETF bist du an
         Firmen beteiligt, statt Zinsen zu bekommen.
       </RText>
+
+      {/* SEO96, Elias VG19-04: „Unten den Blog, das macht dann die SEO Session.“ und zu Österreich „Jetzt nur noch das mit Halal und so, ne? …
+          Also wir dürfen es nicht nachmachen von Finanzfluss, aber relativ ähnliches Prinzip.“ Finanzfluss hat keinen Halal-Teil; hier steht unser
+          eigener, jeder Halal-Satz mit Beleg in src/data/halalDepotSaetze.ts. Zahlen nur aus den Daten der Tabelle. */}
+      <RH2 id="worauf-achten">Worauf achtest du als Muslim beim Depot?</RH2>
+      <RText>
+        Ein Depot ist nicht von sich aus halal. Bevor es um Kosten geht, prüfst du vier Dinge: wo dein Geld liegt, was du
+        kaufst, ob du Kredit nimmst und welche Produkte du meidest.
+      </RText>
+      <RH3 id="ohne-zinsen">Liegt dein Geld ohne Zinsen?</RH3>
+      <RText>
+        {ZINS_RIBA} {ZINS_SPENDEN}
+      </RText>
+      <RText>
+        {depotOhneZinsen} der {depotAnzahl} Depots in unserem Vergleich kannst du ohne Zinsen nutzen. Zahlt ein Broker Zinsen nur,
+        wenn du sie selbst einschaltest, ist das bei uns kein Minuspunkt. Du schaltest sie einfach nicht ein.
+      </RText>
+      <RH3 id="was-du-kaufst">Was kaufst du im Depot?</RH3>
+      <RText>{KAUF_GESCHAEFT}</RText>
+      <RText>{KAUF_FINANZEN}</RText>
+      <RText>
+        Am einfachsten ist ein Halal-ETF. Dort hat ein Scharia-Gremium die Firmen schon geprüft, du kaufst mit einem Klick viele
+        auf einmal. Wie du eine einzelne Aktie selbst prüfst, steht im Beitrag{" "}
+        <Link to="/blog/sind-aktien-haram" className="font-semibold text-primary hover:underline">
+          Sind Aktien haram?
+        </Link>
+        .
+      </RText>
+      <RH3 id="kein-kredit">Kein Kredit vom Broker</RH3>
+      <RText>{KREDIT_MARGIN}</RText>
+      <RText>
+        Richtet ein Broker so einen Kredit schon bei der Eröffnung ein, steht das unten beim Broker. Dort steht auch, wie du ihn
+        abschaltest.
+      </RText>
+      <RH3 id="keine-derivate">Finger weg von Optionen und Futures</RH3>
+      <RText>{DERIVATE}</RText>
 
       <RH2 id="broker-vergleich">Broker-Vergleich: Welcher Broker passt zu Muslimen?</RH2>
       <RText>
@@ -190,7 +228,8 @@ export const DepotRatgeber = ({
 
       {/* H9: wie Finanzfluss „Wie findest du das passende Depot?“. Die zwei Lesertypen nach Elias (Regelbuch vergleiche-und-rangfolge, Gilt, 07.11.:
           „Und es gibt halt entweder will einer einen simplen Broker haben.“). Zahlen aus den Daten, kein Platz, kein „das beste für dich“. */}
-      <RH2 id="passendes-depot">Wie findest du das passende Depot?</RH2>
+      {/* SEO96: Überschrift in eigenen Worten (vorher wortgleich Finanzfluss, Elias VG19-04 „nicht nachmachen“). */}
+      <RH2 id="passendes-depot">Welches Depot passt zu dir?</RH2>
       <RText>
         Das passende Depot hängt davon ab, was du kaufen willst und wie oft. Die meisten Leser gehören zu einem von zwei
         Typen.

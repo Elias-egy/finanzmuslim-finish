@@ -50,7 +50,7 @@ const SEITEN = [
     Seite: VergleichDepot,
     pfad: "/vergleich/depot",
     min: 2600,
-    pflicht: ["Was ist ein Depot?", "Wie findest du das passende Depot?", "Filialbank, Direktbank oder Neobroker?", "kündigen", "Wo kannst du Halal-ETFs, Sukuk und Gold kaufen?"],
+    pflicht: ["Was ist ein Depot?", "Welches Depot passt zu dir?", "Worauf achtest du als Muslim beim Depot?", "Filialbank, Direktbank oder Neobroker?", "kündigen", "Wo kannst du Halal-ETFs, Sukuk und Gold kaufen?"],
     zweiteH2: "Was ist ein Depot?",
   },
   {

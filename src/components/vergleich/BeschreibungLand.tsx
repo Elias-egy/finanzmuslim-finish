@@ -5,6 +5,7 @@ import { RH3, RHinweis, RListe, RTabelle, RText } from "./VergleichsRatgeber";
 import { landFreigegeben, landSchluessel, landVergleich, type LandSchluessel, type LandVergleich } from "@/data/land";
 import { anzahlOhneZinsen, type RohAnbieter } from "@/data/vergleichHelfer";
 import { landPfad, type Land } from "@/lib/land";
+import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
 
 /**
  * Beschreibungsblock unter den Länderversionen der Vergleiche (SEO93, h10, 01.12.2026).
@@ -369,15 +370,20 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
           {/* Regelbuch woerter-und-ton, Gilt: „es ist egal, welche Aktien du wählst, wenn dein Broker nicht Halal ist, bringt es nichts.“ (27.10.)
               und „Die bekanntesten sind nicht die besten für Muslime“ (28.10.). „Ein Broker ist nicht von sich aus halal.“ wortgleich aus depotFragen. */}
           <RText>
-            Ein Broker ist nicht von sich aus halal. Es ist egal, welche Aktien du wählst. Wenn dein Broker nicht halal ist, bringt es
-            nichts.
+            Ein Broker ist nicht von sich aus halal. Auch die besten Halal-Aktien bringen dir nichts, wenn dein Broker nicht halal ist.
           </RText>
+          {/* SEO96, Elias VG19-04 zu Österreich: „Jetzt nur noch das mit Halal und so, ne?“ Halal-Teil stärker, Sätze mit Beleg aus
+              src/data/halalDepotSaetze.ts (dieselben wie unter dem deutschen Depot-Vergleich). */}
           <RText>
-            Die bekanntesten Broker sind nicht die besten für Muslime. Für dich zählen zwei Fragen, bevor es um die Kosten geht.
+            Die bekanntesten Broker sind nicht die besten für Muslime. Bevor es um Kosten geht, prüfst du vier Dinge: wo dein Geld liegt,
+            was du kaufst, ob du Kredit nimmst und welche Produkte du meidest.
           </RText>
           <RH3>Liegt dein Geld ohne Zinsen?</RH3>
           <RText>
-            {RIBA_SATZ} Darum schauen wir zuerst auf dein Verrechnungskonto. {vonAllen(oz, n, "Depots")} kannst du hier ohne Zinsen nutzen.
+            {ZINS_RIBA} {ZINS_SPENDEN}
+          </RText>
+          <RText>
+            Darum schauen wir zuerst auf dein Verrechnungskonto. {vonAllen(oz, n, "Depots")} kannst du hier ohne Zinsen nutzen.
           </RText>
           {/* Regelbuch vergleiche-und-rangfolge, Gilt (30.11.): Zins nur nach Aktivierung ist „top, kein Minuspunkt“. */}
           <RText>
@@ -403,8 +409,17 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
               .
             </RText>
           )}
+          <RH3>Was kaufst du im Depot?</RH3>
+          <RText>{KAUF_GESCHAEFT}</RText>
+          <RText>{KAUF_FINANZEN}</RText>
+          <RText>
+            Am einfachsten ist ein Halal-ETF. Dort hat ein Scharia-Gremium die Firmen schon geprüft, du kaufst mit einem Klick viele auf
+            einmal.
+          </RText>
           <RH3>Kein Kredit vom Broker</RH3>
-          <RText>Manche Broker räumen dir einen Kredit auf dein Depot ein. Lehne Zinsen und Kredit ab, wo der Broker sie anbietet.</RText>
+          <RText>{KREDIT_MARGIN} Lehne Zinsen und Kredit ab, wo der Broker sie anbietet.</RText>
+          <RH3>Finger weg von Optionen und Futures</RH3>
+          <RText>{DERIVATE}</RText>
         </>
       ),
     },
