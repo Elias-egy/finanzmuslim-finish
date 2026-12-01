@@ -94,7 +94,7 @@ export const depotWerteVon = (spalte: VergleichsSpalte): DepotWerte => ({
   zinsfrei: spalte.werte.zinsfreiAbStart?.status,
   halalEtfsFonds: spalte.werte.halalEtfsFonds?.text,
   halalSukuk: spalte.werte.halalSukuk?.text,
-  depotgebuehr: spalte.werte.depotgebuehr?.text,
+  depotgebuehr: spalte.werte.depotgebuehr?.kurz ?? spalte.werte.depotgebuehr?.text,
   orderkosten: spalte.werte.orderkosten?.kurz ?? spalte.werte.orderkosten?.text,
   anbieterId: spalte.id,
 });

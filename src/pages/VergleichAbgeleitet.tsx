@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { VergleichsSeite } from "@/components/vergleich/VergleichsSeite";
 import { DEPOT_ZEILEN, DEPOT_FINANZ_MAX } from "@/data/brokerVergleich";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
-import { ReihenfolgeGeaendert } from "@/components/vergleich/VergleichsBausteine";
 import { juengsterStand } from "@/lib/juengsterStand";
 import { etfSparplanDepots } from "@/data/abgeleiteteVergleiche";
 import type { VergleichsZeile } from "@/components/vergleich/vergleichTypen";
@@ -82,7 +81,6 @@ export const VergleichEtfSparplan = () => (
       </>
     }
     depot
-    vorneweg={<ReihenfolgeGeaendert />}
     zeilen={mitVorn(DEPOT_ZEILEN, ["halalEtfsFonds", "etfSparplanKosten", "sparrate"])}
     anbieter={etfSparplanDepots}
     sortiertNach={<ReihenfolgeSatz was="Depot" />}

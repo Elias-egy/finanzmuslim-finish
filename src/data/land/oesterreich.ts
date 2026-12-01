@@ -12,16 +12,28 @@
 import { leereListe, type LandDaten } from "./typen";
 
 /**
- * VG13 (26.11.2026): Halal-ETFs nach justETF Österreich (Vertriebszulassung je ISIN): World Islamic, Invesco Dow Jones
- * Islamic, Invesco MSCI ACWI Islamic, Saturna Al-Kawthar; nicht zugelassen: iShares USA und EM Islamic, alle HSBC. Prüfung 2
- * (23.11.2026) zählte nur IE00B27YCN58. Dazu iShares USD Sukuk IE000929U2U9 (BlackRock Österreich „Zum Vertrieb zugelassen“), Royal Mint Physical
- * Gold ETC XS2115336336 (HANetf, Registrations „Austria“). Die Seite zeigt den Namen statt „1 von 1“.
+ * VG19 (01.12.2026, Elias: „Mach doch wie in DE-Vergleich. 11 von 12 … 2 von 3, 7 von 7 … und mach mal anständige Recherche.“): Die Seite zeigt
+ * wie Deutschland Zähler „x von y“, nicht mehr den Namen des einen Papiers. Das Papier-Universum für Österreich nach der Recherche vom
+ * 01.12.2026 (Vault data/vergleiche-ausbau/vg19/at-depot-recherche.md): sechs ETFs und Fonds (die vier Halal-ETFs mit Vertriebszulassung
+ * laut justETF, dazu Comgest Growth Europe S und Franklin Shariah Technology Fund laut FMA-Register), ein Sukuk (iShares USD Sukuk), acht
+ * Edelmetall-ETCs (die sieben Gold- und Silber-ETCs der deutschen Liste und der Royal Mint Gold). Nicht zugelassen in Österreich laut FMA-Register
+ * und justETF Österreich: iShares MSCI USA und EM Islamic, alle vier HSBC Islamic, Xtrackers II Salam Sukuk. Nenner: `anteilN` unten (6, 1, 8).
+ * Die Belege jeder Zelle stehen in `quellen`; ein Papier ohne Beleg des Anbieters steht dort als „Offen“ und zählt nicht.
  */
-const ANLAGEN_ANZEIGE = {
-  halalEtfsFonds: { "4 von 4": "Alle 4 Halal-ETFs", "3 von 4": "3 Halal-ETFs", "2 von 4": "2 Halal-ETFs", "1 von 4": "World Islamic" },
-  halalSukuk: { "1 von 1": "USD Sukuk", "0 von 1": "nicht kaufbar" },
-  halalEdelmetalle: { "1 von 1": "Royal Mint Gold" },
-};
+const FMA_REGISTER = "FMA-Register (Fondssuche ausländische OGAW nach § 140 InvFG, abgefragt am 01.12.2026)";
+const AT_ETF_UNIVERSUM =
+  `In Österreich gezählt werden die sechs Halal-ETFs und Fonds mit Zulassung für Österreich laut ${FMA_REGISTER}: iShares MSCI World Islamic (IE00B27YCN58), ` +
+  "Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), HANetf Saturna Al-Kawthar (IE00BMYMHS24), " +
+  "Comgest Growth Europe S (IE00B4ZJ4634) und Franklin Shariah Technology Fund (LU2458330086). " +
+  "Nicht zugelassen laut FMA-Register und justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs.";
+const AT_SUKUK_UNIVERSUM =
+  `In Österreich gezählt wird der iShares USD Sukuk (IE000929U2U9): ${FMA_REGISTER}, iShares II plc, seit 18.12.2023, und BlackRock Österreich „Zum Vertrieb zugelassen“. ` +
+  "Nicht zugelassen laut FMA-Register: Xtrackers II Salam USD Global Aggregate Sukuk. Der BNP Paribas Islamic Fund Hilal Income zählt nicht, die Zulassung seines Teilfonds in Österreich ist offen.";
+const AT_METALL_UNIVERSUM =
+  "In Österreich gezählt werden die acht Edelmetall-ETCs, die ihr Emittent für Österreich nennt: Invesco Physical Gold (IE00B579F325) und Silver (IE00B43VDT70), Prospekt der Invesco Physical Markets plc vom 04.06.2026 " +
+  "(Billigung an die zuständigen Behörden gemeldet, Österreich genannt); WisdomTree Physical Gold (JE00B1VS3770), Core Physical Gold (JE00BN2CJ301), Physical Swiss Gold (JE00B588CD74), Physical Silver (JE00B1VS3333) " +
+  "und Core Physical Silver (JE00BQRFDY49), Prospekt der WisdomTree Metal Securities Ltd vom 06.03.2026 (Zertifikat an die Österreichische Finanzmarktaufsicht, öffentliches Angebot in Österreich); " +
+  "Royal Mint Physical Gold ETC (XS2115336336), HANetf, Registrations „Austria“. ETCs sind keine OGAW und stehen nicht im FMA-Register.";
 
 /**
  * VG16 Rangfolge (30.11.2026, Elias: erst alle Anbieter geordnet und begründet, ohne auf Geld zu achten, damit die Reihenfolge
@@ -37,20 +49,22 @@ const ANLAGEN_ANZEIGE = {
  * 3a. VG18 (01.12.2026, Elias: „Wir wollen die ersten 1-2 Plätze auf jeden Fall als Link haben.“): Auch Platz 2 trägt einen Link, wenn es einen gibt
  *    (Zins belegt aus oder abschaltbar, keine rote Grundlage); `festeOrdnung` holt ihn nach vorn, alle anderen bleiben nach Note. Wo kein zweiter Link
  *    besteht (Sparplan, Krypto), bleibt Platz 2 nach Note, bis eine Zusage kommt. Bitpanda Krypto steht nicht mehr auf der Seite (`zurueckgestellt.ts`).
+ * 3b. VG19 (01.12.2026, Elias: „Trade Republic auf 2“, Vault raw/2026-12-01-elias-vg19-02-tr-platz-2-at-fq-neu-beantragen.md): Im Depot, im Gold und im
+ *    ETF-Sparplan steht Trade Republic auf Platz 2, auch ohne eigenen Link (Impact in Prüfung, FinanceQuality neu beantragt). Platz 1 bleibt Traders Place, alle
+ *    anderen stehen nach Note; die DKB ist nicht mehr auf 2 gezwungen. Die Ausnahme steht in `landRangfolge.ts` (`PLATZ_ZWEI_OHNE_LINK_AT`).
  * 4. Automatisch verzinste Anbieter stehen nicht auf der Seite (Erste Bank, `zurueckgestellt.ts`), 0,000 % im Preisblatt und
  *    Zins nur nach Aktivierung (Trade Republic, Trading 212) zählen als ohne Zinsen.
  */
 export const OESTERREICH: LandDaten = {
   "depot": {
     entwurf: false,
-    stand: "30.11.2026",
-    quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026; eigene Halal-Prüfung mit Anbieter-Belegen. Traders Place, Smartbroker+ und DKB: Belege des deutschen Vergleichs, dasselbe Depot. Kaufbare Halal-ETFs bei Trade Republic, Trading 212, Bitpanda und N26: justETF Österreich, Stand 11/2026. Trading 212, Bitpanda, N26 und easybank: Zeilen aus dem Finanzfluss-Vergleich Österreich, Preise von N26 und easybank aus ihren eigenen Preisblättern. Bank Direkt und Börse Live (beide Raiffeisenlandesbank Oberösterreich): Konditionen der Bank, Stand Oktober 2026. DADAT: Zins und Papiere schriftlich von der Bank (Mail vom 27.11.2026). Was ein Anbieter nicht belegt, steht als offen.",
+    stand: "01.12.2026",
+    quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026; eigene Halal-Prüfung mit Anbieter-Belegen. Traders Place, Smartbroker+ und DKB: Belege des deutschen Vergleichs, dasselbe Depot. Zulassung der Halal-Anlagen in Österreich: FMA-Register (Fondssuche ausländische OGAW, abgefragt am 01.12.2026) und die Prospekte der ETC-Emittenten Invesco und WisdomTree, Royal Mint laut HANetf. Kaufbar: Trade Republic nach seiner Liste „Handelsuniversum Österreich“, Trading 212 nach seiner Instrumentenliste, Smartbroker+ nach seiner Wertpapier-Schnittstelle, flatex nach dem flatex.at Fondsfinder (alle 01.12.2026), Bitpanda, Scalable und die DKB nach justETF und Finanzfluss (Portal-Belege), N26 und Traders Place nach den Belegen des deutschen Vergleichs. Trading 212, Bitpanda, N26 und easybank: Zeilen aus dem Finanzfluss-Vergleich Österreich, Preise von N26 und easybank aus ihren eigenen Preisblättern. Bank Direkt und Börse Live (beide Raiffeisenlandesbank Oberösterreich): Konditionen der Bank, Stand Oktober 2026. DADAT: Zins und Papiere schriftlich von der Bank (Mail vom 27.11.2026). Was ein Anbieter nicht belegt, steht als offen.",
     /* Prüfung 2 (S-2): ein Satz, er steht am Handy unter der Liste. */
     einleitung: ["Hier stehen Depots, die du mit Wohnsitz in Österreich eröffnen kannst. Steuereinfach heißt: Die Bank führt die KESt für dich ab."],
-    kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Ein Ja steht nur mit Beleg des Anbieters. Fehlt der Beleg, steht Offen und wir fragen nach."}, {"titel": "Halal-Anlagen für Österreich", "text": "Kannst du dort die vier Halal-ETFs kaufen, die in Österreich zugelassen sind, dazu den iShares USD Sukuk und den Royal Mint Gold-ETC? Gezählt wird nur, was in Österreich zum Vertrieb zugelassen ist."}],
-    reihenfolge: ["trade-republic-depot-at", "traders-place-depot-at", "smartbroker-plus-depot-at", "scalable-capital-depot-at", "dkb-depot-at", "flatex-depot-at", "bitpanda-depot-at", "trading-212-depot-at", "dadat-depot-at", "n26-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at", "erste-bank-selfinvest-depot-at"],
-    anteilN: {"halalEtfsFonds": 4, "halalSukuk": 1, "halalEdelmetalle": 1},
-    anzeige: ANLAGEN_ANZEIGE,
+    kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Ein Ja steht nur mit Beleg des Anbieters. Fehlt der Beleg, steht Offen und wir fragen nach."}, {"titel": "Halal-Anlagen für Österreich", "text": "Kannst du dort die sechs Halal-ETFs und Fonds, den Sukuk-ETF und die acht Edelmetall-ETCs kaufen, die in Österreich zugelassen sind? Gezählt wird nur, was in Österreich zum Vertrieb zugelassen ist."}],
+    reihenfolge: ["traders-place-depot-at", "trade-republic-depot-at", "smartbroker-plus-depot-at", "scalable-capital-depot-at", "trading-212-depot-at", "bitpanda-depot-at", "dkb-depot-at", "flatex-depot-at", "n26-depot-at", "dadat-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at", "erste-bank-selfinvest-depot-at"],
+    anteilN: {"halalEtfsFonds": 6, "halalSukuk": 1, "halalEdelmetalle": 8},
     seoText: "Welches Depot ist halal? {anzahl} Depots für Österreich im Vergleich: ohne Zinsen nutzbar, steuereinfach mit KESt, und welche Halal-ETFs, Sukuk und Gold-ETCs dort kaufbar sind.",
     anbieter: [
       {
@@ -62,9 +76,9 @@ export const OESTERREICH: LandDaten = {
         "link": "/out/flatex-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "2 von 4",
+          "halalEtfsFonds": "5 von 6",
           "halalSukuk": null,
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "1 von 8",
           "depotgebuehr": "0 €, exkl. Verwahrgebühr für Xetra-Gold, ADRs, GDRs",
           "orderkosten": "5,90 € bis 3.500 € Ordervolumen (Wien und Deutschland)",
           "etfSparplanKosten": "1,50 € je Ausführung, über 700 Premium-Sparpläne 0 € zzgl. marktüblicher Spreads, Zuwendungen und Produktkosten",
@@ -127,14 +141,19 @@ export const OESTERREICH: LandDaten = {
             "hinweis": "flatex.at, Preise: Sparplan 1,50 € je Ausführung, über 700 Premium-Sparpläne ohne Ausführungsgebühr."
           },
           "halalEtfsFonds": {
-            "url": "https://www.broker-test.at/depot/flatex/",
-            "stand": "18.09.2025",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. broker-test.at, Antwort des Autors vom 18.09.2025 zu flatex Österreich: „IE00B27YCN58 | IE00BMYMHS24 Den ersten ETF gibt es auch als Sparplan, den zweiten ETF leider nur als Kauf über den Handelsplatz.“ In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+            "url": "https://www.flatex.at/produkte-handel/produkte/etfs/ergebnisse/?tx_ftfondssearch_search%5Bisin%5D=IE00B27YCN58&tx_ftfondssearch_search%5Bcategory%5D=-1",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S, Franklin Shariah Technology Fund. Offen: Invesco MSCI ACWI Islamic. flatex.at Fondsfinder, je ISIN abgefragt am 01.12.2026: iShares MSCI World Islamic, Invesco Dow Jones Islamic, Saturna, Comgest und Franklin mit „Sparplanfähig: Ja“. Invesco MSCI ACWI Islamic: kein Ergebnis, der Fondsfinder führt aber nur Fonds und ETFs und ist kein Beweis gegen einen Börsenkauf, deshalb offen. Den Ausgabeaufschlag der beiden Fonds belegt flatex für Österreich nicht, sie zählen darum in der Note wie bei vollem Aufschlag halb. " + AT_ETF_UNIVERSUM
+          },
+          "halalSukuk": {
+            "url": "https://www.flatex.at/produkte-handel/produkte/etfs/ergebnisse/?tx_ftfondssearch_search%5Bisin%5D=IE000929U2U9&tx_ftfondssearch_search%5Bcategory%5D=-1",
+            "stand": "01.12.2026",
+            "hinweis": "Offen: iShares USD Sukuk. flatex.at Fondsfinder, abgefragt am 01.12.2026: kein Ergebnis. Das zeigt nur, dass der Fonds nicht in der Fondssuche steht; ob flatex Österreich den Börsenkauf anbietet, ist offen. Die Bestätigung für flatex Deutschland gilt laut flatex nur für Deutschland (07.10.2026). " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
             "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
             "stand": "25.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Finanzfluss Informer, gelesen am 25.11.2026: „Den HANetf The Royal Mint Physical Gold ETC Securities kannst du bei 1822direkt, Bitpanda, Consorsbank, DKB, Flatex, Flatex AT, Freedom24, N26, S Broker, Scalable Capital, Trade Republic, Trading 212 und comdirect mit einem Sparplan besparen.“ Flatex AT steht dort als eigener Broker neben Flatex. Wer das Papier im Sparplan führt, verkauft es auch einzeln. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC. Offen: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver. Royal Mint: Finanzfluss Informer, gelesen am 25.11.2026: „Flatex AT“ steht dort als eigener Broker neben Flatex. Die sieben Invesco- und WisdomTree-ETCs: Der flatex.at Fondsfinder (abgefragt am 01.12.2026) führt nur Fonds und ETFs, ein Beleg für Österreich fehlt, deshalb offen. Der deutsche Beleg gilt für Österreich nicht automatisch. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -153,7 +172,7 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 2,
+          "halalEtfsFonds": 4,
           "halalEdelmetalle": 1
         }
       },
@@ -165,9 +184,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "traders-place",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "4 von 4",
+          "halalEtfsFonds": "5 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0€",
           "orderkosten": "0,95€ je Order unter 500€, ab 500€: 0€",
           "etfSparplanKosten": "0€ bei Amundi, DWS, DJE, Xtrackers, iShares und Vanguard, sonst 0,50€",
@@ -212,17 +231,17 @@ export const OESTERREICH: LandDaten = {
           "halalEtfsFonds": {
             "url": "https://www.tradersplace.de/wertpapiersuche",
             "stand": "16.10.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot). In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S. Nicht im Angebot: Franklin Shariah Technology Fund. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot), Beleg vom 16.10.2026. Der Franklin Shariah Technology Fund steht dort nicht im Angebot. Die Suche am 01.12.2026 lädt ihre Ergebnisse per Skript und konnte deshalb nicht neu abgefragt werden. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
             "url": "https://www.tradersplace.de/wertpapiersuche",
             "stand": "16.10.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot). In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
+            "hinweis": "Kaufbar: iShares USD Sukuk. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot), Beleg vom 16.10.2026. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
             "url": "https://www.tradersplace.de/wertpapiersuche",
             "stand": "04.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot). In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot), Belege vom 16.10.2026 und, für den Royal Mint, vom 04.11.2026. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -241,9 +260,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 4,
+          "halalEtfsFonds": 5,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         },
         "link": "/out/traders-place-at"
       },
@@ -255,9 +274,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "smartbroker",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "4 von 4",
+          "halalEtfsFonds": "6 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0€",
           "orderkosten": "1€ je Order unter 500€, ab 500€: 0€",
           "etfSparplanKosten": "0€",
@@ -295,19 +314,19 @@ export const OESTERREICH: LandDaten = {
             "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
           },
           "halalEtfsFonds": {
-            "url": "https://www.smartbrokerplus.de/",
-            "stand": "21.10.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Smartbroker+ (deutscher Vergleich, dasselbe Depot). In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+            "url": "https://www.smartbrokerplus.de/api/data/tradeable-assets/?q=IE00B27YCN58",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S, Franklin Shariah Technology Fund. Smartbroker+, Wertpapier-Schnittstelle je ISIN abgefragt am 01.12.2026: Alle sechs sind handelbar. Smartbroker+ führt keine eigene Österreich-Liste, es gilt die deutsche Plattform, die Kunden aus Österreich aufnimmt. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
             "url": "https://www.smartbrokerplus.de/api/data/tradeable-assets/?q=IE000929U2U9",
-            "stand": "25.09.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). Smartbroker+ Wertpapierliste (deutscher Vergleich, dasselbe Depot). In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. Smartbroker+, Wertpapier-Schnittstelle je ISIN abgefragt am 01.12.2026: handelbar. Deutsche Plattform, die Kunden aus Österreich aufnimmt. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
-            "url": "https://www.smartbrokerplus.de/api/data/tradeable-assets/?q=XS2115336336",
-            "stand": "04.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Smartbroker+ Wertpapierliste (deutscher Vergleich, dasselbe Depot). In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+            "url": "https://www.smartbrokerplus.de/api/data/tradeable-assets/?q=IE00B579F325",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. Smartbroker+, Wertpapier-Schnittstelle je ISIN abgefragt am 01.12.2026: Alle acht sind handelbar. Deutsche Plattform, die Kunden aus Österreich aufnimmt. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -326,9 +345,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 4,
+          "halalEtfsFonds": 6,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -339,9 +358,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "trade-republic",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "4 von 4",
+          "halalEtfsFonds": "4 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "1 € (Wiener Börse 2 €)",
           "etfSparplanKosten": "0 €",
@@ -404,19 +423,19 @@ export const OESTERREICH: LandDaten = {
             "hinweis": "Trade Republic Österreich, Zinsseite: „Aktiviere die Zinsfunktion in der App und erhalte Zinsen auf dein gesamtes Cash.“ und „Ja, du kannst die Zinsen in der App deaktivieren“. Zinsen laufen also erst nach eigener Aktivierung. Anbieter: „Trade Republic Bank GmbH, Branch Austria, Kärntner Ring 5-7, 1010 Wien“."
           },
           "halalEtfsFonds": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Trade Republic bei allen vier (IE00B27YCN58, IE000LFC57H7, IE000UOXRAM8, IE00BMYMHS24). In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+            "url": "https://assets.traderepublic.com/assets/files/AT/Instrument_Universe_AT_de.pdf",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. Nicht im Angebot: Comgest Growth Europe S, Franklin Shariah Technology Fund. Trade Republic, eigene Liste „Handelsuniversum Österreich“ (PDF, abgerufen am 01.12.2026), jede ISIN in der Liste gesucht. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht darin. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Trade Republic. In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
+            "url": "https://assets.traderepublic.com/assets/files/AT/Instrument_Universe_AT_de.pdf",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. Trade Republic, eigene Liste „Handelsuniversum Österreich“ (PDF, abgerufen am 01.12.2026), jede ISIN in der Liste gesucht. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht darin. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Trade Republic. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+            "url": "https://assets.traderepublic.com/assets/files/AT/Instrument_Universe_AT_de.pdf",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. Trade Republic, eigene Liste „Handelsuniversum Österreich“ (PDF, abgerufen am 01.12.2026), jede ISIN in der Liste gesucht. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht darin. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -437,7 +456,7 @@ export const OESTERREICH: LandDaten = {
         "halalAnlagenPunkte": {
           "halalEtfsFonds": 4,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -448,9 +467,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "dkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "3 von 4",
+          "halalEtfsFonds": "3 von 6",
           "halalSukuk": null,
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "7 von 8",
           "depotgebuehr": "0€",
           "orderkosten": "10€",
           "etfSparplanKosten": "1,50€",
@@ -480,12 +499,17 @@ export const OESTERREICH: LandDaten = {
           "halalEtfsFonds": {
             "url": "https://www.finanzfluss.de/informer/etf/ie00b27ycn58/",
             "stand": "07.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Laut deutschem Vergleich kaufbar, dasselbe Depot; Invesco MSCI ACWI Islamic bei der DKB noch nicht bestätigt. In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Offen: Invesco MSCI ACWI Islamic, Comgest Growth Europe S, Franklin Shariah Technology Fund. Finanzfluss Informer je ISIN, gelesen am 07.11.2026 (Portal-Beleg, deutscher Vergleich, dasselbe Depot; DKB nimmt laut Programmbeschreibung Kunden mit Wohnsitz Österreich). Invesco MSCI ACWI Islamic, Comgest und Franklin nennt der Informer nicht, ein Beleg der DKB fehlt, deshalb offen. " + AT_ETF_UNIVERSUM
+          },
+          "halalSukuk": {
+            "url": "https://www.finanzfluss.de/informer/etf/ie000929u2u9/",
+            "stand": "07.11.2026",
+            "hinweis": "Offen: iShares USD Sukuk. Finanzfluss Informer nennt die DKB beim iShares USD Sukuk nicht, ein Beleg der DKB fehlt, deshalb offen. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
-            "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
+            "url": "https://www.finanzfluss.de/informer/etf/ie00b43vdt70/",
             "stand": "07.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Finanzfluss Informer nennt die DKB (deutscher Vergleich, dasselbe Depot). In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+            "hinweis": "Kaufbar: Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. Offen: Invesco Physical Gold. Finanzfluss Informer je ISIN, gelesen am 07.11.2026 (Portal-Beleg, deutscher Vergleich, dasselbe Depot). Invesco Physical Gold nennt der Informer bei der DKB nicht, ein Beleg der DKB fehlt, deshalb offen. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -505,7 +529,7 @@ export const OESTERREICH: LandDaten = {
         },
         "halalAnlagenPunkte": {
           "halalEtfsFonds": 3,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 7
         },
         "link": "/out/dkb-depot-at"
       },
@@ -517,9 +541,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "scalable-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "3 von 4",
+          "halalEtfsFonds": "3 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "0,99 € (gettex), Xetra 1,99 €",
           "etfSparplanKosten": "0 €",
@@ -576,25 +600,25 @@ export const OESTERREICH: LandDaten = {
             "stand": "23.11.2026",
             "hinweis": "Scalable Capital Österreich, Trading-Gebühren: 0,99 € je Order über gettex, Xetra 1,99 €."
           },
-          "halalEtfsFonds": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital bei IE00B27YCN58, IE000LFC57H7 und IE00BMYMHS24; beim Invesco Dow Jones Islamic nicht genannt. In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
-          },
-          "halalSukuk": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital. In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
-          },
-          "halalEdelmetalle": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
-          },
           "zinsfreiAbStart": {
             "url": "https://at.scalable.capital/country-annex-austria",
             "stand": "25.11.2026",
             "hinweis": "Länderanhang Österreich der Scalable Capital Bank GmbH Zweigniederlassung Österreich (Kundendokumente ab 20.11.2026), Preis- und Leistungsverzeichnis Österreich, Verzinsung von Guthaben: „Verrechnungskonten: 0,00 % p.a.“ Zinsübersicht Österreich (at.scalable.capital/zinsuebersicht, gelesen 25.11.2026): Verrechnungskonten „0 % p.a.“, mit und ohne PRIME+. Zinsen gibt es nur auf dem Tagesgeld, einem eigenen Konto (Hilfe Österreich, help.scalable.capital/de-AT, „Wie eröffne ich das Tagesgeldkonto?“): „Nach der Eröffnung erhält Ihr Tagesgeldkonto eine eigene IBAN.“ und für den Zins „müssen Sie Guthaben aktiv auf dieses Konto einzahlen“. Scalable Affiliate-Team, Mail vom 26.11.2026 auf unsere Frage zum Verrechnungskonto in Österreich: „der Mechanismus ist in allen Ländern gleich: Zinsen gibt es nur im separaten Tagesgeldkonto.“ Beleg ~/rebrand/data/vergleiche/belege/scalable/2026-11-26-2a27dea4.txt."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.justetf.com/at/scalable-capital-etp-universe.html",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. Offen: Invesco Dow Jones Islamic Global Developed Markets, Comgest Growth Europe S, Franklin Shariah Technology Fund. justETF Österreich, „Scalable Capital ETF Universum“ (Stand der Liste 30.11.2026, abgerufen am 01.12.2026). Invesco Dow Jones Islamic: Die deutsche Seite von Scalable nennt ihn (Beleg vom 15.09.2026), das Universum nicht, deshalb offen. Comgest und Franklin: Das Universum führt keine Fonds, ein Beleg von Scalable für Österreich fehlt. " + AT_ETF_UNIVERSUM
+          },
+          "halalSukuk": {
+            "url": "https://www.justetf.com/at/scalable-capital-etp-universe.html",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. justETF Österreich, „Scalable Capital ETF Universum“ (Stand der Liste 30.11.2026, abgerufen am 01.12.2026). " + AT_SUKUK_UNIVERSUM
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.justetf.com/at/scalable-capital-etp-universe.html",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. justETF Österreich, „Scalable Capital ETF Universum“ (Stand der Liste 30.11.2026, abgerufen am 01.12.2026): alle acht in der Liste. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -615,7 +639,7 @@ export const OESTERREICH: LandDaten = {
         "halalAnlagenPunkte": {
           "halalEtfsFonds": 3,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -626,9 +650,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "dadat",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "1 von 4",
+          "halalEtfsFonds": "1 von 6",
           "halalSukuk": "0 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "1 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "1,90 € + 0,1 % (Wiener Börse 3,90 € + 0,13 %)",
           "etfSparplanKosten": "0,75 €",
@@ -693,17 +717,17 @@ export const OESTERREICH: LandDaten = {
           "halalEtfsFonds": {
             "url": "https://www.dad.at/",
             "stand": "27.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic (IE00B27YCN58). DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762), Frage „Einmalkauf ja oder nein“: „IE00B27YCN58 – iShares MSCI World Islamic UCITS ETF: Ja“, „IE000LFC57H7 – Invesco MSCI ACWI Islamic M-Series UCITS ETF: Nein“. Invesco Dow Jones Islamic (IE000UOXRAM8) und Saturna Al-Kawthar (IE00BMYMHS24) sind nicht gefragt und zählen nicht. Gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich."
+            "hinweis": "Kaufbar: iShares MSCI World Islamic. Nicht im Angebot: Invesco MSCI ACWI Islamic. Offen: Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S, Franklin Shariah Technology Fund. DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): iShares MSCI World Islamic „Ja“, Invesco MSCI ACWI Islamic „Nein“. Die Mail fragte nur vier ISIN, die übrigen Papiere sind offen. Die öffentliche Sparplanliste (dad.at, abgerufen am 01.12.2026, 326 ISIN) enthält keines unserer Papiere: als Sparplan nein. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
             "url": "https://www.dad.at/",
             "stand": "27.11.2026",
-            "hinweis": "Nicht kaufbar. DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „IE000929U2U9 – iShares USD Sukuk UCITS ETF: Nein“."
+            "hinweis": "Nicht im Angebot: iShares USD Sukuk. DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „IE000929U2U9 – iShares USD Sukuk UCITS ETF: Nein“. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
             "url": "https://www.dad.at/",
             "stand": "27.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „XS2115336336 – Royal Mint Responsibly Sourced Physical Gold ETC: Ja“. In Österreich registriert laut HANetf (Registrations: Austria)."
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC. Offen: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver. DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „XS2115336336 – Royal Mint Responsibly Sourced Physical Gold ETC: Ja“. Die Mail fragte nur diese vier ISIN, die sieben Invesco- und WisdomTree-ETCs sind offen. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -798,6 +822,21 @@ export const OESTERREICH: LandDaten = {
             "url": "https://www.easybank.at/resource/blob/85454/c7d4ef0b47283c7f966292c3c97d9f22/easy-flat-wertpapierdepot-data.pdf",
             "stand": "23.11.2026",
             "hinweis": "easybank Konditionen easy Wertpapierdepot, gültig ab 10.11.2026: „easy Verrechnungskonto EUR (obligatorisch zum Depot) Grundzinssatz 0,00 % p.a., fix“."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.easybank.at/easybank/anlegen/sparplaene/etf-sparplan",
+            "stand": "01.12.2026",
+            "hinweis": "Offen: alle 6 Papiere. easybank, ETF-Sparplan-Seite: war am 01.12.2026 nicht erreichbar (Wartungsseite, HTTP 502). Anfrage an easybank offen. " + AT_ETF_UNIVERSUM
+          },
+          "halalSukuk": {
+            "url": "https://www.easybank.at/easybank/anlegen/sparplaene/etf-sparplan",
+            "stand": "01.12.2026",
+            "hinweis": "Offen: iShares USD Sukuk. easybank, ETF-Sparplan-Seite: war am 01.12.2026 nicht erreichbar (Wartungsseite, HTTP 502). Anfrage an easybank offen. " + AT_SUKUK_UNIVERSUM
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.easybank.at/easybank/anlegen/sparplaene/etf-sparplan",
+            "stand": "01.12.2026",
+            "hinweis": "Offen: alle 8 Papiere. easybank, ETF-Sparplan-Seite: war am 01.12.2026 nicht erreichbar (Wartungsseite, HTTP 502). Anfrage an easybank offen. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -825,9 +864,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "trading212",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "1 von 4",
+          "halalEtfsFonds": "4 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "0 € (Wiener Börse 0 €)",
           "etfSparplanKosten": "0 €",
@@ -890,19 +929,19 @@ export const OESTERREICH: LandDaten = {
             "hinweis": "Trading 212 Help Centre, „What is interest on cash“, gelesen am 25.11.2026: „You can disable it at any time via the 'Interest on cash' dashboard in your app“ und für das Einschalten „Tap the 'Enable' button.“ Für Trading 212 EU GmbH gilt „interest is paid on EUR balances up to €100,000 per account“. Zinsseite trading212.com/de/interest-on-cash, gelesen am 24.09.2026: „Wenn du Zinsen aktivierst, halten wir dein Guthaben bei unseren Partnerbanken und in qualifizierten Geldmarktfonds. Andernfalls halten wir es ausschließlich bei unseren Partnerbanken.“ Zinsen laufen also erst nach eigener Aktivierung."
           },
           "halalEtfsFonds": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Trading 212 mit 0,00 € je Sparrate und 0,00 € Depotgebühr, neben Scalable Capital, Trade Republic, Bitpanda, Smartbroker, N26 und flatex.at. In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+            "url": "https://www.trading212.com/de/trading-instruments/invest",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. Nicht im Angebot: Comgest Growth Europe S, Franklin Shariah Technology Fund. Trading 212, Liste „Alle Trading-Instrumente“, jede ISIN im Browser gesucht am 01.12.2026. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht in der Liste. Die Liste gilt für alle Trading-212-Gesellschaften, eine Länderspalte gibt es nicht. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). Trading 212, öffentliche Liste „Alle Trading-Instrumente“ (trading212.com/de/trading-instruments/invest, gelesen am 14.09.2026): „iShares $ Sukuk (Dist)“ ohne Ausschluss einer Gesellschaft, also auch für Kunden in Österreich. In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
+            "url": "https://www.trading212.com/de/trading-instruments/invest",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. Trading 212, Liste „Alle Trading-Instrumente“, jede ISIN im Browser gesucht am 01.12.2026. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht in der Liste. Die Liste gilt für alle Trading-212-Gesellschaften, eine Länderspalte gibt es nicht. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Trading 212 neben Scalable Capital, Trade Republic und Bitpanda. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+            "url": "https://www.trading212.com/de/trading-instruments/invest",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. Trading 212, Liste „Alle Trading-Instrumente“, jede ISIN im Browser gesucht am 01.12.2026. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht in der Liste. Die Liste gilt für alle Trading-212-Gesellschaften, eine Länderspalte gibt es nicht. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -921,9 +960,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 1,
+          "halalEtfsFonds": 4,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -934,9 +973,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "bitpanda",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "1 von 4",
+          "halalEtfsFonds": "3 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "1 €",
           "etfSparplanKosten": "0 €",
@@ -1000,18 +1039,18 @@ export const OESTERREICH: LandDaten = {
           },
           "halalEtfsFonds": {
             "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic (IE00B27YCN58): justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Bitpanda mit 0,00 € je Sparrate und 0,00 € Depotgebühr. Bitpanda selbst schreibt (bitpanda.com/en/stocks): „No, you trade real physical stocks and ETFs with full economic rights.“ und nennt die früheren derivatbasierten Papiere „Legacy Assets“. Gezählt wird nur der iShares MSCI World Islamic; die drei anderen Halal-ETFs sind bei Bitpanda nicht belegt."
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Nicht im Angebot: Comgest Growth Europe S, Franklin Shariah Technology Fund. Offen: Invesco MSCI ACWI Islamic. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), abgerufen am 01.12.2026; ein Portal-Beleg, Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App), Fonds führt Bitpanda laut broker-test.at nicht. Invesco MSCI ACWI Islamic steht in keiner Liste, offen. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9): justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Bitpanda neben Scalable Capital und Trade Republic. In Österreich zugelassen laut BlackRock Österreich. Bitpanda führt Aktien und ETFs als echte Wertpapiere (bitpanda.com/en/stocks: „No, you trade real physical stocks and ETFs with full economic rights.“)."
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), abgerufen am 01.12.2026; ein Portal-Beleg, Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App), Fonds führt Bitpanda laut broker-test.at nicht. Invesco MSCI ACWI Islamic steht in keiner Liste, offen. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336): justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Bitpanda neben Scalable Capital, Trade Republic und Trading 212. Bitpanda führt Aktien und ETFs als echte Wertpapiere (bitpanda.com/en/stocks: „No, you trade real physical stocks and ETFs with full economic rights.“). In Österreich registriert laut HANetf (Registrations: Austria)."
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), abgerufen am 01.12.2026; ein Portal-Beleg, Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App), Fonds führt Bitpanda laut broker-test.at nicht. Invesco MSCI ACWI Islamic steht in keiner Liste, offen. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -1030,9 +1069,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 1,
+          "halalEtfsFonds": 3,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -1043,9 +1082,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "n26",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "1 von 4",
-          "halalSukuk": null,
-          "halalEdelmetalle": null,
+          "halalEtfsFonds": "3 von 6",
+          "halalSukuk": "1 von 1",
+          "halalEdelmetalle": "3 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "0,90 €",
           "etfSparplanKosten": "0 €",
@@ -1108,19 +1147,19 @@ export const OESTERREICH: LandDaten = {
             "hinweis": "N26 Sparkonto-Seite, gelesen am 25.11.2026: „Dein Hauptkonto nutzt du für alltägliche Transaktionen und Zahlungen, dein Geld wird jedoch nicht verzinst.“ und „Die Zinsen werden nur auf dein Guthaben auf diesem separaten Tagesgeldkonto gezahlt.“ Das Anlagekonto für Aktien und ETFs steht in der App neben dem Hauptkonto (n26.com/de-at/aktien-und-etfs: „Finanzkonten für das Hauptkonto, Aktien und ETFs und Kryptowährungen“)."
           },
           "halalEtfsFonds": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: N26 mit 0,00 € je Sparrate und 0,00 € Depotgebühr, neben Scalable Capital, Trade Republic, Trading 212, Bitpanda, Smartbroker und flatex.at. In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+            "url": "https://n26.com/de-de/aktien-und-etfs",
+            "stand": "21.10.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Nicht im Angebot: Invesco MSCI ACWI Islamic, Comgest Growth Europe S, Franklin Shariah Technology Fund. N26 Aktien und ETFs (deutsche Seite, dasselbe Produkt), Beleg vom 21.10.2026; die Österreich-Seite lädt per Skript und war am 01.12.2026 nicht lesbar. Laut diesem Beleg stehen die genannten Papiere nicht im Angebot. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
-            "stand": "25.11.2026",
-            "hinweis": "Offen: iShares USD Sukuk (IE000929U2U9). justETF Österreich, Sparplan-Angebote für Österreich, gelesen am 25.11.2026: Die Tabelle nennt nur Scalable Capital, Trade Republic und Bitpanda, N26 steht nicht dabei. Frage an N26."
+            "url": "https://n26.com/de-de/aktien-und-etfs",
+            "stand": "21.10.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. N26 Aktien und ETFs (deutsche Seite, dasselbe Produkt), Beleg vom 21.10.2026. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
             "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
-            "stand": "25.11.2026",
-            "hinweis": "Offen: Royal Mint Physical Gold ETC (XS2115336336). Für Österreich nicht belegt: justETF Österreich (Sparplan-Angebote, gelesen am 25.11.2026) nennt für Österreich nur Scalable Capital, Trade Republic, Trading 212 und Bitpanda, nicht N26. Frage an N26."
+            "stand": "07.11.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, Royal Mint Physical Gold ETC. Nicht im Angebot: WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver. Invesco Physical Gold und Silver: N26 Aktien und ETFs (deutsche Seite), Beleg vom 21.10.2026. Royal Mint: Finanzfluss Informer, gelesen am 07.11.2026. Die fünf WisdomTree-ETCs stehen laut Beleg vom 21.10.2026 nicht im Angebot. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -1139,7 +1178,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 1
+          "halalEtfsFonds": 3,
+          "halalSukuk": 1,
+          "halalEdelmetalle": 3
         }
       },
       {
@@ -1321,18 +1362,18 @@ export const OESTERREICH: LandDaten = {
           },
           "halalEtfsFonds": {
             "url": "https://www.bankdirekt.at/de/produkte/vorsorgen/ETF-sparplan.html",
-            "stand": "25.11.2026",
-            "hinweis": "Offen: iShares MSCI World Islamic (IE00B27YCN58). Bank Direkt, ETF-Sparplan, gelesen am 25.11.2026: Die Liste „Sparplanfähige ETFs ab 25 Euro im Monat“ nennt 17 ETFs (unter anderem iShares MSCI ACWI, iShares Core MSCI World), aber keines unserer Papiere. Ob der Einmalkauf an der Börse möglich ist, steht nicht dabei. Frage an Bank Direkt."
+            "stand": "01.12.2026",
+            "hinweis": "Offen: alle 6 Papiere. Bank Direkt, ETF-Sparplan, abgerufen am 01.12.2026: Die Liste nennt 17 ETFs, keines unserer Papiere; eine öffentliche Wertpapiersuche für den Einmalkauf gibt es nicht. Antwort der Raiffeisenlandesbank Oberösterreich offen (Eingang bestätigt 26.11.2026). " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
             "url": "https://www.bankdirekt.at/de/produkte/vorsorgen/ETF-sparplan.html",
-            "stand": "25.11.2026",
-            "hinweis": "Offen: iShares USD Sukuk (IE000929U2U9). Bank Direkt, ETF-Sparplan, gelesen am 25.11.2026: Die Liste „Sparplanfähige ETFs ab 25 Euro im Monat“ nennt 17 ETFs (unter anderem iShares MSCI ACWI, iShares Core MSCI World), aber keines unserer Papiere. Ob der Einmalkauf an der Börse möglich ist, steht nicht dabei. Frage an Bank Direkt."
+            "stand": "01.12.2026",
+            "hinweis": "Offen: iShares USD Sukuk. Bank Direkt, ETF-Sparplan, abgerufen am 01.12.2026: Die Liste nennt 17 ETFs, keines unserer Papiere; eine öffentliche Wertpapiersuche für den Einmalkauf gibt es nicht. Antwort der Raiffeisenlandesbank Oberösterreich offen (Eingang bestätigt 26.11.2026). " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
             "url": "https://www.bankdirekt.at/de/produkte/vorsorgen/ETF-sparplan.html",
-            "stand": "25.11.2026",
-            "hinweis": "Offen: Royal Mint Physical Gold ETC (XS2115336336). Bank Direkt, ETF-Sparplan, gelesen am 25.11.2026: Die Liste „Sparplanfähige ETFs ab 25 Euro im Monat“ nennt 17 ETFs (unter anderem iShares MSCI ACWI, iShares Core MSCI World), aber keines unserer Papiere. Ob der Einmalkauf an der Börse möglich ist, steht nicht dabei. Frage an Bank Direkt."
+            "stand": "01.12.2026",
+            "hinweis": "Offen: alle 8 Papiere. Bank Direkt, ETF-Sparplan, abgerufen am 01.12.2026: Die Liste nennt 17 ETFs, keines unserer Papiere; eine öffentliche Wertpapiersuche für den Einmalkauf gibt es nicht. Antwort der Raiffeisenlandesbank Oberösterreich offen (Eingang bestätigt 26.11.2026). " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -1416,18 +1457,18 @@ export const OESTERREICH: LandDaten = {
           },
           "halalEtfsFonds": {
             "url": "https://www.boerse-live.at/de/anlegen-und-vorsorgen/sparplaene/ETF-sparplan.html",
-            "stand": "25.11.2026",
-            "hinweis": "Offen: iShares MSCI World Islamic (IE00B27YCN58). Börse Live, ETF-Sparplan, gelesen am 25.11.2026: Die Liste „Sparplanfähige ETFs ab 25 Euro im Monat“ nennt 17 ETFs, aber keines unserer Papiere. Ob der Einmalkauf an der Börse möglich ist, steht nicht dabei. Frage an Börse Live."
+            "stand": "01.12.2026",
+            "hinweis": "Offen: alle 6 Papiere. Börse Live, ETF-Sparplan, abgerufen am 01.12.2026: Die Liste nennt 17 ETFs, keines unserer Papiere; eine öffentliche Wertpapiersuche für den Einmalkauf gibt es nicht. Antwort der Raiffeisenlandesbank Oberösterreich offen (Eingang bestätigt 26.11.2026). " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
             "url": "https://www.boerse-live.at/de/anlegen-und-vorsorgen/sparplaene/ETF-sparplan.html",
-            "stand": "25.11.2026",
-            "hinweis": "Offen: iShares USD Sukuk (IE000929U2U9). Börse Live, ETF-Sparplan, gelesen am 25.11.2026: Die Liste „Sparplanfähige ETFs ab 25 Euro im Monat“ nennt 17 ETFs, aber keines unserer Papiere. Ob der Einmalkauf an der Börse möglich ist, steht nicht dabei. Frage an Börse Live."
+            "stand": "01.12.2026",
+            "hinweis": "Offen: iShares USD Sukuk. Börse Live, ETF-Sparplan, abgerufen am 01.12.2026: Die Liste nennt 17 ETFs, keines unserer Papiere; eine öffentliche Wertpapiersuche für den Einmalkauf gibt es nicht. Antwort der Raiffeisenlandesbank Oberösterreich offen (Eingang bestätigt 26.11.2026). " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
             "url": "https://www.boerse-live.at/de/anlegen-und-vorsorgen/sparplaene/ETF-sparplan.html",
-            "stand": "25.11.2026",
-            "hinweis": "Offen: Royal Mint Physical Gold ETC (XS2115336336). Börse Live, ETF-Sparplan, gelesen am 25.11.2026: Die Liste „Sparplanfähige ETFs ab 25 Euro im Monat“ nennt 17 ETFs, aber keines unserer Papiere. Ob der Einmalkauf an der Börse möglich ist, steht nicht dabei. Frage an Börse Live."
+            "stand": "01.12.2026",
+            "hinweis": "Offen: alle 8 Papiere. Börse Live, ETF-Sparplan, abgerufen am 01.12.2026: Die Liste nennt 17 ETFs, keines unserer Papiere; eine öffentliche Wertpapiersuche für den Einmalkauf gibt es nicht. Antwort der Raiffeisenlandesbank Oberösterreich offen (Eingang bestätigt 26.11.2026). " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -2939,15 +2980,14 @@ export const OESTERREICH: LandDaten = {
   },
   "edelmetalle": {
     entwurf: false,
-    stand: "30.11.2026",
-    quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026. Royal Mint Gold-ETC: in Österreich registriert laut HANetf, kaufbar laut justETF Österreich (Stand 11/2026) oder laut deutschem Vergleich bei demselben Depot. Eigene Halal-Prüfung mit Anbieter-Belegen.",
+    stand: "01.12.2026",
+    quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026. Royal Mint Gold-ETC: in Österreich registriert laut HANetf, kaufbar laut Liste des Anbieters, justETF Österreich oder laut deutschem Vergleich bei demselben Depot. Die sieben Edelmetall-ETCs von Invesco und WisdomTree: Österreich genannt in den Prospekten der Emittenten (04.06.2026 und 06.03.2026). Halal-ETFs und Fonds: Zulassung laut FMA-Register, abgefragt am 01.12.2026. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Depots, in denen du mit Wohnsitz in Österreich den Royal Mint Gold-ETC kaufen kannst. Hinter jedem Anteil liegt echtes Gold, Barren und Münzen lassen sich ausliefern.", "Wie Gewinne aus dem Gold-ETC in Österreich besteuert werden, klärst du am besten mit einem Steuerberater."],
-    reihenfolge: ["traders-place-depot-gold-at", "trade-republic-depot-gold-at", "scalable-capital-depot-gold-at", "smartbroker-plus-depot-gold-at", "flatex-depot-gold-at", "bitpanda-depot-gold-at", "dadat-depot-gold-at", "dkb-depot-gold-at", "trading-212-depot-gold-at"],
+    reihenfolge: ["traders-place-depot-gold-at", "trade-republic-depot-gold-at", "smartbroker-plus-depot-gold-at", "scalable-capital-depot-gold-at", "bitpanda-depot-gold-at", "trading-212-depot-gold-at", "dkb-depot-gold-at", "flatex-depot-gold-at", "dadat-depot-gold-at"],
     untertitel: "Welcher Broker passt, wenn du Gold islamkonform kaufen willst",
     seoText: "Wo kannst du Gold halal kaufen? {anzahl} Depots für Österreich im Vergleich: ohne Zinsen nutzbar, mit dem Royal Mint Gold-ETC und den Kosten pro Kauf.",
-    anteilN: {"halalEtfsFonds": 4, "halalSukuk": 1, "halalEdelmetalle": 1},
-    anzeige: ANLAGEN_ANZEIGE,
-    kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Nur solche Depots stehen in diesem Vergleich."}, {"titel": "Royal Mint kaufbar", "text": "Kannst du dort den Royal Mint Gold-ETC kaufen? Er ist in Österreich registriert, nur solche Depots stehen hier."}, {"titel": "Halal-Anlagen im selben Depot", "text": "Bekommst du im selben Depot auch Halal-ETFs und Sukuk, die in Österreich zugelassen sind? Gold gehört zum Anlegen, du brauchst dafür kein zweites Depot."}, {"titel": "Kosten pro Kauf", "text": "Was kostet dich ein Kauf? Es zählen Depotgebühr, Orderkosten, Handelsplätze, Steuerabführung, Service und App."}],
+    anteilN: {"halalEtfsFonds": 6, "halalSukuk": 1, "halalEdelmetalle": 8},
+    kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Nur solche Depots stehen in diesem Vergleich."}, {"titel": "Royal Mint kaufbar", "text": "Kannst du dort den Royal Mint Gold-ETC kaufen? Er ist in Österreich registriert, nur solche Depots stehen hier."}, {"titel": "Halal-Anlagen im selben Depot", "text": "Bekommst du im selben Depot auch Halal-ETFs und Fonds, den Sukuk-ETF und die weiteren Edelmetall-ETCs, die in Österreich zugelassen sind? Gold gehört zum Anlegen, du brauchst dafür kein zweites Depot."}, {"titel": "Kosten pro Kauf", "text": "Was kostet dich ein Kauf? Es zählen Depotgebühr, Orderkosten, Handelsplätze, Steuerabführung, Service und App."}],
     anbieter: [
       {
         "id": "traders-place-depot-gold-at",
@@ -2957,9 +2997,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "traders-place",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "4 von 4",
+          "halalEtfsFonds": "5 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0€",
           "orderkosten": "0,95€ je Order unter 500€, ab 500€: 0€",
           "etfSparplanKosten": "0€ bei Amundi, DWS, DJE, Xtrackers, iShares und Vanguard, sonst 0,50€",
@@ -3002,25 +3042,25 @@ export const OESTERREICH: LandDaten = {
             "stand": "23.11.2026",
             "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
           },
-          "halalEtfsFonds": {
-            "url": "https://www.tradersplace.de/wertpapiersuche",
-            "stand": "16.10.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot). In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
-          },
-          "halalSukuk": {
-            "url": "https://www.tradersplace.de/wertpapiersuche",
-            "stand": "16.10.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot). In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
-          },
-          "halalEdelmetalle": {
-            "url": "https://www.tradersplace.de/wertpapiersuche",
-            "stand": "04.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot). In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
-          },
           "royalMint": {
             "url": "https://www.tradersplace.de/wertpapiersuche",
             "stand": "04.11.2026",
             "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot). In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.tradersplace.de/wertpapiersuche",
+            "stand": "16.10.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S. Nicht im Angebot: Franklin Shariah Technology Fund. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot), Beleg vom 16.10.2026. Der Franklin Shariah Technology Fund steht dort nicht im Angebot. Die Suche am 01.12.2026 lädt ihre Ergebnisse per Skript und konnte deshalb nicht neu abgefragt werden. " + AT_ETF_UNIVERSUM
+          },
+          "halalSukuk": {
+            "url": "https://www.tradersplace.de/wertpapiersuche",
+            "stand": "16.10.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot), Beleg vom 16.10.2026. " + AT_SUKUK_UNIVERSUM
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.tradersplace.de/wertpapiersuche",
+            "stand": "04.11.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot), Belege vom 16.10.2026 und, für den Royal Mint, vom 04.11.2026. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -3039,9 +3079,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 4,
+          "halalEtfsFonds": 5,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         },
         "link": "/out/traders-place-at"
       },
@@ -3053,9 +3093,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "smartbroker",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "4 von 4",
+          "halalEtfsFonds": "6 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0€",
           "orderkosten": "1€ je Order unter 500€, ab 500€: 0€",
           "etfSparplanKosten": "0€",
@@ -3093,25 +3133,25 @@ export const OESTERREICH: LandDaten = {
             "stand": "23.11.2026",
             "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
           },
-          "halalEtfsFonds": {
-            "url": "https://www.smartbrokerplus.de/",
-            "stand": "21.10.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Smartbroker+ (deutscher Vergleich, dasselbe Depot). In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
-          },
-          "halalSukuk": {
-            "url": "https://www.smartbrokerplus.de/api/data/tradeable-assets/?q=IE000929U2U9",
-            "stand": "25.09.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). Smartbroker+ Wertpapierliste (deutscher Vergleich, dasselbe Depot). In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
-          },
-          "halalEdelmetalle": {
-            "url": "https://www.smartbrokerplus.de/api/data/tradeable-assets/?q=XS2115336336",
-            "stand": "04.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Smartbroker+ Wertpapierliste (deutscher Vergleich, dasselbe Depot). In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
-          },
           "royalMint": {
             "url": "https://www.smartbrokerplus.de/api/data/tradeable-assets/?q=XS2115336336",
             "stand": "04.11.2026",
             "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Smartbroker+ Wertpapierliste (deutscher Vergleich, dasselbe Depot). In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.smartbrokerplus.de/api/data/tradeable-assets/?q=IE00B27YCN58",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S, Franklin Shariah Technology Fund. Smartbroker+, Wertpapier-Schnittstelle je ISIN abgefragt am 01.12.2026: Alle sechs sind handelbar. Smartbroker+ führt keine eigene Österreich-Liste, es gilt die deutsche Plattform, die Kunden aus Österreich aufnimmt. " + AT_ETF_UNIVERSUM
+          },
+          "halalSukuk": {
+            "url": "https://www.smartbrokerplus.de/api/data/tradeable-assets/?q=IE000929U2U9",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. Smartbroker+, Wertpapier-Schnittstelle je ISIN abgefragt am 01.12.2026: handelbar. Deutsche Plattform, die Kunden aus Österreich aufnimmt. " + AT_SUKUK_UNIVERSUM
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.smartbrokerplus.de/api/data/tradeable-assets/?q=IE00B579F325",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. Smartbroker+, Wertpapier-Schnittstelle je ISIN abgefragt am 01.12.2026: Alle acht sind handelbar. Deutsche Plattform, die Kunden aus Österreich aufnimmt. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -3130,9 +3170,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 4,
+          "halalEtfsFonds": 6,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -3143,9 +3183,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "trade-republic",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "4 von 4",
+          "halalEtfsFonds": "4 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "1 € (Wiener Börse 2 €)",
           "etfSparplanKosten": "0 €",
@@ -3208,25 +3248,25 @@ export const OESTERREICH: LandDaten = {
             "stand": "23.11.2026",
             "hinweis": "Trade Republic Österreich, Zinsseite: „Aktiviere die Zinsfunktion in der App und erhalte Zinsen auf dein gesamtes Cash.“ und „Ja, du kannst die Zinsen in der App deaktivieren“. Zinsen laufen also erst nach eigener Aktivierung. Anbieter: „Trade Republic Bank GmbH, Branch Austria, Kärntner Ring 5-7, 1010 Wien“."
           },
-          "halalEtfsFonds": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Trade Republic bei allen vier (IE00B27YCN58, IE000LFC57H7, IE000UOXRAM8, IE00BMYMHS24). In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
-          },
-          "halalSukuk": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Trade Republic. In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
-          },
-          "halalEdelmetalle": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Trade Republic. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
-          },
           "royalMint": {
             "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
             "stand": "23.11.2026",
             "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Trade Republic. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+          },
+          "halalEtfsFonds": {
+            "url": "https://assets.traderepublic.com/assets/files/AT/Instrument_Universe_AT_de.pdf",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. Nicht im Angebot: Comgest Growth Europe S, Franklin Shariah Technology Fund. Trade Republic, eigene Liste „Handelsuniversum Österreich“ (PDF, abgerufen am 01.12.2026), jede ISIN in der Liste gesucht. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht darin. " + AT_ETF_UNIVERSUM
+          },
+          "halalSukuk": {
+            "url": "https://assets.traderepublic.com/assets/files/AT/Instrument_Universe_AT_de.pdf",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. Trade Republic, eigene Liste „Handelsuniversum Österreich“ (PDF, abgerufen am 01.12.2026), jede ISIN in der Liste gesucht. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht darin. " + AT_SUKUK_UNIVERSUM
+          },
+          "halalEdelmetalle": {
+            "url": "https://assets.traderepublic.com/assets/files/AT/Instrument_Universe_AT_de.pdf",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. Trade Republic, eigene Liste „Handelsuniversum Österreich“ (PDF, abgerufen am 01.12.2026), jede ISIN in der Liste gesucht. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht darin. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -3247,7 +3287,7 @@ export const OESTERREICH: LandDaten = {
         "halalAnlagenPunkte": {
           "halalEtfsFonds": 4,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -3258,9 +3298,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "dkb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "3 von 4",
+          "halalEtfsFonds": "3 von 6",
           "halalSukuk": null,
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "7 von 8",
           "depotgebuehr": "0€",
           "orderkosten": "10€",
           "etfSparplanKosten": "1,50€",
@@ -3288,20 +3328,25 @@ export const OESTERREICH: LandDaten = {
             "stand": "14.09.2026",
             "hinweis": "Finanzfluss Depot-Vergleich (Deutschland), App-Bewertung iOS und Android je 4,6 / 5; DKB steht nicht im Österreich-Vergleich von Finanzfluss."
           },
-          "halalEtfsFonds": {
-            "url": "https://www.finanzfluss.de/informer/etf/ie00b27ycn58/",
-            "stand": "07.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Laut deutschem Vergleich kaufbar, dasselbe Depot; Invesco MSCI ACWI Islamic bei der DKB noch nicht bestätigt. In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
-          },
-          "halalEdelmetalle": {
-            "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
-            "stand": "07.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Finanzfluss Informer nennt die DKB (deutscher Vergleich, dasselbe Depot). In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
-          },
           "royalMint": {
             "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
             "stand": "07.11.2026",
             "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Finanzfluss Informer nennt die DKB (deutscher Vergleich, dasselbe Depot). In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.finanzfluss.de/informer/etf/ie00b27ycn58/",
+            "stand": "07.11.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Offen: Invesco MSCI ACWI Islamic, Comgest Growth Europe S, Franklin Shariah Technology Fund. Finanzfluss Informer je ISIN, gelesen am 07.11.2026 (Portal-Beleg, deutscher Vergleich, dasselbe Depot; DKB nimmt laut Programmbeschreibung Kunden mit Wohnsitz Österreich). Invesco MSCI ACWI Islamic, Comgest und Franklin nennt der Informer nicht, ein Beleg der DKB fehlt, deshalb offen. " + AT_ETF_UNIVERSUM
+          },
+          "halalSukuk": {
+            "url": "https://www.finanzfluss.de/informer/etf/ie000929u2u9/",
+            "stand": "07.11.2026",
+            "hinweis": "Offen: iShares USD Sukuk. Finanzfluss Informer nennt die DKB beim iShares USD Sukuk nicht, ein Beleg der DKB fehlt, deshalb offen. " + AT_SUKUK_UNIVERSUM
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.finanzfluss.de/informer/etf/ie00b43vdt70/",
+            "stand": "07.11.2026",
+            "hinweis": "Kaufbar: Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. Offen: Invesco Physical Gold. Finanzfluss Informer je ISIN, gelesen am 07.11.2026 (Portal-Beleg, deutscher Vergleich, dasselbe Depot). Invesco Physical Gold nennt der Informer bei der DKB nicht, ein Beleg der DKB fehlt, deshalb offen. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -3321,7 +3366,7 @@ export const OESTERREICH: LandDaten = {
         },
         "halalAnlagenPunkte": {
           "halalEtfsFonds": 3,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 7
         },
         "link": "/out/dkb-depot-at"
       },
@@ -3334,9 +3379,9 @@ export const OESTERREICH: LandDaten = {
         "link": "/out/flatex-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "2 von 4",
+          "halalEtfsFonds": "5 von 6",
           "halalSukuk": null,
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "1 von 8",
           "depotgebuehr": "0 €, exkl. Verwahrgebühr für Xetra-Gold, ADRs, GDRs",
           "orderkosten": "5,90 € bis 3.500 € Ordervolumen (Wien und Deutschland)",
           "etfSparplanKosten": "1,50 € je Ausführung, über 700 Premium-Sparpläne 0 € zzgl. marktüblicher Spreads, Zuwendungen und Produktkosten",
@@ -3399,20 +3444,25 @@ export const OESTERREICH: LandDaten = {
             "stand": "23.11.2026",
             "hinweis": "flatex.at, Preise: Sparplan 1,50 € je Ausführung, über 700 Premium-Sparpläne ohne Ausführungsgebühr."
           },
-          "halalEtfsFonds": {
-            "url": "https://www.broker-test.at/depot/flatex/",
-            "stand": "18.09.2025",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. broker-test.at, Antwort des Autors vom 18.09.2025 zu flatex Österreich: „IE00B27YCN58 | IE00BMYMHS24 Den ersten ETF gibt es auch als Sparplan, den zweiten ETF leider nur als Kauf über den Handelsplatz.“ In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
-          },
-          "halalEdelmetalle": {
-            "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Finanzfluss Informer, gelesen am 25.11.2026: „Den HANetf The Royal Mint Physical Gold ETC Securities kannst du bei 1822direkt, Bitpanda, Consorsbank, DKB, Flatex, Flatex AT, Freedom24, N26, S Broker, Scalable Capital, Trade Republic, Trading 212 und comdirect mit einem Sparplan besparen.“ Flatex AT steht dort als eigener Broker neben Flatex. Wer das Papier im Sparplan führt, verkauft es auch einzeln. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
-          },
           "royalMint": {
             "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
             "stand": "25.11.2026",
             "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Finanzfluss Informer, gelesen am 25.11.2026: „Den HANetf The Royal Mint Physical Gold ETC Securities kannst du bei 1822direkt, Bitpanda, Consorsbank, DKB, Flatex, Flatex AT, Freedom24, N26, S Broker, Scalable Capital, Trade Republic, Trading 212 und comdirect mit einem Sparplan besparen.“ Flatex AT steht dort als eigener Broker neben Flatex. Wer das Papier im Sparplan führt, verkauft es auch einzeln. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.flatex.at/produkte-handel/produkte/etfs/ergebnisse/?tx_ftfondssearch_search%5Bisin%5D=IE00B27YCN58&tx_ftfondssearch_search%5Bcategory%5D=-1",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S, Franklin Shariah Technology Fund. Offen: Invesco MSCI ACWI Islamic. flatex.at Fondsfinder, je ISIN abgefragt am 01.12.2026: iShares MSCI World Islamic, Invesco Dow Jones Islamic, Saturna, Comgest und Franklin mit „Sparplanfähig: Ja“. Invesco MSCI ACWI Islamic: kein Ergebnis, der Fondsfinder führt aber nur Fonds und ETFs und ist kein Beweis gegen einen Börsenkauf, deshalb offen. Den Ausgabeaufschlag der beiden Fonds belegt flatex für Österreich nicht, sie zählen darum in der Note wie bei vollem Aufschlag halb. " + AT_ETF_UNIVERSUM
+          },
+          "halalSukuk": {
+            "url": "https://www.flatex.at/produkte-handel/produkte/etfs/ergebnisse/?tx_ftfondssearch_search%5Bisin%5D=IE000929U2U9&tx_ftfondssearch_search%5Bcategory%5D=-1",
+            "stand": "01.12.2026",
+            "hinweis": "Offen: iShares USD Sukuk. flatex.at Fondsfinder, abgefragt am 01.12.2026: kein Ergebnis. Das zeigt nur, dass der Fonds nicht in der Fondssuche steht; ob flatex Österreich den Börsenkauf anbietet, ist offen. Die Bestätigung für flatex Deutschland gilt laut flatex nur für Deutschland (07.10.2026). " + AT_SUKUK_UNIVERSUM
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
+            "stand": "25.11.2026",
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC. Offen: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver. Royal Mint: Finanzfluss Informer, gelesen am 25.11.2026: „Flatex AT“ steht dort als eigener Broker neben Flatex. Die sieben Invesco- und WisdomTree-ETCs: Der flatex.at Fondsfinder (abgefragt am 01.12.2026) führt nur Fonds und ETFs, ein Beleg für Österreich fehlt, deshalb offen. Der deutsche Beleg gilt für Österreich nicht automatisch. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -3431,7 +3481,7 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 2,
+          "halalEtfsFonds": 4,
           "halalEdelmetalle": 1
         }
       },
@@ -3443,9 +3493,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "scalable-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "3 von 4",
+          "halalEtfsFonds": "3 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "0,99 € (gettex), Xetra 1,99 €",
           "etfSparplanKosten": "0 €",
@@ -3503,21 +3553,6 @@ export const OESTERREICH: LandDaten = {
             "stand": "23.11.2026",
             "hinweis": "Scalable Capital Österreich, Trading-Gebühren: 0,99 € je Order über gettex, Xetra 1,99 €."
           },
-          "halalEtfsFonds": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital bei IE00B27YCN58, IE000LFC57H7 und IE00BMYMHS24; beim Invesco Dow Jones Islamic nicht genannt. In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
-          },
-          "halalSukuk": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital. In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
-          },
-          "halalEdelmetalle": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
-          },
           "royalMint": {
             "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
             "stand": "23.11.2026",
@@ -3527,6 +3562,21 @@ export const OESTERREICH: LandDaten = {
             "url": "https://at.scalable.capital/country-annex-austria",
             "stand": "25.11.2026",
             "hinweis": "Länderanhang Österreich der Scalable Capital Bank GmbH Zweigniederlassung Österreich (Kundendokumente ab 20.11.2026), Preis- und Leistungsverzeichnis Österreich, Verzinsung von Guthaben: „Verrechnungskonten: 0,00 % p.a.“ Zinsübersicht Österreich (at.scalable.capital/zinsuebersicht, gelesen 25.11.2026): Verrechnungskonten „0 % p.a.“, mit und ohne PRIME+. Zinsen gibt es nur auf dem Tagesgeld, einem eigenen Konto (Hilfe Österreich, help.scalable.capital/de-AT, „Wie eröffne ich das Tagesgeldkonto?“): „Nach der Eröffnung erhält Ihr Tagesgeldkonto eine eigene IBAN.“ und für den Zins „müssen Sie Guthaben aktiv auf dieses Konto einzahlen“. Scalable Affiliate-Team, Mail vom 26.11.2026 auf unsere Frage zum Verrechnungskonto in Österreich: „der Mechanismus ist in allen Ländern gleich: Zinsen gibt es nur im separaten Tagesgeldkonto.“ Beleg ~/rebrand/data/vergleiche/belege/scalable/2026-11-26-2a27dea4.txt."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.justetf.com/at/scalable-capital-etp-universe.html",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. Offen: Invesco Dow Jones Islamic Global Developed Markets, Comgest Growth Europe S, Franklin Shariah Technology Fund. justETF Österreich, „Scalable Capital ETF Universum“ (Stand der Liste 30.11.2026, abgerufen am 01.12.2026). Invesco Dow Jones Islamic: Die deutsche Seite von Scalable nennt ihn (Beleg vom 15.09.2026), das Universum nicht, deshalb offen. Comgest und Franklin: Das Universum führt keine Fonds, ein Beleg von Scalable für Österreich fehlt. " + AT_ETF_UNIVERSUM
+          },
+          "halalSukuk": {
+            "url": "https://www.justetf.com/at/scalable-capital-etp-universe.html",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. justETF Österreich, „Scalable Capital ETF Universum“ (Stand der Liste 30.11.2026, abgerufen am 01.12.2026). " + AT_SUKUK_UNIVERSUM
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.justetf.com/at/scalable-capital-etp-universe.html",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. justETF Österreich, „Scalable Capital ETF Universum“ (Stand der Liste 30.11.2026, abgerufen am 01.12.2026): alle acht in der Liste. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -3547,7 +3597,7 @@ export const OESTERREICH: LandDaten = {
         "halalAnlagenPunkte": {
           "halalEtfsFonds": 3,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -3558,9 +3608,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "trading212",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "1 von 4",
+          "halalEtfsFonds": "4 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "0 € (Wiener Börse 0 €)",
           "etfSparplanKosten": "0 €",
@@ -3629,19 +3679,19 @@ export const OESTERREICH: LandDaten = {
             "hinweis": "Trading 212 Help Centre, „What is interest on cash“, gelesen am 25.11.2026: „You can disable it at any time via the 'Interest on cash' dashboard in your app“ und für das Einschalten „Tap the 'Enable' button.“ Für Trading 212 EU GmbH gilt „interest is paid on EUR balances up to €100,000 per account“. Zinsseite trading212.com/de/interest-on-cash, gelesen am 24.09.2026: „Wenn du Zinsen aktivierst, halten wir dein Guthaben bei unseren Partnerbanken und in qualifizierten Geldmarktfonds. Andernfalls halten wir es ausschließlich bei unseren Partnerbanken.“ Zinsen laufen also erst nach eigener Aktivierung."
           },
           "halalEtfsFonds": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Trading 212 mit 0,00 € je Sparrate und 0,00 € Depotgebühr, neben Scalable Capital, Trade Republic, Bitpanda, Smartbroker, N26 und flatex.at. In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+            "url": "https://www.trading212.com/de/trading-instruments/invest",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. Nicht im Angebot: Comgest Growth Europe S, Franklin Shariah Technology Fund. Trading 212, Liste „Alle Trading-Instrumente“, jede ISIN im Browser gesucht am 01.12.2026. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht in der Liste. Die Liste gilt für alle Trading-212-Gesellschaften, eine Länderspalte gibt es nicht. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). Trading 212, öffentliche Liste „Alle Trading-Instrumente“ (trading212.com/de/trading-instruments/invest, gelesen am 14.09.2026): „iShares $ Sukuk (Dist)“ ohne Ausschluss einer Gesellschaft, also auch für Kunden in Österreich. In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
+            "url": "https://www.trading212.com/de/trading-instruments/invest",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. Trading 212, Liste „Alle Trading-Instrumente“, jede ISIN im Browser gesucht am 01.12.2026. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht in der Liste. Die Liste gilt für alle Trading-212-Gesellschaften, eine Länderspalte gibt es nicht. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Trading 212 neben Scalable Capital, Trade Republic und Bitpanda. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+            "url": "https://www.trading212.com/de/trading-instruments/invest",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. Trading 212, Liste „Alle Trading-Instrumente“, jede ISIN im Browser gesucht am 01.12.2026. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht in der Liste. Die Liste gilt für alle Trading-212-Gesellschaften, eine Länderspalte gibt es nicht. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -3660,9 +3710,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 1,
+          "halalEtfsFonds": 4,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -3673,9 +3723,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "bitpanda",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "1 von 4",
+          "halalEtfsFonds": "3 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "1 €",
           "etfSparplanKosten": "0 €",
@@ -3745,18 +3795,18 @@ export const OESTERREICH: LandDaten = {
           },
           "halalEtfsFonds": {
             "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic (IE00B27YCN58): justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Bitpanda mit 0,00 € je Sparrate und 0,00 € Depotgebühr. Bitpanda selbst schreibt (bitpanda.com/en/stocks): „No, you trade real physical stocks and ETFs with full economic rights.“ und nennt die früheren derivatbasierten Papiere „Legacy Assets“. Gezählt wird nur der iShares MSCI World Islamic; die drei anderen Halal-ETFs sind bei Bitpanda nicht belegt."
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Nicht im Angebot: Comgest Growth Europe S, Franklin Shariah Technology Fund. Offen: Invesco MSCI ACWI Islamic. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), abgerufen am 01.12.2026; ein Portal-Beleg, Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App), Fonds führt Bitpanda laut broker-test.at nicht. Invesco MSCI ACWI Islamic steht in keiner Liste, offen. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9): justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Bitpanda neben Scalable Capital und Trade Republic. In Österreich zugelassen laut BlackRock Österreich. Bitpanda führt Aktien und ETFs als echte Wertpapiere (bitpanda.com/en/stocks: „No, you trade real physical stocks and ETFs with full economic rights.“)."
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), abgerufen am 01.12.2026; ein Portal-Beleg, Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App), Fonds führt Bitpanda laut broker-test.at nicht. Invesco MSCI ACWI Islamic steht in keiner Liste, offen. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336): justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Bitpanda neben Scalable Capital, Trade Republic und Trading 212. Bitpanda führt Aktien und ETFs als echte Wertpapiere (bitpanda.com/en/stocks: „No, you trade real physical stocks and ETFs with full economic rights.“). In Österreich registriert laut HANetf (Registrations: Austria)."
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), abgerufen am 01.12.2026; ein Portal-Beleg, Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App), Fonds führt Bitpanda laut broker-test.at nicht. Invesco MSCI ACWI Islamic steht in keiner Liste, offen. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -3775,9 +3825,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 1,
+          "halalEtfsFonds": 3,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -3788,9 +3838,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "dadat",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "1 von 4",
+          "halalEtfsFonds": "1 von 6",
           "halalSukuk": "0 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "1 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "1,90 € + 0,1 % (Wiener Börse 3,90 € + 0,13 %)",
           "etfSparplanKosten": "0,75 €",
@@ -3853,25 +3903,25 @@ export const OESTERREICH: LandDaten = {
             "stand": "23.11.2026",
             "hinweis": "DADAT Konditionen, Verrechnungskonto: „Habenzinssatz 0,00%“. DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „Konto ohne Habenzins: Ja, unser normales Girokonto wird ohne Habenzins geführt.“ und „Stille Überziehung am Verrechnungskonto: Ja, diese kann bei Eröffnung ausgeschlossen werden. Wir möchten jedoch darauf hinweisen, dass wir uns vorbehalten, dies jederzeit wieder zurückzunehmen.“ Beleg ~/rebrand/data/vergleiche/belege/dadat-bank/2026-11-27-b71cdfb4.txt."
           },
-          "halalEtfsFonds": {
-            "url": "https://www.dad.at/",
-            "stand": "27.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic (IE00B27YCN58). DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762), Frage „Einmalkauf ja oder nein“: „IE00B27YCN58 – iShares MSCI World Islamic UCITS ETF: Ja“, „IE000LFC57H7 – Invesco MSCI ACWI Islamic M-Series UCITS ETF: Nein“. Invesco Dow Jones Islamic (IE000UOXRAM8) und Saturna Al-Kawthar (IE00BMYMHS24) sind nicht gefragt und zählen nicht. Gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich."
-          },
-          "halalSukuk": {
-            "url": "https://www.dad.at/",
-            "stand": "27.11.2026",
-            "hinweis": "Nicht kaufbar. DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „IE000929U2U9 – iShares USD Sukuk UCITS ETF: Nein“."
-          },
-          "halalEdelmetalle": {
-            "url": "https://www.dad.at/",
-            "stand": "27.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „XS2115336336 – Royal Mint Responsibly Sourced Physical Gold ETC: Ja“. In Österreich registriert laut HANetf (Registrations: Austria)."
-          },
           "royalMint": {
             "url": "https://www.dad.at/",
             "stand": "27.11.2026",
             "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „XS2115336336 – Royal Mint Responsibly Sourced Physical Gold ETC: Ja“. In Österreich registriert laut HANetf (Registrations: Austria)."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.dad.at/",
+            "stand": "27.11.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic. Nicht im Angebot: Invesco MSCI ACWI Islamic. Offen: Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S, Franklin Shariah Technology Fund. DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): iShares MSCI World Islamic „Ja“, Invesco MSCI ACWI Islamic „Nein“. Die Mail fragte nur vier ISIN, die übrigen Papiere sind offen. Die öffentliche Sparplanliste (dad.at, abgerufen am 01.12.2026, 326 ISIN) enthält keines unserer Papiere: als Sparplan nein. " + AT_ETF_UNIVERSUM
+          },
+          "halalSukuk": {
+            "url": "https://www.dad.at/",
+            "stand": "27.11.2026",
+            "hinweis": "Nicht im Angebot: iShares USD Sukuk. DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „IE000929U2U9 – iShares USD Sukuk UCITS ETF: Nein“. " + AT_SUKUK_UNIVERSUM
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.dad.at/",
+            "stand": "27.11.2026",
+            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC. Offen: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver. DADAT Marketing- & Presse-Team, Mail vom 27.11.2026 (Ticket 2026112574002762): „XS2115336336 – Royal Mint Responsibly Sourced Physical Gold ETC: Ja“. Die Mail fragte nur diese vier ISIN, die sieben Invesco- und WisdomTree-ETCs sind offen. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -3899,13 +3949,12 @@ export const OESTERREICH: LandDaten = {
   },
   "etf-sparplan": {
     entwurf: false,
-    stand: "30.11.2026",
-    quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026; Sparplan-Angebote für Österreich laut justETF, Stand 11/2026. Eigene Halal-Prüfung mit Anbieter-Belegen.",
-    einleitung: ["Hier stehen Depots, in denen der ETF-Sparplan für Kunden in Österreich nichts kostet und Halal-ETFs kaufbar sind.", "Gezählt wird der iShares MSCI World Islamic: Für ihn bestätigt BlackRock die Zulassung in Österreich."],
-    kriterien: [{"titel": "Sparplan kostenlos", "text": "Die Ausführung des ETF-Sparplans kostet 0 €, ganz oder bei den großen Fondsgesellschaften. Nur solche Depots stehen hier."}, {"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Nur mit Beleg des Anbieters steht ein Depot hier."}, {"titel": "Halal-ETF für Österreich", "text": "Kannst du dort den iShares MSCI World Islamic besparen? Für ihn bestätigt BlackRock die Zulassung in Österreich."}],
-    reihenfolge: ["trade-republic-sparplan-at", "traders-place-sparplan-at", "smartbroker-plus-sparplan-at", "scalable-capital-sparplan-at", "bitpanda-sparplan-at", "trading-212-sparplan-at", "n26-sparplan-at"],
-    anteilN: {"halalEtfsFonds": 4, "halalSukuk": 1, "halalEdelmetalle": 1},
-    anzeige: ANLAGEN_ANZEIGE,
+    stand: "01.12.2026",
+    quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026; Sparplan-Angebote für Österreich laut justETF, Stand 11/2026. Halal-ETFs und Fonds: Zulassung laut FMA-Register, abgefragt am 01.12.2026; kaufbar nach den Listen der Anbieter (Stand 01.12.2026). Eigene Halal-Prüfung mit Anbieter-Belegen.",
+    einleitung: ["Hier stehen Depots, in denen der ETF-Sparplan für Kunden in Österreich nichts kostet und Halal-ETFs kaufbar sind.", "Gezählt werden die sechs Halal-ETFs und Fonds, die in Österreich zugelassen sind."],
+    kriterien: [{"titel": "Sparplan kostenlos", "text": "Die Ausführung des ETF-Sparplans kostet 0 €, ganz oder bei den großen Fondsgesellschaften. Nur solche Depots stehen hier."}, {"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Nur mit Beleg des Anbieters steht ein Depot hier."}, {"titel": "Halal-ETF für Österreich", "text": "Kannst du dort den iShares MSCI World Islamic besparen? Für ihn bestätigt BlackRock die Zulassung in Österreich. Gezählt werden alle sechs Halal-ETFs und Fonds mit Zulassung für Österreich."}],
+    reihenfolge: ["traders-place-sparplan-at", "trade-republic-sparplan-at", "smartbroker-plus-sparplan-at", "scalable-capital-sparplan-at", "trading-212-sparplan-at", "bitpanda-sparplan-at", "n26-sparplan-at"],
+    anteilN: {"halalEtfsFonds": 6, "halalSukuk": 1, "halalEdelmetalle": 8},
     anbieter: [
       {
         "id": "traders-place-sparplan-at",
@@ -3915,9 +3964,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "traders-place",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "4 von 4",
+          "halalEtfsFonds": "5 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0€",
           "orderkosten": "0,95€ je Order unter 500€, ab 500€: 0€",
           "etfSparplanKosten": "0€ bei Amundi, DWS, DJE, Xtrackers, iShares und Vanguard, sonst 0,50€",
@@ -3962,17 +4011,17 @@ export const OESTERREICH: LandDaten = {
           "halalEtfsFonds": {
             "url": "https://www.tradersplace.de/wertpapiersuche",
             "stand": "16.10.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot). In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S. Nicht im Angebot: Franklin Shariah Technology Fund. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot), Beleg vom 16.10.2026. Der Franklin Shariah Technology Fund steht dort nicht im Angebot. Die Suche am 01.12.2026 lädt ihre Ergebnisse per Skript und konnte deshalb nicht neu abgefragt werden. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
             "url": "https://www.tradersplace.de/wertpapiersuche",
             "stand": "16.10.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot). In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
+            "hinweis": "Kaufbar: iShares USD Sukuk. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot), Beleg vom 16.10.2026. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
             "url": "https://www.tradersplace.de/wertpapiersuche",
             "stand": "04.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot). In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. Traders Place Wertpapiersuche (deutscher Vergleich, dasselbe Depot), Belege vom 16.10.2026 und, für den Royal Mint, vom 04.11.2026. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -3991,9 +4040,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 4,
+          "halalEtfsFonds": 5,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         },
         "link": "/out/traders-place-at"
       },
@@ -4005,9 +4054,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "smartbroker",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "4 von 4",
+          "halalEtfsFonds": "6 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0€",
           "orderkosten": "1€ je Order unter 500€, ab 500€: 0€",
           "etfSparplanKosten": "0€",
@@ -4045,19 +4094,19 @@ export const OESTERREICH: LandDaten = {
             "hinweis": "Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026, gelesen am 23.11.2026"
           },
           "halalEtfsFonds": {
-            "url": "https://www.smartbrokerplus.de/",
-            "stand": "21.10.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Smartbroker+ (deutscher Vergleich, dasselbe Depot). In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+            "url": "https://www.smartbrokerplus.de/api/data/tradeable-assets/?q=IE00B27YCN58",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity, Comgest Growth Europe S, Franklin Shariah Technology Fund. Smartbroker+, Wertpapier-Schnittstelle je ISIN abgefragt am 01.12.2026: Alle sechs sind handelbar. Smartbroker+ führt keine eigene Österreich-Liste, es gilt die deutsche Plattform, die Kunden aus Österreich aufnimmt. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
             "url": "https://www.smartbrokerplus.de/api/data/tradeable-assets/?q=IE000929U2U9",
-            "stand": "25.09.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). Smartbroker+ Wertpapierliste (deutscher Vergleich, dasselbe Depot). In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. Smartbroker+, Wertpapier-Schnittstelle je ISIN abgefragt am 01.12.2026: handelbar. Deutsche Plattform, die Kunden aus Österreich aufnimmt. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
-            "url": "https://www.smartbrokerplus.de/api/data/tradeable-assets/?q=XS2115336336",
-            "stand": "04.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). Smartbroker+ Wertpapierliste (deutscher Vergleich, dasselbe Depot). In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+            "url": "https://www.smartbrokerplus.de/api/data/tradeable-assets/?q=IE00B579F325",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. Smartbroker+, Wertpapier-Schnittstelle je ISIN abgefragt am 01.12.2026: Alle acht sind handelbar. Deutsche Plattform, die Kunden aus Österreich aufnimmt. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -4076,9 +4125,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 4,
+          "halalEtfsFonds": 6,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -4089,9 +4138,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "trade-republic",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "4 von 4",
+          "halalEtfsFonds": "4 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "1 € (Wiener Börse 2 €)",
           "etfSparplanKosten": "0 €",
@@ -4154,19 +4203,19 @@ export const OESTERREICH: LandDaten = {
             "hinweis": "Trade Republic Österreich, Zinsseite: „Aktiviere die Zinsfunktion in der App und erhalte Zinsen auf dein gesamtes Cash.“ und „Ja, du kannst die Zinsen in der App deaktivieren“. Zinsen laufen also erst nach eigener Aktivierung. Anbieter: „Trade Republic Bank GmbH, Branch Austria, Kärntner Ring 5-7, 1010 Wien“."
           },
           "halalEtfsFonds": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Trade Republic bei allen vier (IE00B27YCN58, IE000LFC57H7, IE000UOXRAM8, IE00BMYMHS24). In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+            "url": "https://assets.traderepublic.com/assets/files/AT/Instrument_Universe_AT_de.pdf",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. Nicht im Angebot: Comgest Growth Europe S, Franklin Shariah Technology Fund. Trade Republic, eigene Liste „Handelsuniversum Österreich“ (PDF, abgerufen am 01.12.2026), jede ISIN in der Liste gesucht. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht darin. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Trade Republic. In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
+            "url": "https://assets.traderepublic.com/assets/files/AT/Instrument_Universe_AT_de.pdf",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. Trade Republic, eigene Liste „Handelsuniversum Österreich“ (PDF, abgerufen am 01.12.2026), jede ISIN in der Liste gesucht. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht darin. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Trade Republic. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+            "url": "https://assets.traderepublic.com/assets/files/AT/Instrument_Universe_AT_de.pdf",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. Trade Republic, eigene Liste „Handelsuniversum Österreich“ (PDF, abgerufen am 01.12.2026), jede ISIN in der Liste gesucht. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht darin. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -4187,7 +4236,7 @@ export const OESTERREICH: LandDaten = {
         "halalAnlagenPunkte": {
           "halalEtfsFonds": 4,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -4198,9 +4247,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "scalable-at",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "3 von 4",
+          "halalEtfsFonds": "3 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "0,99 € (gettex), Xetra 1,99 €",
           "etfSparplanKosten": "0 €",
@@ -4257,25 +4306,25 @@ export const OESTERREICH: LandDaten = {
             "stand": "23.11.2026",
             "hinweis": "Scalable Capital Österreich, Trading-Gebühren: 0,99 € je Order über gettex, Xetra 1,99 €."
           },
-          "halalEtfsFonds": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital bei IE00B27YCN58, IE000LFC57H7 und IE00BMYMHS24; beim Invesco Dow Jones Islamic nicht genannt. In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
-          },
-          "halalSukuk": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital. In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
-          },
-          "halalEdelmetalle": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
-            "stand": "23.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). justETF Österreich, Sparplan-Angebote für Österreich, Stand 11/2026: Scalable Capital. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
-          },
           "zinsfreiAbStart": {
             "url": "https://at.scalable.capital/country-annex-austria",
             "stand": "25.11.2026",
             "hinweis": "Länderanhang Österreich der Scalable Capital Bank GmbH Zweigniederlassung Österreich (Kundendokumente ab 20.11.2026), Preis- und Leistungsverzeichnis Österreich, Verzinsung von Guthaben: „Verrechnungskonten: 0,00 % p.a.“ Zinsübersicht Österreich (at.scalable.capital/zinsuebersicht, gelesen 25.11.2026): Verrechnungskonten „0 % p.a.“, mit und ohne PRIME+. Zinsen gibt es nur auf dem Tagesgeld, einem eigenen Konto (Hilfe Österreich, help.scalable.capital/de-AT, „Wie eröffne ich das Tagesgeldkonto?“): „Nach der Eröffnung erhält Ihr Tagesgeldkonto eine eigene IBAN.“ und für den Zins „müssen Sie Guthaben aktiv auf dieses Konto einzahlen“. Scalable Affiliate-Team, Mail vom 26.11.2026 auf unsere Frage zum Verrechnungskonto in Österreich: „der Mechanismus ist in allen Ländern gleich: Zinsen gibt es nur im separaten Tagesgeldkonto.“ Beleg ~/rebrand/data/vergleiche/belege/scalable/2026-11-26-2a27dea4.txt."
+          },
+          "halalEtfsFonds": {
+            "url": "https://www.justetf.com/at/scalable-capital-etp-universe.html",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. Offen: Invesco Dow Jones Islamic Global Developed Markets, Comgest Growth Europe S, Franklin Shariah Technology Fund. justETF Österreich, „Scalable Capital ETF Universum“ (Stand der Liste 30.11.2026, abgerufen am 01.12.2026). Invesco Dow Jones Islamic: Die deutsche Seite von Scalable nennt ihn (Beleg vom 15.09.2026), das Universum nicht, deshalb offen. Comgest und Franklin: Das Universum führt keine Fonds, ein Beleg von Scalable für Österreich fehlt. " + AT_ETF_UNIVERSUM
+          },
+          "halalSukuk": {
+            "url": "https://www.justetf.com/at/scalable-capital-etp-universe.html",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. justETF Österreich, „Scalable Capital ETF Universum“ (Stand der Liste 30.11.2026, abgerufen am 01.12.2026). " + AT_SUKUK_UNIVERSUM
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.justetf.com/at/scalable-capital-etp-universe.html",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. justETF Österreich, „Scalable Capital ETF Universum“ (Stand der Liste 30.11.2026, abgerufen am 01.12.2026): alle acht in der Liste. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -4296,7 +4345,7 @@ export const OESTERREICH: LandDaten = {
         "halalAnlagenPunkte": {
           "halalEtfsFonds": 3,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -4307,9 +4356,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "trading212",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "1 von 4",
+          "halalEtfsFonds": "4 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "0 € (Wiener Börse 0 €)",
           "etfSparplanKosten": "0 €",
@@ -4372,19 +4421,19 @@ export const OESTERREICH: LandDaten = {
             "hinweis": "Trading 212 Help Centre, „What is interest on cash“, gelesen am 25.11.2026: „You can disable it at any time via the 'Interest on cash' dashboard in your app“ und für das Einschalten „Tap the 'Enable' button.“ Für Trading 212 EU GmbH gilt „interest is paid on EUR balances up to €100,000 per account“. Zinsseite trading212.com/de/interest-on-cash, gelesen am 24.09.2026: „Wenn du Zinsen aktivierst, halten wir dein Guthaben bei unseren Partnerbanken und in qualifizierten Geldmarktfonds. Andernfalls halten wir es ausschließlich bei unseren Partnerbanken.“ Zinsen laufen also erst nach eigener Aktivierung."
           },
           "halalEtfsFonds": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Trading 212 mit 0,00 € je Sparrate und 0,00 € Depotgebühr, neben Scalable Capital, Trade Republic, Bitpanda, Smartbroker, N26 und flatex.at. In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+            "url": "https://www.trading212.com/de/trading-instruments/invest",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic, HANetf Saturna Al-Kawthar Global Focused Equity. Nicht im Angebot: Comgest Growth Europe S, Franklin Shariah Technology Fund. Trading 212, Liste „Alle Trading-Instrumente“, jede ISIN im Browser gesucht am 01.12.2026. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht in der Liste. Die Liste gilt für alle Trading-212-Gesellschaften, eine Länderspalte gibt es nicht. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9). Trading 212, öffentliche Liste „Alle Trading-Instrumente“ (trading212.com/de/trading-instruments/invest, gelesen am 14.09.2026): „iShares $ Sukuk (Dist)“ ohne Ausschluss einer Gesellschaft, also auch für Kunden in Österreich. In Österreich zugelassen laut BlackRock Österreich; Xtrackers Salam Sukuk laut justETF Österreich nicht zugelassen."
+            "url": "https://www.trading212.com/de/trading-instruments/invest",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. Trading 212, Liste „Alle Trading-Instrumente“, jede ISIN im Browser gesucht am 01.12.2026. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht in der Liste. Die Liste gilt für alle Trading-212-Gesellschaften, eine Länderspalte gibt es nicht. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336). justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Trading 212 neben Scalable Capital, Trade Republic und Bitpanda. In Österreich registriert laut HANetf (Registrations: Austria). Die übrigen Edelmetall-ETCs zählen in Österreich erst mit Beleg der Zulassung."
+            "url": "https://www.trading212.com/de/trading-instruments/invest",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. Trading 212, Liste „Alle Trading-Instrumente“, jede ISIN im Browser gesucht am 01.12.2026. Comgest Growth Europe S und Franklin Shariah Technology Fund stehen nicht in der Liste. Die Liste gilt für alle Trading-212-Gesellschaften, eine Länderspalte gibt es nicht. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -4403,9 +4452,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 1,
+          "halalEtfsFonds": 4,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -4416,9 +4465,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "bitpanda",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "1 von 4",
+          "halalEtfsFonds": "3 von 6",
           "halalSukuk": "1 von 1",
-          "halalEdelmetalle": "1 von 1",
+          "halalEdelmetalle": "8 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "1 €",
           "etfSparplanKosten": "0 €",
@@ -4482,18 +4531,18 @@ export const OESTERREICH: LandDaten = {
           },
           "halalEtfsFonds": {
             "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic (IE00B27YCN58): justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Bitpanda mit 0,00 € je Sparrate und 0,00 € Depotgebühr. Bitpanda selbst schreibt (bitpanda.com/en/stocks): „No, you trade real physical stocks and ETFs with full economic rights.“ und nennt die früheren derivatbasierten Papiere „Legacy Assets“. Gezählt wird nur der iShares MSCI World Islamic; die drei anderen Halal-ETFs sind bei Bitpanda nicht belegt."
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Nicht im Angebot: Comgest Growth Europe S, Franklin Shariah Technology Fund. Offen: Invesco MSCI ACWI Islamic. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), abgerufen am 01.12.2026; ein Portal-Beleg, Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App), Fonds führt Bitpanda laut broker-test.at nicht. Invesco MSCI ACWI Islamic steht in keiner Liste, offen. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: iShares USD Sukuk (IE000929U2U9): justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Bitpanda neben Scalable Capital und Trade Republic. In Österreich zugelassen laut BlackRock Österreich. Bitpanda führt Aktien und ETFs als echte Wertpapiere (bitpanda.com/en/stocks: „No, you trade real physical stocks and ETFs with full economic rights.“)."
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), abgerufen am 01.12.2026; ein Portal-Beleg, Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App), Fonds führt Bitpanda laut broker-test.at nicht. Invesco MSCI ACWI Islamic steht in keiner Liste, offen. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=XS2115336336",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: Royal Mint Physical Gold ETC (XS2115336336): justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: Bitpanda neben Scalable Capital, Trade Republic und Trading 212. Bitpanda führt Aktien und ETFs als echte Wertpapiere (bitpanda.com/en/stocks: „No, you trade real physical stocks and ETFs with full economic rights.“). In Österreich registriert laut HANetf (Registrations: Austria)."
+            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
+            "stand": "01.12.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver, Royal Mint Physical Gold ETC. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), abgerufen am 01.12.2026; ein Portal-Beleg, Bitpanda veröffentlicht keine eigene Liste (Hilfeseite: Suche in der App), Fonds führt Bitpanda laut broker-test.at nicht. Invesco MSCI ACWI Islamic steht in keiner Liste, offen. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -4512,9 +4561,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 1,
+          "halalEtfsFonds": 3,
           "halalSukuk": 1,
-          "halalEdelmetalle": 1
+          "halalEdelmetalle": 8
         }
       },
       {
@@ -4525,9 +4574,9 @@ export const OESTERREICH: LandDaten = {
         "haus": "n26",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "1 von 4",
-          "halalSukuk": null,
-          "halalEdelmetalle": null,
+          "halalEtfsFonds": "3 von 6",
+          "halalSukuk": "1 von 1",
+          "halalEdelmetalle": "3 von 8",
           "depotgebuehr": "0 €",
           "orderkosten": "0,90 €",
           "etfSparplanKosten": "0 €",
@@ -4590,19 +4639,19 @@ export const OESTERREICH: LandDaten = {
             "hinweis": "N26 Sparkonto-Seite, gelesen am 25.11.2026: „Dein Hauptkonto nutzt du für alltägliche Transaktionen und Zahlungen, dein Geld wird jedoch nicht verzinst.“ und „Die Zinsen werden nur auf dein Guthaben auf diesem separaten Tagesgeldkonto gezahlt.“ Das Anlagekonto für Aktien und ETFs steht in der App neben dem Hauptkonto (n26.com/de-at/aktien-und-etfs: „Finanzkonten für das Hauptkonto, Aktien und ETFs und Kryptowährungen“)."
           },
           "halalEtfsFonds": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE00B27YCN58",
-            "stand": "25.11.2026",
-            "hinweis": "Kaufbar: iShares MSCI World Islamic. justETF Österreich, Sparplan-Angebote für Österreich (Tabelle „Alle Angebote anzeigen“), Stand 11/2026, gelesen am 25.11.2026: N26 mit 0,00 € je Sparrate und 0,00 € Depotgebühr, neben Scalable Capital, Trade Republic, Trading 212, Bitpanda, Smartbroker und flatex.at. In Österreich gezählt werden die vier Halal-ETFs mit Vertriebszulassung für Österreich laut justETF Österreich (Profilseite je ISIN, gelesen 26.11.2026, alle vier Meldefonds): iShares MSCI World Islamic (IE00B27YCN58, dazu BlackRock Österreich „Zum Vertrieb Zugelassen In … Österreich“), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), Saturna Al-Kawthar (IE00BMYMHS24). Nicht zugelassen laut justETF Österreich: iShares MSCI USA und EM Islamic, alle HSBC-ETFs."
+            "url": "https://n26.com/de-de/aktien-und-etfs",
+            "stand": "21.10.2026",
+            "hinweis": "Kaufbar: iShares MSCI World Islamic, Invesco Dow Jones Islamic Global Developed Markets, HANetf Saturna Al-Kawthar Global Focused Equity. Nicht im Angebot: Invesco MSCI ACWI Islamic, Comgest Growth Europe S, Franklin Shariah Technology Fund. N26 Aktien und ETFs (deutsche Seite, dasselbe Produkt), Beleg vom 21.10.2026; die Österreich-Seite lädt per Skript und war am 01.12.2026 nicht lesbar. Laut diesem Beleg stehen die genannten Papiere nicht im Angebot. " + AT_ETF_UNIVERSUM
           },
           "halalSukuk": {
-            "url": "https://www.justetf.com/at/etf-profile.html?isin=IE000929U2U9",
-            "stand": "25.11.2026",
-            "hinweis": "Offen: iShares USD Sukuk (IE000929U2U9). justETF Österreich, Sparplan-Angebote für Österreich, gelesen am 25.11.2026: Die Tabelle nennt nur Scalable Capital, Trade Republic und Bitpanda, N26 steht nicht dabei. Frage an N26."
+            "url": "https://n26.com/de-de/aktien-und-etfs",
+            "stand": "21.10.2026",
+            "hinweis": "Kaufbar: iShares USD Sukuk. N26 Aktien und ETFs (deutsche Seite, dasselbe Produkt), Beleg vom 21.10.2026. " + AT_SUKUK_UNIVERSUM
           },
           "halalEdelmetalle": {
             "url": "https://www.finanzfluss.de/informer/etf/xs2115336336/",
-            "stand": "25.11.2026",
-            "hinweis": "Offen: Royal Mint Physical Gold ETC (XS2115336336). Für Österreich nicht belegt: justETF Österreich (Sparplan-Angebote, gelesen am 25.11.2026) nennt für Österreich nur Scalable Capital, Trade Republic, Trading 212 und Bitpanda, nicht N26. Frage an N26."
+            "stand": "07.11.2026",
+            "hinweis": "Kaufbar: Invesco Physical Gold, Invesco Physical Silver, Royal Mint Physical Gold ETC. Nicht im Angebot: WisdomTree Physical Gold, WisdomTree Core Physical Gold, WisdomTree Physical Swiss Gold, WisdomTree Physical Silver, WisdomTree Core Physical Silver. Invesco Physical Gold und Silver: N26 Aktien und ETFs (deutsche Seite), Beleg vom 21.10.2026. Royal Mint: Finanzfluss Informer, gelesen am 07.11.2026. Die fünf WisdomTree-ETCs stehen laut Beleg vom 21.10.2026 nicht im Angebot. " + AT_METALL_UNIVERSUM
           }
         },
         "finanzPunkte": {
@@ -4621,7 +4670,9 @@ export const OESTERREICH: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 1
+          "halalEtfsFonds": 3,
+          "halalSukuk": 1,
+          "halalEdelmetalle": 3
         }
       }
     ],

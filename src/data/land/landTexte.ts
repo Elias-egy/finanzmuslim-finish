@@ -42,9 +42,9 @@ const ZEILEN_HINWEIS: Record<Land, Record<string, string>> = {
   at: {
     royalMint: "Unsere Nummer 1 bei Gold: Barren und Münzen lassen sich ausliefern, und ein jährliches Shariah-Zertifikat liegt vor.",
     /* Prüfung 2: nur mit positivem Beleg des Emittenten. Dass justETF keine Warnung zeigt, ist kein Beleg. */
-    halalEtfsFonds: "Gezählt wird nur der iShares MSCI World Islamic: Für ihn bestätigt BlackRock die Zulassung in Österreich.",
-    halalSukuk: "Gezählt wird nur der iShares USD Sukuk: Für ihn bestätigt BlackRock die Zulassung in Österreich.",
-    halalEdelmetalle: "Gezählt wird nur der Royal Mint Gold-ETC: HANetf nennt Österreich bei den Registrierungen.",
+    halalEtfsFonds: "Wie viele der 6 Halal-ETFs und Fonds mit Zulassung für Österreich (FMA-Register) dort kaufbar sind: iShares MSCI World Islamic, Invesco Dow Jones Islamic, Invesco MSCI ACWI Islamic, Saturna Al-Kawthar, Comgest Growth Europe S und Franklin Shariah Technology Fund.",
+    halalSukuk: "Gezählt wird der iShares USD Sukuk, den BlackRock und das FMA-Register für Österreich zugelassen nennen.",
+    halalEdelmetalle: "Wie viele der 8 Edelmetall-ETCs dort kaufbar sind, die ihr Emittent für Österreich nennt: 7 ETCs von Invesco und WisdomTree und der Royal Mint Gold.",
     keinDispoAbStart: "Wird dir nach der Eröffnung kein Überziehungsrahmen eingeräumt?",
   },
   ch: {

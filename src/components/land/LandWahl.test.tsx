@@ -113,11 +113,22 @@ describe("Länderseite ohne Liste (DACH1)", () => {
 });
 
 describe("Nummer 1 in Österreich (DACH1, Prüfung S-1)", () => {
-  it("sagt im Kasten offen, dass die Nummer 1 in Österreich nicht steuereinfach ist", () => {
-    // VG16 (30.11.2026): Smartbroker+ und Traders Place sind gleich gut, aber der deutsche Smartbroker-Link ruht für Österreich; Platz 1 hat nur, wer einen Link mit belegtem Gebiet hat.
+  it("trägt im Kasten „Bestes Halal-Depot“ keinen Steuerhinweis; die Steuer steht nur als Zeile „Steuereinfach“ mit ja oder nein je Depot (VG19-01)", () => {
+    // VG19 (Elias 01.12.2026: „Die Steuer einmal im Jahr selbst angeben, das bitte nicht da rein … Steuern kommt dann als Unterinfo“).
     const { container } = zeige("/at/vergleich/depot", <VergleichDepot />);
-    const kasten = container.querySelector('[data-steuer-hinweis="at"]');
-    expect(kasten?.textContent).toContain("Traders Place nicht steuereinfach");
+    expect(container.querySelector('[data-steuer-hinweis="at"]')).toBeNull();
+    expect(container.textContent).not.toContain("Steuer einmal im Jahr selbst angeben");
+    const kasten = container.querySelector('section[aria-label="Bestes Halal-Depot"]');
+    expect(kasten?.textContent).toContain("Traders Place");
+    expect(kasten?.textContent).not.toMatch(/Steuer/);
+    // Die Zeile der Tabelle trägt für jedes der 13 Depots ein Zeichen „ja“ oder „nein“, passend zu `kapest` der Daten.
+    const label = [...container.querySelectorAll("span")].find((e) => e.textContent === "Steuereinfach (KESt wird abgeführt)")!;
+    const zeile = label.closest("div.contents")!;
+    const zeichen = [...zeile.querySelectorAll("svg[aria-label]")].map((e) => e.getAttribute("aria-label"));
+    const daten = landVergleich("at", "/vergleich/depot")!.anbieter;
+    expect(zeichen).toHaveLength(daten.length);
+    expect(zeichen.filter((z) => z === "nein")).toHaveLength(daten.filter((a) => a.werte.kapest === false).length);
+    expect(zeichen.filter((z) => z === "ja")).toHaveLength(daten.filter((a) => a.werte.kapest === true).length);
   });
 
   it("führt Scalable in Österreich mit Zinsbeleg in Depot, Edelmetallen und ETF-Sparplan, aber ohne Link (VG16)", () => {
@@ -156,21 +167,45 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
     for (const a of alle) expect(a.link ?? "", a.id).not.toMatch(/easybank-depot/);
   });
 
-  it("zählt nur in Österreich zugelassene Papiere (VG13: vier Halal-ETFs laut justETF Österreich) und zeigt Text statt eines Bruchs", () => {
+  it("zählt nur in Österreich zugelassene Papiere (VG19: 6 ETFs und Fonds, 1 Sukuk, 8 Edelmetall-ETCs laut FMA-Register und Emittenten) und zeigt Zähler wie Deutschland", () => {
     for (const pfad of ["/vergleich/depot", "/vergleich/edelmetalle", "/vergleich/etf-sparplan"]) {
       const liste = landVergleich("at", pfad)!;
-      expect(liste.anteilN, pfad).toEqual({ halalEtfsFonds: 4, halalSukuk: 1, halalEdelmetalle: 1 });
+      expect(liste.anteilN, pfad).toEqual({ halalEtfsFonds: 6, halalSukuk: 1, halalEdelmetalle: 8 });
+      expect(liste.anzeige, `${pfad}: kein Namenstext statt des Zählers`).toBeUndefined();
       for (const a of liste.anbieter) {
-        expect([null, "1 von 4", "2 von 4", "3 von 4", "4 von 4"], `${a.id} halalEtfsFonds`).toContain(a.werte.halalEtfsFonds ?? null);
-        // VG16: „0 von 1“ heißt laut Anbieter nicht kaufbar (DADAT Sukuk), die Seite zeigt „nicht kaufbar“.
-        for (const k of ["halalSukuk", "halalEdelmetalle"]) expect([null, "1 von 1", "0 von 1"], `${a.id} ${k}`).toContain(a.werte[k] ?? null);
+        expect([null, ...[0, 1, 2, 3, 4, 5, 6].map((n) => `${n} von 6`)], `${a.id} halalEtfsFonds`).toContain(a.werte.halalEtfsFonds ?? null);
+        // VG16: „0 von 1“ heißt laut Anbieter nicht kaufbar (DADAT Sukuk).
+        expect([null, "1 von 1", "0 von 1"], `${a.id} halalSukuk`).toContain(a.werte.halalSukuk ?? null);
+        expect([null, ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => `${n} von 8`)], `${a.id} halalEdelmetalle`).toContain(a.werte.halalEdelmetalle ?? null);
       }
     }
     const { container } = zeige("/at/vergleich/depot", <VergleichDepot />);
-    expect(container.textContent).toContain("Alle 4 Halal-ETFs");
-    // „1 von 12 Angeboten“ (Seitenzähler) enthält „1 von 1“: nur die Anlagenzählung „1 von 1“ ohne weitere Ziffer ist verboten.
-    expect(container.textContent).not.toMatch(/1 von 1(?!\d)/);
-    expect(container.textContent).not.toMatch(/von 4|bestätigt|mind\./);
+    // Kasten „Bestes Halal-Depot“ wie in Deutschland: Zähler statt Namen, Depotgebühr und Kosten pro Order.
+    const kasten = container.querySelector('section[aria-label="Bestes Halal-Depot"]')!.textContent!;
+    expect(kasten).toContain("Halal-ETFs und Fonds5 von 6");
+    expect(kasten).toContain("Sukuk1 von 1");
+    expect(kasten).toContain("Depotgebühr (Jahr)0 €");
+    expect(kasten).toContain("Kosten pro Orderab 0,95 €");
+    expect(container.textContent).toContain("8 von 8");
+    for (const alt of ["Alle 4 Halal-ETFs", "3 Halal-ETFs", "2 Halal-ETFs", "nicht kaufbar"]) expect(container.textContent, alt).not.toContain(alt);
+    expect(container.textContent).not.toMatch(/von 4(?!\d)|bestätigt|mind\./);
+    // Offene Zellen zeigen wie in Deutschland „Offen“ (easybank, Bank Direkt, Börse Live: nichts belegt).
+    expect(container.textContent).toContain("Offen");
+    // „1 von 13 Angeboten“ (Seitenzähler) enthält „1 von 1“: der Sukuk-Zähler „1 von 1“ steht trotzdem in der Tabelle.
+    expect(container.textContent).toMatch(/Sukuk1 von 1/);
+  });
+
+  it("Kosten pro Order und Depotgebühr stehen als eine kurze Zahl je Depot, der ganze Satz bleibt in den Daten (VG19)", () => {
+    const { container } = zeige("/at/vergleich/depot", <VergleichDepot />);
+    const text = container.textContent!;
+    for (const lang of ["0,95€ unter 500€", "1 € (Wiener Börse 2 €)", "0,99 € (gettex), Xetra 1,99 €", "0 € (Wiener Börse 0 €)", "5,90 € bis 3.500 €", "1,90 € + 0,1 % (Wiener Börse"]) {
+      expect(text, lang).not.toContain(lang);
+    }
+    expect(text).toContain("ab 5,90 €");
+    expect(text).toContain("ab 1,90 € + 0,1 %");
+    expect(text).toContain("0,12 % + 18 €");
+    const dkb = landVergleich("at", "/vergleich/depot")!.anbieter.find((a) => a.id === "dkb-depot-at")!;
+    expect(dkb.werte.orderkosten).toBe("10€");
   });
 
   it("sagt bei der DKB in Österreich: nicht steuereinfach", () => {
