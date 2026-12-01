@@ -19,7 +19,7 @@ import { edelmetallAnzeige } from "@/data/anzeige/edelmetall";
 import { juengsterStand } from "@/lib/juengsterStand";
 import { rangfolge } from "@/lib/rangfolge";
 import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
-import { RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
+import { RH3, RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 
 /**
@@ -219,6 +219,173 @@ const HaendlerText = () => (
   </>
 );
 
+/* ------------------------------------------------------------------------------------------------------------------------------------
+ * H9 (01.12.2026), Elias VG19-01: „guck auch nochmal den Blogbeitrag darunter von Finanzfluss an. Was ist ein Depot? Sowas. Da gibt es auch da
+ * ist so viel“. Neue Abschnitte für den Rahmen „Halal Gold kaufen“: Was ist ein Gold-ETC?, Physisches Gold oder Gold im Depot?, Kosten beim
+ * Goldkauf, Wie sicher ist Gold im Depot?, Gold kaufen im Depot Schritt für Schritt. Zahlen aus halalAnlagen, EDELMETALL_WEGE und den Depots.
+ * Halal-Sätze nur, wie sie schon auf dieser Seite stehen (WegeText, FAQ). „in gold investieren“ gehört /blog/halal-gold-kaufen (h4, D24), kein H2.
+ * ------------------------------------------------------------------------------------------------------------------------------------ */
+
+/** „0,25 %“ wird 0.25. */
+const prozent = (label: string) => Number(/([\d,]+)\s?%/.exec(label)?.[1]?.replace(",", ".") ?? NaN);
+const GOLD_ETCS = [ROYAL_MINT, ...GOLD_ISINS]
+  .map((isin) => halalAnlagen.find((a) => a.isin === isin))
+  .filter((a): a is (typeof halalAnlagen)[number] => !!a && Number.isFinite(prozent(a.kostenLabel)))
+  .sort((p, q) => prozent(p.kostenLabel) - prozent(q.kostenLabel));
+const KOSTEN_VON = GOLD_ETCS[0]?.kostenLabel;
+const KOSTEN_BIS = GOLD_ETCS[GOLD_ETCS.length - 1]?.kostenLabel;
+/** Laufende Kosten des Royal-Mint-ETC bei 500 € im Jahr, in Euro. */
+const RM_500 = `${((500 * prozent(RM.kostenLabel)) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+const ORDER_NULL = edelmetallAnzeige.filter((a) => a.werte.orderkosten === "0€").length;
+
+const GoldEtcText = () => (
+  <>
+    <RText>
+      ETC steht für Exchange Traded Commodity. Das ist ein Wertpapier, das den Preis eines Rohstoffs abbildet, hier den
+      Goldpreis.
+    </RText>
+    <RText>
+      Du kaufst es im Depot wie eine Aktie oder einen ETF. Steigt der Goldpreis, steigt dein ETC. Fällt er, fällt auch dein
+      ETC.
+    </RText>
+    <RText>
+      Bei den Gold-ETCs in diesem Vergleich liegt hinter jedem Anteil echtes Gold im Tresor. Sie haben ein Shariah-Zertifikat.
+    </RText>
+    <RText>
+      Unsere Nummer 1 ist der{" "}
+      <Link to={RM_PFAD} className="font-semibold text-primary hover:underline">
+        Gold-ETC der Royal Mint
+      </Link>{" "}
+      (ISIN {RM.isin}). Bei ihm kannst du dir das Gold als Barren oder Münzen ausliefern lassen.
+    </RText>
+    <RText>Mit einem ETF hat der ETC nur gemeinsam, dass beide an der Börse gehandelt werden.</RText>
+    <RText>
+      Ein Gold-ETC passt zu dir, wenn du Gold im selben Depot wie deine Halal-ETFs halten willst und dich nicht um die
+      Lagerung kümmern möchtest.
+    </RText>
+  </>
+);
+
+const PhysischText = () => (
+  <>
+    <RText>
+      Gold online kaufen geht auf zwei Arten. Du bestellst Barren oder Münzen bei einem Händler, oder du kaufst einen
+      Gold-ETC im Depot.
+    </RText>
+    <RH3 id="barren-und-muenzen">Barren und Münzen</RH3>
+    <RText>
+      Du hältst das Gold selbst in der Hand. Dafür zahlst du beim Kauf einen Aufschlag auf den Goldpreis, bei kleinen
+      Stücken einen deutlich höheren. Aufbewahren musst du es selbst oder in einem Schließfach.
+    </RText>
+    <RH3 id="gold-etc-im-depot">Gold-ETC im Depot</RH3>
+    <RText>
+      Du startest schon mit einem Anteil, oft unter 100 Euro, und kannst einen Sparplan einrichten. Die Aufbewahrung
+      übernimmt eine Verwahrstelle, dafür zahlst du laufende Kosten im Jahr.
+    </RText>
+    <RText>
+      Für Muslime gilt bei beiden dieselbe Bedingung: Zahlung und Übergabe müssen zusammenfallen. Was das je Weg heißt, steht
+      im nächsten Abschnitt.
+    </RText>
+    <RText>Du musst dich nicht für einen Weg entscheiden. Beides lässt sich gut kombinieren.</RText>
+  </>
+);
+
+/* Quelle Umsatzsteuer: https://www.gesetze-im-internet.de/ustg_1980/__25c.html (§ 25c UStG, Lieferung von Anlagegold steuerfrei, nur Gold),
+   gelesen 01.12.2026. */
+const KostenText = () => (
+  <>
+    <RText>Beim Gold zahlst du an anderen Stellen als bei einem ETF. Diese Kosten solltest du kennen.</RText>
+    <RListe
+      punkte={[
+        {
+          titel: "Aufschlag beim Händler",
+          text: "Barren und Münzen kosten mehr als der reine Goldpreis. Je kleiner das Stück, desto größer der Aufschlag. Beim Verkauf zahlt dir der Händler etwas weniger als den Goldpreis.",
+        },
+        {
+          titel: "Laufende Kosten",
+          text:
+            KOSTEN_VON && KOSTEN_BIS
+              ? `Ein Gold-ETC kostet jedes Jahr einen kleinen Anteil. Bei den zertifizierten in unserem Vergleich sind es ${KOSTEN_VON} bis ${KOSTEN_BIS} im Jahr.`
+              : "Ein Gold-ETC kostet jedes Jahr einen kleinen Anteil deines Betrags.",
+        },
+        {
+          titel: "Orderkosten",
+          text: `Jeder Kauf im Depot kostet die Ordergebühr deines Brokers. Bei ${ORDER_NULL} der ${edelmetallAnzeige.length} Depots hier ist sie 0 €.`,
+        },
+        {
+          titel: "Spread",
+          text: "Kauf- und Verkaufskurs liegen etwas auseinander. Den Unterschied zahlst du beim Handel mit.",
+        },
+        {
+          titel: "Lagerung",
+          text: "Liegen deine Barren im Schließfach, zahlst du Miete dafür. Beim ETC steckt die Lagerung schon in den laufenden Kosten.",
+        },
+      ]}
+    />
+    <RText>
+      Ein Beispiel mit 500 €: Beim Royal-Mint-ETC sind es {RM.kostenLabel} im Jahr, also {RM_500}.
+    </RText>
+    <RText>
+      Anlagegold ist in Deutschland von der Umsatzsteuer befreit. Bei Silber gilt diese Befreiung nicht, dort zahlst du sie
+      beim Kauf von Barren mit.
+    </RText>
+  </>
+);
+
+const SicherText = () => (
+  <>
+    <RText>
+      Der Gold-ETC liegt in deinem Depot wie jedes andere Wertpapier. Geht dein Broker pleite, ziehst du ihn in ein anderes
+      Depot um.
+    </RText>
+    <RText>
+      Das Gold selbst liegt im Tresor einer Verwahrstelle. Beim Royal-Mint-ETC ist das die Royal Mint in Wales.
+    </RText>
+    <RText>
+      Bei Barren zu Hause trägst du das Risiko selbst, etwa bei einem Einbruch. Darum nutzen viele dafür ein Schließfach.
+    </RText>
+    <RText>
+      Ein Restrisiko bleibt beim Herausgeber des ETC. Darum zählt, dass hinter jedem Anteil echtes Gold liegt. Bei den ETCs
+      in unserem Vergleich ist das so.
+    </RText>
+    <RText>
+      Vor Kursschwankungen schützt dich der ETC nicht. In manchen Jahren fällt der Goldpreis deutlich, und Gold zahlt dir
+      keinen laufenden Ertrag.
+    </RText>
+  </>
+);
+
+const SchritteText = () => (
+  <>
+    <RListe
+      punkte={[
+        {
+          titel: "Schritt 1",
+          text: `Wähle ein Depot aus dem Vergleich oben. Bei ${RM_DEPOTS.length} Depots kannst du den Royal-Mint-ETC kaufen.`,
+        },
+        { titel: "Schritt 2", text: "Eröffne das Depot beim Anbieter. Lehne Zinsen und Kredit ab, wo er sie anbietet." },
+        { titel: "Schritt 3", text: "Überweise Geld von deinem Girokonto auf das Verrechnungskonto des Depots." },
+        { titel: "Schritt 4", text: `Such in der App nach der ISIN ${RM.isin} oder nach dem Namen des ETCs.` },
+        { titel: "Schritt 5", text: "Kaufe einmal oder richte einen Sparplan ein, wenn dein Depot das für den ETC anbietet." },
+      ]}
+    />
+    <RText>
+      Willst du später das echte Gold, beantragst du die Auslieferung beim Herausgeber. Wie das geht, steht auf der Seite zum{" "}
+      <Link to={RM_PFAD} className="font-semibold text-primary hover:underline">
+        Royal-Mint-ETC
+      </Link>
+      .
+    </RText>
+    <RText>
+      Alle Halal-Anlagen je Broker, also auch ETFs und Sukuk, findest du im{" "}
+      <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">
+        Depot-Vergleich
+      </Link>
+      .
+    </RText>
+  </>
+);
+
 /**
  * SEO93-04 (Elias 01.12.2026, „wie bei Finanzfluss“): H1 mit Jahr, darunter die Unterzeile mit dem Monat des Updates. Der Rahmen „Halal Gold
  * kaufen“ bleibt vorn (Vault data/seo/SEITENKARTE.tsv; „in gold investieren“ gehört /blog/halal-gold-kaufen, h4-chance-je-seite). Kein Doppelpunkt
@@ -345,7 +512,12 @@ const VergleichEdelmetalle = () => (
     ratgeber={
       <BeschreibungsBlock
         abschnitte={[
+          { id: "was-ist-ein-gold-etc", titel: "Was ist ein Gold-ETC?", inhalt: <GoldEtcText /> },
+          { id: "physisch-oder-depot", titel: "Physisch oder im Depot?", ueberschrift: "Physisches Gold oder Gold im Depot?", inhalt: <PhysischText /> },
           { id: "drei-wege", titel: "Drei Wege zu Gold und Silber", inhalt: <WegeText /> },
+          { id: "kosten-goldkauf", titel: "Kosten beim Goldkauf", inhalt: <KostenText /> },
+          { id: "gold-sicher", titel: "Wie sicher ist Gold im Depot?", inhalt: <SicherText /> },
+          { id: "gold-kaufen-schritte", titel: "Schritt für Schritt", ueberschrift: "Gold kaufen im Depot Schritt für Schritt", inhalt: <SchritteText /> },
           { id: "silber-platin-rohstoffe", titel: "Silber, Platin und Rohstoffe", ueberschrift: "Silber, Platin und die anderen Rohstoffe", inhalt: <RohstoffeText /> },
           { id: "fragen-beim-haendler", titel: "Die drei Fragen beim Händler", inhalt: <HaendlerText /> },
         ]}

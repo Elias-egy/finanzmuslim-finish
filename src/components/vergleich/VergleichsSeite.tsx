@@ -37,6 +37,7 @@ import { LandWahl } from "@/components/land/LandWahl";
 import { LandInVorbereitung } from "@/components/land/LandInVorbereitung";
 import { freigegebeneLaender, hatLandVersion, landFreigegeben, landVergleich } from "@/data/land";
 import { BEISPIEL_EINTRAG } from "@/data/land/beispiel";
+import { beschreibungLand, beschreibungLandFragen } from "./BeschreibungLand";
 import { filterFuerLand, finanzMaxFuerLand, LAND_SPRACHE, zeilenFuerLand } from "@/data/land/landTexte";
 import { LAENDER, landPfad } from "@/lib/land";
 import { festeOrdnung } from "@/lib/landRangfolge";
@@ -246,12 +247,12 @@ export const VergleichsSeite = ({
   const datenStandSatz = stand !== seitenStand ? ` Anbieterdaten zuletzt geprüft am ${stand}.` : "";
   const quellenHinweis = land === "de" ? quellenHinweisDe : (eigeneListe?.quellenHinweis ?? "");
   const ansichtAlle = land === "de" ? ansichtAlleDe : undefined;
-  const ratgeber = land === "de" ? ratgeberDe : undefined;
+  const ratgeber = land === "de" ? ratgeberDe : beispiel ? undefined : beschreibungLand(land, pfad);
   const vorneweg = land === "de" ? vorneWegDe : undefined;
   /* Der freie Abschnitt unter der Tabelle ist deutscher Text (Edelmetalle: Händler in Deutschland, deutsches Steuerrecht). */
   const zusatz = land === "de" ? zusatzDe : undefined;
   const kriterien = (!beispiel && eigeneListe?.kriterien) || kriterienDe;
-  const faq = land === "de" ? faqDe : [];
+  const faq = land === "de" ? faqDe : beispiel ? [] : beschreibungLandFragen(land, pfad);
   const einleitung =
     land === "de" ? (
       einleitungDe

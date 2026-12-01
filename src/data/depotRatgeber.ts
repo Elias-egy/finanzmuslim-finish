@@ -3,7 +3,7 @@ import { depotAnzeige } from "@/data/anzeige/depot";
 import { kostenKurz } from "@/data/kostenKurz";
 import { anzahlOhneZinsen, meisteHalalVon, type RohAnbieter } from "@/data/vergleichHelfer";
 import { kreditKurz, kreditSache, zinsHinweis } from "@/data/zinsHinweise";
-import { etfListe, sparplanAuf } from "@/data/halalEtfListe";
+import { anlageVon, etfListe, sparplanAuf } from "@/data/halalEtfListe";
 import { rangfolge } from "@/lib/rangfolge";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 
@@ -245,6 +245,55 @@ export const depotFragen = (): Array<{ frage: string; antwort: string }> => {
   // beste für Anfänger?“ und „Wie eröffne ich ein Depot?“ fielen weg, weil „Welcher ist der beste Broker“, „Was ist ein Halal-Broker?“ und der
   // Abschnitt „So eröffnest du dein Depot“ dasselbe sagen.
   return f;
+};
+
+/* ------------------------------------------------------------------------------------------------------------------------------------
+ * H9 (01.12.2026), Elias VG19-01: „guck auch nochmal den Blogbeitrag darunter von Finanzfluss an. Was ist ein Depot? Sowas. Da gibt es auch da
+ * ist so viel“ (Vault raw/2026-12-01-elias-vg19-01-autor-bild-reihenfolge-weg-at-depot-leer.md). Zahlen für die neuen Abschnitte des
+ * Beschreibungsblocks, alle aus denselben Daten wie die Tabelle.
+ * ------------------------------------------------------------------------------------------------------------------------------------ */
+
+/** Depots mit 0 € Depotgebühr in der ganzen Liste. */
+export const depotGebuehrFrei = depotAnzeige.filter((a) => a.werte.depotgebuehr === "0€").length;
+/** Depots, bei denen die Ausführung des ETF-Sparplans 0 € kostet (nur glatt „0€“, nicht „0€ bei …“). */
+export const depotSparplanFrei = depotAnzeige.filter((a) => a.werte.etfSparplanKosten === "0€").length;
+/** Depots, bei denen der Broker die Steuer abführt (Zeile „Steuer wird abgeführt“). */
+export const depotSteuerAbgefuehrt = depotAnzeige.filter((a) => a.werte.kapest === true).length;
+/** Depots, an denen du nur an deutschen Handelsplätzen kaufst. */
+export const depotNurDeutschland = depotAnzeige.filter((a) => a.werte.handelsplaetze === "DE").length;
+
+/** Alle Anlagen einer Art („12 von 12“) und mindestens eine („mind. 1 von 3“ zählt mit), in der Reihenfolge der Tabelle. */
+export const depotHalalAbdeckung = (key: keyof typeof ZAEHL) => {
+  let von = 0;
+  const alle: RohAnbieter[] = [];
+  let eins = 0;
+  for (const a of depotReihe) {
+    const m = /^(?:mind\. )?(\d+) von (\d+)$/.exec(String(a.werte[key] ?? ""));
+    if (!m) continue;
+    const x = Number(m[1]);
+    von = Number(m[2]);
+    if (x >= 1) eins += 1;
+    if (x === von && !String(a.werte[key]).startsWith("mind.")) alle.push(a);
+  }
+  return { von, alle, eins };
+};
+
+/** Wo der Sparplan am günstigsten startet: niedrigste Sparrate der Depots vorn und wer sie hat. Ohne Angabe null. */
+export const sparplanStart = (): { ab: number; namen: string[] } | null => {
+  const sparab = depotVorn.map((a) => ({ a, v: erstesEuro(String(a.werte.sparrate ?? "")) })).filter((x) => x.v !== null);
+  if (!sparab.length) return null;
+  const ab = Math.min(...sparab.map((x) => x.v as number));
+  return { ab, namen: sparab.filter((x) => x.v === ab).map((x) => x.a.name) };
+};
+
+/** Laufende Kosten des ersten ETFs aus /blog/halal-etf als Beispiel in Euro: „0,30 %“ und 10.000 € werden „30 €“. */
+export const etfKostenBeispiel = (): { name: string; prozent: string; euro: string } | null => {
+  const e = etfListe[0];
+  if (!e) return null;
+  const label = anlageVon(e.isin).kostenLabel;
+  const p = Number(/([\d,]+)\s?%/.exec(label)?.[1]?.replace(",", ".") ?? NaN);
+  if (!Number.isFinite(p)) return null;
+  return { name: e.kurz ?? e.name, prozent: label, euro: `${(p * 100).toLocaleString("de-DE", { maximumFractionDigits: 2 })} €` };
 };
 
 /** Niedrigste Sparrate eines ETF-Sparplans in der ganzen Liste, in Euro, aus den Daten („1€ bis 5.000€“ wird 1; „0€ bis unbegrenzt“ ist keine Rate und zählt nicht). Ohne Angabe null. */

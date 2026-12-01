@@ -28,6 +28,13 @@ import {
   depotAbgeraten,
   depotOffen,
   depotAnzahl,
+  depotGebuehrFrei,
+  depotHalalAbdeckung,
+  depotNurDeutschland,
+  depotSparplanFrei,
+  depotSteuerAbgefuehrt,
+  etfKostenBeispiel,
+  sparplanStart,
   depotMeisteHalalId,
   depotOhneZinsenSatz,
   depotSiegerId,
@@ -39,19 +46,30 @@ import {
   vorteile,
 } from "@/data/depotRatgeber";
 
+/* H9 (01.12.2026), Elias VG19-01: „guck auch nochmal den Blogbeitrag darunter von Finanzfluss an. Was ist ein Depot? Sowas. Da gibt es auch da ist
+   so viel“. Neu nach Finanzfluss /vergleich/depot (9 H2, rund 2.050 Wörter, h7 Abschnitt 1): Was ist ein Depot?, Wie findest du das passende Depot?,
+   Wo kannst du Halal-ETFs, Sukuk und Gold kaufen?, Kosten als Liste, Sicherheit, Depot kündigen, Filialbank, Direktbank oder Neobroker? */
 const EINTRAEGE: RatgeberEintrag[] = [
   { id: "beste-halal-depots", titel: "Die besten Halal-Depots" },
+  { id: "was-ist-ein-depot", titel: "Was ist ein Depot?" },
   { id: "broker-vergleich", titel: "Welcher Broker passt?" },
+  { id: "passendes-depot", titel: "Das passende Depot finden" },
+  { id: "halal-anlagen-kaufen", titel: "Halal-ETFs, Sukuk und Gold" },
   { id: "depot-kosten", titel: "Depot-Kosten im Vergleich" },
   { id: "depot-sicher", titel: "Wie sicher ist dein Depot?" },
   { id: "depot-eroeffnen", titel: "Depot eröffnen" },
-  { id: "depot-wechseln", titel: "Depot wechseln" },
+  { id: "depot-wechseln", titel: "Depot wechseln oder kündigen" },
+  { id: "filialbank-direktbank-neobroker", titel: "Filialbank, Direktbank, Neobroker" },
   { id: "nicht-empfohlen", titel: "Nicht empfohlen" },
   { id: "so-vergleichen-wir", titel: "So vergleichen wir" },
   { id: "fazit", titel: "Fazit" },
   { id: "haeufige-fragen", titel: "Häufige Fragen" },
   { id: "unsere-vergleiche", titel: "Unsere Vergleiche" },
 ];
+
+/** „A, B und C“ */
+const reihe = (namen: string[]) =>
+  namen.length < 2 ? (namen[0] ?? "") : `${namen.slice(0, -1).join(", ")} und ${namen[namen.length - 1]}`;
 
 const VERGLEICHE = [
   { to: "/vergleich/girokonto", name: ANKER_VERGLEICH["/vergleich/girokonto"] },
@@ -73,6 +91,11 @@ export const DepotRatgeber = ({
   const sieger = depotVorn.find((a) => a.id === depotSiegerId) ?? null;
   const sparplan = sparplanZeilen();
   const siegerSatz = depotSiegerSatz();
+  const start = sparplanStart();
+  const etfs = depotHalalAbdeckung("halalEtfsFonds");
+  const sukuk = depotHalalAbdeckung("halalSukuk");
+  const gold = depotHalalAbdeckung("halalEdelmetalle");
+  const beispiel = etfKostenBeispiel();
   return (
     <VergleichsRatgeber eintraege={EINTRAEGE} nummerEins={sieger} auszeichnung={auszeichnungen.nummerEins}>
       <RH2 id="beste-halal-depots" gross>
@@ -84,12 +107,40 @@ export const DepotRatgeber = ({
         Kannst du ein Depot ohne Zinsen führen, und wie viele Halal-Anlagen kaufst du dort? Dazu kommen die Kosten.
       </RText>
       <RText>{depotOhneZinsenSatz()}</RText>
+      {/* VIDEO-PLATZ (SEO85-Prüfbericht): Hier gehört später Elias' Video „So eröffnest du dein Halal-Depot“ hin, als H3 mit VideoObject im Schema,
+          ohne Marke oder mit der aktuellen Nummer 1 (SEO83-03: kein Video zu einem Anbieter, der nicht vorn liegt). Zweiter Platz: unter „So eröffnest du dein Depot“. */}
+
+      {/* H9: wie Finanzfluss „Was ist ein Depot?“ als erste H2 nach dem Überblick. Der Kasten „Depot und Broker“ ist von oben hierher gezogen. */}
+      <RH2 id="was-ist-ein-depot">Was ist ein Depot?</RH2>
+      <RText>Ein Depot ist wie ein Konto für Wertpapiere. Darin liegen deine ETFs, Aktien, Sukuk und Gold-ETCs.</RText>
+      <RText>
+        Geld liegt im Depot selbst nicht. Dafür gehört zu jedem Depot ein Verrechnungskonto. Von dort geht das Geld ab, wenn
+        du kaufst. Dorthin kommt es zurück, wenn du verkaufst.
+      </RText>
+      <RText>
+        Auf dieses Verrechnungskonto schaust du als Muslim genau. Manche Broker zahlen dort Zinsen auf dein Guthaben. Darum
+        steht in unserem Vergleich bei jedem Depot, ob du es ohne Zinsen nutzen kannst.
+      </RText>
       <RHinweis titel="Depot und Broker meinen hier dasselbe">
         Der Broker führt deine Käufe aus, im Depot liegen deine Anlagen. Fast jeder Broker bietet beides an, darum
         vergleichen wir sie zusammen.
       </RHinweis>
-      {/* VIDEO-PLATZ (SEO85-Prüfbericht): Hier gehört später Elias' Video „So eröffnest du dein Halal-Depot“ hin, als H3 mit VideoObject im Schema,
-          ohne Marke oder mit der aktuellen Nummer 1 (SEO83-03: kein Video zu einem Anbieter, der nicht vorn liegt). Zweiter Platz: unter „So eröffnest du dein Depot“. */}
+      <RText>
+        Ein Depot kostet dich bei den meisten Anbietern nichts. Bei {depotGebuehrFrei} der {depotAnzahl} Depots in unserem
+        Vergleich ist die Depotführung kostenlos. Du zahlst dann nur, wenn du kaufst oder verkaufst.
+      </RText>
+      <RText>
+        Ohne Depot kannst du keinen Halal-ETF und keinen Gold-ETC kaufen. Willst du jeden Monat einen festen Betrag anlegen,
+        richtest du im Depot einen{" "}
+        <Link to="/vergleich/etf-sparplan" className="font-semibold text-primary hover:underline">
+          ETF-Sparplan
+        </Link>{" "}
+        ein.
+      </RText>
+      <RText>
+        Ein Depot ist kein Sparbuch. Der Wert deiner Anlagen steigt und fällt mit der Börse. Mit einem Aktien-ETF bist du an
+        Firmen beteiligt, statt Zinsen zu bekommen.
+      </RText>
 
       <RH2 id="broker-vergleich">Broker-Vergleich: Welcher Broker passt zu Muslimen?</RH2>
       <RText>
@@ -137,7 +188,153 @@ export const DepotRatgeber = ({
         .
       </RText>
 
+      {/* H9: wie Finanzfluss „Wie findest du das passende Depot?“. Die zwei Lesertypen nach Elias (Regelbuch vergleiche-und-rangfolge, Gilt, 07.11.:
+          „Und es gibt halt entweder will einer einen simplen Broker haben.“). Zahlen aus den Daten, kein Platz, kein „das beste für dich“. */}
+      <RH2 id="passendes-depot">Wie findest du das passende Depot?</RH2>
+      <RText>
+        Das passende Depot hängt davon ab, was du kaufen willst und wie oft. Die meisten Leser gehören zu einem von zwei
+        Typen.
+      </RText>
+      <RH3 id="einfach-starten">Du willst einfach starten</RH3>
+      <RText>
+        Du legst jeden Monat einen kleinen Betrag in einen oder zwei Halal-ETFs. Dann zählen ein kostenloser Sparplan und eine
+        App, mit der du gut klarkommst.
+      </RText>
+      {start && (
+        <RText>
+          Bei {reihe(start.namen)} startet der ETF-Sparplan schon ab {String(start.ab).replace(".", ",")} € im Monat. Du
+          kannst also mit dem anfangen, was gerade übrig ist.
+        </RText>
+      )}
+      <RText>
+        Ein Beispiel: Mit 50 € im Monat hast du nach einem Jahr 600 € angelegt, ohne dass du je selbst eine Order aufgibst.
+      </RText>
+      <RH3 id="viel-auswahl">Du willst möglichst viel Auswahl</RH3>
+      <RText>
+        Du willst neben ETFs auch Sukuk und Gold im selben Depot haben. Dann zählt, wie viele Halal-Anlagen du dort kaufen
+        kannst.
+      </RText>
+      <RText>
+        So musst du später nicht für jede Anlage ein neues Depot eröffnen. Alles liegt an einem Ort, und du behältst den
+        Überblick.
+      </RText>
+      {etfs.alle.length > 0 && (
+        <RText>
+          Alle {etfs.von} Halal-ETFs und Fonds aus unserem Vergleich bekommst du bei {reihe(etfs.alle.map((a) => a.name))}.
+        </RText>
+      )}
+      <RText>Egal welcher Typ du bist, diese Fragen helfen dir bei der Wahl:</RText>
+      <RListe
+        punkte={[
+          {
+            titel: "Ohne Zinsen",
+            text: "Liegt dein Geld auf dem Verrechnungskonto ohne Zinsen? Das steht in der ersten Zeile des Vergleichs.",
+          },
+          {
+            titel: "Sparplan oder Einzelkauf",
+            text: "Sparst du jeden Monat, zählen die Kosten des Sparplans. Kaufst du selten größere Beträge, zählen die Kosten pro Order.",
+          },
+          {
+            titel: "Börsen im Ausland",
+            text: `Willst du auch an Börsen im Ausland kaufen? Bei ${depotNurDeutschland} Depots handelst du nur an deutschen Handelsplätzen.`,
+          },
+          {
+            titel: "App",
+            text: "Nutzt du das Depot fast nur am Handy, schau auf die Bewertung der App. Sie steht im Vergleich bei jedem Depot.",
+          },
+          {
+            titel: "Steuer",
+            text: `Bei ${depotSteuerAbgefuehrt} der ${depotAnzahl} Depots führt der Broker die Steuer für dich ab. Sonst gibst du Gewinne selbst in der Steuererklärung an.`,
+          },
+        ]}
+      />
+      <RText>
+        Du legst dich mit der Wahl nicht für immer fest. Du darfst mehrere Depots haben, und ein Depotübertrag innerhalb
+        Deutschlands kostet nichts.
+      </RText>
+
+      {/* H9: Auftrag „Wo kannst du Halal-ETFs, Sukuk und Gold kaufen?“. Nur Zählungen aus den Zeilen halalEtfsFonds, halalSukuk, halalEdelmetalle;
+          kein Halal-Urteil, „mind.“-Angaben zählen nur bei „mindestens eine“. */}
+      <RH2 id="halal-anlagen-kaufen">Wo kannst du Halal-ETFs, Sukuk und Gold kaufen?</RH2>
+      <RText>
+        Ein Depot ohne Zinsen hilft dir wenig, wenn deine Halal-Anlagen dort fehlen. Darum zählen wir bei jedem Depot, was du
+        dort kaufen kannst.
+      </RText>
+      <RListe
+        punkte={[
+          {
+            titel: "Halal-ETFs und Fonds",
+            text: `Alle ${etfs.von} aus unserem Vergleich gibt es bei ${etfs.alle.length} Depots. Mindestens einen bekommst du bei ${etfs.eins}.`,
+          },
+          {
+            titel: "Sukuk",
+            text: (
+              <>
+                Alle {sukuk.von} Sukuk-ETFs und Fonds gibt es bei {sukuk.alle.length} Depots, mindestens einen bei {sukuk.eins}.
+                Was hinter Sukuk steckt, liest du im Beitrag{" "}
+                <Link to="/blog/sukuk" className="font-semibold text-primary hover:underline">
+                  Sukuk
+                </Link>
+                .
+              </>
+            ),
+          },
+          {
+            titel: "Gold und Silber",
+            text: (
+              <>
+                Alle {gold.von} Gold- und Silber-ETCs bekommst du bei {gold.alle.length} Depots. Welche Depots beim Gold vorn
+                liegen, zeigt der Vergleich{" "}
+                <Link to="/vergleich/edelmetalle" className="font-semibold text-primary hover:underline">
+                  {ANKER_VERGLEICH["/vergleich/edelmetalle"]}
+                </Link>
+                .
+              </>
+            ),
+          },
+        ]}
+      />
+      <RText>
+        Die genaue Zahl je Depot steht oben in der Tabelle. Kosten und Rendite jedes Halal-ETFs findest du im Beitrag{" "}
+        <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
+          Beste Halal ETFs 2026
+        </Link>
+        .
+      </RText>
+
       <RH2 id="depot-kosten">Depot-Kosten im Vergleich</RH2>
+      {/* H9: wie Finanzfluss „Welche Kosten können entstehen?“ als Liste mit fettem Anfang. */}
+      <RText>Bei einem Depot fallen nicht überall dieselben Kosten an. Diese fünf solltest du kennen.</RText>
+      <RListe
+        punkte={[
+          {
+            titel: "Depotgebühr",
+            text: `Was die Verwahrung im Jahr kostet. Bei ${depotGebuehrFrei} der ${depotAnzahl} Depots ist sie 0 €.`,
+          },
+          {
+            titel: "Orderkosten",
+            text: "Was ein Kauf oder Verkauf kostet. Manche Broker nehmen einen festen Betrag, andere einen Anteil der Summe.",
+          },
+          {
+            titel: "Sparplan",
+            text: `Was eine Ausführung im Sparplan kostet. Bei ${depotSparplanFrei} Depots ist sie kostenlos.`,
+          },
+          {
+            titel: "Fremdkosten",
+            text: "Manche Börsen nehmen eine eigene Gebühr. Der Broker nennt sie Börsengebühr oder Fremdkostenpauschale.",
+          },
+          {
+            titel: "Spread",
+            text: "Der Unterschied zwischen Kauf- und Verkaufskurs. Er steht auf keiner Rechnung und kostet dich trotzdem bei jedem Kauf ein wenig.",
+          },
+        ]}
+      />
+      {beispiel && (
+        <RText>
+          Dazu kommen die laufenden Kosten des ETFs. Die zahlst du an die Fondsgesellschaft, egal bei welchem Broker du kaufst.
+          Der {beispiel.name} kostet {beispiel.prozent} im Jahr, bei 10.000 € also {beispiel.euro}.
+        </RText>
+      )}
       <RText>So viel zahlst du bei den {depotVorn.length} Depots vorn im Vergleich.</RText>
       <RTabelle
         unterschrift="Kosten der Depots vorn im Vergleich"
@@ -161,9 +358,36 @@ export const DepotRatgeber = ({
         Das Geld auf deinem Verrechnungskonto ist wie bei jeder Bank in der EU bis 100.000 € gesetzlich abgesichert.
       </RText>
       <RText>Fallen die Kurse, schützt dich das nicht: Der Wert deiner Anlagen kann schwanken.</RText>
+      {/* Quelle: https://www.gesetze-im-internet.de/kagb/__92.html (§ 92 Abs. 1 KAGB, Sondervermögen getrennt vom Vermögen der
+          Kapitalverwaltungsgesellschaft), gelesen 01.12.2026. */}
+      <RText>
+        Bei einem ETF gibt es eine zweite Trennung. Das Geld im Fonds ist Sondervermögen und liegt getrennt vom Vermögen der
+        Fondsgesellschaft.
+      </RText>
+      {/* Quelle: https://www.gesetze-im-internet.de/eaeg/__4.html (§ 4 Abs. 2 EAEG: „90 Prozent … und den Gegenwert von 20 000 Euro“),
+          gelesen 01.12.2026. */}
+      <RText>
+        Kann ein Broker in Deutschland dein Geld oder deine Wertpapiere nicht zurückgeben, springt die gesetzliche
+        Anlegerentschädigung ein. Sie zahlt 90 % des Betrags, höchstens 20.000 €.
+      </RText>
+      <RText>
+        Welche Bank hinter deinem Depot steht, siehst du vor der Eröffnung im Vergleich in der Zeile „Depotführende Bank“.
+      </RText>
+      <RText>
+        Im Alltag ist Betrug die größere Gefahr. Schalte die Bestätigung per App ein und gib dein Passwort nie am Telefon
+        weiter. Dein Broker fragt danach nie.
+      </RText>
 
       {/* PH1 (15.11.2026): wie Finanzfluss „Wie eröffnest du ein Depot?“ und „Wie kündigst und wechselst du deinen Broker?“. */}
       <RH2 id="depot-eroeffnen">So eröffnest du dein Depot</RH2>
+      <RText>
+        Du brauchst deinen Ausweis, deine Steuer-ID und ein Girokonto, von dem das Geld kommt. Hast du noch kein Konto ohne
+        Zinsen, findest du eins bei den{" "}
+        <Link to="/vergleich/girokonto" className="font-semibold text-primary hover:underline">
+          {ANKER_VERGLEICH["/vergleich/girokonto"]}
+        </Link>
+        .
+      </RText>
       <RListe
         punkte={[
           { titel: "Schritt 1", text: "Wähle das Depot im Vergleich oben und tippe auf den Knopf zum Anbieter." },
@@ -176,9 +400,16 @@ export const DepotRatgeber = ({
         ]}
       />
 
-      <RH2 id="depot-wechseln">Depot wechseln</RH2>
+      <RH2 id="depot-wechseln">Depot wechseln oder kündigen</RH2>
       <RText>
         Der Depotübertrag innerhalb Deutschlands kostet nichts. Deine Anlagen ziehen um, wie sie sind.
+      </RText>
+      <RText>
+        Für den Übertrag brauchst du die Depotnummer deines alten Depots. Beide Depots müssen auf deinen Namen laufen.
+      </RText>
+      <RText>
+        Der Umzug dauert meist einige Tage, manchmal ein paar Wochen. Deine Kaufkurse gehen mit, damit die Steuer beim
+        späteren Verkauf stimmt.
       </RText>
       <RListe
         punkte={[
@@ -194,6 +425,44 @@ export const DepotRatgeber = ({
           Dokumente
         </Link>
         .
+      </RText>
+      {/* H9: wie Finanzfluss „Wie kündigst und wechselst du deinen Broker?“, Auftrag „Depot kündigen“. */}
+      <RH3 id="depot-kuendigen">Depot kündigen</RH3>
+      <RText>
+        Willst du ein Depot ganz auflösen, muss es zuerst leer sein. Du überträgst deine Anlagen in das neue Depot oder
+        verkaufst sie.
+      </RText>
+      <RText>
+        Beende vorher deine Sparpläne, damit keine Ausführung mehr ansteht. Dann kündigst du schriftlich oder im
+        Online-Banking.
+      </RText>
+      <RText>
+        Restgeld auf dem Verrechnungskonto überweist der Broker auf dein Girokonto. Erst danach ist das Depot wirklich zu.
+      </RText>
+
+      {/* H9: wie Finanzfluss „Filialbanken, Direktbanken, Neobanken“. Allgemein, kein Anbieter wird schlechtgeredet. */}
+      <RH2 id="filialbank-direktbank-neobroker">Filialbank, Direktbank oder Neobroker?</RH2>
+      <RText>
+        Depots gibt es bei drei Arten von Anbietern. Sie unterscheiden sich vor allem bei Kosten und Service.
+      </RText>
+      <RH3 id="filialbank">Filialbank</RH3>
+      <RText>
+        Das ist die Bank mit Filiale in deiner Stadt, etwa die Sparkasse oder die Volksbank. Du bekommst Beratung vor Ort.
+        Dafür kosten Depot und Order hier meist am meisten.
+      </RText>
+      <RH3 id="direktbank">Direktbank</RH3>
+      <RText>
+        Eine Direktbank hat keine Filialen und macht alles online. Oft bekommst du Girokonto und Depot aus einer Hand. Die
+        Kosten liegen meist deutlich unter denen einer Filialbank.
+      </RText>
+      <RH3 id="neobroker">Neobroker</RH3>
+      <RText>
+        Ein Neobroker läuft vor allem über die App. Eine Order kostet dort oft 0 € oder 1 €. Dafür gibt es kaum Beratung und
+        manchmal weniger Handelsplätze.
+      </RText>
+      <RText>
+        Für Muslime zählt bei allen drei dasselbe. Liegt dein Geld dort ohne Zinsen, und gibt es deine Halal-Anlagen dort? Die
+        Art der Bank sagt darüber nichts, das zeigt dir nur der Vergleich oben.
       </RText>
 
       <RH2 id="nicht-empfohlen">Diese Depots empfehlen wir nicht</RH2>

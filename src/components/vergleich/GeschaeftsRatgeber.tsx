@@ -24,6 +24,12 @@ import {
   fuerWen,
   geschaeftsAnbieter,
   geschaeftsAnzahl,
+  geschaeftsBuchungenFrei,
+  geschaeftsFuerFreiberufler,
+  geschaeftsFuerGbr,
+  geschaeftsFuerGewerbe,
+  geschaeftsFuerKapital,
+  geschaeftsOhneEinzahlen,
   geschaeftsKostenlos,
   geschaeftsKt,
   geschaeftsName,
@@ -49,15 +55,23 @@ const wert = (a: { werte: Record<string, unknown> }, k: string) => String(a.wert
  * Muslime“ (SEO84), den Elias unter den Vergleich statt auf eine eigene Seite legen ließ (SEO84-03).
  */
 
+/* H9 (01.12.2026), Elias VG19-01: „guck auch nochmal den Blogbeitrag darunter von Finanzfluss an … Da gibt es auch da ist so viel“. Neu nach dem
+   Aufbau der Finanzfluss-Vergleiche: Was ist ein Geschäftskonto?, Brauchst du ein Geschäftskonto?, Bargeld, Buchungen und Unterkonten,
+   Geschäftskonto kündigen oder wechseln. */
 const EINTRAEGE: RatgeberEintrag[] = [
   { id: "beste-geschaeftskonten", titel: "Das beste Geschäftskonto" },
+  { id: "was-ist-ein-geschaeftskonto", titel: "Was ist ein Geschäftskonto?" },
+  { id: "brauchst-du-ein-geschaeftskonto", titel: "Brauchst du eins?" },
   { id: "konten-im-test", titel: "Konten im Test" },
   { id: "geschaeftskonto-kosten", titel: "Was kostet ein Geschäftskonto?" },
   { id: "worauf-achten", titel: "Worauf du als Muslim achtest" },
   { id: "kostenloses-geschaeftskonto", titel: "Kostenloses Geschäftskonto" },
+  { id: "bargeld-buchungen", titel: "Bargeld, Buchungen, Unterkonten" },
+  { id: "geschaeftskonto-sicher", titel: "Wie sicher ist dein Konto?" },
   { id: "kt-bank", titel: "KT Bank: Islamic-Konto" },
   { id: "welches-konto", titel: "Welches Konto passt zu dir?" },
   { id: "geschaeftskonto-eroeffnen", titel: "Konto eröffnen" },
+  { id: "geschaeftskonto-wechseln", titel: "Kündigen oder wechseln" },
   { id: "so-vergleichen-wir", titel: "So vergleichen wir" },
   { id: "fazit", titel: "Fazit" },
   { id: "haeufige-fragen", titel: "Häufige Fragen" },
@@ -112,6 +126,67 @@ export const GeschaeftsRatgeber = ({
         eröffnest du nicht. Bei den fünf Konten vorn entsteht ein solches Konto nur, wenn du es selbst eröffnest.
       </RHinweis>
 
+      {/* H9: wie Finanzfluss „Was ist ein Girokonto?“ / „Was ist ein Depot?“ als erste H2 nach dem Überblick. Zahlen aus den Daten. */}
+      <RH2 id="was-ist-ein-geschaeftskonto">Was ist ein Geschäftskonto?</RH2>
+      <RText>
+        Ein Geschäftskonto ist ein Girokonto für deine Firma. Darüber laufen die Zahlungen deiner Kunden und deine Ausgaben
+        für das Geschäft.
+      </RText>
+      <RText>
+        Im Alltag funktioniert es wie ein privates Konto. Du hast eine IBAN und eine Karte, und du überweist im
+        Online-Banking.
+      </RText>
+      <RText>
+        Der Unterschied liegt bei den Kosten und den Extras. Viele Banken berechnen beim Geschäftskonto jede Buchung. Bei{" "}
+        {geschaeftsBuchungenFrei} der {geschaeftsAnzahl} Konten in unserem Vergleich sind Buchungen unbegrenzt kostenlos.
+      </RText>
+      <RText>
+        Dafür bekommst du Dinge, die ein privates Konto selten hat. Dazu gehören Unterkonten für die Steuer und eine
+        Verbindung zu deinem Buchhaltungsprogramm oder Steuerberater.
+      </RText>
+      <RText>
+        Das Konto läuft auf deinen Namen oder auf den Namen deiner Firma. Das hängt von deiner Rechtsform ab.
+      </RText>
+      <RText>
+        Für Muslime zählen beim Geschäftskonto dieselben Fragen wie beim privaten Konto. Liegt das Guthaben ohne Zinsen, und
+        wird dir kein Dispo eingeräumt? Beides steht im Vergleich bei jedem Konto.
+      </RText>
+
+      {/* H9: Auftrag „Brauchst du ein Geschäftskonto? (Einzelunternehmer, Freiberufler, GmbH)“. Quelle Stammkapital vor der Anmeldung:
+          https://www.gesetze-im-internet.de/gmbhg/__7.html (§ 7 Abs. 2 GmbHG), gelesen 01.12.2026. Satz „keine Pflicht“ wie in GESCHAEFT_FAQ. */}
+      <RH2 id="brauchst-du-ein-geschaeftskonto">Brauchst du ein Geschäftskonto?</RH2>
+      <RText>Ob du eins brauchst, hängt an deiner Rechtsform. So sieht es für die häufigsten aus.</RText>
+      <RH3 id="freiberufler-einzelunternehmer">Freiberufler und Einzelunternehmer</RH3>
+      <RText>
+        Für dich ist ein eigenes Geschäftskonto keine Pflicht. Viele Banken verbieten in ihren Bedingungen aber, ein privates
+        Konto geschäftlich zu nutzen. Lies dort nach, bevor du loslegst.
+      </RText>
+      <RText>
+        Ein eigenes Konto lohnt sich trotzdem. Du siehst auf einen Blick, was dein Geschäft bringt, und die Steuererklärung
+        wird einfacher.
+      </RText>
+      <RText>
+        Viele starten mit einem kostenlosen Geschäftskonto und wechseln später, wenn das Geschäft wächst.
+      </RText>
+      <RText>
+        In unserem Vergleich nehmen {geschaeftsFuerFreiberufler} Konten Freiberufler und {geschaeftsFuerGewerbe} Konten ein
+        Gewerbe.
+      </RText>
+      <RH3 id="gbr">GbR</RH3>
+      <RText>
+        Gründest du mit einem Partner eine GbR, ist ein gemeinsames Konto der GbR sinnvoll. So zahlt keiner von euch Firmengeld
+        über sein privates Konto. Eine GbR nehmen {geschaeftsFuerGbr} der {geschaeftsAnzahl} Konten.
+      </RText>
+      <RH3 id="gmbh-ug">GmbH und UG</RH3>
+      <RText>
+        Für eine GmbH oder UG brauchst du ein Konto auf den Namen der Gesellschaft. Darauf zahlst du das Stammkapital ein,
+        noch bevor die Firma im Handelsregister steht.
+      </RText>
+      <RText>
+        Erst danach darf die Gesellschaft zur Eintragung angemeldet werden. Als UG oder GmbH eröffnen kannst du bei{" "}
+        {geschaeftsFuerKapital} der {geschaeftsAnzahl} Konten.
+      </RText>
+
       <RH2 id="konten-im-test">Konten im Test: Welches Geschäftskonto passt zu Muslimen?</RH2>
       <RText>
         Hier stehen die {zahlwort(geschaeftsTop.length)} Anbieter, die in unserem Vergleich vorn liegen, jeder mit seinem besten Konto. Bei
@@ -149,6 +224,21 @@ export const GeschaeftsRatgeber = ({
         ])}
       />
 
+      {/* H9: Kostenarten als Liste wie im Depot- und Girokonto-Block. */}
+      <RText>Beim Geschäftskonto können diese Kosten anfallen:</RText>
+      <RListe
+        punkte={[
+          { titel: "Kontoführung", text: "Der feste Preis im Monat. Bei manchen Konten ist er 0 €, bei anderen ein zweistelliger Betrag." },
+          { titel: "Buchungen", text: "Manche Banken nehmen für jede Überweisung und jeden Zahlungseingang ein paar Cent." },
+          { titel: "Karten", text: "Die erste Debitkarte ist oft dabei, weitere Karten für Mitarbeiter kosten extra." },
+          { titel: "Bargeld", text: "Einzahlen kostet bei vielen Konten eine Gebühr oder einen Anteil vom Betrag." },
+        ]}
+      />
+      <RText>
+        Ein Konto mit Grundgebühr lohnt sich, wenn du viel Bargeld einzahlst oder sehr viele Buchungen hast. Rechne kurz nach,
+        was dich im Monat mehr kostet.
+      </RText>
+
       <RH2 id="worauf-achten">Worauf achtest du als Muslim beim Geschäftskonto?</RH2>
       <RH3 id="zinsen-auf-dem-guthaben">Zinsen auf dem Guthaben</RH3>
       <RText>
@@ -183,6 +273,50 @@ export const GeschaeftsRatgeber = ({
           />
         </>
       )}
+
+      {/* H9: praktische Fragen aus den Zeilen „Bargeld einzahlen“, „Buchungen“, „Unterkonten“, „Buchhaltung“ des Vergleichs. */}
+      <RH2 id="bargeld-buchungen">Bargeld, Buchungen und Unterkonten</RH2>
+      <RText>Neben Zinsen und Kosten entscheiden im Alltag ein paar praktische Fragen.</RText>
+      <RListe
+        punkte={[
+          {
+            titel: "Bargeld einzahlen",
+            text: `Nimmst du Bargeld ein, etwa im Laden oder im Restaurant, brauchst du ein Konto mit Einzahlung. Bei ${geschaeftsOhneEinzahlen} der ${geschaeftsAnzahl} Konten geht das nicht.`,
+          },
+          {
+            titel: "Buchungen",
+            text: `Viele Banken nehmen Geld je Buchung. Hast du viele kleine Zahlungen, nimm ein Konto mit freien Buchungen. Das sind ${geschaeftsBuchungenFrei} der ${geschaeftsAnzahl}.`,
+          },
+          {
+            titel: "Unterkonten",
+            text: "Auf Unterkonten legst du Geld für Umsatzsteuer und Einkommensteuer beiseite. So gibst du es nicht aus Versehen aus.",
+          },
+          {
+            titel: "Buchhaltung",
+            text: "Eine Verbindung zu Buchhaltungsprogramm oder Steuerberater spart dir jeden Monat Zeit. Die Zeile „Buchhaltung“ im Vergleich zeigt, was ein Konto anbindet.",
+          },
+        ]}
+      />
+      <RText>
+        Verkaufst du online, zählt eher die Verbindung zu deinem Shop und zu Zahlungsanbietern. Frag beim Anbieter nach, wenn
+        sie im Vergleich nicht steht.
+      </RText>
+
+      {/* H9: wie Finanzfluss „Wie sicher …?“. Quellen, gelesen 01.12.2026: https://www.gesetze-im-internet.de/einsig/__8.html (§ 8 Abs. 1
+          EinSiG, 100 000 Euro), https://www.gesetze-im-internet.de/einsig/__6.html (ausgenommen sind Banken, Finanzinstitute und ähnliche,
+          nicht gewöhnliche Firmen). Zeile „Einlagensicherung“ im Vergleich: Angabe von Finanzfluss je Konto. */}
+      <RH2 id="geschaeftskonto-sicher">Wie sicher ist dein Geschäftskonto?</RH2>
+      <RText>
+        Auch das Guthaben deiner Firma ist bei einer Bank in der EU bis 100.000 € gesetzlich abgesichert. Ausgenommen sind nur
+        Banken und andere Finanzfirmen selbst.
+      </RText>
+      <RText>
+        Manche Anbieter sind keine Bank, sondern arbeiten mit einer Partnerbank. Dann kommt es darauf an, wo dein Geld liegt.
+        Die Zeile „Einlagensicherung“ im Vergleich zeigt es je Konto.
+      </RText>
+      <RText>
+        Liegt mehr als 100.000 € auf dem Konto, verteile es auf zwei Banken. So bleibt alles abgesichert.
+      </RText>
 
       {kt && (
         <>
@@ -224,10 +358,14 @@ export const GeschaeftsRatgeber = ({
       )}
 
       <RH2 id="geschaeftskonto-eroeffnen">So eröffnest du dein Geschäftskonto</RH2>
+      {/* H9: Der frühere Absatz zu Pflicht und Rechtsform steht jetzt ausführlich unter „Brauchst du ein Geschäftskonto?“. */}
       <RText>
-        Für Freiberufler und Einzelunternehmer ist ein eigenes Geschäftskonto keine Pflicht, es trennt aber Privates und
-        Geschäftliches. Eine GmbH oder UG braucht ein Konto auf den Namen der Gesellschaft. Nicht jedes Konto nimmt jede
-        Rechtsform.
+        Für die Eröffnung brauchst du deinen Ausweis und Unterlagen zu deiner Firma. Welche, hängt von der Rechtsform und der
+        Bank ab.
+      </RText>
+      <RText>
+        Als Freiberufler reicht oft deine Steuernummer, mit Gewerbe die Gewerbeanmeldung. Eine GmbH oder UG zeigt den
+        Gesellschaftsvertrag und später den Auszug aus dem Handelsregister. Nicht jedes Konto nimmt jede Rechtsform.
       </RText>
       <RListe
         punkte={[
@@ -237,6 +375,44 @@ export const GeschaeftsRatgeber = ({
           { titel: "Schritt 4", text: "Ein Tagesgeld, Zinskonto oder einen Geldmarktfonds, der mitkommt, eröffnest du nicht." },
         ]}
       />
+
+      {/* H9: Auftrag „Geschäftskonto kündigen oder wechseln“. Quellen, gelesen 01.12.2026: https://www.gesetze-im-internet.de/zkg/__20.html
+          (§ 20 ZKG, Kontenwechselhilfe nur für Verbraucher), https://www.gesetze-im-internet.de/bgb/__675e.html (§ 675e Abs. 4 BGB: bei
+          Nicht-Verbrauchern darf von § 675h, Kündigung, abgewichen werden). */}
+      <RH2 id="geschaeftskonto-wechseln">Geschäftskonto kündigen oder wechseln</RH2>
+      <RText>
+        Ein Geschäftskonto wechselst du zum großen Teil selbst. Die gesetzliche Hilfe beim Kontowechsel gilt nur für
+        Privatkunden.
+      </RText>
+      <RText>
+        Auch die Kündigungsfrist steht in den Bedingungen deiner Bank. Bei Geschäftskunden darf sie davon freier abweichen
+        als beim privaten Girokonto.
+      </RText>
+      <RListe
+        punkte={[
+          { titel: "Neues Konto zuerst", text: "Eröffne das neue Konto und warte, bis deine neue IBAN da ist." },
+          {
+            titel: "IBAN überall ändern",
+            text: "Auf deinen Rechnungen, im Shop, bei Zahlungsanbietern und auf deiner Webseite steht ab jetzt die neue IBAN.",
+          },
+          {
+            titel: "Finanzamt und Partner informieren",
+            text: "Gib die neue IBAN dem Finanzamt und allen Kunden, die dir per Dauerauftrag zahlen.",
+          },
+          {
+            titel: "Lastschriften umziehen",
+            text: "Lieferanten und Dienstleister brauchen ein neues Lastschriftmandat für das neue Konto.",
+          },
+          { titel: "Buchhaltung umstellen", text: "Verbinde das neue Konto mit deinem Buchhaltungsprogramm oder sag deinem Steuerberater Bescheid." },
+          { titel: "Altes Konto kündigen", text: "Kündige erst, wenn ein, zwei Monate lang nichts mehr darauf eingeht." },
+        ]}
+      />
+      <RText>
+        Wechsle am besten zum Anfang eines Monats oder Quartals. Dann sind die Buchungen für die Steuer sauber getrennt.
+      </RText>
+      <RText>
+        Lass das alte Konto eine Weile parallel laufen. Manche Kunden zahlen noch Wochen später auf die alte IBAN.
+      </RText>
 
       <RH2 id="so-vergleichen-wir">So vergleichen wir die Geschäftskonten</RH2>
       <RText>
@@ -257,6 +433,10 @@ export const GeschaeftsRatgeber = ({
             In unserem Geschäftskonto-Vergleich liegt {sieger.name} vorn
             {siegerMerkmale(sieger).length ? `: ${reihe(siegerMerkmale(sieger))}` : ""}. Such dir das Konto für deine Rechtsform
             aus und eröffne es online. Es ist für {bestFuer(sieger)}.
+          </RText>
+          <RText>
+            Bist du Freiberufler, schau zuerst auf die Konten ohne Grundgebühr. Führst du eine GmbH oder UG, filtere oben nach
+            deiner Rechtsform.
           </RText>
         </>
       )}

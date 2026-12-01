@@ -54,6 +54,15 @@ export const geschaeftsKostenlos: RohAnbieter[] = geschaeftsReihe.filter(
   (a) => a.werte.kontofuehrung === "0 €" && a.werte.zinsfreiAbStart === "gut",
 );
 
+/* H9 (01.12.2026), Elias VG19-01 („guck auch nochmal den Blogbeitrag darunter von Finanzfluss an … Da gibt es auch da ist so viel“): Zahlen für die
+   neuen Abschnitte „Was ist ein Geschäftskonto?“, „Brauchst du ein Geschäftskonto?“ und „Bargeld, Buchungen und Unterkonten“, aus derselben Liste. */
+export const geschaeftsFuerFreiberufler = geschaeftskontoAnzeige.filter((a) => a.werte.freiberufler === true).length;
+export const geschaeftsFuerGewerbe = geschaeftskontoAnzeige.filter((a) => a.werte.gewerbe === true).length;
+export const geschaeftsFuerKapital = geschaeftskontoAnzeige.filter((a) => a.werte.kapitalgesellschaft === true).length;
+export const geschaeftsFuerGbr = geschaeftskontoAnzeige.filter((a) => String(a.werte.fuerWen ?? "").includes("GbR")).length;
+export const geschaeftsOhneEinzahlen = geschaeftskontoAnzeige.filter((a) => a.werte.einzahlen === "Nicht möglich").length;
+export const geschaeftsBuchungenFrei = geschaeftskontoAnzeige.filter((a) => a.werte.buchungen === "Unbegrenzt kostenlos").length;
+
 export const geschaeftsKt = geschaeftskontoAnzeige.find((a) => a.haus === "kt-bank") ?? null;
 export const geschaeftsKonto = (id: string) => geschaeftskontoAnzeige.find((a) => a.id === id);
 

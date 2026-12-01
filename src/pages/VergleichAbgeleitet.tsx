@@ -7,7 +7,8 @@ import { juengsterStand } from "@/lib/juengsterStand";
 import { etfSparplanDepots } from "@/data/abgeleiteteVergleiche";
 import type { VergleichsZeile } from "@/components/vergleich/vergleichTypen";
 import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
-import { RText } from "@/components/vergleich/VergleichsRatgeber";
+import { RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
+import { anlageVon, etfListe, sparplanAnzahl } from "@/data/halalEtfListe";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 
@@ -44,7 +45,238 @@ const WAS_IST_SPARPLAN =
 /** Platz 1 aus derselben Ordnung wie die Liste oben, nie von Hand. */
 const SPARPLAN_SIEGER = siegerDerSeite(etfSparplanDepots, "depot", DEPOT_FINANZ_MAX);
 
+/* ------------------------------------------------------------------------------------------------------------------------------------
+ * H9 (01.12.2026), Elias VG19-01: „guck auch nochmal den Blogbeitrag darunter von Finanzfluss an … Da gibt es auch da ist so viel“. Neue Abschnitte:
+ * Wie funktioniert ein ETF-Sparplan?, Welche Halal-ETFs gibt es als Sparplan? (nur Zahlen aus /blog/halal-etf, `etfListe`), Kosten, Sparplan
+ * einrichten, Sparplan ändern, pausieren, kündigen. Jede Zahl aus den Daten der Liste oben oder aus `etfListe`.
+ * ------------------------------------------------------------------------------------------------------------------------------------ */
+const euroZahl = (text: string) => {
+  const m = /(\d+(?:,\d+)?)\s?€/.exec(text);
+  return m ? Number(m[1].replace(",", ".")) : null;
+};
+const wert = (a: { werte: Record<string, unknown> }, k: string) => String(a.werte[k] ?? "");
+const SPARRATEN = etfSparplanDepots.map((a) => euroZahl(wert(a, "sparrate"))).filter((v): v is number => v !== null && v > 0);
+const SPARPLAN_AB = SPARRATEN.length ? Math.min(...SPARRATEN) : null;
+const SPARPLAN_WOECHENTLICH = etfSparplanDepots.filter((a) => wert(a, "intervalle").includes("Woche")).length;
+const SPARPLAN_GANZ_FREI = etfSparplanDepots.filter((a) => wert(a, "etfSparplanKosten") === "0€").length;
+/** Halal-ETFs aus /blog/halal-etf mit mindestens einem Depot, das einen Sparplan darauf anbietet, meiste Depots zuerst. */
+const ETF_MIT_SPARPLAN = etfListe
+  .map((e) => ({ e, n: sparplanAnzahl(e), kosten: anlageVon(e.isin).kostenLabel }))
+  .filter((x) => x.n > 0)
+  .sort((p, q) => q.n - p.n);
+/** Beispiel 100 € im Monat, ein Jahr, mit den laufenden Kosten des ETFs mit den meisten Sparplan-Depots. */
+const BEISPIEL = (() => {
+  const x = ETF_MIT_SPARPLAN[0];
+  const p = x ? Number(/([\d,]+)\s?%/.exec(x.kosten)?.[1]?.replace(",", ".") ?? NaN) : NaN;
+  if (!x || !Number.isFinite(p)) return null;
+  return { name: x.e.kurz ?? x.e.name, kosten: x.kosten, isin: x.e.isin, euro: `${((1200 * p) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €` };
+})();
+const ab = SPARPLAN_AB !== null ? `${String(SPARPLAN_AB).replace(".", ",")} €` : null;
+
+const WieText = () => (
+  <>
+    <RText>Für deinen Sparplan legst du ein paar Dinge einmal fest. Danach läuft er von selbst.</RText>
+    <RListe
+      punkte={[
+        {
+          titel: "Betrag",
+          text: ab ? `Wie viel jeden Monat angelegt wird. In dieser Liste geht das schon ab ${ab}.` : "Wie viel jeden Monat angelegt wird.",
+        },
+        { titel: "ETF", text: "Welchen ETF du besparst. Du kannst auch mehrere Sparpläne nebeneinander haben." },
+        {
+          titel: "Rhythmus",
+          text: `Meist monatlich, bei ${SPARPLAN_WOECHENTLICH} der ${etfSparplanDepots.length} Depots hier auch wöchentlich.`,
+        },
+        { titel: "Tag", text: "An welchem Tag gekauft wird, bei vielen Depots am 1. oder am 15. eines Monats." },
+      ]}
+    />
+    <RText>
+      Am Ausführungstag kauft das Depot für deinen Betrag Anteile. Reicht er nicht für einen ganzen Anteil, bekommst du einen
+      Bruchteil.
+    </RText>
+    <RText>
+      Das Geld dafür zieht das Depot per Lastschrift von deinem Girokonto ein, oder du überweist es vorher auf das
+      Verrechnungskonto.
+    </RText>
+    <RText>
+      Weil du jeden Monat zum aktuellen Kurs kaufst, bekommst du bei hohen Kursen weniger Anteile und bei niedrigen mehr. Du
+      musst also nie den richtigen Moment abpassen.
+    </RText>
+    <RText>
+      Schüttet der ETF Gewinne aus, landen sie auf deinem Verrechnungskonto. Bei einem ETF ohne Ausschüttung bleiben sie im
+      Fonds und arbeiten weiter.
+    </RText>
+  </>
+);
+
+const HalalEtfsText = () => (
+  <>
+    <RText>
+      In unserem Beitrag stehen {etfListe.length} Halal-ETFs und Fonds. Diese {ETF_MIT_SPARPLAN.length} davon kannst du als
+      Sparplan besparen, mit ihren Kosten und der Zahl der Depots, bei denen das geht.
+    </RText>
+    <RListe
+      punkte={ETF_MIT_SPARPLAN.map(({ e, n, kosten }) => ({
+        titel: e.kurz ?? e.name,
+        text: `${kosten} im Jahr, Sparplan bei ${n} ${n === 1 ? "Depot" : "Depots"}. Am besten für ${e.amBestenFuer}.`,
+      }))}
+    />
+    <RText>
+      Rendite, Größe und was in jedem ETF steckt, liest du im Beitrag{" "}
+      <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
+        Beste Halal ETFs 2026
+      </Link>
+      . Ob ein ETF bei deinem Depot als Sparplan geht, zeigt dir der Anbieter beim Anlegen.
+    </RText>
+  </>
+);
+
+const KostenText = () => (
+  <>
+    <RText>
+      Bei {SPARPLAN_GANZ_FREI} der {etfSparplanDepots.length} Depots in dieser Liste kostet die Ausführung immer 0 €.
+      {etfSparplanDepots.length > SPARPLAN_GANZ_FREI && " Bei den übrigen gilt 0 € für die ETFs der großen Fondsgesellschaften."}
+    </RText>
+    <RText>
+      Die laufenden Kosten des ETFs zahlst du trotzdem. Sie stecken im Kurs, eine eigene Rechnung bekommst du dafür nicht.
+    </RText>
+    {BEISPIEL && (
+      <RText>
+        Ein Beispiel: Du sparst 100 € im Monat in den {BEISPIEL.name}. Nach einem Jahr hast du 1.200 € eingezahlt. Bei{" "}
+        {BEISPIEL.kosten} im Jahr kostet dich das höchstens {BEISPIEL.euro}.
+      </RText>
+    )}
+    <RListe
+      punkte={[
+        { titel: "Spread", text: "Kauf- und Verkaufskurs liegen etwas auseinander. Den kleinen Unterschied zahlst du bei jedem Kauf mit." },
+        { titel: "Verkauf", text: "Der Sparplan kauft nur. Verkaufst du später, zahlst du die normale Ordergebühr deines Depots." },
+        { titel: "Depotgebühr", text: "Bei den meisten Depots in dieser Liste ist sie 0 €. Sie steht im Vergleich bei jedem Depot." },
+      ]}
+    />
+  </>
+);
+
+const EinrichtenText = () => (
+  <>
+    <RListe
+      punkte={[
+        { titel: "Schritt 1", text: "Wähle ein Depot aus dem Vergleich oben und eröffne es beim Anbieter." },
+        { titel: "Schritt 2", text: "Überweise Geld auf das Verrechnungskonto oder erlaube eine Lastschrift von deinem Girokonto." },
+        {
+          titel: "Schritt 3",
+          text: BEISPIEL
+            ? `Such den ETF in der App, am sichersten über die ISIN. Für den ${BEISPIEL.name} ist das ${BEISPIEL.isin}.`
+            : "Such den ETF in der App, am sichersten über die ISIN.",
+        },
+        { titel: "Schritt 4", text: "Tippe auf Sparplan und lege Betrag, Rhythmus und den ersten Termin fest." },
+        { titel: "Schritt 5", text: "Bestätige den Sparplan. Ab dem ersten Termin kauft das Depot von selbst." },
+      ]}
+    />
+    <RText>
+      Danach musst du nichts mehr tun. Sorge nur dafür, dass am Ausführungstag genug Geld auf dem Konto ist.
+    </RText>
+    <RText>
+      Hast du noch kein Girokonto ohne Zinsen für die Lastschrift, findest du eins im{" "}
+      <Link to="/vergleich/girokonto" className="font-semibold text-primary hover:underline">
+        Girokonto-Vergleich
+      </Link>
+      .
+    </RText>
+  </>
+);
+
+/* „Auto, Hochzeit“ nach Elias (Regelbuch woerter-und-ton, Gilt, 28.10.: „Hey, du hast Pläne in den nächsten Jahren für einen größeren Einkauf, Auto,
+   Hochzeit oder sowas.“). Kein Rat zu einem Betrag, keine Aufteilung in Prozent. */
+const FuerWenText = () => (
+  <>
+    <RText>
+      Ein Sparplan passt, wenn du jeden Monat einen festen Betrag übrig hast und das Geld einige Jahre nicht brauchst. Je
+      länger er läuft, desto weniger fallen einzelne schlechte Jahre ins Gewicht.
+    </RText>
+    <RText>
+      Hast du in den nächsten Jahren einen größeren Einkauf vor, etwa ein Auto oder die Hochzeit, ist das anders. Aktien-ETFs
+      schwanken, und im falschen Moment fehlt dir dann Geld.
+    </RText>
+    <RText>
+      Du musst nicht mit viel anfangen. Ein kleiner Betrag, der jeden Monat läuft, bringt mehr als ein großer Plan, den du
+      nie startest.
+    </RText>
+  </>
+);
+
+const SukukGoldText = () => {
+  const sukuk = ETF_MIT_SPARPLAN.filter(({ e }) => anlageVon(e.isin).kategorie === "sukuk");
+  return (
+    <>
+      <RText>
+        Ein Sparplan geht auch auf Sukuk oder Gold. Du kaufst dann Monat für Monat für einen festen Betrag davon, genau wie
+        bei einem Aktien-ETF.
+      </RText>
+      {sukuk.length > 0 && (
+        <RText>
+          Sukuk sind islamische Anleihen. Den {reiheNamen(sukuk.map(({ e }) => e.kurz ?? e.name))} kannst du bei{" "}
+          {sukuk[0].n} Depots als Sparplan besparen.
+        </RText>
+      )}
+      <RText>
+        Für Gold gibt es Gold-ETCs im Depot. Ob dein Depot einen Sparplan darauf anbietet, siehst du beim Anlegen. Welche
+        Depots beim Gold vorn liegen, zeigt der{" "}
+        <Link to="/vergleich/edelmetalle" className="font-semibold text-primary hover:underline">
+          Vergleich Halal Gold kaufen
+        </Link>
+        .
+      </RText>
+    </>
+  );
+};
+const reiheNamen = (namen: string[]) =>
+  namen.length < 2 ? (namen[0] ?? "") : `${namen.slice(0, -1).join(", ")} und ${namen[namen.length - 1]}`;
+
+const AendernText = () => (
+  <>
+    <RText>Ein Sparplan bindet dich nicht. Betrag, Rhythmus und ETF änderst du in der App, meist kostenlos.</RText>
+    <RText>
+      Brauchst du das Geld gerade selbst, setzt du den Sparplan aus. Bei vielen Depots geht das, ohne ihn zu löschen.
+    </RText>
+    <RText>
+      Kündigst du den Sparplan, wird nichts verkauft. Deine Anteile bleiben im Depot, es kommen nur keine neuen dazu.
+    </RText>
+    <RText>
+      Auch den ETF kannst du wechseln. Die alten Anteile bleiben liegen, neue Käufe gehen dann in den neuen ETF.
+    </RText>
+    <RText>
+      Ändere den Sparplan ein paar Tage vor dem Ausführungstag. Sonst gilt die Änderung oft erst beim nächsten Termin.
+    </RText>
+    <RText>
+      Willst du an dein Geld, verkaufst du Anteile wie bei jedem Wertpapier. Dafür fällt die normale Ordergebühr an.
+    </RText>
+  </>
+);
+
 const SPARPLAN_FAQ = [
+  ...(ab
+    ? [
+        {
+          frage: "Ab wie viel Euro geht ein ETF-Sparplan?",
+          antwort: `In dieser Liste schon ab ${ab} im Monat. Du kannst also klein anfangen und den Betrag später erhöhen.`,
+        },
+      ]
+    : []),
+  {
+    frage: "Brauche ich für einen ETF-Sparplan ein Depot?",
+    antwort:
+      "Ja. Der Sparplan läuft immer in einem Depot, dort liegen auch deine Anteile. Die Depots in dieser Liste kosten für den Sparplan nichts und lassen sich ohne Zinsen nutzen.",
+  },
+  {
+    frage: "Kann ich meinen Sparplan jederzeit ändern?",
+    antwort:
+      "Ja. Betrag, Rhythmus und ETF änderst du in der App, und du kannst den Sparplan aussetzen oder kündigen. Deine Anteile bleiben dabei im Depot.",
+  },
+  {
+    frage: "Was passiert mit den Ausschüttungen?",
+    antwort:
+      "Schüttet dein ETF aus, landet das Geld auf deinem Verrechnungskonto. Du legst es selbst wieder an. Bei einem ETF ohne Ausschüttung bleibt der Gewinn im Fonds.",
+  },
   {
     frage: "Kann ich jeden Halal-ETF als Sparplan besparen?",
     antwort:
@@ -106,9 +338,24 @@ export const VergleichEtfSparplan = () => (
                 {SPARPLAN_SIEGER && (
                   <RText>In unserem ETF-Sparplan-Vergleich liegt {SPARPLAN_SIEGER.name} vorn.</RText>
                 )}
+                <RText>
+                  Ein ETF ist ein Korb mit vielen Aktien. Mit einem Anteil kaufst du ein kleines Stück von allen Firmen darin.
+                  Bei einem Halal-ETF sind nur Firmen im Korb, die eine Shariah-Prüfung bestehen.
+                </RText>
+                <RText>
+                  Der Sparplan ist der einfachste Weg dorthin. Du richtest ihn einmal ein, danach kauft dein Depot jeden Monat
+                  für dich.
+                </RText>
               </>
             ),
           },
+          { id: "wie-funktioniert-ein-etf-sparplan", titel: "Wie funktioniert er?", ueberschrift: "Wie funktioniert ein ETF-Sparplan?", inhalt: <WieText /> },
+          { id: "halal-etfs-als-sparplan", titel: "Halal-ETFs als Sparplan", ueberschrift: "Welche Halal-ETFs gibt es als Sparplan?", inhalt: <HalalEtfsText /> },
+          { id: "sukuk-und-gold-sparplan", titel: "Sukuk und Gold", ueberschrift: "Sparplan auf Sukuk und Gold", inhalt: <SukukGoldText /> },
+          { id: "sparplan-kosten", titel: "Kosten", ueberschrift: "Kosten eines ETF-Sparplans", inhalt: <KostenText /> },
+          { id: "fuer-wen-sparplan", titel: "Für wen passt er?", ueberschrift: "Für wen passt ein ETF-Sparplan?", inhalt: <FuerWenText /> },
+          { id: "sparplan-einrichten", titel: "Sparplan einrichten", ueberschrift: "Sparplan einrichten in fünf Schritten", inhalt: <EinrichtenText /> },
+          { id: "sparplan-aendern", titel: "Ändern, pausieren, kündigen", ueberschrift: "Sparplan ändern, pausieren, kündigen", inhalt: <AendernText /> },
         ]}
         kriterienTitel="So vergleichen wir die Sparplan-Depots"
         kriterien={SPARPLAN_KRITERIEN}
