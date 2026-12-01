@@ -30,6 +30,8 @@ export const ZURUECKGESTELLT: Zurueckgestellt[] = [
   { ids: [], kurznamen: ["scalable-at"], grund: "Scalable 26.11.2026: „Mit deinen DE Textlinks, darfst Du AT nicht bewerben.“", offen: "financeAds 1428 (Scalable Österreich) am 30.11.2026 abgelehnt (Grund steht im Portal nicht); Scalable fragen, ob und wie Österreich über das Direktprogramm bewerbbar ist" },
   /* VG16 (30.11.2026, Zweitprüfung): Smartbroker+ nutzt den deutschen financeAds-Textlink 55636, ein Beleg für Österreich fehlt; Scalable hat am 26.11.2026 deutsche Textlinks für Österreich verboten. Eintrag und Note bleiben, Link und Startseite ruhen. */
   { ids: [], kurznamen: ["smartbroker-at"], grund: "Deutscher financeAds-Textlink 55636, für Österreich nicht belegt (Programm 2968, Produkt „Kurzantrag AT“, AT-Tracking offen); Scalable verbot am 26.11.2026 deutsche Textlinks für Österreich; Lauf 2 am 30.11.2026: alle vier Textlinks (55636, 117306, 122832, 124479) führen auf get.smartbrokerplus.de, ein AT-Werbemittel gibt es nicht", offen: "Frage an die financeAds-Betreuung (E5), ob der Link für Neukunden mit Wohnsitz Österreich zählt" },
+  /* VG18 (01.12.2026, Elias: „Raus“): Bitpanda Krypto Österreich. Passive Earn läuft automatisch, Abschalten nur über den Kundenservice. */
+  { ids: ["bitpanda-standard-at"], kurznamen: [], grund: "Passive Earn läuft automatisch, Abschalten nur über den Kundenservice (Elias 01.12.2026: raus)", offen: "nichts, Entscheidung von Elias; kommt nur zurück, wenn Passive Earn belegt aus ist" },
   { ids: ["trade-republic-krypto-at"], kurznamen: [], grund: "Echte Coins, Auszahlung auf eigene Wallet und Bezahlmodell für Österreich ohne Beleg", offen: "Mail 2 an Trade Republic offen, die Krypto-Fragen dort ergänzen" },
 ];
 

@@ -1,6 +1,6 @@
 /**
  * Schweiz-Version der Vergleiche (DACH1, 23.11.2026). HANDGEPFLEGT, Stand 30.11.2026 (VG17: Rangfolge geprüft, Privatkonto 20, Depot 9,
- * Edelmetalle 2; alle Listen weiter Entwurf). Beträge in CHF direkt im Wert, wo die Quelle CHF nennt (Finanzfluss Broker-Vergleich
+ * Edelmetalle 2). Seit VG18 (01.12.2026, Elias) ist nur das Privatkonto öffentlich (`entwurf: false`), Depot, Edelmetalle, Krypto und ETF-Sparplan bleiben Entwurf. Beträge in CHF direkt im Wert, wo die Quelle CHF nennt (Finanzfluss Broker-Vergleich
  * Schweiz, Stand 01.10.2026; Preislisten der Banken). flatex trägt die Halal-Belege des deutschen Vergleichs (dasselbe Depot, Wohnsitz
  * außerhalb Deutschlands laut flatex möglich).
  *
@@ -871,8 +871,8 @@ export const SCHWEIZ: LandDaten = {
     ],
   },
   "girokonto": {
-    /* Prüfung DACH1 M-3 (23.11.2026): bis die Lücken geklärt sind „In Vorbereitung“. */
-    entwurf: true,
+    /* VG18 (01.12.2026, Elias: „Nur Privatkonto“): das Schweizer Privatkonto geht mit dem Dezember-Update live, N26 mit Link auf Platz 1. Depot, Gold, Krypto und Sparplan bleiben Entwurf, bis es Links gibt. */
+    entwurf: false,
     stand: "30.11.2026",
     quellenHinweis: "Basis: Preislisten und Bedingungen der Banken für die Schweiz, gelesen am 23.11.2026. Yuh, PostFinance, Raiffeisen, Zürcher, Berner, Luzerner, St. Galler, Waadtländer, Basler, Basellandschaftliche, Schaffhauser und Appenzeller Kantonalbank, Valiant, Alternative Bank Schweiz und BPS (Suisse): Preislisten, Zinsseiten und Konditionen der Banken, gelesen am 30.11.2026. Bei den meisten steht der Zins mit 0 % in der Zinsliste der Bank. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Privatkonten, die du mit Wohnsitz in der Schweiz eröffnen kannst.", "Für Muslime entscheiden drei Punkte: Liegt dein Geld ohne Zinsen, gibt es keinen Überzug ab Start, und kommt die Karte ohne Kreditrahmen?"],

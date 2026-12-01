@@ -34,6 +34,9 @@ const ANLAGEN_ANZEIGE = {
  *    gesetzt, der Test in `landRangfolge.test.ts` sichert es). Steht dort ein Anbieter mit niedrigerer Note, steigt die Note dahinter
  *    einmal; die Seite zeigt dann Plätze ohne Note. Sobald Trade Republic (Depot, Gold, Sparplan) oder Bitvavo (Krypto) einen Link
  *    haben, rücken sie nach vorn (im Gold eine Zeile).
+ * 3a. VG18 (01.12.2026, Elias: „Wir wollen die ersten 1-2 Plätze auf jeden Fall als Link haben.“): Auch Platz 2 trägt einen Link, wenn es einen gibt
+ *    (Zins belegt aus oder abschaltbar, keine rote Grundlage); `festeOrdnung` holt ihn nach vorn, alle anderen bleiben nach Note. Wo kein zweiter Link
+ *    besteht (Sparplan, Krypto), bleibt Platz 2 nach Note, bis eine Zusage kommt. Bitpanda Krypto steht nicht mehr auf der Seite (`zurueckgestellt.ts`).
  * 4. Automatisch verzinste Anbieter stehen nicht auf der Seite (Erste Bank, `zurueckgestellt.ts`), 0,000 % im Preisblatt und
  *    Zins nur nach Aktivierung (Trade Republic, Trading 212) zählen als ohne Zinsen.
  */

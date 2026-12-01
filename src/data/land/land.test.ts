@@ -174,7 +174,7 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     ...NEU_CH_DEPOT.map((id) => SCHWEIZ.depot.anbieter.find((a) => a.id === id)),
   ];
 
-  it("zählt Einträge und bleibt bei Schweiz im Entwurf", () => {
+  it("zählt Einträge; Schweiz: nur das Privatkonto ist seit VG18 öffentlich, der Rest bleibt Entwurf", () => {
     expect(OESTERREICH.girokonto.anbieter).toHaveLength(10);
     expect(OESTERREICH.girokonto.entwurf).toBe(false);
     expect(SCHWEIZ.girokonto.anbieter).toHaveLength(20);
@@ -183,7 +183,7 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(SCHWEIZ.edelmetalle.entwurf).toBe(true);
     expect(SCHWEIZ.krypto.anbieter).toHaveLength(0);
     expect(SCHWEIZ["etf-sparplan"].anbieter).toHaveLength(0);
-    expect(SCHWEIZ.girokonto.entwurf).toBe(true);
+    expect(SCHWEIZ.girokonto.entwurf, "VG18: Privatkonto Schweiz öffentlich (Elias 01.12.2026)").toBe(false);
     expect(SCHWEIZ.depot.entwurf).toBe(true);
     for (const l of [OESTERREICH.girokonto, SCHWEIZ.girokonto, SCHWEIZ.depot]) expect(l.stand).toBe("30.11.2026");
     expect(SCHWEIZ.depot.anbieter.some((a) => a.id === "revolut-depot-ch"), "Revolut Depot CH: fast nichts belegt, nicht eingebaut").toBe(false);
