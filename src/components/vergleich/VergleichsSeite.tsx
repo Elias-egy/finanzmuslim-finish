@@ -1,9 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { ArrowRight, Search, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import eliasAutor from "@/assets/elias-autor.webp";
 import Seo, { vergleichJsonLd } from "@/components/Seo";
-import { AUTOR_KASTEN, AutorZeile } from "@/components/vergleich/AutorZeile";
 import {
   Accordion,
   AccordionContent,
@@ -41,14 +39,6 @@ import { filterFuerLand, finanzMaxFuerLand, LAND_SPRACHE, zeilenFuerLand } from 
 import { LAENDER, landPfad } from "@/lib/land";
 import { festeOrdnung } from "@/lib/landRangfolge";
 import { useLand } from "@/lib/useLand";
-
-/** Vergleiche, für die es den geführten Einstieg gibt. */
-/** „29.10.2026“ wird „29. Oktober 2026“, wie bei Finanzfluss „Aktualisiert am: 7. November 2026“. */
-const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-const datumLang = (d: string) => {
-  const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(d.trim());
-  return m ? `${Number(m[1])}. ${MONATE[Number(m[2]) - 1]} ${m[3]}` : d;
-};
 
 /* PH1 (15.11.2026), Elias: „Vergleich kann dieses ein paar Fragen sehen, was zu dir passt, kann raus. Dann haben wir es
    ein bisschen kompakter … das gleiche dann wahrscheinlich auch bei Depot.“ Girokonto und Depot ohne Kasten. */
@@ -90,12 +80,12 @@ const KOPF_LINKS = "lg:col-start-1 lg:row-start-1";
 const KASTEN_OBEN = "lg:row-start-1 lg:row-span-2 lg:mt-0";
 const KASTEN_NEBEN_KOPF = "lg:row-start-2 lg:mt-6";
 /**
- * Girokonto und Depot am Laptop wie Finanzfluss (Elias PH5-01, 16.11.2026): rechts neben dem Text zwei Kennzahlen, darunter
- * der Autor, ganz rechts der schmale Kasten der Nummer 1, alles auf Höhe der Unterzeile. Gemessen bei Finanzfluss 1440 px:
- * Kennzahlen je 170 px, Kasten 252 px, zusammen 628 px.
+ * Girokonto und Depot am Laptop wie Finanzfluss (Elias PH5-01, 16.11.2026): rechts neben dem Text zwei Kennzahlen, ganz rechts
+ * der schmale Kasten der Nummer 1, alles auf Höhe der Unterzeile. Gemessen bei Finanzfluss 1440 px: Kennzahlen je 170 px,
+ * Kasten 252 px, zusammen 628 px. Seit SEO93-04 (Elias 01.12.2026, „Vergleiche sind kein Blog“) ohne Autorenkasten, ohne
+ * „Veröffentlicht am“ und „Aktualisiert am“; der Monat des Updates steht in der Unterzeile (src/data/vergleichUpdate.ts).
  */
 const RASTER_KOPF_FF = "xl:grid-cols-[minmax(0,1fr)_628px]";
-// AUTOR_KASTEN und AutorZeile stehen seit SEO92 in AutorZeile.tsx (die Anlage-Seiten nutzen sie auch).
 
 export type VergleichsSeiteProps = {
   pfad: string;
@@ -175,11 +165,6 @@ export type VergleichsSeiteProps = {
   /** Beiträge aus dem Blog, die zu diesem Vergleich gehören (RN19): Rücklink der Ketten Beitrag, Vergleich, Anbieter. */
   weiterlesen?: { to: string; name: string; text: string }[];
   schluss: string;
-  /** „Das Wichtigste“ direkt unter dem Titel (SEO90, Elias 25.11.: „Lass erstmal das Wichtigste, kein Call to Action“): drei bis fünf Sätze, nur aus den Daten
-      der Seite oder aus Sätzen, die ohnehin auf ihr stehen. Ohne Angabe kein Block. Kein Knopf. */
-  wichtigstes?: string[];
-  /** Tag der ersten Veröffentlichung („TT.MM.JJJJ“): erscheint im Autorenkasten und als `datePublished` im Schema (SEO90, Checkliste A5). */
-  veroeffentlicht?: string;
   /** Nur Ansicht A3 (lokal): die ganze Datendatei, damit versteckte Angebote grau einsortiert stehen. */
   ansichtAlle?: RohAnbieter[];
 };
@@ -217,8 +202,6 @@ export const VergleichsSeite = ({
   ratgeber: ratgeberDe,
   weiterlesen: weiterlesenDe,
   schluss,
-  wichtigstes,
-  veroeffentlicht,
   ansichtAlle: ansichtAlleDe,
   einleitung: einleitungDe,
 }: VergleichsSeiteProps) => {
@@ -436,7 +419,6 @@ export const VergleichsSeite = ({
           path: seoPfad,
           faq,
           stand,
-          veroeffentlicht,
           anbieter: spalten.map((sp) => sp.anbieter),
         })}
         brotkrumen={[
@@ -466,44 +448,16 @@ export const VergleichsSeite = ({
             Laptop: ein Block links oben, neben der Nummer 1. */}
         <div className="contents lg:col-start-1 lg:row-start-2 lg:block">
           <header className="mt-4 max-w-3xl lg:mt-6">
-            {/* Wie Finanzfluss: große H1 mit Jahr, Unterzeile in voller Farbe, dann Autor mit Foto
-                und Datum des letzten Datenstands (Elias CV17F: „immer aktualisiert am …“). */}
+            {/* Wie Finanzfluss (/vergleich/girokonto, /vergleich/depot, 01.12.2026 am DOM gelesen): H1 mit Jahr, darunter als H2 die
+                Unterzeile mit dem Monat des Updates („Das beste Girokonto 12/2026“). SEO93-04 (Elias 01.12.2026): Vergleiche sind kein Blog,
+                darum hier kein „Das Wichtigste“, kein Autor mit LinkedIn, kein „Veröffentlicht“ oder „Aktualisiert“. */}
             <h1 className="text-[34px] font-semibold leading-[1.1] tracking-tight text-foreground md:text-[48px]">
               {(!beispiel && eigeneListe?.titel) || titel}
             </h1>
-            <p className="mt-3 text-[20px] leading-snug text-foreground md:text-[26px]">
+            <h2 className="mt-3 text-[20px] font-normal leading-snug text-foreground md:text-[26px]">
               {(!beispiel && eigeneListe?.untertitel) || untertitel}
-            </p>
-            <div className={`mt-4 ${AUTOR_KASTEN} lg:inline-flex lg:pr-6 ${kopfFF ? "xl:hidden" : ""}`}>
-              <img src={eliasAutor} alt="Elias El-Gendy" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
-              <p className="text-[15px] leading-snug">
-                <AutorZeile />
-                {veroeffentlicht && <span className="block text-muted-foreground">Veröffentlicht am: {datumLang(veroeffentlicht)}</span>}
-                <span className="text-muted-foreground">Aktualisiert am: {datumLang(stand)}</span>
-              </p>
-            </div>
+            </h2>
           </header>
-
-          {/* SEO90 (D5, G7, K9): „Das Wichtigste“ gleich unter dem Titel, kein Knopf (Elias 25.11.). Handy: wie die Einleitung unter der Liste,
-              damit die erste Karte auf dem ersten Bildschirm bleibt; im Quelltext steht der Block trotzdem vorn. */}
-          {wichtigstes && wichtigstes.length > 0 && land === "de" && (
-            <section
-              aria-labelledby="das-wichtigste"
-              className={`${NACH_LISTE} mt-8 max-w-3xl border-l-2 border-primary bg-muted px-5 py-5 lg:order-none lg:mt-6`}
-            >
-              <h2 id="das-wichtigste" className="text-[22px] font-bold leading-tight text-foreground">
-                Das Wichtigste
-              </h2>
-              <ul className="mt-3 space-y-2.5 text-[16px] leading-[1.55] text-foreground">
-                {wichtigstes.map((punkt) => (
-                  <li key={punkt} className="flex gap-3">
-                    <span className="mt-[9px] h-1.5 w-1.5 shrink-0 bg-primary" aria-hidden />
-                    <span>{punkt}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
 
           {vorneweg && <div className="mt-5 max-w-3xl">{vorneweg}</div>}
 
@@ -558,8 +512,7 @@ export const VergleichsSeite = ({
           }`}
         >
           {kopfFF && (
-            /* Nur ab `xl`: zwei Kennzahlen wie Finanzfluss („56 Überprüfte Produkte“), darunter der Autor (am Handy und
-               schmalen Laptop steht er unter der Unterzeile, hier ausgeblendet). */
+            /* Nur ab `xl`: zwei Kennzahlen wie Finanzfluss („56 Überprüfte Produkte“). Kein Autorenkasten (SEO93-04). */
             <>
               {[
                 { Icon: Search, zahl: anbieter.length, text: `Überprüfte ${einheit}` },
@@ -573,14 +526,6 @@ export const VergleichsSeite = ({
                   <p className="mt-2 text-[16px] leading-snug text-foreground">{text}</p>
                 </div>
               ))}
-              <div className={`hidden ${AUTOR_KASTEN} xl:col-span-2 xl:col-start-1 xl:row-start-2 xl:flex`}>
-                <img src={eliasAutor} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
-                <p className="text-[16px] leading-snug">
-                  <AutorZeile />
-                  {veroeffentlicht && <span className="block text-muted-foreground">Veröffentlicht am: {datumLang(veroeffentlicht)}</span>}
-                  <span className="text-muted-foreground">Aktualisiert am: {datumLang(stand)}</span>
-                </p>
-              </div>
             </>
           )}
           {sieger && zweiter && (

@@ -41,7 +41,7 @@ export const depotAnzahl = depotAnzeige.length;
 export const depotOhneZinsen = anzahlOhneZinsen(depotAnzeige);
 export const tradeRepublic = depotAnzeige.find((a) => a.id === "trade-republic-depot");
 
-/** „39 der 70 Depots kannst du ohne Zinsen nutzen. Bei 11 zahlt der Anbieter Zinsen, …“: ein Satz für den Ratgeber und „Das Wichtigste“. */
+/** „39 der 70 Depots kannst du ohne Zinsen nutzen. Bei 11 zahlt der Anbieter Zinsen, …“: ein Satz für den Ratgeber. */
 export const depotOhneZinsenSatz = (): string =>
   `${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen.` +
   (depotAbgeraten.length > 0
@@ -269,16 +269,3 @@ export const depotSparplanAb = (): number | null => {
   const werte = depotAnzeige.map((a) => erstesEuro(String(a.werte.sparrate ?? ""))).filter((v): v is number => v !== null && v > 0);
   return werte.length ? Math.min(...werte) : null;
 };
-
-/**
- * „Das Wichtigste“ unter dem Titel (SEO90, D5): Platz 1 mit Grund, Zahl der Depots und wie viele ohne Zinsen, was du für null Zinsen tust,
- * wie die Note entsteht. Jeder Satz steht auf der Seite schon (Sieger-Satz, Zählsatz, Schritt 3, FAQ „Welches Depot hat die geringsten
- * Kosten?“), neu ist nur die Stelle. Kein Knopf.
- */
-export const depotWichtigstes = (): string[] =>
-  [
-    depotSiegerSatz() ?? "",
-    depotOhneZinsenSatz(),
-    "Lehne Zinsen und Kredit ab, wo der Broker sie anbietet.",
-    "Halal und Kosten zählen in unserer Note je zur Hälfte.",
-  ].filter(Boolean);

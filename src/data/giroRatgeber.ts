@@ -36,7 +36,7 @@ export const giroOffen = rang.gerankt.filter((b) => zins(b.anbieter) !== "gut" &
 export const giroAnzahl = girokontoAnzeige.length;
 export const giroOhneZinsen = anzahlOhneZinsen(girokontoAnzeige);
 
-/** „51 der 57 Konten kannst du ohne Zinsen nutzen. Bei 6 zahlt der Anbieter Zinsen, …“: ein Satz für den Ratgeber und „Das Wichtigste“. */
+/** „51 der 57 Konten kannst du ohne Zinsen nutzen. Bei 6 zahlt der Anbieter Zinsen, …“: ein Satz für den Ratgeber. */
 export const giroOhneZinsenSatz = (): string =>
   `${giroOhneZinsen} der ${giroAnzahl} Konten kannst du ohne Zinsen nutzen.` +
   (giroAbgeraten.length > 0
@@ -248,16 +248,3 @@ export const giroFragen = (): Array<{ frage: string; antwort: string }> => {
   // Girokonto?“ (stehen als Abschnitte im Ratgeber) fielen weg.
   return f;
 };
-
-/**
- * „Das Wichtigste“ unter dem Titel (SEO90, G7): Platz 1 mit Grund, wie viele Konten ohne Zinsen, das Tagesgeld ignorieren (grüne Meldung am
- * Knopf, giroKnopfHinweis.ts), Dispo, Kontoführung. Jeder Satz steht auf der Seite schon, neu ist nur die Stelle. Kein Knopf.
- */
-export const giroWichtigstes = (): string[] =>
-  [
-    giroSiegerSatz() ?? "",
-    giroOhneZinsenSatz(),
-    "Oft legt die Bank mit dem Girokonto ein Tagesgeld an. Zahle dort nichts ein, dann bleibt dein Konto ohne Zinsen.",
-    `Bei ${giroOhneDispo} der ${giroAnzahl} Konten bekommst du ab Start keinen Dispo, bei den übrigen lässt er sich abschalten.`,
-    "Prüfe vor dem Abschluss nur, ob du die Bedingung für 0 € Kontoführung erfüllst.",
-  ].filter(Boolean);

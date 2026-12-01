@@ -331,7 +331,8 @@ const abschnitte: BeitragAbschnitt[] = [
         >
           <p>
             Welcher besser ist, hängt an deiner Miete, deinem Ort und deinem Einkommen. Rechne es einmal ehrlich
-            durch, statt es zu glauben.
+            durch, statt es zu glauben. Wann du deinen Eigenanteil zusammen hast, zeigt dir der{" "}
+            <L to="/sparzielrechner">Sparzielrechner</L>.
           </p>
         </Beispiel>
         <p>
@@ -430,7 +431,7 @@ const HausKaufenOhneZinsen = () => (
         ueberschrift: "Was kostet ein Hauskredit?",
         text: "Rechne aus, wie viel Zinsen über die Laufzeit zusammenkommen. Die Zahl erklärt, warum sich der Umweg lohnt.",
         knopf: "Zum Kreditkostenrechner",
-        linkZiel: "/zinsrechner-kredit",
+        linkZiel: "/kreditkostenrechner",
       }}
       boxMitte={{
         kategorie: "Depot",

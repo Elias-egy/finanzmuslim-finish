@@ -208,6 +208,14 @@ const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
     text: "Weder für das Auto noch für das Haus. Frag bei jedem Anbieter nach dem Zertifikat einer anerkannten Stelle.",
   },
   { lead: "Sparen kostet keinen Zins.", text: "Was du sonst an Zinsen zahlst, bleibt bei dir. Der Rechner weiter unten zeigt, was daraus werden kann." },
+  {
+    lead: "Der Dispo ist auch ein Kredit.",
+    text: (
+      <>
+        Sobald du ins Minus rutschst, laufen Zinsen. Welche Konten ohne Zinsen und ohne Dispo auskommen, siehst du unter <TL to="/vergleich/girokonto">{ANKER_VERGLEICH["/vergleich/girokonto"]}</TL>.
+      </>
+    ),
+  },
 ];
 
 const FRAGEN: { frage: string; antwort: string; id?: string }[] = [
@@ -557,6 +565,13 @@ const Rechner = () => {
           Zins vorab: Durchschnitt der Bundesbank für Privatkredite, {konsumzins.monat}. Monatskurse bis {kursStand}, ohne Depotkosten.
         </p>
       </div>
+      {/* SEO93 h4: Kreditkostenrechner ist Werkzeug in diesem Beitrag, kein eigenes Wort (Guide D76). */}
+      <Text>
+        <p>
+          Läuft bei dir schon ein Kredit? Der <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> nimmt deinen eigenen Zins und deine Laufzeit
+          und zeigt, was dich der Kredit bis zur letzten Rate kostet.
+        </p>
+      </Text>
     </section>
   );
 };
@@ -897,7 +912,7 @@ const HalalKreditOhneZinsen = () => {
                   <Text>
                     <p>
                       Nimm keinen neuen dazu, und sprich mit einem Gelehrten über deinen Weg raus. Jeder Euro, den du früher zurückzahlst, spart dir
-                      Zinsen. Was dich dein Kredit kostet, rechnet der <TL to="/zinsrechner-kredit">Zinsrechner Kredit</TL> aus.
+                      Zinsen. Was dich dein Kredit kostet, rechnet der <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> aus.
                     </p>
                     <p>Wie du aus Schulden rauskommst, zeige ich dir im Video.</p>
                   </Text>

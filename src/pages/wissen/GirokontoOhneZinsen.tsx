@@ -267,6 +267,10 @@ const abschnitte: BeitragAbschnitt[] = [
           ergebnis="Ohne dass du einen Cent ausgegeben hast."
         />
         <p>
+          Mit deinem eigenen Betrag und deiner Zeit rechnet das der <L to="/inflationsrechner">Inflationsrechner</L> aus.
+          Du siehst sofort, was Liegenlassen dich über die Jahre kostet.
+        </p>
+        <p>
           Der Ausweg führt nicht über Zinsen, sondern über Sachwerte. Anteile an Firmen, Gold, Immobilien.
           Alles davon ist zugänglich, ohne dass irgendwo ein Zins mitläuft. Dafür brauchst du ein Depot, und
           das ist etwas anderes als ein Konto.

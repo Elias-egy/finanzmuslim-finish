@@ -4,7 +4,8 @@ import { DEPOT_ZEILEN, DEPOT_FILTER, DEPOT_FINANZ_MAX, brokerVergleich } from "@
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { juengsterStand } from "@/lib/juengsterStand";
 import { DepotRatgeber } from "@/components/vergleich/DepotRatgeber";
-import { depotFragen, depotOhneZinsen, depotSparplanAb, depotWichtigstes } from "@/data/depotRatgeber";
+import { depotFragen, depotOhneZinsen, depotSparplanAb } from "@/data/depotRatgeber";
+import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
 import { ReihenfolgeGeaendert } from "@/components/vergleich/VergleichsBausteine";
 
@@ -13,11 +14,9 @@ import { ReihenfolgeGeaendert } from "@/components/vergleich/VergleichsBausteine
    Platz 1 die meisten Halal-Anlagen hat. */
 const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Depot", meisteHalal: "Meiste Halal-Anlagen" };
 
-/** Datenstand und Monatsstempel der Unterzeile („Das beste Depot für Muslime 11/2026“) aus derselben Stelle, nie von Hand (SEO90, D6). */
+/** Datenstand der Anbieter (Fußnote „Stand“, dateModified) aus den Daten. Der Monat der Unterzeile ist der Monat des Updates aller Vergleiche
+    (SEO93-04, Elias 01.12.2026: „warum November?“), eine Stelle: src/data/vergleichUpdate.ts. */
 const STAND = juengsterStand(depotAnzeige, "23.11.2026");
-const MONAT_JAHR = STAND.slice(3).replace(".", "/");
-/** Erster Commit der Seite (11.08.2026), sichtbar als „Veröffentlicht am“ und als datePublished (SEO90, D4; Checkliste A5). */
-const VEROEFFENTLICHT = "11.08.2026";
 
 /**
  * SEO90 D1: Title, H1 und Meta beginnen mit dem Hauptwort „Depot Vergleich“ (3.700 Suchen gegen 700 bei „bestes depot“, Ahrefs 26.11., KEYWORD-LANDKARTE
@@ -105,7 +104,7 @@ const VergleichDepot = () => (
     pfad="/vergleich/depot"
     brotkrumen="Depot-Vergleich"
     titel="Depot-Vergleich 2026"
-    untertitel={`Das beste Depot für Muslime ${MONAT_JAHR}`}
+    untertitel={`Das beste Depot für Muslime ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
     schemaHeadline="Depot-Vergleich 2026"
     auszeichnungen={AUSZEICHNUNGEN}
@@ -143,8 +142,6 @@ const VergleichDepot = () => (
     finanzMax={DEPOT_FINANZ_MAX}
     filter={DEPOT_FILTER}
     stand={STAND}
-    veroeffentlicht={VEROEFFENTLICHT}
-    wichtigstes={depotWichtigstes()}
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026, die 19 neuen Tarife Stand 23.11.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={KRITERIEN}
     faq={FAQ}

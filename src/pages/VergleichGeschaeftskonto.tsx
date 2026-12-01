@@ -7,7 +7,8 @@ import { ISLAMIC_KONTO_FILTER } from "@/data/islamicKonto";
 import { sortiertSatzGeschaeft } from "@/data/reihenfolgeText";
 import { GESCHAEFT_FAQ } from "@/data/geschaeftskontoFaq";
 import { GeschaeftsRatgeber } from "@/components/vergleich/GeschaeftsRatgeber";
-import { geschaeftsFragen, geschaeftsWichtigstes } from "@/data/geschaeftsRatgeber";
+import { geschaeftsFragen } from "@/data/geschaeftsRatgeber";
+import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { anzahlOhneZinsen } from "@/data/vergleichHelfer";
 
@@ -21,10 +22,9 @@ import { anzahlOhneZinsen } from "@/data/vergleichHelfer";
  * Der Kasten „Nummer 1“ erscheint von selbst, sobald das Konto ganz vorn einen Partnerlink hat (Elias, 08.11.2026: „wir können
  * nicht etwas auf die 1 packen, wo wir keinen Link haben“). Platz 1 der Liste hängt seit VG2-04 nicht mehr am Link, nur der Kasten.
  */
-const AKTUALISIERT = "23.11.2026";
-const MONAT_JAHR = AKTUALISIERT.slice(3).replace(".", "/");
-/** Erster Commit der Seite (23.11.2026). Die Seite ist noch nicht live: Beim Livegang hier den Tag setzen (sichtbar als „Veröffentlicht am“, datePublished im Schema). */
-const VEROEFFENTLICHT = "23.11.2026";
+/** Tag und Monat des Updates aller Vergleiche (src/data/vergleichUpdate.ts). SEO93-04 (Elias 01.12.2026): Dezember-Update, kein Autor, kein
+    „Veröffentlicht“ oder „Aktualisiert“ auf Vergleichsseiten. Der Tag steht nur noch in der Fußnote „Stand“ und als dateModified. */
+const AKTUALISIERT = UPDATE_TAG;
 
 const ANZAHL = geschaeftskontoAnzeige.length;
 const ANBIETER = new Set(geschaeftskontoAnzeige.map((a) => a.haus ?? a.id)).size;
@@ -99,7 +99,7 @@ const VergleichGeschaeftskonto = () => (
     pfad="/vergleich/geschaeftskonto"
     brotkrumen="Geschäftskonto-Vergleich"
     titel="Geschäftskonto-Vergleich 2026"
-    untertitel={`Die besten Geschäftskonten für Muslime ${MONAT_JAHR}`}
+    untertitel={`Die besten Geschäftskonten für Muslime ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
     seoText={SEO_TEXT}
     einheit="Konten"
@@ -130,8 +130,6 @@ const VergleichGeschaeftskonto = () => (
     ]}
     filter={FILTER}
     stand={AKTUALISIERT}
-    veroeffentlicht={VEROEFFENTLICHT}
-    wichtigstes={geschaeftsWichtigstes()}
     quellenHinweis={`Kosten und Konditionen: Finanzfluss-Vergleich Geschäftskonto, Stand 11.11.2026. Zinsen, Dispo und Karte: beim Anbieter geprüft, Stand 23.11.2026. Aufgenommen sind alle Tarife des Finanzfluss-Vergleichs. Zusätzlich ist die KT Bank drin (Angaben von kt-bank.de, Stand 23.11.2026).${MIT_PARTNER ? " Bei einigen Anbietern erhalten wir eine Vergütung, wenn du über unseren Link ein Konto eröffnest (Werbung)." : ""}`}
     kriterienTitel="Worauf wir bei Geschäftskonten achten"
     kriterien={KRITERIEN}

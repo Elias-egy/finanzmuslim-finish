@@ -200,7 +200,14 @@ const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
   { lead: "Die übliche Form fällt fast immer weg.", text: "In deutschen Verträgen haftest du für ein Auto, das dir nicht gehört." },
   { lead: "Kein Zins heißt noch nicht halal.", text: "Es zählt, wer haftet und wer Versicherung, Steuer und Wartung zahlt." },
   { lead: "Das Auto-Abo ist vom Aufbau her die halal Form.", text: "Der Anbieter zahlt die Nebenkosten. Dafür zahlst du unterm Strich etwa 50 bis 100 € mehr im Monat." },
-  { lead: "Jede Rate, die du nicht zahlst, kann wachsen.", text: "Der Rechner weiter unten zeigt, wie viel im Depot daraus geworden wäre." },
+  {
+    lead: "Jede Rate, die du nicht zahlst, kann wachsen.",
+    text: (
+      <>
+        Der Rechner weiter unten zeigt, wie viel im Depot daraus geworden wäre. Welche Depots dafür passen, siehst du unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
+      </>
+    ),
+  },
 ];
 
 const FRAGEN: { frage: string; antwort: string }[] = [

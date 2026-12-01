@@ -3,7 +3,8 @@ import { GIRO_ZEILEN, GIRO_FINANZ_MAX } from "@/data/girokontoVergleich";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { BESONDERS_JE_PRODUKT } from "@/data/girokontoBesondersDaten";
 import { GiroRatgeber } from "@/components/vergleich/GiroRatgeber";
-import { giroFragen, giroOhneDispo, giroOhneZinsen, giroVorn, giroWichtigstes, kontofuehrung } from "@/data/giroRatgeber";
+import { giroFragen, giroOhneDispo, giroOhneZinsen, giroVorn, kontofuehrung } from "@/data/giroRatgeber";
+import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { Link } from "react-router-dom";
 import { ISLAMIC_KONTO_FILTER } from "@/data/islamicKonto";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
@@ -11,13 +12,11 @@ import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
 const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Girokonto" };
 
 /**
- * Datum der Seite („Aktualisiert am“) und Monat der Unterzeile, eine Stelle. PH2-01, 15.11.2026: „Das beste Girokonto für
- * Muslime 11/2026“ wie bei Finanzfluss. Wer die Seite neu prüft, setzt hier das Datum.
+ * Tag und Monat des Updates aller Vergleiche, eine Stelle (src/data/vergleichUpdate.ts). PH2-01, 15.11.2026: Unterzeile „Das beste
+ * Girokonto für Muslime MM/JJJJ“ wie bei Finanzfluss; SEO93-04 (Elias 01.12.2026): Dezember-Update, kein „Aktualisiert am“ mehr auf der Seite.
+ * Der Tag steht nur noch in der Fußnote „Stand“ und als dateModified im Schema.
  */
-const AKTUALISIERT = "15.11.2026";
-const MONAT_JAHR = AKTUALISIERT.slice(3).replace(".", "/");
-/** Erster Commit der Seite (17.08.2026), sichtbar als „Veröffentlicht am“ und als datePublished (SEO90, G6; Checkliste A5). */
-const VEROEFFENTLICHT = "17.08.2026";
+const AKTUALISIERT = UPDATE_TAG;
 
 /**
  * SEO90 G2: Title und Meta nach einer Regel: Hauptwort „Girokonto Vergleich“ (14.000 Suchen, Ahrefs 26.11.) plus Jahr plus „für Muslime“, kein
@@ -97,7 +96,7 @@ const VergleichGirokonto = () => (
     pfad="/vergleich/girokonto"
     brotkrumen="Girokonto-Vergleich"
     titel="Girokonto-Vergleich 2026"
-    untertitel={`Das beste Girokonto für Muslime ${MONAT_JAHR}`}
+    untertitel={`Das beste Girokonto für Muslime ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
     auszeichnungen={AUSZEICHNUNGEN}
     seoText={SEO_TEXT}
@@ -128,8 +127,6 @@ const VergleichGirokonto = () => (
     finanzMax={GIRO_FINANZ_MAX}
     filter={FILTER}
     stand={AKTUALISIERT}
-    veroeffentlicht={VEROEFFENTLICHT}
-    wichtigstes={giroWichtigstes()}
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026, Gebühren im Ausland und „Besonders“ Stand 19.09.2026. Kontoführung beim Anbieter geprüft, Stand 27.09.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={KRITERIEN}
     faq={FAQ}

@@ -957,6 +957,13 @@ const Rechner = () => {
           Vergangene Rendite ist kein Versprechen.
         </p>
       </div>
+      {/* SEO93 h4: Renditerechner als Werkzeug in diesem Beitrag, kein eigenes Wort (Guide D76, Elias SEO93-03). */}
+      <Text>
+        <p>
+          Wie dein Halal-ETF-Sparplan ab heute weiter wachsen kann, rechnet der <TL to="/renditerechner">Renditerechner</TL> aus: Was du schon hast,
+          was du jeden Monat sparst und eine Rendite im Jahr, die du selbst wählst.
+        </p>
+      </Text>
     </section>
   );
 };
