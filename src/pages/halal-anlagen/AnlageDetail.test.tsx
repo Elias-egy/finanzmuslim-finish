@@ -51,8 +51,10 @@ describe("Anlage-Detailseite, Finanzfluss-Niveau (SEO92)", () => {
       const { container, unmount } = zeige(a.slug);
       expect(container.querySelectorAll("h1").length, a.slug).toBe(1);
       expect(container.textContent, a.slug).toContain(`Aktualisiert am: ${datumLang(kursStand)}`);
-      expect(container.querySelector('a[href="/ueber-mich"][rel="author"]'), a.slug).not.toBeNull();
-      expect(container.querySelector('a[href^="https://www.linkedin.com/in/"]'), a.slug).not.toBeNull();
+      // SEO95 (Elias VG19-01): der Name ist der Link auf LinkedIn, das Wort „LinkedIn“ steht im Kopf nicht da.
+      const autor = container.querySelector('a[href^="https://www.linkedin.com/in/"][rel~="author"]');
+      expect(autor, a.slug).not.toBeNull();
+      expect(autor?.textContent, a.slug).toBe("Elias El-Gendy");
       unmount();
     }
   });

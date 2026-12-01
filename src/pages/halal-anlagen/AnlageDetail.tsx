@@ -13,7 +13,7 @@ import MonetarisierungsPlatz from "@/components/anlage/MonetarisierungsPlatz";
 import VerfuegbarBei from "@/components/anlage/VerfuegbarBei";
 import { AufteilungsBalken } from "@/components/anlage/Zusammensetzung";
 import Wertentwicklung from "@/components/anlage/Wertentwicklung";
-import { AUTOR_KASTEN, AutorZeile, datumLang } from "@/components/vergleich/AutorZeile";
+import { AUTOR_KASTEN, AutorName, datumLang } from "@/components/vergleich/AutorZeile";
 import eliasAutor from "@/assets/elias-autor.webp";
 import { AnlageLogo } from "@/components/AnlageZeile";
 import { anlageBySlug } from "@/data/halalAnlagen";
@@ -255,7 +255,8 @@ const AnlageDetail = () => {
           <div className={`mt-5 inline-flex ${AUTOR_KASTEN}`}>
             <img src={eliasAutor} alt="Elias El-Gendy" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
             <p className="text-[15px] leading-snug">
-              <AutorZeile />
+              {/* SEO95: wie die Vergleiche (Elias VG19-01): Name verlinkt auf LinkedIn, das Wort „LinkedIn“ steht nicht da. */}
+              <AutorName />
               <span className="text-muted-foreground">Aktualisiert am: {datumLang(kursStand)}</span>
             </p>
           </div>
