@@ -132,7 +132,7 @@ export const partnerLinks: PartnerLink[] = [
     anbieter: "Vivid",
     ziel: "/dein-investmentstart/vivid-business",
     aktiv: true,
-    notiz: "FinanceQuality, Programm 2036, Werbemittel 390901 (Vivid Business Geschäftskonto DE), leitet am 25.11.2026 auf vivid.money/de-de/business/ (Zielseite wirbt mit Zinskonto-Zins, die Konten selbst sind belegt zinsfrei, Elias VG8-01 25.11.2026: Wenn die Konten keine Zinsen haben, dann ist es okay). Provision laut FQ-Programmliste 60 Euro CPO. Ziel per curl geprüft.",
+    notiz: "VG20 (01.12.2026): financeAds, Programm 3448 (Vivid Money - Business), Textlink Geschäftskonto 120568, 120 € je Sale (Dashboard gelesen 30.11.2026, nur Gebiet Deutschland), ohne Sub-ID (financeAds-Regel). Löst den FinanceQuality-Link ab (Programm 2036, Werbemittel 390901, 60 Euro CPO, Ziel vivid.money/de-de/business/; Zielseite wirbt mit Zinskonto-Zins, die Konten selbst sind belegt zinsfrei, Elias VG8-01 25.11.2026: Wenn die Konten keine Zinsen haben, dann ist es okay). Der Link hängt an der Startseite, nie direkt am Anbieter (Bedingung des Programms: keine direkte Weiterleitung auf eine Vivid-URL).",
   },
   {
     kurzname: "bbbank",
@@ -484,12 +484,12 @@ export const partnerLinks: PartnerLink[] = [
     land: "at",
   },
   {
-    // VG18 (Zusammenführung): Der Kurzname „vivid-business“ gehört dem aktiven FinanceQuality-Link (Programm 2036). Diese Notiz zu financeAds 3448 bleibt als eigener, inaktiver Eintrag.
+    // VG20 (01.12.2026): Der Kurzname „vivid-business“ trägt jetzt den financeAds-Link 120568 (Programm 3448). Dieser Eintrag bleibt als inaktive Notiz zum Programm, Textlink Freelancer-Konto 120606 (60 € je Sale) ist nicht eingebaut.
     kurzname: "vivid-business-financeads",
     anbieter: "Vivid Business",
     ziel: "/dein-investmentstart/vivid-business",
     aktiv: false,
-    notiz: "financeAds, Programm 3448 (Vivid Money - Business), angenommen 30.11.2026, nur Gebiet Deutschland (nicht AT, nicht CH). Textlinks Geschäftskonto 120568 https://www.financeads.net/tc.php?t=87591C3448120568T (120 € je Sale) und Freelancer-Konto 120606 https://www.financeads.net/tc.php?t=87591C3448120606T (60 € je Sale), 60 Tage Cookie. Nicht eingebaut (Auftrag der Hauptsitzung vom 30.11.2026): Die Zielseite wirbt laut Stand 25.11.2026 mit Zins. Das Konto selbst ist im Geschäftskonto-Vergleich als zinsfrei belegt (geschaeftskontoVergleich.ts, VIVID, AGB Ziffer 3.10), nach der Regel vom 25.11. (Zinswerbung der Zielseite ist okay, wenn das Konto belegt zinsfrei ist) wäre der Link also einbaubar; das ist eine Entscheidung der Hauptsitzung, nicht dieser Notiz. Bedingung wörtlich: „SEA ist nicht gestattet: Keine Schaltung von Keywords unter Verwendung der Marke \"Vivid Money\" ... Keine direkte Weiterleitung auf eine URL der Vivid Money. Keine Direkte Weiterleitung auf eine Kunden-Werben-Kunden-URL von Vivid Money. Keine Provisionsweitergabe. Keine Adware. Kein Post-View-Tracking / Cookie Dropping.“ Inaktiv, bis es eine Startseite gibt und der Link freigegeben ist.",
+    notiz: "financeAds, Programm 3448 (Vivid Money - Business), angenommen 30.11.2026, nur Gebiet Deutschland (nicht AT, nicht CH). Textlinks Geschäftskonto 120568 https://www.financeads.net/tc.php?t=87591C3448120568T (120 € je Sale) und Freelancer-Konto 120606 https://www.financeads.net/tc.php?t=87591C3448120606T (60 € je Sale), 60 Tage Cookie. Nicht eingebaut (Auftrag der Hauptsitzung vom 30.11.2026): Die Zielseite wirbt laut Stand 25.11.2026 mit Zins. Das Konto selbst ist im Geschäftskonto-Vergleich als zinsfrei belegt (geschaeftskontoVergleich.ts, VIVID, AGB Ziffer 3.10), nach der Regel vom 25.11. (Zinswerbung der Zielseite ist okay, wenn das Konto belegt zinsfrei ist) wäre der Link also einbaubar; das ist eine Entscheidung der Hauptsitzung, nicht dieser Notiz. Bedingung wörtlich: „SEA ist nicht gestattet: Keine Schaltung von Keywords unter Verwendung der Marke \"Vivid Money\" ... Keine direkte Weiterleitung auf eine URL der Vivid Money. Keine Direkte Weiterleitung auf eine Kunden-Werben-Kunden-URL von Vivid Money. Keine Provisionsweitergabe. Keine Adware. Kein Post-View-Tracking / Cookie Dropping.“ Eingebaut seit VG20 (01.12.2026) unter dem Kurznamen vivid-business, dieser Eintrag ist nur noch die Notiz.",
   },
   {
     kurzname: "finst-at",
