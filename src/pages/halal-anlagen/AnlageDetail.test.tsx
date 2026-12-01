@@ -64,10 +64,11 @@ describe("Anlage-Detailseite, Finanzfluss-Niveau (SEO92)", () => {
     expect(kopf).toContain("WKNA0NA46");
     expect(kopf).toContain("XetraIUSD");
     unmount();
-    // Royal Mint: keine WKN in den Daten, das Kürzel kommt aus halalAnlagen.ts
+    // Royal Mint: WKN seit SEO93 mit Beleg (justETF, Finanzfluss), kein Xetra-Kürzel belegt, das Kürzel kommt aus halalAnlagen.ts
     const rm = zeige("royal-mint-responsibly-sourced-physical-gold");
     const rmKopf = rm.container.querySelector("section")!.textContent ?? "";
-    expect(rmKopf).not.toContain("WKN");
+    expect(rmKopf).toContain("WKNA279KU");
+    expect(rmKopf).not.toContain("Xetra");
     expect(rmKopf).toContain("KürzelRM8U");
     rm.unmount();
     // Krypto: weder WKN noch Börsenkürzel im Kopf
@@ -91,10 +92,11 @@ describe("Anlage-Detailseite, Finanzfluss-Niveau (SEO92)", () => {
     ]);
   });
 
-  it("Schema ohne WKN: identifier bleibt die einzelne ISIN wie vorher", () => {
+  it("Schema Royal Mint: seit SEO93 mit WKN A279KU als zweitem identifier", () => {
     zeige("royal-mint-responsibly-sourced-physical-gold");
     const produkt = schema().find((k) => k["@type"] === "FinancialProduct");
-    expect(produkt.identifier).toEqual({ "@type": "PropertyValue", propertyID: "ISIN", value: "XS2115336336" });
+    expect(produkt.identifier).toContainEqual({ "@type": "PropertyValue", propertyID: "ISIN", value: "XS2115336336" });
+    expect(produkt.identifier).toContainEqual({ "@type": "PropertyValue", propertyID: "WKN", value: "A279KU" });
   });
 
   it("Kaufen steht gleich nach Halal und vor den Basisinfos", () => {

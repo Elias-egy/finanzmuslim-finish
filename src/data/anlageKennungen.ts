@@ -6,8 +6,10 @@
  * stammen aus der Wertpapiersuche von Smartbroker+ (tradeable-assets, 25.09.2026) und den Wertpapierdaten der Consorsbank, das Xetra-Kürzel
  * aus der Xetra-Datei allTradableInstruments vom 25.09.2026, `boersengehandelt` aus derselben Datei und den Broker-Listen. Nichts hier ist
  * geschätzt: Fehlt eine ISIN, haben wir dazu keinen Datensatz, und die Seite zeigt dann weder WKN noch Kürzel.
- * Nicht erfasst (Lücke, Stand 30.11.2026): Royal Mint (XS2115336336), WisdomTree Platin, Palladium und der Edelmetall-Korb; Krypto hat
- * keine WKN. Das Xetra-Kürzel gibt es nur für 10 der 22; bei den anderen nennt die Xetra-Datei keines, dort zeigen wir nichts.
+ * SEO93 (01.12.2026): WKN für Royal Mint, WisdomTree Platin, Palladium und den Edelmetall-Korb nachgetragen, je mit Beleg-URL und Datum
+ * im Kommentar an der Zeile (justETF, wo vorhanden gegengeprüft bei Finanzfluss). Ein Xetra-Kürzel haben wir für diese vier nicht belegt,
+ * Royal Mint behält sein Kürzel RM8U aus halalAnlagen.ts. Krypto hat keine WKN. Das Xetra-Kürzel gibt es nur für 10 der 22 aus der
+ * Xetra-Datei; bei den anderen nennt sie keines, dort zeigen wir nichts.
  */
 export type Kennung = {
   wkn: string;
@@ -62,6 +64,18 @@ export const KENNUNGEN: Record<string, Kennung> = {
   "IE00B4ZJ4634": { wkn: "A1JJUY", boersengehandelt: false },
   // Franklin Shariah Technology Fund A (acc) USD
   "LU2458330086": { wkn: "A3DJW2", boersengehandelt: false },
+  // The Royal Mint Responsibly Sourced Physical Gold (HANetf), SEO93: WKN A279KU laut justETF
+  // https://www.justetf.com/de/etf-profile.html?isin=XS2115336336 und Finanzfluss https://www.finanzfluss.de/informer/etf/xs2115336336/ (beide 01.12.2026)
+  "XS2115336336": { wkn: "A279KU", boersengehandelt: true },
+  // WisdomTree Physical Platinum, SEO93: WKN A0N6XG laut justETF https://www.justetf.com/de/etf-profile.html?isin=JE00B1VS2W53
+  // und Finanzfluss https://www.finanzfluss.de/informer/etf/je00b1vs2w53/ (beide 01.12.2026)
+  "JE00B1VS2W53": { wkn: "A0N6XG", boersengehandelt: true },
+  // WisdomTree Physical Palladium, SEO93: WKN A0N6XH laut justETF https://www.justetf.com/de/etf-profile.html?isin=JE00B1VS3002 (01.12.2026);
+  // Finanzfluss nennt für diese ISIN keine WKN („Die WKN liegt uns momentan nicht vor.“), die Seite des Anbieters war gesperrt (403)
+  "JE00B1VS3002": { wkn: "A0N6XH", boersengehandelt: true },
+  // WisdomTree Physical Precious Metals (Edelmetall-Korb), SEO93: WKN A0N6XL laut justETF https://www.justetf.com/de/etf-profile.html?isin=JE00B1VS3W29
+  // und Finanzfluss https://www.finanzfluss.de/informer/etf/je00b1vs3w29/ (beide 01.12.2026)
+  "JE00B1VS3W29": { wkn: "A0N6XL", boersengehandelt: true },
 };
 
 export const kennungFuer = (isin?: string): Kennung | undefined => (isin ? KENNUNGEN[isin] : undefined);

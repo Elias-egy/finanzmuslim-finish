@@ -97,13 +97,17 @@ describe("WKN und Xetra-Kürzel", () => {
     for (const a of halalAnlagen.filter((x) => x.kategorie === "krypto")) expect(a.isin).toBeUndefined();
   });
 
-  it("die Lücken sind die bekannten: Royal Mint, Platin, Palladium und der Korb haben keine WKN in den Daten", () => {
-    const ohne = halalAnlagen.filter((a) => a.isin && !KENNUNGEN[a.isin]).map((a) => a.slug).sort();
-    expect(ohne).toEqual([
-      "royal-mint-responsibly-sourced-physical-gold",
-      "wisdomtree-physical-palladium",
-      "wisdomtree-physical-platinum",
-      "wisdomtree-physical-precious-metals",
-    ]);
+  it("SEO93: jede Anlage mit ISIN hat eine WKN, die vier früheren Lücken mit Beleg (justETF 01.12.2026)", () => {
+    const ohne = halalAnlagen.filter((a) => a.isin && !KENNUNGEN[a.isin]).map((a) => a.slug);
+    expect(ohne).toEqual([]);
+    expect(KENNUNGEN["XS2115336336"].wkn).toBe("A279KU");
+    expect(KENNUNGEN["JE00B1VS2W53"].wkn).toBe("A0N6XG");
+    expect(KENNUNGEN["JE00B1VS3002"].wkn).toBe("A0N6XH");
+    expect(KENNUNGEN["JE00B1VS3W29"].wkn).toBe("A0N6XL");
+  });
+
+  it("keine WKN steht doppelt", () => {
+    const wkns = Object.values(KENNUNGEN).map((k) => k.wkn);
+    expect(new Set(wkns).size).toBe(wkns.length);
   });
 });

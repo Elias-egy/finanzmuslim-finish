@@ -34,6 +34,7 @@ import { etfListe } from "@/data/halalEtfListe";
 import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 import { kaufTabelleFuer } from "@/data/anlageKaufTabelle";
 import { kennungFuer } from "@/data/anlageKennungen";
+import { amBestenFuer } from "@/data/anlageAmBestenFuer";
 import { zusammensetzungFuer } from "@/data/zusammensetzung";
 import { regionFuer } from "@/data/anlageRegion";
 import { NACHWEIS } from "@/data/anlagenNachweis";
@@ -102,6 +103,7 @@ const AnlageDetail = () => {
   const kaufbar = anlage.isin ? ANLAGEN_KAUFBAR[anlage.isin] : undefined;
   const kennung = kennungFuer(anlage.isin);
   const kaufDaten = kaufbar ? kaufTabelleFuer(anlage, kaufbar) : undefined;
+  const bestFuer = amBestenFuer(anlage);
   const hatZusammensetzung =
     !!zus && ((zus.positionen?.length ?? 0) > 0 || (zus.laender?.length ?? 0) > 0 || (zus.branchen?.length ?? 0) > 0);
 
@@ -218,7 +220,14 @@ const AnlageDetail = () => {
             </div>
           )}
 
-          <div className="mt-5">
+          {/* SEO93: „Am besten für …“ bei den Kennzahlen, ein Satz nur aus den Daten mit Zahl (anlageAmBestenFuer.ts); ohne tragenden Satz keiner. */}
+          {bestFuer && (
+            <p className="mt-5 max-w-2xl text-[16px] leading-[1.5] text-foreground" data-testid="am-besten-fuer">
+              <strong className="font-semibold">Am besten für {bestFuer.zweck}:</strong> {bestFuer.grund}.
+            </p>
+          )}
+
+          <div className={bestFuer ? "mt-3" : "mt-5"}>
             <FaktenRaster fakten={fakten} />
           </div>
 

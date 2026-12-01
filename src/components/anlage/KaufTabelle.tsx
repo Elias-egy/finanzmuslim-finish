@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import AnbieterLogo from "@/components/AnbieterLogo";
@@ -11,7 +11,14 @@ import { zinsWort, type KaufTabelle as KaufDaten, type ZinsStand } from "@/data/
  * Der Knopf „Depot eröffnen“ steht in jeder Zeile mit Partnerlink und ist die einzige ausgefüllte Fläche der Tabelle (Memory
  * conversion-seite-ein-knopf-ganz-weiss). Ohne Partnerlink steht dort ein Satz statt eines toten Knopfes, wie in den Vergleichen.
  * Handy: jede Zeile eine Karte, die Spaltennamen stehen vor dem Wert (data-label). Ein Aufbau für beide Breiten, damit der Text nur einmal im HTML steht.
+ *
+ * SEO93 (Elias 01.12.: „Zeigt nur die ersten an.“, raw/2026-12-01-elias-seo93-01-anlageseiten-gut-ahrefs-alle-erlaubnisse-nur-erste.md):
+ * Sichtbar sind die ersten `SICHTBAR` Zeilen in der Reihenfolge von anlageKaufTabelle.ts (Partner nach Platz im Depot-Vergleich).
+ * Die übrigen Zeilen stehen weiter im HTML (vorgerendert, für Google), nur zugeklappt (`hidden`), bis der Knopf „Alle N Anbieter zeigen“
+ * sie aufklappt. Der Knopf verschwindet danach, die Seite scrollt nicht von selbst.
  */
+export const SICHTBAR = 5;
+
 const punkt: Record<ZinsStand, string> = {
   gut: "bg-success",
   teils: "bg-warning",
@@ -29,12 +36,15 @@ const Zelle = ({ label, children, klasse = "" }: { label: string; children: Reac
 );
 
 const KaufTabelle = ({ daten }: { daten: KaufDaten }) => {
+  const [alle, setAlle] = useState(false);
+  const tabellenId = useId();
+  const zugeklappt = !alle && daten.zeilen.length > SICHTBAR;
   const hatLink = daten.zeilen.some((z) => z.link);
   const hatHaken = daten.mitSparplan && daten.zeilen.some((z) => z.sparplanBelegt);
   return (
     <div>
       {daten.zeilen.length > 0 && (
-      <table className="w-full border-collapse text-left" data-testid="kauf-tabelle">
+      <table id={tabellenId} className="w-full border-collapse text-left" data-testid="kauf-tabelle">
         <thead className="hidden md:table-header-group">
           <tr className="text-[13px] text-muted-foreground">
             <th scope="col" className="pb-2 pr-3 font-semibold">Anbieter</th>
@@ -45,10 +55,14 @@ const KaufTabelle = ({ daten }: { daten: KaufDaten }) => {
           </tr>
         </thead>
         <tbody className="block md:table-row-group">
-          {daten.zeilen.map((z) => (
+          {daten.zeilen.map((z, i) => (
             <tr
               key={z.anbieter}
-              className="mb-3 block rounded-lg border border-border bg-card p-4 md:mb-0 md:table-row md:rounded-none md:border-0 md:border-t md:bg-transparent md:p-0"
+              hidden={zugeklappt && i >= SICHTBAR}
+              className={`mb-3 rounded-lg border border-border bg-card p-4 md:mb-0 md:rounded-none md:border-0 md:border-t md:bg-transparent md:p-0 ${
+                // Die Klasse block/table-row würde das hidden-Attribut überstimmen, darum zugeklappt ausdrücklich „hidden“.
+                zugeklappt && i >= SICHTBAR ? "hidden" : "block md:table-row"
+              }`}
             >
               <td className="flex items-center gap-3 pb-2 md:table-cell md:py-4 md:pb-4 md:pr-3 md:align-middle">
                 <span className="flex items-center gap-3">
@@ -99,6 +113,17 @@ const KaufTabelle = ({ daten }: { daten: KaufDaten }) => {
           ))}
         </tbody>
       </table>
+      )}
+      {zugeklappt && (
+        <button
+          type="button"
+          aria-expanded={false}
+          aria-controls={tabellenId}
+          onClick={() => setAlle(true)}
+          className="mt-1 flex min-h-[48px] w-full items-center justify-center rounded-lg border border-border bg-background px-4 text-[15px] font-semibold text-foreground transition-colors hover:bg-muted md:mt-3 md:w-auto md:px-8"
+        >
+          Alle {daten.zeilen.length} Anbieter zeigen
+        </button>
       )}
       {hatLink && <p className="mt-3 text-[13px] text-muted-foreground">{WERBE_FUSSNOTE}</p>}
       {hatHaken && (
