@@ -88,7 +88,7 @@ export const GeschaeftsRatgeber = ({
   return (
     <VergleichsRatgeber eintraege={EINTRAEGE} nummerEins={siegerKasten} auszeichnung={auszeichnung}>
       <RH2 id="beste-geschaeftskonten" gross>
-        Das beste Geschäftskonto 2026 für Muslime
+        Bestes Geschäftskonto für Muslime im Überblick
       </RH2>
       <RText>
         Du hast dich selbstständig gemacht oder eine GmbH gegründet. Die Bank will dir ein Geschäftskonto mit Tagesgeld und

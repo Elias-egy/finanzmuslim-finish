@@ -227,6 +227,8 @@ export const vergleichJsonLd = (opts: {
   stand?: string;
   /** Tag der ersten Veröffentlichung ("TT.MM.JJJJ"), wird datePublished. Mit Angabe steht auch Elias als `author` (Person) im WebPage-Knoten. */
   veroeffentlicht?: string;
+  /** Elias als `author` (Person) im WebPage-Knoten, auch ohne datePublished (Vergleiche seit SEO94, sichtbarer Autorkasten). */
+  autor?: boolean;
   /** Anbieter in der Reihenfolge, wie die Tabelle sie beim Öffnen zeigt (SCHEMA.md Vergleich), wird ItemList. */
   anbieter?: string[];
 }) => [
@@ -235,7 +237,7 @@ export const vergleichJsonLd = (opts: {
     ...(opts.headline ? { headline: opts.headline } : {}),
     ...(standIso(opts.veroeffentlicht) ? { datePublished: standIso(opts.veroeffentlicht) } : {}),
     ...(standIso(opts.stand) ? { dateModified: standIso(opts.stand) } : {}),
-    ...(standIso(opts.veroeffentlicht)
+    ...(standIso(opts.veroeffentlicht) || opts.autor
       ? {
           author: {
             "@type": "Person",

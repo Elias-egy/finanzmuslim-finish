@@ -17,6 +17,19 @@ export const AutorZeile = () => (
   </span>
 );
 
+/** Nur der Name, Klick führt auf Elias' LinkedIn; das Wort „LinkedIn“ steht nicht da. Vergleichsseiten seit SEO94 (Elias 01.12.2026, VG19-01:
+    „Schreibt einfach eliasel gendy und wenn man raufklickt, kommt man auf mein LinkedIn, aber es muss ja nicht da stehen.“). */
+export const AutorName = () => (
+  <a
+    href={LINKEDIN_ELIAS}
+    target="_blank"
+    rel="noopener noreferrer me author"
+    className="block font-semibold text-foreground hover:text-primary hover:underline"
+  >
+    Elias El-Gendy
+  </a>
+);
+
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 /** „29.10.2026“ wird „29. Oktober 2026“, wie in VergleichsSeite.tsx (dort lokal). */
 export const datumLang = (d: string) => {
