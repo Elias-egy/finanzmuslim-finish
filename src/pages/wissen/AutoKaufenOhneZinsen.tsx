@@ -955,7 +955,7 @@ const AutoKaufenOhneZinsen = () => {
                   etikett="Rechner"
                   titel="Was kostet der Autokredit?"
                   text="Rechne aus, wie viel Zinsen in der Rate stecken. Danach siehst du, wie schnell du stattdessen sparst."
-                  ziel="/kreditkostenrechner"
+                  ziel="/zinsrechner-kredit"
                   knopf="Zum Kreditkostenrechner"
                 />
 

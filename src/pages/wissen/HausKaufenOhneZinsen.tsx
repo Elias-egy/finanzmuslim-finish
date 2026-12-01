@@ -430,7 +430,7 @@ const HausKaufenOhneZinsen = () => (
         ueberschrift: "Was kostet ein Hauskredit?",
         text: "Rechne aus, wie viel Zinsen über die Laufzeit zusammenkommen. Die Zahl erklärt, warum sich der Umweg lohnt.",
         knopf: "Zum Kreditkostenrechner",
-        linkZiel: "/kreditkostenrechner",
+        linkZiel: "/zinsrechner-kredit",
       }}
       boxMitte={{
         kategorie: "Depot",

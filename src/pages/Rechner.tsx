@@ -13,7 +13,7 @@ export const rechnerListe: Rechner[] = [
   { name: "Renditerechner", icon: TrendingUp, to: "/renditerechner" },
   { name: "Auswanderungsrechner", icon: Globe, to: "/auswanderungsrechner", neu: true },
   { name: "Budgetrechner", icon: PiggyBank, to: "/budgetrechner", neu: true },
-  { name: "Zinskosten-Rechner", icon: Percent, to: "/kreditkostenrechner", neu: true },
+  { name: "Zinsrechner Kredit", icon: Percent, to: "/zinsrechner-kredit", neu: true },
   { name: "Sparzielrechner", icon: Target, to: "/sparzielrechner", neu: true },
   { name: "Inflationsrechner", icon: TrendingDown, to: "/inflationsrechner", neu: true },
 ];

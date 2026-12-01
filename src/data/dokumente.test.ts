@@ -107,9 +107,10 @@ describe("Dokumente: interne Adressen", () => {
 
   it("jeder Rechner aus den Routen steht auf der Seite", () => {
     const aufSeite = new Set(intern.map((i) => i.pfad));
+    // Rechner erkennt man am Baustein RechnerSeite, nicht an der Adresse (SEO93: /zinsrechner-kredit endet nicht auf „rechner“).
     const rechner = alleRouten()
-      .map((r) => r.pfad)
-      .filter((p) => /rechner$/.test(p) && p !== "/rechner");
+      .filter((r) => r.quelle?.includes("src/components/RechnerSeite.tsx"))
+      .map((r) => r.pfad);
     expect(rechner.length).toBeGreaterThanOrEqual(8);
     for (const p of rechner) expect(aufSeite.has(p), p).toBe(true);
   });

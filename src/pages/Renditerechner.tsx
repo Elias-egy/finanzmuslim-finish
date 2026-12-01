@@ -29,8 +29,8 @@ const rechnerFaq = [
 const Renditerechner = () => (
   <>
     <Seo
-      title="Halal Renditerechner: Vermögen ohne Zinsen berechnen"
-      description="Berechne kostenlos, wie dein Vermögen mit Aktien, Sukuk, Gold und Silber über die Jahre wachsen kann. Ohne Zinsprodukte."
+      title="Renditerechner 2026 ohne Zinsen | finanzmuslim"
+      description="Berechne kostenlos, wie dein Vermögen mit Aktien, Sukuk, Gold und Silber über die Jahre wachsen kann. Was du heute hast und monatlich sparst, ohne Zinsprodukte."
       path="/renditerechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Renditerechner", path: "/renditerechner" }]}
       jsonLd={[

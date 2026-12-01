@@ -66,7 +66,7 @@ const calculators = [
   { title: "Auswanderungs\u00ADrechner", to: "/auswanderungsrechner", icon: Globe },
   { title: "Dividenden reinigen", to: "/bereinigungsrechner", icon: Sparkles },
   { title: "Budgetrechner", to: "/budgetrechner", icon: PiggyBank },
-  { title: "Zinskosten-Rechner", to: "/kreditkostenrechner", icon: Percent },
+  { title: "Zinsrechner Kredit", to: "/zinsrechner-kredit", icon: Percent },
   { title: "Sparzielrechner", to: "/sparzielrechner", icon: Target },
   { title: "Inflationsrechner", to: "/inflationsrechner", icon: TrendingDown },
 ];

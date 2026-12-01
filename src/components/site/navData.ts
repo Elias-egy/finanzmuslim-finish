@@ -92,7 +92,7 @@ export const navGroups: NavGroup[] = [
           { label: "Renditerechner", to: "/renditerechner" },
           { label: "Auswanderungsrechner", to: "/auswanderungsrechner" },
           { label: "Budgetrechner", to: "/budgetrechner" },
-          { label: "Zinskosten-Rechner", to: "/kreditkostenrechner" },
+          { label: "Zinsrechner Kredit", to: "/zinsrechner-kredit" },
           { label: "Sparzielrechner", to: "/sparzielrechner" },
           { label: "Inflationsrechner", to: "/inflationsrechner" },
           { label: "Dividenden reinigen", to: "/bereinigungsrechner" },

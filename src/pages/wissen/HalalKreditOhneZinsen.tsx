@@ -897,7 +897,7 @@ const HalalKreditOhneZinsen = () => {
                   <Text>
                     <p>
                       Nimm keinen neuen dazu, und sprich mit einem Gelehrten über deinen Weg raus. Jeder Euro, den du früher zurückzahlst, spart dir
-                      Zinsen. Was dich dein Kredit kostet, rechnet der <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> aus.
+                      Zinsen. Was dich dein Kredit kostet, rechnet der <TL to="/zinsrechner-kredit">Zinsrechner Kredit</TL> aus.
                     </p>
                     <p>Wie du aus Schulden rauskommst, zeige ich dir im Video.</p>
                   </Text>

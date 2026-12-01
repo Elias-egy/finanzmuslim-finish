@@ -287,7 +287,7 @@ const RatenzahlungHaram = () => (
         ueberschrift: "Was kostet die Ratenzahlung?",
         text: "Rechne aus, wie viel Zinsen in den Raten stecken. Danach siehst du, wie schnell du dasselbe ansparst.",
         knopf: "Zum Kreditkostenrechner",
-        linkZiel: "/kreditkostenrechner",
+        linkZiel: "/zinsrechner-kredit",
       }}
       boxMitte={{
         kategorie: "Depot",

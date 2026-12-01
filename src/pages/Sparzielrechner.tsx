@@ -44,7 +44,7 @@ const faq = [
 const Sparzielrechner = () => (
   <>
     <Seo
-      title="Sparzielrechner: wann du am Ziel bist | finanzmuslim"
+      title="Sparzielrechner 2026 für Hajj, Auto und Haus | finanzmuslim"
       description="Rechne aus, wann du die Hajj, das Auto ohne Kredit oder das Eigenkapital zusammen hast. Ziel, Betrag im Monat und Rendite eingeben, Ergebnis als Kurve."
       path="/sparzielrechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Sparzielrechner", path: "/sparzielrechner" }]}
@@ -139,7 +139,7 @@ const Sparzielrechner = () => (
       }
       weitereRechner={[
         { name: "Budgetrechner", desc: "wie viel im Monat wirklich frei ist.", to: "/budgetrechner" },
-        { name: "Kreditkostenrechner", desc: "was der Kredit statt des Sparens kosten würde.", to: "/kreditkostenrechner" },
+        { name: "Zinsrechner Kredit", desc: "was der Kredit statt des Sparens kosten würde.", to: "/zinsrechner-kredit" },
         { name: "Zakat-Rechner", desc: "was einmal im Jahr auf das Ersparte fällt.", to: "/zakat-rechner" },
       ]}
     >

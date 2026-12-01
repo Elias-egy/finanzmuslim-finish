@@ -29,8 +29,8 @@ const inflationFaq = [
 const Inflationsrechner = () => (
   <>
     <Seo
-      title="Inflationsrechner: was dein Geld in X Jahren noch wert ist"
-      description="Sieh, wie viel Kaufkraft dein Geld auf dem Konto verliert. Betrag, Zeitraum und Inflationsrate einstellen, Ergebnis sofort als Zahl und Grafik."
+      title="Inflationsrechner 2026 für deine Ersparnisse | finanzmuslim"
+      description="Sieh, wie viel Kaufkraft dein Geld auf dem Konto verliert. Betrag, Zeitraum und Inflationsrate einstellen, Ergebnis sofort als Zahl und Grafik, kostenlos."
       path="/inflationsrechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Inflationsrechner", path: "/inflationsrechner" }]}
       jsonLd={[

@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { bauzins } from "@/data/rechnerQuellen";
 
 /**
- * /kreditkostenrechner
+ * /zinsrechner-kredit (bis SEO93 /kreditkostenrechner, Hauptwort „zinsrechner kredit“ 7.900 Suchen, Ahrefs 01.12.2026)
  *
  * Kein Kreditrechner, der die Rate ausrechnet, damit man unterschreibt. Einer,
  * der zeigt, was der Zins über die Laufzeit kostet, und was dieselbe Rate
@@ -14,7 +14,7 @@ import { bauzins } from "@/data/rechnerQuellen";
 
 const faq = [
   {
-    q: "Wie rechnet der Kreditkostenrechner?",
+    q: "Wie rechnet der Zinsrechner für den Kredit?",
     a: "Mit der Annuitätenformel, die jede Bank benutzt: Die Rate bleibt über die Laufzeit gleich, anfangs besteht sie fast nur aus Zins, am Ende fast nur aus Tilgung. Gesamtkosten sind Rate mal Anzahl der Monate, die Zinsen sind Gesamtkosten minus Kreditsumme.",
   },
   {
@@ -46,22 +46,22 @@ const faq = [
 const Kreditkostenrechner = () => (
   <>
     <Seo
-      title="Kreditkostenrechner: was dich der Zins wirklich kostet"
-      description="Sieh, wie viel Zinsen ein Kredit über die Laufzeit kostet und was dieselbe Rate gespart bringt. Kreditsumme, Zins und Laufzeit eingeben, Ergebnis sofort."
-      path="/kreditkostenrechner"
-      brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Kreditkostenrechner", path: "/kreditkostenrechner" }]}
+      title="Zinsrechner Kredit 2026 mit allen Zinskosten | finanzmuslim"
+      description="Zinsrechner für deinen Kredit: Kreditsumme, Zins und Laufzeit eingeben und sofort sehen, was die Zinsen kosten und was dieselbe Rate gespart bringen würde."
+      path="/zinsrechner-kredit"
+      brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Zinsrechner Kredit", path: "/zinsrechner-kredit" }]}
       jsonLd={[
         calculatorJsonLd({
-          name: "Kreditkostenrechner",
+          name: "Zinsrechner Kredit",
           description: "Kostenloser Rechner für die Zinskosten eines Kredits über die gesamte Laufzeit, mit Vergleich zum Sparen.",
-          path: "/kreditkostenrechner",
+          path: "/zinsrechner-kredit",
         }),
         faqJsonLd(faq),
       ]}
     />
     <RechnerSeite
-      name="Kreditkostenrechner"
-      title="Zinskosten-Rechner"
+      name="Zinsrechner Kredit"
+      title="Zinsrechner Kredit"
       intro={
         <p>
           Sieh, was ein Kredit über die Jahre wirklich kostet. Die Bank zeigt dir die Rate, wir

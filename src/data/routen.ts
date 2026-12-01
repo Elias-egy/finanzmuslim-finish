@@ -99,7 +99,7 @@ export const festeRouten: Route[] = [
   rechner("/inflationsrechner", "Inflationsrechner.tsx"),
   rechner("/bereinigungsrechner", "Bereinigungsrechner.tsx"),
   rechner("/auswanderungsrechner", "Auswanderungsrechner.tsx"),
-  rechner("/kreditkostenrechner", "Kreditkostenrechner.tsx"),
+  rechner("/zinsrechner-kredit", "Kreditkostenrechner.tsx"),
   rechner("/budgetrechner", "Budgetrechner.tsx"),
   rechner("/sparzielrechner", "Sparzielrechner.tsx"),
 
@@ -335,6 +335,8 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   { von: "/blog/ist-versicherung-haram", nach: "/blog/sind-versicherungen-haram", seo: true },
   { von: "/blog/halal-kredit-ohne-zinsen", nach: "/blog/halal-kredit", seo: true },
   { von: "/blog/auto-kaufen-ohne-zinsen", nach: "/blog/auto-kaufen-ohne-zinsen-halal", seo: true },
+  // SEO93 (Ahrefs 01.12.2026): „zinsrechner kredit“ 7.900 Suchen gegen „kreditkostenrechner“ 150; Titel und Adresse gleich (Elias SEO69).
+  { von: "/kreditkostenrechner", nach: "/zinsrechner-kredit", seo: true },
   // AG4 (23.11.2026, Elias: „bei der Anmeldung zum Guide kriegt man jetzt nur noch einen … finanzmuslim.com/guide“):
   // Es gibt einen Guide, den Halal Starter Guide. Jede alte Guide-Adresse führt auf /guide. Die alten PDF-Dateien
   // bleiben liegen (ein statischer Hoster kann ein PDF nicht umleiten) und enthalten jetzt denselben Guide.
