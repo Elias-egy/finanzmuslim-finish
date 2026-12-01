@@ -33,6 +33,15 @@ const zeige = (pfad: string, element: JSX.Element) =>
     </MemoryRouter>,
   );
 
+
+/** Text der Seite ohne den Beschreibungsblock unter dem Vergleich (SEO94, Rahmen `VergleichsRatgeber` mit Inhaltsverzeichnis):
+ *  dort steht die Steuer bewusst als Unterinfo (Elias VG19-01), und der Text nennt die Preise ausgeschrieben. */
+function vergleichsText(container: HTMLElement): string {
+  const kopie = container.cloneNode(true) as HTMLElement;
+  kopie.querySelectorAll('aside[aria-label="Inhaltsverzeichnis"]').forEach((a) => a.parentElement?.remove());
+  return kopie.textContent ?? "";
+}
+
 describe("Länderwahl (DACH1)", () => {
   it("zeigt die Länder mit öffentlichem Vergleich mit Flagge, der aktuelle ist markiert und jeder Eintrag ist ein Link auf dieselbe Seite", () => {
     const { container } = zeige("/at/vergleich/depot", <LandWahl />);
@@ -117,7 +126,7 @@ describe("Nummer 1 in Österreich (DACH1, Prüfung S-1)", () => {
     // VG19 (Elias 01.12.2026: „Die Steuer einmal im Jahr selbst angeben, das bitte nicht da rein … Steuern kommt dann als Unterinfo“).
     const { container } = zeige("/at/vergleich/depot", <VergleichDepot />);
     expect(container.querySelector('[data-steuer-hinweis="at"]')).toBeNull();
-    expect(container.textContent).not.toContain("Steuer einmal im Jahr selbst angeben");
+    expect(vergleichsText(container)).not.toContain("Steuer einmal im Jahr selbst angeben");
     const kasten = container.querySelector('section[aria-label="Bestes Halal-Depot"]');
     expect(kasten?.textContent).toContain("Traders Place");
     expect(kasten?.textContent).not.toMatch(/Steuer/);
@@ -197,7 +206,7 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
 
   it("Kosten pro Order und Depotgebühr stehen als eine kurze Zahl je Depot, der ganze Satz bleibt in den Daten (VG19)", () => {
     const { container } = zeige("/at/vergleich/depot", <VergleichDepot />);
-    const text = container.textContent!;
+    const text = vergleichsText(container);
     for (const lang of ["0,95€ unter 500€", "1 € (Wiener Börse 2 €)", "0,99 € (gettex), Xetra 1,99 €", "0 € (Wiener Börse 0 €)", "5,90 € bis 3.500 €", "1,90 € + 0,1 % (Wiener Börse"]) {
       expect(text, lang).not.toContain(lang);
     }
