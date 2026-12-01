@@ -192,7 +192,7 @@ describe("VG18 Zusammenführung: flatex Österreich und CCD II", () => {
       ["/vergleich/girokonto", <VergleichGirokonto key="g" />],
       ["/vergleich/geschaeftskonto", <VergleichGeschaeftskonto key="gk" />],
       ["/at/vergleich/girokonto", <VergleichGirokonto key="ag" />],
-      ["/ch/vergleich/girokonto", <VergleichGirokonto key="cg" />],
+      // Schweiz seit VG20 (01.12.2026) ganz draußen: /ch/vergleich/girokonto zeigt nur „In Vorbereitung“, keine Liste, keine Warnung nötig.
     ] as const) {
       const { container, unmount } = seite(pfad, el);
       const w = [...container.querySelectorAll("[data-kredit-warnung]")];
