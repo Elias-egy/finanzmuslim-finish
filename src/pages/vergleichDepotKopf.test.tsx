@@ -125,7 +125,7 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         expect(namen.length).toBeGreaterThan(0);
         for (const a of namen) expect(a.textContent?.trim()).toBe("Elias El-Gendy");
         expect(container.querySelector('img[src*="elias-autor"]')).not.toBeNull();
-        expect(text).toContain("Aktualisiert am: 1. Dezember 2026");
+        expect(text).toContain("Aktualisiert am: 3. Dezember 2026");
       });
 
       it("Title und H1 ohne Doppelpunkt, Title unter 60 Zeichen mit „| finanzmuslim“", () => {

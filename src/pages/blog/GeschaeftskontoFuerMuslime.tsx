@@ -51,7 +51,7 @@ const TITEL = "Bestes Geschäftskonto für Muslime 2026";
 const META =
   "Welches Geschäftskonto geht ohne Zinsen und ohne Dispo? Die 5 besten Geschäftskonten für Muslime 2026 aus 72 Konten, dazu die KT Bank als Islamic-Konto.";
 const VEROEFFENTLICHT = { text: "25.11.2026", iso: "2026-11-25T09:00:00+01:00" };
-const AKTUALISIERT = { text: "25.11.2026", iso: "2026-11-25T09:00:00+01:00" };
+const AKTUALISIERT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
 /** Lesedauer in Minuten: Wörter im Beitrag durch 200, aufgerundet. */
 const LESEZEIT = 8;
 const RECHTSHINWEIS =
