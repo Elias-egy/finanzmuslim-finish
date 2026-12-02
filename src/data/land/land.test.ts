@@ -9,7 +9,8 @@ import { OESTERREICH } from "./oesterreich";
 import { SCHWEIZ } from "./schweiz";
 import { BEISPIEL_EINTRAG } from "./beispiel";
 import { alleRouten, bewusstDraussen, landEntwuerfe, nichtIndexiert } from "@/data/routen";
-import { zeilenFuerLand } from "./landTexte";
+import { zeilenFuerLand, finanzMaxFuerLand } from "./landTexte";
+import { GIRO_FINANZ_MAX } from "@/data/finanzMax";
 import { zinsDispoZeile } from "@/components/vergleich/GiroKarten";
 
 const LISTEN = [
@@ -205,8 +206,9 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(SCHWEIZ.depot.reihenfolge!.at(-1)).toBe("zkb-depot-ch");
     // VG16 (30.11.2026, Rangfolge): Die Reihenfolge folgt der Note, die vier neuen Konten stehen darin, nicht mehr am Ende.
     for (const id of NEU_AT) expect(OESTERREICH.girokonto.reihenfolge, id).toContain(id);
-    // VG21-03: Die Reihenfolge folgt der angezeigten Note, die Vivid-Tarife (1,2) stehen am Ende, DADAT (2,2) davor.
-    expect(OESTERREICH.girokonto.reihenfolge!.at(-1)).toBe("vivid-prime-at");
+    // VG21-03: Die Reihenfolge folgt der angezeigten Note (nach dem Füllen aller Notenzeilen), Vivid Standard (2,0) steht am Ende, DADAT (2,2) davor.
+    expect(OESTERREICH.girokonto.reihenfolge!.at(-1)).toBe("vivid-standard-at");
+    expect(OESTERREICH.girokonto.reihenfolge!.at(-2)).toBe("dadat-girokonto-at");
   });
 
   it("neue Einträge: kein Link, keine Hilfsfelder, keine ausgeblendeten Zeilen, Abheben nie 5 ohne Beleg einer Höchstzahl", () => {
@@ -229,6 +231,38 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
         expect(a!.quellen?.[k]?.hinweis?.length ?? 0, `${a!.id} ${k}`).toBeGreaterThan(20);
       }
     }
+  });
+
+  it("VG21-03: bei den 15 neuen Konten ist jede Notenzeile belegt gesetzt (Wert 0 nur mit Quelle oder Grund), nicht aus Nichtwissen leer", () => {
+    const NEU15 = [
+      "hypo-tirol-konto-pur-at", "bank-burgenland-active-at", "vkb-kontopaket-smart-at", "hypo-ooe-konto-smart-at", "btv-btvkonto-at", "schelhammer-kontopaket-basis-at",
+      "rlb-kaernten-smart-konto-at", "bunq-free-at", "bunq-core-at", "bunq-pro-at", "bunq-elite-at", "vivid-standard-at", "vivid-plus-at", "vivid-prime-at", "revolut-standard-at",
+    ];
+    // Wert- und Quellenschlüssel, die eine Notenzeile tragen (Punkte-Schlüssel siehe GIRO_FINANZ_MAX).
+    const QUELLE_JE_PUNKT: Record<string, string[]> = {
+      abheben: ["abhebungen"], einzahlen: ["bargeldEinzahlen"], mobilesBezahlen: ["applePay"], sepa: ["sepaKostenlos"], support: ["kundenservice"], app: ["appIos"],
+      ausland: ["auslandAbheben", "auslandFremdAbheben", "auslandFremdZahlen"],
+    };
+    const max = finanzMaxFuerLand(GIRO_FINANZ_MAX, "at");
+    for (const id of NEU15) {
+      const a = OESTERREICH.girokonto.anbieter.find((x) => x.id === id)!;
+      for (const k of Object.keys(max)) expect(a.finanzPunkte, `${id} ${k}`).toHaveProperty(k);
+      for (const [punkt, schluessel] of Object.entries(QUELLE_JE_PUNKT)) {
+        // Punkte über 0 brauchen eine Quelle mit Adresse und Zitat.
+        if ((a.finanzPunkte![punkt] ?? 0) > 0) {
+          const beleg = schluessel.some((k) => a.quellen?.[k]?.url?.startsWith("https://") && (a.quellen[k].hinweis?.length ?? 0) > 20);
+          expect(beleg, `${id} ${punkt} hat Punkte ohne Quelle`).toBe(true);
+        }
+      }
+      for (const k of ["abhebungen", "bargeldEinzahlen", "sepaKostenlos", "kundenservice", "appIos", "applePay", "auslandAbheben", "auslandFremdAbheben", "auslandFremdZahlen"]) {
+        if (a.werte[k] === undefined) throw new Error(`${id}: Schlüssel ${k} fehlt (null setzen, wenn offen)`);
+        if (a.werte[k] !== null) expect(a.quellen?.[k]?.stand, `${id} ${k}`).toBe("02.12.2026");
+      }
+    }
+    // RLB Kärnten: Zins aus dem eigenen Preisblatt der Bank, nicht nur vom Bankenrechner.
+    const rlb = OESTERREICH.girokonto.anbieter.find((x) => x.id === "rlb-kaernten-smart-konto-at")!;
+    expect(rlb.werte.zinsfreiAbStart).toBe("gut");
+    expect(rlb.quellen!.zinsfreiAbStart.hinweis).toMatch(/Preisblatt .Smart Gehaltekonto./);
   });
 
   it("Einzelfälle: DADAT Girokonto Überziehung offen, ABS SEPA nicht kostenlos, DEGIRO zählt wie flatex", () => {
@@ -405,10 +439,10 @@ describe("Österreich nach VG20 (Elias 01.12.2026)", () => {
     expect(at(g, "bank-direkt-gehaltskonto-at").werte.keinDispoAbStart).toBe("teils");
     expect(at(g, "dadat-girokonto-at").werte.keinDispoAbStart).toBeNull();
     expect(g.reihenfolge).toEqual([
-      "dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at",
-      "easybank-easy-gratis-at", "bank-direkt-gehaltskonto-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bunq-free-at", "revolut-standard-at",
-      "bunq-core-at", "bank-burgenland-active-at", "bunq-elite-at", "bunq-pro-at", "hypo-ooe-konto-smart-at", "hypo-tirol-konto-pur-at", "vkb-kontopaket-smart-at",
-      "rlb-kaernten-smart-konto-at", "dadat-girokonto-at", "vivid-standard-at", "btv-btvkonto-at", "schelhammer-kontopaket-basis-at", "vivid-plus-at", "vivid-prime-at",
+      "dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "revolut-standard-at", "bunq-free-at", "bank-austria-online-konto-at",
+      "raiffeisen-girokonto-smart-at", "rlb-kaernten-smart-konto-at", "easybank-easy-gratis-at", "bunq-core-at", "bunq-pro-at", "bank-burgenland-active-at",
+      "bunq-elite-at", "bank-direkt-gehaltskonto-at", "vkb-kontopaket-smart-at", "bank99-smartkonto99-at", "hypo-ooe-konto-smart-at", "bawag-kontobox-small-at",
+      "hypo-tirol-konto-pur-at", "btv-btvkonto-at", "vivid-plus-at", "vivid-prime-at", "schelhammer-kontopaket-basis-at", "dadat-girokonto-at", "vivid-standard-at",
     ]);
   });
 

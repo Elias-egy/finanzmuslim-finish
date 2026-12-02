@@ -80,7 +80,8 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
     expect(d.anbieter.find((a) => a.id === "smartbroker-plus-depot-at")?.link).toBeUndefined();
     expect(kurznameZurueckgestellt("smartbroker-at")).toBe(true);
     const g = OESTERREICH.girokonto;
-    const og = festeOrdnung(g.anbieter, g.reihenfolge!, "girokonto", rangfolge(g.anbieter, "girokonto", { finanzMax: GIRO_FINANZ_MAX }));
+    // Wie die Seite (VergleichsSeite.tsx, landCheck.ts): Höchstpunkte ohne die Zeilen, die es in Österreich nicht gibt.
+    const og = festeOrdnung(g.anbieter, g.reihenfolge!, "girokonto", rangfolge(g.anbieter, "girokonto", { finanzMax: finanzMaxFuerLand(GIRO_FINANZ_MAX, "at") }));
     // VG20 (Elias 01.12.2026, Überziehung wie Deutschland): DKB grün, DKB und N26 mit gleicher Note, beide mit Link; DKB nach der Rechnung D6 vor N26.
     expect(og.siegerId).toBe("dkb-girokonto-at");
     expect(og.platz.get("n26-standard-at")).toBe(2);
@@ -146,10 +147,10 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
       "bitpanda-depot-at", "dkb-depot-at", "n26-depot-at", "dadat-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at",
     ]);
     expect(platz("girokonto", "girokonto", GIRO_FINANZ_MAX)).toEqual([
-      "dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at",
-      "easybank-easy-gratis-at", "bank-direkt-gehaltskonto-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bunq-free-at", "revolut-standard-at",
-      "bunq-core-at", "bank-burgenland-active-at", "bunq-elite-at", "bunq-pro-at", "hypo-ooe-konto-smart-at", "hypo-tirol-konto-pur-at", "vkb-kontopaket-smart-at",
-      "rlb-kaernten-smart-konto-at", "dadat-girokonto-at", "vivid-standard-at", "btv-btvkonto-at", "schelhammer-kontopaket-basis-at", "vivid-plus-at", "vivid-prime-at",
+      "dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "revolut-standard-at", "bunq-free-at", "bank-austria-online-konto-at",
+      "raiffeisen-girokonto-smart-at", "rlb-kaernten-smart-konto-at", "easybank-easy-gratis-at", "bunq-core-at", "bunq-pro-at", "bank-burgenland-active-at",
+      "bunq-elite-at", "bank-direkt-gehaltskonto-at", "vkb-kontopaket-smart-at", "bank99-smartkonto99-at", "hypo-ooe-konto-smart-at", "bawag-kontobox-small-at",
+      "hypo-tirol-konto-pur-at", "btv-btvkonto-at", "vivid-plus-at", "vivid-prime-at", "schelhammer-kontopaket-basis-at", "dadat-girokonto-at", "vivid-standard-at",
     ]);
     // VG20: Depot, Gold und Sparplan stehen ab Platz 2 nach Note, die Note steigt nie (Traders Place bleibt auf 1).
     for (const [schluessel, kategorie, max] of [["depot", "depot", DEPOT_FINANZ_MAX], ["edelmetalle", "edelmetall", EDELMETALL_FINANZ_MAX], ["etf-sparplan", "depot", DEPOT_FINANZ_MAX]] as const) {

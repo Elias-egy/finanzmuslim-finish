@@ -1497,13 +1497,14 @@ export const OESTERREICH: LandDaten = {
   "girokonto": {
     entwurf: false,
     stand: "02.12.2026",
-    quellenHinweis: "Basis: Preisblätter und Entgeltinformationen der Banken für Österreich, gelesen am 23.11.2026; DKB mit den Belegen des deutschen Vergleichs. Auswahl angelehnt an den Capitalo Girokonto-Vergleich, Stand 12.11.2026. DADAT, Bank Austria, Raiffeisenlandesbank NÖ-Wien und Bank Direkt: Preisblätter, Entgeltinformationen und Konditionenseiten der Banken, gelesen am 30.11.2026; bei DADAT dazu die Mail vom 27.11.2026 zum Verrechnungskonto des Depots. easybank, bank99 und BAWAG: Preisblätter und Entgeltinformationen, gelesen am 23.11.2026. Weitere 15 Konten (VG21-03, 02.12.2026): Hypo Tirol, Bank Burgenland, VKB-Bank, HYPO Oberösterreich, BTV, Schelhammer Capital Bank und Raiffeisen-Landesbank Kärnten aus den Entgeltinformationen, Preisblättern und Produktseiten der Banken; bunq, Revolut und Vivid aus ihren Entgeltinformationen, AGB und Hilfeseiten; Zins bei RLB Kärnten nur über den Bankenrechner der Arbeiterkammer, darum offen. Bei den neuen Konten steht, wo die Bank Konten führt (Filialen oder online). Überziehung wie in Deutschland (Elias VG20-01, 01.12.2026): Steht im Preisblatt „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“ oder nur auf Vereinbarung, steht „Überziehung ab Start“ auf grün; eine Überschreitung ist dort nur eine Preisposition, keine eingeräumte Überziehung. Bank Direkt bleibt gelb, bis die Bank sagt, ob der Rahmen ab Start gilt. Eigene Halal-Prüfung mit Anbieter-Belegen.",
+    quellenHinweis: "Basis: Preisblätter und Entgeltinformationen der Banken für Österreich, gelesen am 23.11.2026; DKB mit den Belegen des deutschen Vergleichs. Auswahl angelehnt an den Capitalo Girokonto-Vergleich, Stand 12.11.2026. DADAT, Bank Austria, Raiffeisenlandesbank NÖ-Wien und Bank Direkt: Preisblätter, Entgeltinformationen und Konditionenseiten der Banken, gelesen am 30.11.2026; bei DADAT dazu die Mail vom 27.11.2026 zum Verrechnungskonto des Depots. easybank, bank99 und BAWAG: Preisblätter und Entgeltinformationen, gelesen am 23.11.2026. Weitere 15 Konten (VG21-03, 02.12.2026): Hypo Tirol, Bank Burgenland, VKB-Bank, HYPO Oberösterreich, BTV, Schelhammer Capital Bank und Raiffeisen-Landesbank Kärnten aus den Entgeltinformationen, Preisblättern und Produktseiten der Banken; bunq, Revolut und Vivid aus ihren Entgeltinformationen, AGB und Hilfeseiten (Revolut: Fassung Österreich der Gebühren, des Fee Information Document und der AGB auf cdn.revolut.com); Zins bei RLB Kärnten aus dem eigenen Preisblatt der Bank (Habenzinssatz 0,000 % fix). Die fehlenden Notenzeilen der 15 Konten (Karte, Abheben, Einzahlen, Mobil bezahlen, Überweisung, Support, App, Ausland) sind aus denselben Preisblättern, Hilfeseiten und dem App Store Österreich (iTunes-Suche, 02.12.2026) gefüllt; was die Bank nicht belegt, bleibt offen. Bei den neuen Konten steht, wo die Bank Konten führt (Filialen oder online). Überziehung wie in Deutschland (Elias VG20-01, 01.12.2026): Steht im Preisblatt „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“ oder nur auf Vereinbarung, steht „Überziehung ab Start“ auf grün; eine Überschreitung ist dort nur eine Preisposition, keine eingeräumte Überziehung. Bank Direkt bleibt gelb, bis die Bank sagt, ob der Rahmen ab Start gilt. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Girokonten für Wohnsitz in Österreich: ohne Zinsen, ohne Überziehungsrahmen ab Start und mit Karte ohne Kreditrahmen."],
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Kein Guthabenzins und kein verzinstes Unterkonto, oder lässt sich beides abschalten?"}, {"titel": "Keine Überziehung ab Start", "text": "Wird dir nach der Eröffnung kein Überziehungsrahmen eingeräumt?"}, {"titel": "Karte ohne Kredit", "text": "Ist die Standardkarte ohne Kreditrahmen und ohne Teilzahlung?"}],
-    /* VG21-03 (02.12.2026): 25 Konten. Platz 1 DKB und Platz 2 N26 (beide mit Link), ab Platz 3 nach angezeigter Note (Regel 1). Die 15 neuen
-       Konten haben keinen Link; ihre Note rechnet nur aus dem, was belegt ist (Kontoführung, Halal-Merkmale), der Rest steht auf Offen oder Strich.
-       RLB Kärnten (Zins offen) steht nach Note in der Gruppe 2,5 und zuletzt darin, sonst stiege die Note am Ende der Liste (Regel 7). */
-    reihenfolge: ["dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at", "easybank-easy-gratis-at", "bank-direkt-gehaltskonto-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bunq-free-at", "revolut-standard-at", "bunq-core-at", "bank-burgenland-active-at", "bunq-elite-at", "bunq-pro-at", "hypo-ooe-konto-smart-at", "hypo-tirol-konto-pur-at", "vkb-kontopaket-smart-at", "rlb-kaernten-smart-konto-at", "dadat-girokonto-at", "vivid-standard-at", "btv-btvkonto-at", "schelhammer-kontopaket-basis-at", "vivid-plus-at", "vivid-prime-at"],
+    /* VG21-03 (02.12.2026): 25 Konten. Platz 1 DKB und Platz 2 N26 (beide mit Link), ab Platz 3 nach angezeigter Note (Regel 1), die Note steigt in der Reihe nie
+       (Regel 7). Die 15 neuen Konten haben keinen Link; alle Zeilen, die in die Note zählen (Karte, Abheben, Einzahlen, Mobil bezahlen, Überweisung,
+       Support, App, Ausland), sind aus den Unterlagen der Banken gefüllt; was die Bank nicht belegt, steht auf Offen oder Strich und zählt 0.
+       RLB Kärnten: Zins jetzt aus dem eigenen Preisblatt der Bank (0,000 % fix), nicht mehr nur vom Bankenrechner. Reihenfolge = Ergebnis von rangfolge(). */
+    reihenfolge: ["dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "revolut-standard-at", "bunq-free-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at", "rlb-kaernten-smart-konto-at", "easybank-easy-gratis-at", "bunq-core-at", "bunq-pro-at", "bank-burgenland-active-at", "bunq-elite-at", "bank-direkt-gehaltskonto-at", "vkb-kontopaket-smart-at", "bank99-smartkonto99-at", "hypo-ooe-konto-smart-at", "bawag-kontobox-small-at", "hypo-tirol-konto-pur-at", "btv-btvkonto-at", "vivid-plus-at", "vivid-prime-at", "schelhammer-kontopaket-basis-at", "dadat-girokonto-at", "vivid-standard-at"],
     anbieter: [
       {
         "id": "n26-standard-at",
@@ -2595,7 +2596,16 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "5,20 € im Monat",
-          "debitkarte": "Mastercard Debitkarte, inklusive"
+          "debitkarte": "Mastercard Debitkarte, inklusive",
+          "applePay": true,
+          "abhebungen": "Am eigenen Geldautomaten 0,38 € je Behebung, Fremdbank 0,81 €",
+          "bargeldEinzahlen": "Am Selbstbedienungs-Gerät 0,81 €, an der Kassa 1,32 €",
+          "auslandAbheben": null,
+          "auslandFremdAbheben": "1,82 € + 0,75 %",
+          "auslandFremdZahlen": "1,09 € + 0,75 %",
+          "sepaKostenlos": false,
+          "kundenservice": "Telefon",
+          "appIos": "3,6 / 5"
         },
         "quellen": {
           "zinsfreiAbStart": {
@@ -2623,6 +2633,56 @@ export const OESTERREICH: LandDaten = {
             "stand": "02.12.2026",
             "hinweis": "Entgeltinformation Pur 01.04.2026: Debitkarte im Dienstleistungspaket enthalten; Behebung bei Hypo Tirol 0,38 €, bei Fremdbank 0,81 €."
           },
+          "applePay": {
+            "url": "https://assets.hypotirol.com/uploads/VZKG_Entgeltinformation_Pur.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Pur 01.04.2026, im Dienstleistungspaket des Kontos enthalten: „Apple Pay, Google Pay, Garmin Pay“. Seite Konto PUR ebenso: „Internetbanking – Apple Pay®, Google Pay™ und Garmin Pay™“ (Produktinformationsblatt: „Apple Pay, Google Pay, Garmin Pay™ ✓“)."
+          },
+          "abhebungen": {
+            "url": "https://assets.hypotirol.com/uploads/VZKG_Entgeltinformation_Pur.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Hypo Tirol, Entgeltinformation Pur, Datum 01.04.2026, Zeile Bargeldbehebung: „bei Hypo Tirol 0,38“, „bei Fremdbank 0,81“, „Kassa 2,03“. Jede Behebung kostet."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://assets.hypotirol.com/uploads/VZKG_Entgeltinformation_Pur.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Pur 01.04.2026, Zeile Bargeldeinzahlung: „SB 0,81“, „Kassa 1,32“. Möglich nur gegen Entgelt."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://assets.hypotirol.com/2024/08/hypo_tirol_Produktinformationsblatt_PUR.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Hypo Tirol, Produktinformationsblatt Konto PUR, Stand 29.09.2025 (Konditionsblatt, jüngstes gefundenes Blatt mit Fremdwährungssätzen): Debitkarte Behebung „in fremder Währung € 1,82 + 0,75%“. Die Entgeltinformation 01.04.2026 nennt diese Zeile nicht."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://assets.hypotirol.com/2024/08/hypo_tirol_Produktinformationsblatt_PUR.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Produktinformationsblatt Konto PUR, Stand 29.09.2025: Debitkarte Zahlung am POS-Terminal „in fremder Währung € 1,09 + 0,75%“ (in Euro € 0,38)."
+          },
+          "sepaKostenlos": {
+            "url": "https://assets.hypotirol.com/uploads/VZKG_Entgeltinformation_Pur.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Pur 01.04.2026, Zeile Überweisung: „online 0,34“, „SB 0,81“, „Schalter 3,23“. Online-Überweisung kostet."
+          },
+          "kundenservice": {
+            "url": "https://www.hypotirol.com/konto-eroeffnen/konto-fuer-privatpersonen/konto-pur",
+            "stand": "02.12.2026",
+            "hinweis": "Seite Konto PUR: „oder nutzen Sie unsere Service Hotline +43 50 700“ (zusätzlich Chatbot „Karl“, ein Bot, daher nicht als Chat gezählt)."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/hypo-mobile/id646382549",
+            "stand": "02.12.2026",
+            "hinweis": "Apple App Store Österreich, Abruf 02.12.2026 (Apple-Such-Schnittstelle itunes.apple.com/lookup): App hypo@mobile (Hypo Tirol Bank AG), Durchschnitt 3,62 von 5 bei 126 Bewertungen, gerundet 3,6. Banking-App der Bank; hypoPAY (4,7) ist eine Zahl-App und nicht gewertet."
+          },
+          "kontowechsel": {
+            "url": "https://www.hypotirol.com/konto-eroeffnen/konto-fuer-privatpersonen/konto-pur",
+            "stand": "02.12.2026",
+            "hinweis": "Seite Konto PUR: „Ihren Kontowechsel gestalten wir völlig unkompliziert“, Abschnitt „Kontowechsel-Service: Sie kümmern sich um nichts, wir übernehmen alles für Sie“, Knopf „Konto wechseln“."
+          },
+          "ident": {
+            "url": "https://www.hypotirol.com/konto-eroeffnen/konto-fuer-privatpersonen/konto-pur",
+            "stand": "02.12.2026",
+            "hinweis": "Seite Konto PUR: „Online geht’s in wenigen Minuten“, „ID-Austria (nur für österr. Staatsbürger)“ oder „Foto-Identifikation: Smartphone mit NFC-Funktionalität und gültiges Ausweisdokument“; Knopf „Online Konto abschließen“."
+          },
           "onlineEroeffnung": {
             "url": "https://www.hypotirol.com/konto-eroeffnen/konto-fuer-privatpersonen/konto-pur",
             "stand": "02.12.2026",
@@ -2630,7 +2690,21 @@ export const OESTERREICH: LandDaten = {
           }
         },
         "finanzPunkte": {
-          "kontofuehrung": 0
+          "kontofuehrung": 0,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 0,
+          "einzahlen": 1.5,
+          "mobilesBezahlen": 8,
+          "sepa": 0,
+          "support": 5,
+          "kontowechsel": 2,
+          "app": 0.667,
+          "ident": 2,
+          "ohneBedingung": 0,
+          "ausland": 0,
+          "abzug": 0
         }
       },
       {
@@ -2644,7 +2718,16 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "6,89 € im Monat",
-          "debitkarte": "Debit Mastercard, 1 Karte inklusive"
+          "debitkarte": "Debit Mastercard, 1 Karte inklusive",
+          "applePay": true,
+          "abhebungen": "Unbegrenzt am Geldautomaten, auch an fremden Bankomaten, ohne Entgelt der Bank (fremde Bankspesen werden zusätzlich verrechnet)",
+          "bargeldEinzahlen": "Kostenlos am Selbstbedienungs-Gerät, Kassa 2,11 €",
+          "auslandAbheben": null,
+          "auslandFremdAbheben": "2,98 € + 0,75 %",
+          "auslandFremdZahlen": "1,79 € + 0,75 %",
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon",
+          "appIos": "1,2 / 5"
         },
         "quellen": {
           "zinsfreiAbStart": {
@@ -2672,6 +2755,51 @@ export const OESTERREICH: LandDaten = {
             "stand": "02.12.2026",
             "hinweis": "PRIVATKONTO ACTIVE: „Debit Mastercard 1 inklusive“, „Nachbestellung Debit Mastercard inklusive“."
           },
+          "applePay": {
+            "url": "https://www.bank-bgld.at/de/privatkunden/konto-karte/kontomodelle/active-konto",
+            "stand": "02.12.2026",
+            "hinweis": "Seite Konto active, Abschnitt Mobiles Bezahlen: „Bezahlen Sie bequem digital mit Apple Pay, Google Pay oder Smartwatch“; Apple Pay „mit Ihrer Bank Burgenland Debit Mastercard“, Google Pay „Verwenden Sie Ihre Bank Burgenland Debitkarte in Kombination mit Google Pay“; Kontovorteile: „Google Pay, Apple Pay, Garmin Pay“."
+          },
+          "abhebungen": {
+            "url": "https://www.bank-bgld.at/uploads/documents/Konditionen%20Privatkonten.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Bank Burgenland, Konditionen Privatkonten, Stand 20.11.2026, PRIVATKONTO ACTIVE: „Ein-/Auszahlungen Geldautomat inklusive – Bargeldtransaktionen an eigenen und fremden Bankomaten und Geldautomaten“, keine Mengengrenze genannt. Hinweis im Blatt: „Allfällig FREMDE BANKSPESEN werden zusätzlich verrechnet!“ (Betreiberentgelt Dritter, nicht Entgelt der Bank). Entgeltinformation Active 23.04.2026: „Ein-/Auszahlungen SB kostenlos“."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://www.bank-bgld.at/uploads/documents/Active%20-%20Entgeltinformation%20nach%20dem%20VZKG.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Active, Datum 23.04.2026: „Ein-/Auszahlungen SB kostenlos“, „Ein-/Auszahlungen Kassa 2,11“. Konditionen Privatkonten 20.11.2026: „Ein-/Auszahlungen Geldautomat inklusive“."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.bank-bgld.at/uploads/documents/Konditionen%20Karten.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Bank Burgenland, Konditionen für Debit Mastercard und Kreditkarten, Stand 01.04.2026: „Gebühr für Bankomatbehebungen im Ausland in Fremdwährung 2,98 + 0,75% vom Behebungsbetrag“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://www.bank-bgld.at/uploads/documents/Konditionen%20Karten.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Konditionen Karten, Stand 01.04.2026: „POS-Transaktionen in Fremdwährung 1,79 + 0,75% der Einkaufssumme“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.bank-bgld.at/uploads/documents/Active%20-%20Entgeltinformation%20nach%20dem%20VZKG.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Active, Datum 23.04.2026, Zeile Überweisung: „Elektronische Buchungen kostenlos“ (beleghafte Buchungen 2,11). Konditionen Privatkonten 20.11.2026 ACTIVE: „Elektronische Buchungen inklusive“."
+          },
+          "kundenservice": {
+            "url": "https://www.bank-bgld.at/de/privatkunden/service/kontakt-privat",
+            "stand": "02.12.2026",
+            "hinweis": "Seite Kontakt Privatkunden: Zentrale „T: +43-2682-605-0“, Kontaktformular „Bitte kontaktieren Sie mich telefonisch / per E-Mail“. Eine eigene Kunden-Hotline wird nicht benannt, nur die Zentralnummer; als Telefon gewertet."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/bank-burgenland-banking/id1072065196",
+            "stand": "02.12.2026",
+            "hinweis": "Apple App Store Österreich, Abruf 02.12.2026 (itunes.apple.com/lookup): App Bank Burgenland Banking (Hypo-Bank Burgenland AG), Durchschnitt 1,2 von 5 bei 20 Bewertungen. Die Zahl-App Bank Burgenland Wallet Pay (4,9, 15 Bewertungen) ist keine Banking-App und nicht gewertet."
+          },
+          "kontowechsel": {
+            "url": "https://www.bank-bgld.at/de/privatkunden/konto-karte/kontomodelle/active-konto",
+            "stand": "02.12.2026",
+            "hinweis": "Seite Konto active: „Gratis Kontowechsel-Service“, „Nutzen Sie unseren Gratis Kontowechsel-Service und wechseln Sie zum active Konto.“"
+          },
           "onlineEroeffnung": {
             "url": "https://www.bank-bgld.at/de/privatkunden/konto-karte/kontomodelle/active-konto",
             "stand": "02.12.2026",
@@ -2679,7 +2807,21 @@ export const OESTERREICH: LandDaten = {
           }
         },
         "finanzPunkte": {
-          "kontofuehrung": 0
+          "kontofuehrung": 0,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 3,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 2,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0,
+          "abzug": 0
         }
       },
       {
@@ -2693,7 +2835,16 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "26,82 € im Quartal (8,94 € im Monat)",
-          "debitkarte": "Debitkarte, 1 Karte 0,00 €"
+          "debitkarte": "Debitkarte, 1 Karte 0,00 €",
+          "applePay": null,
+          "abhebungen": "Im Paket enthalten bis 90 automatisierte Buchungen pro Quartal (inkl. SB-Behebung), danach 0,32 € je Behebung; Entgelte fremder Betreiber werden weiterverrechnet",
+          "bargeldEinzahlen": "Am Selbstbedienungs-Gerät im Paket enthalten (bis 90 Buchungen pro Quartal, danach 0,32 €), im bedienten Servicebereich 2,58 €",
+          "auslandAbheben": "im Paket enthalten bis 90 Buchungen pro Quartal, danach 0,32 €",
+          "auslandFremdAbheben": "1,82 € + 0,75 %",
+          "auslandFremdZahlen": "1,09 € + 0,75 %",
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon",
+          "appIos": "4,6 / 5"
         },
         "quellen": {
           "zinsfreiAbStart": {
@@ -2721,6 +2872,51 @@ export const OESTERREICH: LandDaten = {
             "stand": "02.12.2026",
             "hinweis": "1 Debitkarte 0,00; ab zweiter Debitkarte 9,17 € pro Quartal, digitale Debitkarte 3,93 € pro Quartal."
           },
+          "abhebungen": {
+            "url": "https://www.vkb-bank.at/fileadmin/media/PDF-JPG-XLS_Dokumente/2.18._Preisblatt_Smart_20260401_BF.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "VKB Preisblatt Smart, Stand 1. April 2026: „90 automatisierte Buchungen pro Quartal 0,00 – zB Electronic Banking-Auftrag, … SB-Behebung, SB-Einzahlung, SB-Überweisung“; „Automatisierte Buchung (ab 91. Buchung) 0,32“. Mengengrenze. „… von Dritten in Rechnung gestellte Kosten für Bankomatbehebungen … werden in gleicher Höhe an den Kunden weiterverrechnet.“"
+          },
+          "bargeldEinzahlen": {
+            "url": "https://www.vkb-bank.at/fileadmin/media/PDF-JPG-XLS_Dokumente/2.18._Entgeltinfo_SMART_2026_10_01_BF.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation VKB-SMART, 1. Oktober 2026: Paket „Pro Quartal: 90 automatisierte Buchungen (… Bargeldeinzahlung Karte, Bargeldbehebung Karte …)“; „Bargeldeinzahlung Karte 0,32“, „im bedienten Servicebereich 2,58“. Kostenlos im Rahmen der 90 Freibuchungen."
+          },
+          "auslandAbheben": {
+            "url": "https://www.vkb-bank.at/fileadmin/media/PDF-JPG-XLS_Dokumente/2.18._Entgeltinfo_SMART_2026_10_01_BF.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation 1. Oktober 2026: „Bargeldbehebung Karte 0,32“ (in den 90 Buchungen enthalten) und nur „Außerhalb der Euro-Zone 0,75 % vom behobenen Betrag + 1,82“ als Zusatz; für das Euro-Ausland steht kein eigenes Entgelt, es gilt also der Inlandssatz. Nicht „genau 0 €“ (Mengengrenze)."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.vkb-bank.at/fileadmin/media/PDF-JPG-XLS_Dokumente/2.18._Preisblatt_Smart_20260401_BF.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "VKB Preisblatt Smart, Stand 1. April 2026: „Internationale Bankomatbehebung außerhalb der Euro-Zone 0,750 % vom behobenen Betrag + 1,82“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://www.vkb-bank.at/fileadmin/media/PDF-JPG-XLS_Dokumente/2.18._Preisblatt_Smart_20260401_BF.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "VKB Preisblatt Smart, Stand 1. April 2026: „Internationale Bankomatkassenzahlung außerhalb der Euro-Zone 0,750 % vom bezahlten Betrag + 1,09“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.vkb-bank.at/fileadmin/media/PDF-JPG-XLS_Dokumente/2.18._Preisblatt_Smart_20260401_BF.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "VKB Preisblatt Smart, Stand 1. April 2026: „90 automatisierte Buchungen pro Quartal 0,00 – zB Electronic Banking-Auftrag, Express-Überweisung elektronisch, Gutschrift, Lastschrift, Dauerauftrag“. Seite VKB-SMART: „Mit 90 automatisierten Freibuchungen pro Quartal“. Ab der 91. Buchung 0,32. Mengengrenze (rund 30 Buchungen im Monat über alle Arten)."
+          },
+          "kundenservice": {
+            "url": "https://www.vkb-bank.at/konten-karten/konten/kontopaket-vkb-smart/",
+            "stand": "02.12.2026",
+            "hinweis": "Seite VKB Privatkunden: „Telefonischer Sofort-Service durch das VKB Team Digital: Unter +43 732 7637-0 werden Sie von kompetenten Kundenbetreuern beraten“, Montag bis Donnerstag 07:30 bis 17:00 Uhr, Freitag 07:30 bis 16:00 Uhr."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/vkb-connect/id908715660",
+            "stand": "02.12.2026",
+            "hinweis": "Apple App Store Österreich, Abruf 02.12.2026 (itunes.apple.com/lookup): App VKB CONNECT (Volkskreditbank AG), Durchschnitt 4,58 von 5 bei 1084 Bewertungen, gerundet 4,6."
+          },
+          "kontowechsel": {
+            "url": "https://www.vkb-bank.at/konten-karten/konten/kontopaket-vkb-smart/",
+            "stand": "02.12.2026",
+            "hinweis": "Seite VKB-Konten: „Kontowechselservice – Mit dem Online-Kontowechselservice der VKB können Sie Ihren Kontowechsel schnell und unkompliziert durchführen“, „Einfach, bequem und kostenlos zur VKB wechseln“ (Partner Qwist)."
+          },
           "onlineEroeffnung": {
             "url": "https://www.vkb-bank.at/konten-karten/konten/kontopaket-vkb-smart/",
             "stand": "02.12.2026",
@@ -2728,7 +2924,21 @@ export const OESTERREICH: LandDaten = {
           }
         },
         "finanzPunkte": {
-          "kontofuehrung": 0
+          "kontofuehrung": 0,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 3,
+          "mobilesBezahlen": 0,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 2,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0,
+          "abzug": 0
         }
       },
       {
@@ -2742,7 +2952,16 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "5,55 € im Monat",
-          "debitkarte": "Debitkarte, inklusive"
+          "debitkarte": "Debitkarte, inklusive",
+          "applePay": true,
+          "abhebungen": "Am eigenen und am fremden Geldautomaten je 0,37 €, am Schalter 3,09 €",
+          "bargeldEinzahlen": "Am Selbstbedienungs-Gerät 0,37 €, am Schalter 3,09 €",
+          "auslandAbheben": null,
+          "auslandFremdAbheben": "1,82 € + 0,75 %",
+          "auslandFremdZahlen": "1,09 € + 0,75 %",
+          "sepaKostenlos": false,
+          "kundenservice": "Telefon",
+          "appIos": "4,6 / 5"
         },
         "quellen": {
           "zinsfreiAbStart": {
@@ -2770,6 +2989,51 @@ export const OESTERREICH: LandDaten = {
             "stand": "02.12.2026",
             "hinweis": "„Kostenlose Debitkarte“; weitere Debitkarte 35,92 € im Jahr (Konditionen 01.10.2026)."
           },
+          "applePay": {
+            "url": "https://www.hypo.at/de/konto-karten/debitkarte.html",
+            "stand": "02.12.2026",
+            "hinweis": "HYPO Oberösterreich, Seite Debitkarte: „Dank unserer innovativen Bezahllösungen, wie Apple Pay und Garmin Pay wird Ihr Smartphone oder Ihre Smartwatch zur mobilen Geldbörse“; „Google Pay: … Sie können Ihre Debit- oder Kreditkarte direkt auf Ihrem Android-Gerät in Google Wallet hinterlegen“. Seite Mobile Apps nennt ebenfalls Apple Pay und Google Pay."
+          },
+          "abhebungen": {
+            "url": "https://www.hypo.at/resources/hypo-oberoesterreich/hypo-oberoesterreich/kundenaushang/preisaushang/entgeltinformationen/EI%20hypo_blue%20Konto%20smart.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "HYPO Oberösterreich, Entgeltinformation hypo_blue Konto smart, 01.10.2026: Bargeldbehebung „am eigenen Geldausgabeautomat EUR 0,37“, „am Fremd-Geldausgabeautomat EUR 0,37“, „am Schalter EUR 3,09“. Konditionen: „Sonstige automatisierte Buchungen 0,37 – Bargeldbehebung/-einzahlung am Selbstbedienungs-Gerät“. Jede Behebung kostet."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://www.hypo.at/resources/hypo-oberoesterreich/hypo-oberoesterreich/kundenaushang/preisaushang/entgeltinformationen/EI%20hypo_blue%20Konto%20smart.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation 01.10.2026: Bargeldeinzahlung „am Schalter EUR 3,09“, „am Selbstbedienungs-Gerät EUR 0,37“. Möglich nur gegen Entgelt."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.hypo.at/de/governance/kunden--und-preisaushang/_jcr_content/root/responsivegrid/tabaccordioncontaine_403496558/tabAccordionElements/tabaccordionelement_/items/downloadlist_copy_co.download.html/2/Auslandszahlungsverkehr%20Bar-_Unbargeschaefte_%20sonstige%20Dienstleistungen.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Auslandszahlungen Bargeschäft, gültig ab 01.01.2026, Debitkarte: „Andere Währung oder außerhalb der EU – ATM: 0,75% + 1,82“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://www.hypo.at/de/governance/kunden--und-preisaushang/_jcr_content/root/responsivegrid/tabaccordioncontaine_403496558/tabAccordionElements/tabaccordionelement_/items/downloadlist_copy_co.download.html/2/Auslandszahlungsverkehr%20Bar-_Unbargeschaefte_%20sonstige%20Dienstleistungen.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Auslandszahlungen Bargeschäft, gültig ab 01.01.2026, Debitkarte: „Andere Währung oder außerhalb der EU – POS: 0,75% + 1,09“."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.hypo.at/resources/hypo-oberoesterreich/hypo-oberoesterreich/kundenaushang/preisaushang/entgeltinformationen/EI%20hypo_blue%20Konto%20smart.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation 01.10.2026, Zeile Überweisung: „elektronisch EUR 0,37“ (Konditionen: nur Gut-/Lastschriften bis 10 im Monat inklusive; „Überweisung elektronisch“ zählt zu den „Sonstigen automatisierten Buchungen 0,37“). Kostet."
+          },
+          "kundenservice": {
+            "url": "https://www.hypo.at/de/home/kontakt.html",
+            "stand": "02.12.2026",
+            "hinweis": "HYPO Oberösterreich, Seite Kontakt: „Sie erreichen uns direkt unter Telefon 0732 7639-0“; „ELBA Hotline: Sie haben Probleme beim Umgang mit Mein ELBA unter Telefon 0599 54000 992“ (Mo bis Fr 07:00 bis 21:00 Uhr, Sa 09:00 bis 17:00 Uhr laut Seite Mein ELBA); Sperrhotline 0599 54054 rund um die Uhr."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/hypo-mein-elba-app/id521993618",
+            "stand": "02.12.2026",
+            "hinweis": "Apple App Store Österreich, Abruf 02.12.2026 (itunes.apple.com/lookup): HYPO Mein ELBA-App (Beschreibung: „… mit pushTAN für die HYPO Oberösterreich und die HYPO Salzburg“), Durchschnitt 4,55 von 5 bei 992 Bewertungen, gerundet 4,6. Die App wird auf hypo.at/de/digital-banking/mobile-apps als „HYPO Mein ELBA-App“ der Bank genannt."
+          },
+          "kontowechsel": {
+            "url": "https://www.hypo.at/de/konto-karten/kontowechsel.html",
+            "stand": "02.12.2026",
+            "hinweis": "HYPO Oberösterreich, Seite Kontowechsel: „Nutzen Sie den vollautomatischen Kontowechselservice von fino run GmbH, um bequem von zu Hause aus Ihren Kontowechsel durchzuführen“; Girokonto-Seite: „Der Kontowechsel erfolgt für Sie unkompliziert, schnell und ohne Kosten“."
+          },
           "onlineEroeffnung": {
             "url": "https://www.hypo.at/de/konto-karten/girokonto.html",
             "stand": "02.12.2026",
@@ -2777,7 +3041,21 @@ export const OESTERREICH: LandDaten = {
           }
         },
         "finanzPunkte": {
-          "kontofuehrung": 0
+          "kontofuehrung": 0,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 0,
+          "einzahlen": 1.5,
+          "mobilesBezahlen": 8,
+          "sepa": 0,
+          "support": 5,
+          "kontowechsel": 2,
+          "app": 2,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0,
+          "abzug": 0
         }
       },
       {
@@ -2791,7 +3069,16 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": null,
           "karteOhneKredit": "gut",
           "kontofuehrung": "8,24 € im Monat",
-          "debitkarte": "BTV Debitkarte, inklusive"
+          "debitkarte": "BTV Debitkarte, inklusive",
+          "applePay": true,
+          "abhebungen": "Am Geldautomaten: 1 Behebung am Fremdbankomaten pro Monat inklusive, ab der 2. Behebung 1,35 € (oder Pauschale 1,55 € im Monat für alle); am Schalter 3,77 €",
+          "bargeldEinzahlen": "Nur am Schalter, 3,77 € je Einzahlung",
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon",
+          "appIos": "4,5 / 5"
         },
         "quellen": {
           "zinsfreiAbStart": {
@@ -2819,6 +3106,46 @@ export const OESTERREICH: LandDaten = {
             "stand": "02.12.2026",
             "hinweis": "Debitkarte im Paket; zusätzliche BTV Debitkarte 37,70 € im Jahr; Upgrade BTV Black 5,33 € im Monat."
           },
+          "applePay": {
+            "url": "https://btv.at/privatkunden/konto-karte/btvkonto/",
+            "stand": "02.12.2026",
+            "hinweis": "BTV, Seite BTVkonto, Abschnitt Smartes Bezahlen: „Apple Pay: Nutzen Sie alle Vorteile Ihrer BTV Debitkarte und Apple Pay auf Ihrem iPhone, iPad, Mac und auf Ihrer Apple Watch.“ und „Google Pay: Bezahlen Sie bequem und sicher mit Ihrem Android-Gerät – im Geschäft und bei Online-Händlern.“"
+          },
+          "abhebungen": {
+            "url": "https://btv.at/app/uploads/2022/03/Entgeltinformation_BTVkonto_01_01_2026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "BTV Vier Länder Bank AG, Entgeltinformation BTVkonto, Datum 01.01.2026: Dienstleistungspaket enthält „1 Bargeldbehebung am Fremdbankomaten pro Monat“; „Bargeldbehebung … ab der 2. Bargeldbehebung an Fremdbankomaten EUR 1,35 ODER sämtliche Bargeldbehebungen an Fremdbankomaten p. M. EUR 1,55“; „am Schalter EUR 3,77“. Mengengrenze. Behebung am eigenen BTV-Automaten steht nicht gesondert im Blatt."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://btv.at/app/uploads/2022/03/Entgeltinformation_BTVkonto_01_01_2026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation BTVkonto 01.01.2026: „Bargeldeinzahlung am Schalter EUR 3,77“. Ein Einzahlautomat der Bank ist in den gelesenen Unterlagen nicht genannt, deshalb nur Einzahlung gegen Entgelt."
+          },
+          "sepaKostenlos": {
+            "url": "https://btv.at/app/uploads/2022/03/Entgeltinformation_BTVkonto_01_01_2026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation BTVkonto 01.01.2026: Paket „Kontoführung inklusive aller elektronischen Buchungen“; Entgelt für Überweisung nur „am Schalter EUR 3,77“. Auch BTV-Seite Karten (https://btv.at/privatkunden/konto-karte/karten): „Alle elektronischen Kontotransaktionen inklusive“. Instant Payment kostet laut Allgemeine Informationen Zahlungsdienste extra, die normale SEPA-Überweisung nicht."
+          },
+          "kundenservice": {
+            "url": "https://btv.at/kontakte/",
+            "stand": "02.12.2026",
+            "hinweis": "BTV, Seite Kontakte: „Unser Kundenservice ist Montag bis Freitag von (07.30 – 18.00 Uhr) unter +43 505 333 oder per E-Mail an info@btv.at erreichbar.“ Kein Chat genannt."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/btv-banking/id665072903",
+            "stand": "02.12.2026",
+            "hinweis": "Apple App Store (iTunes-Suche AT, abgerufen 02.12.2026), App „BTV Banking“ der BTV Vier Länder Bank AG: Durchschnittsbewertung 4,507 aus 3160 Bewertungen, gerundet 4,5. BTVkonto-Seite verweist auf die BTV Banking App (Services)."
+          },
+          "kontowechsel": {
+            "url": "https://btv.at/services/btv-kontowechsel-service/",
+            "stand": "02.12.2026",
+            "hinweis": "BTV, Seite BTV Kontowechsel-Service: „Mit unserem kostenlosen BTV Kontowechsel-Service übersiedeln Sie Ihre Daueraufträge und Buchungen auf Ihr neues BTVkonto.“"
+          },
+          "ident": {
+            "url": "https://btv.at/privatkunden/konto-karte/btvkonto/",
+            "stand": "02.12.2026",
+            "hinweis": "BTV, Seite BTVkonto: „Eröffnen Sie Ihr neues BTVkonto ganz einfach online in nur wenigen Schritten.“; Voraussetzungen: „Amtlicher Lichtbildausweis … Zugangsdaten zum Internetbanking Ihres bisherigen Kontos für die EPS-Legitimierung“; FAQ: ohne Internetbanking „können Sie sich … mit unserer modernen eLegitimation BTVsign im persönlichen Beratungsgespräch online legitimieren (Video-Beratung)“. Wohnsitz in Österreich nötig."
+          },
           "onlineEroeffnung": {
             "url": "https://btv.at/privatkunden/konto-karte/btvkonto/",
             "stand": "02.12.2026",
@@ -2826,7 +3153,21 @@ export const OESTERREICH: LandDaten = {
           }
         },
         "finanzPunkte": {
-          "kontofuehrung": 0
+          "kontofuehrung": 0,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 1.5,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 2,
+          "app": 2,
+          "ident": 2,
+          "ohneBedingung": 0,
+          "ausland": 0,
+          "abzug": 0
         }
       },
       {
@@ -2840,7 +3181,16 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": null,
           "karteOhneKredit": "gut",
           "kontofuehrung": "40,94 € im Quartal (13,65 € im Monat)",
-          "debitkarte": "Debit-Mastercard, 1 Karte im Paket"
+          "debitkarte": "Debit-Mastercard, 1 Karte im Paket",
+          "applePay": true,
+          "abhebungen": "Transaktionsentgelt der Bank im Inland und im EU-Raum in EUR 0 €; Behebung zählt als Buchung im Paket (10 Buchungen im Monat inklusive, jede weitere 0,45 €); fremde Spesen zusätzlich; Schalter 0,93 € je Transaktion",
+          "bargeldEinzahlen": "Nur am Schalter, 0,93 € je Transaktion",
+          "auslandAbheben": "0 €",
+          "auslandFremdAbheben": "3,04 € + 0,75 %",
+          "auslandFremdZahlen": "1,82 € + 0,75 %",
+          "sepaKostenlos": false,
+          "kundenservice": "Telefon",
+          "appIos": null
         },
         "quellen": {
           "zinsfreiAbStart": {
@@ -2867,10 +3217,69 @@ export const OESTERREICH: LandDaten = {
             "url": "https://schelhammer.at/assets/documents/Entgelte-ab-01-10-2026/Kontopakete_01102026.pdf",
             "stand": "02.12.2026",
             "hinweis": "1 Debit-Mastercard im Paket BASIS."
+          },
+          "applePay": {
+            "url": "https://schelhammer.at/service/online-services-2/",
+            "stand": "02.12.2026",
+            "hinweis": "Schelhammer Capital, Seite Online Services, Abschnitt Banking Apps: „Apple Pay: Bezahlen Sie mit Ihrer Bankomatkarte und Apple Pay.“ und „Google Pay: Google Pay ermöglicht es mit ihren Android-Geräten kontaktlos in Geschäften, online und in Apps zu bezahlen.“ Die Bank schreibt „Bankomatkarte“, das Paket enthält „1 Debit-Mastercard“; gleiche Karte nach Bankangabe nicht ausdrücklich bestätigt."
+          },
+          "abhebungen": {
+            "url": "https://schelhammer.at/assets/documents/Entgelte-ab-01-10-2026/Kartenservice_01102026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Schelhammer Capital Bank, Karten-Service, Stand 01.10.2026: „Transaktionsentgelt für Bargeldbehebungen – im Inland und im EU-Raum soweit in EUR 0,00“; unter „Allfällige FREMDE SPESEN werden zusätzlich verrechnet“. Kontopakete, Stand 01.10.2026, BASIS: „10 Buchungen pro Monat (30 pro Quartal)“, „über vorgenannte Anzahl hinausgehende Buchungen pro Buchung 0,45“; „Ein-/Auszahlungen am Schalter pro Transaktion 0,93“. Behebungen sind Buchungen und fallen unter die Mengengrenze. Tageslimit 400,00 € je Standard-Karte."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://schelhammer.at/assets/documents/Entgelte-ab-01-10-2026/Kontopakete_01102026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Kontopakete, Stand 01.10.2026, BASIS: „Ein-/Auszahlungen am Schalter pro Transaktion 0,93“. Ein Einzahlautomat ist nicht genannt."
+          },
+          "auslandAbheben": {
+            "url": "https://schelhammer.at/assets/documents/Entgelte-ab-01-10-2026/Kartenservice_01102026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Karten-Service, Stand 01.10.2026: „Transaktionsentgelt für Bargeldbehebungen – im Inland und im EU-Raum soweit in EUR 0,00“. Fremde Betreiber/Banken können eigene Spesen verrechnen („Allfällige FREMDE SPESEN werden zusätzlich verrechnet“)."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://schelhammer.at/assets/documents/Entgelte-ab-01-10-2026/Kartenservice_01102026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Karten-Service, Stand 01.10.2026: „im sonstigen Ausland 3,04 zzgl. 0,75 % des behobenen Geldbetrages pro Transaktion“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://schelhammer.at/assets/documents/Entgelte-ab-01-10-2026/Kartenservice_01102026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Karten-Service, Stand 01.10.2026: „Transaktionsentgelt für Kartenzahlungen – im sonstigen Ausland 1,82 zzgl. 0,75 % des Zahlungsbetrages pro Transaktion“; im Inland und EU-Raum in EUR 0,00."
+          },
+          "sepaKostenlos": {
+            "url": "https://schelhammer.at/assets/documents/Entgelte-ab-01-10-2026/Kontopakete_01102026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Kontopakete, Stand 01.10.2026, BASIS: nur „10 Buchungen pro Monat (30 pro Quartal)“ inklusive, „über vorgenannte Anzahl hinausgehende Buchungen pro Buchung 0,45“; Dauerauftrag im Internet Banking „pro Auftrag 2,47“. Eine Online-Überweisung kostet also über der Freigrenze 0,45 €, deshalb nicht dauerhaft kostenlos. Nur das Basiskonto-Blatt (Inlandszahlungsverkehr) führt „SEPA Überweisung inklusive“, das ist ein anderes Produkt."
+          },
+          "kundenservice": {
+            "url": "https://schelhammer.at/die-privatbank/ansprechpartner-2/wien/",
+            "stand": "02.12.2026",
+            "hinweis": "Schelhammer Capital Bank, Seite Ansprechpartner Wien (Fußzeile): „Private Banking Hotline: +43 1 534 34 2056“; Zentrale „Telefon: +43 1 534 34 0“. Kein Chat genannt. Eine allgemeine Kundenhotline mit Servicezeiten wird nicht genannt, es ist die Hotline der Privatbank."
+          },
+          "kontowechsel": {
+            "url": "https://schelhammer.at/assets/documents/SHC-VZKG-Informationsblatt-Kontowechsel.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Schelhammer Capital Bank AG, Informationen zum Kontowechsel-Service gemäß § 15 VZKG (Downloads-Seite): „Die Schelhammer Capital Bank AG … bietet einem Verbraucher … einen Kontowechsel-Service zwischen Zahlungskonten … an.“ Das ist der gesetzliche Kontowechsel-Service (§ 14 VZKG), kein eigenes Marketingangebot."
           }
         },
         "finanzPunkte": {
-          "kontofuehrung": -1
+          "kontofuehrung": -1,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 1.5,
+          "mobilesBezahlen": 8,
+          "sepa": 0,
+          "support": 5,
+          "kontowechsel": 2,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 4,
+          "abzug": 0
         }
       },
       {
@@ -2880,22 +3289,31 @@ export const OESTERREICH: LandDaten = {
         "domain": "raiffeisen.at",
         "haus": "raiffeisen-kaernten",
         "werte": {
-          "zinsfreiAbStart": null,
+          "zinsfreiAbStart": "gut",
           "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "23,97 € im Quartal (7,99 € im Monat)",
-          "debitkarte": "Debitkarte, 0 € im Jahr"
+          "debitkarte": "Debitkarte, 0 € im Jahr",
+          "applePay": true,
+          "abhebungen": "Unbegrenzt kostenlos: am Raiffeisen-Geldautomaten, am Automaten der eigenen Bank und am Fremd-Geldautomaten 0 €; am Schalter 4,50 €",
+          "bargeldEinzahlen": "Kostenlos am Selbstbedienungs-Gerät, am Schalter 4,50 €",
+          "auslandAbheben": "0 €",
+          "auslandFremdAbheben": "1,82 € + 0,75 %",
+          "auslandFremdZahlen": "1,09 € + 0,75 %",
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon",
+          "appIos": "4,2 / 5"
         },
         "quellen": {
           "zinsfreiAbStart": {
-            "url": "https://www.bankenrechner.at/girokontoDetail?idgirokonto=182566&idbank=10695&opt_ueberziehen=-1&opt_nutzer=280&opt_kreditkarte_erw=-1&action=giroDetailSubmit",
+            "url": "https://www.raiffeisen.at/ktn/rlb/de/privatkunden/konto/girokonto.html",
             "stand": "02.12.2026",
-            "hinweis": "Bankenrechner der Arbeiterkammer (offizielle VZKG-Seite, von der Bank selbst gepflegt), Raiffeisen Landesbank Kärnten, Smart Konto: „Habenzinsen: 0,000 % Art des Zinssatzes: fix“, Letzte Aktualisierung 22.10.2026. Nur Beleg zweiter Hand."
+            "hinweis": "Raiffeisen Landesbank Kärnten und Revisionsverband eGen, Preisblatt „Smart Gehaltekonto“ (Datum 02.12.2026), Abschnitt „Verzinsung von Guthaben“: „Habenzinssatz p.a. fix 0,000 %“ (Berechnung „auf Basis der tatsächlichen Anzahl der Tage der Zinsperiode und einem Jahr von 365 Tagen“). Eigenes Preisblatt der Bank, kein Bankenrechner. So gefunden: Die Seite lädt die Kontomodelle per Skript (product-component); das Skript fragt mit anonymem Token der Seite (https://www.raiffeisen.at/cachableservlets/dynamicToken.json?blz=39000) die Produktliste (…/rest/products?blz=39000&bankstelle=0&kategorie=HPGIRO) ab; das Produkt „Smart Gehaltekonto“ (detailProduktId 13468, Version 7, Kontoführung 23,97 € vierteljährlich) entspricht dem Smart Konto. Das Preisblatt ist der PDF-Download dieses Produkts auf der Seite (Endpunkt https://rwm.prd.pi.r-itservices.at/api/rwm-products/products-ui-services/rest/documents?blz=39000&bankstelle=0&kategorie=HPGIRO&detailProduktId=13468&detailProduktVersion=7&dokumentArt=PREISBLATT, Header Authorization: Bearer <Token> und Content-Type: application/json). Dasselbe Blatt: „Eingeräumte Kontoüberziehung (Überziehungsrahmen) Sollzinssatz und Überschreitungszinssatz gesondert zu vereinbaren (mittels Kreditvertrag)“, Überschreitung ohne Rahmen „13,583 %“ p. a. Dazu der Bankenrechner der Arbeiterkammer, Eintrag Raiffeisen Landesbank Kärnten, Smart Konto: „Habenzinsen: 0,000 % Art des Zinssatzes: fix“, Stand 22.10.2026 (bank-gemeldet, gleicher Wert)."
           },
           "keinDispoAbStart": {
             "url": "https://www.raiffeisen.at/ktn/rlb/de/privatkunden/konto/girokonto.html",
             "stand": "02.12.2026",
-            "hinweis": "Raiffeisen Landesbank Kärnten, Girokonto-FAQ: „Wie viel Sie mit Ihrem Girokonto ins Minus können, hängt von Ihrem Kontorahmen ab … Kontaktieren Sie Ihre:n Berater:in bezüglich eines möglichen Kontorahmens.“ Rahmen also nur auf Vereinbarung. Mittlere Sicherheit."
+            "hinweis": "Raiffeisen Landesbank Kärnten, Girokonto-FAQ: „Wie viel Sie mit Ihrem Girokonto ins Minus können, hängt von Ihrem Kontorahmen ab … Kontaktieren Sie Ihre:n Berater:in bezüglich eines möglichen Kontorahmens.“ Rahmen also nur auf Vereinbarung. Mittlere Sicherheit. Preisblatt „Smart Gehaltekonto“ der Bank (02.12.2026): „Eingeräumte Kontoüberziehung (Überziehungsrahmen) … gesondert zu vereinbaren (mittels Kreditvertrag)“."
           },
           "karteOhneKredit": {
             "url": "https://www.bankenrechner.at/girokontoDetail?idgirokonto=182566&idbank=10695&opt_ueberziehen=-1&opt_nutzer=280&opt_kreditkarte_erw=-1&action=giroDetailSubmit",
@@ -2911,10 +3329,79 @@ export const OESTERREICH: LandDaten = {
             "url": "https://www.bankenrechner.at/girokontoDetail?idgirokonto=182566&idbank=10695&opt_ueberziehen=-1&opt_nutzer=280&opt_kreditkarte_erw=-1&action=giroDetailSubmit",
             "stand": "02.12.2026",
             "hinweis": "Bankenrechner: Debitkarte pro Jahr € 0,00."
+          },
+          "applePay": {
+            "url": "https://www.raiffeisen.at/ktn/rlb/de/privatkunden/karte/debitkarte.html",
+            "stand": "02.12.2026",
+            "hinweis": "Raiffeisen Landesbank Kärnten, Seite Debitkarte: „Digitalisieren Sie dafür Ihre neue Raiffeisen Debitkarte in Google Pay™, RaiPay oder Apple Pay.“; „Apple Pay: … Aktivieren Sie Ihre Raiffeisen Debit‑ oder Kreditkarte …“; „Google Pay™: … Verknüpfen Sie Ihre Raiffeisen Debit‑ oder Kreditkarte …“."
+          },
+          "abhebungen": {
+            "url": "https://www.raiffeisen.at/ktn/rlb/de/privatkunden/konto/girokonto.html",
+            "stand": "02.12.2026",
+            "hinweis": "Raiffeisen Landesbank Kärnten und Revisionsverband eGen, Preisblatt „Smart Gehaltekonto“ (Datum 02.12.2026): „Bargeldbehebung am Raiffeisen Geldausgabeautomat 0,00“, „am Geldausgabeautomat eigene Bank 0,00“, „am Fremd-Geldautomat 0,00“ (Abschnitt SEPA-Raum), „am Schalter 4,50“. Gleiche Werte in der Entgeltinformation „Smart Gehaltekonto“ (Datum 02.12.2026). Keine Mengengrenze im Blatt genannt. Dokument über den Preisblatt-/Entgeltinformation-Download der Seite (technisch https://rwm.prd.pi.r-itservices.at/api/rwm-products/products-ui-services/rest/documents?blz=39000&bankstelle=0&kategorie=HPGIRO&detailProduktId=13468&detailProduktVersion=7&dokumentArt=PREISBLATT)."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://www.raiffeisen.at/ktn/rlb/de/privatkunden/konto/girokonto.html",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation „Smart Gehaltekonto“ (Datum 02.12.2026): „Bargeldeinzahlung am Selbstbedienungs-Gerät EUR 0,00“, „am Schalter EUR 4,50“. Preisblatt: „Bargeldeinzahlung am Selbstbedienungs-Gerät 0,00“, „am Schalter 4,50“."
+          },
+          "auslandAbheben": {
+            "url": "https://www.raiffeisen.at/ktn/rlb/de/privatkunden/konto/girokonto.html",
+            "stand": "02.12.2026",
+            "hinweis": "Raiffeisen Landesbank Kärnten und Revisionsverband eGen, Preisblatt „Smart Gehaltekonto“ (Datum 02.12.2026), Abschnitt SEPA-Raum: „Bargeldbehebung am Fremd-Geldausgabeautomat 0,00“; Entgelt für Behebung außerhalb der Währungsunion gesondert (siehe auslandFremdAbheben). Fremde Betreiber können eigene Entgelte verlangen, im Blatt nicht geregelt."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://www.raiffeisen.at/ktn/rlb/de/privatkunden/konto/girokonto.html",
+            "stand": "02.12.2026",
+            "hinweis": "Raiffeisen Landesbank Kärnten und Revisionsverband eGen, Preisblatt „Smart Gehaltekonto“ (Datum 02.12.2026), Abschnitt Karten: „Bargeldbehebung am Geldausgabeautomat außerhalb EWU 1,82 + 0,75%“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://www.raiffeisen.at/ktn/rlb/de/privatkunden/konto/girokonto.html",
+            "stand": "02.12.2026",
+            "hinweis": "Raiffeisen Landesbank Kärnten und Revisionsverband eGen, Preisblatt „Smart Gehaltekonto“ (Datum 02.12.2026), Abschnitt Karten: „Zahlung mit Debitkarte außerhalb EWU 1,09 + 0,75%“; „Zahlung mit Debitkarte 0,00“ im SEPA-Raum."
+          },
+          "sepaKostenlos": {
+            "url": "https://www.raiffeisen.at/ktn/rlb/de/privatkunden/konto/girokonto.html",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation „Smart Gehaltekonto“ (Datum 02.12.2026): „Überweisung elektronisch EUR 0,00“; Preisblatt: „Überweisung elektronisch 0,00“, „Dauerauftrag 0,00“, „Internetbanking Mein ELBA Basis 0,00“. Eilüberweisung elektronisch 14,22 € ist eine andere Leistung."
+          },
+          "kundenservice": {
+            "url": "https://www.raiffeisen.at/ktn/rlb/de/meine-bank/kundenservice.html",
+            "stand": "02.12.2026",
+            "hinweis": "Raiffeisen Landesbank Kärnten, Seite Kund:innenservice: „Unsere Raiffeisenberater:innen helfen Ihnen gerne persönlich oder telefonisch.“; „Mein ELBA-Hotline … telefonisch oder per Kontaktformular erreichbar, Tel. 0599 39000 992, Montag bis Freitag 07:30 – 21:00 Uhr, Samstag 09:00 – 17:00 Uhr“; Zentrale +43 463 993 00. Kein Chat genannt. Die Hotline ist der technische Support für Mein ELBA."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/mein-elba-app/id1370298530",
+            "stand": "02.12.2026",
+            "hinweis": "Apple App Store (iTunes-Suche AT, abgerufen 02.12.2026), „Mein ELBA-App“ (Raiffeisen e-force GmbH): Durchschnittsbewertung 4,180 aus 23041 Bewertungen, gerundet 4,2. Die App ist die gemeinsame Raiffeisen-Banking-App; die RLB-Seite nennt „Mein ELBA App“ als Banking-App zum Konto."
+          },
+          "kontowechsel": {
+            "url": "https://www.raiffeisen.at/ktn/rlb/de/privatkunden/konto/konto-wechseln.html",
+            "stand": "02.12.2026",
+            "hinweis": "Raiffeisen Landesbank Kärnten, Seite Kontowechsel: „Nutzen Sie unseren kostenlosen Kontoumzugsservice und lehnen Sie sich zurück. Wir erledigen alles für Sie.“; „Wenn Sie es lieber persönlich haben, kümmern sich unsere Raiffeisenberater:innen ebenfalls gerne und kostenlos um den Wechsel Ihres Kontos.“"
+          },
+          "ident": {
+            "url": "https://www.raiffeisen.at/ktn/rlb/de/privatkunden/konto/girokonto.html",
+            "stand": "02.12.2026",
+            "hinweis": "Raiffeisen Landesbank Kärnten, Seite Girokonto: „Raiffeisen Girokonto eröffnen - in 10 Minuten“; „Alles was Sie dazu benötigen: Einen gültigen Lichtbildausweis, Internetzugang sowie 10 Minuten Zeit!“; „Starten Sie die digitale Kontoeröffnung … Online eröffnen“; FAQ: „Oder aber Ihr Konto ganz bequem jederzeit online eröffnen.“ Das genaue Legitimationsverfahren (Video-Ident, ID Austria) nennt die Seite nicht; der Online-Abschluss-Link für das Smart Gehaltekonto (online.raiffeisen.at/e2e-onlinekonto-ui) verlangt eine Sitzung (HTTP 401) und wurde nicht weiter gelesen."
           }
         },
         "finanzPunkte": {
-          "kontofuehrung": 0
+          "kontofuehrung": 0,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 3,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 2,
+          "app": 2,
+          "ident": 2,
+          "ohneBedingung": 0,
+          "ausland": 4,
+          "abzug": 0
         }
       },
       {
@@ -2928,38 +3415,115 @@ export const OESTERREICH: LandDaten = {
           "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 €",
-          "debitkarte": "Mastercard oder Visa, 0 €"
+          "debitkarte": "Mastercard oder Visa, 0 €",
+          "applePay": true,
+          "abhebungen": "Bis 5 Behebungen oder 200 € im Monat kostenlos, danach 2 % (mind. 1 €)",
+          "bargeldEinzahlen": "nicht möglich",
+          "auslandAbheben": "0 € bis 5 Behebungen bzw. 200 € im Monat, danach 2 % (mind. 1 €)",
+          "auslandFremdAbheben": "0 € bis 5 Behebungen bzw. 200 € im Monat, danach 2 % (mind. 1 €); Umtausch Mo bis Fr 0 % bis 1.000 € im Monat, Wochenende und darüber 1 %",
+          "auslandFremdZahlen": "Umtausch Mo bis Fr 0 % bis 1.000 € im Monat, Wochenende und darüber 1 %",
+          "sepaKostenlos": true,
+          "kundenservice": "Chat",
+          "appIos": "4,9 / 5"
         },
         "quellen": {
           "zinsfreiAbStart": {
-            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/gesch_ftsbedingungen_f_r_privatkunden_b48e9f7d_3.3.0_1724848527_de.pdf",
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/gesch_ftsbedingungen_f_r_privatkunden_81b0d2c4_3.6.0_1751611716_de.pdf",
             "stand": "02.12.2026",
-            "hinweis": "Revolut Bank UAB, Geschäftsbedingungen für Privatkunden, Teil II (für alle Kunden außer Deutschland-Zweigniederlassung, gültig ab 30.10.2024): „Auf die Einlagen auf deinem Girokonto zahlen wir keine Zinsen. Du kannst Zinsen verdienen, indem du dein Geld in eines unserer Zinsprodukte einzahlst, die wir von Zeit zu Zeit anbieten können.“ Die aktuelle AT-Fassung auf revolut.com/de-AT/legal/terms/ ist für Server und Browser gesperrt (HTTP 403), deshalb ist die PDF-Fassung vom Anbieter-CDN die Quelle."
+            "hinweis": "Revolut Bank UAB, Geschäftsbedingungen für Privatkunden, Fassung Österreich Version 3.6.0 (gilt ab 05.09.2025; Zuordnung zur AT-Seite revolut.com/de-AT/legal/terms/ laut Web-Archiv-Schnappschuss vom 17.10.2025, die Seite selbst ist für Server gesperrt, HTTP 403): „Auf die Einlagen auf deinem Girokonto zahlen wir keine Zinsen. Du kannst Zinsen verdienen, indem du dein Geld in eines unserer Zinsprodukte einzahlst, die wir von Zeit zu Zeit anbieten können.“ Die Zinsprodukte sind freiwillig und getrennt vom Girokonto."
           },
           "keinDispoAbStart": {
-            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/entgeltinformation_revolut_bank_uab_zweigniederlassung_deutschland_6d6dd2df_1.1.1_1762355972_de.pdf",
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/gesch_ftsbedingungen_f_r_privatkunden_81b0d2c4_3.6.0_1751611716_de.pdf",
             "stand": "02.12.2026",
-            "hinweis": "Revolut Bank UAB, Entgeltinformation Girokonto (Zweigniederlassung Deutschland, gültig ab 05.11.2025): „Eingeräumte Kontoüberziehung Nicht verfügbar“, „Geduldete Kontoüberziehung Nicht verfügbar“. Dazu AGB Teil II (Datei gesch_ftsbedingungen_f_r_privatkunden_b48e9f7d_3.3.0_1724848527_de.pdf): „Du kannst dir kein Geld auf deinem Konto leihen, es sei denn, du nimmst eines unserer Kreditprodukte in Anspruch.“ Eine eigene Entgeltinformation für Österreich war nicht lesbar (revolut.com/de-AT/legal/standard-fees/ gesperrt); Beleg aus dem deutschen Dokument derselben Bank, Produkt gleich."
+            "hinweis": "Revolut Bank UAB, Geschäftsbedingungen für Privatkunden, Fassung Österreich Version 3.6.0 (gilt ab 05.09.2025; Zuordnung zur AT-Seite revolut.com/de-AT/legal/terms/ laut Web-Archiv-Schnappschuss vom 17.10.2025, die Seite selbst ist für Server gesperrt, HTTP 403): „Sie können kein Geld von Ihrem Konto ausleihen, es sei denn, Sie nutzen eines unserer Kreditprodukte. Ihr Konto verfügt über keine Überziehungsmöglichkeit.“ Dasselbe sagt die Entgeltinformation der Zweigniederlassung Deutschland: „Eingeräumte Kontoüberziehung Nicht verfügbar“."
           },
           "karteOhneKredit": {
-            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/entgeltinformation_revolut_bank_uab_zweigniederlassung_deutschland_6d6dd2df_1.1.1_1762355972_de.pdf",
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/fee_information_document_c829a8bb_1.4.0_1750685978_en.pdf",
             "stand": "02.12.2026",
-            "hinweis": "Entgeltinformation: „Ausgabe und Verwaltung einer Debitkarte 0 €“; „Virtuelle Debitkarten sind kostenlos. Die erste physische Debitkarte ist kostenlos.“ Debitkarte, kein Kreditrahmen."
+            "hinweis": "Revolut Bank UAB, Fee Information Document (Revolut Current Account), Fassung Österreich Version 1.4.0, gilt ab 24.06.2025 (verlinkt auf die AT-Seite revolut.com/en-AT/legal/fee-information-document/, für Server gesperrt; neuere AT-Version nicht auffindbar): „Providing a debit card €0“ und „Providing a credit card Not available“. Die Karte ist eine Debitkarte ohne Kreditrahmen."
           },
           "kontofuehrung": {
-            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/entgeltinformation_revolut_bank_uab_zweigniederlassung_deutschland_6d6dd2df_1.1.1_1762355972_de.pdf",
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/fee_information_document_c829a8bb_1.4.0_1750685978_en.pdf",
             "stand": "02.12.2026",
-            "hinweis": "Entgeltinformation: „Kontoführung 0 €“ und „Standard Konto Kostenlos“ (Dokument der Zweigniederlassung Deutschland; Österreich-Seite gesperrt)."
+            "hinweis": "Revolut Bank UAB, Fee Information Document (Revolut Current Account), Fassung Österreich Version 1.4.0, gilt ab 24.06.2025 (verlinkt auf die AT-Seite revolut.com/en-AT/legal/fee-information-document/, für Server gesperrt; neuere AT-Version nicht auffindbar): „Standard Account Monthly payments: Free“, „Maintaining the account Free“. Dazu „Persönliche Gebühren (Standard)“, Fassung Österreich Version 1.4.1 (gilt ab 09.07.2026): „Abonnement Abonnementgebühr Kostenlos.“"
           },
           "debitkarte": {
-            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/entgeltinformation_revolut_bank_uab_zweigniederlassung_deutschland_6d6dd2df_1.1.1_1762355972_de.pdf",
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/fee_information_document_c829a8bb_1.4.0_1750685978_en.pdf",
             "stand": "02.12.2026",
-            "hinweis": "Entgeltinformation: erste physische Debitkarte kostenlos, jede weitere Standard-Karte 6 €."
+            "hinweis": "Revolut Bank UAB, Fee Information Document (Revolut Current Account), Fassung Österreich Version 1.4.0, gilt ab 24.06.2025 (verlinkt auf die AT-Seite revolut.com/en-AT/legal/fee-information-document/, für Server gesperrt; neuere AT-Version nicht auffindbar): „Providing a debit card €0“, „Providing one debit card per account“. Persönliche Gebühren (Standard), Fassung Österreich: „Kostenlos (es fällt jedoch eine Liefergebühr an …)“ für die erste physische Karte; virtuelle Karten kostenlos."
+          },
+          "applePay": {
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/gesch_ftsbedingungen_f_r_privatkunden_81b0d2c4_3.6.0_1751611716_de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Revolut Bank UAB, Geschäftsbedingungen für Privatkunden, Fassung der Seite revolut.com/de-AT/legal/terms/ (Datei 81b0d2c4, Version 3.6.0, gilt ab 05.09.2025, laut Web-Archiv-Schnappschuss der AT-Seite vom 17.10.2025; Fassung Österreich, spätere AT-Fassung nicht lesbar): „Wenn wir zum Beispiel über Revolut-Kartenzahlungen sprechen, meinen wir Zahlungen mit einer physischen Karte, aber auch mit einer virtuellen Karte oder einer Karte, die Apple Pay oder Google Pay hinzugefügt wird.“ Nennt beide."
+          },
+          "abhebungen": {
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/pers_nliche_geb_hren_standard_73e796d2_1.4.1_1778143842_de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Revolut Bank UAB, Persönliche Gebühren (Standard), Österreich-Fassung (PDF der Seite revolut.com/de-AT/legal/standard-fees/, verlinkt auf en-AT/de-AT-Seiten), Version 1.4.1 vom 07.05.2026, gilt ab 09.07.2026 (Version 1.5.0 ab 19.12.2026, https://cdn.revolut.com/terms_and_conditions/pdf/pers_nliche_geb_hren_standard_73e796d2_1.5.0_1791974897_de.pdf, hat dieselben Abhebungs- und Umtauschregeln). Fassung Österreich. Fundstelle Abschnitt Ausgaben, Abhebungen: „Kostenlose Bargeldabhebungen bis zu 5 Abhebungen oder 200 € pro laufendem Monat (je nachdem, was zuerst eintritt), danach fällt eine Gebühr an. Diese Gebühr beträgt 2 % des abgehobenen Betrags bei einer Mindestgebühr von 1 € pro Abhebung.“ Standard-Abo, also Mengengrenze und Betragsgrenze, nicht unbegrenzt; nach Grenze Entgelt je Behebung. Kostenlos mit Mengengrenze. Entgelte fremder Geldautomatenbetreiber nicht geregelt (nicht belegt). Gleiche Zahl im FID: „Standard Account: Up to 5 free ATM withdrawals or the first €200 fee free per rolling month, 2% fee after that, at a €1 minimum fee per withdrawal“ (https://cdn.revolut.com/terms_and_conditions/pdf/fee_information_document_c829a8bb_1.4.0_1750685978_en.pdf, Revolut Current Account FID 1.4.0, gilt ab 24.06.2025, verlinkt auf en-AT)."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/fee_information_document_c829a8bb_1.4.0_1750685978_en.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Revolut Bank UAB, Fee Information Document (Revolut Current Account), Version 1.4.0, gilt ab 24.06.2025, verlinkt auf en-AT-Seiten (Fassung Österreich; neuere Version für AT nicht auffindbar, Seite revolut.com/en-AT/legal/fee-information-document/ gesperrt): „Cash deposit Not available“. Auch die Gebührenseite der AT-Fassung kennt nur Geld einzahlen per Karte oder Banküberweisung, keine Bareinzahlung."
+          },
+          "auslandAbheben": {
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/pers_nliche_geb_hren_standard_73e796d2_1.4.1_1778143842_de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Revolut Bank UAB, Persönliche Gebühren (Standard), Österreich-Fassung (PDF der Seite revolut.com/de-AT/legal/standard-fees/, verlinkt auf en-AT/de-AT-Seiten), Version 1.4.1 vom 07.05.2026, gilt ab 09.07.2026 (Version 1.5.0 ab 19.12.2026, https://cdn.revolut.com/terms_and_conditions/pdf/pers_nliche_geb_hren_standard_73e796d2_1.5.0_1791974897_de.pdf, hat dieselben Abhebungs- und Umtauschregeln). Fassung Österreich. Das Dokument unterscheidet nicht nach Euro-Ausland oder Inland, es gilt eine Regel für alle Geldautomaten: „Kostenlose Bargeldabhebungen bis zu 5 Abhebungen oder 200 € pro laufendem Monat (je nachdem, was zuerst eintritt), danach fällt eine Gebühr an. Diese Gebühr beträgt 2 % des abgehobenen Betrags bei einer Mindestgebühr von 1 € pro Abhebung.“ Kein Entgelt nur bis zur Grenze, danach 2 % (min. 1 €), daher nicht „genau 0 €“, ausland-Teil 0. Entgelte fremder Betreiber nicht geregelt."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/pers_nliche_geb_hren_standard_73e796d2_1.4.1_1778143842_de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Revolut Bank UAB, Persönliche Gebühren (Standard), Österreich-Fassung (PDF der Seite revolut.com/de-AT/legal/standard-fees/, verlinkt auf en-AT/de-AT-Seiten), Version 1.4.1 vom 07.05.2026, gilt ab 09.07.2026 (Version 1.5.0 ab 19.12.2026, https://cdn.revolut.com/terms_and_conditions/pdf/pers_nliche_geb_hren_standard_73e796d2_1.5.0_1791974897_de.pdf, hat dieselben Abhebungs- und Umtauschregeln). Fassung Österreich. Bargeldgebühr wie im Euroraum (5 Abhebungen oder 200 € im Monat frei, danach 2 %, min. 1 €): „Kostenlose Bargeldabhebungen bis zu 5 Abhebungen oder 200 € pro laufendem Monat (je nachdem, was zuerst eintritt), danach fällt eine Gebühr an. Diese Gebühr beträgt 2 % des abgehobenen Betrags bei einer Mindestgebühr von 1 € pro Abhebung.“ Dazu Währungsumtausch (Revolut-Kurs): „Wenn du an Wochentagen (zwischen 18 Uhr New Yorker Zeit am Sonntag und 17 Uhr New Yorker Zeit am Freitag) innerhalb deines Abo-Limits Währungen umtauschst, fallen keine Umtauschgebühren an. Wenn du am Wochenende (zwischen 17 Uhr New Yorker Zeit am Freitag und 18 Uhr New Yorker Zeit am Sonntag) umtauschst, fällt eine Gebühr von 1 % an.“ Limit: „Standard: Wechsellimit von 1.000 EUR pro Monat. Für zusätzliche Währungsumrechnungen wird eine Gebühr für faire Nutzung von 1 % erhoben.“ Karte: „… wenn du einen Kartenkauf tätigst, der einen Umtausch in Echtzeit erfordert …“, „Egal, ob der Umtausch in der App, durch eine Überweisung oder im Rahmen einer Zahlung stattfindet, gelten die gleichen Wechselkurse.“ Entgelt daher nur unter Bedingungen 0, nicht „genau 0“, ausland-Teil 0."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/pers_nliche_geb_hren_standard_73e796d2_1.4.1_1778143842_de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Revolut Bank UAB, Persönliche Gebühren (Standard), Österreich-Fassung (PDF der Seite revolut.com/de-AT/legal/standard-fees/, verlinkt auf en-AT/de-AT-Seiten), Version 1.4.1 vom 07.05.2026, gilt ab 09.07.2026 (Version 1.5.0 ab 19.12.2026, https://cdn.revolut.com/terms_and_conditions/pdf/pers_nliche_geb_hren_standard_73e796d2_1.5.0_1791974897_de.pdf, hat dieselben Abhebungs- und Umtauschregeln). Fassung Österreich. Kartenzahlung in Fremdwährung (Umtausch zum Revolut-Kurs): „Wenn du an Wochentagen (zwischen 18 Uhr New Yorker Zeit am Sonntag und 17 Uhr New Yorker Zeit am Freitag) innerhalb deines Abo-Limits Währungen umtauschst, fallen keine Umtauschgebühren an. Wenn du am Wochenende (zwischen 17 Uhr New Yorker Zeit am Freitag und 18 Uhr New Yorker Zeit am Sonntag) umtauschst, fällt eine Gebühr von 1 % an.“ Limit: „Standard: Wechsellimit von 1.000 EUR pro Monat. Für zusätzliche Währungsumrechnungen wird eine Gebühr für faire Nutzung von 1 % erhoben.“ Karte: „… wenn du einen Kartenkauf tätigst, der einen Umtausch in Echtzeit erfordert …“, „Egal, ob der Umtausch in der App, durch eine Überweisung oder im Rahmen einer Zahlung stattfindet, gelten die gleichen Wechselkurse.“ Also 0 % nur Mo bis Fr (New Yorker Zeit) und innerhalb des Wechsellimits 1.000 € im Monat; am Wochenende 1 %, über dem Limit 1 %. Nicht „genau 0 %“, ausland-Teil 0."
+          },
+          "sepaKostenlos": {
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/pers_nliche_geb_hren_standard_73e796d2_1.4.1_1778143842_de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Revolut Bank UAB, Persönliche Gebühren (Standard), Österreich-Fassung (PDF der Seite revolut.com/de-AT/legal/standard-fees/, verlinkt auf en-AT/de-AT-Seiten), Version 1.4.1 vom 07.05.2026, gilt ab 09.07.2026 (Version 1.5.0 ab 19.12.2026, https://cdn.revolut.com/terms_and_conditions/pdf/pers_nliche_geb_hren_standard_73e796d2_1.5.0_1791974897_de.pdf, hat dieselben Abhebungs- und Umtauschregeln). Fassung Österreich. Fundstelle Senden: „Lokale Zahlungen Kostenlos. Das gilt für Zahlungen in deiner Basiswährung, die an ein Konto in deinem Land gesendet werden.“ und „Zahlungen innerhalb des europäischen Zahlungsraums Kostenlos. Das gilt für Zahlungen in Euro, die an ein Konto außerhalb deines Landes, aber innerhalb des europäischen Zahlungsraums (bekannt als „SEPA-Raum“) gesendet werden.“ FID (Fassung Österreich, 1.4.0): „SEPA credit transfer €0“ (https://cdn.revolut.com/terms_and_conditions/pdf/fee_information_document_c829a8bb_1.4.0_1750685978_en.pdf)."
+          },
+          "kundenservice": {
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/gesch_ftsbedingungen_f_r_privatkunden_81b0d2c4_3.6.0_1751611716_de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Revolut Bank UAB, Geschäftsbedingungen für Privatkunden, AT-Fassung Version 3.6.0 (gilt ab 05.09.2025; Fassung Österreich laut Archiv-Schnappschuss, spätere AT-Fassung nicht lesbar): „Der In-App-Chat ist unser Kundenservice-Tool“. Telefon nur automatisch: „+370 5 214 3608 … Dies ist eine automatisierte Telefonleitung, die dich nicht mit einem oder einer menschlichen Mitarbeiter*in verbinden kann. Sie kann nur dazu verwendet werden, deine Revolut Karte zu sperren oder allgemeine automatische Antworten zu geben.“ Daher nur Chat."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/revolut-mehr-als-eine-bank/id932493382",
+            "stand": "02.12.2026",
+            "hinweis": "App Store Österreich, „Revolut — Mehr als eine Bank“ (Anbieter Revolut Ltd), iTunes-Lookup mit country=at am 02.12.2026: averageUserRating 4,8731 bei 29.213 Bewertungen, gerundet 4,9 / 5. Die App ist die Bank-App für das Konto, keine Trading-App."
+          },
+          "kontowechsel": {
+            "url": "https://help.revolut.com/de-AT/help/more/legal-topics/which-revolut-companies-provide-me-with-services/",
+            "stand": "02.12.2026",
+            "hinweis": "Revolut Hilfe Österreich, „Welche Revolut Unternehmen bieten mir Dienstleistungen an?“ (live für Server gesperrt, gelesen im Web-Archiv-Schnappschuss vom 17.09.2026, Fassung Österreich): „Die österreichische Zweigniederlassung der Revolut Bank UAB bietet: Standard-, Plus-, Premium-, Metal- und Ultra-Abos, Aktionen, Konten Kids & Teens, Tagesgeld, Kontowechselservice …“. Ablauf und Bedingungen für Österreich nicht gelesen; die ausführliche Kontowechselhilfe (cdn.revolut.com kontowechsel_1fb91c5a) gilt laut Wortlaut nur für Wechsel „von einer anderen deutschen Bank“ zur deutschen Zweigniederlassung (Zweigniederlassung Deutschland, AT-Fassung nicht lesbar)."
+          },
+          "ident": {
+            "url": "https://help.revolut.com/de-AT/help/profile-and-plan/getting-started-with-revolut/",
+            "stand": "02.12.2026",
+            "hinweis": "Revolut Hilfe Österreich, „Erste Schritte bei Revolut“ (live für Server gesperrt, gelesen im Web-Archiv-Schnappschuss vom 20.02.2026, Fassung Österreich): „Um ein Revolut Konto zu eröffnen und zu nutzen, musst du die folgenden Informationen angeben: … Ein gültiges, von der Regierung ausgestelltes Dokument zur Identitätsverifizierung, Ein Selfie für die Kontosicherheit“. Eröffnung vollständig in der App (Registrieren, Dokument, Selfie), keine Filiale."
           }
         },
         "finanzPunkte": {
           "kontofuehrung": 15,
-          "ohneBedingung": 4
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 2.5,
+          "kontowechsel": 2,
+          "app": 2,
+          "ident": 2,
+          "ohneBedingung": 4,
+          "ausland": 0,
+          "abzug": 0
         }
       },
       {
@@ -2972,7 +3536,17 @@ export const OESTERREICH: LandDaten = {
           "zinsfreiAbStart": "gut",
           "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
-          "kontofuehrung": "0 €"
+          "kontofuehrung": "0 €",
+          "debitkarte": "Digitale Debitkarte, 0 €",
+          "applePay": true,
+          "abhebungen": "Jede Behebung 2,99 € (nur digitale Karte, Behebung per Apple Pay/Google Pay am Geldautomaten)",
+          "bargeldEinzahlen": "nicht möglich (Tarif Free)",
+          "auslandAbheben": "2,99 €",
+          "auslandFremdAbheben": "2,99 € + 0,5 %",
+          "auslandFremdZahlen": "0,5 % (danach 1,5 %)",
+          "sepaKostenlos": true,
+          "kundenservice": "Chat",
+          "appIos": "4,6 / 5"
         },
         "quellen": {
           "zinsfreiAbStart": {
@@ -2994,11 +3568,84 @@ export const OESTERREICH: LandDaten = {
             "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
             "stand": "02.12.2026",
             "hinweis": "bunq B.V., Entgeltinformation, Datum 16/11/2026: „Kontoführung [bunq Free Personal] 0 € pro Monat“"
+          },
+          "debitkarte": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Free Personal], Datum 16/11/2026: „Ausgabe einer Debitkarte Digitale Karte: Im Dienstleistungspaket enthalten (1 Karte inklusive) … Physische Karte: Dienst nicht verfügbar“. Karte ist im Paket enthalten, kein Einzelentgelt. Bei Free gibt es nur die digitale Karte (physische Karte „Dienst nicht verfügbar“)."
+          },
+          "applePay": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-pricing-de-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Entgeltinformationen Privatkunden und Geschäftskunden (Preisübersicht), Datum 16/11/2026, Zeile Karten: „Apple Pay, Google Pay, FitBit Pay kostenlos“ (Spalten bunq Elite, Pro, Core, Free). Beide Wallets genannt."
+          },
+          "abhebungen": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Free Personal], Datum 16/11/2026, ergänzt durch bunq Entgeltinformationen Privatkunden und Geschäftskunden (Preisübersicht), Datum 16/11/2026. „Bargeldauszahlung je 2,99 €“, „Bargeldauszahlung mit der Debitkarte am Geldautomaten je 2,99 €“. bunq-Seite Geldautomaten: „On Free, international and local withdrawals at Apple Pay and Google Pay ATMs cost €2.99 per transaction.“ Keine kostenlose Behebung."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Free Personal], Datum 16/11/2026 und Preisübersicht https://static.bunq.com/website/documents/bunq-information-sheet-pricing-de-de.pdf. Entgeltinformation: „Bargeldeinzahlung Nicht im Dienstleistungspaket enthalten“; Preisübersicht, Zeile Bargeldeinzahlungen: „N/A“ für bunq Free; Hilfeartikel Barzahlen/viacash: Nutzung nur mit „bunq Core, Pro, or Elite plan“."
+          },
+          "auslandAbheben": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Free: „Bargeldauszahlung mit der Debitkarte am Geldautomaten je 2,99 €“; Preisübersicht Fußnote 8: dasselbe gelte für Abhebungen in anderen Währungen, wenn die Kontowährung gleich der abgehobenen Währung ist. Das Entgelt von bunq ist das der Euro-Behebung, fremde Betreiber nicht berücksichtigt."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Free: „Bargeldauszahlung mit der Debitkarte an fremden Geldautomaten in Fremdwährung je 2,99 € + 0,5 % Schutz vor Wechselkursschwankungen“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Free: „Einsatz der Debitkarte zum Bezahlen in Fremdwährung Die ersten 1.000 € pro Jahr: 0,5 % Schutz vor Wechselkursschwankungen; danach beträgt das Entgelt 1,5 %“."
+          },
+          "sepaKostenlos": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Free Personal], Datum 16/11/2026: „Überweisung Echtzeitüberweisung: Im Dienstleistungspaket enthalten“, „Dauerauftrag Im Dienstleistungspaket enthalten“, „Lastschrift Im Dienstleistungspaket enthalten“. Preisübersicht Zeile „Echtzeit-Überweisung … kostenlos“. Die 0,70 € der Preisübersicht (Tabelle Transaktionsgebühren) gelten laut deren Fußnote 9 für Fremdwährungskonten, nicht für das Euro-Konto."
+          },
+          "kundenservice": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-pricing-de-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Preisübersicht: „24/7 SOS-Hotline für schnellen Support … N/A“ für bunq Free, „SOS Support-Chat kostenlos“, „24/7 Online-Support kostenlos“. Entgeltinformation Free: „24/7-Online-Support und SOS-Support-Chat“ im Paket, keine Hotline. Nur Chat. Weiterer Beleg https://help.bunq.com/de-de/articles/how-do-i-contact-support."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/bunq/id1021178150",
+            "stand": "02.12.2026",
+            "hinweis": "Apple App Store Österreich, bunq (id1021178150), abgerufen 02.12.2026: Bewertung 4,59826 von 5 bei 575 Bewertungen (iTunes-Lookup country=at und Seitenmarkup „ratingValue“: 4.6), gerundet 4,6 / 5."
+          },
+          "kontowechsel": {
+            "url": "https://help.bunq.com/en/articles/bank-switch-service-what-is-it-and-how-do-i-enable-it",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Hilfeartikel Bank Switch Service, abgerufen 02.12.2026: Der Dienst gilt nur für Kunden mit Wohnsitz in „France, Germany, Ireland or the Netherlands“ und Wechsel „within the same country“; auch bunq.com/de-de/personal/features/switch-service: „verfügbar in Frankreich, Deutschland, Irland und den Niederlanden“. Österreich fehlt."
+          },
+          "ident": {
+            "url": "https://help.bunq.com/en/articles/how-to-open-an-account-in-5-minutes",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Hilfeartikel How do I open a bunq account?, abgerufen 02.12.2026: „You can open a bunq account in just 5 minutes directly from your phone.“ und „Tap Start Verification to verify your identity: scan your ID and take a selfie“. Online-Eröffnung in der App; die AGB V30 nennen Österreich als Tätigkeitsland."
           }
         },
         "finanzPunkte": {
           "kontofuehrung": 15,
-          "ohneBedingung": 4
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 0,
+          "einzahlen": 0,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 2.5,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 2,
+          "ohneBedingung": 4,
+          "ausland": 0,
+          "abzug": 0
         }
       },
       {
@@ -3011,7 +3658,17 @@ export const OESTERREICH: LandDaten = {
           "zinsfreiAbStart": "gut",
           "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
-          "kontofuehrung": "3,99 €"
+          "kontofuehrung": "3,99 €",
+          "debitkarte": "Digitale und physische Debitkarte, 0 €",
+          "applePay": true,
+          "abhebungen": "Die ersten 5 pro Monat je 0,99 €, danach je 2,99 €",
+          "bargeldEinzahlen": "Nur über Barzahlen/viacash in Partnergeschäften (z. B. BILLA, BIPA, NKD), die ersten 100 € pro Monat kostenlos, darüber 2,5 %; kein Einzahlautomat",
+          "auslandAbheben": "0,99 € (ersten 5 pro Monat), danach 2,99 €",
+          "auslandFremdAbheben": "0,99 € (ersten 5 pro Monat), danach 2,99 €",
+          "auslandFremdZahlen": "0,5 %",
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon, Chat",
+          "appIos": "4,6 / 5"
         },
         "quellen": {
           "zinsfreiAbStart": {
@@ -3033,10 +3690,84 @@ export const OESTERREICH: LandDaten = {
             "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
             "stand": "02.12.2026",
             "hinweis": "bunq B.V., Entgeltinformation, Datum 16/11/2026: „Kontoführung [bunq Core Personal] 3,99 € pro Monat“"
+          },
+          "debitkarte": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Core Personal], Datum 16/11/2026: „Ausgabe einer Debitkarte Digitale Karte: Im Dienstleistungspaket enthalten (1 Karte inklusive) … Physische Karte: Im Dienstleistungspaket enthalten (1 Karte inklusive)“. Karte ist im Paket enthalten, kein Einzelentgelt."
+          },
+          "applePay": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-pricing-de-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Entgeltinformationen Privatkunden und Geschäftskunden (Preisübersicht), Datum 16/11/2026, Zeile Karten: „Apple Pay, Google Pay, FitBit Pay kostenlos“ (Spalten bunq Elite, Pro, Core, Free). Beide Wallets genannt."
+          },
+          "abhebungen": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Core Personal], Datum 16/11/2026, ergänzt durch bunq Entgeltinformationen Privatkunden und Geschäftskunden (Preisübersicht), Datum 16/11/2026. „Bargeldauszahlung Die ersten 5 pro Monat je 0,99 €; danach je 2,99 €“; auch Preisübersicht: „Die ersten 5 Abhebungen pro Monat kosten jeweils 0,99 €. Danach 2,99 € pro Abhebung“. Jede Behebung kostet."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://help.bunq.com/en/articles/how-to-make-cash-deposits-and-withdrawals-with-barzahlenviacash",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Core Personal], Datum 16/11/2026 und Preisübersicht https://static.bunq.com/website/documents/bunq-information-sheet-pricing-de-de.pdf. Entgeltinformation: „Bargeldeinzahlung 2,5 % des Einzahlungsbetrags (100 € gratis pro Monat)“. Hilfeartikel Barzahlen/viacash: „deposit and withdraw cash at more than 10.000 stores across Germany and Austria“, „The first €100 deposited each (billing) month is free, then there’s a 2,5% fee on the total amount above that“, je Einzahlung mindestens 50 €, höchstens 900 €. Nur mit Entgelt und stark eingeschränkt."
+          },
+          "auslandAbheben": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Core: „Bargeldauszahlung mit der Debitkarte am Geldautomaten Die ersten 5 pro Monat je 0,99 €; danach je 2,99 €“. Das Entgelt von bunq ist das der Euro-Behebung, fremde Betreiber nicht berücksichtigt."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Core: „Bargeldauszahlung mit der Debitkarte an fremden Geldautomaten in Fremdwährung Die ersten 5 pro Monat je 0,99 €; danach je 2,99 €“; Preisübersicht Fußnote 8: bei nötiger Umrechnung komme „ein Schutz vor Wechselkursschwankungen von 0,5 % hinzu“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Core: „Einsatz der Debitkarte zum Bezahlen in Fremdwährung 0,5 % Schutz vor Wechselkursschwankungen“."
+          },
+          "sepaKostenlos": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Core Personal], Datum 16/11/2026: „Überweisung Echtzeitüberweisung: Im Dienstleistungspaket enthalten“, „Dauerauftrag Im Dienstleistungspaket enthalten“, „Lastschrift Im Dienstleistungspaket enthalten“. Preisübersicht Zeile „Echtzeit-Überweisung … kostenlos“. Die 0,70 € der Preisübersicht (Tabelle Transaktionsgebühren) gelten laut deren Fußnote 9 für Fremdwährungskonten, nicht für das Euro-Konto."
+          },
+          "kundenservice": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-pricing-de-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Preisübersicht: „24/7 SOS-Hotline für schnellen Support kostenlos“ bei bunq Core, „SOS Support-Chat kostenlos“, „24/7 Online-Support kostenlos“. Hilfeartikel Support: „Für 24/7 Notfall-Support können bunq Core, Pro oder Elite Nutzer:innen die bunq App nutzen, um direkt mit einem/r bunq Mitarbeiter:in zu sprechen.“ Die Hotline läuft als Anruf in der App. Weiterer Beleg https://help.bunq.com/de-de/articles/how-do-i-contact-support."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/bunq/id1021178150",
+            "stand": "02.12.2026",
+            "hinweis": "Apple App Store Österreich, bunq (id1021178150), abgerufen 02.12.2026: Bewertung 4,59826 von 5 bei 575 Bewertungen (iTunes-Lookup country=at und Seitenmarkup „ratingValue“: 4.6), gerundet 4,6 / 5."
+          },
+          "kontowechsel": {
+            "url": "https://help.bunq.com/en/articles/bank-switch-service-what-is-it-and-how-do-i-enable-it",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Hilfeartikel Bank Switch Service, abgerufen 02.12.2026: Der Dienst gilt nur für Kunden mit Wohnsitz in „France, Germany, Ireland or the Netherlands“ und Wechsel „within the same country“; auch bunq.com/de-de/personal/features/switch-service: „verfügbar in Frankreich, Deutschland, Irland und den Niederlanden“. Österreich fehlt."
+          },
+          "ident": {
+            "url": "https://help.bunq.com/en/articles/how-to-open-an-account-in-5-minutes",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Hilfeartikel How do I open a bunq account?, abgerufen 02.12.2026: „You can open a bunq account in just 5 minutes directly from your phone.“ und „Tap Start Verification to verify your identity: scan your ID and take a selfie“. Online-Eröffnung in der App; die AGB V30 nennen Österreich als Tätigkeitsland."
           }
         },
         "finanzPunkte": {
-          "kontofuehrung": 3
+          "kontofuehrung": 3,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 0,
+          "einzahlen": 1.5,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 2,
+          "ohneBedingung": 0,
+          "ausland": 0,
+          "abzug": 0
         }
       },
       {
@@ -3049,7 +3780,17 @@ export const OESTERREICH: LandDaten = {
           "zinsfreiAbStart": "gut",
           "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
-          "kontofuehrung": "9,99 €"
+          "kontofuehrung": "9,99 €",
+          "debitkarte": "Digitale und physische Debitkarte, 0 €",
+          "applePay": true,
+          "abhebungen": "Die ersten 6 pro Monat 0 €, die nächsten 5 je 0,99 €, danach je 2,99 €",
+          "bargeldEinzahlen": "Nur über Barzahlen/viacash in Partnergeschäften (z. B. BILLA, BIPA, NKD), die ersten 100 € pro Monat kostenlos, darüber 2,5 %; kein Einzahlautomat",
+          "auslandAbheben": "Die ersten 6 pro Monat 0 €, danach 0,99 € bzw. 2,99 €",
+          "auslandFremdAbheben": "Die ersten 6 pro Monat 0 €, danach 0,99 € bzw. 2,99 € + 0,5 %",
+          "auslandFremdZahlen": "0,5 %",
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon, Chat",
+          "appIos": "4,6 / 5"
         },
         "quellen": {
           "zinsfreiAbStart": {
@@ -3071,10 +3812,84 @@ export const OESTERREICH: LandDaten = {
             "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
             "stand": "02.12.2026",
             "hinweis": "bunq B.V., Entgeltinformation, Datum 16/11/2026: „Kontoführung [bunq Pro Personal] 9,99 € pro Monat“"
+          },
+          "debitkarte": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Pro Personal], Datum 16/11/2026: „Ausgabe einer Debitkarte Digitale Karte: Im Dienstleistungspaket enthalten (25 Karten inklusive) … Physische Karte: Im Dienstleistungspaket enthalten (3 Karten inklusive)“. Karte ist im Paket enthalten, kein Einzelentgelt."
+          },
+          "applePay": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-pricing-de-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Entgeltinformationen Privatkunden und Geschäftskunden (Preisübersicht), Datum 16/11/2026, Zeile Karten: „Apple Pay, Google Pay, FitBit Pay kostenlos“ (Spalten bunq Elite, Pro, Core, Free). Beide Wallets genannt."
+          },
+          "abhebungen": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Pro Personal], Datum 16/11/2026, ergänzt durch bunq Entgeltinformationen Privatkunden und Geschäftskunden (Preisübersicht), Datum 16/11/2026. „Bargeldauszahlung: die ersten 6 pro Monat kostenfrei“, „Bargeldauszahlung Die ersten 6 pro Monat 0 €; die nächsten 5 pro Monat je 0,99 €; danach je 2,99 €“. Kostenlos nur mit Mengengrenze. bunq-Seite Geldautomaten: „bunq Pro and Elite include 6 free ATM withdrawals per month.“ Zu Entgelten fremder Betreiber steht in den Dokumenten nichts."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://help.bunq.com/en/articles/how-to-make-cash-deposits-and-withdrawals-with-barzahlenviacash",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Pro Personal], Datum 16/11/2026 und Preisübersicht https://static.bunq.com/website/documents/bunq-information-sheet-pricing-de-de.pdf. Entgeltinformation: „Bargeldeinzahlung 2,5 % des Einzahlungsbetrags (100 € gratis pro Monat)“. Hilfeartikel Barzahlen/viacash: „deposit and withdraw cash at more than 10.000 stores across Germany and Austria“, „The first €100 deposited each (billing) month is free, then there’s a 2,5% fee on the total amount above that“, je Einzahlung mindestens 50 €, höchstens 900 €. Nur mit Entgelt und stark eingeschränkt."
+          },
+          "auslandAbheben": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Pro: „Bargeldauszahlung mit der Debitkarte am Geldautomaten Die ersten 6 pro Monat 0 €; die nächsten 5 pro Monat je 0,99 €; danach je 2,99 €“. Nicht immer 0 € (Mengengrenze). Das Entgelt von bunq ist das der Euro-Behebung, fremde Betreiber nicht berücksichtigt."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Pro: „Bargeldauszahlung mit der Debitkarte an fremden Geldautomaten in Fremdwährung Die ersten 6 pro Monat 0 €; die nächsten 5 pro Monat je 0,99 €; danach je 2,99 € + 0,5 % Schutz vor Wechselkursschwankungen“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Pro: „Einsatz der Debitkarte zum Bezahlen in Fremdwährung 0,5 % Schutz vor Wechselkursschwankungen“."
+          },
+          "sepaKostenlos": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Pro Personal], Datum 16/11/2026: „Überweisung Echtzeitüberweisung: Im Dienstleistungspaket enthalten“, „Dauerauftrag Im Dienstleistungspaket enthalten“, „Lastschrift Im Dienstleistungspaket enthalten“. Preisübersicht Zeile „Echtzeit-Überweisung … kostenlos“. Die 0,70 € der Preisübersicht (Tabelle Transaktionsgebühren) gelten laut deren Fußnote 9 für Fremdwährungskonten, nicht für das Euro-Konto."
+          },
+          "kundenservice": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-pricing-de-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Preisübersicht: „24/7 SOS-Hotline für schnellen Support kostenlos (priority)“ bei bunq Pro, „SOS Support-Chat kostenlos“, „24/7 Online-Support kostenlos (priority)“. Hilfeartikel Support: „Für 24/7 Notfall-Support können bunq Core, Pro oder Elite Nutzer:innen die bunq App nutzen, um direkt mit einem/r bunq Mitarbeiter:in zu sprechen.“ Die Hotline läuft als Anruf in der App. Weiterer Beleg https://help.bunq.com/de-de/articles/how-do-i-contact-support."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/bunq/id1021178150",
+            "stand": "02.12.2026",
+            "hinweis": "Apple App Store Österreich, bunq (id1021178150), abgerufen 02.12.2026: Bewertung 4,59826 von 5 bei 575 Bewertungen (iTunes-Lookup country=at und Seitenmarkup „ratingValue“: 4.6), gerundet 4,6 / 5."
+          },
+          "kontowechsel": {
+            "url": "https://help.bunq.com/en/articles/bank-switch-service-what-is-it-and-how-do-i-enable-it",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Hilfeartikel Bank Switch Service, abgerufen 02.12.2026: Der Dienst gilt nur für Kunden mit Wohnsitz in „France, Germany, Ireland or the Netherlands“ und Wechsel „within the same country“; auch bunq.com/de-de/personal/features/switch-service: „verfügbar in Frankreich, Deutschland, Irland und den Niederlanden“. Österreich fehlt."
+          },
+          "ident": {
+            "url": "https://help.bunq.com/en/articles/how-to-open-an-account-in-5-minutes",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Hilfeartikel How do I open a bunq account?, abgerufen 02.12.2026: „You can open a bunq account in just 5 minutes directly from your phone.“ und „Tap Start Verification to verify your identity: scan your ID and take a selfie“. Online-Eröffnung in der App; die AGB V30 nennen Österreich als Tätigkeitsland."
           }
         },
         "finanzPunkte": {
-          "kontofuehrung": 0
+          "kontofuehrung": 0,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 1.5,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 2,
+          "ohneBedingung": 0,
+          "ausland": 0,
+          "abzug": 0
         }
       },
       {
@@ -3087,7 +3902,17 @@ export const OESTERREICH: LandDaten = {
           "zinsfreiAbStart": "gut",
           "keinDispoAbStart": "gut",
           "karteOhneKredit": "gut",
-          "kontofuehrung": "18,99 €"
+          "kontofuehrung": "18,99 €",
+          "debitkarte": "Digitale und physische Debitkarte, 0 €",
+          "applePay": true,
+          "abhebungen": "Die ersten 6 pro Monat 0 €, die nächsten 5 je 0,99 €, danach je 2,99 €",
+          "bargeldEinzahlen": "Nur über Barzahlen/viacash in Partnergeschäften (z. B. BILLA, BIPA, NKD), die ersten 100 € pro Monat kostenlos, darüber 2,5 %; kein Einzahlautomat",
+          "auslandAbheben": "Die ersten 6 pro Monat 0 €, danach 0,99 € bzw. 2,99 €",
+          "auslandFremdAbheben": "Die ersten 6 pro Monat 0 €, danach 0,99 € bzw. 2,99 € + 0,5 %",
+          "auslandFremdZahlen": "0,5 %",
+          "sepaKostenlos": true,
+          "kundenservice": "Telefon, Chat",
+          "appIos": "4,6 / 5"
         },
         "quellen": {
           "zinsfreiAbStart": {
@@ -3109,10 +3934,84 @@ export const OESTERREICH: LandDaten = {
             "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
             "stand": "02.12.2026",
             "hinweis": "bunq B.V., Entgeltinformation, Datum 16/11/2026: „Kontoführung [bunq Elite Personal] 18,99 € pro Monat“"
+          },
+          "debitkarte": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Elite Personal], Datum 16/11/2026: „Ausgabe einer Debitkarte Digitale Karte: Im Dienstleistungspaket enthalten (25 Karten inklusive) … Physische Karte: Im Dienstleistungspaket enthalten (3 Karten inklusive)“. Karte ist im Paket enthalten, kein Einzelentgelt."
+          },
+          "applePay": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-pricing-de-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Entgeltinformationen Privatkunden und Geschäftskunden (Preisübersicht), Datum 16/11/2026, Zeile Karten: „Apple Pay, Google Pay, FitBit Pay kostenlos“ (Spalten bunq Elite, Pro, Core, Free). Beide Wallets genannt."
+          },
+          "abhebungen": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Elite Personal], Datum 16/11/2026, ergänzt durch bunq Entgeltinformationen Privatkunden und Geschäftskunden (Preisübersicht), Datum 16/11/2026. „Bargeldauszahlung: die ersten 6 pro Monat kostenfrei“, „Bargeldauszahlung Die ersten 6 pro Monat 0 €; die nächsten 5 pro Monat je 0,99 €; danach je 2,99 €“. Kostenlos nur mit Mengengrenze. bunq-Seite Geldautomaten: „bunq Pro and Elite include 6 free ATM withdrawals per month.“ Zu Entgelten fremder Betreiber steht in den Dokumenten nichts."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://help.bunq.com/en/articles/how-to-make-cash-deposits-and-withdrawals-with-barzahlenviacash",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Elite Personal], Datum 16/11/2026 und Preisübersicht https://static.bunq.com/website/documents/bunq-information-sheet-pricing-de-de.pdf. Entgeltinformation: „Bargeldeinzahlung 2,5 % des Einzahlungsbetrags (100 € gratis pro Monat)“. Hilfeartikel Barzahlen/viacash: „deposit and withdraw cash at more than 10.000 stores across Germany and Austria“, „The first €100 deposited each (billing) month is free, then there’s a 2,5% fee on the total amount above that“, je Einzahlung mindestens 50 €, höchstens 900 €. Nur mit Entgelt und stark eingeschränkt."
+          },
+          "auslandAbheben": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Elite: „Bargeldauszahlung mit der Debitkarte am Geldautomaten Die ersten 6 pro Monat 0 €; die nächsten 5 pro Monat je 0,99 €; danach je 2,99 €“. Nicht immer 0 € (Mengengrenze). Das Entgelt von bunq ist das der Euro-Behebung, fremde Betreiber nicht berücksichtigt."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Elite: „Bargeldauszahlung mit der Debitkarte an fremden Geldautomaten in Fremdwährung Die ersten 6 pro Monat 0 €; die nächsten 5 pro Monat je 0,99 €; danach je 2,99 € + 0,5 % Schutz vor Wechselkursschwankungen“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Elite: „Einsatz der Debitkarte zum Bezahlen in Fremdwährung 0,5 % Schutz vor Wechselkursschwankungen“."
+          },
+          "sepaKostenlos": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation [bunq Elite Personal], Datum 16/11/2026: „Überweisung Echtzeitüberweisung: Im Dienstleistungspaket enthalten“, „Dauerauftrag Im Dienstleistungspaket enthalten“, „Lastschrift Im Dienstleistungspaket enthalten“. Preisübersicht Zeile „Echtzeit-Überweisung … kostenlos“. Die 0,70 € der Preisübersicht (Tabelle Transaktionsgebühren) gelten laut deren Fußnote 9 für Fremdwährungskonten, nicht für das Euro-Konto."
+          },
+          "kundenservice": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-pricing-de-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Preisübersicht: „24/7 SOS-Hotline für schnellen Support kostenlos (priority)“ bei bunq Elite, „SOS Support-Chat kostenlos“, „24/7 Online-Support kostenlos (priority)“. Hilfeartikel Support: „Für 24/7 Notfall-Support können bunq Core, Pro oder Elite Nutzer:innen die bunq App nutzen, um direkt mit einem/r bunq Mitarbeiter:in zu sprechen.“ Die Hotline läuft als Anruf in der App. Weiterer Beleg https://help.bunq.com/de-de/articles/how-do-i-contact-support."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/bunq/id1021178150",
+            "stand": "02.12.2026",
+            "hinweis": "Apple App Store Österreich, bunq (id1021178150), abgerufen 02.12.2026: Bewertung 4,59826 von 5 bei 575 Bewertungen (iTunes-Lookup country=at und Seitenmarkup „ratingValue“: 4.6), gerundet 4,6 / 5."
+          },
+          "kontowechsel": {
+            "url": "https://help.bunq.com/en/articles/bank-switch-service-what-is-it-and-how-do-i-enable-it",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Hilfeartikel Bank Switch Service, abgerufen 02.12.2026: Der Dienst gilt nur für Kunden mit Wohnsitz in „France, Germany, Ireland or the Netherlands“ und Wechsel „within the same country“; auch bunq.com/de-de/personal/features/switch-service: „verfügbar in Frankreich, Deutschland, Irland und den Niederlanden“. Österreich fehlt."
+          },
+          "ident": {
+            "url": "https://help.bunq.com/en/articles/how-to-open-an-account-in-5-minutes",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Hilfeartikel How do I open a bunq account?, abgerufen 02.12.2026: „You can open a bunq account in just 5 minutes directly from your phone.“ und „Tap Start Verification to verify your identity: scan your ID and take a selfie“. Online-Eröffnung in der App; die AGB V30 nennen Österreich als Tätigkeitsland."
           }
         },
         "finanzPunkte": {
-          "kontofuehrung": -1
+          "kontofuehrung": -1,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 1.5,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 5,
+          "kontowechsel": 0,
+          "app": 2,
+          "ident": 2,
+          "ohneBedingung": 0,
+          "ausland": 0,
+          "abzug": 0
         }
       },
       {
@@ -3125,7 +4024,17 @@ export const OESTERREICH: LandDaten = {
           "zinsfreiAbStart": "gut",
           "keinDispoAbStart": null,
           "karteOhneKredit": "gut",
-          "kontofuehrung": "4,90 €"
+          "kontofuehrung": "4,90 €",
+          "debitkarte": "Virtuelle Debitkarte 1 €, physische Karte 19,90 €",
+          "applePay": true,
+          "abhebungen": "Bis 200 € pro Monat kostenlos (nur Behebungen ab 50 €), darüber und unter 50 € 3 % (mind. 1 €)",
+          "bargeldEinzahlen": "nicht möglich",
+          "auslandAbheben": "Bis 200 € pro Monat 0 € (nur ab 50 €), sonst 3 % (mind. 1 €)",
+          "auslandFremdAbheben": "Bis 200 € pro Monat 0 € (nur ab 50 €), sonst 3 % (mind. 1 €), plus 1 % Wechselkursaufschlag",
+          "auslandFremdZahlen": "1 %",
+          "sepaKostenlos": true,
+          "kundenservice": "Chat",
+          "appIos": "3,3 / 5"
         },
         "quellen": {
           "zinsfreiAbStart": {
@@ -3142,10 +4051,79 @@ export const OESTERREICH: LandDaten = {
             "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-standard.pdf",
             "stand": "02.12.2026",
             "hinweis": "Entgeltinformation Österreich 08.2026: „Kontoführung Monatlich: 4,90 €“. 0 € bei mindestens 3.000 € Guthaben am Monatsletzten oder 1.000 € Karteneinkäufen im Vormonat."
+          },
+          "debitkarte": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-standard.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Vivid Money Standard-Konto, Datum 08.2026: „Ausgabe einer virtuellen Karte 1€“, „Ausgabe einer physischen Karte 19,90€“, „Wartungsgebühr für die erste Karte 0€“. Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4): „Virtual card issuance €1“, „Physical card issuance €19.90“. Auch die virtuelle Debitkarte kostet beim Standard-Konto 1 €, daher nicht kostenlos im Paket."
+          },
+          "applePay": {
+            "url": "https://support.vivid.money/en/articles/8866313-how-do-i-add-my-vivid-card-to-apple-pay-and-apple-wallet",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Hilfecenter, abgerufen 02.12.2026: „You have two easy ways to add your Vivid cards (whether virtual or physical) to Apple Pay: … Tap on the ‚Add to Apple Pay‘ button.“ Google Pay: https://support.vivid.money/en/articles/8460477-how-do-i-add-my-vivid-card-to-google-pay (Stand des Artikels 12.06.2026): „You have two easy ways to add your Vivid cards (whether virtual or physical) to Google Pay: … Tap on the ‚Add to G Pay‘ button.“ Beide Wallets genannt."
+          },
+          "abhebungen": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-standard.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Vivid Money Standard-Konto, Datum 08.2026: „Bargeldbehebung 3 % des Abhebungsbetrags (mindestens 1 €). Das Entgelt fällt an, wenn der einzelne Abhebungsbetrag unter 50 € liegt oder der monatliche Freibetrag von 200 € überschritten wird.“ Kostenlos nur mit Mengengrenze und Mindestbetrag 50 €."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-standard.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Vivid Money Standard-Konto, Datum 08.2026: „Bargeldeinzahlung Dienst nicht verfügbar“."
+          },
+          "auslandAbheben": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fees-for-retail-users-vivid-money-sa.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4), Cash withdrawal with Vivid Card (Standard): „200 € per month can be withdrawn for free at an ATM but only if the amount of withdrawal is no less than €50 … a fee of 3% of the withdrawal amount (but not less than €1)“. Keine Länderunterscheidung, gilt auch im Euro-Ausland; nicht immer 0 €."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fees-for-retail-users-vivid-money-sa.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4): dieselbe Behebungsregel (Freibetrag 200 € pro Monat, ab 50 € je Behebung, sonst 3 %, mind. 1 €) und „FX mark-up over the exchange rate for execution of non-EUR card transactions 1%“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fees-for-retail-users-vivid-money-sa.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4): „FX mark-up over the exchange rate for execution of non-EUR card transactions 1%“ (Standard, Plus und Prime). Aufschlag ist nicht 0 %."
+          },
+          "sepaKostenlos": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-standard.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Vivid Money Standard-Konto, Datum 08.2026: „Überweisung 0€“, „Dauerauftrag 0€“, „Lastschrift 0€“. Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4): „Outgoing bank transfer €0“."
+          },
+          "kundenservice": {
+            "url": "https://vivid.money/en-at/support/",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Support Österreich, abgerufen 02.12.2026: „For a swift response, please contact us in chat.“ Hilfecenter (https://support.vivid.money/en/articles/8675896-how-can-i-contact-vivid-as-a-customer, Stand 16.06.2026): „chat support, accessible 24/7“, dazu WhatsApp und Formular. Ein Telefon-Kundenservice besteht laut Vivid nicht: https://help-business.vivid.money/en/articles/8756844-do-you-provide-call-support-for-our-customers (21.04.2026, Business-Hilfecenter, gilt für alle Vivid-Kunden): „Currently, we're accessible through chats, WhatsApp and emails.“ Nur Chat."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/vivid-business-und-personal/id1504417378",
+            "stand": "02.12.2026",
+            "hinweis": "Apple App Store Österreich, „Vivid Business und Personal“ (Vivid Money GmbH, id1504417378), abgerufen 02.12.2026: Bewertung 3,3 von 5 bei 70 Bewertungen (iTunes-Lookup country=at und Seitenmarkup „ratingValue“: 3.3). Eine gemeinsame App für Privat und Business."
+          },
+          "ident": {
+            "url": "https://vivid.money/de-at/personal-account-for-you/",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money Österreich, Privatkonto-Seite, abgerufen 02.12.2026: „Verifiziere dich, ohne Videoanruf. Die Registrierung läuft komplett online, wann immer du bereit bist.“"
           }
         },
         "finanzPunkte": {
-          "kontofuehrung": 3
+          "kontofuehrung": 3,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 2.5,
+          "kontowechsel": 0,
+          "app": 0.667,
+          "ident": 2,
+          "ohneBedingung": 0,
+          "ausland": 0,
+          "abzug": 0
         }
       },
       {
@@ -3158,7 +4136,17 @@ export const OESTERREICH: LandDaten = {
           "zinsfreiAbStart": "gut",
           "keinDispoAbStart": null,
           "karteOhneKredit": "gut",
-          "kontofuehrung": "6,90 €"
+          "kontofuehrung": "6,90 €",
+          "debitkarte": "Virtuelle Debitkarte 0 € (erste Karte), physische Karte 19,90 €",
+          "applePay": true,
+          "abhebungen": "Bis 500 € pro Monat kostenlos (nur Behebungen ab 50 €), darüber und unter 50 € 3 % (mind. 1 €)",
+          "bargeldEinzahlen": "nicht möglich",
+          "auslandAbheben": "Bis 500 € pro Monat 0 € (nur ab 50 €), sonst 3 % (mind. 1 €)",
+          "auslandFremdAbheben": "Bis 500 € pro Monat 0 € (nur ab 50 €), sonst 3 % (mind. 1 €), plus 1 % Wechselkursaufschlag",
+          "auslandFremdZahlen": "1 %",
+          "sepaKostenlos": true,
+          "kundenservice": "Chat",
+          "appIos": "3,3 / 5"
         },
         "quellen": {
           "zinsfreiAbStart": {
@@ -3175,10 +4163,79 @@ export const OESTERREICH: LandDaten = {
             "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-plus.pdf",
             "stand": "02.12.2026",
             "hinweis": "Entgeltinformation Österreich 08.2026: „Kontoführung Monatlich: 6,90 €“. Jährliche Gesamtentgelte 82,80 €."
+          },
+          "debitkarte": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-plus.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Vivid Money Plus-Konto, Datum 08.2026: „Ausgabe einer virtuellen Karte (erste Karte) 0€“, „Ausgabe einer physischen Karte 19,90€“, „Wartungsgebühr für die erste Karte 0€“; im Paket: „Ausstellung der ersten virtuellen Karte“. Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4): „Virtual card issuance … €0 for the first card, €1 for each additional card“, „Physical card issuance €19.90“. Die erste virtuelle Debitkarte ist kostenlos im Paket, die physische kostet 19,90 € plus Versand."
+          },
+          "applePay": {
+            "url": "https://support.vivid.money/en/articles/8866313-how-do-i-add-my-vivid-card-to-apple-pay-and-apple-wallet",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Hilfecenter, abgerufen 02.12.2026: „You have two easy ways to add your Vivid cards (whether virtual or physical) to Apple Pay: … Tap on the ‚Add to Apple Pay‘ button.“ Google Pay: https://support.vivid.money/en/articles/8460477-how-do-i-add-my-vivid-card-to-google-pay (Stand des Artikels 12.06.2026): „You have two easy ways to add your Vivid cards (whether virtual or physical) to Google Pay: … Tap on the ‚Add to G Pay‘ button.“ Beide Wallets genannt."
+          },
+          "abhebungen": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-plus.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Vivid Money Plus-Konto, Datum 08.2026: „Bargeldbehebung 3 % des Abhebungsbetrags (mindestens 1 €). Das Entgelt fällt an, wenn der einzelne Abhebungsbetrag unter 50 € liegt oder der monatliche Freibetrag von 500 € überschritten wird.“ Kostenlos nur mit Mengengrenze und Mindestbetrag 50 €."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-plus.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Vivid Money Plus-Konto, Datum 08.2026: „Bargeldeinzahlung Dienst nicht verfügbar“."
+          },
+          "auslandAbheben": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fees-for-retail-users-vivid-money-sa.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4), Cash withdrawal with Vivid Card (Plus): „500 € per month can be withdrawn for free at an ATM but only if the amount of withdrawal is no less than €50 … a fee of 3% of the withdrawal amount (but not less than €1)“. Keine Länderunterscheidung, gilt auch im Euro-Ausland; nicht immer 0 €."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fees-for-retail-users-vivid-money-sa.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4): dieselbe Behebungsregel (Freibetrag 500 € pro Monat, ab 50 € je Behebung, sonst 3 %, mind. 1 €) und „FX mark-up over the exchange rate for execution of non-EUR card transactions 1%“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fees-for-retail-users-vivid-money-sa.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4): „FX mark-up over the exchange rate for execution of non-EUR card transactions 1%“ (Standard, Plus und Prime). Aufschlag ist nicht 0 %."
+          },
+          "sepaKostenlos": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-plus.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Vivid Money Plus-Konto, Datum 08.2026: „Überweisung 0€“, „Dauerauftrag 0€“, „Lastschrift 0€“. Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4): „Outgoing bank transfer €0“."
+          },
+          "kundenservice": {
+            "url": "https://vivid.money/en-at/support/",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Support Österreich, abgerufen 02.12.2026: „For a swift response, please contact us in chat.“ Hilfecenter (https://support.vivid.money/en/articles/8675896-how-can-i-contact-vivid-as-a-customer, Stand 16.06.2026): „chat support, accessible 24/7“, dazu WhatsApp und Formular. Ein Telefon-Kundenservice besteht laut Vivid nicht: https://help-business.vivid.money/en/articles/8756844-do-you-provide-call-support-for-our-customers (21.04.2026, Business-Hilfecenter, gilt für alle Vivid-Kunden): „Currently, we're accessible through chats, WhatsApp and emails.“ Nur Chat."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/vivid-business-und-personal/id1504417378",
+            "stand": "02.12.2026",
+            "hinweis": "Apple App Store Österreich, „Vivid Business und Personal“ (Vivid Money GmbH, id1504417378), abgerufen 02.12.2026: Bewertung 3,3 von 5 bei 70 Bewertungen (iTunes-Lookup country=at und Seitenmarkup „ratingValue“: 3.3). Eine gemeinsame App für Privat und Business."
+          },
+          "ident": {
+            "url": "https://vivid.money/de-at/personal-account-for-you/",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money Österreich, Privatkonto-Seite, abgerufen 02.12.2026: „Verifiziere dich, ohne Videoanruf. Die Registrierung läuft komplett online, wann immer du bereit bist.“"
           }
         },
         "finanzPunkte": {
-          "kontofuehrung": 0
+          "kontofuehrung": 0,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 2.5,
+          "kontowechsel": 0,
+          "app": 0.667,
+          "ident": 2,
+          "ohneBedingung": 0,
+          "ausland": 0,
+          "abzug": 0
         }
       },
       {
@@ -3191,7 +4248,17 @@ export const OESTERREICH: LandDaten = {
           "zinsfreiAbStart": "gut",
           "keinDispoAbStart": null,
           "karteOhneKredit": "gut",
-          "kontofuehrung": "9,90 €"
+          "kontofuehrung": "9,90 €",
+          "debitkarte": "Virtuelle Debitkarte 0 € (erste Karte), physische Karte 19,90 €",
+          "applePay": true,
+          "abhebungen": "Bis 1.000 € pro Monat kostenlos (nur Behebungen ab 50 €), darüber und unter 50 € 3 % (mind. 1 €)",
+          "bargeldEinzahlen": "nicht möglich",
+          "auslandAbheben": "Bis 1.000 € pro Monat 0 € (nur ab 50 €), sonst 3 % (mind. 1 €)",
+          "auslandFremdAbheben": "Bis 1.000 € pro Monat 0 € (nur ab 50 €), sonst 3 % (mind. 1 €), plus 1 % Wechselkursaufschlag",
+          "auslandFremdZahlen": "1 %",
+          "sepaKostenlos": true,
+          "kundenservice": "Chat",
+          "appIos": "3,3 / 5"
         },
         "quellen": {
           "zinsfreiAbStart": {
@@ -3208,10 +4275,79 @@ export const OESTERREICH: LandDaten = {
             "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-prime.pdf",
             "stand": "02.12.2026",
             "hinweis": "Entgeltinformation Österreich 08.2026: „Kontoführung Monatlich: 9,90 €“. Jährliche Gesamtentgelte 118,80 €."
+          },
+          "debitkarte": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-prime.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Vivid Money Prime-Konto, Datum 08.2026: „Ausgabe einer virtuellen Karte (erste Karte) 0€“, „Ausgabe einer physischen Karte 19,90€“, „Wartungsgebühr für die erste Karte 0€“; im Paket: „Ausstellung der ersten virtuellen Karte“. Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4): „Virtual card issuance … €0 for the first card, €1 for each additional card“, „Physical card issuance €19.90“. Die erste virtuelle Debitkarte ist kostenlos im Paket, die physische kostet 19,90 € plus Versand."
+          },
+          "applePay": {
+            "url": "https://support.vivid.money/en/articles/8866313-how-do-i-add-my-vivid-card-to-apple-pay-and-apple-wallet",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Hilfecenter, abgerufen 02.12.2026: „You have two easy ways to add your Vivid cards (whether virtual or physical) to Apple Pay: … Tap on the ‚Add to Apple Pay‘ button.“ Google Pay: https://support.vivid.money/en/articles/8460477-how-do-i-add-my-vivid-card-to-google-pay (Stand des Artikels 12.06.2026): „You have two easy ways to add your Vivid cards (whether virtual or physical) to Google Pay: … Tap on the ‚Add to G Pay‘ button.“ Beide Wallets genannt."
+          },
+          "abhebungen": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-prime.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Vivid Money Prime-Konto, Datum 08.2026: „Bargeldbehebung 3 % des Abhebungsbetrags (mindestens 1 €). Das Entgelt fällt an, wenn der einzelne Abhebungsbetrag unter 50 € liegt oder der monatliche Freibetrag von 1000 € überschritten wird.“ Kostenlos nur mit Mengengrenze und Mindestbetrag 50 €."
+          },
+          "bargeldEinzahlen": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-prime.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Vivid Money Prime-Konto, Datum 08.2026: „Bargeldeinzahlung Dienst nicht verfügbar“."
+          },
+          "auslandAbheben": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fees-for-retail-users-vivid-money-sa.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4), Cash withdrawal with Vivid Card (Prime): „1,000 € per month can be withdrawn for free at an ATM but only if the amount of withdrawal is no less than €50 … a fee of 3% of the withdrawal amount (but not less than €1)“. Keine Länderunterscheidung, gilt auch im Euro-Ausland; nicht immer 0 €."
+          },
+          "auslandFremdAbheben": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fees-for-retail-users-vivid-money-sa.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4): dieselbe Behebungsregel (Freibetrag 1.000 € pro Monat, ab 50 € je Behebung, sonst 3 %, mind. 1 €) und „FX mark-up over the exchange rate for execution of non-EUR card transactions 1%“."
+          },
+          "auslandFremdZahlen": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fees-for-retail-users-vivid-money-sa.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4): „FX mark-up over the exchange rate for execution of non-EUR card transactions 1%“ (Standard, Plus und Prime). Aufschlag ist nicht 0 %."
+          },
+          "sepaKostenlos": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-prime.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Vivid Money Prime-Konto, Datum 08.2026: „Überweisung 0€“, „Dauerauftrag 0€“, „Lastschrift 0€“. Vivid Money S.A., Schedule 2 „Our Fees for Retail Users“ (deutsche Landesfassung Österreich, Effective date 18 August 2026, v.4): „Outgoing bank transfer €0“."
+          },
+          "kundenservice": {
+            "url": "https://vivid.money/en-at/support/",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Support Österreich, abgerufen 02.12.2026: „For a swift response, please contact us in chat.“ Hilfecenter (https://support.vivid.money/en/articles/8675896-how-can-i-contact-vivid-as-a-customer, Stand 16.06.2026): „chat support, accessible 24/7“, dazu WhatsApp und Formular. Ein Telefon-Kundenservice besteht laut Vivid nicht: https://help-business.vivid.money/en/articles/8756844-do-you-provide-call-support-for-our-customers (21.04.2026, Business-Hilfecenter, gilt für alle Vivid-Kunden): „Currently, we're accessible through chats, WhatsApp and emails.“ Nur Chat."
+          },
+          "appIos": {
+            "url": "https://apps.apple.com/at/app/vivid-business-und-personal/id1504417378",
+            "stand": "02.12.2026",
+            "hinweis": "Apple App Store Österreich, „Vivid Business und Personal“ (Vivid Money GmbH, id1504417378), abgerufen 02.12.2026: Bewertung 3,3 von 5 bei 70 Bewertungen (iTunes-Lookup country=at und Seitenmarkup „ratingValue“: 3.3). Eine gemeinsame App für Privat und Business."
+          },
+          "ident": {
+            "url": "https://vivid.money/de-at/personal-account-for-you/",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money Österreich, Privatkonto-Seite, abgerufen 02.12.2026: „Verifiziere dich, ohne Videoanruf. Die Registrierung läuft komplett online, wann immer du bereit bist.“"
           }
         },
         "finanzPunkte": {
-          "kontofuehrung": 0
+          "kontofuehrung": 0,
+          "bankkarte": 10,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 2.5,
+          "einzahlen": 0,
+          "mobilesBezahlen": 8,
+          "sepa": 10,
+          "support": 2.5,
+          "kontowechsel": 0,
+          "app": 0.667,
+          "ident": 2,
+          "ohneBedingung": 0,
+          "ausland": 0,
+          "abzug": 0
         }
       }
     ],
