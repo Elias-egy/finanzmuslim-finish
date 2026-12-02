@@ -5,7 +5,7 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 // SEO81 (25.11.2026, data/seo/LINKS.md „Ankertexte ohne Suchwort“): Textlinks in den Blogbeiträgen auf Depot-, Girokonto-
 // und Gold-Vergleich tragen das Suchwort der Zielseite, nicht „Zum Depot-Vergleich“ oder „Der passende Vergleich“.
-const seiten = import.meta.glob(["./wissen/*.tsx", "./blog/HalalEtf.tsx"], { eager: true }) as Record<
+const seiten = import.meta.glob(["./wissen/*.tsx", "./blog/HalalEtf.tsx", "./blog/IslamischeBank.tsx"], { eager: true }) as Record<
   string,
   { default: React.ComponentType }
 >;
@@ -25,7 +25,7 @@ describe("Ankertexte der Vergleichs-Links in den Beiträgen", () => {
   });
   afterAll(() => vi.unstubAllGlobals());
 
-  it("kein Beitrag nennt die alten Ankertexte (außer den Knöpfen und den Eintrags-Links in /blog/halal-etf)", () => {
+  it("kein Beitrag nennt die alten Ankertexte (außer dem Schluss-Knopf in /blog/halal-etf)", () => {
     expect(Object.keys(seiten).length).toBeGreaterThan(20);
     for (const [pfad, m] of Object.entries(seiten)) {
       const Seite = m.default;
@@ -35,25 +35,18 @@ describe("Ankertexte der Vergleichs-Links in den Beiträgen", () => {
         </MemoryRouter>,
       );
       const links = [...container.querySelectorAll("a")].filter((a) => ZIELE.includes(a.getAttribute("href") ?? ""));
-      // Muster (SEO99): In /blog/halal-etf trägt jeder ETF-Eintrag am Ende einen schmalen Link „Zum Depot-Vergleich →“ (data-aufruf="eintrag-depot-vergleich").
-      // Das ist ein Knopf-Link wie bei Base44 („Learn more“), kein Fließtext-Link: genau einer je Eintrag, nicht mehr.
+      // Seit SEO100 (Prüfliste B15): die Einträge in /blog/halal-etf tragen wie bei Base44 keinen Link zum Depot-Vergleich mehr (vorher
+      // „Zum Depot-Vergleich →“, data-aufruf="eintrag-depot-vergleich"). Nirgends gibt es diese Eintrags-Links.
       const istEintragsLink = (a: Element) => a.getAttribute("data-aufruf") === "eintrag-depot-vergleich";
-      const eintragsLinks = links.filter(istEintragsLink);
-      const alte = links
-        .filter((a) => !istEintragsLink(a))
-        .map((a) => (a.textContent ?? "").trim())
-        .filter((t) => ALT.test(t));
-      if (pfad.endsWith("HalalEtf.tsx")) {
-        const eintraege = container.querySelectorAll("article").length;
-        expect(eintraege, `${pfad}: keine ETF-Einträge gefunden`).toBeGreaterThan(0);
-        expect(eintragsLinks.length, `${pfad}: Eintrags-Links müssen eins zu eins zu den ETF-Einträgen passen`).toBe(eintraege);
-        eintragsLinks.forEach((a) => expect((a.textContent ?? "").trim()).toBe("Zum Depot-Vergleich →"));
-      } else {
-        expect(eintragsLinks.length, `${pfad}: Eintrags-Links gibt es nur in /blog/halal-etf`).toBe(0);
+      expect(links.filter(istEintragsLink).length, `${pfad}: Eintrags-Links gibt es nicht mehr`).toBe(0);
+      const alte = links.map((a) => (a.textContent ?? "").trim()).filter((t) => ALT.test(t));
+      const istBestenliste = pfad.endsWith("HalalEtf.tsx") || pfad.endsWith("IslamischeBank.tsx");
+      if (istBestenliste) {
+        expect(container.querySelectorAll("article").length, `${pfad}: keine ETF-Einträge gefunden`).toBeGreaterThan(0);
       }
-      // Erlaubt ist in /blog/halal-etf ein Knopf mit dem alten Text: der Schluss-Aufruf. Die Seitenkarte (R2) führt seit SEO99-13 auf die
-      // Top-3-Seite und trägt einen eigenen Text. Sonst kein alter Ankertext.
-      const erlaubt = pfad.endsWith("HalalEtf.tsx") ? 1 : 0;
+      // Erlaubt ist in /blog/halal-etf ein Knopf mit dem alten Text: der Schluss-Aufruf („Zum Depot-Vergleich für Muslime“). Der Aufruf C3
+      // und die Karte links führen auf die Top-3-Seite. Sonst kein alter Ankertext.
+      const erlaubt = istBestenliste ? 1 : 0;
       expect(alte.length, `${pfad}: ${alte.join(" | ")}`).toBe(erlaubt);
       cleanup();
     }

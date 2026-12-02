@@ -11,6 +11,7 @@ const datei = (slug: string) => {
   if (slug === "halal-etfs") return "src/pages/blog/HalalEtf.tsx";
   if (slug === "trade-republic-alternative") return "src/pages/blog/TradeRepublicAlternative.tsx";
   if (slug === "scalable-capital-vs-trade-republic") return "src/pages/blog/ScalableVsTradeRepublic.tsx";
+  if (slug === "islamische-bank") return "src/pages/blog/IslamischeBank.tsx";
   return `src/pages/wissen/${name}.tsx`;
 };
 

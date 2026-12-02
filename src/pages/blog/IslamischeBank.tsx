@@ -1,0 +1,597 @@
+import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
+import Seo from "@/components/Seo";
+import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
+import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
+import {
+  Base44Aufruf,
+  Base44Eintrag,
+  Base44Inhalt,
+  Base44Kopf,
+  Base44Liste,
+  Base44Schluss,
+  Base44Seite,
+  Base44Titelbild,
+  WerbungEtikett,
+  fragenOhneEtikett,
+  type EintragFoto,
+  type InhaltEintrag,
+} from "@/components/blog/bestenlisteBase44";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { giroAnzahl, giroTop3 } from "@/data/giroRatgeber";
+
+/**
+ * „Islamische Bank in Deutschland 2026: KT Bank und 6 Konten ohne Zinsen“, Bau SEO100 am 03.12.2026: die zweite Bestenliste eins zu eins nach
+ * base44.com/guides/best-ai-website-builders (Prüfliste B1 bis B24 in ~/.claude/handoffs/seo100-setup/pruefliste-bestenliste-base44.md),
+ * gleicher Aufbau und gleiche Bausteine wie /blog/halal-etf (bestenlisteBase44.tsx). Oberste Regel (Elias SEO99-18): „Entweder machst du
+ * die da nach dem Beispiel oder gar nicht. Mach keine eigenen Sachen.“ Was Base44 an einer Stelle nicht hat, hat der Beitrag dort nicht.
+ *
+ * Text und Quellen: ~/.claude/handoffs/seo100-setup/text-islamische-bank.md (Quellen-Spalte dort). Entscheidungen der Hauptsitzung gehen dem Text
+ * vor: Titel ohne „besten“, an Stelle 01 die KT Bank (die einzige Bank im Girokonto-Vergleich mit Islamic-Konto, kein Rang, ihr Platz im
+ * Vergleich wird nicht genannt), danach die sechs Konten in der Reihenfolge des Girokonto-Vergleichs; Liste und Tabelle gleich geordnet.
+ * Halal-Sätze stehen nicht an den Banken: Es steht nur, was die Bank oder unsere Daten zu Zinsen, Dispo und Karte sagen.
+ */
+
+const PFAD = "/blog/islamische-bank";
+const URL_VOLL = `${SITE}${PFAD}`;
+const GIRO = "/vergleich/girokonto";
+const DEPOT = "/vergleich/depot";
+
+/** Die Top 3 des Girokonto-Vergleichs in dessen Reihenfolge, für die Logos im Block und im Schluss (Ziel ist der Girokonto-Vergleich, nicht die Depot-Top-3). */
+const GIRO_LOGOS = giroTop3.map(({ id, name, domain }) => ({ id, name, domain }));
+
+type Konto = {
+  id: string;
+  name: string;
+  /** Dateiname des Fotos ohne Endung; `seite` sagt, was darauf zu sehen ist. */
+  datei: string | null;
+  seite?: "Girokonto-Seite";
+};
+
+/** Reihenfolge: KT Bank zuerst, danach die sechs aus dem Girokonto-Vergleich (Hauptsitzung SEO100). */
+const KONTEN: Konto[] = [
+  { id: "kt-bank", name: "KT Bank", datei: "kt-bank" },
+  { id: "norisbank", name: "Norisbank", datei: "norisbank" },
+  { id: "bbbank", name: "BBBank", datei: "bbbank-girokonto", seite: "Girokonto-Seite" },
+  { id: "consorsbank", name: "Consorsbank", datei: null },
+  { id: "trade-republic", name: "Trade Republic", datei: "trade-republic" },
+  { id: "dkb", name: "DKB", datei: "dkb-girokonto", seite: "Girokonto-Seite" },
+  { id: "revolut", name: "Revolut", datei: "revolut-girokonto", seite: "Girokonto-Seite" },
+];
+const ANDERE = KONTEN.length - 1;
+
+/** Title-Tag unter 60 Zeichen, gleicher Anfang wie die H1. */
+export const TITLE_TAG = `Islamische Bank in Deutschland 2026: KT Bank und ${ANDERE} Konten`;
+export const TITEL = `Islamische Bank in Deutschland 2026: KT Bank und ${ANDERE} Konten ohne Zinsen`;
+export const META =
+  "Islamische Bank in Deutschland: die KT Bank und 6 Girokonten, die du ohne Zinsen und ohne Dispo nutzen kannst. Kosten, Karte und Bargeld im ganzen Überblick.";
+const VEROEFFENTLICHT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
+const AKTUALISIERT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
+const RECHTSHINWEIS =
+  "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Bankberatung. Die Reihenfolge der sechs Konten folgt dem Girokonto-Vergleich von finanzmuslim und ersetzt keine Prüfung deiner eigenen Lage. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben.";
+
+const H = {
+  verglichen: { id: "so-haben-wir-verglichen", text: "So haben wir verglichen" },
+  kurz: { id: "kurz-gesagt", text: `Kurz gesagt: die ${KONTEN.length} Konten ohne Zinsen` },
+  tabelle: { id: "vergleichstabelle", text: "Vergleichstabelle" },
+  liste: { id: "die-konten-ohne-zinsen", text: `Die ${KONTEN.length} Konten ohne Zinsen` },
+  weitere: { id: "weitere-konten-ohne-zinsen", text: "Weitere Konten ohne Zinsen" },
+  welches: { id: "welches-konto-passt", text: "Welches Konto passt zu dir?" },
+  ausmacht: { id: "was-macht-ein-gutes-konto-aus", text: "Was ein gutes Konto für Muslime ausmacht" },
+  merkmale: { id: "worauf-es-ankommt", text: "Worauf es ankommt" },
+  was: { id: "was-ist-eine-islamische-bank", text: "Was ist eine islamische Bank?" },
+  fragen: { id: "haeufige-fragen", text: "Häufige Fragen zur islamischen Bank" },
+} as const;
+
+/**
+ * Inhaltsverzeichnis: alle H2 und zwei H3 (Tabelle, Worauf es ankommt). Die sieben Einträge (H3) stehen nicht drin, sie haben die
+ * nummerierte Liste unter „Die 7 Konten ohne Zinsen“ als Sprungliste; sonst passt das Verzeichnis bei 1440 × 779 nicht ganz in den Bildschirm (B17).
+ */
+const INHALT: InhaltEintrag[] = [
+  { id: H.verglichen.id, titel: H.verglichen.text },
+  { id: H.kurz.id, titel: H.kurz.text },
+  { id: H.tabelle.id, titel: H.tabelle.text, tief: true },
+  { id: H.liste.id, titel: H.liste.text },
+  { id: H.weitere.id, titel: H.weitere.text },
+  { id: H.welches.id, titel: H.welches.text },
+  { id: H.ausmacht.id, titel: H.ausmacht.text },
+  { id: H.merkmale.id, titel: H.merkmale.text, tief: true },
+  { id: H.was.id, titel: H.was.text },
+  { id: H.fragen.id, titel: H.fragen.text },
+];
+
+/* ------------------------------------------------------------------ */
+/* Fragen                                                              */
+/* ------------------------------------------------------------------ */
+
+const FRAGEN: Frage[] = [
+  {
+    frage: "Gibt es eine islamische Bank in Deutschland?",
+    antwort: [
+      "Ja. Die KT Bank nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet. Sie hat ein Girokonto für 0 € ohne Zinsen und ohne Dispo.",
+      <>
+        Daneben kannst du viele normale Girokonten ohne Zinsen nutzen. Du findest sie unter <TL to={GIRO}>{ANKER_VERGLEICH[GIRO]}</TL>. <WerbungEtikett />
+      </>,
+    ],
+  },
+  {
+    frage: "Ist die KT Bank seriös?",
+    antwort: [
+      "Die KT Bank AG sitzt in Frankfurt und gehört zur Kuveyt Türk Beteiligungsbank, deren Hauptgesellschafter das Kuwait Finance House ist.",
+      "Ihre Produkte lässt sie von einem eigenen Ethikrat aus Islamgelehrten prüfen. Die Gutachten dazu stehen auf ihrer Seite.",
+    ],
+  },
+  {
+    frage: "Kann ich die KT Bank als Hauptkonto nutzen?",
+    antwort: [
+      "Ja, aber mit Einschränkungen im Alltag. Bargeld einzahlen geht nicht, Geld kommt nur per Überweisung aufs Konto. Die Karte kostet 30 € im Jahr.",
+      "Die KT Bank schreibt selbst, dass du ihr Konto kostenlos als Zweitkonto führen kannst. Für die meisten ist das der realistische Weg.",
+    ],
+  },
+  {
+    frage: "Muss ich das Tagesgeld nutzen, das mit dem Konto kommt?",
+    antwort: [
+      "Nein. Manche Banken legen mit dem Girokonto ein Tagesgeld an, etwa die Norisbank.",
+      "Zinsen gibt es nur auf Geld, das du dort einzahlst. Zahl dort nichts ein.",
+    ],
+  },
+  {
+    frage: "Gibt es bei der KT Bank eine Finanzierung ohne Zinsen?",
+    antwort: [
+      "Die KT Bank bietet Finanzierungen für Haus, Auto und Konsum an, nach eigener Angabe über Kauf und Weiterverkauf statt über Zinsen.",
+      <>
+        Wie Gelehrte in Deutschland das einordnen, liest du unter <TL to="/blog/haus-kaufen-ohne-zinsen">Haus kaufen ohne Zinsen</TL>,{" "}
+        <TL to="/blog/auto-kaufen-ohne-zinsen-halal">Auto kaufen ohne Zinsen</TL> und <TL to="/blog/halal-kredit">Halal Kredit</TL>.
+      </>,
+    ],
+  },
+  {
+    frage: "Wo lege ich Geld an, wenn das Konto keine Zinsen bringt?",
+    antwort: [
+      <>
+        Dein Girokonto ist zum Bezahlen da. Vermehren kannst du dein Geld zum Beispiel mit einem <TL to="/blog/halal-etf">Halal ETF</TL> in einem Depot oder
+        mit Gold, siehe <TL to="/blog/halal-gold-kaufen">Gold kaufen halal</TL>.
+      </>,
+      <>
+        Welches Depot zu dir passt, zeigt dir <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. <WerbungEtikett />
+      </>,
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Schema als ein @graph                                               */
+/* ------------------------------------------------------------------ */
+
+const graph = () => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": `${URL_VOLL}#beitrag`,
+      headline: TITEL,
+      description: META,
+      mainEntityOfPage: URL_VOLL,
+      url: URL_VOLL,
+      author: { "@id": `${SITE}/ueber-mich#elias` },
+      publisher: { "@id": `${SITE}/#organization` },
+      isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "finanzmuslim Blog", url: `${SITE}/blog` },
+      datePublished: VEROEFFENTLICHT.iso,
+      dateModified: AKTUALISIERT.iso,
+      inLanguage: "de-DE",
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${URL_VOLL}#liste`,
+      name: "Islamische Bank und Konten ohne Zinsen 2026",
+      numberOfItems: KONTEN.length,
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      itemListElement: KONTEN.map((k, i) => ({ "@type": "ListItem", position: i + 1, name: k.name, url: `${URL_VOLL}#${k.id}` })),
+    },
+    faqSchema(fragenOhneEtikett(FRAGEN), URL_VOLL),
+    // Dieselben Stufen wie der Pfad über dem Titel: „Blog / Titel“ (B1, keine Rubrik).
+    brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
+    {
+      "@type": "Person",
+      "@id": `${SITE}/ueber-mich#elias`,
+      name: "Elias El-Gendy",
+      jobTitle: "Gründer von finanzmuslim",
+      description: BIO,
+      url: `${SITE}/ueber-mich`,
+      image: `${SITE}/elias-el-gendy.webp`,
+      email: "elias@finanzmuslim.com",
+      worksFor: { "@id": `${SITE}/#organization` },
+      knowsAbout: ["Halal Investieren", "Islamic Finance", "Islamic Banking", "Girokonto", "Riba"],
+      sameAs: PROFILE,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE}/#organization`,
+      name: "finanzmuslim",
+      url: SITE,
+      logo: `${SITE}/apple-touch-icon.png`,
+      description: "Bildung für islamkonformes (halal) Investieren: Guides, Rechner und Kriterien-Checks für Muslime in Deutschland.",
+      founder: { "@id": `${SITE}/ueber-mich#elias` },
+      contactPoint: { "@type": "ContactPoint", email: "elias@finanzmuslim.com", contactType: "customer support" },
+      sameAs: [INSTAGRAM, "https://www.tiktok.com/@finanz.muslim", YOUTUBE, LINKEDIN_FIRMA],
+    },
+  ],
+});
+
+/* ------------------------------------------------------------------ */
+/* Einträge                                                            */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Echte Bildschirmfotos, unverändert, nichts bearbeitet, keine Unterzeile (Base44 hat keine, Elias SEO99-18). Wo die Startseite der Bank mit
+ * Zinsen oder Krediten wirbt (Norisbank, BBBank, DKB, Revolut), steht die Girokonto-Seite der Bank (Elias' Chrome am 03.12.2026, 1440 × 721,
+ * kein Cookie-Banner sichtbar). Die Girokonto-Seite der Norisbank wirbt ebenso groß mit „2,5 % p.a. aufs Tagesgeld“: dort bleibt das Foto der
+ * Startseite (02.12.2026, 1456 × 818). Trade Republic und KT Bank: Startseite (02.12.2026, 1456 × 818, Cookies nur notwendige).
+ * Consorsbank: FOTO fehlt, https://www.consorsbank.de/ (in der Chrome-Erweiterung gesperrt); der Eintrag bleibt ohne Foto, bis es da ist.
+ */
+const fotoVon = (k: Konto): EintragFoto | null =>
+  k.datei
+    ? {
+        src: `/blog/islamische-bank/${k.datei}.jpg`,
+        alt: `Bildschirmfoto der ${k.seite ? "Girokonto-Seite" : "Startseite"} der ${k.name}`,
+        breite: k.seite ? 1440 : 1456,
+        hoehe: k.seite ? 721 : 818,
+      }
+    : null;
+
+type EintragsText = { absaetze: ReactNode[]; passtZu: string; punkte: string[]; kosten: string };
+
+const TEXTE: Record<string, EintragsText> = {
+  "kt-bank": {
+    absaetze: [
+      <>
+        Die KT Bank nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet. Sie verzichtet nach eigener
+        Angabe auf Zinsen (<TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>), ihre Produkte prüft ein Ethikrat aus Islamgelehrten. Bei uns ist ihr Konto
+        als Islamic-Konto gekennzeichnet.
+      </>,
+      "Das Girokonto kostet 0 €, ohne Mindesteingang und ohne Dispo. Im Alltag gilt: Geld kommt nur per Überweisung aufs Konto, Apple Pay und Google Pay nennt die Bank nicht. Für die meisten ist sie ein Zweitkonto. Ob sie mehr wird, entscheidest du, inshallah.",
+    ],
+    passtZu: "dir, wenn dein Geld bei einer islamischen Bank liegen soll, meist als Zweitkonto.",
+    punkte: [
+      "Islamic-Konto: keine Zinsen und kein Dispo",
+      "Virtuelle Mastercard 0 €, die Karte zum Anfassen 30 € im Jahr",
+      "3 × im Monat weltweit kostenlos abheben, dazu an über 2.500 Euronet-Automaten",
+      "Konto auch in Dollar, Lira, Riyal und weiteren Währungen",
+    ],
+    kosten: "0 € im Monat für das Konto, die Mastercard als Karte 30 € im Jahr.",
+  },
+  norisbank: {
+    absaetze: [
+      <>
+        Die Norisbank liegt in unserem Vergleich vorn. Das Top-Girokonto selbst zahlt keine Zinsen, und nach der Eröffnung wird dir kein Dispo
+        eingeräumt.
+      </>,
+      "Mit dem Konto legt die Bank ein Top-Zinskonto an, ein eigenes Tagesgeld. Zinsen gibt es nur dort. Zahl dort nichts ein, dann bleibt es leer. Bargeld zahlst du kostenlos an Automaten der Deutschen Bank mit Einzahlfunktion ein.",
+    ],
+    passtZu: "deinem Hauptkonto mit Gehalt, auch wenn du Bargeld einzahlen willst.",
+    punkte: [
+      "Girocard und Mastercard Debitkarte kosten 0 €",
+      "Bargeld abheben ohne Grenze kostenlos",
+      "Apple Pay oder Google Pay",
+      "Im Ausland kosten Abheben und Bezahlen nichts",
+    ],
+    kosten: "0 € im Monat ab 500 € Geldeingang oder unter 30, sonst 3,90 €.",
+  },
+  bbbank: {
+    absaetze: [
+      "Beim BetterSmart Konto der BBBank wird dein Guthaben nicht verzinst. Du musst nichts einstellen, und nach der Eröffnung wird dir kein Dispo eingeräumt.",
+      "Die BBBank hat Filialen. Dort zahlst du Bargeld kostenlos ein, an anderer Stelle nicht. Kostenlos ist das Konto unter 30 oder ab 1.000 € Geldeingang, beides mit e-Postfach.",
+    ],
+    passtZu: "dir, wenn du eine Filiale in der Nähe willst.",
+    punkte: [
+      "Girocard und Visa Debitkarte kosten 0 €",
+      "Bargeld abheben ohne Grenze kostenlos",
+      "Apple Pay oder Google Pay",
+      "Im Ausland kosten Abheben und Bezahlen nichts",
+    ],
+    kosten: "0 € im Monat unter 30 oder ab 1.000 € Geldeingang, jeweils mit e-Postfach, sonst 4,95 €.",
+  },
+  consorsbank: {
+    absaetze: [
+      "Bei der Consorsbank wird dein Guthaben auf dem Girokonto nicht verzinst. Du musst nichts einstellen, und nach der Eröffnung wird dir kein Dispo eingeräumt.",
+      "Kostenlos ist das Konto ab 700 € Geldeingang oder bis zu deinem 31. Geburtstag. Bargeld einzahlen geht nicht, abheben dafür ohne Grenze.",
+    ],
+    passtZu: "dir, wenn du unter 31 bist oder ab 700 € Gehalt bekommst.",
+    punkte: [
+      "Girocard und Visa Debitkarte kosten 0 €",
+      "Bargeld abheben ohne Grenze kostenlos",
+      "Apple Pay oder Google Pay",
+      "Im Ausland kosten Abheben und Bezahlen nichts",
+    ],
+    kosten: "0 € im Monat ab 700 € Geldeingang oder unter 31, sonst 4 €.",
+  },
+  "trade-republic": {
+    absaetze: [
+      "Trade Republic zahlt Zinsen auf dein Cash erst, wenn du die Zinsfunktion in der App einschaltest. Lass sie aus. Einen Dispo gibt es bei Trade Republic gar nicht.",
+      <>
+        Die Kontoführung kostet 0 €, ohne Mindesteingang und ohne Altersgrenze. Eine Girocard gibt es nicht, du zahlst mit der Visa Debitkarte. Wer ein
+        Depot sucht, findet hier die <TL to="/blog/trade-republic-alternative">Trade Republic Alternative</TL> und den Vergleich{" "}
+        <TL to="/blog/scalable-capital-vs-trade-republic">Scalable Capital vs Trade Republic</TL>.
+      </>,
+    ],
+    passtZu: "dir, wenn das Konto ohne jede Bedingung 0 € kosten soll.",
+    punkte: [
+      "Visa Debitkarte für 0 €, keine Girocard",
+      "Bargeld abheben ohne Grenze kostenlos",
+      "Bargeld einzahlen nicht möglich",
+      "Apple Pay oder Google Pay",
+    ],
+    kosten: "0 € im Monat, ohne Bedingung.",
+  },
+  dkb: {
+    absaetze: [
+      "Dein Guthaben auf dem DKB-Girokonto hat 0 % Zinsen. Du musst nichts einstellen. Das Konto startet als reines Guthabenkonto, einen Dispo kannst du laut DKB im Moment gar nicht beantragen.",
+      "Die Visa Debitkarte kostet 0 €, die Girocard 0,99 € im Monat. Bargeld zahlst du gegen 1,5 % im Shop ein. Kostenlos ist das Konto ab 700 € Geldeingang oder unter 28.",
+    ],
+    passtZu: "dir, wenn du mit der Visa Debitkarte zahlst und keine Girocard brauchst.",
+    punkte: [
+      "Visa Debitkarte 0 €, Girocard 0,99 € im Monat",
+      "Bargeld abheben ohne Grenze kostenlos",
+      "Apple Pay oder Google Pay",
+      "Im Ausland kosten Abheben und Bezahlen nichts",
+    ],
+    kosten: "0 € im Monat ab 700 € Geldeingang oder unter 28, sonst 4,50 €.",
+  },
+  revolut: {
+    absaetze: [
+      "Auf dein Guthaben im Hauptkonto zahlt Revolut keine Zinsen. Zinsen gibt es nur im Tagesgeldkonto: Zahl dort nichts ein. Einen Dispo bietet Revolut in Deutschland nicht an.",
+      "Das Standard-Konto kostet 0 €, ohne Bedingung. Mit der Mastercard hebst du 5 × im Monat bis 200 € kostenlos ab. Bargeld einzahlen geht nicht.",
+    ],
+    passtZu: "dir, wenn du alles in der App erledigst.",
+    punkte: [
+      "Mastercard Debitkarte für 0 €, keine Girocard",
+      "5 kostenlose Abhebungen im Monat, bis 200 €",
+      "Apple Pay oder Google Pay",
+      "Im Ausland kosten Abheben und Bezahlen nichts",
+    ],
+    kosten: "0 € im Monat, ohne Bedingung.",
+  },
+};
+
+/** „Passt zu“ in der Liste „Kurz gesagt“: dieselbe Zeile wie im Eintrag, mit „passt zu“ davor. */
+const KURZ: Record<string, string> = {
+  "kt-bank": "passt zu dir, wenn dein Geld bei einer islamischen Bank liegen soll, meist als Zweitkonto",
+  norisbank: "passt zu deinem Hauptkonto mit Gehalt, auch wenn du Bargeld einzahlen willst",
+  bbbank: "passt zu dir, wenn du eine Filiale in der Nähe willst",
+  consorsbank: "passt zu dir, wenn du unter 31 bist oder ab 700 € Gehalt bekommst",
+  "trade-republic": "passt zu dir, wenn das Konto ohne jede Bedingung 0 € kosten soll",
+  dkb: "passt zu dir, wenn du mit der Visa Debitkarte zahlst und keine Girocard brauchst",
+  revolut: "passt zu dir, wenn du alles in der App erledigst",
+};
+
+/** Zeilen der Vergleichstabelle (B12), in derselben Reihenfolge wie die Liste. */
+const TABELLE: Record<string, { passt: string; kosten: string; bargeld: string }> = {
+  "kt-bank": { passt: "Islamische Bank, Zweitkonto", kosten: "0 €", bargeld: "nur per Überweisung" },
+  norisbank: { passt: "Hauptkonto mit Gehalt", kosten: "0 € ab 500 € Geldeingang", bargeld: "kostenlos an Automaten der Deutschen Bank" },
+  bbbank: { passt: "Filiale in der Nähe", kosten: "0 € ab 1.000 € Geldeingang, mit e-Postfach", bargeld: "kostenlos in BBBank-Filialen" },
+  consorsbank: { passt: "Unter 31 oder ab 700 € Gehalt", kosten: "0 € ab 700 € Geldeingang", bargeld: "nicht möglich" },
+  "trade-republic": { passt: "0 € ohne Bedingung", kosten: "0 €", bargeld: "nicht möglich" },
+  dkb: { passt: "Zahlen mit Visa Debitkarte", kosten: "0 € ab 700 € Geldeingang", bargeld: "1,5 % per Cash im Shop" },
+  revolut: { passt: "Alles in der App", kosten: "0 €", bargeld: "nicht möglich" },
+};
+
+/* ------------------------------------------------------------------ */
+/* Seite                                                               */
+/* ------------------------------------------------------------------ */
+
+const IslamischeBank = () => {
+  const links = "underline decoration-primary/40 underline-offset-4 hover:decoration-primary";
+  return (
+    <main className="bg-background">
+      <Seo title={TITLE_TAG} description={META} path={PFAD} jsonLd={graph()} />
+      <Base44Seite
+        kopf={
+          <Base44Kopf
+            titel={TITEL}
+            bild={<Base44Titelbild alt="Titelbild zum Thema islamische Bank" />}
+            veroeffentlicht={VEROEFFENTLICHT}
+            aktualisiert={AKTUALISIERT}
+            url={URL_VOLL}
+          />
+        }
+        inhalt={<Base44Inhalt eintraege={INHALT} karte={{ titel: "Die Top 3 Girokonten für Muslime", knopfText: "Zu den Top 3", ziel: GIRO }} />}
+        schluss={
+          <Base44Schluss
+            titel="Das beste Girokonto für Muslime, ohne Zinsen und ohne Dispo"
+            knopfText="Zum Girokonto-Vergleich für Muslime"
+            ziel={GIRO}
+            logos={GIRO_LOGOS}
+          />
+        }
+        fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
+      >
+        <Fliesstext>
+          <p>
+            <strong>
+              Willst du gleich die Top 3 Girokonten für Muslime sehen?{" "}
+              <Link to={GIRO} className={links}>
+                Zu den Top 3 →
+              </Link>
+            </strong>{" "}
+            <WerbungEtikett />
+          </p>
+          <p>
+            Ein Girokonto hat jeder. Die Frage ist nur, ob deins dir Zinsen zahlt oder einen Dispo einräumt.
+          </p>
+          <p>
+            Die KT Bank ist die einzige Bank in unserem Vergleich mit Islamic-Konto und nennt sich selbst die erste islamische Bank in Deutschland. Hier
+            steht sie als Erste, danach folgen die sechs Konten, die in unserem Vergleich vorn liegen. Alle sieben kannst du ohne Zinsen nutzen.
+          </p>
+          <p>
+            Mehr dazu: <TL to="/blog/girokonto-ohne-zinsen">Girokonto ohne Zinsen</TL> und <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>.
+          </p>
+          <p>
+            <strong>
+              Welches Konto zu dir passt, zeigt dir <TL to={GIRO}>{ANKER_VERGLEICH[GIRO]}</TL> mit allen {giroAnzahl} Konten.
+            </strong>{" "}
+            <WerbungEtikett />
+          </p>
+        </Fliesstext>
+
+        {/* Der eine Aufruf im Text, Fassung C3 (B9, Elias SEO99-16), Ziel ist der Girokonto-Vergleich. */}
+        <Base44Aufruf titel={`Die Top 3 Girokonten für Muslime aus ${giroAnzahl}`} knopfText="Zeig mir die Top 3 Girokonten" ziel={GIRO} logos={GIRO_LOGOS} />
+
+        <section>
+          <H2 id={H.verglichen.id}>{H.verglichen.text}</H2>
+          <Fliesstext>
+            <p>
+              Verglichen habe ich, was du am Konto wirklich merkst. Bekommt dein Guthaben Zinsen? Wird dir ein Dispo eingeräumt? Hat die Karte einen
+              Kredit dran? Und was kostet das Konto im Monat?
+            </p>
+            <p>
+              Die KT Bank steht an erster Stelle, weil sie die einzige Bank mit Islamic-Konto in unserem Vergleich ist. Das ist kein Rang. Danach
+              folgen sechs Konten in der Reihenfolge von <TL to={GIRO}>{ANKER_VERGLEICH[GIRO]}</TL>. <WerbungEtikett /> Dort zählen die Halal-Merkmale fast zur
+              Hälfte, Kosten und Alltag fast zur anderen Hälfte.
+            </p>
+          </Fliesstext>
+        </section>
+
+        <section>
+          <H2 id={H.kurz.id}>{H.kurz.text}</H2>
+          <Fliesstext>
+            <p>Bei allen sieben liegt dein Guthaben ohne Zinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt. Jede Karte kommt ohne Kredit.</p>
+            <p>
+              Die KT Bank arbeitet nach eigener Angabe ganz ohne Zinsen. Die anderen sechs sind ganz normale Banken. Legt eine davon ein Tagesgeld mit
+              an, zahlst du dort einfach nichts ein.
+            </p>
+            <ul data-liste="kurz-ueberblick">
+              {KONTEN.map((k) => (
+                <li key={k.id}>
+                  <a href={`#${k.id}`} className="font-semibold text-foreground hover:text-primary">
+                    {k.name}:
+                  </a>{" "}
+                  {KURZ[k.id]}
+                </li>
+              ))}
+            </ul>
+          </Fliesstext>
+          <H3 id={H.tabelle.id}>{H.tabelle.text}</H3>
+          <div className="[&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]">
+            <RuhigeTabelle
+              merkmalTitel="Name"
+              beschriftung="Die sieben Konten mit Kosten, Bargeld und wofür sie passen"
+              spalten={["Passt zu", "Kontoführung*", "Bargeld einzahlen"]}
+              zeilen={KONTEN.map((k) => ({
+                schluessel: k.id,
+                merkmal: (
+                  <a href={`#${k.id}`} className="block hover:text-primary">
+                    {k.name}
+                  </a>
+                ),
+                werte: [TABELLE[k.id].passt, TABELLE[k.id].kosten, TABELLE[k.id].bargeld],
+              }))}
+              quelle="*Kontoführung im Monat. Gilt der Preis nur unter einer Bedingung, steht sie dabei, den Preis ohne Bedingung findest du beim Konto."
+            />
+          </div>
+        </section>
+
+        <section>
+          <H2 id={H.liste.id}>{H.liste.text}</H2>
+          <Base44Liste namen={KONTEN.map((k) => ({ id: k.id, text: k.name }))} />
+          {KONTEN.map((k, i) => {
+            const t = TEXTE[k.id];
+            return (
+              <Base44Eintrag
+                key={k.id}
+                id={k.id}
+                nummer={i + 1}
+                name={k.name}
+                foto={fotoVon(k)}
+                absaetze={t.absaetze}
+                passtZu={t.passtZu}
+                punkte={t.punkte}
+                kosten={t.kosten}
+              />
+            );
+          })}
+        </section>
+
+        <section>
+          <H2 id={H.weitere.id}>{H.weitere.text}</H2>
+          <Fliesstext>
+            <p>
+              Direkt hinter den sechs liegen zwei Konten, die ebenfalls 0 € ohne Bedingung kosten, so steht es in <TL to={GIRO}>{ANKER_VERGLEICH[GIRO]}</TL>.{" "}
+              <WerbungEtikett /> Das MEIN Girokonto von meine Bank verzinst dein Guthaben nicht und hat eine Girocard für 0 €. Bei N26 Standard gibt es Zinsen nur auf einem
+              Tagesgeld, das du eigens eröffnen müsstest. Eröffne es nicht.
+            </p>
+            <p>
+              Für Selbstständige hat die KT Bank auch ein Geschäftskonto. Es steht im Vergleich <TL to="/vergleich/geschaeftskonto">Geschäftskonto für Muslime</TL>,
+              ebenfalls als Islamic-Konto. <WerbungEtikett />
+            </p>
+          </Fliesstext>
+        </section>
+
+        <section>
+          <H2 id={H.welches.id}>{H.welches.text}</H2>
+          <Fliesstext>
+            <p>Für die meisten reicht ein Hauptkonto ohne Zinsen. Wer sein Geld zusätzlich bei einer islamischen Bank haben will, nimmt die <a href="#kt-bank" className="font-semibold text-foreground hover:text-primary">KT Bank</a> dazu.</p>
+            <p>
+              Geht dein Gehalt ab 500 € auf das Konto, passt die <a href="#norisbank" className="font-semibold text-foreground hover:text-primary">Norisbank</a>. Kommt kein
+              festes Gehalt, nimm Trade Republic oder Revolut, beide kosten 0 € ohne Bedingung. Bist du jung, ist die Consorsbank bis unter 31 kostenlos und die
+              DKB bis unter 28.
+            </p>
+            <p>
+              Willst du Bargeld einzahlen, geht das bei der Norisbank am Automaten und bei der <a href="#bbbank" className="font-semibold text-foreground hover:text-primary">BBBank</a> am
+              Schalter in einer Filiale. Soll dein Erspartes bei einer islamischen Bank liegen, nimm die KT Bank als Zweitkonto.
+            </p>
+          </Fliesstext>
+        </section>
+
+        <section>
+          <H2 id={H.ausmacht.id}>{H.ausmacht.text}</H2>
+          <Fliesstext>
+            <p>Bei den Konten hier habe ich auf fünf Dinge geschaut: Zinsen aufs Guthaben, Dispo, Karte, Kosten und Bargeld.</p>
+          </Fliesstext>
+          <H3 id={H.merkmale.id}>{H.merkmale.text}</H3>
+          <Fliesstext>
+            <ul>
+              <li>
+                <strong>Keine Zinsen aufs Guthaben:</strong> Bei allen sieben bekommt dein Girokonto keine Zinsen. Kommt ein Tagesgeld mit, zahl dort nichts
+                ein. Mehr dazu im Beitrag <TL to="/blog/girokonto-ohne-zinsen">Girokonto ohne Zinsen</TL>.
+              </li>
+              <li>
+                <strong>Kein Dispo ab Start:</strong> Ein Dispo ist ein Kredit mit Zinsen. Bei allen sieben wird dir nach der Eröffnung keiner eingeräumt.
+                Warum das zählt, steht unter <TL to="/blog/dispo-und-schulden">Dispo und Schulden</TL>.
+              </li>
+              <li>
+                <strong>Karte ohne Kredit:</strong> Jede Karte hier zahlt nur von deinem Guthaben. Den Unterschied zur Kreditkarte erklärt{" "}
+                <TL to="/blog/kreditkarte-halal">Kreditkarte halal</TL>.
+              </li>
+              <li>
+                <strong>Kosten:</strong> Vier der sieben kosten 0 € nur mit Gehaltseingang oder unter einer Altersgrenze. Die KT Bank, Trade Republic und
+                Revolut kosten 0 € ohne Bedingung.
+              </li>
+              <li>
+                <strong>Bargeld:</strong> Einzahlen geht nur bei Norisbank, BBBank und gegen Gebühr bei der DKB. Bei der KT Bank geht Geld nur per
+                Überweisung aufs Konto.
+              </li>
+            </ul>
+          </Fliesstext>
+        </section>
+
+        <section>
+          <H2 id={H.was.id}>{H.was.text}</H2>
+          <Fliesstext>
+            <p>
+              Die KT Bank nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet. Nach eigener Angabe verzichtet
+              sie auf Zinsen, ihre Produkte prüft ein Ethikrat aus Islamgelehrten.
+            </p>
+            <p>Ein Konto ohne Zinsen und ohne Dispo gibt es auch bei normalen Banken. Sechs davon stehen oben in der Liste.</p>
+          </Fliesstext>
+        </section>
+
+        <section>
+          <H2 id={H.fragen.id}>{H.fragen.text}</H2>
+          <FragenOffen fragen={FRAGEN} />
+        </section>
+      </Base44Seite>
+    </main>
+  );
+};
+
+export default IslamischeBank;

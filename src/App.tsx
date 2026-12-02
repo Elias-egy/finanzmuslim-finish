@@ -66,6 +66,7 @@ const HalalKreditOhneZinsen = lazy(() => import("./pages/wissen/HalalKreditOhneZ
 const Nisab = lazy(() => import("./pages/wissen/Nisab.tsx"));
 const Sukuk = lazy(() => import("./pages/wissen/Sukuk.tsx"));
 const HalalEtf = lazy(() => import("./pages/blog/HalalEtf.tsx"));
+const IslamischeBank = lazy(() => import("./pages/blog/IslamischeBank.tsx"));
 const TradeRepublicAlternative = lazy(() => import("./pages/blog/TradeRepublicAlternative.tsx"));
 const ScalableVsTradeRepublic = lazy(() => import("./pages/blog/ScalableVsTradeRepublic.tsx"));
 const TradeRepublicDepotuebertrag = lazy(() => import("./pages/blog/TradeRepublicDepotuebertrag.tsx"));
@@ -200,6 +201,7 @@ const App = () => (
             {/* Alle Beiträge liegen unter /blog (SEO43, 03.11.2026; vorher /wissen). Eine unbekannte
                 /blog/…-Adresse fällt in die Fehlerseite, nicht auf die Übersicht. */}
             <Route path="/blog/halal-etf" element={<HalalEtf />} />
+            <Route path="/blog/islamische-bank" element={<IslamischeBank />} />
             <Route path="/blog/trade-republic-alternative" element={<TradeRepublicAlternative />} />
             <Route path="/blog/scalable-capital-vs-trade-republic" element={<ScalableVsTradeRepublic />} />
             {/* SEO99: neuer Blog-Aufbau, beide noindex und nicht in der Sitemap (routen.ts, nichtIndexiert). */}
