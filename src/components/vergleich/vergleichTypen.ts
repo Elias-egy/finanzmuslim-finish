@@ -90,6 +90,8 @@ export type VergleichsSpalte = {
   /** Führt das Haus mehrere Produkte: was dieses von den anderen unterscheidet, mit Beleg (`produktUnterschiede.ts`). */
   unterschied?: { titel: string; satz: string } | null;
   werte: Record<string, Zellwert>;
+  /** Ein Platz je Haus (`src/lib/hausGruppen.ts`): die weiteren Tarife desselben Hauses mit ihrem Preis, ohne eigenen Platz. */
+  weitere?: Array<{ id: string; produkt: string; preis: string }>;
   /** Nur Ansicht A3 (lokal): Angebot steht heute nicht auf der Seite. */
   grau?: boolean;
   /** Nur Ansicht A3 (lokal): Zellen der Zeilen „So entsteht der Platz“. */

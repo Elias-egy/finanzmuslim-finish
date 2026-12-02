@@ -31,6 +31,7 @@ import { GESCHAEFT_FINANZ_MAX } from "@/data/finanzMax";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { rangfolge } from "@/lib/rangfolge";
+import { nachHaus } from "@/lib/hausGruppen";
 
 /**
  * Kaufseite „geschäftskonto für muslime“ (SEO84, 25.11.2026, Elias SEO83-03: „Du kannst vielleicht für das Geschäftskonto noch einen
@@ -79,7 +80,12 @@ const Ueber = ({ id }: { id: string }) => <H2 id={id}>{titelVon(id)}</H2>;
 const ANZAHL = geschaeftskontoAnzeige.length;
 const ANBIETER = new Set(geschaeftskontoAnzeige.map((a) => a.haus ?? a.id)).size;
 const RANG = rangfolge(geschaeftskontoAnzeige, "geschaeftskonto", { finanzMax: GESCHAEFT_FINANZ_MAX }).gerankt;
-const platzVon = (id: string) => RANG.find((b) => b.anbieter.id === id)?.platz;
+/** Ein Platz je Haus wie im Vergleich (VG21-03, `src/lib/hausGruppen.ts`): Platz 1 bis 24 zählen die Häuser mit ihrem besten Tarif. */
+const HAEUSER = nachHaus(RANG.map((b) => b.anbieter));
+const platzVon = (id: string) => {
+  const i = HAEUSER.findIndex((g) => g.haupt.id === id);
+  return i >= 0 ? i + 1 : undefined;
+};
 const OHNE_ZINSEN = geschaeftskontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "gut").length;
 
 /**
@@ -304,7 +310,7 @@ const Eintrag = ({ a, nummer }: { a: RohAnbieter; nummer: number }) => {
     <section className="mt-10" aria-labelledby={anker(a)}>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <Logo a={a} />
-        {platz && <Etikett>Platz {platz} von {ANZAHL} im Vergleich</Etikett>}
+        {platz && <Etikett>Platz {platz} von {ANBIETER} im Vergleich</Etikett>}
       </div>
       <H3>
         <span id={anker(a)} className="scroll-mt-24">

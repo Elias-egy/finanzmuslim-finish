@@ -6,6 +6,7 @@ import { juengsterStand } from "@/lib/juengsterStand";
 import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
 import { RH3, RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
+import { SPITZE_SATZ_KRYPTO } from "@/data/reihenfolgeText";
 
 /**
  * Krypto-Vergleich.
@@ -245,7 +246,7 @@ const FAQ = [
   {
     frage: "Wie entsteht die Reihenfolge?",
     antwort:
-      "Halal-Merkmale und Kosten zählen je zur Hälfte zur Note. Jedes Halal-Merkmal belegen wir beim Anbieter, eine Partnerschaft ändert keine Note. Haben mehrere Börsen gleich viele Sterne, steht zuerst, was du über unseren Link eröffnen kannst. Danach entscheidet die Note.",
+      "Halal-Merkmale und Kosten zählen je zur Hälfte zur Note. Jedes Halal-Merkmal belegen wir beim Anbieter, eine Partnerschaft ändert keine Note. Haben mehrere Börsen gleich viele Sterne, steht zuerst, was du über unseren Link eröffnen kannst. Danach entscheidet die Note. Die Note von Bitvavo lege ich selbst fest, alle anderen rechnet die Seite.",
   },
   {
     frage: "Was ist mit Krypto-ETPs, etwa bei Scalable Capital?",
@@ -279,7 +280,7 @@ const VergleichKrypto = () => (
     }
     zeilen={KRYPTO_ZEILEN}
     anbieter={kryptoAnzeige}
-    sortiertNach="Sortiert nach unserer Note: Halal-Merkmale und Kosten zählen je zur Hälfte."
+    sortiertNach={`${SPITZE_SATZ_KRYPTO} Sortiert nach unserer Note: Halal-Merkmale und Kosten zählen je zur Hälfte.`}
     kategorie="krypto"
     finanzMax={KRYPTO_FINANZ_MAX}
     filter={KRYPTO_FILTER}

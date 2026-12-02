@@ -20,6 +20,7 @@ import {
 } from "./vergleichTypen";
 import { istMindestens } from "@/lib/platzAnsicht";
 import { platzTon } from "./VergleichsTabelle";
+import { WeitereTarife } from "./WeitereTarife";
 import { GiroInhalt, type GiroWerte } from "./GiroKarten";
 import { DepotInhalt, type DepotWerte } from "./DepotKarten";
 import { stilVon } from "./karteStil";
@@ -215,6 +216,8 @@ const Karte = ({
             {spalte.tarif.satz}
           </p>
         )}
+
+        <WeitereTarife spalte={spalte} karte />
 
         {spalte.grau && spalte.zerlegung?.__platz_fehlt && (
           <p className="mt-2 text-[13px] font-semibold leading-snug text-destructive">

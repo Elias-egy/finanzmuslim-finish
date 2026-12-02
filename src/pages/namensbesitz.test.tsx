@@ -32,16 +32,15 @@ describe("Namensbesitz der Anlagen-Namen", () => {
     );
   const RM = "/halal-anlagen/royal-mint-responsibly-sourced-physical-gold";
 
-  it("Edelmetalle: H2 heißt „Unser Favorit für Gold“ und nicht mehr wie die Anlage, der Name steht als Link auf die Anlage-Seite", () => {
+  it("Edelmetalle: der Kasten „Unser Favorit für Gold“ steht nicht mehr über der Liste (Elias VG21-03), der Name der Anlage bleibt als Link im Text", () => {
     const { container } = zeige(VergleichEdelmetalle, "/vergleich/edelmetalle");
     const h2 = [...container.querySelectorAll("h2")].map((h) => h.textContent);
-    expect(h2).toContain("Unser Favorit für Gold");
+    expect(h2).not.toContain("Unser Favorit für Gold");
     expect(h2).not.toContain("Royal Mint Gold-ETC");
-    const karte = container.querySelector("#nummer-eins-gold")!.closest("section")!;
-    // Inhaltlich bleibt Royal Mint Nummer 1
-    expect(karte.textContent).toContain("Unsere Nummer 1");
-    const links = [...karte.querySelectorAll(`a[href="${RM}"]`)].map((a) => a.textContent);
-    expect(links).toContain("Royal Mint Gold-ETC");
+    expect(container.querySelector("#nummer-eins-gold")).toBeNull();
+    expect(container.textContent).not.toContain("Unser Favorit für Gold");
+    expect(container.textContent).not.toContain("Kosten, Kurs und Zertifikat ansehen");
+    expect([...container.querySelectorAll(`a[href="${RM}"]`)].length).toBeGreaterThan(0);
   });
 
   it("Edelmetalle: die Anlagen im Text sind mit Namen verlinkt (Royal Mint, Invesco, WisdomTree, Silber, Platin, Palladium)", () => {

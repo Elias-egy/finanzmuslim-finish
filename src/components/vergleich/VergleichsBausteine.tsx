@@ -216,9 +216,12 @@ export const AngebotsKnopf = ({
   breit = false,
   abgeraten = false,
   klein = false,
+  inTabelle = false,
 }: {
   link?: string;
   breit?: boolean;
+  /** Tabelle am Laptop: der Knopf ist überall gleich groß, der Risikohinweis von flatex steht in Zellgröße (13 px) klein darunter. */
+  inTabelle?: boolean;
   /** Karte am Handy: so hoch wie der Knopf beim Sieger, damit Platz 1 der stärkste bleibt. */
   klein?: boolean;
   /** Anbieter, von dem wir abraten. Nie ein Partnerlink, und der Grund steht dabei. */
@@ -266,12 +269,13 @@ export const AngebotsKnopf = ({
       Zum Angebot*
     </Link>
   );
-  /* flatex (financeAds, 30.11.2026): an jedem Knopf der Risikohinweis, deutlich sichtbar und in der Schriftgröße des Knopftextes. */
+  /* flatex (financeAds, 30.11.2026): an jedem Knopf der Risikohinweis, deutlich sichtbar und in der Schriftgröße des Textes. In der Tabelle
+     (Elias VG21-03, 02.12.2026: „dass es dieses Zum Angebot nicht so fett ist“) in Zellgröße, damit der Knopf nicht größer wirkt als die anderen. */
   if (istFlatexLink(link)) {
     return (
       <div className="w-full">
         {knopf}
-        <p className={`mt-1.5 text-center leading-snug text-foreground ${klein ? "text-[15px]" : "text-[14px]"}`} data-flatex-risiko>
+        <p className={`mt-1.5 text-center leading-snug text-foreground ${inTabelle ? "text-[13px]" : klein ? "text-[15px]" : "text-[14px]"}`} data-flatex-risiko>
           {FLATEX_RISIKO}
         </p>
       </div>
