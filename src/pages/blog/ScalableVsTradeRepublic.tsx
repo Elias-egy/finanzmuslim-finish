@@ -19,6 +19,7 @@ import {
   BeitragsKopf,
   BeitragsRahmen,
   BildMitUnterzeile,
+  DasWichtigsteListe,
   Fliesstext,
   FragenOffen,
   H2,
@@ -155,7 +156,13 @@ const FRAGEN: Frage[] = [
   },
   {
     frage: "Welche Halal ETFs gibt es bei Trade Republic?",
-    antwort: `Bei Trade Republic kaufst du ${trE.x} der ${trE.y} Halal ETFs und Fonds aus unserem Vergleich. Das sind iShares MSCI World Islamic, iShares MSCI Emerging Markets Islamic, iShares MSCI USA Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic und HANetf Saturna Al-Kawthar. Dazu kommt der iShares USD Sukuk. Was die Fonds kosten, steht unter Beste Halal ETFs 2026.`,
+    antwort: (
+      <>
+        Bei Trade Republic kaufst du {trE.x} der {trE.y} Halal ETFs und Fonds aus unserem Vergleich. Das sind iShares MSCI World Islamic, iShares MSCI
+        Emerging Markets Islamic, iShares MSCI USA Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco MSCI ACWI Islamic und HANetf
+        Saturna Al-Kawthar. Dazu kommt der iShares USD Sukuk. Was die Fonds kosten, steht unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
+      </>
+    ),
   },
   {
     frage: "Wie schalte ich bei Trade Republic die Zinsen ab?",
@@ -300,23 +307,19 @@ const ScalableVsTradeRepublic = () => {
         schluss={
           <>
             <SchlussAufruf
+              oberzeile="Dein nächster Schritt"
               titel={
                 <>
-                  <span className="block text-[16px] font-semibold leading-6 tracking-normal">Dein nächster Schritt</span>
-                  <span className="mt-4 block">
-                    Sieh dir die
-                    <br />
-                    Top 3 Depots an
-                  </span>
-                  <span className="mx-auto mt-6 block max-w-[640px] font-sans text-[18px] font-normal leading-[27px] tracking-normal">
-                    Im Depot-Vergleich stehen alle {depotAnzahl} Depots mit ihren Halal ETFs und Kosten. Die drei, die vorn liegen, findest du ganz oben.
-                  </span>
+                  Sieh dir die
+                  <br />
+                  Top 3 Depots an
                 </>
               }
+              satz={`Im Depot-Vergleich stehen alle ${depotAnzahl} Depots mit ihren Halal ETFs und Kosten. Die drei, die vorn liegen, findest du ganz oben.`}
               knopfText="Top 3 Depots ansehen"
               ziel="/vergleich/depot"
             />
-            <footer className="mx-auto mt-8 max-w-[720px] xl:ml-[338px] xl:mr-0">
+            <footer className="mx-auto mt-8 max-w-[720px] xl:ml-[390px] xl:mr-0">
               <p className="text-[15px] leading-relaxed text-foreground/80">
                 * Werbung: Eröffnest du über meinen Link ein Depot, bekomme ich eine Provision, ohne Mehrkosten für dich.
               </p>
@@ -325,29 +328,31 @@ const ScalableVsTradeRepublic = () => {
           </>
         }
       >
-        <H2 id="das-wichtigste">Das Wichtigste</H2>
-        <Fliesstext>
-          <ul>
-            <li>
+        <DasWichtigsteListe
+          punkte={[
+            <>
               Scalable Capital hat mehr Halal ETFs. Dort kaufst du {scE.x} der {scE.y} Halal ETFs und Fonds aus unserem Vergleich und alle {scS.y} Sukuk, bei
               Trade Republic sind es {trE.x} und {trS.x}.
-            </li>
-            <li>
+            </>,
+            <>
               Trade Republic spart öfter. Der Sparplan läuft dort auch jede Woche oder alle 2 Wochen, bei Scalable Capital höchstens jeden Monat.
-            </li>
-            <li>
+            </>,
+            <>
               Die Kosten sind fast gleich. Depot und ETF-Sparplan kosten bei beiden 0 €, eine Order kostet bei Scalable Capital {orderEuro(sc)} und bei Trade
               Republic {orderEuro(tr)}.
-            </li>
-            <li>
+            </>,
+            <>
               S Broker ist die dritte Wahl. Dort kaufst du {sbE.x} der {sbE.y} Halal ETFs und Fonds für {orderEuro(sb)} je Order, im Depot-Vergleich steht S
               Broker auf Platz {platz(sb)}.
-            </li>
-            <li>
+            </>,
+            <>
               Zinsen lässt du bei allen drei aus. Bei Scalable Capital und S Broker hat dein Guthaben 0 % Zinsen, bei Trade Republic schaltest du die
               Zinsfunktion nicht ein.
-            </li>
-          </ul>
+            </>,
+          ]}
+        />
+
+        <Fliesstext>
           <p>
             Scalable Capital passt besser, wenn du viele Halal ETFs und alle {scS.y} Sukuk willst. Trade Republic passt besser, wenn du jede Woche sparen
             willst. Es gibt aber eine dritte Wahl, die viele nicht auf dem Schirm haben. S Broker führt {sbE.x} der {sbE.y} Halal ETFs aus unserem Vergleich.
@@ -362,7 +367,7 @@ const ScalableVsTradeRepublic = () => {
           </p>
         </Fliesstext>
 
-        <section className="mt-14">
+        <section>
           <H2 id="ueberblick">Scalable Capital, Trade Republic und S Broker im Überblick</H2>
           <RuhigeTabelle
             beschriftung="Scalable Capital, Trade Republic und S Broker im Vergleich: Halal ETFs, Kosten, Sparplan, Zinsen und Platz"
@@ -460,7 +465,7 @@ const ScalableVsTradeRepublic = () => {
           </AnbieterLink>
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="trade-republic">Für wen Trade Republic passt</H2>
           <Fliesstext>
             <p>
@@ -493,7 +498,7 @@ const ScalableVsTradeRepublic = () => {
           </AnbieterLink>
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="halal-etfs">Wo bekommst du mehr Halal ETFs?</H2>
           <Fliesstext>
             <p>
@@ -515,7 +520,7 @@ const ScalableVsTradeRepublic = () => {
           </Fliesstext>
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="kosten">Was kosten Order und Sparplan?</H2>
           <Fliesstext>
             <p>
@@ -538,7 +543,7 @@ const ScalableVsTradeRepublic = () => {
           <GoogleKasten />
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="sparplan">Wie oft läuft der Sparplan und ab welchem Betrag?</H2>
           <Fliesstext>
             <p>
@@ -559,7 +564,7 @@ const ScalableVsTradeRepublic = () => {
           </Fliesstext>
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="zinsen">Bekommst du Zinsen auf dein Guthaben?</H2>
           <Fliesstext>
             <p>
@@ -582,7 +587,7 @@ const ScalableVsTradeRepublic = () => {
           </Fliesstext>
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="s-broker">Die dritte Option S Broker</H2>
           <Fliesstext>
             <p>
@@ -624,7 +629,7 @@ const ScalableVsTradeRepublic = () => {
           </AnbieterLink>
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="was-passt">Was passt zu dir?</H2>
           <Liste
             kopf="Nimm Scalable Capital, wenn"
@@ -640,7 +645,7 @@ const ScalableVsTradeRepublic = () => {
           />
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="oder">Scalable Capital oder Trade Republic?</H2>
           <Fliesstext>
             <p>
@@ -654,7 +659,7 @@ const ScalableVsTradeRepublic = () => {
           </Fliesstext>
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="haeufige-fragen">Häufige Fragen</H2>
           <FragenOffen fragen={FRAGEN} />
         </section>

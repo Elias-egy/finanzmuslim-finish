@@ -1,25 +1,46 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, isValidElement, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ChevronDown, Link2 } from "lucide-react";
 import eliasPortrait from "@/assets/elias-autor.webp";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
-import { H2, LINKEDIN, SITE, Titelbild, Werbung, useAktiv } from "@/components/blog/bausteine";
+import { LINKEDIN, SITE, Titelbild, Werbung, useAktiv } from "@/components/blog/bausteine";
 import { depotReihe, depotVorn } from "@/data/depotRatgeber";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { cn } from "@/lib/utils";
 
 /**
- * Bausteine für den neuen, ruhigen Blog-Aufbau (SEO99, Bauplan ~/.claude/handoffs/seo99-setup/bauplan-bausteine.md; Varianten und Maße
- * aus fm-localhost-regler/plan/element-vergleich.html: K1, A1, A3, T1, S1, B1, I1, V1). `bausteine.tsx` bleibt unverändert, damit die
- * bestehenden Beiträge weiterlaufen; was dort schon da ist (H2, H3, Titelbild, Werbung, useAktiv), kommt von dort.
- * Farben nur über die Variablen aus index.css, nur die Körnung und das Bildzeichen in A1 tragen den Wert aus dem Bauplan.
+ * Bausteine für den neuen, ruhigen Blog-Aufbau (SEO99, Bauplan ~/.claude/handoffs/seo99-setup/bauplan-bausteine.md mit dem Nachtrag
+ * „Luft und Hintergrund wie Base44“; Varianten und Maße aus fm-localhost-regler/plan/element-vergleich.html: H2, K1, W1, L2, B1, I1, V1,
+ * A1, T1, S1, F1). `bausteine.tsx` bleibt unverändert, damit die bestehenden Beiträge weiterlaufen; was dort schon da ist (Titelbild,
+ * Werbung, useAktiv), kommt von dort. Farben nur über die Variablen aus index.css. Der Grund des Beitrags steht an einem Ort:
+ * `--blog-grund` und `--blog-kasten` in index.css (H1, H2 oder H3 ist dort eine Zeile). Nur die Körnung und das Bildzeichen in A1
+ * tragen den Wert aus dem Bauplan.
  */
 
-export { H2 };
+/** Grund, Kasten, Text und Linie des Blogs (index.css, hell und dunkel). */
+const GRUND = "bg-[hsl(var(--blog-grund))]";
+const KASTEN = "bg-[hsl(var(--blog-kasten))]";
+const LINIE = "border-[hsl(var(--blog-linie))]";
+const TEXT_FARBE = "text-[hsl(var(--blog-text))]";
+/** Opaker Kopfgrund für Tabellen: ein Hauch dunkler als der Grund, damit die klebende erste Spalte nichts durchscheinen lässt. */
+const KOPF_GRUND = "bg-[color-mix(in_srgb,hsl(var(--foreground))_5%,hsl(var(--blog-grund)))]";
 
-/** H3 wie in bausteine.tsx, dazu eine Kennung für das Inhaltsverzeichnis (`id`). */
+/** Überschrift der zweiten Ebene (Newsreader 36/42): 48 px darüber, 16 px darunter wie bei Base44. */
+export const H2 = ({ id, children, className }: { id: string; children: ReactNode; className?: string }) => (
+  <h2
+    id={id}
+    className={cn(
+      "font-titel mb-4 mt-12 scroll-mt-24 text-[30px] font-medium leading-[36px] text-foreground md:text-[36px] md:leading-[42px]",
+      className,
+    )}
+  >
+    {children}
+  </h2>
+);
+
+/** H3 mit Kennung für das Inhaltsverzeichnis (`id`): 32 px darüber, 12 px darunter. */
 export const H3 = ({ id, children }: { id?: string; children: ReactNode }) => (
-  <h3 id={id} className="font-titel mt-10 scroll-mt-24 text-[21px] leading-tight text-foreground md:text-[23px]">
+  <h3 id={id} className="font-titel mb-3 mt-8 scroll-mt-24 text-[22px] font-medium leading-[1.25] text-foreground md:text-[24px] md:leading-[30px]">
     {children}
   </h3>
 );
@@ -61,6 +82,15 @@ export const topDrei = (): { anbieter: RohAnbieter; platz: number }[] =>
     .slice(0, 3)
     .map((a) => ({ anbieter: a, platz: depotReihe.findIndex((x) => x.id === a.id) + 1 }));
 
+/** Reiner Text eines React-Knotens (Text, Zahlen, Listen, Elemente mit Kindern), zum Beispiel für das FAQ-Schema. */
+export const knotenText = (k: ReactNode): string => {
+  if (k == null || typeof k === "boolean") return "";
+  if (typeof k === "string" || typeof k === "number") return String(k);
+  if (Array.isArray(k)) return k.map(knotenText).join("");
+  if (isValidElement(k)) return knotenText((k.props as { children?: ReactNode }).children);
+  return "";
+};
+
 const namenListe = (namen: string[]) => (namen.length > 1 ? `${namen.slice(0, -1).join(", ")} und ${namen[namen.length - 1]}` : (namen[0] ?? ""));
 
 /* ------------------------------------------------------------------ */
@@ -68,36 +98,65 @@ const namenListe = (namen: string[]) => (namen.length > 1 ? `${namen.slice(0, -1
 /* ------------------------------------------------------------------ */
 
 /**
- * Seitenrahmen eines Beitrags: Kopf über die ganze Breite, darunter links das Inhaltsverzeichnis (ab xl), rechts die Textspalte
- * (720 px), ganz unten optional der Schluss-Aufruf über die ganze Breite. Am Handy steht alles untereinander.
+ * Seitenrahmen eines Beitrags: getönter Grund über die ganze Breite (`--blog-grund`), darin der Kopf, darunter links das
+ * Inhaltsverzeichnis (ab xl, 290 px), 100 px Lücke, rechts die Textspalte (L2, 760 px), ganz unten optional der Schluss-Aufruf über die
+ * ganze Inhaltsbreite. Am Handy steht alles untereinander. `overflow-x: clip` hält das Titelbild, das rechts bis an den Fensterrand
+ * läuft, ohne Querlauf.
  */
 export const BeitragsRahmen = ({ kopf, leiste, schluss, children }: { kopf: ReactNode; leiste?: ReactNode; schluss?: ReactNode; children: ReactNode }) => (
-  <div className="container py-8 md:py-12">
-    <div className="mx-auto max-w-[1160px]">
-      {kopf}
-      <div className="mt-8 xl:mt-12 xl:grid xl:grid-cols-[290px_minmax(0,720px)] xl:gap-12">
-        {leiste}
-        <div className="mx-auto min-w-0 max-w-[720px] xl:mx-0">{children}</div>
+  <div data-vorlage="beitragsrahmen" className={cn("overflow-x-clip", GRUND)}>
+    <div className="container pb-16 pt-8 md:pb-24 md:pt-11">
+      <div className="mx-auto max-w-[1160px]">
+        {kopf}
+        <div className="mt-8 xl:mt-20 xl:grid xl:grid-cols-[290px_minmax(0,760px)] xl:gap-x-[100px]">
+          {leiste}
+          <div className="mx-auto min-w-0 max-w-[760px] xl:mx-0">{children}</div>
+        </div>
+        {schluss && <div className="mt-24">{schluss}</div>}
       </div>
-      {schluss && <div className="mt-20">{schluss}</div>}
     </div>
   </div>
 );
 
 /**
- * Fließtext-Rahmen: 18 px, Zeilenhöhe 30 px, volle dunkle Farbe, Spalte 720 px, Absatzabstand 24 px. Absätze sind `<p>`,
- * Listen `<ul>`/`<ol>`; Überschriften (H2, H3) stehen davor und danach, nicht darin.
+ * Fließtext-Rahmen: 18 px, Zeilenhöhe 30 px, weiches Dunkel (`--blog-text`), Spalte 760 px, Absatzabstand 24 px. Absätze sind `<p>`,
+ * Listen `<ul>`/`<ol>`; Überschriften (H2, H3) stehen davor und danach, nicht darin. Direkt unter einer Überschrift ist der Abstand die
+ * 16 px der Überschrift, sonst 24 px zum Block davor.
  */
 export const Fliesstext = ({ children, className }: { children: ReactNode; className?: string }) => (
   <div
     className={cn(
-      "mt-5 max-w-[720px] space-y-6 text-[18px] leading-[30px] text-foreground",
+      "mt-6 max-w-[760px] space-y-6 text-[18px] leading-[30px] first:mt-0 [h2+&]:mt-0 [h3+&]:mt-0",
+      TEXT_FARBE,
+      "[&_strong]:font-semibold [&_strong]:text-foreground",
       "[&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6",
       className,
     )}
   >
     {children}
   </div>
+);
+
+/* ------------------------------------------------------------------ */
+/* Das Wichtigste (W1)                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * „Das Wichtigste“ (W1): kein Kasten, sondern eine H2 und eine Liste wie das TL;DR bei Base44. Die Punkte sind ganze Sätze (4 bis 5);
+ * ein fettes Leitwort ist erlaubt, aber nicht nötig (`<strong>` im Punkt). Steht der Baustein als Erstes in der Spalte, entfällt der
+ * Abstand darüber.
+ */
+export const DasWichtigsteListe = ({ id = "das-wichtigste", titel = "Das Wichtigste", punkte }: { id?: string; titel?: string; punkte: ReactNode[] }) => (
+  <section data-vorlage="das-wichtigste" className="mt-12 first:mt-0">
+    <H2 id={id} className="mt-0">
+      {titel}
+    </H2>
+    <ul className={cn("max-w-[760px] list-disc space-y-3 pl-6 text-[18px] leading-[30px] [&_strong]:font-bold [&_strong]:text-foreground", TEXT_FARBE)}>
+      {punkte.map((p, i) => (
+        <li key={i}>{p}</li>
+      ))}
+    </ul>
+  </section>
 );
 
 /* ------------------------------------------------------------------ */
@@ -119,7 +178,7 @@ const Teilen = ({ url, titel }: { url: string; titel: string }) => {
     }
   };
   return (
-    <div className="mt-5 flex flex-wrap items-center gap-2" aria-label="Beitrag teilen" role="group">
+    <div className="mt-6 flex flex-wrap items-center gap-2 lg:mt-8" aria-label="Beitrag teilen" role="group">
       <span className="mr-1 text-[15px] font-semibold text-foreground">Teilen</span>
       <a
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
@@ -148,9 +207,9 @@ const Teilen = ({ url, titel }: { url: string; titel: string }) => {
   );
 };
 
-/** Rubrik-Marke: kleine blaue Pille über der Überschrift. */
+/** Rubrik-Marke über der Überschrift: eckig im Ton der Kästen (Base44: Rubrik auf dem Kastengrund). */
 const RubrikMarke = ({ children }: { children: ReactNode }) => (
-  <span className="inline-block rounded-md bg-accent px-2.5 py-1 text-[15px] font-bold leading-[22px] text-primary">{children}</span>
+  <span className={cn("inline-block px-[9px] py-[3px] text-[16px] font-medium leading-[24px] text-foreground", KASTEN)}>{children}</span>
 );
 
 /**
@@ -167,7 +226,7 @@ export const TitelbildBlau = ({ logos, alt }: { logos: { name: string; domain?: 
     <div
       role="img"
       aria-label={alt}
-      className="relative aspect-[705/421] w-full overflow-hidden md:rounded-[4px]"
+      className="relative aspect-[705/421] w-full overflow-hidden"
       style={blauMitKorn()}
       data-vorlage="titelbild-blau"
     >
@@ -199,9 +258,12 @@ export const TitelbildBlau = ({ logos, alt }: { logos: { name: string; domain?: 
 };
 
 /**
- * Kopf des Beitrags (K1): Brotkrumen „Blog / Rubrik / Titel“, Rubrik-Marke, H1, Autor mit Foto, Veröffentlicht und Aktualisiert, Teilen.
+ * Kopf des Beitrags (K1 mit der Höhe von Base44): Brotkrumen „Blog / Rubrik / Titel“, Rubrik-Marke, H1 (Newsreader 54/60, Spalte 600),
+ * Autor mit Foto, Veröffentlicht und Aktualisiert, Teilen. Das Bild steht rechts 156 px unter der Oberkante und läuft ohne Ecken bis an
+ * den Fensterrand; darunter die Linie, dann 80 px Luft bis zum Text. So endet der erste Laptop-Bildschirm unter dem Bild.
  * `variante`: „bild-rechts“ (K1, Titel links, Bild rechts), „bild-unten“ (K2, Bild unter dem Titel), „ohne-bild“ (K3, mit `untertitel`).
  * `bild` ersetzt das vorhandene Titelbild (zum Beispiel TitelbildBlau). Am Handy steht alles untereinander, das Bild randlos.
+ * `lesezeit` (Minuten) und `rolle` (zum Beispiel „Gründer von finanzmuslim“) sind optional und stehen in der Autorzeile.
  */
 export const BeitragsKopf = ({
   variante = "bild-rechts",
@@ -213,6 +275,8 @@ export const BeitragsKopf = ({
   veroeffentlicht,
   aktualisiert,
   autor = { name: "Elias El-Gendy", foto: eliasPortrait, link: LINKEDIN },
+  lesezeit,
+  rolle,
   url,
 }: {
   variante?: "bild-rechts" | "bild-unten" | "ohne-bild";
@@ -226,6 +290,10 @@ export const BeitragsKopf = ({
   veroeffentlicht: Datum;
   aktualisiert: Datum;
   autor?: { name: string; foto: string; link?: string };
+  /** Lesezeit in Minuten, erscheint als „18 Min. Lesezeit“ hinter dem Datum. */
+  lesezeit?: number;
+  /** Rolle des Autors unter dem Namen, zum Beispiel „Gründer von finanzmuslim“. */
+  rolle?: string;
   /** Adresse zum Teilen; ohne Angabe die der aktuellen Seite. */
   url?: string;
 }) => {
@@ -233,7 +301,7 @@ export const BeitragsKopf = ({
   const teilenUrl = url ?? `${SITE}${pathname}`;
   const mitBild = variante !== "ohne-bild";
   const bildKnoten = mitBild ? (
-    <div className={cn("[&>figure]:mt-0", variante === "bild-unten" && "max-w-[720px]")}>
+    <div className={cn("[&>figure]:mt-0", variante === "bild-unten" && "max-w-[760px]")}>
       {bild ?? <Titelbild themenwort={rubrik} titel={titel} alt={bildAlt ?? `Titelbild: ${titel}, finanzmuslim Blog`} />}
     </div>
   ) : null;
@@ -243,9 +311,10 @@ export const BeitragsKopf = ({
       data-vorlage="beitragskopf"
       data-variante={variante}
       className={cn(
-        "pb-0 lg:pb-9",
-        variante === "bild-rechts" && "lg:grid lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-14",
-        "lg:border-b lg:border-border",
+        "pb-0 lg:pb-20",
+        variante === "bild-rechts" && "lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14 xl:grid-cols-[600px_minmax(0,1fr)]",
+        "lg:border-b",
+        LINIE,
       )}
     >
       <div className={cn(variante === "ohne-bild" && "max-w-[820px]")}>
@@ -260,21 +329,21 @@ export const BeitragsKopf = ({
             <span aria-current="page">{titel}</span>
           </span>
         </nav>
-        <p className="mt-5 md:mt-[26px]">
+        <p className="mt-5 md:mt-[26px] lg:mt-[72px]">
           <RubrikMarke>{rubrik}</RubrikMarke>
         </p>
         <h1
           className={cn(
-            "font-titel mt-[18px] font-medium text-foreground [text-wrap:balance]",
-            variante === "bild-rechts" && "text-[30px] leading-9 lg:text-[50px] lg:leading-[56px]",
-            variante === "bild-unten" && "max-w-[720px] text-[30px] leading-9 lg:text-[44px] lg:leading-[50px]",
+            "font-titel mt-5 font-medium text-foreground [text-wrap:balance] lg:mt-6",
+            variante === "bild-rechts" && "text-[30px] leading-9 lg:text-[44px] lg:leading-[50px] xl:text-[54px] xl:leading-[60px]",
+            variante === "bild-unten" && "max-w-[760px] text-[30px] leading-9 lg:text-[44px] lg:leading-[50px]",
             variante === "ohne-bild" && "text-[32px] leading-[38px] lg:text-[56px] lg:leading-[60px]",
           )}
         >
           {titel}
         </h1>
         {untertitel && <p className="mt-4 max-w-[820px] text-[18px] leading-7 text-foreground lg:text-[20px] lg:leading-[30px]">{untertitel}</p>}
-        <div data-vorlage="autorzeile" className="mt-[26px] flex items-center gap-3.5">
+        <div data-vorlage="autorzeile" className="mt-[26px] flex items-center gap-3.5 lg:mt-10">
           <img src={autor.foto} alt={autor.name} width={50} height={50} className="h-10 w-10 rounded-[10px] object-cover md:h-[50px] md:w-[50px]" />
           <div>
             <p className="text-[17px] font-bold leading-[22px] text-foreground">
@@ -286,11 +355,13 @@ export const BeitragsKopf = ({
                 autor.name
               )}
             </p>
+            {rolle && <p className="text-[15px] leading-[22px] text-foreground">{rolle}</p>}
             <p className="text-[15px] leading-[22px] text-foreground">
               <span className="hidden sm:inline">
                 Veröffentlicht <time dateTime={veroeffentlicht.iso}>{veroeffentlicht.text}</time> ·{" "}
               </span>
               Aktualisiert <time dateTime={aktualisiert.iso}>{aktualisiert.text}</time>
+              {lesezeit ? <span> · {lesezeit} Min. Lesezeit</span> : null}
             </p>
           </div>
         </div>
@@ -300,7 +371,7 @@ export const BeitragsKopf = ({
         <div
           className={cn(
             "-mx-6 mt-6 md:mx-0",
-            variante === "bild-rechts" && "lg:mt-0 lg:pt-14",
+            variante === "bild-rechts" && "lg:mt-0 lg:pt-[156px] xl:-mr-[max(0px,calc((100vw-1160px)/2))]",
             variante === "bild-unten" && "lg:mt-8",
           )}
         >
@@ -318,9 +389,10 @@ export const BeitragsKopf = ({
 export type Eintrag = { id: string; titel: string; /** H3: eingerückt, bei mehr als 12 Einträgen ausgeblendet. */ tief?: boolean };
 
 /**
- * Inhaltsverzeichnis (V1): links, ab xl klebend 120 px unter der Oberkante; vor dem Eintrag ein Strich, der an der aktuellen Stelle
- * auf 22 px wächst und blau wird. Darunter fest der blaue Aufruf-Kasten mit einem Knopf. Am Handy eine zugeklappte Zeile
- * „Auf dieser Seite“ ohne Aufruf. Gehört in die linke Spalte von BeitragsRahmen. Die aktuelle Stelle liest `useAktiv`.
+ * Inhaltsverzeichnis (V1): links, ab xl klebend 120 px unter der Oberkante, in einem Kasten im Ton `--blog-kasten` mit der Überschrift
+ * „Inhalt“; vor dem Eintrag ein Strich, der an der aktuellen Stelle auf 22 px wächst und blau wird. Darunter fest der blaue
+ * Aufruf-Kasten (mindestens 210 px hoch) mit einem Knopf. Am Handy eine zugeklappte Zeile „Auf dieser Seite“ ohne Aufruf. Gehört in
+ * die linke Spalte von BeitragsRahmen. Die aktuelle Stelle liest `useAktiv`.
  */
 export const InhaltLinks = ({
   eintraege,
@@ -333,6 +405,14 @@ export const InhaltLinks = ({
   const ids = useMemo(() => eintraege.map((e) => e.id), [eintraege]);
   const aktiv = useAktiv(ids);
   const sichtbar = eintraege.length > 12 ? eintraege.filter((e) => !e.tief) : eintraege;
+  const scrollBox = useRef<HTMLDivElement>(null);
+  // Ist die Liste höher als der Platz neben dem festen Aufruf, scrollt sie in ihrem Kasten und hält die aktuelle Stelle im Blick.
+  useEffect(() => {
+    const box = scrollBox.current;
+    const an = box?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!box || !an) return;
+    if (an.offsetTop < box.scrollTop || an.offsetTop + an.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = Math.max(0, an.offsetTop - 40);
+  }, [aktiv]);
 
   const liste = (
     <ol>
@@ -367,7 +447,7 @@ export const InhaltLinks = ({
 
   return (
     <div>
-      <nav aria-label="Auf dieser Seite" className="border-y border-border xl:hidden">
+      <nav aria-label="Auf dieser Seite" className={cn("border-y xl:hidden", LINIE)}>
         <button
           type="button"
           onClick={() => setOffen((v) => !v)}
@@ -382,13 +462,17 @@ export const InhaltLinks = ({
 
       <aside aria-label="Inhaltsverzeichnis" className="sticky top-[120px] hidden xl:block">
         <div>
-          <p className="mb-3.5 text-[13px] font-extrabold uppercase tracking-[0.14em] text-foreground">Auf dieser Seite</p>
-          {liste}
-          <div className="mt-[22px] min-h-[190px] px-5 py-[22px] text-white" style={blauMitKorn()} data-vorlage="toc-aufruf">
-            <p className="font-titel text-[26px] font-medium leading-[30px]">{aufruf.titel}</p>
+          <div className={cn("px-[22px] pb-[22px] pt-6", KASTEN)} data-vorlage="toc-kasten">
+            <p className="mb-[18px] text-[14px] font-extrabold uppercase tracking-[0.14em] text-foreground">Inhalt</p>
+            <div ref={scrollBox} className="relative max-h-[calc(100vh-120px-210px-16px-24px-62px-22px-24px)] min-h-[160px] overflow-y-auto [scrollbar-width:thin]">
+              {liste}
+            </div>
+          </div>
+          <div className="mt-4 flex min-h-[210px] flex-col justify-between px-[22px] py-6 text-white" style={blauMitKorn()} data-vorlage="toc-aufruf">
+            <p className="font-titel text-[27px] font-medium leading-[31px]">{aufruf.titel}</p>
             <Ziel
               ziel={aufruf.ziel}
-              className={cn("mt-[18px] inline-flex h-[42px] items-center rounded-lg bg-white px-4 text-[15px] font-extrabold", BLAU_AUF_WEISS)}
+              className={cn("mt-5 flex h-11 items-center justify-center rounded-[6px] bg-white px-4 text-[15px] font-extrabold", BLAU_AUF_WEISS)}
             >
               {aufruf.knopfText}
               <span aria-hidden> →</span>
@@ -413,9 +497,9 @@ const Balken = () => (
 );
 
 /**
- * Aufruf im Text: genau einer je Beitrag, bei rund 25 % der Wörter; höchstens 640 px, schmaler als die Textspalte.
- * `voll` (A1): blauer Block mit Körnung und Bildzeichen. `top3` (A3): Logos der drei vorderen Anbieter aus der Rangfolge mit Partnerlink
- * und „Werbung“, der Knopf führt zum Vergleich. `hell` (A2): heller Block. `zeile` (A4): schmale Zeile, `titel` ist der Satz, darunter `danach`.
+ * Aufruf im Text: genau einer je Beitrag, bei rund 25 % der Wörter; höchstens 750 px (Base44), 70 px Luft darüber und darunter.
+ * `voll` (A1): blauer Block mit Körnung und Bildzeichen (Innenrand 46/50/46/34, Titel 48/54). `top3` (A3): Logos der drei vorderen Anbieter aus der Rangfolge mit Partnerlink
+ * und „Werbung“, der Knopf führt zum Vergleich. `hell` (A2): ruhiger Block im Ton der Kästen, Titel links, Knopf rechts. `zeile` (A4): schmale Zeile, `titel` ist der Satz, darunter `danach`.
  * `danach` ist die Zeile „Öffnet unseren Depot-Vergleich.“ unter dem Knopf, damit der Leser den nächsten Schritt kennt.
  */
 export const AufrufBlock = ({
@@ -448,7 +532,7 @@ export const AufrufBlock = ({
       <aside
         data-vorlage="aufruf-block"
         data-variante="zeile"
-        className="my-[70px] flex max-w-[640px] flex-col items-stretch gap-3 border-b border-t-2 border-b-border border-t-primary py-[18px] md:flex-row md:items-center md:gap-5"
+        className={cn("my-[70px] flex max-w-[750px] flex-col items-stretch gap-3 border-b border-t-2 border-t-primary py-[18px] md:flex-row md:items-center md:gap-5", LINIE)}
       >
         <p className="flex-1 text-[19px] font-bold leading-[26px] text-foreground">
           {titel}
@@ -467,13 +551,17 @@ export const AufrufBlock = ({
       <aside
         data-vorlage="aufruf-block"
         data-variante="hell"
-        className="my-[70px] max-w-[640px] rounded-[14px] border border-primary/20 bg-accent px-5 py-[26px] md:px-9 md:py-[34px]"
+        className={cn("my-[70px] max-w-[750px] px-5 py-7 md:flex md:items-center md:gap-6 md:py-[34px] md:pl-[30px] md:pr-10", KASTEN)}
       >
-        {oberzeile && <p className="text-[14px] font-extrabold uppercase tracking-[0.12em] text-primary">{oberzeile}</p>}
-        <p className="font-titel mt-2.5 text-[28px] font-medium leading-[34px] text-foreground md:text-[34px] md:leading-10">{titel}</p>
-        {satz && <p className="mt-2.5 text-[18px] leading-[27px] text-foreground">{satz}</p>}
-        <div className="mt-[22px]">{knopf}</div>
-        {danach && <p className="mt-2.5 text-[15px] leading-[22px] text-foreground">{danach}</p>}
+        <div className="flex-1">
+          {oberzeile && <p className="text-[14px] font-extrabold uppercase tracking-[0.12em] text-primary">{oberzeile}</p>}
+          <p className="font-titel mt-1 text-[24px] font-medium leading-7 text-foreground md:text-[32px] md:leading-9">{titel}</p>
+          {satz && <p className="mt-2.5 text-[18px] leading-[27px] text-foreground">{satz}</p>}
+        </div>
+        <div className="mt-5 md:mt-0 md:text-right">
+          {knopf}
+          {danach && <p className="mt-2 text-[15px] leading-[22px] text-muted-foreground">{danach}</p>}
+        </div>
       </aside>
     );
   }
@@ -486,7 +574,7 @@ export const AufrufBlock = ({
         data-vorlage="aufruf-block"
         data-variante="top3"
         aria-label={oberzeile ?? "Unsere Top 3"}
-        className="my-[70px] max-w-[640px] rounded-[14px] border border-border bg-background px-[18px] pb-6 pt-[22px] md:px-8 md:pb-8 md:pt-[30px]"
+        className="my-[70px] max-w-[750px] border border-border bg-background px-[18px] pb-6 pt-[22px] md:px-[34px] md:pb-[34px] md:pt-8"
       >
         <div className="mb-3 flex justify-end">
           <Werbung />
@@ -521,20 +609,20 @@ export const AufrufBlock = ({
     <aside
       data-vorlage="aufruf-block"
       data-variante="voll"
-      className="relative my-[70px] max-w-[640px] overflow-hidden px-5 py-[30px] text-white md:pb-11 md:pl-10 md:pr-12 md:pt-11"
+      className="relative my-[70px] max-w-[750px] overflow-hidden px-5 py-[30px] text-white md:pb-[46px] md:pl-[34px] md:pr-[50px] md:pt-[46px]"
       style={blauMitKorn()}
     >
       {oberzeile && <p className="text-[16px] font-semibold leading-6 opacity-90">{oberzeile}</p>}
-      <p className="font-titel mb-3.5 mt-2.5 max-w-[470px] text-[32px] font-medium leading-[38px] md:text-[44px] md:leading-[50px]">{titel}</p>
-      {satz && <p className="mb-[26px] max-w-[470px] text-[18px] leading-[27px]">{satz}</p>}
-      <Ziel ziel={ziel} className={cn("inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-[10px] bg-white px-6 text-[17px] font-extrabold md:w-auto", BLAU_AUF_WEISS)}>
+      <p className="font-titel mb-3.5 mt-3 max-w-[520px] text-[32px] font-medium leading-[38px] md:text-[48px] md:leading-[54px]">{titel}</p>
+      {satz && <p className="mb-[30px] max-w-[560px] text-[18px] leading-[27px]">{satz}</p>}
+      <Ziel ziel={ziel} className={cn("inline-flex h-[50px] w-full items-center justify-center gap-2.5 rounded-[10px] bg-white px-6 text-[17px] font-extrabold md:w-auto", BLAU_AUF_WEISS)}>
         {knopfText}
         <span aria-hidden>→</span>
       </Ziel>
       {danach && <p className="mt-3 text-[15px] leading-[22px] opacity-90">{danach}</p>}
       <div
         aria-hidden
-        className="absolute bottom-0 right-0 hidden h-[118px] w-[118px] place-items-center md:grid"
+        className="absolute bottom-0 right-0 hidden h-[100px] w-[100px] place-items-center md:grid"
         style={{ backgroundImage: KORN, backgroundColor: "hsl(219 100% 76%)" }}
       >
         <Balken />
@@ -548,24 +636,31 @@ export const AufrufBlock = ({
 /* ------------------------------------------------------------------ */
 
 /**
- * Schluss-Aufruf (S1): großer blauer Block über die ganze Breite, eine große Überschrift (`titel`, mit `<br />` für die zweite Zeile),
- * ein Knopf als weiße Pille mit rundem Pfeil. Ab lg schweben links und rechts die weißen Logo-Kacheln der Top 3 aus der Rangfolge
- * (`kacheln={false}` schaltet sie ab). Gehört unter die Fragen und die Autorbox, nicht in die Textspalte.
+ * Schluss-Aufruf (S1): großer blauer Block über die ganze Breite. Von oben: `oberzeile` (zum Beispiel „Dein nächster Schritt“), die große
+ * Überschrift `titel` (mit `<br />` für die zweite Zeile), ein `satz`, der Knopf als weiße Pille mit rundem Pfeil und darunter `danach`.
+ * Die Überschrift ist bei kurzen Titeln (bis 40 Zeichen) 92 px groß (`clamp(46px, 6.4vw, 92px)`), bei langen kleiner, damit sie nicht
+ * über den Block läuft. Ab lg schweben links und rechts die weißen Logo-Kacheln der Top 3 aus der Rangfolge (`kacheln={false}`
+ * schaltet sie ab). Gehört unter die Fragen und die Autorbox, nicht in die Textspalte.
  */
 export const SchlussAufruf = ({
+  oberzeile,
   titel,
+  satz,
   knopfText,
   ziel,
   danach,
   kacheln = true,
 }: {
+  oberzeile?: string;
   titel: ReactNode;
+  satz?: string;
   knopfText: string;
   ziel: string;
   danach?: string;
   kacheln?: boolean;
 }) => {
   const drei = kacheln ? topDrei() : [];
+  const lang = knotenText(titel).length > 40;
   const lagen: CSSProperties[] = [
     { left: "5%", top: "16%", width: 170, height: 84, transform: "rotate(-5deg)" },
     { right: "6%", top: "22%", width: 180, height: 84, transform: "rotate(4deg)" },
@@ -594,13 +689,22 @@ export const SchlussAufruf = ({
           <span aria-hidden className="absolute right-[24%] top-[10%] hidden h-3 w-3 bg-foreground lg:block" />
         </>
       )}
-      <div className="relative z-10">
-        <p className="font-titel font-medium leading-[0.95] tracking-[-0.01em]" style={{ fontSize: "clamp(46px, 6.4vw, 92px)" }}>
+      <div className="relative z-10 mx-auto max-w-[980px]">
+        {oberzeile && <p className="text-[16px] font-semibold leading-6 opacity-90">{oberzeile}</p>}
+        <p
+          className={cn("font-titel font-medium tracking-[-0.01em]", oberzeile && "mt-4", lang ? "leading-[1.05]" : "leading-[0.95]")}
+          style={{ fontSize: lang ? "clamp(34px, 4.4vw, 62px)" : "clamp(46px, 6.4vw, 92px)" }}
+        >
           {titel}
         </p>
+        {satz && <p className="mx-auto mt-6 max-w-[640px] text-[18px] leading-[27px]">{satz}</p>}
         <Ziel
           ziel={ziel}
-          className={cn("mt-[38px] inline-flex h-[60px] items-center gap-3.5 rounded-full bg-white pl-7 pr-2.5 text-[17px] font-extrabold md:text-[19px]", BLAU_AUF_WEISS)}
+          className={cn(
+            "inline-flex h-[60px] items-center gap-3.5 rounded-full bg-white pl-7 pr-2.5 text-[17px] font-extrabold md:text-[19px]",
+            satz ? "mt-8" : "mt-[38px]",
+            BLAU_AUF_WEISS,
+          )}
         >
           {knopfText}
           <span aria-hidden className="grid h-[42px] w-[42px] place-items-center rounded-full bg-primary text-white">
@@ -618,9 +722,10 @@ export const SchlussAufruf = ({
 /* ------------------------------------------------------------------ */
 
 /**
- * Ruhige Tabelle (B1): feiner Rahmen, Ecken 10 px, erste Spalte „Merkmal“ fett, danach eine Spalte je Anbieter. `hervorgehobeneSpalte`
- * ist die Nummer der Anbieter-Spalte (0 ist die erste Anbieter-Spalte, nicht die Merkmal-Spalte) und wird hell hinterlegt, gedacht für
- * unseren Dritten. Am Handy wischt man die Tabelle seitlich, die Merkmal-Spalte klebt, die Seite selbst läuft nicht quer.
+ * Ruhige Tabelle (B1, Base44): feine Linien auch zwischen den Spalten, keine runden Ecken, Kopf leicht getönt, erste Spalte „Merkmal“
+ * fett. `hervorgehobeneSpalte` ist die Nummer der Anbieter-Spalte (0 ist die erste Anbieter-Spalte, nicht die Merkmal-Spalte); sie
+ * wird hellblau hinterlegt (Zellen 7 %, Kopf 13 %), gedacht für unseren Dritten. Am Handy wischt man die Tabelle seitlich, die
+ * Merkmal-Spalte klebt, die Seite selbst läuft nicht quer. Abstand wie ein Bild: 24 px davor, 48 px danach.
  */
 export const RuhigeTabelle = ({
   merkmalTitel = "",
@@ -655,41 +760,39 @@ export const RuhigeTabelle = ({
     return () => ro.disconnect();
   }, []);
 
-  const kopfZelle = "px-4 py-3.5 text-left align-bottom text-[15px] font-extrabold leading-6 border-b border-border";
+  const zelle = cn("border", LINIE);
+  const kopfZelle = cn(zelle, "px-3.5 py-3 text-left align-bottom text-[16px] font-bold leading-[26px] text-foreground");
   return (
-    <figure data-vorlage="ruhige-tabelle" className="my-10 max-w-[720px]">
-      <div ref={rahmen} className="overflow-x-auto rounded-[10px] border border-border">
-        <table aria-label={beschriftung} className="w-full border-separate border-spacing-0 text-[16px] leading-6 text-foreground">
+    <figure data-vorlage="ruhige-tabelle" className="mb-12 mt-6 max-w-[760px]">
+      <div ref={rahmen} className="overflow-x-auto">
+        <table aria-label={beschriftung} className={cn("w-full border-collapse border text-[16px] leading-[26px]", LINIE, TEXT_FARBE)}>
           <thead>
             <tr>
-              <th scope="col" className={cn(kopfZelle, "sticky left-0 z-10 min-w-[136px] bg-muted shadow-[inset_-1px_0_0_hsl(var(--border))] md:w-[30%] md:shadow-none")}>
+              <th scope="col" className={cn(kopfZelle, KOPF_GRUND, "sticky left-0 z-10 min-w-[136px] md:w-[30%]")}>
                 {merkmalTitel || <span className="sr-only">Merkmal</span>}
               </th>
               {spalten.map((s, i) => (
                 <th
                   key={s}
                   scope="col"
-                  className={cn(kopfZelle, "min-w-[136px]", i === hervorgehobeneSpalte ? "bg-primary/15" : "bg-muted")}
+                  className={cn(kopfZelle, "min-w-[136px]", i === hervorgehobeneSpalte ? "bg-primary/[0.13] text-primary" : KOPF_GRUND)}
                 >
                   {s}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="[&>tr:last-child>*]:border-b-0">
+          <tbody>
             {zeilen.map((z) => (
               <tr key={z.schluessel}>
                 <th
                   scope="row"
-                  className="sticky left-0 z-10 min-w-[136px] border-b border-border bg-background px-4 py-3.5 text-left align-top font-bold shadow-[inset_-1px_0_0_hsl(var(--border))] md:shadow-none"
+                  className={cn(zelle, GRUND, "sticky left-0 z-10 min-w-[136px] px-3.5 py-3 text-left align-middle font-bold text-foreground")}
                 >
                   {z.merkmal}
                 </th>
                 {z.werte.map((w, i) => (
-                  <td
-                    key={spalten[i] ?? i}
-                    className={cn("min-w-[136px] border-b border-border px-4 py-3.5 align-top", i === hervorgehobeneSpalte && "bg-accent")}
-                  >
+                  <td key={spalten[i] ?? i} className={cn(zelle, "min-w-[136px] px-3.5 py-3 align-middle", i === hervorgehobeneSpalte && "bg-primary/[0.07]")}>
                     {w}
                   </td>
                 ))}
@@ -709,8 +812,9 @@ export const RuhigeTabelle = ({
 /* ------------------------------------------------------------------ */
 
 /**
- * Bild mit Unterzeile (I1): fester heller Rahmen (Höhe 420 px, am Handy 300 px und randlos), ein kursiver Satz darunter. `alt` und
- * `unterzeile` sind Pflicht. `format`: „quer“ (Bildschirmfoto einer Startseite, volle Breite) oder „hoch“ (App-Bild, 250 px mittig).
+ * Bild mit Unterzeile (I1): fester heller Rahmen (Höhe 460 px, Ecken 10 px, am Handy 300 px und randlos), ein kursiver Satz darunter;
+ * 24 px Luft davor, 48 px danach (Base44). `alt` und
+ * `unterzeile` sind Pflicht. `format`: „quer“ (Bildschirmfoto einer Startseite, volle Breite) oder „hoch“ (App-Bild, 260 px mittig).
  * Fehlt das echte Bild, zeigt `platzhalter` (die Beschriftung) einen sauberen Platzhalter statt `src`.
  */
 export const BildMitUnterzeile = ({
@@ -732,17 +836,17 @@ export const BildMitUnterzeile = ({
 }) => {
   const hoch = format === "hoch";
   return (
-    <figure data-vorlage="bild-mit-unterzeile" className="my-10 max-w-[720px]">
-      <div className="-mx-6 flex h-[300px] justify-center overflow-hidden border-y border-border bg-accent pt-[26px] md:mx-0 md:h-[420px] md:rounded-xl md:border">
+    <figure data-vorlage="bild-mit-unterzeile" className="mb-12 mt-6 max-w-[760px]">
+      <div className={cn("-mx-6 flex h-[300px] justify-center overflow-hidden border-y bg-card pt-[26px] md:mx-0 md:h-[460px] md:rounded-[10px] md:border md:pt-[30px]", LINIE)}>
         {platzhalter || !src ? (
           <div
             role="img"
             aria-label={alt}
-            className={cn("flex flex-col gap-3 rounded-t-[22px] border border-b-0 border-border bg-background p-5", hoch ? "w-[250px]" : "w-full")}
+            className={cn("flex flex-col gap-3 rounded-t-[22px] border border-b-0 border-border bg-muted p-5", hoch ? "w-[260px]" : "w-full")}
           >
-            <span className="h-2 w-2/5 rounded bg-muted" />
-            <span className="h-2 w-4/5 rounded bg-muted" />
-            <span className="h-2 w-3/5 rounded bg-muted" />
+            <span className="h-2 w-2/5 rounded bg-border" />
+            <span className="h-2 w-4/5 rounded bg-border" />
+            <span className="h-2 w-3/5 rounded bg-border" />
             <span className="mt-auto pb-4 text-center text-[14px] leading-5 text-muted-foreground">Bild folgt: {platzhalter ?? alt}</span>
           </div>
         ) : (
@@ -755,12 +859,12 @@ export const BildMitUnterzeile = ({
             decoding="async"
             className={cn(
               "block h-auto rounded-t-[22px] object-top",
-              hoch ? "w-[250px] shadow-[0_10px_30px_rgb(0_0_0/.15)]" : "w-full",
+              hoch ? "w-[260px] shadow-[0_10px_30px_rgb(0_0_0/.15)]" : "w-full",
             )}
           />
         )}
       </div>
-      <figcaption className="mt-3 text-[16px] italic leading-6 text-foreground">{unterzeile}</figcaption>
+      <figcaption className="mt-3 text-[16px] italic leading-6 text-muted-foreground">{unterzeile}</figcaption>
     </figure>
   );
 };
@@ -769,22 +873,45 @@ export const BildMitUnterzeile = ({
 /* 8 Fragen am Ende                                                    */
 /* ------------------------------------------------------------------ */
 
-export type Frage = { frage: string; antwort: string };
+/**
+ * Eine Frage mit Antwort. `antwort` ist ein React-Knoten (Text mit Links, zum Beispiel `<TL to="…">…</TL>`) oder eine Liste solcher
+ * Knoten, dann ist jeder Eintrag ein eigener Absatz. Fürs FAQ-Schema wird daraus der reine Text (Absätze mit Leerzeichen verbunden).
+ */
+export type Frage = { frage: string; antwort: ReactNode | ReactNode[] };
+
+const absaetzeVon = (antwort: Frage["antwort"]): ReactNode[] => (Array.isArray(antwort) ? antwort : [antwort]);
+
+/** Reiner Text einer Antwort fürs Schema. */
+export const antwortText = (antwort: Frage["antwort"]) =>
+  absaetzeVon(antwort)
+    .map(knotenText)
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
 
 /** FAQPage-Knoten für das `@graph` des Beitrags (wie in SindAktienHalal): genau ein JSON-LD je Seite, über `Seo jsonLd`. */
 export const faqSchema = (fragen: Frage[], url: string) => ({
   "@type": "FAQPage",
   "@id": `${url}#fragen`,
-  mainEntity: fragen.map((f) => ({ "@type": "Question", name: f.frage, acceptedAnswer: { "@type": "Answer", text: f.antwort } })),
+  mainEntity: fragen.map((f) => ({ "@type": "Question", name: f.frage, acceptedAnswer: { "@type": "Answer", text: antwortText(f.antwort) } })),
 });
 
-/** Fragen ausgeklappt: je Frage eine H3, darunter sofort die Antwort (40 bis 75 Wörter). Nichts zum Aufklappen. */
+/**
+ * Fragen ausgeklappt (F1): je Frage eine H3 (22/30), darunter sofort die Antwort in einem oder mehreren Absätzen (40 bis 75 Wörter).
+ * Nichts zum Aufklappen. Links stehen im Text der Antwort.
+ */
 export const FragenOffen = ({ fragen }: { fragen: Frage[] }) => (
-  <div data-vorlage="fragen-offen" className="mt-6 max-w-[720px]">
+  <div data-vorlage="fragen-offen" className="max-w-[760px]">
     {fragen.map((f) => (
       <div key={f.frage} className="mt-8 first:mt-0">
-        <h3 className="text-[20px] font-semibold leading-[1.35] text-foreground">{f.frage}</h3>
-        <p className="mt-2 text-[18px] leading-[30px] text-foreground">{f.antwort}</p>
+        <h3 className="text-[22px] font-bold leading-[30px] text-foreground">{f.frage}</h3>
+        <div className={cn("mt-3 space-y-6 text-[18px] leading-[30px]", TEXT_FARBE)}>
+          {absaetzeVon(f.antwort).map((a, i) => (
+            <p key={i}>
+              <Fragment>{a}</Fragment>
+            </p>
+          ))}
+        </div>
       </div>
     ))}
   </div>
@@ -796,7 +923,7 @@ export const FragenOffen = ({ fragen }: { fragen: Frage[] }) => (
 
 /** Überschrift eines Schritts („01. …“) mit blauem Quadrat davor, für Anleitungen. Ist eine H3. */
 export const SchrittKopf = ({ nummer, titel, id }: { nummer: number; titel: string; id?: string }) => (
-  <h3 id={id} className="font-titel mt-14 flex scroll-mt-24 items-start gap-3 text-[24px] font-medium leading-[1.2] text-foreground md:text-[28px]">
+  <h3 id={id} className="font-titel mb-3 mt-10 flex scroll-mt-24 items-start gap-3 text-[24px] font-medium leading-[1.2] text-foreground md:text-[28px]">
     <span aria-hidden className="mt-[0.45em] h-3 w-3 shrink-0 bg-primary" />
     <span>
       <span className="tabular-nums text-primary">{String(nummer).padStart(2, "0")}.</span> {titel}

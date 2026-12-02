@@ -229,6 +229,14 @@
     --input: 220 16% 90%;
     --ring: 219 100% 49%;
 
+    /* Blog im neuen Aufbau (SEO99): ruhiger getönter Grund wie bei Base44, kühl zu unserem Blau (Wahl H2 im Element-Vergleich).
+       Ein Ort für die Wahl: H1 warm 40 8% 93% / 40 10% 88%, H2 kühl (steht hier), H3 Weiß 0 0% 100% / 220 16% 95%.
+       Grund trägt die ganze Beitragsfläche, Kasten das Inhaltsverzeichnis, die Rubrik-Marke und ruhige Blöcke, Text den Fließtext. */
+    --blog-grund: 220 33% 95.5%;
+    --blog-kasten: 220 30% 90.5%;
+    --blog-text: 222 16% 24%;
+    --blog-linie: 222 30% 12% / 0.12;
+
     --nav: 0 0% 100%;
     --nav-foreground: 222 30% 12%;
     /* Grundflaeche = Seitenhintergrund. Kein Wechsel mehr zwischen hell/dunkel. */
@@ -305,6 +313,12 @@
 
     --border: 222 14% 19%;
     --input: 222 14% 22%;
+
+    /* Blog im neuen Aufbau: dunkle Entsprechung zu H2, ein Hauch heller als die Seite, damit Karten und Rechner sich abheben. */
+    --blog-grund: 222 22% 9.5%;
+    --blog-kasten: 222 20% 14.5%;
+    --blog-text: 220 16% 82%;
+    --blog-linie: 220 27% 97% / 0.14;
 
     --nav: 223 24% 6%;
     --nav-foreground: 220 27% 97%;

@@ -28,38 +28,40 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
       </MemoryRouter>,
     ).container;
 
-  /** Zahl in der Spalte „Depots“ der ersten Tabelle, je ETF-Zeile. */
-  const tabellenZahlen = (c: HTMLElement) => {
-    const tabelle = c.querySelector("table")!;
-    const kopf = [...tabelle.querySelectorAll("thead th")].map((th) => th.textContent ?? "");
-    const spalte = kopf.findIndex((t) => t.startsWith("Depots"));
-    expect(spalte).toBeGreaterThan(0);
-    return [...tabelle.querySelectorAll("tbody tr")].map((tr) => Number(tr.querySelectorAll("td")[spalte - 1].textContent));
-  };
+  /** Zahl aus „Kaufbar bei N Depots“ im Eintrag, je ETF-Zeile (SEO99: die Spalte „Depots“ der Tabelle ist in den Eintrag gewandert). */
+  const eintragsZahlen = (c: HTMLElement) =>
+    etfListe.map((e) => {
+      const text = c.querySelector(`article#${anker(e)}`)!.textContent ?? "";
+      const m = /Kaufbar bei (\d+) Depots/.exec(text);
+      expect(m, `Platz ${e.platz}: „Kaufbar bei N Depots“ fehlt im Eintrag`).not.toBeNull();
+      return Number(m![1]);
+    });
 
-  it("die Tabelle zeigt für jeden ETF die berechnete Zahl", () => {
+  it("die Tabelle nennt alle ETFs, jeder Eintrag zeigt die berechnete Zahl", () => {
     const c = zeige();
-    expect(tabellenZahlen(c)).toEqual(etfListe.map((e) => kaufbarBei(e.isin).length));
+    const zeilen = c.querySelector("table")!.querySelectorAll("tbody tr");
+    expect(zeilen.length).toBe(etfListe.length);
+    expect(eintragsZahlen(c)).toEqual(etfListe.map((e) => kaufbarBei(e.isin).length));
   });
 
-  it("jeder Eintrag nennt im Text dieselbe Kaufbar-Zahl wie die Tabelle", () => {
+  it("jeder Eintrag nennt im Text dieselbe Kaufbar-Zahl wie die Berechnung", () => {
     const c = zeige();
-    const tabelle = tabellenZahlen(c);
+    const zahlen = eintragsZahlen(c);
     etfListe.forEach((e, i) => {
       const text = c.querySelector(`article#${anker(e)}`)!.textContent ?? "";
-      const treffer = [...text.matchAll(/(?:kannst du ihn bei|kaufbar bei) (\d+)/g)].map((m) => Number(m[1]));
-      for (const zahl of treffer) expect(zahl, `Platz ${e.platz}`).toBe(tabelle[i]);
+      const treffer = [...text.matchAll(/(?:kannst du ihn bei|kaufbar bei) (\d+)/gi)].map((m) => Number(m[1]));
+      expect(treffer.length, `Platz ${e.platz}`).toBeGreaterThan(0);
+      for (const zahl of treffer) expect(zahl, `Platz ${e.platz}`).toBe(zahlen[i]);
     });
-    // Platz 1, 2 und 3 nennen die Zahl wirklich (nicht still weggefallen).
-    expect(c.querySelector(`article#${anker(etfListe[0])}`)!.textContent).toMatch(/kannst du ihn bei \d+ Depots/);
   });
 
-  it("„Das Wichtigste“ nennt die Zahl von Platz 1 aus der Tabelle", () => {
+  it("„Das Wichtigste“ nennt die Zahl von Platz 1 aus der Berechnung", () => {
     const c = zeige();
     const wichtig = c.querySelector("section#das-wichtigste, #das-wichtigste")!.closest("section")!.textContent ?? "";
     const m = /bei (\d+) Depots zu haben/.exec(wichtig);
     expect(m, "Satz mit Depotzahl fehlt in „Das Wichtigste“").not.toBeNull();
-    expect(Number(m![1])).toBe(tabellenZahlen(c)[0]);
+    expect(Number(m![1])).toBe(kaufbarBei(etfListe[0].isin).length);
+    expect(Number(m![1])).toBe(eintragsZahlen(c)[0]);
   });
 
   it("jede Sparplan-Zahl im Text ist die berechnete", () => {
@@ -81,20 +83,12 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(c.textContent).not.toMatch(/\{(?:kaufbar|sparplan)\}/);
   });
 
-  it("das Video steht bei etwa 30 % des Textes, nicht bei Platz 1", () => {
+  it("das Video steht im Abschnitt „Was ein Halal ETF ist“, nicht bei Platz 1 und nicht an einer Tabelle", () => {
     const c = zeige();
     const video = c.querySelector("figure button[aria-label^='Video abspielen']")!.closest("figure")!;
-    const walker = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
-    let gesamt = 0;
-    let davor = 0;
-    while (walker.nextNode()) {
-      const n = walker.currentNode;
-      if (!davor && video.contains(n)) davor = gesamt;
-      gesamt += (n.textContent ?? "").length;
-    }
-    const anteil = davor / gesamt;
-    expect(anteil).toBeGreaterThan(0.25);
-    expect(anteil).toBeLessThan(0.4);
+    // SEO99: das Video gehört zur Halal-Prüfung und steht dort, nicht mehr bei etwa 30 % des Textes.
+    expect(video.closest("section")!.querySelector("h2")!.id).toBe("was-ist-ein-halal-etf");
+    expect(c.querySelector(`article#${anker(etfListe[0])}`)!.contains(video)).toBe(false);
     // Nicht direkt unter oder über einer Tabelle.
     expect(video.previousElementSibling?.tagName).not.toBe("TABLE");
     expect(video.nextElementSibling?.tagName).not.toBe("TABLE");

@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
 import Seo from "@/components/Seo";
-import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE, DasWichtigste, H2, Werbung } from "@/components/blog/bausteine";
+import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE, Werbung } from "@/components/blog/bausteine";
 import {
   AufrufBlock,
   BeitragsKopf,
   BeitragsRahmen,
   BildMitUnterzeile,
+  DasWichtigsteListe,
   Fliesstext,
   FragenOffen,
+  H2,
   InhaltLinks,
   RuhigeTabelle,
   SchlussAufruf,
@@ -123,39 +125,29 @@ const EINTRAEGE: Eintrag[] = [
   { id: "haeufige-fragen", titel: "Häufige Fragen" },
 ];
 
-const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
-  {
-    lead: "Den Übertrag weg von Trade Republic startest du selbst in der Trade-Republic-App, sobald dein neues Depot steht.",
-    text: "Ein Antrag nur beim neuen Broker reicht nicht.",
-  },
-  {
-    lead: "Für dich ist der Übertrag kostenlos.",
-    text: "Nur Kosten von Dritten, etwa bei Wertpapieren mit Lagerstelle im Ausland, darf eine Bank weitergeben.",
-  },
-  {
-    lead: "Nach Vorgabe der BaFin soll ein Depotübertrag längstens drei Wochen dauern.",
-    text: "So lange kannst du die Papiere nicht verkaufen.",
-  },
-  {
-    lead: "Nur ganze Stücke ziehen um.",
-    text: "Bruchstücke aus Sparplänen verkaufst du vorher, deinen Sparplan legst du im neuen Depot neu an.",
-  },
-  {
-    lead: `Von den ${GESAMT} Halal-ETFs und Fonds aus unserem Vergleich kaufst du bei Trade Republic ${etf(tr).x}, bei ${d1.name} ${kaufstBei(d1)} und bei ${d3.name} ${kaufstBei(d3)}.`,
-    text: "",
-  },
+/** „Das Wichtigste“: fünf ganze Sätze, wortgleich aus der Textvorlage; die Zahlen der Halal-ETFs kommen aus den Depot-Daten. */
+const WICHTIGSTES: string[] = [
+  "Den Übertrag weg von Trade Republic startest du selbst in der Trade-Republic-App, sobald dein neues Depot steht. Ein Antrag nur beim neuen Broker reicht nicht.",
+  "Für dich ist der Übertrag kostenlos. Nur Kosten von Dritten, etwa bei Wertpapieren mit Lagerstelle im Ausland, darf eine Bank weitergeben.",
+  "Nach Vorgabe der BaFin soll ein Depotübertrag längstens drei Wochen dauern. So lange kannst du die Papiere nicht verkaufen.",
+  "Nur ganze Stücke ziehen um. Bruchstücke aus Sparplänen verkaufst du vorher, deinen Sparplan legst du im neuen Depot neu an.",
+  `Von den ${GESAMT} Halal-ETFs und Fonds aus unserem Vergleich kaufst du bei Trade Republic ${etf(tr).x}, bei ${d1.name} ${kaufstBei(d1)} und bei ${d3.name} ${kaufstBei(d3)}.`,
 ];
 
 const FRAGEN: Frage[] = [
   {
     frage: "Wie lange dauert der Depotübertrag bei Trade Republic?",
-    antwort:
-      "Längstens drei Wochen soll ein Depotübertrag nach Vorgabe der BaFin dauern. Smartbroker+ nennt für Überträge im Inland in der Regel zwei bis drei Wochen. Ist der Übertrag nach drei Wochen nicht fertig, muss dir die Bank eine Zwischennachricht mit Grund schicken. Kommt auch nach fünf weiteren Arbeitstagen keine, beschwerst du dich bei der Bank und danach bei der BaFin.",
+    antwort: [
+      "Längstens drei Wochen soll ein Depotübertrag nach Vorgabe der BaFin dauern. Smartbroker+ nennt für Überträge im Inland in der Regel zwei bis drei Wochen. Ist der Übertrag nach drei Wochen nicht fertig, muss dir die Bank eine Zwischennachricht mit Grund schicken.",
+      "Kommt auch nach fünf weiteren Arbeitstagen keine, beschwerst du dich bei der Bank und danach bei der BaFin.",
+    ],
   },
   {
     frage: "Was kostet der Depotübertrag bei Trade Republic?",
-    antwort:
-      "Nichts. Der Bundesgerichtshof hat 2004 entschieden, dass eine Bank für den Depotwechsel keine Gebühren verlangen darf. Kosten von Dritten darf sie aber weitergeben, etwa wenn sich für ausländische Wertpapiere die Lagerstelle ändert. Das kommt selten vor. Hast du viele exotische Papiere, frag vor dem Übertrag beim Kundenservice nach.",
+    antwort: [
+      "Nichts. Der Bundesgerichtshof hat 2004 entschieden, dass eine Bank für den Depotwechsel keine Gebühren verlangen darf. Kosten von Dritten darf sie aber weitergeben, etwa wenn sich für ausländische Wertpapiere die Lagerstelle ändert.",
+      "Das kommt selten vor. Hast du viele exotische Papiere, frag vor dem Übertrag beim Kundenservice nach.",
+    ],
   },
   {
     frage: "Kann ich mein Trade Republic Depot übertragen, ohne zu verkaufen?",
@@ -169,8 +161,10 @@ const FRAGEN: Frage[] = [
   },
   {
     frage: "Werden meine Kaufkurse beim Depotübertrag mitgeschickt?",
-    antwort:
-      "Ja. Das Einkommensteuergesetz verpflichtet die alte Bank, der neuen die Anschaffungsdaten mitzuteilen. Fehlen sie, bemisst die Bank die Steuer beim Verkauf pauschal nach 30 Prozent des Verkaufserlöses. Prüfe deshalb nach dem Übertrag die Kaufkurse und heb deine Kaufabrechnungen auf. Die Daten kommen oft ein paar Tage nach den Papieren.",
+    antwort: [
+      "Ja. Das Einkommensteuergesetz verpflichtet die alte Bank, der neuen die Anschaffungsdaten mitzuteilen. Fehlen sie, bemisst die Bank die Steuer beim Verkauf pauschal nach 30 Prozent des Verkaufserlöses.",
+      "Prüfe deshalb nach dem Übertrag die Kaufkurse und heb deine Kaufabrechnungen auf. Die Daten kommen oft ein paar Tage nach den Papieren.",
+    ],
   },
 ];
 
@@ -254,25 +248,23 @@ const TradeRepublicDepotuebertrag = () => (
       }
       schluss={
         <SchlussAufruf
+          oberzeile="Dein nächster Schritt"
           titel={
             <>
-              <span className="mb-4 block font-sans text-[16px] font-semibold leading-6 tracking-normal opacity-90">Dein nächster Schritt</span>
               Erst das Ziel,
               <br />
               dann der Umzug
-              <span className="mx-auto mt-5 block max-w-[560px] font-sans text-[18px] font-normal leading-[27px] tracking-normal">
-                Sieh dir unsere drei vorderen Depots an und eröffne das, in das deine Wertpapiere ziehen sollen.
-              </span>
             </>
           }
+          satz="Sieh dir unsere drei vorderen Depots an und eröffne das, in das deine Wertpapiere ziehen sollen."
           knopfText="Depots vergleichen"
           ziel="/vergleich/depot"
         />
       }
     >
-      <DasWichtigste id="das-wichtigste" titel="Das Wichtigste" punkte={WICHTIGSTES} />
+      <DasWichtigsteListe punkte={WICHTIGSTES} />
 
-      <Fliesstext className="mt-10">
+      <Fliesstext>
         <p>
           Den Trade Republic Depotübertrag startest du in der Trade-Republic-App unter Wertpapierübertrag, nachdem du dein neues Depot eröffnet
           hast. Für dich ist er kostenlos, nur Kosten von Dritten können in Ausnahmefällen anfallen. Nach Vorgabe der BaFin soll er längstens drei
@@ -479,7 +471,7 @@ const TradeRepublicDepotuebertrag = () => (
         />
       </section>
 
-      <section className="mt-14">
+      <section>
         <H2 id="nicht-mit">Was nicht mit umzieht</H2>
         <Fliesstext>
           <p>
@@ -503,7 +495,7 @@ const TradeRepublicDepotuebertrag = () => (
         </Fliesstext>
       </section>
 
-      <section className="mt-14">
+      <section>
         <H2 id="wohin">Wohin übertragen?</H2>
         <Fliesstext>
           <p>
@@ -543,7 +535,7 @@ const TradeRepublicDepotuebertrag = () => (
         </Fliesstext>
       </section>
 
-      <section className="mt-14">
+      <section>
         <H2 id="fehler">Typische Fehler beim Übertrag</H2>
         <Fliesstext>
           <ul>
@@ -557,7 +549,7 @@ const TradeRepublicDepotuebertrag = () => (
         </Fliesstext>
       </section>
 
-      <section className="mt-14">
+      <section>
         <H2 id="erst-depot">Erst das neue Depot, dann der Übertrag</H2>
         <Fliesstext>
           <p>
@@ -571,7 +563,7 @@ const TradeRepublicDepotuebertrag = () => (
         </Fliesstext>
       </section>
 
-      <section className="mt-14">
+      <section>
         <H2 id="haeufige-fragen">Häufige Fragen</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>

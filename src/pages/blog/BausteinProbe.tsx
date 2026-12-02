@@ -6,6 +6,7 @@ import {
   BeitragsKopf,
   BeitragsRahmen,
   BildMitUnterzeile,
+  DasWichtigsteListe,
   Fliesstext,
   FragenOffen,
   H2,
@@ -33,6 +34,7 @@ const URL_VOLL = `https://finanzmuslim.com${PFAD}`;
 const DATUM = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
 
 const EINTRAEGE: Eintrag[] = [
+  { id: "das-wichtigste", titel: "Das Wichtigste" },
   { id: "was-ist-das", titel: "Was ist ein Depotübertrag?" },
   { id: "tabelle", titel: "Die drei vorderen Depots im Vergleich" },
   { id: "kosten", titel: "Was kostet der Wechsel?", tief: true },
@@ -44,13 +46,20 @@ const EINTRAEGE: Eintrag[] = [
 const FRAGEN: Frage[] = [
   {
     frage: "Was ist ein Depotübertrag?",
-    antwort:
-      "Beim Depotübertrag wandern deine Wertpapiere von einem Anbieter zum anderen. Du verkaufst nichts. Du gibst beim neuen Anbieter einen Auftrag auf, der alte Anbieter bucht die Papiere dorthin um. Danach liegen sie im neuen Depot, und das alte kannst du schließen.",
+    antwort: [
+      "Beim Depotübertrag wandern deine Wertpapiere von einem Anbieter zum anderen. Du verkaufst nichts. Du gibst beim neuen Anbieter einen Auftrag auf, der alte Anbieter bucht die Papiere dorthin um.",
+      "Danach liegen sie im neuen Depot, und das alte kannst du schließen.",
+    ],
   },
   {
     frage: "Muss ich dafür verkaufen?",
-    antwort:
-      "Nein. Ein Übertrag ersetzt den Verkauf. Das ist der Grund, warum er sich lohnt, wenn du deine Papiere behalten willst. Prüfe vorab bei beiden Anbietern, ob jedes Papier übertragbar ist, denn nicht jeder Anbieter nimmt jedes Papier an.",
+    antwort: (
+      <>
+        Nein. Ein Übertrag ersetzt den Verkauf. Das ist der Grund, warum er sich lohnt, wenn du deine Papiere behalten willst. Prüfe vorab bei beiden
+        Anbietern, ob jedes Papier übertragbar ist, denn nicht jeder Anbieter nimmt jedes Papier an. Welche Depots viele Halal-ETFs führen, zeigt der{" "}
+        <TL to="/vergleich/depot">Depot-Vergleich</TL>.
+      </>
+    ),
   },
   {
     frage: "Wie lange dauert ein Übertrag?",
@@ -91,6 +100,8 @@ const BausteinProbe = () => {
             bild={<TitelbildBlau logos={drei.map((d) => ({ name: d.anbieter.name, domain: d.anbieter.domain }))} alt="Logos der drei vorderen Depots im Vergleich" />}
             veroeffentlicht={DATUM}
             aktualisiert={DATUM}
+            lesezeit={6}
+            rolle="Gründer von finanzmuslim"
             url={URL_VOLL}
           />
         }
@@ -104,6 +115,7 @@ const BausteinProbe = () => {
           <>
             <Marker>Baustein: SchlussAufruf (S1)</Marker>
             <SchlussAufruf
+              oberzeile="Dein nächster Schritt"
               titel={
                 <>
                   Genug gelesen.
@@ -111,6 +123,7 @@ const BausteinProbe = () => {
                   Jetzt vergleichen.
                 </>
               }
+              satz="Im Depot-Vergleich siehst du, welche Depots vorn liegen."
               knopfText="Top 3 Depots ansehen"
               ziel="/vergleich/depot"
               danach="Öffnet unseren Depot-Vergleich."
@@ -118,7 +131,16 @@ const BausteinProbe = () => {
           </>
         }
       >
-        <Etikett className="text-primary">Baustein: Fliesstext mit H2 und H3</Etikett>
+        <Etikett className="mb-6 text-primary">Baustein: DasWichtigsteListe (W1)</Etikett>
+        <DasWichtigsteListe
+          punkte={[
+            "Ein Depotübertrag zieht deine Wertpapiere um, ohne dass du verkaufst.",
+            "Den Auftrag gibst du je nach Anbieter beim neuen oder beim alten Depot auf.",
+            "Bruchstücke aus Sparplänen ziehen oft nicht mit um.",
+            "Plane einige Wochen Puffer ein, in dieser Zeit sind die Papiere gesperrt.",
+          ]}
+        />
+        <Etikett className="mt-16 text-primary">Baustein: Fliesstext mit H2 und H3</Etikett>
         <H2 id="was-ist-das">Was ist ein Depotübertrag?</H2>
         <Fliesstext>
           <p>
@@ -151,7 +173,7 @@ const BausteinProbe = () => {
           danach="Öffnet unseren Depot-Vergleich."
         />
 
-        <section className="mt-14">
+        <section>
           <Marker>Baustein: RuhigeTabelle (B1), der Dritte hervorgehoben</Marker>
           <H2 id="tabelle">Die drei vorderen Depots im Vergleich</H2>
           <Fliesstext>
@@ -209,7 +231,7 @@ const BausteinProbe = () => {
           ziel="/vergleich/depot"
         />
 
-        <section className="mt-14">
+        <section>
           <Marker>Baustein: SchrittKopf</Marker>
           <H2 id="schritte">Der Übertrag in drei Schritten</H2>
           <SchrittKopf nummer={1} titel="Neues Depot eröffnen" />
@@ -232,7 +254,7 @@ const BausteinProbe = () => {
           </Fliesstext>
         </section>
 
-        <section className="mt-14">
+        <section>
           <Marker>Baustein: BildMitUnterzeile (echtes Bild und Platzhalter)</Marker>
           <H2 id="bilder">Bilder mit Unterzeile</H2>
           <BildMitUnterzeile
@@ -250,7 +272,7 @@ const BausteinProbe = () => {
           />
         </section>
 
-        <section className="mt-14">
+        <section>
           <Marker>Baustein: FragenOffen mit FAQPage-JSON-LD über Seo</Marker>
           <H2 id="haeufige-fragen">Häufige Fragen</H2>
           <FragenOffen fragen={FRAGEN} />

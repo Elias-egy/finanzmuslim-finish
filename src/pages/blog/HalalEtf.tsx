@@ -1,11 +1,10 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Play } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import Seo from "@/components/Seo";
 import {
   BIO,
-  DasWichtigste,
   Etikett,
   GoogleKasten,
   INSTAGRAM,
@@ -22,7 +21,9 @@ import {
   BeitragsKopf,
   BeitragsRahmen,
   BildMitUnterzeile,
+  DasWichtigsteListe,
   Fliesstext,
+  FragenOffen,
   H2,
   InhaltLinks,
   RuhigeTabelle,
@@ -32,6 +33,7 @@ import {
   faqSchema,
   topDrei,
   type Eintrag as InhaltEintrag,
+  type Frage,
 } from "@/components/blog/bausteine2";
 import eliasPortrait from "@/assets/elias-autor.webp";
 import { kursFuerIsin, kursStand } from "@/lib/kurse";
@@ -64,6 +66,9 @@ const UNTERZEILE = "Was die acht ETFs kosten, was sie gebracht haben und bei wel
 const TITELBILD = "/bilder/blog/halal-etf/beste-halal-etfs-2026.jpg";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
+const ROLLE = "Gründer von finanzmuslim";
+/** Lesedauer in Minuten: Wörter im Beitrag (innerText von main bei 1440) durch 200, aufgerundet. */
+const LESEZEIT = 20;
 
 /** Stand der Kursreihe ist der Abruftag; fällt er aufs Wochenende, gilt der Freitag davor. */
 function letzterHandelstag(stand: string): string {
@@ -153,7 +158,7 @@ const EINTRAEGE: InhaltEintrag[] = [
   { id: "haeufige-fragen", titel: "Häufige Fragen" },
 ];
 
-const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
+const WICHTIGSTES: { lead: string; text: string }[] = [
   {
     lead: "Acht Halal ETFs im Vergleich, alle in Deutschland zu kaufen.",
     text: `Der bekannteste ist der ${PLATZ_EINS.name}, seit ${anlageVon(PLATZ_EINS.isin).auflage?.slice(-4)} am Markt und bei ${PLATZ_EINS_KAUFBAR} Depots zu haben.`,
@@ -176,62 +181,63 @@ const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
   },
 ];
 
-/** Antwort einer Frage als Teile: Text oder Link. Aus den Teilen entstehen die Anzeige und der Klartext für das Fragen-Schema. */
-type Teil = string | { to: string; text: string };
-type FrageMitLinks = { frage: string; teile: Teil[] };
-
-const FRAGEN: FrageMitLinks[] = [
+/** Fragen mit Links im Antworttext (FragenOffen aus bausteine2.tsx); das FAQ-Schema bekommt daraus den reinen Text. */
+const FRAGEN: Frage[] = [
   {
     frage: "Ist ein ETF halal oder haram?",
-    teile: [
+    antwort:
       "Das hängt davon ab, was er kauft. Ein normaler ETF kauft auch Banken und Versicherungen. Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen. Der normale MSCI World enthält Banken und Versicherungen. Die acht ETFs hier kaufen nur, was eine Shariah-Prüfung besteht. Raus fliegt auch, wer zu viele Schulden auf Zinsen hat.",
-    ],
   },
   {
     frage: "Welche Halal ETFs gibt es bei Trade Republic?",
-    teile: [
-      `Laut Wertpapiersuche von Trade Republic kannst du ${tradeRepublicZahl} der ${etfListe.length} ETFs dieser Liste kaufen, alle außer ${ohneTradeRepublic.join(", ")}. Den bekommst du zum Beispiel bei Traders Place oder Consorsbank, die alle acht führen. Welches Depot welche Halal ETFs hat, siehst du unter `,
-      { to: "/vergleich/depot", text: ANKER_VERGLEICH["/vergleich/depot"] },
-      ".",
-    ],
+    antwort: (
+      <>
+        Laut Wertpapiersuche von Trade Republic kannst du {tradeRepublicZahl} der {etfListe.length} ETFs dieser Liste kaufen, alle außer{" "}
+        {ohneTradeRepublic.join(", ")}. Den bekommst du zum Beispiel bei Traders Place oder Consorsbank, die alle acht führen. Welches Depot welche Halal ETFs
+        hat, siehst du unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
+      </>
+    ),
   },
   {
     frage: "Ist der MSCI World halal?",
-    teile: [
-      `Der normale MSCI World filtert nicht nach islamischen Regeln und enthält Banken und Versicherungen. Die geprüfte Fassung ist der MSCI World Islamic, den du mit Platz 1 kaufst. Er kostet ${anlageVon(PLATZ_EINS.isin).kostenLabel} im Jahr, bei 10.000 € also ${kostenEuro(PLATZ_EINS)}, und ist seit ${monatJahr(anlageVon(PLATZ_EINS.isin).auflage!)} am Markt. `,
-      { to: `/halal-anlagen/${anker(PLATZ_EINS)}`, text: `${PLATZ_EINS.name} ansehen` },
-    ],
+    antwort: (
+      <>
+        Der normale MSCI World filtert nicht nach islamischen Regeln und enthält Banken und Versicherungen. Die geprüfte Fassung ist der MSCI World Islamic,
+        den du mit Platz 1 kaufst. Er kostet {anlageVon(PLATZ_EINS.isin).kostenLabel} im Jahr, bei 10.000 € also {kostenEuro(PLATZ_EINS)}, und ist seit{" "}
+        {monatJahr(anlageVon(PLATZ_EINS.isin).auflage!)} am Markt. <TL to={`/halal-anlagen/${anker(PLATZ_EINS)}`}>{PLATZ_EINS.name} ansehen</TL>
+      </>
+    ),
   },
   {
     frage: "Welche ETFs sind scharia-konform?",
-    teile: [
+    antwort:
       "So nennen sich ETFs mit Islamic oder Shariah im Namen. Alle acht in dieser Liste kaufen nur, was eine Shariah-Prüfung besteht. Andere Namen dafür sind islamische ETFs, auf Englisch Islamic ETF. In Deutschland habe ich 12 gefunden, die du kaufen kannst, acht davon stehen hier.",
-    ],
   },
   {
     frage: "Wie prüfe ich, ob ein ETF halal ist?",
-    teile: [
-      `Such die ISIN, nicht den Namen, in unserer Datenbank. Dort steht bei jeder Anlage, wer sie prüft. Die ISIN ist die Nummer, an der du ein Wertpapier eindeutig erkennst, bei Platz 1 ist das ${PLATZ_EINS.isin}. Im Video oben erkläre ich, woran du erkennst, ob ein ETF halal ist. `,
-      { to: "/halal-anlagen", text: "Zur Datenbank der Halal-Anlagen" },
-    ],
+    antwort: (
+      <>
+        Such die ISIN, nicht den Namen, in unserer Datenbank. Dort steht bei jeder Anlage, wer sie prüft. Die ISIN ist die Nummer, an der du ein Wertpapier
+        eindeutig erkennst, bei Platz 1 ist das {PLATZ_EINS.isin}. Im Video oben erkläre ich, woran du erkennst, ob ein ETF halal ist.{" "}
+        <TL to="/halal-anlagen">Zur Datenbank der Halal-Anlagen</TL>
+      </>
+    ),
   },
   {
     frage: "Was kostet ein Halal ETF im Jahr?",
-    teile: [
-      `Auf dieser Liste ${anlageVon(guenstigste[0].isin).kostenLabel.replace(/\s*%$/, "")} bis ${anlageVon(teuerster.isin).kostenLabel} im Jahr, bei 10.000 € also ${zahlDe(kostenMin * 100)} bis ${kostenEuro(teuerster)}. Dazu kommen die Gebühren deines Depots, bei vielen ab 0 €. Ein aktiver Shariah-Fonds aus unserer Datenbank kostet 1,81 % im Jahr, bei 10.000 € also 181 €. Am günstigsten sind hier ${aufzaehlung(guenstigste.map((e) => `Platz ${e.platz}`))} mit je ${anlageVon(guenstigste[0].isin).kostenLabel}.`,
-    ],
+    antwort: `Auf dieser Liste ${anlageVon(guenstigste[0].isin).kostenLabel.replace(/\s*%$/, "")} bis ${anlageVon(teuerster.isin).kostenLabel} im Jahr, bei 10.000 € also ${zahlDe(kostenMin * 100)} bis ${kostenEuro(teuerster)}. Dazu kommen die Gebühren deines Depots, bei vielen ab 0 €. Ein aktiver Shariah-Fonds aus unserer Datenbank kostet 1,81 % im Jahr, bei 10.000 € also 181 €. Am günstigsten sind hier ${aufzaehlung(guenstigste.map((e) => `Platz ${e.platz}`))} mit je ${anlageVon(guenstigste[0].isin).kostenLabel}.`,
   },
   {
     frage: "Muss ich die Erträge eines Halal ETFs reinigen?",
-    teile: [
-      "Ja, den kleinen unreinen Anteil gibst du als Spende weiter, wenn der Fonds es nicht selbst tut. Bei den vier iShares-ETFs dieser Liste spendet ihn laut Verkaufsprospekt der Fonds. Bei den anderen sieh im Verkaufsprospekt nach, ob der Fonds spendet. Wenn nicht, gibst du den Anteil selbst weiter. ",
-      { to: "/blog/ertraege-reinigen", text: "So rechnest du die Reinigung" },
-    ],
+    antwort: (
+      <>
+        Ja, den kleinen unreinen Anteil gibst du als Spende weiter, wenn der Fonds es nicht selbst tut. Bei den vier iShares-ETFs dieser Liste spendet ihn laut
+        Verkaufsprospekt der Fonds. Bei den anderen sieh im Verkaufsprospekt nach, ob der Fonds spendet. Wenn nicht, gibst du den Anteil selbst weiter.{" "}
+        <TL to="/blog/ertraege-reinigen">So rechnest du die Reinigung</TL>
+      </>
+    ),
   },
 ];
-
-const teilText = (t: Teil) => (typeof t === "string" ? t : t.text);
-const frageKlartext = (f: FrageMitLinks) => ({ frage: f.frage, antwort: f.teile.map(teilText).join("") });
 
 const PASST_DAZU: { to: string; name: string; text: string }[] = [
   { to: "/blog/girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen", text: "Dein Konto zinsfrei in sechs Handgriffen." },
@@ -291,7 +297,7 @@ const graph = () => ({
         url: `${URL_VOLL}#${anker(e)}`,
       })),
     },
-    faqSchema(FRAGEN.map(frageKlartext), URL_VOLL),
+    faqSchema(FRAGEN, URL_VOLL),
     {
       "@type": "BreadcrumbList",
       itemListElement: [
@@ -335,7 +341,7 @@ const graph = () => ({
 const Video = () => {
   const [an, setAn] = useState(false);
   return (
-    <figure className="mt-5 max-w-[720px]">
+    <figure className="mt-5 max-w-[760px]">
       <div className="relative aspect-video overflow-hidden rounded-lg bg-black">
         {an ? (
           <iframe
@@ -376,31 +382,6 @@ const Video = () => {
     </figure>
   );
 };
-
-/**
- * Fragen offen untereinander wie FragenOffen aus bausteine2.tsx (gleiche Maße, gleiches Kennzeichen), nur dass die Antwort Links
- * tragen darf: vier Antworten des Textes führen zu einer Seite. FragenOffen nimmt nur Klartext.
- */
-const FragenMitLinks = ({ fragen }: { fragen: FrageMitLinks[] }) => (
-  <div data-vorlage="fragen-offen" className="mt-6 max-w-[720px]">
-    {fragen.map((f) => (
-      <div key={f.frage} className="mt-8 first:mt-0">
-        <h3 className="text-[20px] font-semibold leading-[1.35] text-foreground">{f.frage}</h3>
-        <p className="mt-2 text-[18px] leading-[30px] text-foreground">
-          {f.teile.map((t, i) =>
-            typeof t === "string" ? (
-              <span key={i}>{t}</span>
-            ) : (
-              <TL key={i} to={t.to}>
-                {t.text}
-              </TL>
-            ),
-          )}
-        </p>
-      </div>
-    ))}
-  </div>
-);
 
 /** Depot-Logos neben „Kaufbar bei“ (Elias SEO31): diese zuerst, wenn der ETF dort kaufbar ist. */
 const DEPOT_LOGOS: [string, string][] = [
@@ -865,6 +846,8 @@ const HalalEtf = () => {
             bild={<TitelbildBlau logos={drei.map((d) => ({ name: d.anbieter.name, domain: d.anbieter.domain }))} alt="Logos der drei vorderen Depots im Vergleich" />}
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}
+            lesezeit={LESEZEIT}
+            rolle={ROLLE}
             url={URL_VOLL}
           />
         }
@@ -877,21 +860,22 @@ const HalalEtf = () => {
         schluss={
           <>
             <SchlussAufruf
-              titel={<span className="mx-auto block max-w-[16em] text-[0.58em] leading-[1.05]">Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen</span>}
+              oberzeile="Dein nächster Schritt"
+              titel="Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen"
+              satz="Neben dem ETF zählt das Depot. Im Vergleich siehst du, welches deinen ETF als Sparplan führt."
               kacheln={false}
               knopfText="Depots im Vergleich ansehen"
               ziel="/vergleich/depot"
-              danach="Neben dem ETF zählt das Depot. Im Vergleich siehst du, welches deinen ETF als Sparplan führt."
             />
-            <footer className="mx-auto mt-8 max-w-[720px] xl:mx-0 xl:ml-[338px]">
+            <footer className="mx-auto mt-8 max-w-[760px] xl:mx-0 xl:ml-[390px]">
               <p className="text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>
             </footer>
           </>
         }
       >
-        <DasWichtigste id="das-wichtigste" titel="Das Wichtigste" punkte={WICHTIGSTES} />
+        <DasWichtigsteListe punkte={WICHTIGSTES.map((w) => `${w.lead} ${w.text}`)} />
 
-        <Fliesstext className="mt-10">
+        <Fliesstext>
           <p>
             Für den Anfang mit einem einzigen Halal ETF passt der {PLATZ_EINS.name}. Er kostet {anlageVon(PLATZ_EINS.isin).kostenLabel} im Jahr, bei 10.000 € also{" "}
             {kostenEuro(PLATZ_EINS)}, und läuft bei {PLATZ_EINS_SPARPLAN} Depots als Sparplan, bei keinem anderen ETF hier so oft.
@@ -906,7 +890,7 @@ const HalalEtf = () => {
           </p>
         </Fliesstext>
 
-        <section className="mt-14">
+        <section>
           <H2 id="halal-etf-liste">Welche Halal ETFs gibt es in Deutschland?</H2>
           <Fliesstext>
             <p>
@@ -952,7 +936,7 @@ const HalalEtf = () => {
           <GoogleKasten />
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="so-vergleichen-wir">So vergleichen wir</H2>
           <Fliesstext>
             <p>
@@ -1001,7 +985,7 @@ const HalalEtf = () => {
           ))}
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="rechner">Was aus deinem Geld geworden wäre</H2>
           <Fliesstext>
             <p>Gib einen Betrag ein und wähl einen ETF. Du siehst, was daraus geworden wäre, wenn du vor 1, 3 oder 5 Jahren angefangen hättest.</p>
@@ -1015,7 +999,7 @@ const HalalEtf = () => {
           </Fliesstext>
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="rendite">Was die acht ETFs gebracht haben</H2>
           <Fliesstext>
             <p>
@@ -1057,7 +1041,7 @@ const HalalEtf = () => {
           </Fliesstext>
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="welcher-passt">Welcher passt zu dir?</H2>
           <Fliesstext>
             <p>Für die meisten reicht ein einziger ETF. Welcher das ist, hängt davon ab, wie du anlegst und was drin sein soll.</p>
@@ -1078,7 +1062,7 @@ const HalalEtf = () => {
           </Fliesstext>
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="was-ist-ein-halal-etf">Was ein Halal ETF ist und was nicht</H2>
           <Fliesstext>
             <p>
@@ -1101,7 +1085,7 @@ const HalalEtf = () => {
           </Fliesstext>
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="halal-etf-oder-fonds">Halal ETF oder Halal Fonds</H2>
           <Fliesstext>
             <p>
@@ -1119,7 +1103,7 @@ const HalalEtf = () => {
           </Fliesstext>
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="wo-kaufen">Wo du die acht ETFs kaufen kannst</H2>
           <Fliesstext>
             <p>
@@ -1142,9 +1126,9 @@ const HalalEtf = () => {
           </Fliesstext>
         </section>
 
-        <section className="mt-14">
+        <section>
           <H2 id="haeufige-fragen">Häufige Fragen</H2>
-          <FragenMitLinks fragen={FRAGEN} />
+          <FragenOffen fragen={FRAGEN} />
         </section>
 
         <aside className="mt-16 border border-border p-5 md:p-6" aria-labelledby="ueber-den-autor">
