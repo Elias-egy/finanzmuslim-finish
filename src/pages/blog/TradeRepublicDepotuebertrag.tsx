@@ -2,7 +2,18 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
 import eliasPortrait from "@/assets/elias-autor.webp";
-import { BIO, INSTAGRAM, LINKEDIN, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE, Werbung } from "@/components/blog/bausteine";
+import {
+  BIO,
+  INSTAGRAM,
+  LINKEDIN,
+  LINKEDIN_FIRMA,
+  MatchAufruf,
+  PROFILE,
+  SITE,
+  TL,
+  YOUTUBE,
+  Werbung,
+} from "@/components/blog/bausteine";
 import {
   AufrufBlock,
   BeitragsKopf,
@@ -10,7 +21,9 @@ import {
   DasWichtigsteListe,
   Fliesstext,
   FragenOffen,
+  GoogleKastenRuhig,
   H2,
+  H3,
   InhaltLinks,
   RuhigeTabelle,
   SchlussAufruf,
@@ -22,13 +35,27 @@ import {
   type Frage,
 } from "@/components/blog/bausteine2";
 import { kostenKurz } from "@/data/kostenKurz";
-import { anzahl, tradeRepublic } from "@/data/depotRatgeber";
+import { DEPOT_HALAL_SATZ, anzahl, tradeRepublic } from "@/data/depotRatgeber";
+import { ANLAGEN_KAUFBAR, ANLAGE_ZEILE } from "@/data/anlagenKaufbar";
+import { anlageVon } from "@/data/halalEtfListe";
+import { DEPOTS_GETESTET } from "@/data/halalFinanzCheckKern";
 import { SPITZE_SATZ_DEPOT } from "@/data/reihenfolgeText";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
+import { kreditKurz, kreditSache, zinsHinweis } from "@/data/zinsHinweise";
 
 /**
  * Muster 2, Wechsel-Anleitung „Trade Republic Depotübertrag“ (SEO99). Text nach ~/.claude/handoffs/seo99-setup/text-muster-2-wechsel-anleitung.md,
  * berichtigt nach pruefer-muster-2.md (02.12.2026). Nur Vorschau: noindex, nicht in der Sitemap.
+ *
+ * Fassung 3 nach Elias SEO99-11 (02.12.2026, Vault raw/2026-12-02-elias-seo99-11-feedback-drei-muster-schrift-share-inhalt-mehr-muslime.md):
+ * „Wieder Trade Republic Depot Übertragung. Es ist halt alles zu wenig Muslime, ne?“ / „da kannst du auch mal Match … reinpacken“ /
+ * „Ist schon sehr viel Text, ne? Und wenig Überschriften“ / „das mit Google auch deutlich weiter oben“.
+ * - Muslim-Bezug als roter Faden (Unterzeile, Einstieg, Das Wichtigste, „Warum wechseln?“, „Worauf achtest du beim neuen Depot?“,
+ *   Fehler, Fragen), jede Aussage aus den Feldern des Depot-Vergleichs: zinsfreiAbStart mit zinsHinweis, kreditAbStart mit kreditKurz
+ *   und kreditSache, halalEtfsFonds mit ANLAGEN_KAUFBAR (welche ETFs genau), DEPOT_HALAL_SATZ wortgleich. Kein eigenes Halal-Urteil,
+ *   Wertpapierleihe fehlt in den Daten und steht darum nicht da.
+ * - Aufruf im Text als Versuch die Match-Animation (MatchAufruf, Art depot) statt des blauen Blocks; der Schluss bleibt blau.
+ * - Google-Kasten direkt nach der Schritt-Tabelle; Unterfragen als H3 und H4, das Inhaltsverzeichnis trägt die vollen Überschriften.
  *
  * Regeln dieser Fassung:
  * - Jede Tatsache steht mit Quelle im Kommentar darüber. Alle Seiten am 02.12.2026 per curl neu gelesen.
@@ -59,7 +86,7 @@ const TITLE_TAG = "Trade Republic Depotübertrag 2026 Schritt für Schritt";
 // Meta ohne „in der App starten“ (Menüweg ist nicht belegt, Prüfer S2); 150 bis 160 Zeichen, Hauptwort vorn, kein Doppelpunkt.
 const META =
   "Trade Republic Depotübertrag 2026 in fünf Schritten. Warum er dich keinen Cent kostet und was du vor dem Umzug in dein neues Depot noch verkaufen musst.";
-const UNTERZEILE = "Wie du dein Depot von Trade Republic zu einem neuen Broker umziehst und was du vorher verkaufen musst.";
+const UNTERZEILE = "Wie du dein Depot von Trade Republic umziehst und worauf du als Muslim beim neuen Depot achtest.";
 
 /* ------------------------------------------------------------------ */
 /* Daten aus dem Depot-Vergleich                                       */
@@ -76,9 +103,6 @@ if (drei.length < 3) throw new Error("Weniger als drei Depots mit Partnerlink vo
 const euroText = (s: string) => s.replace(/(\d)\s?€/g, "$1 €");
 const etf = (a: RohAnbieter) => must(anzahl(a, "halalEtfsFonds"), `Halal-ETFs ${a.name}`);
 const GESAMT = etf(tr).y;
-const vorneEtf = drei.map((d) => etf(d.anbieter).x);
-const [VORNE_MIN, VORNE_MAX] = [Math.min(...vorneEtf), Math.max(...vorneEtf)];
-const VORNE_SPANNE = VORNE_MIN === VORNE_MAX ? `je ${VORNE_MIN}` : `${VORNE_MIN} bis ${VORNE_MAX}`;
 
 /** Order als Text: „1€, ab 500€: 0€“ wird „1 € unter 500 €, ab 500 € 0 €“, sonst die Kurzform mit Leerzeichen vor dem Euro-Zeichen. */
 const orderText = (a: RohAnbieter) => {
@@ -95,16 +119,62 @@ const sparplanText = (a: RohAnbieter) => {
   return `${euroText(String(a.werte.etfSparplanKosten ?? "0€"))}, ab ${ab} €`;
 };
 
+const namenReihe = (namen: string[]) =>
+  namen.length < 2 ? (namen[0] ?? "") : `${namen.slice(0, -1).join(", ")} und ${namen[namen.length - 1]}`;
+
+/* Welche Halal-ETFs und Fonds wo kaufbar sind: dieselbe Quelle wie die Zeile „Halal-ETFs und Fonds“ im Depot-Vergleich
+   (REPO anlagenKaufbar.ts, je ISIN die Anbieter mit Einzelbeleg; die Zählung „6 von 12“ in brokerVergleich.ts folgt daraus). */
+const ETF_ISINS = Object.entries(ANLAGE_ZEILE)
+  .filter(([, zeile]) => zeile === "halalEtfsFonds")
+  .map(([isin]) => isin);
+const fuehrt = (haus: string | undefined, isin: string) =>
+  !!haus && (ANLAGEN_KAUFBAR[isin]?.kaufbar ?? []).some((k) => k.haus === haus || (k.haeuser ?? []).includes(haus));
+/** Name ohne Anteilsklasse: „Comgest Growth Europe S EUR Acc“ wird „Comgest Growth Europe“. */
+const etfName = (isin: string) => anlageVon(isin).name.replace(/ (S EUR Acc|A \(acc\) USD)$/, "");
+/** Die Halal-ETFs und Fonds, die es bei Trade Republic gibt, und die, die dort fehlen. */
+const TR_ETFS = ETF_ISINS.filter((i) => fuehrt(tr.haus, i));
+const TR_FEHLT = ETF_ISINS.filter((i) => !fuehrt(tr.haus, i));
+if (TR_ETFS.length !== etf(tr).x) throw new Error("Halal-ETFs bei Trade Republic: Liste und Zählung im Depot-Vergleich weichen ab");
+
+/** Je vorderes Depot: wie viele der Trade-Republic-ETFs es auch führt, und welche nicht. */
+const MITNAHME = drei.map((d) => ({
+  name: d.anbieter.name,
+  da: TR_ETFS.filter((i) => fuehrt(d.anbieter.haus, i)).length,
+  fehlt: TR_ETFS.filter((i) => !fuehrt(d.anbieter.haus, i)),
+}));
+const mitnahmeZelle = (m: (typeof MITNAHME)[number]) =>
+  m.fehlt.length === 0 ? `alle ${TR_ETFS.length}` : `${m.da} von ${TR_ETFS.length}, ohne ${namenReihe(m.fehlt.map(etfName))}`;
+/** „führen Smartbroker+ und flatex alle, S Broker 5“: Verb zuerst, weil der Satz mit „Von den 6 …“ beginnt. */
+const MITNAHME_SATZTEIL = (() => {
+  const alle = MITNAHME.filter((m) => m.fehlt.length === 0).map((m) => m.name);
+  const teil = MITNAHME.filter((m) => m.fehlt.length > 0).map((m) => `${m.name} ${m.da}`);
+  if (alle.length) return [`führ${alle.length > 1 ? "en" : "t"} ${namenReihe(alle)} alle`, ...teil].join(", ");
+  return `führt ${teil.join(", ")}`;
+})();
+const MITNAHME_SATZ = `Von den ${TR_ETFS.length} Halal-ETFs und Fonds, die es bei Trade Republic gibt, ${MITNAHME_SATZTEIL}.`;
+
+/* Zinsen und Kredit der drei vorderen Depots: Feld zinsfreiAbStart („Ohne Zinsen nutzbar“ im Depot-Vergleich) und kreditAbStart. */
+const OHNE_ZINSEN_ALLE = drei.every((d) => d.anbieter.werte.zinsfreiAbStart === "gut");
+const KREDIT_BEI = drei.filter((d) => kreditKurz("depot", d.anbieter)).map((d) => d.anbieter.name);
+const DEPOT_FREI_ALLE = drei.every((d) => d.anbieter.werte.depotgebuehr === "0€");
+
 /**
- * Was du bei den Zinsen einstellst, je Depot (REPO zinsHinweise.ts): sbroker „Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen.
- * Das KontoPlus ist ein eigenes Konto: Beantrage es nicht.“; smartbroker „Zinsen gibt es nur auf dem Zinskonto, das du eigens eröffnen
- * müsstest. Eröffne es nicht.“; flatex „flatex räumt dir mit dem Depot automatisch einen Kredit ein, Zinsen fallen nur an, wenn du ihn
- * nutzt. Lehne ihn in Textform ab.“
+ * Kurzform für die Tabellenzelle, nur solange zinsHinweis für diese Ampelfarbe einen Satz hat (REPO zinsHinweise.ts): sbroker „Dein
+ * Guthaben auf dem Verrechnungskonto hat 0 % Zinsen. Das KontoPlus ist ein eigenes Konto: Beantrage es nicht.“; smartbroker „Zinsen gibt
+ * es nur auf dem Zinskonto, das du eigens eröffnen müsstest. Eröffne es nicht.“; flatex „Dein Guthaben auf dem Cash-Konto hat 0 % Zinsen.
+ * Du musst nichts einstellen.“ Der Kredit kommt aus kreditKurz („Kredit ab Start dabei. Lehne ihn in Textform ab.“).
  */
 const ZINSEN: Record<string, string> = {
   "s-broker-direkt-depot": "Verrechnungskonto mit 0 %, KontoPlus nicht beantragen",
   "smartbroker-plus-depot": "Zinsen nur auf eigenem Zinskonto, das nicht eröffnen",
-  "flatex-depot": "Kredit kommt automatisch, in Textform ablehnen",
+  "flatex-depot": "Cash-Konto mit 0 %",
+};
+const AMPEL: Record<string, string> = { gut: "Ja", teils: "Ja, wenn du die Zinsen abschaltest" };
+const zinsZelle = (a: RohAnbieter) => {
+  const ampel = AMPEL[String(a.werte.zinsfreiAbStart)] ?? "Offen";
+  const kurz = zinsHinweis("depot", a) ? ZINSEN[a.id] : undefined;
+  const kredit = kreditKurz("depot", a) ? "Kredit ab Start dabei, in Textform ablehnen" : undefined;
+  return [ampel, kurz, kredit].filter(Boolean).join(". ");
 };
 
 /**
@@ -118,12 +188,13 @@ const UEBERTRAG_ZU: Record<string, string> = {
   "flatex-depot": "mit eigenem Formular",
 };
 
+/** Zeilen, die für einen Muslim beim Umzug zählen, in dieser Folge: seine ETFs, die Auswahl, Zinsen und Kredit, dann die Kosten. */
 const depotZeilen = [
+  { schluessel: "mitnahme", merkmal: "Deine Halal-ETFs von Trade Republic", werte: MITNAHME.map(mitnahmeZelle) },
   { schluessel: "etf", merkmal: "Halal-ETFs und Fonds aus unserem Vergleich", werte: drei.map((d) => `${etf(d.anbieter).x} von ${etf(d.anbieter).y}`) },
-  { schluessel: "depot", merkmal: "Depot im Jahr", werte: drei.map((d) => euroText(String(d.anbieter.werte.depotgebuehr ?? ""))) },
+  { schluessel: "zinsen", merkmal: "Ohne Zinsen nutzbar", werte: drei.map((d) => zinsZelle(d.anbieter)) },
   { schluessel: "order", merkmal: "Order", werte: drei.map((d) => orderText(d.anbieter)) },
   { schluessel: "sparplan", merkmal: "ETF-Sparplan", werte: drei.map((d) => sparplanText(d.anbieter)) },
-  { schluessel: "zinsen", merkmal: "Was du bei den Zinsen einstellst", werte: drei.map((d) => ZINSEN[d.anbieter.id] ?? "") },
   { schluessel: "uebertrag", merkmal: "Übertrag zu diesem Depot", werte: drei.map((d) => UEBERTRAG_ZU[d.anbieter.id] ?? "") },
   {
     schluessel: "link",
@@ -143,34 +214,62 @@ const depotZeilen = [
 /** Fett nur für Menü- und Knopfnamen, die eine Quelle wortgleich nennt. */
 const F = ({ children }: { children: ReactNode }) => <strong className="font-semibold">{children}</strong>;
 
+/** Leserfrage innerhalb eines Schritts (Elias SEO99-11: „wenig Überschriften“), nicht im Inhaltsverzeichnis. */
+const H4 = ({ children }: { children: ReactNode }) => (
+  <h4 className="mb-2 mt-8 text-[19px] font-semibold leading-[27px] text-foreground md:text-[20px]">{children}</h4>
+);
+
+/** Volle Überschriften wie auf der Seite (Elias SEO99-11: „da stehen echte Sachen“); 12 Einträge, damit die Schritte sichtbar bleiben. */
 const EINTRAEGE: Eintrag[] = [
   { id: "das-wichtigste", titel: "Das Wichtigste" },
-  { id: "wohin", titel: "Wohin übertragen?" },
-  { id: "fuenf-schritte", titel: "Depotübertrag in fünf Schritten" },
-  { id: "schritt-1", titel: "01 Neues Depot eröffnen", tief: true },
-  { id: "schritt-2", titel: "02 Bruchstücke und Sparpläne", tief: true },
-  { id: "schritt-3", titel: "03 Abrechnungen sichern", tief: true },
-  { id: "schritt-4", titel: "04 Übertrag beauftragen", tief: true },
-  { id: "schritt-5", titel: "05 Abwarten und prüfen", tief: true },
-  { id: "laenger", titel: "Wenn es länger dauert" },
-  { id: "danach", titel: "Nach dem Umzug" },
-  { id: "fehler", titel: "Typische Fehler" },
+  { id: "warum", titel: "Warum von Trade Republic wechseln?" },
+  { id: "wohin", titel: "Worauf achtest du beim neuen Depot?" },
+  { id: "fuenf-schritte", titel: "Depotübertrag Trade Republic in fünf Schritten" },
+  { id: "schritt-1", titel: "01. Neues Depot eröffnen und Depotnummer notieren", tief: true },
+  { id: "schritt-2", titel: "02. Bruchstücke verkaufen und Sparpläne beenden", tief: true },
+  { id: "schritt-3", titel: "03. Kaufabrechnungen sichern", tief: true },
+  { id: "schritt-4", titel: "04. Übertrag beauftragen", tief: true },
+  { id: "schritt-5", titel: "05. Einbuchung abwarten und Kaufkurse prüfen", tief: true },
+  { id: "danach", titel: "Kündigst du Trade Republic danach?" },
+  { id: "fehler", titel: "Typische Fehler beim Übertrag" },
   { id: "haeufige-fragen", titel: "Häufige Fragen" },
 ];
 
-/** „Das Wichtigste“: steht nach dem ersten Absatz und wiederholt ihn nicht (Prüfer M3, M4). */
+/** „Das Wichtigste“: steht nach dem ersten Absatz und wiederholt ihn nicht (Prüfer M3, M4); der Muslim-Bezug aus den Depot-Daten. */
 const WICHTIGSTES: string[] = [
   // VZPDF Schritt 2 und 3: „Der zweite Schritt ist die Eröffnung eines neuen Depots.“ / „Ist das neue Depot eröffnet, steht der Umzug Ihrer Wertpapiere … an.“
   "Zuerst eröffnest du das neue Depot, danach beauftragst du den Übertrag.",
+  // REPO anlagenKaufbar.ts (je ISIN), Zählung wie brokerVergleich.ts halalEtfsFonds; FTDW: „Die meisten Banken und Broker akzeptieren nur Wertpapiere, die bei ihnen handelbar sind“.
+  `Achte darauf, dass das neue Depot deine Halal ETFs führt. ${MITNAHME_SATZ}`,
+  // REPO zinsfreiAbStart „gut“ bei allen drei, kreditKurz flatex „Kredit ab Start dabei. Lehne ihn in Textform ab.“
+  ...(OHNE_ZINSEN_ALLE
+    ? [
+        `Unsere drei vorderen Depots kannst du ohne Zinsen nutzen.${KREDIT_BEI.length ? ` Bei ${namenReihe(KREDIT_BEI)} lehnst du den Kredit ab Start in Textform ab.` : ""}`,
+      ]
+    : []),
   // TRSUP: „Nur ganze Aktien … können an andere Depots übertragen werden.“; FTDW: „Um den Sparplan zu übertragen, musst Du ihn zunächst bei Deinem alten Depot beenden. Anschließend kannst Du ihn direkt bei Deinem neuen Depot wieder erstellen.“
   "Nur ganze Stücke ziehen um. Bruchstücke verkaufst du vorher, deinen Sparplan legst du im neuen Depot neu an.",
   // VZPDF: „In dieser Zeit können Sie nicht über die übertragenen Wertpapiere verfügen. Also sind weder Käufe noch Verkäufe möglich.“
   "Während des Übertrags kannst du die Papiere weder kaufen noch verkaufen.",
-  // REPO brokerVergleich.ts halalEtfsFonds: TR „6 von 12“ (Stand 15.09.2026), drei vordere Depots aus topDrei().
-  `Von den ${GESAMT} Halal-ETFs und Fonds aus unserem Vergleich kaufst du bei Trade Republic ${etf(tr).x}, bei unseren drei vorderen Depots ${VORNE_SPANNE}.`,
 ];
 
 const FRAGEN: Frage[] = [
+  {
+    // Antwort nur aus den Depot-Daten: topDrei, zinsfreiAbStart, kreditKurz, halalEtfsFonds über anlagenKaufbar.
+    frage: "Wohin soll ich mein Trade Republic Depot als Muslim übertragen?",
+    antwort: [
+      `Das hängt davon ab, welche Halal ETFs du kaufen und besparen willst. In unserem Depot-Vergleich stehen ${namenReihe(drei.map((d) => d.anbieter.name))} vorn.`,
+      `${OHNE_ZINSEN_ALLE ? "Alle drei kannst du ohne Zinsen nutzen. " : ""}${MITNAHME_SATZ}`,
+    ],
+  },
+  {
+    // REPO anlagenKaufbar.ts; FTDW (nur Handelbares); TRSUP und FTTR (Bruchstücke).
+    frage: "Ziehen meine Halal ETFs beim Depotübertrag mit um?",
+    antwort: [
+      "Ja, wenn dein neues Depot sie führt. Was ein Broker nicht handelt, nimmt er beim Übertrag meist nicht an.",
+      "Die Bruchstücke aus deinem Sparplan ziehen nicht mit. Die verkaufst du vorher bei Trade Republic.",
+    ],
+  },
   {
     frage: "Wie lange dauert der Depotübertrag bei Trade Republic?",
     antwort: [
@@ -350,32 +449,22 @@ const TradeRepublicDepotuebertrag = () => (
           Den Trade Republic Depotübertrag beauftragst du, sobald dein neues Depot steht. Für dich ist er kostenlos. Nach Vorgabe der BaFin
           soll er längstens drei Wochen dauern.
         </p>
+        {/* REPO DEPOT_HALAL_SATZ (was du kaufst, Zinsen aufs Guthaben, Kredit); halalEtfsFonds und zinsfreiAbStart der drei vorderen Depots. */}
+        <p>
+          Als Muslim achtest du beim neuen Depot vor allem darauf, ob es deine Halal ETFs führt und ob dein Guthaben dort ohne Zinsen liegt.
+          Beides steht weiter unten für unsere drei vorderen Depots.
+        </p>
       </Fliesstext>
 
       <DasWichtigsteListe punkte={WICHTIGSTES} />
 
-      <Fliesstext>
-        {/* VZ: „Ein häufiger Grund … ist die Höhe der Gebühren.“; REPO brokerVergleich.ts TR „orderkosten“: „1€“. */}
-        <p>
-          Warum ziehen Leute überhaupt mit ihrem Depot um? Die Verbraucherzentrale nennt die Höhe der Gebühren als häufigen Grund. Bei Trade
-          Republic kostet eine Order {euroText(String(tr.werte.orderkosten ?? ""))}.
-        </p>
-        <p>
-          Für Muslime zählt zusätzlich die Auswahl. Wer einen bestimmten Halal ETF als Sparplan will, braucht ein Depot, das ihn führt.
-        </p>
-        {/* TRZINS: „Aktiviere die Zinsfunktion in der App und erhalte Zinsen auf dein gesamtes Cash.“; REPO zinsHinweise trade-republic „Lass sie aus.“ */}
-        <p>
-          Dazu kommen die Zinsen. Trade Republic zahlt Zinsen auf dein Cash, sobald du die Zinsfunktion in der App einschaltest. Wer keine
-          Zinsen will, lässt sie aus.
-        </p>
-      </Fliesstext>
-
+      {/* Wie bei Base44 (Claude-Anleitung): unter dem Kurzüberblick gleich die Tabelle der Schritte, ohne eigene Überschrift. */}
       <RuhigeTabelle
         beschriftung="Die fünf Schritte des Depotübertrags"
         merkmalTitel="Schritt"
         spalten={["Was du tust"]}
         zeilen={[
-          { schluessel: "01", merkmal: "01 Neues Depot eröffnen", werte: ["Prüfen, ob es deine Papiere handelt, und die Depotnummer notieren"] },
+          { schluessel: "01", merkmal: "01 Neues Depot eröffnen", werte: ["Prüfen, ob es deine Halal ETFs führt, und die Depotnummer notieren"] },
           { schluessel: "02", merkmal: "02 Aufräumen", werte: ["Bruchstücke verkaufen, Sparpläne und offene Limit-Orders beenden"] },
           { schluessel: "03", merkmal: "03 Abrechnungen sichern", werte: ["Kaufabrechnungen und Portfolioauszüge herunterladen"] },
           { schluessel: "04", merkmal: "04 Übertrag beauftragen", werte: ["Den Weg mit dem neuen Broker klären, Antrag ausfüllen, Angaben prüfen"] },
@@ -388,30 +477,45 @@ const TradeRepublicDepotuebertrag = () => (
         <p>
           Die ersten vier Schritte erledigst du selbst. Danach arbeiten die Banken, und du wartest, bis deine Papiere im neuen Depot ankommen.
         </p>
-        {/* VZ: Gebührenverbot BGH 2004; „Herausgabe der Wertpapiere, die sie im Auftrag des Kunden verwahrt hat“. */}
-        <p>
-          Ein Depotwechsel bei Trade Republic kostet dich nichts. Der Bundesgerichtshof hat 2004 entschieden, dass die alte Bank dafür keine
-          Gebühren verlangen darf.
-        </p>
-        {/* VZ: Lagerstelle für ausländische Wertpapiere; FTTR: „Nach Aussage von Trade Republic kommt dies aber nur sehr selten vor.“ */}
-        <p>
-          Kosten, die Dritte in Rechnung stellen, darf sie weitergeben. Das kann passieren, wenn sich für ausländische Wertpapiere die
-          Lagerstelle ändert.
-        </p>
       </Fliesstext>
 
+      {/* Elias SEO99-11: „das mit Google auch deutlich weiter oben“; Lage direkt nach dem Text zur Schritt-Tabelle, neuer ruhiger Baustein aus bausteine2. */}
+      <GoogleKastenRuhig />
+
       <section>
-        <H2 id="wohin">Wohin übertragen?</H2>
+        <H2 id="warum">Warum von Trade Republic wechseln?</H2>
         <Fliesstext>
-          {/* Aufbau nach Prüfer S8: erst das Ziel wählen, dann die Schritte. */}
+          {/* VZ: „Ein häufiger Grund … ist die Höhe der Gebühren.“; REPO brokerVergleich.ts TR „orderkosten“: „1€“. */}
           <p>
-            Bevor du etwas beauftragst, brauchst du das neue Depot. In der Tabelle stehen die drei vorderen Depots aus unserem Depot-Vergleich.
+            Die Verbraucherzentrale nennt die Höhe der Gebühren als häufigen Grund für einen Depotwechsel. Bei Trade Republic kostet eine Order{" "}
+            {euroText(String(tr.werte.orderkosten ?? ""))}.
           </p>
-          {/* Wortgleich wie im Depot-Vergleich (REPO reihenfolgeText.ts SPITZE_SATZ_DEPOT), Prüfer S6. */}
-          <p>{SPITZE_SATZ_DEPOT}</p>
+          {/* REPO brokerVergleich.ts TR halalEtfsFonds „6 von 12“ (Stand 15.09.2026). */}
+          <p>
+            Für dich als Muslim zählt dazu die Auswahl. Von den {GESAMT} Halal-ETFs und Fonds aus unserem Vergleich kaufst du bei Trade Republic{" "}
+            {etf(tr).x}.
+          </p>
+          {/* REPO anlagenKaufbar.ts: die ersten zwei Halal-ETFs ohne Beleg bei Trade Republic, in der Folge des Depot-Vergleichs. */}
+          {TR_FEHLT.length >= 2 && (
+            <p>
+              Es fehlen zum Beispiel der {etfName(TR_FEHLT[0])} und der {etfName(TR_FEHLT[1])}. Willst du einen davon kaufen, brauchst du ein
+              anderes Depot.
+            </p>
+          )}
+          {/* REPO zinsHinweise.ts trade-republic (Ampel „gut“): „Trade Republic zahlt Zinsen auf dein Cash erst, wenn du die Zinsfunktion in der App einschaltest. Lass sie aus.“ */}
+          {zinsHinweis("depot", tr) && <p>Ohne Zinsen nutzen kannst du Trade Republic auch. {zinsHinweis("depot", tr)}</p>}
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id="wohin">Worauf achtest du beim neuen Depot?</H2>
+        <Fliesstext>
+          {/* REPO depotRatgeber.ts DEPOT_HALAL_SATZ, wortgleich wie im Depot-Vergleich. */}
+          <p>{DEPOT_HALAL_SATZ}</p>
+          <p>In der Tabelle stehen die drei vorderen Depots aus unserem Depot-Vergleich, mit dem, was für dich beim Umzug zählt.</p>
         </Fliesstext>
         <RuhigeTabelle
-          beschriftung="Die drei vorderen Depots: Halal-ETFs, Kosten, Zinsen und wie der Übertrag zu ihnen läuft"
+          beschriftung="Die drei vorderen Depots: deine Halal-ETFs von Trade Republic, Zinsen, Kosten und wie der Übertrag zu ihnen läuft"
           spalten={drei.map((d) => d.anbieter.name)}
           zeilen={depotZeilen}
           quelle={
@@ -422,27 +526,51 @@ const TradeRepublicDepotuebertrag = () => (
           }
         />
         <Fliesstext>
-          {/* REPO brokerVergleich.ts: Stände 15.09. bis 11.11.2026; TR „6 von 12“ und „orderkosten“ „1€“ (Prüfer L3). */}
+          {/* REPO brokerVergleich.ts: Stände 15.09. bis 11.11.2026; depotgebuehr „0€“ bei allen drei; TR „6 von 12“ und „orderkosten“ „1€“ (Prüfer L3). */}
           <p>
-            Zahlen aus unserem Depot-Vergleich, nachgesehen zwischen September und November 2026. Bei Trade Republic sind es {etf(tr).x} von{" "}
+            Zahlen aus unserem Depot-Vergleich, nachgesehen zwischen September und November 2026.
+            {DEPOT_FREI_ALLE ? " Das Depot selbst kostet bei allen drei 0 € im Jahr." : ""} Bei Trade Republic sind es {etf(tr).x} von{" "}
             {etf(tr).y} Halal-ETFs und Fonds, eine Order kostet dort {euroText(String(tr.werte.orderkosten ?? ""))}.
           </p>
+          {/* Wortgleich wie im Depot-Vergleich (REPO reihenfolgeText.ts SPITZE_SATZ_DEPOT), Prüfer S6. */}
+          <p>{SPITZE_SATZ_DEPOT}</p>
+        </Fliesstext>
+
+        <H3>Führt das neue Depot deine Halal ETFs?</H3>
+        <Fliesstext>
+          {/* FTDW: „Die meisten Banken und Broker akzeptieren nur Wertpapiere, die bei ihnen handelbar sind“ / „Prüfe daher vor dem Depotwechsel, ob Deine Wertpapiere beim neuen Anbieter handelbar sind.“ */}
           <p>
-            Wie sich die Depots von Trade Republic unterscheiden, steht in unserem Beitrag zur{" "}
-            <TL to="/blog/trade-republic-alternative">Trade Republic Alternative</TL>.
+            Ein Broker nimmt beim Übertrag meist nur an, was er selbst handelt. Die erste Zeile der Tabelle zeigt dir, welche deiner Halal ETFs
+            von Trade Republic mitkommen.
           </p>
+          {/* FTDW: Sparplan beim alten Depot beenden und beim neuen neu erstellen. Ob es den Sparplan auf jeden ETF gibt, steht für S Broker nicht in unseren Daten (sparplanAuf null), darum als Auftrag an den Leser. */}
+          <p>Sparst du monatlich in einen Halal ETF, sieh vorher nach, ob es dafür im neuen Depot einen Sparplan gibt.</p>
+        </Fliesstext>
+
+        <H3>Liegt dein Guthaben dort ohne Zinsen?</H3>
+        <Fliesstext>
+          {/* REPO zinsfreiAbStart „gut“ bei allen drei (Zeile „Ohne Zinsen nutzbar“ im Depot-Vergleich), zinsHinweis je Haus in der Zelle. */}
+          {OHNE_ZINSEN_ALLE && (
+            <p>Alle drei kannst du ohne Zinsen nutzen. Was du dafür tust, steht in der Tabelle in der Zeile „Ohne Zinsen nutzbar“.</p>
+          )}
+          {/* REPO zinsHinweise.ts KREDIT_SACHE flatex, wortgleich (kreditAbStart „teils“, Beleg flatex.de Wertpapierkredite 12.10.2026). */}
+          {drei.map((d) => {
+            const s = kreditSache(d.anbieter);
+            return s ? <p key={d.anbieter.id}>{s}</p> : null;
+          })}
         </Fliesstext>
       </section>
 
-      <AufrufBlock
-        variante="voll"
-        oberzeile="Bevor du überträgst"
-        titel="Wohin mit deinem Depot?"
-        satz="Im Depot-Vergleich siehst du alle Depots mit Orderkosten und der Zahl der Halal-ETFs."
-        knopfText="Ziel-Depot wählen"
-        ziel="/vergleich/depot"
-        danach="Öffnet unseren Depot-Vergleich."
-      />
+      {/* Versuch SEO99-11 (Elias: „Das Match einmal auch mal reinpacken. Und dann können wir gucken, ob das vielleicht nicht auch was
+          ausmacht“): Match-Animation statt des blauen Aufruf-Blocks; die zwei anderen Muster behalten den blauen Block. Der Satz darunter
+          sagt, was nach dem Klick kommt (SEO99-01: „Die Leute sollen wissen, okay, wenn ich klicke, welcher Step kommt“). Wortlaut nach
+          CheckEinstieg SATZ (Elias RN16-19: „Nach ein paar Fragen weißt du, welcher Anbieter am besten zu deinen Halal-Wünschen passt“),
+          Zahl der Depots aus halalFinanzCheckKern (DEPOTS_GETESTET), „Ersatz für Trade Republic“ wie im Ergebnis des Checks. */}
+      <MatchAufruf id="match-depot" titel="Finde das Depot, das zu dir passt" art="depot" seite={PFAD} stelle="im-text" />
+      <p className="mt-3 max-w-[664px] text-[16px] leading-[25px] text-foreground">
+        Der Knopf öffnet unseren kostenlosen Check, ohne Anmeldung. Gib dort Trade Republic als dein Depot an. Nach ein paar Fragen weißt du,
+        welches von {DEPOTS_GETESTET} Depots am besten zu deinen Halal-Wünschen passt.
+      </p>
 
       <section>
         <H2 id="fuenf-schritte">Depotübertrag Trade Republic in fünf Schritten</H2>
@@ -452,11 +580,12 @@ const TradeRepublicDepotuebertrag = () => (
 
         <SchrittKopf id="schritt-1" nummer={1} titel="Neues Depot eröffnen und Depotnummer notieren" />
         <Fliesstext>
-          {/* FTDW: „Die meisten Banken und Broker akzeptieren nur Wertpapiere, die bei ihnen handelbar sind“ / „Prüfe daher vor dem Depotwechsel, ob Deine Wertpapiere beim neuen Anbieter handelbar sind.“ */}
+          {/* FTDW: „Prüfe daher vor dem Depotwechsel, ob Deine Wertpapiere beim neuen Anbieter handelbar sind.“ */}
           <p>
-            Eröffne zuerst dein neues Depot. Prüf vorher, ob es deine Wertpapiere handelt. Was ein Broker nicht handelt, nimmt er beim Übertrag
-            meist nicht an.
+            Eröffne zuerst dein neues Depot. Prüf vorher, ob es deine Halal ETFs und deine anderen Wertpapiere handelt, wie oben beschrieben.
           </p>
+          {/* Tabelle oben, Zeile „Ohne Zinsen nutzbar“ (zinsHinweis, kreditKurz). */}
+          <p>Was du bei Zinsen und Kredit einstellst, steht für unsere drei vorderen Depots in der Tabelle oben.</p>
           {/* SBP: „Im nächsten Schritt gibst du die Empfängerdaten deines … Depots ein.“; FTTR (Formular): „Du trägst nur noch Deine neue Depotnummer ein.“ */}
           <p>Notier dir danach die Depotnummer deines neuen Depots. Du trägst sie im Antrag als Empfänger ein.</p>
         </Fliesstext>
@@ -473,8 +602,8 @@ const TradeRepublicDepotuebertrag = () => (
           <p>Willst du bei Trade Republic ganz aufhören, verkaufst du die Bruchstücke vorher.</p>
           {/* FTTR: „Beende Sparpläne oder offene Limit-Orders im alten Depot, wenn Du die betreffenden Wertpapiere übertragen willst.“ / „Was Du bisher im Rahmen des Sparplans gekauft hast, gilt als Dein normaler Wertpapierbestand“ */}
           <p>
-            Beende auch die Sparpläne und offenen Limit-Orders für die Papiere, die umziehen. Was dein Sparplan bisher gekauft hat, ist normaler
-            Bestand und zieht mit um.
+            Beende auch die Sparpläne auf deine Halal ETFs und offene Limit-Orders für die Papiere, die umziehen. Was dein Sparplan bisher
+            gekauft hat, ist normaler Bestand und zieht mit um.
           </p>
         </Fliesstext>
         {/* Bild entfernt (Prüfer S5, L4). Hierher kommt: Elias' Bildschirmfoto einer Position im Trade-Republic-Portfolio mit Nachkommastellen in der Stückzahl. */}
@@ -495,7 +624,8 @@ const TradeRepublicDepotuebertrag = () => (
         {/* Bild entfernt. Hierher kommt: Elias' Bildschirmfoto von Profil, Dokumente mit den Portfolioauszügen in seiner Trade-Republic-App. */}
 
         <SchrittKopf id="schritt-4" nummer={4} titel="Übertrag beauftragen" />
-        <Fliesstext>
+        <H4>Welchen Weg nimmst du?</H4>
+        <Fliesstext className="mt-0">
           {/* VZPDF: „Manche Institute bieten einen Depot-Umzugsservice an … Sie können den Übertrag der Wertpapiere aber auch selbst bei Ihrem alten Anbieter veranlassen.“ */}
           <p>
             Für den Auftrag gibt es zwei Wege. Manche Broker bieten einen Umzugsservice an. Du kannst den Übertrag aber auch selbst bei Trade
@@ -518,6 +648,9 @@ const TradeRepublicDepotuebertrag = () => (
             Hat dein neuer Broker kein Formular, bekommst du eins beim Kundenservice von Trade Republic. Du unterschreibst es und schickst es
             eingescannt per Mail an Trade Republic.
           </p>
+        </Fliesstext>
+        <H4>Was trägst du im Antrag ein?</H4>
+        <Fliesstext className="mt-0">
           {/* SBP: „ob du dein gesamtes Depot oder nur einzelne Positionen übertragen möchtest“ / „die Empfängerdaten“; FTDW: „solltest Du die Angaben in Deinem Wechselantrag sorgfältig prüfen“ */}
           <p>
             Im Antrag legst du fest, ob dein ganzes Depot umzieht oder nur einzelne Papiere. Als Empfänger trägst du dein neues Depot aus Schritt
@@ -549,8 +682,20 @@ const TradeRepublicDepotuebertrag = () => (
           </p>
           {/* FTDW: „Dafür musst Du nicht warten, bis das Wertpapier dort eingebucht wurde. Denn ein Wertpapiersparplan bezieht sich immer auf zukünftige Käufe“ */}
           <p>
-            Deinen Sparplan legst du im neuen Depot neu an. Dafür musst du nicht warten, bis die Papiere eingebucht sind, denn ein Sparplan
-            betrifft nur künftige Käufe.
+            Deinen Sparplan auf den Halal ETF legst du im neuen Depot neu an. Dafür musst du nicht warten, bis die Papiere eingebucht sind, denn
+            ein Sparplan betrifft nur künftige Käufe.
+          </p>
+        </Fliesstext>
+        <H4>Was, wenn der Übertrag länger dauert?</H4>
+        <Fliesstext className="mt-0">
+          {/* FTDW: „Die größte deutsche Verwahrstelle ist Clearstream … Ist ein Wertpapier dort hinterlegt, klappt der Übertrag in der Regel sehr schnell“ */}
+          <p>
+            Wie schnell es geht, hängt davon ab, wo deine Wertpapiere lagern. Liegen sie bei Clearstream, der größten deutschen Verwahrstelle,
+            klappt der Übertrag laut Finanztip meist schnell.
+          </p>
+          {/* FTTR: „Laut Bafin kommt es vor allem dann zu Verzögerungen, wenn ausländischer Partner beteiligt sind“ / „So stimmen Depotanbieter die Lieferwege einer Wertpapierübertragung per manuell verfassten E-Mails mit Abwicklungsdienstleistern im Ausland ab.“ */}
+          <p>
+            Langsamer wird es, wenn Stellen im Ausland beteiligt sind. Laut BaFin stimmen Banken solche Überträge oft noch per Mail von Hand ab.
           </p>
         </Fliesstext>
         {/* Bild entfernt. Hierher kommt: Elias' Bildschirmfoto einer Bestätigung oder eines Status des Übertrags (Mail oder App), falls es eins gibt. */}
@@ -565,22 +710,7 @@ const TradeRepublicDepotuebertrag = () => (
       />
 
       <section>
-        <H2 id="laenger">Wenn der Übertrag länger dauert</H2>
-        <Fliesstext>
-          {/* FTDW: „Die größte deutsche Verwahrstelle ist Clearstream … Ist ein Wertpapier dort hinterlegt, klappt der Übertrag in der Regel sehr schnell“ */}
-          <p>
-            Wie schnell es geht, hängt davon ab, wo deine Wertpapiere lagern. Liegen sie bei Clearstream, der größten deutschen Verwahrstelle,
-            klappt der Übertrag laut Finanztip meist schnell.
-          </p>
-          {/* FTTR: „Laut Bafin kommt es vor allem dann zu Verzögerungen, wenn ausländischer Partner beteiligt sind“ / „So stimmen Depotanbieter die Lieferwege einer Wertpapierübertragung per manuell verfassten E-Mails mit Abwicklungsdienstleistern im Ausland ab.“ */}
-          <p>
-            Langsamer wird es, wenn Stellen im Ausland beteiligt sind. Laut BaFin stimmen Banken solche Überträge oft noch per Mail von Hand ab.
-          </p>
-        </Fliesstext>
-      </section>
-
-      <section>
-        <H2 id="danach">Nach dem Umzug</H2>
+        <H2 id="danach">Kündigst du Trade Republic danach?</H2>
         <Fliesstext>
           {/* VZPDF Schritt 4: „Schließen Sie das alte Depot nach dem Wechsel. Nach dem Übertrag Ihrer Wertpapiere können Sie das Depot bei Ihrer alten Bank … kündigen.“ / „Die Fristen für eine Kündigung des alten Depots entnehmen Sie bitte dem Depotvertrag.“ */}
           <p>
@@ -589,10 +719,11 @@ const TradeRepublicDepotuebertrag = () => (
           </p>
           {/* VZPDF (Fristen im Depotvertrag); FTTR: „nach der Kündigung kommst Du nicht mehr an sie heran“ */}
           <p>Die Frist steht in deinem Depotvertrag. Sichere vorher deine Kaufabrechnungen wie in Schritt 03.</p>
-          {/* TRZINS: „Aktiviere die Zinsfunktion in der App und erhalte Zinsen auf dein gesamtes Cash.“ Ob das Guthaben beim Übertrag mitgeht, steht in keiner Quelle (Frage an Elias). */}
-          <p>
-            Behältst du dein Konto bei Trade Republic, sieh nach, ob die Zinsfunktion aus ist. Zinsen gibt es dort nur, wenn du sie einschaltest.
-          </p>
+        </Fliesstext>
+        <H3>Und wenn du dein Konto bei Trade Republic behältst?</H3>
+        <Fliesstext>
+          {/* TRZINS: „Aktiviere die Zinsfunktion in der App und erhalte Zinsen auf dein gesamtes Cash.“; REPO zinsHinweise trade-republic „Lass sie aus.“ Ob das Guthaben beim Übertrag mitgeht, steht in keiner Quelle (Frage an Elias). */}
+          <p>Dann sieh nach, ob die Zinsfunktion aus ist. Zinsen gibt es dort nur, wenn du sie einschaltest.</p>
           {/* TRZINS: „indem du zum Tab „Cash“ > Kachel „Zinsen“ > „Verwalten“ > „Deaktivieren“ navigierst. Wenn du sie deaktivierst, erhältst du auf nicht investiertes Cash keine Zinsen mehr.“ */}
           <p>
             Abschalten kannst du sie laut Trade Republic unter <F>Cash</F>, dann die Kachel <F>Zinsen</F>, dann <F>Verwalten</F> und{" "}
@@ -607,16 +738,18 @@ const TradeRepublicDepotuebertrag = () => (
           <ul>
             {/* FTDW und FTTR beschreiben den Weg verschieden, siehe Schritt 04. */}
             <li>Den Weg nicht vorher mit dem neuen Broker klären.</li>
+            {/* FTDW: nur Handelbares; REPO anlagenKaufbar.ts (welche Halal-ETFs wo). */}
+            <li>Ins neue Depot ziehen, ohne zu prüfen, ob es deine Halal ETFs führt.</li>
             {/* TRSUP, FTTR */}
             <li>Bruchstücke vergessen. Sie ziehen nicht mit um.</li>
             {/* FTTR: Sparpläne beenden */}
             <li>Den Sparplan bei Trade Republic weiterlaufen lassen.</li>
             {/* FTDW: „Wertpapiere, die Du zeitnah verkaufen willst, solltest Du nicht übertragen.“ */}
             <li>Ein Papier übertragen, das du in den nächsten Wochen verkaufen willst.</li>
-            {/* FTDW: nur Handelbares */}
-            <li>Ein Papier übertragen, das der neue Broker nicht handelt.</li>
             {/* FTTR: Kaufabrechnungen vor der Kündigung sichern */}
             <li>Das alte Depot kündigen, bevor die Kaufabrechnungen gesichert sind.</li>
+            {/* REPO zinsHinweise trade-republic „Lass sie aus.“ */}
+            <li>Das Konto bei Trade Republic behalten und die Zinsfunktion dort anlassen.</li>
           </ul>
         </Fliesstext>
       </section>
@@ -625,7 +758,6 @@ const TradeRepublicDepotuebertrag = () => (
         <H2 id="haeufige-fragen">Häufige Fragen</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
-
       <Autorbox />
     </BeitragsRahmen>
   </main>

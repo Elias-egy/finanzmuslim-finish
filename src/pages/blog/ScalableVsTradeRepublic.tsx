@@ -5,7 +5,6 @@ import eliasPortrait from "@/assets/elias-autor.webp";
 import {
   BIO,
   Etikett,
-  GoogleKasten,
   INSTAGRAM,
   LINKEDIN,
   LINKEDIN_FIRMA,
@@ -23,7 +22,9 @@ import {
   DasWichtigsteListe,
   Fliesstext,
   FragenOffen,
+  GoogleKastenRuhig,
   H2,
+  H3,
   InhaltLinks,
   RuhigeTabelle,
   SchlussAufruf,
@@ -34,19 +35,31 @@ import {
 } from "@/components/blog/bausteine2";
 import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzeige } from "@/data/anzeige/depot";
-import { DEPOT_APP_BILDER } from "@/data/depotAppBilder";
 import { kostenKurz } from "@/data/kostenKurz";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
-import { anzahl, depotAnzahl, depotReihe, tradeRepublic } from "@/data/depotRatgeber";
+import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, depotOhneZinsen, depotReihe, depotSiegerId, tradeRepublic } from "@/data/depotRatgeber";
+import { DERIVATE, KREDIT_MARGIN, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
 
 /**
  * Muster 1 „Versus mit drei“ (SEO99, 02.12.2026): Scalable Capital vs Trade Republic vs S Broker auf den neuen Bausteinen aus bausteine2.tsx.
- * Text wortgleich aus ~/.claude/handoffs/seo99-setup/text-muster-1-versus.md. Karte: fundament/research/quellen/SEO-GUIDE-Z2aCQ5YKaTU/beitraege/
- * scalable-capital-vs-trade-republic.seo.json. Hauptwort „scalable capital vs trade republic“ (Ahrefs 26.11.2026: 1.500 Suchen).
- * Alle Zahlen kommen aus denselben Daten wie der Depot-Vergleich (depotAnzeige, zinsHinweise, kostenKurz); nichts ist abgetippt, was dort steht.
- * Kein Doppel (Kannibalisierung): „trade republic alternative“ gehört /blog/trade-republic-alternative, „depot vergleich“ gehört /vergleich/depot;
- * „s broker vs trade republic“ steht nur im Fließtext, nie als Überschrift. Kein Halal-Urteil über ein Depot im Text.
+ * Karte: fundament/research/quellen/SEO-GUIDE-Z2aCQ5YKaTU/beitraege/scalable-capital-vs-trade-republic.seo.json. Hauptwort „scalable capital vs
+ * trade republic“ (Ahrefs 26.11.2026: 1.500 Suchen).
+ *
+ * Aufbau nach Elias' Urteil SEO99-11 (Vault raw/2026-12-02-elias-seo99-11-…md) wie zite.com/blog/lovable-vs-base44: „Lovable at a glance … Dann die
+ * Tabelle. … Choose lovable if. Choose Base 44 if. Choose side if. Und dann meet the contenders. … Dann ein Screenshot, dann die Erklärung.“
+ * Also: Einstieg mit der Antwort, „auf einen Blick“ mit Tabelle, drei Zeilen „Nimm …, wenn“, Google-Kasten („deutlich weiter oben“), „Die drei im
+ * Überblick“ je mit Foto der Startseite (Elias' drei Fotos, gleicher Zuschnitt 1600 × 816), dann die Unterschiede je Merkmal mit Sieger-Satz, dann für
+ * wen was passt, Fazit, Fragen. Mehr H3 („die haben deutlich mehr Überschriften“): gemessen bei zite 2.200 Wörter unter 25 Überschriften.
+ *
+ * Muslim-Bezug als roter Faden („Hier muss man auch deutlich mehr Muslime irgendwie reinbringen“): jede solche Aussage kommt aus den Daten des
+ * Depot-Vergleichs (zinsfreiAbStart → „Ohne Zinsen nutzbar“, zinsHinweise.ts, Zählungen halalEtfsFonds/halalSukuk/halalEdelmetalle mit den Namen aus
+ * quellen.*.hinweis, depotOhneZinsen, depotSiegerId → Auszeichnung „Bestes Halal-Depot“ wie VergleichDepot.tsx) oder ist ein geprüfter Satz aus
+ * halalDepotSaetze.ts beziehungsweise DEPOT_HALAL_SATZ (Belege dort). Kein eigenes Halal-Urteil über ein Depot. Zu Wertpapierleihe und Kredit ab Start
+ * haben die Daten für diese drei keinen Wert; darum steht dazu nur die allgemeine Regel, nie eine Aussage über den Anbieter.
+ *
+ * Kein Doppel (Kannibalisierung): „trade republic alternative“ gehört /blog/trade-republic-alternative, „depot vergleich“ gehört /vergleich/depot,
+ * „ist scalable capital halal“ steht in den Fragen des Depot-Vergleichs; „s broker vs trade republic“ steht nur im Fließtext, nie als Überschrift.
  * Partnerlinks: Scalable Capital und S Broker über ihren /out-Link aus den Daten; Trade Republic hat kein Partnerprogramm und führt in den Vergleich.
  */
 
@@ -56,6 +69,9 @@ const VEROEFFENTLICHT = { text: "26.11.2026", iso: "2026-11-26T09:00:00+01:00" }
 const AKTUALISIERT = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
+
+/** Wortlaut der Auszeichnung für Platz 1 auf /vergleich/depot (VergleichDepot.tsx, AUSZEICHNUNGEN.nummerEins). */
+const AUSZEICHNUNG_PLATZ_EINS = "Bestes Halal-Depot";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -92,7 +108,6 @@ const orderEuro = (a: RohAnbieter) => `${(kostenKurz(a.id, "orderkosten") ?? Str
 const euroZahl = (s: string) => Number(s.replace(/[^\d,]/g, "").replace(",", "."));
 const euro = (n: number) => `${n.toFixed(2).replace(".", ",").replace(",00", "")} €`;
 const zehnOrders = (a: RohAnbieter) => euro(euroZahl(orderEuro(a)) * 10);
-const sparrateBis = (a: RohAnbieter) => /bis ([\d.]+)\s?€/.exec(String(a.werte.sparrate ?? ""))?.[1] ?? "";
 const sparrateAb = (a: RohAnbieter) => /^([\d.,]+)\s?€/.exec(String(a.werte.sparrate ?? ""))?.[1] ?? "";
 const RHYTHMUS: Record<string, string> = {
   Woche: "jede Woche",
@@ -112,11 +127,14 @@ const rhythmus = (a: RohAnbieter) =>
 const appIos = (a: RohAnbieter) => String(a.werte.appIos ?? "").replace(" / 5", "");
 const appAndroid = (a: RohAnbieter) => String(a.werte.appAndroid ?? "").replace(" / 5", "");
 const platz = (a: RohAnbieter) => depotReihe.findIndex((x) => x.id === a.id) + 1;
+/** „Ja“ nur, wenn die Zins-Ampel des Depot-Vergleichs grün ist (dort „Ohne Zinsen nutzbar“). */
+const ohneZinsen = (a: RohAnbieter) => a.werte.zinsfreiAbStart === "gut";
 
 /** Abstand der Ordergebühr von `a` zu `b` in Cent, aus orderEuro() gerechnet (Prüfbericht Muster 1, Fund 3). */
 const centUnter = (a: RohAnbieter, b: RohAnbieter) => Math.round((euroZahl(orderEuro(b)) - euroZahl(orderEuro(a))) * 100);
 const centWort = (n: number, fall: "nom" | "akk" = "nom") => (n === 1 ? (fall === "nom" ? "ein Cent" : "einen Cent") : `${n} Cent`);
 const sbFehlt = sbE.y - sbE.x;
+const sbSieger = depotSiegerId === sb.id;
 
 /** Der Gewinner steht im Text nur, wenn die Daten ihn tragen (Test scalableVsTradeRepublic.test.tsx). */
 export const scalableVorn = scE.x > trE.x && scS.x >= trS.x;
@@ -125,15 +143,21 @@ export const scalableVorn = scE.x > trE.x && scS.x >= trS.x;
 export const DATEN_AUSSAGEN = {
   /** „Bei der normalen Order ist S Broker am günstigsten“ */
   sbOrderAmGuenstigsten: centUnter(sb, sc) > 0 && centUnter(sb, tr) > 0,
-  /** „Von den 12 Halal ETFs und Fonds fehlt dort nur einer“, „Nur der Invesco MSCI ACWI Islamic fehlt“ */
+  /** „fehlt dort nur einer, der Invesco MSCI ACWI Islamic“, Überschrift „S Broker mit fast allen Halal ETFs“ */
   sbFehltEiner: sbFehlt === 1,
-  /** „genau wie Scalable Capital“, „Beide Apps haben bei iOS …“ */
+  /** „Beide Apps haben bei iOS …“ */
   appsGleich: appIos(sc) === appIos(tr) && appAndroid(sc) === appAndroid(tr),
   /** „Sparplan läuft auch jede Woche … das kann von den dreien sonst keiner“ */
   nurTrWoechentlich: /Woche/.test(String(tr.werte.intervalle)) && ![sc, sb].some((a) => /Woche/.test(String(a.werte.intervalle))),
+  /** „Alle drei nutzt du ohne Zinsen“, „Alle drei hier gehören dazu“ */
+  alleOhneZinsen: [sc, tr, sb].every(ohneZinsen),
+  /** „als einziges der drei mit allen 3 Sukuk“ */
+  nurScAlleSukuk: scS.x === scS.y && trS.x < trS.y && sbS.x < sbS.y,
+  /** „Beide laufen jeden Monat, …“ (Scalable Capital und S Broker) */
+  scSbGleicherRhythmus: sc.werte.intervalle === sb.werte.intervalle,
+  /** „steht S Broker auf Platz 1 … Auszeichnung Bestes Halal-Depot“ (wie auf /vergleich/depot) */
+  sbSieger,
 };
-
-const BILD_SC = DEPOT_APP_BILDER.scalable.find((b) => b.src.endsWith("scalable-1.webp"))!;
 
 const zinsSc = zinsHinweis("depot", sc) ?? "";
 const zinsTr = zinsHinweis("depot", tr) ?? "";
@@ -143,23 +167,42 @@ const zinsScName = zinsSc.replace(/^Dein Guthaben (.*) hat 0 % Zinsen/, "Bei Sca
 const ANDERE_DEPOTS = depotAnzahl - 3;
 const ANKER_DEPOT = ANKER_VERGLEICH["/vergleich/depot"];
 
+/** Elias' drei Fotos der Startseiten (SEO99-11), mit ffmpeg auf denselben Zuschnitt gebracht: oben bündig, 1800 × 919, dann 1600 × 816. */
+const STARTSEITE = {
+  sc: {
+    src: "/blog/versus/scalable-capital-startseite.jpg",
+    alt: "Startseite von Scalable Capital: Logo und Menü oben, groß die Überschrift „Der neue Ruhestandard“ und der Knopf „Konto eröffnen“",
+    unterzeile: "Startseite von Scalable Capital, Stand Dezember 2026",
+  },
+  tr: {
+    src: "/blog/versus/trade-republic-startseite.jpg",
+    alt: "Startseite von Trade Republic: Logo oben links, ein Mann mit Zeitschrift vor einem Weihnachtsbaum und der Satz „Was bietet deine Bank?“",
+    unterzeile: "Startseite von Trade Republic, Stand Dezember 2026",
+  },
+  sb: {
+    src: "/blog/versus/s-broker-startseite.jpg",
+    alt: "Startseite von S Broker: Logo oben links, darunter „Neue Konditionen: Jetzt noch günstiger handeln!“ und „Ab 0,95 € pro Trade“",
+    unterzeile: "Startseite von S Broker, Stand Dezember 2026",
+  },
+} as const;
+const BILD_BREITE = 1600;
+const BILD_HOEHE = 816;
+
 /* Titel, Meta, Adresse */
 export const TITEL = "Scalable Capital vs Trade Republic vs S Broker 2026";
 export const META = `Scalable Capital oder Trade Republic? Halal ETFs, Order, Sparplan und Zinsen im Vergleich 2026, dazu S Broker als dritte Wahl mit ${zahl(sbE)} Halal ETFs.`;
 
-/** Kurze Einträge, damit alle 12 ohne inneres Scrollen im Verzeichnis stehen (Prüfbericht Muster 1, Fund 9). */
+/** Inhaltsverzeichnis mit den vollen Überschriften (Elias SEO99-11: „da stehen echte Sachen“); die drei Anbieter eingerückt wie bei zite. */
 const EINTRAEGE: Eintrag[] = [
   { id: "das-wichtigste", titel: "Das Wichtigste" },
-  { id: "ueberblick", titel: "Überblick" },
-  { id: "scalable", titel: "Scalable Capital" },
-  { id: "trade-republic", titel: "Trade Republic" },
-  { id: "halal-etfs", titel: "Halal ETFs" },
-  { id: "kosten", titel: "Kosten" },
-  { id: "sparplan", titel: "Sparplan" },
-  { id: "zinsen", titel: "Zinsen" },
-  { id: "s-broker", titel: "S Broker" },
-  { id: "was-passt", titel: "Was passt zu dir?" },
-  { id: "oder", titel: "Scalable oder Trade Republic?" },
+  { id: "ueberblick", titel: "Scalable Capital, Trade Republic und S Broker auf einen Blick" },
+  { id: "die-drei", titel: "Die drei im Überblick" },
+  { id: "scalable", titel: "Scalable Capital für viele Halal ETFs und alle Sukuk", tief: true },
+  { id: "trade-republic", titel: "Trade Republic für den Sparplan jede Woche", tief: true },
+  { id: "s-broker", titel: "S Broker mit fast allen Halal ETFs", tief: true },
+  { id: "unterschiede", titel: "Wo unterscheiden sich die drei für dich als Muslim?" },
+  { id: "was-passt", titel: "Welches Depot passt zu dir?" },
+  { id: "oder", titel: "Scalable Capital oder Trade Republic?" },
   { id: "haeufige-fragen", titel: "Häufige Fragen" },
 ];
 
@@ -196,6 +239,13 @@ const FRAGEN: Frage[] = [
     antwort: [
       "In der App gehst du auf den Tab Cash, dann auf die Kachel Zinsen, auf Verwalten und auf Deaktivieren. Danach bekommst du auf Geld, das nicht angelegt ist, keine Zinsen mehr.",
       "Trade Republic zahlt Zinsen auf dein Cash erst, wenn du die Zinsfunktion in der App einschaltest. Lass sie aus.",
+    ],
+  },
+  {
+    frage: "Worauf achte ich als Muslim bei diesen drei Depots?",
+    antwort: [
+      DEPOT_HALAL_SATZ,
+      "Alle drei kannst du ohne Zinsen nutzen. Bei Scalable Capital aktivierst du das Tagesgeld nicht, bei S Broker beantragst du das KontoPlus nicht, bei Trade Republic lässt du die Zinsfunktion aus.",
     ],
   },
   {
@@ -304,15 +354,9 @@ const AnbieterLink = ({ href, partner, children }: { href: string; partner?: boo
   );
 };
 
-const Liste = ({ kopf, punkte }: { kopf: string; punkte: string[] }) => (
-  <Fliesstext className="space-y-3">
-    <p>{kopf}</p>
-    <ul>
-      {punkte.map((p) => (
-        <li key={p}>{p}</li>
-      ))}
-    </ul>
-  </Fliesstext>
+/** Foto der Startseite eines Anbieters (alle drei im selben Zuschnitt). */
+const Startseite = ({ bild }: { bild: (typeof STARTSEITE)[keyof typeof STARTSEITE] }) => (
+  <BildMitUnterzeile format="quer" src={bild.src} breite={BILD_BREITE} hoehe={BILD_HOEHE} alt={bild.alt} unterzeile={bild.unterzeile} />
 );
 
 /* ------------------------------------------------------------------ */
@@ -331,7 +375,7 @@ const ScalableVsTradeRepublic = () => {
             variante="bild-rechts"
             rubrik="Depot"
             titel={TITEL}
-            untertitel="Was Scalable Capital und Trade Republic für deinen Halal-ETF-Sparplan trennt und warum S Broker als dritte Wahl dazugehört."
+            untertitel="Wo du als Muslim deine Halal ETFs bekommst und wie du bei allen drei Depots die Zinsen auslässt."
             bild={<TitelbildBlau zeilen={logos} trenner="vs" alt="Logos von Scalable Capital, Trade Republic und S Broker im Vergleich" />}
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}
@@ -341,7 +385,7 @@ const ScalableVsTradeRepublic = () => {
         leiste={
           <InhaltLinks
             eintraege={EINTRAEGE}
-            aufruf={{ titel: "Unsere Top 3 Depots im Vergleich", knopfText: "Top 3 Depots ansehen", ziel: "/vergleich/depot" }}
+            aufruf={{ titel: `Die Top 3 Halal-Depots aus\u00a0${depotAnzahl}`, knopfText: "Top 3 Depots ansehen", ziel: "/vergleich/depot" }}
           />
         }
         schluss={
@@ -356,7 +400,7 @@ const ScalableVsTradeRepublic = () => {
                   Top 3 Depots{"\u00a0"}an
                 </>
               }
-              satz={`Im Depot-Vergleich stehen alle ${depotAnzahl} Depots mit ihren Halal ETFs und Kosten. Die drei, die vorn liegen, findest du ganz oben.`}
+              satz={`Im Depot-Vergleich siehst du bei allen ${depotAnzahl} Depots, ob du sie ohne Zinsen nutzen kannst und wie viele Halal ETFs du dort kaufst. Die drei, die vorn liegen, stehen ganz oben.`}
               knopfText="Top 3 Depots ansehen"
               ziel="/vergleich/depot"
               danach="Öffnet unseren Depot-Vergleich."
@@ -373,23 +417,23 @@ const ScalableVsTradeRepublic = () => {
         <DasWichtigsteListe
           punkte={[
             <>
-              Scalable Capital hat mehr Halal ETFs. Dort kaufst du {scE.x} der {scE.y} Halal ETFs und Fonds aus unserem Vergleich und alle {scS.y} Sukuk, bei
-              Trade Republic sind es {trE.x} und {trS.x}.
+              <strong>Alle drei nutzt du ohne Zinsen.</strong> Bei Scalable Capital und S Broker hat dein Guthaben 0 % Zinsen, bei Trade Republic schaltest
+              du die Zinsfunktion nicht ein.
             </>,
             <>
-              Bei Trade Republic sparst du öfter. Der Sparplan läuft dort auch jede Woche oder alle 2 Wochen, bei Scalable Capital höchstens jeden Monat.
+              <strong>Scalable Capital hat mehr Halal ETFs als Trade Republic.</strong> Dort kaufst du {scE.x} der {scE.y} Halal ETFs und Fonds aus unserem
+              Vergleich und alle {scS.y} Sukuk, bei Trade Republic {trE.x} und {trS.x}.
             </>,
             <>
-              Die Kosten sind fast gleich. Depot und ETF-Sparplan kosten bei beiden 0 €, eine Order kostet bei Scalable Capital {orderEuro(sc)} und bei Trade
-              Republic {orderEuro(tr)}.
+              <strong>Bei Trade Republic sparst du öfter.</strong> Der Sparplan läuft dort auch jede Woche oder alle 2 Wochen, bei Scalable Capital höchstens
+              jeden Monat.
             </>,
             <>
-              S Broker ist die dritte Wahl. Dort kaufst du {sbE.x} der {sbE.y} Halal ETFs und Fonds für {orderEuro(sb)} je Order, im Depot-Vergleich steht S
-              Broker auf Platz {platz(sb)}.
+              <strong>Die Kosten sind fast gleich.</strong> Depot und ETF-Sparplan kosten bei beiden 0 €, eine Order {orderEuro(sc)} gegen {orderEuro(tr)}.
             </>,
             <>
-              Zinsen lässt du bei allen drei aus. Bei Scalable Capital und S Broker hat dein Guthaben 0 % Zinsen, bei Trade Republic schaltest du die
-              Zinsfunktion nicht ein.
+              <strong>S Broker hat fast alle Halal ETFs.</strong> Dort kaufst du {sbE.x} der {sbE.y}, im Depot-Vergleich steht S Broker auf Platz {platz(sb)}
+              {sbSieger ? ` als ${AUSZEICHNUNG_PLATZ_EINS}` : ""}.
             </>,
           ]}
         />
@@ -397,28 +441,35 @@ const ScalableVsTradeRepublic = () => {
         <Fliesstext>
           <p>
             Scalable Capital passt besser, wenn du viele Halal ETFs und alle {scS.y} Sukuk willst. Trade Republic passt besser, wenn du jede Woche sparen
-            willst. Die dritte Wahl ist S Broker mit {sbE.x} der {sbE.y} Halal ETFs aus unserem Vergleich.
+            willst. Die meisten Halal ETFs hat S Broker.
           </p>
           <p>
-            Ich habe Konten bei Scalable Capital und Trade Republic und habe beide nach denselben Punkten verglichen wie die {depotAnzahl} Depots in unserem
-            Depot-Vergleich.
+            Als Muslim schaust du bei einem Depot zuerst auf zwei Dinge. Liegt dein Geld dort ohne Zinsen, und kannst du deine Halal ETFs kaufen? Danach
+            kommen die Kosten.
           </p>
           <p>
-            Gezählt habe ich vor allem, was du dort halal kaufst und was es kostet. Dazu kommt die Frage, ob dein Guthaben Zinsen bringt.
-          </p>
-          <p>
-            Trade Republic vs Scalable Capital ist bei den Kosten fast ein Unentschieden, dazwischen liegt {centWort(centUnter(sc, tr))} je Order. Bei der
-            Auswahl an Halal ETFs ist der Abstand deutlich größer.
+            Ich habe Konten bei Scalable Capital und Trade Republic. Alle drei habe ich nach denselben Punkten verglichen wie die {depotAnzahl} Depots in
+            unserem Depot-Vergleich.
           </p>
         </Fliesstext>
 
         <section>
-          <H2 id="ueberblick">Scalable Capital, Trade Republic und S Broker im Überblick</H2>
+          <H2 id="ueberblick">Scalable Capital, Trade Republic und S Broker auf einen Blick</H2>
           <RuhigeTabelle
-            beschriftung="Scalable Capital, Trade Republic und S Broker im Vergleich: Halal ETFs, Kosten, Sparplan, Zinsen und Platz"
+            beschriftung="Scalable Capital, Trade Republic und S Broker im Vergleich: Zinsen, Halal ETFs, Sukuk, Gold, Kosten, Sparplan und Platz"
             spalten={["Scalable Capital", "Trade Republic", "S Broker"]}
             hervorgehobeneSpalte={2}
             zeilen={[
+              { schluessel: "fuer", merkmal: "Am besten für", werte: ["viele Halal ETFs und alle Sukuk", "Sparplan jede Woche", "fast alle Halal ETFs"] },
+              {
+                schluessel: "zinsen",
+                merkmal: "Ohne Zinsen nutzbar",
+                werte: [
+                  ohneZinsen(sc) ? "ja, Tagesgeld nicht aktivieren" : "offen",
+                  ohneZinsen(tr) ? "ja, Zinsfunktion aus lassen" : "offen",
+                  ohneZinsen(sb) ? "ja, KontoPlus nicht beantragen" : "offen",
+                ],
+              },
               { schluessel: "etf", merkmal: "Halal ETFs und Fonds", werte: [zahl(scE), zahl(trE), zahl(sbE)] },
               { schluessel: "sukuk", merkmal: "Sukuk", werte: [zahl(scS), zahl(trS), zahl(sbS)] },
               { schluessel: "etc", merkmal: "Gold- und Silber-ETCs", werte: [zahl(scG), zahl(trG), zahl(sbG)] },
@@ -434,229 +485,83 @@ const ScalableVsTradeRepublic = () => {
                 werte: [`0 €, von ${sparrateAb(sc)} € an`, `0 €, von ${sparrateAb(tr)} € an`, `0 €, von ${sparrateAb(sb)} € an`],
               },
               { schluessel: "rhythmus", merkmal: "Sparplan läuft", werte: ["monatlich bis jährlich", "wöchentlich bis vierteljährlich", "monatlich bis jährlich"] },
-              {
-                schluessel: "zinsen",
-                merkmal: "Zinsen aufs Guthaben",
-                werte: ["0 %, Tagesgeld nicht aktivieren", "erst nach Einschalten, Zinsfunktion aus lassen", "0 %, KontoPlus nicht beantragen"],
-              },
               { schluessel: "platz", merkmal: "Platz im Depot-Vergleich", werte: [String(platz(sc)), String(platz(tr)), String(platz(sb))] },
             ]}
           />
           <Fliesstext>
             <p>
-              Die Tabelle zeigt, was du bei den drei Depots kaufst und zahlst. Die Zahlen kommen aus unserem Depot-Vergleich, wo jedes Depot dieselben
-              Punkte bekommt.
-            </p>
-            <p>Die Halal ETFs und Fonds haben wir je Depot beim Anbieter nachgesehen, im September und November 2026.</p>
-            <p>
-              Am meisten trennt die drei die Auswahl. Trade Republic fehlen {trE.y - trE.x} der {trE.y} Halal ETFs und Fonds, Scalable Capital fehlen{" "}
-              {scE.y - scE.x}, S Broker nur {sbFehlt === 1 ? "einer" : sbFehlt}. Bei den Kosten liegen alle drei so nah, dass es bei einem Sparplan kaum zählt.
+              <strong>Nimm Scalable Capital, wenn</strong> du für deinen Halal-ETF-Sparplan viel Auswahl und alle {scS.y} Sukuk willst.
             </p>
             <p>
-              Gold und Silber sind kein Unterschied. Alle drei führen die {scG.y} Gold- und Silber-ETCs aus unserem Vergleich. Wer neben dem ETF etwas Gold
-              sparen will, bekommt es bei jedem der drei im selben Depot.
+              <strong>Nimm Trade Republic, wenn</strong> du jede Woche sparen willst oder die App schon hast und dir {trE.x} Halal ETFs reichen.
             </p>
             <p>
-              Die Reihenfolge im Depot-Vergleich folgt nie der Rendite. Es zählt, ob du das Depot ohne Zinsen nutzen kannst und was du dort halal kaufst. Wie
-              wir bewerten, steht in der <TL to="/vergleiche/methodik">Methodik unserer Vergleiche</TL>.
+              <strong>Nimm S Broker, wenn</strong> du {sbE.x} der {sbE.y} Halal ETFs in einem Depot willst, auch die vier HSBC Islamic ETFs.
+            </p>
+            <p>
+              Die Zahlen kommen aus unserem Depot-Vergleich. Die Halal ETFs und Fonds haben wir je Depot beim Anbieter nachgesehen, im September und November
+              2026.
+            </p>
+            <p>
+              Die Reihenfolge dort folgt nie der Rendite. Es zählt, ob du das Depot ohne Zinsen nutzen kannst und was du dort halal kaufst. Wie wir bewerten,
+              steht in der <TL to="/vergleiche/methodik">Methodik unserer Vergleiche</TL>.
             </p>
           </Fliesstext>
-        </section>
-
-        <AufrufBlock
-          variante="voll"
-          oberzeile="Depot-Vergleich"
-          titel={`Die Top 3 aus ${depotAnzahl} Depots`}
-          satz="Im Depot-Vergleich siehst du, welche drei Depots vorn liegen und wie viele Halal ETFs du dort kaufst."
-          knopfText="Top 3 Depots ansehen"
-          ziel="/vergleich/depot"
-          danach="Öffnet unseren Depot-Vergleich."
-        />
-
-        <section>
-          <H2 id="scalable">Für wen Scalable Capital passt</H2>
-          <Fliesstext>
-            <p>
-              Bei Scalable Capital kaufst du {scE.x} der {scE.y} Halal ETFs und Fonds aus unserem Vergleich, alle {scS.y} Sukuk und alle {scG.y} Gold- und
-              Silber-ETCs.
-            </p>
-            <p>Comgest Growth Europe und den Franklin Shariah Technology Fund gibt es von den zwei bekannten Apps nur hier.</p>
-            <p>
-              Depot und ETF-Sparplan kosten im Free Broker, dem kostenlosen Tarif, nichts. Eine Order kostet {orderEuro(sc)}. ETFs von iShares, Amundi,
-              Vanguard und Xtrackers kaufst du von 250 € an ohne Ordergebühr, der Verkauf kostet wieder {orderEuro(sc)}.
-            </p>
-            <p>
-              Ich nutze Scalable Capital selbst. Das Bild unten ist aus meiner App und zeigt den iShares USD Sukuk mit den Knöpfen für Kauf und Sparplan.
-              Diesen Sukuk bekommst du übrigens bei allen drei Depots hier.
-            </p>
-          </Fliesstext>
-          <BildMitUnterzeile
-            format="hoch"
-            src={BILD_SC.src}
-            breite={BILD_SC.breite}
-            hoehe={BILD_SC.hoehe}
-            alt="Scalable Capital App: ETF-Seite des iShares USD Sukuk mit den Knöpfen Kaufen und Sparplan"
-            unterzeile="Den iShares USD Sukuk kaufst du bei Scalable Capital einzeln oder per Sparplan. Bild aus meiner App."
-          />
-          <Fliesstext>
-            <p>
-              Ein Minus hat Scalable Capital. Im Free Broker handelst du nur an deutschen Börsen. Für einen Halal-ETF-Sparplan spielt das kaum eine Rolle,
-              wer einzelne Aktien an Börsen im Ausland kaufen will, merkt es aber.
-            </p>
-            <p>
-              Passt zu dir, wenn du die größere Auswahl an Halal ETFs und alle {scS.y} Sukuk willst und jeden Monat sparst. Dann reicht dir ein Depot für
-              alles, was du am Anfang brauchst.
-            </p>
-          </Fliesstext>
-          <AnbieterLink href={sc.link ?? "/vergleich/depot"} partner={!!sc.link}>
-            Scalable Capital eröffnen*
-          </AnbieterLink>
+          <GoogleKastenRuhig />
         </section>
 
         <section>
-          <H2 id="trade-republic">Für wen Trade Republic passt</H2>
-          <Fliesstext>
-            <p>
-              Bei Trade Republic kaufst du {trE.x} der {trE.y} Halal ETFs und Fonds, {trS.x} der {trS.y} Sukuk und alle {trG.y} Gold- und Silber-ETCs. Dafür
-              läuft der Sparplan auch jede Woche oder alle 2 Wochen, und das kann von den dreien sonst keiner.
-            </p>
-            <p>
-              Ich habe auch ein Konto bei Trade Republic. Die App hat bei iOS {appIos(tr)} und bei Android {appAndroid(tr)} von 5 Sternen, genau wie
-              Scalable Capital. Eine Order kostet {orderEuro(tr)}, Depot und ETF-Sparplan kosten nichts.
-            </p>
-            {/*
-              Hier kommt Elias' Bildschirmfoto aus seiner Trade-Republic-App hin, sobald er es liefert (Textvorlage „Bilder, die Elias liefern
-              muss“ Punkt 1): Tab Cash mit der Kachel Zinsen, am besten im Zustand „deaktiviert“, Hochformat wie das Scalable-Bild. Dann als
-              <BildMitUnterzeile format="hoch" src=… alt="Trade-Republic-App: Tab Cash mit der Kachel Zinsen, Zinsfunktion aus"
-              unterzeile="In der App siehst du unter Cash bei der Kachel Zinsen, ob die Zinsfunktion aus ist. Bild aus meiner App." />
-              zwischen die zwei Fliesstext-Blöcke setzen. Bis dahin steht hier kein Bild und keine Unterzeile (Prüfbericht Muster 1, Fund 1).
-            */}
-          </Fliesstext>
-          <Fliesstext>
-            <p>
-              Worauf du als Muslim achtest, sind die Zinsen. Trade Republic zahlt Zinsen auf dein Cash erst, wenn du die Zinsfunktion in der App
-              einschaltest. Lass sie aus. Dazu fehlen dir hier {trE.y - trE.x} der {trE.y} Halal ETFs und Fonds.
-            </p>
-            <p>
-              Passt zu dir, wenn du jede Woche sparen willst oder Trade Republic schon hast und dort bleiben möchtest. Für die fehlenden Halal ETFs kannst du
-              später ein zweites Depot dazunehmen.
-            </p>
-          </Fliesstext>
-          <AnbieterLink href={tr.link ?? "/vergleich/depot"} partner={!!tr.link}>
-            Trade Republic im Vergleich
-          </AnbieterLink>
-        </section>
+          <H2 id="die-drei">Die drei im Überblick</H2>
 
-        <section>
-          <H2 id="halal-etfs">Wo bekommst du mehr Halal ETFs?</H2>
+          <H3 id="scalable">Scalable Capital für viele Halal ETFs und alle Sukuk</H3>
+          <Startseite bild={STARTSEITE.sc} />
           <Fliesstext>
             <p>
-              Scalable Capital führt {scE.x} der {scE.y} Halal ETFs und Fonds und alle {scS.y} Sukuk. Sukuk sind islamische Anleihen. Es fehlen die vier HSBC
-              Islamic ETFs, die es auch bei Trade Republic nicht gibt.
-            </p>
-            <p>
-              Trade Republic führt {trE.x} der {trE.y} Halal ETFs und Fonds, darunter den iShares MSCI World Islamic. Bei den Sukuk gibt es nur den iShares
-              USD Sukuk. Comgest Growth Europe und den Franklin Shariah Technology Fund findest du hier nicht.
-            </p>
-            <p>
-              S Broker führt {sbE.x} der {sbE.y} Halal ETFs und Fonds, auch die vier HSBC Islamic ETFs. Nur der Invesco MSCI ACWI Islamic fehlt. Bei den Sukuk
-              sind es {sbS.x} von {sbS.y}, der BNP Paribas Islamic Fund Hilal Income fehlt.
-            </p>
-            <p>
-              Vorn liegt hier S Broker, mit nur einem fehlenden Halal ETF. Zwischen den zwei bekannten Apps gewinnt Scalable Capital, mit {scE.x - trE.x} Halal
-              ETFs und Fonds und {scS.x - trS.x} Sukuk mehr als Trade Republic.
-            </p>
-          </Fliesstext>
-        </section>
-
-        <section>
-          <H2 id="kosten">Was kosten Order und Sparplan?</H2>
-          <Fliesstext>
-            <p>
-              Bei Scalable Capital kostet eine Order {orderEuro(sc)}. ETFs von iShares, Amundi, Vanguard und Xtrackers kaufst du von 250 € an ohne
-              Ordergebühr, der Verkauf kostet wieder {orderEuro(sc)}. Depot und ETF-Sparplan kosten 0 €.
-            </p>
-            <p>
-              Bei Trade Republic kostet jede Order {orderEuro(tr)}, egal wie groß sie ist. Depot und ETF-Sparplan kosten auch hier 0 €. Bei den Kosten ist
-              Scalable vs Trade Republic also fast ein Unentschieden, es geht um {centWort(centUnter(sc, tr), "akk")}.
-            </p>
-            <p>
-              Bei S Broker kostet eine Order {orderEuro(sb)}, Depot und ETF-Sparplan kosten 0 €. Rechne mit zehn einzelnen Orders im Jahr, dann zahlst du{" "}
-              {zehnOrders(sb)} bei S Broker, {zehnOrders(sc)} bei Scalable Capital und {zehnOrders(tr)} bei Trade Republic.
-            </p>
-            <p>
-              Bei der normalen Order ist S Broker am günstigsten. Mit {orderEuro(sb)} zahlst du {centWort(centUnter(sb, sc))} weniger als bei Scalable Capital
-              und {centWort(centUnter(sb, tr))} weniger als bei Trade Republic.
-            </p>
-            <p>Sparst du nur per Sparplan, zahlst du bei allen drei 0 €, und die Kosten entscheiden dann nichts zwischen ihnen.</p>
-          </Fliesstext>
-          <GoogleKasten />
-        </section>
-
-        <section>
-          <H2 id="sparplan">Wie oft läuft der Sparplan und ab welchem Betrag?</H2>
-          <Fliesstext>
-            <p>
-              Bei Scalable Capital startet der ETF-Sparplan mit {sparrateAb(sc)} €, die Sparrate geht bis {sparrateBis(sc)} €. Er läuft {rhythmus(sc)}.
-            </p>
-            <p>
-              Bei Trade Republic startet der Sparplan auch mit {sparrateAb(tr)} € und geht bis {sparrateBis(tr)} €. Er läuft {rhythmus(tr)}. Wer sein Geld in
-              kleinen Stücken anlegen will, hat hier die meiste Freiheit.
-            </p>
-            <p>
-              Bei S Broker startet der Sparplan mit {sparrateAb(sb)} €, die Sparrate geht bis {sparrateBis(sb)} €. Er läuft {rhythmus(sb)}, also wie bei
-              Scalable Capital.
-            </p>
-            <p>
-              Vorn liegt Trade Republic. Wenn du jede Woche sparen willst, ist es von den dreien das einzige Depot, das das kann. Für 100 € im Monat sind alle
-              drei gleich gut.
-            </p>
-          </Fliesstext>
-        </section>
-
-        <section>
-          <H2 id="zinsen">Bekommst du Zinsen auf dein Guthaben?</H2>
-          <Fliesstext>
-            <p>
-              Zinsen sind Riba, und Riba ist im Islam verboten. Darum zählt bei jedem Depot, was mit dem Geld passiert, das noch nicht angelegt ist. Bei allen
-              drei kannst du die Zinsen auslassen, nur der Weg ist anders.
+              Bei Scalable Capital kaufst du {scE.x} der {scE.y} Halal ETFs und Fonds aus unserem Vergleich, dazu alle {scS.y} Sukuk und alle {scG.y} Gold-
+              und Silber-ETCs. Ich nutze Scalable Capital selbst.
             </p>
             <p>
               {zinsScName} Das Tagesgeld ist ein eigenes Konto mit eigener IBAN, das du aktiv wählst und befüllst.
             </p>
             <p>
-              {zinsTr} Hast du sie schon an, schaltest du sie unter Cash, Kachel Zinsen, Verwalten und Deaktivieren wieder ab.
-            </p>
-            <p>
-              Bei S Broker ist es genauso wie bei Scalable Capital, nur heißt das Zinsangebot anders. {zinsSb}
-            </p>
-            <p>
-              Bei den Zinsen liegen alle drei gleich. Bei keinem bekommt dein Guthaben von selbst Zinsen, und bei jedem gibt es ein Zinsangebot, das du einfach
-              nicht einschaltest oder gar nicht erst beantragst.
+              Depot und ETF-Sparplan kosten im Free Broker nichts, eine Order {orderEuro(sc)}. Ein Minus hat er. Du handelst nur an deutschen Börsen, für
+              einen Halal-ETF-Sparplan spielt das aber kaum eine Rolle.
             </p>
           </Fliesstext>
-        </section>
+          <AnbieterLink href={sc.link ?? "/vergleich/depot"} partner={!!sc.link}>
+            Scalable Capital eröffnen*
+          </AnbieterLink>
 
-        <section>
-          <H2 id="s-broker">Die dritte Option S Broker</H2>
+          <H3 id="trade-republic">Trade Republic für den Sparplan jede Woche</H3>
+          <Startseite bild={STARTSEITE.tr} />
           <Fliesstext>
             <p>
-              S Broker ist der Sparkassen-Broker. In unserem Depot-Vergleich steht er auf Platz {platz(sb)}, vor allem wegen der Auswahl. Von den {sbE.y}{" "}
-              Halal ETFs und Fonds fehlt dort nur {sbFehlt === 1 ? "einer" : sbFehlt}, von den {sbG.y} Gold- und Silber-ETCs keiner.
+              Bei Trade Republic kaufst du {trE.x} der {trE.y} Halal ETFs und Fonds, {trS.x} der {trS.y} Sukuk und alle {trG.y} Gold- und Silber-ETCs.
             </p>
+            <p>
+              Ich habe auch ein Konto bei Trade Republic. Der Sparplan läuft dort auch jede Woche oder alle 2 Wochen, und das kann von den dreien sonst keiner.
+            </p>
+            <p>Worauf du als Muslim hier achtest, sind die Zinsen. {zinsTr}</p>
+          </Fliesstext>
+          <AnbieterLink href={tr.link ?? "/vergleich/depot"} partner={!!tr.link}>
+            Trade Republic im Vergleich
+          </AnbieterLink>
+
+          <H3 id="s-broker">S Broker mit fast allen Halal ETFs</H3>
+          <Startseite bild={STARTSEITE.sb} />
+          <Fliesstext>
+            <p>
+              S Broker ist der Sparkassen-Broker. In unserem Depot-Vergleich steht er auf Platz {platz(sb)} von {depotAnzahl}
+              {sbSieger ? ` und trägt dort die Auszeichnung „${AUSZEICHNUNG_PLATZ_EINS}“` : ""}.
+            </p>
+            <p>
+              Von den {sbE.y} Halal ETFs und Fonds fehlt dort nur {sbFehlt === 1 ? "einer" : sbFehlt}, der Invesco MSCI ACWI Islamic. Dafür bekommst du die
+              vier HSBC Islamic ETFs, die es bei den zwei Apps nicht gibt.
+            </p>
+            <p>Auch hier liegt dein Geld ohne Zinsen. {zinsSb}</p>
             <p>
               Ein eigenes Konto habe ich bei S Broker nicht. Alles hier kommt aus dem Depot-Vergleich, die Halal ETFs haben wir am 11.11.2026 beim Anbieter
               nachgesehen.
-            </p>
-          </Fliesstext>
-          <Fliesstext>
-            <p>
-              Gegenüber den zwei Apps führt S Broker {sbE.x} statt {scE.x} oder {trE.x} Halal ETFs und Fonds. Die normale Order ist mit {orderEuro(sb)}{" "}
-              die günstigste der drei, und du handelst auch an Börsen außerhalb Deutschlands.
-            </p>
-            <p>
-              Dafür startet der Sparplan erst bei {sparrateAb(sb)} € und läuft höchstens jeden Monat. Die App hat bei iOS {appIos(sb)} und bei Android{" "}
-              {appAndroid(sb)} von 5 Sternen. Passt zu dir, wenn du möglichst viele Halal ETFs in einem Depot willst.
             </p>
           </Fliesstext>
           <AnbieterLink href={sb.link ?? "/vergleich/depot"} partner={!!sb.link}>
@@ -664,20 +569,138 @@ const ScalableVsTradeRepublic = () => {
           </AnbieterLink>
         </section>
 
+        <AufrufBlock
+          variante="voll"
+          oberzeile="Das beste Depot für Muslime"
+          titel={`Die Top 3 Halal-Depots aus\u00a0${depotAnzahl}`}
+          satz={`${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen. Welche drei davon vorn liegen und wie viele Halal ETFs du dort kaufst, siehst du im Depot-Vergleich.`}
+          knopfText="Top 3 Depots ansehen"
+          ziel="/vergleich/depot"
+          danach="Öffnet unseren Depot-Vergleich."
+        />
+
         <section>
-          <H2 id="was-passt">Was passt zu dir?</H2>
-          <Liste
-            kopf="Nimm Scalable Capital, wenn"
-            punkte={[`du alle ${scS.y} Sukuk willst`, "du Comgest Growth Europe oder den Franklin Shariah Technology Fund sparen willst"]}
-          />
-          <Liste
-            kopf="Nimm Trade Republic, wenn"
-            punkte={["du jede Woche oder alle 2 Wochen sparen willst", `du Trade Republic schon hast und dir die ${trE.x} Halal ETFs dort reichen`]}
-          />
-          <Liste
-            kopf="Nimm S Broker, wenn"
-            punkte={[`du ${sbE.x} der ${sbE.y} Halal ETFs und Fonds in einem Depot willst`, "du einen der vier HSBC Islamic ETFs suchst"]}
-          />
+          <H2 id="unterschiede">Wo unterscheiden sich die drei für dich als Muslim?</H2>
+
+          <H3 id="zinsen">Bekommst du Zinsen auf dein Guthaben?</H3>
+          <Fliesstext>
+            <p>
+              Zinsen sind Riba, und Riba ist im Islam verboten. Darum zählt bei jedem Depot, was mit dem Geld passiert, das noch nicht angelegt ist.
+            </p>
+            <p>{ZINS_SPENDEN}</p>
+            <p>
+              {depotOhneZinsen} der {depotAnzahl} Depots in unserem Vergleich kannst du ohne Zinsen nutzen. Alle drei hier gehören dazu, nur der Weg ist anders.
+            </p>
+            <p>
+              Bei Scalable Capital und S Broker hat dein Guthaben 0 % Zinsen. Das Tagesgeld und das KontoPlus sind eigene Konten, die du einfach nicht
+              eröffnest.
+            </p>
+            <p>
+              Bei Trade Republic lässt du die Zinsfunktion aus. Hast du sie schon an, schaltest du sie unter Cash, Kachel Zinsen, Verwalten und Deaktivieren
+              wieder ab.
+            </p>
+            <p>Bei den Zinsen liegen alle drei gleich. Bei keinem bekommt dein Guthaben von selbst Zinsen.</p>
+          </Fliesstext>
+
+          <H3 id="halal-etfs">Wo bekommst du die meisten Halal ETFs?</H3>
+          <Fliesstext>
+            <p>
+              Scalable Capital führt {scE.x} der {scE.y} Halal ETFs und Fonds. Comgest Growth Europe und den Franklin Shariah Technology Fund gibt es von den
+              zwei Apps nur hier.
+            </p>
+            <p>
+              Trade Republic führt {trE.x}, darunter den iShares MSCI World Islamic. Es fehlen die vier HSBC Islamic ETFs, die es auch bei Scalable Capital
+              nicht gibt.
+            </p>
+            <p>
+              S Broker führt {sbE.x} der {sbE.y}, auch die vier HSBC Islamic ETFs. Nur der Invesco MSCI ACWI Islamic fehlt.
+            </p>
+            <p>
+              Vorn liegt S Broker. Zwischen den zwei Apps gewinnt Scalable Capital mit {scE.x - trE.x} Halal ETFs und Fonds mehr. Was die Fonds kosten, steht
+              unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
+            </p>
+          </Fliesstext>
+
+          <H3 id="sukuk-gold">Wo gibt es Sukuk und Gold?</H3>
+          <Fliesstext>
+            <p>
+              Sukuk sind islamische Anleihen. Bei Scalable Capital kaufst du alle {scS.y}, bei S Broker {sbS.x}, bei Trade Republic nur den iShares USD Sukuk.
+              Den bekommst du bei allen drei.
+            </p>
+            <p>
+              Gold und Silber sind kein Unterschied. Alle drei führen die {scG.y} Gold- und Silber-ETCs aus unserem Vergleich, du sparst sie im selben Depot
+              wie deinen ETF.
+            </p>
+            <p>Vorn liegt Scalable Capital, als einziges der drei mit allen {scS.y} Sukuk.</p>
+          </Fliesstext>
+
+          <H3 id="kosten">Was kosten Order und Sparplan?</H3>
+          <Fliesstext>
+            <p>Depot und ETF-Sparplan kosten bei allen drei 0 €. Unterschiede gibt es nur bei der einzelnen Order.</p>
+            <p>
+              Bei Scalable Capital kostet sie {orderEuro(sc)}. ETFs von iShares, Amundi, Vanguard und Xtrackers kaufst du von 250 € an ohne Ordergebühr, der
+              Verkauf kostet wieder {orderEuro(sc)}.
+            </p>
+            <p>
+              Bei Trade Republic kostet jede Order {orderEuro(tr)}. Trade Republic vs Scalable Capital ist hier fast ein Unentschieden, dazwischen liegt{" "}
+              {centWort(centUnter(sc, tr))} je Order.
+            </p>
+            <p>
+              Rechne mit zehn einzelnen Orders im Jahr. Dann zahlst du {zehnOrders(sb)} bei S Broker, {zehnOrders(sc)} bei Scalable Capital und{" "}
+              {zehnOrders(tr)} bei Trade Republic.
+            </p>
+            <p>
+              Bei der normalen Order ist S Broker am günstigsten. Mit {orderEuro(sb)} zahlst du {centWort(centUnter(sb, sc))} weniger als bei Scalable Capital
+              und {centWort(centUnter(sb, tr))} weniger als bei Trade Republic.
+            </p>
+          </Fliesstext>
+
+          <H3 id="sparplan">Wie oft läuft der Sparplan?</H3>
+          <Fliesstext>
+            <p>
+              Bei Trade Republic startet der Sparplan mit {sparrateAb(tr)} € und läuft {rhythmus(tr)}.
+            </p>
+            <p>
+              Bei Scalable Capital startet er auch mit {sparrateAb(sc)} €, bei S Broker mit {sparrateAb(sb)} €. Beide laufen {rhythmus(sc)}.
+            </p>
+            <p>
+              Vorn liegt Trade Republic. Willst du jede Woche einen kleinen Betrag in deinen Halal ETF legen, kann das von den dreien nur diese App. Für 100 €
+              im Monat sind alle drei gleich gut.
+            </p>
+          </Fliesstext>
+
+          <H3 id="auslassen">Was lässt du in jedem Depot aus?</H3>
+          <Fliesstext>
+            <p>{KREDIT_MARGIN} Bietet dir dein Depot so einen Kredit an, nimmst du ihn nicht.</p>
+            <p>{DERIVATE}</p>
+          </Fliesstext>
+        </section>
+
+        <section>
+          <H2 id="was-passt">Welches Depot passt zu dir?</H2>
+
+          <H3 id="jeden-monat">Du sparst jeden Monat in einen Halal ETF</H3>
+          <Fliesstext>
+            <p>
+              Dann passen alle drei. Der ETF-Sparplan kostet überall 0 €, und dein Guthaben liegt ohne Zinsen. Willst du später mehr als einen Halal ETF
+              besparen, ist die Auswahl bei Scalable Capital und S Broker größer.
+            </p>
+          </Fliesstext>
+
+          <H3 id="sukuk-und-gold">Du willst Sukuk und Gold im selben Depot</H3>
+          <Fliesstext>
+            <p>
+              Dann nimm Scalable Capital. Dort bekommst du alle {scS.y} Sukuk und alle {scG.y} Gold- und Silber-ETCs neben deinen Halal ETFs.
+            </p>
+          </Fliesstext>
+
+          <H3 id="schon-trade-republic">Du hast schon Trade Republic</H3>
+          <Fliesstext>
+            <p>
+              Dann lass die Zinsfunktion aus und nimm für die fehlenden Halal ETFs ein zweites Depot dazu. Was dafür passt, steht unter{" "}
+              <TL to="/blog/trade-republic-alternative">{ANKER_BEITRAG["/blog/trade-republic-alternative"]}</TL>.
+            </p>
+          </Fliesstext>
         </section>
 
         <section>

@@ -3,6 +3,8 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import HalalEtf from "./blog/HalalEtf";
 import { anker, etfListe, kaufbarBei, sparplanAnzahl } from "@/data/halalEtfListe";
+import { depotAnzeige } from "@/data/anzeige/depot";
+import { depotOhneZinsen } from "@/data/depotRatgeber";
 
 // SEO81 (25.11.2026): Fließtext und Tabelle von /blog/halal-etf nannten verschiedene Depotzahlen (Text 27, Tabelle 34).
 // Der Text rechnet jetzt aus denselben Quellen wie Karte und Tabelle; dieser Test hält das fest.
@@ -130,5 +132,39 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(aufruf.textContent).toContain("Öffnet unseren Depot-Vergleich.");
     expect(c.querySelectorAll('[data-aufruf="eintrag-depot-vergleich"]').length).toBe(etfListe.length);
     expect(text).toContain("* Werbung: Eröffnest du über meinen Link ein Depot, bekomme ich eine Provision, ohne Mehrkosten für dich.");
+  });
+
+  // Elias SEO99-11 (02.12.2026): Einträge wie Base44 („01. Base44“, „Best for“ in der TL;DR-Liste), Google-Kasten weit oben,
+  // Werbeblock mit Halal-Bezug aus den Zahlen des Depot-Vergleichs, gleicher Zuschnitt aller Bilder.
+  it("baut die Einträge und die Übersicht wie Base44 und hält die Zahlen im Werbeblock an den Daten", () => {
+    const c = zeige();
+    etfListe.forEach((e) => {
+      const art = c.querySelector(`article#${anker(e)}`)!;
+      const h3 = (art.querySelector("h3")!.textContent ?? "").replace(/\s+/g, " ").trim();
+      // Überschrift nur Nummer und Kurzname, ohne Doppelpunkt und ohne „am besten für“.
+      expect(h3).toBe(`${String(e.platz).padStart(2, "0")}. ${e.kurz ?? e.name}`);
+      // Darunter eine eigene Zeile „Passt zu …“; ihr Kern ist das Datenfeld amBestenFuer (nur der Fall ändert sich).
+      const zeile = art.querySelector('[data-zeile="passt-zu"]')!.textContent ?? "";
+      expect(zeile, `Platz ${e.platz}`).toMatch(/^Passt zu/);
+      expect(zeile.endsWith(e.amBestenFuer.split(" ").slice(-2).join(" ")), `Platz ${e.platz}: ${zeile}`).toBe(true);
+    });
+    // Übersicht oben: je ETF „Kurzname, passt zu …“ in der Reihenfolge der Plätze.
+    const kurz = [...c.querySelectorAll('[data-liste="kurz-ueberblick"] li')].map((li) => li.textContent ?? "");
+    expect(kurz.length).toBe(etfListe.length);
+    kurz.forEach((t, i) => expect(t.startsWith(`${etfListe[i].kurz ?? etfListe[i].name}, passt zu`), t).toBe(true));
+    // Google-Kasten im Abschnitt der Überblick-Tabelle, vor dem Rechner.
+    const google = c.querySelector('a[href*="google.com/preferences/source"]')!;
+    expect(google.closest("section")!.querySelector("h2")!.id).toBe("halal-etf-liste");
+    // Werbeblock: Oberzeile und Satz nennen die Zahlen aus dem Depot-Vergleich.
+    const aufruf = c.querySelector('[data-vorlage="aufruf-block"]')!.textContent ?? "";
+    expect(aufruf).toContain(`Top 3 aus ${depotAnzeige.length} Depots für Muslime`);
+    expect(aufruf).toContain("Die besten Depots für deine Halal ETFs");
+    expect(aufruf).toContain(`${depotOhneZinsen} der ${depotAnzeige.length} Depots kannst du ohne Zinsen nutzen.`);
+    expect(aufruf).toContain("Top 3 Depots ansehen");
+    // Alle Bilder im selben Zuschnitt 16:9.
+    for (const img of c.querySelectorAll('[data-vorlage="bild-mit-unterzeile"] img')) {
+      expect(img.getAttribute("width")).toBe("1280");
+      expect(img.getAttribute("height")).toBe("720");
+    }
   });
 });

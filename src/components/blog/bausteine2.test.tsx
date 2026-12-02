@@ -1,7 +1,8 @@
-import { render } from "@testing-library/react";
+import { act, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter, Link } from "react-router-dom";
 import { describe, expect, it } from "vitest";
-import { AufrufBlock, BildMitUnterzeile, DasWichtigsteListe, FragenOffen, RuhigeTabelle, SchlussAufruf, TitelbildBlau, antwortText, faqSchema, topDrei, type Frage } from "./bausteine2";
+import { AufrufBlock, BeitragsKopf, BildMitUnterzeile, DasWichtigsteListe, FragenOffen, GoogleKastenRuhig, InhaltLinks, RuhigeTabelle, SchlussAufruf, TitelbildBlau, antwortText, faqSchema, topDrei, type Frage } from "./bausteine2";
+import { GOOGLE_QUELLE, INSTAGRAM, YOUTUBE } from "./bausteine";
 import { kreditKurz, zinsHinweis } from "@/data/zinsHinweise";
 
 describe("bausteine2: Fragen mit Absätzen und Links, Das Wichtigste, Schluss-Aufruf", () => {
@@ -38,10 +39,72 @@ describe("bausteine2: Fragen mit Absätzen und Links, Das Wichtigste, Schluss-Au
     expect(antwortText(["a", <b key="b">b</b>])).toBe("a b");
   });
 
-  it("DasWichtigsteListe: H2 mit Kennung und eine Liste ganzer Sätze", () => {
-    const { container } = render(<DasWichtigsteListe punkte={["Erster Satz.", "Zweiter Satz."]} />);
+  it("DasWichtigsteListe: Kasten mit blauer Linie, H2 mit Kennung, ganze Sätze oder Leitwort plus Text", () => {
+    const { container } = render(<DasWichtigsteListe punkte={["Erster Satz.", { lead: "Leitwort.", text: "Rest." }]} />);
+    const kasten = container.querySelector('[data-vorlage="das-wichtigste"]');
+    expect(kasten?.className).toContain("border-l-2");
     expect(container.querySelector("h2#das-wichtigste")?.textContent).toBe("Das Wichtigste");
-    expect(container.querySelectorAll("li").length).toBe(2);
+    const punkte = container.querySelectorAll("li");
+    expect(punkte.length).toBe(2);
+    expect(punkte[0].textContent).toBe("Erster Satz.");
+    expect(punkte[1].querySelector("strong")?.textContent).toBe("Leitwort.");
+    expect(punkte[1].textContent).toBe("Leitwort. Rest.");
+  });
+
+  it("Teilen im Kopf: LinkedIn, WhatsApp, Facebook und Link kopieren mit der Beitragsadresse, kein X, dazu unsere Kanäle", () => {
+    const url = "https://finanzmuslim.com/blog/x";
+    const { container } = render(
+      <MemoryRouter>
+        <BeitragsKopf rubrik="Depot" titel="Titel" bild={<div />} veroeffentlicht={{ text: "1", iso: "2026-12-01" }} aktualisiert={{ text: "2", iso: "2026-12-02" }} url={url} />
+      </MemoryRouter>,
+    );
+    const teilen = container.querySelector('[data-vorlage="teilen"]');
+    const links = Array.from(teilen?.querySelectorAll("a") ?? []).map((a) => a.getAttribute("href") ?? "");
+    expect(links.some((h) => h.startsWith("https://www.linkedin.com/sharing/") && h.includes(encodeURIComponent(url)))).toBe(true);
+    expect(links.some((h) => h.startsWith("https://wa.me/") && h.includes(encodeURIComponent(url)))).toBe(true);
+    expect(links.some((h) => h.startsWith("https://www.facebook.com/sharer/") && h.includes(encodeURIComponent(url)))).toBe(true);
+    expect(links.some((h) => /twitter\.com|x\.com/.test(h))).toBe(false);
+    expect(links).toContain(INSTAGRAM);
+    expect(links).toContain(YOUTUBE);
+    expect(teilen?.querySelector('button[aria-label="Link kopieren"]')).not.toBeNull();
+    expect(teilen?.textContent).toContain("Teilen");
+  });
+
+  it("InhaltLinks zeigt die volle Überschrift: aus `voll`, sonst aus dem Dokument, sonst den kurzen Titel", async () => {
+    document.body.innerHTML = "";
+    const quelle = document.createElement("h2");
+    quelle.id = "b";
+    quelle.textContent = "Die ganze Überschrift aus dem Text";
+    document.body.appendChild(quelle);
+    const { container } = render(
+      <MemoryRouter>
+        <InhaltLinks
+          eintraege={[
+            { id: "a", titel: "Kurz", voll: "Volle Überschrift von Hand" },
+            { id: "b", titel: "Kurz B" },
+            { id: "c", titel: "Nur kurz" },
+          ]}
+          aufruf={{ titel: "T", knopfText: "K", ziel: "/vergleich/depot" }}
+        />
+      </MemoryRouter>,
+    );
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    const texte = Array.from(container.querySelectorAll('aside[aria-label="Inhaltsverzeichnis"] ol a')).map((a) => a.textContent);
+    expect(texte).toEqual(["Volle Überschrift von Hand", "Die ganze Überschrift aus dem Text", "Nur kurz"]);
+    expect(container.querySelector('[data-vorlage="toc-viereck"]')).not.toBeNull();
+    expect(container.textContent).toContain("Inhalt");
+    const knopf = container.querySelector("nav button");
+    if (knopf) fireEvent.click(knopf);
+    expect(container.querySelectorAll("nav ol a").length).toBe(3);
+  });
+
+  it("GoogleKastenRuhig führt auf denselben Link wie der alte Google-Kasten", () => {
+    const { container } = render(<GoogleKastenRuhig />);
+    const a = container.querySelector("a");
+    expect(a?.getAttribute("href")).toBe(GOOGLE_QUELLE);
+    expect(a?.textContent).toContain("bevorzugte Quelle");
   });
 
   it("SchlussAufruf trägt Oberzeile, Überschrift, Satz und Knopf mit Ziel", () => {
@@ -83,6 +146,17 @@ describe("bausteine2: Fragen mit Absätzen und Links, Das Wichtigste, Schluss-Au
     expect(ohneTrenner.container.textContent).toBe("AB");
     const liste = render(<TitelbildBlau themenwort="Halal ETFs" alt="l" />);
     expect(liste.container.textContent).toBe("Halal ETFs");
+  });
+
+  it("AufrufBlock top3 nimmt Oberzeile und Titel und bleibt als Werbung gekennzeichnet", () => {
+    const { container } = render(
+      <MemoryRouter>
+        <AufrufBlock variante="top3" oberzeile="Halal anlegen" titel="Eigener Titel" knopfText="Top 3 Depots ansehen" ziel="/vergleich/depot" />
+      </MemoryRouter>,
+    );
+    expect(container.textContent).toContain("Halal anlegen");
+    expect(container.textContent).toContain("Eigener Titel");
+    expect(container.textContent).toContain("Werbung");
   });
 
   it("AufrufBlock top3 zeigt unter jedem Depot den Hinweis aus den Daten, ohne Hinweis keine Zeile", () => {

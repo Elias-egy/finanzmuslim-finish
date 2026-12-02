@@ -240,10 +240,18 @@
     /* Blog im neuen Aufbau (SEO99): ruhiger getönter Grund wie bei Base44, kühl zu unserem Blau (Wahl H2 im Element-Vergleich).
        Ein Ort für die Wahl: H1 warm 40 8% 93% / 40 10% 88%, H2 kühl (steht hier), H3 Weiß 0 0% 100% / 220 16% 95%.
        Grund trägt die ganze Beitragsfläche, Kasten das Inhaltsverzeichnis, die Rubrik-Marke und ruhige Blöcke, Text den Fließtext. */
-    --blog-grund: 220 33% 95.5%;
-    --blog-kasten: 220 30% 90.5%;
-    --blog-text: 222 16% 24%;
-    --blog-linie: 222 30% 12% / 0.12;
+    /* Runde 2 nach Elias SEO99-11 („Grau zu dunkel dafür, dass wir so viel Blau haben“, „bei denen kickt das mehr raus“): Base44 legt
+       satte Farben (Orange #FF6A00, Blau #3B51E5) auf einen neutralen warmen Grund (#EEECEB), darum springen sie heraus. Unser alter
+       Grund war blaugrau und schluckte das Blau. Jetzt: warmes, helles Papier wie zite (#FAFAF5), das Blau ist die eine laute Fläche,
+       Gold (--spark) der zweite, kleine Akzent für Marken, Rubrik, Inhaltsverzeichnis und Nummern.
+       Alternative in einer Zeile: kühles Weiß mit Grün statt Gold, siehe die Zeile „Alternative“ unten. */
+    --blog-grund: 45 25% 97.5%;
+    --blog-kasten: 42 16% 92%;
+    --blog-karte: 0 0% 100%;
+    --blog-text: 225 10% 23%;
+    --blog-linie: 30 12% 14% / 0.12;
+    --blog-akzent: var(--spark); --blog-akzent-text: var(--spark-foreground);
+    /* Alternative: --blog-grund: 220 20% 98.5%; --blog-kasten: 220 16% 94%; --blog-akzent: var(--gain); --blog-akzent-text: 0 0% 100%; */
 
     --nav: 0 0% 100%;
     --nav-foreground: 222 30% 12%;
@@ -325,6 +333,7 @@
     /* Blog im neuen Aufbau: dunkle Entsprechung zu H2, ein Hauch heller als die Seite, damit Karten und Rechner sich abheben. */
     --blog-grund: 222 22% 9.5%;
     --blog-kasten: 222 20% 14.5%;
+    --blog-karte: 221 25% 12%;
     --blog-text: 220 16% 82%;
     --blog-linie: 220 27% 97% / 0.14;
 

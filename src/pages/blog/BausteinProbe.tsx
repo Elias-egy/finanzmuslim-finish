@@ -9,6 +9,7 @@ import {
   DasWichtigsteListe,
   Fliesstext,
   FragenOffen,
+  GoogleKastenRuhig,
   H2,
   H3,
   InhaltLinks,
@@ -33,14 +34,17 @@ const PFAD = "/blog/baustein-probe";
 const URL_VOLL = `https://finanzmuslim.com${PFAD}`;
 const DATUM = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
 
+// `titel` ist der kurze Name; ohne `voll` liest das Inhaltsverzeichnis die ganze Überschrift aus dem Dokument. Ein Eintrag zeigt
+// `voll` als Beispiel dafür, dass ein Beitrag die Überschrift auch selbst übergeben kann.
 const EINTRAEGE: Eintrag[] = [
   { id: "das-wichtigste", titel: "Das Wichtigste" },
-  { id: "was-ist-das", titel: "Was ist ein Depotübertrag?" },
-  { id: "tabelle", titel: "Die drei vorderen Depots im Vergleich" },
-  { id: "kosten", titel: "Was kostet der Wechsel?", tief: true },
-  { id: "schritte", titel: "Der Übertrag in drei Schritten" },
-  { id: "bilder", titel: "Bilder mit Unterzeile" },
-  { id: "haeufige-fragen", titel: "Häufige Fragen" },
+  { id: "was-ist-das", titel: "Depotübertrag" },
+  { id: "wann-lohnt", titel: "Wechsel", tief: true },
+  { id: "tabelle", titel: "Vergleich", voll: "Die drei vorderen Depots im Vergleich" },
+  { id: "kosten", titel: "Kosten", tief: true },
+  { id: "schritte", titel: "Schritte" },
+  { id: "bilder", titel: "Bilder" },
+  { id: "haeufige-fragen", titel: "Fragen" },
 ];
 
 const FRAGEN: Frage[] = [
@@ -131,20 +135,22 @@ const BausteinProbe = () => {
           </>
         }
       >
-        <Etikett className="mb-6 text-primary">Baustein: TitelbildBlau, die drei Aufrufe (Versus oben im Kopf, hier Anleitung und Bestenliste)</Etikett>
+        <Etikett className="mb-6 text-primary">Baustein: TitelbildBlau, die drei Aufrufe (Versus mit drei Logos in einer Reihe oben im Kopf, hier Anleitung und Bestenliste)</Etikett>
         <div className="mb-6 grid max-w-[760px] gap-4 sm:grid-cols-2">
           <TitelbildBlau zeilen={["Trade Republic", "neues Depot"]} trenner="→" alt="Anleitung: von Trade Republic zum neuen Depot" />
           <TitelbildBlau themenwort="Halal ETFs" alt="Bestenliste: Halal ETFs" />
         </div>
-        <Etikett className="mb-6 text-primary">Baustein: DasWichtigsteListe (W1)</Etikett>
+        <Etikett className="mb-6 text-primary">Baustein: DasWichtigsteListe (Aussehen des alten DasWichtigste, ganze Sätze oder Leitwort)</Etikett>
         <DasWichtigsteListe
           punkte={[
             "Ein Depotübertrag zieht deine Wertpapiere um, ohne dass du verkaufst.",
             "Den Auftrag gibst du je nach Anbieter beim neuen oder beim alten Depot auf.",
-            "Bruchstücke aus Sparplänen ziehen oft nicht mit um.",
+            { lead: "Bruchstücke bleiben oft zurück.", text: "Anteile aus Sparplänen ziehen nicht immer mit um." },
             "Plane einige Wochen Puffer ein, in dieser Zeit sind die Papiere gesperrt.",
           ]}
         />
+        <Etikett className="mt-10 text-primary">Baustein: GoogleKastenRuhig (schmal, für weit oben)</Etikett>
+        <GoogleKastenRuhig />
         <Etikett className="mt-16 text-primary">Baustein: Fliesstext mit H2 und H3</Etikett>
         <H2 id="was-ist-das">Was ist ein Depotübertrag?</H2>
         <Fliesstext>
@@ -158,7 +164,7 @@ const BausteinProbe = () => {
             <TL to="/vergleich/depot">Depot-Vergleich</TL>.
           </p>
         </Fliesstext>
-        <H3>Wann lohnt sich der Wechsel?</H3>
+        <H3 id="wann-lohnt">Wann lohnt sich der Wechsel zu einem anderen Depot?</H3>
         <Fliesstext>
           <p>
             Der Wechsel lohnt sich, wenn der neue Anbieter für dich passender ist: bei den Papieren, die du kaufen willst, bei den Kosten oder bei den
@@ -208,10 +214,11 @@ const BausteinProbe = () => {
           </Fliesstext>
         </section>
 
-        <Marker>Baustein: AufrufBlock top3 (A3)</Marker>
+        <Marker>Baustein: AufrufBlock top3 (A3), Oberzeile und Titel frei, „Werbung“ bleibt</Marker>
         <AufrufBlock
           variante="top3"
           oberzeile="Unsere Top 3 Depots"
+          titel="Die vorderen drei aus unserem Depot-Vergleich für Muslime"
           satz="Diese drei stehen in unserem Depot-Vergleich ganz vorn."
           knopfText="Top 3 Depots ansehen"
           ziel="/vergleich/depot"
