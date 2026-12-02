@@ -1,13 +1,9 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
-import eliasPortrait from "@/assets/elias-autor.webp";
 import {
   BIO,
   INSTAGRAM,
-  LINKEDIN,
   LINKEDIN_FIRMA,
-  MatchAufruf,
   PROFILE,
   SITE,
   TL,
@@ -16,8 +12,10 @@ import {
 } from "@/components/blog/bausteine";
 import {
   AufrufBlock,
+  AutorKasten,
   BeitragsKopf,
   BeitragsRahmen,
+  brotkrumenSchema,
   DasWichtigsteListe,
   Fliesstext,
   FragenOffen,
@@ -38,12 +36,20 @@ import { kostenKurz } from "@/data/kostenKurz";
 import { DEPOT_HALAL_SATZ, anzahl, tradeRepublic } from "@/data/depotRatgeber";
 import { ANLAGEN_KAUFBAR, ANLAGE_ZEILE } from "@/data/anlagenKaufbar";
 import { anlageVon } from "@/data/halalEtfListe";
-import { DEPOTS_GETESTET } from "@/data/halalFinanzCheckKern";
 import { SPITZE_SATZ_DEPOT } from "@/data/reihenfolgeText";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { kreditKurz, kreditSache, zinsHinweis } from "@/data/zinsHinweise";
 
 /**
+ * Titel, Fassung 4 nach Elias' Wahl SEO99-13 (02.12.2026, raw/2026-12-02-elias-seo99-13-werkstatt-wahl-…md): Hauptwort vorn, dahinter
+ * ein kurzer Zusatz, was der Leser bekommt, wie Base44 („How to vibe code with Claude: a step-by-step guide“). Drei Fassungen, Elias
+ * entscheidet, ob der Doppelpunkt jetzt gilt (03.11.: „Titel nie mit Doppelpunkt“):
+ *   A mit Doppelpunkt wie das Vorbild: „Trade Republic Depotübertrag: die Anleitung Schritt für Schritt“
+ *   B ohne:                            „Trade Republic Depotübertrag Schritt für Schritt erklärt“
+ *   C ohne, gesetzt:                   „Trade Republic Depotübertrag in 5 Schritten zum neuen Depot“ (59 Zeichen)
+ * C sagt als einzige, was am Ende steht (dein neues Depot), und trägt die Zahl der Schritte. Ohne Jahr: Base44 setzt in Anleitungen
+ * keins („guck mal, ob es dieses 2026 passt“), das Jahr steht in Meta und Datum.
+ *
  * Muster 2, Wechsel-Anleitung „Trade Republic Depotübertrag“ (SEO99). Text nach ~/.claude/handoffs/seo99-setup/text-muster-2-wechsel-anleitung.md,
  * berichtigt nach pruefer-muster-2.md (02.12.2026). Nur Vorschau: noindex, nicht in der Sitemap.
  *
@@ -81,12 +87,25 @@ const PFAD = "/blog/trade-republic-depotuebertrag";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DATUM = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
 
-const TITEL = "Trade Republic Depotübertrag 2026 Schritt für Schritt zum neuen Broker";
-const TITLE_TAG = "Trade Republic Depotübertrag 2026 Schritt für Schritt";
+const TITEL = "Trade Republic Depotübertrag in 5 Schritten zum neuen Depot";
+const TITLE_TAG = TITEL;
+/** Rubrik im Pfad „Finanzmuslim Blog / Depot wechseln / Titel“ und in der Marke über dem Titel. */
+const RUBRIK = "Depot wechseln";
 // Meta ohne „in der App starten“ (Menüweg ist nicht belegt, Prüfer S2); 150 bis 160 Zeichen, Hauptwort vorn, kein Doppelpunkt.
 const META =
   "Trade Republic Depotübertrag 2026 in fünf Schritten. Warum er dich keinen Cent kostet und was du vor dem Umzug in dein neues Depot noch verkaufen musst.";
-const UNTERZEILE = "Wie du dein Depot von Trade Republic umziehst und worauf du als Muslim beim neuen Depot achtest.";
+/**
+ * Einstieg direkt unter dem Kopf (Elias SEO99-13: „Immer ein Einleitungssatz“, Base44 „Learning how to build an internal tool without
+ * coding takes an afternoon now“). Ersetzt Unterzeile und die zwei ersten Absätze, der erste Bildschirm bleibt ohne Fließtext.
+ * VZ („Das hat der Bundesgerichtshof im Jahr 2004 entschieden“, keine Gebühren); BAFIN („innerhalb von längstens drei Wochen ausgeführt
+ * werden soll“); REPO DEPOT_HALAL_SATZ, halalEtfsFonds und zinsfreiAbStart der drei vorderen Depots.
+ */
+const EINSTIEG = (
+  <>
+    Der Umzug deines Trade Republic Depots kostet nichts und soll längstens drei Wochen dauern. Als Muslim zählt vor allem das Ziel, ein
+    Depot mit deinen Halal ETFs und ohne Zinsen.
+  </>
+);
 
 /* ------------------------------------------------------------------ */
 /* Daten aus dem Depot-Vergleich                                       */
@@ -339,14 +358,8 @@ const graph = () => ({
       inLanguage: "de-DE",
     },
     faqSchema(FRAGEN, URL_VOLL),
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Start", item: SITE },
-        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
-        { "@type": "ListItem", position: 3, name: TITEL, item: URL_VOLL },
-      ],
-    },
+    // Dieselben Stufen wie der Pfad über dem Titel; die Rubrik hat noch keine eigene Seite und steht darum nur sichtbar (Baustein).
+    brotkrumenSchema({ rubrik: RUBRIK, titel: TITEL, url: URL_VOLL }),
     {
       "@type": "Person",
       "@id": `${SITE}/ueber-mich#elias`,
@@ -369,36 +382,8 @@ const graph = () => ({
   ],
 });
 
-/** Autorbox vor dem Schluss (Bauplan Ablauf Wechsel-Anleitung „11. Autorbox“, Prüfer M8); Aufbau wie in GeschaeftskontoFuerMuslime. */
-const Autorbox = () => (
-  <aside className="mt-12 max-w-[760px] border border-border p-5 md:p-6" aria-labelledby="ueber-den-autor">
-    <p id="ueber-den-autor" className="text-[14px] font-extrabold uppercase tracking-[0.14em] text-foreground">
-      Über den Autor
-    </p>
-    <div className="mt-3 flex flex-col gap-4 sm:flex-row">
-      <img src={eliasPortrait} alt="Elias El-Gendy" width={72} height={72} loading="lazy" className="h-[72px] w-[72px] shrink-0 object-cover" />
-      <div>
-        <p className="text-[17px] font-semibold text-foreground">
-          <Link to="/ueber-mich" className="hover:text-primary">
-            Elias El-Gendy
-          </Link>
-        </p>
-        <p className="mt-1 text-[16px] leading-[26px] text-foreground">{BIO}</p>
-        <p className="mt-1 flex flex-wrap gap-x-5 text-[15px] [&>a]:inline-flex [&>a]:min-h-[44px] [&>a]:items-center">
-          <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-            LinkedIn
-          </a>
-          <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-            Instagram
-          </a>
-          <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-            YouTube
-          </a>
-        </p>
-      </div>
-    </div>
-  </aside>
-);
+/** Autorbox vor dem Schluss (Bauplan Ablauf Wechsel-Anleitung „11. Autorbox“, Prüfer M8): gemeinsamer Baustein AutorKasten. */
+const Autorbox = () => <AutorKasten className="mt-12 max-w-[760px]" />;
 
 /* ------------------------------------------------------------------ */
 /* Seite                                                               */
@@ -411,20 +396,18 @@ const TradeRepublicDepotuebertrag = () => (
       kopf={
         <BeitragsKopf
           variante="bild-rechts"
-          rubrik="Depot"
+          rubrik={RUBRIK}
           titel={TITEL}
-          untertitel={UNTERZEILE}
           bild={<TitelbildBlau zeilen={["Trade Republic", "neues Depot"]} trenner="→" alt="Umzug des Depots von Trade Republic in ein neues Depot" />}
           veroeffentlicht={DATUM}
           aktualisiert={DATUM}
           url={URL_VOLL}
         />
       }
+      einstieg={EINSTIEG}
       leiste={
-        <InhaltLinks
-          eintraege={EINTRAEGE}
-          aufruf={{ titel: "Unsere Top 3 Depots im Vergleich", knopfText: "Top 3 Depots ansehen", ziel: "/vergleich/depot" }}
-        />
+        /* Seitenkarte R1 (Match) nach Elias' Wahl SEO99-13; Lesefortschritt (Ring P2) aus der Wortzahl der Spalte. */
+        <InhaltLinks eintraege={EINTRAEGE} karte="r1" />
       }
       schluss={
         <SchlussAufruf
@@ -437,25 +420,11 @@ const TradeRepublicDepotuebertrag = () => (
             </>
           }
           satz="Sieh dir unsere vorderen Depots an und eröffne das, in das deine Wertpapiere ziehen sollen."
-          knopfText="Depots vergleichen"
+          knopfText="Alle Depots für Muslime vergleichen"
           ziel="/vergleich/depot"
-          danach="Öffnet unseren Depot-Vergleich."
         />
       }
     >
-      <Fliesstext>
-        {/* VZPDF (erst neues Depot, dann Umzug); VZ („Das hat der Bundesgerichtshof im Jahr 2004 entschieden“); BAFIN („längstens drei Wochen“). */}
-        <p>
-          Den Trade Republic Depotübertrag beauftragst du, sobald dein neues Depot steht. Für dich ist er kostenlos. Nach Vorgabe der BaFin
-          soll er längstens drei Wochen dauern.
-        </p>
-        {/* REPO DEPOT_HALAL_SATZ (was du kaufst, Zinsen aufs Guthaben, Kredit); halalEtfsFonds und zinsfreiAbStart der drei vorderen Depots. */}
-        <p>
-          Als Muslim achtest du beim neuen Depot vor allem darauf, ob es deine Halal ETFs führt und ob dein Guthaben dort ohne Zinsen liegt.
-          Beides steht weiter unten für unsere drei vorderen Depots.
-        </p>
-      </Fliesstext>
-
       <DasWichtigsteListe punkte={WICHTIGSTES} />
 
       {/* Wie bei Base44 (Claude-Anleitung): unter dem Kurzüberblick gleich die Tabelle der Schritte, ohne eigene Überschrift. */}
@@ -561,16 +530,10 @@ const TradeRepublicDepotuebertrag = () => (
         </Fliesstext>
       </section>
 
-      {/* Versuch SEO99-11 (Elias: „Das Match einmal auch mal reinpacken. Und dann können wir gucken, ob das vielleicht nicht auch was
-          ausmacht“): Match-Animation statt des blauen Aufruf-Blocks; die zwei anderen Muster behalten den blauen Block. Der Satz darunter
-          sagt, was nach dem Klick kommt (SEO99-01: „Die Leute sollen wissen, okay, wenn ich klicke, welcher Step kommt“). Wortlaut nach
-          CheckEinstieg SATZ (Elias RN16-19: „Nach ein paar Fragen weißt du, welcher Anbieter am besten zu deinen Halal-Wünschen passt“),
-          Zahl der Depots aus halalFinanzCheckKern (DEPOTS_GETESTET), „Ersatz für Trade Republic“ wie im Ergebnis des Checks. */}
-      <MatchAufruf id="match-depot" titel="Finde das Depot, das zu dir passt" art="depot" seite={PFAD} stelle="im-text" />
-      <p className="mt-3 max-w-[664px] text-[16px] leading-[25px] text-foreground">
-        Der Knopf öffnet unseren kostenlosen Check, ohne Anmeldung. Gib dort Trade Republic als dein Depot an. Nach ein paar Fragen weißt du,
-        welches von {DEPOTS_GETESTET} Depots am besten zu deinen Halal-Wünschen passt.
-      </p>
+      {/* Aufruf im Text, Fassung C1 nach Elias' Wahl SEO99-13 („Ich finde C1 aber auch gut, aber C1 ist bisschen too much“): dunkler
+          Block mit dem Match-Ergebnis als Bild (Smartbroker+), abgespeckt, ohne Zusatzzeile („Öffnet unseren Halal Check, in Klammern
+          kostenlos, auch. Das steht da niemals.“). Ersetzt die Match-Animation aus SEO99-11; führt zum Match (MATCH_ZIEL). */}
+      <AufrufBlock variante="c1" stelle="text-33" />
 
       <section>
         <H2 id="fuenf-schritte">Depotübertrag Trade Republic in fünf Schritten</H2>
@@ -701,13 +664,13 @@ const TradeRepublicDepotuebertrag = () => (
         {/* Bild entfernt. Hierher kommt: Elias' Bildschirmfoto einer Bestätigung oder eines Status des Übertrags (Mail oder App), falls es eins gibt. */}
       </section>
 
-      <AufrufBlock
-        variante="zeile"
-        titel="Noch unsicher, welches Depot es wird?"
-        satz="Im Depot-Vergleich siehst du alle Depots nebeneinander."
-        knopfText="Depots vergleichen"
-        ziel="/vergleich/depot"
-      />
+      <Fliesstext>
+        {/* Früher ein zweiter Aufruf-Block; jetzt genau ein Block je Beitrag (C1 oben), hier nur noch ein Satz mit Link. */}
+        <p>
+          Noch unsicher, welches Depot es wird? Im <TL to="/vergleich/depot">Depot-Vergleich</TL> siehst du alle Depots für Muslime
+          nebeneinander.
+        </p>
+      </Fliesstext>
 
       <section>
         <H2 id="danach">Kündigst du Trade Republic danach?</H2>

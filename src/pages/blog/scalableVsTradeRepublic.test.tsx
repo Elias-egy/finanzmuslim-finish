@@ -1,7 +1,8 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import ScalableVsTradeRepublic, { DATEN_AUSSAGEN, META, scalableVorn, TITEL } from "./ScalableVsTradeRepublic";
+import { TOP3_ZIEL } from "@/components/blog/bausteine2";
+import ScalableVsTradeRepublic, { DATEN_AUSSAGEN, H1_TITEL, META, RUBRIK, scalableVorn, TITEL } from "./ScalableVsTradeRepublic";
 
 /**
  * SEO86: Die Paarseite sagt „Scalable Capital liegt vorn“ im ersten Satz. Das stimmt nur, solange die Daten des Depot-Vergleichs es
@@ -44,6 +45,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
       nurScAlleSukuk: true,
       scSbGleicherRhythmus: true,
       sbSieger: true,
+      sbMeisteEtfs: true,
     });
   });
 
@@ -67,6 +69,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
       "/blog/versus/trade-republic-startseite.jpg",
       "/blog/versus/s-broker-startseite.jpg",
     ]);
+    expect([...abschnitt.querySelectorAll("figure")].map((f) => f.getAttribute("data-rahmen"))).toEqual(["f2", "f2", "f2"]);
     for (const b of bilder) {
       expect(b.getAttribute("alt")?.length).toBeGreaterThan(20);
       expect(`${b.getAttribute("width")}x${b.getAttribute("height")}`).toBe("1600x816");
@@ -91,25 +94,42 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(google.compareDocumentPosition(dieDrei) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
+  // SEO99-13: „es muss irgendwie auch für Muslime sichtbar sein“: Rubrik im Pfad und als Marke, Halal im Titel, ohne „für Muslime“ im Title-Tag.
+  it("Muslim-Bezug im ersten Bildschirm: Rubrik im Pfad und als Marke, Halal in der H1", () => {
+    const c = zeige();
+    const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
+    expect(RUBRIK).toBe("Halal-Depot-Vergleich");
+    expect(kopf.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toContain(RUBRIK);
+    expect(kopf.querySelector("h1")!.textContent).toMatch(/Halal/);
+    expect(kopf.querySelector('nav[aria-label="Brotkrumen"] a[href="/vergleich/depot"]')!.textContent).toBe(RUBRIK);
+    // Titelbild T2: die drei Startseiten-Fotos, goldenes Band mit dem Muslim-Bezug.
+    const t2 = kopf.querySelector('[data-vorlage="titelbild-startseiten"]')!;
+    expect([...t2.querySelectorAll("img")].map((i) => i.getAttribute("src")).filter((s) => s?.startsWith("/blog/versus/"))).toEqual([
+      "/blog/versus/scalable-capital-startseite.jpg",
+      "/blog/versus/trade-republic-startseite.jpg",
+      "/blog/versus/s-broker-startseite.jpg",
+    ]);
+    expect(t2.querySelector('[data-vorlage="muslim-bezug"]')!.textContent).toBe("Für Muslime: alle drei ohne Zinsen nutzbar");
+  });
+
   it("Muslim-Bezug: Zins-Zeile in der Tabelle, Aufruf mit Halal-Bezug, Zinsen als erster Unterschied", () => {
     const c = zeige();
     const zeilen = [...c.querySelectorAll("tbody th")].map((th) => th.textContent);
     expect(zeilen.slice(0, 3)).toEqual(["Am besten für", "Ohne Zinsen nutzbar", "Halal ETFs und Fonds"]);
     const aufruf = c.querySelector('[data-vorlage="aufruf-block"]')!.textContent ?? "";
-    expect(aufruf).toMatch(/Das beste Depot für Muslime/);
-    expect(aufruf).toMatch(/Die Top 3 Halal-Depots aus\s70/);
+    expect(aufruf).toMatch(/Die Top 3 Depots für Muslime aus\s70/);
     expect(aufruf).toMatch(/39 der 70 Depots kannst du ohne Zinsen nutzen/);
     const erstesH3 = c.querySelector("#unterschiede")!.closest("section")!.querySelector("h3")!.textContent;
     expect(erstesH3).toBe("Bekommst du Zinsen auf dein Guthaben?");
   });
 
-  it("Partnerknöpfe tragen das Etikett Werbung direkt daneben, beide Aufrufe sagen, was sich öffnet", () => {
+  // SEO99-13: „Öffnet unseren Depotvergleich, komplett kann weg“; keine Zusatzzeilen unter den Knöpfen.
+  it("Partnerknöpfe tragen das Etikett Werbung direkt daneben, die Aufrufe ohne Zusatzzeile unter dem Knopf", () => {
     const c = zeige();
     for (const a of c.querySelectorAll('section a[rel~="sponsored"]')) {
       expect(a.parentElement!.textContent ?? "").toMatch(/Werbung/);
     }
-    expect(c.querySelector('[data-vorlage="aufruf-block"]')!.textContent).toMatch(/Öffnet unseren Depot-Vergleich\./);
-    expect(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent).toMatch(/Öffnet unseren Depot-Vergleich\./);
+    expect(c.textContent ?? "").not.toMatch(/Öffnet unseren|3 Fragen, 60 Sekunden/);
   });
 
   it("jede Antwort bei den Fragen steht in zwei Absätzen", () => {
@@ -119,22 +139,40 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     }
   });
 
-  it("Title unter 60 Zeichen, Meta 150 bis 160, genau eine H1 gleich dem Title", () => {
+  // SEO99-13: Titel nach zite („Base44 vs Lovable vs Zite: Tested and Compared (2026)“), ohne Doppelpunkt (Regelbuch 03.11.); der Title-Tag
+  // ist kürzer, hat aber dieselben Anfangswörter, Hauptwort vorn, ohne „für Muslime“.
+  it("Title unter 60 Zeichen mit dem Hauptwort vorn, Meta 150 bis 160, genau eine H1 mit denselben Anfangswörtern, ohne Doppelpunkt", () => {
     expect(TITEL.length).toBeLessThan(60);
+    expect(TITEL.toLowerCase().startsWith("scalable capital vs trade republic")).toBe(true);
+    expect(TITEL).not.toMatch(/für Muslime/);
     expect(META.length).toBeGreaterThanOrEqual(150);
     expect(META.length).toBeLessThanOrEqual(160);
     const c = zeige();
     const h1 = c.querySelectorAll("h1");
     expect(h1.length).toBe(1);
-    expect(h1[0].textContent).toBe(TITEL);
+    expect(h1[0].textContent!.replace("\u2011", "-")).toBe(H1_TITEL);
+    expect(H1_TITEL.startsWith(TITEL.replace(" (2026)", ""))).toBe(true);
+    expect(H1_TITEL).not.toMatch(/:/);
   });
 
-  // SEO99-11: Die Antwort steht im ersten Absatz nach „Das Wichtigste“. „Das Wichtigste“ beginnt mit den Zinsen (Muslim-Bezug zuerst), der zweite
-  // Punkt nennt den Sieger der zwei Apps mit den Zahlen.
-  it("der erste Absatz nennt den Sieger, „Das Wichtigste“ beginnt mit den Zinsen und nennt die Zahlen", () => {
+  // SEO99-13: Erster Bildschirm ohne Fließtext; direkt darunter der Einstieg mit der Frage des Muslims und der Antwort (zite: Einstieg mit der
+  // Antwort), dann „Das Wichtigste“, dann die Tabelle. „Das Wichtigste“ beginnt mit den Zinsen, der zweite Punkt nennt den Sieger der zwei Apps.
+  it("der Einstieg stellt die Frage des Muslims und nennt die Antwort, „Das Wichtigste“ beginnt mit den Zinsen und nennt die Zahlen", () => {
     const c = zeige();
-    const erster = [...c.querySelectorAll("p")].map((p) => p.textContent ?? "").find((x) => x.startsWith("Scalable Capital passt besser")) ?? "";
-    expect(erster).toMatch(/^Scalable Capital passt besser, wenn du viele Halal ETFs und alle \d+ Sukuk willst/);
+    const text = c.textContent ?? "";
+    expect(text).toMatch(/Ohne Zinsen geht es bei allen drei\. Die meisten Halal ETFs hat S Broker mit 11 von 12, unter den zwei Apps liegt Scalable Capital vorn\./);
+    const einstieg = [...c.querySelectorAll("p")].find((p) =>
+      (p.textContent ?? "").startsWith("Welches der drei Depots kannst du ohne Zinsen nutzen, und wo bekommst du deine Halal ETFs?"),
+    )!;
+    expect(einstieg).toBeTruthy();
+    const wichtig = c.querySelector("#das-wichtigste")!;
+    const tabelle = c.querySelector("table")!;
+    expect(einstieg.compareDocumentPosition(wichtig) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(wichtig.compareDocumentPosition(tabelle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // Im Kopf steht kein Satz mit mehr als zwölf Wörtern (kein Fließtext im ersten Bildschirm).
+    const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
+    for (const p of kopf.querySelectorAll("p")) expect((p.textContent ?? "").trim().split(/\s+/).length).toBeLessThanOrEqual(12);
+    expect(kopf.textContent).not.toContain("Welches der drei Depots");
     const punkte = [...c.querySelector("#das-wichtigste")!.closest("section")!.querySelectorAll("li")].map((li) => li.textContent ?? "");
     expect(punkte[0]).toMatch(/^Alle drei nutzt du ohne Zinsen/);
     expect(punkte[1]).toMatch(/^Scalable Capital hat mehr Halal ETFs/);
@@ -142,21 +180,27 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
   });
 
   it("der Titel nennt alle drei, die Tabelle hat die drei Anbieter als Spalten, der Dritte ist hervorgehoben", () => {
-    expect(TITEL).toBe("Scalable Capital vs Trade Republic vs S Broker 2026");
+    expect(TITEL).toBe("Scalable Capital vs Trade Republic vs S Broker (2026)");
+    expect(H1_TITEL).toBe("Scalable Capital vs Trade Republic vs S Broker im Halal-Vergleich (2026)");
     const c = zeige();
     const kopf = [...c.querySelector("table")!.querySelectorAll("thead th")].map((th) => th.textContent ?? "");
     expect(kopf.slice(-3)).toEqual(["Scalable Capital", "Trade Republic", "S Broker"]);
     expect(c.querySelector("thead th:last-child")!.className).toMatch(/bg-primary/);
   });
 
-  it("ein Aufruf-Block im Text, ein Schluss-Aufruf, beide mit Ziel Depot-Vergleich", () => {
+  // SEO99-13: „Die Top 3 sollte auf unsere Top 3 Liste führen … nicht auf den kompletten Vergleich“; im Text Fassung C5, daneben Karte R2.
+  it("ein Aufruf-Block C5 im Text, ein Schluss-Aufruf und die Seitenkarte R2, alle mit Ziel Top-3-Seite", () => {
     const c = zeige();
     const im_text = c.querySelectorAll('[data-vorlage="aufruf-block"]');
     expect(im_text.length).toBe(1);
-    expect(im_text[0].querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
+    expect(im_text[0].getAttribute("data-variante")).toBe("c5");
+    expect(im_text[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL);
     const schluss = c.querySelectorAll('[data-vorlage="schluss-aufruf"]');
     expect(schluss.length).toBe(1);
-    expect(schluss[0].querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
+    expect(schluss[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL);
+    const karte = c.querySelector('[data-vorlage="karte-r2"]')!;
+    expect(karte).toBeTruthy();
+    for (const a of karte.querySelectorAll("a")) expect(a.getAttribute("href")).toBe(TOP3_ZIEL);
     expect(schluss[0].textContent).toMatch(/Dein nächster Schritt/);
     expect(schluss[0].textContent).toMatch(/Top 3 Depots\san/);
   });

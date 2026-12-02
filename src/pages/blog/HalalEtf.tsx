@@ -7,7 +7,6 @@ import {
   BIO,
   Etikett,
   INSTAGRAM,
-  LINKEDIN,
   LINKEDIN_FIRMA,
   PROFILE,
   SITE,
@@ -17,8 +16,10 @@ import {
 } from "@/components/blog/bausteine";
 import {
   AufrufBlock,
+  AutorKasten,
   BeitragsKopf,
   BeitragsRahmen,
+  brotkrumenSchema,
   BildMitUnterzeile,
   DasWichtigsteListe,
   Fliesstext,
@@ -35,7 +36,6 @@ import {
   type Eintrag as InhaltEintrag,
   type Frage,
 } from "@/components/blog/bausteine2";
-import eliasPortrait from "@/assets/elias-autor.webp";
 import { kursFuerIsin, kursStand } from "@/lib/kurse";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzeige } from "@/data/anzeige/depot";
@@ -59,12 +59,24 @@ import {
  * nie von Hand. Der Renditerechner mit Kurve bleibt unverändert, das Video steht im Abschnitt zur Halal-Prüfung.
  */
 
+/*
+ * Titel nach Elias' Wahl SEO99-13 (02.12.2026): Hauptwort vorn, dahinter ein kurzer Zusatz, was der Leser bekommt, wie Base44
+ * („7 best AI website builders for 2026: the full round-up“). Drei Fassungen, Elias entscheidet, ob der Doppelpunkt jetzt gilt
+ * (03.11.: „Titel nie mit Doppelpunkt“):
+ *   A mit Doppelpunkt wie das Vorbild: „Beste Halal ETFs 2026: alle 8 im Vergleich“
+ *   B ohne, gesetzt:                   „Beste Halal ETFs 2026, alle 8 mit Kosten und Rendite“ (52 Zeichen)
+ *   C ohne:                            „Beste Halal ETFs 2026 im Vergleich mit Kosten und Rendite“
+ * B nennt die Zahl wie das Vorbild und die zwei Dinge, die Leser wirklich vergleichen (Leser-Skill: Kosten in Euro, Rendite über 1, 3
+ * und 5 Jahre); das Komma ersetzt den Doppelpunkt wie bei den H3 („beim ersten ETF direkt Komma“). Jahr bleibt, wie bei Base44 in der
+ * Bestenliste („for 2026“).
+ */
 const PFAD = "/blog/halal-etf";
 const URL_VOLL = `${SITE}${PFAD}`;
-const TITEL = "Beste Halal ETFs 2026 im Vergleich";
+const TITEL = "Beste Halal ETFs 2026, alle 8 mit Kosten und Rendite";
+/** Rubrik im Pfad „Finanzmuslim Blog / Halal ETFs / Titel“ und in der Marke über dem Titel. */
+const RUBRIK = "Halal ETFs";
 const META =
   "8 Halal ETFs im Vergleich: Kosten in Euro bei 10.000 €, Fondsgröße, Rendite über 1, 3 und 5 Jahre und bei wie vielen Depots du jeden ETF kaufen kannst.";
-const UNTERZEILE = "Was die acht ETFs kosten, was sie gebracht haben und bei welchem Depot du sie bekommst.";
 const TITELBILD = "/bilder/blog/halal-etf/beste-halal-etfs-2026.jpg";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
@@ -337,14 +349,8 @@ const graph = () => ({
       })),
     },
     faqSchema(FRAGEN, URL_VOLL),
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Start", item: SITE },
-        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
-        { "@type": "ListItem", position: 3, name: TITEL, item: URL_VOLL },
-      ],
-    },
+    // Dieselben Stufen wie der Pfad über dem Titel; die Rubrik hat noch keine eigene Seite und steht darum nur sichtbar (Baustein).
+    brotkrumenSchema({ rubrik: RUBRIK, titel: TITEL, url: URL_VOLL }),
     {
       "@type": "Person",
       "@id": `${SITE}/ueber-mich#elias`,
@@ -439,30 +445,29 @@ const depotLogos = (isin: string) => {
 /* ------------------------------------------------------------------ */
 
 /**
- * Echte Bildschirmfotos vom Kopf der Produktseite beim Fondsanbieter (Elias SEO99-11: „immer ein Screenshot, ein passender Screenshot …
- * die achten darauf, dass es auch geile Screenshots sind“): Menüleiste des Anbieters, Name des Fonds groß, Börsenkürzel und Kurs, ohne
- * Renditekacheln und ohne Kleingedrucktes. Alle im selben Zuschnitt 16:9 (1280 × 720), aufgenommen in Elias' Chrome am 02.12.2026.
- * Fehlt ein Eintrag, steht der ETF ohne Bild (kein Platzhalter): invesco.com, etf.invesco.com und assetmanagement.hsbc.de/.co.uk sind in
- * Chrome nicht freigegeben, hanetf.com verlangt vor der Fondsseite „Ich stimme zu“ zu den Nutzungsbedingungen, das gibt nur Elias.
+ * Echte Bildschirmfotos der Produktseite (Elias SEO99-13: „die Bilder müssen echte Screenshots sein … Keine Karten, keine KI animierten
+ * Videos“, „Guck mal, Teamtown. Die screenshotten ja einfach alles“; SEO99-11: „die achten darauf, dass es auch geile Screenshots sind“).
+ * Alle Fotos sind unverändert: aufgenommen in Elias' Chrome am 02.12.2026 bei 1470 px Breite, nichts auf der Seite ausgeblendet oder
+ * überdeckt, nur zugeschnitten (16:9, 1280 × 720). iShares: erster Bildschirm der Produktseite (Menüleiste, Name, Kürzel, Kurs und
+ * die Kacheln der Seite, so wie sie dort stehen). justETF: der Abschnitt „Chart“ der Fondsseite (Kursverlauf ein Jahr), weil im
+ * ersten Bildschirm dort Werbung zwischen Name und Eckdaten steht.
+ * Quelle: iShares für die vier iShares-ETFs, justETF für Platz 2, 6 und 7, weil die Anbieterseiten in Chrome gesperrt sind
+ * (invesco.com, etf.invesco.com, assetmanagement.hsbc.de: „Navigation to this domain is not allowed“) oder vor dem Fonds Land und
+ * Zustimmung zu Nutzungsbedingungen verlangen (hanetf.com); umgangen oder zugestimmt wurde nichts.
+ * Platz 5 (HSBC, IE000X9FTI22): image pending, justETF shows a distribution notice for Germany, to be clarified
+ * (Beleg: ~/.claude/handoffs/seo99-setup/fund-hsbc-etf-vertrieb.md).
  */
-const ANBIETER_BILD: Record<string, { src: string; breite: number; hoehe: number; aufgenommen: string }> = {
-  IE00B27YCN58: { src: "/blog/halal-etf/ishares-msci-world-islamic.jpg", breite: 1280, hoehe: 720, aufgenommen: "02.12.2026" },
-  IE00B296QM64: { src: "/blog/halal-etf/ishares-msci-usa-islamic.jpg", breite: 1280, hoehe: 720, aufgenommen: "02.12.2026" },
-  IE00B27YCP72: { src: "/blog/halal-etf/ishares-msci-em-islamic.jpg", breite: 1280, hoehe: 720, aufgenommen: "02.12.2026" },
-  IE000929U2U9: { src: "/blog/halal-etf/ishares-usd-sukuk.jpg", breite: 1280, hoehe: 720, aufgenommen: "02.12.2026" },
+const ANBIETER_BILD: Record<string, { datei: string; quelle: string }> = {
+  IE00B27YCN58: { datei: "ishares-msci-world-islamic", quelle: "iShares" },
+  IE000UOXRAM8: { datei: "invesco-dow-jones-islamic", quelle: "justETF" },
+  IE00B296QM64: { datei: "ishares-msci-usa-islamic", quelle: "iShares" },
+  IE00B27YCP72: { datei: "ishares-msci-em-islamic", quelle: "iShares" },
+  // IE000X9FTI22: image pending, justETF shows a distribution notice for Germany, to be clarified.
+  IE000LFC57H7: { datei: "invesco-msci-acwi-islamic", quelle: "justETF" },
+  IE00BMYMHS24: { datei: "hanetf-saturna-al-kawthar", quelle: "justETF" },
+  IE000929U2U9: { datei: "ishares-usd-sukuk", quelle: "iShares" },
 };
-
-/** Satz für die Unterzeile unter dem Bild, je Platz. */
-const BILD_SATZ: Record<number, (kostenLabel: string) => string> = {
-  1: (k) => `Er kostet ${k} im Jahr und schüttet zweimal im Jahr aus.`,
-  2: (k) => `Er kostet ${k} im Jahr und schüttet nicht aus.`,
-  3: (k) => `Nur Firmen aus den USA, für ${k} im Jahr.`,
-  4: (k) => `Firmen aus Schwellenländern wie China und Indien, ${k} im Jahr.`,
-  5: (k) => `Industrieländer wie Platz 1, ohne Ausschüttung, ${k} im Jahr.`,
-  6: (k) => `Industrie- und Schwellenländer in einem ETF, ${k} im Jahr.`,
-  7: (k) => `Ein Fondsmanagement wählt die Firmen aus, ${k} im Jahr.`,
-  8: (k) => `Sukuk statt Aktien, in US-Dollar, ${k} im Jahr.`,
-};
+const BILD_STAND = "Dezember 2026";
 
 /** Absätze je Eintrag wortgleich aus dem Text; jede Zahl kommt aus den Daten (Kosten, Größe, Aktien, Sparplan, Auflage, Rendite). */
 const absaetzeVon = (e: EtfEintrag): string[] => {
@@ -530,8 +535,12 @@ const EintragBlock = ({ e }: { e: EtfEintrag }) => {
   const a = anlageVon(e.isin);
   const logos = depotLogos(e.isin);
   const bild = ANBIETER_BILD[e.isin];
-  const beschriftung = `Kopf der Produktseite des ${e.name} bei ${e.anbieter} mit Name, Börsenkürzel und Kurs`;
-  const unterzeile = bild ? `${BILD_SATZ[e.platz](a.kostenLabel)} Produktseite bei ${e.anbieter}, aufgenommen am ${bild.aufgenommen}.` : "";
+  // Kurzname ohne Anbieter, wenn die Seite vom Anbieter selbst ist („MSCI World Islamic auf iShares“), sonst mit („Invesco Dow Jones Islamic auf justETF“).
+  const kurzname = bild?.quelle === e.anbieter ? ohneAnbieter(e) : anbieterName(e);
+  const beschriftung = bild
+    ? `Bildschirmfoto der Seite des ${e.name} auf ${bild.quelle}`
+    : "";
+  const unterzeile = bild ? `${kurzname} auf ${bild.quelle}, Stand ${BILD_STAND}` : "";
   const absaetze = absaetzeVon(e);
   return (
     <article id={anker(e)} className="scroll-mt-24">
@@ -540,7 +549,7 @@ const EintragBlock = ({ e }: { e: EtfEintrag }) => {
       <p data-zeile="passt-zu" className="-mt-1 mb-2 text-[18px] font-semibold leading-[28px] text-primary">
         {passtZu(e)}
       </p>
-      {bild && <BildMitUnterzeile src={bild.src} alt={beschriftung} breite={bild.breite} hoehe={bild.hoehe} unterzeile={unterzeile} />}
+      {bild && <BildMitUnterzeile src={`/blog/halal-etf/${bild.datei}.jpg`} alt={beschriftung} breite={1280} hoehe={720} unterzeile={unterzeile} />}
       <Fliesstext>
         {absaetze.map((t) => (
           <p key={t}>{t}</p>
@@ -877,6 +886,23 @@ const namenZelle = (e: EtfEintrag) => (
 );
 
 const HalalEtf = () => {
+  /*
+   * Einstieg direkt unter dem Kopf (Elias SEO99-13: „Immer ein Einleitungssatz“; Base44 „Learning how to build an internal tool without
+   * coding takes an afternoon now“). Der Betrag ist die Rechnung des Rechners weiter unten mit seinen Startwerten (100 € im Monat,
+   * Platz 1, 5 Jahre), also immer dieselbe Zahl wie dort; Leser-Skill: „Ah, ich habe auch nur 100 Euro“, Rendite über fünf Jahre.
+   */
+  const startwert = rechnen(PLATZ_EINS, 100, "monat", 5, "rendite5J");
+  const einstieg = (
+    <>
+      {startwert ? (
+        <>
+          Hättest du vor fünf Jahren mit 100 € im Monat im {PLATZ_EINS.name} angefangen, wären aus {euro(startwert.eingezahlt)} heute{" "}
+          {euro(startwert.wert)} geworden.{" "}
+        </>
+      ) : null}
+      Hier sind alle acht, die du in Deutschland kaufen kannst, mit Kosten in Euro und den Depots, die sie führen.
+    </>
+  );
   const nimm = (platz: number, rest: string) => (
     <li key={platz}>
       Nimm Platz {platz}, den {anbieterName(platzVon(platz))}, {rest}
@@ -885,14 +911,13 @@ const HalalEtf = () => {
 
   return (
     <main className="bg-background">
-      <Seo title={`${TITEL} | finanzmuslim`} description={META} path={PFAD} image={`${SITE}${TITELBILD}`} jsonLd={graph()} />
+      <Seo title={TITEL} description={META} path={PFAD} image={`${SITE}${TITELBILD}`} jsonLd={graph()} />
       <BeitragsRahmen
         kopf={
           <BeitragsKopf
             variante="bild-rechts"
-            rubrik="ETF"
+            rubrik={RUBRIK}
             titel={TITEL}
-            untertitel={UNTERZEILE}
             bild={<TitelbildBlau themenwort="Halal ETFs" alt="Titelbild zum Thema Halal ETFs" />}
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}
@@ -901,11 +926,10 @@ const HalalEtf = () => {
             url={URL_VOLL}
           />
         }
+        einstieg={einstieg}
         leiste={
-          <InhaltLinks
-            eintraege={EINTRAEGE}
-            aufruf={{ titel: "Langfristig investieren, ohne einen Cent Zinsen?", knopfText: "Zum Depot-Vergleich", ziel: "/vergleich/depot" }}
-          />
+          /* Seitenkarte R2 (Top 3, führt auf die Top-3-Seite) nach Elias' Wahl SEO99-13; Ring P2 mit derselben Lesezeit wie im Kopf. */
+          <InhaltLinks eintraege={EINTRAEGE} karte="r2" lesezeit={LESEZEIT} />
         }
         schluss={
           <>
@@ -914,15 +938,11 @@ const HalalEtf = () => {
               titel="Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen"
               satz="Neben dem ETF zählt das Depot. Im Vergleich siehst du, welches deinen ETF als Sparplan führt."
               kacheln={false}
-              knopfText="Zum Depot-Vergleich"
+              knopfText="Zum Depot-Vergleich für Muslime"
               ziel="/vergleich/depot"
-              danach="Öffnet unseren Depot-Vergleich."
             />
             <footer className="mx-auto mt-8 max-w-[760px] space-y-2 xl:mx-0 xl:ml-[390px]">
-              {/* Drei Partnerlinks stehen im Aufruf-Block (Logos der Top 3), darum bleibt der Werbe-Satz (Prüfer Muster 3, M4). */}
-              <p className="text-[13px] leading-relaxed text-muted-foreground">
-                * Werbung: Eröffnest du über meinen Link ein Depot, bekomme ich eine Provision, ohne Mehrkosten für dich.
-              </p>
+              {/* Kein Werbe-Satz mehr: Der Aufruf C3 führt auf die Top-3-Seite, im Beitrag steht kein Partnerlink mehr. */}
               <p className="text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>
             </footer>
           </>
@@ -1050,18 +1070,17 @@ const HalalEtf = () => {
           </Fliesstext>
         </section>
 
-        {/* Elias SEO99-11: „dieses Top 3, da kann man noch ein bisschen irgendwie halal“, „Die besten Depots für dein ETF sieht schon angenehm
-            aus. Top 3 Depots ansehen. Vielleicht auch finde dein Depot.“ Zahlen aus dem Depot-Vergleich (depotAnzeige, depotOhneZinsen),
-            „für Muslime“ wie dessen Titel „Depot Vergleich 2026 für Muslime“. Knopf „Top 3 Depots ansehen“ sagt, was nach dem Klick kommt;
-            Alternative „Finde dein Depot“. */}
+        {/* Aufruf im Text, Fassung C3 nach Elias' Wahl SEO99-13 („Mir gefällt auf unseren Depotvergleich mit 70 Depots. C3 gefällt mir.“,
+            „Die Top 3 sollte auf unsere Top 3 Liste führen … nicht auf den kompletten Vergleich“): Oberzeile wie bisher, Ziel ist die
+            Top-3-Seite (TOP3_ZIEL aus dem Baustein, `ziel` weggelassen), keine Zeile „Öffnet …“ mehr. Zahlen aus dem Depot-Vergleich
+            (depotAnzeige, depotOhneZinsen). */}
         <AufrufBlock
-          variante="top3"
+          variante="c3"
+          stelle="text-25"
           oberzeile={`Top 3 aus ${depotAnzeige.length} Depots für Muslime`}
           titel="Die besten Depots für deine Halal ETFs"
-          satz={`Im Depot-Vergleich siehst du je Depot, welche dieser ETFs es hat und wie es mit Zinsen umgeht. ${depotOhneZinsen} der ${depotAnzeige.length} Depots kannst du ohne Zinsen nutzen.`}
-          knopfText="Top 3 Depots ansehen"
-          ziel="/vergleich/depot"
-          danach="Öffnet unseren Depot-Vergleich."
+          satz={`${depotOhneZinsen} der ${depotAnzeige.length} Depots kannst du ohne Zinsen nutzen. Welche drei für Muslime vorn liegen, siehst du auf einer Seite.`}
+          knopfText="Zeig mir die Top 3 Depots für Muslime"
         />
 
         <section>
@@ -1072,8 +1091,8 @@ const HalalEtf = () => {
               er kostet.
             </p>
             <p>
-              Wo ein Bild steht, zeigt es die Seite des ETFs beim Fondsanbieter, so wie du sie selbst findest. Unter dem Text steht, bei wie vielen Depots du
-              ihn kaufen kannst.
+              Das Bild zeigt jeweils die Seite des ETFs, so wie du sie selbst findest, beim Fondsanbieter oder bei justETF. Unter dem Text steht, bei wie
+              vielen Depots du ihn kaufen kannst.
             </p>
             <p>
               Die Logos daneben zeigen drei davon. Darunter öffnet ein Link alle Daten zum ETF in unserer Datenbank, mit ISIN und Kosten. Der letzte Link führt
@@ -1235,33 +1254,7 @@ const HalalEtf = () => {
           <FragenOffen fragen={FRAGEN} />
         </section>
 
-        <aside className="mt-16 border border-border p-5 md:p-6" aria-labelledby="ueber-den-autor">
-          <Etikett>
-            <span id="ueber-den-autor">Über den Autor</span>
-          </Etikett>
-          <div className="mt-3 flex flex-col gap-4 sm:flex-row">
-            <img src={eliasPortrait} alt="Elias El-Gendy" width={72} height={72} loading="lazy" className="h-[72px] w-[72px] shrink-0 object-cover" />
-            <div>
-              <p className="text-[17px] font-semibold text-foreground">
-                <Link to="/ueber-mich" className="hover:text-primary">
-                  Elias El-Gendy
-                </Link>
-              </p>
-              <p className="mt-1 text-[16px] leading-relaxed text-foreground">{BIO}</p>
-              <p className="mt-1 flex flex-wrap gap-x-5 text-[15px] [&>a]:inline-flex [&>a]:min-h-[44px] [&>a]:items-center">
-                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-                  LinkedIn
-                </a>
-                <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-                  Instagram
-                </a>
-                <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-                  YouTube
-                </a>
-              </p>
-            </div>
-          </div>
-        </aside>
+        <AutorKasten />
 
         <aside className="mt-10" aria-labelledby="passt-dazu">
           <p id="passt-dazu" className="font-titel text-[22px] text-foreground">

@@ -3,10 +3,13 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Check, ChevronDown, Facebook, Instagram, Link2, Linkedin, Youtube } from "lucide-react";
 import eliasPortrait from "@/assets/elias-autor.webp";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
-import { GOOGLE_QUELLE, INSTAGRAM, LINKEDIN, SITE, Titelbild, Werbung, YOUTUBE } from "@/components/blog/bausteine";
-import { depotReihe, depotVorn } from "@/data/depotRatgeber";
+import { TOP3_ZIEL } from "@/config/top3Ziel";
+import { BIO, Etikett, GOOGLE_QUELLE, INSTAGRAM, LINKEDIN, SITE, Titelbild, YOUTUBE } from "@/components/blog/bausteine";
+import { ANBIETER_LOGOS } from "@/data/anbieterLogos";
+import { BROKER_TOP3, type BrokerKarte } from "@/data/brokerFreebie";
+import { depotAnzahl, depotOhneZinsen, depotReihe, depotVorn } from "@/data/depotRatgeber";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
-import { kreditKurz, zinsHinweis } from "@/data/zinsHinweise";
+import { ereignis } from "@/lib/messung";
 import { cn } from "@/lib/utils";
 
 /**
@@ -30,14 +33,22 @@ const AKZENT_TEXT = "text-[hsl(var(--blog-akzent-text))]";
 /** Opaker Kopfgrund für Tabellen: ein Hauch dunkler als der Grund, damit die klebende erste Spalte nichts durchscheinen lässt. */
 const KOPF_GRUND = "bg-[color-mix(in_srgb,hsl(var(--foreground))_5%,hsl(var(--blog-grund)))]";
 
-/**
- * Überschriften in der Schrift der Startseite (Figtree fett, eng gesetzt), nicht mehr Newsreader (Elias SEO99-11: „Die hatten wir
- * eigentlich nie … Wir haben doch eh auf der Main Page welche, die auch ein bisschen greifbarer wirken“). Gesetzt wie Base44
- * (Dazzed 600, H1 49,75/57,5 bei −0,022 em, H2 32/38 bei −0,01 em, gemessen 02.12.): kräftig, enge Zeilenhöhe, leicht negative Laufweite.
- */
-const TITEL_SCHRIFT = "font-bold text-foreground tracking-[-0.025em]";
+/** Markierung im Text (G1: helles Gold hinter wichtigen Wörtern), zum Beispiel `<mark className={MARKIERUNG}>…</mark>`. */
+export const MARKIERUNG = "rounded-[3px] bg-[hsl(var(--blog-markierung))] px-[3px] text-inherit";
 
-/** Überschrift der zweiten Ebene (Figtree 700, 32/38 wie Base44): 56 px darüber, 16 px darunter. */
+/**
+ * Runde 3 (Elias SEO99-13: „auf jeden Fall gefällt mir die groteske Schrift … Also S2“): Überschriften in Inter 600, eng gesetzt wie
+ * die Fassung S2 der Werkstatt (H1 und H2 −0,045 em; kleinere Überschriften etwas weiter, damit sie lesbar bleiben). Inter liegt lokal
+ * in public/fonts (index.css, `.font-grotesk`). Der Fließtext bleibt Figtree. Alte Beiträge (bausteine.tsx) unverändert.
+ */
+const TITEL_SCHRIFT = "font-grotesk font-semibold text-foreground tracking-[-0.045em]";
+
+/** Ziel aller Top-3-Knöpfe und der Seitenkarte R2 (Wert und Begründung in src/config/top3Ziel.ts, eine Stelle auch für die Kopfleiste). */
+export { TOP3_ZIEL };
+/** Ziel der Match-Knöpfe (C1, C6, R1): der Halal-Finanz-Check auf dem Depot-Weg, wie MatchKnopf in bausteine.tsx. */
+export const MATCH_ZIEL = "/check?art=depot";
+
+/** Überschrift der zweiten Ebene (Inter 600, 32/38 wie Base44): 56 px darüber, 16 px darunter. */
 export const H2 = ({ id, children, className }: { id: string; children: ReactNode; className?: string }) => (
   <h2 id={id} className={cn(TITEL_SCHRIFT, "mb-4 mt-14 scroll-mt-24 text-[26px] leading-[32px] md:text-[32px] md:leading-[38px]", className)}>
     {children}
@@ -49,7 +60,7 @@ export const H2 = ({ id, children, className }: { id: string; children: ReactNod
  * öfter eine Stufe bekommt (Elias SEO99-11: „sehr viel Text und wenig Überschriften“). Mit `id` erscheint sie eingerückt im Inhalt.
  */
 export const H3 = ({ id, children }: { id?: string; children: ReactNode }) => (
-  <h3 id={id} className={cn(TITEL_SCHRIFT, "mb-2 mt-10 scroll-mt-24 text-[20px] leading-[28px] tracking-[-0.015em] md:text-[22px] md:leading-[30px]")}>
+  <h3 id={id} className={cn(TITEL_SCHRIFT, "mb-2 mt-10 scroll-mt-24 text-[20px] leading-[28px] tracking-[-0.03em] md:text-[22px] md:leading-[30px]")}>
     {children}
   </h3>
 );
@@ -69,20 +80,83 @@ const BLAU_AUF_WEISS = "text-[hsl(var(--primary))]";
 
 export type Datum = { text: string; iso: string };
 
-/** Interner Link oder, bei vollständiger Adresse, normaler Link. */
-const Ziel = ({ ziel, className, children }: { ziel: string; className?: string; children: ReactNode }) =>
-  /^https?:/.test(ziel) ? (
-    <a href={ziel} className={className} rel="noopener noreferrer">
+/** Kennzeichen eines Aufruf-Knopfs für die Messung: Fassung (c1, c3, c5, c6, r1, r2, s1) und Platz im Beitrag. */
+type Messpunkt = { fassung: string; platz: string };
+
+/**
+ * Interner Link oder, bei vollständiger Adresse, normaler Link. Mit `mess` trägt der Knopf `data-aufruf-fassung` und
+ * `data-aufruf-platz` (für die Klick-Aufnahme von PostHog) und sendet beim Klick das feste Ereignis `blog_aufruf_klick` über
+ * `ereignis` aus src/lib/messung.ts, dieselbe Funktion wie bei den Partnerklicks (nur mit Einwilligung).
+ */
+const Ziel = ({ ziel, className, children, mess }: { ziel: string; className?: string; children: ReactNode; mess?: Messpunkt }) => {
+  const { pathname } = useLocation();
+  const kennung = mess ? { "data-aufruf-fassung": mess.fassung, "data-aufruf-platz": mess.platz } : {};
+  const klick = mess ? () => ereignis("blog_aufruf_klick", { fassung: mess.fassung, beitrag: pathname, platz: mess.platz, ziel }) : undefined;
+  return /^https?:/.test(ziel) ? (
+    <a href={ziel} className={className} rel="noopener noreferrer" onClick={klick} {...kennung}>
       {children}
     </a>
   ) : (
-    <Link to={ziel} className={className}>
+    <Link to={ziel} className={className} onClick={klick} {...kennung}>
       {children}
     </Link>
   );
+};
+
+/**
+ * Die drei Anbieter der Top-3-Seite (TOP3_ZIEL), in der Reihenfolge, in der sie dort stehen (flatex für Profis, Smartbroker+ für den
+ * Start, dann Platz 3; Daten aus brokerFreebie.ts). So zeigt jeder Top-3-Aufruf genau die drei, die der Leser nach dem Klick sieht.
+ */
+const REIHENFOLGE_TOP3: Record<string, number> = { profi: 0, start: 1, platz3: 2 };
+export const topDreiSeite = (): BrokerKarte[] => [...BROKER_TOP3].sort((a, b) => (REIHENFOLGE_TOP3[a.rolle] ?? 9) - (REIHENFOLGE_TOP3[b.rolle] ?? 9));
+
+/** Smartbroker+ als Bild im Match (Elias SEO99-13: „nicht Flatex … sondern Smartbroker … das Logo bisschen größer mit dem Plus“). */
+const matchAnbieter = (): BrokerKarte | undefined => BROKER_TOP3.find((k) => k.out === "smartbroker");
+
+/** Pfeil im Knopf (Base44-Block, Elias SEO99-13: „da kannst du den Pfeil auch kopieren“): kräftiger Pfeil, rückt beim Überfahren. */
+const KnopfPfeil = ({ className }: { className?: string }) => (
+  <ArrowRight aria-hidden strokeWidth={2.6} className={cn("h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none", className)} />
+);
+
+/**
+ * Ausschnitt eines Match-Ergebnisses als Bild (C1, C6, R1), ohne erfundene Zahl (Elias SEO99-13: „Flatex 94% … das ist noch nicht so
+ * krass“): Smartbroker+ mit seinem grünen Plus und Schriftzug auf Schwarz, darunter bis zu drei echte Punkte aus dem Depot-Vergleich
+ * (Halal ETFs und Fonds, Sparplan ab, Zinsen aufs Guthaben nur mit Beleg „gut“). `punkte` begrenzt die Zahl der Zeilen.
+ */
+const MatchErgebnis = ({ punkte = 3, kopf = "Dein Match", className }: { punkte?: number; kopf?: string; className?: string }) => {
+  const k = matchAnbieter();
+  if (!k) return null;
+  const schriftzug = ANBIETER_LOGOS[k.domain]?.datei;
+  const zeilen = [
+    k.etfs ? `${k.etfs} Halal ETFs und Fonds` : null,
+    k.zinsfrei ? "Keine Zinsen auf dein Guthaben" : null,
+    k.sparplanAb ? `Sparplan ab ${k.sparplanAb}` : null,
+  ].filter((z): z is string => Boolean(z));
+  return (
+    <div className={className} aria-hidden>
+      {kopf && <p className="text-[12px] font-black uppercase tracking-[0.1em] text-primary">{kopf}</p>}
+      <div className="mt-2 flex items-center gap-2.5 rounded-[12px] bg-[#0b0b0b] px-2.5 py-2">
+        <img src="/blog/bausteine/smartbrokerplus-zeichen.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded-[8px]" />
+        {schriftzug ? <img src={schriftzug} alt="" className="h-[15px] w-auto min-w-0" /> : <span className="text-[15px] font-extrabold text-white">{k.name}</span>}
+      </div>
+      {punkte > 0 && (
+        <ul className="mt-2.5 space-y-1.5">
+          {zeilen.slice(0, punkte).map((z) => (
+            <li key={z} className="flex items-start gap-1.5 text-[13px] font-bold leading-[17px] text-neutral-900">
+              <span className="mt-px grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[hsl(var(--gain))] text-white">
+                <Check className="h-2.5 w-2.5" strokeWidth={4} />
+              </span>
+              {z}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+};
 
 const KNOPF_BLAU =
-  "inline-flex h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[10px] bg-primary px-6 text-[17px] font-extrabold text-primary-foreground transition-colors hover:bg-primary-hover";
+  "inline-flex min-h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[10px] bg-primary px-6 py-2 text-center leading-[22px] text-[17px] font-extrabold text-primary-foreground transition-colors hover:bg-primary-hover";
 
 /** Die drei vorderen Anbieter mit Partnerlink aus der Rangfolge des Depot-Vergleichs, mit ihrem echten Platz. Nichts von Hand. */
 export const topDrei = (): { anbieter: RohAnbieter; platz: number }[] =>
@@ -100,7 +174,6 @@ export const knotenText = (k: ReactNode): string => {
   return "";
 };
 
-const namenListe = (namen: string[]) => (namen.length > 1 ? `${namen.slice(0, -1).join(", ")} und ${namen[namen.length - 1]}` : (namen[0] ?? ""));
 
 /* ------------------------------------------------------------------ */
 /* Rahmen und Fließtext                                                */
@@ -112,15 +185,45 @@ const namenListe = (namen: string[]) => (namen.length > 1 ? `${namen.slice(0, -1
  * ganze Inhaltsbreite. Runde 2 (Elias SEO99-11: „guck mal, ob rechts wirklich auch gar kein Platz mehr ist“): Kopf, Titelbild,
  * Textspalte und Tabellen enden rechts an derselben Kante, der Rand rechts ist so breit wie links (bei 1440 je 140 px). Das Titelbild
  * läuft nicht mehr bis an den Fensterrand. Am Handy steht alles untereinander, der Seitenrand ist dort 16 px.
+ *
+ * Runde 3 (Elias SEO99-13: „die erste Seite ist komplett Pause. Und dann werden die reingedroppt … links der Content und rechts die
+ * Hook“, „Immer ein Einleitungssatz … einen kleinen Untertitel, einen Zweizeiler“): neue Stelle `einstieg` für einen kurzen Satz oder
+ * Zweizeiler in größerer Schrift (Inter 23/35 am Laptop, 20/31 am Handy). Er steht in der ersten Zeile unter dem Kopf rechts neben dem
+ * Inhaltsverzeichnis, vor dem Text; am Handy direkt nach Titel, Bild und Datum, noch vor der Zeile „Inhalt“. Oben 71 px Luft bis zum
+ * Pfad wie Base44 (Pfad bei 139 px Seitenhöhe).
+ * Aufruf: `<BeitragsRahmen kopf={<BeitragsKopf … />} leiste={<InhaltLinks … />} einstieg="Ein Satz, der die Suchfrage beantwortet." schluss={…}>`
  */
-export const BeitragsRahmen = ({ kopf, leiste, schluss, children }: { kopf: ReactNode; leiste?: ReactNode; schluss?: ReactNode; children: ReactNode }) => (
+export const BeitragsRahmen = ({
+  kopf,
+  leiste,
+  einstieg,
+  schluss,
+  children,
+}: {
+  kopf: ReactNode;
+  leiste?: ReactNode;
+  /** Kurzer Einstiegssatz oder Zweizeiler über dem Text, in größerer Schrift. */
+  einstieg?: ReactNode;
+  schluss?: ReactNode;
+  children: ReactNode;
+}) => (
   <div data-vorlage="beitragsrahmen" className={cn("overflow-x-clip", GRUND)}>
-    <div className="container px-4 pb-16 pt-8 md:px-6 md:pb-24 md:pt-11">
+    <div className="container px-4 pb-16 pt-8 md:px-6 md:pb-24 md:pt-11 lg:pt-[71px]">
       <div className="mx-auto max-w-[1160px]">
         {kopf}
-        <div className="mt-8 xl:mt-20 xl:grid xl:grid-cols-[290px_minmax(0,760px)] xl:gap-x-[110px]">
-          {leiste}
-          <div className="mx-auto min-w-0 max-w-[760px] xl:mx-0">{children}</div>
+        <div className="mt-8 flex flex-col xl:mt-20 xl:grid xl:grid-cols-[290px_minmax(0,760px)] xl:grid-rows-[auto_1fr] xl:gap-x-[110px]">
+          {einstieg && (
+            <div
+              data-vorlage="einstieg"
+              className="order-1 mx-auto mb-8 w-full max-w-[760px] font-grotesk text-[20px] font-normal leading-[31px] tracking-[-0.015em] text-foreground md:text-[23px] md:leading-[35px] xl:col-start-2 xl:row-start-1 xl:mx-0 xl:mb-11 [&_p+p]:mt-3"
+            >
+              {einstieg}
+            </div>
+          )}
+          {leiste && <div className="order-2 xl:col-start-1 xl:row-span-2 xl:row-start-1 [&>*]:h-full">{leiste}</div>}
+          <div data-vorlage="beitragstext" className="order-3 mx-auto w-full min-w-0 max-w-[760px] xl:col-start-2 xl:row-start-2 xl:mx-0">
+            {children}
+          </div>
         </div>
         {schluss && <div className="mt-24">{schluss}</div>}
       </div>
@@ -231,7 +334,7 @@ const Teilen = ({ url, titel }: { url: string; titel: string }) => {
     { name: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${ziel}`, zeichen: <Facebook aria-hidden /> },
   ];
   return (
-    <div data-vorlage="teilen" className="mt-6 flex flex-wrap items-center gap-1.5 sm:gap-2 lg:mt-8" aria-label="Beitrag teilen" role="group">
+    <div data-vorlage="teilen" className="mt-5 flex flex-wrap items-center gap-1.5 sm:gap-2 lg:mt-[34px]" aria-label="Beitrag teilen" role="group">
       <span className="mr-1.5 text-[15px] font-semibold text-foreground">Teilen</span>
       {ziele.map((z) => (
         <a key={z.name} href={z.href} target="_blank" rel="noopener noreferrer" aria-label={`Auf ${z.name} teilen`} title={`Auf ${z.name} teilen`} className={TEILEN_KNOPF}>
@@ -256,9 +359,11 @@ const Teilen = ({ url, titel }: { url: string; titel: string }) => {
   );
 };
 
-/** Rubrik-Marke über der Überschrift: das goldene Schild (zweiter Akzent), wie Base44 seine Rubrik als farbiges Feld setzt. */
+/** Rubrik-Marke über der Überschrift in der Setzung der Fassung S2 (Werkstatt): Inter 500 auf Beige, Ecken 2 px, wie Base44. */
 const RubrikMarke = ({ children }: { children: ReactNode }) => (
-  <span className={cn("inline-block rounded-[4px] px-[9px] py-[2px] text-[15px] font-bold leading-[24px]", AKZENT, AKZENT_TEXT)}>{children}</span>
+  <span className="inline-block rounded-[2px] bg-[hsl(var(--blog-marke))] px-[10px] py-[2px] font-grotesk text-[15px] font-medium leading-[24px] tracking-[-0.01em] text-foreground">
+    {children}
+  </span>
 );
 
 /** Eine Zeile des blauen Titelbilds: ein Logo (Name und Domain, nie als Datei von Hand) oder ein kurzer Text. */
@@ -343,13 +448,26 @@ export const TitelbildBlau = ({
 };
 
 /**
- * Kopf des Beitrags (K1 mit der Höhe von Base44): Brotkrumen „Blog / Rubrik / Titel“, goldene Rubrik-Marke, H1 (Figtree 700, 48/54,
- * Spalte 540), Autor mit Foto, Veröffentlicht und Aktualisiert, Teilen (nur Zeichen). Das Bild steht rechts 150 px unter der Oberkante,
- * mit Ecken 10 px, und endet rechts an derselben Kante wie die Textspalte (Runde 2: rechts Luft statt Anschnitt am Fensterrand);
- * darunter die Linie, dann 80 px Luft bis zum Text.
- * `variante`: „bild-rechts“ (K1, Titel links, Bild rechts), „bild-unten“ (K2, Bild unter dem Titel), „ohne-bild“ (K3, mit `untertitel`).
- * `bild` ersetzt das vorhandene Titelbild (zum Beispiel TitelbildBlau). Am Handy steht alles untereinander, das Bild randlos.
- * `lesezeit` (Minuten) und `rolle` (zum Beispiel „Gründer von finanzmuslim“) sind optional und stehen in der Autorzeile.
+ * Kopf des Beitrags, Runde 3 nach Elias SEO99-13 („Die Hauptseite hat erstmal gar keinen Text … Eine Überschrift, ein Bild, published
+ * und wann das ist. Kein Text“, „Titel anders, dann ein bisschen Platz, dann das Bild … Dann auf jeden Fall erstmal Pause lassen“):
+ * Der Kopf füllt den ersten Bildschirm allein, ohne Absatz und ohne „Das Wichtigste“. Von oben: Pfad „Finanzmuslim Blog / Rubrik /
+ * Titel“ (blau erlaubt: „Überschrift können wir auch in blau lassen“), Rubrik-Marke (S2, beige), H1 in Inter 600 bei −0,045 em
+ * (50/57 ab 1280, 42/48 ab 1024, 32/38 am Handy), Autor, Veröffentlicht und Aktualisiert, Teilen, viel Luft, die Linie.
+ * Maße wie Base44 (gemessen am Foto 1440 × 777): Pfad bei 139 px Seitenhöhe, Marke bei 230 (67 px unter dem Pfad), H1 36 px unter der
+ * Marke, Autor 44 px unter der H1, Teilen 34 px darunter; Bild rechts 56 px unter der Oberkante der Marke (bei 286, also 123 px unter
+ * dem Pfad), Spalten 520 + 48 + Bild (bei 1160 Rahmen 592 × 354). Die Linie liegt bei max(788 px, Fensterhöhe − 80 px), höchstens bei 900; mit den 80 px darunter
+ * beginnt die Zeile mit Inhaltsverzeichnis und Einstieg bei 1440 × 777 genau bei 868 (Base44 868) und bei 1440 × 900 bei 900, also
+ * erst unter dem ersten Bildschirm. Am Handy: Pfad, Marke, Titel, Bild (randlos), Datum, Teilen, keine Linie.
+ * `variante`: „bild-rechts“ (K1), „bild-unten“ (K2, Bild unter dem Titel), „ohne-bild“ (K3, mit `untertitel`).
+ * `bild` ersetzt das vorhandene Titelbild (zum Beispiel TitelbildStartseiten oder TitelbildBlau). `lesezeit` (Minuten) und `rolle`
+ * stehen optional in der Autorzeile. Neu: `pfadName` (Standard „Finanzmuslim Blog“, Link auf /blog).
+ * Rubrik und Ziel (adressen-und-rubriken.md, wie Finanzfluss): `rubrik` ist der Name im Pfad und in der Marke, `rubrikZiel` das
+ * optionale Link-Ziel der Rubrik im Pfad. Bei der Rubrik „Vergleich“ ist es der passende Geld-Vergleich (`/vergleich/depot`,
+ * `/vergleich/girokonto` oder `/vergleich/edelmetalle`); ohne `rubrikZiel` bleibt die Rubrik Text. Beitragsadressen ändern sich nicht.
+ * Dieselben Stufen fürs JSON-LD liefert `brotkrumenSchema({ rubrik, rubrikZiel, titel, url })` (unten) als Knoten fürs `@graph`.
+ * Aufruf: `<BeitragsKopf rubrik="Vergleich" rubrikZiel="/vergleich/depot" titel="…" bild={<TitelbildStartseiten … />}
+ *          veroeffentlicht={…} aktualisiert={…} />` und im Seo-`@graph`: `brotkrumenSchema({ rubrik: "Vergleich",
+ *          rubrikZiel: "/vergleich/depot", titel: "…", url: URL_VOLL })`
  */
 export const BeitragsKopf = ({
   variante = "bild-rechts",
@@ -364,6 +482,8 @@ export const BeitragsKopf = ({
   lesezeit,
   rolle,
   url,
+  pfadName = "Finanzmuslim Blog",
+  rubrikZiel,
 }: {
   variante?: "bild-rechts" | "bild-unten" | "ohne-bild";
   rubrik: string;
@@ -382,91 +502,133 @@ export const BeitragsKopf = ({
   rolle?: string;
   /** Adresse zum Teilen; ohne Angabe die der aktuellen Seite. */
   url?: string;
+  /** Erste Stufe im Pfad, verlinkt auf /blog. */
+  pfadName?: string;
+  /** Link-Ziel der Rubrik im Pfad, zum Beispiel `/vergleich/depot`; ohne Angabe ist die Rubrik Text. */
+  rubrikZiel?: string;
 }) => {
   const { pathname } = useLocation();
   const teilenUrl = url ?? `${SITE}${pathname}`;
   const mitBild = variante !== "ohne-bild";
-  const bildKnoten = mitBild ? (
-    <div className={cn("[&>figure]:mt-0 md:overflow-hidden md:rounded-[10px]", variante === "bild-unten" && "max-w-[760px]")}>
-      {bild ?? <Titelbild themenwort={rubrik} titel={titel} alt={bildAlt ?? `Titelbild: ${titel}, finanzmuslim Blog`} />}
-    </div>
-  ) : null;
 
   return (
     <header
       data-vorlage="beitragskopf"
       data-variante={variante}
       className={cn(
-        "pb-0 lg:pb-20",
-        variante === "bild-rechts" && "lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14 xl:grid-cols-[540px_minmax(0,1fr)]",
+        "blog-kopf pb-0 lg:pb-20",
         "lg:border-b",
         LINIE,
+        // Der erste Bildschirm gehört dem Kopf: Linie bei max(788, Fenster − 80), höchstens 900 Seitenhöhe; 139 px liegen darüber.
+        variante === "bild-rechts" && "lg:min-h-[clamp(649px,calc(100svh-219px),761px)]",
       )}
     >
-      <div className={cn(variante === "ohne-bild" && "max-w-[820px]")}>
-        <nav aria-label="Brotkrumen" className="text-[15px] leading-6 tracking-[0.01em] text-foreground">
-          <Link to="/blog" className="text-primary hover:underline">
-            Blog
+      <nav aria-label="Brotkrumen" className="text-[15px] leading-6 tracking-[0.01em] text-foreground [grid-area:pfad]">
+        <Link to="/blog" className="text-primary hover:underline">
+          {pfadName}
+        </Link>
+        <span aria-hidden className="text-foreground/50"> / </span>
+        {rubrikZiel ? (
+          <Link to={rubrikZiel} className="text-primary hover:underline">
+            {rubrik}
           </Link>
-          <span aria-hidden> / </span>
+        ) : (
           <span className="text-primary">{rubrik}</span>
-          <span className="hidden sm:inline">
-            <span aria-hidden> / </span>
-            <span aria-current="page">{titel}</span>
-          </span>
-        </nav>
-        <p className="mt-5 md:mt-[26px] lg:mt-[72px]">
-          <RubrikMarke>{rubrik}</RubrikMarke>
-        </p>
-        <h1
-          className={cn(
-            TITEL_SCHRIFT,
-            "mt-5 [text-wrap:balance] lg:mt-6",
-            variante === "bild-rechts" && "text-[30px] leading-[36px] lg:text-[42px] lg:leading-[48px] xl:text-[48px] xl:leading-[54px]",
-            variante === "bild-unten" && "max-w-[760px] text-[30px] leading-[36px] lg:text-[44px] lg:leading-[50px]",
-            variante === "ohne-bild" && "text-[32px] leading-[38px] lg:text-[54px] lg:leading-[60px]",
-          )}
-        >
-          {titel}
-        </h1>
-        {untertitel && <p className="mt-4 max-w-[820px] text-[18px] leading-7 text-foreground lg:text-[20px] lg:leading-[30px]">{untertitel}</p>}
-        <div data-vorlage="autorzeile" className="mt-[26px] flex items-center gap-3.5 lg:mt-10">
-          <img src={autor.foto} alt={autor.name} width={50} height={50} className="h-10 w-10 rounded-[10px] object-cover md:h-[50px] md:w-[50px]" />
-          <div>
-            <p className="text-[17px] font-bold leading-[22px] text-foreground">
-              {autor.link ? (
-                <a href={autor.link} rel="author noopener noreferrer" target="_blank" className="hover:text-primary">
-                  {autor.name}
-                </a>
-              ) : (
-                autor.name
-              )}
-            </p>
-            {rolle && <p className="text-[15px] leading-[22px] text-foreground">{rolle}</p>}
-            <p className="text-[15px] leading-[22px] text-foreground">
-              <span className="hidden sm:inline">
-                Veröffentlicht <time dateTime={veroeffentlicht.iso}>{veroeffentlicht.text}</time> ·{" "}
-              </span>
-              Aktualisiert <time dateTime={aktualisiert.iso}>{aktualisiert.text}</time>
-              {lesezeit ? <span> · {lesezeit} Min. Lesezeit</span> : null}
-            </p>
-          </div>
+        )}
+        <span className="hidden sm:inline">
+          <span aria-hidden className="text-foreground/50"> / </span>
+          <span aria-current="page">{titel}</span>
+        </span>
+      </nav>
+      <p className="mt-5 [grid-area:marke] md:mt-[26px] lg:mt-[67px]">
+        <RubrikMarke>{rubrik}</RubrikMarke>
+      </p>
+      <h1
+        className={cn(
+          TITEL_SCHRIFT,
+          "mt-5 [grid-area:titel] [text-wrap:balance] lg:mt-9",
+          variante === "bild-rechts" && "text-[32px] leading-[38px] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]",
+          variante === "bild-unten" && "max-w-[760px] text-[32px] leading-[38px] lg:text-[46px] lg:leading-[52px]",
+          variante === "ohne-bild" && "max-w-[820px] text-[34px] leading-[40px] lg:text-[56px] lg:leading-[62px]",
+        )}
+      >
+        {titel}
+      </h1>
+      {untertitel && (
+        <p className="mt-4 max-w-[820px] text-[18px] leading-7 text-foreground [grid-area:untertitel] lg:text-[20px] lg:leading-[30px]">{untertitel}</p>
+      )}
+      <div data-vorlage="autorzeile" className="mt-5 flex items-center gap-3.5 [grid-area:autor] lg:mt-11">
+        <img src={autor.foto} alt={autor.name} width={50} height={50} className="h-10 w-10 rounded-[10px] object-cover md:h-[50px] md:w-[50px]" />
+        <div>
+          <p className="text-[17px] font-bold leading-[22px] text-foreground">
+            {autor.link ? (
+              <a href={autor.link} rel="author noopener noreferrer" target="_blank" className="hover:text-primary">
+                {autor.name}
+              </a>
+            ) : (
+              autor.name
+            )}
+          </p>
+          {rolle && <p className="text-[15px] leading-[22px] text-foreground">{rolle}</p>}
+          <p className="text-[15px] leading-[22px] text-foreground">
+            <span className="hidden sm:inline">
+              Veröffentlicht <time dateTime={veroeffentlicht.iso}>{veroeffentlicht.text}</time>
+              <span aria-hidden className="mx-2 inline-block h-1 w-1 translate-y-[-3px] bg-foreground" />
+            </span>
+            Aktualisiert <time dateTime={aktualisiert.iso}>{aktualisiert.text}</time>
+            {lesezeit ? <span> · {lesezeit} Min. Lesezeit</span> : null}
+          </p>
         </div>
+      </div>
+      <div className="[grid-area:teilen]">
         <Teilen url={teilenUrl} titel={titel} />
       </div>
-      {bildKnoten && (
+      {mitBild && (
         <div
           className={cn(
-            "-mx-4 mt-6 md:mx-0",
-            variante === "bild-rechts" && "lg:mt-0 lg:pt-[150px]",
-            variante === "bild-unten" && "lg:mt-8",
+            "-mx-4 mt-6 [grid-area:bild] md:mx-0",
+            variante === "bild-rechts" && "lg:mt-[123px] lg:self-start",
+            variante === "bild-unten" && "max-w-[760px] lg:mt-10",
           )}
         >
-          {bildKnoten}
+          <div className="[&>figure]:mt-0 md:overflow-hidden md:rounded-[10px]">
+            {bild ?? <Titelbild themenwort={rubrik} titel={titel} alt={bildAlt ?? `Titelbild: ${titel}, finanzmuslim Blog`} />}
+          </div>
         </div>
       )}
     </header>
   );
+};
+
+/**
+ * BreadcrumbList für das `@graph` eines Beitrags, dieselben Stufen wie der Pfad über dem Titel: Start, Blog, Rubrik (nur mit
+ * `rubrikZiel`, denn Google verlangt für jede Stufe außer der letzten eine Adresse), Titel mit der Adresse des Beitrags.
+ * Aufruf: `brotkrumenSchema({ rubrik: "Vergleich", rubrikZiel: "/vergleich/depot", titel: "Scalable Capital vs …", url: URL_VOLL })`
+ */
+export const brotkrumenSchema = ({
+  rubrik,
+  rubrikZiel,
+  titel,
+  url,
+  pfadName = "Finanzmuslim Blog",
+}: {
+  rubrik: string;
+  rubrikZiel?: string;
+  titel: string;
+  url: string;
+  pfadName?: string;
+}) => {
+  const stufen = [
+    { name: "Start", item: SITE },
+    { name: pfadName, item: `${SITE}/blog` },
+    ...(rubrikZiel ? [{ name: rubrik, item: /^https?:/.test(rubrikZiel) ? rubrikZiel : `${SITE}${rubrikZiel}` }] : []),
+    { name: titel, item: url },
+  ];
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${url}#brotkrumen`,
+    itemListElement: stufen.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, item: s.item })),
+  };
 };
 
 /* ------------------------------------------------------------------ */
@@ -539,30 +701,203 @@ const useUeberschriftTexte = (ids: string[]) => {
 };
 
 /**
+ * Lesefortschritt P2 (Elias SEO99-13: „ja mach den Ring, also P2“): Minuten aus der Wortzahl des Beitrags (Spalte `beitragstext` im
+ * BeitragsRahmen, 200 Wörter je Minute, mindestens 1) oder aus `minuten`; der Anteil gelesen läuft vom Anfang bis zum Ende der
+ * Textspalte (gemessen an 40 % der Fensterhöhe). Gibt Minuten gesamt, Rest und Anteil zurück.
+ */
+const WOERTER_JE_MINUTE = 200;
+const useLesefortschritt = (minuten?: number) => {
+  const [gesamt, setGesamt] = useState(minuten ?? 0);
+  const [anteil, setAnteil] = useState(0);
+  useEffect(() => {
+    if (minuten) {
+      setGesamt(minuten);
+      return;
+    }
+    const zaehlen = () => {
+      const text = document.querySelector('[data-vorlage="beitragstext"]')?.textContent ?? "";
+      const woerter = text.split(/\s+/).filter(Boolean).length;
+      setGesamt(woerter > 0 ? Math.max(1, Math.round(woerter / WOERTER_JE_MINUTE)) : 0);
+    };
+    zaehlen();
+    const t = window.setTimeout(zaehlen, 600);
+    return () => window.clearTimeout(t);
+  }, [minuten]);
+  useEffect(() => {
+    let raf = 0;
+    const messen = () => {
+      raf = 0;
+      const el = document.querySelector('[data-vorlage="beitragstext"]');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const a = r.height > 0 ? (window.innerHeight * 0.4 - r.top) / r.height : 0;
+      setAnteil(Math.min(1, Math.max(0, a)));
+    };
+    const plan = () => {
+      if (!raf) raf = window.requestAnimationFrame(messen);
+    };
+    messen();
+    window.addEventListener("scroll", plan, { passive: true });
+    window.addEventListener("resize", plan);
+    return () => {
+      window.removeEventListener("scroll", plan);
+      window.removeEventListener("resize", plan);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
+  const rest = gesamt > 0 ? Math.max(0, Math.ceil(gesamt * (1 - anteil))) : 0;
+  return { gesamt, rest, anteil };
+};
+
+/** Ring der Fassung P2: Spur hellblau, Füllung blau, innen „noch N Min.“ (Werkstatt: Ring 104 px, hier 64 px im Kopf der Karte). */
+const LeseRing = ({ rest, anteil, gross = 64 }: { rest: number; anteil: number; gross?: number }) => {
+  const umfang = 2 * Math.PI * 44;
+  return (
+    <span data-vorlage="lese-ring" className="relative block shrink-0" style={{ width: gross, height: gross }} role="img" aria-label={`Noch etwa ${rest} Minuten Lesezeit`}>
+      <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden>
+        <circle cx="50" cy="50" r="44" fill="none" strokeWidth="9" className="stroke-[hsl(var(--accent))]" />
+        <circle
+          cx="50"
+          cy="50"
+          r="44"
+          fill="none"
+          strokeWidth="9"
+          strokeLinecap="round"
+          className="stroke-primary transition-[stroke-dashoffset] duration-200 motion-reduce:transition-none"
+          style={{ strokeDasharray: umfang, strokeDashoffset: umfang * (1 - anteil) }}
+        />
+      </svg>
+      <span aria-hidden className="absolute inset-0 flex flex-col items-center justify-center text-center text-[10px] font-bold leading-[11px] text-foreground">
+        noch
+        <b className="text-[19px] font-black leading-[20px] tabular-nums">{rest}</b>
+        Min.
+      </span>
+    </span>
+  );
+};
+
+/** Karte neben dem Text: R1 (Match) oder R2 (Top 3). Texte ohne Angabe aus Elias' Wortlaut (SEO99-13). */
+export type KarteTexte = { titel?: string; satz?: string; knopfText?: string; ziel?: string };
+
+const KARTE_RAHMEN = cn(
+  "rounded-[18px] border-2 px-[22px] pb-[22px] pt-6 shadow-[0_0_0_10px_hsl(var(--blog-kasten))]",
+  LINIE,
+  KARTE,
+);
+const KARTE_KNOPF =
+  "group mt-4 flex min-h-[52px] items-center justify-center gap-2 rounded-[12px] bg-primary px-4 py-2 text-center text-[16px] font-extrabold leading-[20px] text-primary-foreground shadow-[0_4px_0_hsl(219_100%_32%)] transition-colors hover:bg-primary-hover";
+
+/**
+ * R1 Match (Werkstatt, ohne die Zeile „3 Fragen, 60 Sekunden, kostenlos“): Foto, Frage, ein Satz, Ausschnitt des Match-Ergebnisses
+ * mit Smartbroker+, Knopf zum Check. Aufruf über `<InhaltLinks karte="r1" … />`.
+ */
+const KarteMatch = ({ texte, platz }: { texte?: KarteTexte; platz: string }) => (
+  <div className={KARTE_RAHMEN} data-vorlage="karte-r1">
+    <div className="flex items-center gap-2.5">
+      <img src={eliasPortrait} alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-full object-cover" />
+      <p className="text-[20px] font-extrabold leading-[24px] tracking-[-0.01em] text-foreground">{texte?.titel ?? "Welches Depot passt zu dir?"}</p>
+    </div>
+    <p className={cn("mt-2 text-[15px] leading-[22px]", TEXT_FARBE)}>{texte?.satz ?? "Sag uns, was dir beim Anlegen wichtig ist. Dann siehst du, welches Depot zu dir passt."}</p>
+    <MatchErgebnis punkte={2} className="mt-3.5 hidden rounded-[14px] bg-[hsl(219_100%_96%)] px-3 py-3 [@media(min-height:800px)]:block" />
+    <Ziel ziel={texte?.ziel ?? MATCH_ZIEL} className={KARTE_KNOPF} mess={{ fassung: "r1", platz }}>
+      {texte?.knopfText ?? "Finde jetzt dein Depot-Match"}
+      <KnopfPfeil />
+    </Ziel>
+  </div>
+);
+
+/**
+ * R2 Top 3 (Werkstatt, ohne Partnerlinks und ohne Kleingedrucktes; Elias SEO99-13: „Unsere Top 3 Depots für Muslime auf jeden Fall …
+ * zur Top 3 aus 70 … Und dann kommt man immer zu dem Freebie“): Titel, die drei Logos der Top-3-Seite als Zeilen, Knopf „Zur Top 3 aus
+ * N Depots“ (N aus dem Depot-Vergleich). Jede Zeile und der Knopf führen auf TOP3_ZIEL. Aufruf über `<InhaltLinks karte="r2" … />`.
+ */
+const KarteTop3 = ({ texte, platz }: { texte?: KarteTexte; platz: string }) => {
+  const ziel = texte?.ziel ?? TOP3_ZIEL;
+  return (
+    <div className={KARTE_RAHMEN} data-vorlage="karte-r2">
+      <p className="text-[20px] font-extrabold leading-[24px] tracking-[-0.01em] text-foreground">{texte?.titel ?? "Unsere Top 3 Depots für Muslime"}</p>
+      {texte?.satz && <p className={cn("mt-2 text-[15px] leading-[22px]", TEXT_FARBE)}>{texte.satz}</p>}
+      <ol className="mt-2 hidden [@media(min-height:700px)]:block">
+        {topDreiSeite().map((k, i) => (
+          <li key={k.id}>
+            <Ziel
+              ziel={ziel}
+              mess={{ fassung: "r2", platz: `${platz}-zeile` }}
+              className={cn("grid grid-cols-[22px_minmax(0,1fr)_auto] items-center gap-2.5 border-b py-3 hover:[&_.pfeil]:translate-x-1", LINIE)}
+            >
+              <b className="text-[18px] font-black text-primary">{i + 1}</b>
+              <span className="flex min-w-0 justify-start overflow-hidden">
+                <AnbieterLogo name={k.name} domain={k.domain} gross />
+              </span>
+              <ArrowRight aria-hidden className="pfeil h-4 w-4 text-primary transition-transform" strokeWidth={2.6} />
+              <span className="sr-only">{k.name}</span>
+            </Ziel>
+          </li>
+        ))}
+      </ol>
+      <Ziel ziel={ziel} className={KARTE_KNOPF} mess={{ fassung: "r2", platz }}>
+        {texte?.knopfText ?? `Zur Top 3 aus ${depotAnzahl} Depots`}
+        <KnopfPfeil />
+      </Ziel>
+    </div>
+  );
+};
+
+/**
+ * Die Karte neben dem Text allein (R1 oder R2), zum Beispiel für die BausteinProbe; im Beitrag steht sie über InhaltLinks `karte`.
+ * Aufruf: `<SeitenKarte fassung="r1" />`
+ */
+export const SeitenKarte = ({ fassung, texte, platz = "leiste" }: { fassung: "r1" | "r2"; texte?: KarteTexte; platz?: string }) =>
+  fassung === "r1" ? <KarteMatch texte={texte} platz={platz} /> : <KarteTop3 texte={texte} platz={platz} />;
+
+/**
  * Inhaltsverzeichnis (Runde 2 nach Elias SEO99-11): links, ab xl klebend 100 px unter der Oberkante, als weiße Karte mit feinem Rand und
  * der Überschrift „Inhalt“ (zite: „Table of contents“ 18 px fett auf weißer Karte). Jeder Eintrag zeigt die volle Überschrift des
  * Abschnitts, zweizeilig erlaubt („bei denen sind es ja wirklich Sätze“), H3 eingerückt und kleiner. Aus der alten Seitenleiste
  * übernommen, was dort übersichtlicher war: kein Strich vor jeder Zeile, 15 px statt 16 px, nur die aktuelle Zeile hebt sich ab.
  * Die Stelle zeigt ein kleines goldenes Viereck, das weich zur aktuellen Zeile gleitet; der Text dort rückt 18 px ein und wird dunkel
  * (zite gemessen 02.12.: Quadrat 10 px, Ecken 2,5 px, 0,5 s cubic-bezier(.45,0,.25,1.25); Text 0,5 s cubic-bezier(.22,1,.36,1)).
- * Darunter fest der blaue Aufruf-Kasten (mindestens 200 px hoch); auf Fenstern unter 780 px Höhe entfällt er (der Knopf oben in der
- * Leiste bleibt). Am Handy eine zugeklappte Zeile „Inhalt“ ohne Aufruf. Gehört in die linke Spalte von BeitragsRahmen.
+ * Am Handy eine zugeklappte Zeile „Inhalt“ ohne Aufruf. Gehört in die linke Spalte von BeitragsRahmen.
+ *
+ * Runde 3 (Elias SEO99-13):
+ * - Ring P2 rechts neben „Inhalt“: „noch N Min.“, füllt sich beim Lesen; Minuten aus der Wortzahl des Beitrags, `lesezeit` setzt sie
+ *   von Hand. Am Handy steht „noch N Min.“ in der Zeile „Inhalt“.
+ * - Unter dem Verzeichnis klebt die Karte `karte`: „r2“ (Standard, Top 3, führt auf TOP3_ZIEL) oder „r1“ (Match, führt auf MATCH_ZIEL).
+ *   `karteTexte` überschreibt Titel, Satz, Knopf und Ziel. „blau“ ist der alte blaue Kasten und nimmt `aufruf` wie bisher.
+ *   Die Karte bleibt ab 600 px Fensterhöhe sichtbar (SEO99: bei 1440 × 779 und 1280 × 720 nicht mehr weg); das Verzeichnis scrollt dann in
+ *   seinem eigenen Kasten kürzer, die Karte steht darunter. Unter 700 px (R2) bzw. 800 px Höhe (R1) zeigt sie nur Titel und Knopf (ohne Logozeilen bzw.
+ *   Match-Ausschnitt), erst unter 600 px Höhe entfällt sie.
+ * - `aufruf` ist nur noch für `karte="blau"` nötig; bestehende Aufrufe mit `aufruf` laufen weiter und zeigen jetzt R2.
+ * - `platz` (Standard „leiste“) geht als Platz in die Klick-Messung.
+ * Aufruf: `<InhaltLinks eintraege={EINTRAEGE} karte="r2" />` oder `<InhaltLinks eintraege={EINTRAEGE} karte="r1" lesezeit={12} />`
  */
 export const InhaltLinks = ({
   eintraege,
   aufruf,
+  karte = "r2",
+  karteTexte,
+  lesezeit,
+  platz = "leiste",
 }: {
   eintraege: Eintrag[];
-  aufruf: { titel: string; knopfText: string; ziel: string };
+  /** Alter blauer Kasten (nur bei `karte="blau"` sichtbar). */
+  aufruf?: { titel: string; knopfText: string; ziel: string };
+  karte?: "r1" | "r2" | "blau" | "keine";
+  karteTexte?: KarteTexte;
+  /** Lesezeit in Minuten; ohne Angabe aus der Wortzahl der Textspalte. */
+  lesezeit?: number;
+  platz?: string;
 }) => {
   const [offen, setOffen] = useState(false);
   const ids = useMemo(() => eintraege.map((e) => e.id), [eintraege]);
   const aktiv = useAktivStelle(ids);
   const ausDokument = useUeberschriftTexte(ids);
+  const { gesamt, rest, anteil } = useLesefortschritt(lesezeit);
   const sichtbar = eintraege.length > 12 ? eintraege.filter((e) => !e.tief) : eintraege;
   const name = (e: Eintrag) => e.voll ?? ausDokument[e.id] ?? e.titel;
   const scrollBox = useRef<HTMLDivElement>(null);
   const [marke, setMarke] = useState<{ y: number; sichtbar: boolean }>({ y: 0, sichtbar: false });
+  const mitKarte = karte === "r1" || karte === "r2" || (karte === "blau" && !!aufruf);
   // Das Viereck gleitet zur Mitte der ersten Zeile des aktuellen Eintrags. Ist die Liste höher als der Platz, scrollt sie in ihrem
   // Kasten und hält die aktuelle Stelle im Blick (das Viereck liegt in derselben Fläche und scrollt mit).
   useEffect(() => {
@@ -621,39 +956,61 @@ export const InhaltLinks = ({
           type="button"
           onClick={() => setOffen((v) => !v)}
           aria-expanded={offen}
-          className={cn(TITEL_SCHRIFT, "flex min-h-[52px] w-full items-center justify-between text-[17px] tracking-[-0.01em]")}
+          className={cn(TITEL_SCHRIFT, "flex min-h-[52px] w-full items-center justify-between gap-3 text-[17px] tracking-[-0.02em]")}
         >
           Inhalt
-          <ChevronDown className={cn("h-4 w-4 transition-transform", offen && "rotate-180")} aria-hidden />
+          <span className="ml-auto flex items-center gap-2">
+            {gesamt > 0 && <span className="font-sans text-[14px] font-semibold tracking-normal text-foreground/70">noch {rest} Min.</span>}
+            <ChevronDown className={cn("h-4 w-4 transition-transform", offen && "rotate-180")} aria-hidden />
+          </span>
         </button>
         {offen && <div className="pb-3">{liste(false)}</div>}
       </nav>
 
       <aside aria-label="Inhaltsverzeichnis" className="sticky top-[100px] hidden xl:block">
         <div>
-          <div className={cn("rounded-[12px] border px-[22px] pb-5 pt-[22px]", LINIE, KARTE)} data-vorlage="toc-kasten">
-            <p className={cn(TITEL_SCHRIFT, "mb-3 text-[18px] leading-[24px] tracking-[-0.01em]")}>Inhalt</p>
+          <div className={cn("rounded-[12px] border px-[22px] pb-5 pt-[18px]", LINIE, KARTE)} data-vorlage="toc-kasten">
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <p className={cn(TITEL_SCHRIFT, "text-[18px] leading-[24px] tracking-[-0.02em]")}>Inhalt</p>
+              {gesamt > 0 && <LeseRing rest={rest} anteil={anteil} />}
+            </div>
             <div
               ref={scrollBox}
-              className="relative max-h-[calc(100vh-194px)] min-h-[160px] overflow-y-auto overflow-x-hidden [scrollbar-width:thin] [@media(min-height:780px)]:max-h-[calc(100vh-410px)]"
+              className={cn(
+                "relative overflow-y-auto overflow-x-hidden [scrollbar-width:thin]",
+                // Mit Karte: ab 600 px Fensterhöhe bleibt die Karte stehen, das Verzeichnis scrollt in seinem Kasten (mindestens 5 Zeilen).
+                // Die Zahlen sind Oberkante 100 + Kopf des Kastens 116 + Abstand 24 + Höhe der Karte + 12 Luft unten.
+                // Unter 600 px Höhe fehlt die Karte, dann gilt die volle Höhe (max-h-[calc(100vh-240px)]).
+                "max-h-[calc(100vh-240px)]",
+                !mitKarte && "min-h-[140px]",
+                mitKarte && "min-h-[96px]",
+                karte === "r2" && "[@media(min-height:600px)_and_(max-height:699px)]:max-h-[calc(100vh-440px)] [@media(min-height:700px)]:max-h-[calc(100vh-620px)]",
+                karte === "r1" && "[@media(min-height:600px)_and_(max-height:799px)]:max-h-[calc(100vh-520px)] [@media(min-height:800px)]:max-h-[calc(100vh-680px)]",
+                karte === "blau" && "[@media(min-height:600px)]:max-h-[calc(100vh-460px)]",
+              )}
             >
               {liste(true)}
             </div>
           </div>
-          <div
-            className="mt-4 hidden min-h-[200px] flex-col justify-between rounded-[12px] px-[22px] py-6 text-white [@media(min-height:780px)]:flex"
-            style={blauMitKorn()}
-            data-vorlage="toc-aufruf"
-          >
-            <p className="text-[25px] font-bold leading-[29px] tracking-[-0.025em]">{aufruf.titel}</p>
-            <Ziel
-              ziel={aufruf.ziel}
-              className={cn("mt-5 flex h-11 items-center justify-center rounded-[6px] bg-white px-4 text-[15px] font-extrabold", BLAU_AUF_WEISS)}
-            >
-              {aufruf.knopfText}
-              <span aria-hidden> →</span>
-            </Ziel>
-          </div>
+          {mitKarte && (
+            <div className="mt-6 hidden [@media(min-height:600px)]:block">
+              {karte === "r1" && <KarteMatch texte={karteTexte} platz={platz} />}
+              {karte === "r2" && <KarteTop3 texte={karteTexte} platz={platz} />}
+              {karte === "blau" && aufruf && (
+                <div className="flex min-h-[200px] flex-col justify-between rounded-[12px] px-[22px] py-6 text-white" style={blauMitKorn()} data-vorlage="toc-aufruf">
+                  <p className="text-[25px] font-bold leading-[29px] tracking-[-0.025em]">{aufruf.titel}</p>
+                  <Ziel
+                    ziel={aufruf.ziel}
+                    mess={{ fassung: "blau", platz }}
+                    className={cn("group mt-5 flex h-11 items-center justify-center gap-2 rounded-[6px] bg-white px-4 text-[15px] font-extrabold", BLAU_AUF_WEISS)}
+                  >
+                    {aufruf.knopfText}
+                    <KnopfPfeil className="h-4 w-4" />
+                  </Ziel>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </aside>
     </div>
@@ -661,159 +1018,251 @@ export const InhaltLinks = ({
 };
 
 /* ------------------------------------------------------------------ */
-/* 4 Aufruf im Text (A1, A2, A3, A4)                                   */
+/* 4 Aufruf im Text (C1, C3, C5, C6)                                   */
 /* ------------------------------------------------------------------ */
 
-const Balken = () => (
-  <svg width="62" height="62" viewBox="0 0 62 62" fill="none" aria-hidden="true">
-    <rect x="6" y="34" width="11" height="22" rx="2" fill="currentColor" />
-    <rect x="25" y="22" width="11" height="34" rx="2" fill="currentColor" />
-    <rect x="44" y="8" width="11" height="48" rx="2" fill="currentColor" />
+/** Pfeil-Zeichen in der Ecke des C5-Blocks (Elias SEO99-13: „Ich weiß nicht warum du hier diese Stats gemacht hast. Mach lieber diesen
+ * Pfeil bei C5“): kräftiger Pfeil nach rechts oben statt der Balken, so flächig wie das Zeichen in Base44s Ecke. */
+const EckPfeil = () => (
+  <svg width="58" height="58" viewBox="0 0 58 58" fill="none" aria-hidden="true">
+    <path d="M17 41 41 17M22 15.5h20.5V36" stroke="currentColor" strokeWidth="8.5" strokeLinecap="square" />
   </svg>
 );
 
+/** Fassungen des Aufrufs im Text (SEO99-13) und die alten Namen, die weiter gelten. */
+export type AufrufFassung = "c1" | "c3" | "c5" | "c6";
+type AlteAufrufVariante = "voll" | "top3" | "hell" | "zeile";
+/** Alte Namen zeigen auf die neuen Fassungen: alle vier führten bisher zum Vergleich, darum auf die Top-3-Fassungen C5 und C3. */
+export const ALTE_AUFRUF_NAMEN: Record<AlteAufrufVariante, AufrufFassung> = { voll: "c5", top3: "c3", hell: "c5", zeile: "c3" };
+
 /**
- * Aufruf im Text: genau einer je Beitrag, bei rund 25 % der Wörter; höchstens 640 px (Bauplan: schmaler als die 760 px Text, damit er als Block auffällt), 70 px Luft darüber und darunter.
- * `voll` (A1): blauer Block mit Körnung und Bildzeichen (Innenrand 46/50/46/34, Titel 48/54). `top3` (A3): Logos der drei vorderen Anbieter aus der Rangfolge mit Partnerlink
- * und „Werbung“, unter jedem Depot die kurze Zeile zum Zins- oder Kredit-Hinweis aus zinsHinweise.ts (fehlt er, keine Zeile), der Knopf führt zum Vergleich. `hell` (A2): ruhiger Block im Ton der Kästen, Titel links, Knopf rechts. `zeile` (A4): schmale Zeile, `titel` ist der Satz, darunter `danach`.
- * `danach` ist die Zeile „Öffnet unseren Depot-Vergleich.“ unter dem Knopf, damit der Leser den nächsten Schritt kennt.
- * Bei `top3` setzen `oberzeile` (Standard „Unsere Top 3 Depots“) und `titel` (Standard: die drei Namen) die Beiträge selbst, damit der
- * Halal-Bezug des Beitrags darin stehen kann (Elias SEO99-11: „dieses Top 3, da kann man noch ein bisschen irgendwie halal“); das
- * Schild „Werbung“ steht immer, unabhängig von den Texten.
- * Runde 2: Titel in Figtree 700 statt Newsreader; das Bildzeichen in A1 ist das goldene Quadrat (zweiter Akzent) mit dunklen Balken,
- * wie Base44 ein blaues Quadrat in den orangen Block setzt.
+ * Aufruf im Text, Runde 3 nach Elias SEO99-13 („C1, 3, 5 und 6 einmal ein bisschen anpassen“, „dann muss man backtesten, welches am
+ * besten performt“). Genau vier Fassungen im Aussehen der Werkstatt; welche ein Beitrag zeigt, bestimmt `variante`:
+ * - "c1": dunkler Block mit schrägem blauem Streifen und dem Match-Ergebnis als Bild (Smartbroker+ mit Plus, echte Punkte aus dem
+ *   Vergleich statt „94 %“), Titel in Großbuchstaben mit Gold. Abgespeckt: keine Oberzeile „Depot-Match“, keine Kennzahlen, keine
+ *   Zusatzzeile. Führt zum Match (MATCH_ZIEL).
+ * - "c3": weiße Karte mit dunklem Rand, Oberzeile „Aus unserem Depot-Vergleich mit N Depots“ (N aus den Daten), Titel „Die Top 3 Depots
+ *   für Muslime“, die drei Logos der Top-3-Seite mit Nummer. Führt zur Top-3-Seite (TOP3_ZIEL).
+ * - "c5": Base44-Block in unserem Blau mit Körnung, goldene Ecke mit Pfeil (statt der Balken). Führt zur Top-3-Seite.
+ * - "c6": goldener Block mit Chat-Bild (Frage, Antwort, Match Smartbroker+). Führt zum Match.
+ * Für alle gilt: keine Zeile „Öffnet unseren …“ und keine Zeile „3 Fragen, 60 Sekunden, kostenlos“ mehr (`danach` wird nicht mehr
+ * gezeigt, bleibt nur als Prop für alte Aufrufe); im Knopf ein kräftiger Pfeil; Knopftexte etwas länger. `oberzeile`, `titel`, `satz`,
+ * `knopfText` und `ziel` sind optional und überschreiben die Texte der Fassung (für Top 3 `ziel` weglassen, dann TOP3_ZIEL).
+ * `stelle` (Standard „text“) ist der Platz im Beitrag für die Messung; jeder Knopf sendet `blog_aufruf_klick` mit Fassung, Beitrag,
+ * Platz und Ziel. Alte Namen gelten weiter: voll → c5, top3 → c3, hell → c5, zeile → c3.
+ * Lage: genau einer je Beitrag bei rund 25 % der Wörter, höchstens 640 px breit, 70 px Luft darüber und darunter.
+ * Aufruf: `<AufrufBlock variante="c5" />` oder `<AufrufBlock variante="c3" stelle="text-25" />` oder
+ *         `<AufrufBlock variante="c6" titel="Welches Depot passt zu deinem ETF?" />`
  */
 export const AufrufBlock = ({
-  variante = "voll",
+  variante = "c5",
   oberzeile,
   titel,
   satz,
   knopfText,
   ziel,
-  danach,
+  stelle = "text",
 }: {
-  variante?: "voll" | "top3" | "hell" | "zeile";
+  variante?: AufrufFassung | AlteAufrufVariante;
   oberzeile?: string;
-  /** Bei `top3` ohne Angabe die Namen der drei Anbieter. */
   titel?: string;
   satz?: string;
-  knopfText: string;
-  ziel: string;
+  knopfText?: string;
+  ziel?: string;
+  /** Nicht mehr sichtbar (Elias SEO99-13: „Öffnet unseren Depotvergleich, komplett kann weg“); bleibt für bestehende Aufrufe. */
   danach?: string;
+  stelle?: string;
 }) => {
-  const knopf = (
-    <Ziel ziel={ziel} className={cn(KNOPF_BLAU, "w-full md:w-auto")}>
-      {knopfText}
-      <span aria-hidden>→</span>
-    </Ziel>
-  );
+  const fassung: AufrufFassung = variante in ALTE_AUFRUF_NAMEN ? ALTE_AUFRUF_NAMEN[variante as AlteAufrufVariante] : (variante as AufrufFassung);
+  const mess = { fassung, platz: stelle };
+  const rahmen = "my-[70px] max-w-[640px]";
 
-  if (variante === "zeile") {
+  if (fassung === "c1") {
+    return (
+      <aside data-vorlage="aufruf-block" data-variante="c1" className={cn(rahmen, "relative grid overflow-hidden bg-[hsl(var(--blog-tief))] text-white md:min-h-[300px] md:grid-cols-[minmax(0,1fr)_250px]")}>
+        <div className="relative z-[2] px-5 pb-8 pt-8 md:pb-9 md:pl-10 md:pr-0 md:pt-10">
+          <p className="font-grotesk text-[27px] font-black uppercase leading-[1.05] tracking-[-0.01em] md:text-[31px]">
+            {titel ?? (
+              <>
+                Welches Depot passt <em className="not-italic text-[hsl(var(--spark))]">zu dir</em> als Muslim?
+              </>
+            )}
+          </p>
+          {satz && <p className="mt-3 text-[17px] leading-[26px] text-white/85">{satz}</p>}
+          <Ziel
+            ziel={ziel ?? MATCH_ZIEL}
+            mess={mess}
+            className="group mt-[22px] inline-flex min-h-12 w-full items-center justify-center gap-2.5 bg-white px-[18px] py-2 text-[17px] font-extrabold text-[hsl(var(--blog-dunkel))] md:w-auto"
+          >
+            {knopfText ?? "Finde jetzt dein passendes Depot"}
+            <KnopfPfeil />
+          </Ziel>
+        </div>
+        <div aria-hidden className="relative h-[280px] md:h-auto">
+          <div className="absolute -bottom-10 -right-[60px] left-[-10px] top-14 -skew-x-12" style={blauMitKorn()} />
+          <MatchErgebnis className="absolute right-[22px] top-6 w-[214px] rotate-[4deg] rounded-[16px] bg-white px-[18px] py-4 shadow-[0_18px_40px_rgb(0_0_0/.35)] md:top-11" />
+        </div>
+      </aside>
+    );
+  }
+
+  if (fassung === "c3") {
+    const drei = topDreiSeite();
     return (
       <aside
         data-vorlage="aufruf-block"
-        data-variante="zeile"
-        className={cn("my-[70px] flex max-w-[640px] flex-col items-stretch gap-3 border-b border-t-2 border-t-primary py-[18px] md:flex-row md:items-center md:gap-5", LINIE)}
+        data-variante="c3"
+        aria-label={oberzeile ?? "Die Top 3 Depots für Muslime"}
+        className={cn(rahmen, "rounded-[20px] border-2 border-[hsl(var(--blog-dunkel))] px-5 pb-6 pt-6 dark:border-foreground/70 md:px-[34px] md:pb-[30px] md:pt-8", KARTE)}
       >
-        <p className="flex-1 text-[19px] font-bold leading-[26px] text-foreground">
-          {titel}
-          {(danach ?? satz) && <small className="block text-[15px] font-normal leading-[22px]">{danach ?? satz}</small>}
+        <p className="text-[13px] font-extrabold uppercase leading-[20px] tracking-[0.12em] text-primary md:text-[15px]">
+          {oberzeile ?? `Aus unserem Depot-Vergleich mit ${depotAnzahl} Depots`}
         </p>
-        <Ziel ziel={ziel} className={cn(KNOPF_BLAU, "h-[46px] w-full md:w-auto")}>
-          {knopfText}
-          <span aria-hidden>→</span>
+        <p className="mt-2 font-grotesk text-[28px] font-bold leading-[1.1] tracking-[-0.03em] text-foreground md:text-[34px]">{titel ?? "Die Top 3 Depots für Muslime"}</p>
+        {satz && <p className="mt-2.5 text-[17px] leading-[26px] text-foreground">{satz}</p>}
+        <ol className="my-6 grid grid-cols-3 gap-2.5 md:gap-3.5">
+          {drei.map((k, i) => (
+            <li key={k.id} className="relative grid h-[72px] place-items-center rounded-[14px] border-2 border-border bg-background px-1.5 md:h-[96px] md:rounded-[16px] md:px-3">
+              <b
+                aria-hidden
+                className={cn(
+                  "absolute -left-2 -top-3 grid h-[30px] w-[30px] place-items-center rounded-full text-[15px] font-black md:-left-2.5 md:-top-3.5 md:h-[34px] md:w-[34px] md:text-[17px]",
+                  i === 0 ? cn(AKZENT, AKZENT_TEXT) : "bg-[hsl(var(--blog-dunkel))] text-white dark:bg-foreground dark:text-background",
+                )}
+              >
+                {i + 1}
+              </b>
+              <span className="flex w-full min-w-0 justify-center">
+                <AnbieterLogo name={k.name} domain={k.domain} gross />
+              </span>
+            </li>
+          ))}
+        </ol>
+        <Ziel ziel={ziel ?? TOP3_ZIEL} mess={mess} className={cn("group", KNOPF_BLAU, "w-full whitespace-normal md:w-auto")}>
+          {knopfText ?? "Zeig mir die Top 3 Depots"}
+          <KnopfPfeil />
         </Ziel>
       </aside>
     );
   }
 
-  if (variante === "hell") {
+  if (fassung === "c6") {
     return (
       <aside
         data-vorlage="aufruf-block"
-        data-variante="hell"
-        className={cn("my-[70px] max-w-[640px] px-5 py-7 md:flex md:items-center md:gap-6 md:py-[34px] md:pl-[30px] md:pr-10", KASTEN)}
+        data-variante="c6"
+        className={cn(rahmen, "relative grid gap-2.5 overflow-hidden rounded-[26px] px-5 pb-7 pt-7 text-[hsl(var(--spark-foreground))] md:grid-cols-[minmax(0,1fr)_236px] md:pb-8 md:pl-9 md:pr-[30px] md:pt-[34px]")}
+        style={{ backgroundColor: "hsl(var(--spark))" }}
       >
-        <div className="flex-1">
-          {oberzeile && <p className="text-[14px] font-extrabold uppercase tracking-[0.12em] text-primary">{oberzeile}</p>}
-          <p className={cn(TITEL_SCHRIFT, "mt-1 text-[24px] leading-7 md:text-[30px] md:leading-9")}>{titel}</p>
-          {satz && <p className="mt-2.5 text-[18px] leading-[27px] text-foreground">{satz}</p>}
+        <div>
+          <p className="font-grotesk text-[32px] font-extrabold leading-[1.04] tracking-[-0.035em] md:text-[38px]">{titel ?? "Welches Depot passt zu dir?"}</p>
+          <p className="mt-2.5 text-[17px] font-semibold leading-[26px] md:text-[18px] md:leading-[27px]">
+            {satz ?? "Sag uns, was dir beim Anlegen wichtig ist. Dann siehst du, welches Depot zu dir passt."}
+          </p>
+          <Ziel ziel={ziel ?? MATCH_ZIEL} mess={mess} className={cn("group", KNOPF_BLAU, "mt-5 w-full rounded-full md:w-auto")}>
+            {knopfText ?? "Finde jetzt dein Depot-Match"}
+            <KnopfPfeil />
+          </Ziel>
         </div>
-        <div className="mt-5 md:mt-0 md:text-right">
-          {knopf}
-          {danach && <p className="mt-2 text-[15px] leading-[22px] text-muted-foreground">{danach}</p>}
+        <div aria-hidden className="relative mt-3 h-[236px] md:mt-0 md:h-auto">
+          <div className="absolute right-0 top-1 w-[236px] max-w-full rotate-[3deg] rounded-[18px] bg-white p-3.5 text-neutral-900 shadow-[0_16px_34px_rgb(120_80_0/.28)] md:-right-1.5">
+            <div className="flex items-center gap-2 text-[15px] font-extrabold">
+              <img src={eliasPortrait} alt="" width={30} height={30} className="h-[30px] w-[30px] rounded-full object-cover" />
+              Was ist dir wichtiger?
+            </div>
+            <p className="ml-auto mt-2.5 w-max max-w-full rounded-[14px_14px_4px_14px] bg-primary px-3 py-2 text-[14px] font-extrabold text-white">Möglichst viele Halal-Anlagen</p>
+            <MatchErgebnis punkte={1} className="mt-3 rounded-[12px] bg-[hsl(219_100%_96%)] p-2.5" />
+          </div>
         </div>
       </aside>
     );
   }
 
-  if (variante === "top3") {
-    const drei = topDrei();
-    const namen = namenListe(drei.map((d) => d.anbieter.name));
-    // Die Zeile unter dem Depot: dieselben Daten wie im Depot-Vergleich und im Depot-Ratgeber (zinsHinweise.ts). Beim Kredit ab Start
-    // (flatex) zählt die Kurzfassung, sonst der Satz zum Zins aufs Guthaben. Fehlt der Hinweis, bleibt die Zeile weg.
-    const hinweise = drei.map(({ anbieter }) => kreditKurz("depot", anbieter) ?? zinsHinweis("depot", anbieter));
-    const mitHinweis = hinweise.some(Boolean);
-    return (
-      <aside
-        data-vorlage="aufruf-block"
-        data-variante="top3"
-        aria-label={oberzeile ?? "Unsere Top 3"}
-        className={cn("my-[70px] max-w-[640px] rounded-[12px] border px-[18px] pb-6 pt-[22px] md:px-[34px] md:pb-[34px] md:pt-8", LINIE, KARTE)}
-      >
-        <div className="mb-3 flex justify-end">
-          <Werbung />
-        </div>
-        <ul className={cn("grid gap-3", mitHinweis ? "md:grid-cols-3 md:items-start" : "grid-cols-3")}>
-          {drei.map(({ anbieter, platz }, i) => (
-            <li key={anbieter.id} className={cn(mitHinweis && "flex items-start gap-3 md:block")}>
-              <div className={cn(mitHinweis && "w-[120px] shrink-0 md:w-full")}>
-                <p className={cn("mb-1.5 inline-block rounded-[3px] px-1.5 text-[12px] font-extrabold leading-[18px]", AKZENT, AKZENT_TEXT)}>Platz {platz}</p>
-                <a
-                  href={anbieter.link}
-                  rel="sponsored nofollow"
-                  aria-label={`${anbieter.name}, Platz ${platz} im Depot-Vergleich, Werbung`}
-                  className="grid h-[54px] place-items-center overflow-hidden rounded-[10px] border border-border bg-background px-2 transition-colors hover:border-foreground md:h-[64px] md:px-4"
-                >
-                  <span className="flex w-full min-w-0 justify-center">
-                    <AnbieterLogo name={anbieter.name} domain={anbieter.domain} gross />
-                  </span>
-                </a>
-              </div>
-              {hinweise[i] && <p className="text-[15px] leading-[22px] text-foreground md:mt-2.5">{hinweise[i]}</p>}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-[22px] text-[14px] font-extrabold uppercase tracking-[0.12em] text-primary">{oberzeile ?? "Unsere Top 3 Depots"}</p>
-        <p className={cn(TITEL_SCHRIFT, "mt-2 text-[24px] leading-[30px] md:text-[28px] md:leading-[34px]")}>{titel ?? namen}</p>
-        {satz && <p className="mt-2 text-[18px] leading-[27px] text-foreground">{satz}</p>}
-        <div className="mt-5">{knopf}</div>
-        {danach && <p className="mt-2.5 text-[15px] leading-[22px] text-foreground">{danach}</p>}
-      </aside>
-    );
-  }
-
+  // c5 (Standard): Base44-Block in Blau.
   return (
     <aside
       data-vorlage="aufruf-block"
-      data-variante="voll"
-      className="relative my-[70px] max-w-[640px] overflow-hidden px-5 py-[30px] text-white md:pb-[46px] md:pl-[34px] md:pr-[50px] md:pt-[46px]"
+      data-variante="c5"
+      className={cn(rahmen, "relative overflow-hidden px-5 py-[30px] text-white md:min-h-[330px] md:pb-[42px] md:pl-[38px] md:pr-[44px] md:pt-[42px]")}
       style={blauMitKorn()}
     >
-      {oberzeile && <p className="text-[16px] font-semibold leading-6 opacity-90">{oberzeile}</p>}
-      <p className="mb-3.5 mt-3 max-w-[520px] text-[30px] font-bold leading-[34px] tracking-[-0.03em] md:text-[44px] md:leading-[48px]">{titel}</p>
-      {satz && <p className="mb-[30px] max-w-[560px] text-[18px] leading-[27px]">{satz}</p>}
-      <Ziel ziel={ziel} className={cn("inline-flex h-[50px] w-full items-center justify-center gap-2.5 rounded-[10px] bg-white px-6 text-[17px] font-extrabold md:w-auto", BLAU_AUF_WEISS)}>
-        {knopfText}
-        <span aria-hidden>→</span>
+      <p className="text-[16px] font-semibold leading-6 opacity-90">{oberzeile ?? "Während du liest"}</p>
+      <p className="mt-2 max-w-[440px] font-grotesk text-[32px] font-bold leading-[1.08] tracking-[-0.035em] md:text-[42px]">
+        {titel ?? `Die Top 3 Depots für Muslime aus ${depotAnzahl}`}
+      </p>
+      <p className="mt-3 max-w-[450px] text-[18px] leading-[27px]">
+        {satz ?? `${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen. Die drei, die für Muslime vorn liegen, siehst du auf einer Seite.`}
+      </p>
+      <Ziel
+        ziel={ziel ?? TOP3_ZIEL}
+        mess={mess}
+        className="group mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-[10px] bg-[hsl(var(--blog-dunkel))] px-6 py-2 text-[17px] font-extrabold text-white transition-colors hover:bg-black md:w-auto"
+      >
+        {knopfText ?? "Zeig mir die Top 3 Depots"}
+        <KnopfPfeil />
       </Ziel>
-      {danach && <p className="mt-3 text-[15px] leading-[22px] opacity-90">{danach}</p>}
       <div
         aria-hidden
-        className={cn("absolute bottom-0 right-0 hidden h-[100px] w-[100px] place-items-center md:grid", AKZENT_TEXT)}
+        className={cn("absolute bottom-0 right-0 hidden h-[118px] w-[118px] place-items-center md:grid", AKZENT_TEXT)}
         style={{ backgroundImage: KORN, backgroundColor: "hsl(var(--blog-akzent))" }}
       >
-        <Balken />
+        <EckPfeil />
+      </div>
+    </aside>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* Autorkasten                                                         */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Autorkasten „Über den Autor“ für die neuen Beiträge (SEO99: am Handy lief die Kurzbeschreibung über 7 Zeilen am Stück). Der Text
+ * kommt unverändert aus `BIO` (bausteine.tsx, eine Quelle auch für das Schema), wird aber an der Stelle vor „Auf Instagram“ in zwei kurze
+ * Absätze geteilt: Wer er ist und was er gemacht hat, dann wo man ihn findet. Am Handy Foto und Name in einer Zeile, Text darunter über
+ * die ganze Breite (15 px). Alte Beiträge (bausteine.tsx, Leasing, Geschäftskonto) bleiben unverändert.
+ * Aufruf: `<AutorKasten />` oder `<AutorKasten className="mt-12 max-w-[760px]" />`
+ */
+export const AutorKasten = ({ className }: { className?: string }) => {
+  const schnitt = BIO.indexOf(" Auf Instagram");
+  const absaetze = schnitt > 0 ? [BIO.slice(0, schnitt), BIO.slice(schnitt + 1)] : [BIO];
+  return (
+    <aside className={cn("mt-16 border border-border p-4 sm:p-5 md:p-6", className)} aria-labelledby="ueber-den-autor" data-vorlage="autorkasten">
+      <Etikett>
+        <span id="ueber-den-autor">Über den Autor</span>
+      </Etikett>
+      <div className="mt-3 sm:flex sm:gap-4">
+        <div className="flex items-center gap-3.5 sm:block">
+          <img src={eliasPortrait} alt="Elias El-Gendy" width={72} height={72} loading="lazy" className="h-14 w-14 shrink-0 object-cover sm:h-[72px] sm:w-[72px]" />
+          <p className="text-[17px] font-semibold text-foreground sm:hidden">
+            <Link to="/ueber-mich" className="hover:text-primary">
+              Elias El-Gendy
+            </Link>
+          </p>
+        </div>
+        <div>
+          <p className="hidden text-[17px] font-semibold text-foreground sm:block">
+            <Link to="/ueber-mich" className="hover:text-primary">
+              Elias El-Gendy
+            </Link>
+          </p>
+          <div className="mt-3 space-y-2 text-[15px] leading-[23px] text-foreground sm:mt-1 sm:text-[16px] sm:leading-[26px]">
+            {absaetze.map((a) => (
+              <p key={a}>{a}</p>
+            ))}
+          </div>
+          <p className="mt-1 flex flex-wrap gap-x-5 text-[15px] [&>a]:inline-flex [&>a]:min-h-[44px] [&>a]:items-center">
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
+              LinkedIn
+            </a>
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
+              Instagram
+            </a>
+            <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
+              YouTube
+            </a>
+          </p>
+        </div>
       </div>
     </aside>
   );
@@ -829,6 +1278,7 @@ export const AufrufBlock = ({
  * Die Überschrift ist bei kurzen Titeln (bis 40 Zeichen) 92 px groß (`clamp(46px, 6.4vw, 92px)`), bei langen kleiner, damit sie nicht
  * über den Block läuft. Ab lg schweben links und rechts die weißen Logo-Kacheln der Top 3 aus der Rangfolge (`kacheln={false}`
  * schaltet sie ab). Gehört unter die Fragen und die Autorbox, nicht in die Textspalte.
+ * Runde 3: der Knopf sendet beim Klick `blog_aufruf_klick` mit Fassung „s1“ und `stelle` (Standard „schluss“); sonst unverändert.
  */
 export const SchlussAufruf = ({
   oberzeile,
@@ -838,6 +1288,7 @@ export const SchlussAufruf = ({
   ziel,
   danach,
   kacheln = true,
+  stelle = "schluss",
 }: {
   oberzeile?: string;
   titel: ReactNode;
@@ -846,6 +1297,8 @@ export const SchlussAufruf = ({
   ziel: string;
   danach?: string;
   kacheln?: boolean;
+  /** Platz für die Klick-Messung (Fassung „s1“). */
+  stelle?: string;
 }) => {
   const drei = kacheln ? topDrei() : [];
   const lang = knotenText(titel).length > 40;
@@ -888,6 +1341,7 @@ export const SchlussAufruf = ({
         {satz && <p className="mx-auto mt-6 max-w-[640px] text-[18px] leading-[27px]">{satz}</p>}
         <Ziel
           ziel={ziel}
+          mess={{ fassung: "s1", platz: stelle }}
           className={cn(
             "inline-flex min-h-[60px] max-w-full items-center gap-3.5 rounded-full bg-white py-2 pl-7 pr-2.5 text-left text-[17px] font-extrabold leading-tight md:text-[19px]",
             satz ? "mt-8" : "mt-[38px]",
@@ -1004,21 +1458,24 @@ export const RuhigeTabelle = ({
 };
 
 /* ------------------------------------------------------------------ */
-/* 7 Bild mit Unterzeile (I1)                                          */
+/* 7 Bild mit Unterzeile (F2, I1)                                      */
 /* ------------------------------------------------------------------ */
 
 /**
- * Bild mit Unterzeile (I1): fester heller Rahmen (Höhe 460 px, Ecken 10 px, am Handy 300 px und randlos), ein kursiver Satz darunter;
- * 24 px Luft davor, 48 px danach (Base44). `alt` und
- * `unterzeile` sind Pflicht. `format`: „quer“ (Bildschirmfoto einer Startseite, volle Breite) oder „hoch“ (App-Bild, 260 px mittig).
- * Fehlt das echte Bild (`src`), gibt der Baustein nichts aus, auch nicht die Unterzeile: ein grauer „Bild folgt“-Kasten wirkt auf der
- * Seite wie ein Fehler. `platzhalter` (die Beschriftung) ist nur ein Schalter für die BausteinProbe und zeigt dort den Platzhalter.
+ * Bild mit Unterzeile. Runde 3 (Elias SEO99-13: „F2 ist das Beste“, „der Browser-Rahmen … ist zu unästhetisch“): Standard für
+ * Startseiten- und Produktseiten-Fotos (`format="quer"`) ist der Rahmen F2 wie Teamtown: randloses Bild im Seitenverhältnis 1600 : 816
+ * (oben angeschnitten), dunkler Rahmen 7 px (am Handy 5 px), Ecken 20 px (am Handy 14 px), weicher Schatten. Kein Browser-Rahmen.
+ * `format="hoch"` (App-Bild) und `rahmen="i1"` behalten den hellen Rahmen I1 (Höhe 460 px, Ecken 10 px, am Handy 300 px randlos).
+ * Darunter ein kursiver Satz; 24 px Luft davor, 48 px danach (Base44). `alt` und `unterzeile` sind Pflicht. Fehlt das echte Bild
+ * (`src`), gibt der Baustein nichts aus; `platzhalter` ist nur ein Schalter für die BausteinProbe.
+ * Aufruf: `<BildMitUnterzeile src="/blog/versus/scalable-capital-startseite.jpg" alt="…" unterzeile="…" breite={1600} hoehe={900} />`
  */
 export const BildMitUnterzeile = ({
   src,
   alt,
   unterzeile,
   format = "quer",
+  rahmen,
   breite,
   hoehe,
   platzhalter,
@@ -1027,43 +1484,121 @@ export const BildMitUnterzeile = ({
   alt: string;
   unterzeile: string;
   format?: "quer" | "hoch";
+  /** „f2“ (Standard bei quer) oder „i1“ (heller Rahmen, Standard bei hoch). */
+  rahmen?: "f2" | "i1";
   breite?: number;
   hoehe?: number;
   platzhalter?: string;
 }) => {
   const hoch = format === "hoch";
+  const art = rahmen ?? (hoch ? "i1" : "f2");
   if (!src && !platzhalter) return null;
+  const ersatz = (
+    <div
+      role="img"
+      aria-label={alt}
+      className={cn("flex flex-col gap-3 rounded-t-[22px] border border-b-0 border-border bg-muted p-5", hoch ? "w-[260px]" : "h-full w-full")}
+    >
+      <span className="h-2 w-2/5 rounded bg-border" />
+      <span className="h-2 w-4/5 rounded bg-border" />
+      <span className="h-2 w-3/5 rounded bg-border" />
+      <span className="mt-auto pb-4 text-center text-[14px] leading-5 text-muted-foreground">Bild folgt: {platzhalter ?? alt}</span>
+    </div>
+  );
   return (
-    <figure data-vorlage="bild-mit-unterzeile" className="mb-12 mt-6 max-w-[760px]">
-      <div className={cn("-mx-4 flex h-[300px] justify-center overflow-hidden border-y bg-card pt-[26px] md:mx-0 md:h-[460px] md:rounded-[10px] md:border md:pt-[30px]", LINIE)}>
-        {platzhalter || !src ? (
-          <div
-            role="img"
-            aria-label={alt}
-            className={cn("flex flex-col gap-3 rounded-t-[22px] border border-b-0 border-border bg-muted p-5", hoch ? "w-[260px]" : "w-full")}
-          >
-            <span className="h-2 w-2/5 rounded bg-border" />
-            <span className="h-2 w-4/5 rounded bg-border" />
-            <span className="h-2 w-3/5 rounded bg-border" />
-            <span className="mt-auto pb-4 text-center text-[14px] leading-5 text-muted-foreground">Bild folgt: {platzhalter ?? alt}</span>
-          </div>
-        ) : (
-          <img
-            src={src}
-            alt={alt}
-            width={breite}
-            height={hoehe}
-            loading="lazy"
-            decoding="async"
-            className={cn(
-              "block h-auto rounded-t-[22px] object-top",
-              hoch ? "w-[260px] shadow-[0_10px_30px_rgb(0_0_0/.15)]" : "w-full",
+    <figure data-vorlage="bild-mit-unterzeile" data-rahmen={art} className="mb-12 mt-6 max-w-[760px]">
+      {art === "f2" ? (
+        <div className="overflow-hidden rounded-[14px] border-[5px] border-[hsl(var(--blog-dunkel))] bg-[hsl(var(--blog-dunkel))] shadow-[0_18px_40px_rgb(0_0_0/.18)] dark:border-white/15 md:rounded-[20px] md:border-[7px]">
+          <div className="aspect-[1600/816] w-full">
+            {platzhalter || !src ? (
+              ersatz
+            ) : (
+              <img src={src} alt={alt} width={breite} height={hoehe} loading="lazy" decoding="async" className="block h-full w-full object-cover object-top" />
             )}
-          />
-        )}
-      </div>
+          </div>
+        </div>
+      ) : (
+        <div className={cn("-mx-4 flex h-[300px] justify-center overflow-hidden border-y bg-card pt-[26px] md:mx-0 md:h-[460px] md:rounded-[10px] md:border md:pt-[30px]", LINIE)}>
+          {platzhalter || !src ? (
+            ersatz
+          ) : (
+            <img
+              src={src}
+              alt={alt}
+              width={breite}
+              height={hoehe}
+              loading="lazy"
+              decoding="async"
+              className={cn("block h-auto rounded-t-[22px] object-top", hoch ? "w-[260px] shadow-[0_10px_30px_rgb(0_0_0/.15)]" : "w-full")}
+            />
+          )}
+        </div>
+      )}
       <figcaption className="mt-3 text-[16px] italic leading-6 text-muted-foreground">{unterzeile}</figcaption>
     </figure>
+  );
+};
+
+/** Eine Startseite im Titelbild T2: Foto, Name und Domain fürs Logo, optional der Bildausschnitt (CSS object-position). */
+export type StartseitenBild = { src: string; name: string; domain?: string; ausschnitt?: string };
+
+/**
+ * Titelbild T2 für den Versus (Elias SEO99-13: „Ich finde T2 gut. T2 ist das Beste. Naja, aber es muss irgendwie auch für Muslime
+ * sichtbar sein“): drei Startseiten-Fotos nebeneinander (dunkler Verlauf unten, weiße Trennlinien 3 px), je eine weiße Logo-Kachel
+ * unten, dazwischen goldene Kreise mit „vs“ (Instrument Serif kursiv). Oben ein goldenes Band `muslimBezug`, das der Beitrag füllt,
+ * zum Beispiel „Für Muslime verglichen: Halal ETFs, Sukuk, Zinsen“. Seitenverhältnis 705 : 421 wie das Bild im Kopf.
+ * Aufruf: `<BeitragsKopf bild={<TitelbildStartseiten bilder={[{ src, name, domain }, …]} muslimBezug="…" alt="…" />} … />`
+ */
+export const TitelbildStartseiten = ({
+  bilder,
+  muslimBezug,
+  trenner = "vs",
+  alt,
+}: {
+  bilder: StartseitenBild[];
+  /** Sichtbare Stelle für den Muslim-Bezug, ein kurzer Satz im goldenen Band oben. */
+  muslimBezug?: ReactNode;
+  trenner?: string;
+  alt: string;
+}) => {
+  const drei = bilder.slice(0, 3);
+  return (
+    <div role="img" aria-label={alt} data-vorlage="titelbild-startseiten" className="relative aspect-[705/421] w-full overflow-hidden bg-[hsl(var(--blog-tief))]">
+      <div aria-hidden className="absolute inset-0 grid" style={{ gridTemplateColumns: `repeat(${Math.max(1, drei.length)}, minmax(0, 1fr))` }}>
+        {drei.map((b, i) => (
+          <div key={`${b.name}-${i}`} className={cn("relative overflow-hidden", i > 0 && "border-l-[3px] border-white")}>
+            <img src={b.src} alt="" loading="eager" decoding="async" className="absolute inset-0 h-full w-full object-cover saturate-[.9]" style={{ objectPosition: b.ausschnitt ?? "30% top" }} />
+            <span className="absolute inset-0 bg-[linear-gradient(180deg,hsl(222_60%_14%/0)_35%,hsl(222_60%_14%/.85))]" />
+            <span className="absolute bottom-[9%] left-1/2 z-[2] grid h-[17%] w-[80%] max-w-[160px] -translate-x-1/2 place-items-center overflow-hidden rounded-[10px] bg-white px-[6%] shadow-[0_10px_30px_rgb(0_0_0/.18)] md:rounded-[14px]">
+              <span className="flex w-full min-w-0 justify-center [&_img]:max-h-[26px] md:[&_img]:max-h-none">
+                <AnbieterLogo name={b.name} domain={b.domain} gross />
+              </span>
+            </span>
+          </div>
+        ))}
+      </div>
+      {trenner &&
+        drei.slice(1).map((b, i) => (
+          <span
+            key={`vs-${b.name}`}
+            aria-hidden
+            className="absolute top-1/2 z-[3] grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full font-['Instrument_Serif',Georgia,serif] text-[19px] italic shadow-[0_6px_18px_rgb(0_0_0/.35)] md:h-14 md:w-14 md:text-[30px]"
+            style={{ left: `${((i + 1) * 100) / drei.length}%`, backgroundColor: "hsl(var(--spark))", color: "hsl(var(--spark-foreground))" }}
+          >
+            {trenner}
+          </span>
+        ))}
+      {muslimBezug && (
+        <p
+          aria-hidden
+          data-vorlage="muslim-bezug"
+          className="absolute inset-x-0 top-0 z-[4] px-3 py-1.5 text-center text-[12px] font-extrabold leading-[18px] md:py-2.5 md:text-[15px] md:leading-[20px]"
+          style={{ backgroundColor: "hsl(var(--spark))", color: "hsl(var(--spark-foreground))" }}
+        >
+          {muslimBezug}
+        </p>
+      )}
+    </div>
   );
 };
 
@@ -1102,7 +1637,7 @@ export const FragenOffen = ({ fragen }: { fragen: Frage[] }) => (
   <div data-vorlage="fragen-offen" className="max-w-[760px]">
     {fragen.map((f) => (
       <div key={f.frage} className="mt-8 first:mt-0">
-        <h3 className="text-[22px] font-bold leading-[30px] text-foreground">{f.frage}</h3>
+        <h3 className={cn(TITEL_SCHRIFT, "text-[22px] leading-[30px] tracking-[-0.03em]")}>{f.frage}</h3>
         <div className={cn("mt-3 space-y-6 text-[18px] leading-[30px]", TEXT_FARBE)}>
           {absaetzeVon(f.antwort).map((a, i) => (
             <p key={i}>

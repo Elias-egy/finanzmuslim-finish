@@ -1,12 +1,9 @@
 import { type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
-import eliasPortrait from "@/assets/elias-autor.webp";
 import {
   BIO,
-  Etikett,
   INSTAGRAM,
-  LINKEDIN,
   LINKEDIN_FIRMA,
   PROFILE,
   SITE,
@@ -16,6 +13,7 @@ import {
 } from "@/components/blog/bausteine";
 import {
   AufrufBlock,
+  AutorKasten,
   BeitragsKopf,
   BeitragsRahmen,
   BildMitUnterzeile,
@@ -28,7 +26,9 @@ import {
   InhaltLinks,
   RuhigeTabelle,
   SchlussAufruf,
-  TitelbildBlau,
+  TOP3_ZIEL,
+  TitelbildStartseiten,
+  brotkrumenSchema,
   faqSchema,
   type Eintrag,
   type Frage,
@@ -61,6 +61,33 @@ import { DERIVATE, KREDIT_MARGIN, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
  * Kein Doppel (Kannibalisierung): „trade republic alternative“ gehört /blog/trade-republic-alternative, „depot vergleich“ gehört /vergleich/depot,
  * „ist scalable capital halal“ steht in den Fragen des Depot-Vergleichs; „s broker vs trade republic“ steht nur im Fließtext, nie als Überschrift.
  * Partnerlinks: Scalable Capital und S Broker über ihren /out-Link aus den Daten; Trade Republic hat kein Partnerprogramm und führt in den Vergleich.
+ *
+ * Runde 3 nach Elias' Wahl SEO99-13 (Vault raw/2026-12-02-elias-seo99-13-…md): „erstmal der Titel ganz anders, ne? Wie zum Beispiel jetzt bei
+ * Base versus Lovable versus Site, tested and compared oder sowas“. zite: „Base44 vs Lovable vs Zite: Tested and Compared (2026)“. Muster: die
+ * drei Namen, ein kurzer Zusatz, was der Leser bekommt, das Jahr in Klammern. „Getestet“ steht nirgends, weil Elias bei S Broker kein Konto hat.
+ * Titel-Fassungen (Elias entscheidet; Regelbuch seo-und-blog „Nie“, 03.11.: „Titel nie mit Doppelpunkt“):
+ *   T-a mit Doppelpunkt wie zite: „Scalable Capital vs Trade Republic vs S Broker: Halal ETFs und Zinsen im Vergleich (2026)“
+ *   T-b ohne Doppelpunkt (gesetzt): „Scalable Capital vs Trade Republic vs S Broker im Halal-Vergleich (2026)“
+ *   T-c ohne Doppelpunkt: „Scalable Capital vs Trade Republic vs S Broker nach Halal ETFs und Zinsen verglichen (2026)“
+ * Title-Tag: „Scalable Capital vs Trade Republic vs S Broker (2026)“ (53 Zeichen), dieselben Anfangswörter wie die H1, Hauptwort vorn, ohne
+ * „für Muslime“ (Muslime passiv, h3-versus-woerter Abschnitt 5 Zeile 2).
+ *
+ * Für Muslime sichtbar im ersten Bildschirm („es muss irgendwie auch für Muslime sichtbar sein … das Thema ist zu wenig Islam“):
+ *   M-a (gesetzt): Rubrik und Pfad „Halal-Depot-Vergleich“ (verlinkt auf /vergleich/depot), H1-Zusatz „im Halal-Vergleich“, goldenes Band im
+ *          Titelbild „Für Muslime: alle drei ohne Zinsen nutzbar“.
+ *   M-b: Rubrik „Depots für Muslime“, Marke im Titelbild „Wo gibt es deine Halal ETFs?“.
+ *   M-c: Rubrik „Halal investieren“, Marke im Titelbild „Halal ETFs und Zinsen im Vergleich“.
+ * M-a gewinnt, weil jede Zeile etwas aus unseren Daten sagt (alleOhneZinsen, Auszeichnung „Bestes Halal-Depot“ des Depot-Vergleichs) und die
+ * Rubrik dasselbe Wort trägt wie unser Vergleich; ein eigenes Halal-Urteil über ein Depot steht in keiner.
+ *
+ * Einstieg direkt unter dem ersten Bildschirm (zite: 71 Wörter mit der Antwort; goodtaco: eine Unterzeile), die Frage so, wie ein Muslim sie hat:
+ *   E-a (gesetzt): „Welches der drei Depots kannst du ohne Zinsen nutzen, und wo bekommst du deine Halal ETFs? Ohne Zinsen geht es bei allen drei.
+ *          Die meisten Halal ETFs hat S Broker mit 11 von 12, unter den zwei Apps liegt Scalable Capital vorn.“ (Zahlen aus den Daten)
+ *   E-b: „Als Muslim willst du von deinem Depot zwei Dinge: Dein Geld liegt ohne Zinsen, und du bekommst dort deine Halal ETFs. Beides geht bei
+ *          allen drei, nur die Auswahl ist verschieden.“
+ *   E-c: „Scalable Capital oder Trade Republic? Für dich als Muslim zählt zuerst, ob dein Geld ohne Zinsen liegt und wo du deine Halal ETFs
+ *          kaufst. S Broker kommt als dritte Wahl dazu.“
+ * E-a gewinnt, weil es die Frage stellt und gleich beantwortet wie zite.
  */
 
 const PFAD = "/blog/scalable-capital-vs-trade-republic";
@@ -155,6 +182,8 @@ export const DATEN_AUSSAGEN = {
   nurScAlleSukuk: scS.x === scS.y && trS.x < trS.y && sbS.x < sbS.y,
   /** „Beide laufen jeden Monat, …“ (Scalable Capital und S Broker) */
   scSbGleicherRhythmus: sc.werte.intervalle === sb.werte.intervalle,
+  /** Einstieg „Die meisten Halal ETFs hat S Broker“ */
+  sbMeisteEtfs: sbE.x > scE.x && sbE.x > trE.x,
   /** „steht S Broker auf Platz 1 … Auszeichnung Bestes Halal-Depot“ (wie auf /vergleich/depot) */
   sbSieger,
 };
@@ -163,6 +192,15 @@ const zinsSc = zinsHinweis("depot", sc) ?? "";
 const zinsTr = zinsHinweis("depot", tr) ?? "";
 const zinsSb = zinsHinweis("depot", sb) ?? "";
 const zinsScName = zinsSc.replace(/^Dein Guthaben (.*) hat 0 % Zinsen/, "Bei Scalable Capital hat dein Guthaben $1 0 % Zinsen");
+
+/** Einstieg unter dem ersten Bildschirm (Fassung E-a): die Frage des Muslims, dann die Antwort aus den Daten. */
+const EINSTIEG = [
+  "Welches der drei Depots kannst du ohne Zinsen nutzen, und wo bekommst du deine Halal ETFs?",
+  `Ohne Zinsen geht es bei allen drei. Die meisten Halal ETFs hat S Broker mit ${zahl(sbE)}, unter den zwei Apps liegt Scalable Capital vorn.`,
+];
+
+/** Goldenes Band im Titelbild T2 (Fassung M-a); „alle drei ohne Zinsen“ nur, solange die Daten es tragen. */
+const BILD_MARKE = DATEN_AUSSAGEN.alleOhneZinsen ? "Für Muslime: alle drei ohne Zinsen nutzbar" : "Für Muslime verglichen";
 
 const ANDERE_DEPOTS = depotAnzahl - 3;
 const ANKER_DEPOT = ANKER_VERGLEICH["/vergleich/depot"];
@@ -188,8 +226,18 @@ const STARTSEITE = {
 const BILD_BREITE = 1600;
 const BILD_HOEHE = 816;
 
-/* Titel, Meta, Adresse */
-export const TITEL = "Scalable Capital vs Trade Republic vs S Broker 2026";
+/* Titel, Meta, Adresse (Fassungen oben im Kopfkommentar) */
+const NAMEN = "Scalable Capital vs Trade Republic vs S Broker";
+/** Sichtbare Überschrift (H1), Fassung T-b. */
+export const H1_TITEL = `${NAMEN} im Halal-Vergleich (2026)`;
+/** Die H1 auf der Seite: „Halal-Vergleich“ mit festem Bindestrich, damit die Zeile nicht nach „Halal-“ bricht. */
+const H1_SICHTBAR = H1_TITEL.replace("Halal-Vergleich", "Halal\u2011Vergleich");
+/** Title-Tag unter 60 Zeichen, dieselben Anfangswörter wie die H1. */
+export const TITEL = `${NAMEN} (2026)`;
+/** Rubrik in Pfad und Marke (Fassung M-a). */
+export const RUBRIK = "Halal-Depot-Vergleich";
+/** Link der Rubrik im Pfad: der Vergleich, nach dem die Rubrik heißt. */
+const RUBRIK_ZIEL = "/vergleich/depot";
 export const META = `Scalable Capital oder Trade Republic? Halal ETFs, Order, Sparplan und Zinsen im Vergleich 2026, dazu S Broker als dritte Wahl mit ${zahl(sbE)} Halal ETFs.`;
 
 /** Inhaltsverzeichnis mit den vollen Überschriften (Elias SEO99-11: „da stehen echte Sachen“); die drei Anbieter eingerückt wie bei zite. */
@@ -280,7 +328,7 @@ const graph = () => ({
     {
       "@type": "BlogPosting",
       "@id": `${URL_VOLL}#beitrag`,
-      headline: TITEL,
+      headline: H1_TITEL,
       description: META,
       mainEntityOfPage: URL_VOLL,
       url: URL_VOLL,
@@ -293,14 +341,7 @@ const graph = () => ({
       image: `${SITE}/og/blog--scalable-capital-vs-trade-republic.jpg`,
     },
     faqSchema(FRAGEN, URL_VOLL),
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Start", item: SITE },
-        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
-        { "@type": "ListItem", position: 3, name: TITEL, item: URL_VOLL },
-      ],
-    },
+    brotkrumenSchema({ rubrik: RUBRIK, rubrikZiel: RUBRIK_ZIEL, titel: H1_TITEL, url: URL_VOLL }),
     {
       "@type": "Person",
       "@id": `${SITE}/ueber-mich#elias`,
@@ -354,9 +395,9 @@ const AnbieterLink = ({ href, partner, children }: { href: string; partner?: boo
   );
 };
 
-/** Foto der Startseite eines Anbieters (alle drei im selben Zuschnitt). */
+/** Foto der Startseite eines Anbieters im Rahmen F2 (Elias SEO99-13: „F2 ist das Beste“), alle drei im selben Zuschnitt. */
 const Startseite = ({ bild }: { bild: (typeof STARTSEITE)[keyof typeof STARTSEITE] }) => (
-  <BildMitUnterzeile format="quer" src={bild.src} breite={BILD_BREITE} hoehe={BILD_HOEHE} alt={bild.alt} unterzeile={bild.unterzeile} />
+  <BildMitUnterzeile format="quer" rahmen="f2" src={bild.src} breite={BILD_BREITE} hoehe={BILD_HOEHE} alt={bild.alt} unterzeile={bild.unterzeile} />
 );
 
 /* ------------------------------------------------------------------ */
@@ -364,7 +405,12 @@ const Startseite = ({ bild }: { bild: (typeof STARTSEITE)[keyof typeof STARTSEIT
 /* ------------------------------------------------------------------ */
 
 const ScalableVsTradeRepublic = () => {
-  const logos = [sc, tr, sb].map((a) => ({ name: a.name, domain: a.domain }));
+  const startseiten = [
+    // Ausschnitte wie T2 in der Werkstatt: Überschrift und Gesicht in der Mitte jeder Spalte.
+    { src: STARTSEITE.sc.src, name: sc.name, domain: sc.domain, ausschnitt: "54% top" },
+    { src: STARTSEITE.tr.src, name: tr.name, domain: tr.domain, ausschnitt: "48% top" },
+    { src: STARTSEITE.sb.src, name: sb.name, domain: sb.domain, ausschnitt: "64% bottom" },
+  ];
 
   return (
     <main className="bg-background">
@@ -373,21 +419,27 @@ const ScalableVsTradeRepublic = () => {
         kopf={
           <BeitragsKopf
             variante="bild-rechts"
-            rubrik="Depot"
-            titel={TITEL}
-            untertitel="Wo du als Muslim deine Halal ETFs bekommst und wie du bei allen drei Depots die Zinsen auslässt."
-            bild={<TitelbildBlau zeilen={logos} trenner="vs" alt="Logos von Scalable Capital, Trade Republic und S Broker im Vergleich" />}
+            rubrik={RUBRIK}
+            rubrikZiel={RUBRIK_ZIEL}
+            titel={H1_SICHTBAR}
+            bild={
+              <TitelbildStartseiten
+                bilder={startseiten}
+                muslimBezug={BILD_MARKE}
+                alt={`Die Startseiten von Scalable Capital, Trade Republic und S Broker nebeneinander, darüber das Band „${BILD_MARKE}“`}
+              />
+            }
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}
             url={URL_VOLL}
           />
         }
         leiste={
-          <InhaltLinks
-            eintraege={EINTRAEGE}
-            aufruf={{ titel: `Die Top 3 Halal-Depots aus\u00a0${depotAnzahl}`, knopfText: "Top 3 Depots ansehen", ziel: "/vergleich/depot" }}
-          />
+          <InhaltLinks eintraege={EINTRAEGE} karte="r2" />
         }
+        einstieg={EINSTIEG.map((satz) => (
+          <p key={satz}>{satz}</p>
+        ))}
         schluss={
           <>
             <SchlussAufruf
@@ -400,10 +452,9 @@ const ScalableVsTradeRepublic = () => {
                   Top 3 Depots{"\u00a0"}an
                 </>
               }
-              satz={`Im Depot-Vergleich siehst du bei allen ${depotAnzahl} Depots, ob du sie ohne Zinsen nutzen kannst und wie viele Halal ETFs du dort kaufst. Die drei, die vorn liegen, stehen ganz oben.`}
-              knopfText="Top 3 Depots ansehen"
-              ziel="/vergleich/depot"
-              danach="Öffnet unseren Depot-Vergleich."
+              satz={`Aus den ${depotAnzahl} Depots in unserem Vergleich zeigen wir dir die drei, die vorn liegen.`}
+              knopfText="Unsere Top 3 Depots ansehen"
+              ziel={TOP3_ZIEL}
             />
             <footer className="mx-auto mt-8 max-w-[720px] xl:ml-[390px] xl:mr-0">
               <p className="text-[15px] leading-relaxed text-foreground/80">
@@ -437,21 +488,6 @@ const ScalableVsTradeRepublic = () => {
             </>,
           ]}
         />
-
-        <Fliesstext>
-          <p>
-            Scalable Capital passt besser, wenn du viele Halal ETFs und alle {scS.y} Sukuk willst. Trade Republic passt besser, wenn du jede Woche sparen
-            willst. Die meisten Halal ETFs hat S Broker.
-          </p>
-          <p>
-            Als Muslim schaust du bei einem Depot zuerst auf zwei Dinge. Liegt dein Geld dort ohne Zinsen, und kannst du deine Halal ETFs kaufen? Danach
-            kommen die Kosten.
-          </p>
-          <p>
-            Ich habe Konten bei Scalable Capital und Trade Republic. Alle drei habe ich nach denselben Punkten verglichen wie die {depotAnzahl} Depots in
-            unserem Depot-Vergleich.
-          </p>
-        </Fliesstext>
 
         <section>
           <H2 id="ueberblick">Scalable Capital, Trade Republic und S Broker auf einen Blick</H2>
@@ -497,6 +533,10 @@ const ScalableVsTradeRepublic = () => {
             </p>
             <p>
               <strong>Nimm S Broker, wenn</strong> du {sbE.x} der {sbE.y} Halal ETFs in einem Depot willst, auch die vier HSBC Islamic ETFs.
+            </p>
+            <p>
+              Ich habe Konten bei Scalable Capital und Trade Republic. Alle drei habe ich nach denselben Punkten verglichen wie die {depotAnzahl} Depots in
+              unserem Depot-Vergleich.
             </p>
             <p>
               Die Zahlen kommen aus unserem Depot-Vergleich. Die Halal ETFs und Fonds haben wir je Depot beim Anbieter nachgesehen, im September und November
@@ -569,15 +609,8 @@ const ScalableVsTradeRepublic = () => {
           </AnbieterLink>
         </section>
 
-        <AufrufBlock
-          variante="voll"
-          oberzeile="Das beste Depot für Muslime"
-          titel={`Die Top 3 Halal-Depots aus\u00a0${depotAnzahl}`}
-          satz={`${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen. Welche drei davon vorn liegen und wie viele Halal ETFs du dort kaufst, siehst du im Depot-Vergleich.`}
-          knopfText="Top 3 Depots ansehen"
-          ziel="/vergleich/depot"
-          danach="Öffnet unseren Depot-Vergleich."
-        />
+        {/* Fassung C5 (Elias SEO99-13), Texte und Ziel (Top-3-Seite) aus dem Baustein. */}
+        <AufrufBlock variante="c5" />
 
         <section>
           <H2 id="unterschiede">Wo unterscheiden sich die drei für dich als Muslim?</H2>
@@ -722,33 +755,7 @@ const ScalableVsTradeRepublic = () => {
           <FragenOffen fragen={FRAGEN} />
         </section>
 
-        <aside className="mt-16 border border-border p-5 md:p-6" aria-labelledby="ueber-den-autor">
-          <Etikett>
-            <span id="ueber-den-autor">Über den Autor</span>
-          </Etikett>
-          <div className="mt-3 flex flex-col gap-4 sm:flex-row">
-            <img src={eliasPortrait} alt="Elias El-Gendy" width={72} height={72} loading="lazy" className="h-[72px] w-[72px] shrink-0 object-cover" />
-            <div>
-              <p className="text-[17px] font-semibold text-foreground">
-                <Link to="/ueber-mich" className="hover:text-primary">
-                  Elias El-Gendy
-                </Link>
-              </p>
-              <p className="mt-1 text-[15px] leading-relaxed text-foreground/75">{BIO}</p>
-              <p className="mt-1 flex flex-wrap gap-x-5 text-[15px] [&>a]:inline-flex [&>a]:min-h-[44px] [&>a]:items-center">
-                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-                  LinkedIn
-                </a>
-                <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-                  Instagram
-                </a>
-                <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-                  YouTube
-                </a>
-              </p>
-            </div>
-          </div>
-        </aside>
+        <AutorKasten />
 
         <aside className="mt-10" aria-labelledby="passt-dazu">
           <p id="passt-dazu" className="font-titel text-[22px] text-foreground">

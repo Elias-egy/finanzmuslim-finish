@@ -5,6 +5,7 @@ import HalalEtf from "./blog/HalalEtf";
 import { anker, etfListe, kaufbarBei, sparplanAnzahl } from "@/data/halalEtfListe";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { depotOhneZinsen } from "@/data/depotRatgeber";
+import { TOP3_ZIEL } from "@/components/blog/bausteine2";
 
 // SEO81 (25.11.2026): Fließtext und Tabelle von /blog/halal-etf nannten verschiedene Depotzahlen (Text 27, Tabelle 34).
 // Der Text rechnet jetzt aus denselben Quellen wie Karte und Tabelle; dieser Test hält das fest.
@@ -112,8 +113,9 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(knoten.embedUrl).toBe("https://www.youtube.com/embed/uO0ZnlaFolw");
   });
 
-  // Prüfer Muster 3 (02.12.2026): neue Halal-Sätze S4, S5 gestrichen, keine grauen Platzhalter, Bilder mit Quelle und Datum,
-  // Fragen in zwei kurzen Absätzen, Rechner vor der Liste und Werbung danach, Werbe-Satz im Fuß.
+  // Prüfer Muster 3 (02.12.2026): neue Halal-Sätze S4, S5 gestrichen, keine grauen Platzhalter, Bilder mit Quelle und Stand,
+  // Fragen in zwei kurzen Absätzen, Rechner vor der Liste und Werbung danach. Seit SEO99-13: Aufruf ohne Zeile „Öffnet …“, Ziel ist die
+  // Top-3-Seite, darum kein Partnerlink und kein Werbe-Satz mehr im Beitrag.
   it("hält die Berichtigungen aus dem Prüfbericht Muster 3 fest", () => {
     const c = zeige();
     const text = c.textContent ?? "";
@@ -122,16 +124,17 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(text).not.toContain("Bild folgt");
     for (const bild of c.querySelectorAll('[data-vorlage="bild-mit-unterzeile"]')) {
       expect(bild.querySelector("img")?.getAttribute("src")).toMatch(/^\/blog\/halal-etf\/.+\.jpg$/);
-      expect(bild.querySelector("figcaption")?.textContent).toMatch(/Produktseite bei .+, aufgenommen am 02\.12\.2026\./);
+      expect(bild.querySelector("figcaption")?.textContent).toMatch(/^.+ auf (iShares|justETF), Stand Dezember 2026$/);
     }
     for (const frage of c.querySelectorAll('[data-vorlage="fragen-offen"] > div')) expect(frage.querySelectorAll("p").length).toBe(2);
     const ids = [...c.querySelectorAll("h2[id]")].map((h) => h.id);
     expect(ids.indexOf("rechner")).toBeLessThan(ids.indexOf("die-besten-halal-etfs"));
     const aufruf = c.querySelector('[data-vorlage="aufruf-block"]')!;
     expect(c.querySelector("h2#rechner")!.compareDocumentPosition(aufruf) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(aufruf.textContent).toContain("Öffnet unseren Depot-Vergleich.");
+    expect(aufruf.textContent).not.toContain("Öffnet unseren");
+    expect(aufruf.querySelector("a")?.getAttribute("href")).toBe(TOP3_ZIEL);
     expect(c.querySelectorAll('[data-aufruf="eintrag-depot-vergleich"]').length).toBe(etfListe.length);
-    expect(text).toContain("* Werbung: Eröffnest du über meinen Link ein Depot, bekomme ich eine Provision, ohne Mehrkosten für dich.");
+    expect(c.querySelectorAll('a[href^="/out/"]').length).toBe(0);
   });
 
   // Elias SEO99-11 (02.12.2026): Einträge wie Base44 („01. Base44“, „Best for“ in der TL;DR-Liste), Google-Kasten weit oben,
@@ -160,8 +163,14 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(aufruf).toContain(`Top 3 aus ${depotAnzeige.length} Depots für Muslime`);
     expect(aufruf).toContain("Die besten Depots für deine Halal ETFs");
     expect(aufruf).toContain(`${depotOhneZinsen} der ${depotAnzeige.length} Depots kannst du ohne Zinsen nutzen.`);
-    expect(aufruf).toContain("Top 3 Depots ansehen");
-    // Alle Bilder im selben Zuschnitt 16:9.
+    expect(aufruf).toContain("Zeig mir die Top 3 Depots für Muslime");
+    // Jeder ETF mit echtem, unverändertem Bild, alle im selben Zuschnitt 16:9 (Elias SEO99-13: „die Bilder müssen echte Screenshots
+    // sein“). Ausnahme Platz 5 (IE000X9FTI22): Bild offen, bis der Hinweis zur Vertriebszulassung bei justETF geklärt ist.
+    etfListe.forEach((e) => {
+      const bild = c.querySelector(`article#${anker(e)} [data-vorlage="bild-mit-unterzeile"] img`);
+      if (e.isin === "IE000X9FTI22") expect(bild, `Platz ${e.platz}`).toBeNull();
+      else expect(bild, `Platz ${e.platz}`).not.toBeNull();
+    });
     for (const img of c.querySelectorAll('[data-vorlage="bild-mit-unterzeile"] img')) {
       expect(img.getAttribute("width")).toBe("1280");
       expect(img.getAttribute("height")).toBe("720");

@@ -16,7 +16,10 @@ import {
   RuhigeTabelle,
   SchlussAufruf,
   SchrittKopf,
+  SeitenKarte,
+  TOP3_ZIEL,
   TitelbildBlau,
+  TitelbildStartseiten,
   faqSchema,
   topDrei,
   type Eintrag,
@@ -28,6 +31,8 @@ import { anzahl, depotReihe } from "@/data/depotRatgeber";
  * Probeseite der neuen Blog-Bausteine (SEO99, noindex, nicht in der Sitemap): jeder Baustein aus bausteine2.tsx einmal mit echtem
  * Beispieltext, damit man Maße und Verhalten bei 1440 und 390 px prüfen kann. Kein Beitrag, keine Halal-Aussage; Zahlen der Tabelle
  * und die Logos kommen aus der Rangfolge des Depot-Vergleichs.
+ * Runde 3 (Elias SEO99-13): Kopf mit Titelbild T2 und Muslim-Band, Einstieg neben dem Inhaltsverzeichnis, Ring P2, Karte R2 in der
+ * Leiste und R1 zum Vergleich, die vier Aufrufe C1, C3, C5, C6, Foto-Rahmen F2.
  */
 
 const PFAD = "/blog/baustein-probe";
@@ -72,6 +77,13 @@ const FRAGEN: Frage[] = [
   },
 ];
 
+/** Die drei Startseiten-Fotos aus dem Versus (public/blog/versus), für T2 und F2. */
+const STARTSEITEN = [
+  { src: "/blog/versus/scalable-capital-startseite.jpg", name: "Scalable Capital", domain: "scalable.capital", ausschnitt: "54% 0" },
+  { src: "/blog/versus/trade-republic-startseite.jpg", name: "Trade Republic", domain: "traderepublic.com", ausschnitt: "48% 0" },
+  { src: "/blog/versus/s-broker-startseite.jpg", name: "S Broker", domain: "sbroker.de", ausschnitt: "64% 100%" },
+];
+
 const Marker = ({ children }: { children: string }) => <Etikett className="mb-3 mt-16 text-primary">{children}</Etikett>;
 
 const BausteinProbe = () => {
@@ -99,9 +111,16 @@ const BausteinProbe = () => {
         kopf={
           <BeitragsKopf
             variante="bild-rechts"
-            rubrik="Depot"
+            rubrik="Vergleich"
+            rubrikZiel="/vergleich/depot"
             titel="Trade Republic Depotübertrag 2026"
-            bild={<TitelbildBlau zeilen={drei.map((d) => ({ name: d.anbieter.name, domain: d.anbieter.domain }))} alt="Logos der drei vorderen Depots im Vergleich" />}
+            bild={
+              <TitelbildStartseiten
+                bilder={STARTSEITEN}
+                muslimBezug="Für Muslime verglichen: Halal ETFs, Sukuk und Zinsen"
+                alt="Startseiten von Scalable Capital, Trade Republic und S Broker nebeneinander"
+              />
+            }
             veroeffentlicht={DATUM}
             aktualisiert={DATUM}
             lesezeit={6}
@@ -110,10 +129,13 @@ const BausteinProbe = () => {
           />
         }
         leiste={
-          <InhaltLinks
-            eintraege={EINTRAEGE}
-            aufruf={{ titel: "Unsere Top 3 Depots im Vergleich", knopfText: "Top 3 Depots ansehen", ziel: "/vergleich/depot" }}
-          />
+          <InhaltLinks eintraege={EINTRAEGE} karte="r2" />
+        }
+        einstieg={
+          <p>
+            Beim Depotübertrag ziehen deine Wertpapiere zu einem neuen Anbieter um, ohne dass du verkaufst. Hier siehst du, wie das in drei
+            Schritten geht.
+          </p>
         }
         schluss={
           <>
@@ -129,12 +151,15 @@ const BausteinProbe = () => {
               }
               satz="Im Depot-Vergleich siehst du, welche Depots vorn liegen."
               knopfText="Top 3 Depots ansehen"
-              ziel="/vergleich/depot"
-              danach="Öffnet unseren Depot-Vergleich."
+              ziel={TOP3_ZIEL}
             />
           </>
         }
       >
+        <Etikett className="mb-6 text-primary">Baustein: SeitenKarte R1 (Match) neben R2 (oben links in der Leiste)</Etikett>
+        <div className="mb-14 max-w-[300px] p-2.5">
+          <SeitenKarte fassung="r1" platz="probe" />
+        </div>
         <Etikett className="mb-6 text-primary">Baustein: TitelbildBlau, die drei Aufrufe (Versus mit drei Logos in einer Reihe oben im Kopf, hier Anleitung und Bestenliste)</Etikett>
         <div className="mb-6 grid max-w-[760px] gap-4 sm:grid-cols-2">
           <TitelbildBlau zeilen={["Trade Republic", "neues Depot"]} trenner="→" alt="Anleitung: von Trade Republic zum neuen Depot" />
@@ -173,16 +198,8 @@ const BausteinProbe = () => {
           </p>
         </Fliesstext>
 
-        <Marker>Baustein: AufrufBlock voll (A1)</Marker>
-        <AufrufBlock
-          variante="voll"
-          oberzeile="Während du liest"
-          titel="Unsere Top 3 Depots im Vergleich"
-          satz="Auf einer Seite: welche Depots die meisten Halal-ETFs haben und wo dein Guthaben keine Zinsen bringt."
-          knopfText="Top 3 Depots ansehen"
-          ziel="/vergleich/depot"
-          danach="Öffnet unseren Depot-Vergleich."
-        />
+        <Marker>Baustein: AufrufBlock c5 (Base44-Block in Blau, führt zur Top-3-Seite)</Marker>
+        <AufrufBlock variante="c5" stelle="probe-c5" />
 
         <section>
           <Marker>Baustein: RuhigeTabelle (B1), der Dritte hervorgehoben</Marker>
@@ -214,34 +231,14 @@ const BausteinProbe = () => {
           </Fliesstext>
         </section>
 
-        <Marker>Baustein: AufrufBlock top3 (A3), Oberzeile und Titel frei, „Werbung“ bleibt</Marker>
-        <AufrufBlock
-          variante="top3"
-          oberzeile="Unsere Top 3 Depots"
-          titel="Die vorderen drei aus unserem Depot-Vergleich für Muslime"
-          satz="Diese drei stehen in unserem Depot-Vergleich ganz vorn."
-          knopfText="Top 3 Depots ansehen"
-          ziel="/vergleich/depot"
-          danach="Öffnet unseren Depot-Vergleich."
-        />
+        <Marker>Baustein: AufrufBlock c3 (Top 3 mit Logos der Top-3-Seite)</Marker>
+        <AufrufBlock variante="c3" stelle="probe-c3" />
 
-        <Marker>Baustein: AufrufBlock hell (A2) und zeile (A4)</Marker>
-        <AufrufBlock
-          variante="hell"
-          oberzeile="Depot-Vergleich"
-          titel="Alle Depots für Muslime auf einer Seite"
-          satz="Halal-ETFs, Sukuk, Kosten und Zinsen aufs Guthaben, für jedes Depot nebeneinander."
-          knopfText="Zum Depot-Vergleich"
-          ziel="/vergleich/depot"
-          danach="Öffnet die Seite mit allen Depots."
-        />
-        <AufrufBlock
-          variante="zeile"
-          titel="Du willst die Depots nebeneinander sehen?"
-          danach="Öffnet unseren Depot-Vergleich."
-          knopfText="Top 3 Depots ansehen"
-          ziel="/vergleich/depot"
-        />
+        <Marker>Baustein: AufrufBlock c1 (dunkel, Match als Bild, abgespeckt)</Marker>
+        <AufrufBlock variante="c1" stelle="probe-c1" />
+
+        <Marker>Baustein: AufrufBlock c6 (Gold mit Match)</Marker>
+        <AufrufBlock variante="c6" stelle="probe-c6" />
 
         <section>
           <Marker>Baustein: SchrittKopf</Marker>
@@ -269,6 +266,11 @@ const BausteinProbe = () => {
         <section>
           <Marker>Baustein: BildMitUnterzeile (echtes Bild; Platzhalter nur hier per Schalter; ohne Bild und ohne Schalter nichts)</Marker>
           <H2 id="bilder">Bilder mit Unterzeile</H2>
+          <BildMitUnterzeile
+            src="/blog/versus/scalable-capital-startseite.jpg"
+            alt="Startseite von Scalable Capital"
+            unterzeile="Rahmen F2: die Startseite randlos mit dunklem Rahmen, so wie Teamtown seine Beispiele zeigt."
+          />
           <BildMitUnterzeile
             src="/blog/muster/ishares-msci-world-islamic-factsheet.webp"
             alt="Produktseite des iShares MSCI World Islamic UCITS ETF bei iShares"

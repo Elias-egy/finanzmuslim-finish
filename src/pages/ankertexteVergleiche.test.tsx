@@ -51,8 +51,9 @@ describe("Ankertexte der Vergleichs-Links in den Beiträgen", () => {
       } else {
         expect(eintragsLinks.length, `${pfad}: Eintrags-Links gibt es nur in /blog/halal-etf`).toBe(0);
       }
-      // Erlaubt sind in /blog/halal-etf zwei Knöpfe mit dem alten Text: der Aufruf in der Seitenleiste und der Schluss-Aufruf. Sonst kein alter Ankertext.
-      const erlaubt = pfad.endsWith("HalalEtf.tsx") ? 2 : 0;
+      // Erlaubt ist in /blog/halal-etf ein Knopf mit dem alten Text: der Schluss-Aufruf. Die Seitenkarte (R2) führt seit SEO99-13 auf die
+      // Top-3-Seite und trägt einen eigenen Text. Sonst kein alter Ankertext.
+      const erlaubt = pfad.endsWith("HalalEtf.tsx") ? 1 : 0;
       expect(alte.length, `${pfad}: ${alte.join(" | ")}`).toBe(erlaubt);
       cleanup();
     }

@@ -5,6 +5,7 @@ import { ChevronDown, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { Wordmark } from "@/components/Wordmark";
 import { navGroups, type NavEntry } from "@/components/site/navData";
 import { cn } from "@/lib/utils";
+import { TOP3_ZIEL } from "@/config/top3Ziel";
 import { useThema } from "@/lib/thema";
 import { geschaeftCheckLink, istGeschaeftskontoSeite } from "@/data/geschaeftskontoCheckPfad";
 
@@ -41,7 +42,8 @@ const VERGLEICH_PFAD = /^(\/[a-z]{2})?\/vergleiche?(\/|$)/;
  * passenden Vergleich statt in den Check („Match finden“ nennt kein Ziel). Ziel und Text je Beitrag; ohne Eintrag gilt der Depot-Vergleich.
  */
 type KopfZiel = { ziel: string; text: string; ohneZum?: boolean };
-const KOPF_DEPOT: KopfZiel = { ziel: "/vergleich/depot", text: "Top 3 Depots ansehen", ohneZum: true };
+/* „Top 3“ im Text heißt: Ziel ist die Top-3-Seite (TOP3_ZIEL), nicht der ganze Vergleich (Elias SEO99-13). Girokonto und Gold haben keine eigene Top-3-Seite. */
+const KOPF_DEPOT: KopfZiel = { ziel: TOP3_ZIEL, text: "Top 3 Depots ansehen", ohneZum: true };
 const KOPF_KONTO: KopfZiel = { ziel: "/vergleich/girokonto", text: "Top 3 Girokonten ansehen", ohneZum: true };
 const KOPF_GOLD: KopfZiel = { ziel: "/vergleich/edelmetalle", text: "Top 3 Gold-Anbieter ansehen", ohneZum: true };
 const KOPF_STANDARD = KOPF_DEPOT;

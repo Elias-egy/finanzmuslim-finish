@@ -1,9 +1,30 @@
 import { act, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter, Link } from "react-router-dom";
 import { describe, expect, it } from "vitest";
-import { AufrufBlock, BeitragsKopf, BildMitUnterzeile, DasWichtigsteListe, FragenOffen, GoogleKastenRuhig, InhaltLinks, RuhigeTabelle, SchlussAufruf, TitelbildBlau, antwortText, faqSchema, topDrei, type Frage } from "./bausteine2";
+import {
+  AufrufBlock,
+  BeitragsKopf,
+  BeitragsRahmen,
+  BildMitUnterzeile,
+  DasWichtigsteListe,
+  FragenOffen,
+  GoogleKastenRuhig,
+  InhaltLinks,
+  MATCH_ZIEL,
+  RuhigeTabelle,
+  SchlussAufruf,
+  TOP3_ZIEL,
+  TitelbildBlau,
+  TitelbildStartseiten,
+  antwortText,
+  brotkrumenSchema,
+  faqSchema,
+  topDreiSeite,
+  type Frage,
+} from "./bausteine2";
 import { GOOGLE_QUELLE, INSTAGRAM, YOUTUBE } from "./bausteine";
-import { kreditKurz, zinsHinweis } from "@/data/zinsHinweise";
+import { depotAnzahl } from "@/data/depotRatgeber";
+import { festeRouten, nichtIndexiert } from "@/data/routen";
 
 describe("bausteine2: Fragen mit Absätzen und Links, Das Wichtigste, Schluss-Aufruf", () => {
   const fragen: Frage[] = [
@@ -70,6 +91,76 @@ describe("bausteine2: Fragen mit Absätzen und Links, Das Wichtigste, Schluss-Au
     expect(teilen?.textContent).toContain("Teilen");
   });
 
+  it("InhaltLinks: Karte R2 führt zur Top-3-Seite, R1 zum Match, Ring P2 zählt die Minuten aus dem Text", async () => {
+    document.body.innerHTML = "";
+    const r2 = render(
+      <MemoryRouter>
+        <BeitragsRahmen kopf={<div />} leiste={<InhaltLinks eintraege={[{ id: "a", titel: "A" }]} />}>
+          <p>{Array.from({ length: 1000 }, () => "Wort").join(" ")}</p>
+        </BeitragsRahmen>
+      </MemoryRouter>,
+    );
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    const karte = r2.container.querySelector('[data-vorlage="karte-r2"]');
+    expect(karte?.textContent).toContain("Unsere Top 3 Depots für Muslime");
+    expect(karte?.textContent).toContain(`Zur Top 3 aus ${depotAnzahl} Depots`);
+    expect(Array.from(karte?.querySelectorAll("a") ?? []).every((a) => a.getAttribute("href") === TOP3_ZIEL)).toBe(true);
+    expect(r2.container.querySelector('[data-vorlage="lese-ring"]')?.getAttribute("aria-label")).toBe("Noch etwa 5 Minuten Lesezeit");
+    r2.unmount();
+    const r1 = render(
+      <MemoryRouter>
+        <InhaltLinks eintraege={[{ id: "a", titel: "A" }]} karte="r1" lesezeit={7} />
+      </MemoryRouter>,
+    );
+    expect(r1.container.querySelector('[data-vorlage="karte-r1"] a[data-aufruf-fassung="r1"]')?.getAttribute("href")).toBe(MATCH_ZIEL);
+    expect(r1.container.textContent).not.toContain("60 Sekunden");
+  });
+
+  it("BeitragsRahmen: Einstieg steht vor dem Text; Kopf mit Pfad „Finanzmuslim Blog / Rubrik / Titel“, Rubrik mit Ziel als Link", () => {
+    const { container } = render(
+      <MemoryRouter>
+        <BeitragsRahmen
+          einstieg="Der Einstieg."
+          kopf={
+            <BeitragsKopf rubrik="Vergleich" rubrikZiel="/vergleich/depot" titel="A vs B" bild={<div />} veroeffentlicht={{ text: "1", iso: "2026-12-01" }} aktualisiert={{ text: "2", iso: "2026-12-02" }} />
+          }
+        >
+          <p>Text</p>
+        </BeitragsRahmen>
+      </MemoryRouter>,
+    );
+    expect(container.querySelector('[data-vorlage="einstieg"]')?.textContent).toBe("Der Einstieg.");
+    const pfad = container.querySelector('nav[aria-label="Brotkrumen"]');
+    expect(pfad?.textContent?.replace(/\s+/g, " ")).toBe("Finanzmuslim Blog / Vergleich / A vs B");
+    expect(pfad?.querySelector('a[href="/blog"]')).not.toBeNull();
+    expect(pfad?.querySelector('a[href="/vergleich/depot"]')?.textContent).toBe("Vergleich");
+    const kopf = container.querySelector('[data-vorlage="beitragskopf"]');
+    expect(kopf?.querySelectorAll("p").length).toBeLessThanOrEqual(4);
+  });
+
+  it("brotkrumenSchema: Rubrik nur mit Ziel, Titel mit Beitragsadresse", () => {
+    const mit = brotkrumenSchema({ rubrik: "Vergleich", rubrikZiel: "/vergleich/depot", titel: "T", url: "https://finanzmuslim.com/blog/x" });
+    expect(mit.itemListElement.map((s) => s.name)).toEqual(["Start", "Finanzmuslim Blog", "Vergleich", "T"]);
+    expect(mit.itemListElement[2].item).toBe("https://finanzmuslim.com/vergleich/depot");
+    const ohne = brotkrumenSchema({ rubrik: "Investieren", titel: "T", url: "https://finanzmuslim.com/blog/x" });
+    expect(ohne.itemListElement.map((s) => s.name)).toEqual(["Start", "Finanzmuslim Blog", "T"]);
+  });
+
+  it("TitelbildStartseiten (T2): drei Fotos, zweimal „vs“, Band mit dem Muslim-Bezug", () => {
+    const { container } = render(
+      <TitelbildStartseiten
+        bilder={[{ src: "/a.jpg", name: "A Bank" }, { src: "/b.jpg", name: "B Bank" }, { src: "/c.jpg", name: "C Bank" }]}
+        muslimBezug="Für Muslime verglichen"
+        alt="t"
+      />,
+    );
+    expect(container.querySelectorAll("img[src$='.jpg']").length).toBe(3);
+    expect(container.textContent?.match(/vs/g)?.length).toBe(2);
+    expect(container.querySelector('[data-vorlage="muslim-bezug"]')?.textContent).toBe("Für Muslime verglichen");
+  });
+
   it("InhaltLinks zeigt die volle Überschrift: aus `voll`, sonst aus dem Dokument, sonst den kurzen Titel", async () => {
     document.body.innerHTML = "";
     const quelle = document.createElement("h2");
@@ -91,7 +182,7 @@ describe("bausteine2: Fragen mit Absätzen und Links, Das Wichtigste, Schluss-Au
     await act(async () => {
       await new Promise((r) => setTimeout(r, 0));
     });
-    const texte = Array.from(container.querySelectorAll('aside[aria-label="Inhaltsverzeichnis"] ol a')).map((a) => a.textContent);
+    const texte = Array.from(container.querySelectorAll('[data-vorlage="toc-kasten"] ol a')).map((a) => a.textContent);
     expect(texte).toEqual(["Volle Überschrift von Hand", "Die ganze Überschrift aus dem Text", "Nur kurz"]);
     expect(container.querySelector('[data-vorlage="toc-viereck"]')).not.toBeNull();
     expect(container.textContent).toContain("Inhalt");
@@ -127,6 +218,8 @@ describe("bausteine2: Fragen mit Absätzen und Links, Das Wichtigste, Schluss-Au
     expect(schalter.container.textContent).toContain("Bild folgt");
     const echt = render(<BildMitUnterzeile src="/x.webp" alt="Beschreibung" unterzeile="Echte Unterzeile" />);
     expect(echt.container.querySelector("img")?.getAttribute("src")).toBe("/x.webp");
+    expect(echt.container.querySelector("figure")?.getAttribute("data-rahmen")).toBe("f2");
+    expect(render(<BildMitUnterzeile src="/y.webp" format="hoch" alt="a" unterzeile="u" />).container.querySelector("figure")?.getAttribute("data-rahmen")).toBe("i1");
     expect(echt.container.textContent).toContain("Echte Unterzeile");
     expect(echt.container.textContent).not.toContain("Bild folgt");
   });
@@ -148,32 +241,47 @@ describe("bausteine2: Fragen mit Absätzen und Links, Das Wichtigste, Schluss-Au
     expect(liste.container.textContent).toBe("Halal ETFs");
   });
 
-  it("AufrufBlock top3 nimmt Oberzeile und Titel und bleibt als Werbung gekennzeichnet", () => {
-    const { container } = render(
-      <MemoryRouter>
-        <AufrufBlock variante="top3" oberzeile="Halal anlegen" titel="Eigener Titel" knopfText="Top 3 Depots ansehen" ziel="/vergleich/depot" />
-      </MemoryRouter>,
-    );
-    expect(container.textContent).toContain("Halal anlegen");
-    expect(container.textContent).toContain("Eigener Titel");
-    expect(container.textContent).toContain("Werbung");
+  const aufruf = (el: JSX.Element) => render(<MemoryRouter>{el}</MemoryRouter>).container;
+
+  it("AufrufBlock: genau die Fassungen c1, c3, c5, c6; ohne „Öffnet unseren …“ und ohne „3 Fragen, 60 Sekunden“", () => {
+    for (const v of ["c1", "c3", "c5", "c6"] as const) {
+      const c = aufruf(<AufrufBlock variante={v} danach="Öffnet unseren Depot-Vergleich." />);
+      expect(c.querySelector(`[data-variante="${v}"]`)).not.toBeNull();
+      expect(c.textContent).not.toContain("Öffnet unseren");
+      expect(c.textContent).not.toContain("60 Sekunden");
+      expect(c.textContent).not.toMatch(/\d+\s?%/);
+      const knopf = c.querySelector("a[data-aufruf-fassung]");
+      expect(knopf?.getAttribute("data-aufruf-fassung")).toBe(v);
+      expect(knopf?.querySelector("svg")).not.toBeNull();
+    }
   });
 
-  it("AufrufBlock top3 zeigt unter jedem Depot den Hinweis aus den Daten, ohne Hinweis keine Zeile", () => {
-    const { container } = render(
-      <MemoryRouter>
-        <AufrufBlock variante="top3" knopfText="Top 3 Depots ansehen" ziel="/vergleich/depot" />
-      </MemoryRouter>,
-    );
-    const drei = topDrei();
-    const zeilen = Array.from(container.querySelectorAll('[data-variante="top3"] ul > li'));
-    expect(zeilen.length).toBe(drei.length);
-    drei.forEach(({ anbieter }, i) => {
-      const erwartet = kreditKurz("depot", anbieter) ?? zinsHinweis("depot", anbieter);
-      const hinweis = zeilen[i].querySelector(":scope > p");
-      expect(hinweis?.textContent ?? undefined).toBe(erwartet);
-    });
-    expect(container.textContent).toContain("Werbung");
+  it("AufrufBlock: Top 3 (c3, c5) führt auf die Top-3-Seite, Match (c1, c6) auf den Check; alte Namen gelten weiter", () => {
+    expect(aufruf(<AufrufBlock variante="c3" />).querySelector("a")?.getAttribute("href")).toBe(TOP3_ZIEL);
+    expect(aufruf(<AufrufBlock variante="c5" />).querySelector("a")?.getAttribute("href")).toBe(TOP3_ZIEL);
+    expect(aufruf(<AufrufBlock variante="c1" />).querySelector("a")?.getAttribute("href")).toBe(MATCH_ZIEL);
+    expect(aufruf(<AufrufBlock variante="c6" />).querySelector("a")?.getAttribute("href")).toBe(MATCH_ZIEL);
+    const alt = { voll: "c5", top3: "c3", hell: "c5", zeile: "c3" } as const;
+    for (const [name, neu] of Object.entries(alt)) {
+      const c = aufruf(<AufrufBlock variante={name as keyof typeof alt} knopfText="K" ziel="/vergleich/depot" />);
+      expect(c.querySelector(`[data-variante="${neu}"]`)).not.toBeNull();
+      expect(c.querySelector("a")?.getAttribute("href")).toBe("/vergleich/depot");
+    }
+  });
+
+  it("Die Top-3-Seite gibt es, und C3 zeigt ihre drei Anbieter und die Zahl der Depots aus den Daten", () => {
+    expect(nichtIndexiert).toContain(TOP3_ZIEL);
+    expect(festeRouten.some((r) => r.pfad === TOP3_ZIEL)).toBe(false);
+    const c = aufruf(<AufrufBlock variante="c3" />);
+    expect(c.textContent).toContain(`Aus unserem Depot-Vergleich mit ${depotAnzahl} Depots`);
+    expect(c.querySelectorAll('[data-variante="c3"] ol > li').length).toBe(3);
+    expect(topDreiSeite().map((k) => k.out)).toEqual(["flatex", "smartbroker", "traders-place"]);
+  });
+
+  it("Match-Bild zeigt Smartbroker+ statt flatex", () => {
+    const c = aufruf(<AufrufBlock variante="c1" />);
+    expect(c.innerHTML).toContain("smartbrokerplus");
+    expect(c.innerHTML).not.toContain("flatex");
   });
 
   it("RuhigeTabelle markiert die hervorgehobene Spalte", () => {
