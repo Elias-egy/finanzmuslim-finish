@@ -559,7 +559,7 @@ export const VergleichsSeite = ({
             kopfOhneKasten
               ? "xl:mt-[78px] xl:grid xl:grid-cols-2 xl:gap-3"
               : kopfFF
-                ? "xl:mt-[118px] xl:grid xl:grid-cols-[1fr_1fr_252px] xl:gap-3"
+                ? "xl:mt-[44px] xl:grid xl:grid-cols-[1fr_1fr_252px] xl:gap-3"
                 : ""
           }`}
         >

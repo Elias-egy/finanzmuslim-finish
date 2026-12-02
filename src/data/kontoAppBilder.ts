@@ -40,6 +40,11 @@ export const KONTO_APP_BILDER: Record<string, AppBild[]> = {
     bild("n26", 1, "N26 App: Hauptkonto und Gemeinschaftskonto", "Konten in der App", 2341),
     bild("n26", 2, "N26 App: Sicherheit mit Face ID und virtuellen Karten", "Sicherheit in der App", 2341),
   ],
+  /** VG22-05 (Elias 02.12.2026: „Pack mal KT-Bank rein … auch mit den Screenshots“): App der KT Bank (Id 1345993618), gilt für alle Konten der Bank. */
+  "kt-bank": [
+    bild("kt-bank", 1, "KT Bank Mobile Banking App: alle Konten auf einem Blick", "Alle Konten auf einem Blick", 1920),
+    bild("kt-bank", 2, "KT Bank Mobile Banking App: Anmeldung mit Face ID", "Anmeldung mit Face ID", 1920),
+  ],
   holvi: [
     bild("holvi", 1, "Holvi App: Geschäftskonto mit IBAN, Startseite", "Startseite des Geschäftskontos", 1920),
     bild("holvi", 2, "Holvi App: Beleg einer Buchung zuordnen", "Buchhaltung in der App", 1920),
