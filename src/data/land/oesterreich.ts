@@ -1496,11 +1496,14 @@ export const OESTERREICH: LandDaten = {
   },
   "girokonto": {
     entwurf: false,
-    stand: "30.11.2026",
-    quellenHinweis: "Basis: Preisblätter und Entgeltinformationen der Banken für Österreich, gelesen am 23.11.2026; DKB mit den Belegen des deutschen Vergleichs. Auswahl angelehnt an den Capitalo Girokonto-Vergleich, Stand 12.11.2026. DADAT, Bank Austria, Raiffeisenlandesbank NÖ-Wien und Bank Direkt: Preisblätter, Entgeltinformationen und Konditionenseiten der Banken, gelesen am 30.11.2026; bei DADAT dazu die Mail vom 27.11.2026 zum Verrechnungskonto des Depots. easybank, bank99 und BAWAG: Preisblätter und Entgeltinformationen, gelesen am 23.11.2026. Überziehung wie in Deutschland (Elias VG20-01, 01.12.2026): Steht im Preisblatt „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“ oder nur auf Vereinbarung, steht „Überziehung ab Start“ auf grün; eine Überschreitung ist dort nur eine Preisposition, keine eingeräumte Überziehung. Bank Direkt bleibt gelb, bis die Bank sagt, ob der Rahmen ab Start gilt. Eigene Halal-Prüfung mit Anbieter-Belegen.",
+    stand: "02.12.2026",
+    quellenHinweis: "Basis: Preisblätter und Entgeltinformationen der Banken für Österreich, gelesen am 23.11.2026; DKB mit den Belegen des deutschen Vergleichs. Auswahl angelehnt an den Capitalo Girokonto-Vergleich, Stand 12.11.2026. DADAT, Bank Austria, Raiffeisenlandesbank NÖ-Wien und Bank Direkt: Preisblätter, Entgeltinformationen und Konditionenseiten der Banken, gelesen am 30.11.2026; bei DADAT dazu die Mail vom 27.11.2026 zum Verrechnungskonto des Depots. easybank, bank99 und BAWAG: Preisblätter und Entgeltinformationen, gelesen am 23.11.2026. Weitere 15 Konten (VG21-03, 02.12.2026): Hypo Tirol, Bank Burgenland, VKB-Bank, HYPO Oberösterreich, BTV, Schelhammer Capital Bank und Raiffeisen-Landesbank Kärnten aus den Entgeltinformationen, Preisblättern und Produktseiten der Banken; bunq, Revolut und Vivid aus ihren Entgeltinformationen, AGB und Hilfeseiten; Zins bei RLB Kärnten nur über den Bankenrechner der Arbeiterkammer, darum offen. Bei den neuen Konten steht, wo die Bank Konten führt (Filialen oder online). Überziehung wie in Deutschland (Elias VG20-01, 01.12.2026): Steht im Preisblatt „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“ oder nur auf Vereinbarung, steht „Überziehung ab Start“ auf grün; eine Überschreitung ist dort nur eine Preisposition, keine eingeräumte Überziehung. Bank Direkt bleibt gelb, bis die Bank sagt, ob der Rahmen ab Start gilt. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Girokonten für Wohnsitz in Österreich: ohne Zinsen, ohne Überziehungsrahmen ab Start und mit Karte ohne Kreditrahmen."],
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Kein Guthabenzins und kein verzinstes Unterkonto, oder lässt sich beides abschalten?"}, {"titel": "Keine Überziehung ab Start", "text": "Wird dir nach der Eröffnung kein Überziehungsrahmen eingeräumt?"}, {"titel": "Karte ohne Kredit", "text": "Ist die Standardkarte ohne Kreditrahmen und ohne Teilzahlung?"}],
-    reihenfolge: ["dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at", "easybank-easy-gratis-at", "bank-direkt-gehaltskonto-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "dadat-girokonto-at"],
+    /* VG21-03 (02.12.2026): 25 Konten. Platz 1 DKB und Platz 2 N26 (beide mit Link), ab Platz 3 nach angezeigter Note (Regel 1). Die 15 neuen
+       Konten haben keinen Link; ihre Note rechnet nur aus dem, was belegt ist (Kontoführung, Halal-Merkmale), der Rest steht auf Offen oder Strich.
+       RLB Kärnten (Zins offen) steht nach Note in der Gruppe 2,5 und zuletzt darin, sonst stiege die Note am Ende der Liste (Regel 7). */
+    reihenfolge: ["dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at", "easybank-easy-gratis-at", "bank-direkt-gehaltskonto-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bunq-free-at", "revolut-standard-at", "bunq-core-at", "bank-burgenland-active-at", "bunq-elite-at", "bunq-pro-at", "hypo-ooe-konto-smart-at", "hypo-tirol-konto-pur-at", "vkb-kontopaket-smart-at", "rlb-kaernten-smart-konto-at", "dadat-girokonto-at", "vivid-standard-at", "btv-btvkonto-at", "schelhammer-kontopaket-basis-at", "vivid-plus-at", "vivid-prime-at"],
     anbieter: [
       {
         "id": "n26-standard-at",
@@ -2579,6 +2582,636 @@ export const OESTERREICH: LandDaten = {
           "ohneBedingung": 0,
           "ausland": 4.0,
           "abzug": 0
+        }
+      },
+      {
+        "id": "hypo-tirol-konto-pur-at",
+        "name": "Hypo Tirol",
+        "produkt": "Konto PUR (online österreichweit, Filialen in Tirol und Wien)",
+        "domain": "hypotirol.com",
+        "haus": "hypo-tirol",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "5,20 € im Monat",
+          "debitkarte": "Mastercard Debitkarte, inklusive"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://assets.hypotirol.com/2024/08/hypo_tirol_Produktinformationsblatt_PUR.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Hypo Tirol, Produktinformationsblatt Konto PUR (Datei 08/2024, Zeile unter dem Konditionsblatt): „Habenzinssatz 0,00%“. Bankenrechner der Arbeiterkammer, Eintrag Hypo Tirol Konto Pur: „Habenzinsen: 0,000 %“ (bank-gemeldet)."
+          },
+          "keinDispoAbStart": {
+            "url": "https://assets.hypotirol.com/uploads/VZKG_Entgeltinformation_Pur.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Hypo Tirol, Entgeltinformation Pur, Datum 01.04.2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“; Überschreitung nur als Preisposition (Überziehungszinsen 3,80 %)."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.hypotirol.com/konto-eroeffnen/konto-fuer-privatpersonen/konto-pur",
+            "stand": "02.12.2026",
+            "hinweis": "Hypo Tirol, Seite Konto PUR: „Debitkarte“ im Paket; Produktinformationsblatt: „1 Debitkarte (Mastercard) / 1 Smartcard (digitale Debitkarte)“ enthalten."
+          },
+          "kontofuehrung": {
+            "url": "https://www.hypotirol.com/konto-eroeffnen/konto-fuer-privatpersonen/konto-pur",
+            "stand": "02.12.2026",
+            "hinweis": "Hypo Tirol, Seite Konto PUR: „€ 5,20 pro Monat“; Entgeltinformation Pur 01.04.2026: Kontoführungsgebühr monatlich 5,20."
+          },
+          "debitkarte": {
+            "url": "https://assets.hypotirol.com/uploads/VZKG_Entgeltinformation_Pur.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Pur 01.04.2026: Debitkarte im Dienstleistungspaket enthalten; Behebung bei Hypo Tirol 0,38 €, bei Fremdbank 0,81 €."
+          },
+          "onlineEroeffnung": {
+            "url": "https://www.hypotirol.com/konto-eroeffnen/konto-fuer-privatpersonen/konto-pur",
+            "stand": "02.12.2026",
+            "hinweis": "„Was brauchen Sie für die Kontoeröffnung? Hauptwohnsitz in Österreich. Online geht’s in wenigen Minuten.“"
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 0
+        }
+      },
+      {
+        "id": "bank-burgenland-active-at",
+        "name": "Bank Burgenland",
+        "produkt": "Konto active (Filialen im Burgenland, in Kärnten, in der Steiermark und in Wien)",
+        "domain": "bank-bgld.at",
+        "haus": "bank-burgenland",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "6,89 € im Monat",
+          "debitkarte": "Debit Mastercard, 1 Karte inklusive"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.bank-bgld.at/uploads/documents/Konditionen%20Privatkonten.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Bank Burgenland, Konditionen Privatkonten, Stand 20.11.2026, PRIVATKONTO ACTIVE: „Zinsen für Guthaben* 0,00 % p.a.“. Fußnote: bei 3-Monats-Euribor größer gleich 0 beträgt die Habenverzinsung 0 %, bei negativem Euribor 0 % bis 100.000 €, darüber -0,5 %. Es gibt also nie einen positiven Zins."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.bank-bgld.at/uploads/documents/Active%20-%20Entgeltinformation%20nach%20dem%20VZKG.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "HYPO-BANK BURGENLAND AG, Entgeltinformation Active, Datum 23.04.2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“; Überschreitung nur mit Mahnspesen und Zinsen als Preisposition."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.bank-bgld.at/de/privatkunden/konto-karte/kontomodelle/active-konto",
+            "stand": "02.12.2026",
+            "hinweis": "Bank Burgenland, Seite Konto active: „Gratis Debitkarte (1 Karte)“; Konditionen Privatkonten: „Debit Mastercard 1 inklusive“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.bank-bgld.at/de/privatkunden/konto-karte/kontomodelle/active-konto",
+            "stand": "02.12.2026",
+            "hinweis": "Seite Konto active: „Kontoführungsgebühr 6,89 € / Monat“ (Preise gültig ab 1.4.2026); Konditionen Privatkonten 20.11.2026: „Grundpreis 6,89 pro Monat“; Entgeltinformation 23.04.2026: 6,88."
+          },
+          "debitkarte": {
+            "url": "https://www.bank-bgld.at/uploads/documents/Konditionen%20Privatkonten.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "PRIVATKONTO ACTIVE: „Debit Mastercard 1 inklusive“, „Nachbestellung Debit Mastercard inklusive“."
+          },
+          "onlineEroeffnung": {
+            "url": "https://www.bank-bgld.at/de/privatkunden/konto-karte/kontomodelle/active-konto",
+            "stand": "02.12.2026",
+            "hinweis": "„Wie eröffne ich ein active Konto? 1. Termin in Wunschfiliale vereinbaren“."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 0
+        }
+      },
+      {
+        "id": "vkb-kontopaket-smart-at",
+        "name": "VKB-Bank",
+        "produkt": "Kontopaket VKB-SMART (Filialen in Oberösterreich, Salzburg und Wien)",
+        "domain": "vkb-bank.at",
+        "haus": "vkb",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "26,82 € im Quartal (8,94 € im Monat)",
+          "debitkarte": "Debitkarte, 1 Karte 0,00 €"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.vkb-bank.at/fileadmin/media/PDF-JPG-XLS_Dokumente/2.18._Preisblatt_Smart_20260401_BF.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "VKB, Entgelte für Kontoführung, Kontopaket VKB-Smart, Stand 1. April 2026: „Habenzinsen für Guthaben im Privatkundengeschäft 0,000 %“. Bankenrechner: Habenzinsen 0,000 % fix."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.vkb-bank.at/fileadmin/media/PDF-JPG-XLS_Dokumente/2.18._Entgeltinfo_SMART_2026_10_01_BF.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "VKB (Volkskreditbank AG), Entgeltinformation Kontopaket VKB-SMART, 1. Oktober 2026: „Eingeräumte Kontoüberziehung (wenn vereinbart) Sollzinsen p.a. 12,125 %“ und „Überschreitung des Überziehungsrahmens (ohne Anspruch)“. Der Rahmen besteht also nur, wenn er vereinbart wird (Regel Überziehung Österreich wie Deutschland vom 01.12.2026)."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.vkb-bank.at/fileadmin/media/PDF-JPG-XLS_Dokumente/2.18._Preisblatt_Smart_20260401_BF.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "VKB Preisblatt Smart: „1 Debitkarte 0,00“, „alle Bankomatkassenzahlungen 0,00“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.vkb-bank.at/fileadmin/media/PDF-JPG-XLS_Dokumente/2.18._Entgeltinfo_SMART_2026_10_01_BF.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation 1. Oktober 2026: Kontoführung ohne Nutzung Überziehung/Überschreitung pro Quartal 26,82, jährliche Gesamtentgelte 107,28; mit Nutzung 29,43."
+          },
+          "debitkarte": {
+            "url": "https://www.vkb-bank.at/fileadmin/media/PDF-JPG-XLS_Dokumente/2.18._Preisblatt_Smart_20260401_BF.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "1 Debitkarte 0,00; ab zweiter Debitkarte 9,17 € pro Quartal, digitale Debitkarte 3,93 € pro Quartal."
+          },
+          "onlineEroeffnung": {
+            "url": "https://www.vkb-bank.at/konten-karten/konten/kontopaket-vkb-smart/",
+            "stand": "02.12.2026",
+            "hinweis": "„Eröffnen Sie in Ihrer Wunschfiliale Ihr neues privates Gehalts- oder Pensionskonto.“"
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 0
+        }
+      },
+      {
+        "id": "hypo-ooe-konto-smart-at",
+        "name": "HYPO Oberösterreich",
+        "produkt": "hypo_blue Konto smart (Filialen in Oberösterreich und Wien)",
+        "domain": "hypo.at",
+        "haus": "hypo-ooe",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "5,55 € im Monat",
+          "debitkarte": "Debitkarte, inklusive"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.hypo.at/de/governance/kunden--und-preisaushang/_jcr_content/root/responsivegrid/tabaccordioncontaine_403496558/tabAccordionElements/tabaccordionelement__774105084/items/downloadlist_copy_co.download.html/20/hypo_blue%20Konto%20s",
+            "stand": "02.12.2026",
+            "hinweis": "HYPO Oberösterreich, Konditionen hypo_blue Konto smart, gültig ab 01.10.2026 (PDF unter Kunden- und Preisaushang, in der Bankenrechner-Detailseite verlinkt): „Habenzinssatz 0,000 %“. Gleiches Blatt für Komfortkonto (0,000 %)."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.hypo.at/de/konto-karten/girokonto.html",
+            "stand": "02.12.2026",
+            "hinweis": "HYPO Oberösterreich, Seite Girokonto: „Individuell einen Überziehungsrahmen vereinbaren“. Konditionen 01.10.2026: „Sollzinssatz (eingeräumte Kontoüberziehung) 9,125 %“, „Überschreitungszinssatz 12,925 %“."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.hypo.at/de/konto-karten/girokonto.html",
+            "stand": "02.12.2026",
+            "hinweis": "Seite Girokonto, hypo_blue Konto smart: „Kostenlose Debitkarte“; Konditionen 01.10.2026: „Bereitstellung einer Debitkarte inkludiert“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.hypo.at/de/konto-karten/girokonto.html",
+            "stand": "02.12.2026",
+            "hinweis": "hypo_blue Konto smart: „Kontoführung 5,55 € mtl.“ (Konditionen 01.10.2026: Kontoführung monatlich 5,55). Günstiger: Konto small 3,71 € mtl., Komfortkonto 24,18 € im Quartal."
+          },
+          "debitkarte": {
+            "url": "https://www.hypo.at/de/konto-karten/girokonto.html",
+            "stand": "02.12.2026",
+            "hinweis": "„Kostenlose Debitkarte“; weitere Debitkarte 35,92 € im Jahr (Konditionen 01.10.2026)."
+          },
+          "onlineEroeffnung": {
+            "url": "https://www.hypo.at/de/konto-karten/girokonto.html",
+            "stand": "02.12.2026",
+            "hinweis": "Auf der Girokonto-Seite nur „Termin vereinbaren“."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 0
+        }
+      },
+      {
+        "id": "btv-btvkonto-at",
+        "name": "BTV",
+        "produkt": "BTVkonto (online österreichweit, Filialen in Tirol, Vorarlberg und Wien)",
+        "domain": "btv.at",
+        "haus": "btv",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "8,24 € im Monat",
+          "debitkarte": "BTV Debitkarte, inklusive"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://btv.at/privatkunden/konto-karte/btvkonto/",
+            "stand": "02.12.2026",
+            "hinweis": "BTV, Seite BTVkonto, Abschnitt Zinsen: „Habenzinsen 0,00 % p. a.“, „Sollzinsen 8,15 % p. a.“."
+          },
+          "keinDispoAbStart": {
+            "url": "https://btv.at/app/uploads/2022/03/Entgeltinformation_BTVkonto_01_01_2026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "BTV Vier Länder Bank AG, Entgeltinformation BTVkonto, Datum 01.01.2026: „Eingeräumte Kontoüberziehung EUR 0,00“. Nicht eindeutig, deshalb offen."
+          },
+          "karteOhneKredit": {
+            "url": "https://btv.at/app/uploads/2022/03/Entgeltinformation_BTVkonto_01_01_2026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation 01.01.2026, Dienstleistungspaket: „Bereitstellung einer BTV Debitkarte“."
+          },
+          "kontofuehrung": {
+            "url": "https://btv.at/app/uploads/2022/03/Entgeltinformation_BTVkonto_01_01_2026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "„Kontoführung [BTVkonto Hauptkonto] p. m. EUR 8,24, jährliche Gesamtentgelte EUR 98,88“; Zweitkonto 5,00 € im Monat."
+          },
+          "debitkarte": {
+            "url": "https://btv.at/app/uploads/2022/03/Entgeltinformation_BTVkonto_01_01_2026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Debitkarte im Paket; zusätzliche BTV Debitkarte 37,70 € im Jahr; Upgrade BTV Black 5,33 € im Monat."
+          },
+          "onlineEroeffnung": {
+            "url": "https://btv.at/privatkunden/konto-karte/btvkonto/",
+            "stand": "02.12.2026",
+            "hinweis": "„Ein Wohnsitz in Österreich ist Voraussetzung, um das Konto online zu eröffnen.“"
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 0
+        }
+      },
+      {
+        "id": "schelhammer-kontopaket-basis-at",
+        "name": "Schelhammer Capital Bank",
+        "produkt": "Kontopaket BASIS (Privatbank in Wien)",
+        "domain": "schelhammer.at",
+        "haus": "schelhammer",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "40,94 € im Quartal (13,65 € im Monat)",
+          "debitkarte": "Debit-Mastercard, 1 Karte im Paket"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://schelhammer.at/assets/documents/Entgelte-ab-01-10-2026/Kontopakete_01102026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Schelhammer Capital Bank, Kontopakete, Stand 01.10.2026: „Habenzinssatz bei neuen Girokonten (Zahlungskonten) 0,000 % p.a.“."
+          },
+          "keinDispoAbStart": {
+            "url": "https://schelhammer.at/assets/documents/Entgelte-ab-01-10-2026/Kontopakete_01102026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "„Überziehungs-/Überschreitungskosten: Sollzinsen vom aushaftenden Gesamtsaldo, derzeit 9,500 % p.a.“. Keine Aussage zu „nicht verfügbar“ oder „auf Vereinbarung“, deshalb offen."
+          },
+          "karteOhneKredit": {
+            "url": "https://schelhammer.at/assets/documents/Entgelte-ab-01-10-2026/Kontopakete_01102026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "BASIS beinhaltet „1 Debit-Mastercard und Internet-Banking-Zugang“."
+          },
+          "kontofuehrung": {
+            "url": "https://schelhammer.at/assets/documents/Entgelte-ab-01-10-2026/Kontopakete_01102026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "„BASIS je Quartal 40,94“, 10 Buchungen pro Monat inklusive, weitere 0,45 € je Buchung."
+          },
+          "debitkarte": {
+            "url": "https://schelhammer.at/assets/documents/Entgelte-ab-01-10-2026/Kontopakete_01102026.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "1 Debit-Mastercard im Paket BASIS."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": -1
+        }
+      },
+      {
+        "id": "rlb-kaernten-smart-konto-at",
+        "name": "Raiffeisen-Landesbank Kärnten",
+        "produkt": "Smart Konto (Filialen in Kärnten)",
+        "domain": "raiffeisen.at",
+        "haus": "raiffeisen-kaernten",
+        "werte": {
+          "zinsfreiAbStart": null,
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "23,97 € im Quartal (7,99 € im Monat)",
+          "debitkarte": "Debitkarte, 0 € im Jahr"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.bankenrechner.at/girokontoDetail?idgirokonto=182566&idbank=10695&opt_ueberziehen=-1&opt_nutzer=280&opt_kreditkarte_erw=-1&action=giroDetailSubmit",
+            "stand": "02.12.2026",
+            "hinweis": "Bankenrechner der Arbeiterkammer (offizielle VZKG-Seite, von der Bank selbst gepflegt), Raiffeisen Landesbank Kärnten, Smart Konto: „Habenzinsen: 0,000 % Art des Zinssatzes: fix“, Letzte Aktualisierung 22.10.2026. Nur Beleg zweiter Hand."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.raiffeisen.at/ktn/rlb/de/privatkunden/konto/girokonto.html",
+            "stand": "02.12.2026",
+            "hinweis": "Raiffeisen Landesbank Kärnten, Girokonto-FAQ: „Wie viel Sie mit Ihrem Girokonto ins Minus können, hängt von Ihrem Kontorahmen ab … Kontaktieren Sie Ihre:n Berater:in bezüglich eines möglichen Kontorahmens.“ Rahmen also nur auf Vereinbarung. Mittlere Sicherheit."
+          },
+          "karteOhneKredit": {
+            "url": "https://www.bankenrechner.at/girokontoDetail?idgirokonto=182566&idbank=10695&opt_ueberziehen=-1&opt_nutzer=280&opt_kreditkarte_erw=-1&action=giroDetailSubmit",
+            "stand": "02.12.2026",
+            "hinweis": "Bankenrechner: „Kosten der Debitkarte (Bankomatkarte) pro Jahr: € 0,00“, „Keine Kreditkarte enthalten“."
+          },
+          "kontofuehrung": {
+            "url": "https://www.bankenrechner.at/girokontoDetail?idgirokonto=182566&idbank=10695&opt_ueberziehen=-1&opt_nutzer=280&opt_kreditkarte_erw=-1&action=giroDetailSubmit",
+            "stand": "02.12.2026",
+            "hinweis": "Bankenrechner: „Kontoführungsgebühr / Quartal (ohne Überziehung): € 23,97“, Stand 22.10.2026."
+          },
+          "debitkarte": {
+            "url": "https://www.bankenrechner.at/girokontoDetail?idgirokonto=182566&idbank=10695&opt_ueberziehen=-1&opt_nutzer=280&opt_kreditkarte_erw=-1&action=giroDetailSubmit",
+            "stand": "02.12.2026",
+            "hinweis": "Bankenrechner: Debitkarte pro Jahr € 0,00."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 0
+        }
+      },
+      {
+        "id": "revolut-standard-at",
+        "name": "Revolut",
+        "produkt": "Standard",
+        "domain": "revolut.com",
+        "haus": "revolut",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "0 €",
+          "debitkarte": "Mastercard oder Visa, 0 €"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/gesch_ftsbedingungen_f_r_privatkunden_b48e9f7d_3.3.0_1724848527_de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Revolut Bank UAB, Geschäftsbedingungen für Privatkunden, Teil II (für alle Kunden außer Deutschland-Zweigniederlassung, gültig ab 30.10.2024): „Auf die Einlagen auf deinem Girokonto zahlen wir keine Zinsen. Du kannst Zinsen verdienen, indem du dein Geld in eines unserer Zinsprodukte einzahlst, die wir von Zeit zu Zeit anbieten können.“ Die aktuelle AT-Fassung auf revolut.com/de-AT/legal/terms/ ist für Server und Browser gesperrt (HTTP 403), deshalb ist die PDF-Fassung vom Anbieter-CDN die Quelle."
+          },
+          "keinDispoAbStart": {
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/entgeltinformation_revolut_bank_uab_zweigniederlassung_deutschland_6d6dd2df_1.1.1_1762355972_de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Revolut Bank UAB, Entgeltinformation Girokonto (Zweigniederlassung Deutschland, gültig ab 05.11.2025): „Eingeräumte Kontoüberziehung Nicht verfügbar“, „Geduldete Kontoüberziehung Nicht verfügbar“. Dazu AGB Teil II (Datei gesch_ftsbedingungen_f_r_privatkunden_b48e9f7d_3.3.0_1724848527_de.pdf): „Du kannst dir kein Geld auf deinem Konto leihen, es sei denn, du nimmst eines unserer Kreditprodukte in Anspruch.“ Eine eigene Entgeltinformation für Österreich war nicht lesbar (revolut.com/de-AT/legal/standard-fees/ gesperrt); Beleg aus dem deutschen Dokument derselben Bank, Produkt gleich."
+          },
+          "karteOhneKredit": {
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/entgeltinformation_revolut_bank_uab_zweigniederlassung_deutschland_6d6dd2df_1.1.1_1762355972_de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation: „Ausgabe und Verwaltung einer Debitkarte 0 €“; „Virtuelle Debitkarten sind kostenlos. Die erste physische Debitkarte ist kostenlos.“ Debitkarte, kein Kreditrahmen."
+          },
+          "kontofuehrung": {
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/entgeltinformation_revolut_bank_uab_zweigniederlassung_deutschland_6d6dd2df_1.1.1_1762355972_de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation: „Kontoführung 0 €“ und „Standard Konto Kostenlos“ (Dokument der Zweigniederlassung Deutschland; Österreich-Seite gesperrt)."
+          },
+          "debitkarte": {
+            "url": "https://cdn.revolut.com/terms_and_conditions/pdf/entgeltinformation_revolut_bank_uab_zweigniederlassung_deutschland_6d6dd2df_1.1.1_1762355972_de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation: erste physische Debitkarte kostenlos, jede weitere Standard-Karte 6 €."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 15,
+          "ohneBedingung": 4
+        }
+      },
+      {
+        "id": "bunq-free-at",
+        "name": "bunq",
+        "produkt": "Free",
+        "domain": "bunq.com",
+        "haus": "bunq",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "0 €"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://help.bunq.com/ (Mail-Antwort)",
+            "stand": "25.11.2026 (gelesen 02.12.2026)",
+            "hinweis": "bunq support, Mail vom 25.11.2026: „Nein, Guthaben auf dem regulären Bankkonto wird nicht automatisch verzinst. Zinsen gibt es ausschließlich auf einem separaten Sparkonto (Savings Account), das der Kunde selbst eröffnen muss.“ (Mail bunq support an finanzmuslim.com vom 25.11.2026 (Vault ~/rebrand/data/vergleiche/belege/bunq/2026-11-25-7094dc9f.txt), am 02.12.2026 gelesen)"
+          },
+          "keinDispoAbStart": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation Free Personal, Datum 16/11/2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“, „Geduldete Kontoüberziehung Dienst nicht verfügbar“. Dazu AGB V30 (16/12/2025): „bieten wir keine Dispokredite oder generelle Kredite.“ (https://static.bunq.com/framer/documents/Terms-Conditions-Personal-Account-DE.pdf)"
+          },
+          "karteOhneKredit": {
+            "url": "https://static.bunq.com/framer/documents/Terms-Conditions-Personal-Account-DE.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Privatkonto AGB V30: „Um deine Karte sicher zu halten, bieten wir keine Dispokredite oder generelle Kredite.“ Dazu bunq-Mail 25.11.2026: Die einzige Kreditoption sei ein optionales Kreditlimit auf der bunq Credit Card, „das nicht automatisch eingeräumt wird“ (Warteliste). Die Debitkarte hat keinen Kreditrahmen."
+          },
+          "kontofuehrung": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation, Datum 16/11/2026: „Kontoführung [bunq Free Personal] 0 € pro Monat“"
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 15,
+          "ohneBedingung": 4
+        }
+      },
+      {
+        "id": "bunq-core-at",
+        "name": "bunq",
+        "produkt": "Core",
+        "domain": "bunq.com",
+        "haus": "bunq",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "3,99 €"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://help.bunq.com/ (Mail-Antwort)",
+            "stand": "25.11.2026 (gelesen 02.12.2026)",
+            "hinweis": "bunq support, Mail vom 25.11.2026: „Nein, Guthaben auf dem regulären Bankkonto wird nicht automatisch verzinst. Zinsen gibt es ausschließlich auf einem separaten Sparkonto (Savings Account), das der Kunde selbst eröffnen muss.“ (Mail bunq support an finanzmuslim.com vom 25.11.2026 (Vault ~/rebrand/data/vergleiche/belege/bunq/2026-11-25-7094dc9f.txt), am 02.12.2026 gelesen)"
+          },
+          "keinDispoAbStart": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation Core Personal, Datum 16/11/2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“, „Geduldete Kontoüberziehung Dienst nicht verfügbar“. Dazu AGB V30 (16/12/2025): „bieten wir keine Dispokredite oder generelle Kredite.“ (https://static.bunq.com/framer/documents/Terms-Conditions-Personal-Account-DE.pdf)"
+          },
+          "karteOhneKredit": {
+            "url": "https://static.bunq.com/framer/documents/Terms-Conditions-Personal-Account-DE.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Privatkonto AGB V30: „Um deine Karte sicher zu halten, bieten wir keine Dispokredite oder generelle Kredite.“ Dazu bunq-Mail 25.11.2026: Die einzige Kreditoption sei ein optionales Kreditlimit auf der bunq Credit Card, „das nicht automatisch eingeräumt wird“ (Warteliste). Die Debitkarte hat keinen Kreditrahmen."
+          },
+          "kontofuehrung": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation, Datum 16/11/2026: „Kontoführung [bunq Core Personal] 3,99 € pro Monat“"
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 3
+        }
+      },
+      {
+        "id": "bunq-pro-at",
+        "name": "bunq",
+        "produkt": "Pro",
+        "domain": "bunq.com",
+        "haus": "bunq",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "9,99 €"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://help.bunq.com/ (Mail-Antwort)",
+            "stand": "25.11.2026 (gelesen 02.12.2026)",
+            "hinweis": "bunq support, Mail vom 25.11.2026: „Nein, Guthaben auf dem regulären Bankkonto wird nicht automatisch verzinst. Zinsen gibt es ausschließlich auf einem separaten Sparkonto (Savings Account), das der Kunde selbst eröffnen muss.“ (Mail bunq support an finanzmuslim.com vom 25.11.2026 (Vault ~/rebrand/data/vergleiche/belege/bunq/2026-11-25-7094dc9f.txt), am 02.12.2026 gelesen)"
+          },
+          "keinDispoAbStart": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation Pro Personal, Datum 16/11/2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“, „Geduldete Kontoüberziehung Dienst nicht verfügbar“. Dazu AGB V30 (16/12/2025): „bieten wir keine Dispokredite oder generelle Kredite.“ (https://static.bunq.com/framer/documents/Terms-Conditions-Personal-Account-DE.pdf)"
+          },
+          "karteOhneKredit": {
+            "url": "https://static.bunq.com/framer/documents/Terms-Conditions-Personal-Account-DE.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Privatkonto AGB V30: „Um deine Karte sicher zu halten, bieten wir keine Dispokredite oder generelle Kredite.“ Dazu bunq-Mail 25.11.2026: Die einzige Kreditoption sei ein optionales Kreditlimit auf der bunq Credit Card, „das nicht automatisch eingeräumt wird“ (Warteliste). Die Debitkarte hat keinen Kreditrahmen."
+          },
+          "kontofuehrung": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation, Datum 16/11/2026: „Kontoführung [bunq Pro Personal] 9,99 € pro Monat“"
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 0
+        }
+      },
+      {
+        "id": "bunq-elite-at",
+        "name": "bunq",
+        "produkt": "Elite",
+        "domain": "bunq.com",
+        "haus": "bunq",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": "gut",
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "18,99 €"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://help.bunq.com/ (Mail-Antwort)",
+            "stand": "25.11.2026 (gelesen 02.12.2026)",
+            "hinweis": "bunq support, Mail vom 25.11.2026: „Nein, Guthaben auf dem regulären Bankkonto wird nicht automatisch verzinst. Zinsen gibt es ausschließlich auf einem separaten Sparkonto (Savings Account), das der Kunde selbst eröffnen muss.“ (Mail bunq support an finanzmuslim.com vom 25.11.2026 (Vault ~/rebrand/data/vergleiche/belege/bunq/2026-11-25-7094dc9f.txt), am 02.12.2026 gelesen)"
+          },
+          "keinDispoAbStart": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation Elite Personal, Datum 16/11/2026: „Eingeräumte Kontoüberziehung Dienst nicht verfügbar“, „Geduldete Kontoüberziehung Dienst nicht verfügbar“. Dazu AGB V30 (16/12/2025): „bieten wir keine Dispokredite oder generelle Kredite.“ (https://static.bunq.com/framer/documents/Terms-Conditions-Personal-Account-DE.pdf)"
+          },
+          "karteOhneKredit": {
+            "url": "https://static.bunq.com/framer/documents/Terms-Conditions-Personal-Account-DE.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq Privatkonto AGB V30: „Um deine Karte sicher zu halten, bieten wir keine Dispokredite oder generelle Kredite.“ Dazu bunq-Mail 25.11.2026: Die einzige Kreditoption sei ein optionales Kreditlimit auf der bunq Credit Card, „das nicht automatisch eingeräumt wird“ (Warteliste). Die Debitkarte hat keinen Kreditrahmen."
+          },
+          "kontofuehrung": {
+            "url": "https://static.bunq.com/website/documents/bunq-information-sheet-fee-information-personal-de.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "bunq B.V., Entgeltinformation, Datum 16/11/2026: „Kontoführung [bunq Elite Personal] 18,99 € pro Monat“"
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": -1
+        }
+      },
+      {
+        "id": "vivid-standard-at",
+        "name": "Vivid Money",
+        "produkt": "Standard",
+        "domain": "vivid.money",
+        "haus": "vivid",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "4,90 €"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-de/terms-and-conditions-vivid-money-sa.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., AGB (v.5, geändert 12.06.2025) Ziffer 3.10: „Ihr Guthaben auf dem Vivid-Konto berechtigt Sie nicht zu Zinsen.“ Das Zinskonto „Interest rate Pocket“ ist ein getrenntes, freiwilliges Produkt."
+          },
+          "karteOhneKredit": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-standard.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Datum 08.2026: „Bereitstellung einer Debitkarte“ im Paket Standard-Konto; keine Kreditkarte, kein Kreditrahmen aufgeführt."
+          },
+          "kontofuehrung": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-standard.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Österreich 08.2026: „Kontoführung Monatlich: 4,90 €“. 0 € bei mindestens 3.000 € Guthaben am Monatsletzten oder 1.000 € Karteneinkäufen im Vormonat."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 3
+        }
+      },
+      {
+        "id": "vivid-plus-at",
+        "name": "Vivid Money",
+        "produkt": "Plus",
+        "domain": "vivid.money",
+        "haus": "vivid",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "6,90 €"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-de/terms-and-conditions-vivid-money-sa.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., AGB (v.5, geändert 12.06.2025) Ziffer 3.10: „Ihr Guthaben auf dem Vivid-Konto berechtigt Sie nicht zu Zinsen.“ Das Zinskonto „Interest rate Pocket“ ist ein getrenntes, freiwilliges Produkt."
+          },
+          "karteOhneKredit": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-plus.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Datum 08.2026: „Bereitstellung einer Debitkarte“ im Paket Plus-Konto; keine Kreditkarte, kein Kreditrahmen aufgeführt."
+          },
+          "kontofuehrung": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-plus.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Österreich 08.2026: „Kontoführung Monatlich: 6,90 €“. Jährliche Gesamtentgelte 82,80 €."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 0
+        }
+      },
+      {
+        "id": "vivid-prime-at",
+        "name": "Vivid Money",
+        "produkt": "Prime",
+        "domain": "vivid.money",
+        "haus": "vivid",
+        "werte": {
+          "zinsfreiAbStart": "gut",
+          "keinDispoAbStart": null,
+          "karteOhneKredit": "gut",
+          "kontofuehrung": "9,90 €"
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-de/terms-and-conditions-vivid-money-sa.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., AGB (v.5, geändert 12.06.2025) Ziffer 3.10: „Ihr Guthaben auf dem Vivid-Konto berechtigt Sie nicht zu Zinsen.“ Das Zinskonto „Interest rate Pocket“ ist ein getrenntes, freiwilliges Produkt."
+          },
+          "karteOhneKredit": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-prime.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Vivid Money S.A., Entgeltinformation Österreich, Datum 08.2026: „Bereitstellung einer Debitkarte“ im Paket Prime-Konto; keine Kreditkarte, kein Kreditrahmen aufgeführt."
+          },
+          "kontofuehrung": {
+            "url": "https://website-static.vivid.money/static/legal-docs/de-at/fee-information-document-prime.pdf",
+            "stand": "02.12.2026",
+            "hinweis": "Entgeltinformation Österreich 08.2026: „Kontoführung Monatlich: 9,90 €“. Jährliche Gesamtentgelte 118,80 €."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 0
         }
       }
     ],

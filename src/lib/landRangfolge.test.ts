@@ -147,7 +147,9 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
     ]);
     expect(platz("girokonto", "girokonto", GIRO_FINANZ_MAX)).toEqual([
       "dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at",
-      "easybank-easy-gratis-at", "bank-direkt-gehaltskonto-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "dadat-girokonto-at",
+      "easybank-easy-gratis-at", "bank-direkt-gehaltskonto-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bunq-free-at", "revolut-standard-at",
+      "bunq-core-at", "bank-burgenland-active-at", "bunq-elite-at", "bunq-pro-at", "hypo-ooe-konto-smart-at", "hypo-tirol-konto-pur-at", "vkb-kontopaket-smart-at",
+      "rlb-kaernten-smart-konto-at", "dadat-girokonto-at", "vivid-standard-at", "btv-btvkonto-at", "schelhammer-kontopaket-basis-at", "vivid-plus-at", "vivid-prime-at",
     ]);
     // VG20: Depot, Gold und Sparplan stehen ab Platz 2 nach Note, die Note steigt nie (Traders Place bleibt auf 1).
     for (const [schluessel, kategorie, max] of [["depot", "depot", DEPOT_FINANZ_MAX], ["edelmetalle", "edelmetall", EDELMETALL_FINANZ_MAX], ["etf-sparplan", "depot", DEPOT_FINANZ_MAX]] as const) {

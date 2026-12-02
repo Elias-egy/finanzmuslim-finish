@@ -58,19 +58,36 @@ export const deals: Deal[] = [
   // VG20, 01.12.2026: alle Einträge außer comdirect Depot beim Anbieter neu gelesen (Stand 01.12.2026). ING bis 15.12.2026 verlängert.
   // comdirect Girokonto Aktiv entfernt (Aktion endete 23.11.2026, keine Nachfolge belegt). comdirect Depot bleibt mit Stand 07.11.2026
   // ausgeblendet, bis die Anbieterseite gelesen ist. Commerzbank hat seit 09.11.2026 einen Partnerlink, aber noch keinen belegten Bonus (Seiten widersprechen sich: 50 € gegen 100 €).
+  // VG21-03, 02.12.2026: Finst neu (Code FINST20, Banner auf der Zielseite des Links, Vault data/vergleiche-ausbau/vg21/boni-dezember-2.md). Consorsbank und BBBank
+  // am 02.12.2026 neu gelesen, Betrag und Frist unverändert.
   // Neu lesen spätestens am 14.12.2026, sonst fallen die Stände vom 01.12. ab 22.12. heraus.
   {
     anbieter: "Consorsbank Girokonto",
     titel: "200 € Prämie",
     vorteil: "Eröffne das Girokonto bei der Consorsbank: Du bekommst 200 € Prämie.",
     bedingungen:
-      "Laut Consorsbank: in den ersten vier Monaten nach Eröffnung in drei aufeinanderfolgenden Monaten je mindestens 1.500 € von einem anderen Bankinstitut aufs neue Konto, dazu Einwilligung in E-Mail-Werbung, spätestens im dritten Monat erteilt und bis zur Gutschrift nicht widerrufen. Neukunde ist, wer in den letzten 6 Monaten kein Girokonto bei der Consorsbank hatte. Antrag bis 31.01.2027, Eröffnung bis 20.02.2027 abgeschlossen.",
+      "Laut Consorsbank: in den ersten vier Monaten nach Eröffnung in drei aufeinanderfolgenden Monaten je mindestens 1.500 € von einem anderen Bankinstitut aufs neue Konto, dazu Einwilligung in E-Mail-Werbung, spätestens im dritten Monat erteilt und bis zur Gutschrift nicht widerrufen. Neukunde ist, wer in den letzten 6 Monaten kein Girokonto bei der Consorsbank hatte. Antrag bis 31.01.2027, Eröffnung bis 20.02.2027 abgeschlossen. Gilt für Konten, die ab dem 03.11.2026 beantragt werden. Die Consorsbank kann die Aktion vorzeitig beenden.",
     betrag: 200,
     gueltigBis: "2027-01-31",
     partnerKurzname: "consorsbank-girokonto",
     anbieterIds: ["consorsbank-girokonto"],
     bereich: "girokonto",
-    quelle: { url: "https://www.consorsbank.de/web/Girokonto", stand: "01.12.2026" },
+    quelle: { url: "https://www.consorsbank.de/web/Girokonto", stand: "02.12.2026" },
+  },
+  {
+    anbieter: "Finst",
+    titel: "20 € Handelsgebühren zurück",
+    vorteil: "Eröffne ein Finst-Konto mit dem Code FINST20: Du bekommst 20 € deiner Handelsgebühren zurück.",
+    gutscheincode: "FINST20",
+    bedingungen:
+      "Laut Finst: „Eröffne dein Konto vor dem 31.12 mit dem Aktionscode FINST20 und erhalte €20 an Handelsgebühren zurück. Nur für neue Kunden.“ Erste EUR-Einzahlung in beliebiger Höhe per Sofortzahlung, die 20 € an Handelsgebühren kommen sofort zurück, 30 Tage gültig.",
+    betrag: 20,
+    schild: "20 € Gebühren zurück",
+    gueltigBis: "2026-12-31",
+    partnerKurzname: "finst",
+    anbieterIds: ["finst-standard"],
+    bereich: "krypto",
+    quelle: { url: "https://finst.com/de/promotion", stand: "02.12.2026" },
   },
   {
     anbieter: "comdirect Depot",
@@ -108,7 +125,7 @@ export const deals: Deal[] = [
     partnerKurzname: "bbbank-bettersmart",
     anbieterIds: ["bbbank-bettersmart"],
     bereich: "girokonto",
-    quelle: { url: "https://www.bbbank.de/privatkunden/girokonto.html", stand: "01.12.2026" },
+    quelle: { url: "https://www.bbbank.de/privatkunden/girokonto.html", stand: "02.12.2026" },
   },
   {
     anbieter: "Postbank Giro pur",

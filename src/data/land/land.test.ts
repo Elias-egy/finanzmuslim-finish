@@ -177,7 +177,8 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
   ];
 
   it("zählt Einträge; Schweiz: seit VG20 ganz draußen (Elias 01.12.2026), alle Listen Entwurf", () => {
-    expect(OESTERREICH.girokonto.anbieter).toHaveLength(10);
+    // VG21-03 (02.12.2026): 15 neue Konten (7 österreichische Banken, bunq, Revolut, Vivid), ohne Link.
+    expect(OESTERREICH.girokonto.anbieter).toHaveLength(25);
     expect(OESTERREICH.girokonto.entwurf).toBe(false);
     expect(SCHWEIZ.girokonto.anbieter).toHaveLength(20);
     expect(SCHWEIZ.depot.anbieter).toHaveLength(9);
@@ -188,7 +189,8 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(SCHWEIZ.girokonto.entwurf, "VG20: Schweiz ganz draußen (Elias 01.12.2026: „Schweiz an sich mal draußen lassen“)").toBe(true);
     expect(landHatFreigegebenes("ch")).toBe(false);
     expect(SCHWEIZ.depot.entwurf).toBe(true);
-    for (const l of [OESTERREICH.girokonto, SCHWEIZ.girokonto, SCHWEIZ.depot]) expect(l.stand).toBe("30.11.2026");
+    expect(OESTERREICH.girokonto.stand).toBe("02.12.2026");
+    for (const l of [SCHWEIZ.girokonto, SCHWEIZ.depot]) expect(l.stand).toBe("30.11.2026");
     expect(SCHWEIZ.depot.anbieter.some((a) => a.id === "revolut-depot-ch"), "Revolut Depot CH: fast nichts belegt, nicht eingebaut").toBe(false);
   });
 
@@ -203,7 +205,8 @@ describe("Länderlisten VG16: neue Girokonten und Schweizer Depots", () => {
     expect(SCHWEIZ.depot.reihenfolge!.at(-1)).toBe("zkb-depot-ch");
     // VG16 (30.11.2026, Rangfolge): Die Reihenfolge folgt der Note, die vier neuen Konten stehen darin, nicht mehr am Ende.
     for (const id of NEU_AT) expect(OESTERREICH.girokonto.reihenfolge, id).toContain(id);
-    expect(OESTERREICH.girokonto.reihenfolge!.at(-1)).toBe("dadat-girokonto-at");
+    // VG21-03: Die Reihenfolge folgt der angezeigten Note, die Vivid-Tarife (1,2) stehen am Ende, DADAT (2,2) davor.
+    expect(OESTERREICH.girokonto.reihenfolge!.at(-1)).toBe("vivid-prime-at");
   });
 
   it("neue Einträge: kein Link, keine Hilfsfelder, keine ausgeblendeten Zeilen, Abheben nie 5 ohne Beleg einer Höchstzahl", () => {
@@ -403,7 +406,9 @@ describe("Österreich nach VG20 (Elias 01.12.2026)", () => {
     expect(at(g, "dadat-girokonto-at").werte.keinDispoAbStart).toBeNull();
     expect(g.reihenfolge).toEqual([
       "dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "bank-austria-online-konto-at", "raiffeisen-girokonto-smart-at",
-      "easybank-easy-gratis-at", "bank-direkt-gehaltskonto-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "dadat-girokonto-at",
+      "easybank-easy-gratis-at", "bank-direkt-gehaltskonto-at", "bank99-smartkonto99-at", "bawag-kontobox-small-at", "bunq-free-at", "revolut-standard-at",
+      "bunq-core-at", "bank-burgenland-active-at", "bunq-elite-at", "bunq-pro-at", "hypo-ooe-konto-smart-at", "hypo-tirol-konto-pur-at", "vkb-kontopaket-smart-at",
+      "rlb-kaernten-smart-konto-at", "dadat-girokonto-at", "vivid-standard-at", "btv-btvkonto-at", "schelhammer-kontopaket-basis-at", "vivid-plus-at", "vivid-prime-at",
     ]);
   });
 
@@ -426,5 +431,31 @@ describe("Österreich nach VG20 (Elias 01.12.2026)", () => {
     expect(zeilenFuerLand([zeile], "de")[0].teilsText).toBeUndefined();
     expect(zinsDispoZeile("gut", "teils", "Überziehung", true).text).toBe("Ohne Zinsen, Überschreitung möglich");
     expect(zinsDispoZeile("gut", "teils", "Dispo").text).toBe("Ohne Zinsen, Dispo abschaltbar");
+  });
+});
+
+/* VG21-03 (02.12.2026, Elias: „Jetzt haben wir nur zehn drin. Es gibt deutlich, deutlich, deutlich mehr Banken“): 15 neue Girokonten Österreich ohne Partnerlink. */
+describe("Girokonto Österreich VG21-03: 15 neue Konten", () => {
+  const NEU = [
+    "hypo-tirol-konto-pur-at", "bank-burgenland-active-at", "vkb-kontopaket-smart-at", "hypo-ooe-konto-smart-at", "btv-btvkonto-at", "schelhammer-kontopaket-basis-at",
+    "rlb-kaernten-smart-konto-at", "bunq-free-at", "bunq-core-at", "bunq-pro-at", "bunq-elite-at", "vivid-standard-at", "vivid-plus-at", "vivid-prime-at", "revolut-standard-at",
+  ];
+  const REGION: Record<string, string> = {
+    "hypo-tirol-konto-pur-at": "online österreichweit", "btv-btvkonto-at": "online österreichweit", "bank-burgenland-active-at": "Filialen im Burgenland",
+    "vkb-kontopaket-smart-at": "Filialen in Oberösterreich", "hypo-ooe-konto-smart-at": "Filialen in Oberösterreich", "schelhammer-kontopaket-basis-at": "Privatbank in Wien",
+    "rlb-kaernten-smart-konto-at": "Filialen in Kärnten",
+  };
+  it("alle 15 stehen in der Liste und der festen Reihenfolge, ohne Link, ohne Hilfsfelder; die österreichischen Banken nennen ihre Region", () => {
+    const g = OESTERREICH.girokonto;
+    for (const id of NEU) {
+      const a = g.anbieter.find((x) => x.id === id)!;
+      expect(a, id).toBeTruthy();
+      expect(a.link, `${id} Link`).toBeUndefined();
+      expect(g.reihenfolge, id).toContain(id);
+      expect(Object.keys(a).filter((k) => ["status", "region", "zusatz", "kommentar", "vorschlagZins", "dispoHinweis", "vg21"].includes(k)), id).toEqual([]);
+      if (REGION[id]) expect(a.produkt, id).toContain(REGION[id]);
+    }
+    expect(g.reihenfolge).toHaveLength(25);
+    expect(g.anbieter.some((a) => /klarna|wise/i.test(a.id)), "Klarna und Wise bleiben draußen").toBe(false);
   });
 });
