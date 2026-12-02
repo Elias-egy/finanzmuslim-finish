@@ -59,7 +59,11 @@ const KOPF_ZIEL: Record<string, { ziel: string; text: string; ohneZum?: boolean 
   // Auto (SEO88): bis zum Barkauf das Ersparte halal anlegen, Money Page /vergleich/depot (Karte auto-kaufen-ohne-zinsen-halal).
   "/blog/auto-kaufen-ohne-zinsen-halal": { ziel: "/vergleich/depot", text: "Match finden", ohneZum: true },
   // Aktien (SEO61): der einfache Weg ist ein Halal ETF im Depot (Karte sind-aktien-haram.md, Station 1 Kopfknopf).
-  "/blog/sind-aktien-haram": { ziel: "/vergleich/depot", text: "Match finden", ohneZum: true },
+  // SEO97 (Elias SEO96-03: „hier hast du gar nicht dieses Match-Thema eingebaut bei Sind Aktien haram?“): Kopfknopf zum Check mit der
+  // Depot-Art wie bei Bitcoin und den Kaufseiten, statt in den Depot-Vergleich.
+  "/blog/sind-aktien-haram": { ziel: "/check?art=depot&quelle=kopf", text: "Match finden", ohneZum: true },
+  // SEO97: Bitcoin bekam bisher den Check ohne Art (KOPF_STANDARD); jetzt gleich mit der Depot-Art, weil alle Aufrufe der Seite zum Depot führen.
+  "/blog/ist-bitcoin-halal": { ziel: "/check?art=depot&quelle=kopf", text: "Match finden", ohneZum: true },
   // Kredit (SEO71): Sparen statt Kredit fängt beim Konto ohne Dispo an (Seiten-Prüfer SEO70 S1, Karte halal-kredit Money Page Girokonto).
   "/blog/halal-kredit": { ziel: "/vergleich/girokonto", text: "Match finden", ohneZum: true },
   // Trade Republic Alternative (SEO82): Kaufseite, Money Page ist der Depot-Vergleich (Karte trade-republic-alternative.seo.json).
@@ -68,6 +72,8 @@ const KOPF_ZIEL: Record<string, { ziel: string; text: string; ohneZum?: boolean 
   "/blog/trade-republic-alternative": { ziel: "/check?art=depot&quelle=kopf", text: "Match finden", ohneZum: true },
   // Scalable Capital vs Trade Republic (SEO86): Paarseite, gleiche Money Page und gleicher Kopfknopf wie die TR-Seite (Karte scalable-capital-vs-trade-republic.seo.json).
   "/blog/scalable-capital-vs-trade-republic": { ziel: "/check?art=depot&quelle=kopf", text: "Match finden", ohneZum: true },
+  // SEO97 Muster Erfahrungen (noindex): gleicher Kopfknopf wie die Paarseite.
+  "/blog/scalable-capital-erfahrungen": { ziel: "/check?art=depot&quelle=kopf", text: "Match finden", ohneZum: true },
   // SEO85: der Geschäftskonto-Beitrag ist jetzt Ratgeber unter /vergleich/geschaeftskonto (Elias SEO84-03), kein eigener Kopfknopf mehr.
   "/blog/girokonto-ohne-zinsen": KOPF_KONTO,
   "/blog/dispo-und-schulden": KOPF_KONTO,

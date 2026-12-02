@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
 import Aufruf from "@/components/Aufruf";
+import { MatchBuehne } from "@/components/CheckEinstieg";
+import { ereignis } from "@/lib/messung";
 
 /**
  * Bausteine aller Blogbeiträge im Aufbau von /blog/halal-etf (Elias SEO48, 04.11.2026: „beste Halal ETFs kannst du alles
@@ -875,5 +877,127 @@ export const Bildschirm = ({ src, alt, breite, hoehe, quelle }: { src: string; a
   <figure data-vorlage="bildschirm" className="mt-6 max-w-[664px]">
     <img src={src} alt={alt} width={breite} height={hoehe} loading="lazy" decoding="async" className="block h-auto w-full border border-border" />
     <figcaption className="mt-2 text-[13px] leading-snug text-muted-foreground">{quelle}</figcaption>
+  </figure>
+);
+
+/**
+ * Aufruf mit der Match-Animation (Elias SEO96-03, 02.12.2026, Vault raw/2026-12-02-elias-seo96-03-muster-match-cta-versus-erfahrung.md:
+ * „Finde dein passendes Bankkonto oder dein passenden Broker oder so, oder deine passende Investment-App als Muslim. Und dann einfach
+ * die Match-Animation. Ich glaube, das ist besser.“). Die Animation ist dieselbe wie in den Freebies und auf
+ * /blog/scalable-capital-vs-trade-republic (MatchBuehne aus CheckEinstieg.tsx), der Knopf blau und rund (Regelbuch seo-und-blog,
+ * SEO84-03: „Finde dein Match“ als blauer runder Knopf). Titel je Thema aus MATCH_TITEL, kein Satz dazwischen.
+ */
+export const MATCH_TITEL = {
+  broker: "Finde deinen passenden Broker als Muslim",
+  konto: "Finde dein passendes Bankkonto als Muslim",
+  app: "Finde deine passende Investment-App als Muslim",
+} as const;
+
+const matchZiel = (art: "depot" | "konto") => `/check?art=${art}`;
+
+/** Blauer runder Knopf „Finde dein Match“ zum Check (wie MatchKnopf in ScalableVsTradeRepublic.tsx), für Seitenleiste und Fazit. */
+export const MatchKnopf = ({
+  art = "depot",
+  seite,
+  stelle,
+  className = "",
+}: {
+  art?: "depot" | "konto";
+  seite: string;
+  stelle: string;
+  className?: string;
+}) => (
+  <Link
+    to={matchZiel(art)}
+    onClick={() => ereignis("freebie_check_klick", { check: true, quelle: "blog", im: "blog", seite, stelle })}
+    className={`group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-[16px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover ${className}`}
+  >
+    Finde dein Match
+    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
+  </Link>
+);
+
+export const MatchAufruf = ({
+  id,
+  titel,
+  art = "depot",
+  seite,
+  stelle,
+}: {
+  id: string;
+  titel: string;
+  art?: "depot" | "konto";
+  seite: string;
+  stelle: string;
+}) => (
+  <aside aria-labelledby={id} data-check-einstieg="blog" data-vorlage="match-aufruf" className="ce mt-12 max-w-[664px]">
+    <p id={id} className="ce-titel ce-titel--klein">
+      {titel}
+    </p>
+    <MatchBuehne art={art} quelle="kopf" />
+    <Link
+      to={matchZiel(art)}
+      onClick={() => ereignis("freebie_check_klick", { check: true, quelle: "blog", im: "blog", seite, stelle })}
+      className="ce-knopf"
+    >
+      Finde dein Match
+      <ArrowRight aria-hidden />
+    </Link>
+  </aside>
+);
+
+/**
+ * Zwei-Spalten-Tabelle für Versus-Beiträge wie Finanzfluss „Scalable Capital vs. Trade Republic“ (Vorbild ff-versus-1440-kostenmodell-
+ * zwei-spalten.jpg: je Merkmal eine Tabelle „A | B“). Das Merkmal steht klein über beiden Werten, damit die Tabelle auch bei 360 px
+ * ohne Wischen passt (Konzept 6b „Versus“, CLAUDE.md „Handy zuerst“). Quelle in einer Zeile darunter, nicht in jeder Zelle (R 25.11.).
+ */
+export const ZweiSpalten = ({
+  kopf,
+  zeilen,
+  quelle,
+  label,
+}: {
+  kopf: [ReactNode, ReactNode];
+  zeilen: { merkmal: string; a: ReactNode; b: ReactNode }[];
+  quelle?: ReactNode;
+  label: string;
+}) => (
+  <figure data-vorlage="zwei-spalten" className="mt-5 max-w-[720px]">
+    <table aria-label={label} className="w-full table-fixed border-collapse border border-border text-[15px]">
+      <thead>
+        <tr className="bg-muted text-left">
+          {kopf.map((k, i) => (
+            <th
+              key={i}
+              scope="col"
+              className={`w-1/2 px-3 py-3 align-bottom text-[15px] font-semibold leading-snug text-foreground sm:px-4 ${i === 1 ? "border-l border-border" : ""}`}
+            >
+              {k}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      {zeilen.map((z) => (
+        <tbody key={z.merkmal} className="border-t border-border">
+          <tr>
+            <th
+              scope="rowgroup"
+              colSpan={2}
+              className="px-3 pb-0 pt-3 text-left font-mono text-[12px] font-normal uppercase tracking-[0.08em] text-muted-foreground sm:px-4"
+            >
+              {z.merkmal}
+            </th>
+          </tr>
+          <tr>
+            {[z.a, z.b].map((w, i) => (
+              <td key={i} className={`px-3 pb-3 pt-1.5 align-top leading-snug text-foreground/85 sm:px-4 ${i === 1 ? "border-l border-border" : ""}`}>
+                <Fragment>{w}</Fragment>
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      ))}
+    </table>
+    {quelle && <figcaption className="mt-2 max-w-[664px] text-[13px] leading-relaxed text-muted-foreground">{quelle}</figcaption>}
   </figure>
 );

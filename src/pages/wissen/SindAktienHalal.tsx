@@ -10,7 +10,6 @@ import { PLATZ1, polster, zahlAus } from "@/lib/polster";
 import { etfListe, etfsBei } from "@/data/halalEtfListe";
 import {
   AnbieterKasten,
-  AutorAufruf,
   BIO,
   Bildschirm,
   DasWichtigste,
@@ -24,6 +23,9 @@ import {
   LINKEDIN,
   LINKEDIN_FIRMA,
   Marke,
+  MATCH_TITEL,
+  MatchAufruf,
+  MatchKnopf,
   PROFILE,
   Seitenleiste,
   SITE,
@@ -62,8 +64,7 @@ const LESEZEIT = 9;
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zu den Grenzen bei Zinsen gibt es abweichende Auffassungen. Firmenlogos sind Beispiele, kein Urteil über diese Firmen. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
 
-/** Der Knopf aller Aufrufe, gleich im Kopf (SiteHeader.tsx, KOPF_ZIEL), in der Seitenleiste und im Aufruf mit Foto. */
-const KNOPF = "Halal anlegen";
+/* SEO97: Der Knopf „Halal anlegen“ entfällt; Seitenleiste und Aufruf führen zum Match („Finde dein Match“, Elias SEO96-03). */
 
 type Abschnitt = { id: string; titel: string; leiste?: boolean; kurz?: string };
 const ABSCHNITTE: Abschnitt[] = [
@@ -676,13 +677,14 @@ const SindAktienHalal = () => {
       <Seo title={`${SEO_TITEL} | finanzmuslim`} description={META} path={PFAD} jsonLd={graph()} />
       <div className="container py-8 md:py-12">
         <div className="mx-auto max-w-[720px] xl:grid xl:max-w-[1048px] xl:grid-cols-[280px_minmax(0,720px)] xl:gap-12">
+          {/* SEO97 (Elias SEO96-03): Kasten am Rand führt zum Match wie auf /blog/scalable-capital-vs-trade-republic, Titel nach Elias' Wortlaut. */}
           <Seitenleiste
             inhalt={inhalt}
-            etikett="Aktien halal kaufen"
-            titel="Deine Ersparnisse halal anlegen?"
-            text="Ein Halal ETF kauft viele Firmen auf einmal und ist zertifiziert. Im Vergleich siehst du, welches Depot ihn als Sparplan hat und keine Zinsen aufs Guthaben zahlt."
-            ziel="/vergleich/depot"
-            knopf={KNOPF}
+            etikett="Dein Match"
+            titel={MATCH_TITEL.broker}
+            ziel="/check?art=depot"
+            knopf="Finde dein Match"
+            knopfKnoten={<MatchKnopf seite={PFAD} stelle="leiste" className="mt-4 w-full" />}
           />
 
           <div className="min-w-0">
@@ -794,8 +796,9 @@ const SindAktienHalal = () => {
                   <Kernsatz>Nicht die Aktie ist das Problem, sondern was die Firma macht.</Kernsatz>
                 </section>
 
-                {/* Erster Anbieter-Kasten nach dem zweiten Inhaltsblock, zwischen einem Viertel und einem Drittel wie bei Frontal (Elias SEO67) */}
-                <AnbieterKasten titel="Depots für deinen Halal ETF" anbieter={ANBIETER} />
+                {/* Erster Aufruf nach dem zweiten Inhaltsblock, zwischen einem Viertel und einem Drittel wie bei Frontal (Elias SEO67).
+                    SEO97 (Elias SEO96-03 „lieber die Match-Animation … Ich glaube, das ist besser“): Match-Animation statt Anbieter-Kasten. */}
+                <MatchAufruf id="match-broker" titel={MATCH_TITEL.broker} seite={PFAD} stelle="drittel" />
 
                 <section className="mt-14">
                   <Ueber id="welche-aktien" />
@@ -915,14 +918,8 @@ const SindAktienHalal = () => {
                   </div>
                 </section>
 
-                <AutorAufruf
-                  bild={eliasPortrait}
-                  etikett="In die Praxis"
-                  titel="Aktien halal, ohne selbst zu prüfen"
-                  text="Ein Halal ETF kauft viele Firmen auf einmal und ist zertifiziert, schon ab einem kleinen Sparplan. Im Vergleich siehst du, welches Depot dafür passt und keine Zinsen aufs Guthaben zahlt."
-                  ziel="/vergleich/depot"
-                  knopf={KNOPF}
-                />
+                {/* SEO97: der Kasten „Aktien halal, ohne selbst zu prüfen“ mit Knopf „Halal anlegen“ entfällt, sein Ziel trägt jetzt die
+                    Match-Animation weiter oben (Elias SEO96-03); sonst stünden zwei Aufrufe zum selben Ziel kurz hintereinander. */}
 
                 <section className="mt-14">
                   <Ueber id="trading" />

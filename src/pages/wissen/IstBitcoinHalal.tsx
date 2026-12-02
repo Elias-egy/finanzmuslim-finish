@@ -8,7 +8,6 @@ import { PLATZ1 } from "@/lib/polster";
 import { etfListe, etfsBei } from "@/data/halalEtfListe";
 import {
   AnbieterKasten,
-  AutorAufruf,
   BIO,
   Bildschirm,
   DasWichtigste,
@@ -20,6 +19,9 @@ import {
   LINKEDIN,
   LINKEDIN_FIRMA,
   Marke,
+  MATCH_TITEL,
+  MatchAufruf,
+  MatchKnopf,
   PROFILE,
   Seitenleiste,
   SITE,
@@ -58,8 +60,7 @@ const LESEZEIT = 6;
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zu Bitcoin gibt es abweichende Auffassungen. Kryptowährungen schwanken stark, ein Totalverlust ist möglich.";
 
-/** Knopf aller Aufrufe (E17: einzeilig „Halal anlegen“). */
-const KNOPF = "Halal anlegen";
+/* SEO97: Der Knopf „Halal anlegen“ entfällt; Seitenleiste und Aufruf führen zum Match („Finde dein Match“, Elias SEO96-03). */
 
 type Abschnitt = { id: string; titel: string; leiste?: boolean; kurz?: string };
 const ABSCHNITTE: Abschnitt[] = [
@@ -343,13 +344,15 @@ const IstBitcoinHalal = () => {
       <Seo title={`${SEO_TITEL} | finanzmuslim`} description={META} path={PFAD} jsonLd={graph()} />
       <div className="container py-8 md:py-12">
         <div className="mx-auto max-w-[720px] xl:grid xl:max-w-[1048px] xl:grid-cols-[280px_minmax(0,720px)] xl:gap-12">
+          {/* SEO97 (Elias SEO96-03 „guck die Posts für dein Fundament … lieber die Match-Animation“): Kasten am Rand führt zum Match,
+              vorher „Erst das Fundament / Erst ein Depot, dann Krypto?“ mit „Halal anlegen“. */}
           <Seitenleiste
             inhalt={inhalt}
-            etikett="Erst das Fundament"
-            titel="Erst ein Depot, dann Krypto?"
-            text="Ein Sparplan im Depot ist das Fundament. Im Vergleich siehst du, welches Depot keine Zinsen aufs Guthaben zahlt."
-            ziel="/vergleich/depot"
-            knopf={KNOPF}
+            etikett="Dein Match"
+            titel={MATCH_TITEL.broker}
+            ziel="/check?art=depot"
+            knopf="Finde dein Match"
+            knopfKnoten={<MatchKnopf seite={PFAD} stelle="leiste" className="mt-4 w-full" />}
           />
 
           <div className="min-w-0">
@@ -434,7 +437,9 @@ const IstBitcoinHalal = () => {
                 {/* Google-Kasten nach der ersten Tabelle wie /blog/ist-leasing-haram (SEO89). */}
                 <GoogleKasten />
 
-                <AnbieterKasten titel="Depots für dein Fundament" anbieter={ANBIETER} />
+                {/* SEO97 (Elias SEO96-03): Match-Animation statt Anbieter-Kasten „Depots für dein Fundament“, an derselben Stelle
+                    zwischen einem Viertel und einem Drittel (Elias SEO67). */}
+                <MatchAufruf id="match-broker" titel={MATCH_TITEL.broker} seite={PFAD} stelle="drittel" />
 
                 <section className="mt-14">
                   <Ueber id="wer-sagt-was" />
@@ -472,14 +477,8 @@ const IstBitcoinHalal = () => {
                   </Text>
                 </section>
 
-                <AutorAufruf
-                  bild={eliasPortrait}
-                  etikett="In die Praxis"
-                  titel="Erst das Fundament, dann die Beimischung"
-                  text="Bevor du über Bitcoin nachdenkst, steht bei den meisten noch kein Depot. Ein Sparplan ist der ruhige Anfang. Im Vergleich siehst du, welches Depot dafür passt und keine Zinsen aufs Guthaben zahlt."
-                  ziel="/vergleich/depot"
-                  knopf={KNOPF}
-                />
+                {/* SEO97: der Kasten „Erst das Fundament, dann die Beimischung“ mit Knopf „Halal anlegen“ entfällt, sein Ziel trägt jetzt die
+                    Match-Animation weiter oben (Elias SEO96-03). */}
 
                 <section className="mt-14">
                   <Ueber id="argumente" />
@@ -584,7 +583,8 @@ const IstBitcoinHalal = () => {
                   </Text>
                 </section>
 
-                <AnbieterKasten titel="Depots für dein Fundament" anbieter={ANBIETER} />
+                {/* SEO97: Titel wie im Aktien-Muster statt „Depots für dein Fundament“ (Elias SEO96-03 stellte das Wort in Frage). */}
+                <AnbieterKasten titel="Depots für deinen Halal ETF" anbieter={ANBIETER} />
 
                 <aside className="mt-12 border border-border p-5 md:p-6" aria-labelledby="ueber-den-autor">
                   <Etikett>
