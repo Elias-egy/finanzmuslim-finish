@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import ScalableVsTradeRepublic, { META, scalableVorn, TITEL } from "./ScalableVsTradeRepublic";
+import ScalableVsTradeRepublic, { DATEN_AUSSAGEN, META, scalableVorn, TITEL } from "./ScalableVsTradeRepublic";
 
 /**
  * SEO86: Die Paarseite sagt „Scalable Capital liegt vorn“ im ersten Satz. Das stimmt nur, solange die Daten des Depot-Vergleichs es
@@ -31,6 +31,42 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
 
   it("die Daten tragen den Sieger im ersten Satz", () => {
     expect(scalableVorn).toBe(true);
+  });
+
+  // Prüfbericht Muster 1 (02.12.2026): fest geschriebene Sätze stimmen nur, solange die Daten sie tragen.
+  it("die Daten tragen die fest geschriebenen Sätze (günstigste Order, nur einer fehlt, gleiche App-Noten, nur Trade Republic wöchentlich)", () => {
+    expect(DATEN_AUSSAGEN).toEqual({ sbOrderAmGuenstigsten: true, sbFehltEiner: true, appsGleich: true, nurTrWoechentlich: true });
+  });
+
+  it("der Abstand der Order steht aus den Daten gerechnet, nie als feste Zahl", () => {
+    const text = zeige().textContent ?? "";
+    expect(text).not.toMatch(/5 Cent weniger je Order/);
+    expect(text).toMatch(/Mit 0,95 € zahlst du 4 Cent weniger als bei Scalable Capital und 5 Cent weniger als bei Trade Republic/);
+    expect(text).toMatch(/dazwischen liegt ein Cent je Order/);
+  });
+
+  it("kein Platzhalter-Bild und keine Unterzeile ohne Bild bei Trade Republic", () => {
+    const c = zeige();
+    expect(c.textContent ?? "").not.toMatch(/Bild folgt/);
+    const abschnitt = c.querySelector("#trade-republic")!.closest("section")!;
+    expect(abschnitt.querySelector("figure, img")).toBeNull();
+    expect(abschnitt.textContent ?? "").not.toMatch(/Bild aus meiner App/);
+  });
+
+  it("Partnerknöpfe tragen das Etikett Werbung direkt daneben, beide Aufrufe sagen, was sich öffnet", () => {
+    const c = zeige();
+    for (const a of c.querySelectorAll('section a[rel~="sponsored"]')) {
+      expect(a.parentElement!.textContent ?? "").toMatch(/Werbung/);
+    }
+    expect(c.querySelector('[data-vorlage="aufruf-block"]')!.textContent).toMatch(/Öffnet unseren Depot-Vergleich\./);
+    expect(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent).toMatch(/Öffnet unseren Depot-Vergleich\./);
+  });
+
+  it("jede Antwort bei den Fragen steht in zwei Absätzen", () => {
+    const c = zeige();
+    for (const h3 of c.querySelectorAll('[data-vorlage="fragen-offen"] h3')) {
+      expect(h3.nextElementSibling!.querySelectorAll("p").length).toBe(2);
+    }
   });
 
   it("Title unter 60 Zeichen, Meta 150 bis 160, genau eine H1 gleich dem Title", () => {
@@ -72,7 +108,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(schluss.length).toBe(1);
     expect(schluss[0].querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
     expect(schluss[0].textContent).toMatch(/Dein nächster Schritt/);
-    expect(schluss[0].textContent).toMatch(/Top 3 Depots an/);
+    expect(schluss[0].textContent).toMatch(/Top 3 Depots\san/);
   });
 
   it("die Fragen stehen offen, mit Link im Text, und das Schema trägt den reinen Text", () => {

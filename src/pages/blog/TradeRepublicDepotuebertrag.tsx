@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
-import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE, Werbung } from "@/components/blog/bausteine";
+import eliasPortrait from "@/assets/elias-autor.webp";
+import { BIO, INSTAGRAM, LINKEDIN, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE, Werbung } from "@/components/blog/bausteine";
 import {
   AufrufBlock,
   BeitragsKopf,
   BeitragsRahmen,
-  BildMitUnterzeile,
   DasWichtigsteListe,
   Fliesstext,
   FragenOffen,
@@ -22,13 +23,31 @@ import {
 } from "@/components/blog/bausteine2";
 import { kostenKurz } from "@/data/kostenKurz";
 import { anzahl, tradeRepublic } from "@/data/depotRatgeber";
+import { SPITZE_SATZ_DEPOT } from "@/data/reihenfolgeText";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
 /**
- * Muster 2, Wechsel-Anleitung „Trade Republic Depotübertrag“ (SEO99, Text: ~/.claude/handoffs/seo99-setup/text-muster-2-wechsel-anleitung.md,
- * wortgleich übernommen). Nur Vorschau: noindex, nicht in der Sitemap. Namen, Halal-Zählung, Order, Depot und Sparplan der drei vorderen
- * Depots kommen aus den Depot-Daten (topDrei, depotRatgeber, kostenKurz), nicht aus dem Text. Stellen „[Elias: …]“ und „[LINK: …]“
- * stehen als sichtbar markierte Lücke im Text, die fünf Bild-Plätze zeigen den Platzhalter von BildMitUnterzeile.
+ * Muster 2, Wechsel-Anleitung „Trade Republic Depotübertrag“ (SEO99). Text nach ~/.claude/handoffs/seo99-setup/text-muster-2-wechsel-anleitung.md,
+ * berichtigt nach pruefer-muster-2.md (02.12.2026). Nur Vorschau: noindex, nicht in der Sitemap.
+ *
+ * Regeln dieser Fassung:
+ * - Jede Tatsache steht mit Quelle im Kommentar darüber. Alle Seiten am 02.12.2026 per curl neu gelesen.
+ * - Kein Anbieter wird im Fließtext bevorzugt: Namen, Halal-Zählung, Order, Depot und Sparplan der drei vorderen Depots stehen nur in
+ *   der Depot-Tabelle und kommen aus den Depot-Daten (topDrei, depotRatgeber, kostenKurz). Der Aufruf führt zum Depot-Vergleich.
+ * - Wo nur Elias' eigene Trade-Republic-App die Antwort zeigt (Menüname, Ort), steht kein Menüname, sondern ein neutraler Satz und
+ *   ein Kommentar „Foto und Menüname von Elias“. Bildplätze ohne echtes Foto sind herausgenommen; der Kommentar sagt, welches Foto dorthin kommt.
+ *
+ * Quellen (Kürzel in den Kommentaren):
+ * BAFIN  bafin.de/SharedDocs/FAQs/DE/Verbraucher/GeldanlageWertpapiere/Wertpapierhandel/02_depotuebertrag.html
+ * VZ     verbraucherzentrale.de/wissen/geld-versicherungen/sparen-und-anlegen/wertpapierdepot-so-fuehren-sie-es-so-koennen-sie-es-wechseln-5847 (Stand 04.02.2025)
+ * VZPDF  verbraucherzentrale.de/sites/default/files/migration_files/media143261A.pdf (Checkliste „Schritt für Schritt zum neuen Wertpapierdepot“)
+ * FTTR   finanztip.de/wertpapierdepot/depotwechsel/depotuebertrag-trade-republic/ (Stand 15.01.2026)
+ * FTDW   finanztip.de/wertpapierdepot/depotwechsel/ (Stand 10.12.2025)
+ * TRSUP  traderepublic.com/de-de/support (Seiten-Payload _payload.json, Abschnitt Bruchteile)
+ * TRZINS traderepublic.com/de-de/zinsen (Seiten-Payload _payload.json, Frage „Kann ich die Zinsen deaktivieren?“)
+ * SBP    smartbrokerplus.de/de-de/depotuebertrag/ (FAQ „Wie erfolgt der Depotübertrag von Trade Republic zu SMARTBROKER+?“, März 2026)
+ * ESTG   gesetze-im-internet.de/estg/__43a.html
+ * REPO   src/data/brokerVergleich.ts, kostenKurz.ts, zinsHinweise.ts, rangfolge.ts (DEPOT_SPITZE), reihenfolgeText.ts
  */
 
 const PFAD = "/blog/trade-republic-depotuebertrag";
@@ -37,9 +56,10 @@ const DATUM = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
 
 const TITEL = "Trade Republic Depotübertrag 2026 Schritt für Schritt zum neuen Broker";
 const TITLE_TAG = "Trade Republic Depotübertrag 2026 Schritt für Schritt";
+// Meta ohne „in der App starten“ (Menüweg ist nicht belegt, Prüfer S2); 150 bis 160 Zeichen, Hauptwort vorn, kein Doppelpunkt.
 const META =
-  "Trade Republic Depotübertrag 2026 in fünf Schritten. Wo du ihn in der App startest und warum Bruchstücke und Sparpläne nicht mit ins neue Depot umziehen.";
-const UNTERZEILE = "Wie du dein Depot aus der Trade-Republic-App zu einem neuen Broker umziehst und was du vorher verkaufen musst.";
+  "Trade Republic Depotübertrag 2026 in fünf Schritten. Warum er dich keinen Cent kostet und was du vor dem Umzug in dein neues Depot noch verkaufen musst.";
+const UNTERZEILE = "Wie du dein Depot von Trade Republic zu einem neuen Broker umziehst und was du vorher verkaufen musst.";
 
 /* ------------------------------------------------------------------ */
 /* Daten aus dem Depot-Vergleich                                       */
@@ -51,21 +71,20 @@ const must = <T,>(x: T | null | undefined, was: string): T => {
 };
 const tr: RohAnbieter = must(tradeRepublic as RohAnbieter | undefined, "Trade Republic");
 const drei = topDrei();
-const [d1, d2, d3] = [drei[0]?.anbieter, drei[1]?.anbieter, drei[2]?.anbieter];
-if (!d1 || !d2 || !d3) throw new Error("Weniger als drei Depots mit Partnerlink vorn im Depot-Vergleich");
+if (drei.length < 3) throw new Error("Weniger als drei Depots mit Partnerlink vorn im Depot-Vergleich");
 
-const reihe = (teile: string[]) => (teile.length > 1 ? `${teile.slice(0, -1).join(", ")} und ${teile[teile.length - 1]}` : (teile[0] ?? ""));
 const euroText = (s: string) => s.replace(/(\d)\s?€/g, "$1 €");
 const etf = (a: RohAnbieter) => must(anzahl(a, "halalEtfsFonds"), `Halal-ETFs ${a.name}`);
-/** „11“ oder „alle 12“, wie der Satz „bei S Broker 11 und bei flatex alle 12“ es braucht. */
-const kaufstBei = (a: RohAnbieter) => (etf(a).x === etf(a).y ? `alle ${etf(a).y}` : String(etf(a).x));
-const GESAMT = etf(d1).y;
+const GESAMT = etf(tr).y;
+const vorneEtf = drei.map((d) => etf(d.anbieter).x);
+const [VORNE_MIN, VORNE_MAX] = [Math.min(...vorneEtf), Math.max(...vorneEtf)];
+const VORNE_SPANNE = VORNE_MIN === VORNE_MAX ? `je ${VORNE_MIN}` : `${VORNE_MIN} bis ${VORNE_MAX}`;
 
 /** Order als Text: „1€, ab 500€: 0€“ wird „1 € unter 500 €, ab 500 € 0 €“, sonst die Kurzform mit Leerzeichen vor dem Euro-Zeichen. */
 const orderText = (a: RohAnbieter) => {
   const kurz = kostenKurz(a.id, "orderkosten");
   if (!kurz) {
-    // Ohne Kurzform steht die Zahl der Order aus dem Vergleich; S Broker nennt „ab“ so im Text (Q10 „bereits ab 0,95 Euro“).
+    // Ohne Kurzform steht die Zahl der Order aus dem Vergleich; S Broker nennt „ab“ so (sbroker.de „bereits ab 0,95 Euro“).
     return `ab ${euroText(String(a.werte.orderkosten ?? ""))}`;
   }
   const m = /^(\d+(?:,\d+)?)€, ab (\d+)€: 0€$/.exec(kurz);
@@ -75,10 +94,28 @@ const sparplanText = (a: RohAnbieter) => {
   const ab = /^([\d.,]+)\s?€/.exec(String(a.werte.sparrate ?? ""))?.[1] ?? "";
   return `${euroText(String(a.werte.etfSparplanKosten ?? "0€"))}, ab ${ab} €`;
 };
-const EINSTELLEN: Record<string, string> = {
-  "s-broker-direkt-depot": "KontoPlus nicht beantragen",
-  "smartbroker-plus-depot": "Zinskonto nicht eröffnen",
-  "flatex-depot": "Kredit in Textform ablehnen",
+
+/**
+ * Was du bei den Zinsen einstellst, je Depot (REPO zinsHinweise.ts): sbroker „Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen.
+ * Das KontoPlus ist ein eigenes Konto: Beantrage es nicht.“; smartbroker „Zinsen gibt es nur auf dem Zinskonto, das du eigens eröffnen
+ * müsstest. Eröffne es nicht.“; flatex „flatex räumt dir mit dem Depot automatisch einen Kredit ein, Zinsen fallen nur an, wenn du ihn
+ * nutzt. Lehne ihn in Textform ab.“
+ */
+const ZINSEN: Record<string, string> = {
+  "s-broker-direkt-depot": "Verrechnungskonto mit 0 %, KontoPlus nicht beantragen",
+  "smartbroker-plus-depot": "Zinsen nur auf eigenem Zinskonto, das nicht eröffnen",
+  "flatex-depot": "Kredit kommt automatisch, in Textform ablehnen",
+};
+
+/**
+ * Wie das Depot Überträge von anderen Banken annimmt. sbroker.de/service/leistungen/depotuebertrag: „Am einfachsten übertragen Sie Ihre
+ * Wertpapiere zum S Broker online mit dem Depotübertrags-Service“; SBP: „die Beauftragung des Depotübertrags erfolgt über die SMARTBROKER+
+ * App sowie Webapp“; flatex.de/service/formulare: „Konto-/Depotübertrag an die flatexDEGIRO Bank SE“ (Formular).
+ */
+const UEBERTRAG_ZU: Record<string, string> = {
+  "s-broker-direkt-depot": "online mit dem Übertrags-Service",
+  "smartbroker-plus-depot": "in der App",
+  "flatex-depot": "mit eigenem Formular",
 };
 
 const depotZeilen = [
@@ -86,7 +123,8 @@ const depotZeilen = [
   { schluessel: "depot", merkmal: "Depot im Jahr", werte: drei.map((d) => euroText(String(d.anbieter.werte.depotgebuehr ?? ""))) },
   { schluessel: "order", merkmal: "Order", werte: drei.map((d) => orderText(d.anbieter)) },
   { schluessel: "sparplan", merkmal: "ETF-Sparplan", werte: drei.map((d) => sparplanText(d.anbieter)) },
-  { schluessel: "einstellen", merkmal: "Was du einstellst", werte: drei.map((d) => EINSTELLEN[d.anbieter.id] ?? "") },
+  { schluessel: "zinsen", merkmal: "Was du bei den Zinsen einstellst", werte: drei.map((d) => ZINSEN[d.anbieter.id] ?? "") },
+  { schluessel: "uebertrag", merkmal: "Übertrag zu diesem Depot", werte: drei.map((d) => UEBERTRAG_ZU[d.anbieter.id] ?? "") },
   {
     schluessel: "link",
     merkmal: "Depot eröffnen",
@@ -102,68 +140,80 @@ const depotZeilen = [
 /* Kleinteile                                                          */
 /* ------------------------------------------------------------------ */
 
-/** Sichtbar markierte Lücke für Elias („[Elias: …]“, „[LINK: …]“), fällt beim Ausfüllen weg. */
-const Luecke = ({ children }: { children: ReactNode }) => (
-  <span data-luecke className="rounded bg-accent px-1 text-primary">
-    [{children}]
-  </span>
-);
+/** Fett nur für Menü- und Knopfnamen, die eine Quelle wortgleich nennt. */
 const F = ({ children }: { children: ReactNode }) => <strong className="font-semibold">{children}</strong>;
 
 const EINTRAEGE: Eintrag[] = [
   { id: "das-wichtigste", titel: "Das Wichtigste" },
-  { id: "fuenf-schritte", titel: "Depotübertrag Trade Republic in fünf Schritten" },
-  { id: "schritt-1", titel: "Neues Depot eröffnen und Depotnummer notieren", tief: true },
-  { id: "schritt-2", titel: "Bruchstücke verkaufen und Sparpläne beenden", tief: true },
-  { id: "schritt-3", titel: "Übertrag in der Trade-Republic-App starten", tief: true },
-  { id: "schritt-4", titel: "Wertpapiere wählen und Empfänger eintragen", tief: true },
-  { id: "schritt-5", titel: "Einbuchung abwarten und Kaufkurse prüfen", tief: true },
-  { id: "nicht-mit", titel: "Was nicht mit umzieht" },
   { id: "wohin", titel: "Wohin übertragen?" },
-  { id: "fehler", titel: "Typische Fehler beim Übertrag" },
-  { id: "erst-depot", titel: "Erst das neue Depot, dann der Übertrag" },
+  { id: "fuenf-schritte", titel: "Depotübertrag in fünf Schritten" },
+  { id: "schritt-1", titel: "01 Neues Depot eröffnen", tief: true },
+  { id: "schritt-2", titel: "02 Bruchstücke und Sparpläne", tief: true },
+  { id: "schritt-3", titel: "03 Abrechnungen sichern", tief: true },
+  { id: "schritt-4", titel: "04 Übertrag beauftragen", tief: true },
+  { id: "schritt-5", titel: "05 Abwarten und prüfen", tief: true },
+  { id: "laenger", titel: "Wenn es länger dauert" },
+  { id: "danach", titel: "Nach dem Umzug" },
+  { id: "fehler", titel: "Typische Fehler" },
   { id: "haeufige-fragen", titel: "Häufige Fragen" },
 ];
 
-/** „Das Wichtigste“: fünf ganze Sätze, wortgleich aus der Textvorlage; die Zahlen der Halal-ETFs kommen aus den Depot-Daten. */
+/** „Das Wichtigste“: steht nach dem ersten Absatz und wiederholt ihn nicht (Prüfer M3, M4). */
 const WICHTIGSTES: string[] = [
-  "Den Übertrag weg von Trade Republic startest du selbst in der Trade-Republic-App, sobald dein neues Depot steht. Ein Antrag nur beim neuen Broker reicht nicht.",
-  "Für dich ist der Übertrag kostenlos. Nur Kosten von Dritten, etwa bei Wertpapieren mit Lagerstelle im Ausland, darf eine Bank weitergeben.",
-  "Nach Vorgabe der BaFin soll ein Depotübertrag längstens drei Wochen dauern. So lange kannst du die Papiere nicht verkaufen.",
-  "Nur ganze Stücke ziehen um. Bruchstücke aus Sparplänen verkaufst du vorher, deinen Sparplan legst du im neuen Depot neu an.",
-  `Von den ${GESAMT} Halal-ETFs und Fonds aus unserem Vergleich kaufst du bei Trade Republic ${etf(tr).x}, bei ${d1.name} ${kaufstBei(d1)} und bei ${d3.name} ${kaufstBei(d3)}.`,
+  // VZPDF Schritt 2 und 3: „Der zweite Schritt ist die Eröffnung eines neuen Depots.“ / „Ist das neue Depot eröffnet, steht der Umzug Ihrer Wertpapiere … an.“
+  "Zuerst eröffnest du das neue Depot, danach beauftragst du den Übertrag.",
+  // TRSUP: „Nur ganze Aktien … können an andere Depots übertragen werden.“; FTDW: „Um den Sparplan zu übertragen, musst Du ihn zunächst bei Deinem alten Depot beenden. Anschließend kannst Du ihn direkt bei Deinem neuen Depot wieder erstellen.“
+  "Nur ganze Stücke ziehen um. Bruchstücke verkaufst du vorher, deinen Sparplan legst du im neuen Depot neu an.",
+  // VZPDF: „In dieser Zeit können Sie nicht über die übertragenen Wertpapiere verfügen. Also sind weder Käufe noch Verkäufe möglich.“
+  "Während des Übertrags kannst du die Papiere weder kaufen noch verkaufen.",
+  // REPO brokerVergleich.ts halalEtfsFonds: TR „6 von 12“ (Stand 15.09.2026), drei vordere Depots aus topDrei().
+  `Von den ${GESAMT} Halal-ETFs und Fonds aus unserem Vergleich kaufst du bei Trade Republic ${etf(tr).x}, bei unseren drei vorderen Depots ${VORNE_SPANNE}.`,
 ];
 
 const FRAGEN: Frage[] = [
   {
     frage: "Wie lange dauert der Depotübertrag bei Trade Republic?",
     antwort: [
-      "Längstens drei Wochen soll ein Depotübertrag nach Vorgabe der BaFin dauern. Smartbroker+ nennt für Überträge im Inland in der Regel zwei bis drei Wochen. Ist der Übertrag nach drei Wochen nicht fertig, muss dir die Bank eine Zwischennachricht mit Grund schicken.",
+      // BAFIN: „innerhalb von längstens drei Wochen ausgeführt werden soll. Ist eine Ausführung innerhalb dieser Frist nicht möglich, hat das Institut dem Kunden eine Zwischennachricht zu erteilen, in der es auch den Grund für die Verzögerung darlegt.“
+      "Längstens drei Wochen soll ein Depotübertrag nach Vorgabe der BaFin dauern. Ist er dann nicht fertig, muss dir die Bank eine Zwischennachricht mit dem Grund schicken.",
+      // BAFIN: „innerhalb von weiteren fünf Arbeitstagen keine (nachvollziehbare) Zwischennachricht … bei Ihrer Bank über die Verzögerung beschweren … auch an die BaFin wenden“
       "Kommt auch nach fünf weiteren Arbeitstagen keine, beschwerst du dich bei der Bank und danach bei der BaFin.",
     ],
   },
   {
     frage: "Was kostet der Depotübertrag bei Trade Republic?",
     antwort: [
-      "Nichts. Der Bundesgerichtshof hat 2004 entschieden, dass eine Bank für den Depotwechsel keine Gebühren verlangen darf. Kosten von Dritten darf sie aber weitergeben, etwa wenn sich für ausländische Wertpapiere die Lagerstelle ändert.",
-      "Das kommt selten vor. Hast du viele exotische Papiere, frag vor dem Übertrag beim Kundenservice nach.",
+      // VZ: „Ihre alte Bank darf Ihnen keine Gebühren für den Wechsel in Rechnung stellen. Das hat der Bundesgerichtshof im Jahr 2004 entschieden.“ / „falls sich wegen des Depotwechsels die Lagerstelle für ausländische Wertpapiere ändert“
+      "Nichts. Der Bundesgerichtshof hat 2004 entschieden, dass eine Bank für den Depotwechsel keine Gebühren verlangen darf. Kosten von Dritten darf sie aber weitergeben.",
+      // FTTR: „Nach Aussage von Trade Republic kommt dies aber nur sehr selten vor. Wenn Du unsicher bist und beispielsweise viele exotische Wertpapiere hast, frag lieber vor dem Umzugsauftrag beim Kundenservice nach.“
+      "Das kommt laut Trade Republic sehr selten vor. Hast du viele exotische Papiere, frag vor dem Übertrag beim Kundenservice nach.",
     ],
   },
   {
     frage: "Kann ich mein Trade Republic Depot übertragen, ohne zu verkaufen?",
-    antwort:
-      "Ja. Deine ganzen Wertpapiere ziehen ins neue Depot um, ohne dass du sie verkaufst. Steuern fallen dabei nicht an, weil sich nur der Lagerort ändert. Verkaufen musst du nur die Bruchstücke, also die Anteile hinter dem Komma aus deinen Sparplänen. Die werden nicht übertragen.",
+    antwort: [
+      // FTDW: „Beim Depotübertrag fallen keine Steuern an, weil sich nur der Lagerort ändert.“
+      "Ja. Deine ganzen Wertpapiere ziehen ins neue Depot um, ohne dass du sie verkaufst. Steuern fallen dabei nicht an, weil sich nur der Lagerort ändert.",
+      // TRSUP und FTTR („4,7 oder 0,9 Anteile … Diese musst Du daher vorher bei Deinem alten Anbieter verkaufen.“)
+      "Verkaufen musst du nur die Bruchstücke, also die Anteile hinter dem Komma aus deinen Sparplänen. Die werden nicht übertragen.",
+    ],
   },
   {
     frage: "Wie kann ich ein Depot zu Trade Republic übertragen?",
-    antwort:
-      "Mit dem Formular von Trade Republic. Du lädst es in der App herunter und schickst es ausgefüllt und unterschrieben an deine bisherige Bank. Übertragen kannst du nur Wertpapiere, die bei Trade Republic handelbar sind, aktiv gemanagte Fonds gehen nicht. Bruchstücke verkaufst du vorher beim alten Anbieter.",
+    antwort: [
+      // FTTR: „Unter „Wertpapierdepot transferieren“ findest Du ein Formular, das für Deinen bisherigen Anbieter gedacht ist. Du lädst es herunter … Unterschrieben sendest Du es anschließend per Mail oder Post an Deinen bisherigen Anbieter.“
+      "Mit dem Formular von Trade Republic. Laut Finanztip lädst du es in der App herunter und schickst es unterschrieben an deine bisherige Bank.",
+      // FTTR: „Du kannst zu Trade Republic alle Wertpapiere übertragen, die dort handelbar sind.“ / „Aktiv gemanagte Fonds sind nicht handelbar und lassen sich daher nicht übertragen.“
+      "Übertragen kannst du nur Wertpapiere, die bei Trade Republic handelbar sind. Aktiv gemanagte Fonds gehen nicht, Bruchstücke verkaufst du vorher.",
+    ],
   },
   {
     frage: "Werden meine Kaufkurse beim Depotübertrag mitgeschickt?",
     antwort: [
-      "Ja. Das Einkommensteuergesetz verpflichtet die alte Bank, der neuen die Anschaffungsdaten mitzuteilen. Fehlen sie, bemisst die Bank die Steuer beim Verkauf pauschal nach 30 Prozent des Verkaufserlöses.",
-      "Prüfe deshalb nach dem Übertrag die Kaufkurse und heb deine Kaufabrechnungen auf. Die Daten kommen oft ein paar Tage nach den Papieren.",
+      // ESTG Abs. 2 Satz 3 (Anschaffungsdaten mitteilen) und Satz 7 („nach 30 Prozent der Einnahmen aus der Veräußerung“)
+      "Ja. Das Einkommensteuergesetz verpflichtet die alte Bank, der neuen die Kaufdaten mitzuteilen. Fehlen sie, bemisst die Bank die Steuer beim Verkauf pauschal nach 30 Prozent des Erlöses.",
+      // FTDW: „Es kann daher passieren, dass die Bank die Kurse erst ein paar Tage nach den Papieren in Dein Depot einbucht.“
+      "Prüf deshalb nach dem Übertrag die Kaufkurse und heb deine Kaufabrechnungen auf. Die Daten kommen oft ein paar Tage nach den Papieren.",
     ],
   },
 ];
@@ -220,6 +270,37 @@ const graph = () => ({
   ],
 });
 
+/** Autorbox vor dem Schluss (Bauplan Ablauf Wechsel-Anleitung „11. Autorbox“, Prüfer M8); Aufbau wie in GeschaeftskontoFuerMuslime. */
+const Autorbox = () => (
+  <aside className="mt-12 max-w-[760px] border border-border p-5 md:p-6" aria-labelledby="ueber-den-autor">
+    <p id="ueber-den-autor" className="text-[14px] font-extrabold uppercase tracking-[0.14em] text-foreground">
+      Über den Autor
+    </p>
+    <div className="mt-3 flex flex-col gap-4 sm:flex-row">
+      <img src={eliasPortrait} alt="Elias El-Gendy" width={72} height={72} loading="lazy" className="h-[72px] w-[72px] shrink-0 object-cover" />
+      <div>
+        <p className="text-[17px] font-semibold text-foreground">
+          <Link to="/ueber-mich" className="hover:text-primary">
+            Elias El-Gendy
+          </Link>
+        </p>
+        <p className="mt-1 text-[16px] leading-[26px] text-foreground">{BIO}</p>
+        <p className="mt-1 flex flex-wrap gap-x-5 text-[15px] [&>a]:inline-flex [&>a]:min-h-[44px] [&>a]:items-center">
+          <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
+            LinkedIn
+          </a>
+          <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
+            Instagram
+          </a>
+          <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
+            YouTube
+          </a>
+        </p>
+      </div>
+    </div>
+  </aside>
+);
+
 /* ------------------------------------------------------------------ */
 /* Seite                                                               */
 /* ------------------------------------------------------------------ */
@@ -234,7 +315,7 @@ const TradeRepublicDepotuebertrag = () => (
           rubrik="Depot"
           titel={TITEL}
           untertitel={UNTERZEILE}
-          bild={<TitelbildBlau logos={drei.map((d) => ({ name: d.anbieter.name, domain: d.anbieter.domain }))} alt="Logos der drei vorderen Depots im Vergleich" />}
+          bild={<TitelbildBlau zeilen={["Trade Republic", "neues Depot"]} trenner="→" alt="Umzug des Depots von Trade Republic in ein neues Depot" />}
           veroeffentlicht={DATUM}
           aktualisiert={DATUM}
           url={URL_VOLL}
@@ -256,259 +337,81 @@ const TradeRepublicDepotuebertrag = () => (
               dann der Umzug
             </>
           }
-          satz="Sieh dir unsere drei vorderen Depots an und eröffne das, in das deine Wertpapiere ziehen sollen."
+          satz="Sieh dir unsere vorderen Depots an und eröffne das, in das deine Wertpapiere ziehen sollen."
           knopfText="Depots vergleichen"
           ziel="/vergleich/depot"
+          danach="Öffnet unseren Depot-Vergleich."
         />
       }
     >
+      <Fliesstext>
+        {/* VZPDF (erst neues Depot, dann Umzug); VZ („Das hat der Bundesgerichtshof im Jahr 2004 entschieden“); BAFIN („längstens drei Wochen“). */}
+        <p>
+          Den Trade Republic Depotübertrag beauftragst du, sobald dein neues Depot steht. Für dich ist er kostenlos. Nach Vorgabe der BaFin
+          soll er längstens drei Wochen dauern.
+        </p>
+      </Fliesstext>
+
       <DasWichtigsteListe punkte={WICHTIGSTES} />
 
       <Fliesstext>
-        <p>
-          Den Trade Republic Depotübertrag startest du in der Trade-Republic-App unter Wertpapierübertrag, nachdem du dein neues Depot eröffnet
-          hast. Für dich ist er kostenlos, nur Kosten von Dritten können in Ausnahmefällen anfallen. Nach Vorgabe der BaFin soll er längstens drei
-          Wochen dauern.
-        </p>
+        {/* VZ: „Ein häufiger Grund … ist die Höhe der Gebühren.“; REPO brokerVergleich.ts TR „orderkosten“: „1€“. */}
         <p>
           Warum ziehen Leute überhaupt mit ihrem Depot um? Die Verbraucherzentrale nennt die Höhe der Gebühren als häufigen Grund. Bei Trade
-          Republic kostet eine Order {euroText(String(tr.werte.orderkosten ?? ""))}. Für Muslime zählt zusätzlich die Auswahl, und die ist von
-          Depot zu Depot sehr verschieden.
+          Republic kostet eine Order {euroText(String(tr.werte.orderkosten ?? ""))}.
         </p>
         <p>
-          Von den {GESAMT} Halal-ETFs und Fonds aus unserem Vergleich bekommst du bei Trade Republic {etf(tr).x} (nachgesehen im September 2026).
-          Bei {d1.name} sind es {etf(d1).x}, bei {d3.name} {kaufstBei(d3)}. Wer einen bestimmten Halal ETF als Sparplan will, braucht ein Depot, das
-          ihn führt.
+          Für Muslime zählt zusätzlich die Auswahl. Wer einen bestimmten Halal ETF als Sparplan will, braucht ein Depot, das ihn führt.
         </p>
+        {/* TRZINS: „Aktiviere die Zinsfunktion in der App und erhalte Zinsen auf dein gesamtes Cash.“; REPO zinsHinweise trade-republic „Lass sie aus.“ */}
         <p>
-          Dazu kommen die Zinsen. Trade Republic zahlt Zinsen auf dein Cash, sobald du die Zinsfunktion in der App einschaltest. Wer keine Zinsen
-          will, lässt die Funktion einfach aus. Bei anderen Depots achtest du auf andere Dinge, dazu mehr weiter unten.{" "}
-          <Luecke>Elias: Warum hast du dein Trade-Republic-Depot behalten oder umgezogen, in einem Satz?</Luecke>
+          Dazu kommen die Zinsen. Trade Republic zahlt Zinsen auf dein Cash, sobald du die Zinsfunktion in der App einschaltest. Wer keine
+          Zinsen will, lässt sie aus.
         </p>
       </Fliesstext>
 
       <RuhigeTabelle
-        beschriftung="Die fünf Schritte des Depotübertrags und wie lange sie dauern"
+        beschriftung="Die fünf Schritte des Depotübertrags"
         merkmalTitel="Schritt"
-        spalten={["Was du tust", "Wie lange"]}
+        spalten={["Was du tust"]}
         zeilen={[
-          {
-            schluessel: "01",
-            merkmal: "01",
-            werte: ["Neues Depot eröffnen und die Depotnummer notieren", <Luecke key="l">Elias: Minuten bei deiner Eröffnung</Luecke>],
-          },
-          {
-            schluessel: "02",
-            merkmal: "02",
-            werte: ["Bruchstücke verkaufen, Sparpläne beenden, Kaufabrechnungen sichern", <Luecke key="l">Elias: Minuten in der App</Luecke>],
-          },
-          {
-            schluessel: "03",
-            merkmal: "03",
-            werte: ["In der Trade-Republic-App den Wertpapierübertrag öffnen", <Luecke key="l">Elias: Minuten in der App</Luecke>],
-          },
-          {
-            schluessel: "04",
-            merkmal: "04",
-            werte: ["Ganzes Depot oder einzelne Papiere wählen, Empfänger eintragen, bestätigen", <Luecke key="l">Elias: Minuten in der App</Luecke>],
-          },
-          {
-            schluessel: "05",
-            merkmal: "05",
-            werte: ["Einbuchung abwarten und die Kaufkurse im neuen Depot prüfen", "längstens drei Wochen, Kaufkurse oft ein paar Tage später"],
-          },
+          { schluessel: "01", merkmal: "01 Neues Depot eröffnen", werte: ["Prüfen, ob es deine Papiere handelt, und die Depotnummer notieren"] },
+          { schluessel: "02", merkmal: "02 Aufräumen", werte: ["Bruchstücke verkaufen, Sparpläne und offene Limit-Orders beenden"] },
+          { schluessel: "03", merkmal: "03 Abrechnungen sichern", werte: ["Kaufabrechnungen und Portfolioauszüge herunterladen"] },
+          { schluessel: "04", merkmal: "04 Übertrag beauftragen", werte: ["Den Weg mit dem neuen Broker klären, Antrag ausfüllen, Angaben prüfen"] },
+          { schluessel: "05", merkmal: "05 Abwarten und prüfen", werte: ["Einbuchung abwarten, dann die Kaufkurse im neuen Depot prüfen"] },
         ]}
       />
 
       <Fliesstext>
+        {/* VZPDF: „In dieser Zeit können Sie nicht über die übertragenen Wertpapiere verfügen.“ */}
         <p>
-          Die ersten vier Schritte erledigst du selbst in den Apps. Danach arbeiten die Banken, und du wartest. In dieser Zeit liegen deine
-          Wertpapiere fest. Kaufen oder verkaufen kannst du sie erst wieder, wenn sie im neuen Depot angekommen sind.
+          Die ersten vier Schritte erledigst du selbst. Danach arbeiten die Banken, und du wartest, bis deine Papiere im neuen Depot ankommen.
         </p>
+        {/* VZ: Gebührenverbot BGH 2004; „Herausgabe der Wertpapiere, die sie im Auftrag des Kunden verwahrt hat“. */}
         <p>
           Ein Depotwechsel bei Trade Republic kostet dich nichts. Der Bundesgerichtshof hat 2004 entschieden, dass die alte Bank dafür keine
-          Gebühren verlangen darf. Sie gibt nur heraus, was sie für dich verwahrt hat, und dazu ist sie ohnehin verpflichtet.
+          Gebühren verlangen darf.
         </p>
+        {/* VZ: Lagerstelle für ausländische Wertpapiere; FTTR: „Nach Aussage von Trade Republic kommt dies aber nur sehr selten vor.“ */}
         <p>
-          Eine Ausnahme gibt es. Kosten, die Dritte in Rechnung stellen, darf die Bank weitergeben. Das kann passieren, wenn sich für ausländische
-          Wertpapiere die Lagerstelle ändert. Das kommt selten vor. Hast du viele exotische Papiere, frag vorher beim Kundenservice nach.
-        </p>
-        <p>
-          Wichtig ist die Reihenfolge. Erst eröffnest du das neue Depot, dann ziehst du um. Ohne Ziel gibt es keinen Übertrag. Welches Depot dafür
-          passt, entscheidest du also, bevor du in der Trade-Republic-App irgendetwas anklickst.
+          Kosten, die Dritte in Rechnung stellen, darf sie weitergeben. Das kann passieren, wenn sich für ausländische Wertpapiere die
+          Lagerstelle ändert.
         </p>
       </Fliesstext>
-
-      <AufrufBlock
-        variante="voll"
-        oberzeile="Bevor du überträgst"
-        titel="Wohin mit deinem Depot?"
-        satz="Im Depot-Vergleich siehst du unsere drei vorderen Depots, jeweils mit Orderkosten und der Zahl der Halal-ETFs."
-        knopfText="Top 3 Depots ansehen"
-        ziel="/vergleich/depot"
-      />
-
-      <section>
-        <H2 id="fuenf-schritte">Depotübertrag Trade Republic in fünf Schritten</H2>
-        <Fliesstext>
-          <p>
-            Die Schritte unten gelten für jedes deutsche Depot als Ziel. Was sich zwischen den Brokern unterscheidet, ist nur Schritt 01. Alles
-            andere passiert bei Trade Republic, denn dort muss der Übertrag laut Smartbroker+ zwingend beauftragt werden.
-          </p>
-        </Fliesstext>
-
-        <SchrittKopf id="schritt-1" nummer={1} titel="Neues Depot eröffnen und Depotnummer notieren" />
-        <Fliesstext>
-          <p>
-            Eröffne zuerst das Depot, in das deine Wertpapiere ziehen sollen. Bei Smartbroker+ läuft die Eröffnung komplett in der App. Prüfe
-            vorher, ob der neue Broker deine Papiere handelt. Was er nicht handelt, nimmt er beim Übertrag meist nicht an.
-          </p>
-          <p>
-            Für den Übertrag brauchst du später die Depotnummer des neuen Depots. Bei Smartbroker+ findest du sie in der App unter <F>Profil</F> und
-            dann <F>Konto- und Depotnummern</F>. Bei anderen Brokern steht sie im Profil oder in den Unterlagen zur Eröffnung. Schreib sie dir ab.
-          </p>
-          <p>
-            Halte außerdem deine Steuer-ID bereit, Smartbroker+ fragt sie für den Übertrag ab. Achte darauf, dass Name und Adresse beim neuen
-            Broker genauso hinterlegt sind wie bei Trade Republic. Weichen sie ab, gleichst du sie vorher an.{" "}
-            <Luecke>Elias: Bei welchem Broker hast du selbst ein Depot, von dem wir die Depotnummer zeigen können?</Luecke>
-          </p>
-        </Fliesstext>
-        <BildMitUnterzeile
-          format="hoch"
-          alt="Bildschirm der App des neuen Brokers mit der Depotnummer, Nummer geschwärzt"
-          platzhalter="Bildschirm der App des neuen Brokers mit der Depotnummer, Nummer geschwärzt"
-          unterzeile="Die Depotnummer deines neuen Depots ist die einzige Angabe, die du in Schritt 04 abtippst."
-        />
-
-        <SchrittKopf id="schritt-2" nummer={2} titel="Bruchstücke verkaufen und Sparpläne beenden" />
-        <Fliesstext>
-          <p>
-            Bei Trade Republic kaufst du über Sparpläne oft Bruchteile eines Wertpapiers, etwa 4,7 Anteile. Übertragen werden nur ganze Stücke,
-            Bruchstücke bleiben laut Smartbroker+ ausgeschlossen. Verkauf den Rest vorher bei Trade Republic, wenn du dort ganz aufhören willst.
-          </p>
-          <p>
-            Beende auch deine Sparpläne bei Trade Republic für die Papiere, die umziehen. Sonst kauft der Sparplan im alten Depot weiter. Alles,
-            was dein Sparplan bisher gekauft hat, ist normaler Bestand und zieht mit um. Den neuen richtest du in Schritt 05 beim neuen Broker ein.
-          </p>
-          <p>
-            Sichere zum Schluss deine Kaufabrechnungen und Portfolioauszüge. Du findest sie in der App unter <F>Profil</F> und <F>Dokumente</F>.
-            Nach einer Kündigung kommst du oft nicht mehr an dein Postfach, und mit den Abrechnungen korrigierst du später falsche Kaufkurse.
-          </p>
-        </Fliesstext>
-        <BildMitUnterzeile
-          format="hoch"
-          alt="Position im Trade-Republic-Portfolio mit Stückzahl und Nachkommastellen, zum Beispiel 4,7 Anteile"
-          platzhalter="Position im Trade-Republic-Portfolio mit Stückzahl und Nachkommastellen, zum Beispiel 4,7 Anteile"
-          unterzeile="Alles hinter dem Komma ist ein Bruchstück, und das bleibt bei Trade Republic."
-        />
-
-        <SchrittKopf id="schritt-3" nummer={3} titel="Übertrag in der Trade-Republic-App starten" />
-        <Fliesstext>
-          <p>
-            Jetzt öffnest du die Trade-Republic-App. Tippe oben rechts auf dein <F>Profil</F>, dann auf <F>Hilfe</F> und auf <F>Vermögen</F>. Scroll
-            nach unten bis zum Abschnitt <F>Wertpapierübertrag</F>. Dort wählst du den ausgehenden Übertrag, also von Trade Republic weg.
-          </p>
-          <p>
-            Diesen Weg beschreibt Smartbroker+ in der eigenen Hilfe vom März 2026. Heißt ein Menü in deiner App anders, halte dich an den Abschnitt
-            Wertpapierübertrag. Dort beginnt der Antrag, und von da an führt dich die App bis zur Bestätigung.
-          </p>
-          <p>
-            Wer sein Depot übertragen will, macht das bei Trade Republic also selbst. Stellst du den Antrag nur beim neuen Broker, bearbeitet
-            Trade Republic ihn laut Smartbroker+ nicht. Wohin die Papiere gehen, erfährt Trade Republic aus deinen Empfängerdaten in Schritt 04.
-          </p>
-        </Fliesstext>
-        <BildMitUnterzeile
-          format="hoch"
-          alt="Trade-Republic-App, Profil, Hilfe, Vermögen, Abschnitt Wertpapierübertrag mit der Wahl ausgehend"
-          platzhalter="Trade-Republic-App, Profil, Hilfe, Vermögen, Abschnitt Wertpapierübertrag mit der Wahl ausgehend"
-          unterzeile="Den Übertrag weg von Trade Republic startest du hier, nicht beim neuen Broker."
-        />
-
-        <SchrittKopf id="schritt-4" nummer={4} titel="Wertpapiere wählen und Empfänger eintragen" />
-        <Fliesstext>
-          <p>
-            Im nächsten Schritt der App legst du fest, ob dein ganzes Depot umzieht oder nur einzelne Positionen. Willst du einen Teil bei Trade
-            Republic behalten, wählst du einzeln. Das Depot dort bleibt dann bestehen, und du kannst es weiter nutzen.
-          </p>
-          <p>
-            Danach trägst du die Empfängerdaten ein, also dein neues Depot aus Schritt 01. Prüfe Name und Nummer genau, damit sich der Übertrag
-            nicht wegen eines Tippfehlers verzögert. Dann bestätigst du den Antrag. Ab jetzt veranlasst Trade Republic den Übertrag.
-          </p>
-          <p>
-            Bei einem Gesamtübertrag kannst du deinen Verlusttopf mitnehmen. Darin merkt sich die Bank Verluste aus Verkäufen und verrechnet sie
-            mit späteren Gewinnen. Laut Einkommensteuergesetz geht das, wenn du alle Wertpapiere vollständig überträgst und es verlangst.{" "}
-            <Luecke>Elias: Fragt die App das beim Gesamtübertrag ab, und wo?</Luecke>
-          </p>
-        </Fliesstext>
-        <BildMitUnterzeile
-          format="hoch"
-          alt="Eingabe der Empfängerdaten im Wertpapierübertrag, Nummern geschwärzt"
-          platzhalter="Eingabe der Empfängerdaten im Wertpapierübertrag, Nummern geschwärzt"
-          unterzeile="Hier trägst du dein neues Depot ein, danach veranlasst Trade Republic den Übertrag."
-        />
-
-        <SchrittKopf id="schritt-5" nummer={5} titel="Einbuchung abwarten und Kaufkurse prüfen" />
-        <Fliesstext>
-          <p>
-            Jetzt arbeiten die Banken. Die BaFin erwartet, dass ein Depotübertrag längstens drei Wochen dauert. Klappt das nicht, muss die Bank
-            dir eine Zwischennachricht schicken und den Grund nennen. Smartbroker+ nennt für Überträge im Inland in der Regel zwei bis drei Wochen.
-          </p>
-          <p>
-            Sind die Papiere im neuen Depot, prüfe die Kaufkurse. Die alte Bank muss der neuen die Anschaffungsdaten mitteilen. Diese Daten kommen
-            getrennt von den Wertpapieren, oft ein paar Tage später. Stimmen sie nicht, meldest du dich mit deinen Kaufabrechnungen beim neuen
-            Broker.
-          </p>
-          <p>
-            Danach legst du deinen Sparplan im neuen Depot neu an. Dafür musst du nicht auf die Einbuchung warten, weil ein Sparplan nur künftige
-            Käufe betrifft. Du kannst ihn also schon während des Übertrags einrichten, damit kein Monat ausfällt.
-          </p>
-        </Fliesstext>
-        <BildMitUnterzeile
-          format="hoch"
-          alt="Bestätigung oder Status des Wertpapierübertrags in der Trade-Republic-App"
-          platzhalter="Bestätigung oder Status des Wertpapierübertrags in der Trade-Republic-App"
-          unterzeile="Nach der Bestätigung liegt der Übertrag bei den Banken, längstens drei Wochen nach Vorgabe der BaFin."
-        />
-      </section>
-
-      <section>
-        <H2 id="nicht-mit">Was nicht mit umzieht</H2>
-        <Fliesstext>
-          <p>
-            Ein Depotübertrag bewegt deine Wertpapiere. Der alte Broker muss dir dabei nur ganze Anteile übertragen, keine Bruchstücke. Darum
-            verkaufst du die Reste vorher, wie in Schritt 02. Willst du ein Papier bald verkaufen, überträgst du es besser gar nicht erst.
-          </p>
-          <p>
-            Deine Sparpläne ziehen ebenfalls nicht mit. Der Plan selbst ist ein Auftrag an Trade Republic für künftige Käufe. Du beendest ihn dort
-            und legst ihn beim neuen Broker neu an. Die Anteile, die er bisher gekauft hat, kommen ganz normal mit.
-          </p>
-          <p>
-            Dein Cash ist kein Wertpapier. <Luecke>Elias: Ist dein Guthaben bei deinem Übertrag mitgekommen, oder hast du es selbst auf dein Girokonto überwiesen?</Luecke>{" "}
-            Bleibt nach dem Umzug Geld bei Trade Republic liegen, sieh nach, ob die Zinsfunktion aus ist. Zinsen gibt es dort nur, wenn du sie
-            einschaltest.
-          </p>
-          <p>
-            Abschalten kannst du sie laut Trade Republic in der App unter <F>Cash</F>, dann die Kachel <F>Zinsen</F>, dann <F>Verwalten</F> und{" "}
-            <F>Deaktivieren</F>. Danach bekommst du auf nicht investiertes Cash keine Zinsen mehr. Mehr dazu steht in unserem Beitrag zu den Zinsen
-            bei Trade Republic. <Luecke>LINK: späterer Beitrag zum Thema trade republic zinsen</Luecke>
-          </p>
-        </Fliesstext>
-      </section>
 
       <section>
         <H2 id="wohin">Wohin übertragen?</H2>
         <Fliesstext>
+          {/* Aufbau nach Prüfer S8: erst das Ziel wählen, dann die Schritte. */}
           <p>
-            Ziehst du um, brauchst du zuerst ein Ziel. In unserem Depot-Vergleich stehen {reihe(drei.map((d) => d.anbieter.name))} vorn. Die
-            Reihenfolge richtet sich danach, ob du das Depot ohne Zinsen nutzen kannst und was du dort halal kaufst, nicht nach Rendite.
+            Bevor du etwas beauftragst, brauchst du das neue Depot. In der Tabelle stehen die drei vorderen Depots aus unserem Depot-Vergleich.
           </p>
-          <p>
-            Alle drei kosten 0 € im Jahr und führen ETF-Sparpläne ohne Gebühr. Unterschiede gibt es bei den Orderkosten und bei der Zahl der
-            Halal-ETFs. Bei jedem gibt es eine Sache, auf die du bei den Zinsen achtest.
-          </p>
+          {/* Wortgleich wie im Depot-Vergleich (REPO reihenfolgeText.ts SPITZE_SATZ_DEPOT), Prüfer S6. */}
+          <p>{SPITZE_SATZ_DEPOT}</p>
         </Fliesstext>
         <RuhigeTabelle
-          beschriftung="Die drei vorderen Depots: Halal-ETFs, Kosten und was du bei den Zinsen einstellst"
+          beschriftung="Die drei vorderen Depots: Halal-ETFs, Kosten, Zinsen und wie der Übertrag zu ihnen läuft"
           spalten={drei.map((d) => d.anbieter.name)}
           zeilen={depotZeilen}
           quelle={
@@ -519,18 +422,173 @@ const TradeRepublicDepotuebertrag = () => (
           }
         />
         <Fliesstext>
+          {/* REPO brokerVergleich.ts: Stände 15.09. bis 11.11.2026; TR „6 von 12“ und „orderkosten“ „1€“ (Prüfer L3). */}
           <p>
-            Zahlen aus unserem Depot-Vergleich, nachgesehen zwischen September und November 2026. Bei {d1.name} liegt dein Guthaben auf dem
-            Verrechnungskonto mit 0 % Zinsen, das KontoPlus ist ein eigenes Konto. Bei {d2.name} gibt es Zinsen nur auf einem Zinskonto, das du
-            eigens eröffnen müsstest.
+            Zahlen aus unserem Depot-Vergleich, nachgesehen zwischen September und November 2026. Bei Trade Republic sind es {etf(tr).x} von{" "}
+            {etf(tr).y} Halal-ETFs und Fonds, eine Order kostet dort {euroText(String(tr.werte.orderkosten ?? ""))}.
           </p>
           <p>
-            {d3.name} räumt dir mit dem Depot automatisch einen Kredit ein. Zinsen fallen nur an, wenn du ihn nutzt, und ablehnen kannst du ihn in
-            Textform. Für Überträge von anderen Banken hat {d3.name} ein eigenes Formular.
+            Wie sich die Depots von Trade Republic unterscheiden, steht in unserem Beitrag zur{" "}
+            <TL to="/blog/trade-republic-alternative">Trade Republic Alternative</TL>.
           </p>
+        </Fliesstext>
+      </section>
+
+      <AufrufBlock
+        variante="voll"
+        oberzeile="Bevor du überträgst"
+        titel="Wohin mit deinem Depot?"
+        satz="Im Depot-Vergleich siehst du alle Depots mit Orderkosten und der Zahl der Halal-ETFs."
+        knopfText="Ziel-Depot wählen"
+        ziel="/vergleich/depot"
+        danach="Öffnet unseren Depot-Vergleich."
+      />
+
+      <section>
+        <H2 id="fuenf-schritte">Depotübertrag Trade Republic in fünf Schritten</H2>
+        <Fliesstext>
+          <p>So ziehst du deine Wertpapiere von Trade Republic in dein neues Depot.</p>
+        </Fliesstext>
+
+        <SchrittKopf id="schritt-1" nummer={1} titel="Neues Depot eröffnen und Depotnummer notieren" />
+        <Fliesstext>
+          {/* FTDW: „Die meisten Banken und Broker akzeptieren nur Wertpapiere, die bei ihnen handelbar sind“ / „Prüfe daher vor dem Depotwechsel, ob Deine Wertpapiere beim neuen Anbieter handelbar sind.“ */}
           <p>
-            {d2.name} bietet den Übertrag zu sich in der App an, {d1.name} online. Von Trade Republic weg gilt trotzdem Schritt 03. Wie sich die
-            Depots von Trade Republic unterscheiden, steht in unserem Beitrag zur <TL to="/blog/trade-republic-alternative">Trade Republic Alternative</TL>.
+            Eröffne zuerst dein neues Depot. Prüf vorher, ob es deine Wertpapiere handelt. Was ein Broker nicht handelt, nimmt er beim Übertrag
+            meist nicht an.
+          </p>
+          {/* SBP: „Im nächsten Schritt gibst du die Empfängerdaten deines … Depots ein.“; FTTR (Formular): „Du trägst nur noch Deine neue Depotnummer ein.“ */}
+          <p>Notier dir danach die Depotnummer deines neuen Depots. Du trägst sie im Antrag als Empfänger ein.</p>
+        </Fliesstext>
+        {/* Bild entfernt (Prüfer S5, L4). Hierher kommt: Elias' Bildschirmfoto der App seines neuen Brokers mit der Depotnummer, Nummer geschwärzt. */}
+
+        <SchrittKopf id="schritt-2" nummer={2} titel="Bruchstücke verkaufen und Sparpläne beenden" />
+        <Fliesstext>
+          {/* FTTR: „beispielsweise 4,7 oder 0,9 Anteile eines Wertpapiers“; TRSUP: „Nur ganze Aktien bieten Stimmrechte und können an andere Depots übertragen werden.“ */}
+          <p>
+            Über Sparpläne kaufst du bei Trade Republic oft Bruchteile, etwa 4,7 Anteile. Laut Trade Republic können nur ganze Aktien an andere
+            Depots übertragen werden.
+          </p>
+          {/* FTTR: „Diese musst Du daher vorher bei Deinem alten Anbieter verkaufen.“ */}
+          <p>Willst du bei Trade Republic ganz aufhören, verkaufst du die Bruchstücke vorher.</p>
+          {/* FTTR: „Beende Sparpläne oder offene Limit-Orders im alten Depot, wenn Du die betreffenden Wertpapiere übertragen willst.“ / „Was Du bisher im Rahmen des Sparplans gekauft hast, gilt als Dein normaler Wertpapierbestand“ */}
+          <p>
+            Beende auch die Sparpläne und offenen Limit-Orders für die Papiere, die umziehen. Was dein Sparplan bisher gekauft hat, ist normaler
+            Bestand und zieht mit um.
+          </p>
+        </Fliesstext>
+        {/* Bild entfernt (Prüfer S5, L4). Hierher kommt: Elias' Bildschirmfoto einer Position im Trade-Republic-Portfolio mit Nachkommastellen in der Stückzahl. */}
+
+        <SchrittKopf id="schritt-3" nummer={3} titel="Kaufabrechnungen sichern" />
+        <Fliesstext>
+          {/* FTTR: „Du findest sie unter „Dokumente“, wenn Du auf Dein Profil … in der App klickst und runterscrollst. Relevant für Dein Depot sind die „Portfolioauszüge“.“ Links oder rechts oben ist strittig (FTTR „oben links“, SBP „oben rechts“), darum ohne Ortsangabe. Foto und Menüname von Elias. */}
+          <p>
+            Lade deine Kaufabrechnungen und Portfolioauszüge herunter. Laut Finanztip findest du sie in der App in deinem Profil unter{" "}
+            <F>Dokumente</F>.
+          </p>
+          {/* FTTR: „nach der Depotkündigung hast Du oft keinen Zugriff mehr auf Dein Postfach. Die Abrechnungen brauchst Du, um die steuerlichen Einstandskurse … nachweisen zu können“ */}
+          <p>
+            Nach einer Kündigung kommst du oft nicht mehr an dein Postfach. Mit den Abrechnungen weist du später nach, zu welchen Kursen du
+            gekauft hast.
+          </p>
+        </Fliesstext>
+        {/* Bild entfernt. Hierher kommt: Elias' Bildschirmfoto von Profil, Dokumente mit den Portfolioauszügen in seiner Trade-Republic-App. */}
+
+        <SchrittKopf id="schritt-4" nummer={4} titel="Übertrag beauftragen" />
+        <Fliesstext>
+          {/* VZPDF: „Manche Institute bieten einen Depot-Umzugsservice an … Sie können den Übertrag der Wertpapiere aber auch selbst bei Ihrem alten Anbieter veranlassen.“ */}
+          <p>
+            Für den Auftrag gibt es zwei Wege. Manche Broker bieten einen Umzugsservice an. Du kannst den Übertrag aber auch selbst bei Trade
+            Republic veranlassen.
+          </p>
+          {/* FTTR: „Willst Du von Trade Republic zu einem anderen Depotanbieter wechseln, nutzt Du dafür am besten das Formular des neuen Anbieters.“ */}
+          <p>
+            Welcher Weg bei Trade Republic gilt, beschreiben die Ratgeber nicht gleich. Finanztip rät auf seiner Seite zu Trade Republic zum
+            Formular deines neuen Brokers.
+          </p>
+          {/* FTDW: „Manche Depotanbieter wie Trade Republic bestehen darauf, dass Du ihr eigenes Formular nutzt, wenn Du Wertpapiere von ihnen weg übertragen willst.“
+              Ebenso SBP: „Der Depotübertrag muss zwingend bei Trade Republic erfasst und beauftragt werden.“ Trade Republics eigene Hilfe ließ sich am 02.12.2026 nicht lesen
+              (support.traderepublic.com leitet auf die allgemeine Support-Seite um). Foto und Menüname von Elias: ob und wo die App einen Wertpapierübertrag nach außen anbietet. */}
+          <p>
+            In seinem Ratgeber zum Depotwechsel schreibt Finanztip dagegen, dass Trade Republic auf dem eigenen Formular besteht. Frag deshalb
+            vorher deinen neuen Broker, welchen Weg er vorsieht.
+          </p>
+          {/* FTTR: „Hat dieser keines, kannst Du Dich auch an den Kundenservice von Trade Republic wenden. Dort erhältst Du dann ein Formular zum Wechsel. Das kannst Du ausdrucken, unterschreiben und dann eingescannt per E-Mail an Trade Republic senden.“ */}
+          <p>
+            Hat dein neuer Broker kein Formular, bekommst du eins beim Kundenservice von Trade Republic. Du unterschreibst es und schickst es
+            eingescannt per Mail an Trade Republic.
+          </p>
+          {/* SBP: „ob du dein gesamtes Depot oder nur einzelne Positionen übertragen möchtest“ / „die Empfängerdaten“; FTDW: „solltest Du die Angaben in Deinem Wechselantrag sorgfältig prüfen“ */}
+          <p>
+            Im Antrag legst du fest, ob dein ganzes Depot umzieht oder nur einzelne Papiere. Als Empfänger trägst du dein neues Depot aus Schritt
+            01 ein.
+          </p>
+          <p>Prüf alle Angaben genau, bevor du den Antrag abschickst. So verzögert sich der Übertrag nicht wegen eines Tippfehlers.</p>
+          {/* ESTG Abs. 3 Satz 6: „Überträgt der Gläubiger … vollständig auf ein anderes Depot, hat die abgebende auszahlende Stelle … auf Verlangen des Gläubigers … die Höhe des nicht ausgeglichenen Verlusts mitzuteilen“ */}
+          <p>
+            Ziehst du alle Wertpapiere um, kann dein Verlusttopf mit. Darin merkt sich die Bank Verluste und verrechnet sie mit späteren Gewinnen.
+            Das musst du bei der Bank verlangen.
+          </p>
+        </Fliesstext>
+        {/* Bild entfernt (Prüfer S2, S5). Hierher kommen: Elias' Bildschirmfotos aus seiner Trade-Republic-App vom Weg zum Übertrag nach außen
+            (falls es ihn gibt) und von der Wahl „ganzes Depot oder einzelne Positionen“ mit Empfängerdaten, Nummern geschwärzt, nicht absenden. */}
+
+        <SchrittKopf id="schritt-5" nummer={5} titel="Einbuchung abwarten und Kaufkurse prüfen" />
+        <Fliesstext>
+          {/* VZPDF: „Also sind weder Käufe noch Verkäufe möglich.“ */}
+          <p>Jetzt arbeiten die Banken. In dieser Zeit kannst du die Papiere, die umziehen, weder kaufen noch verkaufen.</p>
+          {/* ESTG Abs. 2 Satz 3 (Anschaffungsdaten mitteilen); FTDW: „Der Übertrag der Einstandskurse geschieht getrennt von den Wertpapieren … erst ein paar Tage nach den Papieren“ */}
+          <p>
+            Sind die Papiere im neuen Depot, prüf die Kaufkurse. Die alte Bank muss sie der neuen mitteilen, oft kommen sie ein paar Tage nach den
+            Papieren.
+          </p>
+          {/* FTDW: „frag nach drei Wochen bei der abgebenden Bank nach. Sie muss Dir erklären, woran es liegt und ist auch erster Ansprechpartner, wenn etwas nicht korrekt übertragen wurde.“ */}
+          <p>
+            Stimmt ein Kurs nicht, wendest du dich zuerst an die abgebende Bank, also an Trade Republic. Deine Abrechnungen aus Schritt 03 zeigen
+            den richtigen Kurs.
+          </p>
+          {/* FTDW: „Dafür musst Du nicht warten, bis das Wertpapier dort eingebucht wurde. Denn ein Wertpapiersparplan bezieht sich immer auf zukünftige Käufe“ */}
+          <p>
+            Deinen Sparplan legst du im neuen Depot neu an. Dafür musst du nicht warten, bis die Papiere eingebucht sind, denn ein Sparplan
+            betrifft nur künftige Käufe.
+          </p>
+        </Fliesstext>
+        {/* Bild entfernt. Hierher kommt: Elias' Bildschirmfoto einer Bestätigung oder eines Status des Übertrags (Mail oder App), falls es eins gibt. */}
+      </section>
+
+      <section>
+        <H2 id="laenger">Wenn der Übertrag länger dauert</H2>
+        <Fliesstext>
+          {/* FTDW: „Die größte deutsche Verwahrstelle ist Clearstream … Ist ein Wertpapier dort hinterlegt, klappt der Übertrag in der Regel sehr schnell“ */}
+          <p>
+            Wie schnell es geht, hängt davon ab, wo deine Wertpapiere lagern. Liegen sie bei Clearstream, der größten deutschen Verwahrstelle,
+            klappt der Übertrag laut Finanztip meist schnell.
+          </p>
+          {/* FTTR: „Laut Bafin kommt es vor allem dann zu Verzögerungen, wenn ausländischer Partner beteiligt sind“ / „So stimmen Depotanbieter die Lieferwege einer Wertpapierübertragung per manuell verfassten E-Mails mit Abwicklungsdienstleistern im Ausland ab.“ */}
+          <p>
+            Langsamer wird es, wenn Stellen im Ausland beteiligt sind. Laut BaFin stimmen Banken solche Überträge oft noch per Mail von Hand ab.
+          </p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id="danach">Nach dem Umzug</H2>
+        <Fliesstext>
+          {/* VZPDF Schritt 4: „Schließen Sie das alte Depot nach dem Wechsel. Nach dem Übertrag Ihrer Wertpapiere können Sie das Depot bei Ihrer alten Bank … kündigen.“ / „Die Fristen für eine Kündigung des alten Depots entnehmen Sie bitte dem Depotvertrag.“ */}
+          <p>
+            Ob du dein Depot bei Trade Republic danach kündigst, entscheidest du selbst. Die Verbraucherzentrale nennt die Kündigung als letzten
+            Schritt, nach dem Übertrag.
+          </p>
+          {/* VZPDF (Fristen im Depotvertrag); FTTR: „nach der Kündigung kommst Du nicht mehr an sie heran“ */}
+          <p>Die Frist steht in deinem Depotvertrag. Sichere vorher deine Kaufabrechnungen wie in Schritt 03.</p>
+          {/* TRZINS: „Aktiviere die Zinsfunktion in der App und erhalte Zinsen auf dein gesamtes Cash.“ Ob das Guthaben beim Übertrag mitgeht, steht in keiner Quelle (Frage an Elias). */}
+          <p>
+            Behältst du dein Konto bei Trade Republic, sieh nach, ob die Zinsfunktion aus ist. Zinsen gibt es dort nur, wenn du sie einschaltest.
+          </p>
+          {/* TRZINS: „indem du zum Tab „Cash“ > Kachel „Zinsen“ > „Verwalten“ > „Deaktivieren“ navigierst. Wenn du sie deaktivierst, erhältst du auf nicht investiertes Cash keine Zinsen mehr.“ */}
+          <p>
+            Abschalten kannst du sie laut Trade Republic unter <F>Cash</F>, dann die Kachel <F>Zinsen</F>, dann <F>Verwalten</F> und{" "}
+            <F>Deaktivieren</F>. Danach bekommst du auf nicht investiertes Cash keine Zinsen mehr.
           </p>
         </Fliesstext>
       </section>
@@ -539,27 +597,19 @@ const TradeRepublicDepotuebertrag = () => (
         <H2 id="fehler">Typische Fehler beim Übertrag</H2>
         <Fliesstext>
           <ul>
-            <li>Den Übertrag nur beim neuen Broker beantragen. Trade Republic will ihn in der eigenen App.</li>
-            <li>Bruchstücke vergessen. Sie bleiben im alten Depot liegen.</li>
+            {/* FTDW und FTTR beschreiben den Weg verschieden, siehe Schritt 04. */}
+            <li>Den Weg nicht vorher mit dem neuen Broker klären.</li>
+            {/* TRSUP, FTTR */}
+            <li>Bruchstücke vergessen. Sie ziehen nicht mit um.</li>
+            {/* FTTR: Sparpläne beenden */}
             <li>Den Sparplan bei Trade Republic weiterlaufen lassen.</li>
+            {/* FTDW: „Wertpapiere, die Du zeitnah verkaufen willst, solltest Du nicht übertragen.“ */}
             <li>Ein Papier übertragen, das du in den nächsten Wochen verkaufen willst.</li>
+            {/* FTDW: nur Handelbares */}
             <li>Ein Papier übertragen, das der neue Broker nicht handelt.</li>
+            {/* FTTR: Kaufabrechnungen vor der Kündigung sichern */}
             <li>Das alte Depot kündigen, bevor die Kaufabrechnungen gesichert sind.</li>
           </ul>
-        </Fliesstext>
-      </section>
-
-      <section>
-        <H2 id="erst-depot">Erst das neue Depot, dann der Übertrag</H2>
-        <Fliesstext>
-          <p>
-            Der Übertrag selbst kostet dich nichts und läuft nach dem Absenden größtenteils ohne dich. Die eigentliche Entscheidung fällt davor,
-            beim Ziel. Dort entscheidet sich, welche Halal-ETFs du kaufen kannst und worauf du bei den Zinsen achtest.
-          </p>
-          <p>
-            Unsere Reihenfolge und alle Zahlen je Depot findest du im <TL to="/vergleich/depot">Depot-Vergleich</TL>. Such dir dort dein Ziel aus,
-            eröffne das Depot und starte dann den Übertrag in der Trade-Republic-App.
-          </p>
         </Fliesstext>
       </section>
 
@@ -567,6 +617,8 @@ const TradeRepublicDepotuebertrag = () => (
         <H2 id="haeufige-fragen">Häufige Fragen</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+
+      <Autorbox />
     </BeitragsRahmen>
   </main>
 );

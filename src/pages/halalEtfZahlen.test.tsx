@@ -109,4 +109,26 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(knoten.uploadDate).toMatch(/^2026-05-19T/);
     expect(knoten.embedUrl).toBe("https://www.youtube.com/embed/uO0ZnlaFolw");
   });
+
+  // Prüfer Muster 3 (02.12.2026): neue Halal-Sätze S4, S5 gestrichen, keine grauen Platzhalter, Bilder mit Quelle und Datum,
+  // Fragen in zwei kurzen Absätzen, Rechner vor der Liste und Werbung danach, Werbe-Satz im Fuß.
+  it("hält die Berichtigungen aus dem Prüfbericht Muster 3 fest", () => {
+    const c = zeige();
+    const text = c.textContent ?? "";
+    expect(text).not.toContain("Wer das bei welchem ETF prüft, steht beim Eintrag.");
+    expect(text).not.toContain("Das hängt davon ab, was er kauft.");
+    expect(text).not.toContain("Bild folgt");
+    for (const bild of c.querySelectorAll('[data-vorlage="bild-mit-unterzeile"]')) {
+      expect(bild.querySelector("img")?.getAttribute("src")).toMatch(/^\/blog\/halal-etf\/.+\.jpg$/);
+      expect(bild.querySelector("figcaption")?.textContent).toMatch(/Produktseite bei .+, aufgenommen am 02\.12\.2026\./);
+    }
+    for (const frage of c.querySelectorAll('[data-vorlage="fragen-offen"] > div')) expect(frage.querySelectorAll("p").length).toBe(2);
+    const ids = [...c.querySelectorAll("h2[id]")].map((h) => h.id);
+    expect(ids.indexOf("rechner")).toBeLessThan(ids.indexOf("die-besten-halal-etfs"));
+    const aufruf = c.querySelector('[data-vorlage="aufruf-block"]')!;
+    expect(c.querySelector("h2#rechner")!.compareDocumentPosition(aufruf) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(aufruf.textContent).toContain("Öffnet unseren Depot-Vergleich.");
+    expect(c.querySelectorAll('[data-aufruf="eintrag-depot-vergleich"]').length).toBe(etfListe.length);
+    expect(text).toContain("* Werbung: Eröffnest du über meinen Link ein Depot, bekomme ich eine Provision, ohne Mehrkosten für dich.");
+  });
 });

@@ -151,6 +151,14 @@
       padding-inline: 1.5rem;
     }
   }
+  /* SEO99: Seit das Menü auf den Beiträgen wieder steht, braucht die schwebende Leiste ab Laptop mehr Breite, sonst ragt der Knopf
+     „Top 3 Depots ansehen“ über den Rand (gemessen bei 1440: Leiste 900 px, Inhalt bis 81 px darüber hinaus). Von 900 px an
+     läuft sie bis 16 px vor den Fensterrand, höchstens 1240 px; die Abstände im Inhalt werden dort enger (siehe SiteHeader). */
+  @media (min-width: 900px) {
+    .beitragskopf.ist-eng .beitragskopf-innen {
+      max-width: min(1240px, calc(100% - 16px));
+    }
+  }
   /* Reading progress line inside the bar, so it follows the frame while it shrinks (S5, SEO86). `--lese-anteil` is set by BeitragSeite. */
   .beitragskopf .beitragskopf-innen::after {
     content: "";

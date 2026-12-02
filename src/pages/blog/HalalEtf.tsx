@@ -31,7 +31,6 @@ import {
   SchrittKopf,
   TitelbildBlau,
   faqSchema,
-  topDrei,
   type Eintrag as InhaltEintrag,
   type Frage,
 } from "@/components/blog/bausteine2";
@@ -68,7 +67,7 @@ const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" }
 const AKTUALISIERT = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
 const ROLLE = "Gründer von finanzmuslim";
 /** Lesedauer in Minuten: Wörter im Beitrag (innerText von main bei 1440) durch 200, aufgerundet. */
-const LESEZEIT = 20;
+const LESEZEIT = 19;
 
 /** Stand der Kursreihe ist der Abruftag; fällt er aufs Wochenende, gilt der Freitag davor. */
 function letzterHandelstag(stand: string): string {
@@ -148,8 +147,8 @@ const EINTRAEGE: InhaltEintrag[] = [
   { id: "das-wichtigste", titel: "Das Wichtigste" },
   { id: "halal-etf-liste", titel: "Welche Halal ETFs gibt es in Deutschland?" },
   { id: "so-vergleichen-wir", titel: "So vergleichen wir" },
-  { id: "die-besten-halal-etfs", titel: "Die besten Halal ETFs 2026" },
   { id: "rechner", titel: "Was aus deinem Geld geworden wäre" },
+  { id: "die-besten-halal-etfs", titel: "Die besten Halal ETFs 2026" },
   { id: "rendite", titel: "Was die acht ETFs gebracht haben" },
   { id: "welcher-passt", titel: "Welcher passt zu dir?" },
   { id: "was-ist-ein-halal-etf", titel: "Was ein Halal ETF ist und was nicht" },
@@ -165,7 +164,7 @@ const WICHTIGSTES: { lead: string; text: string }[] = [
   },
   {
     lead: `Sie kosten ${zahlDe(kostenMin * 100)} bis ${euro(kostenMax * 100)} im Jahr bei 10.000 €.`.replace(`${zahlDe(kostenMin * 100)} bis `, `${zahlDe(kostenMin * 100)} bis `),
-    text: `Platz 1 liegt mit ${anlageVon(PLATZ_EINS.isin).kostenLabel} am unteren Ende. Dazu kommen nur die Gebühren deines Depots, bei vielen 0 €.`,
+    text: `Platz 1 liegt mit ${anlageVon(PLATZ_EINS.isin).kostenLabel} am unteren Ende. Dazu kommen nur die Gebühren deines Depots, bei vielen 0\u00a0€.`,
   },
   {
     lead: "Banken und Versicherungen fliegen raus.",
@@ -181,61 +180,72 @@ const WICHTIGSTES: { lead: string; text: string }[] = [
   },
 ];
 
-/** Fragen mit Links im Antworttext (FragenOffen aus bausteine2.tsx); das FAQ-Schema bekommt daraus den reinen Text. */
+/**
+ * Fragen mit Links im Antworttext (FragenOffen aus bausteine2.tsx); das FAQ-Schema bekommt daraus den reinen Text.
+ * Jede Antwort steht in zwei kurzen Absätzen, am Handy je höchstens sechs Zeilen (Prüfer Muster 3, S7; Leser-Skill Regel 16).
+ * Halal-Sätze stehen wortgleich wie in der Fassung vor dem Umbau (a4bf845).
+ */
 const FRAGEN: Frage[] = [
   {
     frage: "Ist ein ETF halal oder haram?",
-    antwort:
-      "Das hängt davon ab, was er kauft. Ein normaler ETF kauft auch Banken und Versicherungen. Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen. Der normale MSCI World enthält Banken und Versicherungen. Die acht ETFs hier kaufen nur, was eine Shariah-Prüfung besteht. Raus fliegt auch, wer zu viele Schulden auf Zinsen hat.",
+    antwort: [
+      "Ein normaler ETF kauft auch Banken und Versicherungen. Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen.",
+      "Der normale MSCI World enthält Banken und Versicherungen. Die acht ETFs hier kaufen nur, was eine Shariah-Prüfung besteht. Raus fliegt auch, wer zu viele Schulden auf Zinsen hat.",
+    ],
   },
   {
     frage: "Welche Halal ETFs gibt es bei Trade Republic?",
-    antwort: (
+    antwort: [
+      `Laut Wertpapiersuche von Trade Republic kannst du ${tradeRepublicZahl} der ${etfListe.length} ETFs dieser Liste kaufen, alle außer ${ohneTradeRepublic.join(", ")}.`,
       <>
-        Laut Wertpapiersuche von Trade Republic kannst du {tradeRepublicZahl} der {etfListe.length} ETFs dieser Liste kaufen, alle außer{" "}
-        {ohneTradeRepublic.join(", ")}. Den bekommst du zum Beispiel bei Traders Place oder Consorsbank, die alle acht führen. Welches Depot welche Halal ETFs
-        hat, siehst du unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
-      </>
-    ),
+        Den bekommst du zum Beispiel bei Traders Place oder Consorsbank, die alle acht führen.{" "}
+        <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>
+      </>,
+    ],
   },
   {
     frage: "Ist der MSCI World halal?",
-    antwort: (
+    antwort: [
+      "Der normale MSCI World filtert nicht nach islamischen Regeln und enthält Banken und Versicherungen. Die geprüfte Fassung ist der MSCI World Islamic, den du mit Platz 1 kaufst.",
       <>
-        Der normale MSCI World filtert nicht nach islamischen Regeln und enthält Banken und Versicherungen. Die geprüfte Fassung ist der MSCI World Islamic,
-        den du mit Platz 1 kaufst. Er kostet {anlageVon(PLATZ_EINS.isin).kostenLabel} im Jahr, bei 10.000 € also {kostenEuro(PLATZ_EINS)}, und ist seit{" "}
+        Er kostet {anlageVon(PLATZ_EINS.isin).kostenLabel} im Jahr, bei 10.000 € also {kostenEuro(PLATZ_EINS)}, und ist seit{" "}
         {monatJahr(anlageVon(PLATZ_EINS.isin).auflage!)} am Markt. <TL to={`/halal-anlagen/${anker(PLATZ_EINS)}`}>{PLATZ_EINS.name} ansehen</TL>
-      </>
-    ),
+      </>,
+    ],
   },
   {
     frage: "Welche ETFs sind scharia-konform?",
-    antwort:
-      "So nennen sich ETFs mit Islamic oder Shariah im Namen. Alle acht in dieser Liste kaufen nur, was eine Shariah-Prüfung besteht. Andere Namen dafür sind islamische ETFs, auf Englisch Islamic ETF. In Deutschland habe ich 12 gefunden, die du kaufen kannst, acht davon stehen hier.",
+    antwort: [
+      "So nennen sich ETFs mit Islamic oder Shariah im Namen. Alle acht in dieser Liste kaufen nur, was eine Shariah-Prüfung besteht.",
+      "Andere Namen dafür sind islamische ETFs, auf Englisch Islamic ETF. In Deutschland habe ich 12 gefunden, die du kaufen kannst, acht davon stehen hier.",
+    ],
   },
   {
     frage: "Wie prüfe ich, ob ein ETF halal ist?",
-    antwort: (
+    antwort: [
       <>
-        Such die ISIN, nicht den Namen, in unserer Datenbank. Dort steht bei jeder Anlage, wer sie prüft. Die ISIN ist die Nummer, an der du ein Wertpapier
-        eindeutig erkennst, bei Platz 1 ist das {PLATZ_EINS.isin}. Im Video oben erkläre ich, woran du erkennst, ob ein ETF halal ist.{" "}
+        Such die ISIN, nicht den Namen, in unserer Datenbank. Dort steht bei jeder Anlage, wer sie prüft.{" "}
         <TL to="/halal-anlagen">Zur Datenbank der Halal-Anlagen</TL>
-      </>
-    ),
+      </>,
+      `Die ISIN ist die Nummer, an der du ein Wertpapier eindeutig erkennst, bei Platz 1 ist das ${PLATZ_EINS.isin}.`,
+    ],
   },
   {
     frage: "Was kostet ein Halal ETF im Jahr?",
-    antwort: `Auf dieser Liste ${anlageVon(guenstigste[0].isin).kostenLabel.replace(/\s*%$/, "")} bis ${anlageVon(teuerster.isin).kostenLabel} im Jahr, bei 10.000 € also ${zahlDe(kostenMin * 100)} bis ${kostenEuro(teuerster)}. Dazu kommen die Gebühren deines Depots, bei vielen ab 0 €. Ein aktiver Shariah-Fonds aus unserer Datenbank kostet 1,81 % im Jahr, bei 10.000 € also 181 €. Am günstigsten sind hier ${aufzaehlung(guenstigste.map((e) => `Platz ${e.platz}`))} mit je ${anlageVon(guenstigste[0].isin).kostenLabel}.`,
+    antwort: [
+      `Auf dieser Liste ${anlageVon(guenstigste[0].isin).kostenLabel.replace(/\s*%$/, "")} bis ${anlageVon(teuerster.isin).kostenLabel} im Jahr, bei 10.000 € also ${zahlDe(kostenMin * 100)} bis ${kostenEuro(teuerster)}. Dazu kommen die Gebühren deines Depots, bei vielen ab 0\u00a0€.`,
+      `Ein aktiver Shariah-Fonds aus unserer Datenbank kostet 1,81 % im Jahr, bei 10.000 € also 181 €. Am günstigsten sind hier ${aufzaehlung(guenstigste.map((e) => `Platz ${e.platz}`))} mit je ${anlageVon(guenstigste[0].isin).kostenLabel}.`,
+    ],
   },
   {
     frage: "Muss ich die Erträge eines Halal ETFs reinigen?",
-    antwort: (
+    antwort: [
+      "Ja, den kleinen unreinen Anteil gibst du als Spende weiter, wenn der Fonds es nicht selbst tut. Bei den vier iShares-ETFs dieser Liste spendet ihn laut Verkaufsprospekt der Fonds.",
       <>
-        Ja, den kleinen unreinen Anteil gibst du als Spende weiter, wenn der Fonds es nicht selbst tut. Bei den vier iShares-ETFs dieser Liste spendet ihn laut
-        Verkaufsprospekt der Fonds. Bei den anderen sieh im Verkaufsprospekt nach, ob der Fonds spendet. Wenn nicht, gibst du den Anteil selbst weiter.{" "}
+        Bei den anderen sieh im Verkaufsprospekt nach, ob der Fonds spendet. Wenn nicht, gibst du den Anteil selbst weiter.{" "}
         <TL to="/blog/ertraege-reinigen">So rechnest du die Reinigung</TL>
-      </>
-    ),
+      </>,
+    ],
   },
 ];
 
@@ -373,7 +383,6 @@ const Video = () => {
         )}
       </div>
       <figcaption className="mt-3 text-[16px] italic leading-6 text-foreground">
-        Woran du erkennst, ob ein ETF halal ist.{" "}
         <a href={`https://www.youtube.com/watch?v=${VIDEO_ID}`} className="underline" target="_blank" rel="noopener noreferrer">
           Video auf YouTube
         </a>
@@ -400,14 +409,22 @@ const depotLogos = (isin: string) => {
 /* Einträge                                                             */
 /* ------------------------------------------------------------------ */
 
-/** Echte Bilder der Anbieterseite, je ISIN. Fehlt ein Eintrag, zeigt der Baustein den Platzhalter mit der Beschriftung. */
+/**
+ * Echte Bildschirmfotos der Produktseite beim Fondsanbieter (Abschnitt „Eckdaten“ mit Name, ISIN, Kosten, Fondsvermögen, Auflage; ohne
+ * Renditekacheln), aufgenommen in Elias' Chrome am 02.12.2026. Fehlt ein Eintrag, steht der ETF ohne Bild (kein Platzhalter):
+ * invesco.com und assetmanagement.hsbc.* sind in Chrome nicht freigegeben, hanetf.com verlangt vorher die Zustimmung zu den
+ * Nutzungsbedingungen, die nur Elias geben kann.
+ */
 const ANBIETER_BILD: Record<string, { src: string; breite: number; hoehe: number; aufgenommen: string }> = {
-  IE00B27YCN58: { src: "/blog/muster/ishares-msci-world-islamic-factsheet.webp", breite: 1356, hoehe: 896, aufgenommen: "01.12.2026" },
+  IE00B27YCN58: { src: "/blog/halal-etf/ishares-msci-world-islamic.jpg", breite: 1330, hoehe: 779, aufgenommen: "02.12.2026" },
+  IE00B296QM64: { src: "/blog/halal-etf/ishares-msci-usa-islamic.jpg", breite: 1330, hoehe: 779, aufgenommen: "02.12.2026" },
+  IE00B27YCP72: { src: "/blog/halal-etf/ishares-msci-em-islamic.jpg", breite: 1330, hoehe: 779, aufgenommen: "02.12.2026" },
+  IE000929U2U9: { src: "/blog/halal-etf/ishares-usd-sukuk.jpg", breite: 1330, hoehe: 779, aufgenommen: "02.12.2026" },
 };
 
 /** Satz für die Unterzeile unter dem Bild, je Platz. */
 const BILD_SATZ: Record<number, (kostenLabel: string) => string> = {
-  1: (k) => `Der bekannteste Halal ETF in Deutschland kostet ${k} im Jahr.`,
+  1: (k) => `Er kostet ${k} im Jahr und schüttet zweimal im Jahr aus.`,
   2: (k) => `Er kostet ${k} im Jahr und schüttet nicht aus.`,
   3: (k) => `Nur Firmen aus den USA, für ${k} im Jahr.`,
   4: (k) => `Firmen aus Schwellenländern wie China und Indien, ${k} im Jahr.`,
@@ -420,7 +437,8 @@ const BILD_SATZ: Record<number, (kostenLabel: string) => string> = {
 /** Absätze je Eintrag wortgleich aus dem Text; jede Zahl kommt aus den Daten (Kosten, Größe, Aktien, Sparplan, Auflage, Rendite). */
 const absaetzeVon = (e: EtfEintrag): string[] => {
   const a = anlageVon(e.isin);
-  const k = a.kostenLabel;
+  // Geschütztes Leerzeichen, damit „0,40“ und „%“ nicht über zwei Zeilen brechen.
+  const k = a.kostenLabel.replace(" %", "\u00a0%");
   const ke = kostenEuro(e);
   const gr = groesseKurz(e.groesseMio);
   const pos = zahlDe(e.positionen);
@@ -482,17 +500,13 @@ const EintragBlock = ({ e }: { e: EtfEintrag }) => {
   const a = anlageVon(e.isin);
   const logos = depotLogos(e.isin);
   const bild = ANBIETER_BILD[e.isin];
-  const beschriftung = `Produktseite des ${e.name} bei ${e.anbieter}, oberer Teil mit Name, ISIN ${e.isin}, Kosten und Fondsgröße`;
-  const unterzeile = `${BILD_SATZ[e.platz](a.kostenLabel)} Produktseite bei ${e.anbieter}${bild ? `, aufgenommen am ${bild.aufgenommen}` : ""}.`;
+  const beschriftung = `Eckdaten des ${e.name} auf der Produktseite bei ${e.anbieter}: ISIN ${e.isin}, Kosten im Jahr ${a.kostenLabel}, Fondsvermögen und Auflagedatum`;
+  const unterzeile = bild ? `${BILD_SATZ[e.platz](a.kostenLabel)} Produktseite bei ${e.anbieter}, aufgenommen am ${bild.aufgenommen}.` : "";
   const absaetze = absaetzeVon(e);
   return (
     <article id={anker(e)} className="scroll-mt-24">
       <SchrittKopf nummer={e.platz} titel={`${anbieterName(e)}, am besten für ${e.amBestenFuer}`} />
-      {bild ? (
-        <BildMitUnterzeile src={bild.src} alt={beschriftung} breite={bild.breite} hoehe={bild.hoehe} unterzeile={unterzeile} />
-      ) : (
-        <BildMitUnterzeile alt={beschriftung} platzhalter={beschriftung} unterzeile={unterzeile} />
-      )}
+      {bild && <BildMitUnterzeile src={bild.src} alt={beschriftung} breite={bild.breite} hoehe={bild.hoehe} unterzeile={unterzeile} />}
       <Fliesstext>
         {absaetze.map((t) => (
           <p key={t}>{t}</p>
@@ -529,6 +543,12 @@ const EintragBlock = ({ e }: { e: EtfEintrag }) => {
       <p className="mt-4 text-[17px] leading-7">
         <Link to={`/halal-anlagen/${a.slug}`} className="font-medium text-primary hover:underline">
           Alle Daten zu {e.name} →
+        </Link>
+      </p>
+      {/* Schmaler Link am Ende des Eintrags (wie Base44 „Learn more“ im eigenen Eintrag): hier will der Leser den ETF kaufen. */}
+      <p className="mt-1 text-[17px] leading-7">
+        <Link to="/vergleich/depot" className="font-medium text-primary hover:underline" data-aufruf="eintrag-depot-vergleich">
+          Zum Depot-Vergleich →
         </Link>
       </p>
     </article>
@@ -826,7 +846,6 @@ const namenZelle = (e: EtfEintrag) => (
 );
 
 const HalalEtf = () => {
-  const drei = topDrei();
   const nimm = (platz: number, rest: string) => (
     <li key={platz}>
       Nimm Platz {platz}, den {anbieterName(platzVon(platz))}, {rest}
@@ -843,7 +862,7 @@ const HalalEtf = () => {
             rubrik="ETF"
             titel={TITEL}
             untertitel={UNTERZEILE}
-            bild={<TitelbildBlau logos={drei.map((d) => ({ name: d.anbieter.name, domain: d.anbieter.domain }))} alt="Logos der drei vorderen Depots im Vergleich" />}
+            bild={<TitelbildBlau themenwort="Halal ETFs" alt="Titelbild zum Thema Halal ETFs" />}
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}
             lesezeit={LESEZEIT}
@@ -864,10 +883,15 @@ const HalalEtf = () => {
               titel="Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen"
               satz="Neben dem ETF zählt das Depot. Im Vergleich siehst du, welches deinen ETF als Sparplan führt."
               kacheln={false}
-              knopfText="Depots im Vergleich ansehen"
+              knopfText="Zum Depot-Vergleich"
               ziel="/vergleich/depot"
+              danach="Öffnet unseren Depot-Vergleich."
             />
-            <footer className="mx-auto mt-8 max-w-[760px] xl:mx-0 xl:ml-[390px]">
+            <footer className="mx-auto mt-8 max-w-[760px] space-y-2 xl:mx-0 xl:ml-[390px]">
+              {/* Drei Partnerlinks stehen im Aufruf-Block (Logos der Top 3), darum bleibt der Werbe-Satz (Prüfer Muster 3, M4). */}
+              <p className="text-[13px] leading-relaxed text-muted-foreground">
+                * Werbung: Eröffnest du über meinen Link ein Depot, bekomme ich eine Provision, ohne Mehrkosten für dich.
+              </p>
               <p className="text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>
             </footer>
           </>
@@ -877,16 +901,12 @@ const HalalEtf = () => {
 
         <Fliesstext>
           <p>
-            Für den Anfang mit einem einzigen Halal ETF passt der {PLATZ_EINS.name}. Er kostet {anlageVon(PLATZ_EINS.isin).kostenLabel} im Jahr, bei 10.000 € also{" "}
+            Für den Anfang mit einem einzigen ETF passt der {PLATZ_EINS.name}. Er kostet {anlageVon(PLATZ_EINS.isin).kostenLabel} im Jahr, bei 10.000 € also{" "}
             {kostenEuro(PLATZ_EINS)}, und läuft bei {PLATZ_EINS_SPARPLAN} Depots als Sparplan, bei keinem anderen ETF hier so oft.
           </p>
           <p>
             Sollen Gewinne im Fonds bleiben, passt Platz 2 von {platzVon(2).anbieter}. Für Schwellenländer als Beimischung gibt es Platz 4, für einen Teil
             ohne Aktien den Sukuk-ETF auf Platz 8. Was du wann nimmst, steht weiter unten unter „Welcher passt zu dir?“.
-          </p>
-          <p>
-            Ich habe 12 Halal ETFs verglichen und bei {depots} Depots nachgesehen, wo du sie kaufen kannst. Acht sind geblieben. Die Rendite entscheidet
-            nicht über den Platz, du siehst sie trotzdem für jeden ETF über 1, 3 und 5 Jahre.
           </p>
         </Fliesstext>
 
@@ -894,14 +914,14 @@ const HalalEtf = () => {
           <H2 id="halal-etf-liste">Welche Halal ETFs gibt es in Deutschland?</H2>
           <Fliesstext>
             <p>
-              Diese Halal ETF Liste zeigt alle acht auf einen Blick. Die Kosten stehen im Jahr, in Prozent und in Euro bei 10.000 €. Ein Klick auf den Namen
+              Diese Liste zeigt alle acht auf einen Blick. Die Kosten stehen im Jahr, in Prozent und in Euro bei 10.000 €. Ein Klick auf den Namen
               führt zum Eintrag weiter unten.
             </p>
           </Fliesstext>
           <RuhigeTabelle
             merkmalTitel="ETF"
             beschriftung="Die acht Halal ETFs mit Kosten, Größe, Zahl der Aktien und wofür sie passen"
-            spalten={["Kosten im Jahr (bei 10.000 €)", "Größe", "Aktien", "Passt zu"]}
+            spalten={["Kosten im Jahr", "Größe", "Aktien", "Passt zu"]}
             zeilen={etfListe.map((e) => ({
               schluessel: e.isin,
               merkmal: namenZelle(e),
@@ -952,37 +972,10 @@ const HalalEtf = () => {
               im Rechner und in einer eigenen Tabelle weiter unten.
             </p>
             <p>
-              Die acht ETFs hier kaufen nur, was eine Shariah-Prüfung besteht. Wer das bei welchem ETF prüft, steht beim Eintrag. Wie ich prüfe, steht in der{" "}
+              Die acht ETFs hier kaufen nur, was eine Shariah-Prüfung besteht. Wie ich prüfe, steht in der{" "}
               <TL to="/vergleiche/methodik">Methodik</TL>.
             </p>
           </Fliesstext>
-        </section>
-
-        <AufrufBlock
-          variante="top3"
-          oberzeile="Bevor du den ETF kaufst"
-          titel="Die besten Depots für deine Halal ETFs"
-          satz="Im Depot-Vergleich siehst du je Depot, welche Halal ETFs es hat und wie es mit Zinsen umgeht."
-          knopfText="Top 3 Depots ansehen"
-          ziel="/vergleich/depot"
-        />
-
-        <section>
-          <H2 id="die-besten-halal-etfs">Die besten Halal ETFs 2026</H2>
-          <Fliesstext>
-            <p>
-              Hier kommen die acht ETFs einzeln, in der Reihenfolge der Tabelle. Bei jedem steht zuerst, was er kauft und was er kostet. Darunter liest du, für
-              wen er passt und worauf du achten solltest.
-            </p>
-            <p>
-              Das Bild zeigt jeweils die Seite des ETFs beim Fondsanbieter, so wie du sie selbst findest. Unter dem Text steht, bei wie vielen Depots du ihn
-              kaufen kannst.
-            </p>
-            <p>Die Logos daneben zeigen drei davon. Der Link darunter öffnet alle Daten zum ETF in unserer Datenbank, mit ISIN und Kosten.</p>
-          </Fliesstext>
-          {etfListe.map((e) => (
-            <EintragBlock key={e.isin} e={e} />
-          ))}
         </section>
 
         <section>
@@ -993,10 +986,41 @@ const HalalEtf = () => {
           <Rechner />
           <Fliesstext>
             <p>
-              Wie dein Halal-ETF-Sparplan ab heute weiter wachsen kann, rechnet der <TL to="/renditerechner">Renditerechner</TL> aus. Dort setzt du ein, was du
+              Wie dein Sparplan ab heute weiter wachsen kann, rechnet der <TL to="/renditerechner">Renditerechner</TL> aus. Dort setzt du ein, was du
               schon hast und was du jeden Monat sparst.
             </p>
           </Fliesstext>
+        </section>
+
+        <AufrufBlock
+          variante="top3"
+          oberzeile="Bevor du den ETF kaufst"
+          titel="Die besten Depots für deinen ETF"
+          satz="Im Depot-Vergleich siehst du je Depot, welche dieser ETFs es hat und wie es mit Zinsen umgeht."
+          knopfText="Top 3 Depots ansehen"
+          ziel="/vergleich/depot"
+          danach="Öffnet unseren Depot-Vergleich."
+        />
+
+        <section>
+          <H2 id="die-besten-halal-etfs">Die besten Halal ETFs 2026</H2>
+          <Fliesstext>
+            <p>
+              Hier kommen die acht ETFs einzeln, in der Reihenfolge der Tabelle. Bei jedem steht zuerst, was er kauft und was er kostet. Darunter liest du, für
+              wen er passt und worauf du achten solltest.
+            </p>
+            <p>
+              Wo ein Bild steht, zeigt es die Seite des ETFs beim Fondsanbieter, so wie du sie selbst findest. Unter dem Text steht, bei wie vielen Depots du
+              ihn kaufen kannst.
+            </p>
+            <p>
+              Die Logos daneben zeigen drei davon. Darunter öffnet ein Link alle Daten zum ETF in unserer Datenbank, mit ISIN und Kosten. Der letzte Link führt
+              in den Depot-Vergleich.
+            </p>
+          </Fliesstext>
+          {etfListe.map((e) => (
+            <EintragBlock key={e.isin} e={e} />
+          ))}
         </section>
 
         <section>

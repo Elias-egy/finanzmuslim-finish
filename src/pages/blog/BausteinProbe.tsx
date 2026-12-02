@@ -97,7 +97,7 @@ const BausteinProbe = () => {
             variante="bild-rechts"
             rubrik="Depot"
             titel="Trade Republic Depotübertrag 2026"
-            bild={<TitelbildBlau logos={drei.map((d) => ({ name: d.anbieter.name, domain: d.anbieter.domain }))} alt="Logos der drei vorderen Depots im Vergleich" />}
+            bild={<TitelbildBlau zeilen={drei.map((d) => ({ name: d.anbieter.name, domain: d.anbieter.domain }))} alt="Logos der drei vorderen Depots im Vergleich" />}
             veroeffentlicht={DATUM}
             aktualisiert={DATUM}
             lesezeit={6}
@@ -131,6 +131,11 @@ const BausteinProbe = () => {
           </>
         }
       >
+        <Etikett className="mb-6 text-primary">Baustein: TitelbildBlau, die drei Aufrufe (Versus oben im Kopf, hier Anleitung und Bestenliste)</Etikett>
+        <div className="mb-6 grid max-w-[760px] gap-4 sm:grid-cols-2">
+          <TitelbildBlau zeilen={["Trade Republic", "neues Depot"]} trenner="→" alt="Anleitung: von Trade Republic zum neuen Depot" />
+          <TitelbildBlau themenwort="Halal ETFs" alt="Bestenliste: Halal ETFs" />
+        </div>
         <Etikett className="mb-6 text-primary">Baustein: DasWichtigsteListe (W1)</Etikett>
         <DasWichtigsteListe
           punkte={[
@@ -255,7 +260,7 @@ const BausteinProbe = () => {
         </section>
 
         <section>
-          <Marker>Baustein: BildMitUnterzeile (echtes Bild und Platzhalter)</Marker>
+          <Marker>Baustein: BildMitUnterzeile (echtes Bild; Platzhalter nur hier per Schalter; ohne Bild und ohne Schalter nichts)</Marker>
           <H2 id="bilder">Bilder mit Unterzeile</H2>
           <BildMitUnterzeile
             src="/blog/muster/ishares-msci-world-islamic-factsheet.webp"
@@ -270,6 +275,8 @@ const BausteinProbe = () => {
             platzhalter="App, Seite für den Depotübertrag"
             unterzeile="Hier kommt später mein Bild aus der App: die Seite, auf der du den Übertrag beauftragst."
           />
+          {/* Ohne src und ohne platzhalter: gibt nichts aus, auch keine Unterzeile. */}
+          <BildMitUnterzeile alt="Wird nicht gezeigt" unterzeile="Diese Unterzeile erscheint nicht, weil das Bild fehlt." />
         </section>
 
         <section>
