@@ -556,6 +556,14 @@ const TradeRepublicDepotuebertrag = () => (
         {/* Bild entfernt. Hierher kommt: Elias' Bildschirmfoto einer Bestätigung oder eines Status des Übertrags (Mail oder App), falls es eins gibt. */}
       </section>
 
+      <AufrufBlock
+        variante="zeile"
+        titel="Noch unsicher, welches Depot es wird?"
+        satz="Im Depot-Vergleich siehst du alle Depots nebeneinander."
+        knopfText="Depots vergleichen"
+        ziel="/vergleich/depot"
+      />
+
       <section>
         <H2 id="laenger">Wenn der Übertrag länger dauert</H2>
         <Fliesstext>

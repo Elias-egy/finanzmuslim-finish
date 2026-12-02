@@ -134,7 +134,6 @@ export const DATEN_AUSSAGEN = {
 };
 
 const BILD_SC = DEPOT_APP_BILDER.scalable.find((b) => b.src.endsWith("scalable-1.webp"))!;
-const BILD_SBROKER: { src: string; breite: number; hoehe: number } | null = { src: "/blog/versus/sbroker-startseite.jpg", breite: 1440, hoehe: 721 };
 
 const zinsSc = zinsHinweis("depot", sc) ?? "";
 const zinsTr = zinsHinweis("depot", tr) ?? "";
@@ -647,24 +646,9 @@ const ScalableVsTradeRepublic = () => {
             </p>
             <p>
               Ein eigenes Konto habe ich bei S Broker nicht. Alles hier kommt aus dem Depot-Vergleich, die Halal ETFs haben wir am 11.11.2026 beim Anbieter
-              nachgesehen. Das Bild zeigt die Startseite, von dort startest du die Eröffnung.
+              nachgesehen.
             </p>
           </Fliesstext>
-          {BILD_SBROKER ? (
-            <BildMitUnterzeile
-              src={BILD_SBROKER.src}
-              breite={BILD_SBROKER.breite}
-              hoehe={BILD_SBROKER.hoehe}
-              alt="Startseite von sbroker.de, erster Bildschirm am Laptop"
-              unterzeile="So sieht die Startseite von S Broker aus. Bildschirmfoto von sbroker.de, aufgenommen am 02.12.2026."
-            />
-          ) : (
-            <BildMitUnterzeile
-              alt="Startseite von sbroker.de, erster Bildschirm am Laptop"
-              platzhalter="Startseite sbroker.de, erster Bildschirm am Laptop"
-              unterzeile="So sieht die Startseite von S Broker aus. Bildschirmfoto von sbroker.de, aufgenommen am 02.12.2026."
-            />
-          )}
           <Fliesstext>
             <p>
               Gegenüber den zwei Apps führt S Broker {sbE.x} statt {scE.x} oder {trE.x} Halal ETFs und Fonds. Die normale Order ist mit {orderEuro(sb)}{" "}

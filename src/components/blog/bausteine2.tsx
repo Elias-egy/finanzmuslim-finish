@@ -248,8 +248,8 @@ export const TitelbildBlau = ({
   const lagen: Record<number, { left: string; top: string; width: string; height: string }[]> = {
     1: [{ left: "20%", top: "34%", width: "60%", height: "32%" }],
     2: [
-      { left: "8%", top: "16%", width: "44%", height: "32%" },
-      { left: "48%", top: "54%", width: "44%", height: "32%" },
+      { left: "8%", top: "14%", width: "44%", height: "30%" },
+      { left: "48%", top: "56%", width: "44%", height: "30%" },
     ],
     3: [
       { left: "8%", top: "16%", width: "34%", height: "30%" },
@@ -258,7 +258,8 @@ export const TitelbildBlau = ({
     ],
   };
   const trennerLagen: Record<number, { left: string; top: string }[]> = {
-    2: [{ left: "45%", top: "43%" }],
+    // Mittelpunkt der Lücke zwischen den zwei Kacheln (zentriert über die Klasse unten).
+    2: [{ left: "50%", top: "50%" }],
     3: [
       { left: "44%", top: "18%" },
       { left: "62%", top: "66%" },
@@ -291,7 +292,15 @@ export const TitelbildBlau = ({
       ))}
       {trenner &&
         trennerLage.slice(0, liste.length - 1).map((l, i) => (
-          <span key={i} aria-hidden className="font-titel absolute text-[18px] font-medium italic text-white md:text-[28px]" style={l}>
+          <span
+            key={i}
+            aria-hidden
+            className={cn(
+              "font-titel absolute text-[18px] font-medium italic text-white md:text-[28px]",
+              liste.length === 2 && "-translate-x-1/2 -translate-y-1/2 leading-none",
+            )}
+            style={l}
+          >
             {trenner}
           </span>
         ))}
