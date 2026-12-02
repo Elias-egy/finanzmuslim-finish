@@ -68,6 +68,8 @@ const Sukuk = lazy(() => import("./pages/wissen/Sukuk.tsx"));
 const HalalEtf = lazy(() => import("./pages/blog/HalalEtf.tsx"));
 const TradeRepublicAlternative = lazy(() => import("./pages/blog/TradeRepublicAlternative.tsx"));
 const ScalableVsTradeRepublic = lazy(() => import("./pages/blog/ScalableVsTradeRepublic.tsx"));
+const TradeRepublicDepotuebertrag = lazy(() => import("./pages/blog/TradeRepublicDepotuebertrag.tsx"));
+const BausteinProbe = lazy(() => import("./pages/blog/BausteinProbe.tsx"));
 const Gharar = lazy(() => import("./pages/wissen/Gharar.tsx"));
 const HaeufigeFehler = lazy(() => import("./pages/wissen/HaeufigeFehler.tsx"));
 const ErtraegeReinigen = lazy(() => import("./pages/wissen/ErtraegeReinigen.tsx"));
@@ -200,6 +202,9 @@ const App = () => (
             <Route path="/blog/halal-etf" element={<HalalEtf />} />
             <Route path="/blog/trade-republic-alternative" element={<TradeRepublicAlternative />} />
             <Route path="/blog/scalable-capital-vs-trade-republic" element={<ScalableVsTradeRepublic />} />
+            {/* SEO99: neuer Blog-Aufbau, beide noindex und nicht in der Sitemap (routen.ts, nichtIndexiert). */}
+            <Route path="/blog/trade-republic-depotuebertrag" element={<TradeRepublicDepotuebertrag />} />
+            <Route path="/blog/baustein-probe" element={<BausteinProbe />} />
             {/* RN6: Check ersetzt das alte Quiz (VergleichAssistent bleibt im Code, rückholbar). */}
             <Route path="/vergleich/start" element={<QuizZumCheck />} />
             {/* RN5: Halal-Finanz-Check, Einstiege ?quelle=aktienliste|halal-anlagen|boykottliste|homepage */}

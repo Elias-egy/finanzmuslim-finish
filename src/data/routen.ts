@@ -273,6 +273,9 @@ export const nichtIndexiert: string[] = [
   // Freebie „Halal und boykottfrei“ (RN20, Video 26 boykottfreie Halal-Aktien): kurze Seite und volle Liste unter geheimem Pfad, beide noindex.
   BF_TEASER_PFAD,
   BF_VOLL_PFAD,
+  // SEO99: neuer Blog-Aufbau, Wechsel-Anleitung im Entwurf und Probeseite der Bausteine, beide noindex und nicht in der Sitemap.
+  "/blog/trade-republic-depotuebertrag",
+  "/blog/baustein-probe",
 ];
 
 /**

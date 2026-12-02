@@ -6,7 +6,6 @@ import { Wordmark } from "@/components/Wordmark";
 import { navGroups, type NavEntry } from "@/components/site/navData";
 import { cn } from "@/lib/utils";
 import { useThema } from "@/lib/thema";
-import { ereignis } from "@/lib/messung";
 import { geschaeftCheckLink, istGeschaeftskontoSeite } from "@/data/geschaeftskontoCheckPfad";
 
 // Nacht-Tempo (RN25L, 20.11.2026): Die Suche trägt die ganze Anlagendatenbank (rund 35 KB) und wird erst beim
@@ -34,47 +33,24 @@ const Entry = ({ item, onClick }: { item: NavEntry; onClick?: () => void }) =>
     <SoonItem label={item.label} />
   );
 
-/**
- * RN19 (Elias RN16-13/RN16-42: „nur noch diesen einen Call to Action … immer gleich“): Wo der Knopf oben im Beitrag nichts Eigenes zum Thema
- * hat, führt er zum Check und heißt wie überall „Match finden“. Die Girokonto-Beiträge öffnen den Bankkonto-Check, nie „Depot-Vergleich“.
- */
 /** Vergleichsseiten ohne Guide-Leiste (SEO92): /vergleiche, /vergleiche/methodik, /vergleich/…, auch unter /at oder /ch. */
 const VERGLEICH_PFAD = /^(\/[a-z]{2})?\/vergleiche?(\/|$)/;
 
-const KOPF_STANDARD = { ziel: "/check?quelle=kopf", text: "Match finden", ohneZum: true };
-const KOPF_KONTO = { ziel: "/check?art=konto&quelle=kopf", text: "Match finden", ohneZum: true };
+/**
+ * SEO99 (Bauplan Bausteine, Knopftext T1): Der Knopf oben rechts auf Blogseiten sagt, was nach dem Klick kommt, und führt in den
+ * passenden Vergleich statt in den Check („Match finden“ nennt kein Ziel). Ziel und Text je Beitrag; ohne Eintrag gilt der Depot-Vergleich.
+ */
+type KopfZiel = { ziel: string; text: string; ohneZum?: boolean };
+const KOPF_DEPOT: KopfZiel = { ziel: "/vergleich/depot", text: "Top 3 Depots ansehen", ohneZum: true };
+const KOPF_KONTO: KopfZiel = { ziel: "/vergleich/girokonto", text: "Top 3 Girokonten ansehen", ohneZum: true };
+const KOPF_GOLD: KopfZiel = { ziel: "/vergleich/edelmetalle", text: "Top 3 Gold-Anbieter ansehen", ohneZum: true };
+const KOPF_STANDARD = KOPF_DEPOT;
 
-/** Ziel des Kopfknopfs je Beitrag nach der Nische in SEITENKARTE.md (Spalte „Geld am Ende“); sonst der Check (KOPF_STANDARD). */
-// SEO85 (Elias SEO84-03: „nur das Finanzmuslim-Logo, Dark Mode und Match finden“): der Knopf heißt auf jedem Beitrag „Match finden“,
-// das Ziel je Beitrag bleibt (Gold führt weiter in den Edelmetall-Vergleich, der Check kennt kein Gold).
-const KOPF_ZIEL: Record<string, { ziel: string; text: string; ohneZum?: boolean }> = {
-  // Der Knopf nennt den Schmerz statt des Seitennamens (Elias, 04.11.2026, SEO51: „Gold ohne Preisaufschläge … Der Call
-  // to Action muss halt sitzen“); belegt: Händler verkaufen nie zum reinen Metallpreis, der ETC kostet Ordergebühr und
-  // laufende Kosten, aber keinen Händleraufschlag (edelmetallVergleich.ts, EDELMETALL_WEGE).
-  "/blog/halal-gold-kaufen": { ziel: "/vergleich/edelmetalle", text: "Match finden", ohneZum: true },
-  // Leasing (SEO54): die Rate, die dir gehört, statt einer Rate, die am Ende weg ist (Karte ist-leasing-haram.md, Station 8a).
-  "/blog/ist-leasing-haram": { ziel: "/vergleich/depot", text: "Match finden", ohneZum: true },
-  // Versicherung (SEO57): Polster statt Police, das Geld für freiwillige Beiträge als Sparplan (REIHE-BEITRAEGE.md, Aufruf).
-  "/blog/sind-versicherungen-haram": { ziel: "/vergleich/depot", text: "Match finden", ohneZum: true },
-  // Auto (SEO88): bis zum Barkauf das Ersparte halal anlegen, Money Page /vergleich/depot (Karte auto-kaufen-ohne-zinsen-halal).
-  "/blog/auto-kaufen-ohne-zinsen-halal": { ziel: "/vergleich/depot", text: "Match finden", ohneZum: true },
-  // Aktien (SEO61): der einfache Weg ist ein Halal ETF im Depot (Karte sind-aktien-haram.md, Station 1 Kopfknopf).
-  // SEO97 (Elias SEO96-03: „hier hast du gar nicht dieses Match-Thema eingebaut bei Sind Aktien haram?“): Kopfknopf zum Check mit der
-  // Depot-Art wie bei Bitcoin und den Kaufseiten, statt in den Depot-Vergleich.
-  "/blog/sind-aktien-haram": { ziel: "/check?art=depot&quelle=kopf", text: "Match finden", ohneZum: true },
-  // SEO97: Bitcoin bekam bisher den Check ohne Art (KOPF_STANDARD); jetzt gleich mit der Depot-Art, weil alle Aufrufe der Seite zum Depot führen.
-  "/blog/ist-bitcoin-halal": { ziel: "/check?art=depot&quelle=kopf", text: "Match finden", ohneZum: true },
-  // Kredit (SEO71): Sparen statt Kredit fängt beim Konto ohne Dispo an (Seiten-Prüfer SEO70 S1, Karte halal-kredit Money Page Girokonto).
-  "/blog/halal-kredit": { ziel: "/vergleich/girokonto", text: "Match finden", ohneZum: true },
-  // Trade Republic Alternative (SEO82): Kaufseite, Money Page ist der Depot-Vergleich (Karte trade-republic-alternative.seo.json).
-  // SEO84 (Elias SEO83-03: „ich würde immer das Match nehmen als Call to Action“): Kopfknopf zum Check mit der Depot-Art; „Depot-Vergleich“
-  // als Knopfwort fällt weg, damit die Seite dem Depot-Vergleich das Wort nicht nimmt. Der Link zur Money Page steht im Text.
-  "/blog/trade-republic-alternative": { ziel: "/check?art=depot&quelle=kopf", text: "Match finden", ohneZum: true },
-  // Scalable Capital vs Trade Republic (SEO86): Paarseite, gleiche Money Page und gleicher Kopfknopf wie die TR-Seite (Karte scalable-capital-vs-trade-republic.seo.json).
-  "/blog/scalable-capital-vs-trade-republic": { ziel: "/check?art=depot&quelle=kopf", text: "Match finden", ohneZum: true },
-  // SEO97 Muster Erfahrungen (noindex): gleicher Kopfknopf wie die Paarseite.
-  "/blog/scalable-capital-erfahrungen": { ziel: "/check?art=depot&quelle=kopf", text: "Match finden", ohneZum: true },
-  // SEO85: der Geschäftskonto-Beitrag ist jetzt Ratgeber unter /vergleich/geschaeftskonto (Elias SEO84-03), kein eigener Kopfknopf mehr.
+/** Ziel des Kopfknopfs je Beitrag nach der Nische in SEITENKARTE.md (Spalte „Geld am Ende“); sonst der Depot-Vergleich (KOPF_STANDARD). */
+const KOPF_ZIEL: Record<string, KopfZiel> = {
+  "/blog/halal-gold-kaufen": KOPF_GOLD,
+  // Kredit (SEO71): Sparen statt Kredit fängt beim Konto ohne Dispo an (Karte halal-kredit, Money Page Girokonto).
+  "/blog/halal-kredit": KOPF_KONTO,
   "/blog/girokonto-ohne-zinsen": KOPF_KONTO,
   "/blog/dispo-und-schulden": KOPF_KONTO,
   "/blog/kreditkarte-halal": KOPF_KONTO,
@@ -204,9 +180,7 @@ export const SiteHeader = () => {
             <Wordmark inverted className={cn(beitragsKopf ? "beitragskopf-marke text-[20px] sm:text-[23px] md:text-2xl" : "text-[23px] md:text-2xl")} />
           </Link>
 
-          {/* SEO85 (Elias SEO84-03: „dieses Blog, Halal-Check, Rechner, Vergleiche, Dokumente erstmal weglassen und nur das
-              Finanzmuslim-Logo, Dark Mode und Match finden“): auf den Beiträgen kein Menü. */}
-          {!beitragsKopf && (
+          {/* SEO99: Das Menü steht auf den Beiträgen wieder wie auf den übrigen Seiten (Rückbau der Sonderregel aus SEO85). */}
           <nav
             className="hidden min-[900px]:flex items-center gap-6 lg:gap-8 mx-auto"
             aria-label="Hauptnavigation"
@@ -237,31 +211,27 @@ export const SiteHeader = () => {
               Dokumente
             </Link>
           </nav>
-          )}
 
           {/* Handy: nur Logo, Lupe, Menuestriche. Der Guide-Knopf frisst dort
               die halbe Breite und steht ohnehin im Menue. */}
-          <div className={cn("ml-auto flex items-center gap-1 min-[900px]:gap-2", !beitragsKopf && "min-[900px]:ml-0")}>
+          <div className="ml-auto flex items-center gap-1 min-[900px]:ml-0 min-[900px]:gap-2">
             {/* Hell/dunkel: Grundeinstellung nach Gerät, Wahl wird gemerkt (gleicher Schlüssel wie die Verkaufsseite) */}
             <button
               type="button"
               aria-pressed={dunkel}
               aria-label={dunkel ? "Hellen Modus einschalten" : "Dunklen Modus einschalten"}
               onClick={umschalten}
-              // SEO85: Auf den Beiträgen gibt es kein Menü mehr, darum steht der Schalter auch am Handy in der Leiste (Elias SEO84-03).
+              // Auf den Beiträgen ist die Leiste am schmalen Handy schon voll (Knopftext): dort sitzt der Schalter im Menü.
               className={cn(
                 "inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10",
+                beitragsKopf && "max-[419px]:hidden",
               )}
             >
               {dunkel ? <Sun className="h-5 w-5" aria-hidden /> : <Moon className="h-5 w-5" aria-hidden />}
             </button>
             {beitragsKopf ? (
-              <Link
-                to={kopfZiel.ziel}
-                onClick={() => ereignis("freebie_check_klick", { check: true, quelle: "kopf", im: "blog", seite: pathname, stelle: "kopf" })}
-                className="inline-block rounded-full"
-              >
-                <span className="flex h-11 items-center whitespace-nowrap rounded-full bg-white px-3.5 text-[14px] font-semibold text-primary min-[900px]:px-5 min-[900px]:text-[15px]">
+              <Link to={kopfZiel.ziel} className="inline-block rounded-full">
+                <span className="flex h-11 items-center whitespace-nowrap rounded-full bg-white px-3 text-[13px] font-semibold text-primary min-[420px]:px-3.5 min-[420px]:text-[14px] min-[900px]:px-5 min-[900px]:text-[15px]">
                   {!kopfZiel.ohneZum && <span className="hidden min-[420px]:inline">Zum&nbsp;</span>}
                   {kopfZiel.text}
                 </span>
@@ -304,7 +274,7 @@ export const SiteHeader = () => {
               type="button"
               aria-label="Menü öffnen"
               onClick={() => setMobileOpen(true)}
-              className={cn("min-[900px]:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg text-white", beitragsKopf && "hidden")}
+              className="min-[900px]:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg text-white"
             >
               <Menu className="h-[26px] w-[26px]" aria-hidden />
             </button>
