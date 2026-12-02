@@ -65,16 +65,16 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
     expect(festeOrdnung([gut, schwach], ["b", "a"], "depot", r).noteZeigen).toBe(false);
   });
 
-  it("Österreich: Traders Place führt das Depot (Link mit belegtem Gebiet), Smartbroker+ steht auf 2 ohne Link (Elias VG19-03), Trade Republic auf 3; N26 führt das Girokonto", () => {
+  it("Österreich: Traders Place führt das Depot (Link mit belegtem Gebiet), Smartbroker+ steht auf 2 ohne Link (Elias VG19-03), flatex auf 3 und Trade Republic auf 4 (Elias VG22-04); N26 führt das Girokonto", () => {
     const d = OESTERREICH.depot;
     const od = festeOrdnung(d.anbieter, d.reihenfolge!, "depot", rangfolge(d.anbieter, "depot", { finanzMax: DEPOT_FINANZ_MAX }));
     expect(od.siegerId).toBe("traders-place-depot-at");
     // VG19-02 (01.12.2026, Elias: „Trade Republic auf 2“): Platz 2 ohne Link, die DKB ist nicht mehr auf 2 gezwungen und steht nach ihrer Note.
     // VG19-03 (Elias 01.12.2026: „Smartbroker+ auf 2“): beste Note nach Platz 1, auch ohne Link.
     expect(od.platz.get("smartbroker-plus-depot-at")).toBe(2);
-    expect(od.platz.get("trade-republic-depot-at")).toBe(3);
-    // VG20 (Elias 01.12.2026, flatex Österreich wie Deutschland): flatex (4,2) rückt nach Trade Republic auf 4, Bitpanda (Sukuk 0 von 1) steht auf 7, die DKB auf 8.
-    expect(od.platz.get("flatex-depot-at")).toBe(4);
+    expect(od.platz.get("flatex-depot-at")).toBe(3);
+    expect(od.platz.get("trade-republic-depot-at")).toBe(4);
+    // VG20: Bitpanda (Sukuk 0 von 1) steht auf 7, die DKB auf 8.
     expect(od.platz.get("bitpanda-depot-at")).toBe(7);
     expect(od.platz.get("dkb-depot-at")).toBe(8);
     expect(d.anbieter.find((a) => a.id === "smartbroker-plus-depot-at")?.link).toBeUndefined();
@@ -143,7 +143,7 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
       return [...anbieter].sort((p, q) => o.platz.get(p.id)! - o.platz.get(q.id)!).map((a) => a.id);
     };
     expect(platz("depot", "depot", DEPOT_FINANZ_MAX)).toEqual([
-      "traders-place-depot-at", "smartbroker-plus-depot-at", "trade-republic-depot-at", "flatex-depot-at", "scalable-capital-depot-at", "trading-212-depot-at",
+      "traders-place-depot-at", "smartbroker-plus-depot-at", "flatex-depot-at", "trade-republic-depot-at", "scalable-capital-depot-at", "trading-212-depot-at",
       "bitpanda-depot-at", "dkb-depot-at", "n26-depot-at", "dadat-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at",
     ]);
     expect(platz("girokonto", "girokonto", GIRO_FINANZ_MAX)).toEqual([

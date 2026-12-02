@@ -16,7 +16,7 @@ import { anzahlOhneZinsen } from "@/data/vergleichHelfer";
  * Geschäftskonto-Vergleich (VG2, 23.11.2026, Elias: „Geschäftskonto könnte aber noch ganz oben sein.“). Aufbau wie
  * Finanzfluss /vergleich/geschaeftskonto/: Titel mit Jahr, Unterzeile mit Monat, Filter, Karten am Handy, Tabelle am Laptop,
  * Kriterien, Fragen. Seit VG2-04 (Elias, 23.11.2026: „ich möchte, dass du erstmal alle Anbieter reinlegst … Ich will jeden einzelnen
- * Anbieter ranken“) stehen alle 71 Tarife der 23 Anbieter von Finanzfluss drin; seit VG21-03 (Elias, 02.12.2026) hat jedes Haus einen Platz mit seinem besten Tarif, die weiteren Tarife klappen am Platz des Hauses auf (`einPlatzJeHaus`) (seit VG3 KT Bank, 23.11.2026, zusätzlich das KT GeschäftsKonto), gerankt in drei Stufen (`src/lib/rangfolge.ts`, Regel 9):
+ * Anbieter ranken“) stehen alle 71 Tarife der 23 Anbieter von Finanzfluss drin; seit VG22-04 (Elias, 02.12.2026: „jedes einzelne Tarif sollte reinkommen“) steht wieder jeder Tarif auf eigenem Platz (VG21-03 hatte einen Platz je Haus) (seit VG3 KT Bank, 23.11.2026, zusätzlich das KT GeschäftsKonto), gerankt in drei Stufen (`src/lib/rangfolge.ts`, Regel 9):
  * belegt ohne Guthabenzins, offen (der Anbieter schreibt nichts Ausdrückliches), belegt mit Zins.
  *
  * Der Kasten „Nummer 1“ erscheint von selbst, sobald das Konto ganz vorn einen Partnerlink hat (Elias, 08.11.2026: „wir können
@@ -38,7 +38,7 @@ const OFFEN = geschaeftskontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "
  * es schreibt, nicht die offenen) und dem Nutzen, 150 bis 160 Zeichen. Alle Zahlen kommen aus den Daten.
  */
 const SEO_TITEL = "Geschäftskonto Vergleich 2026 für Muslime | finanzmuslim";
-const SEO_TEXT = `Geschäftskonto Vergleich 2026 für Muslime: ${ANBIETER} Anbieter, ${ANZAHL} Tarife geprüft, ${OHNE_ZINSEN} ohne Zinsen nutzbar. Je Anbieter ein Platz, Filter nach Rechtsform und Kosten.`;
+const SEO_TEXT = `Geschäftskonto Vergleich 2026 für Muslime: ${ANBIETER} Anbieter, ${ANZAHL} Tarife geprüft, ${OHNE_ZINSEN} ohne Zinsen nutzbar. Jeder Tarif mit eigenem Platz, Filter nach Rechtsform.`;
 
 /** Die Nummer 1 gibt es als Kasten nur mit Partnerlink. Ohne Link bleibt die Liste gerankt, der Kasten fehlt. */
 const SIEGER_HAT_LINK = Boolean(siegerDerSeite(geschaeftskontoAnzeige, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.link);
@@ -105,13 +105,11 @@ const VergleichGeschaeftskonto = () => (
     einheit="Konten"
     auszeichnungen={AUSZEICHNUNGEN}
     einleitung={
-      <>
-        <p>Selbstständige, Freiberufler und Gründer einer GmbH oder UG trennen mit einem Geschäftskonto Privates und Geschäftliches.</p>
-        <p>
-          Hier stehen {ANBIETER} Anbieter mit {ANZAHL} Tarifen. Jeder Anbieter hat einen Platz mit seinem besten Tarif, die weiteren Tarife klappen darunter auf. Vorn die Konten, bei denen der Anbieter schreibt, dass es keinen Guthabenzins gibt, dann die,
-          bei denen das noch offen ist. Dazu Dispo, Karte und die Kosten. Mit dem Filter findest du das Konto für deine Rechtsform.
-        </p>
-      </>
+      <p>
+        Ich habe {ANZAHL} Geschäftskonten von {ANBIETER} Anbietern für Selbstständige und Gründer verglichen. Dabei habe ich
+        darauf geachtet, dass dein Geld ohne Guthabenzins liegt, dir kein Dispo eingeräumt wird und die Karte ohne Kredit
+        kommt.
+      </p>
     }
     zeilen={GESCHAEFT_ZEILEN}
     anbieter={geschaeftskontoAnzeige}
@@ -119,8 +117,6 @@ const VergleichGeschaeftskonto = () => (
     finanzMax={GESCHAEFT_FINANZ_MAX}
     ohneNummerEins={!SIEGER_HAT_LINK}
     giro={{ besonders: {} }}
-    einPlatzJeHaus
-    sortiertNach={<ReihenfolgeSatz />}
     reihenfolge={<Reihenfolge />}
     kennzahlenMax={4}
     kennzahlen={[

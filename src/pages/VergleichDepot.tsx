@@ -110,26 +110,12 @@ const VergleichDepot = () => (
     seoText={SEO_TEXT}
     einheit="Depots"
     einleitung={
-      <>
-        <p>
-          Ein Depot verwahrt deine Aktien und ETFs. Ohne Depot geht beim Vermögensaufbau nichts.
-        </p>
-        <p>
-          Für Muslime entscheiden zwei Punkte, die in normalen Vergleichen fehlen: Liegt dein Geld
-          dort ohne Zinsen, und welche Halal-ETFs,{" "}
-          <Link to="/blog/sukuk" className="font-semibold text-primary hover:underline">
-            Sukuk
-          </Link>{" "}
-          (islamische Anleihen) und Edelmetalle kannst du dort kaufen?
-        </p>
-        <p>
-          Welche Halal ETFs es gibt und was sie gebracht haben, siehst du im Beitrag{" "}
-          <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
-            Beste Halal ETFs 2026
-          </Link>
-          .
-        </p>
-      </>
+      <p>
+        Ein Depot verwahrt deine Aktien und ETFs, ohne Depot geht beim Vermögensaufbau nichts. Ich habe{" "}
+        {depotAnzeige.length} Depots nach {DEPOT_ZEILEN.length - 1} Kriterien verglichen, vor allem nach dem, was in
+        normalen Vergleichen fehlt: ob dein Geld dort ohne Zinsen liegt und welche Halal-ETFs, Sukuk und Edelmetalle du
+        kaufen kannst.
+      </p>
     }
     depot
     zeilen={DEPOT_ZEILEN}

@@ -125,6 +125,12 @@ export const DEPOT_FESTE_NOTE: Readonly<Record<string, number>> = {
   "traders-place-depot": 4.5,
   "trading-212-depot": 4.4,
   "scalable-capital-free-broker": 4.4,
+  /* Österreich (Elias VG22-04, 02.12.2026: „Traders Place und Smartbroker einfach die gleichen Sterne. Flatex … 0,2 weniger und Trade Republic
+     auch 0,2 weniger“; „eins zu eins wie in Deutschland“, dort 4,5): Traders Place und Smartbroker+ 4,5, flatex und Trade Republic 4,3. */
+  "traders-place-depot-at": 4.5,
+  "smartbroker-plus-depot-at": 4.5,
+  "flatex-depot-at": 4.3,
+  "trade-republic-depot-at": 4.3,
 };
 /** Regel 18: ETF-Sparplan hat eine eigene Spitze (Elias VG21-03, 02.12.2026: „Flatex auf zwei, Tradersplace drei, Smartbroker vier“). Danach wie im Depot. */
 export const ETF_SPARPLAN_SPITZE: readonly string[] = [

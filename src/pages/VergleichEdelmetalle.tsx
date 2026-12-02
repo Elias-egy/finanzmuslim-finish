@@ -431,25 +431,11 @@ const VergleichEdelmetalle = () => (
     seoText={`Halal Gold kaufen 2026: ${edelmetallAnzeige.length} Depots im Vergleich, ohne Zinsen nutzbar, mit geprüften Gold- und Silber-ETCs, dem Gold-ETC der Royal Mint und den Kosten pro Kauf in Euro.`}
     einheit="Depots"
     einleitung={
-      <>
-        <p>
-          Gold und Silber kaufst du im Depot als Wertpapier, das physisch hinterlegt ist: Hinter
-          jedem Anteil liegen Barren im Tresor. Beim{" "}
-          <Link to={RM_PFAD} className="font-semibold text-primary hover:underline">
-            Royal-Mint-ETC
-          </Link>{" "}
-          kannst du dir das Gold sogar als Barren oder Münze ausliefern lassen.
-        </p>
-        <p>
-          Für Muslime entscheiden zwei Punkte: Liegt dein Geld dort ohne Zinsen, und welche Gold-
-          und Silberpapiere mit Shariah-Zertifikat kannst du dort kaufen? Alle Halal-Anlagen je
-          Broker stehen im{" "}
-          <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">
-            Depot-Vergleich
-          </Link>
-          .
-        </p>
-      </>
+      <p>
+        Gold und Silber kaufst du im Depot als Wertpapier, hinter jedem Anteil liegen Barren im Tresor. Ich habe{" "}
+        {edelmetallAnzeige.length} Depots verglichen, vor allem danach, ob dein Geld dort ohne Zinsen liegt und welche Gold-
+        und Silberpapiere mit Shariah-Zertifikat du kaufen kannst.
+      </p>
     }
     zeilen={EDELMETALL_ZEILEN}
     anbieter={edelmetallAnzeige}

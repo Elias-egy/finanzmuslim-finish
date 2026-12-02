@@ -102,16 +102,11 @@ const VergleichGirokonto = () => (
     seoText={SEO_TEXT}
     einheit="Konten"
     einleitung={
-      <>
-        <p>
-          Ein Girokonto ist das Konto, über das dein Gehalt kommt und deine Miete geht. Fast jeder
-          hat eins, kaum jemand prüft es.
-        </p>
-        <p>
-          Für Muslime entscheiden Punkte, die in normalen Vergleichen fehlen: Liegt dein Geld ab
-          Start ohne Zins, gibt es keinen Dispo, und kommt die Karte ohne Kreditrahmen?
-        </p>
-      </>
+      <p>
+        Über dein Girokonto kommt das Gehalt und geht die Miete. Ich habe {girokontoAnzeige.length} Konten nach{" "}
+        {GIRO_ZEILEN.length - 1} Kriterien verglichen, vor allem nach dem, was in normalen Vergleichen fehlt: ob dein Geld ab
+        Start ohne Zinsen liegt, ob dir kein Dispo eingeräumt wird und ob die Karte ohne Kreditrahmen kommt.
+      </p>
     }
     zeilen={GIRO_ZEILEN}
     anbieter={girokontoAnzeige}

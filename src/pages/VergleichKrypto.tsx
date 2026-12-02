@@ -265,18 +265,11 @@ const VergleichKrypto = () => (
     seoText={`Krypto Börsen Vergleich 2026 für Muslime: ${kryptoAnzeige.length} Angebote ohne Zinsen nutzbar, mit echten Coins, Auszahlung auf die eigene Wallet und den Kosten je Kauf in Euro.`}
     einheit="Börsen"
     einleitung={
-      <>
-        <p>
-          Eine Krypto-Börse ist der Ort, an dem du Bitcoin und andere Coins kaufst. Viele bieten
-          daneben Hebel, Futures und Zinsprodukte an.
-        </p>
-        <p>
-          Das zählt hier nicht gegen eine Börse. Wir prüfen, ob du ab dem ersten Tag zinsfrei
-          kaufst, ob du echte Coins bekommst statt eines Zertifikats auf den Kurs und ob du sie auf
-          deine eigene Wallet holen kannst. Dazu kommt eine vierte Frage: Hängt das
-          kostenpflichtige Modell des Anbieters am Zins?
-        </p>
-      </>
+      <p>
+        Eine Krypto-Börse ist der Ort, an dem du Bitcoin und andere Coins kaufst. Ich habe {kryptoAnzeige.length} Börsen
+        verglichen, vor allem danach, ob du ab dem ersten Tag zinsfrei kaufst, ob du echte Coins statt eines Zertifikats
+        bekommst und ob du sie auf deine eigene Wallet holen kannst.
+      </p>
     }
     zeilen={KRYPTO_ZEILEN}
     anbieter={kryptoAnzeige}

@@ -122,3 +122,6 @@ Neue Datei messen: Ordner mit `public/logos` lokal ausliefern, in Chrome je Date
 
 Offen: trading212.com (Seite sperrt curl, kein Wikimedia-Logo), santander.de (leitet auf openbank.de; Santander-Logo von Wikimedia noch laden), Consorsbank als flacher Schriftzug wie bei Finanzfluss (heute hochkant), pax-bank.de als SVG von Wikimedia (heute vergrößertes PNG).
 
+- S Broker App (VG22, 02.12.2026): App-Store-Bilder 3 und 4 der „S Broker App“ (Id 6448530718, S Broker AG & Co. KG), über `/1080x0w.webp`, als `public/vergleich/depot-app/sbroker-1.webp` und `sbroker-2.webp`.
+
+- Konto-Apps (VG22, 02.12.2026): App-Store-Bilder (itunes.apple.com/lookup, `/1080x0w.webp`) in `public/vergleich/konto-app/`: norisbank 425156857 (Bild 3, 7), BBBank-Banking 1575142548 (2, 3), Consorsbank 930883278 (5, 9), Accountable 1384729810 (4, 2), Vivid Business 1504417378 (4, 6), N26 956857223 (2, 9), Holvi 1006642625 (1, 3). Keine Bilder mit Kreditkarte, Zinsen oder Personen.

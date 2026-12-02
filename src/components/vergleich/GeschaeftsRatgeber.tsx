@@ -1,3 +1,5 @@
+import { KONTO_APP_BILDER } from "@/data/kontoAppBilder";
+import { APP_BILD_QUELLE } from "@/data/depotAppBilder";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import {
@@ -16,8 +18,7 @@ import {
   RText,
   VergleichsRatgeber,
   VorNachteile,
-  type RatgeberEintrag,
-} from "./VergleichsRatgeber";
+  type RatgeberEintrag, AppBilder } from "./VergleichsRatgeber";
 import { zahlwort } from "@/data/anzahlen";
 import {
   bestFuer,
@@ -202,6 +203,7 @@ export const GeschaeftsRatgeber = ({
             </RH3>
             <RText>{kontoText(a).join(" ")}</RText>
             <VorNachteile anbieter={a} vorteile={vorteile(a)} nachteil={nachteil(a)} />
+            <AppBilder bilder={(a.haus && KONTO_APP_BILDER[a.haus]) || []} quelle={`Bilder: App von ${a.name} im ${APP_BILD_QUELLE}`} />
           </section>
         );
       })}

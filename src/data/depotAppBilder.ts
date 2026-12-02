@@ -16,6 +16,12 @@ export const APP_BILD_QUELLE = "App Store";
 export const EIGENE_APP_BILDER = new Set(["traders-place", "scalable"]);
 
 export const DEPOT_APP_BILDER: Record<string, AppBild[]> = {
+  /** VG22-04 (Elias 02.12.2026: „Bei S Broker auf jeden Fall ein paar Screenshots“): App-Store-Bilder 3 und 4 der S Broker App (Id 6448530718),
+      Bilder mit Personen bewusst nicht. */
+  sbroker: [
+    { src: "/vergleich/depot-app/sbroker-1.webp", alt: "S Broker App: Kaufen eines Fonds mit Stückzahl und Betrag", text: "Kaufen in drei Klicks", breite: 1080, hoehe: 2347 },
+    { src: "/vergleich/depot-app/sbroker-2.webp", alt: "S Broker App: Startseite mit Watchlist aus ETFs und Fonds", text: "Startseite mit Watchlist", breite: 1080, hoehe: 2347 },
+  ],
   smartbroker: [
     { src: "/vergleich/depot-app/smartbroker-1.webp", alt: "Smartbroker+ App: Depot-Übersicht", text: "Depot-Übersicht in der App", breite: 1080, hoehe: 2346 },
     { src: "/vergleich/depot-app/smartbroker-2.webp", alt: "Smartbroker+ App: ETF-Seite mit Sparplan und Kaufen", text: "ETF-Seite mit Sparplan und Kaufen", breite: 1080, hoehe: 2346 },

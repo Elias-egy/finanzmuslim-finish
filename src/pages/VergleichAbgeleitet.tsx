@@ -307,10 +307,11 @@ export const VergleichEtfSparplan = () => (
     seoText={`ETF Sparplan Vergleich 2026 für Muslime: ${etfSparplanDepots.length} Depots mit kostenlosem Sparplan, in denen du Halal-ETFs ohne Zinsen kaufen kannst, schon ab 1 € Sparrate im Monat.`}
     einheit="Depots"
     einleitung={
-      <>
-        <p>Jeden Monat ein fester Betrag, automatisch angelegt: So bauen die meisten ihr Vermögen auf.</p>
-        <p>Hier stehen nur Depots, in denen der ETF-Sparplan nichts kostet und du Halal-ETFs kaufen kannst. Ohne Zinsen nutzbar.</p>
-      </>
+      <p>
+        Jeden Monat ein fester Betrag, automatisch angelegt: So bauen die meisten ihr Vermögen auf. Ich habe{" "}
+        {etfSparplanDepots.length} Depots verglichen, in denen der ETF-Sparplan nichts kostet, du Halal-ETFs kaufen kannst
+        und dein Geld ohne Zinsen liegt.
+      </p>
     }
     depot
     zeilen={mitVorn(DEPOT_ZEILEN, ["halalEtfsFonds", "etfSparplanKosten", "sparrate"])}

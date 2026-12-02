@@ -263,7 +263,6 @@ export const VergleichsSeite = ({
   const datenStandSatz = stand !== seitenStand ? ` Anbieterdaten zuletzt geprüft am ${stand}.` : "";
   const quellenHinweis = land === "de" ? quellenHinweisDe : (eigeneListe?.quellenHinweis ?? "");
   const ansichtAlle = land === "de" ? ansichtAlleDe : undefined;
-  const ratgeber = land === "de" ? ratgeberDe : beispiel ? undefined : beschreibungLand(land, pfad);
   /* Der freie Abschnitt unter der Tabelle ist deutscher Text (Edelmetalle: Händler in Deutschland, deutsches Steuerrecht). */
   const zusatz = land === "de" ? zusatzDe : undefined;
   const kriterien = (!beispiel && eigeneListe?.kriterien) || kriterienDe;
@@ -274,7 +273,7 @@ export const VergleichsSeite = ({
     ) : eigeneListe?.einleitung && !beispiel ? (
       <>
         {eigeneListe.einleitung.map((satz) => (
-          <p key={satz}>{satz}</p>
+          <p key={satz}>{satz.replace("{anzahl}", String(anbieter.length))}</p>
         ))}
       </>
     ) : (
@@ -348,6 +347,7 @@ export const VergleichsSeite = ({
   const noteVon =
     rang && (!fest || fest.noteZeigen) ? new Map(rang.gerankt.map((b) => [b.anbieter.id, b.note])) : null;
   const nummerEinsText = auszeichnungen?.nummerEins ?? "Unsere Nummer 1";
+  const ratgeber = land === "de" ? ratgeberDe : beispiel ? undefined : beschreibungLand(land, pfad, sieger, nummerEinsText);
   const meisteHalalId =
     auszeichnungen?.meisteHalal && platz ? meisteHalalVon(anbieter, zeilen, new Set(platz.keys()), sieger?.id) : null;
   const zweiter = auszeichnungen?.zweiNummerEins && meisteHalalId ? (anbieter.find((a) => a.id === meisteHalalId) ?? null) : null;
@@ -675,11 +675,8 @@ export const VergleichsSeite = ({
           </p>
         ) : (
           <>
-            {sortiertNach && !sortiertUnten && (
-              <p className={`${BREIT} mt-5 text-[14px] leading-snug text-muted-foreground lg:mt-8`}>
-                {sortiertNach}
-              </p>
-            )}
+            {/* VG22-04 (Elias 02.12.2026): kein grauer Satz mehr über der Liste („alles das alles raus“, „das Graue weg“).
+                Wie die Reihenfolge entsteht, steht weiter in den Fragen der Seite und auf der Methodik-Seite (UWG § 5b Abs. 2). */}
             {ansicht && (
               <p className={`${BREIT} mt-4 rounded-lg border border-warning/50 bg-warning/10 px-4 py-2 text-[14px] text-foreground`}>
                 Lokale Ansicht, nicht live: {ansicht.filter((e) => e.grau).length} graue Angebote stehen heute nicht auf der Seite, gelb
@@ -689,10 +686,10 @@ export const VergleichsSeite = ({
             {/* Laptop: gedrehte Tabelle. Handy: Karten. Mit `giro` steht der Satz zur Reihenfolge am Handy unter den
                 Karten, am Laptop weiter über der Tabelle (`order`, ein Satz, kein Doppel). */}
             <div className={sortiertUnten ? `${BREIT} flex flex-col` : "contents"}>
-            <div className={`${BREIT} ${sortiertNach ? "mt-3" : "mt-6"} hidden lg:block`}>
+            <div className={`${BREIT} mt-6 hidden lg:block`}>
               <VergleichsTabelle zeilen={tabellenZeilen} spalten={spalten} stil={stil || tabelleWieDepot} />
             </div>
-            <div className={`${BREIT} ${sortiertNach && !sortiertUnten ? "mt-3" : "mt-4"} lg:hidden`}>
+            <div className={`${BREIT} mt-4 lg:hidden`}>
               {/* Der Kasten "Unsere Nummer 1" steht auf dem Handy direkt darüber, die Karte wäre doppelt. Beim Doppel-Kasten beide. */}
               <VergleichsKarten
                 zeilen={zeilen}
@@ -703,9 +700,6 @@ export const VergleichsSeite = ({
                 depot={depot}
               />
             </div>
-            {sortiertUnten && (
-              <p className="mt-4 text-[14px] leading-snug text-muted-foreground lg:order-first lg:mb-0 lg:mt-8">{sortiertNach}</p>
-            )}
             </div>
           </>
         )}

@@ -79,7 +79,7 @@ export const SPITZE_SATZ_GESCHAEFT =
 
 export const sortiertSatzGeschaeft = (): string =>
   `${SPITZE_SATZ_GESCHAEFT} ` +
-  "Jeder Anbieter steht mit seinem besten Tarif auf einem Platz, seine weiteren Tarife klappen an diesem Platz auf. " +
+  "Jeder Tarif steht auf einem eigenen Platz. " +
   "Zuerst stehen Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt, danach die mit offener Zins-Frage, ganz hinten, wer Zinsen zahlt. " +
   "Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte. Was wir an einem Konto verdienen, zählt nie.";
 
@@ -91,7 +91,7 @@ export const reihenfolgeAntwortGeschaeft = (): string =>
     "Zinsen, Aktionszinsen und Renditen von Geldmarktfonds zählen nie als Vorteil.",
     "Wie viel wir an einem Konto verdienen, zählt für die gerechnete Note nie.",
     SPITZE_SATZ_GESCHAEFT,
-    "Jeder Anbieter hat einen Platz, und zwar mit seinem besten Tarif. Seine weiteren Tarife stehen mit Preis an diesem Platz und zählen nicht als eigene Plätze.",
+    "Jeder Tarif steht auf einem eigenen Platz, auch mehrere Tarife desselben Anbieters.",
     "Die Liste steht in drei Gruppen: zuerst alle Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt, danach alle, bei denen der Anbieter dazu nichts Ausdrückliches schreibt („Offen“), ganz hinten, wer Zinsen auf das Guthaben zahlt. In jeder Gruppe entscheidet die Note. Nur die ersten beiden Plätze stehen bei Konten mit unserem Link, wenn es einen zweiten gibt, bei dem wir den Zins geprüft haben; alle übrigen stehen nach Note.",
     "Was der Anbieter bei Dispo oder Karte nicht ausdrücklich schreibt, zählt als nicht erfüllt, bis wir es beim Anbieter geprüft haben.",
   ].join(" ");

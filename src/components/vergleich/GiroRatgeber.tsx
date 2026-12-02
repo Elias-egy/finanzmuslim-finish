@@ -1,3 +1,5 @@
+import { KONTO_APP_BILDER } from "@/data/kontoAppBilder";
+import { APP_BILD_QUELLE } from "@/data/depotAppBilder";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight, X } from "lucide-react";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
@@ -16,8 +18,7 @@ import {
   RText,
   VergleichsRatgeber,
   VorNachteile,
-  type RatgeberEintrag,
-} from "./VergleichsRatgeber";
+  type RatgeberEintrag, AppBilder } from "./VergleichsRatgeber";
 import { AngebotsKnopf } from "./VergleichsBausteine";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import {
@@ -196,6 +197,7 @@ export const GiroRatgeber = ({
               <RText key={satz}>{satz}</RText>
             ))}
             <VorNachteile anbieter={a} vorteile={vorteile(a)} nachteil={nachteil(a)} />
+            <AppBilder bilder={(a.haus && KONTO_APP_BILDER[a.haus]) || []} quelle={`Bilder: App von ${a.name} im ${APP_BILD_QUELLE}`} />
           </section>
         );
       })}

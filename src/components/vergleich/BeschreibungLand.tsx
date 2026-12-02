@@ -1486,15 +1486,24 @@ export const beschreibungLandFragen = (land: Land, pfad: string): Frage[] => blo
 /**
  * Der Beschreibungsblock einer Länderseite, oder `undefined` (Deutschland hat eigene Ratgeber; Schweiz und unbekannte Vergleiche haben noch keinen).
  */
-export const beschreibungLand = (land: Land, pfad: string): ReactNode | undefined => {
+export const beschreibungLand = (
+  land: Land,
+  pfad: string,
+  nummerEins?: RohAnbieter | null,
+  auszeichnung?: string,
+): ReactNode | undefined => {
   const block = blockFuer(land, pfad);
   if (!block) return undefined;
+  /* VG22-04 (Elias 02.12.2026: „rechts hast du nicht den Sieger, dass Traders Place mit runtergeht in der Laptop-Version. Mach das eigentlich
+     eins zu eins wie in Deutschland“): der Kasten mit der Nummer 1 läuft am Laptop rechts neben dem Block mit, wie im deutschen Ratgeber. */
   return (
     <BeschreibungsBlock
       abschnitte={block.abschnitte}
       kriterienTitel={block.kriterienTitel}
       kriterien={block.kriterien}
       faq={block.faq}
+      nummerEins={nummerEins}
+      auszeichnung={auszeichnung}
       methodik={false}
     />
   );
