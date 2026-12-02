@@ -65,7 +65,7 @@ const SEITEN = [
     Seite: VergleichGeschaeftskonto,
     pfad: "/vergleich/geschaeftskonto",
     min: 2400,
-    pflicht: ["Was ist ein Geschäftskonto?", "Brauchst du ein Geschäftskonto?", "Geschäftskonto kündigen oder wechseln"],
+    pflicht: ["Was ist ein Geschäftskonto?", "Für wen ist ein Geschäftskonto für Muslime?", "Geschäftskonto kündigen oder wechseln"],
   },
   {
     name: "Edelmetalle",

@@ -196,7 +196,7 @@ export const DepotRatgeber = ({
       <RH3 id="keine-derivate">Finger weg von Optionen und Futures</RH3>
       <RText>{DERIVATE}</RText>
 
-      <RH2 id="broker-vergleich">Broker-Vergleich: Welcher Broker passt zu Muslimen?</RH2>
+      <RH2 id="broker-vergleich">Broker Vergleich: welcher Broker passt zu Muslimen?</RH2>
       <RText>
         Hier stehen die {depotVorn.length} Depots vorn: was du dort kaufst, was du für null Zinsen tust und was es kostet. Eine
         Order ist ein Kauf oder Verkauf.

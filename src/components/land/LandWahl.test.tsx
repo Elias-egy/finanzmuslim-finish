@@ -113,7 +113,8 @@ describe("Länderseite ohne Liste (DACH1)", () => {
     const beschreibung = document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
     // VG7 (25.11.2026): Scalable ist mit dem Zinsbeleg für Österreich wieder im Depot, also 6. VG8-01 (25.11.2026): dazu Trading 212, Bitpanda, N26, Erste Bank, Bank Direkt und Börse Live (offen ist nicht draußen), also 12.
     // VG16 (30.11.2026): DADAT zurück, also 13.
-    expect(beschreibung).toContain("13 Depots für Österreich");
+    // VG22 (SEO99): Die Beschreibung beginnt mit dem Hauptwort „Depot Vergleich Österreich 2026 für Muslime“ und zählt die Broker der Länderliste.
+    expect(beschreibung).toContain("Depot Vergleich Österreich 2026 für Muslime: 13 Broker geprüft");
     expect(beschreibung).not.toContain("38");
     expect(beschreibung).not.toContain("Kredit ab Start");
   });

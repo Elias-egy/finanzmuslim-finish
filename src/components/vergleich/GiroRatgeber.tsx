@@ -63,6 +63,10 @@ import {
 const reihe = (namen: string[]) =>
   namen.length < 2 ? (namen[0] ?? "") : `${namen.slice(0, -1).join(", ")} und ${namen[namen.length - 1]}`;
 
+/** Ein Halal-Merkmal aus den Daten als Wort für die Tabelle: „gut“ ist Ja, „unbekannt“ ist Offen (der Anbieter schreibt nichts Ausdrückliches). */
+const merkmal = (a: RohAnbieter, k: string) =>
+  a.werte[k] === "gut" ? "Ja" : a.werte[k] === "unbekannt" ? "Offen" : a.werte[k] === "teils" ? "Teils" : "Nein";
+
 /**
  * Kontoname als Partnerlink mit Stern, wo es einen Link gibt und die Zinsen nicht „schlecht“ stehen (SEO86 MUSS 7, Muster wie `Nimm` auf
  * /blog/trade-republic-alternative). Sonst der Name als Text.
@@ -90,7 +94,7 @@ const Nimm = ({ a, text }: { a: RohAnbieter; text?: string }) => {
 /* H9 (01.12.2026), Elias VG19-01: „guck auch nochmal den Blogbeitrag darunter von Finanzfluss an … Da gibt es auch da ist so viel“. Ergänzt, was
    Finanzfluss /vergleich/girokonto hat (17 H2, rund 4.100 Wörter, h7 Abschnitt 1) und wir nicht: ohne Mindesteingang und junge Leute als eigene H2,
    für Selbstständige, mit Schufa-Eintrag (Basiskonto), für Ausländer, Wie gehe ich vor, kündigen. „Girokonto ohne Zinsen“ bleibt beim Beitrag
-   /blog/girokonto-ohne-zinsen (Landkarte D24), hier nur der Link. */
+   /blog/girokonto-ohne-zinsen (Landkarte D24), hier nur der Link; seit VG22 (SEO99) heißt die Überschrift „Guthaben ohne Zinsen“. */
 const EINTRAEGE: RatgeberEintrag[] = [
   { id: "beste-halal-girokonten", titel: "Das beste Girokonto" },
   { id: "was-ist-ein-girokonto", titel: "Was ist ein Girokonto?" },
@@ -149,6 +153,23 @@ export const GiroRatgeber = ({
         Kosten.
       </RText>
       <RText>{giroOhneZinsenSatz()}</RText>
+      {/* VG22 (SEO99, vg22/seo-vergleiche.md 2.3): Tabelle „Halal Girokonto: die drei Merkmale“ im ersten Abschnitt. Konten: `giroVorn` (höchstens fünf), Werte nur
+          aus den Daten (zinsfreiAbStart, keinDispoAbStart, karteOhneKredit, Kontoführung), gleiche Spalten wie beim Geschäftskonto. */}
+      <RH3 id="halal-girokonto">Halal Girokonto: die drei Merkmale</RH3>
+      <RText>
+        Die {["", "ein", "zwei", "drei", "vier", "fünf"][giroVorn.length] ?? giroVorn.length} Konten vorn im Vergleich, mit den drei Merkmalen, auf die wir bei jedem Konto achten.
+      </RText>
+      <RTabelle
+        unterschrift="Die drei Halal-Merkmale und die Kontoführung der Girokonten vorn im Vergleich"
+        kopf={["Konto", "Ohne Guthabenzins", "Kein Dispo ab Start", "Karte ohne Kredit", "Kontoführung im Monat"]}
+        zeilen={giroVorn.map((a) => [
+          <Nimm key={a.id} a={a} text={`${a.name} ${a.produkt}`.trim()} />,
+          merkmal(a, "zinsfreiAbStart"),
+          merkmal(a, "keinDispoAbStart"),
+          merkmal(a, "karteOhneKredit"),
+          kontofuehrung(a) || "–",
+        ])}
+      />
       <RHinweis titel="Ein Tagesgeld kommt oft dazu: ignoriere es">
         Oft legt die Bank mit dem Girokonto ein Tagesgeld an. Zahle dort nichts ein, dann bleibt dein Konto ohne Zinsen.
       </RHinweis>
@@ -282,7 +303,7 @@ export const GiroRatgeber = ({
         Für Muslime zählen zwei Dinge, die in normalen Vergleichen fehlen: Zinsen auf dein Guthaben und der Dispo. Beides
         steht in unserer Tabelle in eigenen Zeilen.
       </RText>
-      <RH3 id="ohne-zinsen">Girokonto ohne Zinsen</RH3>
+      <RH3 id="ohne-zinsen">Guthaben ohne Zinsen</RH3>
       {/* Beleg „Zinsen sind Riba“ (SEO86 MUSS 8): ~/hourani/positionen/bankkonten.md, Sheikh Ibrahim Hourani, ilmCast Ep. 13, 00:10:23 („Weil da geht es um Reba.“,
           „Reba“ = Ribā, zu Festgeld-, Tagesgeldkonto und Sparbuch) und 00:12:36 („Das ist Riba und Haram.“ zu jedem Konto, das für die Einlage einen festen Betrag zahlt). */}
       <RText>

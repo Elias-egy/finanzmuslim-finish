@@ -51,6 +51,10 @@ const reihe = (namen: string[]) =>
 
 const wert = (a: { werte: Record<string, unknown> }, k: string) => String(a.werte[k] ?? "").trim() || "Nicht angegeben";
 
+/** Ein Halal-Merkmal aus den Daten als Wort für die Tabelle: „gut“ ist Ja, „unbekannt“ ist Offen (der Anbieter schreibt nichts Ausdrückliches). */
+const merkmal = (a: { werte: Record<string, unknown> }, k: string) =>
+  a.werte[k] === "gut" ? "Ja" : a.werte[k] === "unbekannt" ? "Offen" : a.werte[k] === "teils" ? "Teils" : "Nein";
+
 /**
  * Blogteil unter dem Geschäftskonto-Vergleich, Aufbau wie `GiroRatgeber`. Der Inhalt ist der Beitrag „Bestes Geschäftskonto für
  * Muslime“ (SEO84), den Elias unter den Vergleich statt auf eine eigene Seite legen ließ (SEO84-03).
@@ -62,7 +66,7 @@ const wert = (a: { werte: Record<string, unknown> }, k: string) => String(a.wert
 const EINTRAEGE: RatgeberEintrag[] = [
   { id: "beste-geschaeftskonten", titel: "Das beste Geschäftskonto" },
   { id: "was-ist-ein-geschaeftskonto", titel: "Was ist ein Geschäftskonto?" },
-  { id: "brauchst-du-ein-geschaeftskonto", titel: "Brauchst du eins?" },
+  { id: "fuer-wen-geschaeftskonto", titel: "Für wen ist es?" },
   { id: "konten-im-test", titel: "Konten im Test" },
   { id: "geschaeftskonto-kosten", titel: "Was kostet ein Geschäftskonto?" },
   { id: "worauf-achten", titel: "Worauf du als Muslim achtest" },
@@ -122,6 +126,23 @@ export const GeschaeftsRatgeber = ({
         Guthabenzins zahlt.
         {geschaeftsOffen > 0 && ` Bei ${geschaeftsOffen} steht der Zins auf „Offen“, und wir fragen nach.`}
       </RText>
+      {/* VG22 (SEO99, vg22/seo-vergleiche.md 1.3): Tabelle „Geschäftskonto halal: die drei Merkmale“ im ersten Abschnitt. Nur Werte aus den Daten
+          (zinsfreiAbStart, keinDispoAbStart, karteOhneKredit, kontofuehrung), die Konten sind `geschaeftsTop`. */}
+      <RH3 id="geschaeftskonto-halal">Geschäftskonto halal: die drei Merkmale</RH3>
+      <RText>
+        Die {zahlwort(geschaeftsTop.length)} Konten vorn im Vergleich, mit den drei Merkmalen, auf die wir bei jedem Konto achten.
+      </RText>
+      <RTabelle
+        unterschrift="Die drei Halal-Merkmale und die Kontoführung der Geschäftskonten vorn im Vergleich"
+        kopf={["Konto", "Ohne Guthabenzins", "Kein Dispo ab Start", "Karte ohne Kredit", "Kontoführung im Monat"]}
+        zeilen={geschaeftsTop.map((a) => [
+          geschaeftsName(a),
+          merkmal(a, "zinsfreiAbStart"),
+          merkmal(a, "keinDispoAbStart"),
+          merkmal(a, "karteOhneKredit"),
+          wert(a, "kontofuehrung"),
+        ])}
+      />
       <RHinweis titel="Ein Zinskonto daneben? Eröffne es nicht">
         Bei vielen Geschäftskonten kommt der Zins nur über ein Tagesgeld, ein Zinskonto oder einen Geldmarktfonds daneben. Die
         eröffnest du nicht. Bei den fünf Konten vorn entsteht ein solches Konto nur, wenn du es selbst eröffnest.
@@ -133,6 +154,7 @@ export const GeschaeftsRatgeber = ({
         Ein Geschäftskonto ist ein Girokonto für deine Firma. Darüber laufen die Zahlungen deiner Kunden und deine Ausgaben
         für das Geschäft.
       </RText>
+      <RText>Je nach Bank heißt es auch Firmenkonto, Businesskonto oder Gewerbekonto.</RText>
       <RText>
         Im Alltag funktioniert es wie ein privates Konto. Du hast eine IBAN und eine Karte, und du überweist im
         Online-Banking.
@@ -153,10 +175,13 @@ export const GeschaeftsRatgeber = ({
         wird dir kein Dispo eingeräumt? Beides steht im Vergleich bei jedem Konto.
       </RText>
 
-      {/* H9: Auftrag „Brauchst du ein Geschäftskonto? (Einzelunternehmer, Freiberufler, GmbH)“. Quelle Stammkapital vor der Anmeldung:
+      {/* H9: Auftrag „Brauchst du ein Geschäftskonto? (Einzelunternehmer, Freiberufler, GmbH)“, seit VG22 (SEO99) als „Für wen ist ein Geschäftskonto für Muslime?“. Quelle Stammkapital vor der Anmeldung:
           https://www.gesetze-im-internet.de/gmbhg/__7.html (§ 7 Abs. 2 GmbHG), gelesen 01.12.2026. Satz „keine Pflicht“ wie in GESCHAEFT_FAQ. */}
-      <RH2 id="brauchst-du-ein-geschaeftskonto">Brauchst du ein Geschäftskonto?</RH2>
-      <RText>Ob du eins brauchst, hängt an deiner Rechtsform. So sieht es für die häufigsten aus.</RText>
+      <RH2 id="fuer-wen-geschaeftskonto">Für wen ist ein Geschäftskonto für Muslime?</RH2>
+      <RText>
+        Ob du eins brauchst, hängt an deiner Rechtsform, ob als Konto für Selbstständige, als Kleinunternehmer, mit Kleingewerbe, mit
+        Nebengewerbe oder als Gründer. So sieht es für die häufigsten aus.
+      </RText>
       <RH3 id="freiberufler-einzelunternehmer">Freiberufler und Einzelunternehmer</RH3>
       <RText>
         Für dich ist ein eigenes Geschäftskonto keine Pflicht. Viele Banken verbieten in ihren Bedingungen aber, ein privates
@@ -198,8 +223,8 @@ export const GeschaeftsRatgeber = ({
         return (
           <section key={a.id} aria-labelledby={`konto-${a.id}`}>
             <RH3 id={`konto-${a.id}`}>
-              {a.name}
-              {marke ? `: ${marke}` : ` ${a.produkt ?? ""}`}
+              {a.name} Geschäftskonto
+              {marke ? `: ${marke}` : ""}
             </RH3>
             <RText>{kontoText(a).join(" ")}</RText>
             <VorNachteile anbieter={a} vorteile={vorteile(a)} nachteil={nachteil(a)} />

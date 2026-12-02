@@ -289,6 +289,9 @@ export const VergleichsSeite = ({
     ) : (
       sortiertNachDe
     );
+  /* VG22 (SEO99): Österreich Depot und Girokonto tragen einen eigenen Titel (`seoTitel` der Länderliste); alle anderen Länderseiten behalten „<Titel> (<Land>)“. */
+  const eigenerSeoTitel = landSeite && !beispiel ? eigeneListe?.seoTitel : undefined;
+  const seoTitelAnzeige = eigenerSeoTitel ?? (landSeite ? `${seoTitel} (${landSeite.seoZusatz})` : seoTitel);
   const seoPfad = landPfad(pfad, land);
   /* DACH1 Prüfung S-3: Die Beschreibung zählt die Länderliste, nie die deutsche Liste. Eigener Text mit „{anzahl}“ aus der
      Länderliste, sonst der deutsche Text mit der Zahl des Landes und dem Land am Ende. */
@@ -444,16 +447,16 @@ export const VergleichsSeite = ({
   return (
     <main className="bg-background">
       <Seo
-        title={landSeite ? `${seoTitel} (${landSeite.seoZusatz})` : seoTitel}
+        title={seoTitelAnzeige}
         description={seoBeschreibung}
         path={seoPfad}
         noindex={beispiel}
         alternates={alternates}
         locale={LAENDER[land].hreflang.replace("-", "_")}
         jsonLd={vergleichJsonLd({
-          titel: seoTitel,
+          titel: eigenerSeoTitel ?? seoTitel,
           beschreibung: seoBeschreibung,
-          headline: schemaHeadline,
+          headline: eigenerSeoTitel ? (eigeneListe?.titel ?? schemaHeadline) : schemaHeadline,
           path: seoPfad,
           faq,
           stand: seitenStand,

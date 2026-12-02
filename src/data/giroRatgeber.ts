@@ -239,6 +239,22 @@ export const giroFragen = (): Array<{ frage: string; antwort: string }> => {
     frage: "Was ist ein halal Girokonto?",
     antwort: `Ein Girokonto ist nicht von sich aus halal. Es zählt, ob dein Guthaben ohne Zinsen liegt, ob dir kein Dispo ab Start eingeräumt wird und ob die Karte ohne Kredit kommt. Von den ${giroAnzahl} Konten in unserem Vergleich kannst du ${giroOhneZinsen} ohne Zinsen nutzen.`,
   });
+  /* VG22 (SEO99, vg22/seo-vergleiche.md 2.3): „Welches Bankkonto ist halal?“ und „Gibt es ein islamisches Girokonto in Deutschland?“. Antworten nur aus den
+     Vergleichsdaten, kein eigenes Halal-Urteil. KT Bank so, wie das Repo sie beschreibt: ihre eigene Aussage über sich (wörtlich wie im Abschnitt
+     „Das KT Bank Geschäftskonto als Islamic-Konto“, GeschaeftsRatgeber.tsx), das Etikett „Islamic-Konto“ ist nur die Bezeichnung der Kontoart (islamicKonto.ts). */
+  if (eins) {
+    f.push({
+      frage: "Welches Bankkonto ist halal?",
+      antwort: `Ob ein Bankkonto halal ist, hängt davon ab, ob dein Guthaben Zinsen bringt, ob dir ein Dispo eingeräumt wird und ob die Karte ohne Kredit kommt. Bei ${giroOhneZinsen} der ${giroAnzahl} Konten in unserem Vergleich kannst du das Guthaben ohne Zinsen nutzen, bei ${giroOhneDispo} wird dir ab Start kein Dispo eingeräumt. Vorn liegt ${eins.name}.`,
+    });
+  }
+  const kt = girokontoAnzeige.find((x) => x.id === "kt-bank-girokonto");
+  if (kt) {
+    f.push({
+      frage: "Gibt es ein islamisches Girokonto in Deutschland?",
+      antwort: `Die KT Bank schreibt über sich, sie sei die „erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“. In unserem Vergleich ist ihr ${kt.produkt} als Islamic-Konto markiert: Das ist nur die Bezeichnung der Kontoart, kein Halal-Urteil von uns. ${halalSatz(kt)} Daneben kannst du bei ${giroOhneZinsen} der ${giroAnzahl} Konten in unserem Vergleich das Guthaben ohne Zinsen nutzen.`,
+    });
+  }
   for (const id of ["norisbank-top-girokonto", "bbbank-bettersmart"]) {
     const a = girokontoAnzeige.find((x) => x.id === id);
     if (!a) continue;
@@ -247,11 +263,6 @@ export const giroFragen = (): Array<{ frage: string; antwort: string }> => {
       antwort: ["Ob ein Konto halal ist, hängt davon ab, ob dein Guthaben Zinsen bringt, ob dir ein Dispo eingeräumt wird und ob die Karte ohne Kredit kommt.", `Bei ${a.name}: ${halalSatz(a)}`].join(" "),
     });
   }
-  f.push({
-    frage: "Muss ich das Tagesgeld nutzen, das mit dem Konto kommt?",
-    antwort:
-      "Nein. Oft legt die Bank mit dem Girokonto ein Tagesgeld an. Zinsen gibt es nur auf Geld, das du dort einzahlst: Ignoriere das Tagesgeld und zahle nichts ein.",
-  });
   f.push({
     frage: "Gibt es Girokonten ohne Dispo?",
     antwort: `Bei ${giroOhneDispo} der ${giroAnzahl} Konten in unserem Vergleich wird dir nach der Eröffnung kein Dispo eingeräumt. Bei den übrigen lässt er sich abschalten.`,

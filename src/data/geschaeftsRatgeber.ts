@@ -63,6 +63,11 @@ export const geschaeftsFuerGbr = geschaeftskontoAnzeige.filter((a) => String(a.w
 export const geschaeftsOhneEinzahlen = geschaeftskontoAnzeige.filter((a) => a.werte.einzahlen === "Nicht möglich").length;
 export const geschaeftsBuchungenFrei = geschaeftskontoAnzeige.filter((a) => a.werte.buchungen === "Unbegrenzt kostenlos").length;
 
+/** Konten, bei denen nach der Eröffnung kein Dispo eingeräumt wird (Zeile „Kein Dispo ab Start“). */
+export const geschaeftsOhneDispo = geschaeftskontoAnzeige.filter((a) => a.werte.keinDispoAbStart === "gut").length;
+/** Konten mit Karte ohne Kredit (Zeile „Karte ohne Kredit“). */
+export const geschaeftsKarteOhneKredit = geschaeftskontoAnzeige.filter((a) => a.werte.karteOhneKredit === "gut").length;
+
 export const geschaeftsKt = geschaeftskontoAnzeige.find((a) => a.haus === "kt-bank") ?? null;
 export const geschaeftsKonto = (id: string) => geschaeftskontoAnzeige.find((a) => a.id === id);
 
@@ -129,7 +134,7 @@ export const siegerMerkmale = (a: RohAnbieter): string[] =>
   ].filter(Boolean);
 
 /**
- * Fragen aus dem Beitrag, die `GESCHAEFT_FAQ` nicht schon beantwortet (nicht doppelt: Brauche ich ein Geschäftskonto, Dispo,
+ * Fragen aus dem Beitrag, die `GESCHAEFT_FAQ` nicht schon beantwortet (nicht doppelt: Ist ein Geschäftskonto Pflicht, Rechtsform,
  * Zinskonten, Kosten, Reihenfolge stehen dort).
  */
 export const geschaeftsFragen = (): Array<{ frage: string; antwort: string }> => {
@@ -139,6 +144,18 @@ export const geschaeftsFragen = (): Array<{ frage: string; antwort: string }> =>
   f.push({
     frage: "Welches ist das beste Geschäftskonto für Muslime?",
     antwort: `In unserem Vergleich steht ${eins ? geschaeftsName(eins) : "ein Konto ohne Zinsen"} vorn. Es ist für ${eins ? fuerWen(eins) : "Selbstständige"}. Für eine GbR, UG oder GmbH steht ${vivid ? geschaeftsName(vivid) : "ein anderes Konto"} am weitesten vorn.`,
+  });
+  /* VG22 (SEO99, vg22/seo-vergleiche.md 1.3, Elias SEO99-14 „Geschäftskonto halal definitiv gefunden werden“): Antwort nur aus den Vergleichsdaten,
+     kein eigenes Halal-Urteil. Muster wie „Was ist ein halal Girokonto?“ in giroRatgeber.ts. */
+  const platzEins = geschaeftsSieger ?? geschaeftsReihe[0];
+  f.push({
+    frage: "Welches Geschäftskonto ist halal?",
+    antwort: `Ein Geschäftskonto ist nicht von sich aus halal. Es zählt, ob dein Guthaben ohne Zinsen liegt, ob dir kein Dispo ab Start eingeräumt wird und ob die Karte ohne Kredit kommt. Von den ${geschaeftsAnzahl} Konten in unserem Vergleich schreibt der Anbieter bei ${geschaeftsOhneZinsen}, dass das Hauptkonto keinen Guthabenzins zahlt. Bei ${geschaeftsOhneDispo} wird kein Dispo eingeräumt, bei ${geschaeftsKarteOhneKredit} kommt die Karte ohne Kredit.${platzEins ? ` Vorn steht ${geschaeftsName(platzEins)}.` : ""}`,
+  });
+  f.push({
+    frage: "Ist ein Geschäftskonto ein Girokonto?",
+    antwort:
+      "Ja, im Kern ist ein Geschäftskonto ein Girokonto für geschäftliche Zahlungen. Darüber laufen die Zahlungen deiner Kunden und deine Ausgaben für das Geschäft. Dazu kommen je nach Konto Unterkonten für die Steuer und eine Verbindung zur Buchhaltung.",
   });
   f.push({
     frage: "Gibt es ein islamisches Geschäftskonto in Deutschland?",

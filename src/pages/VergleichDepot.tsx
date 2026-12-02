@@ -4,7 +4,7 @@ import { DEPOT_ZEILEN, DEPOT_FILTER, DEPOT_FINANZ_MAX, brokerVergleich } from "@
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { juengsterStand } from "@/lib/juengsterStand";
 import { DepotRatgeber } from "@/components/vergleich/DepotRatgeber";
-import { depotFragen, depotOhneZinsen, depotSparplanAb } from "@/data/depotRatgeber";
+import { depotFragen, depotOhneZinsen } from "@/data/depotRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
 
@@ -23,10 +23,7 @@ const STAND = juengsterStand(depotAnzeige, "23.11.2026");
  * (Regelbuch seo-und-blog, Nie). Die Zahlen kommen aus den Daten. Title unter 60, Meta 150 bis 160 Zeichen (Test vergleichDepotKopf).
  */
 const SEO_TITEL = "Depot Vergleich 2026 für Muslime | finanzmuslim";
-const sparplanAb = depotSparplanAb();
-const SEO_TEXT = `Depot Vergleich 2026 für Muslime: ${depotAnzeige.length} Depots geprüft, ${depotOhneZinsen} davon ohne Zinsen nutzbar. Dazu Halal-ETFs, Sukuk, Gold, Kosten in Euro${
-  sparplanAb !== null ? ` und Sparplan ab ${String(sparplanAb).replace(".", ",")} €` : ""
-} im Blick.`;
+const SEO_TEXT = `Depot Vergleich 2026 für Muslime: ${depotAnzeige.length} Depots geprüft, ${depotOhneZinsen} ohne Zinsen nutzbar. Das Halal-Depot mit Halal-ETFs, Sukuk und Gold, Kosten in Euro direkt im Blick.`;
 
 const ReihenfolgeSatz = () => (
   <>
@@ -102,10 +99,10 @@ const VergleichDepot = () => (
   <VergleichsSeite
     pfad="/vergleich/depot"
     brotkrumen="Depot-Vergleich"
-    titel="Depot-Vergleich 2026"
+    titel="Depot Vergleich 2026"
     untertitel={`Das beste Depot für Muslime ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
-    schemaHeadline="Depot-Vergleich 2026"
+    schemaHeadline="Depot Vergleich 2026"
     auszeichnungen={AUSZEICHNUNGEN}
     seoText={SEO_TEXT}
     einheit="Depots"

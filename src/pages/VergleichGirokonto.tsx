@@ -3,11 +3,11 @@ import { GIRO_ZEILEN, GIRO_FINANZ_MAX } from "@/data/girokontoVergleich";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { BESONDERS_JE_PRODUKT } from "@/data/girokontoBesondersDaten";
 import { GiroRatgeber } from "@/components/vergleich/GiroRatgeber";
-import { giroFragen, giroOhneDispo, giroOhneZinsen, giroVorn, kontofuehrung } from "@/data/giroRatgeber";
+import { giroFragen, giroOhneDispo, giroOhneZinsen } from "@/data/giroRatgeber";
 import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { Link } from "react-router-dom";
 import { ISLAMIC_KONTO_FILTER } from "@/data/islamicKonto";
-import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
+import { sortiertSatz } from "@/data/reihenfolgeText";
 
 const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Girokonto" };
 
@@ -21,12 +21,10 @@ const AKTUALISIERT = UPDATE_TAG;
 /**
  * SEO90 G2: Title und Meta nach einer Regel: Hauptwort „Girokonto Vergleich“ (14.000 Suchen, Ahrefs 26.11.) plus Jahr plus „für Muslime“, kein
  * Doppelpunkt, Title unter 60 Zeichen. Meta mit Hauptwort, Zahl der Konten und zwei Zahlen aus den Daten (ohne Zinsen nutzbar, ohne Dispo ab
- * Start) und dem Platz-1-Satz aus den Daten, 150 bis 160 Zeichen. Alle Zahlen kommen aus derselben Quelle wie die Kennzahl im Kopf und der Text.
+ * Start) und „Halal Girokonto“ (VG22, SEO99), 150 bis 160 Zeichen. Alle Zahlen kommen aus derselben Quelle wie die Kennzahl im Kopf und der Text.
  */
 const SEO_TITEL = "Girokonto Vergleich 2026 für Muslime | finanzmuslim";
-const SEO_TEXT = `Girokonto Vergleich 2026 für Muslime: ${girokontoAnzeige.length} Konten geprüft, ${giroOhneZinsen} ohne Zinsen nutzbar, ${giroOhneDispo} ohne Dispo ab Start.${
-  giroVorn[0] ? ` Platz 1 ist ${giroVorn[0].name} mit ${kontofuehrung(giroVorn[0])}.` : ""
-}`;
+const SEO_TEXT = `Girokonto Vergleich 2026 für Muslime: ${girokontoAnzeige.length} Konten geprüft, ${giroOhneZinsen} ohne Zinsen nutzbar, ${giroOhneDispo} ohne Dispo ab Start. Halal Girokonto finden, mit Kosten in Euro im Blick.`;
 
 /** „Besonders“ je Konto: nur, was Finanzfluss unter „Besondere Eigenschaften“ nennt (`girokontoBesondersDaten.ts`). */
 const BESONDERS: Record<string, string[]> = Object.fromEntries(
@@ -69,6 +67,8 @@ const KRITERIEN = [
   },
 ];
 
+/* VG22 (SEO99): zwei neue Fragen in `giroFragen()`, höchstens 10 Fragen je Seite. „Muss ich das Tagesgeld nutzen …?“ (Kasten „Ein Tagesgeld kommt oft dazu:
+   ignoriere es“ und Abschnitt „Guthaben ohne Zinsen“) und „Wie entsteht die Reihenfolge?“ („So vergleichen wir“, Methodik-Seite) fielen als Frage weg. */
 const FAQ = [
   ...giroFragen(),
   // SEO86 (A14, höchstens 10 Fragen): „Was ist an einem normalen Girokonto problematisch?“ fiel weg (doppelt zu „Was ist ein halal Girokonto?“ und zu den
@@ -85,17 +85,13 @@ const FAQ = [
     antwort:
       "Du behältst sie nicht, sondern gibst sie weg. Das zählt nicht als Sadaqa, und das Geld gehört nicht in den Bau einer Moschee oder in Koranausgaben, sondern zum Beispiel in Essen und Trinken für Arme. Wichtig: Das Weggeben macht ein verzinstes Konto nicht erlaubt. Deshalb zählt in unserem Vergleich, ob das Konto von Anfang an ohne Zinsen läuft.",
   },
-  {
-    frage: "Wie entsteht die Reihenfolge?",
-    antwort: reihenfolgeAntwort("Konto"),
-  },
 ];
 
 const VergleichGirokonto = () => (
   <VergleichsSeite
     pfad="/vergleich/girokonto"
     brotkrumen="Girokonto-Vergleich"
-    titel="Girokonto-Vergleich 2026"
+    titel="Girokonto Vergleich 2026"
     untertitel={`Das beste Girokonto für Muslime ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
     auszeichnungen={AUSZEICHNUNGEN}

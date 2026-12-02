@@ -59,6 +59,11 @@ export type LandVergleich = {
    */
   seoText?: string;
   /**
+   * Eigener Seitentitel für Suchmaschinen (VG22, SEO99: Österreich Depot und Girokonto), statt „<deutscher Titel> (<Land>)“.
+   * Title unter 60 Zeichen, kein Doppelpunkt.
+   */
+  seoTitel?: string;
+  /**
    * Was die Seite statt eines Zählwerts zeigt (DACH1 Prüfung 2: keine Brüche, nur was bestätigt ist). Schlüssel der Zeile,
    * dann gespeicherter Wert zu angezeigtem Text, etwa `{ halalEtfsFonds: { "1 von 1": "World Islamic" } }`. Die Rangfolge
    * rechnet weiter mit dem gespeicherten Wert, nur Karten, Tabelle und Kasten zeigen den Text.

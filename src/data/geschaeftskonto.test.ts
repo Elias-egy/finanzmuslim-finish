@@ -12,6 +12,7 @@ import { ALLE_ACHTUNG_SAETZE, ALLE_OFFENEN_SAETZE, ALLE_ZINS_SAETZE, verwahrAcht
 import { baueSpalten, type RohAnbieter } from "./vergleichHelfer";
 import { reihenfolgeAntwortGeschaeft, sortiertSatzGeschaeft } from "./reihenfolgeText";
 import { GESCHAEFT_FAQ } from "./geschaeftskontoFaq";
+import { geschaeftsFragen } from "./geschaeftsRatgeber";
 import { PRODUKT_UNTERSCHIEDE } from "./produktUnterschiede";
 import { zahlwort } from "./anzahlen";
 import { geschaeftStufe, LINK_VORRANG, nummerEins, rangfolge } from "@/lib/rangfolge";
@@ -510,7 +511,7 @@ describe("Geschäftskonto: Seite", () => {
   leise.mockRestore();
 
   it("trägt Titel und Unterzeile wie Finanzfluss", () => {
-    expect(html).toContain("Geschäftskonto-Vergleich 2026");
+    expect(html).toContain("Geschäftskonto Vergleich 2026");
     expect(html).toContain("Die besten Geschäftskonten für Muslime 12/2026");
   });
 
@@ -528,16 +529,28 @@ describe("Geschäftskonto: Seite", () => {
     expect(text).toContain("Zusätzlich ist die KT Bank drin (Angaben von kt-bank.de, Stand 23.11.2026)");
   });
 
-  it("hat sieben Fragen, darunter die zu Zinskonten ohne Urteil eines Gelehrten", () => {
-    expect(GESCHAEFT_FAQ).toHaveLength(7);
+  it("hat fünf Fragen, darunter die zu Zinskonten ohne Urteil eines Gelehrten (VG22: höchstens 10 Fragen je Seite, zwei neue Fragen stehen in geschaeftsFragen)", () => {
+    expect(GESCHAEFT_FAQ).toHaveLength(5);
     const fragen = GESCHAEFT_FAQ.map((f) => f.frage);
-    for (const f of ["Brauche ich als Selbstständiger ein Geschäftskonto?", "Welche Rechtsform passt zu welchem Konto?", "Sind Zinskonten und Geldmarktfonds bei Geschäftskonten erlaubt?", "Was heißt „Offen“ bei den Zinsen?", "Wie entsteht die Reihenfolge?"])
+    for (const f of ["Ist ein Geschäftskonto Pflicht?", "Welche Rechtsform passt zu welchem Konto?", "Sind Zinskonten und Geldmarktfonds bei Geschäftskonten erlaubt?", "Was kostet ein Geschäftskonto?", "Wie entsteht die Reihenfolge?"])
       expect(fragen).toContain(f);
     const zins = GESCHAEFT_FAQ.find((f) => f.frage.startsWith("Sind Zinskonten"))!;
     expect(zins.antwort).toMatch(/^Das sind Zinsprodukte\. Wir empfehlen sie nicht/);
     const alles = JSON.stringify(GESCHAEFT_FAQ);
     expect(alles).not.toMatch(/Sheikh|Fatwa|Hourani|ist haram|ist halal|Gedankenstrich|[–—]/i);
     expect(GESCHAEFT_FAQ.find((f) => f.frage === "Wie entsteht die Reihenfolge?")!.antwort).toBe(reihenfolgeAntwortGeschaeft());
+  });
+
+  it("VG22: die Seite fragt „Welches Geschäftskonto ist halal?“ und „Ist ein Geschäftskonto ein Girokonto?“, Antworten nur aus den Daten, höchstens 10 Fragen", () => {
+    const alle = [...geschaeftsFragen(), ...GESCHAEFT_FAQ];
+    expect(alle.length).toBeLessThanOrEqual(10);
+    const halal = alle.find((f) => f.frage === "Welches Geschäftskonto ist halal?")!;
+    expect(halal.antwort).toContain(`Von den ${geschaeftskontoAnzeige.length} Konten`);
+    expect(halal.antwort).toContain(`bei ${geschaeftskontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "gut").length}, dass das Hauptkonto keinen Guthabenzins zahlt`);
+    expect(halal.antwort).toContain(`Bei ${geschaeftskontoAnzeige.filter((a) => a.werte.keinDispoAbStart === "gut").length} wird kein Dispo eingeräumt`);
+    expect(alle.find((f) => f.frage === "Ist ein Geschäftskonto ein Girokonto?")!.antwort).toMatch(/^Ja, im Kern ist ein Geschäftskonto ein Girokonto für geschäftliche Zahlungen/);
+    expect(alle.some((f) => /Schufa/i.test(f.frage))).toBe(false);
+    expect(JSON.stringify(alle)).not.toMatch(/[–—]/);
   });
 
   it("nennt in der Kostenfrage die Spanne aus den Daten", () => {

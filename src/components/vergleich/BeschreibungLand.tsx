@@ -147,7 +147,18 @@ const steuereinfachVon = (anbieter: RohAnbieter[]) => anbieter.filter((a) => a.w
 const nichtSteuereinfachVon = (anbieter: RohAnbieter[]) => anbieter.filter((a) => a.werte.kapest === false);
 
 /** Steuern als Unterinfo (Elias VG19-01): was steuereinfach heißt und was „die Steuer einmal im Jahr selbst angeben“ heißt. */
-const SteuernDepot = ({ anbieter, wort, schluss }: { anbieter: RohAnbieter[]; wort: string; schluss?: string }) => {
+const SteuernDepot = ({
+  anbieter,
+  wort,
+  schluss,
+  ueberschriftEinfach = "Steuereinfaches Depot",
+}: {
+  anbieter: RohAnbieter[];
+  wort: string;
+  schluss?: string;
+  /** H3 über dem Absatz „Steuereinfach heißt …“; Depot Österreich: „Steuereinfacher Broker: was heißt das?“ (VG22, SEO99, vg22/seo-vergleiche.md 4.3). */
+  ueberschriftEinfach?: string;
+}) => {
   const einfach = namenVon(steuereinfachVon(anbieter));
   const selbst = namenVon(nichtSteuereinfachVon(anbieter));
   return (
@@ -155,7 +166,7 @@ const SteuernDepot = ({ anbieter, wort, schluss }: { anbieter: RohAnbieter[]; wo
       <RText>
         In Österreich zahlst du auf Erträge aus Wertpapieren Kapitalertragsteuer, kurz KESt. Für Dividenden und Kursgewinne sind das {KEST}.
       </RText>
-      <RH3>Steuereinfaches Depot</RH3>
+      <RH3>{ueberschriftEinfach}</RH3>
       <RText>
         Steuereinfach heißt: Der Broker zieht die KESt für dich ab und zahlt sie ans Finanzamt. Damit ist die Steuer erledigt. Diese Erträge
         musst du nicht in deine Steuererklärung eintragen.
@@ -364,7 +375,7 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
     {
       id: "worauf-achten",
       titel: "Worauf achten Muslime?",
-      ueberschrift: "Worauf achten Muslime in Österreich beim Depot?",
+      ueberschrift: "Worauf achtest du als Muslim beim Depot?",
       inhalt: (
         <>
           {/* Regelbuch woerter-und-ton, Gilt: „es ist egal, welche Aktien du wählst, wenn dein Broker nicht Halal ist, bringt es nichts.“ (27.10.)
@@ -425,8 +436,8 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
     },
     {
       id: "welches-depot-passt",
-      titel: "Welches Depot passt?",
-      ueberschrift: "Welches Depot passt zu dir?",
+      titel: "Welcher Broker passt?",
+      ueberschrift: "Welcher Broker passt zu dir?",
       inhalt: (
         <>
           {/* Regelbuch vergleiche-und-rangfolge, Gilt (07.11.): „Und es gibt halt entweder will einer einen simplen Broker haben.“ Zwei Typen Leser:
@@ -503,7 +514,7 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
       id: "steuern-oesterreich",
       titel: "Steuern in Österreich",
       ueberschrift: "Steuern: steuereinfaches und nicht steuereinfaches Depot",
-      inhalt: <SteuernDepot anbieter={a} wort="Depots" />,
+      inhalt: <SteuernDepot anbieter={a} wort="Depots" ueberschriftEinfach="Steuereinfacher Broker: was heißt das?" />,
     },
     {
       id: "depot-sicher",
