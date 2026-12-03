@@ -192,7 +192,7 @@ export const RHinweis = ({
   return (
     <div
       className={`mt-6 rounded-lg border border-dashed p-6 ${
-        art === "tipp" ? "border-primary/60 bg-accent" : "border-destructive/60 bg-destructive/5"
+        art === "tipp" ? "border-primary/60 bg-[hsl(var(--blog-kasten))]" : "border-destructive/60 bg-destructive/5"
       }`}
     >
       <p className="flex items-start gap-2 text-[22px] font-bold leading-[30px] text-foreground">

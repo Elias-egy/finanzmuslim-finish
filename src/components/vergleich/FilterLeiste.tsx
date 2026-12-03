@@ -14,9 +14,10 @@ export type FilterEintrag = { key: string; label: string; erlaubt?: string[] };
  * VG23-02 (Elias 03.12.2026: „bei den Geschäftskonto … sehr wenig Platz … aneinander gedrängt. Guck mal bei Finanzfluss … die haben da den
  * Filter und so dazwischen, dass man mindestens ein bisschen Platz hat“). Gemessen bei Finanzfluss am 03.12. in Chrome 1440 px: nach dem
  * Kopf etwa 48 px Luft, dann der Filter als eigene ruhige Fläche über die volle Breite mit runden Ecken und 16 bis 20 px Innenabstand,
- * dann etwa 20 px bis zur Tabelle. Bei uns: die Zeile mit Knopf und Ergebniszahl liegt im warmen Kasten des Blogs (--blog-kasten,
- * 14 px Radius, 16 px innen, am Laptop 20 px seitlich), 48 px Luft darüber (Handy 32), 20 px darunter (Handy 16, Abstand der Nummer 1).
- * Der Knopf ist darin weiß, aufgeklappt hängt die Auswahl als weiße Karte im selben Kasten.
+ * dann etwa 20 px bis zur Tabelle. Bei uns: die Zeile mit Knopf und Ergebniszahl liegt in einer weißen Fläche mit warmem Rand
+ * (14 px Radius, 16 px innen, am Laptop 20 px seitlich), 48 px Luft darüber (Handy 32), 20 px darunter (Handy 16, Abstand der Nummer 1).
+ * VG23-07 (Elias 03.12.2026: „Creme in die Blocks auf Krampf … kann schon clean weiß sein“): die Fläche war kurz Creme, jetzt weiß;
+ * aufgeklappt hängt die Auswahl unter einer feinen Linie in derselben Fläche.
  *
  * Gruppen: Filter, deren Name mit „Geeignet für“ beginnt, stehen unter „Geeignet für“ (wie Finanzflusses Auswahl beim
  * Geschäftskonto), alle anderen unter „Eigenschaften“.
@@ -49,7 +50,7 @@ export const FilterLeiste = ({
   const gruppen = gruppieren(filter);
 
   return (
-    <section aria-label="Filter" className="mt-8 rounded-[14px] bg-[hsl(var(--blog-kasten))] p-4 lg:mt-12 lg:px-5">
+    <section aria-label="Filter" className="mt-8 rounded-[14px] border border-border bg-card p-4 lg:mt-12 lg:px-5">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-5">
         <button
           type="button"
@@ -76,7 +77,7 @@ export const FilterLeiste = ({
       </div>
 
       {offen && (
-        <div id="vergleich-filter" className="mt-3 rounded-lg border border-border bg-card px-4 pb-5 pt-4 lg:px-5">
+        <div id="vergleich-filter" className="mt-4 border-t border-border pb-1 pt-4">
           <div className="flex items-center justify-between gap-4 text-[14px]">
             <span className="text-muted-foreground">
               {aktiv.length === 0 ? "Keine Filter ausgewählt" : `${aktiv.length} ${aktiv.length === 1 ? "Filter" : "Filter"} ausgewählt`}

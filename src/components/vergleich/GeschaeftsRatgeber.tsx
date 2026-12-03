@@ -476,7 +476,7 @@ export const GeschaeftsRatgeber = ({
       {/* Wie Finanzfluss und der Depot-Vergleich: je Frage ein hellgrauer Kasten, 24 px Abstand, Frage 18 px fett, Pfeil rechts. */}
       <Accordion type="single" collapsible className="mt-6 space-y-6">
         {faq.map((item) => (
-          <AccordionItem key={item.frage} value={item.frage} className="rounded-lg border-b-0 bg-muted">
+          <AccordionItem key={item.frage} value={item.frage} className="rounded-lg border border-border bg-card">
             <AccordionTrigger className="gap-4 px-4 py-3.5 text-left text-[18px] font-semibold leading-6 hover:no-underline [&>svg]:h-5 [&>svg]:w-5">
               {item.frage}
             </AccordionTrigger>

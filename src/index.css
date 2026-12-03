@@ -232,7 +232,7 @@
     --muted: 40 45% 94%; /* war 220 16% 96% (Kasten des Blogs) */
     --muted-foreground: 30 8% 37%; /* war 220 12% 42%, warm und auf Kasten noch AA */
 
-    --accent: 40 45% 94%; /* war 219 100% 96% (Hellblau), jetzt der warme Kasten; Schrift darauf bleibt Blau */
+    --accent: 219 100% 96%; /* VG23-07: wieder Hellblau (Elias: das Blaue sieht gut aus) */
     --accent-foreground: 219 100% 42%;
 
     --success: 152 62% 29%;
@@ -275,7 +275,7 @@
     /* Grundflaeche = Seitenhintergrund. Kein Wechsel mehr zwischen hell/dunkel. */
     --surface: 0 0% 100%;
     /* Hero-Fläche am Handy: warmer Kasten statt Hellblau (war 219 100% 96%). */
-    --hero: 40 45% 94%;
+    --hero: 219 100% 96%;
 
     /* Akzente (Elias, 21.09.2026): Das Fundament bleibt blau-weiss, Details duerfen
        leuchten. --gain ist Wachstum und Gewinn im Rechner, gleiche Farbe wie success.
@@ -332,7 +332,7 @@
     --muted: 222 20% 14.5%;
     --muted-foreground: 220 17% 72%;
 
-    --accent: 222 20% 16%; /* war 219 45% 17% (Blaustich) */
+    --accent: 219 45% 17%;
     --accent-foreground: 219 100% 80%;
 
     --success: 152 55% 52%;
@@ -364,7 +364,7 @@
     --nav: 222 22% 9.5%; /* war 223 24% 6% */
     --nav-foreground: 220 27% 97%;
     --surface: 222 22% 9.5%;
-    --hero: 222 20% 14.5%;
+    --hero: 221 30% 11%;
 
     --gain: 152 55% 52%;
     --gain-soft: 152 38% 13%;
@@ -408,7 +408,7 @@
     --secondary-foreground: 222 30% 12%;
     --muted: 40 45% 94%;
     --muted-foreground: 30 8% 37%;
-    --accent: 40 45% 94%;
+    --accent: 219 100% 96%;
     --accent-foreground: 219 100% 42%;
     --success: 152 62% 29%;
     --success-foreground: 0 0% 100%;
@@ -420,7 +420,7 @@
     --destructive-foreground: 0 0% 100%;
     --border: 36 30% 86%;
     --input: 36 30% 80%;
-    --hero: 40 45% 94%;
+    --hero: 219 100% 96%;
     --gain: 152 62% 29%;
     --gain-soft: 150 58% 95%;
     --spark-soft: 44 100% 94%;

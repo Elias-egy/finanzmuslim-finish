@@ -74,7 +74,7 @@ export const BeschreibungsBlock = ({
           <RH2 id="haeufige-fragen">Häufige Fragen</RH2>
           <Accordion type="single" collapsible className="mt-6 space-y-6">
             {faq.map((item) => (
-              <AccordionItem key={item.frage} value={item.frage} className="rounded-lg border-b-0 bg-muted">
+              <AccordionItem key={item.frage} value={item.frage} className="rounded-lg border border-border bg-card">
                 <AccordionTrigger className="gap-4 px-4 py-3.5 text-left text-[18px] font-semibold leading-6 hover:no-underline [&>svg]:h-5 [&>svg]:w-5">
                   {item.frage}
                 </AccordionTrigger>
