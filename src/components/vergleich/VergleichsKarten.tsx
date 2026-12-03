@@ -20,6 +20,7 @@ import {
 } from "./vergleichTypen";
 import { istMindestens } from "@/lib/platzAnsicht";
 import { platzTon } from "./VergleichsTabelle";
+import { WeitereTarife } from "./WeitereTarife";
 import { GiroInhalt, type GiroWerte } from "./GiroKarten";
 import { DepotInhalt, type DepotWerte } from "./DepotKarten";
 import { stilVon } from "./karteStil";
@@ -94,8 +95,9 @@ export const depotWerteVon = (spalte: VergleichsSpalte): DepotWerte => ({
   zinsfrei: spalte.werte.zinsfreiAbStart?.status,
   halalEtfsFonds: spalte.werte.halalEtfsFonds?.text,
   halalSukuk: spalte.werte.halalSukuk?.text,
-  depotgebuehr: spalte.werte.depotgebuehr?.text,
+  depotgebuehr: spalte.werte.depotgebuehr?.kurz ?? spalte.werte.depotgebuehr?.text,
   orderkosten: spalte.werte.orderkosten?.kurz ?? spalte.werte.orderkosten?.text,
+  anbieterId: spalte.id,
 });
 
 /** Girokonto-Karte: die Werte aus den Zellen der Spalte, damit Kacheln und Tabelle dasselbe sagen. */
@@ -214,6 +216,8 @@ const Karte = ({
             {spalte.tarif.satz}
           </p>
         )}
+
+        <WeitereTarife spalte={spalte} karte />
 
         {spalte.grau && spalte.zerlegung?.__platz_fehlt && (
           <p className="mt-2 text-[13px] font-semibold leading-snug text-destructive">

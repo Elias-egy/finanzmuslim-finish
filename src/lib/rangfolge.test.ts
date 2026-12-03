@@ -17,7 +17,14 @@ import { screenerVergleich } from "@/data/screenerVergleich";
 import { edelmetallVergleich, EDELMETALL_FINANZ_MAX } from "@/data/edelmetallVergleich";
 import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 import { ROYAL_MINT, ROYAL_MINT_HAEUSER } from "@/data/royalMint";
-import { DEPOT_SPITZE, GIRO_SPITZE, GEWICHT_ROYAL_MINT, HALAL_GEWICHT, halalPunkte, spitzenRang } from "@/lib/rangfolge";
+import { DEPOT_SPITZE, GIRO_SPITZE, EDELMETALL_DECKEL, EDELMETALL_SPITZE, ETF_SPARPLAN_SPITZE, GEWICHT_ROYAL_MINT, HALAL_GEWICHT, halalPunkte, spitzenRang } from "@/lib/rangfolge";
+import { etfSparplanDepots } from "@/data/abgeleiteteVergleiche";
+import { edelmetallAnzeige } from "@/data/anzeige/edelmetall";
+import { kryptoAnzeige } from "@/data/anzeige/krypto";
+import { girokontoAnzeige } from "@/data/anzeige/girokonto";
+import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
+import { GESCHAEFT_FINANZ_MAX, GIRO_FINANZ_MAX, KRYPTO_FINANZ_MAX } from "@/data/finanzMax";
+import { nachHaus } from "@/lib/hausGruppen";
 
 /**
  * Rechenkern der Rangfolge, Spezifikation `docs/rangfolge/P3-SPEC.md` (Abschnitt 10 hat Vorrang).
@@ -508,7 +515,8 @@ describe("rangfolge: Edelmetalle", () => {
     const ohneRest = depot("metall", { halalEtfsFonds: "0 von 12", halalSukuk: "0 von 3" }, { halalAnlagenPunkte: { halalEtfsFonds: 0, halalSukuk: 0, halalEdelmetalle: 7 } });
     expect(einzig(r([ohneRest]))).toMatchObject({ note: 4.06, halal: 3.13, kosten: 5, uneingeschraenkt: true });
     const voll = depot("voll", {}, { halalAnlagenPunkte: { halalEtfsFonds: 12, halalSukuk: 3, halalEdelmetalle: 7 } });
-    expect(einzig(r([voll]))).toMatchObject({ note: 5, halal: 5, kosten: 5 });
+    // Regel 18 (VG21-03): Im Edelmetall zeigt kein Depot außerhalb der Spitze mehr als 4,7; die gerechnete Note bleibt in `noteGerechnet`.
+    expect(einzig(r([voll]))).toMatchObject({ note: EDELMETALL_DECKEL, noteGerechnet: 5, halal: 5, kosten: 5 });
   });
 
   it("rechnet den Anteil der belegten Papiere und teilt mit den Kosten", () => {
@@ -638,20 +646,22 @@ describe("rangfolge: eigener Link bei gleicher Sternzahl (Regel 2, Elias 06.10.2
     expect(ids(nummerEins(r))).toEqual(["b"]);
   });
 
-  it("hebt mit Link nie über eine höhere Sternzahl, außer auf Platz 1 (Regel 6)", () => {
+  it("hebt mit Link nie über eine höhere Sternzahl, außer auf Platz 1 (Regel 6) und Platz 2 (Regel 16)", () => {
     // c: Kosten 5 × 60 / 100 = 3, Note 4, also 4 Sterne. a hat 5. Platz 1 nur mit Link (Elias 08.11.2026, A11:
     // „wir können nicht etwas auf die 1 packen, wo wir keinen Link haben“), dahinter wieder nach der Note.
     const c = krypto("c", {}, { finanzPunkte: { gebuehren: 60 }, link: "/out/c" });
     const d = krypto("d", {}, { finanzPunkte: { gebuehren: 50 }, link: "/out/d" });
     expect(ids(rKrypto([c, a]).gerankt)).toEqual(["c", "a"]);
-    expect(ids(rKrypto([d, c, a]).gerankt)).toEqual(["c", "a", "d"]);
+    // Regel 16 (Elias, 01.12.2026): Platz 2 hat ebenfalls einen Link, deshalb steht d vor a.
+    expect(ids(rKrypto([d, c, a]).gerankt)).toEqual(["c", "d", "a"]);
   });
 
   it("ordnet unter mehreren mit Link nach der Note", () => {
     // d: Kosten 4,6, Note 4,8, 5 Sterne, mit Link. b hat 4,9.
     const d = krypto("d", {}, { finanzPunkte: { gebuehren: 92 }, link: "/out/d" });
     // Angezeigt a 5,0, b 4,9, d 4,8: nach der angezeigten Note (A11), b als erster mit Link auf Platz 1.
-    expect(ids(rKrypto([a, d, b]).gerankt)).toEqual(["b", "a", "d"]);
+    // Regel 16 (Elias, 01.12.2026): d als zweiter Eintrag mit Link rückt auf Platz 2.
+    expect(ids(rKrypto([a, d, b]).gerankt)).toEqual(["b", "d", "a"]);
   });
 
   it("teilt den Platz nur bei gleichem Link-Stand", () => {
@@ -898,13 +908,14 @@ describe("Feinwert: Kleinigkeiten entscheiden nur bei sonst gleichem Stand (Elia
 });
 
 describe("Regel 7 und 8: angezeigte Note, Halal und Kosten je zur Hälfte, kein „Bei meinen Lesern beliebt“ mehr (Elias, 08.11.2026 A11; 25.11.2026 VG5-05)", () => {
-  it("ordnet nach angezeigter Note absteigend, nur Platz 1 darf vorgezogen sein (Regel 6)", () => {
+  it("ordnet nach angezeigter Note absteigend, nur Platz 1 (Regel 6) und Platz 2 (Regel 16) dürfen vorgezogen sein", () => {
     for (const kategorie of ["depot", "girokonto", "krypto"] as const) {
       const liste = { depot: brokerVergleich, girokonto: girokontoVergleich, krypto: kryptoVergleich }[kategorie];
       const r = rangfolge(liste, kategorie);
       stufenAufsteigend(kategorie, r);
       // Die feste Spitze im Depot (Regel 13) steht nach Elias' Wahl, nicht nach Note.
-      r.gerankt.slice(1).forEach((x, i) => i > 0 && spitzenRang(kategorie, x.anbieter.id) < 0 && spitzenRang(kategorie, r.gerankt[i].anbieter.id) < 0 && gleicheStufe(kategorie, x.anbieter, r.gerankt[i].anbieter) && expect(anzeigeNote(x.note), x.anbieter.id).toBeLessThanOrEqual(anzeigeNote(r.gerankt[i].note)));
+      // Regel 16 (01.12.2026): Platz 2 darf mit Link vorgezogen sein, der Vergleich der Noten beginnt hinter Platz 2 (dort steht der Rest wie vorher nach Note).
+      r.gerankt.slice(1).forEach((x, i) => i > 1 && spitzenRang(kategorie, x.anbieter.id) < 0 && spitzenRang(kategorie, r.gerankt[i].anbieter.id) < 0 && gleicheStufe(kategorie, x.anbieter, r.gerankt[i].anbieter) && expect(anzeigeNote(x.note), x.anbieter.id).toBeLessThanOrEqual(anzeigeNote(r.gerankt[i].note)));
     }
   });
   it("Sterne in Reihe: im Depot und Girokonto fällt die angezeigte Note von Platz zu Platz nie, auch Platz 1 nicht (Elias A10); im Depot erst hinter der festen Spitze (Regel 13, VG5-03)", () => {
@@ -926,32 +937,38 @@ describe("Regel 7 und 8: angezeigte Note, Halal und Kosten je zur Hälfte, kein 
     expect(r.gerankt[0].anbieter.link).toBeTruthy();
     expect(r.gerankt.slice(7).every((b) => anzeigeNote(b.note) <= 4.3)).toBe(true);
   });
-  it("Girokonto: norisbank fest auf 1 (Regel 15), dann BBBank 2, Consorsbank 3, Trade Republic 4 (mit Kriterium Ausland, PH2-01), Sterne in Reihe", () => {
+  it("Girokonto: norisbank 4,8 fest auf 1 (Regel 18), BBBank und Consorsbank je 4,7 auf 2 und 3, Trade Republic 4 (mit Kriterium Ausland, PH2-01), Sterne in Reihe", () => {
     const r = rangfolge(girokontoVergleich, "girokonto");
     expect(ids(r.gerankt.slice(0, 4))).toEqual(["norisbank-top-girokonto", "bbbank-bettersmart", "consorsbank-girokonto", "trade-republic-girokonto"]);
     // meine Bank (1 % im Ausland) steht hinter DKB und Revolut, nicht mehr auf Platz 3.
     expect(ids(r.gerankt.slice(4, 7))).toEqual(["dkb-girokonto", "revolut-standard", "meine-bank-mein-girokonto"]);
-    // Seit 25.11.2026 (kein „beliebt“): BBBank und norisbank 4,89 mit gleichen Kosten und gleichem Halal-Teil, der Feinwert hätte BBBank vorn
-    // gehalten; Regel 15 (Elias VG5-07) setzt norisbank fest auf 1. Die Noten bleiben gerechnet.
-    expect(r.gerankt.slice(0, 4).map((b) => anzeigeNote(b.note))).toEqual([4.8, 4.8, 4.8, 4.7]);
+    // Elias VG21-03: „Norisbank 4,8 und die anderen 4,7“. Vorher zeigten alle drei 4,8 und wirkten wie Platz 1; die gerechneten Noten bleiben in `noteGerechnet`.
+    expect(r.gerankt.slice(0, 4).map((b) => anzeigeNote(b.note))).toEqual([4.8, 4.7, 4.7, 4.7]);
+    expect(r.gerankt.slice(0, 3).map((b) => b.note)).toEqual([4.8, 4.7, 4.7]);
     expect(r.gerankt[0].anbieter.link).toBe("/out/norisbank");
     expect(r.gerankt[0].uneingeschraenkt).toBe(true);
-    expect(r.gerankt.slice(0, 2).map((b) => b.platz)).toEqual([1, 2]);
-    expect(r.gerankt.some((b) => typeof b.noteGerechnet === "number")).toBe(false);
+    expect(r.gerankt.slice(0, 3).map((b) => b.platz)).toEqual([1, 2, 3]);
+    expect(r.gerankt.slice(0, 3).every((b) => typeof b.noteGerechnet === "number")).toBe(true);
+    expect(r.gerankt.slice(3).some((b) => typeof b.noteGerechnet === "number")).toBe(false);
+    // Platz 1 und 2 haben einen Partnerlink (Regel 16).
+    expect(r.gerankt.slice(0, 2).every((b) => Boolean(b.anbieter.link))).toBe(true);
+    // Die angezeigten Noten steigen in der Reihe nie (Regel 7).
+    const noten = r.gerankt.map((b) => anzeigeNote(b.note));
+    expect(noten.slice(0, 12).every((n, i) => i === 0 || n <= noten[i - 1])).toBe(true);
   });
-  it("Girokonto Regel 15: ohne die feste Spitze stünde BBBank vorn, nur norisbank wird bewegt, der Rest bleibt in seiner Reihenfolge", () => {
+  it("Girokonto Regel 15 und 18: die feste Spitze sind norisbank, BBBank, Consorsbank; der Rest bleibt in seiner Reihenfolge", () => {
     const id = (b: { anbieter: { id: string } }) => b.anbieter.id;
     const mitSpitze = rangfolge(girokontoVergleich, "girokonto").gerankt.map(id);
-    expect(GIRO_SPITZE).toEqual(["norisbank-top-girokonto"]);
+    expect(GIRO_SPITZE).toEqual(["norisbank-top-girokonto", "bbbank-bettersmart", "consorsbank-girokonto"]);
     expect(spitzenRang("girokonto", "norisbank-top-girokonto")).toBe(0);
-    expect(spitzenRang("girokonto", "bbbank-bettersmart")).toBe(-1);
-    // Ohne norisbank ist die Reihenfolge der übrigen Konten dieselbe wie mit ihr: Regel 15 ändert nur Platz 1.
-    const ohneNoris = rangfolge(girokontoVergleich.filter((a) => a.id !== "norisbank-top-girokonto"), "girokonto").gerankt.map(id);
-    expect(mitSpitze.filter((x) => x !== "norisbank-top-girokonto")).toEqual(ohneNoris);
-    expect(ohneNoris[0]).toBe("bbbank-bettersmart");
+    expect(spitzenRang("girokonto", "bbbank-bettersmart")).toBe(1);
+    expect(spitzenRang("girokonto", "consorsbank-girokonto")).toBe(2);
+    expect(spitzenRang("girokonto", "dkb-girokonto")).toBe(-1);
+    // Danach folgt der Rest nach Note, ohne Link-Vorrang vor der Note.
+    expect(mitSpitze.slice(3, 6)).toEqual(["trade-republic-girokonto", "dkb-girokonto", "revolut-standard"]);
   });
-  it("Girokonto Regel 15: der Satz über der Liste sagt offen, dass Platz 1 festgelegt ist, auf der Hauptliste", () => {
-    expect(sortiertSatz("Girokonto")).toContain("Platz 1 lege ich selbst fest.");
+  it("Girokonto Regel 15 und 18: der Satz über der Liste sagt offen, dass die ersten drei Plätze und ihre Noten festgelegt sind, auf der Hauptliste", () => {
+    expect(sortiertSatz("Girokonto")).toContain("Die ersten drei Plätze und ihre Noten lege ich selbst fest.");
     expect(sortiertSatz("Girokonto")).toContain("je zur Hälfte");
     expect(sortiertSatz("Girokonto")).not.toMatch(/Gedankenstrich|–|—/);
     expect(reihenfolgeAntwort("Konto")).toContain(SPITZE_SATZ_GIRO);
@@ -968,13 +985,15 @@ describe("Regel 7 und 8: angezeigte Note, Halal und Kosten je zur Hälfte, kein 
       const a = rangfolge([mitLink], kategorie, { finanzMax: MAX_DEPOT }).gerankt[0];
       const b = rangfolge([ohneLink], kategorie, { finanzMax: MAX_DEPOT }).gerankt[0];
       expect(a.note, kategorie).toBe(b.note);
-      expect(a.note, kategorie).toBe(5);
+      // Regel 18: Im Edelmetall zeigt ein Depot höchstens 4,7 (`EDELMETALL_DECKEL`), die gerechnete Note bleibt 5.
+      expect(a.note, kategorie).toBe(kategorie === "edelmetall" ? EDELMETALL_DECKEL : 5);
+      expect(a.noteGerechnet ?? a.note, kategorie).toBe(5);
       expect("beliebt" in a, kategorie).toBe(false);
     }
     // Ein Anbieter mit Eintrag in den Leser-Eröffnungen und einer ohne gleichen sich aus: die Zahlen rechnen in keine Note.
     const norisbank = rangfolge([giro("norisbank-top-girokonto", {}, { link: "/out/norisbank" })], "girokonto", { finanzMax: MAX_GIRO }).gerankt[0];
     const fremd = rangfolge([giro("fremdbank", {}, { link: "/out/fremd" })], "girokonto", { finanzMax: MAX_GIRO }).gerankt[0];
-    expect(norisbank.note).toBe(fremd.note);
+    expect(norisbank.noteGerechnet ?? norisbank.note).toBe(fremd.note);
   });
   it("kein Text für Leser nennt „beliebt“, „Lesern“ oder 47,5 % (Texte, Methodik, Edelmetall-Seite)", () => {
     const texte = [
@@ -1044,5 +1063,97 @@ describe("Regel 12: Halal-ETF doppelt, Royal Mint wie ein ETF, Kredit und Dispo 
     expect(sb.werte.kreditAbStart ?? null).toBeNull();
     // 2 × 8 + 3 + 7 + 2 = 28 von 36, Halal 3,89
     expect(halalPunkte(sb)).toEqual({ punkte: 28, max: 36 });
+  });
+});
+
+describe("Regel 16: Platz 1 und 2 mit Partnerlink (Elias, 01.12.2026, VG18)", () => {
+  const rK = (liste: RohAnbieter[]) => rangfolge(liste, "krypto", { finanzMax: MAX_KRYPTO });
+  const mitLink = (a: RohAnbieter): RohAnbieter => ({ ...a, link: `/out/${a.id}` });
+  it("holt den besten Eintrag mit Link auf Platz 2, wenn Platz 2 keinen hat; alle übrigen bleiben nach Note", () => {
+    const a = mitLink(krypto("a", {}, { finanzPunkte: { gebuehren: 90 } }));
+    const b = krypto("b", {}, { finanzPunkte: { gebuehren: 80 } });
+    const c = mitLink(krypto("c", {}, { finanzPunkte: { gebuehren: 50 } }));
+    const d = krypto("d", {}, { finanzPunkte: { gebuehren: 40 } });
+    const r = rK([d, c, b, a]);
+    expect(r.gerankt.map((x) => x.anbieter.id)).toEqual(["a", "c", "b", "d"]);
+    expect(r.gerankt.map((x) => x.platz)).toEqual([1, 2, 3, 4]);
+  });
+  it("lässt Platz 2 nach Note, wenn kein zweiter Eintrag einen Link hat (Lücke)", () => {
+    const a = mitLink(krypto("a", {}, { finanzPunkte: { gebuehren: 90 } }));
+    const b = krypto("b", {}, { finanzPunkte: { gebuehren: 80 } });
+    const c = krypto("c", {}, { finanzPunkte: { gebuehren: 50 } });
+    expect(rK([c, b, a]).gerankt.map((x) => x.anbieter.id)).toEqual(["a", "b", "c"]);
+  });
+  it("stellt keinen Eintrag mit belegtem Zins oder roter Grundlage auf Platz 2, nur weil er einen Link hat", () => {
+    const a = mitLink(krypto("a", {}, { finanzPunkte: { gebuehren: 90 } }));
+    const b = krypto("b", {}, { finanzPunkte: { gebuehren: 80 } });
+    const verzinst = mitLink(krypto("c", { zinsfreiAbStart: "teils" }, { finanzPunkte: { gebuehren: 70 } }));
+    const rot = mitLink(krypto("d", { zinsfreiesModell: "schlecht" }, { finanzPunkte: { gebuehren: 60 } }));
+    expect(rK([a, b, verzinst, rot]).gerankt[1].anbieter.id).toBe("b");
+  });
+});
+
+
+describe("VG21-03: feste Spitzen, Deckel und ein Platz je Haus (Elias, 02.12.2026)", () => {
+  const ids = (l: Array<{ anbieter: { id: string } }>) => l.map((b) => b.anbieter.id);
+  const steigtNie = (l: Array<{ note: number }>) => l.every((b, i) => i === 0 || anzeigeNote(b.note) <= anzeigeNote(l[i - 1].note));
+
+  it("Gold: S Broker 1, Smartbroker+ 2, Traders Place 3, alle drei 4,7, alle anderen höchstens 4,7 und mit Partnerlink auf 1 und 2", () => {
+    const r = rangfolge(edelmetallAnzeige, "edelmetall", { finanzMax: EDELMETALL_FINANZ_MAX });
+    expect(EDELMETALL_SPITZE).toEqual(["s-broker-direkt-depot", "smartbroker-plus-depot", "traders-place-depot"]);
+    expect(ids(r.gerankt.slice(0, 3))).toEqual(EDELMETALL_SPITZE);
+    expect(r.gerankt.slice(0, 3).map((b) => b.note)).toEqual([4.7, 4.7, 4.7]);
+    expect(r.gerankt.slice(0, 3).map((b) => b.platz)).toEqual([1, 2, 3]);
+    expect(r.gerankt.every((b) => anzeigeNote(b.note) <= 4.7)).toBe(true);
+    expect(r.gerankt.slice(0, 2).every((b) => Boolean(b.anbieter.link))).toBe(true);
+    expect(steigtNie(r.gerankt.slice(0, 15))).toBe(true);
+  });
+
+  it("ETF-Sparplan: S Broker 1, flatex 2, Traders Place 3, Smartbroker+ 4; das Depot bleibt S Broker, Smartbroker+, flatex, Traders Place", () => {
+    const sparplan = rangfolge(etfSparplanDepots, "depot", { finanzMax: DEPOT_FINANZ_MAX, liste: "etf-sparplan" });
+    expect(ETF_SPARPLAN_SPITZE.slice(0, 4)).toEqual(["s-broker-direkt-depot", "flatex-depot", "traders-place-depot", "smartbroker-plus-depot"]);
+    expect(ids(sparplan.gerankt.slice(0, 4))).toEqual(["s-broker-direkt-depot", "flatex-depot", "traders-place-depot", "smartbroker-plus-depot"]);
+    expect(sparplan.gerankt.slice(0, 4).map((b) => anzeigeNote(b.note))).toEqual([4.6, 4.5, 4.5, 4.5]);
+    expect(steigtNie(sparplan.gerankt.slice(0, 10))).toBe(true);
+    const depot = rangfolge(depotAnzeige, "depot", { finanzMax: DEPOT_FINANZ_MAX });
+    expect(ids(depot.gerankt.slice(0, 4))).toEqual(["s-broker-direkt-depot", "smartbroker-plus-depot", "flatex-depot", "traders-place-depot"]);
+    // Ohne `liste` rechnet derselbe Aufruf wie bisher das Depot.
+    expect(ids(rangfolge(etfSparplanDepots, "depot", { finanzMax: DEPOT_FINANZ_MAX }).gerankt.slice(0, 4))).toEqual(["s-broker-direkt-depot", "smartbroker-plus-depot", "flatex-depot", "traders-place-depot"]);
+    expect(siegerDerSeite(etfSparplanDepots, "depot", DEPOT_FINANZ_MAX, "etf-sparplan")?.id).toBe("s-broker-direkt-depot");
+  });
+
+  it("Krypto: Bitvavo zeigt 4,5 und steht nicht mit 4,7 auf Platz 3 hinter Kraken", () => {
+    const r = rangfolge(kryptoAnzeige, "krypto", { finanzMax: KRYPTO_FINANZ_MAX });
+    const bitvavo = r.gerankt.find((b) => b.anbieter.id === "bitvavo-standard")!;
+    expect(bitvavo.note).toBe(4.5);
+    expect(bitvavo.noteGerechnet).toBeGreaterThan(4.5);
+    expect(steigtNie(r.gerankt.slice(0, 12))).toBe(true);
+    expect(r.gerankt.slice(0, 2).every((b) => Boolean(b.anbieter.link))).toBe(true);
+  });
+
+  it("Girokonto: Platz 1 bis 3 haben einen aktiven Partnerlink", () => {
+    const r = rangfolge(girokontoAnzeige, "girokonto", { finanzMax: GIRO_FINANZ_MAX });
+    expect(r.gerankt.slice(0, 3).every((b) => Boolean(b.anbieter.link))).toBe(true);
+  });
+
+  it("Geschäftskonto: jedes Haus hat einen Platz mit seinem besten Tarif, Accountable 1, Vivid 2, N26 3, die Noten steigen nie, Vivid läuft über den 120-€-Link", () => {
+    const r = rangfolge(geschaeftskontoAnzeige, "geschaeftskonto", { finanzMax: GESCHAEFT_FINANZ_MAX });
+    const gruppen = nachHaus(r.gerankt.map((b) => b.anbieter));
+    const haeuser = new Set(geschaeftskontoAnzeige.map((a) => a.haus ?? a.id));
+    expect(gruppen.length).toBe(haeuser.size);
+    expect(gruppen.slice(0, 3).map((g) => g.haupt.id)).toEqual(["accountable-geschaeftskonto", "vivid-business-free-start", "n26-business-smart"]);
+    // Alle Tarife stehen genau einmal, entweder als Platz des Hauses oder als weiterer Tarif.
+    expect(gruppen.reduce((n, g) => n + 1 + g.weitere.length, 0)).toBe(geschaeftskontoAnzeige.length);
+    // Kein Haus doppelt: nach den Spitzenhäusern folgen die anderen Häuser mit ihrem besten Tarif.
+    expect(new Set(gruppen.map((g) => g.haupt.haus ?? g.haupt.id)).size).toBe(gruppen.length);
+    // Innerhalb der ersten Gruppe (Zins belegt aus) steigen die Noten nie.
+    const note = new Map(r.gerankt.map((b) => [b.anbieter.id, b.note]));
+    const stufe0 = gruppen.filter((g) => g.haupt.werte.zinsfreiAbStart === "gut");
+    expect(steigtNie(stufe0.map((g) => ({ note: note.get(g.haupt.id)! })))).toBe(true);
+    // Jeder Vivid-Business-Tarif zeigt auf den financeAds-Link (Programm 3448, Textlink 120568, 120 € je Sale, startLinks.ts „vivid-business“).
+    // Die Freelance-Tarife liegen heute auf demselben Link (VG20), sie wurden nicht umgestellt (Hinweis der Hauptsitzung 02.12.2026).
+    const vividBusiness = geschaeftskontoAnzeige.filter((a) => a.haus === "vivid" && a.produkt.startsWith("Business"));
+    expect(vividBusiness.length).toBeGreaterThan(1);
+    expect(new Set(vividBusiness.map((a) => a.link))).toEqual(new Set(["/out/vivid-business"]));
   });
 });

@@ -32,7 +32,7 @@ const NICHTS = "Du musst nichts einstellen.";
  */
 const offen = (haus: string, was: string): Hinweis => ({
   bei: "unbekannt",
-  satz: `Noch offen: Wir fragen bei ${haus} nach, ob das Konto ohne Zinsen läuft. ${was}`,
+  satz: `Noch offen: Wir fragen bei ${haus} nach, ob das Konto ohne Zinsen läuft. ${was} Der Platz kann sich nach der Antwort ändern.`,
 });
 const ohneZins = (konto: string) => gut(`Dein Guthaben auf dem ${konto} wird nicht verzinst. ${NICHTS}`);
 const nullProzent = (konto?: string) =>
@@ -45,7 +45,7 @@ const HAUS: Record<string, Eintrag> = {
   flatex: nullProzent("Cash-Konto"),
   "finanzen-net-zero": {
     depot: nullProzent("Verrechnungskonto"),
-    krypto: gut(`finanzen.net zero zahlt keine Zinsen aus. ${NICHTS}`),
+    krypto: gut(`Finanzen invest zahlt keine Zinsen aus. ${NICHTS}`),
   },
   maxblue: gut(`Das Depotkonto hat keine Verzinsung. ${NICHTS}`),
   degiro: gut(`Degiro zahlt keine Zinsen auf Guthaben, das du nicht angelegt hast. ${NICHTS}`),
@@ -94,10 +94,8 @@ const HAUS: Record<string, Eintrag> = {
   "meine-bank": ohneZins("Girokonto"),
   postbank: {
     ...dreiKategorien(nullProzent("Girokonto")),
-    geschaeftskonto: offen(
-      "der Postbank",
-      "In den AGB steht nur: „zur Verzinsung der Guthaben ist die Bank nicht verpflichtet“. Zinsen gibt es auf dem eigenen Business Tagesgeld: Eröffne es nicht.",
-    ),
+    // VG14 (26.11.2026): Postbank E-Mail-Team schriftlich, Guthaben auf Geschäftskonten wird nicht verzinst.
+    geschaeftskonto: gut("Die Postbank verzinst dein Geschäftskonto nicht. Zinsen gibt es nur auf dem eigenen Business Tagesgeld: Eröffne es nicht."),
   },
   bforbank: ohneZins("Girokonto"),
   "berliner-volksbank": gut(
@@ -106,10 +104,8 @@ const HAUS: Record<string, Eintrag> = {
   sumup: gut(`SumUp verzinst dein Guthaben nicht. ${NICHTS}`),
   "deutsche-bank": {
     ...dreiKategorien(nullProzent("Girokonto")),
-    geschaeftskonto: offen(
-      "der Deutschen Bank",
-      "Preisverzeichnis, Kontomodelle und AGB nennen keinen Guthabenzins für das Geschäftskonto. Zinsen gibt es auf dem eigenen Business Tagesgeld: Eröffne es nicht.",
-    ),
+    // VG16 (30.11.2026): Deutsche Bank Kundenservice schriftlich (27.11.2026), Zahlungsverkehrskonten für Geschäftskunden nicht verzinst.
+    geschaeftskonto: gut("Die Deutsche Bank verzinst dein Geschäftskonto nicht. Zinsen gibt es nur auf einem eigenen Einlagenkonto: Eröffne es nicht."),
   },
   hvb: {
     girokonto: gut(`Auf dem Girokonto gibt es keine Guthabenzinsen. ${NICHTS}`),
@@ -134,6 +130,8 @@ const HAUS: Record<string, Eintrag> = {
 
   /* Österreich und Schweiz (DACH1, 23.11.2026), Belege in src/data/land/ */
   "flatex-at": nullProzent(),
+  /* VG7 (25.11.2026): Preis- und Leistungsverzeichnis Österreich „Verrechnungskonten: 0,00 % p.a.“, Tagesgeld ist ein eigenes Konto. */
+  "scalable-at": { depot: gut("Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen. Eröffne das Tagesgeld nicht.") },
   dadat: nullProzent("Verrechnungskonto"),
   easybank: {
     depot: nullProzent("Verrechnungskonto"),
@@ -230,22 +228,16 @@ const HAUS: Record<string, Eintrag> = {
     ),
   },
   holvi: {
-    geschaeftskonto: offen(
-      "Holvi",
-      "Holvi nennt Zinsen nur für einen Geldmarktfonds, den du als GmbH oder UG selbst aktivieren müsstest: Aktiviere ihn nicht. Zum Guthaben auf dem Konto steht dort nichts.",
-    ),
+    // VG14 (26.11.2026): Holvi Support schriftlich, keine Verzinsung auf dem Geschäftskonto.
+    geschaeftskonto: gut("Holvi verzinst dein Geschäftskonto nicht. Rendite gibt es nur in einem Geldmarktfonds, den du selbst aktivieren müsstest: Lass ihn aus."),
   },
+  // VG18 (01.12.2026, Elias: „Grün“ ab Tarif Smart): Preisseite von Qonto, ab dem Plan Smart Guthabenzinsen, aber nur nach Einschalten in der App („Aktivierung in der App erforderlich“). Starter und Basic: eigene Sätze unter `ANGEBOT`.
   qonto: {
-    geschaeftskonto: offen(
-      "Qonto",
-      "Der Rahmenvertrag sagt: „Ein positiver Saldo auf einem Girokonto des Kunden kann, wenn eine bestimmte Höhe überschritten wird, dazu führen, dass Qonto zusätzliche Kosten für die Kontoführung entstehen.“ Zinsen gibt es nur, wenn du selbst in einen Geldmarktfonds anlegst: Lege dort nichts an.",
-    ),
+    geschaeftskonto: gut("Ab dem Plan Smart zahlt Qonto Guthabenzinsen nur, wenn du sie in der App einschaltest. Lass sie aus, dann läuft das Konto ohne Zinsen."),
   },
+  // VG16 (30.11.2026): Hilfe-Center von Kontist, Artikel vom 11.02.2026: „Da bei Kontist by Shine keine Zinsen oder andere Kapitalerträge anfallen“.
   kontist: {
-    geschaeftskonto: offen(
-      "Kontist",
-      "Kontist und die Partnerbank Solaris nennen keinen Guthabenzins. Die Solaris schreibt ein Entgelt: „ein Verwahrentgelt i.H.v 0,5% p.a. auf die den Allgemeinen Freibetrag übersteigenden Einlagen“, bei Geschäftskunden ab 100.000 €.",
-    ),
+    geschaeftskonto: gut(`Kontist zahlt keine Zinsen auf dein Guthaben. ${NICHTS}`),
   },
   finom: {
     // VG12 (25.11.2026): Finom Support schriftlich, keine Zinsen auf dem normalen Geschäftskonto.
@@ -304,16 +296,33 @@ const HAUS: Record<string, Eintrag> = {
   /* Läuft ab Start, abschaltbar */
   wise: {
     ...dreiKategorien(abschaltbar("Wise zahlt ab dem Start jeden Monat Cashback auf dein Guthaben. Melde dich davon ab: Das geht jederzeit.")),
-    // Belegt mit Zins (Hilfe-Artikel, Wortlaut in `quellen.zinsfreiAbStart`). Ob es sich abschalten lässt, ist offen.
+    // Belegt mit Zins (Hilfe-Artikel und Mitteilung von Wise, Wortlaut in `quellen.zinsfreiAbStart`), automatisch angemeldet, Abmeldung jederzeit.
     geschaeftskonto: {
       bei: "schlecht",
-      satz: "Wise zahlt laut Hilfe-Artikel jeden Monat Cashback auf dein Guthaben in EUR, GBP und USD. Ob du es abschalten kannst, ist offen.",
+      satz: "Wise zahlt jeden Monat automatisch Cashback auf dein Guthaben in EUR, GBP und USD. Abmelden geht jederzeit.",
     },
   },
 };
 
 /** Ausnahme je Angebot, geht dem Haus vor. */
 const ANGEBOT: Record<string, Eintrag> = {
+  // VG17 (30.11.2026): Commerzbank-Mitteilung an Partner vom 20.11.2026 (financeAds): Geschäftskonto Klassik und Premium mit 3,75 % p.a.
+  // Guthabenverzinsung (Wortlaut in `quellen.zinsfreiAbStart`). Premium Plus und GründerAngebot bleiben offen (Haus-Satz oben).
+  "commerzbank-klassikgeschaeftskonto": {
+    geschaeftskonto: {
+      bei: "schlecht",
+      satz: "Laut Commerzbank gibt es auf dem Geschäftskonto Klassik 3,75 % p.a. Guthabenverzinsung (Mitteilung vom 20.11.2026). Das Konto steht deshalb ganz hinten.",
+    },
+  },
+  "commerzbank-premiumgeschaeftskonto": {
+    geschaeftskonto: {
+      bei: "schlecht",
+      satz: "Laut Commerzbank gibt es auf dem Geschäftskonto Premium 3,75 % p.a. Guthabenverzinsung (Mitteilung vom 20.11.2026). Das Konto steht deshalb ganz hinten.",
+    },
+  },
+  // VG16 (30.11.2026): Qonto zahlt Guthabenzinsen erst ab dem Plan Smart (Qonto-Seite zu den Guthabenzinsen).
+  "qonto-starter": { geschaeftskonto: gut("Im Plan Starter zahlt Qonto keine Guthabenzinsen. Ab Smart gibt es Zinsen nur, wenn du sie in der App einschaltest.") },
+  "qonto-basic": { geschaeftskonto: gut("Im Plan Basic zahlt Qonto keine Guthabenzinsen. Ab Smart gibt es Zinsen nur, wenn du sie in der App einschaltest.") },
   "bux-basic": gut(
     "BUX Basic hat 0 % Zinsen auf dein Guthaben. Bleib bei Basic: In BUX Plus und BUX Prime laufen Zinsen ab dem Start.",
   ),
@@ -382,11 +391,15 @@ export const kreditSache = (
  * oben „200 € Prämie und 2,5% p.a. aufs Tagesgeld“; Bedingung der Prämie „Abschluss eines Top-Zinskontos (Tagesgeld)
  * bei gleichzeitigem Abschluss eines Top-Girokontos“; „Sie schließen das Tagesgeldkonto automatisch mit dem
  * Top-Girokonto ab“.
+ * VG17 (30.11.2026): Die 200-€-Willkommensprämie ist seit 23.11.2026 beendet (norisbank-Affiliate-Team über financeAds, Mail vom
+ * 20.11.2026, „Entfernt Hinweise auf die 200-€-Willkommensprämie aus euren Produktbeschreibungen, Vergleichsseiten und
+ * Werbemitteln“; Vault data/vergleiche-ausbau/vg17/mails/Spam-36.txt). Die Sätze nennen sie nicht mehr. Die 2,5 % aufs Tagesgeld
+ * sind mit Beleg vom 15.11.2026 gesetzt; ein neues Angebot ab 01.12.2026 ist noch nicht bekannt, die Landeseite danach neu lesen.
  */
 const LANDESEITE: Record<string, { lang: string; kurz: string }> = {
   "norisbank-top-girokonto": {
-    lang: "Auf der norisbank-Seite stehen oben 200 € Prämie und 2,5 % aufs Tagesgeld. Beides hängt am Tagesgeldkonto, das automatisch mit eröffnet wird: Zahl dort nichts ein.",
-    kurz: "200 € Prämie und 2,5 % gelten fürs Tagesgeld. Zahl dort nichts ein.",
+    lang: "Auf der norisbank-Seite steht oben ein Tagesgeld mit 2,5 %. Es hängt am Tagesgeldkonto, das automatisch mit eröffnet wird: Zahl dort nichts ein.",
+    kurz: "2,5 % gelten fürs Tagesgeld. Zahl dort nichts ein.",
   },
 };
 

@@ -149,6 +149,11 @@ export const VALID_SRC = [
   "gbnoris",
   "gbconsors",
   "gballe",
+  // DM2: Seite /norisbank („Warum die Norisbank meine Nummer 1 ist“), drei Knöpfe (src/data/norisbankNummerEins.ts NORIS_SRC).
+  "nr1noris1",
+  "nr1noris2",
+  "nr1noris3",
+  "nr1noris2nd",
   // BT1: Broker-Freebie /vorlagen/broker-vergleich, je Stelle (src/data/brokerFreebie.ts BROKER_SRC).
   "bvsb",
   "bvfx",
@@ -164,6 +169,11 @@ export const VALID_SRC = [
   "doksc",
   "doknb",
   "dokbb",
+  // DM2 (30.11.2026): Unterseite /sparkassen-broker, je Stelle (src/data/sparkassenBroker.ts SB_SRC).
+  "sbkopf",
+  "sbwarum",
+  "sbnr2",
+  "sbende",
 ] as const;
 
 /**
@@ -178,9 +188,10 @@ export const QUELLEN_FAMILIE = /^(?:dm|fb|ml|nl|[mgv][0-9])[a-z0-9]{0,18}$/;
 
 // RN5 (15.11.2026): Knöpfe im Halal-Finanz-Check, fc plus Einstieg plus Anbieter, „z“ für den kleinen zweiten Schritt
 // (src/data/halalFinanzCheck.ts CHECK_SRC, gleiche Form), „x“ für die Alternative, am Ende die Test-Fassung a oder b (RN7). Eine Stelle, keine Herkunft.
+// VG21: at = Empfehlung im Österreich-Match.
 // RN6: qz = alle, die früher ins alte Quiz /vergleich/start kamen (Check ersetzt das Quiz).
 // RN10-07: je Freebie-Seite mit Kasten eine eigene Stelle: va Vertrags-Ampel, aa Auto-Abo, bb Baraka-Blocker, rq Rizq, gp Gold-Plan, sp Sukuk-Plan, pp Portfolio-Plan, bv Broker-Vergleich, gd Halal Starter Guide, kt Halal Klartext Guide.
-const CHECK_STELLE = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt)(fl|sb|no|bb)[zx]?[ab]?$/;
+const CHECK_STELLE = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt)(fl|sb|no|bb|at)[zx]?[ab]?$/;
 // SEO89 (30.11.2026): Knöpfe im Geschäftskonto-Check, fg plus Einstieg (ko Kopf, me Menü, hp sonst) plus Anbieter (nb N26 Business,
 // vb Vivid Business, ac Accountable, bq bunq, td Tide, gk andere), gleiche Form wie src/data/geschaeftskontoCheck.ts GESCHAEFT_SRC.
 const GESCHAEFT_STELLE = /^fg(ko|me|hp)(nb|vb|ac|bq|td|gk)$/;

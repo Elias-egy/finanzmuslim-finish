@@ -1,0 +1,36 @@
+/**
+ * Schlanke Freigabe der Länderversionen (VG21, 01.12.2026). Sagt nur, welches Land welchen Vergleich fertig und öffentlich
+ * hat, ohne `oesterreich.ts` (299 KB) und `schweiz.ts` (187 KB) zu laden. Alles, was auf jeder Seite läuft (Erkennung,
+ * Weiche, Kopf), liest hier statt in `@/data/land`, damit das Hauptpaket klein bleibt.
+ *
+ * Die Tabelle muss mit den Listen übereinstimmen: `freigabe.test.ts` rechnet sie gegen `landFreigegeben` nach und schlägt an,
+ * sobald eine Liste fertig wird oder zurück in den Entwurf geht. Die Schweiz steht hier mit Absicht leer (Entwurf, Elias
+ * VG19-04: nirgends hinführen).
+ */
+import type { Land } from "@/lib/land";
+import { ohneLandPraefix } from "@/lib/land";
+
+/** Deutsche Grundadressen der Vergleiche, die es als Länderversion gibt (gleich `LAND_VERGLEICHE` in `typen.ts`). */
+export const LAND_VERGLEICH_PFADE: readonly string[] = [
+  "/vergleich/depot",
+  "/vergleich/girokonto",
+  "/vergleich/krypto",
+  "/vergleich/edelmetalle",
+  "/vergleich/etf-sparplan",
+];
+
+/** Fertige, öffentliche Vergleiche je Land (deutsche Grundadressen). */
+export const FREIGEGEBEN: Record<Exclude<Land, "de">, readonly string[]> = {
+  at: LAND_VERGLEICH_PFADE,
+  ch: [],
+};
+
+/** Hat der Vergleich dieser Adresse im Land eine fertige Liste? Deutschland immer. */
+export const landFreigegebenSchlank = (land: Land, pfad: string): boolean =>
+  land === "de" || FREIGEGEBEN[land].includes(ohneLandPraefix(pfad));
+
+/** Hat das Land mindestens einen fertigen Vergleich? Deutschland immer. */
+export const landHatFreigegebenesSchlank = (land: Land): boolean => land === "de" || FREIGEGEBEN[land].length > 0;
+
+/** Ist die Adresse ein Vergleich mit Länderversion? */
+export const hatLandVersionSchlank = (pfad: string): boolean => LAND_VERGLEICH_PFADE.includes(ohneLandPraefix(pfad));

@@ -191,7 +191,7 @@ const BrokerStartSeite = ({ partner, start }: { partner: StartPartner; start: Br
           </a>
           {/* flatex verlangt den Satz sichtbar in Textgröße (belege/flatex/2026-10-12-info-flatex-disclaimers.txt Z. 4-7);
               Elias, CV23S: „entscheidet, ob wir es überall machen oder gar nicht“, darum auf allen drei Seiten. */}
-          <p className="mt-2 text-[15px] leading-snug text-foreground">{start.pflicht ?? "Investieren birgt Verlustrisiken."}</p>
+          <p className="mt-2 text-[17px] leading-snug text-foreground">{start.pflicht ?? "Investieren birgt Verlustrisiken."}</p>
 
           <div className="relative mt-12 w-full aspect-video overflow-hidden rounded-[6px] bg-black text-left md:mt-11">
             {start.video ? (
@@ -302,7 +302,8 @@ const BrokerStartSeite = ({ partner, start }: { partner: StartPartner; start: Br
             </div>
           )}
 
-          <p className="mt-16 text-[12px] leading-relaxed text-muted-foreground">
+          {/* flatex (financeAds, 30.11.2026): „Hinweise müssen mindestens so groß sein wie der vorherrschende Text“ (hier 17 px). */}
+          <p className="mt-16 text-[17px] leading-snug text-foreground">
             *Das ist ein Werbe- oder Affiliate-Link: Eröffnest du darüber ein Depot, bekomme ich eine Provision, für dich
             ohne Mehrkosten. Keine Anlageberatung.{" "}
             {start.kostenHinweis && <>{start.kostenHinweis} </>}

@@ -30,10 +30,12 @@ import {
   meisteHalalVon,
   type RohAnbieter,
 } from "@/data/vergleichHelfer";
-import { LINK_VORRANG, rangfolge, type RangKategorie } from "@/lib/rangfolge";
+import { LINK_VORRANG, rangfolge, type RangKategorie, type RangListe } from "@/lib/rangfolge";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { ANSICHT_A3, ansichtA3, platzZeilen, type AnsichtEintrag } from "@/lib/platzAnsicht";
+import { KreditWarnung } from "@/components/KreditWarnung";
 import { LandWahl } from "@/components/land/LandWahl";
+import { LandZeile } from "@/components/land/LandZeile";
 import { LandInVorbereitung } from "@/components/land/LandInVorbereitung";
 import { freigegebeneLaender, hatLandVersion, landFreigegeben, landVergleich } from "@/data/land";
 import { BEISPIEL_EINTRAG } from "@/data/land/beispiel";
@@ -41,6 +43,7 @@ import { beschreibungLand, beschreibungLandFragen } from "./BeschreibungLand";
 import { filterFuerLand, finanzMaxFuerLand, LAND_SPRACHE, zeilenFuerLand } from "@/data/land/landTexte";
 import { LAENDER, landPfad } from "@/lib/land";
 import { festeOrdnung } from "@/lib/landRangfolge";
+import { nachHaus } from "@/lib/hausGruppen";
 import { useLand } from "@/lib/useLand";
 
 /* PH1 (15.11.2026), Elias: „Vergleich kann dieses ein paar Fragen sehen, was zu dir passt, kann raus. Dann haben wir es
@@ -115,6 +118,8 @@ export type VergleichsSeiteProps = {
    */
   kategorie?: RangKategorie;
   finanzMax?: Record<string, number>;
+  /** Regel 18: Liste mit eigener fester Spitze in derselben Kategorie (ETF-Sparplan rechnet als Depot, steht aber anders vorn). */
+  rangListe?: RangListe;
   /**
    * Plätze ja, Kasten nein: Die Liste folgt der Rangfolge und jede Spalte trägt ihren Platz, oben
    * steht aber keine „Nummer 1“. Für Vergleiche, in denen mehrere gleichauf vorn liegen oder die
@@ -134,6 +139,17 @@ export type VergleichsSeiteProps = {
    * (Halal-ETFs, Sukuk, Depotgebühr, Kosten pro Order), Platz 1 hellblau, Bonus hellorange, und am Laptop dieselben Spaltenköpfe.
    */
   depot?: boolean;
+  /**
+   * Die Tabelle am Laptop im Aufbau des Depot-Vergleichs (Elias VG21-03, 02.12.2026: „Warum hast du das hier, obwohl du es bei normalen
+   * Depot-Vergleich nicht hast?“, Maß ist die Depot-Tabelle): keine grauen Gruppenzeilen, Zeilen Angebot, Bewertung, Kriterien, Pfeile am Rand,
+   * helle Töne für Platz 1 und Bonus. Ohne die Karten, den Kopf und den Kasten des Depots (`depot`), die gehören nur dem Depot-Vergleich.
+   */
+  tabelleWieDepot?: boolean;
+  /**
+   * Ein Platz je Haus (Elias VG21-03, 02.12.2026, Geschäftskonto): Die Liste zeigt je Haus nur den besten Tarif auf einem Platz, die weiteren Tarife
+   * desselben Hauses stehen mit Preis als „Weitere Tarife“ an seinem Platz. Der Filter greift auf jeden Tarif, ein Haus steht, solange ein Tarif passt.
+   */
+  einPlatzJeHaus?: boolean;
   /** Woher die Kosten und Konditionen stammen, steht unter der Tabelle. */
   quellenHinweis: string;
   kriterien: Array<{ titel: string; text: ReactNode }>;
@@ -154,8 +170,6 @@ export type VergleichsSeiteProps = {
   reihenfolge?: ReactNode;
   /** Freier Abschnitt unter der Tabelle. Für Erklärungen, die nur einen Vergleich betreffen. */
   zusatz?: ReactNode;
-  /** Direkt unter dem Titel, auch am Handy vor der Liste: ein Produkt, das der Vergleich vorn nennt (Gold: Royal Mint). */
-  vorneweg?: ReactNode;
   /** Auszeichnungen wie bei Finanzfluss, nur mit Kriterium aus den Daten (Elias CV17F, CV18F):
       `nummerEins` steht im Kasten und am Platz 1, `meisteHalal` am gerankten Anbieter mit den meisten
       belegten Halal-Anlagen, wenn er allein vorn liegt und nicht schon Platz 1 ist. Mit `zweiNummerEins` stehen
@@ -188,10 +202,13 @@ export const VergleichsSeite = ({
   standHinweis: standHinweisDe,
   kategorie,
   finanzMax: finanzMaxDe,
+  rangListe,
   ohneNummerEins = false,
   sortiertNach: sortiertNachDe,
   giro,
   depot,
+  tabelleWieDepot = false,
+  einPlatzJeHaus = false,
   quellenHinweis: quellenHinweisDe,
   kriterien: kriterienDe,
   kriterienTitel = "Worauf wir bei Halal achten",
@@ -199,7 +216,6 @@ export const VergleichsSeite = ({
   kennzahlenMax,
   reihenfolge,
   zusatz: zusatzDe,
-  vorneweg: vorneWegDe,
   auszeichnungen,
   faq: faqDe,
   ratgeber: ratgeberDe,
@@ -247,8 +263,6 @@ export const VergleichsSeite = ({
   const datenStandSatz = stand !== seitenStand ? ` Anbieterdaten zuletzt geprüft am ${stand}.` : "";
   const quellenHinweis = land === "de" ? quellenHinweisDe : (eigeneListe?.quellenHinweis ?? "");
   const ansichtAlle = land === "de" ? ansichtAlleDe : undefined;
-  const ratgeber = land === "de" ? ratgeberDe : beispiel ? undefined : beschreibungLand(land, pfad);
-  const vorneweg = land === "de" ? vorneWegDe : undefined;
   /* Der freie Abschnitt unter der Tabelle ist deutscher Text (Edelmetalle: Händler in Deutschland, deutsches Steuerrecht). */
   const zusatz = land === "de" ? zusatzDe : undefined;
   const kriterien = (!beispiel && eigeneListe?.kriterien) || kriterienDe;
@@ -259,7 +273,7 @@ export const VergleichsSeite = ({
     ) : eigeneListe?.einleitung && !beispiel ? (
       <>
         {eigeneListe.einleitung.map((satz) => (
-          <p key={satz}>{satz}</p>
+          <p key={satz}>{satz.replace("{anzahl}", String(anbieter.length))}</p>
         ))}
       </>
     ) : (
@@ -275,6 +289,9 @@ export const VergleichsSeite = ({
     ) : (
       sortiertNachDe
     );
+  /* VG22 (SEO99): Österreich Depot und Girokonto tragen einen eigenen Titel (`seoTitel` der Länderliste); alle anderen Länderseiten behalten „<Titel> (<Land>)“. */
+  const eigenerSeoTitel = landSeite && !beispiel ? eigeneListe?.seoTitel : undefined;
+  const seoTitelAnzeige = eigenerSeoTitel ?? (landSeite ? `${seoTitel} (${landSeite.seoZusatz})` : seoTitel);
   const seoPfad = landPfad(pfad, land);
   /* DACH1 Prüfung S-3: Die Beschreibung zählt die Länderliste, nie die deutsche Liste. Eigener Text mit „{anzahl}“ aus der
      Länderliste, sonst der deutsche Text mit der Zahl des Landes und dem Land am Ende. */
@@ -311,7 +328,7 @@ export const VergleichsSeite = ({
   /* Ist jeder Anbieter ohne rotes Zins-Merkmal gerankt, steht die Liste in der Reihenfolge der
      Rangfolge und jede Spalte trägt ihren Platz. Sonst bleibt es alphabetisch. */
   const rang =
-    kategorie && finanzMax ? rangfolge(anbieter, kategorie, { finanzMax, anteilN: beispiel ? undefined : eigeneListe?.anteilN }) : null;
+    kategorie && finanzMax ? rangfolge(anbieter, kategorie, { finanzMax, anteilN: beispiel ? undefined : eigeneListe?.anteilN, liste: rangListe }) : null;
   /* DACH1: Länderlisten mit fester Rangfolge (`reihenfolge` in src/data/land/). Platz und Nummer 1 kommen aus
      `festeOrdnung`, die Note nur, wenn sie in dieser Reihenfolge absteigt. */
   const fest =
@@ -323,7 +340,7 @@ export const VergleichsSeite = ({
       ? null
       : (anbieter.find((a) => a.id === fest.siegerId) ?? null)
     : kategorie && finanzMax && !ohneNummerEins
-      ? siegerDerSeite(anbieter, kategorie, finanzMax)
+      ? siegerDerSeite(anbieter, kategorie, finanzMax, rangListe)
       : null;
   const platz = fest
     ? fest.platz
@@ -333,6 +350,7 @@ export const VergleichsSeite = ({
   const noteVon =
     rang && (!fest || fest.noteZeigen) ? new Map(rang.gerankt.map((b) => [b.anbieter.id, b.note])) : null;
   const nummerEinsText = auszeichnungen?.nummerEins ?? "Unsere Nummer 1";
+  const ratgeber = land === "de" ? ratgeberDe : beispiel ? undefined : beschreibungLand(land, pfad, sieger, nummerEinsText);
   const meisteHalalId =
     auszeichnungen?.meisteHalal && platz ? meisteHalalVon(anbieter, zeilen, new Set(platz.keys()), sieger?.id) : null;
   const zweiter = auszeichnungen?.zweiNummerEins && meisteHalalId ? (anbieter.find((a) => a.id === meisteHalalId) ?? null) : null;
@@ -368,13 +386,28 @@ export const VergleichsSeite = ({
     return { ...a, werte };
   };
   const siegerAnzeige = sieger ? zeige(sieger) : null;
+  /* Ein Platz je Haus: Häuser in der Reihenfolge ihres besten Tarifs, die Plätze zählen die Häuser. */
+  const gruppen = einPlatzJeHaus ? nachHaus(sortiert) : null;
+  const hauptListe = gruppen ? gruppen.map((g) => g.haupt) : sortiert;
+  const platzJe = (a: RohAnbieter, i: number): number | undefined =>
+    gruppen ? i + 1 : (platz?.get(a.id) ?? (a.id === sieger?.id ? 1 : undefined));
+  const weitereJe = new Map(
+    (gruppen ?? []).map((g) => [
+      g.haupt.id,
+      g.weitere.map((w) => ({
+        id: w.id,
+        produkt: w.produkt,
+        preis: typeof w.werte.kontofuehrung === "string" ? `${w.werte.kontofuehrung} im Monat` : "",
+      })),
+    ]),
+  );
   const spaltenLive = baueSpalten(
-    sortiert.map((a) => {
+    hauptListe.map((a, i) => {
       /* Der Platz steht als Zahl im Reiter, nicht mehr als Etikett „Platz n“ (Finanzfluss, Elias CV17F). */
       const mitNote = {
         ...zeige(a),
         note: a.note ?? noteVon?.get(a.id) ?? null,
-        platz: platz?.get(a.id) ?? (a.id === sieger?.id ? 1 : undefined),
+        platz: platzJe(a, i),
       };
       return a.id === sieger?.id
         ? { ...mitNote, etikett: { text: nummerEinsText, ton: "empfehlung" as const } }
@@ -384,7 +417,7 @@ export const VergleichsSeite = ({
     }),
     zeilen,
     kategorie,
-  );
+  ).map((sp) => ({ ...sp, weitere: weitereJe.get(sp.id) ?? [] }));
 
   /* Ansicht A3: alle Angebote der Datendatei, versteckte grau an ihrer Stelle, oben die Zerlegung der Note. */
   const ansicht =
@@ -414,16 +447,16 @@ export const VergleichsSeite = ({
   return (
     <main className="bg-background">
       <Seo
-        title={landSeite ? `${seoTitel} (${landSeite.seoZusatz})` : seoTitel}
+        title={seoTitelAnzeige}
         description={seoBeschreibung}
         path={seoPfad}
         noindex={beispiel}
         alternates={alternates}
         locale={LAENDER[land].hreflang.replace("-", "_")}
         jsonLd={vergleichJsonLd({
-          titel: seoTitel,
+          titel: eigenerSeoTitel ?? seoTitel,
           beschreibung: seoBeschreibung,
-          headline: schemaHeadline,
+          headline: eigenerSeoTitel ? (eigeneListe?.titel ?? schemaHeadline) : schemaHeadline,
           path: seoPfad,
           faq,
           stand: seitenStand,
@@ -446,6 +479,8 @@ export const VergleichsSeite = ({
           ) : (
             <VergleichsBrotkrumen titel={brotkrumen} />
           )}
+          {/* VG21: Besucher in einer Länderfassung sehen, welche Fassung da ist, und kommen mit einem Tipp zu Deutschland. */}
+          <LandZeile land={land} className="mt-2" />
           {beispiel && (
             <p className="mt-3 rounded-lg border border-warning/50 bg-warning/10 px-4 py-2 text-[14px] text-foreground">
               Nur Entwicklung: erfundene Beispieldaten, nicht live.
@@ -477,8 +512,6 @@ export const VergleichsSeite = ({
               </p>
             </div>
           </header>
-
-          {vorneweg && <div className="mt-5 max-w-3xl">{vorneweg}</div>}
 
           <div
             className={`${NACH_LISTE} mt-10 max-w-3xl space-y-3 text-[17px] leading-[26px] text-foreground/90 lg:order-none lg:mt-4 lg:text-[16px] lg:leading-[25px]`}
@@ -515,7 +548,7 @@ export const VergleichsSeite = ({
               aktiv={aktiv}
               umschalten={umschalten}
               zuruecksetzen={() => setAktiv([])}
-              anzahl={gefiltert.length}
+              anzahl={hauptListe.length}
             />
           </div>
         )}
@@ -526,7 +559,7 @@ export const VergleichsSeite = ({
             kopfOhneKasten
               ? "xl:mt-[78px] xl:grid xl:grid-cols-2 xl:gap-3"
               : kopfFF
-                ? "xl:mt-[118px] xl:grid xl:grid-cols-[1fr_1fr_252px] xl:gap-3"
+                ? "xl:mt-[44px] xl:grid xl:grid-cols-[1fr_1fr_252px] xl:gap-3"
                 : ""
           }`}
         >
@@ -645,11 +678,8 @@ export const VergleichsSeite = ({
           </p>
         ) : (
           <>
-            {sortiertNach && !sortiertUnten && (
-              <p className={`${BREIT} mt-5 text-[14px] leading-snug text-muted-foreground lg:mt-8`}>
-                {sortiertNach}
-              </p>
-            )}
+            {/* VG22-04 (Elias 02.12.2026): kein grauer Satz mehr über der Liste („alles das alles raus“, „das Graue weg“).
+                Wie die Reihenfolge entsteht, steht weiter in den Fragen der Seite und auf der Methodik-Seite (UWG § 5b Abs. 2). */}
             {ansicht && (
               <p className={`${BREIT} mt-4 rounded-lg border border-warning/50 bg-warning/10 px-4 py-2 text-[14px] text-foreground`}>
                 Lokale Ansicht, nicht live: {ansicht.filter((e) => e.grau).length} graue Angebote stehen heute nicht auf der Seite, gelb
@@ -659,10 +689,10 @@ export const VergleichsSeite = ({
             {/* Laptop: gedrehte Tabelle. Handy: Karten. Mit `giro` steht der Satz zur Reihenfolge am Handy unter den
                 Karten, am Laptop weiter über der Tabelle (`order`, ein Satz, kein Doppel). */}
             <div className={sortiertUnten ? `${BREIT} flex flex-col` : "contents"}>
-            <div className={`${BREIT} ${sortiertNach ? "mt-3" : "mt-6"} hidden lg:block`}>
-              <VergleichsTabelle zeilen={tabellenZeilen} spalten={spalten} stil={stil} kontoLabel={depot ? "Depot" : "Konto"} />
+            <div className={`${BREIT} mt-6 hidden lg:block`}>
+              <VergleichsTabelle zeilen={tabellenZeilen} spalten={spalten} stil={stil || tabelleWieDepot} />
             </div>
-            <div className={`${BREIT} ${sortiertNach && !sortiertUnten ? "mt-3" : "mt-4"} lg:hidden`}>
+            <div className={`${BREIT} mt-4 lg:hidden`}>
               {/* Der Kasten "Unsere Nummer 1" steht auf dem Handy direkt darüber, die Karte wäre doppelt. Beim Doppel-Kasten beide. */}
               <VergleichsKarten
                 zeilen={zeilen}
@@ -673,9 +703,6 @@ export const VergleichsSeite = ({
                 depot={depot}
               />
             </div>
-            {sortiertUnten && (
-              <p className="mt-4 text-[14px] leading-snug text-muted-foreground lg:order-first lg:mb-0 lg:mt-8">{sortiertNach}</p>
-            )}
             </div>
           </>
         )}
@@ -683,7 +710,8 @@ export const VergleichsSeite = ({
         <p className={`${BREIT} mt-6 text-[13px] text-muted-foreground`}>
           {quellenHinweis}
         </p>
-        <p className={`${BREIT} mt-2 text-[13px] text-muted-foreground`}>
+        {/* Depot-Vergleich (flatex, financeAds 30.11.2026): Hinweise mindestens so groß wie der Text darum (16 px, Textfarbe). */}
+        <p className={`${BREIT} mt-2 ${depot ? "text-[16px] leading-snug text-foreground" : "text-[13px] text-muted-foreground"}`}>
           * Mit Stern markierte Links sind Werbe- oder Affiliate-Links. Wenn du
           darüber ein Produkt abschließt, erhalte ich eine Provision. Für dich
           entstehen dadurch keine Mehrkosten.{" "}
@@ -697,6 +725,10 @@ export const VergleichsSeite = ({
             </>
           )}
         </p>
+
+        {/* CCD II (gilt seit 20.11.2026, financeAds, DKB, norisbank, Deutsche Bank, Postbank): Wo der Dispo eines Partner-Kontos genannt wird und
+            daneben ein Partnerknopf steht (Girokonto, Geschäftskonto, auch Länderseiten), der Warnhinweis in Textgröße. */}
+        {(kategorie === "girokonto" || kategorie === "geschaeftskonto") && <KreditWarnung className={`${BREIT} mt-3`} />}
 
         {zusatz && <div className={`${AM_ENDE} ${BREIT}`}>{zusatz}</div>}
 
@@ -741,7 +773,7 @@ export const VergleichsSeite = ({
         <WeitereVergleiche pfad={pfad} land={land} className={`${AM_ENDE} ${BREIT}`} />
 
         <p
-          className={`${AM_ENDE} ${BREIT} mt-12 text-[13px] leading-relaxed text-muted-foreground`}
+          className={`${AM_ENDE} ${BREIT} mt-12 leading-relaxed ${depot ? "text-[16px] text-foreground" : "text-[13px] text-muted-foreground"}`}
         >
           {schluss}
         </p>

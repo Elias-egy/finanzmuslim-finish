@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
+import { LandKnopf } from "@/components/land/LandKnopf";
 import { ArrowRight, Check, Timer } from "lucide-react";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import { depotAnzeige } from "@/data/anzeige/depot";
+import { FLATEX_RISIKO, istFlatexDepot } from "@/data/flatexHinweise";
 import { depotNummerEinsZiel } from "@/lib/depotNummerEins";
 import CheckEinstieg from "@/components/CheckEinstieg";
 import type { Fassung } from "@/lib/abTest";
@@ -144,6 +146,12 @@ const AktienAufruf = ({ link, fassung = "a" }: Props) => (
             >
               Depot eröffnen*
             </Link>
+            {/* flatex (financeAds, 30.11.2026): an jedem Knopf der Risikohinweis in Textgröße. */}
+            {istFlatexDepot(d.id) && (
+              <p className="mt-2 text-center text-[17px] leading-snug text-foreground" data-flatex-risiko>
+                {FLATEX_RISIKO}
+              </p>
+            )}
           </li>
         ))}
       </ul>
@@ -158,6 +166,8 @@ const AktienAufruf = ({ link, fassung = "a" }: Props) => (
         Alle Depots im Vergleich
         <ArrowRight className="h-4 w-4" aria-hidden />
       </Link>
+      {/* VG21: Besucher aus Österreich bekommen zusätzlich den Knopf zum Vergleich ihres Landes (Plan Schritt 8a). */}
+      <LandKnopf kategorie="depot" className="mt-3 w-full" />
     </div>
     )}
 

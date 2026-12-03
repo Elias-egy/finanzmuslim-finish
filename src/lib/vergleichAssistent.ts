@@ -1,5 +1,5 @@
 import type { RohAnbieter } from "@/data/vergleichHelfer";
-import { ANTEIL_N, BASIS, depotGleichstand, depotHalal, LINK_VORRANG, rangfolge, spitzenRang, vorrang, type Bewertet, type RangKategorie } from "@/lib/rangfolge";
+import { ANTEIL_N, BASIS, depotGleichstand, depotHalal, LINK_VORRANG, PLATZ_ZWEI_MIT_LINK, platzZweiTauglich, rangfolge, spitzenRang, vorrang, type Bewertet, type RangKategorie, type RangListe } from "@/lib/rangfolge";
 import { finanzNote } from "@/lib/vergleichLeser";
 
 export { ANTEIL_N, BASIS, finanzNote };
@@ -180,8 +180,10 @@ export const werteAus = (
   auswahl: Auswahl,
   /** Häuser mit laufender Anfrage, für den Grund in "noch nicht geprüft". */
   offeneAnfragen?: ReadonlySet<string>,
+  /** Regel 18: Liste mit eigener fester Spitze (ETF-Sparplan). */
+  rangListe?: RangListe,
 ): Ergebnis => {
-  const r = rangfolge(liste, kategorie, { finanzMax, offeneAnfragen });
+  const r = rangfolge(liste, kategorie, { finanzMax, offeneAnfragen, liste: rangListe });
   const gewichte = [...auswahl.gewichte, ...(auswahl.prioritaet ? [auswahl.prioritaet.gewichte] : [])];
   const gewichtet = istZinsKategorie(kategorie) && gewichte.length > 0;
   /** Was der Besucher kaufen will. Leer heißt: alle 22 Anlagen, also der Halal-Teil der Rangfolge. */
@@ -239,7 +241,7 @@ export const werteAus = (
   }
 
   // Regel 13 der Rangfolge: feste Spitze im deutschen Depot, solange der Leser nichts gewählt hat (keine Priorität, kein Wunsch, keine Anlage, keine Gewichtung).
-  const spitze = (t: Treffer) => (auswahl.prioritaet || auswahl.wuensche.length > 0 || (auswahl.anlagen?.length ?? 0) > 0 || auswahl.gewichte.length > 0 ? -1 : spitzenRang(kategorie, t.anbieter.id));
+  const spitze = (t: Treffer) => (auswahl.prioritaet || auswahl.wuensche.length > 0 || (auswahl.anlagen?.length ?? 0) > 0 || auswahl.gewichte.length > 0 ? -1 : spitzenRang(kategorie, t.anbieter.id, rangListe));
   const nachSpitze = (p: Treffer, q: Treffer) => {
     const a = spitze(p);
     const b = spitze(q);
@@ -259,6 +261,12 @@ export const werteAus = (
   const mitLink = passt.findIndex((t) => !t.kredit && (!LINK_VORRANG.has(kategorie) || Boolean(t.anbieter.link)));
   const ersterFrei = auswahl.prioritaet?.nachHalal ? 0 : mitLink >= 0 ? mitLink : passt.findIndex((t) => !t.kredit);
   if (ersterFrei > 0) passt.unshift(...passt.splice(ersterFrei, 1));
+  // Regel 16 der Rangfolge (Elias, 01.12.2026): Platz 2 hat wie Platz 1 einen Link, solange der Leser nichts gewählt hat. Mit Antworten entscheiden seine Wünsche.
+  const ohneWahl = !auswahl.prioritaet && auswahl.wuensche.length === 0 && (auswahl.anlagen?.length ?? 0) === 0 && auswahl.gewichte.length === 0;
+  if (ohneWahl && PLATZ_ZWEI_MIT_LINK.has(kategorie) && passt.length > 2 && passt[0].anbieter.link && !passt[1].anbieter.link) {
+    const zweiter = passt.findIndex((t, i) => i > 1 && !t.kredit && platzZweiTauglich(kategorie, t.anbieter));
+    if (zweiter > 1) passt.splice(1, 0, ...passt.splice(zweiter, 1));
+  }
   ungeprueft.sort((p, q) => p.ungeprueft.length - q.ungeprueft.length || position.get(p.anbieter.id)! - position.get(q.anbieter.id)!);
 
   return { passt, ungeprueft, raus };
@@ -273,8 +281,9 @@ export const siegerDerSeite = (
   liste: readonly RohAnbieter[],
   kategorie: RangKategorie,
   finanzMax: Record<string, number>,
+  rangListe?: RangListe,
 ): RohAnbieter | null =>
-  werteAus(liste, kategorie, finanzMax, { wuensche: [], gewichte: [] }).passt.find((t) => !t.kredit)?.anbieter ?? null;
+  werteAus(liste, kategorie, finanzMax, { wuensche: [], gewichte: [] }, undefined, rangListe).passt.find((t) => !t.kredit)?.anbieter ?? null;
 
 /**
  * `?vorhaben=anlegen,konto` von der Danke-Seite der Opt-in-Strecke: nur bekannte Werte,

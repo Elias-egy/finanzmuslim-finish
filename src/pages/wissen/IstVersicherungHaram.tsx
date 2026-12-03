@@ -880,7 +880,7 @@ const IstVersicherungHaram = () => {
                 </section>
 
                 {/* Elias SEO63: an dieser Stelle die Girokonten statt „Ein Schutz, der dir gehört“ */}
-                <AnbieterKasten titel="Girokonten für Muslime" anbieter={GIROS} />
+                <AnbieterKasten titel="Girokonten für Muslime" anbieter={GIROS} kreditWarnung />
 
                 <section className="mt-14">
                   <Ueber id="beigabe" />

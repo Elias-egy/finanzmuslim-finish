@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { VergleichsSeite } from "@/components/vergleich/VergleichsSeite";
 import { DEPOT_ZEILEN, DEPOT_FINANZ_MAX } from "@/data/brokerVergleich";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
-import { ReihenfolgeGeaendert } from "@/components/vergleich/VergleichsBausteine";
 import { juengsterStand } from "@/lib/juengsterStand";
 import { etfSparplanDepots } from "@/data/abgeleiteteVergleiche";
 import type { VergleichsZeile } from "@/components/vergleich/vergleichTypen";
@@ -19,7 +18,7 @@ import { UPDATE_MONAT } from "@/data/vergleichUpdate";
  */
 
 
-const ReihenfolgeSatz = ({ was }: { was?: "Depot" | "Girokonto" }) => (
+const ReihenfolgeSatz = ({ was }: { was?: "Depot" | "Girokonto" | "Sparplan" }) => (
   <>
     {sortiertSatz(was)}{" "}
     <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
@@ -43,7 +42,7 @@ const WAS_IST_SPARPLAN =
   "Du legst fest, wie viel jeden Monat automatisch in einen ETF fließt, zum Beispiel 50 €. Das Depot kauft dann von selbst. So baust du Vermögen auf, ohne jeden Monat daran zu denken.";
 
 /** Platz 1 aus derselben Ordnung wie die Liste oben, nie von Hand. */
-const SPARPLAN_SIEGER = siegerDerSeite(etfSparplanDepots, "depot", DEPOT_FINANZ_MAX);
+const SPARPLAN_SIEGER = siegerDerSeite(etfSparplanDepots, "depot", DEPOT_FINANZ_MAX, "etf-sparplan");
 
 /* ------------------------------------------------------------------------------------------------------------------------------------
  * H9 (01.12.2026), Elias VG19-01: „guck auch nochmal den Blogbeitrag darunter von Finanzfluss an … Da gibt es auch da ist so viel“. Neue Abschnitte:
@@ -287,7 +286,7 @@ const SPARPLAN_FAQ = [
     antwort:
       "In dieser Liste nichts für die Ausführung, ganz oder bei den großen Fondsgesellschaften. Dazu kommen die laufenden Kosten des ETFs selbst. Die stehen bei jeder Anlage in unserem Halal-Anlagen-Vergleich.",
   },
-  { frage: "Wie entsteht die Reihenfolge?", antwort: reihenfolgeAntwort("Depot") },
+  { frage: "Wie entsteht die Reihenfolge?", antwort: reihenfolgeAntwort("Sparplan") },
 ];
 
 const SPARPLAN_KRITERIEN = [
@@ -308,17 +307,18 @@ export const VergleichEtfSparplan = () => (
     seoText={`ETF Sparplan Vergleich 2026 für Muslime: ${etfSparplanDepots.length} Depots mit kostenlosem Sparplan, in denen du Halal-ETFs ohne Zinsen kaufen kannst, schon ab 1 € Sparrate im Monat.`}
     einheit="Depots"
     einleitung={
-      <>
-        <p>Jeden Monat ein fester Betrag, automatisch angelegt: So bauen die meisten ihr Vermögen auf.</p>
-        <p>Hier stehen nur Depots, in denen der ETF-Sparplan nichts kostet und du Halal-ETFs kaufen kannst. Ohne Zinsen nutzbar.</p>
-      </>
+      <p>
+        Jeden Monat ein fester Betrag, automatisch angelegt: So bauen die meisten ihr Vermögen auf. Ich habe{" "}
+        {etfSparplanDepots.length} Depots verglichen, in denen der ETF-Sparplan nichts kostet, du Halal-ETFs kaufen kannst
+        und dein Geld ohne Zinsen liegt.
+      </p>
     }
     depot
-    vorneweg={<ReihenfolgeGeaendert />}
     zeilen={mitVorn(DEPOT_ZEILEN, ["halalEtfsFonds", "etfSparplanKosten", "sparrate"])}
     anbieter={etfSparplanDepots}
-    sortiertNach={<ReihenfolgeSatz was="Depot" />}
+    sortiertNach={<ReihenfolgeSatz was="Sparplan" />}
     kategorie="depot"
+    rangListe="etf-sparplan"
     finanzMax={DEPOT_FINANZ_MAX}
     filter={[]}
     stand={juengsterStand(etfSparplanDepots, "14.09.2026")}

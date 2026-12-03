@@ -1,5 +1,7 @@
 import { Check, Minus, TriangleAlert } from "lucide-react";
 import { Kachel, Wert, euro } from "./GiroKarten";
+import { FussnoteZeile } from "./VergleichsBausteine";
+import { flatexWertHinweis } from "@/data/flatexHinweise";
 
 /**
  * Kacheln der Depot-Karten am Handy, gleiche Bauart wie die Girokonto-Karten (Elias 15.11.2026: „Mach das auch beim
@@ -14,6 +16,8 @@ export type DepotWerte = {
   depotgebuehr: string | null | undefined;
   /** Kurzform, falls vorhanden („ab 9,90€“). */
   orderkosten: string | null | undefined;
+  /** Kennung des Angebots: flatex bekommt unter der Depotgebühr die Pflichtfußnote (`src/data/flatexHinweise.ts`). */
+  anbieterId?: string;
 };
 
 /** Die Zeile mit dem Haken: nur, was die Zins-Ampel des Depots belegt, wie die Zeile „Ohne Zinsen nutzbar“ der Tabelle. */
@@ -49,7 +53,14 @@ export const DepotInhalt = ({ w }: { w: DepotWerte }) => {
           <WertText text={w.halalSukuk} />
         </Kachel>
         <Kachel label="Depotgebühr (Jahr)">
-          <WertText text={w.depotgebuehr} />
+          {flatexWertHinweis(w.anbieterId, "depotgebuehr") && w.depotgebuehr ? (
+            <span className="flex flex-col">
+              <WertText text={w.depotgebuehr} />
+              <FussnoteZeile text={flatexWertHinweis(w.anbieterId, "depotgebuehr")!} />
+            </span>
+          ) : (
+            <WertText text={w.depotgebuehr} />
+          )}
         </Kachel>
         <Kachel label="Kosten pro Order">
           <WertText text={w.orderkosten} />

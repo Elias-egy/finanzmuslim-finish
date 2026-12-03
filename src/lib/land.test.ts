@@ -8,7 +8,8 @@ import {
   landCookieText,
   landPfad,
   ohneLandPraefix,
-  zielLand,
+  besucherLand,
+  landAusAbfrage,
 } from "./land";
 
 describe("Länderadressen (DACH1)", () => {
@@ -71,27 +72,44 @@ describe("Roboter nie umleiten (DACH1)", () => {
   });
 });
 
-describe("Umstellung entscheiden (DACH1)", () => {
-  const offen = () => true;
-  const basis = { aktuell: "de" as const, gemerkt: null, erkannt: "at" as const, robot: false, schonGeprueft: false, verfuegbar: offen };
+describe("Besucherland (VG21)", () => {
+  const SAFARI = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit Safari/604.1";
+  const basis = { suche: "", cookie: "", sprachen: ["de-DE"], zeitzone: "Europe/Berlin", userAgent: SAFARI, hatFreigegebenes: (l: string) => l !== "ch" };
+  const land = (o: Partial<typeof basis> & { webdriver?: boolean } = {}) => besucherLand({ ...basis, ...o } as Parameters<typeof besucherLand>[0]);
 
-  it("stellt Besucher aus Österreich um", () => {
-    expect(zielLand(basis)).toBe("at");
+  it.each([
+    ["Wien, deutsche Sprache", { zeitzone: "Europe/Vienna" }, "at"],
+    ["Berlin", {}, "de"],
+    ["de-AT in Berliner Zeitzone", { sprachen: ["de-AT"] }, "at"],
+    ["Zürich, Schweiz ist Entwurf", { zeitzone: "Europe/Zurich" }, "de"],
+    ["de-CH, Schweiz ist Entwurf", { sprachen: ["de-CH"] }, "de"],
+    ["keine Angabe", { zeitzone: null, sprachen: [] }, "de"],
+  ])("%s", (_name, o, erwartet) => {
+    expect(land(o as never)).toBe(erwartet);
   });
-  it("lässt eine gemerkte Wahl vor der Erkennung gelten, auch Deutschland", () => {
-    expect(zielLand({ ...basis, gemerkt: "de" })).toBeNull();
-    expect(zielLand({ ...basis, gemerkt: "ch", erkannt: "at" })).toBe("ch");
+
+  it("?land= geht vor Cookie und Zeichen, Cookie vor den Zeichen", () => {
+    expect(land({ suche: "?land=de", zeitzone: "Europe/Vienna", cookie: "fm_land=at" })).toBe("de");
+    expect(land({ suche: "?land=at" })).toBe("at");
+    expect(land({ cookie: "fm_land=de", zeitzone: "Europe/Vienna" })).toBe("de");
+    expect(land({ cookie: "fm_land=at" })).toBe("at");
+    expect(land({ suche: "?land=xx", zeitzone: "Europe/Vienna" })).toBe("at");
   });
-  it("eine gemerkte Wahl gilt auch in einer schon geprüften Sitzung (Prüfung M-4), nie für Roboter", () => {
-    expect(zielLand({ ...basis, gemerkt: "at", erkannt: "de", schonGeprueft: true })).toBe("at");
-    expect(zielLand({ ...basis, gemerkt: "de", schonGeprueft: true })).toBeNull();
-    expect(zielLand({ ...basis, gemerkt: "at", robot: true })).toBeNull();
-    expect(zielLand({ ...basis, gemerkt: "at", verfuegbar: () => false })).toBeNull();
+
+  it("die Schweiz bleibt still, auch mit Cookie oder ?land=ch, solange kein Vergleich fertig ist", () => {
+    expect(land({ cookie: "fm_land=ch" })).toBe("de");
+    expect(land({ suche: "?land=ch" })).toBe("de");
+    expect(besucherLand({ ...basis, suche: "?land=ch", hatFreigegebenes: () => true })).toBe("ch");
   });
-  it("stellt nie um: Roboter, schon geprüfte Sitzung, Länderseite, Version ohne Liste", () => {
-    expect(zielLand({ ...basis, robot: true })).toBeNull();
-    expect(zielLand({ ...basis, schonGeprueft: true })).toBeNull();
-    expect(zielLand({ ...basis, aktuell: "at" as never })).toBeNull();
-    expect(zielLand({ ...basis, verfuegbar: () => false })).toBeNull();
+
+  it("Roboter sehen immer Deutschland", () => {
+    expect(land({ userAgent: "Mozilla/5.0 (compatible; Googlebot/2.1)", zeitzone: "Europe/Vienna", cookie: "fm_land=at" })).toBe("de");
+    expect(land({ zeitzone: "Europe/Vienna", webdriver: true })).toBe("de");
+  });
+
+  it("liest ?land= nur mit gültigem Wert", () => {
+    expect(landAusAbfrage("?a=1&land=at")).toBe("at");
+    expect(landAusAbfrage("?land=")).toBeNull();
+    expect(landAusAbfrage("")).toBeNull();
   });
 });

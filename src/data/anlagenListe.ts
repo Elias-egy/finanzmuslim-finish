@@ -46,7 +46,7 @@ const BEKANNT = [
   { id: "comdirect-depot", name: "comdirect", domain: "comdirect.de" },
   { id: "consorsbank-depot", name: "Consorsbank", domain: "consorsbank.de" },
   { id: "flatex-depot", name: "flatex", domain: "flatex.de" },
-  { id: "finanzen-net-zero-depot", name: "finanzen.net zero", domain: "finanzen.net" },
+  { id: "finanzen-net-zero-depot", name: "Finanzen invest", domain: "finanzen.net" },
 ];
 const topRang = (id: string) => {
   const i = TOP3.findIndex((t) => t.id === id);

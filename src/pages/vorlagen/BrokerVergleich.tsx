@@ -7,6 +7,7 @@ import { ANBIETER_LOGOS } from "@/data/anbieterLogos";
 import eliasAutor from "@/assets/elias-autor.webp";
 import { BROKER_HONORABLE, BROKER_SRC, BROKER_TOP3, brokerLink, type BrokerKarte } from "@/data/brokerFreebie";
 import { ereignis } from "@/lib/messung";
+import { FLATEX_RISIKO, FLATEX_VERWAHR } from "@/data/flatexHinweise";
 import { useEffect, useRef } from "react";
 
 /**
@@ -131,6 +132,10 @@ const BrokerVergleich = () => {
                 </tbody>
               </table>
             </div>
+            {/* flatex (financeAds, 30.11.2026): Fußnote zur Depotgebühr 0 €, lesbar in Textgröße. */}
+            <p className="mt-3 text-[15px] leading-snug text-foreground" data-flatex-fussnote>
+              Depotgebühr bei flatex: {FLATEX_VERWAHR}.
+            </p>
           </section>
 
           {/* 3. Zwei Regeln */}
@@ -159,6 +164,8 @@ const BrokerVergleich = () => {
                     Bei {k.name} eröffnen*
                     <ArrowRight className="h-5 w-5" aria-hidden />
                   </a>
+                  {/* flatex (financeAds, 30.11.2026): an jedem Knopf der Risikohinweis in Textgröße. */}
+                  {k.out === "flatex" && <p className="mt-2 text-[16px] leading-snug text-foreground" data-flatex-risiko>{FLATEX_RISIKO}</p>}
                 </li>
               ))}
             </ul>

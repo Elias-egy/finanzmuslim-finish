@@ -14,7 +14,9 @@ import {
 } from "./VergleichsBausteine";
 import { hatEinzelheiten, type VergleichsSpalte, type VergleichsZeile } from "./vergleichTypen";
 import { istMindestens } from "@/lib/platzAnsicht";
+import { flatexWertHinweis } from "@/data/flatexHinweise";
 import { stilVon } from "./karteStil";
+import { WeitereTarife } from "./WeitereTarife";
 
 /** Ansicht A3 (nur Localhost, `?ansicht=a3`): Farbe einer Zelle „So entsteht der Platz“. */
 export const platzTon: Record<string, string> = {
@@ -75,13 +77,10 @@ export const VergleichsTabelle = ({
   zeilen,
   spalten,
   stil = false,
-  kontoLabel = "Konto",
 }: {
   zeilen: VergleichsZeile[];
   spalten: VergleichsSpalte[];
-  /** Nur mit `stil`: Name der Zeile unter den Logos (Finanzfluss „Konto“, beim Depot „Depot“). */
-  kontoLabel?: string;
-  /** Girokonto und Depot (Elias 15.11.2026): Spaltenköpfe und Tönung in den hellen Tönen der Karten (`karteStil.ts`), Platz 1 blau, Bonus orange. */
+  /** Girokonto, Depot und Edelmetalle (Elias 15.11.2026, VG21-03 02.12.2026): Spaltenköpfe und Tönung in den hellen Tönen der Karten (`karteStil.ts`), Platz 1 blau, Bonus orange. */
   stil?: boolean;
 }) => {
   const schieber = useRef<HTMLDivElement>(null);
@@ -172,16 +171,22 @@ export const VergleichsTabelle = ({
     "sticky left-0 z-20 flex min-h-[60px] items-center border-b border-r border-border bg-card px-3 py-2 text-[13px] text-foreground";
   const angebot = (s: VergleichsSpalte) => (
     <div className="w-full">
-      <AngebotsKnopf link={s.link} abgeraten={s.abgeraten} />
+      <AngebotsKnopf link={s.link} abgeraten={s.abgeraten} inTabelle />
       {!s.abgeraten && <BonusSchild anbieterId={s.id} />}
     </div>
   );
 
   let letzteGruppe = "";
   /* Reihenfolge der Zeilen: mit `stil` wie Finanzfluss erst Angebot, dann Bewertung, dann die Kriterien. */
-  const reihen: Array<VergleichsZeile | "bewertung"> = stil
-    ? [...zeilen.filter((z) => z.key === "__angebot"), "bewertung", ...zeilen.filter((z) => z.key !== "__angebot")]
-    : ["bewertung", ...zeilen];
+  const mitWeiteren = spalten.some((s) => (s.weitere?.length ?? 0) > 0);
+  const reihen: Array<VergleichsZeile | "bewertung" | "weitere"> = stil
+    ? [
+        ...zeilen.filter((z) => z.key === "__angebot"),
+        "bewertung",
+        ...(mitWeiteren ? (["weitere"] as const) : []),
+        ...zeilen.filter((z) => z.key !== "__angebot"),
+      ]
+    : ["bewertung", ...(mitWeiteren ? (["weitere"] as const) : []), ...zeilen];
 
   return (
     <div className="relative">
@@ -262,38 +267,18 @@ export const VergleichsTabelle = ({
                       )}
                       <div className="flex flex-1 flex-col items-center justify-center gap-1.5 px-3 pb-2.5 pt-1.5">
                         <AnbieterLogo name={s.anbieter} domain={s.domain} gross />
-                        {/* Der Name klebt mit: nach zehn Zeilen sagt ein Symbol allein nicht mehr, wessen Zahl man liest.
-                            Mit `stil` steht er wie bei Finanzfluss in der eigenen Zeile „Konto“ darunter. */}
-                        {!stil && (
-                          <p className="w-full truncate text-center text-[13px] leading-snug" title={`${s.anbieter} ${s.produkt}`}>
+                        {/* Logo und Name in einer Zelle (Elias VG21-03, 02.12.2026: „Dieses Anbieter, dann kommt das Logo und dann direkt Smart Broker“,
+                            Maß war die erste Spalte im Gold-Vergleich). Der Name klebt mit: nach zehn Zeilen sagt ein Symbol allein nicht mehr, wessen Zahl man liest. */}
+                        <p className="w-full text-center text-[13px] leading-snug" title={`${s.anbieter} ${s.produkt}`}>
+                          <span className="line-clamp-2">
                             <AnbieterName spalte={s} />
-                          </p>
-                        )}
+                          </span>
+                        </p>
                       </div>
                     </div>
                   </div>
                 );
               })}
-              {stil && (
-                /* Zeile „Konto“ wie bei Finanzfluss: der Produktname blau und klickbar, klebt mit dem Kopf. */
-                <>
-                  <div className="sticky left-0 z-10 flex items-center border-r border-t border-border bg-card px-3 py-2 text-[14px] font-semibold text-foreground">
-                    {kontoLabel}
-                  </div>
-                  {spalten.map((s) => (
-                    <div key={`konto-${s.id}`} className="border-r border-t border-border bg-card last:border-r-0">
-                      <p
-                        className={`flex h-full min-h-[52px] items-center justify-center px-3 py-2 text-center text-[14px] leading-snug ${grund(s)}`}
-                        title={`${s.anbieter} ${s.produkt}`}
-                      >
-                        <span className="line-clamp-2">
-                          <AnbieterName spalte={s} />
-                        </span>
-                      </p>
-                    </div>
-                  ))}
-                </>
-              )}
             </div>
           </div>
           {stil && (
@@ -324,7 +309,17 @@ export const VergleichsTabelle = ({
 
         <div ref={schieber} onScroll={merkeStelle} className="overflow-x-auto" style={maske}>
           <div className="grid" style={raster}>
-            {reihen.map((r) => r === "bewertung" ? (
+            {reihen.map((r) => r === "weitere" ? (
+            /* Ein Platz je Haus (Elias VG21-03): die weiteren Tarife des Hauses klappen in der Zelle auf, mit Preis je Tarif. */
+            <div key="__weitere" className="contents">
+              <div className={kriterium}>Weitere Tarife</div>
+              {spalten.map((s) => (
+                <div key={`weitere-${s.id}`} className={`${zelle} !items-start border-r last:border-r-0 ${grund(s)}`}>
+                  <WeitereTarife spalte={s} />
+                </div>
+              ))}
+            </div>
+            ) : r === "bewertung" ? (
             /* Bewertung: Note mit Sternen, darunter Tarif und Produktdetails. Ohne Noten heißt die Zeile „Produkt“. */
             <div key="__bewertung" className="contents">
             <div className={kriterium}>{mitNote ? "Bewertung" : "Produkt"}</div>
@@ -400,7 +395,7 @@ export const VergleichsTabelle = ({
                   {spalten.map((s) => (
                     <div
                       key={`${z.key}-${s.id}`}
-                      className={`${zelle} border-r last:border-r-0 ${grund(s)} ${stil && z.key === "__angebot" ? "!items-start pt-3" : ""} ${
+                      className={`${zelle} border-r last:border-r-0 ${grund(s)} ${z.key === "__angebot" ? "!items-start pt-3" : ""} ${
                         z.gruppe === "platz" ? `text-[12px] ${s.grau ? "" : "bg-accent/40"}` : ""
                       } ${s.zerlegung && istMindestens(s.werte[z.key]?.text) ? "bg-warning/15 ring-1 ring-inset ring-warning/50" : ""}`}
                     >
@@ -415,7 +410,7 @@ export const VergleichsTabelle = ({
                       ) : z.key === "__angebot" ? (
                         angebot(s)
                       ) : (
-                        <ZellInhalt wert={s.werte[z.key]} art={z.art} teilsText={z.teilsText} />
+                        <ZellInhalt wert={s.werte[z.key]} art={z.art} teilsText={z.teilsText} zusatz={flatexWertHinweis(s.id, z.key)} />
                       )}
                     </div>
                   ))}
@@ -438,7 +433,7 @@ export const VergleichsTabelle = ({
               </div>
               {spalten.map((s) => (
                 <div key={`unten-${s.id}`} className="border-r border-border bg-card last:border-r-0">
-                  <div className={`flex h-full items-center px-3 py-2 ${grund(s)}`}>{angebot(s)}</div>
+                  <div className={`flex h-full items-start px-3 py-2 ${grund(s)}`}>{angebot(s)}</div>
                 </div>
               ))}
             </div>

@@ -35,6 +35,7 @@ import type { Kontopreis } from "@/data/kontopreise";
 import { brokerVergleich } from "@/data/brokerVergleich";
 import { depotWerte, type DepotWahl, type DepotWerte } from "@/data/depotSuche";
 import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
+import { FLATEX_RISIKO, FLATEX_VERWAHR } from "@/data/flatexHinweise";
 
 import {
   ANLAGE_SATZ,
@@ -315,7 +316,8 @@ const kontoErgebnis = (a: Antworten, quelle: CheckQuelle, fassung: Fassung): Kon
   };
 };
 
-const FLATEX_PFLICHT = "Bei flatex lehnst du bei der Eröffnung den Kreditrahmen ab.";
+/* flatex (financeAds, 30.11.2026): zu jeder 0-€-Depotgebühr die Fußnote, an jedem Knopf der Risikohinweis. Beides steht in der Zeile unter dem Knopf. */
+const FLATEX_PFLICHT = `Bei flatex lehnst du bei der Eröffnung den Kreditrahmen ab. Depotgebühr ${FLATEX.depotgebuehr}, ${FLATEX_VERWAHR}. ${FLATEX_RISIKO}`;
 
 /** „Übertrag ohne Gebühren“: flatex FAQ Depotübertrag „Unsererseits werden für die Übertragung keine Gebühren erhoben“, Smartbroker+ „Der Übertrag innerhalb Deutschlands ist komplett kostenfrei“ (brokerStart.ts, wechselUrl). */
 const WECHSEL_VORTEIL: Record<"fl" | "sb", string> = {
@@ -727,9 +729,15 @@ const QUELLE_KURZ: Record<CheckQuelle, string> = {
   guide: "gd",
   klartext: "kt",
 };
-export const CHECK_SRC = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt)(fl|sb|no|bb)[zx]?[ab]?$/;
+// VG21: „at“ steht für die Empfehlungen im Österreich-Match (src/data/landCheck.ts), ein Anbieter-Kürzel für alle; welcher Anbieter, sagt /out/<kurzname>.
+export const CHECK_SRC = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt)(fl|sb|no|bb|at)[zx]?[ab]?$/;
 export const checkSrc = (quelle: CheckQuelle, anbieter: Anbieter, fassung: Fassung = "a", zusatz?: "z" | "x"): string =>
   `fc${QUELLE_KURZ[quelle]}${anbieter.kurz}${zusatz ?? ""}${fassung}`;
+/** Kennung und Link im Österreich-Match: gleiche Form wie `checkSrc`, Anbieter-Kürzel „at“; der Kurzname ist ein Link aus der Österreich-Liste. */
+export const checkSrcLand = (quelle: CheckQuelle, fassung: Fassung = "a", zusatz?: "z" | "x"): string =>
+  `fc${QUELLE_KURZ[quelle]}at${zusatz ?? ""}${fassung}`;
+export const outLinkLand = (kurzname: string, quelle: CheckQuelle, fassung: Fassung = "a", zusatz?: "z" | "x"): string =>
+  `/out/${kurzname}?src=${checkSrcLand(quelle, fassung, zusatz)}`;
 export const outLink = (quelle: CheckQuelle, anbieter: Anbieter, fassung: Fassung = "a", zusatz?: "z" | "x"): string =>
   `/out/${anbieter.out}?src=${checkSrc(quelle, anbieter, fassung, zusatz)}`;
 

@@ -4,10 +4,9 @@ import { DEPOT_ZEILEN, DEPOT_FILTER, DEPOT_FINANZ_MAX, brokerVergleich } from "@
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { juengsterStand } from "@/lib/juengsterStand";
 import { DepotRatgeber } from "@/components/vergleich/DepotRatgeber";
-import { depotFragen, depotOhneZinsen, depotSparplanAb } from "@/data/depotRatgeber";
+import { depotFragen, depotOhneZinsen } from "@/data/depotRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
-import { ReihenfolgeGeaendert } from "@/components/vergleich/VergleichsBausteine";
 
 /* Seit 15.11.2026 eine Nummer 1 (Elias, RN3-07: „Flatex als einzige Nummer 1 benutzen ist gut. Smartbroker als Nummer 2.“).
    Der Doppel-Kasten „Unsere zwei Nummer 1“ (A11) ist abgelöst; `meisteHalal` bleibt, greift aber nur, wenn ein anderer als
@@ -24,10 +23,7 @@ const STAND = juengsterStand(depotAnzeige, "23.11.2026");
  * (Regelbuch seo-und-blog, Nie). Die Zahlen kommen aus den Daten. Title unter 60, Meta 150 bis 160 Zeichen (Test vergleichDepotKopf).
  */
 const SEO_TITEL = "Depot Vergleich 2026 für Muslime | finanzmuslim";
-const sparplanAb = depotSparplanAb();
-const SEO_TEXT = `Depot Vergleich 2026 für Muslime: ${depotAnzeige.length} Depots geprüft, ${depotOhneZinsen} davon ohne Zinsen nutzbar. Dazu Halal-ETFs, Sukuk, Gold, Kosten in Euro${
-  sparplanAb !== null ? ` und Sparplan ab ${String(sparplanAb).replace(".", ",")} €` : ""
-} im Blick.`;
+const SEO_TEXT = `Depot Vergleich 2026 für Muslime: ${depotAnzeige.length} Depots geprüft, ${depotOhneZinsen} ohne Zinsen nutzbar. Das Halal-Depot mit Halal-ETFs, Sukuk und Gold, Kosten in Euro direkt im Blick.`;
 
 const ReihenfolgeSatz = () => (
   <>
@@ -103,37 +99,22 @@ const VergleichDepot = () => (
   <VergleichsSeite
     pfad="/vergleich/depot"
     brotkrumen="Depot-Vergleich"
-    titel="Depot-Vergleich 2026"
+    titel="Depot Vergleich 2026"
     untertitel={`Das beste Depot für Muslime ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
-    schemaHeadline="Depot-Vergleich 2026"
+    schemaHeadline="Depot Vergleich 2026"
     auszeichnungen={AUSZEICHNUNGEN}
     seoText={SEO_TEXT}
     einheit="Depots"
     einleitung={
-      <>
-        <p>
-          Ein Depot verwahrt deine Aktien und ETFs. Ohne Depot geht beim Vermögensaufbau nichts.
-        </p>
-        <p>
-          Für Muslime entscheiden zwei Punkte, die in normalen Vergleichen fehlen: Liegt dein Geld
-          dort ohne Zinsen, und welche Halal-ETFs,{" "}
-          <Link to="/blog/sukuk" className="font-semibold text-primary hover:underline">
-            Sukuk
-          </Link>{" "}
-          (islamische Anleihen) und Edelmetalle kannst du dort kaufen?
-        </p>
-        <p>
-          Welche Halal ETFs es gibt und was sie gebracht haben, siehst du im Beitrag{" "}
-          <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
-            Beste Halal ETFs 2026
-          </Link>
-          .
-        </p>
-      </>
+      <p>
+        Ein Depot verwahrt deine Aktien und ETFs, ohne Depot geht beim Vermögensaufbau nichts. Ich habe{" "}
+        {depotAnzeige.length} Depots nach {DEPOT_ZEILEN.length - 1} Kriterien verglichen, vor allem nach dem, was in
+        normalen Vergleichen fehlt: ob dein Geld dort ohne Zinsen liegt und welche Halal-ETFs, Sukuk und Edelmetalle du
+        kaufen kannst.
+      </p>
     }
     depot
-    vorneweg={<ReihenfolgeGeaendert />}
     zeilen={DEPOT_ZEILEN}
     anbieter={depotAnzeige}
     ansichtAlle={brokerVergleich}

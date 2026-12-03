@@ -47,6 +47,22 @@ import {
   vorteile,
 } from "@/data/depotRatgeber";
 import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
+import type { RohAnbieter } from "@/data/vergleichHelfer";
+import { flatexWertHinweis } from "@/data/flatexHinweise";
+import { FussnoteZeile } from "./VergleichsBausteine";
+
+/** flatex (financeAds, 30.11.2026): unter „ohne Depotgebühr“ und „ETF-Sparplan 0 €“ die Pflichtzeile, bei allen anderen nur der Wert. */
+const mitFussnote = (anbieterId: string, key: string, wert: string) => {
+  const hinweis = wert === "–" ? undefined : flatexWertHinweis(anbieterId, key);
+  return hinweis ? (
+    <>
+      {wert}
+      <FussnoteZeile text={hinweis} />
+    </>
+  ) : (
+    wert
+  );
+};
 
 /* H9 (01.12.2026), Elias VG19-01: „guck auch nochmal den Blogbeitrag darunter von Finanzfluss an. Was ist ein Depot? Sowas. Da gibt es auch da ist
    so viel“. Neu nach Finanzfluss /vergleich/depot (9 H2, rund 2.050 Wörter, h7 Abschnitt 1): Was ist ein Depot?, Wie findest du das passende Depot?,
@@ -180,7 +196,7 @@ export const DepotRatgeber = ({
       <RH3 id="keine-derivate">Finger weg von Optionen und Futures</RH3>
       <RText>{DERIVATE}</RText>
 
-      <RH2 id="broker-vergleich">Broker-Vergleich: Welcher Broker passt zu Muslimen?</RH2>
+      <RH2 id="broker-vergleich">Broker Vergleich: welcher Broker passt zu Muslimen?</RH2>
       <RText>
         Hier stehen die {depotVorn.length} Depots vorn: was du dort kaufst, was du für null Zinsen tust und was es kostet. Eine
         Order ist ein Kauf oder Verkauf.
@@ -380,9 +396,9 @@ export const DepotRatgeber = ({
         kopf={["Depot", "Depotgebühr", "Order", "ETF-Sparplan"]}
         zeilen={depotVorn.map((a) => [
           a.name,
-          String(a.werte.depotgebuehr ?? "–"),
+          mitFussnote(a.id, "depotgebuehr", String(a.werte.depotgebuehr ?? "–")),
           kostenKurz(a.id, "orderkosten") ?? String(a.werte.orderkosten ?? "–"),
-          String(a.werte.etfSparplanKosten ?? "–"),
+          mitFussnote(a.id, "etfSparplanKosten", String(a.werte.etfSparplanKosten ?? "–")),
         ])}
       />
 

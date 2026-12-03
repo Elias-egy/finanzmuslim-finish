@@ -5,9 +5,11 @@ import CheckVerkaufsseite from "@/components/CheckVerkaufsseite";
 import CheckChat from "@/components/CheckChat";
 import BankSuche, { DepotSuche } from "@/components/BankSuche";
 import CheckErgebnis from "@/components/CheckErgebnis";
+import CheckErgebnisLand from "@/components/CheckErgebnisLand";
 import CheckLaden, { LADEN_VORHANG_MS } from "@/components/CheckLaden";
 import { ereignis } from "@/lib/messung";
 import { abFassung } from "@/lib/abTest";
+import { useBesucherLand } from "@/lib/useLand";
 import {
   AB_TEST,
   FRAGEN,
@@ -74,11 +76,30 @@ const HalalFinanzCheck = () => {
   const oben = useRef<HTMLDivElement>(null);
 
   const gestartet = params.get("schritt") === "fragen" || params.get("start") === "2" || Boolean(ZIEL_ZU_ART[params.get("ziel") ?? ""]);
-  const frageId = naechsteFrage(antworten, fassung);
-  const ergebnis = useMemo(() => ergebnisAus(antworten, quelle, fassung), [antworten, quelle, fassung]);
+  // VG21: Besucher aus Österreich bekommen den Match nur mit Anbietern für Wohnsitz in Österreich (src/data/landCheck.ts, wird erst
+  // dann geladen), ohne die Frage nach der Bank von heute. Deutsche und Roboter sehen den Check wie bisher.
+  const land = useBesucherLand();
+  const [landCheck, setLandCheck] = useState<typeof import("@/data/landCheck") | null>(null);
+  useEffect(() => {
+    if (land === "de") return;
+    let weg = false;
+    void import("@/data/landCheck").then((m) => {
+      if (!weg) setLandCheck(m);
+    });
+    return () => {
+      weg = true;
+    };
+  }, [land]);
+  const frageId = naechsteFrage(antworten, fassung, land);
+  const deErgebnis = useMemo(() => (land === "de" ? ergebnisAus(antworten, quelle, fassung) : null), [antworten, quelle, fassung, land]);
+  const landErgebnis = useMemo(
+    () => (land !== "de" && landCheck && naechsteFrage(antworten, fassung, land) === null ? landCheck.landErgebnis(antworten, quelle, fassung, land) : null),
+    [antworten, quelle, fassung, land, landCheck],
+  );
+  const ergebnis = deErgebnis ?? landErgebnis;
   const art = artVon(antworten);
   const nummer = verlauf.length + 1;
-  const gesamt = fragenGesamt(antworten, fassung);
+  const gesamt = fragenGesamt(antworten, fassung, land);
   // Ladescreen vor dem Ergebnis (Elias RN9-01, RN9-02): „an“ läuft, „zu“ zieht den Vorhang (700 ms), „aus“ ist weg.
   // Das Ergebnis liegt schon darunter (inert), damit es beim Vorhang da ist.
   const [laden, setLaden] = useState<"an" | "zu" | "aus">("aus");
@@ -106,8 +127,13 @@ const HalalFinanzCheck = () => {
       art: ergebnis.art === "konto" ? "konto" : "depot",
       ergebnis: ergebnis.art,
       anbieter: ergebnis.anbieter.out,
-      // Nur die Gruppe der Bank von heute, nie der freie Text.
-      ...(ergebnis.art === "konto" ? { bank_gruppe: antworten.bank?.gruppe ?? "" } : { passung: ergebnis.passung }),
+      land,
+      // Nur die Gruppe der Bank von heute, nie der freie Text. In Österreich gibt es weder Bank-Frage noch Prozent-Passung.
+      ...("passung" in ergebnis
+        ? ergebnis.art === "konto"
+          ? { bank_gruppe: antworten.bank?.gruppe ?? "" }
+          : { passung: ergebnis.passung }
+        : {}),
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ergebnis, quelle, fassung]);
@@ -218,11 +244,15 @@ const HalalFinanzCheck = () => {
 
       {gestartet && ergebnis && (
         <div {...({ inert: laden === "an" ? "" : undefined } as Record<string, string | undefined>)}>
-          <CheckErgebnis e={ergebnis} antworten={antworten} onNeu={neu} bereit={laden !== "an"} />
+          {"land" in ergebnis ? (
+            <CheckErgebnisLand e={ergebnis} onNeu={neu} bereit={laden !== "an"} />
+          ) : (
+            <CheckErgebnis e={ergebnis} antworten={antworten} onNeu={neu} bereit={laden !== "an"} />
+          )}
         </div>
       )}
       {gestartet && ergebnis && laden !== "aus" && (
-        <CheckLaden text={ladenTexte(antworten)} onFertig={ladenFertig} zu={laden === "zu"} />
+        <CheckLaden text={land !== "de" && landCheck ? landCheck.landLadenTexte(antworten, land) : ladenTexte(antworten)} onFertig={ladenFertig} zu={laden === "zu"} />
       )}
     </div>
   );

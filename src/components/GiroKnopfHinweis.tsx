@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { giroKnopfHinweis } from "@/data/giroKnopfHinweis";
+import { besucherLandJetzt } from "@/lib/besucherLand";
 
 /**
  * RN21 (Elias, 19.11.2026): grüne Meldung direkt über dem Knopf zum Girokonto. Positiv, kein Grau, kein Rot, kein
@@ -7,7 +8,8 @@ import { giroKnopfHinweis } from "@/data/giroKnopfHinweis";
  */
 const GiroKnopfHinweis = ({ anbieter, className = "" }: { anbieter: string | undefined; className?: string }) => {
   const h = giroKnopfHinweis(anbieter);
-  if (!h) return null;
+  // VG21: Die Meldung gilt einer deutschen Bank. Wer aus Österreich kommt, sieht sie nicht; sein Knopf führt in den Vergleich seines Landes.
+  if (!h || besucherLandJetzt() !== "de") return null;
   return (
     <div
       className={`flex items-start gap-2.5 rounded-xl border border-success/30 bg-success/10 px-3.5 py-3 text-left ${className}`}

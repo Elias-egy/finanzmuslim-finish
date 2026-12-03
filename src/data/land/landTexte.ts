@@ -20,6 +20,16 @@ const ZEILEN_WORT: Record<Land, Record<string, string>> = {
 };
 
 /**
+ * Wort der gelben Ampel je Zeile und Land (Elias VG20-01, 01.12.2026): In Österreich und der Schweiz ist bei Gelb nichts eingeräumt, das Preisblatt nennt
+ * nur den Zins bei einer Überschreitung. „abschaltbar“ passt dort nicht. Deutschland behält das Standardwort.
+ */
+const ZEILEN_TEILS: Record<Land, Record<string, string>> = {
+  de: {},
+  at: { keinDispoAbStart: "Überschreitung möglich" },
+  ch: { keinDispoAbStart: "Überschreitung möglich" },
+};
+
+/**
  * Zeilen, die es im Land nicht gibt. Schweiz: keine Kapitalertragsteuer, also auch kein Abführen. Beide Länder: eine
  * App-Bewertung statt zwei, weil Finanzfluss Österreich und Schweiz nur eine Zahl je Anbieter nennen (`appIos` trägt
  * sie, beim Girokonto aus deutschen Belegen beide Zahlen in einem Wert). Finanzfluss Österreich und Schweiz zeigen keine
@@ -30,7 +40,7 @@ const ZEILEN_WORT: Record<Land, Record<string, string>> = {
 const ZEILEN_WEG: Record<Land, string[]> = {
   de: [],
   at: ["appAndroid", "aktienSparplanKosten", "bank", "girocard", "geldautomaten", "kontowechsel", "ident", "gold", "silber"],
-  ch: ["kapest", "appAndroid", "aktienSparplanKosten", "bank", "girocard", "geldautomaten", "kontowechsel", "ident", "halalEdelmetalle", "gold", "silber"],
+  ch: ["kapest", "appAndroid", "aktienSparplanKosten", "bank", "girocard", "geldautomaten", "kontowechsel", "ident", "gold", "silber"],
 };
 
 /**
@@ -42,14 +52,15 @@ const ZEILEN_HINWEIS: Record<Land, Record<string, string>> = {
   at: {
     royalMint: "Unsere Nummer 1 bei Gold: Barren und Münzen lassen sich ausliefern, und ein jährliches Shariah-Zertifikat liegt vor.",
     /* Prüfung 2: nur mit positivem Beleg des Emittenten. Dass justETF keine Warnung zeigt, ist kein Beleg. */
-    halalEtfsFonds: "Gezählt wird nur der iShares MSCI World Islamic: Für ihn bestätigt BlackRock die Zulassung in Österreich.",
-    halalSukuk: "Gezählt wird nur der iShares USD Sukuk: Für ihn bestätigt BlackRock die Zulassung in Österreich.",
-    halalEdelmetalle: "Gezählt wird nur der Royal Mint Gold-ETC: HANetf nennt Österreich bei den Registrierungen.",
+    halalEtfsFonds: "Wie viele der 6 Halal-ETFs und Fonds mit Zulassung für Österreich (FMA-Register) dort kaufbar sind: iShares MSCI World Islamic, Invesco Dow Jones Islamic, Invesco MSCI ACWI Islamic, Saturna Al-Kawthar, Comgest Growth Europe S und Franklin Shariah Technology Fund.",
+    halalSukuk: "Gezählt wird der iShares USD Sukuk, den BlackRock und das FMA-Register für Österreich zugelassen nennen.",
+    halalEdelmetalle: "Wie viele der 8 Edelmetall-ETCs dort kaufbar sind, die ihr Emittent für Österreich nennt: 7 ETCs von Invesco und WisdomTree und der Royal Mint Gold.",
     keinDispoAbStart: "Wird dir nach der Eröffnung kein Überziehungsrahmen eingeräumt?",
   },
   ch: {
     royalMint: "Unsere Nummer 1 bei Gold: Barren und Münzen lassen sich ausliefern, und ein jährliches Shariah-Zertifikat liegt vor.",
     halalEtfsFonds: "Gezählt werden nur Halal-ETFs aus unserem Vergleich, die in der Schweiz zum Vertrieb zugelassen sind.",
+    halalEdelmetalle: "Gezählt wird nur der Royal Mint Gold-ETC: HANetf nennt die Schweiz bei den Registrierungen.",
     halalSukuk: "Gezählt wird nur der iShares USD Sukuk, der in der Schweiz zum Vertrieb zugelassen ist.",
   },
 };
@@ -59,6 +70,7 @@ export const zeilenFuerLand = (zeilen: VergleichsZeile[], land: Land): Vergleich
   zeilen
     .filter((z) => !ZEILEN_WEG[land].includes(z.key))
     .map((z) => (ZEILEN_WORT[land][z.key] ? { ...z, label: ZEILEN_WORT[land][z.key] } : z))
+    .map((z) => (ZEILEN_TEILS[land][z.key] ? { ...z, teilsText: ZEILEN_TEILS[land][z.key] } : z))
     .map((z) => (ZEILEN_HINWEIS[land][z.key] ? { ...z, hinweis: ZEILEN_HINWEIS[land][z.key] } : z));
 
 /**
@@ -88,12 +100,12 @@ export const LAND_SPRACHE: Record<Exclude<Land, "de">, LandSprache> = {
     seoZusatz: "Österreich",
     einleitung: "Hier steht die Auswahl für Österreich: Anbieter, die du dort nutzen kannst, mit eigener Rangfolge und eigenen Links.",
     rangHinweis:
-      "Unsere Rangfolge für Österreich: Zuerst zählt, was ohne Zinsen nutzbar und beim Anbieter belegt ist, dann die Kosten. Sind Anbieter fast gleich gut, steht vorn, wer uns für eine Eröffnung mehr zahlt.",
+      "Unsere Rangfolge für Österreich: Voraussetzung ist ein Konto ohne Zinsen, belegt vom Anbieter. Die Note besteht je zur Hälfte aus dem Halal-Teil (kaufbare Halal-Anlagen, beim Girokonto keine Überziehung ab Start und Karte ohne Kredit) und aus den Kosten. Platz 1 bekommt nur ein Anbieter mit einem Partnerlink, der in Österreich gilt.",
   },
   ch: {
     seoZusatz: "Schweiz",
     einleitung: "Hier steht die Auswahl für die Schweiz: Anbieter, die du dort nutzen kannst, mit eigener Rangfolge, eigenen Links und Preisen in CHF.",
     rangHinweis:
-      "Unsere Rangfolge für die Schweiz: Zuerst zählt, was ohne Zinsen nutzbar und beim Anbieter belegt ist, dann die Kosten. Sind Anbieter fast gleich gut, steht vorn, wer uns für eine Eröffnung mehr zahlt.",
+      "Unsere Rangfolge für die Schweiz: Zuerst zählt, was ohne Zinsen nutzbar und beim Anbieter belegt ist, dann die Kosten.",
   },
 };

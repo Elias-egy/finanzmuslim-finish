@@ -115,7 +115,11 @@ describe("Länderseiten: Beschreibungsblock wie Finanzfluss", () => {
         expect(text).not.toMatch(/—|\s–\s/);
         expect(text).not.toMatch(/nicht nur/i);
         expect(text).not.toMatch(/Polster/);
-        const ziele = [...b.querySelectorAll("a[href]")].map((a) => a.getAttribute("href") ?? "").filter((h) => !h.startsWith("#"));
+        // VG22-04 (Elias 02.12.2026): der Kasten mit der Nummer 1 läuft rechts mit wie in Deutschland; sein Knopf ist der einzige Anbieter-Link.
+        const ziele = [...b.querySelectorAll("a[href]")]
+          .filter((a) => !a.closest("aside"))
+          .map((a) => a.getAttribute("href") ?? "")
+          .filter((h) => !h.startsWith("#"));
         for (const z of ziele) {
           expect(z.startsWith("/out/")).toBe(false);
           expect(z.startsWith("/at/")).toBe(true);

@@ -3,6 +3,7 @@ import { MIT_OS } from "@/config/phase";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { Wordmark } from "@/components/Wordmark";
+import { KopfLand } from "@/components/land/KopfLand";
 import { navGroups, type NavEntry } from "@/components/site/navData";
 import { cn } from "@/lib/utils";
 import { TOP3_ZIEL } from "@/config/top3Ziel";
@@ -72,8 +73,9 @@ export const SiteHeader = () => {
   // Seit SEO48 auf jedem Beitrag (Elias 04.11.2026 zu Halal Gold: „dieser Depot-Vergleich-Knopf ist hier nicht drin gewesen“).
   const beitragsKopf = pathname.startsWith("/blog/");
   const kopfZiel = KOPF_ZIEL[pathname] ?? KOPF_STANDARD;
-  /* DACH1 Prüfung 2 (S-7): Der Check empfiehlt deutsche Angebote. Auf Länderseiten (/at, /ch) steht der Knopf nicht. */
-  const landSeite = /^\/(at|ch)(\/|$)/.test(pathname);
+  /* DACH1 Prüfung 2 (S-7): Der Check empfiehlt deutsche Angebote, darum fehlte der Knopf auf Länderseiten. VG21 (01.12.2026): Der Check kennt
+     jetzt Österreich (src/data/landCheck.ts, nur Anbieter für Wohnsitz in Österreich), der Knopf steht auf /at wieder; nur /ch (Entwurf) bleibt ohne. */
+  const landSeite = /^\/ch(\/|$)/.test(pathname);
   /* SEO89 (Elias SEO89-01: „die Leute, die Geschäftskonten wollen, nur das bekommen. Nur diesen Funnel.“): auf Geschäftskonto-Seiten
      führt „Match finden“ in den Geschäftskonto-Check, nie in den allgemeinen Check. */
   const geschaeftSeite = istGeschaeftskontoSeite(pathname);
@@ -216,7 +218,9 @@ export const SiteHeader = () => {
 
           {/* Handy: nur Logo, Lupe, Menuestriche. Der Guide-Knopf frisst dort
               die halbe Breite und steht ohnehin im Menue. */}
-          <div className="ml-auto flex items-center gap-1 min-[900px]:ml-0 min-[900px]:gap-2">
+          <div className={cn("ml-auto flex items-center gap-1 min-[900px]:gap-2", !beitragsKopf && "min-[900px]:ml-0")}>
+            {/* VG21: Flagge nur für erkannte Österreicher, ein Tipp zeigt Deutschland. */}
+            <KopfLand />
             {/* Hell/dunkel: Grundeinstellung nach Gerät, Wahl wird gemerkt (gleicher Schlüssel wie die Verkaufsseite) */}
             <button
               type="button"

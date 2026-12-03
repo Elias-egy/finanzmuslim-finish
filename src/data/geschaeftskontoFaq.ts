@@ -2,7 +2,10 @@ import { geschaeftskontoAnzeige } from "./anzeige/geschaeftskonto";
 import { reihenfolgeAntwortGeschaeft } from "./reihenfolgeText";
 import { zahlwort } from "./anzahlen";
 
-/** Fragen und Antworten des Geschäftskonto-Vergleichs (VG2, 23.11.2026). Eigene Datei, damit ein Test sie lesen kann. */
+/** Fragen und Antworten des Geschäftskonto-Vergleichs (VG2, 23.11.2026). Eigene Datei, damit ein Test sie lesen kann.
+ *  VG22 (SEO99): „Welches Geschäftskonto ist halal?“ und „Ist ein Geschäftskonto ein Girokonto?“ sind neu (in `geschaeftsFragen()`), höchstens 10 Fragen je
+ *  Seite: „Warum zählt der Dispo?“ und „Was heißt „Offen“ bei den Zinsen?“ fielen weg, beides steht im Ratgeber („Dispo und Kreditrahmen“) und im Kasten
+ *  „Worauf wir bei Geschäftskonten achten“. */
 const KOSTENLOS = geschaeftskontoAnzeige.filter((a) => a.werte.kontofuehrung === "0 €").length;
 const HOECHSTPREIS = Math.max(
   ...geschaeftskontoAnzeige.map((a) => Number(String(a.werte.kontofuehrung).match(/^[\d.,]+/)?.[0].replace(",", ".") ?? 0)),
@@ -10,7 +13,7 @@ const HOECHSTPREIS = Math.max(
 
 export const GESCHAEFT_FAQ = [
   {
-    frage: "Brauche ich als Selbstständiger ein Geschäftskonto?",
+    frage: "Ist ein Geschäftskonto Pflicht?",
     antwort:
       "Für Freiberufler und Einzelunternehmer ist es keine Pflicht. Ein eigenes Konto trennt aber Privates und Geschäftliches und erspart dir Arbeit bei der Steuer. Eine GmbH oder UG braucht ein Konto auf den Namen der Gesellschaft.",
   },
@@ -23,16 +26,6 @@ export const GESCHAEFT_FAQ = [
     frage: "Sind Zinskonten und Geldmarktfonds bei Geschäftskonten erlaubt?",
     antwort:
       "Das sind Zinsprodukte. Wir empfehlen sie nicht und zeigen sie nirgends als Vorteil. Ob sie für dich in Ordnung sind, entscheidest du selbst, im Zweifel mit einem Gelehrten.",
-  },
-  {
-    frage: "Warum zählt der Dispo?",
-    antwort:
-      "Ein Dispo ist ein Kredit auf dem Konto mit Sollzinsen. Bei den Konten, die wir beim Anbieter geprüft haben, wird dir nach der Eröffnung keiner eingeräumt. Gibt es einen Kredit, dann nur auf deinen Antrag. Wo der Anbieter das nicht schreibt, steht „Offen“.",
-  },
-  {
-    frage: "Was heißt „Offen“ bei den Zinsen?",
-    antwort:
-      "Bei diesen Konten schreibt der Anbieter zu Zinsen auf dem Hauptkonto bisher nichts Ausdrückliches. Das ist kein Urteil. Wir fragen beim Anbieter nach und tragen die Antwort ein. Bis dahin stehen sie hinter den Konten, die wir beim Anbieter geprüft haben. Zahlt ein Anbieter Zinsen auf das Guthaben, steht sein Konto ganz hinten.",
   },
   {
     frage: "Was kostet ein Geschäftskonto?",

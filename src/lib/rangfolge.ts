@@ -87,12 +87,24 @@ import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
  *    Broker eine 4,5 oder so. Und Flatex auch. Und vielleicht Traders Place auch. Und darüber Scalable 4,4. Trading 2 4,4.“ und „Smart Broker
  *    hat doch alle Edelmetalle … Da kann Smart Broker bei Edelmetall auf 1.“, raw/2026-11-25-elias-vg5-06-edelmetall-smartbroker-eins-depot-
  *    noten-fest.md im Vault): Wer in `DEPOT_FESTE_NOTE` steht, zeigt diese Note statt der gerechneten (`noteGerechnet` behält sie). Die
- *    Seite sagt das offen über der Liste (`SPITZE_SATZ_DEPOT`). Im Edelmetall steht Smartbroker+ fest vorn (`EDELMETALL_SPITZE`), die Note
- *    bleibt dort gerechnet.
+ *    Seite sagt das offen über der Liste (`SPITZE_SATZ_DEPOT`). Im Edelmetall stand Smartbroker+ fest vorn (`EDELMETALL_SPITZE`, ohne feste Note); seit VG21-03 gilt
+ *    dort Regel 18.
+ * 16. Platz 1 und 2 mit Partnerlink (Elias, 01.12.2026, VG18, wörtlich: „Wir wollen die ersten 1-2 Plätze auf jeden Fall als Link haben.“,
+ *    raw/2026-12-01-elias-vg18-02-plan-release-heute-logins-einmal.md im Vault): Platz 2 ist der beste Eintrag nach Platz 1, der einen Link hat, Zins
+ *    belegt aus oder abschaltbar und keine rote Grundlage (`PLATZ_ZWEI_MIT_LINK`); alle übrigen stehen nach Note. Gibt es keinen, bleibt Platz 2 nach Note.
  * 15. Girokonto, feste Spitze (Elias, 25.11.2026, wörtlich: „Und im Girokonto-Vergleich steht BB Bank auf Platz 1. Und lass uns da gucken,
  *    nicht BB Bank, Norris Bank, sorry … Aber also erstmal Norris Bank, BB Bank, Consobank“): norisbank steht fest auf Platz 1
- *    (`GIRO_SPITZE`), alle anderen danach nach Note wie bisher. Die Note bleibt gerechnet. Die Seite sagt das offen über der Liste
- *    (`SPITZE_SATZ_GIRO`). Gilt für jede Girokonto-Liste (die Hauptliste). Regel 6 bleibt Wächter für Platz 1.
+ *    (`GIRO_SPITZE`), alle anderen danach nach Note wie bisher. Die Note blieb bis VG21-03 gerechnet (jetzt Regel 18). Die Seite sagt das offen über der Liste
+ *    (`SPITZE_SATZ_GIRO`). Gilt für jede Girokonto-Liste (die Hauptliste). Regel 6 bleibt Wächter für Platz 1. Seit VG21-03 (Regel 18) steht
+ *    die Spitze auf drei Plätzen mit festen Noten.
+ * 18. Feste Spitzen und Deckel, Durchgang Deutschland (Elias, 02.12.2026, VG21-03, wörtlich: „Ich würde schon Norisbank über die anderen machen.
+ *    Also ich würde Norisbank 4,8 und die anderen 4,7 zum Beispiel.“; „dann mach S Broker auf die Eins, Smartbroker auf zwei, Tradersplace auf
+ *    drei. Und hier können alle 4,7 haben“; „S Broker auf eins, Flatex auf zwei, Tradersplace auf drei und dann Smartbroker auf vier“; „Bitvavo darf
+ *    nicht mit 4,7 Platz drei sein. Mach den auf 4,5 einfach runter“, raw/2026-12-02-elias-vg21-03-durchgang-intern-de-at-ch.md im Vault).
+ *    Girokonto: norisbank 4,8 auf 1, BBBank und Consorsbank je 4,7 auf 2 und 3 (`GIRO_SPITZE`, `GIRO_FESTE_NOTE`). Edelmetall: S Broker, Smartbroker+,
+ *    Traders Place je 4,7 auf 1 bis 3 (`EDELMETALL_SPITZE`, `EDELMETALL_FESTE_NOTE`), alle anderen höchstens 4,7 (`EDELMETALL_DECKEL`). ETF-Sparplan:
+ *    eigene Spitze S Broker, flatex, Traders Place, Smartbroker+ (`ETF_SPARPLAN_SPITZE`, `RangOptionen.liste`), die Noten bleiben die des Depots. Krypto:
+ *    Bitvavo fest 4,5 (`KRYPTO_FESTE_NOTE`). Immer gilt: Die angezeigten Noten steigen in der Reihe nie (Regel 7, `anzeigeNote`).
  */
 
 /** Regel 13: feste Spitze im deutschen Depot-Vergleich (Elias VG5-03, 24.11.2026, „erstmal“). */
@@ -113,19 +125,81 @@ export const DEPOT_FESTE_NOTE: Readonly<Record<string, number>> = {
   "traders-place-depot": 4.5,
   "trading-212-depot": 4.4,
   "scalable-capital-free-broker": 4.4,
+  /* Österreich (Elias VG22-04, 02.12.2026: „Traders Place und Smartbroker einfach die gleichen Sterne. Flatex … 0,2 weniger und Trade Republic
+     auch 0,2 weniger“; „eins zu eins wie in Deutschland“, dort 4,5): Traders Place und Smartbroker+ 4,5, flatex und Trade Republic 4,3. */
+  "traders-place-depot-at": 4.5,
+  "smartbroker-plus-depot-at": 4.5,
+  "flatex-depot-at": 4.3,
+  "trade-republic-depot-at": 4.3,
 };
-/** Regel 14: Smartbroker+ fest auf 1 im Edelmetall-Vergleich (Elias VG5-06, 25.11.2026). */
-export const EDELMETALL_SPITZE: readonly string[] = ["smartbroker-plus-depot"];
-/** Regel 15: norisbank fest auf 1 im Girokonto-Vergleich (Elias, 25.11.2026). */
-export const GIRO_SPITZE: readonly string[] = ["norisbank-top-girokonto"];
-export const spitzenRang = (kategorie: RangKategorie, id: string): number =>
-  kategorie === "depot"
-    ? DEPOT_SPITZE.indexOf(id)
-    : kategorie === "edelmetall"
-      ? EDELMETALL_SPITZE.indexOf(id)
-      : kategorie === "girokonto"
-        ? GIRO_SPITZE.indexOf(id)
-        : -1;
+/** Regel 18: ETF-Sparplan hat eine eigene Spitze (Elias VG21-03, 02.12.2026: „Flatex auf zwei, Tradersplace drei, Smartbroker vier“). Danach wie im Depot. */
+export const ETF_SPARPLAN_SPITZE: readonly string[] = [
+  "s-broker-direkt-depot",
+  "flatex-depot",
+  "traders-place-depot",
+  "smartbroker-plus-depot",
+  "trading-212-depot",
+  "scalable-capital-free-broker",
+  "bbbank-depot",
+];
+/** Welche feste Spitze eine Liste mit derselben Kategorie hat, wenn sie nicht die Hauptliste ist. */
+export type RangListe = "etf-sparplan";
+/** Regel 18: S Broker, Smartbroker+ und Traders Place fest auf 1 bis 3 im Edelmetall-Vergleich, je 4,7 (Elias VG21-03, 02.12.2026; vorher VG5-06: Smartbroker+ auf 1). */
+export const EDELMETALL_SPITZE: readonly string[] = ["s-broker-direkt-depot", "smartbroker-plus-depot", "traders-place-depot"];
+export const EDELMETALL_FESTE_NOTE: Readonly<Record<string, number>> = {
+  "s-broker-direkt-depot": 4.7,
+  "smartbroker-plus-depot": 4.7,
+  "traders-place-depot": 4.7,
+};
+/** Regel 18: Alle anderen Depots im Edelmetall-Vergleich zeigen höchstens diese Note, damit die Reihe nach der Spitze nie steigt. */
+export const EDELMETALL_DECKEL = 4.7;
+/** Regel 15 und 18: norisbank, BBBank und Consorsbank fest auf 1 bis 3 im Girokonto-Vergleich (Elias, 25.11.2026 und VG21-03, 02.12.2026). */
+export const GIRO_SPITZE: readonly string[] = ["norisbank-top-girokonto", "bbbank-bettersmart", "consorsbank-girokonto"];
+export const GIRO_FESTE_NOTE: Readonly<Record<string, number>> = {
+  "norisbank-top-girokonto": 4.8,
+  "bbbank-bettersmart": 4.7,
+  "consorsbank-girokonto": 4.7,
+};
+/** Regel 18: Bitvavo zeigt 4,5, nicht 4,7 auf Platz 3 (Elias VG21-03, 02.12.2026). */
+export const KRYPTO_FESTE_NOTE: Readonly<Record<string, number>> = { "bitvavo-standard": 4.5 };
+/**
+ * Regel 17: Geschäftskonto, feste Spitze und feste Noten (Elias, 01.12.2026, VG20-01, wörtlich: „accountable 4.7 vivid 4.6 n26. 4.6“, Vault
+ * raw/2026-12-01-elias-vg20-01-vier-antworten-ueberziehung-geschaeftskonto-flatex-wise.md; vorher VG19-04: „Accountable auf die Eins … Wivid auf
+ * die Zwei“). Accountable steht fest auf 1 mit 4,7, der beste Vivid-Tarif auf 2, der beste N26-Tarif auf 3. Elias nennt Häuser, nicht Tarife:
+ * Jeder Vivid- und N26-Tarif zeigt höchstens 4,6 (`GESCHAEFT_HAUS_DECKEL`), damit die Sterne in der Reihe bleiben (Regel 7). Alle anderen
+ * Tarife rechnen wie bisher. Die gerechnete Note bleibt in `noteGerechnet`. Die Seite sagt das offen über der Liste.
+ */
+export const GESCHAEFT_SPITZE: readonly string[] = ["accountable-geschaeftskonto", "vivid-business-free-start", "n26-business-smart"];
+export const GESCHAEFT_FESTE_NOTE: Readonly<Record<string, number>> = { "accountable-geschaeftskonto": 4.7 };
+export const GESCHAEFT_HAUS_DECKEL: Readonly<Record<string, number>> = { vivid: 4.6, n26: 4.6 };
+/** Feste oder gedeckelte Note je Kategorie, sonst undefined (Regel 14, 17 und 18). */
+export const festeNoteFuer = (kategorie: RangKategorie, a: RohAnbieter, gerechnet: number): number | undefined => {
+  if (kategorie === "depot") return DEPOT_FESTE_NOTE[a.id];
+  if (kategorie === "girokonto") return GIRO_FESTE_NOTE[a.id];
+  if (kategorie === "krypto") return KRYPTO_FESTE_NOTE[a.id];
+  if (kategorie === "edelmetall") {
+    const fest = EDELMETALL_FESTE_NOTE[a.id];
+    if (fest !== undefined) return fest;
+    return anzeigeNote(gerechnet) > EDELMETALL_DECKEL ? EDELMETALL_DECKEL : undefined;
+  }
+  if (kategorie !== "geschaeftskonto") return undefined;
+  const fest = GESCHAEFT_FESTE_NOTE[a.id];
+  if (fest !== undefined) return fest;
+  const deckel = a.haus ? GESCHAEFT_HAUS_DECKEL[a.haus] : undefined;
+  return deckel !== undefined && gerechnet > deckel ? deckel : undefined;
+};
+export const spitzenRang = (kategorie: RangKategorie, id: string, liste?: RangListe): number =>
+  liste === "etf-sparplan" && kategorie === "depot"
+    ? ETF_SPARPLAN_SPITZE.indexOf(id)
+    : kategorie === "depot"
+      ? DEPOT_SPITZE.indexOf(id)
+      : kategorie === "edelmetall"
+        ? EDELMETALL_SPITZE.indexOf(id)
+        : kategorie === "girokonto"
+          ? GIRO_SPITZE.indexOf(id)
+          : kategorie === "geschaeftskonto"
+            ? GESCHAEFT_SPITZE.indexOf(id)
+            : -1;
 
 export type RangKategorie = "depot" | "girokonto" | "krypto" | "steuer" | "screener" | "edelmetall" | "geschaeftskonto";
 
@@ -165,6 +239,8 @@ export type RangOptionen = {
    * Eine Zeile mit 0 fällt weg.
    */
   anteilN?: Record<string, number>;
+  /** Regel 18: Liste mit eigener fester Spitze innerhalb einer Kategorie (ETF-Sparplan rechnet als Depot, steht aber in anderer Reihenfolge). */
+  liste?: RangListe;
 };
 
 /** Faktor auf den Halal-Teil, wenn Zinsen ab Start laufen und erst abgeschaltet werden müssen. */
@@ -251,6 +327,13 @@ export const KREDIT_NIE_PLATZ_EINS: ReadonlySet<RangKategorie> = new Set<RangKat
 /** Vergleiche, in denen bei gleicher Sternzahl der eigene Link zuerst steht (Regel 2). */
 // Geschäftskonto nicht mehr (Elias, 23.11.2026, VG2-04: „unabhängig vom Link“, raw/2026-11-23-elias-vg2-04-alle-anbieter-rein-eine-mailrunde-dach.md).
 export const LINK_VORRANG: ReadonlySet<RangKategorie> = new Set<RangKategorie>(["depot", "girokonto", "krypto"]);
+
+/** Regel 16: Vergleiche, in denen Platz 2 wie Platz 1 einen Partnerlink hat (Elias, 01.12.2026: „Wir wollen die ersten 1-2 Plätze auf jeden Fall als Link haben.“). */
+export const PLATZ_ZWEI_MIT_LINK: ReadonlySet<RangKategorie> = new Set<RangKategorie>(["depot", "girokonto", "krypto", "edelmetall", "geschaeftskonto"]);
+
+/** Regel 16: Wer auf Platz 2 nachrücken darf: eigener Link, Zins belegt aus oder abschaltbar, keine rote Grundlage (`BASIS`). */
+export const platzZweiTauglich = (kategorie: RangKategorie, a: RohAnbieter): boolean =>
+  Boolean(a.link) && a.werte.zinsfreiAbStart === "gut" && !(BASIS[kategorie as keyof typeof BASIS] ?? []).some((k) => a.werte[k] === "schlecht");
 
 /** Regel 9: 0 belegt zinsfrei, 1 offen, 2 belegt mit Zins. */
 export const geschaeftStufe = (a: RohAnbieter): number => (a.werte[TOR] === "gut" ? 0 : a.werte[TOR] === "schlecht" ? 2 : 1);
@@ -636,7 +719,7 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
       nichtBewertet.push({ anbieter, grund: angefragt ? "Anfrage läuft" : "noch nicht geprüft", fehlt: u.fehlt });
     } else {
       // Regel 8: Halal-Teil und Kosten je zur Hälfte, kein weiteres Kriterium (seit 25.11.2026).
-      const festeNote = kategorie === "depot" ? DEPOT_FESTE_NOTE[anbieter.id] : undefined;
+      const festeNote = festeNoteFuer(kategorie, anbieter, runde(u.note));
       bewertet.push({
         anbieter,
         note: festeNote ?? runde(u.note),
@@ -657,8 +740,8 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
   bewertet.sort((p, q) => gleichauf(p, q) || nachName(p.anbieter, q.anbieter));
   // Regel 13 und 15: feste Spitze im deutschen Depot und im Girokonto, alle anderen behalten ihre Reihenfolge dahinter.
   const spitze = bewertet
-    .filter((b) => spitzenRang(kategorie, b.anbieter.id) >= 0)
-    .sort((p, q) => spitzenRang(kategorie, p.anbieter.id) - spitzenRang(kategorie, q.anbieter.id));
+    .filter((b) => spitzenRang(kategorie, b.anbieter.id, opt.liste) >= 0)
+    .sort((p, q) => spitzenRang(kategorie, p.anbieter.id, opt.liste) - spitzenRang(kategorie, q.anbieter.id, opt.liste));
   if (spitze.length > 0) bewertet.splice(0, bewertet.length, ...spitze, ...bewertet.filter((b) => !spitze.includes(b)));
   // Regel 6: Platz 1 nur ohne Einschränkung und, wo Regel 2 gilt, über unseren Link (Elias 06.10.: „Die Eins muss immer von uns kaufbar sein“,
   // A11: „nicht etwas auf die 1 packen, wo wir keinen Link haben“). Hat keiner ohne Einschränkung einen Link, zählt nur die Einschränkung.
@@ -666,12 +749,20 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
   const ersterFrei = mitLink >= 0 ? mitLink : bewertet.findIndex((b) => b.uneingeschraenkt);
   if (ersterFrei > 0) bewertet.unshift(...bewertet.splice(ersterFrei, 1));
   const vorgezogen = ersterFrei > 0;
+  // Regel 16 (Elias, 01.12.2026, VG18): Platz 1 und 2 haben einen Partnerlink. Hat Platz 2 keinen, rückt der Beste dahinter nach vorn, der einen
+  // hat, Zins belegt aus oder abschaltbar ("gut") und keine rote Grundlage. Alle anderen behalten ihre Reihenfolge. Gibt es keinen, bleibt Platz 2 nach Note.
+  const zweiterMitLink =
+    PLATZ_ZWEI_MIT_LINK.has(kategorie) && bewertet.length > 2 && Boolean(bewertet[0].anbieter.link) && !bewertet[1].anbieter.link
+      ? bewertet.findIndex((b, i) => i > 1 && platzZweiTauglich(kategorie, b.anbieter))
+      : -1;
+  if (zweiterMitLink > 1) bewertet.splice(1, 0, ...bewertet.splice(zweiterMitLink, 1));
+  const zweitVorgezogen = zweiterMitLink > 1;
 
   const gerankt: Bewertet[] = [];
   bewertet.forEach((b, i) => {
     const vorher = gerankt[i - 1];
-    const inSpitze = spitzenRang(kategorie, b.anbieter.id) >= 0 || (vorher && spitzenRang(kategorie, vorher.anbieter.id) >= 0);
-    const platz = vorher && !inSpitze && !(vorgezogen && i === 1) && gleichauf(vorher, b) === 0 ? vorher.platz : i + 1;
+    const inSpitze = spitzenRang(kategorie, b.anbieter.id, opt.liste) >= 0 || (vorher && spitzenRang(kategorie, vorher.anbieter.id, opt.liste) >= 0);
+    const platz = vorher && !inSpitze && !(vorgezogen && i === 1) && !(zweitVorgezogen && i === 1) && gleichauf(vorher, b) === 0 ? vorher.platz : i + 1;
     gerankt.push({ ...b, platz });
   });
 

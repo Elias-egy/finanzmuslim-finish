@@ -64,11 +64,13 @@ export const zinsDispoZeile = (
   zinsfrei: string | undefined,
   keinDispo: string | undefined,
   dispo = "Dispo",
+  /** Österreich und Schweiz (Elias VG20-01): Dort ist bei Gelb nichts eingeräumt, also nichts abzuschalten; das Preisblatt nennt nur eine Überschreitung. */
+  ueberschreitung = false,
 ): { text: string; zeichen: "ja" | "teils" | "offen" | "nein" } => {
   if (zinsfrei === "gut" && keinDispo === "gut") return { text: `Ohne Zinsen, ohne ${dispo}`, zeichen: "ja" };
-  if (zinsfrei === "gut" && keinDispo === "teils") return { text: `Ohne Zinsen, ${dispo} abschaltbar`, zeichen: "teils" };
+  if (zinsfrei === "gut" && keinDispo === "teils") return { text: ueberschreitung ? "Ohne Zinsen, Überschreitung möglich" : `Ohne Zinsen, ${dispo} abschaltbar`, zeichen: "teils" };
   if (zinsfrei === "teils" && keinDispo === "gut") return { text: `Zinsen abschaltbar, ohne ${dispo}`, zeichen: "teils" };
-  if (zinsfrei === "teils" && keinDispo === "teils") return { text: `Zinsen und ${dispo} abschaltbar`, zeichen: "teils" };
+  if (zinsfrei === "teils" && keinDispo === "teils") return { text: ueberschreitung ? "Zinsen abschaltbar, Überschreitung möglich" : `Zinsen und ${dispo} abschaltbar`, zeichen: "teils" };
   if (zinsfrei === "gut") return { text: "Ohne Zinsen", zeichen: "ja" };
   if (zinsfrei === "teils") return { text: "Zinsen abschaltbar", zeichen: "teils" };
   // Geschäftskonto (VG2-04): offen ist kein Urteil, rot heißt, der Anbieter zahlt Zinsen auf das Guthaben.
@@ -228,7 +230,7 @@ export const GiroKacheln = ({ w }: { w: GiroWerte }) => {
 /** Haken, Kacheln und „Besonders“ in einem Stück, für Karte und Nummer-1-Kasten. */
 export const GiroInhalt = ({ w, besonders }: { w: GiroWerte; besonders?: string[] }) => {
   const land = useLand();
-  const z = zinsDispoZeile(w.zinsfrei, w.keinDispo, land === "at" ? "Überziehung" : "Dispo");
+  const z = zinsDispoZeile(w.zinsfrei, w.keinDispo, land === "at" ? "Überziehung" : "Dispo", land !== "de");
   const Icon = z.zeichen === "ja" ? Check : z.zeichen === "teils" ? TriangleAlert : z.zeichen === "nein" ? X : Minus;
   const farbe =
     z.zeichen === "ja" ? "text-success" : z.zeichen === "teils" ? "text-warning" : z.zeichen === "nein" ? "text-destructive" : "text-muted-foreground/60";

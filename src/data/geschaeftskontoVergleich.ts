@@ -68,7 +68,7 @@ const FF_STAND = "11.11.2026";
 const beleg = (url: string, anzeige: string, hinweis: string): Quelle => ({ url, stand: BELEG, anzeige, hinweis });
 /** Schriftliche Antwort des Anbieters per Mail (Mailrunde VG10, 25.11.2026), Wortlaut unter ~/rebrand/data/vergleiche/belege/<haus>/. */
 const MAILRUNDE = "25.11.2026";
-const schriftlich = (url: string, anzeige: string, hinweis: string): Quelle => ({ url, stand: MAILRUNDE, anzeige, hinweis });
+const schriftlich = (url: string, anzeige: string, hinweis: string, stand: string = MAILRUNDE): Quelle => ({ url, stand, anzeige, hinweis });
 
 type Halal = { zinsfreiAbStart: Quelle; keinDispoAbStart: Quelle; karteOhneKredit: Quelle };
 
@@ -160,6 +160,13 @@ const ACCOUNTABLE: Halal = {
 const GRENKE_PLV = "https://atruvia.scene7.com/is/content/atruvia/grenke_bank_PLV_Geschaeftskonten_bf_20260730pdf";
 const GRENKE_DISPO = "https://www.grenkebank.de/firmenkunden/kontokorrentkredit.html";
 const GRENKE_KONTO = "https://www.grenkebank.de/firmenkunden/geschaeftskonto.html";
+/** Debitkarte der Tarife Professional und Premium: die Girocard laut Preis- und Leistungsverzeichnis von Grenke (statt der Zeile von Finanzfluss). */
+const GRENKE_GIROCARD: Quelle = {
+  url: GRENKE_PLV,
+  stand: "30.11.2026",
+  anzeige: "Grenke Preis- und Leistungsverzeichnis",
+  hinweis: "Preis- und Leistungsverzeichnis Geschäftskonten (gültig ab 05.10.2025), Abschnitt Karten: „Girocard – 0,00 Euro 0,00 Euro“ (Spalten Business, Professional, Premium). Im Tarif Business gibt es keine Girocard.",
+};
 const grenke = (karte: "gut" | "schlecht"): Halal => ({
   zinsfreiAbStart: beleg(
     GRENKE_PLV,
@@ -171,12 +178,12 @@ const grenke = (karte: "gut" | "schlecht"): Halal => ({
     "Grenke Kontokorrentkredit",
     "„Auf Antrag räumt Ihnen die grenke Bank einen individuell vereinbarten Verfügungsrahmen ein, der es Ihnen erlaubt, Ihr Geschäftskonto jederzeit bis zur festgesetzten Kreditlinie zu überziehen.“ „Bitte beachten Sie, dass es keinen generellen Anspruch auf einen Kontokorrentkredit für das Geschäftskonto der grenke Bank gibt.“ „Bei Neukunden wird eine aktiv genutzte Kontoverbindung von mindestens 6 Monaten vorausgesetzt.“",
   ),
-  karteOhneKredit: beleg(
-    GRENKE_KONTO,
-    "Grenke Geschäftskonto",
+  karteOhneKredit: abruf(
+    GRENKE_PLV,
+    "Grenke Preis- und Leistungsverzeichnis",
     karte === "schlecht"
-      ? "Geschäftskonto-Seite: „Die Kreditlinie und die Mastercard werden unter anderem nach Prüfkriterien, wie der Bonität vergeben. Ein Anspruch darauf ist nicht vorhanden.“ Der Finanzfluss-Vergleich (Stand 11.11.2026) führt bei allen drei Tarifen nur eine Kreditkarte und keine Debitkarte. Deshalb ist das Merkmal nicht erfüllt."
-      : "",
+      ? "Preis- und Leistungsverzeichnis Geschäftskonten (gültig ab 05.10.2025), Abschnitt Karten: „Girocard – 0,00 Euro 0,00 Euro“ (Spalten Business, Professional, Premium), im Tarif Business gibt es also keine Girocard. Dort bleibt nur die Mastercard, die Grenke als Kreditkarte vergibt: „Bei der Eröffnung eines Geschäftskontos haben Sie die Möglichkeit eine grenke Business Kreditkarte zu beantragen.“ (https://www.grenkebank.de/firmenkunden/geschaeftskonto.html). Das Merkmal ist nicht erfüllt."
+      : "Preis- und Leistungsverzeichnis Geschäftskonten (gültig ab 05.10.2025), Abschnitt Karten: „Girocard – 0,00 Euro 0,00 Euro“ (Spalten Business, Professional, Premium), die Girocard ist eine Debitkarte ohne Kreditrahmen. Eine Mastercard als Kreditkarte gibt es nur auf Antrag: „Bei der Eröffnung eines Geschäftskontos haben Sie die Möglichkeit eine grenke Business Kreditkarte zu beantragen.“ (https://www.grenkebank.de/firmenkunden/geschaeftskonto.html).",
   ),
 });
 
@@ -266,7 +273,7 @@ const FYRST: Halal = {
   zinsfreiAbStart: offen(
     "https://www.fyrst.de/dam/fyrst/pdf/fyrst_agbs.pdf",
     "FYRST AGB Abschnitt 7",
-    `AGB, Abschnitt 7 Abs. 1: ${AGB_NICHT_VERPFLICHTET} Ein Satz, dass das Konto ohne Guthabenzins läuft, steht dort nicht. Zinsen gibt es laut Anbieter auf dem eigenen Tagesgeldkonto (https://www.fyrst.de/konten/tagesgeldkonto.html).`,
+    `AGB, Abschnitt 7 Abs. 1: ${AGB_NICHT_VERPFLICHTET} Ein Satz, dass das Konto ohne Guthabenzins läuft, steht dort nicht. Zinsen gibt es laut Anbieter auf dem eigenen Tagesgeldkonto (https://www.fyrst.de/konten/tagesgeldkonto.html). Das Preis- und Leistungsverzeichnis (https://www.fyrst.de/dam/fyrst/pdf/FYRST_PLV.pdf, Stand 1. Oktober 2026, gelesen 30.11.2026) enthält keine Zeile zum Guthabenzins. Nachfrage im Faden der Deutschen Bank vom 30.11.2026 läuft.`,
   ),
   keinDispoAbStart: beleg(
     "https://www.fyrst.de/finanzierung/businesskreditlinie.html",
@@ -281,10 +288,11 @@ const FYRST: Halal = {
 };
 
 const POSTBANK: Halal = {
-  zinsfreiAbStart: offen(
+  zinsfreiAbStart: schriftlich(
     "https://www.postbank.de/dam/postbank/pdf/geschaeftskunden/Postbank-AGB-Starterpaket-GK-FK-921-001-273-0926.pdf",
-    "Postbank AGB Nr. 7",
-    `AGB Starterpaket (Version 09.26), Nr. 7 Abs. 1: ${AGB_NICHT_VERPFLICHTET} Ein Satz, dass das Konto ohne Guthabenzins läuft, steht dort nicht. Zinsen gibt es laut Anbieter auf dem eigenen Business Tagesgeld.`,
+    "Postbank E-Mail-Team, Mail vom 26.11.2026",
+    `Schriftlich bestätigt vom Postbank E-Mail-Team (business@postbank.de) am 26.11.2026: „Guthaben auf Geschäftskonten wird nicht verzinst.“ Dazu AGB Starterpaket (Version 09.26), Nr. 7 Abs. 1: ${AGB_NICHT_VERPFLICHTET} Zinsen gibt es laut Anbieter nur auf dem eigenen Business Tagesgeld.`,
+    "26.11.2026",
   ),
   keinDispoAbStart: beleg(
     "https://www.postbank.de/geschaeftskunden/produkte/finanzierung/kredite/business-kreditlinie.html",
@@ -305,10 +313,12 @@ const dbKarte = (zitat: string): Quelle =>
     `Seite Geschäftskonten: ${zitat}. Eine Debitkarte hat keinen Kreditrahmen.`,
   );
 const deutscheBank = (karte: Quelle): Halal => ({
-  zinsfreiAbStart: offen(
-    "https://www.deutsche-bank.de/content/dam/deutschebank/de/shared/pdf/kontakt-und-service/preis-und-leistungsverzeichnis-der-deutsche-bank-ag.pdf",
-    "Deutsche Bank Preis- und Leistungsverzeichnis",
-    "Preis- und Leistungsverzeichnis (Stand 1. Oktober 2026), Kontomodelle und AGB nennen keinen Guthabenzins für das Geschäftskonto. Ein Satz, dass es keinen gibt, steht auch nicht dort. Zinsen gibt es laut Anbieter auf dem eigenen Business Tagesgeld.",
+  /* VG16 (30.11.2026): schriftliche Antwort online.service@db.com vom 27.11.2026, ~/rebrand/data/vergleiche/belege/deutsche-bank-gruppe/2026-11-27-541312fb.txt. */
+  zinsfreiAbStart: schriftlich(
+    "https://www.deutsche-bank.de/gk/produktloesungen/konto-karte/geschaeftskonten.html",
+    "Deutsche Bank Kundenservice, Mail vom 27.11.2026",
+    "Schriftlich bestätigt vom Deutsche Bank Kundenservice (online.service@db.com) am 27.11.2026: „Zahlungsverkehrskonten für Geschäftskunden der Deutschen Bank sind nicht verzinst. Wenn ein gewerbliches Konto für Einlagen benötigt wird, muss ein entsprechendes Produkt eingerichtet werden.“ Das gilt für die Geschäftskonten BasicKonto, ClassicKonto, PremiumKonto und Gründerkonto. Zinsen gibt es laut Anbieter nur auf dem eigenen Business Tagesgeld.",
+    "27.11.2026",
   ),
   keinDispoAbStart: beleg(
     "https://www.deutsche-bank.de/gk/produktloesungen/finanzierung/geschaeftskreditlinie.html",
@@ -336,6 +346,21 @@ const commerzbank = (seite: string, kartenseite: string, kartenzitat: string | n
     ? beleg(kartenseite, "Commerzbank Geschäftskonto", `Seite: ${kartenzitat}. Eine Debitkarte hat keinen Kreditrahmen.`)
     : offen(COMMERZ_KONTEN, "Commerzbank Geschäftskonten", COMMERZ_OHNE_SEITE),
 });
+
+/**
+ * VG17 (30.11.2026): Das Commerzbank-Affiliate-Team schreibt seinen Partnern am 20.11.2026 über financeAds, dass das Geschäftskonto
+ * Klassik und das Geschäftskonto Premium mit 3,75 % p.a. Guthabenverzinsung laufen (vorher 2,75 %). Das ist der Beleg des Anbieters
+ * (Wortlaut im Vault unter data/vergleiche-ausbau/vg17/mails/Spam-31.txt): Das Guthaben auf diesen zwei Konten wird verzinst, also rot
+ * (Zinsen ab Start ohne Abschalten). Premium Plus und GründerAngebot nennt die Mail nicht, sie bleiben offen.
+ */
+const COMMERZ_ZINS_MAIL: Quelle = {
+  url: "https://www.financeads.net/partnerprogramme/commerzbank/",
+  stand: "20.11.2026",
+  anzeige: "Commerzbank, Mitteilung an Partner vom 20.11.2026",
+  hinweis:
+    "Mitteilung des Commerzbank-Affiliate-Teams an ihre Partner über financeAds vom 20.11.2026 („Commerzbank / 3,75% Guthabenverzinsung beim Geschäftskonto“): „Geschäftskonto Klassik, sowie Geschäftskonto Premium mit 3,75% p.a. Guthabenverzinsung (bisher 2,75% p.a. Guthabenverzinsung) - Aktionszeitraum/Laufzeit bis auf weiteres.“",
+};
+const commerzbankMitZins = (h: Halal): Halal => ({ ...h, zinsfreiAbStart: COMMERZ_ZINS_MAIL });
 
 const TARGO_PLV = "https://www.targobank.de/de/download/Preisubersicht.pdf";
 const TARGOBANK: Halal = {
@@ -390,15 +415,17 @@ const GLS: Halal = {
 };
 
 const HOLVI: Halal = {
-  zinsfreiAbStart: offen(
+  zinsfreiAbStart: schriftlich(
     "https://www.holvi.com/de/verdiene-rendite/",
-    "Holvi Verdiene Rendite",
-    "Holvi nennt Zinsen nur für einen Geldmarktfonds, nicht für das Konto: „Aktuell steht das Angebot ausschließlich für Unternehmen mit der Rechtsform GmbH oder UG zur Verfügung.“ Ein Satz zum Guthaben auf dem Konto selbst steht dort nicht, die Preisliste war nicht abrufbar.",
+    "Holvi Support, Mail vom 26.11.2026",
+    "Schriftlich bestätigt vom Holvi Support am 26.11.2026 (Anfrage #1263808): „Holvi bietet keine Verzinsung an, da es sich hier um ein Geshäftskonto und kein Privatkonto handelt.“ Zinsen nennt Holvi nur für einen eigenen Geldmarktfonds, den der Kunde selbst wählt: „Aktuell steht das Angebot ausschließlich für Unternehmen mit der Rechtsform GmbH oder UG zur Verfügung.“",
+    "26.11.2026",
   ),
-  keinDispoAbStart: beleg(
+  keinDispoAbStart: schriftlich(
     "https://www.holvi.com/de/geschaeftskonto/",
-    "Holvi Geschäftskonto",
-    "Geschäftskonto-Seite: „Holvi bietet keinen Dispokredit. Es kann nur ausgegeben werden, was auf dem Konto vorhanden ist.“",
+    "Holvi Support, Mail vom 26.11.2026, und Holvi Geschäftskonto",
+    "Schriftlich bestätigt vom Holvi Support am 26.11.2026: „Eine Möglichkeit der Überziehung des Kontos ist nicht möglich.“ Geschäftskonto-Seite: „Holvi bietet keinen Dispokredit. Es kann nur ausgegeben werden, was auf dem Konto vorhanden ist.“",
+    "26.11.2026",
   ),
   karteOhneKredit: beleg(
     "https://support.holvi.com/hc/de/articles/40582795829778-Holvi-Fee-Schedule-for-Germany",
@@ -426,31 +453,67 @@ const BUNQ: Halal = {
   ),
 };
 
+/** Abruf der Seite am 30.11.2026 (VG16). Die Seiten von Qonto und Kontist tragen kein eigenes Datum, das Hilfe-Center von Kontist nennt es im Artikel. */
+const ABRUF = "30.11.2026";
+const abruf = (url: string, anzeige: string, hinweis: string): Quelle => ({ url, stand: ABRUF, anzeige, hinweis });
+
+const QONTO_PREIS = "https://qonto.com/de/pricing";
+const QONTO_ZINSEN = "https://qonto.com/de/open-an-account/remunerated-professional-account";
+const QONTO_KARTEN = "https://qonto.com/de/payment-methods/card";
 const QONTO_VERTRAG = "https://qonto.pactsafe.io/versions/6afd624d0caaf0ecff4178f4.pdf";
-const QONTO: Halal = {
-  zinsfreiAbStart: offen(
-    QONTO_VERTRAG,
-    "Qonto Rahmenvertrag Ziffer 2.5b",
-    "Rahmenvertrag (wirksam ab 18. November 2026), Ziffer 2.5b: „Ein positiver Saldo auf einem Girokonto des Kunden kann, wenn eine bestimmte Höhe überschritten wird, dazu führen, dass Qonto zusätzliche Kosten für die Kontoführung entstehen.“ Ein Satz, dass das Konto ohne Guthabenzins läuft, steht nicht dort.",
-  ),
+type QontoPlan = "Starter" | "Basic" | "Smart" | "Premium" | "Essential" | "Business" | "Enterprise";
+/** Zeile „Guthabenzinsen“ der Preisseite je Plan, wörtlich (Abruf 30.11.2026). Starter und Basic zeigen dort einen Strich. */
+const QONTO_ZINS_ZEILE: Partial<Record<QontoPlan, string>> = {
+  Smart: "Bis zu 50.000 €: 5 % Zinsen p.a. für Neukund:innen für 2 Monate, danach 1,5 % p.a. variabel",
+  Premium: "Bis zu 100.000 €: 5 % Zinsen p.a. für Neukund:innen für 2 Monate, danach 1,5 % p.a. variabel",
+  Essential: "Bis zu 200.000 €: 5 % Zinsen p.a. für Neukund:innen für 2 Monate, danach 1,5 % p.a. variabel",
+  Business: "Bis zu 200.000 €: 5 % Zinsen p.a. für Neukund:innen für 2 Monate, danach 2 % p.a. variabel",
+  Enterprise: "Bis zu 200.000 €: 5 % Zinsen p.a. für Neukund:innen für 2 Monate, danach 2,5 % p.a. variabel",
+};
+/**
+ * Qonto, je Plan (VG16, 30.11.2026; VG18, 01.12.2026). Zins: Ab Smart zahlt Qonto laut eigener Preisseite Guthabenzinsen, aber nur nach Einschalten
+ * in der App („Aktivierung in der App erforderlich“). Elias 01.12.2026: „Grün“ ab Tarif Smart (am 30.11. war es rot, ersetzt). Starter und Basic sind
+ * laut Qonto ohne Guthabenzinsen. Dispo: nur auf Antrag.
+ * Karte: Debit Mastercard, eine Firmenkreditkarte gibt es nur auf Antrag.
+ */
+const qonto = (plan: QontoPlan): Halal => ({
+  zinsfreiAbStart:
+    plan === "Starter" || plan === "Basic"
+      ? abruf(
+          QONTO_ZINSEN,
+          "Qonto Guthabenzinsen",
+          `Qonto-Seite zu den Guthabenzinsen: „Die Zinsen kommen ab dem Smart Plan direkt auf Ihr Qonto Geschäftskonto.“ und „Guthabenzinsen gibt es ab dem Smart Plan für berechtigte Kund:innen.“ Auf der Preisseite (${QONTO_PREIS}) steht im Plan ${plan} in der Zeile „Guthabenzinsen“ ein Strich. Der Rahmenvertrag (${QONTO_VERTRAG}, Ziffer 2.5b) nennt nur mögliche Kosten bei hohem Guthaben, keinen Zins.`,
+        )
+      : abruf(
+          QONTO_PREIS,
+          "Qonto Preisseite",
+          `Preisseite, Plan ${plan}: „${QONTO_ZINS_ZEILE[plan]}“ Zeile „Guthabenzinsen“: „Erhalten Sie variable Guthabenzinsen direkt auf ihr Geschäftskonto.“ Qonto-Seite zu den Guthabenzinsen (${QONTO_ZINSEN}): „Die Zinsen kommen ab dem Smart Plan direkt auf Ihr Qonto Geschäftskonto.“ Die Zinsen schaltest du in der App ein: „Guthabenzinsen ab dem Smart-Plan gemäß den Besonderen Bedingungen Guthabenzinsen; Aktivierung in der App erforderlich.“`,
+        ),
   keinDispoAbStart: beleg(
     "https://qonto.com/de/financing/overdraft",
     "Qonto Kontokorrentkredit",
     "Seite Kontokorrentkredit: „Nach erfolgreichem Antrag ist Ihr Kontokorrentkredit direkt in Ihrem Konto verfügbar.“ Ein Kredit gibt es also nur auf eigenen Antrag.",
   ),
-  karteOhneKredit: offen(QONTO_VERTRAG, "Qonto Rahmenvertrag", "Die Karten sind Mastercard-Karten am Konto. Das Wort Debit steht dort nicht, ein Kreditrahmen auch nicht. Kein ausdrücklicher Beleg."),
-};
-
-const KONTIST: Halal = {
-  zinsfreiAbStart: offen(
-    "https://www.solarisgroup.com/customer-information/germany/de-iban/german/preis-und-leistungsverzeichnis",
-    "Kontist und Solaris Preis- und Leistungsverzeichnis",
-    "Kontist und die Partnerbank Solaris nennen keinen Guthabenzins und auch keinen Satz, dass keiner gezahlt wird. Das Preis- und Leistungsverzeichnis der Solaris SE (Version 3.3) nennt ein Entgelt: „ein Verwahrentgelt i.H.v 0,5% p.a. auf die den Allgemeinen Freibetrag übersteigenden Einlagen“ (bei Geschäftskunden ab 100.000 €).",
+  karteOhneKredit: abruf(
+    QONTO_KARTEN,
+    "Qonto Firmenkarten",
+    "Seite Firmenkarten: „Qonto bietet physische und virtuelle Debit Mastercard Karten an.“ Eine Kreditkarte gibt es nur auf Antrag: „Um eine Kreditkarte für Unternehmen bei Qonto zu beantragen, muss Ihr Unternehmen seit mindestens 6 Monaten bestehen und über stabile, konstante Einnahmen verfügen.“ Weiter: „In der Zwischenzeit können Sie jedoch unbegrenzt Firmendebitkarten, sowohl physische als auch virtuelle, für sich selbst und Ihr Team nutzen.“ Qonto selbst erklärt: „Debitkarten gewähren jedoch im Gegensatz zu klassischen Kreditkarten keinen Kredit bzw. Verfügungsrahmen.“",
   ),
-  keinDispoAbStart: offen(
-    "https://intercom.help/kontist/de/articles/11163669-zinsen-nachweise-und-eigenstandige-kundigung-deines-dispokredits",
-    "Kontist Hilfe-Center",
-    "Das Hilfe-Center (Stand 1. Juli 2026) sagt, dass es derzeit keine Möglichkeit gibt, einen Dispokredit zu beantragen. Auf der Preisseite steht kein Dispo. Kein ausdrücklicher Beleg.",
+});
+
+const KONTIST_ZINS_ARTIKEL = "https://intercom.help/kontist/de/articles/3362855-gibt-es-eine-jahressteuerbescheinigung";
+const KONTIST_DISPO_ARTIKEL = "https://intercom.help/kontist/de/articles/11163669-zinsen-nachweise-und-eigenstandige-kundigung-deines-dispokredits";
+/** Kontist (VG16, 30.11.2026): Elias, 30.11.2026: „Der Beleg reicht bei Kontist Geschäftskonto.“ Hilfe-Center von Kontist, gelesen am 30.11.2026. */
+const KONTIST: Halal = {
+  zinsfreiAbStart: abruf(
+    KONTIST_ZINS_ARTIKEL,
+    "Kontist Hilfe-Center, Artikel vom 11. Februar 2026",
+    "Hilfe-Artikel „Gibt es eine Jahressteuerbescheinigung?“ (11. Februar 2026): „Da wir keine Produkte mit Kapitalerträgen (z. B. Tagesgeld oder Sparkonten) anbieten, entstehen auf deinem Konto auch keine entsprechenden Erträge.“ und „Da bei Kontist by Shine keine Zinsen oder andere Kapitalerträge anfallen, ist ein Freistellungsauftrag bei uns nicht notwendig.“ Die Partnerbank Solaris nennt in ihrem Preis- und Leistungsverzeichnis (Version 3.3) ein Verwahrentgelt, kein Zins: „ein Verwahrentgelt i.H.v 0,5% p.a. auf die den Allgemeinen Freibetrag übersteigenden Einlagen“ (bei Geschäftskunden ab 100.000 €).",
+  ),
+  keinDispoAbStart: abruf(
+    KONTIST_DISPO_ARTIKEL,
+    "Kontist Hilfe-Center, Dispokredit",
+    "Hilfe-Artikel „Zinsen, Nachweise und eigenständige Kündigung deines Dispokredits“ (1. Juli 2026): „Bitte beachte, dass es derzeit keine Möglichkeit gibt, einen Dispokredit zu einem späteren Zeitpunkt erneut zu beantragen.“ Hilfe-Artikel „Ablehnung oder Änderung des Dispokredits“ (1. Juli 2026): „Warum wurde mein Antrag auf einen Dispokredit abgelehnt?“, Gründe sind „dein aktueller SCHUFA-Score“ und „eine noch kurze Kontobeziehung zu Kontist by Shine“. Ein Dispokredit kommt also nur auf eigenen Antrag und nach Prüfung.",
   ),
   karteOhneKredit: beleg("https://kontist.com/pricing/", "Kontist Preisseite", "Preisseite: Free „Physische Visa Debitkarte“, Start und Plus „Physische & Virtuelle Visa Debitkarten“."),
 };
@@ -476,11 +539,17 @@ const finom = (dispoSolo: boolean): Halal => ({
 });
 
 const WISE_AGB = "https://wise.com/eu/legal/terms-of-use-business";
+/*
+ * Wise Business (VG16, 30.11.2026, Gegenprobe): Die Business Customer Agreement (7. August 2026, 12.1 c) schreibt „The funds held on your Wise
+ * Business Account will not earn any interest.“ Das Cashback auf das Guthaben nennt Wise dort nicht. Der Hilfe-Artikel zum Cashback spricht von
+ * „all customers in the European Economic Area“ und nennt Business nicht ausdrücklich; die Mitteilung von Wise vom 24.01.2023 sagt „personal and
+ * business customers in Europe“. Lesertext: nur das Ergebnis (Cashback auf das Guthaben, automatisch angemeldet, Abmeldung jederzeit), rot bleibt.
+ */
 const WISE: Halal = {
-  zinsfreiAbStart: beleg(
+  zinsfreiAbStart: abruf(
     "https://wise.com/help/articles/b8sVSdAzytqVamfajSirb/how-does-balance-cashback-work",
     "Wise Hilfe, Cashback auf Guthaben",
-    "Hilfe-Artikel: „As interest rates rise, we believe it’s right to share the interest from the money you hold with us. Cashback is available to all customers in the European Economic Area (EEA).“ und „Wise pays cashback each month based on the EUR, GBP and USD you hold in your Wise account.“ Die Business Customer Agreement (7. August 2026, 12.1 c) sagt dagegen: „The funds held on your Wise Business Account will not earn any interest.“ Ob sich das Cashback abschalten lässt, ist offen.",
+    "Hilfe-Artikel: „As interest rates rise, we believe it’s right to share the interest from the money you hold with us. Cashback is available to all customers in the European Economic Area (EEA).“ und „Wise pays cashback each month based on the EUR, GBP and USD you hold in your Wise account.“ Wise-Mitteilung vom 24.01.2023 (https://newsroom.wise.com/en-CEU/223686-balance-cashback-wise-offers-european-customers-a-return-on-money-held-in-multiple-currencies/): „now offering personal and business customers in Europe the ability to get a return on money held in EUR, GBP, or USD“. Alle Kunden im EWR sind angemeldet: „Wise has automatically enrolled all customers in the EEA into receiving cashback.“ Abmelden geht jederzeit: „you can opt out at any time“. Für uns zählt das Cashback als Zins, weil Wise es jeden Monat automatisch auf das gehaltene Guthaben zahlt.",
   ),
   keinDispoAbStart: beleg(WISE_AGB, "Wise Business Customer Agreement 14.7", "Business Customer Agreement (7. August 2026), 14.7: „You promise to always have a zero or positive balance in your Wise Business Account“. Ein Dispo wird nicht angeboten."),
   karteOhneKredit: beleg(
@@ -498,6 +567,14 @@ const KT_ANTRAG = `${KT}/dokumente/antrag-geschaeftskonto/`;
 const KT_PLV = `${KT}/dokumente/preis-und-leistungsverzeichnis/`;
 const KT_MC = `${KT}/firmenkunden/konten/mastercard-business/`;
 
+/*
+ * Zitate zur offenen Karte und zum Bargeld (Stand 23.11.2026, nur im Code, nicht im Lesertext). Karte: Mastercard-Business-Seite „KT Mastercard
+ * Business ist Geschäftskonto-Girokarte und international einsetzbare Debitkarte in einem.“, Produktseite „Tägliche Abrechnung vom Guthaben auf
+ * Ihrem KT GiroKonto“; das PDF „Bedingungen für die Debit Mastercard“ (https://www.kt-bank.de/dokumente/bedingungen-fuer-die-debit-mastercard/)
+ * trägt die Überschrift „Bedingungen für die MasterCard (Kreditkarte)“, nennt „Die MasterCard ist eine Kreditkarte.“ und eine „geduldete
+ * Kontoüberziehung“. Bargeld: Preis- und Leistungsverzeichnis Teil B 1 b „eine Bargeldauszahlung pro Kalendermonat in Euro kostenfrei“, Mastercard-
+ * Business-Seite „Weltweit Bargeld abheben (dreimal im Monat gebührenfrei)*“. Mail an die KT Bank läuft (M8).
+ */
 const KT_BANK: Halal = {
   zinsfreiAbStart: beleg(
     KT_ANTRAG,
@@ -512,7 +589,7 @@ const KT_BANK: Halal = {
   karteOhneKredit: beleg(
     KT_MC,
     "KT Bank Mastercard Business",
-    "Offen, weil die Quellen sich widersprechen. Mastercard-Business-Seite: „KT Mastercard Business ist Geschäftskonto-Girokarte und international einsetzbare Debitkarte in einem.“ Produktseite: „Tägliche Abrechnung vom Guthaben auf Ihrem KT GiroKonto“. Dagegen ist das PDF „Bedingungen für die Debit Mastercard“ (https://www.kt-bank.de/dokumente/bedingungen-fuer-die-debit-mastercard/) mit „Bedingungen für die MasterCard (Kreditkarte)“ überschrieben und nennt „Die MasterCard ist eine Kreditkarte.“ und eine „geduldete Kontoüberziehung“ bei Kartenumsätzen über dem Guthaben. Wir fragen bei der KT Bank nach.",
+    "Karte offen, Antwort der KT Bank steht aus. Der Platz kann sich danach ändern.",
   ),
 };
 
@@ -533,7 +610,7 @@ const KT_QUELLEN: Record<string, Quelle> = {
   abheben: ktBeleg(
     KT_PLV,
     "KT Bank Preis- und Leistungsverzeichnis, Teil B 1 b",
-    "Die Angaben widersprechen sich. Preis- und Leistungsverzeichnis, Teil B 1 b: „mit KT Bank Debit Mastercard Business (Debitkarte) im In- und Ausland - eine Bargeldauszahlung pro Kalendermonat in Euro kostenfrei, entfällt pro Auszahlung 3,00“. Mastercard-Business-Seite (https://www.kt-bank.de/firmenkunden/konten/mastercard-business/): „Weltweit Bargeld abheben (dreimal im Monat gebührenfrei)*“. Deshalb steht hier kein Wert, bis die Bank es klärt.",
+    "Bargeld abheben: Wert offen, Antwort der KT Bank steht aus. Der Platz kann sich danach ändern.",
   ),
   einzahlen: ktBeleg(KT_PLV, "KT Bank Preis- und Leistungsverzeichnis, Teil B 1", "Preis- und Leistungsverzeichnis, Teil B 1 a: „Bargeldeinzahlungen derzeit nicht möglich“. Teil B 1 c: „auf das eigene Konto bei der KT Bank derzeit nicht verfügbar“."),
   unterkonten: ktBeleg(KT_PRODUKT, "KT Bank Produktseite GeschäftsKonto", "Die Produktseite nennt keine Unterkonten, deshalb steht hier kein Wert. Sie nennt Fremdwährungskonten: „Zusätzlich zu Ihrem KT GeschäftsKonto in Euro bieten wir Ihnen auch die Möglichkeit, Ihr Konto in folgenden Währungen zu führen“."),
@@ -755,14 +832,16 @@ const TARIFE: Tarif[] = [
     fuerWen: FREELANCE_FUER, einlagenLand: "Deutschland",
   },
   {
-    id: "grenke-business-professional", haus: "grenke", name: "Grenke", produkt: "Business Professional", domain: "grenkebank.de", halal: grenke("schlecht"), karte: "schlecht", zeile: "Grenke Business Professional",
-    kosten: { kontofuehrung: 7.9, ...buchungFrei(100, 0.1), debitkarte: null, abheben: "Fremdbank", einzahlen: { euro: 0 }, unterkonten: 0, buchhaltung: GRENKE_ANBINDUNG, einlagensicherung: "ja" },
+    id: "grenke-business-professional", haus: "grenke", name: "Grenke", produkt: "Business Professional", domain: "grenkebank.de", halal: grenke("gut"), karte: "gut", zeile: "Grenke Business Professional",
+    kosten: { kontofuehrung: 7.9, ...buchungFrei(100, 0.1), debitkarte: 0, abheben: "Fremdbank", einzahlen: { euro: 0 }, unterkonten: 0, buchhaltung: GRENKE_ANBINDUNG, einlagensicherung: "ja" },
     fuerWen: RECHTSFORMEN_KOMPLETT, einlagenLand: "Deutschland",
+    eigeneQuellen: { debitkarte: GRENKE_GIROCARD },
   },
   {
-    id: "grenke-business-premium", haus: "grenke", name: "Grenke", produkt: "Business Premium", domain: "grenkebank.de", halal: grenke("schlecht"), karte: "schlecht", zeile: "Grenke Business Premium",
-    kosten: { kontofuehrung: 14.9, ...buchungFrei(200, 0.1), debitkarte: null, abheben: "Fremdbank", einzahlen: { euro: 0 }, unterkonten: 0, buchhaltung: GRENKE_ANBINDUNG, einlagensicherung: "ja" },
+    id: "grenke-business-premium", haus: "grenke", name: "Grenke", produkt: "Business Premium", domain: "grenkebank.de", halal: grenke("gut"), karte: "gut", zeile: "Grenke Business Premium",
+    kosten: { kontofuehrung: 14.9, ...buchungFrei(200, 0.1), debitkarte: 0, abheben: "Fremdbank", einzahlen: { euro: 0 }, unterkonten: 0, buchhaltung: GRENKE_ANBINDUNG, einlagensicherung: "ja" },
     fuerWen: ["Freiberufler", "Gewerbe", "UG", "GmbH", "GbR", "OHG"], einlagenLand: "Deutschland",
+    eigeneQuellen: { debitkarte: GRENKE_GIROCARD },
   },
   {
     id: "ethikbank-geschaeftskonto", haus: "ethikbank", name: "EthikBank", produkt: "Geschäftskonto", domain: "ethikbank.de", halal: ETHIKBANK, karte: "gut", zeile: "EthikBank Geschäftskonto",
@@ -797,18 +876,18 @@ const TARIFE: Tarif[] = [
   { id: "fyrst-complete", haus: "fyrst", name: "FYRST", produkt: "Complete (Gründerkonto)", domain: "fyrst.de", halal: FYRST, zins: "unbekannt", karte: "gut", marke: "Mastercard", zeile: "Fyrst Complete (Gründerkonto)", kosten: ke({ f: 10, frei: 75, kb: 0.08, debit: 0, ab: e(0), ein: e(2.5), unter: 1, buch: HBCI5, sich: "ja" }), fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
   { id: "fyrst-premium", haus: "fyrst", name: "FYRST", produkt: "Premium", domain: "fyrst.de", halal: FYRST, zins: "unbekannt", karte: "gut", marke: "Mastercard", zeile: "Fyrst Premium", kosten: ke({ f: 24, frei: 0, kb: 0.04, debit: 0, ab: e(0), ein: e(2.5), unter: 5, buch: HBCI5, sich: "ja" }), fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
 
-  { id: "postbank-business-giro", haus: "postbank", name: "Postbank", produkt: "Business Giro", domain: "postbank.de", halal: POSTBANK, zins: "unbekannt", karte: "gut", zeile: "Postbank Business Giro", kosten: ke({ f: 12.9, frei: 0, kb: 0.28, debit: 2, ab: e(0), ein: e(3), unter: 0, buch: HBCI5, sich: "ja" }), fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
-  { id: "postbank-business-giro-aktiv", haus: "postbank", name: "Postbank", produkt: "Business Giro aktiv", domain: "postbank.de", halal: POSTBANK, zins: "unbekannt", karte: "gut", zeile: "Postbank Business Giro aktiv", kosten: ke({ f: 16.9, frei: 0, kb: 0.22, debit: 2, ab: e(0), ein: e(3), unter: 0, buch: HBCI5, sich: "ja" }), fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
-  { id: "postbank-gruenderkonto", haus: "postbank", name: "Postbank", produkt: "Gründerkonto", domain: "postbank.de", halal: POSTBANK, zins: "unbekannt", karte: "gut", zeile: "Postbank Gründerkonto", kosten: ke({ f: 16.9, frei: 0, kb: 0.22, debit: 2, ab: e(0), ein: e(3), unter: 0, buch: HBCI5, sich: "ja" }), kontofuehrungZusatz: "(im ersten Jahr 0 €)", fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
-  { id: "postbank-business-giro-aktiv-plus", haus: "postbank", name: "Postbank", produkt: "Business Giro aktiv plus", domain: "postbank.de", halal: POSTBANK, zins: "unbekannt", karte: "gut", zeile: "Postbank Business Giro aktiv plus", kosten: ke({ f: 24.9, frei: 0, kb: 0.12, debit: 2, ab: e(0), ein: e(3), unter: 0, buch: HBCI5, sich: "ja" }), fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
+  { id: "postbank-business-giro", haus: "postbank", name: "Postbank", produkt: "Business Giro", domain: "postbank.de", partner: "postbank-business", halal: POSTBANK, karte: "gut", zeile: "Postbank Business Giro", kosten: ke({ f: 12.9, frei: 0, kb: 0.28, debit: 2, ab: e(0), ein: e(3), unter: 0, buch: HBCI5, sich: "ja" }), fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
+  { id: "postbank-business-giro-aktiv", haus: "postbank", name: "Postbank", produkt: "Business Giro aktiv", domain: "postbank.de", partner: "postbank-business", halal: POSTBANK, karte: "gut", zeile: "Postbank Business Giro aktiv", kosten: ke({ f: 16.9, frei: 0, kb: 0.22, debit: 2, ab: e(0), ein: e(3), unter: 0, buch: HBCI5, sich: "ja" }), fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
+  { id: "postbank-gruenderkonto", haus: "postbank", name: "Postbank", produkt: "Gründerkonto", domain: "postbank.de", partner: "postbank-business", halal: POSTBANK, karte: "gut", zeile: "Postbank Gründerkonto", kosten: ke({ f: 16.9, frei: 0, kb: 0.22, debit: 2, ab: e(0), ein: e(3), unter: 0, buch: HBCI5, sich: "ja" }), kontofuehrungZusatz: "(im ersten Jahr 0 €)", fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
+  { id: "postbank-business-giro-aktiv-plus", haus: "postbank", name: "Postbank", produkt: "Business Giro aktiv plus", domain: "postbank.de", partner: "postbank-business", halal: POSTBANK, karte: "gut", zeile: "Postbank Business Giro aktiv plus", kosten: ke({ f: 24.9, frei: 0, kb: 0.12, debit: 2, ab: e(0), ein: e(3), unter: 0, buch: HBCI5, sich: "ja" }), fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
 
-  { id: "deutsche-bank-business-basickonto", haus: "deutsche-bank", name: "Deutsche Bank", produkt: "Business BasicKonto", domain: "deutsche-bank.de", halal: deutscheBank(dbKarte("„Deutsche Bank Card Business (Debitkarte) inklusive“")), zins: "unbekannt", karte: "gut", zeile: "Deutsche Bank Business BasicKonto", kosten: ke({ f: 14.9, frei: 0, kb: 0.3, debit: 0, ab: e(0), ein: e(0), unter: 0, buch: HBCI5, sich: "ja" }), fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
-  { id: "deutsche-bank-business-classickonto", haus: "deutsche-bank", name: "Deutsche Bank", produkt: "Business ClassicKonto", domain: "deutsche-bank.de", halal: deutscheBank(dbKarte("„Bis zu zwei Deutsche Bank Card Business (Debitkarte) inklusive“")), zins: "unbekannt", karte: "gut", zeile: "Deutsche Bank Business ClassicKonto", kosten: ke({ f: 24.9, frei: 0, kb: 0.2, debit: 0, ab: e(0), ein: e(0), unter: 0, buch: HBCI5, sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
-  { id: "deutsche-bank-business-premiumkonto", haus: "deutsche-bank", name: "Deutsche Bank", produkt: "Business PremiumKonto", domain: "deutsche-bank.de", halal: deutscheBank(dbKarte("„Zwei Deutsche Bank Card Business (Debitkarte) und zwei BusinessCard (Kreditkarten) inklusive“")), zins: "unbekannt", karte: "gut", zeile: "Deutsche Bank Business PremiumKonto", kosten: ke({ f: 39.9, frei: 0, kb: 0.1, debit: 0, ab: e(0), ein: e(0), unter: 1, buch: HBCI5, sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
-  { id: "deutsche-bank-gruenderkonto", haus: "deutsche-bank", name: "Deutsche Bank", produkt: "Gründerkonto", domain: "deutsche-bank.de", halal: deutscheBank(dbKarte("„Bis zu 2 Deutsche Bank Card Business (Debitkarte) inkl.“")), zins: "unbekannt", karte: "gut", zeile: "Deutsche Bank Gründerkonto", kosten: ke({ f: 24.9, frei: 0, kb: 0.2, debit: 0, ab: e(0), ein: e(0), unter: 0, buch: [...HBCI5, "eigenes Tool"], sich: "ja" }), kontofuehrungZusatz: "(im ersten Jahr 0 €)", fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
+  { id: "deutsche-bank-business-basickonto", haus: "deutsche-bank", name: "Deutsche Bank", produkt: "Business BasicKonto", domain: "deutsche-bank.de", partner: "deutsche-bank-business", halal: deutscheBank(dbKarte("„Deutsche Bank Card Business (Debitkarte) inklusive“")), karte: "gut", zeile: "Deutsche Bank Business BasicKonto", kosten: ke({ f: 14.9, frei: 0, kb: 0.3, debit: 0, ab: e(0), ein: e(0), unter: 0, buch: HBCI5, sich: "ja" }), fuerWen: FF_SIEBEN, einlagenLand: "Deutschland" },
+  { id: "deutsche-bank-business-classickonto", haus: "deutsche-bank", name: "Deutsche Bank", produkt: "Business ClassicKonto", domain: "deutsche-bank.de", partner: "deutsche-bank-business", halal: deutscheBank(dbKarte("„Bis zu zwei Deutsche Bank Card Business (Debitkarte) inklusive“")), karte: "gut", zeile: "Deutsche Bank Business ClassicKonto", kosten: ke({ f: 24.9, frei: 0, kb: 0.2, debit: 0, ab: e(0), ein: e(0), unter: 0, buch: HBCI5, sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
+  { id: "deutsche-bank-business-premiumkonto", haus: "deutsche-bank", name: "Deutsche Bank", produkt: "Business PremiumKonto", domain: "deutsche-bank.de", partner: "deutsche-bank-business", halal: deutscheBank(dbKarte("„Zwei Deutsche Bank Card Business (Debitkarte) und zwei BusinessCard (Kreditkarten) inklusive“")), karte: "gut", zeile: "Deutsche Bank Business PremiumKonto", kosten: ke({ f: 39.9, frei: 0, kb: 0.1, debit: 0, ab: e(0), ein: e(0), unter: 1, buch: HBCI5, sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
+  { id: "deutsche-bank-gruenderkonto", haus: "deutsche-bank", name: "Deutsche Bank", produkt: "Gründerkonto", domain: "deutsche-bank.de", partner: "deutsche-bank-business", halal: deutscheBank(dbKarte("„Bis zu 2 Deutsche Bank Card Business (Debitkarte) inkl.“")), karte: "gut", zeile: "Deutsche Bank Gründerkonto", kosten: ke({ f: 24.9, frei: 0, kb: 0.2, debit: 0, ab: e(0), ein: e(0), unter: 0, buch: [...HBCI5, "eigenes Tool"], sich: "ja" }), kontofuehrungZusatz: "(im ersten Jahr 0 €)", fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
 
-  { id: "commerzbank-klassikgeschaeftskonto", haus: "commerzbank", name: "Commerzbank", produkt: "KlassikGeschäftskonto", domain: "commerzbank.de", halal: commerzbank(COMMERZ_KLASSIK, COMMERZ_KLASSIK, "„Girocard mit Visa-Funktion (Debitkarte)“"), zins: "unbekannt", karte: "gut", zeile: "Commerzbank KlassikGeschäftskonto", kosten: ke({ f: 15.9, frei: 10, kb: 0.2, debit: 5.9, ab: e(2.5), ein: e(2.5), unter: 0, buch: HBCI5, sich: "ja" }), kontofuehrungZusatz: "(im ersten Jahr 0 €)", fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
-  { id: "commerzbank-premiumgeschaeftskonto", haus: "commerzbank", name: "Commerzbank", produkt: "PremiumGeschäftskonto", domain: "commerzbank.de", halal: commerzbank(COMMERZ_PREMIUM, COMMERZ_KONTEN, "„Girocard mit Visa-Funktion (Debitkarte)“"), zins: "unbekannt", karte: "gut", zeile: "Commerzbank PremiumGeschäftskonto", kosten: ke({ f: 34.9, frei: 50, kb: 0.15, debit: 0, ab: e(2.5), ein: e(2.5), unter: 0, buch: HBCI5, sich: "ja" }), kontofuehrungZusatz: "(in den ersten 2 Jahren 8,90 €)", fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
+  { id: "commerzbank-klassikgeschaeftskonto", haus: "commerzbank", name: "Commerzbank", produkt: "KlassikGeschäftskonto", domain: "commerzbank.de", halal: commerzbankMitZins(commerzbank(COMMERZ_KLASSIK, COMMERZ_KLASSIK, "„Girocard mit Visa-Funktion (Debitkarte)“")), zins: "schlecht", karte: "gut", zeile: "Commerzbank KlassikGeschäftskonto", kosten: ke({ f: 15.9, frei: 10, kb: 0.2, debit: 5.9, ab: e(2.5), ein: e(2.5), unter: 0, buch: HBCI5, sich: "ja" }), kontofuehrungZusatz: "(im ersten Jahr 0 €)", fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
+  { id: "commerzbank-premiumgeschaeftskonto", haus: "commerzbank", name: "Commerzbank", produkt: "PremiumGeschäftskonto", domain: "commerzbank.de", halal: commerzbankMitZins(commerzbank(COMMERZ_PREMIUM, COMMERZ_KONTEN, "„Girocard mit Visa-Funktion (Debitkarte)“")), zins: "schlecht", karte: "gut", zeile: "Commerzbank PremiumGeschäftskonto", kosten: ke({ f: 34.9, frei: 50, kb: 0.15, debit: 0, ab: e(2.5), ein: e(2.5), unter: 0, buch: HBCI5, sich: "ja" }), kontofuehrungZusatz: "(in den ersten 2 Jahren 8,90 €)", fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
   { id: "commerzbank-premiumgeschaeftskonto-plus", haus: "commerzbank", name: "Commerzbank", produkt: "PremiumGeschäftskonto Plus", domain: "commerzbank.de", halal: commerzbank(COMMERZ_PREMIUM, COMMERZ_KONTEN, "„2 Girocards mit Visa-Funktion (Debitkarte)“"), zins: "unbekannt", karte: "gut", zeile: "Commerzbank PremiumGeschäftskonto Plus", kosten: ke({ f: 54.9, frei: 250, kb: 0.1, debit: 0, ab: e(0), ein: e(0), unter: 0, buch: HBCI5, sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
   { id: "commerzbank-gruenderangebot", haus: "commerzbank", name: "Commerzbank", produkt: "GründerAngebot", domain: "commerzbank.de", halal: commerzbank(COMMERZ_KONTEN, COMMERZ_KONTEN, null), zins: "unbekannt", dispo: "unbekannt", karte: "unbekannt", zeile: "Commerzbank GründerAngebot", kosten: ke({ f: 34.9, frei: 50, kb: 0.15, debit: 0, ab: e(2.5), ein: e(2.5), unter: 0, buch: HBCI5, sich: "ja" }), kontofuehrungZusatz: "(in den ersten 2 Jahren 8,90 €)", fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
 
@@ -819,10 +898,10 @@ const TARIFE: Tarif[] = [
   { id: "hvb-businesskonto-4you", haus: "hvb", name: "HVB", produkt: "BusinessKonto 4You", domain: "hypovereinsbank.de", halal: HVB, zins: "unbekannt", dispo: "unbekannt", karte: "gut", zeile: "HVB BusinessKonto 4You", kosten: ke({ f: 25, frei: 50, kb: 0.4, debit: 0, ab: e(0), ein: e(2.5), unter: 1, buch: HBCI5, sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
   { id: "gls-geschaeftskonto", haus: "gls", name: "GLS Bank", produkt: "Geschäftskonto", domain: "gls.de", halal: GLS, zins: "unbekannt", karte: "gut", marke: "Mastercard", zeile: "GLS Geschäftskonto", kosten: ke({ f: 15, frei: 0, kb: 0.14, debit: 1.25, ab: e(0), ein: e(9.5), unter: 0, buch: HBCI5, sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
 
-  { id: "holvi-flex", haus: "holvi", name: "Holvi", produkt: "Flex", domain: "holvi.com", halal: HOLVI, zins: "unbekannt", karte: "gut", marke: "Mastercard", zeile: "Holvi Flex", kosten: ke({ f: 0, frei: 0, kb: 0.25, debit: 0, ab: p(2.5), ein: "nicht möglich", unter: 0, buch: ["DATEV", "SevDesk", "Sonstige"], sich: "teilweise" }), fuerWen: FF_SIEBEN, einlagenLand: "Finnland" },
-  { id: "holvi-lite", haus: "holvi", name: "Holvi", produkt: "Lite", domain: "holvi.com", halal: HOLVI, zins: "unbekannt", karte: "gut", marke: "Mastercard", zeile: "Holvi Lite", kosten: ke({ f: 5.36, frei: 100, kb: 0.25, debit: 0, ab: p(2.5), ein: p(2.5), unter: 2, buch: DATEV_ALLE, sich: "teilweise" }), fuerWen: FF_SIEBEN, einlagenLand: "Finnland" },
-  { id: "holvi-pro", haus: "holvi", name: "Holvi", produkt: "Pro", domain: "holvi.com", halal: HOLVI, zins: "unbekannt", karte: "gut", marke: "Mastercard", zeile: "Holvi Pro", kosten: ke({ f: 10.71, frei: "unbegrenzt", kb: 0, debit: 0, ab: p(2), ein: p(2), unter: 5, buch: DATEV_ALLE, sich: "teilweise" }), fuerWen: FF_SIEBEN, einlagenLand: "Finnland" },
-  { id: "holvi-business", haus: "holvi", name: "Holvi", produkt: "Business", domain: "holvi.com", halal: HOLVI, zins: "unbekannt", karte: "gut", marke: "Mastercard", zeile: "Holvi Business", kosten: ke({ f: 70.21, frei: "unbegrenzt", kb: 0, debit: 0, ab: p(0), ein: p(2), unter: 15, buch: DATEV_ALLE, sich: "teilweise" }), fuerWen: FF_SIEBEN, einlagenLand: "Finnland" },
+  { id: "holvi-flex", haus: "holvi", name: "Holvi", produkt: "Flex", domain: "holvi.com", halal: HOLVI, karte: "gut", marke: "Mastercard", zeile: "Holvi Flex", kosten: ke({ f: 0, frei: 0, kb: 0.25, debit: 0, ab: p(2.5), ein: "nicht möglich", unter: 0, buch: ["DATEV", "SevDesk", "Sonstige"], sich: "teilweise" }), fuerWen: FF_SIEBEN, einlagenLand: "Finnland" },
+  { id: "holvi-lite", haus: "holvi", name: "Holvi", produkt: "Lite", domain: "holvi.com", halal: HOLVI, karte: "gut", marke: "Mastercard", zeile: "Holvi Lite", kosten: ke({ f: 5.36, frei: 100, kb: 0.25, debit: 0, ab: p(2.5), ein: p(2.5), unter: 2, buch: DATEV_ALLE, sich: "teilweise" }), fuerWen: FF_SIEBEN, einlagenLand: "Finnland" },
+  { id: "holvi-pro", haus: "holvi", name: "Holvi", produkt: "Pro", domain: "holvi.com", halal: HOLVI, karte: "gut", marke: "Mastercard", zeile: "Holvi Pro", kosten: ke({ f: 10.71, frei: "unbegrenzt", kb: 0, debit: 0, ab: p(2), ein: p(2), unter: 5, buch: DATEV_ALLE, sich: "teilweise" }), fuerWen: FF_SIEBEN, einlagenLand: "Finnland" },
+  { id: "holvi-business", haus: "holvi", name: "Holvi", produkt: "Business", domain: "holvi.com", halal: HOLVI, karte: "gut", marke: "Mastercard", zeile: "Holvi Business", kosten: ke({ f: 70.21, frei: "unbegrenzt", kb: 0, debit: 0, ab: p(0), ein: p(2), unter: 15, buch: DATEV_ALLE, sich: "teilweise" }), fuerWen: FF_SIEBEN, einlagenLand: "Finnland" },
 
   { id: "bunq-free-business", haus: "bunq", name: "bunq", produkt: "Free Business", domain: "bunq.com", partner: "bunq", halal: BUNQ, karte: "gut", zeile: "bunq Free Business", kosten: ke({ f: 0, frei: 0, kb: 0.13, debit: 0, ab: e(2.99), ein: p(0.5), unter: 3, buch: [], sich: "ja" }), fuerWen: BUNQ_FUER, einlagenLand: "Niederlande" },
   { id: "bunq-core-business", haus: "bunq", name: "bunq", produkt: "Core Business", domain: "bunq.com", partner: "bunq", halal: BUNQ, karte: "gut", zeile: "bunq Core Business", kosten: ke({ f: 7.99, frei: 250 / 12, kb: 0.13, debit: 0, ab: e(0.99), ein: e(0), unter: 5, buch: [], sich: "ja" }), buchungenText: "250 im Jahr frei, danach 0,13 €", fuerWen: BUNQ_FUER, einlagenLand: "Niederlande" },
@@ -833,17 +912,17 @@ const TARIFE: Tarif[] = [
   { id: "finom-basic", haus: "finom", name: "Finom", produkt: "Basic", domain: "finom.co", halal: finom(false), karte: "gut", marke: "Visa", zeile: "Finom Basic", kosten: ke({ f: 10.71, frei: "unbegrenzt", kb: 0, debit: 0, ab: e(0), ein: "nicht möglich", unter: "unbegrenzt", buch: DATEV_ALLE, sich: "nein" }), fuerWen: FF_ALLE, einlagenLand: "keins" },
   { id: "finom-smart", haus: "finom", name: "Finom", produkt: "Smart", domain: "finom.co", halal: finom(false), karte: "gut", marke: "Visa", zeile: "Finom Smart", kosten: ke({ f: 28.56, frei: "unbegrenzt", kb: 0, debit: 0, ab: e(0), ein: "nicht möglich", unter: "unbegrenzt", buch: DATEV_ALLE, sich: "nein" }), fuerWen: FF_ALLE, einlagenLand: "keins" },
 
-  { id: "kontist-free", haus: "kontist", name: "Kontist", produkt: "Free", domain: "kontist.com", halal: KONTIST, zins: "unbekannt", dispo: "unbekannt", karte: "gut", marke: "Visa", zeile: "Kontist Free", kosten: ke({ f: 0, frei: 5, kb: 0.4, debit: 0, ab: e(2), ein: p(2.9), unter: 0, buch: ["SevDesk"], sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
-  { id: "kontist-start", haus: "kontist", name: "Kontist", produkt: "Start", domain: "kontist.com", halal: KONTIST, zins: "unbekannt", dispo: "unbekannt", karte: "gut", marke: "Visa", zeile: "Kontist Start", kosten: ke({ f: 13.09, frei: 30, kb: 0.4, debit: 0, ab: e(2), ein: p(2.9), unter: 3, buch: ["DATEV", "SevDesk", "Sonstige"], sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
-  { id: "kontist-plus", haus: "kontist", name: "Kontist", produkt: "Plus", domain: "kontist.com", halal: KONTIST, zins: "unbekannt", dispo: "unbekannt", karte: "gut", marke: "Visa", zeile: "Kontist Plus", kosten: ke({ f: 29.75, frei: 100, kb: 0.4, debit: 0, ab: e(2), ein: p(2.9), unter: 5, buch: ["DATEV", "SevDesk", "Sonstige", "eigenes Tool"], sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
+  { id: "kontist-free", haus: "kontist", name: "Kontist", produkt: "Free", domain: "kontist.com", halal: KONTIST, karte: "gut", marke: "Visa", zeile: "Kontist Free", kosten: ke({ f: 0, frei: 5, kb: 0.4, debit: 0, ab: e(2), ein: p(2.9), unter: 0, buch: ["SevDesk"], sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
+  { id: "kontist-start", haus: "kontist", name: "Kontist", produkt: "Start", domain: "kontist.com", halal: KONTIST, karte: "gut", marke: "Visa", zeile: "Kontist Start", kosten: ke({ f: 13.09, frei: 30, kb: 0.4, debit: 0, ab: e(2), ein: p(2.9), unter: 3, buch: ["DATEV", "SevDesk", "Sonstige"], sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
+  { id: "kontist-plus", haus: "kontist", name: "Kontist", produkt: "Plus", domain: "kontist.com", halal: KONTIST, karte: "gut", marke: "Visa", zeile: "Kontist Plus", kosten: ke({ f: 29.75, frei: 100, kb: 0.4, debit: 0, ab: e(2), ein: p(2.9), unter: 5, buch: ["DATEV", "SevDesk", "Sonstige", "eigenes Tool"], sich: "ja" }), fuerWen: FF_ALLE, einlagenLand: "Deutschland" },
 
-  { id: "qonto-starter", haus: "qonto", name: "Qonto", produkt: "Starter", domain: "qonto.com", halal: QONTO, zins: "unbekannt", karte: "unbekannt", zeile: "Qonto Starter", kosten: ke({ f: 0, frei: 5, kb: 0.2, debit: 5, ab: e(2), ein: "nicht möglich", unter: 0, buch: HBCI6, sich: "teilweise" }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich" },
-  { id: "qonto-basic", haus: "qonto", name: "Qonto", produkt: "Basic", domain: "qonto.com", halal: QONTO, zins: "unbekannt", karte: "unbekannt", zeile: "Qonto Basic", kosten: ke({ f: 10.71, frei: 30, kb: 0.2, debit: 0, ab: e(2), ein: "nicht möglich", unter: 0, buch: HBCI6, sich: "teilweise" }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich" },
-  { id: "qonto-smart", haus: "qonto", name: "Qonto", produkt: "Smart", domain: "qonto.com", halal: QONTO, zins: "unbekannt", karte: "unbekannt", zeile: "Qonto Smart", kosten: ke({ f: 22.61, frei: 60, kb: 0.2, debit: 0, ab: e(2), ein: "nicht möglich", unter: 1, buch: HBCI6, sich: "teilweise" }), fuerWen: FF_ALLE, einlagenLand: "Frankreich" },
-  { id: "qonto-premium", haus: "qonto", name: "Qonto", produkt: "Premium", domain: "qonto.com", halal: QONTO, zins: "unbekannt", karte: "unbekannt", zeile: "Qonto Premium", kosten: ke({ f: 46.41, frei: 200, kb: 0.1, debit: 0, ab: e(2), ein: "nicht möglich", unter: 4, buch: HBCI6, sich: "teilweise" }), fuerWen: FF_ALLE, einlagenLand: "Frankreich" },
-  { id: "qonto-essential", haus: "qonto", name: "Qonto", produkt: "Essential", domain: "qonto.com", halal: QONTO, zins: "unbekannt", karte: "unbekannt", zeile: "Qonto Essential", kosten: ke({ f: 58.31, frei: 150, kb: 0.15, debit: 0, ab: e(2), ein: "nicht möglich", unter: 9, buch: HBCI6, sich: "teilweise" }), fuerWen: FF_ALLE, einlagenLand: "Frankreich" },
-  { id: "qonto-business", haus: "qonto", name: "Qonto", produkt: "Business", domain: "qonto.com", halal: QONTO, zins: "unbekannt", karte: "unbekannt", zeile: "Qonto Business", kosten: ke({ f: 117.81, frei: 500, kb: 0.15, debit: 0, ab: e(2), ein: "nicht möglich", unter: 29, buch: HBCI6, sich: "teilweise" }), fuerWen: FF_ALLE, einlagenLand: "Frankreich" },
-  { id: "qonto-enterprise", haus: "qonto", name: "Qonto", produkt: "Enterprise", domain: "qonto.com", halal: QONTO, zins: "unbekannt", karte: "unbekannt", zeile: "Qonto Enterprise", kosten: ke({ f: 236.81, frei: 10000, kb: 0.1, debit: 0, ab: e(2), ein: "nicht möglich", unter: 99, buch: HBCI6, sich: "teilweise" }), fuerWen: FF_ALLE, einlagenLand: "Frankreich" },
+  { id: "qonto-starter", haus: "qonto", name: "Qonto", produkt: "Starter", domain: "qonto.com", halal: qonto("Starter"), karte: "gut", marke: "Mastercard", zeile: "Qonto Starter", kosten: ke({ f: 0, frei: 5, kb: 0.2, debit: 5, ab: e(2), ein: "nicht möglich", unter: 0, buch: HBCI6, sich: "teilweise" }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich" },
+  { id: "qonto-basic", haus: "qonto", name: "Qonto", produkt: "Basic", domain: "qonto.com", halal: qonto("Basic"), karte: "gut", marke: "Mastercard", zeile: "Qonto Basic", kosten: ke({ f: 10.71, frei: 30, kb: 0.2, debit: 0, ab: e(2), ein: "nicht möglich", unter: 0, buch: HBCI6, sich: "teilweise" }), fuerWen: FREELANCE_FUER, einlagenLand: "Frankreich" },
+  { id: "qonto-smart", haus: "qonto", name: "Qonto", produkt: "Smart", domain: "qonto.com", halal: qonto("Smart"), karte: "gut", marke: "Mastercard", zeile: "Qonto Smart", kosten: ke({ f: 22.61, frei: 60, kb: 0.2, debit: 0, ab: e(2), ein: "nicht möglich", unter: 1, buch: HBCI6, sich: "teilweise" }), fuerWen: FF_ALLE, einlagenLand: "Frankreich" },
+  { id: "qonto-premium", haus: "qonto", name: "Qonto", produkt: "Premium", domain: "qonto.com", halal: qonto("Premium"), karte: "gut", marke: "Mastercard", zeile: "Qonto Premium", kosten: ke({ f: 46.41, frei: 200, kb: 0.1, debit: 0, ab: e(2), ein: "nicht möglich", unter: 4, buch: HBCI6, sich: "teilweise" }), fuerWen: FF_ALLE, einlagenLand: "Frankreich" },
+  { id: "qonto-essential", haus: "qonto", name: "Qonto", produkt: "Essential", domain: "qonto.com", halal: qonto("Essential"), karte: "gut", marke: "Mastercard", zeile: "Qonto Essential", kosten: ke({ f: 58.31, frei: 150, kb: 0.15, debit: 0, ab: e(2), ein: "nicht möglich", unter: 9, buch: HBCI6, sich: "teilweise" }), fuerWen: FF_ALLE, einlagenLand: "Frankreich" },
+  { id: "qonto-business", haus: "qonto", name: "Qonto", produkt: "Business", domain: "qonto.com", halal: qonto("Business"), karte: "gut", marke: "Mastercard", zeile: "Qonto Business", kosten: ke({ f: 117.81, frei: 500, kb: 0.15, debit: 0, ab: e(2), ein: "nicht möglich", unter: 29, buch: HBCI6, sich: "teilweise" }), fuerWen: FF_ALLE, einlagenLand: "Frankreich" },
+  { id: "qonto-enterprise", haus: "qonto", name: "Qonto", produkt: "Enterprise", domain: "qonto.com", halal: qonto("Enterprise"), karte: "gut", marke: "Mastercard", zeile: "Qonto Enterprise", kosten: ke({ f: 236.81, frei: 10000, kb: 0.1, debit: 0, ab: e(2), ein: "nicht möglich", unter: 99, buch: HBCI6, sich: "teilweise" }), fuerWen: FF_ALLE, einlagenLand: "Frankreich" },
 
   // Wise: Finanzfluss nennt keine Werte für Buchungen und Bargeld, das zählt 0 Punkte (`keine Angabe`). Zins: Cashback auf Guthaben (Hilfe-Artikel).
   { id: "wise-business", haus: "wise", name: "Wise", produkt: "Business", domain: "wise.com", halal: WISE, zins: "schlecht", karte: "gut", zeile: "Wise Business", kosten: ke({ f: 0, frei: null, kb: null, debit: 0, ab: "keine Angabe", ein: "keine Angabe", unter: 0, buch: ["Sonstige"], sich: "nein" }), fuerWen: FF_ALLE, einlagenLand: "keins" },

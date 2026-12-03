@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Check } from "lucide-react";
-import { AnbieterLogo } from "@/components/AnbieterLogo";
 import { VergleichsSeite } from "@/components/vergleich/VergleichsSeite";
 import { Tabelle } from "@/components/beitrag";
 import {
@@ -21,6 +19,7 @@ import { rangfolge } from "@/lib/rangfolge";
 import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
 import { RH3, RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
+import { SPITZE_SATZ_EDELMETALL } from "@/data/reihenfolgeText";
 
 /**
  * Edelmetalle im Vergleich (Elias, 06.10.2026): dieselben Depots wie im Depot-Vergleich, noch
@@ -32,8 +31,9 @@ import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 const METALLE = GOLD_ISINS.length + SILBER_ISINS.length;
 
 /**
- * Unsere Nummer 1 bei Gold (Elias, 04.11.2026). Die Depots kommen aus der Liste unten: nur, wo der
- * Kauf beim Anbieter belegt ist (anlagenKaufbar.ts). Steuer: BFH, Urteil VIII R 7/17 vom 16.06.2020.
+ * Der Gold-ETC der Royal Mint (Elias, 04.11.2026). Die Depots kommen aus der Liste: nur, wo der Kauf beim Anbieter belegt ist
+ * (anlagenKaufbar.ts). Den Kasten „Unser Favorit für Gold“ über der Liste gibt es seit VG21-03 nicht mehr (Elias, 02.12.2026: „dieses
+ * Unser Favorit für Gold, das kann weg, dieses Ganze“). Steuer: BFH, Urteil VIII R 7/17 vom 16.06.2020.
  */
 const RM = halalAnlagen.find((a) => a.isin === ROYAL_MINT)!;
 const RM_DEPOTS = [
@@ -49,50 +49,6 @@ const RM_DEPOTS = [
  * Die Überschrift trägt nicht mehr den Produktnamen, der gehört der Anlage-Seite. Hier steht der Name nur noch als Link darauf.
  */
 const RM_PFAD = `/halal-anlagen/${RM.slug}`;
-const RM_GRUENDE = ["Barren und Münzen lieferbar", "Shariah-zertifiziert", "Gewinn nach 1 Jahr steuerfrei"];
-
-const NummerEinsGold = () => (
-  <section aria-labelledby="nummer-eins-gold" className="rounded-lg border border-border bg-card p-4 md:p-5">
-    <p className="text-[13px] font-semibold uppercase tracking-wide text-violet">Unsere Nummer 1</p>
-    <h2 id="nummer-eins-gold" className="mt-1 text-[20px] font-bold leading-snug text-foreground md:text-[22px]">
-      Unser Favorit für Gold
-    </h2>
-    <p className="mt-1 text-[14px] text-muted-foreground">
-      <Link to={RM_PFAD} className="font-semibold text-foreground underline underline-offset-[3px] hover:text-primary">
-        Royal Mint Gold-ETC
-      </Link>{" "}
-      · {RM.anbieter} · <span className="hidden md:inline">ISIN {RM.isin} · </span>
-      {RM.kostenLabel} im Jahr
-    </p>
-    <ul className="mt-2 space-y-1 md:mt-3 md:space-y-1.5">
-      {RM_GRUENDE.map((g) => (
-        <li key={g} className="flex items-center gap-2 text-[15px] text-foreground md:text-[16px]">
-          <Check className="h-[18px] w-[18px] shrink-0 text-success" aria-hidden />
-          {g}
-        </li>
-      ))}
-    </ul>
-    {/* Am Handy nur die Logos, damit die erste Anbieterkarte im ersten Schirm bleibt. Ohne Sparplan-Marke (Elias, 04.11.2026, SEO51: „erstmal egal, mach erstmal nur, dass sie da angeboten werden“). */}
-    <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 md:mt-4 md:block">
-      <p className="text-[14px] font-semibold text-foreground">Kaufbar bei</p>
-      <ul className="flex flex-wrap items-center gap-x-2 gap-y-2 md:mt-2 md:gap-x-4">
-        {RM_DEPOTS.map((a) => (
-          <li key={a.name} className="flex items-center gap-2 text-[15px] text-foreground">
-            <AnbieterLogo name={a.name} domain={a.domain} klein />
-            <span className="sr-only md:not-sr-only">{a.name}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-    <Link
-      to={RM_PFAD}
-      className="mt-3 inline-block md:mt-4 text-[15px] font-semibold text-primary hover:underline"
-    >
-      Kosten, Kurs und Zertifikat ansehen
-    </Link>
-  </section>
-);
-
 /** Die drei ETC-Häuser der Zeile „Zertifizierter ETC im Depot“ als Links auf ihre Gold-Seiten (SEO92, Plan 3.4), der Text bleibt wie er war. */
 const ETC_LINKS: Record<string, string> = {
   "Royal Mint": RM_PFAD,
@@ -400,7 +356,7 @@ const KRITERIEN = [
   },
   {
     titel: "Royal Mint kaufbar",
-    text: "Kannst du dort unsere Nummer 1 bei Gold kaufen? Diese Depots stehen in der Liste vorne.",
+    text: "Kannst du dort unsere Nummer 1 bei Gold kaufen? Diese Depots stehen hinter den ersten drei Plätzen vorne.",
   },
   {
     titel: "Gold, Silber und alles andere",
@@ -421,7 +377,7 @@ const FAQ = [
   {
     frage: "Wie entsteht die Reihenfolge?",
     antwort:
-      `Depots, bei denen du unsere Nummer 1 bei Gold kaufen kannst, stehen vorn. Danach besteht die Note je zur Hälfte aus Halal-Anlagen und aus den Kosten pro Kauf. Im Halal-Teil zählt zur Hälfte, wie viele der Gold- und Silber-ETCs wir beim Anbieter einzeln belegt haben, und zur Hälfte, wie viele Halal-ETFs und Sukuk du im selben Depot bekommst. Wie viel wir an einem Depot verdienen, zählt nie.`,
+      `Die ersten drei Plätze und ihre Noten lege ich selbst fest, keines der anderen Depots steht über diesen Noten. Danach stehen die Depots vorn, bei denen du unsere Nummer 1 bei Gold kaufen kannst. Dann besteht die Note je zur Hälfte aus Halal-Anlagen und aus den Kosten pro Kauf. Im Halal-Teil zählt zur Hälfte, wie viele der Gold- und Silber-ETCs wir beim Anbieter einzeln belegt haben, und zur Hälfte, wie viele Halal-ETFs und Sukuk du im selben Depot bekommst. Wie viel wir an einem Depot verdienen, zählt nie.`,
   },
   {
     frage: "Welcher Gold-ETC ist eure Nummer 1?",
@@ -472,33 +428,20 @@ const VergleichEdelmetalle = () => (
     titel="Halal Gold kaufen 2026"
     untertitel={`Die besten Depots für Gold und Silber ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
-    seoText={`Halal Gold kaufen 2026: ${edelmetallAnzeige.length} Depots im Vergleich, ohne Zinsen nutzbar, mit geprüften Gold- und Silber-ETCs, Favorit Royal Mint und den Kosten pro Kauf in Euro.`}
+    seoText={`Halal Gold kaufen 2026: ${edelmetallAnzeige.length} Depots im Vergleich, ohne Zinsen nutzbar, mit geprüften Gold- und Silber-ETCs, dem Gold-ETC der Royal Mint und den Kosten pro Kauf in Euro.`}
     einheit="Depots"
     einleitung={
-      <>
-        <p>
-          Gold und Silber kaufst du im Depot als Wertpapier, das physisch hinterlegt ist: Hinter
-          jedem Anteil liegen Barren im Tresor. Beim{" "}
-          <Link to={RM_PFAD} className="font-semibold text-primary hover:underline">
-            Royal-Mint-ETC
-          </Link>{" "}
-          kannst du dir das Gold sogar als Barren oder Münze ausliefern lassen.
-        </p>
-        <p>
-          Für Muslime entscheiden zwei Punkte: Liegt dein Geld dort ohne Zinsen, und welche Gold-
-          und Silberpapiere mit Shariah-Zertifikat kannst du dort kaufen? Alle Halal-Anlagen je
-          Broker stehen im{" "}
-          <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">
-            Depot-Vergleich
-          </Link>
-          .
-        </p>
-      </>
+      <p>
+        Gold und Silber kaufst du im Depot als Wertpapier, hinter jedem Anteil liegen Barren im Tresor. Ich habe{" "}
+        {edelmetallAnzeige.length} Depots verglichen, vor allem danach, ob dein Geld dort ohne Zinsen liegt und welche Gold-
+        und Silberpapiere mit Shariah-Zertifikat du kaufen kannst.
+      </p>
     }
     zeilen={EDELMETALL_ZEILEN}
     anbieter={edelmetallAnzeige}
     ansichtAlle={edelmetallVergleich}
-    sortiertNach={`Depots mit Royal Mint stehen vorn. Danach zählen Halal-Anlagen und Kosten pro Kauf je zur Hälfte. Was wir an einem Depot verdienen, zählt nie.`}
+    tabelleWieDepot
+    sortiertNach={`${SPITZE_SATZ_EDELMETALL} Danach stehen Depots mit Royal Mint vorn. Dann zählen Halal-Anlagen und Kosten pro Kauf je zur Hälfte. Was wir an einem Depot verdienen, zählt nie.`}
     kategorie="edelmetall"
     finanzMax={EDELMETALL_FINANZ_MAX}
     filter={EDELMETALL_FILTER}
@@ -507,7 +450,6 @@ const VergleichEdelmetalle = () => (
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026. Gold- und Silberpapiere: je Papier beim Anbieter geprüft, Shariah-Zertifikate in der Anlagen-Datenbank."
     kriterien={KRITERIEN}
     kriterienTitel="Worauf wir achten"
-    vorneweg={<NummerEinsGold />}
     faq={FAQ}
     ratgeber={
       <BeschreibungsBlock

@@ -1,6 +1,7 @@
 import Seo, { beitragJsonLd } from "@/components/Seo";
 import BeitragSeite, { type BeitragAbschnitt, type BeitragFrage } from "@/components/BeitragSeite";
 import { IlluDepot, IlluDispo } from "@/components/illu";
+import { KreditWarnung } from "@/components/KreditWarnung";
 import {
   B,
   Beispiel,
@@ -103,6 +104,8 @@ const abschnitte: BeitragAbschnitt[] = [
         >
           <p>Zahlen als Beispiel, Dispozinssätze liegen je nach Bank zwischen etwa 9 und 14 Prozent.</p>
         </Beispiel>
+        {/* CCD II (seit 20.11.2026): bei Zinssätzen zu Dispo und Kredit der Warnhinweis, Vault data/postfach/compliance-fuer-release.md K2 Schritt 3. */}
+        <KreditWarnung className="mt-3" />
         <p>
           Hast du Rücklagen, Gold oder Geld auf einem anderen Konto, bist du gehalten, das Minus damit
           auszugleichen. Jeder neue Gang ins Minus zählt für sich.

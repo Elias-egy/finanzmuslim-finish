@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import Seo from "@/components/Seo";
 import { findPartnerLink } from "@/data/partnerLinks";
+import { besucherLandJetzt } from "@/lib/besucherLand";
+import { landZiel } from "@/lib/landWeiche";
 import { ereignis, vorigeSeite } from "@/lib/messung";
 import { outZiel } from "@/lib/partnerSprung";
 
@@ -15,17 +17,25 @@ const Out = () => {
 
   useEffect(() => {
     if (!eintrag || !eintrag.aktiv) return;
+    // VG21: Ein Besucher aus Österreich kommt von einem deutschen Vergleichs-Link in den Österreich-Vergleich (sonst fängt
+    // das schon `LandWeiche` vor der Seite ab; dies sichert den Fall ohne Weiche).
+    const land = besucherLandJetzt();
+    const umstellung = land !== "de" ? landZiel(`/out/${kurzname ?? ""}`, land, vorigeSeite()) : null;
+    if (umstellung) {
+      navigate(`${umstellung}${search}`, { replace: true });
+      return;
+    }
     // Klick zum Partner: welcher Anbieter, von welcher Seite (die Seite davor, über den Router). Hierher kommt nur,
     // wer im neuen Tab öffnet oder tippt, bevor die Tabelle für den Sofort-Sprung geladen ist (src/lib/partnerKlick.ts).
     // PH4: Ziel aus src/lib/partnerSprung.ts, ohne die 98 KB von investmentStart.ts.
     const ergebnis = outZiel(kurzname, search);
     if (ergebnis) {
-      ereignis("partner_klick", { anbieter: kurzname ?? "", weg: "out", ...(ergebnis.direkt ? { direkt: true } : {}), von: vorigeSeite() });
+      ereignis("partner_klick", { anbieter: kurzname ?? "", weg: "out", ...(ergebnis.direkt ? { direkt: true } : {}), land, von: vorigeSeite() });
       window.location.replace(ergebnis.ziel);
       return;
     }
     // Ziel ist eine Seite bei uns (Startseite, „Depot da, noch leer“): Abfrageparameter unverändert mitnehmen.
-    ereignis("partner_klick", { anbieter: kurzname ?? "", weg: "out", von: vorigeSeite() });
+    ereignis("partner_klick", { anbieter: kurzname ?? "", weg: "out", land, von: vorigeSeite() });
     const params = search.startsWith("?") ? search.slice(1) : search;
     const trenner = eintrag.ziel.includes("?") ? "&" : "?";
     navigate(params ? `${eintrag.ziel}${trenner}${params}` : eintrag.ziel, { replace: true });

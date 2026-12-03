@@ -6,6 +6,7 @@ import { juengsterStand } from "@/lib/juengsterStand";
 import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
 import { RH3, RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
+import { SPITZE_SATZ_KRYPTO } from "@/data/reihenfolgeText";
 
 /**
  * Krypto-Vergleich.
@@ -245,7 +246,7 @@ const FAQ = [
   {
     frage: "Wie entsteht die Reihenfolge?",
     antwort:
-      "Halal-Merkmale und Kosten zählen je zur Hälfte zur Note. Jedes Halal-Merkmal belegen wir beim Anbieter, eine Partnerschaft ändert keine Note. Haben mehrere Börsen gleich viele Sterne, steht zuerst, was du über unseren Link eröffnen kannst. Danach entscheidet die Note.",
+      "Halal-Merkmale und Kosten zählen je zur Hälfte zur Note. Jedes Halal-Merkmal belegen wir beim Anbieter, eine Partnerschaft ändert keine Note. Haben mehrere Börsen gleich viele Sterne, steht zuerst, was du über unseren Link eröffnen kannst. Danach entscheidet die Note. Die Note von Bitvavo lege ich selbst fest, alle anderen rechnet die Seite.",
   },
   {
     frage: "Was ist mit Krypto-ETPs, etwa bei Scalable Capital?",
@@ -264,22 +265,15 @@ const VergleichKrypto = () => (
     seoText={`Krypto Börsen Vergleich 2026 für Muslime: ${kryptoAnzeige.length} Angebote ohne Zinsen nutzbar, mit echten Coins, Auszahlung auf die eigene Wallet und den Kosten je Kauf in Euro.`}
     einheit="Börsen"
     einleitung={
-      <>
-        <p>
-          Eine Krypto-Börse ist der Ort, an dem du Bitcoin und andere Coins kaufst. Viele bieten
-          daneben Hebel, Futures und Zinsprodukte an.
-        </p>
-        <p>
-          Das zählt hier nicht gegen eine Börse. Wir prüfen, ob du ab dem ersten Tag zinsfrei
-          kaufst, ob du echte Coins bekommst statt eines Zertifikats auf den Kurs und ob du sie auf
-          deine eigene Wallet holen kannst. Dazu kommt eine vierte Frage: Hängt das
-          kostenpflichtige Modell des Anbieters am Zins?
-        </p>
-      </>
+      <p>
+        Eine Krypto-Börse ist der Ort, an dem du Bitcoin und andere Coins kaufst. Ich habe {kryptoAnzeige.length} Börsen
+        verglichen, vor allem danach, ob du ab dem ersten Tag zinsfrei kaufst, ob du echte Coins statt eines Zertifikats
+        bekommst und ob du sie auf deine eigene Wallet holen kannst.
+      </p>
     }
     zeilen={KRYPTO_ZEILEN}
     anbieter={kryptoAnzeige}
-    sortiertNach="Sortiert nach unserer Note: Halal-Merkmale und Kosten zählen je zur Hälfte."
+    sortiertNach={`${SPITZE_SATZ_KRYPTO} Sortiert nach unserer Note: Halal-Merkmale und Kosten zählen je zur Hälfte.`}
     kategorie="krypto"
     finanzMax={KRYPTO_FINANZ_MAX}
     filter={KRYPTO_FILTER}

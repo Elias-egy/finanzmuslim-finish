@@ -54,9 +54,9 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
       .find((k) => k["@type"] === "WebPage");
 
   const SEITEN = [
-    { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot", h1: "Depot-Vergleich 2026", title: "Depot Vergleich 2026 für Muslime | finanzmuslim", anzeige: depotAnzeige },
-    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto", h1: "Girokonto-Vergleich 2026", title: "Girokonto Vergleich 2026 für Muslime | finanzmuslim", anzeige: girokontoAnzeige },
-    { name: "Geschäftskonto", Seite: VergleichGeschaeftskonto, pfad: "/vergleich/geschaeftskonto", h1: "Geschäftskonto-Vergleich 2026", title: "Geschäftskonto Vergleich 2026 für Muslime | finanzmuslim", anzeige: geschaeftskontoAnzeige },
+    { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot", h1: "Depot Vergleich 2026", title: "Depot Vergleich 2026 für Muslime | finanzmuslim", anzeige: depotAnzeige },
+    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto", h1: "Girokonto Vergleich 2026", title: "Girokonto Vergleich 2026 für Muslime | finanzmuslim", anzeige: girokontoAnzeige },
+    { name: "Geschäftskonto", Seite: VergleichGeschaeftskonto, pfad: "/vergleich/geschaeftskonto", h1: "Geschäftskonto Vergleich 2026", title: "Geschäftskonto Vergleich 2026 für Muslime | finanzmuslim", anzeige: geschaeftskontoAnzeige },
   ];
 
   for (const { name, Seite, pfad, h1, title, anzeige } of SEITEN) {
@@ -125,7 +125,7 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         expect(namen.length).toBeGreaterThan(0);
         for (const a of namen) expect(a.textContent?.trim()).toBe("Elias El-Gendy");
         expect(container.querySelector('img[src*="elias-autor"]')).not.toBeNull();
-        expect(text).toContain("Aktualisiert am: 1. Dezember 2026");
+        expect(text).toContain("Aktualisiert am: 3. Dezember 2026");
       });
 
       it("Title und H1 ohne Doppelpunkt, Title unter 60 Zeichen mit „| finanzmuslim“", () => {
@@ -176,7 +176,7 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
   it("Depot: dieselbe Zahl „ohne Zinsen nutzbar“ in Kopf, Meta und Ratgeber", () => {
     const { container } = zeige(VergleichDepot, "/vergleich/depot");
     const n = anzahlOhneZinsen(depotAnzeige);
-    expect(meta()).toContain(`${n} davon ohne Zinsen nutzbar`);
+    expect(meta()).toContain(`${n} ohne Zinsen nutzbar`);
     expect(container.textContent).toContain(`${n} der ${depotAnzeige.length} Depots kannst du ohne Zinsen nutzen`);
     expect(depotFragen().map((f) => f.antwort).join(" ")).toContain(`${n} ohne Zinsen nutzen`);
   });
@@ -191,6 +191,27 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
     expect(giroFragen().map((f) => f.antwort).join(" ")).toContain(`${n} ohne Zinsen nutzen`);
     expect(text).not.toMatch(new RegExp(`${n - 1} ?Ohne Zinsen nutzbar`));
   });
+
+  /* VG22 (SEO99): Österreich Depot und Girokonto tragen einen eigenen Title ohne Klammerzusatz, die H1 nennt das Land. */
+  for (const { name, Seite, pfad, h1, title } of [
+    { name: "Depot", Seite: VergleichDepot, pfad: "/at/vergleich/depot", h1: "Depot Vergleich Österreich 2026", title: "Depot Vergleich Österreich 2026 für Muslime | finanzmuslim" },
+    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/at/vergleich/girokonto", h1: "Girokonto Vergleich Österreich 2026", title: "Girokonto Vergleich Österreich 2026 für Muslime" },
+  ]) {
+    it(`Österreich ${name}: eigener Title unter 60 Zeichen ohne Doppelpunkt, H1 mit Land, Meta 150 bis 160 Zeichen mit der Zahl der Länderliste`, () => {
+      const { container } = zeige(Seite, pfad);
+      expect(container.querySelector("h1")?.textContent).toBe(h1);
+      expect(document.title).toBe(title);
+      expect(document.title.length).toBeLessThan(60);
+      expect(document.title).not.toContain(":");
+      expect(document.title).not.toContain("(");
+      const m = meta();
+      expect(m.startsWith(title.split(" | ")[0])).toBe(true);
+      expect(m.length).toBeGreaterThanOrEqual(150);
+      expect(m.length).toBeLessThanOrEqual(160);
+      expect(m).toMatch(/: \d+ (Broker|Konten) geprüft/);
+      expect(m).not.toMatch(/[–—]/);
+    });
+  }
 
   it("Depot: die Unterzeile trägt den Monat des Dezember-Updates (SEO93-04), das Hauptwort steht vorn", () => {
     const { container } = zeige(VergleichDepot, "/vergleich/depot");

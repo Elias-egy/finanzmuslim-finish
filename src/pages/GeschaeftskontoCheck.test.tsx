@@ -66,7 +66,7 @@ describe("Geschäftskonto-Check", () => {
       vi.advanceTimersByTime(10000);
     });
     const m = gMatch({ rechtsform: "freiberufler", bargeld: "nein", wichtig: "unterkonten" })!;
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(`Dein Match: ein Geschäftskonto bei ${m.name}`);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(`Dein Match: ein kostenloses Geschäftskonto bei ${m.name}`);
     const knoepfe = [...container.querySelectorAll<HTMLAnchorElement>("a.hc-erg-btn")];
     expect(knoepfe.length).toBe(2);
     for (const k of knoepfe) expect(k.getAttribute("href")).toMatch(new RegExp(`^${m.link}\\?src=fgko[a-z]{2}$`));

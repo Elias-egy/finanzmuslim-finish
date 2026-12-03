@@ -764,7 +764,7 @@ const HalalKreditOhneZinsen = () => {
                 </section>
 
                 {/* Erster Anbieter-Kasten nach dem zweiten Inhaltsblock, zwischen einem Viertel und einem Drittel wie bei Frontal (Elias SEO67); Money Page Girokonto */}
-                <AnbieterKasten titel="Girokonten für Muslime" anbieter={GIROS} />
+                <AnbieterKasten titel="Girokonten für Muslime" anbieter={GIROS} kreditWarnung />
 
                 <section className="mt-14">
                   <Ueber id="null-prozent" />
@@ -945,7 +945,7 @@ const HalalKreditOhneZinsen = () => {
                   </Text>
                 </section>
 
-                <AnbieterKasten titel="Girokonten ohne Zinsen" anbieter={GIROS} />
+                <AnbieterKasten titel="Girokonten ohne Zinsen" anbieter={GIROS} kreditWarnung />
 
                 <aside className="mt-12 border border-border p-5 md:p-6" aria-labelledby="ueber-den-autor">
                   <Etikett>

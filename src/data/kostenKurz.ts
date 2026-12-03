@@ -1,3 +1,29 @@
+/** Kurzform der Orderkosten je Haus in Österreich (VG19). Je Haus die Einträge der Länderlisten Depot, Gold und ETF-Sparplan. */
+const AT_ORDER_WERT: Record<string, string> = {
+  "flatex": "ab 5,90 €",
+  "traders-place": "ab 0,95 €",
+  "smartbroker-plus": "ab 1 €",
+  "trade-republic": "1 €",
+  "dkb": "10 €",
+  "scalable-capital": "0,99 €",
+  "trading-212": "0 €",
+  "bitpanda": "1 €",
+  "n26": "0,90 €",
+  "dadat": "ab 1,90 € + 0,1 %",
+};
+const AT_ORDER_KURZ: Record<string, string[]> = {
+  "flatex": ["flatex-depot-at", "flatex-depot-gold-at"],
+  "traders-place": ["traders-place-depot-at", "traders-place-depot-gold-at", "traders-place-sparplan-at"],
+  "smartbroker-plus": ["smartbroker-plus-depot-at", "smartbroker-plus-depot-gold-at", "smartbroker-plus-sparplan-at"],
+  "trade-republic": ["trade-republic-depot-at", "trade-republic-depot-gold-at", "trade-republic-sparplan-at"],
+  "dkb": ["dkb-depot-at", "dkb-depot-gold-at"],
+  "scalable-capital": ["scalable-capital-depot-at", "scalable-capital-depot-gold-at", "scalable-capital-sparplan-at"],
+  "trading-212": ["trading-212-depot-at", "trading-212-depot-gold-at", "trading-212-sparplan-at"],
+  "bitpanda": ["bitpanda-depot-at", "bitpanda-depot-gold-at", "bitpanda-sparplan-at"],
+  "n26": ["n26-depot-at", "n26-sparplan-at"],
+  "dadat": ["dadat-depot-at", "dadat-depot-gold-at"],
+};
+
 /**
  * Kurzform der Kosten fuer Tabelle, Karten und den Kasten "Unsere Nummer 1". Drei Zahlen in einer
  * Zelle verwirren ("knapp 5 Euro plus 0,25 % in Klammern mindestens 9,95, max 69 Euro", Elias,
@@ -33,15 +59,16 @@ export const KOSTEN_KURZ: Record<string, Record<string, string>> = {
   "smartbroker-plus-depot": { orderkosten: "1€, ab 500€: 0€" },
   "traders-place-depot": { orderkosten: "0,95€, ab 500€: 0€" },
   "1822direkt-aktiv-depot": { orderkosten: "ab 9,90€" },
-  // DACH1 Österreich (Prüfung 2, S-2): Preis unter 500 € aus dem belegten Satz der Länderliste (ab 500 € 0 €, steht in den Produktdetails),
-  // einzeilig, damit „Zum Angebot“ im ersten Handy-Schirm auf derselben Höhe steht wie in Deutschland.
-  "flatex-depot-at": { orderkosten: "ab 5,90€" },
-  "traders-place-depot-at": { orderkosten: "0,95€ unter 500€" },
-  "traders-place-depot-gold-at": { orderkosten: "0,95€ unter 500€" },
-  "traders-place-sparplan-at": { orderkosten: "0,95€ unter 500€" },
-  "smartbroker-plus-depot-at": { orderkosten: "1€ unter 500€" },
-  "smartbroker-plus-depot-gold-at": { orderkosten: "1€ unter 500€" },
-  "smartbroker-plus-sparplan-at": { orderkosten: "1€ unter 500€" },
+  // VG19 (01.12.2026, Elias: „Es darf nicht so Kosten pro Order …“, Österreich-Depotvergleich): Eine kurze Zahl je Depot wie in Deutschland, nie zwei Börsen in einer
+  // Zelle. Der ganze belegte Satz (Staffeln, Wiener Börse, Mindestsumme) steht in den Produktdetails. Jede Zahl steht so im belegten Satz.
+  // Depot, Gold und ETF-Sparplan Österreich tragen dieselben Werte je Haus (nur, wo das Haus in der Liste steht).
+  ...Object.fromEntries(
+    Object.entries(AT_ORDER_KURZ).flatMap(([haus, ids]) => ids.map((id) => [id, { orderkosten: AT_ORDER_WERT[haus] }] as const)),
+  ),
+  // Depotgebühr im Jahr: nur die langen Sätze (Prozent mit Mindestbetrag). flatex bleibt, wie belegt, mit der Pflichtfußnote zur Verwahrgebühr.
+  "easybank-depot-at": { orderkosten: "4,95 €", depotgebuehr: "0,12 % + 18 €" },
+  "bank-direkt-depot-at": { orderkosten: "ab 5,95 €", depotgebuehr: "0,12 %" },
+  "boerse-live-depot-at": { orderkosten: "ab 19 € + 3 €", depotgebuehr: "ab 0,25 %" },
   "captrader-depot": { orderkosten: "ab 4€" },
   "hypovereinsbank-hvb-depot": { orderkosten: "ab 20€" },
   "hypovereinsbank-smartdepot": { orderkosten: "ab 8,90€" },

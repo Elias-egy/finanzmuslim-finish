@@ -50,36 +50,44 @@ export const deals: Deal[] = [
   // CV16F H1, 07.11.2026: nur Boni, die über unseren eigenen Partnerlink gelten (Zielseite des Links
   // gelesen), nie an ein Zinsprodukt gebunden. Weggelassen: norisbank (200 € nur mit Tagesgeld-Abschluss),
   // Traders Place (Elias: „nur mit Zinsen“), Smartbroker+ (80 € nur über die Finanzfluss-Seite),
-  // Commerzbank (kein Partnerlink), 1822direkt (Konto nicht zinsfrei ab Start), Openbank (abgeraten).
+  // Commerzbank (Bonus nicht eindeutig belegt), 1822direkt (Konto nicht zinsfrei ab Start), Openbank (abgeraten).
   // Quelle: Vault hermes/funnel-pruefung/BENCHMARK-FINANZFLUSS.md H1, Belege im Laufzettel cv17.
   // VG2, 23.11.2026: Postbank (seit 09.11. eine Prämie beim Anbieter), Deutsche Bank AktivKonto, maxblue Depot, Berliner Volksbank (unter 30)
   // und ING nach der Seite des Anbieters, gelesen 23.11.2026. Berliner Volksbank und ING haben keinen Partnerlink, sie stehen nur als Hinweis.
   // Consorsbank, UmweltBank und BBBank am 23.11.2026 beim Anbieter erneut gelesen, Betrag und Frist unverändert.
-  {
-    anbieter: "comdirect Girokonto Aktiv",
-    titel: "250 € Prämie",
-    vorteil: "Eröffne das Girokonto Aktiv bei comdirect: Du bekommst 250 € Prämie.",
-    bedingungen:
-      "Laut comdirect: Einwilligung in Werbung per E-Mail und in den ersten 3 Monaten mindestens 5 Zahlungen über je 25 €. Aktion bis 23.11.2026.",
-    betrag: 250,
-    gueltigBis: "2026-11-23",
-    partnerKurzname: "comdirect-girokonto",
-    anbieterIds: ["comdirect-girokonto-aktiv"],
-    bereich: "girokonto",
-    quelle: { url: "https://www.comdirect.de/cms/lp/giro_praemie_media_wm250-aff.html", stand: "07.11.2026" },
-  },
+  // VG20, 01.12.2026: alle Einträge außer comdirect Depot beim Anbieter neu gelesen (Stand 01.12.2026). ING bis 15.12.2026 verlängert.
+  // comdirect Girokonto Aktiv entfernt (Aktion endete 23.11.2026, keine Nachfolge belegt). comdirect Depot bleibt mit Stand 07.11.2026
+  // ausgeblendet, bis die Anbieterseite gelesen ist. Commerzbank hat seit 09.11.2026 einen Partnerlink, aber noch keinen belegten Bonus (Seiten widersprechen sich: 50 € gegen 100 €).
+  // VG21-03, 02.12.2026: Finst neu (Code FINST20, Banner auf der Zielseite des Links, Vault data/vergleiche-ausbau/vg21/boni-dezember-2.md). Consorsbank und BBBank
+  // am 02.12.2026 neu gelesen, Betrag und Frist unverändert.
+  // Neu lesen spätestens am 14.12.2026, sonst fallen die Stände vom 01.12. ab 22.12. heraus.
   {
     anbieter: "Consorsbank Girokonto",
     titel: "200 € Prämie",
     vorteil: "Eröffne das Girokonto bei der Consorsbank: Du bekommst 200 € Prämie.",
     bedingungen:
-      "Laut Consorsbank: drei Monate je mindestens 1.500 € Geldeingang von einer anderen Bank und Einwilligung in E-Mail-Werbung. Antrag bis 31.01.2027.",
+      "Laut Consorsbank: in den ersten vier Monaten nach Eröffnung in drei aufeinanderfolgenden Monaten je mindestens 1.500 € von einem anderen Bankinstitut aufs neue Konto, dazu Einwilligung in E-Mail-Werbung, spätestens im dritten Monat erteilt und bis zur Gutschrift nicht widerrufen. Neukunde ist, wer in den letzten 6 Monaten kein Girokonto bei der Consorsbank hatte. Antrag bis 31.01.2027, Eröffnung bis 20.02.2027 abgeschlossen. Gilt für Konten, die ab dem 03.11.2026 beantragt werden. Die Consorsbank kann die Aktion vorzeitig beenden.",
     betrag: 200,
     gueltigBis: "2027-01-31",
     partnerKurzname: "consorsbank-girokonto",
     anbieterIds: ["consorsbank-girokonto"],
     bereich: "girokonto",
-    quelle: { url: "https://aktionen.consorsbank.de/girokonto", stand: "23.11.2026" },
+    quelle: { url: "https://www.consorsbank.de/web/Girokonto", stand: "02.12.2026" },
+  },
+  {
+    anbieter: "Finst",
+    titel: "20 € Handelsgebühren zurück",
+    vorteil: "Eröffne ein Finst-Konto mit dem Code FINST20: Du bekommst 20 € deiner Handelsgebühren zurück.",
+    gutscheincode: "FINST20",
+    bedingungen:
+      "Laut Finst: „Eröffne dein Konto vor dem 31.12 mit dem Aktionscode FINST20 und erhalte €20 an Handelsgebühren zurück. Nur für neue Kunden.“ Erste EUR-Einzahlung in beliebiger Höhe per Sofortzahlung, die 20 € an Handelsgebühren kommen sofort zurück, 30 Tage gültig.",
+    betrag: 20,
+    schild: "20 € Gebühren zurück",
+    gueltigBis: "2026-12-31",
+    partnerKurzname: "finst",
+    anbieterIds: ["finst-standard"],
+    bereich: "krypto",
+    quelle: { url: "https://finst.com/de/promotion", stand: "02.12.2026" },
   },
   {
     anbieter: "comdirect Depot",
@@ -100,37 +108,37 @@ export const deals: Deal[] = [
     titel: "100 € Startguthaben",
     vorteil: "Eröffne das Girokonto der UmweltBank: Du bekommst 100 €, dazu gehen 50 € an den NABU.",
     bedingungen:
-      "Laut UmweltBank: in den ersten drei Monaten mindestens ein Gehalts- oder Renteneingang (auch BAföG, Kindergeld).",
+      "Laut UmweltBank: in den ersten drei Monaten mindestens ein Gehalts- oder Renteneingang (auch BAföG, Kindergeld). Einwilligung in die Kundenansprache drei Monate nicht widerrufen. Auszahlung im 4. Monat. Zusätzlich 50 € der UmweltBank an den NABU.",
     betrag: 100,
     partnerKurzname: "umweltbank",
     anbieterIds: ["umweltbank-umweltgiro"],
     bereich: "girokonto",
-    quelle: { url: "https://www.umweltbank.de/konto-karte/praemie/", stand: "23.11.2026" },
+    quelle: { url: "https://www.umweltbank.de/konto-karte/praemie/", stand: "01.12.2026" },
   },
   {
     anbieter: "BBBank BetterSmart",
     titel: "50 € Startprämie",
     vorteil: "Eröffne das Konto BetterSmart: Als Neukunde bekommst du 50 € Startprämie.",
     bedingungen:
-      "Laut BBBank: Neukunde, in den letzten 24 Monaten kein Girokonto bei der BBBank.",
+      "Laut BBBank: Neukunde, in den letzten 24 Monaten kein Girokonto bei der BBBank. Auszahlung innerhalb von 8 Wochen nach Erfüllung. Aktion ohne Enddatum, die BBBank kann sie jederzeit ändern oder beenden.",
     betrag: 50,
     partnerKurzname: "bbbank-bettersmart",
     anbieterIds: ["bbbank-bettersmart"],
     bereich: "girokonto",
-    quelle: { url: "https://www.bbbank.de/privatkunden/girokonto.html", stand: "23.11.2026" },
+    quelle: { url: "https://www.bbbank.de/privatkunden/girokonto.html", stand: "02.12.2026" },
   },
   {
     anbieter: "Postbank Giro pur",
     titel: "222 € Prämie",
     vorteil: "Eröffne dein erstes Postbank Privat-Girokonto: Du bekommst 222 € Prämie.",
     bedingungen:
-      "Laut Postbank: „Bis zum 30.12.2026 222 € sichern“, Aktionszeitraum 09.11. bis 30.12.2026. Neukunde ist, wer in den letzten 6 Monaten kein Girokonto bei der Postbank hatte, das Konto muss mindestens zwölf Monate bestehen, die Prämie kommt bis Ende Februar 2027.",
+      "Laut Postbank: „Bis zum 30.12.2026 222 € sichern“, Aktionszeitraum 09.11. bis 30.12.2026. Neukunde ist, wer in den letzten 6 Monaten kein Girokonto bei der Postbank hatte, das Konto muss mindestens zwölf Monate bestehen, die Prämie kommt bis Ende Februar 2027. Der Antrag muss über postbank.de, die Postbank App oder das Online-Banking gestellt werden. Die Aktion hat ein begrenztes Budget und kann vorzeitig enden. Bei Schließung vor 12 Monaten kann die Prämie zurückgefordert werden.",
     betrag: 222,
     gueltigBis: "2026-12-30",
     partnerKurzname: "postbank",
     anbieterIds: ["postbank-giro-pur"],
     bereich: "girokonto",
-    quelle: { url: "https://www.postbank.de/privatkunden/produkte/konten-karten/girokonten.html", stand: "23.11.2026" },
+    quelle: { url: "https://www.postbank.de/privatkunden/produkte/konten-karten/girokonten/giro-pur.html", stand: "01.12.2026" },
   },
   {
     anbieter: "Deutsche Bank AktivKonto",
@@ -143,7 +151,7 @@ export const deals: Deal[] = [
     partnerKurzname: "deutsche-bank-aktivkonto",
     anbieterIds: ["deutsche-bank-aktivkonto"],
     bereich: "girokonto",
-    quelle: { url: "https://www.deutsche-bank.de/pk/topangebote.html", stand: "23.11.2026" },
+    quelle: { url: "https://www.deutsche-bank.de/pk/topangebote.html", stand: "01.12.2026" },
   },
   {
     anbieter: "maxblue Depot",
@@ -156,32 +164,32 @@ export const deals: Deal[] = [
     partnerKurzname: "maxblue-depot",
     anbieterIds: ["maxblue-depot"],
     bereich: "depot",
-    quelle: { url: "https://www.deutsche-bank.de/pk/lp/blue-deal-weeks.html", stand: "23.11.2026" },
+    quelle: { url: "https://www.deutsche-bank.de/pk/lp/blue-deal-weeks.html", stand: "01.12.2026" },
   },
   {
     anbieter: "Berliner Volksbank Girokonto blauorange",
     titel: "Bis 300 € für unter 30",
     vorteil: "Für Neukunden unter 30 gibt es beim Girokonto blauorange der Berliner Volksbank bis zu 300 €.",
     bedingungen:
-      "Laut Berliner Volksbank: Aktionszeitraum 02.11. bis 16.12.2026, 300 € für das Girokonto blauorange (unter 30). Beim Girokonto für alle gilt ein anderer Neukundenbonus. Kein Partnerlink von uns.",
+      "Laut Berliner Volksbank: Aktionszeitraum 02.11. bis 16.12.2026, 300 € für das Girokonto blauorange (18 bis 29 Jahre), Neukunde (24 Monate keine Kundenverbindung), ab dem 2. Monat fünf Monate lang je mindestens 400 € Geldeingang in einer Zahlung, Einwilligung zu Telefon und E-Mail innerhalb von vier Wochen. Auszahlung spätestens im achten Monat. Kein Partnerlink von uns.",
     betrag: 300,
-    bisZu: true,
+    bisZu: false,
     gueltigBis: "2026-12-16",
     anbieterIds: ["berliner-volksbank-girokonto"],
     bereich: "girokonto",
-    quelle: { url: "https://www.berliner-volksbank.de/privatkunden/girokonto-karten/kostenloses-girokonto.html", stand: "23.11.2026" },
+    quelle: { url: "https://www.berliner-volksbank.de/privatkunden/girokonto-karten/kostenloses-girokonto.html", stand: "01.12.2026" },
   },
   {
     anbieter: "ING Girokonto Future",
     titel: "200 € Gutschrift",
-    vorteil: "Eröffne das Girokonto bei der ING bis 30.11.2026: Du bekommst 200 € Gutschrift.",
+    vorteil: "Eröffne das Girokonto bei der ING bis 15.12.2026: Du bekommst 200 € Gutschrift.",
     bedingungen:
-      "Laut ING: Konto bis 30.11.2026 eröffnen, zwei aufeinanderfolgende monatliche Geldeingänge, Login in der ING App und Einwilligung zu „Tipps für Sie persönlich“. Kein Partnerlink von uns.",
+      "Laut ING: Konto bis 15.12.2026 eröffnen, zwei aufeinanderfolgende monatliche Geldeingänge, Login in der ING App und Einwilligung zu „Tipps für Sie persönlich“. Kein Partnerlink von uns.",
     betrag: 200,
-    gueltigBis: "2026-11-30",
+    gueltigBis: "2026-12-15",
     anbieterIds: ["ing-girokonto-future", "ing-girokonto"],
     bereich: "girokonto",
-    quelle: { url: "https://www.ing.de/girokonto", stand: "23.11.2026" },
+    quelle: { url: "https://www.ing.de/girokonto", stand: "01.12.2026" },
   },
 ];
 

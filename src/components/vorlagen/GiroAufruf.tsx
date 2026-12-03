@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { LandKnopf } from "@/components/land/LandKnopf";
 import { ArrowRight, Check, X } from "lucide-react";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import FindeDeinAngebot from "@/components/FindeDeinAngebot";
@@ -97,6 +98,8 @@ const GiroAufruf = ({ titel, gross, einleitung = "Diese zwei bekannten zahlen di
         Alle Girokonten im Vergleich
         <ArrowRight className="h-4 w-4" aria-hidden />
       </Link>
+      {/* VG21: Besucher aus Österreich bekommen zusätzlich den Knopf zum Vergleich ihres Landes (Plan Schritt 8a). */}
+      <LandKnopf kategorie="girokonto" className="mt-3 w-full" />
       <p className="mt-1 text-[12px] leading-snug text-muted-foreground">
         * Werbung: Eröffnest du über meinen Link ein Konto, bekomme ich eine Provision, ohne Mehrkosten für dich.
       </p>

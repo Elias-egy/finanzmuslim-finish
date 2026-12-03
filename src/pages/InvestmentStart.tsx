@@ -1,3 +1,4 @@
+import { NurDeutschlandZeile } from "@/components/land/LandKnopf";
 import { useEffect, useRef, useState } from "react";
 import { ereignis } from "@/lib/messung";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
@@ -17,6 +18,7 @@ import { aktuelleSubId, herkunftAufnehmen } from "@/lib/attribution";
 import { blockerFest } from "@/lib/direktLink";
 import { BROKER_START } from "@/data/brokerStart";
 import BrokerStartSeite from "@/pages/BrokerStart";
+import { FLATEX_RISIKO, FLATEX_SPARPLAN_KOSTEN } from "@/data/flatexHinweise";
 
 /**
  * Startseite je Partner: /dein-investmentstart (Scalable) und
@@ -42,6 +44,9 @@ const useSubId = (): string => {
   return subId;
 };
 
+/** Alle Seiten zu flatex (Depot und Krypto) tragen die Pflichthinweise von flatex (`src/data/flatexHinweise.ts`). */
+const istFlatex = (partner: StartPartner): boolean => partner.anbieter === "flatex";
+
 /** pos = Position des Aufrufs, wird an die SubID gehängt: h = Hero, f = Abschluss, s = Sticky. */
 const partnerLink = (partner: StartPartner, subId: string) => partner.link.replace("{SUBID}", subId);
 
@@ -55,7 +60,8 @@ const CtaBlock = ({
   onCtaClick?: () => void;
 }) => (
   <div className="flex flex-col items-center gap-3">
-    <p className="text-[14px] leading-tight text-muted-foreground">
+    {/* flatex (financeAds, 30.11.2026): Werbehinweis und Risikohinweis in der Größe des Textes (16 px, Textfarbe), an jedem Knopf. */}
+    <p className={istFlatex(partner) ? "text-[16px] leading-snug text-foreground" : "text-[14px] leading-tight text-muted-foreground"}>
       {partner.art === "app" ? "Werbung/Affiliate-Link." : "Werbung/Affiliate-Link. Gleiche Konditionen, keine Mehrkosten."}
     </p>
     <a
@@ -70,8 +76,13 @@ const CtaBlock = ({
     >
       {partner.knopf}
     </a>
+    {istFlatex(partner) && (
+      <p className="text-[16px] leading-snug text-foreground" data-flatex-risiko>
+        {FLATEX_RISIKO}
+      </p>
+    )}
     {partner.art === "depot" && (
-      <p className="text-[14px] leading-tight text-muted-foreground">
+      <p className={istFlatex(partner) ? "text-[16px] leading-snug text-foreground" : "text-[14px] leading-tight text-muted-foreground"}>
         {partner.risikoUrl ? (
           <a
             href={partner.risikoUrl}
@@ -279,6 +290,14 @@ const InvestmentStartSeite = ({ partner }: { partner: StartPartner }) => {
         path={partner.pfad}
         noindex
       />
+
+      {/* VG21: Besucher aus Österreich sehen oben, dass das Angebot nur für Deutschland gilt, und den Weg zu ihrem Vergleich.
+          Österreich-Seiten (Kurzname -at) und Steuer oder App tragen sie nie. */}
+      {!/-(at|ch)$/.test(partner.kurzname) && (istDepot || istKrypto || partner.art === "girokonto") && (
+        <div className="container pt-4 empty:hidden">
+          <NurDeutschlandZeile kategorie={istDepot ? "depot" : istKrypto ? "krypto" : "girokonto"} />
+        </div>
+      )}
 
       {/* S1 — Hero */}
       <section
@@ -674,7 +693,10 @@ const InvestmentStartSeite = ({ partner }: { partner: StartPartner }) => {
               eines Finanzinstruments oder eine diesbezügliche Beratung dar.
             </p>
           )}
-          <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
+          {/* flatex (financeAds, 30.11.2026): Werbe- und Risikohinweise nicht kleiner als der Text, Kostenhinweis zum ETF-Sparplan. */}
+          <p className={istFlatex(partner) ? "mt-3 text-[16px] leading-snug text-foreground" : "mt-3 text-[12px] leading-relaxed text-muted-foreground"}>
+            {istFlatex(partner) && `${FLATEX_RISIKO} `}
+            {istFlatex(partner) && partner.art === "depot" && `ETF-Sparplan bei flatex ${FLATEX_SPARPLAN_KOSTEN}. `}
             {istDepot && "Kapitalanlagen bergen Risiken. "}
             {partner.risikoUrl && (
               <>
@@ -712,9 +734,15 @@ const InvestmentStartSeite = ({ partner }: { partner: StartPartner }) => {
                       ? `Deine Aktien prüfen mit ${partner.anbieter}`
                       : `Dein zinsfreies Konto bei ${partner.anbieter}`}
               </p>
-              <p className="text-[12px] text-muted-foreground">
-                Werbung/Affiliate-Link{istDepot ? " · Kapitalanlagen bergen Risiken." : ""}
-              </p>
+              {istFlatex(partner) ? (
+                <p className="text-[15px] leading-snug text-foreground">
+                  Werbung/Affiliate-Link · {FLATEX_RISIKO}
+                </p>
+              ) : (
+                <p className="text-[12px] text-muted-foreground">
+                  Werbung/Affiliate-Link{istDepot ? " · Kapitalanlagen bergen Risiken." : ""}
+                </p>
+              )}
             </div>
             <span className="text-[10px] tracking-wide text-muted-foreground shrink-0 md:hidden">Werbung</span>
             <a
@@ -731,8 +759,10 @@ const InvestmentStartSeite = ({ partner }: { partner: StartPartner }) => {
               {partner.knopf}
             </a>
           </div>
-          {istDepot && (
-            <p className="mt-1.5 text-center text-[10px] text-muted-foreground md:hidden">Kapitalanlagen bergen Risiken.</p>
+          {istFlatex(partner) ? (
+            <p className="mt-1.5 text-center text-[14px] leading-snug text-foreground md:hidden">{FLATEX_RISIKO}</p>
+          ) : (
+            istDepot && <p className="mt-1.5 text-center text-[10px] text-muted-foreground md:hidden">Kapitalanlagen bergen Risiken.</p>
           )}
         </div>
       </div>

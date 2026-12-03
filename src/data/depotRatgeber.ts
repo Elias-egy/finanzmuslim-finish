@@ -1,6 +1,7 @@
 import { DEPOT_FINANZ_MAX, DEPOT_ZEILEN } from "@/data/brokerVergleich";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { kostenKurz } from "@/data/kostenKurz";
+import { FLATEX_SPARPLAN_KOSTEN, FLATEX_VERWAHR, istFlatexDepot } from "@/data/flatexHinweise";
 import { anzahlOhneZinsen, meisteHalalVon, type RohAnbieter } from "@/data/vergleichHelfer";
 import { kreditKurz, kreditSache, zinsHinweis } from "@/data/zinsHinweise";
 import { anlageVon, etfListe, sparplanAuf } from "@/data/halalEtfListe";
@@ -103,10 +104,15 @@ export const vorteile = (a: RohAnbieter): Punkt[] => {
     const n = anzahl(a, key);
     if (n) p.push({ text: gross(n.text) });
   }
-  if (a.werte.depotgebuehr === "0€") p.push({ text: "Kostenlose Depotführung" });
+  /* flatex (financeAds, 30.11.2026): zu „ohne Depotgebühr“ die Fußnote, zu „kostenlos“ beim ETF-Sparplan der Kostenhinweis. */
+  const flatex = istFlatexDepot(a.id);
+  if (a.werte.depotgebuehr === "0€") p.push({ text: flatex ? `Kostenlose Depotführung, ${FLATEX_VERWAHR}` : "Kostenlose Depotführung" });
   if (kreuz?.art !== "order" && orderKurz(a)) p.push({ text: `Order: ${orderKurz(a)}` });
   const ab = sparrateAb(a);
-  if (ab) p.push({ text: `ETF-Sparplan ab ${ab}${a.werte.etfSparplanKosten === "0€" ? ", kostenlos" : ""}` });
+  if (ab) {
+    const sparplan0 = a.werte.etfSparplanKosten === "0€";
+    p.push({ text: `ETF-Sparplan ab ${ab}${sparplan0 ? (flatex ? ` für 0€ ${FLATEX_SPARPLAN_KOSTEN}` : ", kostenlos") : ""}` });
+  }
   return p;
 };
 
@@ -187,34 +193,55 @@ export const DEPOT_HALAL_SATZ =
 /** Zusätzliche Fragen aus der Secondary-Box der Karte vergleich-depot.seo.json, Antworten nur aus diesen Daten. */
 export const depotFragen = (): Array<{ frage: string; antwort: string }> => {
   const f: Array<{ frage: string; antwort: string }> = [];
-  const eins = depotVorn[0];
-  if (eins) {
-    const etf = anzahl(eins, "halalEtfsFonds");
-    const zins = zinsHinweis("depot", eins)?.split(". ")[0];
-    f.push({
-      frage: "Welcher ist der beste Broker für Muslime?",
-      antwort: `In unserem Vergleich liegt ${eins.name} vorn${etf ? `: Du kaufst dort ${etf.text}` : ""}${zins ? `, und ${klein(zins)}` : ""}. Welcher Broker zu dir passt, hängt davon ab, was du kaufen willst. Die Tabelle oben zeigt alle ${depotAnzahl} Depots.`,
-    });
+  /* flatex (financeAds, 30.11.2026): „Wir können nicht sagen, dass wir die besten für etwas sind. Wir können lediglich die
+     Merkmale aufzeigen, welche Muslime an flatex mögen könnten.“ Darum keine Frage nach dem „besten“ Broker und kein „vorn“:
+     nur die belegten Merkmale aus der Tabelle (Halal-ETFs und Fonds, Zins auf dem Cash-Konto). */
+  const flatexDepot = depotAnzeige.find((a) => istFlatexDepot(a.id));
+  if (flatexDepot) {
+    const etf = anzahl(flatexDepot, "halalEtfsFonds");
+    const zins = zinsHinweis("depot", flatexDepot)?.split(". ")[0];
+    if (etf || zins) {
+      f.push({
+        frage: "Was mögen Muslime an flatex?",
+        antwort: `Merkmale, die Muslime an flatex mögen könnten: ${[
+          etf ? `Du kaufst dort ${etf.text}` : "",
+          zins ? (etf ? klein(zins) : zins) : "",
+        ]
+          .filter(Boolean)
+          .join(", und ")}. Welcher Broker zu dir passt, hängt davon ab, was du kaufen willst. Die Tabelle oben zeigt alle ${depotAnzahl} Depots.`,
+      });
+    }
   }
   f.push({
     frage: "Was ist ein Halal-Broker?",
     antwort: `Ein Broker ist nicht von sich aus halal. Es zählt unter anderem, ob du das Depot ohne Zinsen nutzen kannst, ob du dort Halal-Anlagen kaufst und ob du einen Kredit des Brokers nutzt. Von den ${depotAnzahl} Depots in unserem Vergleich kannst du ${depotOhneZinsen} ohne Zinsen nutzen.`,
   });
-  // „Ist Trade Republic halal?“ steht seit SEO82 auf /blog/trade-republic-alternative (Kein Doppel, Karte vergleich-depot.seo.json).
-  for (const [id, name] of [["scalable-capital-free-broker", "Scalable Capital"]] as const) {
+  // „Ist Trade Republic halal?“ steht seit SEO82 auf /blog/trade-republic-alternative, „Ist Scalable Capital halal?“ seit VG22 (SEO99) auf dem Versus-Beitrag
+  // /blog/scalable-capital-vs-trade-republic (Kein Doppel, Karte vergleich-depot.seo.json). Hier steht dafür „Ist S Broker halal?“ (Platz 1 im Release, Abschnitt
+  // „broker-s-broker-direkt-depot“ im Broker-Teil). Antwort nur aus den Daten: Zins laut Preisübersicht (Quelle der Zeile „Ohne Zinsen nutzbar“), Halal-ETFs x von y.
+  for (const [id, name] of [["s-broker-direkt-depot", "S Broker"]] as const) {
     const a = depotAnzeige.find((x) => x.id === id);
     if (!a) continue;
+    const q = a.quellen?.zinsfreiAbStart;
+    const preis =
+      a.werte.zinsfreiAbStart === "gut" && q && /preisuebersicht/.test(q.url) && /0,00 ?%/.test(q.hinweis)
+        ? `Laut Preisübersicht von ${name} liegt der Zins auf dem Euro-Guthaben bei 0,00 %.`
+        : "";
+    // Der erste Satz des Zinshinweises sagt dasselbe wie die Preisübersicht, es bleibt der Rest (das KontoPlus).
+    const zinsRest = zinsHinweis("depot", a);
     f.push({
       frage: `Ist ${name} halal?`,
       antwort: [
         DEPOT_HALAL_SATZ,
         halalSatz(a, `Bei ${name}`),
-        zinsHinweis("depot", a),
+        preis,
+        preis && zinsRest ? zinsRest.split(". ").slice(1).join(". ") : zinsRest,
       ]
         .filter(Boolean)
         .join(" "),
     });
   }
+  const eins = depotVorn[0];
   if (eins) {
     const sparab = depotVorn.map((a) => ({ a, v: erstesEuro(String(a.werte.sparrate ?? "")) })).filter((x) => x.v !== null);
     const minV = sparab.length ? Math.min(...sparab.map((x) => x.v as number)) : null;

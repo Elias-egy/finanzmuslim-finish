@@ -81,14 +81,14 @@ export const BROKER_SATZ = `In meiner Liste stehen ${GOLD_ETC_ZAHL} Gold-ETCs mi
 
 /**
  * Bekannte Apps, je mit einer belegten Tatsache, nie mit einem Urteil (Elias, 28.10.2026: „die
- * bekanntesten Broker sind nicht die besten“). finanzen.net zero: 3 der 4 Gold-ETCs aus dem
+ * bekanntesten Broker sind nicht die besten“). Finanzen invest: 3 der 4 Gold-ETCs aus dem
  * Edelmetall-Vergleich, je mit Anbieter-Beleg in `anlagenKaufbar.ts` (der Test zählt nach); die Suche in
  * der Produktliste des Anbieters findet Invesco Physical Gold nicht (28.10.2026). XTB: Anbieter-Beleg
  * https://www.xtb.com/de/zinsen. Bison fiel heraus: Für „nicht im Angebot“ fand der Prüfer keine Fundstelle.
  */
 export const BEKANNTE_GOLD = [
   // Farbe und „nur“ wie im Portfolio-Plan (Elias, 28.10.2026, MC3c): Lücke gelb, Zinsen leicht rot.
-  { name: "finanzen.net zero", domain: "finanzen.net", vor: "nur", gross: "3 von 4", klein: "Gold-ETCs mit Zertifikat", ton: "gelb" },
+  { name: "Finanzen invest", domain: "finanzen.net", vor: "nur", gross: "3 von 4", klein: "Gold-ETCs mit Zertifikat", ton: "gelb" },
   { name: "XTB", domain: "xtb.com", gross: "Zinsen", klein: "automatisch eingeschaltet", ton: "rot" },
 ] as const;
 

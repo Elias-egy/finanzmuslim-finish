@@ -995,7 +995,7 @@ const AutoKaufenOhneZinsen = () => {
                 </section>
 
                 {/* SEO89 MUSS 9: Auto-Geld für die nächsten Jahre aufs Girokonto ohne Zinsen (Elias, WT 35), Kasten wie HalalKreditOhneZinsen.tsx */}
-                <AnbieterKasten titel="Girokonten für Muslime" anbieter={GIROS} />
+                <AnbieterKasten titel="Girokonten für Muslime" anbieter={GIROS} kreditWarnung />
 
                 <aside className="mt-12 border border-border p-5 md:p-6" aria-labelledby="ueber-den-autor">
                   <Etikett>

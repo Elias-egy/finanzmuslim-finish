@@ -252,7 +252,7 @@ export const LOGO_SCHNAPPSCHUSS: Record<LogoKategorie, { logos: LogoAnbieter[]; 
   "Krypto": {
     "logos": [
       {
-        "name": "finanzen.net zero",
+        "name": "Finanzen invest",
         "domain": "finanzen.net"
       },
       {

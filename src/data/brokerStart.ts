@@ -87,7 +87,7 @@ export const BROKER_START: Record<string, BrokerStart> = {
     // Risikohinweis „deutlich sichtbar und in der gleichen Schriftgröße wie der Text“; bei 0 € Orderentgelt für ETFs der
     // Kostenhinweis (ohne Vorgabe zur Größe). Elias 08.11.2026: keine grauen Kleinzeilen oben, darum in der Fußnote.
     pflicht: "Investieren birgt Verlustrisiken.",
-    kostenHinweis: "ETF-Sparplan bei flatex zzgl. marktüblicher Spreads, Zuwendungen, Produktkosten.",
+    kostenHinweis: "ETF-Sparplan bei flatex zzgl. marktüblicher Spreads, Zuwendungen und Produktkosten.",
     // Elias' Einrichtung vom 08.11.2026 mit OS-Ende vom 12.11., geschnitten in ~/rebrand/cv22f-videos/schnitt (plan_fl.json, plan_os.json, CV27V).
     video: { src: "/videos/einrichtung-flatex.mp4", poster: "/videos/einrichtung-flatex-poster.jpg" },
   },
