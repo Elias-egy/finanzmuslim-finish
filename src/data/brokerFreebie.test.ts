@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { BROKER_HONORABLE, BROKER_KARTEN, BROKER_SRC, FLATEX_SPARPLAN, brokerLink } from "./brokerFreebie";
+import { BROKER_KARTEN, BROKER_SRC, FLATEX_SPARPLAN, brokerLink } from "./brokerFreebie";
 import { BROKER_PLAETZE, DEPOT_VERGLEICH_PFAD } from "./brokerSeitePlaetze";
 import { TOP3 } from "./depotTop3";
 import { depotAnzeige } from "./vergleichAnzeige";
@@ -30,7 +30,7 @@ describe("Broker-Freebie /vorlagen/broker-vergleich (BT1, 13.11.2026)", () => {
     expect(new Set(BROKER_PLAETZE.map((k) => k.src)).size).toBe(3);
     expect(BROKER_PLAETZE.map((k) => k.src)).not.toContain(BROKER_SRC.vergleich);
     for (const k of BROKER_PLAETZE) expect(vergleich(k.id).link, k.id).toBe(`/out/${k.out}`);
-    expect(BROKER_PLAETZE.map((k) => k.id)).not.toContain(BROKER_HONORABLE.id);
+    expect(BROKER_PLAETZE.map((k) => k.id)).not.toContain("scalable-capital-free-broker");
     expect(DEPOT_VERGLEICH_PFAD).toBe("/vergleich/depot");
   });
 
@@ -38,10 +38,11 @@ describe("Broker-Freebie /vorlagen/broker-vergleich (BT1, 13.11.2026)", () => {
     for (const k of BROKER_PLAETZE) expect(k.zinsfrei, k.id).toBe(true);
   });
 
-  it("führt Scalable Capital als Honorable Mention", () => {
+  it("hält Scalable Capital nur als Karte für den Check, nicht auf der Seite (Elias 03.12.2026: „Scalable nicht“)", () => {
     expect(BROKER_KARTEN).toHaveLength(5);
-    expect(BROKER_HONORABLE.id).toBe("scalable-capital-free-broker");
-    expect(BROKER_HONORABLE.rolle).toBe("honorable");
+    expect(BROKER_KARTEN.find((k) => k.rolle === "honorable")?.id).toBe("scalable-capital-free-broker");
+    const seite = readFileSync("src/pages/vorlagen/BrokerVergleich.tsx", "utf8");
+    expect(/Scalable|Honorable/i.test(seite)).toBe(false);
   });
 
   it("führt jeden Broker über einen aktiven Partnerlink des Vergleichs", () => {

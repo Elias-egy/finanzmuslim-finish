@@ -207,10 +207,10 @@ const Vergleiche = () => {
           to="/check?quelle=quiz"
           className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center rounded-lg bg-primary px-8 text-[17px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover sm:w-auto"
         >
-          Match finden
+          Selbsttest starten
         </Link>
         )}
-        {land === "de" && <p className="mt-2 text-[14px] text-muted-foreground">3 Fragen, 60 Sekunden, kostenlos</p>}
+        {land === "de" && <p className="mt-2 text-[14px] text-muted-foreground">Finde in 3 Fragen, was zu dir passt. 60 Sekunden, kostenlos.</p>}
       </header>
 
       <div className="mt-12 space-y-12">

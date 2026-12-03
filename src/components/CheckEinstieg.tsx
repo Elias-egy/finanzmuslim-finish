@@ -154,7 +154,7 @@ const Knopf = ({ quelle, art, stelle }: { quelle: CheckQuelle; art: string; stel
     onClick={() => ereignis("freebie_check_klick", { check: true, quelle, art, im: "freebie", stelle })}
     className={`ce-knopf ce-knopf--${stelle}`}
   >
-    Match finden
+    Selbsttest starten
     <ArrowRight aria-hidden />
   </Link>
 );
@@ -286,7 +286,7 @@ export const MatchUnten = ({
     </h2>
     <MatchBuehne art={art} quelle={quelle} />
     <Link to={to} onClick={onClick} className="ce-knopf ce-knopf--unten">
-      Match finden
+      Selbsttest starten
       <ArrowRight aria-hidden />
     </Link>
   </aside>

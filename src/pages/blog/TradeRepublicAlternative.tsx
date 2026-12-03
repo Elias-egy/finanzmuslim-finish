@@ -89,7 +89,7 @@ const MatchKnopf = ({ stelle, className = "" }: { stelle: string; className?: st
     onClick={() => ereignis("freebie_check_klick", { check: true, quelle: "blog", im: "blog", seite: PFAD, stelle })}
     className={`group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-[16px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover ${className}`}
   >
-    Finde dein Match
+    Selbsttest starten
     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
   </Link>
 );
@@ -481,7 +481,7 @@ const TradeRepublicAlternative = () => {
             etikett="Dein Match"
             titel="Welches Depot passt zu dir?"
             ziel={MATCH_ZIEL}
-            knopf="Finde dein Match"
+            knopf="Selbsttest starten"
             knopfKnoten={<MatchKnopf stelle="leiste" className="mt-4 w-full" />}
           />
 
@@ -708,7 +708,7 @@ const TradeRepublicAlternative = () => {
                     onClick={() => ereignis("freebie_check_klick", { check: true, quelle: "blog", im: "blog", seite: PFAD, stelle: "kasten" })}
                     className="ce-knopf"
                   >
-                    Finde dein Match
+                    Selbsttest starten
                     <ArrowRight aria-hidden />
                   </Link>
                 </aside>

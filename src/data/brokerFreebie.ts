@@ -56,7 +56,7 @@ export const BROKER_SRC = {
 
 /**
  * Alle Broker, die die Seite kennt. Die Reihenfolge der Seite steht hier nicht: Platz 1 bis 3 liest `brokerSeitePlaetze.ts`
- * aus dem Depot-Vergleich (VG23, Elias SEO99-17); Scalable bleibt Honorable Mention.
+ * aus dem Depot-Vergleich (VG23, Elias SEO99-17); Scalable steht nicht mehr auf der Seite (Elias 03.12.2026), die Karte bleibt für den Check.
  */
 const AUFBAU: { id: string; out: string; rolle: BrokerRolle; src: string }[] = [
   { id: "s-broker-direkt-depot", out: "s-broker", rolle: "weitere", src: BROKER_SRC.sBroker },
@@ -113,8 +113,6 @@ export const baueBrokerKarte = (id: string, out: string, rolle: BrokerRolle, src
 };
 
 export const BROKER_KARTEN: BrokerKarte[] = AUFBAU.map(({ id, out, rolle, src }) => baueBrokerKarte(id, out, rolle, src));
-
-export const BROKER_HONORABLE = BROKER_KARTEN.find((k) => k.rolle === "honorable")!;
 
 /** Link wie im Aktien-Freebie: Partnerweg des Vergleichs plus Kennung der Stelle. */
 export const brokerLink = (out: string, src: string) => `/out/${out}?src=${src}`;

@@ -82,7 +82,7 @@ const NaechsterTeil = ({ wort, quelle: quelleDirekt, className = "" }: Props) =>
         onClick={() => ereignis("freebie_check_klick", { check: true, quelle: quelle ?? "keine", im: "freebie", stelle: "ende", wort: wort ?? quelle })}
         className="ce-knopf"
       >
-        Match finden
+        Selbsttest starten
         <ArrowRight aria-hidden />
       </Link>
     </aside>

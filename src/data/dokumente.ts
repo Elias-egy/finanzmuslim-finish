@@ -85,7 +85,7 @@ const CHECK = "/check?quelle=quiz";
 
 const match: DokGruppe = {
   id: "match",
-  titel: "Dein Match finden",
+  titel: "Dein Selbsttest",
   satz: `${KONTEN_GETESTET} Bankkonten, ${DEPOTS_GETESTET} Depots. Ich habe sie alle getestet.`,
   gross: true,
   bloecke: [
@@ -96,7 +96,7 @@ const match: DokGruppe = {
           id: "check",
           titel: "Bankkonto oder Depot",
           satz: "Ein paar Fragen, dann siehst du, was zu dir passt.",
-          knopf: "Match finden",
+          knopf: "Selbsttest starten",
           ziel: { art: "intern", pfad: CHECK },
         },
       ],

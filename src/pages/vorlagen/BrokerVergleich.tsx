@@ -6,7 +6,7 @@ import { DEPOTS_GETESTET } from "@/data/halalFinanzCheckKern";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import { ANBIETER_LOGOS } from "@/data/anbieterLogos";
 import eliasAutor from "@/assets/elias-autor.webp";
-import { BROKER_HONORABLE, BROKER_SRC, brokerLink, type BrokerKarte } from "@/data/brokerFreebie";
+import { BROKER_SRC, brokerLink, type BrokerKarte } from "@/data/brokerFreebie";
 import { BROKER_PLAETZE, DEPOT_VERGLEICH_PFAD } from "@/data/brokerSeitePlaetze";
 import { ereignis } from "@/lib/messung";
 import { FLATEX_RISIKO, FLATEX_VERWAHR } from "@/data/flatexHinweise";
@@ -79,7 +79,7 @@ const BrokerVergleich = () => {
         noindex
         noindexFolgen
         title="Meine Top 3 Halal Broker im Vergleich | finanzmuslim"
-        description={`Aus über 30 Brokern verglichen: ${NAMEN} mit Islamic ETFs, Gold, Sukuk und Kosten. Dazu Scalable Capital als Honorable Mention.`}
+        description={`Aus über 30 Brokern verglichen: ${NAMEN} mit Islamic ETFs, Gold, Sukuk und Kosten.`}
         path="/vorlagen/broker-vergleich"
         brotkrumen={[{ name: "Top 3 Halal Broker", path: "/vorlagen/broker-vergleich" }]}
       />
@@ -172,18 +172,7 @@ const BrokerVergleich = () => {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-[16px] leading-snug text-foreground" data-broker-weitere>
-              Honorable Mention:{" "}
-              <a
-                href={brokerLink(BROKER_HONORABLE.out, BROKER_HONORABLE.src)}
-                rel="sponsored noopener"
-                onClick={() => klick(BROKER_HONORABLE)}
-                className="font-bold text-primary hover:underline"
-              >
-                {BROKER_HONORABLE.name}*
-              </a>
-            </p>
-            <p className="mt-2 text-[16px] leading-snug text-foreground" data-broker-ganzer-vergleich>
+            <p className="mt-4 text-[16px] leading-snug text-foreground" data-broker-ganzer-vergleich>
               <Link to={DEPOT_VERGLEICH_PFAD} className="font-bold text-primary hover:underline">
                 Zum ganzen Depot-Vergleich
               </Link>

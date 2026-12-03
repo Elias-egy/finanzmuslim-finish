@@ -53,7 +53,10 @@ describe("Broker-Freebie: Seite und Messung", () => {
     expect(karten).toEqual(["s-broker", "smartbroker", "flatex"]);
     expect(wahl.querySelector('[data-broker-karte="s-broker"] a')!.getAttribute("href")).toBe("/out/s-broker?src=bvsbd");
     expect(wahl.querySelector('[data-broker-karte="flatex"] a')!.getAttribute("href")).toBe("/out/flatex?src=bvfx");
-    expect(wahl.querySelector("[data-broker-weitere] a")!.getAttribute("href")).toBe("/out/scalable?src=bvsc");
+    // Elias 03.12.2026: „Scalable nicht“, keine Honorable Mention mehr, kein Scalable-Link und kein Name auf der Seite.
+    expect(wahl.querySelector("[data-broker-weitere]")).toBeNull();
+    expect(container.querySelector('a[href*="scalable"]')).toBeNull();
+    expect(container.textContent).not.toMatch(/Scalable|Honorable/i);
   });
 
   it("zeigt die Order als Grundpreis ohne „ab“ und nennt den Kreditrahmen nur bei flatex", () => {

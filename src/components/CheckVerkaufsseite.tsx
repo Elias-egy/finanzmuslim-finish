@@ -125,7 +125,7 @@ const CheckVerkaufsseite = ({ onStart, art }: { onStart: (stelle: string) => voi
         <div className="hc-wrap hc-kopf-innen">
           <img src="/apple-touch-icon.png" alt="finanzmuslim" width={40} height={40} className="hc-logo" />
           <button type="button" className="hc-btn hc-btn--klein hc-btn--dunkel" onClick={() => onStart("kopf")}>
-            Match finden
+            Selbsttest starten
           </button>
         </div>
       </header>
@@ -158,7 +158,7 @@ const CheckVerkaufsseite = ({ onStart, art }: { onStart: (stelle: string) => voi
                 {/* RN16 (Elias RN15-03: „was ist der Unterschied zwischen erst Bankkonten vergleichen und Match finden? Das verstehe ich auch
                     nicht“): beide Knöpfe starteten seit RN10-01 denselben Check, darum bleibt nur einer. */}
                 <button type="button" className="hc-btn hc-btn--gross" onClick={() => onStart("hero")}>
-                  Match finden
+                  Selbsttest starten
                   <Pfeil />
                 </button>
               </div>

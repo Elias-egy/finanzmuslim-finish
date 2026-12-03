@@ -37,16 +37,16 @@ const Entry = ({ item, onClick }: { item: NavEntry; onClick?: () => void }) =>
 
 /**
  * RN19 (Elias RN16-13/RN16-42: „nur noch diesen einen Call to Action … immer gleich“): Wo der Knopf oben im Beitrag nichts Eigenes zum Thema
- * hat, führt er zum Check und heißt wie überall „Match finden“ (seit VG23-02 „Finde dein Match“, KOPF_AUFRUF). Die Girokonto-Beiträge öffnen den Bankkonto-Check, nie „Depot-Vergleich“.
+ * hat, führt er zum Check und heißt wie überall „Selbsttest starten“ (KOPF_AUFRUF; vorher „Match finden“, „Finde dein Match“). Die Girokonto-Beiträge öffnen den Bankkonto-Check, nie „Depot-Vergleich“.
  */
 /** Vergleichsseiten ohne Guide-Leiste (SEO92): /vergleiche, /vergleiche/methodik, /vergleich/…, auch unter /at oder /ch. */
 const VERGLEICH_PFAD = /^(\/[a-z]{2})?\/vergleiche?(\/|$)/;
 
 /* VG23-02 (Elias 03.12.2026: „Und auch dieses Match finden. Probier mal da auch die Call to Actions besser zu machen … Guck mal, was ein
    guter Call to Action wäre“): der Kopfknopf heißt wie der Aufruf im Blog „Finde dein Match“ (Elias SEO102-02, A2: „Finde dein Match“
-   bleibt). Du-Form, sagt, was du bekommst, und ist auf Seite und Blog dasselbe Wort. Gold mit dunkler Schrift und Pfeil, damit er auf der
+   bleibt). Seit 03.12.2026 überall „Selbsttest starten“ (Elias: „Nenne zum Beispiel Selbsttest“; Wort wie bei Depot-Findern und Versicherungs-Checks). Du-Form, sagt, was du bekommst, und ist auf Seite und Blog dasselbe Wort. Gold mit dunkler Schrift und Pfeil, damit er auf der
    blauen Leiste als Hauptaufruf erkennbar ist (VG23-02: „da nimmst du diesen Gelb-Touch anstatt dem Lila-Touch“). */
-export const KOPF_AUFRUF = "Finde dein Match";
+export const KOPF_AUFRUF = "Selbsttest starten";
 const KOPF_STANDARD = { ziel: "/check?quelle=kopf", text: KOPF_AUFRUF, ohneZum: true };
 const KOPF_KONTO = { ziel: "/check?art=konto&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true };
 /** Goldene Pille des Kopfknopfs (Leiste und Beitragskopf): fett, dunkle Schrift auf Gold (Kontrast 10 : 1), Pfeil rechts. */

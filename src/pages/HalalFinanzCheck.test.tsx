@@ -53,7 +53,7 @@ describe("Verkaufsseite", () => {
       const { unmount } = zeige(`/check?quelle=${quelle}`);
       expect(titel()).toBe("Welches Konto oder Depot passt wirklich zu dir?");
       expect(screen.queryByText("Was willst du als Erstes halal machen?")).toBeNull();
-      expect(screen.getAllByRole("button", { name: /Match finden|Erste Frage starten/ }).length).toBeGreaterThanOrEqual(3);
+      expect(screen.getAllByRole("button", { name: /Selbsttest starten|Erste Frage starten/ }).length).toBeGreaterThanOrEqual(3);
       unmount();
     }
   });
@@ -142,7 +142,7 @@ describe("Verkaufsseite", () => {
     expect(titel()).toBe("Welches Depot passt wirklich zu dir?");
   });
 
-  it("oben nur ein Knopf „Match finden“ (RN16, Elias RN15-03: Unterschied zu „Erst Bankkonten vergleichen“ unklar), er startet den Check, kein Link aus dem Ablauf", () => {
+  it("oben nur ein Knopf „Selbsttest starten“ (RN16, Elias RN15-03: Unterschied zu „Erst Bankkonten vergleichen“ unklar), er startet den Check, kein Link aus dem Ablauf", () => {
     const { container } = zeige("/check?art=konto");
     expect([...container.querySelectorAll("main a")]).toHaveLength(0);
     expect(screen.queryByRole("button", { name: /vergleichen/ })).toBeNull();
@@ -183,15 +183,15 @@ describe("Chat", () => {
     expect(container.querySelector(".hc-chat .hc-sprech")?.textContent).toBe("Kein Problem. Dann fang mit dem Konto an, das ist der leichteste Schritt.");
   });
 
-  it("„Match finden“ öffnet auf derselben Route die erste Frage: Bankkonto immer grün „am beliebtesten“, aus der Aktien-Liste dazu orange „passt zu deiner Liste“ (RN16-08)", async () => {
+  it("„Selbsttest starten“ öffnet auf derselben Route die erste Frage: Bankkonto immer grün „am beliebtesten“, aus der Aktien-Liste dazu orange „passt zu deiner Liste“ (RN16-08)", async () => {
     const a = zeige("/check?quelle=aktienliste");
-    await tippe(/^Match finden/);
+    await tippe(/^Selbsttest starten/);
     expect(titel()).toBe("Was suchst du gerade?");
     expect(screen.getAllByText("passt zu deiner Liste").length).toBe(1);
     expect(screen.getAllByText("am beliebtesten").length).toBe(1);
     a.unmount();
     zeige("/check?quelle=homepage");
-    await tippe(/^Match finden/);
+    await tippe(/^Selbsttest starten/);
     expect(screen.getAllByText("am beliebtesten").length).toBe(1);
     expect(screen.queryByText("passt zu deiner Liste")).toBeNull();
   });

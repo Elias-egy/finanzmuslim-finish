@@ -32,7 +32,7 @@ describe("Seite /dokumente", () => {
     expect(eroeffnen.getAttribute("href")).toBe("/out/flatex?src=dokfl");
     const check = container.querySelector('[data-dok="check"] a') as HTMLAnchorElement;
     expect(check.getAttribute("href")).toBe("/check?quelle=quiz");
-    expect([...container.querySelectorAll("a")].filter((a) => a.textContent === "Match finden" && a.closest("main")).length).toBe(1);
+    expect([...container.querySelectorAll("a")].filter((a) => a.textContent === "Selbsttest starten" && a.closest("main")).length).toBe(1);
   });
 
   it("zeigt die vier Einrichtungsvideos, je mit Video und Knopf direkt zum Anbieter", () => {

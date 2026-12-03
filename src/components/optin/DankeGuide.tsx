@@ -94,7 +94,7 @@ const DankeGuide = ({ vorname }: { vorname?: string }) => {
               Ich habe alle Anbieter selbst als Muslim getestet. Ein paar Fragen, dann weißt du, welches Konto zu dir passt. Kostenlos, unter zwei Minuten.
             </p>
             <Aufruf to={DANKE_GUIDE_TEST} gross className="mt-5 block">
-              Match finden
+              Selbsttest starten
               <ArrowRight className="h-5 w-5" aria-hidden />
             </Aufruf>
           </div>

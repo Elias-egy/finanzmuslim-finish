@@ -8,7 +8,7 @@ import { gMatch } from "@/data/geschaeftskontoCheck";
 
 /**
  * Geschäftskonto-Check (SEO89): der Chat startet ohne Verkaufsseite mit Frage 1, nach zwei oder drei Antworten kommt der Ladescreen,
- * dann das Match mit einem Knopf zum Anbieter. Auf der Geschäftskonto-Seite führt „Match finden“ hierher, sonst in den allgemeinen Check.
+ * dann das Match mit einem Knopf zum Anbieter. Auf der Geschäftskonto-Seite führt „Selbsttest starten“ hierher, sonst in den allgemeinen Check.
  */
 const Ort = () => <output data-testid="ort">{useLocation().pathname + useLocation().search}</output>;
 
@@ -100,7 +100,7 @@ describe("Geschäftskonto-Check", () => {
   });
 });
 
-describe("Kopfknopf „Finde dein Match“ (VG23-02, war „Match finden“)", () => {
+describe("Kopfknopf „Selbsttest starten“ (VG23-02, 03.12.2026)", () => {
   const kopf = (pfad: string) =>
     render(
       <HelmetProvider>
@@ -110,7 +110,7 @@ describe("Kopfknopf „Finde dein Match“ (VG23-02, war „Match finden“)", (
       </HelmetProvider>,
     );
   const ziele = (c: HTMLElement) =>
-    [...c.querySelectorAll<HTMLAnchorElement>("a")].filter((a) => a.textContent === "Finde dein Match").map((a) => a.getAttribute("href"));
+    [...c.querySelectorAll<HTMLAnchorElement>("a")].filter((a) => a.textContent === "Selbsttest starten").map((a) => a.getAttribute("href"));
 
   it("führt auf dem Geschäftskonto-Vergleich in den Geschäftskonto-Check", () => {
     const { container } = kopf("/vergleich/geschaeftskonto");
