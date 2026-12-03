@@ -227,6 +227,19 @@
 
     --border: 220 16% 90%;
     --input: 220 16% 90%;
+
+    /* Blog-Farben (SEO99, G1), wortgleich aus fm-seo97-muster seo99-muster d786d67 index.css Z. 286 bis 295. Hier gebraucht vom Inhaltsverzeichnis
+       der Vergleichs-Ratgeber (`Base44Inhalt`): Karte, Linie, Gold-Strich (--blog-akzent). */
+    --blog-grund: 37.5 50% 96.9%;
+    --blog-kasten: 40 45% 94%;
+    --blog-karte: 0 0% 100%;
+    --blog-text: 222 16% 24%;
+    --blog-linie: 36 30% 86%;
+    --blog-akzent: var(--spark); --blog-akzent-text: var(--spark-foreground);
+    --blog-markierung: 44 100% 82%;
+    --blog-marke: 30 8% 88%;
+    --blog-tief: 222 60% 14%;
+    --blog-dunkel: 222 30% 12%;
     --ring: 219 100% 49%;
 
     --nav: 0 0% 100%;
@@ -305,6 +318,17 @@
 
     --border: 222 14% 19%;
     --input: 222 14% 22%;
+
+    /* Blog im neuen Aufbau: dunkle Entsprechung (wortgleich aus fm-seo97-muster d786d67 index.css Z. 376 bis 384). */
+    --blog-grund: 222 22% 9.5%;
+    --blog-kasten: 222 20% 14.5%;
+    --blog-karte: 221 25% 12%;
+    --blog-text: 220 16% 82%;
+    --blog-linie: 220 27% 97% / 0.14;
+    --blog-markierung: 42 45% 24%;
+    --blog-marke: 222 20% 18%;
+    --blog-tief: 222 45% 16%;
+    --blog-dunkel: 222 30% 12%;
 
     --nav: 223 24% 6%;
     --nav-foreground: 220 27% 97%;

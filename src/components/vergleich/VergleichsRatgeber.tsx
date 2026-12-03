@@ -1,86 +1,21 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AlertTriangle, Check, ChevronRight, Lightbulb, ListTree, X } from "lucide-react";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
+import { Base44Inhalt, type InhaltEintrag } from "@/components/blog/base44Inhalt";
 import { AngebotsKnopf, BonusSchild } from "./VergleichsBausteine";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
 /**
  * Der Blogteil unter einer Vergleichstabelle wie bei Finanzfluss im hellen Modus (Vault hermes/funnel-pruefung/
  * BENCHMARK-VERGLEICHSSEITE.md Abschnitt 5 V2; SEO77 am 08.11.2026 an finanzfluss.de/vergleich/depot gemessen): ab 1280
- * links das Inhaltsverzeichnis, in der Mitte der Text (höchstens 720 px), rechts mitlaufend die Nummer 1. Am Handy ein
- * runder Knopf unten rechts, der das Verzeichnis als schwebende Karte öffnet. Maße: Fließtext 18/28, H2 26/34, H3 22/30,
+ * links das Inhaltsverzeichnis, in der Mitte der Text (höchstens 720 px), rechts mitlaufend die Nummer 1. Das Verzeichnis ist seit
+ * VG23 (Elias 03.12.2026: „einheitlich mit dem Blog-Stil“) dieselbe Karte wie im Blog (`Base44Inhalt`, Gold-Strich bei der aktuellen
+ * Stelle, kein Aufruf darin). Am Handy ein runder Knopf unten rechts, der dieselben Einträge als schwebende Karte öffnet. Maße: Fließtext 18/28, H2 26/34, H3 22/30,
  * Abstände H2 40, H3 32, Absatz 16, Kasten 24.
  */
 
-export type RatgeberEintrag = { id: string; titel: string };
-
-/**
- * Aktiv ist der letzte Abschnitt, dessen Überschrift schon unter dem Kopf der Seite durch ist. So bleibt er markiert, auch
- * wenn seine Überschrift längst aus dem Bild ist (der Beobachter aus dem Blog kennt nur sichtbare Überschriften).
- */
-const useAbschnitt = (ids: string[]) => {
-  const [aktiv, setAktiv] = useState<string | null>(null);
-  const schluessel = ids.join(",");
-  useEffect(() => {
-    let rahmen = 0;
-    const messen = () => {
-      rahmen = 0;
-      let treffer: string | null = null;
-      for (const id of schluessel.split(",")) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top < 140) treffer = id;
-      }
-      setAktiv(treffer);
-    };
-    const anfordern = () => {
-      if (!rahmen) rahmen = requestAnimationFrame(messen);
-    };
-    messen();
-    addEventListener("scroll", anfordern, { passive: true });
-    addEventListener("resize", anfordern);
-    return () => {
-      removeEventListener("scroll", anfordern);
-      removeEventListener("resize", anfordern);
-      cancelAnimationFrame(rahmen);
-    };
-  }, [schluessel]);
-  return aktiv;
-};
-
-/** Wie bei Finanzfluss: eine durchgehende graue Linie von 4 px links, der aktive Abschnitt blau und fett. */
-const Verzeichnis = ({
-  eintraege,
-  aktiv,
-  onWahl,
-}: {
-  eintraege: RatgeberEintrag[];
-  aktiv: string | null;
-  onWahl?: () => void;
-}) => (
-  <>
-    <p className="mb-3 text-[14px] font-semibold uppercase leading-[22px] tracking-[1px] text-muted-foreground">
-      Inhaltsverzeichnis
-    </p>
-    <ol>
-      {eintraege.map((e, i) => (
-        <li key={e.id}>
-          <a
-            href={`#${e.id}`}
-            onClick={onWahl}
-            aria-current={aktiv === e.id ? "location" : undefined}
-            className={`block border-l-4 pb-6 pl-6 text-[16px] leading-6 transition-colors ${
-              aktiv === e.id
-                ? "border-primary font-semibold text-foreground"
-                : "border-border text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            {i + 1}. {e.titel}
-          </a>
-        </li>
-      ))}
-    </ol>
-  </>
-);
+/** Ein Eintrag des Verzeichnisses: die H2 des Ratgebers, wichtige H3 mit `tief: true` (eingerückt). Wie im Blog, ohne Nummern. */
+export type RatgeberEintrag = InhaltEintrag;
 
 /**
  * Am Handy: runder Knopf unten rechts, nur solange der Blogteil im Bild ist. Antippen holt das Verzeichnis
@@ -88,11 +23,9 @@ const Verzeichnis = ({
  */
 const HandyVerzeichnis = ({
   eintraege,
-  aktiv,
   bereich,
 }: {
   eintraege: RatgeberEintrag[];
-  aktiv: string | null;
   bereich: React.RefObject<HTMLDivElement>;
 }) => {
   const [sichtbar, setSichtbar] = useState(false);
@@ -143,7 +76,7 @@ const HandyVerzeichnis = ({
             role="dialog"
             aria-modal="true"
             aria-label="Inhaltsverzeichnis"
-            className="fixed bottom-[calc(24px+env(safe-area-inset-bottom,0px))] right-6 z-50 max-h-[calc(100dvh-140px)] w-[calc(100%-68px)] max-w-[340px] overflow-y-auto rounded-lg bg-card p-4 shadow-[0_4px_24px_rgba(0,0,0,0.16),0_0_2px_rgba(0,0,0,0.16)]"
+            className="fixed bottom-[calc(24px+env(safe-area-inset-bottom,0px))] right-6 z-50 max-h-[calc(100dvh-140px)] w-[calc(100%-68px)] max-w-[340px] overflow-y-auto rounded-[16px] border border-[hsl(var(--blog-linie))] bg-[hsl(var(--blog-karte))] p-4 shadow-[0_4px_24px_rgba(0,0,0,0.16),0_0_2px_rgba(0,0,0,0.16)]"
           >
             <button
               ref={zu}
@@ -154,7 +87,7 @@ const HandyVerzeichnis = ({
             >
               <X className="h-5 w-5" aria-hidden />
             </button>
-            <Verzeichnis eintraege={eintraege} aktiv={aktiv} onWahl={() => setOffen(false)} />
+            <Base44Inhalt fenster eintraege={eintraege} onWahl={() => setOffen(false)} />
           </div>
         </>
       )}
@@ -173,15 +106,12 @@ export const VergleichsRatgeber = ({
   auszeichnung?: string;
   children: ReactNode;
 }) => {
-  const aktiv = useAbschnitt(eintraege.map((e) => e.id));
   const bereich = useRef<HTMLDivElement>(null);
   return (
     <div className="mt-14 border-t border-border pt-10 xl:grid xl:grid-cols-[minmax(220px,290px)_minmax(0,720px)_minmax(240px,290px)] xl:justify-between xl:gap-x-4">
-      <aside className="hidden xl:block" aria-label="Inhaltsverzeichnis">
-        <div className="sticky top-24">
-          <Verzeichnis eintraege={eintraege} aktiv={aktiv} />
-        </div>
-      </aside>
+      {/* Die Karte klebt selbst (100 px unter der Oberkante, unter der festen Kopfleiste von 68 px); `self-start`, damit das Rasterfeld nicht
+          über die ganze Zeile gestreckt ist und die Karte beim Scrollen wirklich mitläuft. */}
+      <Base44Inhalt immerKleben eintraege={eintraege} className="hidden self-start xl:block" />
 
       <div ref={bereich} className="min-w-0 max-w-[720px]">
         {children}
@@ -207,7 +137,7 @@ export const VergleichsRatgeber = ({
         </aside>
       )}
 
-      <HandyVerzeichnis eintraege={eintraege} aktiv={aktiv} bereich={bereich} />
+      <HandyVerzeichnis eintraege={eintraege} bereich={bereich} />
     </div>
   );
 };

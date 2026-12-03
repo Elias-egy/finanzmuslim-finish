@@ -43,8 +43,9 @@ export const BeschreibungsBlock = ({
   methodik?: boolean;
 }) => {
   const eintraege: RatgeberEintrag[] = [
-    ...abschnitte.map((a) => ({ id: a.id, titel: a.titel })),
-    { id: "so-vergleichen-wir", titel: "So vergleichen wir" },
+    /* VG23: im Verzeichnis (Blog-Karte) die volle H2, wenn sie in eine bis zwei Zeilen passt (bis 46 Zeichen), sonst der Kurzname. */
+    ...abschnitte.map((a) => ({ id: a.id, titel: a.ueberschrift && a.ueberschrift.length <= 46 ? a.ueberschrift : a.titel })),
+    { id: "so-vergleichen-wir", titel: kriterienTitel.length <= 46 ? kriterienTitel : "So vergleichen wir" },
     ...(faq.length ? [{ id: "haeufige-fragen", titel: "Häufige Fragen" }] : []),
   ];
   return (
