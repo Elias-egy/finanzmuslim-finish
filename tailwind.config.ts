@@ -15,6 +15,14 @@ export default {
       },
     },
     extend: {
+      // Eine Schrift (VG23-09, Elias 03.12.2026: „Es muss alles einheitlich sein, die Schriftarten“): die kleinen Etiketten im
+      // Blog (Thema, Datum, Brotkrumen, aus dem frontal-Muster) standen in Maschinenschrift (`font-mono`). `font-mono` ergibt jetzt
+      // Figtree wie die Wortmarke; so muss keine Beitragsdatei angefasst werden. `font-sans` (Tailwind-Standard: Systemschrift)
+      // ergibt ebenfalls Figtree.
+      fontFamily: {
+        sans: ["Figtree", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        mono: ["Figtree", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+      },
       // Blau als Schrift folgt --primary-text (im dunklen Modus aufgehellt); Hintergründe und Ränder bleiben --primary.
       textColor: {
         primary: {

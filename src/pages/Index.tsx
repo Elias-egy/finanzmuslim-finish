@@ -22,12 +22,12 @@ import { FacebookLogo, InstagramLogo, TikTokLogo, YouTubeLogo } from "@/componen
 import Aufruf from "@/components/Aufruf";
 import Seo, { startseiteJsonLd } from "@/components/Seo";
 import WissenSlider, { type WissenKarte } from "@/components/WissenSlider";
+import { beitragBySlug, beitragPfad } from "@/data/wissenBeitraege";
 import Tagesgewinner from "@/components/TagesgewinnerSpaeter";
 import MotivBild from "@/components/MotivBild";
 import OsWelt, { OS_GRUND } from "@/components/OsWelt";
 import guideVorschau from "@/assets/halal-starter-guide-vorschau.webp";
 import { MIT_OS } from "@/config/phase";
-import { ANZAHL_KAUFBAR } from "@/data/halalAnlagenZahl";
 import { ANZAHL_HALAL_ANLAGEN } from "@/data/anzahlen";
 
 import eliasCutout from "@/assets/elias-freigestellt.webp";
@@ -71,76 +71,30 @@ const calculators = [
   { title: "Inflationsrechner", to: "/inflationsrechner", icon: TrendingDown },
 ];
 
-/** Erste vier sind die beliebtesten. Danach die uebrigen Themen. */
+/**
+ * Bereich „Blog“ der Startseite (VG23-08, Elias 03.12.2026: „Die Blogbeiträge auf der Hauptseite … müssen auch ein neues
+ * Design haben. Die ist Investieren, Liste, Datenbank. Da machen wir einfach unsere besten Blogs hin“). Statt Freebie-Listen und
+ * Datenbank stehen hier die Beiträge nah an den Vergleichen: Halal ETFs und Depot, Girokonto, Gold, Aktien. Titel, Satz und
+ * Adresse kommen aus dem Register (`wissenBeitraege`), damit nichts doppelt gepflegt wird. „Neu“ nur an frisch erschienenen.
+ */
+const BESTE_BEITRAEGE = [
+  "halal-etfs",
+  "trade-republic-alternative",
+  "scalable-capital-vs-trade-republic",
+  "girokonto-ohne-zinsen",
+  "halal-gold-kaufen",
+  "sind-aktien-halal",
+  "ist-bitcoin-halal",
+  "halal-kredit-ohne-zinsen",
+];
+const NEU = new Set(["trade-republic-alternative", "scalable-capital-vs-trade-republic", "ist-bitcoin-halal"]);
 const wissenKarten: WissenKarte[] = [
-  { thema: "Investieren", titel: "Beste Halal ETFs 2026", to: "/blog/halal-etf", motiv: "etf", neu: true },
-  {
-    thema: "Liste",
-    titel: "Haram oder halal: 12 Verträge aus dem Alltag",
-    to: "/vorlagen/vertrags-ampel",
-    motiv: "ampel",
-    beliebt: true,
-  },
-  {
-    thema: "Liste",
-    titel: `${ANZAHL_KAUFBAR} halal Anlagen, die du wirklich kaufen kannst`,
-    to: "/vorlagen/halal-anlagen",
-    motiv: "liste",
-    beliebt: true,
-  },
-  {
-    thema: "Datenbank",
-    titel: "Halal-Anlagen finden",
-    to: "/halal-anlagen",
-    motiv: "datenbank",
-    beliebt: true,
-  },
-  {
-    thema: "Liste",
-    titel: "Ist diese Aktie halal?",
-    to: "/vorlagen/aktien-check",
-    motiv: "spickzettel",
-    beliebt: true,
-  },
-  {
-    thema: "Investieren",
-    titel: "Ist Bitcoin halal?",
-    to: "/blog/ist-bitcoin-halal",
-    motiv: "krypto",
-    neu: true,
-  },
-  {
-    thema: "Alltag",
-    titel: "Haus kaufen ohne Zinsen",
-    to: "/blog/haus-kaufen-ohne-zinsen",
-    motiv: "haus",
-    neu: true,
-  },
-  {
-    thema: "Alltag",
-    titel: "Ist Ratenzahlung haram?",
-    to: "/blog/ratenzahlung-haram",
-    motiv: "raten",
-  },
-  {
-    thema: "Alltag",
-    titel: "Ist eine Versicherung haram?",
-    to: "/blog/sind-versicherungen-haram",
-    motiv: "versicherung",
-  },
-  {
-    thema: "Alltag",
-    titel: "Halal Kredit ohne Zinsen",
-    to: "/blog/halal-kredit",
-    motiv: "kredit",
-    neu: true,
-  },
-  { thema: "Grundlagen", titel: "Zinsen im Islam", to: "/blog/zinsen-im-islam", motiv: "zins" },
-  { thema: "Investieren", titel: "Halal Gold kaufen", to: "/blog/halal-gold-kaufen", motiv: "gold", neu: true },
-  { thema: "Alltag", titel: "Girokonto ohne Zinsen", to: "/blog/girokonto-ohne-zinsen", motiv: "karte", neu: true },
-  { thema: "Alltag", titel: "Ist Leasing haram?", to: "/blog/ist-leasing-haram", motiv: "auto", neu: true },
-  { thema: "Grundlagen", titel: "Unsicherheit im Vertrag (Gharar)", to: "/blog/gharar", motiv: "gharar", neu: true },
-  { thema: "Grundlagen", titel: "Glücksspiel (Maysir)", to: "/blog/maysir", motiv: "maysir", neu: true },
+  ...BESTE_BEITRAEGE.flatMap((slug) => {
+    const b = beitragBySlug(slug);
+    return b && !b.bald
+      ? [{ thema: b.thema, titel: b.name, text: b.desc, to: beitragPfad(b), neu: NEU.has(slug) }]
+      : [];
+  }),
   { titel: "Alle Beiträge ansehen", to: "/blog", schlicht: true },
 ];
 
@@ -506,9 +460,9 @@ const Index = () => {
       <section className="section-card">
         <div className="section-inner">
           <p className="eyebrow">Blog</p>
-          <h2 className="section-title mt-2">Verstehen, bevor du anlegst</h2>
+          <h2 className="section-title mt-2">Unsere besten Beiträge</h2>
           <p className="section-text mt-3 max-w-[640px]">
-            Von Zinsen über Ratenkauf bis Gold: die Themen, die im Alltag wirklich vorkommen.
+            Halal ETFs, das passende Depot, ein Girokonto ohne Zinsen und Gold: hier fängst du an.
           </p>
 
           <div className="mt-6 lg:mt-10">

@@ -2,16 +2,13 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import BlogKachel from "@/components/BlogKachel";
-import { type MotivName } from "@/components/motive";
 
 export type WissenKarte = {
   thema?: string;
   titel: string;
   to?: string;
-  /** Motivbild oben in der Karte. */
-  motiv?: MotivName;
-  /** Eine der vier beliebtesten Karten: kraeftiger Rahmen und Etikett. */
-  beliebt?: boolean;
+  /** Ein Satz unter dem Titel (aus dem Register der Beiträge). */
+  text?: string;
   /** Frisch veroeffentlicht: goldenes Etikett "Neu" (bis VG23-02 violett). */
   neu?: boolean;
   /** Schlichte Abschlusskarte ohne Motivbild. */
@@ -52,65 +49,48 @@ const WissenSlider = ({ karten }: { karten: WissenKarte[] }) => {
 
       <div
         ref={spur}
-        className="-mx-2 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-2 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-2 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-2 pb-6 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {karten.filter((k) => k.to).map((k) => {
+          /* VG23-09: Karte im Stil der neuen Blog-Vorlage (Base44, fm-seo97-muster seo99-muster bestenlisteBase44.tsx): Titelbild oben
+             bündig, darunter die Rubrik-Pille (warmes Grau --blog-marke, 3 px Ecken), Titel fett mit enger Laufweite in Figtree, dünne
+             warme Linie (--blog-linie) als Rand. Gold nur am Etikett „Neu“. */
           const basis =
-            "relative w-[260px] shrink-0 snap-start overflow-hidden border border-border bg-background sm:w-[300px]";
+            "group relative flex w-[270px] shrink-0 snap-start flex-col overflow-hidden rounded-[6px] border border-[hsl(var(--blog-linie))] bg-[hsl(var(--blog-karte))] transition-[border-color,box-shadow] duration-200 hover:border-foreground/30 hover:shadow-[0_10px_30px_-18px_hsl(var(--foreground)/0.35)] sm:w-[300px]";
 
           if (k.schlicht) {
             return (
               <Link
                 key={k.titel}
                 to={k.to ?? "/blog"}
-                className={`group ${basis} flex items-center justify-center gap-2 p-6 text-[18px] font-bold text-foreground transition-colors hover:border-primary hover:text-primary`}
+                className={`${basis} items-center justify-center gap-2 p-6 text-[18px] font-bold text-foreground`}
               >
-                {k.titel}
-                <ArrowRight className="h-5 w-5" aria-hidden />
+                <span className="inline-flex items-center gap-2 group-hover:text-primary">
+                  {k.titel}
+                  <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </span>
               </Link>
             );
           }
 
-          const inhalt = (
-            <>
-              {/* Kachel wie frontal.so/blog statt Motivbild (Elias SEO47) */}
-              <div className="relative w-full p-4 pb-0">
-                <BlogKachel thema={k.thema ?? "Blog"} />
-                {/* RN1 (12.11.): Etikett „Beliebt“ raus (Elias: „dieses beliebt kann raus“), „Neu“ bleibt */}
-                {k.neu && (
-                  <span className="etikett-rund absolute right-7 top-7 z-10">Neu</span>
-                )}
+          return (
+            <Link key={k.titel} to={k.to ?? "/blog"} className={basis}>
+              <div className="relative border-b border-[hsl(var(--blog-linie))]">
+                <BlogKachel />
+                {k.neu && <span className="etikett-rund absolute right-3 top-3 z-10">Neu</span>}
               </div>
-              <div className="p-5">
+              <div className="flex flex-1 flex-col p-5">
                 {k.thema && (
-                  <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-primary">
-                    {k.thema}
-                  </p>
+                  <p className="self-start rounded-[3px] bg-[hsl(var(--blog-marke))] px-2.5 py-1 text-[14px] leading-5 text-foreground">{k.thema}</p>
                 )}
-                <h3
-                  className={`mt-2 text-[18px] font-semibold leading-snug ${
-                    k.to ? "text-foreground group-hover:text-primary" : "text-muted-foreground"
-                  }`}
-                >
-                  {k.titel}
-                </h3>
+                <h3 className="mt-3 text-[20px] leading-[1.2] tracking-[-0.03em] text-foreground [text-wrap:balance] group-hover:text-primary">{k.titel}</h3>
+                {k.text && <p className="mt-2 line-clamp-2 text-[15px] leading-[1.45] text-foreground/75">{k.text}</p>}
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[15px] font-bold text-primary">
+                  Beitrag lesen
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </span>
               </div>
-            </>
-          );
-
-          return k.to ? (
-            <Link
-              key={k.titel}
-              to={k.to}
-              className={`group ${basis} transition-colors hover:border-primary`}
-            >
-              {inhalt}
             </Link>
-          ) : (
-            <div key={k.titel} aria-disabled="true" className={`${basis} opacity-60`}>
-              <span className="badge-soon absolute right-3 top-3 z-10">bald</span>
-              {inhalt}
-            </div>
           );
         })}
       </div>

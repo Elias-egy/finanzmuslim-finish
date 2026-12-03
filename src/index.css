@@ -20,28 +20,9 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Instrument Serif kursiv für die zweite Zeile großer Überschriften wie bei Skilltree (VS4, Elias 11.11.:
-   "Erstelle dein Halal Investment OS ist gut, aber dann in der Schriftart"). SIL OFL 1.1, über fontsource 5.3.0. */
-@font-face {
-  font-family: "Instrument Serif";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/instrument-serif-latin-italic.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* Eine Überschriften-Schrift für Seite und Blog (Elias 03.12.2026, VG23-02: „dass wir den Style mal so ein bisschen
-   vereinheitlichen“): Inter 600 aus dem Blog (Fassung S2, SEO99-13)
-   ist die eine Überschriften-Schrift der ganzen Seite. Variabel 100 bis 900, SIL OFL 1.1, liegt in public/fonts. */
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("/fonts/inter-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+/* VG23-09 (Elias 03.12.2026: „eine für die Finanzmuslim Schrift … die Logo-Schrift. Die Schrift soll durchgezogen werden
+   auch … durch die Blogs“): Inter (VG23-02) ist als Überschriften-Schrift raus, Figtree wie die Wortmarke gilt überall.
+   Inter lädt nur noch der Halal-Finanz-Check (/check) in seiner eigenen Datei src/styles/halalFinanzCheck.css. */
 
 /* Leuchtlinie um den Knopf zum Depot-Vergleich: läuft ruhig herum, steht bei reduzierter Bewegung. */
 @property --winkel {
@@ -55,16 +36,17 @@
 @tailwind utilities;
 
 @layer components {
+  /* VG23-09: Blog-Überschriften waren Newsreader dünn (SEO30); jetzt Figtree wie die Wortmarke, damit Blog und Seite eine
+     Schrift haben. Der Klassenname bleibt, damit nicht jede Beitragsdatei angefasst werden muss. Newsreader steht nur
+     noch kursiv im Danke-Schirm des OS (.os-danke-text em, Vorbild obb-fin). */
   .font-titel {
-    font-family: "Newsreader", Georgia, "Times New Roman", serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
-  /* Grotesk der Überschriften (wie im Blog, S2): Inter, Gewicht und Laufweite setzt die Stelle. */
+  /* Grotesk der Überschriften (Blog-Bausteine S2): seit VG23-09 Figtree wie die Wortmarke (war Inter). */
   .font-grotesk {
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-feature-settings: "cv11", "ss01";
+    font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   .leuchtlinie {
     position: relative;
@@ -474,9 +456,8 @@
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4 {
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-feature-settings: "cv11", "ss01";
-    font-weight: 600;
+    font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+    font-weight: 700;
     letter-spacing: -0.02em;
   }
   :focus-visible {
@@ -486,12 +467,11 @@
 }
 
 @layer components {
-  /* VG23-02: Überschriften in Inter 600 wie im Blog (war Figtree 700, −0,022 em). */
+  /* VG23-09: wieder Figtree 700 wie die Wortmarke (VG23-02 hatte Inter 600). */
   .headline {
-    @apply font-semibold text-foreground;
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-feature-settings: "cv11", "ss01";
-    letter-spacing: -0.04em;
+    @apply font-bold tracking-tight text-foreground;
+    font-family: 'Figtree', system-ui, sans-serif;
+    letter-spacing: -0.022em;
   }
   .pill-btn {
     @apply inline-flex items-center justify-center rounded-lg px-8 py-4 font-semibold tracking-normal text-sm md:text-base transition-all duration-300;
@@ -509,22 +489,21 @@
     @apply mx-auto w-full max-w-[1200px];
   }
   /* Ueberschrift im Stil von Skilltree (gemessen 11.11., ZERLEGUNG.md Abschnitt 7): dicke Grotesk mit enger
-     Laufweite, zweite Zeile Instrument Serif kursiv, 1,06em. Groessen hier fuer einen Abschnitt, nicht den Hero. */
+     Laufweite, zweite Zeile abgesetzt (.os-titel-serif). Groessen hier fuer einen Abschnitt, nicht den Hero. */
   .os-titel {
-    @apply text-[34px] font-semibold sm:text-[44px] lg:text-[44px] xl:text-[54px];
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    @apply text-[34px] font-bold sm:text-[44px] lg:text-[44px] xl:text-[54px];
     line-height: 1.04;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.028em;
     text-wrap: balance;
   }
+  /* Zweite Zeile: war Instrument Serif kursiv (VS4); seit VG23-09 Figtree wie die Wortmarke, abgesetzt durch Blau. */
   .os-titel-serif {
     display: block;
-    font-family: "Instrument Serif", "Newsreader", Georgia, serif;
-    font-style: italic;
-    font-weight: 400;
-    font-size: 1.08em;
-    letter-spacing: -0.01em;
-    line-height: 1.02;
+    font-family: "Figtree", system-ui, -apple-system, sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    color: hsl(var(--primary-text));
+    line-height: 1.04;
   }
   /* Kleine Themenzeile ueber einer Abschnittsueberschrift. */
   .eyebrow {
@@ -532,9 +511,7 @@
   }
   /* Abschnittsueberschrift. Handy 28px, Desktop 40px. Einheitlich ueberall. */
   .section-title {
-    @apply text-[28px] font-semibold leading-[1.15] text-foreground md:text-[40px] md:leading-[48px];
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    letter-spacing: -0.04em;
+    @apply text-[28px] font-bold leading-[1.15] tracking-tight text-foreground md:text-[40px] md:leading-[48px];
   }
   /* Fliesstext einer Abschnittskarte. Handy 17px/26px, Desktop 20px/28px. */
   .section-text {
@@ -592,8 +569,8 @@
   .badge-new {
     @apply pointer-events-none inline-flex select-none items-center rounded bg-akzent px-2 py-0.5 text-[12px] font-bold uppercase tracking-wide text-akzent-foreground;
   }
-  /* Etikett in den Beitragskarten der Startseite: blau und rund statt lila (VS5-05: „Beliebt, dieses lila gefällt mir
-     auch noch nicht“). */
+  /* Rundes Etikett „Neu“ (Beitragskarten auf Startseite und /blog, Rechner, Vorlagen): erst blau statt lila (VS5-05: „Beliebt,
+     dieses lila gefällt mir auch noch nicht“), heute Gold mit dunkler Schrift, der eine kleine Gold-Akzent (VG23-09). */
   .etikett-rund {
     @apply pointer-events-none inline-flex select-none items-center rounded-full bg-spark px-2.5 py-0.5 text-[12px] font-semibold text-spark-foreground;
   }
@@ -830,22 +807,13 @@ html[data-druck] .gruen-lauf { animation: none; }
 .os-haken:checked { background-color: #0057FA; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.3 2.9 2.9 6-6.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .os-haken:focus-visible { outline: 2px solid #0057FA; outline-offset: 2px; }
 
-/* Release-Stil (VG23-02): eine Überschriften-Schrift für alle Seiten, Inter 600 wie im Blog (.font-grotesk), mit enger
-   Laufweite. Viele Überschriften tragen font-bold, font-extrabold oder tracking-tight als Klasse; damit nicht jede Datei angefasst
-   werden muss, gilt hier Gewicht und Laufweite mit Vorrang. Ausgenommen: die dünne Newsreader-Schrift alter Beiträge (.font-titel)
-   und die kursive Instrument-Zeile (.os-titel-serif), die eigene Schriften setzen. Großbuchstaben-Überschriften bleiben weiter. */
-:is(h1, h2, h3):not([class~="font-titel"]):not([class~="font-normal"]) {
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif !important;
-  font-feature-settings: "cv11", "ss01";
-  font-weight: 600 !important;
-}
-/* Klassen als Attribut gefragt, nicht als .klasse: Tailwind kopiert sonst Regeln mit Utility-Namen in jede Klasse, die sie per @apply nutzt. */
-:is(h1, h2):not([class~="font-titel"]):not([class~="uppercase"]) {
-  letter-spacing: -0.04em !important;
-}
-h3:not([class~="font-titel"]):not([class~="uppercase"]) {
-  letter-spacing: -0.025em !important;
-}
-:is(h1, h2, h3)[class~="uppercase"] {
-  letter-spacing: 0 !important;
+/* Eine Schrift (VG23-09, Elias 03.12.2026: „Ich will nicht zwei verschiedene Stils auf Finanzmuslim sehen … die Logo-Schrift.
+   Die Schrift soll durchgezogen werden“): alle Überschriften h1 bis h3 in Figtree fett wie die Wortmarke, auch im Blog.
+   Viele Überschriften tragen eigene Schrift- oder Gewichtsklassen (font-semibold, font-extrabold, font-titel); damit nicht jede
+   Datei angefasst werden muss, gelten Schrift und Gewicht hier mit Vorrang. Laufweite setzt wieder jede Stelle selbst (wie vor
+   VG23-02). Ausgenommen: bewusst dünne Überschriften mit font-normal. Klassen als Attribut gefragt, nicht als .klasse: Tailwind
+   kopiert sonst Regeln mit Utility-Namen in jede Klasse, die sie per @apply nutzt. */
+:is(h1, h2, h3):not([class~="font-normal"]) {
+  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-weight: 700 !important;
 }

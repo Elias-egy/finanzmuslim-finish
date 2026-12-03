@@ -33,11 +33,11 @@ import {
  * Versteckt: noindex, nicht in der Sitemap, aber vorgerendert (routen.ts).
  */
 
-/** Ruhige Töne im Balken oben: Marke, Hellblau, Violett. */
+/** Ruhige Töne im Balken oben: Marke, Hellblau, Gold (VG23-09: Gold statt Violett #705FF1, der eine kleine Akzent). */
 const BALKEN_FARBEN = [
   { farbe: "#0057FA", anteil: 2 },
   { farbe: "#5B8DEF", anteil: 2 },
-  { farbe: "#705FF1", anteil: 1 },
+  { farbe: "hsl(var(--akzent))", anteil: 1 },
 ] as const;
 
 const Titel = ({ id, children }: { id: string; children: string }) => (
