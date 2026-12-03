@@ -172,13 +172,12 @@ describe("Kopfknopf „Selbsttest starten“ (VG23-02, 03.12.2026)", () => {
     expect(ziele(container).some((z) => z?.startsWith("/check?"))).toBe(false);
   });
 
-  it("führt auf dem Geschäftskonto-Beitrag und im Freebie in die Runde, mit der Herkunft blog und freebie", () => {
-    expect(ziele(kopf("/blog/geschaeftskonto-fuer-muslime").container)).toContain("/check/geschaeftskonto?quelle=blog");
+  it("führt im Freebie in die Runde, mit der Herkunft freebie (der Geschäftskonto-Beitrag ist nicht im Teil-Release)", () => {
     expect(ziele(kopf("/vorlagen/geschaeftskonto-vergleich").container)).toContain("/check/geschaeftskonto?quelle=freebie");
   });
 
   it("die sechs Beitragsköpfe mit Ziel einer Vergleichsseite führen in den Check: Depot-Art oder Bankkonto-Art, Herkunft kopf", () => {
-    const depot = ["halal-gold-kaufen", "ist-leasing-haram", "sind-versicherungen-haram", "auto-kaufen-ohne-zinsen-halal", "sind-aktien-haram"];
+    const depot = ["halal-gold-kaufen", "ist-leasing-haram", "sind-versicherungen-haram", "auto-kaufen-ohne-zinsen", "sind-aktien-haram"];
     for (const slug of depot) {
       const { container, unmount } = kopf(`/blog/${slug}`);
       expect(ziele(container), slug).toContain("/check?art=depot&quelle=kopf");

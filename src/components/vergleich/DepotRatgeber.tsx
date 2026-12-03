@@ -20,7 +20,7 @@ import {
   type RatgeberEintrag,
 } from "./VergleichsRatgeber";
 import { AngebotsKnopf } from "./VergleichsBausteine";
-import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { kostenKurz } from "@/data/kostenKurz";
 import { APP_BILD_QUELLE, APP_BILDER_ERWARTET, DEPOT_APP_BILDER, EIGENE_APP_BILDER } from "@/data/depotAppBilder";
 import {
@@ -238,12 +238,10 @@ export const DepotRatgeber = ({
         Wechselst du innerhalb Deutschlands, ziehen deine Anlagen kostenlos ins neue Depot um. Du musst dafür nichts
         verkaufen.
       </RHinweis>
+      {/* Teil-Release 03.12.2026: die Beiträge /blog/trade-republic-alternative und /blog/scalable-capital-vs-trade-republic sind noch nicht live,
+          darum hier kein Link, sondern der Verweis auf den Vergleich selbst. */}
       <RText>
-        Was bei Trade Republic fehlt und welche Depots du stattdessen eröffnest, steht auf der Seite{" "}
-        <Link to="/blog/trade-republic-alternative" className="font-semibold text-primary hover:underline">
-          {ANKER_BEITRAG["/blog/trade-republic-alternative"]}
-        </Link>
-        .
+        Welche Depots du stattdessen eröffnest, siehst du oben im Vergleich, mit Halal-ETFs, Kosten und Zinsen je Anbieter.
       </RText>
 
       {/* H9: wie Finanzfluss „Wie findest du das passende Depot?“. Die zwei Lesertypen nach Elias (Regelbuch vergleiche-und-rangfolge, Gilt, 07.11.:

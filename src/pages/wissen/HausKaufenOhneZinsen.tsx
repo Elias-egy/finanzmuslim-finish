@@ -331,8 +331,7 @@ const abschnitte: BeitragAbschnitt[] = [
         >
           <p>
             Welcher besser ist, hängt an deiner Miete, deinem Ort und deinem Einkommen. Rechne es einmal ehrlich
-            durch, statt es zu glauben. Wann du deinen Eigenanteil zusammen hast, zeigt dir der{" "}
-            <L to="/sparzielrechner">Sparzielrechner</L>.
+            durch, statt es zu glauben.
           </p>
         </Beispiel>
         <p>
@@ -443,7 +442,7 @@ const HausKaufenOhneZinsen = () => (
         punkte={[
           { to: "/blog/halal-kredit", name: "Kredit ohne Zinsen", text: "erklärt die vier Vertragsformen, die einen Kredit ersetzen." },
           { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "warum ein Ratenkauf vom Eigentümer Handel ist und kein Kredit." },
-          { to: "/vorlagen/vertrags-ampel/voll-6kd2", name: "Der Halal Vertrags-Check", text: "ordnet zwölf Alltagsverträge ein, darunter Kredit, Bausparen und Leasing." },
+          { to: "/vorlagen/vertrags-ampel", name: "Der Halal Vertrags-Check", text: "ordnet zwölf Alltagsverträge ein, darunter Kredit, Bausparen und Leasing." },
           { to: "/blog/sind-versicherungen-haram", name: "Ist eine Versicherung haram?", text: "die Gebäudeversicherung ist beim Hauskauf die nächste Frage." },
         ]}
       />

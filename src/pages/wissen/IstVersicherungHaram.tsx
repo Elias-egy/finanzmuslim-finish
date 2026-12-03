@@ -33,11 +33,8 @@ import {
   TL,
   useAktiv,
   Video,
-  videoClips,
-  type VideoKapitel,
   YOUTUBE,
 } from "@/components/blog/bausteine";
-import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 /**
  * „Sind Versicherungen haram?“, neu gebaut in SEO57 (05.11.2026) im Aufbau von /blog/ist-leasing-haram (Station je Beitrag,
@@ -50,13 +47,13 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 const PFAD = "/blog/sind-versicherungen-haram";
 /** Elias SEO63: ein Titel mit Hauptbegriff, Jahr und Versprechen wie frontal „Best GTM Agency in 2026: The Buyer's Shortlist“, kein zählender Satz. */
 const TITEL = "Sind Versicherungen haram? Der komplette Guide 2026";
-/** Title-Tag auf Klick (SEO91, CTR 2,3 %): Hauptwort vorn wie die Adresse, danach das, was der Leser wissen will, Jahr, „| finanzmuslim“ (62 Zeichen). */
-const SEO_TITEL = "Sind Versicherungen haram? Was gilt 2026";
+/** Title-Tag ohne „| finanzmuslim“: mit Zusatz 66 Zeichen, so 51 und unter 60 (Prüfzeile S052-A07-04). */
+const SEO_TITEL = TITEL;
 const META =
-  "Sind Versicherungen haram? Freiwillige ja, Pflicht ist ausgenommen. Was bei Kranken-, Kfz- und Lebensversicherung gilt, ob es Takaful gibt: mit Video.";
+  "Sind Versicherungen haram? Für die große Mehrheit der Gelehrten ja, Pflicht ist ausgenommen. Was bei Kfz, Leben und Berufsunfähigkeit gilt, mit Rechner.";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
-const AKTUALISIERT = { text: "26.11.2026", iso: "2026-11-26T09:00:00+01:00" };
-const LESEZEIT = 10;
+const AKTUALISIERT = { text: "06.11.2026", iso: "2026-11-06T09:00:00+01:00" };
+const LESEZEIT = 9;
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Versicherungs- oder Anlageberatung. Zu einzelnen Punkten gibt es abweichende Auffassungen, ob bei dir eine Notlage vorliegt, klärst du mit einem Gelehrten. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
 
@@ -70,13 +67,12 @@ const ABSCHNITTE: Abschnitt[] = [
   { id: "uebersicht", titel: "Pflicht oder freiwillig? Die Übersicht", leiste: true, kurz: "Pflicht oder freiwillig" },
   { id: "warum", titel: "Warum sind Versicherungen haram?", leiste: true, kurz: "Warum haram" },
   { id: "pflicht", titel: "Welche Versicherungen sind Pflicht und damit ausgenommen?", leiste: true, kurz: "Pflichtversicherungen" },
-  { id: "krankenversicherung", titel: "Ist die Krankenversicherung haram?", leiste: true, kurz: "Krankenversicherung" },
   { id: "rechner", titel: "Beitrag oder Halal Investments: Was wäre aus deinem Geld geworden?", leiste: true, kurz: "Rechner: Beitrag oder Halal Investments" },
   { id: "notfall", titel: "Wann ist eine freiwillige Versicherung erlaubt?", leiste: true, kurz: "Ausnahme Notlage" },
   { id: "lebensversicherung", titel: "Ist eine Lebensversicherung haram?", leiste: true, kurz: "Lebensversicherung" },
   { id: "berufsunfaehigkeit", titel: "Ist die Berufsunfähigkeitsversicherung haram?", leiste: true, kurz: "Berufsunfähigkeit" },
   { id: "beigabe", titel: "Ist eine Versicherung im Mitgliedsbeitrag erlaubt?", leiste: true, kurz: "Versicherung als Beigabe" },
-  { id: "takaful", titel: "Islamische Versicherung: gibt es Takaful in Deutschland?", leiste: true, kurz: "Islamische Versicherung" },
+  { id: "takaful", titel: "Was ist Takaful, und gibt es das in Deutschland?", leiste: true, kurz: "Takaful" },
   { id: "schon-versichert", titel: "Ich habe schon Versicherungen. Was jetzt?", leiste: true, kurz: "Schon versichert" },
   { id: "haeufige-fragen", titel: "Häufige Fragen", leiste: true },
   { id: "naechster-schritt", titel: "Dein nächster Schritt: das passende Depot" },
@@ -101,8 +97,8 @@ const ARTEN: { art: string; pflicht: string; marke: string; ton: Ton; besonders:
     ton: "gruen",
     besonders: "Gesetzlich vorgeschrieben",
     warum: "Du hast keine Wahl, der Zwang hebt das Urteil auf",
-    tun: "Pflicht behalten",
-    ziel: "krankenversicherung",
+    tun: "Tarif mit fairem Preis wählen, nicht das teuerste Paket",
+    ziel: "pflicht",
   },
   {
     art: "Kfz-Haftpflicht",
@@ -245,15 +241,7 @@ const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
   },
   { lead: "Pflicht ist ausgenommen.", text: "Krankenkasse, Kfz-Haftpflicht und vorgeschriebene Berufsversicherungen schließt du ab, weil du keine Wahl hast." },
   { lead: "Freiwillig nur in einer Notlage.", text: "Die Vollkasko ist nie eine, bei der Teilkasko kann es eine sein. Das klärst du mit einem Gelehrten." },
-  {
-    lead: "Ersparnisse gehören dir.",
-    text: (
-      <>
-        Was du sonst als Beitrag zahlst, legst du halal an. Der Rechner weiter unten zeigt, was daraus wird. Wo du das anlegst, siehst du
-        unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
-      </>
-    ),
-  },
+  { lead: "Ersparnisse gehören dir.", text: "Was du sonst als Beitrag zahlst, legst du halal an. Der Rechner weiter unten zeigt, was daraus wird." },
 ];
 
 const FRAGEN: { frage: string; antwort: string }[] = [
@@ -263,14 +251,14 @@ const FRAGEN: { frage: string; antwort: string }[] = [
       "Nein. Pflicht ist vom Urteil ausgenommen, eine Versicherung auf Gegenseitigkeit mit richtigem Aufbau ist erlaubt. Freiwillige sieht die große Mehrheit der Gelehrten als haram, außer in einer Notlage.",
   },
   {
-    frage: "Ist die Krankenversicherung haram?",
-    antwort:
-      "Nein, die gesetzliche Krankenversicherung ist Pflicht. Für Pflichten gilt das Urteil über freiwillige Versicherungen nicht, du hast keine Wahl. Eine Zahnzusatzversicherung oder private Krankenversicherung schließt du freiwillig ab, dafür gilt das Urteil für freiwillige Versicherungen.",
-  },
-  {
     frage: "Warum ist eine Versicherung haram?",
     antwort:
       "Du zahlst sicher und weißt nicht, ob, wann und wie viel zurückkommt. Für die einen Gelehrten ist das Geld gegen mehr Geld, für die anderen ein Vertrag voller Unbekannter, und beide sagen haram.",
+  },
+  {
+    frage: "Ist die Krankenversicherung haram?",
+    antwort:
+      "Nein. Die Kranken- und Pflegeversicherung ist Pflicht und darum vom Urteil ausgenommen. Zusatztarife wie Zahnzusatz schließt du dagegen freiwillig ab.",
   },
   {
     frage: "Ist die Kfz-Versicherung haram?",
@@ -297,37 +285,30 @@ const FRAGEN: { frage: string; antwort: string }[] = [
     antwort:
       "Die kapitalbildende Lebensversicherung ja, denn sie ist Geld gegen mehr Geld. Für dich oder deine Familie vorsorgen kannst du stattdessen mit einem Sparplan auf einen Halal ETF.",
   },
+  {
+    frage: "Darf ich als Muslim Versicherungen verkaufen?",
+    antwort:
+      "Nein. Wer Versicherungen verkauft, hilft der Versicherung bei dem Vertrag, das gilt auch für Pflichtversicherungen. Steckst du in dem Beruf, sprich mit einem Gelehrten über deinen Weg raus.",
+  },
+  {
+    frage: "Was ist Takaful?",
+    antwort:
+      "Eine Versicherung auf Gegenseitigkeit: Alle zahlen in einen gemeinsamen Topf, und wer einen Schaden hat, bekommt daraus etwas. Ein Takaful-Angebot gab es Anfang 2026 in Deutschland nicht.",
+  },
+  {
+    frage: "In meinem Vereinsbeitrag steckt eine Versicherung. Ist das ein Problem?",
+    antwort: "Nein, solange du wegen des Vereins beigetreten bist und nicht wegen der Versicherung.",
+  },
 ];
 
 const PASST_DAZU: { to: string; name: string; text: string }[] = [
-  { to: "/vorlagen/vertrags-ampel/voll-6kd2", name: "Halal Vertrags-Check", text: "Weitere Verträge aus dem Alltag auf einen Blick." },
+  { to: "/vorlagen/vertrags-ampel", name: "Halal Vertrags-Check", text: "Weitere Verträge aus dem Alltag auf einen Blick." },
   { to: "/blog/ist-leasing-haram", name: "Ist Leasing haram?", text: "Warum beim Leasing eine Vollkasko verlangt wird." },
   { to: "/blog/gharar", name: "Was ist Gharar?", text: "Der unsichere Vertrag einfach erklärt." },
   { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "Warum Geld gegen mehr Geld verboten ist." },
 ];
 
-const VIDEO = { id: "6omtkXGP9tk", titel: "Sind Versicherungen als Muslim erlaubt? (Die einzige Erklärung, die du brauchst)", hochgeladen: "2026-04-13", dauer: 1838 };
-
-/**
- * Kapitelmarken (SEO91): Startsekunden aus den Untertiteln des Videos (yt-dlp, 26.11.2026, Sekunde auf die erste Zeile des Themas);
- * Kapitel in YouTube selbst hat das Video nicht. Titel in Alltagswörtern, ohne neue Aussage.
- */
-const KAPITEL: VideoKapitel[] = [
-  { s: 0, titel: "Worum es geht" },
-  { s: 45, titel: "Wie sich die Gemeinde früher abgesichert hat" },
-  { s: 170, titel: "Nicht für alles eine Versicherung: Tawakkul" },
-  { s: 260, titel: "Die Versicherung in Deutschland ist ein Kaufvertrag" },
-  { s: 339, titel: "Riba und Gharar kurz erklärt" },
-  { s: 804, titel: "Was die Versicherung damit zu tun hat" },
-  { s: 1128, titel: "Ausnahme Pflicht: Krankenkasse, Kfz-Haftpflicht" },
-  { s: 1208, titel: "Wenn die Versicherung nur Beigabe ist" },
-  { s: 1404, titel: "Gibt es eine Notlage, die es erlaubt?" },
-  { s: 1496, titel: "Teilkasko und Vollkasko" },
-  { s: 1615, titel: "Gibt es eine Alternative in Deutschland?" },
-  { s: 1705, titel: "Was du stattdessen tun kannst" },
-];
-/** Sprung ins Video für Verweise im Text (Kapitel `s`). */
-const imVideo = (s: number) => `https://www.youtube.com/watch?v=${VIDEO.id}&t=${s}s`;
+const VIDEO = { id: "6omtkXGP9tk", titel: "Sind Versicherungen als Muslim erlaubt? (Die einzige Erklärung, die du brauchst)", hochgeladen: "2026-04-13" };
 
 /* ------------------------------------------------------------------ */
 /* Schema                                                              */
@@ -359,8 +340,6 @@ const graph = () => {
         "@id": `${url}#video`,
         name: VIDEO.titel,
         description: "Elias erklärt, warum die übliche Versicherung als Kauf gilt, welche Ausnahmen es gibt und was Takaful ist.",
-        duration: "PT30M38S",
-        hasPart: videoClips(VIDEO.id, KAPITEL, VIDEO.dauer),
         thumbnailUrl: `${SITE}/bilder/blog/ist-versicherung-haram/video-versicherung-vorschau.webp`,
         uploadDate: VIDEO.hochgeladen,
         embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEO.id}`,
@@ -615,8 +594,8 @@ const IstVersicherungHaram = () => {
           <a
             href={`#${a.id}`}
             aria-current={aktiv === a.id ? "location" : undefined}
-            className={`block border-l-2 py-[7px] pl-3 text-[15px] leading-snug transition-colors hover:text-primary ${
-              aktiv === a.id ? "border-primary font-semibold text-primary" : "border-border text-foreground/70"
+            className={`block border-l py-[7px] pl-3 text-[15px] leading-snug transition-colors hover:text-primary ${
+              aktiv === a.id ? "border-primary text-primary" : "border-transparent text-foreground/70"
             }`}
           >
             {a.kurz ?? a.titel}
@@ -628,7 +607,7 @@ const IstVersicherungHaram = () => {
 
   return (
     <main className="bg-background">
-      <Seo title={`${SEO_TITEL} | finanzmuslim`} description={META} path={PFAD} jsonLd={graph()} />
+      <Seo title={SEO_TITEL} description={META} path={PFAD} jsonLd={graph()} />
       <div className="container py-8 md:py-12">
         <div className="mx-auto max-w-[720px] xl:grid xl:max-w-[1048px] xl:grid-cols-[280px_minmax(0,720px)] xl:gap-12">
           <Seitenleiste
@@ -716,9 +695,8 @@ const IstVersicherungHaram = () => {
                     du das als Muslim unterschreiben?
                   </p>
                   <p>
-                    Sind Versicherungen haram? Eine Versicherung, die du freiwillig abschließt, sieht die große Mehrheit der Gelehrten als haram. Was dir der
-                    Staat oder dein Beruf vorschreibt, ist ausgenommen, etwa die Krankenversicherung. Eine islamische Versicherung gab es in Deutschland
-                    im April 2026 nicht zu kaufen.
+                    Kurz gesagt: Eine Versicherung, die du freiwillig abschließt, sieht die große Mehrheit der Gelehrten als haram. Was dir der Staat oder dein
+                    Beruf vorschreibt, ist ausgenommen.
                   </p>
                 </Text>
 
@@ -778,10 +756,7 @@ const IstVersicherungHaram = () => {
                       Ausnahmen weiter unten.
                     </p>
                   </Text>
-                  <Text>
-                    <p>Elias erklärt es in 30 Minuten im Video. Mit einem Klick auf ein Kapitel springst du an die Stelle, die dich betrifft.</p>
-                  </Text>
-                  <Video id={VIDEO.id} titel={VIDEO.titel} bild="/bilder/blog/ist-versicherung-haram/video-versicherung-vorschau.webp" kapitel={KAPITEL} />
+                  <Video id={VIDEO.id} titel={VIDEO.titel} bild="/bilder/blog/ist-versicherung-haram/video-versicherung-vorschau.webp" />
                 </section>
 
                 {/* Erster Anbieter-Kasten nach dem zweiten Inhaltsblock, zwischen einem Viertel und einem Drittel wie bei Frontal (Elias SEO67) */}
@@ -794,11 +769,7 @@ const IstVersicherungHaram = () => {
                       Zu manchen Versicherungen zwingt dich der Staat oder dein Beruf. Dann hast du keine Wahl, und der Zwang hebt das Urteil auf.
                     </p>
                     <p>
-                      <Fett>Kranken- und Pflegeversicherung.</Fett> In Deutschland für jeden Pflicht, genau wie die übrige Sozialversicherung.{" "}
-                      <a href="#krankenversicherung" className="font-medium text-primary underline underline-offset-2 hover:no-underline">
-                        Mehr zur Krankenversicherung
-                      </a>
-                      .
+                      <Fett>Kranken- und Pflegeversicherung.</Fett> In Deutschland für jeden Pflicht, genau wie die übrige Sozialversicherung.
                     </p>
                     <p>
                       <Fett>Kfz-Haftpflicht.</Fett> Hast du ein Auto, musst du sie abschließen.
@@ -808,23 +779,10 @@ const IstVersicherungHaram = () => {
                     </p>
                   </Text>
                   <Kernsatz>Der Zwang macht eine Versicherung nicht halal. Er nimmt dir nur die Entscheidung ab.</Kernsatz>
-                </section>
-
-                <section className="mt-14">
-                  <Ueber id="krankenversicherung" />
                   <Text>
                     <p>
-                      <Fett>Nein, die gesetzliche Krankenversicherung ist Pflicht.</Fett> Für Pflichten gilt das Urteil über freiwillige Versicherungen
-                      nicht, du hast keine Wahl.
-                    </p>
-                    <p>
-                      <Fett>Freiwillig ist, was du dazukaufst.</Fett> Eine Zahnzusatzversicherung schließt du freiwillig ab. Die private Krankenversicherung ist
-                      freiwillig. Wer sie wählt, um Geld zu sparen, schließt freiwillig ab, und dafür gilt das Urteil für freiwillige Versicherungen. So
-                      erklärt es Elias im{" "}
-                      <a href={imVideo(1150)} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-2 hover:no-underline">
-                        Video ab Minute 19:10
-                      </a>
-                      .
+                      Auch bei einer Pflicht wählst du klug: Nimm den Tarif mit dem besten Preis für das, was du brauchst, nicht das Paket mit der
+                      höchsten Leistung.
                     </p>
                   </Text>
                 </section>
@@ -880,7 +838,7 @@ const IstVersicherungHaram = () => {
                 </section>
 
                 {/* Elias SEO63: an dieser Stelle die Girokonten statt „Ein Schutz, der dir gehört“ */}
-                <AnbieterKasten titel="Girokonten für Muslime" anbieter={GIROS} kreditWarnung />
+                <AnbieterKasten titel={`Starte mit ${BBBANK_PRAEMIE.betrag}\u00a0€ bei der BBBank`} anbieter={GIROS} />
 
                 <section className="mt-14">
                   <Ueber id="beigabe" />
@@ -897,9 +855,7 @@ const IstVersicherungHaram = () => {
                   <Ueber id="takaful" />
                   <Text>
                     <p>
-                      <Fett>Nein, kaufen konntest du sie im April 2026 nicht.</Fett> Eine islamische, also islamkonforme Versicherung heißt Takaful. Die Takaful-Versicherung ist eine Versicherung auf
-                      Gegenseitigkeit. Hourani nennt sie „im erlaubten Rahmen“, wenn der Aufbau stimmt. Erlaubt heißt hier: Du kannst sie nehmen, wenn es
-                      unbedingt sein muss, bei einem Schaden, der die Kraft jedes Einzelnen übersteigt, und mäßig. Der Islam drängt nicht dazu.
+                      Takaful ist die islamische Versicherung auf Gegenseitigkeit. Mit richtigem Aufbau ist sie eine islamkonforme Versicherung. Erlaubt heißt hier: Du darfst sie nehmen, wenn ein Schaden droht, den du selbst nicht tragen kannst.
                     </p>
                     <p>
                       Alle zahlen in einen gemeinsamen Topf, und wer einen Schaden hat, bekommt daraus etwas. Es geht um Hilfe untereinander, nicht um Gewinn.
@@ -908,18 +864,14 @@ const IstVersicherungHaram = () => {
                   <Topfbild />
                   <Text>
                     <p>
-                      Ein Anbieter aus Luxemburg hat es mit einer Lebensversicherung versucht und um 2018 aufgehört, weil kaum jemand sie wollte. Auch Elias
-                      sagt im{" "}
-                      <a href={imVideo(1630)} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-2 hover:no-underline">
-                        Video ab Minute 27:10
-                      </a>
-                      : Eine Alternative zur üblichen Versicherung gibt es hier nicht.
+                      Anfang 2026 gab es in Deutschland keine Takaful-Versicherung zu kaufen. Ein Anbieter aus Luxemburg hat es mit einer Lebensversicherung versucht und um
+                      2018 aufgehört, weil kaum jemand sie wollte.
                     </p>
                     <p>
                       Große Versicherer bieten Takaful nur im Ausland an. Eine Versicherung auf Gegenseitigkeit gibt es hier nur sehr vereinzelt, etwa als Sterbekasse in einem Verein. Ob der Aufbau stimmt,
                       klärst du mit einem Gelehrten.
                     </p>
-                    <p>Auch Elias sagt: Man braucht nicht für alles eine Takaful, man soll auf Allah vertrauen (Tawakkul), Video 2:36 bis 3:02.</p>
+                    <p>Auch eine erlaubte Versicherung ist kein Muss. Wer selbst Ersparnisse hat, braucht sie für vieles gar nicht.</p>
                   </Text>
                 </section>
 
@@ -967,7 +919,7 @@ const IstVersicherungHaram = () => {
                   <Text>
                     <p>
                       Leg das Geld, das du sonst für freiwillige Versicherungen zahlst, als Sparplan auf einen Halal ETF an. Welches Depot das kann und
-                      keine Zinsen aufs Guthaben zahlt, siehst du unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
+                      keine Zinsen aufs Guthaben zahlt, siehst du im <TL to="/vergleich/depot">Depot-Vergleich</TL>.
                     </p>
                   </Text>
                 </section>

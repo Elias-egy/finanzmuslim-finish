@@ -8,7 +8,7 @@ import { navGroups, type NavEntry } from "@/components/site/navData";
 import { cn } from "@/lib/utils";
 import { useThema } from "@/lib/thema";
 import { ereignis } from "@/lib/messung";
-import { GESCHAEFT_BLOG_PFAD, geschaeftCheckLink, geschaeftEinstiegFuer } from "@/data/geschaeftskontoCheckPfad";
+import { geschaeftCheckLink, geschaeftEinstiegFuer } from "@/data/geschaeftskontoCheckPfad";
 
 // Nacht-Tempo (RN25L, 20.11.2026): Die Suche trägt die ganze Anlagendatenbank (rund 35 KB) und wird erst beim
 // ersten Antippen der Lupe geladen; Berühren oder Fokus holen sie schon vorher.
@@ -69,20 +69,11 @@ const KOPF_ZIEL: Record<string, { ziel: string; text: string; ohneZum?: boolean 
   // Versicherung (SEO57): Polster statt Police, das Geld für freiwillige Beiträge als Sparplan (REIHE-BEITRAEGE.md, Aufruf).
   "/blog/sind-versicherungen-haram": KOPF_DEPOT,
   // Auto (SEO88): bis zum Barkauf das Ersparte halal anlegen, Money Page /vergleich/depot (Karte auto-kaufen-ohne-zinsen-halal).
-  "/blog/auto-kaufen-ohne-zinsen-halal": KOPF_DEPOT,
+  "/blog/auto-kaufen-ohne-zinsen": KOPF_DEPOT,
   // Aktien (SEO61): der einfache Weg ist ein Halal ETF im Depot (Karte sind-aktien-haram.md, Station 1 Kopfknopf).
   "/blog/sind-aktien-haram": KOPF_DEPOT,
   // Kredit (SEO71): Sparen statt Kredit fängt beim Konto ohne Dispo an (Seiten-Prüfer SEO70 S1, Karte halal-kredit Money Page Girokonto).
   "/blog/halal-kredit": KOPF_KONTO,
-  // Trade Republic Alternative (SEO82): Kaufseite, Money Page ist der Depot-Vergleich (Karte trade-republic-alternative.seo.json).
-  // SEO84 (Elias SEO83-03: „ich würde immer das Match nehmen als Call to Action“): Kopfknopf zum Check mit der Depot-Art; „Depot-Vergleich“
-  // als Knopfwort fällt weg, damit die Seite dem Depot-Vergleich das Wort nicht nimmt. Der Link zur Money Page steht im Text.
-  "/blog/trade-republic-alternative": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
-  // Scalable Capital vs Trade Republic (SEO86): Paarseite, gleiche Money Page und gleicher Kopfknopf wie die TR-Seite (Karte scalable-capital-vs-trade-republic.seo.json).
-  "/blog/scalable-capital-vs-trade-republic": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
-  // SEO85: der Geschäftskonto-Beitrag ist jetzt Ratgeber unter /vergleich/geschaeftskonto (Elias SEO84-03), kein eigener Kopfknopf mehr.
-  // VG23-09: Geschäftskonto-Beitrag öffnet die Geschäftskonto-Runde mit der Herkunft „blog“.
-  [GESCHAEFT_BLOG_PFAD]: { ziel: geschaeftCheckLink("blog"), text: KOPF_AUFRUF, ohneZum: true },
   "/blog/girokonto-ohne-zinsen": KOPF_KONTO,
   "/blog/dispo-und-schulden": KOPF_KONTO,
   "/blog/kreditkarte-halal": KOPF_KONTO,

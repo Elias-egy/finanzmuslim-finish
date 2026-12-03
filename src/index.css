@@ -269,8 +269,10 @@
        Mach mal lieber das Gelb sehr, sehr leicht, wie bei Finanzfluss … Einfach nur so ein weicher Hintergrund“): eigener, sehr heller,
        weicher Gelbton für die Leiste ganz oben (war --blog-kasten 40 45% 94%, Creme); die Pille „Neu“ darin trägt das kräftige Gold.
        --blog-kasten bleibt für die Kästen der Beiträge. */
-    --leiste-gelb: 48 100% 93%;
-    --leiste-gelb-linie: 46 60% 84%;
+    /* VG24-09 (Elias 03.12.2026: „Das Gelb ist immer noch zu doll. Leichter … mach's wie davor, wo ich meinte, es ist zu weiß … Also sehr, sehr leicht“):
+       zurück auf den Wert von vor VG24-05, der Ton des Blog-Kastens (40 45% 94%, Linie 36 30% 86%). Die Pille „Neu“ bleibt Gold. */
+    --leiste-gelb: 40 45% 94%;
+    --leiste-gelb-linie: 36 30% 86%;
     --blog-akzent: var(--spark); --blog-akzent-text: var(--spark-foreground);
     --blog-markierung: 44 100% 82%;
     --blog-marke: 30 8% 88%;

@@ -36,7 +36,6 @@ import {
   Video,
   YOUTUBE,
 } from "@/components/blog/bausteine";
-import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 /**
  * „Halal Kredit ohne Zinsen“, neu gebaut in SEO70 (07.11.2026) im Aufbau von /blog/sind-versicherungen-haram über den Skill
@@ -208,14 +207,6 @@ const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
     text: "Weder für das Auto noch für das Haus. Frag bei jedem Anbieter nach dem Zertifikat einer anerkannten Stelle.",
   },
   { lead: "Sparen kostet keinen Zins.", text: "Was du sonst an Zinsen zahlst, bleibt bei dir. Der Rechner weiter unten zeigt, was daraus werden kann." },
-  {
-    lead: "Der Dispo ist auch ein Kredit.",
-    text: (
-      <>
-        Sobald du ins Minus rutschst, laufen Zinsen. Welche Konten ohne Zinsen und ohne Dispo auskommen, siehst du unter <TL to="/vergleich/girokonto">{ANKER_VERGLEICH["/vergleich/girokonto"]}</TL>.
-      </>
-    ),
-  },
 ];
 
 const FRAGEN: { frage: string; antwort: string; id?: string }[] = [
@@ -275,7 +266,7 @@ const FRAGEN: { frage: string; antwort: string; id?: string }[] = [
 const PASST_DAZU: { to: string; name: string; text: string }[] = [
   { to: "/blog/haus-kaufen-ohne-zinsen", name: "Haus kaufen ohne Zinsen", text: "Der größte Kauf im Leben, ohne Zinskredit." },
   { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "Der Ratenkauf beim Händler im Einzelnen." },
-  { to: "/blog/auto-kaufen-ohne-zinsen-halal", name: "Auto kaufen ohne Zinsen", text: "Vom Ansparen bis zum Kaufvertrag." },
+  { to: "/blog/auto-kaufen-ohne-zinsen", name: "Auto kaufen ohne Zinsen", text: "Vom Ansparen bis zum Kaufvertrag." },
   { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "Warum Geld gegen mehr Geld verboten ist." },
   { to: "/blog/kreditkarte-halal", name: "Kreditkarte oder Debitkarte", text: "Was gilt islamisch, und was reicht im Alltag." },
 ];
@@ -565,13 +556,6 @@ const Rechner = () => {
           Zins vorab: Durchschnitt der Bundesbank für Privatkredite, {konsumzins.monat}. Monatskurse bis {kursStand}, ohne Depotkosten.
         </p>
       </div>
-      {/* SEO93 h4: Kreditkostenrechner ist Werkzeug in diesem Beitrag, kein eigenes Wort (Guide D76). */}
-      <Text>
-        <p>
-          Läuft bei dir schon ein Kredit? Der <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> nimmt deinen eigenen Zins und deine Laufzeit
-          und zeigt, was dich der Kredit bis zur letzten Rate kostet.
-        </p>
-      </Text>
     </section>
   );
 };
@@ -603,8 +587,8 @@ const HalalKreditOhneZinsen = () => {
           <a
             href={`#${a.id}`}
             aria-current={aktiv === a.id ? "location" : undefined}
-            className={`block border-l-2 py-[7px] pl-3 text-[15px] leading-snug transition-colors hover:text-primary ${
-              aktiv === a.id ? "border-primary font-semibold text-primary" : "border-border text-foreground/70"
+            className={`block border-l py-[7px] pl-3 text-[15px] leading-snug transition-colors hover:text-primary ${
+              aktiv === a.id ? "border-primary text-primary" : "border-transparent text-foreground/70"
             }`}
           >
             {a.kurz ?? a.titel}
@@ -764,7 +748,7 @@ const HalalKreditOhneZinsen = () => {
                 </section>
 
                 {/* Erster Anbieter-Kasten nach dem zweiten Inhaltsblock, zwischen einem Viertel und einem Drittel wie bei Frontal (Elias SEO67); Money Page Girokonto */}
-                <AnbieterKasten titel="Girokonten für Muslime" anbieter={GIROS} kreditWarnung />
+                <AnbieterKasten titel={`Starte mit ${BBBANK_PRAEMIE.betrag} € bei der BBBank`} anbieter={GIROS} />
 
                 <section className="mt-14">
                   <Ueber id="null-prozent" />
@@ -939,13 +923,13 @@ const HalalKreditOhneZinsen = () => {
                   <Text>
                     <p>
                       Leg die Rate, die du sonst der Bank zahlen würdest, auf ein Girokonto ohne Dispo und ohne Zinsen. So kommt das Geld für Auto oder
-                      Hochzeit zusammen, und du schuldest niemandem etwas. Welches Konto zu dir passt, siehst du unter{" "}
-                      <TL to="/vergleich/girokonto">{ANKER_VERGLEICH["/vergleich/girokonto"]}</TL>.
+                      Hochzeit zusammen, und du schuldest niemandem etwas. Welches Konto zu dir passt, siehst du im{" "}
+                      <TL to="/vergleich/girokonto">Girokonto-Vergleich</TL>.
                     </p>
                   </Text>
                 </section>
 
-                <AnbieterKasten titel="Girokonten ohne Zinsen" anbieter={GIROS} kreditWarnung />
+                <AnbieterKasten titel="Girokonten ohne Zinsen" anbieter={GIROS} />
 
                 <aside className="mt-12 border border-border p-5 md:p-6" aria-labelledby="ueber-den-autor">
                   <Etikett>

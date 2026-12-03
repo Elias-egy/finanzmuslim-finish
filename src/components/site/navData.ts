@@ -25,8 +25,6 @@ export const navGroups: NavGroup[] = [
         items: [
           { label: "Halal-Anlagen", to: "/halal-anlagen" },
           { label: "Beste Halal ETFs", to: "/blog/halal-etf" },
-          { label: "Trade Republic Alternative", to: "/blog/trade-republic-alternative" },
-          { label: "Scalable Capital vs Trade Republic", to: "/blog/scalable-capital-vs-trade-republic" },
           { label: "Sind Aktien halal?", to: "/blog/sind-aktien-haram" },
           { label: "Sukuk", to: "/blog/sukuk" },
           { label: "Halal Gold kaufen", to: "/blog/halal-gold-kaufen" },
@@ -42,7 +40,7 @@ export const navGroups: NavGroup[] = [
           { label: "Halal Kredit", to: "/blog/halal-kredit" },
           { label: "Ist Ratenzahlung haram?", to: "/blog/ratenzahlung-haram" },
           { label: "Haus kaufen ohne Zinsen", to: "/blog/haus-kaufen-ohne-zinsen" },
-          { label: "Auto kaufen ohne Zinsen", to: "/blog/auto-kaufen-ohne-zinsen-halal" },
+          { label: "Auto kaufen ohne Zinsen", to: "/blog/auto-kaufen-ohne-zinsen" },
           { label: "Ist Leasing haram?", to: "/blog/ist-leasing-haram" },
           { label: "Sind Versicherungen haram?", to: "/blog/sind-versicherungen-haram" },
         ],

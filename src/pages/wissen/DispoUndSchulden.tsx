@@ -208,10 +208,6 @@ const abschnitte: BeitragAbschnitt[] = [
             },
           ]}
         />
-        <p>
-          Wie groß dein fester Betrag sein kann, rechnet der <L to="/budgetrechner">Budgetrechner</L> in einer Minute aus. Genau
-          der Teil, der im Monat frei bleibt, holt dich aus dem Minus.
-        </p>
         <Beispiel
           titel="Warum der Zinsanteil den Plan bestimmt"
           rechnung={["Minus: 2.000 €", "Rückzahlung im Monat: 200 €", "Zinsen im Monat: läuft weiter auf den Restbetrag"]}

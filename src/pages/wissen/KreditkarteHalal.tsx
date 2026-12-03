@@ -339,7 +339,7 @@ const KreditkarteHalal = () => (
       boxMitte={{
         kategorie: "Vorlage",
         ueberschrift: "Vertragsklauseln, an denen es kippt",
-        linkZiel: "/vorlagen/vertrags-ampel/voll-6kd2",
+        linkZiel: "/vorlagen/vertrags-ampel",
         text: "Woran du im Kleingedruckten eine Zinsklausel erkennst.",
         knopf: "Zum Halal Vertrags-Check",
       }}
