@@ -1,11 +1,10 @@
-import { cloneElement, isValidElement, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Check, Link2 } from "lucide-react";
 import eliasPortrait from "@/assets/elias-autor.webp";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
-import { TOP3_ZIEL } from "@/config/top3Ziel";
 import { SITE } from "@/components/blog/bausteine";
-import { Fliesstext, blauMitKorn, topDreiSeite, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, NR_GOLD, NR_GRAU, NR_MARKE, blauMitKorn, topDrei } from "@/components/blog/bausteine2";
 import { ereignis } from "@/lib/messung";
 import { cn } from "@/lib/utils";
 
@@ -29,42 +28,30 @@ const GROTESK = "font-grotesk font-semibold text-foreground";
 const KNOPF_GELB =
   "group flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[8px] bg-[hsl(var(--spark))] px-5 py-2 text-center text-[17px] font-semibold leading-[22px] text-[hsl(var(--spark-foreground))] transition-colors hover:bg-[hsl(var(--spark-hover))]";
 
-/** Etikett „Werbung“ an jedem Aufruf, der zu den Partnerangeboten führt (Pflicht). `hell` für blauen Grund. */
-export const WerbungEtikett = ({ hell = false, className }: { hell?: boolean; className?: string }) => (
-  <span
-    data-etikett="werbung"
-    className={cn(
-      "inline-block rounded-[3px] border px-1.5 py-[1px] align-middle font-mono text-[11px] font-medium uppercase leading-4 tracking-[0.14em]",
-      hell ? "border-white/60 text-white" : "border-foreground/40 text-foreground/80",
-      className,
-    )}
-  >
-    Werbung
-  </span>
-);
-
 /**
- * Fragen für das FAQ-Schema ohne das Etikett „Werbung“: Es steht im sichtbaren Text hinter jedem Satz mit Partnerlink, gehört aber nicht
- * in die Antwort, die Suchmaschinen aus dem Schema lesen.
+ * Der eine Hinweis zu Partnerlinks, ganz unten direkt über „Häufige Fragen“ (Elias SEO101-01: „Ein Hinweis unten“, SEO100-09: „Dieses
+ * Werbe-Label macht wenig Sinn“). Klein und grau, 14 px. Im Text tragen Partnerlinks nur das Sternchen und `rel="sponsored"`.
  */
-const ohneEtikett = (k: ReactNode): ReactNode => {
-  if (Array.isArray(k)) return k.map(ohneEtikett);
-  if (isValidElement(k)) {
-    if (k.type === WerbungEtikett) return null;
-    const kinder = (k.props as { children?: ReactNode }).children;
-    return kinder === undefined ? k : cloneElement(k, undefined, ohneEtikett(kinder));
-  }
-  return k;
-};
-export const fragenOhneEtikett = (fragen: Frage[]): Frage[] => fragen.map((f) => ({ ...f, antwort: ohneEtikett(f.antwort) }));
+export const PartnerHinweis = () => (
+  <p data-vorlage="partner-hinweis" className="mt-12 text-[14px] leading-[22px] text-muted-foreground">
+    * Links mit Sternchen sind Partnerlinks. Eröffnest du darüber ein Konto oder Depot, bekomme ich eine Provision, für dich ohne Mehrkosten.
+  </p>
+);
 
 type Messpunkt = { fassung: string; platz: string };
 
 /** Ein Logo im Aufruf-Block und im Schluss: Kennung, Name und Domain des Anbieters (Logo über `AnbieterLogo`). */
 export type AufrufLogo = { id: string; name: string; domain?: string };
 
-/** Standard für Block und Schluss: dieselben drei wie auf der Top-3-Seite (TOP3_ZIEL), in deren Reihenfolge. Ein Beitrag mit anderem Ziel übergibt `logos`. */
-const standardLogos = (): AufrufLogo[] => topDreiSeite().map(({ id, name, domain }) => ({ id, name, domain }));
+/**
+ * Ziel aller Depot-Aufrufe mit Logos (Runde 3, Elias SEO100-09: „Warum hast du Flatex als Nummer eins? … S Broker ist jetzt die Nummer eins“):
+ * der Depot-Vergleich, dort steht die Nummer 1 aus den Daten vorn. Die Top-3-Seite (/vorlagen/broker-vergleich) zeigt noch flatex vorn und
+ * bleibt unberührt; folgt sie, ist die Umstellung diese eine Zeile (zurück auf TOP3_ZIEL aus @/config/top3Ziel).
+ */
+export const DEPOT_AUFRUF_ZIEL = "/vergleich/depot";
+
+/** Standard für Block, Karte rechts und Schluss: die drei vorderen Depots des Depot-Vergleichs, in dessen Reihenfolge (nie von Hand). Ein Beitrag mit anderem Ziel übergibt `logos`. */
+const standardLogos = (): AufrufLogo[] => topDrei().map(({ anbieter: { id, name, domain } }) => ({ id, name, domain }));
 
 /** Interner Link mit Klick-Messung, dieselbe Funktion und derselbe Ereignisname wie die Aufrufe in bausteine2.tsx. */
 const AufrufLink = ({ ziel, mess, className, children }: { ziel: string; mess: Messpunkt; className?: string; children: ReactNode }) => {
@@ -428,17 +415,17 @@ export const Base44Inhalt = ({ eintraege }: { eintraege: InhaltEintrag[] }) => {
 
   return (
     <aside ref={seite} aria-label="Inhaltsverzeichnis" data-vorlage="inhalt" className={cn(passt && "sticky top-[100px]")}>
-      <div className={cn("rounded-[16px] border px-[22px] pb-4 pt-5", LINIE, KARTE)} data-vorlage="toc-kasten">
-        <p className="mb-3 text-[14px] leading-5 text-foreground/70">Inhalt</p>
+      <div className={cn("rounded-[16px] border p-7", LINIE, KARTE)} data-vorlage="toc-kasten">
+        <p className="mb-4 text-[14px] leading-5 text-foreground/70">Inhalt</p>
         <ol>
           {eintraege.map((e) => {
             const an = aktiv === e.id;
             return (
-              <li key={e.id} className={cn(e.tief && "pl-[22px]")}>
+              <li key={e.id} className={cn(e.tief && "pl-[34px]")}>
                 <a
                   href={`#${e.id}`}
                   aria-current={an ? "location" : undefined}
-                  className={cn("flex items-start gap-3 py-[5px] text-[16px] leading-5 transition-colors", an ? "text-foreground" : "text-foreground/60 hover:text-foreground")}
+                  className={cn("flex items-start gap-3 py-2 text-[16px] leading-5 transition-colors", an ? "text-foreground" : "text-foreground/60 hover:text-foreground")}
                 >
                   <span
                     aria-hidden
@@ -474,15 +461,15 @@ const AufrufTitel = ({ children, className }: { children: ReactNode; className?:
   <p className={cn("font-grotesk font-semibold tracking-[-0.03em] text-white", className)}>{children}</p>
 );
 
-const NUMMER_ERSTE = "bg-[hsl(var(--blog-akzent))] text-[hsl(var(--blog-akzent-text))]";
-const NUMMER_REST = "bg-[hsl(var(--blog-dunkel))] text-white";
+/** Platz-Ziffer ohne Kreis (Runde 3, Elias SEO100-09: „nicht so einen riesen Kreis … minimalistischer“): 13 px, fett, grau; nur Platz 1 in Gold. */
+const ziffer = (i: number) => cn(NR_MARKE, i === 0 ? NR_GOLD : NR_GRAU);
 
-/** Drei Logos nebeneinander in weißen Kacheln mit Nummer (Form „top3“). */
+/** Drei Logos nebeneinander in weißen Kacheln, die Platz-Ziffer klein links oben in der Kachel (Form „top3“). */
 const LogoReihe = ({ logos }: { logos: AufrufLogo[] }) => (
   <ol className="my-6 grid grid-cols-3 gap-2.5 md:gap-3.5">
     {logos.slice(0, 3).map((k, i) => (
       <li key={k.id} className="relative grid h-[64px] place-items-center rounded-[12px] bg-white px-1.5 shadow-[0_10px_26px_rgb(0_0_0/.18)] md:h-[76px] md:px-3">
-        <b aria-hidden className={cn("absolute -left-1.5 -top-2.5 grid h-[26px] w-[26px] place-items-center rounded-full text-[14px] font-black", i === 0 ? NUMMER_ERSTE : NUMMER_REST)}>
+        <b aria-hidden data-platz={i + 1} className={cn(ziffer(i), "absolute left-2 top-1.5")}>
           {i + 1}
         </b>
         <span className="flex w-full min-w-0 justify-center">
@@ -493,12 +480,12 @@ const LogoReihe = ({ logos }: { logos: AufrufLogo[] }) => (
   </ol>
 );
 
-/** Drei Logos untereinander in weißen Zeilen mit Nummer (Karte rechts und Form „top3-zwei“). */
+/** Drei Logos untereinander in weißen Zeilen, die Platz-Ziffer klein links in der Zeile (Karte rechts und Form „top3-zwei“). */
 const LogoZeilen = ({ logos, className }: { logos: AufrufLogo[]; className?: string }) => (
   <ol className={cn("grid gap-2.5", className)}>
     {logos.slice(0, 3).map((k, i) => (
       <li key={k.id} className="flex h-[54px] items-center gap-3 rounded-[12px] bg-white px-3 shadow-[0_8px_22px_rgb(0_0_0/.16)]">
-        <b aria-hidden className={cn("grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full text-[14px] font-black", i === 0 ? NUMMER_ERSTE : NUMMER_REST)}>
+        <b aria-hidden data-platz={i + 1} className={cn(ziffer(i), "w-3 shrink-0 text-center")}>
           {i + 1}
         </b>
         <span className="flex min-w-0 flex-1 justify-center">
@@ -513,18 +500,18 @@ export type AufrufForm = "top3" | "match" | "top3-zwei";
 
 /**
  * Aufruf im Text, alle drei Formen auf blauem Grund mit Körnung und gelbem oder weißem Knopf (Elias SEO100-06: „Alle ein bisschen anders
- * designt“; der gelbe Block „Top 3 aus 70“ ist weg). Jeder Block trägt „Werbung“.
+ * designt“; der gelbe Block „Top 3 aus 70“ ist weg). Seit Runde 3 ohne Etikett „Werbung“ (ein Hinweis steht unten im Beitrag).
  *  - „top3“: der Schluss-Block in klein, mittig, drei Logos nebeneinander, gelber Knopf (früh nach dem Einstieg).
  *  - „match“: „Finde dein Match“, Text links, weißer runder Knopf rechts, goldenes Viereck (Mitte).
  *  - „top3-zwei“: die Top 3 noch einmal, die drei Logos als Zeilen links, Titel und gelber Knopf rechts (hinten).
- * Führt standardmäßig auf die Top-3-Seite (TOP3_ZIEL); „match“ übergibt das Ziel des Checks.
+ * Führt standardmäßig auf den Depot-Vergleich (DEPOT_AUFRUF_ZIEL); „match“ übergibt das Ziel des Checks.
  */
 export const Base44Aufruf = ({
   form = "top3",
   titel,
   satz,
   knopfText,
-  ziel = TOP3_ZIEL,
+  ziel = DEPOT_AUFRUF_ZIEL,
   stelle = "text-25",
   logos,
 }: {
@@ -535,7 +522,7 @@ export const Base44Aufruf = ({
   knopfText: string;
   ziel?: string;
   stelle?: string;
-  /** Die drei Logos; ohne Angabe die Top 3 der Top-3-Seite. Wer ein anderes `ziel` hat, übergibt die Anbieter, die dort vorn stehen. */
+  /** Die drei Logos; ohne Angabe die drei vorderen Depots des Depot-Vergleichs. Wer ein anderes `ziel` hat, übergibt die Anbieter, die dort vorn stehen. */
   logos?: AufrufLogo[];
 }) => {
   const drei = logos ?? standardLogos();
@@ -551,7 +538,6 @@ export const Base44Aufruf = ({
       >
         <span aria-hidden className="absolute right-4 top-4 h-3 w-3 bg-[hsl(var(--blog-akzent))]" />
         <div className="md:max-w-[330px]">
-          <WerbungEtikett hell className="mb-3" />
           <AufrufTitel className="text-[28px] leading-[32px] md:text-[30px] md:leading-[34px]">{titel}</AufrufTitel>
           {satz && <p className="mt-3 text-[16px] leading-6 text-white/90">{satz}</p>}
         </div>
@@ -575,7 +561,6 @@ export const Base44Aufruf = ({
       >
         <LogoZeilen logos={drei} />
         <div className="mt-6 flex flex-col justify-center md:mt-0">
-          <WerbungEtikett hell className="mb-3 self-start" />
           <AufrufTitel className="text-[26px] leading-[30px] md:text-[28px] md:leading-[32px]">{titel}</AufrufTitel>
           {satz && <p className="mt-2 text-[16px] leading-6 text-white/90">{satz}</p>}
           <AufrufLink ziel={ziel} mess={{ fassung: "t2", platz: stelle }} className={cn(KNOPF_GELB, "mt-5")}>
@@ -588,7 +573,6 @@ export const Base44Aufruf = ({
   }
   return (
     <aside data-vorlage="aufruf-block" data-form="top3" aria-label={titel} className={cn(gemeinsam, "px-6 py-8 text-center md:px-9 md:py-10")} style={blauMitKorn()}>
-      <WerbungEtikett hell className="mb-3" />
       <AufrufTitel className="text-[28px] leading-[32px] md:text-[32px] md:leading-[36px]">{titel}</AufrufTitel>
       <LogoReihe logos={drei} />
       <AufrufLink ziel={ziel} mess={{ fassung: "c3", platz: stelle }} className={KNOPF_GELB}>
@@ -606,7 +590,7 @@ export const Base44Aufruf = ({
 export const Base44AufrufRechts = ({
   titel,
   knopfText,
-  ziel = TOP3_ZIEL,
+  ziel = DEPOT_AUFRUF_ZIEL,
   logos,
 }: {
   titel: string;
@@ -615,7 +599,6 @@ export const Base44AufrufRechts = ({
   logos?: AufrufLogo[];
 }) => (
   <aside data-vorlage="aufruf-rechts" aria-label={titel} className="sticky top-[100px] rounded-[16px] px-5 pb-6 pt-5 text-white" style={blauMitKorn()}>
-    <WerbungEtikett hell className="mb-3" />
     <AufrufTitel className="text-[24px] leading-[28px]">{titel}</AufrufTitel>
     <LogoZeilen logos={logos ?? standardLogos()} className="my-5" />
     <AufrufLink ziel={ziel} mess={{ fassung: "b44-rechts", platz: "rechts" }} className={KNOPF_GELB}>
@@ -650,16 +633,15 @@ export const Base44Foto = ({ foto, className }: { foto: EintragFoto; className?:
 );
 
 /**
- * Link im Text, schwarz unterstrichen. Partnerlinks: rel sponsored, Sternchen im Text und gleich dahinter das Etikett „Werbung“
- * (Pflicht neben jedem Partnerlink).
+ * Link im Text, schwarz unterstrichen. Partnerlinks: rel sponsored und das Sternchen im Text (`children` endet auf „*“); das Etikett „Werbung“
+ * ist seit Runde 3 weg, der eine Hinweis steht unten (`PartnerHinweis`).
  */
 export const Base44Link = ({ href, partner, children }: { href: string; partner?: boolean; children: ReactNode }) =>
   partner ? (
     <>
       <a href={href} rel="sponsored nofollow" className="text-foreground underline underline-offset-[3px]">
         {children}
-      </a>{" "}
-      <WerbungEtikett />
+      </a>
     </>
   ) : (
     <Link to={href} className="text-foreground underline underline-offset-[3px]">
@@ -727,7 +709,7 @@ export const Base44Eintrag = ({
 
 /**
  * Schluss wie Base44 („Go ahead. Build it yourself.“, Fotos base44-best-schluss-1440 und -390): blaue Fläche über die ganze Breite
- * mit Körnung, der Titel groß und zentriert, eine Reihe Bilder (hier die drei Logos der Top 3, dieselben wie im Block), der Knopf in
+ * mit Körnung, der Titel groß und zentriert, eine Reihe Bilder (hier die drei Logos der vorderen Depots, dieselben wie im Block), der Knopf in
  * Gelb. Am Handy ist die Fläche eine ganze Bildschirmhöhe (min-height 100svh), am Laptop rund 630 px. Keine Oberzeile, kein Satz.
  */
 export const Base44Schluss = ({
@@ -741,7 +723,7 @@ export const Base44Schluss = ({
   knopfText: string;
   ziel: string;
   stelle?: string;
-  /** Die drei Logos im Schluss; ohne Angabe die Top 3 der Top-3-Seite, also dieselben wie im Block. */
+  /** Die drei Logos im Schluss; ohne Angabe die drei vorderen Depots des Depot-Vergleichs, also dieselben wie im Block. */
   logos?: AufrufLogo[];
 }) => {
   const drei = (logos ?? standardLogos()).slice(0, 3);
@@ -751,7 +733,6 @@ export const Base44Schluss = ({
       className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 py-16 text-center text-white md:min-h-[630px] md:px-10 md:py-24"
       style={blauMitKorn()}
     >
-      <WerbungEtikett hell className="mb-5" />
       <p className="mx-auto max-w-[980px] font-grotesk font-semibold leading-[1.02] tracking-[-0.045em] [text-wrap:balance]" style={{ fontSize: "clamp(34px, 4.4vw, 62px)" }}>
         {titel}
       </p>

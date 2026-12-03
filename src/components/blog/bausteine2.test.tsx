@@ -148,17 +148,50 @@ describe("bausteine2: Fragen mit Absätzen und Links, Das Wichtigste, Schluss-Au
     expect(ohne.itemListElement.map((s) => s.name)).toEqual(["Start", "Finanzmuslim Blog", "T"]);
   });
 
-  it("TitelbildStartseiten (T2): drei Fotos, zweimal „vs“, Band mit dem Muslim-Bezug", () => {
+  it("TitelbildStartseiten (Podest, Runde 3): Platz 1 in der Mitte, größer und höher, „Nr. 1“ darüber, kein „vs“, kein Band, Zuschnitt oben", () => {
     const { container } = render(
       <TitelbildStartseiten
-        bilder={[{ src: "/a.jpg", name: "A Bank" }, { src: "/b.jpg", name: "B Bank" }, { src: "/c.jpg", name: "C Bank" }]}
-        muslimBezug="Für Muslime verglichen"
+        bilder={[{ src: "/a.jpg", name: "A Bank", oben: 0.125 }, { src: "/b.jpg", name: "B Bank" }, { src: "/c.jpg", name: "C Bank" }]}
         alt="t"
       />,
     );
-    expect(container.querySelectorAll("img[src$='.jpg']").length).toBe(3);
-    expect(container.textContent?.match(/vs/g)?.length).toBe(2);
-    expect(container.querySelector('[data-vorlage="muslim-bezug"]')?.textContent).toBe("Für Muslime verglichen");
+    // Reihenfolge im Bild: Platz 2 links, Platz 1 Mitte, Platz 3 rechts
+    const kacheln = [...container.querySelectorAll("[data-platz]")];
+    expect(kacheln.map((k) => k.getAttribute("data-platz"))).toEqual(["2", "1", "3"]);
+    expect([...container.querySelectorAll("img[src$='.jpg']")].map((i) => i.getAttribute("src"))).toEqual(["/b.jpg", "/a.jpg", "/c.jpg"]);
+    const breite = (k: Element) => parseFloat((k as HTMLElement).style.width);
+    const oben = (k: Element) => parseFloat((k as HTMLElement).style.top);
+    expect(breite(kacheln[1]) / breite(kacheln[0])).toBeGreaterThan(1.1);
+    expect(oben(kacheln[1])).toBeLessThan(oben(kacheln[0]));
+    expect(oben(kacheln[0])).toBe(oben(kacheln[2]));
+    expect(container.querySelector('[data-vorlage="nr-eins"]')?.textContent).toBe("Nr. 1");
+    expect(container.textContent).not.toMatch(/vs/);
+    expect(container.querySelector('[data-vorlage="muslim-bezug"]')).toBeNull();
+    // Zuschnitt: das Foto ist um den abgeschnittenen Anteil höher und nach oben verschoben (nur zugeschnitten, nichts übermalt)
+    const foto = container.querySelector("img[src='/a.jpg']") as HTMLElement;
+    expect(parseFloat(foto.style.height)).toBeCloseTo(100 / 0.875, 1);
+    expect(parseFloat(foto.style.top)).toBeLessThan(0);
+    // Handy: Rand in der Hintergrundfarbe der Seite, mindestens 16 px links und rechts
+    const huelle = container.querySelector('[data-vorlage="titelbild-startseiten"]')!;
+    expect(huelle.className).toContain("bg-[hsl(var(--blog-grund))]");
+    expect(huelle.className).toContain("px-4");
+  });
+
+  it("TitelbildStartseiten: ohne Domain steht der Name als Text in der weißen Kachel", () => {
+    const { container } = render(<TitelbildStartseiten bilder={[{ src: "/a.jpg", name: "ETF A" }, { src: "/b.jpg", name: "ETF B" }, { src: "/c.jpg", name: "ETF C" }]} alt="t" />);
+    expect(container.textContent).toContain("ETF A");
+    expect(container.textContent).toContain("ETF C");
+  });
+
+  it("RuhigeTabelle: die Spalte der Nummer 1 trägt die Marke „Unsere Nr. 1“ im Kopf und eine leichte Tönung", () => {
+    const { container } = render(
+      <RuhigeTabelle beschriftung="t" spalten={["A", "B"]} nrEinsSpalte={1} zeilen={[{ schluessel: "x", merkmal: "M", werte: ["1", "2"] }]} />,
+    );
+    const kopf = container.querySelector("th[data-nr-eins]")!;
+    expect(kopf.textContent).toBe("Unsere Nr. 1 B");
+    expect(container.querySelectorAll("th[data-nr-eins]").length).toBe(1);
+    expect(container.querySelectorAll("tbody td")[1].className).toContain("--blog-akzent");
+    expect(container.querySelectorAll("tbody td")[0].className).not.toContain("--blog-akzent");
   });
 
   it("InhaltLinks zeigt die volle Überschrift: aus `voll`, sonst aus dem Dokument, sonst den kurzen Titel", async () => {

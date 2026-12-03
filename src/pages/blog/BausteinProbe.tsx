@@ -117,7 +117,6 @@ const BausteinProbe = () => {
             bild={
               <TitelbildStartseiten
                 bilder={STARTSEITEN}
-                muslimBezug="Für Muslime verglichen: Halal ETFs, Sukuk und Zinsen"
                 alt="Startseiten von Scalable Capital, Trade Republic und S Broker nebeneinander"
               />
             }

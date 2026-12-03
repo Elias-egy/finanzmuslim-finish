@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { TOP3_ZIEL } from "@/config/top3Ziel";
-import { Base44Aufruf, Base44AufrufRechts, Base44Eintrag, Base44Foto, Base44Inhalt, Base44Kopf, Base44Link, Base44Liste, Base44Schluss, Base44Seite, Base44Titelbild } from "./bestenlisteBase44";
+import { topDrei } from "@/components/blog/bausteine2";
+import { Base44Aufruf, Base44AufrufRechts, Base44Eintrag, Base44Foto, Base44Inhalt, Base44Kopf, Base44Link, Base44Liste, Base44Schluss, Base44Seite, Base44Titelbild, DEPOT_AUFRUF_ZIEL, PartnerHinweis } from "./bestenlisteBase44";
 
 // Prüfliste Bestenliste nach Base44 (SEO100, ~/.claude/handoffs/seo100-setup/pruefliste-bestenliste-base44.md), Bausteine in bestenlisteBase44.tsx.
 const zeige = (ui: JSX.Element) => render(<MemoryRouter initialEntries={["/blog/x"]}>{ui}</MemoryRouter>).container;
@@ -57,7 +57,10 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(c.querySelector('[data-vorlage="toc-kasten"]')!.className).toContain("bg-[hsl(var(--blog-karte))]");
     expect(c.querySelector("li a")!.className).toContain("text-[16px]");
     expect(c.querySelector("li a")!.className).toContain("leading-5");
-    expect(c.querySelectorAll("li")[1].className).toContain("pl-[22px]");
+    expect(c.querySelectorAll("li")[1].className).toContain("pl-[34px]");
+    // Runde 3 (D8): mehr Platz: Zeilen mit 8 px Luft oben und unten, Innenabstand der Karte 28 px, Schrift bleibt
+    expect(c.querySelector("li a")!.className).toContain("py-2");
+    expect(c.querySelector('[data-vorlage="toc-kasten"]')!.className).toContain("p-7");
     // R4: keine Karte, die unter dem Verzeichnis aus dem Nichts erscheint
     expect(c.querySelector('[data-vorlage="inhalt-karte"]')).toBeNull();
     expect(c.querySelector("aside a[data-aufruf-fassung]")).toBeNull();
@@ -91,14 +94,14 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(c.querySelector("img")).toBeNull();
   });
 
-  it("R6: drei Formen im Text, alle blau mit Körnung, jede mit „Werbung“ und großem Knopf, keine weiße Karte mit dunklem Rand", () => {
+  it("R6: drei Formen im Text, alle blau mit Körnung, ohne Etikett „Werbung“, mit großem Knopf, keine weiße Karte mit dunklem Rand", () => {
     for (const form of ["top3", "match", "top3-zwei"] as const) {
       const c = zeige(<Base44Aufruf form={form} titel="Titel" satz="Ein Satz." knopfText="Los" ziel="/x" />);
       const block = c.querySelector('[data-vorlage="aufruf-block"]')!;
       expect(block.getAttribute("data-form")).toBe(form);
       expect(block.className).toContain("text-white");
       expect(block.className).not.toContain("border-2");
-      expect(block.querySelector('[data-etikett="werbung"]')!.textContent).toBe("Werbung");
+      expect(block.textContent).not.toMatch(/Werbung/);
       const knopf = block.querySelector("a")!;
       expect(knopf.getAttribute("href")).toBe("/x");
       expect(knopf.className).toContain("min-h-[52px]");
@@ -107,29 +110,34 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     }
   });
 
-  it("Aufruf „top3“: drei Logos, gelber Knopf auf die Top-3-Seite, Standardziel TOP3_ZIEL", () => {
+  it("Aufruf „top3“: drei Logos aus topDrei(), gelber Knopf, Standardziel der Depot-Vergleich (D1, D2)", () => {
     const c = zeige(<Base44Aufruf titel="Die Top 3 Depots für Muslime aus 70" knopfText="Zeig mir die Top 3" />);
     const block = c.querySelector('[data-vorlage="aufruf-block"]')!;
     expect(block.querySelectorAll("ol > li").length).toBe(3);
     const knopf = block.querySelector("a")!;
-    expect(knopf.getAttribute("href")).toBe(TOP3_ZIEL);
+    expect(DEPOT_AUFRUF_ZIEL).toBe("/vergleich/depot");
+    expect(knopf.getAttribute("href")).toBe(DEPOT_AUFRUF_ZIEL);
+    // D1: das erste Logo ist die Nummer 1 des Depot-Vergleichs, nie von Hand
+    const titel = [...block.querySelectorAll("ol > li [title]")].map((l) => l.getAttribute("title"));
+    expect(titel).toEqual(topDrei().map((t) => t.anbieter.name));
     expect(knopf.className).toContain("bg-[hsl(var(--spark))]");
     expect(knopf.className).toContain("text-[17px]");
     expect(knopf.className).toContain("w-full");
   });
 
-  it("Aufruf rechts: klebt, blau, drei Logos als Zeilen, gelber Knopf, Werbung", () => {
+  it("Aufruf rechts: klebt, blau, drei Logos als Zeilen, gelber Knopf, ohne Werbung", () => {
     const c = zeige(<Base44AufrufRechts titel="Die Top 3" knopfText="Zu den Top 3" />);
     const r = c.querySelector('[data-vorlage="aufruf-rechts"]')!;
     expect(r.className).toContain("sticky");
     expect(r.className).toContain("text-white");
     expect(r.querySelectorAll("ol > li").length).toBe(3);
-    expect(r.querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL);
+    expect(r.querySelector("a")!.getAttribute("href")).toBe(DEPOT_AUFRUF_ZIEL);
     expect(r.querySelector("a")!.className).toContain("bg-[hsl(var(--spark))]");
-    expect(r.querySelector('[data-etikett="werbung"]')).not.toBeNull();
+    expect(r.textContent).not.toMatch(/Werbung/);
+    expect(r.querySelector("ol li [title]")!.getAttribute("title")).toBe(topDrei()[0].anbieter.name);
   });
 
-  it("Aufruf und Schluss: eigene Logos über die Prop, ohne Angabe die Top 3 der Top-3-Seite", () => {
+  it("Aufruf und Schluss: eigene Logos über die Prop, ohne Angabe die drei vorderen Depots des Depot-Vergleichs", () => {
     const eigene = [
       { id: "a", name: "Norisbank", domain: "norisbank.de" },
       { id: "b", name: "BBBank", domain: "bbbank.de" },
@@ -149,11 +157,12 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     }
     const a = zeige(<Base44Aufruf titel="T" knopfText="K" />);
     const s = zeige(<Base44Schluss titel="T" knopfText="K" ziel="/vergleich/depot" />);
-    const namen = (c: HTMLElement) => [...c.querySelectorAll("ol li")].map((li) => li.querySelector("img")?.getAttribute("alt") ?? li.querySelector("[title]")?.getAttribute("title") ?? li.textContent ?? "");
-    expect(namen(s)).toEqual(namen(a).map((n) => n.replace(/^\d+/, "")));
+    const namen = (c: HTMLElement) => [...c.querySelectorAll("ol li [title]")].map((l) => l.getAttribute("title"));
+    expect(namen(s)).toEqual(namen(a));
+    expect(namen(a)).toEqual(topDrei().map((t) => t.anbieter.name));
   });
 
-  it("Link: Partnerlink mit rel sponsored und „Werbung“ gleich dahinter, interner Link ohne", () => {
+  it("Link: Partnerlink mit rel sponsored, ohne Etikett „Werbung“, interner Link ohne", () => {
     const c = zeige(
       <p>
         <Base44Link href="/out/x" partner>
@@ -164,8 +173,8 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     );
     const a = c.querySelector('a[rel~="sponsored"]')!;
     expect(a.getAttribute("href")).toBe("/out/x");
-    expect(a.nextElementSibling!.textContent).toBe("Werbung");
-    expect(c.querySelectorAll('[data-etikett="werbung"]').length).toBe(1);
+    expect(c.querySelectorAll('[data-etikett="werbung"]').length).toBe(0);
+    expect(c.textContent).not.toMatch(/Werbung/);
   });
 
   it("Foto: Ecken 16 px, keine Unterzeile", () => {
@@ -182,7 +191,35 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(s.querySelector("a")!.className).toContain("bg-[hsl(var(--spark))]");
     expect(s.querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
     expect(s.querySelector("a")!.className).toContain("min-h-[52px]");
-    expect(s.querySelector('[data-etikett="werbung"]')).not.toBeNull();
+    expect(s.textContent).not.toMatch(/Werbung/);
+  });
+
+  it("D3: Platz-Ziffern ohne Kreis, 13 px, fett, grau, nur Platz 1 in Gold; Reihe links oben in der Kachel, Zeilen links in der Zeile", () => {
+    for (const ui of [<Base44Aufruf titel="T" knopfText="K" />, <Base44Aufruf form="top3-zwei" titel="T" knopfText="K" />, <Base44AufrufRechts titel="T" knopfText="K" />]) {
+      const c = zeige(ui);
+      const ziffern = [...c.querySelectorAll("ol li b")];
+      expect(ziffern.map((z) => z.textContent)).toEqual(["1", "2", "3"]);
+      for (const z of ziffern) {
+        expect(z.className).toContain("text-[13px]");
+        expect(z.className).toContain("font-bold");
+        expect(z.className).not.toMatch(/rounded|bg-|h-\[26px\]|w-\[26px\]/);
+      }
+      expect(ziffern[0].className).toContain("--blog-akzent");
+      expect(ziffern[1].className).toContain("text-foreground/55");
+      expect(ziffern[2].className).toContain("text-foreground/55");
+      cleanup();
+    }
+    const reihe = zeige(<Base44Aufruf titel="T" knopfText="K" />);
+    expect(reihe.querySelector("ol li b")!.className).toContain("absolute");
+    expect(reihe.querySelector("ol li b")!.className).toContain("left-2");
+  });
+
+  it("D6: genau ein Hinweis zu Partnerlinks, klein und grau, mit dem Wortlaut aus SEO101-01", () => {
+    const c = zeige(<PartnerHinweis />);
+    const p = c.querySelector("p")!;
+    expect(p.textContent).toBe("* Links mit Sternchen sind Partnerlinks. Eröffnest du darüber ein Konto oder Depot, bekomme ich eine Provision, für dich ohne Mehrkosten.");
+    expect(p.className).toContain("text-[14px]");
+    expect(p.className).toContain("text-muted-foreground");
   });
 
   it("Titelbild: Illustration ohne Wörter und ohne Zahl, Quadrat mit Marken-Zeichen, vier Eckmarken", () => {

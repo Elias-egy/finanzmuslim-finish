@@ -7,7 +7,6 @@ import {
   INSTAGRAM,
   LINKEDIN_FIRMA,
   PROFILE,
-  MATCH_TITEL,
   SITE,
   TL,
   YOUTUBE,
@@ -17,11 +16,13 @@ import {
   FragenOffen,
   H2,
   H3,
+  GoogleKastenRuhig,
   MATCH_ZIEL,
   RuhigeTabelle,
-  TOP3_ZIEL,
+  TitelbildStartseiten,
   brotkrumenSchema,
   faqSchema,
+  topDrei,
   type Frage,
 } from "@/components/blog/bausteine2";
 import {
@@ -33,15 +34,15 @@ import {
   Base44Liste,
   Base44Schluss,
   Base44Seite,
-  Base44Titelbild,
-  WerbungEtikett,
-  fragenOhneEtikett,
+  DEPOT_AUFRUF_ZIEL,
+  PartnerHinweis,
   type EintragFoto,
   type InhaltEintrag,
 } from "@/components/blog/bestenlisteBase44";
 import { kursFuerIsin } from "@/lib/kurse";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
-import { depotAnzeige } from "@/data/anzeige/depot";
+import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
+import { fotoDa } from "@/lib/blogFotos";
 import {
   anker,
   anlageVon,
@@ -64,6 +65,9 @@ import {
  * Runde 2 (Elias SEO100-06, 03.12.2026): Kopf mit Rubrik-Pille, weiße Mitte, Inhalt links mit allen Einträgen, Aufruf rechts, vier blaue
  * Aufrufe (R6), Fotos nur von Anbieterseiten (R8), Text rund ein Drittel kürzer (R9: höchstens zwei kurze Absätze je Eintrag, drei Punkte).
  * Kein Halal-Satz und keine Zahl ist weggefallen (Vergleich gegen HEAD 9827199 in ~/.claude/handoffs/seo100-setup/bau-runde2.md).
+ * Runde 3 (Elias SEO100-09, SEO101-01, 03.12.2026): Titelbild als Podest mit den echten Anbieter-Fotos der ersten drei Plätze (nur, wo die Datei
+ * liegt), Depot-Aufrufe mit der Rangfolge und dem Ziel des Depot-Vergleichs (S Broker vorn), kein Etikett „Werbung“ mehr (ein Hinweis unten über den
+ * Fragen), Google-Kasten oben, Aufrufe mit wechselnden Titeln und Knöpfen, Fotos der vier neuen ETFs, sobald die Dateien da sind.
  */
 
 /* Titel wörtlich nach B3: Hauptwort vorn, Doppelpunkt (Elias SEO99-17), die Zahl ist die der ETFs, die der Beitrag wirklich listet. */
@@ -201,7 +205,7 @@ const FRAGEN: Frage[] = [
       `Laut Wertpapiersuche von Trade Republic kannst du ${tradeRepublicZahl} der ${etfListe.length} ETFs dieser Liste kaufen, alle außer ${ohneTradeRepublic.join(", ")}.`,
       <>
         Den bekommst du zum Beispiel bei Traders Place oder Consorsbank, die alle acht führen.{" "}
-        <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL> <WerbungEtikett />
+        <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>
       </>,
     ],
   },
@@ -285,7 +289,7 @@ const graph = () => ({
         url: `${URL_VOLL}#${anker(e)}`,
       })),
     },
-    faqSchema(fragenOhneEtikett(FRAGEN), URL_VOLL),
+    faqSchema(FRAGEN, URL_VOLL),
     // Dieselben Stufen wie der Pfad über dem Titel: „Blog / Titel“ (B1, keine Rubrik).
     brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
     {
@@ -334,11 +338,35 @@ const ANBIETER_BILD: Record<string, { datei: string; quelle: string }> = {
   IE00B296QM64: { datei: "ishares-msci-usa-islamic", quelle: "iShares" },
   IE00B27YCP72: { datei: "ishares-msci-em-islamic", quelle: "iShares" },
   IE000929U2U9: { datei: "ishares-usd-sukuk", quelle: "iShares" },
+  /* Runde 3 (D11): Fotos, die ein zweiter Helfer unter diesen Namen ablegt. Ein Eintrag greift nur, wenn die Datei wirklich in
+     public/blog/halal-etf liegt (fotoDa); bis dahin bleibt die Stelle leer. */
+  IE000UOXRAM8: { datei: "invesco-dow-jones-islamic", quelle: "Invesco" },
+  IE000LFC57H7: { datei: "invesco-msci-acwi-islamic", quelle: "Invesco" },
+  IE00BMYMHS24: { datei: "hanetf-saturna-al-kawthar", quelle: "HANetf" },
+  IE000X9FTI22: { datei: "hsbc-msci-world-islamic", quelle: "HSBC" },
+};
+export const fotoAdresse = (isin: string): string | null => {
+  const b = ANBIETER_BILD[isin];
+  const src = b ? `/blog/halal-etf/${b.datei}.jpg` : null;
+  return src && fotoDa(src) ? src : null;
 };
 const fotoVon = (e: EtfEintrag): EintragFoto | null => {
-  const b = ANBIETER_BILD[e.isin];
-  return b ? { src: `/blog/halal-etf/${b.datei}.jpg`, alt: `Bildschirmfoto der Seite des ${e.name} auf ${b.quelle}`, breite: 1280, hoehe: 720 } : null;
+  const src = fotoAdresse(e.isin);
+  return src ? { src, alt: `Bildschirmfoto der Seite des ${e.name} auf ${ANBIETER_BILD[e.isin].quelle}`, breite: 1280, hoehe: 720 } : null;
 };
+
+/**
+ * Titelbild als Podest (D10, Elias SEO100-09: „Ich finde, dass das Bild passt nicht. Da kannst du auch ein passendes Bild nehmen“): dieselben
+ * Fotos wie in den Einträgen, die ersten drei der Liste, zu denen ein Foto in public/blog/halal-etf liegt. Platz 1 steht in der Mitte. Fehlt das
+ * Foto eines Platzes (Stand Runde 3: Platz 2, Invesco), rückt der nächste mit Foto auf; der Beitrag nennt dann die Plätze nicht, nur die Namen.
+ */
+export const podestEtfs = (): EtfEintrag[] =>
+  [...etfListe]
+    .sort((a, b) => a.platz - b.platz)
+    .filter((e) => fotoAdresse(e.isin))
+    .slice(0, 3);
+const podestBilder = () =>
+  podestEtfs().map((e) => ({ src: fotoAdresse(e.isin)!, name: anbieterName(e), ausschnitt: "0%", oben: 0.1 }));
 
 /**
  * Text hinter „Passt zu:“ im Dativ („dem Einstieg mit einem ETF“, „Gewinnen, die im Fonds bleiben“), aus derselben Zeile wie „passt zu …“
@@ -499,14 +527,14 @@ const HalalEtf = () => {
           <Base44Kopf
             titel={TITEL}
             rubrik="Halal ETF"
-            bild={<Base44Titelbild alt="Titelbild zum Thema Halal ETFs" />}
+            bild={<TitelbildStartseiten bilder={podestBilder()} alt={`Die Seiten der besten Halal ETFs als Podest: ${podestEtfs().map((e) => anbieterName(e)).join(", ")}`} />}
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}
             url={URL_VOLL}
           />
         }
         inhalt={<Base44Inhalt eintraege={INHALT} />}
-        rechts={<Base44AufrufRechts titel="Die Top 3 Depots für Muslime" knopfText="Zu den Top 3" />}
+        rechts={<Base44AufrufRechts titel={`Die besten Halal Depots aus ${depotAnzahl}`} knopfText="Vergleich öffnen" />}
         schluss={
           <Base44Schluss
             titel="Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen"
@@ -520,11 +548,10 @@ const HalalEtf = () => {
           <p>
             <strong>
               Willst du gleich die Top 3 Depots für Muslime sehen?{" "}
-              <Link to={TOP3_ZIEL} className={links}>
+              <Link to={DEPOT_AUFRUF_ZIEL} className={links}>
                 Zu den Top 3 →
               </Link>
-            </strong>{" "}
-            <WerbungEtikett />
+            </strong>
           </p>
           <p>Jeder legt gerade Geld an, auch mit nur 100 € im Monat. Die Frage ist, in welchen Halal ETF.</p>
           <p>
@@ -541,8 +568,11 @@ const HalalEtf = () => {
           </p>
         </Fliesstext>
 
-        {/* Aufruf 1 (R6): früh nach dem Einstieg, die Top 3 im Stil des Schlusses, kleiner. */}
-        <Base44Aufruf form="top3" titel={`Die Top 3 Depots für Muslime aus ${depotAnzeige.length}`} knopfText="Zeig mir die Top 3 Depots für Muslime" stelle="text-frueh" />
+        {/* D7: die Google-Quelle weit oben, nach dem ersten Abschnitt und vor dem ersten blauen Aufruf, am Handy volle Textbreite. */}
+        <GoogleKastenRuhig />
+
+        {/* Aufruf 1 (D9): früh, die Frage, die der Leser nach den ETFs hat. */}
+        <Base44Aufruf form="top3" titel="Wo kaufst du diese ETFs?" knopfText="Finde einen passenden Broker" stelle="text-frueh" />
 
         <section>
           <H2 id={H.verglichen.id}>{H.verglichen.text}</H2>
@@ -604,11 +634,11 @@ const HalalEtf = () => {
           {etfListe.map((e) => (
             <Fragment key={e.isin}>
               <EintragBlock e={e} />
-              {/* Aufruf 2 (R6): in der Mitte „Finde dein Match“, anderer Text und andere Anordnung. */}
+              {/* Aufruf 2 (D9): in der Mitte „Finde dein Match“, anderer Text und andere Anordnung. */}
               {e.platz === 4 && (
                 <Base44Aufruf
                   form="match"
-                  titel={MATCH_TITEL.broker}
+                  titel="Welches Depot passt zu dir?"
                   satz="Ein kurzer Check, dann siehst du, welches Depot zu dir passt."
                   knopfText="Finde dein Match"
                   ziel={MATCH_ZIEL}
@@ -660,12 +690,12 @@ const HalalEtf = () => {
           </div>
         </section>
 
-        {/* Aufruf 3 (R6): hinten die Top 3 noch einmal, die Logos als Zeilen. */}
+        {/* Aufruf 3 (D9): hinten die Frage nach der Nummer 1 aus den Daten, die Logos als Zeilen. */}
         <Base44Aufruf
           form="top3-zwei"
-          titel="Unsere Top 3 Depots für Muslime"
-          satz={`Meine drei Empfehlungen aus ${depotAnzeige.length} Depots auf einer Seite.`}
-          knopfText={`Zur Top 3 aus ${depotAnzeige.length} Depots`}
+          titel={`Warum ${topDrei()[0].anbieter.name} vorn liegt`}
+          satz={`${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen. Im Vergleich siehst du, was den Unterschied macht.`}
+          knopfText="Unterschiede ansehen"
           stelle="text-hinten"
         />
 
@@ -702,7 +732,7 @@ const HalalEtf = () => {
                 <strong>Das Depot:</strong> Schau auch, ob es dir Zinsen aufs Guthaben zahlt. Viele Depots zahlen Zinsen auf das Geld, das dort liegt. Traders
                 Place und Scalable zahlen 0 %, Smartbroker+ zahlt Zinsen nur auf ein eigenes Zinskonto. Unter{" "}
                 <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL> siehst du je Depot, welche Halal ETFs es hat und wie es mit Zinsen
-                umgeht. <WerbungEtikett />
+                umgeht.
               </li>
             </ul>
           </Fliesstext>
@@ -721,6 +751,8 @@ const HalalEtf = () => {
             </p>
           </Fliesstext>
         </section>
+
+        <PartnerHinweis />
 
         <section>
           <H2 id={H.fragen.id}>{H.fragen.text}</H2>

@@ -1376,6 +1376,7 @@ export const RuhigeTabelle = ({
   spalten,
   zeilen,
   hervorgehobeneSpalte,
+  nrEinsSpalte,
   quelle,
   beschriftung,
 }: {
@@ -1383,6 +1384,8 @@ export const RuhigeTabelle = ({
   spalten: string[];
   zeilen: { schluessel: string; merkmal: ReactNode; werte: ReactNode[] }[];
   hervorgehobeneSpalte?: number;
+  /** Spalte der Nummer 1 (Elias SEO100-09: „du kannst auch ein bisschen markieren, dass S Broker der Beste ist“): kleine Marke „Unsere Nr. 1“ im Kopf und eine ganz leichte Tönung in Gold (8 %). */
+  nrEinsSpalte?: number;
   quelle?: ReactNode;
   /** Für Screenreader, worum es in der Tabelle geht. */
   beschriftung: string;
@@ -1425,8 +1428,19 @@ export const RuhigeTabelle = ({
                 <th
                   key={s}
                   scope="col"
-                  className={cn(kopfZelle, minZelle, i === hervorgehobeneSpalte ? "bg-primary/[0.13] text-primary dark:bg-primary/[0.22]" : KOPF_GRUND)}
+                  data-nr-eins={i === nrEinsSpalte ? "" : undefined}
+                  className={cn(
+                    kopfZelle,
+                    minZelle,
+                    i === nrEinsSpalte
+                      ? "bg-[color-mix(in_srgb,hsl(var(--blog-akzent))_8%,hsl(var(--blog-grund)))]"
+                      : i === hervorgehobeneSpalte
+                        ? "bg-primary/[0.13] text-primary dark:bg-primary/[0.22]"
+                        : KOPF_GRUND,
+                  )}
                 >
+                  {i === nrEinsSpalte && <span className={cn(NR_MARKE, NR_GOLD, "mb-1 block whitespace-nowrap")}>Unsere Nr. 1</span>}
+                  {i === nrEinsSpalte && " "}
                   {s}
                 </th>
               ))}
@@ -1442,7 +1456,17 @@ export const RuhigeTabelle = ({
                   {z.merkmal}
                 </th>
                 {z.werte.map((w, i) => (
-                  <td key={spalten[i] ?? i} className={cn(zelle, innen, "align-middle", minZelle, i === hervorgehobeneSpalte && "bg-primary/[0.07] dark:bg-primary/[0.15]")}>
+                  <td
+                    key={spalten[i] ?? i}
+                    className={cn(
+                      zelle,
+                      innen,
+                      "align-middle",
+                      minZelle,
+                      i === nrEinsSpalte && "bg-[hsl(var(--blog-akzent)/0.08)]",
+                      i === hervorgehobeneSpalte && "bg-primary/[0.07] dark:bg-primary/[0.15]",
+                    )}
+                  >
                     {w}
                   </td>
                 ))}
@@ -1539,65 +1563,92 @@ export const BildMitUnterzeile = ({
   );
 };
 
-/** Eine Startseite im Titelbild T2: Foto, Name und Domain fürs Logo, optional der Bildausschnitt (CSS object-position). */
-export type StartseitenBild = { src: string; name: string; domain?: string; ausschnitt?: string };
+/**
+ * Eine Kachel im Podest: Foto, Name (und Domain fürs Logo), optional der Bildausschnitt. `ausschnitt` ist die Lage links und rechts
+ * (CSS object-position). `oben` und `unten` schneiden den Anteil (0 bis 1) der Bildhöhe von oben und unten ab; so fällt zum Beispiel
+ * der weiße Balken am Kopf der S-Broker-Seite weg. Nur zugeschnitten, das Foto selbst bleibt unverändert. Ohne `domain` steht der
+ * Name als Text in der weißen Kachel (zum Beispiel der Name eines ETFs).
+ */
+export type StartseitenBild = { src: string; name: string; domain?: string; ausschnitt?: string; oben?: number; unten?: number };
+
+/** Marke „Nr. 1“ und Platz-Ziffer (Elias SEO100-09: „minimalistischer“): 13 px, fett, kein Kreis, kein Band. Platz 1 in Gold, der Rest grau. */
+export const NR_MARKE = "text-[13px] font-bold leading-none tabular-nums";
+export const NR_GOLD = "text-[hsl(var(--blog-akzent))]";
+export const NR_GRAU = "text-foreground/55";
 
 /**
- * Titelbild T2 für den Versus (Elias SEO99-13: „Ich finde T2 gut. T2 ist das Beste. Naja, aber es muss irgendwie auch für Muslime
- * sichtbar sein“): drei Startseiten-Fotos nebeneinander (dunkler Verlauf unten, weiße Trennlinien 3 px), je eine weiße Logo-Kachel
- * unten, dazwischen goldene Kreise mit „vs“ (Instrument Serif kursiv). Oben ein goldenes Band `muslimBezug`, das der Beitrag füllt,
- * zum Beispiel „Für Muslime verglichen: Halal ETFs, Sukuk, Zinsen“. Seitenverhältnis 705 : 421 wie das Bild im Kopf.
- * Aufruf: `<BeitragsKopf bild={<TitelbildStartseiten bilder={[{ src, name, domain }, …]} muslimBezug="…" alt="…" />} … />`
+ * Titelbild als Podest (Elias SEO100-09: „das mit den Podest, wo S Broker auf eins war … als Titelbild sogar besser, psychologisch“):
+ * `bilder` stehen in der Reihenfolge der Plätze, der erste ist Platz 1. Platz 1 steht in der Mitte, größer (Breite etwa 1,15-fach) und
+ * höher gestellt, mit der kleinen Marke „Nr. 1“ darüber; Platz 2 links und Platz 3 rechts, tiefer. Kein „vs“, kein Band, kein Satz.
+ * Jede Kachel zeigt oben das Foto bündig zum Bildinhalt, unten eine weiße Kachel mit Logo oder Namen. Am Handy sitzt das Bild mit
+ * rundum Rand in der Hintergrundfarbe der Seite (16 px links und rechts wie der Text), am Laptop steht es rechts neben dem Titel.
+ * Seitenverhältnis 705 : 421 wie das Bild im Kopf. Welche Fotos und in welcher Reihenfolge, entscheidet der Beitrag aus seinen Daten.
+ * Aufruf: `<BeitragsKopf bild={<TitelbildStartseiten bilder={[{ src, name, domain }, …]} alt="…" />} … />`
  */
-export const TitelbildStartseiten = ({
-  bilder,
-  muslimBezug,
-  trenner = "vs",
-  alt,
-}: {
-  bilder: StartseitenBild[];
-  /** Sichtbare Stelle für den Muslim-Bezug, ein kurzer Satz im goldenen Band oben. */
-  muslimBezug?: ReactNode;
-  trenner?: string;
-  alt: string;
-}) => {
+export const TitelbildStartseiten = ({ bilder, alt }: { bilder: StartseitenBild[]; alt: string }) => {
   const drei = bilder.slice(0, 3);
+  // Ein Podest hat drei Plätze; mit weniger Bildern zeigt der Beitrag kein Titelbild.
+  if (drei.length < 3) return null;
+  // Anzeigefolge: Platz 2 links, Platz 1 Mitte, Platz 3 rechts.
+  const folge = [1, 0, 2];
+  // Lage je Kachel in Prozent des Bildes: Mitte 34 % breit und 91 % hoch (1,15-fach breiter, höher gestellt), außen 29,5 % breit und 76 % hoch.
+  const lage = (i: number) => (i === 0 ? { left: "33%", width: "34%", top: "9%" } : i === 1 ? { left: "0%", width: "29.5%", top: "24%" } : { left: "70.5%", width: "29.5%", top: "24%" });
   return (
-    <div role="img" aria-label={alt} data-vorlage="titelbild-startseiten" className="relative aspect-[705/421] w-full overflow-hidden bg-[hsl(var(--blog-tief))]">
-      <div aria-hidden className="absolute inset-0 grid" style={{ gridTemplateColumns: `repeat(${Math.max(1, drei.length)}, minmax(0, 1fr))` }}>
-        {drei.map((b, i) => (
-          <div key={`${b.name}-${i}`} className={cn("relative overflow-hidden", i > 0 && "border-l-[3px] border-white")}>
-            <img src={b.src} alt="" loading="eager" decoding="async" className="absolute inset-0 h-full w-full object-cover saturate-[.9]" style={{ objectPosition: b.ausschnitt ?? "30% top" }} />
-            <span className="absolute inset-0 bg-[linear-gradient(180deg,hsl(222_60%_14%/0)_35%,hsl(222_60%_14%/.85))]" />
-            <span className="absolute bottom-[9%] left-1/2 z-[2] grid h-[17%] w-[80%] max-w-[160px] -translate-x-1/2 place-items-center overflow-hidden rounded-[10px] bg-white px-[6%] shadow-[0_10px_30px_rgb(0_0_0/.18)] md:rounded-[14px]">
-              <span className="flex w-full min-w-0 justify-center [&_img]:max-h-[26px] md:[&_img]:max-h-none">
-                <AnbieterLogo name={b.name} domain={b.domain} gross />
+    <div
+      role="img"
+      aria-label={alt}
+      data-vorlage="titelbild-startseiten"
+      className="bg-[hsl(var(--blog-grund))] px-4 md:px-0"
+    >
+      <div className="relative aspect-[705/421] w-full">
+        {folge.map((i) => {
+          const b = drei[i];
+          const oben = b.oben ?? 0;
+          const unten = b.unten ?? 0;
+          const sichtbar = 1 - oben - unten;
+          return (
+            <div
+              key={`${b.name}-${i}`}
+              data-platz={i + 1}
+              className="absolute bottom-0 overflow-hidden rounded-[10px] bg-[hsl(var(--blog-tief))] md:rounded-[14px]"
+              style={lage(i)}
+            >
+              <img
+                src={b.src}
+                alt=""
+                aria-hidden
+                loading="eager"
+                decoding="async"
+                className="absolute left-0 w-full max-w-none object-cover saturate-[.9]"
+                style={{ objectPosition: `${b.ausschnitt ?? "50%"} top`, height: `${100 / sichtbar}%`, top: `${(-oben / sichtbar) * 100}%` }}
+              />
+              <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,hsl(222_60%_14%/0)_35%,hsl(222_60%_14%/.85))]" />
+              <span
+                aria-hidden
+                className={cn(
+                  "absolute bottom-[6%] left-1/2 z-[2] grid h-[15%] min-h-[32px] w-[82%] -translate-x-1/2 place-items-center overflow-hidden bg-white px-[5%] shadow-[0_10px_30px_rgb(0_0_0/.18)]",
+                  "rounded-[8px] md:rounded-[12px]",
+                )}
+              >
+                {b.domain ? (
+                  <span className="flex w-full min-w-0 justify-center [&_img]:max-h-[26px] md:[&_img]:max-h-none">
+                    <AnbieterLogo name={b.name} domain={b.domain} gross />
+                  </span>
+                ) : (
+                  <span className="line-clamp-2 text-center text-[11px] font-extrabold leading-[13px] text-[hsl(var(--blog-dunkel))] md:text-[14px] md:leading-[17px]">{b.name}</span>
+                )}
               </span>
-            </span>
-          </div>
-        ))}
-      </div>
-      {trenner &&
-        drei.slice(1).map((b, i) => (
-          <span
-            key={`vs-${b.name}`}
-            aria-hidden
-            className="absolute top-1/2 z-[3] grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full font-['Instrument_Serif',Georgia,serif] text-[19px] italic shadow-[0_6px_18px_rgb(0_0_0/.35)] md:h-14 md:w-14 md:text-[30px]"
-            style={{ left: `${((i + 1) * 100) / drei.length}%`, backgroundColor: "hsl(var(--spark))", color: "hsl(var(--spark-foreground))" }}
-          >
-            {trenner}
-          </span>
-        ))}
-      {muslimBezug && (
-        <p
+            </div>
+          );
+        })}
+        <span
           aria-hidden
-          data-vorlage="muslim-bezug"
-          className="absolute inset-x-0 top-0 z-[4] px-3 py-1.5 text-center text-[12px] font-extrabold leading-[18px] md:py-2.5 md:text-[15px] md:leading-[20px]"
-          style={{ backgroundColor: "hsl(var(--spark))", color: "hsl(var(--spark-foreground))" }}
+          data-vorlage="nr-eins"
+          className={cn(NR_MARKE, NR_GOLD, "absolute left-1/2 top-[2%] -translate-x-1/2 whitespace-nowrap md:top-[1.5%]")}
         >
-          {muslimBezug}
-        </p>
-      )}
+          Nr. 1
+        </span>
+      </div>
     </div>
   );
 };

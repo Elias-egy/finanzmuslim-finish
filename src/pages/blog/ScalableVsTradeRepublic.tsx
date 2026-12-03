@@ -1,15 +1,18 @@
+import type { ReactNode } from "react";
 import Seo from "@/components/Seo";
-import { BIO, INSTAGRAM, LINKEDIN_FIRMA, MATCH_TITEL, PROFILE, SITE, YOUTUBE } from "@/components/blog/bausteine";
+import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, YOUTUBE } from "@/components/blog/bausteine";
 import {
   Fliesstext,
   FragenOffen,
   H2,
+  GoogleKastenRuhig,
   H3,
   MATCH_ZIEL,
   RuhigeTabelle,
   TitelbildStartseiten,
   brotkrumenSchema,
   faqSchema,
+  topDrei,
   type Frage,
 } from "@/components/blog/bausteine2";
 import {
@@ -21,6 +24,7 @@ import {
   Base44Link,
   Base44Schluss,
   Base44Seite,
+  PartnerHinweis,
   type InhaltEintrag,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
@@ -43,6 +47,10 @@ import { DERIVATE, KREDIT_MARGIN, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
  * kein Autorkasten, keine Lesezeit, kein Ring. Reihenfolge wie zite: Hook, „auf einen Blick“ mit Tabelle und drei Zeilen „Nimm …, wenn“,
  * „Die drei im Überblick“ mit je einem Foto der Startseite, die Merkmale je Anbieter mit „Vorn“-Zeile, Preise, „Welches Depot passt zu
  * dir?“, Fazit, ein Aufruf im Text, Fragen. Nutzerstimmen (V12) fehlen, weil es keine echten Stimmen mit Quelle gibt.
+ * Runde 3 (Elias SEO100-09, SEO101-01, 03.12.2026): Titelbild als Podest mit S Broker (Platz 1 aus den Daten) in der Mitte, Rangfolge und
+ * Ziel der Depot-Aufrufe aus dem Depot-Vergleich (topDrei(), Ziel /vergleich/depot), S Broker in der Tabelle als „Unsere Nr. 1“ markiert und
+ * in „Am besten für“ ehrlich eingeordnet, kein Etikett „Werbung“ mehr (ein Hinweis unten über den Fragen), Google-Kasten oben, Aufrufe
+ * mit wechselnden Titeln und Knöpfen. Kein Halal-Urteil, jede Zahl aus den Daten.
  *
  * Karte: fundament/research/quellen/SEO-GUIDE-Z2aCQ5YKaTU/beitraege/scalable-capital-vs-trade-republic.seo.json. Hauptwort „scalable capital vs
  * trade republic“ (Ahrefs 26.11.2026: 1.500 Suchen). Titel wörtlich nach Elias (SEO100): „Scalable Capital vs Trade Republic vs S Broker:
@@ -131,6 +139,8 @@ const ohneZinsen = (a: RohAnbieter) => a.werte.zinsfreiAbStart === "gut";
 const centUnter = (a: RohAnbieter, b: RohAnbieter) => Math.round((euroZahl(orderEuro(b)) - euroZahl(orderEuro(a))) * 100);
 const centWort = (n: number, fall: "nom" | "akk" = "nom") => (n === 1 ? (fall === "nom" ? "ein Cent" : "einen Cent") : `${n} Cent`);
 const sbFehlt = sbE.y - sbE.x;
+/** Zeile „Am besten für“ bei S Broker (Runde 3, D5): die Zahl der Halal ETFs und der Platz im Depot-Vergleich, beides aus den Daten. „Die meisten“ nur, wenn die Daten es tragen. */
+const sbAmBestenFuer = `${sbE.x > scE.x && sbE.x > trE.x ? "die meisten Halal ETFs" : "Halal ETFs"} (${zahl(sbE)}) und Platz ${platz(sb)} von ${depotAnzahl} in unserem Vergleich`;
 const sbSieger = depotSiegerId === sb.id;
 
 /** Der Gewinner steht im Text nur, wenn die Daten ihn tragen (Test scalableVsTradeRepublic.test.tsx). */
@@ -193,8 +203,17 @@ export const H1_TITEL = `${NAMEN}: Vergleich für Muslime (2026)`;
 export const TITEL = `${NAMEN} für Muslime`;
 export const META = `Scalable Capital, Trade Republic oder S Broker? Der Vergleich für Muslime: Zinsen, Halal ETFs, Order und Sparplan, dazu S Broker mit ${zahl(sbE)} Halal ETFs.`;
 
+/**
+ * Ein Satz für die Spitze (Runde 3, D5): S Broker liegt in unserem Vergleich vorn, und warum es sich für Halal ETFs lohnt. Er steht nur, wenn die
+ * Daten ihn tragen (Platz 1 im Depot-Vergleich und die meisten Halal ETFs der drei); sonst bleibt der alte Satz über die meisten Halal ETFs.
+ */
+const hookSbVorn =
+  platz(sb) === 1 && sbE.x > scE.x && sbE.x > trE.x
+    ? `S Broker liegt in unserem Vergleich von ${depotAnzahl} Depots auf Platz 1 und hat mit ${zahl(sbE)} die meisten Halal ETFs, unter den zwei Apps liegt Scalable Capital vorn.`
+    : `Die meisten Halal ETFs hat S Broker mit ${zahl(sbE)}, unter den zwei Apps liegt Scalable Capital vorn.`;
+
 /** Hook als erster Absatz (V7, 50 bis 75 Wörter): beginnt mit dem Widerspruch, dann die Frage des Muslims und die Antwort aus den Daten. */
-const HOOK = `Ein Vergleich nach Gebühren hilft dir als Muslim wenig. Für dich zählt zuerst, ob dein Geld ohne Zinsen liegt und wo du deine Halal ETFs kaufst. Ohne Zinsen geht es bei allen drei. Die meisten Halal ETFs hat S Broker mit ${zahl(sbE)}, unter den zwei Apps liegt Scalable Capital vorn.`;
+const HOOK = `Ein Vergleich nach Gebühren hilft dir als Muslim wenig. Für dich zählt zuerst, ob dein Geld ohne Zinsen liegt und wo du deine Halal ETFs kaufst. Ohne Zinsen geht es bei allen drei. ${hookSbVorn}`;
 
 /** Inhaltsverzeichnis wie bei Base44 (R5): alle H2 und die H3, so lang wie die Seite sie hat. */
 const EINTRAEGE: InhaltEintrag[] = [
@@ -318,12 +337,37 @@ const graph = () => ({
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
-/** Die drei Startseiten nebeneinander als Titelbild (R3, Elias SEO100-06: „das mit den drei Leuten, mit den drei nebeneinander“), ohne Band und ohne Satz. */
-const TITELBILD_STARTSEITEN = [
-  { src: STARTSEITE.sc.src, name: sc.name, domain: sc.domain, ausschnitt: "54% top" },
-  { src: STARTSEITE.tr.src, name: tr.name, domain: tr.domain, ausschnitt: "48% top" },
-  { src: STARTSEITE.sb.src, name: sb.name, domain: sb.domain, ausschnitt: "64% bottom" },
-];
+/**
+ * Titelbild als Podest (D4, Elias SEO100-09: „das mit den Podest, wo S Broker auf eins war“): die drei Startseiten in der Reihenfolge der Plätze im
+ * Depot-Vergleich (platz()), Platz 1 steht in der Mitte. Beim S-Broker-Foto fällt der weiße Balken oben weg (nur zugeschnitten, das Foto bleibt
+ * unverändert), dazu der weiße Zipfel unten.
+ */
+const PODEST_FOTO = {
+  [sc.id]: { src: STARTSEITE.sc.src, name: sc.name, domain: sc.domain, ausschnitt: "54%" },
+  [tr.id]: { src: STARTSEITE.tr.src, name: tr.name, domain: tr.domain, ausschnitt: "48%" },
+  [sb.id]: { src: STARTSEITE.sb.src, name: sb.name, domain: sb.domain, ausschnitt: "64%", oben: 0.125, unten: 0.09 },
+};
+export const TITELBILD_PODEST = [sc, tr, sb].sort((x, y) => platz(x) - platz(y)).map((a) => PODEST_FOTO[a.id]);
+
+/** Die drei Zeilen „Nimm …, wenn“ unter der Tabelle (D5): in der Reihenfolge der Plätze im Depot-Vergleich, nie von Hand; ehrlich zu Trade Republic. */
+const NIMM_SAETZE: Record<string, ReactNode> = {
+  [sb.id]: (
+    <>
+      <strong>Nimm S Broker, wenn</strong> du {sbE.x} der {sbE.y} Halal ETFs in einem Depot willst, auch die vier HSBC Islamic ETFs.
+    </>
+  ),
+  [sc.id]: (
+    <>
+      <strong>Nimm Scalable Capital, wenn</strong> du für deinen Halal-ETF-Sparplan viel Auswahl und alle {scS.y} Sukuk willst.
+    </>
+  ),
+  [tr.id]: (
+    <>
+      <strong>Nimm Trade Republic nur, wenn</strong> du die App schon hast oder jede Woche sparen willst und dir {trE.x} Halal ETFs reichen.
+    </>
+  ),
+};
+const NIMM = [sc, tr, sb].sort((x, y) => platz(x) - platz(y)).map((a) => ({ id: a.id, satz: NIMM_SAETZE[a.id] }));
 
 const foto = (k: keyof typeof STARTSEITE) => ({ src: STARTSEITE[k].src, alt: STARTSEITE[k].alt, breite: BILD_BREITE, hoehe: BILD_HOEHE });
 
@@ -337,8 +381,8 @@ const ScalableVsTradeRepublic = () => (
           rubrik="Depot"
           bild={
             <TitelbildStartseiten
-              bilder={TITELBILD_STARTSEITEN}
-              alt="Die Startseiten von Scalable Capital, Trade Republic und S Broker nebeneinander"
+              bilder={TITELBILD_PODEST}
+              alt={`Die Startseiten von ${TITELBILD_PODEST.map((b) => b.name).join(", ")} als Podest, ${TITELBILD_PODEST[0].name} auf Platz 1`}
             />
           }
           veroeffentlicht={VEROEFFENTLICHT}
@@ -347,15 +391,12 @@ const ScalableVsTradeRepublic = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={EINTRAEGE} />}
-      rechts={<Base44AufrufRechts titel="Unsere Top 3 Depots für Muslime" knopfText={`Zur Top 3 aus ${depotAnzahl} Depots`} />}
+      rechts={<Base44AufrufRechts titel={`Unsere Nr. 1 aus ${depotAnzahl} Depots`} knopfText="Vergleich öffnen" />}
       schluss={
         <Base44Schluss titel="Alle Depots für Muslime vergleichen" knopfText="Alle Depots vergleichen" ziel="/vergleich/depot" />
       }
       fuss={
-        <div className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">
-          <p>* Werbung: Eröffnest du über meinen Link ein Depot, bekomme ich eine Provision, ohne Mehrkosten für dich.</p>
-          <p className="mt-3">{RECHTSHINWEIS}</p>
-        </div>
+        <p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>
       }
     >
       <Fliesstext>
@@ -369,8 +410,13 @@ const ScalableVsTradeRepublic = () => (
             merkmalTitel=""
             beschriftung="Scalable Capital, Trade Republic und S Broker im Vergleich: Zinsen, Halal ETFs, Order, Sparplan, Sukuk und Gold"
             spalten={["Scalable Capital", "Trade Republic", "S Broker"]}
+            nrEinsSpalte={platz(sb) === 1 ? 2 : undefined}
             zeilen={[
-              { schluessel: "fuer", merkmal: "Am besten für", werte: ["viele Halal ETFs und alle Sukuk", "Sparplan jede Woche", "fast alle Halal ETFs"] },
+              {
+                schluessel: "fuer",
+                merkmal: "Am besten für",
+                werte: [`viele Halal ETFs und alle ${scS.y} Sukuk`, "nur, wenn du die App schon hast", sbAmBestenFuer],
+              },
               {
                 schluessel: "zinsen",
                 merkmal: "Ohne Zinsen nutzbar",
@@ -396,20 +442,17 @@ const ScalableVsTradeRepublic = () => (
           />
         </div>
         <Fliesstext>
-          <p>
-            <strong>Nimm Scalable Capital, wenn</strong> du für deinen Halal-ETF-Sparplan viel Auswahl und alle {scS.y} Sukuk willst.
-          </p>
-          <p>
-            <strong>Nimm Trade Republic, wenn</strong> du jede Woche sparen willst oder die App schon hast und dir {trE.x} Halal ETFs reichen.
-          </p>
-          <p>
-            <strong>Nimm S Broker, wenn</strong> du {sbE.x} der {sbE.y} Halal ETFs in einem Depot willst, auch die vier HSBC Islamic ETFs.
-          </p>
+          {NIMM.map((n) => (
+            <p key={n.id}>{n.satz}</p>
+          ))}
         </Fliesstext>
       </section>
 
-      {/* Aufruf 1 (R6): früh nach dem Einstieg, die Top 3 im Stil des Schlusses, kleiner. */}
-      <Base44Aufruf form="top3" titel={`Die Top 3 Depots für Muslime aus ${depotAnzahl}`} knopfText="Zeig mir die Top 3 Depots für Muslime" stelle="text-frueh" />
+      {/* D7: die Google-Quelle weit oben, nach dem ersten Abschnitt und vor dem ersten blauen Aufruf, am Handy volle Textbreite. */}
+      <GoogleKastenRuhig />
+
+      {/* Aufruf 1 (D9): früh, Neugier statt Anpreisen, die Zahl der Depots aus den Daten. */}
+      <Base44Aufruf form="top3" titel={`Die besten Halal Depots aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" stelle="text-frueh" />
 
       <section>
         <H2 id="die-drei">Die drei im Überblick</H2>
@@ -444,10 +487,10 @@ const ScalableVsTradeRepublic = () => (
           </p>
         </Fliesstext>
 
-        {/* Aufruf 2 (R6): in der Mitte „Finde dein Match“, anderer Text und andere Anordnung. */}
+        {/* Aufruf 2 (D9): in der Mitte „Finde dein Match“, anderer Text und andere Anordnung. */}
         <Base44Aufruf
           form="match"
-          titel={MATCH_TITEL.broker}
+          titel="Welches Depot passt zu dir?"
           satz="Ein kurzer Check, dann siehst du, welches Depot zu dir passt."
           knopfText="Finde dein Match"
           ziel={MATCH_ZIEL}
@@ -563,12 +606,12 @@ const ScalableVsTradeRepublic = () => (
             </li>
           </ul>
         </Fliesstext>
-        {/* Aufruf 3 (R6): hinten die Top 3 noch einmal, die Logos als Zeilen. */}
+        {/* Aufruf 3 (D9): hinten die Frage nach der Nummer 1 aus den Daten, die Logos als Zeilen. */}
         <Base44Aufruf
           form="top3-zwei"
-          titel="Unsere Top 3 Depots für Muslime"
-          satz={`${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen. Meine drei Empfehlungen aus ${depotAnzahl} Depots siehst du auf einer Seite.`}
-          knopfText="Zu den Top 3 Depots"
+          titel={`Warum ${topDrei()[0].anbieter.name} vorn liegt`}
+          satz={`${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen. Im Vergleich siehst du, was den Unterschied macht.`}
+          knopfText="Unterschiede ansehen"
           stelle="text-hinten"
         />
       </section>
@@ -585,6 +628,8 @@ const ScalableVsTradeRepublic = () => (
           </p>
         </Fliesstext>
       </section>
+
+      <PartnerHinweis />
 
       <section>
         <H2 id="haeufige-fragen">Häufige Fragen</H2>

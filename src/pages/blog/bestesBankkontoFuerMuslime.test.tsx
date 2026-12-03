@@ -2,7 +2,12 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import BestesBankkontoFuerMuslime, { META, TITEL, TITLE_TAG } from "./BestesBankkontoFuerMuslime";
-import { giroAnzahl, giroTop3 } from "@/data/giroRatgeber";
+import { existsSync } from "fs";
+import path from "path";
+import { giroAnzahl, giroOhneZinsen, giroTop3 } from "@/data/giroRatgeber";
+
+/** Liegt das Foto wirklich im Ordner public? (D11: ein Foto greift nur, wenn die Datei da ist.) */
+const dateiDa = (src: string) => existsSync(path.resolve(__dirname, "../../../public", src.replace(/^\//, "")));
 
 /**
  * SEO100: /blog/bestes-bankkonto-fuer-muslime (vorher /blog/islamische-bank), die Bestenliste eins zu eins nach base44.com/guides/best-ai-website-builders
@@ -76,19 +81,21 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(c.textContent).not.toMatch(/Platz 39|39 von|40 von/);
   });
 
-  it("B14, R8, R10: ein Foto je Eintrag mit eigener Datei, ohne Unterzeile, Consorsbank ohne Foto, Trade Republic mit Elias' Foto aus dem Versus, Norisbank ohne Zins-Werbung", () => {
+  it("B14, R8, R10, D11: ein Foto je Eintrag mit eigener Datei, ohne Unterzeile, Consorsbank nur, wenn die Datei liegt, Trade Republic mit Elias' Foto aus dem Versus, Norisbank ohne Zins-Werbung", () => {
     const c = zeige();
     const bilder = [...c.querySelectorAll("article img")].map((b) => b.getAttribute("src"));
+    const consors = dateiDa("/blog/islamische-bank/consorsbank.jpg");
     expect(bilder).toEqual([
       "/blog/islamische-bank/kt-bank.jpg",
       "/blog/islamische-bank/norisbank-ohne-zins.jpg",
       "/blog/islamische-bank/bbbank-girokonto.jpg",
+      ...(consors ? ["/blog/islamische-bank/consorsbank.jpg"] : []),
       "/blog/versus/trade-republic-startseite.jpg",
       "/blog/islamische-bank/dkb-girokonto.jpg",
       "/blog/islamische-bank/revolut-girokonto.jpg",
     ]);
     expect(c.querySelectorAll("article figcaption").length).toBe(0);
-    expect(c.querySelector("article#consorsbank img")).toBeNull();
+    expect(c.querySelector("article#consorsbank img") !== null).toBe(consors);
     for (const img of c.querySelectorAll("article img")) {
       expect(img.getAttribute("alt")!.length).toBeGreaterThan(20);
       expect(img.className).toContain("rounded-[16px]");
@@ -110,20 +117,35 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(c.querySelector("table")!.textContent).not.toMatch(/halal|haram/i);
   });
 
-  it("B8, R6, B23: erste Zeile fett mit Link, vier blaue Aufrufe (Top 3, Finde dein Match, Top 3, Schluss), Ziele Girokonto-Vergleich und Check Bankkonto", () => {
+  it("B8, R6, D6, D9, D7: erste Zeile fett mit Link, vier blaue Aufrufe mit wechselnden Titeln und Knöpfen, Ziele Girokonto-Vergleich und Check Bankkonto, kein „Werbung“, Google-Kasten oben", () => {
     const c = zeige();
     const erste = c.querySelector('[data-vorlage="beitragstext"] p')!;
     expect(erste.querySelector("strong")).toBeTruthy();
     expect(erste.querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Zu den Top 3 →");
-    expect(erste.querySelector('[data-etikett="werbung"]')).not.toBeNull();
+    expect(erste.querySelector('[data-etikett="werbung"]')).toBeNull();
     const bloecke = [...c.querySelectorAll('[data-vorlage="beitragstext"] [data-vorlage="aufruf-block"]')];
     expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "top3-zwei"]);
-    expect(bloecke[0].textContent).toContain(`Die Top 3 Girokonten für Muslime aus ${giroAnzahl}`);
-    expect(bloecke[0].querySelector('a[href="/vergleich/girokonto"]')).toBeTruthy();
-    expect(bloecke[1].textContent).toContain("Finde dein passendes Bankkonto als Muslim");
+    expect(bloecke[0].textContent).toContain(`Die besten Konten für Muslime aus ${giroAnzahl}`);
+    expect(bloecke[0].querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Zeig mir den Vergleich");
+    expect(bloecke[1].textContent).toContain("Welches Konto passt zu dir?");
+    expect(bloecke[2].textContent).toContain("Welches Konto liegt im Vergleich vorn?");
+    expect(bloecke[2].textContent).toContain(`${giroOhneZinsen} der ${giroAnzahl} Girokonten kannst du ohne Zinsen nutzen. Im Vergleich siehst du, was den Unterschied macht.`);
+    expect(bloecke[2].querySelector("a")!.textContent).toBe("Unterschiede ansehen");
     expect(bloecke[1].querySelector('a[href="/check?art=konto"]')!.textContent).toMatch(/Finde dein Match/);
     expect(bloecke[2].querySelector('a[href="/vergleich/girokonto"]')).toBeTruthy();
-    for (const b of bloecke) expect(b.querySelector('[data-etikett="werbung"]')).not.toBeNull();
+    expect(c.querySelector('[data-etikett="werbung"]')).toBeNull();
+    expect(c.textContent).not.toMatch(/Werbung/);
+    const hinweise = c.querySelectorAll('[data-vorlage="partner-hinweis"]');
+    expect(hinweise.length).toBe(1);
+    expect(hinweise[0].nextElementSibling!.contains(c.querySelector("#haeufige-fragen"))).toBe(true);
+    // D7: der Google-Kasten steht vor dem ersten blauen Aufruf
+    const google = c.querySelectorAll('a[href*="google.com/preferences/source"]');
+    expect(google.length).toBe(1);
+    expect(google[0].compareDocumentPosition(bloecke[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // D9: kein Knopftext doppelt
+    const knoepfe = [...bloecke, c.querySelector('[data-vorlage="aufruf-rechts"]')!, c.querySelector('[data-vorlage="schluss-aufruf"]')!].map((w) => w.querySelector("a")!.textContent);
+    expect(new Set(knoepfe).size).toBe(knoepfe.length);
+    expect(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent).toContain(`Alle ${giroAnzahl} Konten im Vergleich`);
     // der gelbe Block C3 mit dunklem Rand ist weg
     expect(c.querySelector('[data-variante="c3"]')).toBeNull();
     // Aufruf rechts und Schluss
@@ -181,7 +203,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
   });
 
   // Prüfer-Funde 3, 8, 9: nur Absätze unter „Welches Konto passt zu dir?“, Anker der Vergleiche, „Werbung“ an jedem Satz mit Partnerlink.
-  it("Welches Konto passt: nur Absätze; Vergleichs-Links tragen den Ankertext und „Werbung“", () => {
+  it("Welches Konto passt: nur Absätze; Vergleichs-Links tragen den Ankertext, kein Etikett", () => {
     const c = zeige();
     const welches = c.querySelector("h2#welches-konto-passt")!.closest("section")!;
     expect([...welches.querySelectorAll("h3, ul, ol")].filter((x) => !x.closest('[data-vorlage="aufruf-block"]')).length).toBe(0);
@@ -192,12 +214,8 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
       expect(["Zu den Top 3 →", "Halal-Girokonten im Vergleich"]).toContain(a.textContent);
     }
     for (const a of text.querySelectorAll('a[href="/vergleich/depot"]')) expect(a.textContent).toBe("Die besten Halal-Depots im Vergleich");
-    for (const a of text.querySelectorAll('a[href^="/vergleich/"]')) {
-      if (a.closest('[data-vorlage="aufruf-block"]')) continue;
-      const satz = a.closest("p, li")!;
-      expect(satz.querySelector('[data-etikett="werbung"]'), satz.textContent ?? "").not.toBeNull();
-    }
-    // Das Etikett steht nicht in der Antwort des FAQ-Schemas
+    expect(text.querySelector('[data-etikett="werbung"]')).toBeNull();
+    // Der Hinweis steht nicht in der Antwort des FAQ-Schemas
     const faq = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
       .flatMap((s) => {
         const j = JSON.parse(s.textContent ?? "[]");

@@ -1,8 +1,8 @@
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
-import { BIO, INSTAGRAM, LINKEDIN_FIRMA, MATCH_TITEL, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
+import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
+import { Fliesstext, FragenOffen, GoogleKastenRuhig, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -13,13 +13,13 @@ import {
   Base44Schluss,
   Base44Seite,
   Base44Titelbild,
-  WerbungEtikett,
-  fragenOhneEtikett,
+  PartnerHinweis,
   type EintragFoto,
   type InhaltEintrag,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
-import { giroAnzahl, giroTop3 } from "@/data/giroRatgeber";
+import { giroAnzahl, giroOhneZinsen, giroTop3 } from "@/data/giroRatgeber";
+import { fotoDa } from "@/lib/blogFotos";
 
 /**
  * „Bestes Bankkonto für Muslime 2026: KT Bank und 6 weitere im Überblick“, Bau SEO100 am 03.12.2026, Runde 2 am selben Tag: die zweite Bestenliste
@@ -31,6 +31,9 @@ import { giroAnzahl, giroTop3 } from "@/data/giroRatgeber";
  * („Man darf nicht die anderen als islamische Bank bezeichnen. Es gibt nur eine islamische Bank“: nur die KT Bank heißt hier islamische Bank,
  * die sechs anderen heißen Konten). Fotos: Trade Republic wie im Versus (Elias' Foto), Norisbank eine Seite ohne Zins-Werbung. Alle Aufrufe blau
  * (R6), Text kürzer (R9).
+ * Runde 3 (Elias SEO100-09, SEO101-01, 03.12.2026): kein Etikett „Werbung“ mehr (ein Hinweis unten über den Fragen), Google-Kasten oben,
+ * Aufrufe mit wechselnden Titeln und Knöpfen in Girokonto-Wörtern, Platz-Ziffern ohne Kreis, Foto der Consorsbank, sobald die Datei da ist.
+ * Das Titelbild bleibt, wie es war (Elias: nur Versus und Halal ETF bekommen das Podest).
  *
  * Text und Quellen: ~/.claude/handoffs/seo100-setup/text-islamische-bank.md (Quellen-Spalte dort). Entscheidungen der Hauptsitzung gehen dem Text
  * vor: An Stelle 01 die KT Bank (die einzige Bank im Girokonto-Vergleich mit Islamic-Konto, kein Rang, ihr Platz im
@@ -54,7 +57,8 @@ const GIRO_LOGOS = giroTop3.map(({ id, name, domain }) => ({ id, name, domain })
 
 type Konto = { id: string; name: string; foto: EintragFoto | null };
 
-const foto = (src: string, alt: string, breite: number, hoehe: number): EintragFoto => ({ src, alt, breite, hoehe });
+/** Ein Foto greift nur, wenn die Datei unter public/blog liegt (Runde 3, D11); sonst bleibt die Stelle leer, nie ein kaputtes Bild. */
+const foto = (src: string, alt: string, breite: number, hoehe: number): EintragFoto | null => (fotoDa(src) ? { src, alt, breite, hoehe } : null);
 
 /** Reihenfolge: KT Bank zuerst, danach die sechs aus dem Girokonto-Vergleich (Hauptsitzung SEO100). Fotos: siehe Kommentar unten. */
 const KONTEN: Konto[] = [
@@ -69,7 +73,7 @@ const KONTEN: Konto[] = [
     name: "BBBank",
     foto: foto("/blog/islamische-bank/bbbank-girokonto.jpg", "Bildschirmfoto der Girokonto-Seite der BBBank", 1440, 721),
   },
-  { id: "consorsbank", name: "Consorsbank", foto: null },
+  { id: "consorsbank", name: "Consorsbank", foto: foto("/blog/islamische-bank/consorsbank.jpg", "Bildschirmfoto der Startseite der Consorsbank", 1280, 720) },
   {
     id: "trade-republic",
     name: "Trade Republic",
@@ -134,7 +138,7 @@ const FRAGEN: Frage[] = [
     antwort: [
       "Ja. Die KT Bank nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet. Sie hat ein Girokonto für 0 € ohne Zinsen und ohne Dispo.",
       <>
-        Daneben kannst du viele normale Girokonten ohne Zinsen nutzen. Du findest sie unter <TL to={GIRO}>{ANKER_VERGLEICH[GIRO]}</TL>. <WerbungEtikett />
+        Daneben kannst du viele normale Girokonten ohne Zinsen nutzen. Du findest sie unter <TL to={GIRO}>{ANKER_VERGLEICH[GIRO]}</TL>.
       </>,
     ],
   },
@@ -177,7 +181,7 @@ const FRAGEN: Frage[] = [
         mit Gold, siehe <TL to="/blog/halal-gold-kaufen">Gold kaufen halal</TL>.
       </>,
       <>
-        Welches Depot zu dir passt, zeigt dir <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. <WerbungEtikett />
+        Welches Depot zu dir passt, zeigt dir <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
       </>,
     ],
   },
@@ -212,7 +216,7 @@ const graph = () => ({
       itemListOrder: "https://schema.org/ItemListOrderAscending",
       itemListElement: KONTEN.map((k, i) => ({ "@type": "ListItem", position: i + 1, name: k.name, url: `${URL_VOLL}#${k.id}` })),
     },
-    faqSchema(fragenOhneEtikett(FRAGEN), URL_VOLL),
+    faqSchema(FRAGEN, URL_VOLL),
     // Dieselben Stufen wie der Pfad über dem Titel: „Blog / Titel“ (B1, keine Rubrik).
     brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
     {
@@ -253,7 +257,7 @@ const graph = () => ({
  * wie im Versus (public/blog/versus/trade-republic-startseite.jpg, 1600 × 816); Norisbank „nicht das mit Zinsen nehmen“: die Seite „Girokonten im
  * Überblick“ (norisbank.de/girokonto/privatkunden.html, Elias' Chrome am 03.12.2026, 1456 × 827, Cookies keine Frage), die ohne Zins-Werbung
  * beginnt. KT Bank: Startseite (02.12.2026, 1456 × 818, Cookies nur notwendige).
- * Consorsbank: FOTO fehlt, https://www.consorsbank.de/ (in der Chrome-Erweiterung gesperrt); der Eintrag bleibt ohne Foto, bis es da ist.
+ * Consorsbank: Runde 3 (D11) erwartet public/blog/islamische-bank/consorsbank.jpg (legt ein zweiter Helfer ab); der Eintrag zeigt es nur, wenn die Datei da ist.
  */
 type EintragsText = { absaetze: ReactNode[]; passtZu: string; punkte: string[]; kosten: string };
 
@@ -378,7 +382,7 @@ const BestesBankkontoFuerMuslime = () => {
           />
         }
         inhalt={<Base44Inhalt eintraege={INHALT} />}
-        rechts={<Base44AufrufRechts titel="Die Top 3 Girokonten für Muslime" knopfText="Zu den Top 3" ziel={GIRO} logos={GIRO_LOGOS} />}
+        rechts={<Base44AufrufRechts titel={`Alle ${giroAnzahl} Konten im Vergleich`} knopfText="Vergleich öffnen" ziel={GIRO} logos={GIRO_LOGOS} />}
         schluss={
           <Base44Schluss
             titel="Das beste Girokonto für Muslime, ohne Zinsen und ohne Dispo"
@@ -396,8 +400,7 @@ const BestesBankkontoFuerMuslime = () => {
               <Link to={GIRO} className={links}>
                 Zu den Top 3 →
               </Link>
-            </strong>{" "}
-            <WerbungEtikett />
+            </strong>
           </p>
           <p>Ein Girokonto hat jeder. Die Frage ist nur, ob deins dir Zinsen zahlt oder einen Dispo einräumt.</p>
           <p>
@@ -406,11 +409,14 @@ const BestesBankkontoFuerMuslime = () => {
           </p>
         </Fliesstext>
 
-        {/* Aufruf 1 (R6): früh nach dem Einstieg, die Top 3 im Stil des Schlusses, kleiner; Ziel ist der Girokonto-Vergleich. */}
+        {/* D7: die Google-Quelle weit oben, nach dem ersten Abschnitt und vor dem ersten blauen Aufruf, am Handy volle Textbreite. */}
+        <GoogleKastenRuhig />
+
+        {/* Aufruf 1 (D9): früh, Neugier statt Anpreisen, die Zahl der Konten aus den Daten; Ziel ist der Girokonto-Vergleich. */}
         <Base44Aufruf
           form="top3"
-          titel={`Die Top 3 Girokonten für Muslime aus ${giroAnzahl}`}
-          knopfText="Zeig mir die Top 3 Girokonten"
+          titel={`Die besten Konten für Muslime aus ${giroAnzahl}`}
+          knopfText="Zeig mir den Vergleich"
           ziel={GIRO}
           logos={GIRO_LOGOS}
           stelle="text-frueh"
@@ -425,7 +431,7 @@ const BestesBankkontoFuerMuslime = () => {
             </p>
             <p>
               Die KT Bank steht an erster Stelle, weil sie die einzige Bank mit Islamic-Konto in unserem Vergleich ist. Das ist kein Rang. Danach
-              folgen sechs Konten in der Reihenfolge von <TL to={GIRO}>{ANKER_VERGLEICH[GIRO]}</TL>. <WerbungEtikett /> Dort zählen die Halal-Merkmale fast zur
+              folgen sechs Konten in der Reihenfolge von <TL to={GIRO}>{ANKER_VERGLEICH[GIRO]}</TL>. Dort zählen die Halal-Merkmale fast zur
               Hälfte, Kosten und Alltag fast zur anderen Hälfte.
             </p>
           </Fliesstext>
@@ -487,11 +493,11 @@ const BestesBankkontoFuerMuslime = () => {
                   punkte={t.punkte}
                   kosten={t.kosten}
                 />
-                {/* Aufruf 2 (R6): in der Mitte „Finde dein Match“ für das Bankkonto, anderer Text und andere Anordnung. */}
+                {/* Aufruf 2 (D9): in der Mitte „Finde dein Match“ für das Bankkonto, anderer Text und andere Anordnung. */}
                 {k.id === "bbbank" && (
                   <Base44Aufruf
                     form="match"
-                    titel={MATCH_TITEL.konto}
+                    titel="Welches Konto passt zu dir?"
                     satz="Ein kurzer Check, dann siehst du, welches Konto zu dir passt."
                     knopfText="Finde dein Match"
                     ziel={MATCH_ZIEL_KONTO}
@@ -508,12 +514,12 @@ const BestesBankkontoFuerMuslime = () => {
           <Fliesstext>
             <p>
               Direkt hinter den sechs liegen zwei Konten, die ebenfalls 0 € ohne Bedingung kosten, so steht es in <TL to={GIRO}>{ANKER_VERGLEICH[GIRO]}</TL>.{" "}
-              <WerbungEtikett /> Das MEIN Girokonto von meine Bank verzinst dein Guthaben nicht und hat eine Girocard für 0 €. Bei N26 Standard gibt es Zinsen nur auf einem
+              Das MEIN Girokonto von meine Bank verzinst dein Guthaben nicht und hat eine Girocard für 0 €. Bei N26 Standard gibt es Zinsen nur auf einem
               Tagesgeld, das du eigens eröffnen müsstest. Eröffne es nicht.
             </p>
             <p>
               Für Selbstständige hat die KT Bank auch ein Geschäftskonto. Es steht im Vergleich <TL to="/vergleich/geschaeftskonto">Geschäftskonto für Muslime</TL>,
-              ebenfalls als Islamic-Konto. <WerbungEtikett />
+              ebenfalls als Islamic-Konto.
             </p>
           </Fliesstext>
         </section>
@@ -529,12 +535,12 @@ const BestesBankkontoFuerMuslime = () => {
               der Filiale.
             </p>
           </Fliesstext>
-          {/* Aufruf 3 (R6): hinten die Top 3 Girokonten noch einmal, die Logos als Zeilen. */}
+          {/* Aufruf 3 (D9): hinten die Frage nach der Nummer 1 des Girokonto-Vergleichs aus den Daten, die Logos als Zeilen. */}
           <Base44Aufruf
             form="top3-zwei"
-            titel="Unsere Top 3 Girokonten für Muslime"
-            satz={`Meine drei Empfehlungen aus ${giroAnzahl} Girokonten auf einer Seite.`}
-            knopfText={`Zur Top 3 aus ${giroAnzahl} Konten`}
+            titel="Welches Konto liegt im Vergleich vorn?"
+            satz={`${giroOhneZinsen} der ${giroAnzahl} Girokonten kannst du ohne Zinsen nutzen. Im Vergleich siehst du, was den Unterschied macht.`}
+            knopfText="Unterschiede ansehen"
             ziel={GIRO}
             logos={GIRO_LOGOS}
             stelle="text-hinten"
@@ -572,6 +578,8 @@ const BestesBankkontoFuerMuslime = () => {
             <p>Ein Konto ohne Zinsen und ohne Dispo gibt es auch bei normalen Banken. Sechs davon stehen oben in der Liste.</p>
           </Fliesstext>
         </section>
+
+        <PartnerHinweis />
 
         <section>
           <H2 id={H.fragen.id}>{H.fragen.text}</H2>
