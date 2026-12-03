@@ -419,7 +419,7 @@ const ScalableVsTradeRepublic = () => {
         <div className="mx-auto max-w-[720px] xl:grid xl:max-w-[1048px] xl:grid-cols-[280px_minmax(0,720px)] xl:gap-12">
           <Seitenleiste
             inhalt={inhalt}
-            etikett="Dein Match"
+            etikett="Dein Selbsttest"
             titel="Welches Depot passt zu dir?"
             ziel={MATCH_ZIEL}
             knopf="Selbsttest starten"

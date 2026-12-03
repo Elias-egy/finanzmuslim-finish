@@ -124,7 +124,7 @@ export const landErgebnis = (
     land,
     art: artVon(a) === "konto" ? "konto" : "depot",
     anbieter: sieger,
-    ueberschrift: `Dein Match: ein ${wahl.wort} bei ${sieger.name}`,
+    ueberschrift: `Dein Ergebnis: ein ${wahl.wort} bei ${sieger.name}`,
     satz: `Eröffne es mit Wohnsitz in ${LAENDER[land].name}.`,
     kartenTitel: wahl.wort,
     vorteile: landVorteile(erster.a, land),
@@ -156,7 +156,7 @@ export const landLadenTexte = (a: Antworten, land: Exclude<Land, "de">): LadenTe
       konto ? "Konten ohne Zinsen auf dein Guthaben filtern" : "Depots ohne Zinsen auf dein Guthaben filtern",
       `Anbieter mit Wohnsitz in ${LAENDER[land].name} prüfen`,
       konto ? "{n} von {max} Girokonten verglichen" : "{n} von {max} Depots verglichen",
-      "Dein Match festlegen",
+      "Dein Ergebnis berechnen",
     ],
     zaehlerMax: Math.max(n, 1),
   };

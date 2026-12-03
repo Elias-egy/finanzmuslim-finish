@@ -247,7 +247,7 @@ export const gErgebnisAus = (a: GAntworten, quelle: GQuelle, reiheDaten: RohAnbi
           : "";
   return {
     anbieter: k,
-    ueberschrift: `Dein Match: ein ${ohneGrundgebuehr(k) ? "kostenloses " : ""}Geschäftskonto bei ${k.name}`,
+    ueberschrift: `Dein Ergebnis: ein ${ohneGrundgebuehr(k) ? "kostenloses " : ""}Geschäftskonto bei ${k.name}`,
     // SEO89 Seiten-Prüfer S1: ein Satz, in dem sich der Leser wiederfindet, ohne die Haken darunter zu wiederholen
     satz: `${RECHTSFORM_SATZ[a.rechtsform]}${wunsch}. Dafür passt ${geschaeftsName(k)}.`,
     kartenTitel: geschaeftsName(k),
@@ -276,7 +276,7 @@ export const gLadenTexte = (a: GAntworten) => ({
           ? "Konten für dein Gewerbe prüfen"
           : "Konten für Freiberufler prüfen",
     "{n} von {max} Geschäftskonten verglichen",
-    "Dein Match festlegen",
+    "Dein Ergebnis berechnen",
   ] as [string, string, string, string],
   zaehlerMax: geschaeftsAnzahl,
 });

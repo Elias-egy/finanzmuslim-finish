@@ -62,7 +62,7 @@ const NaechsterTeil = ({ wort, quelle: quelleDirekt, className = "" }: Props) =>
       className={`ce ${className}`}
     >
       <h2 id="naechster-teil" className="ce-titel scroll-mt-32">
-        Dein Match in unter 60 Sekunden
+        Dein Ergebnis in unter 60 Sekunden
       </h2>
       <p className="ce-satz">
         Aus {KONTEN_GETESTET} Bankkonten und {DEPOTS_GETESTET} Depots, die ich alle selbst getestet habe.

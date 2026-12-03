@@ -134,7 +134,7 @@ describe("Ergebnis", () => {
   it("Überschrift, Satz aus den Antworten, Preis und Haken kommen aus den Daten; ein Knopf „Konto eröffnen“ über /out mit Kennung", () => {
     const e = gErgebnisAus({ rechtsform: "freiberufler", bargeld: "nein", wichtig: "unterkonten" }, "kopf")!;
     // Accountable (Platz 1, Regel 17) hat 0 € Kontoführung, deshalb „kostenloses“ in der Überschrift.
-    expect(e.ueberschrift).toBe(`Dein Match: ein kostenloses Geschäftskonto bei ${e.anbieter.name}`);
+    expect(e.ueberschrift).toBe(`Dein Ergebnis: ein kostenloses Geschäftskonto bei ${e.anbieter.name}`);
     expect(e.satz).toMatch(/^Du bist Freiberufler und willst Unterkonten für die Steuer\. Dafür passt /);
     expect(e.preis).toMatch(/ im Monat$/);
     expect(e.vorteile[0]).toMatch(/^Unterkonten: /);

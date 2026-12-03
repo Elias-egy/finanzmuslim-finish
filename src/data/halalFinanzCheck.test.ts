@@ -292,15 +292,15 @@ describe("Ergebnis Bankkonto", () => {
     expect(konto({ ...sparkasse, zahlung: "bar" }).anbieter.out).toBe("bbbank-bettersmart");
   });
 
-  it("Überschrift wie im Original: „Dein Match: ein kostenloses Girokonto bei norisbank“, bei der BBBank „… bei der BBBank“, unabhängig von der heutigen Bank (Elias RN9-01)", () => {
+  it("Überschrift wie im Original: „Dein Ergebnis: ein kostenloses Girokonto bei norisbank“, bei der BBBank „… bei der BBBank“, unabhängig von der heutigen Bank (Elias RN9-01)", () => {
     // Früher „Von der Sparkasse zur norisbank“; seit RN10 steht die Überschrift des Originals, die heutige Bank steht nur im Vergleich darunter.
-    const noris = "Dein Match: ein kostenloses Girokonto bei norisbank";
+    const noris = "Dein Ergebnis: ein kostenloses Girokonto bei norisbank";
     expect(konto(sparkasse).ueberschrift).toBe(noris);
     expect(konto({ ...sparkasse, bank: bank("deutsche-bank") }).ueberschrift).toBe(noris);
     expect(konto({ ...sparkasse, bank: bank("n26") }).ueberschrift).toBe(noris);
     expect(konto({ ...sparkasse, bank: KEINE_BANK }).ueberschrift).toBe(noris);
     expect(konto({ ...sparkasse, bank: freieWahl("Phantasiebank") }).ueberschrift).toBe(noris);
-    const bb = "Dein Match: ein kostenloses Girokonto bei der BBBank";
+    const bb = "Dein Ergebnis: ein kostenloses Girokonto bei der BBBank";
     expect(konto({ ...sparkasse, bank: bank("grp-volksbank"), zahlung: "bar" }).ueberschrift).toBe(bb);
     expect(konto({ ...sparkasse, bank: KEINE_BANK, zahlung: "bar" }).ueberschrift).toBe(bb);
   });
@@ -379,7 +379,7 @@ describe("Ergebnis Bankkonto", () => {
     // Mit Filiale ist die BBBank die Empfehlung, die norisbank-Kundschaft bekommt dann das normale Ergebnis.
     const mitFiliale = konto({ art: "konto", zahlung: "bar", bank: bank("norisbank") });
     expect(mitFiliale.schonDa).toBe(false);
-    expect(mitFiliale.ueberschrift).toBe("Dein Match: ein kostenloses Girokonto bei der BBBank");
+    expect(mitFiliale.ueberschrift).toBe("Dein Ergebnis: ein kostenloses Girokonto bei der BBBank");
     expect(mitFiliale.vergleichTitel).toBe("norisbank und BBBank im Vergleich");
   });
 
@@ -579,11 +579,11 @@ describe("Ergebnis Depot", () => {
       // Elias 22.11. (L6G): „ja smartbroker vorne“ bei Gold und mehreren Edelmetallen.
       expect(halal.anbieter.out).toBe(anlage === "gold" ? "smartbroker" : "flatex");
       expect(halal.art).toBe("depot");
-      expect(halal.ueberschrift).toBe(anlage === "gold" ? "Dein Match: ein günstiges Halal-Depot bei Smartbroker+" : "Dein Match: ein Halal-Depot bei flatex");
+      expect(halal.ueberschrift).toBe(anlage === "gold" ? "Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+" : "Dein Ergebnis: ein Halal-Depot bei flatex");
       const kosten = depot({ ...ohne("kosten"), anlage });
       expect(kosten.anbieter.out).toBe("smartbroker");
       expect(kosten.art).toBe("depot");
-      expect(kosten.ueberschrift).toBe("Dein Match: ein günstiges Halal-Depot bei Smartbroker+");
+      expect(kosten.ueberschrift).toBe("Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+");
       for (const e of [halal, kosten]) {
         expect(e.knopf).toBe("Depot eröffnen");
         expect(e.schonDa).toBe(false);

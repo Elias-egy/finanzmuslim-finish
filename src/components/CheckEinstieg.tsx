@@ -192,7 +192,7 @@ export const MatchBuehne = ({ art, quelle }: { art: "konto" | "depot"; quelle: C
       </div>
       {e && (
         <div className={`ce-match${an(6)}`}>
-          <span className="ce-match-kopf">Dein Match</span>
+          <span className="ce-match-kopf">Dein Ergebnis</span>
           <span className="ce-match-zeile">
             {/* RN17-03 (Elias: „dein Match bei BB Bank in der Animation ist irgendwie noch nicht so richtig gut“): das Logo war oben
                 abgeschnitten und verzerrt (eigene Höhe 30 px gegen das Logomaß). Jetzt wie im Ergebnis auf weißer Platte in seinem

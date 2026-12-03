@@ -186,8 +186,8 @@ const BrokerVergleich = () => {
             frage="Noch unsicher, welcher?"
             match={
               <>
-                Finde dein Match aus <span className="text-primary">{DEPOTS_GETESTET}</span> verglichenen{" "}
-                <span className="text-primary">Depots</span>.
+                Mach den Selbsttest: <span className="text-primary">{DEPOTS_GETESTET}</span>{" "}
+                <span className="text-primary">Depots</span> verglichen, in 3 Fragen siehst du, welches zu dir passt.
               </>
             }
             art="depot"

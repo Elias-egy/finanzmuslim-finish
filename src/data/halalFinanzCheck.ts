@@ -270,7 +270,7 @@ const kontoErgebnis = (a: Antworten, quelle: CheckQuelle, fassung: Fassung): Kon
   const basis = {
     art: "konto" as const,
     anbieter,
-    ueberschrift: `Dein Match: ein kostenloses Girokonto bei ${bei}`,
+    ueberschrift: `Dein Ergebnis: ein kostenloses Girokonto bei ${bei}`,
     satz: `${a.zahlung ? ZAHLUNG_SATZ[a.zahlung] + " " : ""}Dafür passt ${k === BB ? "die BBBank mit Filialen" : "die norisbank"}: Konto ohne Zinsen auf dein Guthaben, Karte inklusive.`,
     kartenTitel: "Girokonto ohne Zinsen auf dein Guthaben",
     preis: "0 € im Monat",
@@ -367,9 +367,9 @@ const depotVorteile = (d: BrokerKarte, kurz: DepotKurz, anlage: Anlage | undefin
 /** Die drei Depots des Checks. */
 export type DepotKurz = "fl" | "sb" | "tp";
 const DEPOT_KARTE: Record<DepotKurz, { anbieter: Anbieter; karte: BrokerKarte; pflicht?: string; titel: string; ueberschrift: string }> = {
-  fl: { anbieter: A_FLATEX, karte: FLATEX, pflicht: FLATEX_PFLICHT, titel: "Depot mit der größten Halal-Auswahl", ueberschrift: "Dein Match: ein Halal-Depot bei flatex" },
-  sb: { anbieter: A_SB, karte: SB, titel: "Depot ohne Depotgebühr", ueberschrift: "Dein Match: ein günstiges Halal-Depot bei Smartbroker+" },
-  tp: { anbieter: A_TP, karte: TP, titel: "Viele Halal-Anlagen ohne Depotgebühr", ueberschrift: "Dein Match: ein Halal-Depot bei Traders Place" },
+  fl: { anbieter: A_FLATEX, karte: FLATEX, pflicht: FLATEX_PFLICHT, titel: "Depot mit der größten Halal-Auswahl", ueberschrift: "Dein Ergebnis: ein Halal-Depot bei flatex" },
+  sb: { anbieter: A_SB, karte: SB, titel: "Depot ohne Depotgebühr", ueberschrift: "Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+" },
+  tp: { anbieter: A_TP, karte: TP, titel: "Viele Halal-Anlagen ohne Depotgebühr", ueberschrift: "Dein Ergebnis: ein Halal-Depot bei Traders Place" },
 };
 
 /**
@@ -824,7 +824,7 @@ export const ladenTexte = (a: Antworten): LadenTexte => {
         "Konten ohne Zinsen auf dein Guthaben filtern",
         a.zahlung === "bar" ? "Banken mit Filiale prüfen" : "Kartenzahlung und Kosten prüfen",
         "{n} von {max} Girokonten verglichen",
-        "Dein Match festlegen",
+        "Dein Ergebnis berechnen",
       ],
       zaehlerMax: KONTEN_GETESTET,
     };
@@ -851,7 +851,7 @@ export const ladenTexte = (a: Antworten): LadenTexte => {
           : "Halal-Depots nach Halal-Anlagen sortieren",
       a.anlage ? LADEN_ANLAGE[a.anlage] : "Sparpläne und Gebühren prüfen",
       "{n} von {max} Depots verglichen",
-      "Dein Match festlegen",
+      "Dein Ergebnis berechnen",
     ],
     zaehlerMax: DEPOTS_GETESTET,
   };

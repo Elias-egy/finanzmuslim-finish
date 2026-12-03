@@ -478,7 +478,7 @@ const TradeRepublicAlternative = () => {
           {/* SEO84: Hauptaufruf ist der Check („Finde dein Match“), nicht der Depot-Vergleich als eigenes Wort (Kannibalisierung). */}
           <Seitenleiste
             inhalt={inhalt}
-            etikett="Dein Match"
+            etikett="Dein Selbsttest"
             titel="Welches Depot passt zu dir?"
             ziel={MATCH_ZIEL}
             knopf="Selbsttest starten"

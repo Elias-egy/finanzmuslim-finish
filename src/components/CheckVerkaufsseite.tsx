@@ -55,7 +55,7 @@ const SCHRITTE: { nr: string; titel: string; text: string; szene: SzeneId }[] = 
   },
   {
     nr: "03",
-    titel: "Dein Match mit Begründung",
+    titel: "Dein Ergebnis mit Begründung",
     text: "Du siehst, welches Angebot passt, mit Kosten und dem Grund dafür.",
     szene: "analyse",
   },
@@ -75,7 +75,7 @@ const SCHRITTE: { nr: string; titel: string; text: string; szene: SzeneId }[] = 
 
 const ZEILEN = [
   ["Halal-Blick", true, false, false],
-  ["Begründung für dein Match", true, false, false],
+  ["Begründung für dein Ergebnis", true, false, false],
 ] as const;
 
 /** Wie im Original (Blueprint rn10 Abschnitt 2.5): Zeitaufwand und Kosten für dich; „Werbelinks gekennzeichnet“ bleibt weg (Elias RN10-01). */
@@ -87,7 +87,7 @@ const TEXT_ZEILEN = [
 const FRAGEN_ZEILEN = [
   ["01", "Du erzählst kurz von dir", "Ein Tipp pro Frage, ganz im Chat-Ton."],
   ["02", "Wir gleichen ab", "Deine Antworten treffen auf meine Testdaten."],
-  ["03", "Du bekommst dein Match", "Eine Empfehlung mit Kosten und den Gründen, warum sie zu dir passt."],
+  ["03", "Du bekommst dein Ergebnis", "Eine Empfehlung mit Kosten und den Gründen, warum sie zu dir passt."],
 ] as const;
 
 const Pfeil = () => <ArrowRight className="hc-pfeil" aria-hidden />;
@@ -96,19 +96,19 @@ const Pfeil = () => <ArrowRight className="hc-pfeil" aria-hidden />;
 const KOPF: Record<"alle" | Art, { h1: string; lead: string; fragen: string; wort: string }> = {
   alle: {
     h1: "Welches Konto oder Depot passt wirklich zu dir?",
-    lead: "Wenige kurze Fragen, dann siehst du dein Match für Konto oder Depot, mit allen Kosten und dem Grund, warum es zu dir passt.",
+    lead: "Wenige kurze Fragen, dann siehst du dein Ergebnis für Konto oder Depot, mit allen Kosten und dem Grund, warum es zu dir passt.",
     fragen: "wenige",
     wort: "Wenige",
   },
   konto: {
     h1: "Welches Bankkonto passt wirklich zu dir?",
-    lead: "Drei kurze Fragen, dann siehst du dein Match mit allen Kosten und dem Grund, warum es zu dir passt.",
+    lead: "Drei kurze Fragen, dann siehst du dein Ergebnis mit allen Kosten und dem Grund, warum es zu dir passt.",
     fragen: "3",
     wort: "Drei",
   },
   depot: {
     h1: "Welches Depot passt wirklich zu dir?",
-    lead: "Wenige kurze Fragen, dann siehst du dein Match mit allen Kosten und dem Grund, warum es zu dir passt.",
+    lead: "Wenige kurze Fragen, dann siehst du dein Ergebnis mit allen Kosten und dem Grund, warum es zu dir passt.",
     fragen: "wenige",
     wort: "Wenige",
   },

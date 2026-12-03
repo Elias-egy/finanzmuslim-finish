@@ -66,7 +66,7 @@ describe("Check in Österreich (VG21)", () => {
     await tippeText("Fast nur mit Karte");
     await lade();
     // Keine Frage „Bei welcher Bank bist du heute?“, gleich das Ergebnis.
-    expect(titel()).toMatch(/^Dein Match: ein Girokonto bei /);
+    expect(titel()).toMatch(/^Dein Ergebnis: ein Girokonto bei /);
     expect(container.textContent).not.toMatch(/Bei welcher Bank/);
     // Zeile über dem Match.
     const zeile = container.querySelector("[data-land-zeile='at']")!;
@@ -96,7 +96,7 @@ describe("Check in Österreich (VG21)", () => {
     await tippeText("ETFs");
     await tippeText("Möglichst niedrige Kosten");
     await lade();
-    expect(titel()).toMatch(/^Dein Match: ein Depot bei /);
+    expect(titel()).toMatch(/^Dein Ergebnis: ein Depot bei /);
     const out = screen.getAllByRole("link").map((a) => a.getAttribute("href") ?? "").filter((h) => h.startsWith("/out/"));
     expect(out.length).toBeGreaterThanOrEqual(3);
     for (const h of out) expect(h).toMatch(/^\/out\/[a-z0-9-]+-at\?src=fchpat(z)?a$/);

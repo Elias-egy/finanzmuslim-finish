@@ -81,7 +81,7 @@ describe("Verkaufsseite", () => {
     expect(schritte.map((z) => z.querySelector(".hc-zeile-titel")!.textContent)).toEqual([
       "Kurze Fragen",
       "Abgleich mit meinen Testdaten",
-      "Dein Match mit Begründung",
+      "Dein Ergebnis mit Begründung",
       "Eröffnen, wenn es passt",
       "Halal gestartet",
     ]);
@@ -198,7 +198,7 @@ describe("Chat", () => {
 });
 
 describe("Bankkonto-Check", () => {
-  it("Weg: Wie bezahlst du, Bank suchen, Ergebnis „Dein Match: ein kostenloses Girokonto bei norisbank“ mit einem Knopf", async () => {
+  it("Weg: Wie bezahlst du, Bank suchen, Ergebnis „Dein Ergebnis: ein kostenloses Girokonto bei norisbank“ mit einem Knopf", async () => {
     const { container } = zeige("/check?art=konto&quelle=boykottliste&schritt=fragen");
     await tippeText("Neues Bankkonto");
     await tippeText("Fast nur mit Karte");
@@ -214,7 +214,7 @@ describe("Bankkonto-Check", () => {
     expect(rahmen.contains(keine)).toBe(false);
     expect(rahmen.compareDocumentPosition(keine) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     await tippeText("Sparkasse");
-    expect(titel()).toBe("Dein Match: ein kostenloses Girokonto bei norisbank");
+    expect(titel()).toBe("Dein Ergebnis: ein kostenloses Girokonto bei norisbank");
     // Die heutige Bank steht links neben der norisbank (der Titel „Sparkasse und norisbank im Vergleich“ ist in halalFinanzCheck.test.ts geprüft; KontoAnsicht zeigt ihn nicht).
     expect(container.querySelector(".hc-gg")?.textContent).toMatch(/^Sparkasse.*norisbank/);
     // Zwei Links zum Anbieter sind gewollt (Elias RN15-01): der Knopf in der Karte und der Aufruf ganz unten, beide zur norisbank.
@@ -241,7 +241,7 @@ describe("Bankkonto-Check", () => {
     await act(async () => {
       vi.advanceTimersByTime(300);
     });
-    expect(titel()).toBe("Dein Match: ein kostenloses Girokonto bei norisbank");
+    expect(titel()).toBe("Dein Ergebnis: ein kostenloses Girokonto bei norisbank");
     expect(container.querySelector(".hc-gg")?.textContent).toMatch(/^Volksbank.*norisbank/);
   });
 
@@ -257,7 +257,7 @@ describe("Bankkonto-Check", () => {
     await act(async () => {
       vi.advanceTimersByTime(300);
     });
-    expect(titel()).toBe("Dein Match: ein kostenloses Girokonto bei norisbank");
+    expect(titel()).toBe("Dein Ergebnis: ein kostenloses Girokonto bei norisbank");
     expect(container.textContent).toContain("Phantasiebank");
     expect(screen.getByRole("link", { name: /Konto eröffnen\*/ }).getAttribute("href")).not.toMatch(/phantasie/i);
   });
@@ -267,7 +267,7 @@ describe("Bankkonto-Check", () => {
     await tippeText("Neues Bankkonto");
     await tippeText("Viel Bargeld, ich will in eine Filiale");
     await tippeText("Volksbank");
-    expect(titel()).toBe("Dein Match: ein kostenloses Girokonto bei der BBBank");
+    expect(titel()).toBe("Dein Ergebnis: ein kostenloses Girokonto bei der BBBank");
     expect(screen.getByRole("link", { name: /Konto eröffnen\*/ }).getAttribute("href")).toBe("/out/bbbank-bettersmart?src=fchpbba");
   });
 
@@ -276,7 +276,7 @@ describe("Bankkonto-Check", () => {
     await tippeText("Neues Bankkonto");
     await tippeText("Fast nur mit Karte");
     await tippeText("Noch kein Konto");
-    expect(titel()).toBe("Dein Match: ein kostenloses Girokonto bei norisbank");
+    expect(titel()).toBe("Dein Ergebnis: ein kostenloses Girokonto bei norisbank");
     expect(container.querySelector(".hc-gg")).toBeNull();
     expect(container.textContent).not.toMatch(/im Vergleich/);
   });
@@ -299,7 +299,7 @@ describe("Bankkonto-Check", () => {
     await tippeText("Neues Bankkonto");
     await tippeText("Fast nur mit Karte");
     await tippeText("Sparkasse");
-    expect(titel()).toBe("Dein Match: ein kostenloses Girokonto bei norisbank");
+    expect(titel()).toBe("Dein Ergebnis: ein kostenloses Girokonto bei norisbank");
     expect(screen.getByTestId("ort").textContent).not.toMatch(/sparkasse|bank/i);
   });
 });
@@ -320,7 +320,7 @@ describe("Depot-Check", () => {
     await tippeText("Einzelne Aktien");
     expect(titel()).toBe("Was ist dir wichtiger?");
     await tippeText("Möglichst niedrige Kosten");
-    expect(titel()).toBe("Dein Match: ein günstiges Halal-Depot bei Smartbroker+");
+    expect(titel()).toBe("Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+");
     expect(container.querySelector(".hc-erg-ring")?.getAttribute("aria-label")).toMatch(/^Passt zu \d+ Prozent zu dir$/);
     expect(container.textContent).toContain("Übereinstimmung mit deinen Antworten");
     // Karte, „Passt auch gut“ und der offene Aufruf unten (Elias RN15-01): drei Links.
@@ -352,7 +352,7 @@ describe("Depot-Check", () => {
     await tippeText("Mehrere Edelmetalle");
     expect(titel()).toBe("Wie viel möchtest du im Monat anlegen?");
     await tippeText("50 bis 200 €");
-    expect(titel()).toBe("Dein Match: ein günstiges Halal-Depot bei Smartbroker+");
+    expect(titel()).toBe("Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+");
     // Die Anlage steht seit RN15 nicht mehr als Pille, aber in den Vorteilen vorn.
     expect(document.querySelector(".hc-erg-haken")!.textContent).toMatch(/Gold und Silber/);
     expect(screen.getByRole("link", { name: /Depot eröffnen\*/ }).getAttribute("href")).toBe("/out/smartbroker?src=fchpsbb");
@@ -374,7 +374,7 @@ describe("Depot-Check", () => {
     expect(titel()).toBe("Was ist dir wichtiger?");
     await tippeText("Möglichst viele Halal-Anlagen");
     // Kein Zweitdepot: das Match folgt „Was ist dir wichtiger?“, die gewählte Anlage steht in den Vorteilen vorn.
-    expect(titel()).toBe("Dein Match: ein Halal-Depot bei flatex");
+    expect(titel()).toBe("Dein Ergebnis: ein Halal-Depot bei flatex");
     expect(container.textContent).toContain("Trade Republic und flatex im Vergleich");
     expect(container.textContent).toContain("12 von 12 Halal-ETFs und Fonds aus meinem Vergleich");
     expect(container.textContent).not.toMatch(/Zweitdepot/);
@@ -396,7 +396,7 @@ describe("Depot-Check", () => {
     });
     await tippeText("Einzelne Aktien");
     await tippeText("Möglichst niedrige Kosten");
-    expect(titel()).toBe("Dein Match: ein günstiges Halal-Depot bei Smartbroker+");
+    expect(titel()).toBe("Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+");
     expect(container.textContent).toContain("Dein Depot und Smartbroker+ im Vergleich");
     expect(container.textContent).toContain("Phantasiedepot");
     const vs = container.querySelector(".hc-gg") as HTMLElement;
@@ -554,7 +554,7 @@ describe("Ladescreen und Endbildschirm (RN11)", () => {
     expect(laden.textContent).toContain("von 35 Depots verglichen");
   });
 
-  it("Ergebnis (nur Fassung A, Elias RN15-01): Ring, Sätze unter „Dein Match“, Karte mit Logo, Liste Sparkasse gegen norisbank, 26.000, zwei Konto-Stimmen, Überzug, offener Aufruf, zwei Links", async () => {
+  it("Ergebnis (nur Fassung A, Elias RN15-01): Ring, Sätze unter „Dein Ergebnis“, Karte mit Logo, Liste Sparkasse gegen norisbank, 26.000, zwei Konto-Stimmen, Überzug, offener Aufruf, zwei Links", async () => {
     const { container } = await kontoWeg("/check?art=konto&schritt=fragen");
     expect(container.querySelector("[data-ergebnis='a']")).toBeTruthy();
     expect(container.querySelector(".hc-erg-ring")).toBeTruthy();

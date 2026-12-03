@@ -200,8 +200,8 @@ const GirokontoBonus = () => {
             frage="Noch unsicher, welches?"
             match={
               <>
-                Finde dein Match aus <span className="text-primary">{KONTEN_GETESTET}</span> verglichenen{" "}
-                <span className="text-primary">Bankkonten</span>.
+                Mach den Selbsttest: <span className="text-primary">{KONTEN_GETESTET}</span>{" "}
+                <span className="text-primary">Bankkonten</span> verglichen, in 3 Fragen siehst du, welches zu dir passt.
               </>
             }
             art="konto"

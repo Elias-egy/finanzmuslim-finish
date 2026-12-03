@@ -161,8 +161,8 @@ const GeschaeftskontoVergleich = () => {
             <h2 className="text-[22px] font-extrabold leading-tight text-foreground">
               Noch unsicher, welches?{" "}
               <span className="block">
-                Finde dein Match aus <span className="text-primary">{geschaeftsAnzahl}</span> verglichenen{" "}
-                <span className="text-primary">Geschäftskonten</span>.
+                Mach den Selbsttest: <span className="text-primary">{geschaeftsAnzahl}</span>{" "}
+                <span className="text-primary">Geschäftskonten</span> verglichen, in 3 Fragen siehst du, welches zu dir passt.
               </span>
             </h2>
             <Link
