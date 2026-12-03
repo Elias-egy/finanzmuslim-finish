@@ -400,6 +400,32 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
   });
 
   // Runde 5: zwischen den Blöcken stehen nur fette Sätze mit Link, keine Fläche (wie bei Base44).
+  it("Aufruf „eins“ (VG24-05, VG24-08): ein Logo ohne Ziffer, gelber Knopf, Partnerlink zur Nr. 1, zugänglicher Name nur, wenn der Knopf den Anbieter nicht nennt", () => {
+    const nr1 = { id: "s-broker", name: "S Broker", domain: "sbroker.de" };
+    const c = zeige(<Base44Aufruf form="eins" titel="Platz 1 von 70 Depots: S Broker" satz="11 von 12." knopfText="Zu S Broker" ziel="/out/s-broker" partner logos={[nr1]} />);
+    const block = c.querySelector('[data-vorlage="aufruf-block"]')!;
+    expect(block.getAttribute("data-form")).toBe("eins");
+    expect(block.querySelectorAll("[data-ein-logo]").length).toBe(1);
+    expect(block.querySelectorAll("ol").length).toBe(0);
+    const a = block.querySelector("a")!;
+    expect(a.getAttribute("href")).toBe("/out/s-broker");
+    expect(a.getAttribute("rel")).toBe("sponsored nofollow");
+    expect(a.getAttribute("data-aufruf-fassung")).toBe("e1");
+    expect(a.getAttribute("aria-label")).toBeNull();
+    const kurz = zeige(<Base44Aufruf form="eins" titel="T" knopfText="Los" ziel="/out/s-broker" partner logos={[nr1]} />).querySelector('[data-vorlage="aufruf-block"] a')!;
+    expect(kurz.getAttribute("aria-label")).toBe("Los bei S Broker");
+  });
+
+  it("Titelbild mit Zahl und Schriftzügen (VG24-05, R5): drei weiße Kacheln in der Reihenfolge der Übergabe", () => {
+    const c = zeige(
+      <Base44TitelbildLogos zahl={57} bezeichnung="Bankkonten" anbieter={[{ id: "a", name: "Norisbank", domain: "norisbank.de" }, { id: "b", name: "BBBank", domain: "bbbank.de" }, { id: "c", name: "Consorsbank", domain: "consorsbank.de" }, { id: "d", name: "DKB", domain: "dkb.de" }]} alt="57 Bankkonten" />,
+    );
+    const bild = c.querySelector('[data-vorlage="titelbild-logos"]')!;
+    expect(bild.querySelector('[data-vorlage="titelbild-zahl"]')!.textContent).toBe("57");
+    expect([...bild.querySelectorAll("ol li")].length).toBe(3);
+    expect(bild.querySelectorAll("ul").length).toBe(0);
+  });
+
   it("Satz-Aufruf: fetter Satz mit Link und Pfeil, keine Fläche, Partner mit Sternchen im Linktext", () => {
     const c = zeige(<Base44SatzAufruf frage="Willst du alle Konten sehen?" linkText="Alle Konten" ziel="/vergleich/girokonto" stelle="test" />);
     const p = c.querySelector('p[data-vorlage="aufruf-satz"]')!;

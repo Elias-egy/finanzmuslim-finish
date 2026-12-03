@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, GoogleKastenRuhig, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -57,6 +57,8 @@ const ANKER_BANKKONTO = "Die besten Bankkonten für Muslime im Vergleich";
 /** Die Nr. 1 des Vergleichs (Norisbank, aus giroReihe) mit Partnerlink (/out/…) für „Entdecke unsere Nr. 1“ und den Schluss (A4). */
 const NR_EINS = giroReihe[0];
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
+/** „Ohne Zinsen, ohne Dispo“ am Block der Nr. 1 nur, wenn der Vergleich beides grün führt (zinsfreiAbStart, keinDispoAbStart). */
+const NR_EINS_OHNE_ZINS_DISPO = NR_EINS.werte.zinsfreiAbStart === "gut" && NR_EINS.werte.keinDispoAbStart === "gut";
 /** Schluss (A3, A4, M2): Knopf mit dem Namen der Nr. 1 aus den Daten. Die Karte rechts wiederholt ihn wie bei Base44 (Runde 5). */
 const SCHLUSS = {
   titel: "Ein Bankkonto für Muslime, ohne Zinsen und ohne Dispo",
@@ -486,9 +488,7 @@ const BestesBankkontoFuerMuslime = () => {
         schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
         fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
       >
-        {/* Durchgang 2 (R3, Elias VG24-05: „bevorzugte Quellen hinzufügen ganz oben“): die Google-Quelle ist das erste Element im Text, in allen drei Beiträgen. */}
-        <GoogleKastenRuhig className="mt-0" />
-
+        {/* VG24-08 (Elias: „nimm dieses bevorzugte Quelle raus. Ist egal jetzt“): kein Google-Kasten, in allen drei Beiträgen gleich. */}
         <Fliesstext>
           <p>
             <strong>
@@ -503,7 +503,15 @@ const BestesBankkontoFuerMuslime = () => {
           <p>Hier steht sie als Erste, danach folgen die sechs Konten, die in unserem Vergleich vorn liegen. Alle sieben kannst du ohne Zinsen nutzen.</p>
         </Fliesstext>
 
-        {/* Durchgang 2 (R3, Elias VG24-05: „der erste Call to Action ist ein bisschen zu früh“): nach dem Einstieg kein Block; vorn steht nur die fette erste Zeile wie bei Base44. */}
+        {/* Block 1 (VG24-08, Reihenfolge wie beim Versus: Einstieg, dann der erste Aufruf vor dem ersten Abschnitt): die Top 3 des Vergleichs, Titel in Elias' Wortlaut (SEO102-14). */}
+        <Base44Aufruf
+          form="top3"
+          titel={`Die besten 3 Konten für Muslime aus ${giroAnzahl}`}
+          knopfText="Zeig mir den Vergleich"
+          ziel={GIRO}
+          logos={GIRO_LOGOS}
+          stelle="text-frueh"
+        />
 
         <section>
           <H2 id={H.verglichen.id}>{H.verglichen.text}</H2>
@@ -563,7 +571,7 @@ const BestesBankkontoFuerMuslime = () => {
           </div>
         </section>
 
-        {/* Block 1 (R4): unter „Kurz gesagt“ mit Tabelle der Selbsttest wie im Release (Elias SEO102-09: „unter kurz gesagt, mindestens“), gleiche Stelle in allen drei Beiträgen. */}
+        {/* Block 2: unter „Kurz gesagt“ mit Tabelle der Selbsttest wie im Release (Elias SEO102-09: „unter kurz gesagt, mindestens“), gleiche Stelle in allen drei Beiträgen. */}
         <Base44Aufruf form="match" titel={`Noch unsicher, welches der ${giroAnzahl} Konten passt?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
 
         <section>
@@ -592,14 +600,17 @@ const BestesBankkontoFuerMuslime = () => {
           })}
         </section>
 
-        {/* Block 2 (R4): nach dem letzten Eintrag die Top 3 des Vergleichs, Titel in Elias' Wortlaut (SEO102-14: „Die besten 3 Konten für Muslime aus 57“), Zahl aus den Daten. */}
+        {/* Block 3 (wie beim Versus nach den Kandidaten, VG24-08: „Platz 1 von 70. Doch das ist gut … komm für eine Zeit nichts und dann noch einer ganz unten“; VG24-05:
+            „aus 70 … ohne Zinsen, ohne Dispo. Norisbank“): die Nr. 1 des Vergleichs mit Platz und Zahl aus den Daten, Partnerlink. Danach bis zum Schluss kein Aufruf mehr. */}
         <Base44Aufruf
-          form="top3"
-          titel={`Die besten 3 Konten für Muslime aus ${giroAnzahl}`}
-          knopfText="Zeig mir den Vergleich"
-          ziel={GIRO}
-          logos={GIRO_LOGOS}
-          stelle="text-nach-liste"
+          form="eins"
+          titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
+          satz={NR_EINS_OHNE_ZINS_DISPO ? "Ohne Zinsen, ohne Dispo." : undefined}
+          knopfText={`Zur ${NR_EINS.name}`}
+          ziel={NR_EINS.link!}
+          partner
+          logos={[NR_EINS_LOGO]}
+          stelle="text-nr1"
         />
 
         <section>
@@ -635,8 +646,6 @@ const BestesBankkontoFuerMuslime = () => {
               <a href="#bbbank" className="font-semibold text-foreground hover:text-primary">BBBank</a> in der Filiale.
             </p>
           </Fliesstext>
-          {/* Runde 5, hinten: ein fetter Satz mit Link wie Base44 vor den FAQ, kein dritter Block. */}
-          <Base44SatzAufruf frage="Willst du in 60 Sekunden sehen, was zu dir passt?" linkText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-hinten" />
         </section>
 
         <section>

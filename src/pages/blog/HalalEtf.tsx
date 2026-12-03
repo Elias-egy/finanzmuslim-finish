@@ -16,7 +16,6 @@ import {
   FragenOffen,
   H2,
   H3,
-  GoogleKastenRuhig,
   MATCH_ZIEL,
   RuhigeTabelle,
   brotkrumenSchema,
@@ -94,7 +93,8 @@ const META = `${etfListe.length} Halal ETFs im Vergleich: Kosten in Euro bei 10.
 /** Teilen- und Schema-Bild (M9, Runde 4 Nacharbeit): das neue blaue Titelbild „7 Halal ETFs“ mit den Logos (aus der Seite gerendert), nicht mehr das alte mit „8“ und dem Sukuk. Die alte Datei liegt unverändert daneben. */
 const TITELBILD = "/bilder/blog/halal-etf/beste-halal-etfs-2026-7-halal-etfs.jpg";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
+// VG24-08: am 03.12. geändert (Aufrufe, Kopf am Handy).
+const AKTUALISIERT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
 
 
 /** Tabellen in der weißen Karte (R7, Base44: „das Schwarz ist dicker“): Namen in der ersten Spalte fett und dunkel, Unterzeile lesbar. */
@@ -579,9 +579,7 @@ const HalalEtf = () => {
         schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} bild={SCHLUSS_BILD} />}
         fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
       >
-        {/* Durchgang 2 (R3, Elias VG24-05: „bevorzugte Quellen hinzufügen ganz oben“): die Google-Quelle ist das erste Element im Text, in allen drei Beiträgen. */}
-        <GoogleKastenRuhig className="mt-0" />
-
+        {/* VG24-08 (Elias: „nimm dieses bevorzugte Quelle raus. Ist egal jetzt“): kein Google-Kasten, in allen drei Beiträgen gleich. */}
         <Fliesstext>
           {/* H2 (Elias SEO102-02: „Top 3 Depots macht keinen Sinn, wenn man oben eigentlich um die Anlagen geht … dann musst du es irgendwie anders überspringen“): wer überspringen will, springt zur Liste der ETFs, gleiches Thema. */}
           <p>
@@ -607,7 +605,9 @@ const HalalEtf = () => {
           </p>
         </Fliesstext>
 
-        {/* Durchgang 2 (R3, Elias VG24-05: „der erste Call to Action ist ein bisschen zu früh“): nach dem Einstieg kein Block; vorn steht nur die fette erste Zeile wie bei Base44. */}
+        {/* Block 1 (VG24-08, Reihenfolge wie beim Versus: Einstieg, dann der erste Aufruf vor dem ersten Abschnitt): der Selbsttest wie im Release. Kein „Top 3 Depots“ vorn
+            (SEO102-02: „macht keinen Sinn, wenn man oben eigentlich um die Anlagen geht“). */}
+        <Base44Aufruf form="match" titel={`Welches der ${depotAnzahl} Depots passt zu dir?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-vorn" />
 
         <section>
           <H2 id={H.verglichen.id}>{H.verglichen.text}</H2>
@@ -666,8 +666,8 @@ const HalalEtf = () => {
           </div>
         </section>
 
-        {/* Block 1 (R4): unter „Kurz gesagt“ mit Tabelle der Selbsttest wie im Release (Elias SEO102-09: „unter kurz gesagt, mindestens“), gleiche Stelle in allen drei Beiträgen. */}
-        <Base44Aufruf form="match" titel={`Welches der ${depotAnzahl} Depots passt zu dir?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
+        {/* Block 2 (SEO102-09: „unter kurz gesagt, mindestens“): wer die Kurzliste gesehen hat, fragt, wo er kauft. */}
+        <Base44Aufruf form="top3" titel={`Wo kaufst du diese ${etfListe.length} ETFs?`} satz={VORN_SATZ ?? undefined} knopfText="Finde einen passenden Broker" stelle="text-kurz" />
 
         <section>
           <H2 id={H.liste.id}>{H.liste.text}</H2>
@@ -698,9 +698,18 @@ const HalalEtf = () => {
           ))}
         </section>
 
-        {/* Block 2 (R4): nach dem letzten Eintrag die Top 3 des Depot-Vergleichs (Runde 4: „Wo kaufst du diese ETFs?“ erst nach der erklärten Liste); daneben steht kein
-            weiterer Aufruf mehr (SEO102-09: „Die sind zu nah aneinander“). */}
-        <Base44Aufruf form="top3" titel={`Wo kaufst du diese ${etfListe.length} ETFs?`} satz={VORN_SATZ ?? undefined} knopfText="Finde einen passenden Broker" stelle="text-nach-liste" />
+        {/* Block 3 (wie beim Versus nach den Kandidaten, VG24-08: „Platz 1 von 70. Doch das ist gut … komm für eine Zeit nichts und dann noch einer ganz unten“): die Nr. 1 des
+            Depot-Vergleichs mit Platz und Zahl aus den Daten, Partnerlink. Danach bis zum Schluss kein Aufruf mehr. */}
+        <Base44Aufruf
+          form="eins"
+          titel={`Platz ${topDrei()[0].platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
+          satz={VORN_SATZ ?? undefined}
+          knopfText={`Zu ${NR_EINS.name}`}
+          ziel={SCHLUSS.ziel}
+          partner
+          logos={[NR_EINS_LOGO]}
+          stelle="text-nr1"
+        />
 
         <section>
           <H2 id={H.weitere.id}>{H.weitere.text}</H2>
@@ -741,9 +750,6 @@ const HalalEtf = () => {
             />
           </div>
         </section>
-
-        {/* Runde 5, hinten: ein fetter Satz wie Base44 vor den FAQ („Want to see how this works in practice? Check out …“), kein dritter Block. */}
-        <Base44SatzAufruf frage="Willst du in 60 Sekunden sehen, was zu dir passt?" linkText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-hinten" />
 
         <section>
           <H2 id={H.ausmacht.id}>{H.ausmacht.text}</H2>

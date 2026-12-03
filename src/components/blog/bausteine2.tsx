@@ -1578,7 +1578,16 @@ export const BildMitUnterzeile = ({
  * der weiße Balken am Kopf der S-Broker-Seite weg. Nur zugeschnitten, das Foto selbst bleibt unverändert. Ohne `domain` steht der
  * Name als Text in der weißen Kachel (zum Beispiel der Name eines ETFs).
  */
-export type StartseitenBild = { src: string; name: string; domain?: string; ausschnitt?: string; oben?: number; unten?: number };
+export type StartseitenBild = {
+  src: string;
+  name: string;
+  domain?: string;
+  ausschnitt?: string;
+  oben?: number;
+  unten?: number;
+  /** Platz im Vergleich (VG24-08, Elias: „welcher Platz scalable ist und Trade Republic … Das sieht man hier auch nicht“): steht als „Nr. X“ über der Kachel. */
+  platz?: number;
+};
 
 /** Marke „Nr. 1“ und Platz-Ziffer (Elias SEO100-09: „minimalistischer“): 13 px, fett, kein Kreis, kein Band. Platz 1 in Gold, der Rest grau. */
 export const NR_MARKE = "text-[13px] font-bold leading-none tabular-nums";
@@ -1661,8 +1670,22 @@ export const TitelbildStartseiten = ({ bilder, alt }: { bilder: StartseitenBild[
           data-vorlage="nr-eins"
           className={cn(NR_MARKE, NR_GOLD, "absolute left-1/2 top-[2%] -translate-x-1/2 whitespace-nowrap md:top-[1.5%]")}
         >
-          Nr. 1
+          Nr. {drei[0].platz ?? 1}
         </span>
+        {/* VG24-08: die Plätze der beiden äußeren Kacheln aus den Daten, grau wie die Platz-Ziffern sonst. */}
+        {[1, 2].map((i) =>
+          drei[i].platz ? (
+            <span
+              key={`nr-${i}`}
+              aria-hidden
+              data-vorlage="nr-platz"
+              className={cn(NR_MARKE, NR_GRAU, "absolute top-[16%] -translate-x-1/2 whitespace-nowrap md:top-[17%]")}
+              style={{ left: i === 1 ? "14.75%" : "85.25%" }}
+            >
+              Nr. {drei[i].platz}
+            </span>
+          ) : null,
+        )}
       </div>
     </div>
   );

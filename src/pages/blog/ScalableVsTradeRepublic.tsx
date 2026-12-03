@@ -5,7 +5,6 @@ import {
   Fliesstext,
   FragenOffen,
   H2,
-  GoogleKastenRuhig,
   H3,
   MATCH_ZIEL,
   RuhigeTabelle,
@@ -22,7 +21,6 @@ import {
   Base44Inhalt,
   Base44Kopf,
   Base44Link,
-  Base44SatzAufruf,
   Base44Schluss,
   Base44Seite,
   PartnerHinweis,
@@ -80,7 +78,8 @@ import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDe
 const PFAD = "/blog/scalable-capital-vs-trade-republic";
 const URL_VOLL = `${SITE}${PFAD}`;
 const VEROEFFENTLICHT = { text: "26.11.2026", iso: "2026-11-26T09:00:00+01:00" };
-const AKTUALISIERT = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
+// VG24-08 (Elias: „Aktualisiert am 2.12.“): am 03.12. inhaltlich geändert (Plätze, Aufrufe).
+const AKTUALISIERT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
 
@@ -312,9 +311,10 @@ const HOOK = [
 const EINTRAEGE: InhaltEintrag[] = [
   { id: "ueberblick", titel: "Auf einen Blick" },
   { id: "die-drei", titel: "Die drei im Überblick" },
-  { id: "scalable", titel: "Scalable Capital", tief: true },
-  { id: "trade-republic", titel: "Trade Republic", tief: true },
-  { id: "s-broker", titel: "S Broker", tief: true },
+  // VG24-08: der Platz aus depotReihe auch im Inhaltsverzeichnis.
+  { id: "scalable", titel: `Scalable Capital (Nr.\u00a0${platz(sc)})`, tief: true },
+  { id: "trade-republic", titel: `Trade Republic (Nr.\u00a0${platz(tr)})`, tief: true },
+  { id: "s-broker", titel: `S Broker (Nr.\u00a0${platz(sb)})`, tief: true },
   { id: "merkmale", titel: "Im Vergleich" },
   { id: "zinsen", titel: "Zinsen aufs Guthaben", tief: true },
   { id: "halal-etfs", titel: "Halal ETFs", tief: true },
@@ -436,9 +436,9 @@ const TABELLE_KLASSE =
  * unverändert), dazu der weiße Zipfel unten.
  */
 const PODEST_FOTO = {
-  [sc.id]: { src: STARTSEITE.sc.src, name: sc.name, domain: sc.domain, ausschnitt: "54%" },
-  [tr.id]: { src: STARTSEITE.tr.src, name: tr.name, domain: tr.domain, ausschnitt: "48%" },
-  [sb.id]: { src: STARTSEITE.sb.src, name: sb.name, domain: sb.domain, ausschnitt: "64%", oben: 0.125, unten: 0.09 },
+  [sc.id]: { src: STARTSEITE.sc.src, name: sc.name, domain: sc.domain, ausschnitt: "54%", platz: platz(sc) },
+  [tr.id]: { src: STARTSEITE.tr.src, name: tr.name, domain: tr.domain, ausschnitt: "48%", platz: platz(tr) },
+  [sb.id]: { src: STARTSEITE.sb.src, name: sb.name, domain: sb.domain, ausschnitt: "64%", oben: 0.125, unten: 0.09, platz: platz(sb) },
 };
 export const TITELBILD_PODEST = [sc, tr, sb].sort((x, y) => platz(x) - platz(y)).map((a) => PODEST_FOTO[a.id]);
 
@@ -451,18 +451,18 @@ export const TITELBILD_PODEST = [sc, tr, sb].sort((x, y) => platz(x) - platz(y))
 const NIMM_SAETZE: Record<string, ReactNode> = {
   [sb.id]: (
     <>
-      <strong>Nimm S Broker, wenn</strong> du fast die komplette Halal-Auswahl ({zahl(sbE)} Halal ETFs und Fonds) zu den günstigsten Konditionen willst
+      <strong>Nimm S Broker (Nr.&nbsp;{platz(sb)} bei uns), wenn</strong> du fast die komplette Halal-Auswahl ({zahl(sbE)} Halal ETFs und Fonds) zu den günstigsten Konditionen willst
       {DATEN_AUSSAGEN.sbOrderAmGuenstigsten ? `: Die Order kostet ${orderEuro(sb)}, die günstigste der drei.` : "."}
     </>
   ),
   [sc.id]: (
     <>
-      <strong>Nimm Scalable Capital, wenn</strong> du die App schon hast und dir {scE.x} Halal ETFs reichen.
+      <strong>Nimm Scalable Capital (Nr.&nbsp;{platz(sc)}), wenn</strong> du die App schon hast und dir {scE.x} Halal ETFs reichen.
     </>
   ),
   [tr.id]: (
     <>
-      <strong>Nimm Trade Republic, wenn</strong> du die App schon hast und dir {trE.x} Halal ETFs reichen.
+      <strong>Nimm Trade Republic (Nr.&nbsp;{platz(tr)}), wenn</strong> du die App schon hast und dir {trE.x} Halal ETFs reichen.
     </>
   ),
 };
@@ -559,15 +559,15 @@ const ScalableVsTradeRepublic = () => (
         <p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>
       }
     >
-      {/* Durchgang 2 (R3, Elias VG24-05: „bevorzugte Quellen hinzufügen ganz oben“): die Google-Quelle ist das erste Element im Text, in allen drei Beiträgen. */}
-      <GoogleKastenRuhig className="mt-0" />
-
-      {/* Durchgang 2 (R3, Elias VG24-05: „der erste Call to Action ist ein bisschen zu früh … du hast ganz oben direkt zwei Call to Actions“): nach dem Einstieg kein Block. */}
+      {/* VG24-08 (Elias: „nimm dieses bevorzugte Quelle raus. Ist egal jetzt“): kein Google-Kasten mehr. */}
       <Fliesstext>
         {HOOK.map((absatz) => (
           <p key={absatz}>{absatz}</p>
         ))}
       </Fliesstext>
+
+      {/* Block 1 (VG24-08: „Dann kommt der erste Call to Action. For Scalable versus Trade Republic auf einen Blick. Davor kommt der erste“): die Top 3 aus dem Depot-Vergleich. */}
+      <Base44Aufruf form="top3" titel={`Die besten 3 Halal Depots aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" stelle="text-vorn" />
 
       <section>
         <H2 id="ueberblick">{NAMEN} auf einen Blick</H2>
@@ -623,13 +623,14 @@ const ScalableVsTradeRepublic = () => (
         </Fliesstext>
       </section>
 
-      {/* Block 1 (R4): unter dem ersten Überblick mit Tabelle der Selbsttest wie im Release (Elias SEO102-09: „unter kurz gesagt, mindestens“). */}
+      {/* Block 2 (VG24-08: „Welches ist unsicher? Das ist gut“): unter dem Überblick der Selbsttest wie im Release. */}
       <Base44Aufruf form="match" titel={`Noch unsicher, welches der ${depotAnzahl} Depots passt?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id="die-drei">Die drei im Überblick</H2>
 
-        <H3 id="scalable">Scalable Capital: viele Halal ETFs, nur deutsche Börsen</H3>
+        {/* VG24-08 (Elias: „du hast immer noch nicht gezeigt … welcher Platz scalable ist und Trade Republic“): der Platz aus depotReihe steht in jeder Überschrift. */}
+        <H3 id="scalable">{`Scalable Capital, Nr.\u00a0${platz(sc)} bei uns: viele Halal ETFs, nur deutsche Börsen`}</H3>
         <Base44Foto foto={foto("sc")} />
         <Fliesstext>
           <p>
@@ -641,7 +642,7 @@ const ScalableVsTradeRepublic = () => (
           )}
         </Fliesstext>
 
-        <H3 id="trade-republic">Trade Republic: der Sparplan jede Woche</H3>
+        <H3 id="trade-republic">{`Trade Republic, Nr.\u00a0${platz(tr)} bei uns: der Sparplan jede Woche`}</H3>
         <Base44Foto foto={foto("tr")} />
         <Fliesstext>
           <p>
@@ -650,7 +651,7 @@ const ScalableVsTradeRepublic = () => (
           </p>
         </Fliesstext>
 
-        <H3 id="s-broker">S Broker: fast alle Halal ETFs</H3>
+        <H3 id="s-broker">{`S Broker, Nr.\u00a0${platz(sb)} bei uns: fast alle Halal ETFs`}</H3>
         <Base44Foto foto={foto("sb")} />
         <Fliesstext>
           <p>
@@ -661,10 +662,11 @@ const ScalableVsTradeRepublic = () => (
         </Fliesstext>
       </section>
 
-      {/* Block 2 (R4, Elias VG24-05: „nachdem du die drei zeigst im Vergleich dann direkt hier zur Nummer eins“): ein Logo, Platz und Zahl aus den Daten, Partnerlink. */}
+      {/* Block 3 (VG24-05: „nachdem du die drei zeigst … direkt hier zur Nummer eins“, VG24-08: „Platz 1 von 70. Doch das ist gut“): ein Logo, Platz und Zahl aus den Daten,
+          Partnerlink. Danach bis zum Schluss kein Aufruf mehr (VG24-08: „komm für eine Zeit nichts und dann noch einer ganz unten“). */}
       <Base44Aufruf
         form="eins"
-        titel={`Platz 1 von ${depotAnzahl} Depots: ${NR_EINS.name}`}
+        titel={`Platz ${topDrei()[0].platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
         satz={NR_EINS.id === sb.id ? `${zahl(sbE)} Halal ETFs und Fonds${DATEN_AUSSAGEN.sbOrderAmGuenstigsten ? `, die Order für ${orderEuro(sb)}` : ""}.` : undefined}
         // Kurz wie im Schluss, aber nicht derselbe Text (D9, Elias SEO100-09: „dass man nicht immer den gleichen Call to Action liest“).
         knopfText={`Zu ${NR_EINS.name}`}
@@ -806,8 +808,6 @@ const ScalableVsTradeRepublic = () => (
             <Fragment key={f.id}>{f.knoten}</Fragment>
           ))}
         </Fliesstext>
-        {/* Runde 5, hinten: ein fetter Satz mit Link wie Base44 zwischen Liste und Schluss, kein dritter Block. */}
-        <Base44SatzAufruf frage={`Willst du sehen, wo die anderen ${ANDERE_DEPOTS} Depots stehen?`} linkText={ANKER_DEPOT} stelle="text-hinten" />
       </section>
 
       <section>

@@ -150,7 +150,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(c.querySelector("table")!.textContent).not.toMatch(/halal|haram/i);
   });
 
-  it("B2, B8, R6, A2, A4, D9, D7: erste Zeile „Top 3 Bankkonten“ bleibt, Google-Kasten ganz oben, zwei blaue Blöcke (Selbsttest nach „Kurz gesagt“, Top 3 nach der Liste) und zwei Satz-Aufrufe im Text, Karte rechts und Schluss führen mit kurzem Knopf zur Nr. 1 (Norisbank), kein „Werbung“", () => {
+  it("B2, B8, R6, A2, A4, D9, D7: erste Zeile „Top 3 Bankkonten“ bleibt, kein Google-Kasten, drei blaue Blöcke (Top 3 nach dem Einstieg, Selbsttest nach „Kurz gesagt“, Nr. 1 nach der Liste) und ein Satz-Aufruf im Text, Karte rechts und Schluss führen mit kurzem Knopf zur Nr. 1 (Norisbank), kein „Werbung“", () => {
     const c = zeige();
     const erste = c.querySelector('[data-vorlage="beitragstext"] p')!;
     expect(erste.querySelector("strong")).toBeTruthy();
@@ -159,17 +159,24 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(erste.querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Zu den Top 3 →");
     expect(erste.querySelector('[data-etikett="werbung"]')).toBeNull();
     const bloecke = [...c.querySelectorAll('[data-vorlage="beitragstext"] [data-vorlage="aufruf-block"]')];
-    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["match", "top3"]);
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
     expect(c.querySelector('[data-vorlage="aufruf-block"][data-form="top3-zwei"]')).toBeNull();
-    expect(bloecke[1].textContent).toContain(`Die besten 3 Konten für Muslime aus ${giroAnzahl}`);
-    expect(bloecke[1].querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Zeig mir den Vergleich");
+    expect(bloecke[0].textContent).toContain(`Die besten 3 Konten für Muslime aus ${giroAnzahl}`);
+    expect(bloecke[0].querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Zeig mir den Vergleich");
     // „match“ ist der Selbsttest: goldene Pille mit Text und Unterzeile, Ziel der Check Bankkonto
-    expect(bloecke[0].textContent).toContain(`Noch unsicher, welches der ${giroAnzahl} Konten passt?`);
-    const test = bloecke[0].querySelector('a[href="/check?art=konto"]')!;
+    expect(bloecke[1].textContent).toContain(`Noch unsicher, welches der ${giroAnzahl} Konten passt?`);
+    const test = bloecke[1].querySelector('a[href="/check?art=konto"]')!;
     expect(test.textContent).toBe(SELBSTTEST_TEXT);
     for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(test.className).toContain(k);
-    expect(bloecke[0].textContent).toContain(SELBSTTEST_UNTERZEILE);
-    expect(bloecke[0].textContent).not.toMatch(/Finde dein Match/);
+    expect(bloecke[1].textContent).toContain(SELBSTTEST_UNTERZEILE);
+    expect(bloecke[1].textContent).not.toMatch(/Finde dein Match/);
+    // VG24-08: nach der Liste die Nr. 1 des Vergleichs mit Platz und Zahl aus den Daten, Partnerlink, ein Logo
+    expect(bloecke[2].textContent).toContain(`Platz 1 von ${giroAnzahl} Konten: ${giroReihe[0].name}`);
+    expect(bloecke[2].textContent).toContain("Ohne Zinsen, ohne Dispo.");
+    expect(giroReihe[0].werte.zinsfreiAbStart).toBe("gut");
+    expect(giroReihe[0].werte.keinDispoAbStart).toBe("gut");
+    expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(giroReihe[0].link);
+    expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
     expect(c.textContent).not.toContain("Welches Konto liegt im Vergleich vorn?");
     expect(c.textContent).not.toContain("Unterschiede ansehen");
     expect(c.querySelector('[data-etikett="werbung"]')).toBeNull();
@@ -177,28 +184,24 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     const hinweise = c.querySelectorAll('[data-vorlage="partner-hinweis"]');
     expect(hinweise.length).toBe(1);
     expect(hinweise[0].nextElementSibling!.contains(c.querySelector("#haeufige-fragen"))).toBe(true);
-    // Durchgang 2 (R3): der Google-Kasten ist das erste Element im Text, vor der ersten Zeile; nach dem Einstieg kein Block
+    // VG24-08 (Elias: „nimm dieses bevorzugte Quelle raus“): kein Google-Kasten; Top 3 nach dem Einstieg vor dem ersten Abschnitt
     const folgt = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-    const google = c.querySelectorAll('a[href*="google.com/preferences/source"]');
-    expect(google.length).toBe(1);
-    expect(c.querySelector('[data-vorlage="beitragstext"]')!.firstElementChild).toBe(google[0]);
-    expect(folgt(google[0], erste)).toBe(true);
-    expect(folgt(c.querySelector("#so-haben-wir-verglichen")!, bloecke[0])).toBe(true);
-    // R4: der Selbsttest steht nach „Kurz gesagt“ und vor der Liste der Konten, die Top 3 nach dem letzten Eintrag
-    expect(folgt(c.querySelector("#kurz-gesagt")!.closest("section")!, bloecke[0])).toBe(true);
-    expect(folgt(bloecke[0], c.querySelector("#die-konten-ohne-zinsen")!)).toBe(true);
-    expect(folgt(c.querySelector("article#revolut")!, bloecke[1])).toBe(true);
-    expect(folgt(bloecke[1], c.querySelector("#weitere-konten-ohne-zinsen")!)).toBe(true);
-    // zwei Satz-Aufrufe: einer nach dem Eintrag der BBBank, einer im Abschnitt „Welches Konto passt zu dir?“
+    expect(c.querySelectorAll('a[href*="google.com/preferences/source"]').length).toBe(0);
+    expect(folgt(erste, bloecke[0])).toBe(true);
+    expect(folgt(bloecke[0], c.querySelector("#so-haben-wir-verglichen")!)).toBe(true);
+    // der Selbsttest steht nach „Kurz gesagt“ und vor der Liste der Konten, die Nr. 1 nach dem letzten Eintrag
+    expect(folgt(c.querySelector("#kurz-gesagt")!.closest("section")!, bloecke[1])).toBe(true);
+    expect(folgt(bloecke[1], c.querySelector("#die-konten-ohne-zinsen")!)).toBe(true);
+    expect(folgt(c.querySelector("article#revolut")!, bloecke[2])).toBe(true);
+    expect(folgt(bloecke[2], c.querySelector("#weitere-konten-ohne-zinsen")!)).toBe(true);
+    // ein Satz-Aufruf nach dem Eintrag der BBBank; nach der Nr. 1 bis zum Schluss keiner (VG24-08: „komm für eine Zeit nichts und dann noch einer ganz unten“)
     const saetze = [...c.querySelectorAll('[data-vorlage="beitragstext"] p[data-vorlage="aufruf-satz"]')];
-    expect(saetze.length).toBe(2);
+    expect(saetze.length).toBe(1);
     expect(saetze[0].textContent).toBe(`Willst du alle ${giroAnzahl} Konten nebeneinander sehen? ${ANKER_BANKKONTO} →`);
     expect(saetze[0].querySelector("a")!.getAttribute("href")).toBe("/vergleich/girokonto");
     expect(folgt(c.querySelector("article#bbbank")!, saetze[0])).toBe(true);
     expect(folgt(saetze[0], c.querySelector("article#consorsbank")!)).toBe(true);
-    expect(saetze[1].textContent).toBe(`Willst du in 60 Sekunden sehen, was zu dir passt? ${SELBSTTEST_TEXT} →`);
-    expect(saetze[1].querySelector("a")!.getAttribute("href")).toBe("/check?art=konto");
-    expect(c.querySelector("h2#welches-konto-passt")!.closest("section")!.contains(saetze[1])).toBe(true);
+    expect(c.querySelector("h2#welches-konto-passt")!.closest("section")!.querySelector('[data-vorlage="aufruf-satz"]')).toBeNull();
     // D9: kein Block wiederholt Knopftext oder Titel eines anderen; Karte rechts und Schluss wiederholen sich bewusst (Base44: Seitenkarte = Schluss)
     const rechtsAlle = c.querySelectorAll('[data-vorlage="aufruf-rechts"]');
     expect(rechtsAlle.length).toBe(1);

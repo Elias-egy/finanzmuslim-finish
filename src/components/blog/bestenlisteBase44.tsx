@@ -440,6 +440,8 @@ export const Base44Seite = ({
           <div
             data-vorlage="beitragstext"
             className={cn(
+              // VG24-08: mehr Luft vor jeder H2 („Platz zum Atmen“), nur in diesen Beiträgen.
+              "[&_h2]:mt-16 md:[&_h2]:mt-20",
               "mx-auto w-full min-w-0 max-w-[760px] xl:mx-0 xl:max-w-none xl:self-start xl:rounded-[16px] xl:border xl:px-10 xl:pb-14 xl:pt-10",
               "xl:border-[hsl(var(--blog-linie))] xl:bg-[hsl(var(--blog-karte))]",
             )}
@@ -543,7 +545,8 @@ export const Base44Aufruf = ({
   const drei = logos ?? standardLogos();
   // Runde 5 (Elias SEO102-14: „der Stern … ist irgendwie nicht so gut“): Knöpfe tragen kein Sternchen mehr, der Hinweis unten nennt sie (PartnerHinweis).
   const knopf = knopfText;
-  const gemeinsam = "my-12 max-w-[640px] rounded-[16px] text-white";
+  // VG24-08 (Elias: „Du hast alles wieder richtig gequetscht … Gib denen noch ein bisschen Platz zum Atmen“): mehr Luft über und unter jedem Block.
+  const gemeinsam = "my-16 max-w-[640px] rounded-[16px] text-white md:my-20";
   if (form === "match") {
     return (
       <aside
@@ -566,7 +569,7 @@ export const Base44Aufruf = ({
   }
   return (
     <aside data-vorlage="aufruf-block" data-form={form} aria-label={titel} className={cn(gemeinsam, "px-6 py-8 text-center md:px-9 md:py-10")} style={blauMitKorn()}>
-      <AufrufTitel className="text-[28px] leading-[32px] md:text-[32px] md:leading-[36px]">{titel}</AufrufTitel>
+      <AufrufTitel className="text-[28px] leading-[32px] [text-wrap:balance] md:text-[32px] md:leading-[36px]">{titel}</AufrufTitel>
       {satz && <p className="mx-auto mt-3 max-w-[460px] text-[16px] leading-6 text-white/90">{satz}</p>}
       {form === "eins" ? (
         <EinLogo logo={drei[0]} hoehe="h-[80px] md:h-[88px]" className="mx-auto my-6 w-[200px] shadow-[0_10px_26px_rgb(0_0_0/.18)] md:w-[230px]" />
