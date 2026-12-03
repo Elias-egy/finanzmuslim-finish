@@ -17,6 +17,9 @@ class Beobachter {
 }
 
 const { default: BrokerVergleich } = await import("./BrokerVergleich");
+const { depotAnzeige } = await import("@/data/anzeige/depot");
+const { DEPOT_FINANZ_MAX } = await import("@/data/brokerVergleich");
+const { werteAus } = await import("@/lib/vergleichAssistent");
 
 const zeige = () =>
   render(
@@ -42,12 +45,13 @@ describe("Broker-Freebie: Seite und Messung", () => {
     expect(ereignis).toHaveBeenCalledWith("freebie_ende", expect.objectContaining({ wort: "broker-vergleich" }));
   });
 
-  it("führt mit dem Vergleich ein und gibt am Ende die freie Wahl: flatex, Smartbroker+, Traders Place (GB1)", () => {
+  it("führt mit dem Vergleich ein und gibt am Ende die freie Wahl: S Broker, Smartbroker+, flatex wie im Depot-Vergleich (GB1, VG23)", () => {
     const { container } = zeige();
     expect(container.querySelector("[data-broker-versprechen] a")).toBeNull();
     const wahl = container.querySelector("[data-broker-wahl]")!;
     const karten = [...wahl.querySelectorAll("[data-broker-karte]")].map((k) => k.getAttribute("data-broker-karte"));
-    expect(karten).toEqual(["flatex", "smartbroker", "traders-place"]);
+    expect(karten).toEqual(["s-broker", "smartbroker", "flatex"]);
+    expect(wahl.querySelector('[data-broker-karte="s-broker"] a')!.getAttribute("href")).toBe("/out/s-broker?src=bvsbd");
     expect(wahl.querySelector('[data-broker-karte="flatex"] a')!.getAttribute("href")).toBe("/out/flatex?src=bvfx");
     expect(wahl.querySelector("[data-broker-weitere] a")!.getAttribute("href")).toBe("/out/scalable?src=bvsc");
   });
@@ -55,8 +59,27 @@ describe("Broker-Freebie: Seite und Messung", () => {
   it("zeigt die Order als Grundpreis ohne „ab“ und nennt den Kreditrahmen nur bei flatex", () => {
     const { container } = zeige();
     const zeile = [...container.querySelectorAll("tr")].find((t) => t.textContent?.startsWith("Order ab"))!;
-    expect([...zeile.querySelectorAll("td")].map((t) => t.textContent)).toEqual(["5,90 €", "1 €", "0,95 €"]);
+    expect([...zeile.querySelectorAll("td")].map((t) => t.textContent)).toEqual(["0,95 €", "1 €", "5,90 €"]);
     expect(container.querySelector("[data-broker-regeln]")!.textContent).toMatch(/flatex lehnst du den Kreditrahmen ab/);
+  });
+
+  it("zeigt dieselben drei Anbieter in derselben Reihenfolge wie der Depot-Vergleich, S Broker zuerst, und verlinkt direkt auf /vergleich/depot (VG23)", () => {
+    const { container } = zeige();
+    const plaetze = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] })
+      .passt.filter((t) => !t.kredit && t.anbieter.link)
+      .slice(0, 3);
+    const kopf = [...container.querySelectorAll("[data-broker-tabelle] thead th")].slice(1).map((t) => t.textContent ?? "");
+    expect(kopf).toHaveLength(3);
+    plaetze.forEach((t, i) => {
+      expect(kopf[i]).toContain(t.anbieter.name);
+      expect(kopf[i]).toContain(`Nr. ${i + 1}`);
+    });
+    expect(plaetze[0].anbieter.name).toBe("S Broker");
+    const karten = [...container.querySelectorAll("[data-broker-karte]")].map((k) => k.getAttribute("data-broker-karte"));
+    expect(karten).toEqual(plaetze.map((t) => t.anbieter.link!.replace("/out/", "")));
+    const ganz = container.querySelector("[data-broker-ganzer-vergleich] a")!;
+    expect(ganz.getAttribute("href")).toBe("/vergleich/depot");
+    expect(/^\/(wissen|vergleich\/depot-)/.test(ganz.getAttribute("href")!)).toBe(false);
   });
 
   it("hat den Test für Unsichere ganz unten", () => {

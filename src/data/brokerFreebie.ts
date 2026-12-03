@@ -14,7 +14,11 @@
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { kostenKurz } from "@/data/kostenKurz";
 
-export type BrokerRolle = "start" | "profi" | "platz3" | "honorable";
+/**
+ * Art der Begründungszeile (Elias, GB2-06): `profi` flatex, `start` Smartbroker+, `honorable` Scalable, sonst `weitere`.
+ * Der Platz kommt nicht von hier, sondern aus dem Depot-Vergleich (`brokerSeitePlaetze.ts`).
+ */
+export type BrokerRolle = "start" | "profi" | "weitere" | "honorable";
 
 export type BrokerKarte = {
   /** `id` im Depot-Vergleich. */
@@ -43,17 +47,22 @@ export type BrokerKarte = {
 /** Kennungen der Stellen, höchstens zwölf Zeichen, klein (Scalable nimmt als SubID nichts anderes). */
 export const BROKER_SRC = {
   smartbroker: "bvsb",
+  sBroker: "bvsbd",
   flatex: "bvfx",
   tradersPlace: "bvtp",
   scalable: "bvsc",
   vergleich: "bvalle",
 } as const;
 
-/** Die Reihenfolge der Seite: zwei Nummer 1 (Start, Profis), Platz 3, dann Scalable als Honorable Mention. */
+/**
+ * Alle Broker, die die Seite kennt. Die Reihenfolge der Seite steht hier nicht: Platz 1 bis 3 liest `brokerSeitePlaetze.ts`
+ * aus dem Depot-Vergleich (VG23, Elias SEO99-17); Scalable bleibt Honorable Mention.
+ */
 const AUFBAU: { id: string; out: string; rolle: BrokerRolle; src: string }[] = [
+  { id: "s-broker-direkt-depot", out: "s-broker", rolle: "weitere", src: BROKER_SRC.sBroker },
   { id: "smartbroker-plus-depot", out: "smartbroker", rolle: "start", src: BROKER_SRC.smartbroker },
   { id: "flatex-depot", out: "flatex", rolle: "profi", src: BROKER_SRC.flatex },
-  { id: "traders-place-depot", out: "traders-place", rolle: "platz3", src: BROKER_SRC.tradersPlace },
+  { id: "traders-place-depot", out: "traders-place", rolle: "weitere", src: BROKER_SRC.tradersPlace },
   { id: "scalable-capital-free-broker", out: "scalable", rolle: "honorable", src: BROKER_SRC.scalable },
 ];
 
@@ -80,7 +89,8 @@ const werteVon = (id: string) => {
 const sparplanAb = (id: string, sparrate: string) =>
   id === "flatex-depot" ? eur(FLATEX_SPARPLAN.wert) : eur(sparrate.match(/^([\d.,]+\s?€)/)?.[1] ?? "");
 
-export const BROKER_KARTEN: BrokerKarte[] = AUFBAU.map(({ id, out, rolle, src }) => {
+/** Eine Karte aus dem Depot-Vergleich; auch für einen Anbieter, der erst nach diesem Stand auf Platz 1 bis 3 rückt. */
+export const baueBrokerKarte = (id: string, out: string, rolle: BrokerRolle, src: string): BrokerKarte => {
   const { a, w } = werteVon(id);
   const text = (k: string) => String(w[k] ?? "");
   return {
@@ -100,10 +110,11 @@ export const BROKER_KARTEN: BrokerKarte[] = AUFBAU.map(({ id, out, rolle, src })
     zinsfrei: w.zinsfreiAbStart === "gut",
     kreditAutomatisch: w.kreditAbStart === "teils",
   };
-});
+};
 
-export const BROKER_TOP3 = BROKER_KARTEN.slice(0, 3);
-export const BROKER_HONORABLE = BROKER_KARTEN[3];
+export const BROKER_KARTEN: BrokerKarte[] = AUFBAU.map(({ id, out, rolle, src }) => baueBrokerKarte(id, out, rolle, src));
+
+export const BROKER_HONORABLE = BROKER_KARTEN.find((k) => k.rolle === "honorable")!;
 
 /** Link wie im Aktien-Freebie: Partnerweg des Vergleichs plus Kennung der Stelle. */
 export const brokerLink = (out: string, src: string) => `/out/${out}?src=${src}`;

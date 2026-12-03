@@ -1,11 +1,13 @@
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
 import { MatchUnten } from "@/components/CheckEinstieg";
 import { DEPOTS_GETESTET } from "@/data/halalFinanzCheckKern";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import { ANBIETER_LOGOS } from "@/data/anbieterLogos";
 import eliasAutor from "@/assets/elias-autor.webp";
-import { BROKER_HONORABLE, BROKER_SRC, BROKER_TOP3, brokerLink, type BrokerKarte } from "@/data/brokerFreebie";
+import { BROKER_HONORABLE, BROKER_SRC, brokerLink, type BrokerKarte } from "@/data/brokerFreebie";
+import { BROKER_PLAETZE, DEPOT_VERGLEICH_PFAD } from "@/data/brokerSeitePlaetze";
 import { ereignis } from "@/lib/messung";
 import { FLATEX_RISIKO, FLATEX_VERWAHR } from "@/data/flatexHinweise";
 import { useEffect, useRef } from "react";
@@ -15,14 +17,15 @@ import { useEffect, useRef } from "react";
  * GB1 (Elias 20.11.2026, Vault raw/2026-11-20-elias-gb1-girokonto-broker-freebie-reihenfolge-codex-psychologie.md):
  * Versprechen aus dem Video zuerst („über 30 Broker verglichen … meine Top 3“), dann ein sauberer Vergleich, „am Ende, hey,
  * hier hast du die freie Wahl“, ganz unten der Test für Unsichere. Ersetzt für diese Seite RN16-42 (nur der Check-Kasten,
- * keine Anbieter-Knöpfe). Reihenfolge nach Codex-Gutachten (Vault data/conversion/gb1-codex-gutachten.md); „Kosten pro
+ * keine Anbieter-Knöpfe). Aufbau nach Codex-Gutachten (Vault data/conversion/gb1-codex-gutachten.md); seit VG23 (Elias SEO99-17,
+ * 02.12.2026) stehen Platz 1 bis 3 in der Reihenfolge des Depot-Vergleichs (`brokerSeitePlaetze.ts`), nicht mehr von Hand. „Kosten pro
  * Order“ fehlt mit Absicht (Regelbuch freebies-und-guides Nie, 07.11.). Zahlen und Belege: `src/data/brokerFreebie.ts`.
  */
 
-const [start, profi, platz3] = BROKER_TOP3;
-/** flatex zuerst (Nummer 1 für Profis, BT2), dann Smartbroker+, dann Traders Place: in Tabelle und Wahl dieselbe Reihenfolge. */
-const DREI = [profi, start, platz3];
-const ROLLE: Record<string, string> = { profi: "Nr. 1 Profis", start: "Nr. 1 Start", platz3: "Nr. 3" };
+/** Platz 1 bis 3 wie im Depot-Vergleich (VG23, `brokerSeitePlaetze.ts`): in Tabelle und Wahl dieselbe Reihenfolge. */
+const DREI = BROKER_PLAETZE;
+const PLATZ = (i: number) => `Nr. ${i + 1}`;
+const NAMEN = DREI.map((k) => k.name).join(", ").replace(/, ([^,]*)$/, " und $1");
 
 /** „12 von 12“ + „7 von 7“ + „3 von 3“ = „22 von 22“: Summe der Halal-Anlagen aus den Tabellenwerten, nichts von Hand. */
 const summe = (k: BrokerKarte) => {
@@ -76,7 +79,7 @@ const BrokerVergleich = () => {
         noindex
         noindexFolgen
         title="Meine Top 3 Halal Broker im Vergleich | finanzmuslim"
-        description="Aus über 30 Brokern verglichen: flatex, Smartbroker+ und Traders Place mit Islamic ETFs, Gold, Sukuk und Kosten. Dazu Scalable Capital als Honorable Mention."
+        description={`Aus über 30 Brokern verglichen: ${NAMEN} mit Islamic ETFs, Gold, Sukuk und Kosten. Dazu Scalable Capital als Honorable Mention.`}
         path="/vorlagen/broker-vergleich"
         brotkrumen={[{ name: "Top 3 Halal Broker", path: "/vorlagen/broker-vergleich" }]}
       />
@@ -107,8 +110,8 @@ const BrokerVergleich = () => {
                     <th scope="col" className="w-[28%] px-2 py-3"><span className="sr-only">Merkmal</span></th>
                     {DREI.map((k, i) => (
                       <th key={k.id} scope="col" className="px-1 pb-3 pt-2 text-center align-top">
-                        <span className={`mb-2 flex min-h-[36px] items-center justify-center rounded px-1.5 py-0.5 text-[12px] font-bold leading-tight ${i < 2 ? "bg-primary text-primary-foreground" : "bg-accent text-primary"}`}>
-                          {ROLLE[k.rolle]}
+                        <span className={`mb-2 flex min-h-[36px] items-center justify-center rounded px-1.5 py-0.5 text-[12px] font-bold leading-tight ${i < 1 ? "bg-primary text-primary-foreground" : "bg-accent text-primary"}`}>
+                          {PLATZ(i)}
                         </span>
                         <span className="mx-auto flex w-fit flex-col items-center gap-1.5">
                           <AnbieterLogo name={k.name} domain={k.domain} rand />
@@ -153,11 +156,11 @@ const BrokerVergleich = () => {
             <p className="mt-1 text-[15px] leading-snug text-foreground">Werbung: Über meine Links bekomme ich eine Provision, für dich kostet es nichts extra.</p>
             <ul className="mt-4 grid gap-4">
               {DREI.map((k, i) => (
-                <li key={k.id} className={`rounded-xl bg-card p-4 ${i < 2 ? "border-2 border-primary" : "border border-border"}`} data-broker-karte={k.out}>
+                <li key={k.id} className={`rounded-xl bg-card p-4 ${i < 1 ? "border-2 border-primary" : "border border-border"}`} data-broker-karte={k.out}>
                   <div className="flex items-center gap-3">
                     <AnbieterLogo name={k.name} domain={k.domain} gross />
                     {!ANBIETER_LOGOS[k.domain] && <p className="text-[20px] font-extrabold leading-tight text-foreground">{k.name}</p>}
-                    <span className="ml-auto text-[13px] font-bold text-primary">{ROLLE[k.rolle]}</span>
+                    <span className="ml-auto text-[13px] font-bold text-primary">{PLATZ(i)}</span>
                   </div>
                   <p className="mt-2 text-[16px] leading-snug text-foreground">{grund(k)}</p>
                   <a href={brokerLink(k.out, k.src)} rel="sponsored noopener" onClick={() => klick(k)} className="btn-spark mt-3 w-full">
@@ -179,6 +182,11 @@ const BrokerVergleich = () => {
               >
                 {BROKER_HONORABLE.name}*
               </a>
+            </p>
+            <p className="mt-2 text-[16px] leading-snug text-foreground" data-broker-ganzer-vergleich>
+              <Link to={DEPOT_VERGLEICH_PFAD} className="font-bold text-primary hover:underline">
+                Zum ganzen Depot-Vergleich
+              </Link>
             </p>
           </section>
 

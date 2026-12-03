@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { BROKER_HONORABLE, BROKER_KARTEN, BROKER_SRC, BROKER_TOP3, FLATEX_SPARPLAN, brokerLink } from "./brokerFreebie";
+import { BROKER_HONORABLE, BROKER_KARTEN, BROKER_SRC, FLATEX_SPARPLAN, brokerLink } from "./brokerFreebie";
+import { BROKER_PLAETZE, DEPOT_VERGLEICH_PFAD } from "./brokerSeitePlaetze";
+import { TOP3 } from "./depotTop3";
 import { depotAnzeige } from "./vergleichAnzeige";
 import { DEPOT_FINANZ_MAX, brokerVergleich } from "./brokerVergleich";
 import { werteAus } from "@/lib/vergleichAssistent";
@@ -13,20 +15,33 @@ const roh = (id: string) => brokerVergleich.find((a) => a.id === id)!;
 const rang = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] }).passt;
 
 describe("Broker-Freebie /vorlagen/broker-vergleich (BT1, 13.11.2026)", () => {
-  it("zeigt als Top 3 die ersten drei Depots mit Partnerweg in der Rangfolge: Smartbroker+, flatex, Traders Place", () => {
-    // Elias (13.11.): „Top 3 aus Smart Broker, Flatex und … Traders Place“; Rangfolge Depot 08.11.: zwei Nummer 1, dahinter Traders Place.
-    // Bleibt der Test rot, hat sich die Rangfolge geändert: dann Reihenfolge der Seite mit Elias klären.
-    // BT2 (13.11.): live auf main steht noch die alte Depot-Rangfolge (Traders Place, Smartbroker+, Scalable); die neue Rangfolge
-    // liegt im Sammelzweig. Die Seite zeigt Elias' eigene Top 3 aus dem Diktat, darum prüft der Test hier die feste Auswahl.
+  it("zeigt als Top 3 die ersten drei Depots mit Partnerweg in der Rangfolge des Depot-Vergleichs: S Broker, Smartbroker+, flatex (VG23)", () => {
+    // Elias (SEO99-17, 02.12.): „Die Top 3 soll an die neuen Vergleich angeglichen werden. Ja, soll sie.“ S Broker ist im Depot-Vergleich Platz 1.
+    // Die Seite liest die Plätze aus derselben Quelle wie der Vergleich; der Test hält die Gleichheit mit der Rangfolge fest.
     expect(rang.length).toBeGreaterThan(0);
-    expect(BROKER_TOP3.map((k) => k.id)).toEqual(["smartbroker-plus-depot", "flatex-depot", "traders-place-depot"]);
+    const ersteDrei = rang.filter((t) => !t.kredit && t.anbieter.link).slice(0, 3);
+    expect(BROKER_PLAETZE.map((k) => k.id)).toEqual(ersteDrei.map((t) => t.anbieter.id));
+    expect(BROKER_PLAETZE.map((k) => k.id)).toEqual(TOP3.map((t) => t.id));
+    expect(BROKER_PLAETZE.map((k) => k.id)).toEqual(["s-broker-direkt-depot", "smartbroker-plus-depot", "flatex-depot"]);
+    expect(rang.filter((t) => t.anbieter.link)[0].anbieter.id).toBe("s-broker-direkt-depot");
   });
 
-  it("führt Scalable Capital als vierten, Honorable Mention", () => {
-    expect(BROKER_KARTEN).toHaveLength(4);
+  it("jede der drei Karten hat eine eigene Kennung und denselben Partnerweg wie der Depot-Vergleich; Scalable steht nicht darunter", () => {
+    expect(new Set(BROKER_PLAETZE.map((k) => k.src)).size).toBe(3);
+    expect(BROKER_PLAETZE.map((k) => k.src)).not.toContain(BROKER_SRC.vergleich);
+    for (const k of BROKER_PLAETZE) expect(vergleich(k.id).link, k.id).toBe(`/out/${k.out}`);
+    expect(BROKER_PLAETZE.map((k) => k.id)).not.toContain(BROKER_HONORABLE.id);
+    expect(DEPOT_VERGLEICH_PFAD).toBe("/vergleich/depot");
+  });
+
+  it("alle drei Plätze sind ohne Zinsen ab Start belegt (die Seite sagt: Alle drei zahlen keine Zinsen auf dein Guthaben)", () => {
+    for (const k of BROKER_PLAETZE) expect(k.zinsfrei, k.id).toBe(true);
+  });
+
+  it("führt Scalable Capital als Honorable Mention", () => {
+    expect(BROKER_KARTEN).toHaveLength(5);
     expect(BROKER_HONORABLE.id).toBe("scalable-capital-free-broker");
     expect(BROKER_HONORABLE.rolle).toBe("honorable");
-    expect(BROKER_TOP3.map((k) => k.rolle)).toEqual(["start", "profi", "platz3"]);
   });
 
   it("führt jeden Broker über einen aktiven Partnerlink des Vergleichs", () => {

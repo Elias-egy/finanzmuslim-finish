@@ -156,6 +156,7 @@ export const VALID_SRC = [
   "nr1noris2nd",
   // BT1: Broker-Freebie /vorlagen/broker-vergleich, je Stelle (src/data/brokerFreebie.ts BROKER_SRC).
   "bvsb",
+  "bvsbd",
   "bvfx",
   "bvtp",
   "bvsc",
