@@ -47,7 +47,7 @@ const Newsletter = () => (
     />
     <div className="container py-12 md:py-16">
       <header className="mx-auto max-w-[700px] text-center">
-        <p className="text-[13px] font-bold uppercase tracking-wide text-violet">Newsletter</p>
+        <p className="text-[13px] font-bold uppercase tracking-wide text-akzent">Newsletter</p>
         <h1 className="mt-2 text-3xl font-bold leading-tight text-foreground md:text-4xl">
           Die Halal-News
         </h1>

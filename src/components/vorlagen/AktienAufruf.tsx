@@ -122,7 +122,7 @@ const AktienAufruf = ({ link, fassung = "a" }: Props) => (
               <AnbieterLogo name={d.name} domain={d.domain} rand />
               <div className="min-w-0">
                 <p className="text-[20px] font-extrabold leading-tight text-foreground">{d.name}</p>
-                <span className="mt-1 inline-block rounded bg-violet/10 px-2.5 py-0.5 text-[13px] font-bold text-violet">
+                <span className="mt-1 inline-block rounded bg-akzent-soft px-2.5 py-0.5 text-[13px] font-bold text-akzent">
                   {d.etikett}
                 </span>
               </div>

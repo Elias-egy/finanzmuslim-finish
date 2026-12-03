@@ -145,7 +145,7 @@ const NewsletterAusgabe = () => {
       <article className="container py-12 md:py-16">
         <Anmeldeschirm />
         <header id="ausgabe" className="mx-auto mt-10 max-w-[700px] scroll-mt-24">
-          <p className="text-[13px] font-bold uppercase tracking-wide text-violet">Halal-News Nr. {ausgabe.nr}</p>
+          <p className="text-[13px] font-bold uppercase tracking-wide text-akzent">Halal-News Nr. {ausgabe.nr}</p>
           <h1 className="mt-2 text-3xl font-bold leading-tight text-foreground md:text-4xl">{ausgabe.titel}</h1>
           <p className="mt-3 text-[14px] text-muted-foreground">
             {datumLang(ausgabe.datum)} · {ausgabe.lesezeitMin} Minuten Lesezeit

@@ -25,8 +25,10 @@ export type KartenStil = {
   spalte: string;
 };
 
+/* Variante „Creme“: die Karte liegt auf dem cremefarbenen Grund. Der Hauch Blau wird auf Weiß gemischt statt durchscheinend
+   gelegt, sonst schimmert die Creme durch und die Karte ist nicht mehr weiß (Vorgabe SEO102: Vergleichszeilen bleiben weiß). */
 export const STIL_BLAU: KartenStil = {
-  karte: "border-primary/30 bg-primary/[0.04] dark:border-primary/40 dark:bg-primary/[0.08]",
+  karte: "border-primary/30 bg-[color-mix(in_srgb,hsl(var(--primary))_4%,hsl(var(--card)))] dark:border-primary/40 dark:bg-primary/[0.08]",
   reiter: "border-primary/30 bg-primary/10 text-primary dark:border-primary/40 dark:bg-primary/20",
   trenner: "border-primary/30 dark:border-primary/40",
   spalte: "bg-primary/[0.04] dark:bg-primary/[0.08]",

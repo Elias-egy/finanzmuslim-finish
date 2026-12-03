@@ -115,7 +115,7 @@ export const SiteHeader = () => {
 
   return (
     <>
-      {/* Hinweisstreifen: violett, eine Zeile, kompakt. Genau wie vorher.
+      {/* Hinweisstreifen: Gold (Variante „Creme“, war violett), eine Zeile, kompakt. Genau wie vorher.
           Einzige Änderung gegenüber früher: er klebt nicht mehr oben, sondern
           scrollt mit weg. Sonst frisst er auf dem Handy dauerhaft Platz. */}
       {/* RN5: Phase 1 ohne OS, der Streifen kommt erst mit Phase 2 (src/config/phase.ts). */}
@@ -123,7 +123,7 @@ export const SiteHeader = () => {
         /* VS5-06: der Streifen wirbt für das Halal-Investment-OS, „Neu“ runder („oben in lila, auch werbung für dein halal investment“) */
         <a
           href="/investment-os/"
-          className="flex items-center justify-center gap-2 bg-violet dark:bg-[#5340CF] dark:text-white px-4 py-1.5 text-center text-[15px] font-medium leading-[22px] text-violet-foreground transition-colors hover:bg-violet/90 dark:hover:bg-[#5340CF]/90 sm:text-[16px]"
+          className="flex items-center justify-center gap-2 bg-akzent px-4 py-1.5 text-center text-[15px] font-medium leading-[22px] text-akzent-foreground transition-colors hover:bg-akzent-hover sm:text-[16px]"
         >
           <span className="badge-new-inverted shrink-0 !rounded-full !px-2.5">Neu</span>
           {/* Am Handy eine Zeile, sonst schiebt der Streifen die zweite Reihe der Vergleiche
@@ -142,7 +142,7 @@ export const SiteHeader = () => {
           auf einmal komplett anders. Ich würde es in einer anderen Farbe machen“): Leiste ganz oben auf jeder Seite mit Kopf, Maße
           und Aufbau 1:1 von acquisition.com (volle Breite, Innenabstand oben und unten 19,5 bis 22 px, Text ab Tablet 18 px, Handy
           14 px, erster Teil fett, weiße runde Pille mit schwarzer fetter Schrift 13 px, weißer Pfeil 32 x 16, alles mittig in einer
-          Zeile, Abstand 10 px). Farbe: das kräftige Violett der Palette (--violet, wie die frühere Leiste „wie live“) mit weißer
+          Zeile, Abstand 10 px). Farbe: Variante „Creme“ Gold (--akzent, war das kräftige Violett --violet) mit dunkler
           Schrift; der Kopf darunter ist Signalblau, so hebt sich die Leiste ab. Sie scrollt mit weg. Auf /guide selbst entfällt sie.
           Sie ersetzt die lila Halal-Anlagen-Leiste der Startseite (RN19-04); die Datenbank bleibt im Menü. */}
       {/* SEO85 (Elias SEO84-03: „mein Halal Starter Guide ist da kostenlos holen, macht in den Blogs keinen Sinn, weil es zu viel
@@ -152,7 +152,7 @@ export const SiteHeader = () => {
       {pathname !== "/guide" && !beitragsKopf && !VERGLEICH_PFAD.test(pathname) && (
         <Link
           to="/guide"
-          className="flex items-center justify-center gap-2.5 bg-violet px-4 py-3 text-center text-[14px] leading-snug text-violet-foreground transition-colors hover:bg-violet/90 md:py-[21px] md:text-[18px]"
+          className="flex items-center justify-center gap-2.5 bg-akzent px-4 py-3 text-center text-[14px] leading-snug text-akzent-foreground transition-colors hover:bg-akzent-hover md:py-[21px] md:text-[18px]"
         >
           <span className="shrink-0 rounded-full bg-white px-2.5 py-[3px] text-[13px] font-extrabold uppercase leading-none text-black">
             Neu

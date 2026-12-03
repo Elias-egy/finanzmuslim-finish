@@ -419,12 +419,12 @@ const HinweisBlock = ({
               <span className="font-semibold">{h.titel}:</span> {h.text}
             </p>
           );
-        /* Ein Tarif ist ein Vorteil: freundliches Fragezeichen in Violett. Gelb mit „!“ bleibt für Warnungen. */
+        /* Ein Tarif ist ein Vorteil: freundliches Fragezeichen, Variante „Creme“ in Blau (war Violett; Gold wäre neben dem Gelb der Warnung nicht zu unterscheiden). Gelb mit „!“ bleibt für Warnungen. */
         const vorteil = istVorteil(h);
         const ton = vorteil
           ? hell
-            ? "border-violet bg-violet/15"
-            : "border-violet/40 bg-violet/5"
+            ? "border-primary bg-primary/10"
+            : "border-primary/40 bg-primary/5"
           : hell
             ? "border-amber-500 bg-amber-100 dark:bg-amber-950/50"
             : "border-amber-500/60 bg-amber-50 dark:bg-amber-950/30";
@@ -435,7 +435,7 @@ const HinweisBlock = ({
             className={`rounded-md border-2 px-3 py-2 text-[14px] leading-[21px] text-foreground transition-colors duration-700 motion-reduce:transition-none lg:text-[15px] lg:leading-[23px] ${ton}`}
           >
             <span
-              className={`mr-1.5 inline-flex h-[18px] w-[18px] items-center justify-center rounded-full align-text-bottom text-[12px] font-bold leading-none text-white dark:text-[#0B0D12] ${vorteil ? "bg-violet" : "bg-amber-500"}`}
+              className={`mr-1.5 inline-flex h-[18px] w-[18px] items-center justify-center rounded-full align-text-bottom text-[12px] font-bold leading-none text-white dark:text-[#0B0D12] ${vorteil ? "bg-primary dark:bg-[hsl(var(--primary-text))]" : "bg-amber-500"}`}
               aria-hidden
             >
               {vorteil ? "?" : "!"}

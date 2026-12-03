@@ -331,7 +331,7 @@ export const VergleichsTabelle = ({
                   {/* PH5-01: Der Hinweis zu Prämie und Kredit (norisbank, flatex) steht am Laptop nur in den Produktdetails. */}
                   {s.tarif && (
                     /* Nur die Marke: Der Satz dazu steht im Dialog, sonst wächst die Zeile aller Spalten mit. */
-                    <span className="rounded bg-violet/10 px-2 py-0.5 text-[11px] font-semibold text-violet">
+                    <span className="rounded bg-akzent-soft px-2 py-0.5 text-[11px] font-semibold text-akzent">
                       {s.tarif.marke}
                     </span>
                   )}

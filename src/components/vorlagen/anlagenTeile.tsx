@@ -20,7 +20,7 @@ export const artFarbe = (k: Kategorie) =>
       : k === "silber"
         ? "hsl(var(--asset-silber))"
         : k === "krypto"
-          ? "hsl(var(--violet))"
+          ? "hsl(247 84% 66%)" /* Datenfarbe Krypto, bleibt Lila: --violet ist in der Variante „Creme“ Gold wie --asset-gold */
           : "hsl(var(--primary))";
 
 /** Kopf einer Anlage: Logo, Name mit Link zur Detailseite, ISIN und Prüfstelle, Entwicklung über ein Jahr. */

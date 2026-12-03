@@ -77,7 +77,7 @@ const kanaele = [
 ];
 
 export const SiteFooter = () => (
-  <footer className="bg-card border-t border-border">
+  <footer className="bg-background border-t border-border">
     <div className="container py-10 lg:py-14">
       {/* Social-Kasten oben, wie bei Finanzfluss: eine Flaeche, eine Reihe Symbole. */}
       <div className="rounded-lg border border-border bg-card px-5 py-5">
@@ -90,7 +90,7 @@ export const SiteFooter = () => (
               target="_blank"
               rel="noopener noreferrer"
               aria-label={name}
-              className="inline-flex h-12 w-12 items-center justify-center rounded-lg transition-colors hover:bg-card"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-lg transition-colors hover:bg-muted"
             >
               <Logo />
             </a>

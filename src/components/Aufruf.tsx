@@ -28,10 +28,10 @@ const Aufruf = ({
   const innen = (
     <span
       className={cn(
-        "flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[16px] font-semibold transition-colors",
+        "flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[16px] font-bold transition-colors",
         art === "haupt"
           ? "bg-primary text-white group-hover:bg-[#1f6bff]"
-          : "border border-border bg-background text-foreground group-hover:border-foreground",
+          : "border border-border bg-card text-foreground group-hover:border-foreground",
         gross && "md:min-h-[52px] md:px-8 md:text-[17px]",
       )}
     >
