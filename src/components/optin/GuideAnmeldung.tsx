@@ -44,7 +44,7 @@ const EINWAENDE = [
 const GuideAnmeldung = ({ titelAls: Titel = "h1", eager = true, voll = false }: { titelAls?: "h1" | "h2"; eager?: boolean; voll?: boolean }) => (
   <section className="container pb-10 pt-4 max-lg:[.einwilligung-offen_&]:pb-[380px] md:pb-16 md:pt-10">
     <div className="mx-auto flex max-w-[560px] flex-col items-center text-center">
-      <span className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-[12px] font-bold uppercase tracking-wide text-primary-text sm:text-[13px]">
+      <span className="inline-flex items-center gap-2 rounded-full bg-[hsl(220_16%_96%)] px-4 py-1.5 text-[12px] font-bold uppercase tracking-wide text-primary-text sm:text-[13px]">
         <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden />
         Kostenloser Halal Starter Guide
       </span>

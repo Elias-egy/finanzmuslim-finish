@@ -262,12 +262,12 @@ const Index = () => {
                 // RN6: am Handy liegt der Knopf über dem unteren Rand des Fotos (das Foto läuft mit -mb-16 ins Polster);
                 // ohne z-10 malte das Foto über den Knopf („…tarten“, 390 px, 15.11.2026).
                 <div className="relative z-10 max-md:order-4 mt-4 flex flex-col items-start gap-2 md:mt-6 lg:mt-10">
-                  {/* VG23-02: derselbe Aufruf wie im Kopf und im Blog, „Finde dein Match“ (KOPF_AUFRUF in SiteHeader). */}
+                  {/* VG23-02: derselbe Aufruf wie im Kopf und im Blog, „Selbsttest“ (KOPF_AUFRUF in SiteHeader). */}
                   <Aufruf to="/check?quelle=homepage" gross className="block w-full whitespace-nowrap sm:inline-block sm:w-auto">
-                    Finde dein Match
+                    Selbsttest starten
                     <ArrowRight className="h-5 w-5" aria-hidden />
                   </Aufruf>
-                  <p className="text-[15px] font-medium text-muted-foreground max-sm:w-full max-sm:text-center">3 Fragen, 60 Sekunden, kostenlos</p>
+                  <p className="text-[15px] font-medium text-muted-foreground max-sm:w-full max-sm:text-center">Finde in 3 Fragen, was zu dir passt. 60 Sekunden, kostenlos.</p>
                 </div>
               )}
             </div>
@@ -374,9 +374,10 @@ const Index = () => {
 
       {/* 2 — Phase 1 (RN5, ohne OS): der Guide als Karte wie die Roadmap-Karte auf acquisition.com (AG4-06 und AG4-11, Elias 24.11.:
           „Einfach nur brand new oder ganz neu, die 3 und dann get my scaling roadmap, Titel, mehr nicht. Nicht … 1:1 so wie im Funnel.“):
-          graue Karte, Etikett „Ganz neu“, drei Guide-Seiten nebeneinander, Titel, ein Knopf zu /guide. Kein Formular, kein weiterer Text. */}
+          graue Karte, Etikett „Ganz neu“, drei Guide-Seiten nebeneinander, Titel, ein Knopf zu /guide. Kein Formular, kein weiterer Text.
+          VG23-07 (Elias 03.12.: „beim Halal-Guide das Grau doch besser … da kann das Creme raus“): fester kühler Grauton von vor VG23-02, nicht --muted. */}
       {!MIT_OS && (
-      <section className="relative overflow-hidden rounded-lg bg-muted px-5 pb-7 pt-16 text-center md:pb-12 md:pt-20">
+      <section className="relative overflow-hidden rounded-lg bg-[hsl(220_16%_96%)] px-5 pb-7 pt-16 text-center md:pb-12 md:pt-20">
         <span className="absolute right-0 top-0 rounded-bl-2xl bg-[#E0523F] px-5 py-2.5 text-[15px] font-extrabold uppercase italic tracking-wide text-white sm:text-[17px]">
           Ganz neu
         </span>

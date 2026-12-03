@@ -43,7 +43,10 @@ const Schlicht = ({
 export const Layout = ({ children }: { children: ReactNode }) => {
   useThema(); // hält die Klasse `dark` an <html> aktuell, auch auf Seiten ohne Kopf
   const { pathname } = useLocation();
-  if (pathname.startsWith("/gratis/")) return <Schlicht>{children}</Schlicht>;
+  // VG23-06 (Elias 03.12.2026, mit Bild der Acquisition-Roadmap-Seite): „deutlich weniger Ablenkung … alles, was Ablenkung
+  // machen kann … wo man das eingeben muss, am besten entfernen aus der Seite“. /guide läuft darum wie die Opt-in-Seiten:
+  // nur die Wortmarke oben, unten nur Impressum und Datenschutz, kein Menü, kein Aufruf-Knopf, kein großer Fuß.
+  if (pathname.startsWith("/gratis/") || pathname === "/guide") return <Schlicht>{children}</Schlicht>;
   if (pathname.startsWith("/danke/")) return <Schlicht eigenerKopf>{children}</Schlicht>;
   // RN5: der Halal-Finanz-Check läuft im Vollbild ohne Menü, kein Knopf führt aus dem Ablauf heraus.
   // RN7: Kopf, Fuß und Impressum-Links bringt die Seite selbst mit (Verkaufsseite wie bei Perspective), hier nur die weiße Fläche.
