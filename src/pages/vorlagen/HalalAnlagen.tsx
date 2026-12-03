@@ -40,7 +40,7 @@ const HalalAnlagen = () => (
       noindex
       /* SEO92, Plan Abschnitt 3.6: bei Google aus, aber die Links der Seite zählen weiter (noindex, follow). */
       noindexFolgen
-      brotkrumen={[{ name: "Vorlagen", path: "/vorlagen" }, { name: "Halal-Anlagen", path: "/vorlagen/halal-anlagen" }]}
+      brotkrumen={[{ name: "Halal-Anlagen", path: "/vorlagen/halal-anlagen" }]}
     />
     <VorlagenSeite
       kicker={v.kicker}

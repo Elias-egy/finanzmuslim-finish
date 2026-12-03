@@ -2,13 +2,15 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import HalalFinanzCheck from "@/pages/HalalFinanzCheck";
 import GeschaeftskontoCheck from "@/pages/GeschaeftskontoCheck";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { gMatch } from "@/data/geschaeftskontoCheck";
 
 /**
- * Geschäftskonto-Check (SEO89): der Chat startet ohne Verkaufsseite mit Frage 1, nach zwei oder drei Antworten kommt der Ladescreen,
- * dann das Match mit einem Knopf zum Anbieter. Auf der Geschäftskonto-Seite führt „Selbsttest starten“ hierher, sonst in den allgemeinen Check.
+ * Geschäftskonto-Runde im einen Selbsttest (VG24-02, vorher eigene Seite SEO89): Der Chat in /check geht nach der Antwort „Geschäftskonto“ weiter,
+ * nach zwei oder drei Antworten kommt der Ladescreen, dann das Ergebnis mit einem Knopf zum Anbieter. Die alte Adresse /check/geschaeftskonto
+ * leitet mit vorgewähltem Geschäftskonto in den Selbsttest weiter. Auf der Geschäftskonto-Seite führt „Selbsttest starten“ weiter dorthin.
  */
 const Ort = () => <output data-testid="ort">{useLocation().pathname + useLocation().search}</output>;
 
@@ -17,6 +19,7 @@ const zeige = (adresse: string) =>
     <HelmetProvider>
       <MemoryRouter initialEntries={[adresse]}>
         <Routes>
+          <Route path="/check" element={<HalalFinanzCheck />} />
           <Route path="/check/geschaeftskonto" element={<GeschaeftskontoCheck />} />
           <Route path="*" element={null} />
         </Routes>
@@ -32,6 +35,11 @@ const tippe = async (text: string) => {
   });
 };
 const frage = () => screen.getByRole("heading", { level: 1 }).textContent;
+const ladeFertig = async () => {
+  await act(async () => {
+    vi.advanceTimersByTime(10000);
+  });
+};
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -43,28 +51,36 @@ afterEach(() => {
   window.localStorage.clear();
 });
 
-describe("Geschäftskonto-Check", () => {
-  it("startet sofort mit der ersten Frage, ohne Verkaufsseite und ohne die Fragen des allgemeinen Checks", () => {
-    const { container } = zeige("/check/geschaeftskonto?quelle=kopf");
+describe("Geschäftskonto im einen Selbsttest", () => {
+  it("die erste Frage hat vier Antworten in der Reihenfolge Bankkonto, Depot, Geschäftskonto, unsicher; Geschäftskonto führt in die Runde", async () => {
+    const { container } = zeige("/check?schritt=fragen");
+    expect(frage()).toBe("Was suchst du gerade?");
+    expect([...container.querySelectorAll(".hc-wahlen .hc-wahl")].map((b) => b.textContent)).toEqual([
+      "Neues Bankkontoam beliebtesten",
+      "Depot zum Investieren",
+      "Geschäftskonto",
+      "Noch unsicher",
+    ]);
+    await tippe("Geschäftskonto");
     expect(frage()).toBe("Was für ein Geschäft hast du?");
     expect(container.textContent).toMatch(/Assalamu alaikum! Ich habe \d+ Geschäftskonten verglichen/);
-    expect(container.textContent).toMatch(/Hat \d+ Geschäftskonten verglichen/);
-    expect(container.textContent).not.toMatch(/Was suchst du gerade|Depot|Girokonto/);
     expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual(["Freiberufler", "Gewerbe", "GbR, UG oder GmbH", "Zurück"]);
+    // Die Striche zählen weiter: Frage 1 war „Was suchst du gerade?“, danach zwei oder drei Fragen der Runde.
+    expect(container.querySelectorAll(".hc-striche li")).toHaveLength(4);
+    expect(container.querySelectorAll(".hc-striche li[data-an]")).toHaveLength(2);
   });
 
-  it("drei Antworten, Ladescreen, dann das Match mit einem Knopf über /out und der Kennung des Einstiegs", async () => {
-    const { container } = zeige("/check/geschaeftskonto?quelle=kopf");
+  it("drei Antworten, Ladescreen, dann das Ergebnis mit zwei Knöpfen über /out und der Kennung der Herkunft", async () => {
+    const { container } = zeige("/check?quelle=kopf&schritt=fragen");
+    await tippe("Geschäftskonto");
     await tippe("Freiberufler");
     expect(frage()).toBe("Zahlst du Bargeld auf das Konto ein?");
     await tippe("Selten oder nie");
     expect(frage()).toBe("Was ist dir wichtiger?");
-    expect(container.querySelectorAll(".hc-striche li[data-an]")).toHaveLength(3);
+    expect(container.querySelectorAll(".hc-striche li[data-an]")).toHaveLength(4);
     await tippe("Unterkonten für die Steuer");
     expect(container.textContent).toContain("Dein passendes Geschäftskonto wird gesucht");
-    await act(async () => {
-      vi.advanceTimersByTime(10000);
-    });
+    await ladeFertig();
     const m = gMatch({ rechtsform: "freiberufler", bargeld: "nein", wichtig: "unterkonten" })!;
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(`Dein Ergebnis: ein kostenloses Geschäftskonto bei ${m.name}`);
     const knoepfe = [...container.querySelectorAll<HTMLAnchorElement>("a.hc-erg-btn")];
@@ -74,48 +90,62 @@ describe("Geschäftskonto-Check", () => {
     expect(container.textContent).not.toMatch(/Passt auch gut/);
   });
 
-  it("Herkunft Beitrag, Freebie und Stichwort: Kennung fgbl, fgfr, fgbu und das Etikett „passt zu deiner Anfrage“ am Ergebnis", async () => {
-    for (const [q, vorn] of [["blog", "fgbl"], ["freebie", "fgfr"], ["business", "fgbu"]] as const) {
-      const { container, unmount } = zeige(`/check/geschaeftskonto?quelle=${q}`);
-      await tippe("Gewerbe");
-      await tippe("Ja, regelmäßig");
-      await act(async () => {
-        vi.advanceTimersByTime(10000);
-      });
-      expect(container.querySelector(".hc-erg-anfrage")!.textContent).toBe("passt zu deiner Anfrage");
-      expect(container.querySelector("a.hc-erg-btn")!.getAttribute("href")).toMatch(new RegExp(`\\?src=${vorn}[a-z]{2}$`));
-      unmount();
-    }
-  });
-
-  it("ohne Herkunft steht am Ergebnis kein Etikett", async () => {
-    const { container } = zeige("/check/geschaeftskonto");
-    await tippe("Gewerbe");
+  it("ohne Herkunft (direkt gewählt) heißt die Kennung fghp und am Ergebnis steht kein Etikett", async () => {
+    const { container } = zeige("/check?schritt=fragen");
+    await tippe("Geschäftskonto");
+    await tippe("GbR, UG oder GmbH");
     await tippe("Ja, regelmäßig");
-    await act(async () => {
-      vi.advanceTimersByTime(10000);
-    });
+    await ladeFertig();
+    const m = gMatch({ rechtsform: "gesellschaft", bargeld: "ja" })!;
+    expect(container.querySelector("a.hc-erg-btn")!.getAttribute("href")).toMatch(new RegExp(`^${m.link}\\?src=fghp`));
     expect(container.querySelector(".hc-erg-anfrage")).toBeNull();
   });
 
-  it("„Ja, regelmäßig“ beim Bargeld führt nach zwei Fragen zum Ergebnis", async () => {
-    const { container } = zeige("/check/geschaeftskonto");
-    await tippe("GbR, UG oder GmbH");
-    await tippe("Ja, regelmäßig");
-    await act(async () => {
-      vi.advanceTimersByTime(10000);
-    });
-    const m = gMatch({ rechtsform: "gesellschaft", bargeld: "ja" })!;
-    expect(container.querySelector("a.hc-erg-btn")!.getAttribute("href")).toMatch(new RegExp(`^${m.link}\\?src=fghp`));
-  });
-
-  it("Zurück auf der ersten Frage führt auf den Geschäftskonto-Vergleich, nie in den allgemeinen Check", () => {
-    zeige("/check/geschaeftskonto?quelle=menue");
+  it("Zurück auf der ersten Frage der Runde führt zu „Was suchst du gerade?“, von dort weiter zum Bankkonto-Weg", async () => {
+    zeige("/check?schritt=fragen");
+    await tippe("Geschäftskonto");
     fireEvent.click(screen.getByText("Zurück").closest("button")!);
-    expect(screen.getByTestId("ort").textContent).toBe("/vergleich/geschaeftskonto");
+    expect(frage()).toBe("Was suchst du gerade?");
+    await tippe("Neues Bankkonto");
+    expect(frage()).toBe("Wie bezahlst du meistens?");
   });
 
-  it("setzt noindex", async () => {
+  it("Check neu starten am Ergebnis führt zur ersten Frage", async () => {
+    const { container } = zeige("/check?schritt=fragen");
+    await tippe("Geschäftskonto");
+    await tippe("Gewerbe");
+    await tippe("Ja, regelmäßig");
+    await ladeFertig();
+    fireEvent.click(container.querySelector(".hc-neu")!);
+    expect(frage()).toBe("Was suchst du gerade?");
+  });
+});
+
+describe("Alte Adresse /check/geschaeftskonto", () => {
+  it.each([
+    ["/check/geschaeftskonto?quelle=kopf", "/check?start=2&a1=geschaeft&quelle=kopf", "fgko"],
+    ["/check/geschaeftskonto?quelle=menue", "/check?start=2&a1=geschaeft&quelle=menue", "fgme"],
+    ["/check/geschaeftskonto?quelle=blog", "/check?start=2&a1=geschaeft&quelle=blog", "fgbl"],
+    ["/check/geschaeftskonto?quelle=freebie", "/check?start=2&a1=geschaeft&quelle=freebie", "fgfr"],
+    ["/check/geschaeftskonto?quelle=business", "/check?start=2&a1=geschaeft&quelle=business", "fgbu"],
+    ["/check/geschaeftskonto", "/check?start=2&a1=geschaeft", "fghp"],
+  ])("%s leitet nach %s, startet bei der Runde und behält die Kennung %s", async (von, nach, kennung) => {
+    const { container } = zeige(von);
+    await act(async () => {
+      vi.advanceTimersByTime(10);
+    });
+    expect(screen.getByTestId("ort").textContent).toBe(nach);
+    expect(frage()).toBe("Was für ein Geschäft hast du?");
+    await tippe("Gewerbe");
+    await tippe("Ja, regelmäßig");
+    await ladeFertig();
+    expect(container.querySelector("a.hc-erg-btn")!.getAttribute("href")).toMatch(new RegExp(`\\?src=${kennung}[a-z]{2}$`));
+    if (kennung !== "fghp" && kennung !== "fgko" && kennung !== "fgme") {
+      expect(container.querySelector(".hc-erg-anfrage")!.textContent).toBe("passt zu deiner Anfrage");
+    }
+  });
+
+  it("ist noindex wie der Selbsttest", async () => {
     zeige("/check/geschaeftskonto");
     await act(async () => {
       vi.advanceTimersByTime(10);

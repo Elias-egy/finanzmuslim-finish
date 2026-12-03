@@ -1,5 +1,6 @@
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { optinAdressen } from "@/data/optin";
+import { holAdressen } from "@/data/holSeiten";
 import { ALTE_GUIDE_SCHLUESSEL } from "@/data/alteGuideAdressen";
 import { partnerLinks } from "@/data/partnerLinks";
 import { START_LINKS } from "@/data/startLinks";
@@ -226,7 +227,7 @@ export const alleRouten = (): Route[] => [...festeRouten, ...landRouten(), ...an
  * Instagram, ManyChat und Mails. Vorgerendert mit „noindex, follow“, damit ihre Links auf Vergleiche und Beiträge weiter zählen.
  */
 export const FREEBIES_AUS: string[] = [
-  "/vorlagen",
+  // "/vorlagen" (die alte Übersicht) ist seit VG24-02 eine Weiterleitung auf die Startseite, siehe weiterleitungen.
   "/vorlagen/vertrags-ampel",
   "/vorlagen/rizq",
   "/vorlagen/baraka-blocker",
@@ -256,6 +257,8 @@ export const nichtIndexiert: string[] = [
   SUKUK_PFAD,
   // Opt-in-Seite (DM), Danke-Seite und volle Fassung je gesperrtem Freebie, siehe src/data/optin.ts
   ...optinAdressen(),
+  // VG24-02 (Elias 03.12.2026): Zwischenseite je Freebie für YouTube, nirgends verlinkt, siehe src/data/holSeiten.ts
+  ...holAdressen(),
   "/newsletter/archiv",
   // Halal Starter Guide (SEO92, Elias 30.11.2026 auf „Soll die Guide-Seite bei Google gefunden werden?“: „Nein, ich würde mal sagen
   // nicht.“): Anmeldeseite wie jedes Freebie bei Google aus, Leser kommen über Instagram, Mails und Startseite.
@@ -361,6 +364,10 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   // Kurze Adresse der Nummer 1 aus den Guide-PDFs: ohne eigene Datei antwortete der Hoster mit 404, nur das Skript der
   // Fehlerseite leitete weiter (Hermes ASSETS-URTEIL, CV15F 06.11.2026). Ziel beim Bau aus der Rangfolge.
   { von: "/depot-nummer-1", nach: depotNummerEinsZiel() },
+  // VG24-02 (Elias 03.12.2026: „Übersicht aller Freebies sieht nicht gut aus … Mach das mal komplett raus. Die Freebies sollen gar
+  // nicht auf meiner Webseite sein“): die alte Übersicht ist weg. Alte Mails („Alle Listen ansehen“) und Make (leeres Feld liste)
+  // zeigen noch auf /vorlagen, darum leitet die Adresse auf die Startseite statt 404.
+  { von: "/vorlagen", nach: "/" },
 ];
 
 export const bewusstDraussen: { pfad: string; grund: string }[] = [
@@ -382,6 +389,8 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/dein-gold/:schluessel", grund: "Gold-Plan nur ueber den Link aus dem Instagram-Chat, setzt noindex" },
   { pfad: "/dein-etf/:schluessel", grund: "ETF-Plan nur ueber den Link aus dem Instagram-Chat, setzt noindex" },
   { pfad: "/dein-sukuk/:schluessel", grund: "Sukuk-Plan nur ueber den Link aus dem Instagram-Chat, setzt noindex" },
+  { pfad: "/hol/:wort", grund: "Zwischenseite je Freebie für YouTube (VG24-02), nirgends verlinkt, setzt noindex" },
+  { pfad: "/vorlagen", grund: "Weiterleitung auf die Startseite (VG24-02), die alte Übersicht der Freebies ist weg" },
   { pfad: "/gratis/:freebie", grund: "Opt-in-Seite fuer die Instagram-DM, kein eigener Suchbegriff, setzt noindex" },
   { pfad: "/danke/:freebie", grund: "Danke-Seite nach der Anmeldung, setzt noindex" },
   { pfad: "/vorlagen/:slug/:schluessel", grund: "volle Fassung nur ueber den Link aus der Mail, setzt noindex" },
@@ -404,6 +413,8 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/vorlagen/halal-anlagen", grund: "Freebie-Liste nur für Instagram, nimmt der Datenbank /halal-anlagen die Suchen weg, setzt noindex (RN19)" },
   { pfad: BF_TEASER_PFAD, grund: "Freebie zum Video 26 boykottfreie Halal-Aktien, nur ueber den Link aus dem Video, setzt noindex (RN20)" },
   { pfad: BF_VOLL_PFAD, grund: "volle Liste des Freebies Halal und boykottfrei, geheimer Pfad, setzt noindex (RN20)" },
+  { pfad: "/blog/trade-republic-depotuebertrag", grund: "Wechsel-Anleitung im Entwurf, setzt noindex (SEO99)" },
+  { pfad: "/blog/baustein-probe", grund: "Probeseite der Blog-Bausteine, setzt noindex (SEO99)" },
   { pfad: "/check", grund: "Halal-Finanz-Check mit Verkaufsseite vor den Fragen (RN5, RN7), setzt noindex" },
   { pfad: GESCHAEFT_CHECK_PFAD, grund: "Geschäftskonto-Check, eigene Fragerunde nur für Geschäftskonten (SEO89), setzt noindex" },
   { pfad: "/vergleich/girokonto/studenten", grund: "Weiterleitung auf /vergleich/girokonto (VG8-02), ohne noindex" },

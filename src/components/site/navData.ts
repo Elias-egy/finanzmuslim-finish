@@ -65,8 +65,6 @@ export const navGroups: NavGroup[] = [
       {
         title: "Selbst prüfen",
         items: [
-          { label: "Ist diese Aktie halal?", to: "/vorlagen/aktien-check" },
-          { label: "Haram oder halal: 12 Verträge", to: "/vorlagen/vertrags-ampel" },
           { label: "Geprüfte Anlagen", to: "/halal-anlagen" },
         ],
       },

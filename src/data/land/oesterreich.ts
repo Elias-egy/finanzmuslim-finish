@@ -68,6 +68,13 @@ export const OESTERREICH: LandDaten = {
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Ein Ja steht nur mit Beleg des Anbieters. Fehlt der Beleg, steht Offen und wir fragen nach."}, {"titel": "Halal-Anlagen für Österreich", "text": "Kannst du dort die sechs Halal-ETFs und Fonds, den Sukuk-ETF und die acht Edelmetall-ETCs kaufen, die in Österreich zugelassen sind? Gezählt wird nur, was in Österreich zum Vertrieb zugelassen ist."}],
     reihenfolge: ["traders-place-depot-at", "smartbroker-plus-depot-at", "flatex-depot-at", "trade-republic-depot-at", "scalable-capital-depot-at", "trading-212-depot-at", "bitpanda-depot-at", "dkb-depot-at", "n26-depot-at", "dadat-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at", "erste-bank-selfinvest-depot-at"],
     anteilN: {"halalEtfsFonds": 6, "halalSukuk": 1, "halalEdelmetalle": 8},
+    /* VG24-02 (Elias 03.12.2026: „Österreich Depot … sieht ein bisschen vollgeklatscht aus … Vielleicht weil man keinen Filter hat“): ein Filter wie beim
+       Girokonto, nur mit Zeilen, die belegt in den Daten stehen. „Ohne Zinsen nutzbar“ ist kein Filter (Regelbuch, Nie: „Der Knopf ohne Zins nutzbar
+       macht keinen Sinn“). */
+    filter: [
+      { key: "kapest", label: "Steuereinfach (KESt wird abgeführt)", erlaubt: ["true"] },
+      { key: "etfSparplanKosten", label: "ETF-Sparplan kostenlos", erlaubt: ["0 €", "0€"] },
+    ],
     /* VG22 (SEO99, vg22/seo-vergleiche.md 4.3): Hauptwort mit Land vorn, Muslim-Zusatz hinten; „{anzahl}“ ist die Zahl der Länderliste. */
     seoTitel: "Depot Vergleich Österreich 2026 für Muslime | finanzmuslim",
     titel: "Depot Vergleich Österreich 2026",

@@ -40,13 +40,23 @@ const Schlicht = ({
   </div>
 );
 
+/**
+ * Freebie-Seiten (VG24-02, Elias 03.12.2026: „Auch dieses Creme auch weg … Das kann wieder vorbleiben. Vielleicht nur hin und wieder
+ * ein gelber Knopf rein anstatt ein blauer.“): dort gelten die Flächen und Linien von vorher, ohne den warmen Kasten des Blogs
+ * (`.freebie-weiss` in index.css). Der Gold-Akzent bleibt.
+ */
+export const istFreebieSeite = (pfad: string) =>
+  /^\/(vorlagen|dein-plan|dein-gold|dein-etf|dein-sukuk|deine-boykottliste|hol|gratis)\//.test(pfad);
+
 export const Layout = ({ children }: { children: ReactNode }) => {
   useThema(); // hält die Klasse `dark` an <html> aktuell, auch auf Seiten ohne Kopf
   const { pathname } = useLocation();
   // VG23-06 (Elias 03.12.2026, mit Bild der Acquisition-Roadmap-Seite): „deutlich weniger Ablenkung … alles, was Ablenkung
   // machen kann … wo man das eingeben muss, am besten entfernen aus der Seite“. /guide läuft darum wie die Opt-in-Seiten:
   // nur die Wortmarke oben, unten nur Impressum und Datenschutz, kein Menü, kein Aufruf-Knopf, kein großer Fuß.
-  if (pathname.startsWith("/gratis/") || pathname === "/guide") return <Schlicht>{children}</Schlicht>;
+  // VG24-02: die Zwischenseiten je Freebie (/hol/…) laufen wie /guide.
+  if (pathname.startsWith("/gratis/") || pathname.startsWith("/hol/") || pathname === "/guide")
+    return <Schlicht className={istFreebieSeite(pathname) ? "freebie-weiss" : ""}>{children}</Schlicht>;
   if (pathname.startsWith("/danke/")) return <Schlicht eigenerKopf>{children}</Schlicht>;
   // RN5: der Halal-Finanz-Check läuft im Vollbild ohne Menü, kein Knopf führt aus dem Ablauf heraus.
   // RN7: Kopf, Fuß und Impressum-Links bringt die Seite selbst mit (Verkaufsseite wie bei Perspective), hier nur die weiße Fläche.
@@ -64,7 +74,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SiteHeader />
-      <main className="flex-1">{children}</main>
+      <main className={istFreebieSeite(pathname) ? "freebie-weiss flex-1" : "flex-1"}>{children}</main>
       <SiteFooter />
     </div>
   );

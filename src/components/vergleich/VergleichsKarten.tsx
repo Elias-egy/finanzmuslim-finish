@@ -22,7 +22,7 @@ import { istMindestens } from "@/lib/platzAnsicht";
 import { platzTon } from "./VergleichsTabelle";
 import { WeitereTarife } from "./WeitereTarife";
 import { GiroInhalt, type GiroWerte } from "./GiroKarten";
-import { DepotInhalt, type DepotWerte } from "./DepotKarten";
+import { DepotInhalt, kachelnVon, type DepotStil, type DepotWerte } from "./DepotKarten";
 import { stilVon } from "./karteStil";
 
 /**
@@ -91,7 +91,8 @@ const Punkt = ({
 };
 
 /** Depot-Karte: dieselben Zellen wie die Tabelle, nichts neu gerechnet. Die Kosten pro Order in der Kurzform. */
-export const depotWerteVon = (spalte: VergleichsSpalte): DepotWerte => ({
+export const depotWerteVon = (spalte: VergleichsSpalte, depot?: DepotStil): DepotWerte => ({
+  kacheln: kachelnVon(depot)?.map((k) => ({ label: k.label, text: spalte.werte[k.key]?.kurz ?? spalte.werte[k.key]?.text })),
   zinsfrei: spalte.werte.zinsfreiAbStart?.status,
   halalEtfsFonds: spalte.werte.halalEtfsFonds?.text,
   halalSukuk: spalte.werte.halalSukuk?.text,
@@ -129,8 +130,8 @@ const Karte = ({
   platzZeilen?: VergleichsZeile[];
   /** Nur Girokonto: Kacheln statt Hakenliste, blaue und orange Karten (Elias PH2-01). `besonders` je Anbieter-ID. */
   giro?: { besonders: Record<string, string[]> };
-  /** Nur Depot: dieselben Karten mit vier Kacheln (Halal-ETFs, Sukuk, Depotgebühr, Kosten pro Order). */
-  depot?: boolean;
+  /** Nur Depot: dieselben Karten mit vier Kacheln (Halal-ETFs, Sukuk, Depotgebühr, Kosten pro Order); Edelmetalle mit eigenen Kacheln. */
+  depot?: DepotStil;
 }) => {
   const [offen, setOffen] = useState(false);
   const [platzOffen, setPlatzOffen] = useState(false);
@@ -228,7 +229,7 @@ const Karte = ({
         {giro ? (
           <GiroInhalt w={giroWerteVon(spalte)} besonders={giro.besonders[spalte.id]} />
         ) : depot ? (
-          <DepotInhalt w={depotWerteVon(spalte)} />
+          <DepotInhalt w={depotWerteVon(spalte, depot)} />
         ) : (
           <ul className="mt-3 space-y-1.5">
             {raster.map((z) => (
@@ -331,8 +332,8 @@ export const VergleichsKarten = ({
   platzZeilen?: VergleichsZeile[];
   /** Nur Girokonto, siehe `Karte`. */
   giro?: { besonders: Record<string, string[]> };
-  /** Nur Depot, siehe `Karte`. */
-  depot?: boolean;
+  /** Nur Depot (und Edelmetalle mit eigenen Kacheln), siehe `Karte`. */
+  depot?: DepotStil;
 }) => {
   const [sichtbar, setSichtbar] = useState(zuerst);
   const zeigen = spalten.slice(0, sichtbar);

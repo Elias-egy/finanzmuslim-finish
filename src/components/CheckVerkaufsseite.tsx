@@ -157,7 +157,7 @@ const CheckVerkaufsseite = ({ onStart, art }: { onStart: (stelle: string) => voi
               <div className="hc-knoepfe" data-enter="3">
                 {/* RN16 (Elias RN15-03: „was ist der Unterschied zwischen erst Bankkonten vergleichen und Match finden? Das verstehe ich auch
                     nicht“): beide Knöpfe starteten seit RN10-01 denselben Check, darum bleibt nur einer. */}
-                <button type="button" className="hc-btn hc-btn--gross" onClick={() => onStart("hero")}>
+                <button type="button" className="hc-btn hc-btn--gross hc-btn--gold" onClick={() => onStart("hero")}>
                   Selbsttest starten
                   <Pfeil />
                 </button>

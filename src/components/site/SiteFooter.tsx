@@ -38,7 +38,6 @@ const werkzeuge: NavEntry[] = [
   { label: "Vergleiche", to: "/vergleiche" },
   { label: "Dokumente", to: "/dokumente" },
   { label: "Halal Starter Guide", to: "/guide" },
-  { label: "Kostenlose Vorlagen", to: "/vorlagen" },
   { label: "Newsletter", to: "/newsletter" },
 ];
 

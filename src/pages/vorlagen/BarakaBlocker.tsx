@@ -16,7 +16,7 @@ const BarakaBlocker = () => (
       title="Zehn Dinge, die deiner Baraka im Weg stehen | finanzmuslim"
       description="Zehn belegte Rizq-Blocker aus Quran und Sunnah, mit Fundstelle und dem, was stattdessen geht. Nicht mehr bekommen, sondern weniger verlieren."
       path="/vorlagen/baraka-blocker"
-      brotkrumen={[{ name: "Vorlagen", path: "/vorlagen" }, { name: "Baraka-Blocker", path: "/vorlagen/baraka-blocker" }]}
+      brotkrumen={[{ name: "Baraka-Blocker", path: "/vorlagen/baraka-blocker" }]}
     />
     <VorlagenSeite
       kicker={v.kicker}

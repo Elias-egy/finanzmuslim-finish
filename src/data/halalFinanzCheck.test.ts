@@ -66,11 +66,15 @@ describe("Halal-Finanz-Check, zwei Arten auf einem Gerüst (RN8)", () => {
     expect(FRAGEN.ziel.warum).toBe(
       "Assalamu alaikum! Ich habe 35 Depots und 54 Girokonten selbst getestet, um Muslimen zu helfen, und will dir nur das zeigen, was wirklich zu dir passt.",
     );
-    expect(FRAGEN.ziel.optionen.map((o) => o.titel)).toEqual(["Neues Bankkonto", "Depot zum Investieren", "Noch unsicher"]);
+    expect(FRAGEN.ziel.optionen.map((o) => o.titel)).toEqual(["Neues Bankkonto", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
     expect(artVon({ ziel: "konto" })).toBe("konto");
     expect(artVon({ ziel: "unsicher" })).toBe("konto");
     expect(artVon({ ziel: "beides" })).toBe("konto");
     expect(artVon({ ziel: "invest" })).toBe("depot");
+    // VG24-02: Geschäftskonto hat keine Art des Checks, die Fragen stellt die Geschäftskonto-Runde.
+    expect(artVon({ ziel: "geschaeft" })).toBeUndefined();
+    expect(naechsteFrage({ ziel: "geschaeft" })).toBeNull();
+    expect(ergebnisAus({ ziel: "geschaeft" }, "homepage")).toBeNull();
     expect(naechsteFrage({ ziel: "unsicher" })).toBe("zahlung");
     expect(naechsteFrage({ ziel: "invest" })).toBe("hatDepot");
   });
@@ -162,11 +166,11 @@ describe("Halal-Finanz-Check, zwei Arten auf einem Gerüst (RN8)", () => {
     // RN16-08: Bankkonto bleibt überall grün „am beliebtesten“, aus den Anlagen-Listen kommt orange „passt zu deiner Liste“ an Depot dazu.
     const etiketten = (q: Parameters<typeof zielFrage>[0]) => zielFrage(q).optionen.map((o) => [o.wert, o.etikett ?? null, o.hinweis ?? null]);
     for (const q of ["homepage", "kopf", "menue", "quiz", "boykottliste"] as const) {
-      expect(etiketten(q), q).toEqual([["konto", "am beliebtesten", null], ["invest", null, null], ["unsicher", null, null]]);
+      expect(etiketten(q), q).toEqual([["konto", "am beliebtesten", null], ["invest", null, null], ["geschaeft", null, null], ["unsicher", null, null]]);
       expect(hinweisJeQuelle(q)).toBeUndefined();
     }
     for (const q of ["aktienliste", "halal-anlagen"] as const) {
-      expect(etiketten(q), q).toEqual([["konto", "am beliebtesten", null], ["invest", null, "passt zu deiner Liste"], ["unsicher", null, null]]);
+      expect(etiketten(q), q).toEqual([["konto", "am beliebtesten", null], ["invest", null, "passt zu deiner Liste"], ["geschaeft", null, null], ["unsicher", null, null]]);
       expect(hinweisJeQuelle(q)).toEqual({ ziel: "invest", etikett: "passt zu deiner Liste" });
     }
     // Sonst ist die Frage überall dieselbe: Titel, Blase, Antworten.
@@ -174,7 +178,7 @@ describe("Halal-Finanz-Check, zwei Arten auf einem Gerüst (RN8)", () => {
       const f = zielFrage(q);
       expect(f.titel).toBe("Was suchst du gerade?");
       expect(f.warum).toBe(FRAGEN.ziel.warum);
-      expect(f.optionen.map((o) => o.titel)).toEqual(["Neues Bankkonto", "Depot zum Investieren", "Noch unsicher"]);
+      expect(f.optionen.map((o) => o.titel)).toEqual(["Neues Bankkonto", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
       expect(frageFuer("ziel", {}, q)).toEqual(f);
     }
     // Alle anderen Fragen tragen nie ein Etikett, auch nicht je Quelle.
@@ -250,6 +254,7 @@ describe("Halal-Finanz-Check, zwei Arten auf einem Gerüst (RN8)", () => {
     expect(zielFrage("gold-plan").optionen.map((o) => [o.wert, o.etikett ?? null, o.hinweis ?? null])).toEqual([
       ["konto", ETIKETT, null],
       ["invest", null, "passt zu deinem Plan"],
+      ["geschaeft", null, null],
       ["unsicher", null, null],
     ]);
     // Unbekannte Werte laufen weiter als „homepage“.

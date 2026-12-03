@@ -22,7 +22,6 @@ const Top100HalalAktien = () => (
       description="Prüfe 100 bekannte Aktien auf halal, von Apple bis Nike. Mit Musaffa-Einzelprüfung vom 01.11.2026 und Fundstelle zu jedem Titel."
       path="/vorlagen/top-100-halal-aktien"
       brotkrumen={[
-        { name: "Vorlagen", path: "/vorlagen" },
         { name: "100 Halal-Aktien", path: "/vorlagen/top-100-halal-aktien" },
       ]}
     />

@@ -74,6 +74,11 @@ export type LandVergleich = {
   untertitel?: string;
   /** Kasten „Worauf wir achten“, wenn der deutsche Text im Land nicht stimmt. */
   kriterien?: Array<{ titel: string; text: string }>;
+  /**
+   * Eigener Filter des Landes statt des deutschen (VG24-02, Österreich Depot: Elias 03.12.2026 „sieht ein bisschen vollgeklatscht aus …
+   * Vielleicht weil man keinen Filter hat“). Nur Werte, die in den Daten belegt stehen; `erlaubt` wie im deutschen Filter.
+   */
+  filter?: Array<{ key: string; label: string; erlaubt?: string[] }>;
 };
 
 export type LandDaten = Record<LandSchluessel, LandVergleich>;

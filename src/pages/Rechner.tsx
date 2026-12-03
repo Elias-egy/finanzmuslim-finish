@@ -4,21 +4,21 @@ import type { LucideIcon } from "lucide-react";
 import Seo from "@/components/Seo";
 import rechnerRender from "@/assets/rechner-v2.webp";
 
-type Rechner = { name: string; icon: LucideIcon; to?: string; neu?: boolean };
+type Rechner = { name: string; icon: LucideIcon; to?: string };
 
-/** Acht Rechner, flache Reihe. */
+/** Acht Rechner, flache Reihe. Ohne Etikett „Neu“ (VG24-02, Elias 03.12.2026: „Dieses ist neu, weil Rechner, lass dieses Neue weg“). */
 export const rechnerListe: Rechner[] = [
-  { name: "Zakat-Rechner", icon: Calculator, to: "/zakat-rechner", neu: true },
-  { name: "Dividenden reinigen", icon: Sparkles, to: "/bereinigungsrechner", neu: true },
+  { name: "Zakat-Rechner", icon: Calculator, to: "/zakat-rechner" },
+  { name: "Dividenden reinigen", icon: Sparkles, to: "/bereinigungsrechner" },
   { name: "Renditerechner", icon: TrendingUp, to: "/renditerechner" },
-  { name: "Auswanderungsrechner", icon: Globe, to: "/auswanderungsrechner", neu: true },
-  { name: "Budgetrechner", icon: PiggyBank, to: "/budgetrechner", neu: true },
-  { name: "Kreditkostenrechner", icon: Percent, to: "/kreditkostenrechner", neu: true },
-  { name: "Sparzielrechner", icon: Target, to: "/sparzielrechner", neu: true },
-  { name: "Inflationsrechner", icon: TrendingDown, to: "/inflationsrechner", neu: true },
+  { name: "Auswanderungsrechner", icon: Globe, to: "/auswanderungsrechner" },
+  { name: "Budgetrechner", icon: PiggyBank, to: "/budgetrechner" },
+  { name: "Kreditkostenrechner", icon: Percent, to: "/kreditkostenrechner" },
+  { name: "Sparzielrechner", icon: Target, to: "/sparzielrechner" },
+  { name: "Inflationsrechner", icon: TrendingDown, to: "/inflationsrechner" },
 ];
 
-const Kachel = ({ name, icon: Icon, to, neu }: Rechner) => {
+const Kachel = ({ name, icon: Icon, to }: Rechner) => {
   const inhalt = (
     <>
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
@@ -26,7 +26,6 @@ const Kachel = ({ name, icon: Icon, to, neu }: Rechner) => {
       </span>
       <span className="flex min-w-0 flex-wrap items-center gap-2 text-[15px] font-bold text-foreground">
         {name}
-        {neu && <span className="etikett-rund">Neu</span>}
       </span>
     </>
   );

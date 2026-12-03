@@ -93,7 +93,7 @@ const ZakatAufAktienEtfKrypto = lazy(() => import("./pages/wissen/ZakatAufAktien
 const Out = lazy(() => import("./pages/Out.tsx"));
 const Weiter = lazy(() => import("./pages/Weiter.tsx"));
 const Deals = lazy(() => import("./pages/Deals.tsx"));
-const Vorlagen = lazy(() => import("./pages/Vorlagen.tsx"));
+const HolSeite = lazy(() => import("./pages/HolSeite.tsx"));
 // RN19 (19.11.2026): Sammelseite für Formulare, Check, Listen und Rechner (Elias RN18-20).
 const Dokumente = lazy(() => import("./pages/Dokumente.tsx"));
 const VorlageHalalAnlagen = lazy(() => import("./pages/vorlagen/HalalAnlagen.tsx"));
@@ -287,7 +287,8 @@ const App = () => (
             <Route path="/blog/trading-forex-cfd" element={<TradingForexCfd />} />
             <Route path="/blog/zakat-auf-aktien-etf-krypto" element={<ZakatAufAktienEtfKrypto />} />
             <Route path="/dokumente" element={<Dokumente />} />
-            <Route path="/vorlagen" element={<Vorlagen />} />
+            {/* VG24-02 (Elias 03.12.2026: „Übersicht aller Freebies … Mach das mal komplett raus.“): die alte Übersicht leitet auf die Startseite. */}
+            <Route path="/vorlagen" element={<AlteAdresse />} />
             <Route path="/vorlagen/halal-anlagen" element={<VorlageHalalAnlagen />} />
             <Route path="/vorlagen/vertrags-ampel" element={<VorlageVertragsAmpel />} />
             <Route path="/vorlagen/aktien-check" element={<VorlageAktienCheck />} />
@@ -303,6 +304,8 @@ const App = () => (
             <Route path="/vorlagen/geschaeftskonto-vergleich" element={<VorlageGeschaeftskontoVergleich />} />
             {/* Nicht verlinkt, noindex, nicht in der Sitemap: Opt-in, Danke, volle Fassung. */}
             <Route path="/vorlagen/:slug/:schluessel" element={<VorlageVoll />} />
+            {/* VG24-02: Zwischenseite je Freebie für YouTube, nirgends verlinkt, noindex (src/data/holSeiten.ts). */}
+            <Route path="/hol/:wort" element={<HolSeite />} />
             <Route path="/gratis/:freebie" element={<Gratis />} />
             <Route path="/danke/:freebie" element={<Danke />} />
             <Route path="/newsletter" element={<Newsletter />} />

@@ -36,7 +36,7 @@ const VertragsAmpel = () => (
       title="Welche Verträge sind halal? 12 Verträge im Check"
       description="Welche Verträge halal sind: zwölf Alltagsverträge mit klarer Farbe und der Bedingung dahinter. Kreditkarte, Versicherung, Ratenzahlung, Leasing, Depot."
       path="/vorlagen/vertrags-ampel"
-      brotkrumen={[{ name: "Vorlagen", path: "/vorlagen" }, { name: "Halal Vertrags-Check", path: "/vorlagen/vertrags-ampel" }]}
+      brotkrumen={[{ name: "Halal Vertrags-Check", path: "/vorlagen/vertrags-ampel" }]}
     />
     <VorlagenSeite
       kicker={v.kicker}

@@ -132,6 +132,19 @@
   font-weight: 600;
   box-shadow: none;
 }
+/* VG24-02 (Elias: „Vielleicht nur hin und wieder ein gelber Knopf rein anstatt ein blauer“): genau ein Knopf im Selbsttest ist gelb, der Start-Knopf
+   der Verkaufsseite, Gold wie der Knopf in der Kopfleiste (Token --akzent, Schrift dunkel). Alle anderen Knöpfe bleiben blau. */
+.hc-btn--gold {
+  background: hsl(var(--akzent));
+  border-color: hsl(var(--akzent));
+}
+.hc .hc-btn--gold {
+  color: hsl(var(--akzent-foreground));
+}
+.hc-btn--gold:hover {
+  background: hsl(var(--akzent-hover));
+  border-color: hsl(var(--akzent-hover));
+}
 .hc-btn--dunkel {
   background: var(--text);
   border-color: var(--text);

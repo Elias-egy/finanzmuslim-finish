@@ -14,7 +14,7 @@ const punkte = ["Kostenlos", "Link per Mail", "Abmelden mit einem Klick"];
 const Gratis = () => {
   const { freebie: id } = useParams();
   const freebie = optinFreebie(id);
-  if (!freebie) return <Navigate to="/vorlagen" replace />;
+  if (!freebie) return <Navigate to="/" replace />;
 
   return (
     <div className="container py-6 md:py-12">

@@ -29,7 +29,7 @@ const Rizq = () => (
       title="Dua für Rizq: 14 Bittgebete mit Quelle und Übersetzung"
       description="Finde das Dua für dein Anliegen: Arbeit, Schulden oder eine Entscheidung. Drei Bittgebete offen, alle 14 mit Arabisch und Fundstelle gegen deine E-Mail."
       path="/vorlagen/rizq"
-      brotkrumen={[{ name: "Vorlagen", path: "/vorlagen" }, { name: "Dua für jede Situation", path: "/vorlagen/rizq" }]}
+      brotkrumen={[{ name: "Dua für jede Situation", path: "/vorlagen/rizq" }]}
     />
     <VorlagenSeite
       kicker={v.kicker}

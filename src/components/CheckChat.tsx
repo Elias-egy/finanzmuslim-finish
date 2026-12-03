@@ -32,6 +32,7 @@ import { DEPOTS_GETESTET, KONTEN_GETESTET, type Frage } from "@/data/halalFinanz
 const ICONS: Record<string, LucideIcon> = {
   "ziel:konto": Wallet,
   "ziel:invest": TrendingUp,
+  "ziel:geschaeft": BriefcaseBusiness,
   "ziel:unsicher": MessageSquare,
   "zahlung:karte": CreditCard,
   "zahlung:karte-bar": Banknote,
@@ -47,7 +48,7 @@ const ICONS: Record<string, LucideIcon> = {
   "betrag:unter50": PiggyBank,
   "betrag:50bis200": Banknote,
   "betrag:ueber200": Gem,
-  // SEO89: Geschäftskonto-Check (/check/geschaeftskonto, geschaeftskontoCheck.ts), derselbe Chat mit eigenen Fragen.
+  // SEO89, seit VG24-02 Teil des einen Selbsttests: Geschäftskonto-Runde (CheckGeschaeftRunde.tsx, geschaeftskontoCheck.ts), derselbe Chat mit eigenen Fragen.
   "rechtsform:freiberufler": Laptop,
   "rechtsform:gewerbe": Store,
   "rechtsform:gesellschaft": Building2,

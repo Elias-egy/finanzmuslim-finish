@@ -164,8 +164,9 @@ export const artAus = (wert: string | null | undefined): Art | undefined => (wer
  * Bankkonto-Weg (der leichteste Schritt, KONTO bringt 57 % der Leser-Einnahmen), Depot in den Depot-Weg. „beides“ bleibt nur für
  * alte Adressen (?ziel=beides) und wird nicht mehr angeboten.
  */
-export type Ziel = "konto" | "invest" | "unsicher" | "beides";
-const ZIEL_ART: Record<Ziel, Art> = { konto: "konto", invest: "depot", unsicher: "konto", beides: "konto" };
+export type Ziel = "konto" | "invest" | "geschaeft" | "unsicher" | "beides";
+/** „Geschäftskonto“ hat keine Art des Checks: Es führt in die Geschäftskonto-Runde (src/components/CheckGeschaeftRunde.tsx). */
+const ZIEL_ART: Record<Exclude<Ziel, "geschaeft">, Art> = { konto: "konto", invest: "depot", unsicher: "konto", beides: "konto" };
 /** „Wie bezahlst du meistens?“: nur „bar“ führt zur BBBank (Filiale), alle anderen zur norisbank. */
 export type Zahlung = "karte" | "karte-bar" | "bar";
 /** „Hast du schon ein Depot?“ (RN10-07): „ja“ fragt danach „Wo hast du dein Depot?“, „nein“ führt gleich zu „Was ist dir wichtiger?“. */
@@ -229,6 +230,9 @@ export const FRAGEN: Record<FrageId, Frage> = {
     optionen: [
       { wert: "konto", titel: "Neues Bankkonto", etikett: ETIKETT },
       { wert: "invest", titel: "Depot zum Investieren" },
+      // VG24-02 (Elias: „du hast nur ein Selbsttest. Der sagt neues Bankkonto, Depot zum Investieren oder Geschäftskonto. Und dann kann noch
+      // unsicher raus“): ein Selbsttest für alles, Geschäftskonto führt im selben Chat in die Geschäftskonto-Runde.
+      { wert: "geschaeft", titel: "Geschäftskonto" },
       { wert: "unsicher", titel: "Noch unsicher" },
     ],
   },
@@ -377,7 +381,7 @@ export const frageFuer = (id: FrageId, a: Antworten, quelle: CheckQuelle = "home
 const mitBetrag = (fassung: Fassung) => fassung === "b";
 
 /** Die Art, die die Antworten bisher haben: aus der Adresse (?art=) oder aus der ersten Frage. */
-export const artVon = (a: Antworten): Art | undefined => a.art ?? (a.ziel ? ZIEL_ART[a.ziel] : undefined);
+export const artVon = (a: Antworten): Art | undefined => a.art ?? (a.ziel && a.ziel !== "geschaeft" ? ZIEL_ART[a.ziel] : undefined);
 
 /** Die erste Frage jedes Einstiegs ist „Was suchst du gerade?“ (RN10-07: überall dieselben Fragen); der Parameter bleibt für alte Aufrufer. */
 export const ersteFrage = (_art?: Art): FrageId => "ziel";
@@ -389,6 +393,8 @@ export const ersteFrage = (_art?: Art): FrageId => "ziel";
  * „Was suchst du gerade?“.
  */
 export const naechsteFrage = (a: Antworten, fassung: Fassung = "a", land: Land = "de"): FrageId | null => {
+  // Geschäftskonto: die Fragen stellt die Geschäftskonto-Runde (geschaeftskontoCheck.ts), nicht dieser Weg.
+  if (a.ziel === "geschaeft") return null;
   const art = artVon(a);
   if (!art) return "ziel";
   if (art === "konto") {

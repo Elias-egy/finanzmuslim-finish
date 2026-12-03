@@ -48,14 +48,22 @@ const gesendet = new Map<string, Promise<Anmeldung>>();
 const feld =
   "h-12 w-full rounded-lg border border-border bg-background px-4 text-[16px] text-foreground placeholder:text-muted-foreground/70 transition focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/15";
 
+/** Was die Karte vom Freebie braucht: die Opt-in-Freebies aus `optin.ts` und die Zwischenseiten aus `holSeiten.ts`. */
+export type KartenFreebie = Pick<OptinFreebie, "ueberschrift" | "nutzen" | "knopf"> & { id: string };
+
 type Props = {
-  freebie: OptinFreebie;
+  freebie: KartenFreebie;
   /** `seite`: eigene Opt-in-Seite mit Kopf und H1. `eingebettet`: an der Schnittkante einer Vorlage. */
   variante?: "seite" | "eingebettet";
   /** Ohne eigene Überschrift, wenn die Seite drumherum schon eine hat (z. B. /guide). */
   ohneUeberschrift?: boolean;
   /** Ein Satz direkt unter dem Knopf (z. B. „Ich schicke dir den Guide direkt zu.“). */
   knopfHinweis?: ReactNode;
+  /**
+   * Statt Klickfragen und Danke-Seite: was nach dem Speichern der Adresse passiert (Zwischenseiten /hol/<wort>, VG24-02: das
+   * Freebie öffnet sich sofort). Bekommt den Vornamen.
+   */
+  nachAbsenden?: (vorname: string) => void;
 };
 
 /**
@@ -75,7 +83,7 @@ type Props = {
  * Nach Vorname und Adresse geht es sofort auf /danke/guide; die Stufe wird nicht mehr gefragt (Make legt ohne Stufe
  * alle in „Einsteiger“, dort hängt die Mail mit dem einen Guide).
  */
-const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = false, knopfHinweis }: Props) => {
+const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = false, knopfHinweis, nachAbsenden }: Props) => {
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const [schritt, setSchritt] = useState<1 | 2 | 3>(1);
@@ -127,6 +135,10 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
       setAnmeldung(await laeuft);
       setGespeichert(adresse);
       setGemerkt(merken({ email: adresse, vorname, einwilligung: EINWILLIGUNG, freebie: freebie.id }));
+      if (nachAbsenden) {
+        nachAbsenden(vorname.trim());
+        return;
+      }
       if (freebie.id === "guide") {
         const state: DankeState = { vorname: vorname.trim() };
         navigate(`/danke/${freebie.id}`, { state });
@@ -161,6 +173,11 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
         }),
       );
       merken({ email: gemerkt.email, vorname: gemerkt.vorname, einwilligung: gemerkt.einwilligung, freebie: freebie.id });
+      if (nachAbsenden) {
+        setSendet(false);
+        nachAbsenden(gemerkt.vorname);
+        return;
+      }
       const state: DankeState = { vorname: gemerkt.vorname, stufe: gemerkt.stufe };
       navigate(`/danke/${freebie.id}`, { state });
     } catch {

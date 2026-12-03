@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, Search, ShieldCheck } from "lucide-react";
+import { ArrowRight, ChevronDown, Search, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import eliasAutor from "@/assets/elias-autor.webp";
 import Seo, { vergleichJsonLd } from "@/components/Seo";
@@ -22,6 +22,7 @@ import { VergleichsTabelle } from "./VergleichsTabelle";
 import { FilterLeiste } from "./FilterLeiste";
 import { WeitereVergleiche } from "./WeitereVergleiche";
 import { SEITE, VergleichsKarten } from "./VergleichsKarten";
+import type { DepotStil } from "./DepotKarten";
 import type { VergleichsZeile } from "./vergleichTypen";
 import {
   baueSpalten,
@@ -137,8 +138,10 @@ export type VergleichsSeiteProps = {
   /**
    * Nur Depot (Elias, 15.11.2026: „Mach das auch beim Depot-Vergleich“): dieselben Karten wie beim Girokonto mit vier Kacheln
    * (Halal-ETFs, Sukuk, Depotgebühr, Kosten pro Order), Platz 1 hellblau, Bonus hellorange, und am Laptop dieselben Spaltenköpfe.
+   * Mit `{ kacheln }` derselbe Aufbau (Kopf mit Kennzahlen, schmaler Kasten der Nummer 1, Karten) mit eigenen vier Kacheln: Edelmetalle
+   * (VG24-02, Elias 03.12.2026: „Warum sieht der Halal Gold kaufen Vergleich anders aus als die anderen? Das ist ein bisschen verwirrend.“).
    */
-  depot?: boolean;
+  depot?: DepotStil;
   /**
    * Die Tabelle am Laptop im Aufbau des Depot-Vergleichs (Elias VG21-03, 02.12.2026: „Warum hast du das hier, obwohl du es bei normalen
    * Depot-Vergleich nicht hast?“, Maß ist die Depot-Tabelle): keine grauen Gruppenzeilen, Zeilen Angebot, Bewertung, Kriterien, Pfeile am Rand,
@@ -206,7 +209,7 @@ export const VergleichsSeite = ({
   ohneNummerEins = false,
   sortiertNach: sortiertNachDe,
   giro,
-  depot,
+  depot: depotRoh,
   tabelleWieDepot = false,
   einPlatzJeHaus = false,
   quellenHinweis: quellenHinweisDe,
@@ -225,7 +228,7 @@ export const VergleichsSeite = ({
   einleitung: einleitungDe,
 }: VergleichsSeiteProps) => {
   const sortiertUnten = Boolean(giro && sortiertNachDe);
-  const stil = Boolean(giro || depot);
+  const stil = Boolean(giro || depotRoh);
   const [aktiv, setAktiv] = useState<string[]>([]);
 
   /* DACH1 (23.11.2026): Länderversionen. Die Adresse sagt das Land (`/at/…`, `/ch/…`), `pfad` bleibt die deutsche
@@ -243,7 +246,10 @@ export const VergleichsSeite = ({
     return <LandInVorbereitung land={land} pfad={pfad} brotkrumen={brotkrumen} titel={titel} />;
   }
   const zeilen = land === "de" ? zeilenDe : zeilenFuerLand(zeilenDe, land);
-  const filter = land === "de" ? filterDe : filterFuerLand(filterDe, land);
+  const filter = land === "de" ? filterDe : (eigeneListe?.filter ?? filterFuerLand(filterDe, land));
+  /* Eigene Kacheln (Edelmetalle) nur mit Zeilen, die es im Land gibt: Österreich hat keine Zeilen Gold und Silber. */
+  const depot: DepotStil | undefined =
+    depotRoh && typeof depotRoh === "object" ? { kacheln: depotRoh.kacheln.filter((k) => zeilen.some((z) => z.key === k.key)) } : depotRoh;
   /* DACH1 Prüfung 2 (S-7): Auf Länderseiten kein Weg zu deutschen Inhalten mit deutschen Steuer- oder Produktaussagen.
      Aus „Mehr dazu“ bleiben nur Vergleiche, die es im Land fertig gibt, mit der Adresse des Landes; Blog, Datenbank und
      Methodik (deutsche Zählung) fallen weg. */
@@ -262,6 +268,14 @@ export const VergleichsSeite = ({
   const seitenStand = !/^\d{2}\.\d{2}\.\d{4}$/.test(stand) || tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
   const datenStandSatz = stand !== seitenStand ? ` Anbieterdaten zuletzt geprüft am ${stand}.` : "";
   const quellenHinweis = land === "de" ? quellenHinweisDe : (eigeneListe?.quellenHinweis ?? "");
+  /* Langer Quellenhinweis (Österreich Depot, rund 1.000 Zeichen): erster Satzteil sichtbar, der Rest aufklappbar. */
+  const quellenKurz = (() => {
+    if (quellenHinweis.length <= 300) return null;
+    const schnitt = /[;.]\s/.exec(quellenHinweis);
+    if (!schnitt) return null;
+    const rest = quellenHinweis.slice(schnitt.index + 2).trim();
+    return { kopf: `${quellenHinweis.slice(0, schnitt.index)}.`, rest: rest.charAt(0).toUpperCase() + rest.slice(1) };
+  })();
   const ansichtAlle = land === "de" ? ansichtAlleDe : undefined;
   /* Der freie Abschnitt unter der Tabelle ist deutscher Text (Edelmetalle: Händler in Deutschland, deutsches Steuerrecht). */
   const zusatz = land === "de" ? zusatzDe : undefined;
@@ -709,9 +723,25 @@ export const VergleichsSeite = ({
           </>
         )}
 
-        <p className={`${BREIT} mt-6 text-[13px] text-muted-foreground`}>
-          {quellenHinweis}
-        </p>
+        {quellenKurz ? (
+          /* VG24-02 (Elias 03.12.2026 zum Österreich-Depot: „Diese Details könnten trotzdem relevant sein … lass es einfach mal drin … mach dir mal
+             Gedanken, wie du es baust, damit es auch ästhetisch aussieht“): ein langer Quellenhinweis steht in einer ruhigen Zeile wie in Deutschland,
+             der Rest klappt unter „Alle Quellen“ auf. Der Text bleibt im Quelltext (`details`), nichts fällt weg. */
+          <details className={`${BREIT} group mt-6 text-[13px] text-muted-foreground`}>
+            <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              {quellenKurz.kopf}{" "}
+              <span className="inline-flex items-center gap-0.5 font-semibold text-primary hover:underline">
+                Alle Quellen
+                <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" aria-hidden />
+              </span>
+            </summary>
+            <p className="mt-1.5 leading-relaxed">{quellenKurz.rest}</p>
+          </details>
+        ) : (
+          <p className={`${BREIT} mt-6 text-[13px] text-muted-foreground`}>
+            {quellenHinweis}
+          </p>
+        )}
         {/* Depot-Vergleich (flatex, financeAds 30.11.2026): Hinweise mindestens so groß wie der Text darum (16 px, Textfarbe). */}
         <p className={`${BREIT} mt-2 ${depot ? "text-[16px] leading-snug text-foreground" : "text-[13px] text-muted-foreground"}`}>
           * Mit Stern markierte Links sind Werbe- oder Affiliate-Links. Wenn du

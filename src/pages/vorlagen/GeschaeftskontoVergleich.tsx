@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useRef, type ReactNode } from "react";
 import Seo from "@/components/Seo";
@@ -22,18 +22,29 @@ import { ereignis } from "@/lib/messung";
 const PLATZ = (i: number) => `Nr. ${i + 1}`;
 const DREI = GESCHAEFT_PLAETZE;
 
-const Ja = () => <Check className="mx-auto h-5 w-5 text-gain" strokeWidth={3} aria-label="ja" />;
+/** Wert einer Zeile des Geschäftskonto-Vergleichs, wortgleich aus den Daten (`geschaeftskontoVergleich.ts`, Quelle je Wert dort). */
+const w = (a: RohAnbieter, k: string) => String(a.werte[k] ?? "").trim();
 
-/** Ein Halal-Merkmal aus den Daten: „gut“ ist ein Haken, alles andere steht als Wort (die Seite zeigt nur Konten, bei denen alle drei grün sind). */
-const merkmal = (k: string) => (a: RohAnbieter): ReactNode =>
-  a.werte[k] === "gut" ? <Ja /> : a.werte[k] === "unbekannt" ? "Offen" : "Nein";
-
+/**
+ * VG24-02 (Elias 03.12.2026: „Und bei Accountable und so viel zu wenig Details … zu wenig Vergleichsoptionen … meine Top 3. So bleibt
+ * ein Depot ohne Zinsen … ist relativ clean. Ist relativ gut. Aber … diese Geschäftskonten muss dann auch so angepasst werden“):
+ * sechs Zeilen wie im Broker-Freebie (`BrokerVergleich.tsx`), erst die Kosten, dann was du bekommst. Jede Zelle ist ein Wert aus dem
+ * Vergleich, nur kürzer gesetzt („Unbegrenzt kostenlos“ unter „Kostenlose Buchungen“ als „Unbegrenzt“, bei der Karte nur der Preis).
+ * Die drei Halal-Merkmale sind bei allen drei grün (nur solche Konten nimmt `GESCHAEFT_PLAETZE`); sie stehen darum einmal im Satz
+ * über der Tabelle statt dreimal als Haken, wie „Alle drei zahlen keine Zinsen“ beim Broker.
+ */
 const ZEILEN: [string, (a: RohAnbieter) => ReactNode][] = [
-  ["Ohne Guthabenzins", merkmal("zinsfreiAbStart")],
-  ["Kein Dispo ab Start", merkmal("keinDispoAbStart")],
-  ["Karte ohne Kredit", merkmal("karteOhneKredit")],
-  ["Kontoführung im Monat", (a) => String(a.werte.kontofuehrung ?? "")],
+  ["Kontoführung im Monat", (a) => w(a, "kontofuehrung")],
+  ["Kostenlose Buchungen", (a) => (w(a, "buchungen") === "Unbegrenzt kostenlos" ? "Unbegrenzt" : w(a, "buchungen"))],
+  // „Mastercard, 0 €“: die Marke steht beim Logo des Hauses, hier nur der Preis im Monat.
+  ["Debitkarte im Monat", (a) => w(a, "debitkarte").replace(/^[^,]*,\s*/, "")],
+  ["Bargeld abheben", (a) => w(a, "abheben")],
+  ["Unterkonten", (a) => w(a, "unterkonten")],
+  ["Für wen", (a) => w(a, "fuerWen")],
 ];
+
+/** Lange Werte (die Rechtsformen) dürfen umbrechen, kurze bleiben auf einer Zeile. */
+const kurz = (v: ReactNode) => typeof v === "string" && v.length <= 8;
 
 const klick = (a: RohAnbieter) =>
   ereignis("partner_klick", { anbieter: partnerVon(a), knopf: gkSrc(a), weg: "out", von: "geschaeftskonto-vergleich" });
@@ -80,7 +91,9 @@ const GeschaeftskontoVergleich = () => {
             <h1 className="mt-5 text-[32px] font-extrabold leading-[1.1] tracking-tight text-foreground md:text-[40px]">
               Das sind meine Top 3 Geschäftskonten
             </h1>
-            <p className="mt-3 text-[18px] leading-snug text-foreground">Alle drei zahlen keine Zinsen auf dein Guthaben.</p>
+            <p className="mt-3 text-[18px] leading-snug text-foreground">
+              Alle drei zahlen keine Zinsen auf dein Guthaben, geben dir ab Start keinen Dispo und eine Karte ohne Kredit.
+            </p>
           </header>
 
           {/* 2. Der Vergleich */}
@@ -89,7 +102,7 @@ const GeschaeftskontoVergleich = () => {
               <table className="w-full min-w-[340px] border-collapse">
                 <thead>
                   <tr className="border-b border-border">
-                    <th scope="col" className="w-[28%] px-2 py-3"><span className="sr-only">Merkmal</span></th>
+                    <th scope="col" className="w-[26%] px-2 py-3"><span className="sr-only">Merkmal</span></th>
                     {DREI.map((a, i) => (
                       <th key={a.id} scope="col" className="px-1 pb-3 pt-2 text-center align-top">
                         <span className={`mb-2 flex min-h-[36px] items-center justify-center rounded px-1.5 py-0.5 text-[12px] font-bold leading-tight ${i < 1 ? "bg-primary text-primary-foreground" : "bg-accent text-primary"}`}>
@@ -109,7 +122,10 @@ const GeschaeftskontoVergleich = () => {
                     <tr key={titel}>
                       <th scope="row" className="px-2 py-3 text-left text-[14px] font-semibold leading-tight text-foreground">{titel}</th>
                       {DREI.map((a) => (
-                        <td key={a.id} className={`whitespace-nowrap px-1.5 py-3 text-center align-middle text-[15px] leading-tight text-foreground ${z === 3 ? "font-extrabold" : ""}`}>
+                        <td
+                          key={a.id}
+                          className={`px-1.5 py-3 text-center align-middle leading-tight text-foreground ${kurz(wert(a)) ? "whitespace-nowrap text-[15px]" : "text-[12.5px]"} ${z === 0 ? "font-extrabold" : ""}`}
+                        >
                           {wert(a)}
                         </td>
                       ))}

@@ -742,13 +742,13 @@ export const outLink = (quelle: CheckQuelle, anbieter: Anbieter, fassung: Fassun
   `/out/${anbieter.out}?src=${checkSrc(quelle, anbieter, fassung, zusatz)}`;
 
 export const ergebnisAus = (a: Antworten, quelle: CheckQuelle, fassung: Fassung = "a"): Ergebnis | null => {
-  if (naechsteFrage(a, fassung) !== null) return null;
+  if (a.ziel === "geschaeft" || naechsteFrage(a, fassung) !== null) return null;
   return artVon(a) === "konto" ? kontoErgebnis(a, quelle, fassung) : depotErgebnis(a, quelle, fassung);
 };
 /** „Deine Antworten“ im Depot-Ergebnis: je gegebene Antwort ein kurzes Häkchen. */
 export const antwortZeilen = (a: Antworten): string[] => {
   const z: string[] = [];
-  if (a.ziel) z.push({ konto: "Neues Bankkonto", invest: "Depot zum Investieren", unsicher: "Noch unsicher", beides: "Konto und Depot" }[a.ziel]);
+  if (a.ziel) z.push({ konto: "Neues Bankkonto", invest: "Depot zum Investieren", geschaeft: "Geschäftskonto", unsicher: "Noch unsicher", beides: "Konto und Depot" }[a.ziel]);
   if (a.zahlung) z.push({ karte: "Fast nur mit Karte", "karte-bar": "Karte und Bargeld", bar: "Viel Bargeld" }[a.zahlung]);
   if (a.hatDepot) z.push(a.hatDepot === "ja" ? "Schon ein Depot" : "Noch kein Depot");
   if (a.depotHeute) z.push(`Depot bei ${a.depotHeute.name}`);
@@ -776,7 +776,7 @@ export const checkLink = (quelle: CheckQuelle) => `/check?quelle=${quelle}`;
  */
 export const checkEinstiegLink = (quelle: CheckQuelle, wert: string): string => `/check?quelle=${quelle}&start=2&a1=${wert}`;
 
-const ZIEL_WERTE = ["konto", "invest", "unsicher", "beides"] as const;
+const ZIEL_WERTE = ["konto", "invest", "geschaeft", "unsicher", "beides"] as const;
 const ZAHLUNG_WERTE = ["karte", "karte-bar", "bar"] as const;
 
 /**

@@ -59,7 +59,7 @@ const categories = [
   { label: "Krypto", icon: Bitcoin, to: "/vergleich/krypto", handy: "max-md:hidden" },
 ];
 
-/** Acht Rechner, jeder mit eigener Seite. */
+/** Acht Rechner, jeder mit eigener Seite. Kein Etikett „Neu“ (VG24-02, Elias 03.12.2026: „Sakat Rechner neu … dieses Neu kann weg“). */
 const calculators = [
   { title: "Zakat-Rechner", to: "/zakat-rechner", icon: Calculator },
   { title: "Renditerechner", to: "/renditerechner", icon: TrendingUp },
@@ -75,11 +75,15 @@ const calculators = [
  * Bereich „Blog“ der Startseite (VG23-08, Elias 03.12.2026: „Die Blogbeiträge auf der Hauptseite … müssen auch ein neues
  * Design haben. Die ist Investieren, Liste, Datenbank. Da machen wir einfach unsere besten Blogs hin“). Statt Freebie-Listen und
  * Datenbank stehen hier die Beiträge nah an den Vergleichen: Halal ETFs und Depot, Girokonto, Gold, Aktien. Titel, Satz und
- * Adresse kommen aus dem Register (`wissenBeitraege`), damit nichts doppelt gepflegt wird. „Neu“ nur an frisch erschienenen.
+ * Adresse kommen aus dem Register (`wissenBeitraege`), damit nichts doppelt gepflegt wird.
+ * VG24-02 (Elias 03.12.2026: „Da dieses Neue kannst du machen bei denen die am beliebtesten sein könnten. KT Bank und vielleicht
+ * sowas wie Trade Republic alternativ meinetwegen. Und das sind die vorderen.“): der KT-Bank-Beitrag (Bestes Bankkonto für
+ * Muslime) und Trade Republic Alternative ganz vorn und nur sie mit „Neu“, alle anderen ohne.
  */
 const BESTE_BEITRAEGE = [
-  "halal-etfs",
+  "bestes-bankkonto-fuer-muslime",
   "trade-republic-alternative",
+  "halal-etfs",
   "scalable-capital-vs-trade-republic",
   "girokonto-ohne-zinsen",
   "halal-gold-kaufen",
@@ -87,7 +91,7 @@ const BESTE_BEITRAEGE = [
   "ist-bitcoin-halal",
   "halal-kredit-ohne-zinsen",
 ];
-const NEU = new Set(["trade-republic-alternative", "scalable-capital-vs-trade-republic", "ist-bitcoin-halal"]);
+const NEU = new Set(["bestes-bankkonto-fuer-muslime", "trade-republic-alternative"]);
 const wissenKarten: WissenKarte[] = [
   ...BESTE_BEITRAEGE.flatMap((slug) => {
     const b = beitragBySlug(slug);
@@ -449,7 +453,6 @@ const Index = () => {
                 titel={title}
                 to={to}
                 icon={Icon}
-                etikett={title === "Zakat-Rechner" ? <span className="etikett-rund">Neu</span> : undefined}
               />
             ))}
           </div>

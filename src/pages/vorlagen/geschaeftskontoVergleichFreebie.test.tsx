@@ -51,23 +51,37 @@ describe("Geschäftskonto-Freebie /vorlagen/geschaeftskonto-vergleich", () => {
     expect(GESCHAEFT_PLAETZE[0].id).toBe(geschaeftsReihe.find((a) => a.link)!.id);
   });
 
-  it("zeigt die Merkmale der Seite „Geschäftskonto halal“ und die Kontoführung aus den Daten", () => {
+  it("zeigt sechs Merkmale wie das Broker-Freebie, jeden Wert aus den Daten des Vergleichs (VG24-02)", () => {
     const { container } = zeige();
     const zeilen = [...container.querySelectorAll("[data-gk-tabelle] tbody tr")];
     expect(zeilen.map((z) => z.querySelector("th")!.textContent)).toEqual([
-      "Ohne Guthabenzins",
-      "Kein Dispo ab Start",
-      "Karte ohne Kredit",
       "Kontoführung im Monat",
+      "Kostenlose Buchungen",
+      "Debitkarte im Monat",
+      "Bargeld abheben",
+      "Unterkonten",
+      "Für wen",
     ]);
-    const fuehrung = [...zeilen[3].querySelectorAll("td")].map((t) => t.textContent);
-    expect(fuehrung).toEqual(GESCHAEFT_PLAETZE.map((a) => String(a.werte.kontofuehrung)));
+    const zelle = (z: number) => [...zeilen[z].querySelectorAll("td")].map((t) => t.textContent);
+    const roh = (k: string) => GESCHAEFT_PLAETZE.map((a) => String(a.werte[k]));
+    expect(zelle(0)).toEqual(roh("kontofuehrung"));
+    zelle(1).forEach((v, i) => expect(roh("buchungen")[i]).toContain(v!));
+    zelle(2).forEach((v, i) => expect(roh("debitkarte")[i].endsWith(v!), v!).toBe(true));
+    expect(zelle(3)).toEqual(roh("abheben"));
+    expect(zelle(4)).toEqual(roh("unterkonten"));
+    expect(zelle(5)).toEqual(roh("fuerWen"));
+    // Die drei Halal-Merkmale stehen einmal im Satz über der Tabelle; das gilt nur, weil alle drei Konten dort grün sind.
     for (const a of GESCHAEFT_PLAETZE) {
       expect(a.werte.zinsfreiAbStart, a.id).toBe("gut");
       expect(a.werte.keinDispoAbStart, a.id).toBe("gut");
       expect(a.werte.karteOhneKredit, a.id).toBe("gut");
     }
-    for (const z of zeilen.slice(0, 3)) expect(z.querySelectorAll('td [aria-label="ja"]')).toHaveLength(3);
+    expect(container.querySelector("[data-gk-versprechen]")!.textContent).toMatch(/keine Zinsen.*keinen Dispo.*Karte ohne Kredit/);
+  });
+
+  it("zeigt nie das Wort Match", () => {
+    const { container } = zeige();
+    expect(container.textContent).not.toMatch(/match/i);
   });
 
   it("führt jeden Knopf über den aktiven Partnerlink des Vergleichs mit eigener gk-Kennung", () => {

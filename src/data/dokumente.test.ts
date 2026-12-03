@@ -97,12 +97,12 @@ describe("Dokumente: interne Adressen", () => {
     expect(adressen).toEqual(["/check?quelle=quiz"]);
   });
 
-  it("jedes Freebie aus vorlagen.ts steht auf der Seite", () => {
+  // VG24-02 (Elias 03.12.: „Die Freebies sollen gar nicht auf meiner Webseite sein“): kein Freebie mehr auf /dokumente.
+  it("kein Freebie aus vorlagen.ts steht auf der Seite", () => {
     const aufSeite = new Set(intern.map((i) => i.pfad));
     for (const v of vorlagen) {
-      expect(aufSeite.has(`/vorlagen/${v.slug}`), v.slug).toBe(true);
+      expect(aufSeite.has(`/vorlagen/${v.slug}`), v.slug).toBe(false);
     }
-    expect(FREEBIE_REIHENFOLGE.length).toBe(vorlagen.length);
   });
 
   it("jeder Rechner aus den Routen steht auf der Seite", () => {

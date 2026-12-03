@@ -162,7 +162,7 @@ const Danke = () => {
   const { freebie: id } = useParams();
   const { state } = useLocation() as { state: DankeState | null };
   const freebie = optinFreebie(id);
-  if (!freebie) return <Navigate to="/vorlagen" replace />;
+  if (!freebie) return <Navigate to="/" replace />;
   // AG4-08: der Guide hat seine eigene Glückwunsch-Seite (components/optin/DankeGuide.tsx), ein Schritt: der Match-Test.
   if (freebie.id === "guide") return <DankeGuide vorname={state?.vorname} />;
 

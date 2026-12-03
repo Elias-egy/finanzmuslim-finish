@@ -331,7 +331,7 @@ const freebieKarten: DokKarte[] = FREEBIE_REIHENFOLGE.map((slug) => {
 
 const listen: DokGruppe = {
   id: "listen",
-  titel: "Listen und Freebies",
+  titel: "Listen und Guide",
   bloecke: [
     {
       id: "listen-alle",
@@ -351,14 +351,7 @@ const listen: DokGruppe = {
           ziel: { art: "intern", pfad: "/guide" },
           gegenEmail: true,
         },
-        ...freebieKarten,
-        {
-          id: "girokonto-bonus",
-          titel: "Girokonto ohne Zinsen mit Bonus",
-          satz: "Drei Girokonten ohne Zinsen im Vergleich, dazu die Startprämie der BBBank.",
-          knopf: "Ansehen",
-          ziel: { art: "intern", pfad: "/vorlagen/girokonto-bonus" },
-        },
+        // VG24-02 (Elias 03.12.: „Die Freebies sollen gar nicht auf meiner Webseite sein“): keine Freebie-Karten mehr hier.
       ],
     },
   ],

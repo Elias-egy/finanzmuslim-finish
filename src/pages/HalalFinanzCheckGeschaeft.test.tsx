@@ -3,11 +3,12 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import HalalFinanzCheck from "@/pages/HalalFinanzCheck";
-import GeschaeftskontoCheck from "@/pages/GeschaeftskontoCheck";
 
 /**
- * VG23-09 (Elias 03.12.2026: „die Kennung muss wissen, wenn die Leute aus dem Geschäftskonto-Blog kommen oder aus dem Freebie“):
- * Der allgemeine Check (/check) schickt Geschäftskonto-Herkunft gleich in die Geschäftskonto-Runde, alle anderen Herkünfte bleiben im Check.
+ * VG23-09 und VG24-02 (Elias 03.12.2026: „die Kennung muss wissen, wenn die Leute aus dem Geschäftskonto-Blog kommen oder aus dem Freebie“;
+ * „du hast nur ein Selbsttest … Weil dann kann man den von überall machen“): Der Selbsttest (/check) ist der einzige. Wer mit
+ * Geschäftskonto-Herkunft kommt, hat „Was suchst du gerade?“ schon mit Geschäftskonto beantwortet und bleibt auf /check, alle anderen
+ * Herkünfte beginnen mit der ersten Frage.
  */
 const Ort = () => <output data-testid="ort">{useLocation().pathname + useLocation().search}</output>;
 
@@ -17,7 +18,6 @@ const zeige = (adresse: string) =>
       <MemoryRouter initialEntries={[adresse]}>
         <Routes>
           <Route path="/check" element={<HalalFinanzCheck />} />
-          <Route path="/check/geschaeftskonto" element={<GeschaeftskontoCheck />} />
         </Routes>
         <Ort />
       </MemoryRouter>
@@ -34,28 +34,34 @@ afterEach(() => {
   window.localStorage.clear();
 });
 
-describe("Geschäftskonto-Herkunft im allgemeinen Check", () => {
+describe("Geschäftskonto-Herkunft im Selbsttest", () => {
   it.each([
-    ["/check?quelle=business", "/check/geschaeftskonto?quelle=business"],
-    ["/check?quelle=geschaeftskonto-blog", "/check/geschaeftskonto?quelle=blog"],
-    ["/check?quelle=geschaeftskonto-freebie", "/check/geschaeftskonto?quelle=freebie"],
-    ["/check?art=geschaeftskonto&quelle=blog", "/check/geschaeftskonto?quelle=blog"],
-    ["/check?art=geschaeftskonto", "/check/geschaeftskonto?quelle=business"],
-  ])("%s startet auf der Geschäftskonto-Runde (%s)", async (von, nach) => {
+    "/check?quelle=business",
+    "/check?quelle=geschaeftskonto-blog",
+    "/check?quelle=geschaeftskonto-freebie",
+    "/check?art=geschaeftskonto&quelle=blog",
+    "/check?art=geschaeftskonto",
+    "/check?start=2&a1=geschaeft&quelle=kopf",
+  ])("%s startet bei der Geschäftskonto-Runde, ohne die Adresse zu verlassen", async (von) => {
     zeige(von);
     await act(async () => {
       vi.advanceTimersByTime(10);
     });
-    expect(screen.getByTestId("ort").textContent).toBe(nach);
+    expect(screen.getByTestId("ort").textContent).toBe(von);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Was für ein Geschäft hast du?");
   });
 
-  it("alle anderen Herkünfte bleiben im allgemeinen Check, ohne Geschäftskonto", () => {
-    for (const von of ["/check?quelle=kopf", "/check?art=depot&quelle=aktienliste", "/check?art=konto", "/check?quelle=blog"]) {
-      const { container, unmount } = zeige(von);
+  it("alle anderen Herkünfte beginnen mit „Was suchst du gerade?“", () => {
+    for (const von of ["/check?quelle=kopf&schritt=fragen", "/check?art=depot&quelle=aktienliste&schritt=fragen", "/check?quelle=blog&schritt=fragen"]) {
+      const { unmount } = zeige(von);
       expect(screen.getByTestId("ort").textContent, von).toBe(von);
-      expect(container.textContent, von).not.toMatch(/Geschäftskonto/);
+      expect(screen.getByRole("heading", { level: 1 }).textContent, von).toBe("Was suchst du gerade?");
       unmount();
     }
+  });
+
+  it("die Verkaufsseite des Selbsttests erwähnt kein Geschäftskonto, nur die erste Frage bietet es an", () => {
+    const { container } = zeige("/check?quelle=kopf");
+    expect(container.textContent).not.toMatch(/Geschäftskonto/);
   });
 });

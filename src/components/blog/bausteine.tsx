@@ -920,7 +920,7 @@ export const MatchKnopf = ({
     onClick={() => ereignis("freebie_check_klick", { check: true, quelle: "blog", im: "blog", seite, stelle })}
     className={`group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-[16px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover ${className}`}
   >
-    Finde dein Match
+    Selbsttest starten
     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
   </Link>
 );
@@ -948,7 +948,7 @@ export const MatchAufruf = ({
       onClick={() => ereignis("freebie_check_klick", { check: true, quelle: "blog", im: "blog", seite, stelle })}
       className="ce-knopf"
     >
-      Finde dein Match
+      Selbsttest starten
       <ArrowRight aria-hidden />
     </Link>
   </aside>

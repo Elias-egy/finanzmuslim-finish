@@ -55,7 +55,6 @@
       grid-template-areas: "pfad" "marke" "titel" "untertitel" "autor" "teilen" "bild";
     }
   }
-  .leuchtlinie {
 
   /* VG23-09: Blog-Überschriften waren Newsreader dünn (SEO30); jetzt Figtree wie die Wortmarke, damit Blog und Seite eine
      Schrift haben. Der Klassenname bleibt, damit nicht jede Beitragsdatei angefasst werden muss. Newsreader steht nur
@@ -836,5 +835,23 @@ html[data-druck] .gruen-lauf { animation: none; }
    kopiert sonst Regeln mit Utility-Namen in jede Klasse, die sie per @apply nutzt. */
 :is(h1, h2, h3):not([class~="font-normal"]) {
   font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+/* VG24-02 (Elias: „Warum ist dies, was suchst du gerade, dick auf einmal? Das haben wir nie gesagt“): Im Selbsttest (/check, Wurzel .hc)
+   bleibt es bei Figtree, aber jede Überschrift trägt wieder ihr eigenes Gewicht aus src/styles/halalFinanzCheck.css wie auf main. */
+:is(h1, h2, h3):not([class~="font-normal"]):not(.hc *) {
   font-weight: 700 !important;
+}
+
+/* VG24-02 (Elias 03.12.2026, Freebies: „Auch dieses Creme auch weg … Das kann wieder vorbleiben. Vielleicht nur hin und wieder ein
+   gelber Knopf rein anstatt ein blauer.“): auf den Freebie-Seiten (`istFreebieSeite` in Layout.tsx) gelten im Hellen wieder die
+   Flächen und Linien von vorher (Werte wie auf main vor VG23-02), auch im Kasten des Selbsttests (--blog-kasten, war #eef0f4).
+   Der Gold-Akzent bleibt. Im Dunkeln unverändert. */
+html:not(.dark) .freebie-weiss {
+  --secondary: 220 16% 96%;
+  --muted: 220 16% 96%;
+  --muted-foreground: 220 12% 42%;
+  --border: 220 16% 90%;
+  --input: 220 16% 90%;
+  --blog-kasten: 221 21% 94.5%;
+  --blog-linie: 220 16% 90%;
 }

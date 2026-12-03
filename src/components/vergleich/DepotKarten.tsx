@@ -18,7 +18,20 @@ export type DepotWerte = {
   orderkosten: string | null | undefined;
   /** Kennung des Angebots: flatex bekommt unter der Depotgebühr die Pflichtfußnote (`src/data/flatexHinweise.ts`). */
   anbieterId?: string;
+  /** Andere vier Kacheln statt Halal-ETFs, Sukuk, Depotgebühr, Kosten pro Order (Edelmetalle, VG24-02). Werte aus denselben Zellen wie die Tabelle. */
+  kacheln?: Array<{ label: string; text: string | null | undefined }>;
 };
+
+/**
+ * Depot-Stil mit eigenen Kacheln (VG24-02, Elias 03.12.2026: „Warum sieht der Halal Gold kaufen Vergleich anders aus als die anderen?“):
+ * Ein Vergleich, der Depots zeigt, aber anderes zählt (Edelmetalle), nimmt Kopf, Kasten und Karten des Depot-Vergleichs und nennt hier
+ * nur die vier Zeilen seiner Kacheln.
+ */
+export type DepotKachel = { key: string; label: string };
+/** `depot` an VergleichsSeite, Karten und Kasten: `true` für die Depot-Kacheln, sonst die eigenen Kacheln. */
+export type DepotStil = boolean | { kacheln: DepotKachel[] };
+export const kachelnVon = (depot: DepotStil | undefined): DepotKachel[] | undefined =>
+  depot && typeof depot === "object" ? depot.kacheln : undefined;
 
 /** Die Zeile mit dem Haken: nur, was die Zins-Ampel des Depots belegt, wie die Zeile „Ohne Zinsen nutzbar“ der Tabelle. */
 export const depotZinsZeile = (zinsfrei: string | undefined): { text: string; zeichen: "ja" | "teils" | "offen" } => {
@@ -45,6 +58,15 @@ export const DepotInhalt = ({ w }: { w: DepotWerte }) => {
         <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${farbe}`} aria-hidden />
         <span>{z.text}</span>
       </p>
+      {w.kacheln ? (
+      <div className="mt-2.5 grid grid-cols-2 gap-2">
+        {w.kacheln.map((k) => (
+          <Kachel key={k.label} label={k.label}>
+            <WertText text={k.text} />
+          </Kachel>
+        ))}
+      </div>
+      ) : (
       <div className="mt-2.5 grid grid-cols-2 gap-2">
         <Kachel label="Halal-ETFs und Fonds">
           <WertText text={w.halalEtfsFonds} />
@@ -66,6 +88,7 @@ export const DepotInhalt = ({ w }: { w: DepotWerte }) => {
           <WertText text={w.orderkosten} />
         </Kachel>
       </div>
+      )}
     </>
   );
 };

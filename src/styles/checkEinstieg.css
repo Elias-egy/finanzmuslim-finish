@@ -1,7 +1,10 @@
 /* RN16-09: Werbung für den Check in jedem Freebie. Vorbild: Elias' Bilder (Vault raw/2026-11-17-elias-rn16-09-bild-1-quiz-ausschnitt.png
    und -bild-2-stimme.png): grauer Chat-Ausschnitt mit weißen Blasen und blau umrandeten Antworten, weiße Stimmenkarte mit Sternen. */
 .ce {
-  border: 1px solid hsl(var(--border));
+  /* VG24-02: kühle Linie und Fläche wie auf main (die Seitenwerte --border und --muted sind seit VG23-02 warm/creme). */
+  --ce-linie: 220 16% 90%;
+  --ce-flaeche: 220 16% 96%;
+  border: 1px solid hsl(var(--ce-linie));
   border-radius: 1.25rem;
   background: hsl(var(--card));
   padding: 22px 18px 20px;
@@ -54,8 +57,8 @@
   min-height: 300px;
   padding: 16px 12px;
   border-radius: 1.1rem;
-  /* VG23-02: warmer Kasten des Blogs statt kühlem Grau (war #eef0f4). */
-  background: hsl(var(--blog-kasten));
+  /* VG24-02 (Elias: „diese Creme weg. Das kann wieder weiß bleiben“): wieder das kühle Grau wie auf main, kein warmer Blog-Kasten. */
+  background: #eef0f4;
 }
 .dark .ce-buehne {
   background: #1b2030;
@@ -172,7 +175,7 @@
   place-items: center;
   min-width: 0;
   padding: 10px 14px;
-  border: 1px solid hsl(var(--border));
+  border: 1px solid hsl(var(--ce-linie));
   border-radius: 14px;
   background: #fff;
   color: #0b1220;
@@ -213,7 +216,7 @@
   stroke-width: 9;
 }
 .ce-ring-spur {
-  stroke: hsl(var(--border));
+  stroke: hsl(var(--ce-linie));
 }
 .ce-ring-fuell {
   stroke: hsl(var(--gain));
@@ -249,7 +252,7 @@
 .ce-stimme {
   margin: 0;
   padding: 16px 18px;
-  border: 1px solid hsl(var(--border));
+  border: 1px solid hsl(var(--ce-linie));
   border-radius: 1.1rem;
   background: hsl(var(--card));
   box-shadow: 0 6px 24px -14px rgba(21, 27, 40, 0.25);
@@ -266,7 +269,7 @@
 }
 .ce-stern--leer {
   fill: none;
-  color: hsl(var(--border));
+  color: hsl(var(--ce-linie));
 }
 /* RN16-40/42 (Elias: „die Schrift ein bisschen angenehmer. Die kleine grau, nicht so dick“; RN16-42 „ein bisschen sehr leicht“: Grau wie Perspective) */
 .ce-stimme blockquote {
@@ -310,7 +313,7 @@
 }
 /* RN16-33: grauer Kreis, solange das Foto fehlt */
 .ce-stimme-foto--platz {
-  background: hsl(var(--muted));
+  background: hsl(var(--ce-flaeche));
 }
 
 /* Der eine Knopf */
@@ -373,4 +376,9 @@
 /* norisbank: Markenfarbe als Rahmen wie im Ergebnis (Elias RN11-02), hier ohne checkErgebnis.css */
 .ce-match-logo.hc-wb-platte--noris {
   border: 2px solid #ff8a3d;
+}
+
+.dark .ce {
+  --ce-linie: var(--border);
+  --ce-flaeche: var(--muted);
 }

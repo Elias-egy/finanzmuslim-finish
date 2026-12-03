@@ -20,7 +20,7 @@ import {
   type GAntworten,
   type GQuelle,
 } from "@/data/geschaeftskontoCheck";
-import { geschaeftEinstiegFuer, geschaeftZielAusCheck } from "@/data/geschaeftskontoCheckPfad";
+import { geschaeftEinstiegAusCheck, geschaeftEinstiegFuer, geschaeftSelbsttestLink, geschaeftZielAusCheck } from "@/data/geschaeftskontoCheckPfad";
 import { geschaeftsAnzahl, geschaeftsReihe, geschaeftsWasPasst } from "@/data/geschaeftsRatgeber";
 import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
 import { FRAGEN, UEBERSCHRIFT, UNTERZEILE, UNSICHER_SATZ } from "@/data/halalFinanzCheckKern";
@@ -180,9 +180,12 @@ describe("Ergebnis", () => {
 });
 
 describe("Getrennte Wege", () => {
-  it("die allgemeine Fragerunde zeigt nichts zu Geschäftskonten", () => {
+  it("VG24-02: ein Selbsttest, Geschäftskonto steht genau als dritte Antwort der ersten Frage, alle anderen Fragen des Checks nennen nichts davon", () => {
+    expect(FRAGEN.ziel.optionen.map((o) => o.titel)).toEqual(["Neues Bankkonto", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
     const texte = [
-      ...Object.values(FRAGEN).flatMap((f) => [f.warum, f.titel, ...f.optionen.flatMap((o) => [o.titel, o.unter ?? ""])]),
+      ...Object.values(FRAGEN).flatMap((f) =>
+        [f.warum, f.titel, ...f.optionen.filter((o) => !(f.id === "ziel" && o.wert === "geschaeft")).flatMap((o) => [o.titel, o.unter ?? ""])],
+      ),
       ...Object.values(UEBERSCHRIFT),
       UNTERZEILE,
       UNSICHER_SATZ,
@@ -235,12 +238,22 @@ describe("Herkunft Geschäftskonto (VG23-09, 03.12.2026)", () => {
     expect(geschaeftEinstiegFuer("/", "kopf")).toBeNull();
   });
 
-  it("geschaeftZielAusCheck: nur Geschäftskonto-Herkunft verlässt den allgemeinen Check", () => {
-    expect(geschaeftZielAusCheck("geschaeftskonto", null)).toBe("/check/geschaeftskonto?quelle=business");
-    expect(geschaeftZielAusCheck("geschaeftskonto", "blog")).toBe("/check/geschaeftskonto?quelle=blog");
-    expect(geschaeftZielAusCheck(null, "business")).toBe("/check/geschaeftskonto?quelle=business");
-    expect(geschaeftZielAusCheck(null, "geschaeftskonto-blog")).toBe("/check/geschaeftskonto?quelle=blog");
-    expect(geschaeftZielAusCheck(null, "geschaeftskonto-freebie")).toBe("/check/geschaeftskonto?quelle=freebie");
-    for (const [art, q] of [[null, null], ["konto", "kopf"], ["depot", "aktienliste"], [null, "quiz"], [null, "blog"]] as const) expect(geschaeftZielAusCheck(art, q), `${art} ${q}`).toBeNull();
+  it("geschaeftEinstiegAusCheck: nur Geschäftskonto-Herkunft hat die erste Frage schon beantwortet (VG24-02)", () => {
+    expect(geschaeftEinstiegAusCheck("geschaeftskonto", null)).toBe("business");
+    expect(geschaeftEinstiegAusCheck("geschaeftskonto", "blog")).toBe("blog");
+    expect(geschaeftEinstiegAusCheck(null, "business")).toBe("business");
+    expect(geschaeftEinstiegAusCheck(null, "geschaeftskonto-blog")).toBe("blog");
+    expect(geschaeftEinstiegAusCheck(null, "geschaeftskonto-freebie")).toBe("freebie");
+    expect(geschaeftEinstiegAusCheck(null, "kopf", "geschaeft")).toBe("kopf");
+    expect(geschaeftEinstiegAusCheck(null, null, "geschaeft")).toBe("homepage");
+    for (const [art, q] of [[null, null], ["konto", "kopf"], ["depot", "aktienliste"], [null, "quiz"], [null, "blog"]] as const) expect(geschaeftEinstiegAusCheck(art, q), `${art} ${q}`).toBeNull();
+  });
+
+  it("geschaeftSelbsttestLink: die alte Adresse leitet in /check mit Geschäftskonto vorgewählt, die Herkunft bleibt", () => {
+    expect(geschaeftSelbsttestLink("kopf")).toBe("/check?start=2&a1=geschaeft&quelle=kopf");
+    expect(geschaeftSelbsttestLink("blog")).toBe("/check?start=2&a1=geschaeft&quelle=blog");
+    expect(geschaeftSelbsttestLink(null)).toBe("/check?start=2&a1=geschaeft");
+    expect(geschaeftZielAusCheck("geschaeftskonto", null)).toBe("/check?start=2&a1=geschaeft&quelle=business");
+    expect(geschaeftZielAusCheck("konto", "kopf")).toBeNull();
   });
 });

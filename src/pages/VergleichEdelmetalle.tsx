@@ -16,6 +16,7 @@ import { halalAnlagen } from "@/data/halalAnlagen";
 import { edelmetallAnzeige } from "@/data/anzeige/edelmetall";
 import { juengsterStand } from "@/lib/juengsterStand";
 import { rangfolge } from "@/lib/rangfolge";
+import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
 import { RH3, RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
@@ -421,6 +422,24 @@ const FAQ = [
   },
 ];
 
+/**
+ * Aufbau wie Depot und Girokonto (VG24-02, Elias 03.12.2026: „Warum sieht der Halal Gold kaufen Vergleich anders aus als die anderen? Das ist ein
+ * bisschen verwirrend.“): am Laptop der Kopf wie Finanzfluss mit zwei Kennzahlen, Autor und dem schmalen hellblauen Kasten der Nummer 1, am Handy
+ * dieselben Karten wie im Depot-Vergleich. Die vier Kacheln zeigen, was hier zählt: Royal Mint, Gold, Silber, Kosten pro Order. Inhalt,
+ * Filter und Rangfolge unverändert.
+ */
+const KACHELN = {
+  kacheln: [
+    { key: "royalMint", label: "Royal Mint Gold-ETC" },
+    { key: "gold", label: "Gold-ETCs" },
+    { key: "silber", label: "Silber-ETCs" },
+    { key: "orderkosten", label: "Kosten pro Order" },
+  ],
+};
+
+/** Die Nummer 1 der Seite, dieselbe wie im Kasten oben, läuft im Beschreibungsblock rechts mit wie im Depot-Vergleich (VG24-02). */
+const SIEGER = siegerDerSeite(edelmetallAnzeige, "edelmetall", EDELMETALL_FINANZ_MAX);
+
 const VergleichEdelmetalle = () => (
   <VergleichsSeite
     pfad="/vergleich/edelmetalle"
@@ -441,6 +460,7 @@ const VergleichEdelmetalle = () => (
     anbieter={edelmetallAnzeige}
     ansichtAlle={edelmetallVergleich}
     tabelleWieDepot
+    depot={KACHELN}
     sortiertNach={`${SPITZE_SATZ_EDELMETALL} Danach stehen Depots mit Royal Mint vorn. Dann zählen Halal-Anlagen und Kosten pro Kauf je zur Hälfte. Was wir an einem Depot verdienen, zählt nie.`}
     kategorie="edelmetall"
     finanzMax={EDELMETALL_FINANZ_MAX}
@@ -466,6 +486,7 @@ const VergleichEdelmetalle = () => (
         kriterienTitel="So vergleichen wir die Depots für Gold"
         kriterien={KRITERIEN}
         faq={FAQ}
+        nummerEins={SIEGER}
       />
     }
     weiterlesen={[

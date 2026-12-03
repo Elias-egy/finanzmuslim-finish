@@ -27,7 +27,7 @@ const GoldCheck = () => (
       title="Gold kaufen halal? Der Gold-Check für zehn Wege"
       description="Prüfe, welcher Weg zu Gold halal ist: Barren, Sparplan und Altgold beim Juwelier. Zu jedem Weg das Urteil, der Grund und ein Beispiel."
       path="/vorlagen/gold-check"
-      brotkrumen={[{ name: "Vorlagen", path: "/vorlagen" }, { name: "Gold-Check", path: "/vorlagen/gold-check" }]}
+      brotkrumen={[{ name: "Gold-Check", path: "/vorlagen/gold-check" }]}
     />
     <VorlagenSeite
       kicker={v.kicker}

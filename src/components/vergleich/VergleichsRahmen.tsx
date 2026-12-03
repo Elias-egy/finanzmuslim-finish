@@ -6,7 +6,7 @@ import { Check, ChevronDown, ChevronRight } from "lucide-react";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
 import { BonusSchild, NotenBlock, ProduktDetails } from "./VergleichsBausteine";
 import { GiroInhalt } from "./GiroKarten";
-import { DepotInhalt } from "./DepotKarten";
+import { DepotInhalt, kachelnVon, type DepotStil } from "./DepotKarten";
 import { STIL_BLAU } from "./karteStil";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import type { VergleichsSpalte, VergleichsZeile } from "./vergleichTypen";
@@ -139,8 +139,8 @@ export const NummerEins = ({
   note?: number | null;
   /** Nur Girokonto (Elias PH2-01): hellblauer Kasten mit Haken und vier Kacheln statt der Hakenliste; „Besonders“ je Anbieter-ID. */
   giro?: { besonders: Record<string, string[]> };
-  /** Nur Depot: derselbe Kasten mit Haken und vier Kacheln (Halal-ETFs, Sukuk, Depotgebühr, Kosten pro Order). */
-  depot?: boolean;
+  /** Nur Depot: derselbe Kasten mit Haken und vier Kacheln (Halal-ETFs, Sukuk, Depotgebühr, Kosten pro Order); Edelmetalle mit eigenen Kacheln. */
+  depot?: DepotStil;
 }) => {
   const [offen, setOffen] = useState(false);
   const { halal, kosten } = gruende(anbieter, zeilen);
@@ -226,6 +226,7 @@ export const NummerEins = ({
               depotgebuehr: kostenKurz(anbieter.id, "depotgebuehr") ?? wert("depotgebuehr"),
               orderkosten: kostenKurz(anbieter.id, "orderkosten") ?? wert("orderkosten"),
               anbieterId: anbieter.id,
+              kacheln: kachelnVon(depot)?.map((k) => ({ label: k.label, text: kostenKurz(anbieter.id, k.key) ?? wert(k.key) })),
             }}
           />
           </div>

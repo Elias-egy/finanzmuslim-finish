@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Seo from "@/components/Seo";
 import CheckVerkaufsseite from "@/components/CheckVerkaufsseite";
 import CheckChat from "@/components/CheckChat";
 import BankSuche, { DepotSuche } from "@/components/BankSuche";
 import CheckErgebnis from "@/components/CheckErgebnis";
 import CheckErgebnisLand from "@/components/CheckErgebnisLand";
+import CheckGeschaeftRunde from "@/components/CheckGeschaeftRunde";
 import CheckLaden, { LADEN_VORHANG_MS } from "@/components/CheckLaden";
 import { ereignis } from "@/lib/messung";
 import { abFassung } from "@/lib/abTest";
@@ -27,7 +28,7 @@ import {
   type Art,
   type FrageId,
 } from "@/data/halalFinanzCheck";
-import { geschaeftZielAusCheck } from "@/data/geschaeftskontoCheckPfad";
+import { geschaeftEinstiegAusCheck, gEinstiegAus, type GHerkunft } from "@/data/geschaeftskontoCheckPfad";
 import type { BankWahl } from "@/data/bankSuche";
 import type { DepotWahl } from "@/data/depotSuche";
 import "@/styles/halalFinanzCheck.css";
@@ -43,15 +44,23 @@ import "@/styles/halalFinanzCheck.css";
  * sieht keine Verkaufsseite, die Antwort auf „Was suchst du gerade?“ ist schon da und der Chat geht bei Frage 2 weiter. Alte Adressen mit ?ziel=konto|invest|beides
  * laufen weiter (Konto und Beides in den Bankkonto-Weg, Investieren in den Depot-Weg).
  * Die Bank von heute bleibt im Zustand der Seite: nie in der Adresse, nie im /out-Link, in der Messung nur die Gruppe.
- * VG23-09 (03.12.2026): Wer mit Geschäftskonto-Herkunft kommt (?art=geschaeftskonto, ?quelle=business|geschaeftskonto-blog|geschaeftskonto-freebie),
- * startet gleich auf der Geschäftskonto-Runde (/check/geschaeftskonto, src/pages/GeschaeftskontoCheck.tsx); dort steht „passt zu deiner Anfrage“.
- * Alle anderen sehen Geschäftskonten im allgemeinen Check nie (Elias SEO89-01).
+ * VG24-02 (03.12.2026, Elias: „du hast nur ein Selbsttest. Der sagt neues Bankkonto, Depot zum Investieren oder Geschäftskonto. Und dann kann
+ * noch unsicher raus … Weil dann kann man den von überall machen“): „Geschäftskonto“ ist die dritte Antwort auf „Was suchst du gerade?“ und führt
+ * im selben Chat in die Geschäftskonto-Runde (src/components/CheckGeschaeftRunde.tsx). Das ersetzt die alte Regel „Normalos sehen Geschäftskonten
+ * nie“ (SEO89-01). Wer mit Geschäftskonto-Herkunft kommt (?art=geschaeftskonto, ?quelle=business|geschaeftskonto-blog|geschaeftskonto-freebie,
+ * ?a1=geschaeft), hat die erste Frage schon beantwortet; dort steht „passt zu deiner Anfrage“. Die alte Adresse /check/geschaeftskonto leitet hierher
+ * weiter (src/pages/GeschaeftskontoCheck.tsx).
  * 50:50-Test check-depotfrage (?ab=a|b) auf dem Depot-Weg bleibt, die Fassung steht am Ende der Kennung am Knopf.
  * Logik und Texte: src/data/halalFinanzCheck.ts, Bank-Suche: src/data/bankSuche.ts.
  */
 const ZIEL_ZU_ART: Record<string, Art> = { konto: "konto", beides: "konto", invest: "depot" };
 
+/** Herkunft aus der Adresse, wenn der Besucher ein Geschäftskonto sucht (dann ist die erste Frage schon beantwortet); sonst null. */
+const geschaeftHerkunft = (params: URLSearchParams): GHerkunft | null =>
+  geschaeftEinstiegAusCheck(params.get("art"), params.get("quelle"), params.get("a1"));
+
 const anfang = (params: URLSearchParams): { antworten: Antworten; verlauf: FrageId[]; gestartet: boolean } => {
+  if (geschaeftHerkunft(params)) return { antworten: { ziel: "geschaeft" }, verlauf: ["ziel"], gestartet: true };
   const art = artAus(params.get("art"));
   const start = params.get("start") === "2";
   if (start) {
@@ -79,7 +88,12 @@ const HalalFinanzCheck = () => {
   const [gewaehlt, setGewaehlt] = useState<string | null>(null);
   const oben = useRef<HTMLDivElement>(null);
 
-  const gestartet = params.get("schritt") === "fragen" || params.get("start") === "2" || Boolean(ZIEL_ZU_ART[params.get("ziel") ?? ""]);
+  const gHerkunft = geschaeftHerkunft(params);
+  const gestartet =
+    params.get("schritt") === "fragen" || params.get("start") === "2" || Boolean(ZIEL_ZU_ART[params.get("ziel") ?? ""]) || gHerkunft !== null;
+  // Quelle der Geschäftskonto-Runde: die Herkunft aus der Adresse, sonst Kopf oder Menü, alles andere „homepage“ (Kennung fg…hp).
+  const gQuelle: GHerkunft = gHerkunft ?? (quelle === "kopf" || quelle === "menue" ? (gEinstiegAus(quelle) ?? "homepage") : "homepage");
+  const geschaeft = gestartet && antworten.ziel === "geschaeft";
   // VG21: Besucher aus Österreich bekommen den Match nur mit Anbietern für Wohnsitz in Österreich (src/data/landCheck.ts, wird erst
   // dann geladen), ohne die Frage nach der Bank von heute. Deutsche und Roboter sehen den Check wie bisher.
   const land = useBesucherLand();
@@ -118,6 +132,8 @@ const HalalFinanzCheck = () => {
   };
 
   useEffect(() => {
+    // Mit Geschäftskonto-Herkunft meldet die Runde selbst den Start (runde: "geschaeftskonto"), wie auf der alten Seite.
+    if (gHerkunft) return;
     ereignis("check_start", { quelle, art: artAdresse ?? "", fassung });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quelle]);
@@ -226,7 +242,11 @@ const HalalFinanzCheck = () => {
 
       {!gestartet && <CheckVerkaufsseite onStart={starte} art={artAdresse} />}
 
-      {gestartet && frageId && (
+      {geschaeft && (
+        <CheckGeschaeftRunde key="geschaeft" quelle={gQuelle} vorn={verlauf.length} onZurueck={zurueck} onNeu={neu} />
+      )}
+
+      {gestartet && !geschaeft && frageId && (
         <CheckChat
           key={frageId}
           frage={frageFuer(frageId, antworten, quelle)}
@@ -246,7 +266,7 @@ const HalalFinanzCheck = () => {
         />
       )}
 
-      {gestartet && ergebnis && (
+      {gestartet && !geschaeft && ergebnis && (
         <div {...({ inert: laden === "an" ? "" : undefined } as Record<string, string | undefined>)}>
           {"land" in ergebnis ? (
             <CheckErgebnisLand e={ergebnis} onNeu={neu} bereit={laden !== "an"} />
@@ -255,19 +275,11 @@ const HalalFinanzCheck = () => {
           )}
         </div>
       )}
-      {gestartet && ergebnis && laden !== "aus" && (
+      {gestartet && !geschaeft && ergebnis && laden !== "aus" && (
         <CheckLaden text={land !== "de" && landCheck ? landCheck.landLadenTexte(antworten, land) : ladenTexte(antworten)} onFertig={ladenFertig} zu={laden === "zu"} />
       )}
     </div>
   );
 };
 
-/** Geschäftskonto-Herkunft führt in die eigene Runde, sonst der Check wie bisher (Hooks bleiben in HalalFinanzCheck unberührt). */
-const HalalFinanzCheckSeite = () => {
-  const [params] = useSearchParams();
-  const gZiel = geschaeftZielAusCheck(params.get("art"), params.get("quelle"));
-  if (gZiel) return <Navigate to={gZiel} replace />;
-  return <HalalFinanzCheck />;
-};
-
-export default HalalFinanzCheckSeite;
+export default HalalFinanzCheck;

@@ -20,7 +20,7 @@ const VorlageVoll = () => {
   const { slug, schluessel } = useParams();
   const freebie = optinFreebie(slug);
   const Seite = slug ? voll[slug] : undefined;
-  if (!freebie || !Seite) return <Navigate to="/vorlagen" replace />;
+  if (!freebie || !Seite) return <Navigate to="/" replace />;
   if (freebie.schluessel !== schluessel) return <Navigate to={freebie.seite} replace />;
   return <Seite />;
 };
