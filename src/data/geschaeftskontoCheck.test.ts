@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  ANFRAGE_HINWEIS,
   GESCHAEFT_CHECK_PFAD,
   GESCHAEFT_SRC,
   G_FRAGEN,
   G_PASSUNG_MAX,
   gErgebnisAus,
+  gHinweis,
   gFragenGesamt,
   gKandidaten,
   gLadenTexte,
@@ -18,6 +20,7 @@ import {
   type GAntworten,
   type GQuelle,
 } from "@/data/geschaeftskontoCheck";
+import { geschaeftEinstiegFuer, geschaeftZielAusCheck } from "@/data/geschaeftskontoCheckPfad";
 import { geschaeftsAnzahl, geschaeftsReihe, geschaeftsWasPasst } from "@/data/geschaeftsRatgeber";
 import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
 import { FRAGEN, UEBERSCHRIFT, UNTERZEILE, UNSICHER_SATZ } from "@/data/halalFinanzCheckKern";
@@ -57,9 +60,12 @@ describe("Fragen und Weg", () => {
     );
   });
 
-  it("die Quelle aus der Adresse: kopf und menue, alles andere läuft als homepage", () => {
+  it("die Quelle aus der Adresse: kopf, menue, blog, freebie und business, alles andere läuft als homepage", () => {
     expect(gQuelleAus("kopf")).toBe("kopf");
     expect(gQuelleAus("menue")).toBe("menue");
+    expect(gQuelleAus("blog")).toBe("blog");
+    expect(gQuelleAus("freebie")).toBe("freebie");
+    expect(gQuelleAus("business")).toBe("business");
     expect(gQuelleAus("quiz")).toBe("homepage");
     expect(gQuelleAus(null)).toBe("homepage");
   });
@@ -155,7 +161,7 @@ describe("Ergebnis", () => {
   });
 
   it("die Kennung hat die Form fg + Einstieg + Anbieter und wird von der Zuordnung angenommen", () => {
-    for (const q of ["kopf", "menue", "homepage"] as GQuelle[])
+    for (const q of ["kopf", "menue", "blog", "freebie", "business", "homepage"] as GQuelle[])
       for (const a of ALLE_WEGE) {
         const e = gErgebnisAus(a, q)!;
         const src = new URL(e.link, "https://finanzmuslim.com").searchParams.get("src")!;
@@ -193,5 +199,48 @@ describe("Getrennte Wege", () => {
     expect(nichtIndexiert).toContain(GESCHAEFT_CHECK_PFAD);
     expect(alleRouten().map((r) => r.pfad)).not.toContain(GESCHAEFT_CHECK_PFAD);
     expect(bewusstDraussen.map((b) => b.pfad)).toContain(GESCHAEFT_CHECK_PFAD);
+  });
+});
+
+describe("Herkunft Geschäftskonto (VG23-09, 03.12.2026)", () => {
+  const alle = { rechtsform: "gewerbe", bargeld: "ja" } as const;
+
+  it("jede Herkunft hat ihr eigenes Kürzel in der Kennung: Beitrag fgbl, Freebie fgfr, Stichwort Business fgbu", () => {
+    const kurz = { blog: "fgbl", freebie: "fgfr", business: "fgbu", kopf: "fgko", menue: "fgme", homepage: "fghp" } as const;
+    for (const [q, vorn] of Object.entries(kurz)) {
+      const src = new URL(gErgebnisAus(alle, q as GQuelle)!.link, "https://finanzmuslim.com").searchParams.get("src")!;
+      expect(src.startsWith(vorn), q).toBe(true);
+    }
+  });
+
+  it("wer von einer Geschäftskonto-Seite kommt, sieht „passt zu deiner Anfrage“, ohne Herkunft steht keins", () => {
+    expect(ANFRAGE_HINWEIS).toBe("passt zu deiner Anfrage");
+    for (const q of ["kopf", "menue", "blog", "freebie", "business"] as GQuelle[]) expect(gErgebnisAus(alle, q)!.hinweis, q).toBe(ANFRAGE_HINWEIS);
+    expect(gErgebnisAus(alle, "homepage")!.hinweis).toBeUndefined();
+    expect(gHinweis("blog")).toBe(ANFRAGE_HINWEIS);
+    expect(gHinweis("homepage")).toBeUndefined();
+  });
+
+  it("das Match selbst hängt nicht von der Herkunft ab (dieselbe Rangfolge wie im Vergleich)", () => {
+    const ids = (["kopf", "blog", "freebie", "business", "homepage"] as GQuelle[]).map((q) => gErgebnisAus(alle, q)!.anbieter.id);
+    expect(new Set(ids).size).toBe(1);
+  });
+
+  it("geschaeftEinstiegFuer: Vergleich bleibt kopf oder menue, Beitrag blog, Freebie freebie, sonst null", () => {
+    expect(geschaeftEinstiegFuer("/vergleich/geschaeftskonto", "kopf")).toBe("kopf");
+    expect(geschaeftEinstiegFuer("/vergleich/geschaeftskonto/", "menue")).toBe("menue");
+    expect(geschaeftEinstiegFuer("/blog/geschaeftskonto-fuer-muslime", "kopf")).toBe("blog");
+    expect(geschaeftEinstiegFuer("/vorlagen/geschaeftskonto-vergleich", "menue")).toBe("freebie");
+    expect(geschaeftEinstiegFuer("/vergleich/girokonto", "kopf")).toBeNull();
+    expect(geschaeftEinstiegFuer("/", "kopf")).toBeNull();
+  });
+
+  it("geschaeftZielAusCheck: nur Geschäftskonto-Herkunft verlässt den allgemeinen Check", () => {
+    expect(geschaeftZielAusCheck("geschaeftskonto", null)).toBe("/check/geschaeftskonto?quelle=business");
+    expect(geschaeftZielAusCheck("geschaeftskonto", "blog")).toBe("/check/geschaeftskonto?quelle=blog");
+    expect(geschaeftZielAusCheck(null, "business")).toBe("/check/geschaeftskonto?quelle=business");
+    expect(geschaeftZielAusCheck(null, "geschaeftskonto-blog")).toBe("/check/geschaeftskonto?quelle=blog");
+    expect(geschaeftZielAusCheck(null, "geschaeftskonto-freebie")).toBe("/check/geschaeftskonto?quelle=freebie");
+    for (const [art, q] of [[null, null], ["konto", "kopf"], ["depot", "aktienliste"], [null, "quiz"], [null, "blog"]] as const) expect(geschaeftZielAusCheck(art, q), `${art} ${q}`).toBeNull();
   });
 });

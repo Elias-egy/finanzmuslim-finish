@@ -17,15 +17,25 @@
 import { GESCHAEFT_FINANZ_MAX } from "@/data/finanzMax";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { zinsHinweis } from "@/data/zinsHinweise";
-import type { GEinstieg } from "@/data/geschaeftskontoCheckPfad";
+import { G_EINSTIEGE, type GEinstieg } from "@/data/geschaeftskontoCheckPfad";
 import { geschaeftsAnzahl, geschaeftsName, geschaeftsReihe, kontofuehrung, unterkonten, vorteile } from "@/data/geschaeftsRatgeber";
 
 export { GESCHAEFT_CHECK_PFAD, geschaeftCheckLink, istGeschaeftskontoSeite } from "@/data/geschaeftskontoCheckPfad";
 
-/** Woher jemand kommt: Kopfknopf, Handy-Menü, alles andere. Ohne ?quelle= „homepage“. */
+/**
+ * Woher jemand kommt: Kopfknopf, Handy-Menü, Geschäftskonto-Beitrag, Freebie „Top 3 Geschäftskonten“, ManyChat-Stichwort Business,
+ * alles andere. Ohne ?quelle= „homepage“.
+ */
 export type GQuelle = GEinstieg | "homepage";
-const QUELLEN: readonly GQuelle[] = ["kopf", "menue"];
-export const gQuelleAus = (wert: string | null | undefined): GQuelle => QUELLEN.find((q) => q === wert) ?? "homepage";
+export const gQuelleAus = (wert: string | null | undefined): GQuelle => G_EINSTIEGE.find((q) => q === wert) ?? "homepage";
+
+/**
+ * Das orange Etikett der Geschäftskonto-Runde (Elias VG23-09: „Dann steht da ja passt zu deiner Anfrage. Das erkennt die Kennung. Abhängig
+ * davon, wovon die Leute kommen.“): jeder, der über einen Einstieg kommt (Vergleich, Beitrag, Freebie, Stichwort), hat nach einem
+ * Geschäftskonto gefragt; nur ohne Herkunft („homepage“) steht keins.
+ */
+export const ANFRAGE_HINWEIS = "passt zu deiner Anfrage";
+export const gHinweis = (quelle: GQuelle): string | undefined => (quelle === "homepage" ? undefined : ANFRAGE_HINWEIS);
 
 export type GRechtsform = "freiberufler" | "gewerbe" | "gesellschaft";
 export type GBargeld = "ja" | "nein";
@@ -173,9 +183,9 @@ export const gPassung = (k: RohAnbieter, a: GAntworten): number => {
 // ---------------------------------------------------------------------------
 // Kennung am Knopf: fg, Einstieg, Anbieter (src/lib/attribution.ts GESCHAEFT_STELLE, gleiche Form wie fc im Check, ohne Test-Fassung).
 
-const QUELLE_KURZ: Record<GQuelle, string> = { kopf: "ko", menue: "me", homepage: "hp" };
+const QUELLE_KURZ: Record<GQuelle, string> = { kopf: "ko", menue: "me", blog: "bl", freebie: "fr", business: "bu", homepage: "hp" };
 const PARTNER_KURZ: Record<string, string> = { "n26-business": "nb", "vivid-business": "vb", accountable: "ac", bunq: "bq", tide: "td" };
-export const GESCHAEFT_SRC = /^fg(ko|me|hp)(nb|vb|ac|bq|td|gk)$/;
+export const GESCHAEFT_SRC = /^fg(ko|me|hp|bl|fr|bu)(nb|vb|ac|bq|td|gk)$/;
 const partnerVon = (a: RohAnbieter) => (a.link ?? "").replace(/^\/out\//, "").split("?")[0];
 export const gSrc = (quelle: GQuelle, a: RohAnbieter): string => `fg${QUELLE_KURZ[quelle]}${PARTNER_KURZ[partnerVon(a)] ?? "gk"}`;
 export const gOutLink = (quelle: GQuelle, a: RohAnbieter): string => `${a.link}?src=${gSrc(quelle, a)}`;
@@ -197,6 +207,8 @@ export type GErgebnis = {
   knopf: string;
   link: string;
   passung: number;
+  /** Orange Etikett „passt zu deiner Anfrage“, je nach Herkunft (gHinweis). */
+  hinweis?: string;
 };
 
 const RECHTSFORM_SATZ: Record<GRechtsform, string> = {
@@ -246,6 +258,7 @@ export const gErgebnisAus = (a: GAntworten, quelle: GQuelle, reiheDaten: RohAnbi
     knopf: "Konto eröffnen",
     link: gOutLink(quelle, k),
     passung: gPassung(k, a),
+    hinweis: gHinweis(quelle),
   };
 };
 

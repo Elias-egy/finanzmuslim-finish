@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import Seo from "@/components/Seo";
 import CheckVerkaufsseite from "@/components/CheckVerkaufsseite";
 import CheckChat from "@/components/CheckChat";
@@ -27,6 +27,7 @@ import {
   type Art,
   type FrageId,
 } from "@/data/halalFinanzCheck";
+import { geschaeftZielAusCheck } from "@/data/geschaeftskontoCheckPfad";
 import type { BankWahl } from "@/data/bankSuche";
 import type { DepotWahl } from "@/data/depotSuche";
 import "@/styles/halalFinanzCheck.css";
@@ -42,6 +43,9 @@ import "@/styles/halalFinanzCheck.css";
  * sieht keine Verkaufsseite, die Antwort auf „Was suchst du gerade?“ ist schon da und der Chat geht bei Frage 2 weiter. Alte Adressen mit ?ziel=konto|invest|beides
  * laufen weiter (Konto und Beides in den Bankkonto-Weg, Investieren in den Depot-Weg).
  * Die Bank von heute bleibt im Zustand der Seite: nie in der Adresse, nie im /out-Link, in der Messung nur die Gruppe.
+ * VG23-09 (03.12.2026): Wer mit Geschäftskonto-Herkunft kommt (?art=geschaeftskonto, ?quelle=business|geschaeftskonto-blog|geschaeftskonto-freebie),
+ * startet gleich auf der Geschäftskonto-Runde (/check/geschaeftskonto, src/pages/GeschaeftskontoCheck.tsx); dort steht „passt zu deiner Anfrage“.
+ * Alle anderen sehen Geschäftskonten im allgemeinen Check nie (Elias SEO89-01).
  * 50:50-Test check-depotfrage (?ab=a|b) auf dem Depot-Weg bleibt, die Fassung steht am Ende der Kennung am Knopf.
  * Logik und Texte: src/data/halalFinanzCheck.ts, Bank-Suche: src/data/bankSuche.ts.
  */
@@ -258,4 +262,12 @@ const HalalFinanzCheck = () => {
   );
 };
 
-export default HalalFinanzCheck;
+/** Geschäftskonto-Herkunft führt in die eigene Runde, sonst der Check wie bisher (Hooks bleiben in HalalFinanzCheck unberührt). */
+const HalalFinanzCheckSeite = () => {
+  const [params] = useSearchParams();
+  const gZiel = geschaeftZielAusCheck(params.get("art"), params.get("quelle"));
+  if (gZiel) return <Navigate to={gZiel} replace />;
+  return <HalalFinanzCheck />;
+};
+
+export default HalalFinanzCheckSeite;

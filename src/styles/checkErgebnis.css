@@ -1447,3 +1447,8 @@
   width: 100%;
   max-width: 28rem;
 }
+
+/* VG23-09: orange Etikett „passt zu deiner Anfrage“ über der Überschrift des Geschäftskonto-Ergebnisses (je nach Herkunft). */
+.hc-erg-anfrage {
+  margin: 0 0 10px;
+}

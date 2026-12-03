@@ -74,6 +74,30 @@ describe("Geschäftskonto-Check", () => {
     expect(container.textContent).not.toMatch(/Passt auch gut/);
   });
 
+  it("Herkunft Beitrag, Freebie und Stichwort: Kennung fgbl, fgfr, fgbu und das Etikett „passt zu deiner Anfrage“ am Ergebnis", async () => {
+    for (const [q, vorn] of [["blog", "fgbl"], ["freebie", "fgfr"], ["business", "fgbu"]] as const) {
+      const { container, unmount } = zeige(`/check/geschaeftskonto?quelle=${q}`);
+      await tippe("Gewerbe");
+      await tippe("Ja, regelmäßig");
+      await act(async () => {
+        vi.advanceTimersByTime(10000);
+      });
+      expect(container.querySelector(".hc-erg-anfrage")!.textContent).toBe("passt zu deiner Anfrage");
+      expect(container.querySelector("a.hc-erg-btn")!.getAttribute("href")).toMatch(new RegExp(`\\?src=${vorn}[a-z]{2}$`));
+      unmount();
+    }
+  });
+
+  it("ohne Herkunft steht am Ergebnis kein Etikett", async () => {
+    const { container } = zeige("/check/geschaeftskonto");
+    await tippe("Gewerbe");
+    await tippe("Ja, regelmäßig");
+    await act(async () => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(container.querySelector(".hc-erg-anfrage")).toBeNull();
+  });
+
   it("„Ja, regelmäßig“ beim Bargeld führt nach zwei Fragen zum Ergebnis", async () => {
     const { container } = zeige("/check/geschaeftskonto");
     await tippe("GbR, UG oder GmbH");
@@ -116,6 +140,24 @@ describe("Kopfknopf „Selbsttest starten“ (VG23-02, 03.12.2026)", () => {
     const { container } = kopf("/vergleich/geschaeftskonto");
     expect(ziele(container)).toContain("/check/geschaeftskonto?quelle=kopf");
     expect(ziele(container).some((z) => z?.startsWith("/check?"))).toBe(false);
+  });
+
+  it("führt auf dem Geschäftskonto-Beitrag und im Freebie in die Runde, mit der Herkunft blog und freebie", () => {
+    expect(ziele(kopf("/blog/geschaeftskonto-fuer-muslime").container)).toContain("/check/geschaeftskonto?quelle=blog");
+    expect(ziele(kopf("/vorlagen/geschaeftskonto-vergleich").container)).toContain("/check/geschaeftskonto?quelle=freebie");
+  });
+
+  it("die sechs Beitragsköpfe mit Ziel einer Vergleichsseite führen in den Check: Depot-Art oder Bankkonto-Art, Herkunft kopf", () => {
+    const depot = ["halal-gold-kaufen", "ist-leasing-haram", "sind-versicherungen-haram", "auto-kaufen-ohne-zinsen-halal", "sind-aktien-haram"];
+    for (const slug of depot) {
+      const { container, unmount } = kopf(`/blog/${slug}`);
+      expect(ziele(container), slug).toContain("/check?art=depot&quelle=kopf");
+      expect(ziele(container).some((z) => z?.startsWith("/vergleich")), slug).toBe(false);
+      unmount();
+    }
+    const { container } = kopf("/blog/halal-kredit");
+    expect(ziele(container)).toContain("/check?art=konto&quelle=kopf");
+    expect(ziele(container).some((z) => z?.startsWith("/vergleich"))).toBe(false);
   });
 
   it("führt auf den anderen Seiten weiter in den allgemeinen Check", () => {

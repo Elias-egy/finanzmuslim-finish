@@ -32,6 +32,7 @@ import { zinsHinweis } from "@/data/zinsHinweise";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { rangfolge } from "@/lib/rangfolge";
 import { nachHaus } from "@/lib/hausGruppen";
+import { geschaeftCheckLink } from "@/data/geschaeftskontoCheckPfad";
 
 /**
  * Kaufseite „geschäftskonto für muslime“ (SEO84, 25.11.2026, Elias SEO83-03: „Du kannst vielleicht für das Geschäftskonto noch einen
@@ -47,6 +48,8 @@ import { nachHaus } from "@/lib/hausGruppen";
 
 const PFAD = "/blog/geschaeftskonto-fuer-muslime";
 const VERGLEICH = "/vergleich/geschaeftskonto";
+/* VG23-09: „Selbsttest starten“ führt in die Geschäftskonto-Runde mit der Herkunft „blog“ (Kennung fgbl…), nicht in den Vergleich. */
+const SELBSTTEST = geschaeftCheckLink("blog");
 const TITEL = "Bestes Geschäftskonto für Muslime 2026";
 const META =
   "Welches Geschäftskonto geht ohne Zinsen und ohne Dispo? Die 5 besten Geschäftskonten für Muslime 2026 aus 72 Konten, dazu die KT Bank als Islamic-Konto.";
@@ -390,9 +393,9 @@ const GeschaeftskontoFuerMuslime = () => {
             inhalt={inhalt}
             etikett="Geschäftskonto-Vergleich"
             titel="Welches Konto passt zu deinem Geschäft?"
-            text={`Filter nach Rechtsform und sieh alle ${ANZAHL} Konten, vorn die ohne Zinsen und ohne Dispo.`}
-            ziel={VERGLEICH}
-            knopf="Finde dein Match"
+            text={`Zwei, drei Fragen, dann siehst du, welches von ${ANZAHL} Geschäftskonten zu dir passt.`}
+            ziel={SELBSTTEST}
+            knopf="Selbsttest starten"
           />
 
           <div className="min-w-0">
@@ -585,10 +588,10 @@ const GeschaeftskontoFuerMuslime = () => {
                 <AutorAufruf
                   bild={eliasPortrait}
                   etikett="Mein Tipp"
-                  titel="Finde dein Match unter allen Geschäftskonten"
-                  text={`Ich habe ${ANZAHL} Geschäftskonten verglichen und bei jedem auf Zinsen, Dispo, Karte und Kosten geachtet. Im Vergleich filterst du nach deiner Rechtsform und siehst, welches Konto zu dir passt.`}
-                  ziel={VERGLEICH}
-                  knopf="Finde dein Match"
+                  titel="Welches Geschäftskonto passt zu dir?"
+                  text={`Ich habe ${ANZAHL} Geschäftskonten verglichen und bei jedem auf Zinsen, Dispo, Karte und Kosten geachtet. Im Selbsttest beantwortest du zwei, drei Fragen und siehst, welches Konto zu dir passt.`}
+                  ziel={SELBSTTEST}
+                  knopf="Selbsttest starten"
                 />
 
                 <section className="mt-14">

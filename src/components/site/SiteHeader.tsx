@@ -8,7 +8,7 @@ import { navGroups, type NavEntry } from "@/components/site/navData";
 import { cn } from "@/lib/utils";
 import { useThema } from "@/lib/thema";
 import { ereignis } from "@/lib/messung";
-import { geschaeftCheckLink, istGeschaeftskontoSeite } from "@/data/geschaeftskontoCheckPfad";
+import { GESCHAEFT_BLOG_PFAD, geschaeftCheckLink, geschaeftEinstiegFuer } from "@/data/geschaeftskontoCheckPfad";
 
 // Nacht-Tempo (RN25L, 20.11.2026): Die Suche trägt die ganze Anlagendatenbank (rund 35 KB) und wird erst beim
 // ersten Antippen der Lupe geladen; Berühren oder Fokus holen sie schon vorher.
@@ -49,6 +49,9 @@ const VERGLEICH_PFAD = /^(\/[a-z]{2})?\/vergleiche?(\/|$)/;
 export const KOPF_AUFRUF = "Selbsttest starten";
 const KOPF_STANDARD = { ziel: "/check?quelle=kopf", text: KOPF_AUFRUF, ohneZum: true };
 const KOPF_KONTO = { ziel: "/check?art=konto&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true };
+/* VG23-09 (Elias 03.12.2026: „das Match muss angepasst werden … abhängig davon, wovon die Leute kommen“): Beiträge, deren Geld am Ende ein
+   Depot ist (Gold, Leasing, Versicherung, Auto, Aktien), öffnen den Depot-Check statt der Vergleichsseite; Kredit den Bankkonto-Check. */
+const KOPF_DEPOT = { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true };
 /** Goldene Pille des Kopfknopfs (Leiste und Beitragskopf): fett, dunkle Schrift auf Gold (Kontrast 10 : 1), Pfeil rechts. */
 const KOPF_KNOPF =
   "flex h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-spark font-bold text-spark-foreground shadow-[0_2px_8px_rgb(0_0_0/.18)] transition-colors group-hover:bg-spark-hover active:scale-[.97]";
@@ -60,17 +63,17 @@ const KOPF_ZIEL: Record<string, { ziel: string; text: string; ohneZum?: boolean 
   // Der Knopf nennt den Schmerz statt des Seitennamens (Elias, 04.11.2026, SEO51: „Gold ohne Preisaufschläge … Der Call
   // to Action muss halt sitzen“); belegt: Händler verkaufen nie zum reinen Metallpreis, der ETC kostet Ordergebühr und
   // laufende Kosten, aber keinen Händleraufschlag (edelmetallVergleich.ts, EDELMETALL_WEGE).
-  "/blog/halal-gold-kaufen": { ziel: "/vergleich/edelmetalle", text: KOPF_AUFRUF, ohneZum: true },
+  "/blog/halal-gold-kaufen": KOPF_DEPOT,
   // Leasing (SEO54): die Rate, die dir gehört, statt einer Rate, die am Ende weg ist (Karte ist-leasing-haram.md, Station 8a).
-  "/blog/ist-leasing-haram": { ziel: "/vergleich/depot", text: KOPF_AUFRUF, ohneZum: true },
+  "/blog/ist-leasing-haram": KOPF_DEPOT,
   // Versicherung (SEO57): Polster statt Police, das Geld für freiwillige Beiträge als Sparplan (REIHE-BEITRAEGE.md, Aufruf).
-  "/blog/sind-versicherungen-haram": { ziel: "/vergleich/depot", text: KOPF_AUFRUF, ohneZum: true },
+  "/blog/sind-versicherungen-haram": KOPF_DEPOT,
   // Auto (SEO88): bis zum Barkauf das Ersparte halal anlegen, Money Page /vergleich/depot (Karte auto-kaufen-ohne-zinsen-halal).
-  "/blog/auto-kaufen-ohne-zinsen-halal": { ziel: "/vergleich/depot", text: KOPF_AUFRUF, ohneZum: true },
+  "/blog/auto-kaufen-ohne-zinsen-halal": KOPF_DEPOT,
   // Aktien (SEO61): der einfache Weg ist ein Halal ETF im Depot (Karte sind-aktien-haram.md, Station 1 Kopfknopf).
-  "/blog/sind-aktien-haram": { ziel: "/vergleich/depot", text: KOPF_AUFRUF, ohneZum: true },
+  "/blog/sind-aktien-haram": KOPF_DEPOT,
   // Kredit (SEO71): Sparen statt Kredit fängt beim Konto ohne Dispo an (Seiten-Prüfer SEO70 S1, Karte halal-kredit Money Page Girokonto).
-  "/blog/halal-kredit": { ziel: "/vergleich/girokonto", text: KOPF_AUFRUF, ohneZum: true },
+  "/blog/halal-kredit": KOPF_KONTO,
   // Trade Republic Alternative (SEO82): Kaufseite, Money Page ist der Depot-Vergleich (Karte trade-republic-alternative.seo.json).
   // SEO84 (Elias SEO83-03: „ich würde immer das Match nehmen als Call to Action“): Kopfknopf zum Check mit der Depot-Art; „Depot-Vergleich“
   // als Knopfwort fällt weg, damit die Seite dem Depot-Vergleich das Wort nicht nimmt. Der Link zur Money Page steht im Text.
@@ -78,6 +81,8 @@ const KOPF_ZIEL: Record<string, { ziel: string; text: string; ohneZum?: boolean 
   // Scalable Capital vs Trade Republic (SEO86): Paarseite, gleiche Money Page und gleicher Kopfknopf wie die TR-Seite (Karte scalable-capital-vs-trade-republic.seo.json).
   "/blog/scalable-capital-vs-trade-republic": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
   // SEO85: der Geschäftskonto-Beitrag ist jetzt Ratgeber unter /vergleich/geschaeftskonto (Elias SEO84-03), kein eigener Kopfknopf mehr.
+  // VG23-09: Geschäftskonto-Beitrag öffnet die Geschäftskonto-Runde mit der Herkunft „blog“.
+  [GESCHAEFT_BLOG_PFAD]: { ziel: geschaeftCheckLink("blog"), text: KOPF_AUFRUF, ohneZum: true },
   "/blog/girokonto-ohne-zinsen": KOPF_KONTO,
   "/blog/dispo-und-schulden": KOPF_KONTO,
   "/blog/kreditkarte-halal": KOPF_KONTO,
@@ -102,7 +107,8 @@ export const SiteHeader = () => {
   const landSeite = /^\/ch(\/|$)/.test(pathname);
   /* SEO89 (Elias SEO89-01: „die Leute, die Geschäftskonten wollen, nur das bekommen. Nur diesen Funnel.“): auf Geschäftskonto-Seiten
      führt „Match finden“ in den Geschäftskonto-Check, nie in den allgemeinen Check. */
-  const geschaeftSeite = istGeschaeftskontoSeite(pathname);
+  const geschaeftKopf = geschaeftEinstiegFuer(pathname, "kopf");
+  const geschaeftMenue = geschaeftEinstiegFuer(pathname, "menue");
   const { dunkel, umschalten } = useThema();
   const [eng, setEng] = useState(false);
   useEffect(() => {
@@ -301,7 +307,7 @@ export const SiteHeader = () => {
                     Gilt 04.11.: „lieber sowas wie investiere halal“). */}
                 {!landSeite && (
                 <a
-                  href={MIT_OS ? "/investment-os/" : geschaeftSeite ? geschaeftCheckLink("kopf") : "/check?quelle=kopf"}
+                  href={MIT_OS ? "/investment-os/" : geschaeftKopf ? geschaeftCheckLink(geschaeftKopf) : "/check?quelle=kopf"}
                   className="group hidden rounded-full min-[900px]:inline-block"
                 >
                   {/* Zwischen 900 und 1100 px ist die Leiste voll (Menü, Dokumente ab 1040): dort 14 px ohne Pfeil. */}
@@ -432,7 +438,7 @@ export const SiteHeader = () => {
 
               {!landSeite && (
               <a
-                href={MIT_OS ? "/investment-os/" : geschaeftSeite ? geschaeftCheckLink("menue") : "/check?quelle=menue"}
+                href={MIT_OS ? "/investment-os/" : geschaeftMenue ? geschaeftCheckLink(geschaeftMenue) : "/check?quelle=menue"}
                 onClick={() => setMobileOpen(false)}
                 className="mt-4 mb-6 flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-5 text-[16px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
               >

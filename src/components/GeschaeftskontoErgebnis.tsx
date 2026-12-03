@@ -27,6 +27,11 @@ const GeschaeftskontoErgebnis = ({ e, onNeu, bereit }: Props) => {
     <section className={`hc-erg hc-erg--a${bereit ? " hc-erg--bereit" : ""}`} aria-live="polite" data-ergebnis="geschaeftskonto">
       <div className="hc-erg-kopf">
         <div className="hc-erg-kopf-text">
+          {e.hinweis && (
+            <p className="hc-erg-anfrage" data-e="1">
+              <span className="hc-wahl-etikett hc-wahl-etikett--hinweis">{e.hinweis}</span>
+            </p>
+          )}
           <h1 className="hc-erg-h1" data-e="1">
             {e.ueberschrift}
           </h1>
