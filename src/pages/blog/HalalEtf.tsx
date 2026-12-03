@@ -31,10 +31,12 @@ import {
   Base44Inhalt,
   Base44Kopf,
   Base44Liste,
+  Base44SatzAufruf,
   Base44Schluss,
   Base44Seite,
   Base44TitelbildLogos,
   PartnerHinweis,
+  SELBSTTEST_TEXT,
   type EintragFoto,
   type InhaltEintrag,
 } from "@/components/blog/bestenlisteBase44";
@@ -182,15 +184,16 @@ const SPENDE_FONDS_SATZ =
 const NR_EINS = topDrei()[0].anbieter;
 const vornDepot = NR_EINS.name;
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
-/** Karte „Unsere Nr. 1: Name“ (S2, Runde 4 Nacharbeit): Name, Platz und Logo aus den Daten, rechts am Laptop und im Text am Handy (Prop `imFluss`). */
-const NR_EINS_KARTE = {
-  titel: `Unsere Nr.\u00a01: ${NR_EINS.name}`,
-  satz: `Platz ${topDrei()[0].platz} von ${depotAnzahl} Depots in unserem Vergleich`,
-  knopfText: "Entdecke unsere Nr.\u00a01",
+/** Schluss (A3, A4, H5): Titel aus Elias' Wortlaut, Knopf mit dem Namen der Nr. 1 aus den Daten. Die Karte rechts wiederholt ihn wie bei Base44 (Runde 5). */
+const SCHLUSS = {
+  titel: "Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen",
+  // Runde 5 (Elias SEO102-14: „Das ist zu lang … Bei Base44 ist der Startknopf … der ist kurz. Ich möchte starten oder so“).
+  knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
-  logos: [NR_EINS_LOGO],
   partner: true,
 };
+/** Bild im Schluss (Runde 5, wie die Produktbilder bei Base44): die Seite der Nr. 1, zu der der Knopf führt. Gilt nur, solange die Nr. 1 S Broker ist (Test). */
+export const SCHLUSS_BILD = NR_EINS.id === "s-broker-direkt-depot" ? { src: "/blog/versus/s-broker-startseite.jpg", alt: "Bildschirmfoto der Startseite von S Broker", breite: 1600, hoehe: 816 } : undefined;
 /** Logos aller Anbieter der Liste für das Titelbild (H1): je Fondsanbieter eines, in der Reihenfolge der Liste (Datei aus `logo` in halalEtfListe.ts). */
 const TITELBILD_LOGOS = [...new Map(etfListe.map((e) => [e.logo, { name: e.anbieter, src: `/bilder/blog/halal-etf/logos/${e.logo}.webp` }])).values()];
 const vornFuehrt = etfsBei(vornDepot, etfListe);
@@ -571,17 +574,9 @@ const HalalEtf = () => {
             url={URL_VOLL}
           />
         }
-        inhalt={<Base44Inhalt eintraege={INHALT} />}
-        rechts={<Base44AufrufRechts {...NR_EINS_KARTE} />}
-        schluss={
-          <Base44Schluss
-            titel="Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen"
-            knopfText={`Ich möchte meine Halal ETFs kaufen bei ${NR_EINS.name}`}
-            ziel={NR_EINS.link!}
-            partner
-            nrEins={NR_EINS_LOGO}
-          />
-        }
+        inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
+        rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+        schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} bild={SCHLUSS_BILD} />}
         fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
       >
         <Fliesstext>
@@ -609,7 +604,11 @@ const HalalEtf = () => {
           </p>
         </Fliesstext>
 
-        {/* D7: die Google-Quelle weit oben, nach dem ersten Abschnitt und vor dem ersten blauen Aufruf, am Handy volle Textbreite. */}
+        {/* Runde 5, Aufruf vorn (Elias SEO102-09: „du hast aber vorne gar keinen“; Base44 setzt sein Banner direkt nach der Einleitung, vor „How we tested“):
+            der Selbsttest wie im Release. Der Google-Kasten folgt danach, nie direkt vor einem Aufruf (H2). */}
+        <Base44Aufruf form="match" titel={`Welches der ${depotAnzahl} Depots passt zu dir?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-vorn" />
+
+        {/* D7: die Google-Quelle weit oben, nach dem ersten Abschnitt, am Handy volle Textbreite. */}
         <GoogleKastenRuhig />
 
         <section>
@@ -669,6 +668,10 @@ const HalalEtf = () => {
           </div>
         </section>
 
+        {/* Runde 5, Aufruf unter „Kurz gesagt“ (Elias SEO102-09: „unter kurz gesagt, mindestens“): wer die Kurzliste gesehen hat, fragt, wo er kauft. Vorher stand
+            der Block hinter Platz 7 und zu nah an „Warum S Broker vorn liegt“. */}
+        <Base44Aufruf form="top3" titel={`Wo kaufst du diese ${etfListe.length} ETFs?`} satz={VORN_SATZ ?? undefined} knopfText="Finde einen passenden Broker" stelle="text-kurz" />
+
         <section>
           <H2 id={H.liste.id}>{H.liste.text}</H2>
           {/*
@@ -686,23 +689,17 @@ const HalalEtf = () => {
           {etfListe.map((e) => (
             <Fragment key={e.isin}>
               <EintragBlock e={e} />
-              {/* Aufruf 2 (D9): in der Mitte „Finde dein Match“, anderer Text und andere Anordnung. */}
-              {e.platz === 4 && (
-                <Base44Aufruf
-                  form="match"
-                  titel="Welches Depot passt zu dir?"
-                  satz="Ein kurzer Check, dann siehst du, welches Depot zu dir passt."
-                  knopfText="Finde dein Match"
-                  ziel={MATCH_ZIEL}
+              {/* Runde 5, Mitte: wie Base44 zwischen zwei Plätzen nur ein fetter Satz mit Link, kein Block. */}
+              {e.platz === 4 && alleAcht.length > 0 && (
+                <Base44SatzAufruf
+                  frage={`Willst du sehen, welche ${alleAcht.length} Depots alle ${etfListe.length} ETFs führen?`}
+                  linkText={ANKER_VERGLEICH["/vergleich/depot"]}
                   stelle="text-mitte"
                 />
               )}
             </Fragment>
           ))}
         </section>
-
-        {/* Aufruf 1 (D9, H2 Runde 4, M4 Nacharbeit): hinter den sieben Einträgen, erst nachdem die Liste erklärt ist (Elias SEO102-02: „Wo kaufst du diese ETFs? Bevor ich noch irgendwas anderes gesagt habe“). */}
-        <Base44Aufruf form="top3" titel="Wo kaufst du diese ETFs?" satz={VORN_SATZ ?? undefined} knopfText="Finde einen passenden Broker" stelle="text-frueh" />
 
         <section>
           <H2 id={H.weitere.id}>{H.weitere.text}</H2>
@@ -744,14 +741,8 @@ const HalalEtf = () => {
           </div>
         </section>
 
-        {/* Aufruf 3 (D9): hinten die Frage nach der Nummer 1 aus den Daten, die Logos als Zeilen. */}
-        <Base44Aufruf
-          form="top3-zwei"
-          titel={`Warum ${topDrei()[0].anbieter.name} vorn liegt`}
-          satz={`${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen. Im Vergleich siehst du, was den Unterschied macht.`}
-          knopfText="Unterschiede ansehen"
-          stelle="text-hinten"
-        />
+        {/* Runde 5, hinten: ein fetter Satz wie Base44 vor den FAQ („Want to see how this works in practice? Check out …“), kein dritter Block. */}
+        <Base44SatzAufruf frage="Willst du in 60 Sekunden sehen, was zu dir passt?" linkText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-hinten" />
 
         <section>
           <H2 id={H.ausmacht.id}>{H.ausmacht.text}</H2>
@@ -800,8 +791,6 @@ const HalalEtf = () => {
           </Fliesstext>
         </section>
 
-        {/* S2: Am Handy steht die Karte „Unsere Nr. 1“ hier im Text, am Laptop klebt sie rechts. */}
-        <Base44AufrufRechts {...NR_EINS_KARTE} imFluss />
 
         <section>
           <H2 id={H.was.id}>{H.was.text}</H2>

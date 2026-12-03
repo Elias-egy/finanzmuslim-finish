@@ -7,7 +7,8 @@ import { depotAnzeige } from "@/data/anzeige/depot";
 import { existsSync, readFileSync } from "fs";
 import path from "path";
 import { MATCH_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { DEPOT_AUFRUF_ZIEL } from "@/components/blog/bestenlisteBase44";
+import { DEPOT_AUFRUF_ZIEL, SELBSTTEST_TEXT, SELBSTTEST_UNTERZEILE } from "@/components/blog/bestenlisteBase44";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { GESAMT_DE, VORN_SATZ, fotoAdresse } from "./blog/HalalEtf";
 
@@ -133,18 +134,22 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
   });
 
   // Prüfer-Funde 5, 9: Block und Schluss zeigen dieselben drei Anbieter wie die Top-3-Seite; jeder Satz mit Link auf einen Vergleich trägt „Werbung“.
-  it("D1: alle Depot-Aufrufe zeigen die drei vorderen Depots des Depot-Vergleichs (S Broker vorn), Vergleichs-Links ohne Etikett", () => {
+  it("D1: der Top-3-Block zeigt die drei vorderen Depots des Depot-Vergleichs (S Broker vorn), Karte rechts und Schluss nur die Nr. 1 ohne Ziffer, Vergleichs-Links ohne Etikett", () => {
     const c = zeige();
     const logos = (stelle: string) => [...c.querySelectorAll(`${stelle} ol li`)].map((li) => (li.querySelector("img")?.getAttribute("alt") ?? li.querySelector("[title]")?.getAttribute("title") ?? "").replace(/ Logo$/, ""));
     const block = logos('[data-form="top3"]').map((n) => n.replace(/^\d/, ""));
-    const schluss = logos('[data-vorlage="schluss-aufruf"]');
     expect(block.length).toBe(3);
     expect(block).toEqual(topDrei().map((t) => t.anbieter.name));
     expect(block[0]).toBe(topDrei()[0].anbieter.name);
-    // S2 (Nacharbeit): Schluss und Karte rechts zeigen nur die Nr. 1
-    expect(schluss.map((n) => n.replace(/^\d/, ""))).toEqual([block[0]]);
-    expect(logos('[data-form="top3-zwei"]').map((n) => n.replace(/^\d/, ""))).toEqual(block);
-    expect(logos('[data-vorlage="aufruf-rechts"]:not([data-im-fluss])').map((n) => n.replace(/^\d/, ""))).toEqual([block[0]]);
+    // Runde 5: Karte rechts zeigt nur das Logo der Nr. 1 (ohne Ziffer), der Schluss statt der Logos das Bildschirmfoto der Nr. 1; die Form „top3-zwei“ gibt es nicht mehr
+    const einLogo = [...c.querySelectorAll('[data-vorlage="aufruf-rechts"] [data-ein-logo] [title]')].map((l) => l.getAttribute("title"));
+    expect(einLogo).toEqual([block[0]]);
+    expect(c.querySelectorAll('[data-vorlage="aufruf-rechts"] ol, [data-vorlage="aufruf-rechts"] b').length).toBe(0);
+    expect(c.querySelector('[data-form="top3-zwei"]')).toBeNull();
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(schluss.querySelectorAll("ol, ol li, b").length).toBe(0);
+    expect(topDrei()[0].anbieter.name).toBe("S Broker");
+    expect(schluss.querySelector("img[data-schluss-bild]")!.getAttribute("src")).toBe("/blog/versus/s-broker-startseite.jpg");
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     expect(text.querySelector('[data-etikett="werbung"]')).toBeNull();
     const faq = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
@@ -167,7 +172,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
 
   // Prüfer Muster 3 (02.12.2026): neue Halal-Sätze S4, S5 gestrichen, keine grauen Platzhalter, Fragen in zwei kurzen Absätzen. Seit SEO100
   // (Prüfliste B9, B14, B22): genau ein Aufruf im Text (C3, Top-3-Seite) nach dem Einstieg, Fotos ohne Unterzeile, kein Autorkasten, kein Google-Kasten.
-  it("hält die Berichtigungen aus dem Prüfbericht Muster 3 und die Prüfliste B9, B14, B22 fest", () => {
+  it("hält die Berichtigungen aus dem Prüfbericht Muster 3 und die Prüfliste B9, B14, B22 fest, mit Selbsttest, Block und zwei Satz-Aufrufen", () => {
     const c = zeige();
     const text = c.textContent ?? "";
     expect(text).not.toContain("Wer das bei welchem ETF prüft, steht beim Eintrag.");
@@ -192,52 +197,77 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
       "was-ist-ein-halal-etf",
       "haeufige-fragen",
     ]);
-    // R6, D9: drei blaue Blöcke im Text (früh, Finde dein Match in der Mitte, hinten), der gelbe C3 ist weg
+    // R6, D9 (Runde 5): zwei blaue Blöcke im Text (der Selbsttest vorn, „Wo kaufst du diese ETFs?“ unter „Kurz gesagt“) und zwei Satz-Aufrufe, der gelbe C3 ist weg
+    const folgt = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     const bloecke = [...c.querySelectorAll('[data-vorlage="aufruf-block"]')];
-    // M4 (Nacharbeit): „Wo kaufst du diese ETFs?“ steht hinter den sieben Einträgen, die Mitte (match) steht zwischen den Einträgen davor
-    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["match", "top3", "top3-zwei"]);
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["match", "top3"]);
     expect(c.querySelector('[data-variante="c3"]')).toBeNull();
+    expect(c.querySelector('[data-form="top3-zwei"]')).toBeNull();
+    // der Selbsttest steht vor „So haben wir verglichen“, goldene Pille mit Text und Unterzeile
+    expect(bloecke[0].textContent).toContain(`Welches der ${depotAnzahl} Depots passt zu dir?`);
+    expect(folgt(bloecke[0], c.querySelector("h2#so-haben-wir-verglichen")!)).toBe(true);
+    const test = bloecke[0].querySelector("a")!;
+    expect(test.getAttribute("href")).toBe(MATCH_ZIEL);
+    expect(test.textContent).toBe(SELBSTTEST_TEXT);
+    for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(test.className).toContain(k);
+    expect(bloecke[0].textContent).toContain(SELBSTTEST_UNTERZEILE);
+    expect(bloecke[0].textContent).not.toMatch(/Finde dein Match|Welches Depot passt zu dir\?/);
+    // M4, Runde 5: „Wo kaufst du diese 7 ETFs?“ steht direkt hinter dem Abschnitt „Kurz gesagt“, vor der Überschrift der Liste
     const aufruf = bloecke[1];
-    expect(c.querySelector(`article#${anker(etfListe[6])}`)!.compareDocumentPosition(aufruf) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(aufruf.compareDocumentPosition(c.querySelector("h2#weitere-halal-etfs")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(aufruf.previousElementSibling!.tagName).toBe("SECTION");
+    expect(aufruf.previousElementSibling!.querySelector("h2")!.id).toBe("kurz-gesagt");
+    expect(aufruf.nextElementSibling!.querySelector("h2")!.id).toBe("die-besten-halal-etfs");
     expect(aufruf.textContent).not.toContain("Öffnet unseren");
-    expect(aufruf.textContent).toContain("Wo kaufst du diese ETFs?");
+    expect(aufruf.textContent).toContain(`Wo kaufst du diese ${etfListe.length} ETFs?`);
     expect(aufruf.querySelector("a")?.textContent).toBe("Finde einen passenden Broker");
     expect(aufruf.querySelector("a")?.getAttribute("href")).toBe(DEPOT_AUFRUF_ZIEL);
-    expect(bloecke[0].textContent).toContain("Welches Depot passt zu dir?");
-    expect(bloecke[2].textContent).toContain(`Warum ${topDrei()[0].anbieter.name} vorn liegt`);
-    expect(bloecke[2].textContent).toContain(`${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen. Im Vergleich siehst du, was den Unterschied macht.`);
-    expect(bloecke[2].querySelector("a")?.textContent).toBe("Unterschiede ansehen");
-    // A4 (Runde 4): Karte rechts und Schluss führen zur Nr. 1 des Depot-Vergleichs (Partnerlink aus den Daten, Sternchen), nicht in den ganzen Vergleich
-    // S2: die Karte nennt die Nr. 1 beim Namen und führt als Karte im Text auch am Handy zu ihr
-    const karte = c.querySelector('[data-vorlage="aufruf-rechts"]:not([data-im-fluss])')!;
-    expect(karte.textContent).toContain(`Unsere Nr.\u00a01: ${topDrei()[0].anbieter.name}`);
-    expect(karte.textContent).toContain(`Platz ${topDrei()[0].platz} von ${depotAnzahl} Depots`);
-    expect(karte.querySelector("a")!.textContent).toBe("Entdecke unsere Nr.\u00a01*");
+    expect(bloecke[0].textContent).not.toContain(`Warum ${topDrei()[0].anbieter.name} vorn liegt`);
+    expect(c.textContent).not.toContain("Unterschiede ansehen");
+    // zwei Satz-Aufrufe: nach Platz 4 und nach der Rendite-Tabelle
+    const saetze = [...c.querySelectorAll('p[data-vorlage="aufruf-satz"]')];
+    expect(saetze.length).toBe(2);
+    // Depots, die alle ETFs der Liste führen, aus denselben Daten wie die Seite
+    const alleAnbieter = [...new Set(etfListe.flatMap((e) => kaufbarBei(e.isin)))];
+    const alleAcht = alleAnbieter.filter((d) => etfsBei(d, etfListe) === etfListe.length);
+    expect(alleAcht.length).toBeGreaterThan(0);
+    expect(saetze[0].textContent).toBe(`Willst du sehen, welche ${alleAcht.length} Depots alle ${etfListe.length} ETFs führen? ${ANKER_VERGLEICH["/vergleich/depot"]} →`);
+    expect(saetze[0].querySelector("a")!.getAttribute("href")).toBe(DEPOT_AUFRUF_ZIEL);
+    expect(folgt(c.querySelector(`article#${anker(etfListe[3])}`)!, saetze[0])).toBe(true);
+    expect(folgt(saetze[0], c.querySelector(`article#${anker(etfListe[4])}`)!)).toBe(true);
+    expect(saetze[1].textContent).toBe(`Willst du in 60 Sekunden sehen, was zu dir passt? ${SELBSTTEST_TEXT} →`);
+    expect(saetze[1].querySelector("a")!.getAttribute("href")).toBe(MATCH_ZIEL);
+    expect(folgt(c.querySelector("#rendite table")!, saetze[1])).toBe(true);
+    expect(folgt(saetze[1], c.querySelector("h2#was-macht-gute-halal-etfs-aus")!)).toBe(true);
+    // Runde 5: die Karte rechts gibt es genau einmal und wiederholt den Schluss (Titel, kurzer Knopf, Logo der Nr. 1); sie klebt nicht
+    const rechtsAlle = c.querySelectorAll('[data-vorlage="aufruf-rechts"]');
+    expect(rechtsAlle.length).toBe(1);
+    expect(c.querySelector("[data-im-fluss]")).toBeNull();
+    const karte = rechtsAlle[0];
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(karte.className).not.toContain("sticky");
+    expect(karte.textContent).not.toMatch(/Unsere Nr\.|Platz \d+ von/);
+    expect(karte.getAttribute("aria-label")).toBe(schluss.querySelector("p")!.textContent);
+    // A4: Karte rechts und Schluss führen zur Nr. 1 des Depot-Vergleichs (Partnerlink aus den Daten, rel sponsored nofollow, ohne Sternchen), nicht in den ganzen Vergleich
+    expect(karte.querySelector("a")!.textContent).toBe("Ich möchte starten");
     expect(karte.querySelector("a")!.getAttribute("href")).toBe(topDrei()[0].anbieter.link);
-    expect(karte.querySelector("a")!.getAttribute("rel")).toContain("sponsored");
-    const imFluss = c.querySelector('[data-vorlage="aufruf-rechts"][data-im-fluss]')!;
-    expect(imFluss.className).toContain("xl:hidden");
-    expect(imFluss.closest('[data-vorlage="beitragstext"]')).not.toBeNull();
-    expect(imFluss.querySelector("a")!.getAttribute("href")).toBe(topDrei()[0].anbieter.link);
-    // D9: kein Knopftext doppelt
-    const knoepfe = [...bloecke, karte, c.querySelector('[data-vorlage="schluss-aufruf"]')!].map((w) => w.querySelector("a")!.textContent);
+    expect(karte.querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
+    expect(karte.querySelector("a")!.getAttribute("aria-label")).toBe(`Ich möchte starten bei ${topDrei()[0].anbieter.name}`);
+    // Runde 5: keine Platz-Ziffern in Block, Karte rechts und Schluss (das Podest im Titelbild ist etwas anderes)
+    expect(c.querySelectorAll('[data-vorlage="aufruf-block"] [data-platz], [data-vorlage="aufruf-rechts"] [data-platz], [data-vorlage="schluss-aufruf"] [data-platz]').length).toBe(0);
+    // D9: kein Block wiederholt den Knopftext eines anderen Blocks
+    const knoepfe = bloecke.map((w) => w.querySelector("a")!.textContent);
     expect(new Set(knoepfe).size).toBe(knoepfe.length);
-    expect(bloecke[0].querySelector("a")?.getAttribute("href")).toBe(MATCH_ZIEL);
-    expect(c.querySelector(`article#${anker(etfListe[3])}`)!.compareDocumentPosition(bloecke[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(bloecke[0].compareDocumentPosition(c.querySelector(`article#${anker(etfListe[4])}`)!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(bloecke[2].querySelector("a")?.getAttribute("href")).toBe(DEPOT_AUFRUF_ZIEL);
     // Kein Link je Eintrag zum Depot-Vergleich mehr (Base44 hat ihn nicht), keine Partnerlinks
     expect(c.querySelectorAll('[data-aufruf="eintrag-depot-vergleich"]').length).toBe(0);
-    // Partnerlinks nur in den Aufrufen zur Nr. 1 (Karte im Text am Handy, Karte rechts, Schluss; A4, S2), nie in den Einträgen
-    expect([...c.querySelectorAll('a[href^="/out/"]')].map((a) => a.getAttribute("href"))).toEqual(Array(3).fill(topDrei()[0].anbieter.link));
-    expect([...c.querySelectorAll('[data-vorlage="beitragstext"] a[href^="/out/"]')].every((a) => a.closest("[data-im-fluss]"))).toBe(true);
-    // B22: kein Autorkasten, kein „Passt dazu“; D7: der Google-Kasten steht seit Runde 3 weit oben, vor dem ersten blauen Aufruf
+    // Partnerlinks nur in den zwei Knöpfen zur Nr. 1 (Karte rechts und Schluss; A4), weder im Text noch in den Einträgen
+    expect([...c.querySelectorAll('a[href^="/out/"]')].map((a) => a.getAttribute("href"))).toEqual(Array(2).fill(topDrei()[0].anbieter.link));
+    expect(c.querySelectorAll('[data-vorlage="beitragstext"] a[href^="/out/"]').length).toBe(0);
+    // B22: kein Autorkasten, kein „Passt dazu“; D7: der Google-Kasten steht weit oben, nach dem Selbsttest, vor dem Block „Wo kaufst du …“
     expect(c.querySelector('[data-vorlage="autorkasten"]')).toBeNull();
     const google = c.querySelectorAll('a[href*="google.com/preferences/source"]');
     expect(google.length).toBe(1);
-    expect(google[0].compareDocumentPosition(aufruf) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(folgt(bloecke[0], google[0])).toBe(true);
+    expect(folgt(google[0], aufruf)).toBe(true);
     expect(c.querySelector("h2#so-haben-wir-verglichen")!.compareDocumentPosition(google[0]) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
     expect(c.querySelector("#passt-dazu")).toBeNull();
   });
@@ -273,7 +303,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     kurz.forEach((t, i) => expect(t.startsWith(`${etfListe[i].kurz ?? etfListe[i].name}: am besten für ${etfListe[i].amBestenFuer}`), t).toBe(true));
     // B9: Oberzeile gibt es nicht, der Titel nennt die Zahl der Depots aus dem Depot-Vergleich
     const aufruf = c.querySelector('[data-vorlage="aufruf-block"][data-form="top3"]')!.textContent ?? "";
-    expect(aufruf).toContain("Wo kaufst du diese ETFs?");
+    expect(aufruf).toContain(`Wo kaufst du diese ${etfListe.length} ETFs?`);
     expect(aufruf).not.toMatch(/Top 3/);
     // B14, R8, D11: Hauptseiten der Anbieter, unverändert im Zuschnitt 16:9. Ein Foto steht nur, wenn die Datei in public/blog/halal-etf liegt
     // (Invesco, HANetf und HSBC legt ein zweiter Helfer unter festen Namen ab); die justETF-Fotos sind raus.
@@ -404,6 +434,9 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(erster.querySelector("a")?.getAttribute("href")).toBe("#die-besten-halal-etfs");
     // B17, R5: Inhalt mit allen H2 und den acht Einträgen (H3), so lang wie bei Base44, kein Ring
     const inhalt = c.querySelector('[data-vorlage="inhalt"]')!;
+    // Runde 5: das Verzeichnis klebt immer und scrollt in sich (immerKleben)
+    expect(inhalt.className).toContain("sticky top-[100px]");
+    expect(inhalt.querySelector('[data-vorlage="toc-kasten"]')!.className).toContain("max-h-[calc(100vh-116px)]");
     for (const h of c.querySelectorAll("h2[id]")) expect(inhalt.querySelector(`a[href="#${h.id}"]`), h.id).not.toBeNull();
     etfListe.forEach((e) => expect(inhalt.querySelector(`a[href="#${anker(e)}"]`), e.name).not.toBeNull());
     expect(inhalt.querySelectorAll("li").length).toBe(c.querySelectorAll("h2[id]").length + 2 + etfListe.length);
@@ -412,16 +445,20 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     // B21: H2 „Häufige Fragen zu Halal ETFs“, offen
     expect(c.querySelector("h2#haeufige-fragen")!.textContent).toBe("Häufige Fragen zu Halal ETFs");
     expect(c.querySelector("details")).toBeNull();
-    // B23: Schluss über die ganze Breite mit gelbem Knopf zum Depot-Vergleich
+    // B23: Schluss über die ganze Breite mit gelbem Knopf zur Nr. 1
     const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
     expect(schluss.className).toContain("min-h-[100svh]");
+    expect(schluss.className).toContain("md:min-h-[690px]");
     // A3, A4, H5: der Schluss bleibt „Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen“, führt aber zur Nr. 1, nicht in den Depot-Vergleich
     expect(schluss.textContent).toContain("Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen");
     expect(schluss.querySelector("a")?.getAttribute("href")).toBe(topDrei()[0].anbieter.link);
-    expect(schluss.querySelector("a")?.getAttribute("rel")).toContain("sponsored");
-    // S2: Name der Nr. 1 am Knopf und in der Zeile im Schluss
-    expect(schluss.querySelector("a")?.textContent).toBe(`Ich möchte meine Halal ETFs kaufen bei ${topDrei()[0].anbieter.name}*`);
-    expect(schluss.querySelector("[data-nr-eins-zeile]")!.textContent).toBe(`Unsere Nr.\u00a01: ${topDrei()[0].anbieter.name}`);
+    expect(schluss.querySelector("a")?.getAttribute("rel")).toBe("sponsored nofollow");
+    // Runde 5: kurzer Knopf ohne Sternchen, der Name der Nr. 1 steht im zugänglichen Namen; keine Zeile „Unsere Nr. 1“, keine Ziffer, dafür das Bild der Nr. 1
+    expect(schluss.querySelector("a")?.textContent).toBe("Ich möchte starten");
+    expect(schluss.querySelector("a")?.getAttribute("aria-label")).toBe(`Ich möchte starten bei ${topDrei()[0].anbieter.name}`);
+    expect(schluss.querySelector("[data-nr-eins-zeile]")).toBeNull();
+    expect(schluss.textContent).not.toMatch(/Unsere Nr\./);
+    expect(schluss.querySelector("img[data-schluss-bild]")).not.toBeNull();
   });
 
   // N8: die Zahl „in Deutschland“ ist überall dieselbe und kommt aus den Daten (Liste plus „Weitere“), der Einstieg sagt nicht „alle acht“
@@ -445,7 +482,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(VORN_SATZ).toBe(`${vorn} führt ${n === etfListe.length ? `alle ${n}` : `${n} der ${etfListe.length}`} ETFs dieser Liste.`);
     const aufruf = c.querySelector('[data-vorlage="aufruf-block"][data-form="top3"]')!;
     expect(aufruf.querySelector("p:not(:first-child)")!.textContent).toBe(VORN_SATZ);
-    expect(aufruf.textContent).toContain("Wo kaufst du diese ETFs?");
+    expect(aufruf.textContent).toContain(`Wo kaufst du diese ${etfListe.length} ETFs?`);
   });
 
   // N11: die Fußnote unter der Tabelle ist „¹“, kein Sternchen, damit sie nicht wie ein Partnerlink wirkt

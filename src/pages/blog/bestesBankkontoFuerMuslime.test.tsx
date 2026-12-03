@@ -6,6 +6,10 @@ import { existsSync } from "fs";
 import path from "path";
 import { giroAnzahl, giroOhneZinsen, giroReihe, giroTop3 } from "@/data/giroRatgeber";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
+import { SELBSTTEST_TEXT, SELBSTTEST_UNTERZEILE } from "@/components/blog/bestenlisteBase44";
+
+/** Linktext zum Girokonto-Vergleich im Beitrag (steht wortgleich in BestesBankkontoFuerMuslime.tsx). */
+const ANKER_BANKKONTO = "Die besten Bankkonten für Muslime im Vergleich";
 
 /** Liegt das Foto wirklich im Ordner public? (D11: ein Foto greift nur, wenn die Datei da ist.) */
 const dateiDa = (src: string) => existsSync(path.resolve(__dirname, "../../../public", src.replace(/^\//, "")));
@@ -14,7 +18,7 @@ const dateiDa = (src: string) => existsSync(path.resolve(__dirname, "../../../pu
  * SEO100: /blog/bestes-bankkonto-fuer-muslime (vorher /blog/islamische-bank), die Bestenliste eins zu eins nach base44.com/guides/best-ai-website-builders
  * (Prüfliste B1 bis B24), gleicher Aufbau wie /blog/halal-etf. Runde 2 (Elias SEO100-06): Titel „Bestes Bankkonto für Muslime“, nur die KT Bank
  * heißt „islamische Bank“, Stelle 01 ist die KT Bank, danach die sechs Konten in der Reihenfolge des Girokonto-Vergleichs, Liste und Tabelle gleich
- * geordnet; vier blaue Aufrufe (R6); Fotos nur von Bankseiten (R8, R10).
+ * geordnet; zwei blaue Blöcke und zwei Satz-Aufrufe im Text (R6, Runde 5); Fotos nur von Bankseiten (R8, R10).
  */
 describe("/blog/bestes-bankkonto-fuer-muslime", () => {
   beforeAll(() => {
@@ -141,7 +145,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(c.querySelector("table")!.textContent).not.toMatch(/halal|haram/i);
   });
 
-  it("B2, B8, R6, A2, A4, D9, D7: erste Zeile „Top 3 Bankkonten“ bleibt, drei blaue Aufrufe mit wechselnden Titeln und Knöpfen, Karte rechts und Schluss führen zur Nr. 1 (Norisbank), kein „Werbung“, Google-Kasten oben", () => {
+  it("B2, B8, R6, A2, A4, D9, D7: erste Zeile „Top 3 Bankkonten“ bleibt, zwei blaue Blöcke und zwei Satz-Aufrufe im Text, Karte rechts und Schluss führen mit kurzem Knopf zur Nr. 1 (Norisbank), kein „Werbung“, Google-Kasten vor dem ersten Block", () => {
     const c = zeige();
     const erste = c.querySelector('[data-vorlage="beitragstext"] p')!;
     expect(erste.querySelector("strong")).toBeTruthy();
@@ -150,55 +154,79 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(erste.querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Zu den Top 3 →");
     expect(erste.querySelector('[data-etikett="werbung"]')).toBeNull();
     const bloecke = [...c.querySelectorAll('[data-vorlage="beitragstext"] [data-vorlage="aufruf-block"]')];
-    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "top3-zwei"]);
-    expect(bloecke[0].textContent).toContain(`Die besten Konten für Muslime aus ${giroAnzahl}`);
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match"]);
+    expect(c.querySelector('[data-vorlage="aufruf-block"][data-form="top3-zwei"]')).toBeNull();
+    expect(bloecke[0].textContent).toContain(`Die besten 3 Konten für Muslime aus ${giroAnzahl}`);
     expect(bloecke[0].querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Zeig mir den Vergleich");
-    expect(bloecke[1].textContent).toContain("Noch unsicher, welches Konto passt?");
-    expect(bloecke[2].textContent).toContain("Welches Konto liegt im Vergleich vorn?");
-    expect(bloecke[2].textContent).toContain(`${giroOhneZinsen} der ${giroAnzahl} Bankkonten kannst du ohne Zinsen nutzen. Im Vergleich siehst du, was den Unterschied macht.`);
-    expect(bloecke[2].querySelector("a")!.textContent).toBe("Unterschiede ansehen");
-    expect(bloecke[1].querySelector('a[href="/check?art=konto"]')!.textContent).toMatch(/Finde dein Match/);
-    expect(bloecke[2].querySelector('a[href="/vergleich/girokonto"]')).toBeTruthy();
+    // „match“ ist der Selbsttest: goldene Pille mit Text und Unterzeile, Ziel der Check Bankkonto
+    expect(bloecke[1].textContent).toContain(`Noch unsicher, welches der ${giroAnzahl} Konten passt?`);
+    const test = bloecke[1].querySelector('a[href="/check?art=konto"]')!;
+    expect(test.textContent).toBe(SELBSTTEST_TEXT);
+    for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(test.className).toContain(k);
+    expect(bloecke[1].textContent).toContain(SELBSTTEST_UNTERZEILE);
+    expect(bloecke[1].textContent).not.toMatch(/Finde dein Match/);
+    expect(c.textContent).not.toContain("Welches Konto liegt im Vergleich vorn?");
+    expect(c.textContent).not.toContain("Unterschiede ansehen");
     expect(c.querySelector('[data-etikett="werbung"]')).toBeNull();
     expect(c.textContent).not.toMatch(/Werbung/);
     const hinweise = c.querySelectorAll('[data-vorlage="partner-hinweis"]');
     expect(hinweise.length).toBe(1);
     expect(hinweise[0].nextElementSibling!.contains(c.querySelector("#haeufige-fragen"))).toBe(true);
     // D7: der Google-Kasten steht vor dem ersten blauen Aufruf
+    const folgt = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     const google = c.querySelectorAll('a[href*="google.com/preferences/source"]');
     expect(google.length).toBe(1);
-    expect(google[0].compareDocumentPosition(bloecke[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    // D9: kein Knopftext doppelt
-    const knoepfe = [...bloecke, c.querySelector('[data-vorlage="aufruf-rechts"]:not([data-im-fluss])')!, c.querySelector('[data-vorlage="schluss-aufruf"]')!].map((w) => w.querySelector("a")!.textContent);
+    expect(folgt(google[0], bloecke[0])).toBe(true);
+    // Runde 5: der Selbsttest steht nach „Kurz gesagt“ und vor der Liste der Konten
+    expect(folgt(c.querySelector("#kurz-gesagt")!.closest("section")!, bloecke[1])).toBe(true);
+    expect(folgt(bloecke[1], c.querySelector("#die-konten-ohne-zinsen")!)).toBe(true);
+    // zwei Satz-Aufrufe: einer nach dem Eintrag der BBBank, einer im Abschnitt „Welches Konto passt zu dir?“
+    const saetze = [...c.querySelectorAll('[data-vorlage="beitragstext"] p[data-vorlage="aufruf-satz"]')];
+    expect(saetze.length).toBe(2);
+    expect(saetze[0].textContent).toBe(`Willst du alle ${giroAnzahl} Konten nebeneinander sehen? ${ANKER_BANKKONTO} →`);
+    expect(saetze[0].querySelector("a")!.getAttribute("href")).toBe("/vergleich/girokonto");
+    expect(folgt(c.querySelector("article#bbbank")!, saetze[0])).toBe(true);
+    expect(folgt(saetze[0], c.querySelector("article#consorsbank")!)).toBe(true);
+    expect(saetze[1].textContent).toBe(`Willst du in 60 Sekunden sehen, was zu dir passt? ${SELBSTTEST_TEXT} →`);
+    expect(saetze[1].querySelector("a")!.getAttribute("href")).toBe("/check?art=konto");
+    expect(c.querySelector("h2#welches-konto-passt")!.closest("section")!.contains(saetze[1])).toBe(true);
+    // D9: kein Block wiederholt Knopftext oder Titel eines anderen; Karte rechts und Schluss wiederholen sich bewusst (Base44: Seitenkarte = Schluss)
+    const rechtsAlle = c.querySelectorAll('[data-vorlage="aufruf-rechts"]');
+    expect(rechtsAlle.length).toBe(1);
+    expect(c.querySelector("[data-im-fluss]")).toBeNull();
+    const knoepfe = bloecke.map((w) => w.querySelector("a")!.textContent);
     expect(new Set(knoepfe).size).toBe(knoepfe.length);
-    // S2 (Nacharbeit): die Karte nennt die Nr. 1 beim Namen, Platz aus den Daten, nur ihr Logo; dieselbe Karte steht am Handy im Text
-    const karte = c.querySelector('[data-vorlage="aufruf-rechts"]:not([data-im-fluss])')!;
-    expect(karte.textContent).toContain(`Unsere Nr.\u00a01: ${giroReihe[0].name}`);
-    expect(karte.textContent).toContain(`Platz 1 von ${giroAnzahl} Konten`);
-    expect(karte.querySelectorAll("ol li").length).toBe(1);
-    const imFluss = c.querySelector('[data-vorlage="aufruf-rechts"][data-im-fluss]')!;
-    expect(imFluss.className).toContain("xl:hidden");
-    expect(imFluss.closest('[data-vorlage="beitragstext"]')).not.toBeNull();
-    expect(imFluss.querySelector("a")!.getAttribute("href")).toBe(giroReihe[0].link);
+    const karte = rechtsAlle[0];
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(karte.className).not.toContain("sticky");
+    expect(karte.getAttribute("aria-label")).toBe(schluss.querySelector("p")!.textContent);
+    expect(karte.textContent).not.toMatch(/Unsere Nr\.|Platz \d+ von/);
+    expect(karte.querySelectorAll("ol li, b").length).toBe(0);
     // der gelbe Block C3 mit dunklem Rand ist weg
     expect(c.querySelector('[data-variante="c3"]')).toBeNull();
-    // Aufruf rechts und Schluss
-    // A4: direkt zur Nr. 1 des Vergleichs (Norisbank, Partnerlink aus den Daten, Sternchen, rel sponsored), der Schluss nicht in den ganzen Vergleich
+    // A4: direkt zur Nr. 1 des Vergleichs (Norisbank, Partnerlink aus den Daten, rel sponsored nofollow, ohne Sternchen), Schluss und Karte mit demselben kurzen Knopf
     const nr1 = giroReihe[0].link!;
     expect(nr1).toBe("/out/norisbank");
-    const rechts = c.querySelector('[data-vorlage="aufruf-rechts"]:not([data-im-fluss]) a')!;
+    const rechts = karte.querySelector("a")!;
     expect(rechts.getAttribute("href")).toBe(nr1);
-    expect(rechts.getAttribute("rel")).toContain("sponsored");
-    expect(rechts.textContent).toBe("Entdecke unsere Nr.\u00a01*");
-    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(rechts.getAttribute("rel")).toBe("sponsored nofollow");
+    expect(rechts.textContent).toBe("Ich möchte starten");
+    expect(rechts.getAttribute("aria-label")).toBe(`Ich möchte starten bei ${giroReihe[0].name}`);
+    // Runde 5: keine Platz-Ziffern in Block, Karte rechts und Schluss (das Podest im Titelbild ist etwas anderes)
+    expect(c.querySelectorAll('[data-vorlage="aufruf-block"] [data-platz], [data-vorlage="aufruf-rechts"] [data-platz], [data-vorlage="schluss-aufruf"] [data-platz]').length).toBe(0);
     expect(schluss.querySelector("a")!.getAttribute("href")).toBe(nr1);
-    expect(schluss.querySelector("a")!.getAttribute("rel")).toContain("sponsored");
-    // S2: der Name der Nr. 1 steht am Knopf und in der Zeile „Unsere Nr. 1: Norisbank“; M2: kein Urteil „Das beste Bankkonto“, sondern „unsere Nr. 1 im Vergleich“
-    expect(schluss.querySelector("a")!.textContent).toBe(`Ich möchte ein Konto ohne Zinsen bei der ${giroReihe[0].name}*`);
-    expect(schluss.querySelector("[data-nr-eins-zeile]")!.textContent).toBe(`Unsere Nr.\u00a01: ${giroReihe[0].name}`);
+    expect(schluss.querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
+    expect(schluss.querySelector("a")!.textContent).toBe("Ich möchte starten");
+    expect(schluss.querySelector("a")!.getAttribute("aria-label")).toBe(`Ich möchte starten bei ${giroReihe[0].name}`);
+    expect(schluss.querySelector("[data-nr-eins-zeile]")).toBeNull();
+    expect(schluss.textContent).not.toMatch(/Unsere Nr\./);
+    expect(schluss.className).toContain("md:min-h-[690px]");
+    // M2: kein Urteil „Das beste Bankkonto“
     expect(schluss.textContent).toContain("Ein Bankkonto für Muslime, ohne Zinsen und ohne Dispo");
     expect(schluss.textContent).not.toMatch(/Das beste Bankkonto/);
     expect(c.textContent).not.toMatch(/Das beste Bankkonto/);
+    // keine Knöpfe mit Sternchen; der Textlink zur Norisbank im Eintrag behält es
+    for (const k of c.querySelectorAll("aside a")) expect(k.textContent).not.toContain("*");
   });
 
   it("B10, B11, B16, B21, B22: Abschnitte wie Base44, Fragen offen, kein Autorkasten", () => {
@@ -237,7 +265,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
   });
 
   // Prüfer-Funde 1, 2: Block und Schluss zeigen die Top 3 des Girokonto-Vergleichs (nicht die Depots), Ziel ist der Girokonto-Vergleich.
-  it("Block und Schluss zeigen dieselben drei Girokonten wie der Girokonto-Vergleich, keine Depot-Logos", () => {
+  it("Block, Karte rechts und Schluss: der Block zeigt dieselben drei Girokonten wie der Girokonto-Vergleich, Karte und Schluss nur das Logo der Nr. 1, keine Depot-Logos", () => {
     const c = zeige();
     const erwartet = giroTop3.map((a) => a.name);
     expect(erwartet.length).toBe(3);
@@ -247,12 +275,19 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
       for (const n of erwartet) expect(text, `${stelle}: ${n}`).toContain(n);
       expect(text).not.toMatch(/flatex|Smartbroker|Traders Place|S Broker/);
     }
-    // S2: Karte rechts und Schluss zeigen nur die Nr. 1 des Girokonto-Vergleichs
-    for (const stelle of ['[data-vorlage="aufruf-rechts"]', '[data-vorlage="schluss-aufruf"]']) {
-      const namen = [...c.querySelectorAll(`${stelle} ol img, ${stelle} ol [title]`)].map((x) => x.getAttribute("alt") ?? x.getAttribute("title") ?? "");
-      expect(namen.join(" | "), stelle).toContain(giroReihe[0].name);
-      expect(namen.join(" | "), stelle).not.toMatch(/flatex|Smartbroker|Traders Place|S Broker|BBBank|Consorsbank/);
-    }
+    // Runde 5: die Karte rechts zeigt nur das Logo der Nr. 1 des Girokonto-Vergleichs
+    const karteNamen = [...c.querySelectorAll('[data-vorlage="aufruf-rechts"] [data-ein-logo] img, [data-vorlage="aufruf-rechts"] [data-ein-logo] [title]')].map((x) => x.getAttribute("alt") ?? x.getAttribute("title") ?? "");
+    expect(karteNamen.join(" | ")).toContain(giroReihe[0].name);
+    expect(karteNamen.join(" | ")).not.toMatch(/flatex|Smartbroker|Traders Place|S Broker|BBBank|Consorsbank/);
+    // Runde 5: der Schluss zeigt nur das Logo der Norisbank (ein Logo, kein Bildschirmfoto, keine Liste, keine Ziffer)
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(schluss.querySelector("img[data-schluss-bild]")).toBeNull();
+    const schlussNamen = [...schluss.querySelectorAll("[data-ein-logo] img, [data-ein-logo] [title]")].map((x) => x.getAttribute("alt") ?? x.getAttribute("title") ?? "");
+    expect(schluss.querySelectorAll("[data-ein-logo]").length).toBe(1);
+    expect(schlussNamen.join(" | ")).toContain(giroReihe[0].name);
+    expect(schlussNamen.join(" | ")).not.toMatch(/flatex|Smartbroker|Traders Place|S Broker|BBBank|Consorsbank/);
+    expect(schluss.querySelectorAll("ol, ol li, b, [data-platz]").length).toBe(0);
+    expect(schluss.textContent).not.toMatch(/flatex|Smartbroker|Traders Place|S Broker/);
   });
 
   // Prüfer-Funde 3, 8, 9: nur Absätze unter „Welches Konto passt zu dir?“, Anker der Vergleiche, „Werbung“ an jedem Satz mit Partnerlink.
@@ -264,7 +299,8 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     for (const a of text.querySelectorAll('a[href="/vergleich/girokonto"]')) {
       if (a.closest('[data-vorlage="aufruf-block"]')) continue;
-      expect(["Zu den Top 3 →", "Die besten Bankkonten für Muslime im Vergleich"]).toContain(a.textContent);
+      // Runde 5: der Satz-Aufruf nach der BBBank trägt den Ankertext mit Pfeil
+      expect(["Zu den Top 3 →", ANKER_BANKKONTO, `${ANKER_BANKKONTO} →`]).toContain(a.textContent);
     }
     for (const a of text.querySelectorAll('a[href="/vergleich/depot"]')) expect(a.textContent).toBe("Die besten Halal-Depots im Vergleich");
     expect(text.querySelector('[data-etikett="werbung"]')).toBeNull();
@@ -278,9 +314,11 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(JSON.stringify(faq)).not.toContain("Werbung");
   });
 
-  it("alle Zahlen aus den Daten: die Zahl der Konten im Aufruf ist giroAnzahl", () => {
+  it("alle Zahlen aus den Daten: die Zahl der Konten in Aufrufen und Sätzen ist giroAnzahl", () => {
     const c = zeige();
     expect(c.textContent).toContain(`aus ${giroAnzahl}`);
+    expect(c.textContent).toContain(`welches der ${giroAnzahl} Konten passt?`);
+    expect(c.textContent).toContain(`alle ${giroAnzahl} Konten nebeneinander`);
     expect(c.textContent).not.toMatch(/Fünf der sieben/);
   });
 
@@ -347,16 +385,18 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
   });
 
   // O2: der Aufruf in der Mitte trägt nicht den Titel einer Überschrift (Elias SEO100-09: „dass man nicht immer den gleichen Call to Action liest“)
-  it("O2: kein Titel eines Aufrufs ist gleich einer Überschrift, der Match-Aufruf heißt „Noch unsicher, welches Konto passt?“", () => {
+  it("O2: kein Titel eines Aufrufs ist gleich einer Überschrift, der Match-Aufruf heißt „Noch unsicher, welches der n Konten passt?“", () => {
     const c = zeige();
     const ueberschriften = new Set([...c.querySelectorAll("h1, h2, h3, h4")].map((h) => (h.textContent ?? "").trim()));
-    const titel = [...c.querySelectorAll('[data-vorlage="aufruf-block"], [data-vorlage="aufruf-rechts"], [data-vorlage="schluss-aufruf"]')]
-      .map((b) => (b.getAttribute("aria-label") ?? "").trim())
-      .filter(Boolean);
+    // Runde 5: zwei Blöcke und die Karte rechts tragen den Titel als aria-label, der Schluss als erster Absatz
+    const titel = [
+      ...[...c.querySelectorAll('[data-vorlage="aufruf-block"], [data-vorlage="aufruf-rechts"]')].map((b) => (b.getAttribute("aria-label") ?? "").trim()),
+      (c.querySelector('[data-vorlage="schluss-aufruf"] p')!.textContent ?? "").trim(),
+    ].filter(Boolean);
     expect(titel.length).toBeGreaterThanOrEqual(4);
     for (const t of titel) expect(ueberschriften.has(t), t).toBe(false);
     const match = c.querySelector('[data-vorlage="aufruf-block"][data-form="match"]')!;
-    expect(match.textContent).toContain("Noch unsicher, welches Konto passt?");
+    expect(match.textContent).toContain(`Noch unsicher, welches der ${giroAnzahl} Konten passt?`);
     expect(ueberschriften.has("Welches Konto passt zu dir?")).toBe(true);
   });
 

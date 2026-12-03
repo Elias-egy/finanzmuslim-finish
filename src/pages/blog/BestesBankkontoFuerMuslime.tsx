@@ -11,10 +11,12 @@ import {
   Base44Kopf,
   Base44Link,
   Base44Liste,
+  Base44SatzAufruf,
   Base44Schluss,
   Base44Seite,
   Base44Titelbild,
   PartnerHinweis,
+  SELBSTTEST_TEXT,
   type EintragFoto,
   type InhaltEintrag,
 } from "@/components/blog/bestenlisteBase44";
@@ -55,16 +57,15 @@ const ANKER_BANKKONTO = "Die besten Bankkonten für Muslime im Vergleich";
 /** Die Nr. 1 des Vergleichs (Norisbank, aus giroReihe) mit Partnerlink (/out/…) für „Entdecke unsere Nr. 1“ und den Schluss (A4). */
 const NR_EINS = giroReihe[0];
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
-/** Karte „Unsere Nr. 1: Name“ (S2, Runde 4 Nacharbeit): Name, Platz und Logo aus den Daten, rechts am Laptop und im Text am Handy (Prop `imFluss`). */
-const NR_EINS_KARTE = {
-  titel: `Unsere Nr.\u00a01: ${NR_EINS.name}`,
-  satz: `Platz 1 von ${giroAnzahl} Konten in unserem Vergleich`,
-  knopfText: "Entdecke unsere Nr.\u00a01",
+/** Schluss (A3, A4, M2): Knopf mit dem Namen der Nr. 1 aus den Daten. Die Karte rechts wiederholt ihn wie bei Base44 (Runde 5). */
+const SCHLUSS = {
+  titel: "Ein Bankkonto für Muslime, ohne Zinsen und ohne Dispo",
+  // Runde 5 (Elias SEO102-14: „Ich möchte ein Konto ohne Zinsen bei der Norisbank. Das ist zu lang … Ich möchte starten oder so“).
+  knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
-  logos: [NR_EINS_LOGO],
   partner: true,
 };
-/** Ziel von „Finde dein Match“ für das Bankkonto (Check Bankkonto, MATCH_TITEL.konto in bausteine.tsx). */
+/** Ziel des Selbsttests für das Bankkonto (Check Bankkonto, MATCH_TITEL.konto in bausteine.tsx). */
 const MATCH_ZIEL_KONTO = "/check?art=konto";
 
 /** Tabellen in der weißen Karte (R7, Base44: „das Schwarz ist dicker“): Namen in der ersten Spalte fett und dunkel, Unterzeile lesbar. */
@@ -469,17 +470,10 @@ const BestesBankkontoFuerMuslime = () => {
             url={URL_VOLL}
           />
         }
-        inhalt={<Base44Inhalt eintraege={INHALT} />}
-        rechts={<Base44AufrufRechts {...NR_EINS_KARTE} />}
-        schluss={
-          <Base44Schluss
-            titel="Ein Bankkonto für Muslime, ohne Zinsen und ohne Dispo"
-            knopfText={`Ich möchte ein Konto ohne Zinsen bei der ${NR_EINS.name}`}
-            ziel={NR_EINS.link!}
-            partner
-            nrEins={NR_EINS_LOGO}
-          />
-        }
+        inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
+        rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+        // Runde 5: ohne Bild, nur das Logo (Prüfer: das Foto der Norisbank zeigt Mauszeiger, Menü „Kredit“ und Getränke; ein sauberes Foto fehlt noch).
+        schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
         fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
       >
         <Fliesstext>
@@ -502,7 +496,7 @@ const BestesBankkontoFuerMuslime = () => {
         {/* Aufruf 1 (D9): früh, Neugier statt Anpreisen, die Zahl der Konten aus den Daten; Ziel ist der Girokonto-Vergleich. */}
         <Base44Aufruf
           form="top3"
-          titel={`Die besten Konten für Muslime aus ${giroAnzahl}`}
+          titel={`Die besten 3 Konten für Muslime aus ${giroAnzahl}`}
           knopfText="Zeig mir den Vergleich"
           ziel={GIRO}
           logos={GIRO_LOGOS}
@@ -567,6 +561,9 @@ const BestesBankkontoFuerMuslime = () => {
           </div>
         </section>
 
+        {/* Runde 5, Aufruf unter „Kurz gesagt“ (Elias SEO102-09: „unter kurz gesagt, mindestens“): der Selbsttest wie im Release, vorher in der Mitte der Liste. */}
+        <Base44Aufruf form="match" titel={`Noch unsicher, welches der ${giroAnzahl} Konten passt?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
+
         <section>
           <H2 id={H.liste.id}>{H.liste.text}</H2>
           <Base44Liste namen={KONTEN.map((k) => ({ id: k.id, text: k.name }))} />
@@ -584,16 +581,9 @@ const BestesBankkontoFuerMuslime = () => {
                   punkte={t.punkte}
                   kosten={t.kosten}
                 />
-                {/* Aufruf 2 (D9): in der Mitte „Finde dein Match“ für das Bankkonto, anderer Text und andere Anordnung. */}
+                {/* Runde 5, Mitte: wie Base44 zwischen zwei Plätzen nur ein fetter Satz mit Link, kein Block. */}
                 {k.id === "bbbank" && (
-                  <Base44Aufruf
-                    form="match"
-                    titel="Noch unsicher, welches Konto passt?"
-                    satz="Ein kurzer Check, dann siehst du, welches Konto zu dir passt."
-                    knopfText="Finde dein Match"
-                    ziel={MATCH_ZIEL_KONTO}
-                    stelle="text-mitte"
-                  />
+                  <Base44SatzAufruf frage={`Willst du alle ${giroAnzahl} Konten nebeneinander sehen?`} linkText={ANKER_BANKKONTO} ziel={GIRO} stelle="text-mitte" />
                 )}
               </Fragment>
             );
@@ -633,16 +623,8 @@ const BestesBankkontoFuerMuslime = () => {
               <a href="#bbbank" className="font-semibold text-foreground hover:text-primary">BBBank</a> in der Filiale.
             </p>
           </Fliesstext>
-          {/* Aufruf 3 (D9): hinten die Frage nach der Nummer 1 des Girokonto-Vergleichs aus den Daten, die Logos als Zeilen. */}
-          <Base44Aufruf
-            form="top3-zwei"
-            titel="Welches Konto liegt im Vergleich vorn?"
-            satz={`${giroOhneZinsen} der ${giroAnzahl} Bankkonten kannst du ohne Zinsen nutzen. Im Vergleich siehst du, was den Unterschied macht.`}
-            knopfText="Unterschiede ansehen"
-            ziel={GIRO}
-            logos={GIRO_LOGOS}
-            stelle="text-hinten"
-          />
+          {/* Runde 5, hinten: ein fetter Satz mit Link wie Base44 vor den FAQ, kein dritter Block. */}
+          <Base44SatzAufruf frage="Willst du in 60 Sekunden sehen, was zu dir passt?" linkText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-hinten" />
         </section>
 
         <section>
@@ -665,9 +647,6 @@ const BestesBankkontoFuerMuslime = () => {
             </ul>
           </Fliesstext>
         </section>
-
-        {/* S2: Am Handy steht die Karte „Unsere Nr. 1“ hier im Text, am Laptop klebt sie rechts. */}
-        <Base44AufrufRechts {...NR_EINS_KARTE} imFluss />
 
         <section>
           <H2 id={H.was.id}>{H.was.text}</H2>

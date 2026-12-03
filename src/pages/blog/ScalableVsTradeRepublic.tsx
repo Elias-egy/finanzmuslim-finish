@@ -22,9 +22,11 @@ import {
   Base44Inhalt,
   Base44Kopf,
   Base44Link,
+  Base44SatzAufruf,
   Base44Schluss,
   Base44Seite,
   PartnerHinweis,
+  SELBSTTEST_TEXT,
   type InhaltEintrag,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
@@ -99,13 +101,13 @@ const tr = (tradeRepublic as RohAnbieter | undefined) ?? finde("trade-republic-d
 const sb = finde("s-broker-direkt-depot");
 /** Die Nr. 1 des Depot-Vergleichs mit ihrem Partnerlink (/out/…), für die Aufrufe „Entdecke unsere Nr. 1“ (A4); der Name kommt aus den Daten, nie von Hand. */
 const NR_EINS = topDrei()[0].anbieter;
-/** Karte „Unsere Nr. 1: Name“ (S2, Runde 4 Nacharbeit): Name, Platz und Logo der Nr. 1 aus den Daten, rechts am Laptop und im Text am Handy (Prop `imFluss`). */
-const NR_EINS_KARTE = {
-  titel: `Unsere Nr.\u00a01: ${NR_EINS.name}`,
-  satz: `Platz ${topDrei()[0].platz} von ${depotAnzahl} Depots in unserem Vergleich`,
-  knopfText: "Entdecke unsere Nr.\u00a01",
+const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
+/** Schluss (A3, A4): Knopf mit dem Namen der Nr. 1 aus den Daten. Die Karte rechts wiederholt ihn wie bei Base44 (Runde 5). */
+const SCHLUSS = {
+  titel: "Das Depot, mit dem du als Muslim dein Halal-Portfolio aufbaust",
+  // Runde 5 (Elias SEO102-14: „Bei Base44 ist der Startknopf … der ist kurz. Ich möchte starten oder so“).
+  knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
-  logos: [{ id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain }],
   partner: true,
 };
 
@@ -550,17 +552,9 @@ const ScalableVsTradeRepublic = () => (
           url={URL_VOLL}
         />
       }
-      inhalt={<Base44Inhalt eintraege={EINTRAEGE} />}
-      rechts={<Base44AufrufRechts {...NR_EINS_KARTE} />}
-      schluss={
-        <Base44Schluss
-          titel="Das Depot, mit dem du als Muslim dein Halal-Portfolio aufbaust"
-          knopfText={`Ich möchte halal anlegen mit ${NR_EINS.name}`}
-          ziel={NR_EINS.link!}
-          partner
-          nrEins={{ id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain }}
-        />
-      }
+      inhalt={<Base44Inhalt eintraege={EINTRAEGE} immerKleben />}
+      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} bild={NR_EINS.id === "s-broker-direkt-depot" ? { src: "/blog/versus/s-broker-startseite.jpg", alt: "Bildschirmfoto der Startseite von S Broker", breite: 1600, hoehe: 816 } : undefined} />}
       fuss={
         <p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>
       }
@@ -570,6 +564,10 @@ const ScalableVsTradeRepublic = () => (
           <p key={absatz}>{absatz}</p>
         ))}
       </Fliesstext>
+
+      {/* Runde 5, Aufruf vorn (Elias SEO102-09: „vorne gar keinen“; Base44 setzt sein Banner direkt nach der Einleitung): die Top 3 aus dem Depot-Vergleich,
+          Zahl der Depots aus den Daten. Vorher stand der Block erst unter der Tabelle. */}
+      <Base44Aufruf form="top3" titel={`Die besten 3 Halal Depots aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" stelle="text-vorn" />
 
       <section>
         <H2 id="ueberblick">{NAMEN} auf einen Blick</H2>
@@ -625,11 +623,12 @@ const ScalableVsTradeRepublic = () => (
         </Fliesstext>
       </section>
 
-      {/* D7: die Google-Quelle weit oben, nach dem ersten Abschnitt und vor dem ersten blauen Aufruf, am Handy volle Textbreite. */}
-      <GoogleKastenRuhig />
+      {/* Runde 5, Aufruf unter dem Überblick (Elias SEO102-09: „unter kurz gesagt, mindestens“; „auf einen Blick“ ist hier das Kurz gesagt): der Selbsttest wie
+          im Release. Der Google-Kasten folgt danach, nie direkt vor einem Aufruf. */}
+      <Base44Aufruf form="match" titel={`Noch unsicher, welches der ${depotAnzahl} Depots passt?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
-      {/* Aufruf 1 (D9): früh, Neugier statt Anpreisen, die Zahl der Depots aus den Daten. */}
-      <Base44Aufruf form="top3" titel={`Die besten Halal Depots aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" stelle="text-frueh" />
+      {/* D7: die Google-Quelle weit oben, nach dem ersten Abschnitt, am Handy volle Textbreite. */}
+      <GoogleKastenRuhig />
 
       <section>
         <H2 id="die-drei">Die drei im Überblick</H2>
@@ -664,16 +663,6 @@ const ScalableVsTradeRepublic = () => (
             {sbSieger ? ` und trägt dort die Auszeichnung „${AUSZEICHNUNG_PLATZ_EINS}“` : ""}.
           </p>
         </Fliesstext>
-
-        {/* Aufruf 2 (D9): in der Mitte „Finde dein Match“, anderer Text und andere Anordnung. */}
-        <Base44Aufruf
-          form="match"
-          titel="Noch unsicher, welches Depot passt?"
-          satz="Ein kurzer Check, dann siehst du, welches Depot zu dir passt."
-          knopfText="Finde dein Match"
-          ziel={MATCH_ZIEL}
-          stelle="text-mitte"
-        />
       </section>
 
       <section>
@@ -808,14 +797,8 @@ const ScalableVsTradeRepublic = () => (
             <Fragment key={f.id}>{f.knoten}</Fragment>
           ))}
         </Fliesstext>
-        {/* Aufruf 3 (D9): hinten die Frage nach der Nummer 1 aus den Daten, die Logos als Zeilen. */}
-        <Base44Aufruf
-          form="top3-zwei"
-          titel={`Warum ${topDrei()[0].anbieter.name} vorn liegt`}
-          satz={`${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen. Im Vergleich siehst du, was den Unterschied macht.`}
-          knopfText="Unterschiede ansehen"
-          stelle="text-hinten"
-        />
+        {/* Runde 5, hinten: ein fetter Satz mit Link wie Base44 zwischen Liste und Schluss, kein dritter Block. */}
+        <Base44SatzAufruf frage={`Willst du sehen, wo die anderen ${ANDERE_DEPOTS} Depots stehen?`} linkText={ANKER_DEPOT} stelle="text-hinten" />
       </section>
 
       <section>
@@ -832,9 +815,6 @@ const ScalableVsTradeRepublic = () => (
           </p>
         </Fliesstext>
       </section>
-
-      {/* S2: Am Handy steht die Karte „Unsere Nr. 1“ hier im Text, am Laptop klebt sie rechts. */}
-      <Base44AufrufRechts {...NR_EINS_KARTE} imFluss />
 
       <PartnerHinweis />
 

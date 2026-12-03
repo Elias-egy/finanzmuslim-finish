@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { topDrei } from "@/components/blog/bausteine2";
-import { Base44Aufruf, Base44AufrufRechts, Base44Eintrag, Base44Foto, Base44Inhalt, Base44Kopf, Base44Link, Base44Liste, Base44Schluss, Base44Seite, Base44Titelbild, Base44TitelbildLogos, DEPOT_AUFRUF_ZIEL, PartnerHinweis } from "./bestenlisteBase44";
+import { Base44Aufruf, Base44AufrufRechts, Base44Eintrag, Base44Foto, Base44Inhalt, Base44Kopf, Base44Link, Base44Liste, Base44SatzAufruf, Base44Schluss, Base44Seite, Base44Titelbild, Base44TitelbildLogos, DEPOT_AUFRUF_ZIEL, PartnerHinweis, SELBSTTEST_TEXT, SELBSTTEST_UNTERZEILE } from "./bestenlisteBase44";
 
 // Prüfliste Bestenliste nach Base44 (SEO100, ~/.claude/handoffs/seo100-setup/pruefliste-bestenliste-base44.md), Bausteine in bestenlisteBase44.tsx.
 const zeige = (ui: JSX.Element) => render(<MemoryRouter initialEntries={["/blog/x"]}>{ui}</MemoryRouter>).container;
@@ -66,6 +66,16 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(c.querySelector("aside a[data-aufruf-fassung]")).toBeNull();
   });
 
+  it("Inhalt mit `immerKleben`: die Spalte klebt immer unter der Kopfleiste, die Karte scrollt in sich", () => {
+    const c = zeige(<Base44Inhalt immerKleben eintraege={[{ id: "a", titel: "Erstens" }]} />);
+    const aside = c.querySelector("aside")!;
+    expect(aside.className).toContain("sticky");
+    expect(aside.className).toContain("top-[100px]");
+    const kasten = c.querySelector('[data-vorlage="toc-kasten"]')!;
+    expect(kasten.className).toContain("max-h-[calc(100vh-116px)]");
+    expect(kasten.className).toContain("overflow-y-auto");
+  });
+
   it("Eintrag: H3 „01. Name“, Foto ohne Unterzeile, Passt zu, Das Wichtigste, Kosten", () => {
     const c = zeige(
       <Base44Eintrag
@@ -94,8 +104,8 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(c.querySelector("img")).toBeNull();
   });
 
-  it("R6: drei Formen im Text, alle blau mit Körnung, ohne Etikett „Werbung“, mit großem Knopf, keine weiße Karte mit dunklem Rand", () => {
-    for (const form of ["top3", "match", "top3-zwei"] as const) {
+  it("R6: zwei Formen im Text, beide blau mit Körnung, ohne Etikett „Werbung“, mit großem Knopf, keine weiße Karte mit dunklem Rand", () => {
+    for (const form of ["top3", "match"] as const) {
       const c = zeige(<Base44Aufruf form={form} titel="Titel" satz="Ein Satz." knopfText="Los" ziel="/x" />);
       const block = c.querySelector('[data-vorlage="aufruf-block"]')!;
       expect(block.getAttribute("data-form")).toBe(form);
@@ -125,16 +135,34 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(knopf.className).toContain("w-full");
   });
 
-  it("Aufruf rechts: klebt, blau, drei Logos als Zeilen, gelber Knopf, ohne Werbung", () => {
+  it("Aufruf rechts: klebt nicht, blau, wiederholt den Schluss mit einem Logo ohne Ziffer, gelber Knopf, ohne Werbung", () => {
+    const nr1 = { id: "s-broker", name: "S Broker", domain: "sbroker.de" };
+    const c = zeige(<Base44AufrufRechts titel="Die Top 3" knopfText="Ich möchte starten" ziel="/out/s-broker" logo={nr1} partner />);
+    const r = c.querySelector('[data-vorlage="aufruf-rechts"]')!;
+    expect(r.className).not.toContain("sticky");
+    expect(r.className).toContain("text-white");
+    expect(r.textContent).toContain("Die Top 3");
+    // ein Logo, keine Liste mit drei Plätzen, keine Ziffer
+    expect(r.querySelectorAll("[data-ein-logo]").length).toBe(1);
+    expect(r.querySelectorAll("ol, ol li, b").length).toBe(0);
+    expect(r.textContent).not.toMatch(/Unsere Nr\. 1|Platz \d/);
+    const a = r.querySelector("a")!;
+    expect(a.getAttribute("href")).toBe("/out/s-broker");
+    expect(a.getAttribute("rel")).toBe("sponsored nofollow");
+    expect(a.className).toContain("bg-[hsl(var(--spark))]");
+    expect(a.className).toContain("rounded-full");
+    expect(a.textContent).toBe("Ich möchte starten");
+    // der Knopf nennt den Anbieter im zugänglichen Namen, weil der kurze Text ihn nicht nennt
+    expect(a.getAttribute("aria-label")).toBe("Ich möchte starten bei S Broker");
+    expect(r.textContent).not.toMatch(/Werbung/);
+  });
+
+  it("Aufruf rechts ohne Logo: Titel und Knopf, Standardziel der Depot-Vergleich", () => {
     const c = zeige(<Base44AufrufRechts titel="Die Top 3" knopfText="Zu den Top 3" />);
     const r = c.querySelector('[data-vorlage="aufruf-rechts"]')!;
-    expect(r.className).toContain("sticky");
-    expect(r.className).toContain("text-white");
-    expect(r.querySelectorAll("ol > li").length).toBe(3);
+    expect(r.querySelector("[data-ein-logo]")).toBeNull();
     expect(r.querySelector("a")!.getAttribute("href")).toBe(DEPOT_AUFRUF_ZIEL);
-    expect(r.querySelector("a")!.className).toContain("bg-[hsl(var(--spark))]");
-    expect(r.textContent).not.toMatch(/Werbung/);
-    expect(r.querySelector("ol li [title]")!.getAttribute("title")).toBe(topDrei()[0].anbieter.name);
+    expect(r.querySelector("a")!.getAttribute("aria-label")).toBeNull();
   });
 
   it("Aufruf und Schluss: eigene Logos über die Prop, ohne Angabe die drei vorderen Depots des Depot-Vergleichs", () => {
@@ -145,8 +173,6 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     ];
     for (const ui of [
       <Base44Aufruf titel="T" knopfText="K" ziel="/vergleich/girokonto" logos={eigene} />,
-      <Base44Aufruf form="top3-zwei" titel="T" knopfText="K" ziel="/vergleich/girokonto" logos={eigene} />,
-      <Base44AufrufRechts titel="T" knopfText="K" ziel="/vergleich/girokonto" logos={eigene} />,
       <Base44Schluss titel="T" knopfText="K" ziel="/vergleich/girokonto" logos={eigene} />,
     ]) {
       const c = zeige(ui);
@@ -155,6 +181,10 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
       expect(namen.join(" | ")).not.toMatch(/flatex|Smartbroker/i);
       cleanup();
     }
+    // die Karte rechts zeigt genau das eine Logo, das ihr übergeben wird
+    const rechts = zeige(<Base44AufrufRechts titel="T" knopfText="K" ziel="/vergleich/girokonto" logo={eigene[0]} />);
+    expect([...rechts.querySelectorAll("[data-ein-logo] [title]")].map((l) => l.getAttribute("title"))).toEqual(["Norisbank"]);
+    cleanup();
     const a = zeige(<Base44Aufruf titel="T" knopfText="K" />);
     const s = zeige(<Base44Schluss titel="T" knopfText="K" ziel="/vergleich/depot" />);
     const namen = (c: HTMLElement) => [...c.querySelectorAll("ol li [title]")].map((l) => l.getAttribute("title"));
@@ -187,48 +217,75 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     const c = zeige(<Base44Schluss titel="Titel" knopfText="Weiter" ziel="/vergleich/depot" />);
     const s = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
     expect(s.className).toContain("min-h-[100svh]");
-    expect(s.className).toContain("md:min-h-[630px]");
+    expect(s.className).toContain("md:min-h-[690px]");
     expect(s.querySelector("a")!.className).toContain("bg-[hsl(var(--spark))]");
     expect(s.querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
     expect(s.querySelector("a")!.className).toContain("min-h-[60px]");
     expect(s.textContent).not.toMatch(/Werbung/);
   });
 
-  it("D3, N1, N2: Platz-Ziffern ohne Kreis, 13 px, fett, grau, nur Platz 1 im dunklen Ton des Akzents (lesbar); die Ziffer steht in der Reihe und im Schluss über dem Logo, nie darauf", () => {
-    for (const ui of [<Base44Aufruf titel="T" knopfText="K" />, <Base44Aufruf form="top3-zwei" titel="T" knopfText="K" />, <Base44AufrufRechts titel="T" knopfText="K" />, <Base44Schluss titel="T" knopfText="K" ziel="/vergleich/depot" />]) {
+  it("Schluss mit `bild`: Bildschirmfoto des Anbieters statt der drei Logos, Knopf nennt den Anbieter im zugänglichen Namen, keine Ziffer, kein „Unsere Nr. 1“", () => {
+    const c = zeige(
+      <Base44Schluss
+        titel="Titel"
+        knopfText="Ich möchte starten"
+        ziel="/out/s-broker"
+        partner
+        anbieter="S Broker"
+        bild={{ src: "/blog/versus/s-broker-startseite.jpg", alt: "Startseite von S Broker", breite: 1280, hoehe: 800 }}
+      />,
+    );
+    const s = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    const bild = s.querySelector("img[data-schluss-bild]")!;
+    expect(bild.getAttribute("src")).toBe("/blog/versus/s-broker-startseite.jpg");
+    expect(bild.getAttribute("alt")).toBe("Startseite von S Broker");
+    expect(s.querySelectorAll("ol, ol li, b").length).toBe(0);
+    expect(s.textContent).not.toMatch(/Unsere Nr\. 1/);
+    const a = s.querySelector("a")!;
+    expect(a.getAttribute("href")).toBe("/out/s-broker");
+    expect(a.getAttribute("rel")).toBe("sponsored nofollow");
+    expect(a.getAttribute("aria-label")).toBe("Ich möchte starten bei S Broker");
+    expect(a.textContent).toBe("Ich möchte starten");
+    // ohne `bild` bleiben die drei Logos mit Ziffern
+    cleanup();
+    const ohne = zeige(<Base44Schluss titel="Titel" knopfText="Weiter" ziel="/vergleich/depot" />).querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(ohne.querySelector("img[data-schluss-bild]")).toBeNull();
+    expect(ohne.querySelectorAll("ol li").length).toBe(3);
+    expect(ohne.querySelector("a")!.getAttribute("aria-label")).toBeNull();
+  });
+
+  it("D3, N1, N2: keine Platz-Ziffern mehr in Block, Karte rechts und Schluss; die Reihenfolge der Logo-Kacheln steht in data-logo-platz 1, 2, 3", () => {
+    for (const ui of [
+      <Base44Aufruf titel="T" knopfText="K" />,
+      <Base44AufrufRechts titel="T" knopfText="K" logo={{ id: "a", name: "S Broker", domain: "sbroker.de" }} />,
+      <Base44Schluss titel="T" knopfText="K" ziel="/vergleich/depot" />,
+      <Base44Schluss titel="T" knopfText="K" ziel="/vergleich/depot" logo={{ id: "a", name: "S Broker", domain: "sbroker.de" }} />,
+    ]) {
       const c = zeige(ui);
-      const ziffern = [...c.querySelectorAll("ol li b")];
-      expect(ziffern.map((z) => z.textContent)).toEqual(["1", "2", "3"]);
-      for (const z of ziffern) {
-        expect(z.className).toContain("text-[13px]");
-        expect(z.className).toContain("font-bold");
-        expect(z.className).not.toMatch(/rounded|bg-|h-\[26px\]|w-\[26px\]/);
-      }
-      // N1: Platz 1 in --blog-akzent-text (dunkel), nie das helle Gold als Schrift auf Weiß
-      expect(ziffern[0].className).toContain("--blog-akzent-text");
-      expect(ziffern[0].className).not.toMatch(/text-\[hsl\(var\(--blog-akzent\)\)\]/);
-      expect(ziffern[1].className).toContain("text-foreground/55");
-      expect(ziffern[2].className).toContain("text-foreground/55");
+      expect(c.querySelectorAll("[data-platz], ol li b, aside b").length).toBe(0);
       cleanup();
     }
-    // N2: in Reihe und Schluss hat die Ziffer eine eigene Zeile über dem Logo (nicht absolut über der Kachel)
+    // Block und Schluss ohne Bild: drei Kacheln in der Reihenfolge des Depot-Vergleichs, jede mit Logo und ohne Ziffer
     for (const ui of [<Base44Aufruf titel="T" knopfText="K" />, <Base44Schluss titel="T" knopfText="K" ziel="/vergleich/depot" />]) {
       const c = zeige(ui);
-      for (const li of c.querySelectorAll("ol li")) {
-        const b = li.querySelector("b")!;
-        expect(b.className).not.toContain("absolute");
-        expect(li.className).toContain("flex-col");
-        expect(b.nextElementSibling!.querySelector("[title]")).not.toBeNull();
-        expect(b.contains(li.querySelector("[title]"))).toBe(false);
-      }
+      const kacheln = [...c.querySelectorAll("ol li")];
+      expect(kacheln.map((li) => li.getAttribute("data-logo-platz"))).toEqual(["1", "2", "3"]);
+      expect(kacheln.map((li) => li.querySelector("[title]")?.getAttribute("title"))).toEqual(topDrei().map((t) => t.anbieter.name));
+      for (const li of kacheln) expect(li.textContent ?? "").not.toMatch(/\d/);
       cleanup();
     }
+    // Schluss mit einem Logo: ein EinLogo, keine Liste, keine Ziffer
+    const eins = zeige(<Base44Schluss titel="T" knopfText="K" ziel="/vergleich/depot" logo={{ id: "a", name: "S Broker", domain: "sbroker.de" }} />);
+    expect(eins.querySelectorAll("[data-ein-logo]").length).toBe(1);
+    expect(eins.querySelectorAll("ol, ol li, img[data-schluss-bild]").length).toBe(0);
   });
 
   it("D6: genau ein Hinweis zu Partnerlinks, klein und grau, mit dem Wortlaut aus SEO101-01", () => {
     const c = zeige(<PartnerHinweis />);
     const p = c.querySelector("p")!;
-    expect(p.textContent).toBe("* Links mit Sternchen sind Partnerlinks. Eröffnest du darüber ein Konto oder Depot, bekomme ich eine Provision, für dich ohne Mehrkosten.");
+    expect(p.textContent!.replace(/\s+/g, " ").trim()).toBe(
+      "* Links mit Sternchen und Knöpfe, die direkt zu einem Anbieter führen, sind Partnerlinks. Eröffnest du darüber ein Konto oder Depot, bekomme ich eine Provision, für dich ohne Mehrkosten.",
+    );
     expect(p.className).toContain("text-[14px]");
     expect(p.className).toContain("text-muted-foreground");
   });
@@ -255,6 +312,8 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(kinder[0].querySelector('[data-testid="i"]')).not.toBeNull();
     expect(kinder[1].getAttribute("data-vorlage")).toBe("beitragstext");
     expect(kinder[2].querySelector('[data-testid="r"]')).not.toBeNull();
+    // die Karte sitzt in der rechten Spalte unten
+    for (const k of ["hidden", "xl:flex", "xl:flex-col", "xl:justify-end"]) expect(kinder[2].className).toContain(k);
     // Mitte weiß, mit Rand
     expect(kinder[1].className).toContain("xl:bg-[hsl(var(--blog-karte))]");
     expect(kinder[1].className).toContain("xl:border");
@@ -263,40 +322,89 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(c.querySelector('[data-vorlage="beitragsrahmen"] > div > aside[data-testid="s"]')).not.toBeNull();
   });
 
-  // Runde 4, A4: „Entdecke unsere Nr. 1“ führt direkt zum Anbieter der Nr. 1 als Partnerlink, mit Sternchen und rel sponsored, in allen drei Formen und im Schluss.
-  it("A4: Aufruf, Karte rechts und Schluss mit `partner`: Link auf /out/…, rel sponsored, Sternchen am Knopftext", () => {
-    for (const form of ["top3", "match", "top3-zwei"] as const) {
-      const c = zeige(<Base44Aufruf form={form} titel="T" knopfText="Entdecke unsere Nr. 1" ziel="/out/s-broker" partner />);
+  // Runde 5 (Elias SEO102-14: „der Stern … ist irgendwie nicht so gut“): Knöpfe führen weiter direkt zum Anbieter der Nr. 1 als Partnerlink mit rel sponsored, tragen aber kein Sternchen mehr.
+  it("A4: Aufruf, Karte rechts und Schluss mit `partner`: Link auf /out/…, rel sponsored nofollow, kein Sternchen am Knopftext", () => {
+    for (const form of ["top3", "match"] as const) {
+      const c = zeige(<Base44Aufruf form={form} titel="T" knopfText={form === "match" ? SELBSTTEST_TEXT : "Entdecke unsere Nr. 1"} ziel="/out/s-broker" partner />);
       const a = c.querySelector('[data-vorlage="aufruf-block"] a')!;
       expect(a.getAttribute("href"), form).toBe("/out/s-broker");
-      expect(a.getAttribute("rel"), form).toContain("sponsored");
-      expect(a.textContent, form).toBe("Entdecke unsere Nr. 1*");
+      expect(a.getAttribute("rel"), form).toBe("sponsored nofollow");
+      expect(a.textContent, form).not.toContain("*");
+      // „match“ ist der Selbsttest, die anderen Formen tragen den übergebenen Knopftext
+      expect(a.textContent, form).toBe(form === "match" ? SELBSTTEST_TEXT : "Entdecke unsere Nr. 1");
       cleanup();
     }
-    const rechts = zeige(<Base44AufrufRechts titel="T" knopfText="Entdecke unsere Nr. 1" ziel="/out/s-broker" partner />).querySelector("a")!;
-    expect(rechts.getAttribute("rel")).toContain("sponsored");
-    expect(rechts.textContent).toBe("Entdecke unsere Nr. 1*");
+    const rechts = zeige(<Base44AufrufRechts titel="T" knopfText="Ich möchte starten" ziel="/out/s-broker" partner />).querySelector("a")!;
+    expect(rechts.getAttribute("href")).toBe("/out/s-broker");
+    expect(rechts.getAttribute("rel")).toBe("sponsored nofollow");
+    expect(rechts.textContent).toBe("Ich möchte starten");
     cleanup();
-    const schluss = zeige(<Base44Schluss titel="T" knopfText="Ich möchte halal anlegen" ziel="/out/s-broker" partner />).querySelector("a")!;
+    const schluss = zeige(<Base44Schluss titel="T" knopfText="Ich möchte starten" ziel="/out/s-broker" partner />).querySelector("a")!;
     expect(schluss.getAttribute("href")).toBe("/out/s-broker");
-    expect(schluss.getAttribute("rel")).toContain("sponsored");
-    expect(schluss.textContent).toBe("Ich möchte halal anlegen*");
+    expect(schluss.getAttribute("rel")).toBe("sponsored nofollow");
+    expect(schluss.textContent).toBe("Ich möchte starten");
     cleanup();
-    // ohne `partner`: interner Link ohne Sternchen
+    // ohne `partner`: interner Link ohne rel
     const intern = zeige(<Base44Aufruf titel="T" knopfText="Zeig mir den Vergleich" />).querySelector('[data-vorlage="aufruf-block"] a')!;
     expect(intern.getAttribute("rel")).toBeNull();
     expect(intern.textContent).toBe("Zeig mir den Vergleich");
+    cleanup();
+    // Textlinks behalten das Sternchen
+    const text = zeige(<Base44Link href="/out/x" partner>Name*</Base44Link>).querySelector("a")!;
+    expect(text.textContent).toBe("Name*");
+    expect(text.getAttribute("rel")).toBe("sponsored nofollow");
   });
 
   // Runde 4, A2: Knopf größer und kräftiger als vorher (52 px, 17 px)
-  it("A2: gelber und weißer Knopf mindestens 60 px hoch, Schrift 18 px fett", () => {
+  it("A2: gelber Knopf mindestens 60 px hoch, Schrift 18 px fett; der Selbsttest-Knopf ebenfalls 60 px, 18 px fett", () => {
     const gelb = zeige(<Base44Aufruf titel="T" knopfText="Zeig mir den Vergleich" />).querySelector("a")!;
     expect(gelb.className).toMatch(/min-h-\[60px\]/);
     expect(gelb.className).toMatch(/text-\[18px\]/);
     expect(gelb.className).toMatch(/font-bold/);
+    // Runde 5: der gelbe Knopf ist eine Pille
+    expect(gelb.className).toContain("rounded-full");
+    expect(gelb.className).not.toContain("rounded-[10px]");
     cleanup();
-    const weiss = zeige(<Base44Aufruf form="match" titel="T" knopfText="Finde dein Match" />).querySelector("a")!;
-    expect(weiss.className).toMatch(/min-h-\[60px\]/);
+    const test = zeige(<Base44Aufruf form="match" titel="T" knopfText={SELBSTTEST_TEXT} />).querySelector("a")!;
+    expect(test.className).toMatch(/min-h-\[60px\]/);
+    expect(test.className).toMatch(/text-\[18px\]/);
+    expect(test.className).toMatch(/font-bold/);
+  });
+
+  // Runde 5 (Elias SEO102-11: „Finde dein Match, vielleicht eher so … Selbsttest starten. In Gelb“): „match“ ist der Selbsttest wie im Release.
+  it("Aufruf „match“: Selbsttest, goldene Pille mit Text „Selbsttest starten“ und Unterzeile, keine weiße Rundknopf-Form, kein gelbes Quadrat", () => {
+    expect(SELBSTTEST_TEXT).toBe("Selbsttest starten");
+    expect(SELBSTTEST_UNTERZEILE).toBe("Finde in 3 Fragen, was zu dir passt. 60 Sekunden, kostenlos.");
+    const c = zeige(<Base44Aufruf form="match" titel="Noch unsicher?" knopfText={SELBSTTEST_TEXT} ziel="/check" />);
+    const block = c.querySelector('[data-vorlage="aufruf-block"]')!;
+    expect(block.getAttribute("data-form")).toBe("match");
+    const a = block.querySelector("a")!;
+    expect(a.getAttribute("href")).toBe("/check");
+    expect(a.textContent).toBe(SELBSTTEST_TEXT);
+    for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(a.className).toContain(k);
+    expect(a.className).not.toMatch(/bg-white|rounded-\[10px\]/);
+    expect(block.textContent).toContain(SELBSTTEST_UNTERZEILE);
+    expect(block.textContent).not.toMatch(/Finde dein Match|Werbung/);
+    cleanup();
+    // mit eigenem Satz ersetzt dieser die Unterzeile
+    const mitSatz = zeige(<Base44Aufruf form="match" titel="T" satz="Mein Satz." knopfText={SELBSTTEST_TEXT} ziel="/check" />).querySelector('[data-vorlage="aufruf-block"]')!;
+    expect(mitSatz.textContent).toContain("Mein Satz.");
+    expect(mitSatz.textContent).not.toContain(SELBSTTEST_UNTERZEILE);
+  });
+
+  // Runde 5: zwischen den Blöcken stehen nur fette Sätze mit Link, keine Fläche (wie bei Base44).
+  it("Satz-Aufruf: fetter Satz mit Link und Pfeil, keine Fläche, Partner mit Sternchen im Linktext", () => {
+    const c = zeige(<Base44SatzAufruf frage="Willst du alle Konten sehen?" linkText="Alle Konten" ziel="/vergleich/girokonto" stelle="test" />);
+    const p = c.querySelector('p[data-vorlage="aufruf-satz"]')!;
+    expect(p.querySelector("strong")).not.toBeNull();
+    expect(p.textContent).toBe("Willst du alle Konten sehen? Alle Konten →");
+    const a = p.querySelector("a")!;
+    expect(a.getAttribute("href")).toBe("/vergleich/girokonto");
+    expect(a.getAttribute("rel")).toBeNull();
+    expect(c.querySelector('[data-vorlage="aufruf-block"]')).toBeNull();
+    cleanup();
+    const standard = zeige(<Base44SatzAufruf frage="Frage?" linkText="Link" stelle="test" />).querySelector("a")!;
+    expect(standard.getAttribute("href")).toBe(DEPOT_AUFRUF_ZIEL);
   });
 
   // Runde 4, H1: Titelbild in blau mit der Zahl, „Halal ETFs“, dem finanzmuslim-Logo und den Logos der Anbieter, kein Podest

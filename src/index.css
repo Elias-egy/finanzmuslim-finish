@@ -60,10 +60,9 @@
     font-weight: 400;
     letter-spacing: -0.01em;
   }
-  /* Grotesk der Blog-Überschriften (S2): Inter, Gewicht und Laufweite setzt der Baustein (H1 und H2 600 bei −0,045 em). */
+  /* Grotesk der Überschriften (Blog-Bausteine S2): seit VG23-09 Figtree wie die Wortmarke (war Inter). Wortgleich wie im Release (fm-release-dez index.css). */
   .font-grotesk {
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-feature-settings: "cv11", "ss01";
+    font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   /* Kopf eines Blog-Beitrags (BeitragsKopf in bausteine2.tsx, SEO99-13): ein Raster mit benannten Flächen, damit am Handy das Bild
      zwischen Titel und Datum steht („Titel, Bild, Datum“) und am Laptop rechts neben der ganzen linken Spalte. */
@@ -848,3 +847,14 @@ html[data-druck] .gruen-lauf { animation: none; }
   background: #fff center / 14px no-repeat; cursor: pointer; }
 .os-haken:checked { background-color: #0057FA; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.3 2.9 2.9 6-6.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .os-haken:focus-visible { outline: 2px solid #0057FA; outline-offset: 2px; }
+
+/* Eine Schrift (VG23-09, Elias 03.12.2026: „Ich will nicht zwei verschiedene Stils auf Finanzmuslim sehen … die Logo-Schrift.
+   Die Schrift soll durchgezogen werden“): alle Überschriften h1 bis h3 in Figtree fett wie die Wortmarke, auch im Blog.
+   Viele Überschriften tragen eigene Schrift- oder Gewichtsklassen (font-semibold, font-extrabold, font-titel); damit nicht jede
+   Datei angefasst werden muss, gelten Schrift und Gewicht hier mit Vorrang. Laufweite setzt wieder jede Stelle selbst (wie vor
+   VG23-02). Ausgenommen: bewusst dünne Überschriften mit font-normal. Klassen als Attribut gefragt, nicht als .klasse: Tailwind
+   kopiert sonst Regeln mit Utility-Namen in jede Klasse, die sie per @apply nutzt. */
+:is(h1, h2, h3):not([class~="font-normal"]) {
+  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-weight: 700 !important;
+}
