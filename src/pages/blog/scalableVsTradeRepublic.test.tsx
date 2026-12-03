@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { TOP3_ZIEL, topDreiSeite } from "@/components/blog/bausteine2";
+import { MATCH_ZIEL, TOP3_ZIEL, topDreiSeite } from "@/components/blog/bausteine2";
 import { DERIVATE, KREDIT_MARGIN } from "@/data/halalDepotSaetze";
 import ScalableVsTradeRepublic, { DATEN_AUSSAGEN, H1_TITEL, META, scalableVorn, TITEL } from "./ScalableVsTradeRepublic";
 
@@ -58,35 +58,38 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(text).toMatch(/dazwischen liegt ein Cent je Order/);
   });
 
-  // SEO100, Prüfliste Versus V1 bis V27 (eins zu eins nach zite.com/blog/lovable-vs-base44).
-  it("V1 bis V5: Pille „Blog › Titel“, Titel wörtlich, Unterzeile, Autor mit Foto und Datum, kein Titelbild", () => {
+  // SEO100, Prüfliste Versus V8 bis V16 (Abschnittsfolge); Runde 2 (Elias SEO100-06): alles auf den Base44-Bausteinen.
+  it("R1 bis R3: Pfad „Blog / Titel“, Rubrik „Depot“, Titel wörtlich, Autor gestapelt, rechts die drei Startseiten nebeneinander ohne Band", () => {
     const c = zeige();
     expect(H1_TITEL).toBe("Scalable Capital vs Trade Republic vs S Broker: Vergleich für Muslime (2026)");
     expect(TITEL.length).toBeLessThan(60);
-    const kopf = c.querySelector('[data-vorlage="zite-kopf"]')!;
+    const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
+    expect(kopf.getAttribute("data-variante")).toBe("base44");
     const pfad = kopf.querySelector('nav[aria-label="Brotkrumen"]')!;
     expect(pfad.querySelector('a[href="/blog"]')!.textContent).toBe("Blog");
-    expect(pfad.textContent).toBe(`Blog${H1_TITEL}`);
-    expect(pfad.querySelector('[aria-current="page"]')!.className).toMatch(/truncate/);
+    expect(pfad.textContent).toBe(`Blog / ${H1_TITEL}`);
     expect(c.querySelectorAll("h1").length).toBe(1);
     expect(kopf.querySelector("h1")!.textContent).toBe(H1_TITEL);
-    expect(kopf.querySelector("h1")!.innerHTML).not.toMatch(/<br/);
-    const unterzeile = [...kopf.querySelectorAll("p")].find((p) => /^Jeder Vergleich von/.test(p.textContent ?? ""))!;
-    expect(unterzeile.textContent).toMatch(/Für Muslime ändert sich die Antwort\.$/);
+    expect(kopf.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Depot");
     const autor = kopf.querySelector('[data-vorlage="autorzeile"]')!;
-    expect(autor.querySelector("img")).toBeTruthy();
-    expect(autor.textContent).toMatch(/Geschrieben von\s*Elias El-Gendy/);
-    expect(autor.textContent).toMatch(/Veröffentlicht am\s*26\.11\.2026/);
-    expect(autor.textContent).not.toMatch(/Aktualisiert|Reviewed|Lesezeit|Min\./);
-    expect(c.querySelector('[data-vorlage="titelbild-startseiten"], [data-vorlage="muslim-bezug"]')).toBeNull();
-    expect(c.textContent).not.toMatch(/alle drei ohne Zinsen nutzbar/);
-    // Fund 7: Kachelmuster am Handy weg
-    for (const k of c.querySelectorAll('[data-vorlage="zite-seite"] > div:first-child > div[aria-hidden]')) expect(k.className).toMatch(/max-md:hidden/);
+    expect([...autor.children].map((k) => k.tagName)).toEqual(["IMG", "P", "P"]);
+    expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 26\.11\.2026.*Aktualisiert 02\.12\.2026/);
+    // R3: die drei Startseiten nebeneinander, ohne goldenes Band und ohne Satz
+    const bild = kopf.querySelector('[data-vorlage="titelbild-startseiten"]')!;
+    expect([...bild.querySelectorAll("img[alt='']")].map((i) => i.getAttribute("src"))).toEqual([
+      "/blog/versus/scalable-capital-startseite.jpg",
+      "/blog/versus/trade-republic-startseite.jpg",
+      "/blog/versus/s-broker-startseite.jpg",
+    ]);
+    expect(c.querySelector('[data-vorlage="muslim-bezug"]')).toBeNull();
+    // R1: nichts mehr von der zite-Fassung
+    expect(c.querySelector('[data-vorlage="zite-kopf"], [data-vorlage="zite-handy-pille"], [data-vorlage="zite-textkarte"], [data-vorlage="zite-inhalt"]')).toBeNull();
+    expect(c.textContent).not.toMatch(/Jeder Vergleich von Scalable Capital und Trade Republic geht davon aus/);
   });
 
   it("V7 bis V9: Hook mit 50 bis 75 Wörtern ohne „Die meisten“ vorn, kein „Das Wichtigste“, Tabelle auf einen Blick, danach drei Zeilen „Nimm …, wenn“", () => {
     const c = zeige();
-    const hook = c.querySelector('[data-vorlage="zite-textkarte"] p')!;
+    const hook = c.querySelector('[data-vorlage="beitragstext"] p')!;
     const woerter = (hook.textContent ?? "").trim().split(/\s+/).length;
     expect(woerter).toBeGreaterThanOrEqual(50);
     expect(woerter).toBeLessThanOrEqual(75);
@@ -120,9 +123,9 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     for (const b of bilder) {
       expect(b.getAttribute("alt")?.length).toBeGreaterThan(20);
       expect(`${b.getAttribute("width")}x${b.getAttribute("height")}`).toBe("1600x816");
-      expect(b.className).toMatch(/rounded-\[12px\]/);
+      expect(b.className).toMatch(/rounded-\[16px\]/);
     }
-    expect(abschnitt.querySelectorAll("figure, figcaption").length).toBe(0);
+    expect(abschnitt.querySelectorAll("figcaption").length).toBe(0);
     expect(c.textContent).not.toMatch(/Stand Dezember 2026/);
   });
 
@@ -155,72 +158,76 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(passt.querySelectorAll("ul").length).toBe(3);
     expect(c.querySelector("#fazit")!.textContent).toBe("Mein Fazit");
     const fazitAbsaetze = c.querySelector("#fazit")!.closest("section")!.querySelectorAll(":scope > div:first-of-type p");
-    expect(fazitAbsaetze.length).toBeGreaterThanOrEqual(3);
+    expect(fazitAbsaetze.length).toBeGreaterThanOrEqual(2);
     expect(fazitAbsaetze.length).toBeLessThanOrEqual(4);
     // Fund 10: kein Prüf-Jargon, keine Methodik-Absätze
     expect(c.querySelector("#fazit")!.closest("section")!.textContent).not.toMatch(/nachgesehen|nach denselben Punkten/);
     expect(c.textContent).not.toMatch(/nachgesehen/);
-    // V16: ein Aufruf im Text, H3 + Satz + fetter Link, kein Kasten, Ziel Top-3-Seite
-    const aufruf = c.querySelectorAll('[data-vorlage="zite-aufruf-text"]');
-    expect(aufruf.length).toBe(1);
-    expect(aufruf[0].querySelector("h3")!.textContent).toBe("Die Top 3 Depots für Muslime aus 70");
-    const link = aufruf[0].querySelector("a")!;
-    expect(link.getAttribute("href")).toBe(TOP3_ZIEL);
-    expect(link.textContent).toBe("Zu den Top 3 Depots →");
-    expect(link.className).toMatch(/font-bold/);
-    expect(link.className).toMatch(/underline/);
-    expect(c.querySelector('[data-vorlage="aufruf-block"]')).toBeNull();
+    // R6: der alte gelbe/textliche Aufruf im Fazit ist weg, die Aufrufe stehen als blaue Blöcke im Text
+    expect(c.querySelector('[data-vorlage="zite-aufruf-text"]')).toBeNull();
   });
 
-  it("V6, V17 bis V19: Inhalt links mit kurzen Einträgen und gelbem Quadrat, Teilen mit echten Zeichen ohne X und ohne Folgen, Aufruf rechts mit drei Häkchen, kein Lesering", () => {
+  it("R6: drei blaue Aufrufe im Text (Top 3 früh, Finde dein Match in der Mitte, Top 3 hinten) und der Schluss, jeder anders und mit „Werbung“", () => {
     const c = zeige();
-    const inhalt = c.querySelector('[data-vorlage="zite-inhalt"]')!;
+    const bloecke = [...c.querySelectorAll('[data-vorlage="beitragstext"] [data-vorlage="aufruf-block"]')];
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "top3-zwei"]);
+    expect(bloecke[0].textContent).toContain("Die Top 3 Depots für Muslime aus 70");
+    expect(bloecke[0].querySelector(`a[href="${TOP3_ZIEL}"]`)).toBeTruthy();
+    expect(bloecke[1].textContent).toContain("Finde deinen passenden Broker als Muslim");
+    expect(bloecke[1].querySelector(`a[href="${MATCH_ZIEL}"]`)!.textContent).toMatch(/Finde dein Match/);
+    expect(bloecke[2].querySelector(`a[href="${TOP3_ZIEL}"]`)).toBeTruthy();
+    for (const b of bloecke) expect(b.querySelector('[data-etikett="werbung"]')).not.toBeNull();
+    // Reihenfolge im Text: früh vor „Die drei im Überblick“, Mitte danach, hinten in „Welches Depot passt zu dir?“
+    const h2 = (id: string) => c.querySelector(`#${id}`)!;
+    expect(bloecke[0].compareDocumentPosition(h2("die-drei")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(h2("die-drei").compareDocumentPosition(bloecke[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(bloecke[1].compareDocumentPosition(h2("merkmale")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(c.querySelector("#was-passt")!.closest("section")!.contains(bloecke[2])).toBe(true);
+    // R7: Namen in der ersten Spalte der Tabellen fett und dunkel
+    for (const t of c.querySelectorAll('[data-vorlage="ruhige-tabelle"]')) expect(t.parentElement!.className).toContain("[&_tbody_th]:font-extrabold");
+  });
+
+  it("R4, R5: Inhalt links in weißer Karte mit allen H2 und H3, Teilen im Kopf mit echten Zeichen ohne X und ohne Folgen, Aufruf rechts, kein Lesering", () => {
+    const c = zeige();
+    const inhalt = c.querySelector('[data-vorlage="inhalt"]')!;
     expect(inhalt.querySelector("p")!.textContent).toBe("Inhalt");
     const eintraege = [...inhalt.querySelectorAll("ol a")];
-    expect(eintraege.length).toBe(7);
-    for (const e of eintraege) {
-      expect((e.textContent ?? "").split(/\s+/).length).toBeLessThanOrEqual(4);
-      expect(c.querySelector(e.getAttribute("href")!)).toBeTruthy();
-    }
-    expect(inhalt.querySelector('[data-vorlage="toc-viereck"]')).toBeTruthy();
+    // alle H2 und H3 des Beitrags (ohne Fragen)
+    const ueberschriften = [...c.querySelectorAll('[data-vorlage="beitragstext"] h2, [data-vorlage="beitragstext"] section > h3[id]')].filter((h) => h.id);
+    expect(eintraege.length).toBe(ueberschriften.length);
+    for (const e of eintraege) expect(c.querySelector(e.getAttribute("href")!)).toBeTruthy();
     expect(c.querySelector('[data-vorlage="lese-ring"]')).toBeNull();
     const teilen = c.querySelector('[data-vorlage="teilen"]')!;
-    expect(teilen.textContent).toMatch(/Beitrag teilen/);
     const namen = [...teilen.querySelectorAll("a, button")].map((e) => e.getAttribute("aria-label"));
-    expect(namen).toEqual(["Link kopieren", "Auf LinkedIn teilen", "Auf WhatsApp teilen", "Auf Facebook teilen"]);
+    expect(namen).toEqual(["Auf LinkedIn teilen", "Auf WhatsApp teilen", "Link kopieren"]);
     for (const svg of teilen.querySelectorAll("a svg")) expect(svg.querySelector("path")!.getAttribute("d")!.length).toBeGreaterThan(200);
     expect(c.textContent).not.toMatch(/Folgen|Auf X teilen|twitter/i);
-    const rechts = c.querySelector('[data-vorlage="zite-aufruf-rechts"]')!;
+    const rechts = c.querySelector('[data-vorlage="aufruf-rechts"]')!;
     expect(rechts.textContent).toMatch(/Unsere Top 3 Depots für Muslime/);
-    expect(rechts.querySelectorAll("ul li").length).toBe(3);
+    expect(rechts.querySelectorAll("ol li").length).toBe(3);
     expect(rechts.querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL);
     expect(rechts.querySelector("a")!.textContent).toBe("Zur Top 3 aus 70 Depots");
-    expect(rechts.querySelector("a")!.className).toMatch(/#ffd202/);
+    expect(rechts.className).toContain("sticky");
   });
 
-  it("V20 bis V25: Text in weißer Karte, Autor nicht unten, Schluss-Aufruf als einziger Zusatz, gelbe Pille am Handy, kein „Passt dazu“", () => {
+  it("R4, R1: Text in weißer Karte, Raster mit drei Spalten, Autor nicht unten, Schluss-Aufruf auf den Depot-Vergleich, keine gelbe Pille am Handy", () => {
     const c = zeige();
-    expect(c.querySelector('[data-vorlage="zite-textkarte"]')!.className).toMatch(/lg:border/);
+    expect(c.querySelector('[data-vorlage="beitragstext"]')!.className).toContain("xl:bg-[hsl(var(--blog-karte))]");
+    expect(c.querySelector('[data-vorlage="raster"]')!.className).toContain("xl:grid-cols-");
     expect(c.querySelector('[data-vorlage="autorkasten"]')).toBeNull();
     expect(c.textContent).not.toMatch(/Über den Autor|Passt dazu/);
     const schluss = c.querySelectorAll('[data-vorlage="schluss-aufruf"]');
     expect(schluss.length).toBe(1);
-    // Fund 13: Elias' Wortlaut „Alle Depots für Muslime vergleichen“, Ziel ist der Depot-Vergleich
+    // Elias' Wortlaut „Alle Depots für Muslime vergleichen“, Ziel ist der Depot-Vergleich
     expect(schluss[0].querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
-    expect(schluss[0].textContent).toMatch(/Dein nächster Schritt/);
-    expect(schluss[0].textContent).toMatch(/Alle Depots für\s*Muslime vergleichen/);
-    // Fund 2: die Logos im Schluss sind dieselben drei wie in der Karte rechts und auf der Top-3-Seite
+    expect(schluss[0].textContent).toMatch(/Alle Depots für Muslime vergleichen/);
+    // die Logos im Schluss sind dieselben drei wie in der Karte rechts und auf der Top-3-Seite
     const namen = topDreiSeite().map((k) => k.name);
-    const logos = [...c.querySelectorAll('[data-vorlage="schluss-logo"]')];
-    expect(logos.length).toBe(3);
-    const rechtsLogos = [...c.querySelectorAll('[data-vorlage="zite-aufruf-rechts"] [aria-hidden] > div')];
-    expect(logos.map((l) => l.innerHTML)).toEqual(rechtsLogos.map((l) => l.innerHTML));
     expect(namen.length).toBe(3);
-    const pille = c.querySelector('[data-vorlage="zite-handy-pille"]')!;
-    expect(pille.textContent).toBe("Top 3 Depots ansehen");
-    expect(pille.getAttribute("href")).toBe(TOP3_ZIEL);
-    expect(pille.className).toMatch(/#ffd202/);
-    expect(pille.className).toMatch(/#1a1a1a/);
+    const logoTitel = (wurzel: Element) => [...wurzel.querySelectorAll("ol li [title]")].map((l) => l.getAttribute("title"));
+    expect(logoTitel(schluss[0])).toEqual(namen);
+    expect(logoTitel(c.querySelector('[data-vorlage="aufruf-rechts"]')!)).toEqual(namen);
+    expect(c.querySelector('[data-vorlage="zite-handy-pille"]')).toBeNull();
     expect(c.querySelector("#haeufige-fragen")!.textContent).toBe("Häufige Fragen");
   });
 
@@ -249,7 +256,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
 
   it("Prüfer Versus: Textlinks einheitlich, Aufruf-Sätze ohne Rangbehauptung, Zahlen und Sätze gegen die Daten", () => {
     const c = zeige();
-    for (const a of c.querySelectorAll('[data-vorlage="zite-textkarte"] p a, [data-vorlage="fragen-offen"] a')) {
+    for (const a of c.querySelectorAll('[data-vorlage="beitragstext"] p a, [data-vorlage="fragen-offen"] a')) {
       expect(a.className).toMatch(/text-foreground/);
       expect(a.className).toMatch(/underline/);
     }
@@ -270,11 +277,11 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     const c = zeige();
     const fragen = c.querySelector('[data-vorlage="fragen-offen"]')!;
     expect(fragen.querySelector("details, [aria-expanded], button")).toBeNull();
-    // Fund 14: sechs Fragen wie zite; Fund 3: die Halal-Frage hat einen dritten Absatz für die zwei Halal-Sätze
+    // Fund 14: sechs Fragen wie zite; Fund 3: die Halal-Frage hat einen dritten Absatz für die zwei Halal-Sätze; R9: die Frage nach dem Abschalten der Zinsen hat einen Absatz
     expect(fragen.querySelectorAll("h3").length).toBe(6);
     for (const h3 of fragen.querySelectorAll("h3")) {
       const n = h3.nextElementSibling!.querySelectorAll("p").length;
-      expect(n).toBe(/Worauf achte ich/.test(h3.textContent ?? "") ? 3 : 2);
+      expect(n).toBe(/Worauf achte ich/.test(h3.textContent ?? "") ? 3 : /die Zinsen ab/.test(h3.textContent ?? "") ? 1 : 2);
     }
     expect(fragen.textContent).not.toMatch(/Warum steht S Broker/);
     expect(fragen.querySelector('a[href="/blog/halal-etf"]')?.textContent).toBe("Beste Halal ETFs 2026");

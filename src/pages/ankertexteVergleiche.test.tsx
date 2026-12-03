@@ -5,7 +5,7 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 // SEO81 (25.11.2026, data/seo/LINKS.md „Ankertexte ohne Suchwort“): Textlinks in den Blogbeiträgen auf Depot-, Girokonto-
 // und Gold-Vergleich tragen das Suchwort der Zielseite, nicht „Zum Depot-Vergleich“ oder „Der passende Vergleich“.
-const seiten = import.meta.glob(["./wissen/*.tsx", "./blog/HalalEtf.tsx", "./blog/IslamischeBank.tsx"], { eager: true }) as Record<
+const seiten = import.meta.glob(["./wissen/*.tsx", "./blog/HalalEtf.tsx", "./blog/BestesBankkontoFuerMuslime.tsx"], { eager: true }) as Record<
   string,
   { default: React.ComponentType }
 >;
@@ -40,7 +40,7 @@ describe("Ankertexte der Vergleichs-Links in den Beiträgen", () => {
       const istEintragsLink = (a: Element) => a.getAttribute("data-aufruf") === "eintrag-depot-vergleich";
       expect(links.filter(istEintragsLink).length, `${pfad}: Eintrags-Links gibt es nicht mehr`).toBe(0);
       const alte = links.map((a) => (a.textContent ?? "").trim()).filter((t) => ALT.test(t));
-      const istBestenliste = pfad.endsWith("HalalEtf.tsx") || pfad.endsWith("IslamischeBank.tsx");
+      const istBestenliste = pfad.endsWith("HalalEtf.tsx") || pfad.endsWith("BestesBankkontoFuerMuslime.tsx");
       if (istBestenliste) {
         expect(container.querySelectorAll("article").length, `${pfad}: keine ETF-Einträge gefunden`).toBeGreaterThan(0);
       }

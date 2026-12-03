@@ -1,15 +1,16 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import IslamischeBank, { META, TITEL, TITLE_TAG } from "./IslamischeBank";
+import BestesBankkontoFuerMuslime, { META, TITEL, TITLE_TAG } from "./BestesBankkontoFuerMuslime";
 import { giroAnzahl, giroTop3 } from "@/data/giroRatgeber";
 
 /**
- * SEO100: /blog/islamische-bank, die Bestenliste eins zu eins nach base44.com/guides/best-ai-website-builders (Prüfliste B1 bis B24),
- * gleicher Aufbau wie /blog/halal-etf. Entscheidungen der Hauptsitzung: Titel ohne „besten“, Stelle 01 ist die KT Bank, danach die sechs
- * Konten in der Reihenfolge des Girokonto-Vergleichs, Liste und Tabelle gleich geordnet.
+ * SEO100: /blog/bestes-bankkonto-fuer-muslime (vorher /blog/islamische-bank), die Bestenliste eins zu eins nach base44.com/guides/best-ai-website-builders
+ * (Prüfliste B1 bis B24), gleicher Aufbau wie /blog/halal-etf. Runde 2 (Elias SEO100-06): Titel „Bestes Bankkonto für Muslime“, nur die KT Bank
+ * heißt „islamische Bank“, Stelle 01 ist die KT Bank, danach die sechs Konten in der Reihenfolge des Girokonto-Vergleichs, Liste und Tabelle gleich
+ * geordnet; vier blaue Aufrufe (R6); Fotos nur von Bankseiten (R8, R10).
  */
-describe("/blog/islamische-bank", () => {
+describe("/blog/bestes-bankkonto-fuer-muslime", () => {
   beforeAll(() => {
     const leer = class {
       observe() {}
@@ -26,27 +27,40 @@ describe("/blog/islamische-bank", () => {
 
   const zeige = () =>
     render(
-      <MemoryRouter initialEntries={["/blog/islamische-bank"]}>
-        <IslamischeBank />
+      <MemoryRouter initialEntries={["/blog/bestes-bankkonto-fuer-muslime"]}>
+        <BestesBankkontoFuerMuslime />
       </MemoryRouter>,
     ).container;
 
   const NAMEN = ["KT Bank", "Norisbank", "BBBank", "Consorsbank", "Trade Republic", "DKB", "Revolut"];
 
-  it("B1 bis B3: Pfad „Blog / Titel“ ohne Rubrik, ein H1 mit dem Titel, Title-Tag unter 60 Zeichen, kein „besten“", () => {
+  it("B1 bis B3, R2, R10: Pfad „Blog / Titel“, Rubrik „Girokonto“, ein H1 „Bestes Bankkonto für Muslime 2026: …“, Title-Tag unter 60 Zeichen", () => {
     const c = zeige();
-    expect(TITEL).toBe("Islamische Bank in Deutschland 2026: KT Bank und 6 Konten ohne Zinsen");
+    expect(TITEL).toBe("Bestes Bankkonto für Muslime 2026: KT Bank und 6 weitere im Überblick");
     expect(TITLE_TAG.length).toBeLessThan(60);
     expect(TITEL.startsWith(TITLE_TAG)).toBe(true);
     expect(META.length).toBeLessThanOrEqual(160);
-    expect(TITEL).not.toMatch(/besten/i);
+    // Elias SEO100-06: „Man darf nicht die anderen als islamische Bank bezeichnen. Es gibt nur eine islamische Bank.“
+    expect(TITEL).not.toMatch(/islamisch/i);
     expect(c.querySelectorAll("h1").length).toBe(1);
     expect(c.querySelector("h1")!.textContent).toBe(TITEL);
     const pfad = c.querySelector('nav[aria-label="Brotkrumen"]')!;
     expect(pfad.querySelector('a[href="/blog"]')!.textContent).toBe("Blog");
     expect(pfad.textContent).toBe(`Blog / ${TITEL}`);
-    expect(c.querySelectorAll('[data-vorlage="beitragskopf"] [class*="rounded-full"]').length).toBe(0);
+    expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Girokonto");
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 03\.12\.2026/);
+  });
+
+  it("R10: nur die KT Bank heißt „islamische Bank“, kein anderes Konto", () => {
+    const c = zeige();
+    for (const absatz of c.querySelectorAll('[data-vorlage="beitragstext"] p, [data-vorlage="beitragstext"] li')) {
+      const t = absatz.textContent ?? "";
+      if (!/islamisch(?:e|en|er) Bank/.test(t)) continue;
+      // Wo „islamische Bank“ steht, geht es um die KT Bank, nie um eines der sechs anderen Konten (die Zeile der KT Bank selbst ausgenommen).
+      const andere = t.replace(/^KT Bank:/, "");
+      expect(andere, t).not.toMatch(/Norisbank|BBBank|Consorsbank|Trade Republic|DKB|Revolut/);
+    }
+    expect(c.querySelector("article#norisbank")!.textContent).not.toMatch(/islamisch/i);
   });
 
   it("B13: Liste, Tabelle und Einträge stehen in derselben Reihenfolge, 01 ist die KT Bank", () => {
@@ -62,20 +76,23 @@ describe("/blog/islamische-bank", () => {
     expect(c.textContent).not.toMatch(/Platz 39|39 von|40 von/);
   });
 
-  it("B14: ein Foto je Eintrag mit eigener Datei, ohne Unterzeile, Consorsbank ohne Foto", () => {
+  it("B14, R8, R10: ein Foto je Eintrag mit eigener Datei, ohne Unterzeile, Consorsbank ohne Foto, Trade Republic mit Elias' Foto aus dem Versus, Norisbank ohne Zins-Werbung", () => {
     const c = zeige();
     const bilder = [...c.querySelectorAll("article img")].map((b) => b.getAttribute("src"));
     expect(bilder).toEqual([
       "/blog/islamische-bank/kt-bank.jpg",
-      "/blog/islamische-bank/norisbank.jpg",
+      "/blog/islamische-bank/norisbank-ohne-zins.jpg",
       "/blog/islamische-bank/bbbank-girokonto.jpg",
-      "/blog/islamische-bank/trade-republic.jpg",
+      "/blog/versus/trade-republic-startseite.jpg",
       "/blog/islamische-bank/dkb-girokonto.jpg",
       "/blog/islamische-bank/revolut-girokonto.jpg",
     ]);
     expect(c.querySelectorAll("article figcaption").length).toBe(0);
     expect(c.querySelector("article#consorsbank img")).toBeNull();
-    for (const img of c.querySelectorAll("article img")) expect(img.getAttribute("alt")!.length).toBeGreaterThan(20);
+    for (const img of c.querySelectorAll("article img")) {
+      expect(img.getAttribute("alt")!.length).toBeGreaterThan(20);
+      expect(img.className).toContain("rounded-[16px]");
+    }
   });
 
   it("B15: je Eintrag „Passt zu“, „Das Wichtigste“ mit drei bis vier Punkten, „Kosten“, und kein Halal-Urteil an einer Bank", () => {
@@ -85,27 +102,34 @@ describe("/blog/islamische-bank", () => {
       expect(t).toMatch(/Passt zu:/);
       expect(t).toMatch(/Kosten:/);
       const punkte = a.querySelectorAll("ul li").length;
-      expect(punkte).toBeGreaterThanOrEqual(3);
-      expect(punkte).toBeLessThanOrEqual(4);
+      // R9: höchstens zwei kurze Absätze, drei Punkte
+      expect(punkte).toBe(3);
+      expect(a.querySelectorAll(":scope > div:first-of-type > p").length).toBeLessThanOrEqual(5);
       expect(t).not.toMatch(/halal|haram|scharia|shariah/i);
     }
     expect(c.querySelector("table")!.textContent).not.toMatch(/halal|haram/i);
   });
 
-  it("B8, B9, B23: erste Zeile fett mit Link, genau ein Aufruf C3 im Text, Schluss-Aufruf, alle auf den Girokonto-Vergleich", () => {
+  it("B8, R6, B23: erste Zeile fett mit Link, vier blaue Aufrufe (Top 3, Finde dein Match, Top 3, Schluss), Ziele Girokonto-Vergleich und Check Bankkonto", () => {
     const c = zeige();
     const erste = c.querySelector('[data-vorlage="beitragstext"] p')!;
     expect(erste.querySelector("strong")).toBeTruthy();
     expect(erste.querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Zu den Top 3 →");
     expect(erste.querySelector('[data-etikett="werbung"]')).not.toBeNull();
-    const bloecke = c.querySelectorAll('[data-vorlage="aufruf-block"]');
-    expect(bloecke.length).toBe(1);
-    expect(bloecke[0].getAttribute("data-variante")).toBe("c3");
+    const bloecke = [...c.querySelectorAll('[data-vorlage="beitragstext"] [data-vorlage="aufruf-block"]')];
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "top3-zwei"]);
     expect(bloecke[0].textContent).toContain(`Die Top 3 Girokonten für Muslime aus ${giroAnzahl}`);
     expect(bloecke[0].querySelector('a[href="/vergleich/girokonto"]')).toBeTruthy();
+    expect(bloecke[1].textContent).toContain("Finde dein passendes Bankkonto als Muslim");
+    expect(bloecke[1].querySelector('a[href="/check?art=konto"]')!.textContent).toMatch(/Finde dein Match/);
+    expect(bloecke[2].querySelector('a[href="/vergleich/girokonto"]')).toBeTruthy();
+    for (const b of bloecke) expect(b.querySelector('[data-etikett="werbung"]')).not.toBeNull();
+    // der gelbe Block C3 mit dunklem Rand ist weg
+    expect(c.querySelector('[data-variante="c3"]')).toBeNull();
+    // Aufruf rechts und Schluss
+    expect(c.querySelector('[data-vorlage="aufruf-rechts"] a[href="/vergleich/girokonto"]')).toBeTruthy();
     const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
     expect(schluss.querySelector('a[href="/vergleich/girokonto"]')).toBeTruthy();
-    expect(c.querySelectorAll('[data-vorlage="beitragstext"] [data-vorlage="aufruf-block"]').length).toBe(1);
   });
 
   it("B10, B11, B16, B21, B22: Abschnitte wie Base44, Fragen offen, kein Autorkasten", () => {
@@ -124,6 +148,8 @@ describe("/blog/islamische-bank", () => {
     expect(c.querySelector("#das-wichtigste")).toBeNull();
     expect(c.querySelector('[data-vorlage="autor-kasten"], [data-vorlage="autorkasten"]')).toBeNull();
     expect(c.querySelectorAll('[data-vorlage="fragen-offen"] h3').length).toBe(6);
+    // R7: Namen in der ersten Spalte der Tabelle fett und dunkel
+    expect(c.querySelector("table")!.closest('[data-vorlage="ruhige-tabelle"]')!.parentElement!.className).toContain("[&_tbody_th]:font-extrabold");
     expect(c.querySelector("details")).toBeNull();
   });
 
@@ -146,7 +172,7 @@ describe("/blog/islamische-bank", () => {
     const c = zeige();
     const erwartet = giroTop3.map((a) => a.name);
     expect(erwartet.length).toBe(3);
-    for (const stelle of ['[data-vorlage="aufruf-block"]', '[data-vorlage="schluss-aufruf"]']) {
+    for (const stelle of ['[data-vorlage="aufruf-block"]', '[data-vorlage="aufruf-rechts"]', '[data-vorlage="schluss-aufruf"]']) {
       const namen = [...c.querySelectorAll(`${stelle} ol img, ${stelle} ol [title]`)].map((x) => x.getAttribute("alt") ?? x.getAttribute("title") ?? "");
       const text = namen.join(" | ");
       for (const n of erwartet) expect(text, `${stelle}: ${n}`).toContain(n);
@@ -158,7 +184,7 @@ describe("/blog/islamische-bank", () => {
   it("Welches Konto passt: nur Absätze; Vergleichs-Links tragen den Ankertext und „Werbung“", () => {
     const c = zeige();
     const welches = c.querySelector("h2#welches-konto-passt")!.closest("section")!;
-    expect(welches.querySelectorAll("h3, ul, ol").length).toBe(0);
+    expect([...welches.querySelectorAll("h3, ul, ol")].filter((x) => !x.closest('[data-vorlage="aufruf-block"]')).length).toBe(0);
     expect(welches.querySelectorAll("p").length).toBeGreaterThanOrEqual(2);
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     for (const a of text.querySelectorAll('a[href="/vergleich/girokonto"]')) {
@@ -181,9 +207,9 @@ describe("/blog/islamische-bank", () => {
     expect(JSON.stringify(faq)).not.toContain("Werbung");
   });
 
-  it("alle Zahlen aus den Daten: die Zahl der Konten im Aufruf und im Text ist giroAnzahl", () => {
+  it("alle Zahlen aus den Daten: die Zahl der Konten im Aufruf ist giroAnzahl", () => {
     const c = zeige();
-    expect(c.textContent).toContain(`mit allen ${giroAnzahl} Konten`);
+    expect(c.textContent).toContain(`aus ${giroAnzahl}`);
     expect(c.textContent).not.toMatch(/Fünf der sieben/);
   });
 });

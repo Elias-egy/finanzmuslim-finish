@@ -1,20 +1,23 @@
+import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
+import { cn } from "@/lib/utils";
 import {
   BIO,
   INSTAGRAM,
   LINKEDIN_FIRMA,
   PROFILE,
+  MATCH_TITEL,
   SITE,
   TL,
   YOUTUBE,
-  gross,
 } from "@/components/blog/bausteine";
 import {
   Fliesstext,
   FragenOffen,
   H2,
   H3,
+  MATCH_ZIEL,
   RuhigeTabelle,
   TOP3_ZIEL,
   brotkrumenSchema,
@@ -23,6 +26,7 @@ import {
 } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
+  Base44AufrufRechts,
   Base44Eintrag,
   Base44Inhalt,
   Base44Kopf,
@@ -57,6 +61,9 @@ import {
  * und aus src/data/halalEtfListe.ts, nie von Hand; neue Sätze nur dort, wo die Prüfliste eine Stelle verlangt (B8, B10, B11, B15).
  * Nacharbeit (03.12.2026, B16): Renditerechner und Video sind raus, weil Base44 beides nicht hat; Rendite und „Wo kaufen“ stehen in den
  * Abschnitten „Weitere Halal ETFs“, „So wählst du den passenden Halal ETF“ und „Was einen guten Halal ETF ausmacht“.
+ * Runde 2 (Elias SEO100-06, 03.12.2026): Kopf mit Rubrik-Pille, weiße Mitte, Inhalt links mit allen Einträgen, Aufruf rechts, vier blaue
+ * Aufrufe (R6), Fotos nur von Anbieterseiten (R8), Text rund ein Drittel kürzer (R9: höchstens zwei kurze Absätze je Eintrag, drei Punkte).
+ * Kein Halal-Satz und keine Zahl ist weggefallen (Vergleich gegen HEAD 9827199 in ~/.claude/handoffs/seo100-setup/bau-runde2.md).
  */
 
 /* Titel wörtlich nach B3: Hauptwort vorn, Doppelpunkt (Elias SEO99-17), die Zahl ist die der ETFs, die der Beitrag wirklich listet. */
@@ -69,6 +76,10 @@ const TITELBILD = "/bilder/blog/halal-etf/beste-halal-etfs-2026.jpg";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
 
+
+/** Tabellen in der weißen Karte (R7, Base44: „das Schwarz ist dicker“): Namen in der ersten Spalte fett und dunkel, Unterzeile lesbar. */
+const TABELLE_KLASSE =
+  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 const RECHTSHINWEIS =
   "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Anlageberatung. Die Reihenfolge folgt den genannten Kriterien und ersetzt keine Prüfung deiner eigenen Lage. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust. Vergangene Renditen sind kein Versprechen für die Zukunft.";
@@ -97,28 +108,16 @@ const kostenEuro = (e: EtfEintrag) => euro(kosten(e) * 100);
 const zahlDe = (n: number) => n.toLocaleString("de-DE");
 
 const PLATZ_EINS = platzVon(1);
-const PLATZ_EINS_KAUFBAR = kaufbarBei(PLATZ_EINS.isin).length;
-const PLATZ_EINS_SPARPLAN = sparplanAnzahl(PLATZ_EINS);
 const kostenMin = Math.min(...etfListe.map(kosten));
 const kostenMax = Math.max(...etfListe.map(kosten));
 const guenstigste = etfListe.filter((e) => kosten(e) === kostenMin);
 const teuerster = etfListe.filter((e) => kosten(e) === kostenMax)[0];
 const ohneTeuersten = etfListe.filter((e) => e !== teuerster);
-const meistePositionen = [...etfListe].sort((x, y) => y.positionen - x.positionen)[0];
-const minPositionen = [...etfListe].sort((x, y) => x.positionen - y.positionen)[0];
-const sukuk = etfListe.find((e) => anlageVon(e.isin).kategorie === "sukuk")!;
 const tradeRepublicZahl = etfListe.filter((e) => kaufbarBei(e.isin).includes("Trade Republic")).length;
 const ohneTradeRepublic = etfListe.filter((e) => !kaufbarBei(e.isin).includes("Trade Republic")).map((e) => e.name);
 const depots = gepruefteDepots();
 const alleAnbieter = [...new Set(etfListe.flatMap((e) => kaufbarBei(e.isin)))];
 const alleAcht = alleAnbieter.filter((d) => etfsBei(d) === etfListe.length).sort((x, y) => x.localeCompare(y, "de"));
-const wenigsteDepots = Math.min(...etfListe.map((e) => kaufbarBei(e.isin).length));
-const seltenste = etfListe.filter((e) => kaufbarBei(e.isin).length === wenigsteDepots);
-const besterZeitraum = (feld: "rendite1J" | "rendite3J" | "rendite5J") =>
-  [...etfListe].filter((e) => e[feld]).sort((x, y) => prozent(y[feld]!) - prozent(x[feld]!))[0];
-const rendite1 = besterZeitraum("rendite1J");
-const rendite3 = besterZeitraum("rendite3J");
-const rendite5 = besterZeitraum("rendite5J");
 const anbieterName = (e: EtfEintrag) => e.kurz ?? e.name;
 
 /**
@@ -166,14 +165,15 @@ const H = {
 const nummer = (e: EtfEintrag) => String(e.platz).padStart(2, "0");
 
 /**
- * Inhaltsverzeichnis wie bei Base44: alle H2 und zwei H3 (Tabelle, Darauf achten). Die acht Einträge (H3) stehen nicht drin, sie haben die
- * nummerierte Liste unter „Die 8 besten Halal ETFs“ als Sprungliste; sonst passt das Verzeichnis bei 1440 × 779 nicht ganz in den Bildschirm (B17).
+ * Inhaltsverzeichnis wie bei Base44 (R5): alle H2, die H3 „Vergleichstabelle“ und „Darauf achten“ und die acht Einträge (H3 „01. …“),
+ * so lang wie bei Base44; die Spalte darf über die Seite laufen und scrollt mit.
  */
 const INHALT: InhaltEintrag[] = [
   { id: H.verglichen.id, titel: H.verglichen.text },
   { id: H.kurz.id, titel: H.kurz.text },
   { id: H.tabelle.id, titel: H.tabelle.text, tief: true },
   { id: H.liste.id, titel: H.liste.text },
+  ...etfListe.map((e) => ({ id: anker(e), titel: `${String(e.platz).padStart(2, "0")}. ${e.kurz ?? e.name}`, tief: true })),
   { id: H.weitere.id, titel: H.weitere.text },
   { id: H.welcher.id, titel: H.welcher.text },
   { id: H.ausmacht.id, titel: H.ausmacht.text },
@@ -210,8 +210,7 @@ const FRAGEN: Frage[] = [
     antwort: [
       "Der normale MSCI World filtert nicht nach islamischen Regeln und enthält Banken und Versicherungen. Die geprüfte Fassung ist der MSCI World Islamic, den du mit Platz 1 kaufst.",
       <>
-        Er kostet {anlageVon(PLATZ_EINS.isin).kostenLabel} im Jahr, bei 10.000 € also {kostenEuro(PLATZ_EINS)}, und ist seit{" "}
-        {monatJahr(anlageVon(PLATZ_EINS.isin).auflage!)} am Markt. <TL to={`/halal-anlagen/${anker(PLATZ_EINS)}`}>{PLATZ_EINS.name} ansehen</TL>
+        <TL to={`/halal-anlagen/${anker(PLATZ_EINS)}`}>{PLATZ_EINS.name} ansehen</TL>
       </>,
     ],
   },
@@ -219,7 +218,7 @@ const FRAGEN: Frage[] = [
     frage: "Welche ETFs sind scharia-konform?",
     antwort: [
       "So nennen sich ETFs mit Islamic oder Shariah im Namen. Alle acht in dieser Liste kaufen nur, was eine Shariah-Prüfung besteht.",
-      "Andere Namen dafür sind islamische ETFs, auf Englisch Islamic ETF. In Deutschland habe ich 12 gefunden, die du kaufen kannst, acht davon stehen hier.",
+      "In Deutschland habe ich 12 gefunden, die du kaufen kannst, acht davon stehen hier.",
     ],
   },
   {
@@ -229,7 +228,7 @@ const FRAGEN: Frage[] = [
         Such die ISIN, nicht den Namen, in unserer Datenbank. Dort steht bei jeder Anlage, wer sie prüft.{" "}
         <TL to="/halal-anlagen">Zur Datenbank der Halal-Anlagen</TL>
       </>,
-      `Die ISIN ist die Nummer, an der du ein Wertpapier eindeutig erkennst, bei Platz 1 ist das ${PLATZ_EINS.isin}.`,
+      `Bei Platz 1 ist das ${PLATZ_EINS.isin}.`,
     ],
   },
   {
@@ -322,22 +321,18 @@ const graph = () => ({
 /* ------------------------------------------------------------------ */
 
 /**
- * Echte Bildschirmfotos der Produktseite (Elias SEO99-13: „die Bilder müssen echte Screenshots sein … Keine Karten, keine KI animierten
- * Videos“). Alle Fotos sind unverändert: aufgenommen in Elias' Chrome am 02.12.2026 bei 1470 px Breite, nichts ausgeblendet oder
- * überdeckt, nur zugeschnitten (16:9, 1280 × 720). iShares: erster Bildschirm der Produktseite. justETF (Platz 2, 6, 7): der Abschnitt
- * „Chart“ der Fondsseite, weil die Anbieterseiten von Invesco und HANetf in Chrome gesperrt sind oder vor dem Fonds Land und Zustimmung
- * verlangen; umgangen oder zugestimmt wurde nichts. Keine Unterzeile (Base44 hat keine, Elias SEO99-18).
- * Platz 5 (HSBC, IE000X9FTI22): FOTO fehlt, https://www.assetmanagement.hsbc.de/ (Fondsseite, ISIN IE000X9FTI22); justETF zeigt dort
- * für Deutschland den Hinweis zur Vertriebszulassung (Beleg: ~/.claude/handoffs/seo99-setup/fund-hsbc-etf-vertrieb.md).
+ * Echte Bildschirmfotos der Produktseite (Elias SEO99-13: „die Bilder müssen echte Screenshots sein“), Runde 2 (Elias SEO100-06: „Es sollen
+ * einfach diese Haupt-Screenshots sein, die bei iShares sind schon gut. Der justETF-Screenshot macht keinen Sinn“): nur die Hauptseite des
+ * Anbieters. Alle Fotos sind unverändert, aufgenommen in Elias' Chrome am 02.12.2026 bei 1470 px Breite, nichts ausgeblendet oder überdeckt,
+ * nur zugeschnitten (16:9, 1280 × 720). Keine Unterzeile.
+ * FOTO fehlt, die Stelle bleibt leer: Platz 2 und 6 (Invesco, https://www.invesco.com/ und die Fondsseite: Zustimmung zu den Nutzungsbedingungen
+ * bestätigt nur Elias), Platz 7 (HANetf, https://hanetf.com/: ebenso) und Platz 5 (HSBC, https://www.assetmanagement.hsbc.de/: in Chrome gesperrt,
+ * IE000X9FTI22). Die alten justETF-Fotos (invesco-dow-jones-islamic, invesco-msci-acwi-islamic, hanetf-saturna-al-kawthar) sind raus.
  */
 const ANBIETER_BILD: Record<string, { datei: string; quelle: string }> = {
   IE00B27YCN58: { datei: "ishares-msci-world-islamic", quelle: "iShares" },
-  IE000UOXRAM8: { datei: "invesco-dow-jones-islamic", quelle: "justETF" },
   IE00B296QM64: { datei: "ishares-msci-usa-islamic", quelle: "iShares" },
   IE00B27YCP72: { datei: "ishares-msci-em-islamic", quelle: "iShares" },
-  // IE000X9FTI22: FOTO: https://www.assetmanagement.hsbc.de/ (noch nicht aufgenommen, siehe oben)
-  IE000LFC57H7: { datei: "invesco-msci-acwi-islamic", quelle: "justETF" },
-  IE00BMYMHS24: { datei: "hanetf-saturna-al-kawthar", quelle: "justETF" },
   IE000929U2U9: { datei: "ishares-usd-sukuk", quelle: "iShares" },
 };
 const fotoVon = (e: EtfEintrag): EintragFoto | null => {
@@ -369,7 +364,7 @@ const eintragsText = (e: EtfEintrag): { absaetze: string[]; punkte: string[] } =
   switch (e.platz) {
     case 1:
       return {
-        absaetze: [e.absaetze[0], e.absaetze[1]],
+        absaetze: [e.absaetze[0], `Seit ${seit} am Markt, mit ${gr} der größte Fonds dieser Liste.`],
         punkte: [
           `Einen Sparplan darauf bieten ${spar} Depots, so viele wie bei keinem anderen ETF hier.`,
           "Er schüttet zweimal im Jahr aus.",
@@ -378,11 +373,10 @@ const eintragsText = (e: EtfEintrag): { absaetze: string[]; punkte: string[] } =
       };
     case 2:
       return {
-        absaetze: [e.absaetze[0], "Er schüttet nicht aus. Gewinne bleiben im Fonds und arbeiten weiter, du musst nichts selbst neu anlegen."],
+        absaetze: [e.absaetze[0], "Er schüttet nicht aus, Gewinne bleiben im Fonds."],
         punkte: [
           `Mit ${pos} Aktien hält er mehr als jeder andere ETF der Liste.`,
-          `Mit ${gr} ist er der zweitgrößte Fonds der Liste, am Markt seit ${seit}.`,
-          sparSatz,
+          `Mit ${gr} der zweitgrößte Fonds der Liste, am Markt seit ${seit}. ${sparSatz}`,
           "Sein Shariah-Zertifikat gilt für genau diesen ETF. Letztes Zertifikat gilt für 2023.",
         ],
       };
@@ -409,8 +403,7 @@ const eintragsText = (e: EtfEintrag): { absaetze: string[]; punkte: string[] } =
         punkte: [
           groesseSeit,
           `In 3 Jahren steht er bei ${e.rendite3J}, Platz 1 bei ${PLATZ_EINS.rendite3J}.`,
-          "Trade Republic führt ihn als einzigen ETF dieser Liste nicht.",
-          "Zusammen mit Platz 6 ist er am seltensten zu haben.",
+          "Trade Republic führt ihn als einzigen ETF dieser Liste nicht. Zusammen mit Platz 6 ist er am seltensten zu haben.",
         ],
       };
     case 6:
@@ -424,7 +417,7 @@ const eintragsText = (e: EtfEintrag): { absaetze: string[]; punkte: string[] } =
     case 7:
       return {
         absaetze: [
-          `Der volle Name ist ${e.name}. Dieser ETF ist aktiv. Ein Fondsmanagement wählt die Firmen selbst aus, statt einem Index zu folgen. Gehandelt wird er trotzdem an der Börse wie jeder ETF.`,
+          `Der volle Name ist ${e.name}. Dieser ETF ist aktiv: Ein Fondsmanagement wählt die Firmen selbst aus, statt einem Index zu folgen.`,
           `Das hat seinen Preis. Mit ${gr} ist er außerdem der kleinste Fonds der Liste.`,
         ],
         punkte: [`Er hält nur ${pos} Aktien.`, `Am Markt seit ${seit}, sein Shariah-Zertifikat gilt für 2025.`, sparSatz],
@@ -438,8 +431,7 @@ const eintragsText = (e: EtfEintrag): { absaetze: string[]; punkte: string[] } =
         punkte: [
           `Der ETF hält ${pos} Sukuk und schüttet jedes Quartal aus.`,
           "Ein eigenes Sukuk-Gremium bei iShares prüft ihn.",
-          groesseSeit,
-          sparSatz,
+          `${groesseSeit} ${sparSatz}`,
         ],
       };
   }
@@ -497,7 +489,6 @@ const HalalEtf = () => {
   const startwert = startwertMonat(PLATZ_EINS, 100, 5);
   const nimm = (platz: number, rest: string) => `Nimm Platz ${platz}, den ${anbieterName(platzVon(platz))}, ${rest}`;
   const kostenOhneTeuersten = `${zahlDe(Math.round(Math.min(...ohneTeuersten.map(kosten)) * 100))} bis ${euro(Math.max(...ohneTeuersten.map(kosten)) * 100)}`;
-  const nachGroesse = [...etfListe].sort((x, y) => y.groesseMio - x.groesseMio);
   const links = "underline decoration-primary/40 underline-offset-4 hover:decoration-primary";
 
   return (
@@ -507,13 +498,15 @@ const HalalEtf = () => {
         kopf={
           <Base44Kopf
             titel={TITEL}
+            rubrik="Halal ETF"
             bild={<Base44Titelbild alt="Titelbild zum Thema Halal ETFs" />}
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}
             url={URL_VOLL}
           />
         }
-        inhalt={<Base44Inhalt eintraege={INHALT} karte={{ titel: "Die Top 3 Depots für Muslime", knopfText: "Zu den Top 3" }} />}
+        inhalt={<Base44Inhalt eintraege={INHALT} />}
+        rechts={<Base44AufrufRechts titel="Die Top 3 Depots für Muslime" knopfText="Zu den Top 3" />}
         schluss={
           <Base44Schluss
             titel="Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen"
@@ -533,46 +526,35 @@ const HalalEtf = () => {
             </strong>{" "}
             <WerbungEtikett />
           </p>
-          <p>Jeder legt gerade Geld an, auch mit nur 100 € im Monat. Die Frage ist, in welchen Halal ETF.</p>
+          <p>Jeder legt gerade Geld an, auch mit nur 100 € im Monat. Die Frage ist, in welchen Halal ETF.</p>
           <p>
             {startwert ? (
               <>
-                Hättest du vor fünf Jahren mit 100 € im Monat im {PLATZ_EINS.name} angefangen, wären aus {euro(startwert.eingezahlt)} heute{" "}
+                Hättest du vor fünf Jahren mit 100 € im Monat im {PLATZ_EINS.name} angefangen, wären aus {euro(startwert.eingezahlt)} heute{" "}
                 {euro(startwert.wert)} geworden.{" "}
               </>
             ) : null}
-            Hier sind alle acht, die du in Deutschland kaufen kannst, mit Kosten in Euro und den Depots, die sie führen.
+            Hier sind alle acht, die du in Deutschland kaufen kannst.
           </p>
           <p>
             Mehr dazu: <TL to="/blog/sind-aktien-haram">Sind Aktien halal?</TL> und <TL to="/blog/ertraege-reinigen">Erträge reinigen</TL>.
           </p>
-          <p>
-            <strong>
-              Neben dem ETF zählt das Depot. Welches deinen ETF als Sparplan führt, zeigt dir <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
-            </strong>{" "}
-            <WerbungEtikett />
-          </p>
         </Fliesstext>
 
-        {/* Der eine Aufruf im Text, Fassung C3 (B9, Elias SEO99-16: „Die Top 3 Depots für Muslime aus 70 gut“): Ziel ist die Top-3-Seite. */}
-        <Base44Aufruf
-          titel={`Die Top 3 Depots für Muslime aus ${depotAnzeige.length}`}
-          knopfText="Zeig mir die Top 3 Depots für Muslime"
-        />
+        {/* Aufruf 1 (R6): früh nach dem Einstieg, die Top 3 im Stil des Schlusses, kleiner. */}
+        <Base44Aufruf form="top3" titel={`Die Top 3 Depots für Muslime aus ${depotAnzeige.length}`} knopfText="Zeig mir die Top 3 Depots für Muslime" stelle="text-frueh" />
 
         <section>
           <H2 id={H.verglichen.id}>{H.verglichen.text}</H2>
           <Fliesstext>
             <p>
-              Verglichen habe ich, was du beim Kauf wirklich merkst: die Kosten im Jahr in Prozent und in Euro bei 10.000 €, die Größe des Fonds und die
-              Zahl der Aktien darin. Dazu kommt, bei wie vielen von {depots} Depots du den ETF kaufen kannst.
+              Verglichen habe ich, was du beim Kauf merkst: die Kosten im Jahr in Prozent und in Euro bei 10.000 €, die Größe des Fonds, die Zahl der
+              Aktien und bei wie vielen von {depots} Depots du den ETF kaufen kannst.
             </p>
             <p>
               Die acht ETFs hier kaufen nur, was eine Shariah-Prüfung besteht. Wie ich prüfe, steht in der <TL to="/vergleiche/methodik">Methodik</TL>.
-            </p>
-            <p>
-              Die Rendite entscheidet nicht über den Platz. Vergangene Rendite ist kein Versprechen für die Zukunft. Darum steht sie getrennt von der Liste,
-              in einer eigenen Tabelle weiter unten.
+              Die Rendite entscheidet nicht über den Platz. Vergangene Rendite ist kein Versprechen für die Zukunft. Darum steht sie getrennt von der
+              Liste, in einer eigenen Tabelle weiter unten.
             </p>
           </Fliesstext>
         </section>
@@ -580,11 +562,6 @@ const HalalEtf = () => {
         <section>
           <H2 id={H.kurz.id}>{H.kurz.text}</H2>
           <Fliesstext>
-            <p>
-              Acht Halal ETFs, alle in Deutschland zu kaufen. Der bekannteste ist der {PLATZ_EINS.name}, seit {anlageVon(PLATZ_EINS.isin).auflage?.slice(-4)} am
-              Markt und bei {PLATZ_EINS_KAUFBAR} Depots zu haben. Sie kosten {zahlDe(kostenMin * 100)} bis {euro(kostenMax * 100)} im Jahr bei 10.000 €, dazu
-              kommen nur die Gebühren deines Depots, bei vielen 0&nbsp;€.
-            </p>
             <p>
               Banken und Versicherungen fliegen raus. Ein normaler ETF wie der MSCI World kauft sie mit. Ein Halal ETF lässt sie weg, ebenso Firmen mit zu
               vielen Schulden auf Zinsen.
@@ -602,11 +579,11 @@ const HalalEtf = () => {
             </ul>
           </Fliesstext>
           <H3 id={H.tabelle.id}>{H.tabelle.text}</H3>
-          <div className="[&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]">
+          <div className={TABELLE_KLASSE}>
             <RuhigeTabelle
               merkmalTitel="Name"
-              beschriftung="Die acht Halal ETFs mit Kosten, Größe und wofür sie passen"
-              spalten={["Passt zu", "Kosten", "Größe"]}
+              beschriftung="Die acht Halal ETFs mit Kosten im Jahr und Größe des Fonds"
+              spalten={["Kosten", "Größe"]}
               zeilen={etfListe.map((e) => ({
                 schluessel: e.isin,
                 merkmal: (
@@ -614,7 +591,7 @@ const HalalEtf = () => {
                     {anbieterName(e)}
                   </a>
                 ),
-                werte: [gross(e.amBestenFuer), `${anlageVon(e.isin).kostenLabel} · ${kostenEuro(e)}`, groesseKurz(e.groesseMio)],
+                werte: [`${anlageVon(e.isin).kostenLabel} · ${kostenEuro(e)}`, groesseKurz(e.groesseMio)],
               }))}
               quelle="*Die Kosten gelten im Jahr, in Prozent und in Euro bei 10.000 €."
             />
@@ -625,7 +602,20 @@ const HalalEtf = () => {
           <H2 id={H.liste.id}>{H.liste.text}</H2>
           <Base44Liste namen={etfListe.map((e) => ({ id: anker(e), text: anbieterName(e) }))} />
           {etfListe.map((e) => (
-            <EintragBlock key={e.isin} e={e} />
+            <Fragment key={e.isin}>
+              <EintragBlock e={e} />
+              {/* Aufruf 2 (R6): in der Mitte „Finde dein Match“, anderer Text und andere Anordnung. */}
+              {e.platz === 4 && (
+                <Base44Aufruf
+                  form="match"
+                  titel={MATCH_TITEL.broker}
+                  satz="Ein kurzer Check, dann siehst du, welches Depot zu dir passt."
+                  knopfText="Finde dein Match"
+                  ziel={MATCH_ZIEL}
+                  stelle="text-mitte"
+                />
+              )}
+            </Fragment>
           ))}
         </section>
 
@@ -644,35 +634,14 @@ const HalalEtf = () => {
         <section>
           <H2 id={H.welcher.id}>{H.welcher.text}</H2>
           <Fliesstext>
-            <p>Für die meisten reicht ein einziger ETF. Welcher das ist, hängt davon ab, wie du anlegst und was drin sein soll.</p>
-          </Fliesstext>
-          <Fliesstext>
             <p>
-              {nimm(1, "wenn du mit einem Sparplan anfängst.")} Achte auf den Sparplan bei deinem Depot.{" "}
-              {nimm(2, "wenn Gewinne im Fonds bleiben sollen.")} Er ist thesaurierend, also ohne Ausschüttung.
+              Für die meisten reicht ein einziger ETF. {nimm(1, "wenn du mit einem Sparplan anfängst.")} Wozu die anderen passen, steht oben in der Liste.
             </p>
             <p>
-              {nimm(5, "wenn du einmal anlegst und nichts ausgeschüttet haben willst.")}{" "}
-              {nimm(7, "wenn du einem Fondsmanagement mehr vertraust als einem Index.")}
-            </p>
-            <p>
-              {nimm(6, "wenn du die ganze Welt in einem ETF willst und mit wenig Geschichte leben kannst.")}{" "}
-              {nimm(3, "wenn du gezielt auf die USA setzen willst.")}
-            </p>
-            <p>
-              {nimm(4, "wenn du Schwellenländer dazu willst, nur als kleinen Teil neben Platz 1.")}{" "}
-              {nimm(8, "wenn ein Teil nicht in Aktien liegen soll.")} Der Kurs des Dollars wirkt mit.
-            </p>
-            <p>
-              Die Rendite über 1, 3 und 5 Jahre steht in der Tabelle darunter. Am meisten gebracht hat in 1 und in 3 Jahren Platz {rendite1.platz}, mit{" "}
-              {rendite1.rendite1J} und {rendite3.rendite3J}. Genau dieser ETF lag 2024 bei minus 2,06 %. Über 5 Jahre liegt Platz {rendite5.platz} vorn, mit{" "}
-              {rendite5.rendite5J}.
+              Die Rendite über 1, 3 und 5 Jahre steht in der Tabelle darunter. Sie entscheidet nicht über den Platz.
             </p>
           </Fliesstext>
-          <div
-            id={H.rendite.id}
-            className="scroll-mt-24 [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]"
-          >
+          <div id={H.rendite.id} className={cn("scroll-mt-24", TABELLE_KLASSE)}>
             <RuhigeTabelle
               merkmalTitel="Name"
               beschriftung="Rendite der acht Halal ETFs über 1, 3 und 5 Jahre"
@@ -691,36 +660,28 @@ const HalalEtf = () => {
           </div>
         </section>
 
+        {/* Aufruf 3 (R6): hinten die Top 3 noch einmal, die Logos als Zeilen. */}
+        <Base44Aufruf
+          form="top3-zwei"
+          titel="Unsere Top 3 Depots für Muslime"
+          satz={`Meine drei Empfehlungen aus ${depotAnzeige.length} Depots auf einer Seite.`}
+          knopfText={`Zur Top 3 aus ${depotAnzeige.length} Depots`}
+          stelle="text-hinten"
+        />
+
         <section>
           <H2 id={H.ausmacht.id}>{H.ausmacht.text}</H2>
           <H3 id={H.merkmale.id}>{H.merkmale.text}</H3>
-          {/* Wie „Key qualities to look for“ bei Base44: fette Punkte. Die Sätze stammen aus den kleinen Abschnitten des Beitrags davor. */}
+          {/* Wie „Key qualities to look for“ bei Base44: fette Punkte. */}
           <Fliesstext>
             <ul>
               <li>
-                <strong>Kosten:</strong> Am teuersten ist Platz {teuerster.platz} mit {kostenEuro(teuerster)} im Jahr. Er ist aktiv, ein Fondsmanagement wählt
-                die Firmen selbst aus. Die anderen folgen meist einem Index, also einer festen Firmenliste, und kosten {kostenOhneTeuersten} im Jahr.
+                <strong>Kosten:</strong> Am teuersten ist Platz {teuerster.platz} mit {kostenEuro(teuerster)} im Jahr, er ist aktiv. Die anderen folgen einem
+                Index, also einer festen Firmenliste, und kosten {kostenOhneTeuersten} im Jahr.
               </li>
               <li>
-                <strong>Größe:</strong> Mit {groesseKurz(nachGroesse[0].groesseMio)} ist Platz {nachGroesse[0].platz} der größte Fonds der Liste, Platz{" "}
-                {nachGroesse[nachGroesse.length - 1].platz} mit {groesseKurz(nachGroesse[nachGroesse.length - 1].groesseMio)} der kleinste.
-              </li>
-              <li>
-                <strong>Zahl der Aktien:</strong> Platz {meistePositionen.platz} hält {zahlDe(meistePositionen.positionen)} Aktien, mehr als jeder andere ETF der
-                Liste, Platz {minPositionen.platz} nur {zahlDe(minPositionen.positionen)}. Beim Sukuk-ETF auf Platz {sukuk.platz} stehen statt Aktien{" "}
-                {zahlDe(sukuk.positionen)} Sukuk in der Tabelle.
-              </li>
-              <li>
-                <strong>Sparplan:</strong> Platz 1 läuft bei {PLATZ_EINS_SPARPLAN} Depots als Sparplan, bei keinem anderen ETF hier so oft.
-              </li>
-              <li>
-                <strong>Schwellenländer:</strong> Willst du mehr als Firmen aus Industrieländern, schau auf Platz 4 und Platz 6. Beide nehmen Schwellenländer
-                mit auf, Platz 4 nur sie, Platz 6 zusammen mit den Industrieländern.
-              </li>
-              <li>
-                <strong>ETF oder Fonds:</strong> Ein Halal Fonds wird meist aktiv gemanagt, ein Team wählt die Firmen aus. Ein aktiver Shariah-Fonds aus unserer
-                Datenbank kostet 1,81 % im Jahr, bei 10.000 € also 181 €. Platz 1 kostet {kostenEuro(PLATZ_EINS)}. Kaufst du so einen Fonds direkt bei der
-                Fondsgesellschaft, zahlst du beim Kauf einmal 5,54 % dazu.
+                <strong>ETF oder Fonds:</strong> Ein Halal Fonds wird meist aktiv gemanagt, ein Team wählt die Firmen aus. Ein aktiver Shariah-Fonds aus unserer Datenbank kostet 1,81 % im Jahr, bei 10.000 € also 181 €. Platz 1 kostet{" "}
+                {kostenEuro(PLATZ_EINS)}. Kaufst du so einen Fonds direkt bei der Fondsgesellschaft, zahlst du beim Kauf einmal 5,54 % dazu.
               </li>
               <li>
                 <strong>Kein Nachhaltigkeitsfonds:</strong> Nachhaltige Fonds (ESG) lassen oft Waffen und Tabak weg, Banken und Versicherungen haben sie aber
@@ -735,17 +696,13 @@ const HalalEtf = () => {
                 {alleAcht.length > 0
                   ? `Alle acht gibt es bei ${zahlWort(alleAcht.length)} Depots: ${aufzaehlung(alleAcht)}.`
                   : "Kein Depot führt alle acht."}{" "}
-                Trade Republic führt {tradeRepublicZahl} von {etfListe.length}, es fehlt der {ohneTradeRepublic.join(", ")}. Am seltensten zu haben{" "}
-                {seltenste.length > 1
-                  ? `sind ${aufzaehlung(seltenste.map((e) => `Platz ${e.platz}`))}, mit je ${wenigsteDepots} Depots`
-                  : `ist Platz ${seltenste[0].platz}, mit ${wenigsteDepots} Depots`}
-                . Platz 1 bekommst du bei {PLATZ_EINS_KAUFBAR}.
+                Trade Republic führt {tradeRepublicZahl} von {etfListe.length}, es fehlt der {ohneTradeRepublic.join(", ")}.
               </li>
               <li>
-                <strong>Das Depot:</strong> Neben dem ETF zählt das Depot. Es sollte deinen ETF als Sparplan führen. Schau auch, ob es dir Zinsen aufs Guthaben
-                zahlt. Viele Depots zahlen Zinsen auf das Geld, das dort liegt. Traders Place und Scalable zahlen 0 %, Smartbroker+ zahlt Zinsen nur auf ein
-                eigenes Zinskonto. Unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL> siehst du je Depot, welche Halal ETFs es hat und
-                wie es mit Zinsen umgeht. <WerbungEtikett />
+                <strong>Das Depot:</strong> Schau auch, ob es dir Zinsen aufs Guthaben zahlt. Viele Depots zahlen Zinsen auf das Geld, das dort liegt. Traders
+                Place und Scalable zahlen 0 %, Smartbroker+ zahlt Zinsen nur auf ein eigenes Zinskonto. Unter{" "}
+                <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL> siehst du je Depot, welche Halal ETFs es hat und wie es mit Zinsen
+                umgeht. <WerbungEtikett />
               </li>
             </ul>
           </Fliesstext>

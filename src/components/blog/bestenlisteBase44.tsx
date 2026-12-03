@@ -147,13 +147,14 @@ const Base44Teilen = ({ url, titel }: { url: string; titel: string }) => {
 export type Datum = { text: string; iso: string };
 
 /**
- * Kopf wie Base44 (Fotos base44-best-kopf-1440 und -390): Pfad „Blog / Titel“ klein, keine Rubrik-Pille, der Titel links in Inter 600,
- * darunter Autor mit Foto, „Veröffentlicht … ▪ Aktualisiert …“ und „Teilen“; rechts das Titelbild bis zum Rand des Rahmens (Luft rechts).
- * Der erste Bildschirm hat keinen Absatz: die Linie liegt bei max(788 px, Fensterhöhe − 80 px), höchstens 900, so wie in Runde 3
- * gemessen. Am Handy stehen Titel, Autor, Teilen und dann das Bild über die volle Breite (Teilen ÜBER dem Bild).
+ * Kopf wie Base44 (Fotos base44-best-kopf-1440 und -390), Runde 2 (Elias SEO100-06): Pfad „Blog / Titel“ klein, darunter die Rubrik-Pille
+ * (bei Base44 „Website Creation“, bei uns das Thema), der Titel links in Inter 600, darunter gestapelt das Foto von Elias, „Elias El-Gendy“,
+ * „Veröffentlicht … ▪ Aktualisiert …“ und „Teilen“; rechts das Titelbild (am Handy volle Breite unter „Teilen“).
+ * Der erste Bildschirm hat keinen Absatz: die Linie liegt bei max(788 px, Fensterhöhe − 80 px), höchstens 900 (Runde 3 gemessen).
  */
 export const Base44Kopf = ({
   titel,
+  rubrik,
   bild,
   veroeffentlicht,
   aktualisiert,
@@ -161,6 +162,8 @@ export const Base44Kopf = ({
   autorName = "Elias El-Gendy",
 }: {
   titel: string;
+  /** Rubrik-Pille über dem Titel: das Thema des Beitrags („Depot“, „Halal ETF“, „Girokonto“). */
+  rubrik: string;
   bild: ReactNode;
   veroeffentlicht: Datum;
   aktualisiert: Datum;
@@ -185,30 +188,31 @@ export const Base44Kopf = ({
         </span>
         <span aria-current="page">{titel}</span>
       </nav>
-      <div className="mt-8 lg:mt-[123px] lg:grid lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:gap-x-12">
-        <div className="lg:pt-2">
+      <div className="mt-8 lg:mt-[84px] lg:grid lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:gap-x-12">
+        <div>
+          <p data-vorlage="rubrik" className={cn("inline-block rounded-[3px] px-2.5 py-1 text-[15px] leading-5 text-foreground", SPALTE)}>
+            {rubrik}
+          </p>
           <h1
             className={cn(
               GROTESK,
-              "tracking-[-0.045em] [text-wrap:balance] text-[32px] leading-[38px] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]",
+              "mt-6 tracking-[-0.045em] [text-wrap:balance] text-[32px] leading-[38px] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]",
             )}
           >
             {titel}
           </h1>
-          <div data-vorlage="autorzeile" className="mt-6 flex items-center gap-3.5 lg:mt-11">
-            <img src={eliasPortrait} alt={autorName} width={50} height={50} className="h-[42px] w-[42px] rounded-[4px] object-cover md:h-[50px] md:w-[50px]" />
-            <div>
-              <p className="text-[17px] font-medium leading-[22px] text-foreground md:text-[18px]">{autorName}</p>
-              <p className="text-[14px] leading-[22px] text-foreground/75 md:text-[15px]">
-                Veröffentlicht <time dateTime={veroeffentlicht.iso}>{veroeffentlicht.text}</time>
-                <span aria-hidden className="mx-2 inline-block h-1 w-1 translate-y-[-3px] bg-foreground" />
-                Aktualisiert <time dateTime={aktualisiert.iso}>{aktualisiert.text}</time>
-              </p>
-            </div>
+          <div data-vorlage="autorzeile" className="mt-8 lg:mt-11">
+            <img src={eliasPortrait} alt={autorName} width={52} height={52} className="h-[44px] w-[44px] rounded-[4px] object-cover md:h-[52px] md:w-[52px]" />
+            <p className="mt-3 text-[18px] font-medium leading-[24px] text-foreground md:text-[19px]">{autorName}</p>
+            <p className="mt-0.5 text-[14px] leading-[22px] text-foreground/75 md:text-[15px]">
+              Veröffentlicht <time dateTime={veroeffentlicht.iso}>{veroeffentlicht.text}</time>
+              <span aria-hidden className="mx-2 inline-block h-1 w-1 translate-y-[-3px] bg-foreground" />
+              Aktualisiert <time dateTime={aktualisiert.iso}>{aktualisiert.text}</time>
+            </p>
           </div>
           <Base44Teilen url={teilenUrl} titel={titel} />
         </div>
-        <div className="-mx-4 mt-6 md:mx-0 lg:mt-0 lg:self-start">{bild}</div>
+        <div className="-mx-4 mt-6 md:mx-0 lg:ml-auto lg:mt-[54px] lg:w-full lg:max-w-[704px] lg:self-start">{bild}</div>
       </div>
     </header>
   );
@@ -304,37 +308,63 @@ export const Base44Titelbild = ({ alt }: { alt: string }) => {
 };
 
 /* ------------------------------------------------------------------ */
-/* Rahmen (B20)                                                        */
+/* Rahmen (B20), Raster nach zite (Elias SEO100-06)                    */
 /* ------------------------------------------------------------------ */
 
 /**
- * Seitenrahmen: heller Grund (`--blog-grund`), Rahmen 1160 px, links ab xl die Inhaltsspalte 293 px, 107 px Lücke, rechts die
- * Textspalte 760 px (Figtree 18/30 über `Fliesstext`). Der Schluss-Aufruf steht über die ganze Breite, danach der kurze Hinweis `fuss`.
+ * Seitenrahmen: heller Grund (`--blog-grund`), Rahmen 1360 px. Ab xl (Elias SEO100-06: „Mitte weiß, Inhalt links auch weiß, Call to
+ * Action rechts blau“, von zite übernommen, sonst alles Base44) drei Spalten: links die weiße Karte `inhalt`, in der Mitte der Text in einer
+ * weißen Karte (Figtree 18/30 über `Fliesstext`), rechts die klebende blaue Karte `rechts`. Darunter und am Handy steht der Text ohne Karte.
+ * Der Schluss-Aufruf steht über die ganze Breite, danach der kurze Hinweis `fuss`.
  */
-export const Base44Seite = ({ kopf, inhalt, schluss, fuss, children }: { kopf: ReactNode; inhalt?: ReactNode; schluss?: ReactNode; fuss?: ReactNode; children: ReactNode }) => (
+export const Base44Seite = ({
+  kopf,
+  inhalt,
+  rechts,
+  schluss,
+  fuss,
+  children,
+}: {
+  kopf: ReactNode;
+  inhalt?: ReactNode;
+  rechts?: ReactNode;
+  schluss?: ReactNode;
+  fuss?: ReactNode;
+  children: ReactNode;
+}) => (
   <div data-vorlage="beitragsrahmen" className={cn("overflow-x-clip", GRUND)}>
     <div className="container px-4 pt-8 md:px-6 md:pt-11 lg:pt-[71px]">
-      <div className="mx-auto max-w-[1160px]">
+      <div className="mx-auto max-w-[1360px]">
         {kopf}
-        <div className="mt-8 flex flex-col xl:mt-20 xl:grid xl:grid-cols-[293px_minmax(0,760px)] xl:gap-x-[107px]">
+        <div
+          data-vorlage="raster"
+          className="mt-8 flex flex-col xl:mt-14 xl:grid xl:grid-cols-[250px_minmax(0,1fr)_250px] xl:gap-x-6 min-[1440px]:grid-cols-[290px_minmax(0,1fr)_290px]"
+        >
           {inhalt && <div className="hidden xl:block">{inhalt}</div>}
-          <div data-vorlage="beitragstext" className="mx-auto w-full min-w-0 max-w-[760px] xl:mx-0">
+          <div
+            data-vorlage="beitragstext"
+            className={cn(
+              "mx-auto w-full min-w-0 max-w-[760px] xl:mx-0 xl:max-w-none xl:self-start xl:rounded-[16px] xl:border xl:px-10 xl:pb-14 xl:pt-10",
+              "xl:border-[hsl(var(--blog-linie))] xl:bg-[hsl(var(--blog-karte))]",
+            )}
+          >
             {children}
           </div>
+          {rechts && <div className="hidden xl:block">{rechts}</div>}
         </div>
       </div>
     </div>
     {schluss && <div className="mt-24">{schluss}</div>}
     {fuss && (
       <div className="container px-4 pb-16 pt-8 md:px-6 md:pb-24">
-        <div className="mx-auto max-w-[1160px]">{fuss}</div>
+        <div className="mx-auto max-w-[1360px]">{fuss}</div>
       </div>
     )}
   </div>
 );
 
 /* ------------------------------------------------------------------ */
-/* Inhalt links (B17, B18, B19)                                        */
+/* Inhalt links (B17, R5)                                              */
 /* ------------------------------------------------------------------ */
 
 export type InhaltEintrag = { id: string; titel: string; tief?: boolean };
@@ -373,65 +403,23 @@ const useAktiv = (ids: string[]) => {
   return aktiv;
 };
 
-/** Höhe der kleinen Karte unter dem Verzeichnis samt Abstand (gemessen bei 1440 px Breite), für die Frage, ob beides ins Fenster passt. */
-const KARTE_HOEHE = 204;
-
-/** Wahr, sobald der Leser über der Mitte der Textspalte ist (ab dann zeigt die Spalte links die kleine Karte, „weit unten“). */
-const useWeitUnten = (anteil: number) => {
-  const [unten, setUnten] = useState(false);
-  useEffect(() => {
-    let raf = 0;
-    const messen = () => {
-      raf = 0;
-      const el = document.querySelector('[data-vorlage="beitragstext"]');
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      setUnten(r.height > 0 && (window.innerHeight * 0.4 - r.top) / r.height >= anteil);
-    };
-    const plan = () => {
-      if (!raf) raf = window.requestAnimationFrame(messen);
-    };
-    messen();
-    window.addEventListener("scroll", plan, { passive: true });
-    window.addEventListener("resize", plan);
-    return () => {
-      window.removeEventListener("scroll", plan);
-      window.removeEventListener("resize", plan);
-      if (raf) window.cancelAnimationFrame(raf);
-    };
-  }, [anteil]);
-  return unten;
-};
-
 /**
- * Inhaltsverzeichnis wie Base44 (Foto base44-best-einstieg-1440): graue Spalte 293 px, „Inhalt“ klein, vor jedem Eintrag ein kurzer
- * Strich, die aktuelle Stelle trägt einen längeren Gold-Strich und dunkle Schrift, alle H2 und H3 stehen drin (H3 eingerückt). Kein
- * Ring, keine Lesezeit. Darunter erscheint erst weit unten im Beitrag die kleine Karte mit dem Aufruf, aber nur, wenn Verzeichnis und Karte
- * zusammen ins Fenster passen; das Verzeichnis wird nie abgeschnitten. Am Handy fehlt die Spalte ganz (Base44 auch). Gehört in `inhalt` von `Base44Seite`.
+ * Inhaltsverzeichnis wie Base44 (Foto base44-best-einstieg-1440), Runde 2 (Elias SEO100-06: „viel zu klein … mach es einfach genauso
+ * lang“): weiße Karte, „Inhalt“ klein, vor jedem Eintrag ein kurzer Strich, die aktuelle Stelle trägt einen längeren Gold-Strich und
+ * dunkle Schrift, alle H2 und die H3 der Einträge stehen drin (H3 eingerückt), Schrift 16/20. Das Verzeichnis wird nie abgeschnitten
+ * und darf länger als das Fenster sein: Es klebt (sticky) nur, solange es ganz ins Fenster passt, sonst scrollt es mit dem Text.
+ * Keine Karte darunter. Am Handy fehlt die Spalte ganz (Base44 auch). Gehört in `inhalt` von `Base44Seite`.
  */
-export const Base44Inhalt = ({
-  eintraege,
-  karte,
-}: {
-  eintraege: InhaltEintrag[];
-  karte: { titel: string; knopfText: string; ziel?: string };
-}) => {
+export const Base44Inhalt = ({ eintraege }: { eintraege: InhaltEintrag[] }) => {
   const ids = useMemo(() => eintraege.map((e) => e.id), [eintraege]);
   const aktiv = useAktiv(ids);
-  const unten = useWeitUnten(0.55);
   const seite = useRef<HTMLElement>(null);
   const [passt, setPasst] = useState(true);
-  /*
-   * Das Verzeichnis wird nie abgeschnitten: keine feste Höhe, kein Scrollen im Kasten. Die Spalte klebt (sticky) nur, solange das ganze
-   * Verzeichnis samt kleiner Karte ins Fenster passt (Abstand oben 100 px, unten 16 px); sonst scrollt sie mit dem Text, und die Karte
-   * erscheint gar nicht erst, weil sie außerhalb des Bildes läge. Gemessen wird nur das Verzeichnis plus feste Kartenhöhe, damit die
-   * Karte selbst das Ergebnis nicht kippt.
-   */
   useEffect(() => {
     const messen = () => {
       const kasten = seite.current?.querySelector<HTMLElement>('[data-vorlage="toc-kasten"]');
       if (!kasten) return;
-      setPasst(kasten.offsetHeight + KARTE_HOEHE + 100 + 16 <= window.innerHeight);
+      setPasst(kasten.offsetHeight + 100 + 16 <= window.innerHeight);
     };
     messen();
     window.addEventListener("resize", messen);
@@ -440,8 +428,8 @@ export const Base44Inhalt = ({
 
   return (
     <aside ref={seite} aria-label="Inhaltsverzeichnis" data-vorlage="inhalt" className={cn(passt && "sticky top-[100px]")}>
-      <div className={cn("rounded-[4px] px-[22px] pb-3 pt-5", SPALTE)} data-vorlage="toc-kasten">
-        <p className="mb-2.5 text-[14px] leading-5 text-foreground/70">Inhalt</p>
+      <div className={cn("rounded-[16px] border px-[22px] pb-4 pt-5", LINIE, KARTE)} data-vorlage="toc-kasten">
+        <p className="mb-3 text-[14px] leading-5 text-foreground/70">Inhalt</p>
         <ol>
           {eintraege.map((e) => {
             const an = aktiv === e.id;
@@ -450,7 +438,7 @@ export const Base44Inhalt = ({
                 <a
                   href={`#${e.id}`}
                   aria-current={an ? "location" : undefined}
-                  className={cn("flex items-start gap-3 py-[3px] text-[15px] leading-[19px] transition-colors", an ? "text-foreground" : "text-foreground/60 hover:text-foreground")}
+                  className={cn("flex items-start gap-3 py-[5px] text-[16px] leading-5 transition-colors", an ? "text-foreground" : "text-foreground/60 hover:text-foreground")}
                 >
                   <span
                     aria-hidden
@@ -466,88 +454,223 @@ export const Base44Inhalt = ({
           })}
         </ol>
       </div>
-      {unten && passt && (
-        <div data-vorlage="inhalt-karte" className="mt-4 rounded-[4px] px-[22px] pb-5 pt-5 text-white" style={blauMitKorn()}>
-          <WerbungEtikett hell className="mb-2" />
-          <p className="font-grotesk text-[22px] font-semibold leading-[26px] tracking-[-0.03em]">{karte.titel}</p>
-          <AufrufLink ziel={karte.ziel ?? TOP3_ZIEL} mess={{ fassung: "b44-karte", platz: "leiste" }} className={cn(KNOPF_GELB, "mt-4")}>
-            {karte.knopfText}
-          </AufrufLink>
-        </div>
-      )}
     </aside>
   );
 };
 
 /* ------------------------------------------------------------------ */
-/* Aufruf im Text (B9, B24)                                            */
+/* Aufrufe, alle blau (R4, R6)                                         */
 /* ------------------------------------------------------------------ */
 
+/** Weißer runder Knopf mit Pfeil im Kreis, für den Aufruf „Finde dein Match“ auf blauem Grund. */
+const KNOPF_WEISS =
+  "group inline-flex min-h-[52px] max-w-full items-center justify-between gap-4 rounded-full bg-white py-2 pl-6 pr-2 text-left text-[17px] font-bold leading-[22px] text-primary transition-colors hover:bg-white/90";
+
+const Pfeil = () => (
+  <ArrowRight aria-hidden strokeWidth={2.6} className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
+);
+
+const AufrufTitel = ({ children, className }: { children: ReactNode; className?: string }) => (
+  <p className={cn("font-grotesk font-semibold tracking-[-0.03em] text-white", className)}>{children}</p>
+);
+
+const NUMMER_ERSTE = "bg-[hsl(var(--blog-akzent))] text-[hsl(var(--blog-akzent-text))]";
+const NUMMER_REST = "bg-[hsl(var(--blog-dunkel))] text-white";
+
+/** Drei Logos nebeneinander in weißen Kacheln mit Nummer (Form „top3“). */
+const LogoReihe = ({ logos }: { logos: AufrufLogo[] }) => (
+  <ol className="my-6 grid grid-cols-3 gap-2.5 md:gap-3.5">
+    {logos.slice(0, 3).map((k, i) => (
+      <li key={k.id} className="relative grid h-[64px] place-items-center rounded-[12px] bg-white px-1.5 shadow-[0_10px_26px_rgb(0_0_0/.18)] md:h-[76px] md:px-3">
+        <b aria-hidden className={cn("absolute -left-1.5 -top-2.5 grid h-[26px] w-[26px] place-items-center rounded-full text-[14px] font-black", i === 0 ? NUMMER_ERSTE : NUMMER_REST)}>
+          {i + 1}
+        </b>
+        <span className="flex w-full min-w-0 justify-center">
+          <AnbieterLogo name={k.name} domain={k.domain} gross />
+        </span>
+      </li>
+    ))}
+  </ol>
+);
+
+/** Drei Logos untereinander in weißen Zeilen mit Nummer (Karte rechts und Form „top3-zwei“). */
+const LogoZeilen = ({ logos, className }: { logos: AufrufLogo[]; className?: string }) => (
+  <ol className={cn("grid gap-2.5", className)}>
+    {logos.slice(0, 3).map((k, i) => (
+      <li key={k.id} className="flex h-[54px] items-center gap-3 rounded-[12px] bg-white px-3 shadow-[0_8px_22px_rgb(0_0_0/.16)]">
+        <b aria-hidden className={cn("grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full text-[14px] font-black", i === 0 ? NUMMER_ERSTE : NUMMER_REST)}>
+          {i + 1}
+        </b>
+        <span className="flex min-w-0 flex-1 justify-center">
+          <AnbieterLogo name={k.name} domain={k.domain} gross />
+        </span>
+      </li>
+    ))}
+  </ol>
+);
+
+export type AufrufForm = "top3" | "match" | "top3-zwei";
+
 /**
- * Der eine Block im Text, Fassung C3 (Elias SEO99-16: „Die Top 3 Depots für Muslime aus 70 gut“): weiße Karte mit dunklem Rand für
- * starken Kontrast, Titel, die drei Logos der Top-3-Seite, gelber Knopf. Keine Oberzeile und kein Satz dazu, wie bei Base44. Führt auf
- * die Top-3-Seite (TOP3_ZIEL). Höchstens 640 px breit, 70 px Luft darüber und darunter.
+ * Aufruf im Text, alle drei Formen auf blauem Grund mit Körnung und gelbem oder weißem Knopf (Elias SEO100-06: „Alle ein bisschen anders
+ * designt“; der gelbe Block „Top 3 aus 70“ ist weg). Jeder Block trägt „Werbung“.
+ *  - „top3“: der Schluss-Block in klein, mittig, drei Logos nebeneinander, gelber Knopf (früh nach dem Einstieg).
+ *  - „match“: „Finde dein Match“, Text links, weißer runder Knopf rechts, goldenes Viereck (Mitte).
+ *  - „top3-zwei“: die Top 3 noch einmal, die drei Logos als Zeilen links, Titel und gelber Knopf rechts (hinten).
+ * Führt standardmäßig auf die Top-3-Seite (TOP3_ZIEL); „match“ übergibt das Ziel des Checks.
  */
 export const Base44Aufruf = ({
+  form = "top3",
   titel,
+  satz,
   knopfText,
   ziel = TOP3_ZIEL,
   stelle = "text-25",
   logos,
 }: {
+  form?: AufrufForm;
   titel: string;
+  /** Ein Satz unter dem Titel (Formen „match“ und „top3-zwei“). */
+  satz?: string;
   knopfText: string;
   ziel?: string;
   stelle?: string;
-  /** Die drei Logos im Block; ohne Angabe die Top 3 der Top-3-Seite. Wer ein anderes `ziel` hat, übergibt die Anbieter, die dort vorn stehen. */
+  /** Die drei Logos; ohne Angabe die Top 3 der Top-3-Seite. Wer ein anderes `ziel` hat, übergibt die Anbieter, die dort vorn stehen. */
   logos?: AufrufLogo[];
 }) => {
   const drei = logos ?? standardLogos();
+  const gemeinsam = "my-12 max-w-[640px] rounded-[16px] text-white";
+  if (form === "match") {
+    return (
+      <aside
+        data-vorlage="aufruf-block"
+        data-form="match"
+        aria-label={titel}
+        className={cn(gemeinsam, "relative px-6 py-8 md:flex md:items-center md:justify-between md:gap-8 md:px-9 md:py-9")}
+        style={blauMitKorn()}
+      >
+        <span aria-hidden className="absolute right-4 top-4 h-3 w-3 bg-[hsl(var(--blog-akzent))]" />
+        <div className="md:max-w-[330px]">
+          <WerbungEtikett hell className="mb-3" />
+          <AufrufTitel className="text-[28px] leading-[32px] md:text-[30px] md:leading-[34px]">{titel}</AufrufTitel>
+          {satz && <p className="mt-3 text-[16px] leading-6 text-white/90">{satz}</p>}
+        </div>
+        <AufrufLink ziel={ziel} mess={{ fassung: "m1", platz: stelle }} className={cn(KNOPF_WEISS, "mt-6 md:mt-0 md:shrink-0")}>
+          {knopfText}
+          <span aria-hidden className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full bg-primary text-white">
+            <Pfeil />
+          </span>
+        </AufrufLink>
+      </aside>
+    );
+  }
+  if (form === "top3-zwei") {
+    return (
+      <aside
+        data-vorlage="aufruf-block"
+        data-form="top3-zwei"
+        aria-label={titel}
+        className={cn(gemeinsam, "p-5 md:grid md:grid-cols-[minmax(0,240px)_minmax(0,1fr)] md:gap-8 md:p-8")}
+        style={blauMitKorn()}
+      >
+        <LogoZeilen logos={drei} />
+        <div className="mt-6 flex flex-col justify-center md:mt-0">
+          <WerbungEtikett hell className="mb-3 self-start" />
+          <AufrufTitel className="text-[26px] leading-[30px] md:text-[28px] md:leading-[32px]">{titel}</AufrufTitel>
+          {satz && <p className="mt-2 text-[16px] leading-6 text-white/90">{satz}</p>}
+          <AufrufLink ziel={ziel} mess={{ fassung: "t2", platz: stelle }} className={cn(KNOPF_GELB, "mt-5")}>
+            {knopfText}
+            <Pfeil />
+          </AufrufLink>
+        </div>
+      </aside>
+    );
+  }
   return (
-    <aside
-      data-vorlage="aufruf-block"
-      data-variante="c3"
-      aria-label={titel}
-      className={cn("my-[70px] max-w-[640px] rounded-[20px] border-2 border-[hsl(var(--blog-dunkel))] px-5 py-[30px] dark:border-foreground/70 md:px-[34px]", KARTE)}
-    >
-      <WerbungEtikett className="mb-3" />
-      <p className="font-grotesk text-[30px] font-semibold leading-[36px] tracking-[-0.03em] text-foreground md:text-[34px] md:leading-[40px]">{titel}</p>
-      <ol className="my-6 grid grid-cols-3 gap-2.5 md:gap-3.5">
-        {drei.slice(0, 3).map((k, i) => (
-          <li key={k.id} className="relative grid h-[72px] place-items-center rounded-[14px] border-2 border-border bg-background px-1.5 md:h-[96px] md:rounded-[16px] md:px-3">
-            <b
-              aria-hidden
-              className={cn(
-                "absolute -left-2 -top-3 grid h-[30px] w-[30px] place-items-center rounded-full text-[15px] font-black md:-left-2.5 md:-top-3.5 md:h-[34px] md:w-[34px] md:text-[17px]",
-                i === 0 ? "bg-[hsl(var(--blog-akzent))] text-[hsl(var(--blog-akzent-text))]" : "bg-[hsl(var(--blog-dunkel))] text-white dark:bg-foreground dark:text-background",
-              )}
-            >
-              {i + 1}
-            </b>
-            <span className="flex w-full min-w-0 justify-center">
-              <AnbieterLogo name={k.name} domain={k.domain} gross />
-            </span>
-          </li>
-        ))}
-      </ol>
+    <aside data-vorlage="aufruf-block" data-form="top3" aria-label={titel} className={cn(gemeinsam, "px-6 py-8 text-center md:px-9 md:py-10")} style={blauMitKorn()}>
+      <WerbungEtikett hell className="mb-3" />
+      <AufrufTitel className="text-[28px] leading-[32px] md:text-[32px] md:leading-[36px]">{titel}</AufrufTitel>
+      <LogoReihe logos={drei} />
       <AufrufLink ziel={ziel} mess={{ fassung: "c3", platz: stelle }} className={KNOPF_GELB}>
         {knopfText}
-        <ArrowRight aria-hidden strokeWidth={2.6} className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
+        <Pfeil />
       </AufrufLink>
     </aside>
   );
 };
 
+/**
+ * Aufruf rechts (Elias SEO100-06: „den Call to Action kannst du dann rechts machen … bei uns blau“), klebt unter der Kopfleiste, solange
+ * der Text läuft: Titel, die drei Logos als Zeilen, gelber Knopf. Gehört in `rechts` von `Base44Seite` (nur ab xl sichtbar).
+ */
+export const Base44AufrufRechts = ({
+  titel,
+  knopfText,
+  ziel = TOP3_ZIEL,
+  logos,
+}: {
+  titel: string;
+  knopfText: string;
+  ziel?: string;
+  logos?: AufrufLogo[];
+}) => (
+  <aside data-vorlage="aufruf-rechts" aria-label={titel} className="sticky top-[100px] rounded-[16px] px-5 pb-6 pt-5 text-white" style={blauMitKorn()}>
+    <WerbungEtikett hell className="mb-3" />
+    <AufrufTitel className="text-[24px] leading-[28px]">{titel}</AufrufTitel>
+    <LogoZeilen logos={logos ?? standardLogos()} className="my-5" />
+    <AufrufLink ziel={ziel} mess={{ fassung: "b44-rechts", platz: "rechts" }} className={KNOPF_GELB}>
+      {knopfText}
+      <Pfeil />
+    </AufrufLink>
+  </aside>
+);
+
 /* ------------------------------------------------------------------ */
-/* Eintrag (B13 bis B15)                                               */
+/* Foto, Link, Eintrag (B13 bis B15, R8, R9)                           */
 /* ------------------------------------------------------------------ */
 
 export type EintragFoto = { src: string; alt: string; breite: number; hoehe: number };
 
 /**
- * Ein Eintrag wie bei Base44: H3 „01. Name“, das Bildschirmfoto der Produktseite über die volle Textbreite mit runden Ecken (kein
- * Rahmen, keine Unterzeile), zwei Absätze, „Passt zu:“, „Das Wichtigste:“ mit drei bis vier Punkten, „Kosten:“. Die Kennung `id` steht
- * am `article` (Sprungziel der Liste, des Inhalts und des Schemas). Fehlt das Foto (`foto` ist null), bleibt die Stelle leer.
+ * Bildschirmfoto einer Anbieterseite über die volle Textbreite (Elias SEO100-06: „Ecken auch gut abgerundet … ästhetischer“): Ecken 16 px,
+ * kein Rahmen, keine Unterzeile, unverändert (nur oben angeschnitten auf 16 : 9). Nur Haupt-Screenshots der Anbieterseiten.
+ */
+export const Base44Foto = ({ foto, className }: { foto: EintragFoto; className?: string }) => (
+  <figure className={cn("mb-6", className)}>
+    <img
+      src={foto.src}
+      alt={foto.alt}
+      width={foto.breite}
+      height={foto.hoehe}
+      loading="lazy"
+      decoding="async"
+      className="block aspect-video w-full rounded-[16px] object-cover object-top"
+    />
+  </figure>
+);
+
+/**
+ * Link im Text, schwarz unterstrichen. Partnerlinks: rel sponsored, Sternchen im Text und gleich dahinter das Etikett „Werbung“
+ * (Pflicht neben jedem Partnerlink).
+ */
+export const Base44Link = ({ href, partner, children }: { href: string; partner?: boolean; children: ReactNode }) =>
+  partner ? (
+    <>
+      <a href={href} rel="sponsored nofollow" className="text-foreground underline underline-offset-[3px]">
+        {children}
+      </a>{" "}
+      <WerbungEtikett />
+    </>
+  ) : (
+    <Link to={href} className="text-foreground underline underline-offset-[3px]">
+      {children}
+    </Link>
+  );
+
+/**
+ * Ein Eintrag wie bei Base44: H3 „01. Name“, das Bildschirmfoto der Produktseite über die volle Textbreite (kein Rahmen, keine Unterzeile),
+ * höchstens zwei kurze Absätze, „Passt zu:“, „Das Wichtigste:“ mit drei Punkten, „Kosten:“. Die Kennung `id` steht am `article`
+ * (Sprungziel der Liste, des Inhalts und des Schemas). Fehlt das Foto (`foto` ist null), bleibt die Stelle leer.
  */
 export const Base44Eintrag = ({
   id,
@@ -572,14 +695,7 @@ export const Base44Eintrag = ({
     <h3 className={cn(GROTESK, "mb-5 mt-12 scroll-mt-24 text-[22px] leading-[28px] tracking-[-0.03em] md:text-[24px] md:leading-[30px]")}>
       {String(nummer).padStart(2, "0")}. {name}
     </h3>
-    {foto ? (
-      <figure className="mb-6">
-        <img src={foto.src} alt={foto.alt} width={foto.breite} height={foto.hoehe} loading="lazy" decoding="async" className="block aspect-video w-full rounded-[10px] object-cover object-top" />
-      </figure>
-    ) : (
-      /* FOTO: <Anbieter-URL> (Stelle bleibt leer, bis das echte Foto da ist) */
-      null
-    )}
+    {foto ? <Base44Foto foto={foto} /> : null}
     <Fliesstext>
       {absaetze.map((a, i) => (
         <p key={i}>{a}</p>
@@ -603,6 +719,7 @@ export const Base44Eintrag = ({
     </Fliesstext>
   </article>
 );
+
 
 /* ------------------------------------------------------------------ */
 /* Schluss (B23, B24)                                                  */
@@ -642,7 +759,10 @@ export const Base44Schluss = ({
         <ol aria-hidden className="mt-10 grid w-full max-w-[520px] grid-cols-3 gap-2.5 md:gap-4">
           {drei.map((k) => (
             <li key={k.id} className="grid h-[72px] place-items-center overflow-hidden rounded-[10px] bg-white px-2 shadow-[0_14px_34px_rgb(0_0_0/.2)] md:h-[96px]">
-              <AnbieterLogo name={k.name} domain={k.domain} gross />
+              {/* Das Logo ist 134 px breit und schrumpft nur in einem Rahmen mit voller Zelle: sonst schneidet die Kachel es am Handy ab (Elias SEO100-06: „die Logos nicht richtig drin“). */}
+              <span className="flex w-full min-w-0 justify-center">
+                <AnbieterLogo name={k.name} domain={k.domain} gross />
+              </span>
             </li>
           ))}
         </ol>

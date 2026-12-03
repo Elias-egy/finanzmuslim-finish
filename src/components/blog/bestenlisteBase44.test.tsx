@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { TOP3_ZIEL } from "@/config/top3Ziel";
-import { Base44Aufruf, Base44Eintrag, Base44Inhalt, Base44Kopf, Base44Liste, Base44Schluss, Base44Seite, Base44Titelbild } from "./bestenlisteBase44";
+import { Base44Aufruf, Base44AufrufRechts, Base44Eintrag, Base44Foto, Base44Inhalt, Base44Kopf, Base44Link, Base44Liste, Base44Schluss, Base44Seite, Base44Titelbild } from "./bestenlisteBase44";
 
 // Prüfliste Bestenliste nach Base44 (SEO100, ~/.claude/handoffs/seo100-setup/pruefliste-bestenliste-base44.md), Bausteine in bestenlisteBase44.tsx.
 const zeige = (ui: JSX.Element) => render(<MemoryRouter initialEntries={["/blog/x"]}>{ui}</MemoryRouter>).container;
@@ -15,16 +15,24 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
 
   const datum = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 
-  it("Kopf: Pfad „Blog / Titel“, keine Rubrik, Autor, Teilen mit drei Zeichen ohne X und ohne Folgen, Teilen vor dem Bild", () => {
-    const c = zeige(<Base44Kopf titel="Ein Titel" bild={<div data-testid="bild" />} veroeffentlicht={datum} aktualisiert={datum} url="https://finanzmuslim.com/blog/x" />);
+  it("Kopf: Pfad „Blog / Titel“, Rubrik-Pille, Foto, Name, Datum und Teilen gestapelt, Teilen vor dem Bild, kein X und kein Folgen", () => {
+    const c = zeige(
+      <Base44Kopf titel="Ein Titel" rubrik="Depot" bild={<div data-testid="bild" />} veroeffentlicht={datum} aktualisiert={datum} url="https://finanzmuslim.com/blog/x" />,
+    );
     expect(c.querySelector("nav")!.textContent).toBe("Blog / Ein Titel");
     expect(c.querySelector("nav a")!.getAttribute("href")).toBe("/blog");
     expect(c.querySelector("h1")!.textContent).toBe("Ein Titel");
-    expect(c.textContent).toContain("Elias El-Gendy");
-    expect(c.textContent).toMatch(/Veröffentlicht 16\.08\.2026.*Aktualisiert 16\.08\.2026/);
+    // R2: die Pille steht zwischen Pfad und Titel und trägt das Thema
+    const pille = c.querySelector('[data-vorlage="rubrik"]')!;
+    expect(pille.textContent).toBe("Depot");
+    expect(c.querySelector("nav")!.compareDocumentPosition(pille) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(pille.compareDocumentPosition(c.querySelector("h1")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // gestapelt: Foto, darunter der Name, darunter das Datum, jeweils eigene Zeile
+    const autor = c.querySelector('[data-vorlage="autorzeile"]')!;
+    expect([...autor.children].map((k) => k.tagName)).toEqual(["IMG", "P", "P"]);
+    expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 16\.08\.2026.*Aktualisiert 16\.08\.2026/);
     const teilen = c.querySelector('[data-vorlage="teilen"]')!;
     expect([...teilen.querySelectorAll("a, button")].map((x) => x.getAttribute("aria-label"))).toEqual(["Auf LinkedIn teilen", "Auf WhatsApp teilen", "Link kopieren"]);
-    // Marken-Zeichen: ein svg-Pfad je Zeichen, 20 × 20
     expect(teilen.querySelectorAll("svg")[0].getAttribute("viewBox")).toBe("0 0 24 24");
     expect(teilen.querySelectorAll("svg").length).toBe(3);
     expect(c.textContent).not.toMatch(/Folgen| X /);
@@ -34,20 +42,25 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(c.querySelector("img")!.getAttribute("alt")).toBe("Elias El-Gendy");
   });
 
-  it("Inhalt: graue Spalte mit Strichen, jeder Eintrag verlinkt, keine Lesezeit, Karte erst weit unten", () => {
+  it("Inhalt: weiße Karte mit Strichen, jeder Eintrag verlinkt, H3 eingerückt, Schrift 16/20, keine Lesezeit, keine Karte darunter", () => {
     const c = zeige(
       <Base44Inhalt
         eintraege={[
           { id: "a", titel: "Erstens" },
           { id: "b", titel: "01. Zweitens", tief: true },
         ]}
-        karte={{ titel: "Die Top 3", knopfText: "Zu den Top 3" }}
       />,
     );
     expect([...c.querySelectorAll("li a")].map((a) => a.getAttribute("href"))).toEqual(["#a", "#b"]);
     expect(c.querySelectorAll("li a span[aria-hidden]").length).toBe(2);
     expect(c.textContent).not.toMatch(/noch \d+ Min/);
+    expect(c.querySelector('[data-vorlage="toc-kasten"]')!.className).toContain("bg-[hsl(var(--blog-karte))]");
+    expect(c.querySelector("li a")!.className).toContain("text-[16px]");
+    expect(c.querySelector("li a")!.className).toContain("leading-5");
+    expect(c.querySelectorAll("li")[1].className).toContain("pl-[22px]");
+    // R4: keine Karte, die unter dem Verzeichnis aus dem Nichts erscheint
     expect(c.querySelector('[data-vorlage="inhalt-karte"]')).toBeNull();
+    expect(c.querySelector("aside a[data-aufruf-fassung]")).toBeNull();
   });
 
   it("Eintrag: H3 „01. Name“, Foto ohne Unterzeile, Passt zu, Das Wichtigste, Kosten", () => {
@@ -65,6 +78,8 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     );
     expect(c.querySelector("h3")!.textContent).toBe("01. Name");
     expect(c.querySelector("figure img")!.getAttribute("src")).toBe("/f.jpg");
+    // R8: Ecken gut abgerundet (16 px)
+    expect(c.querySelector("figure img")!.className).toContain("rounded-[16px]");
     expect(c.querySelector("figcaption")).toBeNull();
     expect([...c.querySelectorAll("strong")].map((s) => s.textContent)).toEqual(["Passt zu:", "Das Wichtigste:", "Kosten:"]);
     expect(c.querySelectorAll("li").length).toBe(3);
@@ -76,20 +91,42 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(c.querySelector("img")).toBeNull();
   });
 
-  it("Aufruf C3: ein Block, Titel, drei Logos, gelber Knopf auf die Top-3-Seite", () => {
+  it("R6: drei Formen im Text, alle blau mit Körnung, jede mit „Werbung“ und großem Knopf, keine weiße Karte mit dunklem Rand", () => {
+    for (const form of ["top3", "match", "top3-zwei"] as const) {
+      const c = zeige(<Base44Aufruf form={form} titel="Titel" satz="Ein Satz." knopfText="Los" ziel="/x" />);
+      const block = c.querySelector('[data-vorlage="aufruf-block"]')!;
+      expect(block.getAttribute("data-form")).toBe(form);
+      expect(block.className).toContain("text-white");
+      expect(block.className).not.toContain("border-2");
+      expect(block.querySelector('[data-etikett="werbung"]')!.textContent).toBe("Werbung");
+      const knopf = block.querySelector("a")!;
+      expect(knopf.getAttribute("href")).toBe("/x");
+      expect(knopf.className).toContain("min-h-[52px]");
+      fireEvent.click(knopf);
+      cleanup();
+    }
+  });
+
+  it("Aufruf „top3“: drei Logos, gelber Knopf auf die Top-3-Seite, Standardziel TOP3_ZIEL", () => {
     const c = zeige(<Base44Aufruf titel="Die Top 3 Depots für Muslime aus 70" knopfText="Zeig mir die Top 3" />);
     const block = c.querySelector('[data-vorlage="aufruf-block"]')!;
     expect(block.querySelectorAll("ol > li").length).toBe(3);
     const knopf = block.querySelector("a")!;
     expect(knopf.getAttribute("href")).toBe(TOP3_ZIEL);
     expect(knopf.className).toContain("bg-[hsl(var(--spark))]");
-    // B24: 52 px hoch, Schrift 17 px, ganze Breite
-    expect(knopf.className).toContain("min-h-[52px]");
     expect(knopf.className).toContain("text-[17px]");
     expect(knopf.className).toContain("w-full");
-    // Pflicht: Etikett „Werbung“ am Aufruf
-    expect(block.querySelector('[data-etikett="werbung"]')!.textContent).toBe("Werbung");
-    fireEvent.click(knopf);
+  });
+
+  it("Aufruf rechts: klebt, blau, drei Logos als Zeilen, gelber Knopf, Werbung", () => {
+    const c = zeige(<Base44AufrufRechts titel="Die Top 3" knopfText="Zu den Top 3" />);
+    const r = c.querySelector('[data-vorlage="aufruf-rechts"]')!;
+    expect(r.className).toContain("sticky");
+    expect(r.className).toContain("text-white");
+    expect(r.querySelectorAll("ol > li").length).toBe(3);
+    expect(r.querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL);
+    expect(r.querySelector("a")!.className).toContain("bg-[hsl(var(--spark))]");
+    expect(r.querySelector('[data-etikett="werbung"]')).not.toBeNull();
   });
 
   it("Aufruf und Schluss: eigene Logos über die Prop, ohne Angabe die Top 3 der Top-3-Seite", () => {
@@ -100,6 +137,8 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     ];
     for (const ui of [
       <Base44Aufruf titel="T" knopfText="K" ziel="/vergleich/girokonto" logos={eigene} />,
+      <Base44Aufruf form="top3-zwei" titel="T" knopfText="K" ziel="/vergleich/girokonto" logos={eigene} />,
+      <Base44AufrufRechts titel="T" knopfText="K" ziel="/vergleich/girokonto" logos={eigene} />,
       <Base44Schluss titel="T" knopfText="K" ziel="/vergleich/girokonto" logos={eigene} />,
     ]) {
       const c = zeige(ui);
@@ -111,7 +150,28 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     const a = zeige(<Base44Aufruf titel="T" knopfText="K" />);
     const s = zeige(<Base44Schluss titel="T" knopfText="K" ziel="/vergleich/depot" />);
     const namen = (c: HTMLElement) => [...c.querySelectorAll("ol li")].map((li) => li.querySelector("img")?.getAttribute("alt") ?? li.querySelector("[title]")?.getAttribute("title") ?? li.textContent ?? "");
-    expect(namen(s)).toEqual(namen(a));
+    expect(namen(s)).toEqual(namen(a).map((n) => n.replace(/^\d+/, "")));
+  });
+
+  it("Link: Partnerlink mit rel sponsored und „Werbung“ gleich dahinter, interner Link ohne", () => {
+    const c = zeige(
+      <p>
+        <Base44Link href="/out/x" partner>
+          Name*
+        </Base44Link>
+        <Base44Link href="/intern">Intern</Base44Link>
+      </p>,
+    );
+    const a = c.querySelector('a[rel~="sponsored"]')!;
+    expect(a.getAttribute("href")).toBe("/out/x");
+    expect(a.nextElementSibling!.textContent).toBe("Werbung");
+    expect(c.querySelectorAll('[data-etikett="werbung"]').length).toBe(1);
+  });
+
+  it("Foto: Ecken 16 px, keine Unterzeile", () => {
+    const c = zeige(<Base44Foto foto={{ src: "/f.jpg", alt: "Alt", breite: 1600, hoehe: 816 }} />);
+    expect(c.querySelector("img")!.className).toContain("rounded-[16px]");
+    expect(c.querySelector("figcaption")).toBeNull();
   });
 
   it("Schluss: volle Breite, am Handy eine Bildschirmhöhe, gelber Knopf", () => {
@@ -134,12 +194,22 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(svg.querySelectorAll("rect[width='8']").length).toBe(4);
   });
 
-  it("Seite und Liste: Spalte links nur mit Inhalt, Text rechts, Schluss außerhalb des Rahmens", () => {
+  it("Seite: drei Spalten ab xl (Inhalt links, weiße Mitte, Aufruf rechts), Schluss außerhalb des Rahmens", () => {
     const c = zeige(
-      <Base44Seite kopf={<header />} inhalt={<aside data-testid="i" />} schluss={<aside data-testid="s" />} fuss={<p>Hinweis</p>}>
+      <Base44Seite kopf={<header />} inhalt={<aside data-testid="i" />} rechts={<aside data-testid="r" />} schluss={<aside data-testid="s" />} fuss={<p>Hinweis</p>}>
         <Base44Liste namen={[{ id: "a", text: "Eins" }]} />
       </Base44Seite>,
     );
+    const raster = c.querySelector('[data-vorlage="raster"]')!;
+    expect(raster.className).toContain("xl:grid-cols-[250px_minmax(0,1fr)_250px]");
+    expect(raster.className).toContain("min-[1440px]:grid-cols-[290px_minmax(0,1fr)_290px]");
+    const kinder = [...raster.children];
+    expect(kinder[0].querySelector('[data-testid="i"]')).not.toBeNull();
+    expect(kinder[1].getAttribute("data-vorlage")).toBe("beitragstext");
+    expect(kinder[2].querySelector('[data-testid="r"]')).not.toBeNull();
+    // Mitte weiß, mit Rand
+    expect(kinder[1].className).toContain("xl:bg-[hsl(var(--blog-karte))]");
+    expect(kinder[1].className).toContain("xl:border");
     expect(c.querySelector('[data-vorlage="beitragstext"] ol li a')!.getAttribute("href")).toBe("#a");
     expect(c.querySelector('[data-vorlage="beitragsrahmen"] > [data-testid="s"]')).toBeNull();
     expect(c.querySelector('[data-vorlage="beitragsrahmen"] > div > aside[data-testid="s"]')).not.toBeNull();
