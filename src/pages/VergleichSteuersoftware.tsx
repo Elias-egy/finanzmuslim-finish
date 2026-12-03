@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { VergleichsSeite } from "@/components/vergleich/VergleichsSeite";
+import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
+import { RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { STEUER_ZEILEN, STEUER_FILTER } from "@/data/steuersoftwareVergleich";
 import { steuerAnzeige } from "@/data/anzeige/steuer";
 import { zahlwort } from "@/data/anzahlen";
@@ -45,16 +47,18 @@ const Reihenfolge = () => (
   </section>
 );
 
-const WozuBlock = () => (
-  <section className="mt-14 max-w-3xl">
-    <h2 className="text-2xl font-bold text-foreground">Was das mit deiner Geldanlage zu tun hat</h2>
-    <p className="mt-3 text-[17px] leading-[26px] text-foreground/90">
+/* VG23-02 (Elias 03.12.2026: „links das Inhaltsverzeichnis ist perfekt. Das kannst du überall machen … das Beispiel für alle anderen
+   Vergleichsseiten“): der Text unter der Tabelle steht als Beschreibungsblock mit dem Verzeichnis links (`BeschreibungsBlock`), Wortlaut wie
+   vorher im Kasten „Wozu“, Kriterien und Fragen darin wie bei Krypto und Edelmetallen. */
+const GeldanlageText = () => (
+  <>
+    <RText>
       Wer anlegt, bekommt Erträge, und Erträge gehören in die Steuererklärung. Bei einem
       deutschen Broker zieht die Bank die Steuer meist schon ab. Sobald du im Ausland anlegst
       oder Krypto hältst, machst du es selbst.
-    </p>
-    <ul className="mt-6 space-y-5">
-      {[
+    </RText>
+    <RListe
+      punkte={[
         {
           titel: "Dein Depot liegt im Ausland",
           text: "Ausländische Broker führen keine deutsche Abgeltungsteuer ab. Zinsen, Dividenden und Verkaufsgewinne trägst du selbst ein, in die Anlage KAP. Ein Programm ohne diese Anlage hilft dir dann nicht.",
@@ -67,25 +71,24 @@ const WozuBlock = () => (
           titel: "Du hast gereinigt oder gespendet",
           text: "Was du wegen unerlaubter Erträge gespendet hast, kannst du unter Umständen als Spende absetzen, wenn der Empfänger gemeinnützig ist. Wie du den Anteil ausrechnest, zeigt unser Bereinigungsrechner.",
         },
-      ].map((punkt) => (
-        <li key={punkt.titel}>
-          <p className="text-[16px] font-semibold text-foreground">{punkt.titel}</p>
-          <p className="mt-1 text-[15px] leading-[24px] text-muted-foreground">{punkt.text}</p>
-        </li>
-      ))}
-    </ul>
-    <h2 className="mt-10 text-2xl font-bold text-foreground">Zwei Programme kosten nichts</h2>
-    <p className="mt-3 text-[17px] leading-[26px] text-foreground/90">
+      ]}
+    />
+  </>
+);
+
+const KostenlosText = () => (
+  <>
+    <RText>
       Mein ELSTER ist das Portal der Steuerverwaltung selbst. Es kostet nichts, kann jeden Fall
       und führt dich nicht an die Hand. Wer schon einmal eine Erklärung gemacht hat, kommt damit
       zurecht.
-    </p>
-    <p className="mt-3 text-[17px] leading-[26px] text-foreground/90">
+    </RText>
+    <RText>
       CHECK24 Steuer ist ebenfalls kostenlos und fragt dich wie die Bezahlprogramme Schritt für
       Schritt ab. Bezahlt wird das über das übrige Geschäft des Hauses. Wer dafür kein Konto bei
       einem Vergleichsportal anlegen will, hat mit ELSTER den Weg ohne Firma dazwischen.
-    </p>
-    <p className="mt-5 text-[15px] leading-[24px] text-muted-foreground">
+    </RText>
+    <RText>
       Wo deine Erträge überhaupt herkommen, klärt der{" "}
       <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">
         Depot-Vergleich
@@ -95,9 +98,61 @@ const WozuBlock = () => (
         Bereinigungsrechner
       </Link>
       .
-    </p>
-  </section>
+    </RText>
+  </>
 );
+
+const KRITERIEN = [
+  {
+    titel: "Kapitalerträge",
+    text: "Nimmt das Programm die Anlage KAP an? Das brauchst du, sobald Zinsen, Dividenden oder Verkaufsgewinne nicht schon von der Bank versteuert wurden. Für Anleger ist das die wichtigste Frage überhaupt.",
+  },
+  {
+    titel: "Wann du zahlst",
+    text: "Erst bei Abgabe heisst: Du siehst deine Erstattung, bevor du dich entscheidest. Wer vorher kauft, zahlt auch dann, wenn am Ende nichts zurückkommt.",
+  },
+  {
+    titel: "Erklärungen je Kauf",
+    text: "Manche Lizenzen decken bis zu fünf Erklärungen ab. Mit der Familie geteilt kostet dieselbe Software dann ein Fünftel.",
+  },
+  {
+    titel: "Läuft auf",
+    text: `${zahlwort(NUR_WINDOWS, true)} Programme laufen nur unter Windows. Wer einen Mac hat oder am Handy arbeitet, fällt damit raus, egal wie günstig sie sind.`,
+  },
+];
+
+const FAQ = [
+  {
+    frage: "Welche Steuersoftware ist die beste?",
+    antwort:
+      "Das hängt an deinen Einkünften. Wer nur Lohn hat, kommt mit jedem Programm zurecht, auch mit den kostenlosen. Wer Kapitalerträge, Vermietung oder ein Gewerbe hat, braucht ein Programm, das diese Anlagen annimmt. Das steht in den Zeilen Kapitalerträge, Selbstständige und Vermietung.",
+  },
+  {
+    frage: "Gibt es eine kostenlose Steuersoftware?",
+    antwort:
+      "Ja, zwei. Mein ELSTER ist das amtliche Portal und kostet nichts, führt dich aber nicht durch die Erklärung. CHECK24 Steuer ist ebenfalls kostenlos und fragt dich Schritt für Schritt ab. Beide decken auch Kapitalerträge, Vermietung und Selbstständigkeit ab.",
+  },
+  {
+    frage: "Brauche ich als Anleger eine besondere Software?",
+    antwort:
+      "Du brauchst eine, die die Anlage KAP kann. Bei einem deutschen Broker führt die Bank die Abgeltungsteuer meist schon ab, dann steht die Erklärung nur zur Kontrolle an. Bei einem ausländischen Broker trägst du die Erträge selbst ein.",
+  },
+  {
+    frage: "Wie versteuere ich Krypto?",
+    antwort:
+      "Gewinne aus Krypto zählen nicht als Kapitalerträge, sondern als private Veräusserungsgeschäfte. Wer länger als ein Jahr hält, zahlt darauf keine Steuer. Wer früher verkauft, gibt den Gewinn an, sobald er über der Freigrenze liegt. Prüfe vor dem Kauf, ob dein Programm diesen Fall annimmt.",
+  },
+  {
+    frage: "Was heisst erst bei Abgabe zahlen?",
+    antwort:
+      `Du füllst die Erklärung vollständig aus und siehst, wie viel du zurückbekommst. Erst wenn du sie ans Finanzamt schickst, wird die Gebühr fällig. ${zahlwort(ERST_BEI_ABGABE, true)} der ${zahlwort(ANZAHL)} Programme machen das so, die reinen Windows-Programme nicht: Die kaufst du vorher.`,
+  },
+  {
+    frage: "Lohnt sich die Steuererklärung überhaupt?",
+    antwort:
+      "Meistens ja. Wer sie nicht abgeben muss, aber abgibt, bekommt im Schnitt eine vierstellige Erstattung. Bei den Programmen, die erst bei der Abgabe kosten, siehst du das Ergebnis vorher und kannst immer noch abbrechen.",
+  },
+];
 
 const VergleichSteuersoftware = () => (
   <VergleichsSeite
@@ -137,57 +192,19 @@ const VergleichSteuersoftware = () => (
     standHinweis="Alle Preise beim Anbieter geprüft"
     quellenHinweis={`Alle Angaben stammen von den Seiten der Hersteller, geprüft am 19.09.2026, Steuerjahr 2025. Preise aus Vergleichsportalen haben wir bewusst nicht übernommen, sie widersprachen sich. Bei ${PARTNER_NAMEN} erhalten wir eine Vergütung, wenn du über unseren Link startest (Werbung). Die übrigen Programme sind keine Partner von uns.`}
     kriterienTitel="Worauf wir hier achten"
-    kriterien={[
-      {
-        titel: "Kapitalerträge",
-        text: "Nimmt das Programm die Anlage KAP an? Das brauchst du, sobald Zinsen, Dividenden oder Verkaufsgewinne nicht schon von der Bank versteuert wurden. Für Anleger ist das die wichtigste Frage überhaupt.",
-      },
-      {
-        titel: "Wann du zahlst",
-        text: "Erst bei Abgabe heisst: Du siehst deine Erstattung, bevor du dich entscheidest. Wer vorher kauft, zahlt auch dann, wenn am Ende nichts zurückkommt.",
-      },
-      {
-        titel: "Erklärungen je Kauf",
-        text: "Manche Lizenzen decken bis zu fünf Erklärungen ab. Mit der Familie geteilt kostet dieselbe Software dann ein Fünftel.",
-      },
-      {
-        titel: "Läuft auf",
-        text: `${zahlwort(NUR_WINDOWS, true)} Programme laufen nur unter Windows. Wer einen Mac hat oder am Handy arbeitet, fällt damit raus, egal wie günstig sie sind.`,
-      },
-    ]}
-    zusatz={<WozuBlock />}
-    faq={[
-      {
-        frage: "Welche Steuersoftware ist die beste?",
-        antwort:
-          "Das hängt an deinen Einkünften. Wer nur Lohn hat, kommt mit jedem Programm zurecht, auch mit den kostenlosen. Wer Kapitalerträge, Vermietung oder ein Gewerbe hat, braucht ein Programm, das diese Anlagen annimmt. Das steht in den Zeilen Kapitalerträge, Selbstständige und Vermietung.",
-      },
-      {
-        frage: "Gibt es eine kostenlose Steuersoftware?",
-        antwort:
-          "Ja, zwei. Mein ELSTER ist das amtliche Portal und kostet nichts, führt dich aber nicht durch die Erklärung. CHECK24 Steuer ist ebenfalls kostenlos und fragt dich Schritt für Schritt ab. Beide decken auch Kapitalerträge, Vermietung und Selbstständigkeit ab.",
-      },
-      {
-        frage: "Brauche ich als Anleger eine besondere Software?",
-        antwort:
-          "Du brauchst eine, die die Anlage KAP kann. Bei einem deutschen Broker führt die Bank die Abgeltungsteuer meist schon ab, dann steht die Erklärung nur zur Kontrolle an. Bei einem ausländischen Broker trägst du die Erträge selbst ein.",
-      },
-      {
-        frage: "Wie versteuere ich Krypto?",
-        antwort:
-          "Gewinne aus Krypto zählen nicht als Kapitalerträge, sondern als private Veräusserungsgeschäfte. Wer länger als ein Jahr hält, zahlt darauf keine Steuer. Wer früher verkauft, gibt den Gewinn an, sobald er über der Freigrenze liegt. Prüfe vor dem Kauf, ob dein Programm diesen Fall annimmt.",
-      },
-      {
-        frage: "Was heisst erst bei Abgabe zahlen?",
-        antwort:
-          `Du füllst die Erklärung vollständig aus und siehst, wie viel du zurückbekommst. Erst wenn du sie ans Finanzamt schickst, wird die Gebühr fällig. ${zahlwort(ERST_BEI_ABGABE, true)} der ${zahlwort(ANZAHL)} Programme machen das so, die reinen Windows-Programme nicht: Die kaufst du vorher.`,
-      },
-      {
-        frage: "Lohnt sich die Steuererklärung überhaupt?",
-        antwort:
-          "Meistens ja. Wer sie nicht abgeben muss, aber abgibt, bekommt im Schnitt eine vierstellige Erstattung. Bei den Programmen, die erst bei der Abgabe kosten, siehst du das Ergebnis vorher und kannst immer noch abbrechen.",
-      },
-    ]}
+    kriterien={KRITERIEN}
+    faq={FAQ}
+    ratgeber={
+      <BeschreibungsBlock
+        abschnitte={[
+          { id: "geldanlage-und-steuer", titel: "Was das mit deiner Geldanlage zu tun hat", inhalt: <GeldanlageText /> },
+          { id: "kostenlose-programme", titel: "Zwei Programme kosten nichts", inhalt: <KostenlosText /> },
+        ]}
+        kriterienTitel="Worauf wir hier achten"
+        kriterien={KRITERIEN}
+        faq={FAQ}
+      />
+    }
     schluss="Diese Seite ist keine Steuerberatung. Wir vergleichen, was die Hersteller über ihre Programme angeben, und prüfen das auf ihren Seiten nach. Welche Anlagen du abgeben musst und wie du sie ausfüllst, klärt im Zweifel ein Steuerberater oder ein Lohnsteuerhilfeverein. Preise und Leistungen können sich ändern."
   />
 );

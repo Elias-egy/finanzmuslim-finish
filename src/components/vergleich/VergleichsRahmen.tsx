@@ -246,7 +246,7 @@ export const NummerEins = ({
             <Link
               to={anbieter.link}
               rel="sponsored nofollow"
-              className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-primary px-4 text-[16px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+              className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-primary px-4 text-[16px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
             >
               Zum Angebot*
             </Link>
@@ -341,7 +341,7 @@ export const ZweiNummerEins = ({
                 <Link
                   to={anbieter.link}
                   rel="sponsored nofollow"
-                  className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-primary px-2 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+                  className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-primary px-2 text-[15px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
                 >
                   Zum Angebot*
                 </Link>

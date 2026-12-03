@@ -19,7 +19,7 @@ export type WissenBeitrag = {
   motiv: MotivName;
   /** Beitrag ist noch nicht online: erscheint als "bald" ohne Link. */
   bald?: boolean;
-  /** Frisch veröffentlicht: violettes Etikett auf der Übersicht. */
+  /** Frisch veröffentlicht: goldenes Etikett auf der Übersicht (bis VG23-02 violett). */
   neu?: boolean;
   /** Eigene Adresse, wenn sie nicht /blog/<slug> ist (halal-etf, sind-aktien-haram, sind-versicherungen-haram). */
   pfad?: string;

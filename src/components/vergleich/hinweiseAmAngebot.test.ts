@@ -133,7 +133,7 @@ describe("Unterschied zwischen den Produkten eines Hauses (Elias, 12.10.2026)", 
     }
   });
 
-  it("steht als violetter Hinweis beim Angebot: fünf Depots, Scalable Prime+ behält seinen Tarif-Satz", () => {
+  it("steht als blauer Hinweis (bis VG23-02 violett) beim Angebot: fünf Depots, Scalable Prime+ behält seinen Tarif-Satz", () => {
     const mit = depot.filter((s) => hinweiseAmAngebot(s, DEPOT_ZEILEN).some((h) => h.art === "unterschied")).map((s) => s.id).sort();
     expect(mit).toEqual(["comdirect-depot", "comdirect-pure-depot", "finvesto-depot", "finvesto-depot-basis", "scalable-capital-free-broker"]);
     for (const s of depot) for (const h of hinweiseAmAngebot(s, DEPOT_ZEILEN)) if (h.art === "unterschied") expect(istVorteil(h)).toBe(true);

@@ -54,7 +54,8 @@
   min-height: 300px;
   padding: 16px 12px;
   border-radius: 1.1rem;
-  background: #eef0f4;
+  /* VG23-02: warmer Kasten des Blogs statt kühlem Grau (war #eef0f4). */
+  background: hsl(var(--blog-kasten));
 }
 .dark .ce-buehne {
   background: #1b2030;

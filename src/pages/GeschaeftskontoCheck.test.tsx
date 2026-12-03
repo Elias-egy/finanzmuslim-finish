@@ -100,7 +100,7 @@ describe("Geschäftskonto-Check", () => {
   });
 });
 
-describe("„Match finden“ im Kopf", () => {
+describe("Kopfknopf „Finde dein Match“ (VG23-02, war „Match finden“)", () => {
   const kopf = (pfad: string) =>
     render(
       <HelmetProvider>
@@ -110,7 +110,7 @@ describe("„Match finden“ im Kopf", () => {
       </HelmetProvider>,
     );
   const ziele = (c: HTMLElement) =>
-    [...c.querySelectorAll<HTMLAnchorElement>("a")].filter((a) => a.textContent === "Match finden").map((a) => a.getAttribute("href"));
+    [...c.querySelectorAll<HTMLAnchorElement>("a")].filter((a) => a.textContent === "Finde dein Match").map((a) => a.getAttribute("href"));
 
   it("führt auf dem Geschäftskonto-Vergleich in den Geschäftskonto-Check", () => {
     const { container } = kopf("/vergleich/geschaeftskonto");

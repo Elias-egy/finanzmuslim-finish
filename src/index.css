@@ -31,6 +31,18 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Eine Überschriften-Schrift für Seite und Blog (Elias 03.12.2026, VG23-02: „dass wir den Style mal so ein bisschen
+   vereinheitlichen“): Inter 600 aus dem Blog (Fassung S2, SEO99-13)
+   ist die eine Überschriften-Schrift der ganzen Seite. Variabel 100 bis 900, SIL OFL 1.1, liegt in public/fonts. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* Leuchtlinie um den Knopf zum Depot-Vergleich: läuft ruhig herum, steht bei reduzierter Bewegung. */
 @property --winkel {
   syntax: "<angle>";
@@ -48,6 +60,11 @@
     font-optical-sizing: auto;
     font-weight: 400;
     letter-spacing: -0.01em;
+  }
+  /* Grotesk der Überschriften (wie im Blog, S2): Inter, Gewicht und Laufweite setzt die Stelle. */
+  .font-grotesk {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-feature-settings: "cv11", "ss01";
   }
   .leuchtlinie {
     position: relative;
@@ -185,9 +202,12 @@
 
 @layer base {
   :root {
-    /* finanzmuslim — helles, sachliches Finanzportal.
-       Flaechensystem: die Grundflaeche der Seite ist ein sehr helles Grau,
-       Inhalte liegen darauf als weisse Karten mit feinem Rahmen. */
+    /* Release-Stil (Elias 03.12.2026, VG23-02: „Ich finde das Weiß, was wir haben, ist gut. Ich würde nicht alles in
+       Creme bauen wie in den Blogs … dass die Parts, die man … jetzt grau hat … dieses Creme … Und dass das Lila durch das
+       Creme ersetzt wird“): der Grund der Seite bleibt weiß, Karten weiß. Was vorher kühles Grau als Fläche war (--muted,
+       --secondary, --hero), ist der warme Kasten des Blogs (--blog-kasten), Linien warm (--blog-linie). Gold statt Lila
+       als einziger kleiner Akzent. Blau bleibt die Farbe für alles Klickbare. Alte Werte stehen je Zeile dahinter.
+       Fruehere Fassung: finanzmuslim — helles, sachliches Finanzportal. */
     --background: 0 0% 100%;
     --foreground: 222 30% 12%;
 
@@ -206,27 +226,35 @@
     --primary-text: 219 100% 49%;
     --primary-text-hover: 219 100% 42%;
 
-    --secondary: 220 16% 96%;
+    --secondary: 40 45% 94%; /* war 220 16% 96% */
     --secondary-foreground: 222 30% 12%;
 
-    --muted: 220 16% 96%;
-    --muted-foreground: 220 12% 42%;
+    --muted: 40 45% 94%; /* war 220 16% 96% (Kasten des Blogs) */
+    --muted-foreground: 30 8% 37%; /* war 220 12% 42%, warm und auf Kasten noch AA */
 
-    --accent: 219 100% 96%;
+    --accent: 40 45% 94%; /* war 219 100% 96% (Hellblau), jetzt der warme Kasten; Schrift darauf bleibt Blau */
     --accent-foreground: 219 100% 42%;
 
     --success: 152 62% 29%;
-    /* Akzent nur fuer Etiketten wie "Neu". Nie fuer Klickbares, nie fuer Bewertungen. */
-    --violet: 247 84% 66%;
-    --violet-foreground: 0 0% 100%;
+    /* Akzent (Gold statt Lila): Etikett „Neu“, Hinweisleiste, Nummern, aktive Zeile, Unterstreichung. Nur klein, nie als
+       Verlauf, nie als große Fläche. Schrift auf Gold ist dunkel (--akzent-foreground). Gold als Schrift auf hellem Grund
+       ist zu blass (1,6 : 1), dort steht --akzent-text: dunkles Marineblau wie --blog-akzent-text, im Dunkeln Gold. */
+    --akzent: 42 100% 56%;
+    --akzent-hover: 40 100% 50%;
+    --akzent-foreground: 222 60% 14%;
+    --akzent-soft: 44 100% 92%;
+    --akzent-text: 222 60% 14%;
+    /* Alte Namen zeigen auf das Gold, falls noch etwas sie nennt. Lila war 247 84% 66%. */
+    --violet: var(--akzent);
+    --violet-foreground: var(--akzent-foreground);
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 48%;
     --warning-foreground: 222 30% 12%;
     --destructive: 0 78% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 16% 90%;
-    --input: 220 16% 90%;
+    --border: 36 30% 86%; /* war 220 16% 90% (Linie des Blogs, --blog-linie) */
+    --input: 36 30% 80%; /* war 220 16% 90%, etwas kräftiger, damit Felder auf Weiß sichtbar bleiben */
 
     /* Blog-Farben (SEO99, G1), wortgleich aus fm-seo97-muster seo99-muster d786d67 index.css Z. 286 bis 295. Hier gebraucht vom Inhaltsverzeichnis
        der Vergleichs-Ratgeber (`Base44Inhalt`): Karte, Linie, Gold-Strich (--blog-akzent). */
@@ -246,8 +274,8 @@
     --nav-foreground: 222 30% 12%;
     /* Grundflaeche = Seitenhintergrund. Kein Wechsel mehr zwischen hell/dunkel. */
     --surface: 0 0% 100%;
-    /* Sehr blasse Toenung der Primaerfarbe, nur fuer die Hero-Flaeche. */
-    --hero: 219 100% 96%;
+    /* Hero-Fläche am Handy: warmer Kasten statt Hellblau (war 219 100% 96%). */
+    --hero: 40 45% 94%;
 
     /* Akzente (Elias, 21.09.2026): Das Fundament bleibt blau-weiss, Details duerfen
        leuchten. --gain ist Wachstum und Gewinn im Rechner, gleiche Farbe wie success.
@@ -260,7 +288,7 @@
     --spark-hover: 40 100% 50%;
     --spark-soft: 44 100% 94%;
     --spark-foreground: 222 60% 14%;
-    --violet-soft: 247 84% 96%;
+    --violet-soft: var(--akzent-soft); /* war 247 84% 96% */
     --loss: 12 82% 50%;
     --loss-soft: 14 100% 95%;
 
@@ -288,36 +316,39 @@
 @layer base {
   .dark {
     color-scheme: dark;
-    --background: 223 24% 6%;
+    /* Release-Stil (VG23-02), dunkel: die Töne des Blogs im Dunkeln (--blog-grund, --blog-karte, --blog-kasten). */
+    --background: 222 22% 9.5%; /* war 223 24% 6% */
     --foreground: 220 27% 97%;
-    --card: 221 25% 10%;
+    --card: 221 25% 12%; /* war 221 25% 10% */
     --card-foreground: 220 27% 97%;
-    --popover: 221 25% 10%;
+    --popover: 221 25% 12%;
     --popover-foreground: 220 27% 97%;
 
     --primary-text: 219 100% 78%;
     --primary-text-hover: 219 100% 88%;
 
-    --secondary: 222 22% 14%;
+    --secondary: 222 20% 14.5%;
     --secondary-foreground: 220 27% 97%;
-    --muted: 222 22% 14%;
+    --muted: 222 20% 14.5%;
     --muted-foreground: 220 17% 72%;
 
-    --accent: 219 45% 17%;
+    --accent: 222 20% 16%; /* war 219 45% 17% (Blaustich) */
     --accent-foreground: 219 100% 80%;
 
     --success: 152 55% 52%;
     --success-foreground: 224 40% 8%;
-    --violet: 247 95% 77%;
-    --violet-foreground: 224 40% 8%;
-    --violet-soft: 247 35% 17%;
+    --akzent: 42 100% 56%;
+    --akzent-hover: 42 100% 64%;
+    --akzent-foreground: 222 60% 14%;
+    --akzent-soft: 42 45% 16%;
+    --akzent-text: 42 100% 62%;
     --warning: 38 92% 56%;
     --warning-foreground: 224 40% 8%;
     --destructive: 0 85% 68%;
     --destructive-foreground: 224 40% 8%;
 
-    --border: 222 14% 19%;
-    --input: 222 14% 22%;
+    --border: 222 14% 21%;
+    --input: 222 14% 24%;
 
     /* Blog im neuen Aufbau: dunkle Entsprechung (wortgleich aus fm-seo97-muster d786d67 index.css Z. 376 bis 384). */
     --blog-grund: 222 22% 9.5%;
@@ -330,10 +361,10 @@
     --blog-tief: 222 45% 16%;
     --blog-dunkel: 222 30% 12%;
 
-    --nav: 223 24% 6%;
+    --nav: 222 22% 9.5%; /* war 223 24% 6% */
     --nav-foreground: 220 27% 97%;
-    --surface: 223 24% 6%;
-    --hero: 221 30% 11%;
+    --surface: 222 22% 9.5%;
+    --hero: 222 20% 14.5%;
 
     --gain: 152 55% 52%;
     --gain-soft: 152 38% 13%;
@@ -346,7 +377,7 @@
     --asset-gold: 42 85% 58%;
     --asset-silber: 220 12% 68%;
 
-    --sidebar-background: 221 25% 10%;
+    --sidebar-background: 221 25% 12%;
     --sidebar-foreground: 220 27% 97%;
     --sidebar-primary: 219 100% 49%;
     --sidebar-primary-foreground: 0 0% 100%;
@@ -373,24 +404,23 @@
     --popover-foreground: 222 30% 12%;
     --primary-text: 219 100% 49%;
     --primary-text-hover: 219 100% 42%;
-    --secondary: 220 16% 96%;
+    --secondary: 40 45% 94%;
     --secondary-foreground: 222 30% 12%;
-    --muted: 220 16% 96%;
-    --muted-foreground: 220 12% 42%;
-    --accent: 219 100% 96%;
+    --muted: 40 45% 94%;
+    --muted-foreground: 30 8% 37%;
+    --accent: 40 45% 94%;
     --accent-foreground: 219 100% 42%;
     --success: 152 62% 29%;
     --success-foreground: 0 0% 100%;
-    --violet: 247 84% 66%;
-    --violet-foreground: 0 0% 100%;
-    --violet-soft: 247 84% 96%;
+    --akzent-soft: 44 100% 92%;
+    --akzent-text: 222 60% 14%;
     --warning: 38 92% 48%;
     --warning-foreground: 222 30% 12%;
     --destructive: 0 78% 45%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 16% 90%;
-    --input: 220 16% 90%;
-    --hero: 219 100% 96%;
+    --border: 36 30% 86%;
+    --input: 36 30% 80%;
+    --hero: 40 45% 94%;
     --gain: 152 62% 29%;
     --gain-soft: 150 58% 95%;
     --spark-soft: 44 100% 94%;
@@ -403,11 +433,8 @@
   }
 }
 
-/* Violette Flächen mit Schrift darauf (Hinweisstreifen oben, Etikett „Neu“) bleiben im Dunkeln kräftig violett mit weißer Schrift */
-.dark .badge-new {
-  background-color: #5340cf;
-  color: #fff;
-}
+/* VG23-02: die früher violetten Flächen sind weg. Hinweisleisten oben: warmer Kasten mit dunkler Schrift; Etikett „Neu“: Gold mit dunkler
+   Schrift, hell wie dunkel (die dunkle Sonderregel für .badge-new entfällt). */
 
 /* Anbieter-Logos als Bild (Ordner /logos/): im dunklen Modus auf weißem Plättchen, sonst verschwinden schwarze Logos
    (wie auf der Verkaufsseite des Halal-Investment-OS). `data-ohne-platte` setzt, wer sein Plättchen selbst mitbringt. */
@@ -447,8 +474,9 @@
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4 {
-    font-family: 'Figtree', system-ui, -apple-system, sans-serif;
-    font-weight: 700;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    font-weight: 600;
     letter-spacing: -0.02em;
   }
   :focus-visible {
@@ -458,10 +486,12 @@
 }
 
 @layer components {
+  /* VG23-02: Überschriften in Inter 600 wie im Blog (war Figtree 700, −0,022 em). */
   .headline {
-    @apply font-bold tracking-tight text-foreground;
-    font-family: 'Figtree', system-ui, sans-serif;
-    letter-spacing: -0.022em;
+    @apply font-semibold text-foreground;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    letter-spacing: -0.04em;
   }
   .pill-btn {
     @apply inline-flex items-center justify-center rounded-lg px-8 py-4 font-semibold tracking-normal text-sm md:text-base transition-all duration-300;
@@ -481,9 +511,10 @@
   /* Ueberschrift im Stil von Skilltree (gemessen 11.11., ZERLEGUNG.md Abschnitt 7): dicke Grotesk mit enger
      Laufweite, zweite Zeile Instrument Serif kursiv, 1,06em. Groessen hier fuer einen Abschnitt, nicht den Hero. */
   .os-titel {
-    @apply text-[34px] font-bold sm:text-[44px] lg:text-[44px] xl:text-[54px];
+    @apply text-[34px] font-semibold sm:text-[44px] lg:text-[44px] xl:text-[54px];
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     line-height: 1.04;
-    letter-spacing: -0.028em;
+    letter-spacing: -0.045em;
     text-wrap: balance;
   }
   .os-titel-serif {
@@ -501,7 +532,9 @@
   }
   /* Abschnittsueberschrift. Handy 28px, Desktop 40px. Einheitlich ueberall. */
   .section-title {
-    @apply text-[28px] font-bold leading-[1.15] tracking-tight text-foreground md:text-[40px] md:leading-[48px];
+    @apply text-[28px] font-semibold leading-[1.15] text-foreground md:text-[40px] md:leading-[48px];
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: -0.04em;
   }
   /* Fliesstext einer Abschnittskarte. Handy 17px/26px, Desktop 20px/28px. */
   .section-text {
@@ -535,8 +568,9 @@
   .btn-leuchte {
     @apply relative inline-flex items-center justify-center gap-2 rounded-lg bg-primary font-bold text-primary-foreground transition-colors hover:bg-primary-hover;
   }
+  /* VG23-02: fett (war halbfett), Platz für einen Pfeil. */
   .btn-primary {
-    @apply inline-flex h-12 w-full items-center justify-center rounded-md bg-primary px-6 text-[18px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover sm:w-auto;
+    @apply inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 text-[18px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover sm:w-auto;
   }
   /* Zeilenkachel: Symbol, Beschriftung, Chevron. Handy-Grundbaustein. */
   .row-tile {
@@ -554,18 +588,18 @@
   .badge-soon {
     @apply inline-flex items-center rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground;
   }
-  /* "Neu"-Etikett: violetter Block mit 4px Radius, nie klickbar, nie fuer Bewertungen. */
+  /* "Neu"-Etikett: goldener Block (war violett) mit 4px Radius und dunkler Schrift, nie klickbar, nie fuer Bewertungen. */
   .badge-new {
-    @apply pointer-events-none inline-flex select-none items-center rounded bg-violet px-2 py-0.5 text-[12px] font-bold uppercase tracking-wide text-violet-foreground;
+    @apply pointer-events-none inline-flex select-none items-center rounded bg-akzent px-2 py-0.5 text-[12px] font-bold uppercase tracking-wide text-akzent-foreground;
   }
   /* Etikett in den Beitragskarten der Startseite: blau und rund statt lila (VS5-05: „Beliebt, dieses lila gefällt mir
      auch noch nicht“). */
   .etikett-rund {
     @apply pointer-events-none inline-flex select-none items-center rounded-full bg-primary px-2.5 py-0.5 text-[12px] font-semibold text-white;
   }
-  /* Invertierte Variante fuer den violetten Hinweisstreifen. */
+  /* Weiße Pille mit dunkler Schrift (früher im violetten Streifen); seit VG23-02 ungenutzt, die Leisten tragen .badge-new. */
   .badge-new-inverted {
-    @apply pointer-events-none inline-flex select-none items-center rounded bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-violet;
+    @apply pointer-events-none inline-flex select-none items-center rounded bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-akzent-foreground;
   }
 
   /* Hero-Flaeche der Startseite, volle Breite, unten abgerundet. */
@@ -795,3 +829,23 @@ html[data-druck] .gruen-lauf { animation: none; }
   background: #fff center / 14px no-repeat; cursor: pointer; }
 .os-haken:checked { background-color: #0057FA; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.3 2.9 2.9 6-6.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .os-haken:focus-visible { outline: 2px solid #0057FA; outline-offset: 2px; }
+
+/* Release-Stil (VG23-02): eine Überschriften-Schrift für alle Seiten, Inter 600 wie im Blog (.font-grotesk), mit enger
+   Laufweite. Viele Überschriften tragen font-bold, font-extrabold oder tracking-tight als Klasse; damit nicht jede Datei angefasst
+   werden muss, gilt hier Gewicht und Laufweite mit Vorrang. Ausgenommen: die dünne Newsreader-Schrift alter Beiträge (.font-titel)
+   und die kursive Instrument-Zeile (.os-titel-serif), die eigene Schriften setzen. Großbuchstaben-Überschriften bleiben weiter. */
+:is(h1, h2, h3):not([class~="font-titel"]):not([class~="font-normal"]) {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-feature-settings: "cv11", "ss01";
+  font-weight: 600 !important;
+}
+/* Klassen als Attribut gefragt, nicht als .klasse: Tailwind kopiert sonst Regeln mit Utility-Namen in jede Klasse, die sie per @apply nutzt. */
+:is(h1, h2):not([class~="font-titel"]):not([class~="uppercase"]) {
+  letter-spacing: -0.04em !important;
+}
+h3:not([class~="font-titel"]):not([class~="uppercase"]) {
+  letter-spacing: -0.025em !important;
+}
+:is(h1, h2, h3)[class~="uppercase"] {
+  letter-spacing: 0 !important;
+}

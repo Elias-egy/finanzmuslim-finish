@@ -150,7 +150,7 @@ const BeispielKasten = ({ b }: { b: Baustein }) => {
 
 const Schritt = ({ nr, id, titel }: { nr: number; id: string; titel: string }) => (
   <>
-    <p className="text-[14px] font-bold text-violet">Schritt {nr}</p>
+    <p className="text-[14px] font-bold text-akzent">Schritt {nr}</p>
     <h2 id={id} className="mt-1 text-[24px] font-extrabold text-foreground">
       {titel}
     </h2>

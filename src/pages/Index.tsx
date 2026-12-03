@@ -262,8 +262,9 @@ const Index = () => {
                 // RN6: am Handy liegt der Knopf über dem unteren Rand des Fotos (das Foto läuft mit -mb-16 ins Polster);
                 // ohne z-10 malte das Foto über den Knopf („…tarten“, 390 px, 15.11.2026).
                 <div className="relative z-10 max-md:order-4 mt-4 flex flex-col items-start gap-2 md:mt-6 lg:mt-10">
+                  {/* VG23-02: derselbe Aufruf wie im Kopf und im Blog, „Finde dein Match“ (KOPF_AUFRUF in SiteHeader). */}
                   <Aufruf to="/check?quelle=homepage" gross className="block w-full whitespace-nowrap sm:inline-block sm:w-auto">
-                    Match finden
+                    Finde dein Match
                     <ArrowRight className="h-5 w-5" aria-hidden />
                   </Aufruf>
                   <p className="text-[15px] font-medium text-muted-foreground max-sm:w-full max-sm:text-center">3 Fragen, 60 Sekunden, kostenlos</p>

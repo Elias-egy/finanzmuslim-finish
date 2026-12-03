@@ -210,7 +210,7 @@ const Karte = ({
 
         {spalte.tarif && (
           <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-snug text-muted-foreground">
-            <span className="rounded bg-violet/10 px-2 py-0.5 text-[12px] font-semibold text-violet">
+            <span className="rounded bg-akzent-soft px-2 py-0.5 text-[12px] font-semibold text-akzent">
               {spalte.tarif.marke}
             </span>
             {spalte.tarif.satz}

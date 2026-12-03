@@ -206,7 +206,7 @@ const Danke = () => {
           <span className="inline-flex items-center gap-1.5 rounded border border-border bg-card px-3 py-1 text-[13px] font-semibold text-primary">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden /> Halal-Merkmale
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded border border-border bg-card px-3 py-1 text-[13px] font-semibold text-violet">
+          <span className="inline-flex items-center gap-1.5 rounded border border-border bg-card px-3 py-1 text-[13px] font-semibold text-akzent">
             <Scale className="h-3.5 w-3.5" aria-hidden /> Kosten
           </span>
         </div>

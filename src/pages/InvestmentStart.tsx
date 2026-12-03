@@ -370,7 +370,7 @@ const InvestmentStartSeite = ({ partner }: { partner: StartPartner }) => {
             )}
           </div>
 
-          {/* Ausnahmen des Angebots unter dem Knopf beim Video, erst nach dem Druck auf das Zeichen (Elias, 13.10.2026): Warnung gelb mit „!“, Vorteil violett mit „?“. */}
+          {/* Ausnahmen des Angebots unter dem Knopf beim Video, erst nach dem Druck auf das Zeichen (Elias, 13.10.2026): Warnung gelb mit „!“, Vorteil mit „?“ (seit VG23-02 blau statt violett). */}
           {ausnahmen.length > 0 && ausnahmenOffen && (
             <div id="start-hinweis" className="mx-auto mt-5 max-w-[760px] scroll-mt-24 space-y-2 text-left">
               {ausnahmen.map((h) => (

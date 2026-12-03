@@ -11,6 +11,13 @@ export type FilterEintrag = { key: string; label: string; erlaubt?: string[] };
  * „Keine Filter ausgewählt“, Gruppen mit fetter Überschrift und eckigen Kästchen in drei Spalten. Am Handy ist der Knopf
  * ein grauer Balken über die ganze Breite, die Ergebnisse stehen darunter.
  *
+ * VG23-02 (Elias 03.12.2026: „bei den Geschäftskonto … sehr wenig Platz … aneinander gedrängt. Guck mal bei Finanzfluss … die haben da den
+ * Filter und so dazwischen, dass man mindestens ein bisschen Platz hat“). Gemessen bei Finanzfluss am 03.12. in Chrome 1440 px: nach dem
+ * Kopf etwa 48 px Luft, dann der Filter als eigene ruhige Fläche über die volle Breite mit runden Ecken und 16 bis 20 px Innenabstand,
+ * dann etwa 20 px bis zur Tabelle. Bei uns: die Zeile mit Knopf und Ergebniszahl liegt im warmen Kasten des Blogs (--blog-kasten,
+ * 14 px Radius, 16 px innen, am Laptop 20 px seitlich), 48 px Luft darüber (Handy 32), 20 px darunter (Handy 16, Abstand der Nummer 1).
+ * Der Knopf ist darin weiß, aufgeklappt hängt die Auswahl als weiße Karte im selben Kasten.
+ *
  * Gruppen: Filter, deren Name mit „Geeignet für“ beginnt, stehen unter „Geeignet für“ (wie Finanzflusses Auswahl beim
  * Geschäftskonto), alle anderen unter „Eigenschaften“.
  */
@@ -42,17 +49,15 @@ export const FilterLeiste = ({
   const gruppen = gruppieren(filter);
 
   return (
-    <section aria-label="Filter" className="mt-5 lg:mt-8">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-4">
+    <section aria-label="Filter" className="mt-8 rounded-[14px] bg-[hsl(var(--blog-kasten))] p-4 lg:mt-12 lg:px-5">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-5">
         <button
           type="button"
           onClick={() => setOffen((o) => !o)}
           aria-expanded={offen}
           aria-controls="vergleich-filter"
-          className={`flex min-h-[50px] w-full items-center justify-between gap-3 rounded-lg border px-4 text-left text-[16px] font-semibold text-foreground transition-colors lg:w-[200px] ${
-            offen
-              ? "border-muted bg-muted lg:rounded-b-none"
-              : "border-muted bg-muted lg:border-border lg:bg-background lg:hover:border-foreground/40"
+          className={`flex min-h-[50px] w-full items-center justify-between gap-3 rounded-lg border bg-card px-4 text-left text-[16px] font-semibold text-foreground transition-colors lg:w-[200px] ${
+            offen ? "border-foreground/40" : "border-border hover:border-foreground/40"
           }`}
         >
           <span className="flex items-center gap-2">
@@ -65,13 +70,13 @@ export const FilterLeiste = ({
           </span>
           {offen ? <ChevronUp className="h-5 w-5" aria-hidden /> : <ListFilter className="h-5 w-5" aria-hidden />}
         </button>
-        <p className={`text-[16px] font-semibold text-foreground lg:pb-3.5 ${offen ? "hidden lg:block" : ""}`}>
+        <p className={`text-[16px] font-semibold text-foreground ${offen ? "hidden lg:block" : ""}`}>
           {anzahl} Ergebnisse
         </p>
       </div>
 
       {offen && (
-        <div id="vergleich-filter" className="-mt-px rounded-lg bg-muted px-4 pb-5 pt-4 lg:rounded-tl-none lg:px-5">
+        <div id="vergleich-filter" className="mt-3 rounded-lg border border-border bg-card px-4 pb-5 pt-4 lg:px-5">
           <div className="flex items-center justify-between gap-4 text-[14px]">
             <span className="text-muted-foreground">
               {aktiv.length === 0 ? "Keine Filter ausgewählt" : `${aktiv.length} ${aktiv.length === 1 ? "Filter" : "Filter"} ausgewählt`}

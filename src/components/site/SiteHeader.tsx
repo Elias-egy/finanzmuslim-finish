@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { MIT_OS } from "@/config/phase";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronDown, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { Wordmark } from "@/components/Wordmark";
 import { KopfLand } from "@/components/land/KopfLand";
 import { navGroups, type NavEntry } from "@/components/site/navData";
@@ -37,13 +37,21 @@ const Entry = ({ item, onClick }: { item: NavEntry; onClick?: () => void }) =>
 
 /**
  * RN19 (Elias RN16-13/RN16-42: „nur noch diesen einen Call to Action … immer gleich“): Wo der Knopf oben im Beitrag nichts Eigenes zum Thema
- * hat, führt er zum Check und heißt wie überall „Match finden“. Die Girokonto-Beiträge öffnen den Bankkonto-Check, nie „Depot-Vergleich“.
+ * hat, führt er zum Check und heißt wie überall „Match finden“ (seit VG23-02 „Finde dein Match“, KOPF_AUFRUF). Die Girokonto-Beiträge öffnen den Bankkonto-Check, nie „Depot-Vergleich“.
  */
 /** Vergleichsseiten ohne Guide-Leiste (SEO92): /vergleiche, /vergleiche/methodik, /vergleich/…, auch unter /at oder /ch. */
 const VERGLEICH_PFAD = /^(\/[a-z]{2})?\/vergleiche?(\/|$)/;
 
-const KOPF_STANDARD = { ziel: "/check?quelle=kopf", text: "Match finden", ohneZum: true };
-const KOPF_KONTO = { ziel: "/check?art=konto&quelle=kopf", text: "Match finden", ohneZum: true };
+/* VG23-02 (Elias 03.12.2026: „Und auch dieses Match finden. Probier mal da auch die Call to Actions besser zu machen … Guck mal, was ein
+   guter Call to Action wäre“): der Kopfknopf heißt wie der Aufruf im Blog „Finde dein Match“ (Elias SEO102-02, A2: „Finde dein Match“
+   bleibt). Du-Form, sagt, was du bekommst, und ist auf Seite und Blog dasselbe Wort. Gold mit dunkler Schrift und Pfeil, damit er auf der
+   blauen Leiste als Hauptaufruf erkennbar ist (VG23-02: „da nimmst du diesen Gelb-Touch anstatt dem Lila-Touch“). */
+export const KOPF_AUFRUF = "Finde dein Match";
+const KOPF_STANDARD = { ziel: "/check?quelle=kopf", text: KOPF_AUFRUF, ohneZum: true };
+const KOPF_KONTO = { ziel: "/check?art=konto&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true };
+/** Goldene Pille des Kopfknopfs (Leiste und Beitragskopf): fett, dunkle Schrift auf Gold (Kontrast 10 : 1), Pfeil rechts. */
+const KOPF_KNOPF =
+  "flex h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-spark font-bold text-spark-foreground shadow-[0_2px_8px_rgb(0_0_0/.18)] transition-colors group-hover:bg-spark-hover active:scale-[.97]";
 
 /** Ziel des Kopfknopfs je Beitrag nach der Nische in SEITENKARTE.md (Spalte „Geld am Ende“); sonst der Check (KOPF_STANDARD). */
 // SEO85 (Elias SEO84-03: „nur das Finanzmuslim-Logo, Dark Mode und Match finden“): der Knopf heißt auf jedem Beitrag „Match finden“,
@@ -52,23 +60,23 @@ const KOPF_ZIEL: Record<string, { ziel: string; text: string; ohneZum?: boolean 
   // Der Knopf nennt den Schmerz statt des Seitennamens (Elias, 04.11.2026, SEO51: „Gold ohne Preisaufschläge … Der Call
   // to Action muss halt sitzen“); belegt: Händler verkaufen nie zum reinen Metallpreis, der ETC kostet Ordergebühr und
   // laufende Kosten, aber keinen Händleraufschlag (edelmetallVergleich.ts, EDELMETALL_WEGE).
-  "/blog/halal-gold-kaufen": { ziel: "/vergleich/edelmetalle", text: "Match finden", ohneZum: true },
+  "/blog/halal-gold-kaufen": { ziel: "/vergleich/edelmetalle", text: KOPF_AUFRUF, ohneZum: true },
   // Leasing (SEO54): die Rate, die dir gehört, statt einer Rate, die am Ende weg ist (Karte ist-leasing-haram.md, Station 8a).
-  "/blog/ist-leasing-haram": { ziel: "/vergleich/depot", text: "Match finden", ohneZum: true },
+  "/blog/ist-leasing-haram": { ziel: "/vergleich/depot", text: KOPF_AUFRUF, ohneZum: true },
   // Versicherung (SEO57): Polster statt Police, das Geld für freiwillige Beiträge als Sparplan (REIHE-BEITRAEGE.md, Aufruf).
-  "/blog/sind-versicherungen-haram": { ziel: "/vergleich/depot", text: "Match finden", ohneZum: true },
+  "/blog/sind-versicherungen-haram": { ziel: "/vergleich/depot", text: KOPF_AUFRUF, ohneZum: true },
   // Auto (SEO88): bis zum Barkauf das Ersparte halal anlegen, Money Page /vergleich/depot (Karte auto-kaufen-ohne-zinsen-halal).
-  "/blog/auto-kaufen-ohne-zinsen-halal": { ziel: "/vergleich/depot", text: "Match finden", ohneZum: true },
+  "/blog/auto-kaufen-ohne-zinsen-halal": { ziel: "/vergleich/depot", text: KOPF_AUFRUF, ohneZum: true },
   // Aktien (SEO61): der einfache Weg ist ein Halal ETF im Depot (Karte sind-aktien-haram.md, Station 1 Kopfknopf).
-  "/blog/sind-aktien-haram": { ziel: "/vergleich/depot", text: "Match finden", ohneZum: true },
+  "/blog/sind-aktien-haram": { ziel: "/vergleich/depot", text: KOPF_AUFRUF, ohneZum: true },
   // Kredit (SEO71): Sparen statt Kredit fängt beim Konto ohne Dispo an (Seiten-Prüfer SEO70 S1, Karte halal-kredit Money Page Girokonto).
-  "/blog/halal-kredit": { ziel: "/vergleich/girokonto", text: "Match finden", ohneZum: true },
+  "/blog/halal-kredit": { ziel: "/vergleich/girokonto", text: KOPF_AUFRUF, ohneZum: true },
   // Trade Republic Alternative (SEO82): Kaufseite, Money Page ist der Depot-Vergleich (Karte trade-republic-alternative.seo.json).
   // SEO84 (Elias SEO83-03: „ich würde immer das Match nehmen als Call to Action“): Kopfknopf zum Check mit der Depot-Art; „Depot-Vergleich“
   // als Knopfwort fällt weg, damit die Seite dem Depot-Vergleich das Wort nicht nimmt. Der Link zur Money Page steht im Text.
-  "/blog/trade-republic-alternative": { ziel: "/check?art=depot&quelle=kopf", text: "Match finden", ohneZum: true },
+  "/blog/trade-republic-alternative": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
   // Scalable Capital vs Trade Republic (SEO86): Paarseite, gleiche Money Page und gleicher Kopfknopf wie die TR-Seite (Karte scalable-capital-vs-trade-republic.seo.json).
-  "/blog/scalable-capital-vs-trade-republic": { ziel: "/check?art=depot&quelle=kopf", text: "Match finden", ohneZum: true },
+  "/blog/scalable-capital-vs-trade-republic": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
   // SEO85: der Geschäftskonto-Beitrag ist jetzt Ratgeber unter /vergleich/geschaeftskonto (Elias SEO84-03), kein eigener Kopfknopf mehr.
   "/blog/girokonto-ohne-zinsen": KOPF_KONTO,
   "/blog/dispo-und-schulden": KOPF_KONTO,
@@ -115,7 +123,8 @@ export const SiteHeader = () => {
 
   return (
     <>
-      {/* Hinweisstreifen: violett, eine Zeile, kompakt. Genau wie vorher.
+      {/* Hinweisstreifen: warmer Kasten des Blogs mit dunkler Schrift und goldener Pille „Neu“ (VG23-02, war violett), eine Zeile,
+          kompakt. Genau wie vorher.
           Einzige Änderung gegenüber früher: er klebt nicht mehr oben, sondern
           scrollt mit weg. Sonst frisst er auf dem Handy dauerhaft Platz. */}
       {/* RN5: Phase 1 ohne OS, der Streifen kommt erst mit Phase 2 (src/config/phase.ts). */}
@@ -123,9 +132,9 @@ export const SiteHeader = () => {
         /* VS5-06: der Streifen wirbt für das Halal-Investment-OS, „Neu“ runder („oben in lila, auch werbung für dein halal investment“) */
         <a
           href="/investment-os/"
-          className="flex items-center justify-center gap-2 bg-violet dark:bg-[#5340CF] dark:text-white px-4 py-1.5 text-center text-[15px] font-medium leading-[22px] text-violet-foreground transition-colors hover:bg-violet/90 dark:hover:bg-[#5340CF]/90 sm:text-[16px]"
+          className="flex items-center justify-center gap-2 border-b border-[hsl(var(--blog-linie))] bg-[hsl(var(--blog-kasten))] px-4 py-1.5 text-center text-[15px] font-medium leading-[22px] text-foreground transition-[filter] hover:brightness-[.97] sm:text-[16px]"
         >
-          <span className="badge-new-inverted shrink-0 !rounded-full !px-2.5">Neu</span>
+          <span className="badge-new shrink-0 !rounded-full !px-2.5 !text-[10px]">Neu</span>
           {/* Am Handy eine Zeile, sonst schiebt der Streifen die zweite Reihe der Vergleiche
               aus dem ersten Bildschirm (Elias, 14.10.2026: "Am Handy einzeilig"). */}
           <span className="whitespace-nowrap sm:hidden">
@@ -142,8 +151,9 @@ export const SiteHeader = () => {
           auf einmal komplett anders. Ich würde es in einer anderen Farbe machen“): Leiste ganz oben auf jeder Seite mit Kopf, Maße
           und Aufbau 1:1 von acquisition.com (volle Breite, Innenabstand oben und unten 19,5 bis 22 px, Text ab Tablet 18 px, Handy
           14 px, erster Teil fett, weiße runde Pille mit schwarzer fetter Schrift 13 px, weißer Pfeil 32 x 16, alles mittig in einer
-          Zeile, Abstand 10 px). Farbe: das kräftige Violett der Palette (--violet, wie die frühere Leiste „wie live“) mit weißer
-          Schrift; der Kopf darunter ist Signalblau, so hebt sich die Leiste ab. Sie scrollt mit weg. Auf /guide selbst entfällt sie.
+          Zeile, Abstand 10 px). Farbe (VG23-02, Elias 03.12.2026: „dass das Lila durch das Creme ersetzt wird … ein bisschen
+          unauffälliger“): der warme Kasten des Blogs (--blog-kasten, war das kräftige Violett --violet) mit dunkler Schrift,
+          die Pille „Neu“ Gold mit dunkler Schrift, der Pfeil dunkel; der Kopf darunter ist Signalblau, so hebt sich die Leiste ab. Sie scrollt mit weg. Auf /guide selbst entfällt sie.
           Sie ersetzt die lila Halal-Anlagen-Leiste der Startseite (RN19-04); die Datenbank bleibt im Menü. */}
       {/* SEO85 (Elias SEO84-03: „mein Halal Starter Guide ist da kostenlos holen, macht in den Blogs keinen Sinn, weil es zu viel
           Ablenkung ist“): auf den Beiträgen entfällt die Leiste. */}
@@ -152,9 +162,9 @@ export const SiteHeader = () => {
       {pathname !== "/guide" && !beitragsKopf && !VERGLEICH_PFAD.test(pathname) && (
         <Link
           to="/guide"
-          className="flex items-center justify-center gap-2.5 bg-violet px-4 py-3 text-center text-[14px] leading-snug text-violet-foreground transition-colors hover:bg-violet/90 md:py-[21px] md:text-[18px]"
+          className="flex items-center justify-center gap-2.5 border-b border-[hsl(var(--blog-linie))] bg-[hsl(var(--blog-kasten))] px-4 py-3 text-center text-[14px] leading-snug text-foreground transition-[filter] hover:brightness-[.97] md:py-[21px] md:text-[18px]"
         >
-          <span className="shrink-0 rounded-full bg-white px-2.5 py-[3px] text-[13px] font-extrabold uppercase leading-none text-black">
+          <span className="shrink-0 rounded-full bg-spark px-2.5 py-[3px] text-[13px] font-extrabold uppercase leading-none text-spark-foreground">
             Neu
           </span>
           <span className="whitespace-nowrap md:hidden">
@@ -257,11 +267,14 @@ export const SiteHeader = () => {
               <Link
                 to={kopfZiel.ziel}
                 onClick={() => ereignis("freebie_check_klick", { check: true, quelle: "kopf", im: "blog", seite: pathname, stelle: "kopf" })}
-                className="inline-block rounded-full"
+                className="group inline-block rounded-full"
               >
-                <span className="flex h-11 items-center whitespace-nowrap rounded-full bg-white px-3.5 text-[14px] font-semibold text-primary min-[900px]:px-5 min-[900px]:text-[15px]">
+                {/* Am Handy eng gerechnet (Figtree fett, 03.12.): unter 400 px 13 px ohne Pfeil, ab 420 px mit Pfeil, damit Logo, Mond,
+                    Flagge (Österreich) und Knopf auch bei 375 px in einer Zeile stehen. */}
+                <span className={cn(KOPF_KNOPF, "px-3 text-[13px] min-[400px]:px-3.5 min-[400px]:text-[14px] min-[900px]:px-5 min-[900px]:text-[15px]")}>
                   {!kopfZiel.ohneZum && <span className="hidden min-[420px]:inline">Zum&nbsp;</span>}
                   {kopfZiel.text}
+                  <ArrowRight className="hidden h-4 w-4 shrink-0 min-[420px]:block" strokeWidth={2.6} aria-hidden />
                 </span>
               </Link>
             ) : (
@@ -289,10 +302,12 @@ export const SiteHeader = () => {
                 {!landSeite && (
                 <a
                   href={MIT_OS ? "/investment-os/" : geschaeftSeite ? geschaeftCheckLink("kopf") : "/check?quelle=kopf"}
-                  className="hidden rounded-full min-[900px]:inline-block"
+                  className="group hidden rounded-full min-[900px]:inline-block"
                 >
-                  <span className="flex h-11 items-center whitespace-nowrap rounded-full bg-white px-5 text-[15px] font-semibold text-primary transition-transform active:scale-[.97]">
-                    {MIT_OS ? "Halal-Investment-OS" : "Match finden"}
+                  {/* Zwischen 900 und 1100 px ist die Leiste voll (Menü, Dokumente ab 1040): dort 14 px ohne Pfeil. */}
+                  <span className={cn(KOPF_KNOPF, "px-4 text-[14px] min-[1100px]:px-5 min-[1100px]:text-[15px]")}>
+                    {MIT_OS ? "Halal-Investment-OS" : KOPF_AUFRUF}
+                    <ArrowRight className="hidden h-4 w-4 shrink-0 min-[1100px]:block" strokeWidth={2.6} aria-hidden />
                   </span>
                 </a>
                 )}
@@ -419,9 +434,10 @@ export const SiteHeader = () => {
               <a
                 href={MIT_OS ? "/investment-os/" : geschaeftSeite ? geschaeftCheckLink("menue") : "/check?quelle=menue"}
                 onClick={() => setMobileOpen(false)}
-                className="mt-4 mb-6 flex min-h-[48px] items-center justify-center rounded-full bg-primary px-5 text-[16px] font-semibold text-primary-foreground"
+                className="mt-4 mb-6 flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-5 text-[16px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
               >
-                {MIT_OS ? "Dein Halal-Investment-OS" : "Match finden"}
+                {MIT_OS ? "Dein Halal-Investment-OS" : KOPF_AUFRUF}
+                <ArrowRight className="h-[18px] w-[18px] shrink-0" strokeWidth={2.6} aria-hidden />
               </a>
               )}
             </div>

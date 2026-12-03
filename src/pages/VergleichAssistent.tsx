@@ -102,7 +102,7 @@ const lage = (antworten: Antworten) => {
 };
 
 const knopf =
-  "flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-[16px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground";
+  "flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-[16px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground";
 const knopfLeise =
   "flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 text-[16px] font-semibold text-foreground transition-colors hover:border-primary";
 
@@ -510,7 +510,7 @@ const Ergebnis = ({ antworten, neu, aendern, feier }: { antworten: Antworten; ne
     <div>
       {feier && <Konfetti />}
       <div className="relative overflow-hidden rounded-lg border border-border bg-card px-5 py-4 text-center md:px-8 md:py-5">
-        <p className="relative mx-auto inline-flex items-center gap-1.5 rounded border border-border bg-card px-3 py-1 text-[13px] font-bold text-[#6D4FD2] dark:text-violet">
+        <p className="relative mx-auto inline-flex items-center gap-1.5 rounded border border-border bg-card px-3 py-1 text-[13px] font-bold text-akzent">
           <Sparkles className="h-4 w-4" aria-hidden />
           Geschafft
         </p>

@@ -22,6 +22,11 @@ export default {
           foreground: "hsl(var(--primary-foreground))",
           hover: "hsl(var(--primary-text-hover))",
         },
+        // Gold als Schrift ist auf hellem Grund zu blass: `text-akzent` nimmt --akzent-text (hell Marineblau, dunkel Gold).
+        akzent: {
+          DEFAULT: "hsl(var(--akzent-text))",
+          foreground: "hsl(var(--akzent-foreground))",
+        },
       },
       colors: {
         border: "hsl(var(--border))",
@@ -68,10 +73,17 @@ export default {
           DEFAULT: "hsl(var(--success))",
           foreground: "hsl(var(--success-foreground))",
         },
+        // VG23-02: Gold statt Lila. `violet` bleibt als Name für Altbestand und zeigt auf dasselbe Gold.
+        akzent: {
+          DEFAULT: "hsl(var(--akzent))",
+          hover: "hsl(var(--akzent-hover))",
+          foreground: "hsl(var(--akzent-foreground))",
+          soft: "hsl(var(--akzent-soft))",
+        },
         violet: {
-          DEFAULT: "hsl(var(--violet))",
-          foreground: "hsl(var(--violet-foreground))",
-          soft: "hsl(var(--violet-soft))",
+          DEFAULT: "hsl(var(--akzent))",
+          foreground: "hsl(var(--akzent-foreground))",
+          soft: "hsl(var(--akzent-soft))",
         },
         warning: {
           DEFAULT: "hsl(var(--warning))",

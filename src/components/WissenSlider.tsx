@@ -12,7 +12,7 @@ export type WissenKarte = {
   motiv?: MotivName;
   /** Eine der vier beliebtesten Karten: kraeftiger Rahmen und Etikett. */
   beliebt?: boolean;
-  /** Frisch veroeffentlicht: violettes Etikett "Neu". */
+  /** Frisch veroeffentlicht: goldenes Etikett "Neu" (bis VG23-02 violett). */
   neu?: boolean;
   /** Schlichte Abschlusskarte ohne Motivbild. */
   schlicht?: boolean;

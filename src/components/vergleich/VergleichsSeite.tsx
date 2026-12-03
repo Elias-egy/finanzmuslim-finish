@@ -540,7 +540,8 @@ export const VergleichsSeite = ({
         </div>
 
         {/* Filter wie Finanzfluss (VG3): am Laptop über die ganze Breite direkt vor der Liste (Zeile 3 des Rasters), am Handy vor
-            der Nummer 1. Ohne Filter keine Leiste: ein Filter, der nichts kürzt, kostet nur Platz. */}
+            der Nummer 1. Ohne Filter keine Leiste: ein Filter, der nichts kürzt, kostet nur Platz. Seit VG23-02 als eigener warmer
+            Kasten mit Luft davor und danach (FilterLeiste). */}
         {filter.length > 0 && (
           <div className={`${BREIT} lg:row-start-3`}>
             <FilterLeiste
@@ -689,7 +690,8 @@ export const VergleichsSeite = ({
             {/* Laptop: gedrehte Tabelle. Handy: Karten. Mit `giro` steht der Satz zur Reihenfolge am Handy unter den
                 Karten, am Laptop weiter über der Tabelle (`order`, ein Satz, kein Doppel). */}
             <div className={sortiertUnten ? `${BREIT} flex flex-col` : "contents"}>
-            <div className={`${BREIT} mt-6 hidden lg:block`}>
+            {/* VG23-02: nach dem Filter-Kasten 20 px bis zur Tabelle wie bei Finanzfluss (gemessen 03.12., 1440 px), sonst 24 px. */}
+            <div className={`${BREIT} ${filter.length > 0 ? "mt-5" : "mt-6"} hidden lg:block`}>
               <VergleichsTabelle zeilen={tabellenZeilen} spalten={spalten} stil={stil || tabelleWieDepot} />
             </div>
             <div className={`${BREIT} mt-4 lg:hidden`}>

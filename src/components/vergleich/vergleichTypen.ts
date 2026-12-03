@@ -135,7 +135,7 @@ export const einzelheiten = (spalte: VergleichsSpalte, zeilen: VergleichsZeile[]
 /** Ein Hinweis, der eine Ausnahme am Angebot erklärt. Im Hauptvergleich steht dafür nur das Zeichen. */
 export type AngebotsHinweis = { art: "achtung" | "tarif" | "zins" | "unterschied"; titel: string; text: string };
 
-/** Ein Tarif oder ein Unterschied zwischen Produkten ist keine Warnung: violett mit „?“. Gelb mit „!“ bleibt für Warnungen. */
+/** Ein Tarif oder ein Unterschied zwischen Produkten ist keine Warnung: blau mit „?“ (bis VG23-02 violett). Gelb mit „!“ bleibt für Warnungen. */
 export const istVorteil = (h: AngebotsHinweis) => h.art === "tarif" || h.art === "unterschied";
 
 /**

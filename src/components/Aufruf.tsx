@@ -28,10 +28,12 @@ const Aufruf = ({
   const innen = (
     <span
       className={cn(
-        "flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[16px] font-semibold transition-colors",
+        "flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[16px] font-bold transition-colors [&_svg]:shrink-0 [&_svg]:transition-transform group-hover:[&_svg]:translate-x-0.5 motion-reduce:[&_svg]:transition-none",
+        // VG23-02 (Elias 03.12.2026: „die Call to Actions besser zu machen“): fett und mit einem leichten blauen Schatten, damit
+        // der Hauptknopf auf Weiß und auf dem warmen Kasten als Fläche steht; ein Pfeil darin rückt beim Darüberfahren nach rechts.
         art === "haupt"
-          ? "bg-primary text-white group-hover:bg-[#1f6bff]"
-          : "border border-border bg-background text-foreground group-hover:border-foreground",
+          ? "bg-primary text-white shadow-[0_6px_16px_rgb(0_87_250/.22)] group-hover:bg-[#1f6bff]"
+          : "border border-border bg-card text-foreground group-hover:border-foreground",
         gross && "md:min-h-[52px] md:px-8 md:text-[17px]",
       )}
     >

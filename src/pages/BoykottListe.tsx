@@ -82,7 +82,7 @@ const AlternativenKasten = ({ alternativen }: { alternativen: Alternative[] }) =
 
 const Bereich = ({ id, titel, firmen, alternativen }: { id: string; titel: string; firmen: BoykottFirma[]; alternativen: Alternative[] }) => (
   <section className="reveal mt-12" aria-labelledby={`bereich-${id}`}>
-    <p className="text-[14px] font-bold text-violet">{firmen.length} Firmen</p>
+    <p className="text-[14px] font-bold text-akzent">{firmen.length} Firmen</p>
     <h2 id={`bereich-${id}`} className="mt-1 text-[24px] font-extrabold text-foreground">
       {titel}
     </h2>
