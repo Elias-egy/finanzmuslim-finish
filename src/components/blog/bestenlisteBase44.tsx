@@ -4,6 +4,7 @@ import { ArrowRight, Check, Link2 } from "lucide-react";
 import eliasPortrait from "@/assets/elias-autor.webp";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
 import { SITE } from "@/components/blog/bausteine";
+import { Wordmark } from "@/components/Wordmark";
 import { Fliesstext, NR_GOLD_KACHEL, NR_GRAU, NR_MARKE, blauMitKorn, topDrei } from "@/components/blog/bausteine2";
 import { ereignis } from "@/lib/messung";
 import { cn } from "@/lib/utils";
@@ -24,9 +25,13 @@ const LINIE = "border-[hsl(var(--blog-linie))]";
 const SPALTE = "bg-[hsl(var(--blog-marke))]";
 const GROTESK = "font-grotesk font-semibold text-foreground";
 
-/** Gelber Knopf (B24, Elias SEO99-16: „Knopf gelb statt schwarz“, später: Aufrufe am Handy größer): 52 px hoch, Schrift 17 px, ganze Breite, dunkle Schrift auf Gelb. */
+/**
+ * Gelber Knopf (B24, Elias SEO99-16: „Knopf gelb statt schwarz“, später: Aufrufe am Handy größer). Runde 4 (Elias SEO102-02: „die Call to Actions … den Knopf
+ * sozusagen hervorrufen“, A2): 60 px hoch, Schrift 18 px fett, ganze Breite, dunkle Schrift auf Gelb, dazu ein weißer Ring und ein kräftigerer Schatten,
+ * damit der Knopf sich auf dem blauen Grund klar abhebt.
+ */
 const KNOPF_GELB =
-  "group flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[8px] bg-[hsl(var(--spark))] px-5 py-2 text-center text-[17px] font-semibold leading-[22px] text-[hsl(var(--spark-foreground))] transition-colors hover:bg-[hsl(var(--spark-hover))]";
+  "group flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-[10px] bg-[hsl(var(--spark))] px-6 py-3 text-center text-[18px] font-bold leading-[24px] [text-wrap:balance] text-[hsl(var(--spark-foreground))] shadow-[0_10px_24px_rgb(0_0_0/.30)] ring-2 ring-white/70 transition-colors hover:bg-[hsl(var(--spark-hover))]";
 
 /**
  * Der eine Hinweis zu Partnerlinks, ganz unten direkt über „Häufige Fragen“ (Elias SEO101-01: „Ein Hinweis unten“, SEO100-09: „Dieses
@@ -53,9 +58,39 @@ export const DEPOT_AUFRUF_ZIEL = "/vergleich/depot";
 /** Standard für Block, Karte rechts und Schluss: die drei vorderen Depots des Depot-Vergleichs, in dessen Reihenfolge (nie von Hand). Ein Beitrag mit anderem Ziel übergibt `logos`. */
 const standardLogos = (): AufrufLogo[] => topDrei().map(({ anbieter: { id, name, domain } }) => ({ id, name, domain }));
 
-/** Interner Link mit Klick-Messung, dieselbe Funktion und derselbe Ereignisname wie die Aufrufe in bausteine2.tsx. */
-const AufrufLink = ({ ziel, mess, className, children }: { ziel: string; mess: Messpunkt; className?: string; children: ReactNode }) => {
+/**
+ * Interner Link mit Klick-Messung, dieselbe Funktion und derselbe Ereignisname wie die Aufrufe in bausteine2.tsx. Mit `partner` ein Partnerlink (Runde 4, A4:
+ * „Entdecke unsere Nr. 1“ führt direkt zum Anbieter der Nr. 1): normaler Link auf /out/<kurzname> mit rel sponsored und Sternchen am Knopftext, der Sprung
+ * läuft über src/lib/partnerKlick.ts wie bei den Partnerlinks im Text.
+ */
+const AufrufLink = ({
+  ziel,
+  mess,
+  className,
+  children,
+  partner,
+}: {
+  ziel: string;
+  mess: Messpunkt;
+  className?: string;
+  children: ReactNode;
+  partner?: boolean;
+}) => {
   const { pathname } = useLocation();
+  if (partner) {
+    return (
+      <a
+        href={ziel}
+        rel="sponsored nofollow"
+        className={className}
+        data-aufruf-fassung={mess.fassung}
+        data-aufruf-platz={mess.platz}
+        onClick={() => ereignis("blog_aufruf_klick", { fassung: mess.fassung, beitrag: pathname, platz: mess.platz, ziel })}
+      >
+        {children}
+      </a>
+    );
+  }
   return (
     <Link
       to={ziel}
@@ -175,7 +210,7 @@ export const Base44Kopf = ({
         </span>
         <span aria-current="page">{titel}</span>
       </nav>
-      <div className="mt-8 lg:mt-[84px] lg:grid lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:gap-x-12">
+      <div className="mt-8 lg:mt-[84px] lg:grid lg:grid-cols-[minmax(0,610px)_minmax(0,1fr)] lg:gap-x-10">
         <div>
           <p data-vorlage="rubrik" className={cn("inline-block rounded-[3px] px-2.5 py-1 text-[15px] leading-5 text-foreground", SPALTE)}>
             {rubrik}
@@ -293,6 +328,45 @@ export const Base44Titelbild = ({ alt }: { alt: string }) => {
     </svg>
   );
 };
+
+/**
+ * Titelbild mit den Logos der Anbieter (Runde 4, H1, Elias SEO102-02: „ein Screenshot bei Halal ETFs am besten, wo du irgendwie alle Anbieter hast. Also sehr
+ * simpler Style … Mit blauem Hintergrund und dann irgendwie die ganzen Logos drin. 8 Halal ETFs … Der Kopf wie im Base44 Style. Und dann einfach das
+ * Finanzmuslim Logo“): blauer Grund in der Hauptfarbe wie die Aufrufe, oben links das finanzmuslim-Logo (die Wortmarke der Kopfleiste), in der Mitte die
+ * Zahl mit „Halal ETFs“, unten eine Reihe weißer Kacheln mit den Logos der Anbieter. Welche Anbieter und welche Zahl, entscheidet der Beitrag aus seiner Liste.
+ * Seitenverhältnis 705 : 421 wie das Bild im Kopf, kein Podest, keine Rangfolge.
+ */
+export const Base44TitelbildLogos = ({
+  zahl,
+  bezeichnung,
+  logos,
+  alt,
+}: {
+  zahl: number;
+  bezeichnung: string;
+  logos: { name: string; src: string }[];
+  alt: string;
+}) => (
+  <div
+    role="img"
+    aria-label={alt}
+    data-vorlage="titelbild-logos"
+    className="relative flex aspect-[705/421] w-full flex-col justify-between overflow-hidden px-5 py-5 text-white md:px-10 md:py-9"
+    style={blauMitKorn()}
+  >
+    <Wordmark inverted className="text-[20px] md:text-[28px]" />
+    <p aria-hidden className="font-grotesk font-semibold leading-none tracking-[-0.045em] text-[44px] md:text-[84px]">
+      <span data-vorlage="titelbild-zahl">{zahl}</span> {bezeichnung}
+    </p>
+    <ul aria-hidden className="flex flex-wrap gap-2.5 md:gap-4">
+      {logos.map((l) => (
+        <li key={l.name} className="grid h-[48px] w-[48px] place-items-center rounded-[10px] bg-white shadow-[0_10px_26px_rgb(0_0_0/.2)] md:h-[84px] md:w-[84px] md:rounded-[14px]">
+          <img src={l.src} alt="" width={64} height={64} loading="eager" decoding="async" className="h-[34px] w-[34px] object-contain md:h-[60px] md:w-[60px]" />
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
 /* ------------------------------------------------------------------ */
 /* Rahmen (B20), Raster nach zite (Elias SEO100-06)                    */
@@ -451,7 +525,7 @@ export const Base44Inhalt = ({ eintraege }: { eintraege: InhaltEintrag[] }) => {
 
 /** Weißer runder Knopf mit Pfeil im Kreis, für den Aufruf „Finde dein Match“ auf blauem Grund. */
 const KNOPF_WEISS =
-  "group inline-flex min-h-[52px] max-w-full items-center justify-between gap-4 rounded-full bg-white py-2 pl-6 pr-2 text-left text-[17px] font-bold leading-[22px] text-primary transition-colors hover:bg-white/90";
+  "group inline-flex min-h-[60px] max-w-full items-center justify-between gap-4 rounded-full bg-white py-2 pl-7 pr-2 text-left text-[18px] font-bold leading-[24px] text-primary shadow-[0_10px_24px_rgb(0_0_0/.28)] transition-colors hover:bg-white/90";
 
 const Pfeil = () => (
   <ArrowRight aria-hidden strokeWidth={2.6} className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
@@ -527,6 +601,7 @@ export const Base44Aufruf = ({
   ziel = DEPOT_AUFRUF_ZIEL,
   stelle = "text-25",
   logos,
+  partner = false,
 }: {
   form?: AufrufForm;
   titel: string;
@@ -537,8 +612,11 @@ export const Base44Aufruf = ({
   stelle?: string;
   /** Die drei Logos; ohne Angabe die drei vorderen Depots des Depot-Vergleichs. Wer ein anderes `ziel` hat, übergibt die Anbieter, die dort vorn stehen. */
   logos?: AufrufLogo[];
+  /** `ziel` ist ein Partnerlink (/out/<kurzname>): rel sponsored, Sternchen am Knopftext. */
+  partner?: boolean;
 }) => {
   const drei = logos ?? standardLogos();
+  const knopf = partner ? `${knopfText}*` : knopfText;
   const gemeinsam = "my-12 max-w-[640px] rounded-[16px] text-white";
   if (form === "match") {
     return (
@@ -554,9 +632,9 @@ export const Base44Aufruf = ({
           <AufrufTitel className="text-[28px] leading-[32px] md:text-[30px] md:leading-[34px]">{titel}</AufrufTitel>
           {satz && <p className="mt-3 text-[16px] leading-6 text-white/90">{satz}</p>}
         </div>
-        <AufrufLink ziel={ziel} mess={{ fassung: "m1", platz: stelle }} className={cn(KNOPF_WEISS, "mt-6 md:mt-0 md:shrink-0")}>
-          {knopfText}
-          <span aria-hidden className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full bg-primary text-white">
+        <AufrufLink ziel={ziel} partner={partner} mess={{ fassung: "m1", platz: stelle }} className={cn(KNOPF_WEISS, "mt-6 md:mt-0 md:shrink-0")}>
+          {knopf}
+          <span aria-hidden className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full bg-primary text-white">
             <Pfeil />
           </span>
         </AufrufLink>
@@ -576,8 +654,8 @@ export const Base44Aufruf = ({
         <div className="mt-6 flex flex-col justify-center md:mt-0">
           <AufrufTitel className="text-[26px] leading-[30px] md:text-[28px] md:leading-[32px]">{titel}</AufrufTitel>
           {satz && <p className="mt-2 text-[16px] leading-6 text-white/90">{satz}</p>}
-          <AufrufLink ziel={ziel} mess={{ fassung: "t2", platz: stelle }} className={cn(KNOPF_GELB, "mt-5")}>
-            {knopfText}
+          <AufrufLink ziel={ziel} partner={partner} mess={{ fassung: "t2", platz: stelle }} className={cn(KNOPF_GELB, "mt-5")}>
+            {knopf}
             <Pfeil />
           </AufrufLink>
         </div>
@@ -589,8 +667,8 @@ export const Base44Aufruf = ({
       <AufrufTitel className="text-[28px] leading-[32px] md:text-[32px] md:leading-[36px]">{titel}</AufrufTitel>
       {satz && <p className="mx-auto mt-3 max-w-[460px] text-[16px] leading-6 text-white/90">{satz}</p>}
       <LogoReihe logos={drei} />
-      <AufrufLink ziel={ziel} mess={{ fassung: "c3", platz: stelle }} className={KNOPF_GELB}>
-        {knopfText}
+      <AufrufLink ziel={ziel} partner={partner} mess={{ fassung: "c3", platz: stelle }} className={KNOPF_GELB}>
+        {knopf}
         <Pfeil />
       </AufrufLink>
     </aside>
@@ -606,17 +684,37 @@ export const Base44AufrufRechts = ({
   knopfText,
   ziel = DEPOT_AUFRUF_ZIEL,
   logos,
+  partner = false,
+  satz,
+  imFluss = false,
 }: {
   titel: string;
   knopfText: string;
   ziel?: string;
   logos?: AufrufLogo[];
+  /** `ziel` ist ein Partnerlink (/out/<kurzname>): rel sponsored, Sternchen am Knopftext. */
+  partner?: boolean;
+  /** Ein Satz unter dem Titel (S2: „Platz 1 von 70 Depots“). */
+  satz?: string;
+  /**
+   * Dieselbe Karte im Fluss des Textes, nur unter xl (S2: Am Handy ist die Karte rechts ausgeblendet, der Leser sah dort nie, dass der Knopf zur Nr. 1 geht):
+   * nicht klebend, ab xl versteckt, weil dort die Karte rechts steht.
+   */
+  imFluss?: boolean;
 }) => (
-  <aside data-vorlage="aufruf-rechts" aria-label={titel} className="sticky top-[100px] rounded-[16px] px-5 pb-6 pt-5 text-white" style={blauMitKorn()}>
+  <aside
+    data-vorlage="aufruf-rechts"
+    data-im-fluss={imFluss ? "" : undefined}
+    aria-label={titel}
+    className={cn("rounded-[16px] px-5 pb-6 pt-5 text-white", imFluss ? "my-12 max-w-[420px] xl:hidden" : "sticky top-[100px]")}
+    style={blauMitKorn()}
+  >
     <AufrufTitel className="text-[24px] leading-[28px]">{titel}</AufrufTitel>
+    {satz && <p className="mt-2 text-[16px] leading-6 text-white/90">{satz}</p>}
     <LogoZeilen logos={logos ?? standardLogos()} className="my-5" />
-    <AufrufLink ziel={ziel} mess={{ fassung: "b44-rechts", platz: "rechts" }} className={KNOPF_GELB}>
+    <AufrufLink ziel={ziel} partner={partner} mess={{ fassung: "b44-rechts", platz: "rechts" }} className={KNOPF_GELB}>
       {knopfText}
+      {partner ? "*" : ""}
       <Pfeil />
     </AufrufLink>
   </aside>
@@ -675,6 +773,7 @@ export const Base44Eintrag = ({
   foto,
   absaetze,
   passtZu,
+  passtLabel = "Passt zu:",
   punkte,
   kosten,
 }: {
@@ -684,6 +783,8 @@ export const Base44Eintrag = ({
   foto: EintragFoto | null;
   absaetze: ReactNode[];
   passtZu: ReactNode;
+  /** Beschriftung der Zeile vor `passtZu`; „Am besten für:“ in /blog/halal-etf (Runde 4, H3). */
+  passtLabel?: string;
   punkte: ReactNode[];
   kosten: ReactNode;
 }) => (
@@ -697,7 +798,7 @@ export const Base44Eintrag = ({
         <p key={i}>{a}</p>
       ))}
       <p>
-        <strong>Passt zu:</strong> {passtZu}
+        <strong>{passtLabel}</strong> {passtZu}
       </p>
       <div>
         <p>
@@ -732,6 +833,8 @@ export const Base44Schluss = ({
   ziel,
   stelle = "schluss",
   logos,
+  partner = false,
+  nrEins,
 }: {
   titel: string;
   knopfText: string;
@@ -739,6 +842,13 @@ export const Base44Schluss = ({
   stelle?: string;
   /** Die drei Logos im Schluss; ohne Angabe die drei vorderen Depots des Depot-Vergleichs, also dieselben wie im Block. */
   logos?: AufrufLogo[];
+  /** `ziel` ist ein Partnerlink (/out/<kurzname>): rel sponsored, Sternchen am Knopftext (Runde 4, A4: der Schluss führt zur Nr. 1). */
+  partner?: boolean;
+  /**
+   * Die Nr. 1, zu der der Knopf führt (Runde 4 Nacharbeit, S2: „der Leser soll wissen, wohin er klickt“): statt der drei Logos steht nur ihr Logo in Gold und die
+   * Zeile „Unsere Nr. 1: Name“ darüber. Der Name kommt aus den Daten (topDrei()[0] bzw. giroReihe[0]), nie von Hand.
+   */
+  nrEins?: AufrufLogo;
 }) => {
   const drei = (logos ?? standardLogos()).slice(0, 3);
   return (
@@ -750,7 +860,16 @@ export const Base44Schluss = ({
       <p className="mx-auto max-w-[980px] font-grotesk font-semibold leading-[1.02] tracking-[-0.045em] [text-wrap:balance]" style={{ fontSize: "clamp(34px, 4.4vw, 62px)" }}>
         {titel}
       </p>
-      {drei.length > 0 && (
+      {nrEins ? (
+        <div className="mt-8 flex flex-col items-center gap-3 md:mt-10">
+          <p data-nr-eins-zeile className="font-grotesk text-[20px] font-semibold leading-7 tracking-[-0.02em] text-white md:text-[22px]">
+            Unsere Nr.&nbsp;1: {nrEins.name}
+          </p>
+          <ol aria-hidden className="w-[210px] md:w-[240px]">
+            <LogoKachel logo={nrEins} platz={1} hoehe="h-[88px] md:h-[112px]" className="rounded-[10px] shadow-[0_14px_34px_rgb(0_0_0/.2)]" />
+          </ol>
+        </div>
+      ) : drei.length > 0 && (
         <ol aria-hidden className="mt-10 grid w-full max-w-[520px] grid-cols-3 gap-2.5 md:gap-4">
           {drei.map((k, i) => (
             // Das Logo ist 134 px breit und schrumpft nur in einem Rahmen mit voller Zelle: sonst schneidet die Kachel es am Handy ab (Elias SEO100-06: „die Logos nicht richtig drin“).
@@ -760,10 +879,12 @@ export const Base44Schluss = ({
       )}
       <AufrufLink
         ziel={ziel}
+        partner={partner}
         mess={{ fassung: "s1", platz: stelle }}
-        className={cn(KNOPF_GELB, "mt-10 max-w-[520px]")}
+        className={cn(KNOPF_GELB, nrEins ? "mt-8 max-w-[560px]" : "mt-10 max-w-[520px]")}
       >
         {knopfText}
+        {partner ? "*" : ""}
         <ArrowRight aria-hidden strokeWidth={2.6} className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
       </AufrufLink>
     </aside>

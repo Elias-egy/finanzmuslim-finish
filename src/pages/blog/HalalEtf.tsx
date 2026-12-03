@@ -19,7 +19,6 @@ import {
   GoogleKastenRuhig,
   MATCH_ZIEL,
   RuhigeTabelle,
-  TitelbildStartseiten,
   brotkrumenSchema,
   faqSchema,
   topDrei,
@@ -34,7 +33,7 @@ import {
   Base44Liste,
   Base44Schluss,
   Base44Seite,
-  DEPOT_AUFRUF_ZIEL,
+  Base44TitelbildLogos,
   PartnerHinweis,
   type EintragFoto,
   type InhaltEintrag,
@@ -47,7 +46,7 @@ import { fotoDa } from "@/lib/blogFotos";
 import {
   anker,
   anlageVon,
-  etfListe,
+  etfListe as etfListeAlle,
   etfsBei,
   etfsMitSpendeBeleg,
   gepruefteDepots,
@@ -57,7 +56,7 @@ import {
 } from "@/data/halalEtfListe";
 
 /**
- * „Halal ETF 2026: die 8 besten im ganzen Überblick“, Umbau SEO100 am 03.12.2026: die Bestenliste eins zu eins nach
+ * „Halal ETF 2026: die 7 besten im ganzen Überblick“ (vor Runde 4: die 8 besten), Umbau SEO100 am 03.12.2026: die Bestenliste eins zu eins nach
  * base44.com/guides/best-ai-website-builders (Prüfliste B1 bis B24 in ~/.claude/handoffs/seo100-setup/pruefliste-bestenliste-base44.md,
  * Baubericht bau-bestenliste.md). Elias SEO99-18: „Entweder machst du die da nach dem Beispiel oder gar nicht. Mach keine eigenen Sachen.“
  * Die Bausteine stehen in bestenlisteBase44.tsx. Texte, Zahlen und Halal-Sätze kommen aus dem Beitrag vor dem Umbau (Fassung SEO99, a4bf845)
@@ -70,14 +69,28 @@ import {
  * Runde 3 (Elias SEO100-09, SEO101-01, 03.12.2026): Titelbild als Podest mit den echten Anbieter-Fotos der ersten drei Plätze (nur, wo die Datei
  * liegt), Depot-Aufrufe mit der Rangfolge und dem Ziel des Depot-Vergleichs (S Broker vorn), kein Etikett „Werbung“ mehr (ein Hinweis unten über den
  * Fragen), Google-Kasten oben, Aufrufe mit wechselnden Titeln und Knöpfen, Fotos der vier neuen ETFs, sobald die Dateien da sind.
+ * Runde 4 (Elias SEO102-01 und SEO102-02, 03.12.2026, H1 bis H5): Titelbild in blau mit den Logos aller Anbieter der Liste statt des Podests („Nicht immer alles
+ * gleich“, Podest bleibt nur beim Versus), der frühe Aufruf „Top 3 Depots“ weg (oben geht es um die Anlagen, wer überspringen will, springt zur Liste), „Wo kaufst
+ * du diese ETFs?“ erst nach der erklärten Liste, jeder ETF mit „Am besten für“ und ein Satz über der Liste, der diese Ordnung nennt, der iShares USD Sukuk nicht
+ * mehr in der Liste („fällt aus der Struktur raus“, sieben Plätze, keine neuen ETFs bis Elias die Themen gibt), der Schluss führt zur Nr. 1 statt in den ganzen Vergleich.
  */
+
+/**
+ * Runde 4, H4 (Elias SEO102-01: „zu Cook würde ich nicht reinpacken, weil [der Sukuk] aus der Struktur rausfällt … ich würde immer mit ETFs gehen“): Der Beitrag zeigt nur
+ * die Aktien-ETFs, nicht den iShares USD Sukuk (IE000929U2U9). Die Daten in halalEtfListe.ts bleiben unverändert (andere Seiten zählen die ganze Liste); nur was dieser
+ * Beitrag zeigt, ist die Auswahl. Neue ETFs (HSBC Europe und USA) kommen erst nach Elias' Wort („ob 7 oder 10, später, wenn ich dir die Themen gebe“).
+ */
+const NICHT_IM_BEITRAG = ["IE000929U2U9"];
+/** Die Liste dieses Beitrags: die Daten ohne den Sukuk-ETF, in der Reihenfolge der Daten. */
+export const etfListe = etfListeAlle.filter((e) => !NICHT_IM_BEITRAG.includes(e.isin));
 
 /* Titel wörtlich nach B3: Hauptwort vorn, Doppelpunkt (Elias SEO99-17), die Zahl ist die der ETFs, die der Beitrag wirklich listet. */
 const PFAD = "/blog/halal-etf";
 const URL_VOLL = `${SITE}${PFAD}`;
 const TITEL = `Halal ETF 2026: die ${etfListe.length} besten im ganzen Überblick`;
 const META = `${etfListe.length} Halal ETFs im Vergleich: Kosten in Euro bei 10.000 €, Fondsgröße, Rendite über 1, 3 und 5 Jahre und bei wie vielen Depots du jeden ETF kaufen kannst.`;
-const TITELBILD = "/bilder/blog/halal-etf/beste-halal-etfs-2026.jpg";
+/** Teilen- und Schema-Bild (M9, Runde 4 Nacharbeit): das neue blaue Titelbild „7 Halal ETFs“ mit den Logos (aus der Seite gerendert), nicht mehr das alte mit „8“ und dem Sukuk. Die alte Datei liegt unverändert daneben. */
+const TITELBILD = "/bilder/blog/halal-etf/beste-halal-etfs-2026-7-halal-etfs.jpg";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
 
@@ -87,7 +100,7 @@ const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 const RECHTSHINWEIS =
-  "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Anlageberatung. Die Reihenfolge folgt den genannten Kriterien und ersetzt keine Prüfung deiner eigenen Lage. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust. Vergangene Renditen sind kein Versprechen für die Zukunft.";
+  "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Anlageberatung. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust. Vergangene Renditen sind kein Versprechen für die Zukunft.";
 
 /* ------------------------------------------------------------------ */
 /* Zahlen und Namen aus den Daten                                       */
@@ -128,9 +141,9 @@ const teuerster = etfListe.filter((e) => kosten(e) === kostenMax)[0];
 const ohneTeuersten = etfListe.filter((e) => e !== teuerster);
 const tradeRepublicZahl = etfListe.filter((e) => kaufbarBei(e.isin).includes("Trade Republic")).length;
 const ohneTradeRepublic = etfListe.filter((e) => !kaufbarBei(e.isin).includes("Trade Republic")).map((e) => e.name);
-const depots = gepruefteDepots();
+const depots = gepruefteDepots(etfListe);
 const alleAnbieter = [...new Set(etfListe.flatMap((e) => kaufbarBei(e.isin)))];
-const alleAcht = alleAnbieter.filter((d) => etfsBei(d) === etfListe.length).sort((x, y) => x.localeCompare(y, "de"));
+const alleAcht = alleAnbieter.filter((d) => etfsBei(d, etfListe) === etfListe.length).sort((x, y) => x.localeCompare(y, "de"));
 const anbieterName = (e: EtfEintrag) => e.kurz ?? e.name;
 /** Zwei Depots, die alle ETFs der Liste führen, als Beispiel (Traders Place und Consorsbank, wenn die Daten sie dort führen, sonst die ersten zwei). */
 const beispielDepots = aufzaehlungOder(
@@ -145,10 +158,9 @@ const WEITERE = [
   { slug: "hsbc-msci-usa-islamic-screened", name: "HSBC MSCI USA Islamic Screened" },
   { slug: "hsbc-msci-europe-islamic-screened", name: "HSBC MSCI Europe Islamic Screened" },
   { slug: "hsbc-msci-emerging-markets-islamic-screened-capped", name: "HSBC MSCI Emerging Markets Islamic Screened" },
-  { slug: "xtrackers-ii-salam-usd-global-aggregate-sukuk", name: "Xtrackers Salam Sukuk" },
 ];
 export const GESAMT_DE = etfListe.length + WEITERE.length;
-const hsbcKosten = WEITERE.filter((w) => w.slug.startsWith("hsbc-")).map((w) => anlageNachSlug(w.slug).kosten);
+const hsbcKosten = WEITERE.map((w) => anlageNachSlug(w.slug).kosten);
 /** „0,30 bis 0,35 %“ der drei HSBC-ETFs unter „Weitere“, aus den Daten. */
 const hsbcSpanne = `${prozentZahl(Math.min(...hsbcKosten))} bis ${prozentZahl(Math.max(...hsbcKosten))}\u00a0%`;
 /** Der aktive Shariah-Fonds aus der Datenbank (Franklin Shariah Technology Fund): Kosten im Jahr und einmaliger Ausgabeaufschlag, aus halalAnlagen. */
@@ -158,7 +170,7 @@ const aktivFondsAufschlag = /^([\d,]+)\s?%/.exec(AKTIV_FONDS.ausgabeaufschlag ??
  * Die ETFs, bei denen laut Verkaufsprospekt der Fonds den unreinen Anteil selbst spendet (SEO102 O4): nur die mit Datenfeld `spendeBeleg`, nicht „vier iShares“
  * von Hand. Ohne Beleg sagt der Beitrag zur Spende eines ETFs nichts.
  */
-const spendeEtfs = etfsMitSpendeBeleg();
+const spendeEtfs = etfsMitSpendeBeleg(etfListe);
 const spendeZahl = spendeEtfs.length;
 const spendeNurIShares = spendeEtfs.every((e) => e.name.startsWith("iShares"));
 const SPENDE_FONDS_SATZ =
@@ -166,31 +178,30 @@ const SPENDE_FONDS_SATZ =
     ? ` Bei ${spendeNurIShares ? `den ${zahlWort(spendeZahl)} iShares-ETFs` : `${zahlWort(spendeZahl)} ETFs`} dieser Liste spendet ihn laut Verkaufsprospekt der Fonds.`
     : "";
 /** Wie viele ETFs der Liste das vorderste Depot des Depot-Vergleichs führt (N9), aus anlagenKaufbar.ts über etfsBei. */
-const vornDepot = topDrei()[0].anbieter.name;
-const vornFuehrt = etfsBei(vornDepot);
+/** Die Nr. 1 des Depot-Vergleichs mit Partnerlink (/out/…) für „Entdecke unsere Nr. 1“ und den Schluss (A4); Name und Link aus den Daten. */
+const NR_EINS = topDrei()[0].anbieter;
+const vornDepot = NR_EINS.name;
+const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
+/** Karte „Unsere Nr. 1: Name“ (S2, Runde 4 Nacharbeit): Name, Platz und Logo aus den Daten, rechts am Laptop und im Text am Handy (Prop `imFluss`). */
+const NR_EINS_KARTE = {
+  titel: `Unsere Nr.\u00a01: ${NR_EINS.name}`,
+  satz: `Platz ${topDrei()[0].platz} von ${depotAnzahl} Depots in unserem Vergleich`,
+  knopfText: "Entdecke unsere Nr.\u00a01",
+  ziel: NR_EINS.link!,
+  logos: [NR_EINS_LOGO],
+  partner: true,
+};
+/** Logos aller Anbieter der Liste für das Titelbild (H1): je Fondsanbieter eines, in der Reihenfolge der Liste (Datei aus `logo` in halalEtfListe.ts). */
+const TITELBILD_LOGOS = [...new Map(etfListe.map((e) => [e.logo, { name: e.anbieter, src: `/bilder/blog/halal-etf/logos/${e.logo}.webp` }])).values()];
+const vornFuehrt = etfsBei(vornDepot, etfListe);
 export const VORN_SATZ = vornFuehrt > 0 ? `${vornDepot} führt ${vornFuehrt === etfListe.length ? "alle" : vornFuehrt} ${vornFuehrt === etfListe.length ? etfListe.length : `der ${etfListe.length}`} ETFs dieser Liste.` : null;
 
 /**
- * „Passt zu …“ je Platz, Elias SEO99-11: „USA Islamic, Komma am besten für einen Fokus auf USA? Oder haben die es anders gemacht?“
- * Base44 (best-ai-website-builders, gelesen 02.12.2026) setzt in die H3 nur Nummer und Namen („01. Base44“); das „Best for“ steht in
- * der TL;DR-Liste („Base44: Best overall for …“), in der Tabelle und im Eintrag als eigene Zeile („Ideal for: …“). Bei uns steht die
- * Zeile direkt unter der Überschrift. Der Inhalt ist `amBestenFuer` aus halalEtfListe.ts, nur in den Dativ gesetzt, den „passt zu“
- * verlangt; ändert sich das Datenfeld, schlägt der Test „Passt zu“ an.
+ * „Am besten für“ (Runde 4, H3, Elias SEO102-01: „Ich würde nicht sagen Best Halal ETF, sondern am besten für. Und dann Emerging Markets, Schwellenländer … aber nie sagen,
+ * du solltest haben, sondern ey, das passt zu diesem Anlegertyp“): Jeder ETF trägt in der Liste, im Eintrag und in der Kurzliste die Zeile aus dem Datenfeld
+ * `amBestenFuer` (halalEtfListe.ts), nie „der beste ETF“, nie „du solltest“. Die Daten stehen so im Feld, der Beitrag setzt nur „Am besten für“ davor.
  */
-const PASST_ZU: Record<number, { daten: string; satz: string }> = {
-  1: { daten: "den Einstieg mit einem ETF", satz: "zum Einstieg mit einem ETF" },
-  2: { daten: "Gewinne, die im Fonds bleiben", satz: "zu Gewinnen, die im Fonds bleiben" },
-  3: { daten: "einen Fokus auf die USA", satz: "zu einem Fokus auf die USA" },
-  4: { daten: "Schwellenländer als Beimischung", satz: "zu Schwellenländern als Beimischung" },
-  5: { daten: "eine Einmalanlage ohne Ausschüttung", satz: "zu einer Einmalanlage ohne Ausschüttung" },
-  6: { daten: "Welt und Schwellenländer in einem ETF", satz: "zu Welt und Schwellenländern in einem ETF" },
-  7: { daten: "aktive Auswahl statt Index", satz: "zu aktiver Auswahl statt Index" },
-  8: { daten: "einen Teil ohne Aktien", satz: "zu einem Teil ohne Aktien" },
-};
-const passtZu = (e: EtfEintrag) => {
-  const p = PASST_ZU[e.platz];
-  return p && p.daten === e.amBestenFuer ? `Passt ${p.satz}` : `Am besten für ${e.amBestenFuer}`;
-};
+const amBestenFuer = (e: EtfEintrag) => e.amBestenFuer;
 
 
 /* ------------------------------------------------------------------ */
@@ -329,6 +340,7 @@ const graph = () => ({
       "@id": `${URL_VOLL}#liste`,
       name: "Die besten Halal ETFs 2026",
       numberOfItems: etfListe.length,
+      // Runde 4 Nacharbeit (M3): Die Plätze bleiben (Elias SEO102-01: „Jedes hat seine gewissen Vor- und Nachteile, deswegen kann man das gut ranken“), die Liste ist geordnet.
       itemListOrder: "https://schema.org/ItemListOrderAscending",
       itemListElement: etfListe.map((e) => ({
         "@type": "ListItem",
@@ -401,44 +413,6 @@ export const fotoAdresse = (isin: string): string | null => {
 const fotoVon = (e: EtfEintrag): EintragFoto | null => {
   const src = fotoAdresse(e.isin);
   return src ? { src, alt: `Bildschirmfoto der Seite des ${e.name} auf ${ANBIETER_BILD[e.isin].quelle}`, breite: 1280, hoehe: 720 } : null;
-};
-
-/**
- * Titelbild als Podest (D10, Elias SEO100-09: „Ich finde, dass das Bild passt nicht. Da kannst du auch ein passendes Bild nehmen“): dieselben
- * Fotos wie in den Einträgen, die ersten drei der Liste, zu denen ein Foto in public/blog/halal-etf liegt. Platz 1 steht in der Mitte. Fehlt das
- * Foto eines Platzes (Stand Nacharbeit Runde 3: nur HSBC auf Platz 5 fehlt, die Plätze 1 bis 3 haben Fotos), rückt der nächste mit Foto auf.
- */
-export const podestEtfs = (): EtfEintrag[] =>
-  [...etfListe]
-    .sort((a, b) => a.platz - b.platz)
-    .filter((e) => fotoAdresse(e.isin))
-    .slice(0, 3);
-/**
- * Zuschnitt je Foto im Podest (Nacharbeit N10, nur per CSS, die Datei bleibt unverändert; `oben` ist der Anteil der Bildhöhe, der oben wegfällt): Die
- * iShares-Seiten beginnen mit einem weißen Streifen und einer grauen Linie (bei etwa 13,5 % der Höhe), der Zuschnitt beginnt darunter. Bei Invesco liegt das
- * Logo in der weißen Kopfleiste ganz oben, dort wird nichts abgeschnitten.
- */
-const PODEST_ZUSCHNITT: Record<string, { oben: number; ausschnitt?: string }> = {
-  IE00B27YCN58: { oben: 0.15 },
-  IE00B296QM64: { oben: 0.15 },
-  IE00B27YCP72: { oben: 0.15 },
-  IE000929U2U9: { oben: 0.15 },
-  IE000UOXRAM8: { oben: 0 },
-  IE000LFC57H7: { oben: 0 },
-};
-const podestBilder = () =>
-  podestEtfs().map((e) => {
-    const z = PODEST_ZUSCHNITT[e.isin] ?? { oben: 0 };
-    return { src: fotoAdresse(e.isin)!, name: anbieterName(e), ausschnitt: z.ausschnitt ?? "0%", oben: z.oben };
-  });
-
-/**
- * Text hinter „Passt zu:“ im Dativ („dem Einstieg mit einem ETF“, „Gewinnen, die im Fonds bleiben“), aus derselben Zeile wie „passt zu …“
- * in der Liste oben (PASST_ZU, Kern ist das Datenfeld amBestenFuer); ändert sich das Datenfeld, fällt der Text auf das Datenfeld zurück.
- */
-const passtZuSatz = (e: EtfEintrag) => {
-  const p = PASST_ZU[e.platz];
-  return p && p.daten === e.amBestenFuer ? p.satz.replace(/^zum /, "dem ").replace(/^zur /, "der ").replace(/^zu /, "") : e.amBestenFuer;
 };
 
 /**
@@ -515,17 +489,7 @@ const eintragsText = (e: EtfEintrag): { absaetze: string[]; punkte: string[] } =
         punkte: [`Er hält nur ${pos} Aktien.`, `Am Markt seit ${seit}, sein Shariah-Zertifikat gilt für 2025.`, sparSatz],
       };
     default:
-      return {
-        absaetze: [
-          "Sukuk sind das islamische Gegenstück zu Anleihen. Statt Zinsen bekommst du einen Anteil an Erträgen aus echten Werten.",
-          "Er kauft in US-Dollar. Darum schwankt sein Wert in Euro mit dem Dollarkurs, 2025 lag er bei minus 5,04 %.",
-        ],
-        punkte: [
-          `Der ETF hält ${pos} Sukuk und schüttet jedes Quartal aus.`,
-          "Ein eigenes Sukuk-Gremium bei iShares prüft ihn.",
-          `${groesseSeit} ${sparSatz}`,
-        ],
-      };
+      throw new Error(`Kein Eintragstext für Platz ${e.platz} (${e.name}) in HalalEtf.tsx`);
   }
 };
 
@@ -541,11 +505,13 @@ const EintragBlock = ({ e }: { e: EtfEintrag }) => {
       name={anbieterName(e)}
       foto={fotoVon(e)}
       absaetze={t.absaetze}
-      passtZu={passtZuSatz(e)}
+      passtZu={amBestenFuer(e)}
+      passtLabel="Am besten für:"
       punkte={t.punkte}
       kosten={
         <>
-          {k} im Jahr, bei 10.000 € also {kostenEuro(e)}. Kaufbar bei {kaufbarBei(e.isin).length} Depots. ISIN{" "}
+          {k} im Jahr, bei 10.000 € also {kostenEuro(e)}. Kaufbar bei {kaufbarBei(e.isin).length} Depots
+          {kaufbarBei(e.isin).includes(vornDepot) ? `, auch bei unserer Nr. 1, ${vornDepot}` : ""}. ISIN{" "}
           <Link to={`/halal-anlagen/${a.slug}`} className="font-medium text-primary hover:underline">
             {e.isin}
           </Link>
@@ -592,30 +558,40 @@ const HalalEtf = () => {
           <Base44Kopf
             titel={TITEL}
             rubrik="Halal ETF"
-            bild={<TitelbildStartseiten bilder={podestBilder()} alt={`Die Seiten der besten Halal ETFs als Podest: ${podestEtfs().map((e) => anbieterName(e)).join(", ")}`} />}
+            bild={
+              <Base44TitelbildLogos
+                zahl={etfListe.length}
+                bezeichnung="Halal ETFs"
+                logos={TITELBILD_LOGOS}
+                alt={`${etfListe.length} Halal ETFs von ${TITELBILD_LOGOS.map((l) => l.name).join(", ")}, finanzmuslim`}
+              />
+            }
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}
             url={URL_VOLL}
           />
         }
         inhalt={<Base44Inhalt eintraege={INHALT} />}
-        rechts={<Base44AufrufRechts titel={`Die besten Halal Depots aus ${depotAnzahl}`} knopfText="Vergleich öffnen" />}
+        rechts={<Base44AufrufRechts {...NR_EINS_KARTE} />}
         schluss={
           <Base44Schluss
             titel="Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen"
-            knopfText="Zum Depot-Vergleich für Muslime"
-            ziel="/vergleich/depot"
+            knopfText={`Ich möchte meine Halal ETFs kaufen bei ${NR_EINS.name}`}
+            ziel={NR_EINS.link!}
+            partner
+            nrEins={NR_EINS_LOGO}
           />
         }
         fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
       >
         <Fliesstext>
+          {/* H2 (Elias SEO102-02: „Top 3 Depots macht keinen Sinn, wenn man oben eigentlich um die Anlagen geht … dann musst du es irgendwie anders überspringen“): wer überspringen will, springt zur Liste der ETFs, gleiches Thema. */}
           <p>
             <strong>
-              Willst du gleich die Top 3 Depots für Muslime sehen?{" "}
-              <Link to={DEPOT_AUFRUF_ZIEL} className={links}>
-                Zu den Top 3 →
-              </Link>
+              Willst du gleich die {zahlWort(etfListe.length)} Halal ETFs sehen?{" "}
+              <a href={`#${H.liste.id}`} className={links}>
+                Zur Liste →
+              </a>
             </strong>
           </p>
           <p>Jeder legt gerade Geld an, auch mit nur 100 € im Monat. Die Frage ist, in welchen Halal ETF.</p>
@@ -636,14 +612,6 @@ const HalalEtf = () => {
         {/* D7: die Google-Quelle weit oben, nach dem ersten Abschnitt und vor dem ersten blauen Aufruf, am Handy volle Textbreite. */}
         <GoogleKastenRuhig />
 
-        {/* Aufruf 1 (D9): früh, die Frage, die der Leser nach den ETFs hat. */}
-        <Base44Aufruf form="top3" titel="Wo kaufst du diese ETFs?" satz={VORN_SATZ ?? undefined} knopfText="Finde einen passenden Broker" stelle="text-frueh" />
-
-        {/*
-          SEO102 O3: No sentence says what orders the eight places. The places are set by hand (`platz` in halalEtfListe.ts, "Vorschlag SEO23" in
-          BESTE-HALAL-ETFS-INHALT.md); no sort or rule in the code produces them, and the order is not a plain sort by any single criterion (cost, size,
-          certificate type), so any such sentence would be unsupported. Reported in bau-seo102-offen.md for the main session.
-        */}
         <section>
           <H2 id={H.verglichen.id}>{H.verglichen.text}</H2>
           <Fliesstext>
@@ -666,7 +634,7 @@ const HalalEtf = () => {
           <H2 id={H.kurz.id}>{H.kurz.text}</H2>
           <Fliesstext>
             <p>
-              Hier siehst du in einer Zeile, wozu jeder der {zahlWort(etfListe.length)} Halal ETFs passt. Kosten und Größe stehen in der Tabelle darunter.
+              Hier siehst du in einer Zeile, wozu jeder der {zahlWort(etfListe.length)} Halal ETFs passt. Kosten, Größe und Zahl der Aktien stehen in der Tabelle darunter.
             </p>
             {/* Wie die TL;DR-Liste bei Base44 („Base44: Best overall for …“): je ETF der Kurzname fett und wozu er passt. */}
             <ul data-liste="kurz-ueberblick">
@@ -675,7 +643,7 @@ const HalalEtf = () => {
                   <a href={`#${anker(e)}`} className="font-semibold text-foreground hover:text-primary">
                     {anbieterName(e)}:
                   </a>{" "}
-                  {passtZu(e).replace(/^Passt/, "passt").replace(/^Am /, "am ")}
+                  am besten für {amBestenFuer(e)}
                 </li>
               ))}
             </ul>
@@ -684,8 +652,9 @@ const HalalEtf = () => {
           <div className={TABELLE_KLASSE}>
             <RuhigeTabelle
               merkmalTitel="Name"
-              beschriftung="Die acht Halal ETFs mit Kosten im Jahr und Größe des Fonds"
-              spalten={["Kosten¹", "Größe"]}
+              kompakt
+              beschriftung={`Die ${zahlWort(etfListe.length)} Halal ETFs mit Kosten im Jahr, Größe des Fonds, Zahl der Aktien und wofür sie am besten passen`}
+              spalten={["Kosten¹", "Größe", "Aktien", "Am besten für"]}
               zeilen={etfListe.map((e) => ({
                 schluessel: e.isin,
                 merkmal: (
@@ -693,7 +662,7 @@ const HalalEtf = () => {
                     {anbieterName(e)}
                   </a>
                 ),
-                werte: [`${anlageVon(e.isin).kostenLabel} · ${kostenEuro(e)}`, groesseKurz(e.groesseMio)],
+                werte: [`${anlageVon(e.isin).kostenLabel} · ${kostenEuro(e)}`.replace(/ /g, "\u00a0"), groesseKurz(e.groesseMio), zahlDe(e.positionen), amBestenFuer(e)],
               }))}
               quelle="¹ Die Kosten gelten im Jahr, in Prozent und in Euro bei 10.000 €."
             />
@@ -702,6 +671,17 @@ const HalalEtf = () => {
 
         <section>
           <H2 id={H.liste.id}>{H.liste.text}</H2>
+          {/*
+            H3 (Elias SEO102-01: „Wonach sortiere ich? … nicht Best Halal ETF, sondern am besten für … Jedes hat seine gewissen Vor- und Nachteile, deswegen kann man das gut
+            ranken“): ein Satz über der Liste nennt die Ordnung. Das ist Elias' eigene Ordnung (die Plätze stehen von Hand in halalEtfListe.ts, „Vorschlag SEO23“), nicht eine
+            Rechenregel im Code; darum steht hier nur „am besten für“, nie Rendite oder Kosten als Grund (O3, Prüfer-Fund 1).
+          */}
+          <Fliesstext>
+            <p>
+              Die Liste ordnet nach „am besten für“. Vorn steht der bekannteste Einstieg, danach folgen ETFs mit eigenem Schwerpunkt. Jeder hat Vor- und Nachteile, darum
+              steht bei jedem, wofür er am besten passt.
+            </p>
+          </Fliesstext>
           <Base44Liste namen={etfListe.map((e) => ({ id: anker(e), text: anbieterName(e) }))} />
           {etfListe.map((e) => (
             <Fragment key={e.isin}>
@@ -721,13 +701,16 @@ const HalalEtf = () => {
           ))}
         </section>
 
+        {/* Aufruf 1 (D9, H2 Runde 4, M4 Nacharbeit): hinter den sieben Einträgen, erst nachdem die Liste erklärt ist (Elias SEO102-02: „Wo kaufst du diese ETFs? Bevor ich noch irgendwas anderes gesagt habe“). */}
+        <Base44Aufruf form="top3" titel="Wo kaufst du diese ETFs?" satz={VORN_SATZ ?? undefined} knopfText="Finde einen passenden Broker" stelle="text-frueh" />
+
         <section>
           <H2 id={H.weitere.id}>{H.weitere.text}</H2>
           <Fliesstext>
             <p>
               Außerdem in Deutschland zu haben sind der <TL to={`/halal-anlagen/${WEITERE[0].slug}`}>{WEITERE[0].name}</TL>, der{" "}
               <TL to={`/halal-anlagen/${WEITERE[1].slug}`}>{WEITERE[1].name}</TL> und der <TL to={`/halal-anlagen/${WEITERE[2].slug}`}>{WEITERE[2].name}</TL>, je{" "}
-              {hsbcSpanne} im Jahr, dazu der <TL to={`/halal-anlagen/${WEITERE[3].slug}`}>{WEITERE[3].name}</TL>.
+              {hsbcSpanne} im Jahr.
             </p>
           </Fliesstext>
         </section>
@@ -745,7 +728,7 @@ const HalalEtf = () => {
           <div id={H.rendite.id} className={cn("scroll-mt-24", TABELLE_KLASSE)}>
             <RuhigeTabelle
               merkmalTitel="Name"
-              beschriftung="Rendite der acht Halal ETFs über 1, 3 und 5 Jahre"
+              beschriftung={`Rendite der ${zahlWort(etfListe.length)} Halal ETFs über 1, 3 und 5 Jahre`}
               spalten={["1 Jahr", "3 Jahre", "5 Jahre"]}
               zeilen={etfListe.map((e) => ({
                 schluessel: e.isin,
@@ -803,6 +786,12 @@ const HalalEtf = () => {
                   : `Kein Depot führt alle ${zahlWort(etfListe.length)}.`}{" "}
                 Trade Republic führt {tradeRepublicZahl} von {etfListe.length}, es fehlt der {ohneTradeRepublic.join(", ")}.
               </li>
+              {vornFuehrt > 0 && (
+                <li>
+                  <strong>Unsere Nr. 1:</strong> {vornDepot} liegt im Depot-Vergleich auf Platz {topDrei()[0].platz} von {depotAnzahl} und führt{" "}
+                  {vornFuehrt === etfListe.length ? `alle ${etfListe.length}` : `${vornFuehrt} der ${etfListe.length}`} ETFs dieser Liste.
+                </li>
+              )}
               <li>
                 <strong>Das Depot:</strong> Schau auch, ob dein Depot Zinsen aufs Guthaben zahlt. Unter{" "}
                 <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL> siehst du je Depot, welche Halal ETFs es hat und wie es mit Zinsen umgeht.
@@ -810,6 +799,9 @@ const HalalEtf = () => {
             </ul>
           </Fliesstext>
         </section>
+
+        {/* S2: Am Handy steht die Karte „Unsere Nr. 1“ hier im Text, am Laptop klebt sie rechts. */}
+        <Base44AufrufRechts {...NR_EINS_KARTE} imFluss />
 
         <section>
           <H2 id={H.was.id}>{H.was.text}</H2>

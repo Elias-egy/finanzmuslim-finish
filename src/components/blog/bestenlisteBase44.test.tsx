@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { topDrei } from "@/components/blog/bausteine2";
-import { Base44Aufruf, Base44AufrufRechts, Base44Eintrag, Base44Foto, Base44Inhalt, Base44Kopf, Base44Link, Base44Liste, Base44Schluss, Base44Seite, Base44Titelbild, DEPOT_AUFRUF_ZIEL, PartnerHinweis } from "./bestenlisteBase44";
+import { Base44Aufruf, Base44AufrufRechts, Base44Eintrag, Base44Foto, Base44Inhalt, Base44Kopf, Base44Link, Base44Liste, Base44Schluss, Base44Seite, Base44Titelbild, Base44TitelbildLogos, DEPOT_AUFRUF_ZIEL, PartnerHinweis } from "./bestenlisteBase44";
 
 // Prüfliste Bestenliste nach Base44 (SEO100, ~/.claude/handoffs/seo100-setup/pruefliste-bestenliste-base44.md), Bausteine in bestenlisteBase44.tsx.
 const zeige = (ui: JSX.Element) => render(<MemoryRouter initialEntries={["/blog/x"]}>{ui}</MemoryRouter>).container;
@@ -104,7 +104,7 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
       expect(block.textContent).not.toMatch(/Werbung/);
       const knopf = block.querySelector("a")!;
       expect(knopf.getAttribute("href")).toBe("/x");
-      expect(knopf.className).toContain("min-h-[52px]");
+      expect(knopf.className).toContain("min-h-[60px]");
       fireEvent.click(knopf);
       cleanup();
     }
@@ -121,7 +121,7 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     const titel = [...block.querySelectorAll("ol > li [title]")].map((l) => l.getAttribute("title"));
     expect(titel).toEqual(topDrei().map((t) => t.anbieter.name));
     expect(knopf.className).toContain("bg-[hsl(var(--spark))]");
-    expect(knopf.className).toContain("text-[17px]");
+    expect(knopf.className).toContain("text-[18px]");
     expect(knopf.className).toContain("w-full");
   });
 
@@ -190,7 +190,7 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(s.className).toContain("md:min-h-[630px]");
     expect(s.querySelector("a")!.className).toContain("bg-[hsl(var(--spark))]");
     expect(s.querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
-    expect(s.querySelector("a")!.className).toContain("min-h-[52px]");
+    expect(s.querySelector("a")!.className).toContain("min-h-[60px]");
     expect(s.textContent).not.toMatch(/Werbung/);
   });
 
@@ -261,5 +261,55 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(c.querySelector('[data-vorlage="beitragstext"] ol li a')!.getAttribute("href")).toBe("#a");
     expect(c.querySelector('[data-vorlage="beitragsrahmen"] > [data-testid="s"]')).toBeNull();
     expect(c.querySelector('[data-vorlage="beitragsrahmen"] > div > aside[data-testid="s"]')).not.toBeNull();
+  });
+
+  // Runde 4, A4: „Entdecke unsere Nr. 1“ führt direkt zum Anbieter der Nr. 1 als Partnerlink, mit Sternchen und rel sponsored, in allen drei Formen und im Schluss.
+  it("A4: Aufruf, Karte rechts und Schluss mit `partner`: Link auf /out/…, rel sponsored, Sternchen am Knopftext", () => {
+    for (const form of ["top3", "match", "top3-zwei"] as const) {
+      const c = zeige(<Base44Aufruf form={form} titel="T" knopfText="Entdecke unsere Nr. 1" ziel="/out/s-broker" partner />);
+      const a = c.querySelector('[data-vorlage="aufruf-block"] a')!;
+      expect(a.getAttribute("href"), form).toBe("/out/s-broker");
+      expect(a.getAttribute("rel"), form).toContain("sponsored");
+      expect(a.textContent, form).toBe("Entdecke unsere Nr. 1*");
+      cleanup();
+    }
+    const rechts = zeige(<Base44AufrufRechts titel="T" knopfText="Entdecke unsere Nr. 1" ziel="/out/s-broker" partner />).querySelector("a")!;
+    expect(rechts.getAttribute("rel")).toContain("sponsored");
+    expect(rechts.textContent).toBe("Entdecke unsere Nr. 1*");
+    cleanup();
+    const schluss = zeige(<Base44Schluss titel="T" knopfText="Ich möchte halal anlegen" ziel="/out/s-broker" partner />).querySelector("a")!;
+    expect(schluss.getAttribute("href")).toBe("/out/s-broker");
+    expect(schluss.getAttribute("rel")).toContain("sponsored");
+    expect(schluss.textContent).toBe("Ich möchte halal anlegen*");
+    cleanup();
+    // ohne `partner`: interner Link ohne Sternchen
+    const intern = zeige(<Base44Aufruf titel="T" knopfText="Zeig mir den Vergleich" />).querySelector('[data-vorlage="aufruf-block"] a')!;
+    expect(intern.getAttribute("rel")).toBeNull();
+    expect(intern.textContent).toBe("Zeig mir den Vergleich");
+  });
+
+  // Runde 4, A2: Knopf größer und kräftiger als vorher (52 px, 17 px)
+  it("A2: gelber und weißer Knopf mindestens 60 px hoch, Schrift 18 px fett", () => {
+    const gelb = zeige(<Base44Aufruf titel="T" knopfText="Zeig mir den Vergleich" />).querySelector("a")!;
+    expect(gelb.className).toMatch(/min-h-\[60px\]/);
+    expect(gelb.className).toMatch(/text-\[18px\]/);
+    expect(gelb.className).toMatch(/font-bold/);
+    cleanup();
+    const weiss = zeige(<Base44Aufruf form="match" titel="T" knopfText="Finde dein Match" />).querySelector("a")!;
+    expect(weiss.className).toMatch(/min-h-\[60px\]/);
+  });
+
+  // Runde 4, H1: Titelbild in blau mit der Zahl, „Halal ETFs“, dem finanzmuslim-Logo und den Logos der Anbieter, kein Podest
+  it("H1: Titelbild mit Logos: blauer Grund, Zahl, Bezeichnung, Wortmarke, ein Logo je Anbieter, kein Podest und keine Platz-Ziffer", () => {
+    const c = zeige(
+      <Base44TitelbildLogos zahl={7} bezeichnung="Halal ETFs" logos={[{ name: "iShares", src: "/a.webp" }, { name: "HSBC", src: "/b.webp" }]} alt="Beschreibung" />,
+    );
+    const bild = c.querySelector('[data-vorlage="titelbild-logos"]')!;
+    expect(bild.getAttribute("role")).toBe("img");
+    expect(bild.textContent).toMatch(/finanzmuslim/);
+    expect(bild.querySelector('[data-vorlage="titelbild-zahl"]')!.textContent).toBe("7");
+    expect(bild.textContent).toMatch(/7 Halal ETFs/);
+    expect([...bild.querySelectorAll("img")].map((i) => i.getAttribute("src"))).toEqual(["/a.webp", "/b.webp"]);
+    expect(bild.querySelector("[data-platz], [data-vorlage='nr-eins']")).toBeNull();
   });
 });

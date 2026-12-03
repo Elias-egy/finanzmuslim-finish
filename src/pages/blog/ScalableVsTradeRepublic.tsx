@@ -24,7 +24,6 @@ import {
   Base44Link,
   Base44Schluss,
   Base44Seite,
-  DEPOT_AUFRUF_ZIEL,
   PartnerHinweis,
   type InhaltEintrag,
 } from "@/components/blog/bestenlisteBase44";
@@ -55,7 +54,7 @@ import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDe
  *
  * Karte: fundament/research/quellen/SEO-GUIDE-Z2aCQ5YKaTU/beitraege/scalable-capital-vs-trade-republic.seo.json. Hauptwort „scalable capital vs
  * trade republic“ (Ahrefs 26.11.2026: 1.500 Suchen). Titel wörtlich nach Elias (SEO100): „Scalable Capital vs Trade Republic vs S Broker:
- * Vergleich für Muslime (2026)“; er steht als H1 und als Title-Tag.
+ * Vergleich für Muslime (2026)“; seit Runde 4 steht die H1 ohne Jahr (drei Zeilen am Laptop), der Title-Tag ist „… für Muslime“. Runde 4 Nacharbeit (S1, S2, M1, M7): kein Satz stellt Scalable beim Sparplan über S Broker, Karte und Schluss nennen die Nr. 1 beim Namen, keine „Vorn“-Zeile für Scalable oder Trade Republic, Tabelle am Handy nicht breiter als der Rahmen.
  *
  * Muslim-Bezug als roter Faden: jede solche Aussage kommt aus den Daten des Depot-Vergleichs (zinsfreiAbStart → „Ohne Zinsen nutzbar“,
  * zinsHinweise.ts, Zählungen halalEtfsFonds/halalSukuk/halalEdelmetalle mit den Namen aus quellen.*.hinweis, depotOhneZinsen, depotSiegerId)
@@ -69,6 +68,11 @@ import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDe
  * „Werbung“ mehr); Trade Republic hat kein Partnerprogramm und steht ohne Link. Textlinks sind überall schwarz unterstrichen (wie bei zite).
  * Nacharbeit zu Runde 3 (03.12.2026, nach den Prüfern, N1 bis N7): Absätze am Handy höchstens sechs Zeilen (Test: höchstens 240 Zeichen), S Broker in
  * „Welches Depot passt zu dir?“ und im Fazit zuerst, Zelle „Am besten für“ kurz, feste Zahlen und Sätze aus den Daten oder gestrichen.
+ * Runde 4 (Elias SEO102-02, 03.12.2026, V1 bis V7): Platz im Depot-Vergleich hinter jedem Namen (aus depotReihe), Einstieg und „Auf einen Blick“ mit dem
+ * Muslim-Blick statt des Kosten-Blicks („Jeder vergleicht Kosten, aber als Muslime haben wir andere“), „Nimm …, wenn“ ehrlich mit S Broker vorn (kein Satz,
+ * der einen anderen besser als S Broker wirken lässt), Fachwörter erklärt (islamische Anleihen (Sukuk), Halal ETFs von HSBC), Scalable mit dem Minus „nur deutsche
+ * Börsen“ (aus werte.handelsplaetze), Kosten schon oben, alle persönlichen Sätze („Ich habe ein Konto bei …“) raus. Titel kürzer (A1), Aufrufe und Schluss wie
+ * in vorgabe-runde4.md (A2 bis A5): der Schluss und die Karte rechts führen zur Nr. 1 (Partnerlink aus den Daten), Wünsche des Lesers statt „Starte jetzt“.
  */
 
 const PFAD = "/blog/scalable-capital-vs-trade-republic";
@@ -93,6 +97,17 @@ const finde = (id: string): RohAnbieter => {
 const sc = finde("scalable-capital-free-broker");
 const tr = (tradeRepublic as RohAnbieter | undefined) ?? finde("trade-republic-depot");
 const sb = finde("s-broker-direkt-depot");
+/** Die Nr. 1 des Depot-Vergleichs mit ihrem Partnerlink (/out/…), für die Aufrufe „Entdecke unsere Nr. 1“ (A4); der Name kommt aus den Daten, nie von Hand. */
+const NR_EINS = topDrei()[0].anbieter;
+/** Karte „Unsere Nr. 1: Name“ (S2, Runde 4 Nacharbeit): Name, Platz und Logo der Nr. 1 aus den Daten, rechts am Laptop und im Text am Handy (Prop `imFluss`). */
+const NR_EINS_KARTE = {
+  titel: `Unsere Nr.\u00a01: ${NR_EINS.name}`,
+  satz: `Platz ${topDrei()[0].platz} von ${depotAnzahl} Depots in unserem Vergleich`,
+  knopfText: "Entdecke unsere Nr.\u00a01",
+  ziel: NR_EINS.link!,
+  logos: [{ id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain }],
+  partner: true,
+};
 
 const must = <T,>(x: T | null | undefined, was: string): T => {
   if (x == null) throw new Error(`Zählung fehlt: ${was}`);
@@ -139,6 +154,16 @@ const rhythmus = (a: RohAnbieter) =>
 const appIos = (a: RohAnbieter) => String(a.werte.appIos ?? "").replace(" / 5", "");
 const appAndroid = (a: RohAnbieter) => String(a.werte.appAndroid ?? "").replace(" / 5", "");
 const platz = (a: RohAnbieter) => depotReihe.findIndex((x) => x.id === a.id) + 1;
+/** „6 von 70“: der Platz im Depot-Vergleich, aus `depotReihe` (V1, Runde 4). */
+const platzVon70 = (a: RohAnbieter) => `${platz(a)}\u00a0von\u00a0${depotAnzahl}`;
+/** Handelsplätze aus den Daten (`werte.handelsplaetze`): „DE“ allein heißt nur deutsche Börsen (V5, Runde 4), sonst die genannten Länder. In der Tabelle steht „DE“ statt „Deutschland“ (M7 Nacharbeit: das lange Wort machte die Tabelle am Handy 11 px zu breit). */
+const nurDeutscheBoersen = (a: RohAnbieter) => String(a.werte.handelsplaetze ?? "").trim() === "DE";
+const boersenKurz = (a: RohAnbieter) => {
+  if (nurDeutscheBoersen(a)) return "nur DE";
+  const t = String(a.werte.handelsplaetze ?? "").split(", ");
+  const namen = [t.includes("DE") ? "DE" : "", t.some((x) => x.startsWith("Europa")) ? "Europa" : "", t.includes("USA") ? "USA" : ""].filter(Boolean);
+  return namen.length > 0 ? `${namen.join(", ")} u.\u00a0a.` : "";
+};
 /** „Ja“ nur, wenn die Zins-Ampel des Depot-Vergleichs grün ist (dort „Ohne Zinsen nutzbar“). */
 const ohneZinsen = (a: RohAnbieter) => a.werte.zinsfreiAbStart === "gut";
 
@@ -207,6 +232,12 @@ export const DATEN_AUSSAGEN = {
   hsbcVier: hsbcKaufbar(sb) === 4 && hsbcNichtImAngebot(tr) === 4,
   /** Verkauf bei Scalable Capital „kostet wieder 0,99 €“ (N6: so steht es im Beleg der Ordergebühr) */
   scVerkaufKostet: scVerkauf !== null,
+  /** V5: „Minus: nur deutsche Börsen“ bei Scalable Capital, die anderen beiden handeln auch im Ausland (werte.handelsplaetze) */
+  scNurDeutscheBoersen: nurDeutscheBoersen(sc) && !nurDeutscheBoersen(tr) && !nurDeutscheBoersen(sb),
+  /** V5, V3: „8 von 12 Halal ETFs“ bei Scalable Capital liegt über Trade Republic und unter S Broker */
+  scEtfZwischen: scE.x > trE.x && scE.x < sbE.x,
+  /** Die Nr. 1 des Depot-Vergleichs ist S Broker und hat einen Partnerlink (Knopf „Entdecke unsere Nr. 1“) */
+  nrEinsIstSbMitLink: NR_EINS.id === sb.id && Boolean(NR_EINS.link),
 };
 
 const zinsSc = zinsHinweis("depot", sc) ?? "";
@@ -236,8 +267,8 @@ const BILD_HOEHE = 816;
 
 /* Titel, Meta, Adresse */
 const NAMEN = "Scalable Capital vs Trade Republic vs S Broker";
-/** Sichtbare Überschrift (H1), wörtlich nach Elias (SEO100). */
-export const H1_TITEL = `${NAMEN}: Vergleich für Muslime (2026)`;
+/** Sichtbare Überschrift (H1). Runde 4 (Elias SEO102-02 A1: „diese 4 Zeiler … Immer diese 3 Zeiler. Eine längere Zeile“): kürzer gefasst, am Laptop (1440) höchstens drei Zeilen. */
+export const H1_TITEL = `${NAMEN}: Vergleich für Muslime`;
 /** Title-Tag unter 60 Zeichen (Prüfer Versus Fund 4); die H1 bleibt wörtlich. */
 export const TITEL = `${NAMEN} für Muslime`;
 export const META = `Scalable Capital, Trade Republic oder S Broker? Der Vergleich für Muslime: Zinsen, Halal ETFs, Order und Sparplan, dazu S Broker mit ${zahl(sbE)} Halal ETFs.`;
@@ -252,12 +283,27 @@ const hookSbVorn =
     : `Die meisten Halal ETFs hat S Broker mit ${zahl(sbE)}, unter den zwei Apps liegt Scalable Capital vorn.`;
 
 /**
- * Hook (V7, zusammen 50 bis 75 Wörter) in zwei kurzen Absätzen, am Handy je höchstens sechs Zeilen (N3): erst der Widerspruch und die Frage des Muslims,
- * dann die Antwort aus den Daten (keine Zinsen bei allen drei, S Broker vorn).
+ * Worin sich die drei unterscheiden (V2, Elias SEO102-02: „Most lovable vs. Comparison Focused … Und dann halt sagen, hey, das fokussiert darauf, aber für
+ * [Muslime] …“): je Anbieter ein Schwerpunkt, nur aus den Daten. Sagen die Daten es nicht, steht der Teil nicht da.
+ */
+const unterschiedSatz = (() => {
+  const teile = [
+    DATEN_AUSSAGEN.sbMeisteEtfs && DATEN_AUSSAGEN.sbOrderAmGuenstigsten ? "S Broker hat die größte Halal-Auswahl und die günstigste Order" : "",
+    DATEN_AUSSAGEN.scNurDeutscheBoersen ? "Scalable Capital nur deutsche Börsen" : "",
+    DATEN_AUSSAGEN.nurTrWoechentlich ? "Trade Republic als einzige einen Sparplan jede Woche" : "",
+  ].filter(Boolean);
+  return teile.length === 3 ? `Die drei unterscheiden sich vor allem hier: ${teile[0]}, ${teile[1]}, ${teile[2]}.` : "";
+})();
+
+/**
+ * Einstieg (V2, V4, Runde 4): erst der Widerspruch („Jeder vergleicht Kosten, aber als Muslime haben wir andere“) mit „Halal ETFs“ in einem Halbsatz erklärt,
+ * dann worin sich die drei unterscheiden und was für Muslime zuerst zählt, dann die Antwort aus den Daten (keine Zinsen bei allen drei, S Broker vorn).
+ * Am Handy je höchstens sechs Zeilen (N3).
  */
 const HOOK = [
-  "Ein Vergleich nach Gebühren hilft dir als Muslim wenig. Für dich zählt zuerst, ob dein Geld ohne Zinsen liegt und wo du deine Halal ETFs kaufst.",
-  `Ohne Zinsen geht es bei allen drei. ${hookSbVorn}`,
+  "Jeder vergleicht Kosten. Als Muslim brauchst du eine andere Frage: Liegt dein Geld ohne Zinsen, und kannst du dort deine Halal ETFs kaufen? Das sind islamisch geprüfte Fonds, die du an der Börse kaufst.",
+  ...(unterschiedSatz ? [`${unterschiedSatz} Ohne Zinsen geht es bei allen drei.`] : []),
+  hookSbVorn,
 ];
 
 /** Inhaltsverzeichnis wie bei Base44 (R5): alle H2 und die H3, so lang wie die Seite sie hat. */
@@ -270,7 +316,7 @@ const EINTRAEGE: InhaltEintrag[] = [
   { id: "merkmale", titel: "Im Vergleich" },
   { id: "zinsen", titel: "Zinsen aufs Guthaben", tief: true },
   { id: "halal-etfs", titel: "Halal ETFs", tief: true },
-  { id: "sukuk-gold", titel: "Sukuk und Gold", tief: true },
+  { id: "sukuk-gold", titel: "Islamische Anleihen und Gold", tief: true },
   { id: "sparplan", titel: "Sparplan", tief: true },
   { id: "preise", titel: "Was kosten sie?" },
   { id: "was-passt", titel: "Welches Depot passt?" },
@@ -282,15 +328,15 @@ const FRAGEN: Frage[] = [
   {
     frage: "Wer ist besser, Scalable Capital oder Trade Republic?",
     antwort: [
-      `Scalable Capital ist besser, wenn du viele Halal ETFs willst. Dort kaufst du ${scE.x} der ${scE.y} Halal ETFs und Fonds aus unserem Vergleich und alle ${scS.y} Sukuk, bei Trade Republic ${trE.x} und ${trS.x}.`,
-      `Trade Republic ist besser, wenn du jede Woche sparen willst. Die Kosten sind fast gleich, eine Order kostet ${orderEuro(sc)} gegen ${orderEuro(tr)}.`,
+      `Scalable Capital ist besser, wenn du mehr Halal ETFs willst. Dort kaufst du ${scE.x} der ${scE.y} Halal ETFs und Fonds aus unserem Vergleich, bei Trade Republic ${trE.x}.`,
+      `Wer jede Woche sparen will, findet das nur bei Trade Republic. Die Kosten sind fast gleich, eine Order kostet ${orderEuro(sc)} gegen ${orderEuro(tr)}. Vor beiden liegt in unserem Vergleich S Broker.`,
     ],
   },
   {
     frage: "Trade Republic oder Scalable für Anfänger?",
     antwort: [
-      `Beide passen für Anfänger, denn bei beiden startet der ETF-Sparplan mit ${sparrateAb(sc)} € und kostet nichts. Für den Einstieg zählt, was du kaufen willst.`,
-      `Willst du viele Halal ETFs, nimm Scalable Capital. Willst du jede Woche automatisch sparen, nimm Trade Republic. Beide Apps haben bei iOS ${appIos(sc)} von 5 Sternen.`,
+      `Beide passen für Anfänger, denn bei beiden kostet der ETF-Sparplan nichts. Für den Einstieg zählt, was du kaufen willst.`,
+      `Zwischen den zwei Apps entscheidet, was du kaufen willst: mehr Halal ETFs bei Scalable Capital, ein Sparplan jede Woche bei Trade Republic. Beide Apps haben bei iOS ${appIos(sc)} von 5 Sternen.`,
     ],
   },
   {
@@ -394,21 +440,27 @@ const PODEST_FOTO = {
 };
 export const TITELBILD_PODEST = [sc, tr, sb].sort((x, y) => platz(x) - platz(y)).map((a) => PODEST_FOTO[a.id]);
 
-/** Die drei Zeilen „Nimm …, wenn“ unter der Tabelle (D5): in der Reihenfolge der Plätze im Depot-Vergleich, nie von Hand; ehrlich zu Trade Republic. */
+/**
+ * Die drei Zeilen „Nimm …, wenn“ unter der Tabelle (D5, V3 Runde 4, Elias SEO102-02: „Nimm S-Broker, wenn du komplette Halalauswahl haben willst zu den günstigsten
+ * Konditionen. Scalable für eine moderne App oder so … Bei Trade Republic, wenn dir sechs ETFs reichen … Die anderen dürfen nicht den Leuten das Gefühl geben, dass sie
+ * besser sind als S-Broker“): in der Reihenfolge der Plätze im Depot-Vergleich, S Broker mit Auswahl und günstigster Order (V6, Kosten schon oben), Scalable und
+ * Trade Republic nur für den, der die App schon hat; kein „für Sparpläne“ als Grund, kein „alle Sukuk“ als Grund. Alle Zahlen aus den Daten.
+ */
 const NIMM_SAETZE: Record<string, ReactNode> = {
   [sb.id]: (
     <>
-      <strong>Nimm S Broker, wenn</strong> du {sbE.x} der {sbE.y} Halal ETFs in einem Depot willst, auch die vier HSBC Islamic ETFs.
+      <strong>Nimm S Broker, wenn</strong> du fast die komplette Halal-Auswahl ({zahl(sbE)} Halal ETFs und Fonds) zu den günstigsten Konditionen willst
+      {DATEN_AUSSAGEN.sbOrderAmGuenstigsten ? `: Die Order kostet ${orderEuro(sb)}, die günstigste der drei.` : "."}
     </>
   ),
   [sc.id]: (
     <>
-      <strong>Nimm Scalable Capital, wenn</strong> du für deinen Halal-ETF-Sparplan viel Auswahl und alle {scS.y} Sukuk willst.
+      <strong>Nimm Scalable Capital, wenn</strong> du die App schon hast und dir {scE.x} Halal ETFs reichen.
     </>
   ),
   [tr.id]: (
     <>
-      <strong>Nimm Trade Republic nur, wenn</strong> du die App schon hast oder jede Woche sparen willst und dir {trE.x} Halal ETFs reichen.
+      <strong>Nimm Trade Republic, wenn</strong> du die App schon hast und dir {trE.x} Halal ETFs reichen.
     </>
   ),
 };
@@ -430,12 +482,12 @@ const PASST_FAELLE: Record<string, { id: string; knoten: ReactNode }> = {
     knoten: (
       <>
         <p>
-          <strong>Du willst die meisten Halal ETFs in einem Depot:</strong>
+          <strong>Du willst die komplette Halal-Auswahl zu den günstigsten Konditionen:</strong>
         </p>
         <ul>
           <li>
             Dann nimm S Broker, {platz(sb) === 1 ? `bei uns Platz 1 von ${depotAnzahl}` : `bei uns Platz ${platz(sb)} von ${depotAnzahl}`}. Du kaufst dort {zahl(sbE)} Halal ETFs und
-            Fonds, auch die vier HSBC Islamic ETFs.
+            Fonds, auch die vier Halal ETFs von HSBC{DATEN_AUSSAGEN.sbOrderAmGuenstigsten ? `, und zahlst mit ${orderEuro(sb)} die günstigste Order der drei` : ""}.
           </li>
         </ul>
       </>
@@ -446,10 +498,13 @@ const PASST_FAELLE: Record<string, { id: string; knoten: ReactNode }> = {
     knoten: (
       <>
         <p>
-          <strong>Du willst Sukuk und Gold im selben Depot:</strong>
+          <strong>Du hast die App von Scalable Capital schon:</strong>
         </p>
         <ul>
-          <li>Dann nimm Scalable Capital. Dort bekommst du alle {scS.y} Sukuk und alle {scG.y} Gold- und Silber-ETCs neben deinen Halal ETFs.</li>
+          <li>
+            Dann bleib dabei. Du kaufst dort {zahl(scE)} Halal ETFs und Fonds, dazu islamische Anleihen (Sukuk), Gold und Silber
+            {DATEN_AUSSAGEN.scNurDeutscheBoersen ? ", aber nur an deutschen Börsen" : ""}.
+          </li>
         </ul>
       </>
     ),
@@ -462,7 +517,7 @@ const PASST_FAELLE: Record<string, { id: string; knoten: ReactNode }> = {
           <strong>Du hast die App von Trade Republic schon:</strong>
         </p>
         <ul>
-          <li>Dann lass die Zinsfunktion aus.</li>
+          <li>Reichen dir {trE.x} Halal ETFs, bleib dabei und lass die Zinsfunktion aus.</li>
           <li>
             Für die fehlenden Halal ETFs nimmst du ein zweites Depot dazu. Was dafür passt, steht unter{" "}
             <Base44Link href="/blog/trade-republic-alternative">{ANKER_BEITRAG["/blog/trade-republic-alternative"]}</Base44Link>.
@@ -496,9 +551,15 @@ const ScalableVsTradeRepublic = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={EINTRAEGE} />}
-      rechts={<Base44AufrufRechts titel={`Unsere Nr. 1 aus ${depotAnzahl} Depots`} knopfText="Vergleich öffnen" />}
+      rechts={<Base44AufrufRechts {...NR_EINS_KARTE} />}
       schluss={
-        <Base44Schluss titel="Alle Depots für Muslime vergleichen" knopfText="Alle Depots vergleichen" ziel={DEPOT_AUFRUF_ZIEL} />
+        <Base44Schluss
+          titel="Das Depot, mit dem du als Muslim dein Halal-Portfolio aufbaust"
+          knopfText={`Ich möchte halal anlegen mit ${NR_EINS.name}`}
+          ziel={NR_EINS.link!}
+          partner
+          nrEins={{ id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain }}
+        />
       }
       fuss={
         <p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>
@@ -519,10 +580,11 @@ const ScalableVsTradeRepublic = () => (
             spalten={["Scalable Capital", "Trade Republic", "S Broker"]}
             nrEinsSpalte={platz(sb) === 1 ? 2 : undefined}
             zeilen={[
+              { schluessel: "platz", merkmal: "Platz bei uns", werte: [platzVon70(sc), platzVon70(tr), platzVon70(sb)] },
               {
                 schluessel: "fuer",
                 merkmal: "Am besten für",
-                werte: [`viele Halal ETFs und alle ${scS.y} Sukuk`, "nur, wenn du die App schon hast", sbAmBestenFuer],
+                werte: ["die App, wenn du sie hast", "nur, wenn du die App hast", sbAmBestenFuer],
               },
               {
                 schluessel: "zinsen",
@@ -534,6 +596,7 @@ const ScalableVsTradeRepublic = () => (
                 ],
               },
               { schluessel: "etf", merkmal: "Halal ETFs und Fonds", werte: [zahlZelle(scE), zahlZelle(trE), zahlZelle(sbE)] },
+              { schluessel: "boerse", merkmal: "Börsen", werte: [boersenKurz(sc), boersenKurz(tr), boersenKurz(sb)] },
               { schluessel: "order", merkmal: "Order", werte: [orderEuro(sc), orderEuro(tr), orderEuro(sb)] },
               {
                 schluessel: "sparplan",
@@ -542,7 +605,7 @@ const ScalableVsTradeRepublic = () => (
               },
               {
                 schluessel: "sukuk-gold",
-                merkmal: "Sukuk, Gold-ETCs",
+                merkmal: "Islamische Anleihen, Gold",
                 werte: [`${zahlZelle(scS)}, ${zahlZelle(scG)}`, `${zahlZelle(trS)}, ${zahlZelle(trG)}`, `${zahlZelle(sbS)}, ${zahlZelle(sbG)}`],
               },
             ]}
@@ -552,6 +615,13 @@ const ScalableVsTradeRepublic = () => (
           {NIMM.map((n) => (
             <p key={n.id}>{n.satz}</p>
           ))}
+          {/* V6: Kosten schon im oberen Teil, aus den Daten (Depot, ETF-Sparplan und die drei Orders). */}
+          {DATEN_AUSSAGEN.alleDreiNull && (
+            <p>
+              Depot und ETF-Sparplan kosten bei allen drei 0&nbsp;€. Die Order kostet bei S Broker {orderEuro(sb)}, bei Scalable Capital {orderEuro(sc)} und bei Trade
+              Republic {orderEuro(tr)}.
+            </p>
+          )}
         </Fliesstext>
       </section>
 
@@ -564,24 +634,25 @@ const ScalableVsTradeRepublic = () => (
       <section>
         <H2 id="die-drei">Die drei im Überblick</H2>
 
-        <H3 id="scalable">Scalable Capital: viele Halal ETFs und alle Sukuk</H3>
+        <H3 id="scalable">Scalable Capital: viele Halal ETFs, nur deutsche Börsen</H3>
         <Base44Foto foto={foto("sc")} />
         <Fliesstext>
           <p>
-            Bei <Base44Link href={sc.link ?? "/vergleich/depot"} partner={!!sc.link}>Scalable Capital{sc.link ? "*" : ""}</Base44Link> kaufst du {scE.x} der {scE.y} Halal
-            ETFs und Fonds aus unserem Vergleich, dazu alle {scS.y} Sukuk und alle {scG.y} Gold- und Silber-ETCs. Ich nutze Scalable Capital selbst.
+            Bei <Base44Link href={sc.link ?? "/vergleich/depot"} partner={!!sc.link}>Scalable Capital{sc.link ? "*" : ""}</Base44Link> kaufst du {zahl(scE)} Halal ETFs und
+            Fonds aus unserem Vergleich, dazu {scS.x} islamische Anleihen (Sukuk), Gold und Silber. In unserem Depot-Vergleich liegt es auf Platz {platz(sc)} von {depotAnzahl}.
           </p>
-          <p>Ein Minus hat er: Du handelst nur an deutschen Börsen, für einen Halal-ETF-Sparplan spielt das aber kaum eine Rolle.</p>
+          {DATEN_AUSSAGEN.scNurDeutscheBoersen && (
+            <p>Ein Minus hat es: Du handelst nur an deutschen Börsen, darum ist die Auswahl an internationalen Anlagen kleiner.</p>
+          )}
         </Fliesstext>
 
         <H3 id="trade-republic">Trade Republic: der Sparplan jede Woche</H3>
         <Base44Foto foto={foto("tr")} />
         <Fliesstext>
           <p>
-            Bei {tr.link ? <Base44Link href={tr.link} partner>Trade Republic*</Base44Link> : "Trade Republic"} kaufst du {trE.x} der {trE.y} Halal ETFs und Fonds,{" "}
-            {trS.x} der {trS.y} Sukuk und alle {trG.y} Gold- und Silber-ETCs.
+            Bei {tr.link ? <Base44Link href={tr.link} partner>Trade Republic*</Base44Link> : "Trade Republic"} kaufst du {zahl(trE)} Halal ETFs und Fonds, {zahl(trS)}{" "}
+            islamischen Anleihen und alle {trG.y} Gold- und Silberprodukte. In unserem Depot-Vergleich liegt es auf Platz {platz(tr)} von {depotAnzahl}.
           </p>
-          <p>Ich habe auch ein Konto bei Trade Republic.</p>
         </Fliesstext>
 
         <H3 id="s-broker">S Broker: fast alle Halal ETFs</H3>
@@ -590,7 +661,7 @@ const ScalableVsTradeRepublic = () => (
           <p>
             <Base44Link href={sb.link ?? "/vergleich/depot"} partner={!!sb.link}>S Broker{sb.link ? "*" : ""}</Base44Link> ist der Sparkassen-Broker. In unserem Depot-Vergleich
             steht er auf Platz {platz(sb)} von {depotAnzahl}
-            {sbSieger ? ` und trägt dort die Auszeichnung „${AUSZEICHNUNG_PLATZ_EINS}“` : ""}. Ein eigenes Konto habe ich bei S Broker nicht.
+            {sbSieger ? ` und trägt dort die Auszeichnung „${AUSZEICHNUNG_PLATZ_EINS}“` : ""}.
           </p>
         </Fliesstext>
 
@@ -626,7 +697,7 @@ const ScalableVsTradeRepublic = () => (
             <strong>S Broker:</strong> {zinsSb}
           </p>
           <p>
-            <strong>Vorn: keiner, alle drei liegen gleich.</strong> {depotOhneZinsen} der {depotAnzahl} Depots in unserem Vergleich kannst du ohne Zinsen
+            <strong>Bei den Zinsen liegen alle drei gleich.</strong> {depotOhneZinsen} der {depotAnzahl} Depots in unserem Vergleich kannst du ohne Zinsen
             nutzen, die drei hier gehören dazu. Bei keinem bekommt dein Guthaben von selbst Zinsen.
           </p>
         </Fliesstext>
@@ -639,7 +710,7 @@ const ScalableVsTradeRepublic = () => (
               von den zwei Apps nur hier.
             </li>
             <li>
-              <strong>Trade Republic:</strong> {trE.x}, darunter der iShares MSCI World Islamic. Es fehlen die vier HSBC Islamic ETFs, Comgest Growth Europe
+              <strong>Trade Republic:</strong> {trE.x}, darunter der iShares MSCI World Islamic. Es fehlen die vier Halal ETFs von HSBC, Comgest Growth Europe
               und der Franklin Shariah Technology Fund.
             </li>
             <li>
@@ -652,9 +723,12 @@ const ScalableVsTradeRepublic = () => (
           </p>
         </Fliesstext>
 
-        <H3 id="sukuk-gold">Sukuk und Gold</H3>
+        <H3 id="sukuk-gold">Islamische Anleihen und Gold</H3>
         <Fliesstext>
-          <p>Sukuk sind islamische Anleihen. Den iShares USD Sukuk bekommst du bei allen drei.</p>
+          <p>
+            Sukuk sind islamische Anleihen. Den iShares USD Sukuk bekommst du bei allen drei. Für die Wahl des Depots zählen sie wenig, wichtiger sind Kosten,
+            Halal ETFs, Börse und Sparplan.
+          </p>
           <ul>
             <li>
               <strong>Scalable Capital:</strong> alle {scS.y}.
@@ -667,8 +741,7 @@ const ScalableVsTradeRepublic = () => (
             </li>
           </ul>
           <p>
-            Alle drei führen die {scG.y} Gold- und Silber-ETCs aus unserem Vergleich, du kaufst sie im selben Depot wie deinen ETF.{" "}
-            <strong>Vorn: Scalable Capital,</strong> als einziges der drei mit allen {scS.y} Sukuk.
+            Alle drei führen die {scG.y} Gold- und Silberprodukte aus unserem Vergleich, du kaufst sie im selben Depot wie deinen ETF.
           </p>
         </Fliesstext>
 
@@ -686,7 +759,7 @@ const ScalableVsTradeRepublic = () => (
             </li>
           </ul>
           <p>
-            <strong>Vorn: Trade Republic.</strong> Willst du jede Woche einen kleinen Betrag in deinen Halal ETF legen, kann das von den dreien nur diese App.
+            Jede Woche einen kleinen Betrag in deinen Halal ETF zu legen, geht nur bei Trade Republic. Der ETF-Sparplan kostet bei allen drei 0&nbsp;€.
           </p>
         </Fliesstext>
       </section>
@@ -750,8 +823,8 @@ const ScalableVsTradeRepublic = () => (
         <Fliesstext>
           <p>{fazitSbVorn}</p>
           <p>
-            Zwischen den zwei bekannten Apps liegt Scalable Capital für Muslime vorn, weil du dort mehr Halal ETFs und alle {scS.y} Sukuk kaufst. Trade Republic passt nur,
-            wenn du die App schon hast oder jede Woche sparen willst.
+            Zwischen den zwei bekannten Apps liegt Scalable Capital für Muslime vorn, weil du dort mehr Halal ETFs kaufst ({scE.x} statt {trE.x}). Trade Republic passt nur,
+            wenn du die App schon hast und dir die {trE.x} Halal ETFs reichen.
           </p>
           <p>
             Die anderen {ANDERE_DEPOTS} Depots findest du unter <Base44Link href="/vergleich/depot">{ANKER_DEPOT}</Base44Link>. Wie wir bewerten, steht in der{" "}
@@ -759,6 +832,9 @@ const ScalableVsTradeRepublic = () => (
           </p>
         </Fliesstext>
       </section>
+
+      {/* S2: Am Handy steht die Karte „Unsere Nr. 1“ hier im Text, am Laptop klebt sie rechts. */}
+      <Base44AufrufRechts {...NR_EINS_KARTE} imFluss />
 
       <PartnerHinweis />
 

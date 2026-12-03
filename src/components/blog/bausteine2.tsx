@@ -1379,6 +1379,7 @@ export const RuhigeTabelle = ({
   nrEinsSpalte,
   quelle,
   beschriftung,
+  kompakt = false,
 }: {
   merkmalTitel?: string;
   spalten: string[];
@@ -1389,6 +1390,11 @@ export const RuhigeTabelle = ({
   quelle?: ReactNode;
   /** Für Screenreader, worum es in der Tabelle geht. */
   beschriftung: string;
+  /**
+   * Viele Spalten, die am Laptop in die Textspalte passen sollen (Runde 4 Nacharbeit, M6/M7: Zellen nie abgeschnitten): ab md keine Mindestbreite von 136 px, Zellen
+   * umbrechen, Schrift 15 px. Am Handy bleibt es beim seitlichen Wischen mit dem Hinweis.
+   */
+  kompakt?: boolean;
 }) => {
   const rahmen = useRef<HTMLDivElement>(null);
   const [breiter, setBreiter] = useState(false);
@@ -1411,9 +1417,11 @@ export const RuhigeTabelle = ({
   // Bis zu drei Anbieter-Spalten passen am Handy (390 px) ganz ins Bild: Merkmal-Spalte 88 px, Zellen 14 px mit engem Innenrand. Bei mehr
   // Spalten gilt die Mindestbreite 120 px und die Tabelle wischt.
   const wenige = spalten.length <= 3;
-  const minZelle = wenige ? "min-w-[64px] md:min-w-[136px]" : "min-w-[120px] md:min-w-[136px]";
-  const minMerkmal = wenige ? "min-w-[88px] w-[88px] md:min-w-[136px]" : "min-w-[120px] md:min-w-[136px]";
-  const innen = "px-1.5 py-2.5 text-[14px] leading-[22px] md:px-3.5 md:py-3 md:text-[16px] md:leading-[26px]";
+  const minZelle = wenige ? "min-w-[64px] md:min-w-[136px]" : kompakt ? "min-w-[120px] md:min-w-[84px]" : "min-w-[120px] md:min-w-[136px]";
+  const minMerkmal = wenige ? "min-w-[88px] w-[88px] md:min-w-[136px]" : kompakt ? "min-w-[120px] md:min-w-[96px]" : "min-w-[120px] md:min-w-[136px]";
+  const innen = kompakt
+    ? "px-1.5 py-2.5 text-[14px] leading-[22px] md:px-2.5 md:py-3 md:text-[15px] md:leading-[24px]"
+    : "px-1.5 py-2.5 text-[14px] leading-[22px] md:px-3.5 md:py-3 md:text-[16px] md:leading-[26px]";
   const kopfZelle = cn(zelle, innen, "text-left align-bottom font-bold text-foreground");
   return (
     <figure data-vorlage="ruhige-tabelle" className="mb-12 mt-6 max-w-[760px]">
@@ -1421,7 +1429,7 @@ export const RuhigeTabelle = ({
         <table aria-label={beschriftung} className={cn("w-full border-collapse border", LINIE, TEXT_FARBE)}>
           <thead>
             <tr>
-              <th scope="col" className={cn(kopfZelle, KOPF_GRUND, "sticky left-0 z-10 md:w-[30%]", minMerkmal)}>
+              <th scope="col" className={cn(kopfZelle, KOPF_GRUND, "sticky left-0 z-10", kompakt ? "md:w-[20%]" : "md:w-[30%]", minMerkmal)}>
                 {merkmalTitel || <span className="sr-only">Merkmal</span>}
               </th>
               {spalten.map((s, i) => (

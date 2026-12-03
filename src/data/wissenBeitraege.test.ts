@@ -52,4 +52,15 @@ describe("Blog-Register", () => {
       }
     }
   });
+
+  // M8 (Runde 4 Nacharbeit): die Übersicht trägt die neuen Titel und Beschreibungen der drei Muster
+  it("die drei Muster der Runde 4 tragen in der Übersicht die neuen Titel: sieben Halal ETFs, S Broker statt Sukuk, Bankkonto statt Girokonto ohne KT Bank", () => {
+    const b = (slug: string) => wissenBeitraege.find((x) => x.slug === slug)!;
+    expect(b("halal-etfs").desc).toMatch(/sieben Halal ETFs/);
+    expect(b("halal-etfs").desc).not.toMatch(/\bacht\b/);
+    expect(b("scalable-capital-vs-trade-republic").name).toBe("Scalable Capital vs Trade Republic vs S Broker");
+    expect(b("scalable-capital-vs-trade-republic").desc).not.toMatch(/Sukuk/);
+    expect(b("bestes-bankkonto-fuer-muslime").desc).not.toMatch(/Girokonto|KT Bank/);
+    expect(b("bestes-bankkonto-fuer-muslime").desc).toMatch(/sieben Bankkonten/);
+  });
 });

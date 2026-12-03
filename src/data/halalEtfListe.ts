@@ -82,8 +82,11 @@ export const SPENDE_BELEG_ISHARES: SpendeBeleg = {
   belegDatei: "docs/blog/halal-etf-seo45-entwurf.txt.belege.md",
 };
 
-/** Die ETFs der Liste mit Beleg zur Spende des unreinen Anteils (heute die vier iShares-ETFs). */
-export const etfsMitSpendeBeleg = (): EtfEintrag[] => etfListe.filter((e) => e.spendeBeleg);
+/**
+ * Die ETFs der Liste mit Beleg zur Spende des unreinen Anteils (heute die vier iShares-ETFs). `liste` ist optional: Ein Beitrag, der nur einen Teil der Liste zeigt
+ * (/blog/halal-etf ohne den Sukuk-ETF, Runde 4 H4), übergibt seine Auswahl; die Daten selbst bleiben, wie sie sind.
+ */
+export const etfsMitSpendeBeleg = (liste: EtfEintrag[] = etfListe): EtfEintrag[] => liste.filter((e) => e.spendeBeleg);
 
 const PANEL_ISHARES =
   "Laut Verkaufsprospekt von iShares II plc hat dieser Fonds ein eigenes Gremium, das Shari'ah Equity Funds Panel mit Dr. Mohamed Elgari, Scheich Nizam Yaquby und Dr. Mohd Daud Bakar. Es hat eine Fatwa erteilt und soll jedes Jahr ein Zertifikat ausstellen.";
@@ -345,13 +348,13 @@ export const kaufbarBei = (isin: string) => [
   ...new Set((ANLAGEN_KAUFBAR[isin]?.kaufbar ?? []).map((k) => depotName(k.anbieter))),
 ];
 
-/** Wie viele ETFs der Liste ein Anbieter führt (Name wie in ANLAGEN_KAUFBAR). */
-export const etfsBei = (anbieter: string) => etfListe.filter((e) => kaufbarBei(e.isin).includes(anbieter)).length;
+/** Wie viele ETFs der Liste ein Anbieter führt (Name wie in ANLAGEN_KAUFBAR). `liste` ist optional (siehe `etfsMitSpendeBeleg`). */
+export const etfsBei = (anbieter: string, liste: EtfEintrag[] = etfListe) => liste.filter((e) => kaufbarBei(e.isin).includes(anbieter)).length;
 
-/** Alle Depots, bei denen für mindestens einen ETF der Liste nachgesehen wurde. */
-export const gepruefteDepots = () => {
+/** Alle Depots, bei denen für mindestens einen ETF der Liste nachgesehen wurde. `liste` ist optional (siehe `etfsMitSpendeBeleg`). */
+export const gepruefteDepots = (liste: EtfEintrag[] = etfListe) => {
   const alle = new Set<string>();
-  for (const e of etfListe) {
+  for (const e of liste) {
     const k = ANLAGEN_KAUFBAR[e.isin];
     k?.kaufbar.forEach((x) => alle.add(depotName(x.anbieter)));
     k?.nichtImAngebot.forEach((x) => alle.add(depotName(x)));

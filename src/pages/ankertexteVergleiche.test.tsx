@@ -25,7 +25,7 @@ describe("Ankertexte der Vergleichs-Links in den Beiträgen", () => {
   });
   afterAll(() => vi.unstubAllGlobals());
 
-  it("kein Beitrag nennt die alten Ankertexte (außer dem Schluss-Knopf in /blog/halal-etf)", () => {
+  it("kein Beitrag nennt die alten Ankertexte ", () => {
     expect(Object.keys(seiten).length).toBeGreaterThan(20);
     for (const [pfad, m] of Object.entries(seiten)) {
       const Seite = m.default;
@@ -44,9 +44,9 @@ describe("Ankertexte der Vergleichs-Links in den Beiträgen", () => {
       if (istBestenliste) {
         expect(container.querySelectorAll("article").length, `${pfad}: keine ETF-Einträge gefunden`).toBeGreaterThan(0);
       }
-      // Erlaubt ist in /blog/halal-etf ein Knopf mit dem alten Text: der Schluss-Aufruf („Zum Depot-Vergleich für Muslime“). Der Aufruf C3
-      // und die Karte links führen auf die Top-3-Seite. Sonst kein alter Ankertext.
-      const erlaubt = istBestenliste ? 1 : 0;
+      // Seit Runde 4 (Elias SEO102-02: „Start building … Go ahead“, der Schluss führt zur Nr. 1 statt in den ganzen Vergleich) trägt kein Beitrag mehr einen
+      // Knopf „Zum Depot-Vergleich für Muslime“: Kein alter Ankertext ist erlaubt.
+      const erlaubt = 0;
       expect(alte.length, `${pfad}: ${alte.join(" | ")}`).toBe(erlaubt);
       cleanup();
     }

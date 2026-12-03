@@ -4,7 +4,8 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import BestesBankkontoFuerMuslime, { META, TITEL, TITLE_TAG } from "./BestesBankkontoFuerMuslime";
 import { existsSync } from "fs";
 import path from "path";
-import { giroAnzahl, giroOhneZinsen, giroTop3 } from "@/data/giroRatgeber";
+import { giroAnzahl, giroOhneZinsen, giroReihe, giroTop3 } from "@/data/giroRatgeber";
+import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 
 /** Liegt das Foto wirklich im Ordner public? (D11: ein Foto greift nur, wenn die Datei da ist.) */
 const dateiDa = (src: string) => existsSync(path.resolve(__dirname, "../../../public", src.replace(/^\//, "")));
@@ -39,9 +40,13 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
 
   const NAMEN = ["KT Bank", "Norisbank", "BBBank", "Consorsbank", "Trade Republic", "DKB", "Revolut"];
 
-  it("B1 bis B3, R2, R10: Pfad „Blog / Titel“, Rubrik „Girokonto“, ein H1 „Bestes Bankkonto für Muslime 2026: …“, Title-Tag unter 60 Zeichen", () => {
+  it("B1, B2, A1: Pfad „Blog / Titel“, Rubrik „Bankkonto“, ein H1 „Bestes Bankkonto für Muslime 2026: …“, Title-Tag unter 60 Zeichen", () => {
     const c = zeige();
-    expect(TITEL).toBe("Bestes Bankkonto für Muslime 2026: KT Bank und 6 weitere im Überblick");
+    // B1 (Runde 4): „Bestes Bankkonto für Muslime 2026: der komplette Überblick“, die KT Bank steht nur im Text, nicht im Titel
+    expect(TITEL).toBe("Bestes Bankkonto für Muslime 2026: der komplette Überblick");
+    expect(TITEL).not.toMatch(/KT Bank/);
+    expect(TITLE_TAG).not.toMatch(/KT Bank/);
+    expect(META).not.toMatch(/Girokonto/);
     expect(TITLE_TAG.length).toBeLessThan(60);
     expect(TITEL.startsWith(TITLE_TAG)).toBe(true);
     expect(META.length).toBeLessThanOrEqual(160);
@@ -52,7 +57,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     const pfad = c.querySelector('nav[aria-label="Brotkrumen"]')!;
     expect(pfad.querySelector('a[href="/blog"]')!.textContent).toBe("Blog");
     expect(pfad.textContent).toBe(`Blog / ${TITEL}`);
-    expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Girokonto");
+    expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Bankkonto");
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 03\.12\.2026/);
   });
 
@@ -62,7 +67,8 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
       const t = absatz.textContent ?? "";
       if (!/islamisch(?:e|en|er) Bank/.test(t)) continue;
       // Wo „islamische Bank“ steht, geht es um die KT Bank, nie um eines der sechs anderen Konten (die Zeile der KT Bank selbst ausgenommen).
-      const andere = t.replace(/^KT Bank:/, "");
+      // Der Satz „… liegt bei uns die Norisbank vorn. Wer sein Geld zusätzlich bei einer islamischen Bank haben will, nimmt die KT Bank dazu“ nennt die Norisbank nur als Hauptkonto, nicht als islamische Bank.
+      const andere = t.replace(/^KT Bank:/, "").replace(/bei uns liegt die Norisbank vorn\. /, "");
       expect(andere, t).not.toMatch(/Norisbank|BBBank|Consorsbank|Trade Republic|DKB|Revolut/);
     }
     expect(c.querySelector("article#norisbank")!.textContent).not.toMatch(/islamisch/i);
@@ -78,7 +84,25 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(h3).toEqual(NAMEN.map((n, i) => `${String(i + 1).padStart(2, "0")}. ${n}`));
     const kurz = [...c.querySelectorAll('ul[data-liste="kurz-ueberblick"] li a')].map((a) => a.textContent);
     expect(kurz).toEqual(NAMEN.map((n) => `${n}:`));
-    expect(c.textContent).not.toMatch(/Platz 39|39 von|40 von/);
+    // B4 (Runde 4, Elias SEO102-02): Je Konto „liegt in unserem Vergleich auf Platz N“ aus giroReihe, die Norisbank auf Platz 1, die KT Bank mit ihrem Platz
+    const ids: Record<string, string> = { "kt-bank": "kt-bank-girokonto", norisbank: "norisbank-top-girokonto", bbbank: "bbbank-bettersmart", consorsbank: "consorsbank-girokonto", "trade-republic": "trade-republic-girokonto", dkb: "dkb-girokonto", revolut: "revolut-standard" };
+    for (const [artikel, datenId] of Object.entries(ids)) {
+      const platz = giroReihe.findIndex((a) => a.id === datenId) + 1;
+      expect(platz, artikel).toBeGreaterThan(0);
+      expect((c.querySelector(`article#${artikel}`)!.textContent ?? "").replace(/\u00a0/g, " "), artikel).toContain(`liegt in unserem Vergleich auf Platz ${platz} von ${giroAnzahl}`);
+    }
+    expect(giroReihe[0].id).toBe("norisbank-top-girokonto");
+    expect(c.querySelector("article#norisbank")!.textContent).toContain(`Norisbank* liegt in unserem Vergleich auf Platz 1 von ${giroAnzahl} und ist damit unsere Nr. 1.`);
+    // KT Bank: Platz und direkt die Minuspunkte, nur aus den Daten
+    const ktDaten = girokontoAnzeige.find((a) => a.id === "kt-bank-girokonto")!.werte;
+    expect(ktDaten.applePay).toBe(false);
+    expect(ktDaten.bargeldEinzahlen).toBe("nicht möglich");
+    const ktText = (c.querySelector("article#kt-bank")!.textContent ?? "").replace(/\u00a0/g, " ");
+    expect(ktText).toMatch(/liegt in unserem Vergleich auf Platz 40 von 57\. Das Bankkonto kostet 0 €/);
+    expect(ktText).toContain("Minus: kein Apple Pay, Bargeld einzahlen geht nicht, die App hat bei Android nur 2,7 von 5 Sternen. Darum taugt sie für viele nicht als Hauptkonto, wohl aber als Zweitkonto.");
+    // die Kurzliste trägt den Platz hinter jedem Namen
+    const kurzListe = [...c.querySelectorAll('ul[data-liste="kurz-ueberblick"] li')].map((li) => li.textContent ?? "");
+    NAMEN.forEach((n, i) => expect(kurzListe[i].startsWith(`${n}: Platz ${giroReihe.findIndex((a) => a.id === ids[["kt-bank", "norisbank", "bbbank", "consorsbank", "trade-republic", "dkb", "revolut"][i]]) + 1}, `), kurzListe[i]).toBe(true));
   });
 
   it("B14, R8, R10, D11: ein Foto je Eintrag mit eigener Datei, ohne Unterzeile, Consorsbank nur, wenn die Datei liegt, Trade Republic mit Elias' Foto aus dem Versus, Norisbank ohne Zins-Werbung", () => {
@@ -111,16 +135,18 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
       const punkte = a.querySelectorAll("ul li").length;
       // R9: höchstens zwei kurze Absätze, drei Punkte
       expect(punkte).toBe(3);
-      expect(a.querySelectorAll(":scope > div:first-of-type > p").length).toBeLessThanOrEqual(5);
+      expect(a.querySelectorAll(":scope > div:first-of-type > p").length).toBeLessThanOrEqual(6);
       expect(t).not.toMatch(/halal|haram|scharia|shariah/i);
     }
     expect(c.querySelector("table")!.textContent).not.toMatch(/halal|haram/i);
   });
 
-  it("B8, R6, D6, D9, D7: erste Zeile fett mit Link, vier blaue Aufrufe mit wechselnden Titeln und Knöpfen, Ziele Girokonto-Vergleich und Check Bankkonto, kein „Werbung“, Google-Kasten oben", () => {
+  it("B2, B8, R6, A2, A4, D9, D7: erste Zeile „Top 3 Bankkonten“ bleibt, drei blaue Aufrufe mit wechselnden Titeln und Knöpfen, Karte rechts und Schluss führen zur Nr. 1 (Norisbank), kein „Werbung“, Google-Kasten oben", () => {
     const c = zeige();
     const erste = c.querySelector('[data-vorlage="beitragstext"] p')!;
     expect(erste.querySelector("strong")).toBeTruthy();
+    // B2: der frühe Aufruf passt hier (gleiches Thema) und bleibt, mit dem Wort „Bankkonten“
+    expect(erste.querySelector("strong")!.textContent).toBe("Willst du gleich die Top 3 Bankkonten für Muslime sehen? Zu den Top 3 →");
     expect(erste.querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Zu den Top 3 →");
     expect(erste.querySelector('[data-etikett="werbung"]')).toBeNull();
     const bloecke = [...c.querySelectorAll('[data-vorlage="beitragstext"] [data-vorlage="aufruf-block"]')];
@@ -129,7 +155,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(bloecke[0].querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Zeig mir den Vergleich");
     expect(bloecke[1].textContent).toContain("Noch unsicher, welches Konto passt?");
     expect(bloecke[2].textContent).toContain("Welches Konto liegt im Vergleich vorn?");
-    expect(bloecke[2].textContent).toContain(`${giroOhneZinsen} der ${giroAnzahl} Girokonten kannst du ohne Zinsen nutzen. Im Vergleich siehst du, was den Unterschied macht.`);
+    expect(bloecke[2].textContent).toContain(`${giroOhneZinsen} der ${giroAnzahl} Bankkonten kannst du ohne Zinsen nutzen. Im Vergleich siehst du, was den Unterschied macht.`);
     expect(bloecke[2].querySelector("a")!.textContent).toBe("Unterschiede ansehen");
     expect(bloecke[1].querySelector('a[href="/check?art=konto"]')!.textContent).toMatch(/Finde dein Match/);
     expect(bloecke[2].querySelector('a[href="/vergleich/girokonto"]')).toBeTruthy();
@@ -143,15 +169,36 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(google.length).toBe(1);
     expect(google[0].compareDocumentPosition(bloecke[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     // D9: kein Knopftext doppelt
-    const knoepfe = [...bloecke, c.querySelector('[data-vorlage="aufruf-rechts"]')!, c.querySelector('[data-vorlage="schluss-aufruf"]')!].map((w) => w.querySelector("a")!.textContent);
+    const knoepfe = [...bloecke, c.querySelector('[data-vorlage="aufruf-rechts"]:not([data-im-fluss])')!, c.querySelector('[data-vorlage="schluss-aufruf"]')!].map((w) => w.querySelector("a")!.textContent);
     expect(new Set(knoepfe).size).toBe(knoepfe.length);
-    expect(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent).toContain(`Alle ${giroAnzahl} Konten im Vergleich`);
+    // S2 (Nacharbeit): die Karte nennt die Nr. 1 beim Namen, Platz aus den Daten, nur ihr Logo; dieselbe Karte steht am Handy im Text
+    const karte = c.querySelector('[data-vorlage="aufruf-rechts"]:not([data-im-fluss])')!;
+    expect(karte.textContent).toContain(`Unsere Nr.\u00a01: ${giroReihe[0].name}`);
+    expect(karte.textContent).toContain(`Platz 1 von ${giroAnzahl} Konten`);
+    expect(karte.querySelectorAll("ol li").length).toBe(1);
+    const imFluss = c.querySelector('[data-vorlage="aufruf-rechts"][data-im-fluss]')!;
+    expect(imFluss.className).toContain("xl:hidden");
+    expect(imFluss.closest('[data-vorlage="beitragstext"]')).not.toBeNull();
+    expect(imFluss.querySelector("a")!.getAttribute("href")).toBe(giroReihe[0].link);
     // der gelbe Block C3 mit dunklem Rand ist weg
     expect(c.querySelector('[data-variante="c3"]')).toBeNull();
     // Aufruf rechts und Schluss
-    expect(c.querySelector('[data-vorlage="aufruf-rechts"] a[href="/vergleich/girokonto"]')).toBeTruthy();
+    // A4: direkt zur Nr. 1 des Vergleichs (Norisbank, Partnerlink aus den Daten, Sternchen, rel sponsored), der Schluss nicht in den ganzen Vergleich
+    const nr1 = giroReihe[0].link!;
+    expect(nr1).toBe("/out/norisbank");
+    const rechts = c.querySelector('[data-vorlage="aufruf-rechts"]:not([data-im-fluss]) a')!;
+    expect(rechts.getAttribute("href")).toBe(nr1);
+    expect(rechts.getAttribute("rel")).toContain("sponsored");
+    expect(rechts.textContent).toBe("Entdecke unsere Nr.\u00a01*");
     const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
-    expect(schluss.querySelector('a[href="/vergleich/girokonto"]')).toBeTruthy();
+    expect(schluss.querySelector("a")!.getAttribute("href")).toBe(nr1);
+    expect(schluss.querySelector("a")!.getAttribute("rel")).toContain("sponsored");
+    // S2: der Name der Nr. 1 steht am Knopf und in der Zeile „Unsere Nr. 1: Norisbank“; M2: kein Urteil „Das beste Bankkonto“, sondern „unsere Nr. 1 im Vergleich“
+    expect(schluss.querySelector("a")!.textContent).toBe(`Ich möchte ein Konto ohne Zinsen bei der ${giroReihe[0].name}*`);
+    expect(schluss.querySelector("[data-nr-eins-zeile]")!.textContent).toBe(`Unsere Nr.\u00a01: ${giroReihe[0].name}`);
+    expect(schluss.textContent).toContain("Ein Bankkonto für Muslime, ohne Zinsen und ohne Dispo");
+    expect(schluss.textContent).not.toMatch(/Das beste Bankkonto/);
+    expect(c.textContent).not.toMatch(/Das beste Bankkonto/);
   });
 
   it("B10, B11, B16, B21, B22: Abschnitte wie Base44, Fragen offen, kein Autorkasten", () => {
@@ -165,7 +212,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
       "Welches Konto passt zu dir?",
       "Was ein gutes Konto für Muslime ausmacht",
       "Was ist eine islamische Bank?",
-      "Häufige Fragen zur islamischen Bank",
+      "Häufige Fragen zum Bankkonto für Muslime",
     ]);
     expect(c.querySelector("#das-wichtigste")).toBeNull();
     expect(c.querySelector('[data-vorlage="autor-kasten"], [data-vorlage="autorkasten"]')).toBeNull();
@@ -194,11 +241,17 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     const c = zeige();
     const erwartet = giroTop3.map((a) => a.name);
     expect(erwartet.length).toBe(3);
-    for (const stelle of ['[data-vorlage="aufruf-block"]', '[data-vorlage="aufruf-rechts"]', '[data-vorlage="schluss-aufruf"]']) {
+    for (const stelle of ['[data-vorlage="aufruf-block"]']) {
       const namen = [...c.querySelectorAll(`${stelle} ol img, ${stelle} ol [title]`)].map((x) => x.getAttribute("alt") ?? x.getAttribute("title") ?? "");
       const text = namen.join(" | ");
       for (const n of erwartet) expect(text, `${stelle}: ${n}`).toContain(n);
       expect(text).not.toMatch(/flatex|Smartbroker|Traders Place|S Broker/);
+    }
+    // S2: Karte rechts und Schluss zeigen nur die Nr. 1 des Girokonto-Vergleichs
+    for (const stelle of ['[data-vorlage="aufruf-rechts"]', '[data-vorlage="schluss-aufruf"]']) {
+      const namen = [...c.querySelectorAll(`${stelle} ol img, ${stelle} ol [title]`)].map((x) => x.getAttribute("alt") ?? x.getAttribute("title") ?? "");
+      expect(namen.join(" | "), stelle).toContain(giroReihe[0].name);
+      expect(namen.join(" | "), stelle).not.toMatch(/flatex|Smartbroker|Traders Place|S Broker|BBBank|Consorsbank/);
     }
   });
 
@@ -211,7 +264,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     for (const a of text.querySelectorAll('a[href="/vergleich/girokonto"]')) {
       if (a.closest('[data-vorlage="aufruf-block"]')) continue;
-      expect(["Zu den Top 3 →", "Halal-Girokonten im Vergleich"]).toContain(a.textContent);
+      expect(["Zu den Top 3 →", "Die besten Bankkonten für Muslime im Vergleich"]).toContain(a.textContent);
     }
     for (const a of text.querySelectorAll('a[href="/vergleich/depot"]')) expect(a.textContent).toBe("Die besten Halal-Depots im Vergleich");
     expect(text.querySelector('[data-etikett="werbung"]')).toBeNull();
@@ -237,7 +290,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     const kt = (c.querySelector("article#kt-bank")!.textContent ?? "").replace(/\u00a0/g, " ");
     expect(kt).not.toMatch(/Euronet|weltweit/);
     expect(kt).toContain("3 kostenlose Abhebungen im Monat, im Euro-Raum 0 €, in Fremdwährung 3 € plus 1,5 %");
-    expect(kt).toContain("hat aber keinen Apple Pay, und Geld kommt nur per Überweisung aufs Konto. Die App hat bei Android 2,7 von 5 Sternen. Darum ist sie für die meisten ein Zweitkonto.");
+    expect(kt).toContain("Minus: kein Apple Pay, Bargeld einzahlen geht nicht, die App hat bei Android nur 2,7 von 5 Sternen.");
     expect(c.textContent).not.toMatch(/2\.500/);
     expect(c.querySelector("article h3")!.textContent).toBe("01. KT Bank");
     const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')].flatMap((sk) => {
@@ -265,7 +318,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     const c = zeige();
     const tabelle = c.querySelector("table")!.closest("figure")!;
     expect(tabelle.textContent).toContain("Kontoführung¹");
-    expect(tabelle.textContent).toContain("¹ Kontoführung im Monat.");
+    expect(tabelle.textContent).toContain("¹ Preise im Monat.");
     expect(tabelle.textContent).not.toContain("*");
   });
   // O1: kein Absatz und kein Listenpunkt ist am Handy (390 px, Text 358 px breit, rund 40 Zeichen je Zeile) länger als sechs Zeilen, grob 240 Zeichen.
@@ -305,5 +358,66 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     const match = c.querySelector('[data-vorlage="aufruf-block"][data-form="match"]')!;
     expect(match.textContent).toContain("Noch unsicher, welches Konto passt?");
     expect(ueberschriften.has("Welches Konto passt zu dir?")).toBe(true);
+  });
+
+  // B2 (Runde 4, Elias SEO102-02: „Sag erstmal Bankkonten … Überall das gleiche benutzen … Wenn du schon Bankkonto-Titel benutzt, dann benutzt Bankkonto unten“)
+  it("B2: im ganzen Beitrag, in Titel, Meta, Bildbeschreibungen und Schema steht Bankkonto, nie Girokonto", () => {
+    const c = zeige();
+    expect(c.textContent ?? "").not.toMatch(/Girokont/i);
+    expect(document.title).not.toMatch(/Girokont/i);
+    expect(META).not.toMatch(/Girokont/i);
+    for (const img of c.querySelectorAll("img")) expect(img.getAttribute("alt") ?? "").not.toMatch(/Girokont/i);
+    const knoten = JSON.stringify([...document.head.querySelectorAll('script[type="application/ld+json"]')].map((sk) => sk.textContent));
+    expect(knoten).not.toMatch(/Girokont/i);
+    expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Bankkonto");
+  });
+
+  // B3 (Runde 4, Elias SEO102-02: „Warum sind da nur 2 Vergleiche? … die man einfach dann auf dem Handy swipen kann“)
+  it("B3: die Vergleichstabelle hat fünf Merkmale (Kontoführung mit Bedingung, Karte, Bargeld abheben, Bargeld einzahlen, Apple Pay), Zellen aus den Daten, wischbar", () => {
+    const c = zeige();
+    const tabelle = c.querySelector("#vergleichstabelle")!.nextElementSibling!.querySelector("table")!;
+    const kopf = [...tabelle.querySelectorAll("thead th")].map((th) => th.textContent ?? "");
+    expect(kopf.slice(1)).toEqual(["Kontoführung¹", "Karte¹", "Bargeld abheben", "Bargeld einzahlen", "Apple Pay, Google Pay"]);
+    expect(kopf.length - 1).toBeGreaterThan(2);
+    const wrapper = tabelle.closest("figure")!.querySelector("div")!;
+    expect(wrapper.className).toContain("overflow-x-auto");
+    const zeilen = [...tabelle.querySelectorAll("tbody tr")].map((r) => [...r.querySelectorAll("td")].map((td) => (td.textContent ?? "").replace(/\u00a0/g, " ")));
+    const ids = ["kt-bank-girokonto", "norisbank-top-girokonto", "bbbank-bettersmart", "consorsbank-girokonto", "trade-republic-girokonto", "dkb-girokonto", "revolut-standard"];
+    ids.forEach((id, i) => {
+      const w = girokontoAnzeige.find((a) => a.id === id)!.werte;
+      const z = zeilen[i];
+      expect(z.length).toBe(5);
+      // Apple Pay aus dem Datenfeld
+      expect(z[4], id).toBe(w.applePay === true ? "ja" : "nein");
+      // „nicht möglich“ beim Bargeld einzahlen steht nur, wo die Daten es sagen
+      expect(z[3].startsWith("nicht möglich"), id).toBe(w.bargeldEinzahlen === "nicht möglich");
+      // Kontoführung beginnt mit dem Preis der Daten
+      expect(z[0].startsWith("0 €"), id).toBe(String(w.kontofuehrung).startsWith("0"));
+      // Karte: Preis der Debitkarte aus den Daten
+      expect(z[1], id).toContain(String(w.debitkarte).split(", ")[1].replace(/\s?€/, " €"));
+    });
+    expect(zeilen[0][1]).toBe("Mastercard 2,50 €");
+    expect(zeilen[1][0]).toBe("0 € ab 500 € Geldeingang");
+    expect(zeilen[6][2]).toBe("5 im Monat, bis 200 €");
+    expect(zeilen[1][2]).toBe("unbegrenzt");
+  });
+
+  // A5 (Runde 4): unsere Nr. 1 leise vorn halten, die Norisbank steht vorn in „Welches Konto passt zu dir?“ und trägt den Partnerlink mit Sternchen im Eintrag
+  it("A5: die Norisbank als Nr. 1 im Eintrag mit Partnerlink und Sternchen und in „Welches Konto passt“ als die Vorn-Liegende", () => {
+    const c = zeige();
+    const link = c.querySelector('article#norisbank a[rel~="sponsored"]')!;
+    expect(link.getAttribute("href")).toBe("/out/norisbank");
+    expect(link.textContent).toBe("Norisbank*");
+    expect(c.querySelector("h2#welches-konto-passt")!.closest("section")!.textContent).toContain("bei uns liegt die Norisbank vorn");
+  });
+
+  // M6 (Nacharbeit): am Laptop nichts abgeschnitten (kompakte Tabelle ohne 136-px-Mindestbreite ab md), am Handy wischbar
+  it("M6: die Vergleichstabelle ist kompakt (passt am Laptop in die Textspalte) und am Handy wischbar", () => {
+    const c = zeige();
+    const t = c.querySelector("#vergleichstabelle")!.nextElementSibling!;
+    expect(t.querySelector("td")!.className).toContain("md:min-w-[84px]");
+    expect(t.querySelector("td")!.className).not.toContain("md:min-w-[136px]");
+    expect(t.querySelector("td")!.className).toContain("min-w-[120px]");
+    expect(t.querySelector("div")!.className).toContain("overflow-x-auto");
   });
 });
