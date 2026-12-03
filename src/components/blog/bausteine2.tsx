@@ -1749,7 +1749,7 @@ const GoogleG = ({ className = "h-6 w-6" }: { className?: string }) => (
  * blauen Aufruf zu konkurrieren (Elias SEO99-11: „das mit Google auch deutlich weiter oben“). Empfohlen: direkt nach „Das Wichtigste“
  * oder nach dem ersten Absatz. Am Handy bricht „Hinzufügen“ unter den Text.
  */
-export const GoogleKastenRuhig = () => (
+export const GoogleKastenRuhig = ({ className }: { className?: string } = {}) => (
   <a
     href={GOOGLE_QUELLE}
     target="_blank"
@@ -1759,6 +1759,7 @@ export const GoogleKastenRuhig = () => (
       "group mb-6 mt-6 flex max-w-[760px] flex-wrap items-center gap-x-3.5 gap-y-1 rounded-[10px] border px-4 py-3 transition-colors hover:border-foreground/40 md:flex-nowrap md:px-5",
       LINIE,
       KARTE,
+      className,
     )}
   >
     <GoogleG className="h-6 w-6" />

@@ -160,7 +160,8 @@ export const SiteHeader = () => {
           Zeile, Abstand 10 px). Farbe (VG23-02, Elias 03.12.2026: „dass das Lila durch das Creme ersetzt wird … ein bisschen
           unauffälliger“): der warme Kasten des Blogs (--blog-kasten, war das kräftige Violett --violet) mit dunkler Schrift,
           die Pille „Neu“ Gold mit dunkler Schrift, der Pfeil dunkel; der Kopf darunter ist Signalblau, so hebt sich die Leiste ab. Sie scrollt mit weg. Auf /guide selbst entfällt sie.
-          Sie ersetzt die lila Halal-Anlagen-Leiste der Startseite (RN19-04); die Datenbank bleibt im Menü. */}
+          Sie ersetzt die lila Halal-Anlagen-Leiste der Startseite (RN19-04); die Datenbank bleibt im Menü.
+          VG24-05 (Elias: „das Gelb sehr, sehr leicht, wie bei Finanzfluss … ein weicher Hintergrund“): Grund --leiste-gelb, sehr helles Gelb statt Creme. */}
       {/* SEO85 (Elias SEO84-03: „mein Halal Starter Guide ist da kostenlos holen, macht in den Blogs keinen Sinn, weil es zu viel
           Ablenkung ist“): auf den Beiträgen entfällt die Leiste. */}
       {/* SEO92 (Elias 30.11.2026 auf „Soll die Leiste auf den Vergleichsseiten bleiben?“: „Er soll nicht da bleiben. Bei Finanzfluss
@@ -168,7 +169,7 @@ export const SiteHeader = () => {
       {pathname !== "/guide" && !beitragsKopf && !VERGLEICH_PFAD.test(pathname) && (
         <Link
           to="/guide"
-          className="flex items-center justify-center gap-2.5 border-b border-[hsl(var(--blog-linie))] bg-[hsl(var(--blog-kasten))] px-4 py-3 text-center text-[14px] leading-snug text-foreground transition-[filter] hover:brightness-[.97] md:py-[21px] md:text-[18px]"
+          className="flex items-center justify-center gap-2.5 border-b border-[hsl(var(--leiste-gelb-linie))] bg-[hsl(var(--leiste-gelb))] px-4 py-3 text-center text-[14px] leading-snug text-foreground transition-[filter] hover:brightness-[.97] md:py-[21px] md:text-[18px]"
         >
           <span className="shrink-0 rounded-full bg-spark px-2.5 py-[3px] text-[13px] font-extrabold uppercase leading-none text-spark-foreground">
             Neu

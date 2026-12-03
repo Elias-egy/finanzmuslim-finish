@@ -645,7 +645,7 @@ const AnlageDetail = () => {
           <Link to="/halal-anlagen" className="font-semibold text-primary hover:underline">
             Zurück zu allen Halal-Anlagen
           </Link>
-          <Link to="/vorlagen/halal-anlagen" className="text-primary hover:underline">
+          <Link to="/vorlagen/halal-anlagen/voll-3tz9" className="text-primary hover:underline">
             Die Liste als PDF
           </Link>
         </div>

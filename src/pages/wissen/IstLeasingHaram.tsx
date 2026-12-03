@@ -7,7 +7,6 @@ import eliasPortrait from "@/assets/elias-autor.webp";
 import { kursStand } from "@/lib/kurse";
 import { PLATZ1, polster, zahlAus } from "@/lib/polster";
 import { etfListe, etfsBei } from "@/data/halalEtfListe";
-import { ANZAHL_ANBIETER } from "@/data/autoAboCheckAusschnitt";
 import {
   AnbieterKasten,
   AutorAufruf,
@@ -254,7 +253,6 @@ const FRAGEN: { frage: string; antwort: string }[] = [
 ];
 
 const PASST_DAZU: { to: string; name: string; text: string }[] = [
-  { to: "/vorlagen/auto-abo-check", name: "Auto-Abo-Check", text: `Was ${ANZAHL_ANBIETER} Abo-Anbieter zu Haftung und Verzug schreiben.` },
   { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "Wann ein Ratenkauf beim Händler geht." },
   { to: "/blog/auto-kaufen-ohne-zinsen-halal", name: "Auto kaufen ohne Zinsen", text: "Alle Wege zum eigenen Auto." },
   { to: "/blog/sind-versicherungen-haram", name: "Sind Versicherungen haram?", text: "Warum die Vollkasko nie ein Notfall ist." },

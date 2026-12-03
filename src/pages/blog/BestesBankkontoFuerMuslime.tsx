@@ -14,7 +14,7 @@ import {
   Base44SatzAufruf,
   Base44Schluss,
   Base44Seite,
-  Base44Titelbild,
+  Base44TitelbildLogos,
   PartnerHinweis,
   SELBSTTEST_TEXT,
   type EintragFoto,
@@ -118,8 +118,10 @@ const ANDERE = KONTEN.length - 1;
 /**
  * Titel (B1, Elias SEO102-02: „Dieses KT-Bank und 6 weiteren Überblick macht keinen Sinn. Dann lieber Bestes Bankkonto für Muslime. 2026. Der komplette Überblick … Du baust
  * dein KT-Bank in den Text ein“; A1: höchstens drei Zeilen): Hauptwort vorn, Doppelpunkt, die KT Bank steht nur im Text. Title-Tag unter 60 Zeichen, gleich der H1.
+ * Durchgang 2 (R5, Elias VG24-05: „Ein Bankkonto für Muslime ohne Zinsen, ohne Dispo … ein bisschen mehr zeigen, wie krass das ist“): der Zusatz heißt „ohne Zinsen,
+ * ohne Dispo“ (am Handy zwei Zeilen); die Zahl der geprüften Konten und die Top 3 stehen im Titelbild.
  */
-export const TITEL = "Bestes Bankkonto für Muslime 2026: der komplette Überblick";
+export const TITEL = "Bestes Bankkonto für Muslime 2026: ohne Zinsen, ohne Dispo";
 export const TITLE_TAG = TITEL;
 export const META = `Bestes Bankkonto für Muslime: ${KONTEN.length} Bankkonten, die du ohne Zinsen und ohne Dispo nutzen kannst. Kosten, Karte und Bargeld im ganzen Überblick.`;
 const VEROEFFENTLICHT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
@@ -464,7 +466,15 @@ const BestesBankkontoFuerMuslime = () => {
           <Base44Kopf
             titel={TITEL}
             rubrik="Bankkonto"
-            bild={<Base44Titelbild alt="Titelbild zum Thema Bankkonto für Muslime" />}
+            bild={
+              // Durchgang 2 (R5): wie beim Halal ETF blau mit großer Zahl, hier die Zahl der Konten im Vergleich (giroAnzahl) und die Top 3, Norisbank vorn (giroTop3).
+              <Base44TitelbildLogos
+                zahl={giroAnzahl}
+                bezeichnung="Bankkonten"
+                anbieter={GIRO_LOGOS}
+                alt={`${giroAnzahl} Bankkonten im Vergleich, vorn ${GIRO_LOGOS.map((l) => l.name).join(", ")}, finanzmuslim`}
+              />
+            }
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}
             url={URL_VOLL}
@@ -476,6 +486,9 @@ const BestesBankkontoFuerMuslime = () => {
         schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
         fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
       >
+        {/* Durchgang 2 (R3, Elias VG24-05: „bevorzugte Quellen hinzufügen ganz oben“): die Google-Quelle ist das erste Element im Text, in allen drei Beiträgen. */}
+        <GoogleKastenRuhig className="mt-0" />
+
         <Fliesstext>
           <p>
             <strong>
@@ -490,18 +503,7 @@ const BestesBankkontoFuerMuslime = () => {
           <p>Hier steht sie als Erste, danach folgen die sechs Konten, die in unserem Vergleich vorn liegen. Alle sieben kannst du ohne Zinsen nutzen.</p>
         </Fliesstext>
 
-        {/* D7: die Google-Quelle weit oben, nach dem ersten Abschnitt und vor dem ersten blauen Aufruf, am Handy volle Textbreite. */}
-        <GoogleKastenRuhig />
-
-        {/* Aufruf 1 (D9): früh, Neugier statt Anpreisen, die Zahl der Konten aus den Daten; Ziel ist der Girokonto-Vergleich. */}
-        <Base44Aufruf
-          form="top3"
-          titel={`Die besten 3 Konten für Muslime aus ${giroAnzahl}`}
-          knopfText="Zeig mir den Vergleich"
-          ziel={GIRO}
-          logos={GIRO_LOGOS}
-          stelle="text-frueh"
-        />
+        {/* Durchgang 2 (R3, Elias VG24-05: „der erste Call to Action ist ein bisschen zu früh“): nach dem Einstieg kein Block; vorn steht nur die fette erste Zeile wie bei Base44. */}
 
         <section>
           <H2 id={H.verglichen.id}>{H.verglichen.text}</H2>
@@ -561,7 +563,7 @@ const BestesBankkontoFuerMuslime = () => {
           </div>
         </section>
 
-        {/* Runde 5, Aufruf unter „Kurz gesagt“ (Elias SEO102-09: „unter kurz gesagt, mindestens“): der Selbsttest wie im Release, vorher in der Mitte der Liste. */}
+        {/* Block 1 (R4): unter „Kurz gesagt“ mit Tabelle der Selbsttest wie im Release (Elias SEO102-09: „unter kurz gesagt, mindestens“), gleiche Stelle in allen drei Beiträgen. */}
         <Base44Aufruf form="match" titel={`Noch unsicher, welches der ${giroAnzahl} Konten passt?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
 
         <section>
@@ -589,6 +591,16 @@ const BestesBankkontoFuerMuslime = () => {
             );
           })}
         </section>
+
+        {/* Block 2 (R4): nach dem letzten Eintrag die Top 3 des Vergleichs, Titel in Elias' Wortlaut (SEO102-14: „Die besten 3 Konten für Muslime aus 57“), Zahl aus den Daten. */}
+        <Base44Aufruf
+          form="top3"
+          titel={`Die besten 3 Konten für Muslime aus ${giroAnzahl}`}
+          knopfText="Zeig mir den Vergleich"
+          ziel={GIRO}
+          logos={GIRO_LOGOS}
+          stelle="text-nach-liste"
+        />
 
         <section>
           <H2 id={H.weitere.id}>{H.weitere.text}</H2>

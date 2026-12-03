@@ -3,7 +3,6 @@ import { existsSync, readFileSync } from "node:fs";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
 import { beforeAll, describe, expect, it } from "vitest";
-import BoykottfreieAktien from "./BoykottfreieAktien";
 import BoykottfreieAktienVoll from "./BoykottfreieAktienVoll";
 import { aktien } from "@/data/top100Aktien";
 import {
@@ -122,11 +121,5 @@ describe("Freebie Halal und boykottfrei: Seite", () => {
     for (const w of ["BDS", "Who Profits", "A/HRC/63/20", "AFSC", "06.12.2024", "21.11.2026"]) expect(p).toContain(w);
     expect(container.textContent).not.toMatch(/[–—]| - /);
     expect(container.textContent).toMatch(/Kein Boykott-Befund/);
-  });
-
-  it("der Teaser ist kurz, hat den Kasten und listet nur fünf", () => {
-    const { container } = zeige(BoykottfreieAktien);
-    expect(container.querySelectorAll("[data-aktie]")).toHaveLength(5);
-    expect(container.querySelectorAll(`[data-check-einstieg='${BF_QUELLE}']`)).toHaveLength(1);
   });
 });

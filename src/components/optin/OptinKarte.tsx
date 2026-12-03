@@ -48,7 +48,7 @@ const gesendet = new Map<string, Promise<Anmeldung>>();
 const feld =
   "h-12 w-full rounded-lg border border-border bg-background px-4 text-[16px] text-foreground placeholder:text-muted-foreground/70 transition focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/15";
 
-/** Was die Karte vom Freebie braucht: die Opt-in-Freebies aus `optin.ts` und die Zwischenseiten aus `holSeiten.ts`. */
+/** Was die Karte vom Freebie braucht: die Opt-in-Freebies aus `optin.ts`. */
 export type KartenFreebie = Pick<OptinFreebie, "ueberschrift" | "nutzen" | "knopf"> & { id: string };
 
 type Props = {
@@ -60,8 +60,8 @@ type Props = {
   /** Ein Satz direkt unter dem Knopf (z. B. „Ich schicke dir den Guide direkt zu.“). */
   knopfHinweis?: ReactNode;
   /**
-   * Statt Klickfragen und Danke-Seite: was nach dem Speichern der Adresse passiert (Zwischenseiten /hol/<wort>, VG24-02: das
-   * Freebie öffnet sich sofort). Bekommt den Vornamen.
+   * Statt Klickfragen und Danke-Seite: was nach dem Speichern der Adresse passiert (für eine Unterseite je Freebie wie /guide: das
+   * Freebie öffnet sich sofort; die Zwischenseiten /hol/<wort> sind seit VG24-05 weg). Bekommt den Vornamen.
    */
   nachAbsenden?: (vorname: string) => void;
 };

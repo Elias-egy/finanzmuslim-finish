@@ -7,7 +7,8 @@ import Einwilligung from "@/components/site/Einwilligung";
 import { LandWeiche } from "@/components/land/LandWeiche";
 import { merkeHerkunft, merkeSeite } from "@/lib/messung";
 import { ladePartnerSprung, partnerKlick } from "@/lib/partnerKlick";
-import { BF_TEASER_PFAD, BF_VOLL_PFAD } from "@/data/boykottfreiPfad";
+import { BF_VOLL_PFAD } from "@/data/boykottfreiPfad";
+import { ENTFERNTE_FREEBIE_ADRESSEN } from "@/data/entfernteFreebies";
 import { ALTE_GUIDE_SCHLUESSEL } from "@/data/alteGuideAdressen";
 
 // Lazy: haelt recharts (Renditerechner) aus dem Homepage-Bundle heraus.
@@ -93,19 +94,9 @@ const ZakatAufAktienEtfKrypto = lazy(() => import("./pages/wissen/ZakatAufAktien
 const Out = lazy(() => import("./pages/Out.tsx"));
 const Weiter = lazy(() => import("./pages/Weiter.tsx"));
 const Deals = lazy(() => import("./pages/Deals.tsx"));
-const HolSeite = lazy(() => import("./pages/HolSeite.tsx"));
 // RN19 (19.11.2026): Sammelseite für Formulare, Check, Listen und Rechner (Elias RN18-20).
 const Dokumente = lazy(() => import("./pages/Dokumente.tsx"));
-const VorlageHalalAnlagen = lazy(() => import("./pages/vorlagen/HalalAnlagen.tsx"));
-const VorlageVertragsAmpel = lazy(() => import("./pages/vorlagen/VertragsAmpel.tsx"));
-const VorlageAktienCheck = lazy(() => import("./pages/vorlagen/AktienCheck.tsx"));
-const VorlageRizq = lazy(() => import("./pages/vorlagen/Rizq.tsx"));
-const VorlageBarakaBlocker = lazy(() => import("./pages/vorlagen/BarakaBlocker.tsx"));
-const VorlageTop100 = lazy(() => import("./pages/vorlagen/Top100HalalAktien.tsx"));
-const VorlageBoykottfrei = lazy(() => import("./pages/vorlagen/BoykottfreieAktien.tsx"));
 const VorlageBoykottfreiVoll = lazy(() => import("./pages/vorlagen/BoykottfreieAktienVoll.tsx"));
-const VorlageGoldCheck = lazy(() => import("./pages/vorlagen/GoldCheck.tsx"));
-const VorlageAutoAboCheck = lazy(() => import("./pages/vorlagen/AutoAboCheck.tsx"));
 const VorlageGirokontoBonus = lazy(() => import("./pages/vorlagen/GirokontoBonus.tsx"));
 const VorlageBrokerVergleich = lazy(() => import("./pages/vorlagen/BrokerVergleich.tsx"));
 const VorlageGeschaeftskontoVergleich = lazy(() => import("./pages/vorlagen/GeschaeftskontoVergleich.tsx"));
@@ -289,23 +280,20 @@ const App = () => (
             <Route path="/dokumente" element={<Dokumente />} />
             {/* VG24-02 (Elias 03.12.2026: „Übersicht aller Freebies … Mach das mal komplett raus.“): die alte Übersicht leitet auf die Startseite. */}
             <Route path="/vorlagen" element={<AlteAdresse />} />
-            <Route path="/vorlagen/halal-anlagen" element={<VorlageHalalAnlagen />} />
-            <Route path="/vorlagen/vertrags-ampel" element={<VorlageVertragsAmpel />} />
-            <Route path="/vorlagen/aktien-check" element={<VorlageAktienCheck />} />
-            <Route path="/vorlagen/rizq" element={<VorlageRizq />} />
-            <Route path="/vorlagen/baraka-blocker" element={<VorlageBarakaBlocker />} />
-            <Route path="/vorlagen/top-100-halal-aktien" element={<VorlageTop100 />} />
-            <Route path={BF_TEASER_PFAD} element={<VorlageBoykottfrei />} />
+            {/* VG24-05 (Elias 03.12.2026: „Diese Vorlagen, Slash Vorlagen. Das kann alles weg … Ich will nur … alle Freebies, die wir per
+                Insta verschicken“): Es bleiben nur die Seiten, die ManyChat wirklich verschickt. Alle anderen Adressen unter /vorlagen
+                leiten auf die Startseite (alte Mails), siehe src/data/entfernteFreebies.ts. */}
+            {ENTFERNTE_FREEBIE_ADRESSEN.map((p) => (
+              <Route key={p} path={p} element={<AlteAdresse />} />
+            ))}
             <Route path={BF_VOLL_PFAD} element={<VorlageBoykottfreiVoll />} />
-            <Route path="/vorlagen/gold-check" element={<VorlageGoldCheck />} />
-            <Route path="/vorlagen/auto-abo-check" element={<VorlageAutoAboCheck />} />
             <Route path="/vorlagen/girokonto-bonus" element={<VorlageGirokontoBonus />} />
             <Route path="/vorlagen/broker-vergleich" element={<VorlageBrokerVergleich />} />
             <Route path="/vorlagen/geschaeftskonto-vergleich" element={<VorlageGeschaeftskontoVergleich />} />
             {/* Nicht verlinkt, noindex, nicht in der Sitemap: Opt-in, Danke, volle Fassung. */}
             <Route path="/vorlagen/:slug/:schluessel" element={<VorlageVoll />} />
-            {/* VG24-02: Zwischenseite je Freebie für YouTube, nirgends verlinkt, noindex (src/data/holSeiten.ts). */}
-            <Route path="/hol/:wort" element={<HolSeite />} />
+            {/* VG24-05 (Elias 03.12.2026: „slash hol … macht ja gar keinen Sinn“): die Zwischenseiten /hol/<wort> sind weg. */}
+            <Route path="/hol/*" element={<Navigate to="/" replace />} />
             <Route path="/gratis/:freebie" element={<Gratis />} />
             <Route path="/danke/:freebie" element={<Danke />} />
             <Route path="/newsletter" element={<Newsletter />} />

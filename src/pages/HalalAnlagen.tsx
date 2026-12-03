@@ -264,7 +264,7 @@ const HalalAnlagen = () => {
               hier bei Fonds. Eine Zeile spart ihm den Rücksprung. */}
           <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
             Du suchst einzelne Aktien?{" "}
-            <Link to="/vorlagen/top-100-halal-aktien" className="font-semibold text-primary hover:underline">
+            <Link to="/vorlagen/top-100-halal-aktien/voll-8mq4" className="font-semibold text-primary hover:underline">
               100 bekannte Aktien, einzeln geprüft
             </Link>
             .
@@ -536,7 +536,7 @@ const HalalAnlagen = () => {
           <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
             Dieselben Anlagen zum Ausdrucken und Weitergeben, mit ISIN und Zertifizierer.
           </p>
-          <Aufruf to="/vorlagen/halal-anlagen" className="block sm:inline-block mt-5">
+          <Aufruf to="/vorlagen/halal-anlagen/voll-3tz9" className="block sm:inline-block mt-5">
             Zur Vorlage
           </Aufruf>
         </section>

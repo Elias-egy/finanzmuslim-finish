@@ -559,15 +559,15 @@ const ScalableVsTradeRepublic = () => (
         <p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>
       }
     >
+      {/* Durchgang 2 (R3, Elias VG24-05: „bevorzugte Quellen hinzufügen ganz oben“): die Google-Quelle ist das erste Element im Text, in allen drei Beiträgen. */}
+      <GoogleKastenRuhig className="mt-0" />
+
+      {/* Durchgang 2 (R3, Elias VG24-05: „der erste Call to Action ist ein bisschen zu früh … du hast ganz oben direkt zwei Call to Actions“): nach dem Einstieg kein Block. */}
       <Fliesstext>
         {HOOK.map((absatz) => (
           <p key={absatz}>{absatz}</p>
         ))}
       </Fliesstext>
-
-      {/* Runde 5, Aufruf vorn (Elias SEO102-09: „vorne gar keinen“; Base44 setzt sein Banner direkt nach der Einleitung): die Top 3 aus dem Depot-Vergleich,
-          Zahl der Depots aus den Daten. Vorher stand der Block erst unter der Tabelle. */}
-      <Base44Aufruf form="top3" titel={`Die besten 3 Halal Depots aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" stelle="text-vorn" />
 
       <section>
         <H2 id="ueberblick">{NAMEN} auf einen Blick</H2>
@@ -623,12 +623,8 @@ const ScalableVsTradeRepublic = () => (
         </Fliesstext>
       </section>
 
-      {/* Runde 5, Aufruf unter dem Überblick (Elias SEO102-09: „unter kurz gesagt, mindestens“; „auf einen Blick“ ist hier das Kurz gesagt): der Selbsttest wie
-          im Release. Der Google-Kasten folgt danach, nie direkt vor einem Aufruf. */}
+      {/* Block 1 (R4): unter dem ersten Überblick mit Tabelle der Selbsttest wie im Release (Elias SEO102-09: „unter kurz gesagt, mindestens“). */}
       <Base44Aufruf form="match" titel={`Noch unsicher, welches der ${depotAnzahl} Depots passt?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
-
-      {/* D7: die Google-Quelle weit oben, nach dem ersten Abschnitt, am Handy volle Textbreite. */}
-      <GoogleKastenRuhig />
 
       <section>
         <H2 id="die-drei">Die drei im Überblick</H2>
@@ -664,6 +660,19 @@ const ScalableVsTradeRepublic = () => (
           </p>
         </Fliesstext>
       </section>
+
+      {/* Block 2 (R4, Elias VG24-05: „nachdem du die drei zeigst im Vergleich dann direkt hier zur Nummer eins“): ein Logo, Platz und Zahl aus den Daten, Partnerlink. */}
+      <Base44Aufruf
+        form="eins"
+        titel={`Platz 1 von ${depotAnzahl} Depots: ${NR_EINS.name}`}
+        satz={NR_EINS.id === sb.id ? `${zahl(sbE)} Halal ETFs und Fonds${DATEN_AUSSAGEN.sbOrderAmGuenstigsten ? `, die Order für ${orderEuro(sb)}` : ""}.` : undefined}
+        // Kurz wie im Schluss, aber nicht derselbe Text (D9, Elias SEO100-09: „dass man nicht immer den gleichen Call to Action liest“).
+        knopfText={`Zu ${NR_EINS.name}`}
+        ziel={SCHLUSS.ziel}
+        partner
+        logos={[NR_EINS_LOGO]}
+        stelle="text-nr1"
+      />
 
       <section>
         <H2 id="merkmale">{NAMEN} im Vergleich</H2>

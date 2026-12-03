@@ -101,7 +101,8 @@ describe("Match aus den Daten des Vergleichs", () => {
       [{ rechtsform: "freiberufler", bargeld: "nein", wichtig: "unterkonten" }, "Freiberufler oder Gewerbe bist und Unterkonten für die Steuer willst"],
       [{ rechtsform: "gewerbe", bargeld: "nein", wichtig: "kosten" }, "Freiberufler oder Gewerbe bist und im Monat nichts zahlen willst"],
       [{ rechtsform: "gesellschaft", bargeld: "nein", wichtig: "kosten" }, "eine GbR, UG oder GmbH führst"],
-      [{ rechtsform: "gewerbe", bargeld: "ja" }, "Bargeld einzahlen willst, ohne dafür zu zahlen"],
+      [{ rechtsform: "gewerbe", bargeld: "ja" }, "Freiberufler oder Gewerbe bist und Bargeld einzahlen willst"],
+      [{ rechtsform: "gesellschaft", bargeld: "ja" }, "eine GbR, UG oder GmbH führst und Bargeld einzahlen willst"],
     ];
     for (const [a, wenn] of erwartet) {
       if (!tabelle.has(wenn)) continue;
@@ -109,8 +110,18 @@ describe("Match aus den Daten des Vergleichs", () => {
     }
   });
 
-  it("die Antworten wirken: Bargeld ja nimmt ein Konto mit Einzahlen 0 €, nichts zahlen eins mit 0 € Kontoführung, Unterkonten eins mit Unterkonten", () => {
-    expect(gMatch({ rechtsform: "freiberufler", bargeld: "ja" })!.werte.einzahlen).toBe("0 €");
+  it("die Antworten wirken: Bargeld ja nimmt das günstigste Konto, das Bargeld annimmt, nichts zahlen eins mit 0 € Kontoführung, Unterkonten eins mit Unterkonten", () => {
+    // VG24-05 (Elias: „8 Euro im Monat bei Bonk. Ist das nicht viel?“): kein Konto mit Bargeld, das im Monat weniger kostet, steht dahinter.
+    for (const rechtsform of ["freiberufler", "gewerbe", "gesellschaft"] as const) {
+      const m = gMatch({ rechtsform, bargeld: "ja" })!;
+      expect(m.werte.einzahlen).not.toMatch(/^(Nicht möglich|Nicht angegeben)$/);
+      const preis = (a: typeof m) => Number(String(a.werte.kontofuehrung).replace(",", ".").match(/[\d.]+/)![0]);
+      const billiger = gKandidaten().filter(
+        (a) => passtRechtsform(a, rechtsform) && !["Nicht möglich", "Nicht angegeben"].includes(String(a.werte.einzahlen)) && preis(a) < preis(m),
+      );
+      expect(billiger.map((a) => a.id), rechtsform).toEqual([]);
+    }
+    expect(gMatch({ rechtsform: "freiberufler", bargeld: "ja" })!.werte.kontofuehrung).toBe("0 €");
     expect(gMatch({ rechtsform: "freiberufler", bargeld: "nein", wichtig: "kosten" })!.werte.kontofuehrung).toBe("0 €");
     expect(gMatch({ rechtsform: "freiberufler", bargeld: "nein", wichtig: "unterkonten" })!.werte.unterkonten).not.toBe("Keine");
   });

@@ -7,7 +7,6 @@ import {
   DOKUMENTE_EINLEITUNG,
   DOKUMENTE_SRC,
   DOKUMENTE_TITEL,
-  FREEBIE_REIHENFOLGE,
   alleKarten,
   kartenAdresse,
 } from "@/data/dokumente";

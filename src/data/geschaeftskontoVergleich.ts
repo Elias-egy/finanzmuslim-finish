@@ -435,6 +435,19 @@ const HOLVI: Halal = {
 };
 
 const BUNQ_AGB = "https://www.bunq.com/en-us/documents/business-account-terms-conditions";
+/* VG24-05 (03.12.2026, Elias: „der Vergleich muss wirklich stimmig sein“): Bargeld einzahlen nach dem Anbieter, nicht nach Finanzfluss. Finanzfluss
+   nannte Core 0 €, Free 0,5 %, Pro 0,5 %; bunq selbst nennt für Core, Pro und Elite Business 2,5 % mit 100 € frei im Monat und für Free Business „N/A“.
+   Wortlaut lokal ~/rebrand/data/vergleiche/belege/bunq/98-entgeltinformationen-2026-09-22.txt Z. 167-172, live gegengelesen am 03.12.2026. */
+const BUNQ_PREISE = "https://www.bunq.com/de/pricing";
+const BUNQ_EINZAHLEN_TEXT = "2,5 % (100 € im Monat frei)";
+const bunqEinzahlen = (moeglich: boolean): Quelle => ({
+  url: BUNQ_PREISE,
+  stand: "03.12.2026",
+  anzeige: "bunq Preise und Entgeltinformationen",
+  hinweis: moeglich
+    ? "bunq Entgeltinformationen, Zeile Bargeldeinzahlungen (via cash, Barzahlen oder Paysafe Cash): „2,5 % des eingezahlten Betrags (100 € kostenlose Einzahlungen pro Monat)“."
+    : "bunq Entgeltinformationen, Zeile Bargeldeinzahlungen: für bunq Free Business „N/A“, Bargeld einzahlen gibt es in diesem Tarif nicht.",
+});
 const BUNQ: Halal = {
   zinsfreiAbStart: schriftlich(
     BUNQ_AGB,
@@ -663,7 +676,7 @@ type Tarif = {
   /** VG3 KT Bank: Quellen, die für die Werte dieses Tarifs gelten, statt der Finanzfluss-Quelle (Schlüssel wie in `GESCHAEFT_ZEILEN`). */
   eigeneQuellen?: Record<string, Quelle>;
   /** Eigener Text statt der berechneten Zelle (nur wo der Anbieter einen Wert anders angibt, als die Rechnung ihn zeigt). */
-  texte?: Partial<Record<"debitkarte" | "abheben" | "unterkonten" | "einlagensicherung", string>>;
+  texte?: Partial<Record<"debitkarte" | "abheben" | "einzahlen" | "unterkonten" | "einlagensicherung", string>>;
   /** Der Anbieter nennt die Rechtsformen nicht: Die drei Ja/Nein-Zeilen stehen auf „unbekannt“, nichts wird geraten. */
   rechtsformenOffen?: boolean;
 };
@@ -903,10 +916,10 @@ const TARIFE: Tarif[] = [
   { id: "holvi-pro", haus: "holvi", name: "Holvi", produkt: "Pro", domain: "holvi.com", halal: HOLVI, karte: "gut", marke: "Mastercard", zeile: "Holvi Pro", kosten: ke({ f: 10.71, frei: "unbegrenzt", kb: 0, debit: 0, ab: p(2), ein: p(2), unter: 5, buch: DATEV_ALLE, sich: "teilweise" }), fuerWen: FF_SIEBEN, einlagenLand: "Finnland" },
   { id: "holvi-business", haus: "holvi", name: "Holvi", produkt: "Business", domain: "holvi.com", halal: HOLVI, karte: "gut", marke: "Mastercard", zeile: "Holvi Business", kosten: ke({ f: 70.21, frei: "unbegrenzt", kb: 0, debit: 0, ab: p(0), ein: p(2), unter: 15, buch: DATEV_ALLE, sich: "teilweise" }), fuerWen: FF_SIEBEN, einlagenLand: "Finnland" },
 
-  { id: "bunq-free-business", haus: "bunq", name: "bunq", produkt: "Free Business", domain: "bunq.com", partner: "bunq", halal: BUNQ, karte: "gut", zeile: "bunq Free Business", kosten: ke({ f: 0, frei: 0, kb: 0.13, debit: 0, ab: e(2.99), ein: p(0.5), unter: 3, buch: [], sich: "ja" }), fuerWen: BUNQ_FUER, einlagenLand: "Niederlande" },
-  { id: "bunq-core-business", haus: "bunq", name: "bunq", produkt: "Core Business", domain: "bunq.com", partner: "bunq", halal: BUNQ, karte: "gut", zeile: "bunq Core Business", kosten: ke({ f: 7.99, frei: 250 / 12, kb: 0.13, debit: 0, ab: e(0.99), ein: e(0), unter: 5, buch: [], sich: "ja" }), buchungenText: "250 im Jahr frei, danach 0,13 €", fuerWen: BUNQ_FUER, einlagenLand: "Niederlande" },
-  { id: "bunq-pro-business", haus: "bunq", name: "bunq", produkt: "Pro Business", domain: "bunq.com", partner: "bunq", halal: BUNQ, karte: "gut", zeile: "bunq Pro Business", kosten: ke({ f: 13.99, frei: 250 / 12, kb: 0.13, debit: 0, ab: e(0), ein: p(0.5), unter: 25, buch: ["SevDesk", "Sonstige"], sich: "ja" }), buchungenText: "250 im Jahr frei, danach 0,13 €", fuerWen: BUNQ_FUER, einlagenLand: "Niederlande" },
-  { id: "bunq-elite-business", haus: "bunq", name: "bunq", produkt: "Elite Business", domain: "bunq.com", partner: "bunq", halal: BUNQ, karte: "gut", zeile: "bunq Elite Business", kosten: ke({ f: 23.99, frei: 500 / 12, kb: 0.13, debit: 0, ab: e(0), ein: p(0.5), unter: 25, buch: ["SevDesk", "Sonstige"], sich: "ja" }), buchungenText: "500 im Jahr frei, danach 0,13 €", fuerWen: BUNQ_FUER, einlagenLand: "Niederlande" },
+  { id: "bunq-free-business", haus: "bunq", name: "bunq", produkt: "Free Business", domain: "bunq.com", partner: "bunq", halal: BUNQ, karte: "gut", zeile: "bunq Free Business", kosten: ke({ f: 0, frei: 0, kb: 0.13, debit: 0, ab: e(2.99), ein: "nicht möglich", unter: 3, buch: [], sich: "ja" }), fuerWen: BUNQ_FUER, einlagenLand: "Niederlande", eigeneQuellen: { einzahlen: bunqEinzahlen(false) } },
+  { id: "bunq-core-business", haus: "bunq", name: "bunq", produkt: "Core Business", domain: "bunq.com", partner: "bunq", halal: BUNQ, karte: "gut", zeile: "bunq Core Business", kosten: ke({ f: 7.99, frei: 250 / 12, kb: 0.13, debit: 0, ab: e(0.99), ein: p(2.5), unter: 5, buch: [], sich: "ja" }), buchungenText: "250 im Jahr frei, danach 0,13 €", texte: { einzahlen: BUNQ_EINZAHLEN_TEXT }, fuerWen: BUNQ_FUER, einlagenLand: "Niederlande", eigeneQuellen: { einzahlen: bunqEinzahlen(true) } },
+  { id: "bunq-pro-business", haus: "bunq", name: "bunq", produkt: "Pro Business", domain: "bunq.com", partner: "bunq", halal: BUNQ, karte: "gut", zeile: "bunq Pro Business", kosten: ke({ f: 13.99, frei: 250 / 12, kb: 0.13, debit: 0, ab: e(0), ein: p(2.5), unter: 25, buch: ["SevDesk", "Sonstige"], sich: "ja" }), buchungenText: "250 im Jahr frei, danach 0,13 €", texte: { einzahlen: BUNQ_EINZAHLEN_TEXT }, fuerWen: BUNQ_FUER, einlagenLand: "Niederlande", eigeneQuellen: { einzahlen: bunqEinzahlen(true) } },
+  { id: "bunq-elite-business", haus: "bunq", name: "bunq", produkt: "Elite Business", domain: "bunq.com", partner: "bunq", halal: BUNQ, karte: "gut", zeile: "bunq Elite Business", kosten: ke({ f: 23.99, frei: 500 / 12, kb: 0.13, debit: 0, ab: e(0), ein: p(2.5), unter: 25, buch: ["SevDesk", "Sonstige"], sich: "ja" }), buchungenText: "500 im Jahr frei, danach 0,13 €", texte: { einzahlen: BUNQ_EINZAHLEN_TEXT }, fuerWen: BUNQ_FUER, einlagenLand: "Niederlande", eigeneQuellen: { einzahlen: bunqEinzahlen(true) } },
 
   { id: "finom-solo", haus: "finom", name: "Finom", produkt: "Solo", domain: "finom.co", halal: finom(true), karte: "gut", marke: "Visa", zeile: "Finom Solo", kosten: ke({ f: 0, frei: "unbegrenzt", kb: 0, debit: 3, ab: p(1), ein: "nicht möglich", unter: "unbegrenzt", buch: DATEV_ALLE, sich: "nein" }), fuerWen: FREELANCE_FUER, einlagenLand: "keins" },
   { id: "finom-basic", haus: "finom", name: "Finom", produkt: "Basic", domain: "finom.co", halal: finom(false), karte: "gut", marke: "Visa", zeile: "Finom Basic", kosten: ke({ f: 10.71, frei: "unbegrenzt", kb: 0, debit: 0, ab: e(0), ein: "nicht möglich", unter: "unbegrenzt", buch: DATEV_ALLE, sich: "nein" }), fuerWen: FF_ALLE, einlagenLand: "keins" },
@@ -960,7 +973,7 @@ const zuAnbieter = (t: Tarif): RohAnbieter => {
       buchungen: t.buchungenText ?? buchungenText(k),
       debitkarte: debit,
       abheben,
-      einzahlen: gebuehrText(k.einzahlen),
+      einzahlen: t.texte?.einzahlen ?? gebuehrText(k.einzahlen),
       unterkonten,
       buchhaltung: k.buchhaltung.length > 0 ? k.buchhaltung.join(", ") : "Keine angegeben",
       einlagensicherung: einlagenText(k, t.einlagenLand),
@@ -977,7 +990,7 @@ const zuAnbieter = (t: Tarif): RohAnbieter => {
       buchungen: finanzfluss(t, t.buchungenText ?? buchungenText(k)),
       debitkarte: finanzfluss(t, `Debitkarte ${debit}.`),
       abheben: finanzfluss(t, `Bargeld abheben ${abheben}.`),
-      einzahlen: finanzfluss(t, `Bargeld einzahlen ${gebuehrText(k.einzahlen)}.`),
+      einzahlen: finanzfluss(t, `Bargeld einzahlen ${t.texte?.einzahlen ?? gebuehrText(k.einzahlen)}.`),
       unterkonten: finanzfluss(t, `Unterkonten ${unterkonten}.`),
       buchhaltung: finanzfluss(t, k.buchhaltung.length > 0 ? k.buchhaltung.join(", ") : "Keine angegeben"),
       einlagensicherung: finanzfluss(t, einlagenText(k, t.einlagenLand)),

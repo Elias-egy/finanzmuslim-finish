@@ -579,6 +579,9 @@ const HalalEtf = () => {
         schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} bild={SCHLUSS_BILD} />}
         fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
       >
+        {/* Durchgang 2 (R3, Elias VG24-05: „bevorzugte Quellen hinzufügen ganz oben“): die Google-Quelle ist das erste Element im Text, in allen drei Beiträgen. */}
+        <GoogleKastenRuhig className="mt-0" />
+
         <Fliesstext>
           {/* H2 (Elias SEO102-02: „Top 3 Depots macht keinen Sinn, wenn man oben eigentlich um die Anlagen geht … dann musst du es irgendwie anders überspringen“): wer überspringen will, springt zur Liste der ETFs, gleiches Thema. */}
           <p>
@@ -604,12 +607,7 @@ const HalalEtf = () => {
           </p>
         </Fliesstext>
 
-        {/* Runde 5, Aufruf vorn (Elias SEO102-09: „du hast aber vorne gar keinen“; Base44 setzt sein Banner direkt nach der Einleitung, vor „How we tested“):
-            der Selbsttest wie im Release. Der Google-Kasten folgt danach, nie direkt vor einem Aufruf (H2). */}
-        <Base44Aufruf form="match" titel={`Welches der ${depotAnzahl} Depots passt zu dir?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-vorn" />
-
-        {/* D7: die Google-Quelle weit oben, nach dem ersten Abschnitt, am Handy volle Textbreite. */}
-        <GoogleKastenRuhig />
+        {/* Durchgang 2 (R3, Elias VG24-05: „der erste Call to Action ist ein bisschen zu früh“): nach dem Einstieg kein Block; vorn steht nur die fette erste Zeile wie bei Base44. */}
 
         <section>
           <H2 id={H.verglichen.id}>{H.verglichen.text}</H2>
@@ -668,9 +666,8 @@ const HalalEtf = () => {
           </div>
         </section>
 
-        {/* Runde 5, Aufruf unter „Kurz gesagt“ (Elias SEO102-09: „unter kurz gesagt, mindestens“): wer die Kurzliste gesehen hat, fragt, wo er kauft. Vorher stand
-            der Block hinter Platz 7 und zu nah an „Warum S Broker vorn liegt“. */}
-        <Base44Aufruf form="top3" titel={`Wo kaufst du diese ${etfListe.length} ETFs?`} satz={VORN_SATZ ?? undefined} knopfText="Finde einen passenden Broker" stelle="text-kurz" />
+        {/* Block 1 (R4): unter „Kurz gesagt“ mit Tabelle der Selbsttest wie im Release (Elias SEO102-09: „unter kurz gesagt, mindestens“), gleiche Stelle in allen drei Beiträgen. */}
+        <Base44Aufruf form="match" titel={`Welches der ${depotAnzahl} Depots passt zu dir?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
         <section>
           <H2 id={H.liste.id}>{H.liste.text}</H2>
@@ -700,6 +697,10 @@ const HalalEtf = () => {
             </Fragment>
           ))}
         </section>
+
+        {/* Block 2 (R4): nach dem letzten Eintrag die Top 3 des Depot-Vergleichs (Runde 4: „Wo kaufst du diese ETFs?“ erst nach der erklärten Liste); daneben steht kein
+            weiterer Aufruf mehr (SEO102-09: „Die sind zu nah aneinander“). */}
+        <Base44Aufruf form="top3" titel={`Wo kaufst du diese ${etfListe.length} ETFs?`} satz={VORN_SATZ ?? undefined} knopfText="Finde einen passenden Broker" stelle="text-nach-liste" />
 
         <section>
           <H2 id={H.weitere.id}>{H.weitere.text}</H2>

@@ -2,12 +2,12 @@ import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import Seo from "./Seo";
-import HalalAnlagenVorlage from "@/pages/vorlagen/HalalAnlagen";
+import BrokerVergleich from "@/pages/vorlagen/BrokerVergleich";
 import { nichtIndexiert, noindexFolgen } from "@/data/routen";
 import { aufNoindex } from "../../scripts/noindex-robots.mjs";
 
-/* SEO92, Plan 2026-11-30-seo89-anlagen-seiten-strategie.md Abschnitt 3.6: /vorlagen/halal-anlagen auf „noindex, follow“,
-   alle anderen noindex-Seiten bleiben bei „noindex, nofollow“. */
+/* SEO92, Plan 2026-11-30-seo89-anlagen-seiten-strategie.md Abschnitt 3.6: Freebies auf „noindex, follow“, alle anderen
+   noindex-Seiten bleiben bei „noindex, nofollow“. Die offene Seite /vorlagen/halal-anlagen ist seit VG24-05 weg. */
 const robots = () => document.head.querySelector('meta[name="robots"]')?.getAttribute("content");
 
 describe("noindex, follow", () => {
@@ -33,18 +33,19 @@ describe("noindex, follow", () => {
     expect(robots()).toBe("index, follow");
   });
 
-  it("die Freebie-Seite /vorlagen/halal-anlagen setzt „noindex, follow“", () => {
+  it("die Freebie-Seite /vorlagen/broker-vergleich setzt „noindex, follow“", () => {
     render(
-      <MemoryRouter initialEntries={["/vorlagen/halal-anlagen"]}>
-        <HalalAnlagenVorlage />
+      <MemoryRouter initialEntries={["/vorlagen/broker-vergleich"]}>
+        <BrokerVergleich />
       </MemoryRouter>,
     );
     expect(robots()).toBe("noindex, follow");
   });
 
   it("routen.ts: noindexFolgen enthält die Vorlage und die Freebies (SEO92) und steht in der Liste der nicht indexierten Adressen", () => {
-    expect(noindexFolgen).toContain("/vorlagen/halal-anlagen");
-    expect(noindexFolgen).toContain("/vorlagen/rizq");
+    expect(noindexFolgen).toContain("/vorlagen/broker-vergleich");
+    expect(noindexFolgen).toContain("/vorlagen/girokonto-bonus");
+    expect(noindexFolgen).not.toContain("/vorlagen/halal-anlagen");
     for (const p of noindexFolgen) expect(nichtIndexiert).toContain(p);
   });
 

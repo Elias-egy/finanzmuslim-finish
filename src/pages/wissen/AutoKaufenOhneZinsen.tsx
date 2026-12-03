@@ -639,7 +639,7 @@ const AutoKaufenOhneZinsen = () => {
                   etikett="Vorlage"
                   titel="Vertrag prüfen, bevor du unterschreibst"
                   text="Die Klauseln, an denen ein Vertrag kippt, in einer Liste."
-                  ziel="/vorlagen/vertrags-ampel"
+                  ziel="/vorlagen/vertrags-ampel/voll-6kd2"
                   knopf="Zum Halal Vertrags-Check"
                 />
 

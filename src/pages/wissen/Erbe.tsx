@@ -329,7 +329,7 @@ const Erbe = () => (
       boxMitte={{
         kategorie: "Vorlage",
         ueberschrift: "Zwölf Verträge, grün, gelb oder rot einsortiert",
-        linkZiel: "/vorlagen/vertrags-ampel",
+        linkZiel: "/vorlagen/vertrags-ampel/voll-6kd2",
         text: "Grün, gelb oder rot für zwölf Verträge aus dem Alltag.",
         knopf: "Zum Halal Vertrags-Check",
       }}

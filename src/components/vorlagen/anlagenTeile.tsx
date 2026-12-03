@@ -60,21 +60,6 @@ export const ANLAGEN_QUELLEN =
 export const ANLAGEN_RECHTSHINWEIS =
   "Die auf dieser Seite genannten Anlagen sind auch dann, wenn einzelne Emittenten oder Finanzinstrumente genannt werden, nicht als Anlageberatung zu verstehen und stellen weder direkt noch indirekt eine Empfehlung oder Aufforderung zum Kaufen, Halten oder Verkaufen eines Finanzinstruments dar. Dieser Inhalt dient ausschließlich zu Bildungszwecken. Alle Investitionsentscheidungen triffst du eigenverantwortlich. Vergangene Renditen sind keine Garantie für zukünftige Ergebnisse.";
 
-export const ANLAGEN_CTAS = [
-  {
-    titel: "Nicht jeder Broker führt diese Anlagen",
-    text: "Viele deutsche Anbieter haben weder Islamic-ETFs noch Sukuk oder physisch hinterlegtes Gold im Angebot. Wer was führt, steht im Vergleich.",
-    buttonLabel: "Depot-Vergleich",
-    to: "/vergleich/depot",
-  },
-  {
-    titel: "Aktien selbst prüfen, in 60 Sekunden",
-    text: "Der Spickzettel zeigt dir die drei Grenzwerte, nach denen jeder Screener entscheidet.",
-    buttonLabel: "Zum Spickzettel",
-    to: "/vorlagen/aktien-check",
-  },
-];
-
 export const WasNicht = () => (
   <section className="rounded-lg border border-border bg-card p-6 md:p-8">
     <h2 className="text-xl font-bold text-foreground">Was diese Liste nicht ist</h2>

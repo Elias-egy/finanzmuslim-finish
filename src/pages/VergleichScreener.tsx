@@ -73,8 +73,8 @@ const UrteileText = () => (
     />
     <RText>
       Die drei Grenzwerte, um die es geht, stehen im{" "}
-      <Link to="/vorlagen/aktien-check" className="font-semibold text-primary hover:underline">
-        Aktien-Spickzettel
+      <Link to="/blog/sind-aktien-haram" className="font-semibold text-primary hover:underline">
+        Beitrag „Sind Aktien haram?“
       </Link>
       , und wie man den zu spendenden Anteil ausrechnet, zeigt der{" "}
       <Link to="/bereinigungsrechner" className="font-semibold text-primary hover:underline">

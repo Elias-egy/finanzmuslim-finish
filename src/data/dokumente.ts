@@ -1,4 +1,3 @@
-import { vorlageBySlug } from "@/data/vorlagen";
 import { ANZAHL_HALAL_ANLAGEN } from "@/data/anzahlen";
 import { DEPOTS_GETESTET, KONTEN_GETESTET } from "@/data/halalFinanzCheckKern";
 
@@ -303,31 +302,6 @@ const konto: DokGruppe = {
     },
   ],
 };
-
-/** Reihenfolge der Freebies auf der Seite. Titel und Satz kommen aus src/data/vorlagen.ts, ein Test hält beides gleich. */
-export const FREEBIE_REIHENFOLGE = [
-  "halal-anlagen",
-  "top-100-halal-aktien",
-  "aktien-check",
-  "gold-check",
-  "vertrags-ampel",
-  "auto-abo-check",
-  "rizq",
-  "baraka-blocker",
-] as const;
-
-const freebieKarten: DokKarte[] = FREEBIE_REIHENFOLGE.map((slug) => {
-  const v = vorlageBySlug(slug);
-  if (!v) throw new Error(`Freebie fehlt in vorlagen.ts: ${slug}`);
-  return {
-    id: `freebie-${slug}`,
-    titel: v.titel,
-    satz: `${v.nutzenZeile}.`,
-    knopf: v.gegenEmail ? "Ansehen und holen" : "Ansehen",
-    ziel: { art: "intern", pfad: `/vorlagen/${slug}` },
-    ...(v.gegenEmail ? { gegenEmail: true as const } : {}),
-  };
-});
 
 const listen: DokGruppe = {
   id: "listen",

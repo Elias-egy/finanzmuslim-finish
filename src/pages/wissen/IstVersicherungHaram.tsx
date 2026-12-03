@@ -300,7 +300,7 @@ const FRAGEN: { frage: string; antwort: string }[] = [
 ];
 
 const PASST_DAZU: { to: string; name: string; text: string }[] = [
-  { to: "/vorlagen/vertrags-ampel", name: "Halal Vertrags-Check", text: "Weitere Verträge aus dem Alltag auf einen Blick." },
+  { to: "/vorlagen/vertrags-ampel/voll-6kd2", name: "Halal Vertrags-Check", text: "Weitere Verträge aus dem Alltag auf einen Blick." },
   { to: "/blog/ist-leasing-haram", name: "Ist Leasing haram?", text: "Warum beim Leasing eine Vollkasko verlangt wird." },
   { to: "/blog/gharar", name: "Was ist Gharar?", text: "Der unsichere Vertrag einfach erklärt." },
   { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "Warum Geld gegen mehr Geld verboten ist." },

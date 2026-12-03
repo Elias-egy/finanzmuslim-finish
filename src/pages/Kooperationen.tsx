@@ -7,17 +7,25 @@ import { Check, Mail } from "lucide-react";
  *
  * Beantwortet, was Bewerbungsformulare abfragen: Reichweite, Zielgruppe,
  * Themen, Werbeformen, Bedingungen. Zahlen nur mit Stand, nur aktuelle,
- * nie Vergleiche mit frueher. Quelle: data/ig-history.csv und
- * data/tiktok-history.csv im Vault.
+ * nie Vergleiche mit frueher, immer abgerundet.
+ *
+ * VG24-05 (Elias 03.12.2026: „Ich habe jetzt über 20.000 … mit den richtigen Daten. Auch TikTok auch. … Mach Instagram Aufrufe. Newsletter
+ * mit über wie vielen Leuten würde ich da noch reinpacken“). Quellen:
+ * - Instagram 20.903 Follower: Server agentos-vps ~/content-analyse/data/ig-account-history.csv, Zeile 2026-12-03 (Graph API).
+ * - Instagram 4.324.224 Aufrufe: dieselbe Datei, Spalte views, Summe 03.11. bis 02.12.2026 (30 volle Tage, keiner fehlt).
+ * - TikTok 6.143 Follower: Vault data/tiktok.json, stand 2026-12-03 (Display API).
+ * - Newsletter „über 1.600“ und Instagram „über 20.000“: Elias 03.12.2026 (raw/2026-12-03-elias-vg24-07-kooperation-ueber-20000-newsletter-ueber-1600.md)
+ *   (MailerLite). Eine neuere Zahl lag nicht vor, deshalb steht ihr Datum an der Kachel.
+ * Weggefallen: „1,5 Mio.+ Aufrufe auf TikTok“ (Stand 16.09.) für die Instagram-Aufrufe, „80+ Seiten“ für den Newsletter.
  */
 
-const STAND = "16.09.2026";
+const STAND = "03.12.2026";
 
 const reichweite = [
-  { wert: "11.600+", was: "Follower auf Instagram", wo: "@finanz.muslim" },
-  { wert: "5.000+", was: "Follower auf TikTok", wo: "@finanz.muslim" },
-  { wert: "1,5 Mio.+", was: "Aufrufe auf TikTok", wo: "alle Videos zusammen" },
-  { wert: "80+", was: "Seiten auf finanzmuslim.com", wo: "Beiträge, Vergleiche, Rechner" },
+  { wert: "Über 20.000", was: "Follower auf Instagram", wo: "@finanz.muslim" },
+  { wert: "4,3 Mio.+", was: "Aufrufe auf Instagram", wo: "in den letzten 30 Tagen" },
+  { wert: "6.100+", was: "Follower auf TikTok", wo: "@finanz.muslim" },
+  { wert: "Über 1.600", was: "Abonnenten im Newsletter", wo: "Stand 03.12.2026" },
 ];
 
 const themen = [

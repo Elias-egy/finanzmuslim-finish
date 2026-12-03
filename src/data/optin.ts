@@ -38,7 +38,11 @@ export type OptinFreebie = {
   knopf: string;
   /** Frage an der Schnittkante der Ausschnitt-Seite. */
   frage: string;
-  /** Die offene Seite zum Freebie. */
+  /**
+   * Die Seite zum Freebie. Seit VG24-05 (Elias 03.12.2026: „Diese Vorlagen, Slash Vorlagen. Das kann alles weg“) gibt es keine
+   * offenen Ausschnitt-Seiten mehr, darum steht hier die Startseite. Die volle Fassung kommt nur über ManyChat oder die Mail
+   * (kein Schlüssellink auf der Danke-Seite, danke.test.tsx).
+   */
   seite: string;
   schluessel?: string;
   motiv?: MotivName;
@@ -65,7 +69,7 @@ export const optinFreebies: OptinFreebie[] = [
     nutzen: "Sieh alle 100 Titel mit Prüfergebnis, von Apple bis Nike, mit Stand und Fundstelle.",
     knopf: "Liste holen",
     frage: "Ist deine Aktie dabei?",
-    seite: "/vorlagen/top-100-halal-aktien",
+    seite: "/",
     schluessel: "voll-8mq4",
     motiv: "aktienPruefen",
   },
@@ -78,7 +82,7 @@ export const optinFreebies: OptinFreebie[] = [
     nutzen: "Finde jede Anlage, die du wirklich kaufen kannst, mit ISIN und Prüfstelle.",
     knopf: "Liste holen",
     frage: "Du willst die ganze Liste?",
-    seite: "/vorlagen/halal-anlagen",
+    seite: "/",
     schluessel: "voll-3tz9",
     motiv: "liste",
   },
@@ -92,7 +96,7 @@ export const optinFreebies: OptinFreebie[] = [
     nutzen: "Sieh auf einen Blick, welcher Vertrag grün, gelb oder rot ist, und die Bedingung dahinter.",
     knopf: "Vertrags-Check holen",
     frage: "Welche Farbe hat dein Vertrag?",
-    seite: "/vorlagen/vertrags-ampel",
+    seite: "/",
     schluessel: "voll-6kd2",
     motiv: "ampel",
   },
@@ -105,7 +109,7 @@ export const optinFreebies: OptinFreebie[] = [
     nutzen: "Lies jedes Bittgebet mit Arabisch, Übersetzung und Fundstelle.",
     knopf: "Duas holen",
     frage: "Welche Dua suchst du?",
-    seite: "/vorlagen/rizq",
+    seite: "/",
     schluessel: "voll-9pw5",
     motiv: "kompass",
   },
@@ -119,7 +123,7 @@ export const optinFreebies: OptinFreebie[] = [
     nutzen: "Prüfe jeden Weg zu Gold, bevor du zahlst: Urteil, Grund und Beispiel.",
     knopf: "Gold-Check holen",
     frage: "Wie kaufst du dein Gold?",
-    seite: "/vorlagen/gold-check",
+    seite: "/",
     schluessel: "voll-7gc3",
     motiv: "gold",
   },
@@ -132,7 +136,7 @@ export const optinFreebies: OptinFreebie[] = [
     nutzen: "Prüfe jeden Anbieter vor der Unterschrift: Urteil, Wortlaut und Rechenbeispiel.",
     knopf: "Auto-Abo-Check holen",
     frage: "Welches Abo passt zu dir?",
-    seite: "/vorlagen/auto-abo-check",
+    seite: "/",
     schluessel: "voll-2ak6",
     motiv: "auto",
   },

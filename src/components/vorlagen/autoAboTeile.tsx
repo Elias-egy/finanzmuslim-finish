@@ -167,17 +167,3 @@ export const AUTO_QUELLEN =
 export const AUTO_RECHTSHINWEIS =
   "Diese Seite gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Sie ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechts-, Steuer- oder Anlageberatung. AGB ändern sich: Lies vor der Unterschrift deinen eigenen Vertrag und lege ihn im Zweifel einem Gelehrten vor, dem du vertraust.";
 
-export const AUTO_CTAS = [
-  {
-    titel: "Auto ohne Kredit ansparen",
-    text: "Rechne aus, wie viel du im Monat zurücklegst und wann du das Auto bar bezahlst.",
-    buttonLabel: "Zum Sparzielrechner",
-    to: "/sparzielrechner",
-  },
-  {
-    titel: "Welche Verträge gehen?",
-    text: "Sieh zwölf Verträge aus dem Alltag mit Farbe und Bedingung, von der Kreditkarte bis zur Versicherung.",
-    buttonLabel: "Zum Halal Vertrags-Check",
-    to: "/vorlagen/vertrags-ampel",
-  },
-];

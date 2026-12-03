@@ -1,6 +1,6 @@
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { optinAdressen } from "@/data/optin";
-import { holAdressen } from "@/data/holSeiten";
+import { ENTFERNTE_FREEBIE_ADRESSEN } from "@/data/entfernteFreebies";
 import { ALTE_GUIDE_SCHLUESSEL } from "@/data/alteGuideAdressen";
 import { partnerLinks } from "@/data/partnerLinks";
 import { START_LINKS } from "@/data/startLinks";
@@ -10,7 +10,7 @@ import { PLAN_PFAD } from "./portfolioPlan";
 import { QUIZ_PFAD } from "./portfolioQuizPfad";
 import { GESCHAEFT_CHECK_PFAD } from "./geschaeftskontoCheckPfad";
 import { BOYKOTT_PFAD } from "./boykottListe";
-import { BF_TEASER_PFAD, BF_VOLL_PFAD } from "./boykottfreiPfad";
+import { BF_VOLL_PFAD } from "./boykottfreiPfad";
 import { GOLD_PFAD } from "./goldPlan";
 import { ETF_PFAD } from "./etfPlan";
 import { SUKUK_PFAD } from "./sukukPlan";
@@ -59,13 +59,6 @@ export type Route = {
 const wissenBeitrag = (slug: string, datei: string): Route => ({
   pfad: `/blog/${slug}`,
   quelle: [`src/pages/wissen/${datei}`, "src/components/BeitragSeite.tsx"],
-  changefreq: "monthly",
-  prioritaet: "0.7",
-});
-
-const vorlage = (slug: string, datei: string): Route => ({
-  pfad: `/vorlagen/${slug}`,
-  quelle: [`src/pages/vorlagen/${datei}`, "src/components/VorlagenSeite.tsx"],
   changefreq: "monthly",
   prioritaet: "0.7",
 });
@@ -132,12 +125,9 @@ export const festeRouten: Route[] = [
   wissenBeitrag("trading-forex-cfd", "TradingForexCfd.tsx"),
   wissenBeitrag("zakat-auf-aktien-etf-krypto", "ZakatAufAktienEtfKrypto.tsx"),
 
-  // /vorlagen/halal-anlagen steht nicht mehr hier: noindex, siehe nichtIndexiert (RN19).
-  vorlage("aktien-check", "AktienCheck.tsx"),
-  vorlage("top-100-halal-aktien", "Top100HalalAktien.tsx"),
-  // SEO92: Übersicht /vorlagen und die Freebies Vertrags-Ampel, Rizq, Baraka-Blocker, Gold-Check, Auto-Abo-Check,
-  // Girokonto-Bonus und Broker-Vergleich stehen nicht mehr hier: „Freebies bei Google aus“ (31.10.), siehe FREEBIES_AUS.
-  // Aktien-Check und Top 100 bleiben, bis /blog/halal-aktien live ist (Plan seo89-anlagen-seiten-strategie 3.6).
+  // VG24-05 (Elias 03.12.2026: „Diese Vorlagen, Slash Vorlagen. Das kann alles weg“): Aktien-Check und Top 100 sind raus aus der
+  // Sitemap, ihre Adressen leiten auf die Startseite (src/data/entfernteFreebies.ts). Die übrigen Freebies sind seit SEO92 bei
+  // Google aus, siehe FREEBIES_AUS.
 
   // RN19 (19.11.2026, Elias RN18-20): „alles Mögliche findest du bei Dokumente“. Hauptwort „depotübertrag formular“.
   { pfad: "/dokumente", quelle: ["src/pages/Dokumente.tsx", "src/data/dokumente.ts"], changefreq: "monthly", prioritaet: "0.8" },
@@ -228,11 +218,7 @@ export const alleRouten = (): Route[] => [...festeRouten, ...landRouten(), ...an
  */
 export const FREEBIES_AUS: string[] = [
   // "/vorlagen" (die alte Übersicht) ist seit VG24-02 eine Weiterleitung auf die Startseite, siehe weiterleitungen.
-  "/vorlagen/vertrags-ampel",
-  "/vorlagen/rizq",
-  "/vorlagen/baraka-blocker",
-  "/vorlagen/gold-check",
-  "/vorlagen/auto-abo-check",
+  // VG24-05: Vertrags-Ampel, Rizq, Baraka-Blocker, Gold-Check und Auto-Abo-Check (offene Seiten) sind weg, siehe entfernteFreebies.ts.
   "/vorlagen/girokonto-bonus",
   "/vorlagen/broker-vergleich",
   "/vorlagen/geschaeftskonto-vergleich",
@@ -255,10 +241,8 @@ export const nichtIndexiert: string[] = [
   ETF_PFAD,
   // Sukuk-Plan zum Wort „Sukuk“ (MC7f), ebenso nur über den Link aus dem Instagram-Chat
   SUKUK_PFAD,
-  // Opt-in-Seite (DM), Danke-Seite und volle Fassung je gesperrtem Freebie, siehe src/data/optin.ts
-  ...optinAdressen(),
-  // VG24-02 (Elias 03.12.2026): Zwischenseite je Freebie für YouTube, nirgends verlinkt, siehe src/data/holSeiten.ts
-  ...holAdressen(),
+  // Opt-in-Seite (DM), Danke-Seite und volle Fassung je gesperrtem Freebie, siehe src/data/optin.ts; ohne die entfernten (VG24-05)
+  ...optinAdressen().filter((p) => !ENTFERNTE_FREEBIE_ADRESSEN.includes(p)),
   "/newsletter/archiv",
   // Halal Starter Guide (SEO92, Elias 30.11.2026 auf „Soll die Guide-Seite bei Google gefunden werden?“: „Nein, ich würde mal sagen
   // nicht.“): Anmeldeseite wie jedes Freebie bei Google aus, Leser kommen über Instagram, Mails und Startseite.
@@ -275,12 +259,7 @@ export const nichtIndexiert: string[] = [
   "/sparkassen-broker",
   // DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“ zum Verschicken in DMs. Ohne Eintrag hier keine eigene Datei, der Hoster antwortet mit 404.
   "/norisbank",
-  // Freebie „Halal-Anlagen-Liste“ (nur für Instagram, Elias SEO19: „Freebies müssen nicht SEO-optimiert sein“) trug „Halal Anlagen
-  // Liste“ im Title und teilte sich mit der Datenbank dieselben Suchen (Search Console 90 Tage: 154 Einblendungen dort,
-  // 287 auf /halal-anlagen, beide auf Position 40 bis 90). Seitenkarte: Datenbank ist die Seite, die Vorlage der Trichter, bei Google aus (RN19).
-  "/vorlagen/halal-anlagen",
-  // Freebie „Halal und boykottfrei“ (RN20, Video 26 boykottfreie Halal-Aktien): kurze Seite und volle Liste unter geheimem Pfad, beide noindex.
-  BF_TEASER_PFAD,
+  // Freebie „Halal und boykottfrei“ (RN20, Wort FREE): volle Liste unter geheimem Pfad, noindex. Die kurze Seite ist seit VG24-05 weg.
   BF_VOLL_PFAD,
   // SEO99: neuer Blog-Aufbau, Wechsel-Anleitung im Entwurf und Probeseite der Bausteine, beide noindex und nicht in der Sitemap.
   "/blog/trade-republic-depotuebertrag",
@@ -292,7 +271,7 @@ export const nichtIndexiert: string[] = [
  * „noindex, nofollow“. Die Seite setzt das selbst über `Seo` (`noindexFolgen`), scripts/prerender.mjs liest diese Liste, damit
  * der Build es nicht wieder auf „nofollow“ zurücksetzt. SEO92, Plan 2026-11-30-seo89-anlagen-seiten-strategie.md Abschnitt 3.6.
  */
-export const noindexFolgen: string[] = ["/vorlagen/halal-anlagen", ...FREEBIES_AUS];
+export const noindexFolgen: string[] = [...FREEBIES_AUS];
 
 /**
  * Adressen, die nur weiterleiten. Auf einem statischen Hoster gibt es kein
@@ -368,6 +347,9 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   // nicht auf meiner Webseite sein“): die alte Übersicht ist weg. Alte Mails („Alle Listen ansehen“) und Make (leeres Feld liste)
   // zeigen noch auf /vorlagen, darum leitet die Adresse auf die Startseite statt 404.
   { von: "/vorlagen", nach: "/" },
+  // VG24-05 (Elias 03.12.2026: „Vorlagen gibt es, sollten wir gar nicht mehr haben“): nur die Freebies aus den Instagram-Abläufen
+  // bleiben. Die übrigen Adressen leiten auf die Startseite, alte Mails landen so nicht im 404.
+  ...ENTFERNTE_FREEBIE_ADRESSEN.map((von) => ({ von, nach: "/" })),
 ];
 
 export const bewusstDraussen: { pfad: string; grund: string }[] = [
@@ -389,7 +371,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/dein-gold/:schluessel", grund: "Gold-Plan nur ueber den Link aus dem Instagram-Chat, setzt noindex" },
   { pfad: "/dein-etf/:schluessel", grund: "ETF-Plan nur ueber den Link aus dem Instagram-Chat, setzt noindex" },
   { pfad: "/dein-sukuk/:schluessel", grund: "Sukuk-Plan nur ueber den Link aus dem Instagram-Chat, setzt noindex" },
-  { pfad: "/hol/:wort", grund: "Zwischenseite je Freebie für YouTube (VG24-02), nirgends verlinkt, setzt noindex" },
+  { pfad: "/hol/*", grund: "Weiterleitung auf die Startseite (VG24-05), die Zwischenseiten /hol/<wort> sind weg" },
   { pfad: "/vorlagen", grund: "Weiterleitung auf die Startseite (VG24-02), die alte Übersicht der Freebies ist weg" },
   { pfad: "/gratis/:freebie", grund: "Opt-in-Seite fuer die Instagram-DM, kein eigener Suchbegriff, setzt noindex" },
   { pfad: "/danke/:freebie", grund: "Danke-Seite nach der Anmeldung, setzt noindex" },
@@ -410,8 +392,6 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/sparkassen-broker", grund: "Brücke zum Verschicken in DMs (DM2), nicht im Hauptsystem, setzt noindex" },
   { pfad: "/depot-nummer-1", grund: "Weiterleitung auf die Nummer 1 des Depot-Vergleichs (Guides), gehört nicht in den Index" },
   { pfad: "/norisbank", grund: "Seite „Warum die Norisbank meine Nummer 1 ist“ für die DMs (DM2), nimmt dem Girokonto-Vergleich die Suchen weg, setzt noindex" },
-  { pfad: "/vorlagen/halal-anlagen", grund: "Freebie-Liste nur für Instagram, nimmt der Datenbank /halal-anlagen die Suchen weg, setzt noindex (RN19)" },
-  { pfad: BF_TEASER_PFAD, grund: "Freebie zum Video 26 boykottfreie Halal-Aktien, nur ueber den Link aus dem Video, setzt noindex (RN20)" },
   { pfad: BF_VOLL_PFAD, grund: "volle Liste des Freebies Halal und boykottfrei, geheimer Pfad, setzt noindex (RN20)" },
   { pfad: "/blog/trade-republic-depotuebertrag", grund: "Wechsel-Anleitung im Entwurf, setzt noindex (SEO99)" },
   { pfad: "/blog/baustein-probe", grund: "Probeseite der Blog-Bausteine, setzt noindex (SEO99)" },

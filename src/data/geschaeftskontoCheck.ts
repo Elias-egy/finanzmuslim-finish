@@ -109,6 +109,10 @@ export const passtRechtsform = (a: RohAnbieter, r: GRechtsform): boolean => {
   return a.werte.kapitalgesellschaft === true && fuerWenHat(a, "GbR");
 };
 const bargeldFrei = (a: RohAnbieter) => w(a, "einzahlen") === "0 €";
+/** Bargeld einzahlen geht überhaupt (mit oder ohne Gebühr); „Nicht möglich“ und „Nicht angegeben“ nicht. */
+const bargeldMoeglich = (a: RohAnbieter) => !["", "Nicht möglich", "Nicht angegeben"].includes(w(a, "einzahlen"));
+/** Kontoführung im Monat als Zahl („7,99 €“ → 7,99), für die Kosten bei „Bargeld ja“. */
+const monatlich = (a: RohAnbieter) => Number(w(a, "kontofuehrung").replace(/\./g, "").replace(",", ".").match(/[\d.]+/)?.[0] ?? Infinity);
 const hatUnterkonten = (a: RohAnbieter) => Boolean(w(a, "unterkonten")) && w(a, "unterkonten") !== "Keine";
 const ohneGrundgebuehr = (a: RohAnbieter) => w(a, "kontofuehrung") === "0 €";
 
@@ -118,13 +122,19 @@ export const gKandidaten = (reihe: RohAnbieter[] = geschaeftsReihe): RohAnbieter
 /**
  * Das Match: das erste Konto der Vergleichs-Reihenfolge, das zu allen Antworten passt. Passt keins, fällt zuerst „Was ist dir wichtiger?“
  * weg, dann das Bargeld; die Rechtsform bleibt immer (bei „GbR, UG oder GmbH“ zuletzt: UG und GmbH ohne GbR).
+ *
+ * Bargeld ja (VG24-05, Elias 03.12.: „8 Euro im Monat bei Bonk. Ist das nicht viel? … der Vergleich muss wirklich stimmig sein“): Accountable und
+ * Vivid vorn nehmen kein Bargeld an. Dann zählt jedes Konto, bei dem Einzahlen überhaupt geht, das mit der niedrigsten Kontoführung zuerst, bei
+ * gleichem Preis der Platz im Vergleich. Vorher galt nur „Einzahlen 0 €“, und das traf bunq Core nach einem Finanzfluss-Wert, den bunq selbst
+ * nicht nennt (2,5 %, 100 € im Monat frei).
  */
 export const gMatch = (a: GAntworten, reihe: RohAnbieter[] = geschaeftsReihe): RohAnbieter | null => {
   const r = a.rechtsform;
   if (!r) return null;
-  const k = gKandidaten(reihe);
+  const alle = gKandidaten(reihe);
+  const k = a.bargeld === "ja" ? alle.map((x, i) => ({ x, i })).sort((p, q) => monatlich(p.x) - monatlich(q.x) || p.i - q.i).map((z) => z.x) : alle;
   const wichtig = (x: RohAnbieter) => (a.wichtig === "unterkonten" ? hatUnterkonten(x) : a.wichtig === "kosten" ? ohneGrundgebuehr(x) : true);
-  const bar = (x: RohAnbieter) => (a.bargeld === "ja" ? bargeldFrei(x) : true);
+  const bar = (x: RohAnbieter) => (a.bargeld === "ja" ? bargeldMoeglich(x) : true);
   const stufen: ((x: RohAnbieter) => boolean)[] = [
     (x) => passtRechtsform(x, r) && bar(x) && wichtig(x),
     (x) => passtRechtsform(x, r) && bar(x),
@@ -222,6 +232,7 @@ const gVorteile = (k: RohAnbieter, a: GAntworten): string[] => {
   const vorn: string[] = [];
   // SEO89 Seiten-Prüfer S4: nie ein grüner Haken auf „Bargeld einzahlen: Nicht möglich“
   if (a.bargeld === "ja" && bargeldFrei(k)) vorn.push("Bargeld einzahlen ohne Gebühr");
+  else if (a.bargeld === "ja" && bargeldMoeglich(k)) vorn.push(`Bargeld einzahlen: ${w(k, "einzahlen")}`);
   if (a.wichtig === "unterkonten" && hatUnterkonten(k)) vorn.push(`Unterkonten: ${unterkonten(k)}`);
   if (a.wichtig === "kosten" && ohneGrundgebuehr(k)) vorn.push("Kostenlose Kontoführung");
   // SEO89 Seiten-Prüfer S2: Halal als ein Haken, danach Leistung und Kosten (woerter-und-ton Z. 41)
@@ -237,7 +248,7 @@ export const gErgebnisAus = (a: GAntworten, quelle: GQuelle, reiheDaten: RohAnbi
   if (!k || !k.link || !a.rechtsform) return null;
   const wunsch =
     a.bargeld === "ja"
-      ? bargeldFrei(k)
+      ? bargeldMoeglich(k)
         ? " und zahlst Bargeld ein"
         : ""
       : a.wichtig === "unterkonten"

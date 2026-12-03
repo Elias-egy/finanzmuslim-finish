@@ -150,7 +150,7 @@ const Base44Teilen = ({ url, titel }: { url: string; titel: string }) => {
   };
   const zeichen = "text-foreground transition-colors hover:text-primary";
   return (
-    <div data-vorlage="teilen" role="group" aria-label="Beitrag teilen" className="mt-6 flex items-center gap-4 lg:mt-[34px]">
+    <div data-vorlage="teilen" role="group" aria-label="Beitrag teilen" className="mt-4 flex items-center gap-4 md:mt-6 lg:mt-[34px]">
       <span className="text-[14px] leading-5 text-foreground">Teilen</span>
       <a
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
@@ -217,7 +217,8 @@ export const Base44Kopf = ({
       data-variante="base44"
       className={cn("pb-0 lg:border-b lg:pb-20 lg:min-h-[clamp(649px,calc(100svh-219px),761px)]", LINIE)}
     >
-      <nav aria-label="Brotkrumen" className="text-[15px] leading-6 tracking-[0.01em] text-foreground">
+      {/* Durchgang 2 (R2): am Handy eine Zeile, gekürzt mit „…“, damit das Titelbild im ersten Schirm steht. */}
+      <nav aria-label="Brotkrumen" className="truncate text-[15px] leading-6 tracking-[0.01em] text-foreground md:whitespace-normal">
         <Link to="/blog" className="text-foreground/60 hover:text-foreground hover:underline">
           Blog
         </Link>
@@ -226,7 +227,7 @@ export const Base44Kopf = ({
         </span>
         <span aria-current="page">{titel}</span>
       </nav>
-      <div className="mt-8 lg:mt-[84px] lg:grid lg:grid-cols-[minmax(0,610px)_minmax(0,1fr)] lg:gap-x-10">
+      <div className="mt-5 md:mt-8 lg:mt-[84px] lg:grid lg:grid-cols-[minmax(0,610px)_minmax(0,1fr)] lg:gap-x-10">
         <div>
           <p data-vorlage="rubrik" className={cn("inline-block rounded-[3px] px-2.5 py-1 text-[15px] leading-5 text-foreground", SPALTE)}>
             {rubrik}
@@ -234,23 +235,26 @@ export const Base44Kopf = ({
           <h1
             className={cn(
               GROTESK,
-              "mt-6 tracking-[-0.045em] [text-wrap:balance] text-[32px] leading-[38px] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]",
+              "mt-4 tracking-[-0.045em] [text-wrap:balance] text-[clamp(22px,6.2vw,26px)] leading-[1.2] md:mt-6 md:text-[36px] md:leading-[42px] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]",
             )}
           >
             {titel}
           </h1>
-          <div data-vorlage="autorzeile" className="mt-8 lg:mt-11">
-            <img src={eliasPortrait} alt={autorName} width={52} height={52} className="h-[44px] w-[44px] rounded-[4px] object-cover md:h-[52px] md:w-[52px]" />
-            <p className="mt-3 text-[18px] font-medium leading-[24px] text-foreground md:text-[19px]">{autorName}</p>
-            <p className="mt-0.5 text-[14px] leading-[22px] text-foreground/75 md:text-[15px]">
-              Veröffentlicht <time dateTime={veroeffentlicht.iso}>{veroeffentlicht.text}</time>
-              <span aria-hidden className="mx-2 inline-block h-1 w-1 translate-y-[-3px] bg-foreground" />
-              Aktualisiert <time dateTime={aktualisiert.iso}>{aktualisiert.text}</time>
-            </p>
+          {/* Durchgang 2 (R2): am Handy Foto links, Name und Datum rechts wie bei Base44; ab md gestapelt wie bisher. */}
+          <div data-vorlage="autorzeile" className="mt-5 flex items-center gap-3 md:mt-8 md:block lg:mt-11">
+            <img src={eliasPortrait} alt={autorName} width={52} height={52} className="h-[44px] w-[44px] shrink-0 rounded-[4px] object-cover md:h-[52px] md:w-[52px]" />
+            <div className="min-w-0">
+              <p className="text-[17px] font-medium leading-[22px] text-foreground md:mt-3 md:text-[19px] md:leading-[24px]">{autorName}</p>
+              <p className="mt-0.5 text-[13px] leading-[20px] text-foreground/75 md:text-[15px] md:leading-[22px]">
+                Veröffentlicht <time dateTime={veroeffentlicht.iso}>{veroeffentlicht.text}</time>
+                <span aria-hidden className="mx-2 inline-block h-1 w-1 translate-y-[-3px] bg-foreground" />
+                Aktualisiert <time dateTime={aktualisiert.iso}>{aktualisiert.text}</time>
+              </p>
+            </div>
           </div>
           <Base44Teilen url={teilenUrl} titel={titel} />
         </div>
-        <div className="-mx-4 mt-6 md:mx-0 lg:ml-auto lg:mt-[54px] lg:w-full lg:max-w-[704px] lg:self-start">{bild}</div>
+        <div className="-mx-4 mt-5 md:mx-0 md:mt-6 lg:ml-auto lg:mt-[54px] lg:w-full lg:max-w-[704px] lg:self-start">{bild}</div>
       </div>
     </header>
   );
@@ -355,12 +359,19 @@ export const Base44Titelbild = ({ alt }: { alt: string }) => {
 export const Base44TitelbildLogos = ({
   zahl,
   bezeichnung,
-  logos,
+  logos = [],
+  anbieter,
   alt,
 }: {
   zahl: number;
   bezeichnung: string;
-  logos: { name: string; src: string }[];
+  /** Quadratische Logos als Bilddatei (Fondsanbieter beim Halal ETF). */
+  logos?: { name: string; src: string }[];
+  /**
+   * Durchgang 2 (R5, Elias VG24-05 zum Bankkonto: „aus 70 … ohne Zinsen, ohne Dispo. Norisbank … ein bisschen mehr zeigen, wie krass das ist“): statt Bilddateien die
+   * Schriftzüge der Anbieter (AnbieterLogo) in drei weißen Kacheln nebeneinander, in der Reihenfolge des Vergleichs.
+   */
+  anbieter?: AufrufLogo[];
   alt: string;
 }) => (
   <div
@@ -374,6 +385,13 @@ export const Base44TitelbildLogos = ({
     <p aria-hidden className="font-grotesk font-bold leading-none tracking-[-0.045em] text-[44px] md:text-[84px]">
       <span data-vorlage="titelbild-zahl">{zahl}</span> {bezeichnung}
     </p>
+    {anbieter ? (
+      <ol aria-hidden className="grid grid-cols-3 gap-2.5 md:gap-4">
+        {anbieter.slice(0, 3).map((k, i) => (
+          <LogoKachel key={k.id} logo={k} platz={i + 1} hoehe="h-[52px] md:h-[88px]" className="shadow-[0_10px_26px_rgb(0_0_0/.2)]" />
+        ))}
+      </ol>
+    ) : (
     <ul aria-hidden className="flex flex-wrap gap-2.5 md:gap-4">
       {logos.map((l) => (
         <li key={l.name} className="grid h-[48px] w-[48px] place-items-center rounded-[10px] bg-white shadow-[0_10px_26px_rgb(0_0_0/.2)] md:h-[84px] md:w-[84px] md:rounded-[14px]">
@@ -381,6 +399,7 @@ export const Base44TitelbildLogos = ({
         </li>
       ))}
     </ul>
+    )}
   </div>
 );
 
@@ -427,8 +446,9 @@ export const Base44Seite = ({
           >
             {children}
           </div>
-          {/* Runde 5: die Karte steht unten in der rechten Spalte, wie Base44s Karte am Ende der Seitenleiste (erst gegen Ende zu sehen, klebt nicht). */}
-          {rechts && <div className="hidden xl:flex xl:flex-col xl:justify-end">{rechts}</div>}
+          {/* Durchgang 2 (R1, Elias VG24-05: „S Broker muss in der Laptop-Version natürlich die ganze Zeit mitlaufen“): die Karte steht oben in der rechten Spalte
+              und klebt unter der Kopfleiste wie das Inhaltsverzeichnis (Base44: die Karte steht in der klebenden Seitenleiste). */}
+          {rechts && <div className="hidden xl:block">{rechts}</div>}
         </div>
       </div>
     </div>
@@ -486,13 +506,15 @@ const LogoReihe = ({ logos }: { logos: AufrufLogo[] }) => (
   </ol>
 );
 
-export type AufrufForm = "top3" | "match";
+export type AufrufForm = "top3" | "match" | "eins";
 
 /**
  * Aufruf im Text, alle drei Formen auf blauem Grund mit Körnung und gelbem oder weißem Knopf (Elias SEO100-06: „Alle ein bisschen anders
  * designt“; der gelbe Block „Top 3 aus 70“ ist weg). Seit Runde 3 ohne Etikett „Werbung“ (ein Hinweis steht unten im Beitrag).
  *  - „top3“: der Schluss-Block in klein, mittig, drei Logos nebeneinander, gelber Knopf (früh nach dem Einstieg).
  *  - „match“: „Selbsttest starten“ (Runde 5, wie im Release), Text links mit der Unterzeile, goldene Pille rechts.
+ *  - „eins“: wie „top3“, aber nur das Logo der Nr. 1 (Durchgang 2, Elias VG24-05: „nachdem du die drei zeigst im Vergleich dann direkt hier zur Nummer eins“).
+ *    Ohne Ziffer am Logo (SEO102-09); der Titel nennt Platz und Zahl aus den Daten. Übergibt `logos` mit der Nr. 1 vorn.
  * Die Form „top3-zwei“ (Logos als Zeilen, hinten) ist seit Runde 5 entfernt (Elias SEO102-09: zu viele Aufrufe hinten; SEO102-15: kein Mix aus alt und neu).
  * Führt standardmäßig auf den Depot-Vergleich (DEPOT_AUFRUF_ZIEL); „match“ übergibt das Ziel des Checks.
  */
@@ -543,11 +565,21 @@ export const Base44Aufruf = ({
     );
   }
   return (
-    <aside data-vorlage="aufruf-block" data-form="top3" aria-label={titel} className={cn(gemeinsam, "px-6 py-8 text-center md:px-9 md:py-10")} style={blauMitKorn()}>
+    <aside data-vorlage="aufruf-block" data-form={form} aria-label={titel} className={cn(gemeinsam, "px-6 py-8 text-center md:px-9 md:py-10")} style={blauMitKorn()}>
       <AufrufTitel className="text-[28px] leading-[32px] md:text-[32px] md:leading-[36px]">{titel}</AufrufTitel>
       {satz && <p className="mx-auto mt-3 max-w-[460px] text-[16px] leading-6 text-white/90">{satz}</p>}
-      <LogoReihe logos={drei} />
-      <AufrufLink ziel={ziel} partner={partner} mess={{ fassung: "c3", platz: stelle }} className={KNOPF_GELB}>
+      {form === "eins" ? (
+        <EinLogo logo={drei[0]} hoehe="h-[80px] md:h-[88px]" className="mx-auto my-6 w-[200px] shadow-[0_10px_26px_rgb(0_0_0/.18)] md:w-[230px]" />
+      ) : (
+        <LogoReihe logos={drei} />
+      )}
+      <AufrufLink
+        ziel={ziel}
+        partner={partner}
+        mess={{ fassung: form === "eins" ? "e1" : "c3", platz: stelle }}
+        ariaLabel={form === "eins" && !knopf.includes(drei[0].name) ? `${knopf} bei ${drei[0].name}` : undefined}
+        className={KNOPF_GELB}
+      >
         {knopf}
         <Pfeil />
       </AufrufLink>
@@ -608,8 +640,8 @@ const EinLogo = ({ logo, hoehe, className }: { logo: AufrufLogo; hoehe: string; 
  * `rechts` von `Base44Seite` (nur ab xl sichtbar). Runde 5 (Elias SEO102-09: „Entdecke unsere Nummer 1. Jetzt hast du es einfach als gesetzt genommen … Guck mal
  * wirklich, was die Anbieter haben“): Base44 hat keine Karte „unsere Nr. 1“. Seine Karte in der Seitenleiste wiederholt den Schluss („Go ahead. Build it yourself.“
  * und „Start building“, gezählt in base44-aufrufe-zaehlung.md); darum zeigt diese Karte denselben Titel, dasselbe Logo und denselben Knopf wie `Base44Schluss`.
- * Am Handy gibt es sie nicht (Base44 auch nicht), dort steht nur der Schluss. Sie klebt nicht (Elias SEO102-14: „dass dieses Norisbank mit nach unten geht … Warum
- * geht das so die ganze Zeit mit?“); mit dem Text läuft nur das Inhaltsverzeichnis, wie bei Base44 und im Geschäftskonto-Vergleich.
+ * Am Handy gibt es sie nicht (Base44 auch nicht), dort steht nur der Schluss. Durchgang 2 (Elias VG24-05: „S Broker muss in der Laptop-Version natürlich die ganze Zeit
+ * mitlaufen“, neuer als SEO102-14): sie klebt unter der Kopfleiste (top 100 px wie das Inhaltsverzeichnis) und läuft in allen drei Beiträgen mit.
  */
 export const Base44AufrufRechts = ({
   titel,
@@ -626,7 +658,7 @@ export const Base44AufrufRechts = ({
   /** `ziel` ist ein Partnerlink (/out/<kurzname>): rel sponsored, Sternchen am Knopftext. */
   partner?: boolean;
 }) => (
-  <aside data-vorlage="aufruf-rechts" aria-label={titel} className="rounded-[16px] px-5 pb-6 pt-5 text-white" style={blauMitKorn()}>
+  <aside data-vorlage="aufruf-rechts" aria-label={titel} className="sticky top-[100px] rounded-[16px] px-5 pb-6 pt-5 text-white" style={blauMitKorn()}>
     <AufrufTitel className="text-[22px] leading-[27px] [text-wrap:balance]">{titel}</AufrufTitel>
     {logo && <EinLogo logo={logo} hoehe="h-[64px]" className="my-5 shadow-[0_8px_22px_rgb(0_0_0/.16)]" />}
     <AufrufLink

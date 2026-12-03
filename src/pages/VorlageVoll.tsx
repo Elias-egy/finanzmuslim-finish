@@ -12,8 +12,7 @@ const voll: Record<string, React.LazyExoticComponent<() => JSX.Element>> = {
   "halal-anlagen": lazy(() => import("./vorlagen/HalalAnlagenVoll.tsx")),
   "vertrags-ampel": lazy(() => import("./vorlagen/VertragsAmpelVoll.tsx")),
   rizq: lazy(() => import("./vorlagen/RizqVoll.tsx")),
-  "gold-check": lazy(() => import("./vorlagen/GoldCheckVoll.tsx")),
-  "auto-abo-check": lazy(() => import("./vorlagen/AutoAboCheckVoll.tsx")),
+  // VG24-05: Gold-Check und Auto-Abo-Check sind weg (kein Instagram-Ablauf verschickt sie), ihre Adressen leiten auf die Startseite.
 };
 
 const VorlageVoll = () => {

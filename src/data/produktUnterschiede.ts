@@ -273,18 +273,18 @@ export const PRODUKT_UNTERSCHIEDE: Record<UnterschiedKategorie, Record<string, P
   geschaeftskonto: {
     "bunq-free-business": {
       titel: "Die vier Konten von bunq",
-      satz: "Kostet nichts im Monat, jede Buchung kostet 0,13 €. Dazu: 3 Unterkonten, Bargeld abheben kostet 2,99 €, Bargeld einzahlen kostet 0,5 %.",
-      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „bunq Free Business“, Stand 11.11.2026",
+      satz: "Kostet nichts im Monat, jede Buchung kostet 0,13 €. Dazu: 3 Unterkonten, Bargeld abheben kostet 2,99 €, Bargeld einzahlen geht nicht.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „bunq Free Business“, Stand 11.11.2026; Bargeld einzahlen laut bunq Entgeltinformationen, live gegengelesen 03.12.2026",
     },
     "bunq-core-business": {
       titel: "Die vier Konten von bunq",
-      satz: "Kostet 7,99 € im Monat, 250 Buchungen im Jahr sind frei, danach 0,13 €. Dazu: 5 Unterkonten, Bargeld abheben kostet 0,99 €, Bargeld einzahlen kostet nichts.",
-      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „bunq Core Business“, Stand 11.11.2026",
+      satz: "Kostet 7,99 € im Monat, 250 Buchungen im Jahr sind frei, danach 0,13 €. Dazu: 5 Unterkonten, Bargeld abheben kostet 0,99 €, Bargeld einzahlen kostet 2,5 %, 100 € im Monat sind frei.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „bunq Core Business“, Stand 11.11.2026; Bargeld einzahlen laut bunq Entgeltinformationen, live gegengelesen 03.12.2026",
     },
     "bunq-pro-business": {
       titel: "Die vier Konten von bunq",
-      satz: "Kostet 13,99 € im Monat, 250 Buchungen im Jahr sind frei, danach 0,13 €. Dazu: 25 Unterkonten, Bargeld abheben kostet nichts, Bargeld einzahlen kostet 0,5 %.",
-      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „bunq Pro Business“, Stand 11.11.2026",
+      satz: "Kostet 13,99 € im Monat, 250 Buchungen im Jahr sind frei, danach 0,13 €. Dazu: 25 Unterkonten, Bargeld abheben kostet nichts, Bargeld einzahlen kostet 2,5 %, 100 € im Monat sind frei.",
+      beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „bunq Pro Business“, Stand 11.11.2026; Bargeld einzahlen laut bunq Entgeltinformationen, live gegengelesen 03.12.2026",
     },
     "bunq-elite-business": {
       titel: "Die vier Konten von bunq",

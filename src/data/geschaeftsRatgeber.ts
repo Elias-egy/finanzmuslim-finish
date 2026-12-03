@@ -86,7 +86,8 @@ const BEST_FUER: Record<string, string> = {
   n26: "Freiberufler mit Unterkonten",
   vivid: "GmbH und UG ohne Grundgebühr",
   accountable: "Freiberufler, Gewerbe und GbR",
-  bunq: "Bargeld einzahlen ohne Gebühr",
+  // VG24-05: bunq nennt 2,5 % fürs Einzahlen (100 € im Monat frei), „ohne Gebühr“ stimmte nicht; für GbR, UG und GmbH ist es das günstigste Konto mit Bargeld.
+  bunq: "GbR, UG und GmbH mit Bargeld",
   ing: "OHG und KG mit Bargeld",
 };
 export const bestFuer = (a: RohAnbieter) => BEST_FUER[a.haus ?? ""] ?? fuerWen(a);
@@ -121,7 +122,9 @@ export const geschaeftsWasPasst: { wenn: string; a: RohAnbieter }[] = (
     { wenn: "Freiberufler oder Gewerbe bist und Unterkonten für die Steuer willst", a: geschaeftsKonto("accountable-geschaeftskonto") },
     { wenn: "Freiberufler oder Gewerbe bist und im Monat nichts zahlen willst", a: geschaeftsKonto("accountable-geschaeftskonto") },
     { wenn: "eine GbR, UG oder GmbH führst", a: geschaeftsKonto("vivid-business-free-start") },
-    { wenn: "Bargeld einzahlen willst, ohne dafür zu zahlen", a: geschaeftsKonto("bunq-core-business") },
+    // VG24-05: wie der Selbsttest bei „Bargeld ja“: das günstigste Konto, das Bargeld annimmt (Accountable und Vivid nehmen keins).
+    { wenn: "Freiberufler oder Gewerbe bist und Bargeld einzahlen willst", a: geschaeftsKonto("n26-business-standard") },
+    { wenn: "eine GbR, UG oder GmbH führst und Bargeld einzahlen willst", a: geschaeftsKonto("bunq-core-business") },
   ] as { wenn: string; a: RohAnbieter | undefined }[]
 ).filter((z): z is { wenn: string; a: RohAnbieter } => Boolean(z.a));
 

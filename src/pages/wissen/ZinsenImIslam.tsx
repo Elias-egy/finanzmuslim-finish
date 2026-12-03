@@ -385,7 +385,7 @@ const ZinsenImIslam = () => (
       boxOben={{
         kategorie: "Vorlage",
         ueberschrift: "Welche deiner Verträge betroffen sind",
-        linkZiel: "/vorlagen/vertrags-ampel",
+        linkZiel: "/vorlagen/vertrags-ampel/voll-6kd2",
         text: "Grün, gelb oder rot für zwölf Verträge aus dem Alltag.",
         knopf: "Zum Halal Vertrags-Check",
       }}

@@ -88,11 +88,6 @@ describe("Ausschnitt der 100 Halal-Aktien", () => {
     expect(status.size).toBeGreaterThan(1);
   });
 
-  it("nennt an der Kante keinen Namen, den der offene Text schon verrät", () => {
-    const seite = readFileSync("src/pages/vorlagen/Top100HalalAktien.tsx", "utf8");
-    for (const a of kante) expect(seite).not.toContain(a.name);
-  });
-
   it("enthält selbst kein Urteil", () => {
     const text = readFileSync("src/data/top100Ausschnitt.ts", "utf8");
     expect(text).not.toMatch(/Doubtful|status:/);
@@ -120,7 +115,7 @@ describe("Ausschnitt „Dua für was?“", () => {
   });
 
   it("lädt auf der offenen Seite weder die volle Liste noch einen gesperrten Wortlaut", () => {
-    for (const datei of ["src/pages/vorlagen/Rizq.tsx", "src/components/vorlagen/rizqTeile.tsx", "src/data/duasAusschnitt.ts"]) {
+    for (const datei of ["src/components/vorlagen/rizqTeile.tsx", "src/data/duasAusschnitt.ts"]) {
       const text = readFileSync(datei, "utf8");
       expect(text).not.toMatch(/^import \{[^}]*\} from "@\/data\/duas";/m);
       const oben = new Set(duasAusschnitt.offen.map(nummerVon));
@@ -151,7 +146,7 @@ describe("Ausschnitt des Halal Vertrags-Checks", () => {
   });
 
   it("lädt auf der offenen Seite keine gesperrte Farbe und keine Bedingung", () => {
-    for (const datei of ["src/pages/vorlagen/VertragsAmpel.tsx", "src/components/vorlagen/ampelTeile.tsx", "src/data/vertragsAmpelAusschnitt.ts"]) {
+    for (const datei of ["src/components/vorlagen/ampelTeile.tsx", "src/data/vertragsAmpelAusschnitt.ts"]) {
       const text = readFileSync(datei, "utf8");
       expect(text).not.toMatch(/^import \{[^}]*\} from "@\/data\/vertragsAmpel";/m);
       for (const k of ampelAusschnitt.kante) expect(text).not.toContain(nachName.get(k.vertrag)!.woran);
@@ -197,7 +192,7 @@ describe("Ausschnitt der Halal-Anlagen", () => {
   });
 
   it("lädt auf der offenen Seite keine Kaufbarkeit", () => {
-    for (const datei of ["src/pages/vorlagen/HalalAnlagen.tsx", "src/components/vorlagen/anlagenTeile.tsx", "src/data/halalAnlagenAusschnitt.ts"]) {
+    for (const datei of ["src/components/vorlagen/anlagenTeile.tsx", "src/data/halalAnlagenAusschnitt.ts"]) {
       const text = readFileSync(datei, "utf8");
       expect(text).not.toMatch(/^import \{[^}]*\} from "@\/data\/(anlagenKaufbar|halalAnlagenKauf)";/m);
     }
@@ -235,7 +230,7 @@ describe("Ausschnitt des Gold-Checks", () => {
 
   it("lädt auf der offenen Seite keinen gesperrten Grund und kein gesperrtes Beispiel", () => {
     const oben = new Set(goldAusschnitt.offen.map((f) => f.id));
-    for (const datei of ["src/pages/vorlagen/GoldCheck.tsx", "src/components/vorlagen/goldTeile.tsx", "src/data/goldCheckAusschnitt.ts"]) {
+    for (const datei of ["src/components/vorlagen/goldTeile.tsx", "src/data/goldCheckAusschnitt.ts"]) {
       const text = readFileSync(datei, "utf8");
       expect(text).not.toMatch(/^import (?!type )[^;]*from "(@\/data\/|\.\/)goldCheck";/m);
       for (const f of goldFaelle.filter((x) => !oben.has(x.id))) {
@@ -300,7 +295,7 @@ describe("Ausschnitt des Auto-Abo-Checks", () => {
   });
 
   it("lädt auf der offenen Seite kein Urteil, keinen Grund und keinen Wortlaut", () => {
-    for (const datei of ["src/pages/vorlagen/AutoAboCheck.tsx", "src/components/vorlagen/autoAboTeile.tsx", "src/data/autoAboCheckAusschnitt.ts"]) {
+    for (const datei of ["src/components/vorlagen/autoAboTeile.tsx", "src/data/autoAboCheckAusschnitt.ts"]) {
       const text = readFileSync(datei, "utf8");
       expect(text).not.toMatch(/^import (?!type )[^;]*from "(@\/data\/|\.\/)autoAboCheck";/m);
       for (const a of aboAnbieter) {

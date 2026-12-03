@@ -27,9 +27,14 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(pille.textContent).toBe("Depot");
     expect(c.querySelector("nav")!.compareDocumentPosition(pille) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(pille.compareDocumentPosition(c.querySelector("h1")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    // gestapelt: Foto, darunter der Name, darunter das Datum, jeweils eigene Zeile
+    // Durchgang 2 (R2): Foto, daneben (Handy) bzw. darunter (ab md) Name und Datum je in eigener Zeile
     const autor = c.querySelector('[data-vorlage="autorzeile"]')!;
-    expect([...autor.children].map((k) => k.tagName)).toEqual(["IMG", "P", "P"]);
+    expect([...autor.children].map((k) => k.tagName)).toEqual(["IMG", "DIV"]);
+    expect([...autor.children[1].children].map((k) => k.tagName)).toEqual(["P", "P"]);
+    for (const k of ["flex", "md:block"]) expect(autor.className).toContain(k);
+    // R2: am Handy höchstens zwei Zeilen Titel (Größe wie gemessen), Pfad eine Zeile
+    expect(c.querySelector("h1")!.className).toContain("text-[clamp(22px,6.2vw,26px)]");
+    expect(c.querySelector("nav")!.className).toContain("truncate");
     expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 16\.08\.2026.*Aktualisiert 16\.08\.2026/);
     const teilen = c.querySelector('[data-vorlage="teilen"]')!;
     expect([...teilen.querySelectorAll("a, button")].map((x) => x.getAttribute("aria-label"))).toEqual(["Auf LinkedIn teilen", "Auf WhatsApp teilen", "Link kopieren"]);
@@ -135,11 +140,12 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(knopf.className).toContain("w-full");
   });
 
-  it("Aufruf rechts: klebt nicht, blau, wiederholt den Schluss mit einem Logo ohne Ziffer, gelber Knopf, ohne Werbung", () => {
+  it("Aufruf rechts: klebt und läuft mit (Durchgang 2, R1), blau, wiederholt den Schluss mit einem Logo ohne Ziffer, gelber Knopf, ohne Werbung", () => {
     const nr1 = { id: "s-broker", name: "S Broker", domain: "sbroker.de" };
     const c = zeige(<Base44AufrufRechts titel="Die Top 3" knopfText="Ich möchte starten" ziel="/out/s-broker" logo={nr1} partner />);
     const r = c.querySelector('[data-vorlage="aufruf-rechts"]')!;
-    expect(r.className).not.toContain("sticky");
+    expect(r.className).toContain("sticky");
+    expect(r.className).toContain("top-[100px]");
     expect(r.className).toContain("text-white");
     expect(r.textContent).toContain("Die Top 3");
     // ein Logo, keine Liste mit drei Plätzen, keine Ziffer
@@ -312,8 +318,9 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(kinder[0].querySelector('[data-testid="i"]')).not.toBeNull();
     expect(kinder[1].getAttribute("data-vorlage")).toBe("beitragstext");
     expect(kinder[2].querySelector('[data-testid="r"]')).not.toBeNull();
-    // die Karte sitzt in der rechten Spalte unten
-    for (const k of ["hidden", "xl:flex", "xl:flex-col", "xl:justify-end"]) expect(kinder[2].className).toContain(k);
+    // Durchgang 2 (R1): die Karte sitzt oben in der rechten Spalte, die über die ganze Höhe geht, und klebt dort
+    for (const k of ["hidden", "xl:block"]) expect(kinder[2].className).toContain(k);
+    expect(kinder[2].className).not.toContain("xl:justify-end");
     // Mitte weiß, mit Rand
     expect(kinder[1].className).toContain("xl:bg-[hsl(var(--blog-karte))]");
     expect(kinder[1].className).toContain("xl:border");

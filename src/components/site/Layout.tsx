@@ -46,7 +46,7 @@ const Schlicht = ({
  * (`.freebie-weiss` in index.css). Der Gold-Akzent bleibt.
  */
 export const istFreebieSeite = (pfad: string) =>
-  /^\/(vorlagen|dein-plan|dein-gold|dein-etf|dein-sukuk|deine-boykottliste|hol|gratis)\//.test(pfad);
+  /^\/(vorlagen|dein-plan|dein-gold|dein-etf|dein-sukuk|deine-boykottliste|gratis)\//.test(pfad);
 
 export const Layout = ({ children }: { children: ReactNode }) => {
   useThema(); // hält die Klasse `dark` an <html> aktuell, auch auf Seiten ohne Kopf
@@ -54,8 +54,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
   // VG23-06 (Elias 03.12.2026, mit Bild der Acquisition-Roadmap-Seite): „deutlich weniger Ablenkung … alles, was Ablenkung
   // machen kann … wo man das eingeben muss, am besten entfernen aus der Seite“. /guide läuft darum wie die Opt-in-Seiten:
   // nur die Wortmarke oben, unten nur Impressum und Datenschutz, kein Menü, kein Aufruf-Knopf, kein großer Fuß.
-  // VG24-02: die Zwischenseiten je Freebie (/hol/…) laufen wie /guide.
-  if (pathname.startsWith("/gratis/") || pathname.startsWith("/hol/") || pathname === "/guide")
+  if (pathname.startsWith("/gratis/") || pathname === "/guide")
     return <Schlicht className={istFreebieSeite(pathname) ? "freebie-weiss" : ""}>{children}</Schlicht>;
   if (pathname.startsWith("/danke/")) return <Schlicht eigenerKopf>{children}</Schlicht>;
   // RN5: der Halal-Finanz-Check läuft im Vollbild ohne Menü, kein Knopf führt aus dem Ablauf heraus.

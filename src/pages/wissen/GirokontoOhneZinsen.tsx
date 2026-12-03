@@ -378,7 +378,7 @@ const GirokontoOhneZinsen = () => (
       <PasstDazu
         punkte={[
           { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "erklärt, was genau verboten ist und was ausdrücklich nicht." },
-          { to: "/vorlagen/vertrags-ampel", name: "Der Halal Vertrags-Check", text: "ordnet Girokonto, Kreditkarte, Dispo und neun weitere Verträge ein." },
+          { to: "/vorlagen/vertrags-ampel/voll-6kd2", name: "Der Halal Vertrags-Check", text: "ordnet Girokonto, Kreditkarte, Dispo und neun weitere Verträge ein." },
           { to: "/blog/halal-etf", name: "Beste Halal ETFs 2026", text: "zeigt, wohin dein Geld statt aufs Konto kann." },
           { to: "/inflationsrechner", name: "Der Inflationsrechner", text: "rechnet aus, was Liegenlassen dich über die Jahre kostet." },
         ]}
