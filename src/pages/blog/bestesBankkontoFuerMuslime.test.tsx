@@ -127,7 +127,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "top3-zwei"]);
     expect(bloecke[0].textContent).toContain(`Die besten Konten für Muslime aus ${giroAnzahl}`);
     expect(bloecke[0].querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Zeig mir den Vergleich");
-    expect(bloecke[1].textContent).toContain("Welches Konto passt zu dir?");
+    expect(bloecke[1].textContent).toContain("Noch unsicher, welches Konto passt?");
     expect(bloecke[2].textContent).toContain("Welches Konto liegt im Vergleich vorn?");
     expect(bloecke[2].textContent).toContain(`${giroOhneZinsen} der ${giroAnzahl} Girokonten kannst du ohne Zinsen nutzen. Im Vergleich siehst du, was den Unterschied macht.`);
     expect(bloecke[2].querySelector("a")!.textContent).toBe("Unterschiede ansehen");
@@ -267,5 +267,43 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(tabelle.textContent).toContain("Kontoführung¹");
     expect(tabelle.textContent).toContain("¹ Kontoführung im Monat.");
     expect(tabelle.textContent).not.toContain("*");
+  });
+  // O1: kein Absatz und kein Listenpunkt ist am Handy (390 px, Text 358 px breit, rund 40 Zeichen je Zeile) länger als sechs Zeilen, grob 240 Zeichen.
+  it("O1: jeder Absatz und jeder Listenpunkt im Text hat höchstens 240 Zeichen (höchstens sechs Zeilen am Handy)", () => {
+    const c = zeige();
+    const zuLang: string[] = [];
+    for (const e of c.querySelectorAll('[data-vorlage="beitragstext"] p, [data-vorlage="beitragstext"] li')) {
+      if (e.closest("table, aside") || e.querySelector("p")) continue;
+      const t = (e.textContent ?? "").trim();
+      if (t.length > 240) zuLang.push(`${t.length}: ${t.slice(0, 50)}`);
+    }
+    expect(zuLang).toEqual([]);
+  });
+
+  // O1 (Prüfer-Fund 10): keine Schablone. Kein Satz zum Dispo steht in zwei Einträgen gleich, die Revolut-Abhebung steht nur einmal.
+  it("O1: der Dispo-Satz der Einträge ist je Konto eigen, kein Absatz kommt in zwei Einträgen vor, die Revolut-Abhebung steht nur einmal", () => {
+    const c = zeige();
+    const artikel = [...c.querySelectorAll("article")];
+    expect(artikel.length).toBe(7);
+    const saetze = artikel.flatMap((a) => (a.textContent ?? "").replace(/\u00a0/g, " ").split(/(?<=[.!?])\s+/).filter((x) => /Dispo/.test(x)));
+    expect(new Set(saetze).size).toBe(saetze.length);
+    const absaetze = artikel.flatMap((a) => [...a.querySelectorAll("p")].map((p) => (p.textContent ?? "").trim()).filter((t) => !/^(Passt zu:|Das Wichtigste:|Kosten:)/.test(t)));
+    expect(new Set(absaetze).size).toBe(absaetze.length);
+    const revolut = (c.querySelector("article#revolut")!.textContent ?? "").replace(/\u00a0/g, " ");
+    expect((revolut.match(/5 × im Monat|5 kostenlose Abhebungen im Monat/g) ?? []).length).toBe(1);
+  });
+
+  // O2: der Aufruf in der Mitte trägt nicht den Titel einer Überschrift (Elias SEO100-09: „dass man nicht immer den gleichen Call to Action liest“)
+  it("O2: kein Titel eines Aufrufs ist gleich einer Überschrift, der Match-Aufruf heißt „Noch unsicher, welches Konto passt?“", () => {
+    const c = zeige();
+    const ueberschriften = new Set([...c.querySelectorAll("h1, h2, h3, h4")].map((h) => (h.textContent ?? "").trim()));
+    const titel = [...c.querySelectorAll('[data-vorlage="aufruf-block"], [data-vorlage="aufruf-rechts"], [data-vorlage="schluss-aufruf"]')]
+      .map((b) => (b.getAttribute("aria-label") ?? "").trim())
+      .filter(Boolean);
+    expect(titel.length).toBeGreaterThanOrEqual(4);
+    for (const t of titel) expect(ueberschriften.has(t), t).toBe(false);
+    const match = c.querySelector('[data-vorlage="aufruf-block"][data-form="match"]')!;
+    expect(match.textContent).toContain("Noch unsicher, welches Konto passt?");
+    expect(ueberschriften.has("Welches Konto passt zu dir?")).toBe(true);
   });
 });

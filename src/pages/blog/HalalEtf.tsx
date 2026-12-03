@@ -49,6 +49,7 @@ import {
   anlageVon,
   etfListe,
   etfsBei,
+  etfsMitSpendeBeleg,
   gepruefteDepots,
   kaufbarBei,
   sparplanAnzahl,
@@ -153,8 +154,17 @@ const hsbcSpanne = `${prozentZahl(Math.min(...hsbcKosten))} bis ${prozentZahl(Ma
 /** Der aktive Shariah-Fonds aus der Datenbank (Franklin Shariah Technology Fund): Kosten im Jahr und einmaliger Ausgabeaufschlag, aus halalAnlagen. */
 const AKTIV_FONDS = halalAnlagen.find((a) => a.isin === "LU2458330086")!;
 const aktivFondsAufschlag = /^([\d,]+)\s?%/.exec(AKTIV_FONDS.ausgabeaufschlag ?? "")?.[1] ?? null;
-/** Die iShares-ETFs der Liste („vier iShares“ nicht von Hand). */
-const iSharesZahl = etfListe.filter((e) => e.name.startsWith("iShares")).length;
+/**
+ * Die ETFs, bei denen laut Verkaufsprospekt der Fonds den unreinen Anteil selbst spendet (SEO102 O4): nur die mit Datenfeld `spendeBeleg`, nicht „vier iShares“
+ * von Hand. Ohne Beleg sagt der Beitrag zur Spende eines ETFs nichts.
+ */
+const spendeEtfs = etfsMitSpendeBeleg();
+const spendeZahl = spendeEtfs.length;
+const spendeNurIShares = spendeEtfs.every((e) => e.name.startsWith("iShares"));
+const SPENDE_FONDS_SATZ =
+  spendeZahl > 0
+    ? ` Bei ${spendeNurIShares ? `den ${zahlWort(spendeZahl)} iShares-ETFs` : `${zahlWort(spendeZahl)} ETFs`} dieser Liste spendet ihn laut Verkaufsprospekt der Fonds.`
+    : "";
 /** Wie viele ETFs der Liste das vorderste Depot des Depot-Vergleichs führt (N9), aus anlagenKaufbar.ts über etfsBei. */
 const vornDepot = topDrei()[0].anbieter.name;
 const vornFuehrt = etfsBei(vornDepot);
@@ -283,7 +293,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Muss ich die Erträge eines Halal ETFs reinigen?",
     antwort: [
-      `Ja, den kleinen unreinen Anteil gibst du als Spende weiter, wenn der Fonds es nicht selbst tut. Bei den ${zahlWort(iSharesZahl)} iShares-ETFs dieser Liste spendet ihn laut Verkaufsprospekt der Fonds.`,
+      `Ja, den kleinen unreinen Anteil gibst du als Spende weiter, wenn der Fonds es nicht selbst tut.${SPENDE_FONDS_SATZ}`,
       <>
         Bei den anderen sieh im Verkaufsprospekt nach, ob der Fonds spendet. Wenn nicht, gibst du den Anteil selbst weiter.{" "}
         <TL to="/blog/ertraege-reinigen">So rechnest du die Reinigung</TL>
@@ -450,7 +460,7 @@ const eintragsText = (e: EtfEintrag): { absaetze: string[]; punkte: string[] } =
         punkte: [
           `Einen Sparplan darauf bieten ${spar} Depots, so viele wie bei keinem anderen ETF hier.`,
           "Er schüttet zweimal im Jahr aus.",
-          "Ein eigenes Gremium bei iShares prüft ihn, den kleinen unreinen Anteil spendet der Fonds selbst.",
+          e.spendeBeleg ? "Ein eigenes Gremium bei iShares prüft ihn, den kleinen unreinen Anteil spendet der Fonds selbst." : "Ein eigenes Gremium bei iShares prüft ihn.",
         ],
       };
     case 2:
@@ -629,6 +639,11 @@ const HalalEtf = () => {
         {/* Aufruf 1 (D9): früh, die Frage, die der Leser nach den ETFs hat. */}
         <Base44Aufruf form="top3" titel="Wo kaufst du diese ETFs?" satz={VORN_SATZ ?? undefined} knopfText="Finde einen passenden Broker" stelle="text-frueh" />
 
+        {/*
+          SEO102 O3: No sentence says what orders the eight places. The places are set by hand (`platz` in halalEtfListe.ts, "Vorschlag SEO23" in
+          BESTE-HALAL-ETFS-INHALT.md); no sort or rule in the code produces them, and the order is not a plain sort by any single criterion (cost, size,
+          certificate type), so any such sentence would be unsupported. Reported in bau-seo102-offen.md for the main session.
+        */}
         <section>
           <H2 id={H.verglichen.id}>{H.verglichen.text}</H2>
           <Fliesstext>

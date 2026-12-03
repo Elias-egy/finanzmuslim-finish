@@ -2,9 +2,9 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import HalalEtf from "./blog/HalalEtf";
-import { anker, anlageVon, etfListe, etfsBei, kaufbarBei, sparplanAnzahl } from "@/data/halalEtfListe";
+import { SPENDE_BELEG_ISHARES, anker, anlageVon, etfListe, etfsBei, etfsMitSpendeBeleg, kaufbarBei, sparplanAnzahl } from "@/data/halalEtfListe";
 import { depotAnzeige } from "@/data/anzeige/depot";
-import { existsSync } from "fs";
+import { existsSync, readFileSync } from "fs";
 import path from "path";
 import { MATCH_ZIEL, topDrei } from "@/components/blog/bausteine2";
 import { DEPOT_AUFRUF_ZIEL } from "@/components/blog/bestenlisteBase44";
@@ -407,5 +407,42 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(a).not.toMatch(/Banken und Versicherungen.*Banken und Versicherungen/);
     expect(b).not.toMatch(/Banken und Versicherungen/);
     expect(b).not.toContain(a.slice(0, 30));
+  });
+  // O4 (Prüfer Halal ETF Fund 19, ~/.claude/CLAUDE.md §5): „spendet der Fonds“ steht nur bei ETFs mit Beleg im Datenfeld `spendeBeleg`.
+  it("O4: jeder ETF, über den der Beitrag „spendet der Fonds“ sagt, hat im Datenfeld den Prospekt-Beleg mit Zitat, und die Datei mit dem Beleg liegt im Repo", () => {
+    const c = zeige();
+    const mitBeleg = etfsMitSpendeBeleg();
+    expect(mitBeleg.length).toBeGreaterThan(0);
+    // das Datenfeld ist vollständig: Anbieter-Adresse, Fundstelle, wörtliches Zitat mit „purified“ und „donation“
+    for (const e of mitBeleg) {
+      const b = e.spendeBeleg!;
+      expect(b, e.name).toBe(SPENDE_BELEG_ISHARES);
+      expect(b.url).toMatch(/^https:\/\/www\.blackrock\.com\/.*prospectus.*\.pdf$/);
+      expect(b.stelle).toMatch(/Verkaufsprospekt iShares II plc/);
+      expect(b.zitat).toMatch(/purified/);
+      expect(b.zitat).toMatch(/donation/);
+    }
+    // der Beleg steht in der Prüfdatei im Repo, mit derselben Adresse und demselben Zitat
+    const belegDatei = path.resolve(__dirname, "../..", SPENDE_BELEG_ISHARES.belegDatei);
+    expect(existsSync(belegDatei)).toBe(true);
+    const beleg = readFileSync(belegDatei, "utf8").replace(/[“”"]/g, '"').replace(/[’']/g, "'");
+    expect(beleg).toContain(SPENDE_BELEG_ISHARES.url);
+    expect(beleg).toContain(SPENDE_BELEG_ISHARES.zitat.replace(/[“”"]/g, '"').replace(/[’']/g, "'"));
+    // kein ETF ohne Beleg wird mit einer Spende des Fonds beschrieben: weder im Eintrag noch in den Daten
+    for (const e of etfListe) {
+      const eintrag = (c.querySelector(`article#${anker(e)}`)!.textContent ?? "").replace(/\u00a0/g, " ");
+      const daten = [...e.absaetze, ...e.dafuer, ...e.dagegen].join(" ");
+      if (/spendet/i.test(eintrag) || /spendet/i.test(daten)) expect(e.spendeBeleg, `Platz ${e.platz} (${e.name}) spendet ohne Beleg`).toBeDefined();
+    }
+    // die Aussage in der Frage nennt genau die ETFs mit Beleg, und das sind nur iShares-ETFs
+    const frage = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((h) => h.textContent === "Muss ich die Erträge eines Halal ETFs reinigen?")!;
+    const antwort = frage.nextElementSibling!.textContent ?? "";
+    expect(antwort).toContain("spendet ihn laut Verkaufsprospekt der Fonds.");
+    const zahlWort = ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht"][mitBeleg.length];
+    expect(antwort).toContain(`Bei den ${zahlWort} iShares-ETFs dieser Liste`);
+    expect(mitBeleg.every((e) => e.name.startsWith("iShares"))).toBe(true);
+    expect(mitBeleg.length).toBe(etfListe.filter((e) => e.name.startsWith("iShares")).length);
+    // Platz 1: der Satz mit der Spende steht, weil der Beleg da ist
+    expect(c.querySelector(`article#${anker(etfListe[0])}`)!.textContent).toContain("den kleinen unreinen Anteil spendet der Fonds selbst");
   });
 });

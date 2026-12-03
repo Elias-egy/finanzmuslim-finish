@@ -280,10 +280,10 @@ const ktWarum =
 const TEXTE: Record<string, EintragsText> = {
   "kt-bank": {
     absaetze: [
+      "Die KT Bank nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet.",
       <>
-        Die KT Bank nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet. Sie verzichtet nach eigener
-        Angabe auf Zinsen (<TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>), ihre Produkte prüft ein Ethikrat aus Islamgelehrten. Bei uns ist ihr Konto
-        als Islamic-Konto gekennzeichnet.
+        Sie verzichtet nach eigener Angabe auf Zinsen (<TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>), ihre Produkte prüft ein Ethikrat aus
+        Islamgelehrten. Bei uns ist ihr Konto als Islamic-Konto gekennzeichnet.
       </>,
       ktWarum,
     ],
@@ -306,7 +306,7 @@ const TEXTE: Record<string, EintragsText> = {
   },
   bbbank: {
     absaetze: [
-      "Beim BetterSmart Konto der BBBank wird dein Guthaben nicht verzinst. Du musst nichts einstellen, und nach der Eröffnung wird dir kein Dispo eingeräumt.",
+      "Beim BetterSmart Konto der BBBank wird dein Guthaben nicht verzinst. Einstellen musst du dafür nichts. Einen Dispo räumt dir die BBBank nach der Eröffnung nicht ein.",
       "Die BBBank hat Filialen. Dort zahlst du Bargeld kostenlos ein, an anderer Stelle nicht.",
     ],
     passtZu: "dir, wenn du eine Filiale in der Nähe willst.",
@@ -315,7 +315,7 @@ const TEXTE: Record<string, EintragsText> = {
   },
   consorsbank: {
     absaetze: [
-      "Bei der Consorsbank wird dein Guthaben auf dem Girokonto nicht verzinst. Du musst nichts einstellen, und nach der Eröffnung wird dir kein Dispo eingeräumt.",
+      "Die Consorsbank verzinst das Guthaben auf dem Girokonto nicht. Einstellen musst du dafür nichts. Einen Dispo bekommst du nach der Eröffnung nicht.",
       "Bargeld einzahlen geht nicht, abheben dafür ohne Grenze.",
     ],
     passtZu: "dir, wenn du unter 31 bist oder ab 700 € Gehalt bekommst.",
@@ -346,8 +346,7 @@ const TEXTE: Record<string, EintragsText> = {
   },
   revolut: {
     absaetze: [
-      "Auf dein Guthaben im Hauptkonto zahlt Revolut keine Zinsen. Zinsen gibt es nur im Tagesgeldkonto: Zahl dort nichts ein. Einen Dispo bietet Revolut in Deutschland nicht an.",
-      "Mit der Mastercard hebst du 5 × im Monat bis 200 € kostenlos ab. Bargeld einzahlen geht nicht.",
+      "Auf dein Guthaben im Hauptkonto zahlt Revolut keine Zinsen. Zinsen gibt es nur im Tagesgeldkonto: Zahl dort nichts ein. Einen Dispo bietet Revolut in Deutschland nicht an. Bargeld einzahlen geht nicht.",
     ],
     passtZu: "dir, wenn du alles in der App erledigst.",
     punkte: ["Mastercard Debitkarte für 0 €, keine Girocard", "5 kostenlose Abhebungen im Monat, bis 200 €", "Apple Pay oder Google Pay, im Ausland kosten Abheben und Bezahlen nichts"],
@@ -419,10 +418,8 @@ const BestesBankkontoFuerMuslime = () => {
             </strong>
           </p>
           <p>Ein Girokonto hat jeder. Die Frage ist nur, ob deins dir Zinsen zahlt oder einen Dispo einräumt.</p>
-          <p>
-            Die KT Bank ist die einzige Bank in unserem Vergleich mit Islamic-Konto und nennt sich selbst die erste islamische Bank in Deutschland. Hier
-            steht sie als Erste, danach folgen die sechs Konten, die in unserem Vergleich vorn liegen. Alle sieben kannst du ohne Zinsen nutzen.
-          </p>
+          <p>Die KT Bank ist die einzige Bank in unserem Vergleich mit Islamic-Konto und nennt sich selbst die erste islamische Bank in Deutschland.</p>
+          <p>Hier steht sie als Erste, danach folgen die sechs Konten, die in unserem Vergleich vorn liegen. Alle sieben kannst du ohne Zinsen nutzen.</p>
         </Fliesstext>
 
         {/* D7: die Google-Quelle weit oben, nach dem ersten Abschnitt und vor dem ersten blauen Aufruf, am Handy volle Textbreite. */}
@@ -445,9 +442,9 @@ const BestesBankkontoFuerMuslime = () => {
               Verglichen habe ich, was du am Konto wirklich merkst. Bekommt dein Guthaben Zinsen? Wird dir ein Dispo eingeräumt? Hat die Karte einen
               Kredit dran? Und was kostet das Konto im Monat?
             </p>
+            <p>Die KT Bank steht an erster Stelle, weil sie die einzige Bank mit Islamic-Konto in unserem Vergleich ist. Das ist kein Rang.</p>
             <p>
-              Die KT Bank steht an erster Stelle, weil sie die einzige Bank mit Islamic-Konto in unserem Vergleich ist. Das ist kein Rang. Danach
-              folgen sechs Konten in der Reihenfolge von <TL to={GIRO}>{ANKER_VERGLEICH[GIRO]}</TL>. Dort zählen die Halal-Merkmale fast zur
+              Danach folgen sechs Konten in der Reihenfolge von <TL to={GIRO}>{ANKER_VERGLEICH[GIRO]}</TL>. Dort zählen die Halal-Merkmale fast zur
               Hälfte, Kosten und Alltag fast zur anderen Hälfte.
             </p>
           </Fliesstext>
@@ -513,7 +510,7 @@ const BestesBankkontoFuerMuslime = () => {
                 {k.id === "bbbank" && (
                   <Base44Aufruf
                     form="match"
-                    titel="Welches Konto passt zu dir?"
+                    titel="Noch unsicher, welches Konto passt?"
                     satz="Ein kurzer Check, dann siehst du, welches Konto zu dir passt."
                     knopfText="Finde dein Match"
                     ziel={MATCH_ZIEL_KONTO}
@@ -529,7 +526,9 @@ const BestesBankkontoFuerMuslime = () => {
           <H2 id={H.weitere.id}>{H.weitere.text}</H2>
           <Fliesstext>
             <p>
-              Direkt hinter den sechs liegen zwei Konten, die ebenfalls 0 € ohne Bedingung kosten, so steht es in <TL to={GIRO}>{ANKER_VERGLEICH[GIRO]}</TL>.{" "}
+              Direkt hinter den sechs liegen zwei Konten, die ebenfalls 0 € ohne Bedingung kosten, so steht es in <TL to={GIRO}>{ANKER_VERGLEICH[GIRO]}</TL>.
+            </p>
+            <p>
               Das MEIN Girokonto von meine Bank verzinst dein Guthaben nicht und hat eine Girocard für 0 €. Bei N26 Standard gibt es Zinsen nur auf einem
               Tagesgeld, das du eigens eröffnen müsstest. Eröffne es nicht.
             </p>
@@ -546,9 +545,11 @@ const BestesBankkontoFuerMuslime = () => {
             <p>Für die meisten reicht ein Hauptkonto ohne Zinsen. Wer sein Geld zusätzlich bei einer islamischen Bank haben will, nimmt die <a href="#kt-bank" className="font-semibold text-foreground hover:text-primary">KT Bank</a> dazu.</p>
             <p>
               Geht dein Gehalt ab 500 € auf das Konto, passt die <a href="#norisbank" className="font-semibold text-foreground hover:text-primary">Norisbank</a>. Kommt kein
-              festes Gehalt, nimm Trade Republic oder Revolut, beide kosten 0 € ohne Bedingung. Bist du jung, ist die Consorsbank bis unter 31 kostenlos und die
-              DKB bis unter 28. Bargeld einzahlst du bei der Norisbank am Automaten und bei der <a href="#bbbank" className="font-semibold text-foreground hover:text-primary">BBBank</a> in
-              der Filiale.
+              festes Gehalt, nimm Trade Republic oder Revolut, beide kosten 0 € ohne Bedingung.
+            </p>
+            <p>
+              Bist du jung, ist die Consorsbank bis unter 31 kostenlos und die DKB bis unter 28. Bargeld einzahlst du bei der Norisbank am Automaten und bei der{" "}
+              <a href="#bbbank" className="font-semibold text-foreground hover:text-primary">BBBank</a> in der Filiale.
             </p>
           </Fliesstext>
           {/* Aufruf 3 (D9): hinten die Frage nach der Nummer 1 des Girokonto-Vergleichs aus den Daten, die Logos als Zeilen. */}
