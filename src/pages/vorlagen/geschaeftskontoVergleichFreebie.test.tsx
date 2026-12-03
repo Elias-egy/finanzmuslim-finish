@@ -1,0 +1,121 @@
+import { render, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import GeschaeftskontoVergleich from "./GeschaeftskontoVergleich";
+import { GESCHAEFT_PLAETZE, GK_SRC, gkLink, gkSrc } from "@/data/geschaeftskontoFreebie";
+import { gKandidaten } from "@/data/geschaeftskontoCheck";
+import { geschaeftsReihe } from "@/data/geschaeftsRatgeber";
+import { findPartnerLink } from "@/data/partnerLinks";
+import { istGueltigeQuelle } from "@/lib/attribution";
+import { festeRouten, nichtIndexiert, noindexFolgen } from "@/data/routen";
+
+const zeige = () =>
+  render(
+    <HelmetProvider>
+      <MemoryRouter initialEntries={["/vorlagen/geschaeftskonto-vergleich"]}>
+        <GeschaeftskontoVergleich />
+      </MemoryRouter>
+    </HelmetProvider>,
+  );
+
+/** Erste drei Konten mit Partnerlink und drei grünen Halal-Merkmalen in der Reihenfolge des Vergleichs, je Haus eines (wie „Konten im Test“). */
+const ersteDrei = () => {
+  const haeuser = new Set<string>();
+  return gKandidaten(geschaeftsReihe)
+    .filter((a) => {
+      const h = a.haus ?? a.id;
+      if (haeuser.has(h)) return false;
+      haeuser.add(h);
+      return true;
+    })
+    .slice(0, 3);
+};
+
+describe("Geschäftskonto-Freebie /vorlagen/geschaeftskonto-vergleich", () => {
+  it("zeigt dieselben drei Konten in derselben Reihenfolge wie der Geschäftskonto-Vergleich", () => {
+    const soll = ersteDrei();
+    expect(soll).toHaveLength(3);
+    expect(GESCHAEFT_PLAETZE.map((a) => a.id)).toEqual(soll.map((a) => a.id));
+    const { container } = zeige();
+    const kopf = [...container.querySelectorAll("[data-gk-tabelle] thead th")].slice(1).map((t) => t.textContent ?? "");
+    expect(kopf).toHaveLength(3);
+    soll.forEach((a, i) => {
+      expect(kopf[i]).toContain(a.name);
+      expect(kopf[i]).toContain(`Nr. ${i + 1}`);
+    });
+    const karten = [...container.querySelectorAll("[data-gk-karte]")].map((k) => k.getAttribute("data-gk-karte"));
+    expect(karten).toEqual(soll.map((a) => a.link!.replace("/out/", "")));
+    // Platz 1 des Freebies ist Platz 1 der Rangliste mit Partnerlink.
+    expect(GESCHAEFT_PLAETZE[0].id).toBe(geschaeftsReihe.find((a) => a.link)!.id);
+  });
+
+  it("zeigt die Merkmale der Seite „Geschäftskonto halal“ und die Kontoführung aus den Daten", () => {
+    const { container } = zeige();
+    const zeilen = [...container.querySelectorAll("[data-gk-tabelle] tbody tr")];
+    expect(zeilen.map((z) => z.querySelector("th")!.textContent)).toEqual([
+      "Ohne Guthabenzins",
+      "Kein Dispo ab Start",
+      "Karte ohne Kredit",
+      "Kontoführung im Monat",
+    ]);
+    const fuehrung = [...zeilen[3].querySelectorAll("td")].map((t) => t.textContent);
+    expect(fuehrung).toEqual(GESCHAEFT_PLAETZE.map((a) => String(a.werte.kontofuehrung)));
+    for (const a of GESCHAEFT_PLAETZE) {
+      expect(a.werte.zinsfreiAbStart, a.id).toBe("gut");
+      expect(a.werte.keinDispoAbStart, a.id).toBe("gut");
+      expect(a.werte.karteOhneKredit, a.id).toBe("gut");
+    }
+    for (const z of zeilen.slice(0, 3)) expect(z.querySelectorAll('td [aria-label="ja"]')).toHaveLength(3);
+  });
+
+  it("führt jeden Knopf über den aktiven Partnerlink des Vergleichs mit eigener gk-Kennung", () => {
+    const { container } = zeige();
+    for (const a of GESCHAEFT_PLAETZE) {
+      const partner = a.link!.replace("/out/", "");
+      expect(findPartnerLink(partner)?.aktiv, partner).toBe(true);
+      expect(container.querySelector(`[data-gk-karte="${partner}"] a`)!.getAttribute("href")).toBe(`/out/${partner}?src=${gkSrc(a)}`);
+      expect(gkLink(a)).toBe(`${a.link}?src=${gkSrc(a)}`);
+      expect(gkSrc(a)).toMatch(/^gk/);
+      expect(istGueltigeQuelle(gkSrc(a)), gkSrc(a)).toBe(true);
+    }
+    for (const s of Object.values(GK_SRC)) expect(istGueltigeQuelle(s), s).toBe(true);
+    // Kein Link der Seite führt zu einem Anbieter ohne Partnerlink.
+    expect(container.querySelectorAll("[data-gk-wahl] a[href^='/out/']")).toHaveLength(3);
+  });
+
+  it("verlinkt „Zum ganzen Geschäftskonto-Vergleich“ direkt auf /vergleich/geschaeftskonto", () => {
+    const { container } = zeige();
+    const ganz = container.querySelector("[data-gk-ganzer-vergleich] a")!;
+    expect(ganz.getAttribute("href")).toBe("/vergleich/geschaeftskonto");
+    expect(ganz.textContent).toBe("Zum ganzen Geschäftskonto-Vergleich");
+  });
+
+  it("hat ein Versprechen ohne Knopf oben, die freie Wahl nach der Tabelle und den Test ganz unten", () => {
+    const { container } = zeige();
+    expect(container.querySelector("[data-gk-versprechen] a")).toBeNull();
+    const tabelle = container.querySelector("[data-gk-tabelle]")!;
+    const wahl = container.querySelector("[data-gk-wahl]")!;
+    const test = container.querySelector("[data-gk-test]")!;
+    expect(tabelle.compareDocumentPosition(wahl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(wahl.compareDocumentPosition(test) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(test.querySelector("a")!.getAttribute("href")).toBe("/check/geschaeftskonto");
+  });
+
+  it("setzt noindex, follow und steht nicht in der Sitemap", async () => {
+    zeige();
+    await waitFor(() => expect(document.head.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "").toMatch(/noindex/));
+    expect(festeRouten.some((r) => r.pfad === "/vorlagen/geschaeftskonto-vergleich")).toBe(false);
+    expect(nichtIndexiert).toContain("/vorlagen/geschaeftskonto-vergleich");
+    expect(noindexFolgen).toContain("/vorlagen/geschaeftskonto-vergleich");
+  });
+
+  it("enthält weder Amanah noch Gedankenstriche in den Seitentexten", () => {
+    for (const f of ["src/pages/vorlagen/GeschaeftskontoVergleich.tsx"]) {
+      const text = readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
+      expect(/amanah/i.test(text)).toBe(false);
+      expect(/[–—]/.test(text)).toBe(false);
+    }
+  });
+});

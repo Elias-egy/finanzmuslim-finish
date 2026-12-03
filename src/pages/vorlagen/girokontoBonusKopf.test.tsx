@@ -25,7 +25,9 @@ describe("Girokonto-Bonus: Vergleich zuerst, freie Wahl am Ende (GB1, Elias 20.1
     expect(tabelle.compareDocumentPosition(wahl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const karten = [...wahl.querySelectorAll("[data-bonus-karte]")].map((k) => k.getAttribute("data-bonus-karte"));
     expect(karten).toEqual(["norisbank", "bbbank-bettersmart", "consorsbank-girokonto"]);
-    expect(wahl.querySelectorAll("a").length).toBe(3);
+    // Wie im Broker- und Geschäftskonto-Freebie: drei Knöpfe zum Anbieter, dazu direkt „Zum ganzen Girokonto-Vergleich“.
+    expect(wahl.querySelectorAll("[data-bonus-karte] a").length).toBe(3);
+    expect(wahl.querySelector("[data-bonus-ganzer-vergleich] a")!.getAttribute("href")).toBe("/vergleich/girokonto");
   });
 
   it("nennt keine 200-€-Prämie der norisbank und die 50 € nur bei der BBBank", () => {

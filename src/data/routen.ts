@@ -233,6 +233,7 @@ export const FREEBIES_AUS: string[] = [
   "/vorlagen/auto-abo-check",
   "/vorlagen/girokonto-bonus",
   "/vorlagen/broker-vergleich",
+  "/vorlagen/geschaeftskonto-vergleich",
 ];
 
 export const nichtIndexiert: string[] = [

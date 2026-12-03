@@ -24,6 +24,9 @@ import { ereignis } from "@/lib/messung";
  * Zahlen und Belege: `src/data/girokontoBonus.ts`.
  */
 
+/** Seite der ganzen Rangliste, direkt, ohne Umweg (wie `DEPOT_VERGLEICH_PFAD` im Broker-Freebie). */
+const GIRO_VERGLEICH_PFAD = "/vergleich/girokonto";
+
 const link = (out: string, stelle: string) => {
   const start = findStartPartner(out);
   return start ? direktLink(start, `?src=${stelle}`) : `/out/${out}?src=${stelle}`;
@@ -182,6 +185,12 @@ const GirokontoBonus = () => {
                 </li>
               ))}
             </ul>
+            {/* Wie im Broker- und Geschäftskonto-Freebie: direkter Link auf die ganze Rangliste. */}
+            <p className="mt-4 text-[16px] leading-snug text-foreground" data-bonus-ganzer-vergleich>
+              <Link to={GIRO_VERGLEICH_PFAD} className="font-bold text-primary hover:underline">
+                Zum ganzen Girokonto-Vergleich
+              </Link>
+            </p>
           </section>
 
           {/* 5. Für Unsichere: der Test */}
