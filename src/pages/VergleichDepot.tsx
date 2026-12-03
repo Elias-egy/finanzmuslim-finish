@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { VergleichsSeite } from "@/components/vergleich/VergleichsSeite";
-import { DEPOT_ZEILEN, DEPOT_FILTER, DEPOT_FINANZ_MAX, brokerVergleich } from "@/data/brokerVergleich";
+import { DEPOT_ZEILEN, DEPOT_FINANZ_MAX, brokerVergleich } from "@/data/brokerVergleich";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { juengsterStand } from "@/lib/juengsterStand";
 import { DepotRatgeber } from "@/components/vergleich/DepotRatgeber";
@@ -34,6 +34,19 @@ const ReihenfolgeSatz = () => (
   </>
 );
 
+
+/* VG24-04 (Elias 03.12.2026: „Der deutsche Depot-Vergleich kann Filter bekommen“, wie der Österreich-Depot-Vergleich, Optik wie der Filter beim
+   Girokonto): Filter nur aus Werten, die in den Daten der deutschen Depots belegt stehen, `erlaubt` ist der genaue Datenwert. Der Filter blendet nur
+   aus, Rangfolge, Plätze und Inhalte bleiben. „Ohne Zinsen nutzbar“ ist bewusst kein Filter (Regelbuch vergleiche-und-rangfolge.md, Nie: „Der Knopf
+   ohne Zins nutzbar macht keinen Sinn“, Elias 06.10.2026). Werte wie „0€ bei den meisten Wertpapieren, sonst 1€“ oder „mind. 5 von 12“ zählen nicht,
+   nur der volle Wert. */
+const FILTER = [
+  { key: "depotgebuehr", label: "Ohne Depotgebühr", erlaubt: ["0€"] },
+  { key: "etfSparplanKosten", label: "ETF-Sparplan kostenlos", erlaubt: ["0€"] },
+  { key: "halalEtfsFonds", label: "Alle 12 Halal-ETFs und Fonds kaufbar", erlaubt: ["12 von 12"] },
+  { key: "halalEdelmetalle", label: "Alle 7 Gold- und Silber-ETCs kaufbar", erlaubt: ["7 von 7"] },
+  { key: "kapest", label: "Steuereinfach (Abgeltungsteuer wird abgeführt)", erlaubt: ["true"] },
+];
 
 const KRITERIEN = [
   {
@@ -121,7 +134,7 @@ const VergleichDepot = () => (
     sortiertNach={<ReihenfolgeSatz />}
     kategorie="depot"
     finanzMax={DEPOT_FINANZ_MAX}
-    filter={DEPOT_FILTER}
+    filter={FILTER}
     stand={STAND}
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026, die 19 neuen Tarife Stand 23.11.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={KRITERIEN}
