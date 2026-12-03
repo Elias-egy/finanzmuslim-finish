@@ -50,7 +50,43 @@ export type EtfEintrag = {
   geprueftText: string;
   /** Quelle für „Geprüft von“, wenn sie nicht `zertifikatLink` in `halalAnlagen` ist (HSBC: Factsheet, SEO45). */
   pruefLink?: string;
+  /**
+   * Beleg dafür, dass der Fonds den kleinen unreinen Anteil selbst spendet. Nur wo er gesetzt ist, darf der Beitrag „spendet der Fonds“ über diesen
+   * ETF sagen (Prüfer Halal ETF Fund 19, SEO102 O4); ohne Beleg sagt der Beitrag nichts dazu.
+   */
+  spendeBeleg?: SpendeBeleg;
 };
+
+/** Beleg zu einer Aussage über die Spende des unreinen Anteils: Fundstelle und wörtliches Zitat des Anbieters. */
+export type SpendeBeleg = {
+  url: string;
+  /** Dokument und Seite beim Anbieter. */
+  stelle: string;
+  /** Wörtlich aus dem Dokument. */
+  zitat: string;
+  /** Datei im Repo, in der die Prüfer den Beleg gelesen und festgehalten haben. */
+  belegDatei: string;
+};
+
+/**
+ * iShares II plc, Verkaufsprospekt vom 21.09.2026: Die „Shari'ah Compliant Funds“ sind die Shari'ah Equity Funds (iShares MSCI World, USA und EM Islamic) und
+ * der Sukuk Fund (iShares USD Sukuk), also die vier iShares-ETFs der Liste. Der Prospekt sagt, dass Zinserträge und kleine Anteile aus nicht
+ * erlaubten Quellen durch eine Spende an vom jeweiligen Panel genehmigte Wohltätigkeitsorganisationen „purified“ werden, und dass die Fonds nicht
+ * garantieren können, wofür eine Organisation die gespendeten unreinen Dividenden verwendet. Gelesen und festgehalten im Prüfbericht SEO45 (Halal-Prüfer r1, SEO46).
+ */
+export const SPENDE_BELEG_ISHARES: SpendeBeleg = {
+  url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf",
+  stelle: "Verkaufsprospekt iShares II plc vom 21.09.2026, S. 124 f.; Begriffe S. 2",
+  zitat:
+    "In the event of any interest arising … or if Investments yield small percentages of income inconsistent with Shar'iah, that gain, profit or income will then need to be “purified” by way of a donation to approved charities approved by the Shari’ah Equity Funds Panel or the Sukuk Fund Panel for purification purposes.",
+  belegDatei: "docs/blog/halal-etf-seo45-entwurf.txt.belege.md",
+};
+
+/**
+ * Die ETFs der Liste mit Beleg zur Spende des unreinen Anteils (heute die vier iShares-ETFs). `liste` ist optional: Ein Beitrag, der nur einen Teil der Liste zeigt
+ * (/blog/halal-etf ohne den Sukuk-ETF, Runde 4 H4), übergibt seine Auswahl; die Daten selbst bleiben, wie sie sind.
+ */
+export const etfsMitSpendeBeleg = (liste: EtfEintrag[] = etfListe): EtfEintrag[] => liste.filter((e) => e.spendeBeleg);
 
 const PANEL_ISHARES =
   "Laut Verkaufsprospekt von iShares II plc hat dieser Fonds ein eigenes Gremium, das Shari'ah Equity Funds Panel mit Dr. Mohamed Elgari, Scheich Nizam Yaquby und Dr. Mohd Daud Bakar. Es hat eine Fatwa erteilt und soll jedes Jahr ein Zertifikat ausstellen.";
@@ -73,6 +109,7 @@ const ETF_ROH: EtfEintrag[] = [
     isin: "IE00B27YCN58",
     name: "iShares MSCI World Islamic",
     anbieter: "iShares",
+    spendeBeleg: SPENDE_BELEG_ISHARES,
     logo: "ishares",
     amBestenFuer: "den Einstieg mit einem ETF",
     groesseMio: 1577,
@@ -123,6 +160,7 @@ const ETF_ROH: EtfEintrag[] = [
     isin: "IE00B296QM64",
     name: "iShares MSCI USA Islamic",
     anbieter: "iShares",
+    spendeBeleg: SPENDE_BELEG_ISHARES,
     logo: "ishares",
     amBestenFuer: "einen Fokus auf die USA",
     groesseMio: 609,
@@ -147,6 +185,7 @@ const ETF_ROH: EtfEintrag[] = [
     isin: "IE00B27YCP72",
     name: "iShares MSCI Emerging Markets Islamic",
     anbieter: "iShares",
+    spendeBeleg: SPENDE_BELEG_ISHARES,
     logo: "ishares",
     amBestenFuer: "Schwellenländer als Beimischung",
     groesseMio: 700,
@@ -245,6 +284,7 @@ const ETF_ROH: EtfEintrag[] = [
     isin: "IE000929U2U9",
     name: "iShares USD Sukuk",
     anbieter: "iShares",
+    spendeBeleg: SPENDE_BELEG_ISHARES,
     logo: "ishares",
     amBestenFuer: "einen Teil ohne Aktien",
     groesseMio: 160,
@@ -308,13 +348,13 @@ export const kaufbarBei = (isin: string) => [
   ...new Set((ANLAGEN_KAUFBAR[isin]?.kaufbar ?? []).map((k) => depotName(k.anbieter))),
 ];
 
-/** Wie viele ETFs der Liste ein Anbieter führt (Name wie in ANLAGEN_KAUFBAR). */
-export const etfsBei = (anbieter: string) => etfListe.filter((e) => kaufbarBei(e.isin).includes(anbieter)).length;
+/** Wie viele ETFs der Liste ein Anbieter führt (Name wie in ANLAGEN_KAUFBAR). `liste` ist optional (siehe `etfsMitSpendeBeleg`). */
+export const etfsBei = (anbieter: string, liste: EtfEintrag[] = etfListe) => liste.filter((e) => kaufbarBei(e.isin).includes(anbieter)).length;
 
-/** Alle Depots, bei denen für mindestens einen ETF der Liste nachgesehen wurde. */
-export const gepruefteDepots = () => {
+/** Alle Depots, bei denen für mindestens einen ETF der Liste nachgesehen wurde. `liste` ist optional (siehe `etfsMitSpendeBeleg`). */
+export const gepruefteDepots = (liste: EtfEintrag[] = etfListe) => {
   const alle = new Set<string>();
-  for (const e of etfListe) {
+  for (const e of liste) {
     const k = ANLAGEN_KAUFBAR[e.isin];
     k?.kaufbar.forEach((x) => alle.add(depotName(x.anbieter)));
     k?.nichtImAngebot.forEach((x) => alle.add(depotName(x)));

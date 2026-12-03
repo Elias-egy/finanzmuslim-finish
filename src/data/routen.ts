@@ -107,6 +107,7 @@ export const festeRouten: Route[] = [
   { pfad: "/blog/halal-etf", quelle: ["src/pages/blog/HalalEtf.tsx", "src/data/halalEtfListe.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/trade-republic-alternative", quelle: ["src/pages/blog/TradeRepublicAlternative.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/scalable-capital-vs-trade-republic", quelle: ["src/pages/blog/ScalableVsTradeRepublic.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  { pfad: "/blog/bestes-bankkonto-fuer-muslime", quelle: ["src/pages/blog/BestesBankkontoFuerMuslime.tsx", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   wissenBeitrag("zinsen-im-islam", "ZinsenImIslam.tsx"),
   wissenBeitrag("sind-aktien-haram", "SindAktienHalal.tsx"),
   wissenBeitrag("halal-gold-kaufen", "HalalGoldKaufen.tsx"),
@@ -278,6 +279,9 @@ export const nichtIndexiert: string[] = [
   // Freebie „Halal und boykottfrei“ (RN20, Video 26 boykottfreie Halal-Aktien): kurze Seite und volle Liste unter geheimem Pfad, beide noindex.
   BF_TEASER_PFAD,
   BF_VOLL_PFAD,
+  // SEO99: neuer Blog-Aufbau, Wechsel-Anleitung im Entwurf und Probeseite der Bausteine, beide noindex und nicht in der Sitemap.
+  "/blog/trade-republic-depotuebertrag",
+  "/blog/baustein-probe",
 ];
 
 /**

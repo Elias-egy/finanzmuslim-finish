@@ -5,7 +5,7 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 // SEO81 (25.11.2026, data/seo/LINKS.md „Ankertexte ohne Suchwort“): Textlinks in den Blogbeiträgen auf Depot-, Girokonto-
 // und Gold-Vergleich tragen das Suchwort der Zielseite, nicht „Zum Depot-Vergleich“ oder „Der passende Vergleich“.
-const seiten = import.meta.glob(["./wissen/*.tsx", "./blog/HalalEtf.tsx"], { eager: true }) as Record<
+const seiten = import.meta.glob(["./wissen/*.tsx", "./blog/HalalEtf.tsx", "./blog/BestesBankkontoFuerMuslime.tsx"], { eager: true }) as Record<
   string,
   { default: React.ComponentType }
 >;
@@ -25,7 +25,7 @@ describe("Ankertexte der Vergleichs-Links in den Beiträgen", () => {
   });
   afterAll(() => vi.unstubAllGlobals());
 
-  it("kein Beitrag nennt die alten Ankertexte (außer dem schwebenden Kasten in /blog/halal-etf)", () => {
+  it("kein Beitrag nennt die alten Ankertexte ", () => {
     expect(Object.keys(seiten).length).toBeGreaterThan(20);
     for (const [pfad, m] of Object.entries(seiten)) {
       const Seite = m.default;
@@ -34,12 +34,19 @@ describe("Ankertexte der Vergleichs-Links in den Beiträgen", () => {
           <Seite />
         </MemoryRouter>,
       );
-      const alte = [...container.querySelectorAll("a")]
-        .filter((a) => ZIELE.includes(a.getAttribute("href") ?? ""))
-        .map((a) => (a.textContent ?? "").trim())
-        .filter((t) => ALT.test(t));
-      // Der Kasten in der Seitenleiste von /blog/halal-etf ist ein schwebender Knopf und bleibt unverändert.
-      const erlaubt = pfad.endsWith("HalalEtf.tsx") ? 1 : 0;
+      const links = [...container.querySelectorAll("a")].filter((a) => ZIELE.includes(a.getAttribute("href") ?? ""));
+      // Seit SEO100 (Prüfliste B15): die Einträge in /blog/halal-etf tragen wie bei Base44 keinen Link zum Depot-Vergleich mehr (vorher
+      // „Zum Depot-Vergleich →“, data-aufruf="eintrag-depot-vergleich"). Nirgends gibt es diese Eintrags-Links.
+      const istEintragsLink = (a: Element) => a.getAttribute("data-aufruf") === "eintrag-depot-vergleich";
+      expect(links.filter(istEintragsLink).length, `${pfad}: Eintrags-Links gibt es nicht mehr`).toBe(0);
+      const alte = links.map((a) => (a.textContent ?? "").trim()).filter((t) => ALT.test(t));
+      const istBestenliste = pfad.endsWith("HalalEtf.tsx") || pfad.endsWith("BestesBankkontoFuerMuslime.tsx");
+      if (istBestenliste) {
+        expect(container.querySelectorAll("article").length, `${pfad}: keine ETF-Einträge gefunden`).toBeGreaterThan(0);
+      }
+      // Seit Runde 4 (Elias SEO102-02: „Start building … Go ahead“, der Schluss führt zur Nr. 1 statt in den ganzen Vergleich) trägt kein Beitrag mehr einen
+      // Knopf „Zum Depot-Vergleich für Muslime“: Kein alter Ankertext ist erlaubt.
+      const erlaubt = 0;
       expect(alte.length, `${pfad}: ${alte.join(" | ")}`).toBe(erlaubt);
       cleanup();
     }

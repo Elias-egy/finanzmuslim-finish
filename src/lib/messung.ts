@@ -48,6 +48,9 @@ export type Ereignis =
   | "freebie_check_klick"
   // RN5: 50:50-Test, einmal je Besucher und Test (src/lib/abTest.ts).
   | "ab_zuteilung"
+  // SEO99-13 (02.12.2026, Elias: „backtesten, welches am besten performt … C5, C6 oder C3“): Klick auf einen Aufruf-Knopf im Blog
+  // (bausteine2.tsx), mit Eigenschaften fassung (c1, c3, c5, c6, r1, r2, s1), beitrag (Pfad), platz (Stelle im Beitrag) und ziel.
+  | "blog_aufruf_klick"
   // VG21 (01.12.2026): stille Ländererkennung. land_umstellung: die Weiche stellt eine deutsche Adresse auf die Länderfassung
   // um; land_wechsel: der Besucher tippt in der Zeile „Vergleich für Österreich“ auf Deutschland oder wählt ein Land.
   | "land_umstellung"
