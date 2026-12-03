@@ -4,7 +4,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { MATCH_ZIEL, topDrei } from "@/components/blog/bausteine2";
 import { DEPOT_AUFRUF_ZIEL } from "@/components/blog/bestenlisteBase44";
 import { depotAnzahl, depotOhneZinsen, depotReihe } from "@/data/depotRatgeber";
-import { DERIVATE, KREDIT_MARGIN } from "@/data/halalDepotSaetze";
+import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA } from "@/data/halalDepotSaetze";
 import ScalableVsTradeRepublic, { DATEN_AUSSAGEN, H1_TITEL, META, scalableVorn, TITEL, TITELBILD_PODEST } from "./ScalableVsTradeRepublic";
 
 /**
@@ -50,6 +50,9 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
       sbSieger: true,
       sbMeisteEtfs: true,
       trFehlenSechs: true,
+      alleDreiNull: true,
+      hsbcVier: true,
+      scVerkaufKostet: true,
     });
   });
 
@@ -98,11 +101,13 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
 
   it("V7 bis V9, D5, D7: Hook mit 50 bis 75 Wörtern, S Broker vorn aus den Daten, Google-Kasten, Tabelle auf einen Blick mit „Unsere Nr. 1“, danach drei Zeilen „Nimm …, wenn“ in der Reihenfolge der Plätze", () => {
     const c = zeige();
-    const hook = c.querySelector('[data-vorlage="beitragstext"] p')!;
+    // N3: der Hook steht in zwei kurzen Absätzen (je höchstens 6 Zeilen am Handy), zusammen 50 bis 75 Wörter
+    const hookAbsaetze = [...c.querySelectorAll('[data-vorlage="beitragstext"] p')].slice(0, 2);
+    const hook = { textContent: hookAbsaetze.map((p) => p.textContent).join(" ") };
     const woerter = (hook.textContent ?? "").trim().split(/\s+/).length;
     expect(woerter).toBeGreaterThanOrEqual(50);
     expect(woerter).toBeLessThanOrEqual(75);
-    expect(hook.textContent).not.toMatch(/^Die meisten/);
+    expect(hookAbsaetze[0].textContent).not.toMatch(/^Die meisten/);
     expect(hook.textContent).toMatch(/Ohne Zinsen geht es bei allen drei\. S Broker liegt in unserem Vergleich von 70 Depots auf Platz 1 und hat mit 11 von 12 die meisten Halal ETFs, unter den zwei Apps liegt Scalable Capital vorn\./);
     expect(c.querySelector("#das-wichtigste")).toBeNull();
     expect(c.textContent).not.toMatch(/Das Wichtigste/);
@@ -125,9 +130,11 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(fuer).toEqual([
       "viele Halal ETFs und alle 3 Sukuk",
       "nur, wenn du die App schon hast",
-      `die meisten Halal ETFs (11 von 12) und Platz ${depotReihe.findIndex((a) => a.id === "s-broker-direkt-depot") + 1} von ${depotAnzahl} in unserem Vergleich`,
+      `11\u00a0von\u00a012 Halal ETFs, ${depotReihe.findIndex((a) => a.id === "s-broker-direkt-depot") === 0 ? "unsere Nr.\u00a01" : `Platz\u00a0${depotReihe.findIndex((a) => a.id === "s-broker-direkt-depot") + 1}`}`,
     ]);
-    expect(fuer[2]).toBe("die meisten Halal ETFs (11 von 12) und Platz 1 von 70 in unserem Vergleich");
+    // N5: kurz (Zelle höchstens zwei Zeilen am Handy), Zahlen mit geschützten Leerzeichen
+    expect(fuer[2]).toBe("11\u00a0von\u00a012 Halal ETFs, unsere Nr.\u00a01");
+    expect(fuer[2].length).toBeLessThan(40);
     const nr1 = abschnitt.querySelectorAll("th[data-nr-eins]");
     expect(nr1.length).toBe(1);
     expect(nr1[0].textContent).toBe("Unsere Nr. 1 S Broker");
@@ -178,16 +185,21 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(preise.querySelectorAll("table").length).toBe(1);
     expect([...preise.querySelectorAll("tbody th")].map((th) => th.textContent)).toEqual(["Depot im Jahr", "ETF-Sparplan", "Order", "Zehn Orders im Jahr"]);
     const passt = c.querySelector("#was-passt")!.closest("section")!;
+    // N4: in der Reihenfolge der Plätze im Depot-Vergleich, S Broker zuerst und klar als unsere Nr. 1, Trade Republic nur, wenn die App schon da ist
     expect([...passt.querySelectorAll("p > strong")].map((s) => s.textContent)).toEqual([
-      "Du sparst jeden Monat in einen Halal ETF:",
+      "Du willst die meisten Halal ETFs in einem Depot:",
       "Du willst Sukuk und Gold im selben Depot:",
-      "Du hast schon Trade Republic:",
+      "Du hast die App von Trade Republic schon:",
     ]);
+    expect(passt.querySelector("ul")!.textContent).toMatch(/^Dann nimm S Broker, bei uns Platz 1 von 70\./);
     expect(passt.querySelectorAll("ul").length).toBe(3);
     expect(c.querySelector("#fazit")!.textContent).toBe("Mein Fazit");
     const fazitAbsaetze = c.querySelector("#fazit")!.closest("section")!.querySelectorAll(":scope > div:first-of-type p");
-    expect(fazitAbsaetze.length).toBeGreaterThanOrEqual(2);
-    expect(fazitAbsaetze.length).toBeLessThanOrEqual(4);
+    // N4: drei kurze Absätze, S Broker zuerst als unsere Nr. 1 (Platz aus den Daten), dann Scalable, dann Trade Republic ehrlich, keine Wiederholung
+    expect(fazitAbsaetze.length).toBe(3);
+    expect(fazitAbsaetze[0].textContent).toMatch(/^S Broker liegt in unserem Vergleich auf Platz 1 von 70 Depots: Du kaufst dort 11 von 12 Halal ETFs und Fonds und zahlst mit 0,95 € die günstigste Order der drei\.$/);
+    expect(fazitAbsaetze[1].textContent).toMatch(/^Zwischen den zwei bekannten Apps liegt Scalable Capital .*Trade Republic passt nur, wenn du die App schon hast/);
+    expect((c.querySelector("#fazit")!.closest("section")!.textContent ?? "").match(/S Broker/g)!.length).toBe(1);
     // Fund 10: kein Prüf-Jargon, keine Methodik-Absätze
     expect(c.querySelector("#fazit")!.closest("section")!.textContent).not.toMatch(/nachgesehen|nach denselben Punkten/);
     expect(c.textContent).not.toMatch(/nachgesehen/);
@@ -201,7 +213,9 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "top3-zwei"]);
     expect(bloecke[0].textContent).toContain("Die besten Halal Depots aus 70");
     expect(bloecke[0].querySelector(`a[href="${DEPOT_AUFRUF_ZIEL}"]`)!.textContent).toBe("Zeig mir den Vergleich");
-    expect(bloecke[1].textContent).toContain("Welches Depot passt zu dir?");
+    // N7: der Titel des Match-Aufrufs ist nicht gleich einer Überschrift der Seite
+    expect(bloecke[1].textContent).toContain("Noch unsicher, welches Depot passt?");
+    expect([...c.querySelectorAll("h2, h3")].map((h) => h.textContent)).not.toContain("Noch unsicher, welches Depot passt?");
     expect(bloecke[1].querySelector(`a[href="${MATCH_ZIEL}"]`)!.textContent).toMatch(/Finde dein Match/);
     expect(bloecke[2].textContent).toContain(`Warum ${topDrei()[0].anbieter.name} vorn liegt`);
     expect(bloecke[2].textContent).toContain(`${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen. Im Vergleich siehst du, was den Unterschied macht.`);
@@ -259,7 +273,8 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     const schluss = c.querySelectorAll('[data-vorlage="schluss-aufruf"]');
     expect(schluss.length).toBe(1);
     // Elias' Wortlaut „Alle Depots für Muslime vergleichen“, Ziel ist der Depot-Vergleich
-    expect(schluss[0].querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
+    // N6: das Ziel ist die Konstante (später eine Zeile), nicht ein fester Text
+    expect(schluss[0].querySelector("a")!.getAttribute("href")).toBe(DEPOT_AUFRUF_ZIEL);
     expect(schluss[0].textContent).toMatch(/Alle Depots für Muslime vergleichen/);
     // die Logos im Schluss sind dieselben drei wie in der Karte rechts, aus dem Depot-Vergleich (S Broker vorn)
     const namen = topDrei().map((t) => t.anbieter.name);
@@ -313,6 +328,33 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(t).toMatch(/Es fehlen die vier HSBC Islamic ETFs, Comgest Growth Europe und der Franklin Shariah Technology Fund/);
     expect(t).toMatch(/du kaufst sie im selben Depot wie deinen ETF/);
     expect(t).not.toMatch(/du sparst sie im selben Depot/);
+  });
+
+  // N3: kein Absatz und kein Listenpunkt ist am Handy (390 px, Text 358 px breit, rund 40 Zeichen je Zeile) länger als sechs Zeilen, grob 240 Zeichen.
+  it("N3: jeder Absatz und jeder Listenpunkt im Text hat höchstens 240 Zeichen (höchstens sechs Zeilen am Handy)", () => {
+    const c = zeige();
+    const zu_lang: string[] = [];
+    for (const e of c.querySelectorAll('[data-vorlage="beitragstext"] p, [data-vorlage="beitragstext"] li')) {
+      if (e.closest("table, aside") || e.querySelector("p")) continue;
+      const t = (e.textContent ?? "").trim();
+      if (t.length > 240) zu_lang.push(`${t.length}: ${t.slice(0, 50)}`);
+    }
+    expect(zu_lang).toEqual([]);
+  });
+
+  // N6: Sätze ohne Quelle sind gestrichen, Zahlen aus den Daten, Grammatik und geschützte Leerzeichen
+  it("N6: kein „gleich gut“ für 100 € im Monat, Zins-Satz aus ZINS_RIBA, Verkauf und 250 € aus den Daten, „darunter der“, „nur der“", () => {
+    const c = zeige();
+    const t = (c.textContent ?? "").replace(/\u00a0/g, " ");
+    expect(t).not.toMatch(/Für 100 € im Monat sind alle drei gleich gut/);
+    expect(t).toContain(ZINS_RIBA);
+    expect(t).not.toMatch(/Riba ist im Islam verboten/);
+    expect(t).toContain("ETFs von iShares, Amundi, Vanguard und Xtrackers kaufst du ab 250 € ohne Ordergebühr, der Verkauf kostet wieder 0,99 €.");
+    expect(c.textContent).toContain("ab 250\u00a0€ ohne");
+    expect(t).toMatch(/Trade Republic: 6, darunter der iShares MSCI World Islamic/);
+    expect(t).not.toMatch(/darunter den |nur den iShares/);
+    expect(t).toMatch(/Trade Republic: nur der iShares USD Sukuk/);
+    expect(t).toContain("Depot und ETF-Sparplan kosten bei allen drei 0 €.");
   });
 
   it("kein Gedankenstrich im Seitentext", () => {

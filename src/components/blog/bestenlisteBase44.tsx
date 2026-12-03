@@ -4,7 +4,7 @@ import { ArrowRight, Check, Link2 } from "lucide-react";
 import eliasPortrait from "@/assets/elias-autor.webp";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
 import { SITE } from "@/components/blog/bausteine";
-import { Fliesstext, NR_GOLD, NR_GRAU, NR_MARKE, blauMitKorn, topDrei } from "@/components/blog/bausteine2";
+import { Fliesstext, NR_GOLD_KACHEL, NR_GRAU, NR_MARKE, blauMitKorn, topDrei } from "@/components/blog/bausteine2";
 import { ereignis } from "@/lib/messung";
 import { cn } from "@/lib/utils";
 
@@ -461,21 +461,34 @@ const AufrufTitel = ({ children, className }: { children: ReactNode; className?:
   <p className={cn("font-grotesk font-semibold tracking-[-0.03em] text-white", className)}>{children}</p>
 );
 
-/** Platz-Ziffer ohne Kreis (Runde 3, Elias SEO100-09: „nicht so einen riesen Kreis … minimalistischer“): 13 px, fett, grau; nur Platz 1 in Gold. */
-const ziffer = (i: number) => cn(NR_MARKE, i === 0 ? NR_GOLD : NR_GRAU);
+/**
+ * Platz-Ziffer ohne Kreis (Runde 3, Elias SEO100-09: „nicht so einen riesen Kreis … minimalistischer“): 13 px, fett, grau; nur Platz 1 im dunklen
+ * Ton neben dem Gold (Nacharbeit N1: Hellgold auf Weiß ist nicht lesbar). Alle Ziffern stehen auf weißen Kacheln.
+ */
+const ziffer = (i: number) => cn(NR_MARKE, i === 0 ? NR_GOLD_KACHEL : NR_GRAU);
 
-/** Drei Logos nebeneinander in weißen Kacheln, die Platz-Ziffer klein links oben in der Kachel (Form „top3“). */
+/**
+ * Eine weiße Logo-Kachel mit Platz-Ziffer (Reihe im Block und im Schluss). Nacharbeit N2 (Prüfer: das schwarze Smartbroker+-Logo füllte die Kachel und
+ * verdeckte die „2“): Die Ziffer hat eine eigene Zeile über dem Logo, beide können sich nie berühren. `hoehe` ist die Kachelhöhe (Handy und ab md).
+ */
+const LogoKachel = ({ logo, platz, hoehe, className }: { logo: AufrufLogo; platz: number; hoehe: string; className?: string }) => (
+  <li className={cn("flex flex-col overflow-hidden rounded-[12px] bg-white px-1.5 pb-2 pt-2 md:px-3", hoehe, className)}>
+    <b aria-hidden data-platz={platz} className={cn(ziffer(platz - 1), "block h-[13px] shrink-0 pl-0.5")}>
+      {platz}
+    </b>
+    <span className="flex min-h-0 w-full flex-1 items-center justify-center">
+      <span className="flex w-full min-w-0 justify-center">
+        <AnbieterLogo name={logo.name} domain={logo.domain} gross />
+      </span>
+    </span>
+  </li>
+);
+
+/** Drei Logos nebeneinander in weißen Kacheln, die Platz-Ziffer klein links oben über dem Logo (Form „top3“). */
 const LogoReihe = ({ logos }: { logos: AufrufLogo[] }) => (
   <ol className="my-6 grid grid-cols-3 gap-2.5 md:gap-3.5">
     {logos.slice(0, 3).map((k, i) => (
-      <li key={k.id} className="relative grid h-[64px] place-items-center rounded-[12px] bg-white px-1.5 shadow-[0_10px_26px_rgb(0_0_0/.18)] md:h-[76px] md:px-3">
-        <b aria-hidden data-platz={i + 1} className={cn(ziffer(i), "absolute left-2 top-1.5")}>
-          {i + 1}
-        </b>
-        <span className="flex w-full min-w-0 justify-center">
-          <AnbieterLogo name={k.name} domain={k.domain} gross />
-        </span>
-      </li>
+      <LogoKachel key={k.id} logo={k} platz={i + 1} hoehe="h-[80px] md:h-[88px]" className="shadow-[0_10px_26px_rgb(0_0_0/.18)]" />
     ))}
   </ol>
 );
@@ -517,7 +530,7 @@ export const Base44Aufruf = ({
 }: {
   form?: AufrufForm;
   titel: string;
-  /** Ein Satz unter dem Titel (Formen „match“ und „top3-zwei“). */
+  /** Ein Satz unter dem Titel (alle drei Formen; bei „top3“ zum Beispiel, wie viele Einträge die gezeigte Nr. 1 führt). */
   satz?: string;
   knopfText: string;
   ziel?: string;
@@ -574,6 +587,7 @@ export const Base44Aufruf = ({
   return (
     <aside data-vorlage="aufruf-block" data-form="top3" aria-label={titel} className={cn(gemeinsam, "px-6 py-8 text-center md:px-9 md:py-10")} style={blauMitKorn()}>
       <AufrufTitel className="text-[28px] leading-[32px] md:text-[32px] md:leading-[36px]">{titel}</AufrufTitel>
+      {satz && <p className="mx-auto mt-3 max-w-[460px] text-[16px] leading-6 text-white/90">{satz}</p>}
       <LogoReihe logos={drei} />
       <AufrufLink ziel={ziel} mess={{ fassung: "c3", platz: stelle }} className={KNOPF_GELB}>
         {knopfText}
@@ -738,13 +752,9 @@ export const Base44Schluss = ({
       </p>
       {drei.length > 0 && (
         <ol aria-hidden className="mt-10 grid w-full max-w-[520px] grid-cols-3 gap-2.5 md:gap-4">
-          {drei.map((k) => (
-            <li key={k.id} className="grid h-[72px] place-items-center overflow-hidden rounded-[10px] bg-white px-2 shadow-[0_14px_34px_rgb(0_0_0/.2)] md:h-[96px]">
-              {/* Das Logo ist 134 px breit und schrumpft nur in einem Rahmen mit voller Zelle: sonst schneidet die Kachel es am Handy ab (Elias SEO100-06: „die Logos nicht richtig drin“). */}
-              <span className="flex w-full min-w-0 justify-center">
-                <AnbieterLogo name={k.name} domain={k.domain} gross />
-              </span>
-            </li>
+          {drei.map((k, i) => (
+            // Das Logo ist 134 px breit und schrumpft nur in einem Rahmen mit voller Zelle: sonst schneidet die Kachel es am Handy ab (Elias SEO100-06: „die Logos nicht richtig drin“).
+            <LogoKachel key={k.id} logo={k} platz={i + 1} hoehe="h-[88px] md:h-[112px]" className="rounded-[10px] shadow-[0_14px_34px_rgb(0_0_0/.2)]" />
           ))}
         </ol>
       )}

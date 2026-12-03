@@ -18,6 +18,7 @@ import {
   type InhaltEintrag,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { giroAnzahl, giroOhneZinsen, giroTop3 } from "@/data/giroRatgeber";
 import { fotoDa } from "@/lib/blogFotos";
 
@@ -71,9 +72,9 @@ const KONTEN: Konto[] = [
   {
     id: "bbbank",
     name: "BBBank",
-    foto: foto("/blog/islamische-bank/bbbank-girokonto.jpg", "Bildschirmfoto der Girokonto-Seite der BBBank", 1440, 721),
+    foto: foto("/blog/islamische-bank/bbbank-girokonto.jpg", "Bildschirmfoto der Seite „Unsere Karten“ zum Girokonto der BBBank", 1280, 720),
   },
-  { id: "consorsbank", name: "Consorsbank", foto: foto("/blog/islamische-bank/consorsbank.jpg", "Bildschirmfoto der Startseite der Consorsbank", 1280, 720) },
+  { id: "consorsbank", name: "Consorsbank", foto: foto("/blog/islamische-bank/consorsbank.jpg", "Bildschirmfoto der Girokonto-Seite der Consorsbank", 1280, 720) },
   {
     id: "trade-republic",
     name: "Trade Republic",
@@ -167,10 +168,7 @@ const FRAGEN: Frage[] = [
     frage: "Gibt es bei der KT Bank eine Finanzierung ohne Zinsen?",
     antwort: [
       "Die KT Bank bietet Finanzierungen für Haus, Auto und Konsum an, nach eigener Angabe über Kauf und Weiterverkauf statt über Zinsen.",
-      <>
-        Wie Gelehrte in Deutschland das einordnen, liest du unter <TL to="/blog/haus-kaufen-ohne-zinsen">Haus kaufen ohne Zinsen</TL>,{" "}
-        <TL to="/blog/auto-kaufen-ohne-zinsen-halal">Auto kaufen ohne Zinsen</TL> und <TL to="/blog/halal-kredit">Halal Kredit</TL>.
-      </>,
+      "So beschreibt es die Bank auf ihrer Seite zum Islamic Banking. Ein Urteil dazu gebe ich hier nicht ab.",
     ],
   },
   {
@@ -213,7 +211,8 @@ const graph = () => ({
       "@id": `${URL_VOLL}#liste`,
       name: "Bankkonten für Muslime 2026: KT Bank und Konten ohne Zinsen",
       numberOfItems: KONTEN.length,
-      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      // Nacharbeit N13: Die KT Bank steht an Stelle 01, ohne dass das ein Rang ist; die Liste ist darum nicht als Rangliste ausgezeichnet.
+      itemListOrder: "https://schema.org/ItemListUnordered",
       itemListElement: KONTEN.map((k, i) => ({ "@type": "ListItem", position: i + 1, name: k.name, url: `${URL_VOLL}#${k.id}` })),
     },
     faqSchema(FRAGEN, URL_VOLL),
@@ -257,9 +256,26 @@ const graph = () => ({
  * wie im Versus (public/blog/versus/trade-republic-startseite.jpg, 1600 × 816); Norisbank „nicht das mit Zinsen nehmen“: die Seite „Girokonten im
  * Überblick“ (norisbank.de/girokonto/privatkunden.html, Elias' Chrome am 03.12.2026, 1456 × 827, Cookies keine Frage), die ohne Zins-Werbung
  * beginnt. KT Bank: Startseite (02.12.2026, 1456 × 818, Cookies nur notwendige).
+ * BBBank (Nacharbeit N15, Prüfer: das alte Foto zeigte „Tagesgeld inklusive“): die Seite „Unsere Karten“ zum Girokonto (bbbank.de/privatkunden/girokonto/karten.html),
+ * Elias' Chrome am 03.12.2026, ohne Zins-, Tagesgeld- oder Kredit-Werbung im Bild, links angeschnitten auf 16 : 9 (1280 × 720).
  * Consorsbank: Runde 3 (D11) erwartet public/blog/islamische-bank/consorsbank.jpg (legt ein zweiter Helfer ab); der Eintrag zeigt es nur, wenn die Datei da ist.
  */
 type EintragsText = { absaetze: ReactNode[]; passtZu: string; punkte: string[]; kosten: string };
+
+/**
+ * KT Bank aus den Vergleichsdaten (Nacharbeit N13, Prüfer: die Euronet-Zahl hatte keine Datenquelle, das Warum „meist nur ein Zweitkonto“ fehlte): Abheben im
+ * Ausland so, wie es dort steht (`abhebungen`, `auslandAbheben` im Euro-Raum, `auslandFremdAbheben`), das Warum nur aus dem, was die Daten belegen
+ * (`applePay`, `bargeldEinzahlen`, `appAndroid`).
+ */
+const kt = girokontoAnzeige.find((a) => a.id === "kt-bank-girokonto");
+const ktWert = (feld: string) => String(kt?.werte[feld] ?? "").replace(/\s?€/g, "\u00a0€");
+const ktAbheben = kt
+  ? `${ktWert("abhebungen")} kostenlose Abhebungen im Monat, im Euro-Raum ${ktWert("auslandAbheben")}, in Fremdwährung ${ktWert("auslandFremdAbheben").replace(" + ", " plus ")}`
+  : "";
+const ktWarum =
+  kt && kt.werte.applePay === false && kt.werte.bargeldEinzahlen === "nicht möglich" && kt.werte.appAndroid
+    ? `Das Girokonto kostet 0 €, ohne Mindesteingang und ohne Dispo, hat aber keinen Apple Pay, und Geld kommt nur per Überweisung aufs Konto. Die App hat bei Android ${String(kt.werte.appAndroid).replace(" / ", " von ")} Sternen. Darum ist sie für die meisten ein Zweitkonto.`
+    : "Das Girokonto kostet 0 €, ohne Mindesteingang und ohne Dispo. Für die meisten ist sie ein Zweitkonto.";
 
 const TEXTE: Record<string, EintragsText> = {
   "kt-bank": {
@@ -269,13 +285,13 @@ const TEXTE: Record<string, EintragsText> = {
         Angabe auf Zinsen (<TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>), ihre Produkte prüft ein Ethikrat aus Islamgelehrten. Bei uns ist ihr Konto
         als Islamic-Konto gekennzeichnet.
       </>,
-      "Das Girokonto kostet 0 €, ohne Mindesteingang und ohne Dispo. Für die meisten ist sie ein Zweitkonto.",
+      ktWarum,
     ],
     passtZu: "dir, wenn dein Geld bei einer islamischen Bank liegen soll, meist als Zweitkonto.",
     punkte: [
       "Islamic-Konto: keine Zinsen und kein Dispo",
       "Virtuelle Mastercard 0 €, die Karte zum Anfassen 30 € im Jahr",
-      "3 × im Monat weltweit kostenlos abheben, dazu an über 2.500 Euronet-Automaten",
+      ktAbheben || "3 Abhebungen im Monat",
     ],
     kosten: "0 € im Monat für das Konto, die Mastercard als Karte 30 € im Jahr.",
   },
@@ -352,7 +368,7 @@ const KURZ: Record<string, string> = {
 
 /** Zeilen der Vergleichstabelle (B12), in derselben Reihenfolge wie die Liste. */
 const TABELLE: Record<string, { passt: string; kosten: string; bargeld: string }> = {
-  "kt-bank": { passt: "Islamische Bank, Zweitkonto", kosten: "0 €", bargeld: "nur per Überweisung" },
+  "kt-bank": { passt: "Islamische Bank, Zweitkonto", kosten: "0 €", bargeld: "nicht möglich, nur per Überweisung" },
   norisbank: { passt: "Hauptkonto mit Gehalt", kosten: "0 € ab 500 € Geldeingang", bargeld: "kostenlos an Automaten der Deutschen Bank" },
   bbbank: { passt: "Filiale in der Nähe", kosten: "0 € ab 1.000 € Geldeingang, mit e-Postfach", bargeld: "kostenlos in BBBank-Filialen" },
   consorsbank: { passt: "Unter 31 oder ab 700 € Gehalt", kosten: "0 € ab 700 € Geldeingang", bargeld: "nicht möglich" },
@@ -461,7 +477,7 @@ const BestesBankkontoFuerMuslime = () => {
             <RuhigeTabelle
               merkmalTitel="Name"
               beschriftung="Die sieben Konten mit Kosten im Monat und Bargeld einzahlen"
-              spalten={["Kontoführung*", "Bargeld einzahlen"]}
+              spalten={["Kontoführung¹", "Bargeld einzahlen"]}
               zeilen={KONTEN.map((k) => ({
                 schluessel: k.id,
                 merkmal: (
@@ -471,7 +487,7 @@ const BestesBankkontoFuerMuslime = () => {
                 ),
                 werte: [TABELLE[k.id].kosten, TABELLE[k.id].bargeld],
               }))}
-              quelle="*Kontoführung im Monat. Gilt der Preis nur unter einer Bedingung, steht sie dabei, den Preis ohne Bedingung findest du beim Konto."
+              quelle="¹ Kontoführung im Monat. Gilt der Preis nur unter einer Bedingung, steht sie dabei, den Preis ohne Bedingung findest du beim Konto."
             />
           </div>
         </section>

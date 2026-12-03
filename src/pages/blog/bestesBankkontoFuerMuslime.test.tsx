@@ -230,4 +230,42 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(c.textContent).toContain(`aus ${giroAnzahl}`);
     expect(c.textContent).not.toMatch(/Fünf der sieben/);
   });
+
+  // N13: KT Bank: keine Euronet-Zahl ohne Datenquelle, Abheben im Ausland wie in den Vergleichsdaten, das Warum „Zweitkonto“ aus den Daten, Liste nicht als Rangliste ausgezeichnet
+  it("N13: KT Bank mit Datenwerten (Abheben, Warum Zweitkonto), kein Euronet, ItemList nicht aufsteigend", () => {
+    const c = zeige();
+    const kt = (c.querySelector("article#kt-bank")!.textContent ?? "").replace(/\u00a0/g, " ");
+    expect(kt).not.toMatch(/Euronet|weltweit/);
+    expect(kt).toContain("3 kostenlose Abhebungen im Monat, im Euro-Raum 0 €, in Fremdwährung 3 € plus 1,5 %");
+    expect(kt).toContain("hat aber keinen Apple Pay, und Geld kommt nur per Überweisung aufs Konto. Die App hat bei Android 2,7 von 5 Sternen. Darum ist sie für die meisten ein Zweitkonto.");
+    expect(c.textContent).not.toMatch(/2\.500/);
+    expect(c.querySelector("article h3")!.textContent).toBe("01. KT Bank");
+    const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')].flatMap((sk) => {
+      const j = JSON.parse(sk.textContent ?? "[]");
+      return (Array.isArray(j) ? j : [j]).flatMap((k) => k["@graph"] ?? [k]);
+    });
+    const liste = knoten.find((k) => k["@type"] === "ItemList");
+    expect(liste.itemListOrder).not.toMatch(/Ascending/);
+    expect(JSON.stringify(knoten)).not.toContain("ItemListOrderAscending");
+  });
+
+  // N14: die Frage zur KT-Finanzierung führt auf keine Kredit-Beiträge und gibt kein Halal-Urteil ab
+  it("N14: Finanzierungs-Frage ohne Links auf Kredit-Beiträge, nur mit der Angabe der Bank", () => {
+    const c = zeige();
+    const h = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((x) => x.textContent === "Gibt es bei der KT Bank eine Finanzierung ohne Zinsen?")!;
+    const antwort = h.nextElementSibling!;
+    expect(antwort.querySelectorAll("a").length).toBe(0);
+    expect(antwort.textContent).toContain("nach eigener Angabe über Kauf und Weiterverkauf statt über Zinsen");
+    expect(antwort.textContent).not.toMatch(/halal|haram|erlaubt|verboten/i);
+    expect(c.querySelector('a[href="/blog/haus-kaufen-ohne-zinsen"], a[href="/blog/auto-kaufen-ohne-zinsen-halal"], a[href="/blog/halal-kredit"]')).toBeNull();
+  });
+
+  // N11: Fußnote der Tabelle mit „¹“, kein Sternchen (das Sternchen gehört den Partnerlinks)
+  it("N11: Tabelle trägt „Kontoführung¹“ und die Fußnote mit „¹“", () => {
+    const c = zeige();
+    const tabelle = c.querySelector("table")!.closest("figure")!;
+    expect(tabelle.textContent).toContain("Kontoführung¹");
+    expect(tabelle.textContent).toContain("¹ Kontoführung im Monat.");
+    expect(tabelle.textContent).not.toContain("*");
+  });
 });

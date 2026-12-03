@@ -194,8 +194,8 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(s.textContent).not.toMatch(/Werbung/);
   });
 
-  it("D3: Platz-Ziffern ohne Kreis, 13 px, fett, grau, nur Platz 1 in Gold; Reihe links oben in der Kachel, Zeilen links in der Zeile", () => {
-    for (const ui of [<Base44Aufruf titel="T" knopfText="K" />, <Base44Aufruf form="top3-zwei" titel="T" knopfText="K" />, <Base44AufrufRechts titel="T" knopfText="K" />]) {
+  it("D3, N1, N2: Platz-Ziffern ohne Kreis, 13 px, fett, grau, nur Platz 1 im dunklen Ton des Akzents (lesbar); die Ziffer steht in der Reihe und im Schluss über dem Logo, nie darauf", () => {
+    for (const ui of [<Base44Aufruf titel="T" knopfText="K" />, <Base44Aufruf form="top3-zwei" titel="T" knopfText="K" />, <Base44AufrufRechts titel="T" knopfText="K" />, <Base44Schluss titel="T" knopfText="K" ziel="/vergleich/depot" />]) {
       const c = zeige(ui);
       const ziffern = [...c.querySelectorAll("ol li b")];
       expect(ziffern.map((z) => z.textContent)).toEqual(["1", "2", "3"]);
@@ -204,14 +204,25 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
         expect(z.className).toContain("font-bold");
         expect(z.className).not.toMatch(/rounded|bg-|h-\[26px\]|w-\[26px\]/);
       }
-      expect(ziffern[0].className).toContain("--blog-akzent");
+      // N1: Platz 1 in --blog-akzent-text (dunkel), nie das helle Gold als Schrift auf Weiß
+      expect(ziffern[0].className).toContain("--blog-akzent-text");
+      expect(ziffern[0].className).not.toMatch(/text-\[hsl\(var\(--blog-akzent\)\)\]/);
       expect(ziffern[1].className).toContain("text-foreground/55");
       expect(ziffern[2].className).toContain("text-foreground/55");
       cleanup();
     }
-    const reihe = zeige(<Base44Aufruf titel="T" knopfText="K" />);
-    expect(reihe.querySelector("ol li b")!.className).toContain("absolute");
-    expect(reihe.querySelector("ol li b")!.className).toContain("left-2");
+    // N2: in Reihe und Schluss hat die Ziffer eine eigene Zeile über dem Logo (nicht absolut über der Kachel)
+    for (const ui of [<Base44Aufruf titel="T" knopfText="K" />, <Base44Schluss titel="T" knopfText="K" ziel="/vergleich/depot" />]) {
+      const c = zeige(ui);
+      for (const li of c.querySelectorAll("ol li")) {
+        const b = li.querySelector("b")!;
+        expect(b.className).not.toContain("absolute");
+        expect(li.className).toContain("flex-col");
+        expect(b.nextElementSibling!.querySelector("[title]")).not.toBeNull();
+        expect(b.contains(li.querySelector("[title]"))).toBe(false);
+      }
+      cleanup();
+    }
   });
 
   it("D6: genau ein Hinweis zu Partnerlinks, klein und grau, mit dem Wortlaut aus SEO101-01", () => {

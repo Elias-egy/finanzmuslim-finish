@@ -2,14 +2,14 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import HalalEtf from "./blog/HalalEtf";
-import { anker, anlageVon, etfListe, kaufbarBei, sparplanAnzahl } from "@/data/halalEtfListe";
+import { anker, anlageVon, etfListe, etfsBei, kaufbarBei, sparplanAnzahl } from "@/data/halalEtfListe";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { existsSync } from "fs";
 import path from "path";
 import { MATCH_ZIEL, topDrei } from "@/components/blog/bausteine2";
 import { DEPOT_AUFRUF_ZIEL } from "@/components/blog/bestenlisteBase44";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
-import { fotoAdresse, podestEtfs } from "./blog/HalalEtf";
+import { GESAMT_DE, VORN_SATZ, fotoAdresse, podestEtfs } from "./blog/HalalEtf";
 
 /** Liegt das Foto wirklich im Ordner public? (D11: ein Eintrag greift nur, wenn die Datei da ist.) */
 const dateiDa = (src: string) => existsSync(path.resolve(__dirname, "../../public", src.replace(/^\//, "")));
@@ -332,5 +332,80 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
     expect(schluss.className).toContain("min-h-[100svh]");
     expect(schluss.querySelector("a")?.getAttribute("href")).toBe("/vergleich/depot");
+  });
+
+  // N8: die Zahl „in Deutschland“ ist überall dieselbe und kommt aus den Daten (Liste plus „Weitere“), der Einstieg sagt nicht „alle acht“
+  it("N8: Einstieg, Frage und Meta nennen dieselbe Zahl aus den Daten; „alle acht, die du in Deutschland kaufen kannst“ steht nicht mehr da", () => {
+    const c = zeige();
+    const t = c.textContent ?? "";
+    expect(t).not.toMatch(/Hier sind alle acht/);
+    expect(GESAMT_DE).toBe(etfListe.length + 4);
+    expect(c.querySelector('[data-vorlage="beitragstext"]')!.textContent).toContain(`In Deutschland kannst du ${GESAMT_DE} Halal ETFs kaufen. Hier stehen die acht aus unserer Liste.`);
+    expect(t).toContain(`In Deutschland habe ich ${GESAMT_DE} gefunden, die du kaufen kannst, acht davon stehen hier.`);
+    expect(document.head.querySelector('meta[name="description"]')?.getAttribute("content") ?? "").toContain(`${etfListe.length} Halal ETFs im Vergleich`);
+    expect(c.querySelectorAll("#weitere-halal-etfs ~ div a, section:has(#weitere-halal-etfs) a").length).toBe(4);
+  });
+
+  // N9: unter „Wo kaufst du diese ETFs?“ steht, wie viele ETFs der Liste die gezeigte Nr. 1 führt (anlagenKaufbar.ts), nichts Falsches schwingt mit
+  it("N9: der frühe Aufruf nennt, wie viele der acht ETFs die Nr. 1 des Depot-Vergleichs führt", () => {
+    const c = zeige();
+    const vorn = topDrei()[0].anbieter.name;
+    const n = etfsBei(vorn);
+    expect(n).toBeGreaterThan(0);
+    expect(VORN_SATZ).toBe(`${vorn} führt ${n === etfListe.length ? `alle ${n}` : `${n} der ${etfListe.length}`} ETFs dieser Liste.`);
+    const aufruf = c.querySelector('[data-vorlage="aufruf-block"][data-form="top3"]')!;
+    expect(aufruf.querySelector("p:not(:first-child)")!.textContent).toBe(VORN_SATZ);
+    expect(aufruf.textContent).toContain("Wo kaufst du diese ETFs?");
+  });
+
+  // N10: Zuschnitt je Foto im Podest: iShares ohne den weißen Streifen mit der grauen Linie oben, Invesco mit ganzem Logo (nur CSS, Datei unverändert)
+  it("N10: Podest-Zuschnitt je Foto: iShares beginnt unter der grauen Linie, Invesco wird oben nicht abgeschnitten", () => {
+    const c = zeige();
+    const podest = c.querySelector('[data-vorlage="titelbild-startseiten"]')!;
+    const hoehen = new Map<string, number>();
+    for (const img of podest.querySelectorAll("img")) {
+      const src = img.getAttribute("src")!;
+      const top = parseFloat((img as HTMLElement).style.top);
+      const h = parseFloat((img as HTMLElement).style.height);
+      // sichtbarer Anteil = 100 / Höhe; abgeschnitten oben = -top / Höhe
+      hoehen.set(src, (-top / h));
+    }
+    for (const [src, oben] of hoehen) {
+      if (/ishares-/.test(src)) expect(oben, src).toBeGreaterThanOrEqual(0.14);
+      if (/invesco-/.test(src)) expect(oben, src).toBeCloseTo(0, 5);
+    }
+    expect(hoehen.size).toBe(3);
+  });
+
+  // N11: die Fußnote unter der Tabelle ist „¹“, kein Sternchen, damit sie nicht wie ein Partnerlink wirkt
+  it("N11: Fußnote der Kosten mit „¹“ statt Sternchen", () => {
+    const c = zeige();
+    const tabelle = c.querySelector("#vergleichstabelle")!.nextElementSibling!;
+    expect(tabelle.textContent).toContain("Kosten¹");
+    expect(tabelle.textContent).toContain("¹ Die Kosten gelten im Jahr, in Prozent und in Euro bei 10.000 €.");
+    expect(c.textContent).not.toMatch(/\*Die Kosten/);
+  });
+
+  // N12: Blöcke am Handy höchstens sechs Zeilen (rund 240 Zeichen), keine Befehlsform, „Banken und Versicherungen“ höchstens zweimal, Preis bei Platz 7 mit Zahl
+  it("N12: Absätze höchstens 240 Zeichen, „Platz 1 passt, wenn …“, Banken und Versicherungen höchstens zweimal, Preis bei Platz 7 mit Zahl, erste Frage ohne doppelten Absatz", () => {
+    const c = zeige();
+    const zuLang: string[] = [];
+    for (const e of c.querySelectorAll('[data-vorlage="beitragstext"] p, [data-vorlage="beitragstext"] li')) {
+      if (e.closest("table, aside") || e.querySelector("p")) continue;
+      const t = (e.textContent ?? "").trim();
+      if (t.length > 240) zuLang.push(`${t.length}: ${t.slice(0, 50)}`);
+    }
+    expect(zuLang).toEqual([]);
+    const t = c.textContent ?? "";
+    expect(t).not.toMatch(/Nimm Platz/);
+    expect(t).toMatch(/Platz 1 \(iShares MSCI World Islamic\) passt, wenn du mit einem Sparplan anfängst\./);
+    expect((t.match(/Banken und Versicherungen/g) ?? []).length).toBeLessThanOrEqual(2);
+    const sieben = c.querySelector(`article#${anker(etfListe[6])}`)!.textContent ?? "";
+    expect(sieben).toMatch(/Das hat seinen Preis: \d,\d\d\u00a0% im Jahr\. Mit .* ist er außerdem der kleinste Fonds der Liste\./);
+    const erste = c.querySelector('[data-vorlage="fragen-offen"] > div')!;
+    const [a, b] = [...erste.querySelectorAll("p")].map((p) => p.textContent ?? "");
+    expect(a).not.toMatch(/Banken und Versicherungen.*Banken und Versicherungen/);
+    expect(b).not.toMatch(/Banken und Versicherungen/);
+    expect(b).not.toContain(a.slice(0, 30));
   });
 });

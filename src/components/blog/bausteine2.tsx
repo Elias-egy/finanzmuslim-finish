@@ -1573,7 +1573,13 @@ export type StartseitenBild = { src: string; name: string; domain?: string; auss
 
 /** Marke „Nr. 1“ und Platz-Ziffer (Elias SEO100-09: „minimalistischer“): 13 px, fett, kein Kreis, kein Band. Platz 1 in Gold, der Rest grau. */
 export const NR_MARKE = "text-[13px] font-bold leading-none tabular-nums";
-export const NR_GOLD = "text-[hsl(var(--blog-akzent))]";
+/**
+ * Marke „Nr. 1“ auf hellem Grund (Runde 3 Nacharbeit N1, Prüfer: Hellgold auf Creme hat nur etwa 1,6 : 1 Kontrast): Schrift in `--blog-akzent-text`,
+ * dem dunklen Ton neben dem Gold (die Regel oben: Gold nie als Text auf hellem Grund). Im dunklen Modus steht die Marke auf dunklem Grund, dort wieder in Gold.
+ */
+export const NR_GOLD = "text-[hsl(var(--blog-akzent-text))] dark:text-[hsl(var(--blog-akzent))]";
+/** Dieselbe Marke auf einer weißen Kachel (auch im dunklen Modus hell): immer der dunkle Ton. */
+export const NR_GOLD_KACHEL = "text-[hsl(var(--blog-akzent-text))]";
 export const NR_GRAU = "text-foreground/55";
 
 /**
