@@ -271,6 +271,8 @@ export const nichtIndexiert: string[] = [
   // SEO99: neuer Blog-Aufbau, Wechsel-Anleitung im Entwurf und Probeseite der Bausteine, beide noindex und nicht in der Sitemap.
   "/blog/trade-republic-depotuebertrag",
   "/blog/baustein-probe",
+  // SEO103-05: Probe-Beitrag mit jeder Aufruf-Fassung zum Auswählen, noindex, nicht in Übersicht, Sitemap und llms.txt.
+  "/blog/aufruf-probe",
 ];
 
 /**
@@ -402,6 +404,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: BF_VOLL_PFAD, grund: "volle Liste des Freebies Halal und boykottfrei, geheimer Pfad, setzt noindex (RN20)" },
   { pfad: "/blog/trade-republic-depotuebertrag", grund: "Wechsel-Anleitung im Entwurf, setzt noindex (SEO99)" },
   { pfad: "/blog/baustein-probe", grund: "Probeseite der Blog-Bausteine, setzt noindex (SEO99)" },
+  { pfad: "/blog/aufruf-probe", grund: "Probe-Beitrag mit jeder Aufruf-Fassung zum Auswählen, setzt noindex (SEO103-05)" },
   { pfad: "/check", grund: "Halal-Finanz-Check mit Verkaufsseite vor den Fragen (RN5, RN7), setzt noindex" },
   { pfad: GESCHAEFT_CHECK_PFAD, grund: "Geschäftskonto-Check, eigene Fragerunde nur für Geschäftskonten (SEO89), setzt noindex" },
   { pfad: "/vergleich/girokonto/studenten", grund: "Weiterleitung auf /vergleich/girokonto (VG8-02), ohne noindex" },

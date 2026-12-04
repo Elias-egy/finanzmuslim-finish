@@ -80,6 +80,7 @@ const N26Alternative = lazy(() => import("./pages/blog/N26Alternative.tsx"));
 const SparkasseAlternative = lazy(() => import("./pages/blog/SparkasseAlternative.tsx"));
 const TradeRepublicDepotuebertrag = lazy(() => import("./pages/blog/TradeRepublicDepotuebertrag.tsx"));
 const BausteinProbe = lazy(() => import("./pages/blog/BausteinProbe.tsx"));
+const AufrufProbe = lazy(() => import("./pages/blog/AufrufProbe.tsx"));
 const Gharar = lazy(() => import("./pages/wissen/Gharar.tsx"));
 const HaeufigeFehler = lazy(() => import("./pages/wissen/HaeufigeFehler.tsx"));
 const ErtraegeReinigen = lazy(() => import("./pages/wissen/ErtraegeReinigen.tsx"));
@@ -214,6 +215,7 @@ const App = () => (
             {/* SEO99: neuer Blog-Aufbau, beide noindex und nicht in der Sitemap (routen.ts, nichtIndexiert). */}
             <Route path="/blog/trade-republic-depotuebertrag" element={<TradeRepublicDepotuebertrag />} />
             <Route path="/blog/baustein-probe" element={<BausteinProbe />} />
+            <Route path="/blog/aufruf-probe" element={<AufrufProbe />} />
             {/* RN6: Check ersetzt das alte Quiz (VergleichAssistent bleibt im Code, rückholbar). */}
             <Route path="/vergleich/start" element={<QuizZumCheck />} />
             {/* RN5: Halal-Finanz-Check, Einstiege ?quelle=aktienliste|halal-anlagen|boykottliste|homepage */}

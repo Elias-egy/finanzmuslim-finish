@@ -1,0 +1,17 @@
+/*
+ * Nur für /blog/aufruf-probe (SEO103-05): die Schrift des Selbsttests wie vor dem Update c60f4be („Match: … one font“).
+ * Damals Inter, Frage 400, Antworten 500 (halalFinanzCheck.css vor c60f4be: .hc-sprech 400, .hc-wahl 500). Eigener Name,
+ * damit nichts anderes auf der Seite die Schrift wechselt.
+ */
+@font-face {
+  font-family: "Inter Probe";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+}
+
+.aufruf-probe-test {
+  font-family: "Inter Probe", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
