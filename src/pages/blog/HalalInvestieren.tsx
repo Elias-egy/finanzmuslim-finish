@@ -313,7 +313,6 @@ const HalalInvestieren = () => (
       kopf={
         <Base44Kopf
           titel={TITEL}
-          rubrik="Investieren"
           bild={
             TITELBILD_B1 ? (
               <TitelbildStartseiten
@@ -321,10 +320,8 @@ const HalalInvestieren = () => (
                 alt={`Die Startseiten von ${topDrei().map((t) => t.anbieter.name).join(", ")}, Platz 1 bis 3 in unserem Vergleich von ${depotAnzahl} Depots`}
               />
             ) : (
-              // R1.17, P13: Rand in der Hintergrundfarbe, am Handy 20 px links und rechts wie der Text (Base44Kopf zieht das Bild sonst auf volle Breite).
-              <div data-vorlage="titelbild-rahmen" className="px-5 md:px-0">
-                <Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />
-              </div>
+              // R1.17, P13: der Rand in der Hintergrundfarbe kommt aus dem Baustein selbst.
+              <Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />
             )
           }
           veroeffentlicht={VEROEFFENTLICHT}
@@ -370,7 +367,7 @@ const HalalInvestieren = () => (
       </section>
 
       {/* Aufruf 1 (ENDSYSTEM 2.5 c Nr. 4, R1.51: beim Investieren die Top 3 Depots; R1.43: Top 3 führen zum Top-3-Freebie). */}
-      <Base44Aufruf form="top3" titel={`Die besten 3 Halal Depots aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" ziel={TOP3_ZIEL} stelle="text-vorn" />
+      <Base44Aufruf erster form="top3" titel={`Die besten 3 Halal Depots aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" ziel={TOP3_ZIEL} stelle="text-vorn" />
 
       <section>
         <H2 id={H.blick.id}>{H.blick.text}</H2>
@@ -467,8 +464,8 @@ const HalalInvestieren = () => (
         <H3 id={H.etfHalal.id}>{H.etfHalal.text}</H3>
         <Fliesstext>
           <p>
-            Ein normaler ETF kauft auch Banken und Versicherungen. Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen. Du erkennst ihn meist an
-            „Islamic“ im Namen.
+            Ein normaler ETF kauft auch Banken und Versicherungen. Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen. Welche geprüft sind, steht
+            in unserer Liste unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
           </p>
         </Fliesstext>
         <H3 id={H.etfKosten.id}>{H.etfKosten.text}</H3>

@@ -6,7 +6,7 @@ import path from "path";
 import TradeRepublicAlternative, { DATEN_AUSSAGEN, DEPOTS, MAX_LISTE, META, TITEL, TITLE_TAG } from "./TradeRepublicAlternative";
 import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, depotOhneZinsen, depotReihe, tradeRepublic } from "@/data/depotRatgeber";
 import { zinsHinweis } from "@/data/zinsHinweise";
-import { SELBSTTEST_TEXT, SELBSTTEST_UNTERZEILE } from "@/components/blog/bestenlisteBase44";
+import { SELBSTTEST_TEXT } from "@/components/blog/bestenlisteBase44";
 import { topDrei } from "@/components/blog/bausteine2";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
@@ -73,12 +73,15 @@ describe("/blog/trade-republic-alternative", () => {
     const pfad = c.querySelector('nav[aria-label="Brotkrumen"]')!;
     expect(pfad.querySelector('a[href="/blog"]')!.textContent).toBe("Blog");
     expect(pfad.textContent).toBe(`Blog / ${TITEL}`);
-    expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Depot");
-    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 25\.11\.2026.*Aktualisiert 03\.12\.2026/);
-    const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-logos"]')!;
-    expect(bild.querySelector('[data-vorlage="titelbild-zahl"]')!.textContent).toBe(String(DEPOTS.length));
-    expect(bild.textContent).toContain("Depots");
-    expect([...bild.querySelectorAll("ol li [title]")].map((l) => l.getAttribute("title"))).toEqual(DEPOTS.slice(0, 3).map((a) => a.name));
+    expect(c.querySelector('[data-vorlage="rubrik"]')).toBeNull();
+    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 25\.11\.2026.*Aktualisiert 04\.12\.2026/);
+    // Bildart B3 statt der verbotenen Zahl (ENDSYSTEM 3): das F-Bild mit Rand, bis die Fotos von Smartbroker+ und flatex da sind
+    const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
+    expect(kopf.querySelector('[data-vorlage="titelbild-zahl"]')).toBeNull();
+    expect(kopf.querySelector('[data-vorlage="titelbild-logos"]')).toBeNull();
+    const fbild = kopf.querySelector('[data-vorlage="titelbild-illustration"]')!;
+    expect(fbild.getAttribute("aria-label")).toBe("Das Zeichen von finanzmuslim auf blauer Fläche");
+    expect(fbild.closest('[data-vorlage="titelbild-rahmen"]')!.className).toContain("px-5");
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
@@ -121,7 +124,7 @@ describe("/blog/trade-republic-alternative", () => {
     expect(bloecke[1].textContent).toContain(`Noch unsicher, welches der ${depotAnzahl} Depots passt?`);
     expect(test.textContent).toBe(SELBSTTEST_TEXT);
     for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(test.className).toContain(k);
-    expect(bloecke[1].textContent).toContain(SELBSTTEST_UNTERZEILE);
+    expect(bloecke[1].textContent).not.toContain("60 Sekunden");
     // Block 3: die Nr. 1 des Vergleichs mit Platz und Zahl aus den Daten, Partnerlink, ein Logo
     const nr1 = topDrei()[0];
     expect(nr1.anbieter.link).toBeTruthy();
@@ -433,7 +436,7 @@ describe("/blog/trade-republic-alternative", () => {
     const typ = (t: string) => knoten.find((k) => k["@type"] === t);
     expect(document.head.querySelectorAll('script[type="application/ld+json"]').length).toBe(1);
     expect(typ("BlogPosting").headline).toBe(TITEL);
-    expect(typ("BlogPosting").dateModified).toBe("2026-12-03T09:00:00+01:00");
+    expect(typ("BlogPosting").dateModified).toBe("2026-12-04T09:00:00+01:00");
     expect(typ("ItemList").itemListElement.map((e: { name: string }) => e.name)).toEqual(NAMEN);
     expect(typ("FAQPage").mainEntity.length).toBe(6);
     expect(typ("BreadcrumbList").itemListElement.map((e: { name: string }) => e.name)).toEqual(["Start", "Blog", TITEL]);

@@ -49,7 +49,7 @@ export const BOX: Nebenwort[] = [
 ];
 
 const VEROEFFENTLICHT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
-const AKTUALISIERT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
+const AKTUALISIERT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
 
 export const CONFIG: MarkeConfig = {
   veroeffentlicht: VEROEFFENTLICHT,

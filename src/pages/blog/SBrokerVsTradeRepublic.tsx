@@ -23,7 +23,7 @@ import {
   Base44Link,
   Base44Schluss,
   Base44Seite,
-  Base44TitelbildLogos,
+  Base44Titelbild,
   PartnerHinweis,
   SELBSTTEST_TEXT,
   type InhaltEintrag,
@@ -58,7 +58,7 @@ import { fotoDa } from "@/lib/blogFotos";
 const PFAD = "/blog/s-broker-vs-trade-republic";
 const URL_VOLL = `${SITE}${PFAD}`;
 const VEROEFFENTLICHT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
-const AKTUALISIERT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
+const AKTUALISIERT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
 
@@ -318,9 +318,10 @@ const FRAGEN: Frage[] = [
         {DATEN_AUSSAGEN.smFehlenVierHsbc ? " Es fehlen die vier Halal ETFs von HSBC." : ""} Was die Fonds kosten, steht unter{" "}
         <Base44Link href="/blog/halal-etf">Beste Halal ETFs 2026</Base44Link>.
       </>,
+      <>Bei Trade Republic sind es {trE.x} der {trE.y}.</>,
       <>
-        Bei Trade Republic sind es {trE.x} der {trE.y}: iShares MSCI World Islamic, iShares MSCI Emerging Markets Islamic, iShares MSCI USA Islamic, Invesco Dow Jones
-        Islamic Global Developed Markets, Invesco MSCI ACWI Islamic und HANetf Saturna Al-Kawthar.
+        Das sind iShares MSCI World Islamic, iShares MSCI Emerging Markets Islamic, iShares MSCI USA Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco
+        MSCI ACWI Islamic und HANetf Saturna Al-Kawthar.
       </>,
     ],
   },
@@ -407,7 +408,7 @@ const TABELLE_KLASSE =
 /**
  * Titelbild als Podest: die drei Startseiten in der Reihenfolge der Plätze im Depot-Vergleich (platz()), Platz 1 steht in der Mitte. Beim S-Broker-Foto fällt der
  * weiße Balken oben weg (nur zugeschnitten, das Foto bleibt unverändert), dazu der weiße Zipfel unten. Das Foto von Smartbroker+ kommt vom Foto-Helfer; solange
- * es fehlt, zeigt der Kopf das Logo-Titelbild (TITELBILD_LOGOS).
+ * es fehlt, zeigt der Kopf das F-Bild (Bildart B3, nie eine große Zahl).
  */
 const PODEST_FOTO = {
   [sb.id]: { src: STARTSEITE.sb.src, name: sb.name, domain: sb.domain, ausschnitt: "64%", oben: 0.125, unten: 0.09, platz: platz(sb) },
@@ -518,7 +519,6 @@ const SBrokerVsTradeRepublic = () => (
       kopf={
         <Base44Kopf
           titel={H1_TITEL}
-          rubrik="Depot"
           bild={
             SM_FOTO_DA ? (
               <TitelbildStartseiten
@@ -526,13 +526,8 @@ const SBrokerVsTradeRepublic = () => (
                 alt={`Die Startseiten von ${TITELBILD_PODEST.map((b) => b.name).join(", ")} als Podest, ${TITELBILD_PODEST[0].name} auf Platz 1`}
               />
             ) : (
-              <Base44TitelbildLogos
-                zahl={depotAnzahl}
-                bezeichnung="Depots"
-                anbieter={TITELBILD_LOGOS}
-                plaetze={TITELBILD_PLAETZE}
-                alt={`${depotAnzahl} Depots im Vergleich, darunter ${TITELBILD_LOGOS.map((l) => l.name).join(", ")}, finanzmuslim`}
-              />
+              // Bildart B3 (ENDSYSTEM 3, Elias VG24-09: „Ja, dann mach einfach immer dieses Finanzmuslim, dieses F-Bild“) statt der verbotenen Zahl „70 Depots“, bis das Foto von Smartbroker+ da ist.
+              <Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />
             )
           }
           veroeffentlicht={VEROEFFENTLICHT}
@@ -552,7 +547,7 @@ const SBrokerVsTradeRepublic = () => (
       </Fliesstext>
 
       {/* Block 1 (VG24-08): die Top 3 aus dem Depot-Vergleich, direkt vor dem ersten Abschnitt. */}
-      <Base44Aufruf form="top3" titel={`Die besten 3 Halal Depots aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" stelle="text-vorn" />
+      <Base44Aufruf erster form="top3" titel={`Die besten 3 Halal Depots aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" stelle="text-vorn" />
 
       <section>
         <H2 id="ueberblick">{NAMEN} auf einen Blick</H2>

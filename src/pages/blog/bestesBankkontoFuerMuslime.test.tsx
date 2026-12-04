@@ -6,7 +6,7 @@ import { existsSync } from "fs";
 import path from "path";
 import { giroAnzahl, giroOhneZinsen, giroReihe, giroTop3 } from "@/data/giroRatgeber";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
-import { SELBSTTEST_TEXT, SELBSTTEST_UNTERZEILE } from "@/components/blog/bestenlisteBase44";
+import { SELBSTTEST_TEXT } from "@/components/blog/bestenlisteBase44";
 
 /** Linktext zum Girokonto-Vergleich im Beitrag (steht wortgleich in BestesBankkontoFuerMuslime.tsx). */
 const ANKER_BANKKONTO = "Die besten Bankkonten für Muslime im Vergleich";
@@ -63,8 +63,8 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     const pfad = c.querySelector('nav[aria-label="Brotkrumen"]')!;
     expect(pfad.querySelector('a[href="/blog"]')!.textContent).toBe("Blog");
     expect(pfad.textContent).toBe(`Blog / ${TITEL}`);
-    expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Bankkonto");
-    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 03\.12\.2026/);
+    expect(c.querySelector('[data-vorlage="rubrik"]')).toBeNull();
+    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 04\.12\.2026/);
     // Schritt 2 (Bildart B1, „57 Bankkonten“ verworfen): die Top 3 des Vergleichs als Podest mit ihrem echten Platz, keine große Zahl
     const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-startseiten"]')!;
     expect(c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-zahl"]')).toBeNull();
@@ -167,13 +167,16 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
     expect(c.querySelector('[data-vorlage="aufruf-block"][data-form="top3-zwei"]')).toBeNull();
     expect(bloecke[0].textContent).toContain(`Die besten 3 Konten für Muslime aus ${giroAnzahl}`);
-    expect(bloecke[0].querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Zeig mir den Vergleich");
+    // R1.43: der Top-3-Aufruf führt zum Top-3-Freebie der Konten
+    expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
+    expect(bloecke[0].querySelector('a[href="/vorlagen/girokonto-bonus"]')!.textContent).toBe("Zeig mir den Vergleich");
     // „match“ ist der Selbsttest: goldene Pille mit Text und Unterzeile, Ziel der Check Bankkonto
     expect(bloecke[1].textContent).toContain(`Noch unsicher, welches der ${giroAnzahl} Konten passt?`);
     const test = bloecke[1].querySelector('a[href="/check?art=konto"]')!;
     expect(test.textContent).toBe(SELBSTTEST_TEXT);
     for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(test.className).toContain(k);
-    expect(bloecke[1].textContent).toContain(SELBSTTEST_UNTERZEILE);
+    expect(bloecke[1].getAttribute("data-erster")).toBeNull();
+    expect(bloecke[1].textContent).not.toContain("60 Sekunden");
     expect(bloecke[1].textContent).not.toMatch(/Finde dein Match/);
     // VG24-08: nach der Liste die Nr. 1 des Vergleichs mit Platz und Zahl aus den Daten, Partnerlink, ein Logo
     expect(bloecke[2].textContent).toContain(`Platz 1 von ${giroAnzahl} Konten: ${giroReihe[0].name}`);
@@ -427,7 +430,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     for (const img of c.querySelectorAll("img")) expect(img.getAttribute("alt") ?? "").not.toMatch(/Girokont/i);
     const knoten = JSON.stringify([...document.head.querySelectorAll('script[type="application/ld+json"]')].map((sk) => sk.textContent));
     expect(knoten).not.toMatch(/Girokont/i);
-    expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Bankkonto");
+    expect(c.querySelector('[data-vorlage="rubrik"]')).toBeNull();
   });
 
   // B3 (Runde 4, Elias SEO102-02: „Warum sind da nur 2 Vergleiche? … die man einfach dann auf dem Handy swipen kann“)

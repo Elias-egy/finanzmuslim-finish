@@ -24,6 +24,7 @@ import { KontoTitelbild } from "./kontoAlternative";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { giroAnzahl, giroOhneZinsen, giroReihe, giroTop3, kontofuehrung } from "@/data/giroRatgeber";
 import { fotoDa } from "@/lib/blogFotos";
+import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 
 /**
  * „Bestes Bankkonto für Muslime 2026: der komplette Überblick“ (vor Runde 4: „KT Bank und 6 weitere im Überblick“), Bau SEO100 am 03.12.2026, Runde 2 am selben Tag: die zweite Bestenliste
@@ -129,7 +130,7 @@ export const TITLE_TAG = `Bestes Konto für Muslime 2026: die ${KONTEN.length} b
 // 03.12.2026 (SEO103-8, Tor S-META): vorher 139 Zeichen („… Kosten, Karte und Bargeld im ganzen Überblick.“), jetzt 159; hinten „vorn die Norisbank“ aus giroReihe (NR_EINS).
 export const META = `Bestes Bankkonto für Muslime: ${KONTEN.length} Bankkonten, die du ohne Zinsen und ohne Dispo nutzen kannst. Kosten, Karte und Bargeld im ganzen Überblick, vorn die ${NR_EINS.name}.`;
 const VEROEFFENTLICHT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
-const AKTUALISIERT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
+const AKTUALISIERT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Bankberatung. Die Reihenfolge folgt unserem Bankkonto-Vergleich. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben.";
 
@@ -469,7 +470,6 @@ const BestesBankkontoFuerMuslime = () => {
         kopf={
           <Base44Kopf
             titel={TITEL}
-            rubrik="Bankkonto"
             bild={
               // Schritt 2 (Elias seo102-18: „dieses 57 Bankkontenbild ist Katastrophe“, Bildart B1): die Top 3 des Bankkonto-Vergleichs nebeneinander mit ihrem echten Platz, Nr. 1 in der Mitte;
               // derselbe Baustein wie im Kopf der Depot-Vergleiche, gemeinsam mit den drei Konto-Alternativen (KontoTitelbild in kontoAlternative.tsx).
@@ -503,10 +503,11 @@ const BestesBankkontoFuerMuslime = () => {
 
         {/* Block 1 (VG24-08, Reihenfolge wie beim Versus: Einstieg, dann der erste Aufruf vor dem ersten Abschnitt): die Top 3 des Vergleichs, Titel in Elias' Wortlaut (SEO102-14). */}
         <Base44Aufruf
+          erster
           form="top3"
           titel={`Die besten 3 Konten für Muslime aus ${giroAnzahl}`}
           knopfText="Zeig mir den Vergleich"
-          ziel={GIRO}
+          ziel={TOP3_ZIEL_KONTO}
           logos={GIRO_LOGOS}
           stelle="text-frueh"
         />

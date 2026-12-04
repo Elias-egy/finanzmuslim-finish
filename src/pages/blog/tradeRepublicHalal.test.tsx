@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import TradeRepublicHalal, { DATEN_AUSSAGEN, META, TITEL, TITLE_TAG, TR_ETFS, TR_PLATZ } from "./TradeRepublicHalal";
 import { nbsp, pruefeAufrufe, pruefeBilderUndLinks, pruefeKopf, pruefeText } from "./musterPruefung";
-import { anzahl, depotAnzahl, tradeRepublic } from "@/data/depotRatgeber";
+import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, tradeRepublic } from "@/data/depotRatgeber";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
 /** SEO103 Nacht: Muster „Erfahrung“ C5 nach ENDSYSTEM.md 2.4. */
@@ -27,6 +27,12 @@ describe("/blog/trade-republic-halal", () => {
       </MemoryRouter>,
     ).container;
   const tr = tradeRepublic as RohAnbieter;
+
+  it("M15: kein eigenes Halal-Urteil im Einstieg, der belegte Satz aus den Daten steht erst unter „Kurz gesagt“", () => {
+    const c = zeige();
+    expect(c.textContent).not.toMatch(/hängt nicht an der App/);
+    expect(c.querySelector('[data-vorlage="beitragstext"] p')!.textContent).not.toContain(DEPOT_HALAL_SATZ);
+  });
 
   it("Titel wortgleich die Karte C5, ein H1, Title-Tag unter 60 mit der Frage vorn, Meta 150 bis 160", () => {
     const c = zeige();

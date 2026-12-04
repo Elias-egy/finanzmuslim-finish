@@ -7,7 +7,7 @@ import path from "path";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { giroAnzahl, giroReihe, giroTop3 } from "@/data/giroRatgeber";
 import { zinsHinweis } from "@/data/zinsHinweise";
-import { SELBSTTEST_TEXT, SELBSTTEST_UNTERZEILE } from "@/components/blog/bestenlisteBase44";
+import { SELBSTTEST_TEXT } from "@/components/blog/bestenlisteBase44";
 import RevolutAlternative, { BOX as BOX_REVOLUT, CONFIG as CONFIG_REVOLUT } from "./RevolutAlternative";
 import N26Alternative, { BOX as BOX_N26, CONFIG as CONFIG_N26, tagesgeldSatz } from "./N26Alternative";
 import SparkasseAlternative, { BOX as BOX_SPARKASSE, CONFIG as CONFIG_SPARKASSE, HASPA_AUSLAND, HASPA_KOSTEN } from "./SparkasseAlternative";
@@ -185,8 +185,8 @@ describe.each(FAELLE)("/blog/$config.slug", ({ name, Seite, config, box, markeNa
     expect(`${TITEL} ${meta} ${c.textContent}`.replace(TITEL, "")).not.toMatch(/getestet/i);
     expect(`${TITEL} ${meta}`).not.toMatch(/\bBeleg|eingeordnet|\d+\s+\w+\s+im\s+(Überblick|Vergleich)/i);
     expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / ${TITEL}`);
-    expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Bankkonto");
-    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 03\.12\.2026/);
+    expect(c.querySelector('[data-vorlage="rubrik"]')).toBeNull();
+    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 04\.12\.2026/);
     // Schritt 2 (Bildart B1, „57 Bankkonten“ verworfen): die Top 3 des Bankkonto-Vergleichs als Podest mit echtem Platz, keine große Zahl
     const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-startseiten"]')!;
     expect(c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-zahl"]')).toBeNull();
@@ -340,11 +340,12 @@ describe.each(FAELLE)("/blog/$config.slug", ({ name, Seite, config, box, markeNa
     const bloecke = [...c.querySelectorAll('[data-vorlage="beitragstext"] [data-vorlage="aufruf-block"]')];
     expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
     expect(bloecke[0].textContent).toContain(`Die besten 3 Konten für Muslime aus ${giroAnzahl}`);
-    expect(bloecke[0].querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Zeig mir den Vergleich");
+    expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
+    expect(bloecke[0].querySelector('a[href="/vorlagen/girokonto-bonus"]')!.textContent).toBe("Zeig mir den Vergleich");
     expect(bloecke[1].textContent).toContain(`Noch unsicher, welches der ${giroAnzahl} Konten passt?`);
     const test = bloecke[1].querySelector('a[href="/check?art=konto"]')!;
     expect(test.textContent).toBe(SELBSTTEST_TEXT);
-    expect(bloecke[1].textContent).toContain(SELBSTTEST_UNTERZEILE);
+    expect(bloecke[1].textContent).not.toContain("60 Sekunden");
     expect(bloecke[2].textContent).toContain(`Platz 1 von ${giroAnzahl} Konten: ${giroReihe[0].name}`);
     expect(bloecke[2].textContent).toContain("Ohne Zinsen, ohne Dispo.");
     expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe("/out/norisbank");
@@ -486,7 +487,7 @@ describe.each(FAELLE)("/blog/$config.slug", ({ name, Seite, config, box, markeNa
     const hrefs = [...html.matchAll(/href="([^"#][^"]*)"/g)].map((m) => ({ pos: m.index ?? 0, url: m[1] }));
     const ersteOut = hrefs.find((h) => h.url.startsWith("/out/"))!;
     expect(ersteOut).toBeTruthy();
-    for (const h of hrefs.filter((x) => x.pos < ersteOut.pos)) expect(h.url, h.url).not.toMatch(/^\/(blog\/|wissen|vorlagen|freebies|gratis|guides)/);
+    for (const h of hrefs.filter((x) => x.pos < ersteOut.pos)) expect(h.url, h.url).not.toMatch(/^\/(blog\/|wissen|vorlagen(?!\/girokonto-bonus$)|freebies|gratis|guides)/);
     expect(hrefs.some((h) => h.url === "/vergleich/girokonto")).toBe(true);
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     for (const a of text.querySelectorAll('a[href="/vergleich/girokonto"]')) {

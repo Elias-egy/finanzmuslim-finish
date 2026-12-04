@@ -285,7 +285,6 @@ const TradeRepublicHalal = () => (
       kopf={
         <Base44Kopf
           titel={TITEL}
-          rubrik="Depot"
           bild={<TitelbildStartseite />}
           veroeffentlicht={VEROEFFENTLICHT}
           aktualisiert={AKTUALISIERT}
@@ -298,7 +297,7 @@ const TradeRepublicHalal = () => (
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       <Fliesstext>
-        <p>Du hast Trade Republic auf dem Handy und fragst dich: Darf ich das als Muslim nutzen? Die Antwort hängt nicht an der App, sondern daran, wie du sie nutzt.</p>
+        <p>Du hast Trade Republic auf dem Handy und fragst dich: Darf ich das als Muslim nutzen?</p>
         <p>
           {DATEN_AUSSAGEN.ohneZinsen ? "Trade Republic kannst du ohne Zinsen nutzen, wenn die Zinsfunktion in der App aus ist. " : ""}
           Dort kaufst du {trE.x} der {trE.y} Halal ETFs und Fonds aus unserem Vergleich. Hier steht, was das für dich heißt.
@@ -307,6 +306,7 @@ const TradeRepublicHalal = () => (
 
       {/* Aufruf 1 (ENDSYSTEM 2.4 c Nr. 3): Platz der Marke im Vergleich und die Top 3; Ziel das Top-3-Freebie (R1.43). */}
       <Base44Aufruf
+        erster
         form="top3"
         titel={`Die besten 3 Halal Depots aus ${depotAnzahl}`}
         satz={`Trade Republic steht bei uns auf Platz ${TR_PLATZ}.`}

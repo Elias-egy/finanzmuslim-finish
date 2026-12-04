@@ -24,6 +24,7 @@ import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { giroAnzahl, giroReihe, giroTop3, kontofuehrung } from "@/data/giroRatgeber";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { fotoDa } from "@/lib/blogFotos";
+import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 
 /**
  * Gemeinsamer Teil der drei Alternativen-Beiträge „Beste <Marke> Alternative 2026“ (SEO103-8, 03.12.2026): /blog/revolut-alternative, /blog/n26-alternative,
@@ -633,7 +634,6 @@ const KontoAlternativeSeite = ({ marke: c }: { marke: MarkeConfig }) => {
         kopf={
           <Base44Kopf
             titel={titel}
-            rubrik="Bankkonto"
             bild={
               <KontoTitelbild />
             }
@@ -663,10 +663,11 @@ const KontoAlternativeSeite = ({ marke: c }: { marke: MarkeConfig }) => {
 
         {/* Block 1 (VG24-08): direkt nach dem Einstieg die Top 3 des Bankkonto-Vergleichs, Titel in Elias' Wortlaut mit der Zahl aus den Daten. */}
         <Base44Aufruf
+          erster
           form="top3"
           titel={`Die besten 3 Konten für Muslime aus ${giroAnzahl}`}
           knopfText="Zeig mir den Vergleich"
-          ziel={GIRO}
+          ziel={TOP3_ZIEL_KONTO}
           logos={GIRO_LOGOS}
           stelle="text-frueh"
         />

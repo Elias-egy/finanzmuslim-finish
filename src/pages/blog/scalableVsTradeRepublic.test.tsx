@@ -2,9 +2,10 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { MATCH_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { SELBSTTEST_TEXT, SELBSTTEST_UNTERZEILE } from "@/components/blog/bestenlisteBase44";
+import { SELBSTTEST_TEXT } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 const DEPOT_AUFRUF_ZIEL = "/vergleich/depot";
+const TOP3_ZIEL = "/vorlagen/broker-vergleich";
 const ANKER_DEPOT = ANKER_VERGLEICH["/vergleich/depot"];
 import { depotAnzahl, depotOhneZinsen, depotReihe } from "@/data/depotRatgeber";
 import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA } from "@/data/halalDepotSaetze";
@@ -86,11 +87,11 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(pfad.textContent).toBe(`Blog / ${H1_TITEL}`);
     expect(c.querySelectorAll("h1").length).toBe(1);
     expect(kopf.querySelector("h1")!.textContent).toBe(H1_TITEL);
-    expect(kopf.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Depot");
+    expect(kopf.querySelector('[data-vorlage="rubrik"]')).toBeNull();
     const autor = kopf.querySelector('[data-vorlage="autorzeile"]')!;
     // Durchgang 2 (R2): Foto, daneben Name und Datum (am Handy nebeneinander, ab md gestapelt)
     expect([...autor.children].map((k) => k.tagName)).toEqual(["IMG", "DIV"]);
-    expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 26\.11\.2026.*Aktualisiert 03\.12\.2026/);
+    expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 26\.11\.2026.*Aktualisiert 04\.12\.2026/);
     // D4: Podest, Platz 1 aus den Daten (S Broker) in der Mitte, Platz 2 links, Platz 3 rechts; kein Band, kein „vs“
     const bild = kopf.querySelector('[data-vorlage="titelbild-startseiten"]')!;
     expect([...bild.querySelectorAll("img[alt='']")].map((i) => i.getAttribute("src"))).toEqual([
@@ -287,7 +288,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(c.querySelector('[data-vorlage="aufruf-block"][data-form="top3-zwei"]')).toBeNull();
     // VG24-08: vorn die Top 3 aus dem Depot-Vergleich, Logos in dessen Reihenfolge
     expect(bloecke[0].textContent).toContain(`Die besten 3 Halal Depots aus ${depotAnzahl}`);
-    expect(bloecke[0].querySelector(`a[href="${DEPOT_AUFRUF_ZIEL}"]`)!.textContent).toBe("Zeig mir den Vergleich");
+    expect(bloecke[0].querySelector(`a[href="${TOP3_ZIEL}"]`)!.textContent).toBe("Zeig mir den Vergleich");
     expect([...bloecke[0].querySelectorAll("ol li [title]")].map((l) => l.getAttribute("title"))).toEqual(topDrei().map((t) => t.anbieter.name));
     bloecke.shift();
     // N7: der Titel des Match-Aufrufs ist nicht gleich einer Überschrift der Seite
@@ -297,7 +298,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     const test = bloecke[0].querySelector(`a[href="${MATCH_ZIEL}"]`)!;
     expect(test.textContent).toBe(SELBSTTEST_TEXT);
     for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(test.className).toContain(k);
-    expect(bloecke[0].textContent).toContain(SELBSTTEST_UNTERZEILE);
+    expect(bloecke[0].textContent).not.toContain("60 Sekunden");
     expect(bloecke[0].textContent).not.toMatch(/Finde dein Match/);
     // Durchgang 2 (R4): der Block nach den drei führt direkt zur Nr. 1 des Depot-Vergleichs (ein Logo, Platz und Zahl aus den Daten, Partnerlink)
     const vorn = topDrei().map((t) => t.anbieter.name);
@@ -358,7 +359,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(c.querySelector('[data-vorlage="lese-ring"]')).toBeNull();
     const teilen = c.querySelector('[data-vorlage="teilen"]')!;
     const namen = [...teilen.querySelectorAll("a, button")].map((e) => e.getAttribute("aria-label"));
-    expect(namen).toEqual(["Auf LinkedIn teilen", "Auf WhatsApp teilen", "Link kopieren"]);
+    expect(namen).toEqual(["Auf LinkedIn teilen", "Auf WhatsApp teilen", "Auf Facebook teilen", "Link kopieren"]);
     for (const svg of teilen.querySelectorAll("a svg")) expect(svg.querySelector("path")!.getAttribute("d")!.length).toBeGreaterThan(200);
     expect(c.textContent).not.toMatch(/Folgen|Auf X teilen|twitter/i);
     // Runde 5: die Karte rechts wiederholt den Schluss (Titel, Logo der Nr. 1, kurzer Knopf) und steht nur einmal; Durchgang 2 (R1): sie klebt und läuft mit

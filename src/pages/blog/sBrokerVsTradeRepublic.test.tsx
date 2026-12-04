@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { MATCH_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { SELBSTTEST_TEXT, SELBSTTEST_UNTERZEILE } from "@/components/blog/bestenlisteBase44";
+import { SELBSTTEST_TEXT } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { anzahl, depotAnzahl, depotReihe } from "@/data/depotRatgeber";
 import { depotAnzeige } from "@/data/anzeige/depot";
@@ -12,6 +12,7 @@ import type { RohAnbieter } from "@/data/vergleichHelfer";
 import SBrokerVsTradeRepublic, { DATEN_AUSSAGEN, H1_TITEL, META, TITEL, TITELBILD_LOGOS, TITELBILD_PODEST, TITLE_TAG } from "./SBrokerVsTradeRepublic";
 
 const DEPOT_AUFRUF_ZIEL = "/vergleich/depot";
+const TOP3_ZIEL = "/vorlagen/broker-vergleich";
 const ANKER_DEPOT = ANKER_VERGLEICH["/vergleich/depot"];
 const SB = "s-broker-direkt-depot";
 const TR = "trade-republic-depot";
@@ -114,10 +115,10 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     const pfad = kopf.querySelector('nav[aria-label="Brotkrumen"]')!;
     expect(pfad.querySelector('a[href="/blog"]')!.textContent).toBe("Blog");
     expect(pfad.textContent).toBe(`Blog / ${H1_TITEL}`);
-    expect(kopf.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Depot");
+    expect(kopf.querySelector('[data-vorlage="rubrik"]')).toBeNull();
     const autor = kopf.querySelector('[data-vorlage="autorzeile"]')!;
     expect([...autor.children].map((k) => k.tagName)).toEqual(["IMG", "DIV"]);
-    expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 03\.12\.2026/);
+    expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 04\.12\.2026/);
     // Podest: Platz 1 aus den Daten (S Broker) in der Mitte, Platz 2 (Smartbroker+) links, Platz 3 (Trade Republic) rechts
     expect(TITELBILD_PODEST.map((b) => b.name)).toEqual(["S Broker", "Smartbroker+", "Trade Republic"]);
     expect(TITELBILD_PODEST.map((b) => b.platz)).toEqual([rang(SB), rang(SM), rang(TR)]);
@@ -138,17 +139,14 @@ describe("/blog/s-broker-vs-trade-republic", () => {
       expect([...bild!.querySelectorAll('[data-vorlage="nr-platz"]')].map((x) => x.textContent)).toEqual([`Nr. ${rang(SM)}`, `Nr. ${rang(TR)}`]);
       expect(bild!.textContent).not.toMatch(/vs/);
     } else {
-      // Ohne Foto bricht die Seite nicht: statt des Podests das Logo-Titelbild der Bestenlisten, mit Zahl und den drei Logos in der Reihenfolge der Plätze.
+      // Ohne Foto bricht die Seite nicht: statt des Podests das F-Bild (Bildart B3, nie eine große Zahl, ENDSYSTEM 3), mit Rand.
       expect(bild).toBeNull();
       expect(c.querySelectorAll(`img[src="${SM_FOTO}"]`).length).toBe(0);
-      const logos = kopf.querySelector('[data-vorlage="titelbild-logos"]')!;
-      expect(logos).not.toBeNull();
-      expect(logos.querySelector('[data-vorlage="titelbild-zahl"]')!.textContent).toBe(String(depotAnzahl));
-      expect(logos.getAttribute("aria-label")).toContain(`${depotAnzahl} Depots im Vergleich`);
-      expect([...logos.querySelectorAll("ol li [title]")].map((l) => l.getAttribute("title"))).toEqual(["S Broker", "Smartbroker+", "Trade Republic"]);
-      // SEO103-8 (Elias VG24-08): über jeder Kachel der echte Platz aus depotReihe, auch Trade Republic auf Platz 11
-      expect([...logos.querySelectorAll('[data-vorlage="titelbild-platz"]')].map((x) => x.textContent)).toEqual([`Nr. ${rang(SB)}`, `Nr. ${rang(SM)}`, `Nr. ${rang(TR)}`]);
-      expect([...logos.querySelectorAll("[data-logo-platz]")].map((x) => x.getAttribute("data-logo-platz"))).toEqual([String(rang(SB)), String(rang(SM)), String(rang(TR))]);
+      expect(kopf.querySelector('[data-vorlage="titelbild-logos"]')).toBeNull();
+      expect(kopf.querySelector('[data-vorlage="titelbild-zahl"]')).toBeNull();
+      const fbild = kopf.querySelector('[data-vorlage="titelbild-illustration"]')!;
+      expect(fbild.getAttribute("aria-label")).toBe("Das Zeichen von finanzmuslim auf blauer Fläche");
+      expect(fbild.closest('[data-vorlage="titelbild-rahmen"]')!.className).toContain("px-5");
     }
   });
 
@@ -189,7 +187,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     expect(folgt(eins, c.querySelector("#merkmale")!)).toBe(true);
     // Top 3 aus dem Depot-Vergleich, Logos in dessen Reihenfolge
     expect(top3.textContent).toContain(`Die besten 3 Halal Depots aus ${depotAnzahl}`);
-    expect(top3.querySelector(`a[href="${DEPOT_AUFRUF_ZIEL}"]`)!.textContent).toBe("Zeig mir den Vergleich");
+    expect(top3.querySelector(`a[href="${TOP3_ZIEL}"]`)!.textContent).toBe("Zeig mir den Vergleich");
     expect([...top3.querySelectorAll("ol li [title]")].map((l) => l.getAttribute("title"))).toEqual(topDrei().map((t) => t.anbieter.name));
     // Selbsttest: goldene Pille
     expect(match.textContent).toContain(`Noch unsicher, welches der ${depotAnzahl} Depots passt?`);
@@ -197,7 +195,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     const test = match.querySelector(`a[href="${MATCH_ZIEL}"]`)!;
     expect(test.textContent).toBe(SELBSTTEST_TEXT);
     for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(test.className).toContain(k);
-    expect(match.textContent).toContain(SELBSTTEST_UNTERZEILE);
+    expect(match.textContent).not.toContain("60 Sekunden");
     // Block 3: Platz 1 von N, ein Logo, Partnerlink, Zahl und Platz aus den Daten
     expect(topDrei()[0].anbieter.name).toBe("S Broker");
     expect(eins.textContent).toContain(`Platz 1 von ${depotAnzahl} Depots: S Broker`);
@@ -413,7 +411,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     // Vor dem ersten Link nach /out/ steht kein Link auf einen anderen Beitrag (Tor S-LINKS-OBEN), und die Money Page ist verlinkt
     const alle = [...c.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")!);
     const ersterOut = alle.findIndex((h) => h.startsWith("/out/"));
-    expect(alle.slice(0, ersterOut).some((h) => /^\/(blog\/|vorlagen|freebies|guides)/.test(h))).toBe(false);
+    expect(alle.slice(0, ersterOut).some((h) => /^\/(blog\/|vorlagen(?!\/broker-vergleich$)|freebies|guides)/.test(h))).toBe(false);
     expect(alle).toContain("/vergleich/depot");
   });
 
@@ -470,7 +468,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     for (const wort of ["trade republic vs smartbroker", "smartbroker oder trade republic"]) expect(alles, wort).toContain(wort);
     for (const h of fragen.querySelectorAll("h3")) {
       const n = h.nextElementSibling!.querySelectorAll("p").length;
-      expect(n).toBe(/Worauf achte ich/.test(h.textContent ?? "") ? 3 : /die Zinsen ab/.test(h.textContent ?? "") ? 1 : 2);
+      expect(n).toBe(/Worauf achte ich|Welche Halal ETFs gibt es/.test(h.textContent ?? "") ? 3 : /die Zinsen ab/.test(h.textContent ?? "") ? 1 : 2);
     }
     expect(fragen.querySelector('a[href="/blog/halal-etf"]')?.textContent).toBe("Beste Halal ETFs 2026");
     const antwort = (frage: string) => (h3.indexOf(frage), [...fragen.querySelectorAll("h3")].find((h) => h.textContent === frage)!.nextElementSibling!.textContent ?? "").replace(/ /g, " ");
@@ -500,7 +498,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     const post = graph.find((k: { "@type": string }) => k["@type"] === "BlogPosting");
     expect(post.headline).toBe(H1_TITEL);
     expect(post.url).toBe("https://finanzmuslim.com/blog/s-broker-vs-trade-republic");
-    expect(post.dateModified).toMatch(/^2026-12-03/);
+    expect(post.dateModified).toMatch(/^2026-12-04/);
   });
 
   it("geschützte Leerzeichen: „8 von 12“, „Platz 2“ und „500 €“ in den schmalen Zellen brechen nie mitten in der Angabe", () => {

@@ -79,7 +79,7 @@ const PFAD = "/blog/scalable-capital-vs-trade-republic";
 const URL_VOLL = `${SITE}${PFAD}`;
 const VEROEFFENTLICHT = { text: "26.11.2026", iso: "2026-11-26T09:00:00+01:00" };
 // VG24-08 (Elias: „Aktualisiert am 2.12.“): am 03.12. inhaltlich geändert (Plätze, Aufrufe).
-const AKTUALISIERT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
+const AKTUALISIERT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
 
@@ -552,7 +552,6 @@ const ScalableVsTradeRepublic = () => (
       kopf={
         <Base44Kopf
           titel={H1_TITEL}
-          rubrik="Depot"
           bild={
             <TitelbildStartseiten
               bilder={TITELBILD_PODEST}
@@ -579,7 +578,7 @@ const ScalableVsTradeRepublic = () => (
       </Fliesstext>
 
       {/* Block 1 (VG24-08: „Dann kommt der erste Call to Action. For Scalable versus Trade Republic auf einen Blick. Davor kommt der erste“): die Top 3 aus dem Depot-Vergleich. */}
-      <Base44Aufruf form="top3" titel={`Die besten 3 Halal Depots aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" stelle="text-vorn" />
+      <Base44Aufruf erster form="top3" titel={`Die besten 3 Halal Depots aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" stelle="text-vorn" />
 
       <section>
         <H2 id="ueberblick">{NAMEN} auf einen Blick</H2>

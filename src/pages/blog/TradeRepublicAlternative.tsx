@@ -15,7 +15,7 @@ import {
   Base44SatzAufruf,
   Base44Schluss,
   Base44Seite,
-  Base44TitelbildLogos,
+  Base44Titelbild,
   PartnerHinweis,
   SELBSTTEST_TEXT,
   type EintragFoto,
@@ -53,7 +53,7 @@ const DEPOT = "/vergleich/depot";
 const ANKER_DEPOT = ANKER_VERGLEICH[DEPOT];
 const VEROEFFENTLICHT = { text: "25.11.2026", iso: "2026-11-25T09:00:00+01:00" };
 // Am 03.12.2026 neu gebaut (Muster, Daten aus dem Depot-Vergleich).
-const AKTUALISIERT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
+const AKTUALISIERT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Anlageberatung. Die Reihenfolge folgt unserem Depot-Vergleich. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
 
@@ -109,7 +109,6 @@ const nr1 = topDrei()[0];
 const NR_EINS = nr1.anbieter;
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 /** Titelbild und Block 1: die drei vordersten Depots der Liste, in der Reihenfolge des Vergleichs. */
-const LOGOS3 = DEPOTS.slice(0, 3).map(({ id, name, domain }) => ({ id, name, domain }));
 
 /** Nur Aussagen, die die Daten tragen (Bedingung; Test prüft jede). */
 export const DATEN_AUSSAGEN = {
@@ -502,7 +501,6 @@ const TradeRepublicAlternative = () => {
         kopf={
           <Base44Kopf
             titel={TITEL}
-            rubrik="Depot"
             bild={
               PODEST_BILDER ? (
                 <TitelbildStartseiten
@@ -510,12 +508,8 @@ const TradeRepublicAlternative = () => {
                   alt={`Die Startseiten von ${PODEST_BILDER.map((b) => b.name).join(", ")} als Podest, ${PODEST_BILDER[0].name} auf Platz 1`}
                 />
               ) : (
-                <Base44TitelbildLogos
-                  zahl={N}
-                  bezeichnung="Depots"
-                  anbieter={LOGOS3}
-                  alt={`${N} Depots als Trade Republic Alternative, vorn ${LOGOS3.map((l) => l.name).join(", ")}, finanzmuslim`}
-                />
+                // Bildart B3 (ENDSYSTEM 3, Elias VG24-09: „Ja, dann mach einfach immer dieses Finanzmuslim, dieses F-Bild“) statt der verbotenen Zahl, bis die Startseiten-Fotos da sind.
+                <Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />
               )
             }
             veroeffentlicht={VEROEFFENTLICHT}
@@ -553,7 +547,7 @@ const TradeRepublicAlternative = () => {
         </Fliesstext>
 
         {/* Block 1 (VG24-08): die Top 3 des Depot-Vergleichs direkt vor dem ersten Abschnitt. Gleiches Thema wie die Seite, darum passt es vorn (anders als beim Halal ETF). */}
-        <Base44Aufruf form="top3" titel={`Die besten 3 Depots für Muslime aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" ziel={DEPOT} stelle="text-frueh" />
+        <Base44Aufruf erster form="top3" titel={`Die besten 3 Depots für Muslime aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" ziel={DEPOT} stelle="text-frueh" />
 
         <section>
           <H2 id={H.warum.id}>{H.warum.text}</H2>

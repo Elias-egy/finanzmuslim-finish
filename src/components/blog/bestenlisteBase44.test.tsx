@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { topDrei } from "@/components/blog/bausteine2";
-import { Base44Aufruf, Base44AufrufRechts, Base44Eintrag, Base44Foto, Base44Inhalt, Base44Kopf, Base44Link, Base44Liste, Base44SatzAufruf, Base44Schluss, Base44Seite, Base44Titelbild, Base44TitelbildLogos, DEPOT_AUFRUF_ZIEL, PartnerHinweis, SELBSTTEST_TEXT, SELBSTTEST_UNTERZEILE } from "./bestenlisteBase44";
+import { Base44Aufruf, Base44AufrufRechts, Base44Eintrag, Base44Foto, Base44Inhalt, Base44Kopf, Base44Link, Base44Liste, Base44SatzAufruf, Base44Schluss, Base44Seite, Base44Titelbild, Base44TitelbildLogos, DEPOT_AUFRUF_ZIEL, PartnerHinweis, SELBSTTEST_TEXT } from "./bestenlisteBase44";
 
 // Prüfliste Bestenliste nach Base44 (SEO100, ~/.claude/handoffs/seo100-setup/pruefliste-bestenliste-base44.md), Bausteine in bestenlisteBase44.tsx.
 const zeige = (ui: JSX.Element) => render(<MemoryRouter initialEntries={["/blog/x"]}>{ui}</MemoryRouter>).container;
@@ -15,18 +15,15 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
 
   const datum = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 
-  it("Kopf: Pfad „Blog / Titel“, Rubrik-Pille, Foto, Name, Datum und Teilen gestapelt, Teilen vor dem Bild, kein X und kein Folgen", () => {
+  it("Kopf: Pfad „Blog / Titel“, keine Rubrik-Pille, Foto, Name, Datum und Teilen gestapelt, Teilen vor dem Bild, kein X und kein Folgen", () => {
     const c = zeige(
-      <Base44Kopf titel="Ein Titel" rubrik="Depot" bild={<div data-testid="bild" />} veroeffentlicht={datum} aktualisiert={datum} url="https://finanzmuslim.com/blog/x" />,
+      <Base44Kopf titel="Ein Titel" bild={<div data-testid="bild" />} veroeffentlicht={datum} aktualisiert={datum} url="https://finanzmuslim.com/blog/x" />,
     );
     expect(c.querySelector("nav")!.textContent).toBe("Blog / Ein Titel");
     expect(c.querySelector("nav a")!.getAttribute("href")).toBe("/blog");
     expect(c.querySelector("h1")!.textContent).toBe("Ein Titel");
-    // R2: die Pille steht zwischen Pfad und Titel und trägt das Thema
-    const pille = c.querySelector('[data-vorlage="rubrik"]')!;
-    expect(pille.textContent).toBe("Depot");
-    expect(c.querySelector("nav")!.compareDocumentPosition(pille) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(pille.compareDocumentPosition(c.querySelector("h1")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // R1.7, W22: keine Rubrik-Pille über dem Titel
+    expect(c.querySelector('[data-vorlage="rubrik"]')).toBeNull();
     // Durchgang 2 (R2): Foto, daneben (Handy) bzw. darunter (ab md) Name und Datum je in eigener Zeile
     const autor = c.querySelector('[data-vorlage="autorzeile"]')!;
     expect([...autor.children].map((k) => k.tagName)).toEqual(["IMG", "DIV"]);
@@ -38,14 +35,53 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(c.querySelector("nav")!.className).toContain("truncate");
     expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 16\.08\.2026.*Aktualisiert 16\.08\.2026/);
     const teilen = c.querySelector('[data-vorlage="teilen"]')!;
-    expect([...teilen.querySelectorAll("a, button")].map((x) => x.getAttribute("aria-label"))).toEqual(["Auf LinkedIn teilen", "Auf WhatsApp teilen", "Link kopieren"]);
+    expect([...teilen.querySelectorAll("a, button")].map((x) => x.getAttribute("aria-label"))).toEqual(["Auf LinkedIn teilen", "Auf WhatsApp teilen", "Auf Facebook teilen", "Link kopieren"]);
     expect(teilen.querySelectorAll("svg")[0].getAttribute("viewBox")).toBe("0 0 24 24");
-    expect(teilen.querySelectorAll("svg").length).toBe(3);
+    expect(teilen.querySelectorAll("svg").length).toBe(4);
+    expect(teilen.querySelector('a[aria-label="Auf Facebook teilen"]')!.getAttribute("href")).toMatch(/^https:\/\/www\.facebook\.com\/sharer\/sharer\.php\?u=https%3A%2F%2Ffinanzmuslim\.com%2Fblog%2Fx$/);
     expect(c.textContent).not.toMatch(/Folgen| X /);
     // Am Handy (eine Spalte) steht Teilen über dem Bild: in der Dokumentreihenfolge davor
     const bild = c.querySelector('[data-testid="bild"]')!;
     expect(teilen.compareDocumentPosition(bild) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(c.querySelector("img")!.getAttribute("alt")).toBe("Elias El-Gendy");
+  });
+
+  it("Kopf: lange Titel (über 75 Zeichen) nur über die Größe kleiner, kurze bleiben 28/36; der Wortlaut bleibt; Titelbild endet am Handy bei Fensterhöhe minus 72 px", () => {
+    const kurz = zeige(<Base44Kopf titel="Ein kurzer Titel" bild={<div />} veroeffentlicht={datum} aktualisiert={datum} url="https://finanzmuslim.com/blog/x" />);
+    expect(kurz.querySelector("h1")!.className).toContain("text-[28px]");
+    cleanup();
+    const lang = "Scalable Capital vs Trade Republic vs S Broker: Welches Depot ist das beste für Muslime in 2026?";
+    const c = zeige(<Base44Kopf titel={lang} bild={<div />} veroeffentlicht={datum} aktualisiert={datum} url="https://finanzmuslim.com/blog/x" />);
+    expect(c.querySelector("h1")!.textContent).toBe(lang);
+    expect(c.querySelector("h1")!.className).toContain("text-[24px]");
+    expect(c.querySelector("h1")!.className).toContain("leading-[31px]");
+    expect(c.querySelector("h1")!.className).not.toContain("text-[28px]");
+    expect(c.querySelector('[data-vorlage="beitragskopf"]')!.className).toContain("min-h-[calc(100svh-164px)]");
+  });
+
+  it("Aufruf „erster“ (R1.40): gelbe Fläche, dunkle Schrift, blauer Knopf; ohne „erster“ bleibt der Block blau mit gelbem Knopf", () => {
+    for (const form of ["top3", "match"] as const) {
+      const erster = zeige(<Base44Aufruf erster form={form} titel="T" knopfText="Los" ziel="/x" />).querySelector('[data-vorlage="aufruf-block"]')!;
+      expect(erster.getAttribute("data-erster")).toBe("ja");
+      expect(erster.className).toContain("text-[hsl(var(--spark-foreground))]");
+      expect(erster.querySelector("a")!.className).toContain("bg-primary");
+      expect(erster.querySelector("a")!.className).not.toContain("bg-spark");
+      cleanup();
+      const zweiter = zeige(<Base44Aufruf form={form} titel="T" knopfText="Los" ziel="/x" />).querySelector('[data-vorlage="aufruf-block"]')!;
+      expect(zweiter.getAttribute("data-erster")).toBeNull();
+      expect(zweiter.querySelector("a")!.className).toMatch(/bg-spark|bg-\[hsl\(var\(--spark\)\)\]/);
+      cleanup();
+    }
+  });
+
+  it("Titelbild-Rahmen (R1.17): Base44Titelbild und Base44TitelbildLogos tragen am Handy 20 px Rand in der Hintergrundfarbe", () => {
+    const a = zeige(<Base44Titelbild alt="F" />).querySelector('[data-vorlage="titelbild-rahmen"]')!;
+    expect(a.className).toContain("px-5");
+    expect(a.querySelector('[data-vorlage="titelbild-illustration"]')).not.toBeNull();
+    cleanup();
+    const b = zeige(<Base44TitelbildLogos zahl={7} bezeichnung="Halal ETFs" logos={[]} alt="x" />).querySelector('[data-vorlage="titelbild-rahmen"]')!;
+    expect(b.className).toContain("px-5");
+    expect(b.querySelector('[data-vorlage="titelbild-logos"]')).not.toBeNull();
   });
 
   it("Inhalt: weiße Karte mit Strichen, jeder Eintrag verlinkt, H3 eingerückt, Schrift 16/20, keine Lesezeit, keine Karte darunter", () => {
@@ -126,13 +162,13 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     }
   });
 
-  it("Aufruf „top3“: drei Logos aus topDrei(), gelber Knopf, Standardziel der Depot-Vergleich (D1, D2)", () => {
+  it("Aufruf „top3“: drei Logos aus topDrei(), gelber Knopf, Standardziel das Top-3-Freebie (D1, D2, R1.43)", () => {
     const c = zeige(<Base44Aufruf titel="Die Top 3 Depots für Muslime aus 70" knopfText="Zeig mir die Top 3" />);
     const block = c.querySelector('[data-vorlage="aufruf-block"]')!;
     expect(block.querySelectorAll("ol > li").length).toBe(3);
     const knopf = block.querySelector("a")!;
     expect(DEPOT_AUFRUF_ZIEL).toBe("/vergleich/depot");
-    expect(knopf.getAttribute("href")).toBe(DEPOT_AUFRUF_ZIEL);
+    expect(knopf.getAttribute("href")).toBe("/vorlagen/broker-vergleich");
     // D1: das erste Logo ist die Nummer 1 des Depot-Vergleichs, nie von Hand
     const titel = [...block.querySelectorAll("ol > li [title]")].map((l) => l.getAttribute("title"));
     expect(titel).toEqual(topDrei().map((t) => t.anbieter.name));
@@ -382,7 +418,6 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
   // Runde 5 (Elias SEO102-11: „Finde dein Match, vielleicht eher so … Selbsttest starten. In Gelb“): „match“ ist der Selbsttest wie im Release.
   it("Aufruf „match“: Selbsttest, goldene Pille mit Text „Selbsttest starten“ und Unterzeile, keine weiße Rundknopf-Form, kein gelbes Quadrat", () => {
     expect(SELBSTTEST_TEXT).toBe("Selbsttest starten");
-    expect(SELBSTTEST_UNTERZEILE).toBe("Finde in 3 Fragen, was zu dir passt. 60 Sekunden, kostenlos.");
     const c = zeige(<Base44Aufruf form="match" titel="Noch unsicher?" knopfText={SELBSTTEST_TEXT} ziel="/check" />);
     const block = c.querySelector('[data-vorlage="aufruf-block"]')!;
     expect(block.getAttribute("data-form")).toBe("match");
@@ -391,13 +426,13 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(a.textContent).toBe(SELBSTTEST_TEXT);
     for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(a.className).toContain(k);
     expect(a.className).not.toMatch(/bg-white|rounded-\[10px\]/);
-    expect(block.textContent).toContain(SELBSTTEST_UNTERZEILE);
+    expect(block.textContent).not.toContain("60 Sekunden");
     expect(block.textContent).not.toMatch(/Finde dein Match|Werbung/);
     cleanup();
-    // mit eigenem Satz ersetzt dieser die Unterzeile
+    // mit eigenem Satz steht dieser da, sonst keine Zeile (R1.54)
     const mitSatz = zeige(<Base44Aufruf form="match" titel="T" satz="Mein Satz." knopfText={SELBSTTEST_TEXT} ziel="/check" />).querySelector('[data-vorlage="aufruf-block"]')!;
     expect(mitSatz.textContent).toContain("Mein Satz.");
-    expect(mitSatz.textContent).not.toContain(SELBSTTEST_UNTERZEILE);
+    expect(mitSatz.textContent).not.toContain("60 Sekunden");
   });
 
   // Runde 5: zwischen den Blöcken stehen nur fette Sätze mit Link, keine Fläche (wie bei Base44).

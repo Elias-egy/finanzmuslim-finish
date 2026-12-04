@@ -26,6 +26,12 @@ describe("/blog/halal-investieren", () => {
       </MemoryRouter>,
     ).container;
 
+  it("M17: „Islamic“ im Namen ist kein Erkennungszeichen, der Text verweist auf die geprüfte Liste", () => {
+    const c = zeige();
+    expect(c.textContent).not.toMatch(/Du erkennst ihn meist/);
+    expect(c.textContent).toMatch(/Welche geprüft sind, steht in unserer Liste unter Beste Halal ETFs 2026/);
+  });
+
   it("Titel wortgleich die Karte D7, ein H1, Title-Tag unter 60 und mit „Halal investieren“ vorn, Meta 150 bis 160", () => {
     const c = zeige();
     expect(TITEL).toBe("Halal investieren in 2026: der komplette Guide für Anfänger");

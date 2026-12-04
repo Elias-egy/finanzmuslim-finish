@@ -6,6 +6,7 @@ import { AnbieterLogo } from "@/components/AnbieterLogo";
 import { SITE } from "@/components/blog/bausteine";
 import { Wordmark } from "@/components/Wordmark";
 import { Fliesstext, blauMitKorn, topDrei } from "@/components/blog/bausteine2";
+import { TOP3_ZIEL } from "@/config/top3Ziel";
 import { ereignis } from "@/lib/messung";
 import { cn } from "@/lib/utils";
 
@@ -21,8 +22,6 @@ import { cn } from "@/lib/utils";
 const GRUND = "bg-[hsl(var(--blog-grund))]";
 const KARTE = "bg-[hsl(var(--blog-karte))]";
 const LINIE = "border-[hsl(var(--blog-linie))]";
-/** Grau der Inhaltsspalte (Base44 #E5E2DC): `--blog-marke`, ein warmes Grau. */
-const SPALTE = "bg-[hsl(var(--blog-marke))]";
 const GROTESK = "font-grotesk font-semibold text-foreground";
 
 /**
@@ -36,13 +35,21 @@ const KNOPF_GELB =
 /**
  * Runde 5 (Elias SEO102-11: „Finde dein Match, vielleicht eher so … Selbsttest starten. In Gelb haben wir doch jetzt bei Finanzmuslim“; SEO102-09: „Welches Depot
  * passt zu dir hat irgendwie zu wenig Gelb“): derselbe Aufruf wie im Release (fm-release-dez, SiteHeader.tsx `KOPF_AUFRUF` und `KOPF_KNOPF`): Text „Selbsttest
- * starten“, goldene Pille mit dunkler Schrift, fett, Pfeil. Im Block größer (60 px statt 44 px), sonst dieselben Klassen. Die Unterzeile steht wortgleich wie auf der
- * Startseite und unter „Anbieter im Vergleich“ im Release (Index.tsx, Vergleiche.tsx).
+ * starten“, goldene Pille mit dunkler Schrift, fett, Pfeil. Im Block größer (60 px statt 44 px), sonst dieselben Klassen. Seit SEO103 Nacht ohne die Unterzeile
+ * „Finde in 3 Fragen … 60 Sekunden, kostenlos.“ (R1.54, Elias SEO99-13: „Drei Fragen, 60 Sekunden kostenlos, auch komplett weg.“).
  */
 export const SELBSTTEST_TEXT = "Selbsttest starten";
-export const SELBSTTEST_UNTERZEILE = "Finde in 3 Fragen, was zu dir passt. 60 Sekunden, kostenlos.";
 const KNOPF_SELBSTTEST =
   "group inline-flex min-h-[60px] max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-spark px-8 text-[18px] font-bold text-spark-foreground shadow-[0_2px_8px_rgb(0_0_0/.18)] transition-colors hover:bg-spark-hover active:scale-[.97]";
+
+/**
+ * Erster Aufruf im Beitrag (R1.40, Elias VG24-09: „vielleicht sogar der erste Call to Action lieber in Gelb machen, dass er auffällt und nicht wie das erste Bild wirkt“
+ * und „Der erste könnte dann ein gelber sein und der Knopf blau oder so. Der zweite bleibt dann so.“): gelbe Fläche mit dunkler Schrift, blauer Knopf mit weißer Schrift.
+ */
+const KNOPF_BLAU =
+  "group flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-full bg-primary px-6 py-3 text-center text-[18px] font-bold leading-[24px] [text-wrap:balance] text-primary-foreground shadow-[0_10px_24px_rgb(0_0_0/.22)] ring-2 ring-white/70 transition-colors hover:bg-primary/90";
+const KNOPF_SELBSTTEST_BLAU =
+  "group inline-flex min-h-[60px] max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 text-[18px] font-bold text-primary-foreground shadow-[0_2px_8px_rgb(0_0_0/.22)] transition-colors hover:bg-primary/90 active:scale-[.97]";
 
 /**
  * Der eine Hinweis zu Partnerlinks, ganz unten direkt über „Häufige Fragen“ (Elias SEO101-01: „Ein Hinweis unten“, SEO100-09: „Dieses
@@ -61,9 +68,9 @@ type Messpunkt = { fassung: string; platz: string };
 export type AufrufLogo = { id: string; name: string; domain?: string };
 
 /**
- * Ziel aller Depot-Aufrufe mit Logos (Runde 3, Elias SEO100-09: „Warum hast du Flatex als Nummer eins? … S Broker ist jetzt die Nummer eins“):
- * der Depot-Vergleich, dort steht die Nummer 1 aus den Daten vorn. Die Top-3-Seite (/vorlagen/broker-vergleich) zeigt noch flatex vorn und
- * bleibt unberührt; folgt sie, ist die Umstellung diese eine Zeile (zurück auf TOP3_ZIEL aus @/config/top3Ziel).
+ * Ziel der Depot-Aufrufe, die nicht „Top 3“ versprechen (Selbsttest ausgenommen): der Depot-Vergleich, dort steht die Nummer 1 aus den Daten vorn. Die Top-3-Aufrufe
+ * führen seit SEO103 Nacht immer auf das Top-3-Freebie (TOP3_ZIEL aus @/config/top3Ziel, R1.43, Elias VG24-09: „Die besten drei soll immer zu dem Top 3 Freebie
+ * führen, automatisch“); die Top-3-Seite liest dieselbe Reihenfolge wie der Depot-Vergleich (src/data/brokerSeitePlaetze.ts), der frühere Grund „zeigt flatex vorn“ gilt nicht mehr.
  */
 export const DEPOT_AUFRUF_ZIEL = "/vergleich/depot";
 
@@ -130,13 +137,17 @@ const LINKEDIN_PFAD =
 const WHATSAPP_PFAD =
   "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
 
+/* Facebook-Zeichen aus simple-icons (CC0), derselbe Stand wie LinkedIn und WhatsApp. */
+const FACEBOOK_PFAD =
+  "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z";
+
 const MarkenZeichen = ({ pfad }: { pfad: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="h-5 w-5">
     <path d={pfad} />
   </svg>
 );
 
-/** „Teilen“ 14 px, drei Zeichen 20 × 20 ohne Rahmen, Abstand 16 px: LinkedIn, WhatsApp, Link kopieren (B5). Kein X, kein „Folgen“. */
+/** „Teilen“ 14 px, vier Zeichen 20 × 20 ohne Rahmen, Abstand 16 px: LinkedIn, WhatsApp, Facebook, Link kopieren (B5, R1.14). Kein X, kein „Folgen“. */
 const Base44Teilen = ({ url, titel }: { url: string; titel: string }) => {
   const [kopiert, setKopiert] = useState(false);
   const kopieren = async () => {
@@ -172,6 +183,16 @@ const Base44Teilen = ({ url, titel }: { url: string; titel: string }) => {
       >
         <MarkenZeichen pfad={WHATSAPP_PFAD} />
       </a>
+      <a
+        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Auf Facebook teilen"
+        title="Auf Facebook teilen"
+        className={zeichen}
+      >
+        <MarkenZeichen pfad={FACEBOOK_PFAD} />
+      </a>
       <button type="button" onClick={kopieren} aria-label="Link kopieren" title={kopiert ? "Link kopiert" : "Link kopieren"} className={zeichen}>
         {kopiert ? <Check aria-hidden className="h-5 w-5" /> : <Link2 aria-hidden className="h-5 w-5" />}
       </button>
@@ -185,14 +206,15 @@ const Base44Teilen = ({ url, titel }: { url: string; titel: string }) => {
 export type Datum = { text: string; iso: string };
 
 /**
- * Kopf wie Base44 (Fotos base44-best-kopf-1440 und -390), Runde 2 (Elias SEO100-06): Pfad „Blog / Titel“ klein, darunter die Rubrik-Pille
- * (bei Base44 „Website Creation“, bei uns das Thema), der Titel links in Inter 600, darunter gestapelt das Foto von Elias, „Elias El-Gendy“,
- * „Veröffentlicht … ▪ Aktualisiert …“ und „Teilen“; rechts das Titelbild (am Handy volle Breite unter „Teilen“).
+ * Kopf wie Base44 (Fotos base44-best-kopf-1440 und -390), Runde 2 (Elias SEO100-06): Pfad „Blog / Titel“ klein, darunter ohne Rubrik-Pille (SEO103 Nacht, W22:
+ * „Dann kommt diese Website Creation. Das ist bei uns nicht.“) der Titel links in Inter 600, darunter gestapelt das Foto von Elias, „Elias El-Gendy“,
+ * „Veröffentlicht … ▪ Aktualisiert …“ und „Teilen“; rechts das Titelbild (am Handy unter „Teilen“, mit 20 px Rand wie der Text).
  * Der erste Bildschirm hat keinen Absatz: die Linie liegt bei max(788 px, Fensterhöhe − 80 px), höchstens 900 (Runde 3 gemessen).
+ * Am Handy (R1.16, Elias VG24-09: „Gib dem ersten Bildschirm erst mal Freiraum“) endet das Titelbild bei Fensterhöhe − 72 px (Base44: 772 bei 844); die Luft
+ * über dem Titel ist der Rest und wächst mit weniger Titelzeilen, alle Abstände im Kopf bleiben ihr Mindestmaß (ENDSYSTEM 1.3).
  */
 export const Base44Kopf = ({
   titel,
-  rubrik,
   bild,
   veroeffentlicht,
   aktualisiert,
@@ -200,8 +222,6 @@ export const Base44Kopf = ({
   autorName = "Elias El-Gendy",
 }: {
   titel: string;
-  /** Rubrik-Pille über dem Titel: das Thema des Beitrags („Depot“, „Halal ETF“, „Girokonto“). */
-  rubrik: string;
   bild: ReactNode;
   veroeffentlicht: Datum;
   aktualisiert: Datum;
@@ -211,11 +231,12 @@ export const Base44Kopf = ({
 }) => {
   const { pathname } = useLocation();
   const teilenUrl = url ?? `${SITE}${pathname}`;
+  const langerTitel = titel.length > 75;
   return (
     <header
       data-vorlage="beitragskopf"
       data-variante="base44"
-      className={cn("pb-0 lg:border-b lg:pb-20 lg:min-h-[clamp(649px,calc(100svh-219px),761px)]", LINIE)}
+      className={cn("flex min-h-[calc(100svh-164px)] flex-col pb-0 lg:block lg:border-b lg:pb-20 lg:min-h-[clamp(649px,calc(100svh-219px),761px)]", LINIE)}
     >
       {/* Durchgang 2 (R2): am Handy eine Zeile, gekürzt mit „…“, damit das Titelbild im ersten Schirm steht. */}
       <nav aria-label="Brotkrumen" className="truncate text-[15px] leading-6 tracking-[0.01em] text-foreground md:whitespace-normal">
@@ -227,16 +248,17 @@ export const Base44Kopf = ({
         </span>
         <span aria-current="page">{titel}</span>
       </nav>
-      <div className="mt-5 md:mt-8 lg:mt-[84px] lg:grid lg:grid-cols-[minmax(0,610px)_minmax(0,1fr)] lg:gap-x-10">
+      <div className="mt-auto pt-5 md:pt-8 lg:mt-[84px] lg:grid lg:grid-cols-[minmax(0,610px)_minmax(0,1fr)] lg:gap-x-10 lg:pt-0">
         <div>
-          <p data-vorlage="rubrik" className={cn("inline-block rounded-[3px] px-2.5 py-1 text-[15px] leading-5 text-foreground", SPALTE)}>
-            {rubrik}
-          </p>
-          {/* Schritt 2 (ENDSYSTEM W6, Elias VG24-09: „Gib dem ersten Bildschirm erst mal Freiraum“): am Handy 28/36 wie Base44, bis zu drei Zeilen; das Titelbild bleibt im ersten Schirm. */}
+          {/* Schritt 2 (ENDSYSTEM W6, R1.10): am Handy 28/36 wie Base44; lange Titel (über 75 Zeichen) nur über die Größe kleiner, damit es höchstens drei Zeilen bleiben, am Laptop ebenso. Der Wortlaut bleibt. */}
           <h1
+            data-titel={langerTitel ? "lang" : "kurz"}
             className={cn(
               GROTESK,
-              "mt-[22px] tracking-[-0.045em] [text-wrap:balance] text-[28px] leading-[36px] md:mt-6 md:text-[36px] md:leading-[42px] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]",
+              "tracking-[-0.045em] [text-wrap:balance]",
+              langerTitel
+                ? "text-[24px] leading-[31px] md:text-[32px] md:leading-[38px] lg:text-[34px] lg:leading-[40px] xl:text-[38px] xl:leading-[44px]"
+                : "text-[28px] leading-[36px] md:text-[36px] md:leading-[42px] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]",
             )}
           >
             {titel}
@@ -246,7 +268,7 @@ export const Base44Kopf = ({
             <img src={eliasPortrait} alt={autorName} width={52} height={52} className="h-[40px] w-[40px] shrink-0 rounded-[4px] object-cover md:h-[52px] md:w-[52px]" />
             <div className="min-w-0">
               <p className="text-[17px] font-medium leading-[22px] text-foreground md:mt-3 md:text-[19px] md:leading-[24px]">{autorName}</p>
-              <p className="mt-0.5 text-[13px] leading-[20px] text-foreground/75 md:text-[15px] md:leading-[22px]">
+              <p className="mt-1 text-[13px] leading-[20px] text-foreground/75 md:text-[15px] md:leading-[22px]">
                 Veröffentlicht <time dateTime={veroeffentlicht.iso}>{veroeffentlicht.text}</time>
                 <span aria-hidden className="mx-1.5 inline-block h-1 w-1 translate-y-[-3px] bg-foreground md:mx-2" />
                 Aktualisiert <time dateTime={aktualisiert.iso}>{aktualisiert.text}</time>
@@ -255,7 +277,7 @@ export const Base44Kopf = ({
           </div>
           <Base44Teilen url={teilenUrl} titel={titel} />
         </div>
-        <div className="-mx-5 mt-[52px] md:mx-0 md:mt-[52px] lg:ml-auto lg:mt-[54px] lg:w-full lg:max-w-[704px] lg:self-start">{bild}</div>
+        <div className="-mx-5 mt-[52px] shrink-0 md:mx-0 md:mt-[52px] lg:ml-auto lg:mt-0 lg:w-full lg:max-w-[704px] lg:self-start">{bild}</div>
       </div>
     </header>
   );
@@ -264,6 +286,16 @@ export const Base44Kopf = ({
 /* ------------------------------------------------------------------ */
 /* Titelbild (B6)                                                      */
 /* ------------------------------------------------------------------ */
+
+/**
+ * Rahmen um ein Titelbild: Rand in der Hintergrundfarbe, am Handy 20 px links und rechts wie der Text (R1.17, P13; Elias SEO99-18: „Bei Base44 siehst du links und
+ * rechts noch Rand“). Base44Kopf zieht den Bildplatz am Handy auf volle Breite, der Rand kommt aus diesem Rahmen (wie bei TitelbildStartseiten).
+ */
+const TitelbildRahmen = ({ children }: { children: ReactNode }) => (
+  <div data-vorlage="titelbild-rahmen" className={cn("px-5 md:px-0", GRUND)}>
+    {children}
+  </div>
+);
 
 /**
  * Titelbild wie bei Base44 (Foto base44-best-kopf-1440): eine Illustration ohne Wörter und ohne Zahl. Raster aus Punkten und Linien auf
@@ -285,68 +317,70 @@ export const Base44Titelbild = ({ alt }: { alt: string }) => {
     [366, 40], [384, 22], [420, 12], [500, 30], [524, 50], [140, 160], [96, 214], [560, 262], [498, 330], [530, 392], [38, 396], [330, 392],
   ];
   return (
-    <svg
-      role="img"
-      aria-label={alt}
-      viewBox="0 0 705 421"
-      preserveAspectRatio="xMidYMid slice"
-      className="block aspect-[705/421] w-full"
-      data-vorlage="titelbild-illustration"
-      style={{ background: hell }}
-    >
-      <defs>
-        <pattern id="b44-punkte" width="10" height="10" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1" style={{ fill: dunkel, opacity: 0.55 }} />
-        </pattern>
-        <pattern id="b44-gitter" width="14" height="14" patternUnits="userSpaceOnUse">
-          <path d="M14 0H0V14" fill="none" style={{ stroke: dunkel, opacity: 0.32 }} strokeWidth="0.7" />
-        </pattern>
-        <pattern id="b44-streifen" width="3" height="3" patternUnits="userSpaceOnUse">
-          <rect width="1.4" height="3" style={{ fill: dunkel, opacity: 0.62 }} />
-        </pattern>
-        <clipPath id="b44-bogen">
-          <path d="M20 421V300C20 262 46 240 86 240H172C196 240 214 252 214 276V292H168C150 292 142 302 142 318V421Z" />
-        </clipPath>
-      </defs>
+    <TitelbildRahmen>
+      <svg
+        role="img"
+        aria-label={alt}
+        viewBox="0 0 705 421"
+        preserveAspectRatio="xMidYMid slice"
+        className="block aspect-[705/421] w-full"
+        data-vorlage="titelbild-illustration"
+        style={{ background: hell }}
+      >
+        <defs>
+          <pattern id="b44-punkte" width="10" height="10" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" style={{ fill: dunkel, opacity: 0.55 }} />
+          </pattern>
+          <pattern id="b44-gitter" width="14" height="14" patternUnits="userSpaceOnUse">
+            <path d="M14 0H0V14" fill="none" style={{ stroke: dunkel, opacity: 0.32 }} strokeWidth="0.7" />
+          </pattern>
+          <pattern id="b44-streifen" width="3" height="3" patternUnits="userSpaceOnUse">
+            <rect width="1.4" height="3" style={{ fill: dunkel, opacity: 0.62 }} />
+          </pattern>
+          <clipPath id="b44-bogen">
+            <path d="M20 421V300C20 262 46 240 86 240H172C196 240 214 252 214 276V292H168C150 292 142 302 142 318V421Z" />
+          </clipPath>
+        </defs>
 
-      {/* Raster und Linien */}
-      <rect x="326" y="4" width="132" height="44" fill="url(#b44-gitter)" />
-      <rect x="326" y="4" width="132" height="44" fill="none" style={{ stroke: dunkel, opacity: 0.4 }} strokeWidth="0.8" />
-      <rect x="2" y="4" width="96" height="30" fill="url(#b44-punkte)" />
-      <rect x="520" y="330" width="120" height="60" fill="url(#b44-gitter)" />
-      <rect x="248" y="332" width="200" height="72" fill="url(#b44-gitter)" opacity="0.7" />
-      <rect x="470" y="170" width="70" height="86" fill="url(#b44-punkte)" />
-      <rect x="22" y="104" width="100" height="40" fill="url(#b44-gitter)" opacity="0.55" />
-      {punktLinks.map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" style={{ fill: dunkel, opacity: 0.7 }} />
-      ))}
-      {kreise.map(([x, y, r]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="none" style={{ stroke: dunkel, opacity: 0.6 }} strokeWidth="0.9" />
-      ))}
-      {kleine.map(([x, y]) => (
-        <path key={`${x}-${y}`} d={`M${x - 3} ${y}H${x + 3}M${x} ${y - 3}V${y + 3}`} style={{ stroke: dunkel, opacity: 0.6 }} strokeWidth="0.9" />
-      ))}
-      <path d="M520 330C560 342 604 372 640 410" fill="none" style={{ stroke: dunkel, opacity: 0.7 }} strokeWidth="1" strokeDasharray="4 4" />
-      <circle cx="626" cy="396" r="3" style={{ fill: dunkel }} />
-      <rect x="18" y="50" width="6" height="6" style={{ fill: dunkel }} />
-      <g clipPath="url(#b44-bogen)">
-        <rect x="0" y="230" width="230" height="200" fill="url(#b44-streifen)" />
-      </g>
+        {/* Raster und Linien */}
+        <rect x="326" y="4" width="132" height="44" fill="url(#b44-gitter)" />
+        <rect x="326" y="4" width="132" height="44" fill="none" style={{ stroke: dunkel, opacity: 0.4 }} strokeWidth="0.8" />
+        <rect x="2" y="4" width="96" height="30" fill="url(#b44-punkte)" />
+        <rect x="520" y="330" width="120" height="60" fill="url(#b44-gitter)" />
+        <rect x="248" y="332" width="200" height="72" fill="url(#b44-gitter)" opacity="0.7" />
+        <rect x="470" y="170" width="70" height="86" fill="url(#b44-punkte)" />
+        <rect x="22" y="104" width="100" height="40" fill="url(#b44-gitter)" opacity="0.55" />
+        {punktLinks.map(([x, y]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" style={{ fill: dunkel, opacity: 0.7 }} />
+        ))}
+        {kreise.map(([x, y, r]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="none" style={{ stroke: dunkel, opacity: 0.6 }} strokeWidth="0.9" />
+        ))}
+        {kleine.map(([x, y]) => (
+          <path key={`${x}-${y}`} d={`M${x - 3} ${y}H${x + 3}M${x} ${y - 3}V${y + 3}`} style={{ stroke: dunkel, opacity: 0.6 }} strokeWidth="0.9" />
+        ))}
+        <path d="M520 330C560 342 604 372 640 410" fill="none" style={{ stroke: dunkel, opacity: 0.7 }} strokeWidth="1" strokeDasharray="4 4" />
+        <circle cx="626" cy="396" r="3" style={{ fill: dunkel }} />
+        <rect x="18" y="50" width="6" height="6" style={{ fill: dunkel }} />
+        <g clipPath="url(#b44-bogen)">
+          <rect x="0" y="230" width="230" height="200" fill="url(#b44-streifen)" />
+        </g>
 
-      {/* Quadrat mit dem finanzmuslim-Zeichen */}
-      <rect x="243" y="103" width="215" height="215" style={{ fill: blau }} />
-      <g transform="translate(243 103) scale(0.4199)" style={{ fill: "#fff" }}>
-        <path d="M185 138H341V188H239V233H321V283H239V374H185Z" />
-      </g>
-      {[
-        [243, 103],
-        [458, 103],
-        [243, 318],
-        [458, 318],
-      ].map(([x, y]) => (
-        <rect key={`${x}-${y}`} x={x - 4} y={y - 4} width="8" height="8" style={{ fill: dunkel }} />
-      ))}
-    </svg>
+        {/* Quadrat mit dem finanzmuslim-Zeichen */}
+        <rect x="243" y="103" width="215" height="215" style={{ fill: blau }} />
+        <g transform="translate(243 103) scale(0.4199)" style={{ fill: "#fff" }}>
+          <path d="M185 138H341V188H239V233H321V283H239V374H185Z" />
+        </g>
+        {[
+          [243, 103],
+          [458, 103],
+          [243, 318],
+          [458, 318],
+        ].map(([x, y]) => (
+          <rect key={`${x}-${y}`} x={x - 4} y={y - 4} width="8" height="8" style={{ fill: dunkel }} />
+        ))}
+      </svg>
+    </TitelbildRahmen>
   );
 };
 
@@ -381,33 +415,35 @@ export const Base44TitelbildLogos = ({
   plaetze?: number[];
   alt: string;
 }) => (
-  <div
-    role="img"
-    aria-label={alt}
-    data-vorlage="titelbild-logos"
-    className="relative flex aspect-[705/421] w-full flex-col justify-between overflow-hidden px-5 py-5 text-white md:px-10 md:py-9"
-    style={blauMitKorn()}
-  >
-    <Wordmark inverted className="text-[20px] md:text-[28px]" />
-    <p aria-hidden className="font-grotesk font-bold leading-none tracking-[-0.045em] text-[44px] md:text-[84px]">
-      <span data-vorlage="titelbild-zahl">{zahl}</span> {bezeichnung}
-    </p>
-    {anbieter ? (
-      <ol aria-hidden className="grid grid-cols-3 gap-2.5 md:gap-4">
-        {anbieter.slice(0, 3).map((k, i) => (
-          <LogoKachel key={k.id} logo={k} platz={plaetze?.[i] ?? i + 1} platzText={plaetze?.[i] !== undefined ? `Nr. ${plaetze[i]}` : undefined} hoehe="h-[52px] md:h-[88px]" className="shadow-[0_10px_26px_rgb(0_0_0/.2)]" />
+  <TitelbildRahmen>
+    <div
+      role="img"
+      aria-label={alt}
+      data-vorlage="titelbild-logos"
+      className="relative flex aspect-[705/421] w-full flex-col justify-between overflow-hidden px-5 py-5 text-white md:px-10 md:py-9"
+      style={blauMitKorn()}
+    >
+      <Wordmark inverted className="text-[20px] md:text-[28px]" />
+      <p aria-hidden className="font-grotesk font-bold leading-none tracking-[-0.045em] text-[44px] md:text-[84px]">
+        <span data-vorlage="titelbild-zahl">{zahl}</span> {bezeichnung}
+      </p>
+      {anbieter ? (
+        <ol aria-hidden className="grid grid-cols-3 gap-2.5 md:gap-4">
+          {anbieter.slice(0, 3).map((k, i) => (
+            <LogoKachel key={k.id} logo={k} platz={plaetze?.[i] ?? i + 1} platzText={plaetze?.[i] !== undefined ? `Nr. ${plaetze[i]}` : undefined} hoehe="h-[52px] md:h-[88px]" className="shadow-[0_10px_26px_rgb(0_0_0/.2)]" />
+          ))}
+        </ol>
+      ) : (
+      <ul aria-hidden className="flex flex-wrap gap-2.5 md:gap-4">
+        {logos.map((l) => (
+          <li key={l.name} className="grid h-[48px] w-[48px] place-items-center rounded-[10px] bg-white shadow-[0_10px_26px_rgb(0_0_0/.2)] md:h-[84px] md:w-[84px] md:rounded-[14px]">
+            <img src={l.src} alt="" aria-hidden width={64} height={64} loading="eager" decoding="async" className="h-[34px] w-[34px] object-contain md:h-[60px] md:w-[60px]" />
+          </li>
         ))}
-      </ol>
-    ) : (
-    <ul aria-hidden className="flex flex-wrap gap-2.5 md:gap-4">
-      {logos.map((l) => (
-        <li key={l.name} className="grid h-[48px] w-[48px] place-items-center rounded-[10px] bg-white shadow-[0_10px_26px_rgb(0_0_0/.2)] md:h-[84px] md:w-[84px] md:rounded-[14px]">
-          <img src={l.src} alt="" aria-hidden width={64} height={64} loading="eager" decoding="async" className="h-[34px] w-[34px] object-contain md:h-[60px] md:w-[60px]" />
-        </li>
-      ))}
-    </ul>
-    )}
-  </div>
+      </ul>
+      )}
+    </div>
+  </TitelbildRahmen>
 );
 
 /* ------------------------------------------------------------------ */
@@ -489,8 +525,8 @@ const Pfeil = () => (
   <ArrowRight aria-hidden strokeWidth={2.6} className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
 );
 
-const AufrufTitel = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <p className={cn("font-grotesk font-bold tracking-[-0.03em] text-white", className)}>{children}</p>
+const AufrufTitel = ({ children, className, dunkel = false }: { children: ReactNode; className?: string; dunkel?: boolean }) => (
+  <p className={cn("font-grotesk font-bold tracking-[-0.03em]", dunkel ? "text-[hsl(var(--spark-foreground))]" : "text-white", className)}>{children}</p>
 );
 
 /**
@@ -538,17 +574,18 @@ export type AufrufForm = "top3" | "match" | "eins";
  *  - „eins“: wie „top3“, aber nur das Logo der Nr. 1 (Durchgang 2, Elias VG24-05: „nachdem du die drei zeigst im Vergleich dann direkt hier zur Nummer eins“).
  *    Ohne Ziffer am Logo (SEO102-09); der Titel nennt Platz und Zahl aus den Daten. Übergibt `logos` mit der Nr. 1 vorn.
  * Die Form „top3-zwei“ (Logos als Zeilen, hinten) ist seit Runde 5 entfernt (Elias SEO102-09: zu viele Aufrufe hinten; SEO102-15: kein Mix aus alt und neu).
- * Führt standardmäßig auf den Depot-Vergleich (DEPOT_AUFRUF_ZIEL); „match“ übergibt das Ziel des Checks.
+ * „top3“ führt standardmäßig auf das Top-3-Freebie (TOP3_ZIEL, R1.43), sonst auf den Depot-Vergleich (DEPOT_AUFRUF_ZIEL); „match“ übergibt das Ziel des Checks.
  */
 export const Base44Aufruf = ({
   form = "top3",
   titel,
   satz,
   knopfText,
-  ziel = DEPOT_AUFRUF_ZIEL,
+  ziel,
   stelle = "text-25",
   logos,
   partner = false,
+  erster = false,
 }: {
   form?: AufrufForm;
   titel: string;
@@ -561,26 +598,34 @@ export const Base44Aufruf = ({
   logos?: AufrufLogo[];
   /** `ziel` ist ein Partnerlink (/out/<kurzname>): rel sponsored, Sternchen am Knopftext. */
   partner?: boolean;
+  /** Der erste Aufruf des Beitrags: gelbe Fläche, blauer Knopf (R1.40); alle weiteren bleiben blau. */
+  erster?: boolean;
 }) => {
   const drei = logos ?? standardLogos();
+  // R1.43: jeder Top-3-Aufruf führt auf das Top-3-Freebie; die übrigen Formen (Platz 1 übergibt den Partnerlink, „match“ den Check) bringen ihr Ziel mit, sonst der Depot-Vergleich.
+  ziel = ziel ?? (form === "top3" ? TOP3_ZIEL : DEPOT_AUFRUF_ZIEL);
+  const fuellung = erster ? blauMitKorn("hsl(var(--spark))") : blauMitKorn();
+  const schrift = erster ? "text-[hsl(var(--spark-foreground))]" : "text-white";
+  const satzSchrift = erster ? "text-[hsl(var(--spark-foreground))]" : "text-white/90";
   // Runde 5 (Elias SEO102-14: „der Stern … ist irgendwie nicht so gut“): Knöpfe tragen kein Sternchen mehr, der Hinweis unten nennt sie (PartnerHinweis).
   const knopf = knopfText;
   // VG24-08 (Elias: „Du hast alles wieder richtig gequetscht … Gib denen noch ein bisschen Platz zum Atmen“): mehr Luft über und unter jedem Block.
-  const gemeinsam = "my-16 max-w-[640px] rounded-[16px] text-white md:my-20";
+  const gemeinsam = cn("my-16 max-w-[640px] rounded-[16px] md:my-20", schrift);
   if (form === "match") {
     return (
       <aside
         data-vorlage="aufruf-block"
         data-form="match"
+        data-erster={erster ? "ja" : undefined}
         aria-label={titel}
         className={cn(gemeinsam, "relative px-6 py-8 md:flex md:items-center md:justify-between md:gap-8 md:px-9 md:py-9")}
-        style={blauMitKorn()}
+        style={fuellung}
       >
         <div className="md:max-w-[330px]">
-          <AufrufTitel className="text-[28px] leading-[32px] md:text-[30px] md:leading-[34px]">{titel}</AufrufTitel>
-          <p className="mt-3 text-[16px] leading-6 text-white/90">{satz ?? SELBSTTEST_UNTERZEILE}</p>
+          <AufrufTitel dunkel={erster} className="text-[28px] leading-[32px] md:text-[30px] md:leading-[34px]">{titel}</AufrufTitel>
+          {satz && <p className={cn("mt-3 text-[16px] leading-6", satzSchrift)}>{satz}</p>}
         </div>
-        <AufrufLink ziel={ziel} partner={partner} mess={{ fassung: "m1", platz: stelle }} className={cn(KNOPF_SELBSTTEST, "mt-6 md:mt-0 md:shrink-0")}>
+        <AufrufLink ziel={ziel} partner={partner} mess={{ fassung: "m1", platz: stelle }} className={cn(erster ? KNOPF_SELBSTTEST_BLAU : KNOPF_SELBSTTEST, "mt-6 md:mt-0 md:shrink-0")}>
           {knopf}
           <Pfeil />
         </AufrufLink>
@@ -588,9 +633,9 @@ export const Base44Aufruf = ({
     );
   }
   return (
-    <aside data-vorlage="aufruf-block" data-form={form} aria-label={titel} className={cn(gemeinsam, "px-6 py-8 text-center md:px-9 md:py-10")} style={blauMitKorn()}>
-      <AufrufTitel className="text-[28px] leading-[32px] [text-wrap:balance] md:text-[32px] md:leading-[36px]">{titel}</AufrufTitel>
-      {satz && <p className="mx-auto mt-3 max-w-[460px] text-[16px] leading-6 text-white/90">{satz}</p>}
+    <aside data-vorlage="aufruf-block" data-form={form} data-erster={erster ? "ja" : undefined} aria-label={titel} className={cn(gemeinsam, "px-6 py-8 text-center md:px-9 md:py-10")} style={fuellung}>
+      <AufrufTitel dunkel={erster} className="text-[28px] leading-[32px] [text-wrap:balance] md:text-[32px] md:leading-[36px]">{titel}</AufrufTitel>
+      {satz && <p className={cn("mx-auto mt-3 max-w-[460px] text-[16px] leading-6", satzSchrift)}>{satz}</p>}
       {form === "eins" ? (
         <EinLogo logo={drei[0]} hoehe="h-[80px] md:h-[88px]" className="mx-auto my-6 w-[200px] shadow-[0_10px_26px_rgb(0_0_0/.18)] md:w-[230px]" />
       ) : (
@@ -601,7 +646,7 @@ export const Base44Aufruf = ({
         partner={partner}
         mess={{ fassung: form === "eins" ? "e1" : "c3", platz: stelle }}
         ariaLabel={form === "eins" && !knopf.includes(drei[0].name) ? `${knopf} bei ${drei[0].name}` : undefined}
-        className={KNOPF_GELB}
+        className={erster ? KNOPF_BLAU : KNOPF_GELB}
       >
         {knopf}
         <Pfeil />

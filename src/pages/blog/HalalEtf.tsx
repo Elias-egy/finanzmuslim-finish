@@ -97,7 +97,7 @@ const META = `${etfListe.length} Halal ETFs im Vergleich: Kosten in Euro bei 10.
 const TITELBILD = "/bilder/blog/halal-etf/beste-halal-etfs-2026-7-halal-etfs.jpg";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 // VG24-08: am 03.12. geändert (Aufrufe, Kopf am Handy).
-const AKTUALISIERT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
+const AKTUALISIERT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
 
 
 /** Tabellen in der weißen Karte (R7, Base44: „das Schwarz ist dicker“): Namen in der ersten Spalte fett und dunkel, Unterzeile lesbar. */
@@ -189,7 +189,8 @@ const vornDepot = NR_EINS.name;
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 /** Schluss (A3, A4, H5): Titel aus Elias' Wortlaut, Knopf mit dem Namen der Nr. 1 aus den Daten. Die Karte rechts wiederholt ihn wie bei Base44 (Runde 5). */
 const SCHLUSS = {
-  titel: "Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen",
+  // R1.46, R1.64 (kein „das beste“ als Urteil): der Platz aus den Daten, neutral.
+  titel: `Platz ${topDrei()[0].platz} von ${depotAnzahl} in unserem Depot-Vergleich: ${NR_EINS.name}`,
   // Runde 5 (Elias SEO102-14: „Das ist zu lang … Bei Base44 ist der Startknopf … der ist kurz. Ich möchte starten oder so“).
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
@@ -563,7 +564,6 @@ const HalalEtf = () => {
         kopf={
           <Base44Kopf
             titel={TITEL}
-            rubrik="Halal ETF"
             bild={
               <Base44TitelbildLogos
                 zahl={etfListe.length}
@@ -607,7 +607,7 @@ const HalalEtf = () => {
 
         {/* Block 1 (VG24-08, Reihenfolge wie beim Versus: Einstieg, dann der erste Aufruf vor dem ersten Abschnitt): der Selbsttest wie im Release. Kein „Top 3 Depots“ vorn
             (SEO102-02: „macht keinen Sinn, wenn man oben eigentlich um die Anlagen geht“). */}
-        <Base44Aufruf form="match" titel={`Welches der ${depotAnzahl} Depots passt zu dir?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-vorn" />
+        <Base44Aufruf erster form="match" titel={`Welches der ${depotAnzahl} Depots passt zu dir?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-vorn" />
 
         <section>
           <H2 id={H.verglichen.id}>{H.verglichen.text}</H2>
@@ -666,8 +666,8 @@ const HalalEtf = () => {
           </div>
         </section>
 
-        {/* Block 2 (SEO102-09: „unter kurz gesagt, mindestens“): wer die Kurzliste gesehen hat, fragt, wo er kauft. */}
-        <Base44Aufruf form="top3" titel={`Wo kaufst du diese ${etfListe.length} ETFs?`} satz={VORN_SATZ ?? undefined} knopfText="Finde einen passenden Broker" stelle="text-kurz" />
+        {/* Block 2 (SEO102-09: „unter kurz gesagt, mindestens“): wer die Kurzliste gesehen hat, fragt, wo er kauft. W13 (Elias VG24-09: „Meine Top 3 aus über 70 Depots … Zu meiner Top 3“), die Zahl aus den Daten, Ziel das Top-3-Freebie. */}
+        <Base44Aufruf form="top3" titel={`Meine Top 3 aus ${depotAnzahl} Depots`} satz={VORN_SATZ ?? undefined} knopfText="Zu meiner Top 3" stelle="text-kurz" />
 
         <section>
           <H2 id={H.liste.id}>{H.liste.text}</H2>
