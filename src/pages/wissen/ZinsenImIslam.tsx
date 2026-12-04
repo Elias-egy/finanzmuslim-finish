@@ -64,7 +64,7 @@ const abschnitte: BeitragAbschnitt[] = [
         >
           <p>
             Beim Ratenkauf muss der Preis vor Vertragsschluss feststehen und darf danach nicht mehr steigen.
-            Ausführlich in <L to="/blog/ratenzahlung-haram">Ist Ratenzahlung haram?</L>
+            {/* SEO93 (h5, Regel SEO54): vor dem ersten Kasten nur der Vergleich; der Beitrag Ratenzahlung steht unten unter „Passt dazu“. */}
           </p>
         </Beispiel>
         <Merksatz>Nicht die Zeit ist verboten, sondern der Aufschlag auf geliehenes Geld.</Merksatz>
@@ -385,7 +385,7 @@ const ZinsenImIslam = () => (
       boxOben={{
         kategorie: "Vorlage",
         ueberschrift: "Welche deiner Verträge betroffen sind",
-        linkZiel: "/vorlagen/vertrags-ampel",
+        linkZiel: "/vorlagen/vertrags-ampel/voll-6kd2",
         text: "Grün, gelb oder rot für zwölf Verträge aus dem Alltag.",
         knopf: "Zum Halal Vertrags-Check",
       }}

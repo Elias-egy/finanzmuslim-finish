@@ -38,6 +38,7 @@ import {
   useAktiv,
   YOUTUBE,
 } from "@/components/blog/bausteine";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 /**
  * „Halal Gold kaufen“, neu gebaut in SEO48 (04.11.2026) im Aufbau von /blog/halal-etf (Elias: „beste Halal ETFs kannst du
@@ -121,7 +122,12 @@ const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
   },
   {
     lead: "Unsere Nummer 1 ist der Gold-ETC der Royal Mint.",
-    text: "Du lässt dir Barren und Münzen ausliefern, er ist zertifiziert, und der Gewinn ist nach einem Jahr steuerfrei. Kaufbar bei Traders Place, Scalable und Smartbroker+.",
+    text: (
+      <>
+        Du lässt dir Barren und Münzen ausliefern, er ist zertifiziert, und der Gewinn ist nach einem Jahr steuerfrei. Kaufbar bei Traders Place,
+        Scalable und Smartbroker+. Alle weiteren Depots dafür stehen unter <TL to="/vergleich/edelmetalle">{ANKER_VERGLEICH["/vergleich/edelmetalle"]}</TL>.
+      </>
+    ),
   },
   { lead: "Gold auf Raten fällt weg.", text: "Ebenso Gold-CFDs, Hebelprodukte und Altgold plus Zuzahlung gegen neues Gold." },
   {
@@ -451,6 +457,13 @@ const GoldRechner = () => {
           Gramm zum Goldpreis von {nisab.goldPreisJeGramm.toLocaleString("de-DE")} € je Gramm ({nisab.stand}, ohne Aufschlag des Händlers). Verlauf aus Monatskursen bis {kursStand} (Yahoo Finance), ohne Depotkosten. Vergangene Kursentwicklung ist kein Versprechen.
         </p>
       </div>
+      {/* SEO93 h4: Inflationsrechner als Werkzeug (Guide D76); „in gold investieren“ gehört nur dieser Seite (D24, D42). */}
+      <Text>
+        <p>
+          Wer in Gold investieren will, fragt sich oft, was dasselbe Geld auf dem Konto in der Zeit verliert. Das rechnet der{" "}
+          <TL to="/inflationsrechner">Inflationsrechner</TL> mit deinem Betrag aus.
+        </p>
+      </Text>
     </section>
   );
 };
@@ -471,8 +484,8 @@ const HalalGoldKaufen = () => {
           <a
             href={`#${a.id}`}
             aria-current={aktiv === a.id ? "location" : undefined}
-            className={`block border-l py-[7px] pl-3 text-[15px] leading-snug transition-colors hover:text-primary ${
-              aktiv === a.id ? "border-primary text-primary" : "border-transparent text-foreground/70"
+            className={`block border-l-2 py-[7px] pl-3 text-[15px] leading-snug transition-colors hover:text-primary ${
+              aktiv === a.id ? "border-primary font-semibold text-primary" : "border-border text-foreground/70"
             }`}
           >
             {a.kurz ?? a.titel}
@@ -854,7 +867,7 @@ const HalalGoldKaufen = () => {
                   titel="Gold kaufen ohne Aufschlag"
                   text="Beim Händler zahlst du immer mehr als den Goldpreis. Im Depot kaufst du zum Börsenpreis, dafür kostet jeder Kauf eine kleine Gebühr. Im Vergleich siehst du, welches Depot unsere Nummer 1 führt und was ein Kauf dort kostet."
                   ziel="/vergleich/edelmetalle"
-                  knopf="Gold ohne Aufschlag"
+                  knopf={ANKER_VERGLEICH["/vergleich/edelmetalle"]}
                 />
 
                 <section className="mt-14">
@@ -963,7 +976,7 @@ const HalalGoldKaufen = () => {
                   <Text>
                     <p>
                       Willst du Gold im Depot kaufen, zählt das Depot. Es sollte alle Gold-ETCs mit Zertifikat führen und dir keine Zinsen aufs
-                      Guthaben zahlen. Beides siehst du je Depot im <TL to="/vergleich/edelmetalle">Gold-Vergleich</TL>.
+                      Guthaben zahlen. Beides siehst du je Depot unter <TL to="/vergleich/edelmetalle">{ANKER_VERGLEICH["/vergleich/edelmetalle"]}</TL>.
                     </p>
                   </Text>
                 </section>

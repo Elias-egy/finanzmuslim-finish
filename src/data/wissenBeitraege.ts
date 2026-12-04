@@ -19,7 +19,7 @@ export type WissenBeitrag = {
   motiv: MotivName;
   /** Beitrag ist noch nicht online: erscheint als "bald" ohne Link. */
   bald?: boolean;
-  /** Frisch veröffentlicht: violettes Etikett auf der Übersicht. */
+  /** Frisch veröffentlicht: goldenes Etikett auf der Übersicht (bis VG23-02 violett). */
   neu?: boolean;
   /** Eigene Adresse, wenn sie nicht /blog/<slug> ist (halal-etf, sind-aktien-haram, sind-versicherungen-haram). */
   pfad?: string;
@@ -33,11 +33,14 @@ export const beitragPfad = (b: WissenBeitrag) => b.pfad ?? `/blog/${b.slug}`;
 /* Reihenfolge nach dem Leser (SEO43, Vault-Skill leser-finanzmuslim): zuerst Geld anlegen, dann das Girokonto,
    Grundbegriffe und Pflichten danach; Bereinigung und Krypto nie oben („Krypto, wird eh nicht so oft gesucht“). */
 export const wissenBeitraege: WissenBeitrag[] = [
-  { slug: "halal-etfs", name: "Beste Halal ETFs 2026", motiv: "etf", desc: "Sieh, was in acht Halal ETFs steckt, was sie gebracht haben und was sie in Euro kosten.", thema: "Investieren", pfad: "/blog/halal-etf", datum: "3. November 2026" },
+  { slug: "halal-etfs", name: "Beste Halal ETFs 2026", motiv: "etf", desc: "Sieh, was in sieben Halal ETFs steckt, was sie gebracht haben und was sie in Euro kosten.", thema: "Investieren", pfad: "/blog/halal-etf", datum: "2. Dezember 2026" },
+  { slug: "trade-republic-alternative", name: "Beste Trade Republic Alternative 2026", motiv: "handy", desc: "Behalte Trade Republic oder nimm ein Depot mit mehr Halal-ETFs. Sieh die fünf Alternativen aus unserem Vergleich.", thema: "Investieren", datum: "25. November 2026" },
+  { slug: "scalable-capital-vs-trade-republic", name: "Scalable Capital vs Trade Republic vs S Broker", motiv: "handy", desc: "Sieh, wo du als Muslim die meisten Halal ETFs ohne Zinsen kaufst und was die Order kostet.", thema: "Investieren", datum: "2. Dezember 2026" },
+  { slug: "bestes-bankkonto-fuer-muslime", name: "Bestes Bankkonto für Muslime 2026", motiv: "karte", desc: "Sieh sieben Bankkonten, die du ohne Zinsen und ohne Dispo nutzt, mit Kosten, Karte und Bargeld.", thema: "Alltag", datum: "3. Dezember 2026" },
   { slug: "sind-aktien-halal", name: "Sind Aktien haram?", motiv: "aktienPruefen", desc: "Sieh, wann Aktien halal sind und wer das für dich prüft. Rechne, was 100 € im Monat im Halal ETF gebracht hätten.", thema: "Investieren", pfad: "/blog/sind-aktien-haram", datum: "6. November 2026" },
   { slug: "halal-gold-kaufen", name: "Halal Gold kaufen", motiv: "gold", desc: "Kauf Gold richtig: Händler, online oder Sparplan.", thema: "Investieren", datum: "4. November 2026" },
   { slug: "sukuk", name: "Sukuk", motiv: "sukuk", desc: "Sieh, was hinter islamischen Anleihen steckt.", thema: "Investieren", datum: "5. September 2026" },
-  { slug: "ist-bitcoin-halal", name: "Ist Bitcoin halal?", motiv: "krypto", desc: "Verstehe die drei Kategorien und den echten Streitpunkt.", thema: "Investieren", datum: "5. September 2026" },
+  { slug: "ist-bitcoin-halal", name: "Ist Bitcoin halal?", motiv: "krypto", desc: "Verstehe die drei Kategorien und den echten Streitpunkt.", thema: "Investieren", datum: "1. Dezember 2026" },
   { slug: "ertraege-reinigen", name: "Dividenden reinigen", motiv: "reinigen", desc: "Rechne aus, welchen Anteil du weitergibst, und wer es für dich macht.", thema: "Investieren", datum: "5. September 2026" },
 
   { slug: "girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen", motiv: "karte", desc: "Stell dein Konto in zehn Minuten um.", thema: "Alltag", datum: "5. September 2026" },
@@ -45,10 +48,10 @@ export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "dispo-und-schulden", name: "Dispo und Schulden", motiv: "dispo", desc: "Komm in zwei Wegen aus dem Minus.", thema: "Alltag", datum: "5. September 2026" },
   { slug: "halal-kredit-ohne-zinsen", name: "Halal Kredit", motiv: "kredit", pfad: "/blog/halal-kredit", desc: "Sieh, was statt Kredit erlaubt ist, und rechne, was Sparen bringt.", thema: "Alltag", datum: "7. November 2026" },
   { slug: "ratenzahlung-haram", name: "Ist Ratenzahlung haram?", motiv: "raten", desc: "Prüf an der Kasse, wann Raten zur Zinsfalle werden.", thema: "Alltag", datum: "5. September 2026" },
-  { slug: "auto-kaufen-ohne-zinsen", name: "Auto kaufen ohne Zinsen", motiv: "auto", desc: "Finde den Weg, der ohne Bank auskommt.", thema: "Alltag", datum: "5. September 2026" },
-  { slug: "ist-leasing-haram", name: "Ist Leasing haram?", motiv: "auto", desc: "Prüf deinen Vertrag an fünf Punkten. Rechne, was deine Rate im Depot gebracht hätte.", thema: "Alltag", datum: "5. November 2026" },
+  { slug: "auto-kaufen-ohne-zinsen", name: "Auto kaufen ohne Zinsen", motiv: "auto", pfad: "/blog/auto-kaufen-ohne-zinsen-halal", desc: "Finde den Weg, der ohne Bank auskommt.", thema: "Alltag", datum: "30. November 2026" },
+  { slug: "ist-leasing-haram", name: "Ist Leasing haram?", motiv: "auto", desc: "Prüf deinen Vertrag an fünf Punkten. Rechne, was deine Rate im Depot gebracht hätte.", thema: "Alltag", datum: "26. November 2026" },
   { slug: "haus-kaufen-ohne-zinsen", name: "Haus kaufen ohne Zinsen", motiv: "haus", desc: "Sieh drei Wege, ein Haus ohne Zinsen zu finanzieren.", thema: "Alltag", datum: "5. September 2026" },
-  { slug: "ist-versicherung-haram", name: "Sind Versicherungen haram?", motiv: "versicherung", pfad: "/blog/sind-versicherungen-haram", desc: "Sieh, welche Versicherung Pflicht ist und welche nicht. Rechne, was dein Beitrag halal angelegt gebracht hätte.", thema: "Alltag", datum: "6. November 2026" },
+  { slug: "ist-versicherung-haram", name: "Sind Versicherungen haram?", motiv: "versicherung", pfad: "/blog/sind-versicherungen-haram", desc: "Sieh, welche Versicherung Pflicht ist und welche nicht. Rechne, was dein Beitrag halal angelegt gebracht hätte.", thema: "Alltag", datum: "26. November 2026" },
 
   { slug: "zinsen-im-islam", name: "Zinsen im Islam", motiv: "zins", desc: "Verstehe, was verboten ist und was ausdrücklich nicht.", thema: "Grundlagen", datum: "5. September 2026" },
   { slug: "haeufige-fehler", name: "12 Fehler beim halal Investieren", motiv: "fehler", desc: "Umgeh zwölf Stolperfallen, die am Anfang Geld kosten.", thema: "Grundlagen", datum: "5. September 2026" },

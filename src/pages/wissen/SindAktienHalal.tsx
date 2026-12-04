@@ -34,6 +34,7 @@ import {
   Werbung,
   YOUTUBE,
 } from "@/components/blog/bausteine";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 /**
  * „Sind Aktien haram?“, neu gebaut in SEO61 im Stil von /blog/ist-leasing-haram, umgebaut in SEO62 (05.11.2026) nach Elias'
@@ -252,7 +253,6 @@ const FRAGEN: { frage: string; antwort: string }[] = [
 
 const PASST_DAZU: { to: string; name: string; text: string }[] = [
   { to: "/blog/halal-etf", name: "Die besten Halal ETFs", text: "Welche es gibt, was sie kosten und wo du sie kaufst." },
-  { to: "/vorlagen/aktien-check", name: "Aktien-Check als PDF", text: "Die Regeln für Aktien auf einer Seite zum Ausdrucken." },
   { to: "/blog/trading-forex-cfd", name: "Trading, Forex und CFDs", text: "Warum Hebel und Wetten auf Kurse wegfallen." },
   { to: "/bereinigungsrechner", name: "Bereinigungsrechner", text: "Wie viel von deiner Dividende du weitergibst." },
   { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
@@ -657,8 +657,8 @@ const SindAktienHalal = () => {
           <a
             href={`#${a.id}`}
             aria-current={aktiv === a.id ? "location" : undefined}
-            className={`block border-l py-[7px] pl-3 text-[15px] leading-snug transition-colors hover:text-primary ${
-              aktiv === a.id ? "border-primary text-primary" : "border-transparent text-foreground/70"
+            className={`block border-l-2 py-[7px] pl-3 text-[15px] leading-snug transition-colors hover:text-primary ${
+              aktiv === a.id ? "border-primary font-semibold text-primary" : "border-border text-foreground/70"
             }`}
           >
             {a.kurz ?? a.titel}
@@ -987,8 +987,8 @@ const SindAktienHalal = () => {
                   <Ueber id="naechster-schritt" />
                   <Text>
                     <p>
-                      Fang mit einem Sparplan auf einen Halal ETF an. Welches Depot das kann und keine Zinsen aufs Guthaben zahlt, siehst du im{" "}
-                      <TL to="/vergleich/depot">Depot-Vergleich</TL>.
+                      Fang mit einem Sparplan auf einen Halal ETF an. Welches Depot das kann und keine Zinsen aufs Guthaben zahlt, siehst du unter{" "}
+                      <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
                     </p>
                   </Text>
                 </section>

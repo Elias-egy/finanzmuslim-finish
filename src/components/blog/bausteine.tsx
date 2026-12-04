@@ -1,8 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
 import Aufruf from "@/components/Aufruf";
+import { MatchBuehne } from "@/components/CheckEinstieg";
+import { ereignis } from "@/lib/messung";
+import { FLATEX_RISIKO, istFlatexLink } from "@/data/flatexHinweise";
+import { KreditWarnung } from "@/components/KreditWarnung";
 
 /**
  * Bausteine aller Blogbeiträge im Aufbau von /blog/halal-etf (Elias SEO48, 04.11.2026: „beste Halal ETFs kannst du alles
@@ -79,11 +83,46 @@ export const Marke = ({ children, ton = "blau" }: { children: ReactNode; ton?: "
 /** `eng`: Inhalt bricht am Handy bei 120 px um (Etiketten wie Marke), damit zwei Spalten ab 360 ohne Wischen passen; die Tabelle ist w-max. */
 export type Spalte = { titel: string; zusatz?: string; rechts?: boolean; text?: boolean; eng?: boolean };
 export type Zeile = { schluessel: string; name: ReactNode; unter?: ReactNode; zellen: ReactNode[] };
-/** `wischen` zeigt den Wischhinweis am Handy auch bei drei Spalten, wenn eine Satzspalte rechts aus dem Rahmen läuft. */
-export const Tabelle = ({ kopf, zeilen, quelle, wischen }: { kopf: Spalte[]; zeilen: Zeile[]; quelle?: ReactNode; wischen?: boolean }) => (
+/**
+ * `wischen` zeigt den Wischhinweis am Handy auch bei drei Spalten, wenn eine Satzspalte rechts aus dem Rahmen läuft.
+ * Unabhängig davon steht der Hinweis bei jeder Breite, solange die Tabelle gemessen breiter ist als ihr Rahmen (SEO84 Prüfer-MUSS 4).
+ * `umbrechen`: ab sm füllt die Tabelle den Rahmen statt w-max, Satzspalten und `eng`-Spalten brechen um, damit am Laptop nichts
+ * rechts abgeschnitten wird (opt-in, andere Seiten bleiben wie sie sind).
+ */
+export const Tabelle = ({
+  kopf,
+  zeilen,
+  quelle,
+  wischen,
+  umbrechen,
+}: {
+  kopf: Spalte[];
+  zeilen: Zeile[];
+  quelle?: ReactNode;
+  wischen?: boolean;
+  umbrechen?: boolean;
+}) => {
+  const rahmen = useRef<HTMLDivElement>(null);
+  const [breiter, setBreiter] = useState(false);
+  useEffect(() => {
+    const el = rahmen.current;
+    if (!el) return;
+    const messen = () => setBreiter(el.scrollWidth > el.clientWidth + 1);
+    messen();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", messen);
+      return () => window.removeEventListener("resize", messen);
+    }
+    const ro = new ResizeObserver(messen);
+    ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    return () => ro.disconnect();
+  }, []);
+  const hinweisHandy = kopf.length > 3 || wischen;
+  return (
   <div className="mt-5 max-w-[720px]">
-    <div className="overflow-x-auto border border-border">
-      <table className="w-max min-w-full border-collapse text-[15px]">
+    <div ref={rahmen} className="overflow-x-auto border border-border">
+      <table className={`w-max min-w-full border-collapse text-[15px] ${umbrechen ? "sm:w-full" : ""}`}>
         <thead>
           <tr className="bg-muted text-left">
             {kopf.map((k, i) => (
@@ -114,7 +153,9 @@ export const Tabelle = ({ kopf, zeilen, quelle, wischen }: { kopf: Spalte[]; zei
                 <td
                   key={kopf[i + 1]?.titel ?? i}
                   className={`px-3 py-3 align-middle text-foreground/85 sm:px-4 ${
-                    kopf[i + 1]?.text ? "min-w-[200px] max-w-[260px] leading-snug" : kopf[i + 1]?.eng ? "leading-snug" : "whitespace-nowrap tabular-nums"
+                    kopf[i + 1]?.text
+                      ? `min-w-[200px] max-w-[260px] leading-snug ${umbrechen ? "sm:min-w-[160px] sm:max-w-none" : ""}`
+                      : kopf[i + 1]?.eng ? "leading-snug" : "whitespace-nowrap tabular-nums"
                   } ${kopf[i + 1]?.rechts ? "text-right" : ""}`}
                 >
                   {kopf[i + 1]?.eng ? <div className="max-w-[120px] sm:max-w-none">{c}</div> : c}
@@ -125,10 +166,13 @@ export const Tabelle = ({ kopf, zeilen, quelle, wischen }: { kopf: Spalte[]; zei
         </tbody>
       </table>
     </div>
-    {(kopf.length > 3 || wischen) && <p className="mt-2 text-[13px] text-muted-foreground sm:hidden">Seitlich wischen für alle Spalten</p>}
+    {(hinweisHandy || breiter) && (
+      <p className={`mt-2 text-[13px] text-muted-foreground ${breiter ? "" : "sm:hidden"}`}>Seitlich wischen für alle Spalten</p>
+    )}
     {quelle && <p className="mt-2 max-w-[664px] text-[13px] leading-relaxed text-muted-foreground">{quelle}</p>}
   </div>
 );
+};
 
 export const Klappzeile = ({ titel, zahl, children }: { titel: string; zahl?: number; children: ReactNode }) => (
   <details className="group border-t border-border">
@@ -214,12 +258,15 @@ export const KartenReihe = ({ etikett, titel, anzahl, children }: { etikett: str
 export const Karte = ({
   nummer,
   logo,
+  marke,
   kopf,
   erste,
   children,
 }: {
   nummer: number;
   logo?: string;
+  /** Schriftzug-Logo aus den Vergleichen (AnbieterLogo), steht über dem Namen (SEO84: jeder Anbieter zeigt ein Logo). */
+  marke?: ReactNode;
   kopf: string;
   erste?: boolean;
   children: ReactNode;
@@ -229,15 +276,23 @@ export const Karte = ({
       className={`relative flex h-[104px] items-center justify-center gap-2.5 border-b border-border bg-background px-3 ${
         erste ? "shadow-[inset_0_2px_0_hsl(var(--primary))]" : ""
       }`}
-      style={RASTER}
+      style={marke ? undefined : RASTER}
     >
       <span className="absolute left-3 top-3 border border-border bg-background px-1.5 py-0.5 font-mono text-[12px] tabular-nums text-foreground">
         {String(nummer).padStart(2, "0")}
       </span>
       {logo && <img src={logo} alt="" aria-hidden="true" width={40} height={40} className="h-10 w-10 object-contain" />}
-      <span className="text-center text-[16px] font-semibold leading-tight text-foreground">{kopf}</span>
+      {/* SEO85 (Elias SEO84-03: „die Überschrift gar nicht in das Logo packen … unten machen, also über am besten für“; „nicht auf
+          diese Kacheln, sondern wie im Depot-Vergleich so ein komplettes Bild“): mit Schriftzug steht das Logo groß auf weißer Fläche
+          ohne Raster, der Name darunter über dem ersten Etikett. */}
+      {marke ? <span className="flex scale-[1.3] items-center justify-center pt-3">{marke}</span> : (
+        <span className="text-center text-[16px] font-semibold leading-tight text-foreground">{kopf}</span>
+      )}
     </div>
-    <div className="flex flex-1 flex-col px-4 pb-1 pt-4">{children}</div>
+    <div className="flex flex-1 flex-col px-4 pb-1 pt-4">
+      {marke && <p className="mb-2 text-[17px] font-semibold leading-tight text-foreground">{kopf}</p>}
+      {children}
+    </div>
   </li>
 );
 
@@ -293,21 +348,45 @@ export const GoogleKasten = () => (
 );
 
 /** YouTube erst nach dem Klick laden: vorher kein Kontakt zu Google. Vorschaubild liegt bei uns. */
-export const Video = ({ id, titel, bild }: { id: string; titel: string; bild?: string }) => {
+/** Kapitelmarke im Video: `s` ist die Startsekunde. */
+export type VideoKapitel = { s: number; titel: string };
+export const zeitText = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+/** Schema.org-Clips für Googles Schlüsselmomente, aus denselben Kapiteln wie die Knöpfe unter dem Video. */
+export const videoClips = (id: string, kapitel: VideoKapitel[], dauer: number) =>
+  kapitel.map((k, i) => ({
+    "@type": "Clip",
+    name: k.titel,
+    startOffset: k.s,
+    endOffset: kapitel[i + 1]?.s ?? dauer,
+    url: `https://www.youtube.com/watch?v=${id}&t=${k.s}s`,
+  }));
+
+/**
+ * Video mit Datenschutz-Klick (youtube-nocookie lädt erst beim Abspielen). Mit `kapitel` stehen unter dem Bild die Kapitelmarken
+ * als Knöpfe: Ein Klick startet das Video an dieser Stelle (SEO91, Elias: Video gut sichtbar mit Kapitelmarken).
+ */
+export const Video = ({ id, titel, bild, kapitel }: { id: string; titel: string; bild?: string; kapitel?: VideoKapitel[] }) => {
   const [an, setAn] = useState(false);
+  const [start, setStart] = useState(0);
+  const los = (s: number) => {
+    setStart(s);
+    setAn(true);
+  };
   return (
     <figure className="mt-5">
       <div className="relative aspect-video overflow-hidden rounded-lg bg-black">
         {an ? (
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+            key={start}
+            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start ? `&start=${start}` : ""}`}
             title={`${titel}, Video von Finanz Muslim`}
             allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen
             className="absolute inset-0 h-full w-full"
           />
         ) : (
-          <button type="button" onClick={() => setAn(true)} className="group absolute inset-0 h-full w-full" aria-label={`Video abspielen: ${titel}`}>
+          <button type="button" onClick={() => los(0)} className="group absolute inset-0 h-full w-full" aria-label={`Video abspielen: ${titel}`}>
             {bild ? (
               <img src={bild} alt={`Vorschaubild des Videos ${titel}`} width={480} height={360} loading="lazy" className="h-full w-full object-cover opacity-90" />
             ) : (
@@ -319,12 +398,31 @@ export const Video = ({ id, titel, bild }: { id: string; titel: string; bild?: s
           </button>
         )}
       </div>
-      <figcaption className="mt-2 text-[13px] text-muted-foreground">
+      <figcaption className="mt-2 text-[15px] leading-snug text-foreground/75">
         Erst beim Abspielen lädt YouTube. Auf YouTube:{" "}
         <a href={`https://www.youtube.com/watch?v=${id}`} className="underline" target="_blank" rel="noopener noreferrer">
           {titel}
         </a>
       </figcaption>
+      {kapitel && kapitel.length > 0 && (
+        <div className="mt-5">
+          <Etikett>Kapitel im Video</Etikett>
+          <ol className="mt-2 grid gap-x-3 gap-y-1.5 sm:grid-cols-2">
+            {kapitel.map((k) => (
+              <li key={k.s}>
+                <button
+                  type="button"
+                  onClick={() => los(k.s)}
+                  className="flex min-h-[44px] w-full items-center gap-3 border border-border bg-card px-3 py-2 text-left text-[15px] leading-snug text-foreground transition-colors hover:border-foreground"
+                >
+                  <span className="w-[46px] shrink-0 font-mono text-[13px] font-semibold tabular-nums text-primary">{zeitText(k.s)}</span>
+                  <span>{k.titel}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
     </figure>
   );
 };
@@ -333,7 +431,7 @@ export const Video = ({ id, titel, bild }: { id: string; titel: string; bild?: s
 /** Ohne `logo` lädt das runde Logo über die Domain wie in den Vergleichen (AnbieterLogo). */
 /** `hinweis` ist ein kleiner grüner Zusatz neben dem Namen, der zieht (Elias SEO63: BBBank „50 € Startprämie“, nicht „Angebot“). */
 export type Anbieter = { name: string; logo?: string; domain?: string; out: string; zeilen: string[]; hinweis?: string };
-export const AnbieterKasten = ({ titel, anbieter }: { titel: string; anbieter: Anbieter[] }) => (
+export const AnbieterKasten = ({ titel, anbieter, kreditWarnung = false }: { titel: string; anbieter: Anbieter[]; kreditWarnung?: boolean }) => (
   <aside aria-label={titel} className="mt-12">
     <div className="flex items-start justify-between gap-3">
       <p className="font-titel text-[23px] leading-tight text-foreground md:text-[25px]">{titel}</p>
@@ -371,10 +469,16 @@ export const AnbieterKasten = ({ titel, anbieter }: { titel: string; anbieter: A
             >
               Zum Angebot*
             </a>
+            {istFlatexLink(d.out) && (
+              <p className="text-[16px] leading-snug text-foreground" data-flatex-risiko>
+                {FLATEX_RISIKO}
+              </p>
+            )}
           </div>
         </div>
       ))}
     </div>
+    {kreditWarnung && <KreditWarnung className="mt-3" />}
   </aside>
 );
 
@@ -400,13 +504,17 @@ export const Seitenleiste = ({
   text,
   ziel,
   knopf,
+  knopfKnoten,
 }: {
   inhalt: ReactNode;
   etikett: string;
   titel: string;
-  text: string;
+  /** Ohne Text zeigt der Kasten nur Titel und Knopf (SEO84: Ich-Satz höchstens zweimal je Seite). */
+  text?: string;
   ziel: string;
   knopf: string;
+  /** Eigener Knopf statt des runden blauen Aufrufs (SEO84: „Finde dein Match“ schlicht, nicht blau leuchtend). */
+  knopfKnoten?: ReactNode;
 }) => {
   // Der aktive Eintrag (aria-current) bleibt im Blick, auch wenn das Verzeichnis in sich scrollt (SEO63 Seiten-Prüfer, 1366 × 650).
   const liste = useRef<HTMLDivElement>(null);
@@ -419,16 +527,38 @@ export const Seitenleiste = ({
     if (r.top < b.top) box.scrollTop += r.top - b.top;
     else if (r.bottom > b.bottom) box.scrollTop += r.bottom - b.bottom;
   });
+  // SEO82: Seit der höheren Leiste oben (AG4-16) beginnt die Spalte am Seitenanfang rund 87 px tiefer als im Klebezustand
+  // (top-24). Die Höhe folgt darum der echten Lage, damit der Aufruf-Kasten am Laptop auch ganz oben voll im Bild ist
+  // (blog-leiste.mjs, Tor M-LEISTE; Elias SEO31 und SEO60 „der sitzt wieder so ganz unten“). Das Verzeichnis scrollt dafür in sich.
+  const saeule = useRef<HTMLDivElement>(null);
+  const [hoehe, setHoehe] = useState<number | null>(null);
+  useEffect(() => {
+    const el = saeule.current;
+    if (!el) return;
+    let rahmen = 0;
+    const messen = () => {
+      cancelAnimationFrame(rahmen);
+      rahmen = requestAnimationFrame(() => setHoehe(Math.floor(window.innerHeight - Math.max(el.getBoundingClientRect().top, 96) - 40)));
+    };
+    messen();
+    window.addEventListener("scroll", messen, { passive: true });
+    window.addEventListener("resize", messen);
+    return () => {
+      cancelAnimationFrame(rahmen);
+      window.removeEventListener("scroll", messen);
+      window.removeEventListener("resize", messen);
+    };
+  }, []);
   return (
   <aside className="hidden xl:block" aria-label="Inhaltsverzeichnis">
-    <div className="sticky top-24 flex max-h-[calc(100vh-8.5rem)] flex-col">
+    <div ref={saeule} className="sticky top-24 flex max-h-[calc(100vh-8.5rem)] flex-col" style={hoehe ? { maxHeight: hoehe } : undefined}>
       <Etikett className="shrink-0 border-t border-border pt-4">Auf dieser Seite</Etikett>
       <div ref={liste} className="mt-3 max-h-[17.5rem] min-h-0 overflow-y-auto [scrollbar-width:thin]">{inhalt}</div>
       <div className="mt-5 shrink-0 border border-border bg-card p-5">
         <Etikett className="text-primary">{etikett}</Etikett>
         <p className="font-titel mt-2.5 text-[21px] leading-[1.2] text-foreground">{titel}</p>
-        <p className="mt-2.5 text-[14px] leading-relaxed text-foreground/75">{text}</p>
-        <Aufruf to={ziel} className="mt-4">{knopf}</Aufruf>
+        {text && <p className="mt-2.5 text-[14px] leading-relaxed text-foreground/75">{text}</p>}
+        {knopfKnoten ?? <Aufruf to={ziel} className="mt-4">{knopf}</Aufruf>}
       </div>
     </div>
   </aside>
@@ -610,3 +740,272 @@ export const Tauschbild = ({
     </figure>
   );
 };
+
+/* ------------------------------------------------------------------ */
+/* Muster SEO97 (01.12.2026): Kopf wie frontal.so/blog/linkedin-b2b-lead-generation                    */
+/* Konzept data/seo/plan/2026-12-01-seo94-konzept-beitraege.md im Vault, Abschnitt 3a Nr. 2, 3c, 3d.   */
+/* ------------------------------------------------------------------ */
+
+/** Feine Bögen links und rechts wie im Titelbild von Frontal, hier hell auf Weiß (Konzept 3a Nr. 2: „feines Linienmuster“). */
+const TitelbildLinien = () => {
+  const boegen = Array.from({ length: 9 }, (_, i) => 260 + i * 46);
+  return (
+    <svg viewBox="0 0 1900 1000" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
+      <g fill="none" stroke="hsl(var(--primary))" strokeWidth="1.4" opacity="0.22">
+        {boegen.map((r) => (
+          <circle key={`l${r}`} cx={-60} cy={500} r={r} />
+        ))}
+        {boegen.map((r) => (
+          <circle key={`r${r}`} cx={1960} cy={500} r={r} />
+        ))}
+      </g>
+      <g stroke="hsl(var(--foreground))" strokeWidth="1.2" opacity="0.14">
+        <line x1="410" y1="0" x2="410" y2="1000" />
+        <line x1="1490" y1="0" x2="1490" y2="1000" />
+        <line x1="0" y1="150" x2="1900" y2="150" />
+        <line x1="0" y1="850" x2="1900" y2="850" />
+      </g>
+      <g stroke="hsl(var(--foreground))" strokeWidth="2" opacity="0.45">
+        {[
+          [410, 150],
+          [1490, 150],
+          [410, 850],
+          [1490, 850],
+        ].map(([x, y]) => (
+          <g key={`${x}-${y}`}>
+            <line x1={x - 14} y1={y} x2={x + 14} y2={y} />
+            <line x1={x} y1={y - 14} x2={x} y2={y + 14} />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+};
+
+/**
+ * Titelbild vorne, direkt nach der Autorzeile (Elias SEO94-02: „einfach nur ein Bild vorne, Key Takeaways und dann geht es
+ * einfach los“; Vorbild frontal-7step-1440-kopf.jpg, 720 × 378). Weiße Kachel 1,9 : 1 im finanzmuslim-Look, Themenwort,
+ * Titel groß in Serifen, kleine Wortmarke, feines Linienmuster; kein Foto, keine bunte Illustration. Schrift wächst mit der
+ * Breite (Containereinheiten), damit die Kachel am Handy wie ein Bild verkleinert aussieht.
+ */
+export const Titelbild = ({ themenwort, titel, alt }: { themenwort: string; titel: string; alt: string }) => (
+  <figure
+    data-vorlage="titelbild"
+    role="img"
+    aria-label={alt}
+    className="relative mt-8 aspect-[1.9/1] w-full overflow-hidden border border-border bg-background [container-type:inline-size]"
+  >
+    <TitelbildLinien />
+    <div className="absolute inset-y-0 left-[21.6%] right-[19%] flex flex-col" aria-hidden="true">
+      <p className="mt-[3.2cqw] text-[2.9cqw] font-bold leading-none tracking-[-0.02em] text-primary">finanzmuslim</p>
+      <div className="flex flex-1 flex-col justify-center">
+        <span className="w-fit border border-primary/40 px-[0.9cqw] py-[0.35cqw] font-mono text-[1.7cqw] uppercase leading-none tracking-[0.14em] text-primary">
+          {themenwort}
+        </span>
+        <p className="font-titel mt-[1.6cqw] text-[5.3cqw] leading-[1.08] tracking-[-0.02em] text-foreground [text-wrap:balance]">{titel}</p>
+      </div>
+      <p className="mb-[2.6cqw] font-mono text-[1.6cqw] uppercase tracking-[0.14em] text-muted-foreground">finanzmuslim.com/blog</p>
+    </div>
+  </figure>
+);
+
+/** Kleines Themenwort über der H1 wie bei Frontal („LINKEDIN“). */
+export const Themenwort = ({ children }: { children: ReactNode }) => (
+  <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.14em] text-primary">{children}</p>
+);
+
+/** „Das Wichtigste“ direkt unter dem Titelbild: hellgrauer Grund, dünne Linie links (Konzept 3a Nr. 3, Frontal Key Takeaways). */
+export const DasWichtigste = ({ id, titel, punkte }: { id: string; titel: string; punkte: { lead: string; text: ReactNode }[] }) => (
+  <section className="mt-8 border-l-2 border-primary bg-muted px-5 py-6 md:px-8 md:py-7">
+    <H2 id={id}>{titel}</H2>
+    <ul className="mt-5 space-y-3.5 text-[16px] leading-[1.6] text-foreground/75">
+      {punkte.map((w) => (
+        <li key={w.lead} className="flex gap-3">
+          <span className="mt-[10px] h-1.5 w-1.5 shrink-0 bg-primary" aria-hidden />
+          <span>
+            <strong className="font-semibold text-foreground">{w.lead}</strong> {w.text}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+);
+
+/**
+ * Tabelle „Was / geht das? / warum“ statt Kachel-Reihe (Konzept 3c: „Dinge mit zwei oder mehr gleichen Merkmalen → Tabelle“).
+ * Am Laptop drei Spalten. Am Handy ohne Wischen: Name und Einordnung nebeneinander, der Grund darunter über die volle Breite
+ * (die Zeile wird ein Raster, die Spaltenüberschrift „Warum“ steht dann nicht mehr über einer eigenen Spalte).
+ */
+export const UrteilTabelle = ({
+  kopf,
+  zeilen,
+}: {
+  kopf: [string, string, string];
+  zeilen: { schluessel: string; name: ReactNode; unter?: ReactNode; marke: ReactNode; warum: ReactNode }[];
+}) => (
+  <div className="mt-5 max-w-[720px] border border-border">
+    <table role="table" className="block w-full border-collapse text-[15px] sm:table">
+      <thead role="rowgroup" className="block sm:table-header-group">
+        <tr role="row" className="grid grid-cols-[minmax(0,1fr)_auto] bg-muted text-left sm:table-row">
+          {kopf.map((k, i) => (
+            <th
+              key={k}
+              scope="col"
+              role="columnheader"
+              className={`px-3 py-3 align-bottom font-mono text-[12px] font-normal uppercase tracking-[0.08em] text-muted-foreground sm:px-4 ${
+                i === 2 ? "hidden sm:table-cell" : ""
+              } ${i === 1 ? "text-right sm:text-left" : ""}`}
+            >
+              {k}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody role="rowgroup" className="block sm:table-row-group">
+        {zeilen.map((z) => (
+          <tr key={z.schluessel} role="row" className="grid grid-cols-[minmax(0,1fr)_auto] border-t border-border sm:table-row">
+            <th scope="row" role="rowheader" className="px-3 pb-1 pt-3 text-left align-top font-normal sm:w-[34%] sm:px-4 sm:py-3.5">
+              <span className="block font-semibold leading-snug text-foreground">{z.name}</span>
+              {z.unter && <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{z.unter}</span>}
+            </th>
+            <td role="cell" className="whitespace-nowrap px-3 pb-1 pt-3 text-right align-top sm:w-[22%] sm:px-4 sm:py-3.5 sm:text-left">{z.marke}</td>
+            <td role="cell" className="col-span-2 px-3 pb-3 pt-1 align-top leading-snug text-foreground/80 sm:px-4 sm:py-3.5">{z.warum}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+);
+
+/**
+ * Echter Bildschirm einer öffentlichen Seite (Konzept 3d Art 1, Vorbild Frontal 7-Step „LinkedIn-Profil“): volle Spaltenbreite,
+ * keine runden Ecken, kein Schatten, dünner hellgrauer Rand, weil die Seiten selbst weiß sind; Quelle in einer Zeile darunter.
+ */
+export const Bildschirm = ({ src, alt, breite, hoehe, quelle }: { src: string; alt: string; breite: number; hoehe: number; quelle: ReactNode }) => (
+  <figure data-vorlage="bildschirm" className="mt-6 max-w-[664px]">
+    <img src={src} alt={alt} width={breite} height={hoehe} loading="lazy" decoding="async" className="block h-auto w-full border border-border" />
+    <figcaption className="mt-2 text-[13px] leading-snug text-muted-foreground">{quelle}</figcaption>
+  </figure>
+);
+
+/**
+ * Aufruf mit der Match-Animation (Elias SEO96-03, 02.12.2026, Vault raw/2026-12-02-elias-seo96-03-muster-match-cta-versus-erfahrung.md:
+ * „Finde dein passendes Bankkonto oder dein passenden Broker oder so, oder deine passende Investment-App als Muslim. Und dann einfach
+ * die Match-Animation. Ich glaube, das ist besser.“). Die Animation ist dieselbe wie in den Freebies und auf
+ * /blog/scalable-capital-vs-trade-republic (MatchBuehne aus CheckEinstieg.tsx), der Knopf blau und rund (Regelbuch seo-und-blog,
+ * SEO84-03: „Finde dein Match“ als blauer runder Knopf). Titel je Thema aus MATCH_TITEL, kein Satz dazwischen.
+ */
+export const MATCH_TITEL = {
+  broker: "Finde deinen passenden Broker als Muslim",
+  konto: "Finde dein passendes Bankkonto als Muslim",
+  app: "Finde deine passende Investment-App als Muslim",
+} as const;
+
+const matchZiel = (art: "depot" | "konto") => `/check?art=${art}`;
+
+/** Blauer runder Knopf „Finde dein Match“ zum Check (wie MatchKnopf in ScalableVsTradeRepublic.tsx), für Seitenleiste und Fazit. */
+export const MatchKnopf = ({
+  art = "depot",
+  seite,
+  stelle,
+  className = "",
+}: {
+  art?: "depot" | "konto";
+  seite: string;
+  stelle: string;
+  className?: string;
+}) => (
+  <Link
+    to={matchZiel(art)}
+    onClick={() => ereignis("freebie_check_klick", { check: true, quelle: "blog", im: "blog", seite, stelle })}
+    className={`group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-[16px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover ${className}`}
+  >
+    Selbsttest starten
+    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
+  </Link>
+);
+
+export const MatchAufruf = ({
+  id,
+  titel,
+  art = "depot",
+  seite,
+  stelle,
+}: {
+  id: string;
+  titel: string;
+  art?: "depot" | "konto";
+  seite: string;
+  stelle: string;
+}) => (
+  <aside aria-labelledby={id} data-check-einstieg="blog" data-vorlage="match-aufruf" className="ce mt-12 max-w-[664px]">
+    <p id={id} className="ce-titel ce-titel--klein">
+      {titel}
+    </p>
+    <MatchBuehne art={art} quelle="kopf" />
+    <Link
+      to={matchZiel(art)}
+      onClick={() => ereignis("freebie_check_klick", { check: true, quelle: "blog", im: "blog", seite, stelle })}
+      className="ce-knopf"
+    >
+      Selbsttest starten
+      <ArrowRight aria-hidden />
+    </Link>
+  </aside>
+);
+
+/**
+ * Zwei-Spalten-Tabelle für Versus-Beiträge wie Finanzfluss „Scalable Capital vs. Trade Republic“ (Vorbild ff-versus-1440-kostenmodell-
+ * zwei-spalten.jpg: je Merkmal eine Tabelle „A | B“). Das Merkmal steht klein über beiden Werten, damit die Tabelle auch bei 360 px
+ * ohne Wischen passt (Konzept 6b „Versus“, CLAUDE.md „Handy zuerst“). Quelle in einer Zeile darunter, nicht in jeder Zelle (R 25.11.).
+ */
+export const ZweiSpalten = ({
+  kopf,
+  zeilen,
+  quelle,
+  label,
+}: {
+  kopf: [ReactNode, ReactNode];
+  zeilen: { merkmal: string; a: ReactNode; b: ReactNode }[];
+  quelle?: ReactNode;
+  label: string;
+}) => (
+  <figure data-vorlage="zwei-spalten" className="mt-5 max-w-[720px]">
+    <table aria-label={label} className="w-full table-fixed border-collapse border border-border text-[15px]">
+      <thead>
+        <tr className="bg-muted text-left">
+          {kopf.map((k, i) => (
+            <th
+              key={i}
+              scope="col"
+              className={`w-1/2 px-3 py-3 align-bottom text-[15px] font-semibold leading-snug text-foreground sm:px-4 ${i === 1 ? "border-l border-border" : ""}`}
+            >
+              {k}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      {zeilen.map((z) => (
+        <tbody key={z.merkmal} className="border-t border-border">
+          <tr>
+            <th
+              scope="rowgroup"
+              colSpan={2}
+              className="px-3 pb-0 pt-3 text-left font-mono text-[12px] font-normal uppercase tracking-[0.08em] text-muted-foreground sm:px-4"
+            >
+              {z.merkmal}
+            </th>
+          </tr>
+          <tr>
+            {[z.a, z.b].map((w, i) => (
+              <td key={i} className={`px-3 pb-3 pt-1.5 align-top leading-snug text-foreground/85 sm:px-4 ${i === 1 ? "border-l border-border" : ""}`}>
+                <Fragment>{w}</Fragment>
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      ))}
+    </table>
+    {quelle && <figcaption className="mt-2 max-w-[664px] text-[13px] leading-relaxed text-muted-foreground">{quelle}</figcaption>}
+  </figure>
+);

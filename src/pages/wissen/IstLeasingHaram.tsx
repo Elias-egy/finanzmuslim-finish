@@ -1,5 +1,5 @@
-import { useMemo, useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowDown, Check, ChevronDown, X } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import Seo from "@/components/Seo";
@@ -7,7 +7,6 @@ import eliasPortrait from "@/assets/elias-autor.webp";
 import { kursStand } from "@/lib/kurse";
 import { PLATZ1, polster, zahlAus } from "@/lib/polster";
 import { etfListe, etfsBei } from "@/data/halalEtfListe";
-import { ANZAHL_ANBIETER } from "@/data/autoAboCheckAusschnitt";
 import {
   AnbieterKasten,
   AutorAufruf,
@@ -32,8 +31,11 @@ import {
   TL,
   useAktiv,
   Video,
+  videoClips,
   YOUTUBE,
 } from "@/components/blog/bausteine";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { KAPITEL_LEASING, VIDEO_LEASING } from "@/data/blogVideos";
 
 /**
  * „Ist Leasing haram?“, neu gebaut in SEO54 (04.11.2026) im Aufbau von /blog/halal-gold-kaufen (Elias SEO53: „Leasing muss ja
@@ -45,12 +47,12 @@ import {
 
 const PFAD = "/blog/ist-leasing-haram";
 const TITEL = "Ist Leasing haram? Wann Leasing halal ist: 5 Punkte";
-/** Title-Tag unter 65 Zeichen mit „| finanzmuslim“, damit Google ihn nicht abschneidet; H1 bleibt TITEL. */
-const SEO_TITEL = "Ist Leasing haram? Wann es halal ist: 5 Punkte";
+/** Title-Tag unter 65 Zeichen, mit „| finanzmuslim“ angehängt (SEO91, 62 Zeichen); H1 bleibt TITEL. */
+const SEO_TITEL = "Ist Leasing haram? Wann es halal ist 2026";
 const META =
-  "Ist Leasing haram? Fast immer ja, wegen einer Klausel im Vertrag. Die 5 Punkte zum Prüfen, das Auto-Abo als halal Weg und ein Rechner: Leasingrate oder Depot.";
+  "Ist Leasing haram? Fast immer ja, wegen einer Klausel im Vertrag. Auch Leasing ohne Zinsen ist nicht automatisch halal. Die 5 Punkte, Auto-Abo, Rechner.";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "05.11.2026", iso: "2026-11-05T09:00:00+01:00" };
+const AKTUALISIERT = { text: "26.11.2026", iso: "2026-11-26T09:00:00+01:00" };
 const LESEZEIT = 8;
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zu einzelnen Punkten gibt es abweichende Auffassungen, maßgeblich ist dein eigener Vertrag. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
@@ -64,6 +66,7 @@ const ABSCHNITTE: Abschnitt[] = [
   /** Überschrift der Karten-Reihe (bausteine KartenReihe, id kurzer-vergleich), darum nur im Inhaltsverzeichnis. */
   { id: "kurzer-vergleich", titel: "5 Wege zum Auto auf einen Blick", leiste: true, kurz: "5 Wege zum Auto" },
   { id: "fuenf-punkte", titel: "Woran erkennst du, ob ein Leasingvertrag halal ist?", leiste: true, kurz: "Die 5 Punkte im Vertrag" },
+  { id: "leasing-ohne-zinsen", titel: "Leasing ohne Zinsen: geht das halal?", leiste: true, kurz: "Leasing ohne Zinsen" },
   { id: "rechner", titel: "Leasingrate oder Depot: Was wäre aus deiner Rate geworden?", leiste: true, kurz: "Rechner: Rate oder Depot" },
   { id: "warum", titel: "Warum ist Leasing in Deutschland fast immer haram?", leiste: true, kurz: "Warum fast immer haram" },
   { id: "auto-abo", titel: "Ist ein Auto-Abo halal?", leiste: true, kurz: "Auto-Abo" },
@@ -196,7 +199,14 @@ const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
   { lead: "Die übliche Form fällt fast immer weg.", text: "In deutschen Verträgen haftest du für ein Auto, das dir nicht gehört." },
   { lead: "Kein Zins heißt noch nicht halal.", text: "Es zählt, wer haftet und wer Versicherung, Steuer und Wartung zahlt." },
   { lead: "Das Auto-Abo ist vom Aufbau her die halal Form.", text: "Der Anbieter zahlt die Nebenkosten. Dafür zahlst du unterm Strich etwa 50 bis 100 € mehr im Monat." },
-  { lead: "Jede Rate, die du nicht zahlst, kann wachsen.", text: "Der Rechner weiter unten zeigt, wie viel im Depot daraus geworden wäre." },
+  {
+    lead: "Jede Rate, die du nicht zahlst, kann wachsen.",
+    text: (
+      <>
+        Der Rechner weiter unten zeigt, wie viel im Depot daraus geworden wäre. Welche Depots dafür passen, siehst du unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
+      </>
+    ),
+  },
 ];
 
 const FRAGEN: { frage: string; antwort: string }[] = [
@@ -243,13 +253,13 @@ const FRAGEN: { frage: string; antwort: string }[] = [
 ];
 
 const PASST_DAZU: { to: string; name: string; text: string }[] = [
-  { to: "/vorlagen/auto-abo-check", name: "Auto-Abo-Check", text: `Was ${ANZAHL_ANBIETER} Abo-Anbieter zu Haftung und Verzug schreiben.` },
   { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "Wann ein Ratenkauf beim Händler geht." },
-  { to: "/blog/auto-kaufen-ohne-zinsen", name: "Auto kaufen ohne Zinsen", text: "Alle Wege zum eigenen Auto." },
+  { to: "/blog/auto-kaufen-ohne-zinsen-halal", name: "Auto kaufen ohne Zinsen", text: "Alle Wege zum eigenen Auto." },
   { to: "/blog/sind-versicherungen-haram", name: "Sind Versicherungen haram?", text: "Warum die Vollkasko nie ein Notfall ist." },
 ];
 
-const VIDEO = { id: "ukcCjjf7FIY", titel: "So geht Leasing als Muslim (in unter 10 Minuten)", hochgeladen: "2026-04-19" };
+const VIDEO = VIDEO_LEASING;
+const KAPITEL = KAPITEL_LEASING;
 
 /* ------------------------------------------------------------------ */
 /* Schema                                                              */
@@ -281,6 +291,8 @@ const graph = () => {
         "@id": `${url}#video`,
         name: VIDEO.titel,
         description: "Elias erklärt in unter zehn Minuten, wann Leasing als Muslim geht und warum das Auto-Abo die Alternative ist.",
+        duration: "PT9M11S",
+        hasPart: videoClips(VIDEO.id, KAPITEL, VIDEO.dauer),
         thumbnailUrl: `${SITE}/bilder/blog/ist-leasing-haram/video-leasing.webp`,
         uploadDate: VIDEO.hochgeladen,
         embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEO.id}`,
@@ -472,6 +484,13 @@ const Rechner = () => {
 /* ------------------------------------------------------------------ */
 
 const IstLeasingHaram = () => {
+  // Verweise von anderen Beiträgen (…#rechner, …#leasing-ohne-zinsen) springen auch beim Klick innerhalb der Seite an die Stelle.
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const t = window.setTimeout(() => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView(), 80);
+    return () => window.clearTimeout(t);
+  }, [hash]);
   const [offen, setOffen] = useState(false);
   const ids = useMemo(() => LEISTE.map((a) => a.id), []);
   const aktiv = useAktiv(ids);
@@ -483,8 +502,8 @@ const IstLeasingHaram = () => {
           <a
             href={`#${a.id}`}
             aria-current={aktiv === a.id ? "location" : undefined}
-            className={`block border-l py-[7px] pl-3 text-[15px] leading-snug transition-colors hover:text-primary ${
-              aktiv === a.id ? "border-primary text-primary" : "border-transparent text-foreground/70"
+            className={`block border-l-2 py-[7px] pl-3 text-[15px] leading-snug transition-colors hover:text-primary ${
+              aktiv === a.id ? "border-primary font-semibold text-primary" : "border-border text-foreground/70"
             }`}
           >
             {a.kurz ?? a.titel}
@@ -496,7 +515,7 @@ const IstLeasingHaram = () => {
 
   return (
     <main className="bg-background">
-      <Seo title={SEO_TITEL} description={META} path={PFAD} jsonLd={graph()} />
+      <Seo title={`${SEO_TITEL} | finanzmuslim`} description={META} path={PFAD} jsonLd={graph()} />
       <div className="container py-8 md:py-12">
         <div className="mx-auto max-w-[720px] xl:grid xl:max-w-[1048px] xl:grid-cols-[280px_minmax(0,720px)] xl:gap-12">
           <Seitenleiste
@@ -517,23 +536,15 @@ const IstLeasingHaram = () => {
               <span>Ist Leasing haram?</span>
             </nav>
 
-            <article className="mt-8">
-              <h1 className="font-titel mt-3 text-[32px] leading-[1.1] text-foreground md:text-[42px]">
-                <span className="block">Ist Leasing haram?</span> <span className="block">Wann Leasing halal ist: 5 Punkte</span>
+            <article className="mt-6">
+              <h1 className="font-titel mt-2 text-[32px] leading-[1.1] text-foreground md:text-[42px]">
+                {TITEL}
               </h1>
               <p className="mt-4 max-w-[600px] text-[18px] leading-[1.5] text-foreground/75">
                 {beispielWert()
-                  ? `300 € Leasingrate, drei Jahre lang: Am Ende gehört dir nichts. Als Sparplan im Depot wären es heute rund ${beispielWert()}. Das übliche Leasing fällt fast immer durch.`
+                  ? `300 € Leasingrate, drei Jahre lang: Am Ende gehört dir nichts. Als Sparplan im Depot wären es heute rund ${beispielWert()}.`
                   : "Woran du es im Vertrag erkennst, was stattdessen geht und was deine Rate im Depot gebracht hätte."}
               </p>
-              <ul data-vorlage="haken" className="mt-5 flex flex-wrap gap-2">
-                {["Rechner: Leasingrate oder Depot", "5 Punkte im Vertrag", "5 Wege zum Auto im Vergleich"].map((h) => (
-                  <li key={h} className="inline-flex min-h-[34px] items-center gap-1.5 border border-border bg-muted/50 px-3 text-[14px] text-foreground/85">
-                    <Check className="h-4 w-4 shrink-0 text-success" aria-hidden />
-                    {h}
-                  </li>
-                ))}
-              </ul>
               <div data-vorlage="autorzeile" className="mt-6 flex items-start justify-between gap-4 border-b border-border pb-6">
                 <div className="flex gap-3">
                   <img src={eliasPortrait} alt="Elias El-Gendy" width={48} height={48} className="h-12 w-12 shrink-0 object-cover" />
@@ -554,49 +565,8 @@ const IstLeasingHaram = () => {
               </div>
 
 
-              <nav aria-label="Auf dieser Seite" className="mt-7 border-y border-border xl:hidden">
-                <button
-                  type="button"
-                  onClick={() => setOffen((v) => !v)}
-                  aria-expanded={offen}
-                  className="flex min-h-[48px] w-full items-center justify-between font-mono text-[12px] uppercase tracking-[0.14em] text-foreground"
-                >
-                  Auf dieser Seite
-                  <ChevronDown className={`h-4 w-4 transition-transform ${offen ? "rotate-180" : ""}`} aria-hidden />
-                </button>
-                {offen && <div className="pb-3">{inhalt}</div>}
-              </nav>
-
-              {/* Einstieg als kleine Szene wie frontal („Imagine …“), die Antwort in den ersten 100 Wörtern */}
-              <div className="mt-8">
-                <Text>
-                  <p>
-                    Das Autohaus legt dir ein Angebot hin: neues Auto, 300 € im Monat, keine Anzahlung. Klingt fair. Aber darfst du das als Muslim
-                    unterschreiben?
-                  </p>
-                  <p>
-                    Der halal Weg ist meist ein Auto-Abo oder ein bezahlter Gebrauchter. Und wer ohne Rate auskommt, lässt das Geld im Depot wachsen.
-                  </p>
-                </Text>
-
-                <section className="mt-10 border-l-2 border-primary bg-muted px-5 py-6 md:px-8 md:py-7">
-                  <Ueber id="das-wichtigste" />
-                  <ul className="mt-5 space-y-3.5 text-[16px] leading-[1.6] text-foreground/75">
-                    {WICHTIGSTES.map((w) => (
-                      <li key={w.lead} className="flex gap-3">
-                        <span className="mt-[10px] h-1.5 w-1.5 shrink-0 bg-primary" aria-hidden />
-                        <span>
-                          <strong className="font-semibold text-foreground">{w.lead}</strong> {w.text}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-
-                {/* Kurzer Vergleich wie /blog/halal-gold-kaufen; Rechner und erste Werbung erst nach den 5 Punkten, bei etwa einem Drittel (Elias SEO55) */}
-                <GoogleKasten />
-
-                <div className="mt-7">
+              {/* SEO87 (Tor S-REIHENFOLGE-KOPF, Skill seo-beitrag Schritt 10): Kurzvergleich direkt nach der Autorzeile wie frontal; nach Das Wichtigste folgt die Tabelle der fünf Punkte. */}
+                <div className="mt-8">
                 <KartenReihe etikett="Kurzer Vergleich" titel="5 Wege zum Auto auf einen Blick" anzahl={WEGE.length}>
                   {WEGE.map((w, i) => (
                     <Karte key={w.weg} nummer={i + 1} kopf={w.weg} erste={i === 0}>
@@ -623,6 +593,46 @@ const IstLeasingHaram = () => {
                 </KartenReihe>
                 </div>
 
+              <nav aria-label="Auf dieser Seite" className="mt-7 border-y border-border xl:hidden">
+                <button
+                  type="button"
+                  onClick={() => setOffen((v) => !v)}
+                  aria-expanded={offen}
+                  className="flex min-h-[48px] w-full items-center justify-between font-mono text-[12px] uppercase tracking-[0.14em] text-foreground"
+                >
+                  Auf dieser Seite
+                  <ChevronDown className={`h-4 w-4 transition-transform ${offen ? "rotate-180" : ""}`} aria-hidden />
+                </button>
+                {offen && <div className="pb-3">{inhalt}</div>}
+              </nav>
+
+              {/* Einstieg als kleine Szene wie frontal („Imagine …“), die Antwort in den ersten 100 Wörtern */}
+              <div className="mt-8">
+                <Text>
+                  <p>
+                    Das Autohaus legt dir ein Angebot hin: neues Auto, 300 € im Monat, keine Anzahlung. Klingt fair. Aber darfst du das als Muslim
+                    unterschreiben?
+                  </p>
+                  <p>
+                    Ist Leasing haram? Beim üblichen Leasing aus dem Autohaus fast immer ja, weil du für ein Auto haftest, das dir nicht gehört. Auch Leasing ohne
+                    Zinsen ist nicht automatisch halal. Der halal Weg ist meist ein Auto-Abo oder ein bezahlter Gebrauchter.
+                  </p>
+                </Text>
+
+                <section className="mt-10 border-l-2 border-primary bg-muted px-5 py-6 md:px-8 md:py-7">
+                  <Ueber id="das-wichtigste" />
+                  <ul className="mt-5 space-y-3.5 text-[16px] leading-[1.6] text-foreground/75">
+                    {WICHTIGSTES.map((w) => (
+                      <li key={w.lead} className="flex gap-3">
+                        <span className="mt-[10px] h-1.5 w-1.5 shrink-0 bg-primary" aria-hidden />
+                        <span>
+                          <strong className="font-semibold text-foreground">{w.lead}</strong> {w.text}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
                 <section className="mt-14">
                   <Ueber id="fuenf-punkte" />
                   <Text>
@@ -648,9 +658,23 @@ const IstLeasingHaram = () => {
                   <Kernsatz>Wem das Auto gehört, der trägt sein Risiko. Schiebt der Vertrag es dir zu, ist es keine Miete mehr.</Kernsatz>
                 </section>
 
-                <Rechner />
+                {/* SEO89: Google-Kasten erst nach der ersten Tabelle (RB 117), wie /blog/auto-kaufen-ohne-zinsen-halal. */}
+                <GoogleKasten />
 
                 <AnbieterKasten titel="Depots für deine Rate" anbieter={ANBIETER} />
+
+                <section className="mt-14">
+                  <Ueber id="leasing-ohne-zinsen" />
+                  <Text>
+                    <p>
+                      <strong className="font-semibold text-foreground">Nicht automatisch.</strong> Leasing ist Miete, und der Zins ist dabei gar nicht das große Problem. Es zählt, wer für das Auto haftet
+                      und wer Versicherung, Steuer und Wartung zahlt. Steht im Vertrag, dass du das trägst, wird er auch ohne Zinsen nicht halal. Elias zeigt es dir in neun Minuten im Video.
+                    </p>
+                  </Text>
+                  <Video id={VIDEO.id} titel={VIDEO.titel} bild="/bilder/blog/ist-leasing-haram/video-leasing.webp" kapitel={KAPITEL} />
+                </section>
+
+                <Rechner />
 
                 <section className="mt-14">
                   <Ueber id="warum" />
@@ -677,7 +701,6 @@ const IstLeasingHaram = () => {
                       als die der Leasingfirmen, die Klausel zur Haftung steht trotzdem drin.
                     </p>
                   </Text>
-                  <Video id={VIDEO.id} titel={VIDEO.titel} bild="/bilder/blog/ist-leasing-haram/video-leasing.webp" />
                 </section>
 
                 <section className="mt-14">
@@ -717,7 +740,7 @@ const IstLeasingHaram = () => {
                       Unterm Strich zahlst du für das Abo etwa 50 bis 100&nbsp;€ mehr im Monat. Dafür trägst du kein Risiko für ein Auto, das dir nicht gehört.
                     </p>
                   </Text>
-                  <p className="mt-3 max-w-[664px] text-[13px] leading-relaxed text-muted-foreground">
+                  <p className="mt-3 max-w-[664px] text-[15px] leading-relaxed text-foreground/75">
                     Abo: MOCEAN, 12 Monate, 1.000 km im Monat. Leasing: Beispiel der Hyundai Finance, 48 Monate. Beide abgerufen am 05.11.2026.
                   </p>
                 </section>
@@ -765,6 +788,10 @@ const IstLeasingHaram = () => {
                       <strong className="font-semibold text-foreground">Erst sparen, dann kaufen.</strong> Wer die Rate ein paar Jahre zur Seite legt, hat
                       den Preis eines guten Gebrauchten zusammen. Was das im Depot bringt, zeigt der <a href="#rechner" className="font-medium text-primary underline underline-offset-2 hover:no-underline">Rechner oben</a>.
                     </p>
+                    <p>
+                      Alle Wege zum eigenen Auto, auch über den Händler und ohne Bank, findest du unter{" "}
+                      <TL to="/blog/auto-kaufen-ohne-zinsen-halal">Auto kaufen ohne Zinsen halal</TL>.
+                    </p>
                   </Text>
                 </section>
 
@@ -788,7 +815,7 @@ const IstLeasingHaram = () => {
                   <Text>
                     <p>
                       Brauchst du nicht sofort ein neues Auto, leg die Rate als Sparplan auf einen Halal ETF an. Welches Depot das kann und keine Zinsen aufs
-                      Guthaben zahlt, siehst du im <TL to="/vergleich/depot">Depot-Vergleich</TL>.
+                      Guthaben zahlt, siehst du unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
                     </p>
                   </Text>
                 </section>

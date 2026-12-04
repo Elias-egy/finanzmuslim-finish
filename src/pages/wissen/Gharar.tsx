@@ -160,7 +160,7 @@ const abschnitte: BeitragAbschnitt[] = [
         <p>
           Bleibt eine der vier Antworten offen, heißt das nicht sofort verboten. Es heißt: nachlesen,
           nachfragen, und im Zweifel jemanden fragen, der sich auskennt. Der{" "}
-          <L to="/vorlagen/vertrags-ampel">Halal Vertrags-Check</L> hat zwölf Alltagsverträge nach genau diesen
+          <L to="/vorlagen/vertrags-ampel/voll-6kd2">Halal Vertrags-Check</L> hat zwölf Alltagsverträge nach genau diesen
           Fragen eingeordnet.
         </p>
       </>
@@ -282,7 +282,7 @@ const Gharar = () => (
       boxOben={{
         kategorie: "Vorlage",
         ueberschrift: "Zwölf Verträge, grün, gelb oder rot einsortiert",
-        linkZiel: "/vorlagen/vertrags-ampel",
+        linkZiel: "/vorlagen/vertrags-ampel/voll-6kd2",
         text: "Grün, gelb oder rot für zwölf Verträge aus dem Alltag.",
         knopf: "Zum Halal Vertrags-Check",
       }}
@@ -297,7 +297,7 @@ const Gharar = () => (
           { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "behandelt den ersten Grundbegriff, ohne den nichts zu verstehen ist." },
           { to: "/blog/maysir", name: "Glücksspiel (Maysir)", text: "die schärfste Form der Unklarheit, mit eigenen Regeln." },
           { to: "/blog/sind-versicherungen-haram", name: "Ist eine Versicherung haram?", text: "geht den meistdiskutierten Fall im Einzelnen durch." },
-          { to: "/vorlagen/vertrags-ampel", name: "Der Halal Vertrags-Check", text: "ordnet zwölf Alltagsverträge ein." },
+          { to: "/vorlagen/vertrags-ampel/voll-6kd2", name: "Der Halal Vertrags-Check", text: "ordnet zwölf Alltagsverträge ein." },
         ]}
       />
     </BeitragSeite>

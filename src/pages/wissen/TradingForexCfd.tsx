@@ -424,7 +424,7 @@ const TradingForexCfd = () => (
       boxMitte={{
         kategorie: "Vorlage",
         ueberschrift: "Eine Aktie richtig prüfen",
-        linkZiel: "/vorlagen/aktien-check",
+        linkZiel: "/blog/sind-aktien-haram",
         text: "Der Weg, auf dem tatsächlich etwas entsteht.",
         knopf: "Zum Aktien-Check",
       }}

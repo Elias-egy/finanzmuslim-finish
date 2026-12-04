@@ -79,18 +79,19 @@ const calculators = [
  * VG24-02 (Elias 03.12.2026: „Da dieses Neue kannst du machen bei denen die am beliebtesten sein könnten. KT Bank und vielleicht
  * sowas wie Trade Republic alternativ meinetwegen. Und das sind die vorderen.“): der KT-Bank-Beitrag (Bestes Bankkonto für
  * Muslime) und Trade Republic Alternative ganz vorn und nur sie mit „Neu“, alle anderen ohne.
- * TEIL-RELEASE 03.12.2026 (Elias VG24-09: „alles außer SEO droppen“): die neuen Beiträge (KT Bank, TR Alternative, Scalable vs
- * Trade Republic) sind aus dem Release, also hier raus und ohne „Neu“; sie kommen mit dem SEO-Release zurück.
  */
 const BESTE_BEITRAEGE = [
+  "bestes-bankkonto-fuer-muslime",
+  "trade-republic-alternative",
   "halal-etfs",
+  "scalable-capital-vs-trade-republic",
   "girokonto-ohne-zinsen",
   "halal-gold-kaufen",
   "sind-aktien-halal",
   "ist-bitcoin-halal",
   "halal-kredit-ohne-zinsen",
 ];
-const NEU = new Set<string>();
+const NEU = new Set(["bestes-bankkonto-fuer-muslime", "trade-republic-alternative"]);
 const wissenKarten: WissenKarte[] = [
   ...BESTE_BEITRAEGE.flatMap((slug) => {
     const b = beitragBySlug(slug);
