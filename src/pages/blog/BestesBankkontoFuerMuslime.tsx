@@ -501,17 +501,6 @@ const BestesBankkontoFuerMuslime = () => {
           <p>Hier steht sie als Erste, danach folgen die sechs Konten, die in unserem Vergleich vorn liegen. Alle sieben kannst du ohne Zinsen nutzen.</p>
         </Fliesstext>
 
-        {/* Block 1 (VG24-08, Reihenfolge wie beim Versus: Einstieg, dann der erste Aufruf vor dem ersten Abschnitt): die Top 3 des Vergleichs, Titel in Elias' Wortlaut (SEO102-14). */}
-        <Base44Aufruf
-          erster
-          form="top3"
-          titel={`Die besten 3 Konten für Muslime aus ${giroAnzahl}`}
-          knopfText="Zeig mir den Vergleich"
-          ziel={TOP3_ZIEL_KONTO}
-          logos={GIRO_LOGOS}
-          stelle="text-frueh"
-        />
-
         <section>
           <H2 id={H.verglichen.id}>{H.verglichen.text}</H2>
           <Fliesstext>
@@ -526,6 +515,18 @@ const BestesBankkontoFuerMuslime = () => {
             </p>
           </Fliesstext>
         </section>
+
+        {/* SEO103-04 (Elias: „deren erster [Aufruf] … ein bisschen später“): eine Stelle später, nach „So habe ich verglichen“; die Reihenfolge der Aufrufe bleibt. */}
+        {/* Block 1 (VG24-08, Reihenfolge wie beim Versus: Einstieg, dann der erste Aufruf vor dem ersten Abschnitt): die Top 3 des Vergleichs, Titel in Elias' Wortlaut (SEO102-14). */}
+        <Base44Aufruf
+          erster
+          form="top3"
+          titel={`Die besten 3 Konten für Muslime aus ${giroAnzahl}`}
+          knopfText="Zeig mir den Vergleich"
+          ziel={TOP3_ZIEL_KONTO}
+          logos={GIRO_LOGOS}
+          stelle="text-frueh"
+        />
 
         <section>
           <H2 id={H.kurz.id}>{H.kurz.text}</H2>

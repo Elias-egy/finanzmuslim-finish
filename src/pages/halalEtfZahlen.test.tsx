@@ -206,7 +206,9 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(c.querySelector('[data-form="top3-zwei"]')).toBeNull();
     // VG24-08 (Reihenfolge wie beim Versus): der Selbsttest steht nach dem Einstieg vor „So haben wir verglichen“, goldene Pille mit Text und Unterzeile
     expect(bloecke[0].textContent).toContain(`Welches der ${depotAnzahl} Depots passt zu dir?`);
-    expect(folgt(bloecke[0], c.querySelector("h2#so-haben-wir-verglichen")!)).toBe(true);
+    // SEO103-04 (Elias: der erste Aufruf „ein bisschen später“ wie bei Base44): nach „So haben wir verglichen“, vor „Kurz gesagt“
+    expect(folgt(c.querySelector("h2#so-haben-wir-verglichen")!, bloecke[0])).toBe(true);
+    expect(folgt(bloecke[0], c.querySelector("h2#kurz-gesagt")!)).toBe(true);
     const test = bloecke[0].querySelector("a")!;
     expect(test.getAttribute("href")).toBe(MATCH_ZIEL);
     expect(test.textContent).toBe(SELBSTTEST_TEXT);
@@ -404,11 +406,11 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(c.querySelector("#die-besten-halal-etfs")).not.toBeNull();
     expect(c.textContent).not.toMatch(/Top 3 Depots/);
     expect(c.querySelector('[data-vorlage="google-quelle-ruhig"]')).toBeNull();
-    // VG24-08: der Einstieg steht zuerst, danach der Selbsttest, danach „So haben wir verglichen“
+    // VG24-08, SEO103-04: der Einstieg steht zuerst, danach „So haben wir verglichen“, danach der Selbsttest (eine Stelle später wie bei Base44)
     const einstieg = c.querySelector('[data-vorlage="beitragstext"]')!.firstElementChild!;
     expect(einstieg.contains(erster)).toBe(true);
-    expect(einstieg.nextElementSibling!.getAttribute("data-form")).toBe("match");
-    expect(einstieg.nextElementSibling!.nextElementSibling!.querySelector("h2")!.id).toBe("so-haben-wir-verglichen");
+    expect(einstieg.nextElementSibling!.querySelector("h2")!.id).toBe("so-haben-wir-verglichen");
+    expect(einstieg.nextElementSibling!.nextElementSibling!.getAttribute("data-form")).toBe("match");
   });
 
   // A5 (Runde 4): unsere Nr. 1 leise vorn halten: im Eintrag „auch bei unserer Nr. 1“, wo der ETF dort kaufbar ist, aus den Daten.
@@ -428,9 +430,10 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     const c = zeige();
     // B1, R2: Pfad „Blog / Titel“, darunter die Rubrik-Pille „Halal ETF“
     const pfad = c.querySelector('nav[aria-label="Brotkrumen"]')!;
-    expect(pfad.textContent?.replace(/\s+/g, " ").trim()).toBe(`Blog / ${etfListe.length} beste Halal ETFs in 2026: der komplette Vergleich`);
+    // SEO103-04: Rubrik „Halal ETF“ als zweite Stufe im Pfad und als kleiner Übertitel über dem Titel
+    expect(pfad.textContent?.replace(/\s+/g, " ").trim()).toBe(`Blog / Halal ETF / ${etfListe.length} beste Halal ETFs in 2026: der komplette Vergleich`);
     expect(pfad.querySelector("a")?.getAttribute("href")).toBe("/blog");
-    expect(c.querySelector('[data-vorlage="rubrik"]')).toBeNull();
+    expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Halal ETF");
     // B4/B5: Autor, Veröffentlicht … Aktualisiert, Teilen nur LinkedIn, WhatsApp, Link kopieren
     const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
     expect(kopf.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 16\.08\.2026.*Aktualisiert 04\.12\.2026/);

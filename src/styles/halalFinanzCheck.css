@@ -1,10 +1,24 @@
 /*
  * Halal-Finanz-Check (/check), RN7 15.11.2026: Look und Bewegung 1:1 nach Elias' Perspective-Funnel.
  * Bauplan: Vault hermes/renovierungskampagne/perspective/eins-zu-eins/index.html, Learnings 23 bis 41
- * (hermes/renovierungskampagne/perspective/LEARNINGS-PERSPECTIVE.md). Werte aus dem Original-HTML: Weiß, Figtree (VG23-09: eine Schrift wie das Logo, vorher Inter), Blau #0057FA,
+ * (hermes/renovierungskampagne/perspective/LEARNINGS-PERSPECTIVE.md). Werte aus dem Original-HTML: Weiß, Inter, Blau #0057FA,
  * Text #151B28, Nebenschrift 62 %, Linien 12 %, Knöpfe ganz rund, große Rundungen. Alles unter .hc, damit der Rest der Seite
  * unberührt bleibt. Bewegung nur bei no-preference.
  */
+/* SEO103-04 (Elias 05.12.2026: „mit dem Geschäftskonto-Update hast du auch die Schriftart geändert, dass manche dicker sind … Guck mal,
+   wie es davor war. Und dann machst du wieder generell universell, also global in jedem Selbsttest wieder weg“): Commit c60f4be
+   (VG23-09, Geschäftskonto-Herkunft) hatte Inter hier gegen Figtree getauscht. Wieder Inter wie auf main vor dem 03.12.2026
+   (Stand 7d7f942), für jeden Selbsttest unter .hc (Konto, Depot, Geschäftskonto, Ergebnis). Die Überschriften-Regel in index.css
+   nimmt .hc dafür aus. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 .hc {
   --blau: #0057fa;
   --text: #151b28;
@@ -23,7 +37,7 @@
   color-scheme: light;
   background: var(--bg);
   color: var(--text);
-  font-family: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 17px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;

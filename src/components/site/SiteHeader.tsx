@@ -224,10 +224,14 @@ export const SiteHeader = () => {
           </Link>
 
           {/* SEO85 (Elias SEO84-03: „dieses Blog, Halal-Check, Rechner, Vergleiche, Dokumente erstmal weglassen und nur das
-              Finanzmuslim-Logo, Dark Mode und Match finden“): auf den Beiträgen kein Menü. */}
-          {!beitragsKopf && (
+              Finanzmuslim-Logo, Dark Mode und Match finden“): auf den Beiträgen kein Menü. SEO103-04 (Elias 05.12.2026: „bei den Product Use Case
+              Solutions diese Unterdinger, das kannst du bei uns auch dahin packen. In Laptop auf jeden Fall, Handy nicht“): auf den Beiträgen am Laptop
+              (ab 1100 px) wieder Blog, Halal-Check, Rechner, Vergleiche mit Unterpunkten, links neben dem Logo wie bei Base44; am Handy weiter ohne. */}
           <nav
-            className="hidden min-[900px]:flex items-center gap-6 lg:gap-8 mx-auto"
+            className={cn(
+              "items-center",
+              beitragsKopf ? "beitragskopf-nav ml-6 mr-auto hidden gap-7 min-[1100px]:flex" : "mx-auto hidden gap-6 min-[900px]:flex lg:gap-8",
+            )}
             aria-label="Hauptnavigation"
           >
             {navGroups.map((group) => (
@@ -247,16 +251,17 @@ export const SiteHeader = () => {
               </div>
             ))}
             {/* RN19: „alles Mögliche findest du bei Dokumente“ (Elias RN18-20). Ab 1040 px in der Leiste, unter 900 px im Menü,
-                dazwischen nur in der Fußleiste, weil die Leiste dort schon voll sein könnte (ungemessen). */}
-            <Link
-              to="/dokumente"
-              onMouseEnter={() => setOpenGroup(null)}
-              className="hidden min-h-[44px] items-center whitespace-nowrap text-[15px] font-medium text-white/90 transition-colors hover:text-white min-[1040px]:flex"
-            >
-              Dokumente
-            </Link>
+                dazwischen nur in der Fußleiste, weil die Leiste dort schon voll sein könnte (ungemessen). Auf den Beiträgen nicht (SEO103-04: nur die vier Menüs). */}
+            {!beitragsKopf && (
+              <Link
+                to="/dokumente"
+                onMouseEnter={() => setOpenGroup(null)}
+                className="hidden min-h-[44px] items-center whitespace-nowrap text-[15px] font-medium text-white/90 transition-colors hover:text-white min-[1040px]:flex"
+              >
+                Dokumente
+              </Link>
+            )}
           </nav>
-          )}
 
           {/* Handy: nur Logo, Lupe, Menuestriche. Der Guide-Knopf frisst dort
               die halbe Breite und steht ohnehin im Menue. */}
@@ -337,8 +342,50 @@ export const SiteHeader = () => {
           </div>
         </div>
 
+        {/* SEO103-04: Unterpunkte auf den Beiträgen wie Base44s „Product“ (gemessen 04.12.2026, 1470 breit): weiße Fläche über die ganze Breite unter
+            der Leiste, Spalten mit 2 px dunkler Linie oben, Titel groß und halbfett, Einträge mit Pfeil im Kreis rechts. */}
+        {openGroup && beitragsKopf && (
+          <div data-vorlage="kopf-unterpunkte" className="absolute inset-x-0 top-full hidden border-b border-[hsl(var(--blog-linie))] bg-card shadow-[0_24px_48px_-24px_rgba(0,0,0,0.18)] min-[1100px]:block">
+            <div className="mx-auto max-w-[1360px] px-6 pb-12 pt-10">
+              {(() => {
+                const gruppe = navGroups.find((g) => g.label === openGroup)!;
+                return (
+                  <div className={cn("grid gap-x-10 gap-y-8", gruppe.columns.length >= 3 ? "grid-cols-4" : "grid-cols-2")}>
+                    {gruppe.columns.map((col) => (
+                      <div key={col.title} className="border-t-2 border-foreground pt-4">
+                        <p className="font-grotesk text-[22px] font-semibold leading-[26px] tracking-[-0.01em] text-foreground">{col.title}</p>
+                        <ul className="mt-3">
+                          {col.items
+                            .filter((i) => i.to)
+                            .map((item) => (
+                              <li key={item.label} className="border-b border-[hsl(var(--blog-linie))] last:border-b-0">
+                                <Link
+                                  to={item.to!}
+                                  onClick={() => setOpenGroup(null)}
+                                  className="group/eintrag flex min-h-[44px] items-center justify-between gap-3 text-[16px] leading-[22px] text-foreground/75 transition-colors hover:text-foreground"
+                                >
+                                  {item.label}
+                                  <span
+                                    aria-hidden
+                                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-[1.5px] border-current transition-transform group-hover/eintrag:translate-x-0.5"
+                                  >
+                                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.4} />
+                                  </span>
+                                </Link>
+                              </li>
+                            ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
+            </div>
+          </div>
+        )}
+
         {/* Mega-Menü */}
-        {openGroup && (
+        {openGroup && !beitragsKopf && (
           <div className="hidden min-[900px]:block absolute inset-x-0 top-full bg-card border-b border-border shadow-[0_4px_24px_rgba(0,0,0,0.08)]">
             <div className="container py-8">
               <div className="grid grid-cols-4 gap-8">

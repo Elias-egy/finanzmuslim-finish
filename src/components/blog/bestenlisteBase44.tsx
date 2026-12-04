@@ -206,12 +206,33 @@ const Base44Teilen = ({ url, titel }: { url: string; titel: string }) => {
 export type Datum = { text: string; iso: string };
 
 /**
- * Kopf wie Base44 (Fotos base44-best-kopf-1440 und -390), Runde 2 (Elias SEO100-06): Pfad „Blog / Titel“ klein, darunter ohne Rubrik-Pille (SEO103 Nacht, W22:
- * „Dann kommt diese Website Creation. Das ist bei uns nicht.“) der Titel links in Inter 600, darunter gestapelt das Foto von Elias, „Elias El-Gendy“,
+ * Rubrik je Beitrag (SEO103-04): Übertitel und zweite Stufe im Pfad, wie „Website Creation“ bei Base44. Das Ziel ist der Vergleich zum Thema.
+ * Ein neuer Beitrag mit Base44Kopf trägt sich hier ein oder gibt `rubrik` selbst mit.
+ */
+export const RUBRIK_JE_BEITRAG: Record<string, { rubrik: string; ziel?: string }> = {
+  "/blog/halal-etf": { rubrik: "Halal ETF", ziel: "/vergleich/etf-sparplan" },
+  "/blog/halal-investieren": { rubrik: "Depot", ziel: "/vergleich/depot" },
+  "/blog/trade-republic-alternative": { rubrik: "Depot", ziel: "/vergleich/depot" },
+  "/blog/trade-republic-halal": { rubrik: "Depot", ziel: "/vergleich/depot" },
+  "/blog/scalable-capital-vs-trade-republic": { rubrik: "Depot", ziel: "/vergleich/depot" },
+  "/blog/s-broker-vs-trade-republic": { rubrik: "Depot", ziel: "/vergleich/depot" },
+  "/blog/bestes-bankkonto-fuer-muslime": { rubrik: "Bankkonto", ziel: "/vergleich/girokonto" },
+  "/blog/revolut-alternative": { rubrik: "Bankkonto", ziel: "/vergleich/girokonto" },
+  "/blog/n26-alternative": { rubrik: "Bankkonto", ziel: "/vergleich/girokonto" },
+  "/blog/sparkasse-alternative": { rubrik: "Bankkonto", ziel: "/vergleich/girokonto" },
+};
+
+/**
+ * Kopf wie Base44 (Fotos base44-best-kopf-1440 und -390), Runde 2 (Elias SEO100-06): Pfad „Blog / Rubrik / Titel“ klein, darunter die Rubrik als kleiner
+ * Übertitel (SEO103-04, Elias 05.12.2026: „Dieses Website Creation … als kleiner Übertitel sieht schon gut aus“, „unten dieses slash Blog slash, da muss man
+ * alles sehen können. Bei denen ist es ein bisschen kleiner“; vorher W22 ohne), dann der Titel links, darunter gestapelt das Foto von Elias, „Elias El-Gendy“,
  * „Veröffentlicht … ▪ Aktualisiert …“ und „Teilen“; rechts das Titelbild (am Handy unter „Teilen“, mit 20 px Rand wie der Text).
  * Der erste Bildschirm hat keinen Absatz: die Linie liegt bei max(788 px, Fensterhöhe − 80 px), höchstens 900 (Runde 3 gemessen).
- * Am Handy (R1.16, Elias VG24-09: „Gib dem ersten Bildschirm erst mal Freiraum“) endet das Titelbild bei Fensterhöhe − 72 px (Base44: 772 bei 844); die Luft
- * über dem Titel ist der Rest und wächst mit weniger Titelzeilen, alle Abstände im Kopf bleiben ihr Mindestmaß (ENDSYSTEM 1.3).
+ * Maße der Rubrik und des Pfads gemessen am 04.12.2026 in Chrome auf base44.com/guides/best-ai-website-builders: Handy Pfad 12/16 px über zwei Zeilen
+ * (y 91 bis 126), Rubrik 14/18 px mit 2/8 px Innenrand bei y 161, Titel bei y 205; Laptop Pfad 14/18 px bei y 130, Rubrik 16/24 px bei y 230, Titel bei
+ * y 294, Bild 8 px über dem Titel. Rubrik eckig auf Beige (rgb 221 216 210), keine Pille.
+ * Am Handy steht der Kopf seit SEO103-04 ohne Mindesthöhe: das Loch von 188 px über dem Titel (R1.16, VG24-09, Titelbild bei Fensterhöhe − 72 px) ist zu,
+ * die Rubrik füllt die Stelle wie bei Base44.
  */
 export const Base44Kopf = ({
   titel,
@@ -220,6 +241,8 @@ export const Base44Kopf = ({
   aktualisiert,
   url,
   autorName = "Elias El-Gendy",
+  rubrik,
+  rubrikZiel,
 }: {
   titel: string;
   bild: ReactNode;
@@ -228,28 +251,67 @@ export const Base44Kopf = ({
   /** Adresse zum Teilen; ohne Angabe die der aktuellen Seite. */
   url?: string;
   autorName?: string;
+  /** Rubrik über dem Titel und im Pfad; ohne Angabe aus `RUBRIK_JE_BEITRAG` nach der Adresse. */
+  rubrik?: string;
+  /** Ziel der Rubrik (der passende Vergleich); ohne Angabe aus `RUBRIK_JE_BEITRAG`. */
+  rubrikZiel?: string;
 }) => {
   const { pathname } = useLocation();
   const teilenUrl = url ?? `${SITE}${pathname}`;
   const langerTitel = titel.length > 75;
+  const ausListe = RUBRIK_JE_BEITRAG[pathname.replace(/\/+$/, "")];
+  const rubrikText = rubrik ?? ausListe?.rubrik;
+  const rubrikLink = rubrikZiel ?? ausListe?.ziel;
   return (
     <header
       data-vorlage="beitragskopf"
       data-variante="base44"
-      className={cn("flex min-h-[calc(100svh-164px)] flex-col pb-0 lg:block lg:border-b lg:pb-20 lg:min-h-[clamp(649px,calc(100svh-219px),761px)]", LINIE)}
+      className={cn("flex flex-col pb-0 lg:block lg:border-b lg:pb-20 lg:min-h-[clamp(649px,calc(100svh-219px),761px)]", LINIE)}
     >
-      {/* Durchgang 2 (R2): am Handy eine Zeile, gekürzt mit „…“, damit das Titelbild im ersten Schirm steht. */}
-      <nav aria-label="Brotkrumen" className="truncate text-[15px] leading-6 tracking-[0.01em] text-foreground md:whitespace-normal">
+      {/* SEO103-04 (Elias: „da muss man alles sehen können. Bei denen ist es ein bisschen kleiner“): ganzer Pfad wie Base44, am Handy 12/16 px über zwei Zeilen
+          statt einer gekürzten Zeile (Durchgang 2, R2), am Laptop 14/18 px. Stufen grau, der Titel dunkel. */}
+      <nav aria-label="Brotkrumen" className="text-[12px] leading-4 text-foreground md:text-[14px] md:leading-[18px]">
         <Link to="/blog" className="text-foreground/60 hover:text-foreground hover:underline">
           Blog
         </Link>
         <span aria-hidden className="text-foreground/50">
           {" / "}
         </span>
+        {rubrikText && (
+          <>
+            {rubrikLink ? (
+              <Link to={rubrikLink} className="text-foreground/60 hover:text-foreground hover:underline">
+                {rubrikText}
+              </Link>
+            ) : (
+              <span className="text-foreground/60">{rubrikText}</span>
+            )}
+            <span aria-hidden className="text-foreground/50">
+              {" / "}
+            </span>
+          </>
+        )}
         <span aria-current="page">{titel}</span>
       </nav>
-      <div className="mt-auto pt-5 md:pt-8 lg:mt-[84px] lg:grid lg:grid-cols-[minmax(0,610px)_minmax(0,1fr)] lg:gap-x-10 lg:pt-0">
+      <div className="pt-[35px] lg:mt-[82px] lg:grid lg:grid-cols-[minmax(0,610px)_minmax(0,1fr)] lg:gap-x-10 lg:pt-0">
         <div>
+          {/* SEO103-04: die Rubrik als kleiner Übertitel wie „Website Creation“ bei Base44: eckig, Beige, Text dunkel, keine Pille. */}
+          {rubrikText && (
+            <p data-vorlage="rubrik" className="mb-[22px] lg:mb-9">
+              {rubrikLink ? (
+                <Link
+                  to={rubrikLink}
+                  className="inline-block bg-[hsl(var(--blog-rubrik))] px-2 py-0.5 text-[14px] leading-[18px] text-foreground hover:underline md:text-[16px] md:leading-6"
+                >
+                  {rubrikText}
+                </Link>
+              ) : (
+                <span className="inline-block bg-[hsl(var(--blog-rubrik))] px-2 py-0.5 text-[14px] leading-[18px] text-foreground md:text-[16px] md:leading-6">
+                  {rubrikText}
+                </span>
+              )}
+            </p>
+          )}
           {/* Schritt 2 (ENDSYSTEM W6, R1.10): am Handy 28/36 wie Base44; lange Titel (über 75 Zeichen) nur über die Größe kleiner, damit es höchstens drei Zeilen bleiben, am Laptop ebenso. Der Wortlaut bleibt. */}
           <h1
             data-titel={langerTitel ? "lang" : "kurz"}
@@ -277,7 +339,8 @@ export const Base44Kopf = ({
           </div>
           <Base44Teilen url={teilenUrl} titel={titel} />
         </div>
-        <div className="-mx-5 mt-[52px] shrink-0 md:mx-0 md:mt-[52px] lg:ml-auto lg:mt-0 lg:w-full lg:max-w-[704px] lg:self-start">{bild}</div>
+        {/* Laptop: Bild 8 px über dem Titel wie bei Base44 (Rubrik 28 px + 36 px Abstand − 8 px), ohne Rubrik oben bündig. */}
+        <div className={cn("-mx-5 mt-[52px] shrink-0 md:mx-0 md:mt-[52px] lg:ml-auto lg:w-full lg:max-w-[704px] lg:self-start", rubrikText ? "lg:mt-14" : "lg:mt-0")}>{bild}</div>
       </div>
     </header>
   );
@@ -493,7 +556,10 @@ export const Base44Seite = ({
           </div>
           {/* Durchgang 2 (R1, Elias VG24-05: „S Broker muss in der Laptop-Version natürlich die ganze Zeit mitlaufen“): die Karte steht oben in der rechten Spalte
               und klebt unter der Kopfleiste wie das Inhaltsverzeichnis (Base44: die Karte steht in der klebenden Seitenleiste). */}
-          {rechts && <div className="hidden xl:block">{rechts}</div>}
+          {/* SEO103-04 (Elias: „deren Call to Action ist … ein bisschen später erst gekommen, deren erster“): die Karte beginnt 1160 px unter dem Anfang der
+              Spalten, so weit wie bei Base44 die Karte „Go ahead. Build it yourself.“ unter dem Anfang der Seitenleiste (gemessen 04.12.2026: 925 → 2085 px,
+              best-ai-website-builders, 1470 breit). Danach klebt sie wie bisher. */}
+          {rechts && <div className="hidden xl:block xl:pt-[1160px]">{rechts}</div>}
         </div>
       </div>
     </div>

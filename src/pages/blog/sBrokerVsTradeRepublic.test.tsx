@@ -114,8 +114,9 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     expect(kopf.getAttribute("data-variante")).toBe("base44");
     const pfad = kopf.querySelector('nav[aria-label="Brotkrumen"]')!;
     expect(pfad.querySelector('a[href="/blog"]')!.textContent).toBe("Blog");
-    expect(pfad.textContent).toBe(`Blog / ${H1_TITEL}`);
-    expect(kopf.querySelector('[data-vorlage="rubrik"]')).toBeNull();
+    // SEO103-04: Rubrik über dem Titel wie „Website Creation“ bei Base44, eckig, im Pfad als zweite Stufe
+    expect(pfad.textContent).toBe(`Blog / Depot / ${H1_TITEL}`);
+    expect(kopf.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Depot");
     const autor = kopf.querySelector('[data-vorlage="autorzeile"]')!;
     expect([...autor.children].map((k) => k.tagName)).toEqual(["IMG", "DIV"]);
     expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 04\.12\.2026/);

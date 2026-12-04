@@ -72,8 +72,9 @@ describe("/blog/trade-republic-alternative", () => {
     expect(document.title).toBe(TITLE_TAG);
     const pfad = c.querySelector('nav[aria-label="Brotkrumen"]')!;
     expect(pfad.querySelector('a[href="/blog"]')!.textContent).toBe("Blog");
-    expect(pfad.textContent).toBe(`Blog / ${TITEL}`);
-    expect(c.querySelector('[data-vorlage="rubrik"]')).toBeNull();
+    // SEO103-04: Rubrik über dem Titel wie „Website Creation“ bei Base44, eckig, im Pfad als zweite Stufe
+    expect(pfad.textContent).toBe(`Blog / Depot / ${TITEL}`);
+    expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Depot");
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 25\.11\.2026.*Aktualisiert 04\.12\.2026/);
     // Bildart B3 statt der verbotenen Zahl (ENDSYSTEM 3): das F-Bild mit Rand, bis die Fotos von Smartbroker+ und flatex da sind
     const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;

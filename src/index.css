@@ -22,7 +22,7 @@
 
 /* VG23-09 (Elias 03.12.2026: „eine für die Finanzmuslim Schrift … die Logo-Schrift. Die Schrift soll durchgezogen werden
    auch … durch die Blogs“): Inter (VG23-02) ist als Überschriften-Schrift raus, Figtree wie die Wortmarke gilt überall.
-   Inter lädt nur noch der Halal-Finanz-Check (/check) in seiner eigenen Datei src/styles/halalFinanzCheck.css. */
+   Inter lädt nur noch der Selbsttest (/check) in seiner eigenen Datei src/styles/halalFinanzCheck.css (seit SEO103-04 wieder, c60f4be hatte es entfernt). */
 
 /* Leuchtlinie um den Knopf zum Depot-Vergleich: läuft ruhig herum, steht bei reduzierter Bewegung. */
 @property --winkel {
@@ -170,6 +170,13 @@
       padding-inline: 1.5rem;
     }
   }
+  /* SEO103-04: ab 1100 px stehen auf den Beiträgen die vier Menüs in der Leiste; die schwebende Leiste wird dort so breit, dass Logo, Menüs, Mond
+     und Knopf in eine Zeile passen. */
+  @media (min-width: 1100px) {
+    .beitragskopf.ist-eng .beitragskopf-innen {
+      max-width: min(1180px, calc(100% - 16px));
+    }
+  }
   /* Reading progress line inside the bar, so it follows the frame while it shrinks (S5, SEO86). `--lese-anteil` is set by BeitragSeite. */
   .beitragskopf .beitragskopf-innen::after {
     content: "";
@@ -260,7 +267,14 @@
 
     /* Blog-Farben (SEO99, G1), wortgleich aus fm-seo97-muster seo99-muster d786d67 index.css Z. 286 bis 295. Hier gebraucht vom Inhaltsverzeichnis
        der Vergleichs-Ratgeber (`Base44Inhalt`): Karte, Linie, Gold-Strich (--blog-akzent). */
-    --blog-grund: 37.5 50% 96.9%;
+    /* SEO103-04 (Elias 05.12.2026: „versuch mal den Hintergrund in deren … Beige, was doch im CTA benutzt hast. Also genau deren Beige“): zwei Gründe für die
+       Blogseiten, umgeschaltet an EINER Stelle: --blog-beige (0 = Creme, 1 = Beige). Creme ist unser bisheriger Grund (rgb 251 248 243). Beige ist genau
+       der Kasten im Text bei Base44 (blogb-leancta und die Rubrik „App Building“, gemessen 04.12.2026 in Chrome: rgb 221 216 210). Die Rubrik über dem
+       Titel (--blog-rubrik) ist auf Creme dasselbe Beige wie bei Base44; auf Beige wird sie hell wie Base44s Seitengrund (rgb 249 248 246), damit sie
+       sichtbar bleibt. Beide Werte rechnen sich aus dem einen Schalter. */
+    --blog-beige: 0;
+    --blog-grund: calc(37.5 - 4.8 * var(--blog-beige)) calc(50% - 36.1% * var(--blog-beige)) calc(96.9% - 12.4% * var(--blog-beige));
+    --blog-rubrik: calc(32.7 + 7.3 * var(--blog-beige)) calc(13.9% + 6.1% * var(--blog-beige)) calc(84.5% + 12.8% * var(--blog-beige));
     --blog-kasten: 40 45% 94%;
     --blog-karte: 0 0% 100%;
     --blog-text: 222 16% 24%;
@@ -362,6 +376,7 @@
 
     /* Blog im neuen Aufbau: dunkle Entsprechung (wortgleich aus fm-seo97-muster d786d67 index.css Z. 376 bis 384). */
     --blog-grund: 222 22% 9.5%;
+    --blog-rubrik: 222 20% 18%;
     --blog-kasten: 222 20% 14.5%;
     --blog-karte: 221 25% 12%;
     --blog-text: 220 16% 82%;
@@ -843,11 +858,12 @@ html[data-druck] .gruen-lauf { animation: none; }
    Datei angefasst werden muss, gelten Schrift und Gewicht hier mit Vorrang. Laufweite setzt wieder jede Stelle selbst (wie vor
    VG23-02). Ausgenommen: bewusst dünne Überschriften mit font-normal. Klassen als Attribut gefragt, nicht als .klasse: Tailwind
    kopiert sonst Regeln mit Utility-Namen in jede Klasse, die sie per @apply nutzt. */
-:is(h1, h2, h3):not([class~="font-normal"]) {
+/* SEO103-04: der Selbsttest (/check, Wurzel .hc) ist ausgenommen und hat wieder Inter wie vor c60f4be (src/styles/halalFinanzCheck.css). */
+:is(h1, h2, h3):not([class~="font-normal"]):not(.hc *) {
   font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif !important;
 }
 /* VG24-02 (Elias: „Warum ist dies, was suchst du gerade, dick auf einmal? Das haben wir nie gesagt“): Im Selbsttest (/check, Wurzel .hc)
-   bleibt es bei Figtree, aber jede Überschrift trägt wieder ihr eigenes Gewicht aus src/styles/halalFinanzCheck.css wie auf main. */
+   trägt jede Überschrift wieder ihr eigenes Gewicht aus src/styles/halalFinanzCheck.css wie auf main. */
 :is(h1, h2, h3):not([class~="font-normal"]):not(.hc *) {
   font-weight: 700 !important;
 }

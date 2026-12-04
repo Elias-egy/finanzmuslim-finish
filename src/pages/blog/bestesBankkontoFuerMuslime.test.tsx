@@ -62,8 +62,9 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(c.querySelector("h1")!.textContent).toBe(TITEL);
     const pfad = c.querySelector('nav[aria-label="Brotkrumen"]')!;
     expect(pfad.querySelector('a[href="/blog"]')!.textContent).toBe("Blog");
-    expect(pfad.textContent).toBe(`Blog / ${TITEL}`);
-    expect(c.querySelector('[data-vorlage="rubrik"]')).toBeNull();
+    // SEO103-04: Rubrik über dem Titel wie „Website Creation“ bei Base44, eckig, im Pfad als zweite Stufe
+    expect(pfad.textContent).toBe(`Blog / Bankkonto / ${TITEL}`);
+    expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Bankkonto");
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 04\.12\.2026/);
     // Schritt 2 (Bildart B1, „57 Bankkonten“ verworfen): die Top 3 des Vergleichs als Podest mit ihrem echten Platz, keine große Zahl
     const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-startseiten"]')!;
@@ -196,7 +197,9 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     const folgt = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     expect(c.querySelectorAll('a[href*="google.com/preferences/source"]').length).toBe(0);
     expect(folgt(erste, bloecke[0])).toBe(true);
-    expect(folgt(bloecke[0], c.querySelector("#so-haben-wir-verglichen")!)).toBe(true);
+    // SEO103-04 (Elias: der erste Aufruf „ein bisschen später“ wie bei Base44): Top 3 nach „So haben wir verglichen“, vor „Kurz gesagt“
+    expect(folgt(c.querySelector("#so-haben-wir-verglichen")!, bloecke[0])).toBe(true);
+    expect(folgt(bloecke[0], c.querySelector("#kurz-gesagt")!)).toBe(true);
     // der Selbsttest steht nach „Kurz gesagt“ und vor der Liste der Konten, die Nr. 1 nach dem letzten Eintrag
     expect(folgt(c.querySelector("#kurz-gesagt")!.closest("section")!, bloecke[1])).toBe(true);
     expect(folgt(bloecke[1], c.querySelector("#die-konten-ohne-zinsen")!)).toBe(true);
@@ -430,7 +433,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     for (const img of c.querySelectorAll("img")) expect(img.getAttribute("alt") ?? "").not.toMatch(/Girokont/i);
     const knoten = JSON.stringify([...document.head.querySelectorAll('script[type="application/ld+json"]')].map((sk) => sk.textContent));
     expect(knoten).not.toMatch(/Girokont/i);
-    expect(c.querySelector('[data-vorlage="rubrik"]')).toBeNull();
+    expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Bankkonto");
   });
 
   // B3 (Runde 4, Elias SEO102-02: „Warum sind da nur 2 Vergleiche? … die man einfach dann auf dem Handy swipen kann“)

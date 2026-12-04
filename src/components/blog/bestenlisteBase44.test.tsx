@@ -22,17 +22,18 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(c.querySelector("nav")!.textContent).toBe("Blog / Ein Titel");
     expect(c.querySelector("nav a")!.getAttribute("href")).toBe("/blog");
     expect(c.querySelector("h1")!.textContent).toBe("Ein Titel");
-    // R1.7, W22: keine Rubrik-Pille über dem Titel
+    // SEO103-04: ohne Rubrik (Adresse nicht im Register, keine Angabe) kein Übertitel
     expect(c.querySelector('[data-vorlage="rubrik"]')).toBeNull();
     // Durchgang 2 (R2): Foto, daneben (Handy) bzw. darunter (ab md) Name und Datum je in eigener Zeile
     const autor = c.querySelector('[data-vorlage="autorzeile"]')!;
     expect([...autor.children].map((k) => k.tagName)).toEqual(["IMG", "DIV"]);
     expect([...autor.children[1].children].map((k) => k.tagName)).toEqual(["P", "P"]);
     for (const k of ["flex", "md:block"]) expect(autor.className).toContain(k);
-    // Schritt 2 (W6): am Handy 28/36 wie Base44, bis zu drei Zeilen; Pfad eine Zeile
+    // Schritt 2 (W6): am Handy 28/36 wie Base44, bis zu drei Zeilen; SEO103-04: Pfad ganz sichtbar, 12 px am Handy wie Base44
     expect(c.querySelector("h1")!.className).toContain("text-[28px]");
     expect(c.querySelector("h1")!.className).toContain("leading-[36px]");
-    expect(c.querySelector("nav")!.className).toContain("truncate");
+    expect(c.querySelector("nav")!.className).not.toContain("truncate");
+    expect(c.querySelector("nav")!.className).toContain("text-[12px]");
     expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 16\.08\.2026.*Aktualisiert 16\.08\.2026/);
     const teilen = c.querySelector('[data-vorlage="teilen"]')!;
     expect([...teilen.querySelectorAll("a, button")].map((x) => x.getAttribute("aria-label"))).toEqual(["Auf LinkedIn teilen", "Auf WhatsApp teilen", "Auf Facebook teilen", "Link kopieren"]);
@@ -46,6 +47,21 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(c.querySelector("img")!.getAttribute("alt")).toBe("Elias El-Gendy");
   });
 
+  it("Kopf (SEO103-04): Rubrik als kleiner Übertitel wie Base44, eckig auf Beige, und im Pfad „Blog / Rubrik / Titel“ mit Link zum Vergleich", () => {
+    const c = zeige(
+      <Base44Kopf titel="Ein Titel" rubrik="Depot" rubrikZiel="/vergleich/depot" bild={<div />} veroeffentlicht={datum} aktualisiert={datum} url="https://finanzmuslim.com/blog/x" />,
+    );
+    expect(c.querySelector("nav")!.textContent).toBe("Blog / Depot / Ein Titel");
+    expect([...c.querySelectorAll("nav a")].map((a) => a.getAttribute("href"))).toEqual(["/blog", "/vergleich/depot"]);
+    const rubrik = c.querySelector('[data-vorlage="rubrik"]')!;
+    expect(rubrik.textContent).toBe("Depot");
+    const marke = rubrik.querySelector("a")!;
+    expect(marke.className).toContain("bg-[hsl(var(--blog-rubrik))]");
+    expect(marke.className).not.toContain("rounded");
+    // vor dem Titel
+    expect(rubrik.compareDocumentPosition(c.querySelector("h1")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("Kopf: lange Titel (über 75 Zeichen) nur über die Größe kleiner, kurze bleiben 28/36; der Wortlaut bleibt; Titelbild endet am Handy bei Fensterhöhe minus 72 px", () => {
     const kurz = zeige(<Base44Kopf titel="Ein kurzer Titel" bild={<div />} veroeffentlicht={datum} aktualisiert={datum} url="https://finanzmuslim.com/blog/x" />);
     expect(kurz.querySelector("h1")!.className).toContain("text-[28px]");
@@ -56,7 +72,8 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(c.querySelector("h1")!.className).toContain("text-[24px]");
     expect(c.querySelector("h1")!.className).toContain("leading-[31px]");
     expect(c.querySelector("h1")!.className).not.toContain("text-[28px]");
-    expect(c.querySelector('[data-vorlage="beitragskopf"]')!.className).toContain("min-h-[calc(100svh-164px)]");
+    // SEO103-04: am Handy keine Mindesthöhe mehr (das Loch über dem Titel ist zu)
+    expect(c.querySelector('[data-vorlage="beitragskopf"]')!.className).not.toContain("min-h-[calc(100svh-164px)]");
   });
 
   it("Aufruf „erster“ (R1.40): gelbe Fläche, dunkle Schrift, blauer Knopf; ohne „erster“ bleibt der Block blau mit gelbem Knopf", () => {

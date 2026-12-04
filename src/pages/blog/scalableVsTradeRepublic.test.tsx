@@ -84,10 +84,11 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(kopf.getAttribute("data-variante")).toBe("base44");
     const pfad = kopf.querySelector('nav[aria-label="Brotkrumen"]')!;
     expect(pfad.querySelector('a[href="/blog"]')!.textContent).toBe("Blog");
-    expect(pfad.textContent).toBe(`Blog / ${H1_TITEL}`);
+    // SEO103-04: Rubrik über dem Titel wie „Website Creation“ bei Base44, eckig, im Pfad als zweite Stufe
+    expect(pfad.textContent).toBe(`Blog / Depot / ${H1_TITEL}`);
     expect(c.querySelectorAll("h1").length).toBe(1);
     expect(kopf.querySelector("h1")!.textContent).toBe(H1_TITEL);
-    expect(kopf.querySelector('[data-vorlage="rubrik"]')).toBeNull();
+    expect(kopf.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Depot");
     const autor = kopf.querySelector('[data-vorlage="autorzeile"]')!;
     // Durchgang 2 (R2): Foto, daneben Name und Datum (am Handy nebeneinander, ab md gestapelt)
     expect([...autor.children].map((k) => k.tagName)).toEqual(["IMG", "DIV"]);

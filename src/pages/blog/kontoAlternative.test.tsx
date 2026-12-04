@@ -184,8 +184,9 @@ describe.each(FAELLE)("/blog/$config.slug", ({ name, Seite, config, box, markeNa
     expect(norm(meta).startsWith(norm(hauptwort))).toBe(true);
     expect(`${TITEL} ${meta} ${c.textContent}`.replace(TITEL, "")).not.toMatch(/getestet/i);
     expect(`${TITEL} ${meta}`).not.toMatch(/\bBeleg|eingeordnet|\d+\s+\w+\s+im\s+(Überblick|Vergleich)/i);
-    expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / ${TITEL}`);
-    expect(c.querySelector('[data-vorlage="rubrik"]')).toBeNull();
+    // SEO103-04: Rubrik über dem Titel wie „Website Creation“ bei Base44, eckig, im Pfad als zweite Stufe
+    expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Bankkonto / ${TITEL}`);
+    expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Bankkonto");
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 04\.12\.2026/);
     // Schritt 2 (Bildart B1, „57 Bankkonten“ verworfen): die Top 3 des Bankkonto-Vergleichs als Podest mit echtem Platz, keine große Zahl
     const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-startseiten"]')!;

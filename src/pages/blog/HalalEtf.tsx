@@ -599,10 +599,6 @@ const HalalEtf = () => {
           </p>
         </Fliesstext>
 
-        {/* Block 1 (VG24-08, Reihenfolge wie beim Versus: Einstieg, dann der erste Aufruf vor dem ersten Abschnitt): der Selbsttest wie im Release. Kein „Top 3 Depots“ vorn
-            (SEO102-02: „macht keinen Sinn, wenn man oben eigentlich um die Anlagen geht“). */}
-        <Base44Aufruf erster form="match" titel={`Welches der ${depotAnzahl} Depots passt zu dir?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-vorn" />
-
         <section>
           <H2 id={H.verglichen.id}>{H.verglichen.text}</H2>
           <Fliesstext>
@@ -620,6 +616,11 @@ const HalalEtf = () => {
             </p>
           </Fliesstext>
         </section>
+
+        {/* SEO103-04 (Elias: „deren erster [Aufruf] … ein bisschen später“): eine Stelle später, nach „So habe ich verglichen“; die Reihenfolge der Aufrufe bleibt. */}
+        {/* Block 1 (VG24-08, Reihenfolge wie beim Versus: Einstieg, dann der erste Aufruf vor dem ersten Abschnitt): der Selbsttest wie im Release. Kein „Top 3 Depots“ vorn
+            (SEO102-02: „macht keinen Sinn, wenn man oben eigentlich um die Anlagen geht“). */}
+        <Base44Aufruf erster form="match" titel={`Welches der ${depotAnzahl} Depots passt zu dir?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-vorn" />
 
         <section>
           <H2 id={H.kurz.id}>{H.kurz.text}</H2>

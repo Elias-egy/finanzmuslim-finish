@@ -18,7 +18,8 @@ export const pruefeKopf = (c: HTMLElement, titel: string, titleTag: string, meta
   expect(meta.length).toBeGreaterThanOrEqual(150);
   expect(meta.length).toBeLessThanOrEqual(160);
   const pfad = c.querySelector('nav[aria-label="Brotkrumen"]')!;
-  expect(pfad.textContent).toBe(`Blog / ${titel}`);
+  // SEO103-04: Rubrik als zweite Stufe im Pfad (beide Muster sind Depot-Beiträge)
+  expect(pfad.textContent).toBe(`Blog / Depot / ${titel}`);
   expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 04\.12\.2026.*Aktualisiert 04\.12\.2026/);
 };
 
