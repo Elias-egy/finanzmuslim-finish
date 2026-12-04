@@ -521,9 +521,11 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
       expect(td[2], etfListe[i].name).toBe(etfListe[i].positionen.toLocaleString("de-DE"));
       expect(td[3], etfListe[i].name).toBe(etfListe[i].amBestenFuer);
     });
-    // wischbar: Rahmen mit overflow-x, Mindestbreite je Zelle am Handy 120 px
+    // SEO103 Nacht: am Handy keine Mindestbreite mehr und kein Wischen, jede Zeile eine Karte mit dem Spaltennamen je Wert (data-label); Rahmen mit overflow-x bleibt als Reserve
     expect(tabelle.querySelector("div")!.className).toContain("overflow-x-auto");
-    expect(tabelle.querySelector("td")!.className).toContain("min-w-[120px]");
+    expect(tabelle.querySelector("td")!.className).toContain("min-w-0");
+    expect(tabelle.querySelector("td")!.className).toContain("max-md:block");
+    expect(tabelle.querySelector("td")!.getAttribute("data-label")).toBe("Kosten¹");
   });
 
   // M9 (Nacharbeit): Teilen- und Schema-Bild ist das neue Titelbild (7 Halal ETFs), die Datei liegt im Repo, das alte Bild mit „8“ ist nicht mehr verlinkt

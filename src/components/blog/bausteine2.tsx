@@ -49,19 +49,19 @@ export { TOP3_ZIEL };
 /** Ziel der Match-Knöpfe (C1, C6, R1): der Halal-Finanz-Check auf dem Depot-Weg, wie MatchKnopf in bausteine.tsx. */
 export const MATCH_ZIEL = "/check?art=depot";
 
-/** Überschrift der zweiten Ebene (Inter 600, 32/38 wie Base44): 56 px darüber, 16 px darunter. */
+/** Überschrift der zweiten Ebene (Inter 600, 32/38 wie Base44, auch am Handy; SEO103 Nacht Luft am Handy): 56 px darüber, 16 px darunter. */
 export const H2 = ({ id, children, className }: { id: string; children: ReactNode; className?: string }) => (
-  <h2 id={id} className={cn(TITEL_SCHRIFT, "mb-4 mt-14 scroll-mt-24 text-[26px] leading-[32px] md:text-[32px] md:leading-[38px]", className)}>
+  <h2 id={id} className={cn(TITEL_SCHRIFT, "mb-4 mt-14 scroll-mt-24 text-[32px] leading-[38px]", className)}>
     {children}
   </h2>
 );
 
 /**
- * H3 als sichtbare kleine Zwischenüberschrift (Figtree 700, 22/30 wie zite): 40 px darüber, 8 px darunter, damit ein langer Abschnitt
+ * H3 als sichtbare kleine Zwischenüberschrift (24/32 wie Base44, SEO103 Nacht): 40 px darüber, 12 px darunter, damit ein langer Abschnitt
  * öfter eine Stufe bekommt (Elias SEO99-11: „sehr viel Text und wenig Überschriften“). Mit `id` erscheint sie eingerückt im Inhalt.
  */
 export const H3 = ({ id, children }: { id?: string; children: ReactNode }) => (
-  <h3 id={id} className={cn(TITEL_SCHRIFT, "mb-2 mt-10 scroll-mt-24 text-[20px] leading-[28px] tracking-[-0.03em] md:text-[22px] md:leading-[30px]")}>
+  <h3 id={id} className={cn(TITEL_SCHRIFT, "mb-3 mt-10 scroll-mt-24 text-[24px] leading-[32px] tracking-[-0.03em]")}>
     {children}
   </h3>
 );
@@ -1415,20 +1415,32 @@ export const RuhigeTabelle = ({
   }, []);
 
   const zelle = cn("border", LINIE);
-  // Bis zu drei Anbieter-Spalten passen am Handy (390 px) ganz ins Bild: Merkmal-Spalte 88 px, Zellen 14 px mit engem Innenrand. Bei mehr
-  // Spalten gilt die Mindestbreite 120 px und die Tabelle wischt.
+  // SEO103 Nacht (Elias zum zehnten Mal: am Handy „zusammengequetscht“, Maß Base44: Zelle 16/28, Innenrand 8/12, kein seitliches Wischen):
+  // Am Handy (unter md) steht eine Tabelle mit nur einer Wertespalte als Tabelle, die Zellen brechen um. Ab zwei Wertespalten (drei und mehr Spalten
+  // in 350 px) wird jede Zeile eine Karte: das Merkmal als Titel, darunter je Spalte Name und Wert (gleicher Inhalt, nur gestapelt; der Kopf bleibt für
+  // Screenreader). Ab md bleibt es die Tabelle wie bisher. Die Kartenform hängt nur an CSS, der Inhalt steht einmal im Dokument.
+  const karten = spalten.length >= 2;
   const wenige = spalten.length <= 3;
-  const minZelle = wenige ? "min-w-[64px] md:min-w-[136px]" : kompakt ? "min-w-[120px] md:min-w-[84px]" : "min-w-[120px] md:min-w-[136px]";
-  const minMerkmal = wenige ? "min-w-[88px] w-[88px] md:min-w-[136px]" : kompakt ? "min-w-[120px] md:min-w-[96px]" : "min-w-[120px] md:min-w-[136px]";
+  const minZelle = wenige ? "min-w-0 md:min-w-[136px]" : kompakt ? "min-w-0 md:min-w-[84px]" : "min-w-0 md:min-w-[136px]";
+  const minMerkmal = wenige ? "min-w-0 md:min-w-[136px]" : kompakt ? "min-w-0 md:min-w-[96px]" : "min-w-0 md:min-w-[136px]";
   const innen = kompakt
-    ? "px-1.5 py-2.5 text-[14px] leading-[22px] md:px-2.5 md:py-3 md:text-[15px] md:leading-[24px]"
-    : "px-1.5 py-2.5 text-[14px] leading-[22px] md:px-3.5 md:py-3 md:text-[16px] md:leading-[26px]";
+    ? "px-3 py-2 text-[16px] leading-[28px] md:px-2.5 md:py-3 md:text-[15px] md:leading-[24px]"
+    : "px-3 py-2 text-[16px] leading-[28px] md:px-3.5 md:py-3 md:text-[16px] md:leading-[26px]";
   const kopfZelle = cn(zelle, innen, "text-left align-bottom font-bold text-foreground");
+  // Kartenform unter md (nur mit `karten`): Tabellenteile werden Blöcke.
+  const kTabelle = karten && "max-md:block max-md:border-0";
+  const kKopf = karten && "max-md:sr-only";
+  const kRumpf = karten && "max-md:block";
+  const kZeile = karten && "max-md:mb-4 max-md:block max-md:border max-md:border-[hsl(var(--blog-linie))]";
+  const kMerkmal = karten && "max-md:static max-md:block max-md:w-auto max-md:border-0 max-md:px-5 max-md:pb-2 max-md:pt-4";
+  const kWert =
+    karten &&
+    "max-md:block max-md:border-0 max-md:px-5 max-md:pb-3 max-md:pt-0 max-md:before:block max-md:before:text-[14px] max-md:before:font-semibold max-md:before:leading-5 max-md:before:text-foreground/60 max-md:before:content-[attr(data-label)] last:max-md:pb-4";
   return (
-    <figure data-vorlage="ruhige-tabelle" className="mb-12 mt-6 max-w-[760px]">
+    <figure data-vorlage="ruhige-tabelle" className="mb-12 mt-11 max-w-[760px] [:is(h2,h3)+&]:mt-6 [:is(h2,h3)+div>&]:mt-6">
       <div ref={rahmen} className="overflow-x-auto">
-        <table aria-label={beschriftung} className={cn("w-full border-collapse border", LINIE, TEXT_FARBE)}>
-          <thead>
+        <table aria-label={beschriftung} className={cn("w-full border-collapse border", LINIE, TEXT_FARBE, kTabelle)}>
+          <thead className={cn(kKopf)}>
             <tr>
               <th scope="col" className={cn(kopfZelle, KOPF_GRUND, "sticky left-0 z-10", kompakt ? "md:w-[20%]" : "md:w-[30%]", minMerkmal)}>
                 {merkmalTitel || <span className="sr-only">Merkmal</span>}
@@ -1455,23 +1467,25 @@ export const RuhigeTabelle = ({
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody className={cn(kRumpf)}>
             {zeilen.map((z) => (
-              <tr key={z.schluessel}>
+              <tr key={z.schluessel} className={cn(kZeile)}>
                 <th
                   scope="row"
-                  className={cn(zelle, GRUND, innen, "sticky left-0 z-10 text-left align-middle font-bold text-foreground", minMerkmal)}
+                  className={cn(zelle, GRUND, innen, "sticky left-0 z-10 text-left align-middle font-bold text-foreground", minMerkmal, kMerkmal)}
                 >
                   {z.merkmal}
                 </th>
                 {z.werte.map((w, i) => (
                   <td
                     key={spalten[i] ?? i}
+                    data-label={i === nrEinsSpalte ? `${spalten[i]} (unsere Nr. 1)` : spalten[i]}
                     className={cn(
                       zelle,
                       innen,
                       "align-middle",
                       minZelle,
+                      kWert,
                       i === nrEinsSpalte && "bg-[hsl(var(--blog-akzent)/0.08)]",
                       i === hervorgehobeneSpalte && "bg-primary/[0.07] dark:bg-primary/[0.15]",
                     )}
@@ -1719,14 +1733,14 @@ export const faqSchema = (fragen: Frage[], url: string) => ({
 });
 
 /**
- * Fragen ausgeklappt (F1): je Frage eine H3 (22/30), darunter sofort die Antwort in einem oder mehreren Absätzen (40 bis 75 Wörter).
+ * Fragen ausgeklappt (F1): je Frage eine H3 (24/32), 32 px über der ersten (SEO103 Nacht, Base44) und über jeder weiteren, darunter sofort die Antwort in einem oder mehreren Absätzen (40 bis 75 Wörter).
  * Nichts zum Aufklappen. Links stehen im Text der Antwort.
  */
 export const FragenOffen = ({ fragen }: { fragen: Frage[] }) => (
   <div data-vorlage="fragen-offen" className="max-w-[760px]">
     {fragen.map((f) => (
-      <div key={f.frage} className="mt-8 first:mt-0">
-        <h3 className={cn(TITEL_SCHRIFT, "text-[22px] leading-[30px] tracking-[-0.03em]")}>{f.frage}</h3>
+      <div key={f.frage} className="mt-8">
+        <h3 className={cn(TITEL_SCHRIFT, "text-[24px] leading-[32px] tracking-[-0.03em]")}>{f.frage}</h3>
         <div className={cn("mt-3 space-y-6 text-[18px] leading-[30px]", TEXT_FARBE)}>
           {absaetzeVon(f.antwort).map((a, i) => (
             <p key={i}>

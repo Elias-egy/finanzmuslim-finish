@@ -150,7 +150,7 @@ const Base44Teilen = ({ url, titel }: { url: string; titel: string }) => {
   };
   const zeichen = "text-foreground transition-colors hover:text-primary";
   return (
-    <div data-vorlage="teilen" role="group" aria-label="Beitrag teilen" className="mt-4 flex items-center gap-4 md:mt-6 lg:mt-[34px]">
+    <div data-vorlage="teilen" role="group" aria-label="Beitrag teilen" className="mt-8 flex items-center gap-4 lg:mt-[34px]">
       <span className="text-[14px] leading-5 text-foreground">Teilen</span>
       <a
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
@@ -235,26 +235,26 @@ export const Base44Kopf = ({
           <h1
             className={cn(
               GROTESK,
-              "mt-4 tracking-[-0.045em] [text-wrap:balance] text-[clamp(22px,6.2vw,26px)] leading-[1.2] md:mt-6 md:text-[36px] md:leading-[42px] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]",
+              "mt-[22px] tracking-[-0.045em] [text-wrap:balance] text-[clamp(22px,6.2vw,26px)] leading-[1.3] md:mt-6 md:text-[36px] md:leading-[42px] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]",
             )}
           >
             {titel}
           </h1>
           {/* Durchgang 2 (R2): am Handy Foto links, Name und Datum rechts wie bei Base44; ab md gestapelt wie bisher. */}
-          <div data-vorlage="autorzeile" className="mt-5 flex items-center gap-3 md:mt-8 md:block lg:mt-11">
-            <img src={eliasPortrait} alt={autorName} width={52} height={52} className="h-[44px] w-[44px] shrink-0 rounded-[4px] object-cover md:h-[52px] md:w-[52px]" />
+          <div data-vorlage="autorzeile" className="mt-10 flex items-center gap-2.5 md:block lg:mt-11">
+            <img src={eliasPortrait} alt={autorName} width={52} height={52} className="h-[40px] w-[40px] shrink-0 rounded-[4px] object-cover md:h-[52px] md:w-[52px]" />
             <div className="min-w-0">
               <p className="text-[17px] font-medium leading-[22px] text-foreground md:mt-3 md:text-[19px] md:leading-[24px]">{autorName}</p>
               <p className="mt-0.5 text-[13px] leading-[20px] text-foreground/75 md:text-[15px] md:leading-[22px]">
                 Veröffentlicht <time dateTime={veroeffentlicht.iso}>{veroeffentlicht.text}</time>
-                <span aria-hidden className="mx-2 inline-block h-1 w-1 translate-y-[-3px] bg-foreground" />
+                <span aria-hidden className="mx-1.5 inline-block h-1 w-1 translate-y-[-3px] bg-foreground md:mx-2" />
                 Aktualisiert <time dateTime={aktualisiert.iso}>{aktualisiert.text}</time>
               </p>
             </div>
           </div>
           <Base44Teilen url={teilenUrl} titel={titel} />
         </div>
-        <div className="-mx-4 mt-5 md:mx-0 md:mt-6 lg:ml-auto lg:mt-[54px] lg:w-full lg:max-w-[704px] lg:self-start">{bild}</div>
+        <div className="-mx-5 mt-[52px] md:mx-0 md:mt-[52px] lg:ml-auto lg:mt-[54px] lg:w-full lg:max-w-[704px] lg:self-start">{bild}</div>
       </div>
     </header>
   );
@@ -435,12 +435,12 @@ export const Base44Seite = ({
   children: ReactNode;
 }) => (
   <div data-vorlage="beitragsrahmen" className={cn("overflow-x-clip", GRUND)}>
-    <div className="container px-4 pt-8 md:px-6 md:pt-11 lg:pt-[71px]">
+    <div className="container px-5 pt-8 md:px-6 md:pt-11 lg:pt-[71px]">
       <div className="mx-auto max-w-[1360px]">
         {kopf}
         <div
           data-vorlage="raster"
-          className="mt-8 flex flex-col xl:mt-14 xl:grid xl:grid-cols-[250px_minmax(0,1fr)_250px] xl:gap-x-6 min-[1440px]:grid-cols-[290px_minmax(0,1fr)_290px]"
+          className="mt-[52px] flex flex-col xl:mt-14 xl:grid xl:grid-cols-[250px_minmax(0,1fr)_250px] xl:gap-x-6 min-[1440px]:grid-cols-[290px_minmax(0,1fr)_290px]"
         >
           {inhalt && <div className="hidden xl:block">{inhalt}</div>}
           <div
@@ -462,7 +462,7 @@ export const Base44Seite = ({
     </div>
     {schluss && <div className="mt-24">{schluss}</div>}
     {fuss && (
-      <div className="container px-4 pb-16 pt-8 md:px-6 md:pb-24">
+      <div className="container px-5 pb-16 pt-8 md:px-6 md:pb-24">
         <div className="mx-auto max-w-[1360px]">{fuss}</div>
       </div>
     )}
@@ -707,7 +707,7 @@ export type EintragFoto = { src: string; alt: string; breite: number; hoehe: num
  * kein Rahmen, keine Unterzeile, unverändert (nur oben angeschnitten auf 16 : 9). Nur Haupt-Screenshots der Anbieterseiten.
  */
 export const Base44Foto = ({ foto, className }: { foto: EintragFoto; className?: string }) => (
-  <figure className={cn("mb-6", className)}>
+  <figure className={cn("mb-6 [h2+&]:mt-5 [h3+&]:mt-5", className)}>
     <img
       src={foto.src}
       alt={foto.alt}
@@ -765,7 +765,7 @@ export const Base44Eintrag = ({
   kosten: ReactNode;
 }) => (
   <article id={id} data-vorlage="eintrag" className="scroll-mt-24">
-    <h3 className={cn(GROTESK, "mb-5 mt-12 scroll-mt-24 text-[22px] leading-[28px] tracking-[-0.03em] md:text-[24px] md:leading-[30px]")}>
+    <h3 className={cn(GROTESK, "mb-5 mt-12 scroll-mt-24 text-[24px] leading-[32px] tracking-[-0.03em]")}>
       {String(nummer).padStart(2, "0")}. {name}
     </h3>
     {foto ? <Base44Foto foto={foto} /> : null}
@@ -780,7 +780,7 @@ export const Base44Eintrag = ({
         <p>
           <strong>Das Wichtigste:</strong>
         </p>
-        <ul className="mt-2">
+        <ul className="mt-6">
           {punkte.map((p, i) => (
             <li key={i}>{p}</li>
           ))}

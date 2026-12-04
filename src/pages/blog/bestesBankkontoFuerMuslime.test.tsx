@@ -485,7 +485,9 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     const t = c.querySelector("#vergleichstabelle")!.nextElementSibling!;
     expect(t.querySelector("td")!.className).toContain("md:min-w-[84px]");
     expect(t.querySelector("td")!.className).not.toContain("md:min-w-[136px]");
-    expect(t.querySelector("td")!.className).toContain("min-w-[120px]");
+    // SEO103 Nacht: am Handy keine Mindestbreite mehr, jede Zeile eine Karte statt Wischen
+    expect(t.querySelector("td")!.className).toContain("min-w-0");
+    expect(t.querySelector("td")!.className).toContain("max-md:block");
     expect(t.querySelector("div")!.className).toContain("overflow-x-auto");
   });
 });
