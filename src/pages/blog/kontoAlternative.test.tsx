@@ -7,7 +7,7 @@ import path from "path";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { giroAnzahl, giroReihe, giroTop3 } from "@/data/giroRatgeber";
 import { zinsHinweis } from "@/data/zinsHinweise";
-import { SELBSTTEST_TEXT } from "@/components/blog/bestenlisteBase44";
+import { SELBSTTEST_TEXT, selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import RevolutAlternative, { BOX as BOX_REVOLUT, CONFIG as CONFIG_REVOLUT } from "./RevolutAlternative";
 import N26Alternative, { BOX as BOX_N26, CONFIG as CONFIG_N26, tagesgeldSatz } from "./N26Alternative";
 import SparkasseAlternative, { BOX as BOX_SPARKASSE, CONFIG as CONFIG_SPARKASSE, HASPA_AUSLAND, HASPA_KOSTEN } from "./SparkasseAlternative";
@@ -188,13 +188,16 @@ describe.each(FAELLE)("/blog/$config.slug", ({ name, Seite, config, box, markeNa
     expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Bankkonto / ${TITEL}`);
     expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Bankkonto");
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 04\.12\.2026/);
-    // Schritt 2 (Bildart B1, „57 Bankkonten“ verworfen): die Top 3 des Bankkonto-Vergleichs als Podest mit echtem Platz, keine große Zahl
-    const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-startseiten"]')!;
-    expect(c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-zahl"]')).toBeNull();
-    expect(bild.getAttribute("aria-label")).toContain(giroTop3.map((a) => a.name).join(", "));
-    expect(bild.querySelector('[data-vorlage="nr-eins"]')!.textContent).toBe("Nr. 1");
-    expect([...bild.querySelectorAll('[data-vorlage="nr-platz"]')].map((n) => n.textContent)).toEqual(["Nr. 2", "Nr. 3"]);
-    expect(bild.querySelectorAll("[data-platz] > img").length).toBe(3);
+    // SEO104 (Elias SEO103-04/-05/-06/-10): Alternativen-Bild, EIN Querformat-Bild aus einer Datei (die Marke groß, darunter Alternativen und eine Reihe Logos), keine große Zahl, kein Podest; Teilen-Bild dasselbe
+    const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
+    expect(kopf.querySelector('[data-vorlage="titelbild-zahl"]')).toBeNull();
+    expect(kopf.querySelector('[data-vorlage="titelbild-startseiten"]')).toBeNull();
+    const bild = kopf.querySelector('[data-vorlage="titelbild-foto"]')!;
+    expect(bild.getAttribute("src")).toBe(config.titelbild.src);
+    expect(bild.getAttribute("src")).toBe(`/bilder/blog/${config.slug}/titelbild.jpg`);
+    expect(bild.getAttribute("alt")).toMatch(new RegExp(`^${config.name} groß, darunter Alternativen`));
+    expect(bild.closest('[data-vorlage="titelbild-rahmen"]')!.className).toContain("px-5");
+    expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe(`https://finanzmuslim.com${config.titelbild.src}`);
   });
 
   it("Kannibalisierung: weder „bestes Konto“ noch „bestes Bankkonto“ im Titel, in den Überschriften und in der Box; die Marke steht in Titel, H2, Tabelle und Fragen", () => {
@@ -343,7 +346,7 @@ describe.each(FAELLE)("/blog/$config.slug", ({ name, Seite, config, box, markeNa
     expect(bloecke[0].textContent).toContain(`Die besten 3 Konten für Muslime aus ${giroAnzahl}`);
     expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
     expect(bloecke[0].querySelector('a[href="/vorlagen/girokonto-bonus"]')!.textContent).toBe("Zeig mir den Vergleich");
-    expect(bloecke[1].textContent).toContain(`Noch unsicher, welches der ${giroAnzahl} Konten passt?`);
+    expect(bloecke[1].textContent).toContain(selbsttestTitel("konto", giroAnzahl));
     const test = bloecke[1].querySelector('a[href="/check?art=konto"]')!;
     expect(test.textContent).toBe(SELBSTTEST_TEXT);
     expect(bloecke[1].textContent).not.toContain("60 Sekunden");
@@ -521,7 +524,7 @@ describe.each(FAELLE)("/blog/$config.slug", ({ name, Seite, config, box, markeNa
     expect(k.platz).toBe(platz);
     expect(c.textContent).toContain(`Platz ${platz} von ${giroAnzahl}`);
     expect(c.textContent).toContain(`aus ${giroAnzahl}`);
-    expect(c.textContent).toContain(`welches der ${giroAnzahl} Konten passt?`);
+    expect(c.textContent).toContain(`Welches der ${giroAnzahl} Konten passt zu dir?`);
     expect(c.textContent).toContain(`alle ${giroAnzahl} Konten nebeneinander`);
     expect(k.n).toBe(7);
     expect(c.querySelector("h2#die-alternativen")!.textContent).toBe(config.h2Liste(k.n));

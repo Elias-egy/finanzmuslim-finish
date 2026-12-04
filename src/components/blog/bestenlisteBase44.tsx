@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Check, Link2 } from "lucide-react";
 import eliasPortrait from "@/assets/elias-autor.webp";
@@ -6,6 +6,7 @@ import { AnbieterLogo } from "@/components/AnbieterLogo";
 import { SITE } from "@/components/blog/bausteine";
 import { Wordmark } from "@/components/Wordmark";
 import { Fliesstext, blauMitKorn, topDrei } from "@/components/blog/bausteine2";
+import { SelbsttestDepotKarte, SelbsttestKontoKarte } from "@/components/blog/selbsttestKarte";
 import { TOP3_ZIEL } from "@/config/top3Ziel";
 import { ereignis } from "@/lib/messung";
 import { cn } from "@/lib/utils";
@@ -33,23 +34,23 @@ const KNOPF_GELB =
   "group flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-full bg-[hsl(var(--spark))] px-6 py-3 text-center text-[18px] font-bold leading-[24px] [text-wrap:balance] text-[hsl(var(--spark-foreground))] shadow-[0_10px_24px_rgb(0_0_0/.30)] ring-2 ring-white/70 transition-colors hover:bg-[hsl(var(--spark-hover))]";
 
 /**
- * Runde 5 (Elias SEO102-11: „Finde dein Match, vielleicht eher so … Selbsttest starten. In Gelb haben wir doch jetzt bei Finanzmuslim“; SEO102-09: „Welches Depot
- * passt zu dir hat irgendwie zu wenig Gelb“): derselbe Aufruf wie im Release (fm-release-dez, SiteHeader.tsx `KOPF_AUFRUF` und `KOPF_KNOPF`): Text „Selbsttest
- * starten“, goldene Pille mit dunkler Schrift, fett, Pfeil. Im Block größer (60 px statt 44 px), sonst dieselben Klassen. Seit SEO103 Nacht ohne die Unterzeile
- * „Finde in 3 Fragen … 60 Sekunden, kostenlos.“ (R1.54, Elias SEO99-13: „Drei Fragen, 60 Sekunden kostenlos, auch komplett weg.“).
+ * Selbsttest-Aufruf: Text „Selbsttest starten“ (Elias SEO102-11, im Release `KOPF_AUFRUF`), ohne Unterzeile (R1.54, Elias SEO99-13: „Drei Fragen, 60 Sekunden kostenlos, auch komplett weg.“).
+ * Der Knopf im Beitrag sitzt seit SEO104 in der Selbsttest-Karte (selbsttestKarte.tsx, Elias SEO103-03 bis -05): goldene Pille, 60 px hoch, Schrift 18 px fett wie der
+ * Kopfknopf der Seite; auf blauer Fläche gelb, auf gelber blau.
  */
 export const SELBSTTEST_TEXT = "Selbsttest starten";
-const KNOPF_SELBSTTEST =
-  "group inline-flex min-h-[60px] max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-spark px-8 text-[18px] font-bold text-spark-foreground shadow-[0_2px_8px_rgb(0_0_0/.18)] transition-colors hover:bg-spark-hover active:scale-[.97]";
+const KNOPF_KARTE_GELB =
+  "group inline-flex min-h-[60px] max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-spark px-[30px] text-[18px] font-bold text-spark-foreground shadow-[0_10px_24px_rgb(0_0_0/.25),0_0_0_2px_rgb(255_255_255/.7)] transition-colors hover:bg-spark-hover";
+const KNOPF_KARTE_BLAU =
+  "group inline-flex min-h-[60px] max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-[30px] text-[18px] font-bold text-primary-foreground shadow-[0_10px_24px_rgb(0_0_0/.22),0_0_0_2px_rgb(255_255_255/.7)] transition-colors hover:bg-primary/90";
 
 /**
- * Erster Aufruf im Beitrag (R1.40, Elias VG24-09: „vielleicht sogar der erste Call to Action lieber in Gelb machen, dass er auffällt und nicht wie das erste Bild wirkt“
- * und „Der erste könnte dann ein gelber sein und der Knopf blau oder so. Der zweite bleibt dann so.“): gelbe Fläche mit dunkler Schrift, blauer Knopf mit weißer Schrift.
+ * Knopf auf gelber Fläche (R1.40, Elias VG24-09: „der erste könnte dann ein gelber sein und der Knopf blau oder so“; SEO103-04: „wenn man gelb macht, dann ein blauer
+ * CTA-Button, kein schwarzer“): blau mit weißer Schrift. Auf allen anderen Flächen (blau, grau, beige) ist der Knopf gelb (KNOPF_GELB; SEO103-05: „Beige blauer Knopf
+ * gefällt mir aber nicht so gut wie beige gelber Knopf. Also generell.“).
  */
 const KNOPF_BLAU =
   "group flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-full bg-primary px-6 py-3 text-center text-[18px] font-bold leading-[24px] [text-wrap:balance] text-primary-foreground shadow-[0_10px_24px_rgb(0_0_0/.22)] ring-2 ring-white/70 transition-colors hover:bg-primary/90";
-const KNOPF_SELBSTTEST_BLAU =
-  "group inline-flex min-h-[60px] max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-8 text-[18px] font-bold text-primary-foreground shadow-[0_2px_8px_rgb(0_0_0/.22)] transition-colors hover:bg-primary/90 active:scale-[.97]";
 
 /**
  * Der eine Hinweis zu Partnerlinks, ganz unten direkt über „Häufige Fragen“ (Elias SEO101-01: „Ein Hinweis unten“, SEO100-09: „Dieses
@@ -271,27 +272,34 @@ export const Base44Kopf = ({
       {/* SEO103-04 (Elias: „da muss man alles sehen können. Bei denen ist es ein bisschen kleiner“): ganzer Pfad wie Base44, am Handy 12/16 px über zwei Zeilen
           statt einer gekürzten Zeile (Durchgang 2, R2), am Laptop 14/18 px. Stufen grau, der Titel dunkel. */}
       <nav aria-label="Brotkrumen" className="text-[12px] leading-4 text-foreground md:text-[14px] md:leading-[18px]">
-        <Link to="/blog" className="text-foreground/60 hover:text-foreground hover:underline">
-          Blog
-        </Link>
-        <span aria-hidden className="text-foreground/50">
-          {" / "}
-        </span>
-        {rubrikText && (
-          <>
-            {rubrikLink ? (
-              <Link to={rubrikLink} className="text-foreground/60 hover:text-foreground hover:underline">
-                {rubrikText}
-              </Link>
-            ) : (
-              <span className="text-foreground/60">{rubrikText}</span>
-            )}
+        {/* SEO104 kopf (Elias SEO103-09: „Blog/S-Broker und dann … Das hatte Base44 auch nicht“): Pfad wie Base44 (Messung 05.12.2026, `ol.br-breadcrumbs`): Liste mit
+            Umbruch, Abstand 6 px, jede Stufe mit „/“ hinten dran, der Titel als letzter Punkt. Passt er nicht mehr in die Zeile, springt er ganz in die nächste und bricht
+            dort um, nie gekürzt, nie mit „…“. Stufen grau, der Titel dunkel. */}
+        <ol data-vorlage="pfad" className="flex flex-wrap gap-x-1.5 gap-y-0.5">
+          <li>
+            <Link to="/blog" className="text-foreground/60 hover:text-foreground hover:underline">
+              Blog
+            </Link>
             <span aria-hidden className="text-foreground/50">
               {" / "}
             </span>
-          </>
-        )}
-        <span aria-current="page">{titel}</span>
+          </li>
+          {rubrikText && (
+            <li>
+              {rubrikLink ? (
+                <Link to={rubrikLink} className="text-foreground/60 hover:text-foreground hover:underline">
+                  {rubrikText}
+                </Link>
+              ) : (
+                <span className="text-foreground/60">{rubrikText}</span>
+              )}
+              <span aria-hidden className="text-foreground/50">
+                {" / "}
+              </span>
+            </li>
+          )}
+          <li aria-current="page">{titel}</li>
+        </ol>
       </nav>
       <div className="pt-[35px] lg:mt-[82px] lg:grid lg:grid-cols-[minmax(0,610px)_minmax(0,1fr)] lg:gap-x-10 lg:pt-0">
         <div>
@@ -312,15 +320,17 @@ export const Base44Kopf = ({
               )}
             </p>
           )}
-          {/* Schritt 2 (ENDSYSTEM W6, R1.10): am Handy 28/36 wie Base44; lange Titel (über 75 Zeichen) nur über die Größe kleiner, damit es höchstens drei Zeilen bleiben, am Laptop ebenso. Der Wortlaut bleibt. */}
+          {/* Schritt 2 (ENDSYSTEM W6, R1.10): am Handy 28/36 wie Base44; lange Titel (über 75 Zeichen) nur über die Größe kleiner, damit es höchstens drei Zeilen bleiben, am Laptop ebenso. Der Wortlaut bleibt.
+              SEO104 kopf (Elias SEO103-09): Gewicht 600 und Laufweite wie Base44 (600, -0.02em; vorher 700 und -0.045em, die Buchstaben klebten). Lange Titel brauchen für
+              drei Zeilen etwas mehr Enge (-0.03em, Handy 23 px; gemessen am 390-Rahmen: 96 Zeichen laufen bei 24 px in vier Zeilen). */}
           <h1
             data-titel={langerTitel ? "lang" : "kurz"}
             className={cn(
               GROTESK,
-              "tracking-[-0.045em] [text-wrap:balance]",
+              "[text-wrap:balance]",
               langerTitel
-                ? "text-[24px] leading-[31px] md:text-[32px] md:leading-[38px] lg:text-[34px] lg:leading-[40px] xl:text-[38px] xl:leading-[44px]"
-                : "text-[28px] leading-[36px] md:text-[36px] md:leading-[42px] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]",
+                ? "text-[23px] leading-[30px] tracking-[-0.03em] md:text-[32px] md:leading-[38px] lg:text-[34px] lg:leading-[40px] xl:text-[38px] xl:leading-[44px]"
+                : "text-[28px] leading-[36px] tracking-[-0.02em] md:text-[36px] md:leading-[42px] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]",
             )}
           >
             {titel}
@@ -446,6 +456,26 @@ export const Base44Titelbild = ({ alt }: { alt: string }) => {
     </TitelbildRahmen>
   );
 };
+
+/**
+ * Titelbild als Foto-Datei (SEO104, Elias SEO103-04: „die haben immer ein DIN A4 Bild. Keine einzelnen Bilder und Lücken“; SEO103-01, -06, -10): EIN Querformat-Bild 1434 x 858 aus einer Datei,
+ * für Dreier, Alternativen, Erfahrung und Versus (Bilder siehe src/data/titelbilder.ts). Rahmen, Rand und Seitenverhältnis wie die anderen Titelbilder (5:3, Ecken 0 wie bei Base44).
+ */
+export const Base44TitelbildFoto = ({ src, alt, breite, hoehe }: { src: string; alt: string; breite: number; hoehe: number }) => (
+  <TitelbildRahmen>
+    <img
+      data-vorlage="titelbild-foto"
+      src={src}
+      alt={alt}
+      width={breite}
+      height={hoehe}
+      loading="eager"
+      decoding="async"
+      fetchPriority="high"
+      className="block aspect-[1434/858] w-full object-cover"
+    />
+  </TitelbildRahmen>
+);
 
 /**
  * Titelbild mit den Logos der Anbieter (Runde 4, H1, Elias SEO102-02: „ein Screenshot bei Halal ETFs am besten, wo du irgendwie alle Anbieter hast. Also sehr
@@ -622,10 +652,10 @@ const LogoKachel = ({ logo, platz, platzText, hoehe, className }: { logo: Aufruf
   );
 
 /** Drei Logos nebeneinander in weißen Kacheln (Form „top3“). */
-const LogoReihe = ({ logos }: { logos: AufrufLogo[] }) => (
+const LogoReihe = ({ logos, kachel }: { logos: AufrufLogo[]; kachel: string }) => (
   <ol className="my-6 grid grid-cols-3 gap-2.5 md:gap-3.5">
     {logos.slice(0, 3).map((k, i) => (
-      <LogoKachel key={k.id} logo={k} platz={i + 1} hoehe="h-[80px] md:h-[88px]" className="shadow-[0_10px_26px_rgb(0_0_0/.18)]" />
+      <LogoKachel key={k.id} logo={k} platz={i + 1} hoehe="h-[80px] md:h-[88px]" className={kachel} />
     ))}
   </ol>
 );
@@ -633,12 +663,51 @@ const LogoReihe = ({ logos }: { logos: AufrufLogo[] }) => (
 export type AufrufForm = "top3" | "match" | "eins";
 
 /**
- * Aufruf im Text, alle drei Formen auf blauem Grund mit Körnung und gelbem oder weißem Knopf (Elias SEO100-06: „Alle ein bisschen anders
- * designt“; der gelbe Block „Top 3 aus 70“ ist weg). Seit Runde 3 ohne Etikett „Werbung“ (ein Hinweis steht unten im Beitrag).
- *  - „top3“: der Schluss-Block in klein, mittig, drei Logos nebeneinander, gelber Knopf (früh nach dem Einstieg).
- *  - „match“: „Selbsttest starten“ (Runde 5, wie im Release), Text links mit der Unterzeile, goldene Pille rechts.
- *  - „eins“: wie „top3“, aber nur das Logo der Nr. 1 (Durchgang 2, Elias VG24-05: „nachdem du die drei zeigst im Vergleich dann direkt hier zur Nummer eins“).
- *    Ohne Ziffer am Logo (SEO102-09); der Titel nennt Platz und Zahl aus den Daten. Übergibt `logos` mit der Nr. 1 vorn.
+ * Flächen der Aufrufe im Text (Elias SEO103-04/05/09, ENDSYSTEM 1.7): Blau und Gelb aus index.css (--primary, --spark) mit Körnung wie bisher, Grau ist der Seitengrund
+ * von Base44 (238,236,235, Elias SEO103-09: „Grau finde ich richtig geil … das sieht richtig so sauber aus“), Beige der Kasten im Text bei Base44 (221,216,210). Grau und
+ * Beige ohne Körnung, wie bei Base44.
+ */
+export type AufrufFlaeche = "blau" | "gelb" | "beige" | "grau";
+export const AUFRUF_FLAECHE_STIL: Record<AufrufFlaeche, CSSProperties> = {
+  blau: blauMitKorn(),
+  gelb: blauMitKorn("hsl(var(--spark))"),
+  beige: { backgroundColor: "rgb(221, 216, 210)" },
+  grau: { backgroundColor: "rgb(238, 236, 235)" },
+};
+const FLAECHE_SCHRIFT: Record<AufrufFlaeche, string> = {
+  blau: "text-white",
+  gelb: "text-[hsl(var(--spark-foreground))]",
+  beige: "text-[hsl(var(--spark-foreground))]",
+  grau: "text-[hsl(var(--spark-foreground))]",
+};
+const FLAECHE_SATZ: Record<AufrufFlaeche, string> = { ...FLAECHE_SCHRIFT, blau: "text-white/90" };
+const flaecheHell = (f: AufrufFlaeche) => f === "beige" || f === "grau";
+/** Weiße Kachel auf heller Fläche mit feinem Rand und weichem Schatten, auf Blau und Gelb mit dem kräftigen wie bisher. */
+const kachelStil = (f: AufrufFlaeche, gross = true) =>
+  flaecheHell(f)
+    ? "border border-[#e6e8ee] shadow-[0_4px_14px_rgb(15_23_42/.10)]"
+    : gross
+      ? "shadow-[0_10px_26px_rgb(0_0_0/.18)]"
+      : "shadow-[0_8px_22px_rgb(0_0_0/.16)]";
+
+/**
+ * Welche Fläche ein Aufruf ohne eigene Angabe bekommt: die Rolle im Beitrag entscheidet, so sehen zwei Blöcke hintereinander nie gleich aus (Elias SEO103-04: „wenn wir den
+ * Call to Action immer gleich aussehen lassen, dann wird sich die Person vollgespammt fühlen“; ENDSYSTEM R1.49). Die Reihenfolge im Beitrag ist Top 3 (gelb, blauer Knopf,
+ * R1.40), Selbsttest (blau), Platz 1 (grau), Schluss (blau), Karte rechts (blau, Elias SEO104-00: rechts-a „passt“). Steht ein Block anders (neue Beitragsart), gilt:
+ * nie dieselbe Fläche wie der Block davor; Ausweichfarbe für Top 3 beige, für Platz 1 blau; Grau und Beige nie nebeneinander.
+ * Ein Test (aufrufFarben.test.tsx) liest die Folge aller zehn Beiträge.
+ */
+export const FLAECHE_JE_FORM: Record<AufrufForm, AufrufFlaeche> = { top3: "gelb", match: "blau", eins: "grau" };
+
+/** Titel des Selbsttest-Aufrufs, für alle Beiträge gleich (Elias SEO103-09: „Was könnte jemanden, der das liest und sich wahrscheinlich nicht so gut auskennt, richtig überzeugen? … Anfänger, günstig“). Die Zahl kommt aus den Daten. */
+export const selbsttestTitel = (art: "depot" | "konto", anzahl: number) =>
+  art === "konto" ? `Welches der ${anzahl} Konten passt zu dir?` : `Günstig starten? Welches der ${anzahl} Depots passt zu dir?`;
+
+/**
+ * Aufruf im Text, alle drei Formen mit Fläche je Rolle (FLAECHE_JE_FORM) und gelbem oder blauem Knopf. Seit Runde 3 ohne Etikett „Werbung“ (ein Hinweis steht unten im Beitrag).
+ *  - „top3“: gelb mit blauem Knopf (R1.40), drei Logos nebeneinander, mittig.
+ *  - „match“: Selbsttest als Karte im Look des Tests (selbsttestKarte.tsx, Elias SEO103-03 bis -05), blau mit gelbem Knopf; `art` wählt Depot-Karte oder Konto-Karte.
+ *  - „eins“: grau mit gelbem Knopf, nur das Logo der Nr. 1 (Elias SEO103-09), Titel nennt Platz und Zahl aus den Daten. Übergibt `logos` mit der Nr. 1 vorn.
  * Die Form „top3-zwei“ (Logos als Zeilen, hinten) ist seit Runde 5 entfernt (Elias SEO102-09: zu viele Aufrufe hinten; SEO102-15: kein Mix aus alt und neu).
  * „top3“ führt standardmäßig auf das Top-3-Freebie (TOP3_ZIEL, R1.43), sonst auf den Depot-Vergleich (DEPOT_AUFRUF_ZIEL); „match“ übergibt das Ziel des Checks.
  */
@@ -652,10 +721,12 @@ export const Base44Aufruf = ({
   logos,
   partner = false,
   erster = false,
+  flaeche,
+  art = "depot",
 }: {
   form?: AufrufForm;
   titel: string;
-  /** Ein Satz unter dem Titel (alle drei Formen; bei „top3“ zum Beispiel, wie viele Einträge die gezeigte Nr. 1 führt). */
+  /** Ein Satz unter dem Titel („top3“ und „eins“, nicht bei „match“: R1.54). */
   satz?: string;
   knopfText: string;
   ziel?: string;
@@ -664,55 +735,54 @@ export const Base44Aufruf = ({
   logos?: AufrufLogo[];
   /** `ziel` ist ein Partnerlink (/out/<kurzname>): rel sponsored, Sternchen am Knopftext. */
   partner?: boolean;
-  /** Der erste Aufruf des Beitrags: gelbe Fläche, blauer Knopf (R1.40); alle weiteren bleiben blau. */
+  /** Der erste Aufruf des Beitrags (Marke für Tests und Messung; die Fläche kommt aus der Rolle). */
   erster?: boolean;
+  /** Eigene Fläche statt der Rolle (FLAECHE_JE_FORM), wenn die Reihenfolge eines Beitrags anders ist. */
+  flaeche?: AufrufFlaeche;
+  /** Nur „match“: Depot-Karte (Standard) oder Konto-Karte. */
+  art?: "depot" | "konto";
 }) => {
   const drei = logos ?? standardLogos();
   // R1.43: jeder Top-3-Aufruf führt auf das Top-3-Freebie; die übrigen Formen (Platz 1 übergibt den Partnerlink, „match“ den Check) bringen ihr Ziel mit, sonst der Depot-Vergleich.
   ziel = ziel ?? (form === "top3" ? TOP3_ZIEL : DEPOT_AUFRUF_ZIEL);
-  const fuellung = erster ? blauMitKorn("hsl(var(--spark))") : blauMitKorn();
-  const schrift = erster ? "text-[hsl(var(--spark-foreground))]" : "text-white";
-  const satzSchrift = erster ? "text-[hsl(var(--spark-foreground))]" : "text-white/90";
+  const f = flaeche ?? FLAECHE_JE_FORM[form];
+  const gelb = f === "gelb";
   // Runde 5 (Elias SEO102-14: „der Stern … ist irgendwie nicht so gut“): Knöpfe tragen kein Sternchen mehr, der Hinweis unten nennt sie (PartnerHinweis).
   const knopf = knopfText;
-  // VG24-08 (Elias: „Du hast alles wieder richtig gequetscht … Gib denen noch ein bisschen Platz zum Atmen“): mehr Luft über und unter jedem Block.
-  const gemeinsam = cn("my-16 max-w-[640px] rounded-[16px] md:my-20", schrift);
   if (form === "match") {
-    return (
-      <aside
-        data-vorlage="aufruf-block"
-        data-form="match"
-        data-erster={erster ? "ja" : undefined}
-        aria-label={titel}
-        className={cn(gemeinsam, "relative px-6 py-8 md:flex md:items-center md:justify-between md:gap-8 md:px-9 md:py-9")}
-        style={fuellung}
-      >
-        <div className="md:max-w-[330px]">
-          <AufrufTitel dunkel={erster} className="text-[28px] leading-[32px] md:text-[30px] md:leading-[34px]">{titel}</AufrufTitel>
-          {satz && <p className={cn("mt-3 text-[16px] leading-6", satzSchrift)}>{satz}</p>}
-        </div>
-        <AufrufLink ziel={ziel} partner={partner} mess={{ fassung: "m1", platz: stelle }} className={cn(erster ? KNOPF_SELBSTTEST_BLAU : KNOPF_SELBSTTEST, "mt-6 md:mt-0 md:shrink-0")}>
-          {knopf}
-          <Pfeil />
-        </AufrufLink>
-      </aside>
+    const link = (
+      <AufrufLink ziel={ziel} partner={partner} mess={{ fassung: "m2", platz: stelle }} className={gelb ? KNOPF_KARTE_BLAU : KNOPF_KARTE_GELB}>
+        {knopf}
+        <Pfeil />
+      </AufrufLink>
     );
+    const Karte = art === "konto" ? SelbsttestKontoKarte : SelbsttestDepotKarte;
+    return <Karte titel={titel} knopf={link} stil={AUFRUF_FLAECHE_STIL[f]} schrift={FLAECHE_SCHRIFT[f]} flaeche={f} erster={erster} />;
   }
+  // VG24-08 (Elias: „Du hast alles wieder richtig gequetscht … Gib denen noch ein bisschen Platz zum Atmen“): mehr Luft über und unter jedem Block.
   return (
-    <aside data-vorlage="aufruf-block" data-form={form} data-erster={erster ? "ja" : undefined} aria-label={titel} className={cn(gemeinsam, "px-6 py-8 text-center md:px-9 md:py-10")} style={fuellung}>
-      <AufrufTitel dunkel={erster} className="text-[28px] leading-[32px] [text-wrap:balance] md:text-[32px] md:leading-[36px]">{titel}</AufrufTitel>
-      {satz && <p className={cn("mx-auto mt-3 max-w-[460px] text-[16px] leading-6", satzSchrift)}>{satz}</p>}
+    <aside
+      data-vorlage="aufruf-block"
+      data-form={form}
+      data-flaeche={f}
+      data-erster={erster ? "ja" : undefined}
+      aria-label={titel}
+      className={cn("my-16 max-w-[640px] rounded-[16px] px-6 py-8 text-center md:my-20 md:px-9 md:py-10", FLAECHE_SCHRIFT[f])}
+      style={AUFRUF_FLAECHE_STIL[f]}
+    >
+      <AufrufTitel dunkel={f !== "blau"} className="text-[28px] leading-[32px] [text-wrap:balance] md:text-[32px] md:leading-[36px]">{titel}</AufrufTitel>
+      {satz && <p className={cn("mx-auto mt-3 max-w-[460px] text-[16px] leading-6", FLAECHE_SATZ[f])}>{satz}</p>}
       {form === "eins" ? (
-        <EinLogo logo={drei[0]} hoehe="h-[80px] md:h-[88px]" className="mx-auto my-6 w-[200px] shadow-[0_10px_26px_rgb(0_0_0/.18)] md:w-[230px]" />
+        <EinLogo logo={drei[0]} hoehe="h-[80px] md:h-[88px]" className={cn("mx-auto my-6 w-[200px] md:w-[230px]", kachelStil(f))} />
       ) : (
-        <LogoReihe logos={drei} />
+        <LogoReihe logos={drei} kachel={kachelStil(f)} />
       )}
       <AufrufLink
         ziel={ziel}
         partner={partner}
         mess={{ fassung: form === "eins" ? "e1" : "c3", platz: stelle }}
         ariaLabel={form === "eins" && !knopf.includes(drei[0].name) ? `${knopf} bei ${drei[0].name}` : undefined}
-        className={erster ? KNOPF_BLAU : KNOPF_GELB}
+        className={gelb ? KNOPF_BLAU : KNOPF_GELB}
       >
         {knopf}
         <Pfeil />
@@ -783,6 +853,7 @@ export const Base44AufrufRechts = ({
   ziel = DEPOT_AUFRUF_ZIEL,
   logo,
   partner = false,
+  flaeche = "blau",
 }: {
   titel: string;
   knopfText: string;
@@ -791,10 +862,18 @@ export const Base44AufrufRechts = ({
   logo?: AufrufLogo;
   /** `ziel` ist ein Partnerlink (/out/<kurzname>): rel sponsored, Sternchen am Knopftext. */
   partner?: boolean;
+  /** Blau (Elias SEO104-00: Karte rechts A „passt“); Beige als Ausweichfarbe (SEO103-05: „an der Seite entweder blau oder beige“). */
+  flaeche?: "blau" | "beige";
 }) => (
-  <aside data-vorlage="aufruf-rechts" aria-label={titel} className="sticky top-[100px] rounded-[16px] px-5 pb-6 pt-5 text-white" style={blauMitKorn()}>
-    <AufrufTitel className="text-[22px] leading-[27px] [text-wrap:balance]">{titel}</AufrufTitel>
-    {logo && <EinLogo logo={logo} hoehe="h-[64px]" className="my-5 shadow-[0_8px_22px_rgb(0_0_0/.16)]" />}
+  <aside
+    data-vorlage="aufruf-rechts"
+    data-flaeche={flaeche}
+    aria-label={titel}
+    className={cn("sticky top-[100px] rounded-[16px] px-5 pb-6 pt-5", FLAECHE_SCHRIFT[flaeche])}
+    style={AUFRUF_FLAECHE_STIL[flaeche]}
+  >
+    <AufrufTitel dunkel={flaeche !== "blau"} className="text-[22px] leading-[27px] [text-wrap:balance]">{titel}</AufrufTitel>
+    {logo && <EinLogo logo={logo} hoehe="h-[64px]" className={cn("my-5", kachelStil(flaeche, false))} />}
     <AufrufLink
       ziel={ziel}
       partner={partner}
@@ -946,6 +1025,7 @@ export const Base44Schluss = ({
   return (
     <aside
       data-vorlage="schluss-aufruf"
+      data-flaeche="blau"
       className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 py-16 text-center text-white md:min-h-[690px] md:px-10 md:py-24"
       style={blauMitKorn()}
     >

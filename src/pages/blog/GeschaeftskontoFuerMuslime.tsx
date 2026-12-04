@@ -1,3 +1,4 @@
+import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDown, Check, ChevronDown } from "lucide-react";
@@ -250,7 +251,7 @@ const graph = () => {
         datePublished: VEROEFFENTLICHT.iso,
         dateModified: AKTUALISIERT.iso,
         inLanguage: "de-DE",
-        image: `${SITE}/og/blog--geschaeftskonto-fuer-muslime.jpg`,
+        image: `${SITE}${TITELBILD_F_JPG}`,
       },
       {
         "@type": "ItemList",
@@ -386,7 +387,7 @@ const GeschaeftskontoFuerMuslime = () => {
 
   return (
     <main className="bg-background">
-      <Seo title={`${TITEL} | finanzmuslim`} description={META} path={PFAD} jsonLd={graph()} />
+      <Seo title={`${TITEL} | finanzmuslim`} description={META} path={PFAD} image={`${SITE}${TITELBILD_F_JPG}`} jsonLd={graph()} />
       <div className="container py-8 md:py-12">
         <div className="mx-auto max-w-[720px] xl:grid xl:max-w-[1048px] xl:grid-cols-[280px_minmax(0,720px)] xl:gap-12">
           <Seitenleiste

@@ -14,13 +14,15 @@ import {
   Base44SatzAufruf,
   Base44Schluss,
   Base44Seite,
+  Base44Titelbild,
   PartnerHinweis,
   SELBSTTEST_TEXT,
   type EintragFoto,
   type InhaltEintrag,
+  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
-import { KontoTitelbild } from "./kontoAlternative";
+import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { giroAnzahl, giroOhneZinsen, giroReihe, giroTop3, kontofuehrung } from "@/data/giroRatgeber";
 import { fotoDa } from "@/lib/blogFotos";
@@ -232,6 +234,7 @@ const graph = () => ({
       "@id": `${URL_VOLL}#beitrag`,
       headline: TITEL,
       description: META,
+      image: `${SITE}${TITELBILD_F_JPG}`,
       mainEntityOfPage: URL_VOLL,
       url: URL_VOLL,
       author: { "@id": `${SITE}/ueber-mich#elias` },
@@ -465,16 +468,13 @@ const BestesBankkontoFuerMuslime = () => {
   const links = "underline decoration-primary/40 underline-offset-4 hover:decoration-primary";
   return (
     <main className="bg-background">
-      <Seo title={TITLE_TAG} description={META} path={PFAD} jsonLd={graph()} />
+      <Seo title={TITLE_TAG} description={META} path={PFAD} image={`${SITE}${TITELBILD_F_JPG}`} jsonLd={graph()} />
       <Base44Seite
         kopf={
           <Base44Kopf
             titel={TITEL}
-            bild={
-              // Schritt 2 (Elias seo102-18: „dieses 57 Bankkontenbild ist Katastrophe“, Bildart B1): die Top 3 des Bankkonto-Vergleichs nebeneinander mit ihrem echten Platz, Nr. 1 in der Mitte;
-              // derselbe Baustein wie im Kopf der Depot-Vergleiche, gemeinsam mit den drei Konto-Alternativen (KontoTitelbild in kontoAlternative.tsx).
-              <KontoTitelbild />
-            }
+            // SEO104 (Elias SEO103-01: „Benutze es überall außer … Dreier, Alternativen, Erfahrung“, SEO102-18: „dieses 57 Bankkontenbild ist Katastrophe“): eine Bestenliste bekommt das F-Bild.
+            bild={<Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />}
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}
             url={URL_VOLL}
@@ -572,7 +572,7 @@ const BestesBankkontoFuerMuslime = () => {
         </section>
 
         {/* Block 2: unter „Kurz gesagt“ mit Tabelle der Selbsttest wie im Release (Elias SEO102-09: „unter kurz gesagt, mindestens“), gleiche Stelle in allen drei Beiträgen. */}
-        <Base44Aufruf form="match" titel={`Noch unsicher, welches der ${giroAnzahl} Konten passt?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
+        <Base44Aufruf form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
 
         <section>
           <H2 id={H.liste.id}>{H.liste.text}</H2>

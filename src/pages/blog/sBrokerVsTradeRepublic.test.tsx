@@ -2,7 +2,8 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { MATCH_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { SELBSTTEST_TEXT } from "@/components/blog/bestenlisteBase44";
+import { SELBSTTEST_TEXT, selbsttestTitel } from "@/components/blog/bestenlisteBase44";
+import { ohneKarte } from "./musterPruefung";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { anzahl, depotAnzahl, depotReihe } from "@/data/depotRatgeber";
 import { depotAnzeige } from "@/data/anzeige/depot";
@@ -168,7 +169,8 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     expect(c.querySelector('[data-vorlage="google-quelle-ruhig"]')).toBeNull();
     expect(c.querySelector('a[href*="google.com/preferences/source"]')).toBeNull();
     expect(c.querySelector("#das-wichtigste")).toBeNull();
-    expect(c.textContent).not.toMatch(/Ich habe|Ich nutze|Ein eigenes Konto habe ich|Konto bei|getestet/);
+    // die Selbsttest-Karte zeigt den echten Test mit seinen Wörtern („Hat 35 Depots … getestet“), sie ist kein Text des Beitrags
+    expect(ohneKarte(c)).not.toMatch(/Ich habe|Ich nutze|Ein eigenes Konto habe ich|Konto bei|getestet/);
   });
 
   it("Ordnung: Einstieg, Top 3, auf einen Blick mit Tabelle, Selbsttest, die drei, Platz 1 von N, danach kein Aufruf mehr bis zum Schluss", () => {
@@ -187,12 +189,12 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     expect(folgt(c.querySelector("#die-drei")!.closest("section")!, eins)).toBe(true);
     expect(folgt(eins, c.querySelector("#merkmale")!)).toBe(true);
     // Top 3 aus dem Depot-Vergleich, Logos in dessen Reihenfolge
-    expect(top3.textContent).toContain(`Die besten 3 Halal Depots aus ${depotAnzahl}`);
-    expect(top3.querySelector(`a[href="${TOP3_ZIEL}"]`)!.textContent).toBe("Zeig mir den Vergleich");
+    expect(top3.textContent).toContain("Meine Halal-Top 3 aus den Depots");
+    expect(top3.querySelector(`a[href="${TOP3_ZIEL}"]`)!.textContent).toBe("Zu meiner Top 3");
     expect([...top3.querySelectorAll("ol li [title]")].map((l) => l.getAttribute("title"))).toEqual(topDrei().map((t) => t.anbieter.name));
     // Selbsttest: goldene Pille
-    expect(match.textContent).toContain(`Noch unsicher, welches der ${depotAnzahl} Depots passt?`);
-    expect([...c.querySelectorAll("h2, h3")].map((h) => h.textContent)).not.toContain(`Noch unsicher, welches der ${depotAnzahl} Depots passt?`);
+    expect(match.textContent).toContain(selbsttestTitel("depot", depotAnzahl));
+    expect([...c.querySelectorAll("h2, h3")].map((h) => h.textContent)).not.toContain(selbsttestTitel("depot", depotAnzahl));
     const test = match.querySelector(`a[href="${MATCH_ZIEL}"]`)!;
     expect(test.textContent).toBe(SELBSTTEST_TEXT);
     for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(test.className).toContain(k);

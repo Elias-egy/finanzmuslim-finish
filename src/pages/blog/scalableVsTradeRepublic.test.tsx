@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { MATCH_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { SELBSTTEST_TEXT } from "@/components/blog/bestenlisteBase44";
+import { SELBSTTEST_TEXT, selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 const DEPOT_AUFRUF_ZIEL = "/vergleich/depot";
 const TOP3_ZIEL = "/vorlagen/broker-vergleich";
@@ -93,27 +93,20 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     // Durchgang 2 (R2): Foto, daneben Name und Datum (am Handy nebeneinander, ab md gestapelt)
     expect([...autor.children].map((k) => k.tagName)).toEqual(["IMG", "DIV"]);
     expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 26\.11\.2026.*Aktualisiert 04\.12\.2026/);
-    // D4: Podest, Platz 1 aus den Daten (S Broker) in der Mitte, Platz 2 links, Platz 3 rechts; kein Band, kein „vs“
-    const bild = kopf.querySelector('[data-vorlage="titelbild-startseiten"]')!;
-    expect([...bild.querySelectorAll("img[alt='']")].map((i) => i.getAttribute("src"))).toEqual([
-      "/blog/versus/scalable-capital-startseite.jpg",
-      "/blog/versus/s-broker-startseite.jpg",
-      "/blog/versus/trade-republic-startseite.jpg",
-    ]);
+    // SEO104 (Elias SEO103-04/-05/-10): die drei Anbieter als EIN Querformat-Bild aus einer Datei, S Broker (Nr. 1) in der Mitte, Scalable links, Trade Republic rechts; kein Band, kein „vs“
+    const bild = kopf.querySelector('[data-vorlage="titelbild-foto"]')!;
+    expect(bild.getAttribute("src")).toBe("/bilder/blog/scalable-capital-vs-trade-republic/titelbild.jpg");
+    expect(kopf.querySelector('[data-vorlage="titelbild-startseiten"]')).toBeNull();
+    expect(bild.getAttribute("width")).toBe("1434");
+    expect(bild.getAttribute("height")).toBe("858");
+    expect(bild.closest('[data-vorlage="titelbild-rahmen"]')!.className).toContain("px-5");
+    expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe("https://finanzmuslim.com/bilder/blog/scalable-capital-vs-trade-republic/titelbild.jpg");
+    // Die Plätze im Bild (gebaut am 04.12.2026: S Broker Nr. 1, Scalable Nr. 6, Trade Republic Nr. 11) stimmen mit dem Depot-Vergleich überein; Platz 1 steht in der Mitte
     expect(TITELBILD_PODEST.map((b) => b.name)).toEqual(["S Broker", "Scalable Capital", "Trade Republic"]);
     expect(TITELBILD_PODEST[0].name).toBe(topDrei()[0].anbieter.name);
-    expect([...bild.querySelectorAll("[data-platz]")].map((k) => k.getAttribute("data-platz"))).toEqual(["2", "1", "3"]);
-    // VG24-08: über jeder Kachel der Platz im Depot-Vergleich aus depotReihe, nicht nur „Nr. 1“
     const rang = (id: string) => depotReihe.findIndex((a) => a.id === id) + 1;
-    expect(bild.querySelector('[data-vorlage="nr-eins"]')!.textContent).toBe(`Nr. ${rang("s-broker-direkt-depot")}`);
-    expect([...bild.querySelectorAll('[data-vorlage="nr-platz"]')].map((x) => x.textContent)).toEqual([
-      `Nr. ${rang("scalable-capital-free-broker")}`,
-      `Nr. ${rang("trade-republic-depot")}`,
-    ]);
-    expect(bild.querySelector('[data-vorlage="nr-eins"]')!.textContent).toBe("Nr. 1");
-    expect(bild.textContent).not.toMatch(/vs/);
-    // der weiße Balken oben am S-Broker-Foto ist abgeschnitten (nur zugeschnitten)
-    expect(TITELBILD_PODEST[0].oben).toBeGreaterThanOrEqual(0.12);
+    expect([rang("s-broker-direkt-depot"), rang("scalable-capital-free-broker"), rang("trade-republic-depot")]).toEqual([1, 6, 11]);
+    expect(bild.getAttribute("alt")).toContain("S Broker (Nr. 1), Scalable Capital (Nr. 6) und Trade Republic (Nr. 11)");
     expect(c.querySelector('[data-vorlage="muslim-bezug"]')).toBeNull();
     // R1: nichts mehr von der zite-Fassung
     expect(c.querySelector('[data-vorlage="zite-kopf"], [data-vorlage="zite-handy-pille"], [data-vorlage="zite-textkarte"], [data-vorlage="zite-inhalt"]')).toBeNull();
@@ -288,13 +281,13 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
     expect(c.querySelector('[data-vorlage="aufruf-block"][data-form="top3-zwei"]')).toBeNull();
     // VG24-08: vorn die Top 3 aus dem Depot-Vergleich, Logos in dessen Reihenfolge
-    expect(bloecke[0].textContent).toContain(`Die besten 3 Halal Depots aus ${depotAnzahl}`);
-    expect(bloecke[0].querySelector(`a[href="${TOP3_ZIEL}"]`)!.textContent).toBe("Zeig mir den Vergleich");
+    expect(bloecke[0].textContent).toContain("Meine Halal-Top 3 aus den Depots");
+    expect(bloecke[0].querySelector(`a[href="${TOP3_ZIEL}"]`)!.textContent).toBe("Zu meiner Top 3");
     expect([...bloecke[0].querySelectorAll("ol li [title]")].map((l) => l.getAttribute("title"))).toEqual(topDrei().map((t) => t.anbieter.name));
     bloecke.shift();
     // N7: der Titel des Match-Aufrufs ist nicht gleich einer Überschrift der Seite
-    expect(bloecke[0].textContent).toContain(`Noch unsicher, welches der ${depotAnzahl} Depots passt?`);
-    expect([...c.querySelectorAll("h2, h3")].map((h) => h.textContent)).not.toContain(`Noch unsicher, welches der ${depotAnzahl} Depots passt?`);
+    expect(bloecke[0].textContent).toContain(selbsttestTitel("depot", depotAnzahl));
+    expect([...c.querySelectorAll("h2, h3")].map((h) => h.textContent)).not.toContain(selbsttestTitel("depot", depotAnzahl));
     // „match“ ist der Selbsttest: goldene Pille mit Text und Unterzeile
     const test = bloecke[0].querySelector(`a[href="${MATCH_ZIEL}"]`)!;
     expect(test.textContent).toBe(SELBSTTEST_TEXT);

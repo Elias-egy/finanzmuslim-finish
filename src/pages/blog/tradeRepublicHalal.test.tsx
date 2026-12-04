@@ -39,9 +39,12 @@ describe("/blog/trade-republic-halal", () => {
     expect(TITEL).toBe("Ist Trade Republic halal? Erfahrungen 2026 mit Zinsen, Kosten und Halal ETFs");
     expect(TITLE_TAG.startsWith("Ist Trade Republic halal?")).toBe(true);
     pruefeKopf(c, TITEL, TITLE_TAG, META);
-    const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-startseite"] img')!;
-    expect(bild.getAttribute("src")).toBe("/blog/versus/trade-republic-startseite.jpg");
+    // SEO104: das Erfahrungsbild, EIN Querformat-Bild aus einer Datei (Elias SEO103-04), Teilen-Bild dasselbe
+    const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-foto"]')!;
+    expect(bild.getAttribute("src")).toBe("/bilder/blog/trade-republic-halal/titelbild.jpg");
     expect(bild.getAttribute("alt")).toMatch(/Trade Republic/);
+    expect(c.querySelectorAll('[data-vorlage="beitragskopf"] img').length).toBe(2); // Titelbild und Foto von Elias
+    expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe("https://finanzmuslim.com/bilder/blog/trade-republic-halal/titelbild.jpg");
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen, Zahlen aus dem Depot-Vergleich", () => {
@@ -75,8 +78,9 @@ describe("/blog/trade-republic-halal", () => {
     pruefeAufrufe(c);
     pruefeBilderUndLinks(c);
     pruefeText(c);
-    // Aufruf 1 nennt den Platz von Trade Republic
-    expect(c.querySelector('[data-vorlage="aufruf-block"]')!.textContent).toContain(`Trade Republic steht bei uns auf Platz ${TR_PLATZ}.`);
+    // Elias SEO103-05: Top 3 ohne Zeile; der Platz von Trade Republic steht im Text
+    expect(c.querySelector('[data-vorlage="aufruf-block"]')!.textContent).not.toContain("steht bei uns auf Platz");
+    expect(c.querySelector('[data-vorlage="beitragstext"]')!.textContent).toContain(`liegt Trade Republic auf Platz ${TR_PLATZ} von`);
     for (const href of ["/blog/halal-etf", "/blog/trade-republic-alternative", "/vergleich/depot"]) expect(c.querySelector(`a[href="${href}"]`), href).not.toBeNull();
   });
 });

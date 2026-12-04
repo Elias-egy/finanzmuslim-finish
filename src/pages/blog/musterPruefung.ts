@@ -2,11 +2,21 @@ import { expect } from "vitest";
 import { TOP3_ZIEL } from "@/components/blog/bausteine2";
 import { depotAnzahl } from "@/data/depotRatgeber";
 import { topDrei } from "@/components/blog/bausteine2";
+import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 
 /**
  * Gemeinsame Prüfungen der Muster SEO103 Nacht (Guide D7, Erfahrung C5) nach ENDSYSTEM.md Abschnitt 6. Nur für die Tests dieser zwei Beiträge.
  */
 export const nbsp = (s: string | null) => (s ?? "").replace(/\u00a0/g, " ");
+/**
+ * Text eines Elements ohne die Selbsttest-Karte: Die Karte zeigt den echten Test mit seinen eigenen Wörtern („Hat 35 Depots und 54 Konten getestet“, halalFinanzCheckKern.ts),
+ * das ist kein Satz des Beitrags; Wörterverbote (zum Beispiel „getestet“, ENDSYSTEM F1) gelten für den Text des Beitrags.
+ */
+export const ohneKarte = (el: Element): string => {
+  const kopie = el.cloneNode(true) as Element;
+  kopie.querySelectorAll('[data-vorlage="aufruf-block"][data-form="match"]').forEach((k) => k.remove());
+  return nbsp(kopie.textContent);
+};
 const folgt = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 
 export const pruefeKopf = (c: HTMLElement, titel: string, titleTag: string, meta: string) => {
@@ -40,9 +50,10 @@ export const pruefeAufrufe = (c: HTMLElement) => {
   const text = c.querySelector('[data-vorlage="beitragstext"]')!;
   const bloecke = [...text.querySelectorAll('[data-vorlage="aufruf-block"]')];
   expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
-  expect(nbsp(bloecke[0].textContent)).toContain(`Die besten 3 Halal Depots aus ${depotAnzahl}`);
+  expect(nbsp(bloecke[0].textContent)).toContain(`Meine Top 3 Halal-Depots aus ${depotAnzahl}`);
+  expect(bloecke[0].querySelectorAll("p").length, "Top 3 ohne Zeile (Elias SEO103-05)").toBe(1);
   expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL);
-  expect(nbsp(bloecke[1].textContent)).toContain(`Noch unsicher, welches der ${depotAnzahl} Depots passt?`);
+  expect(nbsp(bloecke[1].textContent)).toContain(selbsttestTitel("depot", depotAnzahl));
   expect(bloecke[1].querySelector("a")!.getAttribute("href")).toBe("/check?art=depot");
   const nr1 = topDrei()[0];
   expect(nbsp(bloecke[2].textContent)).toContain(`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${nr1.anbieter.name}`);

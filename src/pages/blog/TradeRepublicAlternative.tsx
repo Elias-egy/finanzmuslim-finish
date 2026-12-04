@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, TitelbildStartseiten, brotkrumenSchema, faqSchema, topDrei, type Frage, type StartseitenBild } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -15,16 +15,18 @@ import {
   Base44SatzAufruf,
   Base44Schluss,
   Base44Seite,
-  Base44Titelbild,
+  Base44TitelbildFoto,
   PartnerHinweis,
   SELBSTTEST_TEXT,
   type EintragFoto,
   type InhaltEintrag,
+  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
 import { kostenKurz } from "@/data/kostenKurz";
 import { kreditSache, zinsHinweis } from "@/data/zinsHinweise";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
+import { TITELBILD } from "@/data/titelbilder";
 import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, depotOhneZinsen, depotReihe, tradeRepublic, tradeRepublicText } from "@/data/depotRatgeber";
 import { fotoDa } from "@/lib/blogFotos";
 import { FLATEX_RISIKO, flatexWertHinweis, istFlatexDepot, istFlatexLink } from "@/data/flatexHinweise";
@@ -233,19 +235,6 @@ const FOTOS: Record<string, EintragFoto | null> = {
     "Startseite von Scalable Capital: Logo und Menü oben, groß die Überschrift „Der neue Ruhestandard“ und der Knopf „Konto eröffnen“",
   ),
 };
-/**
- * Titelbild (SEO103 Nacht Schritt 2, Bildart B1, wie bei den Versus-Beiträgen): die drei vordersten Depots der Liste nebeneinander als Startseiten-Screenshots, darüber ihr echter Platz im
- * Depot-Vergleich, Platz 1 in der Mitte. Es erscheint, sobald alle drei Fotos unter public/blog liegen; bis dahin bleibt das bisherige Logo-Titelbild. Stand: Smartbroker+ und flatex
- * fehlen noch (Lücke, nicht der nächste Platz). Der Zuschnitt von S Broker ist der aus den Versus-Beiträgen (weißer Balken oben und Zipfel unten fallen weg).
- */
-const PODEST_LAGE: Record<string, { ausschnitt: string; oben?: number; unten?: number }> = {
-  "s-broker-direkt-depot": { ausschnitt: "64%", oben: 0.125, unten: 0.09 },
-};
-const PODEST_BILDER: StartseitenBild[] | null = (() => {
-  const drei = DEPOTS.slice(0, 3);
-  if (drei.length < 3 || drei.some((a) => !FOTOS[a.id])) return null;
-  return drei.map((a) => ({ src: FOTOS[a.id]!.src, name: a.name, domain: a.domain, platz: platzIm(a), ...(PODEST_LAGE[a.id] ?? { ausschnitt: "50%" }) }));
-})();
 const FOTO_TR = foto(
   "/blog/versus/trade-republic-startseite.jpg",
   "Startseite von Trade Republic: Logo oben links, ein Mann mit Zeitschrift vor einem Weihnachtsbaum und der Satz „Was bietet deine Bank?“",
@@ -433,7 +422,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de-DE",
-      image: `${SITE}/og/blog--trade-republic-alternative.jpg`,
+      image: `${SITE}${TITELBILD.alternativeTradeRepublic.src}`,
     },
     {
       "@type": "ItemList",
@@ -496,21 +485,15 @@ const TradeRepublicAlternative = () => {
   const zweite = nachEtf[1];
   return (
     <main className="bg-background">
-      <Seo title={TITLE_TAG} description={META} path={PFAD} jsonLd={graph()} />
+      <Seo title={TITLE_TAG} description={META} path={PFAD} image={`${SITE}${TITELBILD.alternativeTradeRepublic.src}`} jsonLd={graph()} />
       <Base44Seite
         kopf={
           <Base44Kopf
             titel={TITEL}
             bild={
-              PODEST_BILDER ? (
-                <TitelbildStartseiten
-                  bilder={PODEST_BILDER}
-                  alt={`Die Startseiten von ${PODEST_BILDER.map((b) => b.name).join(", ")} als Podest, ${PODEST_BILDER[0].name} auf Platz 1`}
-                />
-              ) : (
-                // Bildart B3 (ENDSYSTEM 3, Elias VG24-09: „Ja, dann mach einfach immer dieses Finanzmuslim, dieses F-Bild“) statt der verbotenen Zahl, bis die Startseiten-Fotos da sind.
-                <Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />
-              )
+              // SEO104 (Elias SEO103-04/-05/-06/-10): Alternativen = der Anbieter groß, darunter „Alternativen“ und eine Reihe Logos (die vordersten Depots der Liste: S Broker, Smartbroker+,
+              // flatex, Traders Place), EIN Querformat-Bild, leichtes Muster, keine KI-Punkte. Logos aus DEPOTS (Daten des Beitrags), gebaut am 05.12.2026 mit titelbilder_v5.py.
+              <Base44TitelbildFoto {...TITELBILD.alternativeTradeRepublic} />
             }
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}
@@ -547,7 +530,7 @@ const TradeRepublicAlternative = () => {
         </Fliesstext>
 
         {/* Block 1 (VG24-08): die Top 3 des Depot-Vergleichs direkt vor dem ersten Abschnitt. Gleiches Thema wie die Seite, darum passt es vorn (anders als beim Halal ETF). */}
-        <Base44Aufruf erster form="top3" titel={`Die besten 3 Depots für Muslime aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" ziel={DEPOT} stelle="text-frueh" />
+        <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={DEPOT} stelle="text-frueh" />
 
         <section>
           <H2 id={H.warum.id}>{H.warum.text}</H2>
@@ -624,7 +607,7 @@ const TradeRepublicAlternative = () => {
         </section>
 
         {/* Block 2 (VG24-08): unter dem Überblick mit Tabelle der Selbsttest, gleiche Stelle in allen Beiträgen. */}
-        <Base44Aufruf form="match" titel={`Noch unsicher, welches der ${depotAnzahl} Depots passt?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
+        <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
         <section>
           <H2 id={H.liste.id}>{H.liste.text}</H2>

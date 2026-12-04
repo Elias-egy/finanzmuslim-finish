@@ -864,7 +864,9 @@ html[data-druck] .gruen-lauf { animation: none; }
 }
 /* VG24-02 (Elias: „Warum ist dies, was suchst du gerade, dick auf einmal? Das haben wir nie gesagt“): Im Selbsttest (/check, Wurzel .hc)
    trägt jede Überschrift wieder ihr eigenes Gewicht aus src/styles/halalFinanzCheck.css wie auf main. */
-:is(h1, h2, h3):not([class~="font-normal"]):not(.hc *) {
+/* SEO104 kopf (Elias SEO103-09, Titel „sieht sehr schwer zu lesen aus“): der Beitragstitel (h1[data-titel]) trägt wie bei Base44 Gewicht 600 statt 700
+   (gemessen auf base44.com: Dazzed 600, Laufweite -0.02em); Gewicht und Laufweite setzt `Base44Kopf` selbst. */
+:is(h1, h2, h3):not([class~="font-normal"]):not(.hc *):not([data-titel]) {
   font-weight: 700 !important;
 }
 

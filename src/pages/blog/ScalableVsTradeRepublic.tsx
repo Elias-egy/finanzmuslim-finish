@@ -8,7 +8,6 @@ import {
   H3,
   MATCH_ZIEL,
   RuhigeTabelle,
-  TitelbildStartseiten,
   brotkrumenSchema,
   faqSchema,
   topDrei,
@@ -23,11 +22,14 @@ import {
   Base44Link,
   Base44Schluss,
   Base44Seite,
+  Base44TitelbildFoto,
   PartnerHinweis,
   SELBSTTEST_TEXT,
   type InhaltEintrag,
+  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
+import { TITELBILD } from "@/data/titelbilder";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { kostenKurz } from "@/data/kostenKurz";
 import { zinsHinweis } from "@/data/zinsHinweise";
@@ -409,7 +411,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de-DE",
-      image: `${SITE}/og/blog--scalable-capital-vs-trade-republic.jpg`,
+      image: `${SITE}${TITELBILD.dreierScalable.src}`,
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "", titel: H1_TITEL, url: URL_VOLL }),
@@ -443,9 +445,9 @@ const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /**
- * Titelbild als Podest (D4, Elias SEO100-09: „das mit den Podest, wo S Broker auf eins war“): die drei Startseiten in der Reihenfolge der Plätze im
- * Depot-Vergleich (platz()), Platz 1 steht in der Mitte. Beim S-Broker-Foto fällt der weiße Balken oben weg (nur zugeschnitten, das Foto bleibt
- * unverändert), dazu der weiße Zipfel unten.
+ * Plätze der drei Anbieter im Titelbild (D4, Elias SEO100-09: „das mit den Podest, wo S Broker auf eins war“): in der Reihenfolge der Plätze im Depot-Vergleich (platz()), Platz 1 in der Mitte.
+ * Seit SEO104 steht das Titelbild als EIN Bild in einer Datei (TITELBILD.dreierScalable, Elias SEO103-04); diese Liste hält die Plätze fest, die im Bild stehen (Nr. 1, 6, 11), und der Test
+ * prüft sie gegen die Daten. Ändert sich ein Platz im Vergleich, muss das Bild neu gebaut werden (titelbilder_v5.py, PLATZ).
  */
 const PODEST_FOTO = {
   [sc.id]: { src: STARTSEITE.sc.src, name: sc.name, domain: sc.domain, ausschnitt: "54%", platz: platz(sc) },
@@ -547,16 +549,15 @@ const foto = (k: keyof typeof STARTSEITE) => ({ src: STARTSEITE[k].src, alt: STA
 
 const ScalableVsTradeRepublic = () => (
   <main className="bg-background">
-    <Seo title={TITLE_TAG} description={META} path={PFAD} jsonLd={graph()} />
+    <Seo title={TITLE_TAG} description={META} path={PFAD} image={`${SITE}${TITELBILD.dreierScalable.src}`} jsonLd={graph()} />
     <Base44Seite
       kopf={
         <Base44Kopf
           titel={H1_TITEL}
           bild={
-            <TitelbildStartseiten
-              bilder={TITELBILD_PODEST}
-              alt={`Die Startseiten von ${TITELBILD_PODEST.map((b) => b.name).join(", ")} als Podest, ${TITELBILD_PODEST[0].name} auf Platz 1`}
-            />
+            // SEO104 (Elias SEO103-04: „der Dreiervergleich … als ein Bild“, SEO103-05: S Broker in die Mitte, Scalable links; SEO103-10: Gesichter kleiner, Kinn sichtbar): EIN Bild aus einer Datei.
+            // Die Plätze im Bild (Nr. 1, 6, 11) stammen aus dem Depot-Vergleich vom 04.12.2026; der Test prüft sie gegen die Daten.
+            <Base44TitelbildFoto {...TITELBILD.dreierScalable} />
           }
           veroeffentlicht={VEROEFFENTLICHT}
           aktualisiert={AKTUALISIERT}
@@ -578,7 +579,7 @@ const ScalableVsTradeRepublic = () => (
       </Fliesstext>
 
       {/* Block 1 (VG24-08: „Dann kommt der erste Call to Action. For Scalable versus Trade Republic auf einen Blick. Davor kommt der erste“): die Top 3 aus dem Depot-Vergleich. */}
-      <Base44Aufruf erster form="top3" titel={`Die besten 3 Halal Depots aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" stelle="text-vorn" />
+      <Base44Aufruf erster form="top3" titel="Meine Halal-Top 3 aus den Depots" knopfText="Zu meiner Top 3" stelle="text-vorn" />
 
       <section>
         <H2 id="ueberblick">{NAMEN} auf einen Blick</H2>
@@ -635,7 +636,7 @@ const ScalableVsTradeRepublic = () => (
       </section>
 
       {/* Block 2 (VG24-08: „Welches ist unsicher? Das ist gut“): unter dem Überblick der Selbsttest wie im Release. */}
-      <Base44Aufruf form="match" titel={`Noch unsicher, welches der ${depotAnzahl} Depots passt?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
+      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id="die-drei">Die drei im Überblick</H2>

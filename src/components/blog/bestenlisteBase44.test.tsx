@@ -2,7 +2,8 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { topDrei } from "@/components/blog/bausteine2";
-import { Base44Aufruf, Base44AufrufRechts, Base44Eintrag, Base44Foto, Base44Inhalt, Base44Kopf, Base44Link, Base44Liste, Base44SatzAufruf, Base44Schluss, Base44Seite, Base44Titelbild, Base44TitelbildLogos, DEPOT_AUFRUF_ZIEL, PartnerHinweis, SELBSTTEST_TEXT } from "./bestenlisteBase44";
+import { DEPOTS_GETESTET, FRAGEN, KONTEN_GETESTET, naechsteFrage } from "@/data/halalFinanzCheckKern";
+import { Base44Aufruf, Base44AufrufRechts, Base44Eintrag, Base44Foto, Base44Inhalt, Base44Kopf, Base44Link, Base44Liste, Base44SatzAufruf, Base44Schluss, Base44Seite, Base44Titelbild, Base44TitelbildLogos, DEPOT_AUFRUF_ZIEL, FLAECHE_JE_FORM, PartnerHinweis, SELBSTTEST_TEXT, selbsttestTitel } from "./bestenlisteBase44";
 
 // Prüfliste Bestenliste nach Base44 (SEO100, ~/.claude/handoffs/seo100-setup/pruefliste-bestenliste-base44.md), Bausteine in bestenlisteBase44.tsx.
 const zeige = (ui: JSX.Element) => render(<MemoryRouter initialEntries={["/blog/x"]}>{ui}</MemoryRouter>).container;
@@ -65,30 +66,76 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
   it("Kopf: lange Titel (über 75 Zeichen) nur über die Größe kleiner, kurze bleiben 28/36; der Wortlaut bleibt; Titelbild endet am Handy bei Fensterhöhe minus 72 px", () => {
     const kurz = zeige(<Base44Kopf titel="Ein kurzer Titel" bild={<div />} veroeffentlicht={datum} aktualisiert={datum} url="https://finanzmuslim.com/blog/x" />);
     expect(kurz.querySelector("h1")!.className).toContain("text-[28px]");
+    expect(kurz.querySelector("h1")!.className).toContain("tracking-[-0.02em]");
     cleanup();
     const lang = "Scalable Capital vs Trade Republic vs S Broker: Welches Depot ist das beste für Muslime in 2026?";
     const c = zeige(<Base44Kopf titel={lang} bild={<div />} veroeffentlicht={datum} aktualisiert={datum} url="https://finanzmuslim.com/blog/x" />);
     expect(c.querySelector("h1")!.textContent).toBe(lang);
-    expect(c.querySelector("h1")!.className).toContain("text-[24px]");
-    expect(c.querySelector("h1")!.className).toContain("leading-[31px]");
+    expect(c.querySelector("h1")!.className).toContain("text-[23px]");
+    expect(c.querySelector("h1")!.className).toContain("leading-[30px]");
+    // SEO104 kopf: Laufweite wie Base44 (kurz -0.02em, lang -0.03em), nicht mehr -0.045em
+    expect(c.querySelector("h1")!.className).toContain("tracking-[-0.03em]");
+    expect(c.querySelector("h1")!.className).not.toContain("tracking-[-0.045em]");
     expect(c.querySelector("h1")!.className).not.toContain("text-[28px]");
     // SEO103-04: am Handy keine Mindesthöhe mehr (das Loch über dem Titel ist zu)
     expect(c.querySelector('[data-vorlage="beitragskopf"]')!.className).not.toContain("min-h-[calc(100svh-164px)]");
   });
 
-  it("Aufruf „erster“ (R1.40): gelbe Fläche, dunkle Schrift, blauer Knopf; ohne „erster“ bleibt der Block blau mit gelbem Knopf", () => {
-    for (const form of ["top3", "match"] as const) {
-      const erster = zeige(<Base44Aufruf erster form={form} titel="T" knopfText="Los" ziel="/x" />).querySelector('[data-vorlage="aufruf-block"]')!;
-      expect(erster.getAttribute("data-erster")).toBe("ja");
-      expect(erster.className).toContain("text-[hsl(var(--spark-foreground))]");
-      expect(erster.querySelector("a")!.className).toContain("bg-primary");
-      expect(erster.querySelector("a")!.className).not.toContain("bg-spark");
+  it("Pfad wie Base44 (SEO104 kopf): Liste mit Umbruch, der volle Titel als letzter Punkt, nie gekürzt", () => {
+    const lang = "Scalable Capital vs Trade Republic vs S Broker: Welches Depot ist das beste für Muslime in 2026?";
+    const c = zeige(<Base44Kopf titel={lang} bild={<div />} veroeffentlicht={datum} aktualisiert={datum} url="https://finanzmuslim.com/blog/x" rubrik="Depot" />);
+    const ol = c.querySelector('nav[aria-label="Brotkrumen"] ol')!;
+    expect(ol.className).toContain("flex-wrap");
+    expect([...ol.children].map((li) => li.tagName)).toEqual(["LI", "LI", "LI"]);
+    expect(ol.lastElementChild!.getAttribute("aria-current")).toBe("page");
+    expect(ol.lastElementChild!.textContent).toBe(lang);
+    expect(ol.innerHTML).not.toMatch(/truncate|text-ellipsis|line-clamp|…/);
+  });
+
+  it("Fläche je Rolle (R1.40, R1.49, Elias SEO103-04/09): Top 3 gelb mit blauem Knopf, Selbsttest blau mit gelbem Knopf, Platz 1 grau mit gelbem Knopf; `erster` ist nur die Marke", () => {
+    expect(FLAECHE_JE_FORM).toEqual({ top3: "gelb", match: "blau", eins: "grau" });
+    const nr1 = { id: "s-broker", name: "S Broker", domain: "sbroker.de" };
+    const erwartet = {
+      top3: { flaeche: "gelb", schrift: "text-[hsl(var(--spark-foreground))]", knopf: /bg-primary/ },
+      match: { flaeche: "blau", schrift: "text-white", knopf: /bg-spark/ },
+      eins: { flaeche: "grau", schrift: "text-[hsl(var(--spark-foreground))]", knopf: /bg-\[hsl\(var\(--spark\)\)\]/ },
+    } as const;
+    for (const form of ["top3", "match", "eins"] as const) {
+      const block = zeige(<Base44Aufruf erster form={form} titel="T" knopfText="Los" ziel="/x" logos={[nr1]} />).querySelector('[data-vorlage="aufruf-block"]')!;
+      expect(block.getAttribute("data-flaeche"), form).toBe(erwartet[form].flaeche);
+      expect(block.getAttribute("data-erster"), form).toBe("ja");
+      expect(block.className, form).toContain(erwartet[form].schrift);
+      expect(block.querySelector("a")!.className, form).toMatch(erwartet[form].knopf);
       cleanup();
-      const zweiter = zeige(<Base44Aufruf form={form} titel="T" knopfText="Los" ziel="/x" />).querySelector('[data-vorlage="aufruf-block"]')!;
-      expect(zweiter.getAttribute("data-erster")).toBeNull();
-      expect(zweiter.querySelector("a")!.className).toMatch(/bg-spark|bg-\[hsl\(var\(--spark\)\)\]/);
+      const ohne = zeige(<Base44Aufruf form={form} titel="T" knopfText="Los" ziel="/x" logos={[nr1]} />).querySelector('[data-vorlage="aufruf-block"]')!;
+      expect(ohne.getAttribute("data-erster"), form).toBeNull();
+      expect(ohne.getAttribute("data-flaeche"), form).toBe(erwartet[form].flaeche);
       cleanup();
     }
+    // eigene Fläche: Beige mit gelbem Knopf, dunkle Schrift, Kachel mit feinem Rand; Gelb bekommt immer den blauen Knopf
+    const beige = zeige(<Base44Aufruf form="top3" flaeche="beige" titel="T" knopfText="Los" ziel="/x" />).querySelector('[data-vorlage="aufruf-block"]')! as HTMLElement;
+    expect(beige.getAttribute("data-flaeche")).toBe("beige");
+    expect(beige.style.backgroundColor).toBe("rgb(221, 216, 210)");
+    expect(beige.querySelector("a")!.className).toContain("bg-[hsl(var(--spark))]");
+    expect(beige.querySelector("ol > li")!.className).toContain("border-[#e6e8ee]");
+    cleanup();
+    const grau = zeige(<Base44Aufruf form="eins" titel="T" knopfText="Los" ziel="/x" logos={[nr1]} />).querySelector('[data-vorlage="aufruf-block"]')! as HTMLElement;
+    expect(grau.style.backgroundColor).toBe("rgb(238, 236, 235)");
+  });
+
+  it("Karte rechts: blau (Elias SEO104-00 „passt“), Beige als Ausweichfarbe mit dunkler Schrift", () => {
+    const blau = zeige(<Base44AufrufRechts titel="T" knopfText="Los" ziel="/x" />).querySelector('[data-vorlage="aufruf-rechts"]')!;
+    expect(blau.getAttribute("data-flaeche")).toBe("blau");
+    expect(blau.className).toContain("text-white");
+    cleanup();
+    const beige = zeige(<Base44AufrufRechts flaeche="beige" titel="T" knopfText="Los" ziel="/x" />).querySelector('[data-vorlage="aufruf-rechts"]')!;
+    expect(beige.getAttribute("data-flaeche")).toBe("beige");
+    expect(beige.className).toContain("text-[hsl(var(--spark-foreground))]");
+  });
+
+  it("Selbsttest-Titel (SEO103-09): Depot „Günstig starten? Welches der n Depots passt zu dir?“, Konto „Welches der n Konten passt zu dir?“", () => {
+    expect(selbsttestTitel("depot", 70)).toBe("Günstig starten? Welches der 70 Depots passt zu dir?");
+    expect(selbsttestTitel("konto", 57)).toBe("Welches der 57 Konten passt zu dir?");
   });
 
   it("Titelbild-Rahmen (R1.17): Base44Titelbild und Base44TitelbildLogos tragen am Handy 20 px Rand in der Hintergrundfarbe", () => {
@@ -163,12 +210,11 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(c.querySelector("img")).toBeNull();
   });
 
-  it("R6: zwei Formen im Text, beide blau mit Körnung, ohne Etikett „Werbung“, mit großem Knopf, keine weiße Karte mit dunklem Rand", () => {
+  it("R6: Top 3 und Selbsttest im Text, ohne Etikett „Werbung“, mit großem Knopf, keine weiße Karte mit dunklem Rand", () => {
     for (const form of ["top3", "match"] as const) {
       const c = zeige(<Base44Aufruf form={form} titel="Titel" satz="Ein Satz." knopfText="Los" ziel="/x" />);
       const block = c.querySelector('[data-vorlage="aufruf-block"]')!;
       expect(block.getAttribute("data-form")).toBe(form);
-      expect(block.className).toContain("text-white");
       expect(block.className).not.toContain("border-2");
       expect(block.textContent).not.toMatch(/Werbung/);
       const knopf = block.querySelector("a")!;
@@ -179,7 +225,7 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     }
   });
 
-  it("Aufruf „top3“: drei Logos aus topDrei(), gelber Knopf, Standardziel das Top-3-Freebie (D1, D2, R1.43)", () => {
+  it("Aufruf „top3“: drei Logos aus topDrei(), blauer Knopf auf gelber Fläche, Standardziel das Top-3-Freebie (D1, D2, R1.43)", () => {
     const c = zeige(<Base44Aufruf titel="Die Top 3 Depots für Muslime aus 70" knopfText="Zeig mir die Top 3" />);
     const block = c.querySelector('[data-vorlage="aufruf-block"]')!;
     expect(block.querySelectorAll("ol > li").length).toBe(3);
@@ -189,7 +235,7 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     // D1: das erste Logo ist die Nummer 1 des Depot-Vergleichs, nie von Hand
     const titel = [...block.querySelectorAll("ol > li [title]")].map((l) => l.getAttribute("title"));
     expect(titel).toEqual(topDrei().map((t) => t.anbieter.name));
-    expect(knopf.className).toContain("bg-[hsl(var(--spark))]");
+    expect(knopf.className).toContain("bg-primary");
     expect(knopf.className).toContain("text-[18px]");
     expect(knopf.className).toContain("w-full");
   });
@@ -432,24 +478,42 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(test.className).toMatch(/font-bold/);
   });
 
-  // Runde 5 (Elias SEO102-11: „Finde dein Match, vielleicht eher so … Selbsttest starten. In Gelb“): „match“ ist der Selbsttest wie im Release.
-  it("Aufruf „match“: Selbsttest, goldene Pille mit Text „Selbsttest starten“ und Unterzeile, keine weiße Rundknopf-Form, kein gelbes Quadrat", () => {
+  // SEO103-03 bis -05 (Elias: „der ein bisschen mehr so wie der Test aussieht … Hast du schon ein Depot? Ja, nein?“): „match“ ist der Selbsttest als Karte im Look des Tests.
+  it("Aufruf „match“: Depot-Karte mit der ersten Frage des Tests wortgleich aus den Daten, goldene Pille „Selbsttest starten“, keine Zusatzzeile, kein Satz", () => {
     expect(SELBSTTEST_TEXT).toBe("Selbsttest starten");
-    const c = zeige(<Base44Aufruf form="match" titel="Noch unsicher?" knopfText={SELBSTTEST_TEXT} ziel="/check" />);
+    const c = zeige(<Base44Aufruf form="match" titel="Günstig starten?" satz="Mein Satz." knopfText={SELBSTTEST_TEXT} ziel="/check?art=depot" />);
     const block = c.querySelector('[data-vorlage="aufruf-block"]')!;
     expect(block.getAttribute("data-form")).toBe("match");
+    expect(block.getAttribute("data-art")).toBe("depot");
     const a = block.querySelector("a")!;
-    expect(a.getAttribute("href")).toBe("/check");
+    expect(a.getAttribute("href")).toBe("/check?art=depot");
+    expect(a.getAttribute("data-aufruf-fassung")).toBe("m2");
     expect(a.textContent).toBe(SELBSTTEST_TEXT);
     for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(a.className).toContain(k);
     expect(a.className).not.toMatch(/bg-white|rounded-\[10px\]/);
-    expect(block.textContent).not.toContain("60 Sekunden");
-    expect(block.textContent).not.toMatch(/Finde dein Match|Werbung/);
-    cleanup();
-    // mit eigenem Satz steht dieser da, sonst keine Zeile (R1.54)
-    const mitSatz = zeige(<Base44Aufruf form="match" titel="T" satz="Mein Satz." knopfText={SELBSTTEST_TEXT} ziel="/check" />).querySelector('[data-vorlage="aufruf-block"]')!;
-    expect(mitSatz.textContent).toContain("Mein Satz.");
-    expect(mitSatz.textContent).not.toContain("60 Sekunden");
+    // die Karte zeigt die erste Frage des Depot-Tests und ihre Antworten, nichts, was der Test nicht fragt
+    expect(naechsteFrage({ art: "depot" })).toBe("hatDepot");
+    expect(block.textContent).toContain(FRAGEN.hatDepot.warum);
+    expect(block.textContent).toContain(FRAGEN.hatDepot.titel);
+    for (const o of FRAGEN.hatDepot.optionen) expect(block.textContent).toContain(o.titel);
+    expect(block.textContent).toContain(`Hat ${DEPOTS_GETESTET} Depots und ${KONTEN_GETESTET} Konten getestet`);
+    expect(block.textContent).not.toContain("Mein Satz.");
+    expect(block.textContent).not.toMatch(/60 Sekunden|Finde dein Match|Werbung/);
+    // keine Zahl im Aufruf außer denen aus den Daten
+    expect(block.textContent!.replace(/\d+ Depots und \d+ Konten/, "")).not.toMatch(/\d/);
+  });
+
+  it("Aufruf „match“ als Konto-Karte: die Frage „Bei welcher Bank bist du heute?“ aus den Daten, Suchzeile „Bank suchen“, vier Banken voll und zwei angeschnitten, ohne Kopf mit Foto", () => {
+    const c = zeige(<Base44Aufruf form="match" art="konto" titel="Welches der 57 Konten passt zu dir?" knopfText={SELBSTTEST_TEXT} ziel="/check?art=konto" />);
+    const block = c.querySelector('[data-vorlage="aufruf-block"]')!;
+    expect(block.getAttribute("data-art")).toBe("konto");
+    expect(naechsteFrage({ art: "konto", zahlung: "karte" })).toBe("bank");
+    expect(block.textContent).toContain(FRAGEN.bank.titel);
+    expect(block.textContent).toContain("Bank suchen");
+    expect(block.textContent).not.toContain("Hat 35 Depots");
+    expect([...block.querySelectorAll("ul li [title]")].map((l) => l.getAttribute("title"))).toEqual(["Deutsche Bank", "Commerzbank", "ING", "Postbank", "DKB", "N26"]);
+    expect(block.querySelector("a")!.textContent).toBe(SELBSTTEST_TEXT);
+    expect(block.querySelector("a")!.getAttribute("data-aufruf-fassung")).toBe("m2");
   });
 
   // Runde 5: zwischen den Blöcken stehen nur fette Sätze mit Link, keine Fläche (wie bei Base44).

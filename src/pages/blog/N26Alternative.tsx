@@ -1,6 +1,7 @@
 import { TL } from "@/components/blog/bausteine";
 import type { Frage } from "@/components/blog/bausteine2";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
+import { TITELBILD } from "@/data/titelbilder";
 import KontoAlternativeSeite, {
   ANKER_BANKKONTO,
   AnkerLink,
@@ -54,6 +55,7 @@ const VEROEFFENTLICHT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" }
 const AKTUALISIERT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
 
 export const CONFIG: MarkeConfig = {
+  titelbild: TITELBILD.alternativeN26,
   veroeffentlicht: VEROEFFENTLICHT,
   aktualisiert: AKTUALISIERT,
   slug: "n26-alternative",

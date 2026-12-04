@@ -10,6 +10,8 @@ import {
   YOUTUBE,
   Werbung,
 } from "@/components/blog/bausteine";
+import { Base44Titelbild } from "@/components/blog/bestenlisteBase44";
+import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import {
   AufrufBlock,
   AutorKasten,
@@ -26,7 +28,6 @@ import {
   RuhigeTabelle,
   SchlussAufruf,
   SchrittKopf,
-  TitelbildBlau,
   faqSchema,
   topDrei,
   type Eintrag,
@@ -353,6 +354,7 @@ const graph = () => ({
       author: { "@id": `${SITE}/ueber-mich#elias` },
       publisher: { "@id": `${SITE}/#organization` },
       isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "finanzmuslim Blog", url: `${SITE}/blog` },
+      image: `${SITE}${TITELBILD_F_JPG}`,
       datePublished: DATUM.iso,
       dateModified: DATUM.iso,
       inLanguage: "de-DE",
@@ -391,14 +393,15 @@ const Autorbox = () => <AutorKasten className="mt-12 max-w-[760px]" />;
 
 const TradeRepublicDepotuebertrag = () => (
   <main className="bg-background">
-    <Seo title={TITLE_TAG} description={META} path={PFAD} noindex jsonLd={graph()} />
+    <Seo title={TITLE_TAG} description={META} path={PFAD} noindex image={`${SITE}${TITELBILD_F_JPG}`} jsonLd={graph()} />
     <BeitragsRahmen
       kopf={
         <BeitragsKopf
           variante="bild-rechts"
           rubrik={RUBRIK}
           titel={TITEL}
-          bild={<TitelbildBlau zeilen={["Trade Republic", "neues Depot"]} trenner="→" alt="Umzug des Depots von Trade Republic in ein neues Depot" />}
+          // SEO104 (Elias SEO103-01: „Benutze es überall außer … Dreier, Alternativen, Erfahrung“): ein Erklärer bekommt das F-Bild.
+          bild={<Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />}
           veroeffentlicht={DATUM}
           aktualisiert={DATUM}
           url={URL_VOLL}

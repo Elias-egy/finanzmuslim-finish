@@ -8,7 +8,6 @@ import {
   MATCH_ZIEL,
   RuhigeTabelle,
   TOP3_ZIEL,
-  TitelbildStartseiten,
   brotkrumenSchema,
   faqSchema,
   topDrei,
@@ -26,8 +25,10 @@ import {
   PartnerHinweis,
   SELBSTTEST_TEXT,
   type InhaltEintrag,
+  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { etfListe as etfListeAlle, etfsMitSpendeBeleg, anlageVon } from "@/data/halalEtfListe";
 import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, depotGebuehrFrei, depotOhneZinsen, depotReihe, depotSparplanFrei, sparplanStart } from "@/data/depotRatgeber";
@@ -235,6 +236,7 @@ const graph = () => ({
       "@id": `${URL_VOLL}#beitrag`,
       headline: TITEL,
       description: META,
+      image: `${SITE}${TITELBILD_F_JPG}`,
       mainEntityOfPage: URL_VOLL,
       url: URL_VOLL,
       author: { "@id": `${SITE}/ueber-mich#elias` },
@@ -273,24 +275,6 @@ const graph = () => ({
 /* Titelbild, Schluss                                                  */
 /* ------------------------------------------------------------------ */
 
-/**
- * B1 „die drei nebeneinander“: Platz 1 bis 3 des Depot-Vergleichs (topDrei) mit ihrer Startseite. Die Dateinamen sind dieselben, die /blog/trade-republic-alternative
- * erwartet. Fehlt eine Datei, steht das F-Bild (B3).
- */
-const STARTSEITE: Record<string, { src: string; ausschnitt?: string; oben?: number; unten?: number }> = {
-  "s-broker-direkt-depot": { src: "/blog/versus/s-broker-startseite.jpg", ausschnitt: "64%", oben: 0.125, unten: 0.09 },
-  "smartbroker-plus-depot": { src: "/blog/versus/smartbroker-plus-startseite.jpg" },
-  "flatex-depot": { src: "/blog/depot/flatex-startseite.jpg" },
-  "traders-place-depot": { src: "/blog/depot/traders-place-startseite.jpg" },
-  "trading-212-depot": { src: "/blog/depot/trading-212-startseite.jpg" },
-  "scalable-capital-free-broker": { src: "/blog/versus/scalable-capital-startseite.jpg", ausschnitt: "54%" },
-};
-export const TITELBILD_DREI = topDrei().map(({ anbieter: a, platz: p }) => {
-  const s = STARTSEITE[a.id];
-  return s && fotoDa(s.src) ? { ...s, name: a.name, domain: a.domain, platz: p } : null;
-});
-export const TITELBILD_B1 = TITELBILD_DREI.every(Boolean);
-
 const SCHLUSS = {
   titel: "Dein erstes Halal-Depot, ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
@@ -308,21 +292,14 @@ const SCHLUSS_BILD =
 
 const HalalInvestieren = () => (
   <main className="bg-background">
-    <Seo title={TITLE_TAG} description={META} path={PFAD} jsonLd={graph()} />
+    <Seo title={TITLE_TAG} description={META} path={PFAD} image={`${SITE}${TITELBILD_F_JPG}`} jsonLd={graph()} />
     <Base44Seite
       kopf={
         <Base44Kopf
           titel={TITEL}
           bild={
-            TITELBILD_B1 ? (
-              <TitelbildStartseiten
-                bilder={TITELBILD_DREI.filter((b): b is NonNullable<typeof b> => b !== null)}
-                alt={`Die Startseiten von ${topDrei().map((t) => t.anbieter.name).join(", ")}, Platz 1 bis 3 in unserem Vergleich von ${depotAnzahl} Depots`}
-              />
-            ) : (
-              // R1.17, P13: der Rand in der Hintergrundfarbe kommt aus dem Baustein selbst.
-              <Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />
-            )
+            // SEO104 (Elias SEO103-01: „Benutze es überall außer … Dreier, Alternativen, Erfahrung“): ein Guide bekommt das F-Bild. R1.17, P13: der Rand in der Hintergrundfarbe kommt aus dem Baustein selbst.
+            <Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />
           }
           veroeffentlicht={VEROEFFENTLICHT}
           aktualisiert={AKTUALISIERT}
@@ -367,7 +344,7 @@ const HalalInvestieren = () => (
       </section>
 
       {/* Aufruf 1 (ENDSYSTEM 2.5 c Nr. 4, R1.51: beim Investieren die Top 3 Depots; R1.43: Top 3 führen zum Top-3-Freebie). */}
-      <Base44Aufruf erster form="top3" titel={`Die besten 3 Halal Depots aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" ziel={TOP3_ZIEL} stelle="text-vorn" />
+      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-vorn" />
 
       <section>
         <H2 id={H.blick.id}>{H.blick.text}</H2>
@@ -406,7 +383,7 @@ const HalalInvestieren = () => (
       </section>
 
       {/* Aufruf 2 (2.5 c Nr. 6): Selbsttest. */}
-      <Base44Aufruf form="match" titel={`Noch unsicher, welches der ${depotAnzahl} Depots passt?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
+      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>

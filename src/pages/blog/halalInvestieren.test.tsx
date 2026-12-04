@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import HalalInvestieren, { DATEN_AUSSAGEN, ETFS, META, TITEL, TITLE_TAG, TITELBILD_B1 } from "./HalalInvestieren";
+import HalalInvestieren, { DATEN_AUSSAGEN, ETFS, META, TITEL, TITLE_TAG } from "./HalalInvestieren";
 import { nbsp, pruefeAufrufe, pruefeBilderUndLinks, pruefeKopf, pruefeText } from "./musterPruefung";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 
@@ -82,9 +82,11 @@ describe("/blog/halal-investieren", () => {
     pruefeAufrufe(c);
     pruefeBilderUndLinks(c);
     pruefeText(c);
-    // Titelbild: B1, wenn alle drei Startseiten liegen, sonst das F-Bild
+    // Titelbild (SEO104, Elias SEO103-01): ein Guide hat das F-Bild, nie die drei Einzelbilder; Teilen-Bild ist das F-Bild als JPG
     const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
-    expect(kopf.querySelector(TITELBILD_B1 ? '[data-vorlage="titelbild-startseiten"]' : '[data-vorlage="titelbild-illustration"]')).not.toBeNull();
+    expect(kopf.querySelector('[data-vorlage="titelbild-illustration"]')).not.toBeNull();
+    expect(kopf.querySelector('[data-vorlage="titelbild-startseiten"]')).toBeNull();
+    expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe("https://finanzmuslim.com/bilder/blog/titelbild-f-bild.jpg");
     // Links in die passenden Beiträge
     for (const href of ["/blog/halal-etf", "/vergleich/depot", "/blog/sind-aktien-haram", "/blog/ertraege-reinigen"]) expect(c.querySelector(`a[href="${href}"]`), href).not.toBeNull();
   });

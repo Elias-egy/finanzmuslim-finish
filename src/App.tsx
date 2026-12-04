@@ -78,6 +78,7 @@ const SBrokerVsTradeRepublic = lazy(() => import("./pages/blog/SBrokerVsTradeRep
 const RevolutAlternative = lazy(() => import("./pages/blog/RevolutAlternative.tsx"));
 const N26Alternative = lazy(() => import("./pages/blog/N26Alternative.tsx"));
 const SparkasseAlternative = lazy(() => import("./pages/blog/SparkasseAlternative.tsx"));
+const KtBankAlternative = lazy(() => import("./pages/blog/KtBankAlternative.tsx"));
 const TradeRepublicDepotuebertrag = lazy(() => import("./pages/blog/TradeRepublicDepotuebertrag.tsx"));
 const BausteinProbe = lazy(() => import("./pages/blog/BausteinProbe.tsx"));
 const Gharar = lazy(() => import("./pages/wissen/Gharar.tsx"));
@@ -211,6 +212,7 @@ const App = () => (
             <Route path="/blog/revolut-alternative" element={<RevolutAlternative />} />
             <Route path="/blog/n26-alternative" element={<N26Alternative />} />
             <Route path="/blog/sparkasse-alternative" element={<SparkasseAlternative />} />
+            <Route path="/blog/kt-bank-alternative" element={<KtBankAlternative />} />
             {/* SEO99: neuer Blog-Aufbau, beide noindex und nicht in der Sitemap (routen.ts, nichtIndexiert). */}
             <Route path="/blog/trade-republic-depotuebertrag" element={<TradeRepublicDepotuebertrag />} />
             <Route path="/blog/baustein-probe" element={<BausteinProbe />} />

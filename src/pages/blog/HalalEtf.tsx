@@ -38,9 +38,11 @@ import {
   SELBSTTEST_TEXT,
   type EintragFoto,
   type InhaltEintrag,
+  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { kursFuerIsin } from "@/lib/kurse";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { fotoDa } from "@/lib/blogFotos";
@@ -94,7 +96,8 @@ export const TITEL = `${etfListe.length} beste Halal ETFs in 2026: der komplette
 export const TITLE_TAG = `Halal ETF 2026: die ${etfListe.length} besten Halal ETFs im Vergleich`;
 const META = `${etfListe.length} Halal ETFs im Vergleich: Kosten in Euro bei 10.000 €, Fondsgröße, Rendite über 1, 3 und 5 Jahre und bei wie vielen Depots du jeden ETF kaufen kannst.`;
 /** Teilen- und Schema-Bild (M9, Runde 4 Nacharbeit): das neue blaue Titelbild „7 Halal ETFs“ mit den Logos (aus der Seite gerendert), nicht mehr das alte mit „8“ und dem Sukuk. Die alte Datei liegt unverändert daneben. */
-const TITELBILD = "/bilder/blog/halal-etf/beste-halal-etfs-2026-7-halal-etfs.jpg";
+/** Teilen-Bild = Titelbild (SEO104, Elias SEO103-01/02): das F-Bild als JPG, vorher stand hier noch „7 Halal ETFs“. */
+const TITELBILD = TITELBILD_F_JPG;
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 // VG24-08: am 03.12. geändert (Aufrufe, Kopf am Handy).
 const AKTUALISIERT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
@@ -620,7 +623,7 @@ const HalalEtf = () => {
         {/* SEO103-04 (Elias: „deren erster [Aufruf] … ein bisschen später“): eine Stelle später, nach „So habe ich verglichen“; die Reihenfolge der Aufrufe bleibt. */}
         {/* Block 1 (VG24-08, Reihenfolge wie beim Versus: Einstieg, dann der erste Aufruf vor dem ersten Abschnitt): der Selbsttest wie im Release. Kein „Top 3 Depots“ vorn
             (SEO102-02: „macht keinen Sinn, wenn man oben eigentlich um die Anlagen geht“). */}
-        <Base44Aufruf erster form="match" titel={`Welches der ${depotAnzahl} Depots passt zu dir?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-vorn" />
+        <Base44Aufruf erster form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-vorn" />
 
         <section>
           <H2 id={H.kurz.id}>{H.kurz.text}</H2>
@@ -662,7 +665,7 @@ const HalalEtf = () => {
         </section>
 
         {/* Block 2 (SEO102-09: „unter kurz gesagt, mindestens“): wer die Kurzliste gesehen hat, fragt, wo er kauft. W13 (Elias VG24-09: „Meine Top 3 aus über 70 Depots … Zu meiner Top 3“), die Zahl aus den Daten, Ziel das Top-3-Freebie. */}
-        <Base44Aufruf form="top3" titel={`Meine Top 3 aus ${depotAnzahl} Depots`} satz={VORN_SATZ ?? undefined} knopfText="Zu meiner Top 3" stelle="text-kurz" />
+        <Base44Aufruf form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" stelle="text-kurz" />
 
         <section>
           <H2 id={H.liste.id}>{H.liste.text}</H2>

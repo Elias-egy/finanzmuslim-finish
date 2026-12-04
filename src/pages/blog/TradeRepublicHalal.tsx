@@ -8,11 +8,14 @@ import {
   Base44Kopf,
   Base44Schluss,
   Base44Seite,
+  Base44TitelbildFoto,
   PartnerHinweis,
   SELBSTTEST_TEXT,
   type InhaltEintrag,
+  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
+import { TITELBILD } from "@/data/titelbilder";
 import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, depotOhneZinsen, depotReihe, tradeRepublic } from "@/data/depotRatgeber";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
@@ -195,7 +198,7 @@ const FRAGEN: Frage[] = [
 /* Schema                                                              */
 /* ------------------------------------------------------------------ */
 
-const TITELBILD = { src: "/blog/versus/trade-republic-startseite.jpg", breite: 1600, hoehe: 816 };
+const TITELBILD_DATEI = TITELBILD.erfahrungTradeRepublic;
 
 const graph = () => ({
   "@context": "https://schema.org",
@@ -205,7 +208,7 @@ const graph = () => ({
       "@id": `${URL_VOLL}#beitrag`,
       headline: TITEL,
       description: META,
-      image: `${SITE}${TITELBILD.src}`,
+      image: `${SITE}${TITELBILD_DATEI.src}`,
       mainEntityOfPage: URL_VOLL,
       url: URL_VOLL,
       author: { "@id": `${SITE}/ueber-mich#elias` },
@@ -245,24 +248,6 @@ const graph = () => ({
 /* Titelbild, Schluss                                                  */
 /* ------------------------------------------------------------------ */
 
-/**
- * Titelbild: Elias' Foto der Startseite von Trade Republic (SEO99-11), unverändert, nur zugeschnitten auf 705 : 421 wie die anderen Titelbilder, links oben
- * angesetzt (Logo und Satz bleiben im Bild). Rand in der Hintergrundfarbe: am Handy 20 px links und rechts (R1.17, P13), Ecken rund wie Base44Foto.
- */
-const TitelbildStartseite = () => (
-  <div data-vorlage="titelbild-startseite" className="px-5 md:px-0">
-    <img
-      src={TITELBILD.src}
-      alt="Startseite von Trade Republic: Logo oben links und der Satz „Was bietet deine Bank?“"
-      width={TITELBILD.breite}
-      height={TITELBILD.hoehe}
-      loading="eager"
-      decoding="async"
-      className="block aspect-[705/421] w-full rounded-[14px] object-cover object-left-top"
-    />
-  </div>
-);
-
 const SCHLUSS = {
   titel: `${nrEinsE.x} von ${nrEinsE.y} Halal ETFs, ohne Zinsen aufs Guthaben`,
   knopfText: "Ich möchte starten",
@@ -280,12 +265,14 @@ const SCHLUSS_BILD =
 
 const TradeRepublicHalal = () => (
   <main className="bg-background">
-    <Seo title={TITLE_TAG} description={META} path={PFAD} jsonLd={graph()} />
+    <Seo title={TITLE_TAG} description={META} path={PFAD} image={`${SITE}${TITELBILD_DATEI.src}`} jsonLd={graph()} />
     <Base44Seite
       kopf={
         <Base44Kopf
           titel={TITEL}
-          bild={<TitelbildStartseite />}
+          // SEO104 (Elias SEO103-01/-05/-06/-10): Erfahrung bekommt das Erfahrungsbild, EIN Querformat-Bild wie bei Base44 (Marke in der Mitte, vier Gesichter, Körper im Vordergrund, leichtes Muster).
+          // Hinweis: Die Gesichter sind Fotos von Trade Republics Startseite (fremde Gesichter), bis Elias' eigene App-Bilder da sind (ENDSYSTEM B8).
+          bild={<Base44TitelbildFoto {...TITELBILD_DATEI} />}
           veroeffentlicht={VEROEFFENTLICHT}
           aktualisiert={AKTUALISIERT}
           url={URL_VOLL}
@@ -308,9 +295,8 @@ const TradeRepublicHalal = () => (
       <Base44Aufruf
         erster
         form="top3"
-        titel={`Die besten 3 Halal Depots aus ${depotAnzahl}`}
-        satz={`Trade Republic steht bei uns auf Platz ${TR_PLATZ}.`}
-        knopfText="Zeig mir den Vergleich"
+        titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`}
+        knopfText="Zu meiner Top 3"
         ziel={TOP3_ZIEL}
         stelle="text-vorn"
       />
@@ -345,7 +331,7 @@ const TradeRepublicHalal = () => (
       </section>
 
       {/* Aufruf 2 (2.4 c Nr. 5): Selbsttest. */}
-      <Base44Aufruf form="match" titel={`Noch unsicher, welches der ${depotAnzahl} Depots passt?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
+      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>

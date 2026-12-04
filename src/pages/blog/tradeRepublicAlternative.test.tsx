@@ -6,8 +6,9 @@ import path from "path";
 import TradeRepublicAlternative, { DATEN_AUSSAGEN, DEPOTS, MAX_LISTE, META, TITEL, TITLE_TAG } from "./TradeRepublicAlternative";
 import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, depotOhneZinsen, depotReihe, tradeRepublic } from "@/data/depotRatgeber";
 import { zinsHinweis } from "@/data/zinsHinweise";
-import { SELBSTTEST_TEXT } from "@/components/blog/bestenlisteBase44";
+import { SELBSTTEST_TEXT, selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { topDrei } from "@/components/blog/bausteine2";
+import { ohneKarte } from "./musterPruefung";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
 /** Liegt das Foto wirklich im Ordner public? (D11: ein Foto greift nur, wenn die Datei da ist.) */
@@ -45,7 +46,7 @@ describe("/blog/trade-republic-alternative", () => {
     ).container;
 
   const NAMEN = DEPOTS.map((d) => d.name);
-  const text = (c: Element) => nbsp(c.querySelector('[data-vorlage="beitragstext"]')!.textContent);
+  const text = (c: Element) => ohneKarte(c.querySelector('[data-vorlage="beitragstext"]')!);
 
   it("Liste: die vordersten Depots des Vergleichs vor Trade Republic, ohne Trade Republic, in dessen Reihenfolge", () => {
     expect(TR_PLATZ).toBeGreaterThan(MAX_LISTE);
@@ -76,13 +77,18 @@ describe("/blog/trade-republic-alternative", () => {
     expect(pfad.textContent).toBe(`Blog / Depot / ${TITEL}`);
     expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Depot");
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 25\.11\.2026.*Aktualisiert 04\.12\.2026/);
-    // Bildart B3 statt der verbotenen Zahl (ENDSYSTEM 3): das F-Bild mit Rand, bis die Fotos von Smartbroker+ und flatex da sind
+    // SEO104 (Elias SEO103-04/-05/-06): Alternativen-Bild, EIN Querformat-Bild aus einer Datei (Trade Republic groß, darunter Alternativen und die Logos der vordersten Depots), keine Zahl; Teilen-Bild dasselbe
     const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
     expect(kopf.querySelector('[data-vorlage="titelbild-zahl"]')).toBeNull();
     expect(kopf.querySelector('[data-vorlage="titelbild-logos"]')).toBeNull();
-    const fbild = kopf.querySelector('[data-vorlage="titelbild-illustration"]')!;
-    expect(fbild.getAttribute("aria-label")).toBe("Das Zeichen von finanzmuslim auf blauer Fläche");
-    expect(fbild.closest('[data-vorlage="titelbild-rahmen"]')!.className).toContain("px-5");
+    expect(kopf.querySelector('[data-vorlage="titelbild-startseiten"]')).toBeNull();
+    const bild = kopf.querySelector('[data-vorlage="titelbild-foto"]')!;
+    expect(bild.getAttribute("src")).toBe("/bilder/blog/trade-republic-alternative/titelbild.jpg");
+    expect(bild.getAttribute("alt")).toMatch(/^Trade Republic groß, darunter Alternativen/);
+    expect(bild.closest('[data-vorlage="titelbild-rahmen"]')!.className).toContain("px-5");
+    // die Logos im Bild sind die vordersten Depots dieser Liste (gebaut am 05.12.2026)
+    expect(DEPOTS.slice(0, 4).map((d) => d.name)).toEqual(["S Broker", "Smartbroker+", "flatex", "Traders Place"]);
+    expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe("https://finanzmuslim.com/bilder/blog/trade-republic-alternative/titelbild.jpg");
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
@@ -116,13 +122,13 @@ describe("/blog/trade-republic-alternative", () => {
     const bloecke = [...c.querySelectorAll('[data-vorlage="beitragstext"] [data-vorlage="aufruf-block"]')];
     expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
     // Block 1: Top 3 des Depot-Vergleichs, Titel mit Zahl aus den Daten
-    expect(bloecke[0].textContent).toContain(`Die besten 3 Depots für Muslime aus ${depotAnzahl}`);
-    expect(bloecke[0].querySelector('a[href="/vergleich/depot"]')!.textContent).toBe("Zeig mir den Vergleich");
+    expect(bloecke[0].textContent).toContain(`Meine Top 3 Halal-Depots aus ${depotAnzahl}`);
+    expect(bloecke[0].querySelector('a[href="/vergleich/depot"]')!.textContent).toBe("Zu meiner Top 3");
     const logos1 = [...bloecke[0].querySelectorAll("ol [title], ol img")].map((x) => x.getAttribute("title") ?? x.getAttribute("alt") ?? "").join(" | ");
     for (const t of topDrei()) expect(logos1).toContain(t.anbieter.name);
     // Block 2: Selbsttest
     const test = bloecke[1].querySelector('a[href="/check?art=depot"]')!;
-    expect(bloecke[1].textContent).toContain(`Noch unsicher, welches der ${depotAnzahl} Depots passt?`);
+    expect(bloecke[1].textContent).toContain(selbsttestTitel("depot", depotAnzahl));
     expect(test.textContent).toBe(SELBSTTEST_TEXT);
     for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(test.className).toContain(k);
     expect(bloecke[1].textContent).not.toContain("60 Sekunden");
@@ -447,8 +453,8 @@ describe("/blog/trade-republic-alternative", () => {
   it("Zahlen aus den Daten: die Zahl der Depots in Titel, Titelbild, Aufrufen und Sätzen ist die der Daten", () => {
     const c = zeige();
     expect(c.textContent).toContain(`aus ${depotAnzahl}`);
-    expect(c.textContent).toContain(`welches der ${depotAnzahl} Depots passt?`);
+    expect(c.textContent).toContain(`Welches der ${depotAnzahl} Depots passt zu dir?`);
     expect(c.textContent).toContain(`alle ${depotAnzahl} Depots nebeneinander`);
-    expect(c.textContent).not.toMatch(/\b(38|35|54) Depots/);
+    expect(ohneKarte(c)).not.toMatch(/\b(38|35|54) Depots/);
   });
 });

@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, TitelbildStartseiten, brotkrumenSchema, faqSchema, type Frage, type StartseitenBild } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -14,13 +14,15 @@ import {
   Base44SatzAufruf,
   Base44Schluss,
   Base44Seite,
-  Base44TitelbildLogos,
+  Base44TitelbildFoto,
   PartnerHinweis,
   SELBSTTEST_TEXT,
   type EintragFoto,
   type InhaltEintrag,
+  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
+import type { TitelbildDatei } from "@/data/titelbilder";
 import { giroAnzahl, giroReihe, giroTop3, kontofuehrung } from "@/data/giroRatgeber";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { fotoDa } from "@/lib/blogFotos";
@@ -40,6 +42,7 @@ import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 
 const GIRO = "/vergleich/girokonto";
 const ANKER_BANKKONTO = "Die besten Bankkonten für Muslime im Vergleich";
+const GIRO_LOGOS = giroTop3.map(({ id, name, domain }) => ({ id, name, domain }));
 const MATCH_ZIEL_KONTO = "/check?art=konto";
 const NR_EINS = giroReihe[0];
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
@@ -50,7 +53,6 @@ const SCHLUSS = {
   ziel: NR_EINS.link!,
   partner: true,
 };
-const GIRO_LOGOS = giroTop3.map(({ id, name, domain }) => ({ id, name, domain }));
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 const LINKS = "underline decoration-primary/40 underline-offset-4 hover:decoration-primary";
@@ -160,49 +162,6 @@ const FOTOS: Record<string, EintragFoto | null> = {
   dkb: foto("/blog/islamische-bank/dkb-girokonto.jpg", "Bildschirmfoto der Bankkonto-Seite der DKB", 1440, 721),
   revolut: foto("/blog/islamische-bank/revolut-girokonto.jpg", "Bildschirmfoto der Bankkonto-Seite von Revolut", 1440, 721),
 };
-/**
- * Titelbild der Konto-Beiträge (SEO103 Nacht Schritt 2, Elias seo102-18: „dieses 57 Bankkontenbild ist Katastrophe“ … „oder der Vergleich links, die 3, da machst du es wie bei
- * Scalable Trade Republic S-Broker“; ENDSYSTEM Bildart B1): die drei vordersten Konten des Bankkonto-Vergleichs (giroTop3) nebeneinander als Bildschirmfotos der Anbieterseite, darüber der
- * echte Platz aus giroReihe, Platz 1 in der Mitte größer, derselbe Baustein wie im Kopf von /blog/scalable-capital-vs-trade-republic. Ausschnitt je Foto: das Norisbank-Foto zeigt in
- * der Mitte den Mauszeiger und das Consorsbank-Foto unten den Mauszeiger (und rechts die Finanztip-Karte), darum die Lage links bzw. rechts und bei Consorsbank der Anschnitt unten.
- * Fehlt eines der drei Fotos, bleibt es beim bisherigen Logo-Titelbild (Lücke, nicht der nächste Platz).
- */
-const PODEST_LAGE: Record<string, { ausschnitt: string; oben?: number; unten?: number }> = {
-  norisbank: { ausschnitt: "0%" },
-  bbbank: { ausschnitt: "20%" },
-  consorsbank: { ausschnitt: "88%", unten: 0.24 },
-  "kt-bank": { ausschnitt: "50%" },
-  dkb: { ausschnitt: "50%" },
-  revolut: { ausschnitt: "50%" },
-  "trade-republic": { ausschnitt: "48%" },
-};
-export const kontoPodest = (): StartseitenBild[] | null => {
-  const drei = giroTop3.map((a) => ({ a, key: SCHLUESSEL[a.id] }));
-  if (drei.length < 3 || drei.some(({ key }) => !key || !FOTOS[key])) return null;
-  return drei.map(({ a, key }) => ({
-    src: FOTOS[key]!.src,
-    name: a.name,
-    domain: a.domain,
-    platz: giroReihe.findIndex((x) => x.id === a.id) + 1,
-    ...(PODEST_LAGE[key] ?? { ausschnitt: "50%" }),
-  }));
-};
-export const KontoTitelbild = () => {
-  const bilder = kontoPodest();
-  if (!bilder) {
-    return (
-      <Base44TitelbildLogos
-        zahl={giroAnzahl}
-        bezeichnung="Bankkonten"
-        anbieter={GIRO_LOGOS}
-        alt={`${giroAnzahl} Bankkonten im Vergleich, vorn ${GIRO_LOGOS.map((l) => l.name).join(", ")}, finanzmuslim`}
-      />
-    );
-  }
-  const namen = bilder.map((b) => b.name);
-  return <TitelbildStartseiten bilder={bilder} alt={`Die Bankkonto-Seiten von ${namen.join(", ")} als Podest, ${namen[0]} auf Platz 1`} />;
-};
-
 const NAMEN: Record<string, string> = {
   "kt-bank": "KT Bank",
   norisbank: "Norisbank",
@@ -436,6 +395,8 @@ export type Kontext = {
 };
 
 export type MarkeConfig = {
+  /** Titelbild und Teilen-Bild (SEO104, Elias SEO103-04/-05/-06/-10): die Marke groß, darunter „Alternativen“ und eine Reihe Logos, EIN Querformat-Bild aus einer Datei (src/data/titelbilder.ts). */
+  titelbild: TitelbildDatei;
   slug: string;
   pfad: string;
   /** Das Datum steht in jeder Seitendatei als `AKTUALISIERT = { text, iso }` (die Übersicht prüft es dort, wissenBeitraege.test.ts). */
@@ -533,6 +494,7 @@ const graph = (c: MarkeConfig, titel: string, meta: string, konten: Konto[], fra
         "@id": `${urlVoll}#beitrag`,
         headline: titel,
         description: meta,
+        image: `${SITE}${c.titelbild.src}`,
         mainEntityOfPage: urlVoll,
         url: urlVoll,
         author: { "@id": `${SITE}/ueber-mich#elias` },
@@ -629,14 +591,12 @@ const KontoAlternativeSeite = ({ marke: c }: { marke: MarkeConfig }) => {
 
   return (
     <main className="bg-background">
-      <Seo title={titleTagVon(c, k.n)} description={meta} path={c.pfad} jsonLd={graph(c, titel, meta, k.konten, fragen)} />
+      <Seo title={titleTagVon(c, k.n)} description={meta} path={c.pfad} image={`${SITE}${c.titelbild.src}`} jsonLd={graph(c, titel, meta, k.konten, fragen)} />
       <Base44Seite
         kopf={
           <Base44Kopf
             titel={titel}
-            bild={
-              <KontoTitelbild />
-            }
+            bild={<Base44TitelbildFoto {...c.titelbild} />}
             veroeffentlicht={c.veroeffentlicht}
             aktualisiert={c.aktualisiert}
             url={urlVoll}
@@ -732,7 +692,7 @@ const KontoAlternativeSeite = ({ marke: c }: { marke: MarkeConfig }) => {
         </section>
 
         {/* Block 2 (SEO102-09): unter dem ersten Überblick mit Tabelle der Selbsttest. */}
-        <Base44Aufruf form="match" titel={`Noch unsicher, welches der ${giroAnzahl} Konten passt?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
+        <Base44Aufruf form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
 
         <section>
           <H2 id={id.warum}>{c.h2Warum}</H2>

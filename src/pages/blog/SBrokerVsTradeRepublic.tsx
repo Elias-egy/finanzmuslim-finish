@@ -27,8 +27,10 @@ import {
   PartnerHinweis,
   SELBSTTEST_TEXT,
   type InhaltEintrag,
+  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
+import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { kostenKurz } from "@/data/kostenKurz";
 import { zinsHinweis } from "@/data/zinsHinweise";
@@ -372,7 +374,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de-DE",
-      image: `${SITE}/og/blog--s-broker-vs-trade-republic.jpg`,
+      image: SM_FOTO_DA ? `${SITE}/og/blog--s-broker-vs-trade-republic.jpg` : `${SITE}${TITELBILD_F_JPG}`,
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "", titel: H1_TITEL, url: URL_VOLL }),
@@ -514,7 +516,8 @@ const foto = (k: keyof typeof STARTSEITE) => ({ src: STARTSEITE[k].src, alt: STA
 
 const SBrokerVsTradeRepublic = () => (
   <main className="bg-background">
-    <Seo title={TITLE_TAG} description={META} path={PFAD} jsonLd={graph()} />
+    {/* SEO104 (Teilen-Bild = Titelbild): solange der Kopf das F-Bild zeigt, ist das Teilen-Bild das F-Bild als JPG; mit dem Dreier-Bild (S Broker, Smartbroker+, Trade Republic) kommt dessen Datei hierher. */}
+    <Seo title={TITLE_TAG} description={META} path={PFAD} image={SM_FOTO_DA ? undefined : `${SITE}${TITELBILD_F_JPG}`} jsonLd={graph()} />
     <Base44Seite
       kopf={
         <Base44Kopf
@@ -547,7 +550,7 @@ const SBrokerVsTradeRepublic = () => (
       </Fliesstext>
 
       {/* Block 1 (VG24-08): die Top 3 aus dem Depot-Vergleich, direkt vor dem ersten Abschnitt. */}
-      <Base44Aufruf erster form="top3" titel={`Die besten 3 Halal Depots aus ${depotAnzahl}`} knopfText="Zeig mir den Vergleich" stelle="text-vorn" />
+      <Base44Aufruf erster form="top3" titel="Meine Halal-Top 3 aus den Depots" knopfText="Zu meiner Top 3" stelle="text-vorn" />
 
       <section>
         <H2 id="ueberblick">{NAMEN} auf einen Blick</H2>
@@ -603,7 +606,7 @@ const SBrokerVsTradeRepublic = () => (
       </section>
 
       {/* Block 2 (VG24-08): unter dem Überblick der Selbsttest. */}
-      <Base44Aufruf form="match" titel={`Noch unsicher, welches der ${depotAnzahl} Depots passt?`} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
+      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id="die-drei">Die drei im Überblick</H2>

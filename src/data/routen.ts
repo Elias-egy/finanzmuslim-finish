@@ -106,6 +106,8 @@ export const festeRouten: Route[] = [
   { pfad: "/blog/revolut-alternative", quelle: ["src/pages/blog/RevolutAlternative.tsx", "src/pages/blog/kontoAlternative.tsx", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/n26-alternative", quelle: ["src/pages/blog/N26Alternative.tsx", "src/pages/blog/kontoAlternative.tsx", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/sparkasse-alternative", quelle: ["src/pages/blog/SparkasseAlternative.tsx", "src/pages/blog/kontoAlternative.tsx", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // SEO104: Testbeitrag Alternativen (E1), gebaut wie die anderen Alternativen-Beiträge. Noch nicht live.
+  { pfad: "/blog/kt-bank-alternative", quelle: ["src/pages/blog/KtBankAlternative.tsx", "src/pages/blog/kontoAlternative.tsx", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO103 Nacht: erste Muster der Arten „Kompletter Guide“ (D7) und „Erfahrung“ (C5), ENDSYSTEM 2.5 und 2.4. Noch nicht live.
   { pfad: "/blog/halal-investieren", quelle: ["src/pages/blog/HalalInvestieren.tsx", "src/data/depotRatgeber.ts", "src/data/halalEtfListe.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/trade-republic-halal", quelle: ["src/pages/blog/TradeRepublicHalal.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },

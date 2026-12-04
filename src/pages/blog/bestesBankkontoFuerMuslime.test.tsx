@@ -6,7 +6,7 @@ import { existsSync } from "fs";
 import path from "path";
 import { giroAnzahl, giroOhneZinsen, giroReihe, giroTop3 } from "@/data/giroRatgeber";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
-import { SELBSTTEST_TEXT } from "@/components/blog/bestenlisteBase44";
+import { SELBSTTEST_TEXT, selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 
 /** Linktext zum Girokonto-Vergleich im Beitrag (steht wortgleich in BestesBankkontoFuerMuslime.tsx). */
 const ANKER_BANKKONTO = "Die besten Bankkonten für Muslime im Vergleich";
@@ -66,14 +66,12 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(pfad.textContent).toBe(`Blog / Bankkonto / ${TITEL}`);
     expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Bankkonto");
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 04\.12\.2026/);
-    // Schritt 2 (Bildart B1, „57 Bankkonten“ verworfen): die Top 3 des Vergleichs als Podest mit ihrem echten Platz, keine große Zahl
-    const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-startseiten"]')!;
-    expect(c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-zahl"]')).toBeNull();
-    expect(bild.getAttribute("aria-label")).toContain(giroReihe.slice(0, 3).map((a) => a.name).join(", "));
-    expect(bild.querySelector('[data-vorlage="nr-eins"]')!.textContent).toBe("Nr. 1");
-    expect([...bild.querySelectorAll('[data-vorlage="nr-platz"]')].map((n) => n.textContent)).toEqual(["Nr. 2", "Nr. 3"]);
-    expect([...bild.querySelectorAll("[data-platz]")].map((k) => k.getAttribute("data-platz"))).toEqual(["2", "1", "3"]);
-    expect(bild.querySelectorAll("[data-platz] > img").length).toBe(3);
+    // SEO104 (Elias SEO103-01: F-Bild bei Bestenlisten, SEO102-18: „dieses 57 Bankkontenbild ist Katastrophe“): das F-Bild im Kopf, keine Zahl, kein Podest; Teilen-Bild ist das F-Bild als JPG
+    const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
+    expect(kopf.querySelector('[data-vorlage="titelbild-zahl"]')).toBeNull();
+    expect(kopf.querySelector('[data-vorlage="titelbild-startseiten"]')).toBeNull();
+    expect(kopf.querySelector('[data-vorlage="titelbild-illustration"]')!.getAttribute("aria-label")).toBe("Das Zeichen von finanzmuslim auf blauer Fläche");
+    expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe("https://finanzmuslim.com/bilder/blog/titelbild-f-bild.jpg");
   });
 
   it("R10: nur die KT Bank heißt „islamische Bank“, kein anderes Konto", () => {
@@ -172,7 +170,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
     expect(bloecke[0].querySelector('a[href="/vorlagen/girokonto-bonus"]')!.textContent).toBe("Zeig mir den Vergleich");
     // „match“ ist der Selbsttest: goldene Pille mit Text und Unterzeile, Ziel der Check Bankkonto
-    expect(bloecke[1].textContent).toContain(`Noch unsicher, welches der ${giroAnzahl} Konten passt?`);
+    expect(bloecke[1].textContent).toContain(selbsttestTitel("konto", giroAnzahl));
     const test = bloecke[1].querySelector('a[href="/check?art=konto"]')!;
     expect(test.textContent).toBe(SELBSTTEST_TEXT);
     for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(test.className).toContain(k);
@@ -341,7 +339,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
   it("alle Zahlen aus den Daten: die Zahl der Konten in Aufrufen und Sätzen ist giroAnzahl", () => {
     const c = zeige();
     expect(c.textContent).toContain(`aus ${giroAnzahl}`);
-    expect(c.textContent).toContain(`welches der ${giroAnzahl} Konten passt?`);
+    expect(c.textContent).toContain(`Welches der ${giroAnzahl} Konten passt zu dir?`);
     expect(c.textContent).toContain(`alle ${giroAnzahl} Konten nebeneinander`);
     expect(c.textContent).not.toMatch(/Fünf der sieben/);
   });
@@ -420,7 +418,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(titel.length).toBeGreaterThanOrEqual(4);
     for (const t of titel) expect(ueberschriften.has(t), t).toBe(false);
     const match = c.querySelector('[data-vorlage="aufruf-block"][data-form="match"]')!;
-    expect(match.textContent).toContain(`Noch unsicher, welches der ${giroAnzahl} Konten passt?`);
+    expect(match.textContent).toContain(selbsttestTitel("konto", giroAnzahl));
     expect(ueberschriften.has("Welches Konto passt zu dir?")).toBe(true);
   });
 

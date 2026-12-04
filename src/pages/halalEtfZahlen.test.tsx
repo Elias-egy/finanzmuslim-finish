@@ -7,7 +7,7 @@ import { depotAnzeige } from "@/data/anzeige/depot";
 import { existsSync, readFileSync } from "fs";
 import path from "path";
 import { MATCH_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { DEPOT_AUFRUF_ZIEL, SELBSTTEST_TEXT } from "@/components/blog/bestenlisteBase44";
+import { DEPOT_AUFRUF_ZIEL, SELBSTTEST_TEXT, selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { TOP3_ZIEL } from "@/config/top3Ziel";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
@@ -205,16 +205,18 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(c.querySelector('[data-variante="c3"]')).toBeNull();
     expect(c.querySelector('[data-form="top3-zwei"]')).toBeNull();
     // VG24-08 (Reihenfolge wie beim Versus): der Selbsttest steht nach dem Einstieg vor „So haben wir verglichen“, goldene Pille mit Text und Unterzeile
-    expect(bloecke[0].textContent).toContain(`Welches der ${depotAnzahl} Depots passt zu dir?`);
+    expect(bloecke[0].textContent).toContain(selbsttestTitel("depot", depotAnzahl));
     // SEO103-04 (Elias: der erste Aufruf „ein bisschen später“ wie bei Base44): nach „So haben wir verglichen“, vor „Kurz gesagt“
     expect(folgt(c.querySelector("h2#so-haben-wir-verglichen")!, bloecke[0])).toBe(true);
     expect(folgt(bloecke[0], c.querySelector("h2#kurz-gesagt")!)).toBe(true);
     const test = bloecke[0].querySelector("a")!;
     expect(test.getAttribute("href")).toBe(MATCH_ZIEL);
     expect(test.textContent).toBe(SELBSTTEST_TEXT);
-    // R1.40: der erste Aufruf ist gelb, der Knopf blau
+    // Der Selbsttest steht hier vorn (R1.51): blaue Karte, gelber Knopf; danach folgt Top 3 gelb (Elias SEO103-04/09: nie zwei gleiche Blöcke hintereinander)
     expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
-    for (const k of ["bg-primary", "text-primary-foreground", "rounded-full"]) expect(test.className).toContain(k);
+    expect(bloecke[0].getAttribute("data-flaeche")).toBe("blau");
+    expect(bloecke[1].getAttribute("data-flaeche")).toBe("gelb");
+    for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(test.className).toContain(k);
     expect(bloecke[0].textContent).not.toContain("60 Sekunden");
     expect(bloecke[0].textContent).not.toMatch(/Finde dein Match|Welches Depot passt zu dir\?/);
     // M4, Runde 5, W13: „Meine Top 3 aus 70 Depots“ steht direkt hinter dem Abschnitt „Kurz gesagt“, vor der Überschrift der Liste
@@ -230,7 +232,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(nr1.querySelector("a")!.getAttribute("href")).toBe(topDrei()[0].anbieter.link);
     expect(nr1.querySelector("a")!.textContent).toBe(`Zu ${topDrei()[0].anbieter.name}`);
     expect(aufruf.textContent).not.toContain("Öffnet unseren");
-    expect(aufruf.textContent).toContain(`Meine Top 3 aus ${depotAnzahl} Depots`);
+    expect(aufruf.textContent).toContain(`Meine Top 3 Halal-Depots aus ${depotAnzahl}`);
     expect(aufruf.querySelector("a")?.textContent).toBe("Zu meiner Top 3");
     expect(aufruf.querySelector("a")?.getAttribute("href")).toBe(TOP3_ZIEL);
     expect(bloecke[0].textContent).not.toContain(`Warum ${topDrei()[0].anbieter.name} vorn liegt`);
@@ -314,7 +316,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     kurz.forEach((t, i) => expect(t.startsWith(`${etfListe[i].kurz ?? etfListe[i].name}: am besten für ${etfListe[i].amBestenFuer}`), t).toBe(true));
     // B9: Oberzeile gibt es nicht, der Titel nennt die Zahl der Depots aus dem Depot-Vergleich
     const aufruf = c.querySelector('[data-vorlage="aufruf-block"][data-form="top3"]')!.textContent ?? "";
-    expect(aufruf).toContain(`Meine Top 3 aus ${depotAnzahl} Depots`);
+    expect(aufruf).toContain(`Meine Top 3 Halal-Depots aus ${depotAnzahl}`);
     // B14, R8, D11: Hauptseiten der Anbieter, unverändert im Zuschnitt 16:9. Ein Foto steht nur, wenn die Datei in public/blog/halal-etf liegt
     // (Invesco, HANetf und HSBC legt ein zweiter Helfer unter festen Namen ab); die justETF-Fotos sind raus.
     const NAMEN: Record<string, string> = {
@@ -502,9 +504,12 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     const n = etfsBei(vorn, etfListe);
     expect(n).toBeGreaterThan(0);
     expect(VORN_SATZ).toBe(`${vorn} führt ${n === etfListe.length ? `alle ${n}` : `${n} der ${etfListe.length}`} ETFs dieser Liste.`);
-    const aufruf = c.querySelector('[data-vorlage="aufruf-block"][data-form="top3"]')!;
+    // Elias SEO103-05: „S Broker führt 6 der 7 ETFs“ nur hier im Halal-ETF-Beitrag, und zwar bei Platz 1; der Top-3-Block bleibt ohne Zeile
+    const aufruf = c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!;
     expect(aufruf.querySelector("p:not(:first-child)")!.textContent).toBe(VORN_SATZ);
-    expect(aufruf.textContent).toContain(`Meine Top 3 aus ${depotAnzahl} Depots`);
+    const top3 = c.querySelector('[data-vorlage="aufruf-block"][data-form="top3"]')!;
+    expect(top3.querySelectorAll("p").length).toBe(1);
+    expect(top3.textContent).toContain(`Meine Top 3 Halal-Depots aus ${depotAnzahl}`);
   });
 
   // N11: die Fußnote unter der Tabelle ist „¹“, kein Sternchen, damit sie nicht wie ein Partnerlink wirkt
@@ -538,16 +543,17 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(tabelle.querySelector("td")!.className).toContain("text-[16px]");
   });
 
-  // M9 (Nacharbeit): Teilen- und Schema-Bild ist das neue Titelbild (7 Halal ETFs), die Datei liegt im Repo, das alte Bild mit „8“ ist nicht mehr verlinkt
-  it("M9: og:image und Schema-Bild zeigen das neue Titelbild, nicht das alte mit 8 und Sukuk", () => {
+  // M9 (Nacharbeit, SEO104 nachgezogen): Teilen- und Schema-Bild ist das Titelbild; seit SEO103-01/02 ist das das F-Bild als JPG (vorher „7 Halal ETFs“), die Datei liegt im Repo, das alte Bild mit „8“ und das mit „7 Halal ETFs“ sind nicht mehr verlinkt
+  it("M9: og:image und Schema-Bild zeigen das Titelbild (F-Bild), nicht das alte mit 8 und Sukuk und nicht „7 Halal ETFs“", () => {
     zeige();
     const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')].flatMap((sk) => {
       const j = JSON.parse(sk.textContent ?? "[]");
       return (Array.isArray(j) ? j : [j]).flatMap((k) => k["@graph"] ?? [k]);
     });
     const bild = knoten.find((k) => k["@type"] === "BlogPosting").image as string;
-    expect(bild).toContain("/bilder/blog/halal-etf/beste-halal-etfs-2026-7-halal-etfs.jpg");
-    expect(bild).not.toMatch(/beste-halal-etfs-2026\.jpg$/);
+    expect(bild).toBe("https://finanzmuslim.com/bilder/blog/titelbild-f-bild.jpg");
+    expect(bild).not.toMatch(/beste-halal-etfs-2026(-7-halal-etfs)?\.jpg$/);
+    expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe(bild);
     expect(existsSync(path.join(process.cwd(), "public", new URL(bild).pathname))).toBe(true);
   });
 

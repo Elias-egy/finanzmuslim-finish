@@ -29,7 +29,7 @@ import { DEPOTS_GETESTET, KONTEN_GETESTET, type Frage } from "@/data/halalFinanz
  * eingerückt, die zweite mit Foto 28 px und Schwänzchen; Antworten rechtsbündig, Rand 1 px Blau 45 %, 16 px mittelfett,
  * Höhe 44 px, Rundung 18 px, Abstand 10 px; unten Linie und „Zurück“ 14 px. Bewegung wie dort (halalFinanzCheck.css, data-d).
  */
-const ICONS: Record<string, LucideIcon> = {
+export const CHECK_ICONS: Record<string, LucideIcon> = {
   "ziel:konto": Wallet,
   "ziel:invest": TrendingUp,
   "ziel:geschaeft": BriefcaseBusiness,
@@ -130,7 +130,7 @@ const CheckChat = ({ frage, nummer, gesamt, gewaehlt, onWaehle, onZurueck, antwo
         ) : (
           <ul className="hc-wahlen">
             {frage.optionen.map((o, i) => {
-              const Icon = ICONS[`${frage.id}:${o.wert}`];
+              const Icon = CHECK_ICONS[`${frage.id}:${o.wert}`];
               return (
                 <li key={o.wert} data-d="antwort" style={verzug(1.25 + Math.min(i, 4) * 0.08)}>
                   <button type="button" className="hc-wahl" onClick={() => onWaehle(o.wert)} data-gewaehlt={gewaehlt === o.wert ? "" : undefined}>

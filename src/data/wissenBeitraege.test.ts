@@ -10,6 +10,7 @@ import { H1_TITEL as TITEL_S_BROKER } from "@/pages/blog/SBrokerVsTradeRepublic"
 import { TITEL as TITEL_REVOLUT } from "@/pages/blog/RevolutAlternative";
 import { TITEL as TITEL_N26 } from "@/pages/blog/N26Alternative";
 import { TITEL as TITEL_SPARKASSE } from "@/pages/blog/SparkasseAlternative";
+import { TITEL as TITEL_KT } from "@/pages/blog/KtBankAlternative";
 
 /* SEO43: /wissen wird /blog. Das Register, die Sitemap und die Weiterleitungen müssen dieselben Adressen tragen,
    und das Datum auf der Übersicht ist das Datum, das die Seite selbst zeigt. */
@@ -25,6 +26,8 @@ const datei = (slug: string) => {
   if (slug === "revolut-alternative") return "src/pages/blog/RevolutAlternative.tsx";
   if (slug === "n26-alternative") return "src/pages/blog/N26Alternative.tsx";
   if (slug === "sparkasse-alternative") return "src/pages/blog/SparkasseAlternative.tsx";
+  // SEO104: Testbeitrag KT Bank Alternativen (E1).
+  if (slug === "kt-bank-alternative") return "src/pages/blog/KtBankAlternative.tsx";
   // SEO103 Nacht: Muster Guide (D7) und Erfahrung (C5).
   if (slug === "halal-investieren") return "src/pages/blog/HalalInvestieren.tsx";
   if (slug === "trade-republic-halal") return "src/pages/blog/TradeRepublicHalal.tsx";
@@ -91,5 +94,6 @@ describe("Blog-Register", () => {
     expect(name("revolut-alternative")).toBe(TITEL_REVOLUT);
     expect(name("n26-alternative")).toBe(TITEL_N26);
     expect(name("sparkasse-alternative")).toBe(TITEL_SPARKASSE);
+    expect(name("kt-bank-alternative")).toBe(TITEL_KT);
   });
 });
