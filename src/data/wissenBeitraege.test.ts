@@ -25,6 +25,9 @@ const datei = (slug: string) => {
   if (slug === "revolut-alternative") return "src/pages/blog/RevolutAlternative.tsx";
   if (slug === "n26-alternative") return "src/pages/blog/N26Alternative.tsx";
   if (slug === "sparkasse-alternative") return "src/pages/blog/SparkasseAlternative.tsx";
+  // SEO103 Nacht: Muster Guide (D7) und Erfahrung (C5).
+  if (slug === "halal-investieren") return "src/pages/blog/HalalInvestieren.tsx";
+  if (slug === "trade-republic-halal") return "src/pages/blog/TradeRepublicHalal.tsx";
   return `src/pages/wissen/${name}.tsx`;
 };
 

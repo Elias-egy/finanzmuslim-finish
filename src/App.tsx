@@ -70,6 +70,8 @@ const Sukuk = lazy(() => import("./pages/wissen/Sukuk.tsx"));
 const HalalEtf = lazy(() => import("./pages/blog/HalalEtf.tsx"));
 const BestesBankkontoFuerMuslime = lazy(() => import("./pages/blog/BestesBankkontoFuerMuslime.tsx"));
 const TradeRepublicAlternative = lazy(() => import("./pages/blog/TradeRepublicAlternative.tsx"));
+const HalalInvestieren = lazy(() => import("./pages/blog/HalalInvestieren.tsx"));
+const TradeRepublicHalal = lazy(() => import("./pages/blog/TradeRepublicHalal.tsx"));
 const ScalableVsTradeRepublic = lazy(() => import("./pages/blog/ScalableVsTradeRepublic.tsx"));
 // SEO103-8 (Elias SEO102-17, 03.12.2026): fünf Beiträge nach den drei Mustern, vier davon neu.
 const SBrokerVsTradeRepublic = lazy(() => import("./pages/blog/SBrokerVsTradeRepublic.tsx"));
@@ -202,6 +204,8 @@ const App = () => (
             <Route path="/blog/halal-etf" element={<HalalEtf />} />
             <Route path="/blog/bestes-bankkonto-fuer-muslime" element={<BestesBankkontoFuerMuslime />} />
             <Route path="/blog/trade-republic-alternative" element={<TradeRepublicAlternative />} />
+            <Route path="/blog/halal-investieren" element={<HalalInvestieren />} />
+            <Route path="/blog/trade-republic-halal" element={<TradeRepublicHalal />} />
             <Route path="/blog/scalable-capital-vs-trade-republic" element={<ScalableVsTradeRepublic />} />
             <Route path="/blog/s-broker-vs-trade-republic" element={<SBrokerVsTradeRepublic />} />
             <Route path="/blog/revolut-alternative" element={<RevolutAlternative />} />
