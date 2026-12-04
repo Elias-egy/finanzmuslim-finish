@@ -1,0 +1,85 @@
+import { render } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import HalalInvestieren, { DATEN_AUSSAGEN, ETFS, META, TITEL, TITLE_TAG, TITELBILD_B1 } from "./HalalInvestieren";
+import { nbsp, pruefeAufrufe, pruefeBilderUndLinks, pruefeKopf, pruefeText } from "./musterPruefung";
+import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
+
+/** SEO103 Nacht: Muster „Kompletter Guide“ D7 nach ENDSYSTEM.md 2.5 Vorlage 1. */
+describe("/blog/halal-investieren", () => {
+  beforeAll(() => {
+    const leer = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+    vi.stubGlobal("ResizeObserver", leer);
+    vi.stubGlobal("IntersectionObserver", leer);
+  });
+  afterEach(() => {
+    document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
+  });
+  const zeige = () =>
+    render(
+      <MemoryRouter initialEntries={["/blog/halal-investieren"]}>
+        <HalalInvestieren />
+      </MemoryRouter>,
+    ).container;
+
+  it("Titel wortgleich die Karte D7, ein H1, Title-Tag unter 60 und mit „Halal investieren“ vorn, Meta 150 bis 160", () => {
+    const c = zeige();
+    expect(TITEL).toBe("Halal investieren in 2026: der komplette Guide für Anfänger");
+    expect(TITLE_TAG.startsWith("Halal investieren")).toBe(true);
+    pruefeKopf(c, TITEL, TITLE_TAG, META);
+  });
+
+  it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
+    for (const [k, v] of Object.entries(DATEN_AUSSAGEN)) expect(v, k).toBe(true);
+    expect(ETFS.length).toBe(7);
+  });
+
+  it("Abschnittsfolge nach ENDSYSTEM 2.5 c (Vorlage 1): Kurz gesagt, Auf einen Blick, Was ist, So fängst du an, Unterthemen, Checkliste, Was du noch wissen musst, Fragen", () => {
+    const c = zeige();
+    expect([...c.querySelectorAll("h2")].map((h) => h.textContent)).toEqual([
+      "Kurz gesagt",
+      "Halal investieren auf einen Blick",
+      "Was ist halal investieren und warum es dich als Muslim betrifft",
+      "So fängst du an: halal investieren in vier Schritten",
+      "ETF für Anfänger: so funktioniert ein Halal ETF",
+      "Aktien für Anfänger: einzelne Halal-Aktien",
+      "Gold und islamische Anleihen als Beimischung",
+      "Das passende Depot für Anfänger",
+      "Checkliste: bevor du anfängst",
+      "Was du noch wissen musst",
+      "Häufige Fragen zu halal investieren",
+    ]);
+    // Aufruf 1 nach „Kurz gesagt“, Aufruf 2 nach „Auf einen Blick“, Aufruf 3 nach dem Depot-Abschnitt
+    const bloecke = [...c.querySelectorAll('[data-vorlage="aufruf-block"]')];
+    const vor = (h: string, b: Element) => Boolean(c.querySelector(`#${h}`)!.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(vor("kurz-gesagt", bloecke[0]) && !vor("auf-einen-blick", bloecke[0])).toBe(true);
+    expect(vor("auf-einen-blick", bloecke[1]) && !vor("was-ist-halal-investieren", bloecke[1])).toBe(true);
+    expect(vor("depot-fuer-anfaenger", bloecke[2]) && !vor("checkliste", bloecke[2])).toBe(true);
+  });
+
+  it("Tabelle: Kosten zuerst, mehr als zwei Merkmale, Zahlen aus den Daten", () => {
+    const c = zeige();
+    const kopf = [...c.querySelectorAll("table thead th")].map((t) => t.textContent);
+    expect(kopf).toEqual(["Anlage", "Kosten im Jahr", "Zur Auswahl", "Passt zu"]);
+    const zeilen = [...c.querySelectorAll("table tbody tr")].map((r) => nbsp(r.textContent));
+    expect(zeilen[0]).toContain("0,30 % bis 0,75 %, 30 € bis 75 €");
+    expect(zeilen[0]).toContain("7 ETFs");
+    expect(nbsp(c.textContent)).toContain(`${depotOhneZinsen} der ${depotAnzahl} Depots`);
+  });
+
+  it("Aufrufe, Links, Bilder und Text nach der Prüfliste", () => {
+    const c = zeige();
+    pruefeAufrufe(c);
+    pruefeBilderUndLinks(c);
+    pruefeText(c);
+    // Titelbild: B1, wenn alle drei Startseiten liegen, sonst das F-Bild
+    const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
+    expect(kopf.querySelector(TITELBILD_B1 ? '[data-vorlage="titelbild-startseiten"]' : '[data-vorlage="titelbild-illustration"]')).not.toBeNull();
+    // Links in die passenden Beiträge
+    for (const href of ["/blog/halal-etf", "/vergleich/depot", "/blog/sind-aktien-haram", "/blog/ertraege-reinigen"]) expect(c.querySelector(`a[href="${href}"]`), href).not.toBeNull();
+  });
+});
