@@ -33,7 +33,7 @@ import {
   Base44SatzAufruf,
   Base44Schluss,
   Base44Seite,
-  Base44TitelbildLogos,
+  Base44Titelbild,
   PartnerHinweis,
   SELBSTTEST_TEXT,
   type EintragFoto,
@@ -198,8 +198,6 @@ const SCHLUSS = {
 };
 /** Bild im Schluss (Runde 5, wie die Produktbilder bei Base44): die Seite der Nr. 1, zu der der Knopf führt. Gilt nur, solange die Nr. 1 S Broker ist (Test). */
 export const SCHLUSS_BILD = NR_EINS.id === "s-broker-direkt-depot" ? { src: "/blog/versus/s-broker-startseite.jpg", alt: "Bildschirmfoto der Startseite von S Broker", breite: 1600, hoehe: 816 } : undefined;
-/** Logos aller Anbieter der Liste für das Titelbild (H1): je Fondsanbieter eines, in der Reihenfolge der Liste (Datei aus `logo` in halalEtfListe.ts). */
-const TITELBILD_LOGOS = [...new Map(etfListe.map((e) => [e.logo, { name: e.anbieter, src: `/bilder/blog/halal-etf/logos/${e.logo}.webp` }])).values()];
 const vornFuehrt = etfsBei(vornDepot, etfListe);
 export const VORN_SATZ = vornFuehrt > 0 ? `${vornDepot} führt ${vornFuehrt === etfListe.length ? "alle" : vornFuehrt} ${vornFuehrt === etfListe.length ? etfListe.length : `der ${etfListe.length}`} ETFs dieser Liste.` : null;
 
@@ -565,12 +563,8 @@ const HalalEtf = () => {
           <Base44Kopf
             titel={TITEL}
             bild={
-              <Base44TitelbildLogos
-                zahl={etfListe.length}
-                bezeichnung="Halal ETFs"
-                logos={TITELBILD_LOGOS}
-                alt={`${etfListe.length} Halal ETFs von ${TITELBILD_LOGOS.map((l) => l.name).join(", ")}, finanzmuslim`}
-              />
+              // SEO103-01/02 (Elias 05.12.: „das ganz normale Finanzmuslim-Logo im Base44 Stil benutzen. Bei Halal ETFs auch.“): F-Bild statt „7 Halal ETFs“ mit Logos.
+              <Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />
             }
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}

@@ -338,18 +338,16 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
   });
 
   // H1 (Runde 4, Elias SEO102-02: „Mit blauem Hintergrund und dann irgendwie die ganzen Logos drin … Anstatt dieses 1, 2, 3 … Der Kopf wie im Base44 Style … und dann einfach das
-  // Finanzmuslim Logo“): kein Podest mehr, blaues Bild mit der Zahl, den Logos aller Anbieter der Liste und dem finanzmuslim-Logo.
-  it("H1: Titelbild in blau mit „7 Halal ETFs“, finanzmuslim-Logo und den Logos aller Anbieter der Liste, kein Podest", () => {
+  // Finanzmuslim Logo“). Seit SEO103-01/02 (Elias 05.12.: „das ganz normale Finanzmuslim-Logo im Base44 Stil … Bei Halal ETFs auch.“): das F-Bild.
+  it("H1: Titelbild ist das F-Bild im Base44-Stil (SEO103-01/02), keine Zahl, keine Anbieter-Logos, kein Podest", () => {
     const c = zeige();
-    const bild = c.querySelector('[data-vorlage="titelbild-logos"]')!;
-    expect(bild).not.toBeNull();
+    const kopf = c.querySelector('[data-vorlage="titelbild-rahmen"]')!;
+    expect(kopf.querySelector('[data-vorlage="titelbild-illustration"]')).not.toBeNull();
+    expect(c.querySelector('[data-vorlage="titelbild-logos"]')).toBeNull();
     expect(c.querySelector('[data-vorlage="titelbild-startseiten"]')).toBeNull();
     expect(c.querySelector('[data-vorlage="nr-eins"]')).toBeNull();
-    expect(bild.textContent).toMatch(/finanzmuslim/);
-    expect(bild.textContent).toContain(`${etfListe.length} Halal ETFs`);
-    const anbieter = [...new Set(etfListe.map((e) => e.logo))];
-    expect([...bild.querySelectorAll("img")].map((i) => i.getAttribute("src"))).toEqual(anbieter.map((l) => `/bilder/blog/halal-etf/logos/${l}.webp`));
-    for (const i of bild.querySelectorAll("img")) expect(dateiDa(i.getAttribute("src")!), i.getAttribute("src")!).toBe(true);
+    expect(kopf.textContent).not.toMatch(/Halal ETFs/);
+    expect(kopf.querySelectorAll("img").length).toBe(0);
   });
 
   // H4: iShares USD Sukuk steht nicht in der Liste dieses Beitrags (sieben Plätze, nur ETFs), die Daten selbst bleiben unverändert.
