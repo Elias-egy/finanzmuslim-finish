@@ -58,8 +58,9 @@ describe("/blog/trade-republic-alternative", () => {
 
   it("A1, B1: Pfad „Blog / Titel“, Rubrik „Depot“, ein H1, Hauptwort vorn, Jahr, kein „getestet“, Title-Tag unter 60 Zeichen, Meta 150 bis 160", () => {
     const c = zeige();
-    expect(TITEL).toBe(`Beste Trade Republic Alternative 2026: ${DEPOTS.length} Depots für Muslime`);
-    expect(TITLE_TAG).toBe(TITEL);
+    // SEO103 Nacht Schritt 2 (titel-korrektur.tsv, Karte E2): „verglichen und gerankt“ statt „getestet und gerankt“ (Frage F1 an Elias); Title-Tag kürzer
+    expect(TITEL).toBe(`${DEPOTS.length} beste Trade Republic Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe`);
+    expect(TITLE_TAG).toBe(`Trade Republic Alternative 2026: ${DEPOTS.length} beste Depots für Muslime`);
     expect(TITLE_TAG.length).toBeLessThan(60);
     expect(TITEL).not.toMatch(/getestet|Beleg|eingeordnet|im Vergleich|im Überblick/i);
     expect(META).not.toMatch(/getestet|Beleg|eingeordnet/i);
@@ -68,7 +69,7 @@ describe("/blog/trade-republic-alternative", () => {
     expect(META).toContain(`${DEPOTS.length} Depots`);
     expect(c.querySelectorAll("h1").length).toBe(1);
     expect(c.querySelector("h1")!.textContent).toBe(TITEL);
-    expect(document.title).toBe(TITEL);
+    expect(document.title).toBe(TITLE_TAG);
     const pfad = c.querySelector('nav[aria-label="Brotkrumen"]')!;
     expect(pfad.querySelector('a[href="/blog"]')!.textContent).toBe("Blog");
     expect(pfad.textContent).toBe(`Blog / ${TITEL}`);

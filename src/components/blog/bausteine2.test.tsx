@@ -172,10 +172,10 @@ describe("bausteine2: Fragen mit Absätzen und Links, Das Wichtigste, Schluss-Au
     const foto = container.querySelector("img[src='/a.jpg']") as HTMLElement;
     expect(parseFloat(foto.style.height)).toBeCloseTo(100 / 0.875, 1);
     expect(parseFloat(foto.style.top)).toBeLessThan(0);
-    // Handy: Rand in der Hintergrundfarbe der Seite, mindestens 16 px links und rechts
+    // Handy: Rand in der Hintergrundfarbe der Seite, 20 px links und rechts wie der Text
     const huelle = container.querySelector('[data-vorlage="titelbild-startseiten"]')!;
     expect(huelle.className).toContain("bg-[hsl(var(--blog-grund))]");
-    expect(huelle.className).toContain("px-4");
+    expect(huelle.className).toContain("px-5");
   });
 
   it("TitelbildStartseiten: ohne Domain steht der Name als Text in der weißen Kachel", () => {

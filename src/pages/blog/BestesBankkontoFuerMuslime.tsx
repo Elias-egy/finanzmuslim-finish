@@ -14,13 +14,13 @@ import {
   Base44SatzAufruf,
   Base44Schluss,
   Base44Seite,
-  Base44TitelbildLogos,
   PartnerHinweis,
   SELBSTTEST_TEXT,
   type EintragFoto,
   type InhaltEintrag,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { KontoTitelbild } from "./kontoAlternative";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { giroAnzahl, giroOhneZinsen, giroReihe, giroTop3, kontofuehrung } from "@/data/giroRatgeber";
 import { fotoDa } from "@/lib/blogFotos";
@@ -123,8 +123,9 @@ const ANDERE = KONTEN.length - 1;
  * Durchgang 2 (R5, Elias VG24-05: „Ein Bankkonto für Muslime ohne Zinsen, ohne Dispo … ein bisschen mehr zeigen, wie krass das ist“): der Zusatz heißt „ohne Zinsen,
  * ohne Dispo“ (am Handy zwei Zeilen); die Zahl der geprüften Konten und die Top 3 stehen im Titelbild.
  */
-export const TITEL = "Bestes Bankkonto für Muslime 2026: ohne Zinsen, ohne Dispo";
-export const TITLE_TAG = TITEL;
+export const TITEL = `${KONTEN.length} beste Konten für Muslime in 2026: der komplette Vergleich`;
+/** SEO103 Nacht Schritt 2 (titel-korrektur.tsv, A1): H1 = Karte A1, Title-Tag kürzer, unter 60 Zeichen (56); N ist die Zahl der Konten der Liste. */
+export const TITLE_TAG = `Bestes Konto für Muslime 2026: die ${KONTEN.length} besten im Vergleich`;
 // 03.12.2026 (SEO103-8, Tor S-META): vorher 139 Zeichen („… Kosten, Karte und Bargeld im ganzen Überblick.“), jetzt 159; hinten „vorn die Norisbank“ aus giroReihe (NR_EINS).
 export const META = `Bestes Bankkonto für Muslime: ${KONTEN.length} Bankkonten, die du ohne Zinsen und ohne Dispo nutzen kannst. Kosten, Karte und Bargeld im ganzen Überblick, vorn die ${NR_EINS.name}.`;
 const VEROEFFENTLICHT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
@@ -470,13 +471,9 @@ const BestesBankkontoFuerMuslime = () => {
             titel={TITEL}
             rubrik="Bankkonto"
             bild={
-              // Durchgang 2 (R5): wie beim Halal ETF blau mit großer Zahl, hier die Zahl der Konten im Vergleich (giroAnzahl) und die Top 3, Norisbank vorn (giroTop3).
-              <Base44TitelbildLogos
-                zahl={giroAnzahl}
-                bezeichnung="Bankkonten"
-                anbieter={GIRO_LOGOS}
-                alt={`${giroAnzahl} Bankkonten im Vergleich, vorn ${GIRO_LOGOS.map((l) => l.name).join(", ")}, finanzmuslim`}
-              />
+              // Schritt 2 (Elias seo102-18: „dieses 57 Bankkontenbild ist Katastrophe“, Bildart B1): die Top 3 des Bankkonto-Vergleichs nebeneinander mit ihrem echten Platz, Nr. 1 in der Mitte;
+              // derselbe Baustein wie im Kopf der Depot-Vergleiche, gemeinsam mit den drei Konto-Alternativen (KontoTitelbild in kontoAlternative.tsx).
+              <KontoTitelbild />
             }
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}

@@ -279,7 +279,10 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
   it("baut Titel, Kurz-Liste und Einträge nach der Prüfliste und hält die Zahlen an den Daten", () => {
     const c = zeige();
     // B3
-    expect(c.querySelector("h1")!.textContent).toBe(`Halal ETF 2026: die ${etfListe.length} besten im ganzen Überblick`);
+    expect(c.querySelector("h1")!.textContent).toBe(`${etfListe.length} beste Halal ETFs in 2026: der komplette Vergleich`);
+    // Title-Tag kürzer als die H1, unter 60 Zeichen (SEO103 Nacht Schritt 2)
+    expect(document.title).toBe(`Halal ETF 2026: die ${etfListe.length} besten Halal ETFs im Vergleich`);
+    expect(document.title.length).toBeLessThan(60);
     // B13: H2 „Die 8 besten Halal ETFs“, nummerierte Liste der Namen
     expect(c.querySelector("h2#die-besten-halal-etfs")!.textContent).toBe(`Die ${etfListe.length} besten Halal ETFs`);
     expect(c.querySelectorAll('[data-liste="nummeriert"] li').length).toBe(etfListe.length);
@@ -425,7 +428,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     const c = zeige();
     // B1, R2: Pfad „Blog / Titel“, darunter die Rubrik-Pille „Halal ETF“
     const pfad = c.querySelector('nav[aria-label="Brotkrumen"]')!;
-    expect(pfad.textContent?.replace(/\s+/g, " ").trim()).toBe(`Blog / Halal ETF 2026: die ${etfListe.length} besten im ganzen Überblick`);
+    expect(pfad.textContent?.replace(/\s+/g, " ").trim()).toBe(`Blog / ${etfListe.length} beste Halal ETFs in 2026: der komplette Vergleich`);
     expect(pfad.querySelector("a")?.getAttribute("href")).toBe("/blog");
     expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Halal ETF");
     // B4/B5: Autor, Veröffentlicht … Aktualisiert, Teilen nur LinkedIn, WhatsApp, Link kopieren
@@ -521,11 +524,14 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
       expect(td[2], etfListe[i].name).toBe(etfListe[i].positionen.toLocaleString("de-DE"));
       expect(td[3], etfListe[i].name).toBe(etfListe[i].amBestenFuer);
     });
-    // SEO103 Nacht: am Handy keine Mindestbreite mehr und kein Wischen, jede Zeile eine Karte mit dem Spaltennamen je Wert (data-label); Rahmen mit overflow-x bleibt als Reserve
+    // SEO103 Nacht Schritt 2: am Handy echte Tabelle im eigenen Rahmen (overflow-x), Mindestbreite je Wertespalte 140 px, damit die nächste Spalte rechts angeschnitten beginnt; erste Spalte klebt
     expect(tabelle.querySelector("div")!.className).toContain("overflow-x-auto");
-    expect(tabelle.querySelector("td")!.className).toContain("min-w-0");
-    expect(tabelle.querySelector("td")!.className).toContain("max-md:block");
-    expect(tabelle.querySelector("td")!.getAttribute("data-label")).toBe("Kosten¹");
+    expect(tabelle.querySelector("td")!.className).toContain("min-w-[140px]");
+    expect(tabelle.querySelector("tbody th")!.className).toContain("sticky");
+    expect(tabelle.querySelector("tbody th")!.className).toContain("left-0");
+    expect(tabelle.querySelector("td")!.className).toContain("px-3");
+    expect(tabelle.querySelector("td")!.className).toContain("py-2");
+    expect(tabelle.querySelector("td")!.className).toContain("text-[16px]");
   });
 
   // M9 (Nacharbeit): Teilen- und Schema-Bild ist das neue Titelbild (7 Halal ETFs), die Datei liegt im Repo, das alte Bild mit „8“ ist nicht mehr verlinkt

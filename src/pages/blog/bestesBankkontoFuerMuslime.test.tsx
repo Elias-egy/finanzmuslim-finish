@@ -44,15 +44,16 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
 
   const NAMEN = ["KT Bank", "Norisbank", "BBBank", "Consorsbank", "Trade Republic", "DKB", "Revolut"];
 
-  it("B1, B2, A1: Pfad „Blog / Titel“, Rubrik „Bankkonto“, ein H1 „Bestes Bankkonto für Muslime 2026: …“, Title-Tag unter 60 Zeichen", () => {
+  it("B1, B2, A1: Pfad „Blog / Titel“, Rubrik „Bankkonto“, ein H1 „N beste Konten für Muslime in 2026: der komplette Vergleich“, Title-Tag unter 60 Zeichen", () => {
     const c = zeige();
     // Durchgang 2 (R5, Elias VG24-05: „ohne Zinsen, ohne Dispo“): Hauptwort vorn, die KT Bank steht nur im Text, nicht im Titel
-    expect(TITEL).toBe("Bestes Bankkonto für Muslime 2026: ohne Zinsen, ohne Dispo");
+    // SEO103 Nacht Schritt 2 (titel-korrektur.tsv, Karte A1): H1 wörtlich, N aus der Liste; Title-Tag kürzer
+    expect(TITEL).toBe(`${NAMEN.length} beste Konten für Muslime in 2026: der komplette Vergleich`);
+    expect(TITLE_TAG).toBe(`Bestes Konto für Muslime 2026: die ${NAMEN.length} besten im Vergleich`);
     expect(TITEL).not.toMatch(/KT Bank/);
     expect(TITLE_TAG).not.toMatch(/KT Bank/);
     expect(META).not.toMatch(/Girokonto/);
     expect(TITLE_TAG.length).toBeLessThan(60);
-    expect(TITEL.startsWith(TITLE_TAG)).toBe(true);
     expect(META.length).toBeGreaterThanOrEqual(150);
     expect(META.length).toBeLessThanOrEqual(160);
     // Elias SEO100-06: „Man darf nicht die anderen als islamische Bank bezeichnen. Es gibt nur eine islamische Bank.“
@@ -64,11 +65,14 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(pfad.textContent).toBe(`Blog / ${TITEL}`);
     expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Bankkonto");
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 03\.12\.2026/);
-    // R5: Titelbild blau mit der Zahl der Konten aus den Daten und den Top 3 des Vergleichs, Norisbank vorn
-    const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-logos"]')!;
-    expect(bild.querySelector('[data-vorlage="titelbild-zahl"]')!.textContent).toBe(String(giroAnzahl));
-    expect(bild.textContent).toContain("Bankkonten");
-    expect([...bild.querySelectorAll("ol li [title]")].map((l) => l.getAttribute("title"))).toEqual(giroReihe.slice(0, 3).map((a) => a.name));
+    // Schritt 2 (Bildart B1, „57 Bankkonten“ verworfen): die Top 3 des Vergleichs als Podest mit ihrem echten Platz, keine große Zahl
+    const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-startseiten"]')!;
+    expect(c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-zahl"]')).toBeNull();
+    expect(bild.getAttribute("aria-label")).toContain(giroReihe.slice(0, 3).map((a) => a.name).join(", "));
+    expect(bild.querySelector('[data-vorlage="nr-eins"]')!.textContent).toBe("Nr. 1");
+    expect([...bild.querySelectorAll('[data-vorlage="nr-platz"]')].map((n) => n.textContent)).toEqual(["Nr. 2", "Nr. 3"]);
+    expect([...bild.querySelectorAll("[data-platz]")].map((k) => k.getAttribute("data-platz"))).toEqual(["2", "1", "3"]);
+    expect(bild.querySelectorAll("[data-platz] > img").length).toBe(3);
   });
 
   it("R10: nur die KT Bank heißt „islamische Bank“, kein anderes Konto", () => {
@@ -480,14 +484,14 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
   });
 
   // M6 (Nacharbeit): am Laptop nichts abgeschnitten (kompakte Tabelle ohne 136-px-Mindestbreite ab md), am Handy wischbar
-  it("M6: die Vergleichstabelle ist kompakt (passt am Laptop in die Textspalte) und am Handy wischbar", () => {
+  it("M6: die Vergleichstabelle ist kompakt (passt am Laptop in die Textspalte) und am Handy wischbar mit stehender ersten Spalte", () => {
     const c = zeige();
     const t = c.querySelector("#vergleichstabelle")!.nextElementSibling!;
     expect(t.querySelector("td")!.className).toContain("md:min-w-[84px]");
     expect(t.querySelector("td")!.className).not.toContain("md:min-w-[136px]");
-    // SEO103 Nacht: am Handy keine Mindestbreite mehr, jede Zeile eine Karte statt Wischen
-    expect(t.querySelector("td")!.className).toContain("min-w-0");
-    expect(t.querySelector("td")!.className).toContain("max-md:block");
+    // SEO103 Nacht Schritt 2: am Handy echte Tabelle, Mindestbreite 140 px je Wertespalte (nächste Spalte rechts angeschnitten), erste Spalte klebt
+    expect(t.querySelector("td")!.className).toContain("min-w-[140px]");
+    expect(t.querySelector("tbody th")!.className).toContain("sticky");
     expect(t.querySelector("div")!.className).toContain("overflow-x-auto");
   });
 });

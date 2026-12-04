@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, TitelbildStartseiten, brotkrumenSchema, faqSchema, topDrei, type Frage, type StartseitenBild } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -145,8 +145,9 @@ const mehrText = (trText?.mehr ?? []).map((m) => `${m.anbieter.name} ${m.zahl}`)
  * Titel (E2, Elias SEO102-15; Hauptwort „trade republic alternative“, 2.500 Suchen, Ahrefs 03.12.2026): „Beste“ vorn ist erlaubt, kein „getestet“, kein „N … im Vergleich“.
  * Title-Tag unter 60 Zeichen, gleich der H1. Die Zahl ist die der Depots in der Liste.
  */
-export const TITEL = `Beste Trade Republic Alternative 2026: ${N} Depots für Muslime`;
-export const TITLE_TAG = TITEL;
+export const TITEL = `${N} beste Trade Republic Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe`;
+/** SEO103 Nacht Schritt 2 (titel-korrektur.tsv, E2): H1 = Karte E2 mit „verglichen und gerankt“ statt „getestet und gerankt“ (Frage F1 an Elias), Title-Tag unter 60 Zeichen. */
+export const TITLE_TAG = `Trade Republic Alternative 2026: ${N} beste Depots für Muslime`;
 export const META = `Trade Republic Alternative für Muslime: ${N} Depots, bei denen du mehr Halal ETFs kaufst und dein Guthaben ohne Zinsen lässt. Mit Order, Sparplan und Kosten.`;
 
 const H = {
@@ -233,6 +234,19 @@ const FOTOS: Record<string, EintragFoto | null> = {
     "Startseite von Scalable Capital: Logo und Menü oben, groß die Überschrift „Der neue Ruhestandard“ und der Knopf „Konto eröffnen“",
   ),
 };
+/**
+ * Titelbild (SEO103 Nacht Schritt 2, Bildart B1, wie bei den Versus-Beiträgen): die drei vordersten Depots der Liste nebeneinander als Startseiten-Screenshots, darüber ihr echter Platz im
+ * Depot-Vergleich, Platz 1 in der Mitte. Es erscheint, sobald alle drei Fotos unter public/blog liegen; bis dahin bleibt das bisherige Logo-Titelbild. Stand: Smartbroker+ und flatex
+ * fehlen noch (Lücke, nicht der nächste Platz). Der Zuschnitt von S Broker ist der aus den Versus-Beiträgen (weißer Balken oben und Zipfel unten fallen weg).
+ */
+const PODEST_LAGE: Record<string, { ausschnitt: string; oben?: number; unten?: number }> = {
+  "s-broker-direkt-depot": { ausschnitt: "64%", oben: 0.125, unten: 0.09 },
+};
+const PODEST_BILDER: StartseitenBild[] | null = (() => {
+  const drei = DEPOTS.slice(0, 3);
+  if (drei.length < 3 || drei.some((a) => !FOTOS[a.id])) return null;
+  return drei.map((a) => ({ src: FOTOS[a.id]!.src, name: a.name, domain: a.domain, platz: platzIm(a), ...(PODEST_LAGE[a.id] ?? { ausschnitt: "50%" }) }));
+})();
 const FOTO_TR = foto(
   "/blog/versus/trade-republic-startseite.jpg",
   "Startseite von Trade Republic: Logo oben links, ein Mann mit Zeitschrift vor einem Weihnachtsbaum und der Satz „Was bietet deine Bank?“",
@@ -490,12 +504,19 @@ const TradeRepublicAlternative = () => {
             titel={TITEL}
             rubrik="Depot"
             bild={
-              <Base44TitelbildLogos
-                zahl={N}
-                bezeichnung="Depots"
-                anbieter={LOGOS3}
-                alt={`${N} Depots als Trade Republic Alternative, vorn ${LOGOS3.map((l) => l.name).join(", ")}, finanzmuslim`}
-              />
+              PODEST_BILDER ? (
+                <TitelbildStartseiten
+                  bilder={PODEST_BILDER}
+                  alt={`Die Startseiten von ${PODEST_BILDER.map((b) => b.name).join(", ")} als Podest, ${PODEST_BILDER[0].name} auf Platz 1`}
+                />
+              ) : (
+                <Base44TitelbildLogos
+                  zahl={N}
+                  bezeichnung="Depots"
+                  anbieter={LOGOS3}
+                  alt={`${N} Depots als Trade Republic Alternative, vorn ${LOGOS3.map((l) => l.name).join(", ")}, finanzmuslim`}
+                />
+              )
             }
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}

@@ -238,9 +238,11 @@ const SM_FOTO_DA = fotoDa(STARTSEITE.sm.src);
 
 /* Titel, Meta, Adresse */
 const NAMEN = "S Broker vs Trade Republic vs Smartbroker+";
-/** Title und H1 sind gleich: Hauptwort vorn, Jahr, unter 60 Zeichen (am Handy zwei Zeilen). */
-export const TITEL = `${NAMEN} für Muslime 2026`;
-export const H1_TITEL = TITEL;
+/** H1 und Title-Tag sind getrennt (siehe unten); Hauptwort vorn, Jahr. */
+export const H1_TITEL = `${NAMEN}: Welches Depot ist das beste für Muslime in 2026?`;
+/** Title-Tag (SEO103 Nacht Schritt 2, titel-korrektur.tsv, B5): unter 60 Zeichen (59). Die H1 ist die Karte B5 der Themenliste, wörtlich. */
+export const TITLE_TAG = `${NAMEN} für Muslime 2026`;
+export const TITEL = H1_TITEL;
 export const META = `S Broker, Trade Republic oder Smartbroker+? Der Vergleich für Muslime: Zinsen, Halal ETFs, Order und Sparplan, dazu S Broker mit ${zahl(sbE)} Halal ETFs.`;
 
 /**
@@ -511,7 +513,7 @@ const foto = (k: keyof typeof STARTSEITE) => ({ src: STARTSEITE[k].src, alt: STA
 
 const SBrokerVsTradeRepublic = () => (
   <main className="bg-background">
-    <Seo title={TITEL} description={META} path={PFAD} jsonLd={graph()} />
+    <Seo title={TITLE_TAG} description={META} path={PFAD} jsonLd={graph()} />
     <Base44Seite
       kopf={
         <Base44Kopf

@@ -232,10 +232,11 @@ export const Base44Kopf = ({
           <p data-vorlage="rubrik" className={cn("inline-block rounded-[3px] px-2.5 py-1 text-[15px] leading-5 text-foreground", SPALTE)}>
             {rubrik}
           </p>
+          {/* Schritt 2 (ENDSYSTEM W6, Elias VG24-09: „Gib dem ersten Bildschirm erst mal Freiraum“): am Handy 28/36 wie Base44, bis zu drei Zeilen; das Titelbild bleibt im ersten Schirm. */}
           <h1
             className={cn(
               GROTESK,
-              "mt-[22px] tracking-[-0.045em] [text-wrap:balance] text-[clamp(22px,6.2vw,26px)] leading-[1.3] md:mt-6 md:text-[36px] md:leading-[42px] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]",
+              "mt-[22px] tracking-[-0.045em] [text-wrap:balance] text-[28px] leading-[36px] md:mt-6 md:text-[36px] md:leading-[42px] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]",
             )}
           >
             {titel}

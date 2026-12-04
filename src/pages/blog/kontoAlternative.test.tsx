@@ -11,7 +11,7 @@ import { SELBSTTEST_TEXT, SELBSTTEST_UNTERZEILE } from "@/components/blog/besten
 import RevolutAlternative, { BOX as BOX_REVOLUT, CONFIG as CONFIG_REVOLUT } from "./RevolutAlternative";
 import N26Alternative, { BOX as BOX_N26, CONFIG as CONFIG_N26, tagesgeldSatz } from "./N26Alternative";
 import SparkasseAlternative, { BOX as BOX_SPARKASSE, CONFIG as CONFIG_SPARKASSE, HASPA_AUSLAND, HASPA_KOSTEN } from "./SparkasseAlternative";
-import { ANKER_BANKKONTO, KT_ID, alternativen, kontext, tabellenZeile, titelVon, unterschiede, verglichenMit, type MarkeConfig, type Nebenwort } from "./kontoAlternative";
+import { ANKER_BANKKONTO, KT_ID, alternativen, kontext, tabellenZeile, titelVon, titleTagVon, unterschiede, verglichenMit, type MarkeConfig, type Nebenwort } from "./kontoAlternative";
 
 /** Liegt das Foto wirklich im Ordner public? (D11: ein Foto greift nur, wenn die Datei da ist.) */
 const dateiDa = (src: string) => existsSync(path.resolve(__dirname, "../../../public", src.replace(/^\//, "")));
@@ -165,27 +165,35 @@ describe.each(FAELLE)("/blog/$config.slug", ({ name, Seite, config, box, markeNa
   const NAMEN_LISTE = erwartet(config.datenId).map((id) => NAMEN[id]);
   const IDS = ["kt-bank", "norisbank", "bbbank", "consorsbank", "trade-republic", "dkb", ""];
 
-  it("Titel: „Beste <Marke> Alternative 2026: N Konten für Muslime“, unter 60 Zeichen, H1 gleich Title, Meta 150 bis 160, kein „getestet“, Hauptwort und Adresse wie die Karte", () => {
+  it("Titel: „N beste <Marke> Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe“, Title-Tag unter 60 Zeichen, Meta 150 bis 160, Hauptwort und Adresse wie die Karte", () => {
     const c = zeige();
-    expect(TITEL).toBe(`Beste ${config.name} Alternative 2026: ${k.n} Konten für Muslime`);
-    expect(TITEL.length).toBeLessThan(60);
-    expect(norm(TITEL).startsWith(norm(`beste ${hauptwort}`))).toBe(true);
+    // SEO103 Nacht Schritt 2 (titel-korrektur.tsv, Karte E): „verglichen“ statt „getestet“, bis Elias Frage F1 beantwortet hat
+    expect(TITEL).toBe(`${k.n} beste ${config.name} Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe`);
+    const TITLE_TAG = titleTagVon(config, k.n);
+    expect(TITLE_TAG).toBe(`${config.name} Alternative 2026: ${k.n} beste Konten für Muslime`);
+    expect(TITLE_TAG.length).toBeLessThan(60);
+    expect(norm(TITLE_TAG).startsWith(norm(hauptwort))).toBe(true);
+    expect(TITEL).not.toMatch(/getestet/i);
     expect(norm(config.pfad.replace("/blog/", "")).replace(/ /g, "")).toBe(norm(hauptwort).replace(/ /g, ""));
     expect(c.querySelectorAll("h1").length).toBe(1);
     expect(c.querySelector("h1")!.textContent).toBe(TITEL);
-    expect(document.title).toBe(TITEL);
+    expect(document.title).toBe(TITLE_TAG);
     const meta = config.meta(k);
     expect(meta.length).toBeGreaterThanOrEqual(150);
     expect(meta.length).toBeLessThanOrEqual(160);
     expect(norm(meta).startsWith(norm(hauptwort))).toBe(true);
-    expect(`${TITEL} ${meta} ${c.textContent}`).not.toMatch(/getestet|gerankt/i);
+    expect(`${TITEL} ${meta} ${c.textContent}`.replace(TITEL, "")).not.toMatch(/getestet/i);
     expect(`${TITEL} ${meta}`).not.toMatch(/\bBeleg|eingeordnet|\d+\s+\w+\s+im\s+(Überblick|Vergleich)/i);
     expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / ${TITEL}`);
     expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Bankkonto");
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 03\.12\.2026/);
-    const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-logos"]')!;
-    expect(bild.querySelector('[data-vorlage="titelbild-zahl"]')!.textContent).toBe(String(giroAnzahl));
-    expect([...bild.querySelectorAll("ol li [title]")].map((l) => l.getAttribute("title"))).toEqual(giroTop3.map((a) => a.name));
+    // Schritt 2 (Bildart B1, „57 Bankkonten“ verworfen): die Top 3 des Bankkonto-Vergleichs als Podest mit echtem Platz, keine große Zahl
+    const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-startseiten"]')!;
+    expect(c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-zahl"]')).toBeNull();
+    expect(bild.getAttribute("aria-label")).toContain(giroTop3.map((a) => a.name).join(", "));
+    expect(bild.querySelector('[data-vorlage="nr-eins"]')!.textContent).toBe("Nr. 1");
+    expect([...bild.querySelectorAll('[data-vorlage="nr-platz"]')].map((n) => n.textContent)).toEqual(["Nr. 2", "Nr. 3"]);
+    expect(bild.querySelectorAll("[data-platz] > img").length).toBe(3);
   });
 
   it("Kannibalisierung: weder „bestes Konto“ noch „bestes Bankkonto“ im Titel, in den Überschriften und in der Box; die Marke steht in Titel, H2, Tabelle und Fragen", () => {
@@ -608,9 +616,9 @@ describe("Besonderheiten der Marken", () => {
     const titel = FAELLE.map((f) => titelVon(f.config, kontext(f.config).n));
     expect(new Set(titel).size).toBe(3);
     expect(titel).toEqual([
-      "Beste Revolut Alternative 2026: 7 Konten für Muslime",
-      "Beste N26 Alternative 2026: 7 Konten für Muslime",
-      "Beste Sparkasse Alternative 2026: 7 Konten für Muslime",
+      "7 beste Revolut Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe",
+      "7 beste N26 Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe",
+      "7 beste Sparkasse Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe",
     ]);
     const metas = FAELLE.map((f) => f.config.meta(kontext(f.config)));
     expect(new Set(metas).size).toBe(3);

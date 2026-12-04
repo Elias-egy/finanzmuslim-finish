@@ -9,7 +9,7 @@ import { depotAnzeige } from "@/data/anzeige/depot";
 import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA } from "@/data/halalDepotSaetze";
 import { fotoDa } from "@/lib/blogFotos";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
-import SBrokerVsTradeRepublic, { DATEN_AUSSAGEN, H1_TITEL, META, TITEL, TITELBILD_LOGOS, TITELBILD_PODEST } from "./SBrokerVsTradeRepublic";
+import SBrokerVsTradeRepublic, { DATEN_AUSSAGEN, H1_TITEL, META, TITEL, TITELBILD_LOGOS, TITELBILD_PODEST, TITLE_TAG } from "./SBrokerVsTradeRepublic";
 
 const DEPOT_AUFRUF_ZIEL = "/vergleich/depot";
 const ANKER_DEPOT = ANKER_VERGLEICH["/vergleich/depot"];
@@ -89,17 +89,19 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     expect(topDrei()[0].anbieter.id).toBe(SB);
   });
 
-  it("Title und H1: Hauptwort „S Broker vs Trade Republic“ vorn, Jahr 2026, Title unter 60 Zeichen, H1 gleich dem Title, Meta 150 bis 160 Zeichen", () => {
-    expect(TITEL).toBe("S Broker vs Trade Republic vs Smartbroker+ für Muslime 2026");
-    expect(TITEL.length).toBeLessThan(60);
-    expect(TITEL.toLowerCase().startsWith("s broker vs trade republic")).toBe(true);
-    expect(TITEL).toMatch(/2026/);
-    expect(H1_TITEL).toBe(TITEL);
+  it("Title und H1: Hauptwort „S Broker vs Trade Republic“ vorn, Jahr 2026, Title unter 60 Zeichen, H1 nach Karte B5, Meta 150 bis 160 Zeichen", () => {
+    // SEO103 Nacht Schritt 2 (titel-korrektur.tsv, Karte B5): H1 wörtlich, Title-Tag kürzer
+    expect(H1_TITEL).toBe("S Broker vs Trade Republic vs Smartbroker+: Welches Depot ist das beste für Muslime in 2026?");
+    expect(TITLE_TAG).toBe("S Broker vs Trade Republic vs Smartbroker+ für Muslime 2026");
+    expect(TITLE_TAG.length).toBeLessThan(60);
+    expect(TITLE_TAG.toLowerCase().startsWith("s broker vs trade republic")).toBe(true);
+    expect(TITLE_TAG).toMatch(/2026/);
+    expect(TITEL).toBe(H1_TITEL);
     expect(META.length).toBeGreaterThanOrEqual(150);
     expect(META.length).toBeLessThanOrEqual(160);
     expect(META).toContain(`${von(SB, "halalEtfsFonds").replace(/ /g, " ")} Halal ETFs`);
     const c = zeige();
-    expect(document.title).toBe(TITEL);
+    expect(document.title).toBe(TITLE_TAG);
     expect(c.querySelectorAll("h1").length).toBe(1);
     expect(c.querySelector("h1")!.textContent).toBe(H1_TITEL);
     expect(c.querySelector("h1")!.innerHTML).not.toMatch(/<br|<span/);

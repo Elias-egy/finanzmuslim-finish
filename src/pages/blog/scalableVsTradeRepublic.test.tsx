@@ -8,7 +8,7 @@ const DEPOT_AUFRUF_ZIEL = "/vergleich/depot";
 const ANKER_DEPOT = ANKER_VERGLEICH["/vergleich/depot"];
 import { depotAnzahl, depotOhneZinsen, depotReihe } from "@/data/depotRatgeber";
 import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA } from "@/data/halalDepotSaetze";
-import ScalableVsTradeRepublic, { DATEN_AUSSAGEN, H1_TITEL, META, scalableVorn, TITEL, TITELBILD_PODEST } from "./ScalableVsTradeRepublic";
+import ScalableVsTradeRepublic, { DATEN_AUSSAGEN, H1_TITEL, META, scalableVorn, TITEL, TITELBILD_PODEST, TITLE_TAG } from "./ScalableVsTradeRepublic";
 
 /**
  * SEO86: Die Paarseite sagt „Scalable Capital liegt vorn“ im ersten Satz. Das stimmt nur, solange die Daten des Depot-Vergleichs es
@@ -74,8 +74,10 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     const c = zeige();
     // A1 (Runde 4): kürzer gefasst, am Laptop höchstens drei Zeilen (gemessen in Chrome bei 1440: drei Zeilen), Hauptbegriff vorn
     // 03.12.2026 (SEO103-8, Tor S-JAHR): Jahr in H1 und Title, beide gleich und unter 60 Zeichen (am Handy zwei Zeilen, R2)
-    expect(H1_TITEL).toBe("Scalable Capital vs Trade Republic vs S Broker 2026");
-    expect(H1_TITEL.length).toBeLessThan(60);
+    // SEO103 Nacht Schritt 2 (titel-korrektur.tsv, Karte B1): H1 wörtlich, Title-Tag kürzer und unter 60 Zeichen
+    expect(H1_TITEL).toBe("Scalable Capital vs Trade Republic vs S Broker: Welches Depot ist das beste für Muslime in 2026?");
+    expect(TITLE_TAG).toBe("Scalable Capital vs Trade Republic vs S Broker für Muslime");
+    expect(TITLE_TAG.length).toBeLessThan(60);
     expect(TITEL).toBe(H1_TITEL);
     const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
     expect(kopf.getAttribute("data-variante")).toBe("base44");
@@ -416,12 +418,13 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
   it("Title und Meta: Hauptwort vorn, Jahr im Title, „für Muslime“ in der Meta, Meta 150 bis 160 Zeichen", () => {
     expect(TITEL.toLowerCase().startsWith("scalable capital vs trade republic")).toBe(true);
     expect(TITEL).toMatch(/2026/);
-    expect(TITEL.length).toBeLessThan(60);
+    expect(TITLE_TAG.toLowerCase().startsWith("scalable capital vs trade republic")).toBe(true);
+    expect(TITLE_TAG.length).toBeLessThan(60);
     expect(META).toMatch(/für Muslime/);
     expect(META.length).toBeGreaterThanOrEqual(150);
     expect(META.length).toBeLessThanOrEqual(160);
     zeige();
-    expect(document.title).toBe(TITEL);
+    expect(document.title).toBe(TITLE_TAG);
   });
 
   it("nur Scalable Capital und S Broker tragen einen Partnerlink: im Text mit Sternchen, an den Knöpfen ohne; alle mit rel sponsored, ohne Etikett; ein Hinweis steht über den Fragen (D6); Trade Republic steht ohne Link", () => {

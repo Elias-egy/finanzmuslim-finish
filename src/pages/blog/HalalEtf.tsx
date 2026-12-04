@@ -88,7 +88,10 @@ export const etfListe = etfListeAlle.filter((e) => !NICHT_IM_BEITRAG.includes(e.
 /* Titel wörtlich nach B3: Hauptwort vorn, Doppelpunkt (Elias SEO99-17), die Zahl ist die der ETFs, die der Beitrag wirklich listet. */
 const PFAD = "/blog/halal-etf";
 const URL_VOLL = `${SITE}${PFAD}`;
-const TITEL = `Halal ETF 2026: die ${etfListe.length} besten im ganzen Überblick`;
+/** H1 nach Karte A2 der Themenliste (SEO103 Nacht Schritt 2, titel-korrektur.tsv): „N beste Halal ETFs in 2026: der komplette Vergleich“, N aus der Liste. */
+export const TITEL = `${etfListe.length} beste Halal ETFs in 2026: der komplette Vergleich`;
+/** Title-Tag unter 60 Zeichen (52). */
+export const TITLE_TAG = `Halal ETF 2026: die ${etfListe.length} besten Halal ETFs im Vergleich`;
 const META = `${etfListe.length} Halal ETFs im Vergleich: Kosten in Euro bei 10.000 €, Fondsgröße, Rendite über 1, 3 und 5 Jahre und bei wie vielen Depots du jeden ETF kaufen kannst.`;
 /** Teilen- und Schema-Bild (M9, Runde 4 Nacharbeit): das neue blaue Titelbild „7 Halal ETFs“ mit den Logos (aus der Seite gerendert), nicht mehr das alte mit „8“ und dem Sukuk. Die alte Datei liegt unverändert daneben. */
 const TITELBILD = "/bilder/blog/halal-etf/beste-halal-etfs-2026-7-halal-etfs.jpg";
@@ -555,7 +558,7 @@ const HalalEtf = () => {
 
   return (
     <main className="bg-background">
-      <Seo title={TITEL} description={META} path={PFAD} image={`${SITE}${TITELBILD}`} jsonLd={graph()} />
+      <Seo title={TITLE_TAG} description={META} path={PFAD} image={`${SITE}${TITELBILD}`} jsonLd={graph()} />
       <Base44Seite
         kopf={
           <Base44Kopf

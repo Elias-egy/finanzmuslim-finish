@@ -11,6 +11,7 @@ import KontoAlternativeSeite, {
   kontext,
   nennenMitArtikel,
   titelVon,
+  titleTagVon,
   type MarkeConfig,
   type Nebenwort,
 } from "./kontoAlternative";
@@ -163,6 +164,7 @@ export const CONFIG: MarkeConfig = {
 };
 
 export const TITEL = titelVon(CONFIG, kontext(CONFIG).n);
+export const TITLE_TAG = titleTagVon(CONFIG, kontext(CONFIG).n);
 
 const N26Alternative = () => <KontoAlternativeSeite marke={CONFIG} />;
 

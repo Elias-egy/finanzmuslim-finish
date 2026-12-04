@@ -32,8 +32,9 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect([...autor.children].map((k) => k.tagName)).toEqual(["IMG", "DIV"]);
     expect([...autor.children[1].children].map((k) => k.tagName)).toEqual(["P", "P"]);
     for (const k of ["flex", "md:block"]) expect(autor.className).toContain(k);
-    // R2: am Handy höchstens zwei Zeilen Titel (Größe wie gemessen), Pfad eine Zeile
-    expect(c.querySelector("h1")!.className).toContain("text-[clamp(22px,6.2vw,26px)]");
+    // Schritt 2 (W6): am Handy 28/36 wie Base44, bis zu drei Zeilen; Pfad eine Zeile
+    expect(c.querySelector("h1")!.className).toContain("text-[28px]");
+    expect(c.querySelector("h1")!.className).toContain("leading-[36px]");
     expect(c.querySelector("nav")!.className).toContain("truncate");
     expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 16\.08\.2026.*Aktualisiert 16\.08\.2026/);
     const teilen = c.querySelector('[data-vorlage="teilen"]')!;

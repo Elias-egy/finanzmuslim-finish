@@ -279,7 +279,9 @@ const NAMEN = "Scalable Capital vs Trade Republic vs S Broker";
  * Änderung 03.12.2026 (SEO103-8, Tor S-JAHR): Das Jahr gehört in Title und H1, beide bleiben unter 60 Zeichen (51), beginnen mit der Adresse „Scalable Capital vs Trade Republic“
  * und stehen am Handy in zwei Zeilen (R2). „Vergleich für Muslime“ fiel dafür weg und steht in Meta, Einstieg und Fazit; vorher: H1 „…: Vergleich für Muslime“ (69 Zeichen), Title „… für Muslime“.
  */
-export const H1_TITEL = `${NAMEN} 2026`;
+export const H1_TITEL = `${NAMEN}: Welches Depot ist das beste für Muslime in 2026?`;
+/** Title-Tag (SEO103 Nacht Schritt 2, titel-korrektur.tsv, B1): kürzer als die H1, unter 60 Zeichen (58). Die H1 ist die Karte B1 der Themenliste, wörtlich. */
+export const TITLE_TAG = `${NAMEN} für Muslime`;
 export const TITEL = H1_TITEL;
 export const META = `Scalable Capital, Trade Republic oder S Broker? Der Vergleich für Muslime: Zinsen, Halal ETFs, Order und Sparplan, dazu S Broker mit ${zahl(sbE)} Halal ETFs.`;
 
@@ -545,7 +547,7 @@ const foto = (k: keyof typeof STARTSEITE) => ({ src: STARTSEITE[k].src, alt: STA
 
 const ScalableVsTradeRepublic = () => (
   <main className="bg-background">
-    <Seo title={TITEL} description={META} path={PFAD} jsonLd={graph()} />
+    <Seo title={TITLE_TAG} description={META} path={PFAD} jsonLd={graph()} />
     <Base44Seite
       kopf={
         <Base44Kopf

@@ -2,6 +2,14 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { beitragPfad, wissenBeitraege } from "./wissenBeitraege";
 import { alleRouten, weiterleitungen, wissenUmzug } from "./routen";
+import { TITEL as TITEL_HALAL_ETF } from "@/pages/blog/HalalEtf";
+import { TITEL as TITEL_BANKKONTO } from "@/pages/blog/BestesBankkontoFuerMuslime";
+import { TITEL as TITEL_TR_ALT } from "@/pages/blog/TradeRepublicAlternative";
+import { H1_TITEL as TITEL_SCALABLE } from "@/pages/blog/ScalableVsTradeRepublic";
+import { H1_TITEL as TITEL_S_BROKER } from "@/pages/blog/SBrokerVsTradeRepublic";
+import { TITEL as TITEL_REVOLUT } from "@/pages/blog/RevolutAlternative";
+import { TITEL as TITEL_N26 } from "@/pages/blog/N26Alternative";
+import { TITEL as TITEL_SPARKASSE } from "@/pages/blog/SparkasseAlternative";
 
 /* SEO43: /wissen wird /blog. Das Register, die Sitemap und die Weiterleitungen müssen dieselben Adressen tragen,
    und das Datum auf der Übersicht ist das Datum, das die Seite selbst zeigt. */
@@ -63,9 +71,22 @@ describe("Blog-Register", () => {
     const b = (slug: string) => wissenBeitraege.find((x) => x.slug === slug)!;
     expect(b("halal-etfs").desc).toMatch(/sieben Halal ETFs/);
     expect(b("halal-etfs").desc).not.toMatch(/\bacht\b/);
-    expect(b("scalable-capital-vs-trade-republic").name).toBe("Scalable Capital vs Trade Republic vs S Broker");
+    expect(b("scalable-capital-vs-trade-republic").name).toBe("Scalable Capital vs Trade Republic vs S Broker: Welches Depot ist das beste für Muslime in 2026?");
     expect(b("scalable-capital-vs-trade-republic").desc).not.toMatch(/Sukuk/);
     expect(b("bestes-bankkonto-fuer-muslime").desc).not.toMatch(/Girokonto|KT Bank/);
     expect(b("bestes-bankkonto-fuer-muslime").desc).toMatch(/sieben Bankkonten/);
+  });
+
+  // SEO103 Nacht Schritt 2 (titel-korrektur.tsv): der Name in der Übersicht ist die H1 des Beitrags; die Zahl N steht in der H1 aus den Daten, hier gegengeprüft.
+  it("der Name der acht Beiträge in der Übersicht ist wortgleich die H1 der Seite", () => {
+    const name = (slug: string) => wissenBeitraege.find((x) => x.slug === slug)!.name;
+    expect(name("halal-etfs")).toBe(TITEL_HALAL_ETF);
+    expect(name("bestes-bankkonto-fuer-muslime")).toBe(TITEL_BANKKONTO);
+    expect(name("trade-republic-alternative")).toBe(TITEL_TR_ALT);
+    expect(name("scalable-capital-vs-trade-republic")).toBe(TITEL_SCALABLE);
+    expect(name("s-broker-vs-trade-republic")).toBe(TITEL_S_BROKER);
+    expect(name("revolut-alternative")).toBe(TITEL_REVOLUT);
+    expect(name("n26-alternative")).toBe(TITEL_N26);
+    expect(name("sparkasse-alternative")).toBe(TITEL_SPARKASSE);
   });
 });

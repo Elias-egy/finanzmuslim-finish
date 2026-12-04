@@ -1367,9 +1367,9 @@ export const SchlussAufruf = ({
 /**
  * Ruhige Tabelle (B1, Base44): feine Linien auch zwischen den Spalten, keine runden Ecken, Kopf leicht getönt, erste Spalte „Merkmal“
  * fett. `hervorgehobeneSpalte` ist die Nummer der Anbieter-Spalte (0 ist die erste Anbieter-Spalte, nicht die Merkmal-Spalte); sie
- * wird hellblau hinterlegt (Zellen 7 %, Kopf 13 %), gedacht für unseren Dritten. Am Handy wischt man die Tabelle seitlich, die
- * Merkmal-Spalte klebt, die Seite selbst läuft nicht quer; bei bis zu drei Anbieter-Spalten passen alle bei 390 px ganz ins Bild (kurze
- * Zellen, in der Zelle höchstens zwei Zeilen). Im Dunklen ist die hinterlegte Spalte stärker getönt. Abstand wie ein Bild: 24 px davor,
+ * wird hellblau hinterlegt (Zellen 7 %, Kopf 13 %), gedacht für unseren Dritten. Am Handy wischt man die Tabelle seitlich (eigener Rahmen
+ * mit overflow-x), die Merkmal-Spalte klebt, die Seite selbst läuft nicht quer; die nächste Spalte beginnt rechts angeschnitten, damit man das
+ * Wischen sieht (Elias seo102-02: größere Vergleiche am Handy swipen, nicht auf zwei Merkmale kürzen). Im Dunklen ist die hinterlegte Spalte stärker getönt. Abstand wie ein Bild: 24 px davor,
  * 48 px danach.
  */
 export const RuhigeTabelle = ({
@@ -1415,32 +1415,22 @@ export const RuhigeTabelle = ({
   }, []);
 
   const zelle = cn("border", LINIE);
-  // SEO103 Nacht (Elias zum zehnten Mal: am Handy „zusammengequetscht“, Maß Base44: Zelle 16/28, Innenrand 8/12, kein seitliches Wischen):
-  // Am Handy (unter md) steht eine Tabelle mit nur einer Wertespalte als Tabelle, die Zellen brechen um. Ab zwei Wertespalten (drei und mehr Spalten
-  // in 350 px) wird jede Zeile eine Karte: das Merkmal als Titel, darunter je Spalte Name und Wert (gleicher Inhalt, nur gestapelt; der Kopf bleibt für
-  // Screenreader). Ab md bleibt es die Tabelle wie bisher. Die Kartenform hängt nur an CSS, der Inhalt steht einmal im Dokument.
-  const karten = spalten.length >= 2;
+  // SEO103 Nacht, Schritt 2 (Elias seo102-02: „Die anderen haben doch teilweise auch größere Vergleiche, die man einfach dann auf dem Handy swipen kann … Warum hast du auf dem Handy
+  // immer nur so 2 Vergleiche?“): Am Handy bleibt es eine echte Tabelle mit allen Merkmalen. Der Rahmen (overflow-x-auto) wischt seitlich, die erste Spalte (Name) bleibt beim
+  // Wischen stehen (sticky, opaker Grund), Zelle 16/28, Innenrand 8 oben und unten, 12 links und rechts. Die Mindestbreiten sind so gewählt, dass in 350 px die erste Spalte (128 px) und
+  // eine Wertespalte ganz stehen und die nächste Spalte rechts angeschnitten beginnt: so sieht man, dass man wischen kann. Ab md gilt, was vorher galt.
   const wenige = spalten.length <= 3;
-  const minZelle = wenige ? "min-w-0 md:min-w-[136px]" : kompakt ? "min-w-0 md:min-w-[84px]" : "min-w-0 md:min-w-[136px]";
-  const minMerkmal = wenige ? "min-w-0 md:min-w-[136px]" : kompakt ? "min-w-0 md:min-w-[96px]" : "min-w-0 md:min-w-[136px]";
+  const minZelle = wenige ? "min-w-[132px] md:min-w-[136px]" : kompakt ? "min-w-[140px] md:min-w-[84px]" : "min-w-[140px] md:min-w-[136px]";
+  const minMerkmal = wenige ? "min-w-[128px] md:min-w-[136px]" : kompakt ? "min-w-[128px] md:min-w-[96px]" : "min-w-[128px] md:min-w-[136px]";
   const innen = kompakt
     ? "px-3 py-2 text-[16px] leading-[28px] md:px-2.5 md:py-3 md:text-[15px] md:leading-[24px]"
     : "px-3 py-2 text-[16px] leading-[28px] md:px-3.5 md:py-3 md:text-[16px] md:leading-[26px]";
   const kopfZelle = cn(zelle, innen, "text-left align-bottom font-bold text-foreground");
-  // Kartenform unter md (nur mit `karten`): Tabellenteile werden Blöcke.
-  const kTabelle = karten && "max-md:block max-md:border-0";
-  const kKopf = karten && "max-md:sr-only";
-  const kRumpf = karten && "max-md:block";
-  const kZeile = karten && "max-md:mb-4 max-md:block max-md:border max-md:border-[hsl(var(--blog-linie))]";
-  const kMerkmal = karten && "max-md:static max-md:block max-md:w-auto max-md:border-0 max-md:px-5 max-md:pb-2 max-md:pt-4";
-  const kWert =
-    karten &&
-    "max-md:block max-md:border-0 max-md:px-5 max-md:pb-3 max-md:pt-0 max-md:before:block max-md:before:text-[14px] max-md:before:font-semibold max-md:before:leading-5 max-md:before:text-foreground/60 max-md:before:content-[attr(data-label)] last:max-md:pb-4";
   return (
     <figure data-vorlage="ruhige-tabelle" className="mb-12 mt-11 max-w-[760px] [:is(h2,h3)+&]:mt-6 [:is(h2,h3)+div>&]:mt-6">
       <div ref={rahmen} className="overflow-x-auto">
-        <table aria-label={beschriftung} className={cn("w-full border-collapse border", LINIE, TEXT_FARBE, kTabelle)}>
-          <thead className={cn(kKopf)}>
+        <table aria-label={beschriftung} className={cn("w-full border-collapse border", LINIE, TEXT_FARBE)}>
+          <thead>
             <tr>
               <th scope="col" className={cn(kopfZelle, KOPF_GRUND, "sticky left-0 z-10", kompakt ? "md:w-[20%]" : "md:w-[30%]", minMerkmal)}>
                 {merkmalTitel || <span className="sr-only">Merkmal</span>}
@@ -1467,25 +1457,23 @@ export const RuhigeTabelle = ({
               ))}
             </tr>
           </thead>
-          <tbody className={cn(kRumpf)}>
+          <tbody>
             {zeilen.map((z) => (
-              <tr key={z.schluessel} className={cn(kZeile)}>
+              <tr key={z.schluessel}>
                 <th
                   scope="row"
-                  className={cn(zelle, GRUND, innen, "sticky left-0 z-10 text-left align-middle font-bold text-foreground", minMerkmal, kMerkmal)}
+                  className={cn(zelle, GRUND, innen, "sticky left-0 z-10 text-left align-middle font-bold text-foreground", minMerkmal)}
                 >
                   {z.merkmal}
                 </th>
                 {z.werte.map((w, i) => (
                   <td
                     key={spalten[i] ?? i}
-                    data-label={i === nrEinsSpalte ? `${spalten[i]} (unsere Nr. 1)` : spalten[i]}
                     className={cn(
                       zelle,
                       innen,
                       "align-middle",
                       minZelle,
-                      kWert,
                       i === nrEinsSpalte && "bg-[hsl(var(--blog-akzent)/0.08)]",
                       i === hervorgehobeneSpalte && "bg-primary/[0.07] dark:bg-primary/[0.15]",
                     )}
@@ -1619,7 +1607,7 @@ export const NR_GRAU = "text-foreground/55";
  * `bilder` stehen in der Reihenfolge der Plätze, der erste ist Platz 1. Platz 1 steht in der Mitte, größer (Breite etwa 1,15-fach) und
  * höher gestellt, mit der kleinen Marke „Nr. 1“ darüber; Platz 2 links und Platz 3 rechts, tiefer. Kein „vs“, kein Band, kein Satz.
  * Jede Kachel zeigt oben das Foto bündig zum Bildinhalt, unten eine weiße Kachel mit Logo oder Namen. Am Handy sitzt das Bild mit
- * rundum Rand in der Hintergrundfarbe der Seite (16 px links und rechts wie der Text), am Laptop steht es rechts neben dem Titel.
+ * rundum Rand in der Hintergrundfarbe der Seite (20 px links und rechts wie der Text), am Laptop steht es rechts neben dem Titel.
  * Seitenverhältnis 705 : 421 wie das Bild im Kopf. Welche Fotos und in welcher Reihenfolge, entscheidet der Beitrag aus seinen Daten.
  * Aufruf: `<BeitragsKopf bild={<TitelbildStartseiten bilder={[{ src, name, domain }, …]} alt="…" />} … />`
  */
@@ -1636,7 +1624,7 @@ export const TitelbildStartseiten = ({ bilder, alt }: { bilder: StartseitenBild[
       role="img"
       aria-label={alt}
       data-vorlage="titelbild-startseiten"
-      className="bg-[hsl(var(--blog-grund))] px-4 md:px-0"
+      className="bg-[hsl(var(--blog-grund))] px-5 md:px-0"
     >
       <div className="relative aspect-[705/421] w-full">
         {folge.map((i) => {

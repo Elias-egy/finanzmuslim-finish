@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, TitelbildStartseiten, brotkrumenSchema, faqSchema, type Frage, type StartseitenBild } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -159,6 +159,49 @@ const FOTOS: Record<string, EintragFoto | null> = {
   dkb: foto("/blog/islamische-bank/dkb-girokonto.jpg", "Bildschirmfoto der Bankkonto-Seite der DKB", 1440, 721),
   revolut: foto("/blog/islamische-bank/revolut-girokonto.jpg", "Bildschirmfoto der Bankkonto-Seite von Revolut", 1440, 721),
 };
+/**
+ * Titelbild der Konto-Beiträge (SEO103 Nacht Schritt 2, Elias seo102-18: „dieses 57 Bankkontenbild ist Katastrophe“ … „oder der Vergleich links, die 3, da machst du es wie bei
+ * Scalable Trade Republic S-Broker“; ENDSYSTEM Bildart B1): die drei vordersten Konten des Bankkonto-Vergleichs (giroTop3) nebeneinander als Bildschirmfotos der Anbieterseite, darüber der
+ * echte Platz aus giroReihe, Platz 1 in der Mitte größer, derselbe Baustein wie im Kopf von /blog/scalable-capital-vs-trade-republic. Ausschnitt je Foto: das Norisbank-Foto zeigt in
+ * der Mitte den Mauszeiger und das Consorsbank-Foto unten den Mauszeiger (und rechts die Finanztip-Karte), darum die Lage links bzw. rechts und bei Consorsbank der Anschnitt unten.
+ * Fehlt eines der drei Fotos, bleibt es beim bisherigen Logo-Titelbild (Lücke, nicht der nächste Platz).
+ */
+const PODEST_LAGE: Record<string, { ausschnitt: string; oben?: number; unten?: number }> = {
+  norisbank: { ausschnitt: "0%" },
+  bbbank: { ausschnitt: "20%" },
+  consorsbank: { ausschnitt: "88%", unten: 0.24 },
+  "kt-bank": { ausschnitt: "50%" },
+  dkb: { ausschnitt: "50%" },
+  revolut: { ausschnitt: "50%" },
+  "trade-republic": { ausschnitt: "48%" },
+};
+export const kontoPodest = (): StartseitenBild[] | null => {
+  const drei = giroTop3.map((a) => ({ a, key: SCHLUESSEL[a.id] }));
+  if (drei.length < 3 || drei.some(({ key }) => !key || !FOTOS[key])) return null;
+  return drei.map(({ a, key }) => ({
+    src: FOTOS[key]!.src,
+    name: a.name,
+    domain: a.domain,
+    platz: giroReihe.findIndex((x) => x.id === a.id) + 1,
+    ...(PODEST_LAGE[key] ?? { ausschnitt: "50%" }),
+  }));
+};
+export const KontoTitelbild = () => {
+  const bilder = kontoPodest();
+  if (!bilder) {
+    return (
+      <Base44TitelbildLogos
+        zahl={giroAnzahl}
+        bezeichnung="Bankkonten"
+        anbieter={GIRO_LOGOS}
+        alt={`${giroAnzahl} Bankkonten im Vergleich, vorn ${GIRO_LOGOS.map((l) => l.name).join(", ")}, finanzmuslim`}
+      />
+    );
+  }
+  const namen = bilder.map((b) => b.name);
+  return <TitelbildStartseiten bilder={bilder} alt={`Die Bankkonto-Seiten von ${namen.join(", ")} als Podest, ${namen[0]} auf Platz 1`} />;
+};
+
 const NAMEN: Record<string, string> = {
   "kt-bank": "KT Bank",
   norisbank: "Norisbank",
@@ -424,7 +467,13 @@ export type MarkeConfig = {
   imListeSchema: string;
 };
 
-export const titelVon = (c: MarkeConfig, n: number) => `Beste ${c.name} Alternative 2026: ${n} Konten für Muslime`;
+/**
+ * H1 nach Karte E der Themenliste (SEO103 Nacht Schritt 2, titel-korrektur.tsv): „N beste XY Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe“.
+ * „verglichen“ statt „getestet“, bis Elias Frage F1 beantwortet hat (ENDSYSTEM 2.6). N ist die Zahl der Konten der Liste.
+ */
+export const titelVon = (c: MarkeConfig, n: number) => `${n} beste ${c.name} Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe`;
+/** Title-Tag, unter 60 Zeichen (52 bis 57). */
+export const titleTagVon = (c: MarkeConfig, n: number) => `${c.name} Alternative 2026: ${n} beste Konten für Muslime`;
 
 /** „die KT Bank“, „die Norisbank“, aber „Trade Republic“, „Revolut“: der Name mit Artikel im Satz. */
 export const artikel = (name: string) => (["KT Bank", "Norisbank", "BBBank", "Consorsbank", "DKB"].includes(name) ? `die ${name}` : name);
@@ -579,19 +628,14 @@ const KontoAlternativeSeite = ({ marke: c }: { marke: MarkeConfig }) => {
 
   return (
     <main className="bg-background">
-      <Seo title={titel} description={meta} path={c.pfad} jsonLd={graph(c, titel, meta, k.konten, fragen)} />
+      <Seo title={titleTagVon(c, k.n)} description={meta} path={c.pfad} jsonLd={graph(c, titel, meta, k.konten, fragen)} />
       <Base44Seite
         kopf={
           <Base44Kopf
             titel={titel}
             rubrik="Bankkonto"
             bild={
-              <Base44TitelbildLogos
-                zahl={giroAnzahl}
-                bezeichnung="Bankkonten"
-                anbieter={GIRO_LOGOS}
-                alt={`${giroAnzahl} Bankkonten im Vergleich, vorn ${GIRO_LOGOS.map((l) => l.name).join(", ")}, finanzmuslim`}
-              />
+              <KontoTitelbild />
             }
             veroeffentlicht={c.veroeffentlicht}
             aktualisiert={c.aktualisiert}
