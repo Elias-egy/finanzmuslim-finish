@@ -73,9 +73,10 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
   it("R1 bis R3, D4: Pfad „Blog / Titel“, Rubrik „Depot“, Titel wörtlich, Autor gestapelt, rechts das Podest mit S Broker in der Mitte, Nr. 1, kein „vs“", () => {
     const c = zeige();
     // A1 (Runde 4): kürzer gefasst, am Laptop höchstens drei Zeilen (gemessen in Chrome bei 1440: drei Zeilen), Hauptbegriff vorn
-    expect(H1_TITEL).toBe("Scalable Capital vs Trade Republic vs S Broker: Vergleich für Muslime");
-    expect(H1_TITEL.length).toBeLessThanOrEqual(70);
-    expect(TITEL.length).toBeLessThan(60);
+    // 03.12.2026 (SEO103-8, Tor S-JAHR): Jahr in H1 und Title, beide gleich und unter 60 Zeichen (am Handy zwei Zeilen, R2)
+    expect(H1_TITEL).toBe("Scalable Capital vs Trade Republic vs S Broker 2026");
+    expect(H1_TITEL.length).toBeLessThan(60);
+    expect(TITEL).toBe(H1_TITEL);
     const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
     expect(kopf.getAttribute("data-variante")).toBe("base44");
     const pfad = kopf.querySelector('nav[aria-label="Brotkrumen"]')!;
@@ -126,7 +127,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(hookAbsaetze[0].textContent).toMatch(/^Jeder vergleicht Kosten\. Als Muslim/);
     // V4: „Halal ETFs“ wird im Einstieg erklärt
     expect(hookAbsaetze[0].textContent).toMatch(/islamisch geprüfte Fonds, die du an der Börse kaufst/);
-    expect(hookAbsaetze[1].textContent).toMatch(/^Die drei unterscheiden sich vor allem hier: S Broker hat die größte Halal-Auswahl und die günstigste Order, Scalable Capital nur deutsche Börsen, Trade Republic als einzige einen Sparplan jede Woche\. Ohne Zinsen geht es bei allen drei\.$/);
+    expect(hookAbsaetze[1].textContent).toMatch(/^Die drei unterscheiden sich hier: S Broker hat die größte Halal-Auswahl und unter 250\u00a0€ die günstigste Order, Scalable Capital nur deutsche Börsen, Trade Republic als einzige einen Sparplan jede Woche\. Ohne Zinsen geht es bei allen drei\.$/);
     expect(hookAbsaetze[2].textContent).toMatch(/^S Broker liegt in unserem Vergleich von 70 Depots auf Platz 1 und hat mit 11 von 12 die meisten Halal ETFs, unter den zwei Apps liegt Scalable Capital vorn\./);
     expect(c.querySelector("#das-wichtigste")).toBeNull();
     expect(c.textContent).not.toMatch(/Das Wichtigste/);
@@ -177,7 +178,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     const nimm = [...abschnitt.querySelectorAll("p")].map((p) => p.textContent ?? "").filter((t) => t.startsWith("Nimm "));
     expect(nimm.map((t) => /^Nimm (.+?)(?: \(Nr\.\u00a0\d+(?: bei uns)?\))?(?: nur)?, wenn/.exec(t)![1])).toEqual(["S Broker", "Scalable Capital", "Trade Republic"]);
     // V3 (Runde 4): S Broker mit der kompletten Auswahl zu den günstigsten Konditionen, kein Satz lässt einen anderen besser als S Broker wirken
-    expect(nimm[0]).toBe("Nimm S Broker (Nr.\u00a01 bei uns), wenn du fast die komplette Halal-Auswahl (11 von 12 Halal ETFs und Fonds) zu den günstigsten Konditionen willst: Die Order kostet 0,95 €, die günstigste der drei.");
+    expect(nimm[0]).toBe("Nimm S Broker (Nr.\u00a01 bei uns), wenn du fast die komplette Halal-Auswahl (11 von 12 Halal ETFs und Fonds) zu den günstigsten Konditionen willst: Die Order kostet 0,95 €, bei Orders unter 250\u00a0€ die günstigste der drei.");
     // VG24-08: der Platz aus depotReihe steht in jeder Zeile
     const rangNimm = (id: string) => depotReihe.findIndex((a) => a.id === id) + 1;
     expect(nimm[1]).toBe(`Nimm Scalable Capital (Nr.\u00a0${rangNimm("scalable-capital-free-broker")}), wenn du die App schon hast und dir 8 Halal ETFs reichen.`);
@@ -267,7 +268,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     const fazitAbsaetze = c.querySelector("#fazit")!.closest("section")!.querySelectorAll(":scope > div:first-of-type p");
     // N4: drei kurze Absätze, S Broker zuerst als unsere Nr. 1 (Platz aus den Daten), dann Scalable, dann Trade Republic ehrlich, keine Wiederholung
     expect(fazitAbsaetze.length).toBe(3);
-    expect(fazitAbsaetze[0].textContent).toMatch(/^S Broker liegt in unserem Vergleich auf Platz 1 von 70 Depots: Du kaufst dort 11 von 12 Halal ETFs und Fonds und zahlst mit 0,95 € die günstigste Order der drei\.$/);
+    expect(fazitAbsaetze[0].textContent).toMatch(/^S Broker liegt in unserem Vergleich auf Platz 1 von 70 Depots: Du kaufst dort 11 von 12 Halal ETFs und Fonds und zahlst mit 0,95 € bei Orders unter 250\u00a0€ die günstigste Order der drei\.$/);
     expect(fazitAbsaetze[1].textContent).toMatch(/^Zwischen den zwei bekannten Apps liegt Scalable Capital .*Trade Republic passt nur, wenn du die App schon hast/);
     expect((c.querySelector("#fazit")!.closest("section")!.textContent ?? "").match(/S Broker/g)!.length).toBe(1);
     // Fund 10: kein Prüf-Jargon, keine Methodik-Absätze
@@ -412,9 +413,11 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(c.querySelector("#haeufige-fragen")!.textContent).toBe("Häufige Fragen");
   });
 
-  it("Title und Meta: Hauptwort vorn, „für Muslime“ im Titel, Meta 150 bis 160 Zeichen", () => {
+  it("Title und Meta: Hauptwort vorn, Jahr im Title, „für Muslime“ in der Meta, Meta 150 bis 160 Zeichen", () => {
     expect(TITEL.toLowerCase().startsWith("scalable capital vs trade republic")).toBe(true);
-    expect(TITEL).toMatch(/für Muslime/);
+    expect(TITEL).toMatch(/2026/);
+    expect(TITEL.length).toBeLessThan(60);
+    expect(META).toMatch(/für Muslime/);
     expect(META.length).toBeGreaterThanOrEqual(150);
     expect(META.length).toBeLessThanOrEqual(160);
     zeige();
@@ -483,12 +486,20 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(t).not.toMatch(/Für 100 € im Monat sind alle drei gleich gut/);
     expect(t).toContain(ZINS_RIBA);
     expect(t).not.toMatch(/Riba ist im Islam verboten/);
-    expect(t).toContain("ETFs von iShares, Amundi, Vanguard und Xtrackers kaufst du ab 250 € ohne Ordergebühr, der Verkauf kostet wieder 0,99 €.");
-    expect(c.textContent).toContain("ab 250\u00a0€ ohne");
+    expect(t).toContain("ETFs von iShares, Amundi, Vanguard und Xtrackers kaufst du von 250 € an ohne Ordergebühr, der Verkauf kostet wieder 0,99 €.");
+    expect(c.textContent).toContain("von 250\u00a0€ an ohne");
     expect(t).toMatch(/Trade Republic: 6, darunter der iShares MSCI World Islamic/);
     expect(t).not.toMatch(/darunter den |nur den iShares/);
     expect(t).toMatch(/Trade Republic: nur der iShares USD Sukuk/);
     expect(t).toContain("Depot und ETF-Sparplan kosten bei allen drei 0 €.");
+  });
+
+  // Prüfer SEO103-8 MUSS 1 und 2: „günstigste Order“ nur mit der Grenze aus den Scalable-Daten, „eigene IBAN“ steht in keiner Quelle
+  it("SEO103-8: die günstigste Order hat überall die Grenze von 250 €, keine „eigene IBAN“", () => {
+    const t = (zeige().textContent ?? "").replace(/\u00a0/g, " ");
+    expect(t.match(/die günstigste (Order )?(der drei)?/g)?.length ?? 0).toBe(t.match(/(bei Orders |und )unter 250 € die günstigste/g)?.length ?? -1);
+    expect(t.match(/(bei Orders |und )unter 250 € die günstigste/g)?.length).toBe(4);
+    expect(t).not.toMatch(/IBAN/);
   });
 
   it("kein Gedankenstrich im Seitentext", () => {

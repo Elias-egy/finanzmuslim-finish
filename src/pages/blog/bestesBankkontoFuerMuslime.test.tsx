@@ -53,6 +53,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(META).not.toMatch(/Girokonto/);
     expect(TITLE_TAG.length).toBeLessThan(60);
     expect(TITEL.startsWith(TITLE_TAG)).toBe(true);
+    expect(META.length).toBeGreaterThanOrEqual(150);
     expect(META.length).toBeLessThanOrEqual(160);
     // Elias SEO100-06: „Man darf nicht die anderen als islamische Bank bezeichnen. Es gibt nur eine islamische Bank.“
     expect(TITEL).not.toMatch(/islamisch/i);
@@ -77,7 +78,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
       if (!/islamisch(?:e|en|er) Bank/.test(t)) continue;
       // Wo „islamische Bank“ steht, geht es um die KT Bank, nie um eines der sechs anderen Konten (die Zeile der KT Bank selbst ausgenommen).
       // Der Satz „… liegt bei uns die Norisbank vorn. Wer sein Geld zusätzlich bei einer islamischen Bank haben will, nimmt die KT Bank dazu“ nennt die Norisbank nur als Hauptkonto, nicht als islamische Bank.
-      const andere = t.replace(/^KT Bank:/, "").replace(/bei uns liegt die Norisbank vorn\. /, "");
+      const andere = t.replace(/^KT Bank:/, "").replace(/bei uns liegt die Norisbank vorn\. /i, "");
       expect(andere, t).not.toMatch(/Norisbank|BBBank|Consorsbank|Trade Republic|DKB|Revolut/);
     }
     expect(c.querySelector("article#norisbank")!.textContent).not.toMatch(/islamisch/i);
@@ -461,7 +462,21 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     const link = c.querySelector('article#norisbank a[rel~="sponsored"]')!;
     expect(link.getAttribute("href")).toBe("/out/norisbank");
     expect(link.textContent).toBe("Norisbank*");
-    expect(c.querySelector("h2#welches-konto-passt")!.closest("section")!.textContent).toContain("bei uns liegt die Norisbank vorn");
+    expect(c.querySelector("h2#welches-konto-passt")!.closest("section")!.textContent).toContain("Bei uns liegt die Norisbank vorn.");
+  });
+
+  // SEO103-8 Seiten-Prüfung: Gold ist laut Hourani Sparen, nicht Vermehren; kein „reicht“-Urteil; Tor S-KLEINGEDRUCKT im Fließtext
+  it("Prüfung SEO103-8: kein Gold als Vermehren, kein „reicht“-Urteil, kein Kleingedrucktes im Fließtext außerhalb der Tabelle", () => {
+    const c = zeige();
+    const ohneTabelle = c.cloneNode(true) as HTMLElement;
+    ohneTabelle.querySelectorAll("table").forEach((t) => t.remove());
+    const fliess = (ohneTabelle.textContent ?? "").replace(/\u00a0/g, " ");
+    expect(fliess).not.toMatch(/sonst \d|\bab [\d.]+ ?€|geordnet nach/i);
+    expect(fliess).toContain("Vermehren kannst du dein Geld zum Beispiel mit einem Halal ETF in einem Depot.");
+    expect(fliess).toContain("Ersparnisse in Gold findest du unter Gold kaufen halal.");
+    expect(fliess).not.toMatch(/mit Gold, siehe/);
+    expect(fliess).not.toContain("reicht ein Hauptkonto");
+    expect(fliess).toContain("0 € im Monat bei 500 € Geldeingang oder unter 30 Jahren, andernfalls 3,90 €.");
   });
 
   // M6 (Nacharbeit): am Laptop nichts abgeschnitten (kompakte Tabelle ohne 136-px-Mindestbreite ab md), am Handy wischbar

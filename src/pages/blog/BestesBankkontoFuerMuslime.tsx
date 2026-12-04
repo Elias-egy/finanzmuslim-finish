@@ -125,7 +125,8 @@ const ANDERE = KONTEN.length - 1;
  */
 export const TITEL = "Bestes Bankkonto für Muslime 2026: ohne Zinsen, ohne Dispo";
 export const TITLE_TAG = TITEL;
-export const META = `Bestes Bankkonto für Muslime: ${KONTEN.length} Bankkonten, die du ohne Zinsen und ohne Dispo nutzen kannst. Kosten, Karte und Bargeld im ganzen Überblick.`;
+// 03.12.2026 (SEO103-8, Tor S-META): vorher 139 Zeichen („… Kosten, Karte und Bargeld im ganzen Überblick.“), jetzt 159; hinten „vorn die Norisbank“ aus giroReihe (NR_EINS).
+export const META = `Bestes Bankkonto für Muslime: ${KONTEN.length} Bankkonten, die du ohne Zinsen und ohne Dispo nutzen kannst. Kosten, Karte und Bargeld im ganzen Überblick, vorn die ${NR_EINS.name}.`;
 const VEROEFFENTLICHT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
 const AKTUALISIERT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
 const RECHTSHINWEIS =
@@ -207,8 +208,8 @@ const FRAGEN: Frage[] = [
     frage: "Wo lege ich Geld an, wenn das Konto keine Zinsen bringt?",
     antwort: [
       <>
-        Dein Bankkonto ist zum Bezahlen da. Vermehren kannst du dein Geld zum Beispiel mit einem <TL to="/blog/halal-etf">Halal ETF</TL> in einem Depot oder
-        mit Gold, siehe <TL to="/blog/halal-gold-kaufen">Gold kaufen halal</TL>.
+        Dein Bankkonto ist zum Bezahlen da. Vermehren kannst du dein Geld zum Beispiel mit einem <TL to="/blog/halal-etf">Halal ETF</TL> in einem Depot.
+        Ersparnisse in Gold findest du unter <TL to="/blog/halal-gold-kaufen">Gold kaufen halal</TL>.
       </>,
       <>
         Welches Depot zu dir passt, zeigt dir <TL to={DEPOT}>{ANKER_DEPOT}</TL>.
@@ -331,7 +332,7 @@ const TEXTE: Record<string, EintragsText> = {
       `${SATZ_PLATZ(kontoVon("kt-bank"), "Die KT Bank")} ${ktPlus}`.trim(),
       ktMinus,
       <>
-        Die KT Bank verzichtet nach eigener Angabe auf Zinsen (<TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>), ihre Produkte prüft ein Ethikrat aus
+        Die KT Bank verzichtet nach eigener Angabe auf Zinsen, ihre Produkte prüft ein Ethikrat aus
         Islamgelehrten. Bei uns ist ihr Konto als Islamic-Konto gekennzeichnet.
       </>,
     ].filter(Boolean),
@@ -354,7 +355,7 @@ const TEXTE: Record<string, EintragsText> = {
     ],
     passtZu: "deinem Hauptkonto mit Gehalt, auch wenn du Bargeld einzahlen willst.",
     punkte: ["Girocard und Mastercard Debitkarte kosten 0 €", "Bargeld abheben ohne Grenze kostenlos", "Apple Pay oder Google Pay, im Ausland kosten Abheben und Bezahlen nichts"],
-    kosten: "0 € im Monat ab 500 € Geldeingang oder unter 30, sonst 3,90 €.",
+    kosten: "0 € im Monat bei 500 € Geldeingang oder unter 30 Jahren, andernfalls 3,90 €.",
   },
   bbbank: {
     absaetze: [
@@ -364,7 +365,7 @@ const TEXTE: Record<string, EintragsText> = {
     ],
     passtZu: "dir, wenn du eine Filiale in der Nähe willst.",
     punkte: ["Girocard und Visa Debitkarte kosten 0 €", "Bargeld abheben ohne Grenze kostenlos", "Apple Pay oder Google Pay, im Ausland kosten Abheben und Bezahlen nichts"],
-    kosten: "0 € im Monat unter 30 oder ab 1.000 € Geldeingang, jeweils mit e-Postfach, sonst 4,95 €.",
+    kosten: "0 € im Monat unter 30 oder bei 1.000 € Geldeingang, jeweils mit e-Postfach, andernfalls 4,95 €.",
   },
   consorsbank: {
     absaetze: [
@@ -372,9 +373,9 @@ const TEXTE: Record<string, EintragsText> = {
       "Die Consorsbank verzinst das Guthaben auf dem Bankkonto nicht. Einstellen musst du dafür nichts. Einen Dispo bekommst du nach der Eröffnung nicht.",
       "Bargeld einzahlen geht nicht, abheben dafür ohne Grenze.",
     ],
-    passtZu: "dir, wenn du unter 31 bist oder ab 700 € Gehalt bekommst.",
+    passtZu: "dir, wenn du unter 31 bist oder 700 € Geldeingang im Monat hast.",
     punkte: ["Girocard und Visa Debitkarte kosten 0 €", "Bargeld abheben ohne Grenze kostenlos", "Apple Pay oder Google Pay, im Ausland kosten Abheben und Bezahlen nichts"],
-    kosten: "0 € im Monat ab 700 € Geldeingang oder unter 31, sonst 4 €.",
+    kosten: "0 € im Monat bei 700 € Geldeingang oder unter 31, andernfalls 4 €.",
   },
   "trade-republic": {
     absaetze: [
@@ -398,7 +399,7 @@ const TEXTE: Record<string, EintragsText> = {
     ],
     passtZu: "dir, wenn du mit der Visa Debitkarte zahlst und keine Girocard brauchst.",
     punkte: ["Visa Debitkarte 0 €, Girocard 0,99 € im Monat", "Bargeld abheben ohne Grenze kostenlos", "Apple Pay oder Google Pay, im Ausland kosten Abheben und Bezahlen nichts"],
-    kosten: "0 € im Monat ab 700 € Geldeingang oder unter 28, sonst 4,50 €.",
+    kosten: "0 € im Monat bei 700 € Geldeingang oder unter 28, andernfalls 4,50 €.",
   },
   revolut: {
     absaetze: [
@@ -416,7 +417,7 @@ const KURZ: Record<string, string> = {
   "kt-bank": "passt zu dir, wenn dein Geld bei einer islamischen Bank liegen soll, meist als Zweitkonto",
   norisbank: "passt zu deinem Hauptkonto mit Gehalt, auch wenn du Bargeld einzahlen willst",
   bbbank: "passt zu dir, wenn du eine Filiale in der Nähe willst",
-  consorsbank: "passt zu dir, wenn du unter 31 bist oder ab 700 € Gehalt bekommst",
+  consorsbank: "passt zu dir, wenn du unter 31 bist oder 700 € Geldeingang im Monat hast",
   "trade-republic": "passt zu dir, wenn das Konto ohne jede Bedingung 0 € kosten soll",
   dkb: "passt zu dir, wenn du mit der Visa Debitkarte zahlst und keine Girocard brauchst",
   revolut: "passt zu dir, wenn du alles in der App erledigst",
@@ -634,11 +635,11 @@ const BestesBankkontoFuerMuslime = () => {
           <H2 id={H.welches.id}>{H.welches.text}</H2>
           <Fliesstext>
             <p>
-              Für die meisten reicht ein Hauptkonto ohne Zinsen, bei uns liegt die <a href="#norisbank" className="font-semibold text-foreground hover:text-primary">Norisbank</a> vorn. Wer sein
+              Bestes Konto für Muslime? Bei uns liegt die <a href="#norisbank" className="font-semibold text-foreground hover:text-primary">Norisbank</a> vorn. Wer sein
               Geld zusätzlich bei einer islamischen Bank haben will, nimmt die <a href="#kt-bank" className="font-semibold text-foreground hover:text-primary">KT Bank</a> dazu.
             </p>
             <p>
-              Geht dein Gehalt ab 500 € auf das Konto, passt die Norisbank. Kommt kein
+              Gehen im Monat 500 € Gehalt auf das Konto, passt die Norisbank. Kommt kein
               festes Gehalt, nimm Trade Republic oder Revolut, beide kosten 0 € ohne Bedingung.
             </p>
             <p>
@@ -677,6 +678,10 @@ const BestesBankkontoFuerMuslime = () => {
               sie auf Zinsen, ihre Produkte prüft ein Ethikrat aus Islamgelehrten.
             </p>
             <p>Ein Konto ohne Zinsen und ohne Dispo gibt es auch bei normalen Banken. Sechs davon stehen oben in der Liste.</p>
+            {/* 03.12.2026 (SEO103-8, Tor S-LINKS-OBEN, Elias SEO54): der Link auf „Zinsen im Islam“ stand im Eintrag der KT Bank vor dem ersten Anbieter-Link (Norisbank), jetzt hier. */}
+            <p>
+              Mehr zu den Zinsen steht im Beitrag <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>.
+            </p>
           </Fliesstext>
         </section>
 

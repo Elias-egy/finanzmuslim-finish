@@ -262,7 +262,7 @@ const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Welche Halal ETFs gibt es bei Trade Republic?",
+    frage: "Bekomme ich diese ETFs bei Trade Republic?",
     antwort: [
       `Laut Wertpapiersuche von Trade Republic kannst du ${tradeRepublicZahl} der ${etfListe.length} ETFs dieser Liste kaufen, alle außer ${ohneTradeRepublic.join(", ")}.`,
       <>
@@ -284,7 +284,7 @@ const FRAGEN: Frage[] = [
     frage: "Welche ETFs sind scharia-konform?",
     antwort: [
       `So nennen sich ETFs mit Islamic oder Shariah im Namen. Alle ${zahlWort(etfListe.length)} in dieser Liste kaufen nur, was eine Shariah-Prüfung besteht.`,
-      `In Deutschland habe ich ${GESAMT_DE} gefunden, die du kaufen kannst, ${zahlWort(etfListe.length)} davon stehen hier.`,
+      `In Deutschland habe ich ${GESAMT_DE} Aktien-ETFs gefunden, die du kaufen kannst, ${zahlWort(etfListe.length)} davon stehen hier.`,
     ],
   },
   {
@@ -300,7 +300,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Was kostet ein Halal ETF im Jahr?",
     antwort: [
-      `Auf dieser Liste ${anlageVon(guenstigste[0].isin).kostenLabel.replace(/\s*%$/, "")} bis ${anlageVon(teuerster.isin).kostenLabel} im Jahr, bei 10.000 € also ${zahlDe(kostenMin * 100)} bis ${kostenEuro(teuerster)}. Dazu kommen die Gebühren deines Depots, bei vielen ab 0\u00a0€.`,
+      `Auf dieser Liste ${anlageVon(guenstigste[0].isin).kostenLabel.replace(/\s*%$/, "")} bis ${anlageVon(teuerster.isin).kostenLabel} im Jahr, bei 10.000 € also ${zahlDe(kostenMin * 100)} bis ${kostenEuro(teuerster)}. Dazu kommen die Gebühren deines Depots, bei vielen sind es 0\u00a0€.`,
       `Ein aktiver Shariah-Fonds aus unserer Datenbank kostet ${AKTIV_FONDS.kostenLabel} im Jahr, bei 10.000 € also ${euro(AKTIV_FONDS.kosten * 100)}. Am günstigsten sind hier ${aufzaehlung(guenstigste.map((e) => `Platz ${e.platz}`))} mit je ${anlageVon(guenstigste[0].isin).kostenLabel}.`,
     ],
   },
@@ -598,10 +598,7 @@ const HalalEtf = () => {
                 {euro(startwert.wert)} geworden.{" "}
               </>
             ) : null}
-            In Deutschland kannst du {GESAMT_DE} Halal ETFs kaufen. Hier stehen die {zahlWort(etfListe.length)} aus unserer Liste.
-          </p>
-          <p>
-            Mehr dazu: <TL to="/blog/sind-aktien-haram">Sind Aktien halal?</TL> und <TL to="/blog/ertraege-reinigen">Erträge reinigen</TL>.
+            In Deutschland kannst du {GESAMT_DE} Halal ETFs auf Aktien kaufen. Hier stehen die {zahlWort(etfListe.length)} aus unserer Liste.
           </p>
         </Fliesstext>
 
@@ -689,7 +686,7 @@ const HalalEtf = () => {
               {/* Runde 5, Mitte: wie Base44 zwischen zwei Plätzen nur ein fetter Satz mit Link, kein Block. */}
               {e.platz === 4 && alleAcht.length > 0 && (
                 <Base44SatzAufruf
-                  frage={`Willst du sehen, welche ${alleAcht.length} Depots alle ${etfListe.length} ETFs führen?`}
+                  frage={`Willst du alle ${depotAnzahl} Depots nebeneinander sehen?`}
                   linkText={ANKER_VERGLEICH["/vergleich/depot"]}
                   stelle="text-mitte"
                 />
@@ -771,9 +768,6 @@ const HalalEtf = () => {
                 </li>
               )}
               <li>
-                <strong>Kein Nachhaltigkeitsfonds:</strong> Nachhaltige Fonds (ESG) lassen oft Waffen und Tabak weg, nach islamischen Regeln filtern sie aber nicht.
-              </li>
-              <li>
                 <strong>Verlust möglich:</strong> Ein Halal ETF ist nicht sicher. Halal heißt erlaubt. Er schwankt wie jeder Aktienfonds, ein Verlust ist
                 jederzeit möglich.
               </li>
@@ -809,6 +803,10 @@ const HalalEtf = () => {
             <p>
               Raus fliegt, womit eine Firma ihr Geld nicht verdienen darf: Banken, Versicherungen, Alkohol, Glücksspiel. Raus fliegt auch, wer zu viele
               Schulden auf Zinsen hat. Welche Grenzen gelten, steht im Beitrag <TL to="/blog/sind-aktien-haram">Sind Aktien halal?</TL>
+            </p>
+            {/* 03.12.2026 (SEO103-8, Tor S-LINKS-OBEN, Elias SEO54 „oben nur der passende Vergleich“): der Absatz stand im Einstieg vor dem ersten Anbieter-Link, jetzt hier, wortgleich. */}
+            <p>
+              Mehr dazu: <TL to="/blog/sind-aktien-haram">Sind Aktien halal?</TL> und <TL to="/blog/ertraege-reinigen">Erträge reinigen</TL>.
             </p>
           </Fliesstext>
         </section>

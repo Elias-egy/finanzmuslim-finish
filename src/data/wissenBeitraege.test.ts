@@ -12,6 +12,11 @@ const datei = (slug: string) => {
   if (slug === "trade-republic-alternative") return "src/pages/blog/TradeRepublicAlternative.tsx";
   if (slug === "scalable-capital-vs-trade-republic") return "src/pages/blog/ScalableVsTradeRepublic.tsx";
   if (slug === "bestes-bankkonto-fuer-muslime") return "src/pages/blog/BestesBankkontoFuerMuslime.tsx";
+  // SEO103-8: die neuen Beiträge nach den Mustern liegen ebenfalls unter src/pages/blog.
+  if (slug === "s-broker-vs-trade-republic") return "src/pages/blog/SBrokerVsTradeRepublic.tsx";
+  if (slug === "revolut-alternative") return "src/pages/blog/RevolutAlternative.tsx";
+  if (slug === "n26-alternative") return "src/pages/blog/N26Alternative.tsx";
+  if (slug === "sparkasse-alternative") return "src/pages/blog/SparkasseAlternative.tsx";
   return `src/pages/wissen/${name}.tsx`;
 };
 

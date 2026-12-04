@@ -237,7 +237,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     const alleAnbieter = [...new Set(etfListe.flatMap((e) => kaufbarBei(e.isin)))];
     const alleAcht = alleAnbieter.filter((d) => etfsBei(d, etfListe) === etfListe.length);
     expect(alleAcht.length).toBeGreaterThan(0);
-    expect(saetze[0].textContent).toBe(`Willst du sehen, welche ${alleAcht.length} Depots alle ${etfListe.length} ETFs führen? ${ANKER_VERGLEICH["/vergleich/depot"]} →`);
+    expect(saetze[0].textContent).toBe(`Willst du alle ${depotAnzahl} Depots nebeneinander sehen? ${ANKER_VERGLEICH["/vergleich/depot"]} →`);
     expect(saetze[0].querySelector("a")!.getAttribute("href")).toBe(DEPOT_AUFRUF_ZIEL);
     expect(folgt(c.querySelector(`article#${anker(etfListe[3])}`)!, saetze[0])).toBe(true);
     expect(folgt(saetze[0], c.querySelector(`article#${anker(etfListe[4])}`)!)).toBe(true);
@@ -467,14 +467,23 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(schluss.querySelector("img[data-schluss-bild]")).not.toBeNull();
   });
 
+  // Prüfer SEO103-8 M3: die Frage zu Trade Republic gehört dem Versus, der ESG-Satz hat keinen Beleg
+  it("SEO103-8: H3 „Bekomme ich diese ETFs bei Trade Republic?“ statt der Frage des Versus, kein ESG-Satz ohne Beleg", () => {
+    const c = zeige();
+    const h3 = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].map((h) => h.textContent);
+    expect(h3).toContain("Bekomme ich diese ETFs bei Trade Republic?");
+    expect(h3).not.toContain("Welche Halal ETFs gibt es bei Trade Republic?");
+    expect(c.textContent).not.toMatch(/Nachhaltigkeitsfonds|Nachhaltige Fonds/);
+  });
+
   // N8: die Zahl „in Deutschland“ ist überall dieselbe und kommt aus den Daten (Liste plus „Weitere“), der Einstieg sagt nicht „alle acht“
   it("N8: Einstieg, Frage und Meta nennen dieselbe Zahl aus den Daten; „alle acht, die du in Deutschland kaufen kannst“ steht nicht mehr da", () => {
     const c = zeige();
     const t = c.textContent ?? "";
     expect(t).not.toMatch(/Hier sind alle acht/);
     expect(GESAMT_DE).toBe(etfListe.length + 3);
-    expect(c.querySelector('[data-vorlage="beitragstext"]')!.textContent).toContain(`In Deutschland kannst du ${GESAMT_DE} Halal ETFs kaufen. Hier stehen die sieben aus unserer Liste.`);
-    expect(t).toContain(`In Deutschland habe ich ${GESAMT_DE} gefunden, die du kaufen kannst, sieben davon stehen hier.`);
+    expect(c.querySelector('[data-vorlage="beitragstext"]')!.textContent).toContain(`In Deutschland kannst du ${GESAMT_DE} Halal ETFs auf Aktien kaufen. Hier stehen die sieben aus unserer Liste.`);
+    expect(t).toContain(`In Deutschland habe ich ${GESAMT_DE} Aktien-ETFs gefunden, die du kaufen kannst, sieben davon stehen hier.`);
     expect(document.head.querySelector('meta[name="description"]')?.getAttribute("content") ?? "").toContain(`${etfListe.length} Halal ETFs im Vergleich`);
     expect(c.querySelectorAll("#weitere-halal-etfs ~ div a, section:has(#weitere-halal-etfs) a").length).toBe(3);
   });

@@ -440,6 +440,17 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(standard.getAttribute("href")).toBe(DEPOT_AUFRUF_ZIEL);
   });
 
+  it("Titelbild mit Schriftzügen und echten Plätzen (SEO103-8, VG24-08): „Nr. 1“, „Nr. 2“, „Nr. 11“ über den Kacheln, ohne `plaetze` keine Zahl", () => {
+    const anbieter = [{ id: "a", name: "S Broker", domain: "sbroker.de" }, { id: "b", name: "Smartbroker+", domain: "smartbroker.de" }, { id: "c", name: "Trade Republic", domain: "traderepublic.com" }];
+    const mit = zeige(<Base44TitelbildLogos zahl={70} bezeichnung="Depots" anbieter={anbieter} plaetze={[1, 2, 11]} alt="70 Depots" />).querySelector('[data-vorlage="titelbild-logos"]')!;
+    expect([...mit.querySelectorAll('[data-vorlage="titelbild-platz"]')].map((x) => x.textContent)).toEqual(["Nr. 1", "Nr. 2", "Nr. 11"]);
+    expect([...mit.querySelectorAll("ol > li")].map((l) => l.getAttribute("data-logo-platz"))).toEqual(["1", "2", "11"]);
+    cleanup();
+    const ohne = zeige(<Base44TitelbildLogos zahl={57} bezeichnung="Bankkonten" anbieter={anbieter} alt="57 Bankkonten" />).querySelector('[data-vorlage="titelbild-logos"]')!;
+    expect(ohne.querySelectorAll('[data-vorlage="titelbild-platz"]').length).toBe(0);
+    expect([...ohne.querySelectorAll("ol > li")].map((l) => l.getAttribute("data-logo-platz"))).toEqual(["1", "2", "3"]);
+  });
+
   // Runde 4, H1: Titelbild in blau mit der Zahl, „Halal ETFs“, dem finanzmuslim-Logo und den Logos der Anbieter, kein Podest
   it("H1: Titelbild mit Logos: blauer Grund, Zahl, Bezeichnung, Wortmarke, ein Logo je Anbieter, kein Podest und keine Platz-Ziffer", () => {
     const c = zeige(

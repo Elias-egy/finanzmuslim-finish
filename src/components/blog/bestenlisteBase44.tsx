@@ -361,6 +361,7 @@ export const Base44TitelbildLogos = ({
   bezeichnung,
   logos = [],
   anbieter,
+  plaetze,
   alt,
 }: {
   zahl: number;
@@ -372,6 +373,11 @@ export const Base44TitelbildLogos = ({
    * Schriftzüge der Anbieter (AnbieterLogo) in drei weißen Kacheln nebeneinander, in der Reihenfolge des Vergleichs.
    */
   anbieter?: AufrufLogo[];
+  /**
+   * Echte Plätze der Anbieter im Vergleich, in der Reihenfolge von `anbieter` (SEO103-8, Elias VG24-08 bei Versus: „du hast immer noch nicht gezeigt, Nummer 1, welcher
+   * Platz Scalable ist und Trade Republic“): steht dann über jeder Kachel „Nr. 11“. Ohne diese Angabe bleibt die Kachel ohne Zahl wie bisher (Bestenlisten).
+   */
+  plaetze?: number[];
   alt: string;
 }) => (
   <div
@@ -388,14 +394,14 @@ export const Base44TitelbildLogos = ({
     {anbieter ? (
       <ol aria-hidden className="grid grid-cols-3 gap-2.5 md:gap-4">
         {anbieter.slice(0, 3).map((k, i) => (
-          <LogoKachel key={k.id} logo={k} platz={i + 1} hoehe="h-[52px] md:h-[88px]" className="shadow-[0_10px_26px_rgb(0_0_0/.2)]" />
+          <LogoKachel key={k.id} logo={k} platz={plaetze?.[i] ?? i + 1} platzText={plaetze?.[i] !== undefined ? `Nr. ${plaetze[i]}` : undefined} hoehe="h-[52px] md:h-[88px]" className="shadow-[0_10px_26px_rgb(0_0_0/.2)]" />
         ))}
       </ol>
     ) : (
     <ul aria-hidden className="flex flex-wrap gap-2.5 md:gap-4">
       {logos.map((l) => (
         <li key={l.name} className="grid h-[48px] w-[48px] place-items-center rounded-[10px] bg-white shadow-[0_10px_26px_rgb(0_0_0/.2)] md:h-[84px] md:w-[84px] md:rounded-[14px]">
-          <img src={l.src} alt="" width={64} height={64} loading="eager" decoding="async" className="h-[34px] w-[34px] object-contain md:h-[60px] md:w-[60px]" />
+          <img src={l.src} alt="" aria-hidden width={64} height={64} loading="eager" decoding="async" className="h-[34px] w-[34px] object-contain md:h-[60px] md:w-[60px]" />
         </li>
       ))}
     </ul>
@@ -491,13 +497,26 @@ const AufrufTitel = ({ children, className }: { children: ReactNode; className?:
  * „nach Vorbild gestalten oder weg“): Base44 zeigt an keinem Aufruf eine Ziffer, darum keine Platz-Ziffer mehr; die Reihenfolge der Logos bleibt die des Vergleichs.
  * `platz` steht nur noch als Datenattribut für Tests und Messung. `hoehe` ist die Kachelhöhe (Handy und ab md).
  */
-const LogoKachel = ({ logo, platz, hoehe, className }: { logo: AufrufLogo; platz: number; hoehe: string; className?: string }) => (
-  <li data-logo-platz={platz} className={cn("flex items-center justify-center overflow-hidden rounded-[12px] bg-white px-1.5 md:px-3", hoehe, className)}>
-    <span className="flex w-full min-w-0 justify-center">
-      <AnbieterLogo name={logo.name} domain={logo.domain} gross />
-    </span>
-  </li>
-);
+const LogoKachel = ({ logo, platz, platzText, hoehe, className }: { logo: AufrufLogo; platz: number; platzText?: string; hoehe: string; className?: string }) =>
+  platzText ? (
+    // Mit echtem Platz (Titelbild von Versus-Beiträgen): die Zahl steht über der Kachel, nicht darin.
+    <li data-logo-platz={platz} className="flex min-w-0 flex-col gap-1.5 md:gap-2">
+      <span data-vorlage="titelbild-platz" className="self-center whitespace-nowrap text-[13px] font-bold leading-none tabular-nums text-white md:text-[16px]">
+        {platzText}
+      </span>
+      <div className={cn("flex items-center justify-center overflow-hidden rounded-[12px] bg-white px-1.5 md:px-3", hoehe, className)}>
+        <span className="flex w-full min-w-0 justify-center">
+          <AnbieterLogo name={logo.name} domain={logo.domain} gross />
+        </span>
+      </div>
+    </li>
+  ) : (
+    <li data-logo-platz={platz} className={cn("flex items-center justify-center overflow-hidden rounded-[12px] bg-white px-1.5 md:px-3", hoehe, className)}>
+      <span className="flex w-full min-w-0 justify-center">
+        <AnbieterLogo name={logo.name} domain={logo.domain} gross />
+      </span>
+    </li>
+  );
 
 /** Drei Logos nebeneinander in weißen Kacheln (Form „top3“). */
 const LogoReihe = ({ logos }: { logos: AufrufLogo[] }) => (

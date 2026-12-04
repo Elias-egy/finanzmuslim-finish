@@ -80,6 +80,12 @@ const KOPF_ZIEL: Record<string, { ziel: string; text: string; ohneZum?: boolean 
   "/blog/trade-republic-alternative": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
   // Scalable Capital vs Trade Republic (SEO86): Paarseite, gleiche Money Page und gleicher Kopfknopf wie die TR-Seite (Karte scalable-capital-vs-trade-republic.seo.json).
   "/blog/scalable-capital-vs-trade-republic": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
+  // SEO103-8 (03.12.2026): die neuen Beiträge nach den Mustern führen in den Check ihrer Art, wie die Muster (Seiten-Prüfer SEO103-8, MUSS 1 S Broker).
+  "/blog/s-broker-vs-trade-republic": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
+  "/blog/bestes-bankkonto-fuer-muslime": { ziel: "/check?art=konto&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
+  "/blog/revolut-alternative": { ziel: "/check?art=konto&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
+  "/blog/n26-alternative": { ziel: "/check?art=konto&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
+  "/blog/sparkasse-alternative": { ziel: "/check?art=konto&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
   // SEO85: der Geschäftskonto-Beitrag ist jetzt Ratgeber unter /vergleich/geschaeftskonto (Elias SEO84-03), kein eigener Kopfknopf mehr.
   // VG23-09: Geschäftskonto-Beitrag öffnet die Geschäftskonto-Runde mit der Herkunft „blog“.
   [GESCHAEFT_BLOG_PFAD]: { ziel: geschaeftCheckLink("blog"), text: KOPF_AUFRUF, ohneZum: true },

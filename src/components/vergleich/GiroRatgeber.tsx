@@ -643,8 +643,11 @@ export const GiroRatgeber = ({
         Kam mit dem Konto ein Tagesgeld, kündigst du es gleich mit.
       </RText>
       <RText>
-        Suchst du eine Alternative zur Sparkasse oder zu deiner Hausbank, findest du in der Tabelle oben Konten mit 0 €
-        Kontoführung.
+        Suchst du eine{" "}
+        <Link to="/blog/sparkasse-alternative" className="font-semibold text-primary hover:underline">
+          Sparkasse Alternative
+        </Link>{" "}
+        oder eine Alternative zu deiner Hausbank, findest du in der Tabelle oben Konten mit 0 € Kontoführung.
       </RText>
 
       <RH2 id="girokonto-sicher">Wie sicher ist dein Girokonto?</RH2>

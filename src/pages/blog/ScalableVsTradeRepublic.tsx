@@ -203,6 +203,12 @@ const hsbcNichtImAngebot = (a: RohAnbieter) => (hinweisTeil(a, "Nicht im Angebot
  * „kostet 0,99 € Ordergebühr“ im Beleg `quellen.orderkosten.hinweis`. Fehlt eine der Stellen, steht der Satz nicht im Text.
  */
 const scGratisEtf = /ETF-Kauf ab ([\d.]+)\s?€ bei (.+?): 0\s?€/.exec(String(sc.werte.orderkosten));
+/**
+ * Grenze für „die günstigste Order“ (Prüfer SEO103-8 MUSS 1): Bei Scalable Capital kostet der ETF-Kauf von dieser Summe an nichts (iShares, Amundi, Vanguard,
+ * Xtrackers), darum gilt S Brokers 0,95 € nur darunter als die günstigste Order der drei. Fehlt die Zahl in den Daten, steht „bei einer normalen Order“.
+ */
+const kurzGrenze = scGratisEtf ? `unter ${scGratisEtf[1]}\u00a0€` : "bei einer normalen Order";
+const unterGrenze = scGratisEtf ? `bei Orders ${kurzGrenze}` : kurzGrenze;
 const scVerkauf = /Verkauf kostet ([\d,]+) € Ordergebühr/.exec(String(sc.quellen?.orderkosten?.hinweis ?? ""));
 
 /** Aussagen im Text, die fest geschrieben sind und nur stimmen, solange die Daten sie tragen (Test). */
@@ -268,10 +274,13 @@ const BILD_HOEHE = 816;
 
 /* Titel, Meta, Adresse */
 const NAMEN = "Scalable Capital vs Trade Republic vs S Broker";
-/** Sichtbare Überschrift (H1). Runde 4 (Elias SEO102-02 A1: „diese 4 Zeiler … Immer diese 3 Zeiler. Eine längere Zeile“): kürzer gefasst, am Laptop (1440) höchstens drei Zeilen. */
-export const H1_TITEL = `${NAMEN}: Vergleich für Muslime`;
-/** Title-Tag unter 60 Zeichen (Prüfer Versus Fund 4); die H1 bleibt wörtlich. */
-export const TITEL = `${NAMEN} für Muslime`;
+/**
+ * Sichtbare Überschrift (H1) und Title-Tag, beide gleich. Runde 4 (Elias SEO102-02 A1: „diese 4 Zeiler … Immer diese 3 Zeiler. Eine längere Zeile“): kürzer gefasst.
+ * Änderung 03.12.2026 (SEO103-8, Tor S-JAHR): Das Jahr gehört in Title und H1, beide bleiben unter 60 Zeichen (51), beginnen mit der Adresse „Scalable Capital vs Trade Republic“
+ * und stehen am Handy in zwei Zeilen (R2). „Vergleich für Muslime“ fiel dafür weg und steht in Meta, Einstieg und Fazit; vorher: H1 „…: Vergleich für Muslime“ (69 Zeichen), Title „… für Muslime“.
+ */
+export const H1_TITEL = `${NAMEN} 2026`;
+export const TITEL = H1_TITEL;
 export const META = `Scalable Capital, Trade Republic oder S Broker? Der Vergleich für Muslime: Zinsen, Halal ETFs, Order und Sparplan, dazu S Broker mit ${zahl(sbE)} Halal ETFs.`;
 
 /**
@@ -289,11 +298,11 @@ const hookSbVorn =
  */
 const unterschiedSatz = (() => {
   const teile = [
-    DATEN_AUSSAGEN.sbMeisteEtfs && DATEN_AUSSAGEN.sbOrderAmGuenstigsten ? "S Broker hat die größte Halal-Auswahl und die günstigste Order" : "",
+    DATEN_AUSSAGEN.sbMeisteEtfs && DATEN_AUSSAGEN.sbOrderAmGuenstigsten ? `S Broker hat die größte Halal-Auswahl und ${kurzGrenze} die günstigste Order` : "",
     DATEN_AUSSAGEN.scNurDeutscheBoersen ? "Scalable Capital nur deutsche Börsen" : "",
     DATEN_AUSSAGEN.nurTrWoechentlich ? "Trade Republic als einzige einen Sparplan jede Woche" : "",
   ].filter(Boolean);
-  return teile.length === 3 ? `Die drei unterscheiden sich vor allem hier: ${teile[0]}, ${teile[1]}, ${teile[2]}.` : "";
+  return teile.length === 3 ? `Die drei unterscheiden sich hier: ${teile[0]}, ${teile[1]}, ${teile[2]}.` : "";
 })();
 
 /**
@@ -335,7 +344,8 @@ const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Trade Republic oder Scalable für Anfänger?",
+    // 03.12.2026 (SEO103-8, Nebenwort „scalable oder trade republic“ 700): vorher „Trade Republic oder Scalable für Anfänger?“, die Antwort bleibt.
+    frage: "Scalable oder Trade Republic für Anfänger?",
     antwort: [
       `Beide passen für Anfänger, denn bei beiden kostet der ETF-Sparplan nichts. Für den Einstieg zählt, was du kaufen willst.`,
       `Zwischen den zwei Apps entscheidet, was du kaufen willst: mehr Halal ETFs bei Scalable Capital, ein Sparplan jede Woche bei Trade Republic. Beide Apps haben bei iOS ${appIos(sc)} von 5 Sternen.`,
@@ -452,7 +462,7 @@ const NIMM_SAETZE: Record<string, ReactNode> = {
   [sb.id]: (
     <>
       <strong>Nimm S Broker (Nr.&nbsp;{platz(sb)} bei uns), wenn</strong> du fast die komplette Halal-Auswahl ({zahl(sbE)} Halal ETFs und Fonds) zu den günstigsten Konditionen willst
-      {DATEN_AUSSAGEN.sbOrderAmGuenstigsten ? `: Die Order kostet ${orderEuro(sb)}, die günstigste der drei.` : "."}
+      {DATEN_AUSSAGEN.sbOrderAmGuenstigsten ? `: Die Order kostet ${orderEuro(sb)}, ${unterGrenze} die günstigste der drei.` : "."}
     </>
   ),
   [sc.id]: (
@@ -471,7 +481,7 @@ const NIMM = [sc, tr, sb].sort((x, y) => platz(x) - platz(y)).map((a) => ({ id: 
 /** Erster Satz des Fazits (N4): S Broker zuerst, mit dem Platz im Depot-Vergleich, den Halal ETFs und der Order aus den Daten; ohne Platz 1 steht nur, was die Daten tragen. */
 const fazitSbVorn =
   platz(sb) === 1
-    ? `S Broker liegt in unserem Vergleich auf Platz 1 von ${depotAnzahl} Depots: Du kaufst dort ${zahl(sbE)} Halal ETFs und Fonds${DATEN_AUSSAGEN.sbOrderAmGuenstigsten ? ` und zahlst mit ${orderEuro(sb)} die günstigste Order der drei` : ""}.`
+    ? `S Broker liegt in unserem Vergleich auf Platz 1 von ${depotAnzahl} Depots: Du kaufst dort ${zahl(sbE)} Halal ETFs und Fonds${DATEN_AUSSAGEN.sbOrderAmGuenstigsten ? ` und zahlst mit ${orderEuro(sb)} ${unterGrenze} die günstigste Order der drei` : ""}.`
     : `S Broker steht in unserem Vergleich auf Platz ${platz(sb)} von ${depotAnzahl} Depots und hat mit ${zahl(sbE)} Halal ETFs ${DATEN_AUSSAGEN.sbMeisteEtfs ? "die meisten der drei" : "viele"}.`;
 
 /**
@@ -489,7 +499,7 @@ const PASST_FAELLE: Record<string, { id: string; knoten: ReactNode }> = {
         <ul>
           <li>
             Dann nimm S Broker, {platz(sb) === 1 ? `bei uns Platz 1 von ${depotAnzahl}` : `bei uns Platz ${platz(sb)} von ${depotAnzahl}`}. Du kaufst dort {zahl(sbE)} Halal ETFs und
-            Fonds, auch die vier Halal ETFs von HSBC{DATEN_AUSSAGEN.sbOrderAmGuenstigsten ? `, und zahlst mit ${orderEuro(sb)} die günstigste Order der drei` : ""}.
+            Fonds, auch die vier Halal ETFs von HSBC{DATEN_AUSSAGEN.sbOrderAmGuenstigsten ? `, und zahlst mit ${orderEuro(sb)} ${unterGrenze} die günstigste Order der drei` : ""}.
           </li>
         </ul>
       </>
@@ -686,7 +696,7 @@ const ScalableVsTradeRepublic = () => (
           </p>
           <p>{ZINS_SPENDEN}</p>
           <p>
-            <strong>Scalable Capital:</strong> {zinsSc} Das Tagesgeld ist ein eigenes Konto mit eigener IBAN, das du aktiv wählst und befüllst.
+            <strong>Scalable Capital:</strong> {zinsSc} Das Tagesgeld ist ein eigenes Konto, das du aktiv wählst und befüllst.
           </p>
           <p>
             <strong>Trade Republic</strong>
@@ -786,7 +796,7 @@ const ScalableVsTradeRepublic = () => (
             {scGratisEtf && scVerkauf && (
               <>
                 {" "}
-                ETFs von {scGratisEtf[2]} kaufst du ab {scGratisEtf[1]}&nbsp;€ ohne Ordergebühr, der Verkauf kostet wieder {scVerkauf[1]}&nbsp;€.
+                ETFs von {scGratisEtf[2]} kaufst du von {scGratisEtf[1]}&nbsp;€ an ohne Ordergebühr, der Verkauf kostet wieder {scVerkauf[1]}&nbsp;€.
               </>
             )}
           </p>

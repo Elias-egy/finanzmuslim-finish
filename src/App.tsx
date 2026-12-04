@@ -71,6 +71,11 @@ const HalalEtf = lazy(() => import("./pages/blog/HalalEtf.tsx"));
 const BestesBankkontoFuerMuslime = lazy(() => import("./pages/blog/BestesBankkontoFuerMuslime.tsx"));
 const TradeRepublicAlternative = lazy(() => import("./pages/blog/TradeRepublicAlternative.tsx"));
 const ScalableVsTradeRepublic = lazy(() => import("./pages/blog/ScalableVsTradeRepublic.tsx"));
+// SEO103-8 (Elias SEO102-17, 03.12.2026): fünf Beiträge nach den drei Mustern, vier davon neu.
+const SBrokerVsTradeRepublic = lazy(() => import("./pages/blog/SBrokerVsTradeRepublic.tsx"));
+const RevolutAlternative = lazy(() => import("./pages/blog/RevolutAlternative.tsx"));
+const N26Alternative = lazy(() => import("./pages/blog/N26Alternative.tsx"));
+const SparkasseAlternative = lazy(() => import("./pages/blog/SparkasseAlternative.tsx"));
 const TradeRepublicDepotuebertrag = lazy(() => import("./pages/blog/TradeRepublicDepotuebertrag.tsx"));
 const BausteinProbe = lazy(() => import("./pages/blog/BausteinProbe.tsx"));
 const Gharar = lazy(() => import("./pages/wissen/Gharar.tsx"));
@@ -198,6 +203,10 @@ const App = () => (
             <Route path="/blog/bestes-bankkonto-fuer-muslime" element={<BestesBankkontoFuerMuslime />} />
             <Route path="/blog/trade-republic-alternative" element={<TradeRepublicAlternative />} />
             <Route path="/blog/scalable-capital-vs-trade-republic" element={<ScalableVsTradeRepublic />} />
+            <Route path="/blog/s-broker-vs-trade-republic" element={<SBrokerVsTradeRepublic />} />
+            <Route path="/blog/revolut-alternative" element={<RevolutAlternative />} />
+            <Route path="/blog/n26-alternative" element={<N26Alternative />} />
+            <Route path="/blog/sparkasse-alternative" element={<SparkasseAlternative />} />
             {/* SEO99: neuer Blog-Aufbau, beide noindex und nicht in der Sitemap (routen.ts, nichtIndexiert). */}
             <Route path="/blog/trade-republic-depotuebertrag" element={<TradeRepublicDepotuebertrag />} />
             <Route path="/blog/baustein-probe" element={<BausteinProbe />} />
