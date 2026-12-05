@@ -50,7 +50,8 @@ const abschnitte: BeitragAbschnitt[] = [
   },
   {
     id: "faelle",
-    titel: "Acht Fälle, eingeordnet",
+    // Prüfung 8 S4: die Liste darunter hat neun Fälle (Lotto bis Versicherungen), wie die Meta.
+    titel: "Neun Fälle, eingeordnet",
     inhalt: (
       <>
         <p>Die Frage kommt selten bei Lotto. Sie kommt bei Dingen, die harmlos aussehen.</p>
@@ -208,7 +209,8 @@ const faq: BeitragFrage[] = [
 ];
 
 const beschreibung =
-  "Maysir ist Glücksspiel: Einsatz, Zufall und der Gewinn des einen ist der Verlust des anderen. Neun Fälle von Lotto bis Lootboxen und die Grenze zum Investieren.";
+  // Prüfung 8 S4: die Meta beginnt mit dem Hauptwort aus Title und H1.
+  "Sportwetten haram? Maysir ist Glücksspiel: Einsatz, Zufall und der Gewinn des einen ist der Verlust des anderen. Neun Fälle und die Grenze zum Investieren.";
 
 /** B11 Paket 1 (S/umstellen.tsv Z. 18): Hauptwort „sportwetten haram“ (110, KD 14) vorn; Adresse bleibt. */
 export const SEO_TITEL = "Sportwetten haram? Lotto, Wetten und Glücksspiel im Islam";

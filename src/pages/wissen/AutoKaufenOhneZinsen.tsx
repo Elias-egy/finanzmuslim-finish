@@ -87,7 +87,8 @@ type Abschnitt = { id: string; titel: string; leiste?: boolean; kurz?: string };
 const ABSCHNITTE: Abschnitt[] = [
   { id: "das-wichtigste", titel: "Das Wichtigste", leiste: true },
   /** Überschrift der Karten-Reihe (bausteine KartenReihe, id kurzer-vergleich), darum nur im Inhaltsverzeichnis. */
-  { id: "kurzer-vergleich", titel: "5 Wege, ein Auto zu bezahlen", leiste: true, kurz: "5 Wege auf einen Blick" },
+  /* Prüfung 8 S5: Zählung stimmig zur H1 („drei Wege“) und zur Meta („Bankkredit und 0 % über die Bank fallen weg, drei Wege bleiben“): fünf Karten = drei ohne Bank plus zwei über die Bank. */
+  { id: "kurzer-vergleich", titel: "3 Wege ohne Zinsen, 2 über die Bank", leiste: true, kurz: "Alle Wege auf einen Blick" },
   { id: "ohne-zinsen", titel: "Auto kaufen ohne Zinsen halal?", leiste: true, kurz: "Ohne Zinsen: geht das?" },
   { id: "bank", titel: "Autofinanzierung ohne Zinsen: warum die Bank wegfällt", leiste: true, kurz: "Warum keine Bank" },
   { id: "null-prozent", titel: "Null Prozent über die Bank ist kein Ausweg", leiste: true, kurz: "Null Prozent" },
@@ -533,7 +534,7 @@ const AutoKaufenOhneZinsen = () => {
                       genauso wie für die Autobank des Herstellers. Auch ein Prospekt mit „0 %“ ändert daran nichts, solange eine Bank dahintersteht.
                     </p>
                     <p>
-                      Die Tabelle zeigt vier Wege. Zwei davon führen über eine Bank, zwei nicht. Diese Unterscheidung ist wichtiger als jeder
+                      Die Tabelle zeigt, wer dir das Geld gibt: zweimal eine Bank, zweimal nicht. Diese Unterscheidung ist wichtiger als jeder
                       Zinssatz im Prospekt.
                     </p>
                     {/* SEO89 MUSS 6: KartenTabelle wie /blog/ist-leasing-haram, am Handy als Karten statt Querlauf (RB 163). Fundstellen der Urteile über WEGE. */}

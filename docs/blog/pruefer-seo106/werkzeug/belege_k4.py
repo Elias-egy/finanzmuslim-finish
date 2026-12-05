@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import belege_bau as bb  # noqa: E402
 from belege_bau import (  # noqa: E402
     AKTIEN, AT_DATEN, BLG, D, DEPOT_DATEN, E07, E13, ETF_NAME, GIRO_DATEN, KEINE_BAU, KK_MEIN, KK_ZINS, LEASING, METALL,
-    NISAB_JAHR, NISAB_WERT, R, RATENKAUF, RECHNER, SCREENER, T, TR, TRADING, VIERTEL, ZAKAT_PFLICHT, ZINS_0, kopf, P,
+    NISAB_JAHR, NISAB_WERT, R, RATENKAUF, RECHNER, SCREENER, T, TR, TRADING, VIERTEL, ZAKAT_PFLICHT, ZINS_0, kopf, P, MURABAHA,
 )
 from altbelege import ALT  # noqa: E402
 import halal_aussagen as ha  # noqa: E402
@@ -65,8 +65,57 @@ KT_GIRO = ("https://www.kt-bank.de/privatkunden/konten-karten/girokonto/, Abschn
            "Kontoführung auch Entgeltinformation KT GiroKonto vom 23.06.2026 „0,00 EUR“ (" + BLG + "kt-bank-erfahrungen.md Nr. 15 und 16), 2026-12-05")
 
 
+# B3 (Prüfung 8, 05.12.2026): Belege der Sätze, die M2 (Trade Republic Alternative), S1 (Text in Bedingungen), S4, S5, S6 und S7 neu bringen.
+# Nur Quellen, die schon in den Daten oder im Werkzeug stehen; je Satz der Anbieter-Beleg, kein neues Urteil.
+B3_D = "2026-12-05"
+TR_ZINSSEITE = ("https://traderepublic.com/de-de/zinsen, FAQ „Bekomme ich Zinsen?“: „Aktiviere die Zinsfunktion in der App und erhalte Zinsen auf dein "
+                "gesamtes Cash.“; FAQ „Kann ich die Zinsen deaktivieren?“: „Ja, du kannst die Zinsen in der App deaktivieren, indem du zum Tab „Cash“ > Kachel "
+                "„Zinsen“ > „Verwalten“ > „Deaktivieren“ navigierst. Wenn du sie deaktivierst, erhältst du auf nicht investiertes Cash keine Zinsen mehr.“ "
+                "(Seiteninhalt per curl am 30.11.2026 gelesen, wie S-7b219cca; quellen.zinsfreiAbStart von Trade Republic in src/data/brokerVergleich.ts, "
+                "Hinweis „Zinsen laufen nicht ohne eigene Aktivierung“), " + B3_D)
+ALT_ZINS = (R + "/src/data/brokerVergleich.ts, quellen.zinsfreiAbStart der sechs Depots vor Trade Republic mit Anbieter-Beleg, die Sätze je Depot aus "
+            "src/data/zinsHinweise.ts: S Broker https://www.sbroker.de/handel/preisuebersicht „Euro-Guthaben (variabel) Verrechnungskonto S Broker AG & Co. KG "
+            "0,00 % p.a.“ und KontoPlus nur auf eigenen Auftrag (19.09.2026); Smartbroker+ https://www.smartbrokerplus.de/de-de/konditionen/ Zinsen nur „auf das "
+            "Guthaben auf einem separat zu eröffnendem Zinskonto“ (20.09.2026); flatex https://konto.flatex.de/formularcenter_bank/public/1300100.pdf „Guthabenzins "
+            "0,00 % p. a.“ und Wertpapierkredit „Ablehnung: … teilen Sie uns dies bitte in Textform mit.“ (20.09. und 12.10.2026); Traders Place "
+            "https://tradersplace.de/konditionen/deine-konditionen „EUR-Verrechnungskonto Guthabenzinssatz 0% p.a.“, Zinskonto eigens zu eröffnen (19.09.2026); "
+            "Trading 212 https://www.trading212.com/de/interest-on-cash „Wenn du Zinsen aktivierst, halten wir dein Guthaben bei unseren Partnerbanken und in "
+            "qualifizierten Geldmarktfonds. Andernfalls halten wir es ausschließlich bei unseren Partnerbanken.“ (24.09.2026); Scalable Capital "
+            "https://de.scalable.capital/zinsuebersicht „Verrechnungskonten 0 % p.a.“, Tagesgeld eigenes Produkt (28.09.2026, Kundenservice Ticket 03158853), " + B3_D)
+ETF_JE_DEPOT = (R + "/src/data/anlagenKaufbar.ts, ANLAGEN_KAUFBAR je Depot mit Einzelbeleg je ISIN (quellen.halalEtfsFonds in src/data/brokerVergleich.ts, "
+                "„Nicht im Angebot: …“ je Depot); Trade Republic https://assets.traderepublic.com/assets/files/DE/Instrument_Universe_DE_de.pdf (Stand 15.09.2026); "
+                "Name der Anlageart wie " + ETF_NAME[:-12] + ", " + B3_D)
+MAYSIR_WETTEN = (E01 + ", Ep. 01 00:06:44 „Und ich meine, wenn wir heutzutage über Glücksspiel reden, dann reden wir eher über Spielotheken und Wetten und "
+                 "Lotterie und so solche Sachen.“ und 00:02:23 „Glücksspiel, von der Definition her, haben wir, Allah subhanahu wa ta'ala benutzt das Wort "
+                 "al-Maisir,“ (dazu " + P + "maisir-gluecksspiel.md, Abschnitt „Heutige Erscheinungsformen“); Fall „Lotto, Sportwetten, Casino“ auf /blog/maysir, " + B3_D)
+
+B3 = {
+    "S-41ec32b4": lambda d: kopf("„Am besten für“ je Depot", d, ETF_JE_DEPOT),
+    "S-ff68b560": lambda d: kopf("Merkmal je Depot (flatex-Auflage)", d, ETF_JE_DEPOT),
+    "S-070bc0f4": lambda d: ETF_JE_DEPOT,
+    "S-e994e029": lambda d: ETF_JE_DEPOT,
+    "S-54d400bf": lambda d: ETF_JE_DEPOT,
+    "S-83d97f48": lambda d: ETF_JE_DEPOT,
+    "S-2dabd23e": lambda d: ETF_JE_DEPOT,
+    "S-c4861c95": lambda d: ALT_ZINS,
+    "S-951c0198": lambda d: ALT_ZINS,
+    "S-39f2b764": lambda d: ALT_ZINS,
+    "S-ce0e0d11": lambda d: TR_ZINSSEITE,
+    "S-7b4758a5": lambda d: kopf("Hinführung zum Link auf die Zinsseite von Trade Republic (zweiter Zweig, wenn die Daten den ersten nicht tragen)", d, TR_ZINSSEITE),
+    "S-f3a1572d": lambda d: kopf("Linktext zum Depot-Vergleich, Namen aus depotReihe", d, DEPOT_DATEN),
+    "S-1641ce76": lambda d: kopf("Kurzbeschreibung des Beitrags Trade Republic halal", d, TR_ZINSSEITE),
+    "S-9f326472": lambda d: kopf("Kurzbeschreibung des Beitrags Trade Republic halal", d, ETF_JE_DEPOT[:-12] + "; Zinsen je Depot: " + ALT_ZINS),
+    "S-095db24c": lambda d: kopf("Linktext und Kurzbeschreibung des Beitrags /blog/maysir", d, MAYSIR_WETTEN),
+    "S-b23f288f": lambda d: kopf("Überschrift der Karten-Reihe (drei Wege ohne Bank, zwei über die Bank)", d,
+                                  ZINS_0[:-12] + "; Ratenkauf beim Händler: " + RATENKAUF[:-12] + "; Murabaha nur mit echtem Kauf: " + MURABAHA),
+    "S-cfd213e8": lambda d: kopf("Linktext zum Beitrag Auto finanzieren ohne Zinsen", d, RATENKAUF),
+}
+
+
 def nachtrag(datei, k, satz):
     """Beleg für Kennungen ohne frühere Belegzeile. Rückgabe ohne „Beleg: “ oder None."""
+    if k in B3:
+        return B3[k](datei)
     s = satz
     if s in ("Halal Depot Vergleich", "Halal Depot Vergleich 2026", "Halal Depot") or "Depots dafür zeigt der Halal Depot Vergleich" in s:
         return kopf("Linktext, Name oder Überschrift des Depot-Vergleichs", datei, DEPOT_DATEN if "Konten" not in s else DEPOT_DATEN[:-12] + "; Konten: " + GIRO_DATEN)

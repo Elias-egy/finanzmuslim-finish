@@ -226,7 +226,7 @@ const EINTRAEGE: Record<string, EintragsText> = {
       "Das Konto selbst zahlt keine Zinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.",
       "Mit dem Konto legt die Bank ein Top-Zinskonto an, ein eigenes Tagesgeld. Zinsen gibt es nur dort. Zahl dort nichts ein, dann bleibt es leer.",
     ],
-    passtZu: "dein Hauptkonto mit Gehalt, auch wenn du Bargeld einzahlen willst.",
+    passtZu: "dein Hauptkonto, auch wenn du Bargeld einzahlen willst.",
     punkte: ["Girocard und Mastercard Debitkarte kosten 0 €", "Bargeld abheben ohne Grenze kostenlos", "Apple Pay oder Google Pay, im Ausland kosten Abheben und Bezahlen nichts"],
     kosten: "0 € im Monat, ohne Bedingung und für jedes Alter.",
   },

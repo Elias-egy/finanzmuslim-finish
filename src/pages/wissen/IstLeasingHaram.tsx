@@ -796,8 +796,8 @@ const IstLeasingHaram = () => {
                       den Preis eines guten Gebrauchten zusammen. Was das im Depot bringt, zeigt der <a href="#rechner" className="font-medium text-primary underline underline-offset-2 hover:no-underline">Rechner oben</a>.
                     </p>
                     <p>
-                      Alle Wege zum eigenen Auto, auch über den Händler und ohne Bank, findest du unter{" "}
-                      <TL to="/blog/auto-kaufen-ohne-zinsen">Auto finanzieren ohne Zinsen</TL>.
+                      {/* Prüfung 8 S7: ohne die gestrichene Bauart „… findest du unter …“, der Link steht im Satz. */}
+                      Auch über den Händler und ohne Bank kommst du an ein Auto: <TL to="/blog/auto-kaufen-ohne-zinsen">Auto finanzieren ohne Zinsen</TL>.
                     </p>
                   </Text>
                 </section>

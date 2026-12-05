@@ -172,15 +172,18 @@ export const seoBeschreibung = (a: Anlage): string => {
   // SEO90: Meta möglichst 150 bis 160 Zeichen (Checkliste); die Zahl der Anbieter kommt aus anlagenKaufbar.ts und bleibt so aktuell.
   const zahlAnbieter = a.isin ? (ANLAGEN_KAUFBAR[a.isin]?.kaufbar.length ?? 0) : 0;
   const kaufbarText = zahlAnbieter > 1 ? `, kaufbar bei ${zahlAnbieter} Anbietern` : "";
+  // Prüfung 8 S8: die Meta beginnt wie Title und H1 mit dem Suchnamen (B8 „iShares MSCI World Islamic UCITS ETF“, B9 „Invesco MSCI ACWI Islamic“).
+  const s = SUCHNAME[a.slug] ?? n;
   return kuerzen(
     [
-      `${n} halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}${kaufbarText}, Kurs in Euro.`,
-      `${n} halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}${kaufbarText}.`,
-      `${n} halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}, Kursverlauf.`,
-      `${n} halal? Nachweis: ${nachweisKurz(a)}. ${isin} und ${kostenText(a)}.`,
-      `${n} halal? Nachweis: ${nachweisKurz(a)}. Dazu ISIN, Kosten und Kursverlauf.`,
-      `${n} halal? Nachweis: ${nachweisKurz(a)}. ${isin}.`,
-      `${n} halal? Nachweis: ${nachweisKurz(a)}.`,
+      `${s} halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}${kaufbarText}, Kurs in Euro.`,
+      `${s} halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}${kaufbarText}.`,
+      `${s} halal? Nachweis: ${nachweisKurz(a)}. ${isin}, ${kostenText(a)}, Kursverlauf.`,
+      `${s} halal? Nachweis: ${nachweisKurz(a)}. ${isin} und ${kostenText(a)}.`,
+      `${s} halal? Nachweis: ${nachweisKurz(a)}. Dazu ISIN, Kosten und Kursverlauf.`,
+      `${s} halal? Nachweis: ${nachweisKurz(a)}. ${isin}.`,
+      `${s} halal? Nachweis: ${nachweisKurz(a)}. Kurs in Euro.`,
+      `${s} halal? Nachweis: ${nachweisKurz(a)}.`,
       `${SUCHNAME[a.slug] ?? TITEL_NAME[a.slug] ?? n} halal? Nachweis: ${nachweisKurz(a)}.`,
     ],
     120,

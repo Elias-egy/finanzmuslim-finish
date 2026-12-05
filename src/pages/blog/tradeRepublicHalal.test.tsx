@@ -3,7 +3,8 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import TradeRepublicHalal, { ALTERNATIVEN, DATEN_AUSSAGEN, META, TITEL, TITLE_TAG, TR_ETFS, TR_PLATZ, TR_ZINS_QUELLE } from "./TradeRepublicHalal";
 import { nbsp, pruefeAufrufe, pruefeBilderUndLinks, pruefeKopf, pruefeText } from "./musterPruefung";
-import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, tradeRepublic } from "@/data/depotRatgeber";
+import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, depotReihe, tradeRepublic } from "@/data/depotRatgeber";
+import { kreditSache, zinsHinweis } from "@/data/zinsHinweise";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
 /** SEO103 Nacht: Muster „Erfahrung“ C5 nach ENDSYSTEM.md 2.4. */
@@ -69,6 +70,7 @@ describe("/blog/trade-republic-halal", () => {
       "Trade Republic Zinsen deaktivieren",
       "Ist Trade Republic halal?",
       "Trade Republic Alternative",
+      "Welche Trade Republic Alternative passt zu dir?",
       "Was ist eine gute Trade Republic Alternative für Muslime?",
       "Fazit",
       "Häufige Fragen zu Trade Republic und halal",
@@ -108,5 +110,86 @@ describe("/blog/trade-republic-halal", () => {
     const satz = ki.closest("section")!.querySelector("p")!.textContent!.split(/(?<=\.)\s/)[0];
     expect(satz.length).toBeLessThan(300);
     expect(satz).toContain("Trade Republic Alternative");
+  });
+
+  // B3 (Prüfung 8, M2): was die alte Seite /blog/trade-republic-alternative hatte, zurück in der Bauart der Bestenlisten, alles aus den Daten
+  it("B3 M2: je Alternative ein Eintrag mit Partnerlink aus den Daten (Trading 212 ohne Partner zum Depot-Vergleich), dem Zins-Satz aus den Daten und den flatex-Auflagen", () => {
+    const c = zeige();
+    const artikel = [...c.querySelectorAll('[data-vorlage="beitragstext"] article[data-vorlage="eintrag"]')];
+    expect(artikel.length).toBe(ALTERNATIVEN.length);
+    ALTERNATIVEN.forEach((a, i) => {
+      const t = nbsp(artikel[i].textContent);
+      expect(artikel[i].querySelector("h3")!.textContent).toBe(`${String(i + 1).padStart(2, "0")}. ${a.name}`);
+      // was dort mit Zinsen ist und was du einstellst: der Satz aus den Daten (zinsHinweise.ts, Beleg des Anbieters in quellen.zinsfreiAbStart)
+      const zins = zinsHinweis("depot", a);
+      expect(zins, a.id).toBeTruthy();
+      expect(t, a.id).toContain(zins!);
+      if (a.werte.kreditAbStart === "teils" && kreditSache(a)) expect(t, a.id).toContain(kreditSache(a)!);
+      expect(t, a.id).toContain(`Platz ${depotReihe.findIndex((x) => x.id === a.id) + 1} von ${depotAnzahl}`);
+      const name = artikel[i].querySelector("p a")!;
+      if (a.link) {
+        expect(name.getAttribute("href"), a.id).toBe(a.link);
+        expect(name.getAttribute("rel"), a.id).toBe("sponsored nofollow");
+        expect(name.textContent, a.id).toBe(`${a.name}*`);
+      } else {
+        expect(name.getAttribute("href"), a.id).toBe("/vergleich/depot");
+      }
+    });
+    // flatex (financeAds, 30.11.2026): kein „am besten für“, Pflicht-Fußnoten, Risikohinweis am Link in Textgröße, nur einmal
+    const flatex = artikel.find((a) => a.querySelector("h3")!.textContent!.includes("flatex"));
+    if (flatex) {
+      const f = nbsp(flatex.textContent);
+      expect(f).toMatch(/Was Muslime an flatex mögen könnten:/);
+      expect(f).not.toMatch(/Am besten für/);
+      expect(f).toContain("exkl. Verwahrgebühr für Xetra-Gold, ADRs, GDRs");
+      expect(f).toContain("zzgl. marktüblicher Spreads, Zuwendungen und Produktkosten");
+      const link = flatex.querySelector('a[href="/out/flatex"]')!;
+      expect(link.closest("p")!.querySelector("[data-flatex-risiko]")!.textContent).toBe("Investieren birgt Verlustrisiken.");
+      expect(c.querySelectorAll("[data-flatex-risiko]").length).toBe(1);
+    }
+    // die Tabelle springt zu den Einträgen
+    const zeilen = [...c.querySelectorAll('[data-liste="tr-alternativen"] tbody tr th a')];
+    expect(zeilen.map((z) => z.getAttribute("href"))).toEqual(artikel.map((a) => `#${a.id}`));
+    // kein Kleingedrucktes „ab 500 €: 0 €“ in Tabelle und Einträgen
+    expect(nbsp(c.querySelector('[data-vorlage="beitragstext"]')!.textContent)).not.toMatch(/ab [\d.]+ ?€: ?0/);
+  });
+
+  it("B3 M2: der Depot-Vergleich ist nach der Antwort im Einstieg, in der Mitte der Liste, in der Antwort auf die KI-Frage und im Fazit verlinkt", () => {
+    const c = zeige();
+    const text = c.querySelector('[data-vorlage="beitragstext"]')!;
+    const absaetze = [...text.querySelectorAll(":scope p")];
+    // Einstieg: der zweite Absatz mit Elias' freigegebenem Satz
+    expect(nbsp(absaetze[1].textContent)).toContain("Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im Halal Depot Vergleich.");
+    expect(absaetze[1].querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
+    expect(nbsp(absaetze[1].textContent)).not.toContain("Hier steht, was das für dich heißt");
+    // Mitte: Satz-Aufruf nach dem dritten Eintrag
+    const satz = text.querySelector('[data-vorlage="aufruf-satz"]')!;
+    expect(satz.querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
+    expect(satz.closest("section")!.querySelector("h2")!.id).toBe("trade-republic-alternative");
+    // KI-Frage und Fazit
+    for (const id of ["gute-trade-republic-alternative", "fazit"]) {
+      expect(c.querySelector(`h2#${id}`)!.closest("section")!.querySelector('a[href="/vergleich/depot"]'), id).not.toBeNull();
+    }
+    // keine gestrichene Aufruf-Bauart
+    expect(nbsp(text.textContent)).not.toMatch(/Den ganzen Vergleich findest du|zeigt der Vergleich|findest du unter/);
+  });
+
+  it("B3 M2: „Welche Trade Republic Alternative passt zu dir?“, Apps und zwei Fragen der alten Seite, Aussagen aus den Daten, ItemList im Schema", () => {
+    const c = zeige();
+    const welche = nbsp(c.querySelector("h2#welche-alternative-passt")!.closest("section")!.textContent);
+    expect(welche).toMatch(/Du willst möglichst viele Halal ETFs: \S/);
+    expect(welche).toMatch(/Du willst die kleinste Order: Bei .* kostet sie [\d,]+ €/);
+    expect(welche).toContain("Du willst auch Sukuk:");
+    expect(c.querySelector("h3#apps-wie-trade-republic")).not.toBeNull();
+    const fragen = [...c.querySelectorAll("h3")].map((h) => h.textContent);
+    expect(fragen).toContain("Zahlt eine Trade Republic Alternative Zinsen?");
+    expect(fragen).toContain("Kann ich Trade Republic behalten und ein zweites Depot eröffnen?");
+    expect(nbsp(c.textContent)).not.toMatch(/Depotübertrag/);
+    // Seo.tsx schreibt das Schema als Liste mit einem @graph-Objekt (Skill seo-beitrag, SEO68)
+    const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
+      .flatMap((s) => [JSON.parse(s.textContent ?? "null")].flat())
+      .flatMap((x) => (x && x["@graph"] ? x["@graph"] : [x]));
+    const liste = knoten.find((x: { "@type": string }) => x?.["@type"] === "ItemList");
+    expect(liste.itemListElement.map((x: { name: string }) => x.name)).toEqual(ALTERNATIVEN.map((a) => a.name));
   });
 });

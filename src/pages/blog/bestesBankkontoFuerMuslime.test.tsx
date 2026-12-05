@@ -7,6 +7,7 @@ import path from "path";
 import { giroAnzahl, giroOhneZinsen, giroReihe, giroTop3 } from "@/data/giroRatgeber";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { SELBSTTEST_TEXT, selbsttestTitel } from "@/components/blog/bestenlisteBase44";
+import { norisMitBedingung } from "@/data/norisbankBedingung";
 
 /** Linktext zum Girokonto-Vergleich im Beitrag (steht wortgleich in BestesBankkontoFuerMuslime.tsx). */
 const ANKER_BANKKONTO = "Die besten Bankkonten für Muslime im Vergleich";
@@ -494,6 +495,10 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(fliess).not.toContain("reicht ein Hauptkonto");
     expect(fliess).toContain("0 € im Monat, ohne Bedingung und für jedes Alter.");
     expect(fliess).not.toMatch(/500 € Geldeingang|3,90/);
+    // Prüfung 8 M1: kein Satz über die Norisbank mit einer Bedingung (Gehalt, Geldeingang, Alter, 3,90 €), auch nicht in der Tabelle
+    const alleSaetze = [...c.querySelectorAll("p, li, td, th, h2, h3")].flatMap((e) => (e.textContent ?? "").split(/(?<=[.!?])\s+/));
+    expect(alleSaetze.filter(norisMitBedingung)).toEqual([]);
+    expect(fliess).toContain("Die Norisbank kostet 0 € im Monat, egal wie viel Geld eingeht und wie alt du bist.");
   });
 
   // M6 (Nacharbeit): am Laptop nichts abgeschnitten (kompakte Tabelle ohne 136-px-Mindestbreite ab md), am Handy wischbar

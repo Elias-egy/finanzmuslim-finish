@@ -271,7 +271,8 @@ const abschnitte: BeitragAbschnitt[] = [
               ),
             },
             {
-              titel: "Kurzfristiges Kaufen und Verkaufen von Aktien",
+              // Prüfung 8 S3: „Daytrading“ steht in Title und H1, hier ist die Stelle, die es behandelt.
+              titel: "Daytrading: kurzfristiges Kaufen und Verkaufen von Aktien",
               ton: "gelb",
               wort: "fragwürdig",
               text: "Ohne Hebel und ohne Leerverkauf kaufst du echte Anteile, das bleibt ein Kauf. Wer aber im Minutentakt handelt, tut es nicht mehr wegen der Firma, sondern wegen der Bewegung. Gelehrte bewerten das Verhalten kritisch, auch wenn das Geschäft selbst nicht das Urteil des Glücksspiels bekommt.",

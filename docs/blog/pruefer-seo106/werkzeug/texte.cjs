@@ -18,6 +18,20 @@ function tmpl(n) {
   return t;
 }
 function markAll(n) { verbraucht.add(n); ts.forEachChild(n, markAll); }
+/** Prüfung 8 S1: Texte aus einem Ausdruck im Absatz, die nicht im Absatz selbst stehen, als eigene Zeilen nach dem Absatz. */
+let extra = [];
+function sammle(x) {
+  if (ts.isStringLiteral(x) || ts.isNoSubstitutionTemplateLiteral(x) || ts.isTemplateExpression(x)) {
+    const s = norm(ts.isStringLiteral(x) ? x.text : tmpl(x));
+    if (s && !codeArtig(s) && /[A-Za-zÄÖÜäöüß]{2}/.test(s)) extra.push(s);
+    return;
+  }
+  if (ts.isJsxElement(x) || ts.isJsxFragment(x)) { const s = norm(flach(x)); if (s) extra.push(s); return; }
+  if (ts.isJsxAttribute(x) && SKIP_ATTR.has(x.name.getText(sf))) return;
+  if (ts.isPropertyAssignment(x) && SKIP_ATTR.has(x.name.getText(sf).replace(/["']/g, ""))) return;
+  if (ts.isElementAccessExpression(x)) return;
+  ts.forEachChild(x, sammle);
+}
 function flach(n) {
   if (ts.isJsxText(n)) {
     const t = n.text;
@@ -30,6 +44,29 @@ function flach(n) {
     if (!e) return "";
     if (ts.isStringLiteral(e)) return e.text;
     if (ts.isNoSubstitutionTemplateLiteral(e) || ts.isTemplateExpression(e)) return tmpl(e);
+    // Prüfung 8 S1 (05.12.2026): Text in Bedingungen kam bisher nur als „…“ in den Prüftext, so fehlte etwa „Bei Trade Republic laufen
+    // Zinsen erst, wenn du sie selbst einschaltest …“. Jetzt steht der erste Zweig im Absatz (so zeigt ihn die Seite, wenn die Daten ihn
+    // tragen); der zweite Zweig und jeder andere Text im Ausdruck kommen als eigene Zeilen dazu.
+    const zweig = (x) => {
+      x = ts.isParenthesizedExpression(x) ? x.expression : x;
+      if (ts.isStringLiteral(x)) return x.text;
+      if (ts.isNoSubstitutionTemplateLiteral(x) || ts.isTemplateExpression(x)) return tmpl(x);
+      return null;
+    };
+    const ex = ts.isParenthesizedExpression(e) ? e.expression : e;
+    if (ts.isConditionalExpression(ex)) {
+      const ja = zweig(ex.whenTrue), nein = zweig(ex.whenFalse);
+      if (ja !== null) {
+        if (nein) extra.push(nein); else if (nein === null) sammle(ex.whenFalse);
+        return ja;
+      }
+      if (nein !== null) { sammle(ex.whenTrue); return nein; }
+    }
+    if (ts.isBinaryExpression(ex) && ex.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) {
+      const r = zweig(ex.right);
+      if (r !== null) return r;
+    }
+    sammle(ex);
     return "…";
   }
   if (ts.isJsxElement(n)) {
@@ -51,8 +88,11 @@ function besuch(n) {
   if (ts.isCallExpression(n) && /^(require|import|describe|it|expect|test)$/.test(n.expression.getText(sf))) return;
   if (ts.isElementAccessExpression(n)) return;
   if ((ts.isJsxElement(n) || ts.isJsxFragment(n)) && n.children.some((c) => ts.isJsxText(c) && /[A-Za-zÄÖÜäöüß]/.test(c.text))) {
+    extra = [];
     const t = norm(flach(n));
     if (t) aus.push(t);
+    for (const x of extra) aus.push(x);
+    extra = [];
     return;
   }
   if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n) || ts.isTemplateExpression(n)) {

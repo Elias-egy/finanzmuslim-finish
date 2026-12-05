@@ -361,7 +361,7 @@ const TEXTE: Record<string, EintragsText> = {
       "Das Konto selbst zahlt keine Zinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.",
       "Mit dem Konto legt die Bank ein Top-Zinskonto an, ein eigenes Tagesgeld. Zinsen gibt es nur dort. Zahl dort nichts ein, dann bleibt es leer.",
     ],
-    passtZu: "deinem Hauptkonto mit Gehalt, auch wenn du Bargeld einzahlen willst.",
+    passtZu: "deinem Hauptkonto, auch wenn du Bargeld einzahlen willst.",
     punkte: ["Girocard und Mastercard Debitkarte kosten 0 €", "Bargeld abheben ohne Grenze kostenlos", "Apple Pay oder Google Pay, im Ausland kosten Abheben und Bezahlen nichts"],
     kosten: "0 € im Monat, ohne Bedingung und für jedes Alter.",
   },
@@ -423,7 +423,7 @@ const TEXTE: Record<string, EintragsText> = {
 /** „Passt zu“ in der Liste „Kurz gesagt“: dieselbe Zeile wie im Eintrag, mit „passt zu“ davor. */
 const KURZ: Record<string, string> = {
   "kt-bank": "passt zu dir, wenn dein Geld bei einer islamischen Bank liegen soll, meist als Zweitkonto",
-  norisbank: "passt zu deinem Hauptkonto mit Gehalt, auch wenn du Bargeld einzahlen willst",
+  norisbank: "passt zu deinem Hauptkonto, auch wenn du Bargeld einzahlen willst",
   bbbank: "passt zu dir, wenn du eine Filiale in der Nähe willst",
   consorsbank: "passt zu dir, wenn du unter 31 bist oder 700 € Geldeingang im Monat hast",
   "trade-republic": "passt zu dir, wenn das Konto ohne jede Bedingung 0 € kosten soll",
@@ -644,8 +644,7 @@ const BestesBankkontoFuerMuslime = () => {
               Geld zusätzlich bei einer islamischen Bank haben will, nimmt die <a href="#kt-bank" className="font-semibold text-foreground hover:text-primary">KT Bank</a> dazu.
             </p>
             <p>
-              Gehen im Monat 500 € Gehalt auf das Konto, passt die Norisbank. Kommt kein
-              festes Gehalt, nimm Trade Republic oder Revolut, beide kosten 0 € ohne Bedingung.
+              Die Norisbank kostet 0 € im Monat, egal wie viel Geld eingeht und wie alt du bist.
             </p>
             <p>
               Bist du jung, ist die Consorsbank bis unter 31 kostenlos und die DKB bis unter 28. Bargeld einzahlst du bei der Norisbank am Automaten und bei der{" "}
