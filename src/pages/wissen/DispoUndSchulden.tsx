@@ -267,6 +267,10 @@ const abschnitte: BeitragAbschnitt[] = [
           Der Dispo entsteht selten durch eine große Ausgabe. Er entsteht durch drei kleine in einem
           Monat, in dem etwas kaputtgeht. Wer diesen Monat vorher plant, braucht den Rahmen nicht.
         </p>
+        {/* SEO106 (Linkplan): Zubringer für den Budgetrechner, Zielwort „haushaltsrechner“. */}
+        <p>
+          Was dir im Monat bleibt, zeigt dir der <L to="/budgetrechner">Haushaltsrechner</L>.
+        </p>
         <Checkliste
           punkte={[
             { art: "ja", text: "Eine Rücklage aufbauen, die etwa drei Monatsausgaben deckt. Auf einem eigenen Konto ohne Karte, damit sie nicht im Alltag verschwindet." },
@@ -379,7 +383,7 @@ const DispoUndSchulden = () => (
         kategorie: "Girokonto",
         ueberschrift: "Welches Konto passt zu dir?",
         text: "Beantworte ein paar einfache Fragen. Du siehst, welche Konten ohne Zinsen und ohne Dispo auskommen.",
-        knopf: "Jetzt herausfinden",
+        knopf: "Selbsttest starten",
         linkZiel: "/check?quelle=quiz",
       }}
     >

@@ -137,6 +137,11 @@ const UnterDemRechner = () => (
         Zu getragenem Schmuck gibt es unterschiedliche Auffassungen. Die hanafitische Schule zählt
         ihn mit, andere Schulen nehmen ihn aus.
       </p>
+      {/* SEO106 (Linkplan): Zubringer für den Gold-Beitrag und den Gold-Vergleich. */}
+      <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
+        Mehr zu Gold steht in <TextLink to="/blog/halal-gold-kaufen">Ist Gold haram?</TextLink>, wo du es im Depot kaufst, unter{" "}
+        <TextLink to="/vergleich/edelmetalle">Halal Gold kaufen: Depots im Vergleich</TextLink>.
+      </p>
     </div>
 
     <div id="zakat-aktien" className="card-surface scroll-mt-24 p-5 md:p-6">

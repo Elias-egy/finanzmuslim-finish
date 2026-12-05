@@ -106,6 +106,12 @@ const Kreditkostenrechner = () => (
               <Link to="/blog/zinsen-im-islam" className="text-primary hover:underline">
                 Zinsen im Islam
               </Link>
+              .{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Girokonto-Vergleich, Thema Dispo. */}
+              Konten, die dir keinen Dispo einräumen, findest du unter{" "}
+              <Link to="/vergleich/girokonto" className="text-primary hover:underline">
+                Girokonten ohne Dispo im Vergleich
+              </Link>
               .
             </p>
           </div>

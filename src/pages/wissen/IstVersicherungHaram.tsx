@@ -304,6 +304,8 @@ const PASST_DAZU: { to: string; name: string; text: string }[] = [
   { to: "/blog/ist-leasing-haram", name: "Ist Leasing haram?", text: "Warum beim Leasing eine Vollkasko verlangt wird." },
   { to: "/blog/gharar", name: "Was ist Gharar?", text: "Der unsichere Vertrag einfach erklärt." },
   { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "Warum Geld gegen mehr Geld verboten ist." },
+  // SEO106 (Linkplan): Zubringer für Erbe (bei der Lebensversicherung), Satz aus dem Beitragsregister (wissenBeitraege).
+  { to: "/blog/erbe", name: "Islamisches Erbrecht", text: "Regel dein Erbe, bevor deutsches Recht es tut." },
 ];
 
 const VIDEO = { id: "6omtkXGP9tk", titel: "Sind Versicherungen als Muslim erlaubt? (Die einzige Erklärung, die du brauchst)", hochgeladen: "2026-04-13", dauer: 1838 };
@@ -593,6 +595,12 @@ const Rechner = () => {
           Ein ETF schwankt: Fällt der Kurs, wenn der Schaden kommt, ist weniger da. Monatskurse bis {kursStand}, ohne Depotkosten.
         </p>
       </div>
+      {/* SEO106 (Linkplan): der Rechner zeigt den Beitrag als Anlage, schlichter Textlink zum ETF-Sparplan-Vergleich, kein Kasten. */}
+      <Text>
+        <p>
+          Wo du den Beitrag als Sparplan anlegst, siehst du unter <TL to="/vergleich/etf-sparplan">Depots mit ETF-Sparplan im Vergleich</TL>.
+        </p>
+      </Text>
     </section>
   );
 };

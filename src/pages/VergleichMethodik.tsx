@@ -123,6 +123,18 @@ const VergleichMethodik = () => (
             <p className="mt-2 text-[15px] text-foreground">{k.finanz}</p>
           </div>
         ))}
+        {/* SEO106 (Linkplan): ETF-Sparplan und Geschäftskonto fehlten hier als Link. Kein Satz über ihre Merkmale, nur der Weg dorthin. */}
+        <p className="text-[16px] leading-[26px] text-foreground/90">
+          Weitere Vergleiche:{" "}
+          <Link to="/vergleich/etf-sparplan" className="font-semibold text-primary hover:underline">
+            ETF Sparplan Vergleich
+          </Link>{" "}
+          und{" "}
+          <Link to="/vergleich/geschaeftskonto" className="font-semibold text-primary hover:underline">
+            Geschäftskonto Vergleich
+          </Link>
+          .
+        </p>
       </section>
 
       <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">

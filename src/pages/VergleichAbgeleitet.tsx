@@ -368,9 +368,11 @@ export const VergleichEtfSparplan = () => (
       />
     }
     weiterlesen={[
-      { to: "/vergleich/depot", name: "Depot-Vergleich", text: "Alle Depots im Vergleich." },
+      // SEO106 (Linkplan): Zielwort im Linktext, dazu der Renditerechner (Satz wie in /dokumente).
+      { to: "/vergleich/depot", name: "Halal Depot Vergleich", text: "Alle Depots im Vergleich." },
       { to: "/blog/halal-etf", name: "Beste Halal ETFs 2026", text: "Acht Halal ETFs mit Kosten und Rendite." },
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
+      { to: "/renditerechner", name: "Renditerechner", text: "So wächst dein Vermögen mit Aktien, Sukuk, Gold und Silber." },
     ]}
     schluss="Diese Seite ist keine Anlageberatung und keine Anlageempfehlung. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust."
   />

@@ -183,6 +183,10 @@ const abschnitte: BeitragAbschnitt[] = [
           Der Unterschied ist immer derselbe. Wo jemand ein Risiko trägt oder eine Leistung erbringt, ist der
           Ertrag verdient. Wo jemand nur wartet, ist er es nicht.
         </p>
+        {/* SEO106 (Linkplan): Zubringer für den Leasing-Beitrag (4 eingehende Links). */}
+        <p>
+          Wie das beim Leasing aussieht, steht in <L to="/blog/ist-leasing-haram">Ist Leasing haram?</L>
+        </p>
         <Bild text="Beim Handel geben beide Seiten etwas her. Genau das unterscheidet ihn vom Zins, wo nur eine Seite wartet.">
           <IlluHandel />
         </Bild>
@@ -303,6 +307,10 @@ const abschnitte: BeitragAbschnitt[] = [
             },
           ]}
         />
+        {/* SEO106 (Linkplan): Zubringer für Gharar (5 eingehende Links). */}
+        <p>
+          Was Unsicherheit in einem Vertrag bedeutet, steht in <L to="/blog/gharar">Gharar</L>.
+        </p>
       </>
     ),
   },

@@ -124,8 +124,10 @@ const EINTRAEGE: RatgeberEintrag[] = [
   { id: "unsere-vergleiche", titel: "Unsere Vergleiche" },
 ];
 
+// SEO106 (Linkplan, Zeilen „Unsere Vergleiche“): der ETF-Sparplan fehlte in der Liste.
 const VERGLEICHE = [
   { to: "/vergleich/depot", name: ANKER_VERGLEICH["/vergleich/depot"] },
+  { to: "/vergleich/etf-sparplan", name: ANKER_VERGLEICH["/vergleich/etf-sparplan"] },
   { to: "/vergleich/edelmetalle", name: ANKER_VERGLEICH["/vergleich/edelmetalle"] },
   { to: "/vergleich/krypto", name: "Krypto-Börsen für Muslime" },
   { to: "/vergleich/steuersoftware", name: "Steuersoftware im Vergleich" },
@@ -402,6 +404,14 @@ export const GiroRatgeber = ({
       </RText>
       <RText>
         Für die Umrah nimm am besten zwei Karten mit. Geht eine am Automaten nicht, hast du noch die andere.
+      </RText>
+      {/* SEO106 (Linkplan): Zubringer für den Auswanderungsrechner, Zielwort „auswandern türkei“. */}
+      <RText>
+        Willst du ganz wegziehen, rechne vorher durch, wie weit dein Netto reicht:{" "}
+        <Link to="/auswanderungsrechner" className="font-semibold text-primary hover:underline">
+          Auswandern in die Türkei
+        </Link>
+        .
       </RText>
       <RText>
         Kleine Prozente summieren sich. Nimmt dein Konto 1,5 % für Zahlungen in Fremdwährung, zahlst du bei 1.000 € Ausgaben auf

@@ -155,7 +155,13 @@ const Bereinigungsrechner = () => (
                 Zakat
               </Link>{" "}
               ausrechnest. Dann liegen die Zahlen schon auf dem Tisch, und du vergisst es nicht. Gebraucht wird
-              in beiden Fällen dasselbe: der Depotauszug und die Jahressteuerbescheinigung deines Brokers.
+              in beiden Fällen dasselbe: der Depotauszug und die Jahressteuerbescheinigung deines Brokers.{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Depot-Vergleich. */}
+              Ob dein Depot Zinsen aufs Guthaben zahlt, siehst du im{" "}
+              <Link to="/vergleich/depot" className="text-primary hover:underline">
+                Halal Depot Vergleich
+              </Link>
+              .
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               Wer in den vergangenen Jahren nie bereinigt hat, holt es grob nach. Nimm die Ausschüttungen aus
@@ -178,7 +184,7 @@ const Bereinigungsrechner = () => (
         </>
       }
       weitereRechner={[
-        { name: "Zakat-Rechner", desc: "wie viel Zakat auf dein Vermögen fällt.", to: "/zakat-rechner" },
+        { name: "Zakat Rechner", desc: "wie viel Zakat auf dein Vermögen fällt.", to: "/zakat-rechner" },
         {
           name: "Renditerechner",
           desc: "wie dein Vermögen mit geprüften Anlagen wachsen kann.",

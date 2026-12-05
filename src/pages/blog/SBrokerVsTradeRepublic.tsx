@@ -725,6 +725,10 @@ const SBrokerVsTradeRepublic = () => (
           <p>
             Alle drei führen die {smG.y} Gold- und Silberprodukte aus unserem Vergleich, du kaufst sie im selben Depot wie deinen ETF.
           </p>
+          {/* SEO106 (Linkplan): schlichter Textlink zum Gold-Vergleich, kein Kasten. */}
+          <p>
+            Welche Depots Gold-ETCs führen, siehst du unter <Base44Link href="/vergleich/edelmetalle">Halal Gold kaufen: Depots im Vergleich</Base44Link>.
+          </p>
         </Fliesstext>
 
         <H3 id="sparplan">Sparplan</H3>
@@ -743,6 +747,10 @@ const SBrokerVsTradeRepublic = () => (
           </ul>
           <p>
             Jede Woche einen kleinen Betrag in deinen Halal ETF zu legen, geht nur bei Trade Republic. Der ETF-Sparplan kostet bei allen drei 0&nbsp;€.
+          </p>
+          {/* SEO106 (Linkplan): schlichter Textlink zum ETF-Sparplan-Vergleich, kein fetter Aufruf-Satz (ENDSYSTEM W11). */}
+          <p>
+            Die Sparpläne der anderen Depots stehen unter <Base44Link href="/vergleich/etf-sparplan">Halal-ETF-Sparpläne im Vergleich</Base44Link>.
           </p>
         </Fliesstext>
       </section>

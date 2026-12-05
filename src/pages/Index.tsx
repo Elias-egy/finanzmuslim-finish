@@ -50,18 +50,19 @@ import rechnerRender from "@/assets/rechner-v2.webp";
    Edelmetalle, dann kommt Geschäft, dann kommt ETF-Sparplan und dann kommt Krypto. Das sind die 6.“): sechs Vergleiche in seiner
    Reihenfolge, am Laptop zwei Reihen zu drei. Am Handy die ersten vier in derselben Reihenfolge, ETF-Sparplan und Krypto unter
    „Alle Vergleiche“ (VS5-06: am Handy vier). Ersetzt die Reihenfolge aus VG2. */
+/* SEO106 (Linkplan, Zeilen „Startseite, Kacheln Vergleiche“): die Kacheln tragen das Zielwort der Zielseite statt eines Worts. */
 const categories = [
-  { label: "Depot", icon: LineChart, to: "/vergleich/depot", handy: "max-md:order-1" },
-  { label: "Girokonto", icon: Wallet, to: "/vergleich/girokonto", handy: "max-md:order-2" },
-  { label: "Edelmetalle", icon: Coins, to: "/vergleich/edelmetalle", handy: "max-md:order-3" },
-  { label: "Geschäftskonto", icon: Briefcase, to: "/vergleich/geschaeftskonto", handy: "max-md:order-4" },
-  { label: "ETF-Sparplan", icon: Repeat, to: "/vergleich/etf-sparplan", handy: "max-md:hidden" },
-  { label: "Krypto", icon: Bitcoin, to: "/vergleich/krypto", handy: "max-md:hidden" },
+  { label: "Halal Depot", icon: LineChart, to: "/vergleich/depot", handy: "max-md:order-1" },
+  { label: "Halal Girokonto", icon: Wallet, to: "/vergleich/girokonto", handy: "max-md:order-2" },
+  { label: "Halal Gold kaufen", icon: Coins, to: "/vergleich/edelmetalle", handy: "max-md:order-3" },
+  { label: "Geschäftskonto Vergleich", icon: Briefcase, to: "/vergleich/geschaeftskonto", handy: "max-md:order-4" },
+  { label: "ETF Sparplan Vergleich", icon: Repeat, to: "/vergleich/etf-sparplan", handy: "max-md:hidden" },
+  { label: "Krypto-Börsen", icon: Bitcoin, to: "/vergleich/krypto", handy: "max-md:hidden" },
 ];
 
 /** Acht Rechner, jeder mit eigener Seite. Kein Etikett „Neu“ (VG24-02, Elias 03.12.2026: „Sakat Rechner neu … dieses Neu kann weg“). */
 const calculators = [
-  { title: "Zakat-Rechner", to: "/zakat-rechner", icon: Calculator },
+  { title: "Zakat Rechner", to: "/zakat-rechner", icon: Calculator },
   { title: "Renditerechner", to: "/renditerechner", icon: TrendingUp },
   { title: "Auswanderungs\u00ADrechner", to: "/auswanderungsrechner", icon: Globe },
   { title: "Dividenden reinigen", to: "/bereinigungsrechner", icon: Sparkles },
@@ -90,6 +91,8 @@ const BESTE_BEITRAEGE = [
   "sind-aktien-halal",
   "ist-bitcoin-halal",
   "halal-kredit-ohne-zinsen",
+  // SEO106 (Linkplan): Startseite und Guide zielen auf „halal investieren“, die Startseite verlinkt den Guide mit dem Wort (ENDSYSTEM R7.4).
+  "halal-investieren",
 ];
 const NEU = new Set(["bestes-bankkonto-fuer-muslime", "trade-republic-alternative"]);
 const wissenKarten: WissenKarte[] = [
@@ -324,7 +327,7 @@ const Index = () => {
             to="/vergleiche"
             className="max-md:order-5 flex min-h-[48px] items-center justify-center gap-1 text-[16px] font-bold text-primary md:hidden"
           >
-            Alle Vergleiche
+            Alle Vergleiche für Muslime
             <ArrowRight className="h-5 w-5" aria-hidden />
           </Link>
         </div>

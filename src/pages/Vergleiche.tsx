@@ -26,12 +26,13 @@ type Gruppe = { titel: string; eintraege: Vergleich[] };
    im Vault): acht Vergleiche oben, sortiert nach Nähe zur Eröffnung. Halal-Aktien-Apps und Steuersoftware brachten keinen
    Abschluss und stehen klein unter „Weitere Vergleiche“ („Dann kommt das halt später erst“). */
 /* VG2 (Elias 23.11.2026: „Geschäftskonto könnte aber noch ganz oben sein.“): Geschäftskonto ganz oben. */
+/* SEO106 (Linkplan, Zeilen „Übersicht“): Kachelnamen mit dem Zielwort der Zielseite. Der Name ist auch der Schlüssel in DESC_LAND. */
 const gruppen: Gruppe[] = [
   {
     titel: "Für Selbstständige",
     eintraege: [
       {
-        name: "Geschäftskonto-Vergleich",
+        name: "Geschäftskonto Vergleich",
         desc: "Finde das Geschäftskonto ohne Zins, ohne Dispo und mit Karte ohne Kredit.",
         icon: Briefcase,
         to: "/vergleich/geschaeftskonto",
@@ -42,19 +43,19 @@ const gruppen: Gruppe[] = [
     titel: "Investieren",
     eintraege: [
       {
-        name: "Depot-Vergleich",
+        name: "Halal Depot Vergleich",
         desc: "Finde das Depot, bei dem du zinsfrei in Halal-Anlagen investierst.",
         icon: LineChart,
         to: "/vergleich/depot",
       },
       {
-        name: "ETF-Sparplan",
+        name: "ETF Sparplan Vergleich",
         desc: "Jeden Monat automatisch in Halal-ETFs anlegen, ohne Kosten für den Sparplan.",
         icon: Repeat,
         to: "/vergleich/etf-sparplan",
       },
       {
-        name: "Edelmetalle",
+        name: "Halal Gold kaufen im Depot",
         desc: "Finde das Depot, in dem du Gold und Silber zinsfrei kaufst.",
         icon: Coins,
         to: "/vergleich/edelmetalle",
@@ -77,7 +78,7 @@ const gruppen: Gruppe[] = [
     titel: "Konto",
     eintraege: [
       {
-        name: "Girokonto-Vergleich",
+        name: "Halal Girokonto Vergleich",
         desc: "Finde das Konto ohne Zins, ohne Dispo und mit Karte ohne Kredit.",
         icon: Banknote,
         to: "/vergleich/girokonto",
@@ -116,8 +117,8 @@ const bewertung = [
  */
 const DESC_LAND: Partial<Record<Land, Record<string, string>>> = {
   at: {
-    Edelmetalle: "Finde das Depot, in dem du Gold zinsfrei kaufst.",
-    "Girokonto-Vergleich": "Finde das Konto ohne Zins, ohne Überziehung und mit Karte ohne Kredit.",
+    "Halal Gold kaufen im Depot": "Finde das Depot, in dem du Gold zinsfrei kaufst.",
+    "Halal Girokonto Vergleich": "Finde das Konto ohne Zins, ohne Überziehung und mit Karte ohne Kredit.",
   },
 };
 

@@ -367,12 +367,20 @@ const TradeRepublicHalal = () => (
             Sukuk sind islamische Anleihen. Von den {trS.y} aus unserem Vergleich gibt es {trS.x === 1 ? `nur den ${TR_SUKUK[0]}` : `${trS.x}`}. Gold und Silber bekommst du mit{" "}
             {trG.x === trG.y ? `allen ${trG.y}` : `${trG.x} von ${trG.y}`} ETCs aus unserem Vergleich.
           </p>
+          {/* SEO106 (Linkplan): der Abschnitt nennt Gold, schlichter Textlink zum Gold-Vergleich. */}
+          <p>
+            Welche Depots Gold-ETCs noch führen, siehst du unter <TL to="/vergleich/edelmetalle">Depots für Gold-ETCs im Vergleich</TL>.
+          </p>
         </Fliesstext>
         <H3 id={H.sparplan.id}>{H.sparplan.text}</H3>
         <Fliesstext>
           <p>
             {sparrate ? `Der Sparplan geht von ${sparrate[1]} € bis ${sparrate[2]} € und läuft ${rhythmus}.` : `Der Sparplan läuft ${rhythmus}.`}
             {DATEN_AUSSAGEN.woechentlich ? " So legst du auch jede Woche einen kleinen Betrag in deinen Halal ETF." : ""}
+          </p>
+          {/* SEO106 (Linkplan): schlichter Textlink zum ETF-Sparplan-Vergleich. */}
+          <p>
+            Die Sparpläne anderer Depots stehen im <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
           </p>
         </Fliesstext>
         <H3 id={H.kosten.id}>{H.kosten.text}</H3>
@@ -396,6 +404,10 @@ const TradeRepublicHalal = () => (
         <Fliesstext>
           <p>{KREDIT_MARGIN}</p>
           <p>{DERIVATE}</p>
+          {/* SEO106 (Linkplan): der Abschnitt behandelt Derivate, Zubringer für den Trading-Beitrag. */}
+          <p>
+            Warum Hebel und Wetten auf Kurse wegfallen, steht in <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
+          </p>
         </Fliesstext>
         <H3 id={H.auswahl.id}>{H.auswahl.text}</H3>
         <Fliesstext>

@@ -17,6 +17,7 @@ import { AUTOR_KASTEN, AutorName, datumLang } from "@/components/vergleich/Autor
 import eliasAutor from "@/assets/elias-autor.webp";
 import { AnlageLogo } from "@/components/AnlageZeile";
 import { anlageBySlug } from "@/data/halalAnlagen";
+import { suchname } from "@/data/anlageSuchname";
 import {
   ERTRAG_ERKLAERUNG,
   antwortSatz,
@@ -235,7 +236,7 @@ const AnlageDetail = () => {
               Ohne Kaufdaten (Krypto, noch nicht geprüft) bleibt der bisherige Knopf. */}
           <div className="mt-5 max-w-xl">
             {kaufbar && kaufbar.kaufbar.length > 0 ? (
-              <VerfuegbarBei kaufbar={kaufbar} />
+              <VerfuegbarBei kaufbar={kaufbar} name={suchname(anlage)} />
             ) : (
               <MonetarisierungsPlatz platz="anlage_kopf" anlageName={anlage.name} isin={anlage.isin} />
             )}
@@ -415,7 +416,7 @@ const AnlageDetail = () => {
                     Passendes Depot finden
                   </Aufruf>
                   <Link to="/vergleich/depot" className="text-[15px] font-semibold text-primary hover:underline">
-                    Alle Depots vergleichen
+                    Halal Depot Vergleich
                   </Link>
                 </div>
               </div>
@@ -522,7 +523,7 @@ const AnlageDetail = () => {
               <p>
                 Die Zakat auf {anlage.name} rechnest du im{" "}
                 <Link to="/zakat-rechner" className="font-semibold text-primary hover:underline">
-                  Zakat-Rechner
+                  Zakat Rechner
                 </Link>{" "}
                 aus.
               </p>

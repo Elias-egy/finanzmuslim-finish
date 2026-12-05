@@ -334,7 +334,7 @@ const listen: DokGruppe = {
 /** Name, Adresse und Satz je Rechner. Die Adressen prüft ein Test gegen die Rechner-Routen. */
 const rechnerKarten: DokKarte[] = (
   [
-    ["zakat", "Zakat-Rechner", "/zakat-rechner", "Zakat auf Bargeld, Aktien, ETFs, Sukuk, Gold und Krypto ausrechnen."],
+    ["zakat", "Zakat Rechner", "/zakat-rechner", "Zakat auf Bargeld, Aktien, ETFs, Sukuk, Gold und Krypto ausrechnen."],
     ["bereinigung", "Dividenden reinigen", "/bereinigungsrechner", "Rechne aus, welchen Anteil deiner Erträge du weitergibst."],
     ["rendite", "Renditerechner", "/renditerechner", "So wächst dein Vermögen mit Aktien, Sukuk, Gold und Silber."],
     ["auswandern", "Auswanderungsrechner", "/auswanderungsrechner", "Sieh, wie weit dein Netto in der Türkei, in Dubai oder in Saudi-Arabien reicht."],

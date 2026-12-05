@@ -87,7 +87,17 @@ const Sparzielrechner = () => (
               „Irgendwann Hajj" ist ein Wunsch. „Hajj im Frühjahr 2029, 250 Euro am Ersten jedes
               Monats" ist ein Plan. Der Unterschied ist nicht die Summe, sondern das Datum. Sobald
               es eines gibt, weißt du jeden Monat, ob du auf Kurs bist, und der Betrag geht raus,
-              bevor er im Alltag verschwindet.
+              bevor er im Alltag verschwindet.{" "}
+              {/* SEO106 (Linkplan): Zubringer für Haus und Auto, die der Rechner im Title nennt. */}
+              Wie du ohne Kredit ans Ziel kommst, steht in{" "}
+              <Link to="/blog/haus-kaufen-ohne-zinsen" className="text-primary hover:underline">
+                Islamische Baufinanzierung
+              </Link>{" "}
+              und{" "}
+              <Link to="/blog/auto-kaufen-ohne-zinsen-halal" className="text-primary hover:underline">
+                Auto kaufen ohne Zinsen, halal
+              </Link>
+              .
             </p>
           </div>
 
@@ -105,6 +115,16 @@ const Sparzielrechner = () => (
               , wie ein Konto ohne Zinsen geht, in{" "}
               <Link to="/blog/girokonto-ohne-zinsen" className="text-primary hover:underline">
                 Girokonto ohne Zinsen
+              </Link>
+              .{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Girokonto- und den ETF-Sparplan-Vergleich. */}
+              Konten ohne Zins findest du unter{" "}
+              <Link to="/vergleich/girokonto" className="text-primary hover:underline">
+                Girokonten ohne Zinsen im Vergleich
+              </Link>
+              , Depots mit Sparplan unter{" "}
+              <Link to="/vergleich/etf-sparplan" className="text-primary hover:underline">
+                Sparpläne auf Halal ETFs im Vergleich
               </Link>
               .
             </p>
@@ -140,7 +160,7 @@ const Sparzielrechner = () => (
       weitereRechner={[
         { name: "Budgetrechner", desc: "wie viel im Monat wirklich frei ist.", to: "/budgetrechner" },
         { name: "Kreditkostenrechner", desc: "was der Kredit statt des Sparens kosten würde.", to: "/kreditkostenrechner" },
-        { name: "Zakat-Rechner", desc: "was einmal im Jahr auf das Ersparte fällt.", to: "/zakat-rechner" },
+        { name: "Zakat Rechner", desc: "was einmal im Jahr auf das Ersparte fällt.", to: "/zakat-rechner" },
       ]}
     >
       <SparzielRechner />

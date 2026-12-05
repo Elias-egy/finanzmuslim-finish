@@ -124,6 +124,26 @@ const UeberMich = () => (
           Mein LinkedIn-Profil
         </a>
       </div>
+      {/* SEO106 (Linkplan): Über mich hat viele eingehende Links und gab bisher keinen an einen Vergleich weiter. */}
+      <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-[17px]">
+        Das vergleiche ich:{" "}
+        <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">
+          Halal Depot Vergleich
+        </Link>
+        ,{" "}
+        <Link to="/vergleich/girokonto" className="font-semibold text-primary hover:underline">
+          Halal Girokonto Vergleich
+        </Link>
+        ,{" "}
+        <Link to="/vergleich/geschaeftskonto" className="font-semibold text-primary hover:underline">
+          Geschäftskonto Vergleich
+        </Link>{" "}
+        und{" "}
+        <Link to="/vergleich/edelmetalle" className="font-semibold text-primary hover:underline">
+          Halal Gold kaufen im Depot
+        </Link>
+        .
+      </p>
     </section>
 
     <section className="container max-w-4xl pb-12 md:pb-16">

@@ -538,6 +538,10 @@ const TradeRepublicAlternative = () => {
             <p>
               Trade Republic liegt in unserem Vergleich auf Platz {TR_PLATZ} von {depotAnzahl}. Das Depot kostet {werteEuro(tr, "depotgebuehr")}, der ETF-Sparplan {werteEuro(tr, "etfSparplanKosten")} und eine einzelne Order {order(tr)}.
             </p>
+            {/* SEO106 (Linkplan): ChatGPT zitiert bei dieser Frage den ETF-Sparplan-Vergleich; schlichter Textlink, kein Kasten. */}
+            <p>
+              Die Sparpläne der anderen Depots siehst du unter <TL to="/vergleich/etf-sparplan">Sparpläne auf Halal ETFs im Vergleich</TL>.
+            </p>
           </Fliesstext>
           {FOTO_TR && <Base44Foto foto={FOTO_TR} className="mt-6" />}
           <Fliesstext>
@@ -751,6 +755,11 @@ const TradeRepublicAlternative = () => {
               {DATEN_AUSSAGEN.trBankInDeutschland ? " Trade Republic darf für den Übertrag kein Entgelt verlangen, nur fremde Spesen." : ""}
             </p>
             <p>Oder du behältst Trade Republic und kaufst die fehlenden Halal ETFs im zweiten Depot.</p>
+            {/* SEO106 (Linkplan): das Wort „trade republic zinsen deaktivieren“ gehört dem Beitrag trade-republic-halal, hier verlinkt mit dem Wort
+                (ENDSYSTEM R7.4). Steht erst nach dem ersten Partnerlink, sonst bricht das Tor S-LINKS-OBEN (kein Beitragslink davor). */}
+            <p>
+              Wie du dort die Zinsen ausschaltest, steht in <TL to="/blog/trade-republic-halal">Trade Republic Zinsen deaktivieren</TL>.
+            </p>
           </Fliesstext>
         </section>
 

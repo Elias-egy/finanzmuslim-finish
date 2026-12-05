@@ -21,10 +21,11 @@ const domainFuer = (deal: Deal) => {
   return [...brokerVergleich, ...girokontoVergleich, ...kryptoVergleich].find((a) => a.id === id)?.domain;
 };
 
-const BEREICHE: { id: DealBereich; label: string; vergleich: string }[] = [
-  { id: "depot", label: "Depot", vergleich: "/vergleich/depot" },
-  { id: "girokonto", label: "Girokonto", vergleich: "/vergleich/girokonto" },
-  { id: "krypto", label: "Krypto", vergleich: "/vergleich/krypto" },
+/* SEO106 (Linkplan): `anker` ist der Linktext auf den Vergleich, mit dem Wort der Zielseite statt „Im Vergleich ansehen“. */
+const BEREICHE: { id: DealBereich; label: string; vergleich: string; anker: string }[] = [
+  { id: "depot", label: "Depot", vergleich: "/vergleich/depot", anker: "Halal Depot Vergleich" },
+  { id: "girokonto", label: "Girokonto", vergleich: "/vergleich/girokonto", anker: "Halal Girokonto Vergleich" },
+  { id: "krypto", label: "Krypto", vergleich: "/vergleich/krypto", anker: "Krypto-Börsen im Vergleich" },
 ];
 
 const DealCard = ({ deal }: { deal: Deal }) => {
@@ -114,7 +115,7 @@ const DealCard = ({ deal }: { deal: Deal }) => {
           to={BEREICHE.find((b) => b.id === deal.bereich)?.vergleich ?? "/vergleiche"}
           className="mt-auto inline-flex items-center justify-center rounded-lg border border-border px-6 py-3 text-base font-semibold text-primary hover:border-primary transition-colors min-h-[48px]"
         >
-          Im Vergleich ansehen
+          {BEREICHE.find((b) => b.id === deal.bereich)?.anker ?? "Alle Vergleiche für Muslime"}
         </Link>
       )}
     </article>

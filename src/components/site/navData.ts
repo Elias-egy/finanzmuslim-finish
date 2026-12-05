@@ -50,7 +50,7 @@ export const navGroups: NavGroup[] = [
       {
         title: "Pflichten",
         items: [
-          { label: "Zakat berechnen", to: "/zakat-rechner" },
+          { label: "Zakat Rechner", to: "/zakat-rechner" },
           { label: "Nisab", to: "/blog/nisab" },
           { label: "Zakat auf Aktien und ETFs", to: "/blog/zakat-auf-aktien-etf-krypto" },
           { label: "Dividenden reinigen", to: "/blog/ertraege-reinigen" },
@@ -86,7 +86,7 @@ export const navGroups: NavGroup[] = [
         title: "Rechner",
         items: [
           { label: "Alle Rechner", to: "/rechner" },
-          { label: "Zakat-Rechner", to: "/zakat-rechner" },
+          { label: "Zakat Rechner", to: "/zakat-rechner" },
           { label: "Renditerechner", to: "/renditerechner" },
           { label: "Auswanderungsrechner", to: "/auswanderungsrechner" },
           { label: "Budgetrechner", to: "/budgetrechner" },
@@ -102,12 +102,13 @@ export const navGroups: NavGroup[] = [
     label: "Vergleiche",
     columns: [
       {
+        /* SEO106 (Linkplan, Zeilen „Menü“): Linktexte mit dem Zielwort der Seite, dieselben wie in der Spalte Vergleiche im Fuß. */
         title: "Investieren",
         items: [
           { label: "Alle Vergleiche", to: "/vergleiche" },
-          { label: "Depot-Vergleich", to: "/vergleich/depot" },
-          { label: "ETF-Sparplan", to: "/vergleich/etf-sparplan" },
-          { label: "Edelmetalle", to: "/vergleich/edelmetalle" },
+          { label: "Halal Depot Vergleich", to: "/vergleich/depot" },
+          { label: "ETF Sparplan Vergleich", to: "/vergleich/etf-sparplan" },
+          { label: "Halal Gold kaufen im Depot", to: "/vergleich/edelmetalle" },
           { label: "Halal-Anlagen finden", to: "/halal-anlagen" },
           { label: "Krypto-Vergleich", to: "/vergleich/krypto" },
         ],
@@ -116,8 +117,8 @@ export const navGroups: NavGroup[] = [
         /* VG1 (23.11.2026): acht Vergleiche im Menü; Halal-Aktien-Apps und Steuersoftware nur noch unter „Alle Vergleiche“. */
         title: "Konto",
         items: [
-          { label: "Geschäftskonto-Vergleich", to: "/vergleich/geschaeftskonto" },
-          { label: "Girokonto-Vergleich", to: "/vergleich/girokonto" },
+          { label: "Geschäftskonto Vergleich", to: "/vergleich/geschaeftskonto" },
+          { label: "Halal Girokonto Vergleich", to: "/vergleich/girokonto" },
         ],
       },
       {

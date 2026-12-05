@@ -206,6 +206,10 @@ const abschnitte: BeitragAbschnitt[] = [
           <li>Vergibt sie selbst Kredite gegen Zinsen?</li>
           <li>Kann sie, was du brauchst, etwa Bargeld einzahlen für dein Gewerbe?</li>
         </ul>
+        {/* SEO106 (Linkplan): der Satz nennt das Gewerbe, Zubringer für den Geschäftskonto-Vergleich. */}
+        <p>
+          Brauchst du ein Konto für dein Gewerbe, schau unter <L to="/vergleich/geschaeftskonto">Geschäftskonten für Muslime im Vergleich</L>.
+        </p>
         <Merksatz>
           Beide Seiten sind sich in einem Punkt einig: Was du selbst unterschreibst, verantwortest du. Da hört
           jede Notwendigkeit auf.
@@ -248,6 +252,11 @@ const abschnitte: BeitragAbschnitt[] = [
         </p>
         <p>
           Wir empfehlen sie nicht, weil wir sie nicht selbst getestet haben.
+        </p>
+        {/* SEO106 (Linkplan): Zubringer für den Beitrag mit dem Wort „muslimische Bank“. */}
+        <p>
+          Konten, die du stattdessen ohne Zinsen nutzt, findest du unter{" "}
+          <L to="/blog/bestes-bankkonto-fuer-muslime">Muslimische Bank: die besten Konten</L>.
         </p>
       </>
     ),
@@ -366,7 +375,7 @@ const GirokontoOhneZinsen = () => (
         kategorie: "Girokonto",
         ueberschrift: "Welches Konto passt zu dir?",
         text: "Beantworte ein paar einfache Fragen. Du siehst, welche Konten ohne Zinsen und ohne Dispo auskommen.",
-        knopf: "Jetzt herausfinden",
+        knopf: "Selbsttest starten",
         linkZiel: "/check?quelle=quiz",
       }}
       boxMitte={{

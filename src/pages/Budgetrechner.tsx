@@ -103,7 +103,13 @@ const Budgetrechner = () => (
                 Sparzielrechner
               </Link>{" "}
               rechnet aus, wann du damit am Ziel bist. Was du zur Seite legst, bevor du ausgibst,
-              gibst du nicht mehr aus.
+              gibst du nicht mehr aus.{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Girokonto-Vergleich. */}
+              Konten ohne Zins und ohne Dispo findest du unter{" "}
+              <Link to="/vergleich/girokonto" className="text-primary hover:underline">
+                Girokonten für Muslime im Vergleich
+              </Link>
+              .
             </p>
           </div>
 
@@ -135,7 +141,7 @@ const Budgetrechner = () => (
       weitereRechner={[
         { name: "Sparzielrechner", desc: "wann du mit dem freien Teil am Ziel bist.", to: "/sparzielrechner" },
         { name: "Renditerechner", desc: "was aus dem freien Teil in einem Depot wird.", to: "/renditerechner" },
-        { name: "Zakat-Rechner", desc: "was einmal im Jahr auf dein Erspartes fällt.", to: "/zakat-rechner" },
+        { name: "Zakat Rechner", desc: "was einmal im Jahr auf dein Erspartes fällt.", to: "/zakat-rechner" },
       ]}
     >
       <BudgetRechner />

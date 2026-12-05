@@ -256,6 +256,8 @@ const PASST_DAZU: { to: string; name: string; text: string }[] = [
   { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "Wann ein Ratenkauf beim Händler geht." },
   { to: "/blog/auto-kaufen-ohne-zinsen-halal", name: "Auto kaufen ohne Zinsen", text: "Alle Wege zum eigenen Auto." },
   { to: "/blog/sind-versicherungen-haram", name: "Sind Versicherungen haram?", text: "Warum die Vollkasko nie ein Notfall ist." },
+  // SEO106 (Linkplan): Zubringer für Halal Kredit, Satz aus dem Beitragsregister (wissenBeitraege).
+  { to: "/blog/halal-kredit", name: "Halal Kredit", text: "Was statt Kredit erlaubt ist, und was Sparen bringt." },
 ];
 
 const VIDEO = VIDEO_LEASING;
@@ -475,6 +477,12 @@ const Rechner = () => {
           Monatskurse bis {kursStand}, ohne Depotkosten.
         </p>
       </div>
+      {/* SEO106 (Linkplan): der Rechner zeigt die Rate als Anlage, schlichter Textlink zum ETF-Sparplan-Vergleich, kein Kasten. */}
+      <Text>
+        <p>
+          Wo du die Rate als Sparplan anlegst, siehst du unter <TL to="/vergleich/etf-sparplan">Halal-ETF-Sparpläne im Vergleich</TL>.
+        </p>
+      </Text>
     </section>
   );
 };

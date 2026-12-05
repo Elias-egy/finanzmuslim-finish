@@ -147,6 +147,9 @@ const VergleichDepot = () => (
       { to: "/blog/sind-aktien-haram", name: "Sind Aktien haram?", text: "Wann eine Aktie halal ist und wer das prüft." },
       { to: "/blog/sukuk", name: "Sukuk", text: "Was hinter islamischen Anleihen steckt." },
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
+      // SEO106 (Linkplan): Zubringer für den Guide und den Zakat-Beitrag, Sätze aus dem Beitragsregister (wissenBeitraege).
+      { to: "/blog/halal-investieren", name: "Halal investieren: so fängst du an", text: "Sieh in vier Schritten, wie du als Muslim ohne Zinsen anfängst." },
+      { to: "/blog/zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien", text: "Rechne aus, was dein Depot an Zakat kostet." },
     ]}
     ratgeber={<DepotRatgeber auszeichnungen={AUSZEICHNUNGEN} kriterien={KRITERIEN} faq={FAQ} />}
     schluss="Diese Seite ist keine Anlageberatung und keine Anlageempfehlung. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust."

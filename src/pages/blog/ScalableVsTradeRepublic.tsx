@@ -755,6 +755,10 @@ const ScalableVsTradeRepublic = () => (
           <p>
             Alle drei führen die {scG.y} Gold- und Silberprodukte aus unserem Vergleich, du kaufst sie im selben Depot wie deinen ETF.
           </p>
+          {/* SEO106 (Linkplan): schlichter Textlink zum Gold-Vergleich, kein Kasten. */}
+          <p>
+            Alle Depots für Gold nebeneinander: <Base44Link href="/vergleich/edelmetalle">Halal Gold kaufen im Depot</Base44Link>.
+          </p>
         </Fliesstext>
 
         <H3 id="sparplan">Sparplan</H3>
@@ -772,6 +776,10 @@ const ScalableVsTradeRepublic = () => (
           </ul>
           <p>
             Jede Woche einen kleinen Betrag in deinen Halal ETF zu legen, geht nur bei Trade Republic. Der ETF-Sparplan kostet bei allen drei 0&nbsp;€.
+          </p>
+          {/* SEO106 (Linkplan): schlichter Textlink zum ETF-Sparplan-Vergleich, kein fetter Aufruf-Satz (ENDSYSTEM W11). */}
+          <p>
+            Die Sparpläne aller Depots siehst du im <Base44Link href="/vergleich/etf-sparplan">ETF Sparplan Vergleich</Base44Link>.
           </p>
         </Fliesstext>
       </section>
@@ -819,6 +827,10 @@ const ScalableVsTradeRepublic = () => (
           {PASST.map((f) => (
             <Fragment key={f.id}>{f.knoten}</Fragment>
           ))}
+          {/* SEO106 (Linkplan): die beiden Paarseiten verlinken sich gegenseitig. */}
+          <p>
+            S Broker und Trade Republic im Einzelnen: <Base44Link href="/blog/s-broker-vs-trade-republic">S Broker vs Trade Republic</Base44Link>.
+          </p>
         </Fliesstext>
       </section>
 

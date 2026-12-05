@@ -86,9 +86,11 @@ const EINTRAEGE: RatgeberEintrag[] = [
   { id: "unsere-vergleiche", titel: "Unsere Vergleiche" },
 ];
 
+// SEO106 (Linkplan, Zeilen „Unsere Vergleiche“): Zielwort statt Jahreszahl, dazu der ETF-Sparplan.
 const VERGLEICHE = [
-  { to: "/vergleich/girokonto", name: "Girokonto-Vergleich 2026" },
-  { to: "/vergleich/depot", name: "Depot-Vergleich 2026" },
+  { to: "/vergleich/girokonto", name: "Halal Girokonto Vergleich" },
+  { to: "/vergleich/depot", name: "Halal Depot Vergleich" },
+  { to: "/vergleich/etf-sparplan", name: "ETF Sparplan Vergleich für Muslime" },
   { to: "/vergleich/edelmetalle", name: "Halal Gold kaufen: Depots im Vergleich" },
   { to: "/vergleich/krypto", name: "Krypto-Börsen für Muslime" },
   { to: "/vergleich/steuersoftware", name: "Steuersoftware im Vergleich" },

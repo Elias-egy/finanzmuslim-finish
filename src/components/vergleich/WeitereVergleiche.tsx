@@ -8,14 +8,16 @@ import { landPfad, type Land } from "@/lib/land";
  * Vergleichen nehmen, ne? Weil hier sehe ich nicht gerade zu allen Vergleichen.“). Vorbild Finanzfluss: am Ende der Seite
  * „Weitere Girokonto-Vergleiche“ als Linkreihe. Die Reihe nennt die Vergleiche, die auf /vergleiche vorn stehen, ohne die
  * eigene Seite, dazu der Weg zu allen Vergleichen. Auf Länderseiten nur, was es im Land fertig gibt.
+ * SEO106 (Linkplan, Zeilen „Weitere Vergleiche, Seitenende“): die Linktexte tragen das Zielwort der Zielseite statt eines
+ * einzelnen Worts. Krypto bekommt einen neutralen Text ohne „halal“ (die Seite nennt Krypto selbst strittig).
  */
 export const VORNE: { to: string; name: string }[] = [
-  { to: "/vergleich/geschaeftskonto", name: "Geschäftskonto" },
-  { to: "/vergleich/depot", name: "Depot" },
-  { to: "/vergleich/etf-sparplan", name: "ETF-Sparplan" },
-  { to: "/vergleich/edelmetalle", name: "Edelmetalle" },
-  { to: "/vergleich/girokonto", name: "Girokonto" },
-  { to: "/vergleich/krypto", name: "Krypto" },
+  { to: "/vergleich/geschaeftskonto", name: "Geschäftskonto Vergleich" },
+  { to: "/vergleich/depot", name: "Halal Depot Vergleich" },
+  { to: "/vergleich/etf-sparplan", name: "ETF Sparplan Vergleich" },
+  { to: "/vergleich/edelmetalle", name: "Halal Gold kaufen im Depot" },
+  { to: "/vergleich/girokonto", name: "Halal Girokonto Vergleich" },
+  { to: "/vergleich/krypto", name: "Krypto-Börsen im Vergleich" },
 ];
 
 export const weitereFuer = (pfad: string, land: Land) =>
@@ -48,7 +50,7 @@ export const WeitereVergleiche = ({ pfad, land, className = "" }: { pfad: string
         to={landPfad("/vergleiche", land)}
         className="mt-5 inline-flex min-h-[48px] items-center gap-2 rounded-full border border-border bg-background px-6 text-[16px] font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
       >
-        Alle Vergleiche
+        Alle Vergleiche für Muslime
         <ArrowRight className="h-5 w-5" aria-hidden />
       </Link>
     </nav>

@@ -47,6 +47,24 @@ const WieIchGeldVerdiene = () => (
                   Das sind Werbe- oder Affiliate-Links. Wenn du über einen solchen Link
                   ein Depot oder Konto eröffnest oder ein Steuerprogramm startest, erhalte ich eine Vergütung vom Anbieter.
                 </p>
+                {/* SEO106 (Linkplan): die Seite erklärt die Provision und verlinkt jetzt die Vergleiche, in denen die Links stehen. */}
+                <p className="mt-3 text-muted-foreground leading-relaxed">
+                  Die meisten davon stehen in meinen Vergleichen:{" "}
+                  <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">
+                    Die besten Halal-Depots im Vergleich
+                  </Link>,{" "}
+                  <Link to="/vergleich/girokonto" className="font-semibold text-primary hover:underline">
+                    Girokonten ohne Zinsen im Vergleich
+                  </Link>,{" "}
+                  <Link to="/vergleich/geschaeftskonto" className="font-semibold text-primary hover:underline">
+                    Geschäftskonto Vergleich für Muslime
+                  </Link>{" "}
+                  und{" "}
+                  <Link to="/vergleich/edelmetalle" className="font-semibold text-primary hover:underline">
+                    Halal Gold kaufen: Depots im Vergleich
+                  </Link>
+                  .
+                </p>
                 <p className="mt-3 text-muted-foreground leading-relaxed">
                   Eine Vergütung bekomme ich von {partner.length} Anbietern, teils direkt, teils über ein
                   Partnernetzwerk:

@@ -403,7 +403,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
   it("H2: früh kein „Top 3 Depots“, Sprung zur Liste der ETFs, kein Google-Kasten, nach dem Einstieg der Selbsttest", () => {
     const c = zeige();
     const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
-    expect(erster.querySelector("strong")?.textContent).toBe("Willst du gleich die sieben Halal ETFs sehen? Zur Liste →");
+    expect(erster.querySelector("strong")?.textContent).toBe("Willst du gleich die sieben Halal ETFs sehen? Zur Liste der besten Halal ETFs →");
     expect(erster.querySelector("a")?.getAttribute("href")).toBe("#die-besten-halal-etfs");
     expect(c.querySelector("#die-besten-halal-etfs")).not.toBeNull();
     expect(c.textContent).not.toMatch(/Top 3 Depots/);
@@ -444,7 +444,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(c.textContent).not.toMatch(/Folgen/);
     // B8: erste Zeile fett mit Link; D2: das Ziel ist der Depot-Vergleich, dort steht die Nummer 1 aus den Daten vorn
     const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
-    expect(erster.querySelector("strong")?.textContent).toBe("Willst du gleich die sieben Halal ETFs sehen? Zur Liste →");
+    expect(erster.querySelector("strong")?.textContent).toBe("Willst du gleich die sieben Halal ETFs sehen? Zur Liste der besten Halal ETFs →");
     expect(erster.querySelector("a")?.getAttribute("href")).toBe("#die-besten-halal-etfs");
     // B17, R5: Inhalt mit allen H2 und den acht Einträgen (H3), so lang wie bei Base44, kein Ring
     const inhalt = c.querySelector('[data-vorlage="inhalt"]')!;

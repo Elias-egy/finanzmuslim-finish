@@ -2,12 +2,18 @@
  * Ankertexte der Textlinks in den Blogbeiträgen auf die Vergleiche (SEO81, nach data/seo/LINKS.md „Ankertexte ohne Suchwort“,
  * Google liest am Ankertext, wofür die Zielseite steht). Nur hier ändern: Aufruf-Kasten, Zeile unter der Überschrift
  * und die Textlinks in den Beiträgen holen den Text von hier.
- * Krypto und Screening-Apps stehen bewusst nicht hier, ihre Anker sind noch nicht umbenannt.
+ * Krypto und Screening-Apps stehen bewusst nicht hier, ihre Anker sind noch nicht umbenannt (Krypto: Regelbuch seo-und-blog, Nie:
+ * „Keine Werbung für Krypto“).
+ * SEO106 (Linkplan): Girokonto trägt das Zielwort „halal girokonto“ wortgleich, Geschäftskonto und ETF-Sparplan sind neu. Depot und
+ * Gold bleiben als Abwandlung (Gold passt zum Title „Halal Gold kaufen im Depot Vergleich 2026“); die wortgleichen Texte stehen im
+ * Fuß, im Menü und am Ende der Vergleiche.
  */
 export const ANKER_VERGLEICH = {
   "/vergleich/depot": "Die besten Halal-Depots im Vergleich",
-  "/vergleich/girokonto": "Halal-Girokonten im Vergleich",
+  "/vergleich/girokonto": "Halal Girokonto Vergleich",
   "/vergleich/edelmetalle": "Halal Gold kaufen: Depots im Vergleich",
+  "/vergleich/geschaeftskonto": "Geschäftskonto Vergleich für Muslime",
+  "/vergleich/etf-sparplan": "ETF Sparplan Vergleich für Muslime",
 } as const;
 
 /**

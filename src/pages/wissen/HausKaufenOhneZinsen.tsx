@@ -332,9 +332,14 @@ const abschnitte: BeitragAbschnitt[] = [
           <p>
             Welcher besser ist, hängt an deiner Miete, deinem Ort und deinem Einkommen. Rechne es einmal ehrlich
             durch, statt es zu glauben. Wann du deinen Eigenanteil zusammen hast, zeigt dir der{" "}
-            <L to="/sparzielrechner">Sparzielrechner</L>.
+            {/* SEO106 (Linkplan): Linktext mit dem Zielwort des Rechners („sparrechner“). */}
+            <L to="/sparzielrechner">Sparrechner</L>.
           </p>
         </Beispiel>
+        {/* SEO106 (Linkplan): Weg 2 legt die Differenz an, schlichter Textlink zum ETF-Sparplan-Vergleich. */}
+        <p>
+          Wo du die Differenz jeden Monat anlegst, siehst du im <L to="/vergleich/etf-sparplan">ETF Sparplan Vergleich für Muslime</L>.
+        </p>
         <p>
           Und noch ein Gedanke, der in vielen Familien fehlt: Wer zur Miete wohnt, ist nicht schlechter
           gestellt. Das deutsche Mietrecht schützt Mieter stark, ein Vermieter kommt nicht ohne Weiteres aus dem

@@ -133,7 +133,7 @@ const abschnitte: BeitragAbschnitt[] = [
           nachdem, was gerade günstiger ausfällt.
         </p>
         <p>
-          Im <L to="/zakat-rechner">Zakat-Rechner</L> kannst du zwischen beiden umschalten und siehst sofort,
+          Im <L to="/zakat-rechner">Zakat Rechner</L> kannst du zwischen beiden umschalten und siehst sofort,
           was es ausmacht.
         </p>
       </>
@@ -200,7 +200,7 @@ const abschnitte: BeitragAbschnitt[] = [
         </p>
         <p>
           Bei langfristig gehaltenen Aktien und ETFs wird nicht der volle Wert angesetzt, sondern nach
-          verbreiteter Auffassung rund 30 Prozent davon. Der <L to="/zakat-rechner">Zakat-Rechner</L> nimmt
+          verbreiteter Auffassung rund 30 Prozent davon. Der <L to="/zakat-rechner">Zakat Rechner</L> nimmt
           dir diese Rechnung ab und zeigt dir gleich, ob du über der Grenze liegst.
         </p>
       </>
@@ -317,7 +317,7 @@ const Nisab = () => (
         ueberschrift: "Zakat in zwei Minuten ausrechnen",
         linkZiel: "/zakat-rechner",
         text: "Zwei Felder, Ergebnis als ganzer Satz.",
-        knopf: "Zum Zakat-Rechner",
+        knopf: "Zakat Rechner",
       }}
       boxMitte={{
         kategorie: "Anlagen",
@@ -329,7 +329,7 @@ const Nisab = () => (
     >
       <PasstDazu
         punkte={[
-          { to: "/zakat-rechner", name: "Der Zakat-Rechner", text: "rechnet mit beiden Grenzen und zeigt dir den Unterschied." },
+          { to: "/zakat-rechner", name: "Zakat Rechner", text: "rechnet mit beiden Grenzen und zeigt dir den Unterschied." },
           { to: "/blog/halal-gold-kaufen", name: "Gold richtig kaufen", text: "erklärt, welches Gold in die Zakat-Rechnung gehört." },
           { to: "/blog/ertraege-reinigen", name: "Aktienbereinigung", text: "der zweite Betrag im Jahr, der nichts mit der Zakat zu tun hat." },
           { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "klärt den Begriff, um den sich alles andere dreht." },

@@ -944,7 +944,8 @@ const AutoKaufenOhneZinsen = () => {
                       ]}
                     />
                     <p>
-                      Wann du den Kaufpreis zusammen hast, rechnet der <TL to="/sparzielrechner">Sparzielrechner</TL> aus: Kaufpreis und Betrag im
+                      {/* SEO106 (Linkplan): Linktext mit dem Zielwort des Rechners („sparrechner“). */}
+                      Wann du den Kaufpreis zusammen hast, rechnet der <TL to="/sparzielrechner">Sparrechner</TL> aus: Kaufpreis und Betrag im
                       Monat eingeben, dann siehst du, wann du am Ziel bist.
                     </p>
                     <p>

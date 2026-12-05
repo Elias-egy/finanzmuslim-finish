@@ -256,7 +256,7 @@ const abschnitte: BeitragAbschnitt[] = [
         <p>
           Einmal im Jahr reicht. Der praktischste Termin ist der Tag, an dem du ohnehin deine Zakat
           ausrechnest. Dann liegen die Zahlen schon auf dem Tisch, und du vergisst es nicht. Was der{" "}
-          <L to="/zakat-rechner">Zakat-Rechner</L> braucht, brauchst du hier auch: den Depotauszug.
+          <L to="/zakat-rechner">Zakat Rechner</L> braucht, brauchst du hier auch: den Depotauszug.
         </p>
         <Frage>Und wenn du in den letzten Jahren nie bereinigt hast?</Frage>
         <p>

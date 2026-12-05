@@ -586,7 +586,7 @@ const HalalEtf = () => {
             <strong>
               Willst du gleich die {zahlWort(etfListe.length)} Halal ETFs sehen?{" "}
               <a href={`#${H.liste.id}`} className={links}>
-                Zur Liste →
+                Zur Liste der besten Halal ETFs →
               </a>
             </strong>
           </p>
@@ -726,6 +726,10 @@ const HalalEtf = () => {
             <p>
               Für die meisten reicht ein einziger ETF. {passtWenn(1, "wenn du mit einem Sparplan anfängst.")} Wozu die anderen passen, steht oben in der Liste.
             </p>
+            {/* SEO106 (Linkplan): schlichter Textlink zum ETF-Sparplan-Vergleich an der Stelle, wo es um den Sparplan geht, kein Kasten. */}
+            <p>
+              Wo du einen Halal ETF als Sparplan kaufst, siehst du im <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
+            </p>
             <p>
               Die Rendite über 1, 3 und 5 Jahre steht in der Tabelle darunter. Sie entscheidet nicht über den Platz.
             </p>
@@ -807,7 +811,8 @@ const HalalEtf = () => {
             </p>
             {/* 03.12.2026 (SEO103-8, Tor S-LINKS-OBEN, Elias SEO54 „oben nur der passende Vergleich“): der Absatz stand im Einstieg vor dem ersten Anbieter-Link, jetzt hier, wortgleich. */}
             <p>
-              Mehr dazu: <TL to="/blog/sind-aktien-haram">Sind Aktien halal?</TL> und <TL to="/blog/ertraege-reinigen">Erträge reinigen</TL>.
+              Mehr dazu: <TL to="/blog/sind-aktien-haram">Sind Aktien halal?</TL>, <TL to="/blog/ertraege-reinigen">Erträge reinigen</TL> und{" "}
+              <TL to="/blog/halal-investieren">Halal investieren: so fängst du an</TL>.
             </p>
           </Fliesstext>
         </section>

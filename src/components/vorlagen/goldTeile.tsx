@@ -84,7 +84,7 @@ export const GOLD_CTAS = [
   {
     titel: "Zakat auf dein Gold",
     text: "Rechne Gold, Silber und Ersparnisse zusammen und sieh, ob du über dem Nisab liegst.",
-    buttonLabel: "Zum Zakat-Rechner",
+    buttonLabel: "Zakat Rechner",
     to: "/zakat-rechner",
   },
 ];

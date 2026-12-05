@@ -8,7 +8,7 @@ type Rechner = { name: string; icon: LucideIcon; to?: string };
 
 /** Acht Rechner, flache Reihe. Ohne Etikett „Neu“ (VG24-02, Elias 03.12.2026: „Dieses ist neu, weil Rechner, lass dieses Neue weg“). */
 export const rechnerListe: Rechner[] = [
-  { name: "Zakat-Rechner", icon: Calculator, to: "/zakat-rechner" },
+  { name: "Zakat Rechner", icon: Calculator, to: "/zakat-rechner" },
   { name: "Dividenden reinigen", icon: Sparkles, to: "/bereinigungsrechner" },
   { name: "Renditerechner", icon: TrendingUp, to: "/renditerechner" },
   { name: "Auswanderungsrechner", icon: Globe, to: "/auswanderungsrechner" },
@@ -93,6 +93,14 @@ const Rechner = () => (
           <Kachel key={r.name} {...r} />
         ))}
       </div>
+      {/* SEO106 (Linkplan): die Zakat-Seiten verlinken sich untereinander, Zielwort „nisab 2026“. */}
+      <p className="mt-6 text-[16px] leading-relaxed text-foreground">
+        Ab welchem Vermögen Zakat fällig wird, steht in{" "}
+        <Link to="/blog/nisab" className="font-semibold text-primary hover:underline">
+          Nisab 2026
+        </Link>
+        .
+      </p>
     </div>
   </main>
 );

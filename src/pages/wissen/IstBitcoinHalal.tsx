@@ -244,7 +244,9 @@ const PASST_DAZU: { to: string; name: string; text: string }[] = [
   { to: "/halal-anlagen/bitcoin", name: "Bitcoin in der Anlagen-Datenbank", text: "Kurs und Sharia-Analyse auf einen Blick." },
   { to: "/blog/maysir", name: "Glücksspiel (Maysir)", text: "Warum Hebel und Wetten wegfallen." },
   { to: "/blog/sind-aktien-haram", name: "Sind Aktien haram?", text: "Der Weg, mit dem die meisten anfangen." },
-  { to: "/zakat-rechner", name: "Zakat-Rechner", text: "Mit eigenem Feld für Krypto." },
+  { to: "/zakat-rechner", name: "Zakat Rechner", text: "Mit eigenem Feld für Krypto." },
+  // SEO106 (Linkplan): Zubringer für Trading (5 eingehende Links), Satz aus dem Beitragsregister (wissenBeitraege).
+  { to: "/blog/trading-forex-cfd", name: "Ist Trading haram?", text: "Warum Hebel, Swap und Short kein Handel sind." },
 ];
 
 /* ------------------------------------------------------------------ */

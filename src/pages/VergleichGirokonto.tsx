@@ -114,6 +114,10 @@ const VergleichGirokonto = () => (
       { to: "/blog/kreditkarte-halal", name: "Kreditkarte oder Debitkarte", text: "Was gilt islamisch, und was reicht im Alltag." },
       { to: "/blog/dispo-und-schulden", name: "Dispo und Schulden", text: "Zwei Wege aus dem Minus." },
       { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "Warum Geld gegen mehr Geld verboten ist." },
+      // SEO106 (Linkplan): Zubringer für schwache Beiträge, Sätze aus dem Beitragsregister (wissenBeitraege).
+      { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "Prüf an der Kasse, wann Raten zur Zinsfalle werden." },
+      { to: "/blog/halal-kredit", name: "Halal Kredit", text: "Sieh, was statt Kredit erlaubt ist, und rechne, was Sparen bringt." },
+      { to: "/blog/bestes-bankkonto-fuer-muslime", name: "Muslimische Bank: die besten Konten", text: "Sieh sieben Bankkonten, die du ohne Zinsen und ohne Dispo nutzt." },
     ]}
     giro={{ besonders: BESONDERS }}
     kategorie="girokonto"

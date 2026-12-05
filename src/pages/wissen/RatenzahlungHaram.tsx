@@ -124,6 +124,10 @@ const abschnitte: BeitragAbschnitt[] = [
         <Merksatz>
           Null Prozent macht einen Kreditvertrag nicht zu einem Kaufvertrag. Es macht ihn nur billiger.
         </Merksatz>
+        {/* SEO106 (Linkplan): Zubringer für den Kreditkostenrechner. */}
+        <p>
+          Was so ein Kredit dich mit Zins kostet, rechnet der <L to="/kreditkostenrechner">Kreditkostenrechner</L> aus.
+        </p>
         <Hinweis titel="Woran du erkennst, ob eine Bank dabei ist">
           <p>
             Du musst Angaben zu deinem Einkommen machen. Es wird eine Bonitätsprüfung erwähnt. Im Kleingedruckten
@@ -178,6 +182,10 @@ const abschnitte: BeitragAbschnitt[] = [
             },
           ]}
         />
+        {/* SEO106 (Linkplan): Zubringer für den Leasing-Beitrag (4 eingehende Links). */}
+        <p>
+          Was beim Leasing eines Autos gilt, steht in <L to="/blog/ist-leasing-haram">Ist Leasing haram?</L>
+        </p>
       </>
     ),
   },

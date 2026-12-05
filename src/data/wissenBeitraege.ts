@@ -99,7 +99,8 @@ export const verwandteBeitraege: Record<string, string[]> = {
   "ratenzahlung-haram": ["halal-kredit-ohne-zinsen", "kreditkarte-halal", "auto-kaufen-ohne-zinsen"],
   "auto-kaufen-ohne-zinsen": ["ist-leasing-haram", "ratenzahlung-haram", "halal-kredit-ohne-zinsen"],
   "haus-kaufen-ohne-zinsen": ["halal-kredit-ohne-zinsen", "ist-versicherung-haram", "girokonto-ohne-zinsen"],
-  "haeufige-fehler": ["sind-aktien-halal", "halal-etfs", "girokonto-ohne-zinsen"],
+  // SEO106 (Linkplan): halal-investieren statt girokonto-ohne-zinsen (der Beitrag soll mit halal-investieren zusammengehen, BP Z.13).
+  "haeufige-fehler": ["sind-aktien-halal", "halal-etfs", "halal-investieren"],
   "gharar": ["maysir", "ist-versicherung-haram", "trading-forex-cfd"],
   "maysir": ["gharar", "trading-forex-cfd", "ist-bitcoin-halal"],
   "trading-forex-cfd": ["maysir", "gharar", "sind-aktien-halal"],

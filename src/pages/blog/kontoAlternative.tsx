@@ -754,6 +754,12 @@ const KontoAlternativeSeite = ({ marke: c }: { marke: MarkeConfig }) => {
             <p>
               Alle Konten auf einen Blick findest du im Beitrag <TL to="/blog/bestes-bankkonto-fuer-muslime">Bankkonten für Muslime im Überblick</TL>.
             </p>
+            {/* SEO106 (Linkplan): N26 und Revolut verlinkten nur sich und Zinsen im Islam; dazu die zwei anderen Alternativen-Beiträge. */}
+            {(c.slug === "n26-alternative" || c.slug === "revolut-alternative") && (
+              <p>
+                Weitere Alternativen: <TL to="/blog/sparkasse-alternative">Sparkasse Alternative</TL> und <TL to="/blog/kt-bank-alternative">Ist die KT Bank halal?</TL>
+              </p>
+            )}
           </Fliesstext>
         </section>
 

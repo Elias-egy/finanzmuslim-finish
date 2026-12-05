@@ -135,7 +135,7 @@ const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
     text: (
       <>
         Sobald du über dem Nisab von 85 Gramm liegst und es ein Mondjahr besitzt. Rechnen kannst du im{" "}
-        <TL to="/zakat-rechner">Zakat-Rechner</TL>.
+        <TL to="/zakat-rechner">Zakat Rechner</TL>.
       </>
     ),
   },
@@ -223,8 +223,9 @@ const FRAGEN: { frage: string; antwort: string; link?: { to: string; text: strin
 ];
 
 const PASST_DAZU: { to: string; name: string; text: string }[] = [
-  { to: "/vergleich/edelmetalle", name: "Der Edelmetall-Vergleich", text: "Depots für Gold und Silber nach Rang." },
-  { to: "/zakat-rechner", name: "Der Zakat-Rechner", text: "Rechnet Gold, Silber und Ersparnisse zusammen." },
+  // SEO106 (Linkplan): Ankertext aus ankertexte.ts statt „Der Edelmetall-Vergleich“.
+  { to: "/vergleich/edelmetalle", name: ANKER_VERGLEICH["/vergleich/edelmetalle"], text: "Depots für Gold und Silber nach Rang." },
+  { to: "/zakat-rechner", name: "Zakat Rechner", text: "Rechnet Gold, Silber und Ersparnisse zusammen." },
   { to: "/blog/nisab", name: "Nisab verstehen", text: "Welche der beiden Grenzen für dich gilt." },
   { to: "/blog/halal-etf", name: "Beste Halal ETFs", text: "Acht Halal ETFs im Vergleich." },
   { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
@@ -954,6 +955,10 @@ const HalalGoldKaufen = () => {
                       Rechtsschulen nehmen Gold, eine nimmt Silber; mehr dazu in <TL to="/blog/nisab">Nisab</TL>. Der Satz beträgt 2,5 Prozent auf
                       den Wert, nicht auf den Gewinn. Umstritten ist der Schmuck, den eine Frau regelmäßig trägt. Wer sichergehen will, rechnet ihn
                       mit.
+                    </p>
+                    {/* SEO106 (Linkplan): Zubringer für den Zakat-Beitrag. */}
+                    <p>
+                      Wie du Gold und Depot zusammen rechnest, steht in <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Gold</TL>.
                     </p>
                   </Text>
                   <Kernsatz>Gold ist Sparen, kein Investieren. Es zahlt keine Miete und keinen Gewinn. Es hält Kaufkraft.</Kernsatz>

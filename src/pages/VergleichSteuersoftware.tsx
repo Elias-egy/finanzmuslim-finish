@@ -109,6 +109,14 @@ const KostenlosText = () => (
       </Link>
       .
     </RText>
+    {/* SEO106 (Linkplan): die Seite spricht Selbstständige an, der Geschäftskonto-Vergleich bekommt hier einen Zubringer. */}
+    <RText>
+      Bist du selbstständig, findest du Konten für dein Gewerbe unter{" "}
+      <Link to="/vergleich/geschaeftskonto" className="font-semibold text-primary hover:underline">
+        Geschäftskonten für Selbstständige im Vergleich
+      </Link>
+      .
+    </RText>
   </>
 );
 

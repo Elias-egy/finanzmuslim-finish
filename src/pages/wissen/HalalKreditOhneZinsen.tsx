@@ -278,6 +278,8 @@ const PASST_DAZU: { to: string; name: string; text: string }[] = [
   { to: "/blog/auto-kaufen-ohne-zinsen-halal", name: "Auto kaufen ohne Zinsen", text: "Vom Ansparen bis zum Kaufvertrag." },
   { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "Warum Geld gegen mehr Geld verboten ist." },
   { to: "/blog/kreditkarte-halal", name: "Kreditkarte oder Debitkarte", text: "Was gilt islamisch, und was reicht im Alltag." },
+  // SEO106 (Linkplan): Zubringer für Leasing (4 eingehende Links), Satz aus dem Beitragsregister (wissenBeitraege).
+  { to: "/blog/ist-leasing-haram", name: "Ist Leasing haram?", text: "Prüf deinen Vertrag an fünf Punkten." },
 ];
 
 const VIDEO = { id: "rtiipeOk5zw", titel: "Der Schnellste Weg als Muslim raus aus Schulden zu Kommen", hochgeladen: "2026-05-11" };

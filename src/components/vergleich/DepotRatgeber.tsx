@@ -94,9 +94,12 @@ const EINTRAEGE: RatgeberEintrag[] = [
 const reihe = (namen: string[]) =>
   namen.length < 2 ? (namen[0] ?? "") : `${namen.slice(0, -1).join(", ")} und ${namen[namen.length - 1]}`;
 
+// SEO106 (Linkplan, Zeilen „Unsere Vergleiche“): Geschäftskonto und ETF-Sparplan fehlten in der Liste.
 const VERGLEICHE = [
   { to: "/vergleich/girokonto", name: ANKER_VERGLEICH["/vergleich/girokonto"] },
+  { to: "/vergleich/etf-sparplan", name: ANKER_VERGLEICH["/vergleich/etf-sparplan"] },
   { to: "/vergleich/edelmetalle", name: ANKER_VERGLEICH["/vergleich/edelmetalle"] },
+  { to: "/vergleich/geschaeftskonto", name: ANKER_VERGLEICH["/vergleich/geschaeftskonto"] },
   { to: "/vergleich/krypto", name: "Krypto-Börsen für Muslime" },
   { to: "/vergleich/steuersoftware", name: "Steuersoftware im Vergleich" },
   { to: "/vergleich/screening-apps", name: "Halal-Aktien prüfen: die Apps im Vergleich" },

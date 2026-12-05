@@ -33,7 +33,8 @@ const krypto: EmpfehlungsBoxProps = {
   variante: "vergleich",
   ueberschrift: "Wo kaufst du Krypto ohne Zinsen?",
   text: `${ANZAHL_KRYPTO} Krypto-Anbieter im Vergleich, mit Halal-Merkmalen: echte Coins, keine Zinsen, kein Lending.`,
-  knopf: "Zum Krypto-Vergleich",
+  // SEO106 (Linkplan): neutraler Text mit dem Wort der Seite statt „Zum Krypto-Vergleich“, ohne „halal“ (Regelbuch seo-und-blog, Nie: keine Werbung für Krypto).
+  knopf: "Krypto-Börsen im Vergleich",
   linkZiel: "/vergleich/krypto",
 };
 
@@ -44,7 +45,8 @@ const test: EmpfehlungsBoxProps = {
   variante: "vergleich",
   ueberschrift: "Was passt zu dir?",
   text: "Beantworte ein paar einfache Fragen. Du siehst, welches Depot, welches Konto und welche App ohne Zinsen zu dir passen.",
-  knopf: "Jetzt herausfinden",
+  // SEO106 (Linkplan): der Knopf führt zum Selbsttest, so heißt er auch (ENDSYSTEM R1.48, Elias vg24-01).
+  knopf: "Selbsttest starten",
   linkZiel: "/check?quelle=quiz",
 };
 
@@ -77,7 +79,7 @@ export type VergleichsZeile = { pfad: string; text: string };
 const VERGLEICH = {
   depot: { pfad: "/vergleich/depot", text: ANKER_VERGLEICH["/vergleich/depot"] },
   girokonto: { pfad: "/vergleich/girokonto", text: ANKER_VERGLEICH["/vergleich/girokonto"] },
-  krypto: { pfad: "/vergleich/krypto", text: "Der passende Vergleich: Krypto-Börsen mit echten Coins" },
+  krypto: { pfad: "/vergleich/krypto", text: "Krypto-Börsen im Vergleich" },
   edelmetalle: { pfad: "/vergleich/edelmetalle", text: ANKER_VERGLEICH["/vergleich/edelmetalle"] },
 } satisfies Record<string, VergleichsZeile>;
 

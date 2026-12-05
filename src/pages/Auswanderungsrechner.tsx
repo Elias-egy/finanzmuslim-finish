@@ -166,6 +166,16 @@ const Auswanderungsrechner = () => (
               <Link to="/blog/zakat-auf-aktien-etf-krypto" className="text-primary hover:underline">
                 Zakat auf Aktien, ETFs und Krypto
               </Link>
+              .{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Depot- und den Girokonto-Vergleich. */}
+              Depots dafür findest du unter{" "}
+              <Link to="/vergleich/depot" className="text-primary hover:underline">
+                Die besten Halal-Depots im Vergleich
+              </Link>
+              , Konten unter{" "}
+              <Link to="/vergleich/girokonto" className="text-primary hover:underline">
+                Girokonten ohne Zinsen im Vergleich
+              </Link>
               .
             </p>
           </div>
@@ -185,7 +195,7 @@ const Auswanderungsrechner = () => (
       }
       weitereRechner={[
         { name: "Inflationsrechner", desc: "was dein Geld auf dem Konto in ein paar Jahren noch wert ist.", to: "/inflationsrechner" },
-        { name: "Zakat-Rechner", desc: "wie viel Zakat auf dein Vermögen fällt, egal wo du wohnst.", to: "/zakat-rechner" },
+        { name: "Zakat Rechner", desc: "wie viel Zakat auf dein Vermögen fällt, egal wo du wohnst.", to: "/zakat-rechner" },
         { name: "Renditerechner", desc: "wie dein Vermögen mit geprüften Anlagen wachsen kann.", to: "/renditerechner" },
       ]}
     >

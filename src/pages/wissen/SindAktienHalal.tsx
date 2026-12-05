@@ -257,6 +257,9 @@ const PASST_DAZU: { to: string; name: string; text: string }[] = [
   { to: "/bereinigungsrechner", name: "Bereinigungsrechner", text: "Wie viel von deiner Dividende du weitergibst." },
   { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
   { to: "/blog/zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien und ETFs", text: "Was dein Depot an Zakat kostet." },
+  // SEO106 (Linkplan): Zubringer für Maysir und den Guide, Sätze aus dem Beitragsregister (wissenBeitraege).
+  { to: "/blog/maysir", name: "Glücksspiel im Islam: Maysir", text: "Wo Investieren zur Wette wird." },
+  { to: "/blog/halal-investieren", name: "Halal investieren: so fängst du an", text: "In vier Schritten ohne Zinsen anfangen: Depot, Halal ETF und Sparplan." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -636,6 +639,12 @@ const Rechner = () => {
 
         <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">Echte Monatskurse bis {kursStand}, ohne Depotkosten.</p>
       </div>
+      {/* SEO106 (Linkplan): der Rechner rechnet einen Sparplan, schlichter Textlink zum ETF-Sparplan-Vergleich, kein Kasten. */}
+      <Text>
+        <p>
+          Wo du so einen Sparplan einrichtest, siehst du unter <TL to="/vergleich/etf-sparplan">Sparpläne auf Halal ETFs im Vergleich</TL>.
+        </p>
+      </Text>
     </section>
   );
 };

@@ -3,6 +3,7 @@ import { NACHWEIS } from "@/data/anlagenNachweis";
 import { ANLAGEN_KAUFBAR, type AnlageKaufbar } from "@/data/anlagenKaufbar";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { SUCHNAME } from "@/data/anlageSuchname";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { kennungFuer } from "@/data/anlageKennungen";
 import { sparplanBei } from "@/data/anlageKaufTabelle";
 import { ROYAL_MINT, ROYAL_MINT_SPARPLAN } from "@/data/royalMint";
@@ -341,21 +342,23 @@ export const weiterlesenFuer = (a: Anlage): WeiterLink[] => {
   const g = gruppeVon(a);
   if (g === "aktien") {
     return [
-      { to: "/vergleich/depot", name: "Depot-Vergleich", text: "Wo du Halal-ETFs kaufst, mit Kosten und Merkmalen." },
+      { to: "/vergleich/depot", name: "Halal Depot Vergleich", text: "Wo du Halal-ETFs kaufst, mit Kosten und Merkmalen." },
       { to: "/blog/halal-etf", name: "Beste Halal ETFs 2026", text: "Acht Halal ETFs mit Kosten und Rendite." },
       { to: "/blog/sind-aktien-haram", name: "Sind Aktien haram?", text: "Wann eine Aktie halal ist und wer das prüft." },
+      // SEO106 (Linkplan): der ETF-Sparplan-Vergleich bekommt Zubringer; vier Kacheln füllen das Raster zu zwei mal zwei.
+      { to: "/vergleich/etf-sparplan", name: ANKER_VERGLEICH["/vergleich/etf-sparplan"], text: "Jeden Monat automatisch in Halal-ETFs anlegen, ohne Kosten für den Sparplan." },
     ];
   }
   if (g === "sukuk") {
     return [
-      { to: "/vergleich/depot", name: "Depot-Vergleich", text: "Wo du Sukuk-ETFs kaufst, mit Kosten und Merkmalen." },
+      { to: "/vergleich/depot", name: "Halal Depot Vergleich", text: "Wo du Sukuk-ETFs kaufst, mit Kosten und Merkmalen." },
       { to: "/blog/sukuk", name: "Sukuk", text: "Was hinter islamischen Anleihen steckt." },
       { to: "/blog/halal-etf", name: "Beste Halal ETFs 2026", text: "Acht Halal ETFs mit Kosten und Rendite." },
     ];
   }
   if (g === "metalle") {
     return [
-      { to: "/vergleich/edelmetalle", name: "Edelmetall-Vergleich", text: "Depots für Gold und Silber nach Rang." },
+      { to: "/vergleich/edelmetalle", name: "Halal Gold kaufen im Depot", text: "Depots für Gold und Silber nach Rang." },
       { to: "/blog/halal-gold-kaufen", name: "Halal Gold kaufen", text: "Fünf Wege von Barren bis Gold-ETC." },
       { to: "/blog/nisab", name: "Nisab verstehen", text: "Welche der beiden Grenzen für dich gilt." },
     ];

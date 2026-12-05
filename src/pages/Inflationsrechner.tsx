@@ -102,7 +102,13 @@ const Inflationsrechner = () => (
               <Link to="/halal-anlagen" className="text-primary hover:underline">
                 Halal-Datenbank
               </Link>
-              , jeweils mit Kosten und der Stelle, die sie geprüft hat.
+              , jeweils mit Kosten und der Stelle, die sie geprüft hat.{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Gold-Vergleich, ohne Halal-Aussage. */}
+              Wo du Gold im Depot kaufst, steht unter{" "}
+              <Link to="/vergleich/edelmetalle" className="text-primary hover:underline">
+                Depots für Gold im Vergleich
+              </Link>
+              .
             </p>
           </div>
 
@@ -135,7 +141,7 @@ const Inflationsrechner = () => (
           desc: "wie dein Vermögen mit geprüften Anlagen wachsen kann.",
           to: "/renditerechner",
         },
-        { name: "Zakat-Rechner", desc: "wie viel Zakat auf dein Vermögen fällt.", to: "/zakat-rechner" },
+        { name: "Zakat Rechner", desc: "wie viel Zakat auf dein Vermögen fällt.", to: "/zakat-rechner" },
         {
           name: "Depot-Vergleich",
           desc: "welcher Broker zu islamkonformem Investieren passt.",

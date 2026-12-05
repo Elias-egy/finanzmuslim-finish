@@ -1,5 +1,6 @@
 import ReturnCalculator from "@/components/ReturnCalculator";
 import RechnerSeite from "@/components/RechnerSeite";
+import { Link } from "react-router-dom";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 
 /**
@@ -61,7 +62,13 @@ const Renditerechner = () => (
               der Zeit, die dein Kapital arbeiten kann. Erträge, die du nicht entnimmst, bleiben
               investiert und erwirtschaften selbst wieder Erträge. Deshalb wirken kleine Beträge über
               lange Zeiträume deutlich stärker als große Beträge über kurze Zeiträume. Der Rechner
-              macht diesen Effekt sichtbar.
+              macht diesen Effekt sichtbar.{" "}
+              {/* SEO106 (Linkplan): Zubringer für den ETF-Sparplan-Vergleich, der Rechner rechnet einen Betrag im Monat. */}
+              Wo du jeden Monat automatisch in Halal-ETFs anlegst, siehst du unter{" "}
+              <Link to="/vergleich/etf-sparplan" className="text-primary hover:underline">
+                Halal-ETF-Sparpläne im Vergleich
+              </Link>
+              .
             </p>
           </div>
 
@@ -101,7 +108,7 @@ const Renditerechner = () => (
       }
       aufrufImRechner
       weitereRechner={[
-        { name: "Zakat-Rechner", desc: "deine Zakat auf Vermögen und Depot berechnen.", to: "/zakat-rechner" },
+        { name: "Zakat Rechner", desc: "deine Zakat auf Vermögen und Depot berechnen.", to: "/zakat-rechner" },
         { name: "Alle Rechner", desc: "Übersicht aller Werkzeuge.", to: "/rechner" },
         {
           name: "Depot-Vergleich",

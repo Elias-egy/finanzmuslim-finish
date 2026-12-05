@@ -220,7 +220,7 @@ const abschnitte: BeitragAbschnitt[] = [
                 <>
                   <B>Offene Zakat notieren.</B> Sie zählt zu den Verbindlichkeiten und wird aus dem Nachlass
                   beglichen, bevor verteilt wird. Wie viel es ist, rechnet der{" "}
-                  <L to="/zakat-rechner">Zakat-Rechner</L> aus.
+                  <L to="/zakat-rechner">Zakat Rechner</L> aus.
                 </>
               ),
             },
@@ -324,7 +324,7 @@ const Erbe = () => (
         ueberschrift: "Offene Zakat vor dem Erbfall ausrechnen",
         linkZiel: "/zakat-rechner",
         text: "Zwei Felder, Ergebnis als ganzer Satz.",
-        knopf: "Zum Zakat-Rechner",
+        knopf: "Zakat Rechner",
       }}
       boxMitte={{
         kategorie: "Vorlage",

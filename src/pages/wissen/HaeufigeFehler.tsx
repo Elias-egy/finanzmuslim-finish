@@ -173,7 +173,7 @@ const abschnitte: BeitragAbschnitt[] = [
                 <>
                   Einen festen Stichtag wählen, im islamischen Kalender notiert, und den Betrag vorher
                   ausrechnen, damit er bereitliegt. Wie viel es wird, zeigt der{" "}
-                  <L to="/zakat-rechner">Zakat-Rechner</L>, die Grenze erklärt{" "}
+                  <L to="/zakat-rechner">Zakat Rechner</L>, die Grenze erklärt{" "}
                   <L to="/blog/nisab">Nisab</L>.
                 </>,
               ),

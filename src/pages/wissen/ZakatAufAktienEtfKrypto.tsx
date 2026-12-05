@@ -60,6 +60,11 @@ const abschnitte: BeitragAbschnitt[] = [
             ["Handelsware, also alles zum Weiterverkauf", "Geliehenes Geld, das du zurückgeben musst"],
           ]}
         />
+        {/* SEO106 (Linkplan): Gold zählt mit, schlichter Textlink zum Gold-Vergleich, kein Kasten. */}
+        <p>
+          Wo du Gold als Wertpapier im Depot kaufst, steht unter{" "}
+          <L to="/vergleich/edelmetalle">Depots für Gold im Vergleich</L>.
+        </p>
       </>
     ),
   },
@@ -330,7 +335,7 @@ const abschnitte: BeitragAbschnitt[] = [
         />
         <p>
           Wer nicht selbst rechnen will, trägt die Beträge in den{" "}
-          <L to="/zakat-rechner">Zakat-Rechner</L> ein. Dort wählst du unter den Angaben aus, ob du dein Depot
+          <L to="/zakat-rechner">Zakat Rechner</L> ein. Dort wählst du unter den Angaben aus, ob du dein Depot
           langfristig hältst oder handelst, und der Rechner nimmt die passende Bemessung.
         </p>
         <Frage>Und wenn du in den letzten Jahren nie Zakat gezahlt hast?</Frage>
@@ -428,13 +433,14 @@ const ZakatAufAktienEtfKrypto = () => (
         ueberschrift: "Zakat in fünf Minuten ausrechnen",
         linkZiel: "/zakat-rechner",
         text: "Konto, Depot, Gold und Krypto eintragen, beide Bemessungen wählbar.",
-        knopf: "Zum Zakat-Rechner",
+        knopf: "Zakat Rechner",
       }}
       boxMitte={{
         kategorie: "Krypto",
         ueberschrift: "Krypto ohne Zinsen halten",
         text: "Vergleiche Krypto-Anbieter, bei denen keine Rewards und kein Lending mitlaufen. So bleibt die Zakat-Rechnung sauber.",
-        knopf: "Zum Krypto-Vergleich",
+        // SEO106 (Linkplan): neutraler Text mit dem Wort der Seite, ohne „halal“ (Regelbuch seo-und-blog, Nie: keine Werbung für Krypto).
+        knopf: "Krypto-Börsen im Vergleich",
         linkZiel: "/vergleich/krypto",
       }}
     >
