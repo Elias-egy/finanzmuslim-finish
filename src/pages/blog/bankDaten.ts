@@ -74,6 +74,25 @@ export const einzahlenStufe = (id: string) => {
 };
 export const hatGirocard = (id: string) => /^\d/.test(w(daten(id), "girocard"));
 
+/**
+ * KT Bank, Mastercard-Seite der Bank (https://www.kt-bank.de/privatkunden/konten-karten/mastercard/, per curl gelesen am 05.12.2026): „Virtuelle Karte“
+ * „0 €“ „kostenlos“, „Physische Karte“ „30 €“ „pro Jahr“; „Mit der physischen Karte heben Sie dreimal im Monat an jedem Geldautomaten weltweit kostenlos
+ * Euro ab.“ und Fußnote „Bargeldabhebungen sind nur bei Abhebungen in Euro bis zu dreimal im Monat gebührenfrei.“ Unser Vergleich führt nur die Karte aus
+ * Plastik („Mastercard, 2,50€“ im Monat, Finanzfluss 09/2026) und „3“ Abhebungen; ob die virtuelle Karte in die Note zählt, entscheidet Elias (Prüfung 9,
+ * Notiz pruefung9-bau.md). Die Zellen hier sagen beides, ein Test hält sie an den Daten (2,50 € im Monat = 30 € im Jahr, 3 Abhebungen).
+ */
+export const KT_KARTE_ZELLE = "Mastercard virtuell 0 €, als Plastikkarte 2,50 €";
+export const KT_ABHEBEN_ZELLE = "3 im Monat in Euro, mit der Plastikkarte";
+export const KT_MASTERCARD_QUELLE = "https://www.kt-bank.de/privatkunden/konten-karten/mastercard/";
+/** KT Bank, FAQ Allgemeines (https://www.kt-bank.de/kundenservice/faq/allgemeines/, 05.12.2026): Filialen „in Mannheim, Frankfurt, Berlin, Köln und München“. */
+export const KT_FILIAL_STAEDTE = ["Mannheim", "Frankfurt", "Berlin", "Köln", "München"] as const;
+export const KT_FAQ_ALLGEMEIN = "https://www.kt-bank.de/kundenservice/faq/allgemeines/";
+/**
+ * KT Bank über sich auf der Seite ihres Geschäftskontos (https://www.kt-bank.de/firmenkunden/konten/geschaeftskonto/, per curl gelesen am 05.12.2026):
+ * „Als erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell unterstützen wir Ihr Unternehmen …“.
+ */
+export const KT_EINZIGE_QUELLE = "https://www.kt-bank.de/firmenkunden/konten/geschaeftskonto/";
+
 /** Eine Zeile der Kontentabelle: Kontoführung mit Bedingung, Karte, Bargeld abheben, Bargeld einzahlen, Zinsen laut Anbieter. */
 export const tabellenZeile = (id: string) => {
   const a = daten(id);
@@ -84,8 +103,8 @@ export const tabellenZeile = (id: string) => {
   const abheben = w(a, "abhebungen");
   return {
     kosten: geld(kontofuehrung(a)),
-    karte: [girocard, debitText].filter(Boolean).join(", "),
-    abheben: /^Unbegrenzt$/i.test(abheben)
+    karte: id === KT_ID ? KT_KARTE_ZELLE : [girocard, debitText].filter(Boolean).join(", "),
+    abheben: id === KT_ID ? KT_ABHEBEN_ZELLE : /^Unbegrenzt$/i.test(abheben)
       ? "unbegrenzt"
       : /^(\d+) \(max\. ([\d.]+)\s?€\)$/.test(abheben)
         ? abheben.replace(/^(\d+) \(max\. ([\d.]+)\s?€\)$/, "$1 im Monat, bis $2\u00a0€")

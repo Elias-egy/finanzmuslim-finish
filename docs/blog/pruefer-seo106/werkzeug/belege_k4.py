@@ -156,6 +156,88 @@ SCHEMA_TEXT = (R + "/src/pages/blog/HalalEtf.tsx, Schema-Knoten Person (knowsAbo
                "seit vor der Basis 5921b16, kein Satz des Beitrags, " + B4_D)
 
 
+# B5 (SEO106, Prüfung 9, 05.12.2026): Sätze, die M1 bis M3 und S1 bis S6 neu bringen. Nur Seiten der Anbieter, per curl am 05.12.2026 gelesen
+# (Rohtext im Scratchpad der Sitzung B5), dazu Elias' Wortlaut in raw/. Kein Gelehrter, kein neues Urteil.
+B5_D = "2026-12-05"
+KT_EINZIGE = ("https://www.kt-bank.de/firmenkunden/konten/geschaeftskonto/, Einleitung (die Adresse /geschaeftskunden/geschaeftskonto/ leitet dorthin): „Als erste und "
+              "einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell unterstützen wir Ihr Unternehmen dort, wo es darauf ankommt“ "
+              "(Selbstaussage der Bank, per curl gelesen; derselbe Satz schon am 25.11.2026, docs/blog/pruefer-seo84/geschaeftskonto-fuer-muslime.txt.belege.md "
+              "S-aa826d39); Elias, " + RAW + "2026-12-03-elias-seo100-06-alles-base44-stil-weisse-mitte-aufruf-rechts-mehr-aufrufe-titel-bankkonto.md Z. 6: "
+              "„Man darf nicht die anderen als islamische Bank bezeichnen. Es gibt nur eine islamische Bank.“ (Aussage über den Markt, kein Halal-Urteil), " + B5_D)
+KT_FILIALEN = ("https://www.kt-bank.de/kundenservice/faq/allgemeines/, FAQ: „Aktuell stehen Ihnen unsere Mitarbeiter in unseren Filialen in Mannheim, "
+               "Frankfurt, Berlin, Köln und München gerne persönlich zur Verfügung.“ (per curl gelesen; " + BLG + "kt-bank-erfahrungen.md Nr. 6; Daten: "
+               + R + "/src/data/vergleichKorrekturenDaten.ts, GIRO_WERTE und GIRO_QUELLEN kt-bank-girokonto filialen), " + B5_D)
+KT_MC = ("https://www.kt-bank.de/privatkunden/konten-karten/mastercard/, Abschnitt „Zwei Karten. Eine PIN.“: „Virtuelle Karte“ „0 €“ „kostenlos“ „Ideal für "
+         "Online-Einkäufe“, „Physische Karte“ „30 €“ „pro Jahr“ „Kontaktlos bezahlen an der Kasse“; „Mit der physischen Karte heben Sie dreimal im Monat an "
+         "jedem Geldautomaten weltweit kostenlos Euro ab. An mehr als 2.500 Euronet-Automaten in Deutschland heben Sie ebenfalls kostenfrei ab.“; Fußnote "
+         "„Bargeldabhebungen sind nur bei Abhebungen in Euro bis zu dreimal im Monat gebührenfrei.“; Mastercard-FAQ „Da die KT Bank ein zinsfreies "
+         "Bankwesen pflegt, können Sie mit der Mastercard nur über das Guthaben verfügen“ (per curl gelesen; Fremdwährung „3 € + 1,5 %“ und „Mastercard, "
+         "2,50€“ im Monat aus " + R + "/src/data/girokontoVergleich.ts, Werte auslandFremdAbheben und debitkarte der KT Bank), " + B5_D)
+T212_Q = ("https://helpcentre.trading212.com/hc/de-de/articles/15475153380637-Was-sind-Zinsen-auf-dein-Geldguthaben, Abschnitt „Wie aktiviere ich die "
+          "Verzinsung?“: „Melde dich in deinem Konto an.“ „Tippe auf „Zinsen auf Guthaben“ und folge den Anweisungen.“ „Tippe auf die Schaltfläche "
+          "„Aktivieren“.“ (per curl gelesen 05.12.2026; Fassung vom 14.09.2026 abgelegt in ~/rebrand/data/vergleiche/belege/trading212/"
+          "01-was-sind-zinsen-auf-dein-geldguthaben.txt mit „Was ist, wenn ich keine Zinsen erhalten möchte? Kein Problem. Du kannst die Funktion jederzeit "
+          "in deiner App … deaktivieren.“); dazu https://www.trading212.com/de/interest-on-cash „Wenn du Zinsen aktivierst, halten wir dein Guthaben bei "
+          "unseren Partnerbanken und in qualifizierten Geldmarktfonds. Andernfalls halten wir es ausschließlich bei unseren Partnerbanken.“ (DEPOT_QUELLEN "
+          "in src/data/vergleichKorrekturenDaten.ts, Stand 24.09.2026; die Seite sperrt Abrufe per curl). Verzinsung erst nach eigenem Aktivieren, " + B5_D)
+SB_ZINS = ("https://www.smartbrokerplus.de/de-de/konditionen/, Konditionen: Guthabenzinsen nur unter „Zinskonto (Baader)“: „Zinssatz für Guthaben auf dem "
+           "Zinskonto 2,25 % p.a.“; Zinskonto-Seite: „auf das Guthaben auf einem separat zu eröffnendem Zinskonto“ (quellen.zinsfreiAbStart in "
+           "src/data/brokerVergleich.ts)")
+
+
+def b5(datei, s):
+    """B5 (Prüfung 9): Beleg für einen neuen oder geänderten Satz der Bank-Seite, der KT-Bank-Seite oder der Trade-Republic-Seite, sonst None."""
+    def k(art, z):
+        return kopf(art, datei, z)
+    if s.startswith("Islamische Bank Deutschland: Es gibt nur eine"):
+        z = KT_EINZIGE if len(s) < 80 else KT_EINZIGE[:-12] + "; Konten ohne Guthabenzinsen: " + KONTEN_DATEN
+        return k("H1, Name oder Meta der Bank-Seite", z) if not s.endswith(".") else z
+    if "erste und einzige" in s or s.startswith("Gibt es mehrere islamische Banken") or "keine islamischen Banken" in s:
+        z = KT_EINZIGE if "keine islamischen Banken" not in s else KT_EINZIGE[:-12] + "; Konten: " + KONTEN_DATEN
+        if "islamische Bank" in s and "erste und einzige in Deutschland" in s:
+            z = KT_ISLAMIC[:-12] + "; „erste und einzige“: " + KT_EINZIGE
+        return k("Frage über der Antwort", z) if s.endswith("?") else z
+    if "Filiale" in s and ("KT Bank" in s or "Mannheim" in s or "Köln" in s or s.startswith("Filialen hat sie")):
+        z = KT_FILIALEN if "Frankfurt am Main" not in s else KT_ORT[:-12] + "; Filialen: " + KT_FILIALEN
+        return k("Frage über der Antwort", z) if s.endswith("?") else z
+    if s.startswith("Gibt es eine islamische Bank in Köln"):
+        return k("Frage über der Antwort", KT_FILIALEN)
+    if s.startswith("Filialen wie die Sparkasse"):
+        return KT_FILIALEN[:-12] + "; BBBank: " + R + "/src/data/girokontoVergleich.ts, bbbank-bettersmart filialen true und bargeldEinzahlen „Kostenlose Bargeldeinzahlungen nur bei BBBank Filialen möglich.“ (Finanzfluss-Vergleich, Stand 14.09.2026), " + B5_D
+    if s.startswith("Bargeld zahlst du kostenlos in den Filialen"):
+        return (R + "/src/data/girokontoVergleich.ts, bbbank-bettersmart bargeldEinzahlen „Kostenlose Bargeldeinzahlungen nur bei BBBank Filialen möglich.“; KT Bank: "
+                + KT_FAQ)
+    if "virtuell" in s or "Plastikkarte" in s or "Euronet" in s or "Andere Währungen kosten" in s or s.startswith("Die virtuelle Karte"):
+        return KT_MC if s.endswith((".", "€")) or "|" in s else k("Zeile, Spalte oder Stichpunkt zur Karte der KT Bank", KT_MC)
+    if s == "KT Bank Geld abheben":
+        return k("Überschrift", KT_MC)
+    if s in ("KT Bank Einlagensicherung",):
+        return k("Überschrift", BLG + "kt-bank-erfahrungen.md Nr. 28, Informationsbogen für den Einleger der KT Bank „100.000 Euro pro Einleger pro Kreditinstitut“, " + B5_D)
+    if s == "Das Konto der KT Bank":
+        return k("Überschrift", KT_GIRO)
+    if s.endswith("normale Konten ohne Guthabenzinsen laut Anbieter") or s.startswith("Ihr Konto nutzt du laut Anbieter ohne Guthabenzinsen"):
+        return k("Überschrift der Liste", KONTEN_DATEN) if not s.endswith(".") else KONTEN_DATEN
+    if s.startswith("Die 6 normalen Konten stehen in der Reihenfolge") or s.startswith("Die KT Bank steht vorn, weil"):
+        return KONTEN_DATEN if s.startswith("Die 6") else ISLAMIC_KONTO_B5
+    if s.startswith("Zinsen laufen erst, wenn du sie selbst aktivierst") or s == "Lass sie aus.":
+        return T212_Q
+    if s.startswith("Bei Smartbroker+ und Trading 212 lässt du die Zinsen aus"):
+        return SB_ZINS + "; Trading 212: " + T212_Q
+    if s.startswith("Am besten für: alle") and "Sukuk" in s:
+        return ETF_JE_DEPOT
+    if s.startswith("Sieh, welche Bank sich") and "islamisch" in s:
+        return k("Kurzbeschreibung der Bank-Seite", KT_ISLAMIC[:-12] + "; Kosten: " + KT_GIRO)
+    if s == "Gibt es eine islamische Bank in Deutschland?" and "VergleichGirokonto" in datei:
+        return k("Linktext zur Bank-Seite", KT_EINZIGE)
+    if s.startswith("Mehr dazu: Islamische Bank Deutschland"):
+        return k("Linktext zur Bank-Seite", KT_EINZIGE)
+    return None
+
+
+ISLAMIC_KONTO_B5 = (R + "/src/data/islamicKonto.ts, Kennzeichnung „Islamic-Konto“ nur für kt-bank-girokonto und kt-bank-geschaeftskonto (Name der Kontoart, "
+                    "kein Urteil), " + B5_D)
+
+
 B4A_DATEIEN = ("src/pages/blog/IslamischeBankDeutschland.tsx", "src/pages/blog/KtBankHalal.tsx")
 
 
@@ -163,6 +245,9 @@ def b4a(datei, s):
     """Beleg für einen Satz der Bank-Seite oder der KT-Bank-Seite (und ihrer Verweise in Register, llms.txt, Vergleich), sonst None."""
     def k(art, z):
         return kopf(art, datei, z)
+    b = b5(datei, s)
+    if b:
+        return b
     if s in ("Halal Investieren", "Riba") or s.startswith("Bildung für islamkonformes (halal) Investieren"):
         return SCHEMA_TEXT
     if s == "src/pages/blog/IslamischeBankDeutschland.tsx":
@@ -387,6 +472,8 @@ if __name__ == "__main__":
                 b = alt_hier[k][len("Beleg:"):].strip()
             elif k in seite:
                 b = seite[k]
+            elif b5(datei, s):
+                b = b5(datei, s)  # SEO106 B5 (Prüfung 9): neue Sätze vor alten Zeilen, die auf weggefallene Dateien zeigen
             elif datei in B4A_DATEIEN and b4a(datei, s):
                 b = b4a(datei, s)  # B4a: eigene Regeln vor alten Zeilen, die auf weggefallene Dateien zeigen
             elif b4b(datei, s):

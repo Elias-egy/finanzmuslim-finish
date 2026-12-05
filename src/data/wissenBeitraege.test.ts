@@ -71,9 +71,9 @@ describe("Blog-Register", () => {
     expect(b("halal-etfs").desc).not.toMatch(/\bacht\b/);
     expect(b("scalable-capital-vs-trade-republic").name).toBe("Scalable Capital vs Trade Republic vs S Broker: Welches Depot ist das beste für Muslime in 2026?");
     expect(b("scalable-capital-vs-trade-republic").desc).not.toMatch(/Sukuk/);
-    // SEO106 B4a: die Bank-Seite ersetzt „Bestes Bankkonto“; Zahl der Konten wie in der H1, „ohne Guthabenzinsen“, nie „ohne Zinsen“ allein.
-    expect(b("islamische-bank-deutschland").desc).toMatch(/sechs Konten du ohne Guthabenzinsen/);
-    expect(b("islamische-bank-deutschland").desc).not.toMatch(/ohne Zinsen/);
+    // SEO106 B5 (Prüfung 9 M1): die Bank-Seite nennt nur die eine islamische Bank, keine Zahl anderer Konten (Elias SEO100-06, SEO102-02); nie „ohne Zinsen“ allein.
+    expect(b("islamische-bank-deutschland").desc).toBe("Sieh, welche Bank sich in Deutschland islamisch nennt und was ihr Konto kostet.");
+    expect(b("islamische-bank-deutschland").desc).not.toMatch(/ohne Zinsen|\d+ Konten|sechs Konten/);
   });
 
   // SEO103 Nacht Schritt 2 (titel-korrektur.tsv): der Name in der Übersicht ist die H1 des Beitrags; die Zahl N steht in der H1 aus den Daten, hier gegengeprüft.

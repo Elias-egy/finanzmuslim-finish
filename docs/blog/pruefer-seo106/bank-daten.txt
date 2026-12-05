@@ -9,6 +9,13 @@ möglich
 keine, Tagesgeld leer lassen
 nur, wenn du sie einschaltest
 …: keine Zinsangabe laut Anbieter
+Mastercard virtuell 0 €, als Plastikkarte 2,50 €
+3 im Monat in Euro, mit der Plastikkarte
+Mannheim
+Frankfurt
+Berlin
+Köln
+München
 Girocard …
 Visa
 $1 im Monat, bis $2 €

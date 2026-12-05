@@ -41,6 +41,9 @@ ISLAMIC_KONTO = (k4.R + "/src/data/islamicKonto.ts, Kennzeichnung „Islamic-Kon
 
 
 def regel(datei, s):
+    b5 = k4.b5(datei, s)  # SEO106 B5 (Prüfung 9): neue Sätze zuerst
+    if b5:
+        return b5
     if s.startswith("Zinsen aufs Guthaben |") or s.startswith("Dispo |"):
         return k4.kopf("Tabellenzeile der KT Bank laut Bank", datei, k4.KT_GIRO)
     if "Halal Girokonto Vergleich" in s:

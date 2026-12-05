@@ -171,7 +171,8 @@ const amBestenFuer = (a: RohAnbieter): string => {
   const e = etfVon(a);
   const bedingt: Record<string, () => string | null> = {
     "s-broker-direkt-depot": () => (e.x / e.y >= 0.9 && orderZahl(a) <= 1 ? "viele Halal ETFs und eine kleine Order" : null),
-    "smartbroker-plus-depot": () => (sukukVon(a).x === sukukVon(a).y && etcVon(a).x === etcVon(a).y ? "ETFs, Sukuk und Gold in einer App" : null),
+    // Prüfung 9 S3: ohne Dreierreihe, die Zahl aus den Daten.
+    "smartbroker-plus-depot": () => (sukukVon(a).x === sukukVon(a).y && etcVon(a).x === etcVon(a).y ? `alle ${sukukVon(a).y} Sukuk und alle Gold-ETCs in einer App` : null),
     "traders-place-depot": () => (istWoechentlich(a) ? "einen Sparplan jede Woche" : null),
     "trading-212-depot": () => (orderZahl(a) === 0 ? "viele kleine Orders ohne Gebühr" : null),
     "scalable-capital-free-broker": () => (/ETF-Kauf ab [\d.]+\s?€: 0/.test(kostenKurz(a.id, "orderkosten") ?? "") ? "große ETF-Käufe ohne Ordergebühr" : null),

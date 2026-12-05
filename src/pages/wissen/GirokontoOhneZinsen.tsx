@@ -288,8 +288,8 @@ const abschnitte: BeitragAbschnitt[] = [
             bis Elias den Umzug auf /blog/muslimische-bank entscheidet (Titel und Link nie mit abweichendem Namen). */}
         {/* SEO106 B4a: Ziel ist jetzt die Bank-Seite (Plan v3 B2, H2 „Gibt es in Deutschland eine islamische Bank?“); gestrichene Bauart „findest du im Beitrag“ ersetzt. */}
         <p>
-          Was die KT Bank kostet und welche Konten du ohne Guthabenzinsen nutzt:{" "}
-          <L to="/blog/islamische-bank-deutschland">Islamische Bank Deutschland</L>.
+          {/* SEO106 B5 (Prüfung 9 M1): der Linktext nennt nur die eine islamische Bank, keine Liste normaler Konten. */}
+          Was das Konto der KT Bank kostet: <L to="/blog/islamische-bank-deutschland">Islamische Bank Deutschland</L>.
         </p>
       </>
     ),

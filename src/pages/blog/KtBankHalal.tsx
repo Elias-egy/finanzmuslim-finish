@@ -22,7 +22,11 @@ import {
   ANKER_GIRO,
   GIRO,
   GIRO_LOGOS,
+  KT_EINZIGE_QUELLE,
+  KT_FAQ_ALLGEMEIN,
+  KT_FILIAL_STAEDTE,
   KT_ID,
+  KT_MASTERCARD_QUELLE,
   MATCH_ZIEL_KONTO,
   NR_EINS,
   NR_EINS_LOGO,
@@ -34,6 +38,7 @@ import {
   hatGirocard,
   istNull,
   kontoGratis,
+  nennen,
   platzVon,
   tabellenZeile,
   w,
@@ -61,8 +66,9 @@ export const KT_QUELLEN = {
 
 export const TITEL = "KT Bank halal? Was die Bank selbst sagt";
 export const TITLE_TAG = "KT Bank halal? Was die Bank sagt und welche Konten passen";
+/** Prüfung 9 S3: ohne Dreierreihe. */
 export const META =
-  "KT Bank halal? Was die Bank selbst über Zinsen und Dispo sagt, was das GiroKonto kostet und wie du es eröffnest. Dazu passende Konten aus unserem Vergleich.";
+  "KT Bank halal? Was die Bank selbst über Zinsen und Dispo sagt und was ihr Girokonto mit Karte kostet. Dazu passende Konten aus unserem Girokonto-Vergleich.";
 const VEROEFFENTLICHT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT };
@@ -86,6 +92,7 @@ export const H = {
   halal: { id: "ist-die-kt-bank-halal", text: "Ist die KT Bank halal?" },
   girokonto: { id: "kt-bank-girokonto", text: "KT Bank Girokonto" },
   kosten: { id: "kt-bank-kosten", text: "KT Bank Kosten und Gebühren" },
+  abheben: { id: "kt-bank-geld-abheben", text: "KT Bank Geld abheben" },
   karte: { id: "kt-bank-kreditkarte", text: "KT Bank Kreditkarte" },
   app: { id: "kt-bank-app", text: "KT Bank App" },
   eroeffnen: { id: "kt-bank-konto-eroeffnen", text: "KT Bank Konto eröffnen" },
@@ -93,6 +100,7 @@ export const H = {
   fuerWen: { id: "fuer-wen", text: "Für wen die KT Bank passt" },
   anderes: { id: "anderes-konto", text: "Wann ein anderes Konto besser passt" },
   kuveyt: { id: "kuveyt-tuerk-almanya", text: "Kuveyt Türk Almanya: wer hinter der KT Bank steht" },
+  sicherung: { id: "kt-bank-einlagensicherung", text: "KT Bank Einlagensicherung" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zur KT Bank" },
 } as const;
 
@@ -101,6 +109,7 @@ const INHALT: InhaltEintrag[] = [
   { id: H.halal.id, titel: H.halal.text },
   { id: H.girokonto.id, titel: H.girokonto.text },
   { id: H.kosten.id, titel: H.kosten.text },
+  { id: H.abheben.id, titel: H.abheben.text, tief: true },
   { id: H.karte.id, titel: H.karte.text },
   { id: H.app.id, titel: H.app.text, tief: true },
   { id: H.eroeffnen.id, titel: H.eroeffnen.text },
@@ -108,20 +117,25 @@ const INHALT: InhaltEintrag[] = [
   { id: H.fuerWen.id, titel: H.fuerWen.text },
   { id: H.anderes.id, titel: H.anderes.text },
   { id: H.kuveyt.id, titel: H.kuveyt.text },
+  { id: H.sicherung.id, titel: H.sicherung.text, tief: true },
   { id: H.fragen.id, titel: H.fragen.text },
 ];
 
-/** Die Tabelle „auf einen Blick“: Angaben der Bank, zwei Zeilen aus unseren Daten (so beschriftet). */
+/**
+ * Die Tabelle „auf einen Blick“: Angaben der Bank, drei Zeilen aus unseren Daten (so beschriftet). Karte und Abheben nach der Mastercard-Seite der Bank
+ * (05.12.2026, Prüfung 9 M3): virtuell 0 €, Plastikkarte 30 € im Jahr, kostenlos abheben nur mit der Plastikkarte und nur Euro. Filialen nach der FAQ (M2).
+ */
 export const BLICK: { merkmal: string; wert: string }[] = [
   { merkmal: "Kontoführung", wert: "0 € im Monat" },
   { merkmal: "Zinsen aufs Guthaben", wert: "keine" },
   { merkmal: "Dispo", wert: "keiner" },
-  { merkmal: "Karte", wert: "Mastercard, 30 € im Jahr, zahlt nur vom Guthaben" },
-  { merkmal: "Bargeld abheben", wert: "3 Mal im Monat an jedem Automaten weltweit kostenlos, an Euronet-Automaten in Deutschland kostenfrei" },
+  { merkmal: "Karte", wert: "Mastercard virtuell 0 €, als Plastikkarte 30 € im Jahr, zahlt nur vom Guthaben" },
+  { merkmal: "Bargeld abheben", wert: "mit der Plastikkarte 3 Mal im Monat Euro an jedem Automaten weltweit kostenlos, an Euronet-Automaten in Deutschland kostenfrei" },
   { merkmal: "Bargeld einzahlen", wert: "nicht möglich, nur per Überweisung" },
   { merkmal: "Konto eröffnen", wert: "online, per Video-Ident oder Konto-Ident" },
   { merkmal: "Währungen", wert: "Euro, auf Wunsch auch US-Dollar oder Türkische Lira" },
   { merkmal: "Einlagensicherung", wert: "gesetzlich bis 100.000 €" },
+  { merkmal: "Filialen", wert: nennen([...KT_FILIAL_STAEDTE]) },
   { merkmal: "Girocard¹", wert: KT_MINUS.giro ? "keine" : geld(w(kt, "girocard")) },
   { merkmal: "Apple Pay, Google Pay¹", wert: KT_MINUS.pay ? "nein" : "ja" },
   { merkmal: "Platz in unserem Vergleich¹", wert: `${KT_PLATZ} von ${giroAnzahl}` },
@@ -144,7 +158,7 @@ const FRAGEN: Frage[] = [
     frage: "Wie eröffne ich ein Konto bei der KT Bank und was kostet es?",
     antwort: [
       "Online in rund 10 Minuten, per Video-Ident oder per Konto-Ident über dein bisheriges Konto.",
-      "Das GiroKonto kostet laut Bank 0 € im Monat, die Mastercard 30 € im Jahr.",
+      "Das GiroKonto kostet laut Bank 0 € im Monat. Die Mastercard kostet virtuell 0 €, als Plastikkarte 30 € im Jahr.",
     ],
   },
   {
@@ -158,9 +172,15 @@ const FRAGEN: Frage[] = [
   {
     frage: "Gibt es neben der KT Bank noch eine islamische Bank in Deutschland?",
     antwort: [
-      `In unserem Vergleich mit ${giroAnzahl} Konten ist die KT Bank die einzige mit Islamic-Konto.`,
       <>
-        Konten, die du sonst ohne Guthabenzinsen nutzt: <TL to={BANK_SEITE}>Islamische Bank Deutschland</TL>.
+        Nein. Die KT Bank schreibt über sich, sie sei die{" "}
+        <a href={KT_EINZIGE_QUELLE} target="_blank" rel="noopener noreferrer">
+          erste und einzige Bank in Deutschland
+        </a>{" "}
+        mit islamkonformem Geschäftsmodell.
+      </>,
+      <>
+        In unserem Vergleich mit {giroAnzahl} Konten ist sie die einzige mit Islamic-Konto. Mehr dazu: <TL to={BANK_SEITE}>Islamische Bank Deutschland</TL>.
       </>,
     ],
   },
@@ -244,8 +264,8 @@ const KtBankHalal = () => (
           . Ihr GiroKonto kostet laut Bank 0 € im Monat, ohne Zinsen und ohne Dispo.
         </p>
         <p>
-          In unserem <TL to={GIRO}>{ANKER_GIRO}</TL> liegt sie auf Platz {KT_PLATZ} von {giroAnzahl}
-          {KT_MINUS.einzahlen ? ", vor allem weil Bargeld einzahlen nicht geht." : "."}
+          {/* Prüfung 9 M2: kein Grund für den Platz, der nicht aus den Daten folgt. */}
+          In unserem <TL to={GIRO}>{ANKER_GIRO}</TL> liegt sie auf Platz {KT_PLATZ} von {giroAnzahl}.
         </p>
       </Fliesstext>
 
@@ -301,12 +321,21 @@ const KtBankHalal = () => (
       <section>
         <H2 id={H.kosten.id}>{H.kosten.text}</H2>
         <Fliesstext>
-          <p>Die Kontoführung kostet 0 € im Monat, die Mastercard 30 € im Jahr.</p>
           <p>
-            Mit der Mastercard hebst du 3 Mal im Monat an jedem Geldautomaten weltweit kostenlos ab. An mehr als 2.500 Euronet-Automaten in Deutschland ist Abheben laut Bank
-            ebenfalls kostenfrei.
+            Die Kontoführung kostet 0 € im Monat. Die{" "}
+            <a href={KT_MASTERCARD_QUELLE} target="_blank" rel="noopener noreferrer">
+              Mastercard
+            </a>{" "}
+            kostet virtuell 0 €, als Plastikkarte 30 € im Jahr.
           </p>
-          <p>In Fremdwährung kostet Abheben laut unseren Daten {ktFremd}.</p>
+        </Fliesstext>
+        <H3 id={H.abheben.id}>{H.abheben.text}</H3>
+        <Fliesstext>
+          <p>
+            Mit der Plastikkarte hebst du laut Bank 3 Mal im Monat an jedem Geldautomaten weltweit kostenlos Euro ab. An mehr als 2.500 Euronet-Automaten in Deutschland
+            ist Abheben ebenfalls kostenfrei.
+          </p>
+          <p>Andere Währungen kosten laut unseren Daten {ktFremd}.</p>
         </Fliesstext>
       </section>
 
@@ -314,7 +343,7 @@ const KtBankHalal = () => (
         <H2 id={H.karte.id}>{H.karte.text}</H2>
         <Fliesstext>
           <p>Die Karte der KT Bank ist eine Mastercard. Die Bank nennt sie Debit-Kreditkarte: Du zahlst damit nur von deinem Guthaben auf dem Girokonto.</p>
-          <p>Kontaktlos zahlen geht. {KT_MINUS.pay ? "Apple Pay und Google Pay stehen in unseren Daten als nicht möglich." : ""}</p>
+          <p>Kontaktlos zahlst du an der Kasse mit der Plastikkarte. Die virtuelle Karte ist laut Bank ideal für Online-Einkäufe.</p>
         </Fliesstext>
         <H3 id={H.app.id}>{H.app.text}</H3>
         <Fliesstext>
@@ -358,7 +387,7 @@ const KtBankHalal = () => (
         <H2 id={H.anderes.id}>{H.anderes.text}</H2>
         <Fliesstext>
           <p>
-            Brauchst du Bargeld einzahlen oder eine Girocard, schau auf die vorderen Konten unseres Vergleichs.
+            Willst du Bargeld einzahlen oder brauchst du eine Girocard, schau auf die vorderen Konten unseres Vergleichs.
             {VORN_OHNE_ZINS_DISPO ? " Alle drei nutzt du laut Anbieter ohne Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : ""}
           </p>
           <ul data-liste="anders-als-kt">
@@ -400,6 +429,15 @@ const KtBankHalal = () => (
         <Fliesstext>
           <p>Laut Bank ist das Kuwait Finance House die Muttergesellschaft der KT Bank AG und der Kuveyt Türk Beteiligungsbank, seit 1977 am Markt.</p>
           <p>Die KT Bank AG sitzt in Frankfurt am Main. Aufsicht führen die Europäische Zentralbank und die BaFin.</p>
+          <p>
+            <a href={KT_FAQ_ALLGEMEIN} target="_blank" rel="noopener noreferrer">
+              Filialen
+            </a>{" "}
+            hat die KT Bank in {nennen([...KT_FILIAL_STAEDTE])}.
+          </p>
+        </Fliesstext>
+        <H3 id={H.sicherung.id}>{H.sicherung.text}</H3>
+        <Fliesstext>
           <p>Dein Geld auf dem GiroKonto ist gesetzlich bis 100.000 € gesichert, über die Entschädigungseinrichtung deutscher Banken.</p>
         </Fliesstext>
       </section>

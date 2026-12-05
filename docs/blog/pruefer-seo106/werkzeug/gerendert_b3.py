@@ -36,6 +36,9 @@ def alt(k):
 
 
 def regel(k, s):
+    b5 = k4.b5(DATEI, s)  # SEO106 B5 (Prüfung 9 S6): Trading 212 mit der Hilfeseite des Anbieters, Smartbroker+ ohne Dreierreihe
+    if b5:
+        return b5
     if s == "Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen.":
         return k4.ALT_ZINS  # gilt hier für S Broker, Traders Place und Scalable Capital, alle drei im Beleg
     if s.startswith("Zahlt eine Trade Republic Alternative"):
