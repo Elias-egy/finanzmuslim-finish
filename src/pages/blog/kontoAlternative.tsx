@@ -196,7 +196,7 @@ const ktPlus = w(kt, "kontofuehrung") === "0 €" && w(kt, "keinDispoAbStart") =
 const ktMinusTeile = [
   kt.werte.applePay === false ? "kein Apple Pay" : "",
   w(kt, "bargeldEinzahlen") === "nicht möglich" ? "Bargeld einzahlen geht nicht" : "",
-  w(kt, "appAndroid") ? `die App hat bei Android nur ${w(kt, "appAndroid").replace(" / ", " von ")} Sternen` : "",
+  // SEO106 K-Korr3: die App-Sterne (Finanzfluss 09/2026) sind veraltet, die Bank hat seit 05.11.2026 eine neue App (belege/kt-bank-erfahrungen.md Nr. 27).
 ].filter(Boolean);
 const ktMinus = ktMinusTeile.length > 0 ? `Minus: ${ktMinusTeile.join(", ")}. Darum taugt sie für viele nicht als Hauptkonto, wohl aber als Zweitkonto.` : "";
 
@@ -208,10 +208,13 @@ const EINTRAEGE: Record<string, EintragsText> = {
     absaetze: [
       `${SATZ_PLATZ(KT_ID, "Die KT Bank")} ${ktPlus}`.trim(),
       ktMinus,
-      "Die KT Bank verzichtet nach eigener Angabe auf Zinsen, ihre Produkte prüft ein Ethikrat aus Islamgelehrten. Bei uns ist ihr Konto als Islamic-Konto gekennzeichnet.",
+      // SEO106 K-Korr3: Wortlaut der Bank (kt-bank.de/ueber-uns/islamic-banking/ „konsequenter Verzicht auf verzinslichen Geldverleih“; kt-bank.de/ueber-uns/ethikrat/, 05.12.2026).
+      "Die KT Bank verzichtet nach eigener Angabe auf verzinslichen Geldverleih. Bei uns ist ihr Konto als Islamic-Konto gekennzeichnet.",
+      "Laut Bank überprüft und überwacht ihr Ethikrat aus Islamgelehrten, ob sie die Grundsätze des islamischen Bankwesens einhält.",
     ].filter(Boolean),
     passtZu: "alle, die ihr Geld bei einer islamischen Bank haben wollen, meist als Zweitkonto.",
-    punkte: ["Islamic-Konto: keine Zinsen und kein Dispo", "Virtuelle Mastercard 0 €, die Karte zum Anfassen 30 € im Jahr", ktAbheben],
+    // SEO106 K-Korr3: „Virtuelle Mastercard 0 €“ ohne Anbieter-Beleg; die Bank nennt 30 € im Jahr (FAQ Mastercard), die Vergleichsdaten 2,50 € im Monat.
+    punkte: ["Islamic-Konto: keine Zinsen und kein Dispo", "Mastercard 30 € im Jahr", ktAbheben],
     kosten: "0 € im Monat für das Konto, die Mastercard als Karte 30 € im Jahr.",
   },
   norisbank: {
@@ -470,7 +473,7 @@ export const fragenVon = (c: MarkeConfig) => c.fragen(kontext(c));
 const KT_SATZ = "Die KT Bank ist die einzige Bank in unserem Vergleich mit Islamic-Konto und nennt sich selbst die erste islamische Bank in Deutschland.";
 export const KT_ANTWORT = [
   "Ja. Die KT Bank nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet. Sie hat ein Bankkonto für 0 € ohne Zinsen und ohne Dispo.",
-  "Ihre Produkte lässt sie von einem eigenen Ethikrat aus Islamgelehrten prüfen. Als Hauptkonto taugt sie für viele nicht, wohl aber als Zweitkonto.",
+  "Laut Bank überprüft und überwacht ihr Ethikrat aus Islamgelehrten, ob sie die Grundsätze des islamischen Bankwesens einhält. Als Hauptkonto taugt sie für viele nicht, wohl aber als Zweitkonto.",
 ];
 /* SEO103-8 Halal-Prüfer (MUSS S-268e19d8, pruefer-acht/revolut-alternative-halal.md): „Ob ein Konto halal ist, hängt davon ab …“ machte drei notwendige Punkte
    zum ganzen Urteil (Hourani Ep. 13 nennt mehr, u. a. ob es eine gleichwertige Alternative gibt). Jetzt nur, was du bei jedem Konto prüfst, ohne Urteil. */

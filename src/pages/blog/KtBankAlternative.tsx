@@ -315,13 +315,13 @@ export const BOX: Nebenwort[] = [
   { wort: "kt bank kontowechsel", volumen: 0, quelle: "google", platz: "text", wortlaut: "Kontowechsel-Service" },
   { wort: "kt bank konto gebühren", volumen: 0, quelle: "google", platz: "faq", wortlaut: "Welche Gebühren hat das Konto bei der KT Bank?" },
   { wort: "kt bank kosten", volumen: 0, quelle: "google", platz: "text", wortlaut: "Die Kontoführung kostet 0 € im Monat" },
-  { wort: "kt bank zinsen", volumen: 20, quelle: "ahrefs", platz: "text", wortlaut: "Bei der KT Bank gibt es keine Zinsen" },
+  { wort: "kt bank zinsen", volumen: 20, quelle: "ahrefs", platz: "text", wortlaut: "Beim Konto der KT Bank gibt es laut Bank keine Zinsen" },
   { wort: "kt bank bargeld einzahlen", volumen: 0, quelle: "google", platz: "einstieg", wortlaut: "Bargeld einzahlen geht dort nicht" },
   { wort: "kt bank kostenlos geld abheben", volumen: 0, quelle: "google", platz: "text", wortlaut: "Abheben ist 3 Mal im Monat kostenlos" },
   { wort: "kt bank girocard", volumen: 0, quelle: "google", platz: "text", wortlaut: "Eine Girocard gibt es nicht" },
   { wort: "kt bank mastercard", volumen: 0, quelle: "google", platz: "text", wortlaut: "Mastercard Debitkarte" },
   { wort: "kt bank apple pay", volumen: 0, quelle: "google", platz: "faq", wortlaut: "Welche Alternative zur KT Bank hat Apple Pay?" },
-  { wort: "kt bank app", volumen: 0, quelle: "google", platz: "text", wortlaut: "Die App hat bei Android" },
+  // SEO106 K-Korr3: „kt bank app“ (0 Suchen) entfällt mit dem Satz zu den veralteten App-Sternen; zurück, wenn die Sterne der neuen App im Store gelesen sind.
 ];
 
 /* ------------------------------------------------------------------ */
@@ -673,13 +673,14 @@ const KtBankAlternative = () => {
               <li>
                 Abheben ist {w(kt, "abhebungen")} Mal im Monat kostenlos, in Fremdwährung kostet es {geld(w(kt, "auslandFremdAbheben")).replace(" + ", " plus ")}.
               </li>
-              <li>
-                Die App hat bei Android {w(kt, "appAndroid").replace(" / ", " von ")} Sternen, bei iOS {w(kt, "appIos").replace(" / ", " von ")}.
-              </li>
+              {/* SEO106 K-Korr3: die App-Sterne (Finanzfluss 09/2026) sind veraltet, die Bank hat seit 05.11.2026 eine neue App (belege/kt-bank-erfahrungen.md Nr. 27). */}
             </ul>
+            {/* SEO106 K-Korr3: Zinsen auf das Konto bezogen (kt-bank.de/privatkunden/konten-karten/girokonto/ „keine Gebühren, keine Zinsen, kein Dispositionskredit.“),
+                Ethikrat im Wortlaut der Bank (kt-bank.de/ueber-uns/ethikrat/, 05.12.2026). */}
             <p>
-              Bei der KT Bank gibt es keine Zinsen und keinen Dispo, die Kontoführung kostet {ktKosten}. Sie nennt sich selbst die erste islamische Bank in Deutschland und lässt ihre Produkte von einem Ethikrat aus Islamgelehrten prüfen.
+              Beim Konto der KT Bank gibt es laut Bank keine Zinsen und keinen Dispo, die Kontoführung kostet {ktKosten}. Sie nennt sich selbst die erste islamische Bank in Deutschland.
             </p>
+            <p>Laut Bank überprüft und überwacht ihr Ethikrat aus Islamgelehrten, ob sie die Grundsätze des islamischen Bankwesens einhält.</p>
             <p>
               Die {n} Alternativen sind normale Banken. Was das für dich heißt, steht in den <AnkerLink id={id.fragen}>häufigen Fragen</AnkerLink>.
             </p>

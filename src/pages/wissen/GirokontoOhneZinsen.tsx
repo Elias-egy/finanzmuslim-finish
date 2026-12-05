@@ -240,22 +240,27 @@ const abschnitte: BeitragAbschnitt[] = [
     titel: "Gibt es eine islamische Bank in Deutschland?",
     inhalt: (
       <>
+        {/* SEO106 K-Korr3: nur noch, was die Bank und die BaFin selbst schreiben (Belege in docs/blog/pruefer-seo106/girokonto-ohne-zinsen.txt.belege.md).
+            Gestrichen: „seit 2015 mit deutscher Vollbanklizenz“ (das Jahr der Lizenz nennt die Bank nicht, sie schreibt „bauen wir seit 2015 das Geschäftsmodell
+            des Islamic Banking … in Deutschland auf“), „BaFin im Juli 2026 Auflagen“ (keine Meldung vom Juli 2026, die Meldung ist vom 18.11.2026), „nicht wegen
+            des islamischen Geschäftsmodells“, „klein und wenige Filialen“, „wie bei jeder deutschen Bank“. Kürzer, weil die Konto-Seite dieselben Fragen beantwortet
+            und das Wort „islamische bank“ dort steht. */}
         <p>
-          Ja, eine: die <B>KT Bank AG</B> in Frankfurt, eine Tochter der türkischen Kuveyt Türk, seit 2015 mit
-          deutscher Vollbanklizenz. Statt Geld zu verleihen, kauft sie Waren und verkauft sie mit Aufschlag
-          weiter. Einlagen sind bis 100.000 Euro gesichert wie bei jeder deutschen Bank.
+          Die <B>KT Bank AG</B> in Frankfurt nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des
+          islamischen Bankwesens arbeitet. Sie ist ein Unternehmen der türkischen Kuveyt Türk und baut ihr Islamic
+          Banking nach eigener Angabe seit 2015 in Deutschland auf.
         </p>
         <p>
-          <B>Vor dem Wechsel:</B> Die BaFin hat im Juli 2026 Auflagen gegen die Bank verhängt, wegen Mängeln in
-          der Geldwäscheprävention, nicht wegen des islamischen Geschäftsmodells. Die Bank ist zudem klein und
-          hat wenige Filialen.
+          <B>Vor dem Wechsel:</B> Die BaFin hat am 18.11.2026 gemeldet, dass sie bei der Bank „erneut erhebliche Mängel
+          bei der Prävention von Geldwäsche und Terrorismusfinanzierung“ festgestellt, Maßnahmen angeordnet und zwei
+          Bußgelder festgesetzt hat.
         </p>
         <p>
           Wir empfehlen sie nicht, weil wir sie nicht selbst getestet haben.
         </p>
         {/* SEO106 (Linkplan): Zubringer für den Beitrag mit dem Wort „muslimische Bank“. */}
         <p>
-          Konten, die du stattdessen ohne Zinsen nutzt, findest du unter{" "}
+          Was die KT Bank kostet und welche Konten du stattdessen ohne Zinsen nutzt, findest du unter{" "}
           <L to="/blog/bestes-bankkonto-fuer-muslime">Muslimische Bank: die besten Konten</L>.
         </p>
       </>
@@ -321,7 +326,7 @@ const faq: BeitragFrage[] = [
   {
     frage: "Gibt es ein islamisches Girokonto in Deutschland?",
     antwort:
-      "Die KT Bank AG in Frankfurt arbeitet nach islamischen Grundsätzen und hat seit 2015 eine deutsche Vollbanklizenz. Wir haben sie nicht geprüft und empfehlen sie nicht. Zu beachten ist, dass die BaFin im Juli 2026 Auflagen wegen Mängeln in der Geldwäscheprävention verhängt hat.",
+      "Die KT Bank AG in Frankfurt nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet. Wir haben sie nicht geprüft und empfehlen sie nicht. Die BaFin hat am 18.11.2026 gemeldet, dass sie Maßnahmen bei der Geldwäscheprävention angeordnet und zwei Bußgelder gegen die Bank festgesetzt hat.",
   },
   {
     frage: "Ist eine Kreditkarte erlaubt?",

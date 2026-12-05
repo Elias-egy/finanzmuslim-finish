@@ -112,7 +112,13 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(ktDaten.bargeldEinzahlen).toBe("nicht möglich");
     const ktText = (c.querySelector("article#kt-bank")!.textContent ?? "").replace(/\u00a0/g, " ");
     expect(ktText).toMatch(/liegt in unserem Vergleich auf Platz 40 von 57\. Das Bankkonto kostet 0 €/);
-    expect(ktText).toContain("Minus: kein Apple Pay, Bargeld einzahlen geht nicht, die App hat bei Android nur 2,7 von 5 Sternen. Darum taugt sie für viele nicht als Hauptkonto, wohl aber als Zweitkonto.");
+    // SEO106 K-Korr3: ohne die veralteten App-Sterne (neue App seit 05.11.2026, belege/kt-bank-erfahrungen.md Nr. 27)
+    expect(ktText).toContain("Minus: kein Apple Pay, Bargeld einzahlen geht nicht. Darum taugt sie für viele nicht als Hauptkonto, wohl aber als Zweitkonto.");
+    expect(ktText).not.toMatch(/Sternen|Virtuelle Mastercard 0/);
+    // SEO106 K-Korr3: nur der Wortlaut der Bank, kein „ganz ohne Zinsen“, Ethikrat als Angabe der Bank
+    expect(c.textContent).not.toMatch(/ganz ohne Zinsen|Gutachten dazu|ihre Produkte prüft/);
+    expect(ktText).toContain("Die KT Bank verzichtet nach eigener Angabe auf verzinslichen Geldverleih.");
+    expect(ktText).toContain("Mastercard 30 € im Jahr");
     // die Kurzliste trägt den Platz hinter jedem Namen
     const kurzListe = [...c.querySelectorAll('ul[data-liste="kurz-ueberblick"] li')].map((li) => li.textContent ?? "");
     NAMEN.forEach((n, i) => expect(kurzListe[i].startsWith(`${n}: Platz ${giroReihe.findIndex((a) => a.id === ids[["kt-bank", "norisbank", "bbbank", "consorsbank", "trade-republic", "dkb", "revolut"][i]]) + 1}, `), kurzListe[i]).toBe(true));
@@ -350,7 +356,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     const kt = (c.querySelector("article#kt-bank")!.textContent ?? "").replace(/\u00a0/g, " ");
     expect(kt).not.toMatch(/Euronet|weltweit/);
     expect(kt).toContain("3 kostenlose Abhebungen im Monat, im Euro-Raum 0 €, in Fremdwährung 3 € plus 1,5 %");
-    expect(kt).toContain("Minus: kein Apple Pay, Bargeld einzahlen geht nicht, die App hat bei Android nur 2,7 von 5 Sternen.");
+    expect(kt).toContain("Minus: kein Apple Pay, Bargeld einzahlen geht nicht.");
     expect(c.textContent).not.toMatch(/2\.500/);
     expect(c.querySelector("article h3")!.textContent).toBe("01. KT Bank");
     const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')].flatMap((sk) => {

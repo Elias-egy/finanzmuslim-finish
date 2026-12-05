@@ -184,7 +184,9 @@ const FRAGEN: Frage[] = [
     frage: "Ist die KT Bank seriös?",
     antwort: [
       "Die KT Bank AG sitzt in Frankfurt und gehört zur Kuveyt Türk Beteiligungsbank, deren Hauptgesellschafter das Kuwait Finance House ist.",
-      "Ihre Produkte lässt sie von einem eigenen Ethikrat aus Islamgelehrten prüfen. Die Gutachten dazu stehen auf ihrer Seite.",
+      // SEO106 K-Korr3: Ethikrat im Wortlaut der Bank (kt-bank.de/ueber-uns/ethikrat/, 05.12.2026); „Die Gutachten dazu stehen auf ihrer Seite.“ gestrichen,
+      // die Zertifikat-Liste der Bank nennt kein eigenes Dokument für das GiroKonto (belege/kt-bank-erfahrungen.md Nr. 8).
+      "Laut Bank überprüft und überwacht ihr Ethikrat aus Islamgelehrten, ob sie die Grundsätze des islamischen Bankwesens einhält.",
     ],
   },
   {
@@ -303,7 +305,7 @@ type EintragsText = { absaetze: ReactNode[]; passtZu: string; punkte: string[]; 
 /**
  * KT Bank aus den Vergleichsdaten (Nacharbeit N13, Prüfer: die Euronet-Zahl hatte keine Datenquelle, das Warum „meist nur ein Zweitkonto“ fehlte): Abheben im
  * Ausland so, wie es dort steht (`abhebungen`, `auslandAbheben` im Euro-Raum, `auslandFremdAbheben`), das Warum nur aus dem, was die Daten belegen
- * (`applePay`, `bargeldEinzahlen`, `appAndroid`).
+ * (`applePay`, `bargeldEinzahlen`; `appAndroid` seit SEO106 K-Korr3 nicht mehr, die Sterne sind veraltet).
  */
 const kt = girokontoAnzeige.find((a) => a.id === "kt-bank-girokonto");
 const ktWert = (feld: string) => String(kt?.werte[feld] ?? "").replace(/\s?€/g, "\u00a0€");
@@ -317,14 +319,14 @@ const kontoVon = (id: string) => KONTEN.find((k) => k.id === id)!;
 
 /**
  * KT Bank, Pluspunkt und Minuspunkte (B4, Elias SEO102-02: „KT-Bank steht im Vergleich auf Platz … und dann auch direkt immer die Negativpunkte auch sagen. Hat zwar das und das,
- * aber … taugt für viele Muslime nicht als Hauptkonto“): nur aus den Daten (`kontofuehrung`, `keinDispoAbStart`, `applePay`, `bargeldEinzahlen`, `appAndroid`). Sagen die Daten ein
+ * aber … taugt für viele Muslime nicht als Hauptkonto“): nur aus den Daten (`kontofuehrung`, `keinDispoAbStart`, `applePay`, `bargeldEinzahlen`). Sagen die Daten ein
  * Minus nicht, steht es nicht da.
  */
 const ktPlus = kt && kt.werte.kontofuehrung === "0 €" && kt.werte.keinDispoAbStart === "gut" ? "Das Bankkonto kostet 0 €, ohne Mindesteingang und ohne Dispo." : "";
 const ktMinusTeile = [
   kt?.werte.applePay === false ? "kein Apple Pay" : "",
   kt?.werte.bargeldEinzahlen === "nicht möglich" ? "Bargeld einzahlen geht nicht" : "",
-  kt?.werte.appAndroid ? `die App hat bei Android nur ${String(kt.werte.appAndroid).replace(" / ", " von ")} Sternen` : "",
+  // SEO106 K-Korr3: die App-Sterne (Finanzfluss 09/2026) sind veraltet, die Bank hat seit 05.11.2026 eine neue App (belege/kt-bank-erfahrungen.md Nr. 27); erst nach neuem Lesen im Store wieder.
 ].filter(Boolean);
 const ktMinus =
   ktMinusTeile.length > 0
@@ -336,15 +338,16 @@ const TEXTE: Record<string, EintragsText> = {
     absaetze: [
       `${SATZ_PLATZ(kontoVon("kt-bank"), "Die KT Bank")} ${ktPlus}`.trim(),
       ktMinus,
-      <>
-        Die KT Bank verzichtet nach eigener Angabe auf Zinsen, ihre Produkte prüft ein Ethikrat aus
-        Islamgelehrten. Bei uns ist ihr Konto als Islamic-Konto gekennzeichnet.
-      </>,
+      // SEO106 K-Korr3: „verzichtet … auf Zinsen“ und „ihre Produkte prüft ein Ethikrat“ auf den Wortlaut der Bank zurückgeführt (kt-bank.de/ueber-uns/islamic-banking/
+      // „konsequenter Verzicht auf verzinslichen Geldverleih“; kt-bank.de/ueber-uns/ethikrat/ „Das überprüft und überwacht der Ethikrat“, „erfahrene Islamgelehrte“, 05.12.2026).
+      "Die KT Bank verzichtet nach eigener Angabe auf verzinslichen Geldverleih. Bei uns ist ihr Konto als Islamic-Konto gekennzeichnet.",
+      "Laut Bank überprüft und überwacht ihr Ethikrat aus Islamgelehrten, ob sie die Grundsätze des islamischen Bankwesens einhält.",
     ].filter(Boolean),
     passtZu: "dir, wenn dein Geld bei einer islamischen Bank liegen soll, meist als Zweitkonto.",
     punkte: [
       "Islamic-Konto: keine Zinsen und kein Dispo",
-      "Virtuelle Mastercard 0 €, die Karte zum Anfassen 30 € im Jahr",
+      // SEO106 K-Korr3: „Virtuelle Mastercard 0 €“ ohne Anbieter-Beleg; die Bank nennt 30 € im Jahr (FAQ Mastercard), die Vergleichsdaten 2,50 € im Monat.
+      "Mastercard 30 € im Jahr",
       ktAbheben || "3 Abhebungen im Monat",
     ],
     kosten: "0 € im Monat für das Konto, die Mastercard als Karte 30 € im Jahr.",
@@ -533,8 +536,11 @@ const BestesBankkontoFuerMuslime = () => {
           <Fliesstext>
             <p>Bei allen sieben liegt dein Guthaben ohne Zinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt. Jede Karte kommt ohne Kredit.</p>
             <p>
-              Die KT Bank arbeitet nach eigener Angabe ganz ohne Zinsen. Die anderen sechs sind ganz normale Banken. Legt eine davon ein Tagesgeld mit
-              an, zahlst du dort einfach nichts ein.
+              Die KT Bank verzichtet nach eigener Angabe auf verzinslichen Geldverleih. Bei Zahlungsverzug erhebt sie laut eigener Angabe
+              Verzugszinsen nach § 288 BGB.
+            </p>
+            <p>
+              Die anderen sechs sind ganz normale Banken. Legt eine davon ein Tagesgeld mit an, zahlst du dort einfach nichts ein.
             </p>
             <ul data-liste="kurz-ueberblick">
               {KONTEN.map((k) => (
@@ -674,8 +680,9 @@ const BestesBankkontoFuerMuslime = () => {
           <Fliesstext>
             <p>
               Die KT Bank nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet. Nach eigener Angabe verzichtet
-              sie auf Zinsen, ihre Produkte prüft ein Ethikrat aus Islamgelehrten.
+              sie auf verzinslichen Geldverleih.
             </p>
+            <p>Laut Bank überprüft und überwacht ihr Ethikrat aus Islamgelehrten, ob sie diese Grundsätze einhält.</p>
             <p>Ein Konto ohne Zinsen und ohne Dispo gibt es auch bei normalen Banken. Sechs davon stehen oben in der Liste.</p>
             {/* 03.12.2026 (SEO103-8, Tor S-LINKS-OBEN, Elias SEO54): der Link auf „Zinsen im Islam“ stand im Eintrag der KT Bank vor dem ersten Anbieter-Link (Norisbank), jetzt hier. */}
             <p>

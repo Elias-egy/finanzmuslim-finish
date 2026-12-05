@@ -285,7 +285,11 @@ describe("/blog/kt-bank-alternative", () => {
     expect(warum).toContain("Eine Girocard gibt es nicht");
     expect(warum).toContain("Apple Pay und Google Pay fehlen");
     expect(warum).toContain("Abheben ist 3 Mal im Monat kostenlos, in Fremdwährung kostet es 3 € plus 1,5 %.");
-    expect(warum).toContain("Android 2,7 von 5 Sternen, bei iOS 3,8 von 5.");
+    // SEO106 K-Korr3: keine veralteten App-Sterne, Zinsen auf das Konto bezogen, Ethikrat im Wortlaut der Bank
+    expect(warum).not.toMatch(/Sternen/);
+    expect(warum).toContain("Beim Konto der KT Bank gibt es laut Bank keine Zinsen und keinen Dispo");
+    expect(warum).toContain("Laut Bank überprüft und überwacht ihr Ethikrat aus Islamgelehrten");
+    expect(warum).not.toMatch(/ihre Produkte von einem Ethikrat/);
     expect(warum).not.toMatch(/kannst du bleiben|behalten/);
   });
 
