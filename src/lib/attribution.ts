@@ -149,6 +149,12 @@ export const VALID_SRC = [
   "gbnoris",
   "gbconsors",
   "gballe",
+  // VK1 (05.12.2026): Fassung vk1 der Girokonto-Unterseite (Konto-Freebie nach dem viralen Reel), je Stelle (GIRO_BONUS_SRC). Höchstens 9 Zeichen.
+  "vk1noris",
+  "vk1noris2",
+  "vk1bb",
+  "vk1cons",
+  "vk1alle",
   // DM2: Seite /norisbank („Warum die Norisbank meine Nummer 1 ist“), drei Knöpfe (src/data/norisbankNummerEins.ts NORIS_SRC).
   "nr1noris1",
   "nr1noris2",

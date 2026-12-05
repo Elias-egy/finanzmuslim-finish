@@ -15,31 +15,65 @@ const zeige = () =>
     </HelmetProvider>,
   );
 
-describe("Girokonto-Bonus: Vergleich zuerst, freie Wahl am Ende (GB1, Elias 20.11.2026)", () => {
-  it("zeigt oben das Versprechen ohne Knopf, dann die Tabelle, dann drei gleiche Knöpfe in der Reihenfolge des Vergleichs", () => {
+describe("Girokonto-Bonus Fassung vk1: Versprechen, Nummer 1 mit einem Hauptknopf, Top 3 kurz (VK1, Elias 05.12.2026)", () => {
+  it("zeigt oben das Versprechen ohne Knopf und ohne Guide oder andere Freebies", () => {
     const { container } = zeige();
     const kopf = container.querySelector("[data-gb-versprechen]")!;
     expect(kopf.querySelector("a")).toBeNull();
-    const tabelle = container.querySelector("[data-bonus-tabelle]")!;
-    const wahl = container.querySelector("[data-bonus-wahl]")!;
-    expect(tabelle.compareDocumentPosition(wahl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    const karten = [...wahl.querySelectorAll("[data-bonus-karte]")].map((k) => k.getAttribute("data-bonus-karte"));
-    expect(karten).toEqual(["norisbank", "bbbank-bettersmart", "consorsbank-girokonto"]);
-    // Wie im Broker- und Geschäftskonto-Freebie: drei Knöpfe zum Anbieter, dazu direkt „Zum ganzen Girokonto-Vergleich“.
-    expect(wahl.querySelectorAll("[data-bonus-karte] a").length).toBe(3);
-    expect(wahl.querySelector("[data-bonus-ganzer-vergleich] a")!.getAttribute("href")).toBe("/vergleich/girokonto");
+    expect(container.textContent).not.toMatch(/Starter Guide|Klartext Guide|Newsletter/i);
   });
 
-  it("nennt keine 200-€-Prämie der norisbank und die 50 € nur bei der BBBank", () => {
+  it("erklärt vor dem ersten Partnerknopf, warum nicht jedes Konto passt und woran gemessen wird", () => {
+    const { container } = zeige();
+    const warum = container.querySelector("[data-vk1-warum]")!;
+    expect(warum.textContent).toMatch(/Zinsen auf dein Guthaben/);
+    expect(warum.textContent).toMatch(/Dispo/);
+    expect(warum.textContent).toMatch(/Tagesgeldkonto/);
+    const mass = container.querySelector("[data-vk1-mass]")!;
+    expect(mass.querySelectorAll("li").length).toBe(4);
+    const erster = container.querySelector("a[rel~='sponsored'], [data-bonus-karte] a")!;
+    expect(warum.compareDocumentPosition(erster) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(mass.compareDocumentPosition(erster) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("hat genau einen gefüllten Hauptknopf je Stelle: norisbank (Karte und nach dem Einwand), BBBank und Consorsbank nur im zweiten Rang", () => {
+    const { container } = zeige();
+    const nr1 = container.querySelector("[data-vk1-nummer-eins]")!;
+    expect(nr1.getAttribute("data-bonus-karte")).toBe("norisbank");
+    expect(nr1.querySelector("[data-vk1-hauptknopf] a")!.textContent).toMatch(/Bei norisbank eröffnen/);
+    const wechsel = container.querySelector("[data-vk1-wechsel]")!;
+    expect(wechsel.textContent).toMatch(/Kontowechsel-Service/);
+    expect(wechsel.querySelector("[data-vk1-zweiter-knopf] a")!.textContent).toMatch(/Bei norisbank eröffnen/);
+    const gefuellt = [...container.querySelectorAll("a.btn-spark")];
+    expect(gefuellt.length).toBe(2);
+    expect(gefuellt.every((a) => /norisbank/.test(a.textContent ?? ""))).toBe(true);
+    const top3 = container.querySelector("[data-vk1-top3]")!;
+    const zweit = [...top3.querySelectorAll("[data-bonus-karte] a")].map((a) => a.textContent);
+    expect(zweit.length).toBe(2);
+    expect(zweit[0]).toMatch(/BBBank/);
+    expect(zweit[1]).toMatch(/Consorsbank/);
+  });
+
+  it("nennt nur belegte Werte: keine 200-€-Prämie, die 50 € nur bei der BBBank, norisbank ohne Bedingung", () => {
     const { container } = zeige();
     expect(container.textContent).not.toMatch(/200\s?€/);
     expect(container.querySelector('[data-bonus-karte="bbbank-bettersmart"]')!.textContent).toMatch(/50\s?€/);
+    expect(container.querySelector("[data-vk1-nummer-eins]")!.textContent).toMatch(/seit dem 1\. Dezember für jeden und ohne Bedingung/);
   });
 
-  it("hat den Test für Unsichere ganz unten und keine Newsletter-Box", () => {
+  it("hat die Tabelle der drei Konten, den Link zum ganzen Vergleich und den Test für Unsichere ganz unten", () => {
     const { container } = zeige();
+    expect(container.querySelectorAll("[data-bonus-tabelle] thead th").length).toBe(4);
+    expect(container.querySelector("[data-bonus-ganzer-vergleich] a")!.getAttribute("href")).toBe("/vergleich/girokonto");
     const test = container.querySelector("[data-bonus-test]")!;
     expect(test.querySelector("a")!.getAttribute("href")).toContain("/check?start=2&a1=konto");
-    expect(container.querySelector("[data-bonus-wahl]")!.compareDocumentPosition(test) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(container.querySelector("[data-vk1-top3]")!.compareDocumentPosition(test) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("kennzeichnet die Seite mit der Fassung vk1", () => {
+    const { container } = zeige();
+    expect(container.querySelector("[data-vorlage='girokonto-bonus']")!.getAttribute("data-fassung")).toBe("vk1");
+    expect(GIRO_BONUS_SRC.vk1Noris).toBe("vk1noris");
+    expect(istGueltigeQuelle(GIRO_BONUS_SRC.vk1Noris2)).toBe(true);
   });
 });
