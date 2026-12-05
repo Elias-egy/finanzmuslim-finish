@@ -455,19 +455,20 @@ export const faqJsonLd = (items: { q: string; a: string }[]) => ({
   })),
 });
 
-/** Rechner werden als WebApplication ausgezeichnet (Rich-Result-faehig). */
+/**
+ * Rechnerseiten werden als WebPage ausgezeichnet, nicht als WebApplication.
+ *
+ * SEO106: Semrush meldete bei allen 8 Rechnern „ungültige strukturierte Daten“. Grund: Googles Auszeichnung
+ * „Software App“ (SoftwareApplication und ihr Untertyp WebApplication) verlangt neben `name` und `offers.price`
+ * zwingend `aggregateRating` oder `review` („You must include one of the following properties“,
+ * developers.google.com/search/docs/appearance/structured-data/software-app, gelesen 05.12.2026). Bewertungen
+ * haben wir nicht, und erfundene Sterne kommen nie in einen Datenblock. Eine WebPage hat bei Google keine
+ * Pflichtfelder für ein Rich Result; sie trägt nur, was wahr ist: Name, Beschreibung, Adresse, Sprache, Herausgeber,
+ * kostenlos.
+ */
 export const calculatorJsonLd = (opts: { name: string; description: string; path: string }) => ({
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: opts.name,
-  description: opts.description,
-  url: `${SITE}${opts.path}`,
-  applicationCategory: "FinanceApplication",
-  operatingSystem: "Web",
-  inLanguage: "de-DE",
+  ...webPage(opts.name, opts.description, `${SITE}${opts.path}`),
   isAccessibleForFree: true,
-  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-  publisher: { "@type": "Organization", name: "finanzmuslim", url: SITE },
 });
 
 export default Seo;

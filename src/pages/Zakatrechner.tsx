@@ -1,6 +1,19 @@
+import { Link } from "react-router-dom";
 import ZakatCalculator from "@/components/ZakatCalculator";
 import RechnerSeite from "@/components/RechnerSeite";
+import Aufruf from "@/components/Aufruf";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
+import nisabDaten from "@/data/nisab.json";
+
+const eur = (n: number) =>
+  n.toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+
+/** Sprechender Link im Fließtext, wie auf den Vergleichsseiten. */
+const TextLink = ({ to, children }: { to: string; children: string }) => (
+  <Link to={to} className="font-semibold text-primary hover:underline">
+    {children}
+  </Link>
+);
 
 /**
  * /zakat-rechner — nutzt jetzt das einheitliche Rechner-Muster (RechnerSeite).
@@ -32,7 +45,51 @@ const zakatFaq = [
     q: "Wann ist der Stichtag?",
     a: "Der Stichtag ist der Tag, an dem dein Vermögen ein volles Mondjahr über dem Nisab lag. Viele wählen einen festen Tag im Ramadan, um ihn nicht zu vergessen. Wichtig ist, dass du den einmal gewählten Tag beibehältst.",
   },
+  {
+    // SEO106: wortgleich aus /blog/nisab (src/pages/wissen/Nisab.tsx, Frage „An wen darf ich die Zakat geben?“).
+    q: "An wen darf ich die Zakat geben?",
+    a: "Der sichere Weg sind Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht bezahlt und müsste noch einmal gegeben werden. Bei anderen Empfängergruppen musst du selbst beurteilen, ob die Voraussetzungen vorliegen, und das ist ohne Kenntnis der Lage schwer.",
+  },
 ];
+
+/**
+ * Aktuelle Nisab-Werte direkt unter dem Rechner (SEO106).
+ *
+ * Semrush (On Page SEO Checker, 05.12.2026) nennt Begriffe, die die Seiten auf Platz 1 bis 10 bei „zakat rechner“
+ * und „zakat berechnen“ tragen: Nisab-Werte, Wert für 85 Gramm Gold, aktueller Nisab, Nisab erreicht,
+ * zakatpflichtiges Vermögen. Jeder Satz hier steht sinngleich schon in /blog/nisab oder weiter unten auf dieser
+ * Seite, keine neue religiöse Aussage. Die Eurobeträge kommen live aus `src/data/nisab.json` wie im Rechner und im
+ * Nisab-Beitrag, keine Zahl steht fest im Text.
+ */
+const NisabWerte = () => (
+  <div id="nisab-werte" className="card-surface scroll-mt-24 p-5 md:p-6">
+    <h2 className="text-[19px] font-bold text-foreground">Aktuelle Nisab-Werte</h2>
+    <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
+      Der Nisab ist die Grenze, ab der Zakat fällig wird. Er ist in Gewicht festgelegt, nicht in Euro.
+    </p>
+    <ul className="mt-3 space-y-1 text-[15px] leading-[24px] text-foreground">
+      <li>
+        Wert für {nisabDaten.nisabGoldGramm} Gramm Gold: <strong>{eur(nisabDaten.nisabGoldEuro)}</strong>
+      </li>
+      <li>
+        Wert für {nisabDaten.nisabSilberGramm} Gramm Silber: <strong>{eur(nisabDaten.nisabSilberEuro)}</strong>
+      </li>
+    </ul>
+    <p className="mt-3 text-[15px] leading-[24px] text-muted-foreground">
+      Gerechnet mit den Preisen vom {nisabDaten.stand}. Der Eurobetrag ändert sich mit dem Gold- und Silberpreis jeden
+      Tag.
+    </p>
+    <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
+      Verglichen wird die Grenze mit deinem zakatpflichtigen Vermögen, nicht mit deinem Konto allein. Hast du den Nisab
+      erreicht und bleibt dein Vermögen ein volles Mondjahr darüber, zahlst du 2,5 Prozent davon als Zakat. Liegst du
+      darunter, zahlst du keine Zakat.
+    </p>
+    <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
+      Drei der vier großen Rechtsschulen nehmen Gold, die Hanbaliten Silber. Im Zakat Rechner oben schaltest du unter
+      „Grenze“ um. Warum es zwei Grenzen gibt, steht in <TextLink to="/blog/nisab">Nisab: ab wann du Zakat zahlst</TextLink>.
+    </p>
+  </div>
+);
 
 /**
  * Formel, Beispiel und zwei Sprungmarken direkt unter dem Rechner.
@@ -68,6 +125,8 @@ const UnterDemRechner = () => (
       </ul>
     </div>
 
+    <NisabWerte />
+
     <div id="zakat-gold" className="card-surface scroll-mt-24 p-5 md:p-6">
       <h2 className="text-[19px] font-bold text-foreground">Zakat auf Gold und Silber</h2>
       <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
@@ -89,8 +148,16 @@ const UnterDemRechner = () => (
       </p>
       <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
         Trag den Depotwert oben bei „Im Depot angelegt“ ein und wähl unter „Mehr Angaben“, wie du
-        hältst.
+        hältst. Mehr dazu steht in{" "}
+        <TextLink to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto</TextLink>.
       </p>
+      <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
+        Ob dein Geld im Depot ohne Zinsen liegt und welche Halal-ETFs du dort kaufen kannst, siehst du im
+        Depot-Vergleich.
+      </p>
+      <Aufruf to="/vergleich/depot" className="mt-4 block sm:inline-block">
+        Zum Depot-Vergleich
+      </Aufruf>
     </div>
   </>
 );
@@ -98,23 +165,23 @@ const UnterDemRechner = () => (
 const Zakatrechner = () => (
   <>
     <Seo
-      title="Zakat-Rechner 2026: Zakat auf Depot, Aktien und Gold"
-      description="Berechne deine Zakat kostenlos: Bargeld, Aktien, ETFs, Sukuk, Gold und Krypto. Mit Nisab nach Gold oder Silber und zwei Berechnungsmethoden für Aktien."
+      title="Zakat Rechner 2026: Zakat auf Depot, Aktien und Gold"
+      description="Berechne deine Zakat mit dem Zakat Rechner: Konto, Gold, Aktien und ETFs eintragen und sofort sehen, ob du den Nisab erreichst. Mit aktuellen Nisab-Werten."
       path="/zakat-rechner"
-      brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Zakat-Rechner", path: "/zakat-rechner" }]}
+      brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Zakat Rechner", path: "/zakat-rechner" }]}
       jsonLd={[
         calculatorJsonLd({
-          name: "Zakat-Rechner",
+          name: "Zakat Rechner",
           description:
-            "Kostenloser Zakat-Rechner für Vermögen inklusive Wertpapierdepot, mit Nisab nach Gold oder Silber.",
+            "Kostenloser Zakat Rechner für Vermögen inklusive Wertpapierdepot, mit Nisab nach Gold oder Silber.",
           path: "/zakat-rechner",
         }),
         faqJsonLd(zakatFaq),
       ]}
     />
     <RechnerSeite
-      name="Zakat-Rechner"
-      title="Zakat-Rechner"
+      name="Zakat Rechner"
+      title="Zakat Rechner"
       intro={
         <>
           <p>
@@ -138,7 +205,7 @@ const Zakatrechner = () => (
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Wer sie zahlen muss</h2>
+            <h2 className="text-2xl font-bold text-foreground">Wer zahlt Zakat</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               Zakatpflichtig ist, wer volljährig und zurechnungsfähig ist und dessen Vermögen den
               Nisab überschreitet und ein volles Mondjahr über dieser Schwelle geblieben ist. Wer

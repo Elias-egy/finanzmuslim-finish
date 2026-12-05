@@ -1,0 +1,124 @@
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { cleanup, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { calculatorJsonLd } from "@/components/Seo";
+import nisabDaten from "@/data/nisab.json";
+import Zakatrechner from "@/pages/Zakatrechner";
+
+/* SEO106, Helfer D: /zakat-rechner für „zakat rechner“ (Semrush DE 1.300 Suchen, KD 9) und die ungültigen
+   Datenblöcke der 8 Rechner. Googles „Software App“ verlangt aggregateRating oder review; die haben wir nicht,
+   darum sind Rechnerseiten jetzt eine WebPage ohne erfundene Angaben. */
+
+const ldKnoten = () =>
+  [...document.head.querySelectorAll('script[type="application/ld+json"]')].flatMap(
+    (s) => JSON.parse(s.textContent ?? "[]") as Record<string, unknown>[],
+  );
+
+describe("calculatorJsonLd: gültig ohne Bewertungen (SEO106)", () => {
+  const knoten = calculatorJsonLd({ name: "Zakat Rechner", description: "B", path: "/zakat-rechner" });
+
+  it("ist eine WebPage mit Name, Beschreibung, Adresse und Herausgeber", () => {
+    expect(knoten["@type"]).toBe("WebPage");
+    expect(knoten).toMatchObject({
+      "@context": "https://schema.org",
+      name: "Zakat Rechner",
+      description: "B",
+      url: "https://finanzmuslim.com/zakat-rechner",
+      inLanguage: "de-DE",
+      isAccessibleForFree: true,
+    });
+  });
+
+  it("trägt keinen App-Typ und nichts, was Google bei Software App verlangt und wir nicht ehrlich füllen können", () => {
+    const text = JSON.stringify(knoten);
+    for (const verboten of ["WebApplication", "SoftwareApplication", "aggregateRating", "review", "ratingValue", "offers"]) {
+      expect(text).not.toContain(verboten);
+    }
+  });
+
+  it("kein Quelltext unter src setzt noch WebApplication oder SoftwareApplication (alle 8 Rechner nutzen calculatorJsonLd)", () => {
+    const dateien: string[] = [];
+    const laufe = (ordner: string) => {
+      for (const name of readdirSync(ordner)) {
+        const pfad = join(ordner, name);
+        if (statSync(pfad).isDirectory()) laufe(pfad);
+        else if (/\.(ts|tsx)$/.test(name) && !/\.test\.tsx?$/.test(name)) dateien.push(pfad);
+      }
+    };
+    laufe(join(process.cwd(), "src"));
+    const treffer = dateien.filter((d) => /"(WebApplication|SoftwareApplication)"/.test(readFileSync(d, "utf8")));
+    expect(treffer).toEqual([]);
+    const rechner = dateien.filter((d) => readFileSync(d, "utf8").includes("calculatorJsonLd({"));
+    expect(rechner.length).toBe(8);
+  });
+});
+
+describe("/zakat-rechner: Title, H1, Meta und Text (SEO106)", () => {
+  beforeAll(() => {
+    const leer = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+    vi.stubGlobal("ResizeObserver", leer);
+    vi.stubGlobal("IntersectionObserver", leer);
+  });
+  afterEach(() => cleanup());
+
+  const zeige = () =>
+    render(
+      <MemoryRouter initialEntries={["/zakat-rechner"]}>
+        <Zakatrechner />
+      </MemoryRouter>,
+    );
+
+  it("Title und H1 beginnen mit „Zakat Rechner“, Title unter 60 Zeichen mit 2026, Meta 150 bis 160 Zeichen mit dem Wort", () => {
+    zeige();
+    expect(document.title.startsWith("Zakat Rechner")).toBe(true);
+    expect(document.title).toContain("2026");
+    expect(document.title.length).toBeLessThan(60);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Zakat Rechner");
+    const meta = document.head.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
+    expect(meta).toContain("Zakat Rechner");
+    expect(meta.length).toBeGreaterThanOrEqual(150);
+    expect(meta.length).toBeLessThanOrEqual(160);
+  });
+
+  it("Datenblock: genau eine WebPage, kein App-Typ, Fragenliste und Brotkrumen bleiben", () => {
+    zeige();
+    const ld = ldKnoten();
+    expect(ld.filter((k) => k["@type"] === "WebPage")).toHaveLength(1);
+    expect(ld.some((k) => k["@type"] === "WebApplication" || k["@type"] === "SoftwareApplication")).toBe(false);
+    expect(ld.some((k) => k["@type"] === "FAQPage")).toBe(true);
+    expect(ld.some((k) => k["@type"] === "BreadcrumbList")).toBe(true);
+  });
+
+  it("aktuelle Nisab-Werte kommen live aus nisab.json und der Rechner steht vor dem Text", () => {
+    const { container } = zeige();
+    const block = container.querySelector("#nisab-werte");
+    expect(block).not.toBeNull();
+    const eur = (n: number) => n.toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+    expect(block!.textContent).toContain(`Wert für 85 Gramm Gold: ${eur(nisabDaten.nisabGoldEuro)}`);
+    expect(block!.textContent).toContain(`Wert für 595 Gramm Silber: ${eur(nisabDaten.nisabSilberEuro)}`);
+    expect(block!.textContent).toContain(nisabDaten.stand);
+    const rechnerFeld = container.querySelector("#geld")!;
+    expect(rechnerFeld.compareDocumentPosition(block!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("interne Links: Nisab-Beitrag, Zakat auf Aktien, Depot-Vergleich, je mit sprechendem Text", () => {
+    const { container } = zeige();
+    const links = [...container.querySelectorAll("a")].map((a) => [a.getAttribute("href"), a.textContent?.trim()]);
+    expect(links).toContainEqual(["/blog/nisab", "Nisab: ab wann du Zakat zahlst"]);
+    expect(links).toContainEqual(["/blog/zakat-auf-aktien-etf-krypto", "Zakat auf Aktien, ETFs und Krypto"]);
+    expect(links).toContainEqual(["/vergleich/depot", "Zum Depot-Vergleich"]);
+  });
+
+  it("Text ohne „Polster“ und ohne Gedankenstriche", () => {
+    const { container } = zeige();
+    const text = container.textContent ?? "";
+    expect(text).not.toMatch(/Polster/i);
+    expect(text).not.toMatch(/[–—]/);
+  });
+});
