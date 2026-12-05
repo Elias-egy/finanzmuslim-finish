@@ -103,7 +103,7 @@ describe("/blog/islamische-bank-deutschland", () => {
       "Gibt es in Deutschland eine islamische Bank?",
       "Das Konto der KT Bank",
       "Welche Bank ist halal in Deutschland?",
-      "Welches Girokonto ist für Muslime am besten?",
+      "Welches normale Girokonto liegt vorn?",
       `${NORMALE_NAMEN.length} normale Konten ohne Guthabenzinsen laut Anbieter`,
       "Ist N26 halal?",
       "N26 Alternative: Konten ohne Guthabenzinsen",

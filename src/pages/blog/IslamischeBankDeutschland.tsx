@@ -152,7 +152,8 @@ export const H = {
   zinsfrei: { id: "zinsfreie-bank", text: "Zinsfreie Bank" },
   halal: { id: "welche-bank-ist-halal", text: "Welche Bank ist halal in Deutschland?" },
   tabelle: { id: "vergleichstabelle", text: `Die ${KONTEN.length} Konten in der Tabelle` },
-  girokonto: { id: "welches-girokonto", text: "Welches Girokonto ist für Muslime am besten?" },
+  // B7 (Prüfung 10 S5): dieselbe Kauffrage steht als KF 4 auf /vergleich/girokonto („Kein Wort, das sich mit einem anderen kannibalisiert“, seo-und-blog.md Nie).
+  girokonto: { id: "welches-girokonto", text: "Welches normale Girokonto liegt vorn?" },
   liste: { id: "die-konten", text: `${ANDERE} normale Konten ohne Guthabenzinsen laut Anbieter` },
   n26: { id: "ist-n26-halal", text: "Ist N26 halal?" },
   n26Alt: { id: "n26-alternative", text: "N26 Alternative: Konten ohne Guthabenzinsen" },
@@ -355,8 +356,8 @@ const TEXTE: Record<string, EintragsText> = {
       <PlatzSatz k={kontoVon("trade-republic")} />,
       "Trade Republic zahlt Zinsen auf dein Cash erst, wenn du die Zinsfunktion in der App einschaltest. Lass sie aus. Einen Dispo gibt es bei Trade Republic gar nicht.",
       <>
-        Eine Girocard gibt es nicht, du zahlst mit der Visa Debitkarte. Für dein Depot bei Trade Republic: <TL to="/blog/trade-republic-halal">Trade Republic Alternative</TL> und{" "}
-        <TL to="/blog/scalable-capital-vs-trade-republic">Scalable Capital vs Trade Republic</TL>.
+        {/* SEO106 B7 (Prüfung 10 M3): Link auf /blog/scalable-capital-vs-trade-republic heraus, die Seite ist zurückgestellt (src/data/zurueckgestellt.ts). */}
+        Eine Girocard gibt es nicht, du zahlst mit der Visa Debitkarte. Für dein Depot bei Trade Republic: <TL to="/blog/trade-republic-halal">Trade Republic Alternative</TL>.
       </>,
     ],
     passtZu: "dir, wenn das Konto ohne jede Bedingung 0 € kosten soll.",
@@ -394,7 +395,8 @@ const HASPA_ID = "hamburger-sparkasse-haspajoker";
 const n26 = daten(N26_ID);
 const haspa = daten(HASPA_ID);
 const n26Zins = zinsHinweis("girokonto", n26) ?? "";
-const haspaZins = zinsHinweis("girokonto", haspa) ?? "";
+// B7 (Prüfung 10 M2, gleiche Bauart): „Du musst nichts einstellen“ fällt weg, die Bank nennt in derselben E-Mail die Überziehungssperre (Absatz darunter).
+const haspaZins = (zinsHinweis("girokonto", haspa) ?? "").replace(/ Du musst nichts einstellen\.$/, "");
 /** Konten der Liste mit Kontoführung 0 € ohne Bedingung, in der Reihenfolge der Liste. */
 const gratisIds = KONTEN.filter((k) => kontoGratis(k.datenId)).map((k) => k.datenId);
 const filialeIds = KONTEN.filter((k) => (daten(k.datenId).werte as Record<string, unknown>).filialen === true).map((k) => k.datenId);

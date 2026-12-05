@@ -9,13 +9,17 @@ import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
 import IslamischeBankDeutschland from "./blog/IslamischeBankDeutschland";
 import KtBankHalal from "./blog/KtBankHalal";
 import TradeRepublicHalal from "./blog/TradeRepublicHalal";
-import { ANTWORT_JE_VERGLEICH, ERSTER_JE_VERGLEICH } from "@/data/kiFragen";
-import { ANTWORT_MAX_ZEICHEN } from "@/data/antwortZuerst";
+import { ANTWORT_JE_VERGLEICH, ERSTE_SECHS_JE_VERGLEICH, ERSTER_JE_VERGLEICH, KURZ_JE_VERGLEICH } from "@/data/kiFragen";
+import { ANTWORT_MAX_ZEICHEN, ANTWORT_MAX_ZEICHEN_FLATEX } from "@/data/antwortZuerst";
+import { kostenKurz } from "@/data/kostenKurz";
+import { istFlatexDepot } from "@/data/flatexHinweise";
+import type { RohAnbieter } from "@/data/vergleichHelfer";
 
 /**
  * B4b (SEO106, Plan v3 Abschnitt 9 „Abnahme für jede Kaufseite“, Auftrag C): Abnahme, die bleibt.
  * 1. Der erste Absatz nach der H1 beantwortet die Frage der Seite: auf jedem Vergleich mit dem Namen des ersten Platzes (derselbe wie oben in der
- *    Liste) und einer Zahl, auf den Frage-Seiten mit dem Kernbegriff der Frage. Höchstens 95 Zeichen (B6: am Handy mit 390 px höchstens drei Zeilen), ein Satz oder zwei kurze, kein Link darin (der Knopf zum Anbieter bleibt
+ *    Liste) und den Kosten in Euro aus seinem Datenfeld, auf den Frage-Seiten mit dem Kernbegriff der Frage. Höchstens 105 Zeichen (B6, B7: am Handy mit 390 px
+ *    höchstens drei Zeilen; flatex beim Sparplan mit Pflichtsatz eigene Grenze), für jeden der ersten sechs jeder Rangfolge, ein Satz oder zwei kurze, kein Link darin (der Knopf zum Anbieter bleibt
  *    das Einzige zum Antippen im ersten Bildschirm).
  * 2. Die Fragen, wie Leute sie einer KI stellen (Vault data/seo/quellen/semrush-2026-12/stufe2/ki-fragen-kaufnah.tsv, Nummer dahinter), stehen
  *    wörtlich als Zwischentitel; der erste Satz darunter hat höchstens 300 Zeichen.
@@ -23,6 +27,18 @@ import { ANTWORT_MAX_ZEICHEN } from "@/data/antwortZuerst";
  */
 
 type Seite = { name: string; Seite: () => JSX.Element; pfad: string; kern?: string[]; fragen: string[] };
+
+/* B7 (Prüfung 10 H14): die Kosten, die die Antwort nennen muss, unabhängig vom Satzbau direkt aus dem Datenfeld gelesen. */
+const roh = (a: RohAnbieter, key: string) => String(a.werte[key] ?? "").trim();
+const KOSTEN_FELD: Record<string, (a: RohAnbieter) => string> = {
+  "/vergleich/depot": (a) => kostenKurz(a.id, "orderkosten") ?? roh(a, "orderkosten"),
+  "/vergleich/edelmetalle": (a) => kostenKurz(a.id, "orderkosten") ?? roh(a, "orderkosten"),
+  "/vergleich/girokonto": (a) => roh(a, "kontofuehrung"),
+  "/vergleich/geschaeftskonto": (a) => roh(a, "kontofuehrung"),
+  "/vergleich/etf-sparplan": (a) => roh(a, "etfSparplanKosten"),
+};
+/** Der Euro-Betrag aus dem Feld („0,95€“, „ab 5,90 €“, „0 €“) mit Leerzeichen vor dem Zeichen, sonst null. */
+const euroAusFeld = (wert: string) => (/^(ab )?[\d,]+\s?€$/.test(wert) ? wert.replace(/(\d)\s?€/, "$1 €") : null);
 
 const VERGLEICHE: Seite[] = [
   {
@@ -146,15 +162,38 @@ describe("B4b Antwort zuerst und KI-Fragen als Zwischentitel", () => {
         expect(p?.hasAttribute("data-antwort")).toBe(true);
         expect(text(p)).toBe(glatt(ANTWORT_JE_VERGLEICH[pfad as keyof typeof ANTWORT_JE_VERGLEICH]() ?? ""));
         expect(text(p)).toContain(erster!.name);
-        expect(text(p)).toMatch(/\d/);
-        // B6: Längengrenze der Antwort unter der H1 (390 px Breite, 17 px Schrift, höchstens drei Zeilen).
-        expect(text(p).length).toBeLessThanOrEqual(ANTWORT_MAX_ZEICHEN);
+        // B7 (Prüfung 10 H14): „Platz 1“ trägt selbst eine Ziffer; geprüft wird darum die Kostenzahl aus dem Datenfeld des ersten Platzes.
+        const kosten = euroAusFeld(KOSTEN_FELD[pfad](erster!));
+        expect(kosten, `${pfad}: Kosten im Datenfeld`).not.toBeNull();
+        expect(text(p).replace(/^Platz 1: /, "")).toContain(kosten!);
+        // B6, B7: Längengrenze der Antwort unter der H1 (390 px Breite, 17 px Schrift, höchstens drei Zeilen).
+        expect(text(p).length).toBeLessThanOrEqual(istFlatexDepot(erster!.id) && pfad === "/vergleich/etf-sparplan" ? ANTWORT_MAX_ZEICHEN_FLATEX : ANTWORT_MAX_ZEICHEN);
+        // B7 (Prüfung 10 M1): Dispo nur so, wie das Feld es führt („kein Dispo ab Start“), nie „ohne Dispo“ oder „ohne Zinsen und Dispo“.
+        expect(text(p)).not.toMatch(/ohne Dispo|und Dispo/);
+        if (/Dispo/.test(text(p))) expect(text(p)).toContain("kein Dispo ab Start");
+        // B7 (Prüfung 10 S1): die Spalte zählt ETFs und Fonds.
+        if (/Halal-ETFs/.test(text(p))) expect(text(p)).toContain("Halal-ETFs und Fonds");
         expect(text(p)).toMatch(/^Platz 1: /);
         expect(p?.querySelector("a, button")).toBeNull();
         // Zins-Aussage nur mit „laut Anbieter“, nie „der beste“.
         if (/Zins/.test(text(p))) expect(text(p)).toContain("laut Anbieter");
         expect(text(p)).not.toMatch(/\bbeste[nrs]?\b/i);
         for (const k of kern ?? []) expect(text(p)).toContain(k);
+      });
+
+      it("die Antwort passt für jeden der ersten sechs der Rangfolge unter die Grenze (Prüfung 10 S2)", () => {
+        const sechs = ERSTE_SECHS_JE_VERGLEICH[pfad as keyof typeof ERSTE_SECHS_JE_VERGLEICH]();
+        expect(sechs.length).toBeGreaterThanOrEqual(6);
+        for (const a of sechs) {
+          const t = KURZ_JE_VERGLEICH[pfad as keyof typeof KURZ_JE_VERGLEICH](a);
+          const grenze = istFlatexDepot(a.id) && pfad === "/vergleich/etf-sparplan" ? ANTWORT_MAX_ZEICHEN_FLATEX : ANTWORT_MAX_ZEICHEN;
+          expect(t.length, t).toBeLessThanOrEqual(grenze);
+          expect(t, t).toMatch(/^Platz 1: /);
+          if (/Zins|Dispo/.test(t)) expect(t, t).toContain("laut Anbieter");
+          expect(t, t).not.toMatch(/ohne Dispo|und Dispo|\bbeste[nrs]?\b/i);
+          // Prüfung 10 H5: nach dem Namen beginnt der Rest groß („Platz 1: X. keine …“ war möglich).
+          expect(t, t).not.toMatch(/^Platz 1: [^.]*\. [a-zäöü]/);
+        }
       });
 
       it("derselbe Name steht oben in der Liste als Nummer 1 oder Platz 1", () => {

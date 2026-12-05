@@ -18,8 +18,10 @@ import {
 import { ZINSEN_ABSCHALTEN_FRAGE, zinsenAbschaltenAntwort, zinsenAbschaltenJeBank } from "@/data/kiFragen";
 
 /* B4b (Plan v3 K7, nische-bauliste.tsv Zeile 5): „Zinsen abschalten je Bank“ als Tabelle. Je Bank der Satz aus den Daten des Girokonto-Vergleichs
-   (zinsHinweise.ts) und die Seite der Bank, auf der steht, dass das Girokonto keine Zinsen zahlt, mit dem Tag, an dem wir sie gelesen haben.
-   Die Frage wörtlich aus ki-fragen-kaufnah.tsv Nr. 16. */
+   (zinsHinweise.ts). Die Frage wörtlich aus ki-fragen-kaufnah.tsv Nr. 16.
+   B7 (Prüfung 10 M2, S4): jede Zeile mit einer Quelle, die sie trägt (kiFragen.ts ZINS_AUSNAHME für N26 und Hamburger Sparkasse). Die Quellen stehen
+   klein unter dem Beitrag, nicht in der Tabelle: Elias „Quellen nicht im Hauptvergleich, sondern klein beim Angebot unten“ (vergleiche-und-rangfolge.md
+   Gilt) und „Dieses Beleg und Datum ist komplett irrelevant.“ (woerter-und-ton.md Gilt); oben führt so kein Link aus der Seite heraus (seo-beitrag Schritt 12). */
 const ZINS_ZEILEN = zinsenAbschaltenJeBank();
 
 const abschnitte: BeitragAbschnitt[] = [
@@ -29,16 +31,7 @@ const abschnitte: BeitragAbschnitt[] = [
     inhalt: (
       <>
         <p>{zinsenAbschaltenAntwort()}</p>
-        <Tabelle
-          kopf={["Bank", "So bleibt dein Girokonto ohne Zinsen", "Laut Bank"]}
-          zeilen={ZINS_ZEILEN.map((z) => [
-            z.bank,
-            z.satz,
-            <a key={z.bank} href={z.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-              {z.domain}, {z.stand}
-            </a>,
-          ])}
-        />
+        <Tabelle kopf={["Bank", "So bleibt dein Girokonto ohne Zinsen"]} zeilen={ZINS_ZEILEN.map((z) => [z.bank, z.satz])} />
       </>
     ),
   },
@@ -428,6 +421,22 @@ const GirokontoOhneZinsen = () => (
           { to: "/inflationsrechner", name: "Der Inflationsrechner", text: "rechnet aus, was Liegenlassen dich über die Jahre kostet." },
         ]}
       />
+      <p id="quellen-zinsen-je-bank" className="mt-8 text-[13px] leading-relaxed text-muted-foreground">
+        Quellen zur Tabelle je Bank weiter oben:{" "}
+        {ZINS_ZEILEN.map((z, i) => (
+          <span key={z.bank}>
+            {z.quelle.url ? (
+              <a href={z.quelle.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                {z.quelle.titel}
+              </a>
+            ) : (
+              z.quelle.titel
+            )}
+            , {z.quelle.stand}
+            {i < ZINS_ZEILEN.length - 1 ? "; " : "."}
+          </span>
+        ))}
+      </p>
     </BeitragSeite>
   </>
 );

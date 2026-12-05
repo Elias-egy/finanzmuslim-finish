@@ -187,9 +187,11 @@ export const sparplanKiFragen = (): KiFrage[] => {
       antwort: antwortEtfSparplan(erster).replace(/^Auf Platz 1 liegt ([^:.]+)/, "In unserem ETF-Sparplan-Vergleich liegt $1 vorn"),
     });
   }
-  /* Die beste App-Bewertung im App Store unter den Sparplan-Depots ohne Zinsen, bei Gleichstand die vordere in der Liste. */
+  /* Die beste App-Bewertung im App Store unter den ersten fünf der Sparplan-Liste ohne Zinsen, bei Gleichstand die vordere in der Liste.
+     B7 (Prüfung 10 S3): vorher unter allen 20, das schickte zu N26 auf Platz 14 mit 5 von 12 Halal-ETFs und Fonds. Die Rangliste folgt islamischen
+     Kriterien (leser-finanzmuslim, Prüfzeile Rangliste); die App-Note entscheidet nur unter den vorderen. */
   const reihe = rangfolge(etfSparplanDepots, "depot", { finanzMax: DEPOT_FINANZ_MAX, liste: "etf-sparplan" }).gerankt.map((b) => b.anbieter);
-  const mitApp = reihe.filter((a) => a.werte.zinsfreiAbStart === "gut" && app(a, "appIos") !== null);
+  const mitApp = reihe.slice(0, 5).filter((a) => a.werte.zinsfreiAbStart === "gut" && app(a, "appIos") !== null);
   const beste = mitApp.reduce<RohAnbieter | null>((b, a) => (!b || app(a, "appIos")! > app(b, "appIos")! ? a : b), null);
   if (beste) {
     const ios = String(beste.werte.appIos);
@@ -199,7 +201,7 @@ export const sparplanKiFragen = (): KiFrage[] => {
       nr: 22,
       frage: "Welche App ist für Muslime am besten, um in ETFs zu investieren?",
       kurz: "Welche App für ETFs?",
-      antwort: `Unter den ${etfSparplanDepots.length} Sparplan-Depots hat ${beste.name} die beste Bewertung im App Store, ${ios.replace(" / ", " von ")}${android ? `, bei Google Play ${android.replace(" / ", " von ")}` : ""}, und dein Guthaben bleibt dort laut Anbieter ohne Zinsen.`,
+      antwort: `Unter den ersten 5 unseres ETF-Sparplan-Vergleichs hat ${beste.name} die beste Bewertung im App Store, ${ios.replace(" / ", " von ")}${android ? `, bei Google Play ${android.replace(" / ", " von ")}` : ""}, und dein Guthaben bleibt dort laut Anbieter ohne Zinsen.`,
     });
   }
   return f;
@@ -235,20 +237,81 @@ export const ERSTER_JE_VERGLEICH: Record<keyof typeof ANTWORT_JE_VERGLEICH, () =
   "/vergleich/etf-sparplan": () => ersterPlatz(etfSparplanDepots, "depot", DEPOT_FINANZ_MAX, "etf-sparplan"),
 };
 
+/** Die kurze Antwort je Vergleich als Funktion des ersten Platzes (B7, Prüfung 10 S2: der Test rechnet damit die ersten sechs jeder Rangfolge durch). */
+export const KURZ_JE_VERGLEICH: Record<keyof typeof ANTWORT_JE_VERGLEICH, (a: RohAnbieter) => string> = {
+  "/vergleich/depot": kurzDepot,
+  "/vergleich/girokonto": kurzGirokonto,
+  "/vergleich/geschaeftskonto": kurzGeschaeftskonto,
+  "/vergleich/edelmetalle": kurzEdelmetalle,
+  "/vergleich/etf-sparplan": kurzEtfSparplan,
+};
+
+const ersteSechs = (liste: readonly RohAnbieter[], kategorie: "depot" | "girokonto" | "geschaeftskonto" | "edelmetall", max: Record<string, number>, rangListe?: "etf-sparplan") =>
+  rangfolge(liste, kategorie, { finanzMax: max, liste: rangListe })
+    .gerankt.filter((b) => b.platz <= 6)
+    .map((b) => b.anbieter);
+
+/** Wer auf Platz 1 bis 6 jeder Rangfolge steht: jeder davon kann nach dem nächsten Datenlauf vorn stehen (B7, Prüfung 10 S2). */
+export const ERSTE_SECHS_JE_VERGLEICH: Record<keyof typeof ANTWORT_JE_VERGLEICH, () => RohAnbieter[]> = {
+  "/vergleich/depot": () => ersteSechs(depotAnzeige, "depot", DEPOT_FINANZ_MAX),
+  "/vergleich/girokonto": () => ersteSechs(girokontoAnzeige, "girokonto", GIRO_FINANZ_MAX),
+  "/vergleich/geschaeftskonto": () => ersteSechs(geschaeftskontoAnzeige, "geschaeftskonto", GESCHAEFT_FINANZ_MAX),
+  "/vergleich/edelmetalle": () => ersteSechs(edelmetallAnzeige, "edelmetall", EDELMETALL_FINANZ_MAX),
+  "/vergleich/etf-sparplan": () => ersteSechs(etfSparplanDepots, "depot", DEPOT_FINANZ_MAX, "etf-sparplan"),
+};
+
 /* ---------- Girokonto ohne Zinsen: Zinsen abschalten je Bank (Plan v3 K7, NBL Zeile 5, ki-fragen-kaufnah.tsv Nr. 16) ---------- */
 
 /** Die Banken, nach denen Leute fragen (soll-ist.tsv: Marke plus „zinsen deaktivieren“), in dieser Reihenfolge; je Bank das erste Konto mit „gut“. */
 const BANKEN_ZINSEN = ["ING", "DKB", "N26", "Hamburger Sparkasse", "Commerzbank", "Revolut", "Trade Republic", "Norisbank"];
 
-export type ZinsZeile = { bank: string; satz: string; url: string; stand: string; domain: string };
+/** Woher die Zeile stammt: eine Seite oder ein Dokument der Bank (mit Adresse) oder ihre schriftliche Antwort an uns (ohne Adresse). */
+export type ZinsQuelle = { titel: string; url?: string; stand: string };
+export type ZinsZeile = { bank: string; satz: string; quelle: ZinsQuelle };
 
-/** Je Bank der Satz aus `zinsHinweis` (was du tust, damit keine Zinsen laufen) und die Quelle des Werts „ohne Zinsen“ vom Anbieter mit Datum. */
+/** Name der Quelle je Bank, wie er unter der Tabelle steht. */
+const QUELLE_TITEL: Record<string, string> = {
+  ING: "ING, Kundenservice Girokonto",
+  DKB: "DKB, Preis- und Leistungsverzeichnis",
+  N26: "N26, Seite zum Tagesgeldkonto",
+  Commerzbank: "Commerzbank, Preise und Konditionen",
+  Revolut: "Revolut, Geschäftsbedingungen für Privatkunden",
+  "Trade Republic": "Trade Republic, Seite zu Zinsen",
+  Norisbank: "Norisbank, Preis- und Leistungsverzeichnis",
+};
+
+/**
+ * B7 (Prüfung 10 M2): Ausnahmen, wo die Quelle im Girokonto-Vergleich die Zeile nicht trägt.
+ * - N26: Der Vergleich führt beim ersten N26-Konto (Flex) einen Chat mit dem KI-Assistenten auf einer Kontaktseite. Die Seite der Bank, die die Aussage
+ *   trägt, steht in unseren Rohdaten (girokontoVergleich.ts, n26-flex bis n26-standard, `zinsfreiAbStart`): n26.com/de-de/tagesgeldkonto, am 05.12.2026 per curl
+ *   gelesen: „Die Zinsen werden nur auf dein Guthaben auf diesem separaten Tagesgeldkonto gezahlt.“
+ * - Hamburger Sparkasse: Die Aussage stammt aus ihrer E-Mail vom 21.09.2026 (vergleichKorrekturenDaten.ts, GIRO_QUELLEN, Startseite als Platzhalter-Adresse).
+ *   Dieselbe E-Mail: „In der Regel gibt es einen kleinen Überziehungspuffer, den wir jedoch mit einer Überziehungssperre vermeiden können.“ Darum nicht
+ *   „Du musst nichts einstellen“, sondern der Satz der Bank-Seite, und als Quelle die schriftliche Antwort ohne Adresse.
+ */
+const ZINS_AUSNAHME: Record<string, { quelle?: ZinsQuelle; satz?: string }> = {
+  N26: { quelle: { titel: QUELLE_TITEL.N26, url: "https://n26.com/de-de/tagesgeldkonto", stand: "05.12.2026" } },
+  "Hamburger Sparkasse": {
+    quelle: { titel: "Hamburger Sparkasse, schriftliche Antwort an uns", stand: "21.09.2026" },
+    satz: "Dein Guthaben auf dem Girokonto wird nicht verzinst. Einen kleinen Überziehungspuffer gibt es laut Bank in der Regel: Verlange bei der Eröffnung eine Überziehungssperre.",
+  },
+};
+
+/** Start-, Kontakt- und Chat-Seiten tragen keine Zinsaussage (Prüfung 10 M2: N26-Kontaktseite, Haspa-Startseite). */
+export const istStartOderKontaktseite = (url: string) => {
+  const pfad = new URL(url).pathname.replace(/\/+$/, "");
+  return pfad === "" || /^\/[a-z]{2}(-[a-z]{2})?$/i.test(pfad) || /\/home\.html$|\/index\.html$/i.test(pfad) || /kontakt|contact|chat/i.test(pfad);
+};
+
+/** Je Bank der Satz aus `zinsHinweis` (was du tust, damit keine Zinsen laufen) und die Quelle, die ihn trägt, mit dem Tag, an dem wir sie gelesen haben. */
 export const zinsenAbschaltenJeBank = (): ZinsZeile[] =>
   BANKEN_ZINSEN.flatMap((bank) => {
     const a = girokontoAnzeige.find((x) => x.name === bank && x.werte.zinsfreiAbStart === "gut" && zinsHinweis("girokonto", x));
     const q = a?.quellen?.zinsfreiAbStart;
     if (!a || !q?.url) return [];
-    return [{ bank, satz: zinsHinweis("girokonto", a)!, url: q.url, stand: q.stand ?? "", domain: new URL(q.url).hostname.replace(/^www\./, "") }];
+    const aus = ZINS_AUSNAHME[bank];
+    const quelle = aus?.quelle ?? { titel: QUELLE_TITEL[bank] ?? bank, url: q.url, stand: q.stand ?? "" };
+    return [{ bank, satz: aus?.satz ?? zinsHinweis("girokonto", a)!, quelle }];
   });
 
 export const ZINSEN_ABSCHALTEN_FRAGE = "Wie kann ich bei meinem Girokonto die Zinsen abschalten?";

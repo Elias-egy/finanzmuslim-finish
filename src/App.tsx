@@ -71,9 +71,8 @@ const HalalEtf = lazy(() => import("./pages/blog/HalalEtf.tsx"));
 const IslamischeBankDeutschland = lazy(() => import("./pages/blog/IslamischeBankDeutschland.tsx"));
 const HalalInvestieren = lazy(() => import("./pages/blog/HalalInvestieren.tsx"));
 const TradeRepublicHalal = lazy(() => import("./pages/blog/TradeRepublicHalal.tsx"));
-const ScalableVsTradeRepublic = lazy(() => import("./pages/blog/ScalableVsTradeRepublic.tsx"));
-// SEO103-8 (Elias SEO102-17, 03.12.2026): fünf Beiträge nach den drei Mustern, vier davon neu.
-const SBrokerVsTradeRepublic = lazy(() => import("./pages/blog/SBrokerVsTradeRepublic.tsx"));
+// SEO106 B7 (Prüfung 10 M3): /blog/scalable-capital-vs-trade-republic und /blog/s-broker-vs-trade-republic sind zurückgestellt (nie live, Plan v3 B6
+// nicht gebaut). Dateien und Tests bleiben; Wiedereinhängen siehe src/data/zurueckgestellt.ts.
 // SEO106 B4a: Bank-Seite und KT-Bank-Seite (Plan v3 B2, B5); die Alternativen-Seiten Revolut, N26, Sparkasse, KT Bank waren nie live und sind weggefallen.
 const KtBankHalal = lazy(() => import("./pages/blog/KtBankHalal.tsx"));
 const TradeRepublicDepotuebertrag = lazy(() => import("./pages/blog/TradeRepublicDepotuebertrag.tsx"));
@@ -206,8 +205,6 @@ const App = () => (
             <Route path="/blog/trade-republic-alternative" element={<AlteAdresse />} />
             <Route path="/blog/halal-investieren" element={<HalalInvestieren />} />
             <Route path="/blog/trade-republic-halal" element={<TradeRepublicHalal />} />
-            <Route path="/blog/scalable-capital-vs-trade-republic" element={<ScalableVsTradeRepublic />} />
-            <Route path="/blog/s-broker-vs-trade-republic" element={<SBrokerVsTradeRepublic />} />
             {/* SEO99: neuer Blog-Aufbau, beide noindex und nicht in der Sitemap (routen.ts, nichtIndexiert). */}
             <Route path="/blog/trade-republic-depotuebertrag" element={<TradeRepublicDepotuebertrag />} />
             <Route path="/blog/baustein-probe" element={<BausteinProbe />} />

@@ -1,6 +1,5 @@
 Bank
 So bleibt dein Girokonto ohne Zinsen
-Laut Bank
 Legt deine Bank ein Tagesgeld nur mit an, zahl dort nichts ein.
 Einfacher ist eine Debitkarte mit Visa oder Mastercard, die sofort vom Konto abbucht.
 Brauchst du ein Konto für dein Gewerbe, schau unter Geschäftskonten im Vergleich.
@@ -18,3 +17,7 @@ Girokonto ohne Zinsen: Zinsen abschalten je Bank
 Dezember 2026
 Ein Tagesgeld, das die Bank nur mit eröffnet, bekommt kein Geld von dir.
 Selbsttest starten
+Quellen zur Tabelle je Bank weiter oben: …
+…
+.
+… , …;

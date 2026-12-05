@@ -26,7 +26,7 @@ export const navGroups: NavGroup[] = [
           { label: "Halal-Anlagen", to: "/halal-anlagen" },
           { label: "Beste Halal ETFs", to: "/blog/halal-etf" },
           { label: "Trade Republic halal", to: "/blog/trade-republic-halal" },
-          { label: "Scalable Capital vs Trade Republic", to: "/blog/scalable-capital-vs-trade-republic" },
+          // SEO106 B7: „Scalable Capital vs Trade Republic“ zurückgestellt (src/data/zurueckgestellt.ts).
           { label: "Sind Aktien halal?", to: "/blog/sind-aktien-haram" },
           { label: "Sukuk", to: "/blog/sukuk" },
           { label: "Halal Gold kaufen", to: "/blog/halal-gold-kaufen" },

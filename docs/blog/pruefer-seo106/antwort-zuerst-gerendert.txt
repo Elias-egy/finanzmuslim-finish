@@ -1,8 +1,8 @@
-Platz 1: S Broker. Guthaben ohne Zinsen, 11 von 12 Halal-ETFs, 0,95 € je Order, laut Anbieter.
-Platz 1: Norisbank. Girokonto ohne Zinsen und Dispo, 0 € Kontoführung, laut Anbieter.
-Platz 1: Accountable. Geschäftskonto ohne Zinsen und Dispo, 0 € Kontoführung, laut Anbieter.
-Platz 1: S Broker. Gold-ETC der Royal Mint, 0,95 € je Order, keine Zinsen, laut Anbieter.
-Platz 1: S Broker. ETF-Sparplan 0 €, 11 von 12 Halal-ETFs, Guthaben ohne Zinsen, laut Anbieter.
+Platz 1: S Broker. Guthaben ohne Zinsen, 11 von 12 Halal-ETFs und Fonds, 0,95 € je Order, laut Anbieter.
+Platz 1: Norisbank. Girokonto ohne Zinsen, kein Dispo ab Start, 0 € Kontoführung, laut Anbieter.
+Platz 1: Accountable. Geschäftskonto ohne Zinsen, kein Dispo ab Start, 0 € Kontoführung, laut Anbieter.
+Platz 1: S Broker. Gold-ETC der Royal Mint, 0,95 € je Order, Guthaben ohne Zinsen, laut Anbieter.
+Platz 1: S Broker. ETF-Sparplan 0 €, 11 von 12 Halal-ETFs und Fonds, Guthaben ohne Zinsen, laut Anbieter.
 Welches Depot ist halal in Deutschland?
 Ob dein Depot halal ist, hängt unter anderem davon ab, was du kaufst, ob dein Guthaben Zinsen bringt und ob du einen Kredit des Brokers nutzt. 39 der 70 Depots kannst du laut Anbieter ohne Zinsen nutzen, vorn liegt S Broker.
 Bei welchem Depot bekomme ich die meisten Halal-ETFs?
@@ -20,17 +20,17 @@ Die Gold-ETCs in diesem Vergleich haben ein Shariah-Zertifikat, hinter ihnen lie
 Welcher Broker ist für Muslime am besten für einen ETF-Sparplan?
 In unserem ETF-Sparplan-Vergleich liegt S Broker vorn: Der ETF-Sparplan kostet 0 €, und du kaufst dort 11 der 12 Halal-ETFs und Fonds. Dein Guthaben bleibt laut Anbieter ohne Zinsen.
 Welche App ist für Muslime am besten, um in ETFs zu investieren?
-Unter den 20 Sparplan-Depots hat N26 die beste Bewertung im App Store, 4,8 von 5, bei Google Play 4,3 von 5, und dein Guthaben bleibt dort laut Anbieter ohne Zinsen.
+Unter den ersten 5 unseres ETF-Sparplan-Vergleichs hat Trading 212 die beste Bewertung im App Store, 4,6 von 5, bei Google Play 4,5 von 5, und dein Guthaben bleibt dort laut Anbieter ohne Zinsen.
 Welches Geschäftskonto ist für Muslime geeignet?
 In unserem Vergleich liegt Accountable vorn: ein Geschäftskonto ohne Zinsen aufs Guthaben und ohne Dispo ab Start, laut Anbieter. Die Kontoführung kostet 0 € im Monat.
 Wie kann ich bei meinem Girokonto die Zinsen abschalten?
 51 der 57 Konten in unserem Vergleich kannst du laut Anbieter ohne Zinsen nutzen. Oft laufen Zinsen nur auf einem eigenen Tagesgeld- oder Extra-Konto: Das eröffnest du nicht oder lässt es leer.
-Bank | So bleibt dein Girokonto ohne Zinsen | Laut Bank
-ING | Zinsen gibt es nur auf dem Extra-Konto, einem eigenen Konto. Zahle dort nichts ein. | ing.de, 20.09.2026
-DKB | Dein Guthaben auf dem Girokonto hat 0 % Zinsen. Du musst nichts einstellen. | dok.dkb.de, 20.09.2026
-N26 | Zinsen gibt es nur auf dem Tagesgeldkonto, das du in der App eigens eröffnen müsstest. Eröffne es nicht. | support.n26.com, 26.09.2026
-Hamburger Sparkasse | Dein Guthaben auf dem Girokonto wird nicht verzinst. Du musst nichts einstellen. | haspa.de, 21.09.2026
-Commerzbank | Dein Guthaben auf dem Girokonto hat 0 % Zinsen. Du musst nichts einstellen. | commerzbank.de, 20.09.2026
-Revolut | Auf dein Guthaben im Hauptkonto zahlt Revolut keine Zinsen. Zinsen gibt es nur im Tagesgeldkonto: Zahle dort nichts ein. | revolut.com, 23.09.2026
-Trade Republic | Trade Republic zahlt Zinsen auf dein Cash erst, wenn du die Zinsfunktion in der App einschaltest. Lass sie aus. | traderepublic.com, 23.09.2026
-Norisbank | Zinsen gibt es nur auf dem Top-Zinskonto, einem eigenen Konto. Zahle dort nichts ein. | norisbank.de, 05.11.2026
+Bank | So bleibt dein Girokonto ohne Zinsen
+ING | Zinsen gibt es nur auf dem Extra-Konto, einem eigenen Konto. Zahle dort nichts ein.
+DKB | Dein Guthaben auf dem Girokonto hat 0 % Zinsen. Du musst nichts einstellen.
+N26 | Zinsen gibt es nur auf dem Tagesgeldkonto, das du in der App eigens eröffnen müsstest. Eröffne es nicht.
+Hamburger Sparkasse | Dein Guthaben auf dem Girokonto wird nicht verzinst. Einen kleinen Überziehungspuffer gibt es laut Bank in der Regel: Verlange bei der Eröffnung eine Überziehungssperre.
+Commerzbank | Dein Guthaben auf dem Girokonto hat 0 % Zinsen. Du musst nichts einstellen.
+Revolut | Auf dein Guthaben im Hauptkonto zahlt Revolut keine Zinsen. Zinsen gibt es nur im Tagesgeldkonto: Zahle dort nichts ein.
+Trade Republic | Trade Republic zahlt Zinsen auf dein Cash erst, wenn du die Zinsfunktion in der App einschaltest. Lass sie aus.
+Norisbank | Zinsen gibt es nur auf dem Top-Zinskonto, einem eigenen Konto. Zahle dort nichts ein.

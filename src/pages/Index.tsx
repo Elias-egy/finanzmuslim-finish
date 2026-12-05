@@ -87,7 +87,7 @@ const BESTE_BEITRAEGE = [
   "islamische-bank-deutschland",
   "trade-republic-halal",
   "halal-etfs",
-  "scalable-capital-vs-trade-republic",
+  // SEO106 B7: „scalable-capital-vs-trade-republic“ zurückgestellt (src/data/zurueckgestellt.ts).
   "girokonto-ohne-zinsen",
   "halal-gold-kaufen",
   "sind-aktien-halal",

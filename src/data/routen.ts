@@ -99,11 +99,10 @@ export const festeRouten: Route[] = [
 
   { pfad: "/blog", quelle: ["src/pages/Blog.tsx", "src/data/wissenBeitraege.ts"], changefreq: "weekly", prioritaet: "0.8" },
   { pfad: "/blog/halal-etf", quelle: ["src/pages/blog/HalalEtf.tsx", "src/data/halalEtfListe.ts"], changefreq: "monthly", prioritaet: "0.8" },
-  { pfad: "/blog/scalable-capital-vs-trade-republic", quelle: ["src/pages/blog/ScalableVsTradeRepublic.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // SEO106 B7 (Prüfung 10 M3): /blog/scalable-capital-vs-trade-republic und /blog/s-broker-vs-trade-republic zurückgestellt, nie live (src/data/zurueckgestellt.ts).
   // SEO106 B4a: Bank-Seite (Plan v3 B2) und KT-Bank-Seite (B5); /blog/bestes-bankkonto-fuer-muslime und die vier Alternativen-Seiten waren nie live und sind ohne Rest weg.
   { pfad: "/blog/islamische-bank-deutschland", quelle: ["src/pages/blog/IslamischeBankDeutschland.tsx", "src/pages/blog/bankDaten.ts", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/kt-bank-halal", quelle: ["src/pages/blog/KtBankHalal.tsx", "src/pages/blog/bankDaten.ts", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
-  { pfad: "/blog/s-broker-vs-trade-republic", quelle: ["src/pages/blog/SBrokerVsTradeRepublic.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO103 Nacht: erste Muster der Arten „Kompletter Guide“ (D7) und „Erfahrung“ (C5), ENDSYSTEM 2.5 und 2.4. Noch nicht live.
   { pfad: "/blog/halal-investieren", quelle: ["src/pages/blog/HalalInvestieren.tsx", "src/data/depotRatgeber.ts", "src/data/halalEtfListe.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/trade-republic-halal", quelle: ["src/pages/blog/TradeRepublicHalal.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },

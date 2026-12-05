@@ -7,6 +7,7 @@ import { TITEL as TITEL_BANK } from "@/pages/blog/IslamischeBankDeutschland";
 import { H1_TITEL as TITEL_SCALABLE } from "@/pages/blog/ScalableVsTradeRepublic";
 import { H1_TITEL as TITEL_S_BROKER } from "@/pages/blog/SBrokerVsTradeRepublic";
 import { TITEL as TITEL_KT } from "@/pages/blog/KtBankHalal";
+import { BEITRAEGE_ZURUECK, ZURUECKGESTELLT } from "./zurueckgestellt";
 
 /* SEO43: /wissen wird /blog. Das Register, die Sitemap und die Weiterleitungen müssen dieselben Adressen tragen,
    und das Datum auf der Übersicht ist das Datum, das die Seite selbst zeigt. */
@@ -66,7 +67,8 @@ describe("Blog-Register", () => {
 
   // M8 (Runde 4 Nacharbeit): die Übersicht trägt die neuen Titel und Beschreibungen der drei Muster
   it("die drei Muster der Runde 4 tragen in der Übersicht die neuen Titel: sieben Halal ETFs, S Broker statt Sukuk, Bankkonto statt Girokonto ohne KT Bank", () => {
-    const b = (slug: string) => wissenBeitraege.find((x) => x.slug === slug)!;
+    // SEO106 B7: die zwei zurückgestellten Versus-Seiten stehen in BEITRAEGE_ZURUECK, ihre Namen werden dort weiter geprüft.
+    const b = (slug: string) => [...wissenBeitraege, ...BEITRAEGE_ZURUECK].find((x) => x.slug === slug)!;
     expect(b("halal-etfs").desc).toMatch(/sieben Halal ETFs/);
     expect(b("halal-etfs").desc).not.toMatch(/\bacht\b/);
     expect(b("scalable-capital-vs-trade-republic").name).toBe("Scalable Capital vs Trade Republic vs S Broker: Welches Depot ist das beste für Muslime in 2026?");
@@ -78,11 +80,29 @@ describe("Blog-Register", () => {
 
   // SEO103 Nacht Schritt 2 (titel-korrektur.tsv): der Name in der Übersicht ist die H1 des Beitrags; die Zahl N steht in der H1 aus den Daten, hier gegengeprüft.
   it("der Name der sechs Beiträge in der Übersicht ist wortgleich die H1 der Seite", () => {
-    const name = (slug: string) => wissenBeitraege.find((x) => x.slug === slug)!.name;
+    const name = (slug: string) => [...wissenBeitraege, ...BEITRAEGE_ZURUECK].find((x) => x.slug === slug)!.name;
     expect(name("halal-etfs")).toBe(TITEL_HALAL_ETF);
     expect(name("islamische-bank-deutschland")).toBe(TITEL_BANK);
     expect(name("scalable-capital-vs-trade-republic")).toBe(TITEL_SCALABLE);
     expect(name("s-broker-vs-trade-republic")).toBe(TITEL_S_BROKER);
     expect(name("kt-bank-halal")).toBe(TITEL_KT);
+  });
+
+  // SEO106 B7 (Prüfung 10 M3): zurückgestellte Seiten stehen in keinem Register, keiner Route, keiner Sitemap, keinem Feed und nicht in llms.txt.
+  it("zurückgestellte Seiten werden nicht veröffentlicht", () => {
+    const app = readFileSync("src/App.tsx", "utf8");
+    const oeffentlich = ["public/sitemap.xml", "public/llms.txt", "public/rss.xml"].map((d) => readFileSync(d, "utf8"));
+    const menueUndStart = ["src/components/site/navData.ts", "src/pages/Index.tsx"].map((d) => readFileSync(d, "utf8"));
+    for (const pfad of ZURUECKGESTELLT) {
+      expect(pfade, pfad).not.toContain(pfad);
+      expect(wissenBeitraege.map(beitragPfad), pfad).not.toContain(pfad);
+      expect(app, pfad).not.toContain(`path="${pfad}"`);
+      for (const d of oeffentlich) expect(d, pfad).not.toContain(pfad);
+      // In Menü und Startseite als Eintrag in geraden Anführungszeichen (Kommentare mit „…“ zählen nicht).
+      for (const d of menueUndStart) {
+        expect(d, pfad).not.toContain(`"${pfad}"`);
+        expect(d, pfad).not.toContain(`"${pfad.replace("/blog/", "")}"`);
+      }
+    }
   });
 });
