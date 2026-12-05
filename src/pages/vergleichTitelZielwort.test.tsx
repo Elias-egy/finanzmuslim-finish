@@ -26,7 +26,7 @@ const SEITEN = [
   // Krypto und Screening-Apps: der Plan nannte „halal krypto“ und „zoya“; zurückgenommen (Hauptsitzung SEO106, Frage an Elias), siehe ohne.
   { pfad: "/vergleich/krypto", Seite: VergleichKrypto, zielwort: "krypto börsen vergleich", ohne: "halal" },
   { pfad: "/vergleich/edelmetalle", Seite: VergleichEdelmetalle, zielwort: "halal gold kaufen" },
-  { pfad: "/vergleich/steuersoftware", Seite: VergleichSteuersoftware, zielwort: "vergleich steuerprogramme" },
+  { pfad: "/vergleich/steuersoftware", Seite: VergleichSteuersoftware, zielwort: "steuersoftware vergleich", enthaelt: "steuersoftware vergleich 2026" },
   { pfad: "/vergleich/screening-apps", Seite: VergleichScreener, zielwort: "halal aktien prüfen", ohne: "zoya" },
   { pfad: "/vergleich/etf-sparplan", Seite: VergleichEtfSparplan, zielwort: "etf sparplan vergleich" },
 ];
@@ -78,7 +78,7 @@ describe("Vergleiche: Title, H1 und Meta beginnen mit dem Zielwort (SEO106)", ()
     });
   }
 
-  it("Österreich: Title unter 60 und Meta höchstens 160 Zeichen, die Meta zählt die Länderliste", () => {
+  it("Österreich: Title unter 60 und Meta 150 bis 160 Zeichen, die Meta zählt die Länderliste", () => {
     for (const { pfad, Seite } of [
       { pfad: "/vergleich/krypto", Seite: VergleichKrypto },
       { pfad: "/vergleich/edelmetalle", Seite: VergleichEdelmetalle },
@@ -89,6 +89,7 @@ describe("Vergleiche: Title, H1 und Meta beginnen mit dem Zielwort (SEO106)", ()
       expect(document.title.length, document.title).toBeLessThan(60);
       expect(document.title.endsWith("(Österreich)"), document.title).toBe(true);
       const m = meta();
+      expect(m.length, m).toBeGreaterThanOrEqual(150);
       expect(m.length, m).toBeLessThanOrEqual(160);
       expect(m, m).toContain(`${liste.anbieter.length} `);
       expect(m).not.toMatch(/[–—]/);

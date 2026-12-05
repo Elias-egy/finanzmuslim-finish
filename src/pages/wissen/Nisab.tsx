@@ -2,6 +2,7 @@ import Seo, { beitragJsonLd } from "@/components/Seo";
 import BeitragSeite, { type BeitragAbschnitt, type BeitragFrage } from "@/components/BeitragSeite";
 import { IlluGold, IlluNisab } from "@/components/illu";
 import nisabDaten from "@/data/nisab.json";
+import { nisabEuro } from "@/lib/nisab";
 import {
   B,
   Begriff,
@@ -67,12 +68,12 @@ const abschnitte: BeitragAbschnitt[] = [
           zahlen={[
             {
               label: "Nach Silber",
-              wert: eur(nisabDaten.nisabSilberEuro),
+              wert: eur(nisabEuro("silber")),
               unter: `${nisabDaten.nisabSilberGramm} Gramm Silber. Die niedrigere Grenze, wer sie wählt, ist früher zakatpflichtig.`,
             },
             {
               label: "Nach Gold",
-              wert: eur(nisabDaten.nisabGoldEuro),
+              wert: eur(nisabEuro("gold")),
               unter: `${nisabDaten.nisabGoldGramm} Gramm Gold. Die höhere Grenze, wer sie wählt, zahlt erst deutlich später.`,
             },
           ]}
@@ -200,7 +201,7 @@ const abschnitte: BeitragAbschnitt[] = [
         </p>
         <p>
           Bei langfristig gehaltenen Aktien und ETFs wird nicht der volle Wert angesetzt, sondern nach
-          verbreiteter Auffassung rund 30 Prozent davon. Der <L to="/zakat-rechner">Zakat Rechner</L> nimmt
+          verbreiteter Auffassung ein Viertel davon. Der <L to="/zakat-rechner">Zakat Rechner</L> nimmt
           dir diese Rechnung ab und zeigt dir gleich, ob du über der Grenze liegst.
         </p>
       </>
@@ -237,7 +238,7 @@ const faq: BeitragFrage[] = [
   {
     frage: "Wie hoch ist der Nisab?",
     antwort:
-      "Der Nisab entspricht 85 Gramm Gold oder 595 Gramm Silber. In Euro ist er keine feste Größe, weil er am Tagespreis hängt. Die aktuellen Werte für beide Maßstäbe stehen oben in diesem Beitrag und im Zakat-Rechner.",
+      "Der Nisab entspricht 85 Gramm Gold oder 595 Gramm Silber. In Euro ist er keine feste Größe, weil er am Tagespreis hängt. Die aktuellen Werte für beide Maßstäbe stehen oben in diesem Beitrag und im Zakat Rechner.",
   },
   {
     frage: "Silber oder Gold, welcher Nisab gilt?",
@@ -301,7 +302,7 @@ const Nisab = () => (
       kurzGesagt={[
         "Der Nisab ist die Untergrenze, ab der Zakat fällig wird.",
         "Er ist in Gewicht festgelegt: 85 Gramm Gold oder 595 Gramm Silber.",
-        `Nach Silber sind das heute rund ${eur(nisabDaten.nisabSilberEuro)}, nach Gold rund ${eur(nisabDaten.nisabGoldEuro)}.`,
+        `Nach Silber sind das heute rund ${eur(nisabEuro("silber"))}, nach Gold rund ${eur(nisabEuro("gold"))}.`,
         "Drei Rechtsschulen nehmen Gold, eine nimmt Silber. Beides ist vertretbar, nur nicht jedes Jahr im Wechsel.",
         "Zweite Bedingung: das Vermögen muss ein volles Mondjahr über der Grenze bleiben.",
         "Stichtag im islamischen Kalender notieren, sonst wandert er jedes Jahr um elf Tage.",

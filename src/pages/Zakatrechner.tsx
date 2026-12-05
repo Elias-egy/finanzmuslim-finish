@@ -4,6 +4,7 @@ import RechnerSeite from "@/components/RechnerSeite";
 import Aufruf from "@/components/Aufruf";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import nisabDaten from "@/data/nisab.json";
+import { nisabEuro } from "@/lib/nisab";
 
 const eur = (n: number) =>
   n.toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -69,10 +70,10 @@ const NisabWerte = () => (
     </p>
     <ul className="mt-3 space-y-1 text-[15px] leading-[24px] text-foreground">
       <li>
-        Wert für {nisabDaten.nisabGoldGramm} Gramm Gold: <strong>{eur(nisabDaten.nisabGoldEuro)}</strong>
+        Wert für {nisabDaten.nisabGoldGramm} Gramm Gold: <strong>{eur(nisabEuro("gold"))}</strong>
       </li>
       <li>
-        Wert für {nisabDaten.nisabSilberGramm} Gramm Silber: <strong>{eur(nisabDaten.nisabSilberEuro)}</strong>
+        Wert für {nisabDaten.nisabSilberGramm} Gramm Silber: <strong>{eur(nisabEuro("silber"))}</strong>
       </li>
     </ul>
     <p className="mt-3 text-[15px] leading-[24px] text-muted-foreground">
@@ -81,7 +82,8 @@ const NisabWerte = () => (
     </p>
     <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
       Verglichen wird die Grenze mit deinem zakatpflichtigen Vermögen, nicht mit deinem Konto allein. Hast du den Nisab
-      erreicht und bleibt dein Vermögen ein volles Mondjahr darüber, zahlst du 2,5 Prozent davon als Zakat. Liegst du
+      erreicht und bleibt dein zakatpflichtiges Vermögen ein volles Mondjahr darüber, zahlst du 2,5 Prozent davon als
+      Zakat. Liegst du
       darunter, zahlst du keine Zakat.
     </p>
     <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
@@ -156,9 +158,12 @@ const UnterDemRechner = () => (
         hältst. Mehr dazu steht in{" "}
         <TextLink to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto</TextLink>.
       </p>
+      {/* SEO106 Prüfung Fund 1: Hinführung in Elias' freigegebenem Aufruf-Wortlaut (Regelbuch seo-und-blog, Gilt:
+          „das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen“, SEO28, 02.11.). Der alte Satz
+          „Ob dein Geld im Depot ohne Zinsen liegt …“ war dem Sinn nach der gestrichene Aufruf (Nie: „Wo du ETFs ohne
+          Zinsen kaufst, zum Depotvergleich … komplett weg“). */}
       <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
-        Ob dein Geld im Depot ohne Zinsen liegt und welche Halal-ETFs du dort kaufen kannst, siehst du im
-        Depot-Vergleich.
+        Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im Depot-Vergleich.
       </p>
       <Aufruf to="/vergleich/depot" className="mt-4 block sm:inline-block">
         Zum Depot-Vergleich

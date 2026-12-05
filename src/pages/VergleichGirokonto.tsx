@@ -26,7 +26,7 @@ const AKTUALISIERT = UPDATE_TAG;
  * aus derselben Quelle wie die Kennzahl im Kopf und der Text.
  */
 const SEO_TITEL = "Halal Girokonto Vergleich 2026 | finanzmuslim";
-const SEO_TEXT = `Halal Girokonto Vergleich 2026 für Muslime: ${girokontoAnzeige.length} Konten geprüft, ${giroOhneZinsen} ohne Zinsen nutzbar, ${giroOhneDispo} ohne Dispo ab Start. Finde dein Konto mit Kosten in Euro im Blick.`;
+const SEO_TEXT = `Halal Girokonto Vergleich 2026 für Muslime: ${girokontoAnzeige.length} Konten geprüft, ${giroOhneZinsen} ohne Zinsen nutzbar, ${giroOhneDispo} ohne Dispo ab Start. Finde dein Konto und sieh die Kosten in Euro.`;
 
 /** „Besonders“ je Konto: nur, was Finanzfluss unter „Besondere Eigenschaften“ nennt (`girokontoBesondersDaten.ts`). */
 const BESONDERS: Record<string, string[]> = Object.fromEntries(

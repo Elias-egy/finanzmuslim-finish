@@ -69,7 +69,7 @@ export const GOLD_EINLEITUNG =
   "Prüfe zehn Wege, Gold zu kaufen, vom Barren beim Händler bis zum Sparplan. Zu jedem das Urteil, der Grund und ein Beispiel aus der Praxis.";
 
 export const GOLD_QUELLEN =
-  "Grundregel: Hadith von Ubada ibn as-Samit, Sahih Muslim 1587. Tausch, Zuteilung und Kartenzahlung: AAOIFI Shariah Standard No. 57, Gold and Its Trading Controls, Ziffern 3/1, 3/4 und 10/4, Gold-ETFs Ziffer 10/3. Beispielbeträge rechnen mit dem Goldpreis aus unserem Zakat-Rechner, den Stand nennt jedes Beispiel. Angaben zu INAIA, Royal Mint und WisdomTree: Seiten und Zertifikate der Anbieter, Stand 16.09.2026, verlinkt im Edelmetall-Vergleich.";
+  "Grundregel: Hadith von Ubada ibn as-Samit, Sahih Muslim 1587. Tausch, Zuteilung und Kartenzahlung: AAOIFI Shariah Standard No. 57, Gold and Its Trading Controls, Ziffern 3/1, 3/4 und 10/4, Gold-ETFs Ziffer 10/3. Beispielbeträge rechnen mit dem Goldpreis aus unserem Zakat Rechner, den Stand nennt jedes Beispiel. Angaben zu INAIA, Royal Mint und WisdomTree: Seiten und Zertifikate der Anbieter, Stand 16.09.2026, verlinkt im Edelmetall-Vergleich.";
 
 export const GOLD_RECHTSHINWEIS =
   "Diese Seite gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Sie ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechts-, Steuer- oder Anlageberatung. Bei allem, was gelb markiert ist, lege deinen konkreten Vertrag einem Gelehrten vor, dem du vertraust.";

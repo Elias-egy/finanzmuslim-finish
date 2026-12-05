@@ -26,7 +26,7 @@ const STAND = juengsterStand(depotAnzeige, "23.11.2026");
  */
 const SEO_TITEL = "Halal Depot Vergleich 2026 | finanzmuslim";
 const H1 = "Halal Depot Vergleich 2026";
-const SEO_TEXT = `Halal Depot Vergleich 2026 für Muslime: ${depotAnzeige.length} Depots geprüft, ${depotOhneZinsen} ohne Zinsen nutzbar. Finde dein Depot für Halal-ETFs, Sukuk und Gold, mit den Kosten in Euro.`;
+const SEO_TEXT = `Halal Depot Vergleich 2026 für Muslime: ${depotAnzeige.length} Depots geprüft, ${depotOhneZinsen} ohne Zinsen nutzbar. Finde dein Depot für Halal-ETFs und sieh vorher, was es dich in Euro kostet.`;
 
 const ReihenfolgeSatz = () => (
   <>

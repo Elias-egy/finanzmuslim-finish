@@ -172,7 +172,7 @@ describe("Anlage-Detailseite, Finanzfluss-Niveau (SEO92)", () => {
     expect(w.textContent).toContain("Aus 1.000 € wurden");
   });
 
-  it("Rechner-Links: Zakat-Rechner bei jeder Anlage, Bereinigungsrechner nur bei Aktien und Sukuk, je ein Satz", () => {
+  it("Rechner-Links: Zakat Rechner bei jeder Anlage, Bereinigungsrechner nur bei Aktien und Sukuk, je ein Satz", () => {
     const a = zeige(WORLD);
     expect(a.container.querySelector('a[href="/bereinigungsrechner"]')).not.toBeNull();
     expect(a.container.querySelector('a[href="/zakat-rechner"]')).not.toBeNull();

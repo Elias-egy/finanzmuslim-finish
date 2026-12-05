@@ -36,7 +36,7 @@ geprüft".
 ## Rechner
 
 - [Alle Rechner](/rechner): Übersicht der acht Rechner.
-- [Zakat-Rechner](/zakat-rechner): Zakat auf Geld und Depot, mit Nisab nach Gold
+- [Zakat Rechner](/zakat-rechner): Zakat auf Geld und Depot, mit Nisab nach Gold
   oder Silber, Formel und durchgerechnetem Beispiel.
 - [Renditerechner](/renditerechner): Modellrechnung mit Aktien, Sukuk, Gold und
   Silber, wahlweise mit der Fünfjahresrendite einer geprüften Anlage.

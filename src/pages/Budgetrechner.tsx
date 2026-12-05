@@ -27,7 +27,7 @@ const faq = [
   },
   {
     q: "Wo trage ich Zakat und Sadaqa ein?",
-    a: "Sadaqa und regelmäßige Unterstützung für die Familie kommen unter Mehr Angaben in das Feld Geben. Zakat gehört nicht in den Monat: Sie wird einmal im Jahr auf das Vermögen fällig, das ein Mondjahr lang über der Nisab-Grenze lag. Dafür gibt es den Zakat-Rechner.",
+    a: "Sadaqa und regelmäßige Unterstützung für die Familie kommen unter Mehr Angaben in das Feld Geben. Zakat gehört nicht in den Monat: Sie wird einmal im Jahr auf das Vermögen fällig, das ein Mondjahr lang über der Nisab-Grenze lag. Dafür gibt es den Zakat Rechner.",
   },
   {
     q: "Wie viel sparen die Deutschen im Schnitt?",

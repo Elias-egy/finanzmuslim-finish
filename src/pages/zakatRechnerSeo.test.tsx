@@ -100,11 +100,40 @@ describe("/zakat-rechner: Title, H1, Meta und Text (SEO106)", () => {
     const block = container.querySelector("#nisab-werte");
     expect(block).not.toBeNull();
     const eur = (n: number) => n.toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
-    expect(block!.textContent).toContain(`Wert für 85 Gramm Gold: ${eur(nisabDaten.nisabGoldEuro)}`);
-    expect(block!.textContent).toContain(`Wert für 595 Gramm Silber: ${eur(nisabDaten.nisabSilberEuro)}`);
+    const gold = eur(nisabDaten.goldPreisJeGramm * nisabDaten.nisabGoldGramm);
+    const silber = eur(nisabDaten.silberPreisJeGramm * nisabDaten.nisabSilberGramm);
+    expect(block!.textContent).toContain(`Wert für 85 Gramm Gold: ${gold}`);
+    expect(block!.textContent).toContain(`Wert für 595 Gramm Silber: ${silber}`);
     expect(block!.textContent).toContain(nisabDaten.stand);
     const rechnerFeld = container.querySelector("#geld")!;
     expect(rechnerFeld.compareDocumentPosition(block!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("Silber-Nisab: Kasten und Rechner zeigen auf derselben Seite denselben Eurobetrag (Prüfung SEO106 Fund 4, vorher 805 € gegen 806 €)", () => {
+    const { container } = zeige();
+    const block = container.querySelector("#nisab-werte")!;
+    const imKasten = block.textContent!.match(/Wert für 595 Gramm Silber: ([\d.]+\s€)/)?.[1];
+    // Der Rechner startet mit Silber; die eingeklappte Zeile zeigt „Grenze: … €“.
+    const imRechner = (container.textContent ?? "").match(/Grenze: ([\d.]+\s€)/)?.[1];
+    expect(imKasten).toBeDefined();
+    expect(imRechner).toBeDefined();
+    expect(imKasten).toBe(imRechner);
+  });
+
+  it("Depot-Anteil: Rechnerseite, Nisab-Beitrag und Zakat-Beitrag nennen dasselbe Viertel, keine 30 Prozent mehr (Elias CV39P-16, CV40P)", () => {
+    const ordner = join(process.cwd(), "src/pages");
+    for (const datei of ["Zakatrechner.tsx", "wissen/Nisab.tsx", "wissen/ZakatAufAktienEtfKrypto.tsx"]) {
+      const text = readFileSync(join(ordner, datei), "utf8");
+      expect(text, datei).not.toMatch(/30 Prozent|× 30 %/);
+      expect(text, datei).toMatch(/Viertel/);
+    }
+  });
+
+  it("Hinführung zum Depot-Vergleich in Elias' Wortlaut, der gestrichene Aufruf kommt nicht zurück", () => {
+    const { container } = zeige();
+    const text = container.textContent ?? "";
+    expect(text).toContain("Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen");
+    expect(text).not.toMatch(/ohne Zinsen liegt und welche Halal-ETFs/);
   });
 
   it("interne Links: Nisab-Beitrag, Zakat auf Aktien, Depot-Vergleich, je mit sprechendem Text", () => {

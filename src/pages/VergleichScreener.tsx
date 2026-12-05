@@ -100,7 +100,7 @@ const Reihenfolge = () => (
     <p className="mt-1 hidden text-[15px] leading-[24px] text-muted-foreground lg:block">
       Beides zählt je zur Hälfte. Nachvollziehbar heißt: Prüfgremium mit Namen, Zahlen hinter dem
       Urteil und Reinigungsbetrag. Zum Nutzen zählen die kostenlose Fassung, ETFs und Fonds, das
-      Verbinden des Depots und der Zakat-Rechner.
+      Verbinden des Depots und der Zakat Rechner.
     </p>
   </section>
 );

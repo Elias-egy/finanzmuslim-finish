@@ -345,8 +345,9 @@ const SchritteText = () => (
 
 /**
  * SEO93-04 (Elias 01.12.2026, „wie bei Finanzfluss“): H1 mit Jahr, darunter die Unterzeile mit dem Monat des Updates. Der Rahmen „Halal Gold
- * kaufen“ bleibt vorn (Vault data/seo/SEITENKARTE.tsv; „in gold investieren“ gehört /blog/halal-gold-kaufen, h4-chance-je-seite). Kein Doppelpunkt
- * mehr in H1 und Title (Regelbuch seo-und-blog, Nie: „Titel nie mit Doppelpunkt“).
+ * kaufen“ bleibt vorn (Vault data/seo/SEITENKARTE.tsv; „in gold investieren“ gehört /blog/halal-gold-kaufen, h4-chance-je-seite). Damals
+ * ohne Doppelpunkt in H1 und Title; seit 02.12. ist der Doppelpunkt wieder erlaubt (Elias SEO99-17: „Darf der Doppelpunkt wieder in die
+ * Titel? Na klar“, Regelbuch seo-und-blog, Nie Z. 144).
  * SEO106: Semrush schlägt „goldsparplan vergleich“ (260, KD 28) für Title und H1 vor. Nicht übernommen: Die Seite rankt Depots für Gold- und
  * Silber-ETCs; Goldsparpläne (Auvesta, SOLIT, INAIA) stehen nur als einer der drei Wege ohne Rangfolge und in der FAQ, nicht im Vergleich.
  * Title und H1 bleiben, die Meta ist auf 150 bis 160 Zeichen gekürzt („in Euro“ weg, vorher 166).

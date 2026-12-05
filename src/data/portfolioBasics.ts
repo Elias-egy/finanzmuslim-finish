@@ -85,7 +85,7 @@ export const BASICS: Basic[] = [
       { wert: "0,625 %", label: "Faustregel auf ETFs und Aktien im Depot" },
     ],
     schritte: [
-      `Liegt dein Vermögen über dem Nisab, also über dem Wert von ${NISAB.gramm} g Gold, ist Zakat fällig. Den Wert von heute, auch nach Silber, zeigt der Zakat-Rechner auf finanzmuslim.com.`,
+      `Liegt dein Vermögen über dem Nisab, also über dem Wert von ${NISAB.gramm} g Gold, ist Zakat fällig. Den Wert von heute, auch nach Silber, zeigt der Zakat Rechner auf finanzmuslim.com.`,
       "Beispiel: Depot 10.000 € heute, davon 25 % als Grundlage, davon 2,5 %: 62,50 € Zakat für dieses Jahr.",
     ],
     hinweis: "Die 25-Prozent-Regel ist eine Annäherung, kein Konsens. Im Zweifel fragst du eine islamische Stelle, der du vertraust.",

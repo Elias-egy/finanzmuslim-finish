@@ -74,7 +74,7 @@ export const SCREENER_ZEILEN: VergleichsZeile[] = [
   },
   { key: "preis", label: "Preis", art: "text", gruppe: "kosten" },
   { key: "depot", label: "Depot verbinden", art: "janein", gruppe: "kosten" },
-  { key: "zakat", label: "Zakat-Rechner", art: "janein", gruppe: "kosten" },
+  { key: "zakat", label: "Zakat Rechner", art: "janein", gruppe: "kosten" },
   { key: "sprache", label: "Sprache", art: "text", gruppe: "kosten" },
 ];
 
@@ -135,7 +135,7 @@ export const screenerVergleich: RohAnbieter[] = [
         hinweis:
           "Für Leser kostenlos. Das Haus verkauft daneben Lizenzen an Firmen (White Label, API, Widget).",
       },
-      zakat: { url: "https://finispia.com/", stand: "27.09.2026", hinweis: "Den Zakat-Rechner gibt es nur als Baustein für fremde Websites: „Integrate our advanced Zakat calculator tool on your website to help your customers and improve traffic on your website.“ Im Text der App kommt „Zakat“ nicht vor. Am 27.09.2026 korrigiert, vorher ja." },
+      zakat: { url: "https://finispia.com/", stand: "27.09.2026", hinweis: "Den Zakat Rechner gibt es nur als Baustein für fremde Websites: „Integrate our advanced Zakat calculator tool on your website to help your customers and improve traffic on your website.“ Im Text der App kommt „Zakat“ nicht vor. Am 27.09.2026 korrigiert, vorher ja." },
       sprache: { url: "https://finispia.com/", stand, hinweis: "Die Seite und das Screening gibt es nur auf Englisch." },
     },
   },

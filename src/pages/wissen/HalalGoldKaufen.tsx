@@ -5,6 +5,7 @@ import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 import Seo from "@/components/Seo";
 import eliasPortrait from "@/assets/elias-autor.webp";
 import { kursFuerIsin, kursStand } from "@/lib/kurse";
+import { nisabEuro } from "@/lib/nisab";
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { kaufbarBei } from "@/data/halalEtfListe";
 import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
@@ -951,7 +952,7 @@ const HalalGoldKaufen = () => {
                     </p>
                     <p>
                       Zakat wird fällig, sobald du über dem Nisab liegst und das Gold ein Mondjahr besitzt. Der Nisab liegt bei 85 Gramm Gold oder
-                      595 Gramm Silber, heute rund {euro(nisab.nisabGoldEuro)} oder {euro(nisab.nisabSilberEuro)}. Drei der vier großen
+                      595 Gramm Silber, heute rund {euro(nisabEuro("gold"))} oder {euro(nisabEuro("silber"))}. Drei der vier großen
                       Rechtsschulen nehmen Gold, eine nimmt Silber; mehr dazu in <TL to="/blog/nisab">Nisab</TL>. Der Satz beträgt 2,5 Prozent auf
                       den Wert, nicht auf den Gewinn. Umstritten ist der Schmuck, den eine Frau regelmäßig trägt. Wer sichergehen will, rechnet ihn
                       mit.

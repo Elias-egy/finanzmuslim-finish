@@ -30,14 +30,14 @@ const PARTNER_NAMEN = (() => {
 const NUR_WINDOWS = steuerAnzeige.filter((a) => a.werte.plattform === "nur Windows").length;
 
 /**
- * SEO106 (Beitragsplan Gruppe 1; Semrush On Page Checker 05.12.2026: „vergleich steuerprogramme“ in Title und H1): Title und H1 beginnen
- * wortgleich mit dem gemessenen Wort „vergleich steuerprogramme“ (140 Suchen). „Steuersoftware Vergleich“ klingt geläufiger, hat in den Quellen
- * aber keine gemessene Zahl (Kopfblatt SEO: Schreibweise des gemessenen Hauptworts). Der Doppelpunkt im Title ist erlaubt (Elias SEO99-17, 02.12.).
- * Vorher: Title „Steuersoftware Vergleich 2026: Preise und Leistungen“, H1 „Steuersoftware im Vergleich“.
+ * SEO106: Title und H1 beginnen wortgleich mit der Adresse /vergleich/steuersoftware (Regelbuch seo-und-blog, Nie: „Titel und Link nie mit
+ * abweichendem Namen „Großer Fehler.““, SEO69, 07.11.). Der Zwischenstand „Vergleich Steuerprogramme 2026“ brach diese Regel und las sich nicht
+ * als deutscher Ausdruck (Prüfung SEO106 Fund 3). Das gemessene Wort „steuerprogramme“ (Semrush „vergleich steuerprogramme“, 140 Suchen) steht in
+ * der Meta und einmal im sichtbaren Text (Schluss). Der Doppelpunkt im Title ist erlaubt (Elias SEO99-17, 02.12.).
  */
-const SEO_TITEL = "Vergleich Steuerprogramme 2026: Preise und Leistungen";
-const H1 = "Vergleich Steuerprogramme 2026";
-const SEO_TEXT = `Vergleich Steuerprogramme 2026: ${zahlwort(ANZAHL, true)} Programme von ELSTER bis WISO. Sieh Preis, Zahlung erst bei Abgabe und Kapitalerträge. ${zahlwort(KOSTENLOS, true)} davon kosten gar nichts.`;
+const SEO_TITEL = "Steuersoftware Vergleich 2026: Preise und Leistungen";
+const H1 = "Steuersoftware Vergleich 2026";
+const SEO_TEXT = `Steuersoftware Vergleich 2026: ${zahlwort(ANZAHL, true)} Steuerprogramme von ELSTER bis WISO. Finde das passende für deine Kapitalerträge und sieh den Preis. ${zahlwort(KOSTENLOS, true)} kosten nichts.`;
 
 const Reihenfolge = () => (
   <section className="mt-4 rounded-lg border border-border px-4 py-3 lg:mt-10 lg:px-6 lg:py-5">
@@ -223,7 +223,7 @@ const VergleichSteuersoftware = () => (
         faq={FAQ}
       />
     }
-    schluss="Diese Seite ist keine Steuerberatung. Wir vergleichen, was die Hersteller über ihre Programme angeben, und prüfen das auf ihren Seiten nach. Welche Anlagen du abgeben musst und wie du sie ausfüllst, klärt im Zweifel ein Steuerberater oder ein Lohnsteuerhilfeverein. Preise und Leistungen können sich ändern."
+    schluss="Diese Seite ist keine Steuerberatung. Wir vergleichen, was die Hersteller über ihre Steuerprogramme angeben, und prüfen das auf ihren Seiten nach. Welche Anlagen du abgeben musst und wie du sie ausfüllst, klärt im Zweifel ein Steuerberater oder ein Lohnsteuerhilfeverein. Preise und Leistungen können sich ändern."
   />
 );
 

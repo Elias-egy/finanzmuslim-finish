@@ -2506,7 +2506,7 @@ export const startPartner: StartPartner[] = [
       },
       {
         titel: "Depot und Zakat",
-        text: "Du kannst dein Depot verbinden, kostenlos ein Konto. Der Zakat-Rechner zeigt dir, was auf deine Investments fällig ist.",
+        text: "Du kannst dein Depot verbinden, kostenlos ein Konto. Der Zakat Rechner zeigt dir, was auf deine Investments fällig ist.",
       },
     ],
     checklisteTitel: ["2 Dinge, die die App", "nicht für dich macht"],

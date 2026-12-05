@@ -29,7 +29,7 @@ const faq = [
   },
   {
     q: "Fällt auf das Ersparte Zakat an?",
-    a: "Ja, wenn es ein Mondjahr lang über der Nisab-Grenze liegt, unabhängig davon, wofür du sparst. Auch das Geld für die Hajj ist zakatpflichtig, solange du es besitzt. Wie viel das ist, rechnet der Zakat-Rechner.",
+    a: "Ja, wenn es ein Mondjahr lang über der Nisab-Grenze liegt, unabhängig davon, wofür du sparst. Auch das Geld für die Hajj ist zakatpflichtig, solange du es besitzt. Wie viel das ist, rechnet der Zakat Rechner.",
   },
   {
     q: "Was, wenn ich das Ziel schneller erreichen will?",

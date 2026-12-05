@@ -155,7 +155,7 @@ const VergleichMethodik = () => (
           Nachvollziehbarkeit und Nutzen zählen je zur Hälfte. Nachvollziehbar heißt zu gleichen
           Teilen: Prüfgremium mit Namen, Zahlen hinter dem Urteil und Reinigungsbetrag. Beim Nutzen
           zählt zur Hälfte, ob die kostenlose Fassung zum Prüfen reicht, zur anderen Hälfte ETFs und
-          Fonds, das Verbinden des Depots und der Zakat-Rechner.
+          Fonds, das Verbinden des Depots und der Zakat Rechner.
         </p>
       </section>
 
