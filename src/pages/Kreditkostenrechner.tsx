@@ -132,7 +132,7 @@ const Kreditkostenrechner = () => (
                 Halal Kredit
               </Link>
               . Für alles, was kein Haus ist, ist der Rechner die Antwort:{" "}
-              <Link to="/blog/auto-kaufen-ohne-zinsen-halal" className="text-primary hover:underline">
+              <Link to="/blog/auto-kaufen-ohne-zinsen" className="text-primary hover:underline">
                 Auto kaufen ohne Zinsen halal
               </Link>
               .

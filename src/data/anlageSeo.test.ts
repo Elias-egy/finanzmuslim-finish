@@ -57,8 +57,14 @@ describe("Anlage-Detailseiten, SEO", () => {
     const silber = halalAnlagen.find((x) => x.slug === "wisdomtree-physical-silver")!;
     const world = halalAnlagen.find((x) => x.slug === "ishares-msci-world-islamic")!;
     expect(seoTitel(silber)).toBe("WisdomTree Physical Silver halal? Kurs, Kosten, Nachweis");
-    expect(seoTitel(world)).toBe("iShares MSCI World Islamic ETF halal? Kurs und Nachweis");
-    expect(h1Text(world)).toBe("iShares MSCI World Islamic ETF mit Halal-Nachweis, Kosten und Kurs");
+    // B8 Paket 1: Suchname „iShares MSCI World Islamic UCITS ETF“ (umstellen.tsv Z. 20, 210 Suchen); längere Varianten über 59 Zeichen fallen weg.
+    expect(seoTitel(world)).toBe("iShares MSCI World Islamic UCITS ETF halal? Kurs, Kosten");
+    expect(h1Text(world)).toBe("iShares MSCI World Islamic UCITS ETF mit Halal-Nachweis, Kosten und Kurs");
+    // B9 Paket 1: Suchname „Invesco MSCI ACWI Islamic“ (umstellen.tsv Z. 20, 390 Suchen)
+    const acwi = halalAnlagen.find((x) => x.slug === "invesco-msci-acwi-islamic-m-series")!;
+    expect(seoTitel(acwi)).toBe("Invesco MSCI ACWI Islamic halal? Kurs, Kosten, Nachweis");
+    expect(h1Text(acwi).startsWith("Invesco MSCI ACWI Islamic ")).toBe(true);
+    for (const a of [world, acwi]) expect(seoTitel(a).length, a.slug).toBeLessThanOrEqual(59);
   });
 
   it("keine Gedankenstriche und kein eigenes Urteil im Antwortsatz", () => {

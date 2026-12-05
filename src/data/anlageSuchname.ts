@@ -7,11 +7,13 @@ import type { Anlage } from "@/data/halalAnlagen";
  * Begründung der Schreibweisen: Kommentar an `seoTitel` in anlageSeo.ts.
  */
 export const SUCHNAME: Record<string, string> = {
-  "ishares-msci-world-islamic": "iShares MSCI World Islamic ETF",
+  // B8 Paket 1 (S/umstellen.tsv Z. 20): der volle Produktname wird gesucht, „ishares msci world islamic ucits etf“ 210 (KD 16).
+  "ishares-msci-world-islamic": "iShares MSCI World Islamic UCITS ETF",
   "ishares-msci-usa-islamic": "iShares MSCI USA Islamic ETF",
   "ishares-usd-sukuk-ucits-etf": "iShares USD Sukuk ETF",
   "royal-mint-responsibly-sourced-physical-gold": "Royal Mint Physical Gold",
-  "invesco-msci-acwi-islamic-m-series": "Invesco MSCI ACWI Islamic ETF",
+  // B9 Paket 1 (S/umstellen.tsv Z. 20): „invesco msci acwi islamic“ 390.
+  "invesco-msci-acwi-islamic-m-series": "Invesco MSCI ACWI Islamic",
   "hanetf-saturna-al-kawthar-global-focused-equity": "HANetf Saturna Al-Kawthar ETF",
   "franklin-shariah-technology-fund-a-acc-usd": "Franklin Shariah Technology Fund",
   "hsbc-msci-emerging-markets-islamic-screened-capped": "HSBC MSCI Emerging Markets Islamic",

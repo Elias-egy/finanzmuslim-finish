@@ -11,7 +11,6 @@ import RevolutAlternative from "./RevolutAlternative";
 import SBrokerVsTradeRepublic from "./SBrokerVsTradeRepublic";
 import ScalableVsTradeRepublic from "./ScalableVsTradeRepublic";
 import SparkasseAlternative from "./SparkasseAlternative";
-import TradeRepublicAlternative from "./TradeRepublicAlternative";
 import TradeRepublicHalal from "./TradeRepublicHalal";
 import BestesBankkontoFuerMuslime from "./BestesBankkontoFuerMuslime";
 
@@ -23,7 +22,6 @@ import BestesBankkontoFuerMuslime from "./BestesBankkontoFuerMuslime";
 const SEITEN: [string, string, ComponentType][] = [
   ["/blog/s-broker-vs-trade-republic", "S Broker vs Trade Republic", SBrokerVsTradeRepublic],
   ["/blog/scalable-capital-vs-trade-republic", "Scalable vs Trade Republic", ScalableVsTradeRepublic],
-  ["/blog/trade-republic-alternative", "Trade Republic Alternative", TradeRepublicAlternative],
   ["/blog/trade-republic-halal", "Trade Republic halal", TradeRepublicHalal],
   ["/blog/halal-investieren", "Halal investieren", HalalInvestieren],
   ["/blog/halal-etf", "Halal ETF", HalalEtf],

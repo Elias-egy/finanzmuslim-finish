@@ -61,15 +61,19 @@ import {
  * (Google-Kasten nach der Tabelle, KartenTabelle, Null Prozent nur „über die Bank“, Girokonten-Kasten am Schluss, kürzere Absätze).
  */
 
-const PFAD = "/blog/auto-kaufen-ohne-zinsen-halal";
-const TITEL = "Auto kaufen ohne Zinsen halal? Der komplette Guide 2026";
+/* B7 Paket 1 (Top-Level-Plan v2, S/umstellen.tsv Z. 17): Umzug nach -halal zurückgenommen, die live Adresse bleibt. Hauptwort
+   „auto finanzieren ohne zinsen“ (1.000, KD 27) statt „auto kaufen ohne zinsen halal“ (210); kein eigenes Urteil in Title, H1, H2 (P1 M3).
+   H2 mit den gemessenen Nebenwörtern: autofinanzierung ohne zinsen (880), auto kaufen ohne zinsen halal (210, als Frage),
+   auto kaufen ohne zinsen (480), halal auto finanzieren (140, als Frage, H2 „anbieter“). */
+export const PFAD = "/blog/auto-kaufen-ohne-zinsen";
+export const TITEL = "Auto finanzieren ohne Zinsen: diese drei Wege gibt es";
 /** Title-Tag: Hauptwort vorn wie die Adresse (Ahrefs „auto kaufen ohne zinsen halal“), Jahr, mit „| finanzmuslim“ 59 Zeichen. */
 /* SEO106 K-Titel (titel.tsv): die Seite vergleicht fünf Wege in einer Tabelle; ohne „| finanzmuslim“, damit unter 60. */
-const SEO_TITEL = "Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich";
-const META =
+export const SEO_TITEL = "Auto finanzieren ohne Zinsen 2026: die 3 Wege im Überblick";
+export const META =
   /* SEO106 (Umbau-Karte auto): ohne Dreierreihe, „auto finanzieren ohne zinsen“ sinngemäß. */
   /* K-Korr4 (Prüfung 5, S10): höchstens zwei Sätze je Beschreibung (CLAUDE.md, Sprache Regel 1), Inhalt gleich. */
-  "Auto kaufen ohne Zinsen halal? Bankkredit und 0 % über die Bank fallen weg, doch dein Auto finanzierst du trotzdem ohne Zinsen, mit Rechner und Leasing-Video.";
+  "Auto finanzieren ohne Zinsen: Bankkredit und 0 % über die Bank fallen weg, drei Wege bleiben. So kommst du trotzdem an dein Auto, mit Rechner und Video.";
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
 const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 const LESEZEIT = 14;
@@ -84,11 +88,11 @@ const ABSCHNITTE: Abschnitt[] = [
   { id: "das-wichtigste", titel: "Das Wichtigste", leiste: true },
   /** Überschrift der Karten-Reihe (bausteine KartenReihe, id kurzer-vergleich), darum nur im Inhaltsverzeichnis. */
   { id: "kurzer-vergleich", titel: "5 Wege, ein Auto zu bezahlen", leiste: true, kurz: "5 Wege auf einen Blick" },
-  { id: "ohne-zinsen", titel: "Auto finanzieren ohne Zinsen: geht das?", leiste: true, kurz: "Ohne Zinsen: geht das?" },
-  { id: "bank", titel: "Warum die Bankfinanzierung nicht geht", leiste: true, kurz: "Warum keine Bank" },
+  { id: "ohne-zinsen", titel: "Auto kaufen ohne Zinsen halal?", leiste: true, kurz: "Ohne Zinsen: geht das?" },
+  { id: "bank", titel: "Autofinanzierung ohne Zinsen: warum die Bank wegfällt", leiste: true, kurz: "Warum keine Bank" },
   { id: "null-prozent", titel: "Null Prozent über die Bank ist kein Ausweg", leiste: true, kurz: "Null Prozent" },
   { id: "leasing-video", titel: "Leasing statt Kredit: das sagt Elias im Video", leiste: true, kurz: "Leasing statt Kredit" },
-  { id: "ratenkauf", titel: "Der Weg, der ohne Bank auskommt: Ratenkauf beim Händler", leiste: true, kurz: "Ratenkauf beim Händler" },
+  { id: "ratenkauf", titel: "Auto kaufen ohne Zinsen: Ratenkauf beim Händler", leiste: true, kurz: "Ratenkauf beim Händler" },
   { id: "murabaha", titel: "Murabaha-Autokauf: wenn jemand das Auto für dich kauft", leiste: true, kurz: "Murabaha" },
   { id: "eigentum-pruefen", titel: "Der Test, der jede angebliche Halal-Finanzierung entlarvt", leiste: true, kurz: "Der Eigentums-Test" },
   { id: "anbieter", titel: "Halal Auto finanzieren in Deutschland: gibt es das?", leiste: true, kurz: "Anbieter in Deutschland" },
@@ -323,7 +327,7 @@ const graph = () => {
         datePublished: VEROEFFENTLICHT.iso,
         dateModified: AKTUALISIERT.iso,
         inLanguage: "de-DE",
-        image: `${SITE}/og/blog--auto-kaufen-ohne-zinsen-halal.jpg`,
+        image: `${SITE}/og/blog--auto-kaufen-ohne-zinsen.jpg`,
         video: { "@id": `${url}#video` },
       },
       {

@@ -216,7 +216,7 @@ export const depotFragen = (): Array<{ frage: string; antwort: string }> => {
     frage: "Was ist ein Halal-Broker?",
     antwort: `Ein Broker ist nicht von sich aus halal. Es zählt unter anderem, ob du das Depot ohne Zinsen nutzen kannst, ob du dort Halal-Anlagen kaufst und ob du einen Kredit des Brokers nutzt. Von den ${depotAnzahl} Depots in unserem Vergleich kannst du ${depotOhneZinsen} ohne Zinsen nutzen.`,
   });
-  // „Ist Trade Republic halal?“ steht seit SEO82 auf /blog/trade-republic-alternative, „Ist Scalable Capital halal?“ seit VG22 (SEO99) auf dem Versus-Beitrag
+  // „Ist Trade Republic halal?“ steht seit SEO82 auf der Trade-Republic-Seite (seit B1 Paket 1 /blog/trade-republic-halal), „Ist Scalable Capital halal?“ seit VG22 (SEO99) auf dem Versus-Beitrag
   // /blog/scalable-capital-vs-trade-republic (Kein Doppel, Karte vergleich-depot.seo.json). Hier steht dafür „Ist S Broker halal?“ (Platz 1 im Release, Abschnitt
   // „broker-s-broker-direkt-depot“ im Broker-Teil). Antwort nur aus den Daten: Zins laut Preisübersicht (Quelle der Zeile „Ohne Zinsen nutzbar“), Halal-ETFs x von y.
   for (const [id, name] of [["s-broker-direkt-depot", "S Broker"]] as const) {

@@ -53,7 +53,7 @@ import { fotoDa } from "@/lib/blogFotos";
  * DATEN_AUSSAGEN.sbOrderUnterGrenze) und nicht als „günstigste Order“. Die Börsen-Zeile des Musters fällt weg: Alle drei handeln an denselben Plätzen.
  *
  * Karte: ~/.claude/handoffs/seo100-setup/karten-acht/s-broker-vs-trade-republic.seo.json. Hauptwort „s broker vs trade republic“ (Ahrefs 03.12.2026: 200 Suchen).
- * Kein Doppel: „trade republic alternative“ gehört /blog/trade-republic-alternative, „depot vergleich“ gehört /vergleich/depot, „scalable capital vs trade republic“
+ * Kein Doppel: „trade republic alternative“ gehört /blog/trade-republic-halal (B1 Paket 1), „depot vergleich“ gehört /vergleich/depot, „scalable capital vs trade republic“
  * gehört /blog/scalable-capital-vs-trade-republic. Partnerlinks: S Broker und Smartbroker+ über ihren /out-Link aus den Daten, Trade Republic hat kein Partnerprogramm.
  */
 
@@ -503,7 +503,7 @@ const PASST_FAELLE: Record<string, { id: string; knoten: ReactNode }> = {
           <li>Reichen dir {trE.x} Halal ETFs, bleib dabei und lass die Zinsfunktion aus.</li>
           <li>
             Für die fehlenden Halal ETFs nimmst du ein zweites Depot dazu. Was dafür passt, steht unter{" "}
-            <Base44Link href="/blog/trade-republic-alternative">{ANKER_BEITRAG["/blog/trade-republic-alternative"]}</Base44Link>.
+            <Base44Link href="/blog/trade-republic-halal">{ANKER_BEITRAG["/blog/trade-republic-halal"]}</Base44Link>.
           </li>
         </ul>
       </>

@@ -210,14 +210,18 @@ const faq: BeitragFrage[] = [
 const beschreibung =
   "Maysir ist Glücksspiel: Einsatz, Zufall und der Gewinn des einen ist der Verlust des anderen. Neun Fälle von Lotto bis Lootboxen und die Grenze zum Investieren.";
 
+/** B11 Paket 1 (S/umstellen.tsv Z. 18): Hauptwort „sportwetten haram“ (110, KD 14) vorn; Adresse bleibt. */
+export const SEO_TITEL = "Sportwetten haram? Lotto, Wetten und Glücksspiel im Islam";
+export const TITEL = "Sportwetten haram? Was im Islam als Glücksspiel gilt";
+
 const Maysir = () => (
   <>
     <Seo
-      title="Maysir: was als Glücksspiel gilt | finanzmuslim"
+      title={SEO_TITEL}
       description={beschreibung}
       path="/blog/maysir"
       jsonLd={beitragJsonLd({
-        titel: "Maysir: was als Glücksspiel gilt",
+        titel: TITEL,
         beschreibung,
         path: "/blog/maysir",
         datePublished: "16. August 2026",
@@ -227,7 +231,7 @@ const Maysir = () => (
     />
     <BeitragSeite
       slug="maysir"
-      titel="Maysir: was als Glücksspiel gilt"
+      titel={TITEL}
       untertitel="Die Frage ist immer dieselbe: Entsteht etwas, oder wechselt Geld nur die Seite?"
       kurzGesagt={[
         "Maysir ist ein Geschäft, bei dem der Zufall entscheidet und nichts entsteht.",

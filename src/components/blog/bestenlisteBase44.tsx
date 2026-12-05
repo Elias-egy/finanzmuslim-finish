@@ -213,7 +213,6 @@ export type Datum = { text: string; iso: string };
 export const RUBRIK_JE_BEITRAG: Record<string, { rubrik: string; ziel?: string }> = {
   "/blog/halal-etf": { rubrik: "Halal ETF", ziel: "/vergleich/etf-sparplan" },
   "/blog/halal-investieren": { rubrik: "Depot", ziel: "/vergleich/depot" },
-  "/blog/trade-republic-alternative": { rubrik: "Depot", ziel: "/vergleich/depot" },
   "/blog/trade-republic-halal": { rubrik: "Depot", ziel: "/vergleich/depot" },
   "/blog/scalable-capital-vs-trade-republic": { rubrik: "Depot", ziel: "/vergleich/depot" },
   "/blog/s-broker-vs-trade-republic": { rubrik: "Depot", ziel: "/vergleich/depot" },

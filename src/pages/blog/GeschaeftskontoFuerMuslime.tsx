@@ -37,7 +37,7 @@ import { geschaeftCheckLink } from "@/data/geschaeftskontoCheckPfad";
 
 /**
  * Kaufseite „geschäftskonto für muslime“ (SEO84, 25.11.2026, Elias SEO83-03: „Du kannst vielleicht für das Geschäftskonto noch einen
- * Blog machen. Geschäftskonto für Muslime oder so.“). Aufbau wie /blog/trade-republic-alternative (VORLAGEN.md Vorlage 1 „Beste“),
+ * Blog machen. Geschäftskonto für Muslime oder so.“). Aufbau wie die frühere /blog/trade-republic-alternative (VORLAGEN.md Vorlage 1 „Beste“),
  * Karte im Vault fundament/research/quellen/SEO-GUIDE-Z2aCQ5YKaTU/beitraege/geschaeftskonto-fuer-muslime.seo.json, Notizen
  * data/seo/blog/geschaeftskonto-fuer-muslime.md.
  *

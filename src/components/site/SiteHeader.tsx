@@ -68,16 +68,16 @@ const KOPF_ZIEL: Record<string, { ziel: string; text: string; ohneZum?: boolean 
   "/blog/ist-leasing-haram": KOPF_DEPOT,
   // Versicherung (SEO57): Polster statt Police, das Geld für freiwillige Beiträge als Sparplan (REIHE-BEITRAEGE.md, Aufruf).
   "/blog/sind-versicherungen-haram": KOPF_DEPOT,
-  // Auto (SEO88): bis zum Barkauf das Ersparte halal anlegen, Money Page /vergleich/depot (Karte auto-kaufen-ohne-zinsen-halal).
-  "/blog/auto-kaufen-ohne-zinsen-halal": KOPF_DEPOT,
+  // Auto (SEO88): bis zum Barkauf das Ersparte halal anlegen, Money Page /vergleich/depot (Karte auto-kaufen-ohne-zinsen-halal; B7 Paket 1: Adresse wieder ohne -halal).
+  "/blog/auto-kaufen-ohne-zinsen": KOPF_DEPOT,
   // Aktien (SEO61): der einfache Weg ist ein Halal ETF im Depot (Karte sind-aktien-haram.md, Station 1 Kopfknopf).
   "/blog/sind-aktien-haram": KOPF_DEPOT,
   // Kredit (SEO71): Sparen statt Kredit fängt beim Konto ohne Dispo an (Seiten-Prüfer SEO70 S1, Karte halal-kredit Money Page Girokonto).
   "/blog/halal-kredit": KOPF_KONTO,
-  // Trade Republic Alternative (SEO82): Kaufseite, Money Page ist der Depot-Vergleich (Karte trade-republic-alternative.seo.json).
+  // Trade Republic halal (SEO82, B1 Paket 1 mit der Alternative zusammengelegt): Kaufseite, Money Page ist der Depot-Vergleich (Karte trade-republic-alternative.seo.json).
   // SEO84 (Elias SEO83-03: „ich würde immer das Match nehmen als Call to Action“): Kopfknopf zum Check mit der Depot-Art; „Depot-Vergleich“
   // als Knopfwort fällt weg, damit die Seite dem Depot-Vergleich das Wort nicht nimmt. Der Link zur Money Page steht im Text.
-  "/blog/trade-republic-alternative": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
+  "/blog/trade-republic-halal": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
   // Scalable Capital vs Trade Republic (SEO86): Paarseite, gleiche Money Page und gleicher Kopfknopf wie die TR-Seite (Karte scalable-capital-vs-trade-republic.seo.json).
   "/blog/scalable-capital-vs-trade-republic": { ziel: "/check?art=depot&quelle=kopf", text: KOPF_AUFRUF, ohneZum: true },
   // SEO103-8 (03.12.2026): die neuen Beiträge nach den Mustern führen in den Check ihrer Art, wie die Muster (Seiten-Prüfer SEO103-8, MUSS 1 S Broker).

@@ -4,7 +4,6 @@ import { beitragPfad, wissenBeitraege } from "./wissenBeitraege";
 import { alleRouten, weiterleitungen, wissenUmzug } from "./routen";
 import { TITEL as TITEL_HALAL_ETF } from "@/pages/blog/HalalEtf";
 import { TITEL as TITEL_BANKKONTO } from "@/pages/blog/BestesBankkontoFuerMuslime";
-import { TITEL as TITEL_TR_ALT } from "@/pages/blog/TradeRepublicAlternative";
 import { H1_TITEL as TITEL_SCALABLE } from "@/pages/blog/ScalableVsTradeRepublic";
 import { H1_TITEL as TITEL_S_BROKER } from "@/pages/blog/SBrokerVsTradeRepublic";
 import { TITEL as TITEL_REVOLUT } from "@/pages/blog/RevolutAlternative";
@@ -18,7 +17,6 @@ const datei = (slug: string) => {
   const name = slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("");
   // Kaufseiten liegen unter src/pages/blog (SEO82).
   if (slug === "halal-etfs") return "src/pages/blog/HalalEtf.tsx";
-  if (slug === "trade-republic-alternative") return "src/pages/blog/TradeRepublicAlternative.tsx";
   if (slug === "scalable-capital-vs-trade-republic") return "src/pages/blog/ScalableVsTradeRepublic.tsx";
   if (slug === "bestes-bankkonto-fuer-muslime") return "src/pages/blog/BestesBankkontoFuerMuslime.tsx";
   // SEO103-8: die neuen Beiträge nach den Mustern liegen ebenfalls unter src/pages/blog.
@@ -88,7 +86,6 @@ describe("Blog-Register", () => {
     const name = (slug: string) => wissenBeitraege.find((x) => x.slug === slug)!.name;
     expect(name("halal-etfs")).toBe(TITEL_HALAL_ETF);
     expect(name("bestes-bankkonto-fuer-muslime")).toBe(TITEL_BANKKONTO);
-    expect(name("trade-republic-alternative")).toBe(TITEL_TR_ALT);
     expect(name("scalable-capital-vs-trade-republic")).toBe(TITEL_SCALABLE);
     expect(name("s-broker-vs-trade-republic")).toBe(TITEL_S_BROKER);
     expect(name("revolut-alternative")).toBe(TITEL_REVOLUT);

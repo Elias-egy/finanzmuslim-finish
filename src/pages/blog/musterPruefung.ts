@@ -19,10 +19,14 @@ export const ohneKarte = (el: Element): string => {
 };
 const folgt = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 
-export const pruefeKopf = (c: HTMLElement, titel: string, titleTag: string, meta: string) => {
+/**
+ * `optionen.jahr` false: Seite, deren H1 der Top-Level-Plan v2 ohne Jahr festlegt (B1 /blog/trade-republic-halal); `optionen.aktualisiert`:
+ * Datum der letzten Änderung, wenn es vom Muster-Datum 04.12.2026 abweicht.
+ */
+export const pruefeKopf = (c: HTMLElement, titel: string, titleTag: string, meta: string, optionen: { jahr?: boolean; aktualisiert?: string } = {}) => {
   expect(c.querySelectorAll("h1").length).toBe(1);
   expect(c.querySelector("h1")!.textContent).toBe(titel);
-  expect(titel).toMatch(/2026/);
+  if (optionen.jahr !== false) expect(titel).toMatch(/2026/);
   expect(titleTag.length).toBeLessThan(60);
   expect(document.title).toBe(titleTag);
   expect(meta.length).toBeGreaterThanOrEqual(150);
@@ -30,7 +34,8 @@ export const pruefeKopf = (c: HTMLElement, titel: string, titleTag: string, meta
   const pfad = c.querySelector('nav[aria-label="Brotkrumen"]')!;
   // SEO103-04: Rubrik als zweite Stufe im Pfad (beide Muster sind Depot-Beiträge)
   expect(pfad.textContent).toBe(`Blog / Depot / ${titel}`);
-  expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 04\.12\.2026.*Aktualisiert 04\.12\.2026/);
+  const aktualisiert = (optionen.aktualisiert ?? "04.12.2026").replace(/\./g, "\\.");
+  expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(new RegExp(`Elias El-Gendy.*Veröffentlicht 04\\.12\\.2026.*Aktualisiert ${aktualisiert}`));
 };
 
 /** P28, S-ALT: jedes Bild hat einen Alt-Text (dekorative mit aria-hidden dürfen leer sein); jeder /out/-Link ist ein Partnerlink mit rel sponsored nofollow. */

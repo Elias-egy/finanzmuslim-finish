@@ -69,7 +69,6 @@ const Nisab = lazy(() => import("./pages/wissen/Nisab.tsx"));
 const Sukuk = lazy(() => import("./pages/wissen/Sukuk.tsx"));
 const HalalEtf = lazy(() => import("./pages/blog/HalalEtf.tsx"));
 const BestesBankkontoFuerMuslime = lazy(() => import("./pages/blog/BestesBankkontoFuerMuslime.tsx"));
-const TradeRepublicAlternative = lazy(() => import("./pages/blog/TradeRepublicAlternative.tsx"));
 const HalalInvestieren = lazy(() => import("./pages/blog/HalalInvestieren.tsx"));
 const TradeRepublicHalal = lazy(() => import("./pages/blog/TradeRepublicHalal.tsx"));
 const ScalableVsTradeRepublic = lazy(() => import("./pages/blog/ScalableVsTradeRepublic.tsx"));
@@ -204,7 +203,8 @@ const App = () => (
                 /blog/…-Adresse fällt in die Fehlerseite, nicht auf die Übersicht. */}
             <Route path="/blog/halal-etf" element={<HalalEtf />} />
             <Route path="/blog/bestes-bankkonto-fuer-muslime" element={<BestesBankkontoFuerMuslime />} />
-            <Route path="/blog/trade-republic-alternative" element={<TradeRepublicAlternative />} />
+            {/* B1 Paket 1: zusammengelegt mit /blog/trade-republic-halal, die alte Adresse leitet dorthin (routen.ts weiterleitungen). */}
+            <Route path="/blog/trade-republic-alternative" element={<AlteAdresse />} />
             <Route path="/blog/halal-investieren" element={<HalalInvestieren />} />
             <Route path="/blog/trade-republic-halal" element={<TradeRepublicHalal />} />
             <Route path="/blog/scalable-capital-vs-trade-republic" element={<ScalableVsTradeRepublic />} />
@@ -286,8 +286,8 @@ const App = () => (
             <Route path="/blog/erbe" element={<Erbe />} />
             <Route path="/blog/ratenzahlung-haram" element={<RatenzahlungHaram />} />
             <Route path="/blog/ist-bitcoin-halal" element={<IstBitcoinHalal />} />
-            <Route path="/blog/auto-kaufen-ohne-zinsen-halal" element={<AutoKaufenOhneZinsen />} />
-            <Route path="/blog/auto-kaufen-ohne-zinsen" element={<AlteAdresse />} />
+            {/* B7 Paket 1: Umzug nach -halal zurückgenommen, live bleibt /blog/auto-kaufen-ohne-zinsen (wie main). */}
+            <Route path="/blog/auto-kaufen-ohne-zinsen" element={<AutoKaufenOhneZinsen />} />
             <Route path="/blog/kreditkarte-halal" element={<KreditkarteHalal />} />
             <Route path="/blog/dispo-und-schulden" element={<DispoUndSchulden />} />
             <Route path="/blog/trading-forex-cfd" element={<TradingForexCfd />} />

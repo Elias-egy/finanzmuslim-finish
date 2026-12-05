@@ -19,7 +19,7 @@ import {
 const abschnitte: BeitragAbschnitt[] = [
   {
     id: "worum-es-geht",
-    titel: "Worum es eigentlich geht",
+    titel: "Was ist Riba?",
     inhalt: (
       <>
         <p>
@@ -199,7 +199,7 @@ const abschnitte: BeitragAbschnitt[] = [
   },
   {
     id: "warum",
-    titel: "Warum eigentlich? Die Begründung dahinter",
+    titel: "Warum sind Zinsen haram?",
     inhalt: (
       <>
         <Frage>Was ist so schlimm daran, wenn beide freiwillig unterschreiben?</Frage>
@@ -361,13 +361,15 @@ const faq: BeitragFrage[] = [
 const beschreibung =
   "Zinsen sind im Islam Riba, und Riba ist verboten. Welche Verträge darunter fallen und was du mit Zinsen machst, die du schon bekommen hast, Schritt für Schritt.";
 
-/** SEO106: Title und H1 nach titel-bau.md (Ersatzvariante ohne „einfach erklärt“, CLAUDE.md Sprache Regel 5). */
-export const TITEL = "Zinsen im Islam: was Riba ist und was verboten ist";
+/** B13 Paket 1 (S/umstellen.tsv Z. 15): Hauptwort „zinsen im islam“ (210, KD 23, Wahl aus Sprachgefühl statt „islam zinsen“, P1 H15),
+ *  dazu die gemessenen Fragen „warum sind zinsen haram“ (140) und „riba islam“ (170) als Frage in Title und H2. */
+export const SEO_TITEL = "Zinsen im Islam: Was ist Riba und warum sind Zinsen haram?";
+export const TITEL = "Zinsen im Islam: Was ist Riba?";
 
 const ZinsenImIslam = () => (
   <>
     <Seo
-      title={TITEL}
+      title={SEO_TITEL}
       description={beschreibung}
       path="/blog/zinsen-im-islam"
       jsonLd={beitragJsonLd({

@@ -83,7 +83,8 @@ const kuerzen = (kandidaten: string[], min: number, max: number): string => {
 
 /** Name in der H1, wo die gesuchte Schreibweise vom Datennamen abweicht. */
 const H1NAME: Record<string, string> = {
-  "ishares-msci-world-islamic": "iShares MSCI World Islamic ETF",
+  // B8 Paket 1: H1 mit dem Suchnamen wie der Title (anlageSuchname.ts).
+  "ishares-msci-world-islamic": "iShares MSCI World Islamic UCITS ETF",
   "ishares-msci-usa-islamic": "iShares MSCI USA Islamic ETF",
   "royal-mint-responsibly-sourced-physical-gold": "Royal Mint Responsibly Sourced Physical Gold",
 };

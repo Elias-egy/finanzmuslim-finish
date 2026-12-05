@@ -257,7 +257,7 @@ const FRAGEN: { frage: string; antwort: string }[] = [
 
 const PASST_DAZU: { to: string; name: string; text: string }[] = [
   { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "Wann ein Ratenkauf beim Händler geht." },
-  { to: "/blog/auto-kaufen-ohne-zinsen-halal", name: "Auto kaufen ohne Zinsen", text: "Alle Wege zum eigenen Auto." },
+  { to: "/blog/auto-kaufen-ohne-zinsen", name: "Auto finanzieren ohne Zinsen", text: "Alle Wege zum eigenen Auto." },
   { to: "/blog/sind-versicherungen-haram", name: "Sind Versicherungen haram?", text: "Warum die Vollkasko nie ein Notfall ist." },
   // SEO106 (Linkplan): Zubringer für Halal Kredit, Satz aus dem Beitragsregister (wissenBeitraege).
   { to: "/blog/halal-kredit", name: "Halal Kredit", text: "Was statt Kredit erlaubt ist, und was Sparen bringt." },
@@ -665,7 +665,7 @@ const IstLeasingHaram = () => {
                   <Kernsatz>Wem das Auto gehört, der trägt sein Risiko. Schiebt der Vertrag es dir zu, ist es keine Miete mehr.</Kernsatz>
                 </section>
 
-                {/* SEO89: Google-Kasten erst nach der ersten Tabelle (RB 117), wie /blog/auto-kaufen-ohne-zinsen-halal. */}
+                {/* SEO89: Google-Kasten erst nach der ersten Tabelle (RB 117), wie /blog/auto-kaufen-ohne-zinsen. */}
                 <GoogleKasten />
 
                 <AnbieterKasten titel="Depots für deine Rate" anbieter={ANBIETER} />
@@ -797,7 +797,7 @@ const IstLeasingHaram = () => {
                     </p>
                     <p>
                       Alle Wege zum eigenen Auto, auch über den Händler und ohne Bank, findest du unter{" "}
-                      <TL to="/blog/auto-kaufen-ohne-zinsen-halal">Auto kaufen ohne Zinsen halal</TL>.
+                      <TL to="/blog/auto-kaufen-ohne-zinsen">Auto finanzieren ohne Zinsen</TL>.
                     </p>
                   </Text>
                 </section>

@@ -84,7 +84,7 @@ const calculators = [
  */
 const BESTE_BEITRAEGE = [
   "bestes-bankkonto-fuer-muslime",
-  "trade-republic-alternative",
+  "trade-republic-halal",
   "halal-etfs",
   "scalable-capital-vs-trade-republic",
   "girokonto-ohne-zinsen",
@@ -95,7 +95,7 @@ const BESTE_BEITRAEGE = [
   // SEO106 (Linkplan): Startseite und Guide zielen auf „halal investieren“, die Startseite verlinkt den Guide mit dem Wort (ENDSYSTEM R7.4).
   "halal-investieren",
 ];
-const NEU = new Set(["bestes-bankkonto-fuer-muslime", "trade-republic-alternative"]);
+const NEU = new Set(["bestes-bankkonto-fuer-muslime", "trade-republic-halal"]);
 const wissenKarten: WissenKarte[] = [
   ...BESTE_BEITRAEGE.flatMap((slug) => {
     const b = beitragBySlug(slug);

@@ -1,0 +1,5 @@
+# Belege zu maysir (SEO106 K-Korr4, 05.12.2026)
+
+Begleitdatei nach fundament/grundlage/HALAL_PRUEFZEILE.md. Text: maysir.txt = jeder sichtbare Satz aus src/pages/wissen/Maysir.tsx, der in der ganzen Nacht SEO106 (Commits ecf87cb6 bis 1494af89, Basis 5921b16) und in K-Korr4 neu ist oder sich geändert hat, im Stand nach K-Korr4 (aus dem Quelltext gezogen, weil ein Build nicht erlaubt war; Werte in geschweiften Klammern oder „…“ füllt die Seite zur Laufzeit). Eine Zeile je Kennung. Überschriften, Titel und Linktexte tragen den Beleg der Antwort, auf die sie zeigen.
+
+S-6270276f: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/Maysir.tsx, Title und H1 als Frage ohne eigene Aussage; die Antwort trägt ~/hourani/transkripte/01_was-ist-gharar-die-islamische-sicht-auf-risiko-vertr-ge-gl-cksspiele.srt, Ep. 01 00:02:23 „Glücksspiel, von der Definition her, haben wir, Allah subhanahu wa ta'ala benutzt das Wort al-Maisir,“ (dazu ~/hourani/positionen/maisir-gluecksspiel.md); Name des Beitrags /blog/maysir, kein neues Urteil; dazu ~/hourani/positionen/maisir-gluecksspiel.md, 2026-12-05

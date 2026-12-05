@@ -235,7 +235,7 @@ export const DepotRatgeber = ({
         );
       })}
 
-      {/* SEO82/SEO85: Das Wort „trade republic alternative“ und der Kern gehören der Kaufseite /blog/trade-republic-alternative (Kein Doppel). Hier nur der Depotübertrag und ein Link. */}
+      {/* SEO82/SEO85: Das Wort „trade republic alternative“ und der Kern gehören der Kaufseite /blog/trade-republic-halal (Kein Doppel; B1 Paket 1 hat die Alternative dorthin zusammengelegt). Hier nur der Depotübertrag und ein Link. */}
       <RH3 id="schon-trade-republic">Hast du schon Trade Republic?</RH3>
       <RHinweis titel="Der Depotübertrag ist kostenlos">
         Wechselst du innerhalb Deutschlands, ziehen deine Anlagen kostenlos ins neue Depot um. Du musst dafür nichts
@@ -243,8 +243,8 @@ export const DepotRatgeber = ({
       </RHinweis>
       <RText>
         Was bei Trade Republic fehlt und welche Depots du stattdessen eröffnest, steht auf der Seite{" "}
-        <Link to="/blog/trade-republic-alternative" className="font-semibold text-primary hover:underline">
-          {ANKER_BEITRAG["/blog/trade-republic-alternative"]}
+        <Link to="/blog/trade-republic-halal" className="font-semibold text-primary hover:underline">
+          {ANKER_BEITRAG["/blog/trade-republic-halal"]}
         </Link>
         .
       </RText>

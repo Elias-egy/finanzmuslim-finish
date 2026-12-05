@@ -1,0 +1,5 @@
+# Belege zu routen (SEO106 K-Korr4, 05.12.2026)
+
+Begleitdatei nach fundament/grundlage/HALAL_PRUEFZEILE.md. Text: routen.txt = jeder sichtbare Satz aus src/data/routen.ts, der in der ganzen Nacht SEO106 (Commits ecf87cb6 bis 1494af89, Basis 5921b16) und in K-Korr4 neu ist oder sich geändert hat, im Stand nach K-Korr4 (aus dem Quelltext gezogen, weil ein Build nicht erlaubt war; Werte in geschweiften Klammern oder „…“ füllt die Seite zur Laufzeit). Eine Zeile je Kennung. Überschriften, Titel und Linktexte tragen den Beleg der Antwort, auf die sie zeigen.
+
+S-af3ffbb5: Beleg: ~/Documents/dev/fm-blog-acht/src/data/routen.ts, interner Grund in bewusstDraussen, kein sichtbarer Text; Adresse der zusammengelegten Seite, Antwort dort: https://traderepublic.com/de-de/zinsen, Stand 19.09.2026 (im Depot-Vergleich src/data/brokerVergleich.ts Feld quellen.zinsfreiAbStart von Trade Republic): „Ja, du kannst die Zinsen in der App deaktivieren, indem du zum Tab „Cash“ > Kachel „Zinsen“ > „Verwalten“ > „Deaktivieren“ navigierst. Wenn du sie deaktivierst, erhältst du auf nicht investiertes Cash keine Zinsen mehr.“, 2026-12-05

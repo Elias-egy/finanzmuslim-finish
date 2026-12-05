@@ -69,7 +69,7 @@ const merkmal = (a: RohAnbieter, k: string) =>
 
 /**
  * Kontoname als Partnerlink mit Stern, wo es einen Link gibt und die Zinsen nicht „schlecht“ stehen (SEO86 MUSS 7, Muster wie `Nimm` auf
- * /blog/trade-republic-alternative). Sonst der Name als Text.
+ * /blog/trade-republic-halal). Sonst der Name als Text.
  */
 const Nimm = ({ a, text }: { a: RohAnbieter; text?: string }) => {
   const name = text ?? a.name;

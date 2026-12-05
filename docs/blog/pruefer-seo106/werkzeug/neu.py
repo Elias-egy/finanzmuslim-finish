@@ -30,6 +30,8 @@ dateien = [d for d in dateien if not d.endswith((".css",)) and ".test." not in d
 ergebnis = {}
 for d in dateien:
     alt = subprocess.run(["git", "show", "%s:%s" % (BASIS, d)], cwd=REPO, capture_output=True, text=True).stdout
+    if not os.path.exists(os.path.join(REPO, d)):
+        continue  # Paket 1 (B1): gelöschte Seite, ihre Sätze stehen nicht mehr auf der Seite
     neu = open(os.path.join(REPO, d), encoding="utf-8").read()
     alt_s = {" ".join(s.split()) for s in saetze(texte(d, alt))}
     neue = []

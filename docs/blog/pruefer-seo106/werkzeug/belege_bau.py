@@ -210,7 +210,8 @@ seite("src/pages/blog/HalalEtf.tsx", "halal-etf", {
     "S-7aa80e35": kopf("Linktexte zu drei Beiträgen", "src/pages/blog/HalalEtf.tsx", AKTIEN)})
 seite("src/pages/blog/HalalInvestieren.tsx", "halal-investieren", {
     "S-c4c5dc93": kopf("Title des Beitrags", "src/pages/blog/HalalInvestieren.tsx", ETF_NAME)})
-seite("src/pages/wissen/AutoKaufenOhneZinsen.tsx", "auto-kaufen-ohne-zinsen-halal", {
+# Paket 1 B7: Adresse wieder /blog/auto-kaufen-ohne-zinsen, Begleitdateien umbenannt.
+seite("src/pages/wissen/AutoKaufenOhneZinsen.tsx", "auto-kaufen-ohne-zinsen", {
     "S-9f13436f": RATENKAUF,
     "S-3246ce79": RATENKAUF})
 seite("src/pages/wissen/GirokontoOhneZinsen.tsx", "girokonto-ohne-zinsen", {

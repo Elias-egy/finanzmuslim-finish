@@ -191,7 +191,7 @@ const EINTRAEGE: Record<string, EintragsText> = {
     ],
     passtZu: "dein Hauptkonto mit Gehalt, auch wenn du Bargeld einzahlen willst.",
     punkte: ["Girocard und Mastercard Debitkarte kosten 0 €", "Bargeld abheben ohne Grenze kostenlos", "Apple Pay oder Google Pay, im Ausland kosten Abheben und Bezahlen nichts"],
-    kosten: "0 € im Monat bei 500 € Geldeingang oder unter 30 Jahren, andernfalls 3,90 €.",
+    kosten: "0 € im Monat, ohne Bedingung und für jedes Alter.",
   },
   "bbbank-bettersmart": {
     absaetze: [
@@ -293,7 +293,7 @@ export const andersAlsKt = (datenId: string): string | null => {
 
 /** Links auf die Seite der Marke nur beim Eintrag, der selbst eine Seite hat; vor dem ersten Partnerlink steht keiner. */
 const SEITE_VON: Record<string, { pfad: string; anker: string; satz: string }> = {
-  "trade-republic-girokonto": { pfad: "/blog/trade-republic-alternative", anker: "Trade Republic Alternative", satz: "Wer ein Depot sucht, liest die" },
+  "trade-republic-girokonto": { pfad: "/blog/trade-republic-halal", anker: "Trade Republic Alternative", satz: "Wer ein Depot sucht, liest die" },
   "revolut-standard": { pfad: "/blog/revolut-alternative", anker: "Revolut Alternative", satz: "Wer Revolut schon hat und wechseln will, liest die" },
 };
 

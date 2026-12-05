@@ -128,6 +128,18 @@ jobs:
           path: dist
           retention-days: 7
 
+      # B18 Paket 1 (IndexNow): nur die Adressen, deren lastmod sich gegenüber der live Sitemap geändert hat (scripts/indexnow-liste.mjs).
+      # Der tägliche Kurslauf ändert lastmod nicht und meldet darum nichts. Gemeldet wird erst nach deploy-pages im Job veroeffentlichen.
+      - name: IndexNow-Liste
+        if: inputs.veroeffentlichen
+        run: node scripts/indexnow-liste.mjs dist/sitemap.xml https://finanzmuslim.com/sitemap.xml
+      - uses: actions/upload-artifact@v4
+        if: inputs.veroeffentlichen
+        with:
+          name: indexnow
+          path: indexnow
+          retention-days: 7
+
       - uses: actions/configure-pages@v5
         if: inputs.veroeffentlichen
       - uses: actions/upload-pages-artifact@v3
@@ -145,3 +157,16 @@ jobs:
     steps:
       - id: pages
         uses: actions/deploy-pages@v4
+      # B18 Paket 1: geänderte Adressen an IndexNow (Bing und weitere) melden, erst nach der Auslieferung. Leere Liste: keine Meldung.
+      # Ein Fehler hier hält die Auslieferung nicht auf (continue-on-error).
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow
+          path: indexnow
+      - name: IndexNow melden
+        continue-on-error: true
+        run: |
+          if [ ! -s indexnow/urls.txt ]; then echo "IndexNow: keine geänderten Adressen"; exit 0; fi
+          echo "IndexNow: $(wc -l < indexnow/urls.txt) Adressen"
+          curl -sS -o /dev/null -w "IndexNow Antwort %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" --data @indexnow/anfrage.json

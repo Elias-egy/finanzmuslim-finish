@@ -10,7 +10,6 @@ import VergleichSteuersoftware from "./VergleichSteuersoftware";
 import VergleichScreener from "./VergleichScreener";
 import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
 import RevolutAlternative from "./blog/RevolutAlternative";
-import TradeRepublicAlternative from "./blog/TradeRepublicAlternative";
 import ScalableVsTradeRepublic from "./blog/ScalableVsTradeRepublic";
 import HalalInvestieren from "./blog/HalalInvestieren";
 import N26Alternative from "./blog/N26Alternative";
@@ -43,7 +42,7 @@ import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
  * SEO106 K-Titel (05.12.2026). Elias, SEO106-15 (Vault raw/2026-12-05-elias-seo106-15-*.md): „sowas wie für Muslime, das hast du jetzt überall
  * als festgesetzt … nach den perfekten Titeln … das ist das A und O“. Messung: „für Muslime“ steht in 0 von 72 Titeln auf Platz 1 bis 5
  * (Vault data/seo/quellen/semrush-2026-12/beitragsplan/titel/titel.md und titel.tsv, 45 Seiten).
- * Geprüft sind die 35 Seiten aus titel.tsv, deren Adresse heute im Code steht. Nicht dabei: 5 Seiten ohne Code (/blog/zakat, /blog/zakat-ul-fitr,
+ * Geprüft sind die 34 Seiten aus titel.tsv (B1 Paket 1: /blog/trade-republic-alternative ist mit /blog/trade-republic-halal zusammengelegt), deren Adresse heute im Code steht. Nicht dabei: 5 Seiten ohne Code (/blog/zakat, /blog/zakat-ul-fitr,
  * /blog/umrah-kosten, /tr/zekat-hesaplama, /blog/kt-bank-erfahrungen) und 5, deren tsv-Adresse noch nicht die Adresse im Code ist
  * (/blog/muslimische-bank, /blog/kt-bank-halal, /blog/trade-republic-zinsen-deaktivieren, /blog/ist-trading-haram, /blog/islamische-baufinanzierung).
  */
@@ -52,7 +51,6 @@ import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
 const BEHAELT_FUER_MUSLIME = new Set([
   "/vergleich/krypto",
   "/blog/revolut-alternative",
-  "/blog/trade-republic-alternative",
   "/blog/scalable-capital-vs-trade-republic",
   "/blog/n26-alternative",
   "/blog/s-broker-vs-trade-republic",
@@ -82,7 +80,6 @@ const SEITEN: [string, () => JSX.Element][] = [
   ["/vergleich/screening-apps", VergleichScreener],
   ["/vergleich/etf-sparplan", VergleichEtfSparplan],
   ["/blog/revolut-alternative", RevolutAlternative],
-  ["/blog/trade-republic-alternative", TradeRepublicAlternative],
   ["/blog/scalable-capital-vs-trade-republic", ScalableVsTradeRepublic],
   ["/blog/halal-investieren", HalalInvestieren],
   ["/blog/n26-alternative", N26Alternative],
@@ -99,7 +96,7 @@ const SEITEN: [string, () => JSX.Element][] = [
   ["/blog/sparkasse-alternative", SparkasseAlternative],
   ["/blog/nisab", Nisab],
   ["/blog/sukuk", Sukuk],
-  ["/blog/auto-kaufen-ohne-zinsen-halal", AutoKaufenOhneZinsen],
+  ["/blog/auto-kaufen-ohne-zinsen", AutoKaufenOhneZinsen],
   ["/zakat-rechner", Zakatrechner],
   ["/renditerechner", Renditerechner],
   ["/inflationsrechner", Inflationsrechner],
@@ -129,8 +126,8 @@ describe("Titel ohne festen Zusatz „für Muslime“ (SEO106 K-Titel, titel.tsv
     document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
   });
 
-  it("35 Seiten aus titel.tsv sind geprüft, die Ausnahmen stehen alle in der Liste", () => {
-    expect(SEITEN.length).toBe(35);
+  it("34 Seiten aus titel.tsv sind geprüft, die Ausnahmen stehen alle in der Liste", () => {
+    expect(SEITEN.length).toBe(34);
     for (const pfad of BEHAELT_FUER_MUSLIME) expect(SEITEN.some(([p]) => p === pfad), pfad).toBe(true);
   });
 

@@ -94,7 +94,7 @@ const Sparzielrechner = () => (
                 Haus kaufen ohne Zinsen
               </Link>{" "}
               und{" "}
-              <Link to="/blog/auto-kaufen-ohne-zinsen-halal" className="text-primary hover:underline">
+              <Link to="/blog/auto-kaufen-ohne-zinsen" className="text-primary hover:underline">
                 Auto kaufen ohne Zinsen halal
               </Link>
               .

@@ -79,7 +79,8 @@ describe("/zakat-rechner: Title, H1, Meta und Text (SEO106)", () => {
     expect(document.title.startsWith("Zakat Rechner")).toBe(true);
     expect(document.title).toContain("2026");
     expect(document.title.length).toBeLessThan(60);
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Zakat Rechner");
+    // B16 Paket 1: die H1 trägt beide Schreibweisen
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Zakat Rechner (Zekat Rechner)");
     const meta = document.head.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
     expect(meta).toContain("Zakat Rechner");
     expect(meta.length).toBeGreaterThanOrEqual(150);

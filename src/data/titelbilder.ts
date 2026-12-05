@@ -24,10 +24,6 @@ export const TITELBILD = {
     "/bilder/blog/scalable-capital-vs-trade-republic/titelbild.jpg",
     "Die Startseiten von S Broker (Nr. 1), Scalable Capital (Nr. 6) und Trade Republic (Nr. 11) nebeneinander in einem Bild",
   ),
-  alternativeTradeRepublic: bild(
-    "/bilder/blog/trade-republic-alternative/titelbild.jpg",
-    "Trade Republic groß, darunter Alternativen mit den Logos von S Broker, Smartbroker+, flatex und Traders Place",
-  ),
   alternativeN26: bild(
     "/bilder/blog/n26-alternative/titelbild.jpg",
     "N26 groß, darunter Alternativen mit den Logos von KT Bank, Norisbank, BBBank und Consorsbank",

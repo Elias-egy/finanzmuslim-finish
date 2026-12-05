@@ -118,7 +118,7 @@ describe("Daten tragen die Sätze der drei Alternativen-Seiten", () => {
   });
 
   it("Kosten der Einträge stimmen mit der Kontoführung der Daten, Girocard der DKB 0,99 €, meine Bank Ausland 1 % mindestens 4 €", () => {
-    expect(werte("norisbank-top-girokonto").kontofuehrung).toBe("0 € ab 500 € Geldeingang oder unter 30, sonst 3,90 €");
+    expect(werte("norisbank-top-girokonto").kontofuehrung).toBe("0 €");
     expect(werte("bbbank-bettersmart").kontofuehrung).toBe("0 € unter 30 oder ab 1.000 € Geldeingang, jeweils mit e-Postfach, sonst 4,95 €");
     expect(werte("consorsbank-girokonto").kontofuehrung).toBe("0 € ab 700 € Geldeingang oder unter 31, sonst 4 €");
     expect(werte("dkb-girokonto").kontofuehrung).toBe("0 € ab 700 € Geldeingang oder unter 28, sonst 4,50 €");

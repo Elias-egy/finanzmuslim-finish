@@ -376,7 +376,7 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(antwort.querySelectorAll("a").length).toBe(0);
     expect(antwort.textContent).toContain("nach eigener Angabe über Kauf und Weiterverkauf statt über Zinsen");
     expect(antwort.textContent).not.toMatch(/halal|haram|erlaubt|verboten/i);
-    expect(c.querySelector('a[href="/blog/haus-kaufen-ohne-zinsen"], a[href="/blog/auto-kaufen-ohne-zinsen-halal"], a[href="/blog/halal-kredit"]')).toBeNull();
+    expect(c.querySelector('a[href="/blog/haus-kaufen-ohne-zinsen"], a[href="/blog/auto-kaufen-ohne-zinsen"], a[href="/blog/halal-kredit"]')).toBeNull();
   });
 
   // N11: Fußnote der Tabelle mit „¹“, kein Sternchen (das Sternchen gehört den Partnerlinks)
@@ -465,7 +465,9 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
       expect(z[1], id).toContain(String(w.debitkarte).split(", ")[1].replace(/\s?€/, " €"));
     });
     expect(zeilen[0][1]).toBe("Mastercard 2,50 €");
-    expect(zeilen[1][0]).toBe("0 € ab 500 € Geldeingang");
+    expect(zeilen[1][0]).toBe("0 €");
+    // DM5 (main 61a54e48): Norisbank ohne Bedingung, darum keine Bedingung in der Zelle
+    expect(zeilen[1][0]).not.toMatch(/Geldeingang|unter \d/);
     expect(zeilen[6][2]).toBe("5 im Monat, bis 200 €");
     expect(zeilen[1][2]).toBe("unbegrenzt");
   });
@@ -490,7 +492,8 @@ describe("/blog/bestes-bankkonto-fuer-muslime", () => {
     expect(fliess).toContain("Ersparnisse in Gold findest du unter Gold kaufen halal.");
     expect(fliess).not.toMatch(/mit Gold, siehe/);
     expect(fliess).not.toContain("reicht ein Hauptkonto");
-    expect(fliess).toContain("0 € im Monat bei 500 € Geldeingang oder unter 30 Jahren, andernfalls 3,90 €.");
+    expect(fliess).toContain("0 € im Monat, ohne Bedingung und für jedes Alter.");
+    expect(fliess).not.toMatch(/500 € Geldeingang|3,90/);
   });
 
   // M6 (Nacharbeit): am Laptop nichts abgeschnitten (kompakte Tabelle ohne 136-px-Mindestbreite ab md), am Handy wischbar

@@ -67,7 +67,8 @@ const ABSCHNITTE: Abschnitt[] = [
   { id: "uebersicht", titel: "Kredit, 0 % oder Raten: Die Übersicht", leiste: true, kurz: "Die Übersicht" },
   { id: "warum", titel: "Warum ist Kredit haram?", leiste: true, kurz: "Warum haram" },
   { id: "null-prozent", titel: "Ist eine 0-Prozent-Finanzierung halal?", leiste: true, kurz: "0-Prozent-Finanzierung" },
-  { id: "kredit-ohne-zinsen", titel: "Ist ein Kredit ohne Zinsen halal?", leiste: true, kurz: "Kredit ohne Zinsen" },
+  // B17 Paket 1 (S/umstellen.tsv Z. 21): H2 wortgleich das gemessene Wort „kredit ohne zinsen halal“ (110, KD 22) als Frage.
+  { id: "kredit-ohne-zinsen", titel: "Kredit ohne Zinsen halal?", leiste: true, kurz: "Kredit ohne Zinsen" },
   { id: "ratenkauf", titel: "Ratenkauf: Der erlaubte Weg", leiste: true, kurz: "Ratenkauf" },
   { id: "rechner", titel: "Kredit oder Sparplan: Was kostet dich das?", leiste: true, kurz: "Rechner: Kredit oder Sparplan" },
   { id: "sparen", titel: "Erst sparen, dann kaufen", leiste: true, kurz: "Erst sparen" },
@@ -277,7 +278,7 @@ const FRAGEN: { frage: string; antwort: string; id?: string }[] = [
 const PASST_DAZU: { to: string; name: string; text: string }[] = [
   { to: "/blog/haus-kaufen-ohne-zinsen", name: "Haus kaufen ohne Zinsen", text: "Der größte Kauf im Leben, ohne Zinskredit." },
   { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "Der Ratenkauf beim Händler im Einzelnen." },
-  { to: "/blog/auto-kaufen-ohne-zinsen-halal", name: "Auto kaufen ohne Zinsen", text: "Vom Ansparen bis zum Kaufvertrag." },
+  { to: "/blog/auto-kaufen-ohne-zinsen", name: "Auto finanzieren ohne Zinsen", text: "Vom Ansparen bis zum Kaufvertrag." },
   { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "Warum Geld gegen mehr Geld verboten ist." },
   { to: "/blog/kreditkarte-halal", name: "Kreditkarte oder Debitkarte", text: "Was gilt islamisch, und was reicht im Alltag." },
   // SEO106 (Linkplan): Zubringer für Leasing (4 eingehende Links), Satz aus dem Beitragsregister (wissenBeitraege).

@@ -194,7 +194,8 @@ const Zakatrechner = () => (
     />
     <RechnerSeite
       name="Zakat Rechner"
-      title="Zakat Rechner"
+      // B16 Paket 1 (S/umstellen.tsv Z. 22): „zekat rechner“ (720, KD 15) als zweite Schreibweise in der H1, der Title bleibt.
+      title="Zakat Rechner (Zekat Rechner)"
       intro={
         <>
           <p>

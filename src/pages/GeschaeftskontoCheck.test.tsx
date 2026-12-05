@@ -178,7 +178,7 @@ describe("Kopfknopf „Selbsttest starten“ (VG23-02, 03.12.2026)", () => {
   });
 
   it("die sechs Beitragsköpfe mit Ziel einer Vergleichsseite führen in den Check: Depot-Art oder Bankkonto-Art, Herkunft kopf", () => {
-    const depot = ["halal-gold-kaufen", "ist-leasing-haram", "sind-versicherungen-haram", "auto-kaufen-ohne-zinsen-halal", "sind-aktien-haram"];
+    const depot = ["halal-gold-kaufen", "ist-leasing-haram", "sind-versicherungen-haram", "auto-kaufen-ohne-zinsen", "sind-aktien-haram"];
     for (const slug of depot) {
       const { container, unmount } = kopf(`/blog/${slug}`);
       expect(ziele(container), slug).toContain("/check?art=depot&quelle=kopf");

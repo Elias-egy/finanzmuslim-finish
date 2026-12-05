@@ -27,7 +27,8 @@ const SEITEN = [
   { pfad: "/vergleich/krypto", Seite: VergleichKrypto, zielwort: "krypto börsen vergleich", ohne: "halal" },
   { pfad: "/vergleich/edelmetalle", Seite: VergleichEdelmetalle, zielwort: "edelmetalle kaufen", ohne: "halal gold" },
   { pfad: "/vergleich/steuersoftware", Seite: VergleichSteuersoftware, zielwort: "steuersoftware vergleich", enthaelt: "steuersoftware vergleich 2026" },
-  { pfad: "/vergleich/screening-apps", Seite: VergleichScreener, zielwort: "halal aktien prüfen", ohne: "zoya" },
+  // B15 Paket 1: Zielwort „halal aktien check“ (umstellen.tsv Z. 26), weiter ohne Zoya im Titel.
+  { pfad: "/vergleich/screening-apps", Seite: VergleichScreener, zielwort: "halal aktien check", ohne: "zoya" },
   { pfad: "/vergleich/etf-sparplan", Seite: VergleichEtfSparplan, zielwort: "etf sparplan vergleich" },
 ];
 

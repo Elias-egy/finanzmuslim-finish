@@ -21,10 +21,10 @@ export const ANKER_VERGLEICH = {
 
 /**
  * Ankertext eines Beitrags, den die Vergleiche verlinken (SEO85): Das Wort „trade republic alternative“ gehört der Kaufseite
- * /blog/trade-republic-alternative, der Depot-Vergleich verweist nur mit diesem Anker dorthin. Bewusst getrennt von
+ * /blog/trade-republic-halal (B1 Paket 1: dort steht der Abschnitt „Trade Republic Alternative“), der Depot-Vergleich verweist nur mit diesem Anker dorthin. Bewusst getrennt von
  * ANKER_VERGLEICH, das nur die Vergleichsseiten zählt.
  */
 export const ANKER_BEITRAG = {
-  "/blog/trade-republic-alternative": "Trade Republic Alternative",
+  "/blog/trade-republic-halal": "Trade Republic Alternative",
   "/blog/scalable-capital-vs-trade-republic": "Scalable Capital vs Trade Republic",
 } as const;

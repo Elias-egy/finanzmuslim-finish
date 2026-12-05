@@ -382,10 +382,9 @@ const faq: BeitragFrage[] = [
 const beschreibung =
   "Ist Trading haram? Warum Forex und CFDs nicht wie Handel, sondern wie eine Wette funktionieren und was ein islamisches Konto beim Broker wirklich ändert.";
 
-/** SEO106 (Umbau-Karte trading-forex-cfd): Title und H1 beginnen Wort für Wort mit der Adresse, das Plan-Wort „ist trading haram“ steht vorn in der Meta. */
-const TITLE_TAG = "Trading, Forex, CFD: Ist das haram? Der Guide 2026";
-/** SEO106 K-Korr2 (Prüfung 4, H4): H1 gleich dem Title, „Was 2026 im Islam gilt“ klang, als ändere sich das Urteil mit dem Jahr. */
-export const TITEL = TITLE_TAG;
+/** B14 Paket 1 (S/umstellen.tsv Z. 16): Hauptwort „ist trading haram“ (140, KD 19) vorn in Title und H1; die Adresse bleibt (Umzug nicht gebaut, P1 H12). */
+export const TITLE_TAG = "Ist Trading haram? Daytrading, Forex und CFDs im Islam";
+export const TITEL = "Ist Trading haram? Daytrading, Forex und CFDs";
 
 const TradingForexCfd = () => (
   <>

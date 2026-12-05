@@ -63,7 +63,7 @@ import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDe
  * oder ist ein geprüfter Satz aus halalDepotSaetze.ts beziehungsweise DEPOT_HALAL_SATZ (Belege dort). Kein eigenes Halal-Urteil über ein
  * Depot. Zu Wertpapierleihe und Kredit ab Start haben die Daten für diese drei keinen Wert; darum steht dazu nur die allgemeine Regel.
  *
- * Kein Doppel (Kannibalisierung): „trade republic alternative“ gehört /blog/trade-republic-alternative, „depot vergleich“ gehört
+ * Kein Doppel (Kannibalisierung): „trade republic alternative“ gehört /blog/trade-republic-halal (B1 Paket 1), „depot vergleich“ gehört
  * /vergleich/depot, „ist scalable capital halal“ steht in den Fragen des Depot-Vergleichs; „s broker vs trade republic“ steht nur im
  * Fließtext, nie als Überschrift. Partnerlinks: Scalable Capital und S Broker über ihren /out-Link aus den Daten, als unterstrichener
  * Name im Text mit Sternchen (wie zite den Namen verlinkt), der eine Hinweis zu Partnerlinks steht unten über den Fragen (Runde 3, kein Etikett
@@ -538,7 +538,7 @@ const PASST_FAELLE: Record<string, { id: string; knoten: ReactNode }> = {
           <li>Reichen dir {trE.x} Halal ETFs, bleib dabei und lass die Zinsfunktion aus.</li>
           <li>
             Für die fehlenden Halal ETFs nimmst du ein zweites Depot dazu. Was dafür passt, steht unter{" "}
-            <Base44Link href="/blog/trade-republic-alternative">{ANKER_BEITRAG["/blog/trade-republic-alternative"]}</Base44Link>.
+            <Base44Link href="/blog/trade-republic-halal">{ANKER_BEITRAG["/blog/trade-republic-halal"]}</Base44Link>.
           </li>
         </ul>
       </>

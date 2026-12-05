@@ -99,7 +99,6 @@ export const festeRouten: Route[] = [
 
   { pfad: "/blog", quelle: ["src/pages/Blog.tsx", "src/data/wissenBeitraege.ts"], changefreq: "weekly", prioritaet: "0.8" },
   { pfad: "/blog/halal-etf", quelle: ["src/pages/blog/HalalEtf.tsx", "src/data/halalEtfListe.ts"], changefreq: "monthly", prioritaet: "0.8" },
-  { pfad: "/blog/trade-republic-alternative", quelle: ["src/pages/blog/TradeRepublicAlternative.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/scalable-capital-vs-trade-republic", quelle: ["src/pages/blog/ScalableVsTradeRepublic.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/bestes-bankkonto-fuer-muslime", quelle: ["src/pages/blog/BestesBankkontoFuerMuslime.tsx", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/s-broker-vs-trade-republic", quelle: ["src/pages/blog/SBrokerVsTradeRepublic.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
@@ -128,7 +127,7 @@ export const festeRouten: Route[] = [
   wissenBeitrag("sind-versicherungen-haram", "IstVersicherungHaram.tsx"),
   wissenBeitrag("ist-leasing-haram", "IstLeasingHaram.tsx"),
   wissenBeitrag("ratenzahlung-haram", "RatenzahlungHaram.tsx"),
-  wissenBeitrag("auto-kaufen-ohne-zinsen-halal", "AutoKaufenOhneZinsen.tsx"),
+  wissenBeitrag("auto-kaufen-ohne-zinsen", "AutoKaufenOhneZinsen.tsx"),
   wissenBeitrag("kreditkarte-halal", "KreditkarteHalal.tsx"),
   wissenBeitrag("dispo-und-schulden", "DispoUndSchulden.tsx"),
   wissenBeitrag("trading-forex-cfd", "TradingForexCfd.tsx"),
@@ -306,8 +305,8 @@ export const wissenUmzug: [string, string][] = [
   ["/wissen/ist-versicherung-haram", "/blog/sind-versicherungen-haram"],
   // Titel und Adresse nach „halal kredit“ (250 Suchen vor „halal kredit ohne zinsen“ 40, Elias SEO69, SEITENKARTE Z. 45)
   ["/wissen/halal-kredit-ohne-zinsen", "/blog/halal-kredit"],
-  // Titel und Adresse nach „auto kaufen ohne zinsen halal“ (Ahrefs 70, Surfer 480; Elias SEO69 J7; SEO86)
-  ["/wissen/auto-kaufen-ohne-zinsen", "/blog/auto-kaufen-ohne-zinsen-halal"],
+  // B7 Paket 1 (Top-Level-Plan v2): der Umzug nach -halal (SEO86) ist zurückgenommen, die live Adresse bleibt wie auf main.
+  ["/wissen/auto-kaufen-ohne-zinsen", "/blog/auto-kaufen-ohne-zinsen"],
 ];
 
 export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
@@ -334,7 +333,9 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   // Alte Blog-Adresse der Versicherung (SEO69, Titel und Adresse nach „sind versicherungen haram“), ohne noindex wie oben.
   { von: "/blog/ist-versicherung-haram", nach: "/blog/sind-versicherungen-haram", seo: true },
   { von: "/blog/halal-kredit-ohne-zinsen", nach: "/blog/halal-kredit", seo: true },
-  { von: "/blog/auto-kaufen-ohne-zinsen", nach: "/blog/auto-kaufen-ohne-zinsen-halal", seo: true },
+  // B1 Paket 1 (Top-Level-Plan v2): Trade Republic Alternative ist mit /blog/trade-republic-halal zusammengelegt. Die Adresse war am 25.11.2026
+  // rund sechs Stunden live (78709385, zurück mit 3dae87d2), darum eine Zwischenseite mit Canonical aufs Ziel, ohne noindex wie die Umzüge oben.
+  { von: "/blog/trade-republic-alternative", nach: "/blog/trade-republic-halal", seo: true },
   // AG4 (23.11.2026, Elias: „bei der Anmeldung zum Guide kriegt man jetzt nur noch einen … finanzmuslim.com/guide“):
   // Es gibt einen Guide, den Halal Starter Guide. Jede alte Guide-Adresse führt auf /guide. Die alten PDF-Dateien
   // bleiben liegen (ein statischer Hoster kann ein PDF nicht umleiten) und enthalten jetzt denselben Guide.
@@ -393,7 +394,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/wissen/was-ist-riba", grund: "Weiterleitung auf /blog/zinsen-im-islam" },
   { pfad: "/blog/ist-versicherung-haram", grund: "Weiterleitung auf /blog/sind-versicherungen-haram (SEO69), ohne noindex" },
   { pfad: "/blog/halal-kredit-ohne-zinsen", grund: "Weiterleitung auf /blog/halal-kredit (SEO69), ohne noindex" },
-  { pfad: "/blog/auto-kaufen-ohne-zinsen", grund: "Weiterleitung auf /blog/auto-kaufen-ohne-zinsen-halal (SEO86), ohne noindex" },
+  { pfad: "/blog/trade-republic-alternative", grund: "Weiterleitung auf /blog/trade-republic-halal (B1 Paket 1, zusammengelegt), ohne noindex" },
   { pfad: "/wissen/halal-etfs", grund: "Weiterleitung auf /blog/halal-etf (SEO24), ohne noindex" },
   { pfad: "/reinigungsrechner", grund: "Weiterleitung auf /bereinigungsrechner, seit 05.09.2026 umbenannt" },
   { pfad: "/out/:kurzname", grund: "Partner-Weiterleitung, gehört nicht in den Index" },

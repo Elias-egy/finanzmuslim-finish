@@ -363,7 +363,7 @@ const TEXTE: Record<string, EintragsText> = {
     ],
     passtZu: "deinem Hauptkonto mit Gehalt, auch wenn du Bargeld einzahlen willst.",
     punkte: ["Girocard und Mastercard Debitkarte kosten 0 €", "Bargeld abheben ohne Grenze kostenlos", "Apple Pay oder Google Pay, im Ausland kosten Abheben und Bezahlen nichts"],
-    kosten: "0 € im Monat bei 500 € Geldeingang oder unter 30 Jahren, andernfalls 3,90 €.",
+    kosten: "0 € im Monat, ohne Bedingung und für jedes Alter.",
   },
   bbbank: {
     absaetze: [
@@ -391,7 +391,7 @@ const TEXTE: Record<string, EintragsText> = {
       "Trade Republic zahlt Zinsen auf dein Cash erst, wenn du die Zinsfunktion in der App einschaltest. Lass sie aus. Einen Dispo gibt es bei Trade Republic gar nicht.",
       <>
         Eine Girocard gibt es nicht, du zahlst mit der Visa Debitkarte. Wer ein Depot sucht, findet hier die{" "}
-        <TL to="/blog/trade-republic-alternative">Trade Republic Alternative</TL> und den Vergleich{" "}
+        <TL to="/blog/trade-republic-halal">Trade Republic Alternative</TL> und den Vergleich{" "}
         <TL to="/blog/scalable-capital-vs-trade-republic">Scalable Capital vs Trade Republic</TL>.
       </>,
     ],

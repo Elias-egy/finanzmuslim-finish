@@ -14,7 +14,8 @@ import {
   type InhaltEintrag,
   selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
-import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { kostenKurz } from "@/data/kostenKurz";
 import { TITELBILD } from "@/data/titelbilder";
 import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, depotOhneZinsen, depotReihe, tradeRepublic } from "@/data/depotRatgeber";
 import { zinsHinweis } from "@/data/zinsHinweise";
@@ -36,13 +37,19 @@ import { fotoDa } from "@/lib/blogFotos";
  * Halal: kein eigenes Urteil. Die Antwort auf die Frage im Titel steht nur aus den Daten des Depot-Vergleichs (zinsfreiAbStart „gut“ mit Beleg der Zinsseite
  * von Trade Republic, Zählungen mit Beleg der Wertpapierliste) und den geprüften Sätzen (DEPOT_HALAL_SATZ, halalDepotSaetze.ts, zinsHinweis). Trade Republic wird
  * nicht schlechtgeredet: Es geht ohne Zinsen, der Haken ist die Auswahl.
+ *
+ * B1 Paket 1 (Top-Level-Plan v2, 05.12.2026, S/umstellen.tsv Z. 2 und 3): /blog/trade-republic-alternative und diese Seite sind eine Seite.
+ * Hauptwort „trade republic halal“ (20), Title „Trade Republic halal? Zinsen abschalten, 6 Alternativen“, H1 nach Plan. H2 nach den gemessenen
+ * Wörtern: „Trade Republic Zinsen deaktivieren“ (90), „Trade Republic Alternative“ (1.600), „Ist Trade Republic halal?“ (20) und die KI-Frage
+ * „Was ist eine gute Trade Republic Alternative für Muslime?“ mit Antwort-Satz. Der erste Absatz beantwortet die Zinsfrage mit dem Beleg der
+ * Zinsseite von Trade Republic (quellen.zinsfreiAbStart.url). Die alte Adresse leitet hierher (routen.ts weiterleitungen, seo: true).
  */
 
 const PFAD = "/blog/trade-republic-halal";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
-const AKTUALISIERT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
+const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Anlageberatung. Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
 
@@ -87,6 +94,15 @@ const NR_EINS = nr1.anbieter;
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 const nrEinsE = must(anzahl(NR_EINS, "halalEtfsFonds"), "Halal ETFs der Nr. 1");
 const VORAN = depotReihe.slice(0, TR_PLATZ - 1);
+/** B1: die sechs Depots vor Trade Republic als „Trade Republic Alternative“ (wie bisher /blog/trade-republic-alternative, MAX_LISTE 6). */
+export const MAX_LISTE = 6;
+export const ALTERNATIVEN: RohAnbieter[] = VORAN.slice(0, MAX_LISTE);
+const N = ALTERNATIVEN.length;
+const platzIm = (a: RohAnbieter) => depotReihe.findIndex((x) => x.id === a.id) + 1;
+const orderKurz = (a: RohAnbieter) => euroWert(kostenKurz(a.id, "orderkosten") ?? a.werte.orderkosten);
+const etfVon = (a: RohAnbieter) => must(anzahl(a, "halalEtfsFonds"), `Halal ETFs ${a.name}`);
+/** Beleg der Zinsfrage: Zinsseite von Trade Republic aus dem Depot-Vergleich. */
+export const TR_ZINS_QUELLE = String(tr.quellen?.zinsfreiAbStart?.url ?? "");
 
 /** Aussagen, die fest im Text stehen und nur gelten, solange die Daten sie tragen (Test tradeRepublicHalal.test.tsx). */
 export const DATEN_AUSSAGEN = {
@@ -106,17 +122,19 @@ export const DATEN_AUSSAGEN = {
   nrEinsMehrEtfs: nrEinsE.x > trE.x && Boolean(NR_EINS.link),
   /** Trade Republic liegt nicht auf Platz 1 (sonst kein Abschnitt „Alternativen“) */
   nichtPlatzEins: TR_PLATZ > 1,
+  /** B1: sechs Alternativen vor Trade Republic, alle mit mehr Halal ETFs und ohne Zinsen nutzbar */
+  sechsAlternativen: N === 6 && ALTERNATIVEN.every((a) => etfVon(a).x > trE.x && a.werte.zinsfreiAbStart === "gut"),
 };
 
 /* ------------------------------------------------------------------ */
 /* Titel, Meta                                                         */
 /* ------------------------------------------------------------------ */
 
-/** H1 wortgleich die Karte C5 (THEMEN Z. 559). */
-export const TITEL = "Ist Trade Republic halal? Erfahrungen 2026 mit Zinsen, Kosten und Halal ETFs";
-/** Title-Tag unter 60 Zeichen (P3): die Frage vorn, „Erfahrungen“, Jahr und das größte Nebenwort „Zinsen“ (trade republic zinsen, 19.000). */
-export const TITLE_TAG = "Ist Trade Republic halal? Erfahrungen 2026 mit Zinsen";
-export const META = `Ist Trade Republic halal? So schaltest du die Zinsen ab, das kostet es, und diese ${trE.x} von ${trE.y} Halal ETFs kaufst du dort. Platz ${TR_PLATZ} von ${depotAnzahl} in unserem Vergleich.`;
+/** B1 (Plan v2 Abschnitt 9): H1 beginnt wortgleich mit dem Hauptwort „Trade Republic halal“. */
+export const TITEL = "Trade Republic halal? Was Muslime bei Zinsen und Depot wissen müssen";
+/** Title-Tag unter 60 Zeichen (P1 S1): Hauptwort vorn, dazu „Zinsen abschalten“ und die Alternativen. */
+export const TITLE_TAG = `Trade Republic halal? Zinsen abschalten, ${N} Alternativen`;
+export const META = `Trade Republic halal? So schaltest du die Zinsen ab, das kostet es, und ${trE.x} von ${trE.y} Halal ETFs kaufst du dort. Dazu ${N} Alternativen aus unserem Vergleich.`;
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt: Trade Republic für Muslime" },
@@ -126,11 +144,12 @@ const H = {
   sukukGold: { id: "islamische-anleihen-und-gold", text: "Islamische Anleihen und Gold" },
   sparplan: { id: "sparplan", text: "Sparplan" },
   kosten: { id: "trade-republic-kosten", text: "Trade Republic Kosten" },
-  passt: { id: "passt-trade-republic-zu-dir", text: "Passt Trade Republic zu dir als Muslim?" },
-  zinsen: { id: "trade-republic-zinsen", text: "Trade Republic Zinsen: so schaltest du sie aus" },
+  zinsen: { id: "trade-republic-zinsen-deaktivieren", text: "Trade Republic Zinsen deaktivieren" },
+  passt: { id: "ist-trade-republic-halal", text: "Ist Trade Republic halal?" },
   kredit: { id: "kredit-und-derivate", text: "Kredit und Derivate" },
   auswahl: { id: "halal-auswahl", text: "Die Halal-Auswahl" },
-  alternativen: { id: "alternativen", text: "Alternativen aus unserem Vergleich" },
+  alternativen: { id: "trade-republic-alternative", text: "Trade Republic Alternative" },
+  kiFrage: { id: "gute-trade-republic-alternative", text: "Was ist eine gute Trade Republic Alternative für Muslime?" },
   fazit: { id: "fazit", text: "Fazit" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Trade Republic und halal" },
 } as const;
@@ -143,11 +162,16 @@ const INHALT: InhaltEintrag[] = [
   { id: H.sukukGold.id, titel: H.sukukGold.text, tief: true },
   { id: H.sparplan.id, titel: H.sparplan.text, tief: true },
   { id: H.kosten.id, titel: H.kosten.text, tief: true },
+  { id: H.zinsen.id, titel: H.zinsen.text },
   { id: H.passt.id, titel: H.passt.text },
-  { id: H.zinsen.id, titel: H.zinsen.text, tief: true },
   { id: H.kredit.id, titel: H.kredit.text, tief: true },
   { id: H.auswahl.id, titel: H.auswahl.text, tief: true },
-  ...(DATEN_AUSSAGEN.nichtPlatzEins ? [{ id: H.alternativen.id, titel: H.alternativen.text }] : []),
+  ...(DATEN_AUSSAGEN.nichtPlatzEins
+    ? [
+        { id: H.alternativen.id, titel: H.alternativen.text },
+        { id: H.kiFrage.id, titel: H.kiFrage.text },
+      ]
+    : []),
   { id: H.fazit.id, titel: H.fazit.text },
   { id: H.fragen.id, titel: H.fragen.text },
 ];
@@ -284,11 +308,17 @@ const TradeRepublicHalal = () => (
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       <Fliesstext>
-        <p>Du hast Trade Republic auf dem Handy und fragst dich: Darf ich das als Muslim nutzen?</p>
+        {/* B1 (Hebel 3, Antwort zuerst): der erste Absatz beantwortet die Zinsfrage mit Hauptwort, Zahl und dem Beleg von Trade Republic. */}
         <p>
-          {DATEN_AUSSAGEN.ohneZinsen ? "Trade Republic kannst du ohne Zinsen nutzen, wenn die Zinsfunktion in der App aus ist. " : ""}
-          Dort kaufst du {trE.x} der {trE.y} Halal ETFs und Fonds aus unserem Vergleich. Hier steht, was das für dich heißt.
+          {DATEN_AUSSAGEN.zinsenNurAufWunsch
+            ? "Bei Trade Republic laufen Zinsen erst, wenn du sie selbst einschaltest, und du kannst sie in der App deaktivieren: So steht es auf der "
+            : "Wie Trade Republic Zinsen auf dein Guthaben zahlt, steht auf der "}
+          <a href={TR_ZINS_QUELLE} target="_blank" rel="noopener noreferrer">
+            Zinsseite von Trade Republic
+          </a>
+          . Dort kaufst du {trE.x} der {trE.y} Halal ETFs und Fonds aus unserem Vergleich.
         </p>
+        <p>Du hast Trade Republic auf dem Handy und fragst dich, ob du das als Muslim nutzen darfst. Hier steht, was das für dich heißt.</p>
       </Fliesstext>
 
       {/* Aufruf 1 (ENDSYSTEM 2.4 c Nr. 3): Platz der Marke im Vergleich und die Top 3; Ziel das Top-3-Freebie (R1.43). */}
@@ -392,13 +422,23 @@ const TradeRepublicHalal = () => (
       </section>
 
       <section>
-        <H2 id={H.passt.id}>{H.passt.text}</H2>
-        <H3 id={H.zinsen.id}>{H.zinsen.text}</H3>
+        <H2 id={H.zinsen.id}>{H.zinsen.text}</H2>
         <Fliesstext>
+          <p>{ZINS_AUS_SCHRITTE} Danach bekommst du auf Geld, das nicht angelegt ist, keine Zinsen mehr.</p>
           <p>{ZINS_RIBA}</p>
           <p>{zinsTr}</p>
-          <p>{ZINS_AUS_SCHRITTE} Wie viel Zinsen Trade Republic gerade zahlt, ist für dich egal: Du lässt sie aus.</p>
+          <p>Wie viel Zinsen Trade Republic gerade zahlt, ist für dich egal: Du lässt sie aus.</p>
           <p>{ZINS_SPENDEN}</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.passt.id}>{H.passt.text}</H2>
+        <Fliesstext>
+          <p>
+            {DATEN_AUSSAGEN.ohneZinsen ? "Trade Republic kannst du ohne Zinsen nutzen, wenn die Zinsfunktion in der App aus ist. " : ""}
+            {DEPOT_HALAL_SATZ}
+          </p>
         </Fliesstext>
         <H3 id={H.kredit.id}>{H.kredit.text}</H3>
         <Fliesstext>
@@ -423,11 +463,37 @@ const TradeRepublicHalal = () => (
           <H2 id={H.alternativen.id}>{H.alternativen.text}</H2>
           <Fliesstext>
             <p>
-              Vor Trade Republic liegen in unserem Vergleich {VORAN.length} Depots. Die ersten drei sind {reihe(VORAN.slice(0, 3).map((a) => a.name))}.
+              Vor Trade Republic liegen in unserem Vergleich {VORAN.length} Depots.{" "}
+              {DATEN_AUSSAGEN.sechsAlternativen
+                ? `Bei den ersten ${N} kaufst du mehr Halal ETFs und Fonds als bei Trade Republic, und dein Guthaben bleibt ohne Zinsen.`
+                : `Die ersten ${N} stehen in der Tabelle.`}
+            </p>
+          </Fliesstext>
+          <div className={TABELLE_KLASSE} data-liste="tr-alternativen">
+            <RuhigeTabelle
+              merkmalTitel="Depot"
+              beschriftung={`Trade Republic Alternative: die ${N} Depots vor Trade Republic in unserem Vergleich mit Platz, Halal ETFs und Fonds und Kosten je Order`}
+              spalten={["Platz", "Halal ETFs und Fonds", "Order"]}
+              zeilen={ALTERNATIVEN.map((a) => ({
+                schluessel: a.id,
+                merkmal: a.name,
+                werte: [`${platzIm(a)} von ${depotAnzahl}`, `${etfVon(a).x} von ${etfVon(a).y}`, orderKurz(a)],
+              }))}
+            />
+          </div>
+        </section>
+      )}
+
+      {DATEN_AUSSAGEN.nichtPlatzEins && (
+        <section>
+          <H2 id={H.kiFrage.id}>{H.kiFrage.text}</H2>
+          <Fliesstext>
+            <p>
+              Eine gute Trade Republic Alternative ist {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} in unserem Vergleich, mit {nrEinsE.x} der {nrEinsE.y} Halal ETFs und
+              Fonds, bei Trade Republic {trE.x}.
             </p>
             <p>
-              {NR_EINS.name} liegt auf Platz {nr1.platz}. Dort kaufst du {nrEinsE.x} der {nrEinsE.y} Halal ETFs und Fonds, bei Trade Republic {trE.x}. Mehr Depots stehen unter{" "}
-              <TL to="/blog/trade-republic-alternative">{ANKER_BEITRAG["/blog/trade-republic-alternative"]}</TL>.
+              Die ersten drei sind {reihe(VORAN.slice(0, 3).map((a) => a.name))}.
             </p>
           </Fliesstext>
         </section>
