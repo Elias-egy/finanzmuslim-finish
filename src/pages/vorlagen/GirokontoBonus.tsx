@@ -86,13 +86,6 @@ const Haken = ({ children }: { children: ReactNode }) => (
   </li>
 );
 
-/** Die drei Stellen, an denen ein normales Konto Zinsen bringen kann: Titel und ein Satz, ohne Fachwort. */
-const PROBLEME: { titel: string; text: string }[] = [
-  { titel: "Zinsen auf dein Guthaben", text: "Manche Banken zahlen dir Zinsen, ohne dass du etwas tust." },
-  { titel: "Ein Dispo, den du nie wolltest", text: "Manche Banken räumen dir automatisch einen Dispo ein. Das ist ein Kredit, und Kredite kosten Zinsen." },
-  { titel: "Ein Sparkonto, das mitkommt", text: "Manche Banken eröffnen gleich ein Tagesgeldkonto dazu. Es zahlt Zinsen, sobald Geld darauf liegt." },
-];
-
 const norisbank = BONUS_KONTEN[0];
 const alternativen = BONUS_KONTEN.slice(1);
 
@@ -217,13 +210,14 @@ const GirokontoBonus = () => {
           <section className="mt-14" data-vk1-mass>
             <Ueberschrift>Daran messe ich jedes Konto</Ueberschrift>
             <p className="mt-4 text-[18px] leading-snug text-foreground">
-              Ich habe {KONTEN_VERGLICHEN} Konten verglichen. Ein Konto muss vier Dinge können:
+              Ich habe {KONTEN_VERGLICHEN} Konten verglichen. Ein Konto muss diese Dinge können:
             </p>
             <ul className="mt-5 grid gap-3.5 text-[18px] leading-snug text-foreground">
-              <Haken>Keine Zinsen ab dem ersten Tag</Haken>
-              <Haken>Kein Dispo, den du nicht beantragt hast</Haken>
-              <Haken>Eine Karte ohne Kredit</Haken>
-              <Haken>Kontoführung und Karte ohne Kosten</Haken>
+              <Haken>Ohne Zinsen nutzbar</Haken>
+              <Haken>Kontoführung ohne Kosten</Haken>
+              <Haken>Europaweit nutzbar: Bezahlen und Abheben im Ausland</Haken>
+              <Haken>Filialen, wenn du Bargeld einzahlen willst</Haken>
+              <Haken>Bargeld abheben ohne Gebühr</Haken>
             </ul>
           </section>
 
@@ -248,32 +242,11 @@ const GirokontoBonus = () => {
             </div>
           </section>
 
-          {/* 5. Warum nicht jedes Konto passt, für Leute ohne Vorwissen */}
-          <section className="mt-14" data-vk1-warum>
-            <Ueberschrift>Darum passt nicht jedes Konto</Ueberschrift>
-            <p className="mt-4 text-[18px] leading-snug text-foreground">
-              Als Muslim musst du Zinsen meiden. Viele Muslime wissen nicht, dass sie bei einem Konto an drei Stellen stecken können.
-            </p>
-            <ol className="mt-6 grid gap-4">
-              {PROBLEME.map((p, i) => (
-                <li key={p.titel} className="flex gap-4 rounded-xl border border-border bg-card p-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-[15px] font-extrabold text-primary-foreground">
-                    {i + 1}
-                  </span>
-                  <p className="text-[17px] leading-snug text-foreground">
-                    <b className="block text-[18px] leading-tight">{p.titel}</b>
-                    <span className="mt-1.5 block">{p.text}</span>
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          {/* 6. Einwand „Wechseln dauert lange“ */}
+          {/* 5. Einwand „Wechseln dauert lange“ */}
           <section className="mt-14" data-vk1-wechsel>
             <Ueberschrift>Du musst nichts wechseln</Ueberschrift>
             <p className="mt-4 text-[18px] leading-snug text-foreground">
-              Du eröffnest nur ein neues Konto, online per Video-Ident oder Post-Ident. Dein altes Konto bleibt, bis du es nicht mehr brauchst.
+              Du öffnest in 10 Minuten ein neues Konto. Dein altes Konto bleibt, bis du es nicht mehr brauchst.
             </p>
             <p className="mt-4 text-[18px] leading-snug text-foreground">
               Willst du später ganz umziehen, hilft der Kontowechsel-Service: Er meldet Arbeitgeber, Lastschriften und Daueraufträge für dich um.
@@ -283,7 +256,7 @@ const GirokontoBonus = () => {
             </div>
           </section>
 
-          {/* 7. Alternativen in zweitem Rang; hier endet die Seite für die Messung (freebie_ende) */}
+          {/* 6. Alternativen in zweitem Rang; hier endet die Seite für die Messung (freebie_ende) */}
           <section ref={ende} className="mt-14" data-vk1-top3>
             <p className="text-[20px] font-extrabold leading-tight text-foreground">Lieber eine Alternative?</p>
             <ul className="mt-4 grid gap-4">
