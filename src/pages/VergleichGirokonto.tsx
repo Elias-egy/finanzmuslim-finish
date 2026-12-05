@@ -19,12 +19,14 @@ const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Girokonto" };
 const AKTUALISIERT = UPDATE_TAG;
 
 /**
- * SEO90 G2: Title und Meta nach einer Regel: Hauptwort „Girokonto Vergleich“ (14.000 Suchen, Ahrefs 26.11.) plus Jahr plus „für Muslime“, kein
- * Doppelpunkt, Title unter 60 Zeichen. Meta mit Hauptwort, Zahl der Konten und zwei Zahlen aus den Daten (ohne Zinsen nutzbar, ohne Dispo ab
- * Start) und „Halal Girokonto“ (VG22, SEO99), 150 bis 160 Zeichen. Alle Zahlen kommen aus derselben Quelle wie die Kennzahl im Kopf und der Text.
+ * SEO106 (Beitragsplan Gruppe 1, Vault data/seo/quellen/semrush-2026-12/beitragsplan/): Title, H1 und Meta beginnen mit dem Zielwort „halal girokonto“
+ * (20 Suchen, keine Google-Liste); das große Wort „girokonto vergleich“ (14.800, KD 65, oben Finanzfluss, Finanztip, Check24) steht weiter wortgleich
+ * darin. Elias SEO105-13: „uns ganz klar in die Nische gehen“. „Halal“ benennt das Thema der Seite (Auszeichnung „Bestes Halal-Girokonto“, Kriterien),
+ * kein Urteil über einzelne Banken. Vorher SEO90 G2: „Girokonto Vergleich 2026 für Muslime“. Title unter 60 Zeichen, Meta 150 bis 160 mit den Zahlen
+ * aus derselben Quelle wie die Kennzahl im Kopf und der Text.
  */
-const SEO_TITEL = "Girokonto Vergleich 2026 für Muslime | finanzmuslim";
-const SEO_TEXT = `Girokonto Vergleich 2026 für Muslime: ${girokontoAnzeige.length} Konten geprüft, ${giroOhneZinsen} ohne Zinsen nutzbar, ${giroOhneDispo} ohne Dispo ab Start. Halal Girokonto finden, mit Kosten in Euro im Blick.`;
+const SEO_TITEL = "Halal Girokonto Vergleich 2026 | finanzmuslim";
+const SEO_TEXT = `Halal Girokonto Vergleich 2026 für Muslime: ${girokontoAnzeige.length} Konten geprüft, ${giroOhneZinsen} ohne Zinsen nutzbar, ${giroOhneDispo} ohne Dispo ab Start. Finde dein Konto mit Kosten in Euro im Blick.`;
 
 /** „Besonders“ je Konto: nur, was Finanzfluss unter „Besondere Eigenschaften“ nennt (`girokontoBesondersDaten.ts`). */
 const BESONDERS: Record<string, string[]> = Object.fromEntries(
@@ -91,7 +93,7 @@ const VergleichGirokonto = () => (
   <VergleichsSeite
     pfad="/vergleich/girokonto"
     brotkrumen="Girokonto-Vergleich"
-    titel="Girokonto Vergleich 2026"
+    titel="Halal Girokonto Vergleich 2026"
     untertitel={`Das beste Girokonto für Muslime ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
     auszeichnungen={AUSZEICHNUNGEN}

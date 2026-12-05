@@ -29,6 +29,16 @@ const PARTNER_NAMEN = (() => {
 })();
 const NUR_WINDOWS = steuerAnzeige.filter((a) => a.werte.plattform === "nur Windows").length;
 
+/**
+ * SEO106 (Beitragsplan Gruppe 1; Semrush On Page Checker 05.12.2026: „vergleich steuerprogramme“ in Title und H1): Title und H1 beginnen
+ * wortgleich mit dem gemessenen Wort „vergleich steuerprogramme“ (140 Suchen). „Steuersoftware Vergleich“ klingt geläufiger, hat in den Quellen
+ * aber keine gemessene Zahl (Kopfblatt SEO: Schreibweise des gemessenen Hauptworts). Der Doppelpunkt im Title ist erlaubt (Elias SEO99-17, 02.12.).
+ * Vorher: Title „Steuersoftware Vergleich 2026: Preise und Leistungen“, H1 „Steuersoftware im Vergleich“.
+ */
+const SEO_TITEL = "Vergleich Steuerprogramme 2026: Preise und Leistungen";
+const H1 = "Vergleich Steuerprogramme 2026";
+const SEO_TEXT = `Vergleich Steuerprogramme 2026: ${zahlwort(ANZAHL, true)} Programme von ELSTER bis WISO. Sieh Preis, Zahlung erst bei Abgabe und Kapitalerträge. ${zahlwort(KOSTENLOS, true)} davon kosten gar nichts.`;
+
 const Reihenfolge = () => (
   <section className="mt-4 rounded-lg border border-border px-4 py-3 lg:mt-10 lg:px-6 lg:py-5">
     <p className="text-[14px] leading-snug text-muted-foreground lg:hidden">
@@ -158,10 +168,10 @@ const VergleichSteuersoftware = () => (
   <VergleichsSeite
     pfad="/vergleich/steuersoftware"
     brotkrumen="Steuersoftware"
-    titel="Steuersoftware im Vergleich"
+    titel={H1}
     untertitel={`${zahlwort(ANZAHL, true)} Programme für die Steuererklärung: was sie kosten, wann du zahlst und welche Einkünfte sie annehmen`}
-    seoTitel="Steuersoftware Vergleich 2026: Preise und Leistungen"
-    seoText={`${zahlwort(ANZAHL, true)} Steuerprogramme im Vergleich: ELSTER, CHECK24, WISO, Taxfix und mehr. Preis, Zahlung erst bei Abgabe, Kapitalerträge und Vermietung.`}
+    seoTitel={SEO_TITEL}
+    seoText={SEO_TEXT}
     einheit="Programme"
     einleitung={
       <>

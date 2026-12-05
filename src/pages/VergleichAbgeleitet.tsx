@@ -296,11 +296,14 @@ const SPARPLAN_KRITERIEN = [
   { titel: "Kein Kredit ab Start", text: "Räumt dir das Depot ab der Eröffnung einen Kredit ein, zählen die Halal-Merkmale 10 % weniger." },
 ];
 
+/* SEO106 (Beitragsplan Gruppe 1): Zielwort „etf sparplan vergleich“ (590, KD 63) bleibt. Title beginnt schon wortgleich damit; die H1 verliert
+   die Bindestriche („ETF-Sparplan-Vergleich 2026“), damit sie wortgleich mit dem gemessenen Wort beginnt wie bei Depot und Girokonto
+   (Kopfblatt SEO, Prüfzeilen). Meta unverändert (158 Zeichen). */
 export const VergleichEtfSparplan = () => (
   <VergleichsSeite
     pfad="/vergleich/etf-sparplan"
     brotkrumen="ETF-Sparplan-Vergleich"
-    titel="ETF-Sparplan-Vergleich 2026"
+    titel="ETF Sparplan Vergleich 2026"
     untertitel={`Die besten Sparplan-Depots für Muslime ${UPDATE_MONAT}`}
     seoTitel="ETF Sparplan Vergleich 2026 für Muslime | finanzmuslim"
     auszeichnungen={{ nummerEins: "Bestes Sparplan-Depot" }}

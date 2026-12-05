@@ -17,7 +17,9 @@ import { giroFragen } from "@/data/giroRatgeber";
 
 // SEO90 (30.11.2026): Die drei Vergleiche tragen das Hauptwort mit den meisten Suchen vorn (Ahrefs 25./26.11.: „depot vergleich“ 3.700 gegen „bestes depot“ 700,
 // „girokonto vergleich“ 14.000, „geschäftskonto vergleich“ 15.000). SEO81 (25.11.) hatte das Depot auf „bestes depot“ umgestellt, das war überholt.
-// Title: Hauptwort, Jahr, „für Muslime“, „| finanzmuslim“, unter 60 Zeichen, nie ein Doppelpunkt (Regelbuch seo-und-blog, Nie). Meta 150 bis 160 Zeichen.
+// Title: Hauptwort, Jahr, „| finanzmuslim“, unter 60 Zeichen. Meta 150 bis 160 Zeichen. Doppelpunkt: seit 02.12.2026 wieder erlaubt (Regelbuch seo-und-blog.md,
+// Nie Z. 144; Elias raw/2026-12-02-elias-seo99-17: „Darf der Doppelpunkt wieder in die Titel? Na klar“), Vorbild ein kurzer Zusatz nach dem Doppelpunkt:
+// höchstens einer. Vorher (03.11.) „Titel nie mit Doppelpunkt“.
 // SEO93-04 (01.12.2026), Elias: „Es gibt einen Unterschied zwischen Blog oder ich mache einen Girokonto-Vergleich wie bei Finanzfluss. Und darunter noch
 // sozusagen ein Beschreibungsblock.“ (Vault raw/2026-12-01-elias-seo93-04-vergleich-wie-finanzfluss-kein-blog-dezember-update.md). Die Blog-Bausteine aus
 // SEO90 (Das Wichtigste, Autor mit LinkedIn, Veröffentlicht und Aktualisiert, datePublished und author im Schema) sind auf Vergleichen verboten; oben
@@ -47,6 +49,7 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         <Seite />
       </MemoryRouter>,
     );
+  const hoechstensEinDoppelpunkt = (s: string | null | undefined) => ((s ?? "").match(/:/g) ?? []).length <= 1;
   const meta = () => document.head.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
   const webPage = () =>
     [...document.head.querySelectorAll('script[type="application/ld+json"]')]
@@ -54,19 +57,20 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
       .find((k) => k["@type"] === "WebPage");
 
   const SEITEN = [
-    { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot", h1: "Depot Vergleich 2026", title: "Depot Vergleich 2026 für Muslime | finanzmuslim", anzeige: depotAnzeige },
-    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto", h1: "Girokonto Vergleich 2026", title: "Girokonto Vergleich 2026 für Muslime | finanzmuslim", anzeige: girokontoAnzeige },
+    // SEO106 (Beitragsplan Gruppe 1): Depot und Girokonto tragen das Halal-Wort vorn, das große Wort steht wortgleich darin.
+    { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot", h1: "Halal Depot Vergleich 2026", title: "Halal Depot Vergleich 2026 | finanzmuslim", anzeige: depotAnzeige },
+    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto", h1: "Halal Girokonto Vergleich 2026", title: "Halal Girokonto Vergleich 2026 | finanzmuslim", anzeige: girokontoAnzeige },
     { name: "Geschäftskonto", Seite: VergleichGeschaeftskonto, pfad: "/vergleich/geschaeftskonto", h1: "Geschäftskonto Vergleich 2026", title: "Geschäftskonto Vergleich 2026 für Muslime | finanzmuslim", anzeige: geschaeftskontoAnzeige },
   ];
 
   for (const { name, Seite, pfad, h1, title, anzeige } of SEITEN) {
     describe(name, () => {
-      it("Title beginnt mit dem Hauptwort, endet mit der Marke, hat unter 60 Zeichen und keinen Doppelpunkt; H1 ist das Hauptwort mit Jahr", () => {
+      it("Title beginnt mit dem Hauptwort, endet mit der Marke, hat unter 60 Zeichen und höchstens einen Doppelpunkt; H1 ist das Hauptwort mit Jahr", () => {
         const { container } = zeige(Seite, pfad);
         expect(container.querySelector("h1")?.textContent).toBe(h1);
         expect(document.title).toBe(title);
         expect(document.title.length).toBeLessThan(60);
-        expect(document.title).not.toContain(":");
+        expect(hoechstensEinDoppelpunkt(document.title)).toBe(true);
       });
 
       it("Meta beginnt mit dem Hauptwort, hat 150 bis 160 Zeichen und trägt die Zahlen aus den Daten", () => {
@@ -128,10 +132,10 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         expect(text).toContain("Aktualisiert am: 3. Dezember 2026");
       });
 
-      it("Title und H1 ohne Doppelpunkt, Title unter 60 Zeichen mit „| finanzmuslim“", () => {
+      it("Title und H1 mit höchstens einem Doppelpunkt, Title unter 60 Zeichen mit „| finanzmuslim“", () => {
         const { container } = zeige(Seite, pfad);
-        expect(container.querySelector("h1")?.textContent).not.toContain(":");
-        expect(document.title).not.toContain(":");
+        expect(hoechstensEinDoppelpunkt(container.querySelector("h1")?.textContent)).toBe(true);
+        expect(hoechstensEinDoppelpunkt(document.title)).toBe(true);
         expect(document.title.length).toBeLessThan(60);
         expect(document.title.endsWith(" | finanzmuslim")).toBe(true);
       });
@@ -197,12 +201,12 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
     { name: "Depot", Seite: VergleichDepot, pfad: "/at/vergleich/depot", h1: "Depot Vergleich Österreich 2026", title: "Depot Vergleich Österreich 2026 für Muslime | finanzmuslim" },
     { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/at/vergleich/girokonto", h1: "Girokonto Vergleich Österreich 2026", title: "Girokonto Vergleich Österreich 2026 für Muslime" },
   ]) {
-    it(`Österreich ${name}: eigener Title unter 60 Zeichen ohne Doppelpunkt, H1 mit Land, Meta 150 bis 160 Zeichen mit der Zahl der Länderliste`, () => {
+    it(`Österreich ${name}: eigener Title unter 60 Zeichen mit höchstens einem Doppelpunkt, H1 mit Land, Meta 150 bis 160 Zeichen mit der Zahl der Länderliste`, () => {
       const { container } = zeige(Seite, pfad);
       expect(container.querySelector("h1")?.textContent).toBe(h1);
       expect(document.title).toBe(title);
       expect(document.title.length).toBeLessThan(60);
-      expect(document.title).not.toContain(":");
+      expect(hoechstensEinDoppelpunkt(document.title)).toBe(true);
       expect(document.title).not.toContain("(");
       const m = meta();
       expect(m.startsWith(title.split(" | ")[0])).toBe(true);

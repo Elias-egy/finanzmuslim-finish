@@ -4369,6 +4369,8 @@ export const OESTERREICH: LandDaten = {
   "krypto": {
     entwurf: false,
     stand: "30.11.2026",
+    // SEO106: eigene Meta, weil die geerbte mit „Für Österreich.“ über 160 Zeichen lag (169); 150 bis 160 Zeichen.
+    seoText: "Krypto Börsen Vergleich 2026 für Muslime in Österreich: {anzahl} Angebote ohne Zinsen nutzbar. Sieh, wo du echte Coins bekommst und sie auf die eigene Wallet holst.",
     quellenHinweis: "Basis: Finanzfluss Krypto-Börsen-Vergleich (Deutschland), Stand 14.09.2026, für Anbieter mit demselben Angebot in Österreich; Trade Republic mit Belegen für Österreich. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Eine Krypto-Börse ist der Ort, an dem du Bitcoin und andere Coins kaufst. Ich habe {anzahl} Anbieter verglichen, die du mit Wohnsitz in Österreich nutzen kannst, vor allem danach, ob du echte Coins bekommst, sie auf deine eigene Wallet holen kannst und ob dein Guthaben ab Start ohne Zinsen und ohne Staking liegt."],
     reihenfolge: ["bitvavo-standard-at", "finst-standard-at", "bitpanda-standard-at", "trade-republic-krypto-at"],
@@ -5738,6 +5740,8 @@ export const OESTERREICH: LandDaten = {
   "etf-sparplan": {
     entwurf: false,
     stand: "01.12.2026",
+    // SEO106: eigene Meta, weil die geerbte mit „Für Österreich.“ über 160 Zeichen lag (173) und „ab 1 €“ nur für Deutschland belegt ist.
+    seoText: "ETF Sparplan Vergleich 2026 für Muslime in Österreich: {anzahl} Depots mit kostenlosem Sparplan, in denen du Halal-ETFs ohne Zinsen besparen kannst, Monat für Monat.",
     quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026; Sparplan-Angebote für Österreich laut justETF, Stand 11/2026. Halal-ETFs und Fonds: Zulassung laut FMA-Register, abgefragt am 01.12.2026; kaufbar nach den Listen der Anbieter (Stand 01.12.2026). Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Jeden Monat ein fester Betrag, automatisch angelegt: So bauen die meisten ihr Vermögen auf. Ich habe {anzahl} Depots verglichen, in denen der ETF-Sparplan für Kunden in Österreich nichts kostet und die sechs in Österreich zugelassenen Halal-ETFs und Fonds kaufbar sind."],
     kriterien: [{"titel": "Sparplan kostenlos", "text": "Die Ausführung des ETF-Sparplans kostet 0 €, ganz oder bei den großen Fondsgesellschaften. Nur solche Depots stehen hier."}, {"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Nur mit Beleg des Anbieters steht ein Depot hier."}, {"titel": "Halal-ETF für Österreich", "text": "Kannst du dort den iShares MSCI World Islamic besparen? Für ihn bestätigt BlackRock die Zulassung in Österreich. Gezählt werden alle sechs Halal-ETFs und Fonds mit Zulassung für Österreich."}],

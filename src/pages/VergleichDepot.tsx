@@ -18,12 +18,15 @@ const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Depot", meisteHalal: "Meiste 
 const STAND = juengsterStand(depotAnzeige, "23.11.2026");
 
 /**
- * SEO90 D1: Title, H1 und Meta beginnen mit dem Hauptwort „Depot Vergleich“ (3.700 Suchen gegen 700 bei „bestes depot“, Ahrefs 26.11., KEYWORD-LANDKARTE
- * Regel 1: der Titel nimmt die Schreibweise mit den meisten Suchen). „Das beste Depot für Muslime“ steht in der Unterzeile. Kein Doppelpunkt
- * (Regelbuch seo-und-blog, Nie). Die Zahlen kommen aus den Daten. Title unter 60, Meta 150 bis 160 Zeichen (Test vergleichDepotKopf).
+ * SEO106 (Beitragsplan Gruppe 1, Vault data/seo/quellen/semrush-2026-12/beitragsplan/): Title, H1 und Meta beginnen mit dem Zielwort „halal depot“
+ * (20 Suchen, ChatGPT nennt diese Seite auf Platz 1 für „Welches Depot ist halal in Deutschland?“). Das große Wort „depot vergleich“ (3.600, KD 48)
+ * steht weiter wortgleich darin: „Halal Depot Vergleich“. Elias SEO105-13: „uns ganz klar in die Nische gehen“. „Halal“ benennt das Thema der Seite
+ * (Auszeichnung „Bestes Halal-Depot“, Kriterien), kein Urteil über einzelne Anbieter. Vorher SEO90 D1: „Depot Vergleich 2026 für Muslime“.
+ * Die Zahlen kommen aus den Daten. Title unter 60, Meta 150 bis 160 Zeichen (Tests vergleichDepotKopf, vergleichTitelZielwort).
  */
-const SEO_TITEL = "Depot Vergleich 2026 für Muslime | finanzmuslim";
-const SEO_TEXT = `Depot Vergleich 2026 für Muslime: ${depotAnzeige.length} Depots geprüft, ${depotOhneZinsen} ohne Zinsen nutzbar. Das Halal-Depot mit Halal-ETFs, Sukuk und Gold, Kosten in Euro direkt im Blick.`;
+const SEO_TITEL = "Halal Depot Vergleich 2026 | finanzmuslim";
+const H1 = "Halal Depot Vergleich 2026";
+const SEO_TEXT = `Halal Depot Vergleich 2026 für Muslime: ${depotAnzeige.length} Depots geprüft, ${depotOhneZinsen} ohne Zinsen nutzbar. Finde dein Depot für Halal-ETFs, Sukuk und Gold, mit den Kosten in Euro.`;
 
 const ReihenfolgeSatz = () => (
   <>
@@ -112,10 +115,10 @@ const VergleichDepot = () => (
   <VergleichsSeite
     pfad="/vergleich/depot"
     brotkrumen="Depot-Vergleich"
-    titel="Depot Vergleich 2026"
+    titel={H1}
     untertitel={`Das beste Depot für Muslime ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
-    schemaHeadline="Depot Vergleich 2026"
+    schemaHeadline={H1}
     auszeichnungen={AUSZEICHNUNGEN}
     seoText={SEO_TEXT}
     einheit="Depots"

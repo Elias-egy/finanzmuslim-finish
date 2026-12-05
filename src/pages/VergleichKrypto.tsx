@@ -197,9 +197,12 @@ const KostenText = () => (
 );
 
 /**
- * SEO93-04 (Elias 01.12.2026, „wie bei Finanzfluss“): H1 „<Name>-Vergleich 2026“, darunter die Unterzeile mit dem Monat des Updates. Title ohne
- * Doppelpunkt (Regelbuch seo-und-blog, Nie: „Titel nie mit Doppelpunkt“). Kein SEO-Ausbau und keine Krypto-Werbung (h4-chance-je-seite: Chance nein;
- * Regelbuch seo-und-blog, Nie: keine Werbung für Krypto), darum kein Kasten der Nummer 1 im Beschreibungsblock.
+ * SEO93-04 (Elias 01.12.2026, „wie bei Finanzfluss“): H1 mit Jahr, darunter die Unterzeile mit dem Monat des Updates. Keine Krypto-Werbung
+ * (Regelbuch seo-und-blog, Nie: keine Werbung für Krypto), darum kein Kasten der Nummer 1 im Beschreibungsblock.
+ * SEO106: Der Beitragsplan schlug „halal krypto“ vorn vor. Zurückgenommen (Hauptsitzung SEO106, Frage an Elias): Die FAQ sagt selbst, dass
+ * Gelehrte bei Krypto unterschiedlicher Auffassung sind, „Halal Krypto Börsen Vergleich“ wäre ein Urteil ohne Beleg. Title bleibt wie vorher,
+ * „krypto börse vergleich“ (720) steht als „Krypto Börsen Vergleich“ vorn. H1 ohne Bindestriche, damit sie wortgleich mit dem Title beginnt
+ * (Kopfblatt SEO, Prüfzeilen). Meta 150 bis 160 Zeichen, sagt nur, was die Seite belegt (ohne Zinsen nutzbar).
  */
 const SEO_TITEL = "Krypto Börsen Vergleich 2026 für Muslime | finanzmuslim";
 
@@ -259,10 +262,10 @@ const VergleichKrypto = () => (
   <VergleichsSeite
     pfad="/vergleich/krypto"
     brotkrumen="Krypto-Vergleich"
-    titel="Krypto-Börsen-Vergleich 2026"
+    titel="Krypto Börsen Vergleich 2026"
     untertitel={`Die besten Krypto-Börsen für Muslime ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
-    seoText={`Krypto Börsen Vergleich 2026 für Muslime: ${kryptoAnzeige.length} Angebote ohne Zinsen nutzbar, mit echten Coins, Auszahlung auf die eigene Wallet und den Kosten je Kauf in Euro.`}
+    seoText={`Krypto Börsen Vergleich 2026 für Muslime: ${kryptoAnzeige.length} Angebote ohne Zinsen nutzbar. Sieh, wo du echte Coins bekommst, sie auf die Wallet holst und was ein Kauf kostet.`}
     einheit="Börsen"
     einleitung={
       <p>

@@ -347,6 +347,9 @@ const SchritteText = () => (
  * SEO93-04 (Elias 01.12.2026, „wie bei Finanzfluss“): H1 mit Jahr, darunter die Unterzeile mit dem Monat des Updates. Der Rahmen „Halal Gold
  * kaufen“ bleibt vorn (Vault data/seo/SEITENKARTE.tsv; „in gold investieren“ gehört /blog/halal-gold-kaufen, h4-chance-je-seite). Kein Doppelpunkt
  * mehr in H1 und Title (Regelbuch seo-und-blog, Nie: „Titel nie mit Doppelpunkt“).
+ * SEO106: Semrush schlägt „goldsparplan vergleich“ (260, KD 28) für Title und H1 vor. Nicht übernommen: Die Seite rankt Depots für Gold- und
+ * Silber-ETCs; Goldsparpläne (Auvesta, SOLIT, INAIA) stehen nur als einer der drei Wege ohne Rangfolge und in der FAQ, nicht im Vergleich.
+ * Title und H1 bleiben, die Meta ist auf 150 bis 160 Zeichen gekürzt („in Euro“ weg, vorher 166).
  */
 const SEO_TITEL = "Halal Gold kaufen im Depot Vergleich 2026 | finanzmuslim";
 
@@ -447,7 +450,7 @@ const VergleichEdelmetalle = () => (
     titel="Halal Gold kaufen 2026"
     untertitel={`Die besten Depots für Gold und Silber ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
-    seoText={`Halal Gold kaufen 2026: ${edelmetallAnzeige.length} Depots im Vergleich, ohne Zinsen nutzbar, mit geprüften Gold- und Silber-ETCs, dem Gold-ETC der Royal Mint und den Kosten pro Kauf in Euro.`}
+    seoText={`Halal Gold kaufen 2026: ${edelmetallAnzeige.length} Depots im Vergleich, ohne Zinsen nutzbar, mit geprüften Gold- und Silber-ETCs, dem Gold-ETC der Royal Mint und den Kosten pro Kauf.`}
     einheit="Depots"
     einleitung={
       <p>

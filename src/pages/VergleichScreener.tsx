@@ -13,6 +13,10 @@ import { zahlwort } from "@/data/anzahlen";
  * vergleicht Werkzeuge, die dieselbe Arbeit machen wie wir. Deshalb steht unter
  * der Tabelle offen, wofür man sie überhaupt braucht und wo unsere eigene Liste
  * aufhört. Wer nur die geprüften ETFs kaufen will, braucht keine App.
+ *
+ * SEO106: Der Beitragsplan schlug das Zielwort „zoya“ (720 Suchen) vorn vor. Zurückgenommen (Hauptsitzung SEO106, Frage an Elias): Regelbuch
+ * seo-und-blog, Nie: „Keine Werbung für Krypto und Prüf-Apps“, und Zoya zahlt uns eine Vergütung; ein Markenname vorn im Title nur mit Elias' Wort.
+ * Title und H1 wie vorher; die Meta nennt die vier Apps in der Reihenfolge der alten Meta und hebt keine hervor, 150 bis 160 Zeichen.
  */
 
 /* VG23-02 (Elias 03.12.2026: „links das Inhaltsverzeichnis ist perfekt. Das kannst du überall machen … das Beispiel für alle anderen
@@ -160,7 +164,7 @@ const VergleichScreener = () => (
     titel="Halal-Aktien prüfen: die Apps im Vergleich"
     untertitel={`${zahlwort(screenerAnzeige.length, true)} Werkzeuge, die dir sagen, ob eine Aktie halal ist, und worin sie sich unterscheiden`}
     seoTitel="Halal Aktien prüfen: Screening-Apps im Vergleich"
-    seoText="Ist diese Aktie halal? Musaffa, Zoya, Islamicly und Finispia im Vergleich: Maßstab, Prüfgremium, deutsche Aktien, Reinigungsbetrag und Preis."
+    seoText="Halal Aktien prüfen: Musaffa, Zoya, Islamicly und Finispia im Vergleich. Ist deine Aktie halal? Sieh Maßstab, Prüfgremium, deutsche Aktien und Preis je App."
     einheit="Apps"
     reihenfolge={<Reihenfolge />}
     einleitung={
