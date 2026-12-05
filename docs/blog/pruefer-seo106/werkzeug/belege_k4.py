@@ -208,6 +208,21 @@ def b4a(datei, s):
     return None
 
 
+def b4b(datei, s):
+    """SEO106 B4b: Linktext zur KT-Bank-Seite im Geschäftskonto-Ratgeber, Title und Spaltenkopf der Tabelle „Zinsen abschalten je Bank“, der Satz
+    „…: keine Zinsangabe laut Anbieter“ der Bank-Daten (Wert „unbekannt“, kein Urteil). Die Zeilen der Tabelle stehen gerendert in
+    antwort-zuerst-gerendert.txt (gerendert_b4b.py)."""
+    if datei == "src/components/vergleich/GeschaeftsRatgeber.tsx" and s.startswith("Was die Bank selbst über Zinsen und Dispo sagt"):
+        return kopf("Linktext zur KT-Bank-Seite", datei, KT_GIRO)
+    if datei == "src/pages/wissen/GirokontoOhneZinsen.tsx" and s in ("So bleibt dein Girokonto ohne Zinsen", "Girokonto ohne Zinsen: Zinsen abschalten je Bank"):
+        return kopf("Spaltenkopf oder Title der Tabelle Zinsen abschalten je Bank", datei, KONTEN_DATEN)
+    if datei == "src/pages/blog/bankDaten.ts" and s.endswith("keine Zinsangabe laut Anbieter"):
+        return (R + "/src/data/girokontoVergleich.ts, Wert zinsfreiAbStart „unbekannt“ (Satz in src/pages/blog/bankDaten.ts): Der Satz sagt nur, dass der Anbieter "
+                "nichts Ausdrückliches zu Zinsen schreibt (Regelbuch anbieter-und-partner.md, Belege: „Ein Feld wird nie grün, weil in einer Quelle nichts zum Zins "
+                "steht“), kein Urteil, " + B4_D)
+    return None
+
+
 def nachtrag(datei, k, satz):
     """Beleg für Kennungen ohne frühere Belegzeile. Rückgabe ohne „Beleg: “ oder None."""
     if k in B3:
@@ -374,6 +389,8 @@ if __name__ == "__main__":
                 b = seite[k]
             elif datei in B4A_DATEIEN and b4a(datei, s):
                 b = b4a(datei, s)  # B4a: eigene Regeln vor alten Zeilen, die auf weggefallene Dateien zeigen
+            elif b4b(datei, s):
+                b = b4b(datei, s)  # B4b: Antwort zuerst, Zinsen abschalten je Bank
             elif k in ALT:
                 b = bb.alt(k)
             else:

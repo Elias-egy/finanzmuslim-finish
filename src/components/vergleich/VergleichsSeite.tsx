@@ -117,6 +117,12 @@ export type VergleichsSeiteProps = {
   schemaHeadline?: string;
   seoText: string;
   einleitung: ReactNode;
+  /**
+   * B4b „Antwort zuerst“ (Plan v3 Abschnitt 9, K1 bis K11): ein bis zwei Sätze direkt unter der H1, vor der Autorzeile. Bekommt den ersten Platz der
+   * Liste (Nummer 1 des Kastens, sonst Platz 1 der Rangfolge, ohne Filter) und baut den Satz aus seinen Werten, damit er nie von der Liste abweicht.
+   * Nur in der deutschen Fassung. Kein Link darin: Der Knopf zum Anbieter bleibt das Einzige zum Antippen im ersten Bildschirm.
+   */
+  antwort?: (erster: RohAnbieter) => string;
   einheit: string;
   zeilen: VergleichsZeile[];
   anbieter: RohAnbieter[];
@@ -239,6 +245,7 @@ export const VergleichsSeite = ({
   schluss,
   ansichtAlle: ansichtAlleDe,
   einleitung: einleitungDe,
+  antwort,
 }: VergleichsSeiteProps) => {
   const sortiertUnten = Boolean(giro && sortiertNachDe);
   const stil = Boolean(giro || depotRoh);
@@ -422,6 +429,9 @@ export const VergleichsSeite = ({
     return { ...a, werte };
   };
   const siegerAnzeige = sieger ? zeige(sieger) : null;
+  /* B4b: der erste Platz der ungefilterten Liste, wie er oben in der Liste steht (Nummer 1 zuerst, sonst Platz 1). */
+  const ersterPlatz = sieger ?? (platz ? (anbieter.find((a) => platz.get(a.id) === 1) ?? null) : null);
+  const antwortSatz = land === "de" && !beispiel && antwort && ersterPlatz ? antwort(ersterPlatz) : null;
   /* Ein Platz je Haus: Häuser in der Reihenfolge ihres besten Tarifs, die Plätze zählen die Häuser. */
   const gruppen = einPlatzJeHaus ? nachHaus(sortiert) : null;
   const hauptListe = gruppen ? gruppen.map((g) => g.haupt) : sortiert;
@@ -537,6 +547,13 @@ export const VergleichsSeite = ({
             <h2 className="mt-3 text-[20px] font-normal leading-snug text-foreground md:text-[26px]">
               {(!beispiel && eigeneListe?.untertitel) || untertitel}
             </h2>
+            {/* B4b „Antwort zuerst“: der erste Absatz nach der H1 beantwortet die Frage der Seite mit Name und Zahl (Plan v3 A-Kauf). Gleiche Schrift wie
+                die Einleitung, kein Link, keine graue Kleinzeile. */}
+            {antwortSatz && (
+              <p data-antwort className="mt-4 text-[17px] leading-[26px] text-foreground lg:text-[18px] lg:leading-[28px]">
+                {antwortSatz}
+              </p>
+            )}
             {/* SEO94 (Elias 01.12.2026, VG19-01, ersetzt für den Autor die Lesart SEO93-04): „Da muss doch mein Bild stehen. Aber ich mochte
                 einfach nur diesen LinkedIn-Link nicht … aktualisiert am 1. Dezember.“ Bild, Name mit Link auf LinkedIn, ohne das Wort, nur
                 „Aktualisiert am“, kein „Veröffentlicht“. Wie live (10.11.2026) und wie Finanzfluss (Autorkasten mit Datum). */}

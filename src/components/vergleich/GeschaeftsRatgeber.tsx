@@ -9,6 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
+import { GESCHAEFT_KI_FRAGE, geschaeftKiAntwort } from "@/data/kiFragen";
 import {
   RH2,
   RH3,
@@ -65,8 +66,12 @@ const merkmal = (a: { werte: Record<string, unknown> }, k: string) =>
    Geschäftskonto kündigen oder wechseln. */
 /* VG23 (03.12.2026), Elias: „Die soll erstmal nur das Inhaltsverzeichnis anpassen“, einheitlich mit dem Blog (`Base44Inhalt`): keine Nummern,
    die vollen H2-Texte (bis 46 Zeichen, sonst eine Kurzform), dazu die drei vorderen Konten im Test als eingerückte H3. */
+/* B4b: Antwort unter der Frage, aus demselben ersten Platz wie die Liste. */
+const KI_ANTWORT = geschaeftKiAntwort();
+
 const EINTRAEGE: RatgeberEintrag[] = [
-  { id: "beste-geschaeftskonten", titel: "Bestes Geschäftskonto für Muslime im Überblick" },
+  /* B4b (Plan v3 K11, ki-fragen-kaufnah.tsv Nr. 20): die Frage wörtlich statt „Bestes Geschäftskonto für Muslime im Überblick“. */
+  { id: "beste-geschaeftskonten", titel: GESCHAEFT_KI_FRAGE },
   { id: "was-ist-ein-geschaeftskonto", titel: "Was ist ein Geschäftskonto?" },
   { id: "fuer-wen-geschaeftskonto", titel: "Für wen ist ein Geschäftskonto für Muslime?" },
   { id: "konten-im-test", titel: "Konten im Test" },
@@ -112,8 +117,9 @@ export const GeschaeftsRatgeber = ({
   return (
     <VergleichsRatgeber eintraege={EINTRAEGE} nummerEins={siegerKasten} auszeichnung={auszeichnung}>
       <RH2 id="beste-geschaeftskonten" gross>
-        Bestes Geschäftskonto für Muslime im Überblick
+        {GESCHAEFT_KI_FRAGE}
       </RH2>
+      {KI_ANTWORT && <RText>{KI_ANTWORT}</RText>}
       <RText>
         Du hast dich selbstständig gemacht oder eine GmbH gegründet. Die Bank will dir ein Geschäftskonto mit Tagesgeld und
         Dispo geben. Du fragst dich: Geht das auch ohne Zinsen?
@@ -364,6 +370,13 @@ export const GeschaeftsRatgeber = ({
           <RText>
             Die Kontoführung kostet {String(kt.werte.kontofuehrung ?? "")}, beleglose Buchungen sind frei. Die Debitkarte:{" "}
             {String(kt.werte.debitkarte ?? "")}. Eröffnen kannst du das Konto nur in einer Filiale.
+          </RText>
+          {/* B4b (Plan v3 K11): Weg zur KT-Bank-Seite. Linktext ist ihr Title-Anfang, keine gestrichene Aufruf-Bauart. */}
+          <RText>
+            Was die Bank selbst über Zinsen und Dispo sagt und was ihr privates Girokonto kostet:{" "}
+            <Link to="/blog/kt-bank-halal" className="font-semibold text-primary hover:underline">
+              KT Bank halal?
+            </Link>
           </RText>
           <AppBilder bilder={KONTO_APP_BILDER["kt-bank"]} quelle={`Bilder: App der KT Bank im ${APP_BILD_QUELLE}, gilt für alle Konten der Bank`} />
         </>

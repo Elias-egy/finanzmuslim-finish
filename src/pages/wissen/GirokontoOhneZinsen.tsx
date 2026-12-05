@@ -13,9 +13,35 @@ import {
   Merksatz,
   PasstDazu,
   Schritte,
+  Tabelle,
 } from "@/components/beitrag";
+import { ZINSEN_ABSCHALTEN_FRAGE, zinsenAbschaltenAntwort, zinsenAbschaltenJeBank } from "@/data/kiFragen";
+
+/* B4b (Plan v3 K7, nische-bauliste.tsv Zeile 5): „Zinsen abschalten je Bank“ als Tabelle. Je Bank der Satz aus den Daten des Girokonto-Vergleichs
+   (zinsHinweise.ts) und die Seite der Bank, auf der steht, dass das Girokonto keine Zinsen zahlt, mit dem Tag, an dem wir sie gelesen haben.
+   Die Frage wörtlich aus ki-fragen-kaufnah.tsv Nr. 16. */
+const ZINS_ZEILEN = zinsenAbschaltenJeBank();
 
 const abschnitte: BeitragAbschnitt[] = [
+  {
+    id: "zinsen-abschalten-je-bank",
+    titel: ZINSEN_ABSCHALTEN_FRAGE,
+    inhalt: (
+      <>
+        <p>{zinsenAbschaltenAntwort()}</p>
+        <Tabelle
+          kopf={["Bank", "So bleibt dein Girokonto ohne Zinsen", "Laut Bank"]}
+          zeilen={ZINS_ZEILEN.map((z) => [
+            z.bank,
+            z.satz,
+            <a key={z.bank} href={z.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+              {z.domain}, {z.stand}
+            </a>,
+          ])}
+        />
+      </>
+    ),
+  },
   {
     id: "die-antwort",
     titel: "Ein Girokonto ist erlaubt. Fünf Dinge daran sind es nicht",
@@ -342,7 +368,8 @@ const faq: BeitragFrage[] = [
   },
 ];
 
-/* SEO106 (Umbau-Karte girokonto-ohne-zinsen): Suchwort vorn, ohne Viererreihe; Title und H1 bleiben (titel-bau.md „so gelassen“).
+/* B4b (Plan v3 K7): Title „Girokonto ohne Zinsen: Zinsen abschalten je Bank“ (48), vorher „… Was du in zehn Minuten umstellst“; H1 bleibt.
+   SEO106 (Umbau-Karte girokonto-ohne-zinsen): Suchwort vorn, ohne Viererreihe; Title und H1 bleiben (titel-bau.md „so gelassen“).
    K-Korr4 (Prüfung 5, S5): „ganz ohne Zinsen“ war stärker als die Belege, jetzt das belegte „ohne Zinsen nutzt“. */
 const beschreibung =
   "Girokonto ohne Zinsen: Mit sechs Handgriffen im Online-Banking stellst du Dispo und Guthabenzinsen ab. Dazu siehst du, welche Konten du ohne Zinsen nutzt.";
@@ -350,7 +377,7 @@ const beschreibung =
 const GirokontoOhneZinsen = () => (
   <>
     <Seo
-      title="Girokonto ohne Zinsen: Was du in zehn Minuten umstellst"
+      title="Girokonto ohne Zinsen: Zinsen abschalten je Bank"
       description={beschreibung}
       path="/blog/girokonto-ohne-zinsen"
       jsonLd={beitragJsonLd({

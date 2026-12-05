@@ -50,6 +50,11 @@ import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN, ZINS_RIBA, ZINS
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { flatexWertHinweis } from "@/data/flatexHinweise";
 import { FussnoteZeile } from "./VergleichsBausteine";
+import { KiFragen, kiEintraege } from "./KiFragen";
+import { depotKiFragen } from "@/data/kiFragen";
+
+/* B4b: Fragen, wie Leute sie einer KI stellen (ki-fragen-kaufnah.tsv Nr. 3, 15, 48), nach „Was ist ein Depot?“. */
+const KI_FRAGEN = depotKiFragen();
 
 /** flatex (financeAds, 30.11.2026): unter „ohne Depotgebühr“ und „ETF-Sparplan 0 €“ die Pflichtzeile, bei allen anderen nur der Wert. */
 const mitFussnote = (anbieterId: string, key: string, wert: string) => {
@@ -72,6 +77,7 @@ const mitFussnote = (anbieterId: string, key: string, wert: string) => {
 const EINTRAEGE: RatgeberEintrag[] = [
   { id: "beste-halal-depots", titel: "Die besten Halal-Depots 2026" },
   { id: "was-ist-ein-depot", titel: "Was ist ein Depot?" },
+  ...kiEintraege(KI_FRAGEN),
   { id: "worauf-achten", titel: "Worauf achtest du als Muslim beim Depot?" },
   { id: "broker-vergleich", titel: "Welcher Broker passt?" },
   ...depotVorn.slice(0, 3).map((a) => ({ id: `broker-${a.id}`, titel: `${a.name} ${a.produkt}`, tief: true })),
@@ -170,6 +176,9 @@ export const DepotRatgeber = ({
       {/* SEO96, Elias VG19-04: „Unten den Blog, das macht dann die SEO Session.“ und zu Österreich „Jetzt nur noch das mit Halal und so, ne? …
           Also wir dürfen es nicht nachmachen von Finanzfluss, aber relativ ähnliches Prinzip.“ Finanzfluss hat keinen Halal-Teil; hier steht unser
           eigener, jeder Halal-Satz mit Beleg in src/data/halalDepotSaetze.ts. Zahlen nur aus den Daten der Tabelle. */}
+      {/* B4b: Fragen, wie Leute sie einer KI stellen, nach „Was ist ein Depot?“ (die zweite H2 bleibt wie bei Finanzfluss, Test beschreibungsBlock). */}
+      <KiFragen fragen={KI_FRAGEN} />
+
       <RH2 id="worauf-achten">Worauf achtest du als Muslim beim Depot?</RH2>
       <RText>
         Ein Depot ist nicht von sich aus halal. Bevor es um Kosten geht, prüfst du vier Dinge: wo dein Geld liegt, was du

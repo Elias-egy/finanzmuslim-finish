@@ -21,6 +21,8 @@ import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
 import { RH3, RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { SPITZE_SATZ_EDELMETALL } from "@/data/reihenfolgeText";
+import { antwortEdelmetalle } from "@/data/antwortZuerst";
+import { goldKiFragen } from "@/data/kiFragen";
 
 /**
  * Edelmetalle im Vergleich (Elias, 06.10.2026): dieselben Depots wie im Depot-Vergleich, noch
@@ -457,6 +459,7 @@ const VergleichEdelmetalle = () => (
     seoTitel={SEO_TITEL}
     seoText={`Edelmetalle kaufen 2026: ${edelmetallAnzeige.length} Depots im Vergleich, ohne Zinsen nutzbar, mit geprüften Gold- und Silber-ETCs, dem Gold-ETC der Royal Mint und den Kosten pro Kauf.`}
     einheit="Depots"
+    antwort={antwortEdelmetalle}
     einleitung={
       <p>
         Gold und Silber kaufst du im Depot als Wertpapier, hinter jedem Anteil liegen Barren im Tresor. Ich habe{" "}
@@ -482,6 +485,8 @@ const VergleichEdelmetalle = () => (
     ratgeber={
       <BeschreibungsBlock
         abschnitte={[
+          /* B4b: Frage, wie Leute sie einer KI stellen (ki-fragen-kaufnah.tsv Nr. 13), als H2 mit Antwortsatz aus den Daten. */
+          ...goldKiFragen().map((f) => ({ id: f.id, titel: f.kurz ?? f.frage, ueberschrift: f.frage, inhalt: <RText>{f.antwort}</RText> })),
           { id: "was-ist-ein-gold-etc", titel: "Was ist ein Gold-ETC?", inhalt: <GoldEtcText /> },
           { id: "physisch-oder-depot", titel: "Physisch oder im Depot?", ueberschrift: "Physisches Gold oder Gold im Depot?", inhalt: <PhysischText /> },
           { id: "drei-wege", titel: "Drei Wege zu Gold und Silber", inhalt: <WegeText /> },

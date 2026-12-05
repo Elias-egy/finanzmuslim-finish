@@ -20,6 +20,8 @@ import {
   VorNachteile,
   type RatgeberEintrag, AppBilder } from "./VergleichsRatgeber";
 import { AngebotsKnopf } from "./VergleichsBausteine";
+import { KiFragen, kiEintraege } from "./KiFragen";
+import { giroKiFragen } from "@/data/kiFragen";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import {
   altersGrenze,
@@ -97,8 +99,12 @@ const Nimm = ({ a, text }: { a: RohAnbieter; text?: string }) => {
    /blog/girokonto-ohne-zinsen (Landkarte D24), hier nur der Link; seit VG22 (SEO99) heißt die Überschrift „Guthaben ohne Zinsen“. */
 /* VG23 (03.12.2026), Elias: „Die soll erstmal nur das Inhaltsverzeichnis anpassen“, einheitlich mit dem Blog (`Base44Inhalt`): keine Nummern,
    die vollen H2-Texte (bis 46 Zeichen, sonst eine Kurzform), dazu wenige wichtige H3 eingerückt: die drei Konten im Test und das Basiskonto. */
+/* B4b: Fragen aus ki-fragen-kaufnah.tsv, Antworten aus den Daten des Vergleichs. */
+const KI_FRAGEN = giroKiFragen();
+
 const EINTRAEGE: RatgeberEintrag[] = [
   { id: "beste-halal-girokonten", titel: "Bestes Girokonto für Muslime im Überblick" },
+  ...kiEintraege(KI_FRAGEN),
   { id: "was-ist-ein-girokonto", titel: "Was ist ein Girokonto?" },
   { id: "konten-im-test", titel: "Konten im Test" },
   ...giroTop3.map((a) => ({ id: `konto-${a.id}`, titel: `${a.name} ${a.produkt}`, tief: true })),
@@ -181,6 +187,9 @@ export const GiroRatgeber = ({
       </RHinweis>
       {/* VIDEO-PLATZ (SEO85-Prüfbericht): Hier gehört später Elias' Video „So stellst du dein Girokonto ohne Zinsen um“ hin (Dispo auf null, Tagesgeld leer lassen),
           ohne Anbieter oder mit der aktuellen Nummer 1 (SEO83-03). Zweiter Platz: unter „So eröffnest du dein Girokonto“. */}
+
+      {/* B4b: Fragen, wie Leute sie einer KI stellen (ki-fragen-kaufnah.tsv Nr. 4, 43, 44), nach dem Überblick. */}
+      <KiFragen fragen={KI_FRAGEN} />
 
       <RH2 id="was-ist-ein-girokonto">Was ist ein Girokonto?</RH2>
       <RText>

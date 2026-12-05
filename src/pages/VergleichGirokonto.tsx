@@ -8,6 +8,7 @@ import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { Link } from "react-router-dom";
 import { ISLAMIC_KONTO_FILTER } from "@/data/islamicKonto";
 import { sortiertSatz } from "@/data/reihenfolgeText";
+import { antwortGirokonto } from "@/data/antwortZuerst";
 
 const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Girokonto" };
 
@@ -100,6 +101,7 @@ const VergleichGirokonto = () => (
     auszeichnungen={AUSZEICHNUNGEN}
     seoText={SEO_TEXT}
     einheit="Konten"
+    antwort={antwortGirokonto}
     einleitung={
       <p>
         Über dein Girokonto kommt das Gehalt und geht die Miete. Ich habe {girokontoAnzeige.length} Konten nach{" "}
