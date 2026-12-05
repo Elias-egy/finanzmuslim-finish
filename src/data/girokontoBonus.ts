@@ -29,6 +29,11 @@ export type BonusKonto = {
   sonst: number;
   /** Altersgrenze, unter der die Kontoführung immer kostenlos ist. */
   gratisUnter: number;
+  /**
+   * Die Kontoführung kostet nie etwas, ohne Mindestgeldeingang und ohne Altersgrenze (norisbank seit 01.12.2026). Dann stehen
+   * `gratisAb`, `sonst` und `gratisUnter` auf 0 und die Seiten nennen keine Bedingung.
+   */
+  ohneBedingung?: boolean;
   /** Eine Zeile für die Karte, in den Worten des Anbieters oder wörtlich aus dem Vergleich. */
   karte: string;
   bargeld: string;
@@ -48,18 +53,19 @@ export const BONUS_KONTEN: BonusKonto[] = [
     name: "norisbank",
     produkt: "Top-Girokonto",
     domain: "norisbank.de",
-    gratisAb: 500,
-    sonst: 3.9,
-    gratisUnter: 30,
+    gratisAb: 0,
+    sonst: 0,
+    gratisUnter: 0,
+    ohneBedingung: true,
     karte: "Mastercard Debitkarte, kostenlos",
     bargeld: "Am Automaten",
     ident: "Video-Ident oder Post-Ident",
     belege: {
       kontofuehrung: {
-        url: "https://www.norisbank.de/produkte/girokonto.html",
-        stand: GIRO_BONUS_STAND,
+        url: "https://www.norisbank.de/",
+        stand: "05.12.2026",
         wortlaut:
-          "„Das Top-Girokonto ist kostenlos, wenn Sie unter 30 Jahre sind oder Sie mehr als 500 Euro Geldeingang pro Monat haben. Wenn der Geldeingang in einem Monat weniger als 500 Euro beträgt, berechnen wir dann nur für diesen Monat zum Ende des Quartals ein Kontoführungsentgelt von 3,90 Euro.“ In den häufigen Fragen derselben Seite: „für alle unter 30 Jahren oder ab einem monatlichen Geldeingang von 500 Euro“. Die Seite sagt „mehr als“ und „ab“; hier steht „ab“, wie Hermes' Prüfung am 14.11.2026.",
+          "Startseite norisbank.de, 05.12.2026: „Du zahlst 0 € im Monat für die Kontoführung – auch ohne Mindestgeldeingang.“ und „Konto ohne Mindestaltersgrenze und Geldeingang.“ Preisaushang norisbank, Stand 01.12.2026, Top-Girokonto: „Monatliche Grundgebühr (Kontoführung) 0,00 EUR“. Die frühere Regel „unter 30 oder ab 500 Euro Geldeingang, sonst 3,90 Euro“ steht dort nicht mehr.",
       },
       zinsen: {
         url: "https://www.norisbank.de/dam/norisbank/de/shared/pdf/Preis_und_Leistungsverzeichnis.pdf",

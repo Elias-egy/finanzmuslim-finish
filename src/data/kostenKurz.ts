@@ -90,7 +90,6 @@ export const KOSTEN_KURZ: Record<string, Record<string, string>> = {
   "hypovereinsbank-pluskonto": { kontofuehrung: "9,90 €" },
   "ing-girokonto": { kontofuehrung: "0 € ab 1.000 € Geldeingang" },
   "ing-girokonto-future": { kontofuehrung: "1 € ab 1.000 € Geldeingang" },
-  "norisbank-top-girokonto": { kontofuehrung: "0 € ab 500 € Geldeingang" },
   "postbank-giro-pur": { kontofuehrung: "0 € ab 900 € Geldeingang" },
   "targobank-online-konto": { kontofuehrung: "0 € ab 600 € Gehaltseingang" },
   "vivid-standard": { kontofuehrung: "4,90 €" },

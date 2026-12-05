@@ -39,6 +39,12 @@ describe("Girokonto-Unterseite /vorlagen/girokonto-bonus (H15 5c)", () => {
   it("nennt die Kontoführung wie der Vergleich", () => {
     for (const k of BONUS_KONTEN) {
       const text = String((vergleich(k.id).werte as Record<string, unknown>).kontofuehrung);
+      if (k.ohneBedingung) {
+        // norisbank seit 01.12.2026: 0 €, ohne Bedingung (DM5, Startseite und Preisaushang der Bank).
+        expect(text, k.id).toMatch(/^0\s€$/);
+        expect([k.gratisAb, k.sonst, k.gratisUnter], k.id).toEqual([0, 0, 0]);
+        continue;
+      }
       expect(text, k.id).toContain(String(k.gratisAb).replace(/^(\d)(\d{3})$/, "$1.$2"));
       expect(text, k.id).toContain(String(k.sonst).replace(".", ","));
       expect(text, k.id).toContain(String(k.gratisUnter));

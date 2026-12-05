@@ -229,7 +229,7 @@ const GIROS = BONUS_KONTEN.filter((k) => k.id !== "consorsbank-girokonto").map((
       ...(w.zinsfreiAbStart === "gut" ? ["Guthaben ohne Zinsen"] : []),
       ...(w.keinDispoAbStart === "gut" ? ["Kein Dispo ab Start"] : []),
       ...(w.karteOhneKredit === "gut" ? ["Karte ohne Kredit"] : []),
-      `Kontoführung 0\u00a0€ mit Geldeingang oder unter ${k.gratisUnter} Jahren`,
+      k.ohneBedingung ? "Kontoführung 0\u00a0€, ohne Bedingung" : `Kontoführung 0\u00a0€ mit Geldeingang oder unter ${k.gratisUnter} Jahren`,
       // Halal-Prüfer SEO61 r6 MUSS 1: zu beiden Konten gehört ein Tagesgeldkonto (girokontoBonus.ts Beleg zinsen; Elias 05.11.: „Leeres Tagesgeld ist okay“).
       "Tagesgeld dabei: leer lassen",
       // Halal-Prüfer SEO61 r6 SOLLTE 1: Dispo und geduldetes Minus kosten Zinsen.

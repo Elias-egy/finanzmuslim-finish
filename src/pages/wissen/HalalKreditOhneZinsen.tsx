@@ -191,7 +191,7 @@ const GIROS = BONUS_KONTEN.filter((k) => k.id !== "consorsbank-girokonto").map((
       ...(w.zinsfreiAbStart === "gut" ? ["Guthaben ohne Zinsen"] : []),
       ...(w.keinDispoAbStart === "gut" ? ["Kein Dispo ab Start"] : []),
       ...(w.karteOhneKredit === "gut" ? ["Karte ohne Kredit"] : []),
-      `Kontoführung 0 € mit Geldeingang oder unter ${k.gratisUnter} Jahren`,
+      k.ohneBedingung ? "Kontoführung 0 €, ohne Bedingung" : `Kontoführung 0 € mit Geldeingang oder unter ${k.gratisUnter} Jahren`,
       "Tagesgeld dabei: leer lassen",
       "Nie ins Minus: das kostet Zinsen",
     ],

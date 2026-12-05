@@ -47,9 +47,10 @@ describe("/norisbank: Warum die Norisbank meine Nummer 1 ist", () => {
     expect(norisWerte.auslandFremdZahlen).toBe("0 €");
     expect(norisWerte.auslandFremdAbheben).toBe("0 €");
     expect(norisWerte.auslandAbheben).toBe("0 €");
-    expect(String(norisWerte.kontofuehrung)).toContain("500 €");
-    expect(String(norisWerte.kontofuehrung)).toContain("unter 30");
-    expect(String(norisWerte.kontofuehrung)).toContain("3,90 €");
+    // Seit 01.12.2026 laut norisbank.de 0 € ohne Bedingung (DM5, 05.12.2026): keine alte Regel mehr.
+    expect(String(norisWerte.kontofuehrung)).toMatch(/^0\s€$/);
+    for (const g of NORIS_GRUPPEN) for (const z of g.zeilen) expect(`${z.zusatz ?? ""} ${z.wert ?? ""}`, z.titel).not.toMatch(/500|unter 30|3,90/);
+    for (const t of NORIS_KURZ) expect(t).not.toMatch(/500|unter 30|3,90/);
   });
 
   it("jede Zeile hat einen Beleg", () => {

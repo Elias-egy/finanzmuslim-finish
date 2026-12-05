@@ -160,8 +160,9 @@ const A_TP: Anbieter = { kurz: "tp", out: TP.out, name: TP.name, domain: TP.doma
 
 export const KONTO_PFLICHT = "Keine Zinsen auf dein Guthaben. Kommt ein Tagesgeldkonto dazu, lässt du es einfach leer.";
 
-/** Text beim Konto wie im Vergleich (girokontoBonus.ts): 0 € unter 30 oder ab 500 € Geldeingang, sonst 3,90 €. */
-const kontoBedingung = (k: BonusKonto) => `unter ${k.gratisUnter} oder ab ${euro(k.gratisAb)} Geldeingang im Monat, sonst ${euro(k.sonst)}`;
+/** Text beim Konto wie im Vergleich (girokontoBonus.ts): bei BBBank 0 € unter 30 oder ab 1.000 € Geldeingang, sonst 4,95 €; norisbank ohne Bedingung (seit 01.12.2026). */
+const kontoBedingung = (k: BonusKonto) =>
+  k.ohneBedingung ? "ohne Bedingung, für jedes Alter" : `unter ${k.gratisUnter} oder ab ${euro(k.gratisAb)} Geldeingang im Monat, sonst ${euro(k.sonst)}`;
 
 export const KEIN_PREIS = "steht in deinem Kontoauszug";
 /** Für ein Depot ohne Werte im Vergleich (Sparkasse, Volksbank, freie Eingabe): nie eine geratene Zahl. */
@@ -213,8 +214,8 @@ const ZAHLUNG_SATZ: Record<Zahlung, string> = {
  * Jedes Merkmal bekommt einen Anteil von 0 bis 1 aus dem Girokonto-Vergleich (girokontoVergleich.ts, Werte des Match-Kontos) und aus
  * girokontoBonus.ts, jedes Merkmal ein Gewicht:
  *  - Ohne Zinsen 25, Kein Dispo ab Start 20, Karte ohne Kredit 10 (gut 1, teils 0,5, schlecht 0).
- *  - Kosten 20: 0 € Kontoführung ist voll, eine Bedingung kostet je 2.500 € Geldeingang die Hälfte (norisbank 500 € gleich 0,8,
- *    BBBank 1.000 € gleich 0,6).
+ *  - Kosten 20: 0 € Kontoführung ist voll, eine Bedingung kostet je 2.500 € Geldeingang die Hälfte (norisbank seit 01.12.2026 ohne
+ *    Bedingung gleich 1, vorher 500 € gleich 0,8; BBBank 1.000 € gleich 0,6).
  *  - Karte 15: Apple Pay oder Google Pay und Debitkarte 0 €.
  *  - Bargeld (RN14, Elias RN13-01 „Norris Bank würde ich dann 89% oder so machen, weil es ja keine Bank hat“): Gewicht je Antwort
  *    „Wie bezahlst du meistens?“, nur Karte 0, Karte und ab und zu bar 20, viel bar 30; Anteil aus Filialen, Abhebungen und Einzahlen.
@@ -906,8 +907,9 @@ export const problemVon = (e: Ergebnis, a: Antworten): Problem | null => {
 // ---------------------------------------------------------------------------
 // Fassung B (Elias RN11-02): kürzere Vorteile für die Match-Karte und die Zeilen der Karte „Vergleich“
 
-/** „unter 30 oder ab 500 € Geldeingang“: die Bedingung ohne „im Monat, sonst …“, Werte aus girokontoBonus.ts. */
-const kontoBedingungKurz = (k: BonusKonto) => `unter ${k.gratisUnter} oder ab ${euro(k.gratisAb)} Geldeingang`;
+/** „unter 30 oder ab 1.000 € Geldeingang“: die Bedingung ohne „im Monat, sonst …“, Werte aus girokontoBonus.ts; norisbank ohne Bedingung. */
+const kontoBedingungKurz = (k: BonusKonto) =>
+  k.ohneBedingung ? "ohne Bedingung, für jedes Alter" : `unter ${k.gratisUnter} oder ab ${euro(k.gratisAb)} Geldeingang`;
 
 const kontoZuAnbieter = (e: KontoErgebnis): BonusKonto => (e.anbieter.kurz === "bb" ? BB : NORIS);
 
@@ -1002,10 +1004,12 @@ const kontofuehrungZeile = (e: KontoErgebnis, k: BonusKonto, fuehrung: Zeile | u
   if (!p || linksText === KEIN_PREIS) return zeile("Kontoführung", linksText, euro(0), null);
   if (p.aktiv > 0) return zeile("Kontoführung", linksText, euro(0), 1);
   const l = kostenTeile(p);
-  if (l?.immer) return zeile(AB_LABEL, "immer", euro(k.gratisAb), -1);
-  if (l?.ab !== undefined) return zeile(AB_LABEL, euro(l.ab), euro(k.gratisAb), vergleiche(l.ab, k.gratisAb));
+  // Rechte Seite ohne Bedingung (norisbank seit 01.12.2026): „immer“ wie links, ein Betrag von 0 € wäre missverständlich.
+  const rechts = k.ohneBedingung ? "immer" : euro(k.gratisAb);
+  if (l?.immer) return zeile(AB_LABEL, "immer", rechts, k.ohneBedingung ? 0 : -1);
+  if (l?.ab !== undefined) return zeile(AB_LABEL, euro(l.ab), rechts, vergleiche(l.ab, k.gratisAb));
   const ab = p.bedingung?.match(AB_RE);
-  if (ab) return zeile(AB_LABEL, euro(Number(ab[1].replace(/\./g, ""))), euro(k.gratisAb), null);
+  if (ab) return zeile(AB_LABEL, euro(Number(ab[1].replace(/\./g, ""))), rechts, null);
   return zeile("Kontoführung", linksText.replace(/^ab /, ""), euro(0), null);
 };
 

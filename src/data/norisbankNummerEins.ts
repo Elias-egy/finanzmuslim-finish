@@ -11,7 +11,9 @@ import { werteAus } from "@/lib/vergleichAssistent";
  *
  * Jeder Wert steht im Girokonto-Vergleich (girokontoAnzeige, Belege im Feld quellen) oder in der Entgeltinformation
  * der norisbank (Top-Girokonto, Datum 15.07.2026, Abruf 27.09.2026, ~/rebrand/data/vergleiche/belege/norisbank/
- * 95-kontopreis-2026-09-27-top-girokonto.txt). Je Zeile nennt `beleg`, woher sie kommt.
+ * 95-kontopreis-2026-09-27-top-girokonto.txt). Je Zeile nennt `beleg`, woher sie kommt. Die Kontoführung steht seit 05.12.2026
+ * (DM5, Elias DM3-03: „seit dem 1. Dezember … komplett bedingungsfrei, kostenlos“) nach Startseite und Preisaushang der Bank
+ * (01.12.2026) bei 0 € ohne Bedingung, belegt in .../belege/norisbank/98- und 99-.
  *
  * Bewusst nicht auf der Seite:
  * - „Du kommst nicht ins Minus“: Die Entgeltinformation nennt eine geduldete Kontoüberziehung (10,90 % p. a.). Belegt
@@ -88,7 +90,7 @@ export type Gruppe = { titel: string; zeilen: Zeile[] };
 /** Die vier Punkte im ersten Bildschirm, in Elias' Reihenfolge aus dem Diktat. */
 export const NORIS_KURZ: string[] = [
   "Komplett zinsfrei, kein Dispo ab Start",
-  "0\u00a0€ Kontoführung unter 30 oder ab 500\u00a0€ Geldeingang",
+  "0\u00a0€ Kontoführung, ohne Bedingung und für jedes Alter",
   "Bargeld abheben und einzahlen: 0\u00a0€",
   "Bezahlen in Fremdwährung: 0\u00a0€",
 ];
@@ -122,8 +124,8 @@ export const NORIS_GRUPPEN: Gruppe[] = [
       {
         titel: "Kontoführung",
         wert: "0 €",
-        zusatz: "Unter 30 oder ab 500\u00a0€ Geldeingang im Monat, sonst 3,90\u00a0€.",
-        beleg: `${ENTGELT}: „Kontoführung Monatlich 3,90 EUR“, „Bei einem mtl. Geldeingang von mind. 500,00 EUR oder für Kontoinhaber unter 30 Jahren Monatlich 0,00 EUR“`,
+        zusatz: "Ohne Bedingung, für jedes Alter, auch ohne Mindestgeldeingang.",
+        beleg: `Startseite norisbank.de (05.12.2026): „Du zahlst 0 € im Monat für die Kontoführung – auch ohne Mindestgeldeingang.“, „Konto ohne Mindestaltersgrenze und Geldeingang.“; Preisaushang norisbank (01.12.2026): „Monatliche Grundgebühr (Kontoführung) 0,00 EUR“ beim Top-Girokonto`,
       },
       { titel: "Girocard", wert: "0 €", beleg: `${VERGLEICH} „Girocard im Monat: 0€“` },
       { titel: "Mastercard", wert: "0 €", beleg: `${VERGLEICH} „Debitkarte im Monat: Mastercard, 0€“` },
