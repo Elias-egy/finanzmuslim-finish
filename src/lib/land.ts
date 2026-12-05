@@ -109,6 +109,10 @@ export const istRobot = (userAgent: string, webdriver = false): boolean =>
     userAgent,
   );
 
+/** Ist der aktuelle Aufrufer ein Roboter (Crawler, Prerender)? Ohne Browser (Server, Test ohne Navigator) nein. */
+export const istRobotImBrowser = (): boolean =>
+  typeof navigator !== "undefined" && istRobot(navigator.userAgent, navigator.webdriver);
+
 /**
  * Welches Land der Browser nahelegt, ohne dass eine Adresse an einen Dritten geht: zuerst die Region der Sprache
  * (`de-AT`, `de-CH`), dann die Zeitzone (Europa/Wien, Europa/Zürich). Eine Erkennung nach IP-Adresse braucht einen Server
@@ -142,11 +146,14 @@ export const landAusAbfrage = (search: string): Land | null => {
 
 /**
  * Abfrage für den Wechsel in ein Land (VG21): Deutschland trägt `?land=de`, damit die stille Erkennung nicht zurückstellt, auch
- * wenn Cookies gesperrt sind. Ein anderes Land trägt kein `?land=`.
+ * wenn Cookies gesperrt sind. Ein anderes Land trägt kein `?land=`. `fuerRoboter` lässt `?land=` immer weg (siehe unten).
  */
-export const landWechselAbfrage = (search: string, land: Land): string => {
+export const landWechselAbfrage = (search: string, land: Land, fuerRoboter = false): string => {
   const params = new URLSearchParams(search);
-  if (land === "de") params.set("land", "de");
+  /* Seitenprüfung 2 (SEO106): Roboter folgen dem Link der Länderwahl. Mit `?land=de` entstünde für sie eine zweite Kopie jeder
+     Deutschland-Seite, die sich in hreflang nicht nennt (5 Konflikte, Kopien in 3 weiteren Prüfungen). Sie bekommen die saubere
+     Adresse; die Besucher behalten `?land=de`, weil nur der die stille Erkennung zurückhält. */
+  if (land === "de" && !fuerRoboter) params.set("land", "de");
   else params.delete("land");
   const text = params.toString();
   return text ? `?${text}` : "";

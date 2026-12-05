@@ -36,6 +36,7 @@ import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { ANSICHT_A3, ansichtA3, platzZeilen, type AnsichtEintrag } from "@/lib/platzAnsicht";
 import { KreditWarnung } from "@/components/KreditWarnung";
 import { LandWahl } from "@/components/land/LandWahl";
+import { findPartnerLink } from "@/data/partnerLinks";
 import { LandZeile } from "@/components/land/LandZeile";
 import { LandInVorbereitung } from "@/components/land/LandInVorbereitung";
 import { freigegebeneLaender, hatLandVersion, landFreigegeben, landVergleich } from "@/data/land";
@@ -49,6 +50,18 @@ import { useLand } from "@/lib/useLand";
 
 /* PH1 (15.11.2026), Elias: „Vergleich kann dieses ein paar Fragen sehen, was zu dir passt, kann raus. Dann haben wir es
    ein bisschen kompakter … das gleiche dann wahrscheinlich auch bei Depot.“ Girokonto und Depot ohne Kasten. */
+/**
+ * Adresse des Eintrags für die ItemList im JSON-LD (Seitenprüfung 2 / SEO106: ListItem ohne `url`). Hat der Anbieter einen
+ * Partnerlink (`/out/<kurzname>`), ist es seine Startseite auf finanzmuslim.com (`/dein-investmentstart/…`), ohne den Umweg
+ * über die Weiterleitung. Zeigt der Partnerlink nach außen oder gibt es keinen, bleibt `undefined`: `vergleichJsonLd` setzt dann
+ * die Adresse der Vergleichsseite.
+ */
+export const anbieterAdresse = (link?: string): string | undefined => {
+  const kurzname = link?.match(/^\/out\/([^/?#]+)/)?.[1];
+  const ziel = kurzname ? findPartnerLink(kurzname)?.ziel : undefined;
+  return ziel?.startsWith("/") ? `https://finanzmuslim.com${ziel}` : undefined;
+};
+
 const MIT_ASSISTENT = ["/vergleich/krypto"];
 
 /**
@@ -475,7 +488,7 @@ export const VergleichsSeite = ({
           faq,
           stand: seitenStand,
           autor: true,
-          anbieter: spalten.map((sp) => sp.anbieter),
+          anbieter: spalten.map((sp) => ({ name: sp.anbieter, url: anbieterAdresse(sp.link) })),
         })}
         brotkrumen={[
           { name: "Vergleiche", path: landPfad("/vergleiche", land) },

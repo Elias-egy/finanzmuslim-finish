@@ -229,8 +229,12 @@ export const vergleichJsonLd = (opts: {
   veroeffentlicht?: string;
   /** Elias als `author` (Person) im WebPage-Knoten, auch ohne datePublished (Vergleiche seit SEO94, sichtbarer Autorkasten). */
   autor?: boolean;
-  /** Anbieter in der Reihenfolge, wie die Tabelle sie beim Öffnen zeigt (SCHEMA.md Vergleich), wird ItemList. */
-  anbieter?: string[];
+  /**
+   * Anbieter in der Reihenfolge, wie die Tabelle sie beim Öffnen zeigt (SCHEMA.md Vergleich), wird ItemList.
+   * `url` ist die Adresse des Eintrags auf dieser Seite (Googles Karussell verlangt sie je ListItem, Semrush meldet sonst
+   * „ungültige strukturierte Daten“); fehlt sie, steht die Adresse der Vergleichsseite selbst, nie ein erfundener Anker.
+   */
+  anbieter?: { name: string; url?: string }[];
 }) => [
   {
     ...webPage(opts.titel, opts.beschreibung, `${SITE}${opts.path}`),
@@ -257,7 +261,12 @@ export const vergleichJsonLd = (opts: {
           name: opts.titel,
           numberOfItems: opts.anbieter.length,
           itemListOrder: "https://schema.org/ItemListOrderAscending",
-          itemListElement: opts.anbieter.map((name, i) => ({ "@type": "ListItem", position: i + 1, name })),
+          itemListElement: opts.anbieter.map(({ name, url }, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name,
+            url: url ?? `${SITE}${opts.path}`,
+          })),
         },
       ]
     : []),

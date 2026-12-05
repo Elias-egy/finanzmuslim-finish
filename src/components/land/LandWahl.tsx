@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { Flagge } from "@/components/land/Flagge";
 import { landHatFreigegebenes } from "@/data/land";
-import { LAENDER, LAND_LISTE, landPfad, landWechselAbfrage, merkeLand, type Land } from "@/lib/land";
+import { LAENDER, LAND_LISTE, istRobotImBrowser, landPfad, landWechselAbfrage, merkeLand, type Land } from "@/lib/land";
 import { ereignis } from "@/lib/messung";
 import { useLand } from "@/lib/useLand";
 
@@ -22,6 +22,8 @@ export const sichtbareLaender = (): Land[] => LAND_LISTE.filter((land) => landHa
 export const LandWahl = ({ className = "" }: { className?: string }) => {
   const aktuell = useLand();
   const { pathname, search } = useLocation();
+  /* Prerender und Crawler sehen die Adresse ohne `?land=de` (SEO106), Besucher mit (die stille Erkennung respektiert sie). */
+  const roboter = istRobotImBrowser();
 
   return (
     <nav aria-label="Land wählen" className={className}>
@@ -31,7 +33,7 @@ export const LandWahl = ({ className = "" }: { className?: string }) => {
           return (
             <li key={land}>
               <Link
-                to={`${landPfad(pathname, land)}${landWechselAbfrage(search, land)}`}
+                to={`${landPfad(pathname, land)}${landWechselAbfrage(search, land, roboter)}`}
                 /* replace: Die Zurück-Taste führt dorthin, wo der Besucher vor der Seite war, nie auf die eben abgewählte
                    Fassung, die ihn mit der gemerkten Wahl gleich wieder umstellen würde. */
                 replace

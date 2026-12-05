@@ -30,6 +30,7 @@ import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 import { routenLaden } from "./routen-laden.mjs";
 import { aufNoindex } from "./noindex-robots.mjs";
+import { weiterleitungsSeite } from "./weiterleitung.mjs";
 import { dateModifiedAusHtml, lastmodAnwenden } from "./sitemap-lastmod.mjs";
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -78,46 +79,6 @@ const adressenLesen = async () => {
     noindexFolgen,
     weiterleitungen,
   };
-};
-
-/**
- * Winzige Weiterleitungsseite. Ein statischer Hoster kann kein 301, deshalb
- * schickt eine Meta-Angabe weiter und ein Skript dahinter uebernimmt die
- * Abfrageparameter. Ohne das ginge bei /out/name das ?src= verloren, und dann
- * weiss niemand mehr, aus welchem Guide der Klick kam.
- */
-const weiterleitungsSeite = (nach, seo = false) => {
-  /* Externes Ziel (/weiter/<kurzname> zum Partnerlink): kein Canonical auf finanzmuslim.com, nie indexieren, und die
-     Abfrageparameter der eigenen Adresse gehoeren nicht an den Partner. Der Link steht bewusst nicht als <a href>,
-     weil Werbeblocker einen Link auf financeads.net/tc.php verstecken. */
-  const extern = /^https?:\/\//.test(nach);
-  const kopf = extern
-    ? '<meta name="robots" content="noindex, nofollow">\n'
-    : `${seo ? "" : '<meta name="robots" content="noindex, nofollow">\n'}<link rel="canonical" href="https://finanzmuslim.com${nach}">\n`;
-  const skript = extern
-    ? `window.location.replace(${JSON.stringify(nach)});`
-    : `var ziel = ${JSON.stringify(nach)};
-    var such = window.location.search;
-    if (such) ziel += (ziel.indexOf("?") === -1 ? "?" : "&") + such.slice(1);
-    window.location.replace(ziel);`;
-  const hinweis = extern ? "<p>Weiter zum Anbieter …</p>" : `<p>Weiter zu <a href="${nach}">${nach}</a></p>`;
-  return `<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-${kopf}<meta http-equiv="refresh" content="0; url=${nach.replace(/&/g, "&amp;")}">
-<title>Weiterleitung</title>
-<script>
-  (function () {
-    ${skript}
-  })();
-</script>
-</head>
-<body>
-${hinweis}
-</body>
-</html>
-`;
 };
 
 /**
@@ -342,12 +303,12 @@ const main = async () => {
   for (const { von, nach, seo } of weiterleitungen) {
     const ziel = dateiFuer(von);
     await mkdir(dirname(ziel), { recursive: true });
-    await writeFile(ziel, weiterleitungsSeite(nach, seo), "utf8");
+    await writeFile(ziel, weiterleitungsSeite(von, nach, seo), "utf8");
     /* Knoten wie /wissen: der Ordner wissen/ existiert wegen der Unterseiten,
        darum fragt Pages bei /wissen/ nach wissen/index.html. Ohne diese Datei
        gaebe es dort eine 404 (SEO43, wie /blog/ vor dem Umbau). */
     if (weiterleitungen.some((w) => w.von.startsWith(`${von}/`))) {
-      await writeFile(join(DIST, von, "index.html"), weiterleitungsSeite(nach, seo), "utf8");
+      await writeFile(join(DIST, von, "index.html"), weiterleitungsSeite(von, nach, seo), "utf8");
     }
     process.stdout.write(`ok   ${von}  leitet auf ${nach}\n`);
   }
