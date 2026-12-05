@@ -23,8 +23,8 @@ const rechnerFaq: { q: string; a: string; link?: { to: string; text: string } }[
   },
   {
     q: "Was ist ein Sukuk?",
-    // SEO106 (Umbau-Karte renditerechner, Widerspruch): angeglichen an /blog/sukuk FAQ „Deshalb gilt der Sukuk als islamkonforme Alternative zur Anleihe.“ und „Ein Sukuk ist so konform wie seine Bauform …“.
-    a: "Sukuk gelten als islamkonforme Alternative zur Anleihe. Anders als eine Anleihe verbriefen sie keinen verzinsten Kredit, sondern einen Anteil an einem realen Vermögenswert und dessen Erträgen. Ob ein einzelnes Sukuk konform ist, hängt an Bauform und Prüfstelle.",
+    // SEO106 (Umbau-Karte renditerechner, Widerspruch): angeglichen an /blog/sukuk FAQ „Deshalb gilt der Sukuk als islamkonforme Alternative zur Anleihe.“ Satz zu Bauform und Prüfstelle gestrichen (Prüfung 4, M2: kein Gelehrtenbeleg, gegen Elias' Regel „Sukuk ist in sich Halal“, vergleiche-und-rangfolge.md Z. 87).
+    a: "Sukuk gelten als islamkonforme Alternative zur Anleihe. Anders als eine Anleihe verbriefen sie keinen verzinsten Kredit, sondern einen Anteil an einem realen Vermögenswert und dessen Erträgen.",
     link: { to: "/blog/sukuk", text: "Mehr zu Sukuk" },
   },
   {
@@ -41,7 +41,7 @@ const Renditerechner = () => (
   <>
     <Seo
       title="Renditerechner 2026: was dein Geld ohne Zinsen bringt"
-      description="Renditerechner ohne Zinsen: Rechne kostenlos aus, wie dein Vermögen mit geprüften Aktien-ETFs und Sachwerten wächst. Startbetrag und Sparrate eintragen."
+      description="Renditerechner ohne Zinsen: Rechne kostenlos aus, wie dein Vermögen mit geprüften Aktien-ETFs und Sachwerten wachsen kann. Startbetrag und Sparrate eintragen."
       path="/renditerechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Renditerechner", path: "/renditerechner" }]}
       jsonLd={[
@@ -89,7 +89,7 @@ const Renditerechner = () => (
               Der Rechner startet mit 1.000 € Startbetrag, 200 € im Monat, 10 Jahren und 6 Prozent
               Rendite im Jahr. Eingezahlt hast du dann 25.000 €. Der Rechner zeigt am Ende 34.286 €,
               also 9.286 € mehr, als du selbst eingezahlt hast. Mit 0 Prozent blieben es 25.000 €.
-              Stell auf 20 Jahre, und aus 49.000 € Eingezahltem werden 93.895 €.
+              Stell auf 20 Jahre, und aus 49.000 € Eingezahltem werden 93.895 €. Die 6 Prozent sind eine Annahme zum Vergleichen, keine Zusage.
             </p>
           </div>
 

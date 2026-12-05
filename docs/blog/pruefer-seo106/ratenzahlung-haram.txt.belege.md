@@ -1,0 +1,5 @@
+# Belege zu ratenzahlung-haram (SEO106 K-Korr2, 05.12.2026)
+
+Begleitdatei nach fundament/grundlage/HALAL_PRUEFZEILE.md. Text: ratenzahlung-haram.txt = jeder sichtbare Satz aus src/pages/wissen/RatenzahlungHaram.tsx, der in den Commits 4bda7a14, 3687cd86 und 6063abbc neu ist oder sich geändert hat, im Stand nach K-Korr2 (aus dem Quelltext gezogen, weil ein Build in dieser Runde nicht erlaubt war; Werte in geschweiften Klammern oder „…“ füllt die Seite zur Laufzeit). Eine Zeile je Kennung. Überschriften, Titel und Linktexte tragen den Beleg der Antwort, auf die sie zeigen.
+
+S-a4c24104: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/RatenzahlungHaram.tsx, Title als Frage ohne eigene Aussage; die Antwort trägt ~/hourani/positionen/riba.md, ilmCast Ep. 21 00:35:58 „es ist gestattet, einen höheren Preis zu verlangen, wenn jemand einen Ratenkauf macht, solange das vor Vertragsschluss passiert.“; Ep. 02 00:06:12 „Es geht hier um das Auto.“; ~/hourani/positionen/autofinanzierung.md Ep. 21 00:33:18 „verkauft dem Kunden das Auto in eine Ratenzahlung.“, 2026-12-05

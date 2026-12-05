@@ -213,7 +213,7 @@ const SukukGoldText = () => {
       </RText>
       {sukuk.length > 0 && (
         <RText>
-          Sukuk sind islamische Anleihen. Den {reiheNamen(sukuk.map(({ e }) => e.kurz ?? e.name))} kannst du bei{" "}
+          Sukuk sind die islamische Alternative zur Anleihe. Den {reiheNamen(sukuk.map(({ e }) => e.kurz ?? e.name))} kannst du bei{" "}
           {sukuk[0].n} Depots als Sparplan besparen.
         </RText>
       )}

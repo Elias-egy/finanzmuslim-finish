@@ -179,12 +179,13 @@ const abschnitte: BeitragAbschnitt[] = [
         <p>
           Einzelne Sukuk werden in großen Stückelungen gehandelt und sind für Privatanleger in Deutschland
           praktisch nicht erreichbar. Der Zugang läuft über Fonds, die viele Sukuk bündeln. In unserer{" "}
-          <L to="/halal-anlagen">Datenbank</L> stehen sie mit Kosten, Fondsgröße und der Stelle, die sie
-          geprüft hat, dazu der Kursverlauf.
+          <L to="/halal-anlagen">Datenbank</L> stehen sie mit Kosten, Fondsgröße und der Shariah-Stelle, die der
+          Anbieter nennt, dazu der Kursverlauf.
         </p>
         <p>
+          {/* SEO106 K-Korr2 (Prüfung 4, H1): Spalte erklärt, Stand der Fondsgröße mit Datum, wo die Daten eins haben. */}
           {sukukFonds.length === 3 ? "Drei" : sukukFonds.length} Fonds dieser Art stehen dort heute. Die
-          Kosten in Euro gelten für 10.000 € im Jahr.
+          Spalte „bei 10.000 €“ zeigt, was eine Anlage von 10.000 € im Jahr kostet.
         </p>
         <Tabelle
           kopf={["Fonds", "Kosten im Jahr", "bei 10.000 €", "Fondsgröße"]}
@@ -194,7 +195,7 @@ const abschnitte: BeitragAbschnitt[] = [
             </L>,
             a.kostenLabel,
             euroBei10000(a.kosten),
-            a.groesse ?? "noch nicht geprüft",
+            a.groesse && /^\d\d\.\d\d\.\d{4}$/.test(a.groesseStand ?? "") ? `${a.groesse}, Stand ${a.groesseStand}` : a.groesse ?? "noch nicht geprüft",
           ])}
         />
         <Hinweis titel="Was du realistisch erwarten solltest">
@@ -261,11 +262,13 @@ const faq: BeitragFrage[] = [
   },
 ];
 
+/** SEO106 K-Korr2 (Prüfung 4, S1): zwei Sätze, das gemessene Wort „islamische Anleihen“ steht hier statt im Title. */
 const beschreibung =
-  "Was ist Sukuk? Ein Anteil an einer Sache, keine Geldforderung. Was ihn von der Anleihe trennt und wie du als Privatanleger über einen Fonds investierst.";
+  "Sukuk, oft islamische Anleihen genannt: ein Anteil an einer Sache, keine Geldforderung. Sieh, was ihn von der Anleihe trennt und wie du über Fonds investierst.";
 
-/** SEO106: Title und H1 nach titel-bau.md (Ersatzvariante ohne „einfach erklärt“, CLAUDE.md Sprache Regel 5). */
-export const TITEL = "Sukuk 2026: was islamische Anleihen sind";
+/** SEO106: Title und H1 nach titel-bau.md. K-Korr2 (Prüfung 4, S1): „was islamische Anleihen sind“ setzte Sukuk mit Anleihen gleich,
+ * die Seite sagt das Gegenteil; jetzt wortnah an Hourani Ep. 18, 01:24:22 („Es gibt eine Alternative für Anleihen, islamisch gesehen“). */
+export const TITEL = "Sukuk 2026: die islamische Alternative zur Anleihe";
 
 const Sukuk = () => (
   <>
@@ -302,7 +305,7 @@ const Sukuk = () => (
       rechtshinweis="Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa, keine Anlageberatung und keine Empfehlung. Zur Zulässigkeit einzelner Sukuk-Bauformen bestehen unterschiedliche Auffassungen, insbesondere zu Murabaha-Sukuk und zu Rückkaufzusagen. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust."
       boxOben={{
         kategorie: "Anlagen",
-        ueberschrift: "Geprüfte Sukuk-Fonds mit Kosten und Prüfstelle",
+        ueberschrift: "Sukuk-Fonds mit Kosten und Shariah-Stelle",
         linkZiel: "/halal-anlagen",
         text: `${halalAnlagen.length} Anlagen mit Kosten, Größe und Prüfstelle.`,
         knopf: "Zu den Anlagen",
@@ -316,7 +319,7 @@ const Sukuk = () => (
       <PasstDazu
         punkte={[
           { to: "/halal-anlagen", name: "Die Halal-Datenbank", text: "zeigt jede geprüfte Anlage mit Kosten, Größe und Prüfstelle." },
-          { to: "/blog/sind-aktien-haram", name: "Sind Aktien halal?", text: "erklärt die Prüfung, die hinter Aktienfonds steckt." },
+          { to: "/blog/sind-aktien-haram", name: "Sind Aktien haram?", text: "erklärt die Prüfung, die hinter Aktienfonds steckt." },
           { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "klärt, warum die Anleihe überhaupt ein Problem ist." },
         ]}
       />

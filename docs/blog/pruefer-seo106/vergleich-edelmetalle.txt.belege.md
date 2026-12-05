@@ -1,0 +1,5 @@
+# Belege zu vergleich-edelmetalle (SEO106 K-Korr2, 05.12.2026)
+
+Begleitdatei nach fundament/grundlage/HALAL_PRUEFZEILE.md. Text: vergleich-edelmetalle.txt = jeder sichtbare Satz aus src/pages/VergleichEdelmetalle.tsx, der in den Commits 4bda7a14, 3687cd86 und 6063abbc neu ist oder sich geändert hat, im Stand nach K-Korr2 (aus dem Quelltext gezogen, weil ein Build in dieser Runde nicht erlaubt war; Werte in geschweiften Klammern oder „…“ füllt die Seite zur Laufzeit). Eine Zeile je Kennung. Überschriften, Titel und Linktexte tragen den Beleg der Antwort, auf die sie zeigen.
+
+S-9c0eccd0: Beleg: ~/Documents/dev/fm-blog-acht/src/data/brokerVergleich.ts, quellen.zinsfreiAbStart je Depot vom Anbieter (wie DEPOT oben: flatex „Guthabenzins 0,00 % p. a.“, Scalable „Verrechnungskonten 0 % p.a.“); Gold- und Silber-ETCs mit Prüfung in src/data/halalAnlagen.ts, Royal Mint Gold-ETC: Shariah-Zertifikat https://hanetf.com/wp-content/assets/The%20Royal%20Mint%20ETC%20-%20Shariah%20Compliance%20Cert%20-%202025.pdf (Amanie Advisors, ausgestellt 17.06.2026), 2026-12-05

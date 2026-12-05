@@ -201,9 +201,9 @@ const abschnitte: BeitragAbschnitt[] = [
           fällige Schulden werden nach verbreiteter Auffassung vorher abgezogen.
         </p>
         <p>
-          Bei langfristig gehaltenen Aktien und ETFs wird nicht der volle Wert angesetzt, sondern nach
-          verbreiteter Auffassung ein Viertel davon. Der <L to="/zakat-rechner">Zakat Rechner</L> nimmt
-          dir diese Rechnung ab und zeigt dir gleich, ob du über der Grenze liegst.
+          {/* SEO106 K-Korr2 (Prüfung 4, S5): das Viertel ist Elias' Vorgabe für den Rechner (CV39P-16), keine Gelehrtenquelle; darum keine Zuschreibung an eine „verbreitete Auffassung“. */}
+          Bei langfristig gehaltenen Aktien und ETFs setzt unser <L to="/zakat-rechner">Zakat Rechner</L> nicht
+          den vollen Wert an, sondern ein Viertel davon. Er nimmt dir diese Rechnung ab und zeigt dir gleich, ob du über der Grenze liegst.
         </p>
       </>
     ),

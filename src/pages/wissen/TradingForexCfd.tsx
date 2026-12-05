@@ -384,7 +384,8 @@ const beschreibung =
 
 /** SEO106 (Umbau-Karte trading-forex-cfd): Title und H1 beginnen Wort für Wort mit der Adresse, das Plan-Wort „ist trading haram“ steht vorn in der Meta. */
 const TITLE_TAG = "Trading, Forex, CFD: Ist das haram? Der Guide 2026";
-export const TITEL = "Trading, Forex, CFD: Ist das haram? Was 2026 im Islam gilt";
+/** SEO106 K-Korr2 (Prüfung 4, H4): H1 gleich dem Title, „Was 2026 im Islam gilt“ klang, als ändere sich das Urteil mit dem Jahr. */
+export const TITEL = TITLE_TAG;
 
 const TradingForexCfd = () => (
   <>

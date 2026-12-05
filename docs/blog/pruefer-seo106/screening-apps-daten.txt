@@ -1,0 +1,2 @@
+Zakat Rechner
+Den Zakat Rechner gibt es nur als Baustein für fremde Websites: „Integrate our advanced Zakat calculator tool on your website to help your customers and improve traffic on your website.“ Im Text der App kommt „Zakat“ nicht vor.

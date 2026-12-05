@@ -872,9 +872,10 @@ const HalalKreditOhneZinsen = () => {
                     <p>
                       {/* SEO106 (Umbau-Karte): Islamic Banking belegt in belege/islamische-bank.md Nr. 14 (Hourani Ep. 22, 00:45:14: Bank kauft und verkauft mit Gewinnaufschlag). */}
                       Auch eine Bank, die sich islamisch nennt, darf dir kein Geld gegen mehr Geld leihen. Möglich ist ein Kauf mit offenem Aufschlag wie
-                      bei Murabaha. Auf solchen Käufen baut das islamische Finanzwesen auf, auf Englisch Islamic Banking.
+                      bei Murabaha. Murabaha ist einer der Verträge des islamischen Finanzwesens, auf Englisch Islamic Banking.
                     </p>
-                    <p>In Deutschland gibt es eine. Ihre Baufinanzierung war für Gelehrte im September 2025 trotzdem keine halale Lösung.</p>
+                    {/* SEO106 K-Korr2 (Prüfung 4, S2): Bezug wiederhergestellt; kein Name, Hourani nennt die Bank in Ep. 22 nicht (belege/islamische-bank.md Nr. 45, 00:28:22). */}
+                    <p>In Deutschland gibt es eine Bank, die sich islamisch nennt. Ihre Baufinanzierung war für Gelehrte im September 2025 trotzdem keine halale Lösung.</p>
                   </Text>
                 </section>
 

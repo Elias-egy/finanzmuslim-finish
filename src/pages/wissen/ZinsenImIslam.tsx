@@ -36,7 +36,7 @@ const abschnitte: BeitragAbschnitt[] = [
           Genau das ist der Kern. Nicht Gewinn ist verboten, nicht Handel, nicht Reichtum. Verboten ist der
           Zuwachs ohne Gegenleistung und ohne Risiko.
         </p>
-        <Bild text="Links und rechts steht dasselbe Geld. Der einzige Unterschied ist die Zeit dazwischen. Genau das meint das Zinsverbot, auf Arabisch das Riba-Verbot.">
+        <Bild text="Links und rechts steht dasselbe Geld. Der einzige Unterschied ist die Zeit dazwischen. Genau das meint das Zinsverbot. Der arabische Begriff dafür ist Riba.">
           <IlluZins />
         </Bild>
       </>
@@ -183,8 +183,9 @@ const abschnitte: BeitragAbschnitt[] = [
           Der Unterschied ist immer derselbe. Wo jemand ein Risiko trägt oder eine Leistung erbringt, ist der
           Ertrag verdient. Wo jemand nur wartet, ist er es nicht.{" "}
           {/* SEO106 (Umbau-Karte zinsen-im-islam): belegt in belege/islamische-bank.md Nr. 14 (Murabaha, Kauf mit Gewinnaufschlag) und Nr. 27 (Ijara, Miete). */}
-          Auf diesen erlaubten Verträgen baut das islamische Finanzwesen auf, auf Englisch Islamic Banking: Kauf mit
-          Aufschlag oder Miete statt Zins.
+          {/* SEO106 K-Korr2 (Prüfung 4, S3): auf das zurückgenommen, was Nr. 14 und Nr. 28 tragen. */}
+          Mit solchen Verträgen arbeitet das islamische Finanzwesen, auf Englisch Islamic Banking, etwa mit dem Kauf mit
+          offenem Aufschlag (Murabaha) oder der Miete (Idschara).
         </p>
         {/* SEO106 (Linkplan): Zubringer für den Leasing-Beitrag (4 eingehende Links). */}
         <p>
@@ -333,7 +334,7 @@ const faq: BeitragFrage[] = [
   {
     frage: "Sind auch Zinsen haram, die ich bekomme, ohne sie zu wollen?",
     antwort:
-      "Bei einem Girokonto fallen Gutschriften manchmal ohne dein Zutun an. Sie werden ausgerechnet und weggegeben, und die Verzinsung wird abgestellt. Anders liegt es bei Tagesgeld, Festgeld und Sparbuch: Dort ist nicht nur der Ertrag das Problem, sondern das Konto selbst, denn du hast es genau dafür eröffnet. Die Zinsen wegzugeben macht ein solches Konto nicht in Ordnung. Legt deine Bank zum Girokonto ein Tagesgeld mit an, lass es einfach leer.",
+      "Bei einem Girokonto fallen Gutschriften manchmal ohne dein Zutun an. Sie werden ausgerechnet und weggegeben, und die Verzinsung wird abgestellt. Anders liegt es bei Tagesgeld, Festgeld und Sparbuch: Dort ist nicht nur der Ertrag das Problem, sondern das Konto selbst, denn du hast es genau dafür eröffnet. Die Zinsen wegzugeben macht ein solches Konto nicht in Ordnung.",
   },
   {
     frage: "Darf ich Zinsgeld an die Moschee spenden?",

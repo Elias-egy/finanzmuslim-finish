@@ -170,7 +170,7 @@ const abschnitte: BeitragAbschnitt[] = [
               "Du bist Miteigentümer und willst es bleiben.",
               "Zakat fällt auf den Teil der Firma an, der selbst Geldcharakter hat.",
               "Bemessung: nur der zakatpflichtige Anteil des Unternehmens.",
-              "In der Praxis wird verbreitet mit einem Viertel des Depotwerts gerechnet.",
+              "Unser Zakat Rechner rechnet hier mit einem Viertel des Depotwerts.",
             ],
           }}
         />
@@ -185,9 +185,10 @@ const abschnitte: BeitragAbschnitt[] = [
           ergebnis="Derselbe Depotwert, zwei Bemessungen. Die Absicht entscheidet, nicht die Höhe."
         >
           <p>
-            Das Viertel ist eine gebräuchliche Näherung, kein feststehender Wert. Wer es genauer will,
+            {/* SEO106 K-Korr2 (Prüfung 4, S5): keine Zuschreibung an „gebräuchliche“ oder „übliche“ Praxis, das Viertel ist die Rechnung unseres Rechners. */}
+            Das Viertel ist eine Näherung, kein feststehender Wert. Wer es genauer will,
             liest die Bilanz der Firma und rechnet den Anteil selbst aus. Bei einem breiten ETF mit hunderten
-            Positionen ist das nicht machbar, deshalb ist die Näherung dort der übliche Weg.
+            Positionen ist das nicht machbar, deshalb rechnet unser Zakat Rechner dort mit der Näherung.
           </p>
         </Beispiel>
         <Hinweis titel="Was zählt, wenn du unsicher bist">
@@ -354,7 +355,7 @@ const faq: BeitragFrage[] = [
   {
     frage: "Muss man Zakat auf Aktien und ETFs zahlen?",
     antwort:
-      "Ja, Aktien und Fondsanteile gehören zum zakatpflichtigen Vermögen. Strittig ist nur die Bemessung. Wer die Anteile zum Weiterverkauf hält, zahlt nach verbreiteter Auffassung 2,5 Prozent auf den vollen Kurswert. Wer langfristig investiert bleibt, setzt nur den Anteil an, der auf zakatpflichtige Vermögenswerte des Unternehmens entfällt; in der Praxis wird dafür oft mit einem Viertel des Depotwerts gerechnet.",
+      "Ja, Aktien und Fondsanteile gehören zum zakatpflichtigen Vermögen. Strittig ist nur die Bemessung. Wer die Anteile zum Weiterverkauf hält, zahlt nach verbreiteter Auffassung 2,5 Prozent auf den vollen Kurswert. Für langfristig gehaltene Anteile setzt unser Zakat Rechner ein Viertel des Depotwerts an.",
   },
   {
     frage: "Wie viel Zakat zahlt man auf Krypto?",
@@ -419,7 +420,7 @@ const ZakatAufAktienEtfKrypto = () => (
         "Zakatpflichtig ist, was Geld ist oder wie Geld wirkt. Was du benutzt statt verkaufst, zählt nicht.",
         "Zwei Bedingungen: über dem Nisab, und das ein volles Mondjahr lang.",
         "Heute gilt ein einziger Stichtag für das gesamte Vermögen, auch für den Lohn vom Vormonat.",
-        "Depot langfristig gehalten: nur der zakatpflichtige Anteil, in der Praxis ein Viertel. Zum Handel: der volle Wert.",
+        "Depot langfristig gehalten: im Zakat Rechner ein Viertel des Werts. Zum Handel: der volle Wert.",
         "Krypto ist mit 2,5 Prozent zakatpflichtig, unabhängig davon, ob man es als Währung oder Ware einordnet.",
       ]}
       abschnitte={abschnitte}
@@ -427,7 +428,7 @@ const ZakatAufAktienEtfKrypto = () => (
       datePublished="5. September 2026"
       dateModified="5. September 2026"
       boxMitteNach={3}
-      rechtshinweis="Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Steuer- oder Anlageberatung. Zur Wahl des Nisab-Maßstabs, zur Bemessung von Wertpapieren, zur Behandlung von Schmuck und zur Verteilung an die Empfänger bestehen unter Gelehrten unterschiedliche Auffassungen. Der Näherungswert von einem Viertel für langfristig gehaltene Anteile ist eine gebräuchliche Praxis, kein feststehender Wert. Die Zahlen in den Beispielen sind erfunden."
+      rechtshinweis="Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Steuer- oder Anlageberatung. Zur Wahl des Nisab-Maßstabs, zur Bemessung von Wertpapieren, zur Behandlung von Schmuck und zur Verteilung an die Empfänger bestehen unter Gelehrten unterschiedliche Auffassungen. Der Wert von einem Viertel für langfristig gehaltene Anteile ist eine Näherung, kein feststehender Wert. Die Zahlen in den Beispielen sind erfunden."
       boxOben={{
         kategorie: "Rechner",
         ueberschrift: "Zakat in fünf Minuten ausrechnen",

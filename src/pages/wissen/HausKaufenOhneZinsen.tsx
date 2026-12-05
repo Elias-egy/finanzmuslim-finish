@@ -236,7 +236,7 @@ const abschnitte: BeitragAbschnitt[] = [
         <p>Hier wird es unangenehm ehrlich. Die Auswahl ist klein.</p>
         <p>
           {/* SEO106 (Umbau-Karte haus): „einzige islamische Bank mit Vollbanklizenz“ belegt in belege/UEBERSICHT.md Punkt 5 (Hourani Ep. 13); Stand September 2025 belegt in belege/islamische-bank.md Nr. 45 (Ep. 22, 00:28:22). */}
-          Die <B>KT Bank</B> ist die einzige islamische Bank in Deutschland mit Vollbanklizenz. Sie bietet
+          Die <B>KT Bank</B> ist die einzige islamische Bank in Deutschland mit Vollbanklizenz. Nach eigener Angabe bietet sie
           Finanzprodukte nach den Grundsätzen des Islamic Banking an und hat eine Immobilienfinanzierung im Programm. Daneben gibt es Vermittler
           wie <B>INAIA</B>. Das war es im Wesentlichen. Gelehrte, die den deutschen Markt beobachten, sagen
           offen, dass sie Stand September 2025 kein Angebot kennen, das sie geprüft und für unbedenklich befunden

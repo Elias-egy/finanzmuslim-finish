@@ -1,0 +1,5 @@
+# Belege zu ist-leasing-haram (SEO106 K-Korr2, 05.12.2026)
+
+Begleitdatei nach fundament/grundlage/HALAL_PRUEFZEILE.md. Text: ist-leasing-haram.txt = jeder sichtbare Satz aus src/pages/wissen/IstLeasingHaram.tsx, der in den Commits 4bda7a14, 3687cd86 und 6063abbc neu ist oder sich geändert hat, im Stand nach K-Korr2 (aus dem Quelltext gezogen, weil ein Build in dieser Runde nicht erlaubt war; Werte in geschweiften Klammern oder „…“ füllt die Seite zur Laufzeit). Eine Zeile je Kennung. Überschriften, Titel und Linktexte tragen den Beleg der Antwort, auf die sie zeigen.
+
+S-b2185f45: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/IstLeasingHaram.tsx, Teil des Titles ohne eigene Aussage; die Antwort trägt ~/hourani/positionen/mietvertrag-leasing.md, ilmCast Ep. 20 00:02:31 (Miete überlässt die Nutzung gegen Entgelt), 00:03:01 (Eigentum und Haftung bleiben beim Vermieter), 00:08:59 (Vermieter haftet für die Sache); die fünf Punkte im Beitrag ~/Documents/dev/fm-blog-acht/src/pages/wissen/IstLeasingHaram.tsx tragen ihre Belege in docs/blog/pruefer-seo87/ist-leasing-haram.txt.belege.md, 2026-12-05

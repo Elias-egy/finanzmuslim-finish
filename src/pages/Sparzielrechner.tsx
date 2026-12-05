@@ -13,7 +13,7 @@ import { Link } from "react-router-dom";
 const faq = [
   {
     q: "Wie funktioniert der Sparrechner?",
-    a: "Der Sparzielrechner zählt Monat für Monat, was du zur Seite legst, zu dem, was schon da ist, und hört auf, wenn das Ziel erreicht ist. Bei 0 Prozent Rendite ist das reine Addition. Mit Rendite wächst der Stand jeden Monat um den Zwölftel-Anteil des Jahreswerts, das Ergebnis ist ein Monat und ein Datum.",
+    a: "Der Sparzielrechner zählt Monat für Monat, was du zur Seite legst, zu dem, was schon da ist, und hört auf, wenn das Ziel erreicht ist. Bei 0 Prozent Rendite ist das reine Addition. Mit Rendite wächst der Stand jeden Monat um den Monatssatz, der über zwölf Monate genau die Jahresrendite ergibt. Das Ergebnis ist ein Monat und ein Datum.",
   },
   {
     q: "Woher kommen die Beträge bei Hajj, Hochzeit und Auto?",
@@ -74,8 +74,8 @@ const Sparzielrechner = () => (
           </p>
           <p className="mt-3 text-[15px] leading-[24px] text-muted-foreground">
             Bei 8.000 € Ziel und 250 € monatlicher Sparrate: 32 Monate, also 2 Jahre und 8 Monate. Mit Rendite
-            wird der Stand jeden Monat zusätzlich um den Zwölftel-Anteil des Jahreswerts größer, dann
-            geht es etwas schneller. Der Rechner zählt Monat für Monat, bis das Ziel erreicht ist.
+            wächst der Stand jeden Monat zusätzlich um den Monatssatz, der über zwölf Monate genau die Jahresrendite ergibt,
+            dann geht es etwas schneller. Der Rechner zählt Monat für Monat, bis das Ziel erreicht ist.
           </p>
         </div>
       }

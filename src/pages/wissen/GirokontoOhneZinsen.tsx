@@ -133,7 +133,7 @@ const abschnitte: BeitragAbschnitt[] = [
             },
             {
               titel: "Verzinste Konten auflösen",
-              text: "Tagesgeld, Festgeld, Sparbuch kündigen, Verzinsung am Girokonto abwählen. Kommen trotzdem Zinsen, gib sie weg, ohne Belohnung zu erwarten. Legt deine Bank ein Tagesgeld nur mit an, lass es leer.",
+              text: "Tagesgeld, Festgeld, Sparbuch kündigen, Verzinsung am Girokonto abwählen. Kommen trotzdem Zinsen, gib sie weg, ohne Belohnung zu erwarten. Legt deine Bank ein Tagesgeld nur mit an, zahl dort nichts ein.",
             },
             {
               titel: "Kreditkarte auf volle Abrechnung stellen",
@@ -361,7 +361,7 @@ const GirokontoOhneZinsen = () => (
       kurzGesagt={[
         "Ein Girokonto ist erlaubt. Fünf Funktionen daran sind das Problem.",
         "Dispo auf null setzen ist der wichtigste einzelne Handgriff. Zinsen laufen tagesgenau, es gibt keine Kulanzfrist.",
-        "Tagesgeld, Festgeld und Sparbuch werden aufgelöst. Dort hilft es nicht, nur die Zinsen wegzugeben. Ein Tagesgeld, das die Bank nur mit eröffnet, bleibt leer.",
+        "Tagesgeld, Festgeld und Sparbuch werden aufgelöst. Dort hilft es nicht, nur die Zinsen wegzugeben. Ein Tagesgeld, das die Bank nur mit eröffnet, bekommt kein Geld von dir.",
         "Neukundenboni für Einlagen oder Kartennutzung sind ein Zuschlag auf dein Guthaben. Empfehlungsprämien nicht.",
         "Kontoführungsgebühren sind kein Zins, sondern der Preis für eine Dienstleistung.",
         "Ein zinsfreies Konto schützt nicht vor Inflation. Dafür brauchst du ein Depot.",

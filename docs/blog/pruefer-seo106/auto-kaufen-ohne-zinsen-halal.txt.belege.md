@@ -1,0 +1,6 @@
+# Belege zu auto-kaufen-ohne-zinsen-halal (SEO106 K-Korr2, 05.12.2026)
+
+Begleitdatei nach fundament/grundlage/HALAL_PRUEFZEILE.md. Text: auto-kaufen-ohne-zinsen-halal.txt = jeder sichtbare Satz aus src/pages/wissen/AutoKaufenOhneZinsen.tsx, der in den Commits 4bda7a14, 3687cd86 und 6063abbc neu ist oder sich geändert hat, im Stand nach K-Korr2 (aus dem Quelltext gezogen, weil ein Build in dieser Runde nicht erlaubt war; Werte in geschweiften Klammern oder „…“ füllt die Seite zur Laufzeit). Eine Zeile je Kennung. Überschriften, Titel und Linktexte tragen den Beleg der Antwort, auf die sie zeigen.
+
+S-9f13436f: Beleg: ~/hourani/positionen/riba.md, ilmCast Ep. 21 00:35:58 „es ist gestattet, einen höheren Preis zu verlangen, wenn jemand einen Ratenkauf macht, solange das vor Vertragsschluss passiert.“; Ep. 02 00:06:12 „Es geht hier um das Auto.“; ~/hourani/positionen/autofinanzierung.md Ep. 21 00:33:18 „verkauft dem Kunden das Auto in eine Ratenzahlung.“, 2026-12-05
+S-3246ce79: Beleg: ~/hourani/positionen/riba.md, ilmCast Ep. 21 00:35:58 „es ist gestattet, einen höheren Preis zu verlangen, wenn jemand einen Ratenkauf macht, solange das vor Vertragsschluss passiert.“; Ep. 02 00:06:12 „Es geht hier um das Auto.“; ~/hourani/positionen/autofinanzierung.md Ep. 21 00:33:18 „verkauft dem Kunden das Auto in eine Ratenzahlung.“, 2026-12-05
