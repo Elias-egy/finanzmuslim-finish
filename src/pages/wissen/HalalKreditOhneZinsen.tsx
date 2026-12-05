@@ -52,9 +52,10 @@ const PFAD = "/blog/halal-kredit";
 const TITEL = "Halal Kredit in 2026: der komplette Guide zum Kredit ohne Zinsen";
 const SEO_TITEL = "Halal Kredit: der komplette Guide zum Kredit ohne Zinsen";
 const META =
-  "Halal Kredit ohne Zinsen: Ein Bankkredit ist haram, auch mit 0 %. Was erlaubt ist, was es in Deutschland gibt und was Sparen statt Kredit bringt, mit Rechner.";
+  /* SEO106 (Umbau-Karte halal-kredit): ohne Dreierreihe; Plan-Meta mit „Murabaha bei der KT Bank“ bewusst nicht übernommen (Widerspruch zu „Islamische Bank“). */
+  "Halal Kredit ohne Zinsen: Warum ein Kredit von der Bank auch mit 0 % ein Problem bleibt und welcher Ratenkauf erlaubt ist. Mit Rechner für Kredit oder Sparplan.";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "07.11.2026", iso: "2026-11-07T09:00:00+01:00" };
+const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 const LESEZEIT = 9;
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Kredit- oder Anlageberatung. Ob bei dir eine Notlage vorliegt, klärst du mit einem Gelehrten. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
@@ -791,7 +792,7 @@ const HalalKreditOhneZinsen = () => {
                   <Ueber id="kredit-ohne-zinsen" />
                   <Text>
                     <p>
-                      Von einer Bank nicht. Unter Menschen steckt kein Zins drin, wenn genau der Betrag zurückkommt, den du geliehen hast. So wie
+                      Von einer Bank nicht. Unter Menschen geht ein zinsfreies Darlehen: Es steckt kein Zins drin, wenn genau der Betrag zurückkommt, den du geliehen hast. So wie
                       gegeben, so bekommen.
                     </p>
                     <p>
@@ -869,8 +870,9 @@ const HalalKreditOhneZinsen = () => {
                   <Ueber id="islamische-bank" />
                   <Text>
                     <p>
+                      {/* SEO106 (Umbau-Karte): Islamic Banking belegt in belege/islamische-bank.md Nr. 14 (Hourani Ep. 22, 00:45:14: Bank kauft und verkauft mit Gewinnaufschlag). */}
                       Auch eine Bank, die sich islamisch nennt, darf dir kein Geld gegen mehr Geld leihen. Möglich ist ein Kauf mit offenem Aufschlag wie
-                      bei Murabaha.
+                      bei Murabaha. Auf solchen Käufen baut das islamische Finanzwesen auf, auf Englisch Islamic Banking.
                     </p>
                     <p>In Deutschland gibt es eine. Ihre Baufinanzierung war für Gelehrte im September 2025 trotzdem keine halale Lösung.</p>
                   </Text>
@@ -884,7 +886,7 @@ const HalalKreditOhneZinsen = () => {
                       kannte man also nicht.
                     </p>
                     <p>
-                      Manche Anbieter behaupten es. Frag nach dem Zertifikat einer anerkannten Stelle, hinter der vertrauenswürdige Gelehrte stehen, und
+                      Manche Anbieter nennen es islamkonforme Finanzierung. Frag nach dem Zertifikat einer anerkannten Stelle, hinter der vertrauenswürdige Gelehrte stehen, und
                       fehlt es, lass die Finger davon.
                     </p>
                     <p>

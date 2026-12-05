@@ -133,11 +133,11 @@ const abschnitte: BeitragAbschnitt[] = [
             },
             {
               titel: "Verzinste Konten auflösen",
-              text: "Tagesgeld, Festgeld, Sparbuch kündigen, Verzinsung am Girokonto abwählen. Kommen trotzdem Zinsen, gib sie weg, ohne Belohnung zu erwarten.",
+              text: "Tagesgeld, Festgeld, Sparbuch kündigen, Verzinsung am Girokonto abwählen. Kommen trotzdem Zinsen, gib sie weg, ohne Belohnung zu erwarten. Legt deine Bank ein Tagesgeld nur mit an, lass es leer.",
             },
             {
               titel: "Kreditkarte auf volle Abrechnung stellen",
-              text: "Die Teilzahlung ausschalten, dann wird jeden Monat alles abgebucht, ohne Zinsen. Einfacher ist eine Debitkarte, die sofort vom Konto abbucht.",
+              text: "Die Teilzahlung ausschalten, dann wird jeden Monat alles abgebucht, ohne Zinsen. Einfacher ist eine Debitkarte mit Visa oder Mastercard, die sofort vom Konto abbucht.",
             },
             {
               titel: "Keine Bonusaktionen mitnehmen",
@@ -316,7 +316,7 @@ const faq: BeitragFrage[] = [
   {
     frage: "Sind Kontoführungsgebühren erlaubt?",
     antwort:
-      "Ja. Eine Gebühr ist das Entgelt für eine Dienstleistung, kein Zins. Sie ist ein Kostenpunkt beim Vergleich, kein religiöses Problem.",
+      "Ja. Eine monatliche Gebühr ist das Entgelt für eine Dienstleistung, kein Zins. Sie ist ein Kostenpunkt beim Vergleich, kein religiöses Problem. Ein kostenloses Girokonto ist darum nicht besser, nur günstiger.",
   },
   {
     frage: "Gibt es ein islamisches Girokonto in Deutschland?",
@@ -335,8 +335,9 @@ const faq: BeitragFrage[] = [
   },
 ];
 
+/* SEO106 (Umbau-Karte girokonto-ohne-zinsen): Suchwort vorn, ohne Viererreihe; Title und H1 bleiben (titel-bau.md „so gelassen“). */
 const beschreibung =
-  "Ein Girokonto ist erlaubt. Problematisch sind Dispo, Guthabenzinsen, Kreditkarten-Teilzahlung und angehängte Verträge. Sechs Handgriffe zum Umstellen.";
+  "Girokonto ohne Zinsen: Mit sechs Handgriffen im Online-Banking stellst du Dispo und Guthabenzinsen ab. Dazu siehst du, welche Konten ganz ohne Zinsen auskommen.";
 
 const GirokontoOhneZinsen = () => (
   <>
@@ -349,7 +350,7 @@ const GirokontoOhneZinsen = () => (
         beschreibung,
         path: "/blog/girokonto-ohne-zinsen",
         datePublished: "16. August 2026",
-        dateModified: "5. September 2026",
+        dateModified: "5. Dezember 2026",
         faq,
       })}
     />
@@ -360,7 +361,7 @@ const GirokontoOhneZinsen = () => (
       kurzGesagt={[
         "Ein Girokonto ist erlaubt. Fünf Funktionen daran sind das Problem.",
         "Dispo auf null setzen ist der wichtigste einzelne Handgriff. Zinsen laufen tagesgenau, es gibt keine Kulanzfrist.",
-        "Tagesgeld, Festgeld und Sparbuch werden aufgelöst. Dort hilft es nicht, nur die Zinsen wegzugeben.",
+        "Tagesgeld, Festgeld und Sparbuch werden aufgelöst. Dort hilft es nicht, nur die Zinsen wegzugeben. Ein Tagesgeld, das die Bank nur mit eröffnet, bleibt leer.",
         "Neukundenboni für Einlagen oder Kartennutzung sind ein Zuschlag auf dein Guthaben. Empfehlungsprämien nicht.",
         "Kontoführungsgebühren sind kein Zins, sondern der Preis für eine Dienstleistung.",
         "Ein zinsfreies Konto schützt nicht vor Inflation. Dafür brauchst du ein Depot.",
@@ -368,7 +369,7 @@ const GirokontoOhneZinsen = () => (
       abschnitte={abschnitte}
       faq={faq}
       datePublished="16. August 2026"
-      dateModified="5. September 2026"
+      dateModified="5. Dezember 2026"
       boxMitteNach={4}
       rechtshinweis="Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Rechts- oder Anlageberatung. Zu einzelnen Punkten, besonders zum Konto bei normalen Banken, gibt es unter Gelehrten abweichende Auffassungen."
       boxOben={{

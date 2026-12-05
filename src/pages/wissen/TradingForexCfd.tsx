@@ -380,26 +380,30 @@ const faq: BeitragFrage[] = [
 ];
 
 const beschreibung =
-  "Warum Forex nicht Geldwechsel ist, was der Hebel wirklich ist, weshalb Short, Futures und CFDs eigene Probleme haben und was ein islamisches Konto ändert.";
+  "Ist Trading haram? Warum Forex und CFDs nicht wie Handel, sondern wie eine Wette funktionieren und was ein islamisches Konto beim Broker wirklich ändert.";
+
+/** SEO106 (Umbau-Karte trading-forex-cfd): Title und H1 beginnen Wort für Wort mit der Adresse, das Plan-Wort „ist trading haram“ steht vorn in der Meta. */
+const TITLE_TAG = "Trading, Forex, CFD: Ist das haram? Der Guide 2026";
+export const TITEL = "Trading, Forex, CFD: Ist das haram? Was 2026 im Islam gilt";
 
 const TradingForexCfd = () => (
   <>
     <Seo
-      title="Trading, Forex und CFDs: warum es kein Handel ist"
+      title={TITLE_TAG}
       description={beschreibung}
       path="/blog/trading-forex-cfd"
       jsonLd={beitragJsonLd({
-        titel: "Trading, Forex und CFDs",
+        titel: TITEL,
         beschreibung,
         path: "/blog/trading-forex-cfd",
         datePublished: "5. September 2026",
-        dateModified: "5. September 2026",
+        dateModified: "5. Dezember 2026",
         faq,
       })}
     />
     <BeitragSeite
       slug="trading-forex-cfd"
-      titel="Trading, Forex und CFDs"
+      titel={TITEL}
       untertitel="Es sieht aus wie Handel, funktioniert aber wie eine Wette. Der Unterschied steckt in vier Bausteinen."
       kurzGesagt={[
         "Geldwechsel von Hand zu Hand ist erlaubt. Beim Trading wechselt nie eine Währung den Besitzer.",
@@ -411,7 +415,7 @@ const TradingForexCfd = () => (
       abschnitte={abschnitte}
       faq={faq}
       datePublished="5. September 2026"
-      dateModified="5. September 2026"
+      dateModified="5. Dezember 2026"
       boxMitteNach={4}
       rechtshinweis="Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Anlageberatung. Angaben zu Hebelgrenzen und Veröffentlichungspflichten beziehen sich auf die Regulierung für Privatanleger in der EU und können sich ändern; außerhalb der EU gelten andere Regeln. Zur Bewertung einzelner Produkte und zum kurzfristigen Aktienhandel bestehen unter Gelehrten unterschiedliche Auffassungen."
       boxOben={{

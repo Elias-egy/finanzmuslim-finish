@@ -22,12 +22,13 @@ const abschnitte: BeitragAbschnitt[] = [
     inhalt: (
       <>
         <p>
-          Ein normaler Baukredit ist für die meisten Gelehrten nicht zulässig. Du zahlst mehr zurück, als du
+          Haus kaufen ohne Zinsen: Wer das will, stößt zuerst auf den normalen Baukredit. Der ist für die
+          meisten Gelehrten nicht zulässig. Du zahlst mehr zurück, als du
           bekommen hast, und der Aufschlag entsteht allein dadurch, dass Zeit vergeht. Genau das ist gemeint,
           wenn vom Zinsverbot die Rede ist.
         </p>
         <p>
-          Es gibt Alternativen, und sie funktionieren anders, als die meisten denken. Bei allen kauft jemand
+          Es gibt Alternativen aus dem islamischen Finanzwesen, und sie funktionieren anders, als die meisten denken. Bei allen kauft jemand
           anderes das Haus zuerst und verkauft oder vermietet es dann an dich. Du zahlst trotzdem mehr als den
           Kaufpreis. Der Unterschied liegt darin, wofür du zahlst.
         </p>
@@ -234,10 +235,11 @@ const abschnitte: BeitragAbschnitt[] = [
       <>
         <p>Hier wird es unangenehm ehrlich. Die Auswahl ist klein.</p>
         <p>
-          Die <B>KT Bank</B> ist die erste Bank in Deutschland, die Finanzprodukte nach den Grundsätzen des
-          Islamic Banking anbietet, und hat eine Immobilienfinanzierung im Programm. Daneben gibt es Vermittler
+          {/* SEO106 (Umbau-Karte haus): „einzige islamische Bank mit Vollbanklizenz“ belegt in belege/UEBERSICHT.md Punkt 5 (Hourani Ep. 13); Stand September 2025 belegt in belege/islamische-bank.md Nr. 45 (Ep. 22, 00:28:22). */}
+          Die <B>KT Bank</B> ist die einzige islamische Bank in Deutschland mit Vollbanklizenz. Sie bietet
+          Finanzprodukte nach den Grundsätzen des Islamic Banking an und hat eine Immobilienfinanzierung im Programm. Daneben gibt es Vermittler
           wie <B>INAIA</B>. Das war es im Wesentlichen. Gelehrte, die den deutschen Markt beobachten, sagen
-          offen, dass sie Stand Ende 2025 kein Angebot kennen, das sie geprüft und für unbedenklich befunden
+          offen, dass sie Stand September 2025 kein Angebot kennen, das sie geprüft und für unbedenklich befunden
           haben.
         </p>
         <p>
@@ -396,26 +398,30 @@ const faq: BeitragFrage[] = [
 ];
 
 const beschreibung =
-  "Wege, ein Haus ohne Zinsen zu finanzieren: was es davon in Deutschland gibt, worauf es im Vertrag ankommt und was die Fatwa von 1999 wirklich sagt.";
+  "Haus kaufen ohne Zinsen: Wie Murabaha und der gemeinsame Kauf mit der Bank funktionieren und was es davon in Deutschland wirklich gibt. Dazu die Fatwa von 1999.";
+
+/** SEO106 (Umbau-Karte haus-kaufen-ohne-zinsen): Title und H1 beginnen mit der Adresse (Regelbuch Nie „Titel und Link nie mit abweichendem Namen“), das Plan-Wort steht dahinter. */
+const TITLE_TAG = "Haus kaufen ohne Zinsen 2026: islamische Baufinanzierung";
+export const TITEL = "Haus kaufen ohne Zinsen: islamische Baufinanzierung in Deutschland 2026";
 
 const HausKaufenOhneZinsen = () => (
   <>
     <Seo
-      title="Islamische Baufinanzierung ohne Zinsen | finanzmuslim"
+      title={TITLE_TAG}
       description={beschreibung}
       path="/blog/haus-kaufen-ohne-zinsen"
       jsonLd={beitragJsonLd({
-        titel: "Islamische Baufinanzierung ohne Zinsen",
+        titel: TITEL,
         beschreibung,
         path: "/blog/haus-kaufen-ohne-zinsen",
         datePublished: "15. August 2026",
-        dateModified: "5. September 2026",
+        dateModified: "5. Dezember 2026",
         faq,
       })}
     />
     <BeitragSeite
       slug="haus-kaufen-ohne-zinsen"
-      titel="Islamische Baufinanzierung ohne Zinsen"
+      titel={TITEL}
       untertitel="Drei Modelle für den Hauskauf, eine viel zitierte Fatwa und ein Weg, an den kaum jemand denkt."
       kurzGesagt={[
         "Ein normaler Baukredit gilt bei den meisten Gelehrten als nicht zulässig, weil der Aufschlag allein durch Zeit entsteht.",
@@ -428,7 +434,7 @@ const HausKaufenOhneZinsen = () => (
       abschnitte={abschnitte}
       faq={faq}
       datePublished="15. August 2026"
-      dateModified="5. September 2026"
+      dateModified="5. Dezember 2026"
       boxMitteNach={5}
       rechtshinweis="Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechts-, Steuer- oder Finanzierungsberatung. Die Darstellung der Entscheidung des Europäischen Rats für Fatwa und Forschung von 1999 ist eine Zusammenfassung ihres Inhalts und ihrer Voraussetzungen, keine Anwendung auf einen Einzelfall. Genannte Anbieter sind Beispiele für den deutschen Markt, keine Empfehlung. Innerhalb der Rechtsschulen gibt es zu einzelnen Modellen abweichende Auffassungen. Die Zahlen in den Beispielen sind erfunden."
       boxOben={{

@@ -4,28 +4,36 @@ import type { LucideIcon } from "lucide-react";
 import Seo from "@/components/Seo";
 import rechnerRender from "@/assets/rechner-v2.webp";
 
-type Rechner = { name: string; icon: LucideIcon; to?: string };
+/** `was`: ein Satz, was der Rechner beantwortet, aus den Beschreibungen der Rechner-Seiten (SEO106, Umbau-Karte rechner). */
+type Rechner = { name: string; icon: LucideIcon; to?: string; was?: string };
 
 /** Acht Rechner, flache Reihe. Ohne Etikett „Neu“ (VG24-02, Elias 03.12.2026: „Dieses ist neu, weil Rechner, lass dieses Neue weg“). */
 export const rechnerListe: Rechner[] = [
-  { name: "Zakat Rechner", icon: Calculator, to: "/zakat-rechner" },
-  { name: "Bereinigungsrechner", icon: Sparkles, to: "/bereinigungsrechner" },
-  { name: "Renditerechner", icon: TrendingUp, to: "/renditerechner" },
-  { name: "Auswanderungsrechner", icon: Globe, to: "/auswanderungsrechner" },
-  { name: "Budgetrechner", icon: PiggyBank, to: "/budgetrechner" },
-  { name: "Kreditkostenrechner", icon: Percent, to: "/kreditkostenrechner" },
-  { name: "Sparzielrechner", icon: Target, to: "/sparzielrechner" },
-  { name: "Inflationsrechner", icon: TrendingDown, to: "/inflationsrechner" },
+  { name: "Zakat Rechner", icon: Calculator, to: "/zakat-rechner", was: "Wie viel Zakat auf dein Vermögen fällt." },
+  { name: "Bereinigungsrechner", icon: Sparkles, to: "/bereinigungsrechner", was: "Welchen Anteil deiner Erträge du weitergibst." },
+  { name: "Renditerechner", icon: TrendingUp, to: "/renditerechner", was: "Wie dein Vermögen mit geprüften Anlagen wachsen kann." },
+  { name: "Auswanderungsrechner", icon: Globe, to: "/auswanderungsrechner", was: "Wie weit dein Netto im Ausland reicht." },
+  { name: "Budgetrechner", icon: PiggyBank, to: "/budgetrechner", was: "Wie viel im Monat wirklich frei ist." },
+  { name: "Kreditkostenrechner", icon: Percent, to: "/kreditkostenrechner", was: "Was ein Kredit über die Laufzeit an Zinsen kostet." },
+  { name: "Sparzielrechner", icon: Target, to: "/sparzielrechner", was: "Wann du dein Ziel ohne Kredit erreichst." },
+  { name: "Inflationsrechner", icon: TrendingDown, to: "/inflationsrechner", was: "Was dein Geld auf dem Konto in ein paar Jahren noch wert ist." },
 ];
 
-const Kachel = ({ name, icon: Icon, to }: Rechner) => {
+const ZAHLWORT = ["Null", "Ein", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben", "Acht", "Neun", "Zehn", "Elf", "Zwölf"];
+const anzahl = rechnerListe.filter((r) => r.to).length;
+/* SEO106 (Umbau-Karte rechner): Title beginnt mit der Adresse „Rechner“, Meta ohne Reihe, die Zahl kommt aus der Liste. */
+const TITLE_TAG = "Rechner für deine Finanzen 2026: von Zakat bis Rendite";
+const META = `Rechner für deine Finanzen: ${ZAHLWORT[anzahl] ?? anzahl} kostenlose Rechner von Zakat bis Rendite, gebaut für Muslime und ohne Anmeldung nutzbar. Das Ergebnis siehst du sofort.`;
+
+const Kachel = ({ name, icon: Icon, to, was }: Rechner) => {
   const inhalt = (
     <>
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
         <Icon className={`h-5 w-5 ${to ? "text-primary" : "text-muted-foreground"}`} aria-hidden />
       </span>
-      <span className="flex min-w-0 flex-wrap items-center gap-2 text-[15px] font-bold text-foreground">
-        {name}
+      <span className="flex min-w-0 flex-col">
+        <span className="flex min-w-0 flex-wrap items-center gap-2 text-[15px] font-bold text-foreground">{name}</span>
+        {was && <span className="text-[14px] leading-snug text-muted-foreground">{was}</span>}
       </span>
     </>
   );
@@ -55,8 +63,8 @@ const Kachel = ({ name, icon: Icon, to }: Rechner) => {
 const Rechner = () => (
   <main className="bg-background">
     <Seo
-      title="Islamische Finanzrechner: Zakat, Rendite, Zinskosten"
-      description="Kostenlose Rechner für Zakat, Rendite, Inflation, Kredit und Sparziel, gebaut für islamkonforme Finanzplanung. Ohne Anmeldung nutzbar, Ergebnis sofort."
+      title={TITLE_TAG}
+      description={META}
       path="/rechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }]}
     />

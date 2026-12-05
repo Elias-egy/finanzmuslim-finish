@@ -67,9 +67,10 @@ const TITEL = "Auto kaufen ohne Zinsen halal? Der komplette Guide 2026";
 /* SEO106 K-Titel (titel.tsv): die Seite vergleicht fünf Wege in einer Tabelle; ohne „| finanzmuslim“, damit unter 60. */
 const SEO_TITEL = "Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich";
 const META =
-  "Auto kaufen ohne Zinsen halal? Bankkredit und 0 % über die Bank fallen weg. Bar, Ratenkauf beim Händler und echte Murabaha gehen. Mit Video und Leasing-Rechner.";
+  /* SEO106 (Umbau-Karte auto): ohne Dreierreihe, „auto finanzieren ohne zinsen“ sinngemäß. */
+  "Auto kaufen ohne Zinsen halal? Kredit und 0 % über die Bank fallen weg. Wie du dein Auto trotzdem ohne Zinsen finanzierst, mit Rechner und Leasing-Video.";
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
-const AKTUALISIERT = { text: "30.11.2026", iso: "2026-11-30T09:00:00+01:00" };
+const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 const LESEZEIT = 14;
 const RECHTSHINWEIS =
   "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Rechts- oder Finanzberatung. Zur Beurteilung konzerneigener Autobanken, zu Murabaha und zu Notlagen bestehen unter Gelehrten unterschiedliche Auffassungen. Angaben zum Anbietermarkt beziehen sich auf den Stand Ende 2025. Das Beispiel zur Null-Prozent-Aktion folgt einem Beispiel von Hourani.";
@@ -677,7 +678,7 @@ const AutoKaufenOhneZinsen = () => {
                   <Inhalt>
                     <p>
                       Es gibt einen Weg, der nach Auffassung eines Gelehrten in Ordnung ist, und er ist der einfachste
-                      von allen: Du kaufst das Auto direkt beim Händler und zahlst ihm in Raten. Keine Bank, kein
+                      von allen: Du kaufst das Auto direkt beim Händler und zahlst ihm den Kaufpreis in monatlichen Raten. Keine Bank, kein
                       Darlehen, ein Kaufvertrag zwischen zwei Personen.
                     </p>
                     <p>
@@ -889,7 +890,7 @@ const AutoKaufenOhneZinsen = () => {
                           wort: "meist Darlehen",
                           text: (
                             <>
-                              Kleine Raten, am Ende eine große Schlusszahlung. Das ändert nur die Verteilung der
+                              Niedrige monatliche Raten, am Ende eine höhere Schlussrate. Das ändert nur die Verteilung der
                               Zahlungen, nicht die Struktur. Steht eine Bank dahinter, bleibt es ein verzinstes
                               Darlehen. Kommt der Vertrag vom Händler ohne Bank, gelten die drei Bedingungen aus dem
                               Ratenkauf.

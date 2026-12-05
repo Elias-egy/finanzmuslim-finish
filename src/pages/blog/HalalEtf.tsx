@@ -95,13 +95,14 @@ const URL_VOLL = `${SITE}${PFAD}`;
 export const TITEL = `Halal ETF: die ${etfListe.length} besten Islamic ETFs in 2026, der komplette Vergleich`;
 /** Title-Tag unter 60 Zeichen (54), „islamic etf“ (210 Suchen) als zweites Wort. */
 export const TITLE_TAG = `Halal ETF 2026: die ${etfListe.length} besten Islamic ETFs im Vergleich`;
-const META = `${etfListe.length} Halal ETFs im Vergleich: Kosten in Euro bei 10.000 €, Fondsgröße, Rendite über 1, 3 und 5 Jahre und bei wie vielen Depots du jeden ETF kaufen kannst.`;
+/* SEO106 (Umbau-Karte halal-etf): Meta ohne Viererreihe, „Halal ETF Vergleich“ und „Islamic ETFs“ vorn. */
+const META = `Halal ETF Vergleich 2026: ${etfListe.length} Islamic ETFs mit Kosten in Euro bei 10.000 € und Rendite über 5 Jahre. Dazu siehst du, bei wie vielen Depots du jeden ETF kaufst.`;
 /** Teilen- und Schema-Bild (M9, Runde 4 Nacharbeit): das neue blaue Titelbild „7 Halal ETFs“ mit den Logos (aus der Seite gerendert), nicht mehr das alte mit „8“ und dem Sukuk. Die alte Datei liegt unverändert daneben. */
 /** Teilen-Bild = Titelbild (SEO104, Elias SEO103-01/02): das F-Bild als JPG, vorher stand hier noch „7 Halal ETFs“. */
 const TITELBILD = TITELBILD_F_JPG;
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-// VG24-08: am 03.12. geändert (Aufrufe, Kopf am Handy).
-const AKTUALISIERT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
+// VG24-08: am 03.12. geändert (Aufrufe, Kopf am Handy). SEO106: am 05.12. Meta, UCITS, Shariah-compliant, Ankertexte.
+const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 
 
 /** Tabellen in der weißen Karte (R7, Base44: „das Schwarz ist dicker“): Namen in der ersten Spalte fett und dunkel, Unterzeile lesbar. */
@@ -263,7 +264,7 @@ const FRAGEN: Frage[] = [
     antwort: [
       "Ein normaler ETF kauft auch Banken und Versicherungen. Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen.",
       <>
-        Raus fliegt auch, wer zu viele Schulden auf Zinsen hat. Welche Grenzen gelten, steht im Beitrag <TL to="/blog/sind-aktien-haram">Sind Aktien halal?</TL>
+        Raus fliegt auch, wer zu viele Schulden auf Zinsen hat. Welche Grenzen gelten, steht im Beitrag <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL>
       </>,
     ],
   },
@@ -289,7 +290,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Welche ETFs sind scharia-konform?",
     antwort: [
-      `So nennen sich ETFs mit Islamic oder Shariah im Namen. Alle ${zahlWort(etfListe.length)} in dieser Liste kaufen nur, was eine Shariah-Prüfung besteht.`,
+      `So nennen sich ETFs mit Islamic oder Shariah im Namen. Auf Englisch heißen sie Shariah-compliant. Alle ${zahlWort(etfListe.length)} in dieser Liste kaufen nur, was eine Shariah-Prüfung besteht.`,
       `In Deutschland habe ich ${GESAMT_DE} Aktien-ETFs gefunden, die du kaufen kannst, ${zahlWort(etfListe.length)} davon stehen hier.`,
     ],
   },
@@ -803,16 +804,18 @@ const HalalEtf = () => {
           <H2 id={H.was.id}>{H.was.text}</H2>
           <Fliesstext>
             <p>
-              Ein Halal ETF ist ein Fonds, der nur Aktien oder Sukuk kauft, die eine Shariah-Prüfung bestehen. Andere Namen dafür sind islamische ETFs, auf
-              Englisch Islamic ETF. Wie jeder ETF wird er an der Börse gehandelt.
+              {/* SEO106 (Umbau-Karte halal-etf): Sukuk verlinkt; UCITS geprüft am 05.12.2026 für alle sieben (justETF-Profile und halalAnlagen.ts). */}
+              Ein Halal ETF ist ein Fonds, der nur Aktien oder <TL to="/blog/sukuk">Sukuk</TL> kauft, die eine Shariah-Prüfung bestehen. Andere Namen dafür
+              sind islamische ETFs, auf Englisch Islamic ETF. Wie jeder ETF wird er an der Börse gehandelt.
             </p>
+            <p>Die ETFs dieser Liste tragen im vollen Namen den Zusatz UCITS ETF, also Fonds nach den Regeln der EU.</p>
             <p>
               Raus fliegt, womit eine Firma ihr Geld nicht verdienen darf: Banken, Versicherungen, Alkohol, Glücksspiel. Raus fliegt auch, wer zu viele
-              Schulden auf Zinsen hat. Welche Grenzen gelten, steht im Beitrag <TL to="/blog/sind-aktien-haram">Sind Aktien halal?</TL>
+              Schulden auf Zinsen hat. Welche Grenzen gelten, steht im Beitrag <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL>
             </p>
             {/* 03.12.2026 (SEO103-8, Tor S-LINKS-OBEN, Elias SEO54 „oben nur der passende Vergleich“): der Absatz stand im Einstieg vor dem ersten Anbieter-Link, jetzt hier, wortgleich. */}
             <p>
-              Mehr dazu: <TL to="/blog/sind-aktien-haram">Sind Aktien halal?</TL>, <TL to="/blog/ertraege-reinigen">Erträge reinigen</TL> und{" "}
+              Mehr dazu: <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL>, <TL to="/blog/ertraege-reinigen">Erträge reinigen</TL> und{" "}
               <TL to="/blog/halal-investieren">Halal investieren: so fängst du an</TL>.
             </p>
           </Fliesstext>

@@ -36,7 +36,7 @@ const abschnitte: BeitragAbschnitt[] = [
           Genau das ist der Kern. Nicht Gewinn ist verboten, nicht Handel, nicht Reichtum. Verboten ist der
           Zuwachs ohne Gegenleistung und ohne Risiko.
         </p>
-        <Bild text="Links und rechts steht dasselbe Geld. Der einzige Unterschied ist die Zeit dazwischen. Genau das meint das Zinsverbot.">
+        <Bild text="Links und rechts steht dasselbe Geld. Der einzige Unterschied ist die Zeit dazwischen. Genau das meint das Zinsverbot, auf Arabisch das Riba-Verbot.">
           <IlluZins />
         </Bild>
       </>
@@ -88,7 +88,7 @@ const abschnitte: BeitragAbschnitt[] = [
           behalten darf. Man soll niemanden ausbeuten und selbst nicht ausgebeutet werden.
         </p>
         <p>
-          In der Überlieferung des Propheten wird das ausgeweitet. Ein bekannter Bericht nennt nicht nur den,
+          In der Überlieferung des Propheten Muhammad ﷺ wird das ausgeweitet. Ein bekannter Bericht nennt nicht nur den,
           der Zinsen nimmt, sondern auch den, der sie zahlt, den, der den Vertrag aufschreibt, und die Zeugen.
         </p>
         <Hinweis titel="Warum das für dich praktisch wird: Bürgschaft">
@@ -111,7 +111,7 @@ const abschnitte: BeitragAbschnitt[] = [
     titel: "Es gibt zwei Arten, und beide begegnen dir im Alltag",
     inhalt: (
       <>
-        <p>Gelehrte unterscheiden zwei Formen. Die Namen musst du dir nicht merken, die Unterschiede schon.</p>
+        <p>Islamische Gelehrte unterscheiden zwei Formen. Die Namen musst du dir nicht merken, die Unterschiede schon.</p>
         <Begriff wort="Zins auf Zeit" arabisch="Riba an-Nasi'a">
           Der Fall, den jeder kennt. Kredit, Dispo, Tagesgeld, Festgeld, Bausparvertrag. Geld wird verliehen
           und kommt größer zurück.
@@ -181,7 +181,10 @@ const abschnitte: BeitragAbschnitt[] = [
         />
         <p>
           Der Unterschied ist immer derselbe. Wo jemand ein Risiko trägt oder eine Leistung erbringt, ist der
-          Ertrag verdient. Wo jemand nur wartet, ist er es nicht.
+          Ertrag verdient. Wo jemand nur wartet, ist er es nicht.{" "}
+          {/* SEO106 (Umbau-Karte zinsen-im-islam): belegt in belege/islamische-bank.md Nr. 14 (Murabaha, Kauf mit Gewinnaufschlag) und Nr. 27 (Ijara, Miete). */}
+          Auf diesen erlaubten Verträgen baut das islamische Finanzwesen auf, auf Englisch Islamic Banking: Kauf mit
+          Aufschlag oder Miete statt Zins.
         </p>
         {/* SEO106 (Linkplan): Zubringer für den Leasing-Beitrag (4 eingehende Links). */}
         <p>
@@ -330,7 +333,7 @@ const faq: BeitragFrage[] = [
   {
     frage: "Sind auch Zinsen haram, die ich bekomme, ohne sie zu wollen?",
     antwort:
-      "Bei einem Girokonto fallen Gutschriften manchmal ohne dein Zutun an. Sie werden ausgerechnet und weggegeben, und die Verzinsung wird abgestellt. Anders liegt es bei Tagesgeld, Festgeld und Sparbuch: Dort ist nicht nur der Ertrag das Problem, sondern das Konto selbst, denn du hast es genau dafür eröffnet. Die Zinsen wegzugeben macht ein solches Konto nicht in Ordnung.",
+      "Bei einem Girokonto fallen Gutschriften manchmal ohne dein Zutun an. Sie werden ausgerechnet und weggegeben, und die Verzinsung wird abgestellt. Anders liegt es bei Tagesgeld, Festgeld und Sparbuch: Dort ist nicht nur der Ertrag das Problem, sondern das Konto selbst, denn du hast es genau dafür eröffnet. Die Zinsen wegzugeben macht ein solches Konto nicht in Ordnung. Legt deine Bank zum Girokonto ein Tagesgeld mit an, lass es einfach leer.",
   },
   {
     frage: "Darf ich Zinsgeld an die Moschee spenden?",
@@ -355,26 +358,29 @@ const faq: BeitragFrage[] = [
 ];
 
 const beschreibung =
-  "Warum Zinsen im Islam verboten sind, warum ein Ratenkauf erlaubt sein kann, welche Produkte betroffen sind und was du tun kannst, wenn du schon Zinsen hast.";
+  "Zinsen sind im Islam Riba, und Riba ist verboten. Welche Verträge darunter fallen und was du mit Zinsen machst, die du schon bekommen hast, Schritt für Schritt.";
+
+/** SEO106: Title und H1 nach titel-bau.md (Ersatzvariante ohne „einfach erklärt“, CLAUDE.md Sprache Regel 5). */
+export const TITEL = "Zinsen im Islam: was Riba ist und was verboten ist";
 
 const ZinsenImIslam = () => (
   <>
     <Seo
-      title="Zinsen im Islam: Was verboten ist und was nicht"
+      title={TITEL}
       description={beschreibung}
       path="/blog/zinsen-im-islam"
       jsonLd={beitragJsonLd({
-        titel: "Zinsen im Islam",
+        titel: TITEL,
         beschreibung,
         path: "/blog/zinsen-im-islam",
         datePublished: "16. August 2026",
-        dateModified: "5. September 2026",
+        dateModified: "5. Dezember 2026",
         faq,
       })}
     />
     <BeitragSeite
       slug="zinsen-im-islam"
-      titel="Zinsen im Islam"
+      titel={TITEL}
       untertitel="Der Begriff, an dem alles andere hängt. Und das Missverständnis, das die meisten mitschleppen."
       kurzGesagt={[
         "Verboten ist Geld, das mehr wird, nur weil Zeit vergeht.",
@@ -387,7 +393,7 @@ const ZinsenImIslam = () => (
       abschnitte={abschnitte}
       faq={faq}
       datePublished="16. August 2026"
-      dateModified="5. September 2026"
+      dateModified="5. Dezember 2026"
       boxMitteNach={4}
       rechtshinweis="Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechts- oder Anlageberatung. Quranstellen sind sinngemäß wiedergegeben und nicht wörtlich übersetzt. Innerhalb der Rechtsschulen gibt es zu einzelnen Punkten abweichende Auffassungen, besonders beim Umgang mit bereits bestehenden Verträgen und bei der Verwendung des Zinsbetrags. Die Zahlen in den Beispielen sind erfunden."
       boxOben={{
@@ -408,7 +414,7 @@ const ZinsenImIslam = () => (
           { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "der Fall, der im Alltag am häufigsten vorkommt." },
           { to: "/blog/girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen", text: "was du an deinem Konto in zehn Minuten umstellen kannst." },
           { to: "/blog/haus-kaufen-ohne-zinsen", name: "Haus kaufen ohne Zinsen", text: "wie das bei der größten Anschaffung des Lebens aussieht." },
-          { to: "/blog/halal-kredit", name: "Kredit ohne Zinsen", text: "welche Verträge einen Kredit ersetzen können." },
+          { to: "/blog/halal-kredit", name: "Halal Kredit", text: "welche Verträge einen Kredit ersetzen können." },
         ]}
       />
     </BeitragSeite>

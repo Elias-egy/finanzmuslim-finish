@@ -34,7 +34,7 @@ const Bereinigungsrechner = () => (
   <>
     <Seo
       title="Bereinigungsrechner: Dividenden und Aktien reinigen"
-      description="Rechne aus, welchen Anteil deiner Erträge du weitergibst. Betrag und Satz eintragen oder Betrag je Anteil mal Anteile, Ergebnis sofort als ganzer Satz."
+      description="Bereinigungsrechner: Rechne aus, welchen unreinen Anteil deiner Dividenden du weitergibst. Mit dem Satz deines Fonds oder dem Betrag je Anteil, Ergebnis sofort."
       path="/bereinigungsrechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Bereinigungsrechner", path: "/bereinigungsrechner" }]}
       jsonLd={[

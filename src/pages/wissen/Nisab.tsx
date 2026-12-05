@@ -1,4 +1,5 @@
 import Seo, { beitragJsonLd } from "@/components/Seo";
+import { halalAnlagen } from "@/data/halalAnlagen";
 import BeitragSeite, { type BeitragAbschnitt, type BeitragFrage } from "@/components/BeitragSeite";
 import { IlluGold, IlluNisab } from "@/components/illu";
 import nisabDaten from "@/data/nisab.json";
@@ -57,7 +58,7 @@ const abschnitte: BeitragAbschnitt[] = [
   },
   {
     id: "die-beiden-grenzen",
-    titel: "Die beiden Grenzen heute",
+    titel: "Nisab 2026: die beiden Grenzen heute",
     inhalt: (
       <>
         <p>
@@ -218,9 +219,8 @@ const abschnitte: BeitragAbschnitt[] = [
         </p>
         <p>
           Der sichere Weg sind <B>Arme und Bedürftige</B>. In einem Land ohne islamische Verwaltung, die das
-          für dich regelt, ist das die Gruppe, bei der du nichts falsch machen kannst. Bei den anderen
-          Empfängergruppen, etwa Schuldnern oder Projekten, musst du selbst beurteilen, ob die Voraussetzungen
-          wirklich vorliegen, und genau das ist schwer. Wer sicher gehen will, lässt es.
+          für dich regelt, ist das die Gruppe, bei der du nichts falsch machen kannst.
+          {/* SEO106 (korrekturen-nach-pruefung.md Schritt 7, Umbau-Karte nisab): Satz zu den anderen Empfängergruppen ohne Beleg gestrichen. */}
         </p>
         <Hinweis titel="Nicht mit der Bereinigung verwechseln">
           <p>
@@ -273,12 +273,13 @@ const faq: BeitragFrage[] = [
   {
     frage: "An wen darf ich die Zakat geben?",
     antwort:
-      "Der sichere Weg sind Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht bezahlt und müsste noch einmal gegeben werden. Bei anderen Empfängergruppen musst du selbst beurteilen, ob die Voraussetzungen vorliegen, und das ist ohne Kenntnis der Lage schwer.",
+      "Der sichere Weg sind Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht bezahlt und müsste noch einmal gegeben werden.",
   },
 ];
 
 const beschreibung =
-  "Der Nisab entspricht 85 Gramm Gold oder 595 Gramm Silber. Beide Grenzen in Euro mit Datum, die Wahl der Rechtsschulen und die Rolle des Mondjahrs.";
+  /* SEO106 (Umbau-Karte nisab): 150 bis 160 Zeichen, ohne Dreierreihe; belegt in belege/zakat.md Nr. 9 und Nr. 14 und im Abschnitt „Der Nisab ist eine Untergrenze“. */
+  "Nisab 2026: der Wert für 85 Gramm Gold und 595 Gramm Silber in Euro. Ab dieser Grenze zahlst du Zakat, wenn dein Vermögen ein volles Mondjahr darüber bleibt.";
 
 /* SEO106 K-Titel (Vault data/seo/quellen/semrush-2026-12/beitragsplan/titel/titel.tsv): Title gleich H1, Jahr mitgesucht; ab Januar auf 2027 drehen. */
 const TITEL = "Nisab 2026: ab welchem Vermögen Zakat fällig wird";
@@ -294,7 +295,7 @@ const Nisab = () => (
         beschreibung,
         path: "/blog/nisab",
         datePublished: "16. August 2026",
-        dateModified: "5. September 2026",
+        dateModified: "5. Dezember 2026",
         faq,
       })}
     />
@@ -313,7 +314,7 @@ const Nisab = () => (
       abschnitte={abschnitte}
       faq={faq}
       datePublished="16. August 2026"
-      dateModified="5. September 2026"
+      dateModified="5. Dezember 2026"
       boxMitteNach={2}
       rechtshinweis="Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt nicht die Auskunft eines Gelehrten. Zur Wahl des Maßstabs, zur Behandlung unterjähriger Schwankungen, zur Bemessung von Wertpapieren und zur Verteilung an die Empfänger bestehen innerhalb der Rechtsschulen unterschiedliche Auffassungen. Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab."
       boxOben={{
@@ -327,7 +328,7 @@ const Nisab = () => (
         kategorie: "Anlagen",
         ueberschrift: "Geprüfte Anlagen, die in die Zakat-Rechnung gehören",
         linkZiel: "/halal-anlagen",
-        text: "31 Anlagen mit Kosten, Größe und Prüfstelle.",
+        text: `${halalAnlagen.length} Anlagen mit Kosten, Größe und Prüfstelle.`,
         knopf: "Zu den Anlagen",
       }}
     >

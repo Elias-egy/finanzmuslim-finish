@@ -27,7 +27,7 @@ const faq = [
   },
   {
     q: "Was bedeutet „das Haus kostet 1,66-mal“?",
-    a: "Dass du am Ende 1,66-mal so viel überwiesen hast, wie das Haus gekostet hat. Bei 300.000 Euro und 30 Jahren Laufzeit sind das rund 500.000 Euro. Der Unterschied ist der Zins, und er fällt an, ohne dass das Haus dadurch mehr wert wird.",
+    a: "Dass du am Ende 1,66-mal so viel überwiesen hast, wie das Haus gekostet hat. Bei einem Kaufpreis der Immobilie von 300.000 Euro und 30 Jahren Laufzeit sind das rund 500.000 Euro. Der Unterschied ist der Zins, und er fällt an, ohne dass das Haus dadurch mehr wert wird.",
   },
   {
     q: "Wie soll ich ein Haus ansparen, wenn die Miete weiterläuft?",
@@ -47,7 +47,7 @@ const Kreditkostenrechner = () => (
   <>
     <Seo
       title="Kreditkostenrechner 2026 mit allen Zinskosten | finanzmuslim"
-      description="Sieh, wie viel Zinsen ein Kredit über die Laufzeit kostet und was dieselbe Rate gespart bringt. Kreditsumme, Zins und Laufzeit eingeben, Ergebnis sofort."
+      description="Kreditkostenrechner: Sieh, wie viel Zinsen ein Kredit über die ganze Laufzeit kostet und was dieselbe Rate gespart bringen würde. Ergebnis sofort, kostenlos."
       path="/kreditkostenrechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Kreditkostenrechner", path: "/kreditkostenrechner" }]}
       jsonLd={[
@@ -87,7 +87,7 @@ const Kreditkostenrechner = () => (
           <div>
             <h2 className="text-2xl font-bold text-foreground">Was ein Kredit wirklich kostet</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Eine Bank nennt dir die Monatsrate, weil die klein aussieht. Was sie nicht groß
+              Eine Bank nennt dir die monatliche Rate, weil die klein aussieht. Was sie nicht groß
               schreibt: wie oft du sie zahlst und was davon Zins ist. Bei einem Hauskredit über
               dreißig Jahre ist der Zins schnell so groß wie ein zweites, kleineres Haus. Beim Auto
               über sechs Jahre sind es ein paar tausend Euro, die niemand sieht, weil sie in 72
@@ -128,11 +128,11 @@ const Kreditkostenrechner = () => (
               </Link>{" "}
               und{" "}
               <Link to="/blog/halal-kredit" className="text-primary hover:underline">
-                Kredit ohne Zinsen
+                Halal Kredit
               </Link>
               . Für alles, was kein Haus ist, ist der Rechner die Antwort:{" "}
               <Link to="/blog/auto-kaufen-ohne-zinsen-halal" className="text-primary hover:underline">
-                Auto kaufen ohne Zinsen
+                Auto kaufen ohne Zinsen halal
               </Link>
               .
             </p>

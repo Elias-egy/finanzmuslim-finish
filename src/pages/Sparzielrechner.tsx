@@ -12,8 +12,8 @@ import { Link } from "react-router-dom";
 
 const faq = [
   {
-    q: "Wie rechnet der Sparzielrechner?",
-    a: "Er zählt Monat für Monat, was du zur Seite legst, zu dem, was schon da ist, und hört auf, wenn das Ziel erreicht ist. Bei 0 Prozent Rendite ist das reine Addition. Mit Rendite wächst der Stand jeden Monat um den Zwölftel-Anteil des Jahreswerts, das Ergebnis ist ein Monat und ein Datum.",
+    q: "Wie funktioniert der Sparrechner?",
+    a: "Der Sparzielrechner zählt Monat für Monat, was du zur Seite legst, zu dem, was schon da ist, und hört auf, wenn das Ziel erreicht ist. Bei 0 Prozent Rendite ist das reine Addition. Mit Rendite wächst der Stand jeden Monat um den Zwölftel-Anteil des Jahreswerts, das Ergebnis ist ein Monat und ein Datum.",
   },
   {
     q: "Woher kommen die Beträge bei Hajj, Hochzeit und Auto?",
@@ -25,7 +25,7 @@ const faq = [
   },
   {
     q: "Soll ich mit 0 Prozent oder mit Rendite rechnen?",
-    a: "Für alles, was in unter drei Jahren fällig ist, mit 0 Prozent. Das Geld liegt dann auf einem Konto ohne Zins und schwankt nicht. Für Ziele, die weiter weg sind, kann ein Depot mit geprüften Anlagen mehr bringen, mit dem Risiko, dass es im falschen Moment im Minus steht. Der Regler zeigt beides.",
+    a: "Für alles, was in unter drei Jahren fällig ist, mit 0 Prozent. Das Geld liegt dann auf einem Konto ohne Zins und schwankt nicht. Für Ziele, die weiter weg sind, kann ein ETF-Sparplan in einem Depot mit geprüften Anlagen mehr bringen, mit dem Risiko, dass es im falschen Moment im Minus steht. Der Regler zeigt beides.",
   },
   {
     q: "Fällt auf das Ersparte Zakat an?",
@@ -45,7 +45,7 @@ const Sparzielrechner = () => (
   <>
     <Seo
       title="Sparzielrechner 2026: Sparrechner für Hajj, Auto und Haus"
-      description="Rechne aus, wann du die Hajj, das Auto ohne Kredit oder das Eigenkapital zusammen hast. Ziel, Betrag im Monat und Rendite eingeben, Ergebnis als Kurve."
+      description="Sparzielrechner und Sparrechner: Rechne aus, wann du die Hajj oder das Eigenkapital fürs Haus zusammen hast. Mit monatlicher Sparrate und Rendite als Kurve."
       path="/sparzielrechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Sparzielrechner", path: "/sparzielrechner" }]}
       jsonLd={[
@@ -73,7 +73,7 @@ const Sparzielrechner = () => (
             Monate = (Ziel − schon gespart) ÷ Betrag im Monat
           </p>
           <p className="mt-3 text-[15px] leading-[24px] text-muted-foreground">
-            Bei 8.000 € Ziel und 250 € im Monat: 32 Monate, also 2 Jahre und 8 Monate. Mit Rendite
+            Bei 8.000 € Ziel und 250 € monatlicher Sparrate: 32 Monate, also 2 Jahre und 8 Monate. Mit Rendite
             wird der Stand jeden Monat zusätzlich um den Zwölftel-Anteil des Jahreswerts größer, dann
             geht es etwas schneller. Der Rechner zählt Monat für Monat, bis das Ziel erreicht ist.
           </p>
@@ -89,13 +89,13 @@ const Sparzielrechner = () => (
               es eines gibt, weißt du jeden Monat, ob du auf Kurs bist, und der Betrag geht raus,
               bevor er im Alltag verschwindet.{" "}
               {/* SEO106 (Linkplan): Zubringer für Haus und Auto, die der Rechner im Title nennt. */}
-              Wie du ohne Kredit ans Ziel kommst, steht in{" "}
+              Wie du ohne Kredit ans Ziel kommst, steht in den Beiträgen{" "}
               <Link to="/blog/haus-kaufen-ohne-zinsen" className="text-primary hover:underline">
-                Islamische Baufinanzierung
+                Haus kaufen ohne Zinsen
               </Link>{" "}
               und{" "}
               <Link to="/blog/auto-kaufen-ohne-zinsen-halal" className="text-primary hover:underline">
-                Auto kaufen ohne Zinsen, halal
+                Auto kaufen ohne Zinsen halal
               </Link>
               .
             </p>
@@ -127,6 +127,19 @@ const Sparzielrechner = () => (
                 Sparpläne auf Halal ETFs im Vergleich
               </Link>
               .
+            </p>
+          </div>
+
+          {/* SEO106 (Umbau-Karte sparzielrechner, Länge): Zahlen aus sparMonate() in src/lib/rechner.ts, Startbetrag 0. */}
+          <div>
+            <h2 className="text-2xl font-bold text-foreground">Sparrechner mit Rendite</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Bei der Hajj macht die Rendite kaum etwas aus. 8.000 € mit 250 € im Monat dauern bei
+              0 Prozent 32 Monate, bei 5 Prozent im Jahr 31 Monate. Beim Eigenkapital fürs Haus sieht
+              es anders aus: 60.000 € mit 500 € im Monat brauchen bei 0 Prozent 120 Monate, also zehn
+              Jahre. Mit 5 Prozent im Jahr sind es 98 Monate, gut acht Jahre. Die 5 Prozent sind eine
+              Annahme zum Vergleichen, keine Zusage. Je weiter dein Ziel weg ist, desto mehr zählt die
+              Rendite.
             </p>
           </div>
 

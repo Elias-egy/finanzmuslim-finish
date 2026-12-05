@@ -254,8 +254,9 @@ const faq: BeitragFrage[] = [
   },
 ];
 
+/* SEO106 (Umbau-Karte ratenzahlung-haram): Suchwort vorn; Title und H1 bleiben (titel-bau.md „so gelassen“, beste Klickrate auf Seite 1). */
 const beschreibung =
-  "Ratenzahlung ist nicht automatisch verboten. Entscheidend ist, ob der Händler dir eine Ware verkauft oder eine Bank Geld leiht. Mit Klarna, PayPal und Co.";
+  "Ratenzahlung haram? Nicht automatisch. Es zählt, ob der Händler dir eine Ware verkauft oder eine Bank Geld leiht. So prüfst du Klarna und PayPal an der Kasse.";
 
 const RatenzahlungHaram = () => (
   <>
@@ -268,7 +269,7 @@ const RatenzahlungHaram = () => (
         beschreibung,
         path: "/blog/ratenzahlung-haram",
         datePublished: "15. August 2026",
-        dateModified: "5. September 2026",
+        dateModified: "5. Dezember 2026",
         faq,
       })}
     />
@@ -287,7 +288,7 @@ const RatenzahlungHaram = () => (
       abschnitte={abschnitte}
       faq={faq}
       datePublished="15. August 2026"
-      dateModified="5. September 2026"
+      dateModified="5. Dezember 2026"
       boxMitteNach={2}
       rechtshinweis="Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechtsberatung. Genannte Zahlungsdienste und Banken sind Beispiele, ihre Bedingungen ändern sich und müssen im Einzelfall selbst geprüft werden. Innerhalb der Rechtsschulen gibt es zu einzelnen Punkten abweichende Auffassungen. Die Zahlen in den Beispielen sind erfunden."
       boxOben={{

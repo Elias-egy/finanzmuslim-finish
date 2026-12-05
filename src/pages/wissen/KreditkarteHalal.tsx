@@ -66,7 +66,8 @@ const abschnitte: BeitragAbschnitt[] = [
         <p>
           Auch die Gebühren dafür sind nach Auffassung der Gelehrten unproblematisch, sowohl eine einmalige
           Ausstellungsgebühr als auch eine Jahresgebühr. Bezahlt wird damit eine Dienstleistung, nicht die
-          Überlassung von Geld auf Zeit.
+          Überlassung von Geld auf Zeit. Ob die Debitkarte kostenlos ist oder eine Jahresgebühr hat, ändert
+          daran nichts.
         </p>
         <Hinweis titel="Was am Konto hängt, hängt an der Karte">
           <p>
@@ -93,8 +94,8 @@ const abschnitte: BeitragAbschnitt[] = [
           <IlluZins />
         </Bild>
         <p>
-          Solange du die Rechnung am Stichtag vollständig begleichst, verlangt die Bank meist nichts
-          zusätzlich. Zinsen entstehen erst, wenn du die Abrechnung aufschiebst oder nur einen Teil
+          Eine Kreditkarte ohne Zinsen gibt es nur, solange du die Rechnung am Stichtag vollständig
+          begleichst. Dann verlangt die Bank meist nichts zusätzlich. Zinsen entstehen erst, wenn du die Abrechnung aufschiebst oder nur einen Teil
           zahlst. Genau diese Möglichkeit ist der Kern des Vertrags: Du unterschreibst, dass die Bank
           Zinsen nehmen darf, falls dieser Fall eintritt.
         </p>
@@ -162,8 +163,8 @@ const abschnitte: BeitragAbschnitt[] = [
       <>
         <p>
           In den allermeisten Fällen ersetzt eine Debitkarte die Kreditkarte vollständig. Sie nimmt am
-          Visa- oder Mastercard-System teil, funktioniert im Ausland, am Geldautomaten und bei den meisten
-          Online-Buchungen. Es gibt aber echte Lücken, und die soll man kennen, statt sie zu bestreiten.
+          Visa- oder Mastercard-System teil, funktioniert zum Bezahlen und Geld abheben im Ausland, auch in
+          fremden Währungen, am Geldautomaten und bei den meisten Online-Buchungen. Es gibt aber echte Lücken, und die soll man kennen, statt sie zu bestreiten.
         </p>
         <Faelle
           faelle={[
@@ -294,8 +295,9 @@ const faq: BeitragFrage[] = [
   },
 ];
 
+/* SEO106 (Umbau-Karte kreditkarte-halal): Suchwort vorn, ohne Dreierreihe; belegt im Text (zwei Meinungen, Debitkarte teilt das Urteil des Kontos, kein Darlehen). */
 const beschreibung =
-  "Debitkarte oder Kreditkarte? Warum die Debitkarte das Urteil des Kontos teilt, welche zwei Meinungen es zur Kreditkarte gibt und wo die Grenzen liegen.";
+  "Kreditkarte halal oder haram? Gelehrte haben dazu zwei Meinungen. Warum die Debitkarte dagegen das Urteil deines Kontos teilt und ohne Darlehen auskommt.";
 
 /* SEO106 K-Titel (Vault data/seo/quellen/semrush-2026-12/beitragsplan/titel/titel.tsv, variante_3): Suchwort vorn, dazu „kreditkarte ohne zinsen“. */
 const TITEL = "Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte, was 2026 gilt";
@@ -311,7 +313,7 @@ const KreditkarteHalal = () => (
         beschreibung,
         path: "/blog/kreditkarte-halal",
         datePublished: "5. September 2026",
-        dateModified: "5. September 2026",
+        dateModified: "5. Dezember 2026",
         faq,
       })}
     />
@@ -329,7 +331,7 @@ const KreditkarteHalal = () => (
       abschnitte={abschnitte}
       faq={faq}
       datePublished="5. September 2026"
-      dateModified="5. September 2026"
+      dateModified="5. Dezember 2026"
       boxMitteNach={3}
       rechtshinweis="Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Rechts- oder Finanzberatung. Zum Urteil über die Kreditkarte bestehen unter zeitgenössischen Gelehrten unterschiedliche Auffassungen; die Einordnung eines konkreten Falls als Dringlichkeit nimmt ein Gelehrter vor. Beschreibungen von Kartenprodukten, Abrechnungsterminen und Zusatzleistungen beziehen sich auf den Marktstand 2026 und können sich je nach Bank unterscheiden."
       boxOben={{

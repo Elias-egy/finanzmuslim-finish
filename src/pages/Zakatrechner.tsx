@@ -49,7 +49,7 @@ const zakatFaq = [
   {
     // SEO106: wortgleich aus /blog/nisab (src/pages/wissen/Nisab.tsx, Frage „An wen darf ich die Zakat geben?“).
     q: "An wen darf ich die Zakat geben?",
-    a: "Der sichere Weg sind Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht bezahlt und müsste noch einmal gegeben werden. Bei anderen Empfängergruppen musst du selbst beurteilen, ob die Voraussetzungen vorliegen, und das ist ohne Kenntnis der Lage schwer.",
+    a: "Der sichere Weg sind Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht bezahlt und müsste noch einmal gegeben werden.",
   },
 ];
 

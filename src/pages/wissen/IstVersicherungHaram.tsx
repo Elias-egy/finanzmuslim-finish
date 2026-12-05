@@ -56,7 +56,7 @@ const SEO_TITEL = "Sind Versicherungen haram? Der komplette Guide 2026";
 const META =
   "Sind Versicherungen haram? Freiwillige ja, Pflicht ist ausgenommen. Was bei Kranken-, Kfz- und Lebensversicherung gilt, ob es Takaful gibt: mit Video.";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
-const AKTUALISIERT = { text: "26.11.2026", iso: "2026-11-26T09:00:00+01:00" };
+const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 const LESEZEIT = 10;
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Versicherungs- oder Anlageberatung. Zu einzelnen Punkten gibt es abweichende Auffassungen, ob bei dir eine Notlage vorliegt, klärst du mit einem Gelehrten. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
@@ -768,7 +768,7 @@ const IstVersicherungHaram = () => {
                   <Ueber id="warum" />
                   <Text>
                     <p>
-                      Eine Versicherung, wie du sie in Deutschland abschließt, ist ein Kauf. Du zahlst Geld und bekommst das Versprechen, dass sie bei
+                      Eine kommerzielle Versicherung, wie du sie in Deutschland abschließt, ist ein Kauf. Du zahlst Geld und bekommst das Versprechen, dass sie bei
                       einem Schaden zahlt. Dein Beitrag gehört ab dann der Versicherung.
                     </p>
                   </Text>

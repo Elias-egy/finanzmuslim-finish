@@ -1,4 +1,5 @@
 import Seo, { beitragJsonLd } from "@/components/Seo";
+import { halalAnlagen } from "@/data/halalAnlagen";
 import BeitragSeite, { type BeitragAbschnitt, type BeitragFrage } from "@/components/BeitragSeite";
 import { IlluReinigung, IlluZweiEbenen } from "@/components/illu";
 import {
@@ -359,7 +360,7 @@ const ErtraegeReinigen = () => (
         kategorie: "Anlagen",
         ueberschrift: "Welche Fonds den Reinigungssatz nennen",
         linkZiel: "/halal-anlagen",
-        text: "31 Anlagen mit Kosten, Größe und Prüfstelle.",
+        text: `${halalAnlagen.length} Anlagen mit Kosten, Größe und Prüfstelle.`,
         knopf: "Zu den Anlagen",
       }}
     >

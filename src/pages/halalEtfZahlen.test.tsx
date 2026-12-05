@@ -438,7 +438,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Halal ETF");
     // B4/B5: Autor, Veröffentlicht … Aktualisiert, Teilen nur LinkedIn, WhatsApp, Link kopieren
     const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
-    expect(kopf.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 16\.08\.2026.*Aktualisiert 04\.12\.2026/);
+    expect(kopf.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 16\.08\.2026.*Aktualisiert 05\.12\.2026/);
     const teilen = c.querySelector('[data-vorlage="teilen"]')!;
     expect([...teilen.querySelectorAll("a, button")].map((x) => x.getAttribute("aria-label"))).toEqual(["Auf LinkedIn teilen", "Auf WhatsApp teilen", "Auf Facebook teilen", "Link kopieren"]);
     expect(c.textContent).not.toMatch(/Folgen/);
@@ -493,7 +493,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(GESAMT_DE).toBe(etfListe.length + 3);
     expect(c.querySelector('[data-vorlage="beitragstext"]')!.textContent).toContain(`In Deutschland kannst du ${GESAMT_DE} Halal ETFs auf Aktien kaufen. Hier stehen die sieben aus unserer Liste.`);
     expect(t).toContain(`In Deutschland habe ich ${GESAMT_DE} Aktien-ETFs gefunden, die du kaufen kannst, sieben davon stehen hier.`);
-    expect(document.head.querySelector('meta[name="description"]')?.getAttribute("content") ?? "").toContain(`${etfListe.length} Halal ETFs im Vergleich`);
+    expect(document.head.querySelector('meta[name="description"]')?.getAttribute("content") ?? "").toContain(`Halal ETF Vergleich 2026: ${etfListe.length} Islamic ETFs`); // SEO106 K4: Meta nach Umbau-Karte halal-etf
     expect(c.querySelectorAll("#weitere-halal-etfs ~ div a, section:has(#weitere-halal-etfs) a").length).toBe(3);
   });
 

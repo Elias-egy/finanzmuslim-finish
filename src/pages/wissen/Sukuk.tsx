@@ -12,6 +12,11 @@ import {
   PasstDazu,
   Tabelle,
 } from "@/components/beitrag";
+import { halalAnlagen } from "@/data/halalAnlagen";
+
+/** SEO106 (Umbau-Karte sukuk, Länge): die Sukuk-Fonds aus der Datenbank, Kosten in Euro bei 10.000 € aus `kosten` gerechnet. */
+const sukukFonds = halalAnlagen.filter((a) => a.kategorie === "sukuk");
+const euroBei10000 = (prozent: number) => `${Math.round(prozent * 100).toLocaleString("de-DE")} €`;
 
 const abschnitte: BeitragAbschnitt[] = [
   {
@@ -29,8 +34,8 @@ const abschnitte: BeitragAbschnitt[] = [
         </Bild>
         <p>
           Ein Beispiel. Ein Staat braucht Geld für einen Flughafen. Statt eine Anleihe auszugeben, verkauft er
-          Anteile an einem Gebäude, das ihm gehört, mietet es zurück und zahlt Miete. Wer ein Sukuk hält,
-          bekommt einen Teil dieser Miete. Am Ende der Laufzeit kauft der Staat die Anteile zurück, und zwar
+          Anteile an einem Gebäude, das ihm gehört, mietet es zurück und zahlt Miete. Als Sukuk-Inhaber
+          bekommst du einen Teil dieser Miete. Am Ende der Laufzeit kauft der Staat die Anteile zurück, und zwar
           zum eingesetzten Betrag, ohne Aufschlag. Der Aufschlag wäre genau das, was verboten ist.
         </p>
         <p>
@@ -177,6 +182,21 @@ const abschnitte: BeitragAbschnitt[] = [
           <L to="/halal-anlagen">Datenbank</L> stehen sie mit Kosten, Fondsgröße und der Stelle, die sie
           geprüft hat, dazu der Kursverlauf.
         </p>
+        <p>
+          {sukukFonds.length === 3 ? "Drei" : sukukFonds.length} Fonds dieser Art stehen dort heute. Die
+          Kosten in Euro gelten für 10.000 € im Jahr.
+        </p>
+        <Tabelle
+          kopf={["Fonds", "Kosten im Jahr", "bei 10.000 €", "Fondsgröße"]}
+          zeilen={sukukFonds.map((a) => [
+            <L key={a.slug} to={`/halal-anlagen/${a.slug}`}>
+              {a.name}
+            </L>,
+            a.kostenLabel,
+            euroBei10000(a.kosten),
+            a.groesse ?? "noch nicht geprüft",
+          ])}
+        />
         <Hinweis titel="Was du realistisch erwarten solltest">
           <p>
             Sukuk-Fonds schwanken weniger als Aktienfonds, dafür ist auch der Ertrag deutlich kleiner. Sie
@@ -242,26 +262,29 @@ const faq: BeitragFrage[] = [
 ];
 
 const beschreibung =
-  "Ein Sukuk ist ein Anteil an einer Sache, keine Geldforderung. Die vier Bauformen, der Unterschied zur Anleihe und wie Privatanleger Zugang bekommen.";
+  "Was ist Sukuk? Ein Anteil an einer Sache, keine Geldforderung. Was ihn von der Anleihe trennt und wie du als Privatanleger über einen Fonds investierst.";
+
+/** SEO106: Title und H1 nach titel-bau.md (Ersatzvariante ohne „einfach erklärt“, CLAUDE.md Sprache Regel 5). */
+export const TITEL = "Sukuk 2026: was islamische Anleihen sind";
 
 const Sukuk = () => (
   <>
     <Seo
-      title="Sukuk statt Anleihe: Anteil an einer Sache | finanzmuslim"
+      title={TITEL}
       description={beschreibung}
       path="/blog/sukuk"
       jsonLd={beitragJsonLd({
-        titel: "Sukuk statt Anleihe",
+        titel: TITEL,
         beschreibung,
         path: "/blog/sukuk",
         datePublished: "16. August 2026",
-        dateModified: "5. September 2026",
+        dateModified: "5. Dezember 2026",
         faq,
       })}
     />
     <BeitragSeite
       slug="sukuk"
-      titel="Sukuk statt Anleihe"
+      titel={TITEL}
       untertitel="Die zweite große Anlageklasse, und warum ihre schärfsten Kritiker aus den eigenen Reihen kommen."
       kurzGesagt={[
         "Ein Sukuk ist ein Anteil an einer Sache, keine Geldforderung.",
@@ -274,14 +297,14 @@ const Sukuk = () => (
       abschnitte={abschnitte}
       faq={faq}
       datePublished="16. August 2026"
-      dateModified="5. September 2026"
+      dateModified="5. Dezember 2026"
       boxMitteNach={2}
       rechtshinweis="Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa, keine Anlageberatung und keine Empfehlung. Zur Zulässigkeit einzelner Sukuk-Bauformen bestehen unterschiedliche Auffassungen, insbesondere zu Murabaha-Sukuk und zu Rückkaufzusagen. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust."
       boxOben={{
         kategorie: "Anlagen",
         ueberschrift: "Geprüfte Sukuk-Fonds mit Kosten und Prüfstelle",
         linkZiel: "/halal-anlagen",
-        text: "31 Anlagen mit Kosten, Größe und Prüfstelle.",
+        text: `${halalAnlagen.length} Anlagen mit Kosten, Größe und Prüfstelle.`,
         knopf: "Zu den Anlagen",
       }}
       boxMitte={{

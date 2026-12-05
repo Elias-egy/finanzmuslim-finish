@@ -8,7 +8,7 @@ import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
  * Die Rechenlogik in ReturnCalculator ist unveraendert.
  */
 
-const rechnerFaq = [
+const rechnerFaq: { q: string; a: string; link?: { to: string; text: string } }[] = [
   {
     q: "Ist der Renditerechner für halal Investments gedacht?",
     a: "Ja. Der Rechner arbeitet mit Anlageklassen, die in einem islamkonformen Depot vorkommen: Aktien und Aktien-ETFs nach Shariah-Screening, Sukuk, Gold und Silber. Zinsprodukte sind bewusst nicht enthalten.",
@@ -23,7 +23,17 @@ const rechnerFaq = [
   },
   {
     q: "Was ist ein Sukuk?",
-    a: "Sukuk sind islamkonforme Wertpapiere. Anders als eine Anleihe verbriefen sie keinen verzinsten Kredit, sondern einen Anteil an einem realen Vermögenswert und dessen Erträgen.",
+    // SEO106 (Umbau-Karte renditerechner, Widerspruch): angeglichen an /blog/sukuk FAQ „Deshalb gilt der Sukuk als islamkonforme Alternative zur Anleihe.“ und „Ein Sukuk ist so konform wie seine Bauform …“.
+    a: "Sukuk gelten als islamkonforme Alternative zur Anleihe. Anders als eine Anleihe verbriefen sie keinen verzinsten Kredit, sondern einen Anteil an einem realen Vermögenswert und dessen Erträgen. Ob ein einzelnes Sukuk konform ist, hängt an Bauform und Prüfstelle.",
+    link: { to: "/blog/sukuk", text: "Mehr zu Sukuk" },
+  },
+  {
+    q: "Mit welcher Rendite rechnet der Rechner?",
+    a: "Beim Öffnen mit 6 Prozent im Jahr, die du selbst änderst. Wählst du Anlageklassen, rechnet er mit langfristigen Annahmen: Aktien und ETFs rund 8 Prozent, Gold rund 6 Prozent, Silber rund 5 Prozent, Sukuk rund 3 Prozent im Jahr. Das sind Annahmen, keine Prognosen.",
+  },
+  {
+    q: "Soll ich mit 0 Prozent oder mit Rendite rechnen?",
+    a: "Für Geld, das du in unter drei Jahren brauchst, mit 0 Prozent. Es gehört auf ein Konto ohne Zins, wo es nicht schwankt. Für Ziele, die weiter weg sind, kann ein Depot mit geprüften Anlagen mehr bringen, mit dem Risiko, dass es im falschen Moment im Minus steht.",
   },
 ];
 
@@ -31,7 +41,7 @@ const Renditerechner = () => (
   <>
     <Seo
       title="Renditerechner 2026: was dein Geld ohne Zinsen bringt"
-      description="Berechne kostenlos, wie dein Vermögen mit Aktien, Sukuk, Gold und Silber über die Jahre wachsen kann. Was du heute hast und monatlich sparst, ohne Zinsprodukte."
+      description="Renditerechner ohne Zinsen: Rechne kostenlos aus, wie dein Vermögen mit geprüften Aktien-ETFs und Sachwerten wächst. Startbetrag und Sparrate eintragen."
       path="/renditerechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Renditerechner", path: "/renditerechner" }]}
       jsonLd={[
@@ -72,6 +82,17 @@ const Renditerechner = () => (
             </p>
           </div>
 
+          {/* SEO106 (Umbau-Karte renditerechner, Länge): Werte beim Öffnen aus ReturnCalculator.tsx (1.000 €, 200 €, 10 Jahre, 6 %), Ergebnis dort gerechnet. */}
+          <div>
+            <h2 className="text-2xl font-bold text-foreground">Ein Beispiel</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Der Rechner startet mit 1.000 € Startbetrag, 200 € im Monat, 10 Jahren und 6 Prozent
+              Rendite im Jahr. Eingezahlt hast du dann 25.000 €. Der Rechner zeigt am Ende 34.286 €,
+              also 9.286 € mehr, als du selbst eingezahlt hast. Mit 0 Prozent blieben es 25.000 €.
+              Stell auf 20 Jahre, und aus 49.000 € Eingezahltem werden 93.895 €.
+            </p>
+          </div>
+
           <div>
             <h2 className="text-2xl font-bold text-foreground">Warum wir von Rendite sprechen, nicht von Zins</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
@@ -99,7 +120,17 @@ const Renditerechner = () => (
               {rechnerFaq.map((item) => (
                 <div key={item.q} className="py-5">
                   <h3 className="font-semibold text-foreground">{item.q}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{item.a}</p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+                    {item.a}
+                    {item.link && (
+                      <>
+                        {" "}
+                        <Link to={item.link.to} className="text-primary hover:underline">
+                          {item.link.text}
+                        </Link>
+                      </>
+                    )}
+                  </p>
                 </div>
               ))}
             </div>

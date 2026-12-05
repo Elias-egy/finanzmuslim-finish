@@ -22,7 +22,8 @@ const faq = [
   },
   {
     q: "Was ist die Wegzugsbesteuerung?",
-    a: "Wer mindestens 1 Prozent an einer Kapitalgesellschaft hält und Deutschland verlässt, wird so besteuert, als hätte er die Anteile verkauft, ohne dass Geld fließt. Seit der Neuregelung gilt das auch für Fonds- und ETF-Anteile ab 500.000 Euro Anschaffungskosten. Die Steuer kann in sieben zinslosen Jahresraten gezahlt werden und entfällt bei Rückkehr innerhalb von sieben Jahren.",
+    // SEO106 (Umbau-Karte auswanderungsrechner): Wortlaut nach § 6 Abs. 1 Satz 1 Nr. 1 AStG („Beendigung der unbeschränkten Steuerpflicht infolge der Aufgabe des Wohnsitzes oder des gewöhnlichen Aufenthalts“), Quelle astg6 in data/auswandern.ts.
+    a: "Wer eine wesentliche Beteiligung hält, also mindestens 1 Prozent an einer Kapitalgesellschaft, und beim Wegzug ins Ausland Deutschland verlässt, wird so besteuert, als hätte er die Anteile verkauft, ohne dass Geld fließt. Steuerlich heißt das fiktiver Veräußerungsgewinn. Wegzug heißt: Du gibst Wohnsitz und gewöhnlichen Aufenthalt in Deutschland auf und bist hier nicht mehr unbeschränkt steuerpflichtig. Seit der Neuregelung gilt das auch für Fonds- und ETF-Anteile ab 500.000 Euro Anschaffungskosten. Die Steuer kann in sieben zinslosen Jahresraten gezahlt werden und entfällt bei Rückkehr innerhalb von sieben Jahren.",
   },
   {
     q: "Was bedeutet die zehnjährige Nachwirkung?",
@@ -46,7 +47,7 @@ const Auswanderungsrechner = () => (
   <>
     <Seo
       title="Auswanderungsrechner: auswandern in die Türkei oder Dubai"
-      description="Sieh, wie weit dein Netto in der Türkei, in Dubai oder in Saudi-Arabien reicht. Mit Wegzugssteuer, Abkommen und den Fakten je Land, jede Zahl mit Quelle."
+      description="Auswanderungsrechner: Sieh, wie weit dein Netto beim Auswandern in die Türkei oder nach Dubai reicht und wann die Wegzugssteuer greift. Jede Zahl mit Quelle."
       path="/auswanderungsrechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Auswanderungsrechner", path: "/auswanderungsrechner" }]}
       jsonLd={[
@@ -64,7 +65,7 @@ const Auswanderungsrechner = () => (
       title="Auswanderungsrechner"
       intro={
         <p>
-          Sieh, wie weit dein Geld in der Türkei, in Dubai oder in Saudi-Arabien reicht, und was
+          Sieh, wie weit dein Geld beim Auswandern in die Türkei, nach Dubai oder Saudi-Arabien reicht, und was
           Deutschland beim Wegzug noch von dir will.
         </p>
       }

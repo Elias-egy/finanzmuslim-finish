@@ -67,8 +67,7 @@ const UNBERUEHRT = new Set([
   "/zakat-rechner",
   "/inflationsrechner",
   "/kreditkostenrechner",
-  "/blog/zinsen-im-islam",
-  "/blog/sukuk",
+  // SEO106 K4: Zinsen im Islam und Sukuk tragen jetzt die Ersatzvariante aus titel-bau.md und werden mitgeprüft.
 ]);
 
 const SEITEN: [string, () => JSX.Element][] = [

@@ -51,9 +51,10 @@ const TITEL = "Ist Leasing haram? Wann Leasing halal ist: 5 Punkte";
 /* SEO106 K-Titel (titel.tsv): zurück zur Fassung mit der besten gemessenen Klickrate (4,6 %), ohne „| finanzmuslim“, damit unter 60. */
 const SEO_TITEL = "Ist Leasing haram? Wann es halal ist: 5 Punkte";
 const META =
-  "Ist Leasing haram? Fast immer ja, wegen einer Klausel im Vertrag. Auch Leasing ohne Zinsen ist nicht automatisch halal. Die 5 Punkte, Auto-Abo, Rechner.";
+  /* SEO106 (Umbau-Karte ist-leasing-haram): nur der letzte Satz neu (Dreierreihe weg), die ersten zwei bleiben wegen der Klickrate. */
+  "Ist Leasing haram? Fast immer ja, wegen einer Klausel im Vertrag. Auch Leasing ohne Zinsen ist nicht automatisch halal. Mit 5 Punkten prüfst du deinen Vertrag.";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "26.11.2026", iso: "2026-11-26T09:00:00+01:00" };
+const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 const LESEZEIT = 8;
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zu einzelnen Punkten gibt es abweichende Auffassungen, maßgeblich ist dein eigener Vertrag. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
@@ -420,7 +421,7 @@ const Rechner = () => {
             <p className="text-[18px] font-semibold tabular-nums text-foreground sm:text-[24px]">{euro(gezahlt)}</p>
             <p className="mt-2 text-[13px] text-muted-foreground sm:text-[14px]">Am Ende gehört dir</p>
             <p className="text-[18px] font-semibold tabular-nums text-loss sm:text-[24px]">0 €</p>
-            <p className="mt-2 text-[13px] leading-snug text-muted-foreground">Das Auto geht zurück. Versicherung, Steuer und Wartung kommen oben drauf.</p>
+            <p className="mt-2 text-[13px] leading-snug text-muted-foreground">Das Auto geht zurück. Zusätzliche Kosten: Versicherung, Steuer und Wartung kommen oben drauf.</p>
           </div>
           <div className="min-w-0 border border-foreground bg-background px-3 py-3 shadow-[inset_0_0_0_1px_hsl(var(--foreground))] sm:px-4 sm:py-4">
             <Etikett>Im Depot gespart</Etikett>
@@ -551,7 +552,7 @@ const IstLeasingHaram = () => {
               </h1>
               <p className="mt-4 max-w-[600px] text-[18px] leading-[1.5] text-foreground/75">
                 {beispielWert()
-                  ? `300 € Leasingrate, drei Jahre lang: Am Ende gehört dir nichts. Als Sparplan im Depot wären es heute rund ${beispielWert()}.`
+                  ? `300 € monatliche Leasingrate, drei Jahre lang: Am Ende gehört dir nichts. Als Sparplan im Depot wären es heute rund ${beispielWert()}.`
                   : "Woran du es im Vertrag erkennst, was stattdessen geht und was deine Rate im Depot gebracht hätte."}
               </p>
               <div data-vorlage="autorzeile" className="mt-6 flex items-start justify-between gap-4 border-b border-border pb-6">
@@ -619,7 +620,7 @@ const IstLeasingHaram = () => {
               <div className="mt-8">
                 <Text>
                   <p>
-                    Das Autohaus legt dir ein Angebot hin: neues Auto, 300 € im Monat, keine Anzahlung. Klingt fair. Aber darfst du das als Muslim
+                    Das Autohaus legt dir ein Angebot hin: neues Auto, 300 € im Monat, Leasing ohne Anzahlung. Klingt fair. Aber darfst du das als Muslim
                     unterschreiben?
                   </p>
                   <p>

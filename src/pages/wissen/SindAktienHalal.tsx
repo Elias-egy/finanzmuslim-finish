@@ -53,9 +53,10 @@ const TITEL = "Sind Aktien haram? Der komplette Guide 2026";
 /** Title-Tag mit „| finanzmuslim“ 58 Zeichen; H1 ist derselbe Titel. */
 const SEO_TITEL = TITEL;
 const META =
-  "Sind Aktien haram? Nein, Aktien sind halal, wenn Geschäft und Zinsen der Firma passen. Welche Branchen wegfallen, die Zinsregeln, Trading und ein Rechner.";
+  /* SEO106 (Umbau-Karte sind-aktien-haram): erster Satz wortgleich die FAQ „Ist es haram, in Aktien zu investieren?“, ohne Viererreihe. */
+  "Sind Aktien haram? Nein, wenn das Geschäft der Firma halal ist und sie nach den Grenzen der AAOIFI wenig mit Zinsen macht. Wie ein Halal ETF dir das abnimmt.";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.11.2026", iso: "2026-11-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 const LESEZEIT = 9;
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zu den Grenzen bei Zinsen gibt es abweichende Auffassungen. Firmenlogos sind Beispiele, kein Urteil über diese Firmen. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
@@ -816,7 +817,8 @@ const SindAktienHalal = () => {
                   <Ueber id="aktien-halal" />
                   <Text>
                     <p>
-                      Ja. Eine Aktie ist ein Anteil an einer Firma, und das ist ein ganz normales Geschäft. Gewinnt die Firma, gewinnst du mit. Verliert sie,
+                      {/* SEO106 (Umbau-Karte): sinngleich zur Antwort „Ja, Aktien sind halal, wenn die Firma ein halal Geschäft hat. Bei Zinsen gelten feste Grenzen …“ und zum Filter-Bild (zwei Filter). */}
+                      Ja. Aus islamischer Sicht zählt bei einer Aktie zuerst das Geschäft der Firma, dann ihre Schulden mit Zinsen. Eine Aktie ist ein Anteil an einer Firma, und das ist ein ganz normales Geschäft. Gewinnt die Firma, gewinnst du mit. Verliert sie,
                       verlierst du mit. Dir gehört ein Stück von allem, was sie hat, darum ist das halal.
                     </p>
                   </Text>
@@ -899,7 +901,7 @@ const SindAktienHalal = () => {
                   <Ueber id="nicht-selbst-pruefen" />
                   <Text>
                     <p>
-                      Nein. Die Regeln sind klar, und meist prüft sie schon jemand für dich. Du musst nur wissen, wo.
+                      Nein. Die Regeln sind klar, und meist prüft sie schon jemand für dich. Du musst nur wissen, wo. Fonds, die das für dich prüfen lassen, heißen auch scharia-konforme ETFs.
                     </p>
                   </Text>
                   <div className="mt-6 grid max-w-[664px] gap-3 sm:grid-cols-2">
@@ -973,7 +975,11 @@ const SindAktienHalal = () => {
                     ))}
                   </ul>
                   <Text>
-                    <p>Bei Derivaten und beim Hebel sind sich die Gelehrten einig: Das ist haram.</p>
+                    <p>
+                      Bei Derivaten und beim Hebel sind sich die Gelehrten einig: Das ist haram.{" "}
+                      {/* SEO106 (Umbau-Karte, D29): dieselbe Frage hat einen eigenen Beitrag, der Link sagt Google, welche Seite gemeint ist. */}
+                      Mehr dazu: <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
+                    </p>
                   </Text>
                 </section>
 
@@ -996,7 +1002,7 @@ const SindAktienHalal = () => {
                   <Ueber id="naechster-schritt" />
                   <Text>
                     <p>
-                      Fang mit einem Sparplan auf einen Halal ETF an. Welches Depot das kann und keine Zinsen aufs Guthaben zahlt, siehst du unter{" "}
+                      Fang mit einem Sparplan auf einen Halal ETF an. Den kaufst du über ein Depot bei einem Online-Broker. Welches Depot das kann und keine Zinsen aufs Guthaben zahlt, siehst du unter{" "}
                       <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
                     </p>
                   </Text>

@@ -15,7 +15,7 @@ import { sparquote } from "@/data/rechnerQuellen";
 const faq = [
   {
     q: "Was rechnet der Budgetrechner?",
-    a: "Er zieht von deinem Netto das ab, was du für Wohnen, feste Kosten und den Alltag ausgibst. Was übrig bleibt, ist der freie Teil. Der Kreis zeigt, wie groß jeder Teil ist, die Balken darunter vergleichen deine Aufteilung mit der 50/30/20-Faustregel.",
+    a: "Er ist ein Haushaltsrechner: Er zieht von deinem Netto das ab, was du für Wohnen, feste Kosten und den Alltag ausgibst. Was übrig bleibt, ist der freie Teil. Der Kreis zeigt, wie groß jeder Teil ist, die Balken darunter vergleichen deine Aufteilung mit der 50/30/20-Faustregel.",
   },
   {
     q: "Was ist die 50/30/20-Regel?",
@@ -47,7 +47,7 @@ const Budgetrechner = () => (
   <>
     <Seo
       title="Budgetrechner 2026: Haushaltsrechner für dein Netto"
-      description="Sieh auf einen Blick, wohin dein Netto geht und was übrig bleibt. Vier Zahlen eingeben, Ergebnis als Kreis, Vergleich mit der bekannten 50/30/20-Regel."
+      description="Budgetrechner und Haushaltsrechner in einem: Sieh, wohin dein Netto jeden Monat geht und was übrig bleibt. Mit dem Vergleich zur bekannten 50/30/20-Regel."
       path="/budgetrechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Budgetrechner", path: "/budgetrechner" }]}
       jsonLd={[
@@ -64,7 +64,8 @@ const Budgetrechner = () => (
       title="Budgetrechner"
       intro={
         <p>
-          Sieh, wohin dein Geld jeden Monat geht und was übrig bleibt. Vier Zahlen reichen.
+          Sieh, wohin dein Geld jeden Monat geht: deine monatlichen Einnahmen gegen deine Ausgaben.
+          Vier Zahlen reichen.
         </p>
       }
       unterRechner={
@@ -96,7 +97,8 @@ const Budgetrechner = () => (
           <div>
             <h2 className="text-2xl font-bold text-foreground">Der freie Teil hat einen Namen</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Was übrig bleibt, verschwindet, wenn es keinen Platz hat. Deshalb bekommt der grüne
+              Was übrig bleibt, ist dein finanzieller Spielraum, und der verschwindet, wenn er keinen
+              Platz hat. Deshalb bekommt der grüne
               Teil am Tag nach dem Gehalt ein eigenes Ziel: ein Notgroschen, die Hajj, das Auto ohne
               Kredit, ein Depot. Der{" "}
               <Link to="/sparzielrechner" className="text-primary hover:underline">
