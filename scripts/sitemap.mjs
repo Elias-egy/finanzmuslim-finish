@@ -83,7 +83,27 @@ const abgleichMitRouter = async (pfade, draussen) => {
   return { unbekannt, fehlendImRouter: pfade.filter((p) => !verwaist.includes(p)) };
 };
 
+/** Flacher git-Abzug (z. B. actions/checkout ohne fetch-depth): git log kennt dann nur den letzten Commit,
+ *  und jede Datei bekäme dessen Datum, also das von heute. */
+const istFlacherAbzug = async () => {
+  try {
+    const { stdout } = await ausfuehren("git", ["rev-parse", "--is-shallow-repository"], { cwd: WURZEL });
+    return stdout.trim() === "true";
+  } catch {
+    return false;
+  }
+};
+
 const main = async () => {
+  if (await istFlacherAbzug()) {
+    const meldung =
+      "git-Abzug ist flach (shallow): Die lastmod-Daten der Sitemap wären alle das Datum des letzten Commits. " +
+      "Im Workflow actions/checkout mit fetch-depth: 0 holen, lokal git fetch --unshallow.";
+    // In GitHub Actions hart abbrechen, damit nie falsche Daten ausgeliefert werden. Anderswo (Lovable-Vorschau,
+    // Kopie ohne Geschichte) nur warnen, damit kein Bau daran scheitert, der die Sitemap nie ausliefert.
+    if (process.env.GITHUB_ACTIONS === "true") throw new Error(meldung);
+    console.warn(`WARNUNG: ${meldung}`);
+  }
   const { alleRouten, bewusstDraussen } = await routenLaden();
   const routen = alleRouten();
 

@@ -57,9 +57,13 @@ jobs:
       # Bei einem angehaengten Lauf muss der Stand NACH dem Kurs-Commit
       # gebaut werden. Ohne das baut der Lauf den Stand von vorher und die
       # neuen Kurse gehen gar nicht raus.
+      # fetch-depth 0: scripts/sitemap.mjs fragt je Seite per git log nach dem letzten
+      # Aenderungsdatum. Bei flachem Abzug (nur der letzte Commit) bekaeme jede Datei das
+      # Datum von heute, und Google lernt, dem lastmod der Sitemap nicht zu trauen.
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref || github.ref }}
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:

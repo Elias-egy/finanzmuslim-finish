@@ -15,6 +15,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readdirSync, readFileSync } from "node:fs";
 import { dateModifiedAusHtml } from "./sitemap-lastmod.mjs";
+import { htmlGroessen, groessenMelden } from "./html-groesse.mjs";
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(WURZEL, "dist");
@@ -213,7 +214,10 @@ const main = async () => {
     console.log(`  Text enthält Fehlerhinweis: ${/gibt es nicht|404/i.test(text) ? "ja" : "NEIN"}`);
   }
 
-  const alleOk = !fehlend.length && !kaputt.length && !doppelteDateien.length && !doppelteTitel.length && !doppelteCanonicals.length;
+  // Wächter gegen Googles 2-MB-Grenze je HTML-Seite: Warnung ab 1,5 MB, Fehler ab 1,8 MB (scripts/html-groesse.mjs).
+  const groessenOk = groessenMelden(htmlGroessen(DIST));
+
+  const alleOk = !fehlend.length && !kaputt.length && !doppelteDateien.length && !doppelteTitel.length && !doppelteCanonicals.length && groessenOk;
   console.log(`\n${alleOk ? "ALLES SAUBER" : "NACHARBEIT NÖTIG"}`);
   if (!alleOk) process.exit(1);
 };

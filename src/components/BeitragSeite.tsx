@@ -1,4 +1,4 @@
-import { LINKEDIN } from "@/components/blog/bausteine";
+import { LINKEDIN_ELIAS as LINKEDIN } from "@/components/Seo";
 import { isValidElement, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
