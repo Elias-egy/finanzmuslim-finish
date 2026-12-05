@@ -25,7 +25,7 @@ const AKTUALISIERT = UPDATE_TAG;
  * kein Urteil über einzelne Banken. Vorher SEO90 G2: „Girokonto Vergleich 2026 für Muslime“. Title unter 60 Zeichen, Meta 150 bis 160 mit den Zahlen
  * aus derselben Quelle wie die Kennzahl im Kopf und der Text.
  */
-const SEO_TITEL = "Halal Girokonto Vergleich 2026 | finanzmuslim";
+const SEO_TITEL = "Halal Girokonto Vergleich 2026: die besten Banken";
 const SEO_TEXT = `Halal Girokonto Vergleich 2026 für Muslime: ${girokontoAnzeige.length} Konten geprüft, ${giroOhneZinsen} ohne Zinsen nutzbar, ${giroOhneDispo} ohne Dispo ab Start. Finde dein Konto und sieh die Kosten in Euro.`;
 
 /** „Besonders“ je Konto: nur, was Finanzfluss unter „Besondere Eigenschaften“ nennt (`girokontoBesondersDaten.ts`). */

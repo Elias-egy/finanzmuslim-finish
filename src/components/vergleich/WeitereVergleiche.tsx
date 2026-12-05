@@ -15,7 +15,7 @@ export const VORNE: { to: string; name: string }[] = [
   { to: "/vergleich/geschaeftskonto", name: "Geschäftskonto Vergleich" },
   { to: "/vergleich/depot", name: "Halal Depot Vergleich" },
   { to: "/vergleich/etf-sparplan", name: "ETF Sparplan Vergleich" },
-  { to: "/vergleich/edelmetalle", name: "Halal Gold kaufen im Depot" },
+  { to: "/vergleich/edelmetalle", name: "Edelmetalle kaufen im Depot" },
   { to: "/vergleich/girokonto", name: "Halal Girokonto Vergleich" },
   { to: "/vergleich/krypto", name: "Krypto-Börsen im Vergleich" },
 ];

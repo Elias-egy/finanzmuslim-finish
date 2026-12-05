@@ -55,7 +55,7 @@ const gruppen: Gruppe[] = [
         to: "/vergleich/etf-sparplan",
       },
       {
-        name: "Halal Gold kaufen im Depot",
+        name: "Edelmetalle kaufen im Depot",
         desc: "Finde das Depot, in dem du Gold und Silber zinsfrei kaufst.",
         icon: Coins,
         to: "/vergleich/edelmetalle",
@@ -117,7 +117,7 @@ const bewertung = [
  */
 const DESC_LAND: Partial<Record<Land, Record<string, string>>> = {
   at: {
-    "Halal Gold kaufen im Depot": "Finde das Depot, in dem du Gold zinsfrei kaufst.",
+    "Edelmetalle kaufen im Depot": "Finde das Depot, in dem du Gold zinsfrei kaufst.",
     "Halal Girokonto Vergleich": "Finde das Konto ohne Zins, ohne Überziehung und mit Karte ohne Kredit.",
   },
 };

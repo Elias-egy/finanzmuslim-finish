@@ -101,7 +101,7 @@ describe("Linkplan SEO106", () => {
     expect(text("/vergleich/girokonto")).toBe("Halal Girokonto Vergleich");
     expect(text("/vergleich/geschaeftskonto")).toBe("Geschäftskonto Vergleich");
     expect(text("/vergleich/etf-sparplan")).toBe("ETF Sparplan Vergleich");
-    expect(text("/vergleich/edelmetalle").toLowerCase()).toContain("halal gold kaufen");
+    expect(text("/vergleich/edelmetalle").toLowerCase()).toContain("edelmetalle kaufen");
     expect(text("/zakat-rechner")).toBe("Zakat Rechner");
   });
 

@@ -132,7 +132,9 @@ export const DATEN_AUSSAGEN = {
 
 /** H1 wortgleich die Karte D7 (THEMEN Z. 673, ENDSYSTEM 2.5 a). 59 Zeichen, darum ist der Title-Tag gleich der H1 (P3: unter 60, beginnt mit „Halal investieren“). */
 export const TITEL = "Halal investieren in 2026: der komplette Guide für Anfänger";
-export const TITLE_TAG = TITEL;
+/* SEO106 K-Titel (Vault data/seo/quellen/semrush-2026-12/beitragsplan/titel/titel.tsv): Title nach Spalte empfehlung und h1_empfehlung. */
+/* Das Jahr steht in der H1, nicht im Title, wie bei den Gewinnern. */
+export const TITLE_TAG = "Halal investieren: der komplette Guide für Anfänger";
 export const META = `Halal investieren als Anfänger in vier Schritten: Depot ohne Zinsen, Halal ETF und Sparplan ab ${start?.ab ?? 1} €. Mit Kosten in Euro, Checkliste und Platz 1 aus ${depotAnzahl} Depots.`;
 
 const H = {

@@ -51,7 +51,8 @@ const PFAD = "/blog/sind-versicherungen-haram";
 /** Elias SEO63: ein Titel mit Hauptbegriff, Jahr und Versprechen wie frontal „Best GTM Agency in 2026: The Buyer's Shortlist“, kein zählender Satz. */
 const TITEL = "Sind Versicherungen haram? Der komplette Guide 2026";
 /** Title-Tag auf Klick (SEO91, CTR 2,3 %): Hauptwort vorn wie die Adresse, danach das, was der Leser wissen will, Jahr, „| finanzmuslim“ (62 Zeichen). */
-const SEO_TITEL = "Sind Versicherungen haram? Was gilt 2026";
+/* SEO106 K-Titel (titel.tsv): gemessene Live-Fassung gleich der H1, ohne „| finanzmuslim“, damit unter 60. */
+const SEO_TITEL = "Sind Versicherungen haram? Der komplette Guide 2026";
 const META =
   "Sind Versicherungen haram? Freiwillige ja, Pflicht ist ausgenommen. Was bei Kranken-, Kfz- und Lebensversicherung gilt, ob es Takaful gibt: mit Video.";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
@@ -636,7 +637,7 @@ const IstVersicherungHaram = () => {
 
   return (
     <main className="bg-background">
-      <Seo title={`${SEO_TITEL} | finanzmuslim`} description={META} path={PFAD} jsonLd={graph()} />
+      <Seo title={SEO_TITEL} description={META} path={PFAD} jsonLd={graph()} />
       <div className="container py-8 md:py-12">
         <div className="mx-auto max-w-[720px] xl:grid xl:max-w-[1048px] xl:grid-cols-[280px_minmax(0,720px)] xl:gap-12">
           <Seitenleiste

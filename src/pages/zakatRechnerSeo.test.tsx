@@ -139,7 +139,7 @@ describe("/zakat-rechner: Title, H1, Meta und Text (SEO106)", () => {
   it("interne Links: Nisab-Beitrag, Zakat auf Aktien, Depot-Vergleich, je mit sprechendem Text", () => {
     const { container } = zeige();
     const links = [...container.querySelectorAll("a")].map((a) => [a.getAttribute("href"), a.textContent?.trim()]);
-    expect(links).toContainEqual(["/blog/nisab", "Nisab: ab wann du Zakat zahlst"]);
+    expect(links).toContainEqual(["/blog/nisab", "Nisab 2026: ab welchem Vermögen Zakat fällig wird"]);
     expect(links).toContainEqual(["/blog/zakat-auf-aktien-etf-krypto", "Zakat auf Aktien, ETFs und Krypto"]);
     expect(links).toContainEqual(["/vergleich/depot", "Zum Depot-Vergleich"]);
   });

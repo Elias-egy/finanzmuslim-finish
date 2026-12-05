@@ -77,7 +77,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     // 03.12.2026 (SEO103-8, Tor S-JAHR): Jahr in H1 und Title, beide gleich und unter 60 Zeichen (am Handy zwei Zeilen, R2)
     // SEO103 Nacht Schritt 2 (titel-korrektur.tsv, Karte B1): H1 wörtlich, Title-Tag kürzer und unter 60 Zeichen
     expect(H1_TITEL).toBe("Scalable Capital vs Trade Republic vs S Broker: Welches Depot ist das beste für Muslime in 2026?");
-    expect(TITLE_TAG).toBe("Scalable Capital vs Trade Republic vs S Broker für Muslime");
+    expect(TITLE_TAG).toBe("Scalable Capital vs Trade Republic für Muslime 2026");
     expect(TITLE_TAG.length).toBeLessThan(60);
     expect(TITEL).toBe(H1_TITEL);
     const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;

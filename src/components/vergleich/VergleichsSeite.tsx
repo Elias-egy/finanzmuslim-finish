@@ -319,8 +319,14 @@ export const VergleichsSeite = ({
   /* VG22 (SEO99): Österreich Depot und Girokonto tragen einen eigenen Titel (`seoTitel` der Länderliste); alle anderen Länderseiten behalten „<Titel> (<Land>)“. */
   const eigenerSeoTitel = landSeite && !beispiel ? eigeneListe?.seoTitel : undefined;
   /* SEO106: Kommt „(<Land>)“ dazu, fällt der Markenzusatz „| finanzmuslim“ weg, damit der Title unter 60 Zeichen bleibt (vorher 67 bis 69). */
+  /* SEO106 K-Titel (titel.tsv): Wird der Title mit „(<Land>)“ 60 Zeichen oder länger, fällt der Zusatz nach dem Doppelpunkt weg
+     („Edelmetalle kaufen 2026 (Österreich)“, „ETF Sparplan Vergleich 2026 (Österreich)“); Kopf und Land bleiben. */
+  const landTitel = (t: string, zusatz: string) => {
+    const voll = `${t} (${zusatz})`;
+    return voll.length < 60 || !t.includes(":") ? voll : `${t.slice(0, t.indexOf(":"))} (${zusatz})`;
+  };
   const seoTitelAnzeige =
-    eigenerSeoTitel ?? (landSeite ? `${seoTitel.replace(/ \| finanzmuslim$/, "")} (${landSeite.seoZusatz})` : seoTitel);
+    eigenerSeoTitel ?? (landSeite ? landTitel(seoTitel.replace(/ \| finanzmuslim$/, ""), landSeite.seoZusatz) : seoTitel);
   const seoPfad = landPfad(pfad, land);
   /* DACH1 Prüfung S-3: Die Beschreibung zählt die Länderliste, nie die deutsche Liste. Eigener Text mit „{anzahl}“ aus der
      Länderliste, sonst der deutsche Text mit der Zahl des Landes und dem Land am Ende. SEO106: Ersetzt wird die erste Zahl, die keine

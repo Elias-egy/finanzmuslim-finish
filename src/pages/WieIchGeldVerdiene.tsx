@@ -61,7 +61,7 @@ const WieIchGeldVerdiene = () => (
                   </Link>{" "}
                   und{" "}
                   <Link to="/vergleich/edelmetalle" className="font-semibold text-primary hover:underline">
-                    Halal Gold kaufen: Depots im Vergleich
+                    Edelmetalle kaufen: Depots im Vergleich
                   </Link>
                   .
                 </p>

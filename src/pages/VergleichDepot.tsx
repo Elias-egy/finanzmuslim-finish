@@ -24,7 +24,7 @@ const STAND = juengsterStand(depotAnzeige, "23.11.2026");
  * (Auszeichnung „Bestes Halal-Depot“, Kriterien), kein Urteil über einzelne Anbieter. Vorher SEO90 D1: „Depot Vergleich 2026 für Muslime“.
  * Die Zahlen kommen aus den Daten. Title unter 60, Meta 150 bis 160 Zeichen (Tests vergleichDepotKopf, vergleichTitelZielwort).
  */
-const SEO_TITEL = "Halal Depot Vergleich 2026 | finanzmuslim";
+const SEO_TITEL = "Halal Depot Vergleich 2026: die besten Broker";
 const H1 = "Halal Depot Vergleich 2026";
 const SEO_TEXT = `Halal Depot Vergleich 2026 für Muslime: ${depotAnzeige.length} Depots geprüft, ${depotOhneZinsen} ohne Zinsen nutzbar. Finde dein Depot für Halal-ETFs und sieh vorher, was es dich in Euro kostet.`;
 

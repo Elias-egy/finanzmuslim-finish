@@ -351,8 +351,11 @@ const SchritteText = () => (
  * SEO106: Semrush schlägt „goldsparplan vergleich“ (260, KD 28) für Title und H1 vor. Nicht übernommen: Die Seite rankt Depots für Gold- und
  * Silber-ETCs; Goldsparpläne (Auvesta, SOLIT, INAIA) stehen nur als einer der drei Wege ohne Rangfolge und in der FAQ, nicht im Vergleich.
  * Title und H1 bleiben, die Meta ist auf 150 bis 160 Zeichen gekürzt („in Euro“ weg, vorher 166).
+ * SEO106 K-Titel (Vault data/seo/quellen/semrush-2026-12/beitragsplan/titel/titel.tsv, variante_1): Title und H1 tragen jetzt das Adresswort
+ * „Edelmetalle kaufen“ (3.600 Suchen; Regelbuch seo-und-blog, Nie: „Titel und Link nie mit abweichendem Namen“). „Halal Gold kaufen“ gehört dem
+ * Blogbeitrag /blog/halal-gold-kaufen (D24, D36). Meta, Anker, Fuß und Menü ziehen mit, damit die Seite einen Namen hat.
  */
-const SEO_TITEL = "Halal Gold kaufen im Depot Vergleich 2026 | finanzmuslim";
+const SEO_TITEL = "Edelmetalle kaufen 2026: Gold und Silber im Depot Vergleich";
 
 const KRITERIEN = [
   {
@@ -448,10 +451,10 @@ const VergleichEdelmetalle = () => (
   <VergleichsSeite
     pfad="/vergleich/edelmetalle"
     brotkrumen="Edelmetalle"
-    titel="Halal Gold kaufen 2026"
+    titel="Edelmetalle kaufen 2026: Gold und Silber im Depot"
     untertitel={`Die besten Depots für Gold und Silber ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
-    seoText={`Halal Gold kaufen 2026: ${edelmetallAnzeige.length} Depots im Vergleich, ohne Zinsen nutzbar, mit geprüften Gold- und Silber-ETCs, dem Gold-ETC der Royal Mint und den Kosten pro Kauf.`}
+    seoText={`Edelmetalle kaufen 2026: ${edelmetallAnzeige.length} Depots im Vergleich, ohne Zinsen nutzbar, mit geprüften Gold- und Silber-ETCs, dem Gold-ETC der Royal Mint und den Kosten pro Kauf.`}
     einheit="Depots"
     einleitung={
       <p>

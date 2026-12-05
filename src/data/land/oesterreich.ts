@@ -4773,6 +4773,8 @@ export const OESTERREICH: LandDaten = {
     quellenHinweis: "Basis: Finanzfluss Depot-Vergleich Österreich, Stand 01.10.2026. Royal Mint Gold-ETC: in Österreich registriert laut HANetf, kaufbar laut Liste des Anbieters, justETF Österreich oder laut deutschem Vergleich bei demselben Depot. Die sieben Edelmetall-ETCs von Invesco und WisdomTree: Österreich genannt in den Prospekten der Emittenten (04.06.2026 und 06.03.2026). Halal-ETFs und Fonds: Zulassung laut FMA-Register, abgefragt am 01.12.2026. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Gold kaufst du im Depot als Wertpapier, hinter jedem Anteil liegt echtes Gold im Tresor. Ich habe {anzahl} Depots verglichen, in denen du mit Wohnsitz in Österreich den Royal Mint Gold-ETC kaufen kannst. Wie Gewinne daraus in Österreich besteuert werden, klärst du am besten mit einem Steuerberater."],
     reihenfolge: ["traders-place-depot-gold-at", "trade-republic-depot-gold-at", "smartbroker-plus-depot-gold-at", "flatex-depot-gold-at", "scalable-capital-depot-gold-at", "bitpanda-depot-gold-at", "trading-212-depot-gold-at", "dkb-depot-gold-at", "dadat-depot-gold-at"],
+    /* SEO106 K-Titel: die deutsche H1 „Edelmetalle kaufen 2026: Gold und Silber im Depot“ nennt Silber; in Österreich zählt nur Gold (DACH1 Prüfung 2, S-8). */
+    titel: "Edelmetalle kaufen 2026: Gold im Depot",
     untertitel: "Welcher Broker passt, wenn du Gold islamkonform kaufen willst",
     seoText: "Wo kannst du Gold halal kaufen? {anzahl} Depots für Österreich im Vergleich: ohne Zinsen nutzbar, mit dem Royal Mint Gold-ETC und den Kosten pro Kauf in Euro.",
     anteilN: {"halalEtfsFonds": 6, "halalSukuk": 1, "halalEdelmetalle": 8},

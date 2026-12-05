@@ -48,7 +48,8 @@ import { KAPITEL_LEASING, VIDEO_LEASING } from "@/data/blogVideos";
 const PFAD = "/blog/ist-leasing-haram";
 const TITEL = "Ist Leasing haram? Wann Leasing halal ist: 5 Punkte";
 /** Title-Tag unter 65 Zeichen, mit „| finanzmuslim“ angehängt (SEO91, 62 Zeichen); H1 bleibt TITEL. */
-const SEO_TITEL = "Ist Leasing haram? Wann es halal ist 2026";
+/* SEO106 K-Titel (titel.tsv): zurück zur Fassung mit der besten gemessenen Klickrate (4,6 %), ohne „| finanzmuslim“, damit unter 60. */
+const SEO_TITEL = "Ist Leasing haram? Wann es halal ist: 5 Punkte";
 const META =
   "Ist Leasing haram? Fast immer ja, wegen einer Klausel im Vertrag. Auch Leasing ohne Zinsen ist nicht automatisch halal. Die 5 Punkte, Auto-Abo, Rechner.";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
@@ -523,7 +524,7 @@ const IstLeasingHaram = () => {
 
   return (
     <main className="bg-background">
-      <Seo title={`${SEO_TITEL} | finanzmuslim`} description={META} path={PFAD} jsonLd={graph()} />
+      <Seo title={SEO_TITEL} description={META} path={PFAD} jsonLd={graph()} />
       <div className="container py-8 md:py-12">
         <div className="mx-auto max-w-[720px] xl:grid xl:max-w-[1048px] xl:grid-cols-[280px_minmax(0,720px)] xl:gap-12">
           <Seitenleiste

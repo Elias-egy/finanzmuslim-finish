@@ -165,12 +165,12 @@ describe.each(FAELLE)("/blog/$config.slug", ({ name, Seite, config, box, markeNa
   const NAMEN_LISTE = erwartet(config.datenId).map((id) => NAMEN[id]);
   const IDS = ["kt-bank", "norisbank", "bbbank", "consorsbank", "trade-republic", "dkb", ""];
 
-  it("Titel: „N beste <Marke> Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe“, Title-Tag unter 60 Zeichen, Meta 150 bis 160, Hauptwort und Adresse wie die Karte", () => {
+  it("Titel: „<Marke> Alternative: N Konten für Muslime, die ich 2026 verglichen und gerankt habe“ (SEO106 K-Titel), Title-Tag unter 60 Zeichen, Meta 150 bis 160, Hauptwort und Adresse wie die Karte", () => {
     const c = zeige();
     // SEO103 Nacht Schritt 2 (titel-korrektur.tsv, Karte E): „verglichen“ statt „getestet“, bis Elias Frage F1 beantwortet hat
-    expect(TITEL).toBe(`${k.n} beste ${config.name} Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe`);
+    expect(TITEL).toBe(`${config.name} Alternative: ${k.n} Konten für Muslime, die ich 2026 verglichen und gerankt habe`);
     const TITLE_TAG = titleTagVon(config, k.n);
-    expect(TITLE_TAG).toBe(`${config.name} Alternative 2026: ${k.n} beste Konten für Muslime`);
+    expect(TITLE_TAG).toBe(`${config.name} Alternative 2026: Top ${k.n} Konten für Muslime`);
     expect(TITLE_TAG.length).toBeLessThan(60);
     expect(norm(TITLE_TAG).startsWith(norm(hauptwort))).toBe(true);
     expect(TITEL).not.toMatch(/getestet/i);
@@ -621,9 +621,9 @@ describe("Besonderheiten der Marken", () => {
     const titel = FAELLE.map((f) => titelVon(f.config, kontext(f.config).n));
     expect(new Set(titel).size).toBe(3);
     expect(titel).toEqual([
-      "7 beste Revolut Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe",
-      "7 beste N26 Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe",
-      "7 beste Sparkasse Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe",
+      "Revolut Alternative: 7 Konten für Muslime, die ich 2026 verglichen und gerankt habe",
+      "N26 Alternative: 7 Konten für Muslime, die ich 2026 verglichen und gerankt habe",
+      "Sparkasse Alternative: 7 Konten für Muslime, die ich 2026 verglichen und gerankt habe",
     ]);
     const metas = FAELLE.map((f) => f.config.meta(kontext(f.config)));
     expect(new Set(metas).size).toBe(3);

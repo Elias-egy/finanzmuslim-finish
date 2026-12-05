@@ -497,7 +497,7 @@ const HalalAnlagen = () => {
             </Link>
             , Gold im Depot unter{" "}
             <Link to="/vergleich/edelmetalle" className="font-semibold text-primary hover:underline">
-              Halal Gold kaufen im Depot
+              Edelmetalle kaufen im Depot
             </Link>
             .
           </p>

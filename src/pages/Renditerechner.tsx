@@ -30,7 +30,7 @@ const rechnerFaq = [
 const Renditerechner = () => (
   <>
     <Seo
-      title="Renditerechner 2026 ohne Zinsen | finanzmuslim"
+      title="Renditerechner 2026: was dein Geld ohne Zinsen bringt"
       description="Berechne kostenlos, wie dein Vermögen mit Aktien, Sukuk, Gold und Silber über die Jahre wachsen kann. Was du heute hast und monatlich sparst, ohne Zinsprodukte."
       path="/renditerechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Renditerechner", path: "/renditerechner" }]}

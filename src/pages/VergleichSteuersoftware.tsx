@@ -35,7 +35,7 @@ const NUR_WINDOWS = steuerAnzeige.filter((a) => a.werte.plattform === "nur Windo
  * als deutscher Ausdruck (Prüfung SEO106 Fund 3). Das gemessene Wort „steuerprogramme“ (Semrush „vergleich steuerprogramme“, 140 Suchen) steht in
  * der Meta und einmal im sichtbaren Text (Schluss). Der Doppelpunkt im Title ist erlaubt (Elias SEO99-17, 02.12.).
  */
-const SEO_TITEL = "Steuersoftware Vergleich 2026: Preise und Leistungen";
+const SEO_TITEL = "Steuersoftware Vergleich 2026: die besten Steuerprogramme";
 const H1 = "Steuersoftware Vergleich 2026";
 const SEO_TEXT = `Steuersoftware Vergleich 2026: ${zahlwort(ANZAHL, true)} Steuerprogramme von ELSTER bis WISO. Finde das passende für deine Kapitalerträge und sieh den Preis. ${zahlwort(KOSTENLOS, true)} kosten nichts.`;
 

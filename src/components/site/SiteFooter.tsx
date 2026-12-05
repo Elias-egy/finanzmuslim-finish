@@ -43,7 +43,7 @@ export const vergleiche: NavEntry[] = [
   { label: "Halal Girokonto Vergleich", to: "/vergleich/girokonto" },
   { label: "Geschäftskonto Vergleich", to: "/vergleich/geschaeftskonto" },
   { label: "ETF Sparplan Vergleich", to: "/vergleich/etf-sparplan" },
-  { label: "Halal Gold kaufen im Depot", to: "/vergleich/edelmetalle" },
+  { label: "Edelmetalle kaufen im Depot", to: "/vergleich/edelmetalle" },
   { label: "Alle Vergleiche", to: "/vergleiche" },
 ];
 

@@ -102,7 +102,7 @@ const VERGLEICHE = [
   { to: "/vergleich/geschaeftskonto", name: ANKER_VERGLEICH["/vergleich/geschaeftskonto"] },
   { to: "/vergleich/krypto", name: "Krypto-Börsen für Muslime" },
   { to: "/vergleich/steuersoftware", name: "Steuersoftware im Vergleich" },
-  { to: "/vergleich/screening-apps", name: "Halal-Aktien prüfen: die Apps im Vergleich" },
+  { to: "/vergleich/screening-apps", name: "Halal Aktien prüfen 2026: die Apps im Vergleich" },
 ];
 
 export const DepotRatgeber = ({

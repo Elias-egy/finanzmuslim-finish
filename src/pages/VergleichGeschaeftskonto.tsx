@@ -37,7 +37,7 @@ const OFFEN = geschaeftskontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "
  * Doppelpunkt, Title unter 60 Zeichen. Meta mit Hauptwort, Zahl der Konten und Anbieter, wie viele ohne Zinsen nutzbar (nur die, bei denen der Anbieter
  * es schreibt, nicht die offenen) und dem Nutzen, 150 bis 160 Zeichen. Alle Zahlen kommen aus den Daten.
  */
-const SEO_TITEL = "Geschäftskonto Vergleich 2026 für Muslime | finanzmuslim";
+const SEO_TITEL = "Geschäftskonto Vergleich 2026: bestes kostenloses Konto";
 const SEO_TEXT = `Geschäftskonto Vergleich 2026 für Muslime: ${ANBIETER} Anbieter, ${ANZAHL} Tarife, ${OHNE_ZINSEN} ohne Zinsen nutzbar. Kostenlose Konten für Selbstständige, Freiberufler und GmbH.`;
 
 /** Die Nummer 1 gibt es als Kasten nur mit Partnerlink. Ohne Link bleibt die Liste gerankt, der Kasten fehlt. */

@@ -48,8 +48,9 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
  */
 
 const PFAD = "/blog/halal-kredit";
-const TITEL = "Halal Kredit: Der komplette Guide 2026";
-const SEO_TITEL = TITEL;
+/* SEO106 K-Titel (titel.tsv): „kredit ohne zinsen“ (1.300 Suchen) in den Title, das Jahr wandert in die H1. */
+const TITEL = "Halal Kredit in 2026: der komplette Guide zum Kredit ohne Zinsen";
+const SEO_TITEL = "Halal Kredit: der komplette Guide zum Kredit ohne Zinsen";
 const META =
   "Halal Kredit ohne Zinsen: Ein Bankkredit ist haram, auch mit 0 %. Was erlaubt ist, was es in Deutschland gibt und was Sparen statt Kredit bringt, mit Rechner.";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };

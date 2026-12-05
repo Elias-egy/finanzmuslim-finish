@@ -161,9 +161,9 @@ const VergleichScreener = () => (
   <VergleichsSeite
     pfad="/vergleich/screening-apps"
     brotkrumen="Screening-Apps"
-    titel="Halal-Aktien prüfen: die Apps im Vergleich"
+    titel="Halal Aktien prüfen 2026: die Apps im Vergleich"
     untertitel={`${zahlwort(screenerAnzeige.length, true)} Werkzeuge, die dir sagen, ob eine Aktie halal ist, und worin sie sich unterscheiden`}
-    seoTitel="Halal Aktien prüfen: Screening-Apps im Vergleich"
+    seoTitel="Halal Aktien prüfen 2026: Screening-Apps im Vergleich"
     seoText="Halal Aktien prüfen: Musaffa, Zoya, Islamicly und Finispia im Vergleich. Ist deine Aktie halal? Sieh Maßstab, Prüfgremium, deutsche Aktien und Preis je App."
     einheit="Apps"
     reihenfolge={<Reihenfolge />}

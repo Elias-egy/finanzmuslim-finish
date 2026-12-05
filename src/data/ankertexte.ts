@@ -5,13 +5,14 @@
  * Krypto und Screening-Apps stehen bewusst nicht hier, ihre Anker sind noch nicht umbenannt (Krypto: Regelbuch seo-und-blog, Nie:
  * „Keine Werbung für Krypto“).
  * SEO106 (Linkplan): Girokonto trägt das Zielwort „halal girokonto“ wortgleich, Geschäftskonto und ETF-Sparplan sind neu. Depot und
- * Gold bleiben als Abwandlung (Gold passt zum Title „Halal Gold kaufen im Depot Vergleich 2026“); die wortgleichen Texte stehen im
+ * Edelmetalle bleiben als Abwandlung (seit SEO106 K-Titel heißt die Seite „Edelmetalle kaufen 2026: Gold und Silber im Depot Vergleich“, Vault
+ * beitragsplan/titel/titel.tsv; vorher „Halal Gold kaufen im Depot Vergleich 2026“); die wortgleichen Texte stehen im
  * Fuß, im Menü und am Ende der Vergleiche.
  */
 export const ANKER_VERGLEICH = {
   "/vergleich/depot": "Die besten Halal-Depots im Vergleich",
   "/vergleich/girokonto": "Halal Girokonto Vergleich",
-  "/vergleich/edelmetalle": "Halal Gold kaufen: Depots im Vergleich",
+  "/vergleich/edelmetalle": "Edelmetalle kaufen: Depots im Vergleich",
   "/vergleich/geschaeftskonto": "Geschäftskonto Vergleich für Muslime",
   "/vergleich/etf-sparplan": "ETF Sparplan Vergleich für Muslime",
 } as const;

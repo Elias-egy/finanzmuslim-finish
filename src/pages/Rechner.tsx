@@ -9,7 +9,7 @@ type Rechner = { name: string; icon: LucideIcon; to?: string };
 /** Acht Rechner, flache Reihe. Ohne Etikett „Neu“ (VG24-02, Elias 03.12.2026: „Dieses ist neu, weil Rechner, lass dieses Neue weg“). */
 export const rechnerListe: Rechner[] = [
   { name: "Zakat Rechner", icon: Calculator, to: "/zakat-rechner" },
-  { name: "Dividenden reinigen", icon: Sparkles, to: "/bereinigungsrechner" },
+  { name: "Bereinigungsrechner", icon: Sparkles, to: "/bereinigungsrechner" },
   { name: "Renditerechner", icon: TrendingUp, to: "/renditerechner" },
   { name: "Auswanderungsrechner", icon: Globe, to: "/auswanderungsrechner" },
   { name: "Budgetrechner", icon: PiggyBank, to: "/budgetrechner" },

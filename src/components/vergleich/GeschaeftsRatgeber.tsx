@@ -91,7 +91,7 @@ const VERGLEICHE = [
   { to: "/vergleich/girokonto", name: "Halal Girokonto Vergleich" },
   { to: "/vergleich/depot", name: "Halal Depot Vergleich" },
   { to: "/vergleich/etf-sparplan", name: "ETF Sparplan Vergleich für Muslime" },
-  { to: "/vergleich/edelmetalle", name: "Halal Gold kaufen: Depots im Vergleich" },
+  { to: "/vergleich/edelmetalle", name: "Edelmetalle kaufen: Depots im Vergleich" },
   { to: "/vergleich/krypto", name: "Krypto-Börsen für Muslime" },
   { to: "/vergleich/steuersoftware", name: "Steuersoftware im Vergleich" },
 ];

@@ -358,7 +358,7 @@ export const weiterlesenFuer = (a: Anlage): WeiterLink[] => {
   }
   if (g === "metalle") {
     return [
-      { to: "/vergleich/edelmetalle", name: "Halal Gold kaufen im Depot", text: "Depots für Gold und Silber nach Rang." },
+      { to: "/vergleich/edelmetalle", name: "Edelmetalle kaufen im Depot", text: "Depots für Gold und Silber nach Rang." },
       { to: "/blog/halal-gold-kaufen", name: "Halal Gold kaufen", text: "Fünf Wege von Barren bis Gold-ETC." },
       { to: "/blog/nisab", name: "Nisab verstehen", text: "Welche der beiden Grenzen für dich gilt." },
     ];

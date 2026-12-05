@@ -297,14 +297,17 @@ const faq: BeitragFrage[] = [
 const beschreibung =
   "Debitkarte oder Kreditkarte? Warum die Debitkarte das Urteil des Kontos teilt, welche zwei Meinungen es zur Kreditkarte gibt und wo die Grenzen liegen.";
 
+/* SEO106 K-Titel (Vault data/seo/quellen/semrush-2026-12/beitragsplan/titel/titel.tsv, variante_3): Suchwort vorn, dazu „kreditkarte ohne zinsen“. */
+const TITEL = "Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte, was 2026 gilt";
+
 const KreditkarteHalal = () => (
   <>
     <Seo
-      title="Kreditkarte oder Debitkarte: was gilt islamisch?"
+      title="Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte"
       description={beschreibung}
       path="/blog/kreditkarte-halal"
       jsonLd={beitragJsonLd({
-        titel: "Kreditkarte und Debitkarte",
+        titel: TITEL,
         beschreibung,
         path: "/blog/kreditkarte-halal",
         datePublished: "5. September 2026",
@@ -314,7 +317,7 @@ const KreditkarteHalal = () => (
     />
     <BeitragSeite
       slug="kreditkarte-halal"
-      titel="Kreditkarte und Debitkarte"
+      titel={TITEL}
       untertitel="Zwei Karten mit demselben Logo, zwei völlig verschiedene Urteile."
       kurzGesagt={[
         "Visa und Mastercard sind keine Kartenart. Darunter liegt entweder eine Debitkarte oder eine Kreditkarte.",

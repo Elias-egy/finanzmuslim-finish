@@ -433,9 +433,10 @@ export type MarkeConfig = {
  * H1 nach Karte E der Themenliste (SEO103 Nacht Schritt 2, titel-korrektur.tsv): „N beste XY Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe“.
  * „verglichen“ statt „getestet“, bis Elias Frage F1 beantwortet hat (ENDSYSTEM 2.6). N ist die Zahl der Konten der Liste.
  */
-export const titelVon = (c: MarkeConfig, n: number) => `${n} beste ${c.name} Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe`;
-/** Title-Tag, unter 60 Zeichen (52 bis 57). */
-export const titleTagVon = (c: MarkeConfig, n: number) => `${c.name} Alternative 2026: ${n} beste Konten für Muslime`;
+/* SEO106 K-Titel (Vault data/seo/quellen/semrush-2026-12/beitragsplan/titel/titel.tsv): Title und H1 nach Spalte empfehlung und h1_empfehlung. */
+export const titelVon = (c: MarkeConfig, n: number) => `${c.name} Alternative: ${n} Konten für Muslime, die ich 2026 verglichen und gerankt habe`;
+/** Title-Tag, unter 60 Zeichen (46 bis 52). „Top 7“ wie der Erste bei „n26 alternative“; „7 beste Konten“ war kein sauberer Satz. */
+export const titleTagVon = (c: MarkeConfig, n: number) => `${c.name} Alternative 2026: Top ${n} Konten für Muslime`;
 
 /** „die KT Bank“, „die Norisbank“, aber „Trade Republic“, „Revolut“: der Name mit Artikel im Satz. */
 export const artikel = (name: string) => (["KT Bank", "Norisbank", "BBBank", "Consorsbank", "DKB"].includes(name) ? `die ${name}` : name);

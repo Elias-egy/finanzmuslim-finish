@@ -727,7 +727,7 @@ const SBrokerVsTradeRepublic = () => (
           </p>
           {/* SEO106 (Linkplan): schlichter Textlink zum Gold-Vergleich, kein Kasten. */}
           <p>
-            Welche Depots Gold-ETCs führen, siehst du unter <Base44Link href="/vergleich/edelmetalle">Halal Gold kaufen: Depots im Vergleich</Base44Link>.
+            Welche Depots Gold-ETCs führen, siehst du unter <Base44Link href="/vergleich/edelmetalle">Edelmetalle kaufen: Depots im Vergleich</Base44Link>.
           </p>
         </Fliesstext>
 

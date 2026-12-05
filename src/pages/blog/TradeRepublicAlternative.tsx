@@ -146,9 +146,10 @@ const mehrText = (trText?.mehr ?? []).map((m) => `${m.anbieter.name} ${m.zahl}`)
  * Titel (E2, Elias SEO102-15; Hauptwort „trade republic alternative“, 2.500 Suchen, Ahrefs 03.12.2026): „Beste“ vorn ist erlaubt, kein „getestet“, kein „N … im Vergleich“.
  * Title-Tag unter 60 Zeichen, gleich der H1. Die Zahl ist die der Depots in der Liste.
  */
-export const TITEL = `${N} beste Trade Republic Alternativen für Muslime, die ich in 2026 verglichen und gerankt habe`;
+/* SEO106 K-Titel (Vault data/seo/quellen/semrush-2026-12/beitragsplan/titel/titel.tsv): Title und H1 nach Spalte empfehlung und h1_empfehlung. */
+export const TITEL = `Trade Republic Alternative: ${N} Depots für Muslime, die ich 2026 verglichen und gerankt habe`;
 /** SEO103 Nacht Schritt 2 (titel-korrektur.tsv, E2): H1 = Karte E2 mit „verglichen und gerankt“ statt „getestet und gerankt“ (Frage F1 an Elias), Title-Tag unter 60 Zeichen. */
-export const TITLE_TAG = `Trade Republic Alternative 2026: ${N} beste Depots für Muslime`;
+export const TITLE_TAG = `Trade Republic Alternative 2026: Top ${N} Depots für Muslime`;
 export const META = `Trade Republic Alternative für Muslime: ${N} Depots, bei denen du mehr Halal ETFs kaufst und dein Guthaben ohne Zinsen lässt. Mit Order, Sparplan und Kosten.`;
 
 const H = {

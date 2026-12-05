@@ -46,7 +46,7 @@ const faq = [
 const Budgetrechner = () => (
   <>
     <Seo
-      title="Budgetrechner 2026 für dein Netto im Monat | finanzmuslim"
+      title="Budgetrechner 2026: Haushaltsrechner für dein Netto"
       description="Sieh auf einen Blick, wohin dein Netto geht und was übrig bleibt. Vier Zahlen eingeben, Ergebnis als Kreis, Vergleich mit der bekannten 50/30/20-Regel."
       path="/budgetrechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Budgetrechner", path: "/budgetrechner" }]}

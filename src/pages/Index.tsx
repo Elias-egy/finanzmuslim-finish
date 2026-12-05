@@ -54,7 +54,7 @@ import rechnerRender from "@/assets/rechner-v2.webp";
 const categories = [
   { label: "Halal Depot", icon: LineChart, to: "/vergleich/depot", handy: "max-md:order-1" },
   { label: "Halal Girokonto", icon: Wallet, to: "/vergleich/girokonto", handy: "max-md:order-2" },
-  { label: "Halal Gold kaufen", icon: Coins, to: "/vergleich/edelmetalle", handy: "max-md:order-3" },
+  { label: "Edelmetalle kaufen", icon: Coins, to: "/vergleich/edelmetalle", handy: "max-md:order-3" },
   { label: "Geschäftskonto Vergleich", icon: Briefcase, to: "/vergleich/geschaeftskonto", handy: "max-md:order-4" },
   { label: "ETF Sparplan Vergleich", icon: Repeat, to: "/vergleich/etf-sparplan", handy: "max-md:hidden" },
   { label: "Krypto-Börsen", icon: Bitcoin, to: "/vergleich/krypto", handy: "max-md:hidden" },

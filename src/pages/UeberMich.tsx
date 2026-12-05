@@ -140,7 +140,7 @@ const UeberMich = () => (
         </Link>{" "}
         und{" "}
         <Link to="/vergleich/edelmetalle" className="font-semibold text-primary hover:underline">
-          Halal Gold kaufen im Depot
+          Edelmetalle kaufen im Depot
         </Link>
         .
       </p>

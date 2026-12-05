@@ -64,7 +64,8 @@ import {
 const PFAD = "/blog/auto-kaufen-ohne-zinsen-halal";
 const TITEL = "Auto kaufen ohne Zinsen halal? Der komplette Guide 2026";
 /** Title-Tag: Hauptwort vorn wie die Adresse (Ahrefs „auto kaufen ohne zinsen halal“), Jahr, mit „| finanzmuslim“ 59 Zeichen. */
-const SEO_TITEL = "Auto kaufen ohne Zinsen halal? Die Wege 2026";
+/* SEO106 K-Titel (titel.tsv): die Seite vergleicht fünf Wege in einer Tabelle; ohne „| finanzmuslim“, damit unter 60. */
+const SEO_TITEL = "Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich";
 const META =
   "Auto kaufen ohne Zinsen halal? Bankkredit und 0 % über die Bank fallen weg. Bar, Ratenkauf beim Händler und echte Murabaha gehen. Mit Video und Leasing-Rechner.";
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
@@ -406,7 +407,7 @@ const AutoKaufenOhneZinsen = () => {
 
   return (
     <main className="bg-background">
-      <Seo title={`${SEO_TITEL} | finanzmuslim`} description={META} path={PFAD} jsonLd={graph()} />
+      <Seo title={SEO_TITEL} description={META} path={PFAD} jsonLd={graph()} />
       <div className="container py-8 md:py-12">
         <div className="mx-auto max-w-[720px] xl:grid xl:max-w-[1048px] xl:grid-cols-[280px_minmax(0,720px)] xl:gap-12">
           <Seitenleiste

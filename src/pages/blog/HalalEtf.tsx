@@ -91,9 +91,10 @@ export const etfListe = etfListeAlle.filter((e) => !NICHT_IM_BEITRAG.includes(e.
 const PFAD = "/blog/halal-etf";
 const URL_VOLL = `${SITE}${PFAD}`;
 /** H1 nach Karte A2 der Themenliste (SEO103 Nacht Schritt 2, titel-korrektur.tsv): „N beste Halal ETFs in 2026: der komplette Vergleich“, N aus der Liste. */
-export const TITEL = `${etfListe.length} beste Halal ETFs in 2026: der komplette Vergleich`;
-/** Title-Tag unter 60 Zeichen (52). */
-export const TITLE_TAG = `Halal ETF 2026: die ${etfListe.length} besten Halal ETFs im Vergleich`;
+/* SEO106 K-Titel (Vault data/seo/quellen/semrush-2026-12/beitragsplan/titel/titel.tsv): Title und H1 nach Spalte empfehlung und h1_empfehlung. */
+export const TITEL = `Halal ETF: die ${etfListe.length} besten Islamic ETFs in 2026, der komplette Vergleich`;
+/** Title-Tag unter 60 Zeichen (54), „islamic etf“ (210 Suchen) als zweites Wort. */
+export const TITLE_TAG = `Halal ETF 2026: die ${etfListe.length} besten Islamic ETFs im Vergleich`;
 const META = `${etfListe.length} Halal ETFs im Vergleich: Kosten in Euro bei 10.000 €, Fondsgröße, Rendite über 1, 3 und 5 Jahre und bei wie vielen Depots du jeden ETF kaufen kannst.`;
 /** Teilen- und Schema-Bild (M9, Runde 4 Nacharbeit): das neue blaue Titelbild „7 Halal ETFs“ mit den Logos (aus der Seite gerendert), nicht mehr das alte mit „8“ und dem Sukuk. Die alte Datei liegt unverändert daneben. */
 /** Teilen-Bild = Titelbild (SEO104, Elias SEO103-01/02): das F-Bild als JPG, vorher stand hier noch „7 Halal ETFs“. */

@@ -219,9 +219,9 @@ const SukukGoldText = () => {
       )}
       <RText>
         Für Gold gibt es Gold-ETCs im Depot. Ob dein Depot einen Sparplan darauf anbietet, siehst du beim Anlegen. Welche
-        Depots beim Gold vorn liegen, zeigt der{" "}
+        Depots beim Gold vorn liegen, zeigt{" "}
         <Link to="/vergleich/edelmetalle" className="font-semibold text-primary hover:underline">
-          Vergleich Halal Gold kaufen
+          Edelmetalle kaufen: Depots im Vergleich
         </Link>
         .
       </RText>
@@ -305,7 +305,7 @@ export const VergleichEtfSparplan = () => (
     brotkrumen="ETF-Sparplan-Vergleich"
     titel="ETF Sparplan Vergleich 2026"
     untertitel={`Die besten Sparplan-Depots für Muslime ${UPDATE_MONAT}`}
-    seoTitel="ETF Sparplan Vergleich 2026 für Muslime | finanzmuslim"
+    seoTitel="ETF Sparplan Vergleich 2026: Depots für Halal ETFs"
     auszeichnungen={{ nummerEins: "Bestes Sparplan-Depot" }}
     seoText={`ETF Sparplan Vergleich 2026 für Muslime: ${etfSparplanDepots.length} Depots mit kostenlosem Sparplan, in denen du Halal-ETFs ohne Zinsen kaufen kannst, schon ab 1 € Sparrate im Monat.`}
     einheit="Depots"

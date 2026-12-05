@@ -88,7 +88,7 @@ const NisabWerte = () => (
     </p>
     <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
       Drei der vier großen Rechtsschulen nehmen Gold, die Hanbaliten Silber. Im Zakat Rechner oben schaltest du unter
-      „Grenze“ um. Warum es zwei Grenzen gibt, steht in <TextLink to="/blog/nisab">Nisab: ab wann du Zakat zahlst</TextLink>.
+      „Grenze“ um. Warum es zwei Grenzen gibt, steht in <TextLink to="/blog/nisab">Nisab 2026: ab welchem Vermögen Zakat fällig wird</TextLink>.
     </p>
   </div>
 );
@@ -142,7 +142,7 @@ const UnterDemRechner = () => (
       {/* SEO106 (Linkplan): Zubringer für den Gold-Beitrag und den Gold-Vergleich. */}
       <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
         Mehr zu Gold steht in <TextLink to="/blog/halal-gold-kaufen">Ist Gold haram?</TextLink>, wo du es im Depot kaufst, unter{" "}
-        <TextLink to="/vergleich/edelmetalle">Halal Gold kaufen: Depots im Vergleich</TextLink>.
+        <TextLink to="/vergleich/edelmetalle">Edelmetalle kaufen: Depots im Vergleich</TextLink>.
       </p>
     </div>
 

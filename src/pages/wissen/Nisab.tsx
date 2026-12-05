@@ -280,14 +280,17 @@ const faq: BeitragFrage[] = [
 const beschreibung =
   "Der Nisab entspricht 85 Gramm Gold oder 595 Gramm Silber. Beide Grenzen in Euro mit Datum, die Wahl der Rechtsschulen und die Rolle des Mondjahrs.";
 
+/* SEO106 K-Titel (Vault data/seo/quellen/semrush-2026-12/beitragsplan/titel/titel.tsv): Title gleich H1, Jahr mitgesucht; ab Januar auf 2027 drehen. */
+const TITEL = "Nisab 2026: ab welchem Vermögen Zakat fällig wird";
+
 const Nisab = () => (
   <>
     <Seo
-      title="Nisab: ab welchem Vermögen Zakat fällig wird | finanzmuslim"
+      title={TITEL}
       description={beschreibung}
       path="/blog/nisab"
       jsonLd={beitragJsonLd({
-        titel: "Nisab: ab wann du Zakat zahlst",
+        titel: TITEL,
         beschreibung,
         path: "/blog/nisab",
         datePublished: "16. August 2026",
@@ -297,7 +300,7 @@ const Nisab = () => (
     />
     <BeitragSeite
       slug="nisab"
-      titel="Nisab: ab wann du Zakat zahlst"
+      titel={TITEL}
       untertitel="Zwei Bedingungen, eine Grenze und die Frage, ob du mit Gold oder mit Silber rechnest."
       kurzGesagt={[
         "Der Nisab ist die Untergrenze, ab der Zakat fällig wird.",

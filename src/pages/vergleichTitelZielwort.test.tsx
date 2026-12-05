@@ -15,8 +15,8 @@ import { landVergleich } from "@/data/land";
  * SEO106 (05.12.2026): die 8 deutschen Vergleiche tragen ihr Zielwort aus dem Beitragsplan (Vault
  * data/seo/quellen/semrush-2026-12/beitragsplan/beitragsplan.tsv, Gruppe 1) vorn. Kopfblatt SEO, Prüfzeilen
  * (fundament/grundlage/playbooks/seo.md): Title unter 60 Zeichen, genau eine H1, Meta 150 bis 160, Title und H1 beginnen wortgleich mit dem
- * gemessenen Hauptwort. Edelmetalle behält „halal gold kaufen“: Semrush schlägt „goldsparplan vergleich“ vor, die Seite vergleicht aber Depots für
- * Gold-ETCs, keine Goldsparpläne (Begründung in VergleichEdelmetalle.tsx). Krypto ohne „Halal“ vorn (die Seite nennt Krypto selbst strittig) und
+ * gemessenen Hauptwort. Edelmetalle trägt seit SEO106 K-Titel (Vault beitragsplan/titel/titel.tsv) das Adresswort „edelmetalle kaufen“;
+ * „halal gold kaufen“ gehört dem Blogbeitrag /blog/halal-gold-kaufen (Begründung in VergleichEdelmetalle.tsx). Krypto ohne „Halal“ vorn (die Seite nennt Krypto selbst strittig) und
  * Screening-Apps ohne Markennamen vorn (Regelbuch seo-und-blog, Nie: keine Werbung für Prüf-Apps; Zoya ist Partner): zurückgenommen, Frage an Elias.
  */
 const SEITEN = [
@@ -25,7 +25,7 @@ const SEITEN = [
   { pfad: "/vergleich/geschaeftskonto", Seite: VergleichGeschaeftskonto, zielwort: "geschäftskonto vergleich" },
   // Krypto und Screening-Apps: der Plan nannte „halal krypto“ und „zoya“; zurückgenommen (Hauptsitzung SEO106, Frage an Elias), siehe ohne.
   { pfad: "/vergleich/krypto", Seite: VergleichKrypto, zielwort: "krypto börsen vergleich", ohne: "halal" },
-  { pfad: "/vergleich/edelmetalle", Seite: VergleichEdelmetalle, zielwort: "halal gold kaufen" },
+  { pfad: "/vergleich/edelmetalle", Seite: VergleichEdelmetalle, zielwort: "edelmetalle kaufen", ohne: "halal gold" },
   { pfad: "/vergleich/steuersoftware", Seite: VergleichSteuersoftware, zielwort: "steuersoftware vergleich", enthaelt: "steuersoftware vergleich 2026" },
   { pfad: "/vergleich/screening-apps", Seite: VergleichScreener, zielwort: "halal aktien prüfen", ohne: "zoya" },
   { pfad: "/vergleich/etf-sparplan", Seite: VergleichEtfSparplan, zielwort: "etf sparplan vergleich" },

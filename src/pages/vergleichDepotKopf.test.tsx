@@ -17,7 +17,7 @@ import { giroFragen } from "@/data/giroRatgeber";
 
 // SEO90 (30.11.2026): Die drei Vergleiche tragen das Hauptwort mit den meisten Suchen vorn (Ahrefs 25./26.11.: „depot vergleich“ 3.700 gegen „bestes depot“ 700,
 // „girokonto vergleich“ 14.000, „geschäftskonto vergleich“ 15.000). SEO81 (25.11.) hatte das Depot auf „bestes depot“ umgestellt, das war überholt.
-// Title: Hauptwort, Jahr, „| finanzmuslim“, unter 60 Zeichen. Meta 150 bis 160 Zeichen. Doppelpunkt: seit 02.12.2026 wieder erlaubt (Regelbuch seo-und-blog.md,
+// Title: Hauptwort, Jahr, kurzer Zusatz nach dem Doppelpunkt, unter 60 Zeichen (SEO106 K-Titel: ohne „| finanzmuslim“, titel.tsv). Meta 150 bis 160 Zeichen. Doppelpunkt: seit 02.12.2026 wieder erlaubt (Regelbuch seo-und-blog.md,
 // Nie Z. 144; Elias raw/2026-12-02-elias-seo99-17: „Darf der Doppelpunkt wieder in die Titel? Na klar“), Vorbild ein kurzer Zusatz nach dem Doppelpunkt:
 // höchstens einer. Vorher (03.11.) „Titel nie mit Doppelpunkt“.
 // SEO93-04 (01.12.2026), Elias: „Es gibt einen Unterschied zwischen Blog oder ich mache einen Girokonto-Vergleich wie bei Finanzfluss. Und darunter noch
@@ -58,9 +58,9 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
 
   const SEITEN = [
     // SEO106 (Beitragsplan Gruppe 1): Depot und Girokonto tragen das Halal-Wort vorn, das große Wort steht wortgleich darin.
-    { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot", h1: "Halal Depot Vergleich 2026", title: "Halal Depot Vergleich 2026 | finanzmuslim", anzeige: depotAnzeige },
-    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto", h1: "Halal Girokonto Vergleich 2026", title: "Halal Girokonto Vergleich 2026 | finanzmuslim", anzeige: girokontoAnzeige },
-    { name: "Geschäftskonto", Seite: VergleichGeschaeftskonto, pfad: "/vergleich/geschaeftskonto", h1: "Geschäftskonto Vergleich 2026", title: "Geschäftskonto Vergleich 2026 für Muslime | finanzmuslim", anzeige: geschaeftskontoAnzeige },
+    { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot", h1: "Halal Depot Vergleich 2026", title: "Halal Depot Vergleich 2026: die besten Broker", anzeige: depotAnzeige },
+    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto", h1: "Halal Girokonto Vergleich 2026", title: "Halal Girokonto Vergleich 2026: die besten Banken", anzeige: girokontoAnzeige },
+    { name: "Geschäftskonto", Seite: VergleichGeschaeftskonto, pfad: "/vergleich/geschaeftskonto", h1: "Geschäftskonto Vergleich 2026", title: "Geschäftskonto Vergleich 2026: bestes kostenloses Konto", anzeige: geschaeftskontoAnzeige },
   ];
 
   for (const { name, Seite, pfad, h1, title, anzeige } of SEITEN) {
@@ -76,7 +76,7 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
       it("Meta beginnt mit dem Hauptwort, hat 150 bis 160 Zeichen und trägt die Zahlen aus den Daten", () => {
         zeige(Seite, pfad);
         const m = meta();
-        expect(m.startsWith(title.split(" | ")[0])).toBe(true);
+        expect(m.startsWith(h1)).toBe(true);
         expect(m.length).toBeGreaterThanOrEqual(150);
         expect(m.length).toBeLessThanOrEqual(160);
         expect(m).toContain(`${anzeige.length} `);
@@ -132,12 +132,13 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         expect(text).toContain("Aktualisiert am: 3. Dezember 2026");
       });
 
-      it("Title und H1 mit höchstens einem Doppelpunkt, Title unter 60 Zeichen mit „| finanzmuslim“", () => {
+      it("Title und H1 mit höchstens einem Doppelpunkt, Title unter 60 Zeichen ohne festen Zusatz (SEO106 K-Titel)", () => {
         const { container } = zeige(Seite, pfad);
         expect(hoechstensEinDoppelpunkt(container.querySelector("h1")?.textContent)).toBe(true);
         expect(hoechstensEinDoppelpunkt(document.title)).toBe(true);
         expect(document.title.length).toBeLessThan(60);
-        expect(document.title.endsWith(" | finanzmuslim")).toBe(true);
+        // SEO106 K-Titel (Vault beitragsplan/titel/titel.tsv): die Titles stehen ohne „| finanzmuslim“, sonst kämen Depot, Girokonto und Geschäftskonto über 60.
+        expect(document.title.endsWith("für Muslime"), document.title).toBe(false);
       });
 
       it("direkt unter der H1 steht als H2 die Unterzeile mit dem Monat des Updates", () => {

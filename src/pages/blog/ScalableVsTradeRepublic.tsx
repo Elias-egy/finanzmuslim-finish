@@ -283,7 +283,9 @@ const NAMEN = "Scalable Capital vs Trade Republic vs S Broker";
  */
 export const H1_TITEL = `${NAMEN}: Welches Depot ist das beste für Muslime in 2026?`;
 /** Title-Tag (SEO103 Nacht Schritt 2, titel-korrektur.tsv, B1): kürzer als die H1, unter 60 Zeichen (58). Die H1 ist die Karte B1 der Themenliste, wörtlich. */
-export const TITLE_TAG = `${NAMEN} für Muslime`;
+/* SEO106 K-Titel (Vault data/seo/quellen/semrush-2026-12/beitragsplan/titel/titel.tsv): Title nach Spalte empfehlung und h1_empfehlung. */
+/* S Broker fällt aus dem Title (die dritte Wahl wird nicht mitgesucht, D2), dafür steht das Jahr drin; die H1 bleibt Elias' Muster. */
+export const TITLE_TAG = "Scalable Capital vs Trade Republic für Muslime 2026";
 export const TITEL = H1_TITEL;
 export const META = `Scalable Capital, Trade Republic oder S Broker? Der Vergleich für Muslime: Zinsen, Halal ETFs, Order und Sparplan, dazu S Broker mit ${zahl(sbE)} Halal ETFs.`;
 
@@ -757,7 +759,7 @@ const ScalableVsTradeRepublic = () => (
           </p>
           {/* SEO106 (Linkplan): schlichter Textlink zum Gold-Vergleich, kein Kasten. */}
           <p>
-            Alle Depots für Gold nebeneinander: <Base44Link href="/vergleich/edelmetalle">Halal Gold kaufen im Depot</Base44Link>.
+            Alle Depots für Gold nebeneinander: <Base44Link href="/vergleich/edelmetalle">Edelmetalle kaufen im Depot</Base44Link>.
           </p>
         </Fliesstext>
 

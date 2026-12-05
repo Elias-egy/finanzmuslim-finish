@@ -286,9 +286,9 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
   it("baut Titel, Kurz-Liste und Einträge nach der Prüfliste und hält die Zahlen an den Daten", () => {
     const c = zeige();
     // B3
-    expect(c.querySelector("h1")!.textContent).toBe(`${etfListe.length} beste Halal ETFs in 2026: der komplette Vergleich`);
+    expect(c.querySelector("h1")!.textContent).toBe(`Halal ETF: die ${etfListe.length} besten Islamic ETFs in 2026, der komplette Vergleich`);
     // Title-Tag kürzer als die H1, unter 60 Zeichen (SEO103 Nacht Schritt 2)
-    expect(document.title).toBe(`Halal ETF 2026: die ${etfListe.length} besten Halal ETFs im Vergleich`);
+    expect(document.title).toBe(`Halal ETF 2026: die ${etfListe.length} besten Islamic ETFs im Vergleich`);
     expect(document.title.length).toBeLessThan(60);
     // B13: H2 „Die 8 besten Halal ETFs“, nummerierte Liste der Namen
     expect(c.querySelector("h2#die-besten-halal-etfs")!.textContent).toBe(`Die ${etfListe.length} besten Halal ETFs`);
@@ -433,7 +433,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     // B1, R2: Pfad „Blog / Titel“, darunter die Rubrik-Pille „Halal ETF“
     const pfad = c.querySelector('nav[aria-label="Brotkrumen"]')!;
     // SEO103-04: Rubrik „Halal ETF“ als zweite Stufe im Pfad und als kleiner Übertitel über dem Titel
-    expect(pfad.textContent?.replace(/\s+/g, " ").trim()).toBe(`Blog / Halal ETF / ${etfListe.length} beste Halal ETFs in 2026: der komplette Vergleich`);
+    expect(pfad.textContent?.replace(/\s+/g, " ").trim()).toBe(`Blog / Halal ETF / Halal ETF: die ${etfListe.length} besten Islamic ETFs in 2026, der komplette Vergleich`);
     expect(pfad.querySelector("a")?.getAttribute("href")).toBe("/blog");
     expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Halal ETF");
     // B4/B5: Autor, Veröffentlicht … Aktualisiert, Teilen nur LinkedIn, WhatsApp, Link kopieren
