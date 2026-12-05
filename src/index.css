@@ -629,6 +629,50 @@
     background-color: hsl(var(--card));
     @apply rounded-b-lg;
   }
+
+  /* SEO106 K3b: Bauteil-Klassen der Vergleiche. Jede trägt wortgleich die Tailwind-Klassen, die vorher an jedem Element
+     einzeln im Markup standen (die Zelle der Vergleichstabelle stand 1.088 Mal auf /vergleich/depot, 142 KB). Nur der Ort
+     der Regeln ändert sich, nicht ihre Wirkung. Hier stehen nur Klassen, die keine der am Element verbliebenen Utilities
+     überschreiben muss; was am Element dazukommt (Tönung der Spalte, !items-start, pt-3, flex-col), liegt in der Schicht
+     utilities und gilt darum weiter wie vorher. Klassen, die eine Regel hier im Stylesheet am Element sucht (rounded-lg in der
+     Druckfassung), bleiben am Element. Test: vergleichBauteile.test.ts (Liste je Klasse, Vergleich am kompilierten CSS). */
+  /* Zelle der Vergleichstabelle am Laptop (VergleichsTabelle.tsx, Konstante zelle plus border-r last:border-r-0). */
+  .fm-vz {
+    @apply flex min-h-[60px] items-center justify-center border-b border-border px-3 py-2 text-center text-[13px] border-r last:border-r-0;
+  }
+  /* Spalte im Kopf der Vergleichstabelle, ihre Fläche mit Logo und Name, die Platzzahl im Reiter (ohne Farbe). */
+  .fm-vk {
+    @apply flex flex-col border-r border-border bg-card last:border-r-0;
+  }
+  .fm-vk-logo {
+    @apply flex flex-1 flex-col items-center justify-center gap-1.5 px-3 pb-2.5 pt-1.5;
+  }
+  .fm-vk-platz {
+    @apply flex min-w-[28px] items-center justify-center rounded-br-lg border-b border-r px-1.5 text-[13px] font-semibold;
+  }
+  /* Angebotsknopf (AngebotsKnopf in VergleichsBausteine.tsx): der feste Teil, ohne Größe, Abstand und Schrift. rounded-lg bleibt
+     am Element, weil die Druckfassung (html[data-druck] .rounded-lg weiter unten) die Klasse dort sucht; ebenso bei .fm-kachel. */
+  .fm-knopf {
+    @apply flex w-full shrink-0 items-center justify-center text-center;
+  }
+  /* Rahmen des Schriftzug-Logos (AnbieterLogo.tsx, gross), ohne Fläche. */
+  .fm-logo {
+    @apply flex h-9 w-[134px] max-w-full shrink-0 items-center justify-center rounded-[4px];
+  }
+  /* Kachel der Handy-Karten (Kachel in GiroKarten.tsx). */
+  .fm-kachel {
+    @apply flex min-h-[64px] flex-col justify-between border border-border bg-card px-2.5 py-2;
+  }
+  /* Sterne (Sterne in VergleichsBausteine.tsx): Rahmen je Stern, leerer Stern, gefüllter Stern. Form aus .fm-stern unten. */
+  .fm-stern-platz {
+    @apply relative inline-block h-4 w-4;
+  }
+  .fm-stern-leer {
+    @apply absolute inset-0 h-4 w-4 text-muted-foreground/35;
+  }
+  .fm-stern-gelb {
+    @apply block h-4 w-4 text-warning;
+  }
 }
 
 @layer utilities {

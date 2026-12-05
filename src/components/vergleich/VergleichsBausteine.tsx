@@ -41,15 +41,17 @@ export const Sterne = ({ note }: { note: number | null }) => {
     {[0, 1, 2, 3, 4].map((i) => {
       const anteil = Math.min(1, Math.max(0, voll - i));
       return (
-        <span key={i} className="relative inline-block h-4 w-4">
-          {/* SEO106 K3: Stern als CSS-Maske (.fm-stern in index.css) statt <svg>, gleiche Form und Farbe, im Markup nur ein leeres span. */}
-          <span className="fm-stern absolute inset-0 h-4 w-4 text-muted-foreground/35" />
+        <span key={i} className="fm-stern-platz">
+          {/* SEO106 K3: Stern als CSS-Maske (.fm-stern in index.css) statt <svg>, gleiche Form und Farbe, im Markup nur ein leeres span.
+              K3b: Lage, Größe und Farbe als Bauteil-Klassen (.fm-stern-platz: relative inline-block h-4 w-4; .fm-stern-leer: absolute
+              inset-0 h-4 w-4 text-muted-foreground/35; .fm-stern-gelb: block h-4 w-4 text-warning). */}
+          <span className="fm-stern fm-stern-leer" />
           {anteil > 0 && (
             <span
               className="absolute inset-0 overflow-hidden"
               style={{ width: `${anteil * 100}%` }}
             >
-              <span className="fm-stern fm-stern-voll block h-4 w-4 text-warning" />
+              <span className="fm-stern fm-stern-voll fm-stern-gelb" />
             </span>
           )}
         </span>
@@ -232,8 +234,9 @@ export const AngebotsKnopf = ({
      Zustaenden gleich hoch ist und der Text mittig steht. Kein z-index:
      der Knopf bleibt in seiner Zelle und laeuft beim Scrollen unter der
      klebenden Kopfzeile durch, statt sie zu uebermalen. */
-  const basis =
-    `flex ${klein ? "min-h-[44px] text-[15px]" : "min-h-[52px] text-[14px]"} w-full shrink-0 items-center justify-center rounded-lg px-3 text-center font-bold leading-tight`;
+  /* SEO106 K3b: .fm-knopf (index.css) trägt den festen Teil: flex w-full shrink-0 items-center justify-center text-center.
+     Größe, Abstand und Schrift bleiben Utilities, weil die Varianten darunter sie überschreiben; rounded-lg bleibt für die Druckfassung. */
+  const basis = `fm-knopf ${klein ? "min-h-[44px] text-[15px]" : "min-h-[52px] text-[14px]"} rounded-lg px-3 font-bold leading-tight`;
   /* Ohne Partnerlink wie bei Finanzfluss: derselbe Knopf, blass und nicht klickbar,
      mit dem Hinweis, dass man das Angebot beim Anbieter selbst abschließt. */
   if (!link && !abgeraten) {

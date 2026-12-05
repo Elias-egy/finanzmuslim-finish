@@ -18,6 +18,11 @@ import { flatexWertHinweis } from "@/data/flatexHinweise";
 import { stilVon } from "./karteStil";
 import { WeitereTarife } from "./WeitereTarife";
 
+/** Klassen ohne leere Teile und doppelte Leerzeichen zusammensetzen. Bewusst nicht `cn` (tailwind-merge): das würde sich
+ *  widersprechende Utilities entfernen und damit ändern, welche im CSS gewinnt. */
+const klassen = (...teile: Array<string | false | null | undefined>) =>
+  teile.map((t) => (t ? t.trim() : "")).filter(Boolean).join(" ");
+
 /** Ansicht A3 (nur Localhost, `?ansicht=a3`): Farbe einer Zelle „So entsteht der Platz“. */
 export const platzTon: Record<string, string> = {
   verlust: "font-semibold text-destructive",
@@ -166,6 +171,8 @@ export const VergleichsTabelle = ({
   };
   const mitNote = spalten.some((s) => s.note !== null);
 
+  /* SEO106 K3b: Die Zelle trägt die Bauteil-Klasse .fm-vz (src/index.css, dieselben Klassen plus border-r last:border-r-0).
+     Die Utilities hier bleiben nur für die Zeilen „So entsteht der Platz“ (siehe dort). */
   const zelle = "flex min-h-[60px] items-center justify-center border-b border-border px-3 py-2 text-center text-[13px]";
   const kriterium =
     "sticky left-0 z-20 flex min-h-[60px] items-center border-b border-r border-border bg-card px-3 py-2 text-[13px] text-foreground";
@@ -231,7 +238,7 @@ export const VergleichsTabelle = ({
                 const hervor = a?.ton === "empfehlung";
                 const farbe = stil ? stilVon(s) : null;
                 return (
-                  <div key={s.id} className="flex flex-col border-r border-border bg-card last:border-r-0">
+                  <div key={s.id} className="fm-vk">
                     <div className={`flex h-full flex-col ${grund(s)}`}>
                       {s.abgeraten ? (
                         <p className="flex h-7 items-center justify-center bg-destructive/10 px-2 text-[12px] font-semibold text-destructive">
@@ -251,7 +258,7 @@ export const VergleichsTabelle = ({
                         <div className="flex h-7 items-stretch">
                           {s.platz != null && (
                             <span
-                              className={`flex min-w-[28px] items-center justify-center rounded-br-lg border-b border-r px-1.5 text-[13px] font-semibold ${
+                              className={`fm-vk-platz ${
                                 hervor ? "border-primary bg-primary text-primary-foreground" : "border-border text-foreground"
                               }`}
                             >
@@ -265,7 +272,7 @@ export const VergleichsTabelle = ({
                           )}
                         </div>
                       )}
-                      <div className="flex flex-1 flex-col items-center justify-center gap-1.5 px-3 pb-2.5 pt-1.5">
+                      <div className="fm-vk-logo">
                         <AnbieterLogo name={s.anbieter} domain={s.domain} gross />
                         {/* Logo und Name in einer Zelle (Elias VG21-03, 02.12.2026: „Dieses Anbieter, dann kommt das Logo und dann direkt Smart Broker“,
                             Maß war die erste Spalte im Gold-Vergleich). Der Name klebt mit: nach zehn Zeilen sagt ein Symbol allein nicht mehr, wessen Zahl man liest. */}
@@ -314,7 +321,7 @@ export const VergleichsTabelle = ({
             <div key="__weitere" className="contents">
               <div className={kriterium}>Weitere Tarife</div>
               {spalten.map((s) => (
-                <div key={`weitere-${s.id}`} className={`${zelle} !items-start border-r last:border-r-0 ${grund(s)}`}>
+                <div key={`weitere-${s.id}`} className={klassen("fm-vz !items-start", grund(s))}>
                   <WeitereTarife spalte={s} />
                 </div>
               ))}
@@ -326,7 +333,7 @@ export const VergleichsTabelle = ({
             {spalten.map((s) => {
               const klickbar = Boolean(s.tarif) || hatEinzelheiten(s, zeilen);
               return (
-                <div key={`note-${s.id}`} className={`${zelle} flex-col gap-1 border-r last:border-r-0 ${grund(s)}`}>
+                <div key={`note-${s.id}`} className={klassen("fm-vz flex-col gap-1", grund(s))}>
                   {mitNote && (s.note !== null ? <NotenBlock note={s.note} mittig /> : <span className="text-muted-foreground">–</span>)}
                   {/* PH5-01: Der Hinweis zu Prämie und Kredit (norisbank, flatex) steht am Laptop nur in den Produktdetails. */}
                   {s.tarif && (
@@ -395,9 +402,15 @@ export const VergleichsTabelle = ({
                   {spalten.map((s) => (
                     <div
                       key={`${z.key}-${s.id}`}
-                      className={`${zelle} border-r last:border-r-0 ${grund(s)} ${z.key === "__angebot" ? "!items-start pt-3" : ""} ${
-                        z.gruppe === "platz" ? `text-[12px] ${s.grau ? "" : "bg-accent/40"}` : ""
-                      } ${s.zerlegung && istMindestens(s.werte[z.key]?.text) ? "bg-warning/15 ring-1 ring-inset ring-warning/50" : ""}`}
+                      className={klassen(
+                        /* Zeilen „So entsteht der Platz“ (nur ?ansicht=a3) behalten die Utilities: dort steht text-[12px], das gegen
+                           text-[13px] der Zelle verliert (12 steht im CSS vor 13). Als Bauteil-Klasse würde 12 gewinnen, die Zeile änderte sich. */
+                        z.gruppe === "platz" ? `${zelle} border-r last:border-r-0` : "fm-vz",
+                        grund(s),
+                        z.key === "__angebot" && "!items-start pt-3",
+                        z.gruppe === "platz" && `text-[12px] ${s.grau ? "" : "bg-accent/40"}`,
+                        s.zerlegung && istMindestens(s.werte[z.key]?.text) && "bg-warning/15 ring-1 ring-inset ring-warning/50",
+                      )}
                     >
                       {z.key.startsWith("__platz_") ? (
                         /* Ansicht A3: Zeilen „So entsteht der Platz“. */

@@ -87,12 +87,12 @@ describe("Sterne: eine Maske statt fünf <svg>", () => {
     expect(container.querySelector("svg")).toBeNull();
     expect(container.querySelectorAll(".fm-stern").length).toBe(5 + 5);
     expect(container.querySelectorAll(".fm-stern-voll").length).toBe(5);
-    for (const s of container.querySelectorAll(".fm-stern")) {
-      expect(s.className).toMatch(/\bh-4\b/);
-      expect(s.className).toMatch(/\bw-4\b/);
-    }
-    // Feste Größe des Rahmens je Stern, damit nichts springt.
-    for (const rahmen of container.querySelectorAll("[data-sterne] > span")) expect(rahmen.className).toMatch(/\bh-4 w-4\b/);
+    // K3b: Größe h-4 w-4 tragen die Bauteil-Klassen .fm-stern-leer und .fm-stern-gelb (Liste in vergleichBauteile.test.ts).
+    for (const s of container.querySelectorAll(".fm-stern")) expect(s.className).toMatch(/\bfm-stern-(leer|gelb)\b/);
+    expect(container.querySelectorAll(".fm-stern-leer").length).toBe(5);
+    expect(container.querySelectorAll(".fm-stern-gelb").length).toBe(5);
+    // Feste Größe des Rahmens je Stern (.fm-stern-platz = relative inline-block h-4 w-4), damit nichts springt.
+    for (const rahmen of container.querySelectorAll("[data-sterne] > span")) expect(rahmen.className).toBe("fm-stern-platz");
   });
 
   it("die Maske steht genau einmal im Stylesheet, mit demselben Pfad wie lucide Star", () => {
@@ -100,6 +100,28 @@ describe("Sterne: eine Maske statt fünf <svg>", () => {
     expect(css.match(/\.fm-stern\s*\{/g)?.length).toBe(1);
     // Pfad von lucide-react 0.462 Star, damit die Form gleich bleibt.
     expect(css).toContain("M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679");
+  });
+});
+
+// SEO106 K3b (05.12.2026): Die langen Tailwind-Ketten der Tabelle stehen als Bauteil-Klassen (.fm-vz usw.) einmal im CSS.
+// Gemessen /vergleich/depot 735.318 → 517.054 Zeichen. Die Obergrenze liegt etwas darüber, damit ein Rückfall auffällt.
+describe("Vergleichstabelle: Bauteil-Klassen statt langer Ketten (SEO106 K3b)", () => {
+  const ZELLE_ALT = "flex min-h-[60px] items-center justify-center border-b border-border px-3 py-2 text-center text-[13px] border-r last:border-r-0";
+
+  it("/vergleich/depot bleibt unter 530.000 Zeichen Markup", () => {
+    expect(messen("/vergleich/depot", VergleichDepot).zeichen).toBeLessThan(530_000);
+  });
+
+  it("jede Zelle trägt .fm-vz, die alte Kette steht nirgends mehr", () => {
+    const { container, unmount } = render(
+      <MemoryRouter initialEntries={["/vergleich/depot"]}>
+        <VergleichDepot />
+      </MemoryRouter>,
+    );
+    expect(container.querySelectorAll(".fm-vz").length).toBeGreaterThan(1000);
+    expect(container.innerHTML).not.toContain(ZELLE_ALT);
+    expect(container.innerHTML).not.toContain("  "); // keine doppelten Leerzeichen aus leeren Klassen-Teilen
+    unmount();
   });
 });
 

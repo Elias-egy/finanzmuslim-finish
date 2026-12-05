@@ -48,7 +48,8 @@ export const AnbieterLogo = ({
     const [bildBreite, bildHoehe] = LOGO_MASSE[schriftzug.datei].bild;
     return (
       <span
-        className={`flex h-9 w-[134px] max-w-full shrink-0 items-center justify-center rounded-[4px] ${
+        /* SEO106 K3b: .fm-logo in index.css = flex h-9 w-[134px] max-w-full shrink-0 items-center justify-center rounded-[4px]. */
+        className={`fm-logo ${
           schriftzug.dunkel ? "bg-[#111]" : "dark:bg-white"
         }`}
         title={name}

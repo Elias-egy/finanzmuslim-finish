@@ -110,7 +110,9 @@ export const MastercardBild = () => (
 /* ------------------------------------------------------------------ Kacheln */
 
 export const Kachel = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div className="flex min-h-[64px] flex-col justify-between rounded-lg border border-border bg-card px-2.5 py-2">
+  /* SEO106 K3b: .fm-kachel in index.css = flex min-h-[64px] flex-col justify-between border border-border bg-card px-2.5 py-2;
+     rounded-lg bleibt am Element, weil die Druckfassung in index.css die Klasse sucht. */
+  <div className="fm-kachel rounded-lg">
     <p className="text-[12px] leading-tight text-muted-foreground">{label}</p>
     <div className="mt-1 flex items-center justify-between gap-2">{children}</div>
   </div>
