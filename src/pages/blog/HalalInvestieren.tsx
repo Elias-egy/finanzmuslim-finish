@@ -503,8 +503,7 @@ const HalalInvestieren = () => (
             kostet {orderNrEins}.
           </p>
           <p>
-            Alle Depots nebeneinander siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Zwei bekannte Apps im Vergleich:{" "}
-            <TL to="/blog/scalable-capital-vs-trade-republic">Scalable Capital vs Trade Republic</TL>.
+            Alle Depots nebeneinander siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
           </p>
         </Fliesstext>
       </section>
