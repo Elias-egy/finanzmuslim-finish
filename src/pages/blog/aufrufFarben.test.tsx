@@ -5,14 +5,11 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { FLAECHE_JE_FORM } from "@/components/blog/bestenlisteBase44";
 import HalalEtf from "./HalalEtf";
 import HalalInvestieren from "./HalalInvestieren";
-import KtBankAlternative from "./KtBankAlternative";
-import N26Alternative from "./N26Alternative";
-import RevolutAlternative from "./RevolutAlternative";
+import KtBankHalal from "./KtBankHalal";
 import SBrokerVsTradeRepublic from "./SBrokerVsTradeRepublic";
 import ScalableVsTradeRepublic from "./ScalableVsTradeRepublic";
-import SparkasseAlternative from "./SparkasseAlternative";
 import TradeRepublicHalal from "./TradeRepublicHalal";
-import BestesBankkontoFuerMuslime from "./BestesBankkontoFuerMuslime";
+import IslamischeBankDeutschland from "./IslamischeBankDeutschland";
 
 /**
  * Abwechslung der Aufrufe (Elias SEO103-04: „wenn wir den Call to Action immer gleich aussehen lassen, dann wird sich die Person vollgespammt fühlen“; ENDSYSTEM R1.49):
@@ -25,11 +22,9 @@ const SEITEN: [string, string, ComponentType][] = [
   ["/blog/trade-republic-halal", "Trade Republic halal", TradeRepublicHalal],
   ["/blog/halal-investieren", "Halal investieren", HalalInvestieren],
   ["/blog/halal-etf", "Halal ETF", HalalEtf],
-  ["/blog/bestes-bankkonto-fuer-muslime", "Bestes Bankkonto", BestesBankkontoFuerMuslime],
-  ["/blog/n26-alternative", "N26 Alternative", N26Alternative],
-  ["/blog/revolut-alternative", "Revolut Alternative", RevolutAlternative],
-  ["/blog/sparkasse-alternative", "Sparkasse Alternative", SparkasseAlternative],
-  ["/blog/kt-bank-alternative", "KT Bank Alternative", KtBankAlternative],
+  // SEO106 B4a: Bank-Seite und KT-Bank-Seite statt Bestes Bankkonto und der vier Alternativen-Seiten (nie live, weggefallen).
+  ["/blog/islamische-bank-deutschland", "Islamische Bank Deutschland", IslamischeBankDeutschland],
+  ["/blog/kt-bank-halal", "KT Bank halal", KtBankHalal],
 ];
 
 describe("Farbfolge der Aufrufe in den elf Beiträgen", () => {

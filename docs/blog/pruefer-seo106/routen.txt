@@ -1,1 +1,4 @@
+src/pages/blog/IslamischeBankDeutschland.tsx
+src/pages/blog/bankDaten.ts
+src/pages/blog/KtBankHalal.tsx
 Weiterleitung auf /blog/trade-republic-halal (B1 Paket 1, zusammengelegt), ohne noindex

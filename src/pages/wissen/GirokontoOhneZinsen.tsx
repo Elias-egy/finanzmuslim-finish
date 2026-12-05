@@ -260,9 +260,10 @@ const abschnitte: BeitragAbschnitt[] = [
         </p>
         {/* SEO106 (Linkplan): Zubringer für den Beitrag mit dem Wort „muslimische Bank“. K-Korr4 (Prüfung 5, S3): bestehender Anker,
             bis Elias den Umzug auf /blog/muslimische-bank entscheidet (Titel und Link nie mit abweichendem Namen). */}
+        {/* SEO106 B4a: Ziel ist jetzt die Bank-Seite (Plan v3 B2, H2 „Gibt es in Deutschland eine islamische Bank?“); gestrichene Bauart „findest du im Beitrag“ ersetzt. */}
         <p>
-          Was die KT Bank kostet und welche Konten du stattdessen ohne Zinsen nutzt, findest du im Beitrag{" "}
-          <L to="/blog/bestes-bankkonto-fuer-muslime">Bankkonten für Muslime im Überblick</L>.
+          Was die KT Bank kostet und welche Konten du ohne Guthabenzinsen nutzt:{" "}
+          <L to="/blog/islamische-bank-deutschland">Islamische Bank Deutschland</L>.
         </p>
       </>
     ),

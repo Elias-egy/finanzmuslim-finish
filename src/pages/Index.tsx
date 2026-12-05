@@ -83,7 +83,8 @@ const calculators = [
  * Muslime) und Trade Republic Alternative ganz vorn und nur sie mit „Neu“, alle anderen ohne.
  */
 const BESTE_BEITRAEGE = [
-  "bestes-bankkonto-fuer-muslime",
+  // SEO106 B4a: die Bank-Seite ersetzt den nie live gegangenen Beitrag „Bestes Bankkonto für Muslime“ an derselben Stelle.
+  "islamische-bank-deutschland",
   "trade-republic-halal",
   "halal-etfs",
   "scalable-capital-vs-trade-republic",
@@ -95,7 +96,7 @@ const BESTE_BEITRAEGE = [
   // SEO106 (Linkplan): Startseite und Guide zielen auf „halal investieren“, die Startseite verlinkt den Guide mit dem Wort (ENDSYSTEM R7.4).
   "halal-investieren",
 ];
-const NEU = new Set(["bestes-bankkonto-fuer-muslime", "trade-republic-halal"]);
+const NEU = new Set(["islamische-bank-deutschland", "trade-republic-halal"]);
 const wissenKarten: WissenKarte[] = [
   ...BESTE_BEITRAEGE.flatMap((slug) => {
     const b = beitragBySlug(slug);

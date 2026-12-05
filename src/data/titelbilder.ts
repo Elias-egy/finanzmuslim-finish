@@ -24,22 +24,6 @@ export const TITELBILD = {
     "/bilder/blog/scalable-capital-vs-trade-republic/titelbild.jpg",
     "Die Startseiten von S Broker (Nr. 1), Scalable Capital (Nr. 6) und Trade Republic (Nr. 11) nebeneinander in einem Bild",
   ),
-  alternativeN26: bild(
-    "/bilder/blog/n26-alternative/titelbild.jpg",
-    "N26 groß, darunter Alternativen mit den Logos von KT Bank, Norisbank, BBBank und Consorsbank",
-  ),
-  alternativeRevolut: bild(
-    "/bilder/blog/revolut-alternative/titelbild.jpg",
-    "Revolut groß, darunter Alternativen mit den Logos von KT Bank, Norisbank, BBBank und Consorsbank",
-  ),
-  alternativeSparkasse: bild(
-    "/bilder/blog/sparkasse-alternative/titelbild.jpg",
-    "Sparkasse groß, darunter Alternativen mit den Logos von KT Bank, Norisbank, BBBank und Consorsbank",
-  ),
-  alternativeKtBank: bild(
-    "/bilder/blog/kt-bank-alternative/titelbild.jpg",
-    "KT Bank groß, darunter Alternativen mit den Logos von Norisbank, BBBank, Consorsbank und Trade Republic",
-  ),
   /** Für den Beitrag KT Bank vs Norisbank (entsteht in einem anderen Arbeitsbaum, die Hauptsitzung verbindet ihn). */
   versusKtNorisbank: bild("/bilder/blog/kt-bank-vs-norisbank/titelbild.jpg", "KT Bank und Norisbank nebeneinander mit ihren Startseiten, in der Mitte vs"),
 } as const;

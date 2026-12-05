@@ -654,7 +654,7 @@ export const GiroRatgeber = ({
       </RText>
       <RText>
         Suchst du eine{" "}
-        <Link to="/blog/sparkasse-alternative" className="font-semibold text-primary hover:underline">
+        <Link to="/blog/islamische-bank-deutschland#sparkasse-alternative" className="font-semibold text-primary hover:underline">
           Sparkasse Alternative
         </Link>{" "}
         oder eine Alternative zu deiner Hausbank, findest du in der Tabelle oben Konten mit 0 € Kontoführung.

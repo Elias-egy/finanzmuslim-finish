@@ -68,16 +68,14 @@ const HalalKreditOhneZinsen = lazy(() => import("./pages/wissen/HalalKreditOhneZ
 const Nisab = lazy(() => import("./pages/wissen/Nisab.tsx"));
 const Sukuk = lazy(() => import("./pages/wissen/Sukuk.tsx"));
 const HalalEtf = lazy(() => import("./pages/blog/HalalEtf.tsx"));
-const BestesBankkontoFuerMuslime = lazy(() => import("./pages/blog/BestesBankkontoFuerMuslime.tsx"));
+const IslamischeBankDeutschland = lazy(() => import("./pages/blog/IslamischeBankDeutschland.tsx"));
 const HalalInvestieren = lazy(() => import("./pages/blog/HalalInvestieren.tsx"));
 const TradeRepublicHalal = lazy(() => import("./pages/blog/TradeRepublicHalal.tsx"));
 const ScalableVsTradeRepublic = lazy(() => import("./pages/blog/ScalableVsTradeRepublic.tsx"));
 // SEO103-8 (Elias SEO102-17, 03.12.2026): fünf Beiträge nach den drei Mustern, vier davon neu.
 const SBrokerVsTradeRepublic = lazy(() => import("./pages/blog/SBrokerVsTradeRepublic.tsx"));
-const RevolutAlternative = lazy(() => import("./pages/blog/RevolutAlternative.tsx"));
-const N26Alternative = lazy(() => import("./pages/blog/N26Alternative.tsx"));
-const SparkasseAlternative = lazy(() => import("./pages/blog/SparkasseAlternative.tsx"));
-const KtBankAlternative = lazy(() => import("./pages/blog/KtBankAlternative.tsx"));
+// SEO106 B4a: Bank-Seite und KT-Bank-Seite (Plan v3 B2, B5); die Alternativen-Seiten Revolut, N26, Sparkasse, KT Bank waren nie live und sind weggefallen.
+const KtBankHalal = lazy(() => import("./pages/blog/KtBankHalal.tsx"));
 const TradeRepublicDepotuebertrag = lazy(() => import("./pages/blog/TradeRepublicDepotuebertrag.tsx"));
 const BausteinProbe = lazy(() => import("./pages/blog/BausteinProbe.tsx"));
 const Gharar = lazy(() => import("./pages/wissen/Gharar.tsx"));
@@ -202,17 +200,14 @@ const App = () => (
             {/* Alle Beiträge liegen unter /blog (SEO43, 03.11.2026; vorher /wissen). Eine unbekannte
                 /blog/…-Adresse fällt in die Fehlerseite, nicht auf die Übersicht. */}
             <Route path="/blog/halal-etf" element={<HalalEtf />} />
-            <Route path="/blog/bestes-bankkonto-fuer-muslime" element={<BestesBankkontoFuerMuslime />} />
+            <Route path="/blog/islamische-bank-deutschland" element={<IslamischeBankDeutschland />} />
+            <Route path="/blog/kt-bank-halal" element={<KtBankHalal />} />
             {/* B1 Paket 1: zusammengelegt mit /blog/trade-republic-halal, die alte Adresse leitet dorthin (routen.ts weiterleitungen). */}
             <Route path="/blog/trade-republic-alternative" element={<AlteAdresse />} />
             <Route path="/blog/halal-investieren" element={<HalalInvestieren />} />
             <Route path="/blog/trade-republic-halal" element={<TradeRepublicHalal />} />
             <Route path="/blog/scalable-capital-vs-trade-republic" element={<ScalableVsTradeRepublic />} />
             <Route path="/blog/s-broker-vs-trade-republic" element={<SBrokerVsTradeRepublic />} />
-            <Route path="/blog/revolut-alternative" element={<RevolutAlternative />} />
-            <Route path="/blog/n26-alternative" element={<N26Alternative />} />
-            <Route path="/blog/sparkasse-alternative" element={<SparkasseAlternative />} />
-            <Route path="/blog/kt-bank-alternative" element={<KtBankAlternative />} />
             {/* SEO99: neuer Blog-Aufbau, beide noindex und nicht in der Sitemap (routen.ts, nichtIndexiert). */}
             <Route path="/blog/trade-republic-depotuebertrag" element={<TradeRepublicDepotuebertrag />} />
             <Route path="/blog/baustein-probe" element={<BausteinProbe />} />

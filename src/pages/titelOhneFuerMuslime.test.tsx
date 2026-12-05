@@ -9,13 +9,12 @@ import VergleichEdelmetalle from "./VergleichEdelmetalle";
 import VergleichSteuersoftware from "./VergleichSteuersoftware";
 import VergleichScreener from "./VergleichScreener";
 import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
-import RevolutAlternative from "./blog/RevolutAlternative";
+import IslamischeBankDeutschland from "./blog/IslamischeBankDeutschland";
+import KtBankHalal from "./blog/KtBankHalal";
 import ScalableVsTradeRepublic from "./blog/ScalableVsTradeRepublic";
 import HalalInvestieren from "./blog/HalalInvestieren";
-import N26Alternative from "./blog/N26Alternative";
 import HalalEtf from "./blog/HalalEtf";
 import SBrokerVsTradeRepublic from "./blog/SBrokerVsTradeRepublic";
-import SparkasseAlternative from "./blog/SparkasseAlternative";
 import SindAktienHalal from "./wissen/SindAktienHalal";
 import IstLeasingHaram from "./wissen/IstLeasingHaram";
 import IstVersicherungHaram from "./wissen/IstVersicherungHaram";
@@ -45,16 +44,15 @@ import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
  * Geprüft sind die 34 Seiten aus titel.tsv (B1 Paket 1: /blog/trade-republic-alternative ist mit /blog/trade-republic-halal zusammengelegt), deren Adresse heute im Code steht. Nicht dabei: 5 Seiten ohne Code (/blog/zakat, /blog/zakat-ul-fitr,
  * /blog/umrah-kosten, /tr/zekat-hesaplama, /blog/kt-bank-erfahrungen) und 5, deren tsv-Adresse noch nicht die Adresse im Code ist
  * (/blog/muslimische-bank, /blog/kt-bank-halal, /blog/trade-republic-zinsen-deaktivieren, /blog/ist-trading-haram, /blog/islamische-baufinanzierung).
+ * SEO106 B4a: Revolut-, N26- und Sparkasse-Alternative sind weggefallen (nie live), ihre H2 stehen auf /blog/islamische-bank-deutschland; dazu geprüft die Bank-Seite
+ * und /blog/kt-bank-halal (Plan v3 B2, B5): 33 Seiten.
  */
 
 /** Seiten, für die titel.tsv den Zusatz „für Muslime“ ausdrücklich behält (Spalte deutung): kein Muslim-Wort im Suchwort, bei Krypto darf „Halal“ nicht in den Title. */
 const BEHAELT_FUER_MUSLIME = new Set([
   "/vergleich/krypto",
-  "/blog/revolut-alternative",
   "/blog/scalable-capital-vs-trade-republic",
-  "/blog/n26-alternative",
   "/blog/s-broker-vs-trade-republic",
-  "/blog/sparkasse-alternative",
 ]);
 
 /** „so lassen“ laut titel.tsv oder nicht übernommen (Notiz titel-bau.md): Title unberührt, darum hier ohne Längen- und Doppelpunktprüfung. */
@@ -79,10 +77,10 @@ const SEITEN: [string, () => JSX.Element][] = [
   ["/vergleich/steuersoftware", VergleichSteuersoftware],
   ["/vergleich/screening-apps", VergleichScreener],
   ["/vergleich/etf-sparplan", VergleichEtfSparplan],
-  ["/blog/revolut-alternative", RevolutAlternative],
+  ["/blog/islamische-bank-deutschland", IslamischeBankDeutschland],
+  ["/blog/kt-bank-halal", KtBankHalal],
   ["/blog/scalable-capital-vs-trade-republic", ScalableVsTradeRepublic],
   ["/blog/halal-investieren", HalalInvestieren],
-  ["/blog/n26-alternative", N26Alternative],
   ["/blog/halal-etf", HalalEtf],
   ["/blog/sind-aktien-haram", SindAktienHalal],
   ["/blog/ist-leasing-haram", IstLeasingHaram],
@@ -93,7 +91,6 @@ const SEITEN: [string, () => JSX.Element][] = [
   ["/blog/halal-kredit", HalalKreditOhneZinsen],
   ["/blog/girokonto-ohne-zinsen", GirokontoOhneZinsen],
   ["/blog/s-broker-vs-trade-republic", SBrokerVsTradeRepublic],
-  ["/blog/sparkasse-alternative", SparkasseAlternative],
   ["/blog/nisab", Nisab],
   ["/blog/sukuk", Sukuk],
   ["/blog/auto-kaufen-ohne-zinsen", AutoKaufenOhneZinsen],
@@ -126,8 +123,8 @@ describe("Titel ohne festen Zusatz „für Muslime“ (SEO106 K-Titel, titel.tsv
     document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
   });
 
-  it("34 Seiten aus titel.tsv sind geprüft, die Ausnahmen stehen alle in der Liste", () => {
-    expect(SEITEN.length).toBe(34);
+  it("33 Seiten aus titel.tsv und Plan v3 sind geprüft, die Ausnahmen stehen alle in der Liste", () => {
+    expect(SEITEN.length).toBe(33);
     for (const pfad of BEHAELT_FUER_MUSLIME) expect(SEITEN.some(([p]) => p === pfad), pfad).toBe(true);
   });
 

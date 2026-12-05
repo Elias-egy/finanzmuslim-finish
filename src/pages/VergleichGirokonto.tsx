@@ -118,7 +118,8 @@ const VergleichGirokonto = () => (
       // SEO106 (Linkplan): Zubringer für schwache Beiträge, Sätze aus dem Beitragsregister (wissenBeitraege).
       { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "Prüf an der Kasse, wann Raten zur Zinsfalle werden." },
       { to: "/blog/halal-kredit", name: "Halal Kredit", text: "Sieh, was statt Kredit erlaubt ist, und rechne, was Sparen bringt." },
-      { to: "/blog/bestes-bankkonto-fuer-muslime", name: "Bankkonten für Muslime im Überblick", text: "Sieh sieben Bankkonten, die du ohne Zinsen und ohne Dispo nutzt." },
+      { to: "/blog/islamische-bank-deutschland", name: "Islamische Bank Deutschland", text: "Sieh, welche Bank sich islamisch nennt und welche Konten du ohne Guthabenzinsen nutzt." },
+      { to: "/blog/kt-bank-halal", name: "KT Bank halal?", text: "Sieh, was die KT Bank selbst über Zinsen und Dispo sagt und was ihr Girokonto kostet." },
     ]}
     giro={{ besonders: BESONDERS }}
     kategorie="girokonto"

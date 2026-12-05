@@ -112,10 +112,110 @@ B3 = {
 }
 
 
+# B4a (SEO106, 05.12.2026): Bank-Seite /blog/islamische-bank-deutschland und KT-Bank-Seite /blog/kt-bank-halal. Belege nur aus den Seiten der Bank
+# (per curl gelesen am 05.12.2026, Wortlaut wie in beitragsplan/belege/kt-bank-erfahrungen.md und islamische-bank.md) und aus den Quellen der
+# Vergleichsdaten je Konto (src/data/girokontoVergleich.ts, quellen.zinsfreiAbStart und keinDispoAbStart). Kein Gelehrter, kein neues Urteil.
+B4_D = "2026-12-05"
+KT_ISLAMIC = ("https://www.kt-bank.de/ueber-uns/islamic-banking/, Einleitung „die KT Bank ist die erste Bank in Deutschland, die Finanzprodukte und "
+              "Dienstleistungen nach den Prinzipien des wertebewussten und transparenten islamischen Bankwesens anbietet.“; Grundsätze „konsequenter Verzicht "
+              "auf verzinslichen Geldverleih (auf Arabisch „Riba“)“; „Durch die Unterlegung jeder Transaktion mit einem Gut fördert die KT Bank die "
+              "Realwirtschaft.“; „Die KT Bank ist als zeitgemäße islamische Bank offen für alle Kunden, … unabhängig von Nationalität oder "
+              "Religionszugehörigkeit.“; „Die Muttergesellschaft der KT Bank AG und der Kuveyt Türk Beteiligungsbank, das Kuwait Finance House, ist seit 1977 "
+              "im Markt.“ (Selbstaussage der Bank, kein Halal-Urteil; per curl gelesen; " + BLG + "islamische-bank.md Nr. 35, 37, 40), " + B4_D)
+KT_KARTE = ("https://www.kt-bank.de/kundenservice/faq/mastercard/, FAQ: „Da die KT Bank ein zinsfreies Bankwesen pflegt, können Sie mit der Mastercard nur "
+            "über das Guthaben verfügen, das sich auf Ihrem Girokonto befindet.“ und „Ja, für die Mastercard der KT Bank wird eine jährliche Gebühr von 30 Euro "
+            "erhoben.“ (per curl gelesen; " + BLG + "kt-bank-erfahrungen.md Nr. 22 und 23), " + B4_D)
+KT_FAQ = ("https://www.kt-bank.de/kundenservice/faq/girokonto/, FAQ: „Ja, das KT Girokonto kann kostenfrei und ohne die Notwendigkeit eines "
+          "Mindestgeldeingangs als Zweitkonto genutzt werden.“ und „Zurzeit können Sie Geld auf Ihr KT Girokonto ausschließlich per Überweisung von einem "
+          "anderen Konto einzahlen.“ (per curl gelesen; " + BLG + "kt-bank-erfahrungen.md Nr. 20 und 21), " + B4_D)
+KT_ORT = ("https://www.kt-bank.de/impressum/, Anschrift „Platz der Einheit 2“ „60327 Frankfurt am Main“, zuständige Aufsichtsbehörden „Europäische "
+          "Zentralbank“ und „Bundesanstalt für Finanzdienstleistungsaufsicht“ (" + BLG + "kt-bank-erfahrungen.md Nr. 1 und 2); Name „islamische Bank“: "
+          "Selbstaussage auf https://www.kt-bank.de/ueber-uns/islamic-banking/ „zeitgemäße islamische Bank“, " + B4_D)
+KONTEN_DATEN = (R + "/src/data/girokontoVergleich.ts, Werte zinsfreiAbStart und keinDispoAbStart „gut“ mit quellen je Konto vom Anbieter: Norisbank "
+                "Preis- und Leistungsverzeichnis https://www.norisbank.de/dam/norisbank/de/shared/pdf/Preis_und_Leistungsverzeichnis.pdf (Top-Girokonto ohne "
+                "Guthabenzins, Zinsen nur auf dem Top-Zinskonto; Dispo „Auf Antrag und nach Prüfung der Bonität“); BBBank https://www.bbbank.de/services/"
+                "preise-und-konditionen.html „BetterSmart Konto ./.“; Consorsbank „Guthaben auf dem Girokonto werden aktuell nicht verzinst.“; Trade Republic "
+                "https://traderepublic.com/de-de/zinsen „Aktiviere Zinsen in der App“ (Zinsen nur nach eigenem Einschalten) und Entgeltinformation "
+                "„Eingeräumte Kontoüberziehung: Dienst nicht verfügbar“; DKB https://dok.dkb.de/pdf/plv_pk_konten.pdf „0,00% p. a.“; Revolut "
+                "https://www.revolut.com/de-DE/legal/terms/ „Wir zahlen keine Zinsen auf die Einlagen auf deinem Girokonto.“ und „Wir bieten derzeit keinen "
+                "Überziehungsdienst in DE an.“; KT Bank https://www.kt-bank.de/privatkunden/konten-karten/girokonto/ „keine Gebühren, keine Zinsen, kein "
+                "Dispositionskredit.“; dazu " + BLG + "../entwuerfe/muslimische-bank.md Belege B4 und B51 bis B56, " + B4_D)
+N26_Q = ("https://support.n26.com/de-de/app-und-produkte/savings-und-invest/was-ist-das-n26-tagesgeldkonto-de-iban, N26-Hilfe zum Tagesgeldkonto: Zinsen "
+         "gibt es nur dort, eröffnet wird es nach dem Bankkonto eigens (" + R + "/src/data/girokontoVergleich.ts, quellen.zinsfreiAbStart von n26-standard, "
+         "Stand 23.09.2026); Dispo: „Du kannst einen Dispokredit nur in der mobilen N26-App beantragen.“ (quellen.keinDispoAbStart, Stand 14.09.2026), " + B4_D)
+REVOLUT_Q = ("https://www.revolut.com/de-DE/legal/terms/, AGB Abschnitt 2: „Wir zahlen keine Zinsen auf die Einlagen auf deinem Girokonto.“; Dispo "
+             "https://help.revolut.com/de-DE/help/credit-products/question-credit-overdraft-availability/ „Wir bieten derzeit keinen Überziehungsdienst in DE "
+             "an.“ (" + R + "/src/data/girokontoVergleich.ts, quellen von revolut-standard), " + B4_D)
+HASPA_Q = ("https://www.haspa.de/de/home.html, schriftliche Antwort der Hamburger Sparkasse vom 21.09.2026: „Unsere Girokonten haben keine "
+           "Guthabenverzinsung.“ und „Zudem wird auch kein Dispositionskredit im Rahmen einer Girokontoeröffnung „automatisch“ eingestellt. … In der Regel "
+           "gibt es einen kleinen Überziehungspuffer, den wir jedoch mit einer Überziehungssperre vermeiden können.“ (" + R + "/src/data/girokontoVergleich.ts, "
+           "quellen von hamburger-sparkasse-haspajoker), " + B4_D)
+KEIN_URTEIL = ("~/.claude/CLAUDE.md, Abschnitt 5 „Halal und haram: nur, was mit Beleg vorliegt, nie ein eigenes Urteil.“ (der Satz sagt, dass kein Urteil "
+               "gefällt wird; die Sätze danach tragen die Angaben der Anbieter), " + B4_D)
+SCHEMA_TEXT = (R + "/src/pages/blog/HalalEtf.tsx, Schema-Knoten Person (knowsAbout) und Organization (description), wortgleich auf allen Bestenlisten "
+               "seit vor der Basis 5921b16, kein Satz des Beitrags, " + B4_D)
+
+
+B4A_DATEIEN = ("src/pages/blog/IslamischeBankDeutschland.tsx", "src/pages/blog/KtBankHalal.tsx")
+
+
+def b4a(datei, s):
+    """Beleg für einen Satz der Bank-Seite oder der KT-Bank-Seite (und ihrer Verweise in Register, llms.txt, Vergleich), sonst None."""
+    def k(art, z):
+        return kopf(art, datei, z)
+    if s in ("Halal Investieren", "Riba") or s.startswith("Bildung für islamkonformes (halal) Investieren"):
+        return SCHEMA_TEXT
+    if s == "src/pages/blog/IslamischeBankDeutschland.tsx":
+        return R + "/src/data/routen.ts, Quelldatei der Adresse /blog/islamische-bank-deutschland (Dateiname, kein sichtbarer Text), " + B4_D
+    if s.startswith("Wo lege ich Geld an, wenn das Konto keine Zinsen bringt"):
+        return k("Frage über der Antwort", KONTEN_DATEN[:-12] + "; Gold: " + METALL)
+    if s == "Zinsen aufs Guthaben":
+        return k("Zeile der Tabelle KT Bank laut Bank", KT_GIRO)
+    if s.startswith("Für Ersparnisse in Gold"):
+        return k("Linktext zum Beitrag Gold kaufen halal", METALL)
+    if s.startswith("Ein Urteil,"):
+        return KEIN_URTEIL
+    if s == "Welche Bank ist halal in Deutschland?":
+        return k("Frage über der Antwort", KEIN_URTEIL[:-12] + "; Antwort: " + KT_ISLAMIC[:-12] + "; " + KONTEN_DATEN)
+    if "Sparkasse" in s or s.startswith("Ist mein Konto haram") or s.startswith("Frag dort nach Zinsen"):
+        return k("Frage oder Hinweis zur Sparkasse", HASPA_Q) if s.endswith("?") else HASPA_Q
+    if s.startswith("N26") or s.startswith("Ist N26"):
+        return k("Überschrift zu N26", N26_Q[:-12] + "; die Konten der Liste: " + KONTEN_DATEN)
+    if s.startswith("Revolut"):
+        return k("Überschrift zu Revolut", REVOLUT_Q[:-12] + "; die Konten der Liste: " + KONTEN_DATEN)
+    if "zinsfreies Bankwesen" in s or s == "Zinsfreie Bank":
+        z = KT_KARTE[:-12] + "; Verzicht auf verzinslichen Geldverleih: " + KT_ISLAMIC
+        return k("Überschrift", z) if s == "Zinsfreie Bank" else z
+    if s.startswith("Gibt es eine islamische Bank in Frankfurt"):
+        return k("Frage über der Antwort", KT_ORT)
+    if s.startswith("Willst du dein Geld bei einer Bank haben, die sich islamisch nennt"):
+        return KT_ISLAMIC[:-12] + "; Zweitkonto und Kosten: " + KT_FAQ[:-12] + "; Kontoführung: " + KT_GIRO
+    if s.startswith("dir, wenn dein Geld bei einer islamischen Bank"):
+        return KT_ISLAMIC[:-12] + "; Zweitkonto: " + KT_FAQ
+    if ("islamisch" in s.lower() or "verzinslichen Geldverleih" in s) and ("Guthabenzinsen" in s or "Konten" in s):
+        return (k("Title, H1, Name, Meta oder Linktext der Bank-Seite", KT_ISLAMIC[:-12] + "; Konten ohne Guthabenzinsen: " + KONTEN_DATEN)
+                if not s.endswith(".") or len(s) < 130 else KT_ISLAMIC[:-12] + "; Konten ohne Guthabenzinsen: " + KONTEN_DATEN)
+    if s.startswith("Islamische Bank Deutschland") or "islamische Bank" in s or "islamischen Bank" in s or "islamischen Bankwesens" in s or "verzinslichen Geldverleih" in s:
+        z = KT_ISLAMIC if "Frankfurt" not in s else KT_ISLAMIC[:-12] + "; Ort: " + KT_ORT
+        return k("Überschrift, Title oder Frage", z) if (s.endswith("?") or s.startswith("Islamische Bank Deutschland") or s.startswith("Häufige Fragen")) else z
+    if "KT Bank" in s or "GiroKonto" in s or s.startswith("Für ihr GiroKonto") or s.startswith("Was die Bank selbst"):
+        z = KT_GIRO if "Mastercard" not in s else KT_GIRO[:-12] + "; Karte: " + KT_KARTE
+        if "halal" in s and not s.endswith("."):
+            return k("Title, H1, Frage oder Linktext der KT-Bank-Seite", KT_ISLAMIC[:-12] + "; Konto: " + z)
+        return z if s.endswith(".") and not s.startswith("Konto, Karte") else k("Überschrift, Meta oder Linktext zur KT Bank", z)
+    if "Guthabenzinsen" in s or "Zinsen laut Anbieter" in s or "Zinsen auf das Guthaben" in s or "Guthaben Zinsen" in s or "Konten ohne" in s:
+        return KONTEN_DATEN if s.endswith((".", ":")) and len(s) > 60 else k("Überschrift, Titel eines Aufrufs, Spaltenkopf oder Linktext", KONTEN_DATEN)
+    return None
+
+
 def nachtrag(datei, k, satz):
     """Beleg für Kennungen ohne frühere Belegzeile. Rückgabe ohne „Beleg: “ oder None."""
     if k in B3:
         return B3[k](datei)
+    if datei in ("src/pages/blog/IslamischeBankDeutschland.tsx", "src/pages/blog/KtBankHalal.tsx", "src/data/wissenBeitraege.ts", "public/llms.txt", "src/pages/VergleichGirokonto.tsx", "src/data/routen.ts", "src/pages/wissen/GirokontoOhneZinsen.tsx") or "-gerendert" in datei:
+        b = b4a(datei, satz)
+        if b:
+            return b
     s = satz
     if s in ("Halal Depot Vergleich", "Halal Depot Vergleich 2026", "Halal Depot") or "Depots dafür zeigt der Halal Depot Vergleich" in s:
         return kopf("Linktext, Name oder Überschrift des Depot-Vergleichs", datei, DEPOT_DATEN if "Konten" not in s else DEPOT_DATEN[:-12] + "; Konten: " + GIRO_DATEN)
@@ -203,9 +303,10 @@ def slug_fuer(datei):
     if datei in bb.SEITEN:
         return bb.SEITEN[datei][0]
     fest = {
-        "src/pages/blog/BestesBankkontoFuerMuslime.tsx": "bestes-bankkonto-fuer-muslime",
-        "src/pages/blog/KtBankAlternative.tsx": "kt-bank-alternative",
-        "src/pages/blog/kontoAlternative.tsx": "konto-alternative-vorlage",
+        # SEO106 B4a: Bank-Seite und KT-Bank-Seite; die Seiten bestes-bankkonto, kt-bank-alternative und die Vorlage der Alternativen sind weg.
+        "src/pages/blog/IslamischeBankDeutschland.tsx": "islamische-bank-deutschland",
+        "src/pages/blog/KtBankHalal.tsx": "kt-bank-halal",
+        "src/pages/blog/bankDaten.ts": "bank-daten",
         "src/components/site/SiteFooter.tsx": "fuss",
         "src/components/site/navData.ts": "menue",
         "src/components/vergleich/GeschaeftsRatgeber.tsx": "vergleich-geschaeftskonto-ratgeber",
@@ -271,6 +372,8 @@ if __name__ == "__main__":
                 b = alt_hier[k][len("Beleg:"):].strip()
             elif k in seite:
                 b = seite[k]
+            elif datei in B4A_DATEIEN and b4a(datei, s):
+                b = b4a(datei, s)  # B4a: eigene Regeln vor alten Zeilen, die auf weggefallene Dateien zeigen
             elif k in ALT:
                 b = bb.alt(k)
             else:

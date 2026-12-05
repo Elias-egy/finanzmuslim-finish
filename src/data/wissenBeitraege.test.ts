@@ -3,13 +3,10 @@ import { describe, expect, it } from "vitest";
 import { beitragPfad, wissenBeitraege } from "./wissenBeitraege";
 import { alleRouten, weiterleitungen, wissenUmzug } from "./routen";
 import { TITEL as TITEL_HALAL_ETF } from "@/pages/blog/HalalEtf";
-import { TITEL as TITEL_BANKKONTO } from "@/pages/blog/BestesBankkontoFuerMuslime";
+import { TITEL as TITEL_BANK } from "@/pages/blog/IslamischeBankDeutschland";
 import { H1_TITEL as TITEL_SCALABLE } from "@/pages/blog/ScalableVsTradeRepublic";
 import { H1_TITEL as TITEL_S_BROKER } from "@/pages/blog/SBrokerVsTradeRepublic";
-import { TITEL as TITEL_REVOLUT } from "@/pages/blog/RevolutAlternative";
-import { TITEL as TITEL_N26 } from "@/pages/blog/N26Alternative";
-import { TITEL as TITEL_SPARKASSE } from "@/pages/blog/SparkasseAlternative";
-import { TITEL as TITEL_KT } from "@/pages/blog/KtBankAlternative";
+import { TITEL as TITEL_KT } from "@/pages/blog/KtBankHalal";
 
 /* SEO43: /wissen wird /blog. Das Register, die Sitemap und die Weiterleitungen müssen dieselben Adressen tragen,
    und das Datum auf der Übersicht ist das Datum, das die Seite selbst zeigt. */
@@ -18,14 +15,11 @@ const datei = (slug: string) => {
   // Kaufseiten liegen unter src/pages/blog (SEO82).
   if (slug === "halal-etfs") return "src/pages/blog/HalalEtf.tsx";
   if (slug === "scalable-capital-vs-trade-republic") return "src/pages/blog/ScalableVsTradeRepublic.tsx";
-  if (slug === "bestes-bankkonto-fuer-muslime") return "src/pages/blog/BestesBankkontoFuerMuslime.tsx";
+  // SEO106 B4a: Bank-Seite und KT-Bank-Seite (Plan v3 B2, B5).
+  if (slug === "islamische-bank-deutschland") return "src/pages/blog/IslamischeBankDeutschland.tsx";
+  if (slug === "kt-bank-halal") return "src/pages/blog/KtBankHalal.tsx";
   // SEO103-8: die neuen Beiträge nach den Mustern liegen ebenfalls unter src/pages/blog.
   if (slug === "s-broker-vs-trade-republic") return "src/pages/blog/SBrokerVsTradeRepublic.tsx";
-  if (slug === "revolut-alternative") return "src/pages/blog/RevolutAlternative.tsx";
-  if (slug === "n26-alternative") return "src/pages/blog/N26Alternative.tsx";
-  if (slug === "sparkasse-alternative") return "src/pages/blog/SparkasseAlternative.tsx";
-  // SEO104: Testbeitrag KT Bank Alternativen (E1).
-  if (slug === "kt-bank-alternative") return "src/pages/blog/KtBankAlternative.tsx";
   // SEO103 Nacht: Muster Guide (D7) und Erfahrung (C5).
   if (slug === "halal-investieren") return "src/pages/blog/HalalInvestieren.tsx";
   if (slug === "trade-republic-halal") return "src/pages/blog/TradeRepublicHalal.tsx";
@@ -77,20 +71,18 @@ describe("Blog-Register", () => {
     expect(b("halal-etfs").desc).not.toMatch(/\bacht\b/);
     expect(b("scalable-capital-vs-trade-republic").name).toBe("Scalable Capital vs Trade Republic vs S Broker: Welches Depot ist das beste für Muslime in 2026?");
     expect(b("scalable-capital-vs-trade-republic").desc).not.toMatch(/Sukuk/);
-    expect(b("bestes-bankkonto-fuer-muslime").desc).not.toMatch(/Girokonto|KT Bank/);
-    expect(b("bestes-bankkonto-fuer-muslime").desc).toMatch(/sieben Bankkonten/);
+    // SEO106 B4a: die Bank-Seite ersetzt „Bestes Bankkonto“; Zahl der Konten wie in der H1, „ohne Guthabenzinsen“, nie „ohne Zinsen“ allein.
+    expect(b("islamische-bank-deutschland").desc).toMatch(/sechs Konten du ohne Guthabenzinsen/);
+    expect(b("islamische-bank-deutschland").desc).not.toMatch(/ohne Zinsen/);
   });
 
   // SEO103 Nacht Schritt 2 (titel-korrektur.tsv): der Name in der Übersicht ist die H1 des Beitrags; die Zahl N steht in der H1 aus den Daten, hier gegengeprüft.
-  it("der Name der acht Beiträge in der Übersicht ist wortgleich die H1 der Seite", () => {
+  it("der Name der sechs Beiträge in der Übersicht ist wortgleich die H1 der Seite", () => {
     const name = (slug: string) => wissenBeitraege.find((x) => x.slug === slug)!.name;
     expect(name("halal-etfs")).toBe(TITEL_HALAL_ETF);
-    expect(name("bestes-bankkonto-fuer-muslime")).toBe(TITEL_BANKKONTO);
+    expect(name("islamische-bank-deutschland")).toBe(TITEL_BANK);
     expect(name("scalable-capital-vs-trade-republic")).toBe(TITEL_SCALABLE);
     expect(name("s-broker-vs-trade-republic")).toBe(TITEL_S_BROKER);
-    expect(name("revolut-alternative")).toBe(TITEL_REVOLUT);
-    expect(name("n26-alternative")).toBe(TITEL_N26);
-    expect(name("sparkasse-alternative")).toBe(TITEL_SPARKASSE);
-    expect(name("kt-bank-alternative")).toBe(TITEL_KT);
+    expect(name("kt-bank-halal")).toBe(TITEL_KT);
   });
 });
