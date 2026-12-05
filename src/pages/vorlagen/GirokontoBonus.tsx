@@ -55,7 +55,7 @@ const Ja = () => <Check className="mx-auto h-5 w-5 text-gain" strokeWidth={3} ar
 
 /** Ein Grund je Konto, nur aus den Werten in girokontoBonus.ts. */
 const GRUND: Record<string, (k: BonusKonto) => string> = {
-  "norisbank-top-girokonto": (k) => `Für die meisten: schon ab ${euro(k.gratisAb)} Geldeingang kostenlos.`,
+  "norisbank-top-girokonto": () => "Für jeden: 0 € Kontoführung, egal wie alt du bist und wie viel Geld eingeht.",
   "bbbank-bettersmart": () => `Wenn du Bargeld in der Filiale einzahlst. Dazu ${euro(BBBANK_PRAEMIE.betrag)} Startprämie für Neukunden.`,
   "consorsbank-girokonto": (k) => `Wenn du kein Bargeld einzahlst: bis ${k.gratisUnter} Jahre immer kostenlos.`,
 };
@@ -68,8 +68,8 @@ const STELLE: Record<string, string> = {
 
 const ZEILEN: [string, (k: BonusKonto) => ReactNode][] = [
   ["Keine Zinsen", () => <Ja />],
-  ["Kostenlos unter", (k) => `${k.gratisUnter} Jahren`],
-  ["Sonst kostenlos ab", (k) => `${euro(k.gratisAb)} Eingang`],
+  ["Kostenlos unter", (k) => (k.ohneBedingung ? "Keine Grenze" : `${k.gratisUnter} Jahren`)],
+  ["Sonst kostenlos ab", (k) => (k.ohneBedingung ? "Kein Eingang nötig" : `${euro(k.gratisAb)} Eingang`)],
   ["Startprämie", (k) => (k.id === "bbbank-bettersmart" ? <b className="text-primary">{euro(BBBANK_PRAEMIE.betrag)}</b> : "keine")],
   ["Bargeld einzahlen", (k) => k.bargeld],
 ];

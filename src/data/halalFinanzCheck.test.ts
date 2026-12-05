@@ -318,7 +318,7 @@ describe("Ergebnis Bankkonto", () => {
     expect(e.kartenTitel).toBe("Girokonto ohne Zinsen auf dein Guthaben");
     expect(e.preis).toBe("0 € im Monat");
     expect(e.vorteile.length).toBeGreaterThanOrEqual(3);
-    expect(leer(e.vorteile[0])).toMatch(/^0 € Kontoführung unter 30 oder ab 500 € Geldeingang im Monat, sonst 3,90 €/);
+    expect(leer(e.vorteile[0])).toMatch(/^0 € Kontoführung ohne Bedingung, für jedes Alter/);
     expect(e.vorteile.every((v) => v.length > 5)).toBe(true);
   });
 
@@ -347,11 +347,11 @@ describe("Ergebnis Bankkonto", () => {
     expect(konto({ ...sparkasse, bank: bank("ing") }).rechts.zeilen.map((z) => z.label)).toEqual(["Kontoführung im Monat", "Eröffnung"]);
   });
 
-  it("rechts die norisbank mit den Werten aus den Daten: 0 € unter 30 oder ab 500 € Geldeingang, sonst 3,90 €", () => {
+  it("rechts die norisbank mit den Werten aus den Daten: 0 € ohne Bedingung, für jedes Alter (seit 01.12.2026, DM5)", () => {
     const r = konto(sparkasse).rechts;
     expect(r.name).toBe("norisbank");
     expect(r.zeilen[0].wert).toBe("0 €");
-    expect(leer(r.zeilen[0].zusatz?.[0])).toBe("unter 30 oder ab 500 € Geldeingang im Monat, sonst 3,90 €");
+    expect(leer(r.zeilen[0].zusatz?.[0])).toBe("ohne Bedingung, für jedes Alter");
   });
 
   it("genau ein Knopf, der Satz aus KONTO_PFLICHT, kein Depot, keine Alternative, Prozente nur als gerechnete Passung", () => {
@@ -405,11 +405,11 @@ describe("Ergebnis Bankkonto", () => {
     const zeilen = (b: string, zahlung: Antworten["zahlung"] = "karte") => vergleichZeilen(konto({ ...sparkasse, zahlung, bank: bank(b) }));
     const labels = (b: string, zahlung?: Antworten["zahlung"]) => zeilen(b, zahlung).map((z) => z.label);
     const zelle = (z: { text: string; ja?: boolean; nein?: boolean }) => `${z.ja ? "✓ " : ""}${z.nein ? "✗ " : ""}${leer(z.text)}`;
-    // ING (Belege: ab 1.000 € oder unter 28, sonst 4,90 €) gegen norisbank (ab 500 € oder unter 30, sonst 3,90 €).
+    // ING (Belege: ab 1.000 € oder unter 28, sonst 4,90 €) gegen norisbank (seit 01.12.2026 immer 0 €, ohne Bedingung).
     const ing = zeilen("ing", "karte-bar");
     expect(ing.map((z) => z.label)).toEqual(["Kostenlos ab Geldeingang", "Girocard im Monat", "Bargeld einzahlen"]);
     expect(zelle(ing[0].links)).toBe("✗ 1.000 €");
-    expect(zelle(ing[0].rechts)).toBe("✓ 500 €");
+    expect(zelle(ing[0].rechts)).toBe("✓ immer");
     expect(zelle(ing[1].links)).toBe("✗ 1,49 €");
     expect(zelle(ing[1].rechts)).toBe("✓ 0 €");
     // Targobank (früher DKB, die seit 20.11.2026 neue Konten ohne Dispo startet, Beleg dkb.de 23.11.2026): Dispo an gegen kein Dispo ohne grauen Zusatz,
@@ -496,7 +496,9 @@ describe("Ergebnis Bankkonto", () => {
     const z = vergleichZeilen(konto({ ...sparkasse, bank: bank("trade-republic") }));
     expect(z[0]).toMatchObject({ label: "Girocard im Monat", links: { text: "keine", nein: true }, rechts: { ja: true } });
     expect(leer(z[0].rechts.text)).toBe("0 €");
-    expect(z.map((x) => x.label)).not.toContain("Kostenlos ab Geldeingang");
+    // Seit 01.12.2026 ist die norisbank auch immer kostenlos (DM5): gleich bei beiden, als Füller erlaubt und ehrlich „immer“ gegen „immer“.
+    const gleich = z.find((x) => x.label === "Kostenlos ab Geldeingang");
+    if (gleich) expect([leer(gleich.links.text), leer(gleich.rechts.text)]).toEqual(["immer", "immer"]);
     // Zwei „ja, ja“ nacheinander gibt es nicht mehr: höchstens eine gleiche Zeile als Füller.
     expect(z.filter((x) => x.links.ja && x.rechts.ja).length).toBeLessThanOrEqual(1);
   });
@@ -527,10 +529,11 @@ describe("Ergebnis Bankkonto", () => {
     const noris = BONUS_KONTEN.find((k) => k.id === "norisbank-top-girokonto")!;
     const bb = BONUS_KONTEN.find((k) => k.id === "bbbank-bettersmart")!;
     const mit = { art: "konto", bank: bank("commerzbank") } as Antworten;
-    expect(kontoPassung(noris, { ...mit, zahlung: "karte" })).toBe(96);
-    // RN13-01 „Norris Bank würde ich dann 89% oder so machen, weil es ja keine Bank hat“.
-    expect(kontoPassung(noris, { ...mit, zahlung: "karte-bar" })).toBe(90);
-    expect(kontoPassung(noris, { ...mit, bank: KEINE_BANK, zahlung: "karte-bar" })).toBe(89);
+    expect(kontoPassung(noris, { ...mit, zahlung: "karte" })).toBe(98);
+    // RN13-01 „Norris Bank würde ich dann 89% oder so machen, weil es ja keine Bank hat“: so rechnete es mit der Bedingung (500 € Geldeingang).
+    // Seit 01.12.2026 kostet das Konto ohne Bedingung nichts (DM5), das Kostenmerkmal ist voll: 93, mit Bargeld nur 91, BBBank bleibt bei 92.
+    expect(kontoPassung(noris, { ...mit, zahlung: "karte-bar" })).toBe(93);
+    expect(kontoPassung(noris, { ...mit, bank: KEINE_BANK, zahlung: "karte-bar" })).toBe(93);
     expect(kontoPassung(bb, { ...mit, zahlung: "bar" })).toBeLessThan(kontoPassung(noris, { ...mit, zahlung: "karte" }));
     expect(kontoPassung(bb, { ...mit, zahlung: "bar" })).toBeGreaterThan(kontoPassung(noris, { ...mit, zahlung: "bar" }));
     for (const z of ["karte", "karte-bar", "bar"] as const) {

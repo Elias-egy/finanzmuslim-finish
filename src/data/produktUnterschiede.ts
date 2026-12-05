@@ -150,8 +150,8 @@ export const PRODUKT_UNTERSCHIEDE: Record<UnterschiedKategorie, Record<string, P
     },
     "norisbank-top-girokonto": {
       titel: "Top-Girokonto oder Girokonto Plus",
-      satz: "Kostet 0 € ab 500 € Geldeingang im Monat oder unter 30 Jahren, sonst 3,90 €. Die Mastercard direkt gibt es nur mit Bonitätsvoraussetzung.",
-      beleg: "norisbank/95-kontopreis-2026-09-27-top-girokonto.txt Z. 21-25, 32-34 (Entgeltinformation 15.07.2026)",
+      satz: "Kostet 0 € im Monat, ohne Bedingung und für jedes Alter. Die Mastercard direkt gibt es nur mit Bonitätsvoraussetzung.",
+      beleg: "norisbank/98-preisaushang-2026-12-01.txt (Preisaushang 01.12.2026, Top-Girokonto Grundgebühr 0,00 EUR), norisbank/99-startseite-norisbank-2026-12-05.txt Z. 81-84; Mastercard: norisbank/95-kontopreis-2026-09-27-top-girokonto.txt Z. 21-25 (Entgeltinformation 15.07.2026)",
     },
     "norisbank-girokonto-plus": {
       titel: "Top-Girokonto oder Girokonto Plus",

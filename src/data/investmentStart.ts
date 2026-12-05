@@ -1812,8 +1812,8 @@ export const startPartner: StartPartner[] = [
         text: "Das Top-Girokonto bringt keine Zinsen. Das Top-Zinskonto, das Neukunden dazu erhalten, ist ein eigenes Konto und bleibt ohne Einzahlung leer.",
       },
       {
-        titel: "Kostenlos ab 500 € Geldeingang",
-        text: "Bei mindestens 500 € Geldeingang im Monat oder unter 30 Jahren kostet die Kontoführung nichts, sonst 3,90 €.",
+        titel: "Kontoführung 0 €, ohne Bedingung",
+        text: "Seit dem 1. Dezember 2026 kostet die Kontoführung nichts, für jedes Alter und auch ohne Mindestgeldeingang.",
       },
       {
         titel: "Sofort-Dispo bis 500 €",
