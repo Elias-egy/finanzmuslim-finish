@@ -23,8 +23,20 @@ describe("Girokonto-Bonus Fassung vk1: Versprechen, Nummer 1 mit einem Hauptknop
     expect(container.textContent).not.toMatch(/Starter Guide|Klartext Guide|Newsletter/i);
   });
 
-  it("erklärt vor dem ersten Partnerknopf, warum nicht jedes Konto passt und woran gemessen wird", () => {
+  it("zeigt direkt nach dem Kopf die Top-3-Tabelle (Elias 06.12.), danach woran gemessen wird, dann Nummer 1, dann warum nicht jedes Konto passt", () => {
     const { container } = zeige();
+    const nach = (a: Element, b: Element) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const kopf = container.querySelector("[data-gb-versprechen]")!;
+    expect(kopf.querySelector("h1")!.textContent).toMatch(/Top 3 Girokonten/);
+    const tabelle = container.querySelector("[data-vk1-tabelle]")!;
+    const nr1 = container.querySelector("[data-vk1-nummer-eins]")!;
+    expect(container.querySelectorAll("table").length).toBe(1);
+    expect(nach(kopf, tabelle)).toBe(true);
+    expect(nach(tabelle, container.querySelector("[data-vk1-mass]")!)).toBe(true);
+    expect(nach(container.querySelector("[data-vk1-mass]")!, nr1)).toBe(true);
+    expect(nach(nr1, container.querySelector("[data-vk1-warum]")!)).toBe(true);
+    expect(nach(container.querySelector("[data-vk1-warum]")!, container.querySelector("[data-vk1-wechsel]")!)).toBe(true);
+    expect(nach(container.querySelector("[data-vk1-wechsel]")!, container.querySelector("[data-vk1-top3]")!)).toBe(true);
     const warum = container.querySelector("[data-vk1-warum]")!;
     expect(warum.textContent).toMatch(/Zinsen auf dein Guthaben/);
     expect(warum.textContent).toMatch(/Dispo/);
@@ -32,7 +44,6 @@ describe("Girokonto-Bonus Fassung vk1: Versprechen, Nummer 1 mit einem Hauptknop
     const mass = container.querySelector("[data-vk1-mass]")!;
     expect(mass.querySelectorAll("li").length).toBe(4);
     const erster = container.querySelector("a[rel~='sponsored'], [data-bonus-karte] a")!;
-    expect(warum.compareDocumentPosition(erster) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(mass.compareDocumentPosition(erster) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 

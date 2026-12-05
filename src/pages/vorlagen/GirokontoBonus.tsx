@@ -164,87 +164,16 @@ const GirokontoBonus = () => {
               </p>
             </div>
             <h1 className="mt-6 text-[34px] font-extrabold leading-[1.1] tracking-tight text-foreground md:text-[42px]">
-              Das beste Konto für Muslime
+              Meine Top 3 Girokonten für Muslime
             </h1>
             <p className="mt-4 text-[18px] leading-snug text-foreground">
-              Hier siehst du, warum ein normales Konto oft nicht passt und welches ich selbst empfehle.
+              So schneiden die drei im Vergleich ab. Darunter siehst du, woran ich messe und welches meine Nummer 1 ist.
             </p>
           </header>
 
-          {/* 2. Warum nicht jedes Konto passt, für Leute ohne Vorwissen */}
-          <section className="mt-14" data-vk1-warum>
-            <Ueberschrift>Darum passt nicht jedes Konto</Ueberschrift>
-            <p className="mt-4 text-[18px] leading-snug text-foreground">
-              Als Muslim musst du Zinsen meiden. Viele Muslime wissen nicht, dass sie bei einem Konto an drei Stellen stecken können.
-            </p>
-            <ol className="mt-6 grid gap-4">
-              {PROBLEME.map((p, i) => (
-                <li key={p.titel} className="flex gap-4 rounded-xl border border-border bg-card p-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-[15px] font-extrabold text-primary-foreground">
-                    {i + 1}
-                  </span>
-                  <p className="text-[17px] leading-snug text-foreground">
-                    <b className="block text-[18px] leading-tight">{p.titel}</b>
-                    <span className="mt-1.5 block">{p.text}</span>
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          {/* 3. Woran ich messe, wie der Vergleich auf finanzmuslim.com */}
-          <section className="mt-14" data-vk1-mass>
-            <Ueberschrift>Daran messe ich jedes Konto</Ueberschrift>
-            <p className="mt-4 text-[18px] leading-snug text-foreground">
-              Ich habe {KONTEN_VERGLICHEN} Konten verglichen. Ein Konto muss vier Dinge können:
-            </p>
-            <ul className="mt-5 grid gap-3.5 text-[18px] leading-snug text-foreground">
-              <Haken>Keine Zinsen ab dem ersten Tag</Haken>
-              <Haken>Kein Dispo, den du nicht beantragt hast</Haken>
-              <Haken>Eine Karte ohne Kredit</Haken>
-              <Haken>Kontoführung und Karte ohne Kosten</Haken>
-            </ul>
-          </section>
-
-          {/* 4. Nummer 1 mit dem einen Hauptknopf */}
-          <section className="mt-14" data-vk1-nummer-eins data-bonus-karte={norisbank.out}>
-            <div className="rounded-2xl border-2 border-primary bg-card p-5">
-              <p className="inline-block rounded bg-primary px-2.5 py-1 text-[13px] font-extrabold text-primary-foreground">Meine Nummer 1</p>
-              <div className="mt-4 flex items-center gap-4">
-                <AnbieterLogo name={norisbank.name} domain={norisbank.domain} gross />
-                {!ANBIETER_LOGOS[norisbank.domain] && <p className="text-[26px] font-extrabold leading-tight text-foreground">{norisbank.name}</p>}
-              </div>
-              <ul className="mt-5 grid gap-3.5 text-[17px] leading-snug text-foreground">
-                <Haken>Keine Zinsen auf dein Guthaben</Haken>
-                <Haken>Ein Dispo nur, wenn du ihn beantragst</Haken>
-                <Haken>0 € Kontoführung, seit dem 1. Dezember für jeden und ohne Bedingung</Haken>
-                <Haken>Kostenlose Mastercard Debitkarte</Haken>
-              </ul>
-              <GiroKnopfHinweis anbieter={norisbank.out} className="mt-5" />
-              <div className="mt-4" data-vk1-hauptknopf>
-                {norisKnopf(GIRO_BONUS_SRC.vk1Noris)}
-              </div>
-            </div>
-          </section>
-
-          {/* 5. Einwand „Wechseln dauert lange“ */}
-          <section className="mt-14" data-vk1-wechsel>
-            <Ueberschrift>Du musst nichts wechseln</Ueberschrift>
-            <p className="mt-4 text-[18px] leading-snug text-foreground">
-              Du eröffnest nur ein neues Konto, online per Video-Ident oder Post-Ident. Dein altes Konto bleibt, bis du es nicht mehr brauchst.
-            </p>
-            <p className="mt-4 text-[18px] leading-snug text-foreground">
-              Willst du später ganz umziehen, hilft der Kontowechsel-Service: Er meldet Arbeitgeber, Lastschriften und Daueraufträge für dich um.
-            </p>
-            <div className="mt-6" data-vk1-zweiter-knopf>
-              {norisKnopf(GIRO_BONUS_SRC.vk1Noris2)}
-            </div>
-          </section>
-
-          {/* 6. Top 3 kurz: Tabelle, dann die zwei Alternativen in zweitem Rang */}
-          <section ref={ende} className="mt-16" data-vk1-top3>
-            <Ueberschrift>Meine Top 3 im Vergleich</Ueberschrift>
-            <div className="mt-6" data-bonus-tabelle>
+          {/* 2. Die Top 3, wie sie auf der Seite waren: Tabelle direkt nach dem Kopf */}
+          <section className="mt-8" data-vk1-tabelle>
+            <div data-bonus-tabelle>
               <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
                 <table className="w-full min-w-[340px] border-collapse">
                   <thead>
@@ -282,8 +211,81 @@ const GirokontoBonus = () => {
             <p className="mt-6 text-[17px] leading-snug text-foreground">
               Kommt ein Tagesgeldkonto mit, lässt du es leer. Einen Dispo beantragst du nicht.
             </p>
+          </section>
 
-            <p className="mt-10 text-[20px] font-extrabold leading-tight text-foreground">Lieber eine Alternative?</p>
+          {/* 3. Woran ich messe, wie der Vergleich auf finanzmuslim.com */}
+          <section className="mt-14" data-vk1-mass>
+            <Ueberschrift>Daran messe ich jedes Konto</Ueberschrift>
+            <p className="mt-4 text-[18px] leading-snug text-foreground">
+              Ich habe {KONTEN_VERGLICHEN} Konten verglichen. Ein Konto muss vier Dinge können:
+            </p>
+            <ul className="mt-5 grid gap-3.5 text-[18px] leading-snug text-foreground">
+              <Haken>Keine Zinsen ab dem ersten Tag</Haken>
+              <Haken>Kein Dispo, den du nicht beantragt hast</Haken>
+              <Haken>Eine Karte ohne Kredit</Haken>
+              <Haken>Kontoführung und Karte ohne Kosten</Haken>
+            </ul>
+          </section>
+
+          {/* 4. Nummer 1 mit dem einen Hauptknopf */}
+          <section className="mt-14" data-vk1-nummer-eins data-bonus-karte={norisbank.out}>
+            <div className="rounded-2xl border-2 border-primary bg-card p-5">
+              <p className="inline-block rounded bg-primary px-2.5 py-1 text-[13px] font-extrabold text-primary-foreground">Meine Nummer 1</p>
+              <div className="mt-4 flex items-center gap-4">
+                <AnbieterLogo name={norisbank.name} domain={norisbank.domain} gross />
+                {!ANBIETER_LOGOS[norisbank.domain] && <p className="text-[26px] font-extrabold leading-tight text-foreground">{norisbank.name}</p>}
+              </div>
+              <ul className="mt-5 grid gap-3.5 text-[17px] leading-snug text-foreground">
+                <Haken>Keine Zinsen auf dein Guthaben</Haken>
+                <Haken>Ein Dispo nur, wenn du ihn beantragst</Haken>
+                <Haken>0 € Kontoführung, seit dem 1. Dezember für jeden und ohne Bedingung</Haken>
+                <Haken>Kostenlose Mastercard Debitkarte</Haken>
+              </ul>
+              <GiroKnopfHinweis anbieter={norisbank.out} className="mt-5" />
+              <div className="mt-4" data-vk1-hauptknopf>
+                {norisKnopf(GIRO_BONUS_SRC.vk1Noris)}
+              </div>
+            </div>
+          </section>
+
+          {/* 5. Warum nicht jedes Konto passt, für Leute ohne Vorwissen */}
+          <section className="mt-14" data-vk1-warum>
+            <Ueberschrift>Darum passt nicht jedes Konto</Ueberschrift>
+            <p className="mt-4 text-[18px] leading-snug text-foreground">
+              Als Muslim musst du Zinsen meiden. Viele Muslime wissen nicht, dass sie bei einem Konto an drei Stellen stecken können.
+            </p>
+            <ol className="mt-6 grid gap-4">
+              {PROBLEME.map((p, i) => (
+                <li key={p.titel} className="flex gap-4 rounded-xl border border-border bg-card p-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-[15px] font-extrabold text-primary-foreground">
+                    {i + 1}
+                  </span>
+                  <p className="text-[17px] leading-snug text-foreground">
+                    <b className="block text-[18px] leading-tight">{p.titel}</b>
+                    <span className="mt-1.5 block">{p.text}</span>
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* 6. Einwand „Wechseln dauert lange“ */}
+          <section className="mt-14" data-vk1-wechsel>
+            <Ueberschrift>Du musst nichts wechseln</Ueberschrift>
+            <p className="mt-4 text-[18px] leading-snug text-foreground">
+              Du eröffnest nur ein neues Konto, online per Video-Ident oder Post-Ident. Dein altes Konto bleibt, bis du es nicht mehr brauchst.
+            </p>
+            <p className="mt-4 text-[18px] leading-snug text-foreground">
+              Willst du später ganz umziehen, hilft der Kontowechsel-Service: Er meldet Arbeitgeber, Lastschriften und Daueraufträge für dich um.
+            </p>
+            <div className="mt-6" data-vk1-zweiter-knopf>
+              {norisKnopf(GIRO_BONUS_SRC.vk1Noris2)}
+            </div>
+          </section>
+
+          {/* 7. Alternativen in zweitem Rang; hier endet die Seite für die Messung (freebie_ende) */}
+          <section ref={ende} className="mt-14" data-vk1-top3>
+            <p className="text-[20px] font-extrabold leading-tight text-foreground">Lieber eine Alternative?</p>
             <ul className="mt-4 grid gap-4">
               {alternativen.map((k, i) => (
                 <li key={k.id} className="rounded-xl border border-border bg-card p-4" data-bonus-karte={k.out}>
@@ -311,7 +313,7 @@ const GirokontoBonus = () => {
             </p>
           </section>
 
-          {/* 7. Für Unsichere: der Test */}
+          {/* 8. Für Unsichere: der Test */}
           <MatchUnten
             data-bonus-test
             className="mt-12"
