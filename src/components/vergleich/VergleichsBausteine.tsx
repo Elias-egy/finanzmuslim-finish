@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy, Info, Minus, Star, TriangleAlert, X } from "lucide-react";
+import { Check, Copy, Info, Minus, TriangleAlert, X } from "lucide-react";
 import { dealFuer, schildText } from "@/data/deals";
 import { FLATEX_VERZICHT, WECHSEL_UNTERLAGEN } from "@/data/wechselUnterlagen";
 import { flatexWertHinweis, istFlatexLink, FLATEX_RISIKO } from "@/data/flatexHinweise";
@@ -42,13 +42,14 @@ export const Sterne = ({ note }: { note: number | null }) => {
       const anteil = Math.min(1, Math.max(0, voll - i));
       return (
         <span key={i} className="relative inline-block h-4 w-4">
-          <Star className="absolute inset-0 h-4 w-4 text-muted-foreground/35" />
+          {/* SEO106 K3: Stern als CSS-Maske (.fm-stern in index.css) statt <svg>, gleiche Form und Farbe, im Markup nur ein leeres span. */}
+          <span className="fm-stern absolute inset-0 h-4 w-4 text-muted-foreground/35" />
           {anteil > 0 && (
             <span
               className="absolute inset-0 overflow-hidden"
               style={{ width: `${anteil * 100}%` }}
             >
-              <Star className="h-4 w-4 fill-warning text-warning" />
+              <span className="fm-stern fm-stern-voll block h-4 w-4 text-warning" />
             </span>
           )}
         </span>
