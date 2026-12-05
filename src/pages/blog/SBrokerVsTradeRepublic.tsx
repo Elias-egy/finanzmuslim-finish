@@ -748,9 +748,10 @@ const SBrokerVsTradeRepublic = () => (
           <p>
             Jede Woche einen kleinen Betrag in deinen Halal ETF zu legen, geht nur bei Trade Republic. Der ETF-Sparplan kostet bei allen drei 0&nbsp;€.
           </p>
-          {/* SEO106 (Linkplan): schlichter Textlink zum ETF-Sparplan-Vergleich, kein fetter Aufruf-Satz (ENDSYSTEM W11). */}
+          {/* SEO106 (Linkplan): schlichter Textlink zum ETF-Sparplan-Vergleich, kein fetter Aufruf-Satz (ENDSYSTEM W11).
+              Runde 6 (Prüfung 7, S2): wortgleich wie in ScalableVsTradeRepublic.tsx statt „Die Sparpläne der anderen Depots stehen unter …“. */}
           <p>
-            Die Sparpläne der anderen Depots stehen unter <Base44Link href="/vergleich/etf-sparplan">Halal-ETF-Sparpläne im Vergleich</Base44Link>.
+            Wie die übrigen Depots beim Sparplan abschneiden, zeigt der <Base44Link href="/vergleich/etf-sparplan">ETF Sparplan Vergleich</Base44Link>.
           </p>
         </Fliesstext>
       </section>

@@ -447,7 +447,9 @@ const ZakatAufAktienEtfKrypto = () => (
           { to: "/blog/sind-aktien-haram", name: "Aktien richtig prüfen", text: "zeigt, ob die Anteile überhaupt in Ordnung sind." },
           { to: "/blog/ist-bitcoin-halal", name: "Krypto", text: "ordnet ein, welche Coins in Frage kommen." },
           // SEO106 (Linkplan): Gold zählt mit, Zubringer für den Gold-Vergleich. K-Korr4 (Prüfung 5, S8): Eintrag in „Passt dazu“ statt Schablonensatz.
-          { to: "/vergleich/edelmetalle", name: "Depots für Gold im Vergleich", text: "zeigt, wo du Gold als Wertpapier im Depot hältst." },
+          // Runde 6 (Prüfung 7, M1): Text beschreibt, was /vergleich/edelmetalle enthält (Zeilen orderkosten und depotgebuehr je Depot,
+          // EDELMETALL_ZEILEN in src/data/edelmetallVergleich.ts), statt „zeigt, wo du Gold … hältst“ (gestrichene Bauart).
+          { to: "/vergleich/edelmetalle", name: "Depots für Gold im Vergleich", text: "stellt die Kosten für Gold als Wertpapier je Depot nebeneinander." },
         ]}
       />
     </BeitragSeite>

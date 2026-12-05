@@ -490,13 +490,15 @@ const HalalAnlagen = () => {
             im Angebot hat und was er kostet, steht im Depot-Vergleich.
           </p>
           {/* SEO106 (Linkplan): die Datenbank verlinkte nur den Depot-Vergleich; ETF-Sparplan und Gold bekommen hier je einen Textlink.
-              K-Korr4 Runde 5 (Prüfung 6, M1): Elias' freigegebener Wortlaut (SEO28) statt „Sparpläne auf Halal-ETFs findest du unter …“. */}
+              K-Korr4 Runde 5 (Prüfung 6, M1): Elias' freigegebener Wortlaut (SEO28) statt „Sparpläne auf Halal-ETFs findest du unter …“.
+              Runde 6 (Prüfung 7, S1): Elias' Satz spricht vom Depot und zeigt deshalb wie der Knopf darunter auf den Depot-Vergleich;
+              der Gold-Satz „Gold im Depot zeigt der Vergleich …“ war die Kurzform der gestrichenen Bauart. */}
           <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
             Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im{" "}
-            <Link to="/vergleich/etf-sparplan" className="font-semibold text-primary hover:underline">
-              ETF Sparplan Vergleich
+            <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">
+              Halal Depot Vergleich
             </Link>
-            . Gold im Depot zeigt der Vergleich{" "}
+            . Für Gold gibt es einen eigenen Vergleich:{" "}
             <Link to="/vergleich/edelmetalle" className="font-semibold text-primary hover:underline">
               Edelmetalle kaufen im Depot
             </Link>
