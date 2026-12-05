@@ -7,7 +7,7 @@ import { DepotRatgeber } from "@/components/vergleich/DepotRatgeber";
 import { depotFragen, depotOhneZinsen } from "@/data/depotRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
-import { antwortDepot } from "@/data/antwortZuerst";
+import { kurzDepot } from "@/data/antwortZuerst";
 
 /* Seit 15.11.2026 eine Nummer 1 (Elias, RN3-07: „Flatex als einzige Nummer 1 benutzen ist gut. Smartbroker als Nummer 2.“).
    Der Doppel-Kasten „Unsere zwei Nummer 1“ (A11) ist abgelöst; `meisteHalal` bleibt, greift aber nur, wenn ein anderer als
@@ -124,7 +124,7 @@ const VergleichDepot = () => (
     auszeichnungen={AUSZEICHNUNGEN}
     seoText={SEO_TEXT}
     einheit="Depots"
-    antwort={antwortDepot}
+    antwort={kurzDepot}
     einleitung={
       <p>
         Ein Depot verwahrt deine Aktien und ETFs, ohne Depot geht beim Vermögensaufbau nichts. Ich habe{" "}

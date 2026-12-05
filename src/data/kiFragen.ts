@@ -16,11 +16,15 @@ import { BBBANK_PRAEMIE } from "./girokontoBonus";
 import { zinsHinweis } from "./zinsHinweise";
 import { etfSparplanDepots } from "./abgeleiteteVergleiche";
 import {
-  antwortDepot,
   antwortEdelmetalle,
   antwortEtfSparplan,
   antwortGeschaeftskonto,
   antwortGirokonto,
+  kurzDepot,
+  kurzEdelmetalle,
+  kurzEtfSparplan,
+  kurzGeschaeftskonto,
+  kurzGirokonto,
 } from "./antwortZuerst";
 import { rangfolge } from "@/lib/rangfolge";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
@@ -102,7 +106,7 @@ export const depotKiFragen = (): KiFrage[] => {
 /** Die Antwort unter der ersten Frage nutzt denselben Satz wie die Antwort unter der H1 (für Tests und Prüftext). */
 export const depotAntwort = () => {
   const erster = ersterPlatz(depotAnzeige, "depot", DEPOT_FINANZ_MAX);
-  return erster ? antwortDepot(erster) : null;
+  return erster ? kurzDepot(erster) : null;
 };
 
 /* ---------- Girokonto (Gruppe „Girokonto und Bank“, KF 4, 43, 44) ---------- */
@@ -206,19 +210,19 @@ export const ANTWORT_JE_VERGLEICH = {
   "/vergleich/depot": () => depotAntwort(),
   "/vergleich/girokonto": () => {
     const a = ersterPlatz(girokontoAnzeige, "girokonto", GIRO_FINANZ_MAX);
-    return a ? antwortGirokonto(a) : null;
+    return a ? kurzGirokonto(a) : null;
   },
   "/vergleich/geschaeftskonto": () => {
     const a = ersterPlatz(geschaeftskontoAnzeige, "geschaeftskonto", GESCHAEFT_FINANZ_MAX);
-    return a ? antwortGeschaeftskonto(a) : null;
+    return a ? kurzGeschaeftskonto(a) : null;
   },
   "/vergleich/edelmetalle": () => {
     const a = ersterPlatz(edelmetallAnzeige, "edelmetall", EDELMETALL_FINANZ_MAX);
-    return a ? antwortEdelmetalle(a) : null;
+    return a ? kurzEdelmetalle(a) : null;
   },
   "/vergleich/etf-sparplan": () => {
     const a = ersterPlatz(etfSparplanDepots, "depot", DEPOT_FINANZ_MAX, "etf-sparplan");
-    return a ? antwortEtfSparplan(a) : null;
+    return a ? kurzEtfSparplan(a) : null;
   },
 } as const;
 

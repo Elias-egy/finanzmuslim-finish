@@ -10,11 +10,12 @@ import IslamischeBankDeutschland from "./blog/IslamischeBankDeutschland";
 import KtBankHalal from "./blog/KtBankHalal";
 import TradeRepublicHalal from "./blog/TradeRepublicHalal";
 import { ANTWORT_JE_VERGLEICH, ERSTER_JE_VERGLEICH } from "@/data/kiFragen";
+import { ANTWORT_MAX_ZEICHEN } from "@/data/antwortZuerst";
 
 /**
  * B4b (SEO106, Plan v3 Abschnitt 9 „Abnahme für jede Kaufseite“, Auftrag C): Abnahme, die bleibt.
  * 1. Der erste Absatz nach der H1 beantwortet die Frage der Seite: auf jedem Vergleich mit dem Namen des ersten Platzes (derselbe wie oben in der
- *    Liste) und einer Zahl, auf den Frage-Seiten mit dem Kernbegriff der Frage. Unter 300 Zeichen, kein Link darin (der Knopf zum Anbieter bleibt
+ *    Liste) und einer Zahl, auf den Frage-Seiten mit dem Kernbegriff der Frage. Höchstens 95 Zeichen (B6: am Handy mit 390 px höchstens drei Zeilen), ein Satz oder zwei kurze, kein Link darin (der Knopf zum Anbieter bleibt
  *    das Einzige zum Antippen im ersten Bildschirm).
  * 2. Die Fragen, wie Leute sie einer KI stellen (Vault data/seo/quellen/semrush-2026-12/stufe2/ki-fragen-kaufnah.tsv, Nummer dahinter), stehen
  *    wörtlich als Zwischentitel; der erste Satz darunter hat höchstens 300 Zeichen.
@@ -146,7 +147,9 @@ describe("B4b Antwort zuerst und KI-Fragen als Zwischentitel", () => {
         expect(text(p)).toBe(glatt(ANTWORT_JE_VERGLEICH[pfad as keyof typeof ANTWORT_JE_VERGLEICH]() ?? ""));
         expect(text(p)).toContain(erster!.name);
         expect(text(p)).toMatch(/\d/);
-        expect(text(p).length).toBeLessThan(300);
+        // B6: Längengrenze der Antwort unter der H1 (390 px Breite, 17 px Schrift, höchstens drei Zeilen).
+        expect(text(p).length).toBeLessThanOrEqual(ANTWORT_MAX_ZEICHEN);
+        expect(text(p)).toMatch(/^Platz 1: /);
         expect(p?.querySelector("a, button")).toBeNull();
         // Zins-Aussage nur mit „laut Anbieter“, nie „der beste“.
         if (/Zins/.test(text(p))) expect(text(p)).toContain("laut Anbieter");

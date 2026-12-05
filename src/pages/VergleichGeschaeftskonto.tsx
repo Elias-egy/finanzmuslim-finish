@@ -11,7 +11,7 @@ import { geschaeftsFragen } from "@/data/geschaeftsRatgeber";
 import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { anzahlOhneZinsen } from "@/data/vergleichHelfer";
-import { antwortGeschaeftskonto } from "@/data/antwortZuerst";
+import { kurzGeschaeftskonto } from "@/data/antwortZuerst";
 
 /**
  * Geschäftskonto-Vergleich (VG2, 23.11.2026, Elias: „Geschäftskonto könnte aber noch ganz oben sein.“). Aufbau wie
@@ -105,7 +105,7 @@ const VergleichGeschaeftskonto = () => (
     seoTitel={SEO_TITEL}
     seoText={SEO_TEXT}
     einheit="Konten"
-    antwort={antwortGeschaeftskonto}
+    antwort={kurzGeschaeftskonto}
     auszeichnungen={AUSZEICHNUNGEN}
     einleitung={
       <p>

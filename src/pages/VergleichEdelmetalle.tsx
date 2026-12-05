@@ -21,7 +21,7 @@ import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
 import { RH3, RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { SPITZE_SATZ_EDELMETALL } from "@/data/reihenfolgeText";
-import { antwortEdelmetalle } from "@/data/antwortZuerst";
+import { kurzEdelmetalle } from "@/data/antwortZuerst";
 import { goldKiFragen } from "@/data/kiFragen";
 
 /**
@@ -459,7 +459,7 @@ const VergleichEdelmetalle = () => (
     seoTitel={SEO_TITEL}
     seoText={`Edelmetalle kaufen 2026: ${edelmetallAnzeige.length} Depots im Vergleich, ohne Zinsen nutzbar, mit geprüften Gold- und Silber-ETCs, dem Gold-ETC der Royal Mint und den Kosten pro Kauf.`}
     einheit="Depots"
-    antwort={antwortEdelmetalle}
+    antwort={kurzEdelmetalle}
     einleitung={
       <p>
         Gold und Silber kaufst du im Depot als Wertpapier, hinter jedem Anteil liegen Barren im Tresor. Ich habe{" "}

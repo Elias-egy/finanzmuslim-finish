@@ -6,7 +6,7 @@ import { juengsterStand } from "@/lib/juengsterStand";
 import { etfSparplanDepots } from "@/data/abgeleiteteVergleiche";
 import type { VergleichsZeile } from "@/components/vergleich/vergleichTypen";
 import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
-import { antwortEtfSparplan } from "@/data/antwortZuerst";
+import { kurzEtfSparplan } from "@/data/antwortZuerst";
 import { sparplanKiFragen } from "@/data/kiFragen";
 import { RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { anlageVon, etfListe, sparplanAnzahl } from "@/data/halalEtfListe";
@@ -311,7 +311,7 @@ export const VergleichEtfSparplan = () => (
     auszeichnungen={{ nummerEins: "Bestes Sparplan-Depot" }}
     seoText={`ETF Sparplan Vergleich 2026: ${etfSparplanDepots.length} Depots mit kostenlosem ETF-Sparplan, in denen du Halal-ETFs ohne Zinsen kaufen kannst, schon ab 1 € Sparrate jeden Monat.`}
     einheit="Depots"
-    antwort={antwortEtfSparplan}
+    antwort={kurzEtfSparplan}
     einleitung={
       <p>
         Jeden Monat ein fester Betrag, automatisch angelegt: So bauen die meisten ihr Vermögen auf. Ich habe{" "}
