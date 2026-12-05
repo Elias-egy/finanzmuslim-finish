@@ -959,7 +959,7 @@ const HalalGoldKaufen = () => {
                     </p>
                     {/* SEO106 (Linkplan): Zubringer für den Zakat-Beitrag. */}
                     <p>
-                      Wie du Gold und Depot zusammen rechnest, steht in <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Gold</TL>.
+                      Wie du Gold und Depot zusammen rechnest, steht in <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto</TL>.
                     </p>
                   </Text>
                   <Kernsatz>Gold ist Sparen, kein Investieren. Es zahlt keine Miete und keinen Gewinn. Es hält Kaufkraft.</Kernsatz>

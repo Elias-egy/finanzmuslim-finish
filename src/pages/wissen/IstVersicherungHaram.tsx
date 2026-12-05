@@ -307,6 +307,8 @@ const PASST_DAZU: { to: string; name: string; text: string }[] = [
   { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "Warum Geld gegen mehr Geld verboten ist." },
   // SEO106 (Linkplan): Zubringer für Erbe (bei der Lebensversicherung), Satz aus dem Beitragsregister (wissenBeitraege).
   { to: "/blog/erbe", name: "Islamisches Erbrecht", text: "Regel dein Erbe, bevor deutsches Recht es tut." },
+  // SEO106 (Linkplan): Zubringer für den ETF-Sparplan-Vergleich. K-Korr4 (Prüfung 5, S8): der Satz „Wo du … siehst du unter …“ las sich wie Vorlage; der Link steht jetzt in „Passt dazu“.
+  { to: "/vergleich/etf-sparplan", name: "Depots mit ETF-Sparplan im Vergleich", text: "Den gesparten Beitrag jeden Monat anlegen, ohne Kosten für den Sparplan." },
 ];
 
 const VIDEO = { id: "6omtkXGP9tk", titel: "Sind Versicherungen als Muslim erlaubt? (Die einzige Erklärung, die du brauchst)", hochgeladen: "2026-04-13", dauer: 1838 };
@@ -596,12 +598,6 @@ const Rechner = () => {
           Ein ETF schwankt: Fällt der Kurs, wenn der Schaden kommt, ist weniger da. Monatskurse bis {kursStand}, ohne Depotkosten.
         </p>
       </div>
-      {/* SEO106 (Linkplan): der Rechner zeigt den Beitrag als Anlage, schlichter Textlink zum ETF-Sparplan-Vergleich, kein Kasten. */}
-      <Text>
-        <p>
-          Wo du den Beitrag als Sparplan anlegst, siehst du unter <TL to="/vergleich/etf-sparplan">Depots mit ETF-Sparplan im Vergleich</TL>.
-        </p>
-      </Text>
     </section>
   );
 };

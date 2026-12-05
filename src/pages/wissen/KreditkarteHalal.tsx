@@ -297,7 +297,8 @@ const faq: BeitragFrage[] = [
 
 /* SEO106 (Umbau-Karte kreditkarte-halal): Suchwort vorn, ohne Dreierreihe; belegt im Text (zwei Meinungen, Debitkarte teilt das Urteil des Kontos, kein Darlehen). */
 const beschreibung =
-  "Kreditkarte halal oder haram? Gelehrte haben dazu zwei Meinungen. Warum die Debitkarte dagegen das Urteil deines Kontos teilt und ohne Darlehen auskommt.";
+  /* K-Korr4 (Prüfung 5, S10): höchstens zwei Sätze je Beschreibung (CLAUDE.md, Sprache Regel 1), Inhalt gleich. */
+  "Kreditkarte halal oder haram? Gelehrte haben dazu zwei Meinungen, während die Debitkarte einfach das Urteil deines Kontos teilt und ohne Darlehen auskommt.";
 
 /* SEO106 K-Titel (Vault data/seo/quellen/semrush-2026-12/beitragsplan/titel/titel.tsv, variante_3): Suchwort vorn, dazu „kreditkarte ohne zinsen“. */
 const TITEL = "Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte, was 2026 gilt";

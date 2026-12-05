@@ -117,14 +117,14 @@ const Sparzielrechner = () => (
                 Girokonto ohne Zinsen
               </Link>
               .{" "}
-              {/* SEO106 (Linkplan): Zubringer für den Girokonto- und den ETF-Sparplan-Vergleich. */}
-              Konten ohne Zins findest du unter{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Girokonto- und den ETF-Sparplan-Vergleich. K-Korr4 (Prüfung 5, S8): Grammatik („findest du unter Girokonten …“). */}
+              Konten ohne Zins stehen im{" "}
               <Link to="/vergleich/girokonto" className="text-primary hover:underline">
-                Girokonten ohne Zinsen im Vergleich
+                Halal Girokonto Vergleich
               </Link>
-              , Depots mit Sparplan unter{" "}
+              , Depots mit Sparplan im{" "}
               <Link to="/vergleich/etf-sparplan" className="text-primary hover:underline">
-                Sparpläne auf Halal ETFs im Vergleich
+                ETF Sparplan Vergleich
               </Link>
               .
             </p>

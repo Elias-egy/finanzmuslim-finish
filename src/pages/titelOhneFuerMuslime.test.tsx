@@ -36,6 +36,8 @@ import Auswanderungsrechner from "./Auswanderungsrechner";
 import Kreditkostenrechner from "./Kreditkostenrechner";
 import Budgetrechner from "./Budgetrechner";
 import Sparzielrechner from "./Sparzielrechner";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
 
 /*
  * SEO106 K-Titel (05.12.2026). Elias, SEO106-15 (Vault raw/2026-12-05-elias-seo106-15-*.md): „sowas wie für Muslime, das hast du jetzt überall
@@ -147,6 +149,69 @@ describe("Titel ohne festen Zusatz „für Muslime“ (SEO106 K-Titel, titel.tsv
       }
       const ohneMarke = title.replace(/ \| finanzmuslim$/, "").trim();
       if (!BEHAELT_FUER_MUSLIME.has(pfad)) expect(ohneMarke.endsWith("für Muslime"), title).toBe(false);
+    });
+  }
+});
+
+/*
+ * SEO106 K-Korr4 (Prüfung 5, S4): Elias' Wort galt nicht nur den Titles. Die neuen Linktexte der Nacht und zwei Metas trugen
+ * „für Muslime“ wieder als festen Zusatz. Geprüft sind die Linktexte im Fuß, die Ankertabelle und die Metas der acht Vergleiche;
+ * Ausnahme bleibt nur, was titel.tsv ausdrücklich behält (Krypto: „Halal“ darf nicht in Title und Meta).
+ */
+const VERGLEICHE_META: [string, () => JSX.Element][] = [
+  ["/vergleich/depot", VergleichDepot],
+  ["/vergleich/girokonto", VergleichGirokonto],
+  ["/vergleich/geschaeftskonto", VergleichGeschaeftskonto],
+  ["/vergleich/krypto", VergleichKrypto],
+  ["/vergleich/edelmetalle", VergleichEdelmetalle],
+  ["/vergleich/steuersoftware", VergleichSteuersoftware],
+  ["/vergleich/screening-apps", VergleichScreener],
+  ["/vergleich/etf-sparplan", VergleichEtfSparplan],
+];
+
+describe("Linktexte und Metas ohne festen Zusatz „für Muslime“ (SEO106 K-Korr4)", () => {
+  beforeAll(() => {
+    const leer = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+    vi.stubGlobal("ResizeObserver", leer);
+    vi.stubGlobal("IntersectionObserver", leer);
+    window.scrollTo = vi.fn();
+  });
+  afterEach(() => {
+    cleanup();
+    document.title = "";
+    document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
+  });
+
+  it("kein Linktext im Fuß trägt „für Muslime“", () => {
+    const { container } = render(
+      <MemoryRouter>
+        <SiteFooter />
+      </MemoryRouter>,
+    );
+    const texte = [...container.querySelectorAll("a")].map((a) => (a.textContent ?? "").replace(/\s+/g, " ").trim());
+    expect(texte.length).toBeGreaterThan(10);
+    for (const t of texte) expect(t, t).not.toMatch(/für Muslime/);
+  });
+
+  it("kein Ankertext in ankertexte.ts trägt „für Muslime“", () => {
+    for (const t of [...Object.values(ANKER_VERGLEICH), ...Object.values(ANKER_BEITRAG)]) expect(t, t).not.toMatch(/für Muslime/);
+  });
+
+  expect(VERGLEICHE_META.length).toBe(8);
+  for (const [pfad, Seite] of VERGLEICHE_META) {
+    it(`${pfad}: Meta ${BEHAELT_FUER_MUSLIME.has(pfad) ? "darf „für Muslime“ behalten (titel.tsv)" : "ohne „für Muslime“"}`, () => {
+      render(
+        <MemoryRouter initialEntries={[pfad]}>
+          <Seite />
+        </MemoryRouter>,
+      );
+      const meta = document.head.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
+      expect(meta.length, meta).toBeGreaterThan(0);
+      if (!BEHAELT_FUER_MUSLIME.has(pfad)) expect(meta, meta).not.toMatch(/für Muslime/);
     });
   }
 });

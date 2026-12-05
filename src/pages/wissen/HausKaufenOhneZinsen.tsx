@@ -22,8 +22,9 @@ const abschnitte: BeitragAbschnitt[] = [
     inhalt: (
       <>
         <p>
-          Haus kaufen ohne Zinsen: Wer das will, stößt zuerst auf den normalen Baukredit. Der ist für die
-          meisten Gelehrten nicht zulässig. Du zahlst mehr zurück, als du
+          {/* K-Korr4 (Prüfung 5, H5): belegt ist ein Gelehrter (Hourani Ep. 22, 00:14:20 und 00:14:43), kein Mehrheits-Zitat. */}
+          Haus kaufen ohne Zinsen: Wer das will, stößt zuerst auf den normalen Baukredit. Den hält Sheikh Ibrahim
+          Hourani für klar nicht zulässig. Du zahlst mehr zurück, als du
           bekommen hast, und der Aufschlag entsteht allein dadurch, dass Zeit vergeht. Genau das ist gemeint,
           wenn vom Zinsverbot die Rede ist.
         </p>
@@ -235,12 +236,13 @@ const abschnitte: BeitragAbschnitt[] = [
       <>
         <p>Hier wird es unangenehm ehrlich. Die Auswahl ist klein.</p>
         <p>
-          {/* SEO106 (Umbau-Karte haus): „einzige islamische Bank mit Vollbanklizenz“ belegt in belege/UEBERSICHT.md Punkt 5 (Hourani Ep. 13); Stand September 2025 belegt in belege/islamische-bank.md Nr. 45 (Ep. 22, 00:28:22). */}
-          Die <B>KT Bank</B> ist die einzige islamische Bank in Deutschland mit Vollbanklizenz. Nach eigener Angabe bietet sie
+          {/* SEO106 (Umbau-Karte haus): Vollbanklizenz belegt mit Hourani Ep. 13, 00:04:47 („die einzige Bank, die sich islamisch labelt mit einer
+              Vollbanklizenz“); Stand September 2025 mit Ep. 22, 00:28:22 und 00:34:22 (belege/islamische-bank.md Nr. 45, 46).
+              K-Korr4 (Prüfung 5, S7 und H5): Selbstaussage statt Tatsache wie auf den anderen Seiten; ein Gelehrter statt „Gelehrte“. */}
+          Die <B>KT Bank</B> ist die einzige Bank in Deutschland mit Vollbanklizenz, die sich islamisch nennt. Nach eigener Angabe bietet sie
           Finanzprodukte nach den Grundsätzen des Islamic Banking an und hat eine Immobilienfinanzierung im Programm. Daneben gibt es Vermittler
-          wie <B>INAIA</B>. Das war es im Wesentlichen. Gelehrte, die den deutschen Markt beobachten, sagen
-          offen, dass sie Stand September 2025 kein Angebot kennen, das sie geprüft und für unbedenklich befunden
-          haben.
+          wie <B>INAIA</B>. Das war es im Wesentlichen. Sheikh Ibrahim Hourani sagt offen, dass er Stand September 2025 keine
+          Halal-Alternative für eine Immobilienfinanzierung in Deutschland kennt.
         </p>
         <p>
           Was das praktisch heißt: Du kannst nicht zehn Angebote vergleichen wie bei einem normalen Baukredit.
@@ -338,10 +340,6 @@ const abschnitte: BeitragAbschnitt[] = [
             <L to="/sparzielrechner">Sparrechner</L>.
           </p>
         </Beispiel>
-        {/* SEO106 (Linkplan): Weg 2 legt die Differenz an, schlichter Textlink zum ETF-Sparplan-Vergleich. */}
-        <p>
-          Wo du die Differenz jeden Monat anlegst, siehst du im <L to="/vergleich/etf-sparplan">ETF Sparplan Vergleich für Muslime</L>.
-        </p>
         <p>
           Und noch ein Gedanke, der in vielen Familien fehlt: Wer zur Miete wohnt, ist nicht schlechter
           gestellt. Das deutsche Mietrecht schützt Mieter stark, ein Vermieter kommt nicht ohne Weiteres aus dem
@@ -456,6 +454,8 @@ const HausKaufenOhneZinsen = () => (
           { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "warum ein Ratenkauf vom Eigentümer Handel ist und kein Kredit." },
           { to: "/vorlagen/vertrags-ampel/voll-6kd2", name: "Der Halal Vertrags-Check", text: "ordnet zwölf Alltagsverträge ein, darunter Kredit, Bausparen und Leasing." },
           { to: "/blog/sind-versicherungen-haram", name: "Ist eine Versicherung haram?", text: "die Gebäudeversicherung ist beim Hauskauf die nächste Frage." },
+          // SEO106 (Linkplan): Weg 2 legt die Differenz an. K-Korr4 (Prüfung 5, S4 und S8): ohne „für Muslime“, als Eintrag in „Passt dazu“ statt Schablonensatz.
+          { to: "/vergleich/etf-sparplan", name: "Der ETF Sparplan Vergleich", text: "zeigt Depots mit kostenlosem Sparplan, falls du die Differenz jeden Monat anlegst." },
         ]}
       />
     </BeitragSeite>

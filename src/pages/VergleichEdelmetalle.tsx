@@ -502,7 +502,7 @@ const VergleichEdelmetalle = () => (
       { to: "/blog/nisab", name: "Nisab verstehen", text: "Welche der beiden Grenzen für dich gilt." },
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
       // SEO106 (Linkplan): Satz aus dem Beitragsregister (wissenBeitraege).
-      { to: "/blog/zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien und Gold", text: "Rechne aus, was dein Depot an Zakat kostet." },
+      { to: "/blog/zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien und ETFs", text: "Rechne aus, was dein Depot an Zakat kostet." },
     ]}
     schluss="Diese Seite ist keine Anlageberatung und keine Fatwa. Sie gibt bekannte Positionen wieder, bei Gold als Wertpapier und bei Sparplänen gibt es abweichende Auffassungen. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust. Steuerliche Angaben sind keine Steuerberatung."
   />

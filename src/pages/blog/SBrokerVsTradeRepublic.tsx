@@ -725,9 +725,9 @@ const SBrokerVsTradeRepublic = () => (
           <p>
             Alle drei führen die {smG.y} Gold- und Silberprodukte aus unserem Vergleich, du kaufst sie im selben Depot wie deinen ETF.
           </p>
-          {/* SEO106 (Linkplan): schlichter Textlink zum Gold-Vergleich, kein Kasten. */}
+          {/* SEO106 (Linkplan): schlichter Textlink zum Gold-Vergleich, kein Kasten. K-Korr4 (Prüfung 5, S8): ohne die Schablone „Welche … siehst du unter …“. */}
           <p>
-            Welche Depots Gold-ETCs führen, siehst du unter <Base44Link href="/vergleich/edelmetalle">Edelmetalle kaufen: Depots im Vergleich</Base44Link>.
+            Mehr Depots mit Gold-ETCs zeigt der Vergleich <Base44Link href="/vergleich/edelmetalle">Edelmetalle kaufen im Depot</Base44Link>.
           </p>
         </Fliesstext>
 

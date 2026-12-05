@@ -68,7 +68,8 @@ const TITEL = "Auto kaufen ohne Zinsen halal? Der komplette Guide 2026";
 const SEO_TITEL = "Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich";
 const META =
   /* SEO106 (Umbau-Karte auto): ohne Dreierreihe, „auto finanzieren ohne zinsen“ sinngemäß. */
-  "Auto kaufen ohne Zinsen halal? Bankkredit und 0 % über die Bank fallen weg. Wie du dein Auto trotzdem ohne Zinsen finanzierst, mit Rechner und Leasing-Video.";
+  /* K-Korr4 (Prüfung 5, S10): höchstens zwei Sätze je Beschreibung (CLAUDE.md, Sprache Regel 1), Inhalt gleich. */
+  "Auto kaufen ohne Zinsen halal? Bankkredit und 0 % über die Bank fallen weg, doch dein Auto finanzierst du trotzdem ohne Zinsen, mit Rechner und Leasing-Video.";
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
 const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 const LESEZEIT = 14;

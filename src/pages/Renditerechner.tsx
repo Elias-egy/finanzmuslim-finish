@@ -73,10 +73,11 @@ const Renditerechner = () => (
               investiert und erwirtschaften selbst wieder Erträge. Deshalb wirken kleine Beträge über
               lange Zeiträume deutlich stärker als große Beträge über kurze Zeiträume. Der Rechner
               macht diesen Effekt sichtbar.{" "}
-              {/* SEO106 (Linkplan): Zubringer für den ETF-Sparplan-Vergleich, der Rechner rechnet einen Betrag im Monat. */}
-              Wo du jeden Monat automatisch in Halal-ETFs anlegst, siehst du unter{" "}
+              {/* SEO106 (Linkplan): Zubringer für den ETF-Sparplan-Vergleich, der Rechner rechnet einen Betrag im Monat.
+                  K-Korr4 (Prüfung 5, M1 und S8): Elias' freigegebener Wortlaut (SEO28) statt „Wo du … anlegst, siehst du unter …“. */}
+              Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im Vergleich der{" "}
               <Link to="/vergleich/etf-sparplan" className="text-primary hover:underline">
-                Halal-ETF-Sparpläne im Vergleich
+                Halal-ETF-Sparpläne
               </Link>
               .
             </p>

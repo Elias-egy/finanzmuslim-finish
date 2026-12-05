@@ -11,6 +11,7 @@ Für Ziele, die weiter weg sind, kann ein Depot mit geprüften Anlagen mehr brin
 Renditerechner 2026: was dein Geld ohne Zinsen bringt
 Renditerechner ohne Zinsen: Rechne kostenlos aus, wie dein Vermögen mit geprüften Aktien-ETFs und Sachwerten wachsen kann.
 Startbetrag und Sparrate eintragen.
+Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im Vergleich der Halal-ETF-Sparpläne .
 Ein Beispiel
 Der Rechner startet mit 1.000 € Startbetrag, 200 € im Monat, 10 Jahren und 6 Prozent Rendite im Jahr.
 Eingezahlt hast du dann 25.000 €.
@@ -18,3 +19,4 @@ Der Rechner zeigt am Ende 34.286 €, also 9.286 € mehr, als du selbst eingeza
 Mit 0 Prozent blieben es 25.000 €.
 Stell auf 20 Jahre, und aus 49.000 € Eingezahltem werden 93.895 €.
 Die 6 Prozent sind eine Annahme zum Vergleichen, keine Zusage.
+Zakat Rechner

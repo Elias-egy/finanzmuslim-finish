@@ -103,8 +103,8 @@ const Inflationsrechner = () => (
                 Halal-Datenbank
               </Link>
               , jeweils mit Kosten und der Stelle, die sie geprüft hat.{" "}
-              {/* SEO106 (Linkplan): Zubringer für den Gold-Vergleich, ohne Halal-Aussage. */}
-              Wo du Gold im Depot kaufst, steht unter{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Gold-Vergleich, ohne Halal-Aussage. K-Korr4 (Prüfung 5, S8): ohne die Schablone „Wo du …“. */}
+              Gold geht auch als Wertpapier im Depot:{" "}
               <Link to="/vergleich/edelmetalle" className="text-primary hover:underline">
                 Depots für Gold im Vergleich
               </Link>

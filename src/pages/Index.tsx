@@ -65,7 +65,8 @@ const calculators = [
   { title: "Zakat Rechner", to: "/zakat-rechner", icon: Calculator },
   { title: "Renditerechner", to: "/renditerechner", icon: TrendingUp },
   { title: "Auswanderungs\u00ADrechner", to: "/auswanderungsrechner", icon: Globe },
-  { title: "Dividenden reinigen", to: "/bereinigungsrechner", icon: Sparkles },
+  // K-Korr4 (Prüfung 5, S9): ein Name je Seite, wie Menü, H1 und /rechner; „Dividenden reinigen“ ist der Beitrag /blog/ertraege-reinigen.
+  { title: "Bereinigungsrechner", to: "/bereinigungsrechner", icon: Sparkles },
   { title: "Budgetrechner", to: "/budgetrechner", icon: PiggyBank },
   { title: "Kreditkosten\u00ADrechner", to: "/kreditkostenrechner", icon: Percent },
   { title: "Sparzielrechner", to: "/sparzielrechner", icon: Target },
@@ -327,7 +328,7 @@ const Index = () => {
             to="/vergleiche"
             className="max-md:order-5 flex min-h-[48px] items-center justify-center gap-1 text-[16px] font-bold text-primary md:hidden"
           >
-            Alle Vergleiche für Muslime
+            Alle Vergleiche im Überblick
             <ArrowRight className="h-5 w-5" aria-hidden />
           </Link>
         </div>

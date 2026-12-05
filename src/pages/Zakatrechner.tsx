@@ -47,9 +47,10 @@ const zakatFaq = [
     a: "Der Stichtag ist der Tag, an dem dein Vermögen ein volles Mondjahr über dem Nisab lag. Viele wählen einen festen Tag im Ramadan, um ihn nicht zu vergessen. Wichtig ist, dass du den einmal gewählten Tag beibehältst.",
   },
   {
-    // SEO106: wortgleich aus /blog/nisab (src/pages/wissen/Nisab.tsx, Frage „An wen darf ich die Zakat geben?“).
+    // SEO106: aus /blog/nisab (src/pages/wissen/Nisab.tsx, Frage „An wen darf ich die Zakat geben?“). K-Korr4 (Prüfung 5, M2): nur der belegte
+    // Teil (Hourani Ep. 06, 00:08:30 und 00:08:33 „nicht gezahlt, islamisch gesehen“); „müsste noch einmal gegeben werden“ hat keine Fundstelle.
     q: "An wen darf ich die Zakat geben?",
-    a: "Der sichere Weg sind Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht bezahlt und müsste noch einmal gegeben werden.",
+    a: "Der sichere Weg sind Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht bezahlt.",
   },
 ];
 
@@ -66,7 +67,7 @@ const NisabWerte = () => (
   <div id="nisab-werte" className="card-surface scroll-mt-24 p-5 md:p-6">
     <h2 className="text-[19px] font-bold text-foreground">Aktuelle Nisab-Werte</h2>
     <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
-      Der Nisab ist die Grenze, ab der Zakat fällig wird. Er ist in Gewicht festgelegt, nicht in Euro.
+      Der Nisab ist die Grenze, ab der Zakat fällig wird. Er ist in Gewicht festgelegt.
     </p>
     <ul className="mt-3 space-y-1 text-[15px] leading-[24px] text-foreground">
       <li>
@@ -81,7 +82,8 @@ const NisabWerte = () => (
       Tag.
     </p>
     <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
-      Verglichen wird die Grenze mit deinem zakatpflichtigen Vermögen, nicht mit deinem Konto allein. Hast du den Nisab
+      {/* K-Korr4 (Prüfung 5, H7): ohne das Muster „X, nicht Y“ (stimme.md Z. 28). */}
+      Verglichen wird die Grenze mit deinem zakatpflichtigen Vermögen. Hast du den Nisab
       erreicht und bleibt dein zakatpflichtiges Vermögen ein volles Mondjahr darüber, zahlst du 2,5 Prozent davon als
       Zakat. Liegst du
       darunter, zahlst du keine Zakat.
@@ -139,9 +141,10 @@ const UnterDemRechner = () => (
         Zu getragenem Schmuck gibt es unterschiedliche Auffassungen. Die hanafitische Schule zählt
         ihn mit, andere Schulen nehmen ihn aus.
       </p>
-      {/* SEO106 (Linkplan): Zubringer für den Gold-Beitrag und den Gold-Vergleich. */}
+      {/* SEO106 (Linkplan): Zubringer für den Gold-Beitrag und den Gold-Vergleich. K-Korr4 (Prüfung 5, S2): Linktext wie der Title
+          der Zielseite („Halal Gold kaufen“), ohne die Schablone „wo du es im Depot kaufst“. */}
       <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
-        Mehr zu Gold steht in <TextLink to="/blog/halal-gold-kaufen">Ist Gold haram?</TextLink>, wo du es im Depot kaufst, unter{" "}
+        Mehr zu Gold steht in <TextLink to="/blog/halal-gold-kaufen">Halal Gold kaufen</TextLink>, die Depots dafür unter{" "}
         <TextLink to="/vergleich/edelmetalle">Edelmetalle kaufen: Depots im Vergleich</TextLink>.
       </p>
     </div>

@@ -335,7 +335,8 @@ const listen: DokGruppe = {
 const rechnerKarten: DokKarte[] = (
   [
     ["zakat", "Zakat Rechner", "/zakat-rechner", "Zakat auf Bargeld, Aktien, ETFs, Sukuk, Gold und Krypto ausrechnen."],
-    ["bereinigung", "Dividenden reinigen", "/bereinigungsrechner", "Rechne aus, welchen Anteil deiner Erträge du weitergibst."],
+    // K-Korr4 (Prüfung 5, S9): ein Name je Seite, wie Menü, H1 und /rechner.
+    ["bereinigung", "Bereinigungsrechner", "/bereinigungsrechner", "Rechne aus, welchen Anteil deiner Erträge du weitergibst."],
     ["rendite", "Renditerechner", "/renditerechner", "So wächst dein Vermögen mit Aktien, Sukuk, Gold und Silber."],
     ["auswandern", "Auswanderungsrechner", "/auswanderungsrechner", "Sieh, wie weit dein Netto in der Türkei, in Dubai oder in Saudi-Arabien reicht."],
     ["budget", "Budgetrechner", "/budgetrechner", "Sieh, wohin dein Netto geht und was übrig bleibt."],

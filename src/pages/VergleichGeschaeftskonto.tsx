@@ -38,7 +38,8 @@ const OFFEN = geschaeftskontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "
  * es schreibt, nicht die offenen) und dem Nutzen, 150 bis 160 Zeichen. Alle Zahlen kommen aus den Daten.
  */
 const SEO_TITEL = "Geschäftskonto Vergleich 2026: bestes kostenloses Konto";
-const SEO_TEXT = `Geschäftskonto Vergleich 2026 für Muslime: ${ANBIETER} Anbieter, ${ANZAHL} Tarife, ${OHNE_ZINSEN} ohne Zinsen nutzbar. Kostenlose Konten für Selbstständige, Freiberufler und GmbH.`;
+/* K-Korr4 (Prüfung 5, S4): ohne angehängtes „für Muslime“ (Elias SEO106-15); Länge mit „Finde“ und „Gründer“ wieder 150 bis 160. */
+const SEO_TEXT = `Geschäftskonto Vergleich 2026: ${ANBIETER} Anbieter, ${ANZAHL} Tarife, ${OHNE_ZINSEN} ohne Zinsen nutzbar. Finde kostenlose Konten für Selbstständige, Freiberufler, Gründer und GmbH.`;
 
 /** Die Nummer 1 gibt es als Kasten nur mit Partnerlink. Ohne Link bleibt die Liste gerankt, der Kasten fehlt. */
 const SIEGER_HAT_LINK = Boolean(siegerDerSeite(geschaeftskontoAnzeige, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.link);

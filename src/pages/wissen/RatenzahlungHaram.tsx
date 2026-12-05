@@ -256,7 +256,8 @@ const faq: BeitragFrage[] = [
 
 /* SEO106 (Umbau-Karte ratenzahlung-haram): Suchwort vorn; Title und H1 bleiben (titel-bau.md „so gelassen“, beste Klickrate auf Seite 1). */
 const beschreibung =
-  "Ratenzahlung haram? Nicht automatisch. Es zählt, ob der Händler dir eine Ware verkauft oder eine Bank Geld leiht. So prüfst du Klarna und PayPal an der Kasse.";
+  /* K-Korr4 (Prüfung 5, S10): höchstens zwei Sätze je Beschreibung (CLAUDE.md, Sprache Regel 1), Inhalt gleich. */
+  "Ratenzahlung haram? Nicht automatisch, es zählt, ob der Händler dir eine Ware verkauft oder eine Bank Geld leiht: So prüfst du Klarna und PayPal an der Kasse.";
 
 const RatenzahlungHaram = () => (
   <>

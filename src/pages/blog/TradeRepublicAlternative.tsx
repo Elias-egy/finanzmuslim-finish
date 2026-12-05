@@ -541,7 +541,7 @@ const TradeRepublicAlternative = () => {
             </p>
             {/* SEO106 (Linkplan): ChatGPT zitiert bei dieser Frage den ETF-Sparplan-Vergleich; schlichter Textlink, kein Kasten. */}
             <p>
-              Die Sparpläne der anderen Depots siehst du unter <TL to="/vergleich/etf-sparplan">Sparpläne auf Halal ETFs im Vergleich</TL>.
+              Wie die anderen Depots beim Sparplan abschneiden, zeigt der <TL to="/vergleich/etf-sparplan">Vergleich der Sparpläne auf Halal ETFs</TL>.
             </p>
           </Fliesstext>
           {FOTO_TR && <Base44Foto foto={FOTO_TR} className="mt-6" />}

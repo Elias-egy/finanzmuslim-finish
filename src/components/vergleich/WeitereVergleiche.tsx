@@ -50,7 +50,7 @@ export const WeitereVergleiche = ({ pfad, land, className = "" }: { pfad: string
         to={landPfad("/vergleiche", land)}
         className="mt-5 inline-flex min-h-[48px] items-center gap-2 rounded-full border border-border bg-background px-6 text-[16px] font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
       >
-        Alle Vergleiche für Muslime
+        Alle Vergleiche
         <ArrowRight className="h-5 w-5" aria-hidden />
       </Link>
     </nav>

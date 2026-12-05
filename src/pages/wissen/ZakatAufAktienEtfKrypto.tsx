@@ -60,11 +60,6 @@ const abschnitte: BeitragAbschnitt[] = [
             ["Handelsware, also alles zum Weiterverkauf", "Geliehenes Geld, das du zurückgeben musst"],
           ]}
         />
-        {/* SEO106 (Linkplan): Gold zählt mit, schlichter Textlink zum Gold-Vergleich, kein Kasten. */}
-        <p>
-          Wo du Gold als Wertpapier im Depot kaufst, steht unter{" "}
-          <L to="/vergleich/edelmetalle">Depots für Gold im Vergleich</L>.
-        </p>
       </>
     ),
   },
@@ -408,7 +403,7 @@ const ZakatAufAktienEtfKrypto = () => (
         beschreibung,
         path: "/blog/zakat-auf-aktien-etf-krypto",
         datePublished: "5. September 2026",
-        dateModified: "5. September 2026",
+        dateModified: "5. Dezember 2026",
         faq,
       })}
     />
@@ -426,7 +421,7 @@ const ZakatAufAktienEtfKrypto = () => (
       abschnitte={abschnitte}
       faq={faq}
       datePublished="5. September 2026"
-      dateModified="5. September 2026"
+      dateModified="5. Dezember 2026"
       boxMitteNach={3}
       rechtshinweis="Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Steuer- oder Anlageberatung. Zur Wahl des Nisab-Maßstabs, zur Bemessung von Wertpapieren, zur Behandlung von Schmuck und zur Verteilung an die Empfänger bestehen unter Gelehrten unterschiedliche Auffassungen. Der Wert von einem Viertel für langfristig gehaltene Anteile ist eine Näherung, kein feststehender Wert. Die Zahlen in den Beispielen sind erfunden."
       boxOben={{
@@ -451,6 +446,8 @@ const ZakatAufAktienEtfKrypto = () => (
           { to: "/blog/ertraege-reinigen", name: "Aktienbereinigung", text: "erklärt den zweiten Termin im Jahr, der nicht dasselbe ist." },
           { to: "/blog/sind-aktien-haram", name: "Aktien richtig prüfen", text: "zeigt, ob die Anteile überhaupt in Ordnung sind." },
           { to: "/blog/ist-bitcoin-halal", name: "Krypto", text: "ordnet ein, welche Coins in Frage kommen." },
+          // SEO106 (Linkplan): Gold zählt mit, Zubringer für den Gold-Vergleich. K-Korr4 (Prüfung 5, S8): Eintrag in „Passt dazu“ statt Schablonensatz.
+          { to: "/vergleich/edelmetalle", name: "Depots für Gold im Vergleich", text: "zeigt die Depots, die Gold als Wertpapier führen." },
         ]}
       />
     </BeitragSeite>

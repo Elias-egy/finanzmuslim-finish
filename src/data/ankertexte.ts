@@ -8,13 +8,15 @@
  * Edelmetalle bleiben als Abwandlung (seit SEO106 K-Titel heißt die Seite „Edelmetalle kaufen 2026: Gold und Silber im Depot-Vergleich“, Vault
  * beitragsplan/titel/titel.tsv; vorher „Halal Gold kaufen im Depot Vergleich 2026“); die wortgleichen Texte stehen im
  * Fuß, im Menü und am Ende der Vergleiche.
+ * SEO106 K-Korr4 (Prüfung 5, S4): ohne den angehängten Zusatz „für Muslime“ (Elias SEO106-15: „für Muslime, das hast du jetzt überall als
+ * festgesetzt“), wortgleich zum Fuß. Test titelOhneFuerMuslime prüft das.
  */
 export const ANKER_VERGLEICH = {
   "/vergleich/depot": "Die besten Halal-Depots im Vergleich",
   "/vergleich/girokonto": "Halal Girokonto Vergleich",
   "/vergleich/edelmetalle": "Edelmetalle kaufen: Depots im Vergleich",
-  "/vergleich/geschaeftskonto": "Geschäftskonto Vergleich für Muslime",
-  "/vergleich/etf-sparplan": "ETF Sparplan Vergleich für Muslime",
+  "/vergleich/geschaeftskonto": "Geschäftskonto Vergleich",
+  "/vergleich/etf-sparplan": "ETF Sparplan Vergleich",
 } as const;
 
 /**

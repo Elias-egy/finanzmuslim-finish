@@ -428,9 +428,10 @@ const HalalInvestieren = () => (
             Mit einem Sparplan kauft dein Depot jeden Monat für einen festen Betrag. Ein Beispiel: {SPARRATE_BEISPIEL}&nbsp;€ im Monat sind nach einem Jahr {euro(jahresSumme)}. Bei
             einem ETF mit {pz(beispielKosten)} kostet das {kostenBeispielJahr} im Jahr.
           </p>
-          {/* SEO106 (Linkplan): Schritt 4 heißt Sparplan, schlichter Textlink zum ETF-Sparplan-Vergleich. */}
+          {/* SEO106 (Linkplan): Schritt 4 heißt Sparplan, schlichter Textlink zum ETF-Sparplan-Vergleich.
+              K-Korr4 (Prüfung 5, M1): Elias' freigegebener Wortlaut statt „Welches Depot … siehst du im …“ (Nie: CTA „Welches Depot hat deine Halal ETFs ohne Zinsen?“, SEO28). */}
           <p>
-            Welches Depot dir einen Sparplan auf Halal ETFs anbietet, siehst du im <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
+            Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
           </p>
         </Fliesstext>
       </section>

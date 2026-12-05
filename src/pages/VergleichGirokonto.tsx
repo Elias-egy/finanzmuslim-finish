@@ -26,7 +26,8 @@ const AKTUALISIERT = UPDATE_TAG;
  * aus derselben Quelle wie die Kennzahl im Kopf und der Text.
  */
 const SEO_TITEL = "Halal Girokonto Vergleich 2026: die besten Banken";
-const SEO_TEXT = `Halal Girokonto Vergleich 2026 für Muslime: ${girokontoAnzeige.length} Konten geprüft, ${giroOhneZinsen} ohne Zinsen nutzbar, ${giroOhneDispo} ohne Dispo ab Start. Finde dein Konto und sieh die Kosten in Euro.`;
+/* K-Korr4 (Prüfung 5, S4): „Halal“ und „für Muslime“ standen doppelt; der angehängte Zusatz ist raus (Elias SEO106-15). */
+const SEO_TEXT = `Halal Girokonto Vergleich 2026: ${girokontoAnzeige.length} Konten geprüft, ${giroOhneZinsen} ohne Zinsen nutzbar, ${giroOhneDispo} ohne Dispo ab Start. Finde dein Konto für den Alltag und sieh die Kosten in Euro.`;
 
 /** „Besonders“ je Konto: nur, was Finanzfluss unter „Besondere Eigenschaften“ nennt (`girokontoBesondersDaten.ts`). */
 const BESONDERS: Record<string, string[]> = Object.fromEntries(
@@ -117,7 +118,7 @@ const VergleichGirokonto = () => (
       // SEO106 (Linkplan): Zubringer für schwache Beiträge, Sätze aus dem Beitragsregister (wissenBeitraege).
       { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "Prüf an der Kasse, wann Raten zur Zinsfalle werden." },
       { to: "/blog/halal-kredit", name: "Halal Kredit", text: "Sieh, was statt Kredit erlaubt ist, und rechne, was Sparen bringt." },
-      { to: "/blog/bestes-bankkonto-fuer-muslime", name: "Muslimische Bank: die besten Konten", text: "Sieh sieben Bankkonten, die du ohne Zinsen und ohne Dispo nutzt." },
+      { to: "/blog/bestes-bankkonto-fuer-muslime", name: "Bankkonten für Muslime im Überblick", text: "Sieh sieben Bankkonten, die du ohne Zinsen und ohne Dispo nutzt." },
     ]}
     giro={{ besonders: BESONDERS }}
     kategorie="girokonto"

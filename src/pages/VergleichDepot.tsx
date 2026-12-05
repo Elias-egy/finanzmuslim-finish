@@ -26,7 +26,8 @@ const STAND = juengsterStand(depotAnzeige, "23.11.2026");
  */
 const SEO_TITEL = "Halal Depot Vergleich 2026: die besten Broker";
 const H1 = "Halal Depot Vergleich 2026";
-const SEO_TEXT = `Halal Depot Vergleich 2026 für Muslime: ${depotAnzeige.length} Depots geprüft, ${depotOhneZinsen} ohne Zinsen nutzbar. Finde dein Depot für Halal-ETFs und sieh vorher, was es dich in Euro kostet.`;
+/* K-Korr4 (Prüfung 5, S4): „Halal“ und „für Muslime“ standen doppelt; der angehängte Zusatz ist raus (Elias SEO106-15). */
+const SEO_TEXT = `Halal Depot Vergleich 2026: ${depotAnzeige.length} Depots geprüft, ${depotOhneZinsen} ohne Zinsen nutzbar. Finde dein Depot für Halal-ETFs und Sukuk und sieh vorher, was es dich in Euro kostet.`;
 
 const ReihenfolgeSatz = () => (
   <>

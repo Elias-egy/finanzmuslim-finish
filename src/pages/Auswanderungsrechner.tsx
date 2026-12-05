@@ -168,14 +168,14 @@ const Auswanderungsrechner = () => (
                 Zakat auf Aktien, ETFs und Krypto
               </Link>
               .{" "}
-              {/* SEO106 (Linkplan): Zubringer für den Depot- und den Girokonto-Vergleich. */}
-              Depots dafür findest du unter{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Depot- und den Girokonto-Vergleich. K-Korr4 (Prüfung 5, S8): Grammatik („findest du unter Die besten …“). */}
+              Depots dafür zeigt der{" "}
               <Link to="/vergleich/depot" className="text-primary hover:underline">
-                Die besten Halal-Depots im Vergleich
+                Halal Depot Vergleich
               </Link>
-              , Konten unter{" "}
+              , Konten der Vergleich{" "}
               <Link to="/vergleich/girokonto" className="text-primary hover:underline">
-                Girokonten ohne Zinsen im Vergleich
+                Girokonten ohne Zinsen
               </Link>
               .
             </p>

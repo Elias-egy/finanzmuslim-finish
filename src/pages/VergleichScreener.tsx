@@ -164,7 +164,8 @@ const VergleichScreener = () => (
     titel="Halal Aktien prüfen 2026: die Apps im Vergleich"
     untertitel={`${zahlwort(screenerAnzeige.length, true)} Werkzeuge, die dir sagen, ob eine Aktie halal ist, und worin sie sich unterscheiden`}
     seoTitel="Halal Aktien prüfen 2026: Screening-Apps im Vergleich"
-    seoText="Halal Aktien prüfen: Musaffa, Zoya, Islamicly und Finispia im Vergleich. Ist deine Aktie halal? Sieh Maßstab, Prüfgremium, deutsche Aktien und Preis je App."
+    /* K-Korr4 (Prüfung 5, S10): höchstens zwei Sätze je Beschreibung (CLAUDE.md, Sprache Regel 1), Inhalt gleich. */
+    seoText="Halal Aktien prüfen: Musaffa, Zoya, Islamicly und Finispia im Vergleich, mit Maßstab, Prüfgremium, deutschen Aktien und Preis je App. So prüfst du deine Aktie."
     einheit="Apps"
     reihenfolge={<Reihenfolge />}
     einleitung={

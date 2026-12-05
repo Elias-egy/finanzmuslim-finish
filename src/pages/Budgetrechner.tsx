@@ -106,10 +106,10 @@ const Budgetrechner = () => (
               </Link>{" "}
               rechnet aus, wann du damit am Ziel bist. Was du zur Seite legst, bevor du ausgibst,
               gibst du nicht mehr aus.{" "}
-              {/* SEO106 (Linkplan): Zubringer für den Girokonto-Vergleich. */}
-              Konten ohne Zins und ohne Dispo findest du unter{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Girokonto-Vergleich. K-Korr4 (Prüfung 5, S4): ohne angehängtes „für Muslime“. */}
+              Konten ohne Zins und ohne Dispo zeigt der{" "}
               <Link to="/vergleich/girokonto" className="text-primary hover:underline">
-                Girokonten für Muslime im Vergleich
+                Halal Girokonto Vergleich
               </Link>
               .
             </p>

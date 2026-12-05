@@ -52,7 +52,8 @@ const TITEL = "Ist Leasing haram? Wann Leasing halal ist: 5 Punkte";
 const SEO_TITEL = "Ist Leasing haram? Wann es halal ist: 5 Punkte";
 const META =
   /* SEO106 (Umbau-Karte ist-leasing-haram): nur der letzte Satz neu (Dreierreihe weg), die ersten zwei bleiben wegen der Klickrate. */
-  "Ist Leasing haram? Fast immer ja, wegen einer Klausel im Vertrag. Auch Leasing ohne Zinsen ist nicht automatisch halal. Mit 5 Punkten prüfst du deinen Vertrag.";
+  /* K-Korr4 (Prüfung 5, S10): höchstens zwei Sätze je Beschreibung (CLAUDE.md, Sprache Regel 1), Inhalt gleich. */
+  "Ist Leasing haram? Fast immer ja, wegen einer Klausel, und auch Leasing ohne Zinsen ist nicht automatisch halal: Mit 5 Punkten prüfst du deinen Vertrag.";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 const LESEZEIT = 8;
@@ -260,6 +261,8 @@ const PASST_DAZU: { to: string; name: string; text: string }[] = [
   { to: "/blog/sind-versicherungen-haram", name: "Sind Versicherungen haram?", text: "Warum die Vollkasko nie ein Notfall ist." },
   // SEO106 (Linkplan): Zubringer für Halal Kredit, Satz aus dem Beitragsregister (wissenBeitraege).
   { to: "/blog/halal-kredit", name: "Halal Kredit", text: "Was statt Kredit erlaubt ist, und was Sparen bringt." },
+  // SEO106 (Linkplan): Zubringer für den ETF-Sparplan-Vergleich. K-Korr4 (Prüfung 5, S8): der Satz „Wo du … siehst du unter …“ las sich wie Vorlage; der Link steht jetzt in „Passt dazu“.
+  { to: "/vergleich/etf-sparplan", name: "Halal-ETF-Sparpläne im Vergleich", text: "Die Rate jeden Monat als Sparplan anlegen, mit den Kosten je Depot." },
 ];
 
 const VIDEO = VIDEO_LEASING;
@@ -479,12 +482,6 @@ const Rechner = () => {
           Monatskurse bis {kursStand}, ohne Depotkosten.
         </p>
       </div>
-      {/* SEO106 (Linkplan): der Rechner zeigt die Rate als Anlage, schlichter Textlink zum ETF-Sparplan-Vergleich, kein Kasten. */}
-      <Text>
-        <p>
-          Wo du die Rate als Sparplan anlegst, siehst du unter <TL to="/vergleich/etf-sparplan">Halal-ETF-Sparpläne im Vergleich</TL>.
-        </p>
-      </Text>
     </section>
   );
 };

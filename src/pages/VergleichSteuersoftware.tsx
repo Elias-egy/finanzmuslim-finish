@@ -37,7 +37,8 @@ const NUR_WINDOWS = steuerAnzeige.filter((a) => a.werte.plattform === "nur Windo
  */
 const SEO_TITEL = "Steuersoftware Vergleich 2026: die besten Steuerprogramme";
 const H1 = "Steuersoftware Vergleich 2026";
-const SEO_TEXT = `Steuersoftware Vergleich 2026: ${zahlwort(ANZAHL, true)} Steuerprogramme von ELSTER bis WISO. Finde das passende für deine Kapitalerträge und sieh den Preis. ${zahlwort(KOSTENLOS, true)} kosten nichts.`;
+/* K-Korr4 (Prüfung 5, S10): höchstens zwei Sätze je Beschreibung (CLAUDE.md, Sprache Regel 1), Inhalt gleich. */
+const SEO_TEXT = `Steuersoftware Vergleich 2026: ${zahlwort(ANZAHL, true)} Steuerprogramme von ELSTER bis WISO, ${zahlwort(KOSTENLOS)} davon kostenlos. Finde das passende für deine Kapitalerträge und sieh den Preis.`;
 
 const Reihenfolge = () => (
   <section className="mt-4 rounded-lg border border-border px-4 py-3 lg:mt-10 lg:px-6 lg:py-5">

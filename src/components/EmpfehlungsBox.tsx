@@ -131,7 +131,7 @@ const EmpfehlungsBox = ({
       <Link to={linkZiel ?? vergleichsSeite ?? "/vergleiche"} className="group mt-6 inline-block rounded-full">
         <span className="flex min-h-[48px] items-center gap-2 rounded-full bg-primary px-6 text-[16px] font-semibold text-white transition-colors group-hover:bg-[#1f6bff]">
           {/* SEO106 (Linkplan): Ersatztexte nennen das Ziel, keine nichtssagenden Texte wie „Zu den Vergleichen“ oder „Ansehen“. */}
-          {knopf ?? ANKER_VERGLEICH[(linkZiel ?? vergleichsSeite) as keyof typeof ANKER_VERGLEICH] ?? (vergleichsSeite ? `${kategorie} im Vergleich` : istVergleich ? "Alle Vergleiche für Muslime" : `${kategorie} ansehen`)}
+          {knopf ?? ANKER_VERGLEICH[(linkZiel ?? vergleichsSeite) as keyof typeof ANKER_VERGLEICH] ?? (vergleichsSeite ? `${kategorie} im Vergleich` : istVergleich ? "Alle Vergleiche" : `${kategorie} ansehen`)}
           <ArrowRight className="h-4 w-4" aria-hidden />
         </span>
       </Link>

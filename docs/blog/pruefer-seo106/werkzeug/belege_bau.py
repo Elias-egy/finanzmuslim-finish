@@ -57,7 +57,7 @@ FATWA99 = (P + "immobilienfinanzierung.md, ilmCast Ep. 22 01:08:29 „Also, dies
            "Einordnung 01:10:37 „Als zweites, das war 1999, okay, das heißt, die Fatwa ist schon 25 Jahre alt“, " + D)
 KT_LIZENZ = (E13 + ", Ep. 13 00:04:47 bis 00:04:57 „Und ist tatsächlich auch die einzige Bank,“ „die sich islamisch labelt mit einer Vollbanklizenz.“; Name „islamische Bank“ nur "
              "für die KT Bank nach Elias' Vorgabe (" + BLG + "islamische-bank.md, Vorgabe Z. 5), " + D)
-ISLAM_BANK = (BLG + "islamische-bank.md, Nr. 45 Hourani Ep. 22 00:28:22 „Und ich weiß, es gibt eine Bank, die sich islamisch nennt,“ „aber trotzdessen ist auch die "
+ISLAM_BANK = (BLG + "islamische-bank.md, Nr. 45 Hourani Ep. 22 00:29:14 „Und ich weiß, es gibt eine Bank, die sich islamisch nennt,“ „aber trotzdessen ist auch die "
               "Immobilienfinanzierung von der Bank“ „keine Halal-Alternative.“, " + D)
 HALAL_FIN = (P + "riba.md, ilmCast Ep. 21 00:44:05 „Der Autohändler kann behaupten, ich biete eine Halalfinanzierung an“; " + BLG + "islamische-bank.md Nr. 12 (Ep. 21 00:43:52 "
              "„Der Name Halal ist nicht geschützt in Deutschland.“), " + D)

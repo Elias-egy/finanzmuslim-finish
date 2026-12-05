@@ -208,7 +208,7 @@ const abschnitte: BeitragAbschnitt[] = [
         </ul>
         {/* SEO106 (Linkplan): der Satz nennt das Gewerbe, Zubringer für den Geschäftskonto-Vergleich. */}
         <p>
-          Brauchst du ein Konto für dein Gewerbe, schau unter <L to="/vergleich/geschaeftskonto">Geschäftskonten für Muslime im Vergleich</L>.
+          Brauchst du ein Konto für dein Gewerbe, schau unter <L to="/vergleich/geschaeftskonto">Geschäftskonten im Vergleich</L>.
         </p>
         <Merksatz>
           Beide Seiten sind sich in einem Punkt einig: Was du selbst unterschreibst, verantwortest du. Da hört
@@ -258,10 +258,11 @@ const abschnitte: BeitragAbschnitt[] = [
         <p>
           Wir empfehlen sie nicht, weil wir sie nicht selbst getestet haben.
         </p>
-        {/* SEO106 (Linkplan): Zubringer für den Beitrag mit dem Wort „muslimische Bank“. */}
+        {/* SEO106 (Linkplan): Zubringer für den Beitrag mit dem Wort „muslimische Bank“. K-Korr4 (Prüfung 5, S3): bestehender Anker,
+            bis Elias den Umzug auf /blog/muslimische-bank entscheidet (Titel und Link nie mit abweichendem Namen). */}
         <p>
-          Was die KT Bank kostet und welche Konten du stattdessen ohne Zinsen nutzt, findest du unter{" "}
-          <L to="/blog/bestes-bankkonto-fuer-muslime">Muslimische Bank: die besten Konten</L>.
+          Was die KT Bank kostet und welche Konten du stattdessen ohne Zinsen nutzt, findest du im Beitrag{" "}
+          <L to="/blog/bestes-bankkonto-fuer-muslime">Bankkonten für Muslime im Überblick</L>.
         </p>
       </>
     ),
@@ -326,7 +327,7 @@ const faq: BeitragFrage[] = [
   {
     frage: "Gibt es ein islamisches Girokonto in Deutschland?",
     antwort:
-      "Die KT Bank AG in Frankfurt nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet. Wir haben sie nicht geprüft und empfehlen sie nicht. Die BaFin hat am 18.11.2026 gemeldet, dass sie Maßnahmen bei der Geldwäscheprävention angeordnet und zwei Bußgelder gegen die Bank festgesetzt hat.",
+      "Die KT Bank AG in Frankfurt nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet. Wir haben sie nicht selbst getestet und empfehlen sie nicht. Die BaFin hat am 18.11.2026 gemeldet, dass sie Maßnahmen bei der Geldwäscheprävention angeordnet und zwei Bußgelder gegen die Bank festgesetzt hat.",
   },
   {
     frage: "Ist eine Kreditkarte erlaubt?",
@@ -340,9 +341,10 @@ const faq: BeitragFrage[] = [
   },
 ];
 
-/* SEO106 (Umbau-Karte girokonto-ohne-zinsen): Suchwort vorn, ohne Viererreihe; Title und H1 bleiben (titel-bau.md „so gelassen“). */
+/* SEO106 (Umbau-Karte girokonto-ohne-zinsen): Suchwort vorn, ohne Viererreihe; Title und H1 bleiben (titel-bau.md „so gelassen“).
+   K-Korr4 (Prüfung 5, S5): „ganz ohne Zinsen“ war stärker als die Belege, jetzt das belegte „ohne Zinsen nutzt“. */
 const beschreibung =
-  "Girokonto ohne Zinsen: Mit sechs Handgriffen im Online-Banking stellst du Dispo und Guthabenzinsen ab. Dazu siehst du, welche Konten ganz ohne Zinsen auskommen.";
+  "Girokonto ohne Zinsen: Mit sechs Handgriffen im Online-Banking stellst du Dispo und Guthabenzinsen ab. Dazu siehst du, welche Konten du ohne Zinsen nutzt.";
 
 const GirokontoOhneZinsen = () => (
   <>

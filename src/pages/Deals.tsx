@@ -115,7 +115,7 @@ const DealCard = ({ deal }: { deal: Deal }) => {
           to={BEREICHE.find((b) => b.id === deal.bereich)?.vergleich ?? "/vergleiche"}
           className="mt-auto inline-flex items-center justify-center rounded-lg border border-border px-6 py-3 text-base font-semibold text-primary hover:border-primary transition-colors min-h-[48px]"
         >
-          {BEREICHE.find((b) => b.id === deal.bereich)?.anker ?? "Alle Vergleiche für Muslime"}
+          {BEREICHE.find((b) => b.id === deal.bereich)?.anker ?? "Alle Vergleiche"}
         </Link>
       )}
     </article>

@@ -54,7 +54,8 @@ const TITEL = "Sind Aktien haram? Der komplette Guide 2026";
 const SEO_TITEL = TITEL;
 const META =
   /* SEO106 (Umbau-Karte sind-aktien-haram): erster Satz wortgleich die FAQ „Ist es haram, in Aktien zu investieren?“, ohne Viererreihe. */
-  "Sind Aktien haram? Nein, wenn das Geschäft der Firma halal ist und sie nach den Grenzen der AAOIFI wenig mit Zinsen macht. Wie ein Halal ETF dir das abnimmt.";
+  /* K-Korr4 (Prüfung 5, S10): höchstens zwei Sätze je Beschreibung (CLAUDE.md, Sprache Regel 1), Inhalt gleich. */
+  "Sind Aktien haram? Nein, wenn das Geschäft der Firma halal ist und sie nach den Grenzen der AAOIFI wenig mit Zinsen macht, und ein Halal ETF nimmt dir das ab.";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
 const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 const LESEZEIT = 9;
@@ -261,6 +262,8 @@ const PASST_DAZU: { to: string; name: string; text: string }[] = [
   // SEO106 (Linkplan): Zubringer für Maysir und den Guide, Sätze aus dem Beitragsregister (wissenBeitraege).
   { to: "/blog/maysir", name: "Glücksspiel im Islam: Maysir", text: "Wo Investieren zur Wette wird." },
   { to: "/blog/halal-investieren", name: "Halal investieren: so fängst du an", text: "In vier Schritten ohne Zinsen anfangen: Depot, Halal ETF und Sparplan." },
+  // SEO106 (Linkplan): Zubringer für den ETF-Sparplan-Vergleich. K-Korr4 (Prüfung 5, S8): der Satz „Wo du … siehst du unter …“ las sich wie Vorlage; der Link steht jetzt in „Passt dazu“.
+  { to: "/vergleich/etf-sparplan", name: "Sparpläne auf Halal ETFs im Vergleich", text: "Depots mit kostenlosem Sparplan nebeneinander." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -640,12 +643,6 @@ const Rechner = () => {
 
         <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">Echte Monatskurse bis {kursStand}, ohne Depotkosten.</p>
       </div>
-      {/* SEO106 (Linkplan): der Rechner rechnet einen Sparplan, schlichter Textlink zum ETF-Sparplan-Vergleich, kein Kasten. */}
-      <Text>
-        <p>
-          Wo du so einen Sparplan einrichtest, siehst du unter <TL to="/vergleich/etf-sparplan">Sparpläne auf Halal ETFs im Vergleich</TL>.
-        </p>
-      </Text>
     </section>
   );
 };

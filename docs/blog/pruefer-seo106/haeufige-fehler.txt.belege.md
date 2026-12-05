@@ -1,0 +1,5 @@
+# Belege zu haeufige-fehler (SEO106 K-Korr4, 05.12.2026)
+
+Begleitdatei nach fundament/grundlage/HALAL_PRUEFZEILE.md. Text: haeufige-fehler.txt = jeder sichtbare Satz aus src/pages/wissen/HaeufigeFehler.tsx, der in der ganzen Nacht SEO106 (Commits ecf87cb6 bis 1494af89, Basis 5921b16) und in K-Korr4 neu ist oder sich geändert hat, im Stand nach K-Korr4 (aus dem Quelltext gezogen, weil ein Build nicht erlaubt war; Werte in geschweiften Klammern oder „…“ füllt die Seite zur Laufzeit). Eine Zeile je Kennung. Überschriften, Titel und Linktexte tragen den Beleg der Antwort, auf die sie zeigen.
+
+S-00e1ecb3: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/HaeufigeFehler.tsx, Linktext zum Beitrag Nisab ohne eigene Aussage; die Antwort trägt ~/hourani/transkripte/07_clip-so-entrichtest-du-die-zakat-mondjahr-stichtag-und-nisaab.srt, Ep. 07 00:05:13 „und ein Mondjahr vergeht, dann ist die Zakat Pflicht.“; 00:00:52 „85 Gramm Gold sind 20 Dinar.“, 00:00:55 „Und 200 Dirham sind 595 Gramm Silber.“ (~/Desktop/0_ABLAGE/AgenticOS/AgenticOS/data/seo/quellen/semrush-2026-12/beitragsplan/belege/zakat.md Nr. 9 und 14), 2026-12-05

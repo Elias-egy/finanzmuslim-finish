@@ -1,3 +1,4 @@
+Zakat Rechner
 Wie viel Zakat auf dein Vermögen fällt.
 Bereinigungsrechner
 Welchen Anteil deiner Erträge du weitergibst.
@@ -23,3 +24,4 @@ Zwölf
 Rechner für deine Finanzen 2026: von Zakat bis Rendite
 Rechner für deine Finanzen: … kostenlose Rechner von Zakat bis Rendite, gebaut für Muslime und ohne Anmeldung nutzbar.
 Das Ergebnis siehst du sofort.
+Ab welchem Vermögen Zakat fällig wird, steht in Nisab 2026 .

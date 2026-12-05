@@ -46,7 +46,8 @@ const faq = [
 const Kreditkostenrechner = () => (
   <>
     <Seo
-      title="Kreditkostenrechner 2026 mit allen Zinskosten | finanzmuslim"
+      /* K-Korr4 (Prüfung 5, H3): Wortlaut gleich, ohne „| finanzmuslim“, damit unter 60 Zeichen. */
+      title="Kreditkostenrechner 2026 mit allen Zinskosten"
       description="Kreditkostenrechner: Sieh, wie viel Zinsen ein Kredit über die ganze Laufzeit kostet und was dieselbe Rate gespart bringen würde. Ergebnis sofort, kostenlos."
       path="/kreditkostenrechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Kreditkostenrechner", path: "/kreditkostenrechner" }]}

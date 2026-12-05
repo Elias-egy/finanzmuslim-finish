@@ -1,11 +1,12 @@
-"""Neue sichtbare Sätze je Datei: Text der Datei heute (Arbeitsbaum) gegen den Stand vor 4bda7a14 (8a69883d).
-Aufruf: python3 neu.py <repo> <ausgabe.json>"""
+"""Neue sichtbare Sätze je Datei: Text der Datei heute (Arbeitsbaum) gegen den Stand vor der Nacht SEO106 (5921b16).
+K-Korr4 (Prüfung 5, M2): Basis von 8a69883d auf 5921b16 gezogen, damit auch die ersten vier Commits (ecf87cb6 bis 8a69883d) zählen.
+Aufruf: python3 neu.py <repo> <ausgabe.json> [basis]"""
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.expanduser("~/Desktop/0_ABLAGE/AgenticOS/AgenticOS/fundament/audit"))
 import halal_aussagen as ha
 
 REPO, AUS = sys.argv[1], sys.argv[2]
-BASIS = "8a69883d"
+BASIS = sys.argv[3] if len(sys.argv) > 3 else "5921b16"
 HIER = os.path.dirname(os.path.abspath(__file__))
 TS = os.path.join(REPO, "node_modules/typescript/lib/typescript.js")
 NODE = os.path.expanduser("~/.nvm/versions/node/v24.16.0/bin/node")

@@ -728,9 +728,11 @@ const HalalEtf = () => {
             <p>
               Für die meisten reicht ein einziger ETF. {passtWenn(1, "wenn du mit einem Sparplan anfängst.")} Wozu die anderen passen, steht oben in der Liste.
             </p>
-            {/* SEO106 (Linkplan): schlichter Textlink zum ETF-Sparplan-Vergleich an der Stelle, wo es um den Sparplan geht, kein Kasten. */}
+            {/* SEO106 (Linkplan): schlichter Textlink zum ETF-Sparplan-Vergleich an der Stelle, wo es um den Sparplan geht, kein Kasten.
+                K-Korr4 (Prüfung 5, M1): Hinführung in Elias' freigegebenem Wortlaut (Regelbuch seo-und-blog, Gilt „CTA-Text“, SEO28, 02.11.);
+                „Wo du … kaufst, siehst du im …“ war der gestrichene Aufruf in neuer Form (Nie: „Wo du ETFs ohne Zinsen kaufst, zum Depotvergleich“). */}
             <p>
-              Wo du einen Halal ETF als Sparplan kaufst, siehst du im <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
+              Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
             </p>
             <p>
               Die Rendite über 1, 3 und 5 Jahre steht in der Tabelle darunter. Sie entscheidet nicht über den Platz.

@@ -57,7 +57,7 @@ const WieIchGeldVerdiene = () => (
                     Girokonten ohne Zinsen im Vergleich
                   </Link>,{" "}
                   <Link to="/vergleich/geschaeftskonto" className="font-semibold text-primary hover:underline">
-                    Geschäftskonto Vergleich für Muslime
+                    Geschäftskonten im Vergleich
                   </Link>{" "}
                   und{" "}
                   <Link to="/vergleich/edelmetalle" className="font-semibold text-primary hover:underline">

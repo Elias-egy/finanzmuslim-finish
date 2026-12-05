@@ -307,7 +307,7 @@ export const VergleichEtfSparplan = () => (
     untertitel={`Die besten Sparplan-Depots für Muslime ${UPDATE_MONAT}`}
     seoTitel="ETF Sparplan Vergleich 2026: Depots für Halal ETFs"
     auszeichnungen={{ nummerEins: "Bestes Sparplan-Depot" }}
-    seoText={`ETF Sparplan Vergleich 2026 für Muslime: ${etfSparplanDepots.length} Depots mit kostenlosem Sparplan, in denen du Halal-ETFs ohne Zinsen kaufen kannst, schon ab 1 € Sparrate im Monat.`}
+    seoText={`ETF Sparplan Vergleich 2026: ${etfSparplanDepots.length} Depots mit kostenlosem ETF-Sparplan, in denen du Halal-ETFs ohne Zinsen kaufen kannst, schon ab 1 € Sparrate jeden Monat.`}
     einheit="Depots"
     einleitung={
       <p>

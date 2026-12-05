@@ -156,8 +156,9 @@ const Bereinigungsrechner = () => (
               </Link>{" "}
               ausrechnest. Dann liegen die Zahlen schon auf dem Tisch, und du vergisst es nicht. Gebraucht wird
               in beiden Fällen dasselbe: der Depotauszug und die Jahressteuerbescheinigung deines Brokers.{" "}
-              {/* SEO106 (Linkplan): Zubringer für den Depot-Vergleich. */}
-              Ob dein Depot Zinsen aufs Guthaben zahlt, siehst du im{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Depot-Vergleich. K-Korr4 (Prüfung 5, M1): Elias' freigegebener Wortlaut (SEO28, 02.11.)
+                  statt „Ob dein Depot Zinsen aufs Guthaben zahlt, siehst du im …“, dem gestrichenen Aufruf in neuer Form. */}
+              Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im{" "}
               <Link to="/vergleich/depot" className="text-primary hover:underline">
                 Halal Depot Vergleich
               </Link>
