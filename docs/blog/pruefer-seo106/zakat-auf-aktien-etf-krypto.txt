@@ -10,4 +10,4 @@ Der Wert von einem Viertel für langfristig gehaltene Anteile ist eine Näherung
 Zakat Rechner
 Krypto-Börsen im Vergleich
 Depots für Gold im Vergleich
-zeigt die Depots, die Gold als Wertpapier führen.
+zeigt, wo du Gold als Wertpapier im Depot hältst.

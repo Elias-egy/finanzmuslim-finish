@@ -103,7 +103,7 @@ ETF_NAME = (R + "/docs/blog/pruefer-seo103/halal-etf.txt.belege.md, Name der Anl
             "Shari’ah compliance certificate“, 2026-12-03")
 AKTIEN = (P + "aktien.md, ilmCast Ep. 18 00:19:20 und 00:32:44 (Geschäftszweck Punkt 1, Finanzmanagement Punkt 2); Grenzen nach AAOIFI wie Skill hourani-fatwa "
           "„Bekannte akzeptierte Positionen“ (23.08.2026), " + D)
-TRADING = (P + "forex-trading.md, ilmCast Ep. 17 00:16:37 „das ist ein Casino, in das du reingehst, weil du wettest“; 00:18:13 CFDs „Das heißt, es ist eine Spekulation in einer "
+TRADING = (P + "forex-trading.md, ilmCast Ep. 17 00:16:37 „das ist ein Casino, in das du reingehst, weil du wettest“; 00:18:27 (CFDs ab 00:18:13) „Das heißt, es ist eine Spekulation in einer "
            "Wette, so mäßig“; 00:22:13 „ich mache dir ein islamisches Konto, okay, ich mache diese Swap-Gebühren weg.“, " + D)
 LEASING = (P + "mietvertrag-leasing.md, ilmCast Ep. 20 00:02:31 (Miete überlässt die Nutzung gegen Entgelt), 00:03:01 (Eigentum und Haftung bleiben beim Vermieter), "
            "00:08:59 (Vermieter haftet für die Sache); die fünf Punkte im Beitrag " + R + "/src/pages/wissen/IstLeasingHaram.tsx tragen ihre Belege in "

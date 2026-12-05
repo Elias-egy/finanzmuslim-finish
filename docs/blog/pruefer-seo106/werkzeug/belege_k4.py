@@ -74,7 +74,7 @@ def nachtrag(datei, k, satz):
         return kopf("Linktext, Name oder Überschrift des Girokonto-Vergleichs", datei, GIRO_DATEN)
     if s.startswith("Das beste Depot, um als Muslim"):
         return CTA_ELIAS
-    if s.startswith("Konten ohne Zins") or s == "Girokonten ohne Zinsfalle im Vergleich":
+    if s.startswith("Konten ohne Zins") or s.startswith("Ohne Dispo geht es") or s == "Girokonten ohne Zinsfalle im Vergleich":
         return kopf("Linktext oder Hinführung zum Girokonto-Vergleich", datei, GIRO_DATEN + ("; Sparplan: " + SPARPLAN if "Sparplan" in s else ""))
     if s.startswith("Die meisten davon stehen in meinen Vergleichen"):
         return kopf("Linktexte zu vier Vergleichen", datei, DEPOT_DATEN[:-12] + "; Konten: " + GIRO_DATEN)
@@ -176,6 +176,20 @@ def slug_fuer(datei):
     return re.sub(r"(?<!^)(?=[A-Z])", "-", name).lower()
 
 
+FREMD_KOPF = re.compile(r"^" + re.escape(R) + r"/((?:src|public)/[^,]+), .*? ohne eigene Aussage; die Antwort trägt (.*)$", re.S)
+
+
+def eigene(datei, k, b):
+    """K-Korr4 Runde 5 (Prüfung 6, S2, H1, H2): eine übernommene Zeile nennt als Stelle die eigene Seite, nicht die Seite, aus der sie kopiert ist."""
+    b = b.replace("00:18:13 CFDs „Das heißt, es ist eine Spekulation", "00:18:27 (CFDs ab 00:18:13) „Das heißt, es ist eine Spekulation")
+    if k == "S-2038bb04" and datei != "src/data/screenerVergleich.ts":
+        return kopf("Name des Zakat Rechners", datei, RECHNER)
+    m = FREMD_KOPF.match(b)
+    if m and m.group(1) != datei:
+        return kopf("Linktext, Titel oder Name", datei, m.group(2))
+    return b
+
+
 def vorhandene(pfad):
     if not os.path.exists(pfad):
         return {}
@@ -217,6 +231,7 @@ if __name__ == "__main__":
             if not b:
                 fehlt.append((datei, k, s))
                 continue
+            b = eigene(datei, k, b)
             zeilen.append("%s: Beleg: %s" % (k, b))
             gesetzt.add(k)
             zahl += 1

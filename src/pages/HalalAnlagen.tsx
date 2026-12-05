@@ -489,13 +489,14 @@ const HalalAnlagen = () => {
             Nicht jeder Broker führt diese Anlagen. Welcher Islamic-ETFs, Sukuk und physisch hinterlegtes Gold
             im Angebot hat und was er kostet, steht im Depot-Vergleich.
           </p>
-          {/* SEO106 (Linkplan): die Datenbank verlinkte nur den Depot-Vergleich; ETF-Sparplan und Gold bekommen hier je einen Textlink. */}
+          {/* SEO106 (Linkplan): die Datenbank verlinkte nur den Depot-Vergleich; ETF-Sparplan und Gold bekommen hier je einen Textlink.
+              K-Korr4 Runde 5 (Prüfung 6, M1): Elias' freigegebener Wortlaut (SEO28) statt „Sparpläne auf Halal-ETFs findest du unter …“. */}
           <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
-            Sparpläne auf Halal-ETFs findest du unter{" "}
+            Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im{" "}
             <Link to="/vergleich/etf-sparplan" className="font-semibold text-primary hover:underline">
-              Depots mit ETF-Sparplan im Vergleich
+              ETF Sparplan Vergleich
             </Link>
-            , Gold im Depot unter{" "}
+            . Gold im Depot zeigt der Vergleich{" "}
             <Link to="/vergleich/edelmetalle" className="font-semibold text-primary hover:underline">
               Edelmetalle kaufen im Depot
             </Link>

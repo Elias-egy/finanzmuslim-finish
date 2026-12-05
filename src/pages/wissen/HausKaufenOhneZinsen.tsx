@@ -422,7 +422,8 @@ const HausKaufenOhneZinsen = () => (
       titel={TITEL}
       untertitel="Drei Modelle für den Hauskauf, eine viel zitierte Fatwa und ein Weg, an den kaum jemand denkt."
       kurzGesagt={[
-        "Ein normaler Baukredit gilt bei den meisten Gelehrten als nicht zulässig, weil der Aufschlag allein durch Zeit entsteht.",
+        // K-Korr4 Runde 5 (Prüfung 6, S3): wie die Einleitung, belegt ist Hourani (Ep. 22, 00:14:20 und 00:14:43), kein Mehrheits-Zitat.
+        "Ein normaler Baukredit ist nach Sheikh Ibrahim Hourani nicht zulässig, weil der Aufschlag allein durch Zeit entsteht.",
         "Es gibt drei anerkannte Alternativen. Bei allen kauft der Anbieter das Haus zuerst selbst.",
         "Bei Miete mit Kauf am Ende entscheidet, ob es ein Vertrag ist oder zwei getrennte.",
         "Die Fatwa von 1999 hebt das Zinsverbot nicht auf. Sie ist eine Härtefallregel, die geprüft werden muss.",
@@ -455,7 +456,7 @@ const HausKaufenOhneZinsen = () => (
           { to: "/vorlagen/vertrags-ampel/voll-6kd2", name: "Der Halal Vertrags-Check", text: "ordnet zwölf Alltagsverträge ein, darunter Kredit, Bausparen und Leasing." },
           { to: "/blog/sind-versicherungen-haram", name: "Ist eine Versicherung haram?", text: "die Gebäudeversicherung ist beim Hauskauf die nächste Frage." },
           // SEO106 (Linkplan): Weg 2 legt die Differenz an. K-Korr4 (Prüfung 5, S4 und S8): ohne „für Muslime“, als Eintrag in „Passt dazu“ statt Schablonensatz.
-          { to: "/vergleich/etf-sparplan", name: "Der ETF Sparplan Vergleich", text: "zeigt Depots mit kostenlosem Sparplan, falls du die Differenz jeden Monat anlegst." },
+          { to: "/vergleich/etf-sparplan", name: "ETF Sparplan Vergleich", text: "zeigt Depots mit kostenlosem Sparplan, wenn du statt Tilgung jeden Monat anlegst." },
         ]}
       />
     </BeitragSeite>

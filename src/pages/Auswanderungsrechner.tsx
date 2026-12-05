@@ -173,9 +173,9 @@ const Auswanderungsrechner = () => (
               <Link to="/vergleich/depot" className="text-primary hover:underline">
                 Halal Depot Vergleich
               </Link>
-              , Konten der Vergleich{" "}
+              , Konten der{" "}
               <Link to="/vergleich/girokonto" className="text-primary hover:underline">
-                Girokonten ohne Zinsen
+                Halal Girokonto Vergleich
               </Link>
               .
             </p>

@@ -108,10 +108,10 @@ const Kreditkostenrechner = () => (
                 Zinsen im Islam
               </Link>
               .{" "}
-              {/* SEO106 (Linkplan): Zubringer für den Girokonto-Vergleich, Thema Dispo. */}
-              Konten, die dir keinen Dispo einräumen, findest du unter{" "}
+              {/* SEO106 (Linkplan): Zubringer für den Girokonto-Vergleich, Thema Dispo. K-Korr4 Runde 5 (Prüfung 6, H5): ohne die Schablone „findest du unter“. */}
+              Ohne Dispo geht es mit einem Konto aus dem{" "}
               <Link to="/vergleich/girokonto" className="text-primary hover:underline">
-                Girokonten ohne Dispo im Vergleich
+                Halal Girokonto Vergleich
               </Link>
               .
             </p>

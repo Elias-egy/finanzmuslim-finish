@@ -369,7 +369,7 @@ const TradeRepublicHalal = () => (
           </p>
           {/* SEO106 (Linkplan): der Abschnitt nennt Gold, schlichter Textlink zum Gold-Vergleich. K-Korr4 (Prüfung 5, S8): ohne die Schablone „Welche … siehst du unter …“. */}
           <p>
-            Zum Vergleich mit anderen Depots: <TL to="/vergleich/edelmetalle">Depots für Gold-ETCs im Vergleich</TL>.
+            Gold-ETCs führen auch andere Depots: <TL to="/vergleich/edelmetalle">Depots für Gold-ETCs im Vergleich</TL>.
           </p>
         </Fliesstext>
         <H3 id={H.sparplan.id}>{H.sparplan.text}</H3>

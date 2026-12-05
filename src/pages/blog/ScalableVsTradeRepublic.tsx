@@ -781,7 +781,7 @@ const ScalableVsTradeRepublic = () => (
           </p>
           {/* SEO106 (Linkplan): schlichter Textlink zum ETF-Sparplan-Vergleich, kein fetter Aufruf-Satz (ENDSYSTEM W11). */}
           <p>
-            Die Sparpläne aller Depots siehst du im <Base44Link href="/vergleich/etf-sparplan">ETF Sparplan Vergleich</Base44Link>.
+            Wie die übrigen Depots beim Sparplan abschneiden, zeigt der <Base44Link href="/vergleich/etf-sparplan">ETF Sparplan Vergleich</Base44Link>.
           </p>
         </Fliesstext>
       </section>
