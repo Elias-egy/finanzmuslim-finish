@@ -217,6 +217,8 @@ export const FREEBIES_AUS: string[] = [
   // "/vorlagen" (die alte Übersicht) ist seit VG24-02 eine Weiterleitung auf die Startseite, siehe weiterleitungen.
   // VG24-05: Vertrags-Ampel, Rizq, Baraka-Blocker, Gold-Check und Auto-Abo-Check (offene Seiten) sind weg, siehe entfernteFreebies.ts.
   "/vorlagen/girokonto-bonus",
+  // VG26: Österreich-Fassung des KONTO-Freebies.
+  "/at/vorlagen/girokonto-bonus",
   "/vorlagen/broker-vergleich",
   "/vorlagen/geschaeftskonto-vergleich",
 ];

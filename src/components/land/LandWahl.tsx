@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Flagge } from "@/components/land/Flagge";
-import { landHatFreigegebenes } from "@/data/land";
+import { landHatFreigegebenesSchlank } from "@/data/land/freigabe";
 import { LAENDER, LAND_LISTE, landPfad, landWechselAbfrage, merkeLand, type Land } from "@/lib/land";
 import { ereignis } from "@/lib/messung";
 import { useLand } from "@/lib/useLand";
@@ -8,9 +8,10 @@ import { useLand } from "@/lib/useLand";
 
 /**
  * Länder, die die Wahl zeigt: Deutschland immer, ein anderes Land erst, wenn mindestens einer seiner Vergleiche öffentlich
- * ist (Prüfung DACH1 M-3: die Schweiz bleibt bis dahin verborgen, Daten und Seiten bleiben für später).
+ * ist (Prüfung DACH1 M-3: die Schweiz bleibt bis dahin verborgen, Daten und Seiten bleiben für später). Liest die schlanke Freigabe
+ * (`freigabe.ts`, gleich `landHatFreigegebenes` laut `freigabe.test.ts`), damit die Wahl auf den Freebies (VG26) die Länderlisten nicht mitlädt.
  */
-export const sichtbareLaender = (): Land[] => LAND_LISTE.filter((land) => landHatFreigegebenes(land));
+export const sichtbareLaender = (): Land[] => LAND_LISTE.filter((land) => landHatFreigegebenesSchlank(land));
 
 /**
  * Länderwahl oben auf den Vergleichsseiten (DACH1, Elias 23.11.2026: „eine Österreich-Flagge oder Deutschland-Flagge

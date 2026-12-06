@@ -155,6 +155,11 @@ export const VALID_SRC = [
   "vk1bb",
   "vk1cons",
   "vk1alle",
+  // VG26 (06.12.2026): Österreich-Fassung /at/vorlagen/girokonto-bonus und /at/vorlagen/broker-vergleich (src/data/land/freebieAt.ts AT_SRC).
+  "atgbnr1",
+  "atgbnr1b",
+  "atgbalt",
+  "atbv",
   // DM2: Seite /norisbank („Warum die Norisbank meine Nummer 1 ist“), drei Knöpfe (src/data/norisbankNummerEins.ts NORIS_SRC).
   "nr1noris1",
   "nr1noris2",

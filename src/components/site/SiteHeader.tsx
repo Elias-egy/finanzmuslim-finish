@@ -42,7 +42,7 @@ const Entry = ({ item, onClick }: { item: NavEntry; onClick?: () => void }) =>
 /** Vergleichsseiten ohne Guide-Leiste (SEO92): /vergleiche, /vergleiche/methodik, /vergleich/…, auch unter /at oder /ch. */
 const VERGLEICH_PFAD = /^(\/[a-z]{2})?\/vergleiche?(\/|$)/;
 /** VK1 (Elias 05.12.2026: „Das Freebie. Keine Ablenkung … Wir wollen den Fokus rein auf die Konten machen.“): auf dem Konto-Freebie keine Guide-Leiste und kein goldener Knopf oben. */
-const KONTO_FREEBIE_PFAD = /^\/vorlagen\/girokonto-bonus\/?$/;
+const KONTO_FREEBIE_PFAD = /^(\/at)?\/vorlagen\/girokonto-bonus\/?$/;
 
 /* VG23-02 (Elias 03.12.2026: „Und auch dieses Match finden. Probier mal da auch die Call to Actions besser zu machen … Guck mal, was ein
    guter Call to Action wäre“): der Kopfknopf heißt wie der Aufruf im Blog „Finde dein Match“ (Elias SEO102-02, A2: „Finde dein Match“
