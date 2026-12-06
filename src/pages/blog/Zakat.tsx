@@ -1,6 +1,6 @@
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
 import {
   Base44AufrufRechts,
   Base44Inhalt,
@@ -22,8 +22,9 @@ import { beitragName } from "@/data/wissenBeitraege";
  * Hauptwort „zakat“ (1.900 Suchen, KD 21) wortgleich vorn in Title-Tag, H1 und erstem Satz. Die Seite erklärt das Grundwort und verteilt auf ihre drei
  * Geschwister: /zakat-rechner („zakat rechner“), /blog/nisab („nisab 2026“) und /blog/zakat-auf-aktien-etf-krypto („zakat auf aktien“). Sie wiederholt deren
  * Inhalt nicht, kein Abschnitt zu Zakat al-Fitr.
- * Religiöse Aussagen sind die des Entwurfs data/seo/quellen/semrush-2026-12/beitragsplan/entwuerfe/zakat.md (Belege B1 bis B35) in der Sache unverändert,
- * ohne den gesperrten Zusatz im Titel (Regel 32) und ohne Namen des Gelehrten. Belege je Satz: docs/blog/pruefer-seo106/zakat.txt.belege.md.
+ * Nacharbeit nach P3 (06.12.2026): Jede religiöse Aussage steht mit Zuschreibung und Fundstelle („Sheikh Ibrahim Hourani, Folge N, Zeit“), keine in der Stimme der
+ * Seite. Ohne Rechtsschul-Zuordnung, ohne Reingehalt und Unterschreiten (das trägt /blog/nisab), ohne Krypto, Aktien und Zinsgeld (tragen die Geschwisterseiten).
+ * Belege je Satz: docs/blog/pruefer-seo106/zakat.txt.belege.md.
  * Der Aufruf führt zum Zakat Rechner (Spalte aufruf_ziel der Bauliste, kein Partner): fetter Satz im ersten Drittel, Karte rechts und Schluss. Den Weg in den
  * Depot-Vergleich nehmen der Textlink im zweiten Absatz und der Beitrag zu Aktien und ETFs.
  * Euro-Werte und Datum kommen aus src/data/nisab.json über src/lib/nisab.ts, das Rechenbeispiel aus dem Code.
@@ -37,15 +38,12 @@ const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" }
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag gibt die Positionen eines Gelehrten wieder und ist keine Fatwa. Für deinen eigenen Fall frag einen Gelehrten. Keine Anlageberatung. Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab.";
-const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /** Linktexte gleich dem Titel der Zielseite (05-system.md Regel 27); der Test prüft sie gegen die Seiten. */
 export const LINKTEXT = {
   nisab: beitragName("/blog/nisab"),
   aktien: beitragName("/blog/zakat-auf-aktien-etf-krypto"),
   spenden: beitragName("/blog/spenden-im-islam"),
-  bereinigung: beitragName("/blog/ertraege-reinigen"),
   investieren: beitragName("/blog/halal-investieren"),
   rechner: "Zakat Rechner",
 };
@@ -59,7 +57,7 @@ const GOLD = eur(nisabEuro("gold"));
 const SILBER = eur(nisabEuro("silber"));
 const GOLD_GRAMM = nisabDaten.nisabGoldGramm;
 const SILBER_GRAMM = nisabDaten.nisabSilberGramm;
-/** Zakat ist ein Vierzigstel, also 2,5 Prozent (Entwurf B23). */
+/** 2,5 Prozent, ein Vierzigstel (Entwurf B23; als Aussage trägt Folge 17 00:55:54, Folge 21 hat unsichere Sprecher). */
 const SATZ = 0.025;
 const SATZ_TEXT = `${(SATZ * 100).toLocaleString("de-DE")} Prozent`;
 /** Rechenbeispiel des Entwurfs: zehntausend Euro am Stichtag. Es trägt nur, solange der Gold-Nisab darunter liegt (DATEN_AUSSAGEN). */
@@ -88,16 +86,15 @@ export const DATEN_AUSSAGEN = {
 export const TITEL = "Zakat in 2026: was es ist, wer zahlt, wie viel und an wen";
 /** Title-Tag nach Plan v3 (Z2, phase2-liste Zeile p2-zakat): „Zakat: wer zahlt, wie viel und an wen“, ohne Jahr, 37 Zeichen. */
 export const TITLE_TAG = "Zakat: wer zahlt, wie viel und an wen";
-export const META = "Zakat ist die dritte Säule des Islams. Du erfährst, wer sie zahlt, ab welchem Vermögen, wie viel es ist, an wen sie geht und wie du sie selbst berechnest.";
+export const META = "Zakat nach Sheikh Ibrahim Hourani: wer sie zahlt, wann sie fällig wird und an wen sie in Deutschland geht. Mit Rechenbeispiel, Nisab in Euro und Rechner.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   was: { id: "was-ist-zakat", text: "Was ist Zakat im Islam?" },
   wer: { id: "wer-zahlt-zakat", text: "Wer zahlt Zakat?" },
-  nisab: { id: "ab-welchem-vermoegen", text: "Ab welchem Vermögen zahlst du Zakat?" },
+  faellig: { id: "zakat-faellig", text: "Wann ist Zakat fällig?" },
   wieviel: { id: "wie-viel-zakat", text: "Wie viel Zakat muss man geben?" },
-  berechnen: { id: "zakat-berechnen", text: "Wie berechne ich meine Zakat?" },
-  aktien: { id: "zakat-auf-aktien", text: "Wie berechne ich Zakat auf Aktien und ETFs?" },
+  wann: { id: "wann-zahle-ich-zakat", text: "Wann zahle ich meine Zakat?" },
   wohin: { id: "zakat-spenden", text: "Zakat spenden in Deutschland: an wen geht sie?" },
   sadaqa: { id: "zakat-und-sadaqa", text: "Was ist der Unterschied zwischen Zakat und Sadaqa?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Zakat" },
@@ -107,10 +104,9 @@ const INHALT: InhaltEintrag[] = [
   { id: H.kurz.id, titel: H.kurz.text },
   { id: H.was.id, titel: H.was.text },
   { id: H.wer.id, titel: H.wer.text },
-  { id: H.nisab.id, titel: H.nisab.text },
+  { id: H.faellig.id, titel: H.faellig.text },
   { id: H.wieviel.id, titel: H.wieviel.text },
-  { id: H.berechnen.id, titel: H.berechnen.text, tief: true },
-  { id: H.aktien.id, titel: H.aktien.text },
+  { id: H.wann.id, titel: H.wann.text, tief: true },
   { id: H.wohin.id, titel: H.wohin.text },
   { id: H.sadaqa.id, titel: H.sadaqa.text },
   { id: H.fragen.id, titel: H.fragen.text },
@@ -120,37 +116,47 @@ const INHALT: InhaltEintrag[] = [
 /* Fragen                                                              */
 /* ------------------------------------------------------------------ */
 
+const HOURANI = "Sheikh Ibrahim Hourani";
+
 export const FRAGEN: Frage[] = [
   {
     frage: "Was ist Zakat?",
-    antwort: [`Die dritte Säule des Islams. Sie ist Pflicht auf Geld, Gold, Silber und Krypto, sobald ihr Wert ein Mondjahr über dem Nisab liegt.`],
+    antwort: [
+      `Nach ${HOURANI} ist Zakat die dritte Säule des Islams (Folge 8, 00:00:02). Sie gilt auf Geld, Währungen, Gold und Silber (Folge 7, 00:00:00) und wird nach ihm fällig, wenn ein Mondjahr über dem Nisab vergeht (Folge 7, 00:05:13).`,
+    ],
   },
   {
     frage: "Wie viel Zakat muss ich zahlen?",
-    antwort: [`${SATZ_TEXT}, also ein Vierzigstel. Bei ${BEISPIEL_TEXT} sind das ${BEISPIEL_ZAKAT_TEXT}.`],
+    antwort: [`Nach ${HOURANI} ${SATZ_TEXT} (Folge 17, 00:55:54). Bei ${BEISPIEL_TEXT} wären das ${BEISPIEL_ZAKAT_TEXT}.`],
   },
   {
-    frage: "Ab welchem Vermögen zahle ich Zakat?",
+    frage: "Wann wird Zakat fällig?",
     antwort: [
-      `Ab dem Nisab: ${GOLD_GRAMM} Gramm Gold oder ${SILBER_GRAMM} Gramm Silber. In Euro hängt er am Goldpreis.`,
+      `Nach ${HOURANI}, wenn dein Vermögen ein Mondjahr über dem Nisab liegt (Folge 7, 00:05:13).`,
+      `Er nennt als Nisab 20 Dinar oder 200 Dirham (Folge 7, 00:00:09), umgerechnet ${GOLD_GRAMM} Gramm Gold oder ${SILBER_GRAMM} Gramm Silber (Folge 7, 00:00:52 und 00:00:55).`,
       `Nach den Preisen vom ${nisabDaten.stand} sind das rund ${GOLD} nach Gold und rund ${SILBER} nach Silber.`,
     ],
   },
   {
     frage: "Zählt mein Girokonto zur Zakat?",
-    antwort: ["Ja. Du hast die Verfügung darüber und kannst jederzeit überweisen, bezahlen und abheben."],
+    antwort: [
+      `Nach ${HOURANI} zählt es mit. Girokonten sind theoretisch in deinem Eigentum, aber nicht in deinem Besitz (Folge 7, 00:07:26).`,
+      `Du hast aber die Verfügung darüber und kannst jederzeit überweisen, bezahlen und abheben. Deshalb zählt es dazu (Folge 7, 00:07:29 bis 00:07:34).`,
+    ],
   },
   {
     frage: "Zahle ich am Stichtag auch für Geld, das erst kurz da ist?",
-    antwort: ["Ja. Dafür tadelt dich kein Gelehrter, zu spät zahlen tadeln alle."],
-  },
-  {
-    frage: "Muss ich auf Krypto Zakat zahlen?",
-    antwort: [`Ja. Ob Bitcoin eine Währung ist oder eine Handelsware, beides ist zakatpflichtig, mit ${SATZ_TEXT}.`],
+    antwort: [
+      `Nach ${HOURANI} zahlst du auch dafür, selbst wenn du das Geld erst vor einem Monat bekommen hast (Folge 7, 00:12:35).`,
+      `Kein Gelehrter tadelt dich nach ihm, wenn du zu früh zahlst, aber alle tadeln dich, wenn du zu spät zahlst (Folge 7, 00:13:04 und 00:13:07).`,
+    ],
   },
   {
     frage: "An wen gebe ich Zakat in Deutschland?",
-    antwort: ["Gibt es keinen Staat, der sie organisiert, rät der Gelehrte zu den Armen und den Bedürftigen. Zakat, die nicht rechtmäßig ankommt, gilt als nicht gezahlt."],
+    antwort: [
+      `In Deutschland organisiert kein Staat die Zakat, und gibt es keinen Staat, der das organisiert, bleibst du nach ${HOURANI} bei zwei Empfängergruppen, den Armen und den Bedürftigen (Folge 6, 00:06:11 bis 00:06:17).`,
+      `Kommt die Zakat nicht rechtmäßig an, hast du sie nach ihm islamisch gesehen nicht gezahlt (Folge 6, 00:08:30 bis 00:08:33).`,
+    ],
   },
 ];
 
@@ -257,13 +263,14 @@ const Zakat = () => (
       schluss={<Base44Schluss {...SCHLUSS} logos={[]} anbieter="Zakat Rechner" />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst: Hauptwort vorn, Nisab in Euro aus den Daten, 2,5 Prozent, unter 300 Zeichen (B1, B21, B23). */}
+      {/* Antwort zuerst: Hauptwort vorn, Zuschreibung und Fundstelle, Nisab in Euro aus den Daten, 2,5 Prozent, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Zakat ist die dritte Säule des Islams. Sie ist Pflicht, wenn dein Vermögen ein Mondjahr lang über dem Nisab bleibt, nach Gold derzeit ab {GOLD}. Dann gibst du {SATZ_TEXT}.
+          Zakat ist nach {HOURANI} die dritte Säule des Islams (Folge 8, 00:00:02). Fällig wird sie über dem Nisab nach einem Mondjahr, nach Gold ab rund {GOLD} (Folge 7, 00:05:13). Es sind{" "}
+          {SATZ_TEXT} (Folge 17, 00:55:54).
         </p>
         <p>
-          Ob du über dem Nisab liegst, zeigt der <TL to={RECHNER}>{LINKTEXT.rechner}</TL>. Wenn du dein Geld danach anlegen willst, vergleichst du Depots im{" "}
+          Ob du über dem Nisab liegst, rechnet dir dieses Werkzeug aus: <TL to={RECHNER}>{LINKTEXT.rechner}</TL>. Willst du dein Geld danach anlegen, hilft dir dieser Vergleich:{" "}
           <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>
@@ -272,71 +279,67 @@ const Zakat = () => (
         <H2 id={H.kurz.id}>{H.kurz.text}</H2>
         <Fliesstext>
           <ul>
-            <li>Zakat ist die dritte Säule des Islams und eine Pflicht, die Allah gesetzt hat.</li>
-            <li>Du zahlst auf Geld, Währungen, Gold und Silber. Krypto zählt auch.</li>
+            <li>Zakat ist nach {HOURANI} die dritte Säule des Islams (Folge 8, 00:00:02).</li>
+            <li>Sie wird nach ihm fällig, wenn dein Vermögen ein Mondjahr über dem Nisab bleibt (Folge 7, 00:05:13).</li>
             <li>
-              Die Grenze heißt Nisab: {GOLD_GRAMM} Gramm Gold oder {SILBER_GRAMM} Gramm Silber, nach Gold rund {GOLD}.
+              Den Nisab nennt er mit 20 Dinar oder 200 Dirham (Folge 7, 00:00:09). Umgerechnet sind das {GOLD_GRAMM} Gramm Gold oder {SILBER_GRAMM} Gramm Silber, nach Gold rund {GOLD}.
             </li>
-            <li>Du zahlst, wenn dein Vermögen ein Mondjahr über dem Nisab bleibt.</li>
-            <li>Es sind {SATZ_TEXT}, also ein Vierzigstel.</li>
+            <li>Es sind {SATZ_TEXT}, so wie wir es kennen, sagt er (Folge 17, 00:55:54).</li>
+            <li>Ohne Staat, der die Zakat organisiert, bleibt er bei den Armen und den Bedürftigen als Empfängern (Folge 6, 00:06:14).</li>
           </ul>
+          <p>Das sind Positionen von {HOURANI}, keine Fatwa.</p>
         </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
-          <p>Zakat ist die dritte Säule des Islams. Die Säulen sind Schahada, Gebet, Zakat, Fasten und Hajj.</p>
-          <p>Die Zakat ist eine Säule so komplex wie das Gebet.</p>
-          <p>Allah hat die Zakat zur Pflicht gemacht. Sie ist ein Recht von Allah und ein Recht der Empfänger.</p>
-          <p>Wer sie vernachlässigt, verletzt deshalb gleich zwei Rechte.</p>
-          <p>Wer die Zakat zurückhält, ist geizig gegenüber den Pflichten, die Allah einem auferlegt hat.</p>
-          <p>Bei der Zakat geht es um mehr als Salam geben und zusammen beten. Du hilfst den Menschen wirklich.</p>
+          <p>
+            {HOURANI} nennt die Zakat die dritte Säule des Islams (Folge 8, 00:00:02). Die Säulen sind für ihn Schahada, Gebet, Zakat, Fasten und Hajj (Folge 8, 00:00:04).
+          </p>
+          <p>Für ihn ist die Zakat eine Säule so komplex wie die Säule des Gebets (Folge 8, 00:00:20).</p>
+          <p>Nach ihm hat Allah die Zakat zur Pflicht gemacht (Folge 6, 00:00:03). Sie ist ein Recht von Allah und ein Recht der Empfänger (Folge 6, 00:00:00).</p>
+          <p>Wer sie vernachlässigt, vernachlässigt nach ihm direkt zwei Rechte (Folge 6, 00:00:43).</p>
+          <p>Bei der Zakat geht es nach ihm um mehr, als Salam zu geben und mit den Leuten zu beten, du hilfst den Menschen wirklich (Folge 8, 00:05:32 bis 00:05:38).</p>
         </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.wer.id}>{H.wer.text}</H2>
         <Fliesstext>
-          <p>Zakat zahlt, wessen Finanzmittel eine bestimmte Grenze erreichen. Zu den Finanzmitteln zählen Geld, Währungen, Gold und Silber, und zwar ihr Gesamtwert.</p>
-          <p>Krypto gehört dazu. Egal ob du Bitcoin als Währung oder als Handelsware siehst, beides ist zakatpflichtig.</p>
-          <p>Mitgezählt wird, was dir ganz gehört. Dafür zählen zwei Dinge: Es gehört dir, und du kannst darüber verfügen.</p>
-          <p>Dein Girokonto gehört dir, ist aber nicht in deinem Besitz. Du hast trotzdem die Verfügung darüber.</p>
-          <p>Du kannst jederzeit überweisen, bezahlen und abheben. Darum zählt es mit.</p>
+          <p>
+            Nach {HOURANI} zahlt Zakat, wessen Finanzmittel eine bestimmte Schwelle erreichen (Folge 7, 00:00:04). Zu den Finanzmitteln zählen Geld, Währungen, Gold und Silber, und zwar ihr
+            Gesamtwert (Folge 7, 00:00:00).
+          </p>
+          <p>Für das vollständige Eigentum nennt er zwei Dinge: Man hat das Eigentum, und man hat die Verfügung darüber (Folge 7, 00:07:06 bis 00:07:11).</p>
+          <p>
+            Girokonten sind nach ihm theoretisch in deinem Eigentum, aber nicht in deinem Besitz. Du hast die Verfügung darüber und kannst jederzeit überweisen, bezahlen und abheben. Deshalb
+            zählen sie mit (Folge 7, 00:07:24 bis 00:07:34).
+          </p>
+          <p>
+            Wie Aktien, ETFs und Krypto in die Rechnung eingehen, steht in einem eigenen Beitrag: <TL to="/blog/zakat-auf-aktien-etf-krypto">{LINKTEXT.aktien}</TL>.
+          </p>
         </Fliesstext>
       </section>
 
       {/* Aufruf (aufruf_ziel N17): fetter Satz im ersten Drittel zum Zakat Rechner. Kein Partner, kein Depot-Block. */}
-      <Base44SatzAufruf frage="Liegst du über dem Nisab? Trag Konto, Gold und Krypto ein." linkText="Zum Zakat Rechner" ziel={RECHNER} stelle="text-drittel" />
+      <Base44SatzAufruf frage="Liegst du über dem Nisab? Trag Konto und Gold ein." linkText="Zum Zakat Rechner" ziel={RECHNER} stelle="text-drittel" />
 
       <section>
-        <H2 id={H.nisab.id}>{H.nisab.text}</H2>
+        <H2 id={H.faellig.id}>{H.faellig.text}</H2>
         <Fliesstext>
+          <p>Nach {HOURANI} wird die Zakat Pflicht, wenn ein Mondjahr über der Schwelle vergeht (Folge 7, 00:05:13).</p>
           <p>
-            Die Grenze heißt Nisab. Sie liegt bei 20 Dinar oder 200 Dirham, das sind {GOLD_GRAMM} Gramm Gold oder {SILBER_GRAMM} Gramm Silber.
+            Diese Schwelle heißt Nisab und liegt bei 20 Dinar oder 200 Dirham (Folge 7, 00:00:09). Umgerechnet sind das {GOLD_GRAMM} Gramm Gold oder {SILBER_GRAMM} Gramm Silber (Folge 7, 00:00:52 und
+            00:00:55).
           </p>
-        </Fliesstext>
-        <div className={TABELLE_KLASSE}>
-          <RuhigeTabelle
-            merkmalTitel="Maßstab"
-            beschriftung={`Der Nisab nach Gold und nach Silber im Stand ${nisabDaten.stand}: Gewicht in Gramm und Wert in Euro`}
-            spalten={["Gewicht", `In Euro (${nisabDaten.stand})`]}
-            zeilen={[
-              { schluessel: "gold", merkmal: "Gold", werte: [`${GOLD_GRAMM} Gramm`, `rund ${GOLD}`] },
-              { schluessel: "silber", merkmal: "Silber", werte: [`${SILBER_GRAMM} Gramm`, `rund ${SILBER}`] },
-            ]}
-          />
-        </div>
-        <Fliesstext>
-          <p>Einen festen Eurobetrag gibt es nicht, der Nisab hängt am Goldpreis.</p>
-          <p>Bei der Wahl der Grenze gehen die Rechtsschulen auseinander. Nur die hanbalitische Schule richtet sich nach dem Silber-Nisab, die anderen drei nach dem Gold-Nisab.</p>
-          <p>Für Silber spricht nach dieser Sicht, dass es besser für die Armen und Bedürftigen ist. Der Gelehrte, dem dieser Beitrag folgt, nimmt Gold.</p>
-          <p>Gerechnet wird mit dem Reingehalt, also 24 Karat. Manche rechnen mit 22 Karat. Beide Seiten haben hier starke Argumente, der Gelehrte nimmt den Reingehalt.</p>
-          <p>Der Tag, an dem du den Nisab erreichst, ist dein Stichtag. Notier ihn im islamischen Kalender, denn das islamische Jahr ist rund elf Tage kürzer.</p>
-          <p>Vergeht ein Mondjahr über dem Nisab, ist die Zakat Pflicht.</p>
-          <p>Als Grundregel gilt: Fällst du zwischendurch unter den Nisab, fängst du wieder bei null an.</p>
           <p>
-            Die Sonderfälle stehen im Beitrag <TL to="/blog/nisab">{LINKTEXT.nisab}</TL>.
+            In Euro sind das nach den Preisen vom {nisabDaten.stand} rund {GOLD} nach Gold und rund {SILBER} nach Silber.
+          </p>
+          <p>Er selbst richtet sich nach dem Gold-Nisab (Folge 7, 00:02:37). Dessen Euro-Wert ändert sich mit dem Goldpreis (Folge 7, 00:03:45 bis 00:03:55).</p>
+          <p>Der Zakat Rechner nennt als Stichtag den Tag, an dem dein Vermögen ein volles Mondjahr über dem Nisab lag.</p>
+          <p>
+            Wie der Nisab entsteht und was bei einem Unterschreiten gilt, erklärt dieser Beitrag: <TL to="/blog/nisab">{LINKTEXT.nisab}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -344,51 +347,49 @@ const Zakat = () => (
       <section>
         <H2 id={H.wieviel.id}>{H.wieviel.text}</H2>
         <Fliesstext>
-          <p>Die Zakat ist ein Vierzigstel, also {SATZ_TEXT}.</p>
           <p>
-            Ein Beispiel: Du hast am Stichtag {BEISPIEL_TEXT} auf dem Konto und in Gold. Das liegt über dem Nisab, und ein Mondjahr ist um. Dann gibst du {BEISPIEL_ZAKAT_TEXT} Zakat.
+            Nach {HOURANI} sind es {SATZ_TEXT} (Folge 17, 00:55:54).
+          </p>
+          <p>
+            Ein Rechenbeispiel mit diesem Satz: Hast du am Stichtag {BEISPIEL_TEXT} auf dem Konto und in Gold, sind {SATZ_TEXT} davon {BEISPIEL_ZAKAT_TEXT}. Die {BEISPIEL_TEXT} liegen über dem
+            Nisab.
           </p>
         </Fliesstext>
         <BeispielGrafik />
-        <H3 id={H.berechnen.id}>{H.berechnen.text}</H3>
+        <H3 id={H.wann.id}>{H.wann.text}</H3>
         <Fliesstext>
-          <p>Du zählst am Stichtag alles zusammen und zahlst ein Mondjahr später die Zakat für alles.</p>
-          <p>Heute rechnest du an einem Stichtag für alles, weil sich digital nicht mehr nachvollziehen lässt, von welchem Geld du was bezahlt hast.</p>
-          <p>Auch Geld, das erst vor einem Monat kam, ist dabei.</p>
-          <p>Zahlst du am Stichtag auch für Geld, das erst kurz da ist, tadelt dich kein Gelehrter dafür. Zu spät zahlen tadeln alle Gelehrten.</p>
-        </Fliesstext>
-      </section>
-
-      <section>
-        <H2 id={H.aktien.id}>{H.aktien.text}</H2>
-        <Fliesstext>
-          <p>
-            Wie Aktien und ETFs in die Rechnung eingehen, erklärt der Beitrag <TL to="/blog/zakat-auf-aktien-etf-krypto">{LINKTEXT.aktien}</TL>.
-          </p>
-          <p>
-            Zur Bereinigung von Aktienerträgen steht mehr unter <TL to="/blog/ertraege-reinigen">{LINKTEXT.bereinigung}</TL>. Wie du dein Depot aufbaust, steht unter{" "}
-            <TL to="/blog/halal-investieren">{LINKTEXT.investieren}</TL>.
-          </p>
+          <p>Nach {HOURANI} zählst du Gold, Silber, Währungen und alle Finanzwerte zusammen und zahlst ein Mondjahr später die Zakat für alles (Folge 7, 00:13:20 bis 00:13:30).</p>
+          <p>Er sagt, dass sich heute durch die Digitalisierung praktisch nicht mehr nachvollziehen lässt, von welchem Geld du was bezahlt hast (Folge 7, 00:12:14 bis 00:12:18).</p>
+          <p>Auch Geld, das du erst vor einem Monat bekommen hast, gehört deshalb dazu (Folge 7, 00:12:35).</p>
+          <p>Kein Gelehrter tadelt dich nach ihm, wenn du zu früh zahlst, aber alle Gelehrten tadeln dich, wenn du zu spät zahlst (Folge 7, 00:13:04 und 00:13:07).</p>
         </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.wohin.id}>{H.wohin.text}</H2>
         <Fliesstext>
-          <p>Der Koran nennt in Sure at-Tauba acht Gruppen, die Zakat empfangen können. Früher war die Zakat eine staatlich organisierte Angelegenheit.</p>
-          <p>In Deutschland gibt es keinen Staat, der die Zakat organisiert. Für diesen Fall rät der Gelehrte: Bleib bei den Armen und den Bedürftigen.</p>
-          <p>Achte darauf, dass deine Zakat wirklich rechtmäßig ankommt. Kommt sie nicht rechtmäßig an, gilt sie islamisch als nicht gezahlt.</p>
+          <p>
+            {HOURANI} sagt, dass Allah in der Sure at-Tauba die Empfänger nennt, und zählt acht Gruppen auf (Folge 6, 00:00:50 und 00:01:48). Früher war die Zakat nach ihm eine staatlich organisierte
+            Angelegenheit (Folge 6, 00:02:47).
+          </p>
+          <p>
+            In Deutschland organisiert kein Staat die Zakat, und gibt es keinen Staat, der das organisiert, bleibst du nach ihm bei zwei Empfängergruppen, den Armen und den Bedürftigen (Folge 6, 00:06:11 bis
+            00:06:17).
+          </p>
+          <p>Kommt die Zakat nicht rechtmäßig an, hast du sie nach ihm islamisch gesehen nicht gezahlt (Folge 6, 00:08:30 bis 00:08:33).</p>
         </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.sadaqa.id}>{H.sadaqa.text}</H2>
         <Fliesstext>
-          <p>Die Zakat ist Pflicht, die Sadaqa ist freiwillig. Für die freiwillige Spende gibt es keine feste Vorgabe, wie viel du gibst.</p>
-          <p>Beide reinigen. So wie die Zakat dich reinigt und deine Seele läutert, macht es die Sadaqa auch.</p>
-          <p>Zinsgeld, das du weggibst, gilt nicht als Sadaqa, du gibst es einfach weg.</p>
           <p>
-            Mehr dazu steht unter <TL to="/blog/spenden-im-islam">{LINKTEXT.spenden}</TL>.
+            Die Zakat ist nach {HOURANI} eine Pflicht von Allah (Folge 6, 00:01:41). Für eine freiwillige Tat wie die Sadaqa gibt es nach ihm keine bestimmte Richtlinie, wie viel du geben musst (Folge 9,
+            00:02:00).
+          </p>
+          <p>So wie die Zakat dich reinigt und deine Seele läutert, macht es nach ihm auch die Sadaqa (Folge 5, 00:07:42).</p>
+          <p>
+            Mehr dazu steht in diesem Beitrag: <TL to="/blog/spenden-im-islam">{LINKTEXT.spenden}</TL>. Wie du dein Depot aufbaust, steht hier: <TL to="/blog/halal-investieren">{LINKTEXT.investieren}</TL>.
           </p>
         </Fliesstext>
       </section>

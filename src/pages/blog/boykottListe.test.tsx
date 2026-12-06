@@ -172,4 +172,21 @@ describe("/blog/boykott-liste", () => {
       if (!deko) expect((img.getAttribute("alt") ?? "").length).toBeGreaterThan(5);
     }
   });
+
+  it("Nacharbeit P3: Titel ohne „BDS-Liste“, Boykott von unten eigene Einstufung, haram-Satz mit Zuschreibung, Linktext nie hinter „im“", () => {
+    const c = zeige();
+    expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/BDS-Liste/);
+    expect(TITEL).toBe("Boykott Liste 2026: welche Marken BDS und andere Quellen nennen");
+    const t = nb(c.textContent);
+    expect(t).not.toMatch(/\b(im|in der|in dem) (Die|Der|Das)\b/);
+    for (const a of c.querySelectorAll('[data-vorlage="beitragstext"] a')) {
+      expect(nb(a.previousSibling?.textContent ?? ""), a.textContent ?? "").not.toMatch(/\b(im|in der)\s*$/);
+    }
+    const coca = [...c.querySelectorAll("tbody tr")].find((z) => nb(z.children[0].textContent) === "Coca-Cola")!;
+    expect(nb(coca.children[2].textContent)).toBe("Boykott von unten, von BDS unterstützt");
+    for (const f of FRAGEN) expect([f.antwort].flat().join(" "), f.frage).not.toMatch(/^(Ja|Nein)\b(?=.*(haram|halal))/);
+    const haram = FRAGEN.find((f) => f.frage.includes("haram"))!;
+    expect([haram.antwort].flat()[0]).toMatch(/^Nach Elias El-Gendy/);
+    expect(t).toContain("Nach Elias El-Gendy, dem Gründer von finanzmuslim, sind Boykott und haram zwei verschiedene Fragen");
+  });
 });

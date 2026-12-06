@@ -57,14 +57,13 @@ describe("/blog/zakat", () => {
         "Kurz gesagt",
         "Was ist Zakat im Islam?",
         "Wer zahlt Zakat?",
-        "Ab welchem Vermögen zahlst du Zakat?",
+        "Wann ist Zakat fällig?",
         "Wie viel Zakat muss man geben?",
-        "Wie berechne ich Zakat auf Aktien und ETFs?",
         "Zakat spenden in Deutschland: an wen geht sie?",
         "Was ist der Unterschied zwischen Zakat und Sadaqa?",
         "Häufige Fragen zu Zakat",
       ],
-      fragenWoertlich: ["Wie berechne ich meine Zakat?", "Zählt mein Girokonto zur Zakat?", "Muss ich auf Krypto Zakat zahlen?"],
+      fragenWoertlich: ["Wann zahle ich meine Zakat?", "Zählt mein Girokonto zur Zakat?"],
     });
   });
 
@@ -76,16 +75,15 @@ describe("/blog/zakat", () => {
     expect(punkte).toBeLessThanOrEqual(5);
   });
 
-  it("Tabelle: der Nisab nach Gold und Silber mit Gramm und Euro aus den Daten", () => {
+  it("Keine Tabelle und kein Nisab-Abschnitt: der Nisab steht in zwei Sätzen mit Euro aus den Daten, die Einzelheiten trägt /blog/nisab", () => {
     const c = zeige();
-    const tabellen = [...c.querySelectorAll("table")];
-    expect(tabellen.length).toBe(1);
-    expect([...tabellen[0].querySelectorAll("thead th")].map((h) => nb(h.textContent))).toEqual(["Maßstab", "Gewicht", `In Euro (${nisabDaten.stand})`]);
-    const t = nb(tabellen[0].textContent);
-    expect(t).toContain(`${nisabDaten.nisabGoldGramm} Gramm`);
-    expect(t).toContain(`${nisabDaten.nisabSilberGramm} Gramm`);
+    expect(c.querySelectorAll("table").length).toBe(0);
+    const t = nb(c.querySelector('[data-vorlage="beitragstext"]')!.textContent);
+    expect(t).toContain(`${nisabDaten.nisabGoldGramm} Gramm Gold`);
+    expect(t).toContain(`${nisabDaten.nisabSilberGramm} Gramm Silber`);
     expect(t).toContain(eur(nisabEuro("gold")));
     expect(t).toContain(eur(nisabEuro("silber")));
+    expect(t).not.toMatch(/Reingehalt|Karat|fängst du wieder bei null|Rechtsschule|hanbal|hanafi|schafi|malik/i);
   });
 
   it("Aufruf: ein fetter Satz im ersten Drittel zum Zakat Rechner, Karte rechts und Schluss zum Rechner, kein Depot-Block, kein Partner", () => {
@@ -119,7 +117,7 @@ describe("/blog/zakat", () => {
   it("Links: Money Page im Text, Rechner, Nisab, Aktien und ETFs, Bereinigung, Halal investieren; Linktexte wie die Titel der Zielseiten", () => {
     const c = zeige();
     const hrefs = [...c.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")!);
-    for (const p of ["/vergleich/depot", "/zakat-rechner", "/blog/nisab", "/blog/zakat-auf-aktien-etf-krypto", "/blog/ertraege-reinigen", "/blog/halal-investieren", "/blog/spenden-im-islam"]) {
+    for (const p of ["/vergleich/depot", "/zakat-rechner", "/blog/nisab", "/blog/zakat-auf-aktien-etf-krypto", "/blog/halal-investieren", "/blog/spenden-im-islam"]) {
       expect(hrefs, p).toContain(p);
     }
     // Alle Adressen sind Routen (SEO107 E3: /blog/spenden-im-islam ist eingehängt).
@@ -138,7 +136,7 @@ describe("/blog/zakat", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/zakat", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(7);
+    expect(FRAGEN.length).toBe(6);
   });
 
   it("Zahlen: Eurobeträge stehen nie von Hand im Text, nur Nisab aus nisab.json und das Beispiel aus dem Code", () => {
@@ -157,5 +155,40 @@ describe("/blog/zakat", () => {
     expect(t).not.toMatch(/ist haram|ist halal|ist verboten|ist erlaubt/i);
     expect(t).toContain("keine Fatwa");
     expect(t).toContain("Keine Anlageberatung");
+  });
+
+  it("Zuschreibung: keine religiöse FAQ-Antwort mit nacktem Ja oder Nein, jede nennt Hourani und eine Folge mit Zeit", () => {
+    for (const f of FRAGEN) {
+      const a = [f.antwort].flat().join(" ");
+      expect(a, f.frage).not.toMatch(/^(Ja|Nein)\b/);
+      expect(a, f.frage).toContain("Sheikh Ibrahim Hourani");
+      expect(a, f.frage).toMatch(/Folge \d+, \d\d:\d\d:\d\d/);
+    }
+    const c = zeige();
+    const text = c.querySelector('[data-vorlage="beitragstext"]')!;
+    for (const p of text.querySelectorAll("p, li")) {
+      if (p.querySelector("a")) continue;
+      const t = nb(p.textContent);
+      if (/Allah|Säule|Pflicht|Gelehrte|islamisch|Mondjahr|Girokont|Empfänger|Sadaqa/.test(t) && !/Zakat Rechner nennt|^Das sind Positionen/.test(t) && t.length > 60) {
+        expect(t, t).toMatch(/Folge \d+/);
+      }
+    }
+  });
+
+  it("Satzbau: kein Linktext hinter „im“ oder „in der“ (Regel 48), kein „im Die“, „im Der“", () => {
+    const c = zeige();
+    const t = nb(c.textContent);
+    expect(t).not.toMatch(/\b(im|in der|in dem) (Die|Der|Das|Zakat Rechner|Nisab 2026)\b/);
+    for (const a of c.querySelectorAll('[data-vorlage="beitragstext"] a')) {
+      const davor = nb(a.previousSibling?.textContent ?? "");
+      expect(davor, a.textContent ?? "").not.toMatch(/\b(im|in der)\s*$/);
+    }
+  });
+
+  it("Geschwister: kein Krypto-Urteil, kein Zinsgeld, keine hanbalitische Zuordnung auf dieser Seite", () => {
+    const c = zeige();
+    const t = nb(c.textContent);
+    expect(t).not.toMatch(/Bitcoin|Zinsgeld|hanbalitisch/i);
+    expect(t).not.toMatch(/je mehr .* desto besser/i);
   });
 });

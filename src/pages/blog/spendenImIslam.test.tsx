@@ -75,7 +75,7 @@ describe("/blog/spenden-im-islam", () => {
     expect(punkte).toBeLessThanOrEqual(5);
   });
 
-  it("Tabelle: Sadaqa gegen Zakat, 2,5 Prozent aus dem Wert", () => {
+  it("Tabelle: Sadaqa gegen Zakat, Pflicht und Höhe mit Folge und Zeit, 2,5 Prozent aus dem Wert", () => {
     const c = zeige();
     const tabellen = [...c.querySelectorAll("table")];
     expect(tabellen.length).toBe(1);
@@ -83,6 +83,8 @@ describe("/blog/spenden-im-islam", () => {
     const t = nb(tabellen[0].textContent);
     expect(t).toContain("2,5 Prozent ab dem Nisab");
     expect(t).toContain("Keine feste Vorgabe");
+    expect(t).not.toMatch(/Was sie bewirkt|Reinigt/);
+    expect(tabellen[0].querySelectorAll("tbody tr").length).toBe(2);
   });
 
   it("Aufruf: ein fetter Satz im ersten Drittel zum Zakat Rechner, Karte rechts und Schluss zum Rechner, kein Depot-Block, kein Partner, keine Spendenorganisation", () => {
@@ -153,5 +155,36 @@ describe("/blog/spenden-im-islam", () => {
     expect(t).not.toMatch(/einfach erklärt/i);
     expect(t).not.toMatch(/ist haram|ist halal|ist verboten|ist erlaubt/i);
     expect(t).toContain("keine Fatwa");
+  });
+
+  it("Zuschreibung: keine FAQ-Antwort ohne Hourani und Folge mit Zeit, kein nacktes Ja oder Nein, jeder religiöse Absatz mit Folge", () => {
+    for (const f of FRAGEN) {
+      const a = [f.antwort].flat().join(" ");
+      expect(a, f.frage).not.toMatch(/^(Ja|Nein)\b/);
+      expect(a, f.frage).toContain("Sheikh Ibrahim Hourani");
+      expect(a, f.frage).toMatch(/Folge \d+, \d\d:\d\d:\d\d/);
+    }
+    const c = zeige();
+    const text = c.querySelector('[data-vorlage="beitragstext"]')!;
+    for (const p of text.querySelectorAll("p, li")) {
+      if (p.querySelector("a")) continue;
+      const t = nb(p.textContent);
+      if (t.length > 40 && !/^Das sind Positionen/.test(t)) expect(t, t).toMatch(/Folge \d+/);
+    }
+  });
+
+  it("Gestrichen: kein „Je mehr … desto besser“, kein Hadith „Kein Besitz hat sich verringert“, in Text, Kurz gesagt, FAQ und Schema", () => {
+    const c = zeige();
+    const alles = nb(c.textContent) + JSON.stringify(FRAGEN) + [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent).join(" ");
+    expect(alles).not.toMatch(/je mehr [^.]{0,40}desto besser/i);
+    expect(alles).not.toMatch(/Kein Besitz hat sich/i);
+  });
+
+  it("Satzbau: kein Linktext hinter „im“ oder „in der“ (Regel 48)", () => {
+    const c = zeige();
+    expect(nb(c.textContent)).not.toMatch(/\b(im|in der|in dem) (Die|Der|Das|Zakat Rechner|Zakat in 2026)\b/);
+    for (const a of c.querySelectorAll('[data-vorlage="beitragstext"] a')) {
+      expect(nb(a.previousSibling?.textContent ?? ""), a.textContent ?? "").not.toMatch(/\b(im|in der)\s*$/);
+    }
   });
 });

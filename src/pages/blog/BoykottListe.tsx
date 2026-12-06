@@ -38,6 +38,9 @@ import {
  * Der Aufruf führt zum bestehenden Boykott-Freebie (FREEBIE_ZIEL): fetter Satz im ersten Drittel, Karte rechts und Schluss. Das Freebie liegt unter einem versteckten
  * Pfad mit noindex (src/data/routen.ts); ob eine öffentliche Seite darauf zeigen soll, ist eine Haltungsfrage der Hauptsitzung (bau-n3.md). Zum Tauschen genügt diese Konstante.
  * Belege je Satz mit Halal-Wort: docs/blog/pruefer-seo106/boykott-liste.txt.belege.md.
+ * Nacharbeit nach P3 (06.12.2026): Titel und H1 nennen nicht mehr „die BDS-Liste“, weil vier von 29 Firmen nicht auf der Seite „What to boycott“ stehen. Jede
+ * Zeile nennt die Quelle, die sie trägt. Die Aussage „Boykott und haram sind zwei Fragen“ steht mit Zuschreibung an Elias El-Gendy (28.10.2026). Kein Satz zu
+ * Zinsen eines Anbieters auf dieser Seite, deshalb kein „laut Anbieter“ nötig. Verweis zum Depot-Vergleich so gebaut, dass der Linktext allein steht (Regel 48).
  */
 
 const PFAD = "/blog/boykott-liste";
@@ -73,7 +76,18 @@ const ZIEL = anzahl("ziel");
 const VON_UNTEN = anzahl("vonUnten");
 const DRUCK = anzahl("druck");
 
-const EINSTUFUNG = { boykott: "Boykott", meiden: "Meiden, wo es geht", stark: "Starker Befund" } as const;
+const EINSTUFUNG = {
+  boykott: "Boykott",
+  untenGestuetzt: "Boykott von unten, von BDS unterstützt",
+  meiden: "Meiden, wo es geht",
+  stark: "Starker Befund",
+} as const;
+/** Fund 11 der Prüfung P3: Firmen im Boykott von unten tragen eine eigene Einstufung, BDS hat diesen Boykott nicht gestartet, sondern unterstützt ihn. */
+const einstufung = (f: BoykottFirma) => (f.gruppe === "vonUnten" ? EINSTUFUNG.untenGestuetzt : EINSTUFUNG[artVon(f)]);
+/** Die Quellen der Firmen außerhalb der BDS-Seite, je Quelle mit den Firmen (aus den Daten). */
+const STARK_QUELLEN = [...new Set(starkeFirmen.map((f) => f.quelle))]
+  .map((q) => `${q} (${starkeFirmen.filter((f) => f.quelle === q).map((f) => f.name).join(", ")})`)
+  .join(" und ");
 
 /** Quelle je Zeile: BDS-Seite mit Stand; die vier Firmen mit eigener Quelle nennen diese und ihren Stand aus `boykottQuellen`. */
 const STAND_AUS_QUELLE = (suche: string): string => {
@@ -113,10 +127,10 @@ export const DATEN_AUSSAGEN = {
 /* ------------------------------------------------------------------ */
 
 /** H1: Hauptwort „Boykott Liste“ vorn, Jahr nur hier (05-system.md Regel 4); Vorschlag der Bauliste (title_heute, Variante 1). */
-export const TITEL = "Boykott Liste 2026: welche Marken auf der BDS-Liste stehen";
+export const TITEL = "Boykott Liste 2026: welche Marken BDS und andere Quellen nennen";
 /** Title-Tag: ohne Jahr, unter 60 Zeichen. */
-export const TITLE_TAG = "Boykott Liste: welche Marken auf der BDS-Liste stehen";
-export const META = `Boykott Liste mit ${alleFirmen.length} Firmen und Marken aus dem Alltag: Grund und Quelle mit Stand in jeder Zeile, nach der Seite der BDS-Bewegung und einer eigenen Quelle.`;
+export const TITLE_TAG = "Boykott Liste: welche Marken BDS und andere Quellen nennen";
+export const META = `Boykott Liste mit ${alleFirmen.length} Firmen und Marken aus dem Alltag: Grund und Quelle mit Stand in jeder Zeile, nach der Seite der BDS-Bewegung und weiteren Quellen.`;
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -145,7 +159,7 @@ const INHALT: InhaltEintrag[] = [
 /* Fragen                                                              */
 /* ------------------------------------------------------------------ */
 
-const grundVon = (f: BoykottFirma) => `Mit der Einstufung „${EINSTUFUNG[artVon(f)]}“ ${quelleVon(f)}. ${f.grund}`;
+const grundVon = (f: BoykottFirma) => `Mit der Einstufung „${einstufung(f)}“ ${quelleVon(f)}. ${f.grund}`;
 
 export const FRAGEN: Frage[] = [
   {
@@ -155,7 +169,8 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Wer legt fest, was auf der Liste steht?",
     antwort: [
-      `${bdsFirmen.length} Firmen nennt die Seite „What to boycott“ der BDS-Bewegung. ${starkeFirmen.length} weitere stehen mit einer eigenen Quelle auf der Liste und tragen die Einstufung „${EINSTUFUNG.stark}“.`,
+      `${bdsFirmen.length} Firmen nennt die Seite „What to boycott“ der BDS-Bewegung.`,
+      `${starkeFirmen.length} weitere stehen mit anderen Quellen auf der Liste und tragen die Einstufung „${EINSTUFUNG.stark}“: ${STARK_QUELLEN}.`,
     ],
   },
   { frage: "Steht Coca-Cola auf der Boykott Liste?", antwort: [`Ja. ${grundVon(firma("Coca-Cola"))}`] },
@@ -167,7 +182,10 @@ export const FRAGEN: Frage[] = [
   },
   {
     frage: "Ist Boykott dasselbe wie haram?",
-    antwort: ["Nein, das sind zwei verschiedene Fragen. Diese Liste urteilt über keine von beiden und gibt nur ihre Quellen wieder."],
+    antwort: [
+      "Nach Elias El-Gendy, dem Gründer von finanzmuslim, sind Boykott und haram zwei verschiedene Fragen (Aussage vom 28.10.2026).",
+      "Diese Liste urteilt über keine von beiden und gibt nur ihre Quellen wieder.",
+    ],
   },
   {
     frage: "Wie aktuell ist die Boykott Liste?",
@@ -269,11 +287,11 @@ const BoykottListe = () => (
       {/* Antwort zuerst: Hauptwort vorn, Zahl der Firmen, BDS-Bewegung als Name, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Boykott Liste: {alleFirmen.length} Firmen aus dem Alltag. {bdsFirmen.length} nennt die BDS-Bewegung auf ihrer Seite „What to boycott“, {starkeFirmen.length} weitere stehen mit einer eigenen Quelle
+          Boykott Liste: {alleFirmen.length} Firmen aus dem Alltag. {bdsFirmen.length} nennt die BDS-Bewegung auf ihrer Seite „What to boycott“, {starkeFirmen.length} weitere stehen mit anderen Quellen
           darauf (Stand {BOYKOTT_STAND}).
         </p>
         <p>
-          Jede Zeile nennt Grund und Quelle mit Stand. Wer sein Geld anlegt, vergleicht Depots im <TL to={DEPOT}>{LINKTEXT.depot}</TL>.
+          Jede Zeile nennt Grund und Quelle mit Stand. Wer sein Geld anlegen will, findet diesen Vergleich: <TL to={DEPOT}>{LINKTEXT.depot}</TL>.
         </p>
       </Fliesstext>
 
@@ -285,10 +303,10 @@ const BoykottListe = () => (
               {alleFirmen.length} Firmen in {bereiche.length} Bereichen, Stand {BOYKOTT_STAND}.
             </li>
             <li>
-              {bdsFirmen.length} stehen auf der Seite „What to boycott“ der BDS-Bewegung, {starkeFirmen.length} haben eine eigene Quelle.
+              {bdsFirmen.length} stehen auf der Seite „What to boycott“ der BDS-Bewegung, {starkeFirmen.length} haben andere Quellen.
             </li>
             <li>Die Liste gibt ihre Quellen wieder und urteilt nicht selbst.</li>
-            <li>Boykott und haram sind zwei verschiedene Fragen.</li>
+            <li>Nach Elias El-Gendy sind Boykott und haram zwei verschiedene Fragen (28.10.2026).</li>
           </ul>
         </Fliesstext>
       </section>
@@ -303,11 +321,11 @@ const BoykottListe = () => (
           <p>
             {ZIEL} Firmen sind als Boykott-Ziel eingestuft, {VON_UNTEN} im unterstützten Boykott von unten und {DRUCK} als Druck-Ziel.
           </p>
-          <p>Bei den Druck-Zielen ruft BDS zum Boykott auf, wenn es vernünftige Alternativen gibt. In der Tabelle heißt das „Boykott“ und „Meiden, wo es geht“.</p>
           <p>
-            Dazu kommen {starkeFirmen.length} Firmen mit der Einstufung „{EINSTUFUNG.stark}“. Sie stehen nicht auf der Seite „What to boycott“, aber eine eigene Quelle nennt die Verwicklung. Die Quelle steht in jeder
-            Zeile.
+            Bei den Druck-Zielen ruft BDS zum Boykott auf, wenn es vernünftige Alternativen gibt. In der Tabelle heißen die Stufen „Boykott“, „{EINSTUFUNG.untenGestuetzt}“ und „Meiden, wo es geht“.
           </p>
+          <p>Dazu kommen {starkeFirmen.length} Firmen mit der Einstufung „{EINSTUFUNG.stark}“. Sie stehen nicht auf der Seite „What to boycott“, aber andere Quellen nennen die Verwicklung.</p>
+          <p>Diese Quellen sind: {STARK_QUELLEN}. Die Quelle steht in jeder Zeile.</p>
         </Fliesstext>
       </section>
 
@@ -331,7 +349,7 @@ const BoykottListe = () => (
                 zeilen={b.firmen.map((f) => ({
                   schluessel: f.name,
                   merkmal: f.name,
-                  werte: [f.alltag, EINSTUFUNG[artVon(f)], f.grund, quelleVon(f)],
+                  werte: [f.alltag, einstufung(f), f.grund, quelleVon(f)],
                 }))}
               />
             </div>
@@ -388,7 +406,8 @@ const BoykottListe = () => (
       <section>
         <H2 id={H.haram.id}>{H.haram.text}</H2>
         <Fliesstext>
-          <p>Nein, das sind zwei verschiedene Fragen. Diese Liste urteilt über keine von beiden und gibt nur ihre Quellen wieder.</p>
+          <p>Nach Elias El-Gendy, dem Gründer von finanzmuslim, sind Boykott und haram zwei verschiedene Fragen (Aussage vom 28.10.2026).</p>
+          <p>Diese Liste urteilt über keine von beiden und gibt nur ihre Quellen wieder.</p>
         </Fliesstext>
       </section>
 
@@ -400,8 +419,7 @@ const BoykottListe = () => (
           </p>
           <p>
             Bei den Firmen mit der Einstufung „{EINSTUFUNG.stark}“ nennt die Zeile die Quelle und ihren Stand:{" "}
-            {[...new Set(starkeFirmen.map((f) => f.quelle))].map((q) => `${q} (${starkeFirmen.filter((f) => f.quelle === q).map((f) => f.name).join(", ")})`).join(" und ")}. Die Links stehen unten auf der
-            Seite.
+            {STARK_QUELLEN}. Die Links stehen unten auf der Seite.
           </p>
         </Fliesstext>
       </section>

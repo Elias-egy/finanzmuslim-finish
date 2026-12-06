@@ -18,8 +18,9 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
  * /blog/spenden-im-islam, neue Seite im Muster Wissensbeitrag (Nacht SEO107, 06.12.2026, Bau-Helfer N3, Zeile N16 der Bauliste, Blatt 05-system.md Abschnitt 3.4).
  * Hauptwort „spenden im islam“ (480 Suchen, KD 12) wortgleich vorn in Title-Tag, H1 und erstem Satz; Nebenwörter „spenden islam“ (590) und „sadaqa“ (480)
  * stehen im Text und als H2 „Was ist Sadaqa?“.
- * Religiöse Aussagen sind die des Entwurfs data/seo/quellen/semrush-2026-12/beitragsplan/entwuerfe/spenden-im-islam.md (Belege B1 bis B28) in der Sache
- * unverändert, ohne den gesperrten Zusatz im Titel und ohne Namen des Gelehrten. Belege je Satz: docs/blog/pruefer-seo106/spenden-im-islam.txt.belege.md.
+ * Nacharbeit nach P3 (06.12.2026): Jede religiöse Aussage steht mit Zuschreibung und Fundstelle („Sheikh Ibrahim Hourani, Folge N, Zeit“), keine in der Stimme der
+ * Seite. Gestrichen: „Je mehr du gibst, desto besser“ (nur eine verdorbene Transkriptionszeile, Folge 9 00:05:29), der Hadith „Kein Besitz hat sich verringert“
+ * (Sprecher in Folge 5 00:04:26 unsicher). Belege je Satz: docs/blog/pruefer-seo106/spenden-im-islam.txt.belege.md.
  * Keine Spendenorganisation genannt oder verlinkt, kein Betrag in Euro, kein Partner. Der Aufruf führt zum Zakat Rechner (Spalte aufruf_ziel der Bauliste):
  * fetter Satz im ersten Drittel, Karte rechts und Schluss; dazu der Verweis auf /blog/zakat.
  */
@@ -45,7 +46,7 @@ export const LINKTEXT = {
 /* Daten                                                               */
 /* ------------------------------------------------------------------ */
 
-/** Zakat ist ein Vierzigstel, also 2,5 Prozent (Entwurf B24). */
+/** 2,5 Prozent (Entwurf B24; als Aussage trägt Folge 17 00:55:54, Folge 21 hat unsichere Sprecher). */
 const SATZ = 0.025;
 const SATZ_TEXT = `${(SATZ * 100).toLocaleString("de-DE")} Prozent`;
 
@@ -66,7 +67,7 @@ export const TITEL = "Spenden im Islam 2026: was Sadaqa ist und wie viel du gibs
 /** Title-Tag nach dem Entwurf: „Spenden im Islam: was Sadaqa ist und wie viel du gibst“, ohne Jahr, unter 60 Zeichen. */
 export const TITLE_TAG = "Spenden im Islam: was Sadaqa ist und wie viel du gibst";
 export const META =
-  "Spenden im Islam: was Sadaqa ist, warum Spenden kein Verlust sind, wie viel du geben kannst und warum gespendetes Zinsgeld für dich nicht als Sadaqa zählt.";
+  "Spenden im Islam nach Sheikh Ibrahim Hourani: was Sadaqa ist, ob Spenden ärmer machen, welche Höhe es gibt und wie es sich mit gespendetem Zinsgeld verhält.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -96,33 +97,47 @@ const INHALT: InhaltEintrag[] = [
 /* Fragen                                                              */
 /* ------------------------------------------------------------------ */
 
+const HOURANI = "Sheikh Ibrahim Hourani";
+
 export const FRAGEN: Frage[] = [
   {
     frage: "Was ist Sadaqa?",
-    antwort: ["Die freiwillige Spende. Du gibst sie in der Gewissheit, dass Allah dir vergilt. Anders als die Zakat ist sie keine Pflicht."],
+    antwort: [
+      `Nach ${HOURANI} eine freiwillige Tat, anders als die Zakat keine Pflicht (Folge 9, 00:02:00).`,
+      `Du gibst sie in der Gewissheit, dass Allah dich dafür vergilt (Folge 5, 00:00:14).`,
+    ],
   },
   {
     frage: "Wie viel sollte ich spenden?",
-    antwort: ["Eine feste Vorgabe gibt es nicht. Je mehr, desto besser, sagt der Gelehrte."],
+    antwort: [
+      `Nach ${HOURANI} gibt es für eine freiwillige Tat keine bestimmte Richtlinie, wie viel du geben musst (Folge 9, 00:02:00).`,
+      `Der Hadith von Sa'd ibn Abi Waqqas, den er erzählt, endet mit: „ein Drittel und ein Drittel ist viel“ (Folge 18, 00:42:13).`,
+    ],
   },
   {
     frage: "Macht Spenden mich ärmer?",
     antwort: [
-      "Ein Hadith sagt: Kein Besitz hat sich jemals durch eine Sadaqa verringert. Der Gelehrte sieht das auch bildlich.",
-      "Was du spendest, überweist du von deinem Dunya-Konto auf dein Akhira-Konto.",
+      `Nach ${HOURANI} geht es dir durch das Spenden nicht schlechter (Folge 5, 00:03:51 bis 00:03:56).`,
+      `Er vergleicht es mit zwei Konten: Du überweist vom Dunya-Konto aufs Akhira-Konto (Folge 5, 00:04:31 bis 00:04:35).`,
     ],
   },
   {
     frage: "Ist es schlimm, wenn ich nie spende?",
-    antwort: ["Erfüllst du deine Pflichten wie die Zakat, bist du nicht komplett geizig, auch wenn du sonst nie spendest. Der beste Zustand ist es aber nicht."],
+    antwort: [
+      `Nach ${HOURANI} kann man dich nicht komplett geizig nennen, wenn du deine Pflichten wie die Zakat erfüllst und sonst nie spendest (Folge 9, 00:01:10 bis 00:02:19).`,
+      `Der beste Zustand ist es aber nicht (Folge 9, 00:02:23).`,
+    ],
   },
   {
     frage: "Zählt gespendetes Zinsgeld als Sadaqa?",
-    antwort: ["Nein. Du gibst es weg, als Sadaqa gilt es für dich nicht."],
+    antwort: [`Nach ${HOURANI} gilt es für die Person nicht als Sadaqa, sie gibt das Geld einfach weg (Folge 13, 00:11:27).`],
   },
   {
     frage: "Was ist der Unterschied zwischen Zakat und Sadaqa?",
-    antwort: [`Die Zakat ist Pflicht und beträgt ${SATZ_TEXT}, sobald dein Vermögen den Nisab erreicht. Die Sadaqa ist freiwillig und hat keine feste Höhe.`],
+    antwort: [
+      `Nach ${HOURANI} ist die Zakat eine Pflicht von Allah (Folge 6, 00:01:41) und beträgt ${SATZ_TEXT} (Folge 17, 00:55:54), sobald ein Mondjahr über dem Nisab vergeht (Folge 7, 00:05:13).`,
+      `Die Sadaqa ist freiwillig und hat keine feste Höhe (Folge 9, 00:02:00).`,
+    ],
   },
 ];
 
@@ -203,13 +218,14 @@ const SpendenImIslam = () => (
       schluss={<Base44Schluss {...SCHLUSS} logos={[]} anbieter="Zakat Rechner" />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst: Hauptwort vorn, Name „Sadaqa“, die Zahl 2,5 Prozent, unter 300 Zeichen (B1, B4, B24, B26). */}
+      {/* Antwort zuerst: Hauptwort vorn, Zuschreibung und Fundstelle, Name „Sadaqa“, die Zahl 2,5 Prozent, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Spenden im Islam heißen Sadaqa und sind freiwillig. Anders als bei der Zakat mit ihren {SATZ_TEXT} ab dem Nisab gibt es keine feste Höhe. Die Sadaqa reinigt dich von Habgier und Geiz.
+          Spenden im Islam heißen nach {HOURANI} Sadaqa und sind freiwillig (Folge 9, 00:02:00). Bei der Zakat sind es {SATZ_TEXT} ab dem Nisab (Folge 17, 00:55:54), für die Sadaqa gibt es keine feste Höhe.
         </p>
         <p>
-          Die Pflicht dahinter steht im Beitrag <TL to="/blog/zakat">{LINKTEXT.zakat}</TL>. Ob du über dem Nisab liegst, zeigt der <TL to={RECHNER}>{LINKTEXT.rechner}</TL>.
+          Die Pflicht dahinter erklärt dieser Beitrag: <TL to="/blog/zakat">{LINKTEXT.zakat}</TL>. Ob du über dem Nisab liegst, rechnet dir dieses Werkzeug aus:{" "}
+          <TL to={RECHNER}>{LINKTEXT.rechner}</TL>.
         </p>
       </Fliesstext>
 
@@ -217,21 +233,22 @@ const SpendenImIslam = () => (
         <H2 id={H.kurz.id}>{H.kurz.text}</H2>
         <Fliesstext>
           <ul>
-            <li>Sadaqa ist die freiwillige Spende im Islam.</li>
-            <li>Sie ist empfehlenswert, aber anders als die Zakat keine Pflicht.</li>
-            <li>Eine feste Höhe gibt es nicht. Je mehr du gibst, desto besser.</li>
-            <li>Spenden verringern deinen Besitz nicht, sagt ein Hadith.</li>
-            <li>Gespendetes Zinsgeld gilt für dich nicht als Sadaqa.</li>
+            <li>Sadaqa ist nach {HOURANI} die freiwillige Spende, anders als die Zakat keine Pflicht (Folge 9, 00:02:00).</li>
+            <li>Eine feste Höhe gibt es nach ihm nicht (Folge 9, 00:02:00).</li>
+            <li>Mit ihr zeigst du nach ihm dein Ikhlas, und sie reinigt von Habgier und Geiz (Folge 5, 00:00:00 und 00:00:05).</li>
+            <li>Spenden machen dich nach ihm nicht ärmer (Folge 5, 00:03:51 bis 00:03:56).</li>
+            <li>Gespendetes Zinsgeld gilt nach ihm für dich nicht als Sadaqa (Folge 13, 00:11:27).</li>
           </ul>
+          <p>Das sind Positionen von {HOURANI}, keine Fatwa.</p>
         </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
-          <p>Sadaqa ist eine freiwillige Gabe. Du gibst sie in der Gewissheit, dass Allah dir vergilt, was du tust.</p>
-          <p>Mit der Sadaqa zeigst du dein Ikhlas. Sie beweist auch, dass du wirklich an die Akhira glaubst.</p>
-          <p>So wie die Zakat dich reinigt und deine Seele läutert, macht es die Sadaqa auch.</p>
+          <p>Sadaqa ist nach {HOURANI} eine freiwillige Tat. Du gibst sie in der Gewissheit, dass Allah dich für das vergilt, was du tust (Folge 5, 00:00:14).</p>
+          <p>Mit der Sadaqa zeigst du nach ihm dein Ikhlas, sie beweist, dass du freigiebig bist und wirklich an die Akhira glaubst (Folge 5, 00:00:00 bis 00:00:08).</p>
+          <p>So wie die Zakat dich reinigt und deine Seele läutert, macht es nach ihm auch die Sadaqa (Folge 5, 00:07:42).</p>
         </Fliesstext>
       </section>
 
@@ -240,90 +257,79 @@ const SpendenImIslam = () => (
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel="Frage"
-            beschriftung="Sadaqa und Zakat im Vergleich: Pflicht, Höhe und Wirkung"
+            beschriftung={`Sadaqa und Zakat nach ${HOURANI}: Pflicht und Höhe, jeweils mit Folge und Zeit`}
             spalten={["Sadaqa", "Zakat"]}
             zeilen={[
-              { schluessel: "pflicht", merkmal: "Pflicht?", werte: ["Nein, freiwillig", "Ja"] },
-              { schluessel: "hoehe", merkmal: "Wie viel?", werte: ["Keine feste Vorgabe", `${SATZ_TEXT} ab dem Nisab`] },
-              { schluessel: "wirkung", merkmal: "Was sie bewirkt", werte: ["Reinigt von Habgier und Geiz", "Reinigt und läutert die Seele"] },
+              { schluessel: "pflicht", merkmal: "Pflicht?", werte: ["Nein, freiwillig (Folge 9, 00:02:00)", "Ja, Pflicht von Allah (Folge 6, 00:01:41)"] },
+              {
+                schluessel: "hoehe",
+                merkmal: "Wie viel?",
+                werte: ["Keine feste Vorgabe (Folge 9, 00:02:00)", `${SATZ_TEXT} ab dem Nisab (Folge 17, 00:55:54 und Folge 7, 00:05:13)`],
+              },
             ]}
           />
         </div>
-        <Fliesstext>
-          <p>Die Zakat ist Pflicht, die Sadaqa ist freiwillig.</p>
-        </Fliesstext>
       </section>
 
       {/* Aufruf (aufruf_ziel N16): fetter Satz im ersten Drittel zum Zakat Rechner. Kein Partner, kein Depot-Block. */}
-      <Base44SatzAufruf
-        frage="Sadaqa ist freiwillig, die Zakat ist Pflicht. Ob du über dem Nisab liegst, zeigt dir der Zakat Rechner."
-        linkText="Zum Zakat Rechner"
-        ziel={RECHNER}
-        stelle="text-drittel"
-      />
+      <Base44SatzAufruf frage="Ob du über dem Nisab liegst, zeigt dir der Zakat Rechner." linkText="Zum Zakat Rechner" ziel={RECHNER} stelle="text-drittel" />
 
       <section>
         <H2 id={H.verlust.id}>{H.verlust.text}</H2>
         <Fliesstext>
-          <p>Im Koran heißt es: Allah zerstört Riba, also den Zins, und lässt die Sadaqa wachsen und gedeihen.</p>
-          <p>Ein Hadith sagt: Kein Besitz hat sich jemals durch eine Sadaqa verringert. Der Gelehrte sagt direkt danach, das kann man auch bildlich sehen.</p>
-          <p>
-            Sieh es wie zwei Konten bei der Bank, ein Dunya-Konto und ein Akhira-Konto. Spendest du, überweist du vom einen aufs andere. Alles, was du auf dein Akhira-Konto überweist, ist dein
-            eigentliches Kapital.
-          </p>
-          <p>Und die Gedanken, die dich vom Spenden abhalten? Die sind nach dem Gelehrten sehr stark vom Schaitan beeinflusst.</p>
+          <p>{HOURANI} sagt unter Verweis auf einen Vers: Allah zerstört Riba und lässt die Sadaqa wachsen und gedeihen (Folge 2, 00:00:43).</p>
+          <p>Nach ihm geht es dir durch das Spenden nicht schlechter (Folge 5, 00:03:51 bis 00:03:56).</p>
+          <p>Er beschreibt es als zwei Konten bei der Bank, ein Dunya-Konto und ein Akhira-Konto. Spendest du, überweist du vom einen aufs andere (Folge 5, 00:04:31 bis 00:04:35).</p>
+          <p>Alles, was du auf dein Akhira-Konto überweist, ist nach ihm dein eigentliches Kapital (Folge 5, 00:03:48).</p>
+          <p>Die Gedanken, die dich vom Spenden abhalten, sind nach ihm sehr stark vom Schaitan beeinflusst (Folge 5, 00:04:15).</p>
         </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.wieviel.id}>{H.wieviel.text}</H2>
         <Fliesstext>
-          <p>Außerhalb der Pflichten wie der Zakat gibt es keine feste Vorgabe, wie viel du freiwillig gibst.</p>
-          <p>Schau zuerst nüchtern, wo eine Spende Sinn ergibt und wo weniger. Dann kommt die Frage nach der Höhe: Was hält dich davon ab, den größten Schein in deinem Geldbeutel zu geben?</p>
-          <p>Je mehr du spendest, desto besser, sagt der Gelehrte.</p>
-          <p>
-            Geizig ist hier, wer bei den Pflichten geizt, die Allah einem auferlegt hat, etwa bei der Zakat. Erfüllst du diese Pflichten und spendest sonst nie, bist du nicht komplett geizig.
-            Der beste Zustand ist es aber nicht.
-          </p>
-          <p>Denn Allah droht, uns auszuwechseln, wenn wir nicht auf dem Wege Allahs spenden.</p>
-          <p>
-            In einem Hadith fragt Sa'd ibn Abi Waqqas, ob er sein ganzes Geld spenden kann. Es ging um sein Erbe, vor seinem Tod. Die Antwort endet mit: „ein Drittel und ein Drittel ist viel.“
-          </p>
+          <p>Nach {HOURANI} gibt es für eine freiwillige Tat keine bestimmte Richtlinie, wie viel du geben musst (Folge 9, 00:02:00).</p>
+          <p>Er sagt, man solle zuerst rational schauen, wo eine Spende Sinn ergibt und wo weniger (Folge 5, 00:00:26).</p>
+          <p>Dann stellt er die Frage: Was hält dich davon ab, den größten Schein in deinem Geldbeutel zu geben? (Folge 5, 00:00:40).</p>
+          <p>Geizig ist nach ihm, wer bei den Pflichten geizt, die Allah einem auferlegt hat, etwa bei der Zakat (Folge 9, 00:01:10 bis 00:01:16).</p>
+          <p>Wer diese Pflichten erfüllt und sonst nie spendet, den kann man nach ihm nicht komplett geizig nennen (Folge 9, 00:02:14 bis 00:02:19). Der beste Zustand ist es aber nicht (Folge 9, 00:02:23).</p>
+          <p>Er erinnert daran, dass Allah droht, uns auszuwechseln, wenn wir nicht auf dem Wege Allahs spenden (Folge 9, 00:02:27).</p>
+          <p>Er erzählt auch den Hadith von Sa'd ibn Abi Waqqas, der unterwegs krank wurde und nicht wusste, ob er es überlebt (Folge 18, 00:41:48 bis 00:41:57).</p>
+          <p>Sa'd fragt, ob er sein ganzes Geld spenden kann, dann die Hälfte, dann ein Drittel. Die Antwort endet mit: „ein Drittel und ein Drittel ist viel.“ (Folge 18, 00:42:03 bis 00:42:13).</p>
         </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.nachrechnen.id}>{H.nachrechnen.text}</H2>
         <Fliesstext>
-          <p>
-            Der Prophet ﷺ hat sieben Gruppen beschrieben, die am Tag der Auferstehung unter einem Schatten versammelt werden. Zu ihnen gehört eine Person, bei der die linke Hand nicht weiß, was
-            die rechte gespendet hat.
-          </p>
-          <p>Der Gelehrte erklärt das so: Du greifst in deine Tasche, nimmst irgendwas und gibst es. Wie viel es war, interessiert dich nicht.</p>
+          <p>{HOURANI} erzählt von sieben Gruppen, die der Prophet beschrieben hat und die am Tag der Auferstehung unter einem Schatten versammelt werden (Folge 5, 00:05:04 bis 00:05:09).</p>
+          <p>Zu ihnen gehört eine Person, bei der die linke Hand nicht weiß, was die rechte gespendet hat (Folge 5, 00:05:09 bis 00:05:13).</p>
+          <p>Er erklärt das so: Du greifst in deine Tasche, nimmst irgendwas und gibst es, ohne dass es dich interessiert, wie viel es war (Folge 5, 00:05:13 bis 00:05:18).</p>
         </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.challenges.id}>{H.challenges.text}</H2>
         <Fliesstext>
-          <p>Der Gelehrte gibt dir zwei Challenges mit.</p>
-          <p>Die erste ist die schwerere. In einem Vers heißt es: „ihr werdet nicht die Stufe von der Güte, von Al-Birr erreichen, bis ihr von dem ausgebt, was ihr liebt.“</p>
-          <p>Setz das einmal im Leben um. Du hast dir gerade etwas gekauft, das du richtig magst, und freust dich darüber. Genau dann spendest du es.</p>
+          <p>{HOURANI} gibt zwei Challenges mit (Folge 5, 00:05:28 und 00:06:16).</p>
+          <p>Bei der ersten nennt er den Vers, in dem Allah sagt: „ihr werdet nicht die Stufe von der Güte, von Al-Birr erreichen, bis ihr von dem ausgebt, was ihr liebt.“ (Folge 5, 00:05:28 bis 00:05:38).</p>
+          <p>Diesen Vers soll nach ihm jeder Muslim mindestens einmal im Leben praktizieren (Folge 5, 00:05:40 bis 00:05:47).</p>
+          <p>Sein Beispiel: Du hast dir gerade etwas gekauft, das du richtig magst. Genau dann gibst du es weg (Folge 5, 00:05:47 bis 00:05:56).</p>
           <p>
-            Die zweite geht beim Freitagsgebet. Meist sammelt die Moschee dort Spenden. Dann gibst du den größten Schein, den du im Geldbeutel hast, und nicht die kleinen Münzen. Lass den
-            Geldbeutel nicht absichtlich im Auto.
+            Die zweite geht beim Jummah, wo die Moscheen meistens Spenden sammeln. Du gibst das größte Geldformat, das du im Geldbeutel hast, und nicht die kleinen Münzen (Folge 5, 00:06:16 bis 00:06:28).
           </p>
+          <p>Den Geldbeutel nimmst du mit und lässt ihn nicht im Auto, um dich nicht auszutricksen (Folge 5, 00:07:08 bis 00:07:10).</p>
         </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.zinsgeld.id}>{H.zinsgeld.text}</H2>
         <Fliesstext>
-          <p>Hast du Zinsen bekommen und gibst sie weg, nennt man das zwar Spende. Als Sadaqa gilt es für dich aber nicht, du gibst es einfach weg.</p>
-          <p>Der Gelehrte sagt auch, wofür das Geld gehen kann. Nicht für den Bau einer Moschee und nicht für Koranausgaben, sondern zum Beispiel für Essen und Trinken an Arme.</p>
-          <p>Und er sagt dazu: Dass du das Geld weggibst, erlaubt dir nicht, das Konto zu haben.</p>
+          <p>Hast du Zinsen bekommen und gibst sie weg, nennt man das nach {HOURANI} zwar Spende, als Sadaqa gilt es für die Person aber nicht, sie gibt das Geld einfach weg (Folge 13, 00:11:27).</p>
+          <p>Wofür das Geld gehen kann, nennt er so: nicht für den Bau einer Moschee und nicht für Koranausgaben, sondern zum Beispiel für Essen und Trinken an Arme (Folge 13, 00:11:05 bis 00:11:11).</p>
+          <p>Dazu sagt er: Dass du das Geld weggibst, erlaubt dir nicht, das Konto zu haben (Folge 13, 00:11:33).</p>
           <p>
-            Mehr dazu steht unter <TL to="/blog/zinsen-im-islam">{LINKTEXT.zinsen}</TL> und unter <TL to="/blog/ertraege-reinigen">{LINKTEXT.bereinigung}</TL>.
+            Mehr dazu: <TL to="/blog/zinsen-im-islam">{LINKTEXT.zinsen}</TL>. Wie du Erträge reinigst, steht hier: <TL to="/blog/ertraege-reinigen">{LINKTEXT.bereinigung}</TL>.
           </p>
         </Fliesstext>
       </section>
