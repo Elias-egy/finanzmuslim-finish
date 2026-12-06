@@ -1,0 +1,131 @@
+import { render } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import Erbe, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/Erbe";
+import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
+import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
+import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
+import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+
+/** SEO107 Nacht (06.12.2026), Helfer W5, Zeile L40: /blog/erbe im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. */
+describe("/blog/erbe", () => {
+  beforeAll(() => {
+    const leer = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+    vi.stubGlobal("ResizeObserver", leer);
+    vi.stubGlobal("IntersectionObserver", leer);
+  });
+  afterEach(() => {
+    document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
+  });
+  const nr1 = topDrei()[0];
+  const zeige = () =>
+    render(
+      <MemoryRouter initialEntries={["/blog/erbe"]}>
+        <Erbe />
+      </MemoryRouter>,
+    ).container;
+
+  it("Kopf: Hauptwort „Islamisches Erbrecht“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Depot, F-Bild", () => {
+    const c = zeige();
+    expect(TITEL).toBe("Islamisches Erbrecht: was in Deutschland zählt");
+    pruefeKopf(c, {
+      hauptwort: "Islamisches Erbrecht",
+      titel: TITEL,
+      titleTag: TITLE_TAG,
+      meta: META,
+      rubrik: "Depot",
+      veroeffentlicht: "16.08.2026",
+      aktualisiert: "06.12.2026",
+    });
+  });
+
+  it("Antwort zuerst: Hauptwort vorn, Name Hourani und Zahl, Money Page im ersten Drittel", () => {
+    const c = zeige();
+    pruefeAntwortZuerst(c, { hauptwort: "Islamisches Erbrecht", namen: ["Hourani"], moneyPage: "/vergleich/depot" });
+    const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
+    expect(erste).toContain("1/3");
+    expect(erste).toContain("Deutschland");
+  });
+
+  it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
+    for (const [k, v] of Object.entries(DATEN_AUSSAGEN)) expect(v, k).toBe(true);
+  });
+
+  it("Überschriften: jede H2 eine Frage, die Nebenwörter „erbe im islam“, „erbrecht islam“ und „islamisches testament“ stehen als H2, Absätze kurz, keine Verbotswörter", () => {
+    const c = zeige();
+    pruefeAufbau(c, {
+      h2: [
+        "Kurz gesagt",
+        "Was ist islamisches Erbrecht?",
+        "Wie funktioniert das Erbe im Islam?",
+        "Wer erbt nach dem Erbrecht im Islam?",
+        "Erbt ein Mann im Islam immer doppelt so viel wie eine Frau?",
+        "Gilt das islamische Erbrecht in Deutschland automatisch?",
+        "Wie schreibe ich ein islamisches Testament?",
+        "Was regelst du zu Lebzeiten?",
+        "Häufige Fragen zum islamischen Erbrecht",
+      ],
+      fragenWoertlich: ["Was ist islamisches Erbrecht?", "Wie funktioniert das Erbe im Islam?", "Wie schreibe ich ein islamisches Testament?"],
+    });
+  });
+
+  it("Tabelle: nur das Beispiel, das Hourani durchrechnet, keine Anteile ohne Quelle", () => {
+    const c = zeige();
+    const tabellen = [...c.querySelectorAll("table")];
+    expect(tabellen.length).toBe(1);
+    expect([...tabellen[0].querySelectorAll("thead th")].map((h) => nb(h.textContent))).toEqual(["Wer", "Anteil", "So sagt es Hourani"]);
+    const zeilen = [...tabellen[0].querySelectorAll("tbody tr")].map((z) => nb(z.textContent));
+    expect(zeilen.length).toBe(3);
+    expect(zeilen[0]).toContain("Tochter");
+    expect(zeilen[0]).toContain("1/2");
+    expect(zeilen[1]).toContain("Mutter");
+    expect(zeilen[1]).toContain("1/6");
+    expect(zeilen[2]).toContain("Vater");
+    // die alte Anteilstabelle (Ehefrau 1/8, Ehemann 1/4 und weitere) hatte keine Quelle
+    const t = nb(c.textContent);
+    expect(t).not.toMatch(/Ehefrau|Ehemann|1\/8|zwei oder mehr Töchter/i);
+  });
+
+  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+    const c = zeige();
+    pruefeAufrufe(c, {
+      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
+      top3Ziel: TOP3_ZIEL,
+      matchTitel: selbsttestTitel("depot", depotAnzahl),
+      matchZiel: MATCH_ZIEL,
+      einsTitel: `Platz ${nr1.platz} von ${depotAnzahl} Depots: ${nr1.anbieter.name}`,
+      einsZiel: nr1.anbieter.link!,
+      nr1Ziel: nr1.anbieter.link!,
+    });
+    expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
+  });
+
+  it("Links: Money Page, Zakat Rechner, Nisab, Zakat auf Aktien und Versicherungen, nur Adressen, die es gibt", () => {
+    const c = zeige();
+    pruefeLinks(c, {
+      pflicht: ["/vergleich/depot", "/zakat-rechner", "/blog/nisab", "/blog/zakat-auf-aktien-etf-krypto", "/blog/sind-versicherungen-haram"],
+      geschwisterMin: 3,
+    });
+  });
+
+  it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
+    const c = zeige();
+    pruefeSchema(c, { url: "https://finanzmuslim.com/blog/erbe", faqFragen: FRAGEN.map((f) => f.frage) });
+    expect(FRAGEN.length).toBe(7);
+  });
+
+  it("Zahlen: kein Eurobetrag im Text, das Erklärbild nennt nur Stufen", () => {
+    const c = zeige();
+    const t = ohneKarte(c.querySelector('[data-vorlage="beitragstext"]')!);
+    expect([...t.matchAll(/\d[\d.,]*\s?(?:€|Euro)/g)].map((m) => m[0])).toEqual([]);
+  });
+
+  it("Der alte Text ohne Quelle ist weg: kein „Miteigentümer“, keine Anteile für Ehepartner, keine Aussage zur Einordnung der 2:1-Regel „heute diskutiert“", () => {
+    const t = nb(zeige().textContent);
+    expect(t).not.toMatch(/heute diskutiert|bekannte Überlieferung|Fall in Ägypten|Gelehrter in Ägypten/);
+  });
+});

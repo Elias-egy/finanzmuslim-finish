@@ -1,348 +1,390 @@
-import Seo, { beitragJsonLd } from "@/components/Seo";
-import BeitragSeite, { type BeitragAbschnitt, type BeitragFrage } from "@/components/BeitragSeite";
-import { IlluErbeStufen } from "@/components/illu";
+import Seo from "@/components/Seo";
+import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
+import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
 import {
-  B,
-  Beispiel,
-  Bild,
-  Checkliste,
-  Frage,
-  Hinweis,
-  L,
-  Merksatz,
-  PasstDazu,
-  Schritte,
-  Tabelle,
-} from "@/components/beitrag";
+  Base44Aufruf,
+  Base44AufrufRechts,
+  Base44Inhalt,
+  Base44Kopf,
+  Base44Schluss,
+  Base44Seite,
+  Base44Titelbild,
+  PartnerHinweis,
+  SELBSTTEST_TEXT,
+  type InhaltEintrag,
+  selbsttestTitel,
+} from "@/components/blog/bestenlisteBase44";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
+import { TITELBILD_F_JPG } from "@/data/titelbilder";
+import { IlluErbeStufen } from "@/components/illu";
 
-const abschnitte: BeitragAbschnitt[] = [
-  {
-    id: "reihenfolge",
-    titel: "Vier Stufen, bevor jemand etwas erbt",
-    inhalt: (
-      <>
-        <p>
-          Das islamische Erbrecht teilt nicht als Erstes auf. Vorher werden drei Dinge abgezogen, und zwar in
-          dieser Reihenfolge.
-        </p>
-        <Bild text="Erst Beerdigung, dann Schulden, dann das Vermächtnis. Verteilt wird, was danach noch da ist.">
-          <IlluErbeStufen />
-        </Bild>
-        <Schritte
-          schritte={[
-            {
-              titel: "Beerdigung",
-              text: "Die Kosten der Bestattung werden zuerst aus dem Nachlass gedeckt, angemessen und ohne Aufwand.",
-            },
-            {
-              titel: "Schulden",
-              text: "Alle offenen Verbindlichkeiten werden beglichen, gegenüber Menschen wie gegenüber Gott, etwa noch offene Zakat. Erst was danach übrig ist, wird verteilt.",
-            },
-            {
-              titel: "Das Vermächtnis, höchstens ein Drittel",
-              text: "Bis zu einem Drittel darf frei vermacht werden, etwa an eine Einrichtung oder an jemanden, der ohnehin nichts erben würde. Mehr als ein Drittel geht nicht, und an die gesetzlichen Erben darf auf diesem Weg nichts zusätzlich fließen.",
-            },
-            {
-              titel: "Die festen Anteile",
-              text: "Erst der Rest wird nach festen Anteilen verteilt. Diese Anteile stehen weitgehend fest und sind nicht Verhandlungssache.",
-            },
-          ]}
-        />
-        <Merksatz>
-          Der Streit entsteht fast nie bei den Anteilen. Er entsteht daran, dass Stufe zwei und drei
-          übersprungen werden.
-        </Merksatz>
-      </>
-    ),
-  },
-  {
-    id: "schulden",
-    titel: "Schulden: der Punkt, den man zu Lebzeiten regelt",
-    inhalt: (
-      <>
-        <Frage>Sind Schulden mit dem Tod nicht ohnehin erledigt?</Frage>
-        <p>
-          Weltlich vielleicht, aber nicht in der Sache. Nach islamischer Auffassung enden Schulden nur auf zwei
-          Wegen: Sie werden bezahlt, oder derjenige, dem sie geschuldet werden, erlässt sie. Sonst bleiben sie.
-          Eine deutsche Restschuldbefreiung nach einer Insolvenz nimmt dir die Verpflichtung vor dem Gericht,
-          nicht die vor dem, dem du das Geld schuldest.
-        </p>
-        <p>
-          Wie ernst das genommen wird, zeigt eine bekannte Überlieferung: Selbst dem, der auf dem Weg Gottes
-          fällt, werde alles vergeben, mit Ausnahme seiner Schulden. Deshalb ist die wichtigste Vorbereitung
-          nicht das Testament, sondern eine ehrliche Liste dessen, was noch offen ist.
-        </p>
-        <Hinweis titel="Auch die privaten">
-          <p>
-            Die 300 Euro vom Cousin, das geliehene Werkzeug, die Zusage an den Nachbarn. Was nirgends steht,
-            findet niemand. Schreib es auf, mit Namen und Betrag, und leg die Liste zu deinen Unterlagen.
-          </p>
-        </Hinweis>
-      </>
-    ),
-  },
-  {
-    id: "anteile",
-    titel: "Die häufigsten Anteile, vereinfacht",
-    inhalt: (
-      <>
-        <p>
-          Die folgende Übersicht deckt den Normalfall ab: eine Familie mit Ehepartner, Kindern und
-          gegebenenfalls lebenden Eltern. Sie ist bewusst vereinfacht und ersetzt keine Einzelfallprüfung.
-        </p>
-        <Tabelle
-          kopf={["Wer", "In welchem Fall", "Anteil"]}
-          zeilen={[
-            ["Ehefrau", "mit Kindern", "1/8"],
-            ["Ehefrau", "ohne Kinder", "1/4"],
-            ["Ehemann", "mit Kindern", "1/4"],
-            ["Ehemann", "ohne Kinder", "1/2"],
-            ["Mutter", "mit Kindern oder mehreren Geschwistern", "1/6"],
-            ["Mutter", "sonst", "1/3"],
-            ["Vater", "mit Kindern", "1/6"],
-            ["Vater", "ohne Kinder", "1/6 und der verbleibende Rest"],
-            ["Eine Tochter, keine Söhne", "allein", "1/2"],
-            ["Zwei oder mehr Töchter, keine Söhne", "zusammen", "2/3 zu gleichen Teilen"],
-            ["Söhne und Töchter zusammen", "sie teilen den Rest", "Sohn doppelt so viel wie Tochter"],
-          ]}
-        />
-        <Hinweis titel="Warum die Tabelle im Normalfall reicht">
-          <p>
-            Es gilt der Grundsatz, dass nähere Verwandte entferntere verdrängen. Solange Kinder da sind, erben
-            Geschwister und Enkel in aller Regel nichts. Deshalb kommen die meisten Familien mit den Zeilen
-            oben aus, und erst wenn eine der nahen Stellen leer bleibt, wird es kompliziert.
-          </p>
-        </Hinweis>
-      </>
-    ),
-  },
-  {
-    id: "doppelt",
-    titel: "Das Missverständnis mit dem doppelten Anteil",
-    inhalt: (
-      <>
-        <Frage>Bekommt ein Mann im islamischen Erbrecht nicht immer doppelt so viel wie eine Frau?</Frage>
-        <p>
-          Nein, und das ist wahrscheinlich das verbreitetste Missverständnis zu diesem Thema. Die Regel, dass
-          ein Sohn doppelt so viel bekommt wie eine Tochter, gilt <B>für Geschwister auf derselben Ebene</B>,
-          also für Söhne und Töchter, die gemeinsam den Rest teilen. Sie ist nicht das Grundprinzip des ganzen
-          Erbrechts. Ein Gelehrter in Ägypten hat neun verschiedene Konstellationen gezählt, in denen eine
-          Frau mehr erbt als ein Mann im selben Erbfall.
-        </p>
-        <Beispiel
-          titel="Eine Konstellation, in der die Tochter mehr bekommt als der Vater"
-          rechnung={["Tochter: 1/2", "Mutter: 1/6", "Vater: 1/6 plus den verbleibenden Rest, also 1/3"]}
-          ergebnis="Die Tochter bekommt die Hälfte, der Vater ein Drittel."
-        >
-          <p>
-            Der Verstorbene war unverheiratet und hinterlässt eine Tochter, dazu leben beide Eltern. Solche
-            Fälle sind nicht exotisch, sie kommen ständig vor.
-          </p>
-        </Beispiel>
-        <p>
-          <B>Und wo die 2:1-Regel gilt, hängt sie an einer Pflicht.</B> Nach klassischer Lehre trägt der Mann
-          den Unterhalt für Frau und Familie, die Frau nicht. Was sie erbt, gehört ihr allein und muss für
-          niemanden ausgegeben werden. Der Anteil ist also an eine Verpflichtung gekoppelt, nicht an den Wert
-          der Person. Über die Einordnung dieser Regel wird heute diskutiert, an ihrem Bestand ändert das
-          nichts.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "deutschland",
-    titel: "Warum das in Deutschland nicht von selbst gilt",
-    inhalt: (
-      <>
-        <Merksatz>Ohne Testament gilt deutsches Erbrecht. Es sieht völlig andere Anteile vor.</Merksatz>
-        <p>
-          Das ist der wichtigste Punkt des ganzen Beitrags. Wer nichts regelt, hinterlässt eine Aufteilung,
-          die er selbst nicht gewollt hätte.
-        </p>
-        <p>
-          Seit 2015 richtet sich das anwendbare Erbrecht in der EU grundsätzlich nach dem gewöhnlichen
-          Aufenthalt. Wer in Deutschland lebt, fällt damit unter deutsches Recht. Wer eine andere
-          Staatsangehörigkeit hat, kann in einem Testament ausdrücklich das Recht seines Heimatstaats wählen.
-          Das ist die sogenannte Rechtswahl.
-        </p>
-        <p>
-          <B>Der Pflichtteil bleibt.</B> Auch mit Testament haben Kinder, Ehepartner und unter Umständen
-          Eltern nach deutschem Recht einen Anspruch auf den Pflichtteil, also die Hälfte des gesetzlichen
-          Erbteils. Dieser Anspruch lässt sich nicht einfach ausschließen. Wer nach islamischen Anteilen
-          verteilen will, muss das mitdenken, sonst wird die Aufteilung später angefochten.
-        </p>
-        <p>
-          <B>Was das praktisch heißt:</B> Ein Testament ist keine Formalität, sondern die Voraussetzung dafür,
-          dass überhaupt etwas nach islamischen Regeln laufen kann. Ein handschriftliches Testament muss
-          vollständig eigenhändig geschrieben, mit Ort und Datum versehen und unterschrieben sein. Sicherer ist
-          der Gang zum Notar, besonders bei Immobilien, Betriebsvermögen oder Kindern aus mehreren Ehen.
-        </p>
-        <p>
-          Sinnvoll ist, beides zu holen: einen Gelehrten für die Anteile und einen Notar oder Fachanwalt für
-          Erbrecht für die Form. Wer nur eines von beiden hat, bekommt entweder ein unwirksames Testament oder
-          eine wirksame Aufteilung, die nicht stimmt.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "vorbereiten",
-    titel: "Was du zu Lebzeiten regeln kannst",
-    inhalt: (
-      <>
-        <p>
-          Erben wird einfacher, wenn vorher aufgeräumt ist. Vier Dinge kosten wenig Zeit und ersparen den
-          Hinterbliebenen viel.
-        </p>
-        <Checkliste
-          punkte={[
-            {
-              art: "ja",
-              text: (
-                <>
-                  <B>Eine Liste, was es überhaupt gibt.</B> Konten, Depot, Versicherungen, Immobilien, offene
-                  Forderungen. Ein Depot, von dem niemand weiß, wird zum Problem.
-                </>
-              ),
-            },
-            {
-              art: "ja",
-              text: (
-                <>
-                  <B>Schulden aufschreiben.</B> Auch die privaten, die nirgends stehen. Sie gehören zu Stufe
-                  zwei und werden vor jeder Verteilung beglichen.
-                </>
-              ),
-            },
-            {
-              art: "ja",
-              text: (
-                <>
-                  <B>Offene Zakat notieren.</B> Sie zählt zu den Verbindlichkeiten und wird aus dem Nachlass
-                  beglichen, bevor verteilt wird. Wie viel es ist, rechnet der{" "}
-                  <L to="/zakat-rechner">Zakat Rechner</L> aus.
-                </>
-              ),
-            },
-            {
-              art: "ja",
-              text: (
-                <>
-                  <B>Das Testament an einen Ort, an dem es gefunden wird.</B> Beim Notar oder beim
-                  Nachlassgericht hinterlegt, nicht in einer Schublade.
-                </>
-              ),
-            },
-          ]}
-        />
-      </>
-    ),
-  },
+/**
+ * /blog/erbe, Umbau in die Form „Wissensbeitrag und Erklärer“ (SEO107 Nacht, 06.12.2026, Bau-Helfer W5, Zeile L40 der Bauliste,
+ * Blatt 05-system.md Abschnitt 3.4 und 4): Hauptwort „islamisches erbrecht“ (20 Suchen) wortgleich vorn in Title, H1 und erstem Satz,
+ * Nebenwörter „erbe im islam“, „erbrecht islam“ und „islamisches testament“ (je 20) als Frage-H2, Adresse /blog/erbe bleibt,
+ * drei Aufrufe (Top 3, Selbsttest, Platz 1 der Depots), Karte rechts, Schluss.
+ * Religiöse Aussagen stehen nur, wo eine Quelle sie trägt (Hourani Ep. 04, 10, 25, Begleitdatei docs/blog/pruefer-seo106/erbe.txt.belege.md).
+ * Die alte Anteilstabelle (Ehefrau, Ehemann, Mutter, Vater und weitere) und die Aussagen ohne Quelle sind weggefallen (Notiz bau-w5.md).
+ * Aussagen zum deutschen Recht sind Rechtsstand (BGB, EU-Erbrechtsverordnung), keine Aussagen zu halal oder haram.
+ */
+
+const PFAD = "/blog/erbe";
+const URL_VOLL = `${SITE}${PFAD}`;
+const DEPOT = "/vergleich/depot";
+const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
+const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const RECHTSHINWEIS =
+  "Dieser Beitrag gibt Positionen von Sheikh Ibrahim Hourani wieder und dient ausschließlich zu Bildungszwecken. Er ist weder Rechtsberatung noch Fatwa und ersetzt weder einen Fachanwalt für Erbrecht oder einen Notar noch einen Gelehrten. Wer welchen Anteil bekommt, hängt davon ab, wer von der Verwandtschaft da ist; Sonderfälle gehören zu einem Gelehrten. Angaben zum deutschen Recht beruhen auf dem Stand Dezember 2026 und können sich ändern.";
+const TABELLE_KLASSE =
+  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+
+/* ------------------------------------------------------------------ */
+/* Daten                                                               */
+/* ------------------------------------------------------------------ */
+
+const nr1 = topDrei()[0];
+const NR_EINS = nr1.anbieter;
+const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
+
+/** Aussagen, die fest im Text stehen und nur gelten, solange die Daten sie tragen (Test erbe.test.tsx). */
+export const DATEN_AUSSAGEN = {
+  /** Die Nr. 1 des Depot-Vergleichs hat Partnerlink (Block 3, Karte rechts, Schluss) */
+  nrEinsMitLink: Boolean(NR_EINS.link),
+  /** Absatz zum Depot und Block 3 nennen die Zahl der Depots im Vergleich */
+  depotZahlDa: depotAnzahl > 0 && depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
+};
+
+/* ------------------------------------------------------------------ */
+/* Titel, Meta                                                         */
+/* ------------------------------------------------------------------ */
+
+/** H1 und Title-Tag gleich: Hauptwort „Islamisches Erbrecht“ vorn (Bauliste L40), danach der Gewinn für den Leser. Das Hauptwort ist ohne Jahr gemessen, darum steht kein Jahr im Titel. */
+export const TITEL = "Islamisches Erbrecht: was in Deutschland zählt";
+/** Title-Tag, 46 Zeichen. */
+export const TITLE_TAG = TITEL;
+export const META =
+  "Islamisches Erbrecht in Deutschland: erst Bestattung und Schulden, dann das Testament bis 1/3. Wer erbt, was die 2:1-Regel meint und was ein Testament leistet.";
+
+const H = {
+  kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
+  was: { id: "was-ist-islamisches-erbrecht", text: "Was ist islamisches Erbrecht?" },
+  funktioniert: { id: "erbe-im-islam", text: "Wie funktioniert das Erbe im Islam?" },
+  wer: { id: "erbrecht-im-islam-wer-erbt", text: "Wer erbt nach dem Erbrecht im Islam?" },
+  doppelt: { id: "doppelt-so-viel", text: "Erbt ein Mann im Islam immer doppelt so viel wie eine Frau?" },
+  deutschland: { id: "in-deutschland", text: "Gilt das islamische Erbrecht in Deutschland automatisch?" },
+  testament: { id: "islamisches-testament", text: "Wie schreibe ich ein islamisches Testament?" },
+  leben: { id: "zu-lebzeiten", text: "Was regelst du zu Lebzeiten?" },
+  fragen: { id: "haeufige-fragen", text: "Häufige Fragen zum islamischen Erbrecht" },
+} as const;
+
+const INHALT: InhaltEintrag[] = [
+  { id: H.kurz.id, titel: H.kurz.text },
+  { id: H.was.id, titel: H.was.text },
+  { id: H.funktioniert.id, titel: H.funktioniert.text },
+  { id: H.wer.id, titel: H.wer.text },
+  { id: H.doppelt.id, titel: H.doppelt.text },
+  { id: H.deutschland.id, titel: H.deutschland.text },
+  { id: H.testament.id, titel: H.testament.text },
+  { id: H.leben.id, titel: H.leben.text },
+  { id: H.fragen.id, titel: H.fragen.text },
 ];
 
-const faq: BeitragFrage[] = [
+/** Das eine Beispiel, das Hourani in der Folge durchrechnet (Ep. 04 00:08:15 bis 00:08:27). Mehr Anteile nennt dieser Beitrag nicht, weil keine Quelle sie trägt. */
+const BEISPIEL: { schluessel: string; wer: string; anteil: string; wortlaut: string }[] = [
+  { schluessel: "tochter", wer: "Tochter", anteil: "1/2", wortlaut: "die Hälfte von dem kompletten Besitz" },
+  { schluessel: "mutter", wer: "Mutter", anteil: "1/6", wortlaut: "ein Sechstel" },
+  { schluessel: "vater", wer: "Vater", anteil: "1/6 und der Rest", wortlaut: "ein Sechstel und den Rest" },
+];
+
+/* ------------------------------------------------------------------ */
+/* Fragen                                                              */
+/* ------------------------------------------------------------------ */
+
+export const FRAGEN: Frage[] = [
   {
     frage: "Gilt islamisches Erbrecht in Deutschland automatisch?",
-    antwort:
-      "Nein. Ohne Testament gilt deutsches Erbrecht, wenn der gewöhnliche Aufenthalt in Deutschland liegt. Wer eine andere Staatsangehörigkeit hat, kann in einem Testament das Recht seines Heimatstaats wählen. Ohne diese Regelung greift das deutsche Recht mit ganz anderen Anteilen.",
+    antwort: [
+      "Nein. Ohne Testament gilt deutsches Erbrecht, wenn der gewöhnliche Aufenthalt in Deutschland liegt.",
+      "Wer eine andere Staatsangehörigkeit hat, kann im Testament das Recht seines Heimatstaats wählen.",
+    ],
   },
   {
     frage: "Wie viel darf ich frei vermachen?",
-    antwort:
-      "Höchstens ein Drittel des Nachlasses, und zwar an Personen oder Einrichtungen, die ohnehin nicht erben. An die gesetzlichen Erben darf über ein Vermächtnis nichts zusätzlich fließen. Die Reihenfolge ist: Beerdigung, Schulden, Vermächtnis, dann die festen Anteile.",
+    antwort: [
+      "Das Testament wird bis zu einem Drittel der Erbmasse ausgeführt, sagt Sheikh Ibrahim Hourani. Der Rest gehört den Haupterben.",
+      "Ein Testament an Haupterben gibt es nicht: Der Prophet sagte, kein Testament an Haupterben.",
+    ],
   },
   {
     frage: "Erbt ein Mann immer doppelt so viel wie eine Frau?",
-    antwort:
-      "Nein. Die 2:1-Regel gilt für Geschwister auf derselben Ebene, also für Söhne und Töchter, die gemeinsam den Rest teilen. Sie ist nicht das Grundprinzip des Erbrechts. Es gibt mehrere Konstellationen, in denen eine Frau im selben Erbfall mehr bekommt als ein Mann, etwa eine Tochter mit 1/2 neben einem Vater mit 1/3.",
-  },
-  {
-    frage: "Warum erbt der Sohn dort, wo die Regel gilt, doppelt so viel?",
-    antwort:
-      "Nach klassischer Lehre ist der Mann unterhaltspflichtig für Frau und Familie, die Frau nicht. Was sie erbt, gehört ihr allein und muss für niemanden ausgegeben werden. Der Anteil hängt also an einer Pflicht. Über die Einordnung dieser Regel wird heute diskutiert.",
+    antwort: [
+      "Nein. Die 2:1-Regel gilt nur, wenn Brüder und Schwestern auf gleicher Ebene stehen. Dann bekommt der Sohn das Doppelte der Tochter.",
+      "Ein Mufti in Ägypten hat nach Houranis Bericht neun Fälle aufgelistet, in denen die Frau mehr bekommt als der Mann.",
+    ],
   },
   {
     frage: "Erben Geschwister oder Enkel mit?",
-    antwort:
-      "In aller Regel nicht, solange nähere Verwandte da sind. Es gilt der Grundsatz, dass nähere Erben entferntere verdrängen. Deshalb reicht die einfache Tabelle für die meisten Familien. Bleibt eine der nahen Stellen leer, wird der Fall komplizierter und gehört zu jemandem, der sich auskennt.",
+    antwort: [
+      "Das hängt davon ab, wer da ist. Nähere Erben blockieren entferntere. Dieses Prinzip heißt Al-Hajb.",
+      "Existiert ein Sohn, blockiert er alle, die unter ihm stehen, auch die Enkel. Sonderfälle gehören zu einem Gelehrten.",
+    ],
   },
   {
     frage: "Was passiert mit offenen Schulden und offener Zakat?",
-    antwort:
-      "Beides wird aus dem Nachlass beglichen, bevor irgendetwas verteilt wird. Schulden enden nach islamischer Auffassung nur durch Begleichung oder Erlass. Eine deutsche Restschuldbefreiung befreit vor dem Gericht, nicht gegenüber dem Gläubiger. Deshalb ist eine Liste zu Lebzeiten so wichtig.",
+    antwort: [
+      "Schulden werden vor jeder Verteilung beglichen. Nach den Bestattungskosten kommen die Schulden, erst dann das Testament.",
+      "Stirbt jemand krank, bevor er die Zakat zahlen konnte, sollen die Hinterbliebenen sie noch zahlen, sagt Hourani.",
+    ],
   },
   {
     frage: "Kann ich den Pflichtteil ausschließen?",
-    antwort:
-      "In der Regel nicht. Kinder, Ehepartner und unter Umständen Eltern haben nach deutschem Recht einen Anspruch auf die Hälfte ihres gesetzlichen Erbteils. Ein Verzicht ist nur mit notarieller Vereinbarung zu Lebzeiten möglich. Wer nach islamischen Anteilen verteilen will, sollte das mit einem Fachanwalt besprechen.",
+    antwort: [
+      "In der Regel nicht. Kinder, Ehepartner und unter Umständen Eltern haben nach deutschem Recht Anspruch auf die Hälfte des Wertes ihres gesetzlichen Erbteils.",
+      "Ein Verzicht ist nur mit notariellem Vertrag zu Lebzeiten möglich. Das gehört zu einem Fachanwalt für Erbrecht.",
+    ],
   },
   {
     frage: "Reicht ein handschriftliches Testament?",
-    antwort:
-      "Es kann wirksam sein, wenn es vollständig eigenhändig geschrieben, mit Ort und Datum versehen und unterschrieben ist. Bei Immobilien, Betriebsvermögen oder Kindern aus mehreren Ehen ist der Gang zum Notar sicherer.",
+    antwort: [
+      "Es kann wirksam sein, wenn es vollständig von dir selbst geschrieben und unterschrieben ist. Ort und Datum sollen darin stehen.",
+      "Bei Immobilien, Betriebsvermögen oder Kindern aus mehreren Ehen ist der Gang zum Notar sicherer.",
+    ],
   },
 ];
 
-const beschreibung =
-  "Vier Stufen vor der Verteilung, die häufigsten Anteile und das Missverständnis mit dem doppelten Anteil. Ohne Testament gilt deutsches Erbrecht.";
+/* ------------------------------------------------------------------ */
+/* Schema                                                              */
+/* ------------------------------------------------------------------ */
+
+const graph = () => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": `${URL_VOLL}#beitrag`,
+      headline: TITEL,
+      description: META,
+      image: `${SITE}${TITELBILD_F_JPG}`,
+      mainEntityOfPage: URL_VOLL,
+      url: URL_VOLL,
+      author: { "@id": `${SITE}/ueber-mich#elias` },
+      publisher: { "@id": `${SITE}/#organization` },
+      isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "finanzmuslim Blog", url: `${SITE}/blog` },
+      datePublished: VEROEFFENTLICHT.iso,
+      dateModified: AKTUALISIERT.iso,
+      inLanguage: "de-DE",
+    },
+    faqSchema(FRAGEN, URL_VOLL),
+    brotkrumenSchema({ rubrik: "Depot", rubrikZiel: DEPOT, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
+    {
+      "@type": "Person",
+      "@id": `${SITE}/ueber-mich#elias`,
+      name: "Elias El-Gendy",
+      jobTitle: "Gründer von finanzmuslim",
+      description: BIO,
+      url: `${SITE}/ueber-mich`,
+      image: `${SITE}/elias-el-gendy.webp`,
+      worksFor: { "@id": `${SITE}/#organization` },
+      knowsAbout: ["Islamisches Erbrecht", "Testament", "Islamic Finance", "Halal Investieren", "Depot"],
+      sameAs: PROFILE,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE}/#organization`,
+      name: "finanzmuslim",
+      url: SITE,
+      logo: `${SITE}/apple-touch-icon.png`,
+      sameAs: [INSTAGRAM, "https://www.tiktok.com/@finanz.muslim", YOUTUBE, LINKEDIN_FIRMA],
+    },
+  ],
+});
+
+const SCHLUSS = {
+  titel: "Dein erstes Halal-Depot, ohne Zinsen aufs Guthaben",
+  knopfText: "Ich möchte starten",
+  ziel: NR_EINS.link!,
+  partner: true,
+};
+
+/* ------------------------------------------------------------------ */
+/* Seite                                                               */
+/* ------------------------------------------------------------------ */
 
 const Erbe = () => (
-  <>
-    <Seo
-      title="Erbe nach islamischem Recht: was in Deutschland zählt"
-      description={beschreibung}
-      path="/blog/erbe"
-      jsonLd={beitragJsonLd({
-        titel: "Erbe nach islamischem Recht",
-        beschreibung,
-        path: "/blog/erbe",
-        datePublished: "16. August 2026",
-        dateModified: "5. September 2026",
-        faq,
-      })}
-    />
-    <BeitragSeite
-      slug="erbe"
-      titel="Erbe nach islamischem Recht"
-      untertitel="Vier Stufen, feste Anteile und ein Testament, ohne das nichts davon greift."
-      kurzGesagt={[
-        "Vier Stufen: Beerdigung, Schulden, Vermächtnis, dann die festen Anteile.",
-        "Schulden enden nur durch Begleichung oder Erlass. Eine Liste zu Lebzeiten ist die wichtigste Vorbereitung.",
-        "Frei vermachen darfst du höchstens ein Drittel, und nicht an die Erben.",
-        "Die 2:1-Regel gilt für Geschwister untereinander, nicht als Grundprinzip. Es gibt Fälle, in denen die Frau mehr erbt.",
-        "Ohne Testament gilt in Deutschland deutsches Erbrecht, nicht das islamische.",
-        "Der Pflichtteil bleibt auch mit Testament bestehen.",
-      ]}
-      abschnitte={abschnitte}
-      faq={faq}
-      datePublished="16. August 2026"
-      dateModified="5. September 2026"
-      boxMitteNach={3}
-      rechtshinweis="Dieser Beitrag ist eine stark vereinfachte Übersicht zu Bildungszwecken. Er ist weder Rechtsberatung noch Fatwa und ersetzt weder einen Fachanwalt für Erbrecht oder einen Notar noch einen Gelehrten. Die genannten Anteile gelten für einfache Standardfälle; bei Enkeln, Halbgeschwistern, vorverstorbenen Kindern, mehreren Ehen oder Auslandsvermögen gelten abweichende Regeln. Zwischen den Rechtsschulen bestehen Unterschiede. Angaben zum deutschen Recht und zur Rechtswahl beruhen auf dem Stand August 2026 und können sich ändern."
-      boxOben={{
-        kategorie: "Rechner",
-        ueberschrift: "Offene Zakat vor dem Erbfall ausrechnen",
-        linkZiel: "/zakat-rechner",
-        text: "Zwei Felder, Ergebnis als ganzer Satz.",
-        knopf: "Zakat Rechner",
-      }}
-      boxMitte={{
-        kategorie: "Vorlage",
-        ueberschrift: "Zwölf Verträge, grün, gelb oder rot einsortiert",
-        linkZiel: "/vorlagen/vertrags-ampel/voll-6kd2",
-        text: "Grün, gelb oder rot für zwölf Verträge aus dem Alltag.",
-        knopf: "Zum Halal Vertrags-Check",
-      }}
+  <main className="bg-background">
+    <Seo title={TITLE_TAG} description={META} path={PFAD} image={`${SITE}${TITELBILD_F_JPG}`} jsonLd={graph()} />
+    <Base44Seite
+      kopf={
+        <Base44Kopf
+          titel={TITEL}
+          bild={<Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />}
+          veroeffentlicht={VEROEFFENTLICHT}
+          aktualisiert={AKTUALISIERT}
+          url={URL_VOLL}
+          rubrik="Depot"
+          rubrikZiel={DEPOT}
+        />
+      }
+      inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
+      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
+      fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      <PasstDazu
-        punkte={[
-          { to: "/blog/nisab", name: "Nisab", text: "sagt dir, ab wann Zakat überhaupt fällig wird." },
-          { to: "/blog/ertraege-reinigen", name: "Aktienbereinigung", text: "gehört zu den Dingen, die man zu Lebzeiten erledigt." },
-          { to: "/blog/sind-versicherungen-haram", name: "Ist eine Versicherung haram?", text: "behandelt die Frage nach der Absicherung der Familie." },
-        ]}
+      {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl, unter 300 Zeichen. */}
+      <Fliesstext>
+        <p data-antwort-zuerst="">
+          Islamisches Erbrecht nach Sheikh Ibrahim Hourani: Erst Bestattung und Schulden, dann ein Testament bis höchstens 1/3, den Rest erben die Haupterben. Ohne Testament gilt in Deutschland deutsches Recht.
+        </p>
+        <p>
+          Zu einem Nachlass gehört oft ein Depot. Wer eines eröffnen will, vergleicht {depotAnzahl} Depots im <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+        </p>
+      </Fliesstext>
+
+      <section>
+        <H2 id={H.kurz.id}>{H.kurz.text}</H2>
+        <Fliesstext>
+          <ul>
+            <li>Vier Stufen: Bestattung, Schulden, Testament bis 1/3, dann die Haupterben.</li>
+            <li>Schulden werden vor jeder Verteilung beglichen. Sie sind das Recht einer anderen Person.</li>
+            <li>Die 2:1-Regel gilt nur für Brüder und Schwestern auf gleicher Ebene.</li>
+            <li>Ohne Testament gilt in Deutschland deutsches Erbrecht.</li>
+            <li>Der Pflichtteil bleibt auch mit Testament bestehen.</li>
+          </ul>
+        </Fliesstext>
+      </section>
+
+      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
+      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-vorn" />
+
+      <section>
+        <H2 id={H.was.id}>{H.was.text}</H2>
+        <Fliesstext>
+          <p>Islamisches Erbrecht regelt, wer nach einem Todesfall wie viel bekommt. Sheikh Ibrahim Hourani sagt: Allah hat jeder Person ihren Anteil fest zugeschrieben.</p>
+          <p>Die Quelle sind drei Verse in der Sure an-Nisa: Vers 11 und 12 und der letzte Vers der Sure.</p>
+          <p>Allah ist darin so genau, dass es keinen Freiraum für Interpretationen gibt. Hourani sieht darin ein Zeichen, wie hoch beim Erbe das Streitpotenzial unter den Menschen ist.</p>
+          <p>Er nennt das Erbe den Punkt, der den Zusammenhalt einer Familie nachhaltig gefährdet.</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.funktioniert.id}>{H.funktioniert.text}</H2>
+        <Fliesstext>
+          <p>Verteilt wird nicht sofort. Aus der Erbmasse werden zuerst die Bestattungskosten bezahlt, danach die Schulden.</p>
+          <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
+            <IlluErbeStufen />
+            <figcaption className="mt-3 text-[16px] leading-6">Erst die Bestattung, dann die Schulden, dann das Testament bis 1/3. Den Rest bekommen die Haupterben.</figcaption>
+          </figure>
+          <p>Bleibt etwas übrig, wird das Testament ausgeführt, bis zu einem Drittel der Erbmasse. Der Rest gehört den Haupterben.</p>
+          <p>Die Schulden stehen vor der Verteilung, weil die Schuld das Recht einer anderen Person ist, sagt Hourani. Sie muss vorher beglichen werden.</p>
+          <p>Eine Schuld wird nur auf zwei Wegen beglichen: Entweder du bezahlst sie oder der Gläubiger erlässt sie. Auch ein Insolvenzverfahren und eine Restschuldbefreiung ändern das nicht.</p>
+          <p>Hourani erzählt dazu vom Propheten: Eine Person wird für die Schuld bestraft, die sie hat, bis sie für sie beglichen wird.</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.wer.id}>{H.wer.text}</H2>
+        <Fliesstext>
+          <p>Fast jede verwandte Person gehört zu den Haupterben, sagt Hourani. Das Erbrecht unterscheidet die Verwandtschaftsgrade sehr genau.</p>
+          <p>Es kommt darauf an, über wen die Verwandtschaft geht. Auf Arabisch heißen die Großeltern je nach Seite anders: Vater vom Vater, Mutter vom Vater, Vater von der Mutter, Mutter von der Mutter.</p>
+          <p>Wer tatsächlich etwas bekommt, hängt davon ab, wer von der Verwandtschaft da ist. Näher verwandte Erben blockieren entferntere.</p>
+          <p>Dieses Prinzip heißt Al-Hajb. Existiert ein Sohn, bekommt er das Erbe und blockiert alle, die unter ihm stehen, auch die Enkel.</p>
+          <p>Ein Beispiel von Hourani: Jemand stirbt, ist nicht verheiratet und hinterlässt eine Tochter. Beide Eltern leben noch.</p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Wer"
+            beschriftung="Das Beispiel von Hourani: unverheiratet, eine Tochter, beide Eltern leben"
+            spalten={["Anteil", "So sagt es Hourani"]}
+            zeilen={BEISPIEL.map((z) => ({ schluessel: z.schluessel, merkmal: z.wer, werte: [z.anteil, z.wortlaut] }))}
+          />
+        </div>
+        <Fliesstext>
+          <p>In diesem Fall hat die Tochter am meisten bekommen. Welcher Anteil in welcher Lage gilt, steht laut Hourani in der Weisheit von Allah.</p>
+          <p>Gelehrte haben solche Fälle gesammelt, wann wer wie viel bekommt. Für andere Lagen brauchst du einen Gelehrten, diese Seite nennt keine weiteren Anteile.</p>
+        </Fliesstext>
+      </section>
+
+      {/* Aufruf 2 (Regel 15 b): Selbsttest, nach der Erklärung der Anteile. */}
+      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
+
+      <section>
+        <H2 id={H.doppelt.id}>{H.doppelt.text}</H2>
+        <Fliesstext>
+          <p>Nein. Die Regel gilt nur, wenn Brüder und Schwestern auf gleicher Ebene stehen. Dann bekommt der Sohn das Doppelte der Tochter.</p>
+          <p>Die Grundlage ist Sure an-Nisa, Vers 11. Hourani sagt: Das ist oft das Einzige, was die Leute kennen.</p>
+          <p>Ein Mufti in Ägypten hat Fälle gegenübergestellt. Die Erbfälle, in denen eine Frau mehr bekommt als ein Mann, sind nach seiner Zählung mehr als die, in denen der Mann mehr bekommt.</p>
+          <p>Er hat neun Konstellationen aufgelistet, in denen die Frau mehr bekommt. Das Beispiel mit Tochter und Eltern oben ist eine davon.</p>
+          <p>Houranis Begründung für die 2:1-Regel: Im klassischen islamischen Familiensystem ist die Frau immer in einem finanziell geschützten Rahmen.</p>
+          <p>Als Tochter hat sie den Vater als Unterhaltspflichtigen. Heiratet sie, ist es der Mann. Stirbt der Mann und sie hat Kinder, sind es die Kinder.</p>
+          <p>Sie ist nach seinen Worten nicht verpflichtet zu arbeiten, für sich zu sorgen oder für jemand anderen Unterhalt zu zahlen. Der Mann ist unterhaltspflichtig.</p>
+          <p>Darum ist es auf derselben Ebene logisch, dass der Junge mehr Geld braucht als das Mädchen und das Doppelte bekommt.</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.deutschland.id}>{H.deutschland.text}</H2>
+        <Fliesstext>
+          <p>Nein. Ohne Testament gilt deutsches Erbrecht, und das sieht andere Anteile vor.</p>
+          <p>Seit 2015 richtet sich das anwendbare Erbrecht in der EU grundsätzlich nach dem gewöhnlichen Aufenthalt. Wer in Deutschland lebt, fällt damit unter deutsches Recht.</p>
+          <p>Wer eine andere Staatsangehörigkeit hat, kann im Testament das Recht seines Heimatstaats wählen. Das heißt Rechtswahl.</p>
+          <p>Der Pflichtteil bleibt. Kinder, Ehepartner und unter Umständen Eltern haben nach deutschem Recht Anspruch auf die Hälfte des Wertes ihres gesetzlichen Erbteils.</p>
+          <p>Ein Verzicht darauf ist nur mit notariellem Vertrag zu Lebzeiten möglich. Wer nach den Anteilen des Erbrechts verteilen will, muss den Pflichtteil mitdenken.</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.testament.id}>{H.testament.text}</H2>
+        <Fliesstext>
+          <p>Hourani nennt einen wichtigen Hadith: Der Prophet sagte, kein Testament an Haupterben. Haupterben sind vom Testament ausgeschlossen.</p>
+          <p>Das Testament betrifft also andere Menschen oder Einrichtungen und umfasst bis zu einem Drittel der Erbmasse.</p>
+          <p>Im Testament sollte man laut Hourani auflisten, ob man irgendwo Schulden hat, ob man Forderungen hat und ob man Zakat nicht bezahlt hat.</p>
+          <p>Er schlägt vor, den Stichtag der Zakat zu nennen, damit die Hinterbliebenen nachsehen können, ob sie bezahlt wurde.</p>
+          <p>Stirbt jemand krank über den Stichtag hinweg und konnte die Zakat nicht zahlen, sollen die Hinterbliebenen sie zahlen.</p>
+          <p>Zur Form: Ein handschriftliches Testament muss vollständig von dir selbst geschrieben und unterschrieben sein. Ort und Datum sollen darin stehen.</p>
+          <p>Sicherer ist der Notar, besonders bei Immobilien, Betriebsvermögen oder Kindern aus mehreren Ehen.</p>
+          <p>Sinnvoll sind zwei Ansprechpartner: ein Gelehrter für die Anteile und ein Notar oder Fachanwalt für Erbrecht für die Form.</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.leben.id}>{H.leben.text}</H2>
+        <Fliesstext>
+          <p>Erben wird einfacher, wenn vorher aufgeräumt ist. Vier Dinge kosten wenig Zeit.</p>
+          <ul>
+            <li>Schreib eine Liste, was es gibt: Konten, Depot, Versicherungen, Immobilien, offene Forderungen. Ein Depot, von dem niemand weiß, wird zum Problem.</li>
+            <li>Schreib die Schulden auf, auch die privaten, mit Namen und Betrag. Dazu gehört das geliehene Werkzeug und die Zusage an den Nachbarn.</li>
+            <li>
+              Notiere deinen Zakat-Stichtag und den offenen Stand. Wie viel es ist, rechnet der <TL to="/zakat-rechner">Zakat Rechner</TL> aus. Ab wann Zakat fällig wird, steht unter <TL to="/blog/nisab">Nisab 2026</TL>.
+            </li>
+            <li>Gib das Testament an einen Ort, an dem es gefunden wird: beim Notar oder beim Nachlassgericht hinterlegt, nicht in einer Schublade.</li>
+          </ul>
+          <p>
+            Wie Zakat bei einem Depot gerechnet wird, steht unter <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto</TL>. Zur Absicherung der Familie lies <TL to="/blog/sind-versicherungen-haram">Sind Versicherungen haram?</TL>
+          </p>
+        </Fliesstext>
+      </section>
+
+      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
+      <Base44Aufruf
+        form="eins"
+        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
+        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen.`}
+        knopfText={`Zu ${NR_EINS.name}`}
+        ziel={NR_EINS.link!}
+        partner
+        logos={[NR_EINS_LOGO]}
+        stelle="text-nr1"
       />
-    </BeitragSeite>
-  </>
+
+      <PartnerHinweis />
+
+      <section id="faq">
+        <H2 id={H.fragen.id}>{H.fragen.text}</H2>
+        <FragenOffen fragen={FRAGEN} />
+      </section>
+    </Base44Seite>
+  </main>
 );
 
 export default Erbe;

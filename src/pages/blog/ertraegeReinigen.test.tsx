@@ -1,0 +1,124 @@
+import { render } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import ErtraegeReinigen, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/ErtraegeReinigen";
+import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
+import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
+import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
+import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+
+/** SEO107 Nacht (06.12.2026), Helfer W5, Zeile L48: /blog/ertraege-reinigen im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. */
+describe("/blog/ertraege-reinigen", () => {
+  beforeAll(() => {
+    const leer = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+    vi.stubGlobal("ResizeObserver", leer);
+    vi.stubGlobal("IntersectionObserver", leer);
+  });
+  afterEach(() => {
+    document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
+  });
+  const nr1 = topDrei()[0];
+  const zeige = () =>
+    render(
+      <MemoryRouter initialEntries={["/blog/ertraege-reinigen"]}>
+        <ErtraegeReinigen />
+      </MemoryRouter>,
+    ).container;
+
+  it("Kopf: Name der Seite „Dividenden reinigen“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Depot, F-Bild", () => {
+    const c = zeige();
+    expect(TITEL).toBe("Dividenden reinigen: was du mit Zinsen und Erträgen machst");
+    pruefeKopf(c, {
+      hauptwort: "Dividenden reinigen",
+      titel: TITEL,
+      titleTag: TITLE_TAG,
+      meta: META,
+      rubrik: "Depot",
+      veroeffentlicht: "16.08.2026",
+      aktualisiert: "06.12.2026",
+    });
+  });
+
+  it("Antwort zuerst: Name vorn, Hourani und Zahl, Money Page im ersten Drittel", () => {
+    const c = zeige();
+    pruefeAntwortZuerst(c, { hauptwort: "Dividenden reinigen", namen: ["Hourani"], moneyPage: "/vergleich/depot" });
+  });
+
+  it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
+    for (const [k, v] of Object.entries(DATEN_AUSSAGEN)) expect(v, k).toBe(true);
+  });
+
+  it("Überschriften: jede H2 eine Frage, die KI-Frage „Was mache ich mit Zinsen, die ich von der Bank bekommen habe?“ steht wörtlich als erste H2 nach Kurz gesagt", () => {
+    const c = zeige();
+    pruefeAufbau(c, {
+      h2: [
+        "Kurz gesagt",
+        "Was mache ich mit Zinsen, die ich von der Bank bekommen habe?",
+        "Wohin geht das unreine Geld?",
+        "Warum bleibt bei einer Aktie etwas Unreines übrig?",
+        "Wer gibt das Geld bei Aktien weiter, die Firma oder du?",
+        "Wie rechnest du den unreinen Anteil aus?",
+        "Welche App hilft beim Rechnen?",
+        "Häufige Fragen zum Reinigen der Erträge",
+      ],
+      fragenWoertlich: ["Was mache ich mit Zinsen, die ich von der Bank bekommen habe?"],
+    });
+    // Antwort in den ersten zwei Sätzen unter der KI-Frage
+    const h = [...c.querySelectorAll("h2")].find((x) => x.textContent?.startsWith("Was mache ich mit Zinsen"))!;
+    expect(nb(h.parentElement!.querySelector("p")!.textContent)).toMatch(/^Du gibst sie weiter\./);
+  });
+
+  it("Tabelle: das Rechenbeispiel, Zahlen erfunden und im Rechtshinweis gesagt", () => {
+    const c = zeige();
+    const tabellen = [...c.querySelectorAll("table")];
+    expect(tabellen.length).toBe(1);
+    expect([...tabellen[0].querySelectorAll("thead th")].map((h) => nb(h.textContent))).toEqual(["Schritt", "Rechnung", "Beispiel"]);
+    expect(tabellen[0].querySelectorAll("tbody tr").length).toBe(5);
+    expect(nb(c.textContent)).toContain("Die Zahlen im Beispiel und im Bild sind erfunden.");
+  });
+
+  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+    const c = zeige();
+    pruefeAufrufe(c, {
+      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
+      top3Ziel: TOP3_ZIEL,
+      matchTitel: selbsttestTitel("depot", depotAnzahl),
+      matchZiel: MATCH_ZIEL,
+      einsTitel: `Platz ${nr1.platz} von ${depotAnzahl} Depots: ${nr1.anbieter.name}`,
+      einsZiel: nr1.anbieter.link!,
+      nr1Ziel: nr1.anbieter.link!,
+    });
+    expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
+  });
+
+  it("Links: Money Page, Geschwister (Zinsen im Islam, Girokonto, Aktien, ETF), Bereinigungsrechner und Screening-Apps, nur Adressen, die es gibt", () => {
+    const c = zeige();
+    pruefeLinks(c, {
+      pflicht: ["/vergleich/depot", "/blog/zinsen-im-islam", "/blog/girokonto-ohne-zinsen", "/blog/sind-aktien-haram", "/blog/halal-etf", "/bereinigungsrechner", "/vergleich/screening-apps"],
+      geschwisterMin: 4,
+    });
+  });
+
+  it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
+    const c = zeige();
+    pruefeSchema(c, { url: "https://finanzmuslim.com/blog/ertraege-reinigen", faqFragen: FRAGEN.map((f) => f.frage) });
+    expect(FRAGEN.length).toBe(7);
+  });
+
+  it("Zahlen: Euro nur im erfundenen Beispiel (2.000.000 €, 0,04 €, 8 €) und im Bild, keine Preise der Apps", () => {
+    const c = zeige();
+    const t = ohneKarte(c.querySelector('[data-vorlage="beitragstext"]')!);
+    const erlaubt = new Set(["2.000.000€", "0,04€", "8€", "300€", "296,40€", "3,60€", "300Euro", "3,60Euro"]);
+    for (const m of t.matchAll(/\d[\d.,]*\s?(?:€|Euro)/g)) expect(erlaubt.has(m[0].replace(/\s/g, "")), `Betrag von Hand: ${m[0]}`).toBe(true);
+    expect(nb(c.textContent)).not.toMatch(/US-Dollar|Premium-Abo|200 US|50 US/);
+  });
+
+  it("Der alte Text ohne Quelle ist weg: keine HSBC- und Invesco-Zeile, kein „seit 1. Januar 2026“, keine Spendenquittung", () => {
+    const t = nb(zeige().textContent);
+    expect(t).not.toMatch(/HSBC|Invesco|1\. Januar 2026|Spendenquittung|thesaurier/i);
+  });
+});
