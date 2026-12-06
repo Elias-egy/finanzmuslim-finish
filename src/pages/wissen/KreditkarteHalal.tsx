@@ -352,7 +352,7 @@ const KreditkarteHalal = () => (
             Eine Kreditkarte ohne Zinsen gibt es nur, solange du die Rechnung am Stichtag vollständig begleichst. Dann verlangt die Bank meist nichts zusätzlich. Zinsen entstehen erst, wenn du die
             Abrechnung aufschiebst oder nur einen Teil zahlst.
           </p>
-          <p>Ob du es schaffst, immer pünktlich zu zahlen, ändert nichts an dem, was du unterschrieben hast.</p>
+          <p>Nach der ersten Meinung ändert pünktliches Zahlen nichts an dem, was du unterschrieben hast.</p>
           <p>Genau diese Möglichkeit ist der Kern des Vertrags: Du unterschreibst, dass die Bank Zinsen nehmen darf, falls dieser Fall eintritt.</p>
           <p>
             Revolving heißt, die Abrechnung nicht vollständig zu zahlen, sondern nur einen Teil, und den Rest verzinst weiterlaufen zu lassen. In Deutschland heißt das oft Teilzahlungsfunktion. Es ist
