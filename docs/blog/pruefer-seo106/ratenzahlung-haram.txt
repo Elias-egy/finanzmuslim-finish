@@ -18,14 +18,13 @@ Wie prüfe ich es an der Kasse in dreißig Sekunden?
 Wie spare ich statt in Raten zu zahlen?
 Häufige Fragen
 Ist Ratenzahlung haram? Beim Händler nicht, wenn der Preis vor der Unterschrift feststeht. Über eine Bank ist sie ein Kredit. Zum Sparen liegt die Norisbank auf Platz 1 von 57 Konten.
-Alle 57 Konten mit Kosten und Karten siehst du im Halal Girokonto Vergleich.
+Alle 57 Konten mit Kosten und Karten siehst du unter Halal Girokonto Vergleich.
 Nicht automatisch verboten. Entscheidend ist, wer dir das Geld gibt: der Händler oder eine Bank.
 Beim Händler darf der Ratenpreis höher sein, solange du beide Preise vor der Unterschrift kanntest. Danach ist der Preis fix.
 Über eine Bank ist es ein Darlehen, auch bei null Prozent.
 Bonitätsprüfung und Einkommensangaben sind ein sicheres Zeichen für einen Kreditvertrag.
 Klarna und PayPal haben mehrere Produkte. Es zählt das Produkt, nicht die Marke.
 Meine Top 3 Konten aus 57
-Zu meiner Top 3
 Ratenzahlung ist nicht automatisch verboten. Beim Händler darf der Ratenpreis höher sein als der Barpreis. Läuft die Ratenzahlung über eine Bank, ist es ein Kredit.
 Die meisten fangen an der falschen Stelle an zu prüfen. Sie rechnen die Raten zusammen und vergleichen mit dem Barpreis. Wichtiger ist eine andere Frage, die du an jeder Kasse beantworten kannst:
 Verkauft mir der Händler eine Ware, oder leiht mir eine Bank Geld?
@@ -36,7 +35,6 @@ Wer bekommt dein Geld? | Der Händler wartet auf sein Geld und darf dafür einen
 Was ist es? | Handel, und Handel ist ausdrücklich erlaubt. | Geld gegen mehr Geld über Zeit. Das ist genau der Fall, den das Zinsverbot meint.
 Beim Kauf tauschst du Geld gegen Ware, beide Seiten geben etwas her. Genau das unterscheidet ihn vom Darlehen.
 Welches der 57 Konten passt zu dir?
-Selbsttest starten
 Bei welcher Bank bist du heute?
 Ja, solange die Wahl vor dem Vertrag bestand. Ein Verkäufer darf für dieselbe Ware zwei Preise nennen, einen für sofort und einen für später.
 Du entscheidest dich für einen davon, und damit ist der Preis fest. Was du kaufst, ist eine Ware, kein Geld.
@@ -45,9 +43,10 @@ Zahlst du im achten Monat alles auf einmal, bleibt es bei 1.200 €. Zahlst du e
 Damit das trägt, müssen drei Dinge stimmen:
 Der Preis steht vor der Unterschrift fest. Beide Zahlen liegen auf dem Tisch, bevor du dich entscheidest. Was nicht geht: erst unterschreiben und danach schauen, was die Ratenzahlung kostet.
 Danach ändert sich nichts mehr. Der vereinbarte Gesamtpreis ist fix. Es gibt keinen Rabatt, wenn du früher fertig bist, und keinen Aufschlag, wenn du später bist.
-Bei Verzug kommt nichts dazu. Eine Erhöhung der Schuld wegen Zahlungsverzug gilt nach verbreiteter Auffassung als Zins. Steht sie in den Bedingungen, ist es kein reiner Kaufvertrag mehr.
+Bei Verzug kommt nichts dazu. Steht in den Bedingungen, dass die Schuld bei verspäteter Zahlung wächst, ist es kein reiner Kaufvertrag mehr. Genau diese Erhöhung bei Verzug ist die älteste Form des verbotenen Zinses.
 Läuft sie über eine Bank, nach verbreiteter Auffassung nicht. Eine Bank überweist dem Händler sofort den vollen Betrag, und du hast danach einen Vertrag mit dieser Bank. Damit hast du kein Zahlungsziel bekommen, sondern ein Darlehen.
 Ob die Bank mehr zurückbekommt oder gleich viel, ändert an der Art des Vertrags nichts.
+Bei einer Null-Prozent-Finanzierung ist der Zinsbetrag nicht verschwunden, er ist im Preis eingerechnet: Der Händler zahlt ihn der Bank aus seiner Marge, damit die Aktion beworben werden kann.
 Hier hören die meisten Erklärungen im Internet auf. Du unterschreibst einen Kreditvertrag mit einer Bank, und darauf kommt es an, nicht auf die Zahl, die auf dem Werbeschild steht.
 Null Prozent macht einen Kreditvertrag nicht zu einem Kaufvertrag. Es macht ihn nur billiger.
 Was so ein Kredit dich mit Zins kostet, rechnet der Kreditkostenrechner aus.
@@ -73,7 +72,7 @@ Später zahlen, in einer Summe | meist unproblematisch | Du zahlst in 14 oder 30
 Raten beim Händler, Preis unverändert | in Ordnung | Die Summe aller Raten entspricht dem Preis, und es steht kein Kreditvertrag dahinter.
 Raten mit Aufschlag beim Händler | erlaubt, wenn der Preis vorher feststand | Der höhere Ratenpreis ist zulässig, solange du vor der Unterschrift beide Preise kanntest und sich danach nichts mehr ändert.
 Ratenkauf über die Partnerbank | Kreditvertrag | Erkennbar an Bonitätsprüfung, Einkommensangaben und einem Bankennamen im Kleingedruckten. Mit einer Bank dazwischen bleibt es ein Kredit, auch wenn 0 % draufsteht.
-Verzugszinsen in den Bedingungen | fällt weg | Wächst die Schuld, wenn du zu spät zahlst, ist die Zinsklausel schon vereinbart.
+Verzugszinsen in den Bedingungen | fällt weg | Wächst die Schuld, wenn du zu spät zahlst, ist die Zinsklausel schon vereinbart. Für viele Gelehrte ist die Vereinbarung das Problem, nicht erst der Fall, dass sie greift.
 Bei Klarna kommt es darauf an, welchen Knopf du drückst. Entscheidest du dich für den Ratenkauf, prüft Klarna deine Bonität. Den Zinssatz findest du in den AGB.
 Laut Klarna-AGB (Stand 16.09.2026) gilt beim Kauf auf Rechnung eine Frist von 30 Tagen ab Versand. Verspätungs- und Mahngebühren stehen in den AGB, prüf sie vorher.
 PayPal Ratenzahlung ohne Zinsen gibt es laut PayPal nur bei einzelnen Händlern: Sie bieten die Ratenzahlung mit 0 % effektivem Jahreszins an.
@@ -86,36 +85,36 @@ Muss ich Einkommen angeben oder wird die Schufa geprüft? Dann ist es ein Kredit
 Kannte ich beide Preise vor der Unterschrift? Bar und in Raten, beide auf dem Tisch.
 Steht irgendwo ein Zinssatz oder eine Gebühr? Dann ist es ein Zinsgeschäft.
 Was passiert, wenn ich zu spät zahle? Wächst die Summe durch den Verzug, ist es ein Zinsvertrag.
-Und die ehrlichste Frage zum Schluss: Brauchst du es jetzt, oder könntest du zwei Monate sparen und es bar kaufen? In den allermeisten Fällen lautet die Antwort: Du könntest.
+Und die ehrlichste Frage zum Schluss: Brauchst du es jetzt, oder könntest du zwei Monate sparen und es bar kaufen? In den allermeisten Fällen lautet die Antwort: Du könntest. Schulden sind auch ohne Zins nichts, was man ohne Grund aufnimmt.
 Prüf auch den Vertrag, den du schon hast: Der Halal Vertrags-Check ordnet Ratenzahlung, Leasing und Kreditkarte ein.
 Du legst die Rate auf ein Konto ohne Zinsen und kaufst später bar. 51 von 57 Konten in unserem Vergleich nutzt du laut Anbieter ohne Zinsen auf dem Guthaben, bei 55 wird dir nach der Eröffnung kein Dispo eingeräumt.
-Die Norisbank kostet 0 € im Monat, ohne Bedingung. Alle Konten und ihre Preise siehst du im Halal Girokonto Vergleich. Wie du dein Konto in zehn Minuten umstellst, steht unter Girokonto ohne Zinsen: Was du 2026 in zehn Minuten umstellst.
+Die Norisbank kostet 0 € im Monat, ohne Bedingung. Alle Konten und ihre Preise siehst du unter Halal Girokonto Vergleich. Wie du dein Konto in zehn Minuten umstellst, steht unter Girokonto ohne Zinsen: Was du 2026 in zehn Minuten umstellst.
 Der Dispo ist die teuerste Form, später zu zahlen. Wie du aus dem Minus kommst, steht unter Dispo kündigen 2026: Die zwei Wege aus dem Minus.
 Wer die Rate lieber in ein Depot ansparen will, findet die Anbieter unter Die besten Halal-Depots im Vergleich.
 Dieselbe Frage bei der größten Anschaffung findest du unter Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026.
 Platz 1 von 57 Konten: Norisbank
 Laut Anbieter: Zinsen gibt es nur auf dem Top-Zinskonto, einem eigenen Konto. Zahle dort nichts ein.
-Zur Norisbank
 * Links mit Sternchen und Knöpfe, die direkt zu einem Anbieter führen, sind Partnerlinks. Eröffnest du darüber ein Konto oder Depot, bekomme ich eine Provision, für dich ohne Mehrkosten.
 Ist Ratenzahlung im Islam erlaubt?
 Beim Händler ja. Ein Verkäufer darf für dieselbe Ware einen Barpreis und einen höheren Ratenpreis nennen, solange du beide vor der Unterschrift kennst und sich danach nichts mehr ändert.
 Sobald eine Bank dazwischentritt und dir Geld leiht, ist es ein Darlehen und damit ein anderer Fall.
-Läuft sie über eine Bank, nach verbreiteter Auffassung nicht. Du unterschreibst einen Kreditvertrag, auch wenn der Zins bei null steht.
-Ein Ratenkauf direkt beim Händler ohne Bank ist der Weg ohne Kredit. Mehr zum Hintergrund unter Halal Kredit in 2026: der komplette Guide zum Kredit ohne Zinsen.
+Ja, wenn beide Preise vor Vertragsschluss feststehen und du wählen konntest. Danach ist der Preis endgültig: kein Rabatt bei früherer Zahlung, kein Aufschlag bei Verzug.
+Läuft sie über eine Bank, nach verbreiteter Auffassung nicht. Du unterschreibst einen Kreditvertrag, auch wenn der Zins bei null steht. Der Zinsbetrag ist dabei nicht verschwunden, sondern in der Marge des Händlers eingerechnet.
+Ein Ratenkauf direkt beim Händler ohne Bank ist der saubere Weg. Mehr zum Hintergrund unter Halal Kredit in 2026: der komplette Guide zum Kredit ohne Zinsen.
 Ist Ratenzahlung bei Otto, Amazon oder Klarna haram?
 Das hängt von der gewählten Variante ab, nicht vom Namen des Anbieters.
+Reiner Zahlungsaufschub und Ratenkauf beim Händler sind unproblematisch.
 Sobald im Bezahlvorgang eine Bonitätsprüfung, Einkommensangaben oder ein Bankenname auftauchen, unterschreibst du einen Kreditvertrag. Wer dir das Geld gibt, siehst du in den Bedingungen.
 Was ist mit dem Handyvertrag, bei dem das Gerät dabei ist?
 Vergleiche den Tarif mit Gerät und denselben Tarif ohne Gerät. Die Differenz mal Laufzeit ist das, was du für das Gerät zahlst.
-Ob dein Vertrag ein Ratenkauf oder ein Kredit ist, hängt an der Frage, wer dir das Geld gibt: der Anbieter oder eine Bank.
+Solange das ein Vertrag mit dem Anbieter ist und der Preis feststeht, ist es ein Ratenkauf. Wird das Gerät über eine Bank finanziert, gilt das Gleiche wie im Laden.
 Darf ich eine Kreditkarte für Ratenzahlung nutzen?
 Die Teilzahlungsfunktion, oft Revolving genannt, arbeitet mit Zinsen und gehört zu den klarsten Fällen.
 Bei der Karte selbst gibt es zwei Auffassungen: Manche halten sie für unproblematisch, solange der volle Betrag jeden Monat ausgeglichen wird, andere sehen schon in der Unterschrift unter einen Vertrag mit Zinsklausel das Problem.
 Mehr dazu unter Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte, was 2026 gilt.
 Ich habe schon etwas auf Raten gekauft. Was mache ich jetzt?
 Prüf zuerst, mit wem du den Vertrag hast: mit dem Händler oder mit einer Bank. Zinsen und Aufschläge stehen im Vertrag.
-Die verbreitete Empfehlung ist, den Restbetrag so schnell wie möglich abzulösen, wenn Zinsen oder Aufschläge anfallen. Wo das nicht geht, zahlt man wie vereinbart weiter und vermeidet solche Verträge künftig.
+Die verbreitete Empfehlung ist, den Restbetrag so schnell wie möglich abzulösen, wenn Zinsen oder Aufschläge anfallen. Wo das nicht geht, zahlt man wie vereinbart weiter und vermeidet solche Verträge künftig. Rückabwickeln muss man nichts.
 Wie du aus dem Minus kommst, steht unter Dispo kündigen 2026: Die zwei Wege aus dem Minus. Wie du deinen Fall einordnest, klärst du mit einem Gelehrten.
 Sparen statt Raten: ein Konto ohne Dispo, laut Anbieter ohne Zinsen
-Ich möchte starten
 Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechtsberatung. Angaben zu Zahlungsdiensten stammen von deren eigenen Seiten, Stand 16.09.2026; ihre Bedingungen ändern sich und müssen im Einzelfall selbst geprüft werden. Innerhalb der Rechtsschulen gibt es zu einzelnen Punkten abweichende Auffassungen. Die Zahlen in den Beispielen sind erfunden.

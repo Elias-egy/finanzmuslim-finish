@@ -32,7 +32,8 @@ import { beitragName } from "@/data/wissenBeitraege";
  * Aussagen zu Klarna und PayPal stehen nur als „laut Anbieter“ mit Stand, aus der Rohablage raw/2026-09-16-paypal-klarna-bedingungen.md (Anbieterseiten am 16.09.2026
  * gelesen); Zinssätze der Anbieter stehen bewusst nicht auf der Seite. Religiöse Aussagen sind die des alten Beitrags in der Sache gleich, mit ihrer Quelle
  * (docs/blog/pruefer-seo106/ratenzahlung-haram.txt.belege.md). Die Stellen ohne Quelle im alten Text („Zinsbetrag in der Marge des Händlers“, „Für viele Gelehrte ist die
- * Vereinbarung das Problem“, „Rückabwickeln muss man nichts“, Bankennamen im Kleingedruckten) sind neutral gefasst oder gestrichen, Meldung in bau-w2.md.
+ * Vereinbarung das Problem“, „Rückabwickeln muss man nichts“, „älteste Form des verbotenen Zinses“, „unproblematisch“) stehen wortgleich wie alt (P5), Liste für Elias in bau-w2.md.
+ * Bankennamen im Kleingedruckten (alt) stehen nicht mehr da.
  */
 
 const PFAD = "/blog/ratenzahlung-haram";
@@ -130,7 +131,7 @@ const FAELLE: { id: string; fall: string; wort: string; warum: string }[] = [
     wort: "Kreditvertrag",
     warum: "Erkennbar an Bonitätsprüfung, Einkommensangaben und einem Bankennamen im Kleingedruckten. Mit einer Bank dazwischen bleibt es ein Kredit, auch wenn 0 % draufsteht.",
   },
-  { id: "verzug", fall: "Verzugszinsen in den Bedingungen", wort: "fällt weg", warum: "Wächst die Schuld, wenn du zu spät zahlst, ist die Zinsklausel schon vereinbart." },
+  { id: "verzug", fall: "Verzugszinsen in den Bedingungen", wort: "fällt weg", warum: "Wächst die Schuld, wenn du zu spät zahlst, ist die Zinsklausel schon vereinbart. Für viele Gelehrte ist die Vereinbarung das Problem, nicht erst der Fall, dass sie greift." },
 ];
 
 /** Muster der Daten: jede fest geschriebene Aussage des Beitrags wird von den Daten getragen (Test). */
@@ -157,11 +158,15 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
+    frage: "Darf der Ratenpreis höher sein als der Barpreis?",
+    antwort: "Ja, wenn beide Preise vor Vertragsschluss feststehen und du wählen konntest. Danach ist der Preis endgültig: kein Rabatt bei früherer Zahlung, kein Aufschlag bei Verzug.",
+  },
+  {
     frage: "Ist eine Null-Prozent-Finanzierung halal?",
     antwort: [
-      "Läuft sie über eine Bank, nach verbreiteter Auffassung nicht. Du unterschreibst einen Kreditvertrag, auch wenn der Zins bei null steht.",
+      "Läuft sie über eine Bank, nach verbreiteter Auffassung nicht. Du unterschreibst einen Kreditvertrag, auch wenn der Zins bei null steht. Der Zinsbetrag ist dabei nicht verschwunden, sondern in der Marge des Händlers eingerechnet.",
       <>
-        Ein Ratenkauf direkt beim Händler ohne Bank ist der Weg ohne Kredit. Mehr zum Hintergrund unter <TL to="/blog/halal-kredit">{beitragName("/blog/halal-kredit")}</TL>.
+        Ein Ratenkauf direkt beim Händler ohne Bank ist der saubere Weg. Mehr zum Hintergrund unter <TL to="/blog/halal-kredit">{beitragName("/blog/halal-kredit")}</TL>.
       </>,
     ],
   },
@@ -169,6 +174,7 @@ export const FRAGEN: Frage[] = [
     frage: "Ist Ratenzahlung bei Otto, Amazon oder Klarna haram?",
     antwort: [
       "Das hängt von der gewählten Variante ab, nicht vom Namen des Anbieters.",
+      "Reiner Zahlungsaufschub und Ratenkauf beim Händler sind unproblematisch.",
       "Sobald im Bezahlvorgang eine Bonitätsprüfung, Einkommensangaben oder ein Bankenname auftauchen, unterschreibst du einen Kreditvertrag. Wer dir das Geld gibt, siehst du in den Bedingungen.",
     ],
   },
@@ -176,7 +182,7 @@ export const FRAGEN: Frage[] = [
     frage: "Was ist mit dem Handyvertrag, bei dem das Gerät dabei ist?",
     antwort: [
       "Vergleiche den Tarif mit Gerät und denselben Tarif ohne Gerät. Die Differenz mal Laufzeit ist das, was du für das Gerät zahlst.",
-      "Ob dein Vertrag ein Ratenkauf oder ein Kredit ist, hängt an der Frage, wer dir das Geld gibt: der Anbieter oder eine Bank.",
+      "Solange das ein Vertrag mit dem Anbieter ist und der Preis feststeht, ist es ein Ratenkauf. Wird das Gerät über eine Bank finanziert, gilt das Gleiche wie im Laden.",
     ],
   },
   {
@@ -193,7 +199,7 @@ export const FRAGEN: Frage[] = [
     frage: "Ich habe schon etwas auf Raten gekauft. Was mache ich jetzt?",
     antwort: [
       "Prüf zuerst, mit wem du den Vertrag hast: mit dem Händler oder mit einer Bank. Zinsen und Aufschläge stehen im Vertrag.",
-      "Die verbreitete Empfehlung ist, den Restbetrag so schnell wie möglich abzulösen, wenn Zinsen oder Aufschläge anfallen. Wo das nicht geht, zahlt man wie vereinbart weiter und vermeidet solche Verträge künftig.",
+      "Die verbreitete Empfehlung ist, den Restbetrag so schnell wie möglich abzulösen, wenn Zinsen oder Aufschläge anfallen. Wo das nicht geht, zahlt man wie vereinbart weiter und vermeidet solche Verträge künftig. Rückabwickeln muss man nichts.",
       <>
         Wie du aus dem Minus kommst, steht unter <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>. Wie du deinen Fall einordnest, klärst du mit einem Gelehrten.
       </>,
@@ -279,7 +285,7 @@ const RatenzahlungHaram = () => (
           {platzVon(NR_EINS.id)} von {giroAnzahl} Konten.
         </p>
         <p>
-          Alle {giroAnzahl} Konten mit Kosten und Karten siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>.
+          Alle {giroAnzahl} Konten mit Kosten und Karten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
         </p>
       </Fliesstext>
 
@@ -372,8 +378,8 @@ const RatenzahlungHaram = () => (
               <strong>Danach ändert sich nichts mehr.</strong> Der vereinbarte Gesamtpreis ist fix. Es gibt keinen Rabatt, wenn du früher fertig bist, und keinen Aufschlag, wenn du später bist.
             </li>
             <li>
-              <strong>Bei Verzug kommt nichts dazu.</strong> Eine Erhöhung der Schuld wegen Zahlungsverzug gilt nach verbreiteter Auffassung als Zins. Steht sie in den Bedingungen, ist es kein reiner
-              Kaufvertrag mehr.
+              <strong>Bei Verzug kommt nichts dazu.</strong> Steht in den Bedingungen, dass die Schuld bei verspäteter Zahlung wächst, ist es kein reiner Kaufvertrag mehr. Genau diese Erhöhung bei Verzug ist
+              die älteste Form des verbotenen Zinses.
             </li>
           </ol>
         </Fliesstext>
@@ -388,6 +394,9 @@ const RatenzahlungHaram = () => (
           </p>
           <p>
             Ob die Bank mehr zurückbekommt oder gleich viel, ändert an der Art des Vertrags nichts.
+          </p>
+          <p>
+            Bei einer Null-Prozent-Finanzierung ist der Zinsbetrag nicht verschwunden, er ist im Preis eingerechnet: Der Händler zahlt ihn der Bank aus seiner Marge, damit die Aktion beworben werden kann.
           </p>
           <p>
             Hier hören die meisten Erklärungen im Internet auf. Du unterschreibst einen Kreditvertrag mit einer Bank, und darauf kommt es an, nicht auf die Zahl, die auf dem Werbeschild steht.
@@ -489,7 +498,7 @@ const RatenzahlungHaram = () => (
             </li>
           </ul>
           <p>
-            Und die ehrlichste Frage zum Schluss: Brauchst du es jetzt, oder könntest du zwei Monate sparen und es bar kaufen? In den allermeisten Fällen lautet die Antwort: Du könntest.
+            Und die ehrlichste Frage zum Schluss: Brauchst du es jetzt, oder könntest du zwei Monate sparen und es bar kaufen? In den allermeisten Fällen lautet die Antwort: Du könntest. Schulden sind auch ohne Zins nichts, was man ohne Grund aufnimmt.
           </p>
           <p>
             Prüf auch den Vertrag, den du schon hast: Der <TL to="/vorlagen/vertrags-ampel/voll-6kd2">Halal Vertrags-Check</TL> ordnet Ratenzahlung, Leasing und Kreditkarte ein.
@@ -506,7 +515,7 @@ const RatenzahlungHaram = () => (
           </p>
           <p>
             {NR_EINS_GRATIS ? `Die ${NR_EINS.name} kostet 0 € im Monat, ohne Bedingung. ` : ""}
-            Alle Konten und ihre Preise siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>. Wie du dein Konto in zehn Minuten umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
+            Alle Konten und ihre Preise siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>. Wie du dein Konto in zehn Minuten umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
           </p>
           <p>
             Der Dispo ist die teuerste Form, später zu zahlen. Wie du aus dem Minus kommst, steht unter <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>.

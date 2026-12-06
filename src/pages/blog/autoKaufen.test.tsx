@@ -113,14 +113,13 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
     expect([...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent).join("")).toContain('"VideoObject"');
   });
 
-  it("Inhalt: Beispiel von Hourani, Fünf-Wege-Tabelle, Prüf-Tabelle, Video, Zahlen aus den Daten, Angaben der KT Bank", () => {
+  it("Inhalt: Beispiel von Hourani, Fünf-Wege-Tabelle, Prüf-Tabelle, Video, Zahlen aus den Daten", () => {
     const c = zeige();
     const t = nb(text(c).textContent);
     expect(t).toContain("Das Auto kostet 10.000 Euro");
     expect(t).toContain("12.000 Euro bei einem Zinssatz von 0 %");
     expect(t).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
     expect(t).toContain(`von ${giroAnzahl}`);
-    expect(t).toContain("5.000 bis 80.000 Euro");
     const tabellen = [...text(c).querySelectorAll("table")];
     expect(tabellen.length).toBe(2);
     expect(tabellen[0].querySelectorAll("tbody tr").length).toBe(5);

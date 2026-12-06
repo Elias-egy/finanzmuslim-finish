@@ -94,7 +94,7 @@ describe("/blog/ratenzahlung-haram", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/ratenzahlung-haram", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(6);
+    expect(FRAGEN.length).toBe(7);
   });
 
   it("Inhalt: Beispiel mit Zahlen, Produkte laut Anbieter mit Stand ohne Zinssätze, Zahlen aus den Daten", () => {

@@ -92,7 +92,7 @@ describe("/blog/halal-kredit", () => {
   it("Links: Money Page, Geschwister, nur Adressen, die es gibt", () => {
     const c = zeige();
     pruefeLinks(c, {
-      pflicht: [GIRO, "/blog/ratenzahlung-haram", "/blog/auto-kaufen-ohne-zinsen", "/blog/haus-kaufen-ohne-zinsen", "/blog/zinsen-im-islam", "/blog/islamische-bank-deutschland", "/blog/kreditkarte-halal"],
+      pflicht: [GIRO, "/blog/ratenzahlung-haram", "/blog/auto-kaufen-ohne-zinsen", "/blog/haus-kaufen-ohne-zinsen", "/blog/zinsen-im-islam", "/blog/kt-bank-erfahrungen", "/blog/kreditkarte-halal"],
       geschwisterMin: 4,
     });
     expect(c.querySelector('a[href="/blog/auto-kaufen-ohne-zinsen-halal"]')).toBeNull();

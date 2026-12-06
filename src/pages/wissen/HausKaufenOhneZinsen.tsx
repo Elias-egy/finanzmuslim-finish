@@ -117,24 +117,46 @@ export const DATEN_AUSSAGEN = {
 
 export const FRAGEN: Frage[] = [
   {
+    frage: "Gilt die Fatwa von 1999 auch für mich?",
+    antwort: [
+      "Nicht automatisch. Der Europäische Rat für Fatwa und Forschung hat 1999 mit Mehrheit entschieden, dass eine konventionelle Hypothek unter bestimmten Umständen zulässig sein kann.",
+      "Die Entscheidung hält fest, dass Zins verboten ist, und stützt sich auf eine Härte im Einzelfall.",
+      "Ob diese Härte bei dir vorliegt, prüft ein Gelehrter mit Rückfragen zu deiner Lage. Wer sich ungeprüft darauf beruft, hat nur einen Zinsvertrag.",
+    ],
+  },
+  {
+    frage: "Ist Mietkauf islamisch in Ordnung?",
+    antwort: [
+      "Es kommt auf die Bauart an. Stehen Miete und Kaufverpflichtung in einem Vertrag, sehen Gelehrte das kritisch, weil das islamische Recht keinen Eigentumsvorbehalt kennt: Eigentum geht ganz über oder gar nicht.",
+      "Läuft erst ein reiner Mietvertrag und folgt am Ende ein eigener, neuer Kaufvertrag, ist es zulässig.",
+    ],
+  },
+  {
+    frage: "Kann ich ein Haus direkt vom Eigentümer in Raten kaufen?",
+    antwort: [
+      "Ja, und das ist der unstrittigste Weg überhaupt. Ein Kaufvertrag zwischen zwei Privatleuten mit festem Preis und Ratenzahlung ist Handel, keine Finanzierung.",
+      "Solche Verkäufer sind selten, kommen aber vor, besonders im Familien- und Bekanntenkreis.",
+    ],
+  },
+  {
     frage: "Ist ein Bausparvertrag eine Lösung?",
     antwort: [
-      "Ein Bausparvertrag hat feste Bedingungen für das Sparen und für das Darlehen danach. Lies die Bedingungen deiner Bausparkasse genau.",
-      "Ob er für dich infrage kommt, klärst du mit einem Gelehrten, der deine Lage kennt.",
+      "Nein. Beim Bausparen ist beides verzinst, das Guthaben in der Ansparphase und das Darlehen danach.",
+      "Der Vertrag ist auf Zins gebaut und lässt sich nicht anders einstellen.",
     ],
   },
   {
     frage: "Was ist mit der KfW-Förderung?",
     antwort: [
-      "Die KfW vergibt zinsverbilligte Kredite, und ein Kredit bleibt ein Kredit. Reine Zuschüsse, die nicht zurückgezahlt werden müssen, sind etwas anderes.",
-      "Wie du ein konkretes Programm einordnest, klärst du mit einem Gelehrten.",
+      "Die KfW vergibt zinsverbilligte Kredite, und ein Kredit bleibt ein Kredit. Reine Zuschüsse, die nicht zurückgezahlt werden müssen, sind etwas anderes und werden in der Regel als unproblematisch gesehen.",
+      "Kläre den konkreten Fall mit einem Gelehrten.",
     ],
   },
   {
     frage: "Ich habe schon einen Zinskredit laufen. Was jetzt?",
     antwort: [
-      "Verfall nicht in Panik. Im Frankfurter Fall der Fatwa lautete die Auflage, so schnell wie möglich abzubezahlen.",
-      "Sondertilgungen, wo dein Vertrag sie erlaubt, gehen in diese Richtung. Bevor du etwas kündigst, sprich mit jemandem, der sich in dem Thema auskennt und dein Risiko einschätzen kann.",
+      "Die verbreitete Empfehlung ist, nicht in Panik zu verfallen, sondern so schnell wie möglich herauszukommen. Also Sondertilgungen nutzen, wo sie erlaubt sind, und prüfen, ob eine Umschuldung auf ein zulässiges Modell möglich ist.",
+      "Bevor du eine bestehende Finanzierung kündigst, sprich mit jemandem, der dein konkretes Risiko einschätzen kann.",
     ],
   },
   {
@@ -241,10 +263,9 @@ const HausKaufenOhneZinsen = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 240 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Haus kaufen ohne Zinsen: Den normalen Baukredit hält Sheikh Ibrahim Hourani für nicht zulässig. Eine halale Finanzierung kennt er Stand September 2025 nicht. Zum Ansparen liegt {NR_EINS.name} auf
-          Platz {nr1.platz} von {depotAnzahl} Depots.
+          Haus kaufen ohne Zinsen: Den normalen Baukredit hält Sheikh Ibrahim Hourani für klar nicht zulässig. Es gibt Alternativen aus dem islamischen Finanzwesen. Zum Ansparen liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
         </p>
-        <p>Den Ratenkauf vom Eigentümer nennt er halal.</p>
+        <p>Eine halale Immobilienfinanzierung in Deutschland kennt er Stand September 2025 nicht. Ein Ratenkauf direkt vom privaten Eigentümer ist der unstrittigste Weg von allen.</p>
         <p>
           Alle {depotAnzahl} Depots mit Kosten siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
@@ -258,13 +279,13 @@ const HausKaufenOhneZinsen = () => (
               <strong>Baukredit:</strong> Ein normaler Baukredit ist nach Sheikh Ibrahim Hourani nicht zulässig, weil der Aufschlag allein durch Zeit entsteht.
             </li>
             <li>
-              <strong>Modelle:</strong> Hourani nennt Murabaha, Miete mit Kaufende (es zählen zwei getrennte Verträge, nicht einer) und die abnehmende Musharaka. Einen fertigen Anbieter in Deutschland kennt er nicht.
+              <strong>Modelle:</strong> Es gibt drei anerkannte Alternativen: Murabaha, Miete mit Kaufende und die abnehmende Musharaka. Bei allen kauft der Anbieter das Haus zuerst selbst. Bei der Miete mit Kaufende entscheidet, ob es ein Vertrag ist oder zwei getrennte. Einen fertigen Anbieter in Deutschland kennt Hourani nicht.
             </li>
             <li>
-              <strong>Fatwa von 1999:</strong> Sie erlaubt den Zinskredit nicht. Sie stützt sich auf Dringlichkeit und muss für dich persönlich geprüft werden.
+              <strong>Fatwa von 1999:</strong> Die Fatwa von 1999 hebt das Zinsverbot nicht auf. Sie ist eine Härtefallregel, die geprüft werden muss.
             </li>
             <li>
-              <strong>Ratenkauf vom Eigentümer:</strong> Ein Kauf in Raten zwischen zwei Privatpersonen ist nach Hourani halal.
+              <strong>Ratenkauf vom Eigentümer:</strong> Ein Ratenkauf direkt vom privaten Eigentümer ist der unstrittigste Weg von allen.
             </li>
             <li>
               <strong>Ansparen:</strong> {depotOhneZinsen} von {depotAnzahl} Depots in unserem Vergleich nutzt du laut Anbieter ohne Zinsen auf dem Guthaben.
@@ -280,31 +301,31 @@ const HausKaufenOhneZinsen = () => (
         <H2 id={H.wege.id}>{H.wege.text}</H2>
         <Fliesstext>
           <p>
-            Nach Hourani ist der Ratenkauf direkt vom privaten Eigentümer halal, aber selten. Zum Ansparen eines Eigenanteils liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
+            Der Ratenkauf direkt vom privaten Eigentümer ist der unstrittigste Weg, aber selten. Zum Ansparen eines Eigenanteils liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
           </p>
           <p>
-            Daneben nennt Hourani drei Modelle, bei denen jemand das Haus zuerst selbst erwirbt: Murabaha, Miete mit Kaufende und die abnehmende Musharaka. Alle drei stehen weiter unten.
+            Daneben gibt es drei anerkannte Alternativen, bei denen der Anbieter das Haus zuerst selbst erwirbt: Murabaha, Miete mit Kaufende und die abnehmende Musharaka. Alle drei stehen weiter unten.
           </p>
           <p>
             <strong>Es reicht nicht, einen Kredit anders zu nennen. Es muss jemand echtes Eigentum übernehmen und echtes Risiko tragen.</strong>
           </p>
           <p>Es gibt auch eine bekannte Fatwa, auf die sich viele berufen. Was sie wirklich sagt, steht weiter unten.</p>
-          <p>Die Tabelle zeigt, wie Hourani die Wege einordnet.</p>
+          <p>Die Tabelle zeigt die Wege im Überblick.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel="Weg"
             kompakt
-            beschriftung="Die Wege zum Haus ohne Zinskredit und wie Sheikh Ibrahim Hourani sie einordnet"
-            spalten={["Einordnung", "Für Deutschland"]}
+            beschriftung="Die Wege zum Haus ohne Zinskredit im Überblick"
+            spalten={["Einordnung", "Für Deutschland (nach Hourani)"]}
             zeilen={[
-              { schluessel: "baukredit", merkmal: "Normaler Baukredit", werte: ["Ganz klar haram.", "Üblich, aber keine Lösung."] },
-              { schluessel: "ratenkauf", merkmal: "Ratenkauf vom Eigentümer", werte: ["Halal, weil nur zwei Personen beteiligt sind.", "Möglich, aber selten."] },
-              { schluessel: "murabaha", merkmal: "Murabaha", werte: ["Möglich als Finanzierungsart.", "Für Immobilien nicht praxisrelevant."] },
+              { schluessel: "baukredit", merkmal: "Normaler Baukredit", werte: ["Nicht zulässig.", "Üblich, aber keine Lösung."] },
+              { schluessel: "ratenkauf", merkmal: "Ratenkauf vom Eigentümer", werte: ["Zulässig, weil nur zwei Personen beteiligt sind.", "Möglich, aber selten."] },
+              { schluessel: "murabaha", merkmal: "Murabaha", werte: ["Handelsgewinn, wenn der Aufschlag vorher feststeht.", "Für Immobilien nicht praxisrelevant."] },
               { schluessel: "ijara", merkmal: "Miete mit Kaufende", werte: ["Erlaubt, wenn es zwei Verträge sind.", "Für Banken keine wirkliche Alternative."] },
-              { schluessel: "musharaka", merkmal: "Abnehmende Musharaka", werte: ["Keine klassische Art, ein Haus zu finanzieren.", "Projekte laufen in England."] },
+              { schluessel: "musharaka", merkmal: "Abnehmende Musharaka", werte: ["Von vielen Gelehrten bevorzugt.", "Keine klassische Art, ein Haus zu finanzieren. Projekte laufen in England."] },
             ]}
-            quelle="Quelle: Sheikh Ibrahim Hourani, ilmCast Folge 22, Stand September 2025."
+            quelle="Quelle der Spalte „Für Deutschland“: Sheikh Ibrahim Hourani, ilmCast Folge 22, Stand September 2025."
           />
         </div>
       </section>
@@ -320,6 +341,7 @@ const HausKaufenOhneZinsen = () => (
           <p>Du bist damit 30 bis 35 Jahre deines Lebens verschuldet. Die Immobilie, die dich schützen sollte, wird nach seinen Worten zum Gefängnis.</p>
           <p>Er erzählt von einem Mann, der nach zehn Jahren noch rund 620.000 Euro Restschuld hatte. Für die Anschlussfinanzierung bekam er 4,5 % statt früher 2,8 %.</p>
           <p>Die Bank trägt dabei kein nennenswertes Risiko, sagt er, weil sie sich extrem absichert. Am Ende zahlt man krasse Summen obendrauf, wodurch das Haus für dich viel teurer wird.</p>
+          <p>Der Kern des Zinsverbots ist genau das: Gewinn ohne Risiko und ohne Gegenleistung. Wer etwas verdienen will, soll dafür ein Risiko tragen oder eine Leistung erbringen.</p>
         </Fliesstext>
       </section>
 
@@ -327,9 +349,10 @@ const HausKaufenOhneZinsen = () => (
         <H2 id={H.murabaha.id}>{H.murabaha.text}</H2>
         <Fliesstext>
           <p>Bei Murabaha kauft die Bank das Haus selbst und verkauft es mit einem Gewinnaufschlag an dich weiter. Diesen Preis zahlst du in Raten.</p>
-          <p>Der Aufschlag steht am Anfang fest und ändert sich danach nicht mehr. Ein Aufschlag für Zeit, die später dazukommt, wäre dagegen wieder Zins.</p>
+          <p>Der Aufschlag ist ein Handelsgewinn, kein Zins. Er steht am Anfang fest und ändert sich nicht mehr, egal wie lange du brauchst. Es gibt keine Verzugszinsen, die die Summe wachsen lassen.</p>
           <p>Bei einer echten Murabaha sind es zwei eigenständige Kaufverträge, die nicht miteinander gekoppelt sind. Dein Wunsch, das Haus zu kaufen, ist der einzige Grund, warum die Bank es kauft.</p>
-          <p>Das Versprechen vorher darf nicht bindend sein: Du darfst nach dem Ankauf nicht gezwungen werden, der Bank das Haus abzukaufen. Wäre es bindend, wäre es nach Hourani ein Riba-Vertrag.</p>
+          <p>Du musst den Einkaufspreis der Bank kennen, nicht nur den Endpreis. Genau das unterscheidet diesen Vertrag von einem normalen Verkauf: Der Verkäufer legt offen, was er selbst gezahlt hat, und nennt seinen Aufschlag.</p>
+          <p>Und du darfst nach dem Ankauf nicht gezwungen werden, der Bank das Haus abzukaufen. Dein Versprechen im Vorfeld bindet dich religiös, aber es ist kein Vertrag.</p>
           <p>Für Immobilien in Deutschland nennt Hourani Murabaha trotzdem nicht praxisrelevant. Als ersten Grund nennt er die Steuern.</p>
           <p>Kauft die Bank das Haus, fällt Grunderwerbsteuer an. Verkauft sie es innerhalb von zehn Jahren weiter, kommt Spekulationssteuer dazu, und beim Kunden fällt Grunderwerbsteuer noch einmal an.</p>
           <p>Du zahlst damit Steuern über Steuern, nur damit diese Art der Finanzierung möglich wird.</p>
@@ -375,8 +398,10 @@ const HausKaufenOhneZinsen = () => (
             Erlaubt ist eine Miete, die im Kauf endet. Du mietest eine bestimmte Zeit, und danach kaufst du das Haus. So verschmelzen Miete und Kauf nicht.
           </p>
           <p>Für Banken sieht Hourani darin keine wirkliche Alternative. Denkbar sei es eher über eine GmbH.</p>
+          <p>Achte außerdem darauf, wer die Lasten trägt: Solange der Anbieter Eigentümer ist, gehören größere Reparaturen und die Gebäudeversicherung zu ihm.</p>
+          <p>Manche Verträge schieben dir das trotzdem zu. Dann hast du die Pflichten eines Eigentümers, aber nicht seine Rechte, und genau das kritisieren Gelehrte, wie beim Leasing auch.</p>
           <p>
-            Dieselbe Frage nach Eigentum und Haftung stellt sich beim Leasing, mehr dazu unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
+            Mehr zum Leasing steht unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -388,41 +413,43 @@ const HausKaufenOhneZinsen = () => (
           <p>Bringt dein Partner 80 % ein, zahlst du ihm Miete für diese 80 %. Gleichzeitig kaufst du ihm Anteile ab, und deine Miete sinkt entsprechend.</p>
           <p>Das läuft, bis dir 100 % gehören und deinem Partner 0 %. Die Mietzahlungen sind der Gewinn des Geldgebers.</p>
           <p>Hourani nennt es keine klassische Art, ein Haus zu finanzieren. In England laufen nach seinen Worten Projekte mit diesem Modell sehr erfolgreich.</p>
+          <p>Der Grund, warum viele Gelehrte dieses Modell bevorzugen: Der Geldgeber ist die ganze Zeit wirklich Miteigentümer.</p>
+          <p>Sinkt der Wert des Hauses, trifft es ihn mit. Er trägt echtes Risiko, und deshalb darf er auch verdienen.</p>
           <p>Diese Punkte entscheiden, ob das Modell hält, was der Name verspricht:</p>
           <ul>
             <li>Ja: Du zahlst Miete nur für den Anteil, der dem Geldgeber gehört.</li>
-            <li>Nein: Auf das, was der Geldgeber für seinen Anteil bezahlt hat, darf er nichts aufschlagen.</li>
+            <li>Nein: Kein Aufschlag auf den Anteil, den du bereits selbst bezahlt hast. Für dein eigenes Eigentum zahlst du keine Miete.</li>
             <li>Nein: Der Geldgeber darf dich nicht drängen oder zwingen, Anteile abzukaufen.</li>
             <li>Ja: Es ist auch der Bedeutung nach eine Partnerschaft, ihr teilt Gewinn und Verlust.</li>
           </ul>
-          <p>Eine Genossenschaft nennt Hourani als weitere mögliche Art.</p>
+          <p>Eine Genossenschaft nennt Hourani als weitere mögliche Art. Auch die deutsche Baugenossenschaft ist ein verwandter Gedanke, wenn auch ohne islamische Prüfung.</p>
           <p>Wirst du zahlungsunfähig, landest du nach seinen Worten nicht auf der Straße, weil Partner Gewinn und Verlust teilen.</p>        </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.fatwa.id}>{H.fatwa.text}</H2>
         <Fliesstext>
-          <p>Nicht automatisch. Der Europäische Rat für Fatwa und Forschung hat 1999 eine Fatwa gegeben, die sich auf den Westen insgesamt bezieht.</p>
+          <p>Nicht automatisch. Der Europäische Rat für Fatwa und Forschung hat 1999 beschlossen, dass Muslime in westlichen Ländern unter bestimmten Umständen eine konventionelle Hypothek aufnehmen dürfen, um eine Wohnung für ihre Familie zu erwerben.</p>
           <p>Diese vier Punkte solltest du kennen, bevor du dich darauf berufst:</p>
           <ol>
             <li>
-              <strong>Sie erlaubt den Zinskredit nicht.</strong> Sie hält am Anfang fest, dass Riba-Verträge haram sind, und stützt sich auf Dringlichkeit.
+              <strong>Sie hält selbst fest, dass Zins verboten ist.</strong> Sie stützt sich darauf, dass eine Härte vorliegt, und Härte macht etwas Verbotenes ausnahmsweise zulässig, sie macht es nicht erlaubt.
             </li>
             <li>
-              <strong>Sie war eine Mehrheitsentscheidung.</strong> Der Rat hat abgestimmt, es gab ausdrückliche Gegenstimmen.
+              <strong>Sie war eine Mehrheitsentscheidung.</strong> Sie war im Rat selbst umstritten und ist bis heute nicht Konsens. Andere Gremien sind ihr ausdrücklich nicht gefolgt.
             </li>
             <li>
-              <strong>Sie ist über fünfundzwanzig Jahre alt.</strong> Die Umstände haben sich laut Hourani stark geändert.
+              <strong>Sie ist über fünfundzwanzig Jahre alt.</strong> Sie erging in einer Lage, in der es im Westen praktisch keine Alternativen gab. Seitdem hat sich der Markt bewegt, wenn auch langsam. Wo es eine geprüfte Alternative gibt, fällt die Begründung weg.
             </li>
             <li>
               <strong>Sie wurde nicht dir gegeben.</strong> Es ist eine allgemeine Fatwa. Ob sie für dich gilt, ist personenabhängig und muss geprüft werden.
             </li>
           </ol>
-          <p>Ihr Grundgedanke war, den Muslimen in Europa das Leben zu erleichtern. Für Deutschland sei dieser Gedanke nach Hourani gar nicht real.</p>
           <p>Sie erlaubt höchstens eine Immobilie für den eigenen Gebrauch. Die Notwendigkeit muss abgeschätzt werden und verhältnismäßig sein.</p>
           <p>Hourani nennt sie ein Werkzeug für eine Person, die sich wirklich in einer Notlage befindet. Ein qualifizierter Gelehrter muss dafür Gegenfragen stellen.</p>
           <p>Ein Beispiel aus der Praxis: In Frankfurt kündigte ein Vermieter den Mietvertrag, weil die Familie das fünfte Kind bekommen hatte. Der Gelehrte, der den Fall prüfte, hielt die Härte für gegeben.</p>
           <p>Die Auflage lautete, so schnell wie möglich abzubezahlen. Das ist der Unterschied zwischen einer geprüften Ausnahme und einem Freibrief.</p>
+          <p>Wer sich ungeprüft auf die Fatwa beruft, hat keine Ausnahme in der Hand, sondern nur einen Zinsvertrag.</p>
           <p>Bevor du dich auf die Fatwa berufst, frag einen qualifizierten Gelehrten, der deine Lage kennt.</p>
         </Fliesstext>
       </section>
@@ -472,7 +499,7 @@ const HausKaufenOhneZinsen = () => (
               <strong>Was passiert bei Zahlungsverzug?</strong> Ein zulässiger Vertrag kennt keine Verzugszinsen. Der Preis steht fest und darf nicht wachsen, weil du später zahlst.
             </li>
             <li>
-              <strong>Wer haftet für das Gebäude?</strong> Der Käufer ist Eigentümer und haftet für die Immobilie. Bei einer Mischung aus Miete und Kauf ist das unklar.
+              <strong>Wer trägt die Lasten am Gebäude?</strong> Solange der Anbieter Eigentümer oder Miteigentümer ist, gehören größere Reparaturen und die Versicherung anteilig zu ihm.
             </li>
             <li>
               <strong>Gibt es einen Nachweis, und darfst du ihn lesen?</strong> Frag nach dem Zertifikat einer anerkannten Stelle.
@@ -494,7 +521,7 @@ const HausKaufenOhneZinsen = () => (
             {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen auf dem Guthaben. Als Konto liegt {KONTO_EINS.name} auf Platz {kontoPlatz} von {giroAnzahl}.
           </p>
           <p>
-            Wer statt zu tilgen jeden Monat anlegt, findet im <TL to={ETF_SPARPLAN}>{ANKER_VERGLEICH[ETF_SPARPLAN]}</TL> Depots mit kostenlosem Sparplan.
+            Wer statt zu tilgen jeden Monat anlegt, findet Depots mit kostenlosem Sparplan unter <TL to={ETF_SPARPLAN}>{ANKER_VERGLEICH[ETF_SPARPLAN]}</TL>.
           </p>
           <p>
             Wann du deinen Eigenanteil zusammen hast, zeigt dir der <TL to="/sparzielrechner">Sparrechner</TL>. Was ein Hauskredit an Zinsen kostet, rechnet der{" "}
@@ -508,7 +535,7 @@ const HausKaufenOhneZinsen = () => (
           <p>
             Hourani sagt dazu: In Deutschland haben Mieter manchmal mehr Rechte als Vermieter. Wirtschaftlich sei es vielleicht sogar dümmer, ein Haus für den Eigenbedarf zu kaufen.
           </p>
-          <p>Ein Muslim, der in seinem Leben keine Immobilie besitzt, sei nicht erniedrigt. Den Druck, unbedingt zu kaufen, nennt er oft familiär und gesellschaftlich.</p>
+          <p>Wer zur Miete wohnt, ist nicht schlechter gestellt. Den Druck, unbedingt zu kaufen, nennt Hourani oft familiär und gesellschaftlich.</p>
           <p>
             Die Gebäudeversicherung ist beim Hauskauf die nächste Frage, mehr dazu unter <TL to="/blog/sind-versicherungen-haram">{beitragName("/blog/sind-versicherungen-haram")}</TL>. Wie du als Anfänger anfängst, steht unter{" "}
             <TL to="/blog/halal-investieren">Halal investieren in 2026: der komplette Guide für Anfänger</TL>.

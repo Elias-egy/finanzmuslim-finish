@@ -156,12 +156,8 @@ export const FRAGEN: Frage[] = [
   },
   {
     frage: "Ist ein Kredit halal, wenn er von einer Bank kommt, die sich islamisch nennt?",
-    antwort: [
+    antwort:
       "Nicht, wenn sie dir Geld gegen mehr Geld leiht. Auch eine Bank, die sich islamisch nennt, darf das nicht. Möglich ist ein Kauf mit offenem Aufschlag wie bei Murabaha, wenn die Bank wirklich Eigentümerin wird und für Mängel haftet.",
-      <>
-        Was die KT Bank über sich sagt, steht unter <TL to="/blog/islamische-bank-deutschland">Islamische Bank Deutschland 2026: Es gibt nur eine, die KT Bank</TL>.
-      </>,
-    ],
   },
   {
     frage: "Welche Bank gibt Kredit ohne Zinsen?",
@@ -522,7 +518,7 @@ const HalalKreditOhneZinsen = () => (
           {platzVon(NR_EINS.id)} von {giroAnzahl} Konten.
         </p>
         <p>
-          Alle {giroAnzahl} Konten mit Kosten und Karten siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>.
+          Alle {giroAnzahl} Konten mit Kosten und Karten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
         </p>
         <p>
           Das Auto ist kaputt, oder die Familie braucht eine größere Wohnung. Die Bank bietet dir einen Kredit an, das Autohaus sogar 0 %. Du suchst einen halal Kredit ohne Zinsen, den du als
@@ -730,11 +726,10 @@ const HalalKreditOhneZinsen = () => (
         <Fliesstext>
           <p>Auch eine Bank, die sich islamisch nennt, darf dir kein Geld gegen mehr Geld leihen. Möglich ist ein Kauf mit offenem Aufschlag wie bei Murabaha.</p>
           <p>Murabaha ist einer der Verträge des islamischen Finanzwesens, auf Englisch Islamic Banking.</p>
-          <p>Ein Gelehrter sagte im September 2025, die Baufinanzierung einer Bank, die sich islamisch nennt, sei keine halale Lösung. Einen Namen nannte er nicht.</p>
           <p>
-            In Deutschland nennt sich die KT Bank in Frankfurt selbst islamisch. Was sie über sich schreibt und was ihr Konto kostet, steht unter{" "}
-            <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>.
+            Erfahrungen mit der KT Bank liest du hier: <TL to="/blog/kt-bank-erfahrungen">{beitragName("/blog/kt-bank-erfahrungen")}</TL>.
           </p>
+          <p>In Deutschland gibt es eine Bank, die sich islamisch nennt. Ihre Baufinanzierung war für einen Gelehrten im September 2025 trotzdem keine halale Lösung.</p>
         </Fliesstext>
       </section>
 
@@ -748,7 +743,6 @@ const HalalKreditOhneZinsen = () => (
           <p>
             Die Wege zum Auto stehen unter <TL to="/blog/auto-kaufen-ohne-zinsen">{beitragName("/blog/auto-kaufen-ohne-zinsen")}</TL>, zum Leasing unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
           </p>
-          <p>Die KT Bank bietet laut eigener Seite eine Fahrzeugfinanzierung an. Was sie dazu schreibt und welche zwei Fragen du ihr stellst, steht in der Anleitung zum Autokauf, die oben verlinkt ist.</p>
           <p>
             <strong>Haus.</strong> Eine halale Baufinanzierung bei einer Bank gab es im September 2025 nicht.
           </p>
@@ -820,7 +814,7 @@ const HalalKreditOhneZinsen = () => (
         <Fliesstext>
           <p>
             {NR_EINS_GRATIS ? `Die ${NR_EINS.name} kostet 0 € im Monat, ohne Bedingung. ` : ""}
-            Alle Konten und ihre Preise siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>.
+            Alle Konten und ihre Preise siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
           <p>
             Wie du dein Konto in zehn Minuten umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.

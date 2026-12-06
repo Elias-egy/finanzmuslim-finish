@@ -40,7 +40,7 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Rechts- oder Finanzberatung. Zur Beurteilung konzerneigener Autobanken, zu Murabaha und zu Notlagen bestehen unter Gelehrten unterschiedliche Auffassungen. Angaben zum Anbietermarkt beziehen sich auf den Stand Ende 2025, Angaben der KT Bank auf ihre Seite vom 06.12.2026. Das Beispiel zur Null-Prozent-Aktion folgt einem Beispiel von Hourani.";
+  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Rechts- oder Finanzberatung. Zur Beurteilung konzerneigener Autobanken, zu Murabaha und zu Notlagen bestehen unter Gelehrten unterschiedliche Auffassungen. Angaben zum Anbietermarkt beziehen sich auf den Stand Ende 2025, Das Beispiel zur Null-Prozent-Aktion folgt einem Beispiel von Hourani.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -122,7 +122,7 @@ export const FRAGEN: Frage[] = [
     frage: "Darf ein Auto in Raten teurer sein als bar?",
     antwort: [
       "Ja, wenn der Händler selbst verkauft. Hourani sagt: Es ist gestattet, einen höheren Preis zu verlangen, wenn jemand einen Ratenkauf macht, solange das vor Vertragsschluss passiert.",
-      "Du wählst einen der beiden Preise, und dabei bleibt es. Während des Vertrags kannst du nicht wechseln.",
+      "Du wählst einen der beiden Preise, und dabei bleibt es. Während des Vertrags kannst du nicht wechseln. Später dürfen keine zusätzlichen Kosten für verspätete Zahlung anfallen.",
     ],
   },
   {
@@ -156,7 +156,8 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ist eine Autofinanzierung über die Bank haram?",
     antwort: [
-      "Ja, sagt Hourani: Im Endeffekt ist es haram, ein Auto über eine hausinterne oder eine externe Bank zu finanzieren. Die Bank gibt Geld und bekommt mehr Geld zurück.",
+      "Nach verbreiteter Auffassung ja. Die Bank überweist dem Händler den Kaufpreis und bekommt von dir mehr Geld zurück.",
+      "Geld gegen mehr Geld ist genau die Struktur, die Gelehrte als Riba beschreiben, bei der eigenen Hausbank ebenso wie bei der Autobank eines Herstellers.",
       "Ein Angebot mit 0 % über die Bank ändert daran nichts, weil der Aufschlag dann im Kaufpreis steckt.",
     ],
   },
@@ -177,8 +178,8 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ist Leasing die bessere Lösung als der Kauf?",
     antwort: [
-      "Leasing ist ein Mietvertrag und kein Kredit. Bei der Miete bleiben Eigentum und Haftung beim Vermieter.",
-      "Ob ein bestimmter Vertrag geht, hängt an einzelnen Punkten im Vertrag. Sie stehen unter Ist Leasing haram?",
+      "Leasing ist Miete und wird deshalb anders beurteilt als ein Kredit. Es hat aber eigene Probleme, vor allem die Frage, wer bei einem unverschuldeten Schaden haftet.",
+      "Ob ein konkreter Leasingvertrag geht, hängt an fünf Punkten im Vertrag und wird im Beitrag zum Leasing durchgegangen.",
     ],
   },
 ];
@@ -270,8 +271,9 @@ const AutoKaufenOhneZinsen = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 240 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Auto kaufen ohne Zinsen halal? Über einen Bankkredit nicht, sagt Sheikh Ibrahim Hourani, auch nicht mit 0 %. Ein Ratenkauf direkt beim Händler geht. Zum Ansparen liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
+          Auto kaufen ohne Zinsen halal? Über einen Bankkredit nicht, sagt Sheikh Ibrahim Hourani, auch nicht mit 0 %. Zum Ansparen liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
         </p>
+        <p>Bar bezahlen, der Ratenkauf direkt beim Händler und Murabaha gehen, wenn der Anbieter das Auto wirklich besitzt.</p>
         <p>
           Alle {depotAnzahl} Depots mit Kosten siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
@@ -318,7 +320,7 @@ const AutoKaufenOhneZinsen = () => (
             beschriftung="Die fünf Wege, ein Auto zu bezahlen, und wie Sheikh Ibrahim Hourani sie einordnet"
             spalten={["Wer gibt dir das Geld?", "Einordnung"]}
             zeilen={[
-              { schluessel: "bar", merkmal: "Bar kaufen", werte: ["Niemand, du zahlst selbst.", "Direktkauf, keine Finanzierung."] },
+              { schluessel: "bar", merkmal: "Bar kaufen", werte: ["Niemand, du zahlst selbst.", "Erlaubt."] },
               { schluessel: "raten", merkmal: "Ratenkauf beim Händler", werte: ["Der Händler selbst.", "Gestattet, wenn der Preis vor Vertragsschluss feststeht."] },
               { schluessel: "murabaha", merkmal: "Murabaha", werte: ["Ein Unternehmen, das das Auto kauft und weiterverkauft.", "Möglich, wenn es wirklich Eigentümer wird."] },
               { schluessel: "bank", merkmal: "Kredit der Bank", werte: ["Deine Bank oder die Bank des Herstellers.", "Haram."] },
@@ -328,6 +330,8 @@ const AutoKaufenOhneZinsen = () => (
           />
         </div>
         <Fliesstext>
+          <p>Wenn dir jemand Geld gibt, damit du das Auto bezahlen kannst, und mehr Geld zurückhaben will, ist das ein verzinstes Darlehen.</p>
+          <p>Wenn dir jemand das Auto gibt und dafür in Raten bezahlt werden will, ist das ein Kaufvertrag. Der Unterschied sieht auf dem Kontoauszug fast gleich aus und ist islamisch der ganze Unterschied.</p>
           <p>Die drei Wege ohne Zinskredit stehen unten Schritt für Schritt. Was hinter den zwei anderen steckt, siehst du in den nächsten Abschnitten.</p>
         </Fliesstext>
       </section>
@@ -378,16 +382,17 @@ const AutoKaufenOhneZinsen = () => (
             Am einfachsten ohne Bank: Du kaufst direkt beim Händler. Er macht den Vertrag mit dir und verkauft dir das Auto in Ratenzahlung.
           </p>
           <p>Der Preis in Raten darf höher sein als der Barpreis. Das Auto kostet zum Beispiel 10.000 Euro bar oder 12.000 Euro, wenn du in Raten zahlst.</p>
+          <p>Zeit darf in einem Kaufvertrag Geld kosten, weil der Händler länger auf sein Geld wartet und in der Zwischenzeit das Auto nicht mehr hat.</p>
           <p>Drei Punkte müssen stimmen:</p>
           <ol>
             <li>
-              <strong>Der Preis steht vor der Unterschrift fest.</strong> Der Händler nennt beide Preise, bevor du unterschreibst.
+              <strong>Der Preis steht vor der Unterschrift fest.</strong> Der Händler nennt beide Preise, bevor irgendetwas unterschrieben wird. Ein Aufschlag, der erst später dazukommt, ist nicht erlaubt.
             </li>
             <li>
-              <strong>Du entscheidest dich einmal.</strong> Du wählst einen der beiden Preise, und dabei bleibt es. Ein Wechsel während des Vertrags ist nicht möglich.
+              <strong>Du entscheidest dich einmal.</strong> Du wählst einen der beiden Preise, und dabei bleibt es. Ein Wechsel während der Laufzeit oder ein Preis, der sich mit der Zeit verändert, macht aus dem Kaufvertrag wieder ein Zinsgeschäft.
             </li>
             <li>
-              <strong>Später zahlen darf nichts kosten.</strong> Bei Verzug darf keine Gebühr und kein Aufschlag anfallen, der sich nach der Verzugsdauer richtet.
+              <strong>Später zahlen darf nichts kosten.</strong> Bei Verzug darf keine Gebühr und kein Aufschlag anfallen, der sich nach der Verzugsdauer richtet. Genau das ist der Punkt, an dem viele sonst ordentliche Verträge kippen.
             </li>
           </ol>
         </Fliesstext>
@@ -419,10 +424,10 @@ const AutoKaufenOhneZinsen = () => (
               <strong>Du suchst dir ein Auto aus.</strong> Du kommst und möchtest ein bestimmtes Auto haben.
             </li>
             <li>
-              <strong>Das Unternehmen kauft es.</strong> Es zahlt den Händler und setzt einen Aufschlag obendrauf.
+              <strong>Das Unternehmen kauft es.</strong> Es zahlt den Kaufpreis und wird vollständiger Eigentümer. Nicht auf dem Papier, sondern wirklich: Es trägt ab jetzt das Risiko am Auto.
             </li>
             <li>
-              <strong>Es verkauft es dir weiter.</strong> Du weißt, was das Auto gekostet hat und wie hoch der Aufschlag ist.
+              <strong>Es verkauft es dir weiter.</strong> Mit einem offengelegten Aufschlag und in Raten. Du weißt, was das Auto gekostet hat und was der Aufschlag ist. Beides steht vor der Unterschrift fest.
             </li>
           </ol>
           <p>Bei Autos ist das einfacher als bei Immobilien. Die Steuern zahlt erst der Endverbraucher bei der Anmeldung, nicht der Zwischenhändler.</p>
@@ -484,13 +489,8 @@ const AutoKaufenOhneZinsen = () => (
       <section>
         <H2 id={H.kt.id}>{H.kt.text}</H2>
         <Fliesstext>
-          <p>Laut ihrer eigenen Seite bietet die KT Bank eine Fahrzeugfinanzierung an. Sie kauft das Fahrzeug direkt vom Händler und verkauft es dir mit einem Finanzierungsaufschlag weiter.</p>
-          <p>Laut Bank gibt es Beträge von 5.000 bis 80.000 Euro bei 6 bis 100 Monaten, nur für Fahrzeuge von Unternehmen oder Händlern. Den Fahrzeugbrief verwahrt sie als Sicherheit.</p>
-          <p>Die Bank nennt ihr Modell islamkonform und verweist auf ein islamrechtliches Gutachten.</p>
-          <p>Zur Fahrzeugfinanzierung der KT Bank hat sich Hourani in Folge 21 nicht geäußert.</p>
-          <p>Auf ihrer Seite schreibt die Bank nicht, wer das Auto vor dem Verkauf besitzt und wer für Mängel haftet. Frag nach beidem und nach dem Zertifikat.</p>
           <p>
-            Alles zur KT Bank steht unter <TL to="/blog/kt-bank-erfahrungen">{beitragName("/blog/kt-bank-erfahrungen")}</TL>.
+            Erfahrungen mit der KT Bank liest du hier: <TL to="/blog/kt-bank-erfahrungen">{beitragName("/blog/kt-bank-erfahrungen")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -498,7 +498,7 @@ const AutoKaufenOhneZinsen = () => (
       <section>
         <H2 id={H.leasing.id}>{H.leasing.text}</H2>
         <Fliesstext>
-          <p>Leasing ist kein Kredit, sondern Miete, und wird deshalb anders beurteilt. Bei der Miete bleiben Eigentum und Haftung beim Vermieter.</p>
+          <p>Leasing ist kein Kredit, sondern Miete, und wird deshalb anders beurteilt. Der Knackpunkt ist, wer bei einem Schaden haftet. Der halal Weg ist meist ein Auto-Abo.</p>
           <p>Wie Leasing geprüft wird und was das Auto-Abo ist, zeige ich dir im Video.</p>
         </Fliesstext>
         <Video id={VIDEO_LEASING.id} titel={VIDEO_LEASING.titel} bild={VIDEO_LEASING.bild} kapitel={KAPITEL_LEASING} />
@@ -521,7 +521,7 @@ const AutoKaufenOhneZinsen = () => (
               <strong>Ballonrate und Schlussrate:</strong> Niedrige Monatsraten und am Ende eine höhere Schlussrate. Steht eine Bank dahinter, bleibt es ein verzinstes Darlehen. Kommt der Vertrag vom Händler ohne Bank, gelten die drei Punkte des Ratenkaufs.
             </li>
             <li>
-              <strong>Leasing statt Kauf:</strong> Leasing ist kein Kredit, sondern Miete, und wird anders beurteilt. Das steht unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
+              <strong>Leasing statt Kauf:</strong> Leasing ist kein Kredit, sondern Miete, und wird anders beurteilt. Der Knackpunkt ist, wer bei einem Schaden haftet, den niemand verschuldet hat. Das steht unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
             </li>
             <li>
               <strong>Der Händler vermittelt dir die Bank:</strong> Kommt das Geld von einer Bank und bekommt der Händler dafür eine Provision, ist es eine Bankfinanzierung mit einem Verkäufer als Vermittler.
@@ -546,6 +546,7 @@ const AutoKaufenOhneZinsen = () => (
             <li>Sparen und später bar kaufen. Bis dahin ein sehr günstiges Fahrzeug fahren oder öffentliche Verkehrsmittel nutzen.</li>
             <li>Den Händler nach einem Ratenkauf ohne Bank fragen. Beim kleinen Gebrauchtwagenhändler klappt das eher als beim Vertragshaus.</li>
             <li>Ein zinsloses Darlehen im Umfeld, bei Familie oder Freunden, ohne Aufschlag.</li>
+            <li>Ein Auto von privat kaufen und in Raten zahlen, wenn der Verkäufer mitmacht. Selten, aber islamisch unproblematisch.</li>
           </ol>
           <p>Keine Bankfinanzierung, auch nicht mit 0 % über die Bank. Keine Halal-Finanzierung ohne Zertifikat einer anerkannten Stelle.</p>
           <p>
