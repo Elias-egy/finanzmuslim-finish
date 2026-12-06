@@ -143,7 +143,7 @@ export const META = `Halal investieren als Anfänger in vier Schritten: Depot oh
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   blick: { id: "auf-einen-blick", text: "Halal investieren auf einen Blick" },
-  was: { id: "was-ist-halal-investieren", text: "Was ist halal investieren und warum es dich als Muslim betrifft" },
+  was: { id: "was-ist-halal-investieren", text: "Was heißt halal oder islamkonform investieren?" },
   start: { id: "so-faengst-du-an", text: "So fängst du an: halal investieren in vier Schritten" },
   s1: { id: "schritt-depot", text: "1. Depot ohne Zinsen eröffnen" },
   s2: { id: "schritt-zinsen", text: "2. Zinsen aufs Guthaben auslassen" },
@@ -328,7 +328,9 @@ const HalalInvestieren = () => (
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       <Fliesstext>
-        <p>Jeder Ratgeber erklärt dir ETFs und Depots. Als Muslim brauchst du zwei Antworten mehr: Liegt dein Geld ohne Zinsen, und ist die Anlage erlaubt?</p>
+        <p data-antwort-zuerst>
+          Halal investieren heißt: Du legst dein Geld in einem Depot ohne Zinsen in geprüfte Anlagen wie einen Halal ETF ab {pz(etfK.min)} im Jahr an. {depotOhneZinsen} von {depotAnzahl} Depots kannst du ohne Zinsen nutzen.
+        </p>
         <p>
           Für den Anfang reichen drei Dinge: ein Depot ohne Zinsen, eine geprüfte Anlage und ein Sparplan. Hier steht alles der Reihe nach, mit Kosten in Euro.
         </p>
@@ -353,7 +355,7 @@ const HalalInvestieren = () => (
               <strong>Kein Kredit, keine Derivate:</strong> Leih dir kein Geld vom Broker und lass Optionen und Futures weg.
             </li>
             <li>
-              <strong>Platz 1:</strong> In unserem Depot-Vergleich liegt {NR_EINS.name} vorn, mit {nrEinsEtf.x} von {nrEinsEtf.y} Halal ETFs und Fonds.
+              <strong>Platz 1:</strong> <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>: Vorn liegt {NR_EINS.name}, mit {nrEinsEtf.x} von {nrEinsEtf.y} Halal ETFs und Fonds.
             </li>
           </ul>
         </Fliesstext>
@@ -493,7 +495,9 @@ const HalalInvestieren = () => (
       <section>
         <H2 id={H.aktien.id}>{H.aktien.text}</H2>
         <Fliesstext>
-          <p>Statt eines ETFs kannst du auch einzelne Aktien kaufen. Dann prüfst du jede Firma selbst.</p>
+          <p>
+            Statt eines ETFs kannst du auch einzelne Aktien kaufen. Dann prüfst du jede Firma selbst. Die ganze Liste steht unter <TL to="/blog/halal-aktien">{beitragName("/blog/halal-aktien")}</TL>.
+          </p>
           <p>
             Wie du jede Firma in zwei Schritten prüfst, steht unter <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL> Geprüfte Fonds findest du in der{" "}
             <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>.

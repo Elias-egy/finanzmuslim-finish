@@ -1,6 +1,6 @@
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
 import {
   Base44AufrufRechts,
   Base44Inhalt,
@@ -305,7 +305,24 @@ const Zakat = () => (
           </ul>
           <p>Das sind Positionen eines Gelehrten, keine Fatwa.</p>
         </Fliesstext>
+        {/* SEO112 (Prüfer B 19, R1.32): eine Tabelle „Zakat auf einen Blick“, alle Werte stehen schon im Text und kommen aus den Daten. */}
+        <RuhigeTabelle
+          merkmalTitel="Zakat auf einen Blick"
+          beschriftung="Zakat auf einen Blick: Satz, Nisab nach Gold und nach Silber, wann sie fällig wird und wer sie ohne Staat bekommt, Positionen eines Gelehrten"
+          spalten={["Wert"]}
+          zeilen={[
+            { schluessel: "satz", merkmal: "Satz", werte: [SATZ_TEXT.replace(" Prozent", " %")] },
+            { schluessel: "nisab-gold", merkmal: "Nisab nach Gold", werte: [`${GOLD_GRAMM} Gramm, rund ${GOLD}`] },
+            { schluessel: "nisab-silber", merkmal: "Nisab nach Silber", werte: [`${SILBER_GRAMM} Gramm, rund ${SILBER}`] },
+            { schluessel: "faellig", merkmal: "Fällig", werte: ["nach einem Mondjahr über dem Nisab"] },
+            { schluessel: "empfaenger", merkmal: "Empfänger ohne Staat", werte: ["Arme und Bedürftige"] },
+          ]}
+          quelle={`Stand ${AKTUALISIERT.text}, Positionen eines Gelehrten, keine Fatwa. Preise vom ${nisabDaten.stand}.`}
+        />
       </section>
+
+      {/* Aufruf (aufruf_ziel N17): fetter Satz im ersten Drittel (SEO112: direkt nach der Tabelle „Zakat auf einen Blick“) zum Zakat Rechner. Kein Partner, kein Depot-Block. */}
+      <Base44SatzAufruf frage="Liegst du über dem Nisab? Trag Konto und Gold ein." linkText="Zum Zakat Rechner" ziel={RECHNER} stelle="text-drittel" />
 
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
@@ -342,9 +359,6 @@ const Zakat = () => (
           </p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf (aufruf_ziel N17): fetter Satz im ersten Drittel zum Zakat Rechner. Kein Partner, kein Depot-Block. */}
-      <Base44SatzAufruf frage="Liegst du über dem Nisab? Trag Konto und Gold ein." linkText="Zum Zakat Rechner" ziel={RECHNER} stelle="text-drittel" />
 
       <section>
         <H2 id={H.faellig.id}>{H.faellig.text}</H2>

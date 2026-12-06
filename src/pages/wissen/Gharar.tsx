@@ -150,7 +150,9 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Ein Gelehrter sagt: Entweder ist der Versicherungsvertrag ein Riba-Vertrag oder ein Gharar-Vertrag. Wer nicht sagt, dass er ein Riba-Vertrag ist, sagt, dass er ein Gharar-Vertrag ist.",
       "Er nennt den Gharar dort extrem. Pflichtversicherungen werden milder beurteilt, weil sie unvermeidbar sind.",
-      "Mehr dazu steht unter Sind Versicherungen haram?",
+      <>
+        Mehr dazu steht unter <TL to="/blog/sind-versicherungen-haram">{beitragName("/blog/sind-versicherungen-haram")}</TL>
+      </>,
     ],
   },
   {
@@ -179,7 +181,9 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Nach verbreiteter Auffassung ja, häufig kommt der Glücksspielcharakter hinzu.",
       "Ein Gelehrter nennt Derivate wie Futures, Options und Swaps haram, in Einstimmigkeit; den Grund Gharar nennt er an dieser Stelle nicht.",
-      "Mehr dazu steht unter Ist Trading haram?",
+      <>
+        Mehr dazu steht unter <TL to="/blog/trading-forex-cfd">{beitragName("/blog/trading-forex-cfd")}</TL>
+      </>,
     ],
   },
 ];

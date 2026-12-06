@@ -707,18 +707,11 @@ const IstVersicherungHaram = () => (
             kompakt
             merkmalTitel="Versicherung"
             beschriftung="Zehn Versicherungen: Pflicht oder freiwillig, Besonderheit, Einordnung, Grund und was du tust"
-            spalten={["Einordnung", "Warum", "Was du tust"]}
+            spalten={["Pflicht oder freiwillig", "Kurz", "Einordnung", "Warum", "Was du tust"]}
             zeilen={ARTEN.map((a) => ({
               schluessel: a.art,
-              merkmal: (
-                <>
-                  <a href={`#${a.ziel}`}>{a.art}</a>{" "}
-                  <span className="mt-1 block text-[14px] font-normal leading-snug text-muted-foreground">
-                    {a.pflicht}. {a.besonders}
-                  </span>
-                </>
-              ),
-              werte: [a.marke, a.warum, a.tun],
+              merkmal: <a href={`#${a.ziel}`}>{a.art}</a>,
+              werte: [a.pflicht, a.besonders, a.marke, a.warum, a.tun],
             }))}
           />
         </div>

@@ -8,6 +8,7 @@ import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { giroOhneZinsen, giroReihe } from "@/data/giroRatgeber";
 import { ZINSEN_ABSCHALTEN_FRAGE, zinsenAbschaltenJeBank } from "@/data/kiFragen";
 import { zinsHinweis } from "@/data/zinsHinweise";
+import { beitragName } from "@/data/wissenBeitraege";
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { GIRO, MATCH_ZIEL_KONTO, NR_EINS, giroAnzahl, tabellenZeile, zinsKurz } from "@/pages/blog/bankDaten";
@@ -98,7 +99,6 @@ describe("/blog/girokonto-ohne-zinsen", () => {
         "Wie stelle ich mein Girokonto in zehn Minuten um?",
         "Was kostet ein Girokonto ohne Zinsen?",
         "Darf ich bei einer normalen Bank bleiben?",
-        "Gibt es eine Bank, die nach islamischen Grundsätzen arbeitet?",
         "Schützt ein Girokonto ohne Zinsen vor Inflation?",
         "Häufige Fragen zum Girokonto ohne Zinsen",
       ],
@@ -239,12 +239,12 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       "Am besten nimmst du trotzdem ein Konto ohne Kontoführungsgebühr.",
     ]) expect(g, x).toContain(x);
     expect(g).not.toMatch(/kein religiöses Problem|Kostenpunkt|Hourani/);
-    // Kreditkarte: Name einmal, beim klaren Urteil (kreditkarte-debitkarte.md Z. 95 bis 127)
-    for (const x of [
-      "Unter heutigen Gelehrten gibt es zwei Meinungen.",
-      "Die erste: Eine Kreditkarte ist haram, weil du einen Vertrag unterschreibst, der Zinsen erlaubt. Eine Gelehrtenquelle empfiehlt jedem Muslim diese Meinung.",
-      "Die zweite erlaubt sie nur bei echter Dringlichkeit, nicht aus Bequemlichkeit, und nur wenn du sicher jede Abrechnung voll bezahlst.",
-    ]) expect(k, x).toContain(x);
+    // SEO112 (Prüfer B 6): Kreditkarte nur zwei Sätze und der Link auf /blog/kreditkarte-halal (Heimat), die Abwägung steht dort
+    expect(k).toContain("Dazu gibt es unter Gelehrten zwei Meinungen.");
+    const kz = [...zeige().querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((h) => h.textContent === "Ist eine Kreditkarte erlaubt?")!.parentElement!;
+    expect(nb(kz.textContent)).toContain(`Am einfachsten ist eine Debitkarte, die sofort abbucht: ${beitragName("/blog/kreditkarte-halal")}`);
+    expect(kz.querySelector('a[href="/blog/kreditkarte-halal"]')).not.toBeNull();
+    expect(kz.querySelectorAll("p").length).toBe(2);
     expect(k).not.toMatch(/unproblematisch/);
     for (const a of [...liste(gebuehren), ...liste(karte)]) {
       expect(a, a).not.toMatch(ANDERE_BANKEN);
@@ -253,6 +253,34 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     }
     expect(g).not.toMatch(ANDERE_BANKEN);
     expect(k).not.toMatch(ANDERE_BANKEN);
+  });
+
+  it("SEO112 (Prüfer B, Plan Punkt 2): FAQ „Ist N26 halal?“, „Ist Revolut halal?“, „Ist die Sparkasse halal?“ nur mit Werten laut Anbieter aus den Daten, kein Urteil, Link zum Girokonto-Vergleich; kein islamisches Girokonto, Sparkasse verweist auf die Tabelle", () => {
+    const c = zeige();
+    const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;
+    const frage = (f: string) => [...faq.querySelectorAll("h3")].find((h) => h.textContent === f)!.parentElement!;
+    const tabelle = zinsenAbschaltenJeBank();
+    for (const [f, bank] of [["Ist N26 halal?", "N26"], ["Ist Revolut halal?", "Revolut"], ["Ist die Sparkasse halal?", "Hamburger Sparkasse"]] as const) {
+      const k = frage(f);
+      const t = nb(k.textContent);
+      const z = tabelle.find((x) => x.bank === bank)!;
+      const [guthaben, dispo] = kurzWerte(z);
+      expect(t, f).toContain("Ein Halal-Urteil gebe ich nicht ab.");
+      expect(t, f).toContain(`Laut Anbieter: ${z.satz}`);
+      expect(t, f).toContain(`Guthabenzinsen ${guthaben}, Dispo ab Start ${dispo}`);
+      expect(k.querySelector(`a[href="${GIRO}"]`), f).not.toBeNull();
+      expect(t, f).not.toMatch(/ist halal\.|ist haram|erlaubt/);
+      for (const p of k.querySelectorAll("p")) expect((p.textContent ?? "").length, f).toBeLessThanOrEqual(240);
+    }
+    const spar = frage("Ich bin bei der Sparkasse. Ist mein Konto haram und wie mache ich es halal?");
+    expect(spar.querySelector(`a[href="/blog/girokonto-ohne-zinsen#${H.abschalten.id}"]`)).not.toBeNull();
+    expect(spar.querySelector('a[href="/blog/islamische-bank-deutschland"]')).toBeNull();
+    expect([...faq.querySelectorAll("h3")].map((h) => h.textContent)).not.toContain("Gibt es ein islamisches Girokonto in Deutschland?");
+    // die KT Bank steht als H3 „Und die KT Bank?“ unter der normalen Bank, mit Link auf die Bank-Seite
+    const kt = c.querySelector(`#${H.kt.id}`)!;
+    expect(kt.tagName).toBe("H3");
+    expect(kt.closest("section")!.querySelector("h2")!.textContent).toBe("Darf ich bei einer normalen Bank bleiben?");
+    expect(c.querySelector('a[href="/blog/trade-republic-halal"]')).not.toBeNull();
   });
 
   it("Kreditkarte-Handgriff (G9): Teilzahlung aus und die Debitkarte der alten Fassung; Inflation (G26): kein „löst das Zinsproblem“", () => {
@@ -284,7 +312,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/girokonto-ohne-zinsen", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(9);
+    expect(FRAGEN.length).toBe(11);
   });
 
   it("Zahlen: im Fließtext kein Eurobetrag von Hand außer dem Rechenbeispiel der Teuerung und 0 € der Nr. 1 aus den Daten; Länge 1.200 bis 2.000 Wörter", () => {

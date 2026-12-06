@@ -115,6 +115,9 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Nach verbreiteter Auffassung nicht. Ehrenhafte Zwecke wie Moscheebau oder Korankopien werden ausgeschlossen.",
       "Üblich ist die Weitergabe an Bedürftige und für Verbrauchsgüter, etwa Essen und Trinken. Wichtig ist auch: Das Geld muss wirklich weitergegeben werden, es beiseitezulegen genügt nicht.",
+      <>
+        Was Sadaqa ist und wie viel du freiwillig gibst: <TL to="/blog/spenden-im-islam">{beitragName("/blog/spenden-im-islam")}</TL>
+      </>,
     ],
   },
   {
@@ -436,6 +439,9 @@ const ZinsenImIslam = () => (
           <p>
             Wie das beim Leasing aussieht, steht in <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
           </p>
+          <p>
+            Wie du ein Auto ohne Ratenkredit kaufst: <TL to="/blog/auto-kaufen-ohne-zinsen">{beitragName("/blog/auto-kaufen-ohne-zinsen")}</TL>
+          </p>
           <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
             <IlluHandel />
             <figcaption className="mt-3 text-[16px] leading-6">Beim Handel geben beide Seiten etwas her. Genau das unterscheidet ihn vom Zins, wo nur eine Seite wartet.</figcaption>
@@ -449,26 +455,10 @@ const ZinsenImIslam = () => (
       <section>
         <H2 id={H.tun.id}>{H.tun.text}</H2>
         <Fliesstext>
-          <p>Fast jeder, der in Deutschland ein Konto hat, hatte schon Zinsen. Das ist kein Grund für Panik und schon gar nicht für Verzweiflung.</p>
-          <ol>
-            <li>
-              <strong>Aufhören, nicht ausrechnen.</strong> Dispo auf null setzen, Zinsgutschriften abbestellen, verzinste Konten auflösen, laufende Kredite so schnell wie möglich
-              ablösen. Was künftig nicht mehr anfällt, muss auch nicht bereinigt werden.
-            </li>
-            <li>
-              <strong>Den Betrag ausrechnen.</strong> Was schon angefallen ist, findest du auf der Jahressteuerbescheinigung oder im Kontoauszug. Eine grobe Schätzung ist besser als
-              gar nichts.
-            </li>
-            <li>
-              <strong>Weitergeben, ohne Lohn zu erwarten.</strong> Der Betrag wird abgegeben. Das ist keine Spende und zählt nicht als Zakat. Du entledigst dich eines Betrags, der
-              dir nicht zusteht.
-            </li>
-          </ol>
+          {/* SEO112 (Prüfer B 5): die Frage gehört /blog/ertraege-reinigen; hier zwei Sätze und der Link. Dort stehen Schritte, Betrag und Moscheebau-Regel. */}
+          <p>Hör auf, neue Zinsen entstehen zu lassen, und gib den Betrag, der dir nicht zusteht, ohne Lohn zu erwarten weiter. Das ist keine Spende und zählt nicht als Zakat.</p>
           <p>
-            Hier machen viele denselben Fehler: Zinsgeld gehört nicht in den Moscheebau und nicht in Korankopien. Ehrenhafte Zwecke werden von Gelehrten ausdrücklich ausgeschlossen.
-          </p>
-          <p>
-            Was geht: Essen und Trinken für Arme, Verbrauchsgüter, direkte Hilfe für Bedürftige. Es reicht auch nicht, das Geld beiseitezulegen. Wer es liegen lässt, hält es weiterhin.
+            Wie du den Betrag ausrechnest und wohin er geht: <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>
           </p>
           <p>
             Beim Kredit wird es schwieriger. Wer in einem laufenden Vertrag steckt, sollte prüfen, ob eine vorzeitige Ablösung möglich ist und was sie kostet. Wo das nicht geht, zahlt

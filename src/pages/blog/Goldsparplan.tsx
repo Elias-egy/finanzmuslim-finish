@@ -226,16 +226,7 @@ const WEGE_ZEILEN = [
 /* ------------------------------------------------------------------ */
 
 export const FRAGEN: Frage[] = [
-  {
-    frage: "Wo kann ich als Muslim Gold kaufen, das halal ist?",
-    antwort: [
-      "Ein Halal-Urteil gebe ich nicht ab. Für den Gold-ETC der Royal Mint liegt laut HANetf ein jährliches Shariah-Zertifikat von Amanie Advisors vor.",
-      `In meiner Datenbank stehen ${GOLD_MIT_ZERTIFIKAT} Gold-ETCs, zu denen der Anbieter ein Zertifikat oder einen Prüfbericht nennt.`,
-      <>
-        Zum Kauf von Barren und zum Vertrag: <TL to="/blog/halal-gold-kaufen">{TITEL_HALAL_GOLD}</TL>.
-      </>,
-    ],
-  },
+  // SEO112 (Prüfer B 17): „Wo kann ich als Muslim Gold kaufen, das halal ist?“ ist die H2 des Edelmetalle-Vergleichs (KI-Frage KF 13); der Link zu /blog/halal-gold-kaufen steht im Abschnitt zum Vertrag.
   {
     frage: "Gibt es einen Goldsparplan als Gold-ETF?",
     antwort: "Als Gold-ETC, ja. Die Produkte in meiner Liste sind Gold-ETCs, du besparst sie über dein Depot.",
@@ -429,14 +420,14 @@ const Goldsparplan = () => (
           <RuhigeTabelle
             merkmalTitel="Depot"
             kompakt
-            beschriftung="Depots mit Sparplan auf den Gold-ETC der Royal Mint in der Reihenfolge des Edelmetalle-Vergleichs: Order, ETF-Sparplan und Ampel zu den Zinsen"
-            spalten={["Order", "ETF-Sparplan", "Ohne Zinsen nutzbar laut Anbieter"]}
+            beschriftung="Depots mit Sparplan auf den Gold-ETC der Royal Mint in der Reihenfolge des Edelmetalle-Vergleichs: Order, Sparplan-Gebühr für ETF-Sparpläne und ob das Depot ohne Zinsen nutzbar ist"
+            spalten={["Order", "Sparplan-Gebühr laut Depot-Vergleich (ETF)", "Ohne Zinsen nutzbar laut Anbieter"]}
             zeilen={SPAR_DEPOTS.map((b) => {
               const z = kaufZeile(b.anbieter.name);
               return {
                 schluessel: b.anbieter.id,
                 merkmal: b.anbieter.name,
-                werte: [euroZeichen(z?.kauf), euroZeichen(z?.sparplan), z ? zinsWort[z.zinsen] : "Offen"],
+                werte: [euroZeichen(z?.kauf), euroZeichen(z?.sparplan), z ? (z.zinsen === "gut" ? "ja" : zinsWort[z.zinsen]) : "Offen"],
               };
             })}
             quelle={`Preise laut Depot-Vergleich, Sparplan auf den Royal-Mint-ETC laut Portalen, Stand ${KAUFBAR.stand}. Der Preis im Depot-Vergleich gilt für ETF-Sparpläne.`}

@@ -137,7 +137,8 @@ describe("/blog/goldsparplan", () => {
     }
     const fragen = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].map((h) => h.textContent);
     expect(fragen).toEqual(FRAGEN.map((f) => f.frage));
-    expect(fragen).toContain("Wo kann ich als Muslim Gold kaufen, das halal ist?");
+    // SEO112 (Prüfer B 17): diese Frage gehört dem Edelmetalle-Vergleich (H2, KI-Frage KF 13)
+    expect(fragen).not.toContain("Wo kann ich als Muslim Gold kaufen, das halal ist?");
   });
 
   it("Zahlen aus den Daten: Anzahl Depots, Sparplan-Depots mit Quelle, Kosten des Royal-Mint-ETC, Spanne der Gold-ETCs, Tabelle der fünf vorderen Depots", () => {
@@ -151,7 +152,7 @@ describe("/blog/goldsparplan", () => {
     expect(t).toContain(`zwischen ${fmt(Math.min(...kosten))} und ${fmt(Math.max(...kosten))} Prozent im Jahr`);
     expect(t).toContain(`In meiner Datenbank stehen ${GOLD.length} Gold-ETCs`);
     const tabelle = abschnitt(c, H.depots.id).querySelector("table")!;
-    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Depot", "Order", "ETF-Sparplan", "Ohne Zinsen nutzbar laut Anbieter"]);
+    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Depot", "Order", "Sparplan-Gebühr laut Depot-Vergleich (ETF)", "Ohne Zinsen nutzbar laut Anbieter"]);
     // lesbar für KI: kein Platz im Tabellenkopf, in Zeilen oder Zellen; die Reihenfolge der Zeilen zeigt den Rang
     expect([...tabelle.querySelectorAll("th, td")].filter((x) => /Platz|\bvon \d+$/.test(nb(x.textContent)))).toEqual([]);
     const zeilen = [...tabelle.querySelectorAll("tbody tr")];
@@ -220,7 +221,8 @@ describe("/blog/goldsparplan", () => {
   it("FAQ „Gold, das halal ist“: kein Halal-Urteil der Seite, keine Händler ohne Nachweis; Zinsaussagen je Depot tragen „laut Anbieter“", () => {
     const c = zeige();
     const faq = nb(c.querySelector('[data-vorlage="fragen-offen"]')!.textContent);
-    expect(faq).toContain("Ein Halal-Urteil gebe ich nicht ab. Für den Gold-ETC der Royal Mint liegt laut HANetf ein jährliches Shariah-Zertifikat von Amanie Advisors vor.");
+    // SEO112 (Prüfer B 17): die FAQ „Wo kann ich als Muslim Gold kaufen, das halal ist?“ steht nur im Edelmetalle-Vergleich; das Zertifikat der Royal Mint steht hier im Halal-Abschnitt
+    expect(nb(text(c).textContent)).toContain("Der Gold-ETC der Royal Mint hat laut HANetf jedes Jahr ein Shariah-Zertifikat von Amanie Advisors.");
     expect(faq).not.toMatch(/philoro|Degussa|pro aurum|Ophirum/);
     expect(nb(text(c).textContent)).not.toMatch(/philoro|Degussa|pro aurum|Ophirum/);
     const passt = abschnitt(c, H.passt.id);
@@ -287,9 +289,8 @@ describe("/blog/goldsparplan", () => {
     const c = zeige();
     const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;
     const antworten = [...faq.querySelectorAll("h3")].map((h) => nb(h.parentElement!.textContent));
-    expect(antworten[0]).toContain(`In meiner Datenbank stehen ${GOLD.filter((a) => a.zertifikatLink).length} Gold-ETCs, zu denen der Anbieter ein Zertifikat oder einen Prüfbericht nennt.`);
-    expect(antworten[2]).toContain(`Platz 1 von ${edelmetallAnzeige.length} Depots`);
-    expect(antworten[4]).toContain("laut HANetf Barren und Münzen ausliefern lassen");
+    expect(antworten[1]).toContain(`Platz 1 von ${edelmetallAnzeige.length} Depots`);
+    expect(antworten[3]).toContain("laut HANetf Barren und Münzen ausliefern lassen");
     expect(DATEN_AUSSAGEN.royalMintAusliefern).toBe(true);
     for (const a of faq.querySelectorAll('a[href^="/out/"]')) expect(a.getAttribute("rel")).toBe("sponsored nofollow");
     const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => {

@@ -1,5 +1,6 @@
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE, euro } from "@/components/blog/bausteine";
+import { beitragName } from "@/data/wissenBeitraege";
 import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
@@ -113,7 +114,6 @@ export const H = {
   liste: { id: "welche-aktien-sind-halal", text: "Welche Aktien sind halal und wo finde ich eine Liste?" },
   pruefen: { id: "wie-pruefe-ich-eine-aktie", text: "Wie prüfe ich, ob eine Aktie halal ist?" },
   kaufen: { id: "halal-aktien-kaufen", text: "Wie kann ich Halal Aktien kaufen?" },
-  trading: { id: "als-muslim-traden", text: "Wo kann ich als Muslim traden?" },
   etf: { id: "islamkonforme-aktien-oder-etf", text: "Islamkonforme Aktien oder ein ETF?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen" },
 } as const;
@@ -373,13 +373,7 @@ const HalalAktien = () => (
           <p>
             Alle Depots nebeneinander: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
           </p>
-        </Fliesstext>
-      </section>
-
-      <section>
-        <H2 id={H.trading.id}>{H.trading.text}</H2>
-        <Fliesstext>
-          <p>Wenn du mit Traden Aktien kaufen meinst: im selben Depot, das laut Anbieter ohne Zinsen läuft, nur ohne Hebel und ohne Kredit des Brokers.</p>
+          <p>Meinst du mit Traden den Kauf von Aktien, gehst du so vor: im selben Depot, das laut Anbieter ohne Zinsen läuft, nur ohne Hebel und ohne Kredit des Brokers.</p>
           <p>Bei CFDs und Optionen besitzt du nichts. Beim Hebel leiht dir der Broker Geld gegen Zins.</p>
           {/* (ilmCast, Folge 17, 00:16:02) */}
           <p>Den Hebel nennen Gelehrte haram, nach der Gelehrtenquelle unten sogar einstimmig.</p>
@@ -387,6 +381,9 @@ const HalalAktien = () => (
           <p>Manche Broker leihen dir Geld auf dein Depot, als Wertpapierkredit oder Margin. Das ist ein Darlehen mit Zinsen, nach ihm haram.</p>
           {/* (Folge 18, 01:15:04) */}
           <p>Optionen, Futures und Swaps sind nach ihm haram, nach seiner Aussage einstimmig. Das gilt auch, wenn dein Broker sie anbietet.</p>
+          <p>
+            Mehr zu Forex, CFDs und Daytrading: <TL to="/blog/trading-forex-cfd">{beitragName("/blog/trading-forex-cfd")}</TL>
+          </p>
         </Fliesstext>
       </section>
 

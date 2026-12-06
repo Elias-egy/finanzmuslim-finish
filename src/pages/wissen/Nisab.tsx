@@ -159,7 +159,7 @@ export const FRAGEN: Frage[] = [
     frage: "An wen darf ich die Zakat geben?",
     antwort: [
       <>
-        Der sichere Weg sind Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht gezahlt und müsste noch einmal gegeben werden. Mehr dazu unter <TL to="/blog/zakat">{beitragName("/blog/zakat")}</TL>.
+        Der sichere Weg sind Arme und Bedürftige, falsch verteilte Zakat gilt als nicht gezahlt. Mehr dazu unter <TL to="/blog/zakat#zakat-spenden">{beitragName("/blog/zakat")}</TL>.
       </>,
     ],
   },
@@ -401,9 +401,9 @@ const Nisab = () => (
       <section>
         <H2 id={H.wohin.id}>{H.wohin.text}</H2>
         <Fliesstext>
-          <p>Der sichere Weg sind Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht gezahlt, du müsstest sie dann noch einmal geben.</p>
+          <p>Der sichere Weg sind Arme und Bedürftige, falsch verteilte Zakat gilt als nicht gezahlt.</p>
           <p>
-            Alles zu den Empfängern steht unter <TL to="/blog/zakat">{beitragName("/blog/zakat")}</TL>.
+            Alles zu den Empfängern steht unter <TL to="/blog/zakat#zakat-spenden">{beitragName("/blog/zakat")}</TL>.
           </p>
           <p>Wenn du Aktien oder ETFs hast, kommt neben der Zakat ein zweiter Betrag auf dich zu, der unerlaubte Ertragsanteil. Er zählt nicht als Zakat und wird getrennt gerechnet.</p>
           <p>

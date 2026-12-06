@@ -5,6 +5,7 @@ import { kostenKurz } from "@/data/kostenKurz";
 import { anzahlOhneZinsen, type RohAnbieter } from "@/data/vergleichHelfer";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { auslandWerte } from "@/data/girokontoAusland";
+import { beitragName } from "@/data/wissenBeitraege";
 import { rangfolge } from "@/lib/rangfolge";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 
@@ -252,7 +253,7 @@ export const giroFragen = (): Array<{ frage: string; antwort: string }> => {
   if (kt) {
     f.push({
       frage: "Gibt es ein islamisches Girokonto in Deutschland?",
-      antwort: `Die KT Bank schreibt über sich, sie sei die „erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“. In unserem Vergleich ist ihr ${kt.produkt} als Islamic-Konto markiert: Das ist nur die Bezeichnung der Kontoart, kein Halal-Urteil von uns. ${halalSatz(kt)} Daneben kannst du bei ${giroOhneZinsen} der ${giroAnzahl} Konten in unserem Vergleich das Guthaben ohne Zinsen nutzen.`,
+      antwort: `Die KT Bank schreibt über sich, sie sei die „erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“. In unserem Vergleich ist ihr ${kt.produkt} als Islamic-Konto markiert, das ist nur die Bezeichnung der Kontoart und kein Halal-Urteil von uns, mehr dazu unter [${beitragName("/blog/islamische-bank-deutschland")}](/blog/islamische-bank-deutschland).`,
     });
   }
   for (const id of ["norisbank-top-girokonto", "bbbank-bettersmart"]) {
@@ -263,20 +264,25 @@ export const giroFragen = (): Array<{ frage: string; antwort: string }> => {
       antwort: ["Ob ein Konto halal ist, hängt davon ab, ob dein Guthaben Zinsen bringt, ob dir ein Dispo eingeräumt wird und ob die Karte ohne Kredit kommt.", `Bei ${a.name}: ${halalSatz(a)}`].join(" "),
     });
   }
+  /* SEO112 (Prüfer B, Plan Punkt 2; Elias SEO111-02): „N26 Alternative“ (390 Suchen), „Revolut Alternative“ (1.000), „Sparkasse Alternative“ (110) gehören vorerst in diese FAQ und nicht auf
+     die Bank-Seite. Platz 1 bis 3 und die Merkmale kommen aus den Daten. */
+  {
+    const drei = giroVorn.slice(0, 3);
+    if (drei.length === 3) {
+      const alleOhneZins = drei.every((a) => a.werte.zinsfreiAbStart === "gut");
+      const alleOhneDispo = drei.every((a) => a.werte.keinDispoAbStart === "gut");
+      const merkmal = alleOhneZins && alleOhneDispo ? " Alle drei zahlen laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : "";
+      f.push({
+        frage: "Was ist eine gute N26 oder Revolut Alternative für Muslime?",
+        antwort: `In unserem Vergleich liegen vorn: Platz 1 ${drei[0].name}, Platz 2 ${drei[1].name}, Platz 3 ${drei[2].name}.${merkmal} Dasselbe gilt, wenn du eine Sparkasse Alternative suchst.`,
+      });
+    }
+  }
   f.push({
     frage: "Gibt es Girokonten ohne Dispo?",
-    antwort: `Bei ${giroOhneDispo} der ${giroAnzahl} Konten in unserem Vergleich wird dir nach der Eröffnung kein Dispo eingeräumt. Bei den übrigen lässt er sich abschalten.`,
+    antwort: `Bei ${giroOhneDispo} der ${giroAnzahl} Konten in unserem Vergleich wird dir nach der Eröffnung kein Dispo eingeräumt. Bei den übrigen lässt er sich abschalten. Wie du aus dem Minus kommst: [${beitragName("/blog/dispo-und-schulden")}](/blog/dispo-und-schulden).`,
   });
-  // Quelle (SEO86, MUSS 6): ~/hourani/positionen/bankkonten.md, ilmCast Ep. 13, 00:16:41 („Deswegen ist die Dispo eine große Falle, eine Rieberfalle, nicht nur,
-  // weil es haram ist.“); ~/hourani/positionen/schulden.md, Ep. 13, 00:19:48 („rufst bei der Bank an und sagst, ich möchte diesen Dispo-Kredit kündigen“), 00:20:49
-  // („Also wichtig ist, dass man das aktiv bei der Bank kündigt.“), 00:20:56 bis 00:21:01 („sondern kündigen, damit du deiner Neffs gar nicht mehr die Möglichkeit
-  // gibst, wieder in dieses Minus reinzugehen.“). Hourani wird im Lesetext einmal vorgestellt, Folge und Zeitmarke stehen nur hier. Die frühere zweite Frage
-  // „Reicht es, den Dispo nicht zu nutzen?“ ist hier eingearbeitet; was Hourani dort nicht beantwortet, steht nirgends als Tatsache im Text.
-  f.push({
-    frage: "Ist ein Dispokredit haram?",
-    antwort:
-      "Der Dispo ist ein Kredit: Sobald du dein Konto überziehst, zahlst du Zinsen, und Zinsen meidest du als Muslim. Sheikh Ibrahim Hourani rät, einen Dispo nicht nur auf null zu bringen, sondern bei der Bank zu kündigen, damit du dir nicht die Möglichkeit gibst, wieder ins Minus zu gehen. Darum ist ein Konto ohne Dispo ab Start die sichere Wahl.",
-  });
+  // SEO112 (Prüfer B 4): „Ist ein Dispokredit haram?“ ist die Frage von /blog/dispo-und-schulden und steht nur dort (Quelle der Aussage dort); hier der Link in „Gibt es Girokonten ohne Dispo?“.
   if (giroOhneMindesteingang.length >= 2) {
     const namen = giroOhneMindesteingang.slice(0, 3).map((a) => a.name);
     f.push({

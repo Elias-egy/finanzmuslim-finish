@@ -75,7 +75,7 @@ const H = {
   online: { id: "online-kaufen", text: "Darf ich Gold online kaufen?" },
   etc: { id: "gold-etc", text: "Ist ein Gold-ETF oder Gold-ETC halal?" },
   liste: { id: "gold-etc-liste", text: "Welche Gold-ETCs haben ein Shariah-Zertifikat?" },
-  sparplan: { id: "sparplan", text: "Ist ein Sparplan für Gold halal?" },
+  sparplan: { id: "sparplan", text: "Worauf achte ich beim Gold-Sparvertrag mit dem Händler?" },
   altgold: { id: "altgold", text: "Darf ich Altgold beim Juwelier in Zahlung geben?" },
   weg: { id: "was-wegfaellt", text: "Was fällt bei Gold klar weg?" },
   rechner: { id: "rechner", text: "Was wäre aus deinem Geld in Gold geworden?" },
@@ -232,16 +232,6 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Weißgold und Roségold sind Gold, für sie gilt dieselbe Regel.",
       "Platin und Palladium gehören nicht zu den Waren, für die diese Sonderregel gilt, und werden wie normale Waren behandelt.",
-    ],
-  },
-  {
-    frage: "Gibt es einen Sparplan für Gold mit Shariah-Zertifikat?",
-    antwort: [
-      "Ja, einen haben wir gefunden. Laut INAIA wird der Gold- und Silbersparplan von Minhaj Shari'ah Financial Advisory in Dubai nach den AAOIFI-Kriterien geprüft.",
-      "Laut INAIA lagert das Metall in Deutschland und der Schweiz und wird auf Wunsch geliefert. Für Auvesta und SOLIT, die bekanntesten deutschen Anbieter, haben wir keinen Nachweis gefunden.",
-      <>
-        Wie du jeden Monat Gold als Gold-ETC im Depot kaufst, steht in <TL to="/blog/goldsparplan">{beitragName("/blog/goldsparplan")}</TL>.
-      </>,
     ],
   },
   {
@@ -755,7 +745,7 @@ const HalalGoldKaufen = () => (
         <H2 id={H.sparplan.id}>{H.sparplan.text}</H2>
         <Fliesstext>
           <p>
-            Das hängt am Vertrag, nicht am Wort Sparplan. Der Aufbau kann sauber sein: Du bevollmächtigst den Anbieter, für dein Geld Gold zu kaufen, und dir wird ein bestimmter Anteil
+            Auf den Vertrag, nicht auf das Wort Sparplan. Der Aufbau kann sauber sein: Du bevollmächtigst den Anbieter, für dein Geld Gold zu kaufen, und dir wird ein bestimmter Anteil
             gutgeschrieben.
           </p>
           <p>Monatlich 50 Euro in Gold, ist das erlaubt? Die Probleme liegen an drei Stellen.</p>

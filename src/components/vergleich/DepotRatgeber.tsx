@@ -51,6 +51,7 @@ import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { flatexWertHinweis } from "@/data/flatexHinweise";
 import { FussnoteZeile } from "./VergleichsBausteine";
 import { KiFragen, kiEintraege } from "./KiFragen";
+import { FaqAntwort } from "./FaqAntwort";
 import { depotKiFragen } from "@/data/kiFragen";
 import { beitragName } from "@/data/wissenBeitraege";
 
@@ -619,7 +620,7 @@ export const DepotRatgeber = ({
             <AccordionTrigger className="gap-4 px-4 py-3.5 text-left text-[18px] font-semibold leading-6 hover:no-underline [&>svg]:h-5 [&>svg]:w-5">
               {item.frage}
             </AccordionTrigger>
-            <AccordionContent forceMount className="px-4 text-[18px] leading-[28px] text-foreground">{item.antwort}</AccordionContent>
+            <AccordionContent forceMount className="px-4 text-[18px] leading-[28px] text-foreground"><FaqAntwort text={item.antwort} /></AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>

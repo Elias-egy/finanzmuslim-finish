@@ -158,7 +158,7 @@ export const H = {
   bonus: { id: "neukundenbonus", text: "Was ist mit dem Neukundenbonus?" },
   kosten: { id: "was-kostet-ein-girokonto-ohne-zinsen", text: "Was kostet ein Girokonto ohne Zinsen?" },
   normal: { id: "normale-bank", text: "Darf ich bei einer normalen Bank bleiben?" },
-  kt: { id: "kt-bank-alternative", text: "Gibt es eine Bank, die nach islamischen Grundsätzen arbeitet?" },
+  kt: { id: "kt-bank-alternative", text: "Und die KT Bank?" },
   inflation: { id: "inflation", text: "Schützt ein Girokonto ohne Zinsen vor Inflation?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zum Girokonto ohne Zinsen" },
 } as const;
@@ -173,7 +173,7 @@ const INHALT: InhaltEintrag[] = [
   { id: H.bonus.id, titel: H.bonus.text, tief: true },
   { id: H.kosten.id, titel: H.kosten.text },
   { id: H.normal.id, titel: H.normal.text },
-  { id: H.kt.id, titel: H.kt.text },
+  { id: H.kt.id, titel: H.kt.text, tief: true },
   { id: H.inflation.id, titel: H.inflation.text },
   { id: H.fragen.id, titel: H.fragen.text },
 ];
@@ -182,6 +182,23 @@ const INHALT: InhaltEintrag[] = [
 /* Fragen                                                              */
 /* ------------------------------------------------------------------ */
 
+/** FAQ je Bank (Prüfer B, Plan Punkt 2): nur Werte aus der Tabelle je Bank (Daten, laut Anbieter), kein Urteil. */
+const bankFrage = (bank: string, name: string, imText = name): Frage => {
+  const z = ZINS_ZEILEN.find((x) => x.bank === bank)!;
+  const [guthaben, dispo] = kurzWerte(z);
+  return {
+    frage: `Ist ${name} halal?`,
+    antwort: [
+      "Ein Halal-Urteil gebe ich nicht ab.",
+      `Laut Anbieter: ${z.satz}`,
+      `In der Tabelle oben steht für ${imText}: Guthabenzinsen ${guthaben}, Dispo ab Start ${dispo}.`,
+      <>
+        Alle Konten mit Zinsen, Dispo und Karte laut Anbieter: <TL to={GIRO}>{ANKER_GIRO}</TL>.
+      </>,
+    ],
+  };
+};
+
 /** FAQ: die Frage der Zeile zur Sparkasse (kein H2, damit sie nicht mit /blog/islamische-bank-deutschland um dieselbe Überschrift kämpft) und die Fragen des alten Beitrags. */
 export const FRAGEN: Frage[] = [
   {
@@ -189,11 +206,14 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Ein Urteil über dein Konto fälle ich hier nicht. Prüf bei deiner Sparkasse, ob dein Guthaben Zinsen bekommt und ob dir ein Dispo eingeräumt ist, und stell beides ab.",
       <>
-        Welche Konten du laut Anbieter ohne Zinsen nutzt, steht unter <TL to={GIRO}>{ANKER_GIRO}</TL>. Zur Hamburger Sparkasse steht mehr unter{" "}
-        <TL to={BANK_SEITE}>{beitragName(BANK_SEITE)}</TL>.
+        Was die Hamburger Sparkasse uns geschrieben hat, steht in der <TL to={`${PFAD}#${H.abschalten.id}`}>Tabelle oben</TL>. Welche Konten du laut Anbieter ohne Zinsen nutzt:{" "}
+        <TL to={GIRO}>{ANKER_GIRO}</TL>.
       </>,
     ],
   },
+  bankFrage("N26", "N26"),
+  bankFrage("Revolut", "Revolut"),
+  bankFrage("Hamburger Sparkasse", "die Sparkasse", "die Hamburger Sparkasse"),
   {
     frage: "Ist ein Girokonto bei einer normalen Bank haram?",
     antwort: [
@@ -234,24 +254,12 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Gibt es ein islamisches Girokonto in Deutschland?",
-    antwort: [
-      "Die KT Bank AG in Frankfurt nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet.",
-      <>
-        Was ihr Konto kostet und für wen es reicht, steht unter <TL to={BANK_SEITE}>{beitragName(BANK_SEITE)}</TL>.
-      </>,
-    ],
-  },
-  {
     frage: "Ist eine Kreditkarte erlaubt?",
     antwort: [
-      // Folge 13, 00:56:29, 00:57:04, 00:57:14, 00:57:48, 00:57:52, 00:58:51 (kreditkarte-debitkarte.md Z. 95 bis 127). Name einmal, beim klaren Urteil (Elias SEO110-01).
-      "Unter heutigen Gelehrten gibt es zwei Meinungen.",
-      "Die erste: Eine Kreditkarte ist haram, weil du einen Vertrag unterschreibst, der Zinsen erlaubt. Eine Gelehrtenquelle empfiehlt jedem Muslim diese Meinung.",
-      "Die zweite erlaubt sie nur bei echter Dringlichkeit, nicht aus Bequemlichkeit, und nur wenn du sicher jede Abrechnung voll bezahlst.",
-      "Die Teilzahlungsfunktion arbeitet in jedem Fall mit Zinsen.",
+      // SEO112 (Prüfer B 6): Heimat ist /blog/kreditkarte-halal; zwei Sätze und der Link, die ganze Abwägung steht dort.
+      "Dazu gibt es unter Gelehrten zwei Meinungen.",
       <>
-        Am einfachsten ist eine Debitkarte, die sofort vom Konto abbucht. Mehr dazu unter <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>.
+        Am einfachsten ist eine Debitkarte, die sofort abbucht: <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>
       </>,
     ],
   },
@@ -432,6 +440,12 @@ const GirokontoOhneZinsen = () => (
             quelle={`Angaben der Anbieter, Stand ${AKTUALISIERT.text}. Quellen je Bank unter dem Beitrag.`}
           />
         </div>
+        {/* SEO112 (Prüfer B 7, K9): Trade Republic braucht einen eingehenden Link aus demselben Thema; unter der Tabelle, weil die Tabelle laut Test keine Links trägt. */}
+        <Fliesstext>
+          <p>
+            Wie du bei Trade Republic die Zinsen abschaltest, steht hier: <TL to="/blog/trade-republic-halal">{beitragName("/blog/trade-republic-halal")}</TL>
+          </p>
+        </Fliesstext>
       </section>
 
       {/* Aufruf 2: Selbsttest, führt zum Check der Konten. */}
@@ -578,11 +592,9 @@ const GirokontoOhneZinsen = () => (
           </p>
           <p>Beide Seiten sind sich in einem Punkt einig: Was du selbst unterschreibst, verantwortest du. Da hört jede Notwendigkeit auf.</p>
         </Fliesstext>
-      </section>
 
-      {/* Alte Fassung c9296714 Z. 257 bis 289 ohne den BaFin-Absatz (Elias w5: „BaFin-Abschnitt kann raus“) und ohne Link auf die KT-Bank-Seite, die noch nicht live geht (Elias SEO108-01). */}
-      <section>
-        <H2 id={H.kt.id}>{H.kt.text}</H2>
+        {/* SEO112 (Prüfer B 1): war H2 „Gibt es eine Bank, die nach islamischen Grundsätzen arbeitet?“, jetzt H3 unter der normalen Bank; Alte Fassung c9296714 Z. 257 bis 289 ohne BaFin-Absatz (Elias w5). */}
+        <H3 id={H.kt.id}>{H.kt.text}</H3>
         <Fliesstext>
           <p>Die KT Bank AG in Frankfurt nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet.</p>
           <p>Sie gehört zur türkischen Kuveyt Türk und baut ihr Islamic Banking nach eigener Angabe seit 2015 in Deutschland auf.</p>

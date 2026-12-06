@@ -588,19 +588,12 @@ const IstLeasingHaram = () => (
           <RuhigeTabelle
             kompakt
             merkmalTitel="Weg"
-            beschriftung="Fünf Wege zum Auto: Einordnung, Besonderheit, was du zahlst, Haken, für wen er passt und wem das Auto am Ende gehört"
-            spalten={["Einordnung", "Du zahlst", "Haken", "Passt für"]}
+            beschriftung="Fünf Wege zum Auto: Kurzbeschreibung mit Besonderheit und wem das Auto am Ende gehört, Einordnung, was du zahlst, Haken und für wen er passt"
+            spalten={["Kurz", "Einordnung", "Du zahlst", "Haken", "Passt für"]}
             zeilen={WEGE.map((w) => ({
               schluessel: w.weg,
-              merkmal: (
-                <>
-                  <a href={`#${w.ziel}`}>{w.weg}</a>{" "}
-                  <span className="mt-1 block text-[14px] font-normal leading-snug text-muted-foreground">
-                    {w.besonders}. {w.ende}.
-                  </span>
-                </>
-              ),
-              werte: [w.marke, w.zahlst, w.haken, w.passt],
+              merkmal: <a href={`#${w.ziel}`}>{w.weg}</a>,
+              werte: [`${w.besonders}. ${w.ende}.`, w.marke, w.zahlst, w.haken, w.passt],
             }))}
           />
         </div>

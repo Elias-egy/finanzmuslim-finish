@@ -65,7 +65,7 @@ describe("/blog/halal-gold-kaufen", () => {
         "Darf ich Gold online kaufen?",
         "Ist ein Gold-ETF oder Gold-ETC halal?",
         "Welche Gold-ETCs haben ein Shariah-Zertifikat?",
-        "Ist ein Sparplan für Gold halal?",
+        "Worauf achte ich beim Gold-Sparvertrag mit dem Händler?",
         "Darf ich Altgold beim Juwelier in Zahlung geben?",
         "Was fällt bei Gold klar weg?",
         "Was wäre aus deinem Geld in Gold geworden?",
@@ -73,7 +73,7 @@ describe("/blog/halal-gold-kaufen", () => {
         "Wie habe ich verglichen?",
         "Häufige Fragen zu Gold im Islam",
       ],
-      fragenWoertlich: ["Ist Gold haram?", "Ist ein Sparplan für Gold halal?"],
+      fragenWoertlich: ["Ist Gold haram?", "Worauf achte ich beim Gold-Sparvertrag mit dem Händler?"],
     });
   });
 

@@ -89,7 +89,7 @@ const FAQ = [
   {
     frage: "Was mache ich mit Zinsen, die trotzdem anfallen?",
     antwort:
-      "Du behältst sie nicht, sondern gibst sie weg. Das zählt nicht als Sadaqa, und das Geld gehört nicht in den Bau einer Moschee oder in Koranausgaben, sondern zum Beispiel in Essen und Trinken für Arme. Wichtig: Das Weggeben macht ein verzinstes Konto nicht erlaubt. Deshalb zählt in unserem Vergleich, ob das Konto von Anfang an ohne Zinsen läuft.",
+      `Gib sie weg, das macht das Konto aber nicht erlaubt, darum zählt bei uns, ob es ab Start ohne Zinsen läuft. Was du mit Zinsen und Erträgen machst: [${beitragName("/blog/ertraege-reinigen")}](/blog/ertraege-reinigen).`,
   },
 ];
 

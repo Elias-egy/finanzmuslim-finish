@@ -381,12 +381,8 @@ const KRITERIEN = [
   },
 ];
 
+/* SEO112 (Prüfer B 15): „Ist Gold kaufen halal?“ und „Wie viel Gold sollte man haben?“ gehören /blog/halal-gold-kaufen, „Goldsparplan mit Shariah-Zertifikat“ gehört /blog/goldsparplan (R7.4, beide verlinkt). */
 const FAQ = [
-  {
-    frage: "Ist Gold kaufen halal?",
-    antwort:
-      "Ja, mit einer Bedingung: Zahlung und Übergabe müssen zusammenfallen. Du zahlst und bekommst das Gold. Gold auf Raten, Gold mit später Lieferung und Wetten auf den Goldpreis erfüllen das nicht.",
-  },
   {
     frage: "Wie entsteht die Reihenfolge?",
     antwort:
@@ -408,11 +404,6 @@ const FAQ = [
       "Beide sind Schuldverschreibungen. Du kaufst nicht Gold, sondern einen Anspruch auf Lieferung von Gold gegen den Herausgeber. Metall liegt zwar im Tresor, aber zwischen dir und dem Barren steht ein Versprechen. Ein Gutachten eines Gelehrtengremiums haben wir für keines der beiden gefunden. Deshalb stehen sie nicht im Vergleich. Wer diesen Weg trotzdem geht, sollte ihn mit einem Gelehrten besprechen.",
   },
   {
-    frage: "Gibt es einen Goldsparplan mit Shariah-Zertifikat?",
-    antwort:
-      "Ja, wir haben einen gefunden. INAIA aus Deutschland lässt seinen Gold- und Silbersparplan von Minhaj Shari'ah Financial Advisory in Dubai nach den AAOIFI-Kriterien prüfen, das Metall lagert in Deutschland und der Schweiz und wird auf Wunsch ausgeliefert. Für Auvesta und SOLIT, die bekanntesten deutschen Anbieter, haben wir keinen Nachweis gefunden.",
-  },
-  {
     frage: "Welcher Gold-ETC lässt sich ausliefern?",
     antwort:
       "Von den zertifizierten kennen wir einen: den ETC der Royal Mint. Das Gold liegt im Tresor der Royal Mint in Wales statt bei einer Bank, und Privatanleger können sich Barren und Münzen ausliefern lassen. Das ist auch steuerlich der Unterschied: Gibt ein Papier Anspruch auf Lieferung von Gold, ist der Gewinn nach einem Jahr steuerfrei wie bei einem Barren (Bundesfinanzhof, Urteil VIII R 7/17 vom 16.06.2020). Keine Steuerberatung.",
@@ -426,11 +417,6 @@ const FAQ = [
     frage: "Sind Rohstoff-ETFs halal?",
     antwort:
       "In aller Regel nicht. Breite Rohstofffonds halten Terminkontrakte und rollen sie weiter, statt die Ware zu kaufen. Es wird nie geliefert und nie übernommen, dazu kommen Zinsen auf die hinterlegten Sicherheiten. Wer an Rohstoffen beteiligt sein will, kommt über geprüfte Aktien-ETFs an die Unternehmen dahinter.",
-  },
-  {
-    frage: "Wie viel Gold sollte man haben?",
-    antwort:
-      "Dazu geben wir keine Empfehlung ab, das wäre Anlageberatung. Was sich sagen lässt: Gold wirft nichts ab, es zahlt keine Miete und keinen Gewinn. Es ist ein Wertspeicher, kein Einkommen. Und auf den Bestand fällt jedes Jahr Zakat an.",
   },
 ];
 

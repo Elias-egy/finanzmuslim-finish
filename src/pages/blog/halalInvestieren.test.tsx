@@ -5,6 +5,7 @@ import HalalInvestieren, { DATEN_AUSSAGEN, ETFS, META, TITEL, TITLE_TAG } from "
 import { nbsp, pruefeAufrufe, pruefeBilderUndLinks, pruefeKopf, pruefeText } from "./musterPruefung";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { beitragName } from "@/data/wissenBeitraege";
+import { pruefeAntwortZuerst } from "./wissenPruefung";
 
 /** SEO103 Nacht: Muster „Kompletter Guide“ D7 nach ENDSYSTEM.md 2.5 Vorlage 1. */
 describe("/blog/halal-investieren", () => {
@@ -50,7 +51,7 @@ describe("/blog/halal-investieren", () => {
     expect([...c.querySelectorAll("h2")].map((h) => h.textContent)).toEqual([
       "Kurz gesagt",
       "Halal investieren auf einen Blick",
-      "Was ist halal investieren und warum es dich als Muslim betrifft",
+      "Was heißt halal oder islamkonform investieren?",
       "So fängst du an: halal investieren in vier Schritten",
       "ETF für Anfänger: so funktioniert ein Halal ETF",
       "Aktien für Anfänger: einzelne Halal-Aktien",
@@ -89,6 +90,15 @@ describe("/blog/halal-investieren", () => {
     expect(kopf.querySelector('[data-vorlage="titelbild-startseiten"]')).toBeNull();
     expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe("https://finanzmuslim.com/bilder/blog/titelbild-f-bild.jpg");
     // Links in die passenden Beiträge
-    for (const href of ["/blog/halal-etf", "/vergleich/depot", "/blog/sind-aktien-haram", "/blog/ertraege-reinigen"]) expect(c.querySelector(`a[href="${href}"]`), href).not.toBeNull();
+    for (const href of ["/blog/halal-etf", "/vergleich/depot", "/blog/sind-aktien-haram", "/blog/ertraege-reinigen", "/blog/halal-aktien"]) expect(c.querySelector(`a[href="${href}"]`), href).not.toBeNull();
+  });
+
+  it("SEO112 (Prüfer B 8, 9, 10): erster Satz mit Hauptwort und Antwort, Depot-Vergleich im ersten Drittel, Halal Aktien verlinkt, „islamkonform investieren“ in einer H2", () => {
+    const c = zeige();
+    pruefeAntwortZuerst(c, { hauptwort: "Halal investieren heißt", namen: [], moneyPage: "/vergleich/depot" });
+    const erster = nbsp(c.querySelector('[data-antwort-zuerst]')!.textContent);
+    expect(erster).toContain("Du legst dein Geld in einem Depot ohne Zinsen in geprüfte Anlagen wie einen Halal ETF ab 0,30 % im Jahr an.");
+    expect([...c.querySelectorAll("h2")].map((h) => h.textContent).some((h) => /islamkonform investieren/.test(h ?? ""))).toBe(true);
+    expect(c.querySelector('a[href="/blog/halal-aktien"]')!.textContent).toBe(beitragName("/blog/halal-aktien"));
   });
 });

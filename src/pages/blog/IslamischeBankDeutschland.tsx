@@ -290,6 +290,7 @@ const EINTRAG_ID: Record<number, string> = { 0: H.noris.id, 1: "bbbank", 2: "con
 /**
  * FAQ: die zwei KI-Fragen der Bauliste Z01 wörtlich (KF 9 „Gibt es in Deutschland eine islamische Bank?“, KF 18 „Welche Bank ist halal in Deutschland?“,
  * antwortZuerst.test.tsx), die Nebenwörter der Karte, die keine eigene Überschrift tragen (Elias SEO108-01: weniger Überschriften).
+ * SEO112: „N26 Alternative“ ist raus (Elias SEO111-02: Marken-Alternativen bleiben draußen), sie steht als FAQ im Girokonto-Vergleich.
  */
 export const FRAGEN: Frage[] = [
   {
@@ -303,20 +304,6 @@ export const FRAGEN: Frage[] = [
     frage: "Welche Bank ist halal in Deutschland?",
     antwort:
       "Ein Halal-Urteil über einzelne Banken gebe ich nicht ab. Suchst du eine Halal Bank, zeige ich dir, was der Anbieter zu Zinsen und Dispo sagt. Eine islamische Bank ist in Deutschland nur die KT Bank.",
-  },
-  {
-    frage: "Was ist eine gute N26 Alternative für Muslime ohne Zinsen?",
-    antwort: [
-      <>
-        Die <NameLink datenId={NR_EINS.id} name="Norisbank" /> liegt in meinem Vergleich auf Platz {platzVon(NR_EINS.id)} von {giroAnzahl}.
-        {NR_EINS_ZINS_UND_DISPO ? " Sie zahlt laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : ""}
-      </>,
-      // GiroRatgeber.tsx Z. 667 verlinkt „Sparkasse Alternative“ auf #sparkasse-alternative: Der Anker steht hier, wo das Wort beantwortet wird.
-      <>
-        Dasselbe gilt, wenn du eine Revolut Alternative oder eine <span id="sparkasse-alternative">Sparkasse Alternative</span> suchst. Mehr dazu:{" "}
-        <TL to="/blog/girokonto-ohne-zinsen">{TITEL_GIRO_OHNE_ZINSEN}</TL>.
-      </>,
-    ],
   },
   {
     frage: "Kann ich die KT Bank als Hauptkonto nutzen?",

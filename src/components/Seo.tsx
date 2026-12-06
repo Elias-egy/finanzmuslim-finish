@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { faqText } from "@/lib/faqText";
 
 /**
  * Zentrale SEO-Komponente. Jede oeffentliche Route setzt damit einen EIGENEN
@@ -276,7 +277,7 @@ export const vergleichJsonLd = (opts: {
     mainEntity: opts.faq.map((f) => ({
       "@type": "Question",
       name: f.frage,
-      acceptedAnswer: { "@type": "Answer", text: f.antwort },
+      acceptedAnswer: { "@type": "Answer", text: faqText(f.antwort) },
     })),
   },
 ];

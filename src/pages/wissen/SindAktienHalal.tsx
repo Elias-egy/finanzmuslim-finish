@@ -220,13 +220,6 @@ const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Ist Investieren haram?",
-    antwort: [
-      "Nein, nicht an sich. Kaufst du einen Anteil an einer Firma, trägst du Gewinn und Verlust mit, und das ist halal, wenn ihr Geschäft halal ist.",
-      "Haram sind Zinsen, ein verbotenes Geschäft und die Wette auf den Kurs.",
-    ],
-  },
-  {
     frage: "Sind Hebel, CFDs und Forex haram?",
     antwort: [
       "Hebel, CFDs, Optionen, Futures, Leerverkäufe und Forex sind haram. Kaufst du echte Aktien, gelten dieselben Regeln wie bei jeder Aktie.",

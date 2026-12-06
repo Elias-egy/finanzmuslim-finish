@@ -105,13 +105,6 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Zählt mein Girokonto mit?",
-    antwort: [
-      "Ja. Für die Zakat braucht es vollständiges Eigentum, also Eigentum und Verfügungsgewalt.",
-      "Das Guthaben liegt zwar bei der Bank, du kannst aber jederzeit überweisen, abheben und bezahlen. Diese Verfügung genügt, deshalb zählt das Konto vollständig mit.",
-    ],
-  },
-  {
     frage: "Braucht jedes neue Geld ein eigenes Zakat-Jahr?",
     antwort: [
       "Klassisch hatte neu hinzugekommenes Vermögen einen eigenen Zeitraum.",
@@ -440,24 +433,9 @@ const ZakatAufAktienEtfKrypto = () => (
         <H2 id={H.wohin.id}>{H.wohin.text}</H2>
         <Fliesstext>
           <p>
-            Der Koran nennt in Sure at-Tauba acht Gruppen von Empfängern. Historisch hat ein Staat die Zakat eingesammelt und auf diese Gruppen verteilt, und die meisten klassischen
-            Regeln setzen genau das voraus.
+            Der sichere Weg sind Arme und Bedürftige, falsch gegebene Zakat gilt als nicht gezahlt. Alles zu den Empfängern steht unter{" "}
+            <TL to="/blog/zakat#zakat-spenden">{beitragName("/blog/zakat")}</TL>.
           </p>
-          <p>
-            Ohne diese Struktur gilt der praktische Rat: Halte dich an die ersten beiden Gruppen, die Armen und die Bedürftigen. Sie sind unstrittig, und über sie entscheidet niemand
-            für dich.
-          </p>
-          <p>Eine einzelne Person kann ohnehin nicht beurteilen, ob etwa Schuldner oder Reisende in Not im richtigen Verhältnis bedacht sind.</p>
-          <p>
-            <strong>Falsch gegebene Zakat gilt als nicht gezahlt.</strong> Sie muss dann noch einmal gegeben werden.
-          </p>
-          <ul>
-            <li>Ja: an Arme und Bedürftige, direkt oder über eine anerkannte Organisation mit Zakat-Verwendung.</li>
-            <li>Ja: innerhalb der eigenen Verwandtschaft, sofern du für die Person nicht ohnehin unterhaltspflichtig bist.</li>
-            <li>Nein: nicht für den Bau einer Moschee, Korankopien oder allgemeine Vereinsarbeit. Das sind Sadaqa-Zwecke, keine Zakat-Empfänger.</li>
-            <li>Nein: nicht an Eltern, Kinder oder den Ehepartner, für die du ohnehin sorgen musst.</li>
-            <li>Nein: nicht mit der Bereinigung deiner Aktienerträge verrechnen. Das sind zwei verschiedene Dinge.</li>
-          </ul>
           <p>Der Unterschied zur Bereinigung ist wichtig genug, um ihn einmal auszuschreiben: Zakat ist eine Pflicht auf dein Vermögen, für die du Lohn erwartest.</p>
           <p>
             Die Bereinigung gibt einen Anteil zurück, der dir nie zustand. Beides wird getrennt gerechnet, siehe <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>.

@@ -75,9 +75,18 @@ describe("/blog/zakat", () => {
     expect(punkte).toBeLessThanOrEqual(5);
   });
 
-  it("Keine Tabelle und kein Nisab-Abschnitt: der Nisab steht in zwei Sätzen mit Euro aus den Daten, die Einzelheiten trägt /blog/nisab", () => {
+  it("Eine Tabelle „Zakat auf einen Blick“ (SEO112, Prüfer B 19) und kein Nisab-Abschnitt: der Nisab steht in zwei Sätzen mit Euro aus den Daten, die Einzelheiten trägt /blog/nisab", () => {
     const c = zeige();
-    expect(c.querySelectorAll("table").length).toBe(0);
+    expect(c.querySelectorAll("table").length).toBe(1);
+    const zeilen = [...c.querySelectorAll("table tbody tr")].map((r) => nb(r.textContent));
+    expect(zeilen).toEqual([
+      "Satz2,5 %",
+      `Nisab nach Gold${nisabDaten.nisabGoldGramm} Gramm, rund ${eur(nisabEuro("gold"))}`,
+      `Nisab nach Silber${nisabDaten.nisabSilberGramm} Gramm, rund ${eur(nisabEuro("silber"))}`,
+      "Fällignach einem Mondjahr über dem Nisab",
+      "Empfänger ohne StaatArme und Bedürftige",
+    ]);
+    expect(nb(c.querySelector("table figcaption, figure figcaption")?.textContent)).toContain("Positionen eines Gelehrten");
     const t = nb(c.querySelector('[data-vorlage="beitragstext"]')!.textContent);
     expect(t).toContain(`${nisabDaten.nisabGoldGramm} Gramm Gold`);
     expect(t).toContain(`${nisabDaten.nisabSilberGramm} Gramm Silber`);

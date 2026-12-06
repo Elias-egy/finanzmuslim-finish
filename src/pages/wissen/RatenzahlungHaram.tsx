@@ -410,6 +410,9 @@ const RatenzahlungHaram = () => (
           <p>
             Was so ein Kredit dich mit Zins kostet, rechnet der <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> aus.
           </p>
+          <p>
+            Wie du ein Auto ohne Zinsen kaufst: <TL to="/blog/auto-kaufen-ohne-zinsen">{beitragName("/blog/auto-kaufen-ohne-zinsen")}</TL>
+          </p>
         </Fliesstext>
 
         <H3 id={H.bank.id}>{H.bank.text}</H3>

@@ -21,6 +21,7 @@ import {
   type RatgeberEintrag, AppBilder } from "./VergleichsRatgeber";
 import { AngebotsKnopf } from "./VergleichsBausteine";
 import { KiFragen, kiEintraege } from "./KiFragen";
+import { FaqAntwort } from "./FaqAntwort";
 import { giroKiFragen } from "@/data/kiFragen";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import {
@@ -664,7 +665,7 @@ export const GiroRatgeber = ({
       </RText>
       <RText>
         Suchst du eine{" "}
-        <Link to="/blog/islamische-bank-deutschland#sparkasse-alternative" className="font-semibold text-primary hover:underline">
+        <Link to="#haeufige-fragen" className="font-semibold text-primary hover:underline">
           Sparkasse Alternative
         </Link>{" "}
         oder eine Alternative zu deiner Hausbank, findest du in der Tabelle oben Konten mit 0 € Kontoführung.
@@ -765,7 +766,7 @@ export const GiroRatgeber = ({
             <AccordionTrigger className="gap-4 px-4 py-3.5 text-left text-[18px] font-semibold leading-6 hover:no-underline [&>svg]:h-5 [&>svg]:w-5">
               {item.frage}
             </AccordionTrigger>
-            <AccordionContent forceMount className="px-4 text-[18px] leading-[28px] text-foreground">{item.antwort}</AccordionContent>
+            <AccordionContent forceMount className="px-4 text-[18px] leading-[28px] text-foreground"><FaqAntwort text={item.antwort} /></AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>

@@ -43,7 +43,7 @@ const SEITEN = [
     h2: [],
   },
   { pfad: "/blog/halal-kredit", Seite: HalalKreditOhneZinsen, title: null, h1: null, h2: ["Kredit ohne Zinsen halal?"] },
-  { pfad: "/vergleich/screening-apps", Seite: VergleichScreener, title: "Halal Aktien Check: vier Apps im Vergleich", h1: "Halal Aktien Check: vier Apps im Vergleich", h2: [] },
+  { pfad: "/vergleich/screening-apps", Seite: VergleichScreener, title: "Halal Check für Aktien: vier Apps im Vergleich", h1: "Halal Check für Aktien: vier Apps im Vergleich", h2: [] },
 ];
 
 describe("Paket 1: Titel und Zwischentitel nach den gemessenen Wörtern", () => {

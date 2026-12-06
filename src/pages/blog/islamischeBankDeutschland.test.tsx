@@ -173,7 +173,6 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(fragen).toEqual([
       "Gibt es in Deutschland eine islamische Bank?",
       "Welche Bank ist halal in Deutschland?",
-      "Was ist eine gute N26 Alternative für Muslime ohne Zinsen?",
       "Kann ich die KT Bank als Hauptkonto nutzen?",
       "Wo lege ich Geld an, wenn mein Girokonto keine Zinsen bringt?",
       "Gibt es islamische Banken in Frankfurt und Köln?",
@@ -400,7 +399,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(DATEN_AUSSAGEN.nrEinsNoris).toBe(true);
   });
 
-  it("FAQ: Fragen wörtlich, Antworten nur laut Anbieter, Nebenwörter, Anker #sparkasse-alternative für den Girokonto-Ratgeber, FAQPage gleich den sichtbaren Fragen", () => {
+  it("FAQ: Fragen wörtlich, Antworten nur laut Anbieter, Nebenwörter, keine Marken-Alternative, FAQPage gleich den sichtbaren Fragen", () => {
     const c = zeige();
     const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;
     const antwort = (frage: string) => nb([...faq.querySelectorAll("h3")].find((h) => h.textContent === frage)!.parentElement!.textContent).replace(frage, "");
@@ -413,12 +412,10 @@ describe("/blog/islamische-bank-deutschland", () => {
     // Elias, Rückmeldung 06.12.2026: Markenfragen (N26, Revolut, Sparkasse) gehören nicht auf diese Seite, die Sparkasse beantwortet „Girokonto ohne Zinsen“
     const fragenText = [...faq.querySelectorAll("h3")].map((h) => h.textContent ?? "");
     expect(fragenText.filter((f) => /^Ist (N26|Revolut|die Sparkasse)/.test(f))).toEqual([]);
-    const alternative = antwort("Was ist eine gute N26 Alternative für Muslime ohne Zinsen?");
-    expect(alternative).toContain(`Die Norisbank* liegt in meinem Vergleich auf Platz 1 von ${giroAnzahl}.`);
-    expect(alternative).toContain("laut Anbieter keine Guthabenzinsen");
-    expect(alternative).toContain("Dasselbe gilt, wenn du eine Revolut Alternative oder eine Sparkasse Alternative suchst.");
-    expect(faq.querySelector("#sparkasse-alternative")!.textContent).toBe("Sparkasse Alternative");
-    expect(readFileSync(path.resolve(__dirname, "../../components/vergleich/GiroRatgeber.tsx"), "utf8")).toContain("/blog/islamische-bank-deutschland#sparkasse-alternative");
+    // SEO112 (Prüfer B 2): „N26 Alternative“ steht im Girokonto-Vergleich, nicht hier
+    expect(fragenText.filter((f) => /Alternative/.test(f))).toEqual([]);
+    expect(faq.querySelector("#sparkasse-alternative")).toBeNull();
+    expect(readFileSync(path.resolve(__dirname, "../../components/vergleich/GiroRatgeber.tsx"), "utf8")).not.toContain("/blog/islamische-bank-deutschland#sparkasse-alternative");
     expect(antwort("Gibt es islamische Banken in Frankfurt und Köln?")).toContain("Platz der Einheit 2");
     expect(antwort("Gibt es islamische Banken in Frankfurt und Köln?")).toContain("Filiale in Köln");
     for (const a of faq.querySelectorAll('a[href^="/out/"]')) expect(a.getAttribute("rel")).toBe("sponsored nofollow");

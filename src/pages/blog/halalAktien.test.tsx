@@ -100,7 +100,9 @@ describe("/blog/halal-aktien", () => {
     const h2 = [...text(c).querySelectorAll("h2")].map((h) => h.textContent!);
     expect(h2).toEqual(Object.values(H).map((h) => h.text));
     for (const t of h2.filter((x) => x !== H.kurz.text && x !== H.fragen.text)) expect(t.endsWith("?"), t).toBe(true);
-    for (const f of ["Welche Aktien sind halal und wo finde ich eine Liste?", "Wie prüfe ich, ob eine Aktie halal ist?", "Wo kann ich als Muslim traden?"]) expect(h2).toContain(f);
+    for (const f of ["Welche Aktien sind halal und wo finde ich eine Liste?", "Wie prüfe ich, ob eine Aktie halal ist?"]) expect(h2).toContain(f);
+    // SEO112 (Prüfer B 12): „Wo kann ich als Muslim traden?“ gehört /blog/trading-forex-cfd, hier steht der Inhalt am Ende von „Wie kann ich Halal Aktien kaufen?“ mit Link
+    expect(h2).not.toContain("Wo kann ich als Muslim traden?");
     expect(h2.some((x) => /Halal Aktien kaufen/.test(x))).toBe(true);
     expect(h2.some((x) => /Islamkonforme Aktien/.test(x))).toBe(true);
     const t = nb(text(c).textContent);
@@ -184,7 +186,7 @@ describe("/blog/halal-aktien", () => {
     expect(abschnitt(c, H.liste.id).textContent).toContain("Meine Liste führt einzelne Aktien. Die Fonds mit Nachweis stehen auf einer eigenen Seite: Halal Anlagen Datenbank.");
     expect(abschnitt(c, H.liste.id).querySelector('a[href="/halal-anlagen"]')).not.toBeNull();
     expect(t).not.toMatch(/\b(im|in der|in dem|beim|vom|zum|zur) (Die|Der|Das|Halal|Halal-|Alle) [A-ZÄÖÜ]/);
-    expect(t).not.toMatch(/\b(im|in der) (Die besten|Halal Aktien Check|Halal ETF)/);
+    expect(t).not.toMatch(/\b(im|in der) (Die besten|Halal Check für Aktien|Halal ETF)/);
     expect(text(c).querySelectorAll('a[href="/vergleich/screening-apps"]').length).toBe(1);
   });
 

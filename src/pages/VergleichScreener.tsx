@@ -162,7 +162,8 @@ const FAQ = [
  * B15 Paket 1 (S/umstellen.tsv Z. 26): weg vom Markennamen auf „halal aktien check“, ohne Zoya im Titel. Der Plan schreibt „drei Apps“, die Daten
  * führen so viele Apps, wie screenerAnzeige zählt (Musaffa, Zoya, Islamicly, Finispia): die Zahl kommt aus den Daten.
  */
-export const SCREENER_TITEL = `Halal Aktien Check: ${zahlwort(screenerAnzeige.length)} Apps im Vergleich`;
+/* SEO112 (Prüfer B 24): „halal check“ (880 Suchen, KD 7) gehört dieser Seite, „halal aktien“ der Seite /blog/halal-aktien; darum „Halal Check für Aktien“ statt „Halal Aktien Check“. */
+export const SCREENER_TITEL = `Halal Check für Aktien: ${zahlwort(screenerAnzeige.length)} Apps im Vergleich`;
 
 const VergleichScreener = () => (
   <VergleichsSeite
@@ -172,7 +173,7 @@ const VergleichScreener = () => (
     untertitel={`${zahlwort(screenerAnzeige.length, true)} Werkzeuge, die dir sagen, ob eine Aktie halal ist, und worin sie sich unterscheiden`}
     seoTitel={SCREENER_TITEL}
     /* K-Korr4 (Prüfung 5, S10): höchstens zwei Sätze je Beschreibung (CLAUDE.md, Sprache Regel 1), Inhalt gleich. */
-    seoText="Halal Aktien Check: Musaffa, Zoya, Islamicly und Finispia im Vergleich, mit Maßstab, Prüfgremium, deutschen Aktien und Preis je App. So prüfst du deine Aktie."
+    seoText="Halal Check für Aktien: Musaffa, Zoya, Islamicly und Finispia im Vergleich, mit Maßstab, Prüfgremium, deutschen Aktien und Preis je App. So prüfst du Aktien."
     einheit="Apps"
     reihenfolge={<Reihenfolge />}
     einleitung={

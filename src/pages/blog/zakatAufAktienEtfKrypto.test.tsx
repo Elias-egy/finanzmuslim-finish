@@ -129,7 +129,7 @@ describe("/blog/zakat-auf-aktien-etf-krypto", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/zakat-auf-aktien-etf-krypto", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(8);
+    expect(FRAGEN.length).toBe(7);
   });
 
   it("Zahlen: kein Eurobetrag von Hand außer den erfundenen Beispielen des alten Beitrags", () => {

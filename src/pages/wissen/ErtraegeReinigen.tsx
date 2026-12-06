@@ -15,6 +15,7 @@ import {
   selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { beitragName } from "@/data/wissenBeitraege";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { etfsMitSpendeBeleg } from "@/data/halalEtfListe";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
@@ -127,6 +128,9 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Nein. Ein Gelehrter sagt: Man sagt zwar, das ist eine Spende, aber es gilt nicht als Sadaqa für die Person, sondern sie gibt das einfach weg.",
       "Auf die Zakat rechnest du es auch nicht an. Beides sind verschiedene Dinge.",
+      <>
+        Was Sadaqa ist und wie viel du freiwillig gibst: <TL to="/blog/spenden-im-islam">{beitragName("/blog/spenden-im-islam")}</TL>
+      </>,
     ],
   },
   {

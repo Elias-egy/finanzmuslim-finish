@@ -142,7 +142,9 @@ describe("/blog/nisab", () => {
     expect(t).not.toContain("Eine Immobilie, die zum Verkauf steht");
     expect(t).toContain("Nach hanafitischer Auffassung genügt es dagegen, wenn Anfang und Ende des Mondjahres über der Grenze liegen, dazwischen darf es schwanken.");
     expect(t).not.toContain("Sonderregel");
-    expect(t).toContain("Der sichere Weg sind Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht gezahlt, du müsstest sie dann noch einmal geben.");
+    // SEO112 (Prüfer B 18): ein Satz, die Empfänger stehen auf /blog/zakat
+    expect(t).toContain("Der sichere Weg sind Arme und Bedürftige, falsch verteilte Zakat gilt als nicht gezahlt.");
+    expect(c.querySelector('a[href="/blog/zakat#zakat-spenden"]')).not.toBeNull();
     expect(t).toContain("Wer selbst wenig hat, soll nicht abgeben müssen.");
     expect(t).toContain("Wer mit 22 Karat rechnet, liegt vertretbar.");
     expect(t).toContain("Dann beginnt das Jahr nicht neu.");
@@ -158,7 +160,7 @@ describe("/blog/nisab", () => {
     const h2 = (txt: string) => [...c.querySelectorAll("h2")].find((h) => nb(h.textContent) === txt)!;
     const erster = (txt: string) => nb(h2(txt).closest("section")!.querySelector("p")!.textContent);
     expect(erster("Wie funktioniert das Mondjahr beim Nisab?")).toMatch(/^Ein Mondjahr hat rund 354 Tage/);
-    expect(erster("An wen geht die Zakat?")).toMatch(/^Der sichere Weg sind Arme und Bedürftige\./);
+    expect(erster("An wen geht die Zakat?")).toMatch(/^Der sichere Weg sind Arme und Bedürftige, falsch verteilte Zakat gilt als nicht gezahlt\./);
   });
 
   it("Viertel statt 30 Prozent (Elias CV39P-16): der Text nennt ein Viertel und kein „30 Prozent“", () => {

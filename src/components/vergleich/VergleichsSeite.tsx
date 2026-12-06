@@ -48,6 +48,7 @@ import { LAENDER, landPfad } from "@/lib/land";
 import { festeOrdnung } from "@/lib/landRangfolge";
 import { nachHaus } from "@/lib/hausGruppen";
 import { useLand } from "@/lib/useLand";
+import { FaqAntwort } from "./FaqAntwort";
 
 /* PH1 (15.11.2026), Elias: „Vergleich kann dieses ein paar Fragen sehen, was zu dir passt, kann raus. Dann haben wir es
    ein bisschen kompakter … das gleiche dann wahrscheinlich auch bei Depot.“ Girokonto und Depot ohne Kasten. */
@@ -827,7 +828,7 @@ export const VergleichsSeite = ({
                   {item.frage}
                 </AccordionTrigger>
                 <AccordionContent forceMount className="text-[15px] leading-relaxed text-muted-foreground">
-                  {item.antwort}
+                  <FaqAntwort text={item.antwort} />
                 </AccordionContent>
               </AccordionItem>
             ))}

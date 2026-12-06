@@ -293,9 +293,9 @@ const FRAGEN: Frage[] = [
   {
     frage: "Bekomme ich diese ETFs bei Trade Republic?",
     antwort: [
-      `Laut Wertpapiersuche von Trade Republic kannst du ${tradeRepublicZahl} der ${etfListe.length} ETFs dieser Liste kaufen, alle außer ${ohneTradeRepublic.join(", ")}.`,
+      `Laut Wertpapiersuche von Trade Republic kannst du ${tradeRepublicZahl} der ${etfListe.length} ETFs dieser Liste kaufen, alle außer ${ohneTradeRepublic.join(", ")}. ${ohneTradeRepublic.length === 1 ? "Den" : "Sie"} bekommst du zum Beispiel bei ${beispielDepots}, die alle ${zahlWort(etfListe.length)} führen.`,
       <>
-        {ohneTradeRepublic.length === 1 ? "Den" : "Sie"} bekommst du zum Beispiel bei {beispielDepots}, die alle {zahlWort(etfListe.length)} führen.{" "}
+        Wie du bei Trade Republic die Zinsen abschaltest: <TL to="/blog/trade-republic-halal">{beitragName("/blog/trade-republic-halal")}</TL> Alle Depots nebeneinander:{" "}
         <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>
       </>,
     ],
@@ -712,7 +712,7 @@ const HalalEtf = () => {
                 ),
                 werte: [`${anlageVon(e.isin).kostenLabel} · ${kostenEuro(e)}`.replace(/ /g, "\u00a0"), groesseKurz(e.groesseMio), zahlDe(e.positionen), amBestenFuer(e)],
               }))}
-              quelle="¹ Die Kosten gelten im Jahr, in Prozent und in Euro bei 10.000 €."
+              quelle="¹ Die Kosten gelten im Jahr, in Prozent und in Euro bei 10.000 €. Angaben der Anbieter, Stand 06.12.2026."
             />
           </div>
         </section>
@@ -812,7 +812,7 @@ const HalalEtf = () => {
                 ),
                 werte: [e.rendite1J, e.rendite3J, e.rendite5J].map((r) => r ?? "k. A."),
               }))}
-              quelle="In Euro mit Ausschüttungen. k. A. heißt: So lange gibt es den Fonds noch nicht. Vergangene Rendite ist kein Versprechen."
+              quelle="In Euro mit Ausschüttungen, Quelle justETF, Stand 30.10.2026. k. A. heißt: So lange gibt es den Fonds noch nicht. Vergangene Rendite ist kein Versprechen."
             />
           </div>
           {/* SEO112 M2 (Prüfer A, Leser-Regel 6): der Rechner stand live vor der Liste, hier nach der Renditetabelle, ohne die alte Depot-Liste. */}
