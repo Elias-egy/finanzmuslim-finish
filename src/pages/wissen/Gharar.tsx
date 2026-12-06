@@ -25,9 +25,9 @@ import { beitragName } from "@/data/wissenBeitraege";
  * Blatt 05-system.md Abschnitt 3.4 und 4). Kein gemessenes Hauptwort (GSC „gharar“ 20 Einblendungen): Der Name der Seite „Was ist Gharar“ (Register, Folgentitel
  * von Hourani Ep. 01) steht vorn, Antwort zuerst, Links zu den Geschwistern (Maysir, Zinsen, Versicherung, Trading) und zur Money Page (/vergleich/depot),
  * drei Aufrufe (Top 3, Selbsttest, Platz 1 der Depots), Karte rechts, Schluss.
- * Religiöse Aussagen stehen nur, wo eine Quelle sie trägt (Hourani Ep. 01, 18, 19; Begleitdatei docs/blog/pruefer-seo106/gharar.txt.belege.md).
- * Nicht übernommen, weil ohne Quelle: Fisch im Wasser, ungeborenes Tier, Steinwurf, Wassermelone, „Verboten ist nicht das Risiko“, die vier Prüffragen,
- * „nach verbreiteter Auffassung fallen Optionen und CFDs unter Gharar“ (Notiz bau-w5.md).
+ * Nacharbeit nach P2c: Die alte Fassung (c9296714) ist das Maß. Zurück sind die Beispiele der Überlieferung (Fisch, ungeborenes Tier, Steinwurf, Wassermelone),
+ * „Verboten ist nicht das Risiko“, die vier Prüffragen und die Pflichtversicherung. Hourani Ep. 01, 18, 19; Begleitdatei docs/blog/pruefer-seo106/gharar.txt.belege.md.
+ * Neu und so gelassen, weil genauer als alt: Derivate (Hourani Ep. 18) mit dem Zusatz, dass er den Grund Gharar dort nicht nennt.
  */
 
 const PFAD = "/blog/gharar";
@@ -36,7 +36,7 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt Positionen von Sheikh Ibrahim Hourani wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechtsberatung. Ob in deinem Vertrag eine Dringlichkeit vorliegt, beurteilt ein Gelehrter, der deine Lage kennt.";
+  "Dieser Beitrag gibt Positionen von Sheikh Ibrahim Hourani wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechtsberatung. Ob in deinem Vertrag eine Dringlichkeit vorliegt, beurteilt ein Gelehrter, der deine Lage kennt. Zur Reichweite von Gharar, zur Beurteilung einzelner Vertragsarten und dazu, wann eine Dringlichkeit vorliegt, bestehen zwischen den Rechtsschulen unterschiedliche Auffassungen.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -71,9 +71,12 @@ const H = {
   was: { id: "was-ist-gharar", text: "Was ist Gharar?" },
   jede: { id: "jede-unklarheit", text: "Ist jede Unklarheit im Vertrag verboten?" },
   maysir: { id: "gharar-und-maysir", text: "Was ist der Unterschied zwischen Gharar und Maysir?" },
+  risiko: { id: "risiko-und-gharar", text: "Ist Risiko dasselbe wie Gharar?" },
+  beispiele: { id: "klassische-beispiele", text: "Was sind klassische Beispiele für Gharar?" },
   erkennen: { id: "unbekanntes-erkennen", text: "Woran erkennst du, was in einem Vertrag unbekannt ist?" },
+  pruefen: { id: "vier-fragen", text: "Welche vier Fragen helfen bei jedem Vertrag?" },
   ausnahme: { id: "ausnahme", text: "Wann kann ein Gharar-Vertrag erlaubt werden?" },
-  derivate: { id: "optionen-futures", text: "Sind Optionen, Futures und CFDs Gharar?" },
+  derivate: { id: "optionen-futures", text: "Was sagt Hourani zu Optionen, Futures und CFDs?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Gharar" },
 } as const;
 
@@ -81,8 +84,11 @@ const INHALT: InhaltEintrag[] = [
   { id: H.kurz.id, titel: H.kurz.text },
   { id: H.was.id, titel: H.was.text },
   { id: H.jede.id, titel: H.jede.text },
+  { id: H.risiko.id, titel: H.risiko.text },
+  { id: H.beispiele.id, titel: H.beispiele.text },
   { id: H.maysir.id, titel: H.maysir.text },
   { id: H.erkennen.id, titel: H.erkennen.text },
+  { id: H.pruefen.id, titel: H.pruefen.text },
   { id: H.ausnahme.id, titel: H.ausnahme.text },
   { id: H.derivate.id, titel: H.derivate.text },
   { id: H.fragen.id, titel: H.fragen.text },
@@ -117,6 +123,13 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
+    frage: "Ist jedes Risiko Gharar?",
+    antwort: [
+      "Nein. Wer ein Geschäft aufbaut oder Anteile an einer Firma kauft, trägt Risiko, und genau daraus entsteht der erlaubte Gewinn.",
+      "Gharar liegt erst vor, wenn der Vertrag selbst wesentliche Punkte offenlässt.",
+    ],
+  },
+  {
     frage: "Ist Glücksspiel Gharar?",
     antwort: [
       "Hourani nennt Glücksspiel die extremste Form von Gharar, die existieren kann. Darum erwähnen viele Gelehrte beides zusammen.",
@@ -124,10 +137,18 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
+    frage: "Wie prüfe ich schnell, ob ein Vertrag zu unklar ist?",
+    antwort: [
+      "Vier Fragen: Was bekomme ich genau, was zahle ich genau, wann und wie sicher kommt es, und würde eine Seite den Vertrag noch abschließen, wenn sie den Ausgang vorher kennen würde?",
+      "Lautet die letzte Antwort Nein, hängt das Geschäft am Zufall.",
+    ],
+  },
+  {
     frage: "Ist eine Versicherung Gharar?",
     antwort: [
       "Hourani sagt: Entweder ist der Versicherungsvertrag ein Riba-Vertrag oder ein Gharar-Vertrag. Wer nicht sagt, dass er ein Riba-Vertrag ist, sagt, dass er ein Gharar-Vertrag ist.",
-      "Er nennt den Gharar dort extrem. Mehr dazu steht unter Sind Versicherungen haram?",
+      "Er nennt den Gharar dort extrem. Pflichtversicherungen werden milder beurteilt, weil sie unvermeidbar sind.",
+      "Mehr dazu steht unter Sind Versicherungen haram?",
     ],
   },
   {
@@ -200,7 +221,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot, ohne Zinsen aufs Guthaben",
+  titel: "Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -236,7 +257,7 @@ const Gharar = () => (
           Was ist Gharar? Eine unbekannte Komponente in einem Tauschvertrag, so groß, dass sie den Vertrag direkt berührt, sagt Sheikh Ibrahim Hourani. Glücksspiel ist die extremste Form. Wer lieber anlegt, vergleicht {depotAnzahl} Depots.
         </p>
         <p>
-          Wer Anteile an Firmen kaufen statt wetten will, findet Depots im <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+          Wer Anteile an Firmen kaufen statt wetten will, findet Depots unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>
 
@@ -247,7 +268,7 @@ const Gharar = () => (
             <li>Gharar ist eine unbekannte Komponente in einem Tauschvertrag, die den Vertrag direkt berührt.</li>
             <li>Nicht jede Art von Gharar macht einen Vertrag automatisch haram oder ungültig.</li>
             <li>Glücksspiel ist die extremste Form von Gharar.</li>
-            <li>Bei der Versicherung ist bekannt, was du zahlst. Ob und wie viel du zurückbekommst, ist unbekannt.</li>
+            <li>Wirtschaftliches Risiko ist erlaubt, ohne es gäbe es keinen Gewinn. Gharar ist Unklarheit im Vertrag.</li>
             <li>Am Versicherungsvertrag sagt Hourani: Ein Gharar-Vertrag könnte bei einer Dringlichkeit erlaubt werden. Das beurteilt ein Gelehrter.</li>
           </ul>
         </Fliesstext>
@@ -276,6 +297,30 @@ const Gharar = () => (
           <p>Nein. Es gibt verschiedene Arten von Gharar, und nicht alle machen die Transaktion automatisch haram oder ungültig, sagt Hourani.</p>
           <p>Darum reicht nicht jede offene Kleinigkeit. Die unbekannte Komponente muss groß genug sein, dass sie den Vertrag direkt berührt.</p>
           <p>Wo diese Schwelle genau liegt, sagt Hourani an dieser Stelle nicht.</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.risiko.id}>{H.risiko.text}</H2>
+        <Fliesstext>
+          <p>Nein. Verboten ist nicht das Risiko. Verboten ist, dass eine Seite nicht weiß, worauf sie sich einlässt.</p>
+          <p>Wer einen Laden aufmacht, trägt Risiko. Wer Aktien kauft, trägt Risiko. Beides ist ausdrücklich erlaubt, ohne Risiko gäbe es keinen erlaubten Gewinn.</p>
+          <p>Gharar meint etwas anderes: Der Gegenstand, der Preis oder die Lieferung sind so unbestimmt, dass der Vertrag zum Glücksspiel wird.</p>
+          <p>Deshalb greift der Begriff auch dort, wo niemand betrügen will. Es geht nicht um die Absicht, sondern darum, was im Vertrag steht.</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.beispiele.id}>{H.beispiele.text}</H2>
+        <Fliesstext>
+          <p>Die Überlieferung nennt Fälle, die auf den ersten Blick weit weg wirken. Ihr Muster ist bis heute dasselbe.</p>
+          <p>Der Fisch im Wasser. Verkauft wird, was noch gefangen werden muss. Niemand weiß, ob und wie viel. Der Käufer zahlt für eine Möglichkeit.</p>
+          <p>Das ungeborene Tier. Verkauft wird, was noch nicht da ist und vielleicht nie kommt.</p>
+          <p>Der Steinwurf. Der Käufer wirft einen Stein über einen Warenhaufen und bekommt, worauf er landet. Der Gegenstand ist bis zum Schluss unbestimmt.</p>
+          <p>Das Muster: Eine Seite zahlt sicher, die andere liefert unsicher. Der Gewinn hängt nicht an Arbeit oder Ware, sondern am Zufall.</p>
+          <p>Genau das steckt auch in modernen Verträgen, nur besser formuliert.</p>
+          <p>Kleines Gharar stört nicht. Wer eine Wassermelone kauft, weiß auch nicht, wie sie innen aussieht. Wer eine Wohnung mietet, weiß nicht, wie viel Wasser er verbrauchen wird.</p>
+          <p>Solche Reste sind unvermeidbar und werden hingenommen. Zum Problem wird Gharar erst, wenn er wesentlich ist, also wenn er den Kern des Geschäfts betrifft.</p>
         </Fliesstext>
       </section>
 
@@ -314,6 +359,23 @@ const Gharar = () => (
           <p>
             Einen solchen Vertrag kann man laut Hourani auch nicht verschönern. Die Einzelheiten stehen unter <TL to="/blog/sind-versicherungen-haram">Sind Versicherungen haram?</TL>
           </p>
+          <p>Pflichtversicherungen werden milder beurteilt, weil sie unvermeidbar sind. Hourani sagt: Da kann man ein Auge zudrücken, denn du hast keine andere Wahl.</p>
+          <p>Die Pflichtversicherungen sind laut Hourani außen vor, vor den islamischen Urteilen. Bei freiwilligen Versicherungen gilt das Vorige.</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.pruefen.id}>{H.pruefen.text}</H2>
+        <Fliesstext>
+          <p>Vier Fragen reichen für fast alles, und die vierte ist die schärfste. Wer einen Vertrag auf Gharar prüfen will, braucht kein Fachwissen.</p>
+          <ul>
+            <li>Was genau bekomme ich? Ist die Sache oder Leistung bestimmt, oder steht dort eine Möglichkeit? Ein Gegenstand, den niemand beschreiben kann, ist das erste Warnzeichen.</li>
+            <li>Was genau zahle ich? Steht der Gesamtpreis fest, oder kann er sich später ändern? Ein Preis, den eine Seite einseitig bestimmt, ist kein vereinbarter Preis.</li>
+            <li>Wann und wie sicher wird geliefert? Gibt es einen Termin, oder hängt alles an einem Ereignis, das eintreten kann oder nicht? Existiert die Sache überhaupt schon?</li>
+            <li>Würde eine Seite den Vertrag noch abschließen, wenn sie den Ausgang kennen würde? Das ist der schärfste Test. Wenn du beim Sofakauf vorher wüsstest, wie es aussieht, würdest du es trotzdem kaufen. Wenn du beim Lottoschein vorher wüsstest, dass die Zahlen nicht kommen, würdest du ihn nicht kaufen. Wo die Antwort Nein lautet, hängt das ganze Geschäft am Zufall.</li>
+          </ul>
+          <p>Hourani sagt zum Glücksspiel: Wüssten beide Personen, wie es ausgeht, würde einer von beiden die Transaktion nicht eingehen.</p>
+          <p>Bleibt eine der vier Antworten offen, heißt das nicht sofort verboten. Es heißt: nachlesen, nachfragen, und im Zweifel jemanden fragen, der sich auskennt.</p>
         </Fliesstext>
       </section>
 

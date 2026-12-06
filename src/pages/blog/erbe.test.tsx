@@ -73,10 +73,10 @@ describe("/blog/erbe", () => {
     });
   });
 
-  it("Tabelle: nur das Beispiel, das Hourani durchrechnet, keine Anteile ohne Quelle", () => {
+  it("Tabellen: Houranis Beispiel und die elf Zeilen der alten Anteilstabelle", () => {
     const c = zeige();
     const tabellen = [...c.querySelectorAll("table")];
-    expect(tabellen.length).toBe(1);
+    expect(tabellen.length).toBe(2);
     expect([...tabellen[0].querySelectorAll("thead th")].map((h) => nb(h.textContent))).toEqual(["Wer", "Anteil", "So sagt es Hourani"]);
     const zeilen = [...tabellen[0].querySelectorAll("tbody tr")].map((z) => nb(z.textContent));
     expect(zeilen.length).toBe(3);
@@ -85,9 +85,27 @@ describe("/blog/erbe", () => {
     expect(zeilen[1]).toContain("Mutter");
     expect(zeilen[1]).toContain("1/6");
     expect(zeilen[2]).toContain("Vater");
-    // die alte Anteilstabelle (Ehefrau 1/8, Ehemann 1/4 und weitere) hatte keine Quelle
+    expect([...tabellen[1].querySelectorAll("thead th")].map((h) => nb(h.textContent))).toEqual(["Wer", "In welchem Fall", "Anteil"]);
+    const alt = [...tabellen[1].querySelectorAll("tbody tr")].map((z) => nb(z.textContent));
+    expect(alt.length).toBe(11);
+    expect(alt[0]).toContain("Ehefrau");
+    expect(alt[0]).toContain("1/8");
+    expect(alt[10]).toContain("Sohn doppelt so viel wie Tochter");
+  });
+
+  it("Religiöse Aussagen wie alt: Märtyrer-Hadith, offene Zakat im Nachlass, Antwort zuerst, keine Dreierreihen", () => {
+    const c = zeige();
     const t = nb(c.textContent);
-    expect(t).not.toMatch(/Ehefrau|Ehemann|1\/8|zwei oder mehr Töchter/i);
+    expect(t).toContain("Selbst dem, der auf dem Weg Gottes fällt, werde alles vergeben, mit Ausnahme seiner Schulden");
+    expect(t).toContain("gegenüber Menschen wie gegenüber Gott, etwa noch offene Zakat");
+    expect(t).toContain("Beides wird aus dem Nachlass beglichen, bevor irgendetwas verteilt wird");
+    expect(t).not.toContain("Fast jede verwandte Person");
+    expect(t).not.toContain("diese Seite nennt keine weiteren Anteile");
+    expect(t).not.toContain("ob man irgendwo Schulden hat");
+    const h2 = (txt: string) => [...c.querySelectorAll("h2")].find((h) => nb(h.textContent) === txt)!;
+    const erster = (txt: string) => nb(h2(txt).closest("section")!.querySelector("p")!.textContent);
+    expect(erster("Wie funktioniert das Erbe im Islam?")).toMatch(/^In vier Stufen: Bestattung, Schulden, Testament bis 1\/3/);
+    expect(erster("Wer erbt nach dem Erbrecht im Islam?")).toMatch(/^Wer erbt, hängt davon ab, wer da ist/);
   });
 
   it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {

@@ -63,6 +63,7 @@ describe("/blog/ertraege-reinigen", () => {
         "Wer gibt das Geld bei Aktien weiter, die Firma oder du?",
         "Wie rechnest du den unreinen Anteil aus?",
         "Welche App hilft beim Rechnen?",
+        "Wann bereinigst du, und was ist mit den Jahren davor?",
         "Häufige Fragen zum Reinigen der Erträge",
       ],
       fragenWoertlich: ["Was mache ich mit Zinsen, die ich von der Bank bekommen habe?"],
@@ -106,19 +107,30 @@ describe("/blog/ertraege-reinigen", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/ertraege-reinigen", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(7);
+    expect(FRAGEN.length).toBe(10);
   });
 
   it("Zahlen: Euro nur im erfundenen Beispiel (2.000.000 €, 0,04 €, 8 €) und im Bild, keine Preise der Apps", () => {
     const c = zeige();
     const t = ohneKarte(c.querySelector('[data-vorlage="beitragstext"]')!);
-    const erlaubt = new Set(["2.000.000€", "0,04€", "8€", "300€", "296,40€", "3,60€", "300Euro", "3,60Euro"]);
+    const erlaubt = new Set(["2.000.000€", "0,04€", "8€", "300€", "296,40€", "3,60€", "300Euro", "3,60Euro", "6,00€"]);
     for (const m of t.matchAll(/\d[\d.,]*\s?(?:€|Euro)/g)) expect(erlaubt.has(m[0].replace(/\s/g, "")), `Betrag von Hand: ${m[0]}`).toBe(true);
     expect(nb(c.textContent)).not.toMatch(/US-Dollar|Premium-Abo|200 US|50 US/);
   });
 
-  it("Der alte Text ohne Quelle ist weg: keine HSBC- und Invesco-Zeile, kein „seit 1. Januar 2026“, keine Spendenquittung", () => {
-    const t = nb(zeige().textContent);
-    expect(t).not.toMatch(/HSBC|Invesco|1\. Januar 2026|Spendenquittung|thesaurier/i);
+  it("Religiöse Aussagen wie alt: strengere Gelehrte statt „Großteil“, Kursgewinne, Thesaurierer, Nachholen, Zakat nicht anrechnen, Spendenquittung, HSBC-Nachtrag", () => {
+    const c = zeige();
+    const t = nb(c.textContent);
+    expect(t).toContain("Manche Gelehrte sind strenger und lassen bei Zinsen gar keine Toleranz zu");
+    expect(t).not.toMatch(/Großteil|Islamic ETFs beruhen|persönlich nicht/);
+    expect(t).toContain("Kursgewinne musst du nicht bereinigen");
+    expect(t).toContain("Muss ich bei einem thesaurierenden ETF auch bereinigen?");
+    expect(t).toContain("Nachholen, so gut es geht");
+    expect(t).toContain("Nicht auf die Zakat anrechnen. Beides sind verschiedene Dinge.");
+    expect(t).toContain("Keine Spendenquittung nutzen, wenn du dadurch Steuern sparst");
+    expect(t).toContain("Nachtrag zum Verkaufsprospekt vom 22. Dezember 2025");
+    expect(t).toContain("weder als Zakat noch als Sadaqa");
+    const h = [...c.querySelectorAll("h2")].find((x) => x.textContent === "Wohin geht das unreine Geld?")!;
+    expect(nb(h.parentElement!.querySelector("p")!.textContent)).toMatch(/^An Arme, etwa als Essen und Trinken/);
   });
 });

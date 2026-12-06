@@ -53,22 +53,21 @@ describe("/blog/haeufige-fehler", () => {
     for (const [k, v] of Object.entries(DATEN_AUSSAGEN)) expect(v, k).toBe(true);
   });
 
-  it("Überschriften: jede H2 eine Frage, sieben Fehler, Absätze kurz, keine Verbotswörter", () => {
+  it("Überschriften: jede H2 eine Frage, vier Abschnitte mit zwölf Fehlern wie alt (H3), Absätze kurz, keine Verbotswörter", () => {
     const c = zeige();
     pruefeAufbau(c, {
       h2: [
         "Kurz gesagt",
-        "Warum kommt der Dispo vor dem Investieren?",
-        "Reicht es, wenn Islamic im Namen steht?",
-        "Warum reicht eine einzelne Aktie nicht?",
-        "Was ist mit dem Verrechnungskonto neben dem Depot?",
-        "Warum gehört das Reinigen der Erträge dazu?",
-        "Wann wird die Zakat auf dein Vermögen fällig?",
-        "Darfst du einen Neukundenbonus mitnehmen?",
+        "Welche Fehler passieren, bevor du überhaupt anlegst?",
+        "Welche Fehler passieren bei der Auswahl?",
+        "Welche Fehler passieren nach dem Kauf?",
+        "Welche Fehler passieren neben dem Depot?",
+        "In welcher Reihenfolge räumst du die Fehler ab?",
         "Häufige Fragen zu Fehlern beim halal investieren",
       ],
       fragenWoertlich: [],
     });
+    expect([...c.querySelectorAll('h3[id^="fehler-"]')].length).toBe(12);
   });
 
   it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
@@ -92,14 +91,13 @@ describe("/blog/haeufige-fehler", () => {
         "/vergleich/depot",
         "/blog/dispo-und-schulden",
         "/blog/halal-etf",
-        "/blog/sind-aktien-haram",
         "/blog/girokonto-ohne-zinsen",
         "/blog/ertraege-reinigen",
         "/bereinigungsrechner",
         "/zakat-rechner",
         "/blog/nisab",
       ],
-      geschwisterMin: 6,
+      geschwisterMin: 4,
     });
   });
 
@@ -109,10 +107,11 @@ describe("/blog/haeufige-fehler", () => {
     expect(FRAGEN.length).toBe(7);
   });
 
-  it("Der alte Text ohne Quelle ist weg: kein Warten, keine Rücklage von drei bis sechs Monaten, keine Rendite der letzten Jahre, keine Beispiele zu Cannabis und Rüstung, keine Zahl Zwölf, kein Inflationsrechner", () => {
-    const c = zeige();
-    const t = nb(c.textContent);
-    expect(t).not.toMatch(/Waschmaschine|drei bis sechs|Cannabis|Rüstungskonzern|Buchverlust|Zwölf|zwölf|Inflationsrechner|Freibrief/);
-    expect(c.querySelectorAll("h2").length).toBe(9);
+  it("Religiöse Aussagen wie alt: keine neue Aussage zur Mehrheit der Gelehrten, kein Allahu a'lam, kein Mahr", () => {
+    const t = nb(zeige().textContent);
+    expect(t).not.toMatch(/Großteil|Meinung Nummer|Allahu|Mahr|Armreife|AAOIFI/);
+    expect(t).toContain("ist gehalten, damit zu tilgen");
+    expect(t).toContain("ist aber ein Zuschlag auf dein Guthaben, und damit dasselbe wie Zins");
+    expect(t).not.toMatch(/Cannabis|Rüstungskonzern/);
   });
 });

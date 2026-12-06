@@ -74,7 +74,7 @@ describe("/blog/maysir", () => {
     });
   });
 
-  it("Tabelle: neun Fälle mit Einordnung und Begründung, kein Fall ohne Quelle als Urteil", () => {
+  it("Tabelle: neun Fälle wie alt, Lootboxen Maysir, Gewinnspiele ohne Einsatz kein Maysir, Optionen drin, kein „Offen“", () => {
     const c = zeige();
     const tabellen = [...c.querySelectorAll("table")];
     expect(tabellen.length).toBe(1);
@@ -82,10 +82,19 @@ describe("/blog/maysir", () => {
     const zeilen = [...tabellen[0].querySelectorAll("tbody tr")];
     expect(zeilen.length).toBe(9);
     const einordnung = zeilen.map((z) => nb(z.querySelectorAll("td")[0]?.textContent));
-    // Lootboxen und Gewinnspiele ohne Einsatz hatten im alten Beitrag keine Quelle: offen, nicht entschieden
-    expect(einordnung.filter((e) => e === "Offen").length).toBe(2);
-    expect(einordnung[1]).toBe("Offen");
-    expect(einordnung[7]).toBe("Offen");
+    expect(einordnung[1]).toBe("Maysir");
+    expect(einordnung[7]).toBe("Kein Maysir");
+    expect(einordnung).not.toContain("Offen");
+    expect(nb(zeilen[3].querySelector("th")?.textContent)).toBe("Optionen, Futures und CFDs");
+  });
+
+  it("Religiöse Aussagen wie alt: Wettkampf nur mit Einsatz, kein „ekligen“, Lotto beginnt mit Ja", () => {
+    const c = zeige();
+    const t = nb(c.textContent);
+    expect(t).toContain("wenn darum mit Einsatz gespielt wird");
+    expect(t).not.toContain("ekligen");
+    expect(t).toContain("Ja, Lotto ist Glücksspiel.");
+    expect(t).toContain("Nach verbreiteter Auffassung fallen sie unter Maysir.");
   });
 
   it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
@@ -110,7 +119,7 @@ describe("/blog/maysir", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/maysir", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(6);
+    expect(FRAGEN.length).toBe(7);
   });
 
   it("Zahlen: kein Eurobetrag von Hand im Text außer dem erfundenen „100 €“ im Erklärbild (der Rechtshinweis sagt es)", () => {

@@ -27,8 +27,9 @@ import { beitragName } from "@/data/wissenBeitraege";
  * Blatt 05-system.md Abschnitt 3.4 und 4): Hauptwort „nisab 2026“ (110 Suchen, KD 24) wortgleich vorn in Title, H1 und erstem Satz,
  * Nebenwort „was ist nisab“ (20) und „zakat nisab“ (30) als Frage-H2 und im Text, drei Aufrufe (Top 3, Selbsttest, Platz 1 der Depots), Karte rechts, Schluss.
  * Gleiche Datei, gleicher Default-Export, gleiche Adresse. Die beiden Grenzen kommen live aus `src/data/nisab.json` (schreibt `kurse_holen.py`),
- * kein Eurobetrag steht von Hand im Text. Religiöse Aussagen sind die des alten Beitrags in der Sache gleich, mit ihrer Quelle
- * (docs/blog/pruefer-seo106/nisab.txt.belege.md); was im alten Text keine Quelle hatte, steht neutral oder ist weggefallen (Notiz bau-w5.md).
+ * kein Eurobetrag steht von Hand im Text. Religiöse Aussagen sind die der alten Fassung (git c9296714) in Wortlaut und Sache, mit Hourani-Quelle,
+ * wo es eine gibt (docs/blog/pruefer-seo106/nisab.txt.belege.md); was im alten Text keine Quelle hatte (Maßstab beibehalten, selbst genutzte Wohnung,
+ * Schulden, Bereinigung zählt nicht als Zakat), steht wie alt und ist in bau-w5.md unter „Für Elias“ gelistet (Nacharbeit nach P2c).
  */
 
 const PFAD = "/blog/nisab";
@@ -114,8 +115,8 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Silber oder Gold, welcher Nisab gilt?",
     antwort: [
-      "Beide Maßstäbe werden vertreten. Drei der vier großen Rechtsschulen nehmen Gold, die Hanbaliten nehmen Silber.",
-      "Die Silber-Seite führt an, dass die niedrigere Grenze besser für Arme und Bedürftige ist. Welchen Maßstab du nimmst, entscheidet diese Seite nicht.",
+      "Beide Maßstäbe werden vertreten. Laut Sheikh Ibrahim Hourani nehmen drei der vier großen Rechtsschulen Gold, die Hanbaliten nehmen Silber.",
+      "Die Silber-Seite führt an, dass die niedrigere Grenze besser für Arme und Bedürftige ist. Beides ist vertretbar, wichtig ist, den einmal gewählten Maßstab beizubehalten.",
     ],
   },
   {
@@ -129,7 +130,7 @@ export const FRAGEN: Frage[] = [
     frage: "Was ist, wenn ich unterjährig unter den Nisab falle?",
     antwort: [
       "Nach der Grundregel beginnt die Zählung von vorn, sobald du die Grenze wieder überschreitest. Im Madhab von Abu Hanifa gibt es eine Sonderregel für alle, die nur leicht um den Nisab schwanken.",
-      "Fällst du nur deshalb darunter, weil der Nisab gestiegen ist und nicht wegen einer Ausgabe, wird die Meinung von Abu Hanifa empfohlen.",
+      "Fällst du nur deshalb darunter, weil der Nisab gestiegen ist und nicht wegen einer Ausgabe, empfiehlt Sheikh Ibrahim Hourani die Meinung von Abu Hanifa.",
     ],
   },
   {
@@ -140,22 +141,26 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Zählt mein Girokonto zum Nisab?",
+    frage: "Zählt mein Haus zum Nisab?",
     antwort: [
-      "Ja. Dein Girokonto zählt mit, weil du jederzeit überweisen, bezahlen und abheben kannst.",
-      "Verglichen wird dabei dein ganzes Vermögen, nicht ein einzelnes Konto.",
+      "Die selbst genutzte Wohnung zählt nicht, ebenso wenig das eigene Auto, Möbel oder Arbeitsgeräte.",
+      "Eine Immobilie, die zum Verkauf steht, gilt dagegen als Handelsware. Das nennt auch Sheikh Ibrahim Hourani so.",
     ],
   },
   {
     frage: "Wie viel Zakat zahle ich, wenn ich über dem Nisab liege?",
     antwort: [
-      "2,5 Prozent, also ein Vierzigstel. Du zahlst auf dein Vermögen insgesamt, nicht nur auf den Betrag oberhalb der Grenze.",
+      <>
+        2,5 Prozent, also ein Vierzigstel. Du zahlst auf dein Vermögen insgesamt, nicht nur auf den Betrag oberhalb der Grenze. Die ganze Rechnung steht unter <TL to="/blog/zakat">{beitragName("/blog/zakat")}</TL>.
+      </>,
     ],
   },
   {
     frage: "An wen darf ich die Zakat geben?",
     antwort: [
-      "Der sichere Weg sind Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht gezahlt und müsste noch einmal gegeben werden.",
+      <>
+        Der sichere Weg sind Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht gezahlt und müsste noch einmal gegeben werden. Mehr dazu unter <TL to="/blog/zakat">{beitragName("/blog/zakat")}</TL>.
+      </>,
     ],
   },
 ];
@@ -208,7 +213,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot, ohne Zinsen aufs Guthaben",
+  titel: "Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -244,7 +249,7 @@ const Nisab = () => (
           Nisab 2026: Die Grenze für Zakat liegt nach Silber bei {SILBER}, nach Gold bei {GOLD} (Stand {nisabDaten.stand}). Fällig wird Zakat, wenn dein Vermögen ein volles Mondjahr darüber bleibt.
         </p>
         <p>
-          Wie dein Depot in die Rechnung eingeht, zeigt der <TL to="/zakat-rechner">Zakat Rechner</TL>. Depots mit Halal-ETFs vergleichst du im <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+          Wie dein Depot in die Rechnung eingeht, zeigt der <TL to="/zakat-rechner">Zakat Rechner</TL>. Depots mit Halal-ETFs vergleichst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>
 
@@ -257,7 +262,7 @@ const Nisab = () => (
             <li>
               Nach Silber sind das heute rund {SILBER}, nach Gold rund {GOLD}.
             </li>
-            <li>Drei Rechtsschulen nehmen Gold, eine nimmt Silber.</li>
+            <li>Drei Rechtsschulen nehmen Gold, eine nimmt Silber. Beides ist vertretbar, nur nicht jedes Jahr im Wechsel.</li>
             <li>Zweite Bedingung: Das Vermögen bleibt ein volles Mondjahr über der Grenze.</li>
           </ul>
         </Fliesstext>
@@ -318,7 +323,7 @@ const Nisab = () => (
       <section>
         <H2 id={H.welche.id}>{H.welche.text}</H2>
         <Fliesstext>
-          <p>Beide Maßstäbe werden vertreten. Drei der vier großen Rechtsschulen nehmen Gold, die Hanbaliten nehmen Silber.</p>
+          <p>Beide Maßstäbe werden vertreten. Laut Sheikh Ibrahim Hourani nehmen drei der vier großen Rechtsschulen Gold, die Hanbaliten nehmen Silber.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -340,7 +345,9 @@ const Nisab = () => (
           />
         </div>
         <Fliesstext>
-          <p>Welchen Maßstab du nimmst, entscheidet diese Seite nicht.</p>
+          <p>Beides ist vertretbar, und keiner von beiden Wegen ist ein Fehler.</p>
+          <p>Wer sicher gehen will, dass er nicht zu wenig gibt, nimmt Silber, denn zu viel gegeben zu haben hat noch niemand bereut. Wer den Gedanken hinter der Grenze in den Vordergrund stellt, nimmt Gold.</p>
+          <p>Was in beiden Fällen zählt: den einmal gewählten Maßstab beibehalten und nicht jedes Jahr wechseln, je nachdem, was gerade günstiger ausfällt.</p>
           <p>
             Im <TL to="/zakat-rechner">Zakat Rechner</TL> kannst du zwischen beiden umschalten und siehst sofort, was es ausmacht.
           </p>
@@ -350,7 +357,7 @@ const Nisab = () => (
       <section>
         <H2 id={H.mondjahr.id}>{H.mondjahr.text}</H2>
         <Fliesstext>
-          <p>Die Grenze allein reicht nicht. Dein Vermögen muss ein volles Mondjahr über ihr bleiben, erst dann wird die Zakat fällig. Ein Mondjahr hat rund 354 Tage, also etwa elf Tage weniger als das Kalenderjahr.</p>
+          <p>Ein Mondjahr hat rund 354 Tage, also etwa elf Tage weniger als das Kalenderjahr. Die Grenze allein reicht nicht: Dein Vermögen muss ein volles Mondjahr über ihr bleiben, erst dann wird die Zakat fällig.</p>
           <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
             <IlluNisab />
             <figcaption className="mt-3 text-[16px] leading-6">Zwei Bedingungen müssen zusammenkommen: über der Grenze, und das ein volles Mondjahr lang.</figcaption>
@@ -358,6 +365,7 @@ const Nisab = () => (
           <p>Der Stichtag ist der Tag, an dem dein Vermögen den Nisab erreicht hat. Notier ihn im islamischen Kalender, nicht im deutschen.</p>
           <p>Sonst wandert dein Termin jedes Jahr um elf Tage, und nach rund 33 Jahren hättest du ein ganzes Jahr übersprungen.</p>
           <p>Am Stichtag zählst du alle Finanzwerte zusammen.</p>
+          <p>Gerechnet wird mit dem, was am Stichtag da ist. Nicht mit dem Durchschnitt des Jahres und nicht mit dem Einkommen.</p>
           <p>
             Streng genommen hätte jeder Betrag sein eigenes Jahr. Heute lässt sich aber nicht mehr nachvollziehen, aus welchem Geld welche Ausgabe bezahlt wurde. Darum gilt ein Stichtag für das ganze Vermögen, auch für den Lohn, der letzte
             Woche kam.
@@ -369,22 +377,24 @@ const Nisab = () => (
           <p>Nach der Grundregel beginnt die Zählung von vorn, sobald du den Nisab wieder überschreitest.</p>
           <p>Im Madhab von Abu Hanifa gibt es eine Sonderregel: Wer nur leicht um den Nisab schwankt, zahlt trotzdem.</p>
           <p>Es kommt darauf an, warum du darunter fällst. Fällst du wegen einer Ausgabe darunter, beginnt die Zählung neu.</p>
-          <p>Fällst du nur deshalb darunter, weil der Nisab gestiegen ist, wird dafür die Meinung von Abu Hanifa empfohlen. Dann beginnt das Jahr nicht neu.</p>
+          <p>Fällst du nur deshalb darunter, weil der Nisab gestiegen ist, empfiehlt Sheikh Ibrahim Hourani dafür die Meinung von Abu Hanifa. Dann beginnt das Jahr nicht neu.</p>
         </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.zaehlt.id}>{H.zaehlt.text}</H2>
         <Fliesstext>
-          <p>Der Nisab wird mit deinem gesamten Vermögen verglichen, nicht mit einem einzelnen Konto. Genannt werden Geld, Währungen, Gold und Silber.</p>
+          <p>Verglichen wird der Nisab mit deinem zakatpflichtigen Vermögen, nicht mit deinem Konto allein. Dazu gehören Bargeld und Guthaben, Gold und Silber, Handelsware sowie Aktien, ETFs und Sukuk.</p>
           <p>Dein Girokonto zählt mit, weil du jederzeit darüber verfügen kannst.</p>
+          <p>Handelsware ist laut Sheikh Ibrahim Hourani jede Ware, die zum Verkauf angeboten wird, auch eine Immobilie. Für sie gilt derselbe Nisab wie für Geld.</p>
+          <p>Nicht dazu zählt, was du selbst nutzt: die eigene Wohnung, das Auto, Möbel, Werkzeug. Kurzfristig fällige Schulden werden nach verbreiteter Auffassung vorher abgezogen.</p>
           <p>
             Bei langfristig gehaltenen Aktien und ETFs setzt unser <TL to="/zakat-rechner">Zakat Rechner</TL> nicht den vollen Wert an, sondern ein Viertel davon. Er nimmt dir diese Rechnung ab und zeigt dir gleich, ob du über der Grenze
             liegst.
           </p>
           {/* SEO106 K-Korr2 (Prüfung 4, S5): das Viertel ist Elias' Vorgabe für den Rechner (CV39P-16), keine Gelehrtenquelle; darum keine Zuschreibung an eine „verbreitete Auffassung“. */}
           <p>
-            Wie Aktien, ETFs und Krypto genau zählen, steht unter <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto</TL>. Zu selbst genutztem Wohnraum und zu Schulden nennt dieser Beitrag keine Regel.
+            Wie Aktien, ETFs und Krypto genau zählen und welche Schulden du abziehst, steht unter <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -392,11 +402,13 @@ const Nisab = () => (
       <section>
         <H2 id={H.wohin.id}>{H.wohin.text}</H2>
         <Fliesstext>
-          <p>Der Nisab entscheidet, ob du zahlst. Genauso wichtig ist, an wen.</p>
-          <p>Der sichere Weg sind Arme und Bedürftige. In einem Land ohne islamische Verwaltung bleibst du bei diesen beiden Gruppen.</p>
-          <p>Falsch verteilte Zakat gilt als nicht gezahlt. Du müsstest sie dann noch einmal geben.</p>
+          <p>Die Zakat geht an Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht gezahlt.</p>
           <p>
-            Neben der Zakat kann bei Aktien und ETFs ein zweiter Betrag anfallen, der unerlaubte Ertragsanteil. Wie die Rechnung dafür geht, steht unter <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>.
+            Alles zu den Empfängern steht unter <TL to="/blog/zakat">{beitragName("/blog/zakat")}</TL>.
+          </p>
+          <p>Wenn du Aktien oder ETFs hast, kommt neben der Zakat ein zweiter Betrag auf dich zu, der unerlaubte Ertragsanteil. Er zählt nicht als Zakat und wird getrennt gerechnet.</p>
+          <p>
+            Wie das geht, steht unter <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>.
           </p>
           <p>
             Den Begriff, um den sich alles dreht, klärt <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>. Gold als Anlage findest du unter <TL to="/blog/halal-gold-kaufen">Halal Gold kaufen</TL>.

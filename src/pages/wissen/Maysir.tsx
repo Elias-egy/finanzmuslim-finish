@@ -24,8 +24,8 @@ import { IlluNullsumme } from "@/components/illu";
  * Blatt 05-system.md Abschnitt 3.4 und 4): Hauptwort „sportwetten haram“ (110 Suchen, KD 14) wortgleich vorn in Title, H1 und erstem Satz,
  * Nebenwörter „glücksspiel haram“ (20) und „ist lotto haram“ (20) als Frage-H2, Titel und Adresse passen zusammen („Maysir“ steht im Title und in der H1, die
  * Adresse /blog/maysir bleibt), drei Aufrufe (Top 3, Selbsttest, Platz 1 der Depots), Karte rechts, Schluss.
- * Religiöse Aussagen sind die des alten Beitrags in der Sache gleich, mit ihrer Quelle (docs/blog/pruefer-seo106/maysir.txt.belege.md);
- * was im alten Text keine Quelle hatte, steht neutral oder ist weggefallen (Notiz bau-w5.md).
+ * Religiöse Aussagen sind die der alten Fassung (git c9296714) in Wortlaut und Sache, mit Hourani-Quelle, wo es eine gibt (docs/blog/pruefer-seo106/maysir.txt.belege.md);
+ * was im alten Text keine Quelle hatte (Lootboxen, Gewinnspiele ohne Einsatz), steht wie alt und ist in bau-w5.md unter „Für Elias“ gelistet (Nacharbeit nach P2c).
  */
 
 const PFAD = "/blog/maysir";
@@ -88,7 +88,7 @@ const INHALT: InhaltEintrag[] = [
   { id: H.fragen.id, titel: H.fragen.text },
 ];
 
-/** Die neun Fälle des alten Beitrags, jeder mit seiner Quelle in der Begleitdatei. Fälle ohne Quelle stehen als offene Frage. */
+/** Die neun Fälle des alten Beitrags, jeder mit seiner Quelle in der Begleitdatei. Lootboxen und Gewinnspiele stehen wie in der alten Fassung (ohne Hourani-Quelle, Für Elias). */
 const FAELLE: { schluessel: string; fall: string; einordnung: string; warum: string }[] = [
   {
     schluessel: "lotto",
@@ -99,8 +99,8 @@ const FAELLE: { schluessel: string; fall: string; einordnung: string; warum: str
   {
     schluessel: "lootbox",
     fall: "Lootboxen und Gewinnkisten in Spielen",
-    einordnung: "Offen",
-    warum: "Echtes Geld für einen zufälligen Inhalt. Einsatz und Zufall sind da. Ob das unter Glücksspiel fällt, entscheidet diese Seite nicht.",
+    einordnung: "Maysir",
+    warum: "Echtes Geld für einen zufälligen Inhalt. Dieselbe Bauweise wie ein Spielautomat, nur mit Grafik. Dass es sich um ein Spiel handelt, ändert nichts am Vertrag.",
   },
   {
     schluessel: "forex",
@@ -110,15 +110,15 @@ const FAELLE: { schluessel: string; fall: string; einordnung: string; warum: str
   },
   {
     schluessel: "cfd",
-    fall: "CFDs und Futures",
-    einordnung: "Wette",
-    warum: "Hourani nennt CFDs eine Spekulation in einer Wette und Futures haram.",
+    fall: "Optionen, Futures und CFDs",
+    einordnung: "Haram",
+    warum: "Hourani nennt Optionen, Futures und CFDs haram, CFDs dazu eine Spekulation in einer Wette. Gewettet wird auf eine Kursbewegung, ohne dass jemand die Sache besitzt.",
   },
   {
     schluessel: "short",
     fall: "Wetten auf fallende Kurse",
     einordnung: "Glücksspiel",
-    warum: "Wer darauf wettet, verdient daran, dass die eigentlichen Aktionäre verlieren. Hourani nennt das Glücksspiel in einer ekligen Art und Weise.",
+    warum: "Wer darauf wettet, verdient daran, dass die eigentlichen Aktionäre verlieren. Hourani nennt das einfach nur Glücksspiel.",
   },
   {
     schluessel: "meme",
@@ -135,8 +135,8 @@ const FAELLE: { schluessel: string; fall: string; einordnung: string; warum: str
   {
     schluessel: "gewinnspiel",
     fall: "Gewinnspiele ohne Einsatz",
-    einordnung: "Offen",
-    warum: "Das erste Merkmal fehlt: Es gibt keinen Einsatz. Ob ein verlangter Kauf als Einsatz zählt, entscheidet diese Seite nicht.",
+    einordnung: "Kein Maysir",
+    warum: "Wer nichts einsetzt, kann nichts verlieren. Ein Gewinnspiel, bei dem Teilnahme und Kauf getrennt sind, gilt verbreitet als unproblematisch. Sobald ein Kauf Bedingung ist, sieht es anders aus.",
   },
   {
     schluessel: "versicherung",
@@ -161,8 +161,9 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ist Forex-Trading haram?",
     antwort: [
-      "Sheikh Ibrahim Hourani nennt das islamische Urteil dazu haram. Er sagt, Forex ist ein Casino, in das du zum Wetten gehst.",
-      "Für Positionen über Nacht fällt eine Swap-Gebühr an, der Zinsunterschied der Währungen. Mehr dazu unter Ist Trading haram?",
+      <>
+        Sheikh Ibrahim Hourani nennt das islamische Urteil dazu haram. Alles zu Forex steht unter <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
+      </>,
     ],
   },
   {
@@ -172,21 +173,32 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Sind CFDs und Futures Maysir?",
+    frage: "Sind Optionen, Futures und CFDs Maysir?",
     antwort: [
-      "Hourani nennt CFDs eine Spekulation in einer Wette und Futures haram. Gewettet wird auf eine Kursbewegung, ohne dass jemand die Sache besitzt.",
+      <>
+        Hourani nennt Optionen, Futures und CFDs haram, CFDs dazu eine Spekulation in einer Wette. Mehr dazu unter <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
+      </>,
     ],
   },
   {
     frage: "Warum ist eine Wette auf fallende Kurse besonders kritisch?",
     antwort: [
-      "Weil du daran verdienst, dass die eigentlichen Aktionäre alles verlieren. Hourani nennt das einfach nur Glücksspiel in einer ekligen Art und Weise.",
+      "Weil du daran verdienst, dass die eigentlichen Aktionäre alles verlieren. Hourani nennt das einfach nur Glücksspiel.",
+    ],
+  },
+  {
+    frage: "Sind Lootboxen in Spielen haram?",
+    antwort: [
+      "Nach verbreiteter Auffassung fallen sie unter Maysir. Es wird echtes Geld für einen zufälligen Inhalt eingesetzt, das ist die Bauweise eines Glücksspiels.",
+      "Dass es in einem Spiel stattfindet, ändert am Vertrag nichts.",
     ],
   },
   {
     frage: "Was ist der Unterschied zwischen Maysir und Gharar?",
     antwort: [
-      "Maysir ist das Glücksspiel selbst, Gharar die Unklarheit im Vertrag. Hourani nennt Glücksspiel die höchste Form von Gharar und sagt zugleich: Es ist Glücksspiel.",
+      <>
+        Maysir ist das Glücksspiel selbst, Gharar die Unklarheit im Vertrag. Der Unterschied steht ausführlich unter <TL to="/blog/gharar">Was ist Gharar?</TL>
+      </>,
     ],
   },
 ];
@@ -239,7 +251,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot, ohne Zinsen aufs Guthaben",
+  titel: "Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -275,7 +287,7 @@ const Maysir = () => (
           Sportwetten haram? Wetten zählen als Glücksspiel, auf Arabisch Maysir. Der Islam lehnt es laut Sheikh Ibrahim Hourani kategorisch ab. Wer lieber anlegt als wettet, vergleicht {depotAnzahl} Depots.
         </p>
         <p>
-          Welche Fälle als Glücksspiel zählen, zeigt die Übersicht weiter unten. Wer Anteile kaufen statt wetten will, findet Depots im <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+          Welche Fälle als Glücksspiel zählen, zeigt die Übersicht weiter unten. Wer Anteile kaufen statt wetten will, findet Depots unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>
 
@@ -286,7 +298,7 @@ const Maysir = () => (
             <li>Maysir heißt Glücksspiel: Einsatz, Zufall und der Gewinn des einen ist der Verlust des anderen.</li>
             <li>Lotto, Sportwetten und Casino sind der klare Fall.</li>
             <li>Der Aktienkauf hat nicht das Urteil des Glücksspiels. Fragwürdig kann das Verhalten sein.</li>
-            <li>Forex, CFDs und Wetten auf fallende Kurse nennt Hourani Glücksspiel oder Wette.</li>
+            <li>Optionen, Futures und CFDs nennt Hourani haram, Forex und Wetten auf fallende Kurse Glücksspiel.</li>
             <li>Neben dem Vertrag ist die Sucht ein eigener Kritikpunkt.</li>
           </ul>
         </Fliesstext>
@@ -300,7 +312,7 @@ const Maysir = () => (
         <Fliesstext>
           <p>Wetten zählen zum Glücksspiel, und das lehnt der Islam laut Sheikh Ibrahim Hourani kategorisch ab. Er macht es zu einer der großen Sünden.</p>
           <p>
-            Manche Gelehrte fügen die Wettkampfform hinzu. Dazu zählen Wettrennen, Pferderennen, Würfelspiele, Schach, Kartenspiele und Sportarten.
+            Manche Gelehrte zählen auch Wettkämpfe dazu, wenn darum mit Einsatz gespielt wird, etwa Pferderennen, Würfel-, Karten- oder Schachspiele und Sport.
           </p>
         </Fliesstext>
       </section>
@@ -324,7 +336,7 @@ const Maysir = () => (
       <section>
         <H2 id={H.lotto.id}>{H.lotto.text}</H2>
         <Fliesstext>
-          <p>Lotto ist eine Lotterie. Lotterien nennt Sheikh Ibrahim Hourani zusammen mit Spielotheken und Wetten als heutige Form des Glücksspiels.</p>
+          <p>Ja, Lotto ist Glücksspiel. Lotterien nennt Sheikh Ibrahim Hourani zusammen mit Spielotheken und Wetten als heutige Form davon.</p>
           <p>Die Merkmale von Glücksspiel stehen oben unter „Was ist Maysir?“.</p>
         </Fliesstext>
       </section>

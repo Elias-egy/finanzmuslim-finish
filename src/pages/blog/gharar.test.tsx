@@ -60,10 +60,13 @@ describe("/blog/gharar", () => {
         "Kurz gesagt",
         "Was ist Gharar?",
         "Ist jede Unklarheit im Vertrag verboten?",
+        "Ist Risiko dasselbe wie Gharar?",
+        "Was sind klassische Beispiele für Gharar?",
         "Was ist der Unterschied zwischen Gharar und Maysir?",
         "Woran erkennst du, was in einem Vertrag unbekannt ist?",
+        "Welche vier Fragen helfen bei jedem Vertrag?",
         "Wann kann ein Gharar-Vertrag erlaubt werden?",
-        "Sind Optionen, Futures und CFDs Gharar?",
+        "Was sagt Hourani zu Optionen, Futures und CFDs?",
         "Häufige Fragen zu Gharar",
       ],
       fragenWoertlich: ["Was ist Gharar?"],
@@ -103,11 +106,12 @@ describe("/blog/gharar", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/gharar", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(7);
+    expect(FRAGEN.length).toBe(9);
   });
 
-  it("Der alte Text ohne Quelle ist weg: kein Fisch, Steinwurf, Wassermelone, keine eigene Vierfrage-Prüfung, keine Einordnung von Optionen und CFDs als Gharar", () => {
+  it("Alte Fassung ist das Maß: Beispiele der Überlieferung, Risiko ist nicht Gharar, vier Prüffragen und Pflichtversicherung stehen wie alt, keine eigene Einordnung von Optionen als Gharar", () => {
     const t = nb(zeige().textContent);
-    expect(t).not.toMatch(/Fisch|Steinwurf|Wassermelone|ungeboren|Vertrags-Ampel|nicht das Risiko|verbreiteter Auffassung/i);
+    for (const w of ["Der Fisch im Wasser", "Das ungeborene Tier", "Der Steinwurf", "Wassermelone", "Verboten ist nicht das Risiko", "Pflichtversicherungen werden milder beurteilt"]) expect(t).toContain(w);
+    expect(t).not.toMatch(/verbreiteter Auffassung/i);
   });
 });

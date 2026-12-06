@@ -108,7 +108,7 @@ describe("/blog/nisab", () => {
   it("Links: Money Page, Zakat Rechner, Zakat-Beitrag und Geschwister, nur Adressen, die es gibt", () => {
     const c = zeige();
     pruefeLinks(c, {
-      pflicht: ["/vergleich/depot", "/zakat-rechner", "/blog/zakat-auf-aktien-etf-krypto", "/blog/ertraege-reinigen", "/blog/zinsen-im-islam", "/blog/halal-gold-kaufen"],
+      pflicht: ["/vergleich/depot", "/zakat-rechner", "/blog/zakat", "/blog/zakat-auf-aktien-etf-krypto", "/blog/ertraege-reinigen", "/blog/zinsen-im-islam", "/blog/halal-gold-kaufen"],
       geschwisterMin: 3,
     });
   });
@@ -131,6 +131,25 @@ describe("/blog/nisab", () => {
       "0€",
     ]);
     for (const b of betraege) expect(erlaubt.has(b), `Betrag von Hand: ${b}`).toBe(true);
+  });
+
+  it("Religiöse Aussagen wie alt: Händlerware, Haus, Schulden, Maßstab beibehalten, Bereinigung zählt nicht als Zakat, Hourani genannt, Antwortsatz vorn", () => {
+    const c = zeige();
+    const t = nb(c.textContent);
+    expect(t).toContain("Handelsware");
+    expect(t).toContain("Zählt mein Haus zum Nisab?");
+    expect(t).toContain("die eigene Wohnung, das Auto, Möbel, Werkzeug");
+    expect(t).toContain("Kurzfristig fällige Schulden werden nach verbreiteter Auffassung vorher abgezogen");
+    expect(t).toContain("den einmal gewählten Maßstab beibehalten und nicht jedes Jahr wechseln");
+    expect(t).toContain("Er zählt nicht als Zakat und wird getrennt gerechnet");
+    expect(t).toContain("empfiehlt Sheikh Ibrahim Hourani dafür die Meinung von Abu Hanifa");
+    expect(t).not.toContain("entscheidet diese Seite nicht");
+    expect(t).not.toContain("nennt dieser Beitrag keine Regel");
+    expect(t).not.toContain("überweisen, bezahlen und abheben");
+    const h2 = (txt: string) => [...c.querySelectorAll("h2")].find((h) => nb(h.textContent) === txt)!;
+    const erster = (txt: string) => nb(h2(txt).closest("section")!.querySelector("p")!.textContent);
+    expect(erster("Wie funktioniert das Mondjahr beim Nisab?")).toMatch(/^Ein Mondjahr hat rund 354 Tage/);
+    expect(erster("An wen geht die Zakat?")).toMatch(/^Die Zakat geht an Arme und Bedürftige/);
   });
 
   it("Viertel statt 30 Prozent (Elias CV39P-16): der Text nennt ein Viertel und kein „30 Prozent“", () => {

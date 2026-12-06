@@ -25,9 +25,10 @@ import { IlluReinigung } from "@/components/illu";
  * Blatt 05-system.md Abschnitt 3.4 und 4). Kein gemessenes Hauptwort: Name der Seite bleibt „Dividenden reinigen“ (Menü, Übersicht, Sukuk-Beitrag),
  * Antwort zuerst, die KI-Frage „Was mache ich mit Zinsen, die ich von der Bank bekommen habe?“ wortgleich als erste H2 (Semrush 370, Thema Negativzinsen),
  * Links zu den Geschwistern und zur Money Page (/vergleich/depot), drei Aufrufe (Top 3, Selbsttest, Platz 1 der Depots), Karte rechts, Schluss.
- * Religiöse Aussagen stehen nur, wo eine Quelle sie trägt (Hourani Ep. 13 und 18, Verkaufsprospekt iShares über die Daten, Anbieterseiten der Apps über
- * screenerVergleich.ts; Begleitdatei docs/blog/pruefer-seo106/ertraege-reinigen.txt.belege.md). Nicht übernommen, weil ohne Quelle: Preise der Apps,
- * HSBC- und Invesco-Zeilen, „thesaurierend“, Kursgewinne, „nachholen“, „nicht auf die Zakat anrechnen“, „keine Spendenquittung“ (Notiz bau-w5.md).
+ * Religiöse Aussagen sind die der alten Fassung (git c9296714) in Wortlaut und Sache, mit Hourani-Quelle, wo es eine gibt (Ep. 13 und 18, Verkaufsprospekt iShares
+ * über die Daten, Anbieterseiten der Apps über screenerVergleich.ts; Begleitdatei docs/blog/pruefer-seo106/ertraege-reinigen.txt.belege.md). Wieder drin (Nacharbeit
+ * nach P2c), im alten Wortlaut ohne eigene Quelle und in bau-w5.md unter „Für Elias“: strengere Gelehrte, thesaurierend, Kursgewinne, nachholen, nicht auf die Zakat
+ * anrechnen, keine Spendenquittung, HSBC-Nachtrag. Nicht übernommen, weil ohne Quelle und Streichen zulässig: Preise der Apps, Invesco-Zeile.
  */
 
 const PFAD = "/blog/ertraege-reinigen";
@@ -77,6 +78,7 @@ const H = {
   wer: { id: "wer-gibt-es-weiter", text: "Wer gibt das Geld bei Aktien weiter, die Firma oder du?" },
   rechnen: { id: "so-rechnest-du", text: "Wie rechnest du den unreinen Anteil aus?" },
   apps: { id: "welche-app", text: "Welche App hilft beim Rechnen?" },
+  wann: { id: "wann-bereinigen", text: "Wann bereinigst du, und was ist mit den Jahren davor?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zum Reinigen der Erträge" },
 } as const;
 
@@ -88,6 +90,7 @@ const INHALT: InhaltEintrag[] = [
   { id: H.wer.id, titel: H.wer.text },
   { id: H.rechnen.id, titel: H.rechnen.text },
   { id: H.apps.id, titel: H.apps.text },
+  { id: H.wann.id, titel: H.wann.text },
   { id: H.fragen.id, titel: H.fragen.text },
 ];
 
@@ -109,6 +112,7 @@ export const FRAGEN: Frage[] = [
     frage: "Zählt das weitergegebene Geld als Sadaqa?",
     antwort: [
       "Nein. Hourani sagt: Man sagt zwar, das ist eine Spende, aber es gilt nicht als Sadaqa für die Person, sondern sie gibt das einfach weg.",
+      "Auf die Zakat rechnest du es auch nicht an. Beides sind verschiedene Dinge.",
     ],
   },
   {
@@ -135,14 +139,35 @@ export const FRAGEN: Frage[] = [
     frage: "Wie viel unreine Einnahmen lässt der AAOIFI-Standard zu?",
     antwort: [
       "Haram-Einkünfte dürfen höchstens 5 % aller Einkünfte der Firma sein. Zinskredite und zinsbringende Anlagen sind je auf 30 % des Marktkapitalisierungswerts begrenzt.",
-      "Hourani vertritt diese Meinung persönlich nicht. Nach der ersten Meinung ist die Aktie haram, sobald im Finanzmanagement etwas haram ist.",
+      "Manche Gelehrte sind strenger und lassen bei Zinsen gar keine Toleranz zu. Wer ihnen folgt, kauft solche Aktien nicht.",
     ],
   },
   {
     frage: "Welche ETFs spenden den unreinen Anteil selbst?",
     antwort: [
       "Bei den vier iShares-ETFs unserer Liste nennt der Verkaufsprospekt vom 21.09.2026 die Spende: Kleine Anteile aus nicht erlaubten Quellen werden an Organisationen gespendet, die das Gremium des Fonds genehmigt hat.",
-      "Für andere ETFs nennt diese Seite keine Quelle und sagt dazu nichts.",
+      "Die vier HSBC Islamic Screened ETFs spenden den unreinen Anteil einmal im Jahr aus dem Fonds. Für weitere ETFs nennt diese Seite keine Quelle.",
+    ],
+  },
+  {
+    frage: "Muss ich bei einem thesaurierenden ETF auch bereinigen?",
+    antwort: [
+      "Nach verbreiteter Auffassung ja. Es gibt zwar keine Auszahlung, der Ertrag steckt aber im Kurs.",
+      "Üblich ist, den vom Anbieter ausgewiesenen Betrag je Anteil mit der Zahl deiner Anteile zu multiplizieren. Fehlt die Angabe, hilft die Fünf-Prozent-Schätzung.",
+    ],
+  },
+  {
+    frage: "Muss ich Kursgewinne bereinigen?",
+    antwort: [
+      "Nach dem AAOIFI-Standard nicht. Bereinigt wird der Anteil der Erträge, der aus unerlaubten Quellen stammt, etwa Zinsen.",
+      "Der Gewinn aus dem Verkauf deiner Anteile ist davon nicht betroffen.",
+    ],
+  },
+  {
+    frage: "Was ist, wenn ich jahrelang nicht bereinigt habe?",
+    antwort: [
+      "Nachholen, so gut es geht. Eine grobe Schätzung über die vergangenen Jahre mit fünf Prozent der Ausschüttungen ist besser als gar nichts.",
+      "Niemand verlangt eine lückenlose Buchhaltung rückwirkend.",
     ],
   },
   {
@@ -202,7 +227,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot, ohne Zinsen aufs Guthaben",
+  titel: "Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -238,7 +263,7 @@ const ErtraegeReinigen = () => (
           Dividenden reinigen heißt: den unreinen Anteil deiner Erträge weitergeben. Sheikh Ibrahim Hourani sagt zu Zinsen auf dem Konto: Man nimmt das und gibt das weiter. Bei Aktien gilt nach AAOIFI eine Grenze von 5 %.
         </p>
         <p>
-          Wer künftig keine Zinsen aufs Guthaben bekommen will, vergleicht {depotAnzahl} Depots im <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+          Wer künftig keine Zinsen aufs Guthaben bekommen will, vergleicht {depotAnzahl} Depots unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>
 
@@ -247,7 +272,7 @@ const ErtraegeReinigen = () => (
         <Fliesstext>
           <ul>
             <li>Zinsen sind Geld, das dir nicht zusteht. Du gibst es weiter.</li>
-            <li>Es geht nicht in den Bau einer Moschee und nicht in Korankopien. Es gilt auch nicht als Sadaqa.</li>
+            <li>Es geht nicht in den Bau einer Moschee und nicht in Korankopien. Es zählt weder als Zakat noch als Sadaqa.</li>
             <li>Das Weitergeben erlaubt dir nicht, ein Zinskonto zu behalten.</li>
             <li>Bei Aktien muss der Aktionär das Haram-Geld abführen, wenn die Firma es nicht tut.</li>
             <li>Den Betrag rechnest du je Aktie aus: unreine Einnahmen geteilt durch alle Aktien, mal deine Aktien.</li>
@@ -274,8 +299,10 @@ const ErtraegeReinigen = () => (
       <section>
         <H2 id={H.wohin.id}>{H.wohin.text}</H2>
         <Fliesstext>
-          <p>Nicht für ehrenhafte Zwecke. Das heißt nach Houranis Worten: nicht für den Bau einer Moschee und nicht für Korankopien.</p>
-          <p>Er nennt Essen und Trinken für Arme. Auch Verbrauchsgüter wie Toilettenpapier oder Seife für die Moschee nennt er, dann ist das Geld weg.</p>
+          <p>An Arme, etwa als Essen und Trinken, oder für Verbrauchsgüter wie Toilettenpapier und Seife für die Moschee, dann ist das Geld weg. Nicht für ehrenhafte Zwecke.</p>
+          <p>Das heißt nach Houranis Worten: nicht für den Bau einer Moschee und nicht für Korankopien.</p>
+          <p>Nicht auf die Zakat anrechnen. Beides sind verschiedene Dinge.</p>
+          <p>Keine Spendenquittung nutzen, wenn du dadurch Steuern sparst. Dann hättest du wieder einen Vorteil davon.</p>
           <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
             <IlluReinigung />
             <figcaption className="mt-3 text-[16px] leading-6">Von der Ausschüttung bleibt der saubere Teil bei dir. Der unreine Teil geht weiter.</figcaption>
@@ -288,10 +315,11 @@ const ErtraegeReinigen = () => (
         <H2 id={H.warum.id}>{H.warum.text}</H2>
         <Fliesstext>
           <p>Macht eine Firma neben ihrem Geschäft anderswo Geld, fließt das auch in deine Dividende, sagt Hourani. Als Aktionär besitzt du einen Teil von jedem kleinen Punkt der Firma.</p>
-          <p>Darum gibt es zwei Meinungen. Die erste sagt: Sobald etwas im Finanzmanagement der Firma haram ist, ist die Aktie haram. Das ist laut Hourani die Meinung des Großteils der Gelehrten heute.</p>
-          <p>Die zweite Meinung ist der AAOIFI-Standard von 2006. Haram-Einkünfte dürfen höchstens 5 % aller Einkünfte sein, Zinskredite und zinsbringende Anlagen je höchstens 30 % des Marktkapitalisierungswerts.</p>
+          <p>Darum gilt der AAOIFI-Standard von 2006. Haram-Einkünfte dürfen höchstens 5 % aller Einkünfte sein, Zinskredite und zinsbringende Anlagen je höchstens 30 % des Marktkapitalisierungswerts.</p>
           <p>Die Grenze ändert nichts am unreinen Geld. Hourani sagt: Haram-Geld dürfen sie nicht behalten, es muss weggegeben werden.</p>
-          <p>Alle Islamic ETFs beruhen laut Hourani auf der zweiten Meinung. Er selbst vertritt sie persönlich nicht. Wer der ersten folgt, kauft solche Aktien nicht.</p>
+          <p>Die fünf Prozent sind eine Toleranz beim Kauf, kein Freibrief beim Behalten.</p>
+          <p>Manche Gelehrte sind strenger und lassen bei Zinsen gar keine Toleranz zu. Wer ihnen folgt, kauft solche Aktien nicht.</p>
+          <p>Dieser Beitrag folgt dem AAOIFI-Standard, weil die geprüften Fonds in unserer Datenbank darauf aufbauen.</p>
           <p>
             Wie die Prüfung der Firma abläuft, steht unter <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL> Welche ETFs es gibt, steht unter <TL to="/blog/halal-etf">Halal ETF</TL>.
           </p>
@@ -309,7 +337,8 @@ const ErtraegeReinigen = () => (
           <p>
             Bei den vier iShares-ETFs unserer Liste nennt der Verkaufsprospekt vom 21.09.2026 eine Spende. Kleine Anteile aus nicht erlaubten Quellen werden durch eine Spende an Organisationen „purified“, die das Gremium des Fonds genehmigt hat.
           </p>
-          <p>Der Fonds kann nicht garantieren, wofür eine Organisation das Geld verwendet. Ob dir darüber hinaus etwas bleibt, entscheidet diese Seite nicht. Für andere ETFs nennt sie keine Quelle.</p>
+          <p>Der Fonds kann nicht garantieren, wofür eine Organisation das Geld verwendet. Ob dir darüber hinaus etwas bleibt, entscheidet diese Seite nicht. Für weitere ETFs nennt sie keine Quelle.</p>
+          <p>Bei den vier HSBC-ETFs steht die Regel im Nachtrag zum Verkaufsprospekt vom 22. Dezember 2025.</p>
         </Fliesstext>
       </section>
 
@@ -328,6 +357,10 @@ const ErtraegeReinigen = () => (
           />
         </div>
         <Fliesstext>
+          <p>Bei einem ausschüttenden ETF rechnest du mit dem Satz des Anbieters: 300 € Ausschüttung mal 1,2 % sind 3,60 €. Die 3,60 € gibst du weiter, der Rest gehört dir.</p>
+          <p>Ein thesaurierender ETF zahlt nichts aus, der Ertrag steckt im Kurs. Weist der Anbieter einen Betrag je Anteil aus, rechnest du 0,04 € mal 150 Anteile, das sind 6,00 €.</p>
+          <p>Fehlt die Angabe, nimm die Ausschüttung eines vergleichbaren ausschüttenden Fonds als Näherung oder die Fünf-Prozent-Schätzung auf die jährliche Rendite.</p>
+          <p>Kursgewinne musst du nicht bereinigen. Bereinigt wird nur der Ertragsanteil aus Zinsen oder Nebengeschäften, nicht der Gewinn aus dem Verkauf deiner Anteile.</p>
           <p>
             Wer nicht selbst rechnen will, nimmt den <TL to="/bereinigungsrechner">Bereinigungsrechner</TL>. Du trägst Ausschüttung und Satz ein.
           </p>
@@ -342,6 +375,15 @@ const ErtraegeReinigen = () => (
           <p>
             Beide Apps stehen im <TL to="/vergleich/screening-apps">Vergleich der Screening-Apps</TL>.
           </p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.wann.id}>{H.wann.text}</H2>
+        <Fliesstext>
+          <p>Einmal im Jahr reicht. Der praktischste Termin ist der Tag, an dem du ohnehin deine Zakat ausrechnest.</p>
+          <p>Hast du in den letzten Jahren nie bereinigt, hol es nach, so gut es geht. Eine grobe Schätzung ist besser als gar nichts.</p>
+          <p>Nimm die Ausschüttungen aus den alten Jahressteuerbescheinigungen deines Brokers, rechne mit fünf Prozent und gib den Betrag weg. Danach fängst du sauber an.</p>
         </Fliesstext>
       </section>
 
