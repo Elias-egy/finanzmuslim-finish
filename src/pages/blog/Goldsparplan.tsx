@@ -52,6 +52,7 @@ const RECHTSHINWEIS =
   "Dieser Beitrag dient zu Bildungszwecken und ist keine Anlage- oder Steuerberatung. Gold-ETCs sind Wertpapiere und können im Wert fallen. Preise und Bedingungen kann der Anbieter ändern, maßgeblich sind seine Angaben.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+const STEUER_ABRUF = "06.12.2026";
 const BFH_QUELLE = "https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE202010206/";
 const INAIA_QUELLE = "https://www.inaia.finance/en/gold-dinar/";
 const INAIA_STAND = "16.09.2026";
@@ -195,9 +196,9 @@ const EINTRAEGE = SPAR_DEPOTS.map((b, i) => {
       <>
         <NameLink name={a.name} link={a.link} /> liegt im Edelmetalle-Vergleich auf Platz {b.platz} von {ANZAHL_DEPOTS}.
       </>,
-      ...(zins ? [zins] : []),
+      ...(zins ? [`Laut Anbieter: ${zins}`] : []),
     ] as ReactNode[],
-    passtZu: z?.kauf?.startsWith("0€") ? "Wer ohne Ordergebühr kaufen will." : b.platz === 1 ? "Wer dort kaufen will, wo der Edelmetalle-Vergleich vorn liegt." : `Wer schon bei ${a.name} ein Depot hat.`,
+    passtZu: z?.kauf?.startsWith("0€") ? "Wer ohne Ordergebühr kaufen will." : b.platz === 1 ? "Wer Gold-ETC und ETFs im selben Depot kaufen will." : `Wer schon bei ${a.name} ein Depot hat.`,
     punkte: [
       <>
         Sparplan auf den Royal-Mint-ETC laut {extern(sp.beleg.url, portalName(sp.beleg.url))}, Stand {sp.beleg.stand}
@@ -228,9 +229,11 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Wo kann ich als Muslim Gold kaufen, das halal ist?",
     antwort: [
-      `Im Depot über einen Gold-ETC mit Shariah-Zertifikat oder Prüfbericht: ${GOLD_MIT_ZERTIFIKAT} stehen in meiner Datenbank, von ${KOSTEN_VON} bis ${KOSTEN_BIS} Prozent im Jahr.`,
-      `Den Royal-Mint-ETC kaufst du bei ${NR_EINS.name} und ${NR_ZWEI.name}, den ersten beiden im Edelmetalle-Vergleich.`,
-      `Barren und Münzen kaufst du beim Händler, etwa bei ${nennen(wert(WEG_BARREN, "anbieter").replace(", dazu jeder Juwelier", "").split(", "))}.`,
+      "Ein Halal-Urteil gebe ich nicht ab. Für den Gold-ETC der Royal Mint liegt laut HANetf ein jährliches Shariah-Zertifikat von Amanie Advisors vor.",
+      `In meiner Datenbank stehen ${GOLD_MIT_ZERTIFIKAT} Gold-ETCs, zu denen der Anbieter ein Zertifikat oder einen Prüfbericht nennt.`,
+      <>
+        Zum Kauf von Barren und zum Vertrag: <TL to="/blog/halal-gold-kaufen">{TITEL_HALAL_GOLD}</TL>.
+      </>,
     ],
   },
   {
@@ -238,7 +241,7 @@ export const FRAGEN: Frage[] = [
     antwort: "Als Gold-ETC, ja. Die Produkte in meiner Liste sind Gold-ETCs, du besparst sie über dein Depot.",
   },
   {
-    frage: "Welches Depot liegt beim Gold vorn?",
+    frage: "Welches Depot liegt beim Goldsparplan vorn?",
     antwort: [
       `Im Edelmetalle-Vergleich liegt ${NR_EINS.name} auf Platz 1 von ${ANZAHL_DEPOTS} Depots.${NR_EINS_RM ? " Du kaufst dort den Royal-Mint-ETC." : ""}`,
       `Eine Order kostet dort ${euroZeichen(String(NR_EINS.werte.orderkosten))}.`,
@@ -353,7 +356,7 @@ const Goldsparplan = () => (
           Sparplan, vorn liegt {NR_EINS.name}.
         </p>
         <p>
-          Alle {ANZAHL_DEPOTS} Depots für Gold siehst du unter <TL to={EDELMETALLE}>{ANKER_VERGLEICH[EDELMETALLE]}</TL>.
+          Hier geht es um den Sparplan. Gold kaufen im Ganzen und alle {ANZAHL_DEPOTS} Depots für Gold: <TL to={EDELMETALLE}>{ANKER_VERGLEICH[EDELMETALLE]}</TL>.
         </p>
       </Fliesstext>
 
@@ -371,7 +374,7 @@ const Goldsparplan = () => (
               <strong>Die Depots:</strong> {SPAR_ANZAHL} von {ANZAHL_DEPOTS} führen den Sparplan laut Portalen, {NR_EINS.name} liegt im Edelmetalle-Vergleich auf Platz 1.
             </li>
             <li>
-              <strong>Steuer:</strong> Beim Royal-Mint-ETC ist der Gewinn nach einem Jahr steuerfrei, sonst meist Abgeltungsteuer.
+              <strong>Steuer:</strong> Für Papiere mit Anspruch auf Lieferung von Gold sieht der Bundesfinanzhof keinen steuerpflichtigen Kapitalertrag, ob das für deinen ETC gilt, klärt dein Steuerberater.
             </li>
             <li>
               <strong>Prüfung:</strong> Ein Urteil gebe ich nicht ab, ich nenne, was Anbieter und Prüfer selbst sagen.
@@ -427,7 +430,7 @@ const Goldsparplan = () => (
             merkmalTitel="Depot"
             kompakt
             beschriftung="Depots mit Sparplan auf den Gold-ETC der Royal Mint: Platz im Edelmetalle-Vergleich, Order, ETF-Sparplan und Ampel zu den Zinsen"
-            spalten={["Platz", "Order", "ETF-Sparplan", "Ohne Zinsen nutzbar"]}
+            spalten={["Platz", "Order", "ETF-Sparplan", "Ohne Zinsen nutzbar laut Anbieter"]}
             zeilen={SPAR_DEPOTS.map((b) => {
               const z = kaufZeile(b.anbieter.name);
               return {
@@ -500,7 +503,7 @@ const Goldsparplan = () => (
             Der Gold-ETC der Royal Mint hat laut HANetf jedes Jahr ein {extern(RM.zertifikatLink!, "Shariah-Zertifikat")} von Amanie Advisors.
           </p>
           <p>
-            Worauf es beim Vertrag und bei der Übergabe ankommt, steht in <TL to="/blog/halal-gold-kaufen">{TITEL_HALAL_GOLD}</TL>.
+            Zum Vertrag und zur Übergabe: <TL to="/blog/halal-gold-kaufen">{TITEL_HALAL_GOLD}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -508,12 +511,15 @@ const Goldsparplan = () => (
       <section>
         <H2 id={H.steuer.id}>{H.steuer.text}</H2>
         <Fliesstext>
-          <p>Beim Royal-Mint-ETC ist der Gewinn nach einem Jahr steuerfrei, wenn das Papier dir einen Anspruch auf Lieferung von Gold gibt und voll mit Gold gedeckt ist.</p>
           <p>
-            Das hat der {extern(BFH_QUELLE, "Bundesfinanzhof")} so entschieden (Urteil VIII R 7/17 vom 16.06.2020). Der Royal-Mint-ETC gibt diesen Anspruch.
+            Der {extern(BFH_QUELLE, "Bundesfinanzhof")} hat am 16.06.2020 entschieden (VIII R 7/17): Der Gewinn aus dem Verkauf börsengehandelter Papiere mit Anspruch auf Lieferung physischen Goldes ist nicht
+            als Kapitalertrag steuerpflichtig.
           </p>
-          <p>Bei den meisten anderen Gold-ETCs greift die Abgeltungsteuer. Das ist keine Steuerberatung.</p>
-          <p>Bei einem Sparplan beim Händler wird physisch zugeordnetes Metall steuerlich wie ein Barren behandelt.</p>
+          <p>Das Urteil habe ich am {STEUER_ABRUF} auf der Seite des Bundesfinanzhofs gelesen.</p>
+          <p>
+            Beim Royal-Mint-ETC können Privatanleger laut {extern(HANETF_QUELLE, "HANetf")} physische Barren und Münzen einlösen (Stand {STEUER_ABRUF}).
+          </p>
+          <p>Ob das Finanzamt deinen ETC genauso behandelt und wie lange du ihn halten musst, klärt dein Steuerberater. Das ist keine Steuerberatung.</p>
         </Fliesstext>
       </section>
 
@@ -527,7 +533,7 @@ const Goldsparplan = () => (
             Die Portale sind {nennen([...new Set(SPAR_DEPOTS.map((b) => portalName(sparEintrag(b.anbieter.haus)!.beleg.url)))])}, die Preise stammen aus dem Depot-Vergleich. Stand: {KAUFBAR.stand}.
           </p>
           <p>
-            Dort liegt {NR_EINS.name} vorn{NR_EINS_RM ? ", und du kaufst dort den Gold-ETC der Royal Mint" : ""}. Mehr zu den Einstiegen findest du in{" "}
+            Dort liegt {NR_EINS.name} vorn{NR_EINS_RM ? ", und du kaufst dort den Gold-ETC der Royal Mint" : ""}. Mehr zu den Einstiegen:{" "}
             <TL to="/blog/halal-investieren">{TITEL_HALAL_INVESTIEREN}</TL>.
           </p>
         </Fliesstext>

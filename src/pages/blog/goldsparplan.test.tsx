@@ -89,7 +89,7 @@ describe("/blog/goldsparplan", () => {
     expect(NR1.name).toBe("S Broker");
     const zweite = text(c).querySelectorAll("p")[1];
     expect(zweite.querySelector(`a[href="/vergleich/edelmetalle"]`)!.textContent).toBe(ANKER_VERGLEICH["/vergleich/edelmetalle"]);
-    expect(nb(zweite.textContent)).toContain(`Alle ${edelmetallAnzeige.length} Depots für Gold`);
+    expect(nb(zweite.textContent)).toContain(`Hier geht es um den Sparplan. Gold kaufen im Ganzen und alle ${edelmetallAnzeige.length} Depots für Gold: `);
   });
 
   it("drei Blöcke top3, match, eins in dieser Ordnung; Ziele, Knopftexte, zwischen den Blöcken eine H2, danach kein Aufruf, genau ein PartnerHinweis vor der FAQ", () => {
@@ -151,7 +151,7 @@ describe("/blog/goldsparplan", () => {
     expect(t).toContain(`zwischen ${fmt(Math.min(...kosten))} und ${fmt(Math.max(...kosten))} Prozent im Jahr`);
     expect(t).toContain(`In meiner Datenbank stehen ${GOLD.length} Gold-ETCs`);
     const tabelle = abschnitt(c, H.depots.id).querySelector("table")!;
-    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Depot", "Platz", "Order", "ETF-Sparplan", "Ohne Zinsen nutzbar"]);
+    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Depot", "Platz", "Order", "ETF-Sparplan", "Ohne Zinsen nutzbar laut Anbieter"]);
     const zeilen = [...tabelle.querySelectorAll("tbody tr")];
     expect(zeilen.length).toBe(5);
     // jedes Depot der Tabelle führt den Sparplan laut Kaufbar-Liste und steht in der Reihenfolge des Edelmetalle-Vergleichs
@@ -204,11 +204,29 @@ describe("/blog/goldsparplan", () => {
     expect(h).toContain("Den Aufschlag je Kauf nennt INAIA auf dieser Seite nicht.");
     expect(h).toContain("Frag vor dem Abschluss nach einer Abschlussgebühr.");
     const s = abschnitt(c, H.steuer.id);
-    expect(nb(s.textContent)).toContain("Urteil VIII R 7/17 vom 16.06.2020");
+    expect(nb(s.textContent)).toContain("(VIII R 7/17)");
+    expect(nb(s.textContent)).toContain("Das Urteil habe ich am 06.12.2026 auf der Seite des Bundesfinanzhofs gelesen.");
+    expect(s.querySelector('a[href^="https://hanetf.com/"]')).not.toBeNull();
+    expect(nb(s.textContent)).not.toMatch(/steuerfrei|Abgeltungsteuer|wie ein Barren/);
+    expect(nb(c.textContent)).not.toMatch(/nach einem Jahr steuerfrei/);
     expect(s.querySelector('a[href^="https://www.bundesfinanzhof.de/"]')).not.toBeNull();
     expect(nb(s.textContent)).toContain("Das ist keine Steuerberatung.");
     // Prozente stehen nur als Kosten des ETC (laufende Kosten), nie als Anteil am Vermögen
     expect(nb(text(c).textContent)).not.toMatch(/\d\s?(%|Prozent) (deines|des) (Vermögens|Portfolios)|höchstens \d+ Prozent/);
+  });
+
+  it("FAQ „Gold, das halal ist“: kein Halal-Urteil der Seite, keine Händler ohne Nachweis; Zinsaussagen je Depot tragen „laut Anbieter“", () => {
+    const c = zeige();
+    const faq = nb(c.querySelector('[data-vorlage="fragen-offen"]')!.textContent);
+    expect(faq).toContain("Ein Halal-Urteil gebe ich nicht ab. Für den Gold-ETC der Royal Mint liegt laut HANetf ein jährliches Shariah-Zertifikat von Amanie Advisors vor.");
+    expect(faq).not.toMatch(/philoro|Degussa|pro aurum|Ophirum/);
+    expect(nb(text(c).textContent)).not.toMatch(/philoro|Degussa|pro aurum|Ophirum/);
+    const passt = abschnitt(c, H.passt.id);
+    for (const p of passt.querySelectorAll("p")) {
+      const s = nb(p.textContent);
+      if (/Zinsen|verzinst/.test(s) && !/was der Anbieter zu den Zinsen/.test(s)) expect(s, s).toMatch(/^Laut Anbieter: /);
+    }
+    expect(passt.textContent).toContain("Wer Gold-ETC und ETFs im selben Depot kaufen will.");
   });
 
   it("Regeln: kein Wortverbot, kein Gedankenstrich, keine „beste“-Aussage außer in Linktexten, Absätze höchstens 240 Zeichen, Länge", () => {
@@ -267,8 +285,7 @@ describe("/blog/goldsparplan", () => {
     const c = zeige();
     const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;
     const antworten = [...faq.querySelectorAll("h3")].map((h) => nb(h.parentElement!.textContent));
-    expect(antworten[0]).toContain(`${GOLD.filter((a) => a.zertifikatLink).length} stehen in meiner Datenbank`);
-    expect(antworten[0]).toContain(`bei ${NR1.name} und ${GERANKT[1].anbieter.name}, den ersten beiden`);
+    expect(antworten[0]).toContain(`In meiner Datenbank stehen ${GOLD.filter((a) => a.zertifikatLink).length} Gold-ETCs, zu denen der Anbieter ein Zertifikat oder einen Prüfbericht nennt.`);
     expect(antworten[2]).toContain(`Platz 1 von ${edelmetallAnzeige.length} Depots`);
     expect(antworten[4]).toContain("laut HANetf Barren und Münzen ausliefern lassen");
     expect(DATEN_AUSSAGEN.royalMintAusliefern).toBe(true);

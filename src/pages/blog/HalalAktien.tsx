@@ -16,7 +16,6 @@ import {
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen, anzahl, sparplanStart } from "@/data/depotRatgeber";
-import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN } from "@/data/halalDepotSaetze";
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { POSITIONEN_STAND, etfListe } from "@/data/halalEtfListe";
 import { FREEBIE_PDFS } from "@/data/freebiePdfs";
@@ -45,7 +44,7 @@ const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" }
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
 const RECHTSHINWEIS =
-  "Dieser Beitrag dient zu Bildungszwecken und ist keine Anlageberatung. Die genannten Unternehmen und Aktien sind Beispiele, keine Empfehlung zum Kauf, Halten oder Verkauf. Aktien können im Wert fallen. Preise und Bedingungen kann der Anbieter ändern, maßgeblich sind seine Angaben.";
+  "Dieser Beitrag dient zu Bildungszwecken und ist keine Anlageberatung. Die genannten Unternehmen und Aktien sind Beispiele, keine Empfehlung zum Kauf, Halten oder Verkauf. Aktien können im Wert fallen. Preise und Bedingungen kann der Anbieter ändern, maßgeblich sind seine Angaben. Aussagen zu halal und haram sind Positionen von Sheikh Ibrahim Hourani und von den genannten Prüfern, keine Fatwa der Seite.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -75,6 +74,8 @@ const ORDER_NR_EINS = euroZeichen(String(NR_EINS.werte.orderkosten ?? ""));
 const ZINS_NR_EINS = zinsHinweis("depot", NR_EINS) ?? "";
 const NR_EINS_HALAL_ETF = anzahl(NR_EINS, "halalEtfsFonds");
 const START = sparplanStart();
+/** Quelle der Aussagen zu halal und haram (ilmCast, ~/hourani/positionen/aktien.md), jede Aussage trägt Folge und Zeit. */
+const HOURANI = "Sheikh Ibrahim Hourani";
 const nennen = (l: string[]) => (l.length <= 1 ? (l[0] ?? "") : `${l.slice(0, -1).join(", ")} und ${l[l.length - 1]}`);
 
 /** Aussagen, die fest im Text stehen und nur gelten, solange die Daten sie tragen (Test halalAktien.test.tsx). */
@@ -105,7 +106,7 @@ export const DATEN_AUSSAGEN = {
  */
 export const TITEL = "Halal Aktien in 2026: der komplette Guide mit Liste";
 export const TITLE_TAG = "Halal Aktien: der komplette Guide mit Liste";
-export const META = `Halal Aktien: ${AUSZUG_ANZAHL} Namen aus meiner Liste mit Prüfung laut Musaffa, wie du Aktien prüfst und das Depot ohne Zinsen, in dem du sie kaufst, ab Order ${ORDER_NR_EINS}.`;
+export const META = `Halal Aktien: ${AUSZUG_ANZAHL} Namen aus meiner Liste mit Prüfung laut Musaffa, wie du Aktien prüfst und das Depot, das laut Anbieter ohne Zinsen läuft, ab Order ${ORDER_NR_EINS}.`;
 
 export const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -121,7 +122,7 @@ export const H = {
 const INHALT: InhaltEintrag[] = Object.values(H).map((h) => ({ id: h.id, titel: h.text }));
 
 const SCHLUSS = {
-  titel: "Dein Depot für Halal Aktien, ohne Zinsen aufs Guthaben",
+  titel: "Dein Depot für Halal Aktien, laut Anbieter ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -137,7 +138,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       `Ja, meine Liste: ${LISTE_ANZAHL} bekannte Aktien, einzeln geprüft laut Musaffa, Stand ${PRUEFSTAND}.`,
       <>
-        Als Fonds stehen {FONDS_ANZAHL} Aktienfonds in der <TL to="/halal-anlagen">Halal Anlagen Datenbank</TL>, mit ISIN, Kosten und dem Nachweis, den wir dazu gefunden haben.
+        Als Fonds stehen {FONDS_ANZAHL} Aktienfonds auf einer eigenen Seite, mit ISIN, Kosten und dem Nachweis, den wir dazu gefunden haben: <TL to="/halal-anlagen">Halal Anlagen Datenbank</TL>.
       </>,
     ],
   },
@@ -155,7 +156,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Ja, Prüf-Apps zeigen dir für einzelne Firmen, ob sie eine Prüfung bestehen.",
       <>
-        Welche es gibt, steht im <TL to="/vergleich/screening-apps">{SCREENER_TITEL}</TL>.
+        Zu den Apps: <TL to="/vergleich/screening-apps">{SCREENER_TITEL}</TL>.
       </>,
     ],
   },
@@ -250,11 +251,11 @@ const HalalAktien = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Zahl und Name aus den Daten, unter 300 Zeichen; die Money Page (Depot-Vergleich) im zweiten Absatz. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Halal Aktien sind Aktien von Firmen, die ein Prüfer als halal einstuft. Meine Liste nennt {LISTE_ANZAHL} davon, geprüft von Musaffa, Stand {PRUEFSTAND}. Kaufen kannst du sie in einem Depot
-          ohne Zinsen, vorn liegt {NR_EINS.name}.
+          Halal Aktien sind Aktien von Firmen, die ein Prüfer als halal einstuft. Meine Liste nennt {LISTE_ANZAHL} davon, geprüft von Musaffa, Stand {PRUEFSTAND}. Kaufen kannst du sie in einem Depot,
+          das laut Anbieter ohne Zinsen läuft, vorn liegt {NR_EINS.name}.
         </p>
         <p>
-          Alle {depotAnzahl} Depots siehst du im <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+          Alle {depotAnzahl} Depots nebeneinander: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>
 
@@ -263,7 +264,7 @@ const HalalAktien = () => (
         <Fliesstext>
           <ul>
             <li>
-              <strong>Zwei Schritte je Firma:</strong> erst das Geschäft, dann wie die Firma mit Geld umgeht.
+              <strong>Zwei Schritte je Firma:</strong> nach {HOURANI} zählt erst das Geschäft, dann wie die Firma mit Geld umgeht.
             </li>
             <li>
               <strong>Meine Liste:</strong> {LISTE_ANZAHL} Aktien, einzeln geprüft laut Musaffa, Stand {PRUEFSTAND}. Hier siehst du {AUSZUG_ANZAHL} davon.
@@ -275,7 +276,7 @@ const HalalAktien = () => (
               <strong>Depot:</strong> {NR_EINS.name} liegt in unserem Vergleich vorn, die Order kostet {ORDER_NR_EINS}.
             </li>
             <li>
-              <strong>Was wegfällt:</strong> Hebel, CFDs und der Kredit des Brokers.
+              <strong>Was nach {HOURANI} wegfällt:</strong> Hebel, der Kredit des Brokers, Optionen, Futures und Swaps.
             </li>
           </ul>
         </Fliesstext>
@@ -287,9 +288,9 @@ const HalalAktien = () => (
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
-          <p>Eine Aktie ist ein Anteil an einer Firma. Ob sie halal ist, hängt an zwei Schritten.</p>
-          <p>{KAUF_GESCHAEFT}</p>
-          <p>{KAUF_FINANZEN}</p>
+          <p>Eine Aktie ist ein Anteil an einer Firma. Ob sie halal ist, hängt nach {HOURANI} an zwei Schritten (ilmCast, Folge 18, 00:59:08).</p>
+          <p>Der erste Schritt ist das Geschäft: Eine Aktie kaufst du nur von einer Firma, deren Geschäft erlaubt ist. Als Beispiele nennt {HOURANI} Banken, Versicherungen, Alkohol, Tabak und Waffen (Folge 18, 00:19:56).</p>
+          <p>Der zweite Schritt ist der Umgang mit Geld: etwa wie viele Schulden mit Zinsen die Firma hat. Passt beides, nennt {HOURANI} die Aktie halal (Folge 18, 01:23:57). Prüfer wie Musaffa prüfen nach den AAOIFI-Kriterien.</p>
           <p>
             Ob Aktien überhaupt erlaubt sind, beantwortet <TL to="/blog/sind-aktien-haram">{TITEL_SIND_AKTIEN_HARAM}</TL>.
           </p>
@@ -302,14 +303,17 @@ const HalalAktien = () => (
           <p>
             Meine Liste hat {LISTE_ANZAHL} bekannte Aktien, einzeln geprüft von Musaffa. Hier siehst du einen Auszug, die Ränge 1 bis {AUSZUG_ANZAHL}.
           </p>
+          <p>
+            Meine Liste führt einzelne Aktien. Die Fonds mit Nachweis stehen auf einer eigenen Seite: <TL to="/halal-anlagen">Halal Anlagen Datenbank</TL>.
+          </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel="Aktie"
             kompakt
             beschriftung={`Auszug aus meiner Liste der ${LISTE_ANZAHL} Halal Aktien: Rang, Aktie, Kürzel, bekannt für und Prüfung laut Musaffa`}
-            spalten={["Rang", "Kürzel", "Bekannt für", "Prüfung laut Musaffa"]}
-            zeilen={AUSZUG.map((a) => ({ schluessel: a.ticker, merkmal: a.name, werte: [String(a.rang), a.ticker, a.bekanntFuer, a.status] }))}
+            spalten={["Rang", "Kürzel", "Bekannt für", "Prüfung laut Musaffa, Stand"]}
+            zeilen={AUSZUG.map((a) => ({ schluessel: a.ticker, merkmal: a.name, werte: [String(a.rang), a.ticker, a.bekanntFuer, `${a.status}, ${PRUEFSTAND}`] }))}
             quelle={`Halal-Screening: Musaffa-Einzelprüfung, Stand ${PRUEFSTAND}, Methodik auf Basis der AAOIFI-Kriterien. Auszug aus ${LISTE_ANZAHL} Aktien, Ränge 1 bis ${AUSZUG_ANZAHL} meiner Liste.`}
           />
         </div>
@@ -330,9 +334,6 @@ const HalalAktien = () => (
         <Fliesstext>
           <p>Du prüfst zwei Dinge: erst das Geschäft der Firma, dann wie sie mit Geld umgeht.</p>
           <p>Selbst prüfen musst du nicht. Ein zertifizierter Halal ETF macht das für dich, bei einzelnen Aktien hilft eine App.</p>
-          <p>
-            Welche Apps es gibt, steht im <TL to="/vergleich/screening-apps">{SCREENER_TITEL}</TL>.
-          </p>
           <p>Der Status einer Aktie kann sich ändern, darum steht bei meiner Liste der Stand der Prüfung dabei.</p>
         </Fliesstext>
       </section>
@@ -341,7 +342,7 @@ const HalalAktien = () => (
         <H2 id={H.kaufen.id}>{H.kaufen.text}</H2>
         <Fliesstext>
           <p>
-            {depotOhneZinsen} der {depotAnzahl} Depots aus unserem Vergleich kannst du ohne Zinsen nutzen. Die ersten drei kosten so viel:
+            {depotOhneZinsen} der {depotAnzahl} Depots aus unserem Vergleich kannst du laut Anbieter ohne Zinsen nutzen. Die ersten drei kosten so viel:
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
@@ -364,11 +365,11 @@ const HalalAktien = () => (
         <Fliesstext>
           {DATEN_AUSSAGEN.nrEinsNullZins && (
             <p>
-              Bei {NR_EINS.name} gilt: {ZINS_NR_EINS}
+              Laut Anbieter gilt bei {NR_EINS.name}: {ZINS_NR_EINS}
             </p>
           )}
           <p>
-            Alle Depots nebeneinander siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+            Alle Depots nebeneinander: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -376,10 +377,11 @@ const HalalAktien = () => (
       <section>
         <H2 id={H.trading.id}>{H.trading.text}</H2>
         <Fliesstext>
-          <p>Wenn du mit Traden Aktien kaufen meinst: im selben Depot ohne Zinsen, nur ohne Hebel und ohne Kredit des Brokers.</p>
-          <p>Bei CFDs und Optionen besitzt du nichts. Beim Hebel leiht dir der Broker Geld gegen Zins. Darum fällt beides weg.</p>
-          <p>{KREDIT_MARGIN}</p>
-          <p>{DERIVATE}</p>
+          <p>Wenn du mit Traden Aktien kaufen meinst: im selben Depot, das laut Anbieter ohne Zinsen läuft, nur ohne Hebel und ohne Kredit des Brokers.</p>
+          <p>Bei CFDs und Optionen besitzt du nichts. Beim Hebel leiht dir der Broker Geld gegen Zins.</p>
+          <p>Den Hebel nennt {HOURANI} haram, nach ihm einstimmig unter den Gelehrten (ilmCast, Folge 17, 00:16:02).</p>
+          <p>Manche Broker leihen dir Geld auf dein Depot, als Wertpapierkredit oder Margin. Das ist ein Darlehen mit Zinsen, nach {HOURANI} haram (Folge 18, 01:18:56).</p>
+          <p>Optionen, Futures und Swaps sind nach {HOURANI} haram, nach seiner Aussage einstimmig (Folge 18, 01:15:04). Das gilt auch, wenn dein Broker sie anbietet.</p>
         </Fliesstext>
       </section>
 
@@ -409,13 +411,10 @@ const HalalAktien = () => (
         </div>
         <Fliesstext>
           <p>
-            Welche Halal ETFs es gibt, steht in <TL to="/blog/halal-etf">{TITEL_HALAL_ETF}</TL>.
+            Zu den Halal ETFs: <TL to="/blog/halal-etf">{TITEL_HALAL_ETF}</TL>.
           </p>
           <p>
-            Wie du insgesamt startest, steht in <TL to="/blog/halal-investieren">{TITEL_HALAL_INVESTIEREN}</TL>.
-          </p>
-          <p>
-            Die Fonds mit Nachweis findest du in der <TL to="/halal-anlagen">Halal Anlagen Datenbank</TL>.
+            Zum Einstieg insgesamt: <TL to="/blog/halal-investieren">{TITEL_HALAL_INVESTIEREN}</TL>.
           </p>
         </Fliesstext>
       </section>

@@ -7,7 +7,6 @@ import HalalAktien, { AKTUALISIERT, AUSZUG, AUSZUG_ANZAHL, DATEN_AUSSAGEN, FRAGE
 import { topDrei } from "@/components/blog/bausteine2";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
-import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN } from "@/data/halalDepotSaetze";
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { etfListe } from "@/data/halalEtfListe";
 import { findPartnerLink } from "@/data/partnerLinks";
@@ -124,13 +123,13 @@ describe("/blog/halal-aktien", () => {
     expect(AUSZUG.length).toBe(AUSZUG_ANZAHL);
     expect(LISTE_ANZAHL).toBe(100);
     const tabelle = abschnitt(c, H.liste.id).querySelector("table")!;
-    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Aktie", "Rang", "Kürzel", "Bekannt für", "Prüfung laut Musaffa"]);
+    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Aktie", "Rang", "Kürzel", "Bekannt für", "Prüfung laut Musaffa, Stand"]);
     const zeilen = [...tabelle.querySelectorAll("tbody tr")];
     expect(zeilen.length).toBe(AUSZUG_ANZAHL);
     zeilen.forEach((r, i) => {
       const a = aktien[i];
       expect(nb(r.querySelector("th")!.textContent)).toBe(a.name);
-      expect([...r.querySelectorAll("td")].map((td) => nb(td.textContent))).toEqual([String(a.rang), a.ticker, a.bekanntFuer, "Halal"]);
+      expect([...r.querySelectorAll("td")].map((td) => nb(td.textContent))).toEqual([String(a.rang), a.ticker, a.bekanntFuer, `Halal, ${PRUEFSTAND}`]);
       expect(a.status).toBe("Halal");
       expect(a.quelle).toBe("M");
     });
@@ -152,28 +151,63 @@ describe("/blog/halal-aktien", () => {
     expect(FREEBIE_SEITE).toBe("/vorlagen/top-100-halal-aktien/voll-8mq4");
   });
 
-  it("Religiöse Sätze nur wortgleich aus den Daten und den geprüften Seiten, kein eigenes Urteil, keine Gelehrten, keine Grenzwerte", () => {
+  it("Religiöse Sätze: jedes halal und haram trägt seine Zuschreibung (Hourani mit Folge und Zeit oder der Prüfer Musaffa), die Seite urteilt nicht selbst, keine Grenzwerte", () => {
     const c = zeige();
     const t = nb(text(c).textContent);
-    for (const s of [KAUF_GESCHAEFT, KAUF_FINANZEN, KREDIT_MARGIN, DERIVATE]) expect(t, s).toContain(nb(s));
     expect(t).toContain("Selbst prüfen musst du nicht. Ein zertifizierter Halal ETF macht das für dich, bei einzelnen Aktien hilft eine App.");
-    expect(t).toContain("Bei CFDs und Optionen besitzt du nichts. Beim Hebel leiht dir der Broker Geld gegen Zins. Darum fällt beides weg.");
-    expect(t).not.toMatch(/Gelehrt|Fatwa|Hourani|Sheikh|IIFA|Schuldenquote|\d+\s?%\s?Schulden|Prozent der Einnahmen|Toleranz/i);
-    // Ein Halal-Urteil über einzelne Firmen gibt die Seite nur als Aussage des Prüfers (Musaffa) wieder
+    expect(t).toContain("Bei CFDs und Optionen besitzt du nichts. Beim Hebel leiht dir der Broker Geld gegen Zins.");
+    expect(t).not.toMatch(/Fatwa der Seite.*Fatwa der Seite|IIFA|Schuldenquote|\d+\s?%\s?Schulden|Prozent der Einnahmen|Toleranz/i);
+    expect(t).not.toMatch(/Erst wenn beides passt, ist die Aktie halal|damit haram|Darum fällt beides weg|Kauf sie nicht/);
+    // Jeder Absatz mit „haram“ oder „halal nennt“ nennt Hourani und Folge mit Zeit; Absätze mit „ist halal/haram“ nennen Prüfer oder Hourani
     for (const p of text(c).querySelectorAll("p, li")) {
-      if (p.closest("table")) continue;
-      const s = nb(p.textContent);
-      if (/\b(ist|sind) (eine )?(halal|haram)\b/i.test(s) && !/Aktie ist halal|Halal Aktien sind Aktien von Firmen, die ein Prüfer/.test(s) && !/Ob sie halal ist/.test(s)) {
-        expect(s, s).toMatch(/Prüfer|Musaffa|Erst wenn beides passt|damit haram|sind haram|Optionen, Futures und Swaps/);
+      if (p.closest("table, figure")) continue;
+      const kopie = p.cloneNode(true) as Element;
+      kopie.querySelectorAll("a").forEach((x) => x.remove());
+      const s = nb(kopie.textContent);
+      if (/\bharam\b|nennt er die Aktie halal/i.test(s)) {
+        expect(s, s).toMatch(/Sheikh Ibrahim Hourani/);
+        expect(s, s).toMatch(/Folge \d+, \d\d:\d\d:\d\d/);
+      }
+      if (/\b(ist|sind) (eine )?(halal|haram)\b/i.test(s) && !/Aktie ist halal\?|Ob sie halal ist|Halal Aktien sind Aktien von Firmen, die ein Prüfer/.test(s)) {
+        expect(s, s).toMatch(/Sheikh Ibrahim Hourani|Prüfer|Musaffa/);
       }
     }
+    expect(c.textContent).toContain("Aussagen zu halal und haram sind Positionen von Sheikh Ibrahim Hourani und von den genannten Prüfern, keine Fatwa der Seite.");
     expect(abschnitt(c, H.was.id).querySelector(`a[href="/blog/sind-aktien-haram"]`)!.textContent).toBe(TITEL_SIND_AKTIEN_HARAM);
+    // keine eigene H2 zu „sind aktien haram“
+    expect([...c.querySelectorAll("h2")].some((h) => /haram/i.test(h.textContent ?? ""))).toBe(false);
+  });
+
+  it("Abgrenzung: /halal-anlagen als Datenbank der Fonds in der Liste, kein Satz „im Die …“ vor einem Linktext, Prüf-Apps nur einmal verlinkt", () => {
+    const c = zeige();
+    const t = nb(text(c).textContent);
+    expect(abschnitt(c, H.liste.id).textContent).toContain("Meine Liste führt einzelne Aktien. Die Fonds mit Nachweis stehen auf einer eigenen Seite: Halal Anlagen Datenbank.");
+    expect(abschnitt(c, H.liste.id).querySelector('a[href="/halal-anlagen"]')).not.toBeNull();
+    expect(t).not.toMatch(/\b(im|in der|in dem|beim|vom|zum|zur) (Die|Der|Das|Halal|Halal-|Alle) [A-ZÄÖÜ]/);
+    expect(t).not.toMatch(/\b(im|in der) (Die besten|Halal Aktien Check|Halal ETF)/);
+    expect(text(c).querySelectorAll('a[href="/vergleich/screening-apps"]').length).toBe(1);
+  });
+
+  it("Zinsaussagen zu Anbietern tragen „laut Anbieter“: Antwort zuerst, Kaufen, Traden, Schluss, Karte rechts, Meta", () => {
+    const c = zeige();
+    expect(META).toMatch(/laut Anbieter ohne Zinsen/);
+    expect(nb(text(c).querySelector("p")!.textContent)).toMatch(/laut Anbieter ohne Zinsen/);
+    for (const p of c.querySelectorAll("p, h2, h3, a, button, li")) {
+      if (p.closest("nav, header, [data-vorlage='inhalt'], table")) continue;
+      if (p.querySelector("p, li, a")) continue;
+      const s = nb(p.textContent);
+      if (/ohne Zinsen|0 % Zinsen|Zinsen aufs Guthaben/.test(s) && !/Zinsen und dem|Zinsen, in/.test(s)) {
+        if (/^Antwort/.test(s)) continue;
+        expect(s, s).toMatch(/laut Anbieter|Laut Anbieter/);
+      }
+    }
+    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toMatch(/laut Anbieter ohne Zinsen/);
   });
 
   it("Zahlen aus den Daten: Zählung der Depots ohne Zinsen, Order und Halal-ETF-Zahl der drei vorderen Depots, Aktienfonds und Kosten, Positionen des ETFs, Sparplan ab", () => {
     const c = zeige();
     const t = nb(c.textContent);
-    expect(t).toContain(`${depotOhneZinsen} der ${depotAnzahl} Depots aus unserem Vergleich kannst du ohne Zinsen nutzen.`);
+    expect(t).toContain(`${depotOhneZinsen} der ${depotAnzahl} Depots aus unserem Vergleich kannst du laut Anbieter ohne Zinsen nutzen.`);
     const tabelle = abschnitt(c, H.kaufen.id).querySelector("table")!;
     expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Depot", "Platz", "Order", "Halal ETFs und Fonds"]);
     const zeilen = [...tabelle.querySelectorAll("tbody tr")];
@@ -188,7 +222,7 @@ describe("/blog/halal-aktien", () => {
     expect(t).toContain(`${etfListe[0].name} laut justETF ${etfListe[0].positionen}`);
     const etfTabelle = abschnitt(c, H.etf.id).querySelector("table")!;
     expect(nb(etfTabelle.textContent)).toContain(`beim ${etfListe[0].name} ${etfListe[0].positionen}`);
-    expect(nb(abschnitt(c, H.kaufen.id).textContent)).toContain(`Bei ${NR1.name} gilt: Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen.`);
+    expect(nb(abschnitt(c, H.kaufen.id).textContent)).toContain(`Laut Anbieter gilt bei ${NR1.name}: Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen.`);
   });
 
   it("Regeln: Wortverbote, kein Gedankenstrich, kein „beste“ außer in Linktexten, Absätze höchstens 240 Zeichen, keine neuen Stichwörter, Länge", () => {
