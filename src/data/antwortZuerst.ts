@@ -202,7 +202,9 @@ export const VORN_MAX_ZEICHEN = 200;
 export const VORN_MAX_ZEICHEN_FLATEX = 280;
 
 /** „Vorn liegt Name: …“; ohne Teilaussage nur „Vorn liegt Name.“ */
-const vornSatz = (name: string, rest: string | null) => `Vorn liegt ${name}${rest ? `: ${rest}.` : "."}`;
+/** Banken tragen im Satz den Artikel („die Norisbank“), Marken wie S Broker, N26 oder Accountable nicht (Prüfung P1, Fund 16). */
+const mitArtikel = (name: string) => (/(bank|Bank|Sparkasse)\b/.test(name) || /^(DKB|ING)\b/.test(name) ? `die ${name}` : name);
+const vornSatz = (name: string, rest: string | null) => `Vorn liegt ${mitArtikel(name)}${rest ? `: ${rest}.` : "."}`;
 
 /** Nach dem Doppelpunkt beginnt ein ganzer Satz groß („Dort kaufst du …“), ein Satzteil klein („laut Anbieter …“). */
 const grossAnfang = (t: string | null) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : null);
