@@ -490,7 +490,7 @@ const ZinsenImIslam = () => (
             {depotAnzahl} Depots laut Anbieter ohne Zinsen, vorn liegt {NR_EINS.name} auf Platz {nr1.platz}.
           </p>
           <p>
-            Wie du dein Depot aufbaust, steht unter <TL to="/blog/halal-investieren">Halal investieren</TL>, die Fonds unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>. Was
+            Wie du dein Depot aufbaust, steht unter <TL to="/blog/halal-investieren">Halal investieren</TL>, die Fonds unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>. Was
             Unsicherheit in einem Vertrag bedeutet, steht in <TL to="/blog/gharar">Gharar</TL>.
           </p>
         </Fliesstext>

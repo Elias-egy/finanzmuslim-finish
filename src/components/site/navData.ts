@@ -27,9 +27,11 @@ export const navGroups: NavGroup[] = [
           { label: "Beste Halal ETFs", to: "/blog/halal-etf" },
           { label: "Trade Republic halal", to: "/blog/trade-republic-halal" },
           // SEO106 B7: „Scalable Capital vs Trade Republic“ zurückgestellt (src/data/zurueckgestellt.ts).
+          { label: "Halal Aktien", to: "/blog/halal-aktien" },
           { label: "Sind Aktien haram?", to: "/blog/sind-aktien-haram" },
           { label: "Sukuk", to: "/blog/sukuk" },
           { label: "Ist Gold haram? Halal Gold kaufen", to: "/blog/halal-gold-kaufen" },
+          { label: "Goldsparplan", to: "/blog/goldsparplan" },
           { label: "Ist Krypto haram? Ist Bitcoin halal?", to: "/blog/ist-bitcoin-halal" },
         ],
       },
@@ -51,6 +53,8 @@ export const navGroups: NavGroup[] = [
         title: "Pflichten",
         items: [
           { label: "Zakat Rechner", to: "/zakat-rechner" },
+          { label: "Zakat", to: "/blog/zakat" },
+          { label: "Spenden im Islam", to: "/blog/spenden-im-islam" },
           { label: "Nisab", to: "/blog/nisab" },
           { label: "Zakat auf Aktien, ETFs und Krypto berechnen", to: "/blog/zakat-auf-aktien-etf-krypto" },
           { label: "Dividenden reinigen", to: "/blog/ertraege-reinigen" },

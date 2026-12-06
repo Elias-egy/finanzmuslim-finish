@@ -10,6 +10,10 @@ import SBrokerVsTradeRepublic from "./SBrokerVsTradeRepublic";
 import ScalableVsTradeRepublic from "./ScalableVsTradeRepublic";
 import TradeRepublicHalal from "./TradeRepublicHalal";
 import IslamischeBankDeutschland from "./IslamischeBankDeutschland";
+import NorisbankErfahrungen from "./NorisbankErfahrungen";
+import TradersPlaceErfahrungen from "./TradersPlaceErfahrungen";
+import Goldsparplan from "./Goldsparplan";
+import HalalAktien from "./HalalAktien";
 
 /**
  * Abwechslung der Aufrufe (Elias SEO103-04: „wenn wir den Call to Action immer gleich aussehen lassen, dann wird sich die Person vollgespammt fühlen“; ENDSYSTEM R1.49):
@@ -25,6 +29,11 @@ const SEITEN: [string, string, ComponentType][] = [
   // SEO106 B4a: Bank-Seite und KT-Bank-Seite statt Bestes Bankkonto und der vier Alternativen-Seiten (nie live, weggefallen).
   ["/blog/islamische-bank-deutschland", "Islamische Bank Deutschland", IslamischeBankDeutschland],
   ["/blog/kt-bank-erfahrungen", "KT Bank Erfahrungen", KtBankHalal],
+  // SEO107 E3: vier neue Beiträge der Nacht mit den drei Blöcken (Zakat und Spenden haben keinen Depot-Aufruf).
+  ["/blog/norisbank-erfahrungen", "Norisbank Erfahrungen", NorisbankErfahrungen],
+  ["/blog/traders-place-erfahrungen", "Traders Place Erfahrungen", TradersPlaceErfahrungen],
+  ["/blog/goldsparplan", "Goldsparplan", Goldsparplan],
+  ["/blog/halal-aktien", "Halal Aktien", HalalAktien],
 ];
 
 describe("Farbfolge der Aufrufe in den elf Beiträgen", () => {

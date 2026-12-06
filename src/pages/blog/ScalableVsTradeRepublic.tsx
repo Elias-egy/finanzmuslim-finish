@@ -36,6 +36,7 @@ import { zinsHinweis } from "@/data/zinsHinweise";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, depotOhneZinsen, depotReihe, depotSiegerId, tradeRepublic } from "@/data/depotRatgeber";
 import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * Muster 1 „Versus mit drei“, eins zu eins nach zite.com/blog/lovable-vs-base44 (SEO100, 02.12.2026). Umbau nach der Prüfliste
@@ -375,7 +376,7 @@ const FRAGEN: Frage[] = [
     antwort: [
       <>
         Bei Trade Republic kaufst du {trE.x} der {trE.y} Halal ETFs und Fonds aus unserem Vergleich, dazu den iShares USD Sukuk. Was die Fonds kosten,
-        steht unter <Base44Link href="/blog/halal-etf">Beste Halal ETFs 2026</Base44Link>.
+        steht unter <Base44Link href="/blog/halal-etf">{beitragName("/blog/halal-etf")}</Base44Link>.
       </>,
       <>
         Die {trE.x} heißen iShares MSCI World Islamic, iShares MSCI Emerging Markets Islamic, iShares MSCI USA Islamic, Invesco Dow Jones Islamic Global
@@ -752,7 +753,7 @@ const ScalableVsTradeRepublic = () => (
           </ul>
           <p>
             <strong>Vorn: S Broker.</strong> Zwischen den zwei Apps gewinnt Scalable Capital mit {scE.x - trE.x} Halal ETFs und Fonds mehr. Was die Fonds kosten,
-            steht unter <Base44Link href="/blog/halal-etf">Beste Halal ETFs 2026</Base44Link>.
+            steht unter <Base44Link href="/blog/halal-etf">{beitragName("/blog/halal-etf")}</Base44Link>.
           </p>
         </Fliesstext>
 

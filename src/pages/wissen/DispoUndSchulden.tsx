@@ -17,7 +17,7 @@ import {
 import { giroOhneDispo } from "@/data/giroRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
-import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, daten, giroAnzahl, w } from "@/pages/blog/bankDaten";
+import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, daten, giroAnzahl, platzVon, w } from "@/pages/blog/bankDaten";
 import { beitragName } from "@/data/wissenBeitraege";
 
 /**
@@ -26,7 +26,8 @@ import { beitragName } from "@/data/wissenBeitraege";
  * Nebenwort „dispo sperren“ (20) im Text, Antwort zuerst, drei Aufrufe zum Girokonto-Vergleich (Top 3, Selbsttest, Platz 1), Karte rechts, Schluss.
  * Gleiche Datei, gleicher Export, gleiche Adresse. Zahlen kommen aus dem Girokonto-Vergleich (giroRatgeber, bankDaten), nie von Hand.
  * Religiöse Aussagen sind die des alten Beitrags in der Sache gleich, jede mit ihrer Quelle (Sheikh Ibrahim Hourani, ilmCast Ep. 10 und 13,
- * docs/blog/pruefer-seo106/dispo-und-schulden.txt.belege.md); neu ist keine. Notiz: Vault data/seo/nacht-2026-12-06/bau-w4.md.
+ * docs/blog/pruefer-seo106/dispo-und-schulden.txt.belege.md); neu ist keine. Nach P2b (06.12.2026) ist der alte Beitrag (git c9296714) das Maß: „verpflichtet“ steht wieder
+ * nur dort, wo es alt stand (Weg 1 Schritt 1, FAQ), nicht als H2. Notiz: Vault data/seo/nacht-2026-12-06/bau-w4.md.
  */
 
 const PFAD = "/blog/dispo-und-schulden";
@@ -39,7 +40,7 @@ const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 const SCHLUSS = {
-  titel: "Ein Konto, auf dem du nicht ins Minus kommst",
+  titel: "Ein Konto, laut Anbieter ohne Dispo ab Start",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -70,7 +71,6 @@ const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   null: { id: "dispo-auf-null", text: "Warum reicht es nicht, den Dispo auf null zu bringen?" },
   kuendigen: { id: "dispo-kuendigen", text: "Wie kann ich meinen Dispo kündigen oder sperren?" },
-  gold: { id: "gold-verkaufen", text: "Muss ich mein Gold verkaufen, um den Dispo zu tilgen?" },
   berater: { id: "bankberater", text: "Was sagt der Bankberater, wenn ich kündigen will?" },
   schritte: { id: "in-schritten-heraus", text: "Wie komme ich in Schritten aus dem Minus?" },
   verboten: { id: "schulden-verboten", text: "Sind Schulden im Islam verboten?" },
@@ -83,7 +83,6 @@ const INHALT: InhaltEintrag[] = [
   { id: H.kurz.id, titel: H.kurz.text },
   { id: H.null.id, titel: H.null.text },
   { id: H.kuendigen.id, titel: H.kuendigen.text },
-  { id: H.gold.id, titel: H.gold.text },
   { id: H.berater.id, titel: H.berater.text },
   { id: H.schritte.id, titel: H.schritte.text },
   { id: H.verboten.id, titel: H.verboten.text },
@@ -100,8 +99,15 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ist ein Dispokredit haram?",
     antwort: [
-      "Sheikh Ibrahim Hourani nennt den Dispo eine Riba-Falle und die Schulden daraus Zinsschulden. Auf jeden Tag im Minus fallen Zinsen an.",
-      "Wer den Dispo nur nicht nutzt, hat ihn weiter eingeräumt. Hourani rät deshalb, ihn bei der Bank zu kündigen.",
+      "Ihn zu nutzen schon, weil auf jeden Tag im Minus Zinsen anfallen. Damit entsteht nicht einmal eine Zinsschuld, sondern mit jedem erneuten Ins-Minus-Gehen eine neue.",
+      "Der eingeräumte Rahmen allein kostet nichts, ist aber die offene Tür dorthin, weshalb Gelehrte empfehlen, ihn zu kündigen.",
+    ],
+  },
+  {
+    frage: "Muss ich mein Gold verkaufen, um den Dispo zu tilgen?",
+    antwort: [
+      "Nach verbreiteter Auffassung ja. Wer Vermögen hat, sei es Schmuck, altes Mahr-Gold oder eine Rücklage, ist verpflichtet, es einzusetzen, um aus der Zinsschuld herauszukommen.",
+      "Das Argument, es sei eine Sparanlage, zählt dabei nicht, denn eine Rücklage neben einer laufenden Zinsschuld schiebt das Problem nur auf.",
     ],
   },
   {
@@ -134,14 +140,14 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Befreit eine Privatinsolvenz von der Schuld?",
     antwort: [
-      "Nach deutschem Recht endet die Forderung mit der Restschuldbefreiung. Nach Hourani befreit das im Diesseits, nicht im Jenseits.",
-      "Der Grund: Eine Schuld ist das Recht eines Menschen und erlischt nur durch Zahlung oder durch Erlass des Gläubigers.",
+      "Nach deutschem Recht endet die Forderung mit der Restschuldbefreiung. Nach Auffassung der Gelehrten befreit das im Diesseits, nicht im Jenseits.",
+      "Der Grund: Eine Schuld ist das Recht eines Menschen und erlischt nur durch Zahlung oder durch Erlass des Gläubigers. Wer später wieder kann, sollte deshalb nachzahlen.",
     ],
   },
   {
     frage: "Was passiert mit meinen Schulden, wenn ich sterbe?",
     antwort: [
-      "Aus dem Nachlass werden zuerst die Bestattungskosten gedeckt, danach die Schulden, dann ein Testament bis zu einem Drittel. Der Rest geht an die Erben.",
+      "Aus dem Nachlass werden zuerst die Bestattungskosten gedeckt, danach die Schulden beglichen, und erst der Rest wird vererbt.",
       <>
         Darum gehört eine Liste deiner Schulden zu den Unterlagen, die deine Familie findet. Mehr dazu unter <TL to="/blog/erbe">Erbe nach islamischem Recht</TL>.
       </>,
@@ -172,7 +178,7 @@ const graph = () => ({
       inLanguage: "de-DE",
     },
     faqSchema(FRAGEN, URL_VOLL),
-    brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
+    brotkrumenSchema({ rubrik: "Bankkonto", rubrikZiel: GIRO, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
     {
       "@type": "Person",
       "@id": `${SITE}/ueber-mich#elias`,
@@ -279,7 +285,7 @@ const DispoUndSchulden = () => (
           </p>
           <p>Wer dauerhaft im Dispo lebt, macht damit nicht eine Zinsschuld, sondern jeden Tag eine neue. Was am Zins genau das Problem ist, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL></p>
           <p>
-            Hourani nennt den Weg heraus: vom Kontokorrentkonto auf ein Girokonto wechseln. Auf einem Girokonto kannst du nicht ins Minus gehen.
+            Hourani nennt den Weg heraus: vom Kontokorrentkonto auf ein Girokonto wechseln. Ohne eingeräumten Dispo kommst du kaum ins Minus.
           </p>
         </Fliesstext>
       </section>
@@ -310,7 +316,8 @@ const DispoUndSchulden = () => (
           <p>Weg 1 ist die bessere Version, sagt Hourani: Du löst den Dispo in einem Schritt ab. So gehst du vor:</p>
           <ol>
             <li>
-              <strong>Eigenes Vermögen einsetzen.</strong> Rücklagen, Goldschmuck, altes Mahr-Gold: alles, was da ist.
+              <strong>Eigenes Vermögen einsetzen.</strong> Rücklagen, Goldschmuck, altes Mahr-Gold, ein Sparbuch: alles, was da ist. Gelehrte sagen deutlich: Wer Vermögen hat und im Dispo
+              bleibt, ist verpflichtet, es einzusetzen.
             </li>
             <li>
               <strong>Ein zinsloses Darlehen aufnehmen.</strong> Reicht dein Vermögen nicht, frag Bekannte. Die Rückzahlung vereinbarst du mit ihnen, in Schritten oder in einem Jahr am
@@ -323,7 +330,8 @@ const DispoUndSchulden = () => (
               <strong>Den Dispo kündigen.</strong> Ruf bei der Bank an und sag: Ich möchte den Dispo kündigen und vom Kontokorrentkonto auf ein Girokonto wechseln.
             </li>
           </ol>
-          <p>Hourani begründet das so: Du gibst dir selbst nicht mehr die Möglichkeit, wieder ins Minus zu gehen.</p>
+          <p>„Das ist meine Rücklage“ zählt hier nicht, denn eine Rücklage neben einer Zinsschuld ist keine Rücklage, sondern ein Aufschub.</p>
+          <p>Hourani begründet das Kündigen so: Du gibst dir selbst nicht mehr die Möglichkeit, wieder ins Minus zu gehen.</p>
         </Fliesstext>
       </section>
 
@@ -331,19 +339,10 @@ const DispoUndSchulden = () => (
       <Base44Aufruf form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
 
       <section>
-        <H2 id={H.gold.id}>{H.gold.text}</H2>
-        <Fliesstext>
-          <p>Nach Hourani ja: Wer Gold oder Rücklagen hat, ist verpflichtet, sie zu verkaufen und den Dispo damit zu tilgen.</p>
-          <p>Das gilt für jedes Vermögen, auch für altes Mahr-Gold. Der Einwand, es sei eine Sparanlage, zählt nicht.</p>
-          <p>Danach bist du, so Hourani, nicht mehr im Haram. Mit Vermögen den zweiten Weg zu gehen ist keine Lösung, denn du könntest die Zinsschuld verhindern.</p>
-        </Fliesstext>
-      </section>
-
-      <section>
         <H2 id={H.berater.id}>{H.berater.text}</H2>
         <Fliesstext>
           <p>Er wird dir abraten, denn die Bank lebt von diesen Zinsen. Vielleicht hörst du, der Dispo sei gut für alle Fälle.</p>
-          <p>Hourani rät, trotzdem sehr strikt zu bleiben und das Minus auszugleichen. Es ist dein Konto.</p>
+          <p>Bleib beim Kündigen. Hourani rät, hier sehr strikt zu sein (ilmCast Ep. 13). Es ist dein Konto.</p>
         </Fliesstext>
       </section>
 
@@ -358,7 +357,7 @@ const DispoUndSchulden = () => (
             </li>
             <li>
               <strong>Das Minus in festen Schritten abbauen.</strong> Hourani nennt 200 bis 300 € im Monat für eine Familie mit Kindern und 400 bis 500 € für Alleinstehende oder Paare
-              ohne Kinder. Das ist eine Einschätzung, keine Vorgabe. Deine Zahl ergibt sich aus deinem Haushalt.
+              ohne Kinder. Das ist eine Einschätzung, keine Vorgabe.
             </li>
             <li>
               <strong>Das Limit senken lassen.</strong> Bist du dauerhaft unter einer Schwelle, bitte die Bank, dein Limit zu senken. Lüg dabei nicht, denn Lügen ist haram, sagt
@@ -381,29 +380,36 @@ const DispoUndSchulden = () => (
       <section>
         <H2 id={H.verboten.id}>{H.verboten.text}</H2>
         <Fliesstext>
-          <p>Nein. Hourani sagt: Man kann nicht sagen, dass Schulden haram sind. Man kann aber auch nicht sagen, sie seien erlaubt und du machst einfach, wie du willst.</p>
-          <p>Es sollte einen Grund geben. Verboten ist der Zins, nicht die Schuld.</p>
+          <p>Nein. Schulden zu machen ist nicht verboten, aber auch nicht frei. Verboten ist der Zins, nicht die Schuld.</p>
+          <p>
+            Gelehrte sagen, dass das Urteil von Person zu Person abweicht und je nach Lage jedes der fünf Urteile annehmen kann. Es kann verpflichtend sein, sich Geld zu leihen, etwa um eine
+            Familie zu ernähren. Es kann erlaubt sein. Und es kann verpönt sein.
+          </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
-            merkmalTitel="Urteil"
-            beschriftung="Welche der fünf Urteile Schulden annehmen können, nach Sheikh Ibrahim Hourani"
-            spalten={["Gilt für Schulden?"]}
+            merkmalTitel="Lage"
+            beschriftung="Wie Schulden je nach Lage meist eingeordnet werden"
+            spalten={["Wie es meist eingeordnet wird"]}
             zeilen={[
-              { schluessel: "pflicht", merkmal: "Pflicht", werte: ["Kann es je nach Lage sein"] },
-              { schluessel: "erwuenscht", merkmal: "Erwünscht", werte: ["Kann es je nach Lage sein"] },
-              { schluessel: "erlaubt", merkmal: "Erlaubt", werte: ["Kann es je nach Lage sein"] },
-              { schluessel: "verpoent", merkmal: "Verpönt (Makruh)", werte: ["Als Grundhaltung ja, weil Schulden gefährlich sind"] },
-              { schluessel: "haram", merkmal: "Haram", werte: ["Die Schuld selbst nicht"] },
+              { schluessel: "grundbedarf", merkmal: "Grundbedarf, der anders nicht gedeckt werden kann", werte: ["Kann sogar Pflicht sein"] },
+              { schluessel: "grund", merkmal: "Ein sachlicher Grund, mit klarer Rückzahlung", werte: ["Erlaubt"] },
+              { schluessel: "gewohnheit", merkmal: "Ohne besonderen Grund, aus Gewohnheit", werte: ["Verpönt (Makruh)"] },
+              { schluessel: "vorspielen", merkmal: "Für einen Lebensstandard, den man sich vorspielt", werte: ["Verpönt, und der häufigste Fall"] },
+              { schluessel: "zins", merkmal: "Mit Zins, egal wofür", werte: ["Das eigentliche Verbot"] },
             ]}
           />
         </div>
         <Fliesstext>
-          <p>Hourani nennt Schulden generell verpönt: nicht verboten, aber man soll sich dem Thema sehr stark enthalten.</p>
-          <p>Er fragt, ob sich eine Schuld lohnt, nur um einen Lebensstandard vorzuspielen, den du gar nicht hast.</p>
+          <p>Als Grundhaltung sagen Gelehrte: verpönt, weil Schulden gefährlich sind. Verboten sind sie nicht.</p>
+          <p>Es sollte aber einen Grund geben, und man sollte sich dem Thema so weit wie möglich entziehen.</p>
           <p>
             Eine Schuld ist das Recht eines anderen Menschen. Sie erlischt nur durch Begleichen oder durch Erlass des Gläubigers, eine dritte Möglichkeit gibt es nicht.
           </p>
+          <p>
+            Eine Restschuldbefreiung nach einem Insolvenzverfahren beendet die Forderung nach deutschem Recht. Nach Auffassung der Gelehrten befreit sie im Diesseits, nicht im Jenseits.
+          </p>
+          <p>Das ist kein Argument gegen ein Insolvenzverfahren, wenn es der einzige Weg ist. Es ist ein Argument dafür, später zu zahlen, wenn man wieder kann.</p>
           <p>
             Bei al-Buchari ist von Abu Huraira überliefert, dass Allah demjenigen erleichtert, der Schulden mit der Absicht aufnimmt, sie zurückzuzahlen, und demjenigen nicht, der sie
             ohne diese Absicht aufnimmt. Die Absicht ist also der Kern.
@@ -431,7 +437,7 @@ const DispoUndSchulden = () => (
           <p>Der Dispo entsteht selten durch eine große Ausgabe. Meist sind es drei kleine in einem Monat, in dem etwas kaputtgeht.</p>
           <ul>
             <li>Bau eine Rücklage auf, die etwa drei Monatsausgaben deckt, auf einem eigenen Konto ohne Karte.</li>
-            <li>Führ ein Girokonto ohne Dispo. Dort kannst du nicht ins Minus gehen.</li>
+            <li>Führ ein Girokonto ohne eingeräumten Dispo. Ohne Rahmen kommst du kaum ins Minus.</li>
             <li>Leg Ausgaben, die sicher kommen, monatlich zurück: Versicherung, Reparaturen, Autosteuer, Reisen.</li>
             <li>
               Aktiviere bei der Kreditkarte keine Teilzahlung, sie arbeitet mit Zinsen. Mehr dazu unter <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>.
@@ -441,13 +447,16 @@ const DispoUndSchulden = () => (
           <p>
             Welche Punkte bei einem Konto ohne Zinsen zählen, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>. Vorn im Vergleich liegt die {NR_EINS.name}.
           </p>
+          <p>
+            <strong>Wer den Rahmen kündigt, muss nicht jeden Monat neu diszipliniert sein.</strong> Er hat die Entscheidung einmal getroffen.
+          </p>
         </Fliesstext>
       </section>
 
       {/* Aufruf 3: Platz 1 des Girokonto-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
       <Base44Aufruf
         form="eins"
-        titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
+        titel={`Platz ${platzVon(NR_EINS.id)} von ${giroAnzahl} Konten: ${NR_EINS.name}`}
         satz={NR_EINS_OHNE_DISPO ? `${NR_EINS.name}: kein Dispo ab Start, laut Anbieter.` : undefined}
         knopfText={`Zur ${NR_EINS.name}`}
         ziel={NR_EINS.link!}

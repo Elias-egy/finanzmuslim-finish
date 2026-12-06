@@ -11,6 +11,7 @@ import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA } from "@/data/halalDepotSaetze";
 import { fotoDa } from "@/lib/blogFotos";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import SBrokerVsTradeRepublic, { ANTWORT_ZUERST, DATEN_AUSSAGEN, H1_TITEL, META, TITEL, TITELBILD_LOGOS, TITELBILD_PODEST, TITLE_TAG } from "./SBrokerVsTradeRepublic";
+import { beitragName } from "@/data/wissenBeitraege";
 
 const DEPOT_AUFRUF_ZIEL = "/vergleich/depot";
 const TOP3_ZIEL = "/vorlagen/broker-vergleich";
@@ -489,7 +490,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
       const n = h.nextElementSibling!.querySelectorAll("p").length;
       expect(n).toBe(/Worauf achte ich|Welche Halal ETFs gibt es/.test(h.textContent ?? "") ? 3 : /die Zinsen ab/.test(h.textContent ?? "") ? 1 : 2);
     }
-    expect(fragen.querySelector('a[href="/blog/halal-etf"]')?.textContent).toBe("Beste Halal ETFs 2026");
+    expect(fragen.querySelector('a[href="/blog/halal-etf"]')?.textContent).toBe(beitragName("/blog/halal-etf"));
     const antwort = (frage: string) => (h3.indexOf(frage), [...fragen.querySelectorAll("h3")].find((h) => h.textContent === frage)!.nextElementSibling!.textContent ?? "").replace(/ /g, " ");
     expect(antwort("Was ist besser, S Broker oder Trade Republic?")).toContain("Eine Order kostet bei S Broker 0,95 €, bei Trade Republic 1 €. Smartbroker+ liegt in unserem Vergleich dazwischen, auf Platz 2.");
     expect(antwort("Smartbroker vs Trade Republic: Was ist für Anfänger besser?")).toContain("Der ETF-Sparplan kostet bei beiden 0 € und startet mit 1 €.");
@@ -504,7 +505,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
       .find((k) => k["@type"] === "FAQPage");
     expect(faq.mainEntity.length).toBe(h3.length);
     const text = faq.mainEntity.map((q: { acceptedAnswer: { text: string } }) => q.acceptedAnswer.text).join(" ");
-    expect(text).toContain("steht unter Beste Halal ETFs 2026.");
+    expect(text).toContain(`steht unter ${beitragName("/blog/halal-etf")}.`);
     expect(text).not.toMatch(/[<>]|object Object/);
   });
 

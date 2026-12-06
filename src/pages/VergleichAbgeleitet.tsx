@@ -13,6 +13,7 @@ import { RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { anlageVon, etfListe, sparplanAnzahl } from "@/data/halalEtfListe";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * Der ETF-Sparplan-Vergleich aus den Daten des Depot-Vergleichs (Elias, 23.11.2026, VG1, Auswahl in
@@ -126,7 +127,7 @@ const HalalEtfsText = () => (
     <RText>
       Rendite, Größe und was in jedem ETF steckt, liest du im Beitrag{" "}
       <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
-        Beste Halal ETFs 2026
+        {beitragName("/blog/halal-etf")}
       </Link>
       . Ob ein ETF bei deinem Depot als Sparplan geht, zeigt dir der Anbieter beim Anlegen.
     </RText>

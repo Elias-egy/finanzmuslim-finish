@@ -122,9 +122,9 @@ describe("/blog/zakat", () => {
     for (const p of ["/vergleich/depot", "/zakat-rechner", "/blog/nisab", "/blog/zakat-auf-aktien-etf-krypto", "/blog/ertraege-reinigen", "/blog/halal-investieren", "/blog/spenden-im-islam"]) {
       expect(hrefs, p).toContain(p);
     }
-    // /blog/spenden-im-islam kommt mit der Seite N16 derselben Nacht; die Hauptsitzung hängt sie ein. Alle übrigen Adressen gibt es heute als Route.
+    // Alle Adressen sind Routen (SEO107 E3: /blog/spenden-im-islam ist eingehängt).
     for (const h of hrefs) {
-      if (h.startsWith("http") || h.startsWith("#") || h === "/blog/spenden-im-islam") continue;
+      if (h.startsWith("http") || h.startsWith("#")) continue;
       expect(routeDa(h), `Route fehlt oder Weiterleitung: ${h}`).toBe(true);
     }
     const geschwister = new Set([...c.querySelectorAll('[data-vorlage="beitragstext"] a[href^="/blog/"]')].map((a) => a.getAttribute("href")));

@@ -46,6 +46,7 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { fotoDa } from "@/lib/blogFotos";
+import { beitragName } from "@/data/wissenBeitraege";
 import {
   anker,
   anlageVon,
@@ -102,7 +103,7 @@ const META = `Halal ETF Vergleich 2026: ${etfListe.length} Islamic ETFs mit Kost
 const TITELBILD = TITELBILD_F_JPG;
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 // VG24-08: am 03.12. geändert (Aufrufe, Kopf am Handy). SEO106: am 05.12. Meta, UCITS, Shariah-compliant, Ankertexte.
-const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
+const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 /** SEO107 Regel 7: Rubrik über die Props an den Kopf, nicht über RUBRIK_JE_BEITRAG; dieselbe Stufe im Schema der Brotkrumen. */
 const RUBRIK = { rubrik: "Halal ETF", ziel: "/vergleich/etf-sparplan" };
 
@@ -282,7 +283,7 @@ const FRAGEN: Frage[] = [
     antwort: [
       "Ein normaler ETF kauft auch Banken und Versicherungen. Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen.",
       <>
-        Raus fliegt auch, wer zu viele Schulden auf Zinsen hat. Welche Grenzen gelten, steht im Beitrag <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL>
+        Raus fliegt auch, wer zu viele Schulden auf Zinsen hat. Welche Grenzen gelten, steht im Beitrag <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.
       </>,
     ],
   },
@@ -345,7 +346,7 @@ const FRAGEN: Frage[] = [
       `Ja, den kleinen unreinen Anteil gibst du als Spende weiter, wenn der Fonds es nicht selbst tut.${SPENDE_FONDS_SATZ}`,
       <>
         Bei den anderen sieh im Verkaufsprospekt nach, ob der Fonds spendet. Wenn nicht, gibst du den Anteil selbst weiter.{" "}
-        <TL to="/blog/ertraege-reinigen">So rechnest du die Reinigung</TL>
+        <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>
       </>,
     ],
   },
@@ -849,12 +850,12 @@ const HalalEtf = () => {
             <p>Die ETFs dieser Liste tragen im vollen Namen den Zusatz UCITS ETF, also Fonds nach den Regeln der EU.</p>
             <p>
               Raus fliegt, womit eine Firma ihr Geld nicht verdienen darf: Banken, Versicherungen, Alkohol, Glücksspiel. Raus fliegt auch, wer zu viele
-              Schulden auf Zinsen hat. Welche Grenzen gelten, steht im Beitrag <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL>
+              Schulden auf Zinsen hat. Welche Grenzen gelten, steht im Beitrag <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.
             </p>
             {/* 03.12.2026 (SEO103-8, Tor S-LINKS-OBEN, Elias SEO54 „oben nur der passende Vergleich“): der Absatz stand im Einstieg vor dem ersten Anbieter-Link, jetzt hier, wortgleich. */}
             <p>
-              Mehr dazu: <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL>, <TL to="/blog/ertraege-reinigen">Erträge reinigen</TL> und{" "}
-              <TL to="/blog/halal-investieren">Halal investieren: so fängst du an</TL>.
+              Mehr dazu: <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>, <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL> und{" "}
+              <TL to="/blog/halal-investieren">{beitragName("/blog/halal-investieren")}</TL>.
             </p>
           </Fliesstext>
         </section>

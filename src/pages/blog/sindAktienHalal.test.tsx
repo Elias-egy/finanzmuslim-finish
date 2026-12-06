@@ -96,7 +96,7 @@ describe("/blog/sind-aktien-haram", () => {
     expect(c.textContent).toMatch(/Heute wert/);
   });
 
-  it("FAQ-Schema, Brotkrumen und BlogPosting stehen im JSON-LD, vierzehn Fragen", () => {
+  it("FAQ-Schema, Brotkrumen und BlogPosting stehen im JSON-LD, zwölf Fragen", () => {
     zeige();
     const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
       .flatMap((s) => [JSON.parse(s.textContent ?? "null")].flat())
@@ -104,6 +104,6 @@ describe("/blog/sind-aktien-haram", () => {
     const typen = knoten.map((n: { "@type": string }) => n["@type"]);
     for (const t of ["BlogPosting", "FAQPage", "BreadcrumbList", "Person", "Organization"]) expect(typen).toContain(t);
     const faq = knoten.find((n: { "@type": string }) => n["@type"] === "FAQPage");
-    expect(faq.mainEntity.length).toBe(14);
+    expect(faq.mainEntity.length).toBe(12);
   });
 });

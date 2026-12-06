@@ -2,7 +2,7 @@ Ist Trading haram? Daytrading, Forex und CFDs
 Ist Trading haram? Daytrading, Forex und CFDs im Islam
 Ist Trading haram? Warum Forex und CFDs wie eine Wette funktionieren und nicht wie Handel, was ein islamisches Konto ändert und was du stattdessen tun kannst.
 Ist Trading haram? Ja, mit Hebel, CFDs, Leerverkäufen und Forex: Gelehrte nennen das eine Wette, keinen Handel. Echte Anteile ohne Hebel kaufst du im Depot, der iShares MSCI World Islamic kostet 0,30 % im Jahr.
-Es sieht aus wie Handel, funktioniert aber wie eine Wette. Welche Depots Aktien und ETFs ohne Hebel und ohne Zinsen aufs Guthaben führen, steht im Die besten Halal-Depots im Vergleich.
+Es sieht aus wie Handel, funktioniert aber wie eine Wette. Welche Depots Aktien und ETFs ohne Hebel führen und laut Anbieter ohne Zinsen aufs Guthaben, zeigt dir der Vergleich: Die besten Halal-Depots im Vergleich.
 Kurz gesagt
 Geldwechsel von Hand zu Hand ist erlaubt. Beim Trading wechselt nie eine Währung den Besitzer.
 Der Hebel ist ein Darlehen des Brokers. Ohne ihn wäre das Geschäft für Privatleute nicht rentabel.
@@ -12,6 +12,7 @@ Ein islamisches Konto streicht nur die Swap-Gebühr. Alles andere bleibt, wie es
 Meine Top 3 Halal-Depots aus 70
 Zu meiner Top 3
 Ist Trading haram?
+Nach verbreiteter Auffassung ja, sobald einer von vier Bausteinen drin ist: Hebel, Leerverkauf, Termingeschäft oder CFD.
 Trading ist kein einzelnes Geschäft, sondern ein Baukasten. Jedes Stück darin hat sein eigenes Problem, und keines davon lässt sich einfach weglassen.
 Baustein
 Was es ist
@@ -38,7 +39,7 @@ Hast du schon ein Depot?
 Ja
 Nein, noch nicht
 Ist Forex halal?
-Nein. Forex heißt Währungstausch, und das klingt nach Geldwechsel. Es sind aber zwei Dinge, die nur denselben Namen tragen.
+Nach verbreiteter Auffassung nein. Forex heißt Währungstausch, und das klingt nach Geldwechsel. Es sind aber zwei Dinge, die nur denselben Namen tragen.
 Du besitzt keine Währung und kommst nur mit dem Geld heraus, mit dem du hineingegangen bist. Gehandelt werden Währungspaare, also Kursverhältnisse. Nicht Geld.
 Du kommst nicht selbst in den Markt. Der Devisenmarkt ist der größte digitale Markt der Welt, und darin handeln Banken und Staaten. Privatleute brauchen einen Broker als Türöffner.
 Die Schwankungen sind winzig. Ein Kurs bewegt sich am Tag um Bruchteile eines Prozents. Mit eigenem Geld ist damit fast nichts zu verdienen.
@@ -48,15 +49,15 @@ Nein. Wer im Urlaub Euro gegen Lira tauscht, macht ein Geschäft von Hand zu Han
 Das heißt Sarf und ist erlaubt. Genau mit dieser Verwechslung wird für Forex geworben.
 Wird eine Seite in die Zukunft verschoben, ist es kein Sarf mehr.
 Warum ist der Hebel ein Problem?
-Ein Hebel klingt nach einer technischen Einstellung. Er ist ein Kredit. Der Broker leiht dir Geld, damit du eine größere Position eröffnen kannst, als dein Guthaben hergibt.
+Weil der Hebel ein Kredit des Brokers ist. Er leiht dir Geld, damit du eine größere Position eröffnen kannst, als dein Guthaben hergibt.
 Mit 100 Euro Einsatz und Hebel 30 bewegst du 3.000 Euro. Ein Prozent Kursbewegung ist dann ein Drittel deines Geldes.
-Das Benutzen des Hebels ist mit Einstimmigkeit der Gelehrten haram.
+Gelehrte beschreiben den Hebel als einstimmig unzulässig.
 Der Grund ist nicht die Größe der Position, sondern die Struktur: Der Broker gibt Geld und bekommt mehr zurück, in Form von Gebühren und Finanzierungskosten.
 Und ohne diesen Kredit wäre das ganze Geschäft für dich gar nicht rentabel. Ein Geschäft, das sich nur mit einem Kredit lohnt, ist kein Handel. Es ist ein Kredit mit Kursrisiko.
-Wie hoch der Hebel sein darf: Für Privatanleger in der EU gilt bei den großen Währungspaaren 30:1, bei volatileren Werten ist er niedriger. Das hat die ESMA am 27.03.2018 beschlossen.
+Wie hoch der Hebel sein darf: Für Privatanleger in der EU gilt bei den großen Währungspaaren 30:1, bei volatileren Werten ist er niedriger. Das hat die ESMA im März 2018 für die EU festgelegt.
 Broker außerhalb der EU werben mit weit höheren Werten. Die Begrenzung ändert die islamische Bewertung nicht, sie begrenzt nur, wie schnell das Konto leer ist.
 Sind CFDs haram?
-Ja. CFD heißt Contract for Difference, auf Deutsch Differenzkontrakt. Du und der Broker vereinbaren, dass derjenige dem anderen die Kursdifferenz zahlt, der falsch lag.
+Nach verbreiteter Auffassung ja. CFD heißt Contract for Difference, auf Deutsch Differenzkontrakt. Du und der Broker vereinbaren, dass derjenige dem anderen die Kursdifferenz zahlt, der falsch lag.
 Es wird nichts gekauft, nichts geliefert und nichts besessen. Das ist eine Wette in Vertragsform.
 Hebelprodukte auf Aktien, Gold oder Krypto sind dasselbe. Knock-outs, Optionsscheine, gehebelte ETPs und Perpetual Futures haben denselben Baukasten wie Forex. Der Basiswert ändert daran nichts.
 Warum ist Trading eine Wette und kein Handel?
@@ -81,24 +82,26 @@ Dass die Gesellschaft davon nichts hat, ist dabei kein Nebenaspekt, sondern der 
 Und die Strategie? Poker spielt man auch strategisch, mit Regeln und jahrelanger Übung, und es bleibt Glücksspiel. Eine Strategie macht aus einer Wette keinen Handel. Sie verbessert nur die Chancen innerhalb der Wette.
 Mehr zu den zwei Bestandteilen, an denen Gelehrte Glücksspiel festmachen, steht in Glücksspiel (Maysir). Der Test, ob ein Vertrag zu viel Ungewissheit enthält, steht in Was ist Gharar.
 Was ist ein islamisches Trading-Konto?
+Ein islamisches Konto ist ein Konto, bei dem der Broker die Swap-Gebühr streicht.
 Wer eine Position über Nacht hält, zahlt oder bekommt eine Swap-Gebühr. Dahinter steckt der Zinsunterschied zwischen den beiden Währungen. Es ist Zins, und er heißt bei manchen Brokern sogar so.
 Genau an diesem Wort sind muslimische Kunden hängengeblieben, und die Broker haben reagiert: Sie bieten ein „islamisches Konto“ oder „swapfreies Konto“ an. Darin fällt die Swap-Gebühr weg. Sonst ändert sich nichts.
 Ein Bruchteil eines Geschäfts zu ändern macht das Geschäft nicht islamisch. Alles andere bleibt, wie es war.
-Der Hebel bleibt, die Shorts bleiben, die CFDs bleiben, und die Wettstruktur bleibt. Meist wird die Swap-Gebühr außerdem durch eine andere Gebühr ersetzt, eine Haltegebühr oder einen erweiterten Spread. Wer nachrechnet, findet sie.
+Der Hebel bleibt, die Shorts bleiben, die CFDs bleiben, und die Wettstruktur bleibt.
 Absicherungen wie Verlustbegrenzungen oder garantierte Stopps sind sinnvoller Verbraucherschutz. Sie machen aus einer Wette keinen Handel.
 Wie viele Trader verlieren Geld?
+Bei IG verlieren laut Risikohinweis 74 % der Privatkundenkonten Geld mit CFDs.
 Es gibt bei diesem Thema eine Besonderheit: Die Anbieter müssen selbst veröffentlichen, wie es ihren Kunden ergeht.
 Wer in der EU CFDs anbietet, muss laut ESMA auf der eigenen Website angeben, welcher Anteil der Privatkonten mit Verlust handelt.
-Bei IG stehen laut Risikohinweis 74 %. Diese Zahl steht auf derselben Seite, auf der mit Freiheit und finanzieller Unabhängigkeit geworben wird.
+Die Zahl von IG steht auf derselben Seite, auf der mit Freiheit und finanzieller Unabhängigkeit geworben wird.
 Es lohnt, sie einmal bewusst zu suchen, bevor man einer Anzeige glaubt.
 Das System lebt davon, dass laufend neue, meist junge Leute Geld hineintragen, das sie sich nicht leisten können zu verlieren.
 Ist Daytrading haram?
+Mit Hebel oder Leerverkauf ja. Ohne beides bleibt es ein Kauf, auch wenn Gelehrte das Verhalten kritisch bewerten.
 Daytrading ist das kurzfristige Kaufen und Verkaufen von Aktien. Ohne Hebel und ohne Leerverkauf kaufst du echte Anteile, das bleibt ein Kauf.
 Wer aber im Minutentakt handelt, tut es nicht mehr wegen der Firma, sondern wegen der Bewegung. Gelehrte bewerten das Verhalten kritisch, auch wenn das Geschäft selbst nicht das Urteil des Glücksspiels bekommt.
 Mit Hebel oder Leerverkauf gilt dagegen alles, was oben steht: Dann ist es keine Frage des Tempos mehr.
 Wo kann ich als Muslim traden?
-Mit Hebel, CFDs, Leerverkäufen oder Forex gar nicht. Sheikh Ibrahim Hourani kennt keinen Gelehrten, der das Geschäft kennt und es für halal erklärt hat. Ein Weg, es halal zu gestalten, ist für ihn nicht vorstellbar.
-Was bleibt, ist, echte Anteile ohne Hebel zu kaufen. Dafür brauchst du ein Depot. So ordnen sich die Fälle ein:
+Mit Hebel, CFDs, Leerverkäufen oder Forex gar nicht. Was bleibt, ist, echte Anteile ohne Hebel zu kaufen. Dafür brauchst du ein Depot. So ordnen sich die Fälle ein:
 Fall
 Einordnung
 Grund
@@ -107,7 +110,7 @@ erlaubt
 Ein Tausch von Hand zu Hand, beide Seiten sofort. Das ist Sarf und hat mit Trading nichts zu tun.
 Aktien oder ETFs kaufen und halten
 eigene Frage
-Du wirst Miteigentümer an einem echten Geschäft. Ob die einzelne Firma in Ordnung ist, steht in Sind Aktien haram? Der komplette Guide 2026
+Du wirst Miteigentümer an einem echten Geschäft. Ob die einzelne Firma in Ordnung ist, steht in Sind Aktien haram? Der komplette Guide 2026.
 Daytrading mit echten Aktien
 fragwürdig
 Ohne Hebel bleibt es ein Kauf, Gelehrte bewerten das Verhalten aber kritisch.
@@ -116,10 +119,10 @@ nein
 Knock-outs, Optionsscheine, gehebelte ETPs und Perpetual Futures haben denselben Baukasten wie Forex.
 Wetten auf fallende Kurse
 nein
-Beim Leerverkauf verkaufst du etwas, das dir nicht gehört, und verdienst daran, dass es anderen schlechter geht.
+Beim Leerverkauf verkaufst du etwas, das dir nicht gehört, und verdienst daran, dass es anderen schlechter geht. Gelehrte beurteilen das als besonders schwere Form der Wette.
 Krypto kaufen und halten
 eigene Frage
-Das ist eine andere Debatte als das Trading damit. Sie steht in Ist Krypto haram? Ist Bitcoin halal? Der Stand 2026 Mit Hebel gilt dasselbe wie bei Forex.
+Das ist eine andere Debatte als das Trading damit. Sie steht in Ist Krypto haram? Ist Bitcoin halal? Der Stand 2026. Mit Hebel gilt dasselbe wie bei Forex.
 Was kannst du stattdessen tun?
 Der Wunsch hinter dem Trading ist meistens berechtigt: aus wenig Geld mehr machen, unabhängig werden, nicht ewig auf dieselbe Lohnabrechnung schauen. Der Weg dorthin ist nur ein anderer, und er ist langweiliger.
 Anteile an echten Firmen kaufen und halten. Der Kuchen wächst, weil die Firmen arbeiten, nicht weil jemand anderes verliert. Geprüfte Anlagen mit Kosten und Prüfstelle stehen in der Datenbank der Halal-Anlagen.
@@ -129,28 +132,28 @@ Keine Signalgruppen, keine Coachings, keine Kurse, die Trading beibringen. Dort 
 Und wenn schon Geld verloren ist: Das Verlorene ist verloren, das ändert kein weiterer Versuch. Der zweite Einsatz, mit dem man „es zurückholen“ will, ist genau das Muster, an dem Gelehrte den Suchtcharakter des Glücksspiels festmachen.
 Aufhören ist an der Stelle keine Niederlage, es ist der einzige Zug, der noch etwas rettet.
 Platz 1 von 70 Depots: S Broker
-11 von 12 Halal-ETFs und Fonds, ohne Zinsen aufs Guthaben.
+11 von 12 Halal-ETFs und Fonds, laut Anbieter ohne Zinsen aufs Guthaben.
 Zu S Broker
 * Links mit Sternchen und Knöpfe, die direkt zu einem Anbieter führen, sind Partnerlinks. Eröffnest du darüber ein Konto oder Depot, bekomme ich eine Provision, für dich ohne Mehrkosten.
 Häufige Fragen zu Trading im Islam
 Ist Trading haram?
-Ja, bei Hebel, Leerverkäufen, Futures, CFDs und Forex. Sheikh Ibrahim Hourani nennt das islamische Urteil dazu haram.
-Kaufen und halten von Aktien ist eine eigene Frage. Sie steht unter Sind Aktien haram? Der komplette Guide 2026
+Nach verbreiteter Auffassung ja, bei Hebel, Leerverkäufen, Futures, CFDs und Forex.
+Kaufen und halten von Aktien ist eine eigene Frage. Sie steht unter Sind Aktien haram? Der komplette Guide 2026.
 Ist Forex-Trading halal?
-Nein, laut Sheikh Ibrahim Hourani nicht. Es werden keine Währungen übergeben, sondern Kursverhältnisse gehandelt, und rentabel wird das erst durch den Hebel, also ein Darlehen des Brokers.
-Dazu kommen Leerverkäufe, Termingeschäfte und CFDs, die jeweils eigene Probleme haben. Das gesamte Konstrukt beschreibt er als Wette, nicht als Handel.
+Nach verbreiteter Auffassung nicht. Es werden keine Währungen übergeben, sondern Kursverhältnisse gehandelt, und rentabel wird das erst durch den Hebel, also ein Darlehen des Brokers.
+Dazu kommen Leerverkäufe, Termingeschäfte und CFDs, die jeweils eigene Probleme haben. Gelehrte, die sich damit befasst haben, beschreiben das gesamte Konstrukt als Wette, nicht als Handel.
 Ist Geldwechseln auch verboten?
 Nein. Der echte Währungstausch von Hand zu Hand, bei dem beide Seiten sofort übergeben, heißt Sarf und ist erlaubt.
 Genau mit dieser Ähnlichkeit wird für Forex geworben, obwohl beim Trading nie eine Währung den Besitzer wechselt.
 Warum ist der Hebel ein Problem?
 Weil er ein Kredit ist. Der Broker leiht dir Geld, damit du ein Vielfaches deines Einsatzes bewegen kannst, und verdient daran über Gebühren und Finanzierungskosten.
-Die Nutzung des Hebels ist laut Sheikh Ibrahim Hourani mit Einstimmigkeit der Gelehrten haram. Zudem wäre das Geschäft ohne ihn für Privatleute gar nicht rentabel.
+Gelehrte beschreiben die Nutzung des Hebels als einstimmig unzulässig. Zudem wäre das Geschäft ohne ihn für Privatleute gar nicht rentabel.
 Sind CFDs haram?
-Ja, laut Sheikh Ibrahim Hourani. Bei einem CFD wird nichts gekauft und nichts geliefert, du vereinbarst mit dem Broker lediglich, dass die Kursdifferenz ausgeglichen wird.
-Das ist eine Wette in Vertragsform.
+Nach verbreiteter Auffassung ja. Bei einem CFD wird nichts gekauft und nichts geliefert, du vereinbarst mit dem Broker lediglich, dass die Kursdifferenz ausgeglichen wird.
+Das ist eine Wette in Vertragsform, und Gelehrte ordnen sie entsprechend ein.
 Was ist ein islamisches Trading-Konto?
 Ein Konto, bei dem der Broker die Swap-Gebühr streicht, also den Zinsausgleich für über Nacht gehaltene Positionen.
-Alles andere bleibt: Hebel, Leerverkäufe, CFDs und die Wettstruktur. Einen kleinen Teil zu ändern macht das Geschäft nicht islamisch, und meist wird die Gebühr durch eine andere ersetzt.
+Alles andere bleibt: Hebel, Leerverkäufe, CFDs und die Wettstruktur. Einen kleinen Teil zu ändern macht das Geschäft nicht islamisch.
 Macht eine gute Strategie das Trading erlaubt?
 Nein. Auch Poker lässt sich strategisch spielen und bleibt Glücksspiel.
 Eine Strategie verbessert nur die Chancen innerhalb der Wette, sie ändert nicht die Struktur: Es entsteht kein neues Geld, dein Gewinn ist der Verlust eines anderen.

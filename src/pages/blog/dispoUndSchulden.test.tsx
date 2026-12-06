@@ -66,7 +66,6 @@ describe("/blog/dispo-und-schulden", () => {
         "Kurz gesagt",
         "Warum reicht es nicht, den Dispo auf null zu bringen?",
         "Wie kann ich meinen Dispo kündigen oder sperren?",
-        "Muss ich mein Gold verkaufen, um den Dispo zu tilgen?",
         "Was sagt der Bankberater, wenn ich kündigen will?",
         "Wie komme ich in Schritten aus dem Minus?",
         "Sind Schulden im Islam verboten?",
@@ -79,13 +78,13 @@ describe("/blog/dispo-und-schulden", () => {
     expect(nb(c.textContent)).toMatch(/Dispo sperren|Dispo kündigen oder sperren/);
   });
 
-  it("Tabellen: die zwei Wege nebeneinander und die fünf Urteile über Schulden", () => {
+  it("Tabellen: die zwei Wege nebeneinander und die Lagen, in denen Schulden verschieden eingeordnet werden", () => {
     const c = zeige();
     const tabellen = [...c.querySelectorAll("table")];
     expect(tabellen.length).toBe(2);
     const kopf = (t: Element) => [...t.querySelectorAll("thead th")].map((h) => nb(h.textContent));
     expect(kopf(tabellen[0])).toEqual(["Frage", "Weg 1: ablösen und kündigen", "Weg 2: in Schritten heraus"]);
-    expect(kopf(tabellen[1])).toEqual(["Urteil", "Gilt für Schulden?"]);
+    expect(kopf(tabellen[1])).toEqual(["Lage", "Wie es meist eingeordnet wird"]);
     expect(tabellen[0].querySelectorAll("tbody tr").length).toBe(4);
     expect(tabellen[1].querySelectorAll("tbody tr").length).toBe(5);
     expect(tabellen[0].querySelectorAll("a").length).toBe(0);
@@ -113,7 +112,20 @@ describe("/blog/dispo-und-schulden", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/dispo-und-schulden", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(7);
+    expect(FRAGEN.length).toBe(8);
+    expect(FRAGEN.map((f) => f.frage)).toContain("Muss ich mein Gold verkaufen, um den Dispo zu tilgen?");
+  });
+
+  it("P2b: alter Beitrag ist Maß, Schluss und Karte mit „laut Anbieter“, kein „nicht ins Minus“, kein neues Urteil", () => {
+    const c = zeige();
+    const t = nb(c.textContent);
+    expect(t).toContain("Ein Konto, laut Anbieter ohne Dispo ab Start");
+    expect(t).not.toContain("auf dem du nicht ins Minus kommst");
+    expect(t).not.toMatch(/nicht ins Minus gehen|nicht mehr im Haram|Testament bis zu einem Drittel/);
+    expect(t).toContain("Wer später wieder kann, sollte deshalb nachzahlen.");
+    expect(t).toContain("Gelehrte sagen deutlich: Wer Vermögen hat und im Dispo bleibt, ist verpflichtet, es einzusetzen.");
+    for (const h of c.querySelectorAll("h2")) expect(nb(h.textContent)).not.toMatch(/Gold verkaufen/);
+    expect([...c.querySelectorAll("a")].filter((a) => nb(a.textContent) === "Ich möchte starten").length).toBeGreaterThanOrEqual(2);
   });
 
   it("Zahlen: kein Eurobetrag von Hand außer dem erfundenen Rechenbeispiel und den Schritten, die Hourani nennt", () => {

@@ -75,6 +75,13 @@ const TradeRepublicHalal = lazy(() => import("./pages/blog/TradeRepublicHalal.ts
 // nicht gebaut). Dateien und Tests bleiben; Wiedereinhängen siehe src/data/zurueckgestellt.ts.
 // SEO106 B4a: Bank-Seite und KT-Bank-Seite (Plan v3 B2, B5); die Alternativen-Seiten Revolut, N26, Sparkasse, KT Bank waren nie live und sind weggefallen.
 const KtBankHalal = lazy(() => import("./pages/blog/KtBankHalal.tsx"));
+// SEO107 E3 (06.12.2026): sechs neue Beiträge der Nacht (Bau-Helfer N1 bis N3).
+const NorisbankErfahrungen = lazy(() => import("./pages/blog/NorisbankErfahrungen.tsx"));
+const TradersPlaceErfahrungen = lazy(() => import("./pages/blog/TradersPlaceErfahrungen.tsx"));
+const Zakat = lazy(() => import("./pages/blog/Zakat.tsx"));
+const SpendenImIslam = lazy(() => import("./pages/blog/SpendenImIslam.tsx"));
+const Goldsparplan = lazy(() => import("./pages/blog/Goldsparplan.tsx"));
+const HalalAktien = lazy(() => import("./pages/blog/HalalAktien.tsx"));
 const TradeRepublicDepotuebertrag = lazy(() => import("./pages/blog/TradeRepublicDepotuebertrag.tsx"));
 const BausteinProbe = lazy(() => import("./pages/blog/BausteinProbe.tsx"));
 const Gharar = lazy(() => import("./pages/wissen/Gharar.tsx"));
@@ -201,6 +208,12 @@ const App = () => (
             <Route path="/blog/halal-etf" element={<HalalEtf />} />
             <Route path="/blog/islamische-bank-deutschland" element={<IslamischeBankDeutschland />} />
             <Route path="/blog/kt-bank-erfahrungen" element={<KtBankHalal />} />
+            <Route path="/blog/norisbank-erfahrungen" element={<NorisbankErfahrungen />} />
+            <Route path="/blog/traders-place-erfahrungen" element={<TradersPlaceErfahrungen />} />
+            <Route path="/blog/zakat" element={<Zakat />} />
+            <Route path="/blog/spenden-im-islam" element={<SpendenImIslam />} />
+            <Route path="/blog/goldsparplan" element={<Goldsparplan />} />
+            <Route path="/blog/halal-aktien" element={<HalalAktien />} />
             {/* B1 Paket 1: zusammengelegt mit /blog/trade-republic-halal, die alte Adresse leitet dorthin (routen.ts weiterleitungen). */}
             <Route path="/blog/trade-republic-alternative" element={<AlteAdresse />} />
             <Route path="/blog/halal-investieren" element={<HalalInvestieren />} />

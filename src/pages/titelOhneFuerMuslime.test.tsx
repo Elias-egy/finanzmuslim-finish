@@ -34,6 +34,12 @@ import Auswanderungsrechner from "./Auswanderungsrechner";
 import Kreditkostenrechner from "./Kreditkostenrechner";
 import Budgetrechner from "./Budgetrechner";
 import Sparzielrechner from "./Sparzielrechner";
+import NorisbankErfahrungen from "./blog/NorisbankErfahrungen";
+import TradersPlaceErfahrungen from "./blog/TradersPlaceErfahrungen";
+import Zakat from "./blog/Zakat";
+import SpendenImIslam from "./blog/SpendenImIslam";
+import Goldsparplan from "./blog/Goldsparplan";
+import HalalAktien from "./blog/HalalAktien";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
 
@@ -79,6 +85,13 @@ const SEITEN: [string, () => JSX.Element][] = [
   ["/vergleich/etf-sparplan", VergleichEtfSparplan],
   ["/blog/islamische-bank-deutschland", IslamischeBankDeutschland],
   ["/blog/kt-bank-erfahrungen", KtBankHalal],
+  // SEO107 E3: die sechs neuen Beiträge der Nacht.
+  ["/blog/norisbank-erfahrungen", NorisbankErfahrungen],
+  ["/blog/traders-place-erfahrungen", TradersPlaceErfahrungen],
+  ["/blog/zakat", Zakat],
+  ["/blog/spenden-im-islam", SpendenImIslam],
+  ["/blog/goldsparplan", Goldsparplan],
+  ["/blog/halal-aktien", HalalAktien],
   ["/blog/scalable-capital-vs-trade-republic", ScalableVsTradeRepublic],
   ["/blog/halal-investieren", HalalInvestieren],
   ["/blog/halal-etf", HalalEtf],
@@ -123,8 +136,8 @@ describe("Titel ohne festen Zusatz „für Muslime“ (SEO106 K-Titel, titel.tsv
     document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
   });
 
-  it("33 Seiten aus titel.tsv und Plan v3 sind geprüft, die Ausnahmen stehen alle in der Liste", () => {
-    expect(SEITEN.length).toBe(33);
+  it("39 Seiten aus titel.tsv, Plan v3 und den sechs neuen Beiträgen der Nacht sind geprüft, die Ausnahmen stehen alle in der Liste", () => {
+    expect(SEITEN.length).toBe(39);
     for (const pfad of BEHAELT_FUER_MUSLIME) expect(SEITEN.some(([p]) => p === pfad), pfad).toBe(true);
   });
 

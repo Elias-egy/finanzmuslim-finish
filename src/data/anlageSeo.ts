@@ -8,6 +8,7 @@ import { kennungFuer } from "@/data/anlageKennungen";
 import { sparplanBei } from "@/data/anlageKaufTabelle";
 import { ROYAL_MINT, ROYAL_MINT_SPARPLAN } from "@/data/royalMint";
 import { beitragName } from "@/data/wissenBeitraege";
+import { etfListe } from "@/data/halalEtfListe";
 
 export { suchname } from "@/data/anlageSuchname";
 
@@ -348,7 +349,7 @@ export const weiterlesenFuer = (a: Anlage): WeiterLink[] => {
   if (g === "aktien") {
     return [
       { to: "/vergleich/depot", name: "Halal Depot Vergleich", text: "Wo du Halal-ETFs kaufst, mit Kosten und Merkmalen." },
-      { to: "/blog/halal-etf", name: "Beste Halal ETFs 2026", text: "Acht Halal ETFs mit Kosten und Rendite." },
+      { to: "/blog/halal-etf", name: beitragName("/blog/halal-etf"), text: `${etfListe.length} Halal ETFs mit Kosten und Rendite.` },
       { to: "/blog/sind-aktien-haram", name: beitragName("/blog/sind-aktien-haram"), text: "Wann eine Aktie halal ist und wer das prüft." },
       // SEO106 (Linkplan): der ETF-Sparplan-Vergleich bekommt Zubringer; vier Kacheln füllen das Raster zu zwei mal zwei.
       { to: "/vergleich/etf-sparplan", name: ANKER_VERGLEICH["/vergleich/etf-sparplan"], text: "Jeden Monat automatisch in Halal-ETFs anlegen, ohne Kosten für den Sparplan." },
@@ -358,7 +359,7 @@ export const weiterlesenFuer = (a: Anlage): WeiterLink[] => {
     return [
       { to: "/vergleich/depot", name: "Halal Depot Vergleich", text: "Wo du Sukuk-ETFs kaufst, mit Kosten und Merkmalen." },
       { to: "/blog/sukuk", name: beitragName("/blog/sukuk"), text: "Was hinter islamischen Anleihen steckt." },
-      { to: "/blog/halal-etf", name: "Beste Halal ETFs 2026", text: "Acht Halal ETFs mit Kosten und Rendite." },
+      { to: "/blog/halal-etf", name: beitragName("/blog/halal-etf"), text: `${etfListe.length} Halal ETFs mit Kosten und Rendite.` },
     ];
   }
   if (g === "metalle") {

@@ -179,7 +179,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Reicht es, wenn ich die Zinsen einer Anleihe weggebe?",
     antwort: [
-      "Das beurteilt diese Seite nicht. Bei einer Anleihe geht es nicht nur um den Kupon: Wer eine Schuldverschreibung kauft oder weiterverkauft, handelt mit einer Geldforderung, also mit Geld gegen Geld zu einem anderen Betrag.",
+      "Nach verbreiteter Auffassung nicht. Bei einer Anleihe steckt das Problem nicht nur im Kupon: Wer eine Schuldverschreibung kauft oder weiterverkauft, handelt mit einer Geldforderung, also mit Geld gegen Geld zu einem anderen Betrag.",
     ],
   },
   {
@@ -191,7 +191,8 @@ const FRAGEN: Frage[] = [
   {
     frage: "Muss ich die Erträge eines Sukuk-Fonds reinigen?",
     antwort: [
-      "Das hängt vom Fonds ab. Der Ertrag eines Sukuk stammt aus Miete oder Projektgewinn. Schau im Jahresbericht des Fonds nach, was der Anbieter zur Reinigung schreibt.",
+      "In der Regel nicht. Der Ertrag stammt aus Miete oder Projektgewinn und nicht aus Firmengewinnen, in denen ein unreiner Zinsanteil stecken könnte.",
+      "Was der Anbieter dazu schreibt, steht im Jahresbericht.",
       <>
         Wie die Reinigung bei Aktien geht, steht unter <TL to="/blog/ertraege-reinigen">Dividenden reinigen</TL>.
       </>,
@@ -206,8 +207,8 @@ const FRAGEN: Frage[] = [
   {
     frage: "Gab es schon ein Sukuk in Deutschland?",
     antwort: [
-      "Ja, ein einziges. Das Land Sachsen-Anhalt gab 2004 ein Sukuk über rund 100 Millionen Euro aus, das erste seiner Art in Europa.",
-      "Zugrunde lagen Landesimmobilien, die vermietet und am Ende der Laufzeit zurückgekauft wurden. Seitdem ist kein weiteres deutsches Projekt zustande gekommen.",
+      "Ja. Das Land Sachsen-Anhalt gab 2004 ein Sukuk über 100 Millionen Euro aus, das erste seiner Art in Europa.",
+      "Zugrunde lagen Landesimmobilien, die vermietet und am Ende der Laufzeit zurückgekauft wurden.",
     ],
   },
 ];
@@ -260,7 +261,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot, ohne Zinsen aufs Guthaben",
+  titel: "Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -296,7 +297,7 @@ const Sukuk = () => (
           {pz(guenstigster.kosten)} im Jahr, bei 10.000&nbsp;€ sind das {bei10000(guenstigster.kosten)}.
         </p>
         <p>
-          Sukuk kaufst du im Depot, über einen Fonds. Welche Depots sie führen, steht im <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+          Sukuk kaufst du im Depot, über einen Fonds. Welche Depots sie führen, zeigt dir der Vergleich: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>
 
@@ -324,10 +325,10 @@ const Sukuk = () => (
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
           <p>
-            Bei einer Anleihe leihst du einem Staat oder einer Firma Geld und bekommst dafür Zinsen. Genau das geht im Islam nicht. Sukuk lösen dasselbe Bedürfnis anders.
+            <strong>Ein Sukuk ist ein Anteil an einer Sache, nicht ein Anspruch auf Geld.</strong>
           </p>
           <p>
-            <strong>Ein Sukuk ist ein Anteil an einer Sache, nicht ein Anspruch auf Geld.</strong>
+            Bei einer Anleihe leihst du einem Staat oder einer Firma Geld und bekommst dafür Zinsen. Genau das geht im Islam nicht. Sukuk lösen dasselbe Bedürfnis anders.
           </p>
           <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
             <IlluSukuk />
@@ -337,6 +338,7 @@ const Sukuk = () => (
             Ein Beispiel: Ein Staat braucht Geld für einen Flughafen. Statt einer Anleihe verkauft er Anteile an einem Gebäude, das ihm gehört, mietet es zurück und zahlt Miete.
           </p>
           <p>Als Sukuk-Inhaber bekommst du einen Teil dieser Miete. Am Ende der Laufzeit kauft der Staat die Anteile zum eingesetzten Betrag zurück, ohne Aufschlag.</p>
+          <p>Der Aufschlag wäre genau das, was verboten ist.</p>
           <p>
             Der Ertrag kommt also nicht daher, dass Geld Zeit kostet, sondern daher, dass eine reale Sache genutzt wird. Das Wort Sukuk bedeutet Urkunde, die Einzahl ist Sakk.
           </p>
@@ -346,7 +348,7 @@ const Sukuk = () => (
       <section>
         <H2 id={H.unterschied.id}>{H.unterschied.text}</H2>
         <Fliesstext>
-          <p>Fünf Fragen zeigen, wo die Wege auseinandergehen.</p>
+          <p>Bei der Anleihe hast du eine Geldforderung, beim Sukuk einen Anteil an einer Sache. Fünf Fragen zeigen, wo die Wege auseinandergehen.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -363,9 +365,10 @@ const Sukuk = () => (
           />
         </div>
         <Fliesstext>
+          <p>Auch der Weiterverkauf einer Anleihe ist ein Problem. Bei einer Anleihe steckt das Verbotene nicht nur im Zins, sondern auch im Handel damit.</p>
           <p>
-            Auch der Weiterverkauf einer Anleihe ist ein Problem. Wer eine Schuldverschreibung weiterverkauft, verkauft eine Geldforderung, also Geld gegen Geld zu einem anderen
-            Betrag.
+            Wer eine Schuldverschreibung weiterverkauft, verkauft eine Geldforderung, also Geld gegen Geld zu einem anderen Betrag. Genau deshalb reicht es nicht, den Kupon zu spenden und die
+            Anleihe zu behalten.
           </p>
         </Fliesstext>
       </section>
@@ -435,15 +438,13 @@ const Sukuk = () => (
             wert ist. Damit trägt der Anleger das Risiko der Sache nicht mehr.
           </p>
           <p>
-            Muhammad Taqi Usmani, damals Vorsitzender des Gremiums der Standardsetzerin AAOIFI, stellte fest, dass ein großer Teil der gehandelten Sukuk die Anforderungen nicht erfüllte.
-          </p>
-          <p>
-            Das Gremium bekräftigte danach im Februar 2008 das Verbot von Rückkaufzusagen. Bei Idschara-Sukuk darf die Zusage laut{" "}
+            Muhammad Taqi Usmani, langjähriger Vorsitzender des Gremiums der Standardsetzerin AAOIFI, hat 2008 öffentlich{" "}
             <a href={USMANI_QUELLE} target="_blank" rel="noopener noreferrer">
-              Gulf News
-            </a>{" "}
-            bleiben.
+              festgestellt
+            </a>
+            , dass ein großer Teil der damals gehandelten Sukuk die Anforderungen nicht erfüllte.
           </p>
+          <p>Danach wurden die Standards nachgeschärft. Die Frage ist bis heute nicht abschließend geklärt.</p>
           <p>
             Der zweite Punkt: Bei manchen Sukuk gehört die Sache wirklich den Anlegern, bei anderen dient sie nur als Rechenbezug. Im Insolvenzfall entscheidet das, ob du
             Eigentümer bist oder Gläubiger unter vielen.
@@ -456,10 +457,10 @@ const Sukuk = () => (
         <H2 id={H.deutschland.id}>{H.deutschland.text}</H2>
         <Fliesstext>
           <p>
-            Ja, ein einziges Mal. 2004 gab das Land Sachsen-Anhalt ein Sukuk über rund 100 Millionen Euro aus, das erste seiner Art in Europa. Zugrunde lagen Landesimmobilien, die
-            vermietet und am Ende der Laufzeit zurückgekauft wurden.
+            Ja. 2004 gab das Land Sachsen-Anhalt ein Sukuk über 100 Millionen Euro aus, das erste seiner Art in Europa. Zugrunde lagen Landesimmobilien, die vermietet und am Ende der
+            Laufzeit zurückgekauft wurden.
           </p>
-          <p>Seitdem ist in Deutschland kein weiteres Sukuk-Projekt zustande gekommen. Wer heute Sukuk halten will, kauft ausländische Papiere, in aller Regel über einen Fonds.</p>
+          <p>Wer heute Sukuk halten will, kauft ausländische Papiere, in aller Regel über einen Fonds.</p>
         </Fliesstext>
       </section>
 
@@ -513,7 +514,7 @@ const Sukuk = () => (
         </div>
         <Fliesstext>
           <p>
-            Alle Depots nebeneinander siehst du im <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Wie du dein Depot insgesamt aufbaust, steht unter{" "}
+            Alle Depots nebeneinander zeigt dir der Vergleich: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Wie du dein Depot insgesamt aufbaust, steht unter{" "}
             <TL to="/blog/halal-investieren">Halal investieren</TL>.
           </p>
         </Fliesstext>
@@ -526,13 +527,16 @@ const Sukuk = () => (
             Sukuk-Fonds schwanken weniger als Aktienfonds, dafür ist auch der Ertrag deutlich kleiner. Sie werden meist beigemischt, um Schwankungen zu dämpfen. Die meisten notieren
             in US-Dollar, damit läuft der Wechselkurs mit.
           </p>
+          <p>
+            Ein Nebeneffekt, der praktisch ist: Bei Sukuk stellt sich die Frage nach der <TL to="/blog/ertraege-reinigen">Bereinigung</TL> in der Regel nicht, weil es keine Firmengewinne gibt, in
+            denen ein unreiner Rest stecken könnte.
+          </p>
           <p>Welche Verteilung für dich passt, entscheidest du selbst oder mit jemandem, der dich und deine Lage kennt. Diese Seite gibt keine Empfehlung ab.</p>
           <p>
             Mehr zu den Gründen, warum die Anleihe ein Problem ist, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
           </p>
           <p>
-            Gold als zweite Beimischung findest du unter{" "}
-            <TL to="/blog/halal-gold-kaufen">{beitragName("/blog/halal-gold-kaufen")}</TL>, Aktien unter <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.
+            Wie Aktien geprüft werden, steht unter <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>

@@ -10,6 +10,7 @@ const ANKER_DEPOT = ANKER_VERGLEICH["/vergleich/depot"];
 import { depotAnzahl, depotOhneZinsen, depotReihe } from "@/data/depotRatgeber";
 import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA } from "@/data/halalDepotSaetze";
 import ScalableVsTradeRepublic, { ANTWORT_ZUERST, DATEN_AUSSAGEN, H1_TITEL, META, scalableVorn, TITEL, TITELBILD_PODEST, TITLE_TAG } from "./ScalableVsTradeRepublic";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * SEO86: Die Paarseite sagt „Scalable Capital liegt vorn“ im ersten Satz. Das stimmt nur, solange die Daten des Depot-Vergleichs es
@@ -519,7 +520,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
       expect(n).toBe(/Worauf achte ich/.test(h3.textContent ?? "") ? 3 : /die Zinsen ab/.test(h3.textContent ?? "") ? 1 : 2);
     }
     expect(fragen.textContent).not.toMatch(/Warum steht S Broker/);
-    expect(fragen.querySelector('a[href="/blog/halal-etf"]')?.textContent).toBe("Beste Halal ETFs 2026");
+    expect(fragen.querySelector('a[href="/blog/halal-etf"]')?.textContent).toBe(beitragName("/blog/halal-etf"));
     const faq = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
       .flatMap((sk) => {
         const j = JSON.parse(sk.textContent ?? "[]");
@@ -528,7 +529,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
       .find((k) => k["@type"] === "FAQPage");
     expect(faq.mainEntity.length).toBe(fragen.querySelectorAll("h3").length);
     const text = faq.mainEntity.map((q: { acceptedAnswer: { text: string } }) => q.acceptedAnswer.text).join(" ");
-    expect(text).toContain("steht unter Beste Halal ETFs 2026.");
+    expect(text).toContain(`steht unter ${beitragName("/blog/halal-etf")}.`);
     expect(text).not.toMatch(/[<>]|object Object/);
   });
   // SEO107 Z05 (05-system Abnahme): Meta, Hauptwort vorn, Money Page im ersten Drittel, ki_frage wörtlich, Rubrik über die Props und im Schema

@@ -31,8 +31,8 @@ describe("/blog/zakat-auf-aktien-etf-krypto", () => {
 
   it("Kopf: Hauptwort „Zakat auf Aktien“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Depot, Jahr nur in der H1", () => {
     const c = zeige();
-    expect(TITEL).toBe("Zakat auf Aktien, ETFs und Krypto berechnen 2026");
-    expect(TITLE_TAG).toBe("Zakat auf Aktien, ETFs und Krypto berechnen");
+    expect(TITEL).toBe("Zakat auf Aktien, ETFs und Krypto 2026: So rechnest du");
+    expect(TITLE_TAG).toBe("Zakat auf Aktien, ETFs und Krypto: So rechnest du");
     pruefeKopf(c, {
       hauptwort: "Zakat auf Aktien",
       titel: TITEL,
@@ -64,7 +64,6 @@ describe("/blog/zakat-auf-aktien-etf-krypto", () => {
         "Kurz gesagt",
         "Wie berechne ich Zakat auf Aktien und ETFs?",
         "Was zählt zur Zakat und was nicht?",
-        "Ab wann muss ich Zakat zahlen?",
         "Braucht neues Geld ein eigenes Zakat-Jahr?",
         "Wie ist es bei Krypto, Sukuk und Gold?",
         "Welche Schulden darf ich abziehen?",
@@ -86,7 +85,7 @@ describe("/blog/zakat-auf-aktien-etf-krypto", () => {
     expect(t).toContain("Ein Viertel des Depotwerts, darauf 2,5 Prozent.");
     expect(t).toContain("2,5 Prozent auf den ganzen Depotwert.");
     expect(t).toContain("Das Viertel ist eine Näherung, kein feststehender Wert.");
-    expect(t).toContain("2,5 Prozent sind ein Vierzigstel.");
+    expect(t).toContain("2,5 Prozent sind ein Vierzigstel: Von vierzig Teilen gibst du einen ab");
     expect(t).not.toMatch(/30 Prozent|× 30 %/);
     const tabelle = c.querySelector("table")!;
     expect([...tabelle.querySelectorAll("thead th")].map((h) => nb(h.textContent))).toEqual(["Frage", "Zum Weiterverkauf gehalten", "Langfristig liegen gelassen"]);
@@ -97,7 +96,7 @@ describe("/blog/zakat-auf-aktien-etf-krypto", () => {
     const tabellen = [...c.querySelectorAll("table")];
     expect(tabellen.length).toBe(3);
     const kopf = (t: Element) => [...t.querySelectorAll("thead th")].map((h) => nb(h.textContent));
-    expect(kopf(tabellen[1])).toEqual(["Was", "Zählt es mit?", "Warum"]);
+    expect(kopf(tabellen[1])).toEqual(["Was", "Zählt es mit?"]);
     expect(kopf(tabellen[2])).toEqual(["Was", "Wie es zählt", "Was gilt"]);
   });
 
@@ -114,20 +113,23 @@ describe("/blog/zakat-auf-aktien-etf-krypto", () => {
     });
   });
 
-  it("Links: Money Page, Edelmetalle (Linkplan), Zakat Rechner, Nisab, Krypto Börsen Vergleich einmal, Geschwister, nur Adressen, die es gibt", () => {
+  it("Links: Money Page, Edelmetalle (Linkplan), Zakat Rechner, Nisab einmal, kein Krypto-Vergleich (gehört zu L30), Geschwister, nur Adressen, die es gibt", () => {
     const c = zeige();
     pruefeLinks(c, {
-      pflicht: ["/vergleich/depot", "/vergleich/edelmetalle", "/vergleich/krypto", "/zakat-rechner", "/blog/nisab", "/blog/sukuk", "/blog/ist-bitcoin-halal", "/blog/ertraege-reinigen", "/blog/sind-aktien-haram", "/blog/dispo-und-schulden"],
+      pflicht: ["/vergleich/depot", "/vergleich/edelmetalle", "/zakat-rechner", "/blog/nisab", "/blog/sukuk", "/blog/ist-bitcoin-halal", "/blog/ertraege-reinigen", "/blog/sind-aktien-haram", "/blog/dispo-und-schulden"],
       geschwisterMin: 5,
     });
-    expect([...c.querySelectorAll('a[href="/vergleich/krypto"]')].length).toBe(1);
+    expect([...c.querySelectorAll('a[href="/vergleich/krypto"]')].length).toBe(0);
+    expect([...c.querySelectorAll('a[href="/blog/nisab"]')].length).toBe(1);
+    expect([...c.querySelectorAll('a[href="/zakat-rechner"]')].length).toBe(1);
+    expect([...c.querySelectorAll("h2")].map((h) => h.textContent).join("|")).not.toMatch(/nisab|zakat rechner|was ist zakat/i);
     expect(nb(c.querySelector('a[href="/zakat-rechner"]')!.textContent)).toBe("Zakat Rechner");
   });
 
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/zakat-auf-aktien-etf-krypto", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(6);
+    expect(FRAGEN.length).toBe(8);
   });
 
   it("Zahlen: kein Eurobetrag von Hand außer den erfundenen Beispielen des alten Beitrags", () => {

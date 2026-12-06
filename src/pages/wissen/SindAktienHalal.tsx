@@ -168,19 +168,17 @@ const H = {
   wege: { id: "uebersicht", text: "Welche 5 Wege an der Börse sind halal und welche haram?" },
   was: { id: "was-ist-eine-aktie", text: "Was ist eine Aktie?" },
   halal: { id: "aktien-halal", text: "Sind Aktien halal?" },
-  welche: { id: "welche-aktien", text: "Welche Aktien sind halal und welche haram?" },
+  welche: { id: "aktie-haram", text: "Wann wird eine Aktie haram?" },
   branchen: { id: "branchen", text: "Welche Branchen fallen weg?" },
   zinsen: { id: "zinsen", text: "Wie viel Zinsen darf eine Firma haben?" },
   eis: { id: "eisdiele", text: "Ein Beispiel: die Eisdiele" },
   rechner: { id: "rechner", text: "Konto oder Halal ETF: Was wäre aus deinem Geld geworden?" },
-  pruefen: { id: "nicht-selbst-pruefen", text: "Wie finde ich heraus, ob eine Aktie halal ist?" },
-  liste: { id: "halal-etfs-kosten", text: "Welche Halal ETFs gibt es und was kosten sie?" },
-  kaufen: { id: "so-kaufst-du", text: "Wie kaufe ich einen Halal ETF oder eine Aktie?" },
+  pruefen: { id: "nicht-selbst-pruefen", text: "Muss ich selbst prüfen, ob eine Aktie halal ist?" },
+  kaufen: { id: "so-kaufst-du", text: "Wie kaufe ich Aktien, ohne haram zu handeln?" },
   etf: { id: "halal-etf", text: "Halal ETF" },
   app: { id: "pruef-app", text: "Prüf-App" },
   vergleich: { id: "etf-oder-aktie", text: "Halal ETF oder einzelne Aktie?" },
   trading: { id: "trading", text: "Welche Arten von Trading fallen weg?" },
-  weiter: { id: "weiter", text: "Welche Beiträge helfen dir weiter?" },
   depot: { id: "depot", text: "Welches Depot passt für Halal ETFs und einzelne Aktien?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Aktien und haram" },
 } as const;
@@ -196,10 +194,8 @@ const INHALT: InhaltEintrag[] = [
   { id: H.eis.id, titel: H.eis.text, tief: true },
   { id: H.rechner.id, titel: H.rechner.text },
   { id: H.pruefen.id, titel: H.pruefen.text },
-  { id: H.liste.id, titel: H.liste.text },
   { id: H.kaufen.id, titel: H.kaufen.text },
   { id: H.trading.id, titel: H.trading.text },
-  { id: H.weiter.id, titel: H.weiter.text },
   { id: H.depot.id, titel: H.depot.text },
   { id: H.fragen.id, titel: H.fragen.text },
 ];
@@ -254,10 +250,6 @@ const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Sind normale ETFs halal?",
-    antwort: ["Meist nicht. Ein normaler ETF kauft alle großen Firmen, also auch Banken und Versicherungen. Ein Halal ETF lässt sie weg."],
-  },
-  {
     frage: "Was ist der Unterschied zwischen einer Aktie und einem ETF?",
     antwort: [
       "Eine Aktie ist ein Anteil an einer einzelnen Firma. Ein ETF bündelt viele Aktien in einem Fonds, der an der Börse gehandelt wird.",
@@ -269,7 +261,7 @@ const FRAGEN: Frage[] = [
     antwort: [
       "Das hängt vom ETF ab. Ein Halal ETF ist zertifiziert, ein normaler ETF meist nicht.",
       <>
-        Welche Halal ETFs es gibt, steht unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
+        Welche Halal ETFs es gibt, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
       </>,
     ],
   },
@@ -289,20 +281,11 @@ const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Welcher Halal ETF ist der günstigste?",
-    antwort: [
-      `In unserer Liste ist es der ${guenstigster.name} mit ${pz(guenstigsterKosten)} im Jahr. Bei 10.000 € sind das ${bei10000(guenstigsterKosten)} im Jahr.`,
-      <>
-        Alle {ETFS.length} mit Kosten stehen unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
-      </>,
-    ],
-  },
-  {
-    frage: "Welches Depot ist für Halal ETFs das beste?",
+    frage: "Welches Depot nutze ich für Halal ETFs?",
     antwort: [
       `${NR_EINS.name} liegt in unserem Vergleich auf Platz ${platzVon(NR_EINS.id)} von ${depotAnzahl}. Dort kaufst du ${nrEinsEtf.x} der ${nrEinsEtf.y} Halal ETFs und Fonds.`,
       <>
-        Alle Depots nebeneinander siehst du im <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+        Alle Depots nebeneinander zeigt dir der Vergleich: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
       </>,
     ],
   },
@@ -366,7 +349,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot, ohne Zinsen aufs Guthaben",
+  titel: "Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -596,7 +579,7 @@ const SindAktienHalal = () => {
           </p>
           <p>Dein Kollege schwärmt von seinen Aktien. Du hast jeden Monat 100 € übrig und fragst dich: Darf ich das als Muslim überhaupt?</p>
           <p>
-            Welche Depots Halal ETFs ohne Zinsen aufs Guthaben führen, steht im <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+            Welche Depots Halal ETFs führen und laut Anbieter ohne Zinsen aufs Guthaben, zeigt dir der Vergleich: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
           </p>
         </Fliesstext>
 
@@ -611,7 +594,7 @@ const SindAktienHalal = () => {
                 <strong>Haram ist die Wette auf den Kurs.</strong> Bei CFDs und Optionen besitzt du nichts. Beim Hebel leiht dir der Broker Geld gegen Zins. Darum fällt beides weg.
               </li>
               <li>
-                <strong>Das Geschäft muss halal sein.</strong> Firmen mit Alkohol oder Glücksspiel fallen weg.
+                <strong>Das Geschäft muss halal sein.</strong> Alkohol, Banken, Glücksspiel und Waffen fallen weg.
               </li>
               <li>
                 <strong>Für Zinsen gibt es feste Grenzen.</strong> Die AAOIFI erlaubt höchstens 30 % Schulden mit Zinsen und 5 % verbotene Einnahmen. Die meisten Gelehrten sind strenger.
@@ -681,7 +664,7 @@ const SindAktienHalal = () => {
         <section>
           <H2 id={H.welche.id}>{H.welche.text}</H2>
           <Fliesstext>
-            <p>Aktien sind also halal. Aber nicht jede. Jede Aktie geht durch zwei Filter: erst das Geschäft der Firma, dann ihre Zinsen.</p>
+            <p>Haram wird eine Aktie, wenn das Geschäft der Firma verboten ist oder sie zu viel mit Zinsen macht. Jede Aktie geht durch zwei Filter: erst das Geschäft der Firma, dann ihre Zinsen.</p>
           </Fliesstext>
           <H3 id={H.branchen.id}>{H.branchen.text}</H3>
           <Fliesstext>
@@ -692,13 +675,16 @@ const SindAktienHalal = () => {
           <Fliesstext>
             <p>Auffällig: Auch Klonen steht drauf. Unter „Finanzwesen“ fallen Banken und Versicherungen.</p>
             <p>Viele Gelehrte zählen auch Waffen und Rüstung dazu, auch wenn diese Aktien in den letzten Jahren gut liefen. Auf der Liste dieses Fonds stehen sie nicht.</p>
+            <p>
+              Welche einzelnen Aktien infrage kommen, steht unter <TL to="/blog/halal-aktien">{beitragName("/blog/halal-aktien")}</TL>.
+            </p>
           </Fliesstext>
         </section>
 
         <section>
           <H2 id={H.zinsen.id}>{H.zinsen.text}</H2>
           <Fliesstext>
-            <p>Viele große Firmen haben Kredite bei Banken oder Geld auf Zinskonten. Die meisten Gelehrten sind hier streng: Macht die Firma irgendetwas mit Zinsen, fällt die Aktie weg.</p>
+            <p>Die meisten Gelehrten sind hier streng: Macht die Firma irgendetwas mit Zinsen, fällt die Aktie weg. Viele große Firmen haben Kredite bei Banken oder Geld auf Zinskonten.</p>
             <p>Die AAOIFI, eine Organisation für Regeln im islamischen Finanzwesen, setzt dagegen feste Grenzen. Mit solchen Grenzen arbeiten zertifizierte Halal ETFs:</p>
           </Fliesstext>
           <div className={TABELLE_KLASSE}>
@@ -744,15 +730,16 @@ const SindAktienHalal = () => {
           <H2 id={H.pruefen.id}>{H.pruefen.text}</H2>
           <Fliesstext>
             <p>
-              Musst du das alles selbst prüfen? Nein. Die Regeln sind klar, und meist prüft sie schon jemand für dich. Du musst nur wissen, wo. Fonds, die das für dich prüfen lassen, heißen auch
-              scharia-konforme ETFs.
+              Nein. Die Regeln sind klar, und meist prüft sie schon jemand für dich. Du musst nur wissen, wo. Fonds, die das für dich prüfen lassen, heißen auch scharia-konforme ETFs.
             </p>
           </Fliesstext>
           <H3 id={H.etf.id}>{H.etf.text}</H3>
           <Fliesstext>
             <p>
-              Zertifiziert, viele Firmen auf einmal, auch mit 100 € im Monat. Du musst gar nichts selbst prüfen. Welche es gibt und was sie kosten, steht unter{" "}
-              <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
+              Zertifiziert, viele Firmen auf einmal, auch mit 100 € im Monat. Du musst gar nichts selbst prüfen. Der günstigste kostet {pz(guenstigsterKosten)} im Jahr.
+            </p>
+            <p>
+              Welche es gibt und was sie kosten, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
             </p>
             <p>
               Hinter jedem dieser ETFs steht eine Prüfstelle. Den Nachweis des Anbieters verlinken wir in der <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL> bei jeder Anlage.
@@ -765,7 +752,7 @@ const SindAktienHalal = () => {
               <Base44Link href="/out/zoya" partner>
                 Zoya*
               </Base44Link>{" "}
-              oder Musaffa zeigt dir, ob sie die Regeln erfüllt.
+              oder Musaffa zeigt dir, ob sie die Regeln erfüllt. Wie du einzelne Aktien prüfst, steht unter <TL to="/blog/halal-aktien">{beitragName("/blog/halal-aktien")}</TL>.
             </p>
           </Fliesstext>
           <H3 id={H.vergleich.id}>{H.vergleich.text}</H3>
@@ -788,37 +775,12 @@ const SindAktienHalal = () => {
         </section>
 
         <section>
-          <H2 id={H.liste.id}>{H.liste.text}</H2>
-          <Fliesstext>
-            <p>
-              In unserer Liste stehen {zahlWort(ETFS.length)} Halal ETFs auf Aktien. Der günstigste kostet {pz(guenstigsterKosten)} im Jahr, der teuerste {pz(teuerste)}. Die Spalte „bei 10.000&nbsp;€“ zeigt, was eine
-              Anlage von 10.000&nbsp;€ im Jahr kostet.
-            </p>
-            <p>
-              Ein ETF kauft viele Firmen auf einmal. Wie viele es sind, zeigt die letzte Spalte, Stand {POSITIONEN_STAND}. Mehr zu jedem Fonds steht unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
-            </p>
-          </Fliesstext>
-          <div className={TABELLE_KLASSE}>
-            <RuhigeTabelle
-              merkmalTitel="Halal ETF"
-              beschriftung="Die Halal ETFs auf Aktien unserer Liste mit Kosten im Jahr, Kosten bei 10.000 Euro und Zahl der Positionen"
-              spalten={["Kosten im Jahr", "bei 10.000 €", "Positionen"]}
-              zeilen={ETFS.map((e) => ({
-                schluessel: e.isin,
-                merkmal: <TL to={`/halal-anlagen/${anlageVon(e.isin).slug}`}>{e.name}</TL>,
-                werte: [anlageVon(e.isin).kostenLabel, bei10000(anlageVon(e.isin).kosten), e.positionen.toLocaleString("de-DE")],
-              }))}
-            />
-          </div>
-        </section>
-
-        <section>
           <H2 id={H.kaufen.id}>{H.kaufen.text}</H2>
           <Fliesstext>
             <p>Du brauchst ein Depot bei einem Online-Broker. Dann gehst du in vier Schritten vor.</p>
             <ol>
               <li>
-                <strong>Depot wählen.</strong> Achte darauf, dass dein Guthaben im Depot keine Zinsen bekommt. Das steht je Depot laut Anbieter im <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+                <strong>Depot wählen.</strong> Achte darauf, dass dein Guthaben im Depot keine Zinsen bekommt. Das zeigt dir je Depot laut Anbieter der Vergleich: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
               </li>
               <li>
                 <strong>Halal ETF suchen.</strong> Gib im Depot die ISIN ein, die zwölfstellige Kennnummer des ETFs. Die ISIN jedes ETFs steht in der <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>.
@@ -831,6 +793,10 @@ const SindAktienHalal = () => {
               </li>
             </ol>
             <p>Einzelne Aktien kaufst du genauso. Prüfe sie vorher mit einer App, wie oben beschrieben.</p>
+            <p>
+              Wie du dein Depot insgesamt aufbaust, steht unter <TL to="/blog/halal-investieren">Halal investieren</TL>. Was dein Depot an Zakat kostet, steht unter{" "}
+              <TL to="/blog/zakat-auf-aktien-etf-krypto">{beitragName("/blog/zakat-auf-aktien-etf-krypto")}</TL>.
+            </p>
           </Fliesstext>
         </section>
 
@@ -861,32 +827,11 @@ const SindAktienHalal = () => {
         </section>
 
         <section>
-          <H2 id={H.weiter.id}>{H.weiter.text}</H2>
-          <Fliesstext>
-            <ul>
-              <li>
-                <TL to="/blog/halal-investieren">Halal investieren</TL>: in vier Schritten ohne Zinsen anfangen, mit Depot, Halal ETF und Sparplan.
-              </li>
-              <li>
-                <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>: jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle.
-              </li>
-              <li>
-                <TL to="/blog/zakat-auf-aktien-etf-krypto">{beitragName("/blog/zakat-auf-aktien-etf-krypto")}</TL>: was dein Depot an Zakat kostet.
-              </li>
-
-              <li>
-                <TL to="/blog/sukuk">{beitragName("/blog/sukuk")}</TL>: wie du Zinsen ersetzt, wenn du nicht nur Aktien willst.
-              </li>
-            </ul>
-          </Fliesstext>
-        </section>
-
-        <section>
           <H2 id={H.depot.id}>{H.depot.text}</H2>
           <Fliesstext>
             <p>
-              Fang mit einem Sparplan auf einen Halal ETF an. Den kaufst du über ein Depot bei einem Online-Broker. {depotOhneZinsen} der {depotAnzahl} Depots aus unserem Vergleich kannst du ohne
-              Zinsen nutzen.
+              Fang mit einem Sparplan auf einen Halal ETF an. Den kaufst du über ein Depot bei einem Online-Broker. {depotOhneZinsen} der {depotAnzahl} Depots aus unserem Vergleich kannst du laut Anbieter
+              ohne Zinsen nutzen.
             </p>
             <p>
               {NR_EINS.name} liegt in unserem Vergleich auf Platz {platzVon(NR_EINS.id)} von {depotAnzahl}. Dort kaufst du {nrEinsEtf.x} der {nrEinsEtf.y} Halal ETFs und Fonds.
@@ -912,7 +857,7 @@ const SindAktienHalal = () => {
           </div>
           <Fliesstext>
             <p>
-              Alle Depots nebeneinander siehst du im <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Sparpläne auf Halal ETFs vergleichst du im{" "}
+              Alle Depots nebeneinander zeigt dir der Vergleich: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Sparpläne auf Halal ETFs vergleichst du im{" "}
               <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
             </p>
           </Fliesstext>
@@ -921,7 +866,7 @@ const SindAktienHalal = () => {
         <Base44Aufruf
           form="eins"
           titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-          satz={`${nrEinsEtf.x} von ${nrEinsEtf.y} Halal-ETFs und Fonds, ohne Zinsen aufs Guthaben.`}
+          satz={`${nrEinsEtf.x} von ${nrEinsEtf.y} Halal-ETFs und Fonds, laut Anbieter ohne Zinsen aufs Guthaben.`}
           knopfText={`Zu ${NR_EINS.name}`}
           ziel={NR_EINS.link!}
           partner

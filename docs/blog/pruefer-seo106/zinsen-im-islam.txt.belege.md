@@ -82,3 +82,4 @@ S-5b80270f: Beleg: ~/Documents/dev/fm-blog-acht/src/data/wissenBeitraege.ts, Nam
 S-657b8f39: Beleg: ~/Documents/dev/fm-blog-acht/src/data/wissenBeitraege.ts, Name des verlinkten Beitrags im Register (Linktext gleich dem Titel der Zielseite), keine eigene Aussage, 2026-12-06
 S-82ca132e: Beleg: ~/Documents/dev/fm-blog-acht/src/data/wissenBeitraege.ts, Name des verlinkten Beitrags im Register (Linktext gleich dem Titel der Zielseite), keine eigene Aussage, 2026-12-06
 S-d2e6e18e: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/ZinsenImIslam.tsx, Satz mit Linktext auf einen Beitrag oder Vergleich ohne eigene Aussage; Anker aus src/data/ankertexte.ts, 2026-12-06
+S-a7be4e0d: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/ZinsenImIslam.tsx, Satz mit Linktext auf einen Beitrag oder Vergleich ohne eigene Aussage; Anker aus src/data/ankertexte.ts, 2026-12-06

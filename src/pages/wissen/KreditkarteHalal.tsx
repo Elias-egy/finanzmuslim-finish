@@ -112,14 +112,14 @@ const FRAGEN: Frage[] = [
     frage: "Ist eine Kreditkarte haram?",
     antwort: [
       "Dazu gibt es zwei Meinungen. Die erste sagt haram, weil du mit der Unterschrift zustimmst, dass die Bank in bestimmten Fällen Zinsen nehmen darf.",
-      "Sheikh Ibrahim Hourani empfiehlt jedem Muslim, dieser Meinung zu folgen. Die zweite erlaubt die Karte bei einer echten Dringlichkeit und unter der Bedingung, dass du nahezu sicher jede Abrechnung vollständig begleichen kannst.",
+      "Gelehrte empfehlen verbreitet, dieser Meinung zu folgen. Die zweite erlaubt die Karte bei einer echten Dringlichkeit und unter der Bedingung, dass du nahezu sicher jede Abrechnung vollständig begleichen kannst.",
     ],
   },
   {
     frage: "Ist eine Debitkarte halal?",
     antwort: [
-      "Ja, im Urteilsrahmen des Kontos, an dem sie hängt, sagt Sheikh Ibrahim Hourani. Bei einer Debitkarte gibst du dein eigenes Guthaben aus, es entsteht kein Darlehen und keine Zinsmöglichkeit.",
-      "Auch Ausstellungs- und Jahresgebühren sind unproblematisch, weil damit eine Dienstleistung bezahlt wird.",
+      "Nach verbreiteter Auffassung ja. Bei einer Debitkarte gibst du dein eigenes Guthaben aus, es entsteht kein Darlehen und keine Zinsmöglichkeit.",
+      "Die Karte teilt das Urteil des Kontos, an dem sie hängt. Auch Ausstellungs- und Jahresgebühren gelten als unproblematisch, weil damit eine Dienstleistung bezahlt wird.",
     ],
   },
   {
@@ -215,7 +215,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Ein Girokonto ohne Zinsen auf dem Guthaben",
+  titel: "Ein Girokonto, laut Anbieter ohne Zinsen auf dem Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -252,7 +252,7 @@ const KreditkarteHalal = () => (
           {DEBIT_KOSTEN} im Monat.
         </p>
         <p>
-          Welche Konten ohne Zinsen und mit Debitkarte laufen, siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>.
+          Welche Konten laut Anbieter ohne Zinsen und mit Debitkarte laufen, zeigt dir der Vergleich: <TL to={GIRO}>{ANKER_GIRO}</TL>.
         </p>
       </Fliesstext>
 
@@ -284,6 +284,7 @@ const KreditkarteHalal = () => (
       <section>
         <H2 id={H.unterschied.id}>{H.unterschied.text}</H2>
         <Fliesstext>
+          <p>Mit der Debitkarte zahlst du von deinem Geld, mit der Kreditkarte von dem der Bank.</p>
           <p>Im Portemonnaie liegt eine Karte mit Visa-Logo. Ist das eine Kreditkarte? Vermutlich nicht.</p>
           <p>Was im Alltag alles „Kreditkarte“ genannt wird, sind zwei völlig verschiedene Produkte, und der Unterschied entscheidet über das islamische Urteil.</p>
         </Fliesstext>
@@ -294,7 +295,7 @@ const KreditkarteHalal = () => (
             spalten={["Debitkarte", "Kreditkarte"]}
             zeilen={[
               { schluessel: "geld", merkmal: "Wessen Geld gibst du aus?", werte: ["deines", "das der Bank"] },
-              { schluessel: "abbuchung", merkmal: "Wann wird abgebucht?", werte: ["sofort", "gesammelt, meist zum Mitte des Folgemonats"] },
+              { schluessel: "abbuchung", merkmal: "Wann wird abgebucht?", werte: ["sofort", "gesammelt, meist Mitte des Folgemonats"] },
               { schluessel: "grenze", merkmal: "Was begrenzt dich?", werte: ["dein Kontostand", "ein Kreditrahmen, den die Bank festlegt"] },
               { schluessel: "zinsen", merkmal: "Kannst du in Zinsen geraten?", werte: ["nein", "ja, sobald du die Abrechnung aufschiebst"] },
             ]}
@@ -312,7 +313,7 @@ const KreditkarteHalal = () => (
         <H2 id={H.debit.id}>{H.debit.text}</H2>
         <Fliesstext>
           <p>
-            Ja. Bei einer Debitkarte gibst du dein eigenes Geld aus. Der Rahmen der Karte ist dein Kontostand. Wenn du bezahlst, beauftragst du deine Bank, den Händler aus deinem Guthaben zu
+            Nach verbreiteter Auffassung ja. Bei einer Debitkarte gibst du dein eigenes Geld aus. Der Rahmen der Karte ist dein Kontostand. Wenn du bezahlst, beauftragst du deine Bank, den Händler aus deinem Guthaben zu
             bezahlen.
           </p>
           <p>Es entsteht kein Darlehen und damit auch keine Zinsfrage.</p>
@@ -351,6 +352,7 @@ const KreditkarteHalal = () => (
             Eine Kreditkarte ohne Zinsen gibt es nur, solange du die Rechnung am Stichtag vollständig begleichst. Dann verlangt die Bank meist nichts zusätzlich. Zinsen entstehen erst, wenn du die
             Abrechnung aufschiebst oder nur einen Teil zahlst.
           </p>
+          <p>Am Vertrag ändert das nach der ersten Meinung nichts.</p>
           <p>Genau diese Möglichkeit ist der Kern des Vertrags: Du unterschreibst, dass die Bank Zinsen nehmen darf, falls dieser Fall eintritt.</p>
           <p>
             Revolving heißt, die Abrechnung nicht vollständig zu zahlen, sondern nur einen Teil, und den Rest verzinst weiterlaufen zu lassen. In Deutschland heißt das oft Teilzahlungsfunktion. Es ist
@@ -392,13 +394,12 @@ const KreditkarteHalal = () => (
               {
                 schluessel: "vorsicht",
                 merkmal: "Wie ist der Ton?",
-                werte: ["Das ist die Grundsatzmeinung, und Gelehrte empfehlen verbreitet, ihr zu folgen.", "Strengere Vertreter erlauben nur, was anders wirklich nicht geht. Auch sie formulieren sehr vorsichtig."],
+                werte: ["Das ist die Grundsatzmeinung, und Gelehrte empfehlen verbreitet, ihr zu folgen.", "Strengere Vertreter setzen noch eine Grenze: nur für das, was anders wirklich nicht geht. Auch die Vertreter dieser Meinung formulieren sehr vorsichtig."],
               },
             ]}
           />
         </div>
         <Fliesstext>
-          <p>Sheikh Ibrahim Hourani empfiehlt jedem Muslim, sich an die erste Meinung zu halten.</p>
           <p>
             Der Fachbegriff für die Dringlichkeit ist <strong>Hajah</strong>. Er meint eine spürbare Erschwernis, nicht eine Unannehmlichkeit. „Ich hätte gerne“ reicht ausdrücklich nicht, und der Wunsch
             nach Meilen oder Punkten erst recht nicht.
@@ -463,6 +464,9 @@ const KreditkarteHalal = () => (
         <H2 id={H.konto.id}>{H.konto.text}</H2>
         <Fliesstext>
           <p>
+            Laut Anbieter zum Beispiel die {NR_EINS.name}, Platz 1 von {giroAnzahl}, Debitkarte {DEBIT_KOSTEN} im Monat.
+          </p>
+          <p>
             Die Karte teilt das Urteil des Kontos. Darum zählt, dass dein Guthaben keine Zinsen bekommt und dir kein Dispo eingeräumt wird. Hier stehen die fünf vorderen Konten unseres Vergleichs mit der
             Debitkarte laut Anbieter.
           </p>
@@ -489,7 +493,7 @@ const KreditkarteHalal = () => (
       <section>
         <H2 id={H.falle.id}>{H.falle.text}</H2>
         <Fliesstext>
-          <p>Es gibt neben der islamischen Frage einen zweiten Grund, vorsichtig zu sein, und der trifft alle gleichermaßen. Ein Kreditrahmen fühlt sich an wie Guthaben. Er ist keins.</p>
+          <p>Weil sich ein Kreditrahmen wie Guthaben anfühlt und keins ist. Das ist neben der islamischen Frage ein zweiter Grund, vorsichtig zu sein, und er trifft alle gleichermaßen.</p>
           <p>Ein Beispiel: Dein Kontostand ist 800 €, der Kreditrahmen der Karte 5.000 €. Dir gehören 800 €. Wer den Rahmen als Plus liest, gibt Geld aus, das er nicht hat.</p>
           <p>
             Der Rahmen ist eine Zusage der Bank, dir Geld zu leihen. Am Abrechnungstag steht die volle Summe auf einmal auf dem Konto zur Abbuchung. Wer dann nicht zahlen kann, landet in der
@@ -508,6 +512,7 @@ const KreditkarteHalal = () => (
       <section>
         <H2 id={H.praktisch.id}>{H.praktisch.text}</H2>
         <Fliesstext>
+          <p>Eine Debitkarte zu einem Konto ohne Zinsen reicht. So gehst du vor:</p>
           <ul>
             <li>
               <strong>Nachsehen, was du hast.</strong> Auf der Karte oder im Vertrag steht Debit oder Credit. Das Visa-Logo sagt nichts.

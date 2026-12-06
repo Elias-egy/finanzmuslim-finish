@@ -451,7 +451,7 @@ const GirokontoOhneZinsen = () => (
             In unserem Vergleich liegt {DEPOT_EINS.anbieter.name} auf Platz {DEPOT_EINS.platz} von {depotAnzahl} Depots, alle siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
           </p>
           <p>
-            Welche Anlagen du im Depot kaufst, steht unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL> und <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
+            Welche Anlagen du im Depot kaufst, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL> und <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
           </p>
         </Fliesstext>
       </section>

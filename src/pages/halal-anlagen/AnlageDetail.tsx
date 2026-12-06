@@ -247,7 +247,7 @@ const AnlageDetail = () => {
           {etfListe.some((e) => e.isin === anlage.isin) && (
             <p className="mt-4 text-[15px]">
               <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
-                Im Vergleich mit {etfListe.length - 1} anderen: Beste Halal ETFs 2026 ›
+                Im Vergleich mit {etfListe.length - 1} anderen: {beitragName("/blog/halal-etf")} ›
               </Link>
             </p>
           )}

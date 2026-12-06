@@ -142,7 +142,7 @@ const VergleichDepot = () => (
     faq={FAQ}
     weiterlesen={[
       /* SEO107 (05-system.md Regel 26): die wichtigsten Beiträge des Bündels „Depot“ zuerst, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite). */
-      ...registerKarten("/blog/halal-investieren", "/blog/halal-etf", "/blog/trade-republic-halal"),
+      ...registerKarten("/blog/halal-investieren", "/blog/halal-etf", "/blog/trade-republic-halal", "/blog/traders-place-erfahrungen", "/blog/halal-aktien"),
       { to: "/blog/sind-aktien-haram", name: beitragName("/blog/sind-aktien-haram"), text: "Wann eine Aktie halal ist und wer das prüft." },
       { to: "/blog/sukuk", name: beitragName("/blog/sukuk"), text: "Was hinter islamischen Anleihen steckt." },
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },

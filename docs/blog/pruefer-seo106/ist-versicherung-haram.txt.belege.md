@@ -71,3 +71,4 @@ S-a2c01de8: Beleg: ~/hourani/positionen/versicherungen.md, ilmCast Ep. 19, 00:15
 
 S-42805877: Beleg: ~/Documents/dev/fm-blog-acht/src/data/wissenBeitraege.ts, Name des verlinkten Beitrags im Register (Linktext gleich dem Titel der Zielseite), keine eigene Aussage, 2026-12-06
 S-df2c33db: Beleg: ~/Documents/dev/fm-blog-acht/src/data/wissenBeitraege.ts, Name des verlinkten Beitrags im Register (Linktext gleich dem Titel der Zielseite), keine eigene Aussage, 2026-12-06
+S-955dcd3e: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/IstVersicherungHaram.tsx, Satz mit Linktext auf einen Beitrag ohne eigene Aussage; Halal-Status der Fonds dort nach ~/Documents/dev/fm-blog-acht/src/data/halalEtfListe.ts, etfListe[0] iShares MSCI World Islamic und Prospekt https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf, 2026-12-06

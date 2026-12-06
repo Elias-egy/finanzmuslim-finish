@@ -77,7 +77,7 @@ describe("/blog/sukuk", () => {
     const hrefs = [...text.querySelectorAll("a")].map((a) => a.getAttribute("href"));
     expect(hrefs.indexOf("/vergleich/depot")).toBeGreaterThanOrEqual(0);
     expect(hrefs.indexOf("/vergleich/depot")).toBeLessThanOrEqual(1);
-    for (const h of ["/halal-anlagen", "/blog/halal-investieren", "/blog/zinsen-im-islam", "/blog/halal-gold-kaufen", "/blog/sind-aktien-haram"]) expect(hrefs, h).toContain(h);
+    for (const h of ["/halal-anlagen", "/blog/halal-investieren", "/blog/zinsen-im-islam", "/blog/sind-aktien-haram"]) expect(hrefs, h).toContain(h);
     // Ziel der Selbsttest- und Top-3-Aufrufe wie im Muster
     expect(depotAnzahl).toBeGreaterThan(0);
   });

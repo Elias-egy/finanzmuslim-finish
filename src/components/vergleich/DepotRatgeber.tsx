@@ -369,7 +369,7 @@ export const DepotRatgeber = ({
       <RText>
         Die genaue Zahl je Depot steht oben in der Tabelle. Kosten und Rendite jedes Halal-ETFs findest du im Beitrag{" "}
         <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
-          Beste Halal ETFs 2026
+          {beitragName("/blog/halal-etf")}
         </Link>
         .
       </RText>
@@ -586,7 +586,7 @@ export const DepotRatgeber = ({
         So viele der{" "}
         {sparplanVon} Halal ETFs aus unserem Beitrag{" "}
         <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
-          Beste Halal ETFs 2026
+          {beitragName("/blog/halal-etf")}
         </Link>{" "}
         kannst du dort besparen:
       </RText>

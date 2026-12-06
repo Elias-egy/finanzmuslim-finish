@@ -1,3 +1,5 @@
+import { etfListe } from "@/data/halalEtfListe";
+
 /**
  * Ankertexte der Textlinks in den Blogbeiträgen auf die Vergleiche (SEO81, nach data/seo/LINKS.md „Ankertexte ohne Suchwort“,
  * Google liest am Ankertext, wofür die Zielseite steht). Nur hier ändern: Aufruf-Kasten, Zeile unter der Überschrift
@@ -21,10 +23,13 @@ export const ANKER_VERGLEICH = {
 
 /**
  * Ankertext eines Beitrags, den die Vergleiche verlinken (SEO85): Das Wort „trade republic alternative“ gehört der Kaufseite
- * /blog/trade-republic-halal (B1 Paket 1: dort steht der Abschnitt „Trade Republic Alternative“), der Depot-Vergleich verweist nur mit diesem Anker dorthin. Bewusst getrennt von
- * ANKER_VERGLEICH, das nur die Vergleichsseiten zählt.
+ * /blog/trade-republic-halal (B1 Paket 1). SEO107 E3: der Anker ist jetzt der Title-Tag der Seite („Trade Republic Zinsen deaktivieren: ist es dann halal?“),
+ * weil Linktext und Titel der Zielseite gleich sind (Regel 27). Bewusst getrennt von ANKER_VERGLEICH, das nur die Vergleichsseiten zählt.
  */
 export const ANKER_BEITRAG = {
-  "/blog/trade-republic-halal": "Trade Republic Alternative",
+  /* SEO107 E3 (Regel 27, Linktext = Titel der Zielseite): der Title-Tag der Seite, der Test ankertexteBeitraege.test.tsx hält beide gleich. */
+  "/blog/trade-republic-halal": "Trade Republic Zinsen deaktivieren: ist es dann halal?",
+  /* Title-Tag von /blog/halal-etf, die Zahl aus der Liste wie in HalalEtf.tsx (TITLE_TAG); für Fuß, Menü und Karten mit kurzem Platz. */
+  "/blog/halal-etf": `Halal ETF 2026: die ${etfListe.length} besten Islamic ETFs im Vergleich`,
   "/blog/scalable-capital-vs-trade-republic": "Scalable Capital vs Trade Republic",
 } as const;

@@ -36,6 +36,7 @@ import { zinsHinweis } from "@/data/zinsHinweise";
 import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { fotoDa } from "@/lib/blogFotos";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * D7 „Halal investieren in 2026: der komplette Guide für Anfänger“, erstes Muster der Art „Kompletter Guide“ (SEO103 Nacht, 04.12.2026).
@@ -216,7 +217,7 @@ const FRAGEN: Frage[] = [
     antwort: [
       "Ein normaler ETF kauft auch Banken und Versicherungen. Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen.",
       <>
-        Welche es gibt und was sie kosten, steht unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
+        Welche es gibt und was sie kosten, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
       </>,
     ],
   },
@@ -419,7 +420,7 @@ const HalalInvestieren = () => (
         <Fliesstext>
           <p>
             Ein Halal ETF kauft viele geprüfte Aktien auf einmal. In unserer Liste stehen {zahlWort(ETFS.length)}, der günstigste kostet {pz(beispielKosten)} im Jahr. Welcher zu dir
-            passt, steht unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
+            passt, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
           </p>
         </Fliesstext>
         <H3 id={H.s4.id}>{H.s4.text}</H3>
@@ -449,14 +450,14 @@ const HalalInvestieren = () => (
         <Fliesstext>
           <p>
             Ein normaler ETF kauft auch Banken und Versicherungen. Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen. Welche geprüft sind, steht
-            in unserer Liste unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
+            in unserer Liste unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
           </p>
         </Fliesstext>
         <H3 id={H.etfKosten.id}>{H.etfKosten.text}</H3>
         <Fliesstext>
           <p>
             Die {zahlWort(ETFS.length)} Halal ETFs unserer Liste kosten {pz(etfK.min)} bis {pz(etfK.max)} im Jahr. Bei 10.000&nbsp;€ sind das {bei10000(etfK.min)} bis{" "}
-            {bei10000(etfK.max)}. Alle {zahlWort(ETFS.length)} mit Kosten, Größe und Rendite findest du unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
+            {bei10000(etfK.max)}. Alle {zahlWort(ETFS.length)} mit Kosten, Größe und Rendite findest du unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -480,7 +481,7 @@ const HalalInvestieren = () => (
         <H2 id={H.gold.id}>{H.gold.text}</H2>
         <Fliesstext>
           <p>
-            Sukuk sind islamische Anleihen. Sie kosten in unserer Datenbank {pz(sukukK.min)} bis {pz(sukukK.max)} im Jahr. Mehr dazu unter <TL to="/blog/sukuk">Sukuk</TL>.
+            Sukuk sind islamische Anleihen. Sie kosten in unserer Datenbank {pz(sukukK.min)} bis {pz(sukukK.max)} im Jahr. Mehr dazu unter <TL to="/blog/sukuk">{beitragName("/blog/sukuk")}</TL>.
           </p>
           <p>
             Gold kaufst du im Depot als ETC. ETCs sind Wertpapiere auf Gold oder Silber, die du wie ETFs kaufst. Die {zahlWort(GOLD.length)} Gold-ETCs unserer Datenbank kosten {pz(goldK.min)} bis {pz(goldK.max)} im Jahr.

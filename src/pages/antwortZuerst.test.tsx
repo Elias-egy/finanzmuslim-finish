@@ -9,6 +9,8 @@ import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
 import IslamischeBankDeutschland from "./blog/IslamischeBankDeutschland";
 import KtBankHalal from "./blog/KtBankHalal";
 import TradeRepublicHalal from "./blog/TradeRepublicHalal";
+import NorisbankErfahrungen from "./blog/NorisbankErfahrungen";
+import TradersPlaceErfahrungen from "./blog/TradersPlaceErfahrungen";
 import { ANTWORT_JE_VERGLEICH, ERSTE_SECHS_JE_VERGLEICH, ERSTER_JE_VERGLEICH, KURZ_JE_VERGLEICH } from "@/data/kiFragen";
 import {
   ERSTER_ABSATZ_MAX,
@@ -122,6 +124,21 @@ const FRAGE_SEITEN: Seite[] = [
     pfad: "/blog/kt-bank-erfahrungen",
     kern: ["KT Bank", "Zins"],
     fragen: ["Ist die KT Bank halal?"],
+  },
+  // SEO107 E3: Erfahrungsseiten der Nacht (Bau-Helfer N1), Frage steht wörtlich als H2.
+  {
+    name: "Norisbank Erfahrungen",
+    Seite: NorisbankErfahrungen,
+    pfad: "/blog/norisbank-erfahrungen",
+    kern: ["Norisbank", "Zins"],
+    fragen: ["Ist die Norisbank für Muslime geeignet?"],
+  },
+  {
+    name: "Traders Place Erfahrungen",
+    Seite: TradersPlaceErfahrungen,
+    pfad: "/blog/traders-place-erfahrungen",
+    kern: ["Traders Place", "Zins"],
+    fragen: ["Ist Traders Place für Muslime geeignet?"],
   },
   {
     name: "Trade Republic halal",

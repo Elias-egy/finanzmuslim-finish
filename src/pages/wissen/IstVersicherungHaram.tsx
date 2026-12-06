@@ -872,7 +872,7 @@ const IstVersicherungHaram = () => (
             </li>
           </ol>
           <p>
-            Welche Fonds es gibt, steht unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>. Die Grundlagen findest du unter <TL to="/blog/halal-investieren">Halal investieren</TL>.
+            Welche Fonds es gibt, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>. Die Grundlagen findest du unter <TL to="/blog/halal-investieren">Halal investieren</TL>.
           </p>
         </Fliesstext>
       </section>

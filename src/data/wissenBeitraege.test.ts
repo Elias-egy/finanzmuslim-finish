@@ -7,6 +7,13 @@ import { TITEL as TITEL_BANK } from "@/pages/blog/IslamischeBankDeutschland";
 import { H1_TITEL as TITEL_SCALABLE } from "@/pages/blog/ScalableVsTradeRepublic";
 import { H1_TITEL as TITEL_S_BROKER } from "@/pages/blog/SBrokerVsTradeRepublic";
 import { TITEL as TITEL_KT } from "@/pages/blog/KtBankHalal";
+import { TITEL as TITEL_TRADE_REPUBLIC } from "@/pages/blog/TradeRepublicHalal";
+import { TITEL as TITEL_NORISBANK } from "@/pages/blog/NorisbankErfahrungen";
+import { TITEL as TITEL_TRADERS_PLACE } from "@/pages/blog/TradersPlaceErfahrungen";
+import { TITEL as TITEL_ZAKAT } from "@/pages/blog/Zakat";
+import { TITEL as TITEL_SPENDEN } from "@/pages/blog/SpendenImIslam";
+import { TITEL as TITEL_GOLDSPARPLAN } from "@/pages/blog/Goldsparplan";
+import { TITEL as TITEL_HALAL_AKTIEN } from "@/pages/blog/HalalAktien";
 import { BEITRAEGE_ZURUECK, ZURUECKGESTELLT } from "./zurueckgestellt";
 
 /* SEO43: /wissen wird /blog. Das Register, die Sitemap und die Weiterleitungen müssen dieselben Adressen tragen,
@@ -24,6 +31,8 @@ const datei = (slug: string) => {
   // SEO103 Nacht: Muster Guide (D7) und Erfahrung (C5).
   if (slug === "halal-investieren") return "src/pages/blog/HalalInvestieren.tsx";
   if (slug === "trade-republic-halal") return "src/pages/blog/TradeRepublicHalal.tsx";
+  // SEO107 E3: die sechs neuen Beiträge der Nacht liegen unter src/pages/blog.
+  if (["norisbank-erfahrungen", "traders-place-erfahrungen", "zakat", "spenden-im-islam", "goldsparplan", "halal-aktien"].includes(slug)) return `src/pages/blog/${name}.tsx`;
   return `src/pages/wissen/${name}.tsx`;
 };
 
@@ -86,6 +95,8 @@ describe("Blog-Register", () => {
     expect(name("scalable-capital-vs-trade-republic")).toBe(TITEL_SCALABLE);
     expect(name("s-broker-vs-trade-republic")).toBe(TITEL_S_BROKER);
     expect(name("kt-bank-erfahrungen")).toBe(TITEL_KT);
+    // SEO107 E3 (Z04): die H1 heißt jetzt „Trade Republic Zinsen deaktivieren: …“, das Register zieht nach.
+    expect(name("trade-republic-halal")).toBe(TITEL_TRADE_REPUBLIC);
   });
 
   // SEO107 Nacht (E2): auch die 16 umgezogenen Wissensbeiträge tragen als Namen in der Übersicht wortgleich die H1 ihrer Seite.
@@ -99,6 +110,23 @@ describe("Blog-Register", () => {
     for (const slug of umgezogen) {
       const b = wissenBeitraege.find((x) => x.slug === slug)!;
       const h1 = readFileSync(datei(slug), "utf8").match(/export const TITEL = "([^"]*)"/)?.[1];
+      expect(b.name, slug).toBe(h1);
+      expect(b.datum, slug).toBe("6. Dezember 2026");
+    }
+  });
+
+  // SEO107 E3: die sechs neuen Beiträge der Nacht tragen als Namen wortgleich die H1 und das Datum der 6. Dezember 2026.
+  it("der Name der sechs neuen Beiträge der Nacht ist wortgleich die H1 der Seite und das Datum der 6. Dezember 2026", () => {
+    const soll: Record<string, string> = {
+      "norisbank-erfahrungen": TITEL_NORISBANK,
+      "traders-place-erfahrungen": TITEL_TRADERS_PLACE,
+      "zakat": TITEL_ZAKAT,
+      "spenden-im-islam": TITEL_SPENDEN,
+      "goldsparplan": TITEL_GOLDSPARPLAN,
+      "halal-aktien": TITEL_HALAL_AKTIEN,
+    };
+    for (const [slug, h1] of Object.entries(soll)) {
+      const b = wissenBeitraege.find((x) => x.slug === slug)!;
       expect(b.name, slug).toBe(h1);
       expect(b.datum, slug).toBe("6. Dezember 2026");
     }

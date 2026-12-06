@@ -120,9 +120,9 @@ describe("/blog/spenden-im-islam", () => {
     const c = zeige();
     const hrefs = [...c.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")!);
     for (const p of ["/blog/zakat", "/zakat-rechner", "/blog/zinsen-im-islam", "/blog/ertraege-reinigen"]) expect(hrefs, p).toContain(p);
-    // /blog/zakat kommt mit der Seite N17 derselben Nacht; die Hauptsitzung hängt sie ein. Alle übrigen Adressen gibt es heute als Route.
+    // Alle Adressen sind Routen (SEO107 E3: /blog/zakat ist eingehängt).
     for (const h of hrefs) {
-      if (h.startsWith("http") || h.startsWith("#") || h === "/blog/zakat") continue;
+      if (h.startsWith("http") || h.startsWith("#")) continue;
       expect(routeDa(h), `Route fehlt oder Weiterleitung: ${h}`).toBe(true);
     }
     expect(LINKTEXT.zakat).toBe(ZAKAT_TITEL);

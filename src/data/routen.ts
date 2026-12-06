@@ -106,6 +106,13 @@ export const festeRouten: Route[] = [
   // SEO103 Nacht: erste Muster der Arten „Kompletter Guide“ (D7) und „Erfahrung“ (C5), ENDSYSTEM 2.5 und 2.4. Noch nicht live.
   { pfad: "/blog/halal-investieren", quelle: ["src/pages/blog/HalalInvestieren.tsx", "src/data/depotRatgeber.ts", "src/data/halalEtfListe.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/trade-republic-halal", quelle: ["src/pages/blog/TradeRepublicHalal.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // SEO107 E3 (06.12.2026): sechs neue Beiträge der Nacht.
+  { pfad: "/blog/norisbank-erfahrungen", quelle: ["src/pages/blog/NorisbankErfahrungen.tsx", "src/pages/blog/bankDaten.ts", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  { pfad: "/blog/traders-place-erfahrungen", quelle: ["src/pages/blog/TradersPlaceErfahrungen.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  { pfad: "/blog/halal-aktien", quelle: ["src/pages/blog/HalalAktien.tsx", "src/data/top100Aktien.ts", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  { pfad: "/blog/goldsparplan", quelle: ["src/pages/blog/Goldsparplan.tsx", "src/data/edelmetallVergleich.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  { pfad: "/blog/zakat", quelle: ["src/pages/blog/Zakat.tsx", "src/data/nisab.json"], changefreq: "monthly", prioritaet: "0.8" },
+  { pfad: "/blog/spenden-im-islam", quelle: ["src/pages/blog/SpendenImIslam.tsx"], changefreq: "monthly", prioritaet: "0.7" },
   wissenBeitrag("zinsen-im-islam", "ZinsenImIslam.tsx"),
   wissenBeitrag("sind-aktien-haram", "SindAktienHalal.tsx"),
   wissenBeitrag("halal-gold-kaufen", "HalalGoldKaufen.tsx"),

@@ -3,6 +3,7 @@ import { messungAktiv, oeffneBanner } from "@/lib/messung";
 import { Wordmark } from "@/components/Wordmark";
 import { FacebookLogo, InstagramLogo, TikTokLogo, YouTubeLogo } from "@/components/site/SocialLogos";
 import type { NavEntry } from "@/components/site/navData";
+import { ANKER_BEITRAG } from "@/data/ankertexte";
 
 
 const Soon = ({ label }: { label: string }) => (
@@ -26,7 +27,7 @@ const Item = ({ item }: { item: NavEntry }) =>
 
 const blog: NavEntry[] = [
   { label: "Alle Beiträge", to: "/blog" },
-  { label: "Beste Halal ETFs 2026", to: "/blog/halal-etf" },
+  { label: ANKER_BEITRAG["/blog/halal-etf"], to: "/blog/halal-etf" },
   { label: "Zinsen im Islam", to: "/blog/zinsen-im-islam" },
   { label: "Halal Starter Guide", to: "/guide" },
   { label: "Halal-Anlagen", to: "/halal-anlagen" },

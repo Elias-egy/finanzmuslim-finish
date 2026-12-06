@@ -144,7 +144,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Ist Trading haram?",
     antwort: [
-      "Ja, bei Hebel, Leerverkäufen, Futures, CFDs und Forex. Sheikh Ibrahim Hourani nennt das islamische Urteil dazu haram.",
+      "Nach verbreiteter Auffassung ja, bei Hebel, Leerverkäufen, Futures, CFDs und Forex.",
       <>
         Kaufen und halten von Aktien ist eine eigene Frage. Sie steht unter <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.
       </>,
@@ -153,8 +153,8 @@ const FRAGEN: Frage[] = [
   {
     frage: "Ist Forex-Trading halal?",
     antwort: [
-      "Nein, laut Sheikh Ibrahim Hourani nicht. Es werden keine Währungen übergeben, sondern Kursverhältnisse gehandelt, und rentabel wird das erst durch den Hebel, also ein Darlehen des Brokers.",
-      "Dazu kommen Leerverkäufe, Termingeschäfte und CFDs, die jeweils eigene Probleme haben. Das gesamte Konstrukt beschreibt er als Wette, nicht als Handel.",
+      "Nach verbreiteter Auffassung nicht. Es werden keine Währungen übergeben, sondern Kursverhältnisse gehandelt, und rentabel wird das erst durch den Hebel, also ein Darlehen des Brokers.",
+      "Dazu kommen Leerverkäufe, Termingeschäfte und CFDs, die jeweils eigene Probleme haben. Gelehrte, die sich damit befasst haben, beschreiben das gesamte Konstrukt als Wette, nicht als Handel.",
     ],
   },
   {
@@ -168,21 +168,21 @@ const FRAGEN: Frage[] = [
     frage: "Warum ist der Hebel ein Problem?",
     antwort: [
       "Weil er ein Kredit ist. Der Broker leiht dir Geld, damit du ein Vielfaches deines Einsatzes bewegen kannst, und verdient daran über Gebühren und Finanzierungskosten.",
-      "Die Nutzung des Hebels ist laut Sheikh Ibrahim Hourani mit Einstimmigkeit der Gelehrten haram. Zudem wäre das Geschäft ohne ihn für Privatleute gar nicht rentabel.",
+      "Gelehrte beschreiben die Nutzung des Hebels als einstimmig unzulässig. Zudem wäre das Geschäft ohne ihn für Privatleute gar nicht rentabel.",
     ],
   },
   {
     frage: "Sind CFDs haram?",
     antwort: [
-      "Ja, laut Sheikh Ibrahim Hourani. Bei einem CFD wird nichts gekauft und nichts geliefert, du vereinbarst mit dem Broker lediglich, dass die Kursdifferenz ausgeglichen wird.",
-      "Das ist eine Wette in Vertragsform.",
+      "Nach verbreiteter Auffassung ja. Bei einem CFD wird nichts gekauft und nichts geliefert, du vereinbarst mit dem Broker lediglich, dass die Kursdifferenz ausgeglichen wird.",
+      "Das ist eine Wette in Vertragsform, und Gelehrte ordnen sie entsprechend ein.",
     ],
   },
   {
     frage: "Was ist ein islamisches Trading-Konto?",
     antwort: [
       "Ein Konto, bei dem der Broker die Swap-Gebühr streicht, also den Zinsausgleich für über Nacht gehaltene Positionen.",
-      "Alles andere bleibt: Hebel, Leerverkäufe, CFDs und die Wettstruktur. Einen kleinen Teil zu ändern macht das Geschäft nicht islamisch, und meist wird die Gebühr durch eine andere ersetzt.",
+      "Alles andere bleibt: Hebel, Leerverkäufe, CFDs und die Wettstruktur. Einen kleinen Teil zu ändern macht das Geschäft nicht islamisch.",
     ],
   },
   {
@@ -262,7 +262,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot, ohne Zinsen aufs Guthaben",
+  titel: "Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -298,7 +298,7 @@ const TradingForexCfd = () => (
           {pz(guenstigsterKosten)} im Jahr.
         </p>
         <p>
-          Es sieht aus wie Handel, funktioniert aber wie eine Wette. Welche Depots Aktien und ETFs ohne Hebel und ohne Zinsen aufs Guthaben führen, steht im{" "}
+          Es sieht aus wie Handel, funktioniert aber wie eine Wette. Welche Depots Aktien und ETFs ohne Hebel führen und laut Anbieter ohne Zinsen aufs Guthaben, zeigt dir der Vergleich:{" "}
           <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>
@@ -331,9 +331,8 @@ const TradingForexCfd = () => (
       <section>
         <H2 id={H.haram.id}>{H.haram.text}</H2>
         <Fliesstext>
-          <p>
-            Trading ist kein einzelnes Geschäft, sondern ein Baukasten. Jedes Stück darin hat sein eigenes Problem, und keines davon lässt sich einfach weglassen.
-          </p>
+          <p>Nach verbreiteter Auffassung ja, sobald einer von vier Bausteinen drin ist: Hebel, Leerverkauf, Termingeschäft oder CFD.</p>
+          <p>Trading ist kein einzelnes Geschäft, sondern ein Baukasten. Jedes Stück darin hat sein eigenes Problem, und keines davon lässt sich einfach weglassen.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -374,7 +373,7 @@ const TradingForexCfd = () => (
       <section>
         <H2 id={H.forex.id}>{H.forex.text}</H2>
         <Fliesstext>
-          <p>Nein. Forex heißt Währungstausch, und das klingt nach Geldwechsel. Es sind aber zwei Dinge, die nur denselben Namen tragen.</p>
+          <p>Nach verbreiteter Auffassung nein. Forex heißt Währungstausch, und das klingt nach Geldwechsel. Es sind aber zwei Dinge, die nur denselben Namen tragen.</p>
           <p>
             Du besitzt keine Währung und kommst nur mit dem Geld heraus, mit dem du hineingegangen bist. Gehandelt werden <strong>Währungspaare</strong>, also Kursverhältnisse. Nicht Geld.
           </p>
@@ -402,7 +401,7 @@ const TradingForexCfd = () => (
       <section>
         <H2 id={H.hebel.id}>{H.hebel.text}</H2>
         <Fliesstext>
-          <p>Ein Hebel klingt nach einer technischen Einstellung. Er ist ein Kredit. Der Broker leiht dir Geld, damit du eine größere Position eröffnen kannst, als dein Guthaben hergibt.</p>
+          <p>Weil der Hebel ein Kredit des Brokers ist. Er leiht dir Geld, damit du eine größere Position eröffnen kannst, als dein Guthaben hergibt.</p>
         </Fliesstext>
         <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
           <IlluHebel />
@@ -411,7 +410,7 @@ const TradingForexCfd = () => (
           </figcaption>
         </figure>
         <Fliesstext>
-          <p>Das Benutzen des Hebels ist mit Einstimmigkeit der Gelehrten haram.</p>
+          <p>Gelehrte beschreiben den Hebel als einstimmig unzulässig.</p>
           <p>
             Der Grund ist nicht die Größe der Position, sondern die Struktur: Der Broker gibt Geld und bekommt mehr zurück, in Form von Gebühren und Finanzierungskosten.
           </p>
@@ -421,7 +420,7 @@ const TradingForexCfd = () => (
             <a href={QUELLEN.esma} rel="noopener">
               ESMA
             </a>{" "}
-            am 27.03.2018 beschlossen.
+            im März 2018 für die EU festgelegt.
           </p>
           <p>Broker außerhalb der EU werben mit weit höheren Werten. Die Begrenzung ändert die islamische Bewertung nicht, sie begrenzt nur, wie schnell das Konto leer ist.</p>
         </Fliesstext>
@@ -431,7 +430,7 @@ const TradingForexCfd = () => (
         <H2 id={H.cfd.id}>{H.cfd.text}</H2>
         <Fliesstext>
           <p>
-            Ja. CFD heißt Contract for Difference, auf Deutsch Differenzkontrakt. Du und der Broker vereinbaren, dass derjenige dem anderen die Kursdifferenz zahlt, der falsch lag.
+            Nach verbreiteter Auffassung ja. CFD heißt Contract for Difference, auf Deutsch Differenzkontrakt. Du und der Broker vereinbaren, dass derjenige dem anderen die Kursdifferenz zahlt, der falsch lag.
           </p>
           <p>Es wird nichts gekauft, nichts geliefert und nichts besessen. Das ist eine Wette in Vertragsform.</p>
           <p>
@@ -478,6 +477,7 @@ const TradingForexCfd = () => (
       <section>
         <H2 id={H.konto.id}>{H.konto.text}</H2>
         <Fliesstext>
+          <p>Ein islamisches Konto ist ein Konto, bei dem der Broker die Swap-Gebühr streicht.</p>
           <p>
             Wer eine Position über Nacht hält, zahlt oder bekommt eine <strong>Swap-Gebühr</strong>. Dahinter steckt der Zinsunterschied zwischen den beiden Währungen. Es ist Zins, und er heißt bei manchen
             Brokern sogar so.
@@ -487,10 +487,7 @@ const TradingForexCfd = () => (
             ändert sich nichts.
           </p>
           <p>Ein Bruchteil eines Geschäfts zu ändern macht das Geschäft nicht islamisch. Alles andere bleibt, wie es war.</p>
-          <p>
-            Der Hebel bleibt, die Shorts bleiben, die CFDs bleiben, und die Wettstruktur bleibt. Meist wird die Swap-Gebühr außerdem durch eine andere Gebühr ersetzt, eine Haltegebühr oder einen erweiterten
-            Spread. Wer nachrechnet, findet sie.
-          </p>
+          <p>Der Hebel bleibt, die Shorts bleiben, die CFDs bleiben, und die Wettstruktur bleibt.</p>
           <p>
             Absicherungen wie Verlustbegrenzungen oder garantierte Stopps sind sinnvoller Verbraucherschutz. Sie machen aus einer Wette keinen Handel.</p>
         </Fliesstext>
@@ -500,8 +497,13 @@ const TradingForexCfd = () => (
         <H2 id={H.zahlen.id}>{H.zahlen.text}</H2>
         <Fliesstext>
           <p>
-            Es gibt bei diesem Thema eine Besonderheit: Die Anbieter müssen selbst veröffentlichen, wie es ihren Kunden ergeht.
+            Bei IG verlieren laut{" "}
+            <a href={QUELLEN.ig} rel="noopener">
+              Risikohinweis
+            </a>{" "}
+            {QUELLEN.igVerlust} der Privatkundenkonten Geld mit CFDs.
           </p>
+          <p>Es gibt bei diesem Thema eine Besonderheit: Die Anbieter müssen selbst veröffentlichen, wie es ihren Kunden ergeht.</p>
           <p>
             Wer in der EU CFDs anbietet, muss laut{" "}
             <a href={QUELLEN.esma} rel="noopener">
@@ -509,13 +511,7 @@ const TradingForexCfd = () => (
             </a>{" "}
             auf der eigenen Website angeben, welcher Anteil der Privatkonten mit Verlust handelt.
           </p>
-          <p>
-            Bei IG stehen laut{" "}
-            <a href={QUELLEN.ig} rel="noopener">
-              Risikohinweis
-            </a>{" "}
-            {QUELLEN.igVerlust}. Diese Zahl steht auf derselben Seite, auf der mit Freiheit und finanzieller Unabhängigkeit geworben wird.
-          </p>
+          <p>Die Zahl von IG steht auf derselben Seite, auf der mit Freiheit und finanzieller Unabhängigkeit geworben wird.</p>
           <p>Es lohnt, sie einmal bewusst zu suchen, bevor man einer Anzeige glaubt.</p>
           <p>Das System lebt davon, dass laufend neue, meist junge Leute Geld hineintragen, das sie sich nicht leisten können zu verlieren.</p>
         </Fliesstext>
@@ -524,6 +520,7 @@ const TradingForexCfd = () => (
       <section>
         <H2 id={H.daytrading.id}>{H.daytrading.text}</H2>
         <Fliesstext>
+          <p>Mit Hebel oder Leerverkauf ja. Ohne beides bleibt es ein Kauf, auch wenn Gelehrte das Verhalten kritisch bewerten.</p>
           <p>
             Daytrading ist das kurzfristige Kaufen und Verkaufen von Aktien. Ohne Hebel und ohne Leerverkauf kaufst du echte Anteile, das bleibt ein Kauf.
           </p>
@@ -538,11 +535,7 @@ const TradingForexCfd = () => (
       <section>
         <H2 id={H.traden.id}>{H.traden.text}</H2>
         <Fliesstext>
-          <p>
-            Mit Hebel, CFDs, Leerverkäufen oder Forex gar nicht. Sheikh Ibrahim Hourani kennt keinen Gelehrten, der das Geschäft kennt und es für halal erklärt hat. Ein Weg, es halal zu gestalten, ist für ihn
-            nicht vorstellbar.
-          </p>
-          <p>Was bleibt, ist, echte Anteile ohne Hebel zu kaufen. Dafür brauchst du ein Depot. So ordnen sich die Fälle ein:</p>
+          <p>Mit Hebel, CFDs, Leerverkäufen oder Forex gar nicht. Was bleibt, ist, echte Anteile ohne Hebel zu kaufen. Dafür brauchst du ein Depot. So ordnen sich die Fälle ein:</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -578,7 +571,7 @@ const TradingForexCfd = () => (
               {
                 schluessel: "leerverkauf",
                 merkmal: "Wetten auf fallende Kurse",
-                werte: ["nein", "Beim Leerverkauf verkaufst du etwas, das dir nicht gehört, und verdienst daran, dass es anderen schlechter geht."],
+                werte: ["nein", "Beim Leerverkauf verkaufst du etwas, das dir nicht gehört, und verdienst daran, dass es anderen schlechter geht. Gelehrte beurteilen das als besonders schwere Form der Wette."],
               },
               {
                 schluessel: "krypto",
@@ -625,7 +618,7 @@ const TradingForexCfd = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${nrEinsEtf.x} von ${nrEinsEtf.y} Halal-ETFs und Fonds, ohne Zinsen aufs Guthaben.`}
+        satz={`${nrEinsEtf.x} von ${nrEinsEtf.y} Halal-ETFs und Fonds, laut Anbieter ohne Zinsen aufs Guthaben.`}
         knopfText={`Zu ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

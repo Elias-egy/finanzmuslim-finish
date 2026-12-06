@@ -6,6 +6,7 @@ import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import nisabDaten from "@/data/nisab.json";
 import { nisabEuro } from "@/lib/nisab";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { beitragName } from "@/data/wissenBeitraege";
 
 const eur = (n: number) =>
   n.toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -157,7 +158,7 @@ const UnterDemRechner = () => (
       {/* SEO106 (Linkplan): Zubringer für den Gold-Beitrag und den Gold-Vergleich. K-Korr4 (Prüfung 5, S2): Linktext wie der Title
           der Zielseite („Halal Gold kaufen“), ohne die Schablone „wo du es im Depot kaufst“. */}
       <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
-        Mehr zu Gold steht in <TextLink to="/blog/halal-gold-kaufen">Halal Gold kaufen</TextLink>, die Depots dafür unter{" "}
+        Mehr zu Gold steht in <TextLink to="/blog/halal-gold-kaufen">{beitragName("/blog/halal-gold-kaufen")}</TextLink>, die Depots dafür unter{" "}
         <TextLink to="/vergleich/edelmetalle">Edelmetalle kaufen: Depots im Vergleich</TextLink>.
       </p>
     </div>
@@ -239,6 +240,10 @@ const Zakatrechner = () => (
               Nisab überschreitet und ein volles Mondjahr über dieser Schwelle geblieben ist. Wer
               darunter liegt, zahlt keine Zakat. Verbindlichkeiten, die kurzfristig fällig werden,
               werden nach verbreiteter Auffassung vorher abgezogen.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Wer zahlt, wie viel es ist und an wen sie geht, steht in{" "}
+              <TextLink to="/blog/zakat">{beitragName("/blog/zakat")}</TextLink>.
             </p>
           </div>
 

@@ -501,7 +501,7 @@ const VergleichEdelmetalle = () => (
     weiterlesen={[
       /* SEO107 (05-system.md Regel 26): die Gold-Wissensbeiträge des Bündels zuerst, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite).
          /blog/goldsparplan (N02) kommt dazu, sobald es die Seite gibt. */
-      ...registerKarten("/blog/halal-gold-kaufen", "/blog/nisab"),
+      ...registerKarten("/blog/halal-gold-kaufen", "/blog/goldsparplan", "/blog/nisab"),
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
       // SEO106 (Linkplan): Satz aus dem Beitragsregister (wissenBeitraege).
       { to: "/blog/zakat-auf-aktien-etf-krypto", name: beitragName("/blog/zakat-auf-aktien-etf-krypto"), text: "Rechne aus, was dein Depot an Zakat kostet." },

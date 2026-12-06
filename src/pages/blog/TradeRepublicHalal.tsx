@@ -28,6 +28,7 @@ import { FLATEX_RISIKO, flatexWertHinweis, istFlatexDepot, istFlatexLink } from 
 import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { fotoDa } from "@/lib/blogFotos";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * C5 „Ist Trade Republic halal? Erfahrungen 2026 mit Zinsen, Kosten und Halal ETFs“, erstes Muster der Art „Erfahrung und Deep Dive“ (SEO103 Nacht, 04.12.2026).
@@ -64,7 +65,7 @@ const DEPOT = "/vergleich/depot";
 /** SEO107 Regel 7: Rubrik über die Props an den Kopf, dieselbe Stufe im Schema der Brotkrumen. */
 const RUBRIK = { rubrik: "Depot", ziel: DEPOT };
 const VEROEFFENTLICHT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
-const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
+const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Anlageberatung. Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
 
@@ -377,7 +378,7 @@ const FRAGEN: Frage[] = [
       `Du kaufst dort ${trE.x} der ${trE.y} Halal ETFs und Fonds aus unserem Vergleich.`,
       `Es sind ${reihe(TR_ETFS)}.`,
       <>
-        Was sie kosten, steht unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
+        Was sie kosten, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
       </>,
     ],
   },
@@ -659,18 +660,18 @@ const TradeRepublicHalal = () => (
           <p>{DERIVATE}</p>
           {/* SEO106 (Linkplan): der Abschnitt behandelt Derivate, Zubringer für den Trading-Beitrag. */}
           <p>
-            Warum Hebel und Wetten auf Kurse wegfallen, steht in <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
+            Warum Hebel und Wetten auf Kurse wegfallen, steht in <TL to="/blog/trading-forex-cfd">{beitragName("/blog/trading-forex-cfd")}</TL>.
           </p>
         </Fliesstext>
         <H3 id={H.auswahl.id}>{H.auswahl.text}</H3>
         <Fliesstext>
           <p>
             Reichen dir {trE.x} Halal ETFs, passt Trade Republic.{TR_ETFS.includes("iShares MSCI World Islamic") ? " Darunter ist der iShares MSCI World Islamic." : ""} Welcher ETF wofür passt, steht unter{" "}
-            <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
+            <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
           </p>
           {/* SEO107 Regel 25: zweites Geschwister im Bündel Depot, der Guide. */}
           <p>
-            Wie du als Anfänger startest, steht in <TL to="/blog/halal-investieren">Halal investieren: der komplette Guide für Anfänger</TL>.
+            Wie du als Anfänger startest, steht in <TL to="/blog/halal-investieren">{beitragName("/blog/halal-investieren")}</TL>.
           </p>
         </Fliesstext>
       </section>

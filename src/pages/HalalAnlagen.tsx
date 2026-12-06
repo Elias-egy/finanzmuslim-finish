@@ -26,6 +26,7 @@ import { regionFuer } from "@/data/anlageRegion";
 import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 import { inGruppen, type Gruppe } from "@/lib/anlageGruppen";
 import { beitragName } from "@/data/wissenBeitraege";
+import { etfListe } from "@/data/halalEtfListe";
 
 const BauartHilfe = () => (
   <Popover>
@@ -265,6 +266,10 @@ const HalalAnlagen = () => {
               hier bei Fonds. Eine Zeile spart ihm den Rücksprung. */}
           <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
             Du suchst einzelne Aktien?{" "}
+            <Link to="/blog/halal-aktien" className="font-semibold text-primary hover:underline">
+              {beitragName("/blog/halal-aktien")}
+            </Link>
+            . Die ganze Liste:{" "}
             <Link to="/vorlagen/top-100-halal-aktien/voll-8mq4" className="font-semibold text-primary hover:underline">
               100 bekannte Aktien, einzeln geprüft
             </Link>
@@ -531,7 +536,7 @@ const HalalAnlagen = () => {
           </h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {[
-              { to: "/blog/halal-etf", name: "Beste Halal ETFs 2026", text: "Acht Halal ETFs mit Kosten und Rendite." },
+              { to: "/blog/halal-etf", name: beitragName("/blog/halal-etf"), text: `${etfListe.length} Halal ETFs mit Kosten und Rendite.` },
               { to: "/blog/sind-aktien-haram", name: beitragName("/blog/sind-aktien-haram"), text: "Wann eine Aktie halal ist und wer das prüft." },
               { to: "/blog/sukuk", name: beitragName("/blog/sukuk"), text: "Was hinter islamischen Anleihen steckt." },
               { to: "/blog/halal-gold-kaufen", name: beitragName("/blog/halal-gold-kaufen"), text: "Fünf Wege von Barren bis Gold-ETC." },

@@ -26,7 +26,7 @@ import { KT_FILIALEN, KT_FILIALEN_QUELLE, karteMitPreis, zeilenGegen } from "./b
 /**
  * /blog/kt-bank-erfahrungen (Datei und Export heißen weiter KtBankHalal), umgebaut am 06.12.2026 (SEO107 Nacht, Bau-Helfer G1) nach Bauzettel 2
  * (data/seo/nacht-2026-12-06/06-bauzettel-bank-und-kt.md) und Elias' Wortlaut vom 06.12. („Was die Bank selbst sagt, interessiert ja niemanden … Wir wollen ja wissen,
- * was Erfahrungsberichte sind und so.“). Die Hauptsitzung zieht die Adresse von /blog/kt-bank-halal auf /blog/kt-bank-erfahrungen um.
+ * was Erfahrungsberichte sind und so.“). Die Adresse ist /blog/kt-bank-erfahrungen (früher /blog/kt-bank-halal, nie live; SEO107 E1).
  *
  * Art: Anbieter-Beitrag Erfahrungen (05-system.md 3.3). Halal-Seite und Erfahrungen sind eine Seite, damit sich nichts kannibalisiert.
  * Hauptwort „kt bank erfahrungen“ (210, KD 10). Elias hat kein Konto bei der KT Bank: keine Ich-Erfahrung, nie „getestet“, nie „meine Erfahrung“.

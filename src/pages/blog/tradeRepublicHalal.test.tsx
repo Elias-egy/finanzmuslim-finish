@@ -43,7 +43,7 @@ describe("/blog/trade-republic-halal", () => {
     expect(TITLE_TAG).not.toMatch(/2026/);
     expect(TITEL.startsWith("Trade Republic Zinsen deaktivieren")).toBe(true);
     expect(c.querySelector('[data-vorlage="beitragstext"] p')!.textContent!.startsWith("Trade Republic Zinsen deaktivieren:")).toBe(true);
-    pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "05.12.2026" });
+    pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "06.12.2026" });
     // SEO104: das Erfahrungsbild, EIN Querformat-Bild aus einer Datei (Elias SEO103-04), Teilen-Bild dasselbe
     const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-foto"]')!;
     expect(bild.getAttribute("src")).toBe("/bilder/blog/trade-republic-halal/titelbild.jpg");

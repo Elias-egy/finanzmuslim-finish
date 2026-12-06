@@ -4,6 +4,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import HalalInvestieren, { DATEN_AUSSAGEN, ETFS, META, TITEL, TITLE_TAG } from "./HalalInvestieren";
 import { nbsp, pruefeAufrufe, pruefeBilderUndLinks, pruefeKopf, pruefeText } from "./musterPruefung";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /** SEO103 Nacht: Muster „Kompletter Guide“ D7 nach ENDSYSTEM.md 2.5 Vorlage 1. */
 describe("/blog/halal-investieren", () => {
@@ -29,7 +30,7 @@ describe("/blog/halal-investieren", () => {
   it("M17: „Islamic“ im Namen ist kein Erkennungszeichen, der Text verweist auf die geprüfte Liste", () => {
     const c = zeige();
     expect(c.textContent).not.toMatch(/Du erkennst ihn meist/);
-    expect(c.textContent).toMatch(/Welche geprüft sind, steht in unserer Liste unter Beste Halal ETFs 2026/);
+    expect(c.textContent).toContain(`Welche geprüft sind, steht in unserer Liste unter ${beitragName("/blog/halal-etf")}`);
   });
 
   it("Titel wortgleich die Karte D7, ein H1, Title-Tag unter 60 und mit „Halal investieren“ vorn, Meta 150 bis 160", () => {

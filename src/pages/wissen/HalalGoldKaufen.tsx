@@ -729,6 +729,9 @@ const HalalGoldKaufen = () => (
         <Fliesstext>
           <p>Einen Sparplan mit Prüfung haben wir gefunden: INAIA aus Deutschland lässt seinen Gold- und Silbersparplan von einer Prüfstelle in Dubai nach den AAOIFI-Kriterien zertifizieren.</p>
           <p>Für Auvesta und SOLIT haben wir keinen solchen Nachweis gefunden. Das heißt nicht, dass ihre Verträge unzulässig wären, es heißt, dass du sie selbst prüfen musst.</p>
+          <p>
+            Wie du jeden Monat Gold als Gold-ETC im Depot kaufst, steht in <TL to="/blog/goldsparplan">{beitragName("/blog/goldsparplan")}</TL>.
+          </p>
         </Fliesstext>
       </section>
 
@@ -822,7 +825,7 @@ const HalalGoldKaufen = () => (
             Dort liegt {NR_EINS.name} vorn{NR_EINS_RM ? ", und du kaufst dort den Gold-ETC der Royal Mint" : ""}. Alle Depots findest du unter <TL to={EDELMETALLE}>{ANKER_VERGLEICH[EDELMETALLE]}</TL>.
           </p>
           <p>
-            Mehr zu den Anlagen steht in <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
+            Mehr zu den Anlagen steht in <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
           </p>
         </Fliesstext>
       </section>

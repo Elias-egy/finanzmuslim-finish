@@ -38,6 +38,7 @@ import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, depotOhneZinsen, depotReihe, depotSiegerId, tradeRepublic } from "@/data/depotRatgeber";
 import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
 import { fotoDa } from "@/lib/blogFotos";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * Versus „mit drei“ nach dem Muster ScalableVsTradeRepublic.tsx (Elias SEO102-15: „die neue Blockvorlage ist die endgültige Vorlage“), Auftrag SEO103-8
@@ -326,7 +327,7 @@ const FRAGEN: Frage[] = [
       <>
         Bei Smartbroker+ kaufst du {smE.x} der {smE.y} Halal ETFs und Fonds aus unserem Vergleich, dazu alle {smS.y} islamischen Anleihen (Sukuk).
         {DATEN_AUSSAGEN.smFehlenVierHsbc ? " Es fehlen die vier Halal ETFs von HSBC." : ""} Was die Fonds kosten, steht unter{" "}
-        <Base44Link href="/blog/halal-etf">Beste Halal ETFs 2026</Base44Link>.
+        <Base44Link href="/blog/halal-etf">{beitragName("/blog/halal-etf")}</Base44Link>.
       </>,
       <>Bei Trade Republic sind es {trE.x} der {trE.y}.</>,
       <>
@@ -715,7 +716,7 @@ const SBrokerVsTradeRepublic = () => (
           </ul>
           <p>
             <strong>Vorn: S Broker.</strong> Smartbroker+ hat {smE.x - trE.x} Halal ETFs und Fonds mehr als Trade Republic. Was die Fonds kosten,
-            steht unter <Base44Link href="/blog/halal-etf">Beste Halal ETFs 2026</Base44Link>.
+            steht unter <Base44Link href="/blog/halal-etf">{beitragName("/blog/halal-etf")}</Base44Link>.
           </p>
         </Fliesstext>
 

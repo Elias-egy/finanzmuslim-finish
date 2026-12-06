@@ -26,14 +26,14 @@ import { beitragName } from "@/data/wissenBeitraege";
  * Karte rechts, Schluss. Gleiche Datei, gleicher Default-Export, gleiche Adresse. Zahlen der Depots kommen aus den Daten, nie von Hand.
  * Die Rechnung des Zakat Rechners bleibt unverändert (zwei Bemessungen, ein Viertel für langfristig gehaltene Anteile, Vorgabe Elias 10.11.2026).
  * Die Bauliste vermerkt eine Abweichung zu den Positionen von Hourani (Aktien bei Buy-and-Hold, Schulden): Entscheid Elias vor Ausbau.
- * Darum steht, was ohne Quelle war, als Aussage über den Rechner oder neutral; was wegfiel, steht in der Notiz bau-w4.md (Vault data/seo/nacht-2026-12-06/).
+ * Nach der Prüfung P2b (06.12.2026) gilt die alte Fassung als Maß: Aussagen, Gelehrten-Nennung und Schutzregeln stehen wie im alten Beitrag; die Notiz
+ * steht in bau-w4.md (Vault data/seo/nacht-2026-12-06/), Abschnitt „Nacharbeit nach P2b“.
  * Religiöse Aussagen stehen mit ihrer Quelle in docs/blog/pruefer-seo106/zakat-auf-aktien-etf-krypto.txt.belege.md.
  */
 
 const PFAD = "/blog/zakat-auf-aktien-etf-krypto";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
-const KRYPTO = "/vergleich/krypto";
 const EDELMETALLE = "/vergleich/edelmetalle";
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
@@ -64,9 +64,9 @@ export const DATEN_AUSSAGEN = {
 /* ------------------------------------------------------------------ */
 
 /** H1: Hauptwort „Zakat auf Aktien“ wortgleich vorn (Bauliste L32), Jahr nur in der H1 (05-system Regel 4: Muslim-Thema). */
-export const TITEL = "Zakat auf Aktien, ETFs und Krypto berechnen 2026";
-/** Title-Tag wie bisher auf dem Zweig, ohne Jahr. */
-export const TITLE_TAG = "Zakat auf Aktien, ETFs und Krypto berechnen";
+export const TITEL = "Zakat auf Aktien, ETFs und Krypto 2026: So rechnest du";
+/** Title-Tag ohne Jahr; „berechnen“ weicht „So rechnest du“, weil „zakat berechnen“ dem Zakat Rechner gehört (Bauliste N17, P2b Z9). */
+export const TITLE_TAG = "Zakat auf Aktien, ETFs und Krypto: So rechnest du";
 export const META =
   "Zakat auf Aktien: So rechnest du 2,5 Prozent auf Depot, ETFs, Krypto und Gold, wann dein Stichtag gilt, welche Schulden du abziehst und wohin das Geld geht.";
 
@@ -74,7 +74,6 @@ const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   berechnen: { id: "zakat-berechnen", text: "Wie berechne ich Zakat auf Aktien und ETFs?" },
   zaehlt: { id: "was-zaehlt-mit", text: "Was zählt zur Zakat und was nicht?" },
-  ab: { id: "ab-wann-zakat", text: "Ab wann muss ich Zakat zahlen?" },
   stichtag: { id: "ein-stichtag", text: "Braucht neues Geld ein eigenes Zakat-Jahr?" },
   krypto: { id: "krypto-sukuk-gold", text: "Wie ist es bei Krypto, Sukuk und Gold?" },
   schulden: { id: "welche-schulden", text: "Welche Schulden darf ich abziehen?" },
@@ -93,8 +92,9 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Muss man Zakat auf Aktien und ETFs zahlen?",
     antwort: [
-      "Unser Zakat Rechner rechnet Aktien und ETFs mit. Strittig ist, worauf du die 2,5 Prozent rechnest.",
-      "Wer die Anteile zum Weiterverkauf hält, nimmt den vollen Kurswert. Für langfristig gehaltene Anteile setzt unser Zakat Rechner ein Viertel des Depotwerts an.",
+      "Ja, Aktien und Fondsanteile gehören zum zakatpflichtigen Vermögen. Strittig ist nur die Bemessung.",
+      "Wer die Anteile zum Weiterverkauf hält, zahlt nach verbreiteter Auffassung 2,5 Prozent auf den vollen Kurswert.",
+      "Für langfristig gehaltene Anteile setzt unser Zakat Rechner ein Viertel des Depotwerts an.",
     ],
   },
   {
@@ -108,28 +108,46 @@ export const FRAGEN: Frage[] = [
     frage: "Zählt mein Girokonto mit?",
     antwort: [
       "Ja. Für die Zakat braucht es vollständiges Eigentum, also Eigentum und Verfügungsgewalt.",
-      "Das Guthaben liegt zwar bei der Bank, du kannst aber jederzeit überweisen, abheben und bezahlen. Diese Verfügung genügt, deshalb zählt das Konto mit.",
+      "Das Guthaben liegt zwar bei der Bank, du kannst aber jederzeit überweisen, abheben und bezahlen. Diese Verfügung genügt, deshalb zählt das Konto vollständig mit.",
+    ],
+  },
+  {
+    frage: "Braucht jedes neue Geld ein eigenes Zakat-Jahr?",
+    antwort: [
+      "Klassisch hatte neu hinzugekommenes Vermögen einen eigenen Zeitraum.",
+      "Heute lässt sich nicht mehr nachvollziehen, aus welchem Geld welche Ausgabe bezahlt wurde, weil alles über dasselbe Konto läuft.",
+      "Deshalb nehmen Gelehrte einen einzigen Stichtag für das gesamte Vermögen, auch für den Lohn vom Vormonat.",
+    ],
+  },
+  {
+    frage: "Darf ich die Zakat früher zahlen?",
+    antwort: [
+      "Ja. Zu früh zu zahlen ist unproblematisch, und bei der Sammelrechnung über einen einzigen Stichtag passiert das ohnehin für Teile des Vermögens.",
+      "Zu spät zu zahlen ist dagegen ein Fehler, den Gelehrte einhellig rügen.",
     ],
   },
   {
     frage: "Welche Schulden darf ich abziehen?",
     antwort: [
-      "Unser Zakat Rechner zieht kurzfristig fällige Schulden ab. Bei einem langlaufenden Vertrag ist das der Teil, der im kommenden Jahr fällig wird, nicht die gesamte Restschuld.",
+      "Nach verbreiteter Auffassung die kurzfristig fälligen Verbindlichkeiten.",
+      "Bei einem langlaufenden Vertrag wird üblicherweise nur der Teil abgezogen, der im kommenden Jahr fällig wird, nicht die gesamte Restschuld.",
     ],
   },
   {
     frage: "Kann ich die Zakat an eine Moschee geben?",
     antwort: [
-      "Nein. Ein Gelehrter rät, die Zakat nicht selbst in ein Projekt zu geben. In Deutschland ist der sichere Weg, sich an die ersten beiden Gruppen zu halten, also an Arme und Bedürftige.",
-      "Falsch gegebene Zakat gilt als nicht gezahlt.",
+      "Für den Bau oder den Unterhalt einer Moschee nicht. Der Koran nennt in Sure at-Tauba acht Empfängergruppen, und Bauprojekte gehören nicht dazu.",
+      "In Deutschland ist der sichere Weg, sich an die ersten beiden Gruppen zu halten, also an Arme und Bedürftige.",
+      "Falsch gegebene Zakat gilt als nicht gezahlt und muss erneut gegeben werden.",
     ],
   },
   {
     frage: "Ist die Bereinigung meiner Aktienerträge Teil der Zakat?",
     antwort: [
+      "Nein, das sind zwei verschiedene Dinge. Zakat ist eine Pflicht auf dein Vermögen, für die du Lohn erwartest.",
+      "Die Bereinigung gibt einen Ertragsanteil zurück, der dir nie zustand, und wird nicht angerechnet.",
       <>
-        Nein, das sind zwei verschiedene Dinge. Die Bereinigung gibt einen Ertragsanteil weiter, der dir nie zustand. Mehr dazu steht unter{" "}
-        <TL to="/blog/ertraege-reinigen">Aktienbereinigung</TL>.
+        Beides fällt praktischerweise auf denselben Termin, weil du die Zahlen ohnehin vor dir hast. Mehr dazu steht unter <TL to="/blog/ertraege-reinigen">Aktienbereinigung</TL>.
       </>,
     ],
   },
@@ -183,7 +201,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot, ohne Zinsen aufs Guthaben",
+  titel: "Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -216,7 +234,7 @@ const ZakatAufAktienEtfKrypto = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Zakat auf Aktien: Die Zakat beträgt 2,5 Prozent, sobald dein Vermögen ein volles Mondjahr über dem Nisab liegt. Wie du dein Depot ansetzt, rechnet der Zakat Rechner für dich aus.
+          Zakat auf Aktien: 2,5 Prozent, wenn dein Vermögen ein volles Mondjahr über dem Nisab liegt. Zum Handel zählt der volle Depotwert, bei langfristigem Halten rechnet unser Zakat Rechner mit einem Viertel.
         </p>
         <p>
           Für dein Depot: {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen, zum Beispiel bei {NR_EINS.name}. Welche das sind, steht unter{" "}
@@ -228,7 +246,7 @@ const ZakatAufAktienEtfKrypto = () => (
         <H2 id={H.kurz.id}>{H.kurz.text}</H2>
         <Fliesstext>
           <ul>
-            <li>Zakatpflichtig sind Geld, Währungen, Gold und Silber, dazu Krypto. Unser Zakat Rechner rechnet auch Aktien, ETFs und Sukuk mit.</li>
+            <li>Zakatpflichtig ist, was Geld ist oder wie Geld wirkt. Was du benutzt statt verkaufst, zählt nicht.</li>
             <li>Zwei Bedingungen: über dem Nisab, und das ein volles Mondjahr lang.</li>
             <li>Heute gilt ein einziger Stichtag für das gesamte Vermögen, auch für den Lohn vom Vormonat.</li>
             <li>Depot langfristig gehalten: im Zakat Rechner ein Viertel des Werts. Zum Handel: der volle Wert.</li>
@@ -244,7 +262,7 @@ const ZakatAufAktienEtfKrypto = () => (
         <H2 id={H.berechnen.id}>{H.berechnen.text}</H2>
         <Fliesstext>
           <p>Du rechnest 2,5 Prozent auf den Wert deines Depots am Stichtag, der Zakat Rechner rechnet das für beide Fälle. Welcher Wert gilt, hängt davon ab, ob du die Anteile handelst oder langfristig hältst.</p>
-          <p>Aktien und Fondsanteile rechnet unser Zakat Rechner mit. Strittig ist, worauf du die 2,5 Prozent rechnest. Und das hängt daran, warum du sie hältst.</p>
+          <p>Dass Aktien und Fondsanteile zakatpflichtig sind, ist unstrittig. Strittig ist nur, worauf du die 2,5 Prozent rechnest. Und das hängt daran, warum du sie hältst.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -275,41 +293,40 @@ const ZakatAufAktienEtfKrypto = () => (
           <p>Derselbe Depotwert, zwei Bemessungen. Die Absicht entscheidet, nicht die Höhe.</p>
           <p>Das Viertel ist eine Näherung, kein feststehender Wert. Wer es genauer will, liest die Bilanz der Firma und rechnet den Anteil selbst aus.</p>
           <p>Bei einem breiten ETF mit hunderten Positionen ist das nicht machbar, deshalb rechnet unser Zakat Rechner dort mit der Näherung.</p>
-          <p>Wer unsicher ist, nimmt die höhere Bemessung. Wer wechselt, sollte es nicht jedes Jahr neu tun: eine Absicht, ein Weg, dabei bleiben.</p>
+          <p>Im Zweifel nimmst du die höhere Bemessung. Zu viel gegeben zu haben ist der kleinere Fehler.</p>
+          <p>Und wer wechselt, sollte es nicht jedes Jahr neu tun: eine Absicht, ein Weg, dabei bleiben.</p>
         </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.zaehlt.id}>{H.zaehlt.text}</H2>
         <Fliesstext>
-          <p>Zakatpflichtig sind Geld, Währungen, Gold und Silber. Dazu zählt Krypto. Unser Zakat Rechner rechnet auch Aktien, ETFs und Sukuk mit.</p>
-          <p>Die Regel dahinter heißt vollständiges Eigentum. Sie hat zwei Bedingungen: Dir muss die Sache gehören, und du musst über sie verfügen können.</p>
+          <p>Alles, was Geld ist oder wie Geld wirkt: Bargeld, Guthaben, Fremdwährung, Gold und Silber, Handelsware, dazu Aktien, ETFs, Sukuk und Krypto.</p>
+          <p>Nicht mit zählt, was du benutzt und nicht zum Verkauf hältst: die eigene Wohnung, das Auto, Möbel, Werkzeug.</p>
+          <p>Die Regel dahinter heißt vollständiges Eigentum, und sie hat zwei Bedingungen: Dir muss die Sache gehören, und du musst über sie verfügen können. Beides zusammen.</p>
+          <p>Vollständiges Eigentum ist Eigentum und Verfügungsgewalt in einer Hand. Was dir gehört, worüber du aber nicht verfügen kannst, zählt nicht mit.</p>
+          <p>Umgekehrt zählt mit, worüber du jederzeit verfügen kannst.</p>
+          <p>
+            <strong>Warum das Girokonto mitzählt.</strong> Streng genommen liegt dein Geld nicht bei dir, sondern bei der Bank. Du kannst aber jederzeit überweisen, abheben und bezahlen.
+          </p>
+          <p>Diese Verfügung genügt, deshalb zählt das Konto vollständig mit. Dasselbe gilt für dein Depot.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel="Was"
-            beschriftung="Was in die Zakat-Rechnung geht: Bargeld und Girokonto, Fremdwährung, Gold und Silber, Krypto, Aktien und ETFs, Sachen, die du benutzt, und gesperrte Guthaben"
-            spalten={["Zählt es mit?", "Warum"]}
+            beschriftung="Was in die Zakat-Rechnung geht und was nicht: Bargeld und Girokonto, Gold und Silber, Aktien, ETFs und Sukuk, Krypto, Handelsware, Wohnung, Auto, Betriebsmittel, gesperrte Guthaben, geliehenes Geld"
+            spalten={["Zählt es mit?"]}
             zeilen={[
-              {
-                schluessel: "konto",
-                merkmal: "Bargeld und Girokonto",
-                werte: ["Ja", "Das Konto liegt bei der Bank, du kannst aber jederzeit überweisen, bezahlen und abheben."],
-              },
-              { schluessel: "waehrung", merkmal: "Fremdwährung", werte: ["Ja", "Währungen gehören zu den Finanzmitteln."] },
-              { schluessel: "gold", merkmal: "Gold und Silber", werte: ["Ja", "Gold und Silber gehören zu den Finanzmitteln."] },
-              { schluessel: "krypto", merkmal: "Krypto", werte: ["Ja", "Ob Währung oder Handelsware, beides ist zakatpflichtig."] },
-              { schluessel: "aktien", merkmal: "Aktien, ETFs, Sukuk", werte: ["Im Zakat Rechner ja", "Wie viel davon, hängt von deiner Absicht ab, siehe die zwei Bemessungen oben."] },
-              {
-                schluessel: "benutzt",
-                merkmal: "Wohnung, Auto, Möbel, die du selbst nutzt",
-                werte: ["Nicht im Zakat Rechner", "Was du benutzt und nicht verkaufst, geht dort nicht ein."],
-              },
-              {
-                schluessel: "gesperrt",
-                merkmal: "Eine Rente, auf die du noch nicht zugreifen kannst",
-                werte: ["Nein, bis du verfügen kannst", "Dir fehlt die zweite Bedingung, die Verfügung."],
-              },
+              { schluessel: "konto", merkmal: "Bargeld, Girokonto, Fremdwährung", werte: ["Ja"] },
+              { schluessel: "gold", merkmal: "Gold und Silber, auch als physisch hinterlegtes Wertpapier", werte: ["Ja"] },
+              { schluessel: "aktien", merkmal: "Aktien, ETFs, Sukuk", werte: ["Ja"] },
+              { schluessel: "krypto", merkmal: "Krypto", werte: ["Ja"] },
+              { schluessel: "handel", merkmal: "Handelsware, also alles zum Weiterverkauf", werte: ["Ja"] },
+              { schluessel: "wohnung", merkmal: "Selbst bewohnte Wohnung oder Haus", werte: ["Nein"] },
+              { schluessel: "auto", merkmal: "Auto, Möbel, Kleidung, Werkzeug", werte: ["Nein"] },
+              { schluessel: "betrieb", merkmal: "Betriebsmittel, die du nutzt statt verkaufst", werte: ["Nein"] },
+              { schluessel: "gesperrt", merkmal: "Eine Rente, auf die du noch nicht zugreifen kannst", werte: ["Nein"] },
+              { schluessel: "geliehen", merkmal: "Geliehenes Geld, das du zurückgeben musst", werte: ["Nein"] },
             ]}
           />
         </div>
@@ -317,33 +334,6 @@ const ZakatAufAktienEtfKrypto = () => (
 
       {/* Aufruf 2: Selbsttest der Depots (05-system Regel 15 b). */}
       <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
-
-      <section>
-        <H2 id={H.ab.id}>{H.ab.text}</H2>
-        <Fliesstext>
-          <p>Zakat wird erst fällig, wenn zwei Dinge zusammenkommen. Dein Vermögen liegt über einer Grenze, und es liegt dort ein volles Mondjahr lang.</p>
-          <ol>
-            <li>
-              <strong>Der Nisab wird erreicht.</strong> Die Grenze ist in Gewicht festgelegt, nicht in Euro. Der Tag, an dem du sie überschreitest, ist dein Stichtag. Welche Grenze gilt,
-              steht unter <TL to="/blog/nisab">Nisab 2026: ab welchem Vermögen Zakat fällig wird</TL>.
-            </li>
-            <li>
-              <strong>Ein volles Mondjahr vergeht.</strong> Das islamische Jahr ist rund elf Tage kürzer als das gregorianische. Der Stichtag wandert deshalb jedes Jahr im Kalender
-              nach vorne. Notiere ihn im islamischen Kalender, nicht als „immer im März“.
-            </li>
-            <li>
-              <strong>Am Stichtag wird gerechnet.</strong> Alles zusammenzählen, was mitzählt, kurzfristig fällige Schulden abziehen, davon 2,5 Prozent.
-            </li>
-          </ol>
-          <p>
-            <strong>Mondjahr.</strong> Ein volles islamisches Jahr über dem Nisab. Fällst du zwischendurch darunter, beginnt die Zählung neu.
-          </p>
-          <p>Steigt dagegen nur der Nisab selbst, weil der Goldpreis steigt, rät ein Gelehrter, die Zählung nicht neu zu beginnen.</p>
-          <p>
-            <strong>2,5 Prozent sind ein Vierzigstel.</strong> Von vierzig Teilen gibst du einen ab, und neununddreißig bleiben.
-          </p>
-        </Fliesstext>
-      </section>
 
       <section>
         <H2 id={H.stichtag.id}>{H.stichtag.text}</H2>
@@ -386,16 +376,26 @@ const ZakatAufAktienEtfKrypto = () => (
                   "Unter Gelehrten wird diskutiert, ob Krypto eine Währung oder eine Handelsware ist. Für die Zakat spielt das keine Rolle: Beides ist zakatpflichtig.",
                 ],
               },
-              { schluessel: "sukuk", merkmal: "Sukuk", werte: ["Zählt im Depot mit", "Unser Zakat Rechner nimmt Sukuk mit ihrem Wert am Stichtag zum Depotwert."] },
+              {
+                schluessel: "sukuk",
+                merkmal: "Sukuk",
+                werte: ["Zählt mit", "Sukuk verbriefen einen Anteil an einem realen Vermögenswert. Sie zählen mit ihrem Wert am Stichtag zum zakatpflichtigen Vermögen."],
+              },
               {
                 schluessel: "gold",
                 merkmal: "Gold und Silber",
-                werte: ["Marktwert", "Barren, Münzen und physisch hinterlegte Wertpapiere zählen mit ihrem Marktwert am Stichtag, nicht mit dem Kaufpreis."],
+                werte: [
+                  "Marktwert",
+                  "Barren, Münzen und physisch hinterlegte Wertpapiere zählen mit ihrem Marktwert am Stichtag, nicht mit dem Kaufpreis. Bei getragenem Schmuck gehen die Auffassungen auseinander: Die hanafitische Schule zählt ihn mit, andere Schulen nehmen ihn aus.",
+                ],
               },
               {
                 schluessel: "immo",
                 merkmal: "Eine Immobilie",
-                werte: ["Kommt darauf an", "Unser Zakat Rechner rechnet keine Immobilie mit. Ob und wie sie zählt, hängt davon ab, ob du sie bewohnst, vermietest oder zum Weiterverkauf hältst."],
+                werte: [
+                  "Kommt darauf an",
+                  "Die selbst bewohnte Wohnung zählt nicht. Eine Wohnung, die du vermietest, zählt selbst auch nicht, wohl aber die Mieteinnahmen, die am Stichtag noch da sind. Eine Immobilie, die du zum Weiterverkauf gekauft hast, ist Handelsware und zählt mit dem vollen Wert.",
+                ],
               },
               {
                 schluessel: "bav",
@@ -407,8 +407,7 @@ const ZakatAufAktienEtfKrypto = () => (
         </div>
         <Fliesstext>
           <p>
-            Ob du eine bestimmte Münze überhaupt halten solltest, ist eine andere Frage. Sie steht unter <TL to="/blog/ist-bitcoin-halal">{beitragName("/blog/ist-bitcoin-halal")}</TL>. Eine Übersicht der
-            Börsen steht im <TL to={KRYPTO}>Krypto Börsen Vergleich</TL>.
+            Ob eine bestimmte Münze in Frage kommt, ist eine andere Frage. Sie steht unter <TL to="/blog/ist-bitcoin-halal">{beitragName("/blog/ist-bitcoin-halal")}</TL>.
           </p>
           <p>
             Was ein Sukuk ist, steht unter <TL to="/blog/sukuk">{beitragName("/blog/sukuk")}</TL>. Wie du Gold als Wertpapier im Depot hältst, siehst du unter{" "}
@@ -420,18 +419,19 @@ const ZakatAufAktienEtfKrypto = () => (
       <section>
         <H2 id={H.schulden.id}>{H.schulden.text}</H2>
         <Fliesstext>
-          <p>
-            Unser Zakat Rechner zieht kurzfristig fällige Schulden ab, aber nicht in voller Höhe. Bei einem langlaufenden Vertrag ist das der Teil, der im kommenden Jahr zu zahlen ist,
-            nicht die ganze Restsumme.
-          </p>
+          <p>Schulden mindern die Bemessung, aber nicht in voller Höhe. Abgezogen wird nach verbreiteter Auffassung das, was kurzfristig fällig ist.</p>
+          <p>Bei einem langlaufenden Vertrag ist das der Teil, der im kommenden Jahr zu zahlen ist, nicht die ganze Restsumme.</p>
           <ul>
-            <li>Abgezogen werden offene Rechnungen, ausstehende Miete und die Nachzahlung, die diesen Monat kommt.</li>
-            <li>Von einem laufenden Ratenvertrag wird der Teil abgezogen, der im nächsten Jahr fällig wird.</li>
-            <li>Nicht abgezogen wird die gesamte Restschuld eines langjährigen Vertrags.</li>
-            <li>Nicht abgezogen werden Ausgaben, die erst geplant sind. Ein Urlaub im Sommer ist keine Schuld.</li>
+            <li>Ja: offene Rechnungen, ausstehende Miete, die Nachzahlung, die diesen Monat kommt.</li>
+            <li>Ja: von einem laufenden Ratenvertrag der Teil, der im nächsten Jahr fällig wird.</li>
+            <li>Nein: nicht die gesamte Restschuld eines langjährigen Vertrags. Sonst hätte fast niemand mehr eine Bemessung.</li>
+            <li>Nein: kein Abzug für Ausgaben, die erst geplant sind. Ein Urlaub im Sommer ist keine Schuld.</li>
           </ul>
           <p>
-            Ein dauerhafter Dispo ist ein Zinsvertrag. Wie du herauskommst, steht unter <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>.
+            <strong>Wer im Minus lebt, hat eine andere Baustelle.</strong> Ein dauerhafter Dispo ist eine Zinsschuld, und die gehört vor die Zakat-Rechnung, nicht in sie.
+          </p>
+          <p>
+            Wie du herauskommst, steht unter <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -444,20 +444,23 @@ const ZakatAufAktienEtfKrypto = () => (
             Regeln setzen genau das voraus.
           </p>
           <p>
-            Ohne diese Struktur rät ein Gelehrter, bei zwei Gruppen zu bleiben, den Armen und den Bedürftigen. Über sie entscheidet niemand für dich. Du selbst legst nicht fest, ob
-            etwa Schuldner oder Reisende in Not bedacht werden.
+            Ohne diese Struktur gilt der praktische Rat: Halte dich an die ersten beiden Gruppen, die Armen und die Bedürftigen. Sie sind unstrittig, und über sie entscheidet niemand
+            für dich.
           </p>
+          <p>Eine einzelne Person kann ohnehin nicht beurteilen, ob etwa Schuldner oder Reisende in Not im richtigen Verhältnis bedacht sind.</p>
           <p>
             <strong>Falsch gegebene Zakat gilt als nicht gezahlt.</strong> Sie muss dann noch einmal gegeben werden.
           </p>
           <ul>
             <li>Ja: an Arme und Bedürftige, direkt oder über eine anerkannte Organisation mit Zakat-Verwendung.</li>
-            <li>Nein: nicht in ein Projekt wie den Bau einer Moschee. Du gibst die Zakat nicht selbst in ein Projekt.</li>
+            <li>Ja: innerhalb der eigenen Verwandtschaft, sofern du für die Person nicht ohnehin unterhaltspflichtig bist.</li>
+            <li>Nein: nicht für den Bau einer Moschee, Korankopien oder allgemeine Vereinsarbeit. Das sind Sadaqa-Zwecke, keine Zakat-Empfänger.</li>
+            <li>Nein: nicht an Eltern, Kinder oder den Ehepartner, für die du ohnehin sorgen musst.</li>
             <li>Nein: nicht mit der Bereinigung deiner Aktienerträge verrechnen. Das sind zwei verschiedene Dinge.</li>
           </ul>
           <p>Der Unterschied zur Bereinigung ist wichtig genug, um ihn einmal auszuschreiben: Zakat ist eine Pflicht auf dein Vermögen, für die du Lohn erwartest.</p>
           <p>
-            Die Bereinigung gibt einen Anteil weiter, der dir nie zustand. Beides wird getrennt gerechnet, siehe <TL to="/blog/ertraege-reinigen">Aktienbereinigung</TL>.
+            Die Bereinigung gibt einen Anteil zurück, der dir nie zustand. Beides wird getrennt gerechnet, siehe <TL to="/blog/ertraege-reinigen">Aktienbereinigung</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -465,6 +468,21 @@ const ZakatAufAktienEtfKrypto = () => (
       <section>
         <H2 id={H.vorgehen.id}>{H.vorgehen.text}</H2>
         <Fliesstext>
+          <p>Am Stichtag zählst du alles Zakatpflichtige zusammen, ziehst kurzfristig fällige Schulden ab und gibst 2,5 Prozent davon. Dafür muss dein Vermögen ein volles Mondjahr über dem Nisab gelegen haben.</p>
+          <p>Zakat wird erst fällig, wenn zwei Dinge zusammenkommen. Dein Vermögen liegt über einer Grenze, und es liegt dort ein volles Mondjahr lang.</p>
+          <p>
+            Die Grenze ist in Gewicht festgelegt, nicht in Euro. Der Tag, an dem du sie überschreitest, ist dein Stichtag. Welche Grenze gilt und warum es zwei gibt, steht unter{" "}
+            <TL to="/blog/nisab">{beitragName("/blog/nisab")}</TL>.
+          </p>
+          <p>
+            Das islamische Jahr ist rund elf Tage kürzer als das gregorianische. Der Stichtag wandert deshalb jedes Jahr im Kalender nach vorne. Notiere ihn im islamischen Kalender, nicht
+            als „immer im März“.
+          </p>
+          <p>
+            Fällst du zwischendurch unter den Nisab, beginnt die Zählung neu. Steigt dagegen nur der Nisab selbst, weil der Goldpreis steigt, gilt das nach verbreiteter Auffassung nicht als
+            Unterschreiten aus eigenem Zutun.
+          </p>
+          <p>Es zählt der Stand an diesem Tag, nicht der Durchschnitt des Jahres. 2,5 Prozent sind ein Vierzigstel: Von vierzig Teilen gibst du einen ab, und neununddreißig bleiben.</p>
           <ol>
             <li>
               <strong>Depotauszug und Kontostand ziehen.</strong> Alles zum selben Tag. Wer das Datum jedes Jahr gleich hält, hat die Arbeit einmal und danach nie wieder.
@@ -490,7 +508,10 @@ const ZakatAufAktienEtfKrypto = () => (
             oder handelst, und der Rechner nimmt die passende Bemessung.
           </p>
           <p>
-            <strong>Und wenn du in den letzten Jahren nie Zakat gezahlt hast?</strong> Nachholen, so gut es geht.
+            Was Zakat ist, wer sie zahlt und an wen sie geht, steht in <TL to="/blog/zakat">{beitragName("/blog/zakat")}</TL>.
+          </p>
+          <p>
+            <strong>Und wenn du in den letzten Jahren nie Zakat gezahlt hast?</strong> Nachholen, so gut es geht. Zakat verjährt nicht, sie bleibt als Schuld bestehen.
           </p>
           <p>Schätze die vergangenen Jahre anhand alter Kontoauszüge und Jahressteuerbescheinigungen, rechne eher großzügig und zahle in Schritten, wenn es auf einmal nicht geht.</p>
           <p>Danach fängst du mit einem festen Stichtag sauber an. Mehr zum Depot steht unter <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.</p>

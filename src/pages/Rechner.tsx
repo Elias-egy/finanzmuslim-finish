@@ -3,6 +3,7 @@ import { Calculator, ChevronRight, Globe, Percent, PiggyBank, Sparkles, Target, 
 import type { LucideIcon } from "lucide-react";
 import Seo from "@/components/Seo";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { beitragName } from "@/data/wissenBeitraege";
 import rechnerRender from "@/assets/rechner-v2.webp";
 
 /** `was`: ein Satz, was der Rechner beantwortet, aus den Beschreibungen der Rechner-Seiten (SEO106, Umbau-Karte rechner). */
@@ -111,6 +112,10 @@ const Rechner = () => (
         Die Grenze für die Zakat steht in{" "}
         <Link to="/blog/nisab" className="font-semibold text-primary hover:underline">
           Nisab 2026: ab welchem Vermögen Zakat fällig wird
+        </Link>
+        . Wer Zakat zahlt und an wen sie geht, steht in{" "}
+        <Link to="/blog/zakat" className="font-semibold text-primary hover:underline">
+          {beitragName("/blog/zakat")}
         </Link>
         . Wo du dein Geld anlegst, zeigt{" "}
         <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">

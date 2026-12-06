@@ -16,8 +16,8 @@ const nb = nbsp;
 const werte = (id: string) => depotAnzeige.find((a) => a.id === id)!.werte as Record<string, unknown>;
 /** Alle Pfade, die App.tsx als Route kennt (kein Link ins Leere). */
 const ROUTEN = new Set([...readFileSync(path.resolve(__dirname, "../../App.tsx"), "utf8").matchAll(/path="([^"]+)"/g)].map((m) => m[1]));
-/** Seiten dieser Nacht, die App.tsx noch nicht kennt (die Hauptsitzung hängt sie ein; danach diese Zeile leeren). */
-const NOCH_NICHT_EINGEHAENGT = new Set<string>(["/blog/traders-place-erfahrungen"]);
+/** Seiten dieser Nacht, die App.tsx noch nicht kennt. SEO107 E3 (06.12.2026): leer, die Seite ist eingehängt. */
+const NOCH_NICHT_EINGEHAENGT = new Set<string>([]);
 
 /**
  * SEO107 Nacht, Bau-Helfer N1 (06.12.2026): /blog/traders-place-erfahrungen (Zeile N01), Art Anbieter-Beitrag Erfahrungen (05-system.md 3.3), im Aufbau von ktBankHalal.test.tsx.
