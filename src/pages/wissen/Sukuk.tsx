@@ -194,7 +194,7 @@ const FRAGEN: Frage[] = [
       "In der Regel nicht. Der Ertrag stammt aus Miete oder Projektgewinn und nicht aus Firmengewinnen, in denen ein unreiner Zinsanteil stecken könnte.",
       "Was der Anbieter dazu schreibt, steht im Jahresbericht.",
       <>
-        Wie die Reinigung bei Aktien geht, steht unter <TL to="/blog/ertraege-reinigen">Dividenden reinigen</TL>.
+        Wie die Reinigung bei Aktien geht, steht unter <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>.
       </>,
     ],
   },
@@ -504,7 +504,7 @@ const Sukuk = () => (
           <RuhigeTabelle
             merkmalTitel="Depot"
             beschriftung="Die fünf vorderen Depots des Depot-Vergleichs mit der Zahl der Sukuk-Fonds, die sie führen, den Kosten pro Order und der niedrigsten Sparrate"
-            spalten={["Platz", "Sukuk-Fonds", "Kosten pro Order", "Sparplan ab"]}
+            spalten={["Platz", "Sukuk-Fonds", "Kosten pro Order", "Sparplan ab"]} kompakt
             zeilen={DEPOTS_VORN.map((a, i) => ({
               schluessel: a.id,
               merkmal: a.name,

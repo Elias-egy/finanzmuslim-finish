@@ -294,7 +294,7 @@ const TradingForexCfd = () => (
     >
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Ist Trading haram? Ja, mit Hebel, CFDs, Leerverkäufen und Forex: Gelehrte nennen das eine Wette, keinen Handel. Echte Anteile ohne Hebel kaufst du im Depot, der {guenstigster.name} kostet{" "}
+          Ist Trading haram? Nach verbreiteter Auffassung ja, mit Hebel, CFDs, Leerverkäufen und Forex: Gelehrte nennen das eine Wette, keinen Handel. Echte Anteile ohne Hebel kaufst du im Depot, der {guenstigster.name} kostet{" "}
           {pz(guenstigsterKosten)} im Jahr.
         </p>
         <p>
@@ -331,8 +331,7 @@ const TradingForexCfd = () => (
       <section>
         <H2 id={H.haram.id}>{H.haram.text}</H2>
         <Fliesstext>
-          <p>Nach verbreiteter Auffassung ja, sobald einer von vier Bausteinen drin ist: Hebel, Leerverkauf, Termingeschäft oder CFD.</p>
-          <p>Trading ist kein einzelnes Geschäft, sondern ein Baukasten. Jedes Stück darin hat sein eigenes Problem, und keines davon lässt sich einfach weglassen.</p>
+          <p>Nach verbreiteter Auffassung ja. Trading ist kein einzelnes Geschäft, sondern ein Baukasten. Jedes Stück darin hat sein eigenes Problem, und keines davon lässt sich einfach weglassen.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -373,7 +372,7 @@ const TradingForexCfd = () => (
       <section>
         <H2 id={H.forex.id}>{H.forex.text}</H2>
         <Fliesstext>
-          <p>Nach verbreiteter Auffassung nein. Forex heißt Währungstausch, und das klingt nach Geldwechsel. Es sind aber zwei Dinge, die nur denselben Namen tragen.</p>
+          <p>Nach verbreiteter Auffassung nicht. Forex heißt Währungstausch, und das klingt nach Geldwechsel. Es sind aber zwei Dinge, die nur denselben Namen tragen.</p>
           <p>
             Du besitzt keine Währung und kommst nur mit dem Geld heraus, mit dem du hineingegangen bist. Gehandelt werden <strong>Währungspaare</strong>, also Kursverhältnisse. Nicht Geld.
           </p>
@@ -468,8 +467,11 @@ const TradingForexCfd = () => (
             Chancen innerhalb der Wette.
           </p>
           <p>
-            Mehr zu den zwei Bestandteilen, an denen Gelehrte Glücksspiel festmachen, steht in <TL to="/blog/maysir">Glücksspiel (Maysir)</TL>. Der Test, ob ein Vertrag zu viel Ungewissheit enthält, steht in{" "}
-            <TL to="/blog/gharar">Was ist Gharar</TL>.
+            Mehr zu den zwei Bestandteilen, an denen Gelehrte Glücksspiel festmachen, steht in <TL to="/blog/maysir">{beitragName("/blog/maysir")}</TL>.
+          </p>
+          <p>
+            Der Test, ob ein Vertrag zu viel Ungewissheit enthält, steht in{" "}
+            <TL to="/blog/gharar">{beitragName("/blog/gharar")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -520,9 +522,8 @@ const TradingForexCfd = () => (
       <section>
         <H2 id={H.daytrading.id}>{H.daytrading.text}</H2>
         <Fliesstext>
-          <p>Mit Hebel oder Leerverkauf ja. Ohne beides bleibt es ein Kauf, auch wenn Gelehrte das Verhalten kritisch bewerten.</p>
           <p>
-            Daytrading ist das kurzfristige Kaufen und Verkaufen von Aktien. Ohne Hebel und ohne Leerverkauf kaufst du echte Anteile, das bleibt ein Kauf.
+            Ohne Hebel und ohne Leerverkauf kaufst du echte Anteile, das bleibt ein Kauf. Daytrading ist das kurzfristige Kaufen und Verkaufen von Aktien.
           </p>
           <p>
             Wer aber im Minutentakt handelt, tut es nicht mehr wegen der Firma, sondern wegen der Bewegung. Gelehrte bewerten das Verhalten kritisch, auch wenn das Geschäft selbst nicht das Urteil des

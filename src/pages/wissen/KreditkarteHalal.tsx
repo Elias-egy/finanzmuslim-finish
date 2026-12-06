@@ -352,7 +352,7 @@ const KreditkarteHalal = () => (
             Eine Kreditkarte ohne Zinsen gibt es nur, solange du die Rechnung am Stichtag vollständig begleichst. Dann verlangt die Bank meist nichts zusätzlich. Zinsen entstehen erst, wenn du die
             Abrechnung aufschiebst oder nur einen Teil zahlst.
           </p>
-          <p>Am Vertrag ändert das nach der ersten Meinung nichts.</p>
+          <p>Ob du es schaffst, immer pünktlich zu zahlen, ändert nichts an dem, was du unterschrieben hast.</p>
           <p>Genau diese Möglichkeit ist der Kern des Vertrags: Du unterschreibst, dass die Bank Zinsen nehmen darf, falls dieser Fall eintritt.</p>
           <p>
             Revolving heißt, die Abrechnung nicht vollständig zu zahlen, sondern nur einen Teil, und den Rest verzinst weiterlaufen zu lassen. In Deutschland heißt das oft Teilzahlungsfunktion. Es ist
@@ -467,7 +467,7 @@ const KreditkarteHalal = () => (
             Laut Anbieter zum Beispiel die {NR_EINS.name}, Platz 1 von {giroAnzahl}, Debitkarte {DEBIT_KOSTEN} im Monat.
           </p>
           <p>
-            Die Karte teilt das Urteil des Kontos. Darum zählt, dass dein Guthaben keine Zinsen bekommt und dir kein Dispo eingeräumt wird. Hier stehen die fünf vorderen Konten unseres Vergleichs mit der
+            Die Karte teilt das Urteil des Kontos. Hier stehen die fünf vorderen Konten unseres Vergleichs mit der
             Debitkarte laut Anbieter.
           </p>
         </Fliesstext>
@@ -475,7 +475,7 @@ const KreditkarteHalal = () => (
           <RuhigeTabelle
             merkmalTitel="Konto"
             beschriftung="Die fünf vorderen Konten des Girokonto-Vergleichs mit Platz, Debitkarte, Girocard und Kontoführung laut Anbieter"
-            spalten={["Platz", "Debitkarte", "Girocard", "Kontoführung"]}
+            spalten={["Platz", "Debitkarte", "Girocard", "Kontoführung"]} kompakt
             zeilen={giroVorn.map((a, i) => ({
               schluessel: a.id,
               merkmal: a.name,
@@ -493,7 +493,7 @@ const KreditkarteHalal = () => (
       <section>
         <H2 id={H.falle.id}>{H.falle.text}</H2>
         <Fliesstext>
-          <p>Weil sich ein Kreditrahmen wie Guthaben anfühlt und keins ist. Das ist neben der islamischen Frage ein zweiter Grund, vorsichtig zu sein, und er trifft alle gleichermaßen.</p>
+          <p>Weil sich ein Kreditrahmen wie Guthaben anfühlt und keins ist. Es gibt neben der islamischen Frage einen zweiten Grund, vorsichtig zu sein, und der trifft alle gleichermaßen.</p>
           <p>Ein Beispiel: Dein Kontostand ist 800 €, der Kreditrahmen der Karte 5.000 €. Dir gehören 800 €. Wer den Rahmen als Plus liest, gibt Geld aus, das er nicht hat.</p>
           <p>
             Der Rahmen ist eine Zusage der Bank, dir Geld zu leihen. Am Abrechnungstag steht die volle Summe auf einmal auf dem Konto zur Abbuchung. Wer dann nicht zahlen kann, landet in der
@@ -512,13 +512,12 @@ const KreditkarteHalal = () => (
       <section>
         <H2 id={H.praktisch.id}>{H.praktisch.text}</H2>
         <Fliesstext>
-          <p>Eine Debitkarte zu einem Konto ohne Zinsen reicht. So gehst du vor:</p>
           <ul>
             <li>
-              <strong>Nachsehen, was du hast.</strong> Auf der Karte oder im Vertrag steht Debit oder Credit. Das Visa-Logo sagt nichts.
+              <strong>Eine Debitkarte zu einem Konto ohne Zinsen nehmen.</strong> Damit ist der Alltag vollständig abgedeckt.
             </li>
             <li>
-              <strong>Eine Debitkarte zu einem Konto ohne Zinsen nehmen.</strong> Damit ist der Alltag vollständig abgedeckt.
+              <strong>Nachsehen, was du hast.</strong> Auf der Karte oder im Vertrag steht Debit oder Credit. Das Visa-Logo sagt nichts.
             </li>
             <li>
               <strong>Für Reisen eine zweite Debitkarte einer anderen Bank mitnehmen,</strong> statt für den Ausnahmefall eine Kreditkarte zu beantragen.
@@ -533,7 +532,7 @@ const KreditkarteHalal = () => (
               <strong>Keine Karte wegen Meilen, Punkten oder Versicherungen.</strong> Das ist Bequemlichkeit, keine Dringlichkeit.
             </li>
             <li>
-              <strong>Bist du wirklich in einer Lage, in der es ohne Kreditkarte nicht geht:</strong> einen Gelehrten fragen, dem du vertraust, statt selbst zu entscheiden.
+              <strong>Wenn du wirklich in einer Lage bist, in der es ohne Kreditkarte nicht geht:</strong> einen Gelehrten fragen, dem du vertraust, statt selbst zu entscheiden.
             </li>
           </ul>
           <p>

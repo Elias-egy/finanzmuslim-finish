@@ -161,7 +161,7 @@ export const TITEL = "Sind Aktien haram? Der komplette Guide 2026";
 /** Title-Tag: Hauptwort vorn, ohne Jahr (Regel 4). */
 export const TITLE_TAG = "Sind Aktien haram? Der komplette Guide";
 export const META =
-  "Sind Aktien haram? Nein, wenn das Geschäft der Firma halal ist und sie wenig mit Zinsen macht. Mit den Grenzen der AAOIFI, einem Rechner und den Kosten in Euro.";
+  "Sind Aktien haram? Nein, wenn das Geschäft der Firma halal ist und sie nach den Grenzen der AAOIFI wenig mit Zinsen macht. Mit Rechner und Kosten in Euro.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -257,13 +257,8 @@ const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Ist ein ETF haram?",
-    antwort: [
-      "Das hängt vom ETF ab. Ein Halal ETF ist zertifiziert, ein normaler ETF meist nicht.",
-      <>
-        Welche Halal ETFs es gibt, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
-      </>,
-    ],
+    frage: "Sind normale ETFs halal?",
+    antwort: ["Meist nicht. Ein normaler ETF kauft alle großen Firmen, also auch Banken und Versicherungen. Ein Halal ETF lässt sie weg."],
   },
   {
     frage: "Sind Aktien von Rüstungsfirmen halal?",
@@ -574,7 +569,7 @@ const SindAktienHalal = () => {
       >
         <Fliesstext>
           <p data-antwort-zuerst="">
-            Sind Aktien haram? Nein, wenn das Geschäft der Firma halal ist und sie nach den Grenzen der AAOIFI wenig mit Zinsen macht. Ein Halal ETF nimmt dir das ab: Der{" "}
+            Sind Aktien haram? Nein, wenn das Geschäft der Firma halal ist und sie nach den Grenzen der AAOIFI wenig mit Zinsen macht. Ein Halal ETF nimmt dir das ganz ab: Der{" "}
             {guenstigster.name} kostet {pz(guenstigsterKosten)} im Jahr.
           </p>
           <p>Dein Kollege schwärmt von seinen Aktien. Du hast jeden Monat 100 € übrig und fragst dich: Darf ich das als Muslim überhaupt?</p>
@@ -617,7 +612,7 @@ const SindAktienHalal = () => {
             <RuhigeTabelle
               merkmalTitel="Weg an der Börse"
               beschriftung="Fünf Wege an der Börse mit Einordnung, dem, was du kaufst, dem Haken und für wen sie passen"
-              spalten={["Einordnung", "Du kaufst", "Haken", "Passt für"]}
+              spalten={["Einordnung", "Du kaufst", "Haken", "Passt für"]} kompakt
               zeilen={WEGE.map((w) => ({ schluessel: w.weg, merkmal: w.weg, werte: [w.marke, w.kaufst, w.haken, w.passt] }))}
             />
           </div>
@@ -664,7 +659,7 @@ const SindAktienHalal = () => {
         <section>
           <H2 id={H.welche.id}>{H.welche.text}</H2>
           <Fliesstext>
-            <p>Haram wird eine Aktie, wenn das Geschäft der Firma verboten ist oder sie zu viel mit Zinsen macht. Jede Aktie geht durch zwei Filter: erst das Geschäft der Firma, dann ihre Zinsen.</p>
+            <p>Haram wird eine Aktie, wenn die Firma mit Verbotenem Geld verdient oder zu viel mit Zinsen macht. Jede Aktie geht durch zwei Filter: erst das Geschäft der Firma, dann ihre Zinsen.</p>
           </Fliesstext>
           <H3 id={H.branchen.id}>{H.branchen.text}</H3>
           <Fliesstext>
@@ -844,7 +839,7 @@ const SindAktienHalal = () => {
             <RuhigeTabelle
               merkmalTitel="Depot"
               beschriftung="Die fünf vorderen Depots des Depot-Vergleichs mit der Zahl der Halal ETFs und Fonds, den Kosten pro Order und der niedrigsten Sparrate"
-              spalten={["Platz", "Halal ETFs und Fonds", "Kosten pro Order", "Sparplan ab"]}
+              spalten={["Platz", "Halal ETFs und Fonds", "Kosten pro Order", "Sparplan ab"]} kompakt
               zeilen={DEPOTS_VORN.map((a, i) => {
                 const z = anzahl(a, "halalEtfsFonds");
                 return {
