@@ -41,8 +41,9 @@ describe("/blog/haus-kaufen-ohne-zinsen", () => {
 
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel, Länge des Guides", () => {
     const c = zeige();
-    pruefeAntwortZuerst(c, { hauptwort: "Haus kaufen ohne Zinsen", namen: [NR_EINS.name], moneyPage: DEPOT });
-    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain(`Platz 1 von ${depotAnzahl} Depots`);
+    pruefeAntwortZuerst(c, { hauptwort: "Haus kaufen ohne Zinsen", namen: [], moneyPage: DEPOT });
+    // SEO112: kein Anbieter und kein Platz im ersten Absatz (Elias)
+    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).not.toMatch(/Platz 1 von/);
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
@@ -79,8 +80,8 @@ describe("/blog/haus-kaufen-ohne-zinsen", () => {
     // KI-Frage 1: Name und Zahl in den ersten Sätzen
     const frage = [...c.querySelectorAll("h2")].find((h) => h.textContent === "Wie kann ich als Muslim in Deutschland ein Haus kaufen, ohne Zinsen?")!;
     const zwei = nb(frage.closest("section")!.querySelector("p")!.textContent);
-    expect(zwei).toContain(NR_EINS.name);
-    expect(zwei).toContain(String(depotAnzahl));
+    // SEO112: kein Anbieter im ersten Absatz (Elias), der Name steht nur im Aufruf-Block und unter „Wie spare ich …“
+    expect(zwei).not.toContain(NR_EINS.name);
   });
 
   it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
@@ -117,7 +118,7 @@ describe("/blog/haus-kaufen-ohne-zinsen", () => {
     expect(t).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
     expect(t).toContain("Stand September 2025");
     expect(t).toContain("260.000 Euro");
-    expect(t).toContain("Die Zahlen sind erfunden");
+    expect(t).toContain("Ein Beispiel zum Durchrechnen");
     expect(nb(c.querySelector("footer, [data-vorlage='fuss']")?.textContent ?? c.textContent)).toContain("Die Zahlen in den Beispielen sind erfunden");
   });
 

@@ -199,10 +199,10 @@ const FOTOS: Record<string, EintragFoto | null> = {
   "flatex-depot": foto("/blog/depot/flatex-startseite.jpg", "Bildschirmfoto der Startseite von flatex"),
   "traders-place-depot": foto("/blog/depot/traders-place-startseite.jpg", "Bildschirmfoto der Startseite von Traders Place"),
   "trading-212-depot": foto("/blog/depot/trading-212-startseite.jpg", "Bildschirmfoto der Startseite von Trading 212"),
-  "scalable-capital-free-broker": foto(
-    "/blog/versus/scalable-capital-startseite.jpg",
-    "Startseite von Scalable Capital: Logo und Menü oben, groß die Überschrift „Der neue Ruhestandard“ und der Knopf „Konto eröffnen“",
-  ),
+  /*
+   * SEO112 (Prüfer A M5): Das Scalable-Bild zeigt Altersvorsorge-Werbung („Der neue Ruhestandard“), ENDSYSTEM B6 verbietet sie (Elias SEO99-11: „ohne jetzt dieses Altersvorsorge“).
+   * Bis ein neuer Screenshot der Broker-Seite von Scalable vorliegt, bleibt der Eintrag ohne Bild (siehe data/seo/seo108/seo112-bau-a.md).
+   */
 };
 
 /** Name im Text als Link: Partnerlink aus den Daten mit Sternchen, sonst (Trading 212) der Depot-Vergleich. */
@@ -569,9 +569,6 @@ const TradeRepublicHalal = () => (
             quelle={`Angaben der Anbieter laut Depot-Vergleich, Stand ${AKTUALISIERT.text}.`}
           />
         </div>
-        <Fliesstext>
-          <p>{DEPOT_HALAL_SATZ}</p>
-        </Fliesstext>
       </section>
 
       {/* Aufruf 2 (2.4 c Nr. 5): Selbsttest. */}

@@ -237,7 +237,7 @@ const ZakatAufAktienEtfKrypto = () => (
           Zakat auf Aktien: 2,5 Prozent, wenn dein Vermögen ein volles Mondjahr über dem Nisab liegt. Zum Handel zählt der volle Depotwert, bei langfristigem Halten rechnet unser Zakat Rechner mit einem Viertel.
         </p>
         <p>
-          Für dein Depot: {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen, zum Beispiel bei {NR_EINS.name}. Welche das sind, steht unter{" "}
+          Für dein Depot: {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen. Welche das sind, steht unter{" "}
           <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>

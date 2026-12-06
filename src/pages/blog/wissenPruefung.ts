@@ -67,8 +67,11 @@ export const pruefeAntwortZuerst = (c: HTMLElement, o: { hauptwort: string; name
   const t = nb(erste.textContent);
   expect(t.toLowerCase().startsWith(o.hauptwort.toLowerCase()), t).toBe(true);
   expect(t.length, t).toBeLessThan(300);
-  expect(t).toMatch(/\d/);
-  expect(o.namen.some((n) => t.includes(n)), t).toBe(true);
+  // SEO112 (Elias: „Die Norris Bank musst du nicht jedes Mal einbringen, wenn sie einfach keinen Sinn macht“): `namen: []` heißt, im ersten Absatz steht kein Anbieter und keine Zahl muss stehen.
+  if (o.namen.length > 0) {
+    expect(t).toMatch(/\d/);
+    expect(o.namen.some((n) => t.includes(n)), t).toBe(true);
+  }
   // Money Page im ersten Drittel des Textes
   const gesamt = nb(text(c).textContent).length;
   const links = [...text(c).querySelectorAll(`a[href="${o.moneyPage}"]`)];

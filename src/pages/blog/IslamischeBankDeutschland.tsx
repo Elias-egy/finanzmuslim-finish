@@ -6,6 +6,7 @@ import {
   Base44Aufruf,
   Base44AufrufRechts,
   Base44Eintrag,
+  Base44Foto,
   Base44Inhalt,
   Base44Kopf,
   Base44Link,
@@ -15,9 +16,12 @@ import {
   Base44Titelbild,
   PartnerHinweis,
   SELBSTTEST_TEXT,
+  type EintragFoto,
   type InhaltEintrag,
   selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
+import { Base44AppBilder } from "@/components/blog/appBilderPaar";
+import { fotoDa } from "@/lib/blogFotos";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
@@ -90,6 +94,22 @@ const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 const kt = daten(KT_ID);
+
+/**
+ * Startseiten-Screenshots der Banken wie bis 0d396804 (Elias SEO112-01: „Screenshots waren doch immer wichtig“; ENDSYSTEM B6: abgerundete Ecken, kein Rahmen,
+ * keine Unterzeile, ohne Zins-, Prämien- und Altersvorsorge-Werbung, ohne Mauszeiger). Ein Bild steht nur, wenn die Datei da ist (`fotoDa`).
+ * Ohne Bild bleiben Norisbank und Consorsbank: Auf dem alten Norisbank-Bild stehen Flaschen und ein Mauszeiger, auf dem Consorsbank-Bild „200 Euro Prämie“.
+ * Neue Screenshots stehen in data/seo/seo108/seo112-bau-a.md.
+ */
+const foto = (src: string, alt: string, breite: number, hoehe: number): EintragFoto | null => (fotoDa(src) ? { src, alt, breite, hoehe } : null);
+const KT_FOTO = foto("/blog/islamische-bank/kt-bank.jpg", "Bildschirmfoto der Startseite der KT Bank mit dem Satz Hallo, neues Banking", 1438, 818);
+const KT_APP_BILDER = [
+  { src: "/vergleich/konto-app/kt-bank-1.webp", alt: "App der KT Bank: Girokonto und Goldkonto mit Kontostand und den letzten Transaktionen", breite: 1080, hoehe: 1920 },
+  { src: "/vergleich/konto-app/kt-bank-2.webp", alt: "App der KT Bank: Mastercard Debitkarte zum Girokonto", breite: 1080, hoehe: 1920 },
+];
+const KONTO_FOTO: Record<string, EintragFoto | null> = {
+  "bbbank-bettersmart": foto("/blog/islamische-bank/bbbank-girokonto.jpg", "Bildschirmfoto der Seite „Unsere Karten“ zum Girokonto der BBBank", 1280, 720),
+};
 const ja = (id: string, feld: string) => ((daten(id).werte as Record<string, unknown>)[feld] === true ? "ja" : "nein");
 
 /** Konten mit Zinsen aufs Guthaben oder Dispo ab Start (alles, was nicht in OHNE_ZINS_UND_DISPO zählt), nur aus den Daten. */
@@ -237,10 +257,12 @@ const kartePunkt = (id: string): string | null => {
   return `Girocard und ${m[1].replace(/^VISA$/, "Visa")} Debitkarte kosten 0 €`;
 };
 const alleOhneZinsUndDispo = (id: string) => daten(id).werte.zinsfreiAbStart === "gut" && daten(id).werte.keinDispoAbStart === "gut";
-const eintragAbsaetze = (id: string): ReactNode[] => {
-  const ersterSatz = alleOhneZinsUndDispo(id)
-    ? " zahlt laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt."
-    : " steht unter den ersten drei meines Vergleichs.";
+const eintragAbsaetze = (id: string, erster: boolean): ReactNode[] => {
+  const ersterSatz = !alleOhneZinsUndDispo(id)
+    ? " steht unter den ersten drei meines Vergleichs."
+    : erster
+      ? " zahlt laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt."
+      : " ist es genauso: laut Anbieter keine Guthabenzinsen, kein Dispo ab Start.";
   const absaetze: ReactNode[] = [
     <>
       <NameLink datenId={id} />
@@ -479,6 +501,7 @@ const IslamischeBankDeutschland = () => (
 
       <section>
         <H2 id={H.kt.id}>{H.kt.text}</H2>
+        {KT_FOTO ? <Base44Foto foto={KT_FOTO} /> : null}
         <Fliesstext>
           <p>
             Die KT Bank AG sitzt in Frankfurt am Main. Sie schreibt über sich: „
@@ -488,7 +511,9 @@ const IslamischeBankDeutschland = () => (
             {extern(KT_FILIALEN_QUELLE, "Filialen")} hat sie in {nennen([...KT_FILIALEN])}. Das Girokonto kostet {geld(w(kt, "kontofuehrung"))} im Monat
             {DATEN_AUSSAGEN.ktOhneZinsUndDispo ? ", zahlt laut Bank keine Guthabenzinsen und hat keinen Dispo" : ""}.
           </p>
+          <p>So sieht ihre App aus.</p>
         </Fliesstext>
+        <Base44AppBilder bilder={KT_APP_BILDER} />
         <H3 id={H.banking.id}>{H.banking.text}</H3>
         <Fliesstext>
           <p>Statt eines Kredits kauft die Bank nach eigener Angabe für dich.</p>
@@ -590,8 +615,8 @@ const IslamischeBankDeutschland = () => (
             id={EINTRAG_ID[i]}
             nummer={i + 1}
             name={a.name}
-            foto={null}
-            absaetze={eintragAbsaetze(a.id)}
+            foto={KONTO_FOTO[a.id] ?? null}
+            absaetze={eintragAbsaetze(a.id, i === 0)}
             passtZu={`${PASST_ZU_KONTO[a.id] ?? ""}.`}
             punkte={eintragPunkte(a.id)}
             kosten={eintragKosten(a.id)}

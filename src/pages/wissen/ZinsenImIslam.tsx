@@ -228,8 +228,7 @@ const ZinsenImIslam = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Zinsen im Islam: Verboten ist Geld, das nur mehr wird, weil Zeit vergeht. Das Verbot heißt Riba. {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen,
-          zum Beispiel bei {NR_EINS.name}.
+          Zinsen im Islam: Verboten ist Geld, das nur mehr wird, weil Zeit vergeht. Das Verbot heißt Riba. {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen.
         </p>
         <p>
           Welche Depots das sind, steht unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Für dein Girokonto lies{" "}

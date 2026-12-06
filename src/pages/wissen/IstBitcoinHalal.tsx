@@ -325,7 +325,7 @@ const IstBitcoinHalal = () => (
           Meme-Coins fallen sicher weg.
         </p>
         <p>
-          Als Fundament dient ein Depot. {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen, zum Beispiel bei {NR_EINS.name}. Welche Depots das sind, steht unter{" "}
+          Als Fundament dient ein Depot. {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen. Welche Depots das sind, steht unter{" "}
           <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>

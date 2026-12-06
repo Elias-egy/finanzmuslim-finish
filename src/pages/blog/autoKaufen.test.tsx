@@ -41,8 +41,9 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
 
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel", () => {
     const c = zeige();
-    pruefeAntwortZuerst(c, { hauptwort: "Auto kaufen ohne Zinsen halal", namen: [NR_EINS.name], moneyPage: DEPOT });
-    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain(`Platz 1 von ${depotAnzahl} Depots`);
+    pruefeAntwortZuerst(c, { hauptwort: "Auto kaufen ohne Zinsen halal", namen: [], moneyPage: DEPOT });
+    // SEO112: kein Anbieter und kein Platz im ersten Absatz (Elias)
+    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).not.toMatch(/Platz 1 von/);
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
@@ -79,8 +80,8 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
     // KI-Frage 1: Name und Zahl in den ersten Sätzen
     const frage = [...c.querySelectorAll("h2")].find((h) => h.textContent === "Auto kaufen ohne Zinsen halal: welche Möglichkeiten gibt es?")!;
     const antwort = nb(frage.closest("section")!.querySelector("p")!.textContent);
-    expect(antwort).toContain(NR_EINS.name);
-    expect(antwort).toContain(String(depotAnzahl));
+    // SEO112: kein Anbieter im ersten Absatz (Elias), der Name steht nur im Aufruf-Block und unter „Wie spare ich …“
+    expect(antwort).not.toContain(NR_EINS.name);
   });
 
   it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {

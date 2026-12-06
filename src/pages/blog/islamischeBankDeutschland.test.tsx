@@ -368,7 +368,8 @@ describe("/blog/islamische-bank-deutschland", () => {
       const art = arts[i];
       const w = werte(a.id);
       const t = nb(art.textContent);
-      expect(t, a.id).toContain("laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.");
+      // M15 (SEO112): der volle Satz steht nur beim ersten Eintrag, bei den anderen kurz, nie viermal wortgleich
+      expect(t, a.id).toContain(i === 0 ? "laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : "laut Anbieter keine Guthabenzinsen, kein Dispo ab Start.");
       expect(t, a.id).not.toMatch(/Platz \d|\d+ von \d+/);
       expect(t, a.id).toContain(nb(`Kosten: ${i === 0 ? "0 € im Monat, ohne Bedingung" : tabellenZeile(a.id).kosten}`));
       expect(t, a.id).toContain(`Passt zu: ${PASST_ZU[a.id]}.`);
@@ -383,7 +384,8 @@ describe("/blog/islamische-bank-deutschland", () => {
       const link = art.querySelector('a[rel~="sponsored"]')!;
       expect(link.getAttribute("href"), a.id).toBe(a.link);
       expect(link.textContent).toBe(`${a.name}*`);
-      expect(art.querySelectorAll("img").length).toBe(0);
+      // B6: nur die BBBank hat heute ein sauberes Startseiten-Bild (Norisbank und Consorsbank: neuer Screenshot nötig, siehe seo112-bau-a.md)
+      expect(art.querySelectorAll("img").length).toBe(a.id === "bbbank-bettersmart" ? 1 : 0);
     }
     const noris = nb(arts[0].textContent);
     expect(noris).toContain("Zinsen gibt es laut Anbieter nur dort.");

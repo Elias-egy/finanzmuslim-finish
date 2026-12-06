@@ -290,7 +290,7 @@ const HalalAktien = () => (
           {/* (ilmCast, Folge 18, 00:59:08) */}
           <p>Eine Aktie ist ein Anteil an einer Firma. Ob sie halal ist, hängt nach einer Gelehrtenquelle an zwei Schritten.</p>
           {/* (Folge 18, 00:19:56) */}
-          <p>Der erste Schritt ist das Geschäft: Eine Aktie kaufst du nur von einer Firma, deren Geschäft erlaubt ist. Als Beispiele nennt er Banken, Versicherungen, Alkohol, Tabak und Waffen.</p>
+          <p>Der erste Schritt ist das Geschäft: Eine Aktie kaufst du nur von einer Firma, deren Geschäft erlaubt ist. Als Beispiele für Geschäfte, die wegfallen, nennt er Banken, Versicherungen, Alkohol, Tabak und Waffen.</p>
           {/* (Folge 18, 01:23:57) */}
           <p>Der zweite Schritt ist der Umgang mit Geld: etwa wie viele Schulden mit Zinsen die Firma hat. Passt beides, nennt er die Aktie halal. Prüfer wie Musaffa prüfen nach den AAOIFI-Kriterien.</p>
           <p>

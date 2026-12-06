@@ -1,5 +1,6 @@
 import Seo from "@/components/Seo";
-import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
+import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, Video, YOUTUBE } from "@/components/blog/bausteine";
+import { VIDEO_SCHULDEN } from "@/data/blogVideos";
 import { Fliesstext, FragenOffen, H2, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
@@ -170,6 +171,17 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      video: { "@id": `${URL_VOLL}#video` },
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${URL_VOLL}#video`,
+      name: VIDEO_SCHULDEN.titel,
+      description: "Elias erklärt, wie du als Muslim aus den Schulden kommst, ohne etwas Verbotenes zu tun.",
+      thumbnailUrl: `${SITE}${VIDEO_SCHULDEN.bild}`,
+      uploadDate: VIDEO_SCHULDEN.hochgeladen,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEO_SCHULDEN.id}`,
+      contentUrl: `https://www.youtube.com/watch?v=${VIDEO_SCHULDEN.id}`,
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "Girokonto", rubrikZiel: GIRO, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
@@ -227,8 +239,7 @@ const DispoUndSchulden = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Dispo kündigen: Auf null zu kommen reicht nicht, du kündigst den Rahmen. {giroOhneDispo} von {giroAnzahl} Konten räumen dir laut Anbieter ab Start keinen Dispo ein, zum
-          Beispiel die {NR_EINS.name}.
+          Dispo kündigen: Auf null zu kommen reicht nicht, du kündigst den Rahmen. {giroOhneDispo} von {giroAnzahl} Konten räumen dir laut Anbieter ab Start keinen Dispo ein.
         </p>
         <p>
           Alle {giroAnzahl} Konten mit Kosten und Karten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
@@ -341,6 +352,11 @@ const DispoUndSchulden = () => (
 
       <section>
         <H2 id={H.schritte.id}>{H.schritte.text}</H2>
+        {/* SEO112 M12 (Prüfer A): Elias' Video „raus aus Schulden“ stand live auf /blog/halal-kredit, das offline geht; sonst wäre es nirgends mehr zu sehen. */}
+        <Fliesstext>
+          <p>Den ganzen Weg raus aus den Schulden zeige ich dir im Video.</p>
+        </Fliesstext>
+        <Video id={VIDEO_SCHULDEN.id} titel={VIDEO_SCHULDEN.titel} bild={VIDEO_SCHULDEN.bild} />
         <Fliesstext>
           <p>Weg 2 gilt, wenn du kein Vermögen hast und niemanden, der dir zinslos leiht. Du arbeitest dich dann selbst heraus.</p>
           <p>Plane realistisch. Du wirst nicht in einem Monat auf null kommen, denn du hast Fixkosten und laufende Ausgaben, und das Minus wächst währenddessen weiter.</p>
@@ -440,7 +456,7 @@ const DispoUndSchulden = () => (
             <li>Spar nicht neben einer laufenden Zinsschuld. Erst tilgen, dann sparen.</li>
           </ul>
           <p>
-            Welche Punkte bei einem Konto ohne Zinsen zählen, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>. Vorn im Vergleich liegt die {NR_EINS.name}.
+            Welche Punkte bei einem Konto ohne Zinsen zählen, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
           </p>
           <p>
             <strong>Wer den Rahmen kündigt, muss nicht jeden Monat neu diszipliniert sein.</strong> Er hat die Entscheidung einmal getroffen.

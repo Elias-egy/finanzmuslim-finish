@@ -96,19 +96,25 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(c.textContent).not.toMatch(/\{(?:kaufbar|sparplan)\}/);
   });
 
-  // Nacharbeit zu B16 (03.12.2026): Base44 hat weder Rechner noch Video, beides ist raus; Rendite und „Wo kaufen“ stehen in Base44s Abschnitten.
-  it("kein Rechner, kein Video, kein VideoObject im Schema; Rendite als kleine Tabelle, kein Etikett „Werbung“ an den Aufrufen", () => {
+  // SEO112 (Prüfer A, M2 und Video): Elias' Video und der Rechner „Was aus deinem Geld geworden wäre“ sind wieder da (Leser-Regel 6, „Google mag Videos, wie bei Leasing“).
+  it("Video unter Eintrag 1 (erst beim Klick YouTube), Rechner nach der Renditetabelle, VideoObject im Schema; Rendite als kleine Tabelle, kein Etikett „Werbung“ an den Aufrufen", () => {
     const c = zeige();
     expect(c.querySelector("iframe")).toBeNull();
-    expect(c.querySelector("figure button[aria-label^='Video abspielen']")).toBeNull();
-    expect(c.querySelector("#rechner")).toBeNull();
-    expect(c.querySelector("input")).toBeNull();
-    expect(c.querySelector("svg.recharts-surface")).toBeNull();
+    const erster = c.querySelector(`article#${anker(etfListe[0])}`)!;
+    const video = c.querySelectorAll("figure button[aria-label^='Video abspielen']");
+    expect(video.length).toBe(1);
+    expect(video[0].getAttribute("aria-label")).toBe("Video abspielen: Sind ETFs Halal oder Haram?");
+    expect(Boolean(erster.compareDocumentPosition(video[0]) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+    expect(c.querySelector("a[href='https://www.youtube.com/watch?v=uO0ZnlaFolw']")).not.toBeNull();
+    const rechner = c.querySelector("#rechner")!;
+    expect(rechner.closest("section")!.querySelector("h2")!.id).toBe("welcher-passt");
+    expect(Boolean(c.querySelector("#rendite table")!.compareDocumentPosition(rechner) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+    expect(rechner.querySelector("input")).not.toBeNull();
     const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')].flatMap((sk) => {
       const j = JSON.parse(sk.textContent ?? "[]");
       return (Array.isArray(j) ? j : [j]).flatMap((k) => k["@graph"] ?? [k]);
     });
-    expect(knoten.find((k) => k["@type"] === "VideoObject")).toBeUndefined();
+    expect(knoten.find((k) => k["@type"] === "VideoObject")!.contentUrl).toBe("https://www.youtube.com/watch?v=uO0ZnlaFolw");
     // Rendite: eine kleine Tabelle über 1, 3, 5 Jahre in „So wählst du den passenden Halal ETF“
     const welcher = c.querySelector("h2#welcher-passt")!.closest("section")!;
     // Base44 hat dort nur Absätze: keine Unterüberschrift, die Rendite bleibt als EINE ruhige Tabelle ohne Farben
@@ -416,16 +422,17 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(einstieg.nextElementSibling!.nextElementSibling!.getAttribute("data-form")).toBe("match");
   });
 
-  // A5 (Runde 4): unsere Nr. 1 leise vorn halten: im Eintrag „auch bei unserer Nr. 1“, wo der ETF dort kaufbar ist, aus den Daten.
-  it("A5: je Eintrag „auch bei unserer Nr. 1, S Broker“ nur, wo anlagenKaufbar.ts den ETF bei der Nr. 1 führt", () => {
+  // SEO112 M3 (Elias: „Die Norris Bank musst du nicht jedes Mal einbringen, wenn sie keinen Sinn macht“; R1.46): kein „auch bei unserer Nr. 1“ je Eintrag; S Broker steht im Block 3 und im Punkt „Platz 1 im Depot-Vergleich“.
+  it("M3: kein Eintrag nennt „unserer Nr. 1“; der Punkt unter „Darauf achten“ heißt „Platz 1 im Depot-Vergleich“", () => {
     const c = zeige();
     const vorn = topDrei()[0].anbieter.name;
     for (const e of etfListe) {
       const text = c.querySelector(`article#${anker(e)}`)!.textContent ?? "";
-      expect(text.includes(`auch bei unserer Nr. 1, ${vorn}`), `Platz ${e.platz}`).toBe(kaufbarBei(e.isin).includes(vorn));
+      expect(text, `Platz ${e.platz}`).not.toMatch(/unserer Nr\. 1/);
     }
-    const li = [...c.querySelectorAll("li")].find((x) => x.textContent?.startsWith("Unsere Nr. 1:"))!;
-    expect(li.textContent).toContain(`${vorn} liegt im Depot-Vergleich auf Platz 1 von ${depotAnzahl}`);
+    expect(c.textContent).not.toMatch(/unsere Nr\. 1|unserer Nr\. 1/i);
+    const li = [...c.querySelectorAll("li")].find((x) => x.textContent?.startsWith("Platz 1 im Depot-Vergleich:"))!;
+    expect(li.textContent).toContain(`${vorn} liegt auf Platz 1 von ${depotAnzahl}`);
   });
 
   // Prüfliste B1, B2, B4, B5, B8, B17, B19, B21, B23 an der fertigen Seite.

@@ -270,7 +270,7 @@ const AutoKaufenOhneZinsen = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 240 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Auto kaufen ohne Zinsen halal? Über einen Bankkredit nach einer Gelehrtenquelle nicht, auch nicht mit 0 %. Zum Ansparen liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
+          Auto kaufen ohne Zinsen halal? Über einen Bankkredit nach einer Gelehrtenquelle nicht, auch nicht mit 0 %.
         </p>
         <p>Bar bezahlen, der Ratenkauf direkt beim Händler und Murabaha gehen, wenn der Anbieter das Auto wirklich besitzt.</p>
         <p>
@@ -308,7 +308,7 @@ const AutoKaufenOhneZinsen = () => (
         <H2 id={H.wege.id}>{H.wege.text}</H2>
         <Fliesstext>
           <p>
-            Es gibt fünf Wege, ein Auto zu bezahlen. Zwei führen über einen Zinskredit, drei nicht. Zum Ansparen für den ersten Weg liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
+            Es gibt fünf Wege, ein Auto zu bezahlen. Zwei führen über einen Zinskredit, drei nicht.
           </p>
           <p>Die Tabelle zeigt, wer dir bei jedem Weg das Geld gibt und wie er islamisch eingeordnet wird.</p>
         </Fliesstext>

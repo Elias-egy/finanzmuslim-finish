@@ -48,7 +48,7 @@ describe("/blog/dispo-und-schulden", () => {
 
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel", () => {
     const c = zeige();
-    pruefeAntwortZuerst(c, { hauptwort: "Dispo kündigen", namen: [NR_EINS.name], moneyPage: GIRO });
+    pruefeAntwortZuerst(c, { hauptwort: "Dispo kündigen", namen: [], moneyPage: GIRO });
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
     expect(erste).toContain(`${giroOhneDispo} von ${giroAnzahl} Konten`);
     expect(erste).toContain("laut Anbieter");

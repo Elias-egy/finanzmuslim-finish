@@ -664,7 +664,7 @@ const IstVersicherungHaram = () => (
         </p>
         <p>Eine islamische Versicherung gab es in Deutschland im April 2026 nicht zu kaufen. Was du sonst als Beitrag zahlst, legst du halal an.</p>
         <p>
-          Zum Beispiel bei {NR_EINS.name}, Platz {nr1.platz} von {depotAnzahl} Depots. Alle siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+          Wo du das anlegst, siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>
 

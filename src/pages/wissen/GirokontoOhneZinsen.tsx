@@ -1,4 +1,5 @@
 import Seo from "@/components/Seo";
+import { Base44AppBilder } from "@/components/blog/appBilderPaar";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
 import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
 import {
@@ -69,6 +70,14 @@ const DEPOT_EINS = topDrei()[0];
 /** Rechenbeispiel Inflation: 10.000 € bei 2 % Teuerung nach 10 Jahren, gerundet auf 100 €. */
 const KAUFKRAFT = Math.round(10000 / 1.02 ** 10 / 100) * 100;
 const euroZahl = (n: number) => `${n.toLocaleString("de-DE")} €`;
+/** Rechenbeispiel Dispo (live bis SEO108, Prüfer A M4): 500 € im Minus bei 12 % für 40 Tage; ein ganzes Jahr im Minus kostet 500 € × 12 %. Alles gerechnet, nichts von Hand. */
+const DISPO_MINUS = 500;
+const DISPO_SATZ = 12;
+const DISPO_TAGE = 40;
+const DISPO_ZINS = (DISPO_MINUS * DISPO_SATZ) / 100 / 365 * DISPO_TAGE;
+const DISPO_JAHR = (DISPO_MINUS * DISPO_SATZ) / 100;
+const euroCent = (n: number) => `${n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+
 
 /** Das Konto hinter einer Zeile der Tabelle je Bank, so gewählt wie in `zinsenAbschaltenJeBank` (kiFragen.ts): erstes Konto der Bank mit „gut“ und Satz. */
 const kontoDerZeile = (z: ZinsZeile) => girokontoAnzeige.find((x) => x.name === z.bank && x.werte.zinsfreiAbStart === "gut" && zinsHinweis("girokonto", x))!;
@@ -112,6 +121,15 @@ export const kurzWerte = (z: ZinsZeile): string[] => {
 
 /** Tabelle „Was kostet ein Girokonto ohne Zinsen?“ (Vorlage 2: „Was es dich in Euro kostet“ mit Tabelle): die Top 3 des Vergleichs, Werte aus den Daten. */
 const TOP3 = giroReihe.slice(0, 3);
+/**
+ * App-Bilder der Konten aus den Top 3, die sauber sind (Elias SEO112-01: „Screenshots … dass visuell die Leute sich fühlen, als wären sie drin“; Prüfer A M4: andere Bilder als die
+ * Startseiten der Bank-Seite). Aus kontoAppBilder.ts nur die Bilder ohne Kreditkarte, Sparkonto und Zinsen: Norisbank Bild 2 (Überweisen), BBBank Bild 2 (Apple Pay).
+ * Ohne Bild bleibt die Consorsbank: Beide App-Bilder zeigen eine Visa Credit Karte (neuer Screenshot nötig, siehe data/seo/seo108/seo112-bau-a.md).
+ */
+const TOP3_APP_BILDER = [
+  { id: "norisbank-top-girokonto", src: "/vergleich/konto-app/norisbank-2.webp", alt: "App der Norisbank: Überweisen mit Name, IBAN und Echtzeitüberweisung", breite: 1080, hoehe: 1920 },
+  { id: "bbbank-bettersmart", src: "/vergleich/konto-app/bbbank-2.webp", alt: "App der BBBank: Karte für Apple Pay aktivieren", breite: 1080, hoehe: 1920 },
+].filter((b) => TOP3.some((a) => a.id === b.id));
 // SEO111 (Elias SEO110-08): keine Spalte „Platz“ mit „1 von 57“, die Reihenfolge der Zeilen ist die des Vergleichs.
 export const KOSTEN_SPALTEN = ["Kosten im Monat", "Zinsen laut Anbieter", "Dispo", "Passt zu"];
 export const kostenWerte = (id: string) => [tabellenZeile(id).kosten, zinsKurz(id), dispoKurz(id), PASST_ZU_KONTO[id] ?? ""];
@@ -423,7 +441,7 @@ const GirokontoOhneZinsen = () => (
       <section>
         <H2 id={H.umstellen.id}>{H.umstellen.text}</H2>
         <Fliesstext>
-          <p>Alle fünf stellst du meist in zehn Minuten im Online-Banking ab, ohne mit jemandem zu sprechen. Der Reihe nach:</p>
+          <p>Diese sechs Handgriffe erledigst du meist in zehn Minuten im Online-Banking, ohne mit jemandem zu sprechen.</p>
           <ol>
             <li>
               <strong>Dispo auf null setzen.</strong> Du findest ihn unter Dispositionskredit oder Überziehungsrahmen.
@@ -451,6 +469,10 @@ const GirokontoOhneZinsen = () => (
         <H3 id={H.dispo.id}>{H.dispo.text}</H3>
         <Fliesstext>
           <p>Dispozinsen werden tagesgenau berechnet. Es gibt keinen Freibetrag von ein paar Tagen, schon der erste Tag im Minus kostet Zinsen.</p>
+          <p>
+            Ein Beispiel mit 12 % Dispozins: {DISPO_MINUS} € im Minus kosten über {DISPO_TAGE} Tage {DISPO_MINUS} € × {DISPO_SATZ} % ÷ 365 × {DISPO_TAGE} = {euroCent(DISPO_ZINS)}.
+          </p>
+          <p>Klingt nach wenig. Bleibst du ein ganzes Jahr so im Minus, sind es {euroCent(DISPO_JAHR)}.</p>
           <p>Den Dispo nur nicht zu nutzen reicht nicht, solange er eingeräumt ist. Setz den Rahmen aktiv auf null. Rechne damit, dass die Bank abrät, das ist ihr Geschäft. Es ist trotzdem dein Konto.</p>
           <p>
             Hast du Rücklagen, Gold oder Geld auf einem anderen Konto, bist du gehalten, das Minus damit auszugleichen. Jeder neue Gang ins Minus zählt für sich. Wie du wieder herauskommst:{" "}
@@ -470,10 +492,7 @@ const GirokontoOhneZinsen = () => (
           <p>Diese Konten haben genau einen Zweck, und der steht in ihrem Namen: Geld hinlegen, damit es mehr wird.</p>
           <p>Reicht es nicht, die Zinsen einfach wegzugeben? Nein. Die Zinsen wegzugeben heilt nicht den Vertrag, den du unterschrieben hast.</p>
           <p>Beim Girokonto fallen Zinsen an, ohne dass du sie wolltest. Ein Tagesgeldkonto eröffnest du dagegen genau dafür.</p>
-          <p>
-            Als Alternative brauchst du kein Konto, sondern ein Depot, und das ist etwas anderes. In meinem Vergleich liegt {DEPOT_EINS.anbieter.name} auf Platz {DEPOT_EINS.platz} von{" "}
-            {depotAnzahl} Depots.
-          </p>
+          <p>Als Alternative brauchst du kein Konto, sondern ein Depot, und das ist etwas anderes.</p>
           <p>
             Legt deine Bank ein Tagesgeld nur mit an, zahl dort nichts ein. Wo du statt Tagesgeld anlegst: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
           </p>
@@ -509,6 +528,16 @@ const GirokontoOhneZinsen = () => (
             quelle={`Angaben der Anbieter, gesammelt im Girokonto-Vergleich auf finanzmuslim.com, Stand ${AKTUALISIERT.text}.`}
           />
         </div>
+        {/* SEO112 M4 (Prüfer A, Elias SEO112-01): Bilder der Konten genau hier statt einer zweiten Top-3-Liste; keine eigene H2 mit denselben Namen. */}
+        <Fliesstext>
+          <p>So sehen die ersten Konten in der App aus.</p>
+        </Fliesstext>
+        <Base44AppBilder bilder={TOP3_APP_BILDER} />
+        <Fliesstext>
+          <p>
+            Alle {giroAnzahl} Konten mit Kosten, Karten und Bargeld nebeneinander: <TL to={GIRO}>{ANKER_GIRO}</TL>.
+          </p>
+        </Fliesstext>
       </section>
 
       {/* Religiöse Abstufung der alten Fassung (c9296714 Z. 197 bis 236), Hourani einmal mit Namen (Elias SEO110-01). Kein Anbieter in diesen Absätzen (Regel 46). */}

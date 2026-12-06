@@ -52,8 +52,8 @@ describe("/blog/kreditkarte-halal", () => {
     expect(c.querySelector('[data-vorlage="beitragstext"] p')).toBe(p);
     expect(t.startsWith("Kreditkarte halal?")).toBe(true);
     expect(t.length).toBeLessThan(300);
-    expect(t).toContain(NR_EINS.name);
-    expect(t).toContain(`${giroAnzahl} Konten`);
+    // SEO112 (Elias): kein Anbieter im ersten Satz
+    expect(t).not.toContain(NR_EINS.name);
     expect(t).toMatch(/0 €/);
     expect(p.querySelector("a")).toBeNull();
   });

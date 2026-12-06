@@ -293,7 +293,8 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     kopie.querySelectorAll("table").forEach((t) => t.remove());
     const t = nb(kopie.textContent);
     const betraege = [...t.matchAll(/\d[\d.,]*\s?€/g)].map((m) => m[0].replace(/\s/g, ""));
-    const erlaubt = new Set(["10.000€", "8.200€", "0€"]);
+    // SEO112 (Prüfer A M4): dazu das Rechenbeispiel Dispo (500 € im Minus, 40 Tage, 12 %), im Code gerechnet
+    const erlaubt = new Set(["10.000€", "8.200€", "0€", "500€", "6,58€", "60,00€"]);
     for (const b of betraege) expect(erlaubt.has(b), `Betrag von Hand: ${b}`).toBe(true);
     const woerter = nb(text(c).textContent).split(/\s+/).filter(Boolean).length;
     expect(woerter, `Wörter im Text: ${woerter}`).toBeGreaterThanOrEqual(1200);

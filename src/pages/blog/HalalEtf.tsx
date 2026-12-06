@@ -9,8 +9,11 @@ import {
   PROFILE,
   SITE,
   TL,
+  Video,
   YOUTUBE,
 } from "@/components/blog/bausteine";
+import { EtfRechner } from "@/components/blog/EtfRechner";
+import { VIDEO_ETF } from "@/data/blogVideos";
 import {
   Fliesstext,
   FragenOffen,
@@ -373,6 +376,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      video: { "@id": `${URL_VOLL}#video` },
     },
     {
       "@type": "ItemList",
@@ -414,6 +418,16 @@ const graph = () => ({
       founder: { "@id": `${SITE}/ueber-mich#elias` },
       contactPoint: { "@type": "ContactPoint", email: "elias@finanzmuslim.com", contactType: "customer support" },
       sameAs: [INSTAGRAM, "https://www.tiktok.com/@finanz.muslim", YOUTUBE, LINKEDIN_FIRMA],
+    },    {
+      "@type": "VideoObject",
+      "@id": `${URL_VOLL}#video`,
+      name: VIDEO_ETF.titel,
+      description: "Elias erklärt, woran du erkennst, ob ein ETF halal ist.",
+      duration: "PT10M",
+      thumbnailUrl: `${SITE}${VIDEO_ETF.bild}`,
+      uploadDate: VIDEO_ETF.hochgeladen,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEO_ETF.id}`,
+      contentUrl: `https://www.youtube.com/watch?v=${VIDEO_ETF.id}`,
     },
   ],
 });
@@ -549,8 +563,7 @@ const EintragBlock = ({ e }: { e: EtfEintrag }) => {
       punkte={t.punkte}
       kosten={
         <>
-          {k} im Jahr, bei 10.000 € also {kostenEuro(e)}. Kaufbar bei {kaufbarBei(e.isin).length} Depots
-          {kaufbarBei(e.isin).includes(vornDepot) ? `, auch bei unserer Nr. 1, ${vornDepot}` : ""}. ISIN{" "}
+          {k} im Jahr, bei 10.000 € also {kostenEuro(e)}. Kaufbar bei {kaufbarBei(e.isin).length} Depots. ISIN{" "}
           <Link to={`/halal-anlagen/${a.slug}`} className="font-medium text-primary hover:underline">
             {e.isin}
           </Link>
@@ -724,6 +737,15 @@ const HalalEtf = () => {
           {etfListe.map((e) => (
             <Fragment key={e.isin}>
               <EintragBlock e={e} />
+              {/* SEO112 (Elias: „Google mag, wenn man Videos einbringt, wie bei Leasing“; Prüfer A): sein Video stand live unter Eintrag 1. */}
+              {e.platz === 1 && (
+                <>
+                  <Fliesstext>
+                    <p>Lieber hören als lesen? Im Video erkläre ich, woran du erkennst, ob ein ETF halal ist.</p>
+                  </Fliesstext>
+                  <Video id={VIDEO_ETF.id} titel={VIDEO_ETF.titel} bild={VIDEO_ETF.bild} />
+                </>
+              )}
               {/* Runde 5, Mitte: wie Base44 zwischen zwei Plätzen nur ein fetter Satz mit Link, kein Block. */}
               {e.platz === 4 && alleAcht.length > 0 && (
                 <Base44SatzAufruf
@@ -793,6 +815,8 @@ const HalalEtf = () => {
               quelle="In Euro mit Ausschüttungen. k. A. heißt: So lange gibt es den Fonds noch nicht. Vergangene Rendite ist kein Versprechen."
             />
           </div>
+          {/* SEO112 M2 (Prüfer A, Leser-Regel 6): der Rechner stand live vor der Liste, hier nach der Renditetabelle, ohne die alte Depot-Liste. */}
+          <EtfRechner etfListe={etfListe} />
         </section>
 
         <section>
@@ -827,7 +851,7 @@ const HalalEtf = () => {
               </li>
               {vornFuehrt > 0 && (
                 <li>
-                  <strong>Unsere Nr. 1:</strong> {vornDepot} liegt im Depot-Vergleich auf Platz {topDrei()[0].platz} von {depotAnzahl} und führt{" "}
+                  <strong>Platz 1 im Depot-Vergleich:</strong> {vornDepot} liegt auf Platz {topDrei()[0].platz} von {depotAnzahl} und führt{" "}
                   {vornFuehrt === etfListe.length ? `alle ${etfListe.length}` : `${vornFuehrt} der ${etfListe.length}`} ETFs dieser Liste.
                 </li>
               )}

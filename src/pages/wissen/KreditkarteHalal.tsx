@@ -248,8 +248,7 @@ const KreditkarteHalal = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Kreditkarte halal? Dazu gibt es zwei Meinungen. Die Debitkarte reicht in den allermeisten Fällen: Bei der {NR_EINS.name}, Platz 1 von {giroAnzahl} Konten, kostet sie{" "}
-          {DEBIT_KOSTEN} im Monat.
+          Kreditkarte halal? Dazu gibt es zwei Meinungen. Die Debitkarte reicht in den allermeisten Fällen: Bei vielen Konten kostet sie {DEBIT_KOSTEN} im Monat.
         </p>
         <p>
           Welche Konten laut Anbieter ohne Zinsen und mit Debitkarte laufen, zeigt dir der Vergleich: <TL to={GIRO}>{ANKER_GIRO}</TL>.

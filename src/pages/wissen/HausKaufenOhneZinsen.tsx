@@ -260,9 +260,9 @@ const HausKaufenOhneZinsen = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 240 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Haus kaufen ohne Zinsen: Der normale Baukredit ist nach einer Gelehrtenquelle klar nicht zulässig. Es gibt Alternativen aus dem islamischen Finanzwesen. Zum Ansparen liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
+          Haus kaufen ohne Zinsen: Der normale Baukredit ist nach einer Gelehrtenquelle klar nicht zulässig. Es gibt Alternativen aus dem islamischen Finanzwesen.
         </p>
-        <p>Eine halale Immobilienfinanzierung in Deutschland kennt er Stand September 2025 nicht. Ein Ratenkauf direkt vom privaten Eigentümer ist der unstrittigste Weg von allen.</p>
+        <p>Eine Gelehrtenquelle kennt Stand September 2025 keine halale Immobilienfinanzierung in Deutschland. Ein Ratenkauf direkt vom privaten Eigentümer ist der unstrittigste Weg von allen.</p>
         <p>
           Alle {depotAnzahl} Depots mit Kosten siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
@@ -298,7 +298,7 @@ const HausKaufenOhneZinsen = () => (
         <H2 id={H.wege.id}>{H.wege.text}</H2>
         <Fliesstext>
           <p>
-            Der Ratenkauf direkt vom privaten Eigentümer ist der unstrittigste Weg, aber selten. Zum Ansparen eines Eigenanteils liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
+            Der Ratenkauf direkt vom privaten Eigentümer ist der unstrittigste Weg, aber selten.
           </p>
           <p>
             Daneben gibt es drei anerkannte Alternativen, bei denen der Anbieter das Haus zuerst selbst erwirbt: Murabaha, Miete mit Kaufende und die abnehmende Musharaka. Alle drei stehen weiter unten.
@@ -528,7 +528,7 @@ const HausKaufenOhneZinsen = () => (
           </p>
           <p>Der sicherste Weg braucht keinen Vertrag mit Zinsen: länger mieten und konsequent ansparen, bis ein größerer Teil oder alles bar bezahlt werden kann.</p>
           <p>
-            Die Zahlen sind erfunden. Weg 1: 20 Jahre Finanzierung, am Ende gehört dir das Haus. Weg 2: 12 Jahre mieten und die Differenz anlegen, dann mit hohem Eigenanteil kaufen.
+            Ein Beispiel zum Durchrechnen. Weg 1: 20 Jahre Finanzierung, am Ende gehört dir das Haus. Weg 2: 12 Jahre mieten und die Differenz anlegen, dann mit hohem Eigenanteil kaufen.
           </p>
           <p>Welcher Weg besser ist, hängt an deiner Miete, deinem Ort und deinem Einkommen. Rechne es einmal ehrlich durch.</p>
           <p>

@@ -59,7 +59,8 @@ describe("/blog/ist-bitcoin-halal", () => {
     const zweite = nb(c.querySelector("p[data-antwort-zuerst]")!.nextElementSibling!.textContent);
     expect(zweite).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
     expect(zweite).toContain("laut Anbieter");
-    expect(zweite).toContain(nr1.anbieter.name);
+    // SEO112 (Elias): kein Anbieter im Text, nur im Aufruf-Block
+    expect(zweite).not.toContain(nr1.anbieter.name);
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {

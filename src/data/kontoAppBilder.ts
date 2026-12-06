@@ -17,7 +17,7 @@ const bild = (haus: string, n: number, alt: string, text: string, hoehe: number)
 
 export const KONTO_APP_BILDER: Record<string, AppBild[]> = {
   norisbank: [
-    bild("norisbank", 1, "norisbank App: Karten mit Visa Debitkarte", "Karten direkt in der App", 1920),
+    // SEO112 (Prüfer A M14): Bild 1 entfernt: Alt-Text sagte Visa Debitkarte, das Bild zeigt „Mastercard (Kreditkarte)“ und eine SparCard mit 9.500 €. Datei bleibt liegen.
     bild("norisbank", 2, "norisbank App: Überweisung mit Echtzeitüberweisung", "Überweisen in der App", 1920),
   ],
   bbbank: [

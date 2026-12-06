@@ -1,5 +1,5 @@
 import Seo from "@/components/Seo";
-import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
+import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, Video, YOUTUBE } from "@/components/blog/bausteine";
 import {
   Fliesstext,
   FragenOffen,
@@ -36,6 +36,8 @@ import { zinsHinweis } from "@/data/zinsHinweise";
 import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { fotoDa } from "@/lib/blogFotos";
+import { Base44AppBilder } from "@/components/blog/appBilderPaar";
+import { VIDEO_DEPOT_EROEFFNEN } from "@/data/blogVideos";
 import { beitragName } from "@/data/wissenBeitraege";
 
 /**
@@ -187,7 +189,7 @@ const INHALT: InhaltEintrag[] = [
 const FRAGEN: Frage[] = [
   {
     frage: "Ist investieren haram?",
-    antwort: [`Es kommt darauf an, worin du investierst. ${KAUF_GESCHAEFT}`, KAUF_FINANZEN],
+    antwort: ["Es kommt darauf an, worin du investierst. Eine Aktie ist erst halal, wenn Geschäft und Finanzen der Firma passen."],
   },
   {
     frage: "Wie kann ich als Muslim Geld anlegen?",
@@ -215,7 +217,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Ist ein ETF halal oder haram?",
     antwort: [
-      "Ein normaler ETF kauft auch Banken und Versicherungen. Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen.",
+      "Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen.",
       <>
         Welche es gibt und was sie kosten, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
       </>,
@@ -248,6 +250,17 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      video: { "@id": `${URL_VOLL}#video` },
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${URL_VOLL}#video`,
+      name: VIDEO_DEPOT_EROEFFNEN.titel,
+      description: "Elias zeigt Schritt für Schritt, wie du als Muslim ein Depot eröffnest.",
+      thumbnailUrl: `${SITE}${VIDEO_DEPOT_EROEFFNEN.bild}`,
+      uploadDate: VIDEO_DEPOT_EROEFFNEN.hochgeladen,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEO_DEPOT_EROEFFNEN.id}`,
+      contentUrl: `https://www.youtube.com/watch?v=${VIDEO_DEPOT_EROEFFNEN.id}`,
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
@@ -403,6 +416,11 @@ const HalalInvestieren = () => (
 
       <section>
         <H2 id={H.start.id}>{H.start.text}</H2>
+        {/* SEO112 M7 (Prüfer A, Elias: „Google mag, wenn man Videos einbringt“): sein Video „Depot eröffnen Schritt für Schritt“, öffentlich auf YouTube, nie live gewesen. */}
+        <Fliesstext>
+          <p>Wie du dein Depot eröffnest, zeige ich dir Schritt für Schritt im Video.</p>
+        </Fliesstext>
+        <Video id={VIDEO_DEPOT_EROEFFNEN.id} titel={VIDEO_DEPOT_EROEFFNEN.titel} bild={VIDEO_DEPOT_EROEFFNEN.bild} />
         <H3 id={H.s1.id}>{H.s1.text}</H3>
         <Fliesstext>
           <p>
@@ -423,6 +441,10 @@ const HalalInvestieren = () => (
             passt, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
           </p>
         </Fliesstext>
+        {/* M7: Elias' eigenes App-Bild von Traders Place, Suche „Msci world islamic“ (depotAppBilder.ts, EIGENE_APP_BILDER). */}
+        <Base44AppBilder
+          bilder={[{ src: "/vergleich/depot-app/traders-place-2.webp", alt: "App eines Depots: Suche nach Msci world islamic mit zwei Halal ETFs", breite: 1080, hoehe: 2207 }]}
+        />
         <H3 id={H.s4.id}>{H.s4.text}</H3>
         <Fliesstext>
           <p>
@@ -435,6 +457,10 @@ const HalalInvestieren = () => (
             Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
           </p>
         </Fliesstext>
+        {/* M7: Elias' eigenes App-Bild von Scalable mit „Jetzt einrichten Sparplan“ (zeigt den iShares Sukuk ETF). */}
+        <Base44AppBilder
+          bilder={[{ src: "/vergleich/depot-app/scalable-1.webp", alt: "App eines Depots: Seite eines Sukuk ETF mit der Schaltfläche Jetzt einrichten Sparplan", breite: 1080, hoehe: 2207 }]}
+        />
       </section>
 
       <section>
@@ -467,13 +493,9 @@ const HalalInvestieren = () => (
       <section>
         <H2 id={H.aktien.id}>{H.aktien.text}</H2>
         <Fliesstext>
-          <p>Statt eines ETFs kannst du auch einzelne Aktien kaufen. Dann prüfst du jede Firma selbst, in zwei Schritten:</p>
-          <ul>
-            <li>{KAUF_GESCHAEFT}</li>
-            <li>{KAUF_FINANZEN}</li>
-          </ul>
+          <p>Statt eines ETFs kannst du auch einzelne Aktien kaufen. Dann prüfst du jede Firma selbst.</p>
           <p>
-            Wie du eine Aktie prüfst, steht unter <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL> Geprüfte Fonds findest du in der{" "}
+            Wie du jede Firma in zwei Schritten prüfst, steht unter <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL> Geprüfte Fonds findest du in der{" "}
             <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>.
           </p>
         </Fliesstext>
