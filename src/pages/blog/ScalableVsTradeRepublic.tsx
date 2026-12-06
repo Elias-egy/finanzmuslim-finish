@@ -458,7 +458,7 @@ const graph = () => ({
 /* ------------------------------------------------------------------ */
 
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /**
  * Plätze der drei Anbieter im Titelbild (D4, Elias SEO100-09: „das mit den Podest, wo S Broker auf eins war“): in der Reihenfolge der Plätze im Depot-Vergleich (platz()), Platz 1 in der Mitte.

@@ -45,7 +45,7 @@ describe("/blog/erbe", () => {
 
   it("Antwort zuerst: Hauptwort vorn, Name Hourani und Zahl, Money Page im ersten Drittel", () => {
     const c = zeige();
-    pruefeAntwortZuerst(c, { hauptwort: "Islamisches Erbrecht", namen: ["Hourani"], moneyPage: "/vergleich/depot" });
+    pruefeAntwortZuerst(c, { hauptwort: "Islamisches Erbrecht", namen: ["Gelehrt"], moneyPage: "/vergleich/depot" });
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
     expect(erste).toContain("1/3");
     expect(erste).toContain("Deutschland");
@@ -158,10 +158,9 @@ describe("/blog/erbe", () => {
     expect(t).not.toMatch(/heute diskutiert|bekannte Überlieferung|Fall in Ägypten|Gelehrter in Ägypten/);
   });
 
-  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der volle Name höchstens dreimal", () => {
+  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Quellenzeile (SEO110-03)", () => {
     const t = nb(zeige().textContent);
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast, Folge/);
-    expect((t.match(/Sheikh Ibrahim Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
-    expect((t.match(/Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
+    expect((t.split("Gelehrtenquelle: Sheikh Ibrahim Hourani.").join("").match(/Hourani/g) ?? []).length).toBeLessThanOrEqual(1);
   });
 });

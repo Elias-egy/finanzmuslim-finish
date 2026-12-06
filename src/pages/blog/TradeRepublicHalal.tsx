@@ -38,7 +38,7 @@ import { beitragName } from "@/data/wissenBeitraege";
  *  (c) Reihenfolge: Kopf, Einstieg, Aufruf 1 (Platz der Marke und Top 3), H2 „Kurz gesagt“ mit kleiner Tabelle, Aufruf 2 (Selbsttest), H2 „Was ist Trade Republic?“,
  *      H2 „Was du bekommst“, [H2 „Was Nutzer sagen“ fehlt: keine echte Quelle], [H2 „Meine Erfahrung“ fehlt: Elias liefert die eigenen App-Bilder erst],
  *      H2 „Passt Trade Republic zu dir als Muslim?“, H2 „Alternativen aus unserem Vergleich“ mit Aufruf 3, H2 „Fazit“, H2 „Häufige Fragen“, Schluss.
- *  (d) Tabelle „Kurz gesagt“: Kosten, Zinsen aufs Guthaben (abschaltbar), Halal-Auswahl, Platz im Vergleich.
+ *  (d) Tabelle „Kurz gesagt“: Kosten, Zinsen aufs Guthaben (abschaltbar), Halal-Auswahl (Platz im Vergleich steht im Text, nicht in der Tabelle).
  *  (f) Titelbild: Startseite von Trade Republic (Elias' Foto SEO99-11, ohne Zinswerbung) im Rahmen der anderen Titelbilder (20 px Rand am Handy, R1.17).
  *
  * Halal: kein eigenes Urteil. Die Antwort auf die Frage im Titel steht nur aus den Daten des Depot-Vergleichs (zinsfreiAbStart „gut“ mit Beleg der Zinsseite
@@ -70,7 +70,7 @@ const RECHTSHINWEIS =
   "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Anlageberatung. Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
 
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -550,7 +550,7 @@ const TradeRepublicHalal = () => (
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel=""
-            beschriftung="Trade Republic für Muslime: Kosten, Zinsen aufs Guthaben, Halal-Auswahl und Platz in unserem Depot-Vergleich"
+            beschriftung="Trade Republic für Muslime: Kosten, Zinsen aufs Guthaben und Halal-Auswahl laut Depot-Vergleich"
             spalten={["Trade Republic"]}
             zeilen={[
               {
@@ -565,8 +565,8 @@ const TradeRepublicHalal = () => (
               },
               { schluessel: "etf", merkmal: "Halal ETFs und Fonds", werte: [`${trE.x} von ${trE.y}`] },
               { schluessel: "sukuk-gold", merkmal: "Islamische Anleihen, Gold und Silber", werte: [`${trS.x} von ${trS.y}, ${trG.x} von ${trG.y}`] },
-              { schluessel: "platz", merkmal: "Platz bei uns", werte: [`${TR_PLATZ} von ${depotAnzahl}`] },
             ]}
+            quelle={`Angaben der Anbieter laut Depot-Vergleich, Stand ${AKTUALISIERT.text}.`}
           />
         </div>
         <Fliesstext>
@@ -694,8 +694,8 @@ const TradeRepublicHalal = () => (
           <div className={TABELLE_KLASSE} data-liste="tr-alternativen">
             <RuhigeTabelle
               merkmalTitel="Depot"
-              beschriftung={`Trade Republic Alternative: die ${N} Depots vor Trade Republic in unserem Vergleich mit Platz, Halal ETFs und Fonds und Kosten je Order`}
-              spalten={["Platz", "Halal ETFs und Fonds", "Order"]}
+              beschriftung={`Trade Republic Alternative: die ${N} Depots vor Trade Republic in unserem Vergleich in seiner Reihenfolge: Halal ETFs und Fonds und Kosten je Order`}
+              spalten={["Halal ETFs und Fonds", "Order"]}
               zeilen={ALTERNATIVEN.map((a) => ({
                 schluessel: a.id,
                 merkmal: (
@@ -703,8 +703,9 @@ const TradeRepublicHalal = () => (
                     {a.name}
                   </a>
                 ),
-                werte: [`${platzIm(a)} von ${depotAnzahl}`, `${etfVon(a).x} von ${etfVon(a).y}`, order(a)],
+                werte: [`${etfVon(a).x} von ${etfVon(a).y}`, order(a)],
               }))}
+              quelle={`Angaben der Anbieter laut Depot-Vergleich, Stand ${AKTUALISIERT.text}.`}
             />
           </div>
           {ALTERNATIVEN.map((a, i) => {

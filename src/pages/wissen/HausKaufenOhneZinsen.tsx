@@ -40,7 +40,7 @@ const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechts-, Steuer- oder Finanzierungsberatung. Die Darstellung der Entscheidung des Europäischen Rats für Fatwa und Forschung von 1999 ist eine Zusammenfassung ihres Inhalts und ihrer Voraussetzungen, keine Anwendung auf einen Einzelfall. Genannte Anbieter sind Beispiele für den deutschen Markt, keine Empfehlung. Innerhalb der Rechtsschulen gibt es zu einzelnen Modellen abweichende Auffassungen. Die Zahlen in den Beispielen sind erfunden.";
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -69,7 +69,7 @@ export const TITEL = "Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026";
 /** Title-Tag gleich der H1, 56 Zeichen, ein Doppelpunkt, Jahr dabei (Entscheid der Hauptsitzung). */
 export const TITLE_TAG = "Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026";
 export const META =
-  "Haus kaufen ohne Zinsen in Deutschland: Was Sheikh Ibrahim Hourani zum Baukredit sagt, wie Murabaha und der gemeinsame Kauf funktionieren und wie du ansparst.";
+  "Haus kaufen ohne Zinsen in Deutschland: Was Gelehrte zum normalen Baukredit sagen, wie Murabaha und der gemeinsame Kauf funktionieren und wie du ansparst.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -263,7 +263,7 @@ const HausKaufenOhneZinsen = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 240 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Haus kaufen ohne Zinsen: Den normalen Baukredit hält Sheikh Ibrahim Hourani für klar nicht zulässig. Es gibt Alternativen aus dem islamischen Finanzwesen. Zum Ansparen liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
+          Haus kaufen ohne Zinsen: Der normale Baukredit ist nach einer Gelehrtenquelle klar nicht zulässig. Es gibt Alternativen aus dem islamischen Finanzwesen. Zum Ansparen liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
         </p>
         <p>Eine halale Immobilienfinanzierung in Deutschland kennt er Stand September 2025 nicht. Ein Ratenkauf direkt vom privaten Eigentümer ist der unstrittigste Weg von allen.</p>
         <p>
@@ -327,7 +327,7 @@ const HausKaufenOhneZinsen = () => (
               { schluessel: "ijara", merkmal: "Miete mit Kaufende", werte: ["Erlaubt, wenn es zwei Verträge sind.", "Für Banken keine wirkliche Alternative."] },
               { schluessel: "musharaka", merkmal: "Abnehmende Musharaka", werte: ["Von vielen Gelehrten bevorzugt.", "Keine klassische Art, ein Haus zu finanzieren. Projekte laufen in England."] },
             ]}
-            quelle="Quelle der Spalte „Für Deutschland“: Sheikh Ibrahim Hourani, Stand September 2025."
+            quelle="Quelle der Spalte „Für Deutschland“: die Gelehrtenquelle unten im Beitrag, Stand September 2025."
           />
         </div>
       </section>
@@ -336,7 +336,7 @@ const HausKaufenOhneZinsen = () => (
         <H2 id={H.baukredit.id}>{H.baukredit.text}</H2>
         <Fliesstext>
           <p>Bei einem Baukredit leiht dir die Bank Geld. Nach der Laufzeit hast du deutlich mehr zurückgezahlt, als du bekommen hast.</p>
-          <p>Sheikh Ibrahim Hourani sagt, aus islamischer Sicht sei das ganz klar haram. Es gebe keinen Zweifel daran, dass diese Immobilienfinanzierung haram ist.</p>
+          <p>Eine Gelehrtenquelle sagt, aus islamischer Sicht sei das ganz klar haram. Es gebe keinen Zweifel daran, dass diese Immobilienfinanzierung haram ist.</p>
           <p>So läuft ein normaler Baukredit nach seiner Beschreibung ab: Es ist ein Annuitätendarlehen, das an einen jährlichen Zinssatz geknüpft ist.</p>
           <p>Normale Banken verlangen von normalen Leuten etwa 20 % Eigenkapital. Den Zinssatz legt die Bank in der Regel für zehn Jahre fest.</p>
           <p>Danach bleibt eine offene Restschuld. Am Anfang tilgst du meist nur fünf bis zehn Prozent, der Standard sind 32 bis 35 Jahre Laufzeit.</p>

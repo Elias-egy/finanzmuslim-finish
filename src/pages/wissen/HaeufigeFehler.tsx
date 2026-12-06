@@ -34,7 +34,7 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag dient ausschließlich zu Bildungszwecken und ist weder Anlageberatung noch Fatwa. Er beschreibt allgemeine Muster, keine auf deine Lage zugeschnittene Empfehlung. Was für deine Lage gilt, klärt ein Gelehrter. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
+  "Dieser Beitrag dient ausschließlich zu Bildungszwecken und ist weder Anlageberatung noch Fatwa. Er beschreibt allgemeine Muster, keine auf deine Lage zugeschnittene Empfehlung. Was für deine Lage gilt, klärt ein Gelehrter. Gelehrtenquelle: Sheikh Ibrahim Hourani. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -219,7 +219,7 @@ const HaeufigeFehler = () => (
       {/* Antwort zuerst: Titel der Seite vorn, Name und Zahl, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Die häufigsten Fehler beim halal investieren sind Warten und ein offener Dispo. Zu Streuung, Erträgen und Zakat zitiert die Seite Sheikh Ibrahim Hourani. Wer startet, vergleicht {depotAnzahl} Depots.
+          Die häufigsten Fehler beim halal investieren sind Warten und ein offener Dispo. Wer startet, vergleicht {depotAnzahl} Depots.
         </p>
         <p>
           Welches Depot zu dir passt, siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
@@ -292,7 +292,7 @@ const HaeufigeFehler = () => (
         <Fliesstext>
           <p>Der Fehler: Eine Firma besteht den Halal-Test, also fließt alles dorthin. Halal sagt aber nichts über die Qualität des Geschäfts und nichts über den Preis. Eine einzelne Firma kann jederzeit die Hälfte verlieren.</p>
           <p>Besser: Breit streuen. Ein Fonds hält hunderte geprüfte Firmen gleichzeitig, und das für einen Bruchteil der Arbeit.</p>
-          <p>Sheikh Ibrahim Hourani nennt die Strategie: Wer streut, rutscht nicht aus. Auf Arabisch sagt man: Leg nicht alle Eier in einen Korb.</p>
+          <p>Die Strategie dahinter: Wer streut, rutscht nicht aus. Auf Arabisch sagt man: Leg nicht alle Eier in einen Korb.</p>
         </Fliesstext>
         <H3 id="fehler-7">7. Nur auf die Rendite der letzten Jahre schauen</H3>
         <Fliesstext>
@@ -317,7 +317,7 @@ const HaeufigeFehler = () => (
           <p>Der Fehler: Auch geprüfte Firmen haben kleine Zinserträge. Der Anteil ist gering, aber er verschwindet nicht dadurch, dass ein Gremium den Fonds freigegeben hat.</p>
           <p>Besser: Einmal im Jahr den ausgewiesenen Satz auf deine Erträge rechnen und weitergeben, ohne dafür eine Belohnung zu erwarten.</p>
           <p>Der <TL to="/bereinigungsrechner">Bereinigungsrechner</TL> macht das in dreißig Sekunden. Zusammen mit der Zakat erledigt, vergisst man es nicht.</p>
-          <p>Hourani sagt: Tut die Firma es nicht, muss der Aktionär das Haram-Geld abführen. Alles dazu steht unter <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>.</p>
+          <p>Gelehrte sagen: Tut die Firma es nicht, muss der Aktionär das Haram-Geld abführen. Alles dazu steht unter <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>.</p>
         </Fliesstext>
         <H3 id="fehler-10">10. Beim ersten Rückgang verkaufen</H3>
         <Fliesstext>

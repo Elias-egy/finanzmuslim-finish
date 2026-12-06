@@ -151,17 +151,19 @@ describe("/blog/goldsparplan", () => {
     expect(t).toContain(`zwischen ${fmt(Math.min(...kosten))} und ${fmt(Math.max(...kosten))} Prozent im Jahr`);
     expect(t).toContain(`In meiner Datenbank stehen ${GOLD.length} Gold-ETCs`);
     const tabelle = abschnitt(c, H.depots.id).querySelector("table")!;
-    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Depot", "Platz", "Order", "ETF-Sparplan", "Ohne Zinsen nutzbar laut Anbieter"]);
+    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Depot", "Order", "ETF-Sparplan", "Ohne Zinsen nutzbar laut Anbieter"]);
+    // lesbar für KI: kein Platz im Tabellenkopf, in Zeilen oder Zellen; die Reihenfolge der Zeilen zeigt den Rang
+    expect([...tabelle.querySelectorAll("th, td")].filter((x) => /Platz|\bvon \d+$/.test(nb(x.textContent)))).toEqual([]);
     const zeilen = [...tabelle.querySelectorAll("tbody tr")];
     expect(zeilen.length).toBe(5);
     // jedes Depot der Tabelle führt den Sparplan laut Kaufbar-Liste und steht in der Reihenfolge des Edelmetalle-Vergleichs
-    const plaetze = zeilen.map((r) => Number(nb(r.querySelectorAll("td")[0].textContent).split(" ")[0]));
+    const plaetze = zeilen.map((r) => GERANKT.find((x) => x.anbieter.name === nb(r.querySelector("th")!.textContent))!.platz);
     expect([...plaetze].sort((a, b) => a - b)).toEqual(plaetze);
     for (const r of zeilen) {
       const name = nb(r.querySelector("th")!.textContent);
       const b = GERANKT.find((x) => x.anbieter.name === name)!;
       expect(b.anbieter.haus && sparHaeuser.has(b.anbieter.haus), name).toBe(true);
-      expect(nb(r.querySelectorAll("td")[0].textContent)).toBe(`${b.platz} von ${edelmetallAnzeige.length}`);
+      expect(r.querySelectorAll("td").length, name).toBe(3);
     }
     expect(tabelle.closest("figure")!.querySelector("div")!.className).toContain("overflow-x-auto");
     expect(tabelle.closest("figure")!.textContent).toContain("Der Preis im Depot-Vergleich gilt für ETF-Sparpläne.");

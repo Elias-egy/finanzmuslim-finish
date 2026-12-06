@@ -44,9 +44,9 @@ const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" }
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
 const RECHTSHINWEIS =
-  "Dieser Beitrag dient zu Bildungszwecken und ist keine Anlageberatung. Die genannten Unternehmen und Aktien sind Beispiele, keine Empfehlung zum Kauf, Halten oder Verkauf. Aktien können im Wert fallen. Preise und Bedingungen kann der Anbieter ändern, maßgeblich sind seine Angaben. Aussagen zu halal und haram sind Positionen von Sheikh Ibrahim Hourani und von den genannten Prüfern, keine Fatwa der Seite.";
+  "Dieser Beitrag dient zu Bildungszwecken und ist keine Anlageberatung. Die genannten Unternehmen und Aktien sind Beispiele, keine Empfehlung zum Kauf, Halten oder Verkauf. Aktien können im Wert fallen. Preise und Bedingungen kann der Anbieter ändern, maßgeblich sind seine Angaben. Aussagen zu halal und haram geben Gelehrte und die genannten Prüfer wieder, keine Fatwa der Seite. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -75,7 +75,6 @@ const ZINS_NR_EINS = zinsHinweis("depot", NR_EINS) ?? "";
 const NR_EINS_HALAL_ETF = anzahl(NR_EINS, "halalEtfsFonds");
 const START = sparplanStart();
 /** Quelle der Aussagen zu halal und haram (ilmCast, ~/hourani/positionen/aktien.md). Folge und Zeit stehen als Kommentar über dem jeweiligen Satz, nicht im sichtbaren Text (Elias SEO110-01). */
-const HOURANI = "Sheikh Ibrahim Hourani";
 const nennen = (l: string[]) => (l.length <= 1 ? (l[0] ?? "") : `${l.slice(0, -1).join(", ")} und ${l[l.length - 1]}`);
 
 /** Aussagen, die fest im Text stehen und nur gelten, solange die Daten sie tragen (Test halalAktien.test.tsx). */
@@ -289,7 +288,7 @@ const HalalAktien = () => (
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
           {/* (ilmCast, Folge 18, 00:59:08) */}
-          <p>Eine Aktie ist ein Anteil an einer Firma. Ob sie halal ist, hängt nach {HOURANI} an zwei Schritten.</p>
+          <p>Eine Aktie ist ein Anteil an einer Firma. Ob sie halal ist, hängt nach einer Gelehrtenquelle an zwei Schritten.</p>
           {/* (Folge 18, 00:19:56) */}
           <p>Der erste Schritt ist das Geschäft: Eine Aktie kaufst du nur von einer Firma, deren Geschäft erlaubt ist. Als Beispiele nennt er Banken, Versicherungen, Alkohol, Tabak und Waffen.</p>
           {/* (Folge 18, 01:23:57) */}
@@ -352,14 +351,14 @@ const HalalAktien = () => (
           <RuhigeTabelle
             merkmalTitel="Depot"
             kompakt
-            beschriftung="Die ersten drei Depots des Depot-Vergleichs: Platz, Order und Zahl der Halal ETFs und Fonds"
-            spalten={["Platz", "Order", "Halal ETFs und Fonds"]}
-            zeilen={TOP_DREI.map(({ anbieter, platz }) => {
+            beschriftung="Die ersten drei Depots des Depot-Vergleichs in seiner Reihenfolge: Order und Zahl der Halal ETFs und Fonds"
+            spalten={["Order", "Halal ETFs und Fonds"]}
+            zeilen={TOP_DREI.map(({ anbieter }) => {
               const z = anzahl(anbieter, "halalEtfsFonds");
               return {
                 schluessel: anbieter.id,
                 merkmal: anbieter.name,
-                werte: [`${platz} von ${depotAnzahl}`, euroZeichen(String(anbieter.werte.orderkosten ?? "")), z ? `${z.x} von ${z.y}` : "offen"],
+                werte: [euroZeichen(String(anbieter.werte.orderkosten ?? "")), z ? `${z.x} von ${z.y}` : "offen"],
               };
             })}
             quelle={`Preise und Zählung laut Depot-Vergleich, Stand ${AKTUALISIERT.text}.`}
@@ -383,7 +382,7 @@ const HalalAktien = () => (
           <p>Wenn du mit Traden Aktien kaufen meinst: im selben Depot, das laut Anbieter ohne Zinsen läuft, nur ohne Hebel und ohne Kredit des Brokers.</p>
           <p>Bei CFDs und Optionen besitzt du nichts. Beim Hebel leiht dir der Broker Geld gegen Zins.</p>
           {/* (ilmCast, Folge 17, 00:16:02) */}
-          <p>Den Hebel nennt {HOURANI} haram, nach ihm einstimmig unter den Gelehrten.</p>
+          <p>Den Hebel nennen Gelehrte haram, nach der Gelehrtenquelle unten sogar einstimmig.</p>
           {/* (Folge 18, 01:18:56) */}
           <p>Manche Broker leihen dir Geld auf dein Depot, als Wertpapierkredit oder Margin. Das ist ein Darlehen mit Zinsen, nach ihm haram.</p>
           {/* (Folge 18, 01:15:04) */}

@@ -342,7 +342,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     // VG24-08: nach der Nr. 1 kommt bis zum Schluss kein Aufruf, auch kein Satz
     expect(c.querySelectorAll('p[data-vorlage="aufruf-satz"]').length).toBe(0);
     // R7: Namen in der ersten Spalte der Tabellen fett und dunkel
-    for (const t of c.querySelectorAll('[data-vorlage="ruhige-tabelle"]')) expect(t.parentElement!.className).toContain("[&_tbody_th]:font-extrabold");
+    for (const t of c.querySelectorAll('[data-vorlage="ruhige-tabelle"]')) expect(t.parentElement!.className).toContain("[&_tbody_th]:font-medium");
   });
 
   it("R4, R5: Inhalt links in weißer Karte mit allen H2 und H3, Teilen im Kopf mit echten Zeichen ohne X und ohne Folgen, Aufruf rechts wiederholt den Schluss, kein Lesering", () => {

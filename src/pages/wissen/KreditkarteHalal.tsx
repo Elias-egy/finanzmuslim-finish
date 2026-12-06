@@ -41,7 +41,7 @@ const RECHTSHINWEIS =
   "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Rechts- oder Finanzberatung. Zum Urteil über die Kreditkarte bestehen unter zeitgenössischen Gelehrten unterschiedliche Auffassungen; die Einordnung eines konkreten Falls als Dringlichkeit nimmt ein Gelehrter vor. Beschreibungen von Kartenprodukten, Abrechnungsterminen und Zusatzleistungen beziehen sich auf den Marktstand 2026 und können sich je nach Bank unterscheiden.";
 
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -474,13 +474,14 @@ const KreditkarteHalal = () => (
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel="Konto"
-            beschriftung="Die fünf vorderen Konten des Girokonto-Vergleichs mit Platz, Debitkarte, Girocard und Kontoführung laut Anbieter"
-            spalten={["Platz", "Debitkarte", "Girocard", "Kontoführung"]} kompakt
-            zeilen={giroVorn.map((a, i) => ({
+            beschriftung="Die fünf vorderen Konten des Girokonto-Vergleichs in seiner Reihenfolge: Debitkarte, Girocard und Kontoführung laut Anbieter"
+            spalten={["Debitkarte", "Girocard", "Kontoführung"]} kompakt
+            zeilen={giroVorn.map((a) => ({
               schluessel: a.id,
               merkmal: a.name,
-              werte: [`${platzVon(a.id) || i + 1} von ${giroAnzahl}`, debitKurz(a), girocardKurz(a), geld(kontofuehrung(a))],
+              werte: [debitKurz(a), girocardKurz(a), geld(kontofuehrung(a))],
             }))}
+            quelle={`Angaben der Anbieter laut Girokonto-Vergleich, Stand ${AKTUALISIERT.text}.`}
           />
         </div>
         <Fliesstext>

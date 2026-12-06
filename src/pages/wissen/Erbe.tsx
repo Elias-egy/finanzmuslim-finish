@@ -37,9 +37,9 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag ist eine stark vereinfachte Übersicht zu Bildungszwecken. Er ist weder Rechtsberatung noch Fatwa und ersetzt weder einen Fachanwalt für Erbrecht oder einen Notar noch einen Gelehrten. Die genannten Anteile gelten für einfache Standardfälle; bei Enkeln, Halbgeschwistern, vorverstorbenen Kindern, mehreren Ehen oder Auslandsvermögen gelten abweichende Regeln. Zwischen den Rechtsschulen bestehen Unterschiede. Angaben zum deutschen Recht und zur Rechtswahl beruhen auf dem Stand Dezember 2026 und können sich ändern.";
+  "Dieser Beitrag ist eine stark vereinfachte Übersicht zu Bildungszwecken. Er ist weder Rechtsberatung noch Fatwa und ersetzt weder einen Fachanwalt für Erbrecht oder einen Notar noch einen Gelehrten. Die genannten Anteile gelten für einfache Standardfälle; bei Enkeln, Halbgeschwistern, vorverstorbenen Kindern, mehreren Ehen oder Auslandsvermögen gelten abweichende Regeln. Zwischen den Rechtsschulen bestehen Unterschiede. Angaben zum deutschen Recht und zur Rechtswahl beruhen auf dem Stand Dezember 2026 und können sich ändern. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -129,7 +129,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Wie viel darf ich frei vermachen?",
     antwort: [
-      "Das Testament wird bis zu einem Drittel der Erbmasse ausgeführt, sagt Sheikh Ibrahim Hourani. Der Rest gehört den Haupterben.",
+      "Das Testament wird bis zu einem Drittel der Erbmasse ausgeführt, sagen die Gelehrten. Der Rest gehört den Haupterben.",
       "Ein Testament an Haupterben gibt es nicht: Der Prophet sagte, kein Testament an Haupterben.",
     ],
   },
@@ -258,7 +258,7 @@ const Erbe = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Islamisches Erbrecht nach Sheikh Ibrahim Hourani: Erst Bestattung und Schulden, dann ein Testament bis höchstens 1/3, den Rest erben die Haupterben. Ohne Testament gilt in Deutschland deutsches Recht.
+          Islamisches Erbrecht, wie Gelehrte es erklären: Erst Bestattung und Schulden, dann ein Testament bis höchstens 1/3, den Rest erben die Haupterben. Ohne Testament gilt in Deutschland deutsches Recht.
         </p>
         <p>
           Zu einem Nachlass gehört oft ein Depot. Wer eines eröffnen will, vergleicht {depotAnzahl} Depots unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
@@ -375,7 +375,7 @@ const Erbe = () => (
       <section>
         <H2 id={H.testament.id}>{H.testament.text}</H2>
         <Fliesstext>
-          <p>Sheikh Ibrahim Hourani nennt einen wichtigen Hadith: Der Prophet sagte, kein Testament an Haupterben. Haupterben sind vom Testament ausgeschlossen.</p>
+          <p>Ein wichtiger Hadith: Der Prophet sagte, kein Testament an Haupterben. Haupterben sind vom Testament ausgeschlossen.</p>
           <p>Das Testament betrifft also Menschen oder Einrichtungen, die ohnehin nichts erben würden, und umfasst bis zu einem Drittel der Erbmasse.</p>
           <p>Im Testament sollte man laut ihm auflisten, ob man Schulden und Forderungen hat und ob noch Zakat offen ist.</p>
           <p>Er schlägt vor, den Stichtag der Zakat zu nennen, damit die Hinterbliebenen nachsehen können, ob sie bezahlt wurde.</p>

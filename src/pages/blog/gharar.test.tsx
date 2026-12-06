@@ -45,7 +45,7 @@ describe("/blog/gharar", () => {
 
   it("Antwort zuerst: Name der Seite vorn, Name Hourani und Zahl der Depots aus den Daten, Money Page im ersten Drittel", () => {
     const c = zeige();
-    pruefeAntwortZuerst(c, { hauptwort: "Was ist Gharar?", namen: ["Hourani"], moneyPage: "/vergleich/depot" });
+    pruefeAntwortZuerst(c, { hauptwort: "Was ist Gharar?", namen: ["Gelehrt"], moneyPage: "/vergleich/depot" });
     expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain(`${depotAnzahl} Depots`);
   });
 
@@ -123,9 +123,9 @@ describe("/blog/gharar", () => {
     expect(t).not.toContain("gibt Positionen von Sheikh Ibrahim Hourani wieder");
   });
 
-  it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im sichtbaren Text, der volle Name höchstens dreimal", () => {
+  it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Quellenzeile (SEO110-03)", () => {
     const t = nb(zeige().textContent);
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast/);
-    expect(t.split("Sheikh Ibrahim Hourani").length - 1).toBeLessThanOrEqual(3);
+    expect(t.split("Gelehrtenquelle: Sheikh Ibrahim Hourani.").join("").split("Hourani").length - 1).toBeLessThanOrEqual(1);
   });
 });

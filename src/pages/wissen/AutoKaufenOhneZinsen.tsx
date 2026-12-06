@@ -40,9 +40,9 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Rechts- oder Finanzberatung. Zur Beurteilung konzerneigener Autobanken, zu Murabaha und zu Notlagen bestehen unter Gelehrten unterschiedliche Auffassungen. Angaben zum Anbietermarkt beziehen sich auf den Stand Ende 2025, Das Beispiel zur Null-Prozent-Aktion folgt einem Beispiel von Hourani.";
+  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Rechts- oder Finanzberatung. Zur Beurteilung konzerneigener Autobanken, zu Murabaha und zu Notlagen bestehen unter Gelehrten unterschiedliche Auffassungen. Angaben zum Anbietermarkt beziehen sich auf den Stand Ende 2025. Das Beispiel zur Null-Prozent-Aktion folgt einem Beispiel aus der Gelehrtenquelle. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -273,7 +273,7 @@ const AutoKaufenOhneZinsen = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 240 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Auto kaufen ohne Zinsen halal? Über einen Bankkredit nicht, sagt Sheikh Ibrahim Hourani, auch nicht mit 0 %. Zum Ansparen liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
+          Auto kaufen ohne Zinsen halal? Über einen Bankkredit nach einer Gelehrtenquelle nicht, auch nicht mit 0 %. Zum Ansparen liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
         </p>
         <p>Bar bezahlen, der Ratenkauf direkt beim Händler und Murabaha gehen, wenn der Anbieter das Auto wirklich besitzt.</p>
         <p>
@@ -329,7 +329,7 @@ const AutoKaufenOhneZinsen = () => (
               { schluessel: "bank", merkmal: "Kredit der Bank", werte: ["Deine Bank oder die Bank des Herstellers.", "Haram."] },
               { schluessel: "null", merkmal: "0 % über die Bank", werte: ["Eine Bank, der Zins steckt im Preis.", "Haram."] },
             ]}
-            quelle="Quelle: Sheikh Ibrahim Hourani, Stand Ende 2025."
+            quelle="Quelle: die Gelehrtenquelle unten im Beitrag, Stand Ende 2025."
           />
         </div>
         <Fliesstext>
@@ -343,7 +343,7 @@ const AutoKaufenOhneZinsen = () => (
         <H2 id={H.bank.id}>{H.bank.text}</H2>
         <Fliesstext>
           <p>Die klassische Autofinanzierung ist ein verzinster Kredit. Eine Bank gibt dir Geld, und du zahlst es ihr mit mehr Geld zurück.</p>
-          <p>Sheikh Ibrahim Hourani sagt, im Endeffekt ist es haram, ein Auto über eine hausinterne oder eine externe Bank zu finanzieren.</p>
+          <p>Eine Gelehrtenquelle sagt, im Endeffekt ist es haram, ein Auto über eine hausinterne oder eine externe Bank zu finanzieren.</p>
           <p>Läuft es über eine externe Bank, ist es nach ihm Riba, ganz klar und haram.</p>
           <p>Bei der Autobank eines Herstellers gibt es unter Gelehrten eine Debatte. Es geht darum, ob eine Tochterbank eine eigene Person ist oder nur der Geldbeutel des Konzerns.</p>
           <p>Wäre sie nur der Geldbeutel des Konzerns, wäre es kein Geschäft zwischen zwei Personen und damit keine Riba im engeren Sinn.</p>

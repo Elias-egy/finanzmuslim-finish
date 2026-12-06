@@ -151,7 +151,7 @@ describe("/blog/nisab", () => {
     expect(t).toContain("Kurzfristig fällige Schulden werden nach verbreiteter Auffassung vorher abgezogen");
     expect(t).toContain("den einmal gewählten Maßstab beibehalten und nicht jedes Jahr wechseln");
     expect(t).toContain("Er zählt nicht als Zakat und wird getrennt gerechnet");
-    expect(t).toContain("empfiehlt Sheikh Ibrahim Hourani dafür die Meinung von Abu Hanifa");
+    expect(t).toContain("empfiehlt eine Gelehrtenquelle dafür die Meinung von Abu Hanifa");
     expect(t).not.toContain("entscheidet diese Seite nicht");
     expect(t).not.toContain("nennt dieser Beitrag keine Regel");
     expect(t).not.toContain("überweisen, bezahlen und abheben");
@@ -167,9 +167,9 @@ describe("/blog/nisab", () => {
     expect(t).not.toMatch(/30 Prozent|× 30 %/);
   });
 
-  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der volle Name höchstens dreimal", () => {
+  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Quellenzeile (SEO110-03)", () => {
     const t = nb(zeige().textContent);
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|von Minute|ilmCast, Folge/);
-    expect((t.match(/Sheikh Ibrahim Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
+    expect((t.split("Gelehrtenquelle: Sheikh Ibrahim Hourani.").join("").match(/Hourani/g) ?? []).length).toBeLessThanOrEqual(1);
   });
 });

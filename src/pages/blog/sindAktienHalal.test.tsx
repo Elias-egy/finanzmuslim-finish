@@ -87,6 +87,16 @@ describe("/blog/sind-aktien-haram", () => {
     expect(tabellen[1].textContent).toMatch(/30 %.*30 %.*5 %/);
   });
 
+  it("Depot-Tabelle ohne Platz-Spalte: Kopf, Zellen und Quelle mit Stand", () => {
+    const c = zeige();
+    const tabelle = [...c.querySelectorAll("table")].find((t) => /Sparplan ab/.test(t.textContent ?? ""))!;
+    const norm = (s: string | null) => (s ?? "").replace(/\u00a0/g, " ");
+    expect([...tabelle.querySelectorAll("thead th")].map((h) => norm(h.textContent))).toEqual(["Depot", "Halal ETFs und Fonds", "Kosten pro Order", "Sparplan ab"]);
+    expect([...tabelle.querySelectorAll("th, td")].filter((x) => /Platz/.test(norm(x.textContent)))).toEqual([]);
+    expect(tabelle.querySelectorAll("tbody tr").length).toBe(5);
+    expect(norm(tabelle.closest("figure")!.textContent)).toContain("Stand 06.12.2026");
+  });
+
   it("Rechner: Betrag ändern ergibt eine Zahl, kein Absturz", () => {
     const c = zeige();
     const feld = c.querySelector("#aktien-rate") as HTMLInputElement;

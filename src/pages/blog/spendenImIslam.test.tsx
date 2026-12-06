@@ -172,11 +172,11 @@ describe("/blog/spenden-im-islam", () => {
     }
   });
 
-  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der volle Name höchstens dreimal", () => {
+  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Quellenzeile (SEO110-03)", () => {
     const c = zeige();
     const t = nb(c.textContent);
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast, Folge/);
-    expect((t.match(/Sheikh Ibrahim Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
+    expect((t.split("Gelehrtenquelle: Sheikh Ibrahim Hourani.").join("").match(/Hourani/g) ?? []).length).toBeLessThanOrEqual(1);
     for (const f of FRAGEN) expect([f.antwort].flat().join(" "), f.frage).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d/);
   });
 

@@ -23,7 +23,7 @@ import { beitragName } from "@/data/wissenBeitraege";
  * Geschwister: /zakat-rechner („zakat rechner“), /blog/nisab („nisab 2026“) und /blog/zakat-auf-aktien-etf-krypto („zakat auf aktien“). Sie wiederholt deren
  * Inhalt nicht, kein Abschnitt zu Zakat al-Fitr.
  * Nacharbeit nach P3 (06.12.2026), SEO110-01 (Elias: Hourani sparsam): Jede religiöse Aussage bleibt zugeschrieben („ein Gelehrter“, „er“, „nach ihm“), keine in der Stimme der
- * Seite. Der volle Name steht höchstens dreimal sichtbar (erste Antwort, Empfänger, Quellenzeile unten). Folge und Zeit stehen nur als Kommentar über dem Satz. Ohne Rechtsschul-Zuordnung, ohne Reingehalt und Unterschreiten (das trägt /blog/nisab), ohne Krypto, Aktien und Zinsgeld (tragen die Geschwisterseiten).
+ * Seite. Der Name steht nur unten als Gelehrtenquelle (Elias SEO110-03, Regel 46a), im Text „Gelehrte“ oder „nach einer Gelehrtenquelle“. Folge und Zeit stehen nur als Kommentar über dem Satz. Ohne Rechtsschul-Zuordnung, ohne Reingehalt und Unterschreiten (das trägt /blog/nisab), ohne Krypto, Aktien und Zinsgeld (tragen die Geschwisterseiten).
  * Belege je Satz: docs/blog/pruefer-seo106/zakat.txt.belege.md.
  * Der Aufruf führt zum Zakat Rechner (Spalte aufruf_ziel der Bauliste, kein Partner): fetter Satz im ersten Drittel, Karte rechts und Schluss. Den Weg in den
  * Depot-Vergleich nehmen der Textlink im zweiten Absatz und der Beitrag zu Aktien und ETFs.
@@ -37,7 +37,7 @@ const RECHNER = "/zakat-rechner";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt die Positionen von Sheikh Ibrahim Hourani wieder und ist keine Fatwa. Für deinen eigenen Fall frag einen Gelehrten. Keine Anlageberatung. Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab.";
+  "Dieser Beitrag gibt Positionen von Gelehrten wieder und ist keine Fatwa. Gelehrtenquelle: Sheikh Ibrahim Hourani. Für deinen eigenen Fall frag einen Gelehrten. Keine Anlageberatung. Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab.";
 
 /** Linktexte gleich dem Titel der Zielseite (05-system.md Regel 27); der Test prüft sie gegen die Seiten. */
 export const LINKTEXT = {
@@ -86,7 +86,7 @@ export const DATEN_AUSSAGEN = {
 export const TITEL = "Zakat in 2026: was es ist, wer zahlt, wie viel und an wen";
 /** Title-Tag nach Plan v3 (Z2, phase2-liste Zeile p2-zakat): „Zakat: wer zahlt, wie viel und an wen“, ohne Jahr, 37 Zeichen. */
 export const TITLE_TAG = "Zakat: wer zahlt, wie viel und an wen";
-export const META = "Zakat nach Sheikh Ibrahim Hourani: wer sie zahlt, wann sie fällig wird und an wen sie in Deutschland geht. Mit Rechenbeispiel, Nisab in Euro und Rechner.";
+export const META = "Zakat im Islam: wer sie zahlt, wann sie fällig wird und an wen sie in Deutschland gehen darf. Mit Rechenbeispiel, Nisab in Euro und kostenlosem Rechner.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -116,7 +116,6 @@ const INHALT: InhaltEintrag[] = [
 /* Fragen                                                              */
 /* ------------------------------------------------------------------ */
 
-const HOURANI = "Sheikh Ibrahim Hourani";
 
 export const FRAGEN: Frage[] = [
   {
@@ -279,7 +278,7 @@ const Zakat = () => (
       <Fliesstext>
         {/* Fundstellen: (Folge 8, 00:00:02) dritte Säule; (Folge 7, 00:05:13) fällig nach einem Mondjahr über dem Nisab; (Folge 17, 00:55:54) 2,5 Prozent */}
         <p data-antwort-zuerst="">
-          Zakat ist die dritte Säule des Islams. Nach {HOURANI} wird sie über dem Nisab nach einem Mondjahr fällig, nach Gold ab rund {GOLD}. Es sind {SATZ_TEXT}.
+          Zakat ist die dritte Säule des Islams. Nach den Gelehrten wird sie über dem Nisab nach einem Mondjahr fällig, nach Gold ab rund {GOLD}. Es sind {SATZ_TEXT}.
         </p>
         <p>
           Ob du über dem Nisab liegst, rechnet dir dieses Werkzeug aus: <TL to={RECHNER}>{LINKTEXT.rechner}</TL>. Willst du dein Geld danach anlegen, hilft dir dieser Vergleich:{" "}
@@ -399,7 +398,7 @@ const Zakat = () => (
           <p>In der Sure at-Tauba nennt Allah die Empfänger und zählt acht Gruppen auf. Früher war die Zakat eine staatlich organisierte Angelegenheit.</p>
           {/* Fundstelle: (Folge 6, 00:06:11 bis 00:06:17) */}
           <p>
-            In Deutschland, Österreich und der Schweiz organisiert kein Staat die Zakat, und gibt es keinen Staat, der das organisiert, bleibst du nach {HOURANI} bei zwei Empfängergruppen, den Armen und den Bedürftigen.
+            In Deutschland, Österreich und der Schweiz organisiert kein Staat die Zakat, und gibt es keinen Staat, der das organisiert, bleibst du nach einer Gelehrtenquelle bei zwei Empfängergruppen, den Armen und den Bedürftigen.
           </p>
           {/* Fundstelle: (Folge 6, 00:08:30 bis 00:08:33) */}
           <p>Kommt die Zakat nicht rechtmäßig an, hast du sie nach ihm islamisch gesehen nicht gezahlt.</p>

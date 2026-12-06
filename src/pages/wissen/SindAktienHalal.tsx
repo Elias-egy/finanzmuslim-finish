@@ -60,7 +60,7 @@ const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zu den Grenzen bei Zinsen gibt es abweichende Auffassungen. Firmenlogos und Firmennamen sind Beispiele, kein Urteil über diese Firmen. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
 
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -838,16 +838,17 @@ const SindAktienHalal = () => {
           <div className={TABELLE_KLASSE}>
             <RuhigeTabelle
               merkmalTitel="Depot"
-              beschriftung="Die fünf vorderen Depots des Depot-Vergleichs mit der Zahl der Halal ETFs und Fonds, den Kosten pro Order und der niedrigsten Sparrate"
-              spalten={["Platz", "Halal ETFs und Fonds", "Kosten pro Order", "Sparplan ab"]} kompakt
-              zeilen={DEPOTS_VORN.map((a, i) => {
+              beschriftung="Die fünf vorderen Depots des Depot-Vergleichs in seiner Reihenfolge: Zahl der Halal ETFs und Fonds, Kosten pro Order und niedrigste Sparrate"
+              spalten={["Halal ETFs und Fonds", "Kosten pro Order", "Sparplan ab"]} kompakt
+              zeilen={DEPOTS_VORN.map((a) => {
                 const z = anzahl(a, "halalEtfsFonds");
                 return {
                   schluessel: a.id,
                   merkmal: a.name,
-                  werte: [`${i + 1} von ${depotAnzahl}`, z ? `${z.x} von ${z.y}` : "keine Angabe", orderKurz(a), sparrateAb(a) ? `${sparrateAb(a)} €` : "keine Angabe"],
+                  werte: [z ? `${z.x} von ${z.y}` : "keine Angabe", orderKurz(a), sparrateAb(a) ? `${sparrateAb(a)} €` : "keine Angabe"],
                 };
               })}
+              quelle={`Angaben der Anbieter laut Depot-Vergleich, Stand ${AKTUALISIERT.text}.`}
             />
           </div>
           <Fliesstext>

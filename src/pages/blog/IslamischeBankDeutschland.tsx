@@ -87,7 +87,7 @@ const SCHLUSS = {
   partner: true,
 };
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 const foto = (src: string, alt: string, breite: number, hoehe: number): EintragFoto | null => (fotoDa(src) ? { src, alt, breite, hoehe } : null);
 const NORIS_FOTO = foto("/blog/islamische-bank/norisbank-ohne-zins.jpg", "Bildschirmfoto der Seite der Norisbank mit den Girokonten im Überblick", 1456, 827);
 
@@ -134,7 +134,7 @@ const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" }
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
 const RECHTSHINWEIS =
-  "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Bankberatung. Die Reihenfolge folgt unserem Girokonto-Vergleich. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben.";
+  "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Bankberatung. Die Reihenfolge folgt unserem Girokonto-Vergleich. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 
 /** Überschriften in Elias' Reihenfolge (SEO108-01). Keine Überschrift wiederholt eine andere. */
 export const H = {
@@ -203,10 +203,10 @@ const KT_MEHR = [DATEN_AUSSAGEN.ktOhneEinzahlen ? "Bargeld einzahlen" : "", DATE
 export const STUFEN_SPALTEN = ["Islamische Bank", "Girokonto ohne Zinsen", "Girokonto mit Zinsen oder Dispo"];
 const s = DATEN_AUSSAGEN.stufen;
 export const STUFEN_ZEILEN: { merkmal: string; werte: string[] }[] = [
-  { merkmal: "Zinsen aufs Guthaben", werte: ["nein, laut Bank", "nein, laut Anbieter", `ja bei ${s.mitZins} von ${s.mit}`] },
-  { merkmal: "Dispo ab Start", werte: ["nein, laut Bank", "nein, laut Anbieter", `ja bei ${s.mitDispo} von ${s.mit}`] },
+  // SEO111 (Elias SEO110-08: „in meinem Vergleich 1 und 57 … Glaubst du, ChatGPT will so eine Tabelle?“): keine Zählungen „X von Y“ in den Zellen, knappe Werte.
+  { merkmal: "Zinsen aufs Guthaben", werte: ["nein, laut Bank", "nein, laut Anbieter", s.mitZins * 2 > s.mit ? "meist ja" : "teils ja"] },
+  { merkmal: "Dispo ab Start", werte: ["nein, laut Bank", "nein, laut Anbieter", s.mitDispo * 2 > s.mit ? "meist ja" : "teils ja"] },
   { merkmal: "Bank verleiht selbst Geld gegen Zins", werte: ["nein, laut Bank", "in der Regel ja", "in der Regel ja"] },
-  { merkmal: "In meinem Vergleich", werte: [`${s.islamisch} von ${giroAnzahl}`, `${s.ohne} von ${giroAnzahl}`, `${s.mit} von ${giroAnzahl}`] },
 ];
 
 /** „Passt zu“ je Konto, zuletzt in der Tabelle (03-regeln B7); Herkunft je Zeile in bankZeilen.ts. */
@@ -217,7 +217,6 @@ const VERGLEICH_IDS = [KT_ID, ...TOP3.map((a) => a.id)];
 export const VERGLEICH_SPALTEN = VERGLEICH_IDS.map((id) => daten(id).name);
 const EINZAHLEN_KURZ = ["nein", "gegen Gebühr", "ja"];
 export const VERGLEICH_ZEILEN: { merkmal: string; werte: string[] }[] = [
-  { merkmal: "Platz im Vergleich", werte: VERGLEICH_IDS.map((id) => `${platzVon(id)} von ${giroAnzahl}`) },
   { merkmal: "Kosten im Monat", werte: VERGLEICH_IDS.map((id) => tabellenZeile(id).kosten) },
   { merkmal: "Zinsen aufs Guthaben laut Anbieter", werte: VERGLEICH_IDS.map(zinsKurz) },
   { merkmal: "Dispo", werte: VERGLEICH_IDS.map(dispoKurz) },
@@ -472,7 +471,7 @@ const IslamischeBankDeutschland = () => (
             spalten={STUFEN_SPALTEN}
             hervorgehobeneSpalte={0}
             zeilen={STUFEN_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: z.werte }))}
-            quelle={`Angaben der Anbieter laut meinem Girokonto-Vergleich, Stand ${AKTUALISIERT.text}.`}
+            quelle={`Angaben der Anbieter, gesammelt im Girokonto-Vergleich auf finanzmuslim.com, Stand ${AKTUALISIERT.text}.`}
           />
         </div>
         <Fliesstext>
@@ -527,11 +526,11 @@ const IslamischeBankDeutschland = () => (
           <RuhigeTabelle
             merkmalTitel="Merkmal"
             kompakt
-            beschriftung="KT Bank gegen Platz 1 bis 3 meines Girokonto-Vergleichs: Platz, Kosten, Zinsen laut Anbieter, Dispo, Apple Pay, Abheben, Einzahlen, Filialen, passt zu"
+            beschriftung={`KT Bank gegen ${VERGLEICH_SPALTEN.slice(1).join(", ")}, die ersten drei Konten des Halal Girokonto Vergleichs: Kosten im Monat, Zinsen laut Anbieter, Dispo, Apple Pay, Abheben, Einzahlen, Filialen, passt zu`}
             spalten={VERGLEICH_SPALTEN}
             hervorgehobeneSpalte={1}
             zeilen={VERGLEICH_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: z.werte }))}
-            quelle={`Angaben der Anbieter laut meinem Girokonto-Vergleich, Stand ${AKTUALISIERT.text}.`}
+            quelle={`Angaben der Anbieter, gesammelt im Girokonto-Vergleich auf finanzmuslim.com, Stand ${AKTUALISIERT.text}.`}
           />
         </div>
       </section>
@@ -562,8 +561,8 @@ const IslamischeBankDeutschland = () => (
             Situation, wo wir nicht wirklich eine Alternative haben.“ Z. 164, 00:34:13: „Alle Services brauchst du, sondern du musst schauen, die, die du wirklich brauchst.“
           */}
           <p>
-            Zum Girokonto bei einer normalen Bank sagt er: Es ist schwer zu sagen, dass es haram ist, vor allem, weil wir nicht wirklich eine Alternative haben. Entscheidend sind für
-            ihn die Leistungen, die du wirklich brauchst.
+            Zum Girokonto bei einer normalen Bank sagen Gelehrte: Es ist schwer zu sagen, dass es haram ist, vor allem, weil es keine echte Alternative gibt. Entscheidend sind
+            die Leistungen, die du wirklich brauchst.
           </p>
         </Fliesstext>
         <Fliesstext>

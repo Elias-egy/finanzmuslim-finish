@@ -60,7 +60,9 @@ describe("/blog/trade-republic-halal", () => {
     const zeilen = [...c.querySelectorAll("table tbody tr")].map((r) => nbsp(r.textContent));
     expect(zeilen[0]).toContain("Depot 0 €, ETF-Sparplan 0 €, Order 1 €");
     expect(zeilen[1]).toContain("abschaltbar");
-    expect(zeilen.join("|")).toContain(`${TR_PLATZ} von ${depotAnzahl}`);
+    // lesbar für KI: kein Rang in der Tabelle, der Platz steht im Text
+    expect(zeilen.join("|")).not.toMatch(/Platz/);
+    expect(nbsp(c.querySelector("table")!.closest("figure")!.textContent)).toContain("Stand 06.12.2026");
     expect([...c.querySelectorAll('ul[data-liste="tr-etfs"] li')].map((l) => l.textContent)).toEqual(TR_ETFS);
   });
 
@@ -108,6 +110,10 @@ describe("/blog/trade-republic-halal", () => {
     expect(ALTERNATIVEN.length).toBe(6);
     const zeilen = [...c.querySelectorAll('[data-liste="tr-alternativen"] tbody tr')];
     expect(zeilen.map((z) => z.querySelector("th")!.textContent)).toEqual(ALTERNATIVEN.map((a) => a.name));
+    const alt = c.querySelector('[data-liste="tr-alternativen"]')!;
+    expect([...alt.querySelectorAll("thead th")].map((th) => nbsp(th.textContent))).toEqual(["Depot", "Halal ETFs und Fonds", "Order"]);
+    expect([...alt.querySelectorAll("th, td")].filter((x) => /Platz/.test(nbsp(x.textContent)))).toEqual([]);
+    expect(nbsp(alt.querySelector("figure")!.textContent)).toContain("Stand 06.12.2026");
     const ki = c.querySelector("h2#gute-trade-republic-alternative")!;
     expect(ki.textContent!.endsWith("?")).toBe(true);
     const satz = ki.closest("section")!.querySelector("p")!.textContent!.split(/(?<=\.)\s/)[0];

@@ -236,10 +236,12 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(OHNE_ZINS_UND_DISPO).toBe(ohne);
     expect(werte("kt-bank-girokonto").zinsfreiAbStart).toBe("gut");
     expect(werte("kt-bank-girokonto").keinDispoAbStart).toBe("gut");
-    expect(z.get("In meinem Vergleich")).toEqual([`1 von ${giroAnzahl}`, `${ohne - 1} von ${giroAnzahl}`, `${mit.length} von ${giroAnzahl}`]);
+    expect(z.has("In meinem Vergleich")).toBe(false);
+    expect(nb(tabelle.textContent)).not.toMatch(/\bvon \d+\b|Platz|meinem Vergleich/);
     expect(1 + (ohne - 1) + mit.length).toBe(giroAnzahl);
-    expect(z.get("Zinsen aufs Guthaben")).toEqual(["nein, laut Bank", "nein, laut Anbieter", `ja bei ${mit.filter((a) => a.werte.zinsfreiAbStart !== "gut").length} von ${mit.length}`]);
-    expect(z.get("Dispo ab Start")).toEqual(["nein, laut Bank", "nein, laut Anbieter", `ja bei ${mit.filter((a) => a.werte.keinDispoAbStart !== "gut").length} von ${mit.length}`]);
+    const anteil = (n: number) => (n * 2 > mit.length ? "meist ja" : "teils ja");
+    expect(z.get("Zinsen aufs Guthaben")).toEqual(["nein, laut Bank", "nein, laut Anbieter", anteil(mit.filter((a) => a.werte.zinsfreiAbStart !== "gut").length)]);
+    expect(z.get("Dispo ab Start")).toEqual(["nein, laut Bank", "nein, laut Anbieter", anteil(mit.filter((a) => a.werte.keinDispoAbStart !== "gut").length)]);
     expect(z.get("Bank verleiht selbst Geld gegen Zins")).toEqual(["nein, laut Bank", "in der Regel ja", "in der Regel ja"]);
     expect(DATEN_AUSSAGEN.stufen.islamisch).toBe(1);
     // Bundesbank als Sachsatz mit Link, ohne Urteil über normale Banken
@@ -257,12 +259,12 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(top3.map((a) => a.name)).toEqual(["Norisbank", "BBBank", "Consorsbank"]);
     expect(tabelle.closest("figure")!.querySelector("div")!.className).toContain("overflow-x-auto");
     const z = tabelleZeilen(tabelle);
-    expect([...z.keys()]).toEqual(["Platz im Vergleich", "Kosten im Monat", "Zinsen aufs Guthaben laut Anbieter", "Dispo", "Apple Pay", "Abheben kostenlos", "Bargeld einzahlen", "Filialen", "Passt zu"]);
+    expect([...z.keys()]).toEqual(["Kosten im Monat", "Zinsen aufs Guthaben laut Anbieter", "Dispo", "Apple Pay", "Abheben kostenlos", "Bargeld einzahlen", "Filialen", "Passt zu"]);
     expect([...z.keys()].at(-1)).toBe("Passt zu");
     expect(VERGLEICH_ZEILEN.map((x) => x.merkmal)).toEqual([...z.keys()]);
     const ids = ["kt-bank-girokonto", ...top3.map((a) => a.id)];
-    const platzKt = giroReihe.findIndex((a) => a.id === "kt-bank-girokonto") + 1;
-    expect(z.get("Platz im Vergleich")).toEqual([`${platzKt} von ${giroAnzahl}`, `1 von ${giroAnzahl}`, `2 von ${giroAnzahl}`, `3 von ${giroAnzahl}`]);
+    // SEO111 (Elias SEO110-08): keine Zeile „Platz im Vergleich“, keine Zelle „X von Y“
+    expect(nb(tabelle.textContent)).not.toMatch(/\bvon \d+\b|Platz|meinem Vergleich/);
     expect(z.get("Kosten im Monat")).toEqual(ids.map((id) => nb(tabellenZeile(id).kosten)));
     expect(z.get("Zinsen aufs Guthaben laut Anbieter")).toEqual(ids.map(zinsKurz));
     for (const id of ids) {
@@ -290,7 +292,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     const kopf = [...tabelle.querySelectorAll("thead th")];
     expect(kopf[2].className).toContain("bg-primary");
     expect(nb(tabelle.textContent)).not.toMatch(/Unsere Nr\. 1/);
-    expect(tabelle.closest("figure")!.textContent).toContain("Angaben der Anbieter laut meinem Girokonto-Vergleich, Stand 06.12.2026.");
+    expect(tabelle.closest("figure")!.textContent).toContain("Angaben der Anbieter, gesammelt im Girokonto-Vergleich auf finanzmuslim.com, Stand 06.12.2026.");
   });
 
   it("Die KT Bank: Selbstaussagen wörtlich mit Link, Islamic Banking als H3, Ethikrat, Filialen wie die Bank, keine Wertung", () => {
@@ -326,7 +328,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     // B17 (SEO109) bleibt sinngleich: bankkonten.md Z. 188 und 192
     expect(absaetze[2]).toBe("Man soll die Bank nicht verteufeln, aber auch nicht alles für islamkonform halten, nur weil sie es von sich sagt.");
     expect(absaetze[3]).toBe(
-      "Zum Girokonto bei einer normalen Bank sagt er: Es ist schwer zu sagen, dass es haram ist, vor allem, weil wir nicht wirklich eine Alternative haben. Entscheidend sind für ihn die Leistungen, die du wirklich brauchst.",
+      "Zum Girokonto bei einer normalen Bank sagen Gelehrte: Es ist schwer zu sagen, dass es haram ist, vor allem, weil es keine echte Alternative gibt. Entscheidend sind die Leistungen, die du wirklich brauchst.",
     );
     // Elias SEO110-01: keine Folge, keine Minuten, Hourani nicht in jedem Satz
     const alles = nb(text(c).textContent);

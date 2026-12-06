@@ -36,9 +36,9 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechtsberatung. Ob in deinem Vertrag eine Dringlichkeit vorliegt, beurteilt ein Gelehrter, der deine Lage kennt. Zur Reichweite von Gharar, zur Beurteilung einzelner Vertragsarten und dazu, wann eine Dringlichkeit vorliegt, bestehen zwischen den Rechtsschulen unterschiedliche Auffassungen.";
+  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechtsberatung. Ob in deinem Vertrag eine Dringlichkeit vorliegt, beurteilt ein Gelehrter, der deine Lage kennt. Zur Reichweite von Gharar, zur Beurteilung einzelner Vertragsarten und dazu, wann eine Dringlichkeit vorliegt, bestehen zwischen den Rechtsschulen unterschiedliche Auffassungen. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -64,7 +64,7 @@ export const DATEN_AUSSAGEN = {
 export const TITEL = "Was ist Gharar? Die unbekannte Komponente im Vertrag";
 export const TITLE_TAG = TITEL;
 export const META =
-  "Was ist Gharar? Eine unbekannte Komponente im Tauschvertrag, so groß, dass sie den Vertrag berührt. Mit Hourani zu Glücksspiel, Versicherung und Dringlichkeit.";
+  "Was ist Gharar? Eine unbekannte Komponente im Tauschvertrag, so groß, dass sie den Vertrag berührt. Mit Beispielen: Glücksspiel, Versicherung, Dringlichkeit.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -265,7 +265,7 @@ const Gharar = () => (
       {/* Antwort zuerst: Name der Seite vorn, Name und Zahl, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Was ist Gharar? Eine unbekannte Komponente in einem Tauschvertrag, so groß, dass sie den Vertrag direkt berührt, sagt Sheikh Ibrahim Hourani. Glücksspiel ist die extremste Form. Wer lieber anlegt, vergleicht {depotAnzahl} Depots.
+          Was ist Gharar? Eine unbekannte Komponente in einem Tauschvertrag, so groß, dass sie den Vertrag direkt berührt, so erklären es Gelehrte. Glücksspiel ist die extremste Form. Wer lieber anlegt, vergleicht {depotAnzahl} Depots.
         </p>
         <p>
           Wer Anteile an Firmen kaufen statt wetten will, findet Depots unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
@@ -398,7 +398,7 @@ const Gharar = () => (
       <section>
         <H2 id={H.ausnahme.id}>{H.ausnahme.text}</H2>
         <Fliesstext>
-          <p>Sheikh Ibrahim Hourani sagt es am Versicherungsvertrag. Ist er ein Gharar-Vertrag, ist er verboten, könnte aber erlaubt werden, wenn eine Dringlichkeit besteht.</p>
+          <p>Eine Gelehrtenquelle erklärt es am Versicherungsvertrag. Ist er ein Gharar-Vertrag, ist er verboten, könnte aber erlaubt werden, wenn eine Dringlichkeit besteht.</p>
           <p>Ist er ein Riba-Vertrag, ist er nur erlaubt, wenn eine Notwendigkeit besteht.</p>
           <p>Dringlichkeit heißt: Ohne wäre es eine erhebliche Härte, du kämst nur mit großer Mühe zurecht.</p>
           <p>Notwendigkeit heißt: Es geht wirklich nicht anders, Leben, Gesundheit oder Obdach stehen auf dem Spiel. Deshalb ist beim Zinskredit fast nie Raum für eine Ausnahme.</p>
@@ -412,7 +412,7 @@ const Gharar = () => (
       <section>
         <H2 id={H.derivate.id}>{H.derivate.text}</H2>
         <Fliesstext>
-          <p>Sheikh Ibrahim Hourani nennt Derivate haram, in Einstimmigkeit. Er kenne keinen Gelehrten, der das erlaubt hat.</p>
+          <p>Derivate nennen Gelehrte haram, nach der Gelehrtenquelle unten einstimmig.</p>
           <p>Derivate haben keinen eigenen Wert, sondern beziehen sich in ihrem Wert auf etwas anderes. Beispiele sind Futures, Options und Swaps.</p>
           <p>
             Ob er den Grund in Gharar sieht, sagt er an dieser Stelle nicht. Was er zu Forex und CFDs sagt, steht unter <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>

@@ -320,7 +320,7 @@ export const graph = () => ({
 /* ------------------------------------------------------------------ */
 
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /** Ein Konto als Eintrag wie bei Base44: Platz aus dem Vergleich, was du für 0 % Zinsen tust, Partnerlink mit Sternchen; keine Fotos (nur Haupt-Screenshots von Anbieterseiten, liegen nicht vor). */
 const Konto = ({ a, nummer }: { a: RohAnbieter; nummer: number }) => {

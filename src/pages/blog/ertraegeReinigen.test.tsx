@@ -45,7 +45,7 @@ describe("/blog/ertraege-reinigen", () => {
 
   it("Antwort zuerst: Name vorn, Hourani und Zahl, Money Page im ersten Drittel", () => {
     const c = zeige();
-    pruefeAntwortZuerst(c, { hauptwort: "Dividenden reinigen", namen: ["Hourani"], moneyPage: "/vergleich/depot" });
+    pruefeAntwortZuerst(c, { hauptwort: "Dividenden reinigen", namen: ["Gelehrt"], moneyPage: "/vergleich/depot" });
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
@@ -146,10 +146,9 @@ describe("/blog/ertraege-reinigen", () => {
     expect(nb(h.parentElement!.querySelector("p")!.textContent)).toMatch(/^An Arme, etwa als Essen und Trinken/);
   });
 
-  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der volle Name höchstens dreimal", () => {
+  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Quellenzeile (SEO110-03)", () => {
     const t = nb(zeige().textContent);
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast, Folge/);
-    expect((t.match(/Sheikh Ibrahim Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
-    expect((t.match(/Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
+    expect((t.split("Gelehrtenquelle: Sheikh Ibrahim Hourani.").join("").match(/Hourani/g) ?? []).length).toBeLessThanOrEqual(1);
   });
 });

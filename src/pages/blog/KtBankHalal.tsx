@@ -87,7 +87,7 @@ export { VEROEFFENTLICHT, AKTUALISIERT };
 const RECHTSHINWEIS = `Dieser Beitrag dient zu Bildungszwecken und ist keine Bankberatung. Bewertungen und Angaben der Bank wie am ${STAND} gelesen. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben.`;
 const SCHLUSS = { titel: "Ein Girokonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo", knopfText: "Ich möchte starten", ziel: NR_EINS.link!, partner: true };
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 const kt = daten(KT_ID);
 const KT_PLATZ = platzVon(KT_ID);
@@ -99,7 +99,7 @@ const KT_MINUS = {
 };
 const ktKarte = karteMitPreis(KT_ID).replace(/^Mastercard /, "");
 /** Tabelle „Was kostet das Girokonto?“: dieselben Zeilen wie auf der Bank-Seite, nur die KT Bank, ohne App-Bewertung (die Zahl steht im Abschnitt zur App). */
-const KOSTEN_ZEILEN = zeilenGegen(KT_ID, KT_ID).filter((z) => z.merkmal !== "App-Bewertung (App Store)" && z.merkmal !== "Filialen");
+const KOSTEN_ZEILEN = zeilenGegen(KT_ID, KT_ID).filter((z) => z.merkmal !== "App-Bewertung (App Store)" && z.merkmal !== "Filialen" && z.merkmal !== "Platz im Vergleich");
 
 export const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -459,7 +459,7 @@ const KtBankHalal = () => (
           <RuhigeTabelle
             merkmalTitel="Merkmal"
             kompakt
-            beschriftung="Das Girokonto der KT Bank: Kontoführung, Zinsen laut Anbieter, Dispo, Karten, Apple Pay, Bargeld und Platz im Vergleich"
+            beschriftung="Das Girokonto der KT Bank: Kontoführung, Zinsen laut Anbieter, Dispo, Karten, Apple Pay und Bargeld"
             spalten={["KT Bank"]}
             zeilen={KOSTEN_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: [z.werte[0]] }))}
             quelle={`Angaben der Anbieter laut meinem Girokonto-Vergleich, Stand ${AKTUALISIERT.text}.`}

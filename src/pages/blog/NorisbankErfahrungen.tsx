@@ -78,7 +78,7 @@ const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT };
 const RECHTSHINWEIS = `Dieser Beitrag dient zu Bildungszwecken und ist keine Bankberatung. Bewertungen und Angaben der Bank wie am ${STAND} gelesen. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben.`;
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 export const NORIS_ID = "norisbank-top-girokonto";
 const noris = daten(NORIS_ID);
@@ -92,7 +92,7 @@ const sterne = (s: unknown) => String(s ?? "").replace(" / 5", "");
 const KONTO_PREIS = geld(w(noris, "kontofuehrung"));
 const ZINS_SATZ = zinsHinweis("girokonto", noris) ?? "";
 /** Tabelle „Was kostet das Girokonto?“: dieselben Zeilen wie auf der Bank-Seite, nur die Norisbank, ohne App-Bewertung (die Zahl steht oben aus dem App Store) und ohne Filialen. */
-const KOSTEN_ZEILEN = zeilenGegen(NORIS_ID, NORIS_ID).filter((z) => !z.merkmal.startsWith("App-Bewertung") && z.merkmal !== "Filialen");
+const KOSTEN_ZEILEN = zeilenGegen(NORIS_ID, NORIS_ID).filter((z) => !z.merkmal.startsWith("App-Bewertung") && z.merkmal !== "Filialen" && z.merkmal !== "Platz im Vergleich");
 const ALTERNATIVEN = [giroReihe[1].id, giroReihe[2].id];
 const ALTERNATIVEN_OHNE_ZINS = ALTERNATIVEN.every((id) => daten(id).werte.zinsfreiAbStart === "gut" && daten(id).werte.keinDispoAbStart === "gut");
 const KOSTENLOS_EINZAHLEN = /Kostenlos an Geldautomaten der Deutschen Bank/.test(w(noris, "bargeldEinzahlen"));
@@ -478,7 +478,7 @@ const NorisbankErfahrungen = () => (
           <RuhigeTabelle
             merkmalTitel="Merkmal"
             kompakt
-            beschriftung="Das Top-Girokonto der Norisbank: Kontoführung, Zinsen laut Anbieter, Dispo, Karten, Apple Pay, Bargeld und Platz im Vergleich"
+            beschriftung="Das Top-Girokonto der Norisbank: Kontoführung, Zinsen laut Anbieter, Dispo, Karten, Apple Pay und Bargeld"
             spalten={["Norisbank"]}
             zeilen={KOSTEN_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: [z.werte[0]] }))}
             quelle={`Angaben der Anbieter laut meinem Girokonto-Vergleich, Stand ${AKTUALISIERT.text}.`}

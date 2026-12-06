@@ -32,7 +32,6 @@ const TEXT_FARBE = "text-[hsl(var(--blog-text))]";
 const AKZENT = "bg-[hsl(var(--blog-akzent))]";
 const AKZENT_TEXT = "text-[hsl(var(--blog-akzent-text))]";
 /** Opaker Kopfgrund für Tabellen: ein Hauch dunkler als der Grund, damit die klebende erste Spalte nichts durchscheinen lässt. */
-const KOPF_GRUND = "bg-[color-mix(in_srgb,hsl(var(--foreground))_5%,hsl(var(--blog-grund)))]";
 
 /** Markierung im Text (G1: helles Gold hinter wichtigen Wörtern), zum Beispiel `<mark className={MARKIERUNG}>…</mark>`. */
 export const MARKIERUNG = "rounded-[3px] bg-[hsl(var(--blog-markierung))] px-[3px] text-inherit";
@@ -1365,8 +1364,9 @@ export const SchlussAufruf = ({
 /* ------------------------------------------------------------------ */
 
 /**
- * Ruhige Tabelle (B1, Base44): feine Linien auch zwischen den Spalten, keine runden Ecken, Kopf leicht getönt, erste Spalte „Merkmal“
- * fett. `hervorgehobeneSpalte` ist die Nummer der Anbieter-Spalte (0 ist die erste Anbieter-Spalte, nicht die Merkmal-Spalte); sie
+ * Ruhige Tabelle (B1). SEO111 (Elias SEO110-08: „warum sind diese Sachen so dick … sieht unästhetisch aus“, „wie bei meinem Depot-Vergleich“): wie RTabelle
+ * im Depot-Vergleich nur feine waagrechte Linien, Kopf ohne Fläche in kleinen grauen Großbuchstaben, erste Spalte „Merkmal“ mittelstark statt fett.
+ * Die Beschriftung steht als echte <caption> (unsichtbar) in der Tabelle, damit Suchmaschinen und KI wissen, worum es geht. `hervorgehobeneSpalte` ist die Nummer der Anbieter-Spalte (0 ist die erste Anbieter-Spalte, nicht die Merkmal-Spalte); sie
  * wird hellblau hinterlegt (Zellen 7 %, Kopf 13 %), gedacht für unseren Dritten. Am Handy wischt man die Tabelle seitlich (eigener Rahmen
  * mit overflow-x), die Merkmal-Spalte klebt, die Seite selbst läuft nicht quer; die nächste Spalte beginnt rechts angeschnitten, damit man das
  * Wischen sieht (Elias seo102-02: größere Vergleiche am Handy swipen, nicht auf zwei Merkmale kürzen). Im Dunklen ist die hinterlegte Spalte stärker getönt. Abstand wie ein Bild: 24 px davor,
@@ -1414,7 +1414,7 @@ export const RuhigeTabelle = ({
     return () => ro.disconnect();
   }, []);
 
-  const zelle = cn("border", LINIE);
+  const zelle = cn("border-y", LINIE);
   // SEO103 Nacht, Schritt 2 (Elias seo102-02: „Die anderen haben doch teilweise auch größere Vergleiche, die man einfach dann auf dem Handy swipen kann … Warum hast du auf dem Handy
   // immer nur so 2 Vergleiche?“): Am Handy bleibt es eine echte Tabelle mit allen Merkmalen. Der Rahmen (overflow-x-auto) wischt seitlich, die erste Spalte (Name) bleibt beim
   // Wischen stehen (sticky, opaker Grund), Zelle 16/28, Innenrand 8 oben und unten, 12 links und rechts. Die Mindestbreiten sind so gewählt, dass in 350 px die erste Spalte (128 px) und
@@ -1425,14 +1425,15 @@ export const RuhigeTabelle = ({
   const innen = kompakt
     ? "px-3 py-2 text-[16px] leading-[28px] md:px-2.5 md:py-3 md:text-[15px] md:leading-[24px]"
     : "px-3 py-2 text-[16px] leading-[28px] md:px-3.5 md:py-3 md:text-[16px] md:leading-[26px]";
-  const kopfZelle = cn(zelle, innen, "text-left align-bottom font-bold text-foreground");
+  const kopfZelle = cn("border-b", LINIE, innen, "text-left align-bottom text-[13px] font-semibold uppercase leading-5 tracking-[0.8px] text-muted-foreground md:text-[13px] md:leading-5");
   return (
     <figure data-vorlage="ruhige-tabelle" className="mb-12 mt-11 max-w-[760px] [:is(h2,h3)+&]:mt-6 [:is(h2,h3)+div>&]:mt-6">
       <div ref={rahmen} className="overflow-x-auto">
-        <table aria-label={beschriftung} className={cn("w-full border-collapse border", LINIE, TEXT_FARBE)}>
+        <table className={cn("w-full border-collapse", TEXT_FARBE)}>
+          <caption className="sr-only">{beschriftung}</caption>
           <thead>
             <tr>
-              <th scope="col" className={cn(kopfZelle, KOPF_GRUND, "sticky left-0 z-10", kompakt ? "md:w-[20%]" : "md:w-[30%]", minMerkmal)}>
+              <th scope="col" className={cn(kopfZelle, GRUND, "sticky left-0 z-10", kompakt ? "md:w-[20%]" : "md:w-[30%]", minMerkmal)}>
                 {merkmalTitel || <span className="sr-only">Merkmal</span>}
               </th>
               {spalten.map((s, i) => (
@@ -1447,7 +1448,7 @@ export const RuhigeTabelle = ({
                       ? "bg-[color-mix(in_srgb,hsl(var(--blog-akzent))_8%,hsl(var(--blog-grund)))]"
                       : i === hervorgehobeneSpalte
                         ? "bg-primary/[0.13] text-primary dark:bg-primary/[0.22]"
-                        : KOPF_GRUND,
+                        : GRUND,
                   )}
                 >
                   {i === nrEinsSpalte && <span className={cn(NR_MARKE, NR_GOLD, "mb-1 block whitespace-nowrap")}>Unsere Nr. 1</span>}
@@ -1462,7 +1463,7 @@ export const RuhigeTabelle = ({
               <tr key={z.schluessel}>
                 <th
                   scope="row"
-                  className={cn(zelle, GRUND, innen, "sticky left-0 z-10 text-left align-middle font-bold text-foreground", minMerkmal)}
+                  className={cn(zelle, GRUND, innen, "sticky left-0 z-10 text-left align-middle font-medium text-foreground", minMerkmal)}
                 >
                   {z.merkmal}
                 </th>

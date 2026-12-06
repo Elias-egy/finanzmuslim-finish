@@ -124,7 +124,9 @@ describe("/blog/kreditkarte-halal", () => {
     expect(koepfe[0]).toEqual(["Frage", "Debitkarte", "Kreditkarte"]);
     expect(koepfe[1]).toEqual(["Frage", "Erste Meinung: haram", "Zweite Meinung: bei echter Dringlichkeit"]);
     expect(koepfe[2]).toEqual(["Fall", "Einordnung", "Grund"]);
-    expect(koepfe[3]).toEqual(["Konto", "Platz", "Debitkarte", "Girocard", "Kontoführung"]);
+    expect(koepfe[3]).toEqual(["Konto", "Debitkarte", "Girocard", "Kontoführung"]);
+    expect([...tabellen[3].querySelectorAll("th, td")].filter((x) => /Platz|\bvon \d+$/.test(nb(x.textContent)))).toEqual([]);
+    expect(tabellen[3].closest("figure")!.textContent).toContain("Stand 06.12.2026");
     expect(tabellen[3].querySelectorAll("tbody tr").length).toBe(5);
     expect(nb(tabellen[3].querySelector("tbody tr")!.textContent)).toContain(NR_EINS.name);
   });

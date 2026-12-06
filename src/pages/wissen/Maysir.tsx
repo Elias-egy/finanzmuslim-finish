@@ -34,9 +34,9 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Anlageberatung. Zur Einordnung einzelner Fälle, besonders bei Versicherungen, Gewinnspielen und kurzfristigem Handel, bestehen zwischen den Rechtsschulen unterschiedliche Auffassungen. Der Betrag im Bild ist ein erfundenes Beispiel.";
+  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Anlageberatung. Zur Einordnung einzelner Fälle, besonders bei Versicherungen, Gewinnspielen und kurzfristigem Handel, bestehen zwischen den Rechtsschulen unterschiedliche Auffassungen. Der Betrag im Bild ist ein erfundenes Beispiel. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -162,7 +162,7 @@ export const FRAGEN: Frage[] = [
     frage: "Ist Forex-Trading haram?",
     antwort: [
       <>
-        Sheikh Ibrahim Hourani nennt das islamische Urteil dazu haram. Alles zu Forex steht unter <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
+        Nach einer Gelehrtenquelle ist es haram. Alles zu Forex steht unter <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
       </>,
     ],
   },
@@ -285,7 +285,7 @@ const Maysir = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Sportwetten haram? Wetten zählen als Glücksspiel, auf Arabisch Maysir. Der Islam lehnt es laut Sheikh Ibrahim Hourani kategorisch ab. Wer lieber anlegt als wettet, vergleicht {depotAnzahl} Depots.
+          Sportwetten haram? Wetten zählen als Glücksspiel, auf Arabisch Maysir. Der Islam lehnt es kategorisch ab, sagen die Gelehrten. Wer lieber anlegt als wettet, vergleicht {depotAnzahl} Depots.
         </p>
         <p>
           Welche Fälle als Glücksspiel zählen, zeigt die Übersicht weiter unten. Wer Anteile kaufen statt wetten will, findet Depots unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
@@ -343,7 +343,7 @@ const Maysir = () => (
       <section>
         <H2 id={H.gluecksspiel.id}>{H.gluecksspiel.text}</H2>
         <Fliesstext>
-          <p>Der Islam lehnt Glücksspiel kategorisch ab und macht es zu einer der großen Sünden, sagt Sheikh Ibrahim Hourani.</p>
+          <p>Der Islam lehnt Glücksspiel kategorisch ab und macht es zu einer der großen Sünden, sagen die Gelehrten.</p>
           <p>Beim Glücksspiel entsteht nichts. Geld wechselt nur die Seite, und der Zufall entscheidet, welche.</p>
           <p>Bei jedem erlaubten Geschäft können beide Seiten gewinnen, beim Glücksspiel nur eine.</p>
           <p>Dazu kommt der Suchtfaktor, den der Islam zusätzlich kritisiert.</p>

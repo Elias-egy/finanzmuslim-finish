@@ -51,7 +51,7 @@ export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
 const RECHTSHINWEIS =
   "Dieser Beitrag dient zu Bildungszwecken und ist keine Anlage- oder Steuerberatung. Gold-ETCs sind Wertpapiere und können im Wert fallen. Preise und Bedingungen kann der Anbieter ändern, maßgeblich sind seine Angaben.";
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 const STEUER_ABRUF = "06.12.2026";
 const BFH_QUELLE = "https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE202010206/";
 const INAIA_QUELLE = "https://www.inaia.finance/en/gold-dinar/";
@@ -429,14 +429,14 @@ const Goldsparplan = () => (
           <RuhigeTabelle
             merkmalTitel="Depot"
             kompakt
-            beschriftung="Depots mit Sparplan auf den Gold-ETC der Royal Mint: Platz im Edelmetalle-Vergleich, Order, ETF-Sparplan und Ampel zu den Zinsen"
-            spalten={["Platz", "Order", "ETF-Sparplan", "Ohne Zinsen nutzbar laut Anbieter"]}
+            beschriftung="Depots mit Sparplan auf den Gold-ETC der Royal Mint in der Reihenfolge des Edelmetalle-Vergleichs: Order, ETF-Sparplan und Ampel zu den Zinsen"
+            spalten={["Order", "ETF-Sparplan", "Ohne Zinsen nutzbar laut Anbieter"]}
             zeilen={SPAR_DEPOTS.map((b) => {
               const z = kaufZeile(b.anbieter.name);
               return {
                 schluessel: b.anbieter.id,
                 merkmal: b.anbieter.name,
-                werte: [`${b.platz} von ${ANZAHL_DEPOTS}`, euroZeichen(z?.kauf), euroZeichen(z?.sparplan), z ? zinsWort[z.zinsen] : "Offen"],
+                werte: [euroZeichen(z?.kauf), euroZeichen(z?.sparplan), z ? zinsWort[z.zinsen] : "Offen"],
               };
             })}
             quelle={`Preise laut Depot-Vergleich, Sparplan auf den Royal-Mint-ETC laut Portalen, Stand ${KAUFBAR.stand}. Der Preis im Depot-Vergleich gilt für ETF-Sparpläne.`}

@@ -47,7 +47,7 @@ const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Kredit- oder Anlageberatung. Ob bei dir eine Notlage vorliegt, klärst du mit einem Gelehrten. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 const SCHLUSS = {
   titel: "Sparen statt Kredit: ein Girokonto ohne Dispo, laut Anbieter ohne Zinsen",
@@ -802,13 +802,14 @@ const HalalKreditOhneZinsen = () => (
           <RuhigeTabelle
             merkmalTitel="Konto"
             kompakt
-            beschriftung={`Die drei vorderen Konten aus dem Girokonto-Vergleich mit Platz, Kontoführung und Zinsen auf dem Guthaben laut Anbieter`}
-            spalten={["Platz", "Kontoführung", "Zinsen laut Anbieter"]}
+            beschriftung={`Die drei vorderen Konten aus dem Girokonto-Vergleich in seiner Reihenfolge: Kontoführung und Zinsen auf dem Guthaben laut Anbieter`}
+            spalten={["Kontoführung", "Zinsen laut Anbieter"]}
             zeilen={KONTEN_ZEILEN.map((k) => ({
               schluessel: k.id,
               merkmal: k.name,
-              werte: [`${k.platz} von ${giroAnzahl}`, k.kosten, k.zins],
+              werte: [k.kosten, k.zins],
             }))}
+            quelle={`Angaben der Anbieter laut Girokonto-Vergleich, Stand ${AKTUALISIERT.text}.`}
           />
         </div>
         <Fliesstext>

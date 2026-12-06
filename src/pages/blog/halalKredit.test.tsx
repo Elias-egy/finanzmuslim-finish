@@ -76,6 +76,15 @@ describe("/blog/halal-kredit", () => {
     expect(zweiSaetze).toContain(String(giroAnzahl));
   });
 
+  it("Tabelle der drei vorderen Konten ohne Platz-Spalte, mit Quelle und Stand", () => {
+    const c = zeige();
+    const tabelle = [...c.querySelectorAll("table")].find((t) => /Zinsen laut Anbieter/.test(t.textContent ?? ""))!;
+    expect([...tabelle.querySelectorAll("thead th")].map((h) => nb(h.textContent))).toEqual(["Konto", "Kontoführung", "Zinsen laut Anbieter"]);
+    expect([...tabelle.querySelectorAll("th, td")].filter((x) => /Platz|\bvon \d+$/.test(nb(x.textContent)))).toEqual([]);
+    expect(tabelle.querySelectorAll("tbody tr").length).toBe(3);
+    expect(nb(tabelle.closest("figure")!.textContent)).toContain("Stand 06.12.2026");
+  });
+
   it("Aufrufe: Top 3 der Konten zum Freebie, Selbsttest der Konten, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
     const c = zeige();
     pruefeAufrufe(c, {

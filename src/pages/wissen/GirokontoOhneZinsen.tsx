@@ -43,9 +43,9 @@ const BANK_SEITE = "/blog/islamische-bank-deutschland";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Rechts- oder Anlageberatung. Zu einzelnen Punkten, besonders zum Konto bei normalen Banken, gibt es unter Gelehrten abweichende Auffassungen.";
+  "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Rechts- oder Anlageberatung. Zu einzelnen Punkten, besonders zum Konto bei normalen Banken, gibt es unter Gelehrten abweichende Auffassungen. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 /** Hourani, ilmCast Folge 13 (~/hourani/positionen/bankkonten.md). Name im Satz, nie in Klammern, nur wo es passt (Elias w7). */
 export const HOURANI = "Sheikh Ibrahim Hourani";
 
@@ -112,8 +112,9 @@ export const kurzWerte = (z: ZinsZeile): string[] => {
 
 /** Tabelle „Was kostet ein Girokonto ohne Zinsen?“ (Vorlage 2: „Was es dich in Euro kostet“ mit Tabelle): die Top 3 des Vergleichs, Werte aus den Daten. */
 const TOP3 = giroReihe.slice(0, 3);
-export const KOSTEN_SPALTEN = ["Kosten im Monat", "Zinsen laut Anbieter", "Dispo", "Platz", "Passt zu"];
-export const kostenWerte = (id: string) => [tabellenZeile(id).kosten, zinsKurz(id), dispoKurz(id), `${platzVon(id)} von ${giroAnzahl}`, PASST_ZU_KONTO[id] ?? ""];
+// SEO111 (Elias SEO110-08): keine Spalte „Platz“ mit „1 von 57“, die Reihenfolge der Zeilen ist die des Vergleichs.
+export const KOSTEN_SPALTEN = ["Kosten im Monat", "Zinsen laut Anbieter", "Dispo", "Passt zu"];
+export const kostenWerte = (id: string) => [tabellenZeile(id).kosten, zinsKurz(id), dispoKurz(id), PASST_ZU_KONTO[id] ?? ""];
 
 /* ------------------------------------------------------------------ */
 /* Titel, Meta                                                         */
@@ -228,7 +229,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       // Folge 13, 00:56:29, 00:57:04, 00:57:14, 00:57:48, 00:57:52, 00:58:51 (kreditkarte-debitkarte.md Z. 95 bis 127). Name einmal, beim klaren Urteil (Elias SEO110-01).
       "Unter heutigen Gelehrten gibt es zwei Meinungen.",
-      "Die erste: Eine Kreditkarte ist haram, weil du einen Vertrag unterschreibst, der Zinsen erlaubt. Sheikh Ibrahim Hourani empfiehlt jedem Muslim diese Meinung.",
+      "Die erste: Eine Kreditkarte ist haram, weil du einen Vertrag unterschreibst, der Zinsen erlaubt. Eine Gelehrtenquelle empfiehlt jedem Muslim diese Meinung.",
       "Die zweite erlaubt sie nur bei echter Dringlichkeit, nicht aus Bequemlichkeit, und nur wenn du sicher jede Abrechnung voll bezahlst.",
       "Die Teilzahlungsfunktion arbeitet in jedem Fall mit Zinsen.",
       <>
@@ -410,7 +411,7 @@ const GirokontoOhneZinsen = () => (
             beschriftung="So bleibt dein Girokonto ohne Zinsen: Guthabenzinsen, Dispo ab Start, Zinskonto daneben und was du tust, je Bank, laut Anbieter"
             spalten={KURZ_SPALTEN}
             zeilen={ZINS_ZEILEN.map((z) => ({ schluessel: z.bank, merkmal: z.bank, werte: kurzWerte(z) }))}
-            quelle="So bleibt dein Girokonto ohne Zinsen, laut Anbieter. Quellen je Bank unter dem Beitrag."
+            quelle={`Angaben der Anbieter, Stand ${AKTUALISIERT.text}. Quellen je Bank unter dem Beitrag.`}
           />
         </div>
       </section>
@@ -464,7 +465,7 @@ const GirokontoOhneZinsen = () => (
             bekommt.“, 00:09:55 „Das bedeutet, Festgeldkonten, Tagesgeldkonten, Sparbuch.“, 00:10:01 „Diese drei Dinge sind klar haram.“ Alt (c9296714 Z. 245 bis 252):
             „Tagesgeld, Festgeld, Sparbuch kündigen“, „hier hört es auf“. Kein Anbieter in diesem Absatz (Regel 46).
           */}
-          <p>{HOURANI} nennt Tagesgeld, Festgeld und Sparbuch klar haram, weil sie dir einen festen Zins auf dein Geld zahlen.</p>
+          <p>Gelehrte nennen Tagesgeld, Festgeld und Sparbuch klar haram, weil sie dir einen festen Zins auf dein Geld zahlen.</p>
           <p>Tagesgeld, Festgeld und Sparbuch löst du darum auf. Beim Girokonto lässt sich mit der Unvermeidbarkeit argumentieren, bei diesen Konten nicht.</p>
           <p>Diese Konten haben genau einen Zweck, und der steht in ihrem Namen: Geld hinlegen, damit es mehr wird.</p>
           <p>Reicht es nicht, die Zinsen einfach wegzugeben? Nein. Die Zinsen wegzugeben heilt nicht den Vertrag, den du unterschrieben hast.</p>
@@ -502,10 +503,10 @@ const GirokontoOhneZinsen = () => (
           <RuhigeTabelle
             merkmalTitel="Konto"
             kompakt
-            beschriftung="Was ein Girokonto ohne Zinsen kostet: Platz 1 bis 3 meines Girokonto-Vergleichs mit Kosten, Zinsen laut Anbieter, Dispo, Platz und passt zu"
+            beschriftung="Was ein Girokonto ohne Zinsen kostet: die ersten drei Konten des Halal Girokonto Vergleichs mit Kosten im Monat, Zinsen laut Anbieter, Dispo und passt zu"
             spalten={KOSTEN_SPALTEN}
             zeilen={TOP3.map((a) => ({ schluessel: a.id, merkmal: a.name, werte: kostenWerte(a.id) }))}
-            quelle={`Angaben der Anbieter laut meinem Girokonto-Vergleich, Stand ${AKTUALISIERT.text}.`}
+            quelle={`Angaben der Anbieter, gesammelt im Girokonto-Vergleich auf finanzmuslim.com, Stand ${AKTUALISIERT.text}.`}
           />
         </div>
       </section>
@@ -529,11 +530,11 @@ const GirokontoOhneZinsen = () => (
             „dann ist es einfach zu sagen, dass die anderen Konten haram sind.“
           */}
           <p>
-            {HOURANI} sagt dazu: Es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank haram ist, vor allem, weil wir nicht wirklich eine Alternative haben.
+            {HOURANI} sagt dazu: „Aber es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank haram ist.“ Und: „Vor allem in unserer Situation, wo wir nicht wirklich eine Alternative haben.“
           </p>
           <p>
             Gibt es keine ernsthafte Alternative für das, was du brauchst, gilt das Konto nicht als verboten, aber auch nicht als guter Zustand. Gäbe es eine Bank ohne Zinsgeschäft, die
-            genauso alles kann, was du brauchst, sähe er das anders.
+            genauso alles kann, was du brauchst, sähe das anders aus.
           </p>
           {/* bankkonten.md Z. 76 bis 81, 180: kein Prozentsatz, Servicekosten; „kein klares Urteil … 100% haram“; „Nimm am besten eine Bank, die keine Kontoführungsgebühren hat“. */}
           <p>Kontoführungsgebühren sind kein Zins, sondern bezahlen Leistungen wie die Karte. Am besten nimmst du trotzdem ein Konto ohne Gebühr.</p>

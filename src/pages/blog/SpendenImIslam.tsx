@@ -30,9 +30,9 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const RECHNER = "/zakat-rechner";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const RECHTSHINWEIS = "Dieser Beitrag gibt die Positionen von Sheikh Ibrahim Hourani wieder und ist keine Fatwa. Für deinen eigenen Fall frag einen Gelehrten.";
+const RECHTSHINWEIS = "Dieser Beitrag gibt Positionen von Gelehrten wieder und ist keine Fatwa. Gelehrtenquelle: Sheikh Ibrahim Hourani. Für deinen eigenen Fall frag einen Gelehrten.";
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /** Linktexte gleich dem Titel der Zielseite beziehungsweise dem Namen im Entwurf („Mehr dazu“); der Test prüft sie gegen die Seiten. */
 export const LINKTEXT = {
@@ -67,7 +67,7 @@ export const TITEL = "Spenden im Islam 2026: was Sadaqa ist und wie viel du gibs
 /** Title-Tag nach dem Entwurf: „Spenden im Islam: was Sadaqa ist und wie viel du gibst“, ohne Jahr, unter 60 Zeichen. */
 export const TITLE_TAG = "Spenden im Islam: was Sadaqa ist und wie viel du gibst";
 export const META =
-  "Spenden im Islam nach Sheikh Ibrahim Hourani: was Sadaqa ist, ob Spenden ärmer machen, welche Höhe es gibt und wie es sich mit gespendetem Zinsgeld verhält.";
+  "Spenden im Islam: was Sadaqa ist, ob Spenden dich wirklich ärmer machen, welche Höhe es gibt und wie es sich mit gespendetem Zinsgeld ganz genau verhält.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -97,7 +97,6 @@ const INHALT: InhaltEintrag[] = [
 /* Fragen                                                              */
 /* ------------------------------------------------------------------ */
 
-const HOURANI = "Sheikh Ibrahim Hourani";
 
 export const FRAGEN: Frage[] = [
   {
@@ -235,7 +234,7 @@ const SpendenImIslam = () => (
       <Fliesstext>
         {/* Fundstellen: (Folge 9, 00:02:00) Sadaqa ist freiwillig; (Folge 17, 00:55:54) 2,5 Prozent ab dem Nisab */}
         <p data-antwort-zuerst="">
-          Spenden im Islam heißen nach {HOURANI} Sadaqa und sind freiwillig. Bei der Zakat sind es {SATZ_TEXT} ab dem Nisab, für die Sadaqa gibt es keine feste Höhe.
+          Spenden im Islam heißen nach den Gelehrten Sadaqa und sind freiwillig. Bei der Zakat sind es {SATZ_TEXT} ab dem Nisab, für die Sadaqa gibt es keine feste Höhe.
         </p>
         <p>
           Die Pflicht dahinter erklärt dieser Beitrag: <TL to="/blog/zakat">{LINKTEXT.zakat}</TL>. Ob du über dem Nisab liegst, rechnet dir dieses Werkzeug aus:{" "}
@@ -372,7 +371,7 @@ const SpendenImIslam = () => (
         <H2 id={H.zinsgeld.id}>{H.zinsgeld.text}</H2>
         <Fliesstext>
           {/* Fundstelle: (Folge 13, 00:11:27) */}
-          <p>Hast du Zinsen bekommen und gibst sie weg, nennt man das nach {HOURANI} zwar Spende, als Sadaqa gilt es für die Person aber nicht, sie gibt das Geld einfach weg.</p>
+          <p>Hast du Zinsen bekommen und gibst sie weg, nennt man das nach einer Gelehrtenquelle zwar Spende, als Sadaqa gilt es für die Person aber nicht, sie gibt das Geld einfach weg.</p>
           {/* Fundstelle: (Folge 13, 00:11:05 bis 00:11:11) */}
           <p>Wofür das Geld gehen kann, nennt er so: nicht für den Bau einer Moschee und nicht für Koranausgaben, sondern zum Beispiel für Essen und Trinken an Arme.</p>
           {/* Fundstelle: (Folge 13, 00:11:33) */}

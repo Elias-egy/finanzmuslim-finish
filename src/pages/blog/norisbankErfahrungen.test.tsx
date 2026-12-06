@@ -240,7 +240,8 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Merkmal", "Norisbank"]);
     const zeilen = new Map([...tabelle.querySelectorAll("tbody tr")].map((r) => [nb(r.querySelector("th, td")!.textContent), nb(r.querySelector("td")!.textContent)]));
     const n = werte(NORIS_ID);
-    expect([...zeilen.keys()]).toEqual(["Kontoführung", "Zinsen aufs Guthaben laut Anbieter", "Dispo", "Girocard", "Mastercard", "Apple Pay und Google Pay", "Bargeld abheben", "Bargeld einzahlen", "Platz im Vergleich"]);
+    expect([...zeilen.keys()]).toEqual(["Kontoführung", "Zinsen aufs Guthaben laut Anbieter", "Dispo", "Girocard", "Mastercard", "Apple Pay und Google Pay", "Bargeld abheben", "Bargeld einzahlen"]);
+    expect(nb(tabelle.textContent)).not.toMatch(/Platz|\bvon \d{2}\b/);
     expect(zeilen.get("Kontoführung")).toBe(`${String(n.kontofuehrung).replace(/\s?€/, " €")} im Monat`);
     expect(zeilen.get("Kontoführung")).toBe("0 € im Monat");
     expect(zeilen.get("Zinsen aufs Guthaben laut Anbieter")).toBe(zinsKurz(NORIS_ID));
@@ -256,7 +257,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(n.abhebungen).toBe("Unbegrenzt");
     expect(zeilen.get("Bargeld einzahlen")).toBe("kostenlos an Automaten der Deutschen Bank");
     expect(String(n.bargeldEinzahlen)).toMatch(/Deutschen Bank/);
-    expect(zeilen.get("Platz im Vergleich")).toBe(`1 von ${giroAnzahl}`);
+    expect(zeilen.has("Platz im Vergleich")).toBe(false);
     const t = nb(s.textContent);
     expect(t).toContain("Das Top-Girokonto kostet laut Bank 0 € im Monat.");
     expect(t).toContain("Bargeld abheben kannst du ohne Grenze kostenlos.");

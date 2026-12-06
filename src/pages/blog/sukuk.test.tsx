@@ -87,7 +87,11 @@ describe("/blog/sukuk", () => {
     const koepfe = [...c.querySelectorAll("table")].map((t) => [...t.querySelectorAll("thead th")].map((h) => (h.textContent ?? "").replace(/\u00a0/g, " ")));
     expect(koepfe[0]).toEqual(["Frage", "Anleihe", "Sukuk"]);
     expect(koepfe.some((k) => k.join("|") === "Fonds|Kosten im Jahr|bei 10.000 €|Fondsgröße")).toBe(true);
-    expect(koepfe.some((k) => k.join("|") === "Depot|Platz|Sukuk-Fonds|Kosten pro Order|Sparplan ab")).toBe(true);
+    expect(koepfe.some((k) => k.join("|") === "Depot|Sukuk-Fonds|Kosten pro Order|Sparplan ab")).toBe(true);
+    expect(koepfe.some((k) => k.includes("Platz"))).toBe(false);
+    const depotTabelle = [...c.querySelectorAll("table")].find((t) => /Sparplan ab/.test(t.textContent ?? ""))!;
+    expect([...depotTabelle.querySelectorAll("th, td")].filter((x) => /Platz/.test((x.textContent ?? "").replace(/\u00a0/g, " ")))).toEqual([]);
+    expect(depotTabelle.closest("figure")!.textContent).toContain("Stand 06.12.2026");
     const nbsp = (s: string | null) => (s ?? "").replace(/ /g, " ");
     expect(nbsp(c.textContent)).toContain("0,40 %, 40 €".split(",")[0]);
   });

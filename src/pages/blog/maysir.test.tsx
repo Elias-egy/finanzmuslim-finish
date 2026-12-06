@@ -136,9 +136,9 @@ describe("/blog/maysir", () => {
     expect(nb(c.textContent)).toContain("Der Betrag im Bild ist ein erfundenes Beispiel.");
   });
 
-  it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im sichtbaren Text, der volle Name höchstens dreimal", () => {
+  it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Quellenzeile (SEO110-03)", () => {
     const t = nb(zeige().textContent);
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast/);
-    expect(t.split("Sheikh Ibrahim Hourani").length - 1).toBeLessThanOrEqual(3);
+    expect(t.split("Gelehrtenquelle: Sheikh Ibrahim Hourani.").join("").split("Hourani").length - 1).toBeLessThanOrEqual(1);
   });
 });

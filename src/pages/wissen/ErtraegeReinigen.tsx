@@ -37,9 +37,9 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Steuer- oder Anlageberatung. Zur Höhe des Reinigungssatzes, zur Behandlung thesaurierender Fonds und zur zulässigen Verwendung des Betrags bestehen zwischen Gelehrten unterschiedliche Auffassungen. Angaben zu Anbietern und Apps beruhen auf deren öffentlichen Seiten, Stand September 2026. Die Zahlen im Beispiel und im Bild sind erfunden.";
+  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Steuer- oder Anlageberatung. Zur Höhe des Reinigungssatzes, zur Behandlung thesaurierender Fonds und zur zulässigen Verwendung des Betrags bestehen zwischen Gelehrten unterschiedliche Auffassungen. Angaben zu Anbietern und Apps beruhen auf deren öffentlichen Seiten, Stand September 2026. Die Zahlen im Beispiel und im Bild sind erfunden. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -132,7 +132,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Darf ich Zinsen für den Bau einer Moschee spenden?",
     antwort: [
-      "Nein. Nach Sheikh Ibrahim Hourani darf das Geld nicht für ehrenhafte Zwecke gespendet werden, also nicht für den Bau einer Moschee und nicht für Korankopien.",
+      "Nein. Nach einer Gelehrtenquelle darf das Geld nicht für ehrenhafte Zwecke gespendet werden, also nicht für den Bau einer Moschee und nicht für Korankopien.",
       "Möglich sind Essen und Trinken für Arme oder Verbrauchsgüter wie Seife und Toilettenpapier.",
     ],
   },
@@ -269,7 +269,7 @@ const ErtraegeReinigen = () => (
       {/* Antwort zuerst: Name der Seite vorn, Name und Zahl, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Dividenden reinigen heißt: den unreinen Anteil deiner Erträge weitergeben. Sheikh Ibrahim Hourani sagt zu Zinsen auf dem Konto: Man nimmt das und gibt das weiter. Bei Aktien gilt nach AAOIFI eine Grenze von 5 %.
+          Dividenden reinigen heißt: den unreinen Anteil deiner Erträge weitergeben. Zu Zinsen auf dem Konto sagen Gelehrte: Man nimmt das und gibt das weiter. Bei Aktien gilt nach AAOIFI eine Grenze von 5 %.
         </p>
         <p>
           Wer künftig keine Zinsen aufs Guthaben bekommen will, vergleicht {depotAnzahl} Depots unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
@@ -341,7 +341,7 @@ const ErtraegeReinigen = () => (
         <H2 id={H.wer.id}>{H.wer.text}</H2>
         <Fliesstext>
           <p>Zuerst die Firma. Sie ist verpflichtet, das Haram-Geld wegzugeben, denn es ist Haram-Geld und sie darf es nicht behalten.</p>
-          <p>In der Praxis tun das große Firmen nicht. Sheikh Ibrahim Hourani sagt: Wenn die Firma es nicht macht, muss der Aktionär dieses Haram-Geld abführen.</p>
+          <p>In der Praxis tun das große Firmen nicht. Gelehrte sagen: Wenn die Firma es nicht macht, muss der Aktionär dieses Haram-Geld abführen.</p>
           <p>
             Bei den vier iShares-ETFs unserer Liste nennt der Verkaufsprospekt vom 21.09.2026 eine Spende. Kleine Anteile aus nicht erlaubten Quellen werden durch eine Spende an Organisationen „purified“, die das Gremium des Fonds genehmigt hat.
           </p>

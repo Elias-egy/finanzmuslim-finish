@@ -273,7 +273,8 @@
        Titel (--blog-rubrik) ist auf Creme dasselbe Beige wie bei Base44; auf Beige wird sie hell wie Base44s Seitengrund (rgb 249 248 246), damit sie
        sichtbar bleibt. Beide Werte rechnen sich aus dem einen Schalter. */
     --blog-beige: 0;
-    --blog-grund: calc(37.5 - 4.8 * var(--blog-beige)) calc(50% - 36.1% * var(--blog-beige)) calc(96.9% - 12.4% * var(--blog-beige));
+    /* SEO111 (Elias SEO110-08, 06.12.2026: „es wird doch einfach komplett weiß“): Seitengrund der Beiträge ganz weiß, kein Raster. Die Rubrik bleibt Beige. */
+    --blog-grund: 0 0% 100%;
     --blog-rubrik: calc(32.7 + 7.3 * var(--blog-beige)) calc(13.9% + 6.1% * var(--blog-beige)) calc(84.5% + 12.8% * var(--blog-beige));
     --blog-kasten: 40 45% 94%;
     --blog-karte: 0 0% 100%;

@@ -37,7 +37,7 @@ const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag gibt bekannte Positionen wieder und dient zu Bildungszwecken. Er ist keine Fatwa und keine Rechts-, Steuer- oder Schuldnerberatung. Zur Einordnung einzelner Schuldsituationen und zur Pflicht, vorhandenes Vermögen einzusetzen, gibt es unter Gelehrten unterschiedliche Auffassungen. Die genannten monatlichen Beträge sind grobe Einschätzungen, keine Empfehlung für einen konkreten Haushalt. Wer überschuldet ist, sucht zusätzlich eine anerkannte Schuldnerberatung auf.";
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 const SCHLUSS = {
   titel: "Ein Girokonto, laut Anbieter ohne Dispo ab Start",

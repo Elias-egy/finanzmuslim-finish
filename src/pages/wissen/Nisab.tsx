@@ -38,9 +38,9 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt nicht die Auskunft eines Gelehrten. Zur Wahl des Maßstabs, zur Behandlung unterjähriger Schwankungen, zur Bemessung von Wertpapieren und zur Verteilung an die Empfänger bestehen innerhalb der Rechtsschulen unterschiedliche Auffassungen. Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab.";
+  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt nicht die Auskunft eines Gelehrten. Zur Wahl des Maßstabs, zur Behandlung unterjähriger Schwankungen, zur Bemessung von Wertpapieren und zur Verteilung an die Empfänger bestehen innerhalb der Rechtsschulen unterschiedliche Auffassungen. Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -130,7 +130,7 @@ export const FRAGEN: Frage[] = [
     frage: "Was ist, wenn ich unterjährig unter den Nisab falle?",
     antwort: [
       "Nach der Grundregel beginnt die Zählung von vorn, sobald du die Grenze wieder überschreitest. Nach hanafitischer Auffassung genügt es dagegen, wenn Anfang und Ende des Mondjahres über der Grenze liegen, dazwischen darf es schwanken.",
-      "Fällst du nur deshalb darunter, weil der Nisab gestiegen ist und nicht wegen einer Ausgabe, empfiehlt Sheikh Ibrahim Hourani die Meinung von Abu Hanifa. Dann beginnt das Jahr nicht neu.",
+      "Fällst du nur deshalb darunter, weil der Nisab gestiegen ist und nicht wegen einer Ausgabe, empfiehlt eine Gelehrtenquelle die Meinung von Abu Hanifa. Dann beginnt das Jahr nicht neu.",
     ],
   },
   {
@@ -323,7 +323,7 @@ const Nisab = () => (
       <section>
         <H2 id={H.welche.id}>{H.welche.text}</H2>
         <Fliesstext>
-          <p>Beide Maßstäbe werden vertreten. Laut Sheikh Ibrahim Hourani nehmen drei der vier großen Rechtsschulen Gold, die Hanbaliten nehmen Silber.</p>
+          <p>Beide Maßstäbe werden vertreten. Nach den Gelehrten nehmen drei der vier großen Rechtsschulen Gold, die Hanbaliten nehmen Silber.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -377,7 +377,7 @@ const Nisab = () => (
           <p>Nach der Grundregel beginnt die Zählung von vorn, sobald du den Nisab wieder überschreitest.</p>
           <p>Nach hanafitischer Auffassung genügt es dagegen, wenn Anfang und Ende des Mondjahres über der Grenze liegen, dazwischen darf es schwanken.</p>
           <p>Es kommt darauf an, warum du darunter fällst. Fällst du wegen einer Ausgabe darunter, beginnt die Zählung neu.</p>
-          <p>Fällst du nur deshalb darunter, weil der Nisab gestiegen ist, empfiehlt Sheikh Ibrahim Hourani dafür die Meinung von Abu Hanifa. Dann beginnt das Jahr nicht neu.</p>
+          <p>Fällst du nur deshalb darunter, weil der Nisab gestiegen ist, empfiehlt eine Gelehrtenquelle dafür die Meinung von Abu Hanifa. Dann beginnt das Jahr nicht neu.</p>
         </Fliesstext>
       </section>
 

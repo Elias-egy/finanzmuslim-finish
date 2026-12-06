@@ -165,14 +165,14 @@ describe("/blog/halal-aktien", () => {
       kopie.querySelectorAll("a").forEach((x) => x.remove());
       const s = nb(kopie.textContent);
       if (/\bharam\b|nennt er die Aktie halal/i.test(s)) {
-        expect(s, s).toMatch(/Sheikh Ibrahim Hourani|nach ihm|nennt er die Aktie halal|einem Gelehrten/);
+        expect(s, s).toMatch(/Sheikh Ibrahim Hourani|nach ihm|nennt er die Aktie halal|einem Gelehrten|Gelehrt/);
         expect(s, s).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d/);
       }
       if (/\b(ist|sind) (eine )?(halal|haram)\b/i.test(s) && !/Aktie ist halal\?|Ob sie halal ist|Halal Aktien sind Aktien von Firmen, die ein Prüfer/.test(s)) {
-        expect(s, s).toMatch(/Sheikh Ibrahim Hourani|Prüfer|Musaffa/);
+        expect(s, s).toMatch(/Sheikh Ibrahim Hourani|Prüfer|Musaffa|Gelehrt/);
       }
     }
-    expect(c.textContent).toContain("Aussagen zu halal und haram sind Positionen von Sheikh Ibrahim Hourani und von den genannten Prüfern, keine Fatwa der Seite.");
+    expect(c.textContent).toContain("Aussagen zu halal und haram geben Gelehrte und die genannten Prüfer wieder, keine Fatwa der Seite. Gelehrtenquelle: Sheikh Ibrahim Hourani.");
     expect(abschnitt(c, H.was.id).querySelector(`a[href="/blog/sind-aktien-haram"]`)!.textContent).toBe(TITEL_SIND_AKTIEN_HARAM);
     // keine eigene H2 zu „sind aktien haram“
     expect([...c.querySelectorAll("h2")].some((h) => /haram/i.test(h.textContent ?? ""))).toBe(false);
@@ -209,13 +209,16 @@ describe("/blog/halal-aktien", () => {
     const t = nb(c.textContent);
     expect(t).toContain(`${depotOhneZinsen} der ${depotAnzahl} Depots aus unserem Vergleich kannst du laut Anbieter ohne Zinsen nutzen.`);
     const tabelle = abschnitt(c, H.kaufen.id).querySelector("table")!;
-    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Depot", "Platz", "Order", "Halal ETFs und Fonds"]);
+    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Depot", "Order", "Halal ETFs und Fonds"]);
+    expect([...tabelle.querySelectorAll("th, td")].filter((x) => /Platz/.test(nb(x.textContent)))).toEqual([]);
+    expect(tabelle.closest("figure")!.textContent).toContain("Stand 06.12.2026");
     const zeilen = [...tabelle.querySelectorAll("tbody tr")];
     const drei = topDrei();
     expect(zeilen.length).toBe(3);
     zeilen.forEach((r, i) => {
       expect(nb(r.querySelector("th")!.textContent)).toBe(drei[i].anbieter.name);
-      expect(nb(r.querySelectorAll("td")[0].textContent)).toBe(`${drei[i].platz} von ${depotAnzahl}`);
+      expect(nb(r.querySelectorAll("td")[0].textContent)).not.toBe(`${drei[i].platz} von ${depotAnzahl}`);
+      expect(r.querySelectorAll("td").length).toBe(2);
     });
     const fonds = halalAnlagen.filter((a) => a.kategorie === "aktien");
     expect(t).toContain(`${fonds.length} Aktienfonds mit Nachweis, der günstigste kostet ${Math.min(...fonds.map((a) => a.kosten)).toLocaleString("de-DE", { minimumFractionDigits: 2 })} Prozent im Jahr`);
@@ -290,9 +293,9 @@ describe("/blog/halal-aktien", () => {
     expect(typ("Organization")).toBeTruthy();
   });
 
-  it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im sichtbaren Text, der volle Name höchstens dreimal", () => {
+  it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Quellenzeile (SEO110-03)", () => {
     const t = nb(zeige().textContent);
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast/);
-    expect(t.split("Sheikh Ibrahim Hourani").length - 1).toBeLessThanOrEqual(3);
+    expect(t.split("Gelehrtenquelle: Sheikh Ibrahim Hourani.").join("").split("Hourani").length - 1).toBeLessThanOrEqual(1);
   });
 });

@@ -227,7 +227,8 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Merkmal", "KT Bank"]);
     const zeilen = new Map([...tabelle.querySelectorAll("tbody tr")].map((r) => [nb(r.querySelector("th, td")!.textContent), nb(r.querySelector("td")!.textContent)]));
     const kt = werte("kt-bank-girokonto");
-    expect([...zeilen.keys()]).toEqual(["Kontoführung", "Zinsen aufs Guthaben laut Anbieter", "Dispo", "Girocard", "Mastercard", "Apple Pay und Google Pay", "Bargeld abheben", "Bargeld einzahlen", "Platz im Vergleich"]);
+    expect([...zeilen.keys()]).toEqual(["Kontoführung", "Zinsen aufs Guthaben laut Anbieter", "Dispo", "Girocard", "Mastercard", "Apple Pay und Google Pay", "Bargeld abheben", "Bargeld einzahlen"]);
+    expect(nb(tabelle.textContent)).not.toMatch(/Platz|\bvon \d{2}\b/);
     expect(zeilen.get("Kontoführung")).toBe(`${String(kt.kontofuehrung).replace(/\s?€/, " €")} im Monat`);
     expect(zeilen.get("Zinsen aufs Guthaben laut Anbieter")).toBe(zinsKurz("kt-bank-girokonto"));
     expect(kt.zinsfreiAbStart).toBe("gut");
@@ -241,8 +242,7 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(zeilen.get("Apple Pay und Google Pay")).toBe(kt.applePay ? "ja" : "nein");
     expect(zeilen.get("Bargeld abheben")).toBe(`${kt.abhebungen} im Monat`);
     expect(zeilen.get("Bargeld einzahlen")!.startsWith("nicht möglich")).toBe(kt.bargeldEinzahlen === "nicht möglich");
-    const platz = giroReihe.findIndex((a) => a.id === "kt-bank-girokonto") + 1;
-    expect(zeilen.get("Platz im Vergleich")).toBe(`${platz} von ${giroAnzahl}`);
+    expect(zeilen.has("Platz im Vergleich")).toBe(false);
     const t = nb(s.textContent);
     expect(t).toContain("Die Mastercard kostet laut Preis- und Leistungsverzeichnis der Bank 30 € im Jahr. Das sind 2,50 € im Monat. Die virtuelle Karte kostet nichts.");
     expect(t).toContain("Drei Bargeldauszahlungen im Monat in Euro sind kostenfrei, jede weitere kostet 3,00 €.");

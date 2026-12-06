@@ -76,7 +76,7 @@ const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT };
 const RECHTSHINWEIS = `Dieser Beitrag dient zu Bildungszwecken und ist keine Anlageberatung. Bewertungen und Angaben des Anbieters wie am ${STAND} gelesen. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust. Preise und Bedingungen kann der Anbieter ändern.`;
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -125,7 +125,6 @@ const KOSTEN_ZEILEN: { merkmal: string; wert: string }[] = [
   { merkmal: "Kapitalertragsteuer", wert: tp.werte.kapest === true ? "wird abgeführt" : "nicht abgeführt" },
   { merkmal: "Kundenservice", wert: w(tp, "kundenservice") },
   { merkmal: "Depotführende Bank", wert: w(tp, "bank") },
-  { merkmal: "Platz im Vergleich", wert: `${TP_PLATZ} von ${depotAnzahl}` },
 ];
 
 export const H = {
@@ -485,7 +484,7 @@ const TradersPlaceErfahrungen = () => (
           <RuhigeTabelle
             merkmalTitel="Merkmal"
             kompakt
-            beschriftung="Das Depot von Traders Place: Depotführung, Order, Sparpläne, Handelsplätze, Service, Bank und Platz im Vergleich"
+            beschriftung="Das Depot von Traders Place: Depotführung, Order, Sparpläne, Handelsplätze, Service und depotführende Bank"
             spalten={["Traders Place"]}
             zeilen={KOSTEN_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: [z.wert] }))}
             quelle={`Angaben der Anbieter laut meinem Depot-Vergleich, Stand ${AKTUALISIERT.text}.`}

@@ -163,8 +163,11 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       expect(z.get(a.name)![0]).toBe(nb(tabellenZeile(a.id).kosten));
       expect(z.get(a.name)![1]).toBe(zinsKurz(a.id));
       expect(a.werte.keinDispoAbStart).toBe("gut");
-      expect(z.get(a.name)![4]).toBe(PASST_ZU_KONTO[a.id]);
+      expect(z.get(a.name)![3]).toBe(PASST_ZU_KONTO[a.id]);
     }
+    // SEO111 (Elias SEO110-08): keine Zelle „1 von 57“ oder „Platz“, Stand und Quelle unter der Tabelle
+    expect(nb(tabelle.textContent)).not.toMatch(/\bvon \d+\b|Platz|meinem Vergleich/);
+    expect(nb(tabelle.closest("figure")!.querySelector("figcaption")!.textContent)).toMatch(/^Angaben der Anbieter, gesammelt im Girokonto-Vergleich auf finanzmuslim\.com, Stand \d\d\.\d\d\.\d{4}\.$/);
     expect(nb(s.textContent)).toContain("Ein zinsfreies Konto muss nicht teuer sein");
     expect(nb(s.querySelector("p")!.textContent)).toMatch(/^Oft nichts\. Die Norisbank kostet 0 € im Monat, ohne Bedingung\./);
   });
@@ -194,10 +197,10 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       expect(t, alt).toContain(alt);
     // Elias SEO110-01: Hourani mit Namen nur bei klaren Urteilen (Tagesgeld, normale Bank, Kreditkarte), keine Folge und keine Minuten im Text
     const neu = [
-      "Sheikh Ibrahim Hourani nennt Tagesgeld, Festgeld und Sparbuch klar haram, weil sie dir einen festen Zins auf dein Geld zahlen.",
+      "Gelehrte nennen Tagesgeld, Festgeld und Sparbuch klar haram, weil sie dir einen festen Zins auf dein Geld zahlen.",
       "Die große Mehrheit der heutigen Gelehrten sieht dein Girokonto als Darlehen an die Bank: Sie arbeitet mit deinem Geld und schuldet dir den gleichen Betrag zurück.",
-      "Sheikh Ibrahim Hourani sagt dazu: Es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank haram ist, vor allem, weil wir nicht wirklich eine Alternative haben.",
-      "Gäbe es eine Bank ohne Zinsgeschäft, die genauso alles kann, was du brauchst, sähe er das anders.",
+      "Sheikh Ibrahim Hourani sagt dazu: „Aber es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank haram ist.“ Und: „Vor allem in unserer Situation, wo wir nicht wirklich eine Alternative haben.“",
+      "Gäbe es eine Bank ohne Zinsgeschäft, die genauso alles kann, was du brauchst, sähe das anders aus.",
       "Kontoführungsgebühren sind kein Zins, sondern bezahlen Leistungen wie die Karte. Am besten nimmst du trotzdem ein Konto ohne Gebühr.",
     ];
     for (const n of neu) {
@@ -211,8 +214,8 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     expect(t.indexOf(neu[1])).toBeLessThan(t.indexOf(neu[2]));
     expect(t.indexOf(neu[2])).toBeLessThan(t.indexOf(neu[3]));
     expect(HOURANI).toBe("Sheikh Ibrahim Hourani");
-    // Abschnitt: Tagesgeld und normale Bank; FAQ: Kreditkarte. Sonst „er“ oder ohne Namen
-    expect((t.match(/Hourani/g) ?? []).length).toBe(3);
+    // SEO110-03: ein wörtliches Zitat mit Namen (normale Bank), sonst „Gelehrte“; der Name steht unten in der Quellenzeile
+    expect((t.split("Gelehrtenquelle: Sheikh Ibrahim Hourani.").join("").match(/Hourani/g) ?? []).length).toBe(1);
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ilmCast/);
     expect(t).not.toMatch(/\(\s*Sheikh|Hourani\s*\)/);
     for (const p of text(c).querySelectorAll("p, li")) {
@@ -239,7 +242,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     // Kreditkarte: Name einmal, beim klaren Urteil (kreditkarte-debitkarte.md Z. 95 bis 127)
     for (const x of [
       "Unter heutigen Gelehrten gibt es zwei Meinungen.",
-      "Die erste: Eine Kreditkarte ist haram, weil du einen Vertrag unterschreibst, der Zinsen erlaubt. Sheikh Ibrahim Hourani empfiehlt jedem Muslim diese Meinung.",
+      "Die erste: Eine Kreditkarte ist haram, weil du einen Vertrag unterschreibst, der Zinsen erlaubt. Eine Gelehrtenquelle empfiehlt jedem Muslim diese Meinung.",
       "Die zweite erlaubt sie nur bei echter Dringlichkeit, nicht aus Bequemlichkeit, und nur wenn du sicher jede Abrechnung voll bezahlst.",
     ]) expect(k, x).toContain(x);
     expect(k).not.toMatch(/unproblematisch/);

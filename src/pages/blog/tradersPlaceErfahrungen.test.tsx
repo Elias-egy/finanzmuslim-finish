@@ -241,7 +241,8 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Merkmal", "Traders Place"]);
     const zeilen = new Map([...tabelle.querySelectorAll("tbody tr")].map((r) => [nb(r.querySelector("th, td")!.textContent), nb(r.querySelector("td")!.textContent)]));
     const n = werte(TP_ID);
-    expect([...zeilen.keys()]).toEqual(["Depotführung", "Order", "ETF-Sparplan", "Aktien-Sparplan", "Sparrate", "Sparplan-Intervalle", "Handelsplätze", "Kapitalertragsteuer", "Kundenservice", "Depotführende Bank", "Platz im Vergleich"]);
+    expect([...zeilen.keys()]).toEqual(["Depotführung", "Order", "ETF-Sparplan", "Aktien-Sparplan", "Sparrate", "Sparplan-Intervalle", "Handelsplätze", "Kapitalertragsteuer", "Kundenservice", "Depotführende Bank"]);
+    expect(nb(tabelle.textContent)).not.toMatch(/Platz|\bvon \d{2}\b/);
     expect(n.depotgebuehr).toBe("0€");
     expect(zeilen.get("Depotführung")).toBe("0 €");
     expect(n.orderkosten).toBe("0,95€ je Order unter 500€, ab 500€: 0€");
@@ -255,7 +256,7 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     expect(zeilen.get("Kapitalertragsteuer")).toBe("wird abgeführt");
     expect(zeilen.get("Kundenservice")).toBe("E-Mail, Telefon, Chat");
     expect(zeilen.get("Depotführende Bank")).toBe("Baader Bank AG");
-    expect(zeilen.get("Platz im Vergleich")).toBe(`${platz} von ${depotAnzahl}`);
+    expect(zeilen.has("Platz im Vergleich")).toBe(false);
     const t = nb(s.textContent);
     expect(t).toContain("Die Depotführung kostet laut Anbieter 0 €.");
     expect(t).toContain("mit „Handle ab € 0,-“ zuzüglich marktüblicher Spreads");

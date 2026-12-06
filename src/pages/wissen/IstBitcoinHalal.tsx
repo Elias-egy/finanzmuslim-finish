@@ -101,7 +101,7 @@ const INHALT: InhaltEintrag[] = [
 /* ------------------------------------------------------------------ */
 
 const TABELLE_KLASSE =
-  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+  "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 /** Vier Stimmen zu Bitcoin, je Zeile wortgleich die Sätze aus dem Halal-Prüfbericht SEO93. */
 const STIMMEN: { wer: string; wie: string; warum: string }[] = [
