@@ -137,10 +137,10 @@ describe("/blog/halal-gold-kaufen", () => {
     expect(t).toContain("sehen Gelehrte unterschiedlich");
   });
 
-  it("Nacharbeit P2a: Urteil im ersten Satz und in der Meta nur mit Gelehrten, Anbieter-Aussagen mit „laut Anbieter“, kein „Goldsparplan“ in einer H2", () => {
+  it("Nacharbeit P2a: Urteil im ersten Satz und in der Meta wie alt, Anbieter-Aussagen mit „laut Anbieter“, kein „Goldsparplan“ in einer H2", () => {
     const c = zeige();
-    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain("Nach einem Gelehrten ist Gold kaufen erlaubt");
-    expect(META).toContain("Nach einem Gelehrten ist Gold kaufen erlaubt");
+    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain("Gold kaufen ist erlaubt, wenn Zahlung und Übergabe zusammenfallen");
+    expect(META).toContain("Gold kaufen ist erlaubt, wenn Zahlung und Übergabe zusammenfallen");
     const t = nb(c.querySelector('[data-vorlage="beitragstext"]')!.textContent);
     expect(t).toContain("Laut Anbieter liegen hinter jedem echte Barren im Tresor");
     expect(t).toContain("Laut Anbieter liegt hinter den guten echtes Metall im Tresor");

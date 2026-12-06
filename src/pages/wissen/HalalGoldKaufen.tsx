@@ -66,7 +66,7 @@ export const TITEL = "Ist Gold haram? Halal Gold kaufen 2026: 5 Wege im Vergleic
 /** Title-Tag: Hauptwort vorn, dahinter die gemessene Live-Fassung, 53 Zeichen, ohne Jahr. */
 export const TITLE_TAG = "Ist Gold haram? Halal Gold kaufen: 5 Wege im Vergleich";
 export const META =
-  "Ist Gold haram? Nach einem Gelehrten ist Gold kaufen erlaubt, wenn Zahlung und Übergabe zusammenfallen. Die 5 Wege im Vergleich, von Barren bis Gold-ETC.";
+  "Ist Gold haram? Gold kaufen ist erlaubt, wenn Zahlung und Übergabe zusammenfallen. Die 5 Wege im Vergleich, von Barren bis Gold-ETC, mit Zertifikat und Kosten.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -503,7 +503,7 @@ const HalalGoldKaufen = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Zahl und Name aus den Daten, unter 300 Zeichen; die Money Page (Edelmetall-Vergleich) im zweiten Absatz. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Ist Gold haram? Nach einem Gelehrten ist Gold kaufen erlaubt, wenn Zahlung und Übergabe zusammenfallen. {GOLD.length} Gold-ETCs haben ein Shariah-Zertifikat oder einen Prüfbericht, im Depot-Vergleich
+          Ist Gold haram? Gold kaufen ist erlaubt, wenn Zahlung und Übergabe zusammenfallen. {GOLD.length} Gold-ETCs haben ein Shariah-Zertifikat oder einen Prüfbericht, im Depot-Vergleich
           für Gold liegt {NR_EINS.name} vorn.
         </p>
         <p>

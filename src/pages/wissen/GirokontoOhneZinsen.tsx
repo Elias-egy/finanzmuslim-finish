@@ -151,7 +151,8 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Sind Kontoführungsgebühren erlaubt?",
     antwort: [
-      "Eine monatliche Gebühr ist das Entgelt für eine Dienstleistung, kein Zins. Sie ist ein Kostenpunkt beim Vergleich.",
+      "Ja. Eine monatliche Gebühr ist das Entgelt für eine Dienstleistung, kein Zins.",
+      "Sie ist ein Kostenpunkt beim Vergleich, kein religiöses Problem.",
       <>
         {NR_EINS_GRATIS ? `Die ${NR_EINS.name} kostet 0 € im Monat, ohne Bedingung. ` : ""}
         Alle Preise siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>.
@@ -368,7 +369,7 @@ const GirokontoOhneZinsen = () => (
               <strong>Keine Bonusaktion für Einlagen mitnehmen.</strong> Mehr dazu weiter unten.
             </li>
             <li>
-              <strong>Freistellungsauftrag prüfen.</strong> Er kostet nichts und wird wichtig, sobald du ein Depot hast.
+              <strong>Freistellungsauftrag prüfen.</strong> Er kostet nichts, ist nicht verboten und wird wichtig, sobald du ein Depot hast.
             </li>
             <li>
               <strong>Angehängte Verträge durchsehen.</strong> Bausparvertrag, Lebensversicherung und Riester ordnet der{" "}
@@ -394,7 +395,7 @@ const GirokontoOhneZinsen = () => (
       <section>
         <H2 id={H.tagesgeld.id}>{H.tagesgeld.text}</H2>
         <Fliesstext>
-          <p>Tagesgeld, Festgeld und Sparbuch löst du auf, denn sie zahlen dir einen festen Zins auf dein Geld. Für ein Sparkonto ohne Zinsen gilt dasselbe: Der Vertrag ist auf Zins gebaut.</p>
+          <p>Tagesgeld, Festgeld und Sparbuch löst du auf, denn sie zahlen dir einen festen Zins auf dein Geld.</p>
           <p>
             Beim Girokonto lässt sich mit der Unvermeidbarkeit argumentieren. Bei einem Tagesgeldkonto, einem Festgeldkonto oder einem Sparbuch nicht. </p>
           <p>
@@ -437,7 +438,7 @@ const GirokontoOhneZinsen = () => (
           <ul>
             <li>Gibt es keine ernsthafte Alternative für das, was du brauchst, gilt das Konto nicht als verboten, aber auch nicht als guter Zustand.</li>
             <li>Gibt es eine Alternative, die genauso professionell arbeitet und alles kann, was du brauchst, fällt der Grund weg, bei der Zinsbank zu bleiben.</li>
-            <li>Kontoführungsgebühren sind kein Zins, sondern das Entgelt für eine Dienstleistung.</li>
+            <li>Kontoführungsgebühren sind kein Zins, sondern das Entgelt für eine Dienstleistung, und daran ist nichts auszusetzen.</li>
           </ul>
           <p>Bei der Bankwahl zählt nicht das Wort islamisch im Namen. Frag dich:</p>
           <ul>

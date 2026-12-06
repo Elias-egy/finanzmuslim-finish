@@ -267,7 +267,7 @@ export const FRAGEN: Frage[] = [
     frage: "Sind Versicherungen haram?",
     antwort: [
       "Freiwillige Versicherungen sieht die große Mehrheit der Gelehrten als haram, außer in einer Notlage. Pflicht ist ausgenommen.",
-      "Eine Versicherung auf Gegenseitigkeit mit richtigem Aufbau nennt ein Gelehrter erlaubt.",
+      "Eine Versicherung auf Gegenseitigkeit mit richtigem Aufbau nennt ein Gelehrter „im erlaubten Rahmen“.",
     ],
   },
   {
@@ -312,13 +312,6 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Die kapitalbildende Lebensversicherung ja, denn sie ist Geld gegen mehr Geld.",
       "Für dich oder deine Familie vorsorgen kannst du stattdessen mit einem Sparplan auf einen Halal ETF.",
-    ],
-  },
-  {
-    frage: "Ist die Hausratversicherung haram?",
-    antwort: [
-      "Sie ist freiwillig und folgt dem System jeder freiwilligen Versicherung.",
-      "Ob bei dir eine Notlage vorliegt, kann nur ein Gelehrter einschätzen.",
     ],
   },
   {
@@ -367,7 +360,7 @@ export const FRAGEN: Frage[] = [
     frage: "Was mache ich mit meinen freiwilligen Versicherungen?",
     antwort: [
       "Frag dich bei jedem Vertrag: Ist ein Schaden absehbar, den du selbst nicht tragen könntest? Dann schildere das einem Gelehrten.",
-      "Ob und wie du aus einem Vertrag gehst, klärst du mit ihm.",
+      "Wenn nicht, klär mit ihm, wie du am besten rauskommst.",
     ],
   },
   {
