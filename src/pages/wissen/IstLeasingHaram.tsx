@@ -555,7 +555,7 @@ const IstLeasingHaram = () => (
         <Fliesstext>
           <p>Wem das Auto gehört, der trägt sein Risiko. Schiebt der Vertrag es dir zu, ist es keine Miete mehr.</p>
           <p>
-            Dass der Leasinggeber eine Vollkasko verlangt, ist nach einem Gelehrten eine zusätzliche Problematik. Mehr dazu unter <TL to="/blog/sind-versicherungen-haram">{beitragName("/blog/sind-versicherungen-haram")}</TL>.
+            Mehr zur Vollkasko beim Leasing steht unter <TL to="/blog/sind-versicherungen-haram">{beitragName("/blog/sind-versicherungen-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>

@@ -31,8 +31,11 @@ describe("/blog/ist-bitcoin-halal", () => {
 
   it("Kopf: Hauptwort „Ist Krypto haram?“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Depot, Jahr nur in der H1", () => {
     const c = zeige();
-    expect(TITEL).toBe("Ist Krypto haram? Ist Bitcoin halal? Der Stand 2026");
-    expect(TITLE_TAG).toBe("Ist Krypto haram? Ist Bitcoin halal? Was Gelehrte sagen");
+    expect(TITEL).toBe("Ist Krypto haram? Bitcoin, Ether und Meme-Coins 2026");
+    expect(TITLE_TAG).toBe("Ist Krypto haram? Was Gelehrte zu Bitcoin sagen");
+    // P2b B2: nur eine Frage im Titel, „Ist Bitcoin halal?“ gehört zur Nachbarzeile L26
+    expect(TITEL.match(/\?/g)!.length).toBe(1);
+    expect(TITLE_TAG.match(/\?/g)!.length).toBe(1);
     pruefeKopf(c, {
       hauptwort: "Ist Krypto haram?",
       titel: TITEL,
@@ -46,12 +49,17 @@ describe("/blog/ist-bitcoin-halal", () => {
     expect(TITLE_TAG).not.toMatch(/2026/);
   });
 
-  it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel", () => {
+  it("Antwort zuerst: Hauptwort vorn, die Frage wird beantwortet (Stimmen), Depot und Zahl im zweiten Absatz laut Anbieter, Money Page im ersten Drittel", () => {
     const c = zeige();
-    pruefeAntwortZuerst(c, { hauptwort: "Ist Krypto haram?", namen: [nr1.anbieter.name], moneyPage: "/vergleich/depot" });
+    pruefeAntwortZuerst(c, { hauptwort: "Ist Krypto haram?", namen: ["Shariyah Review Bureau"], moneyPage: "/vergleich/depot" });
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
-    expect(erste).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
-    expect(erste).toContain("laut Anbieter");
+    expect(erste).toContain("Die Gelehrten sind uneins");
+    expect(erste).toContain("Fatwa-Räte in Ägypten und der Türkei verbieten Krypto");
+    expect(erste).toContain("Hebel und Meme-Coins fallen sicher weg");
+    const zweite = nb(c.querySelector("p[data-antwort-zuerst]")!.nextElementSibling!.textContent);
+    expect(zweite).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
+    expect(zweite).toContain("laut Anbieter");
+    expect(zweite).toContain(nr1.anbieter.name);
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
@@ -67,11 +75,10 @@ describe("/blog/ist-bitcoin-halal", () => {
         "Ist Bitcoin haram?",
         "Welche Arten von Krypto gibt es?",
         "Ist Bitcoin eine Währung oder eine Ware?",
-        "Ist Krypto halal?",
         "Ist Bitcoin halal und wo kaufen Muslime Krypto?",
         "Häufige Fragen zu Krypto im Islam",
       ],
-      fragenWoertlich: ["Ist Krypto haram?", "Ist Bitcoin haram?", "Ist Krypto halal?", "Ist Bitcoin halal und wo kaufen Muslime Krypto?"],
+      fragenWoertlich: ["Ist Krypto haram?", "Ist Bitcoin haram?", "Ist Krypto halal?", "Ist Bitcoin halal und wo kaufen Muslime Krypto?"], // „Ist Krypto halal?“ steht als Frage unter den häufigen Fragen (P2b B2)
     });
   });
 
@@ -130,7 +137,8 @@ describe("/blog/ist-bitcoin-halal", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/ist-bitcoin-halal", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(7);
+    expect(FRAGEN.length).toBe(8);
+    expect(FRAGEN.map((f) => f.frage)).toContain("Ist Krypto halal?");
   });
 
   it("Zahlen: kein Eurobetrag von Hand, Kurswerte nur aus den Daten, keine Adresse einer Börse als Empfehlung", () => {

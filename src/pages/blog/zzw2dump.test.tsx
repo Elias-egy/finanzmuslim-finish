@@ -18,7 +18,13 @@ it("dump", async () => {
   const Seite = modul.default;
   const c = render(<MemoryRouter><Seite /></MemoryRouter>).container;
   const zeilen: string[] = [modul.TITLE_TAG, modul.META];
-  c.querySelectorAll("h1,h2,h3,p,li,th,td,summary,figcaption,button,a[href]").forEach((e) => {
+  c.querySelectorAll("h1,h2,h3,p,li,tr,summary,figcaption,button,a[href]").forEach((e) => {
+    if (e.tagName === "TR") {
+      const zellen = [...e.querySelectorAll("th,td")].map((z) => (z.textContent ?? "").replace(/\s+/g, " ").trim()).filter(Boolean);
+      if (zellen.length) zeilen.push(zellen.join(" | "));
+      return;
+    }
+    if (e.closest("tr") && e.tagName !== "TR") return;
     if (e.tagName === "A" && (e.closest("p,li,td,th") || !e.textContent?.trim())) return;
     if (e.tagName === "P" && e.closest("li")) return;
     if (e.tagName === "LI" && e.querySelector("li")) return;

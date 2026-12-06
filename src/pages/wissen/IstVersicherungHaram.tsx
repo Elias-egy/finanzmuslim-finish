@@ -346,7 +346,7 @@ export const FRAGEN: Frage[] = [
     frage: "Brauche ich beim Leasing eine Vollkasko?",
     antwort: [
       <>
-        Beim Leasing zwingt dich der Geber zu einer Vollkasko. Ein Gelehrter nennt das eine zusätzliche Problematik, mehr dazu unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
+        Beim Leasing verlangt der Geber eine Vollkasko. Warum, steht unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
       </>,
     ],
   },
