@@ -16,7 +16,7 @@ const LINKEDIN = "https://www.linkedin.com/in/elias-el-gendy";
  */
 /* Reihenfolge nach dem Leser (Seiten-Prüfer SEO46, Skill leser-finanzmuslim): ETF, Girokonto, Gold, Aktien vorn, Krypto und Kredit ans Ende. */
 const VORNE = ["halal-etfs", "girokonto-ohne-zinsen", "halal-gold-kaufen", "sind-aktien-halal"];
-const HINTEN = ["ist-bitcoin-halal", "halal-kredit-ohne-zinsen"];
+const HINTEN = ["ist-bitcoin-halal"];
 const rang = (slug: string) => (VORNE.includes(slug) ? VORNE.indexOf(slug) - 100 : HINTEN.includes(slug) ? 100 + HINTEN.indexOf(slug) : 0);
 const fertig = wissenBeitraege.filter((b) => !b.bald).sort((x, y) => rang(x.slug) - rang(y.slug));
 /**

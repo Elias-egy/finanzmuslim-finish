@@ -5,7 +5,6 @@ import AutoKaufenOhneZinsen, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } 
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
-import { giroAnzahl } from "@/data/giroRatgeber";
 import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W2, Zeile L17: /blog/auto-kaufen-ohne-zinsen als Guide im neuen Design (05-system.md Abschnitt 3.5 und 4). */
@@ -100,7 +99,7 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
   it("Links: Money Page, Geschwister mit Registernamen, nur Adressen, die es gibt", () => {
     const c = zeige();
     pruefeLinks(c, {
-      pflicht: [DEPOT, "/blog/halal-kredit", "/blog/ratenzahlung-haram", "/blog/ist-leasing-haram", "/blog/zinsen-im-islam", "/blog/haus-kaufen-ohne-zinsen", "/blog/sind-versicherungen-haram", "/blog/islamische-bank-deutschland", "/vorlagen/vertrags-ampel/voll-6kd2", "/sparzielrechner", "/kreditkostenrechner"],
+      pflicht: [DEPOT, "/blog/ratenzahlung-haram", "/blog/ist-leasing-haram", "/blog/zinsen-im-islam", "/blog/haus-kaufen-ohne-zinsen", "/blog/sind-versicherungen-haram", "/blog/islamische-bank-deutschland", "/vorlagen/vertrags-ampel/voll-6kd2", "/sparzielrechner", "/kreditkostenrechner"],
       geschwisterMin: 4,
     });
     expect(text(c).querySelector('a[href="/vergleich/depot"]')!.textContent).toBe("Die besten Halal-Depots im Vergleich");
@@ -119,7 +118,8 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
     expect(t).toContain("Das Auto kostet 10.000 Euro");
     expect(t).toContain("12.000 Euro bei einem Zinssatz von 0 %");
     expect(t).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
-    expect(t).toContain(`von ${giroAnzahl}`);
+    // Elias, Rückmeldung 06.12.2026: keine Norisbank in diesem Beitrag, auch nicht als „Konto auf Platz 1“
+    expect(t).not.toContain("Norisbank");
     const tabellen = [...text(c).querySelectorAll("table")];
     expect(tabellen.length).toBe(2);
     expect(tabellen[0].querySelectorAll("tbody tr").length).toBe(5);

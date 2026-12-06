@@ -480,7 +480,7 @@ const ZinsenImIslam = () => (
             Bei größeren Beträgen und bei einer laufenden Baufinanzierung gehört das besprochen, mit einem Gelehrten und mit jemandem, der die Zahlen versteht.
           </p>
           <p>
-            Mehr dazu steht unter <TL to="/blog/halal-kredit">{beitragName("/blog/halal-kredit")}</TL> und <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
+            Mehr dazu steht unter <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
           </p>
         </Fliesstext>
       </section>

@@ -25,7 +25,6 @@ import { KONTOPREISE } from "@/data/kontopreise";
 import { findPartnerLink } from "@/data/partnerLinks";
 import { SELBSTTEST_TEXT, selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { norisMitBedingung } from "@/data/norisbankBedingung";
-import { zinsHinweis } from "@/data/zinsHinweise";
 import { KT_EINZIGE_QUELLE, tabellenZeile, zinsKurz } from "./bankDaten";
 import { KT_FILIALEN, KT_FILIALEN_QUELLE, OHNE_ZINS_UND_DISPO } from "./bankZeilen";
 import { pruefeBilderUndLinks, nbsp } from "./musterPruefung";
@@ -38,7 +37,7 @@ const werte = (id: string) => girokontoAnzeige.find((a) => a.id === id)!.werte a
 /** Alle Pfade, die App.tsx als Route kennt (kein Link ins Leere). */
 const ROUTEN = new Set([...readFileSync(path.resolve(__dirname, "../../App.tsx"), "utf8").matchAll(/path="([^"]+)"/g)].map((m) => m[1]));
 /** Seiten, die erst mit Elias' eigenem Test live gehen (KT Bank, Norisbank) oder nie (Traders Place): Elias SEO108-01, w4. */
-const NICHT_LIVE = ["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen", "/blog/traders-place-erfahrungen"];
+const NICHT_LIVE = ["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen", "/blog/traders-place-erfahrungen", "/blog/halal-kredit"];
 
 /**
  * SEO108 (06.12.2026), Bau-Helfer A: /blog/islamische-bank-deutschland in Elias' Folge (raw/2026-12-06-elias-seo108-01-… Z. 7): Hook für Muslime, Stufen „islamisch“
@@ -174,9 +173,6 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(fragen).toEqual([
       "Gibt es in Deutschland eine islamische Bank?",
       "Welche Bank ist halal in Deutschland?",
-      "Ist N26 halal?",
-      "Ist Revolut halal?",
-      "Ist die Sparkasse islamisch?",
       "Was ist eine gute N26 Alternative für Muslime ohne Zinsen?",
       "Kann ich die KT Bank als Hauptkonto nutzen?",
       "Wo lege ich Geld an, wenn mein Girokonto keine Zinsen bringt?",
@@ -362,31 +358,40 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(nb(bloecke[1].textContent)).not.toMatch(/Hourani/);
   });
 
-  it("Norisbank als einziger Eintrag: Punkte und Kosten stimmen mit den Daten, 0 € ohne Bedingung, Partnerlink mit Sternchen", () => {
+  it("Top 3 des Vergleichs als drei gleich gewichtete Einträge (Norisbank, BBBank, Consorsbank): Daten stimmen, kein Platz im Text, Partnerlinks mit Sternchen", () => {
     const c = zeige();
-    const art = c.querySelector("article[data-vorlage='eintrag']")!;
-    expect(c.querySelectorAll("article[data-vorlage='eintrag']").length).toBe(1);
-    expect(art.querySelector("h3")!.textContent).toBe("01. Norisbank");
-    const w = werte("norisbank-top-girokonto");
-    const t = nb(art.textContent);
-    expect(t).toContain(`liegt in meinem Vergleich auf Platz 1 von ${giroAnzahl}`);
-    expect(t).toContain("Das Konto selbst zahlt laut Anbieter keine Zinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.");
-    expect(t).toContain("Zinsen gibt es laut Anbieter nur dort.");
-    for (const li of [...art.querySelectorAll("li")].map((x) => nb(x.textContent))) {
-      if (/^Girocard und \w+ Debitkarte kosten 0 €/.test(li)) {
-        expect(String(w.girocard)).toMatch(/^0\s?€/);
-        expect(String(w.debitkarte)).toMatch(/,\s*0\s?€$/);
+    const arts = [...c.querySelectorAll("article[data-vorlage='eintrag']")];
+    expect(arts.length).toBe(3);
+    expect(arts.map((a) => a.querySelector("h3")!.textContent)).toEqual(["01. Norisbank", "02. BBBank", "03. Consorsbank"]);
+    expect(arts.map((a) => a.querySelectorAll("li").length)).toEqual([3, 3, 3]);
+    for (const [i, a] of giroTop3.entries()) {
+      const art = arts[i];
+      const w = werte(a.id);
+      const t = nb(art.textContent);
+      expect(t, a.id).toContain("laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.");
+      expect(t, a.id).not.toMatch(/Platz \d|\d+ von \d+/);
+      expect(t, a.id).toContain(nb(`Kosten: ${i === 0 ? "0 € im Monat, ohne Bedingung" : tabellenZeile(a.id).kosten}`));
+      expect(t, a.id).toContain(`Passt zu: ${PASST_ZU[a.id]}.`);
+      for (const li of [...art.querySelectorAll("li")].map((x) => nb(x.textContent))) {
+        if (/^Girocard und \w+ Debitkarte kosten 0 €/.test(li)) {
+          expect(String(w.girocard)).toMatch(/^0\s?€/);
+          expect(String(w.debitkarte)).toMatch(/,\s*0\s?€$/);
+        }
+        if (/Bargeld abheben ohne Grenze/.test(li)) expect(w.abhebungen).toBe("Unbegrenzt");
+        if (/^Bargeld einzahlen: /.test(li)) expect(li).toBe(`Bargeld einzahlen: ${tabellenZeile(a.id).einzahlen}`);
       }
-      if (/Bargeld abheben ohne Grenze/.test(li)) expect(w.abhebungen).toBe("Unbegrenzt");
-      if (/^Apple Pay oder Google Pay/.test(li)) expect(w.applePay).toBe(true);
-      if (/im Ausland kosten Abheben und Bezahlen nichts/.test(li)) for (const f of ["auslandAbheben", "auslandFremdAbheben", "auslandFremdZahlen"]) expect(String(w[f]), f).toMatch(/^0\s*[€%]$/);
+      const link = art.querySelector('a[rel~="sponsored"]')!;
+      expect(link.getAttribute("href"), a.id).toBe(a.link);
+      expect(link.textContent).toBe(`${a.name}*`);
+      expect(art.querySelectorAll("img").length).toBe(0);
     }
+    const noris = nb(arts[0].textContent);
+    expect(noris).toContain("Zinsen gibt es laut Anbieter nur dort.");
+    expect(nb(arts[2].textContent)).toContain("Bargeld einzahlen: nicht möglich");
+    // die Einleitung nennt die ersten drei des Vergleichs, ohne Platzzahl
+    const reicht = abschnitt(c, H.reicht.id);
+    expect(nb(reicht.textContent)).toContain("Das sind die ersten drei meines Girokonto-Vergleichs, in dieser Reihenfolge.");
     expect(KONTOPREISE["norisbank-top-girokonto"].grundpreis).toBe(0);
-    expect(t).toMatch(/Kosten: 0 € im Monat, ohne Bedingung/);
-    const link = art.querySelector('a[rel~="sponsored"]')!;
-    expect(link.getAttribute("href")).toBe("/out/norisbank");
-    expect(link.textContent).toBe("Norisbank*");
-    expect(art.querySelectorAll("img").length).toBe(dateiDa("/blog/islamische-bank/norisbank-ohne-zins.jpg") ? 1 : 0);
     const saetze = [...c.querySelectorAll("p, li, td, th, h2, h3")].flatMap((e) => nb(e.textContent).split(/(?<=[.!?])\s+/));
     expect(saetze.filter(norisMitBedingung)).toEqual([]);
     expect(DATEN_AUSSAGEN.top3OhneZinsUndDispo).toBe(true);
@@ -403,12 +408,9 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(antwort("Welche Bank ist halal in Deutschland?")).toBe(
       "Ein Halal-Urteil über einzelne Banken gebe ich nicht ab. Suchst du eine Halal Bank, zeige ich dir, was der Anbieter zu Zinsen und Dispo sagt. Eine islamische Bank ist in Deutschland nur die KT Bank.",
     );
-    const n26 = girokontoAnzeige.find((a) => a.id === "n26-standard")!;
-    const revolut = girokontoAnzeige.find((a) => a.id === "revolut-standard")!;
-    expect(antwort("Ist N26 halal?")).toContain(`Laut Anbieter gilt bei N26${n26.link ? "*" : ""}: ${zinsHinweis("girokonto", n26)}`);
-    expect(antwort("Ist Revolut halal?")).toContain(`Laut Anbieter gilt bei Revolut${revolut.link ? "*" : ""}: ${zinsHinweis("girokonto", revolut)}`);
-    expect(antwort("Ist die Sparkasse islamisch?")).toContain("Nein. Nur die KT Bank nennt sich islamische Bank.");
-    expect(antwort("Ist die Sparkasse islamisch?")).toContain("Bei deiner Sparkasse kann es anders sein");
+    // Elias, Rückmeldung 06.12.2026: Markenfragen (N26, Revolut, Sparkasse) gehören nicht auf diese Seite, die Sparkasse beantwortet „Girokonto ohne Zinsen“
+    const fragenText = [...faq.querySelectorAll("h3")].map((h) => h.textContent ?? "");
+    expect(fragenText.filter((f) => /^Ist (N26|Revolut|die Sparkasse)/.test(f))).toEqual([]);
     const alternative = antwort("Was ist eine gute N26 Alternative für Muslime ohne Zinsen?");
     expect(alternative).toContain(`Die Norisbank* liegt in meinem Vergleich auf Platz 1 von ${giroAnzahl}.`);
     expect(alternative).toContain("laut Anbieter keine Guthabenzinsen");

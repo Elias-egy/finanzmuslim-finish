@@ -14,7 +14,7 @@ import { BF_VOLL_PFAD } from "./boykottfreiPfad";
 import { GOLD_PFAD } from "./goldPlan";
 import { ETF_PFAD } from "./etfPlan";
 import { SUKUK_PFAD } from "./sukukPlan";
-import { ERFAHRUNG_NICHT_LIVE } from "./zurueckgestellt";
+import { ERFAHRUNG_NICHT_LIVE, RATGEBER_NICHT_LIVE } from "./zurueckgestellt";
 import { ausgaben, ausgabePfad } from "./newsletterAusgaben";
 import { depotNummerEinsZiel } from "@/lib/depotNummerEins";
 import { LAND_VERGLEICHE, landFreigegeben, landHatFreigegebenes } from "@/data/land";
@@ -122,7 +122,7 @@ export const festeRouten: Route[] = [
   wissenBeitrag("maysir", "Maysir.tsx"),
   wissenBeitrag("haeufige-fehler", "HaeufigeFehler.tsx"),
   wissenBeitrag("erbe", "Erbe.tsx"),
-  wissenBeitrag("halal-kredit", "HalalKreditOhneZinsen.tsx"),
+  // 06.12.2026: /blog/halal-kredit geht mit dem ersten Release nicht live (src/data/zurueckgestellt.ts RATGEBER_NICHT_LIVE), Route bleibt mit noindex, siehe nichtIndexiert.
   wissenBeitrag("haus-kaufen-ohne-zinsen", "HausKaufenOhneZinsen.tsx"),
   wissenBeitrag("girokonto-ohne-zinsen", "GirokontoOhneZinsen.tsx"),
   wissenBeitrag("sind-versicherungen-haram", "IstVersicherungHaram.tsx"),
@@ -258,6 +258,8 @@ export const nichtIndexiert: string[] = [
   "/guide",
   // SEO108: Erfahrungsseiten erst mit Elias' eigenem Test (KT Bank, Norisbank), Traders Place nie (src/data/zurueckgestellt.ts ERFAHRUNG_NICHT_LIVE): Route bleibt, noindex, keine Sitemap.
   ...ERFAHRUNG_NICHT_LIVE,
+  // 06.12.2026: Halal-Kredit-Guide nicht im ersten Release (RATGEBER_NICHT_LIVE): Route bleibt, noindex, keine Sitemap.
+  ...RATGEBER_NICHT_LIVE,
   ...FREEBIES_AUS,
   ...ausgaben.map(ausgabePfad),
   // Halal-Finanz-Check (RN5, RN7): Ziel fast jedes Knopfs der Seite. Ohne eigene Datei antwortete der Hoster mit 404,
@@ -375,6 +377,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   ...FREEBIES_AUS.map((pfad) => ({ pfad, grund: "Freebie bei Google aus, setzt noindex, follow (SEO92)" })),
   { pfad: "/guide", grund: "Anmeldeseite Halal Starter Guide, setzt noindex (SEO92, Elias 30.11.2026: bei Google aus)" },
   ...ERFAHRUNG_NICHT_LIVE.map((pfad) => ({ pfad, grund: "Erfahrungsseite geht nicht live (Elias SEO108-01: erst mit eigenem Test; Traders Place nie), setzt noindex" })),
+  ...RATGEBER_NICHT_LIVE.map((pfad) => ({ pfad, grund: "Guide geht mit dem ersten Release nicht live (Elias, Rückmeldung 06.12.2026), setzt noindex" })),
   { pfad: "/halal-guide", grund: "Weiterleitung auf /guide (AG4), gehört nicht in den Index" },
   { pfad: "/gratis/guide", grund: "Weiterleitung auf /guide (AG4), gehört nicht in den Index" },
   { pfad: "/anfaengerguide", grund: "Weiterleitung auf /guide (AG4), gehört nicht in den Index" },

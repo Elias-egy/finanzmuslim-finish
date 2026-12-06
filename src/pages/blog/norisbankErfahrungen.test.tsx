@@ -319,7 +319,8 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(t).toContain(`Bei ${OHNE_ZINS_UND_DISPO} der ${giroAnzahl} Konten in meinem Vergleich zahlt der Anbieter laut eigener Angabe keine Guthabenzinsen und räumt dir ab Start keinen Dispo ein.`);
     expect(OHNE_ZINS_UND_DISPO).toBe(giroReihe.filter((a) => a.werte.zinsfreiAbStart === "gut" && a.werte.keinDispoAbStart === "gut").length);
     expect(t).toContain("Wenn du eine islamische Bank willst, ist das die KT Bank.");
-    expect(s.querySelector('a[href="/blog/kt-bank-erfahrungen"]')!.textContent).toBe("KT Bank Erfahrungen");
+    // die KT-Bank-Erfahrungsseite geht nicht live (RATGEBER und ERFAHRUNG_NICHT_LIVE): kein Link dorthin
+    expect(s.querySelector('a[href="/blog/kt-bank-erfahrungen"]')).toBeNull();
     expect([...s.querySelectorAll('a[rel~="sponsored"]')].map((a) => a.getAttribute("href"))).toEqual([giroReihe[1].link, giroReihe[2].link]);
     const saetze = [...c.querySelectorAll("p, li, td, th, h2, h3")].flatMap((e) => nb(e.textContent).split(/(?<=[.!?])\s+/));
     expect(saetze.filter(norisMitBedingung)).toEqual([]);
@@ -424,7 +425,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(davor / gesamt).toBeLessThan(0.34);
     // zwei bis vier Geschwister
     const hrefs = new Set(links.map((a) => a.getAttribute("href")));
-    for (const g of ["/blog/kt-bank-erfahrungen", "/blog/islamische-bank-deutschland", "/blog/girokonto-ohne-zinsen"]) expect(hrefs.has(g), g).toBe(true);
+    for (const g of ["/blog/islamische-bank-deutschland", "/blog/girokonto-ohne-zinsen"]) expect(hrefs.has(g), g).toBe(true);
   });
 
   it("Handy: kein Absatz und kein Listenpunkt über 240 Zeichen (der erste Absatz bis 300); Schema: BlogPosting, FAQPage gleich den sichtbaren Fragen, Brotkrumen", () => {

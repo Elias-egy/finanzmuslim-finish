@@ -3,10 +3,15 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import RatenzahlungHaram, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/RatenzahlungHaram";
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
-import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
+import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
+import { depotAnzahl } from "@/data/depotRatgeber";
 import { giroOhneDispo, giroOhneZinsen } from "@/data/giroRatgeber";
-import { ANKER_GIRO, GIRO, MATCH_ZIEL_KONTO, NR_EINS, giroAnzahl } from "./bankDaten";
+import { ANKER_GIRO, GIRO, giroAnzahl } from "./bankDaten";
 import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+
+/** Elias, Rückmeldung 06.12.2026: Die Norisbank steht nur in Beiträgen über das Konto selbst, dieser Beitrag führt zum Depot-Vergleich (Muster „Auto kaufen ohne Zinsen“). */
+const NR_EINS = topDrei()[0].anbieter;
+const DEPOT = "/vergleich/depot";
 
 /** SEO107 Nacht (06.12.2026), Helfer W2, Zeile L15: /blog/ratenzahlung-haram als Erklärer im neuen Design (05-system.md Abschnitt 3.4 und 4). */
 describe("/blog/ratenzahlung-haram", () => {
@@ -39,10 +44,11 @@ describe("/blog/ratenzahlung-haram", () => {
 
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel, Länge des Erklärers", () => {
     const c = zeige();
-    pruefeAntwortZuerst(c, { hauptwort: "Ist Ratenzahlung haram?", namen: [NR_EINS.name], moneyPage: GIRO });
+    pruefeAntwortZuerst(c, { hauptwort: "Ist Ratenzahlung haram?", namen: [NR_EINS.name], moneyPage: DEPOT });
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
-    expect(erste).toContain(`Platz ${1} von ${giroAnzahl} Konten`);
+    expect(erste).toContain(`Platz 1 von ${depotAnzahl} Depots`);
     expect(text(c).querySelector(`a[href="${GIRO}"]`)!.textContent).toBe(ANKER_GIRO);
+    expect(c.textContent).not.toContain("Norisbank");
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
@@ -72,14 +78,14 @@ describe("/blog/ratenzahlung-haram", () => {
     expect(antwort).toMatch(/^Ratenzahlung ist nicht automatisch verboten\./);
   });
 
-  it("Aufrufe: Top 3 der Konten zum Freebie, Selbsttest der Konten, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
     const c = zeige();
     pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Konten für Muslime aus ${giroAnzahl}`,
-      top3Ziel: TOP3_ZIEL_KONTO,
-      matchTitel: selbsttestTitel("konto", giroAnzahl),
-      matchZiel: MATCH_ZIEL_KONTO,
-      einsTitel: `Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`,
+      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
+      top3Ziel: TOP3_ZIEL,
+      matchTitel: selbsttestTitel("depot", depotAnzahl),
+      matchZiel: MATCH_ZIEL,
+      einsTitel: `Platz 1 von ${depotAnzahl} Depots: ${NR_EINS.name}`,
       einsZiel: NR_EINS.link!,
       nr1Ziel: NR_EINS.link!,
     });
@@ -88,7 +94,7 @@ describe("/blog/ratenzahlung-haram", () => {
 
   it("Links: Money Page, Geschwister mit dem Namen des Registers, nur Adressen, die es gibt", () => {
     const c = zeige();
-    pruefeLinks(c, { pflicht: [GIRO, "/blog/halal-kredit", "/blog/ist-leasing-haram", "/blog/zinsen-im-islam", "/blog/kreditkarte-halal", "/blog/dispo-und-schulden", "/blog/girokonto-ohne-zinsen"], geschwisterMin: 4 });
+    pruefeLinks(c, { pflicht: [GIRO, "/blog/ist-leasing-haram", "/blog/zinsen-im-islam", "/blog/kreditkarte-halal", "/blog/dispo-und-schulden", "/blog/girokonto-ohne-zinsen"], geschwisterMin: 4 });
   });
 
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {

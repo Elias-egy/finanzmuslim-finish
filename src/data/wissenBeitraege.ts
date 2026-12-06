@@ -47,6 +47,7 @@ export const wissenBeitraege: WissenBeitrag[] = [
   // SEO106 B7 (Prüfung 10 M3): „scalable-capital-vs-trade-republic“ zurückgestellt, Eintrag in src/data/zurueckgestellt.ts (BEITRAEGE_ZURUECK).
   { slug: "islamische-bank-deutschland", name: "Islamische Bank Deutschland 2026: Muss es die KT Bank sein?", motiv: "karte", desc: "Sieh, welche Bank sich in Deutschland islamisch nennt und was ihr Girokonto kostet.", thema: "Alltag", datum: "6. Dezember 2026" },
   // SEO108: „kt-bank-erfahrungen“, „norisbank-erfahrungen“, „traders-place-erfahrungen“ gehen nicht live (Elias SEO108-01), Einträge in src/data/zurueckgestellt.ts (BEITRAEGE_NICHT_LIVE).
+  // 06.12.2026: „halal-kredit-ohne-zinsen“ (/blog/halal-kredit) geht mit dem ersten Release nicht live, Eintrag ebenda (RATGEBER_NICHT_LIVE).
   { slug: "halal-investieren", name: "Halal investieren in 2026: der komplette Guide für Anfänger", motiv: "etf", desc: "Sieh in vier Schritten, wie du als Muslim ohne Zinsen anfängst: Depot, Halal ETF und Sparplan, mit Kosten in Euro.", thema: "Investieren", datum: "4. Dezember 2026" },
   { slug: "trade-republic-halal", name: "Trade Republic Zinsen deaktivieren: ist Trade Republic 2026 dann halal?", motiv: "handy", desc: "Sieh, wie du bei Trade Republic die Zinsen ausschaltest. Dazu sechs Alternativen mit mehr Halal ETFs.", thema: "Investieren", datum: "6. Dezember 2026" },
   // SEO106 B7: „s-broker-vs-trade-republic“ zurückgestellt, Eintrag in src/data/zurueckgestellt.ts.
@@ -61,7 +62,6 @@ export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen in 2026: der komplette Guide für Muslime", motiv: "karte", desc: "Stell dein Girokonto in zehn Minuten um.", thema: "Alltag", datum: "6. Dezember 2026" },
   { slug: "kreditkarte-halal", name: "Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte, was 2026 gilt", motiv: "karteSicher", desc: "Erkenne, welche Karte du unterschreibst.", thema: "Alltag", datum: "6. Dezember 2026" },
   { slug: "dispo-und-schulden", name: "Dispo kündigen 2026: Die zwei Wege aus dem Minus", motiv: "dispo", desc: "Komm in zwei Wegen aus dem Minus.", thema: "Alltag", datum: "6. Dezember 2026" },
-  { slug: "halal-kredit-ohne-zinsen", name: "Halal Kredit in 2026: der komplette Guide zum Kredit ohne Zinsen", motiv: "kredit", pfad: "/blog/halal-kredit", desc: "Sieh, was statt Kredit erlaubt ist, und rechne, was Sparen bringt.", thema: "Alltag", datum: "6. Dezember 2026" },
   { slug: "ratenzahlung-haram", name: "Ist Ratenzahlung haram? Klarna, PayPal und die eine Frage, die 2026 entscheidet", motiv: "raten", desc: "Prüf an der Kasse, wann Raten zur Zinsfalle werden.", thema: "Alltag", datum: "6. Dezember 2026" },
   { slug: "auto-kaufen-ohne-zinsen", name: "Auto kaufen ohne Zinsen halal? Der komplette Guide 2026", motiv: "auto", desc: "Finde den Weg, der ohne Bank auskommt.", thema: "Alltag", datum: "6. Dezember 2026" },
   { slug: "ist-leasing-haram", name: "Ist Leasing haram? Wann es 2026 halal ist: 5 Punkte", motiv: "auto", desc: "Prüf deinen Vertrag an fünf Punkten. Rechne, was deine Rate im Depot gebracht hätte.", thema: "Alltag", datum: "6. Dezember 2026" },
@@ -105,16 +105,16 @@ export const verwandteBeitraege: Record<string, string[]> = {
   "ertraege-reinigen": ["sind-aktien-halal", "halal-etfs", "zakat-auf-aktien-etf-krypto"],
   "girokonto-ohne-zinsen": ["kreditkarte-halal", "dispo-und-schulden", "zinsen-im-islam"],
   "kreditkarte-halal": ["girokonto-ohne-zinsen", "dispo-und-schulden", "ratenzahlung-haram"],
-  "dispo-und-schulden": ["halal-kredit-ohne-zinsen", "girokonto-ohne-zinsen", "ratenzahlung-haram"],
-  "ratenzahlung-haram": ["halal-kredit-ohne-zinsen", "kreditkarte-halal", "auto-kaufen-ohne-zinsen"],
-  "auto-kaufen-ohne-zinsen": ["ist-leasing-haram", "ratenzahlung-haram", "halal-kredit-ohne-zinsen"],
-  "haus-kaufen-ohne-zinsen": ["halal-kredit-ohne-zinsen", "ist-versicherung-haram", "girokonto-ohne-zinsen"],
+  "dispo-und-schulden": ["girokonto-ohne-zinsen", "kreditkarte-halal", "ratenzahlung-haram"],
+  "ratenzahlung-haram": ["kreditkarte-halal", "auto-kaufen-ohne-zinsen", "ist-leasing-haram"],
+  "auto-kaufen-ohne-zinsen": ["ist-leasing-haram", "ratenzahlung-haram", "haus-kaufen-ohne-zinsen"],
+  "haus-kaufen-ohne-zinsen": ["auto-kaufen-ohne-zinsen", "ist-versicherung-haram", "girokonto-ohne-zinsen"],
   // SEO106 (Linkplan): halal-investieren statt girokonto-ohne-zinsen (der Beitrag soll mit halal-investieren zusammengehen, BP Z.13).
   "haeufige-fehler": ["sind-aktien-halal", "halal-etfs", "halal-investieren"],
   "gharar": ["maysir", "ist-versicherung-haram", "trading-forex-cfd"],
   "maysir": ["gharar", "trading-forex-cfd", "ist-bitcoin-halal"],
   "trading-forex-cfd": ["maysir", "gharar", "sind-aktien-halal"],
-  "zinsen-im-islam": ["girokonto-ohne-zinsen", "halal-kredit-ohne-zinsen", "ratenzahlung-haram"],
+  "zinsen-im-islam": ["girokonto-ohne-zinsen", "dispo-und-schulden", "ratenzahlung-haram"],
   "zakat-auf-aktien-etf-krypto": ["nisab", "halal-etfs", "ertraege-reinigen"],
   "nisab": ["zakat-auf-aktien-etf-krypto", "halal-gold-kaufen", "erbe"],
   "erbe": ["nisab", "zakat-auf-aktien-etf-krypto", "ist-versicherung-haram"],

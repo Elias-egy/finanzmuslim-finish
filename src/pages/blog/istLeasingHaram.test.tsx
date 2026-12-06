@@ -97,7 +97,7 @@ describe("/blog/ist-leasing-haram", () => {
 
   it("Links: Depot-Vergleich, ETF-Sparplan-Vergleich (Linkplan) nach dem Rechner, Geschwister, nur Adressen, die es gibt", () => {
     const c = zeige();
-    pruefeLinks(c, { pflicht: ["/vergleich/depot", "/vergleich/etf-sparplan", "/blog/ratenzahlung-haram", "/blog/auto-kaufen-ohne-zinsen", "/blog/sind-versicherungen-haram", "/blog/halal-kredit"] });
+    pruefeLinks(c, { pflicht: ["/vergleich/depot", "/vergleich/etf-sparplan", "/blog/ratenzahlung-haram", "/blog/auto-kaufen-ohne-zinsen", "/blog/sind-versicherungen-haram"] });
     const rechner = c.querySelector("#leasing-rate")!;
     const etf = c.querySelector('a[href="/vergleich/etf-sparplan"]')!;
     expect(rechner.compareDocumentPosition(etf) & Node.DOCUMENT_POSITION_FOLLOWING, "ETF-Sparplan-Link nach dem Rechner").toBeTruthy();

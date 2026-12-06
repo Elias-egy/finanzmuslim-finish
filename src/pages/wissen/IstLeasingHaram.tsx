@@ -670,8 +670,7 @@ const IstLeasingHaram = () => (
             <a href={`#${H.rechner.id}`}>Rechner unten</a>.
           </p>
           <p>
-            Auch über den Händler und ohne Bank kommst du an ein Auto: <TL to="/blog/auto-kaufen-ohne-zinsen">{beitragName("/blog/auto-kaufen-ohne-zinsen")}</TL>. Was statt eines Kredits erlaubt ist, steht unter{" "}
-            <TL to="/blog/halal-kredit">{beitragName("/blog/halal-kredit")}</TL>.
+            Auch über den Händler und ohne Bank kommst du an ein Auto: <TL to="/blog/auto-kaufen-ohne-zinsen">{beitragName("/blog/auto-kaufen-ohne-zinsen")}</TL>.
           </p>
         </Fliesstext>
       </section>

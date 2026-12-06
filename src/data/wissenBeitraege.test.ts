@@ -14,7 +14,7 @@ import { TITEL as TITEL_ZAKAT } from "@/pages/blog/Zakat";
 import { TITEL as TITEL_SPENDEN } from "@/pages/blog/SpendenImIslam";
 import { TITEL as TITEL_GOLDSPARPLAN } from "@/pages/blog/Goldsparplan";
 import { TITEL as TITEL_HALAL_AKTIEN } from "@/pages/blog/HalalAktien";
-import { BEITRAEGE_NICHT_LIVE, BEITRAEGE_ZURUECK, ERFAHRUNG_NICHT_LIVE, ZURUECKGESTELLT } from "./zurueckgestellt";
+import { BEITRAEGE_NICHT_LIVE, BEITRAEGE_ZURUECK, ERFAHRUNG_NICHT_LIVE, RATGEBER_NICHT_LIVE, ZURUECKGESTELLT } from "./zurueckgestellt";
 
 /* SEO43: /wissen wird /blog. Das Register, die Sitemap und die Weiterleitungen müssen dieselben Adressen tragen,
    und das Datum auf der Übersicht ist das Datum, das die Seite selbst zeigt. */
@@ -52,7 +52,9 @@ describe("Blog-Register", () => {
 
   it("jede alte /wissen-Adresse leitet direkt auf eine echte Seite, ohne Kette", () => {
     const von = new Set(weiterleitungen.map((w) => w.von));
+    // /blog/halal-kredit geht mit dem ersten Release nicht live (RATGEBER_NICHT_LIVE): die alte Adresse führt weiter auf die Route, die noindex trägt.
     for (const w of weiterleitungen.filter((w) => w.von.startsWith("/wissen"))) {
+      if ((RATGEBER_NICHT_LIVE as readonly string[]).includes(w.nach)) continue;
       expect(pfade).toContain(w.nach);
       expect(von.has(w.nach)).toBe(false);
     }
@@ -110,7 +112,7 @@ describe("Blog-Register", () => {
       "nisab", "maysir", "erbe", "ertraege-reinigen", "gharar", "haeufige-fehler",
     ];
     for (const slug of umgezogen) {
-      const b = wissenBeitraege.find((x) => x.slug === slug)!;
+      const b = [...wissenBeitraege, ...BEITRAEGE_NICHT_LIVE].find((x) => x.slug === slug)!;
       const h1 = readFileSync(datei(slug), "utf8").match(/export const TITEL = "([^"]*)"/)?.[1];
       expect(b.name, slug).toBe(h1);
       expect(b.datum, slug).toBe("6. Dezember 2026");
@@ -154,12 +156,12 @@ describe("Blog-Register", () => {
 
   // SEO108 (Elias SEO108-01: „Erfahrung aber noch nicht live“, w4 Traders Place; bericht-livegang.md Abschnitt 3 Zeile 1): Die drei Erfahrungsseiten behalten ihre Route,
   // tragen noindex und stehen in keinem Register, keiner Sitemap, keinem Feed und nicht in llms.txt.
-  it("die drei Erfahrungsseiten gehen nicht live: Route bleibt, noindex, nicht in Register, Sitemap, Feed und llms.txt", () => {
+  it("die drei Erfahrungsseiten und der Halal-Kredit-Guide gehen nicht live: Route bleibt, noindex, nicht in Register, Sitemap, Feed und llms.txt", () => {
     const app = readFileSync("src/App.tsx", "utf8");
     const oeffentlich = ["public/sitemap.xml", "public/llms.txt", "public/rss.xml"].map((d) => readFileSync(d, "utf8"));
     expect([...ERFAHRUNG_NICHT_LIVE]).toEqual(["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen", "/blog/traders-place-erfahrungen"]);
-    expect(BEITRAEGE_NICHT_LIVE.map((b) => `/blog/${b.slug}`)).toEqual([...ERFAHRUNG_NICHT_LIVE]);
-    for (const pfad of ERFAHRUNG_NICHT_LIVE) {
+    expect(BEITRAEGE_NICHT_LIVE.map(beitragPfad)).toEqual([...ERFAHRUNG_NICHT_LIVE, ...RATGEBER_NICHT_LIVE]);
+    for (const pfad of [...ERFAHRUNG_NICHT_LIVE, ...RATGEBER_NICHT_LIVE]) {
       expect(app, pfad).toContain(`path="${pfad}"`);
       expect(pfade, pfad).not.toContain(pfad);
       expect(nichtIndexiert, pfad).toContain(pfad);

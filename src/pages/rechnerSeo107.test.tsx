@@ -10,7 +10,6 @@ import Bereinigungsrechner from "@/pages/Bereinigungsrechner";
 import Rechner from "@/pages/Rechner";
 import { TITEL as REINIGEN_TITEL } from "@/pages/wissen/ErtraegeReinigen";
 import { TITLE_TAG as ZINSEN_TITEL } from "@/pages/wissen/ZinsenImIslam";
-import { TITLE_TAG as KREDIT_TITEL } from "@/pages/wissen/HalalKreditOhneZinsen";
 import { TITEL as NISAB_TITEL } from "@/pages/wissen/Nisab";
 import { TITLE_TAG as GOLD_TITEL } from "@/pages/wissen/HalalGoldKaufen";
 import Auswanderungsrechner from "@/pages/Auswanderungsrechner";
@@ -144,7 +143,6 @@ const FAELLE: Fall[] = [
     links: [
       ["/vergleich/girokonto", ANKER_VERGLEICH["/vergleich/girokonto"]],
       ["/blog/zinsen-im-islam", ZINSEN_TITEL],
-      ["/blog/halal-kredit", KREDIT_TITEL],
       ["/blog/haus-kaufen-ohne-zinsen", HAUS_TITEL],
       ["/blog/auto-kaufen-ohne-zinsen", AUTO_TITEL],
     ],

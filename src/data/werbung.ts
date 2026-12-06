@@ -62,7 +62,6 @@ const jeBeitrag: Record<string, EmpfehlungsBoxProps> = {
   "gharar": test,
   "maysir": test,
   "ist-leasing-haram": test,
-  "halal-kredit-ohne-zinsen": test,
   "sind-aktien-halal": test,
   "ist-versicherung-haram": test,
 };

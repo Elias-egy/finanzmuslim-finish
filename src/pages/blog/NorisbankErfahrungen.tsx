@@ -39,11 +39,9 @@ import { OHNE_ZINS_UND_DISPO, zeilenGegen } from "./bankZeilen";
 const PFAD = "/blog/norisbank-erfahrungen";
 const URL_VOLL = `${SITE}${PFAD}`;
 const BANK_SEITE = "/blog/islamische-bank-deutschland";
-const KT_SEITE = "/blog/kt-bank-erfahrungen";
 const GOZ_SEITE = "/blog/girokonto-ohne-zinsen";
 /** Linktext gleich dem Titel der Zielseite (05-system.md Regel 27). */
 const BANK_SEITE_ANKER = "Islamische Bank Deutschland";
-const KT_SEITE_ANKER = "KT Bank Erfahrungen";
 const STAND = "06.12.2026";
 
 /** Quellen der Seite, alle am 06.12.2026 gelesen. */
@@ -602,7 +600,7 @@ const NorisbankErfahrungen = () => (
             Bei {OHNE_ZINS_UND_DISPO} der {giroAnzahl} Konten in meinem Vergleich zahlt der Anbieter laut eigener Angabe keine Guthabenzinsen und räumt dir ab Start keinen Dispo ein.
           </p>
           <p>
-            Wenn du eine islamische Bank willst, ist das die KT Bank. Sie liegt auf Platz {KT_PLATZ} von {giroAnzahl}. Was Kunden über sie schreiben, steht im Beitrag <TL to={KT_SEITE}>{KT_SEITE_ANKER}</TL>.
+            Wenn du eine islamische Bank willst, ist das die KT Bank. Sie liegt auf Platz {KT_PLATZ} von {giroAnzahl}.
           </p>
         </Fliesstext>
         <Base44SatzAufruf frage={`Willst du alle ${giroAnzahl} Konten nebeneinander sehen?`} linkText={ANKER_GIRO} ziel={GIRO} stelle="text-mitte" />

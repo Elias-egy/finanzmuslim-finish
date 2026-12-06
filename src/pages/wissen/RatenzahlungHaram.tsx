@@ -2,7 +2,7 @@ import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
 import { Bild } from "@/components/beitrag";
 import { IlluHandel } from "@/components/illu";
-import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -17,11 +17,10 @@ import {
   selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { anzahl, depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { giroOhneDispo, giroOhneZinsen } from "@/data/giroRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
-import { zinsHinweis } from "@/data/zinsHinweise";
-import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
-import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, artikel, daten, giroAnzahl, kontoGratis, platzVon } from "@/pages/blog/bankDaten";
+import { ANKER_GIRO, GIRO, giroAnzahl } from "@/pages/blog/bankDaten";
 import { beitragName } from "@/data/wissenBeitraege";
 
 /**
@@ -45,19 +44,25 @@ const RECHTSHINWEIS =
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
+/* ------------------------------------------------------------------ */
+/* Daten                                                               */
+/* ------------------------------------------------------------------ */
+
+/* Elias, Rückmeldung 06.12.2026: die Norisbank steht nur in Beiträgen über das Konto selbst. Dieser Beitrag führt wie „Auto kaufen ohne Zinsen“ zum Depot-Vergleich. */
+const DEPOT = "/vergleich/depot";
+const nr1 = topDrei()[0];
+const NR_EINS = nr1.anbieter;
+const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
+const nrEinsEtf = anzahl(NR_EINS, "halalEtfsFonds");
+const orderNrEins = String(NR_EINS.werte.orderkosten ?? "").replace(/\s?€$/, " €");
+
 const SCHLUSS = {
-  titel: "Sparen statt Raten: ein Girokonto ohne Dispo, laut Anbieter ohne Zinsen",
+  titel: "Dein Spargeld im Depot, laut Anbieter ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
 };
 
-/* ------------------------------------------------------------------ */
-/* Daten                                                               */
-/* ------------------------------------------------------------------ */
-
-const NR_EINS_GRATIS = kontoGratis(NR_EINS.id);
-const NR_EINS_ZINS = zinsHinweis("girokonto", daten(NR_EINS.id)) ?? "";
 /** Beispiel Sofa (Beispielzahlen, keine Daten eines Anbieters): bar, in zwölf Raten, Rate. */
 const SOFA = { bar: 1000, raten: 1200, anzahl: 12 };
 const SOFA_RATE = SOFA.raten / SOFA.anzahl;
@@ -136,10 +141,11 @@ const FAELLE: { id: string; fall: string; wort: string; warum: string }[] = [
 
 /** Muster der Daten: jede fest geschriebene Aussage des Beitrags wird von den Daten getragen (Test). */
 export const DATEN_AUSSAGEN = {
+  "Platz 1 des Depot-Vergleichs hat einen Partnerlink": Boolean(NR_EINS.link) && nr1.platz === 1,
+  "Die Halal ETFs und Fonds der Nr. 1 stehen in den Daten": nrEinsEtf != null && orderNrEins.length > 0,
+  "Depots ohne Zinsen laut Anbieter liegen unter allen Depots": depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
   "Konten ohne Zinsen laut Anbieter liegen unter allen Konten": giroOhneZinsen > 0 && giroOhneZinsen <= giroAnzahl,
   "Konten ohne Dispo ab Start liegen unter allen Konten": giroOhneDispo > 0 && giroOhneDispo <= giroAnzahl,
-  "Platz 1 der Konten hat einen Partnerlink": Boolean(NR_EINS.link) && platzVon(NR_EINS.id) === 1,
-  "Die Zinsangabe des Anbieters zu Platz 1 steht in den Daten": NR_EINS_ZINS.length > 0,
   "Der Ratenpreis im Beispiel liegt über dem Barpreis, die Rate geht auf": SOFA.raten > SOFA.bar && SOFA_RATE * SOFA.anzahl === SOFA.raten,
   "Sechs Produkte von zwei Anbietern": PRODUKTE.length === 6,
   "Fünf Fälle wie im alten Beitrag": FAELLE.length === 5,
@@ -165,9 +171,7 @@ export const FRAGEN: Frage[] = [
     frage: "Ist eine Null-Prozent-Finanzierung halal?",
     antwort: [
       "Läuft sie über eine Bank, nach verbreiteter Auffassung nicht. Du unterschreibst einen Kreditvertrag, auch wenn der Zins bei null steht. Der Zinsbetrag ist dabei nicht verschwunden, sondern in der Marge des Händlers eingerechnet.",
-      <>
-        Ein Ratenkauf direkt beim Händler ohne Bank ist der saubere Weg. Mehr zum Hintergrund unter <TL to="/blog/halal-kredit">{beitragName("/blog/halal-kredit")}</TL>.
-      </>,
+      "Ein Ratenkauf direkt beim Händler ohne Bank ist der saubere Weg.",
     ],
   },
   {
@@ -281,11 +285,10 @@ const RatenzahlungHaram = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Ist Ratenzahlung haram? Beim Händler nicht, wenn der Preis vor der Unterschrift feststeht. Über eine Bank ist sie ein Kredit. Zum Sparen liegt {artikel(NR_EINS.name)} auf Platz{" "}
-          {platzVon(NR_EINS.id)} von {giroAnzahl} Konten.
+          Ist Ratenzahlung haram? Beim Händler nicht, wenn der Preis vor der Unterschrift feststeht. Über eine Bank ist sie ein Kredit. Zum Ansparen liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
         </p>
         <p>
-          Alle {giroAnzahl} Konten mit Kosten und Karten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
+          Alle {depotAnzahl} Depots mit Kosten siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>
 
@@ -312,8 +315,8 @@ const RatenzahlungHaram = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Konten, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL_KONTO} logos={GIRO_LOGOS} stelle="text-frueh" />
+      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
+      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-frueh" />
 
       <section>
         <H2 id={H.haram.id}>{H.haram.text}</H2>
@@ -353,8 +356,8 @@ const RatenzahlungHaram = () => (
         </Bild>
       </section>
 
-      {/* Aufruf 2: Selbsttest, führt zum Check der Konten. */}
-      <Base44Aufruf form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
+      {/* Aufruf 2: Selbsttest, führt zum Check der Depots. */}
+      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.preis.id}>{H.preis.text}</H2>
@@ -465,9 +468,7 @@ const RatenzahlungHaram = () => (
             PayPal Ratenzahlung ohne Zinsen gibt es laut PayPal nur bei einzelnen Händlern: Sie bieten die Ratenzahlung mit 0 % effektivem Jahreszins an.
           </p>
           <p>Du schließt den Vertrag aber mit PayPal ab, und PayPal schreibt selbst, dass es dabei der Kreditgeber ist.</p>
-          <p>
-            Wie du so einen Vertrag einordnest, steht unter <TL to="/blog/halal-kredit">{beitragName("/blog/halal-kredit")}</TL>. Bei „Bezahlung nach 30 Tagen“ steht in den Bedingungen keine Zinsbestimmung.
-          </p>
+          <p>Bei „Bezahlung nach 30 Tagen“ steht in den Bedingungen keine Zinsbestimmung.</p>
           <p>
             Verlängerst du die Frist, verlangt PayPal dafür eine Gebühr. Welche, siehst du erst im Konto. Was beim Zins verboten ist, erklärt <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.
           </p>
@@ -514,7 +515,6 @@ const RatenzahlungHaram = () => (
             {giroOhneDispo} wird dir nach der Eröffnung kein Dispo eingeräumt.
           </p>
           <p>
-            {NR_EINS_GRATIS ? `Die ${NR_EINS.name} kostet 0 € im Monat, ohne Bedingung. ` : ""}
             Alle Konten und ihre Preise siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
           {/* SEO108: eigener Absatz, weil der neue Titel der Zielseite (Linktext) den Absatz über 240 Zeichen brachte. */}
@@ -533,12 +533,12 @@ const RatenzahlungHaram = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 3: Platz 1 des Girokonto-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
+      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
       <Base44Aufruf
         form="eins"
-        titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_ZINS ? `Laut Anbieter: ${NR_EINS_ZINS}` : undefined}
-        knopfText={`Zur ${NR_EINS.name}`}
+        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
+        satz={nrEinsEtf ? `${nrEinsEtf.x} von ${nrEinsEtf.y} Halal ETFs und Fonds, Order ab ${orderNrEins}.` : undefined}
+        knopfText={`Zu ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner
         logos={[NR_EINS_LOGO]}

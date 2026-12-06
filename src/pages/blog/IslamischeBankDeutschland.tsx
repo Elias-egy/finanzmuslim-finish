@@ -15,15 +15,12 @@ import {
   Base44Titelbild,
   PartnerHinweis,
   SELBSTTEST_TEXT,
-  type EintragFoto,
   type InhaltEintrag,
   selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
-import { zinsHinweis } from "@/data/zinsHinweise";
-import { fotoDa } from "@/lib/blogFotos";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { TITEL as TITEL_GIRO_OHNE_ZINSEN } from "@/pages/wissen/GirokontoOhneZinsen";
 import {
@@ -42,6 +39,7 @@ import {
   giroReihe,
   istNull,
   nennen,
+  hatGirocard,
   platzVon,
   tabellenZeile,
   w,
@@ -90,8 +88,6 @@ const SCHLUSS = {
 };
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
-const foto = (src: string, alt: string, breite: number, hoehe: number): EintragFoto | null => (fotoDa(src) ? { src, alt, breite, hoehe } : null);
-const NORIS_FOTO = foto("/blog/islamische-bank/norisbank-ohne-zins.jpg", "Bildschirmfoto der Seite der Norisbank mit den Girokonten im Überblick", 1456, 827);
 
 const kt = daten(KT_ID);
 const ja = (id: string, feld: string) => ((daten(id).werte as Record<string, unknown>)[feld] === true ? "ja" : "nein");
@@ -229,23 +225,41 @@ export const VERGLEICH_ZEILEN: { merkmal: string; werte: string[] }[] = [
   { merkmal: "Passt zu", werte: VERGLEICH_IDS.map((id) => PASST_ZU[id] ?? "") },
 ];
 
-const n26 = daten("n26-standard");
-const revolut = daten("revolut-standard");
-const haspa = daten("hamburger-sparkasse-haspajoker");
-const n26Zins = zinsHinweis("girokonto", n26) ?? "";
-const revolutZins = zinsHinweis("girokonto", revolut) ?? "";
-// B7 (Prüfung 10 M2): „Du musst nichts einstellen“ fällt bei der Haspa weg, die Bank nennt in derselben E-Mail die Überziehungssperre.
-const haspaZins = (zinsHinweis("girokonto", haspa) ?? "").replace(/ Du musst nichts einstellen\.$/, "");
-
-/** Die Norisbank als Eintrag unter „Was, wenn die KT Bank nicht reicht?“: Texte nur nach den Vergleichsdaten. */
-const NORIS_ABSAETZE: ReactNode[] = [
-  <>
-    Die <NameLink datenId={NR_EINS.id} name="Norisbank" /> liegt in meinem Vergleich auf Platz {platzVon(NR_EINS.id)} von {giroAnzahl}.
-  </>,
-  "Das Konto selbst zahlt laut Anbieter keine Zinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.",
-  "Mit dem Konto legt die Bank ein Top-Zinskonto an, ein eigenes Tagesgeld. Zinsen gibt es laut Anbieter nur dort. Zahl dort nichts ein, dann bleibt es leer.",
-];
-const NORIS_PUNKTE = ["Girocard und Mastercard Debitkarte kosten 0 €", "Bargeld abheben ohne Grenze kostenlos", "Apple Pay oder Google Pay, im Ausland kosten Abheben und Bezahlen nichts"];
+/**
+ * Die ersten drei Konten des Girokonto-Vergleichs als gleich gewichtete Einträge unter „Was, wenn die KT Bank nicht reicht?“ (Elias, Rückmeldung 06.12.2026:
+ * die Top 3 statt nur die Norisbank). Jede Zeile nur aus den Vergleichsdaten: Kosten (tabellenZeile), Karte, Abheben, Einzahlen, „Passt zu“ (PASST_ZU_KONTO).
+ * Kein Platz im Text; die Reihenfolge ist die des Vergleichs.
+ */
+const kartePunkt = (id: string): string | null => {
+  const a = daten(id);
+  const m = /^(\w+),\s*(.+)$/.exec(w(a, "debitkarte"));
+  if (!m || !hatGirocard(id) || !istNull(geld(w(a, "girocard"))) || !istNull(geld(m[2]))) return null;
+  return `Girocard und ${m[1].replace(/^VISA$/, "Visa")} Debitkarte kosten 0 €`;
+};
+const alleOhneZinsUndDispo = (id: string) => daten(id).werte.zinsfreiAbStart === "gut" && daten(id).werte.keinDispoAbStart === "gut";
+const eintragAbsaetze = (id: string): ReactNode[] => {
+  const ersterSatz = alleOhneZinsUndDispo(id)
+    ? " zahlt laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt."
+    : " steht unter den ersten drei meines Vergleichs.";
+  const absaetze: ReactNode[] = [
+    <>
+      <NameLink datenId={id} />
+      {ersterSatz}
+    </>,
+  ];
+  if (id === NR_EINS.id) {
+    absaetze.push("Die Bank legt dazu ein Top-Zinskonto an, ein eigenes Tagesgeld. Zinsen gibt es laut Anbieter nur dort. Zahl dort nichts ein, dann bleibt es leer.");
+  }
+  return absaetze;
+};
+const eintragPunkte = (id: string): string[] => {
+  const t = tabellenZeile(id);
+  const abheben = /^Unbegrenzt$/i.test(w(daten(id), "abhebungen")) ? "Bargeld abheben ohne Grenze kostenlos" : "";
+  return [kartePunkt(id) ?? "", abheben, t.einzahlen ? `Bargeld einzahlen: ${t.einzahlen}` : ""].filter(Boolean);
+};
+const eintragKosten = (id: string) =>
+  id === NR_EINS.id && istNull(geld(w(NR_EINS, "kontofuehrung"))) ? "0 € im Monat, ohne Bedingung und für jedes Alter." : tabellenZeile(id).kosten;
+const EINTRAG_ID: Record<number, string> = { 0: H.noris.id, 1: "bbbank", 2: "consorsbank" };
 
 /* ------------------------------------------------------------------ */
 /* Fragen                                                              */
@@ -267,31 +281,6 @@ export const FRAGEN: Frage[] = [
     frage: "Welche Bank ist halal in Deutschland?",
     antwort:
       "Ein Halal-Urteil über einzelne Banken gebe ich nicht ab. Suchst du eine Halal Bank, zeige ich dir, was der Anbieter zu Zinsen und Dispo sagt. Eine islamische Bank ist in Deutschland nur die KT Bank.",
-  },
-  {
-    frage: "Ist N26 halal?",
-    antwort: [
-      <>
-        Laut Anbieter gilt bei <NameLink datenId="n26-standard" />: {n26Zins}
-      </>,
-      `Einen Dispo bekommst du bei N26 nur, wenn du ihn selbst in der App beantragst. N26 liegt in meinem Vergleich auf Platz ${platzVon("n26-standard")} von ${giroAnzahl}.`,
-    ],
-  },
-  {
-    frage: "Ist Revolut halal?",
-    antwort: [
-      <>
-        Laut Anbieter gilt bei <NameLink datenId="revolut-standard" />: {revolutZins}
-      </>,
-      `Einen Dispo bietet Revolut in Deutschland nicht an. Revolut liegt in meinem Vergleich auf Platz ${platzVon("revolut-standard")} von ${giroAnzahl}.`,
-    ],
-  },
-  {
-    frage: "Ist die Sparkasse islamisch?",
-    antwort: [
-      "Nein. Nur die KT Bank nennt sich islamische Bank.",
-      `In meinem Vergleich steht die Hamburger Sparkasse. Beim HaspaJoker gilt laut Bank: ${haspaZins} Bei deiner Sparkasse kann es anders sein, frag dort nach Zinsen aufs Guthaben und nach dem Dispo.`,
-    ],
   },
   {
     frage: "Was ist eine gute N26 Alternative für Muslime ohne Zinsen?",
@@ -591,26 +580,23 @@ const IslamischeBankDeutschland = () => (
         <Fliesstext>
           {/* Elias SEO108-01: „Und was wenn die reicht die KT Bank nicht? Genau dafür haben wir einen realistischen Vergleich gemacht von Bankkonten mit muslimischer Nutzung.“ */}
           <p>
-            Genau dafür habe ich {giroAnzahl} Konten verglichen, mit dem, was für Muslime zählt: Zinsen aufs Guthaben, Dispo, Kosten, Karte und Bargeld. Vorn liegt ein normales Konto, das
-            laut Anbieter ohne Zinsen läuft.
+            Genau dafür habe ich {giroAnzahl} Konten verglichen, mit dem, was für Muslime zählt: Zinsen aufs Guthaben, Dispo, Kosten, Karte und Bargeld.
           </p>
+          <p>Das sind die ersten drei meines Girokonto-Vergleichs, in dieser Reihenfolge.</p>
         </Fliesstext>
-        <Base44Eintrag
-          id={H.noris.id}
-          nummer={1}
-          name="Norisbank"
-          foto={NORIS_FOTO}
-          absaetze={NORIS_ABSAETZE}
-          passtZu="deinem Hauptkonto, auch wenn du Bargeld einzahlen willst."
-          punkte={NORIS_PUNKTE}
-          kosten={istNull(geld(w(NR_EINS, "kontofuehrung"))) ? "0 € im Monat, ohne Bedingung und für jedes Alter." : `${geld(w(NR_EINS, "kontofuehrung"))} im Monat`}
-        />
-        <Fliesstext>
-          <p>
-            Auf Platz {platzVon(TOP3[1].id)} und {platzVon(TOP3[2].id)} folgen <NameLink datenId={TOP3[1].id} /> und <NameLink datenId={TOP3[2].id} />.
-            {DATEN_AUSSAGEN.top3OhneZinsUndDispo ? " Beide zahlen laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : ""}
-          </p>
-        </Fliesstext>
+        {TOP3.map((a, i) => (
+          <Base44Eintrag
+            key={a.id}
+            id={EINTRAG_ID[i]}
+            nummer={i + 1}
+            name={a.name}
+            foto={null}
+            absaetze={eintragAbsaetze(a.id)}
+            passtZu={`${PASST_ZU_KONTO[a.id] ?? ""}.`}
+            punkte={eintragPunkte(a.id)}
+            kosten={eintragKosten(a.id)}
+          />
+        ))}
         <Base44SatzAufruf frage={`Willst du alle ${giroAnzahl} Konten nebeneinander sehen?`} linkText={ANKER_GIRO} ziel={GIRO} stelle="text-mitte" />
       </section>
 

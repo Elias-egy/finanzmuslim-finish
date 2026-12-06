@@ -18,7 +18,6 @@ import { KAPITEL_LEASING, VIDEO_LEASING } from "@/data/blogVideos";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { anzahl, depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
-import { NR_EINS as KONTO_EINS, giroAnzahl, platzVon } from "@/pages/blog/bankDaten";
 import { beitragName } from "@/data/wissenBeitraege";
 import { Bild } from "@/components/beitrag";
 import { IlluRaten } from "@/components/illu";
@@ -53,7 +52,6 @@ const NR_EINS = nr1.anbieter;
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 const nrEinsEtf = anzahl(NR_EINS, "halalEtfsFonds");
 const orderNrEins = String(NR_EINS.werte.orderkosten ?? "").replace(/\s?€$/, " €");
-const kontoPlatz = platzVon(KONTO_EINS.id);
 
 const SCHLUSS = {
   titel: "Dein Auto-Geld im Depot, laut Anbieter ohne Zinsen aufs Guthaben",
@@ -110,7 +108,6 @@ export const DATEN_AUSSAGEN = {
   "Platz 1 des Depot-Vergleichs hat einen Partnerlink": Boolean(NR_EINS.link) && nr1.platz === 1,
   "Die Halal ETFs und Fonds der Nr. 1 stehen in den Daten": nrEinsEtf != null && orderNrEins.length > 0,
   "Depots ohne Zinsen laut Anbieter liegen unter allen Depots": depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
-  "Platz 1 der Konten hat einen Partnerlink": Boolean(KONTO_EINS.link) && kontoPlatz === 1,
 };
 
 /* ------------------------------------------------------------------ */
@@ -410,9 +407,6 @@ const AutoKaufenOhneZinsen = () => (
           <p>Ein muslimischer Händler muss dir das Auto deshalb nicht in Raten verkaufen. Es gehört nicht zu seinem Geschäftsmodell.</p>
           <p>Auf Bekanntschaftsebene klappt es manchmal, etwa mit einer Zahlung in drei Schritten. Fragen kostet nichts.</p>
           <p>Brauchst du Geld, ist ein zinsloses Darlehen von Bekannten die bessere Version.</p>
-          <p>
-            Mehr zu den erlaubten Wegen steht unter <TL to="/blog/halal-kredit">{beitragName("/blog/halal-kredit")}</TL>.
-          </p>
         </Fliesstext>
       </section>
 
@@ -541,7 +535,7 @@ const AutoKaufenOhneZinsen = () => (
             Du legst das Geld in ein Depot oder Konto, auf dem dein Guthaben keine Zinsen bekommt. In unserem Vergleich liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
           </p>
           <p>
-            {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen auf dem Guthaben. Als Konto liegt {KONTO_EINS.name} auf Platz {kontoPlatz} von {giroAnzahl}.
+            {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen auf dem Guthaben.
           </p>
           <p>Brauchst du das Geld in den nächsten ein, zwei Jahren, liegt es auf einem Girokonto ohne Zinsen sicher. Hast du mehr Zeit, kann es im Depot arbeiten.</p>
           <p>Praktisch gehen die meisten diese Wege, in dieser Reihenfolge:</p>

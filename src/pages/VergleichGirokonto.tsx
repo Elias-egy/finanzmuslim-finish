@@ -117,7 +117,6 @@ const VergleichGirokonto = () => (
       { to: "/blog/zinsen-im-islam", name: beitragName("/blog/zinsen-im-islam"), text: "Warum Geld gegen mehr Geld verboten ist." },
       // SEO106 (Linkplan): Zubringer für schwache Beiträge, Sätze aus dem Beitragsregister (wissenBeitraege).
       { to: "/blog/ratenzahlung-haram", name: beitragName("/blog/ratenzahlung-haram"), text: "Prüf an der Kasse, wann Raten zur Zinsfalle werden." },
-      { to: "/blog/halal-kredit", name: beitragName("/blog/halal-kredit"), text: "Sieh, was statt Kredit erlaubt ist, und rechne, was Sparen bringt." },
     ]}
     giro={{ besonders: BESONDERS }}
     kategorie="girokonto"

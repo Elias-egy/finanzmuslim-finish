@@ -99,7 +99,7 @@ describe("/blog/haus-kaufen-ohne-zinsen", () => {
   it("Links: Money Page, ETF Sparplan Vergleich (Linkplan), Geschwister mit Registernamen, nur Adressen, die es gibt", () => {
     const c = zeige();
     pruefeLinks(c, {
-      pflicht: [DEPOT, "/vergleich/etf-sparplan", "/blog/halal-kredit", "/blog/ratenzahlung-haram", "/blog/ist-leasing-haram", "/blog/sind-versicherungen-haram", "/blog/islamische-bank-deutschland", "/blog/halal-investieren"],
+      pflicht: [DEPOT, "/vergleich/etf-sparplan", "/blog/ratenzahlung-haram", "/blog/ist-leasing-haram", "/blog/sind-versicherungen-haram", "/blog/islamische-bank-deutschland", "/blog/halal-investieren"],
       geschwisterMin: 4,
     });
     expect(text(c).querySelector('a[href="/vergleich/etf-sparplan"]')!.textContent).toBe("ETF Sparplan Vergleich");

@@ -17,7 +17,6 @@ import {
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { anzahl, depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
-import { NR_EINS as KONTO_EINS, giroAnzahl, platzVon } from "@/pages/blog/bankDaten";
 import { beitragName } from "@/data/wissenBeitraege";
 
 /**
@@ -51,7 +50,6 @@ const NR_EINS = nr1.anbieter;
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 const nrEinsEtf = anzahl(NR_EINS, "halalEtfsFonds");
 const orderNrEins = String(NR_EINS.werte.orderkosten ?? "").replace(/\s?€$/, " €");
-const kontoPlatz = platzVon(KONTO_EINS.id);
 
 const SCHLUSS = {
   titel: "Dein Eigenanteil im Depot, laut Anbieter ohne Zinsen aufs Guthaben",
@@ -108,7 +106,6 @@ export const DATEN_AUSSAGEN = {
   "Platz 1 des Depot-Vergleichs hat einen Partnerlink": Boolean(NR_EINS.link) && nr1.platz === 1,
   "Die Halal ETFs und Fonds der Nr. 1 stehen in den Daten": nrEinsEtf != null && orderNrEins.length > 0,
   "Depots ohne Zinsen laut Anbieter liegen unter allen Depots": depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
-  "Platz 1 der Konten hat einen Partnerlink": Boolean(KONTO_EINS.link) && kontoPlatz === 1,
 };
 
 /* ------------------------------------------------------------------ */
@@ -484,7 +481,7 @@ const HausKaufenOhneZinsen = () => (
           <p>Oft verkaufen Großimmobilieninvestoren über Maklerbüros, und die haben keine Lust, jahrelang auf ihr Geld zu warten. Auch im Erbfall wollen viele das Geld sofort haben.</p>
           <p>Auch einen Mietkauf mit einem privaten Eigentümer hält er für möglich, eher bei kleineren Wohnungen.</p>
           <p>
-            Wie ein Ratenkauf ohne Bank aufgebaut ist, steht unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>. Mehr zum Hintergrund unter <TL to="/blog/halal-kredit">{beitragName("/blog/halal-kredit")}</TL>.
+            Wie ein Ratenkauf ohne Bank aufgebaut ist, steht unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -520,7 +517,7 @@ const HausKaufenOhneZinsen = () => (
             Du legst den Eigenanteil in ein Depot oder Konto, auf dem dein Guthaben keine Zinsen bekommt. In unserem Vergleich liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
           </p>
           <p>
-            {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen auf dem Guthaben. Als Konto liegt {KONTO_EINS.name} auf Platz {kontoPlatz} von {giroAnzahl}.
+            {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen auf dem Guthaben.
           </p>
           <p>
             Wer statt zu tilgen jeden Monat anlegt, findet Depots mit kostenlosem Sparplan unter <TL to={ETF_SPARPLAN}>{ANKER_VERGLEICH[ETF_SPARPLAN]}</TL>.

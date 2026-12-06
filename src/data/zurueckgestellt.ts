@@ -46,8 +46,23 @@ export const BEITRAEGE_ZURUECK: WissenBeitrag[] = [
  */
 export const ERFAHRUNG_NICHT_LIVE = ["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen", "/blog/traders-place-erfahrungen"] as const;
 
+/**
+ * Elias, Rückmeldung zum ersten Release (06.12.2026): Der Halal-Kredit-Guide (/blog/halal-kredit, Datei src/pages/wissen/HalalKreditOhneZinsen.tsx) geht nicht
+ * mit dem ersten Release live. Gleicher Weg wie bei den Erfahrungsseiten: Route bleibt, vorgerendert mit „noindex“ (routen.ts nichtIndexiert), keine Sitemap,
+ * kein Register (Blog-Übersicht, Weiterlesen), kein Feed, nicht in llms.txt, kein Beitrag verlinkt ihn (Test wissenBeitraege.test.ts).
+ * Die Seiten-Datei bleibt liegen. Wiedereinhängen: Eintrag unten zurück ins Register an die alte Stelle (nach „dispo-und-schulden“), die Adresse aus nichtIndexiert
+ * zurück in festeRouten (routen.ts, `wissenBeitrag("halal-kredit", "HalalKreditOhneZinsen.tsx")`), die Links zurück (git log dieser Änderung), llms.txt, dann
+ * node scripts/rss.mjs und node scripts/sitemap.mjs.
+ */
+export const RATGEBER_NICHT_LIVE = ["/blog/halal-kredit"] as const;
+
+const RATGEBER_BEITRAEGE_NICHT_LIVE: WissenBeitrag[] = [
+  { slug: "halal-kredit-ohne-zinsen", name: "Halal Kredit in 2026: der komplette Guide zum Kredit ohne Zinsen", motiv: "kredit", pfad: "/blog/halal-kredit", desc: "Sieh, was statt Kredit erlaubt ist, und rechne, was Sparen bringt.", thema: "Alltag", datum: "6. Dezember 2026" },
+];
+
 export const BEITRAEGE_NICHT_LIVE: WissenBeitrag[] = [
   { slug: "kt-bank-erfahrungen", name: "KT Bank Erfahrungen 2026: was Kunden über Girokonto, App und Kosten sagen", motiv: "karte", desc: "Sieh, was Kunden über das Girokonto der KT Bank sagen und was es kostet.", thema: "Alltag", datum: "6. Dezember 2026" },
   { slug: "norisbank-erfahrungen", name: "Norisbank Erfahrungen 2026: was Kunden über Girokonto, App und Service sagen", motiv: "karte", desc: "Sieh, was Kunden über das Girokonto der Norisbank sagen und was es kostet.", thema: "Alltag", datum: "6. Dezember 2026" },
   { slug: "traders-place-erfahrungen", name: "Traders Place Erfahrungen 2026: was Kunden über Depot, App und Service sagen", motiv: "handy", desc: "Sieh, was Kunden über Traders Place sagen, was das Depot kostet und welchen Platz es im Vergleich hat.", thema: "Investieren", datum: "6. Dezember 2026" },
+  ...RATGEBER_BEITRAEGE_NICHT_LIVE,
 ];

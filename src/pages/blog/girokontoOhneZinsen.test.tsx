@@ -16,7 +16,7 @@ import { nb, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema 
 
 const ANDERE_BANKEN = /KT Bank|Norisbank|BBBank|Consorsbank|Trade Republic|DKB|Revolut|N26|Sparkasse|ING|Commerzbank|S Broker|Scalable/;
 /** Seiten, die erst mit Elias' eigenem Test live gehen (KT Bank, Norisbank) oder nie (Traders Place): Elias SEO108-01, w4. */
-const NICHT_LIVE = ["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen", "/blog/traders-place-erfahrungen"];
+const NICHT_LIVE = ["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen", "/blog/traders-place-erfahrungen", "/blog/halal-kredit"];
 const QUELLE = readFileSync(path.resolve(__dirname, "../wissen/GirokontoOhneZinsen.tsx"), "utf8");
 
 /**

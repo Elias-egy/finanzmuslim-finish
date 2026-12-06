@@ -126,10 +126,6 @@ const Kreditkostenrechner = () => (
               die meisten warten können, und dafür gibt es andere Wege:{" "}
               <Link to="/blog/haus-kaufen-ohne-zinsen" className="text-primary hover:underline">
                 Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026
-              </Link>{" "}
-              und{" "}
-              <Link to="/blog/halal-kredit" className="text-primary hover:underline">
-                Halal Kredit: der komplette Guide zum Kredit ohne Zinsen
               </Link>
               . Für alles, was kein Haus ist, ist der Rechner die Antwort:{" "}
               <Link to="/blog/auto-kaufen-ohne-zinsen" className="text-primary hover:underline">

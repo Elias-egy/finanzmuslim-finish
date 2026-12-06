@@ -92,7 +92,6 @@ const BESTE_BEITRAEGE = [
   "halal-gold-kaufen",
   "sind-aktien-halal",
   "ist-bitcoin-halal",
-  "halal-kredit-ohne-zinsen",
   // SEO106 (Linkplan): Startseite und Guide zielen auf „halal investieren“, die Startseite verlinkt den Guide mit dem Wort (ENDSYSTEM R7.4).
   "halal-investieren",
 ];
