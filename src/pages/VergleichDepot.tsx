@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { VergleichsSeite } from "@/components/vergleich/VergleichsSeite";
+import { VergleichsSeite, registerKarten } from "@/components/vergleich/VergleichsSeite";
 import { DEPOT_ZEILEN, DEPOT_FINANZ_MAX, brokerVergleich } from "@/data/brokerVergleich";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { juengsterStand } from "@/lib/juengsterStand";
@@ -7,7 +7,7 @@ import { DepotRatgeber } from "@/components/vergleich/DepotRatgeber";
 import { depotFragen, depotOhneZinsen } from "@/data/depotRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
-import { kurzDepot } from "@/data/antwortZuerst";
+import { vornDepot } from "@/data/antwortZuerst";
 
 /* Seit 15.11.2026 eine Nummer 1 (Elias, RN3-07: „Flatex als einzige Nummer 1 benutzen ist gut. Smartbroker als Nummer 2.“).
    Der Doppel-Kasten „Unsere zwei Nummer 1“ (A11) ist abgelöst; `meisteHalal` bleibt, greift aber nur, wenn ein anderer als
@@ -124,15 +124,16 @@ const VergleichDepot = () => (
     auszeichnungen={AUSZEICHNUNGEN}
     seoText={SEO_TEXT}
     einheit="Depots"
-    antwort={kurzDepot}
-    einleitung={
+    vorn={vornDepot}
+    einleitung={(vorn) => (
       <p>
         Ein Depot verwahrt deine Aktien und ETFs, ohne Depot geht beim Vermögensaufbau nichts. Ich habe{" "}
         {depotAnzeige.length} Depots nach {DEPOT_ZEILEN.length - 1} Kriterien verglichen, vor allem nach dem, was in
         normalen Vergleichen fehlt: ob dein Geld dort ohne Zinsen liegt und welche Halal-ETFs, Sukuk und Edelmetalle du
         kaufen kannst.
+        {vorn ? ` ${vorn}` : ""}
       </p>
-    }
+    )}
     depot
     zeilen={DEPOT_ZEILEN}
     anbieter={depotAnzeige}
@@ -146,12 +147,12 @@ const VergleichDepot = () => (
     kriterien={KRITERIEN}
     faq={FAQ}
     weiterlesen={[
-      { to: "/blog/halal-etf", name: "Beste Halal ETFs 2026", text: "Acht Halal ETFs mit Kosten und Rendite." },
+      /* SEO107 (05-system.md Regel 26): die wichtigsten Beiträge des Bündels „Depot“ zuerst, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite). */
+      ...registerKarten("/blog/halal-investieren", "/blog/halal-etf", "/blog/trade-republic-halal"),
       { to: "/blog/sind-aktien-haram", name: "Sind Aktien haram?", text: "Wann eine Aktie halal ist und wer das prüft." },
       { to: "/blog/sukuk", name: "Sukuk", text: "Was hinter islamischen Anleihen steckt." },
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
-      // SEO106 (Linkplan): Zubringer für den Guide und den Zakat-Beitrag, Sätze aus dem Beitragsregister (wissenBeitraege).
-      { to: "/blog/halal-investieren", name: "Halal investieren: so fängst du an", text: "Sieh in vier Schritten, wie du als Muslim ohne Zinsen anfängst." },
+      // SEO106 (Linkplan): Zubringer für den Zakat-Beitrag, Satz aus dem Beitragsregister (wissenBeitraege).
       { to: "/blog/zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien", text: "Rechne aus, was dein Depot an Zakat kostet." },
     ]}
     ratgeber={<DepotRatgeber auszeichnungen={AUSZEICHNUNGEN} kriterien={KRITERIEN} faq={FAQ} />}

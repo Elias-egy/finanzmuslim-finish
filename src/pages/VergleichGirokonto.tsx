@@ -1,4 +1,4 @@
-import { VergleichsSeite } from "@/components/vergleich/VergleichsSeite";
+import { VergleichsSeite, registerKarten } from "@/components/vergleich/VergleichsSeite";
 import { GIRO_ZEILEN, GIRO_FINANZ_MAX } from "@/data/girokontoVergleich";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { BESONDERS_JE_PRODUKT } from "@/data/girokontoBesondersDaten";
@@ -8,7 +8,7 @@ import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { Link } from "react-router-dom";
 import { ISLAMIC_KONTO_FILTER } from "@/data/islamicKonto";
 import { sortiertSatz } from "@/data/reihenfolgeText";
-import { kurzGirokonto } from "@/data/antwortZuerst";
+import { vornGirokonto } from "@/data/antwortZuerst";
 
 const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Girokonto" };
 
@@ -101,27 +101,28 @@ const VergleichGirokonto = () => (
     auszeichnungen={AUSZEICHNUNGEN}
     seoText={SEO_TEXT}
     einheit="Konten"
-    antwort={kurzGirokonto}
-    einleitung={
+    vorn={vornGirokonto}
+    einleitung={(vorn) => (
       <p>
         Über dein Girokonto kommt das Gehalt und geht die Miete. Ich habe {girokontoAnzeige.length} Konten nach{" "}
         {GIRO_ZEILEN.length - 1} Kriterien verglichen, vor allem nach dem, was in normalen Vergleichen fehlt: ob dein Geld ab
         Start ohne Zinsen liegt, ob dir kein Dispo eingeräumt wird und ob die Karte ohne Kreditrahmen kommt.
+        {vorn ? ` ${vorn}` : ""}
       </p>
-    }
+    )}
     zeilen={GIRO_ZEILEN}
     anbieter={girokontoAnzeige}
     sortiertNach={<ReihenfolgeSatz />}
     weiterlesen={[
-      { to: "/blog/girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen", text: "Dein Konto in zehn Minuten umstellen." },
+      /* SEO107 (05-system.md Regel 26): die wichtigsten Beiträge des Bündels „Konto“ zuerst, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite).
+         Die KT-Bank-Seite heißt künftig /blog/kt-bank-erfahrungen; die Hauptsitzung zieht die Adresse hier und im Register um. */
+      ...registerKarten("/blog/girokonto-ohne-zinsen", "/blog/islamische-bank-deutschland", "/blog/kt-bank-halal"),
       { to: "/blog/kreditkarte-halal", name: "Kreditkarte oder Debitkarte", text: "Was gilt islamisch, und was reicht im Alltag." },
       { to: "/blog/dispo-und-schulden", name: "Dispo und Schulden", text: "Zwei Wege aus dem Minus." },
       { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "Warum Geld gegen mehr Geld verboten ist." },
       // SEO106 (Linkplan): Zubringer für schwache Beiträge, Sätze aus dem Beitragsregister (wissenBeitraege).
       { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "Prüf an der Kasse, wann Raten zur Zinsfalle werden." },
       { to: "/blog/halal-kredit", name: "Halal Kredit", text: "Sieh, was statt Kredit erlaubt ist, und rechne, was Sparen bringt." },
-      { to: "/blog/islamische-bank-deutschland", name: "Gibt es eine islamische Bank in Deutschland?", text: "Sieh, welche Bank sich islamisch nennt und was ihr Konto kostet." },
-      { to: "/blog/kt-bank-halal", name: "KT Bank halal?", text: "Sieh, was die KT Bank selbst über Zinsen und Dispo sagt und was ihr Girokonto kostet." },
     ]}
     giro={{ besonders: BESONDERS }}
     kategorie="girokonto"

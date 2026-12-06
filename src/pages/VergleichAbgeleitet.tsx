@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
-import { VergleichsSeite } from "@/components/vergleich/VergleichsSeite";
+import { VergleichsSeite, registerKarten } from "@/components/vergleich/VergleichsSeite";
 import { DEPOT_ZEILEN, DEPOT_FINANZ_MAX } from "@/data/brokerVergleich";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
 import { juengsterStand } from "@/lib/juengsterStand";
 import { etfSparplanDepots } from "@/data/abgeleiteteVergleiche";
 import type { VergleichsZeile } from "@/components/vergleich/vergleichTypen";
 import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
-import { kurzEtfSparplan } from "@/data/antwortZuerst";
+import { vornEtfSparplan } from "@/data/antwortZuerst";
 import { sparplanKiFragen } from "@/data/kiFragen";
 import { RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { anlageVon, etfListe, sparplanAnzahl } from "@/data/halalEtfListe";
@@ -311,14 +311,15 @@ export const VergleichEtfSparplan = () => (
     auszeichnungen={{ nummerEins: "Bestes Sparplan-Depot" }}
     seoText={`ETF Sparplan Vergleich 2026: ${etfSparplanDepots.length} Depots mit kostenlosem ETF-Sparplan, in denen du Halal-ETFs ohne Zinsen kaufen kannst, schon ab 1 € Sparrate jeden Monat.`}
     einheit="Depots"
-    antwort={kurzEtfSparplan}
-    einleitung={
+    vorn={vornEtfSparplan}
+    einleitung={(vorn) => (
       <p>
         Jeden Monat ein fester Betrag, automatisch angelegt: So bauen die meisten ihr Vermögen auf. Ich habe{" "}
         {etfSparplanDepots.length} Depots verglichen, in denen der ETF-Sparplan nichts kostet, du Halal-ETFs kaufen kannst
         und dein Geld ohne Zinsen liegt.
+        {vorn ? ` ${vorn}` : ""}
       </p>
-    }
+    )}
     depot
     zeilen={mitVorn(DEPOT_ZEILEN, ["halalEtfsFonds", "etfSparplanKosten", "sparrate"])}
     anbieter={etfSparplanDepots}
@@ -375,7 +376,8 @@ export const VergleichEtfSparplan = () => (
     weiterlesen={[
       // SEO106 (Linkplan): Zielwort im Linktext, dazu der Renditerechner (Satz wie in /dokumente).
       { to: "/vergleich/depot", name: "Halal Depot Vergleich", text: "Alle Depots im Vergleich." },
-      { to: "/blog/halal-etf", name: "Beste Halal ETFs 2026", text: "Acht Halal ETFs mit Kosten und Rendite." },
+      /* SEO107 (05-system.md Regel 26): die wichtigsten Beiträge des Bündels „Depot“, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite). */
+      ...registerKarten("/blog/halal-etf", "/blog/halal-investieren"),
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
       { to: "/renditerechner", name: "Renditerechner", text: "So wächst dein Vermögen mit Aktien, Sukuk, Gold und Silber." },
     ]}

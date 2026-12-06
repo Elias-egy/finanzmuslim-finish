@@ -5,6 +5,7 @@ import eliasAutor from "@/assets/elias-autor.webp";
 import Seo, { vergleichJsonLd } from "@/components/Seo";
 import { AUTOR_KASTEN, AutorName, datumLang } from "@/components/vergleich/AutorZeile";
 import { UPDATE_TAG } from "@/data/vergleichUpdate";
+import { beitragPfad, wissenBeitraege } from "@/data/wissenBeitraege";
 import {
   Accordion,
   AccordionContent,
@@ -62,6 +63,18 @@ export const anbieterAdresse = (link?: string): string | undefined => {
   return ziel?.startsWith("/") ? `https://finanzmuslim.com${ziel}` : undefined;
 };
 
+/**
+ * Karten für „Mehr dazu im Blog“ mit dem Titel der Zielseite als Linktext (SEO107, 05-system.md Regel 26 und 27; Regelbuch seo-und-blog: „Titel und Link nie
+ * mit abweichendem Namen“). Name und Satz kommen aus dem Beitragsregister (`wissenBeitraege`), nicht aus einer Abschrift: Zieht die Hauptsitzung einen Titel
+ * im Register nach, zieht die Karte mit. Eine Adresse ohne Registereintrag fällt auf, weil der Test `vergleichBlogLinks.test.tsx` sie zählt.
+ * Die Links stehen hier und nicht im Kopf: Elias 02.12.2026 (VG22-04) „keine blauen Links darin, kein Hinweis auf Blogbeiträge“ im Absatz unter dem Untertitel.
+ */
+export const registerKarten = (...pfade: string[]): Array<{ to: string; name: string; text: string }> =>
+  pfade.flatMap((to) => {
+    const b = wissenBeitraege.find((x) => beitragPfad(x) === to);
+    return b ? [{ to, name: b.name, text: b.desc }] : [];
+  });
+
 const MIT_ASSISTENT = ["/vergleich/krypto"];
 
 /**
@@ -116,13 +129,18 @@ export type VergleichsSeiteProps = {
   /** Optional: Überschrift (H1) für das Schema, wenn sie vom Seitentitel abweicht (headline im WebPage-Knoten). */
   schemaHeadline?: string;
   seoText: string;
-  einleitung: ReactNode;
   /**
-   * B4b „Antwort zuerst“ (Plan v3 Abschnitt 9, K1 bis K11): ein bis zwei Sätze direkt unter der H1, vor der Autorzeile. Bekommt den ersten Platz der
-   * Liste (Nummer 1 des Kastens, sonst Platz 1 der Rangfolge, ohne Filter) und baut den Satz aus seinen Werten, damit er nie von der Liste abweicht.
-   * Nur in der deutschen Fassung. Kein Link darin: Der Knopf zum Anbieter bleibt das Einzige zum Antippen im ersten Bildschirm.
+   * Die Einleitung (Methode: „Ich habe … nach … Kriterien verglichen“). Als Funktion bekommt sie den letzten Satz „Vorn liegt …“ (`vorn`) und setzt
+   * ihn ans Ende ihres Absatzes; ohne Satz (kein erster Platz) bekommt sie `null`. Länderseiten (`/at/`, `/ch/`) bauen die Funktion nie auf.
    */
-  antwort?: (erster: RohAnbieter) => string;
+  einleitung: ReactNode | ((vornSatz: string | null) => ReactNode);
+  /**
+   * SEO107 (06.12.2026, Elias: „Warum klatschst du den da oben rein, obwohl man direkt unten sieht?“): Die Antwort für die KI und für Leser steht nicht
+   * mehr als eigene Zeile unter der H1, sondern als letzter Satz der Einleitung („Vorn liegt …“, erst Methode, dann Ergebnis wie bei Finanzfluss).
+   * Bekommt den ersten Platz der Liste (Nummer 1 des Kastens, sonst Platz 1 der Rangfolge, ohne Filter) und baut den Satz aus seinen Werten, damit er nie
+   * von der Liste abweicht. Nur in der deutschen Fassung: Österreich und Schweiz haben eine eigene Liste und nie die deutsche Nummer 1. Kein Link darin.
+   */
+  vorn?: (erster: RohAnbieter) => string;
   einheit: string;
   zeilen: VergleichsZeile[];
   anbieter: RohAnbieter[];
@@ -245,7 +263,7 @@ export const VergleichsSeite = ({
   schluss,
   ansichtAlle: ansichtAlleDe,
   einleitung: einleitungDe,
-  antwort,
+  vorn,
 }: VergleichsSeiteProps) => {
   const sortiertUnten = Boolean(giro && sortiertNachDe);
   const stil = Boolean(giro || depotRoh);
@@ -301,18 +319,6 @@ export const VergleichsSeite = ({
   const zusatz = land === "de" ? zusatzDe : undefined;
   const kriterien = (!beispiel && eigeneListe?.kriterien) || kriterienDe;
   const faq = land === "de" ? faqDe : beispiel ? [] : beschreibungLandFragen(land, pfad);
-  const einleitung =
-    land === "de" ? (
-      einleitungDe
-    ) : eigeneListe?.einleitung && !beispiel ? (
-      <>
-        {eigeneListe.einleitung.map((satz) => (
-          <p key={satz}>{satz.replace("{anzahl}", String(anbieter.length))}</p>
-        ))}
-      </>
-    ) : (
-      <p>{LAND_SPRACHE[land].einleitung}</p>
-    );
   const landSeite = land !== "de" ? LAND_SPRACHE[land] : null;
   /* Feste Rangfolge eines Landes: der Satz über der Liste sagt, wonach sie geordnet ist, nicht der deutsche Notensatz. */
   const sortiertNach =
@@ -429,9 +435,22 @@ export const VergleichsSeite = ({
     return { ...a, werte };
   };
   const siegerAnzeige = sieger ? zeige(sieger) : null;
+  /* SEO107: Der Satz „Vorn liegt …“ nur für Deutschland (`land === "de"`); die Länder bauen ihn nie, sonst stünde dort die deutsche Nummer 1. */
   /* B4b: der erste Platz der ungefilterten Liste, wie er oben in der Liste steht (Nummer 1 zuerst, sonst Platz 1). */
   const ersterPlatz = sieger ?? (platz ? (anbieter.find((a) => platz.get(a.id) === 1) ?? null) : null);
-  const antwortSatz = land === "de" && !beispiel && antwort && ersterPlatz ? antwort(ersterPlatz) : null;
+  const vornSatz = land === "de" && !beispiel && vorn && ersterPlatz ? vorn(ersterPlatz) : null;
+  const einleitung =
+    land === "de" ? (
+      typeof einleitungDe === "function" ? einleitungDe(vornSatz) : einleitungDe
+    ) : eigeneListe?.einleitung && !beispiel ? (
+      <>
+        {eigeneListe.einleitung.map((satz) => (
+          <p key={satz}>{satz.replace("{anzahl}", String(anbieter.length))}</p>
+        ))}
+      </>
+    ) : (
+      <p>{LAND_SPRACHE[land].einleitung}</p>
+    );
   /* Ein Platz je Haus: Häuser in der Reihenfolge ihres besten Tarifs, die Plätze zählen die Häuser. */
   const gruppen = einPlatzJeHaus ? nachHaus(sortiert) : null;
   const hauptListe = gruppen ? gruppen.map((g) => g.haupt) : sortiert;
@@ -547,13 +566,6 @@ export const VergleichsSeite = ({
             <h2 className="mt-3 text-[20px] font-normal leading-snug text-foreground md:text-[26px]">
               {(!beispiel && eigeneListe?.untertitel) || untertitel}
             </h2>
-            {/* B4b „Antwort zuerst“: der erste Absatz nach der H1 beantwortet die Frage der Seite mit Name und Zahl (Plan v3 A-Kauf). Gleiche Schrift wie
-                die Einleitung, kein Link, keine graue Kleinzeile. */}
-            {antwortSatz && (
-              <p data-antwort className="mt-4 text-[17px] leading-[26px] text-foreground lg:text-[18px] lg:leading-[28px]">
-                {antwortSatz}
-              </p>
-            )}
             {/* SEO94 (Elias 01.12.2026, VG19-01, ersetzt für den Autor die Lesart SEO93-04): „Da muss doch mein Bild stehen. Aber ich mochte
                 einfach nur diesen LinkedIn-Link nicht … aktualisiert am 1. Dezember.“ Bild, Name mit Link auf LinkedIn, ohne das Wort, nur
                 „Aktualisiert am“, kein „Veröffentlicht“. Wie live (10.11.2026) und wie Finanzfluss (Autorkasten mit Datum). */}

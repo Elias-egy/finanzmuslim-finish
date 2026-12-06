@@ -10,17 +10,28 @@ import IslamischeBankDeutschland from "./blog/IslamischeBankDeutschland";
 import KtBankHalal from "./blog/KtBankHalal";
 import TradeRepublicHalal from "./blog/TradeRepublicHalal";
 import { ANTWORT_JE_VERGLEICH, ERSTE_SECHS_JE_VERGLEICH, ERSTER_JE_VERGLEICH, KURZ_JE_VERGLEICH } from "@/data/kiFragen";
-import { ANTWORT_MAX_ZEICHEN, ANTWORT_MAX_ZEICHEN_FLATEX } from "@/data/antwortZuerst";
+import {
+  ANTWORT_MAX_ZEICHEN,
+  ANTWORT_MAX_ZEICHEN_FLATEX,
+  VORN_MAX_ZEICHEN,
+  VORN_MAX_ZEICHEN_FLATEX,
+  vornDepot,
+  vornEdelmetalle,
+  vornEtfSparplan,
+  vornGeschaeftskonto,
+  vornGirokonto,
+} from "@/data/antwortZuerst";
 import { kostenKurz } from "@/data/kostenKurz";
 import { istFlatexDepot } from "@/data/flatexHinweise";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
 /**
  * B4b (SEO106, Plan v3 Abschnitt 9 „Abnahme für jede Kaufseite“, Auftrag C): Abnahme, die bleibt.
- * 1. Der erste Absatz nach der H1 beantwortet die Frage der Seite: auf jedem Vergleich mit dem Namen des ersten Platzes (derselbe wie oben in der
- *    Liste) und den Kosten in Euro aus seinem Datenfeld, auf den Frage-Seiten mit dem Kernbegriff der Frage. Höchstens 105 Zeichen (B6, B7: am Handy mit 390 px
- *    höchstens drei Zeilen; flatex beim Sparplan mit Pflichtsatz eigene Grenze), für jeden der ersten sechs jeder Rangfolge, ein Satz oder zwei kurze, kein Link darin (der Knopf zum Anbieter bleibt
- *    das Einzige zum Antippen im ersten Bildschirm).
+ * 1. Der erste Absatz nach der H1 beantwortet die Frage der Seite: auf jedem Vergleich ist es die Einleitung (erst die Methode „Ich habe … verglichen“, dann als
+ *    letzter Satz „Vorn liegt …“) mit dem Namen des ersten Platzes (derselbe wie oben in der Liste) und den Kosten in Euro aus seinem Datenfeld, auf den
+ *    Frage-Seiten mit dem Kernbegriff der Frage. SEO107 (Elias 06.12.: „Warum klatschst du den da oben rein, obwohl man direkt unten sieht?“): Die eigene
+ *    Zeile „Platz 1: …“ gibt es nicht mehr. Der Satz „Vorn liegt …“ hat höchstens 200 Zeichen (flatex beim Sparplan mit Pflichtsatz 280), für jeden der ersten sechs
+ *    jeder Rangfolge, kein Link darin. Österreich und Schweiz zeigen ihn nie (eigene Liste, keine deutsche Nummer 1).
  * 2. Die Fragen, wie Leute sie einer KI stellen (Vault data/seo/quellen/semrush-2026-12/stufe2/ki-fragen-kaufnah.tsv, Nummer dahinter), stehen
  *    wörtlich als Zwischentitel; der erste Satz darunter hat höchstens 300 Zeichen.
  * Kommt eine Kauf- oder Frage-Seite dazu, gehört sie in eine der Listen unten.
@@ -122,8 +133,18 @@ const zeige = (Seite: () => JSX.Element, pfad: string) =>
     </MemoryRouter>,
   );
 
-/** Die Autorzeile (Name, Datum, Lesezeit) ist kein Absatz der Antwort; erlaubt ist die Antwort vor ihr oder gleich danach (Auftrag B4b). */
-const istAutorzeile = (p: Element) => /^Elias El-Gendy\b/.test(text(p)) || /^(Aktualisiert|Veröffentlicht|\d+ Min)/.test(text(p));
+/** Der Satz „Vorn liegt …“ je Vergleich als Funktion des ersten Platzes (SEO107). */
+const VORN_JE_VERGLEICH: Record<keyof typeof KURZ_JE_VERGLEICH, (a: RohAnbieter) => string> = {
+  "/vergleich/depot": vornDepot,
+  "/vergleich/girokonto": vornGirokonto,
+  "/vergleich/geschaeftskonto": vornGeschaeftskonto,
+  "/vergleich/edelmetalle": vornEdelmetalle,
+  "/vergleich/etf-sparplan": vornEtfSparplan,
+};
+const vornGrenze = (pfad: string, a: RohAnbieter) => (istFlatexDepot(a.id) && pfad === "/vergleich/etf-sparplan" ? VORN_MAX_ZEICHEN_FLATEX : VORN_MAX_ZEICHEN);
+
+/** Die Autorzeile (Name, Datum, Lesezeit) ist kein Absatz der Antwort; erlaubt ist die Antwort vor ihr oder gleich danach (Auftrag B4b). Name und Datum stehen ohne Leerzeichen im Text („Elias El-GendyAktualisiert am“), darum ohne Wortgrenze. */
+const istAutorzeile = (p: Element) => /^Elias El-Gendy/.test(text(p)) || /^(Aktualisiert|Veröffentlicht|\d+ Min)/.test(text(p));
 
 /** Der erste Absatz nach der H1 in Lesereihenfolge, ohne die Autorzeile und ohne Inhaltsverzeichnis oder Seitenleiste. */
 const ersterAbsatz = (c: HTMLElement): HTMLParagraphElement | null => {
@@ -154,34 +175,65 @@ describe("B4b Antwort zuerst und KI-Fragen als Zwischentitel", () => {
 
   for (const { name, Seite, pfad, kern, fragen } of VERGLEICHE) {
     describe(name, () => {
-      it("erster Absatz nach der H1 nennt den ersten Platz der Liste und eine Zahl, kurz und ohne Link", () => {
+      it("erster Absatz nach der H1 ist die Einleitung: erst die Methode, als letzter Satz „Vorn liegt …“ mit Name und Zahl, ohne Link", () => {
         const { container } = zeige(Seite, pfad);
         const p = ersterAbsatz(container);
         const erster = ERSTER_JE_VERGLEICH[pfad as keyof typeof ERSTER_JE_VERGLEICH]();
         expect(erster).not.toBeNull();
-        expect(p?.hasAttribute("data-antwort")).toBe(true);
-        expect(text(p)).toBe(glatt(ANTWORT_JE_VERGLEICH[pfad as keyof typeof ANTWORT_JE_VERGLEICH]() ?? ""));
+        // SEO107: keine eigene Zeile „Platz 1: …“ mehr, nirgends auf der Seite.
+        expect(container.querySelector("[data-antwort]")).toBeNull();
+        expect(text(container)).not.toMatch(/Platz 1: /);
+        expect(p).not.toBeNull();
+        const vorn = VORN_JE_VERGLEICH[pfad as keyof typeof VORN_JE_VERGLEICH](erster!);
+        // Aus den Daten gebaut, nie abgetippt: derselbe Satz wie die Funktion, am Ende des Absatzes.
+        expect(text(p).endsWith(glatt(vorn)), `${pfad}: Absatz endet mit dem Satz`).toBe(true);
+        // Erst Methode („Ich habe … verglichen“), dann das Ergebnis.
+        expect(text(p).indexOf("Ich habe")).toBeGreaterThanOrEqual(0);
+        expect(text(p).indexOf("Ich habe")).toBeLessThan(text(p).indexOf(glatt(vorn)));
         expect(text(p)).toContain(erster!.name);
-        // B7 (Prüfung 10 H14): „Platz 1“ trägt selbst eine Ziffer; geprüft wird darum die Kostenzahl aus dem Datenfeld des ersten Platzes.
+        expect(vorn).toMatch(/^Vorn liegt /);
+        // B7 (Prüfung 10 H14): „Vorn liegt“ trägt keine Ziffer; geprüft wird darum die Kostenzahl aus dem Datenfeld des ersten Platzes.
         const kosten = euroAusFeld(KOSTEN_FELD[pfad](erster!));
         expect(kosten, `${pfad}: Kosten im Datenfeld`).not.toBeNull();
-        expect(text(p).replace(/^Platz 1: /, "")).toContain(kosten!);
-        // B6, B7: Längengrenze der Antwort unter der H1 (390 px Breite, 17 px Schrift, höchstens drei Zeilen).
-        expect(text(p).length).toBeLessThanOrEqual(istFlatexDepot(erster!.id) && pfad === "/vergleich/etf-sparplan" ? ANTWORT_MAX_ZEICHEN_FLATEX : ANTWORT_MAX_ZEICHEN);
+        expect(glatt(vorn)).toContain(glatt(kosten!));
+        expect(vorn.length).toBeLessThanOrEqual(vornGrenze(pfad, erster!));
         // B7 (Prüfung 10 M1): Dispo nur so, wie das Feld es führt („kein Dispo ab Start“), nie „ohne Dispo“ oder „ohne Zinsen und Dispo“.
-        expect(text(p)).not.toMatch(/ohne Dispo|und Dispo/);
-        if (/Dispo/.test(text(p))) expect(text(p)).toContain("kein Dispo ab Start");
+        expect(vorn).not.toMatch(/ohne Dispo|und Dispo/);
+        if (/Dispo/.test(vorn)) expect(vorn).toContain("kein Dispo ab Start");
         // B7 (Prüfung 10 S1): die Spalte zählt ETFs und Fonds.
-        if (/Halal-ETFs/.test(text(p))) expect(text(p)).toContain("Halal-ETFs und Fonds");
-        expect(text(p)).toMatch(/^Platz 1: /);
+        if (/Halal-ETFs/.test(vorn)) expect(vorn).toContain("Halal-ETFs und Fonds");
         expect(p?.querySelector("a, button")).toBeNull();
-        // Zins-Aussage nur mit „laut Anbieter“, nie „der beste“.
-        if (/Zins/.test(text(p))) expect(text(p)).toContain("laut Anbieter");
+        // Zins-Aussage nur mit „laut Anbieter“, nie „der beste“ (im ganzen Absatz).
+        if (/Zins/.test(vorn)) expect(vorn).toContain("laut Anbieter");
         expect(text(p)).not.toMatch(/\bbeste[nrs]?\b/i);
         for (const k of kern ?? []) expect(text(p)).toContain(k);
       });
 
-      it("die Antwort passt für jeden der ersten sechs der Rangfolge unter die Grenze (Prüfung 10 S2)", () => {
+      it("Österreich und Schweiz zeigen den Satz „Vorn liegt …“ nie (keine deutsche Nummer 1 auf der Länderseite)", () => {
+        for (const land of ["/at", "/ch"]) {
+          const { container, unmount } = zeige(Seite, `${land}${pfad}`);
+          expect(text(container), `${land}${pfad}`).not.toContain("Vorn liegt");
+          expect(container.querySelector("[data-antwort]")).toBeNull();
+          unmount();
+        }
+      });
+
+      it("der Satz „Vorn liegt …“ passt für jeden der ersten sechs der Rangfolge unter die Grenze und trägt die Regeln (Prüfung 10 S2)", () => {
+        const sechs = ERSTE_SECHS_JE_VERGLEICH[pfad as keyof typeof ERSTE_SECHS_JE_VERGLEICH]();
+        expect(sechs.length).toBeGreaterThanOrEqual(6);
+        for (const a of sechs) {
+          const t = VORN_JE_VERGLEICH[pfad as keyof typeof VORN_JE_VERGLEICH](a);
+          expect(t.length, t).toBeLessThanOrEqual(vornGrenze(pfad, a));
+          expect(t, t).toMatch(/^Vorn liegt .+[.]$/);
+          expect(t, t).toContain(a.name);
+          if (/Zins|Dispo/.test(t)) expect(t, t).toContain("laut Anbieter");
+          expect(t, t).not.toMatch(/ohne Dispo|und Dispo|\bbeste[nrs]?\b/i);
+          // Nach dem Doppelpunkt beginnt ein ganzer Satz groß („Dort kaufst du …“, „Der ETF-Sparplan …“), ein Satzteil mit „laut Anbieter“ oder einer Zahl.
+          expect(t, t).toMatch(/^Vorn liegt [^:]*: (?:[A-ZÄÖÜ]|\d|laut Anbieter)/);
+        }
+      });
+
+      it("die kurze Fassung „Platz 1: …“ (nur noch für die KI-Frage im Ratgeber, kiFragen.ts) passt für jeden der ersten sechs unter die Grenze (Prüfung 10 S2)", () => {
         const sechs = ERSTE_SECHS_JE_VERGLEICH[pfad as keyof typeof ERSTE_SECHS_JE_VERGLEICH]();
         expect(sechs.length).toBeGreaterThanOrEqual(6);
         for (const a of sechs) {

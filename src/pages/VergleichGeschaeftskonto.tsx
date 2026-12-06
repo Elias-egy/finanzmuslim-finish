@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { VergleichsSeite } from "@/components/vergleich/VergleichsSeite";
+import { VergleichsSeite, registerKarten } from "@/components/vergleich/VergleichsSeite";
 import { GESCHAEFT_ZEILEN, GESCHAEFT_FILTER } from "@/data/geschaeftskontoVergleich";
 import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
 import { GESCHAEFT_FINANZ_MAX } from "@/data/finanzMax";
@@ -7,11 +7,11 @@ import { ISLAMIC_KONTO_FILTER } from "@/data/islamicKonto";
 import { sortiertSatzGeschaeft } from "@/data/reihenfolgeText";
 import { GESCHAEFT_FAQ } from "@/data/geschaeftskontoFaq";
 import { GeschaeftsRatgeber } from "@/components/vergleich/GeschaeftsRatgeber";
-import { geschaeftsFragen } from "@/data/geschaeftsRatgeber";
+import { fuerWen, geschaeftsFragen, geschaeftsName, geschaeftsTop } from "@/data/geschaeftsRatgeber";
 import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { anzahlOhneZinsen } from "@/data/vergleichHelfer";
-import { kurzGeschaeftskonto } from "@/data/antwortZuerst";
+import { vornGeschaeftskonto } from "@/data/antwortZuerst";
 
 /**
  * Geschäftskonto-Vergleich (VG2, 23.11.2026, Elias: „Geschäftskonto könnte aber noch ganz oben sein.“). Aufbau wie
@@ -93,8 +93,37 @@ const KRITERIEN = [
 
 const AUSZEICHNUNGEN = { nummerEins: "Bestes Geschäftskonto" };
 
-/** Fragen des Vergleichs: die vier aus dem Beitrag „Geschäftskonto für Muslime“ zuerst, dann die des Vergleichs (ohne Doppel). */
-const FAQ = [...geschaeftsFragen(), ...GESCHAEFT_FAQ];
+/**
+ * SEO107 (06.12.2026, Bauliste L05): „kontist alternative“ (140) und „qonto alternative“ (110) als eine Frage, Antwort nur aus den Daten des Vergleichs:
+ * Zahl der Tarife je Haus, ab wie viel Euro, und wer vorn liegt. Zinsen nur „laut Anbieter“ und nur, wenn die Daten „gut“ führen; kein Halal-Urteil.
+ * Die zwei vordersten Häuser nehmen weder Kontist noch Qonto selbst.
+ */
+const alternativenFrage = () => {
+  const tarife = (haus: string) => geschaeftskontoAnzeige.filter((a) => a.haus === haus);
+  const ab0 = (haus: string) => tarife(haus).some((a) => a.werte.kontofuehrung === "0 €");
+  const vorn = geschaeftsTop.filter((a) => a.haus !== "kontist" && a.haus !== "qonto").slice(0, 2);
+  if (tarife("kontist").length === 0 || tarife("qonto").length === 0 || vorn.length < 2) return null;
+  const [eins, zwei] = vorn;
+  const zinsfrei = vorn.every((a) => a.werte.zinsfreiAbStart === "gut");
+  const gratis = vorn.every((a) => a.werte.kontofuehrung === "0 €");
+  return {
+    frage: "Welche Alternativen gibt es zu Kontist und Qonto?",
+    antwort: `${tarife("kontist").length} Tarife von Kontist und ${tarife("qonto").length} von Qonto stehen in unserem Vergleich${ab0("kontist") && ab0("qonto") ? ", jeweils der kleinste für 0 € im Monat" : ""}. Vorn liegen ${geschaeftsName(eins)} und ${geschaeftsName(zwei)}${gratis ? ", beide mit 0 € Kontoführung" : ""}${zinsfrei ? ", laut Anbieter ohne Zinsen aufs Guthaben" : ""}. ${geschaeftsName(eins)} ist für ${fuerWen(eins)}, ${geschaeftsName(zwei)} für ${fuerWen(zwei)}.`,
+  };
+};
+
+/**
+ * Fragen des Vergleichs: die aus dem Beitrag „Geschäftskonto für Muslime“ zuerst, dann die des Vergleichs (ohne Doppel). Höchstens 10 Fragen je Seite
+ * (Test vergleichDepotKopf): Die Kontist-und-Qonto-Frage steht an der Stelle von „Ist ein Geschäftskonto ein Girokonto?“, die Daten behalten sie
+ * (`geschaeftsFragen`, Test geschaeftskonto.test.ts), nur die Seite zeigt sie nicht mehr. Grund: „kontist alternative“ und „qonto alternative“ sind gemessen
+ * (140 und 110 Suchen, Bauliste L05), die Girokonto-Frage nicht.
+ */
+const KONTIST_QONTO = alternativenFrage();
+const FAQ = [
+  ...geschaeftsFragen().filter((f) => !KONTIST_QONTO || f.frage !== "Ist ein Geschäftskonto ein Girokonto?"),
+  ...(KONTIST_QONTO ? [KONTIST_QONTO] : []),
+  ...GESCHAEFT_FAQ,
+];
 
 const VergleichGeschaeftskonto = () => (
   <VergleichsSeite
@@ -105,15 +134,16 @@ const VergleichGeschaeftskonto = () => (
     seoTitel={SEO_TITEL}
     seoText={SEO_TEXT}
     einheit="Konten"
-    antwort={kurzGeschaeftskonto}
+    vorn={vornGeschaeftskonto}
     auszeichnungen={AUSZEICHNUNGEN}
-    einleitung={
+    einleitung={(vorn) => (
       <p>
         Ich habe {ANZAHL} Geschäftskonten von {ANBIETER} Anbietern für Selbstständige und Gründer verglichen. Dabei habe ich
         darauf geachtet, dass dein Geld ohne Guthabenzins liegt, dir kein Dispo eingeräumt wird und die Karte ohne Kredit
         kommt.
+        {vorn ? ` ${vorn}` : ""}
       </p>
-    }
+    )}
     zeilen={GESCHAEFT_ZEILEN}
     anbieter={geschaeftskontoAnzeige}
     kategorie="geschaeftskonto"
@@ -136,6 +166,9 @@ const VergleichGeschaeftskonto = () => (
     faq={FAQ}
     ratgeber={<GeschaeftsRatgeber auszeichnung={AUSZEICHNUNGEN.nummerEins} kriterien={KRITERIEN} faq={FAQ} />}
     weiterlesen={[
+      /* SEO107 (05-system.md Regel 26): die Beiträge des Bündels „Konto“, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite).
+         Die KT-Bank-Seite heißt künftig /blog/kt-bank-erfahrungen; die Hauptsitzung zieht die Adresse hier und im Register um. */
+      ...registerKarten("/blog/islamische-bank-deutschland", "/blog/kt-bank-halal"),
       { to: "/vergleiche/methodik", name: "So bewerten wir", text: "Wie aus den Merkmalen eine Note wird." },
     ]}
     schluss="Diese Seite ist keine Anlageberatung und keine Empfehlung für eine bestimmte Bank. Über die Zulässigkeit eines Vertrags entscheidest du selbst, im Zweifel mit einem Gelehrten."

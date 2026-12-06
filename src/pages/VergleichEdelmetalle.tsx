@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { VergleichsSeite } from "@/components/vergleich/VergleichsSeite";
+import { VergleichsSeite, registerKarten } from "@/components/vergleich/VergleichsSeite";
 import { Tabelle } from "@/components/beitrag";
 import {
   EDELMETALL_ZEILEN,
@@ -21,7 +21,7 @@ import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
 import { RH3, RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { SPITZE_SATZ_EDELMETALL } from "@/data/reihenfolgeText";
-import { kurzEdelmetalle } from "@/data/antwortZuerst";
+import { vornEdelmetalle } from "@/data/antwortZuerst";
 import { goldKiFragen } from "@/data/kiFragen";
 
 /**
@@ -459,14 +459,15 @@ const VergleichEdelmetalle = () => (
     seoTitel={SEO_TITEL}
     seoText={`Edelmetalle kaufen 2026: ${edelmetallAnzeige.length} Depots im Vergleich, ohne Zinsen nutzbar, mit geprüften Gold- und Silber-ETCs, dem Gold-ETC der Royal Mint und den Kosten pro Kauf.`}
     einheit="Depots"
-    antwort={kurzEdelmetalle}
-    einleitung={
+    vorn={vornEdelmetalle}
+    einleitung={(vorn) => (
       <p>
         Gold und Silber kaufst du im Depot als Wertpapier, hinter jedem Anteil liegen Barren im Tresor. Ich habe{" "}
         {edelmetallAnzeige.length} Depots verglichen, vor allem danach, ob dein Geld dort ohne Zinsen liegt und welche Gold-
         und Silberpapiere mit Shariah-Zertifikat du kaufen kannst.
+        {vorn ? ` ${vorn}` : ""}
       </p>
-    }
+    )}
     zeilen={EDELMETALL_ZEILEN}
     anbieter={edelmetallAnzeige}
     ansichtAlle={edelmetallVergleich}
@@ -503,8 +504,9 @@ const VergleichEdelmetalle = () => (
       />
     }
     weiterlesen={[
-      { to: "/blog/halal-gold-kaufen", name: "Halal Gold kaufen", text: "Fünf Wege von Barren bis Gold-ETC." },
-      { to: "/blog/nisab", name: "Nisab verstehen", text: "Welche der beiden Grenzen für dich gilt." },
+      /* SEO107 (05-system.md Regel 26): die Gold-Wissensbeiträge des Bündels zuerst, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite).
+         /blog/goldsparplan (N02) kommt dazu, sobald es die Seite gibt. */
+      ...registerKarten("/blog/halal-gold-kaufen", "/blog/nisab"),
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
       // SEO106 (Linkplan): Satz aus dem Beitragsregister (wissenBeitraege).
       { to: "/blog/zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien und ETFs", text: "Rechne aus, was dein Depot an Zakat kostet." },

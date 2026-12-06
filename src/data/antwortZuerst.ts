@@ -4,6 +4,10 @@
  * (`VergleichsSeite` gibt ihn hinein: die Nummer 1 des Kastens oder, ohne Kasten, Platz 1 der Rangfolge), die Zahlen sind seine Werte aus den
  * angezeigten Daten. So weicht die Antwort nie von der Liste ab.
  *
+ * SEO107 (06.12.2026): Die eigene Zeile „Platz 1: …“ unter der H1 gibt es nicht mehr (Elias: „Warum klatschst du den da oben rein, obwohl man direkt
+ * unten sieht?“). Die Seiten zeigen stattdessen `vorn*` (ganz unten) als letzten Satz der Einleitung. Die `kurz*`-Fassungen bleiben für die
+ * KI-Frage im Ratgeber (`kiFragen.ts`) und deren Tests.
+ *
  * Regeln (Regelbuch woerter-und-ton.md, startseite-und-navigation.md Nie; memory halal-plus-leistung-und-niedrige-kosten): eine Zins-Aussage nur,
  * wenn die Daten „gut“ führen (Beleg vom Anbieter in `quellen.zinsfreiAbStart`), immer mit „laut Anbieter“; daneben Leistung und Kosten; kein
  * Link, kein Kleingedrucktes, kein „der beste“, kein eigenes Halal-Urteil. Höchstens zwei Sätze.
@@ -182,4 +186,85 @@ export const kurzEtfSparplan = (a: RohAnbieter): string => {
     [HALAL_ETFS_FONDS, "Halal-Fonds"].map((was) => kurz(a.name, [kosten, kurzZahl(a, "halalEtfsFonds", was), ohneZinsen(a) && "Guthaben ohne Zinsen"], ohneZinsen(a))),
     istFlatexDepot(a.id) ? ANTWORT_MAX_ZEICHEN_FLATEX : ANTWORT_MAX_ZEICHEN,
   );
+};
+
+/* ---------- Letzter Satz der Einleitung: „Vorn liegt …“ (SEO107, 06.12.2026) ----------
+ * Elias 06.12.: „Warum hast du den Platz 1 aber da reingeklatscht? … Warum klatschst du den da oben rein, obwohl man direkt unten sieht? Ich glaube,
+ * das hat nicht mal Finanzfluss.“ Die eigene Zeile „Platz 1: …“ unter der H1 ist weg. Der Name des ersten Platzes und seine Zahlen stehen als letzter Satz
+ * in der Einleitung (Finanzfluss: erst die Methode, dann das Ergebnis; Vault data/seo/nacht-2026-12-06/07-vergleiche-platz1.md). Gleiche Quelle wie
+ * vorher: `VergleichsSeite` gibt den ersten Platz der Liste hinein, die Zahlen sind seine angezeigten Werte, nichts ist abgetippt.
+ *
+ * Regeln wie oben: eine Zins- oder Dispo-Aussage nur, wenn die Daten „gut“ führen, immer mit „laut Anbieter“; Dispo nur als „kein Dispo ab Start“;
+ * kein „beste“, kein Link, kein eigenes Halal-Urteil. Die Länderseiten (`/at/`, `/ch/`) rufen diese Sätze nie auf: `VergleichsSeite` baut sie nur für
+ * Deutschland, sonst stünde dort eine deutsche Nummer 1. */
+export const VORN_MAX_ZEICHEN = 200;
+/** flatex beim ETF-Sparplan trägt den Pflichtsatz der financeAds-Auflage und darf länger sein. */
+export const VORN_MAX_ZEICHEN_FLATEX = 280;
+
+/** „Vorn liegt Name: …“; ohne Teilaussage nur „Vorn liegt Name.“ */
+const vornSatz = (name: string, rest: string | null) => `Vorn liegt ${name}${rest ? `: ${rest}.` : "."}`;
+
+/** Nach dem Doppelpunkt beginnt ein ganzer Satz groß („Dort kaufst du …“), ein Satzteil klein („laut Anbieter …“). */
+const grossAnfang = (t: string | null) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : null);
+
+/** Der Tarifname nur, wenn er mehr sagt als „Geschäftskonto“. */
+const geschaeftsName = (a: RohAnbieter) => (a.produkt && !/gesch(ä|ae)ftskonto/i.test(a.produkt) ? `${a.name} ${a.produkt}` : a.name);
+
+/** „A“, „A und B“, „A, B und C“ (nur Aussagen, die es gibt). */
+const aufzaehlung = (teile: Array<string | null | false>) => {
+  const t = teile.filter((x): x is string => Boolean(x));
+  return t.length <= 1 ? (t[0] ?? null) : `${t.slice(0, -1).join(", ")} und ${t[t.length - 1]}`;
+};
+
+/** Girokonto: „laut Anbieter ein Girokonto ohne Zinsen aufs Guthaben, kein Dispo ab Start und 0 € Kontoführung“. */
+export const vornGirokonto = (a: RohAnbieter): string => {
+  const k = kurzKosten.girokonto(a);
+  const quelle = ohneZinsen(a);
+  return vornSatz(
+    a.name,
+    aufzaehlung([quelle && "laut Anbieter ein Girokonto ohne Zinsen aufs Guthaben", quelle && ohneDispo(a) && "kein Dispo ab Start", k && `${k} Kontoführung`]),
+  );
+};
+
+/** Geschäftskonto wie das Girokonto, die Kontoführung „im Monat“. */
+export const vornGeschaeftskonto = (a: RohAnbieter): string => {
+  const k = kurzKosten.geschaeftskonto(a);
+  const quelle = ohneZinsen(a);
+  return vornSatz(
+    geschaeftsName(a),
+    aufzaehlung([quelle && "laut Anbieter ein Geschäftskonto ohne Zinsen aufs Guthaben", quelle && ohneDispo(a) && "kein Dispo ab Start", k && `${k} Kontoführung im Monat`]),
+  );
+};
+
+/** Depot: „laut Anbieter keine Zinsen aufs Guthaben, 11 von 12 Halal-ETFs und Fonds und 0,95 € je Order“. */
+export const vornDepot = (a: RohAnbieter): string => {
+  const o = kurzKosten.depot(a);
+  return vornSatz(
+    a.name,
+    aufzaehlung([ohneZinsen(a) && "laut Anbieter keine Zinsen aufs Guthaben", kurzZahl(a, "halalEtfsFonds", HALAL_ETFS_FONDS), o && `${o} je Order`]),
+  );
+};
+
+/** Edelmetalle: „Dort kaufst du den Gold-ETC der Royal Mint und alle 4 weiteren Gold-ETCs für 0,95 € je Order, dein Guthaben bleibt laut Anbieter ohne Zinsen.“ */
+export const vornEdelmetalle = (a: RohAnbieter): string => {
+  const rm = text(a, "royalMint") === "ja";
+  const gold = zahlText(a, "gold", rm ? "weiteren Gold-ETCs" : "Gold-ETCs");
+  const was = [rm ? "den Gold-ETC der Royal Mint" : "", gold ?? ""].filter(Boolean).join(" und ");
+  const o = order(a);
+  const kosten = o ? (o.startsWith("ab ") ? ` ${o} je Order` : ` für ${o} je Order`) : "";
+  const kauf = was ? `Dort kaufst du ${was}${kosten}` : null;
+  const zins = ohneZinsen(a) ? "dein Guthaben bleibt laut Anbieter ohne Zinsen" : null;
+  return vornSatz(a.name, grossAnfang([kauf, zins].filter(Boolean).join(", ")));
+};
+
+/** ETF-Sparplan: „Der ETF-Sparplan kostet 0 €, du kaufst dort 11 von 12 Halal-ETFs und Fonds, und dein Guthaben bleibt laut Anbieter ohne Zinsen.“ flatex mit dem Kostenhinweis der financeAds-Auflage. */
+export const vornEtfSparplan = (a: RohAnbieter): string => {
+  const k = kurzKosten.etfSparplan(a);
+  const kosten = k ? `Der ETF-Sparplan kostet ${k}${istFlatexDepot(a.id) ? ` ${FLATEX_SPARPLAN_KOSTEN}` : ""}` : null;
+  const etf = kurzZahl(a, "halalEtfsFonds", HALAL_ETFS_FONDS);
+  const zins = ohneZinsen(a) ? "dein Guthaben bleibt laut Anbieter ohne Zinsen" : null;
+  const teile = [kosten, etf && `du kaufst dort ${etf}`, zins].filter((x): x is string => Boolean(x));
+  /* Drei Teilsätze, darum „, und“ vor dem letzten. */
+  const rest = teile.length > 1 ? `${teile.slice(0, -1).join(", ")}, und ${teile[teile.length - 1]}` : (teile[0] ?? null);
+  return vornSatz(a.name, rest && grossAnfang(rest));
 };
