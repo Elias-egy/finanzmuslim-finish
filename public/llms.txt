@@ -51,10 +51,10 @@ geprüft".
 ## Wissen, Grundlagen
 
 - [Zinsen im Islam 2026: Was ist Riba und warum sind Zinsen haram?](/blog/zinsen-im-islam): Was Riba ist, was darunter fällt und was nicht, und was du bei schon erhaltenen Zinsen tust.
-- [Gharar](/blog/gharar): Übermäßige Unsicherheit im Vertrag, abgegrenzt vom Risiko.
-- [Sportwetten haram?](/blog/maysir): Was im Islam als Glücksspiel gilt, neun Fälle eingeordnet.
+- [Was ist Gharar? Die unbekannte Komponente im Vertrag](/blog/gharar): Eine unbekannte Komponente im Tauschvertrag, so groß, dass sie den Vertrag berührt, und der Unterschied zu Maysir.
+- [Sportwetten haram? Was Maysir ist und was im Islam als Glücksspiel gilt](/blog/maysir): Was im Islam als Glücksspiel gilt, neun Fälle eingeordnet.
 - [Ist Trading haram? Daytrading, Forex und CFDs](/blog/trading-forex-cfd): Warum Forex und CFDs wie eine Wette funktionieren und nicht wie Handel, und was ein islamisches Konto ändert.
-- [12 Fehler beim halal Investieren](/blog/haeufige-fehler): Stolperfallen, die am Anfang Geld kosten.
+- [Die häufigsten Fehler beim halal investieren](/blog/haeufige-fehler): Fehler, die am Anfang Geld kosten, vom Dispo bis zum Neukundenbonus.
 
 ## Wissen, Investieren
 
@@ -68,7 +68,7 @@ geprüft".
 - [Ist Gold haram? Halal Gold kaufen 2026: 5 Wege im Vergleich](/blog/halal-gold-kaufen): Fünf Wege von Barren bis Gold-ETC im Vergleich, mit Zertifikat und Kosten.
 - [Goldsparplan 2026: Gold-ETC im Sparplan kaufen, 5 Depots im Überblick](/blog/goldsparplan): Gold jeden Monat als Gold-ETC im Depot oder beim Händler sparen, mit Kosten und Steuer.
 - [Ist Krypto haram? Ist Bitcoin halal? Der Stand 2026](/blog/ist-bitcoin-halal): Was Gelehrte zu Krypto sagen, was wegfällt, was offen ist und was du zuerst tust.
-- [Dividenden reinigen](/blog/ertraege-reinigen): Welchen Anteil du weitergibst und wohin.
+- [Dividenden reinigen: was du mit Zinsen und Erträgen machst](/blog/ertraege-reinigen): Welchen Anteil du weitergibst und wohin.
 
 ## Wissen, Alltag
 
@@ -82,17 +82,16 @@ geprüft".
 - [Auto kaufen ohne Zinsen halal? Der komplette Guide 2026](/blog/auto-kaufen-ohne-zinsen): Ratenkauf beim Händler, Murabaha und der Test für echte Anbieter.
 - [Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026](/blog/haus-kaufen-ohne-zinsen): Murabaha, gemeinsamer Kauf und Miete mit Kauf am Ende, und wie du ohne Zinsen ansparst.
 - [Ist Ratenzahlung haram? Klarna, PayPal und die eine Frage, die 2026 entscheidet](/blog/ratenzahlung-haram): Es zählt, ob der Händler dir eine Ware verkauft oder eine Bank Geld leiht. So prüfst du Klarna und PayPal.
-- [Ist Leasing haram? Wann es halal ist 2026: 5 Punkte](/blog/ist-leasing-haram): Fünf Punkte im Vertrag und fünf Wege zum Auto.
+- [Ist Leasing haram? Wann es 2026 halal ist: 5 Punkte](/blog/ist-leasing-haram): Fünf Punkte im Vertrag und fünf Wege zum Auto.
 - [Sind Versicherungen haram? Der komplette Guide 2026](/blog/sind-versicherungen-haram): Pflicht oder freiwillig, Notlage, Lebensversicherung, Berufsunfähigkeit, Takaful.
 
 ## Wissen, Pflichten
 
 - [Zakat in 2026: was es ist, wer zahlt, wie viel und an wen](/blog/zakat): Wer Zakat zahlt, ab welchem Vermögen, wie viel es ist und an wen sie geht.
 - [Spenden im Islam 2026: was Sadaqa ist und wie viel du gibst](/blog/spenden-im-islam): Was Sadaqa ist, wie viel du freiwillig gibst und warum Zinsgeld keine Sadaqa ist.
-- [Zakat auf Aktien, ETFs und Krypto berechnen 2026](/blog/zakat-auf-aktien-etf-krypto): So rechnest du 2,5 Prozent auf Depot, ETFs, Krypto und Gold, mit Stichtag und Schuldenabzug.
-- [Nisab](/blog/nisab): Ab welchem Vermögen Zakat fällig wird, beide Grenzen tagesaktuell.
-- [Erbe nach islamischem Recht](/blog/erbe): Vier Stufen, die Anteile und warum
-  in Deutschland ohne Testament deutsches Erbrecht gilt.
+- [Zakat auf Aktien, ETFs und Krypto 2026: So rechnest du](/blog/zakat-auf-aktien-etf-krypto): So rechnest du 2,5 Prozent auf Depot, ETFs, Krypto und Gold, mit Stichtag und Schuldenabzug.
+- [Nisab 2026: ab welchem Vermögen Zakat fällig wird](/blog/nisab): Ab welchem Vermögen Zakat fällig wird, beide Grenzen tagesaktuell.
+- [Islamisches Erbrecht: was in Deutschland zählt](/blog/erbe): Erst Bestattung und Schulden, dann das Testament bis 1/3, und was in Deutschland gilt.
 - [Alle Beiträge](/blog): Übersicht des Blogs.
 
 ## Weiteres

@@ -192,7 +192,7 @@ const VergleichScreener = () => (
     }
     weiterlesen={[
       { to: "/blog/sind-aktien-haram", name: beitragName("/blog/sind-aktien-haram"), text: "Die Grenzwerte hinter dem Urteil einer App." },
-      { to: "/blog/ertraege-reinigen", name: "Aktienbereinigung", text: "Was mit dem unreinen Anteil der Dividende geschieht." },
+      { to: "/blog/ertraege-reinigen", name: beitragName("/blog/ertraege-reinigen"), text: "Was mit dem unreinen Anteil der Dividende geschieht." },
     ]}
     zeilen={SCREENER_ZEILEN}
     anbieter={screenerAnzeige}

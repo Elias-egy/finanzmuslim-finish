@@ -127,7 +127,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Was ist mit Zinsen, die ich in Deutschland zahlen muss, etwa Verzugszinsen vom Amt?",
     antwort: [
-      "Was der Staat oder ein Gläubiger einseitig auferlegt, hast du nicht vereinbart. Ob es wie ein freiwillig geschlossener Zinsvertrag zählt, entscheidet diese Seite nicht.",
+      "Was der Staat oder ein Gläubiger einseitig auferlegt, hast du nicht vereinbart. Viele Gelehrte behandeln das anders als einen freiwillig geschlossenen Zinsvertrag.",
       "Sicher ist: vermeiden, wo es geht.",
     ],
   },
@@ -195,7 +195,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot, ohne Zinsen aufs Guthaben",
+  titel: "Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -310,7 +310,7 @@ const ZinsenImIslam = () => (
       <section>
         <H2 id={H.warum.id}>{H.warum.text}</H2>
         <Fliesstext>
-          <p>Gelehrte nennen mehrere Gründe. Vier davon stehen hier, damit du die Richtung siehst.</p>
+          <p>Die Frage kommt oft, gerade von jüngeren Leuten, und sie ist berechtigt. Es gibt mehrere Begründungen, die Gelehrte anführen.</p>
           <ul>
             <li>
               <strong>Das Risiko wird einseitig verteilt.</strong> Wer Zinsen bekommt, verdient unabhängig davon, ob das Geschäft des anderen läuft. Geht es schief, trägt es der eine
@@ -318,10 +318,10 @@ const ZinsenImIslam = () => (
             </li>
             <li>
               <strong>Geld arbeitet nicht.</strong> Geld ist ein Tauschmittel, kein Produktionsmittel. Wer aus Geld allein mehr Geld macht, hat nichts geschaffen, was vorher nicht
-              da war.
+              da war. Was er bekommt, kommt von jemand anderem.
             </li>
             <li>
-              <strong>Die Notlage wird ausgenutzt.</strong> Zinsen zahlt, wer Geld braucht. Die Not des Schuldners darf der Geldgeber nicht ausnutzen.
+              <strong>Es trifft die Falschen.</strong> Zinsen zahlt, wer Geld braucht. Zinsen bekommt, wer welches übrig hat. Über die Zeit fließt Vermögen zuverlässig von unten nach oben.
             </li>
             <li>
               <strong>Schulden wachsen von selbst.</strong> Wer einmal in Verzug gerät, kommt schwer wieder heraus, weil die Summe weiterläuft, auch wenn er nichts tut.
@@ -376,9 +376,12 @@ const ZinsenImIslam = () => (
             </li>
             <li>
               <strong>Ungleicher Tausch (Riba al-Fadl).</strong> Betrifft bestimmte Waren, vor allem Gold, Silber und einige Grundnahrungsmittel. Tauscht man Gleiches gegen Gleiches,
-              muss die Menge gleich sein und die Übergabe sofort erfolgen. Deshalb gelten beim Goldkauf besondere Regeln, nachzulesen in <TL to="/blog/halal-gold-kaufen">{beitragName("/blog/halal-gold-kaufen")}</TL>.
+              muss die Menge gleich sein und die Übergabe sofort erfolgen.
             </li>
           </ul>
+          <p>
+            Deshalb gelten beim Goldkauf besondere Regeln, nachzulesen in <TL to="/blog/halal-gold-kaufen">{beitragName("/blog/halal-gold-kaufen")}</TL>.
+          </p>
           <p>Für den Alltag in Deutschland ist die erste Form die wichtigere. Sie steckt in fast jedem Bankprodukt. Und sie hat zwei Gesichter:</p>
           <ol>
             <li>
@@ -403,23 +406,24 @@ const ZinsenImIslam = () => (
           <RuhigeTabelle
             merkmalTitel="Vertrag"
             beschriftung="Verträge aus dem Alltag und ob in ihnen Zins steckt: Kredit, Dispo, Tagesgeld, Bausparvertrag, Versicherung, Anleihe, Kreditkarte, Verzugszinsen, Ratenkauf, Miete, Unternehmensgewinn, Aktien, Lohn, Gewinnbeteiligung und zinsloses Darlehen"
-            spalten={["Zins?", "Woran es hängt"]}
+            spalten={["Zins?"]}
             zeilen={[
-              { schluessel: "kredit", merkmal: "Ratenkredit und Autokredit", werte: ["Ja", "Geld wird verliehen und kommt größer zurück."] },
-              { schluessel: "dispo", merkmal: "Dispo auf dem Girokonto", werte: ["Ja", "Geld wird verliehen und kommt größer zurück."] },
-              { schluessel: "tagesgeld", merkmal: "Tagesgeld, Festgeld, Sparbuch", werte: ["Ja", "Du verleihst Geld und bekommst mehr zurück."] },
-              { schluessel: "bauspar", merkmal: "Bausparvertrag", werte: ["Ja", "Geld wird verliehen und kommt größer zurück."] },
-              { schluessel: "leben", merkmal: "Klassische Lebens- und Rentenversicherung", werte: ["Ja", "Geld wird verliehen und kommt größer zurück."] },
-              { schluessel: "anleihe", merkmal: "Anleihe mit festem Kupon", werte: ["Ja", "Du verleihst Geld und bekommst mehr zurück."] },
-              { schluessel: "karte", merkmal: "Kreditkarte mit Teilzahlung", werte: ["Ja", "Geld wird verliehen und kommt größer zurück."] },
-              { schluessel: "verzug", merkmal: "Verzugszinsen und Mahnaufschläge", werte: ["Ja", "Die Schuld wächst, weil du nicht zahlen kannst."] },
-              { schluessel: "ratenkauf", merkmal: "Ratenkauf beim Händler mit festem Preis", werte: ["Nein", "Eine Ware wird verkauft, der Preis steht vorher fest."] },
-              { schluessel: "miete", merkmal: "Miete und Vermietung", werte: ["Nein", "Du überlässt eine Sache gegen Entgelt."] },
-              { schluessel: "gewinn", merkmal: "Gewinn aus einem Unternehmen", werte: ["Nein", "Wer das Risiko trägt, bekommt den Gewinn."] },
-              { schluessel: "aktien", merkmal: "Aktien, wenn die Firma geprüft ist", werte: ["Nein", "Du hältst einen Anteil am Unternehmen."] },
-              { schluessel: "lohn", merkmal: "Lohn für Arbeit", werte: ["Nein", "Jemand hat eine Leistung erbracht."] },
-              { schluessel: "beteiligung", merkmal: "Gewinnbeteiligung mit geteiltem Risiko", werte: ["Nein", "Beide tragen Gewinn und Verlust."] },
-              { schluessel: "darlehen", merkmal: "Ein Darlehen unter Freunden ohne Aufschlag", werte: ["Nein", "Zurück kommt nur, was du verliehen hast."] },
+              { schluessel: "ratenkreditund", merkmal: "Ratenkredit und Autokredit", werte: ["Zins, also betroffen"] },
+              { schluessel: "dispoaufdemgir", merkmal: "Dispo auf dem Girokonto", werte: ["Zins, also betroffen"] },
+              { schluessel: "tagesgeldfestg", merkmal: "Tagesgeld, Festgeld, Sparbuch", werte: ["Zins, also betroffen"] },
+              { schluessel: "bausparvertrag", merkmal: "Bausparvertrag", werte: ["Zins, also betroffen"] },
+              { schluessel: "klassischelebe", merkmal: "Klassische Lebens- und Rentenversicherung", werte: ["Zins, also betroffen"] },
+              { schluessel: "anleihenmitfes", merkmal: "Anleihen mit festem Kupon", werte: ["Zins, also betroffen"] },
+              { schluessel: "kreditkartemit", merkmal: "Kreditkarte mit Teilzahlung", werte: ["Zins, also betroffen"] },
+              { schluessel: "verzugszinsenu", merkmal: "Verzugszinsen und Mahnaufschläge", werte: ["Zins, also betroffen"] },
+              { schluessel: "handelkaufenun", merkmal: "Handel, kaufen und verkaufen", werte: ["Kein Zins, also erlaubt"] },
+              { schluessel: "ratenkaufbeimh", merkmal: "Ratenkauf beim Händler mit festem Preis", werte: ["Kein Zins, also erlaubt"] },
+              { schluessel: "mieteundvermie", merkmal: "Miete und Vermietung", werte: ["Kein Zins, also erlaubt"] },
+              { schluessel: "gewinnauseinem", merkmal: "Gewinn aus einem Unternehmen", werte: ["Kein Zins, also erlaubt"] },
+              { schluessel: "aktienwenndief", merkmal: "Aktien, wenn die Firma geprüft ist", werte: ["Kein Zins, also erlaubt"] },
+              { schluessel: "lohnfurarbeit", merkmal: "Lohn für Arbeit", werte: ["Kein Zins, also erlaubt"] },
+              { schluessel: "gewinnbeteilig", merkmal: "Gewinnbeteiligung mit geteiltem Risiko", werte: ["Kein Zins, also erlaubt"] },
+              { schluessel: "einzinslosesda", merkmal: "Ein zinsloses Darlehen unter Freunden", werte: ["Kein Zins, also erlaubt"] },
             ]}
           />
         </div>
@@ -484,14 +488,19 @@ const ZinsenImIslam = () => (
       <section>
         <H2 id={H.alternative.id}>{H.alternative.text}</H2>
         <Fliesstext>
-          <p>Beim Kredit stimmt das weitgehend, das Angebot ist dünn. Beim Anlegen stimmt es nicht.</p>
+          <p>Ja, beim Anlegen: Geprüfte Fonds, Aktien und Gold sind über jedes normale Depot erreichbar. Beim Kredit ist das Angebot dünn.</p>
           <p>
-            Geprüfte Fonds, Aktien und Gold sind über jedes normale Depot erreichbar. Was fehlt, ist die Information, nicht das Produkt. In unserem Vergleich nutzt du {depotOhneZinsen} von{" "}
+            Was fehlt, ist die Information, nicht das Produkt. In unserem Vergleich nutzt du {depotOhneZinsen} von{" "}
             {depotAnzahl} Depots laut Anbieter ohne Zinsen, vorn liegt {NR_EINS.name} auf Platz {nr1.platz}.
           </p>
           <p>
-            Wie du dein Depot aufbaust, steht unter <TL to="/blog/halal-investieren">Halal investieren</TL>, die Fonds unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>. Was
-            Unsicherheit in einem Vertrag bedeutet, steht in <TL to="/blog/gharar">Gharar</TL>.
+            Wie du dein Depot aufbaust, steht unter <TL to="/blog/halal-investieren">Halal investieren</TL>, die Fonds unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
+          </p>
+          <p>
+            Was Unsicherheit in einem Vertrag bedeutet, steht in <TL to="/blog/gharar">{beitragName("/blog/gharar")}</TL>.
+          </p>
+          <p>
+            Wie du unreine Erträge ausgleichst, steht unter <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>.
           </p>
         </Fliesstext>
       </section>

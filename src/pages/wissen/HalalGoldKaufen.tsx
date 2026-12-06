@@ -47,8 +47,10 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const EDELMETALLE = "/vergleich/edelmetalle";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const RECHTSHINWEIS =
-  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Steuer- oder Anlageberatung. Genannte Produkte sind Beispiele und keine Empfehlung. Innerhalb der Rechtsschulen gibt es zu einzelnen Punkten abweichende Auffassungen, besonders bei Gold als Wertpapier, bei Sparplänen und beim getragenen Schmuck. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
+const RECHTSHINWEIS = [
+  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Steuer- oder Anlageberatung.",
+  "Genannte Produkte sind Beispiele und keine Empfehlung. Innerhalb der Rechtsschulen gibt es zu einzelnen Punkten abweichende Auffassungen, besonders bei Gold als Wertpapier, bei Sparplänen und beim getragenen Schmuck. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.",
+];
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -64,7 +66,7 @@ export const TITEL = "Ist Gold haram? Halal Gold kaufen 2026: 5 Wege im Vergleic
 /** Title-Tag: Hauptwort vorn, dahinter die gemessene Live-Fassung, 53 Zeichen, ohne Jahr. */
 export const TITLE_TAG = "Ist Gold haram? Halal Gold kaufen: 5 Wege im Vergleich";
 export const META =
-  "Ist Gold haram? Gold kaufen ist erlaubt, wenn Zahlung und Übergabe zusammenfallen. Die 5 Wege im Vergleich, von Barren bis Gold-ETC, mit Zertifikat und Kosten.";
+  "Ist Gold haram? Nach einem Gelehrten ist Gold kaufen erlaubt, wenn Zahlung und Übergabe zusammenfallen. Die 5 Wege im Vergleich, von Barren bis Gold-ETC.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -73,7 +75,7 @@ const H = {
   online: { id: "online-kaufen", text: "Darf ich Gold online kaufen?" },
   etc: { id: "gold-etc", text: "Ist ein Gold-ETF oder Gold-ETC halal?" },
   liste: { id: "gold-etc-liste", text: "Welche Gold-ETCs haben ein Shariah-Zertifikat?" },
-  sparplan: { id: "sparplan", text: "Ist ein Goldsparplan halal?" },
+  sparplan: { id: "sparplan", text: "Ist ein Sparplan für Gold halal?" },
   altgold: { id: "altgold", text: "Darf ich Altgold beim Juwelier in Zahlung geben?" },
   weg: { id: "was-wegfaellt", text: "Was fällt bei Gold klar weg?" },
   rechner: { id: "rechner", text: "Was wäre aus deinem Geld in Gold geworden?" },
@@ -147,6 +149,12 @@ const depots = (isin: string) => (ANLAGEN_KAUFBAR[isin]?.kaufbar.length ? kaufba
 const pruefer = (z: string | undefined) => (z ?? "").split(",")[0];
 const prozentText = (r: number | undefined) =>
   r == null ? "keine Angabe" : `${r > 0 ? "+" : ""}${r.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
+/** Depots je Gold-ETC aus den Daten: die ersten fünf Namen, dahinter die Zahl der übrigen. */
+const depotZeile = (isin: string) => {
+  const namen = kaufbarBei(isin);
+  const vorn = namen.slice(0, 5).join(", ");
+  return `Depots: ${vorn}${namen.length > 5 ? ` und ${namen.length - 5} weitere` : ""}`;
+};
 const MIT_DEPOT = GOLD.filter((a) => depots(a.isin) !== null);
 
 type Ton = "gruen" | "gelb" | "rot";
@@ -179,11 +187,25 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
+    frage: "Darf ich Gold online kaufen?",
+    antwort: [
+      "Ja, wenn drei Dinge stimmen: Der Händler besitzt den Barren schon, der Barren ist bestimmbar (Nummer, Gewicht), und deine Zahlung ist nicht mehr widerrufbar.",
+      "Ein guter Praxistest ist die Lieferzeit. Zwei bis drei Tage sind Logistik, zwei bis drei Wochen heißen meist, dass der Barren erst nach deiner Zahlung eingekauft wird.",
+    ],
+  },
+  {
     frage: "Welcher Gold-ETC führt die Liste an?",
     antwort: [
       `Der Gold-ETC der Royal Mint von HANetf (ISIN ${ROYAL_MINT}) steht vorn. Ein Shariah-Zertifikat haben Royal Mint und Invesco, einen Prüfbericht des Al-Qalam-Panels die drei WisdomTree-ETCs.`,
       "Vorn steht er, weil du dir das Gold als Barren oder Münzen ausliefern lassen kannst. Der Gewinn ist nach einem Jahr steuerfrei.",
-      "Kaufen kannst du ihn unter anderem bei Traders Place, Scalable Capital und Smartbroker+.",
+      `Kaufen kannst du ihn unter anderem bei ${kaufbarBei(ROYAL_MINT).slice(0, 3).join(", ").replace(/, ([^,]*)$/, " und $1")}.`,
+    ],
+  },
+  {
+    frage: "Ist ein Gold-ETF oder Gold-ETC halal?",
+    antwort: [
+      "Zu den fünf Gold-ETCs in diesem Beitrag liegt ein Nachweis vor: ein Shariah-Zertifikat von Amanie bei Royal Mint und Invesco, ein Prüfbericht des Al-Qalam-Panels bei den drei WisdomTree-ETCs.",
+      "Laut Anbieter liegt hinter ihnen echtes Gold im Tresor. Ob das als Übergabe reicht, sehen Gelehrte unterschiedlich.",
     ],
   },
   {
@@ -199,6 +221,13 @@ export const FRAGEN: Frage[] = [
     antwort: ["Nein. Bei Gold müssen Zahlung und Übergabe zusammenfallen. Das ist einer der wenigen Punkte, bei denen es kaum abweichende Auffassungen gibt."],
   },
   {
+    frage: "Darf ich Altgold beim Juwelier in Zahlung geben?",
+    antwort: [
+      "Nicht als ein Geschäft. Altgold plus Zuzahlung gegen einen neuen Barren ist Gold gegen mehr Gold und damit ausgeschlossen.",
+      "Der saubere Weg sind zwei getrennte Geschäfte: erst das Altgold verkaufen und den Betrag bekommen, dann neu kaufen.",
+    ],
+  },
+  {
     frage: "Gilt das auch für Weißgold, Roségold, Platin?",
     antwort: [
       "Weißgold und Roségold sind Gold, für sie gilt dieselbe Regel.",
@@ -206,10 +235,13 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Gibt es einen Goldsparplan mit Shariah-Zertifikat?",
+    frage: "Gibt es einen Sparplan für Gold mit Shariah-Zertifikat?",
     antwort: [
-      "Ja, einen haben wir gefunden. INAIA aus Deutschland lässt seinen Gold- und Silbersparplan von Minhaj Shari'ah Financial Advisory in Dubai nach den AAOIFI-Kriterien prüfen.",
-      "Das Metall lagert in Deutschland und der Schweiz und wird auf Wunsch geliefert. Für Auvesta und SOLIT, die bekanntesten deutschen Anbieter, haben wir keinen Nachweis gefunden.",
+      "Ja, einen haben wir gefunden. Laut INAIA wird der Gold- und Silbersparplan von Minhaj Shari'ah Financial Advisory in Dubai nach den AAOIFI-Kriterien geprüft.",
+      "Laut INAIA lagert das Metall in Deutschland und der Schweiz und wird auf Wunsch geliefert. Für Auvesta und SOLIT, die bekanntesten deutschen Anbieter, haben wir keinen Nachweis gefunden.",
+      <>
+        Wie du jeden Monat Gold als Gold-ETC im Depot kaufst, steht in <TL to="/blog/goldsparplan">{beitragName("/blog/goldsparplan")}</TL>.
+      </>,
     ],
   },
   {
@@ -462,14 +494,16 @@ const HalalGoldKaufen = () => (
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={
         <div className="max-w-[760px] space-y-4 text-[13px] leading-relaxed text-muted-foreground">
-          <p>{RECHTSHINWEIS}</p>
+          {RECHTSHINWEIS.map((t) => (
+            <p key={t}>{t}</p>
+          ))}
         </div>
       }
     >
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Zahl und Name aus den Daten, unter 300 Zeichen; die Money Page (Edelmetall-Vergleich) im zweiten Absatz. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Ist Gold haram? Gold kaufen ist erlaubt, wenn Zahlung und Übergabe zusammenfallen. {GOLD.length} Gold-ETCs haben ein Shariah-Zertifikat oder einen Prüfbericht, im Depot-Vergleich
+          Ist Gold haram? Nach einem Gelehrten ist Gold kaufen erlaubt, wenn Zahlung und Übergabe zusammenfallen. {GOLD.length} Gold-ETCs haben ein Shariah-Zertifikat oder einen Prüfbericht, im Depot-Vergleich
           für Gold liegt {NR_EINS.name} vorn.
         </p>
         <p>
@@ -582,7 +616,7 @@ const HalalGoldKaufen = () => (
       <section>
         <H2 id={H.etc.id}>{H.etc.text}</H2>
         <Fliesstext>
-          <p>Ein Gold-ETC ist ein Wertpapier, das du im Depot kaufst wie eine Aktie. Hinter den guten liegt echtes Metall im Tresor, jeder Barren mit Nummer und in Listen erfasst.</p>
+          <p>Ein Gold-ETC ist ein Wertpapier, das du im Depot kaufst wie eine Aktie. Laut Anbieter liegt hinter den guten echtes Metall im Tresor, jeder Barren mit Nummer und in Listen erfasst.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -638,7 +672,7 @@ const HalalGoldKaufen = () => (
         <H2 id={H.liste.id}>{H.liste.text}</H2>
         <Fliesstext>
           <p>
-            Diese {GOLD.length} Gold-ETCs haben ein Shariah-Zertifikat, das du selbst nachlesen kannst. Hinter jedem liegen echte Barren im Tresor. Kosten im Jahr in Prozent und in Euro bei
+            Diese {GOLD.length} Gold-ETCs haben ein Shariah-Zertifikat, das du selbst nachlesen kannst. Laut Anbieter liegen hinter jedem echte Barren im Tresor. Kosten im Jahr in Prozent und in Euro bei
             10.000&nbsp;€.
           </p>
         </Fliesstext>
@@ -677,14 +711,26 @@ const HalalGoldKaufen = () => (
             name={`${kurzName(a.name, a.anbieter)}: ${BESONDERS[a.isin]}`}
             foto={null}
             absaetze={[
+              <Link key="bild" to={`/halal-anlagen/${a.slug}`} className="block max-w-[420px] overflow-hidden rounded-md border border-border">
+                <img
+                  src={`/bilder/blog/halal-gold-kaufen/${a.slug}.webp`}
+                  alt={`${a.name} in der finanzmuslim Datenbank: ISIN ${a.isin}, Kosten ${a.kostenLabel} im Jahr und Fondsgröße`}
+                  width={716}
+                  height={852}
+                  loading="lazy"
+                  className="h-auto w-full"
+                />
+                <span className="sr-only">Alle Daten zu {a.name}</span>
+              </Link>,
               `${a.kostenLabel} im Jahr, also ${euro(a.kosten * 100)} bei 10.000 €.${depots(a.isin) ? ` Bei ${depots(a.isin)} Depots zu haben.` : ""}`,
               a.isin === ROYAL_MINT
-                ? "Das Gold liegt im Tresor der Royal Mint in Wales und nicht bei einer Bank, Privatanleger können sich Barren und Münzen ausliefern lassen. Darum ist der Gewinn nach einem Jahr steuerfrei."
+                ? "Laut Anbieter liegt das Gold im Tresor der Royal Mint in Wales und nicht bei einer Bank, Privatanleger können sich Barren und Münzen ausliefern lassen. Darum ist der Gewinn nach einem Jahr steuerfrei."
                 : `Geprüft von ${pruefer(a.zertifizierer)}.`,
             ]}
             passtZu={PASST_ZU[a.isin] ?? "Wer einen Gold-ETC mit Zertifikat sucht."}
             punkte={[
               `Größe: ${groesseKurz(a)}${a.isin === GROESSTER ? ", der größte dieser Liste" : ""}`,
+              depotZeile(a.isin),
               `Kurs: 1 Jahr ${prozentText(kursFuerIsin(a.isin)?.r1j)}, 5 Jahre ${prozentText(kursFuerIsin(a.isin)?.r5j)}`,
               <>
                 Geprüft von {pruefer(a.zertifizierer)}:{" "}
@@ -727,7 +773,7 @@ const HalalGoldKaufen = () => (
           />
         </div>
         <Fliesstext>
-          <p>Einen Sparplan mit Prüfung haben wir gefunden: INAIA aus Deutschland lässt seinen Gold- und Silbersparplan von einer Prüfstelle in Dubai nach den AAOIFI-Kriterien zertifizieren.</p>
+          <p>Einen Sparplan mit Prüfung haben wir gefunden. Laut INAIA wird der Gold- und Silbersparplan von Minhaj Shari'ah Financial Advisory in Dubai nach den AAOIFI-Kriterien geprüft.</p>
           <p>Für Auvesta und SOLIT haben wir keinen solchen Nachweis gefunden. Das heißt nicht, dass ihre Verträge unzulässig wären, es heißt, dass du sie selbst prüfen musst.</p>
           <p>
             Wie du jeden Monat Gold als Gold-ETC im Depot kaufst, steht in <TL to="/blog/goldsparplan">{beitragName("/blog/goldsparplan")}</TL>.
@@ -803,7 +849,7 @@ const HalalGoldKaufen = () => (
           <p>Zakat wird fällig, sobald du über dem Nisab liegst und das Gold ein Mondjahr besitzt.</p>
           <p>
             Der Nisab liegt bei 85 Gramm Gold oder 595 Gramm Silber, heute rund {euro(nisabEuro("gold"))} oder {euro(nisabEuro("silber"))}. Drei der vier großen Rechtsschulen nehmen Gold, eine
-            nimmt Silber; mehr dazu in <TL to="/blog/nisab">Nisab</TL>.
+            nimmt Silber; mehr dazu in <TL to="/blog/nisab">{beitragName("/blog/nisab")}</TL>.
           </p>
           <p>Der Satz beträgt 2,5 Prozent auf den Wert, nicht auf den Gewinn. Umstritten ist der Schmuck, den eine Frau regelmäßig trägt. Wer sichergehen will, rechnet ihn mit.</p>
           <p>

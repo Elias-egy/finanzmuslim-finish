@@ -84,11 +84,11 @@ describe("/blog/zinsen-im-islam", () => {
     expect(tabellen.length).toBe(2);
     const kopf = (t: Element) => [...t.querySelectorAll("thead th")].map((h) => nb(h.textContent));
     expect(kopf(tabellen[0])).toEqual(["Fall", "Ratenkauf beim Händler", "Darlehen von der Bank"]);
-    expect(kopf(tabellen[1])).toEqual(["Vertrag", "Zins?", "Woran es hängt"]);
+    expect(kopf(tabellen[1])).toEqual(["Vertrag", "Zins?"]);
     const zeilen = [...tabellen[1].querySelectorAll("tbody tr")];
-    const ja = zeilen.filter((z) => nb(z.querySelectorAll("td")[0]?.textContent) === "Ja").length;
-    const nein = zeilen.filter((z) => nb(z.querySelectorAll("td")[0]?.textContent) === "Nein").length;
-    expect([ja, nein]).toEqual([8, 7]);
+    const ja = zeilen.filter((z) => nb(z.querySelectorAll("td")[0]?.textContent) === "Zins, also betroffen").length;
+    const nein = zeilen.filter((z) => nb(z.querySelectorAll("td")[0]?.textContent) === "Kein Zins, also erlaubt").length;
+    expect([ja, nein]).toEqual([8, 8]);
   });
 
   it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {

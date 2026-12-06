@@ -15,6 +15,7 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import nisabDaten from "@/data/nisab.json";
 import { nisabEuro } from "@/lib/nisab";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/zakat, neue Seite im Muster Wissensbeitrag (Nacht SEO107, 06.12.2026, Bau-Helfer N3, Zeile N17 der Bauliste, Blatt 05-system.md Abschnitt 3.4).
@@ -41,13 +42,13 @@ const TABELLE_KLASSE =
 
 /** Linktexte gleich dem Titel der Zielseite (05-system.md Regel 27); der Test prüft sie gegen die Seiten. */
 export const LINKTEXT = {
-  nisab: "Nisab 2026: ab welchem Vermögen Zakat fällig wird",
-  aktien: "Zakat auf Aktien, ETFs und Krypto berechnen 2026",
-  spenden: "Spenden im Islam 2026: was Sadaqa ist und wie viel du gibst",
-  bereinigung: "Aktienbereinigung",
-  investieren: "Halal investieren",
+  nisab: beitragName("/blog/nisab"),
+  aktien: beitragName("/blog/zakat-auf-aktien-etf-krypto"),
+  spenden: beitragName("/blog/spenden-im-islam"),
+  bereinigung: beitragName("/blog/ertraege-reinigen"),
+  investieren: beitragName("/blog/halal-investieren"),
   rechner: "Zakat Rechner",
-} as const;
+};
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */

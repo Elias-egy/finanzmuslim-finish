@@ -173,7 +173,7 @@ const UnterDemRechner = () => (
       <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
         Trag den Depotwert oben bei „Im Depot angelegt“ ein und wähl unter „Mehr Angaben“, wie du
         hältst. Mehr dazu steht in{" "}
-        <TextLink to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto berechnen</TextLink>. Wie du anlegst,
+        <TextLink to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto: So rechnest du</TextLink>. Wie du anlegst,
         steht in <TextLink to="/blog/halal-investieren">Halal investieren: der komplette Guide für Anfänger</TextLink>.
       </p>
       {/* SEO106 Prüfung Fund 1: Hinführung in Elias' freigegebenem Aufruf-Wortlaut (Regelbuch seo-und-blog, Gilt:

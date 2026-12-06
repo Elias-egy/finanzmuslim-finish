@@ -18,6 +18,7 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { IlluErbeStufen } from "@/components/illu";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/erbe, Umbau in die Form „Wissensbeitrag und Erklärer“ (SEO107 Nacht, 06.12.2026, Bau-Helfer W5, Zeile L40 der Bauliste,
@@ -355,7 +356,7 @@ const Erbe = () => (
             <li>Schreib eine Liste, was es gibt: Konten, Depot, Versicherungen, Immobilien, offene Forderungen. Ein Depot, von dem niemand weiß, wird zum Problem.</li>
             <li>Schreib die Schulden auf, auch die privaten, mit Namen und Betrag. Dazu gehört das geliehene Werkzeug und die Zusage an den Nachbarn.</li>
             <li>
-              Notiere deinen Zakat-Stichtag und den offenen Stand. Wie viel es ist, rechnet der <TL to="/zakat-rechner">Zakat Rechner</TL> aus. Ab wann Zakat fällig wird, steht unter <TL to="/blog/nisab">Nisab 2026</TL>.
+              Notiere deinen Zakat-Stichtag und den offenen Stand. Wie viel es ist, rechnet der <TL to="/zakat-rechner">Zakat Rechner</TL> aus. Ab wann Zakat fällig wird, steht unter <TL to="/blog/nisab">{beitragName("/blog/nisab")}</TL>.
             </li>
             <li>Gib das Testament an einen Ort, an dem es gefunden wird: beim Notar oder beim Nachlassgericht hinterlegt, nicht in einer Schublade.</li>
           </ul>

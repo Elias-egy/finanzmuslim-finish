@@ -177,7 +177,7 @@ const Auswanderungsrechner = () => (
               </Link>
               , und wie die Zakat auf ein Depot gerechnet wird, in{" "}
               <Link to="/blog/zakat-auf-aktien-etf-krypto" className="text-primary hover:underline">
-                Zakat auf Aktien, ETFs und Krypto berechnen
+                Zakat auf Aktien, ETFs und Krypto: So rechnest du
               </Link>
               . Wie du neu anlegst, steht in{" "}
               <Link to="/blog/halal-investieren" className="text-primary hover:underline">

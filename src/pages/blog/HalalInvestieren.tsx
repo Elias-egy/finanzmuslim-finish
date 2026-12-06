@@ -449,8 +449,10 @@ const HalalInvestieren = () => (
         <H3 id={H.etfHalal.id}>{H.etfHalal.text}</H3>
         <Fliesstext>
           <p>
-            Ein normaler ETF kauft auch Banken und Versicherungen. Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen. Welche geprüft sind, steht
-            in unserer Liste unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
+            Ein normaler ETF kauft auch Banken und Versicherungen. Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen.
+          </p>
+          <p>
+            Welche geprüft sind, steht in unserer Liste unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
           </p>
         </Fliesstext>
         <H3 id={H.etfKosten.id}>{H.etfKosten.text}</H3>
@@ -485,7 +487,9 @@ const HalalInvestieren = () => (
           </p>
           <p>
             Gold kaufst du im Depot als ETC. ETCs sind Wertpapiere auf Gold oder Silber, die du wie ETFs kaufst. Die {zahlWort(GOLD.length)} Gold-ETCs unserer Datenbank kosten {pz(goldK.min)} bis {pz(goldK.max)} im Jahr.
-            Mehr dazu unter <TL to="/blog/halal-gold-kaufen">Halal Gold kaufen</TL>.
+          </p>
+          <p>
+            Mehr dazu unter <TL to="/blog/halal-gold-kaufen">{beitragName("/blog/halal-gold-kaufen")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -541,14 +545,16 @@ const HalalInvestieren = () => (
         <Fliesstext>
           <p>
             Den kleinen unreinen Anteil gibst du als Spende weiter, wenn der Fonds es nicht selbst tut.
-            {DATEN_AUSSAGEN.spendeIShares ? ` Bei den ${zahlWort(spendeEtfs.length)} iShares-ETFs unserer Liste spendet ihn laut Verkaufsprospekt der Fonds.` : ""} Wie du rechnest,
-            steht unter <TL to="/blog/ertraege-reinigen">Dividenden reinigen</TL>.
+            {DATEN_AUSSAGEN.spendeIShares ? ` Bei den ${zahlWort(spendeEtfs.length)} iShares-ETFs unserer Liste spendet ihn laut Verkaufsprospekt der Fonds.` : ""}
+          </p>
+          <p>
+            Wie du rechnest, steht unter <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>.
           </p>
         </Fliesstext>
         <H3 id={H.zakat.id}>{H.zakat.text}</H3>
         <Fliesstext>
           <p>
-            Auch auf Aktien und ETFs kann Zakat fallen. Wie du das rechnest, steht unter <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien und ETFs</TL>.
+            Auch auf Aktien und ETFs kann Zakat fallen. Wie du das rechnest, steht unter <TL to="/blog/zakat-auf-aktien-etf-krypto">{beitragName("/blog/zakat-auf-aktien-etf-krypto")}</TL>.
           </p>
         </Fliesstext>
         <H3 id={H.kredit.id}>{H.kredit.text}</H3>

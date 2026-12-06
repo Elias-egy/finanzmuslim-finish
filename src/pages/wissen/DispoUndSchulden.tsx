@@ -127,14 +127,8 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Wie viel sollte ich im Monat zurückzahlen?",
     antwort: [
-      "Hourani nennt Schritte von 200 bis 300 € im Monat für eine Familie mit Kindern und 400 bis 500 € für Alleinstehende oder Paare ohne Kinder. Das ist eine Einschätzung, keine Vorgabe.",
+      "Gelehrte nennen Schritte von etwa 200 bis 300 € im Monat für eine Familie mit Kindern und etwa 400 bis 500 € für Alleinstehende oder Paare ohne Kinder. Das sind Erfahrungswerte, keine Vorgaben.",
       "Der Betrag muss über den monatlich auflaufenden Zinsen liegen, sonst sinkt das Minus nicht.",
-    ],
-  },
-  {
-    frage: "Ist es schlimm, wenn ich nur zwei Tage im Minus bin?",
-    antwort: [
-      "Hourani sagt: Du kannst theoretisch zwei Tage im Minus sein und wieder herauskommen, und trotzdem werden dir für diese zwei Tage Zinsen berechnet. Der Zinssatz läuft täglich.",
     ],
   },
   {
@@ -149,7 +143,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Aus dem Nachlass werden zuerst die Bestattungskosten gedeckt, danach die Schulden beglichen, und erst der Rest wird vererbt.",
       <>
-        Darum gehört eine Liste deiner Schulden zu den Unterlagen, die deine Familie findet. Mehr dazu unter <TL to="/blog/erbe">Erbe nach islamischem Recht</TL>.
+        Darum gehört eine Liste deiner Schulden zu den Unterlagen, die deine Familie findet. Mehr dazu unter <TL to="/blog/erbe">{beitragName("/blog/erbe")}</TL>.
       </>,
     ],
   },
@@ -279,14 +273,13 @@ const DispoUndSchulden = () => (
         <H2 id={H.null.id}>{H.null.text}</H2>
         <Fliesstext>
           <p>Weil der Rahmen bleibt. Solange er eingeräumt ist, kannst du jederzeit wieder ins Minus gehen, und jedes erneute Ins-Minus-Gehen ist eine neue Zinsschuld.</p>
+          <p>Der Dispo wird tagesgenau verzinst. Für jeden Tag, an dem dein Konto im Minus steht, entsteht ein neuer Zinsbetrag.</p>
+          <p>Es gibt keinen Freibetrag, keine Karenzzeit und keine Untergrenze.</p>
+          <p>Wer dauerhaft im Dispo lebt, macht damit nicht eine Zinsschuld, sondern jeden Tag eine neue. Was am Zins genau das Problem ist, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.</p>
           <p>
-            Sheikh Ibrahim Hourani sagt im ilmCast-Podcast: Du kannst zwei Tage im Minus sein und wieder herauskommen, und trotzdem werden dir für diese zwei Tage Zinsen berechnet. Der
-            Zinssatz läuft täglich.
+            Welche Fehler am Anfang Geld kosten, steht unter <TL to="/blog/haeufige-fehler">{beitragName("/blog/haeufige-fehler")}</TL>.
           </p>
-          <p>Wer dauerhaft im Dispo lebt, macht damit nicht eine Zinsschuld, sondern jeden Tag eine neue. Was am Zins genau das Problem ist, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL></p>
-          <p>
-            Hourani nennt den Weg heraus: vom Kontokorrentkonto auf ein Girokonto wechseln. Ohne eingeräumten Dispo kommst du kaum ins Minus.
-          </p>
+          <p>Der Weg heraus: vom Kontokorrentkonto auf ein Girokonto wechseln. Ohne eingeräumten Dispo kommst du kaum ins Minus.</p>
         </Fliesstext>
       </section>
 
@@ -295,8 +288,8 @@ const DispoUndSchulden = () => (
         <Fliesstext>
           <p>Es gibt zwei Wege aus dem Dispo. Beide enden im selben Schritt: Du kündigst den Dispo aktiv bei deiner Bank.</p>
           <p>
-            Ob deine Bank dir das Sperren im Online-Banking anbietet, siehst du dort. Ein Dispo, den du nur nicht nutzt, bleibt eingeräumt. Hourani sagt dazu: Es reicht nicht, ihn auf
-            null zu lassen und dann mal zu schauen.
+            Ob deine Bank dir das Sperren im Online-Banking anbietet, siehst du dort. Ein Dispo, den du nur nicht nutzt, bleibt eingeräumt. Es reicht nicht, ihn auf null zu
+            lassen und dann mal zu schauen.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
@@ -313,7 +306,7 @@ const DispoUndSchulden = () => (
           />
         </div>
         <Fliesstext>
-          <p>Weg 1 ist die bessere Version, sagt Hourani: Du löst den Dispo in einem Schritt ab. So gehst du vor:</p>
+          <p>Weg 1 ist die bessere Version, sagen Gelehrte: Du löst den Dispo in einem Schritt ab. So gehst du vor:</p>
           <ol>
             <li>
               <strong>Eigenes Vermögen einsetzen.</strong> Rücklagen, Goldschmuck, altes Mahr-Gold, ein Sparbuch: alles, was da ist. Gelehrte sagen deutlich: Wer Vermögen hat und im Dispo
@@ -331,7 +324,7 @@ const DispoUndSchulden = () => (
             </li>
           </ol>
           <p>„Das ist meine Rücklage“ zählt hier nicht, denn eine Rücklage neben einer Zinsschuld ist keine Rücklage, sondern ein Aufschub.</p>
-          <p>Hourani begründet das Kündigen so: Du gibst dir selbst nicht mehr die Möglichkeit, wieder ins Minus zu gehen.</p>
+          <p>Nur auf null zu kommen reicht nicht. Solange der Rahmen steht, ist die Tür offen, und irgendwann geht jemand hindurch.</p>
         </Fliesstext>
       </section>
 
@@ -342,7 +335,7 @@ const DispoUndSchulden = () => (
         <H2 id={H.berater.id}>{H.berater.text}</H2>
         <Fliesstext>
           <p>Er wird dir abraten, denn die Bank lebt von diesen Zinsen. Vielleicht hörst du, der Dispo sei gut für alle Fälle.</p>
-          <p>Bleib beim Kündigen. Hourani rät, hier sehr strikt zu sein (ilmCast Ep. 13). Es ist dein Konto.</p>
+          <p>Bleib beim Kündigen. Es ist dein Konto.</p>
         </Fliesstext>
       </section>
 
@@ -353,15 +346,14 @@ const DispoUndSchulden = () => (
           <p>Plane realistisch. Du wirst nicht in einem Monat auf null kommen, denn du hast Fixkosten und laufende Ausgaben, und das Minus wächst währenddessen weiter.</p>
           <ol>
             <li>
-              <strong>Ausgaben senken.</strong> Gürtel enger schnallen, sagt Hourani: Streich Abos und Verträge, die niemand nutzt.
+              <strong>Ausgaben senken.</strong> Nicht alles auf einmal, aber ernsthaft: Streich Abos, Lieferdienste und Verträge, die niemand nutzt.
             </li>
             <li>
-              <strong>Das Minus in festen Schritten abbauen.</strong> Hourani nennt 200 bis 300 € im Monat für eine Familie mit Kindern und 400 bis 500 € für Alleinstehende oder Paare
-              ohne Kinder. Das ist eine Einschätzung, keine Vorgabe.
+              <strong>Das Minus in festen Schritten abbauen.</strong> Gelehrte nennen etwa 200 bis 300 € im Monat für eine Familie mit Kindern und etwa 400 bis 500 € für Alleinstehende oder
+              Paare ohne Kinder. Das sind Erfahrungswerte, keine Vorgaben.
             </li>
             <li>
-              <strong>Das Limit senken lassen.</strong> Bist du dauerhaft unter einer Schwelle, bitte die Bank, dein Limit zu senken. Lüg dabei nicht, denn Lügen ist haram, sagt
-              Hourani. Eine Absprache mit einer Schuldnerberatung kannst du nennen, wenn sie stimmt.
+              <strong>Das Limit senken lassen.</strong> Bist du dauerhaft unter einer Schwelle, bitte die Bank, dein Limit zu senken. Lüg dabei nicht. Eine Absprache mit einer Schuldnerberatung kannst du nennen, wenn sie stimmt.
             </li>
             <li>
               <strong>Bei null kündigen.</strong> Derselbe letzte Schritt wie bei Weg 1. Ohne ihn ist die Arbeit von Monaten nach einer teuren Reparatur wieder weg.
@@ -373,7 +365,7 @@ const DispoUndSchulden = () => (
           <p>
             Auf dein Minus laufen weiter Zinsen, während du tilgst. Zahlst du 100 € im Monat zurück und baust 30 € Zinsen auf, tilgst du in Wahrheit 70 €. Das Beispiel ist erfunden.
           </p>
-          <p>Diese Differenz zieht dich laut Hourani nach unten, bis du am Limit der Bank bist. Den Zinssatz findest du im Preis- und Leistungsverzeichnis deiner Bank.</p>
+          <p>Genau diese Differenz zieht Leute über Jahre bis an das Limit, das die Bank ihnen eingeräumt hat. Den Zinssatz findest du im Preis- und Leistungsverzeichnis deiner Bank.</p>
         </Fliesstext>
       </section>
 
@@ -381,10 +373,8 @@ const DispoUndSchulden = () => (
         <H2 id={H.verboten.id}>{H.verboten.text}</H2>
         <Fliesstext>
           <p>Nein. Schulden zu machen ist nicht verboten, aber auch nicht frei. Verboten ist der Zins, nicht die Schuld.</p>
-          <p>
-            Gelehrte sagen, dass das Urteil von Person zu Person abweicht und je nach Lage jedes der fünf Urteile annehmen kann. Es kann verpflichtend sein, sich Geld zu leihen, etwa um eine
-            Familie zu ernähren. Es kann erlaubt sein. Und es kann verpönt sein.
-          </p>
+          <p>Gelehrte sagen, dass das Urteil von Person zu Person abweicht und je nach Lage jedes der fünf Urteile annehmen kann.</p>
+          <p>Es kann verpflichtend sein, sich Geld zu leihen, etwa um eine Familie zu ernähren. Es kann erlaubt sein. Und es kann verpönt sein.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -403,6 +393,10 @@ const DispoUndSchulden = () => (
         <Fliesstext>
           <p>Als Grundhaltung sagen Gelehrte: verpönt, weil Schulden gefährlich sind. Verboten sind sie nicht.</p>
           <p>Es sollte aber einen Grund geben, und man sollte sich dem Thema so weit wie möglich entziehen.</p>
+          <p>
+            <strong>Verpönt (Makruh):</strong> Eine Handlung, die nicht verboten ist, von der man aber besser lässt.
+          </p>
+          <p>Wer sie unterlässt, wird dafür belohnt; wer sie tut, wird nicht bestraft. Zwischen erlaubt und verboten liegt dieses Feld, und Schulden liegen als Grundhaltung darin.</p>
           <p>
             Eine Schuld ist das Recht eines anderen Menschen. Sie erlischt nur durch Begleichen oder durch Erlass des Gläubigers, eine dritte Möglichkeit gibt es nicht.
           </p>
@@ -425,6 +419,7 @@ const DispoUndSchulden = () => (
             <li>Zuerst alles, was verzinst ist, etwa der Dispo oder ein Ratenkredit. Hier kostet jeder Tag Geld.</li>
             <li>Danach zinslose Schulden bei Menschen. Sie kosten nichts, sind aber das Recht einer Person.</li>
             <li>Kaufverträge in Raten ohne Zins laufen weiter wie vereinbart.</li>
+            <li>Ein offener Mahr ist eine Schuld wie jede andere. Wer ihn versprochen hat, schuldet ihn, auch wenn nie darüber gesprochen wird.</li>
             <li>Nimm keine neue verzinste Schuld auf, um eine alte zu bedienen. Du verschiebst nur, was ohnehin fällig wird.</li>
           </ul>
           <p>Schreib auf, was du wem schuldest, mit Betrag und Datum. Nicht für die Bank, sondern für deine Familie. Was niemand weiß, kann niemand begleichen.</p>

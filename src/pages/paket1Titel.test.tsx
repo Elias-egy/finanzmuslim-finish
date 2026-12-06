@@ -24,8 +24,8 @@ const SEITEN = [
   {
     pfad: "/blog/maysir",
     Seite: Maysir,
-    title: "Sportwetten haram? Lotto, Wetten und Glücksspiel im Islam",
-    h1: "Sportwetten haram? Was im Islam als Glücksspiel gilt",
+    title: "Sportwetten haram? Maysir: was als Glücksspiel gilt",
+    h1: "Sportwetten haram? Was Maysir ist und was im Islam als Glücksspiel gilt",
     h2: [],
   },
   {

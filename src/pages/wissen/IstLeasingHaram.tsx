@@ -3,7 +3,7 @@ import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 import Seo from "@/components/Seo";
 import { kursStand } from "@/lib/kurse";
 import { PLATZ1, polster, zahlAus } from "@/lib/polster";
-import { BIO, Etikett, euro, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, Video, videoClips, YOUTUBE } from "@/components/blog/bausteine";
+import { BIO, Etikett, euro, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, Tauschbild, Video, videoClips, YOUTUBE } from "@/components/blog/bausteine";
 import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
@@ -20,6 +20,7 @@ import {
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { KAPITEL_LEASING, VIDEO_LEASING } from "@/data/blogVideos";
+import { rechnung } from "@/data/autoAboCheck";
 import { depotAnzahl } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { beitragName } from "@/data/wissenBeitraege";
@@ -53,7 +54,7 @@ const TABELLE_KLASSE =
  * H1: Hauptwort vorn, danach die gemessene Fassung (titel.tsv, Entscheid „zurück zur Fassung mit der besten Klickrate“: 10 Klicks bei 219 Einblendungen, 4,6 %),
  * mit Jahr in der H1 (05-system Regel 4, Muslim-Thema: Jahr nur in der H1).
  */
-export const TITEL = "Ist Leasing haram? Wann es halal ist 2026: 5 Punkte";
+export const TITEL = "Ist Leasing haram? Wann es 2026 halal ist: 5 Punkte";
 /** Title-Tag: die gemessene Live-Fassung (titel.tsv), 46 Zeichen, ohne Jahr. */
 export const TITLE_TAG = "Ist Leasing haram? Wann es halal ist: 5 Punkte";
 export const META =
@@ -94,13 +95,15 @@ const INHALT: InhaltEintrag[] = [
 type Ton = "gruen" | "rot";
 
 /** Fünf Wege zum Auto, Einordnung wie in den Abschnitten unten (STATION-BEITRAG.md SEO48-04). `ziel` ist die Überschrift des Abschnitts. */
-const WEGE: { weg: string; marke: string; ton: Ton; zahlst: string; haken: string; ende: string; ziel: string }[] = [
+const WEGE: { weg: string; marke: string; ton: Ton; besonders: string; zahlst: string; haken: string; passt: string; ende: string; ziel: string }[] = [
   {
     weg: "Auto-Abo",
     marke: "geht mit Prüfung",
     ton: "gruen",
+    besonders: "Die halal Form des Leasings",
     zahlst: "Eine Rate, Versicherung, Steuer und Wartung sind drin",
     haken: "Die Rate ist höher als beim Leasing",
+    passt: "Wer neu fahren und nichts selbst regeln will",
     ende: "Das Auto geht zurück",
     ziel: H.abo.id,
   },
@@ -108,8 +111,10 @@ const WEGE: { weg: string; marke: string; ton: Ton; zahlst: string; haken: strin
     weg: "Gebraucht bar kaufen",
     marke: "klar erlaubt",
     ton: "gruen",
+    besonders: "Keine Rate, kein Vertrag mit Haken",
     zahlst: "Einmal den Kaufpreis",
     haken: "Du brauchst den ganzen Preis auf einmal",
+    passt: "Wer gespart hat und lange fährt",
     ende: "Das Auto gehört dir",
     ziel: H.ohneLeasing.id,
   },
@@ -117,8 +122,10 @@ const WEGE: { weg: string; marke: string; ton: Ton; zahlst: string; haken: strin
     weg: "Ratenkauf beim Händler",
     marke: "geht mit Prüfung",
     ton: "gruen",
+    besonders: "Fester Preis, keine Bank dazwischen",
     zahlst: "Feste Raten, der Preis steht vorher fest",
     haken: "Der Preis ist höher als bar",
+    passt: "Wer nicht alles auf einmal zahlen kann",
     ende: "Das Auto gehört dir",
     ziel: H.ohneLeasing.id,
   },
@@ -126,8 +133,10 @@ const WEGE: { weg: string; marke: string; ton: Ton; zahlst: string; haken: strin
     weg: "Leasing vom Autohaus",
     marke: "fällt weg",
     ton: "rot",
+    besonders: "Kleine Rate, neues Auto",
     zahlst: "Rate, dazu Versicherung, Steuer und Wartung",
     haken: "Du haftest für ein fremdes Auto",
+    passt: "Nur im Einzelfall, mit einem Gelehrten klären",
     ende: "Das Auto geht zurück",
     ziel: H.warum.id,
   },
@@ -135,8 +144,10 @@ const WEGE: { weg: string; marke: string; ton: Ton; zahlst: string; haken: strin
     weg: "Autokredit oder Ballonrate",
     marke: "fällt weg",
     ton: "rot",
+    besonders: "Kleine Raten, das Auto wird deins",
     zahlst: "Raten an die Bank, oft eine große Schlussrate",
     haken: "Ein Kredit mit Zins bei einer Bank",
+    passt: "Keinen, der halal bleiben will",
     ende: "Das Auto gehört dir",
     ziel: H.restwert.id,
   },
@@ -172,8 +183,13 @@ const PUNKTE: { punkt: string; gut: string; schlecht: string }[] = [
   },
 ];
 
-/** Raten des Hyundai IONIQ 5 (63 kWh) wie im Auto-Abo-Check (src/data/autoAboCheck.ts), abgerufen 05.11.2026. */
-export const IONIQ = { abo: 602, leasing: 399, anzahlung: 4000 };
+/** Raten des Hyundai IONIQ 5 (63 kWh), gelesen aus dem Auto-Abo-Check (src/data/autoAboCheck.ts, `rechnung`), abgerufen 05.11.2026, nie von Hand getippt. */
+const ABO_POSTEN = rechnung.wege[0].posten;
+const LEASING_POSTEN = rechnung.wege[1].posten;
+const jahresSumme = (posten: { betrag: number }[]) => posten.reduce((s, p) => s + p.betrag, 0);
+export const IONIQ = { abo: ABO_POSTEN[0].betrag / 12, leasing: LEASING_POSTEN[0].betrag / 12, anzahlung: LEASING_POSTEN[1].betrag * 4 };
+/** Wie viel das Abo im Jahr weniger kostet als Leasing, gerundet auf 10 €, gleiche Rechnung wie der Fazit-Satz des Auto-Abo-Checks. */
+const ABO_GUENSTIGER = Math.round((jahresSumme(LEASING_POSTEN) - jahresSumme(ABO_POSTEN)) / 10) * 10;
 export { polster };
 
 const nr1 = topDrei()[0];
@@ -229,7 +245,7 @@ export const FRAGEN: Frage[] = [
     frage: "Wie viel teurer ist ein Auto-Abo als Leasing?",
     antwort: [
       "Die Rate ist deutlich höher, weil Versicherung, Steuer und Wartung schon drin sind.",
-      "Rechnest du diese Kosten beim Leasing dazu, zahlst du für das Abo etwa 50 bis 100 € mehr im Monat.",
+      `Rechnest du diese Kosten und die Anzahlung beim Leasing dazu, kostet das Abo im Beispiel im Jahr rund ${euro(ABO_GUENSTIGER)} weniger (Stand 05.11.2026).`,
     ],
   },
   {
@@ -467,8 +483,10 @@ const IstLeasingHaram = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Zahl und Name aus den Daten, unter 300 Zeichen; die Money Page (Depot-Vergleich) im zweiten Absatz. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Ist Leasing haram? Beim üblichen Leasing aus dem Autohaus fast immer ja, denn du haftest für ein Auto, das dir nicht gehört. {GEHT} von {WEGE.length} Wegen zum Auto gehen, etwa das Auto-Abo.
+          Ist Leasing haram? Beim üblichen Leasing aus dem Autohaus fast immer ja, denn du haftest für ein Auto, das dir nicht gehört. {GEHT} von {WEGE.length} Wegen zum Auto gehen, wenn der
+          Vertrag stimmt, etwa das Auto-Abo.
         </p>
+        <p>Auch Leasing ohne Zinsen ist nicht automatisch halal.</p>
         <p>
           Die Rate, die du nicht ans Autohaus zahlst, legst du halal an. Welches Depot dafür passt, siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
@@ -488,7 +506,7 @@ const IstLeasingHaram = () => (
               <strong>Kein Zins heißt noch nicht halal.</strong> Es zählt, wer haftet und wer Versicherung, Steuer und Wartung zahlt.
             </li>
             <li>
-              <strong>Das Auto-Abo ist vom Aufbau her die halal Form.</strong> Der Anbieter zahlt die Nebenkosten. Dafür zahlst du unterm Strich etwa 50 bis 100 € mehr im Monat.
+              <strong>Das Auto-Abo ist vom Aufbau her die halal Form.</strong> Der Anbieter zahlt die Nebenkosten. Die Rate ist höher, im Beispiel mit allen Kosten gerechnet kostet das Abo im Jahr aber {euro(ABO_GUENSTIGER)} weniger.
             </li>
             <li>
               <strong>Jede Rate, die du nicht zahlst, kann wachsen.</strong> Der Rechner weiter unten zeigt, wie viel im Depot daraus geworden wäre.
@@ -505,8 +523,14 @@ const IstLeasingHaram = () => (
         <Fliesstext>
           <p>Beim üblichen Leasing aus dem Autohaus fast immer ja. Leasing heißt Miete: Jemandem gehört das Auto, du zahlst dafür, es zu nutzen.</p>
           <p>Weil das Auto ihm gehört, haftet der Vermieter dafür und darf die Haftung nicht auf dich schieben.</p>
+          <Tauschbild
+            anbieter="Leasingfirma"
+            beiDir
+            pflichten={["Haftung bei Schaden", "Versicherung, Vollkasko", "Steuer und Wartung"]}
+            notiz="Daran scheitert der Vertrag"
+          />
           <p>
-            Genau hier fallen die deutschen Verträge durch. Ein Gelehrter hat Verträge von Mercedes, BMW, Audi, VW und Sixt gelesen und keinen ohne die Klausel gefunden, dass du für das Auto
+            Genau hier fallen die deutschen Verträge durch. Ein Gelehrter hat acht oder neun Leasingverträge gelesen, unter anderem von Mercedes, BMW, Audi, VW und Sixt, und keinen ohne die Klausel gefunden, dass du für das Auto
             haftest.
           </p>
           <p>Wer die Haftung abgibt, verliert sein Recht auf die Rate.</p>
@@ -531,10 +555,13 @@ const IstLeasingHaram = () => (
         <Fliesstext>
           <p>Wem das Auto gehört, der trägt sein Risiko. Schiebt der Vertrag es dir zu, ist es keine Miete mehr.</p>
           <p>
-            Dass der Leasinggeber eine Vollkasko verlangt, ist eine eigene Frage. Mehr dazu unter <TL to="/blog/sind-versicherungen-haram">{beitragName("/blog/sind-versicherungen-haram")}</TL>.
+            Dass der Leasinggeber eine Vollkasko verlangt, ist nach einem Gelehrten eine zusätzliche Problematik. Mehr dazu unter <TL to="/blog/sind-versicherungen-haram">{beitragName("/blog/sind-versicherungen-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>
+
+      {/* Aufruf 2: Selbsttest, führt zum Check der Depots. */}
+      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.ohneZins.id}>{H.ohneZins.text}</H2>
@@ -550,9 +577,6 @@ const IstLeasingHaram = () => (
         <Video id={VIDEO.id} titel={VIDEO.titel} bild={VIDEO.bild} kapitel={KAPITEL} />
       </section>
 
-      {/* Aufruf 2: Selbsttest, führt zum Check der Depots. */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
-
       <section>
         <H2 id={H.wege.id}>{H.wege.text}</H2>
         <Fliesstext>
@@ -564,9 +588,20 @@ const IstLeasingHaram = () => (
           <RuhigeTabelle
             kompakt
             merkmalTitel="Weg"
-            beschriftung="Fünf Wege zum Auto: Einordnung, was du zahlst, Haken und wem das Auto am Ende gehört"
-            spalten={["Einordnung", "Du zahlst", "Haken", "Am Ende"]}
-            zeilen={WEGE.map((w) => ({ schluessel: w.weg, merkmal: <a href={`#${w.ziel}`}>{w.weg}</a>, werte: [w.marke, w.zahlst, w.haken, w.ende] }))}
+            beschriftung="Fünf Wege zum Auto: Einordnung, Besonderheit, was du zahlst, Haken, für wen er passt und wem das Auto am Ende gehört"
+            spalten={["Einordnung", "Du zahlst", "Haken", "Passt für"]}
+            zeilen={WEGE.map((w) => ({
+              schluessel: w.weg,
+              merkmal: (
+                <>
+                  <a href={`#${w.ziel}`}>{w.weg}</a>{" "}
+                  <span className="mt-1 block text-[14px] font-normal leading-snug text-muted-foreground">
+                    {w.besonders}. {w.ende}.
+                  </span>
+                </>
+              ),
+              werte: [w.marke, w.zahlst, w.haken, w.passt],
+            }))}
           />
         </div>
       </section>
@@ -576,6 +611,12 @@ const IstLeasingHaram = () => (
         <Fliesstext>
           <p>Ja, vom Aufbau her ist das Auto-Abo die halal Form des Leasings. Du zahlst die Rate und bekommst das Auto.</p>
           <p>Versicherung, Steuer, Wartung und Reparaturen bleiben beim Anbieter, er rechnet sie in deine Rate ein.</p>
+          <Tauschbild
+            anbieter="Abo-Anbieter"
+            beiDir={false}
+            pflichten={["Haftung bei Schaden", "Versicherung", "Steuer und Wartung"]}
+            notiz="In deiner Rate schon drin"
+          />
           <p>Du zahlst nur, was du selbst verbrauchst oder verursachst: Sprit oder Strom und einen Schaden, den du mit Absicht oder grob fahrlässig baust.</p>
           <p>
             Nicht jedes Auto-Abo ist automatisch halal. Geh vor der Unterschrift die fünf Punkte von oben durch, vor allem: Wer zahlt bei einem Schaden, den du nicht verursacht hast, und was kostet es,
@@ -586,10 +627,12 @@ const IstLeasingHaram = () => (
         <H3 id={H.kosten.id}>{H.kosten.text}</H3>
         <Fliesstext>
           <p>
-            Das Auto-Abo kostet dich mehr. Beim Hyundai IONIQ 5 sind es {euro(IONIQ.abo)} im Monat im Abo gegen {euro(IONIQ.leasing)} Leasingrate.
+            Die Abo-Rate ist höher. Beim Hyundai IONIQ 5 sind es {euro(IONIQ.abo)} im Monat im Abo gegen {euro(IONIQ.leasing)} Leasingrate.
           </p>
           <p>Beim Leasing kommen aber noch {euro(IONIQ.anzahlung)} Anzahlung, Versicherung, Steuer und Werkstatt dazu, im Abo ist das schon drin.</p>
-          <p>Unterm Strich zahlst du für das Abo etwa 50 bis 100&nbsp;€ mehr im Monat. Dafür trägst du kein Risiko für ein Auto, das dir nicht gehört.</p>
+          <p>
+            Rechnest du alles zusammen, kostet das Abo in diesem Beispiel im Jahr rund {euro(ABO_GUENSTIGER)} weniger als Leasing (Stand 05.11.2026). Dazu trägst du kein Risiko für ein Auto, das dir nicht gehört.
+          </p>
         </Fliesstext>
       </section>
 
@@ -639,7 +682,7 @@ const IstLeasingHaram = () => (
           <p>
             Gib deine Leasingrate ein. Links steht, was dir beim Leasing am Ende gehört. Rechts, was dieselbe Rate als Sparplan in {PLATZ1.name} gebracht hätte.
           </p>
-          <p>Das ist ein zertifizierter Halal ETF, also ein Fonds, der viele Firmen auf einmal kauft.</p>
+          <p>Das ist laut Anbieter ein Halal ETF, also ein Fonds, der viele Firmen auf einmal kauft.</p>
           {beispielWert() && (
             <p>
               Bei {BEISPIEL.rate}&nbsp;€ Rate über {BEISPIEL.monate} Monate gehört dir beim Leasing am Ende nichts. Als Sparplan wären es heute rund {beispielWert()}.
@@ -658,7 +701,7 @@ const IstLeasingHaram = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={NR_EINS_ETFS ? `${NR_EINS_ETFS} Halal-ETFs und Fonds.` : undefined}
+        satz={NR_EINS_ETFS ? `Laut Anbieter ${NR_EINS_ETFS} Halal-ETFs und Fonds.` : undefined}
         knopfText={`Zu ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

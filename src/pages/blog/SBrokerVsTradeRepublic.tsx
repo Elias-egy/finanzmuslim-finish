@@ -326,10 +326,11 @@ const FRAGEN: Frage[] = [
     antwort: [
       <>
         Bei Smartbroker+ kaufst du {smE.x} der {smE.y} Halal ETFs und Fonds aus unserem Vergleich, dazu alle {smS.y} islamischen Anleihen (Sukuk).
-        {DATEN_AUSSAGEN.smFehlenVierHsbc ? " Es fehlen die vier Halal ETFs von HSBC." : ""} Was die Fonds kosten, steht unter{" "}
-        <Base44Link href="/blog/halal-etf">{beitragName("/blog/halal-etf")}</Base44Link>.
+        {DATEN_AUSSAGEN.smFehlenVierHsbc ? " Es fehlen die vier Halal ETFs von HSBC." : ""}
       </>,
-      <>Bei Trade Republic sind es {trE.x} der {trE.y}.</>,
+      <>
+        Bei Trade Republic sind es {trE.x} der {trE.y}. Was die Fonds kosten, steht unter <Base44Link href="/blog/halal-etf">{beitragName("/blog/halal-etf")}</Base44Link>.
+      </>,
       <>
         Das sind iShares MSCI World Islamic, iShares MSCI Emerging Markets Islamic, iShares MSCI USA Islamic, Invesco Dow Jones Islamic Global Developed Markets, Invesco
         MSCI ACWI Islamic und HANetf Saturna Al-Kawthar.

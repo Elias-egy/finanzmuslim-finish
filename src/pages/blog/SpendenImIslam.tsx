@@ -1,4 +1,5 @@
 import Seo from "@/components/Seo";
+import { beitragName } from "@/data/wissenBeitraege";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
 import { Fliesstext, FragenOffen, H2, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
 import {
@@ -35,10 +36,10 @@ const TABELLE_KLASSE =
 /** Linktexte gleich dem Titel der Zielseite beziehungsweise dem Namen im Entwurf („Mehr dazu“); der Test prüft sie gegen die Seiten. */
 export const LINKTEXT = {
   zakat: "Zakat in 2026: was es ist, wer zahlt, wie viel und an wen",
-  bereinigung: "Aktienbereinigung",
+  bereinigung: beitragName("/blog/ertraege-reinigen"),
   zinsen: "Zinsen im Islam",
   rechner: "Zakat Rechner",
-} as const;
+};
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */

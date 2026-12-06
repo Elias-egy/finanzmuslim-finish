@@ -65,7 +65,7 @@ describe("/blog/halal-gold-kaufen", () => {
         "Darf ich Gold online kaufen?",
         "Ist ein Gold-ETF oder Gold-ETC halal?",
         "Welche Gold-ETCs haben ein Shariah-Zertifikat?",
-        "Ist ein Goldsparplan halal?",
+        "Ist ein Sparplan für Gold halal?",
         "Darf ich Altgold beim Juwelier in Zahlung geben?",
         "Was fällt bei Gold klar weg?",
         "Was wäre aus deinem Geld in Gold geworden?",
@@ -73,7 +73,7 @@ describe("/blog/halal-gold-kaufen", () => {
         "Wie habe ich verglichen?",
         "Häufige Fragen zu Gold im Islam",
       ],
-      fragenWoertlich: ["Ist Gold haram?", "Ist ein Goldsparplan halal?"],
+      fragenWoertlich: ["Ist Gold haram?", "Ist ein Sparplan für Gold halal?"],
     });
   });
 
@@ -108,7 +108,7 @@ describe("/blog/halal-gold-kaufen", () => {
 
   it("Links: Edelmetall-Vergleich (Linkplan), Zakat-Rechner, Zakat auf Aktien, ETF und Krypto, Nisab, nur Adressen, die es gibt", () => {
     const c = zeige();
-    pruefeLinks(c, { pflicht: ["/vergleich/edelmetalle", "/zakat-rechner", "/blog/zakat-auf-aktien-etf-krypto", "/blog/nisab", "/blog/halal-etf", "/inflationsrechner"] });
+    pruefeLinks(c, { pflicht: ["/vergleich/edelmetalle", "/zakat-rechner", "/blog/zakat-auf-aktien-etf-krypto", "/blog/nisab", "/blog/halal-etf", "/inflationsrechner", "/blog/goldsparplan"] });
   });
 
   it("Rechner: Betrag, Häufigkeit, Gold-ETC und drei Zeiträume; Prüfbericht als Bild mit Beschreibung", () => {
@@ -135,6 +135,34 @@ describe("/blog/halal-gold-kaufen", () => {
     expect(t).not.toMatch(/Hourani|Ibn Abidin|Usmani/);
     expect(t).not.toMatch(/Nummer 1|Nr\. 1/);
     expect(t).toContain("sehen Gelehrte unterschiedlich");
+  });
+
+  it("Nacharbeit P2a: Urteil im ersten Satz und in der Meta nur mit Gelehrten, Anbieter-Aussagen mit „laut Anbieter“, kein „Goldsparplan“ in einer H2", () => {
+    const c = zeige();
+    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain("Nach einem Gelehrten ist Gold kaufen erlaubt");
+    expect(META).toContain("Nach einem Gelehrten ist Gold kaufen erlaubt");
+    const t = nb(c.querySelector('[data-vorlage="beitragstext"]')!.textContent);
+    expect(t).toContain("Laut Anbieter liegen hinter jedem echte Barren im Tresor");
+    expect(t).toContain("Laut Anbieter liegt hinter den guten echtes Metall im Tresor");
+    expect(t).toContain("Laut Anbieter liegt das Gold im Tresor der Royal Mint");
+    expect(t).toContain("Laut INAIA wird der Gold- und Silbersparplan von Minhaj Shari'ah Financial Advisory in Dubai nach den AAOIFI-Kriterien geprüft");
+    expect(t).not.toMatch(/INAIA aus Deutschland lässt/);
+    for (const h of c.querySelectorAll("h2")) expect(h.textContent, "Hauptwort von /blog/goldsparplan nicht in einer H2").not.toMatch(/goldsparplan/i);
+    expect(c.querySelector('a[href="/blog/goldsparplan"]')).not.toBeNull();
+  });
+
+  it("Nacharbeit P2a: alte FAQ-Fragen zurück (online, Gold-ETF halal, Altgold), Produktbilder und Depots je Gold-ETC, Rechtshinweis in zwei Absätzen", () => {
+    const c = zeige();
+    const fragen = FRAGEN.map((f) => f.frage);
+    for (const f of ["Darf ich Gold online kaufen?", "Ist ein Gold-ETF oder Gold-ETC halal?", "Darf ich Altgold beim Juwelier in Zahlung geben?"]) expect(fragen).toContain(f);
+    expect(fragen.join(" ")).not.toMatch(/Goldsparplan/);
+    const eintraege = [...c.querySelectorAll('article[data-vorlage="eintrag"]')];
+    for (const e of eintraege) {
+      expect(e.querySelector('img[src^="/bilder/blog/halal-gold-kaufen/"]'), "Produktbild").not.toBeNull();
+      expect(e.textContent).toMatch(/Depots: /);
+    }
+    const hinweis = nb(c.textContent);
+    expect(hinweis).toContain("Er ist keine Fatwa");
   });
 
   it("Länge: Bestenliste 2.400 bis 3.600 Wörter (Zählung wie der Prüftext)", () => {

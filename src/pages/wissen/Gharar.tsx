@@ -18,6 +18,7 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { IlluGharar } from "@/components/illu";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/gharar, Umbau in die Form „Wissensbeitrag und Erklärer“ (SEO107 Nacht, 06.12.2026, Bau-Helfer W5, Zeile L49 der Bauliste,
@@ -285,7 +286,7 @@ const Gharar = () => (
           <p>Es kann irreführend sein, wenn man das Thema nicht von Grund auf studiert hat. Manche Gelehrte zählen bestimmte Gharar-Transaktionen zum Glücksspiel.</p>
           <p>Andere bezeichnen das Glücksspiel selten auch als Gharar. Es kommt darauf an, wie sie es vorher definiert haben.</p>
           <p>
-            Das Wort des Korans für Glücksspiel ist Maysir. Alles dazu steht unter <TL to="/blog/maysir">Sportwetten haram?</TL>
+            Das Wort des Korans für Glücksspiel ist Maysir. Alles dazu steht unter <TL to="/blog/maysir">{beitragName("/blog/maysir")}</TL>.
           </p>
         </Fliesstext>
       </section>

@@ -112,7 +112,7 @@ describe("/blog/dispo-und-schulden", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/dispo-und-schulden", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(8);
+    expect(FRAGEN.length).toBe(7);
     expect(FRAGEN.map((f) => f.frage)).toContain("Muss ich mein Gold verkaufen, um den Dispo zu tilgen?");
   });
 
@@ -121,7 +121,7 @@ describe("/blog/dispo-und-schulden", () => {
     const t = nb(c.textContent);
     expect(t).toContain("Ein Konto, laut Anbieter ohne Dispo ab Start");
     expect(t).not.toContain("auf dem du nicht ins Minus kommst");
-    expect(t).not.toMatch(/nicht ins Minus gehen|nicht mehr im Haram|Testament bis zu einem Drittel/);
+    expect(t).not.toMatch(/nicht ins Minus gehen|nicht mehr im Haram|Testament bis zu einem Drittel|zwei Tage im Minus|Lügen ist haram/);
     expect(t).toContain("Wer später wieder kann, sollte deshalb nachzahlen.");
     expect(t).toContain("Gelehrte sagen deutlich: Wer Vermögen hat und im Dispo bleibt, ist verpflichtet, es einzusetzen.");
     for (const h of c.querySelectorAll("h2")) expect(nb(h.textContent)).not.toMatch(/Gold verkaufen/);

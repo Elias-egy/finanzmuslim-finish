@@ -147,7 +147,7 @@ export const FRAGEN: Frage[] = [
       "Nein, das sind zwei verschiedene Dinge. Zakat ist eine Pflicht auf dein Vermögen, für die du Lohn erwartest.",
       "Die Bereinigung gibt einen Ertragsanteil zurück, der dir nie zustand, und wird nicht angerechnet.",
       <>
-        Beides fällt praktischerweise auf denselben Termin, weil du die Zahlen ohnehin vor dir hast. Mehr dazu steht unter <TL to="/blog/ertraege-reinigen">Aktienbereinigung</TL>.
+        Beides fällt praktischerweise auf denselben Termin, weil du die Zahlen ohnehin vor dir hast. Mehr dazu steht unter <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>.
       </>,
     ],
   },
@@ -460,7 +460,7 @@ const ZakatAufAktienEtfKrypto = () => (
           </ul>
           <p>Der Unterschied zur Bereinigung ist wichtig genug, um ihn einmal auszuschreiben: Zakat ist eine Pflicht auf dein Vermögen, für die du Lohn erwartest.</p>
           <p>
-            Die Bereinigung gibt einen Anteil zurück, der dir nie zustand. Beides wird getrennt gerechnet, siehe <TL to="/blog/ertraege-reinigen">Aktienbereinigung</TL>.
+            Die Bereinigung gibt einen Anteil zurück, der dir nie zustand. Beides wird getrennt gerechnet, siehe <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>.
           </p>
         </Fliesstext>
       </section>

@@ -1,4 +1,3 @@
-import { etfListe } from "@/data/halalEtfListe";
 
 /**
  * Ankertexte der Textlinks in den Blogbeiträgen auf die Vergleiche (SEO81, nach data/seo/LINKS.md „Ankertexte ohne Suchwort“,
@@ -26,10 +25,13 @@ export const ANKER_VERGLEICH = {
  * /blog/trade-republic-halal (B1 Paket 1). SEO107 E3: der Anker ist jetzt der Title-Tag der Seite („Trade Republic Zinsen deaktivieren: ist es dann halal?“),
  * weil Linktext und Titel der Zielseite gleich sind (Regel 27). Bewusst getrennt von ANKER_VERGLEICH, das nur die Vergleichsseiten zählt.
  */
+/** Zahl der ETFs im Beitrag /blog/halal-etf (ohne den Sukuk-ETF). Hier fest, weil diese Datei keine Vergleichsdaten laden darf (beitragSeiteGewicht.test.ts); ankertexteBeitraege.test.ts hält sie gleich der Liste der Seite. */
+export const HALAL_ETF_ANZAHL = 7;
+
 export const ANKER_BEITRAG = {
   /* SEO107 E3 (Regel 27, Linktext = Titel der Zielseite): der Title-Tag der Seite, der Test ankertexteBeitraege.test.tsx hält beide gleich. */
   "/blog/trade-republic-halal": "Trade Republic Zinsen deaktivieren: ist es dann halal?",
-  /* Title-Tag von /blog/halal-etf, die Zahl aus der Liste wie in HalalEtf.tsx (TITLE_TAG); für Fuß, Menü und Karten mit kurzem Platz. */
-  "/blog/halal-etf": `Halal ETF 2026: die ${etfListe.length} besten Islamic ETFs im Vergleich`,
+  /* Title-Tag von /blog/halal-etf, die Zahl HALAL_ETF_ANZAHL wie in HalalEtf.tsx (TITLE_TAG); für Fuß, Menü und Karten mit kurzem Platz. */
+  "/blog/halal-etf": `Halal ETF 2026: die ${HALAL_ETF_ANZAHL} besten Islamic ETFs im Vergleich`,
   "/blog/scalable-capital-vs-trade-republic": "Scalable Capital vs Trade Republic",
 } as const;

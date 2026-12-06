@@ -46,6 +46,7 @@ import {
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl } from "@/data/depotRatgeber";
+import { ANKER_GIRO, GIRO } from "@/pages/blog/bankDaten";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { beitragName } from "@/data/wissenBeitraege";
 
@@ -66,7 +67,7 @@ const ETF_SPARPLAN = "/vergleich/etf-sparplan";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag ist keine Fatwa und keine Versicherungs- oder Anlageberatung. Zu einzelnen Punkten gibt es abweichende Auffassungen, ob bei dir eine Notlage vorliegt, klärst du mit einem Gelehrten. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
+  "Dieser Beitrag ist keine Fatwa und keine Versicherungs- oder Anlageberatung. Zu einzelnen Punkten gibt es abweichende Auffassungen. Ob bei dir eine Notlage vorliegt, klärst du mit einem Gelehrten. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -85,11 +86,11 @@ export const META =
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
-  uebersicht: { id: "uebersicht", text: "Welche Versicherungen sind Pflicht und welche freiwillig?" },
+  uebersicht: { id: "uebersicht", text: "Welche Versicherungen gibt es auf einen Blick?" },
   warum: { id: "warum", text: "Warum sind Versicherungen haram?" },
   pflicht: { id: "pflicht", text: "Welche Versicherungen sind Pflicht und damit ausgenommen?" },
   kranken: { id: "krankenversicherung", text: "Ist die Krankenversicherung haram?" },
-  rechner: { id: "rechner", text: "Was wäre aus deinem Beitrag als Sparplan geworden?" },
+  rechner: { id: "rechner", text: "Beitrag oder Halal Investments: Was wäre aus deinem Beitrag geworden?" },
   notfall: { id: "notfall", text: "Wann ist eine freiwillige Versicherung erlaubt?" },
   leben: { id: "lebensversicherung", text: "Ist eine Lebensversicherung haram?" },
   bu: { id: "berufsunfaehigkeit", text: "Ist die Berufsunfähigkeitsversicherung haram?" },
@@ -266,7 +267,7 @@ export const FRAGEN: Frage[] = [
     frage: "Sind Versicherungen haram?",
     antwort: [
       "Freiwillige Versicherungen sieht die große Mehrheit der Gelehrten als haram, außer in einer Notlage. Pflicht ist ausgenommen.",
-      "Eine Versicherung auf Gegenseitigkeit mit richtigem Aufbau gilt als erlaubt.",
+      "Eine Versicherung auf Gegenseitigkeit mit richtigem Aufbau nennt ein Gelehrter erlaubt.",
     ],
   },
   {
@@ -331,21 +332,21 @@ export const FRAGEN: Frage[] = [
     frage: "Ist die Handyversicherung haram?",
     antwort: [
       "Sie ist freiwillig und folgt dem System jeder freiwilligen Versicherung.",
-      "Statt der Police legst du das Geld für ein neues Gerät selbst zurück.",
+      "Ob bei dir eine Notlage vorliegt, kann nur ein Gelehrter einschätzen.",
     ],
   },
   {
     frage: "Was ist eine Takaful Versicherung?",
     antwort: [
       "Takaful ist die Versicherung auf Gegenseitigkeit, wie sie das islamische Recht kennt. Alle zahlen in einen gemeinsamen Topf, wer einen Schaden hat, bekommt daraus etwas.",
-      "Mit richtigem Aufbau liegt sie im erlaubten Rahmen. Der Islam drängt nicht dazu.",
+      "Ein Gelehrter nennt sie bei richtigem Aufbau „im erlaubten Rahmen“. Der Islam drängt nicht dazu.",
     ],
   },
   {
     frage: "Brauche ich beim Leasing eine Vollkasko?",
     antwort: [
       <>
-        Beim Leasing zwingt dich der Geber zu einer Vollkasko. Das ist eine zusätzliche Problematik, mehr dazu unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
+        Beim Leasing zwingt dich der Geber zu einer Vollkasko. Ein Gelehrter nennt das eine zusätzliche Problematik, mehr dazu unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
       </>,
     ],
   },
@@ -363,10 +364,10 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Muss ich meine freiwilligen Versicherungen kündigen?",
+    frage: "Was mache ich mit meinen freiwilligen Versicherungen?",
     antwort: [
-      "Frag dich bei jedem Vertrag: Ist ein Schaden absehbar, den du selbst nicht tragen könntest? Dann frag einen Gelehrten.",
-      "Wenn nicht, klär mit ihm, wie du am besten rauskommst.",
+      "Frag dich bei jedem Vertrag: Ist ein Schaden absehbar, den du selbst nicht tragen könntest? Dann schildere das einem Gelehrten.",
+      "Ob und wie du aus einem Vertrag gehst, klärst du mit ihm.",
     ],
   },
   {
@@ -386,7 +387,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ist eine Versicherung auf Gegenseitigkeit erlaubt?",
     antwort: [
-      "Mit richtigem Aufbau ja, sie liegt im erlaubten Rahmen. Der Islam fördert Zusammenhalt, drängt aber nicht zu ihr.",
+      "Mit richtigem Aufbau nennt ein Gelehrter sie „im erlaubten Rahmen“. Der Islam fördert Zusammenhalt, drängt aber nicht zu ihr.",
       "Ob der Aufbau stimmt, klärst du mit einem Gelehrten.",
     ],
   },
@@ -668,8 +669,9 @@ const IstVersicherungHaram = () => (
           Sind Versicherungen haram? Eine freiwillige Versicherung sieht die große Mehrheit der Gelehrten als haram. {PFLICHT_ANZAHL} der {ARTEN.length} gängigen Arten sind Pflicht und
           ausgenommen, etwa die Krankenversicherung.
         </p>
+        <p>Eine islamische Versicherung gab es in Deutschland im April 2026 nicht zu kaufen. Was du sonst als Beitrag zahlst, legst du halal an.</p>
         <p>
-          Was du sonst als Beitrag zahlst, legst du halal an. Welches Depot dafür passt, siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+          Zum Beispiel bei {NR_EINS.name}, Platz {nr1.platz} von {depotAnzahl} Depots. Alle siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>
 
@@ -711,16 +713,26 @@ const IstVersicherungHaram = () => (
           <RuhigeTabelle
             kompakt
             merkmalTitel="Versicherung"
-            beschriftung="Zehn Versicherungen: Pflicht oder freiwillig, Einordnung, Besonderheit, Grund und was du tust"
-            spalten={["Pflicht oder freiwillig", "Einordnung", "Besonders", "Warum", "Was du tust"]}
+            beschriftung="Zehn Versicherungen: Pflicht oder freiwillig, Besonderheit, Einordnung, Grund und was du tust"
+            spalten={["Einordnung", "Warum", "Was du tust"]}
             zeilen={ARTEN.map((a) => ({
               schluessel: a.art,
-              merkmal: <a href={`#${a.ziel}`}>{a.art}</a>,
-              werte: [a.pflicht, a.marke, a.besonders, a.warum, a.tun],
+              merkmal: (
+                <>
+                  <a href={`#${a.ziel}`}>{a.art}</a>{" "}
+                  <span className="mt-1 block text-[14px] font-normal leading-snug text-muted-foreground">
+                    {a.pflicht}. {a.besonders}
+                  </span>
+                </>
+              ),
+              werte: [a.marke, a.warum, a.tun],
             }))}
           />
         </div>
       </section>
+
+      {/* Aufruf 2: Selbsttest, führt zum Check der Depots. */}
+      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.warum.id}>{H.warum.text}</H2>
@@ -741,9 +753,6 @@ const IstVersicherungHaram = () => (
         </Fliesstext>
         <Video id={VIDEO.id} titel={VIDEO.titel} bild="/bilder/blog/ist-versicherung-haram/video-versicherung-vorschau.webp" kapitel={KAPITEL} />
       </section>
-
-      {/* Aufruf 2: Selbsttest, führt zum Check der Depots. */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.pflicht.id}>{H.pflicht.text}</H2>
@@ -785,7 +794,7 @@ const IstVersicherungHaram = () => (
             Gib ein, was du im Monat für freiwillige Versicherungen zahlst. Links steht, was davon übrig ist, wenn kein Schaden kommt. Rechts, was derselbe Betrag als Sparplan in {PLATZ1.name}{" "}
             gebracht hätte.
           </p>
-          <p>Das ist ein zertifizierter Halal ETF, also ein Fonds, der viele Firmen auf einmal kauft.</p>
+          <p>Das ist laut Anbieter ein Halal ETF, also ein Fonds, der viele Firmen auf einmal kauft.</p>
         </Fliesstext>
         <Rechner />
         <Fliesstext>
@@ -828,7 +837,7 @@ const IstVersicherungHaram = () => (
             Für dich oder deine Familie vorsorgen kannst du stattdessen mit einem Sparplan auf einen Halal ETF. Das Geld bleibt deins, und du siehst jederzeit, was es wert ist.
           </p>
           <p>
-            Wer für die Familie vorsorgt, regelt auch das Erbe: <TL to="/blog/erbe">Islamisches Erbrecht</TL>.
+            Wer für die Familie vorsorgt, regelt auch das Erbe: <TL to="/blog/erbe">{beitragName("/blog/erbe")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -850,9 +859,6 @@ const IstVersicherungHaram = () => (
             Ja, wenn du wegen der Sache beitrittst. Im Mieterbund steckt oft ein Rechtsschutz, in der Gewerkschaft auch. Beim Paket gilt dasselbe, solange dein Ziel nicht die Versicherung ist.
           </p>
           <p>Trittst du bei, um an die Versicherung zu kommen, ist es dieselbe Sünde wie ein Abschluss.</p>
-          <p>
-            Warum beim Leasing eine Vollkasko verlangt wird, steht unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
-          </p>
         </Fliesstext>
       </section>
 
@@ -860,19 +866,14 @@ const IstVersicherungHaram = () => (
         <H2 id={H.anlegen.id}>{H.anlegen.text}</H2>
         <Fliesstext>
           <p>Du brauchst ein Depot und einen Sparplan auf einen Halal ETF. Das Geld bleibt deins und arbeitet für dich, auch wenn kein Schaden kommt.</p>
-          <ol>
-            <li>
-              <strong>Depot wählen.</strong> Im Vergleich siehst du {depotAnzahl} Depots. Platz {nr1.platz} ist {NR_EINS.name}, mit {NR_EINS_ETFS} Halal-ETFs und Fonds.
-            </li>
-            <li>
-              <strong>Sparplan einrichten.</strong> Wähle einen Halal ETF und trag den Betrag ein, den du sonst als Beitrag zahlst.
-            </li>
-            <li>
-              <strong>Monatlich anlegen.</strong> Der Sparplan zieht den Betrag jeden Monat vom Konto. Du musst nichts mehr tun.
-            </li>
-          </ol>
           <p>
-            Welche Fonds es gibt, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>. Die Grundlagen findest du unter <TL to="/blog/halal-investieren">Halal investieren</TL>.
+            <strong>Depot wählen.</strong> Im Vergleich siehst du {depotAnzahl} Depots. Platz {nr1.platz} ist {NR_EINS.name}, laut Anbieter mit {NR_EINS_ETFS} Halal-ETFs und Fonds.
+          </p>
+          <p>
+            <strong>Sparplan einrichten.</strong> Wähle einen Halal ETF und trag den Betrag ein, den du sonst als Beitrag zahlst. Der Sparplan zieht ihn danach jeden Monat vom Konto.
+          </p>
+          <p>
+            Welche Fonds es gibt, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>. Die Grundlagen findest du unter <TL to="/blog/halal-investieren">{beitragName("/blog/halal-investieren")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -884,10 +885,10 @@ const IstVersicherungHaram = () => (
             <strong>Nein, kaufen konntest du sie im April 2026 nicht.</strong> Eine islamische, also islamkonforme Versicherung heißt Takaful.
           </p>
           <p>
-            Die Takaful-Versicherung ist eine Versicherung auf Gegenseitigkeit. Mit richtigem Aufbau liegt sie im erlaubten Rahmen.
+            Die Takaful-Versicherung ist eine Versicherung auf Gegenseitigkeit. Ein Gelehrter nennt sie bei richtigem Aufbau „im erlaubten Rahmen“.
           </p>
           <p>
-            Erlaubt heißt hier: Du kannst sie nehmen, wenn es unbedingt sein muss, bei einem Schaden, der die Kraft jedes Einzelnen übersteigt, und mäßig. Der Islam drängt nicht dazu.
+            Erlaubt heißt nach ihm: Du kannst sie nehmen, wenn es unbedingt sein muss, bei einem Schaden, der die Kraft jedes Einzelnen übersteigt, und mäßig. Der Islam drängt nicht dazu.
           </p>
           <p>Alle zahlen in einen gemeinsamen Topf, und wer einen Schaden hat, bekommt daraus etwas. Es geht um Hilfe untereinander, nicht um Gewinn.</p>
         </Fliesstext>
@@ -906,7 +907,10 @@ const IstVersicherungHaram = () => (
           </p>
           <p>
             Mehr zum unsicheren Vertrag steht unter{" "}
-            <TL to="/blog/gharar">Was ist Gharar?</TL> und <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
+            <TL to="/blog/gharar">{beitragName("/blog/gharar")}</TL> und <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.
+          </p>
+          <p>
+            Wo das Glücksspiel beginnt, steht unter <TL to="/blog/maysir">{beitragName("/blog/maysir")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -920,6 +924,10 @@ const IstVersicherungHaram = () => (
           <p>
             <strong>Freiwillige durchgehen.</strong> Frag dich bei jedem Vertrag: Ist ein Schaden absehbar, den du selbst nicht tragen könntest? Dann frag einen Gelehrten. Wenn nicht, klär mit ihm,
             wie du am besten rauskommst.
+          </p>
+          <p>
+            <strong>Girokonto prüfen.</strong> Dein Geld auf dem Girokonto soll dir keine Zinsen bringen. Wie du das umstellst, steht unter{" "}
+            <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>, die Konten im <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
           <p>
             <strong>Ersparnisse aufbauen.</strong> Was du sonst als Beitrag zahlst, legst du als Sparplan an. Was das bringt, zeigt der <a href={`#${H.rechner.id}`}>Rechner oben</a>.
@@ -938,7 +946,7 @@ const IstVersicherungHaram = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={NR_EINS_ETFS ? `${NR_EINS_ETFS} Halal-ETFs und Fonds.` : undefined}
+        satz={NR_EINS_ETFS ? `Laut Anbieter ${NR_EINS_ETFS} Halal-ETFs und Fonds.` : undefined}
         knopfText={`Zu ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

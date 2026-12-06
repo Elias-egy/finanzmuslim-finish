@@ -850,12 +850,18 @@ const HalalEtf = () => {
             <p>Die ETFs dieser Liste tragen im vollen Namen den Zusatz UCITS ETF, also Fonds nach den Regeln der EU.</p>
             <p>
               Raus fliegt, womit eine Firma ihr Geld nicht verdienen darf: Banken, Versicherungen, Alkohol, Glücksspiel. Raus fliegt auch, wer zu viele
-              Schulden auf Zinsen hat. Welche Grenzen gelten, steht im Beitrag <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.
+              Schulden auf Zinsen hat.
+            </p>
+            <p>
+              Welche Grenzen gelten, steht im Beitrag <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.
             </p>
             {/* 03.12.2026 (SEO103-8, Tor S-LINKS-OBEN, Elias SEO54 „oben nur der passende Vergleich“): der Absatz stand im Einstieg vor dem ersten Anbieter-Link, jetzt hier, wortgleich. */}
             <p>
               Mehr dazu: <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>, <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL> und{" "}
               <TL to="/blog/halal-investieren">{beitragName("/blog/halal-investieren")}</TL>.
+            </p>
+            <p>
+              Welche Fehler am Anfang Geld kosten, steht unter <TL to="/blog/haeufige-fehler">{beitragName("/blog/haeufige-fehler")}</TL>.
             </p>
           </Fliesstext>
         </section>

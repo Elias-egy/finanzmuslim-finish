@@ -381,7 +381,7 @@ const IstBitcoinHalal = () => (
             <strong>Ob Bitcoin erlaubt ist, ist offen. Dass Hebel und Wetten wegfallen, ist es nicht.</strong>
           </p>
           <p>
-            Warum Wetten wegfallen, steht unter <TL to="/blog/maysir">Sportwetten haram?</TL> Wie es bei Hebel, Swap und Short aussieht, steht unter{" "}
+            Warum Wetten wegfallen, steht unter <TL to="/blog/maysir">{beitragName("/blog/maysir")}</TL>. Wie es bei Hebel, Swap und Short aussieht, steht unter{" "}
             <TL to="/blog/trading-forex-cfd">{beitragName("/blog/trading-forex-cfd")}</TL>.
           </p>
         </Fliesstext>

@@ -20,6 +20,7 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { IlluGold, IlluNisab } from "@/components/illu";
 import nisabDaten from "@/data/nisab.json";
 import { nisabEuro } from "@/lib/nisab";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/nisab, Umbau in die Form „Wissensbeitrag und Erklärer“ (SEO107 Nacht, 06.12.2026, Bau-Helfer W5, Zeile L47 der Bauliste,
@@ -395,7 +396,7 @@ const Nisab = () => (
           <p>Der sichere Weg sind Arme und Bedürftige. In einem Land ohne islamische Verwaltung bleibst du bei diesen beiden Gruppen.</p>
           <p>Falsch verteilte Zakat gilt als nicht gezahlt. Du müsstest sie dann noch einmal geben.</p>
           <p>
-            Neben der Zakat kann bei Aktien und ETFs ein zweiter Betrag anfallen, der unerlaubte Ertragsanteil. Wie die Rechnung dafür geht, steht unter <TL to="/blog/ertraege-reinigen">Dividenden reinigen</TL>.
+            Neben der Zakat kann bei Aktien und ETFs ein zweiter Betrag anfallen, der unerlaubte Ertragsanteil. Wie die Rechnung dafür geht, steht unter <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>.
           </p>
           <p>
             Den Begriff, um den sich alles dreht, klärt <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>. Gold als Anlage findest du unter <TL to="/blog/halal-gold-kaufen">Halal Gold kaufen</TL>.

@@ -50,7 +50,7 @@ const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 const SCHLUSS = {
-  titel: "Sparen statt Kredit: ein Konto ohne Dispo und Zinsen",
+  titel: "Sparen statt Kredit: ein Konto ohne Dispo, laut Anbieter ohne Zinsen",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -62,7 +62,6 @@ const SCHLUSS = {
 
 const NR_EINS_GRATIS = kontoGratis(NR_EINS.id);
 const NR_EINS_ZINS = zinsHinweis("girokonto", daten(NR_EINS.id)) ?? "";
-const NR_EINS_OHNE_ZINS_DISPO = NR_EINS.werte.zinsfreiAbStart === "gut" && NR_EINS.werte.keinDispoAbStart === "gut";
 /** Erstes Depot des Depot-Vergleichs (für den Sparplan), nie von Hand. */
 const DEPOT_EINS = topDrei()[0];
 /** Beispiel Ratenkauf: Auto bar und in Raten (Beispielzahlen, keine Daten eines Anbieters). */
@@ -84,12 +83,12 @@ const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   haram: { id: "kredit-haram-alternativen", text: "Ist ein Kredit haram und welche halal Alternativen gibt es?" },
   warum: { id: "warum", text: "Warum ist ein Kredit haram?" },
-  nullProzent: { id: "null-prozent", text: "Ist eine 0-Prozent-Finanzierung halal?" },
+  nullProzent: { id: "null-prozent", text: "Ist ein Kredit mit 0 Prozent halal?" },
   ohneZinsen: { id: "kredit-ohne-zinsen", text: "Kredit ohne Zinsen halal?" },
   ratenkauf: { id: "ratenkauf", text: "Ist der Ratenkauf beim Händler erlaubt?" },
   rechner: { id: "rechner", text: "Was kostet ein Kredit im Vergleich zum Sparplan?" },
   sparen: { id: "sparen", text: "Wie komme ich zu Auto oder Möbeln, ohne einen Kredit zu nehmen?" },
-  murabaha: { id: "murabaha", text: "Was ist Murabaha?" },
+  murabaha: { id: "kauf-ueber-die-bank", text: "Wann ist ein Kauf über die Bank kein Kredit?" },
   erkennen: { id: "zinsen-erkennen", text: "Woran erkenne ich Zinsen in einem Angebot?" },
   islamisch: { id: "islamischer-kredit", text: "Gibt es einen islamischen Kredit?" },
   deutschland: { id: "halal-kredit-deutschland", text: "Gibt es in Deutschland einen halal Kredit?" },
@@ -120,13 +119,13 @@ const INHALT: InhaltEintrag[] = [
 
 /** Sieben Wege zu Auto oder Wohnung: Einordnung, Grund und Handgriff, aus dem alten Beitrag; `ziel` ist der Abschnitt dazu. */
 const WEGE: { weg: string; marke: string; warum: string; tun: string; ziel: string }[] = [
-  { weg: "Kredit von der Bank", marke: "haram", warum: "Die Bank bekommt mehr zurück, als sie dir gegeben hat", tun: "Nicht unterschreiben, erst sparen", ziel: H.warum.id },
-  { weg: "0-Prozent-Finanzierung", marke: "haram", warum: "Sobald eine Bank dazwischen ist, bleibt es Zins", tun: "Nach dem Ratenpreis ohne Bank fragen", ziel: H.nullProzent.id },
-  { weg: "Kreditkarte in Raten", marke: "haram", warum: "Fürs Aufschieben verlangt die Bank Zinsen", tun: "Mit Debitkarte zahlen, sie bucht sofort ab", ziel: H.fragen.id },
+  { weg: "Erst sparen, dann kaufen", marke: "ohne Zins", warum: "Kein Zins, und alles gehört dir", tun: "Sparplan und Girokonto ohne Zinsen", ziel: H.sparen.id },
+  { weg: "Geld von Familie oder Freunden", marke: "ohne Aufschlag kein Zins", warum: "So wie gegeben, so bekommen", tun: "Kein Geschenk, bis alles zurück ist", ziel: H.ohneZinsen.id },
   { weg: "Ratenkauf beim Händler", marke: "erlaubt", warum: "Ein Kauf zwischen zwei Personen, kein Darlehen", tun: "Preis vor der Unterschrift festmachen", ziel: H.ratenkauf.id },
   { weg: "Kauf über die Bank (Murabaha)", marke: "je nach Vertrag", warum: "Nur erlaubt, wenn die Bank wirklich Eigentümerin ist", tun: "Nach dem Zertifikat fragen", ziel: H.murabaha.id },
-  { weg: "Geld von Familie oder Freunden", marke: "ohne Aufschlag kein Zins", warum: "So wie gegeben, so bekommen", tun: "Kein Geschenk, bis alles zurück ist", ziel: H.ohneZinsen.id },
-  { weg: "Erst sparen, dann kaufen", marke: "ohne Zins", warum: "Kein Zins, und alles gehört dir", tun: "Sparplan und Girokonto ohne Zinsen", ziel: H.sparen.id },
+  { weg: "Kredit von der Bank", marke: "haram", warum: "Die Bank bekommt mehr zurück, als sie dir gegeben hat", tun: "Nicht unterschreiben, erst sparen", ziel: H.warum.id },
+  { weg: "0-Prozent-Finanzierung", marke: "haram, wenn eine Bank dazwischen ist", warum: "Sobald eine Bank dazwischen ist, bleibt es Zins", tun: "Nach dem Ratenpreis ohne Bank fragen", ziel: H.nullProzent.id },
+  { weg: "Kreditkarte in Raten", marke: "haram", warum: "Fürs Aufschieben verlangt die Bank Zinsen", tun: "Mit Debitkarte zahlen, sie bucht sofort ab", ziel: H.fragen.id },
 ];
 
 const VIDEO = { id: "rtiipeOk5zw", titel: "Der Schnellste Weg als Muslim raus aus Schulden zu Kommen", hochgeladen: "2026-05-11" };
@@ -166,7 +165,7 @@ export const FRAGEN: Frage[] = [
   },
   {
     frage: "Welche Bank gibt Kredit ohne Zinsen?",
-    antwort: "2025 kannten Gelehrte in Deutschland keine Bank, die ein Auto oder ein Haus halal finanziert. Eine 0-Prozent-Finanzierung über eine Bank bleibt haram.",
+    antwort: "2025 kannte ein Gelehrter in Deutschland keine Bank, die ein Auto oder ein Haus halal finanziert. Eine 0-Prozent-Finanzierung, bei der eine Bank dazwischen ist, bleibt ein Kredit und damit haram.",
   },
   {
     frage: "Halal Kredit Auto: Wie kaufe ich ein Auto ohne Zinsen?",
@@ -239,7 +238,7 @@ export const DATEN_AUSSAGEN = {
   "Platz 1 der Depots hat einen Partnerlink": Boolean(DEPOT_EINS.anbieter.link),
   "Der Ratenpreis im Beispiel liegt über dem Barpreis": BEISPIEL_RATEN > BEISPIEL_BAR,
   "Der Kredit im Bild kostet mehr als er bringt": BEISPIEL_ZURUECK > BEISPIEL.betrag,
-  "Sieben Wege, drei davon haram": WEGE.length === 7 && WEGE.filter((x) => x.marke === "haram").length === 3,
+  "Sieben Wege, die ersten vier nicht haram, die letzten drei zuletzt (Elias 07.11.: nicht die ersten drei haram)": WEGE.length === 7 && WEGE.slice(0, 4).every((x) => !x.marke.startsWith("haram")) && WEGE.slice(4).every((x) => x.marke.startsWith("haram")),
 };
 
 /* ------------------------------------------------------------------ */
@@ -539,16 +538,16 @@ const HalalKreditOhneZinsen = () => (
               <strong>Zinsen sind haram, darüber sind sich die Gelehrten einig.</strong> Jeder Kredit, der dem Geldgeber mehr zurückbringt, ist Zins, auch wenn es nur ein Cent ist.
             </li>
             <li>
-              <strong>0 % ändert nichts.</strong> Sobald eine Bank dazwischen ist, bleibt es haram, egal was auf dem Schild steht.
+              <strong>0 % ändert nichts, wenn eine Bank dazwischen ist.</strong> Dann bleibt es haram, egal was auf dem Schild steht.
             </li>
             <li>
               <strong>Erlaubt ist der Ratenkauf ohne Bank.</strong> Du kaufst direkt beim Verkäufer, und der Preis steht vor der Unterschrift fest.
             </li>
             <li>
-              <strong>2025 kannten Gelehrte in Deutschland kein geprüftes Angebot.</strong> Weder für das Auto noch für das Haus. Frag bei jedem Anbieter nach dem Zertifikat einer anerkannten Stelle.
+              <strong>2025 kannte ein Gelehrter in Deutschland kein geprüftes Angebot.</strong> Weder für das Auto noch für das Haus. Frag bei jedem Anbieter nach dem Zertifikat einer anerkannten Stelle.
             </li>
             <li>
-              <strong>Der Dispo ist auch ein Kredit.</strong> Sobald du ins Minus rutschst, laufen Zinsen. Welche Konten ohne Zinsen und ohne Dispo auskommen, siehst du unter{" "}
+              <strong>Sparen kostet keinen Zins, der Dispo ist ein Kredit.</strong> Was du sonst an Zinsen zahlst, bleibt bei dir. Rutschst du ins Minus, laufen Zinsen. Welche Konten ohne Zinsen und ohne Dispo auskommen, siehst du unter{" "}
               <TL to={GIRO}>{ANKER_GIRO}</TL>.
             </li>
           </ul>
@@ -611,8 +610,11 @@ const HalalKreditOhneZinsen = () => (
         <H2 id={H.nullProzent.id}>{H.nullProzent.text}</H2>
         <Fliesstext>
           <p>
-            Nein. Das Autohaus schreibt 0 % drauf, bezahlt wird aber über eine Bank: Sie überweist dem Händler den Preis, und du zahlst ihr in Raten zurück. Sobald eine Bank dazwischen ist, bleibt es
-            haram.
+            Nicht, wenn eine Bank dazwischen ist. Das Autohaus schreibt 0 % drauf, bezahlt wird aber oft über eine Bank: Sie überweist dem Händler den Preis, und du zahlst ihr in Raten zurück. Dann ist es
+            ein Kredit, und der bleibt haram.
+          </p>
+          <p>
+            Zahlst du ohne Bank direkt beim Verkäufer in Raten, ist das ein Kauf. Mehr dazu steht unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
           </p>
           <p>Der Händler kann dafür von der Bank eine Provision bekommen. Ob die Bank ihren Aufschlag als Prozent oder als festen Betrag nimmt, ändert nichts.</p>
           <p>
@@ -682,7 +684,10 @@ const HalalKreditOhneZinsen = () => (
       <section>
         <H2 id={H.murabaha.id}>{H.murabaha.text}</H2>
         <Fliesstext>
-          <p>Bei Murabaha leiht dir die Bank kein Geld, sie kauft die Sache selbst. Danach verkauft sie dir das Auto mit einem Aufschlag, den du kennst, und du zahlst in Raten.</p>
+          <p>Bei einem Kauf über die Bank (Murabaha) leiht dir die Bank kein Geld, sie kauft die Sache selbst. Danach verkauft sie dir das Auto mit einem Aufschlag, den du kennst, und du zahlst in Raten.</p>
+          <p>
+            Wie Murabaha beim Haus aussieht und unter welchen Bedingungen es gilt, steht unter <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
+          </p>
           <p>
             <strong>Die Bank wird Eigentümerin.</strong> Sie kauft das Auto ganz, bevor sie es dir verkauft.
           </p>
@@ -725,9 +730,10 @@ const HalalKreditOhneZinsen = () => (
         <Fliesstext>
           <p>Auch eine Bank, die sich islamisch nennt, darf dir kein Geld gegen mehr Geld leihen. Möglich ist ein Kauf mit offenem Aufschlag wie bei Murabaha.</p>
           <p>Murabaha ist einer der Verträge des islamischen Finanzwesens, auf Englisch Islamic Banking.</p>
-          <p>In Deutschland gibt es eine Bank, die sich islamisch nennt, die KT Bank in Frankfurt. Ihre Baufinanzierung war für Gelehrte im September 2025 trotzdem keine halale Lösung.</p>
+          <p>Ein Gelehrter sagte im September 2025, die Baufinanzierung einer Bank, die sich islamisch nennt, sei keine halale Lösung. Einen Namen nannte er nicht.</p>
           <p>
-            Was ihr Konto kostet, steht unter <TL to="/blog/islamische-bank-deutschland">Islamische Bank Deutschland 2026: Es gibt nur eine, die KT Bank</TL>.
+            In Deutschland nennt sich die KT Bank in Frankfurt selbst islamisch. Was sie über sich schreibt und was ihr Konto kostet, steht unter{" "}
+            <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -736,12 +742,13 @@ const HalalKreditOhneZinsen = () => (
         <H2 id={H.deutschland.id}>{H.deutschland.text}</H2>
         <Fliesstext>
           <p>
-            <strong>Auto.</strong> Ende 2025 kannten Gelehrte kein Unternehmen, das Autos halal finanziert. Einen geprüften Halal-Bank-Kredit kannte man also nicht.
+            <strong>Auto.</strong> Ende 2025 kannte ein Gelehrter in Deutschland kein Unternehmen, das Autos halal finanziert. Einen geprüften Halal-Bank-Kredit kannte er also nicht.
           </p>
           <p>Manche Anbieter nennen es islamkonforme Finanzierung. Frag nach dem Zertifikat einer anerkannten Stelle, hinter der vertrauenswürdige Gelehrte stehen, und fehlt es, lass die Finger davon.</p>
           <p>
             Die Wege zum Auto stehen unter <TL to="/blog/auto-kaufen-ohne-zinsen">{beitragName("/blog/auto-kaufen-ohne-zinsen")}</TL>, zum Leasing unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
           </p>
+          <p>Die KT Bank bietet laut eigener Seite eine Fahrzeugfinanzierung an. Was sie dazu schreibt und welche zwei Fragen du ihr stellst, steht in der Anleitung zum Autokauf, die oben verlinkt ist.</p>
           <p>
             <strong>Haus.</strong> Eine halale Baufinanzierung bei einer Bank gab es im September 2025 nicht.
           </p>
@@ -825,7 +832,7 @@ const HalalKreditOhneZinsen = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_OHNE_ZINS_DISPO ? "Ohne Guthabenzinsen, Dispo nur auf Antrag." : undefined}
+        satz={NR_EINS_ZINS ? `Laut Anbieter: ${NR_EINS_ZINS}` : undefined}
         knopfText={`Zur ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

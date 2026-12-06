@@ -14,6 +14,8 @@ import {
   type InhaltEintrag,
   selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
+import { Bild } from "@/components/beitrag";
+import { IlluDepot, IlluDispo } from "@/components/illu";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl } from "@/data/depotRatgeber";
 import { giroOhneZinsen } from "@/data/giroRatgeber";
@@ -44,7 +46,7 @@ const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 const SCHLUSS = {
-  titel: "Ein Girokonto ohne Zinsen auf dem Guthaben",
+  titel: "Ein Girokonto ohne Zinsen auf dem Guthaben, laut Anbieter",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -84,7 +86,7 @@ const H = {
   tagesgeld: { id: "ist-tagesgeld-haram", text: "Ist Tagesgeld haram und was ist die Alternative?" },
   bonus: { id: "neukundenbonus", text: "Darf ich einen Neukundenbonus mitnehmen?" },
   normal: { id: "normale-bank", text: "Darf ich bei einer normalen Bank bleiben?" },
-  kt: { id: "kt-bank-alternative", text: "Ist die KT Bank eine Alternative zu meinem Konto?" },
+  kt: { id: "kt-bank-alternative", text: "Gibt es eine Bank, die nach islamischen Grundsätzen arbeitet?" },
   inflation: { id: "inflation", text: "Schützt ein Girokonto ohne Zinsen vor Inflation?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zum Girokonto ohne Zinsen" },
 } as const;
@@ -114,7 +116,7 @@ export const FRAGEN: Frage[] = [
       "Ein Urteil über dein Konto fälle ich hier nicht. Prüf bei deiner Sparkasse, ob dein Guthaben Zinsen bekommt und ob dir ein Dispo eingeräumt ist, und stell beides ab.",
       <>
         Welche Konten du laut Anbieter ohne Zinsen nutzt, steht im <TL to={GIRO}>{ANKER_GIRO}</TL>. Zur Hamburger Sparkasse steht mehr unter{" "}
-        <TL to="/blog/islamische-bank-deutschland">Islamische Bank Deutschland</TL>.
+        <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>.
       </>,
     ],
   },
@@ -122,14 +124,28 @@ export const FRAGEN: Frage[] = [
     frage: "Ist ein Girokonto bei einer normalen Bank haram?",
     antwort: [
       "Nach der Auffassung der Mehrheit ist dein Guthaben rechtlich ein Darlehen an die Bank.",
-      "Solange es keine gleichwertige Alternative gibt, die kann, was du brauchst, gilt das Konto nach dieser Sicht als nicht verboten, aber auch nicht als guter Zustand.",
+      "Solange es keine ernsthafte Alternative gibt, die kann, was du brauchst, gilt das Konto nach dieser Sicht als nicht verboten, aber auch nicht als guter Zustand. Gibt es eine gleichwertige Alternative, fällt nach dieser Sicht der Grund weg.",
       "Was du selbst unterschreibst, etwa einen Dispo oder ein Festgeld, verantwortest du in jedem Fall selbst.",
     ],
   },
   {
     frage: "Ist der Dispo schon Zins, wenn ich nur zwei Tage im Minus bin?",
     antwort: [
-      "Ja. Dispozinsen werden tagesgenau berechnet, es gibt keine Kulanzfrist. Der sicherste Weg ist, den Dispo aktiv auf null zu setzen, statt ihn nur nicht zu nutzen.",
+      "Ja. Dispozinsen werden tagesgenau berechnet, es gibt keine Kulanzfrist. Wer Rücklagen hat, ist gehalten, damit auszugleichen. Der sicherste Weg ist, den Dispo aktiv auf null zu setzen, statt ihn nur nicht zu nutzen.",
+    ],
+  },
+  {
+    frage: "Darf ich einen Neukundenbonus mitnehmen?",
+    antwort: [
+      "Wenn die Prämie daran hängt, dass du Geld einzahlst, eine Summe liegen lässt oder die Karte oft benutzt, ist sie ein Zuschlag auf dein Guthaben und damit dasselbe wie Zins.",
+      "Eine Weiterempfehlungsprämie ist etwas anderes, dort wird eine Leistung vergütet.",
+    ],
+  },
+  {
+    frage: "Reicht es, wenn ich die Zinsen vom Tagesgeldkonto weggebe?",
+    antwort: [
+      "Beim Girokonto fallen Zinsen an, ohne dass du sie wolltest. Ein Tagesgeld-, Festgeld- oder Sparkonto eröffnest du genau dafür.",
+      "Die Zinsen wegzugeben ändert nichts an dem Vertrag, den du dafür geschlossen hast. Solche Konten werden aufgelöst.",
     ],
   },
   {
@@ -143,9 +159,20 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
+    frage: "Gibt es ein islamisches Girokonto in Deutschland?",
+    antwort: [
+      "Die KT Bank AG in Frankfurt nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet. Wir haben sie nicht selbst ausprobiert und empfehlen sie nicht.",
+      "Die BaFin hat am 18.11.2026 gemeldet, dass sie Maßnahmen bei der Geldwäscheprävention angeordnet und zwei Bußgelder gegen die Bank festgesetzt hat.",
+      <>
+        Was Kunden über das Konto sagen, steht unter <TL to="/blog/kt-bank-erfahrungen">{beitragName("/blog/kt-bank-erfahrungen")}</TL>.
+      </>,
+    ],
+  },
+  {
     frage: "Ist eine Kreditkarte erlaubt?",
     antwort: [
-      "Bei einer Karte, die jeden Monat den vollen Betrag abbucht, fallen keine Zinsen an. Andere halten schon die Unterschrift unter einen Vertrag mit Zinsklausel für das Problem. Die Teilzahlung arbeitet in jedem Fall mit Zinsen.",
+      "Eine Karte, bei der der volle Betrag jeden Monat abgebucht wird und keine Zinsen anfallen, wird von vielen als unproblematisch angesehen. Andere halten schon die Unterschrift unter einen Vertrag mit Zinsklausel für das Problem.",
+      "Die Teilzahlungsfunktion arbeitet in jedem Fall mit Zinsen.",
       <>
         Am einfachsten ist eine Debitkarte, die sofort vom Konto abbucht. Mehr dazu unter <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>.
       </>,
@@ -319,6 +346,11 @@ const GirokontoOhneZinsen = () => (
       <section>
         <H2 id={H.umstellen.id}>{H.umstellen.text}</H2>
         <Fliesstext>
+          <p>
+            Ein Girokonto wickelt deinen Alltag ab. Du gibst dein Geld ab, die Bank hält es bereit, du holst es dir wieder. Ohne Konto ist ein Leben in Deutschland nicht möglich.</p>
+          <p>
+            Miete, Lohn, Versicherung, alles läuft darüber. Das Konto ist nicht das Problem. Fünf Funktionen daran sind es.
+          </p>
           <p>Fünf Dinge an einem Girokonto bringen Zinsen ins Spiel: der Dispo, Zinsen aufs Guthaben, die Kreditkarte mit Teilzahlung, Boni für Einlagen und angehängte Verträge.</p>
           <p>Alle fünf stellst du meist in zehn Minuten im Online-Banking ab, ohne mit jemandem zu sprechen. Der Reihe nach:</p>
           <ol>
@@ -348,9 +380,12 @@ const GirokontoOhneZinsen = () => (
         <H3 id={H.dispo.id}>{H.dispo.text}</H3>
         <Fliesstext>
           <p>Dispozinsen werden tagesgenau berechnet. Es gibt keinen Freibetrag von ein paar Tagen, schon der erste Tag im Minus kostet Zinsen.</p>
-          <p>Den Dispo nur nicht zu nutzen reicht nicht, solange er eingeräumt ist. Setz den Rahmen aktiv auf null. Die Bank rät davon ab, das ist ihr Geschäft. Es ist trotzdem dein Konto.</p>
+          <p>Den Dispo nur nicht zu nutzen reicht nicht, solange er eingeräumt ist. Setz den Rahmen aktiv auf null. Rechne damit, dass die Bank abrät, das ist ihr Geschäft. Es ist trotzdem dein Konto.</p>
+          <Bild text="Im Minus läuft der Zins jeden Tag mit. Nicht erst ab einer bestimmten Summe und nicht erst ab einer bestimmten Dauer.">
+            <IlluDispo />
+          </Bild>
           <p>
-            Hast du Rücklagen oder Geld auf einem anderen Konto, gleiche das Minus damit aus. Jeder neue Gang ins Minus zählt für sich. Wie du wieder herauskommst, steht unter{" "}
+            Hast du Rücklagen, Gold oder Geld auf einem anderen Konto, bist du gehalten, das Minus damit auszugleichen. Jeder neue Gang ins Minus zählt für sich. Wie du wieder herauskommst, steht unter{" "}
             <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>.
           </p>
         </Fliesstext>
@@ -359,13 +394,21 @@ const GirokontoOhneZinsen = () => (
       <section>
         <H2 id={H.tagesgeld.id}>{H.tagesgeld.text}</H2>
         <Fliesstext>
-          <p>Tagesgeld, Festgeld und Sparbuch löst du auf, denn sie zahlen dir einen festen Zins auf dein Geld.</p>
+          <p>Tagesgeld, Festgeld und Sparbuch löst du auf, denn sie zahlen dir einen festen Zins auf dein Geld. Für ein Sparkonto ohne Zinsen gilt dasselbe: Der Vertrag ist auf Zins gebaut.</p>
           <p>
-            Als Alternative legst du Geld in einem Depot an. In unserem Vergleich liegt {DEPOT_EINS.anbieter.name} auf Platz {DEPOT_EINS.platz} von {depotAnzahl} Depots.
+            Beim Girokonto lässt sich mit der Unvermeidbarkeit argumentieren. Bei einem Tagesgeldkonto, einem Festgeldkonto oder einem Sparbuch nicht. </p>
+          <p>
+            Diese Konten haben genau einen Zweck, und der steht in ihrem Namen: Geld hinlegen, damit es mehr wird.
           </p>
           <p>
-            Beim Girokonto fallen Zinsen an, ohne dass du sie wolltest. Ein Tagesgeldkonto eröffnest du dagegen genau dafür. Die Zinsen wegzugeben heilt nicht den Vertrag, den du
-            unterschrieben hast.
+            Reicht es nicht, die Zinsen einfach wegzugeben? Nein. Die Zinsen wegzugeben heilt nicht den Vertrag, den du unterschrieben hast.
+          </p>
+          <p>
+            Beim Girokonto fallen Zinsen an, ohne dass du sie wolltest. Ein Tagesgeldkonto eröffnest du dagegen genau dafür.
+          </p>
+          <p>
+            Als Alternative brauchst du kein Konto, sondern ein Depot, und das ist etwas anderes. In unserem Vergleich liegt {DEPOT_EINS.anbieter.name} auf Platz {DEPOT_EINS.platz} von{" "}
+            {depotAnzahl} Depots.
           </p>
           <p>
             Legt deine Bank ein Tagesgeld nur mit an, zahl dort nichts ein. Wo du statt Tagesgeld anlegst, siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
@@ -405,7 +448,7 @@ const GirokontoOhneZinsen = () => (
           <p>
             Brauchst du ein Konto für dein Gewerbe, schau unter <TL to="/vergleich/geschaeftskonto">{ANKER_VERGLEICH["/vergleich/geschaeftskonto"]}</TL>.
           </p>
-          <p>Beide Seiten sind sich in einem Punkt einig: Was du selbst unterschreibst, verantwortest du.</p>
+          <p>Beide Seiten sind sich in einem Punkt einig: Was du selbst unterschreibst, verantwortest du. Da hört jede Notwendigkeit auf.</p>
         </Fliesstext>
       </section>
 
@@ -415,26 +458,27 @@ const GirokontoOhneZinsen = () => (
           <p>Die KT Bank AG in Frankfurt nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet.</p>
           <p>Sie gehört zur türkischen Kuveyt Türk und baut ihr Islamic Banking nach eigener Angabe seit 2015 in Deutschland auf.</p>
           <p>
-            Vor einem Wechsel lies die Meldung der BaFin vom 18.11.2026: Sie hat bei der Bank „erneut erhebliche Mängel bei der Prävention von Geldwäsche und Terrorismusfinanzierung“
+            Vor einem Wechsel lies die{" "}
+            <a
+              href="https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Massnahmen/60b_KWG_84_WpIG_und_57_GwG/meldung_2026_11_18_kt_bank_ag.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              Meldung der BaFin vom 18.11.2026
+            </a>
+            : Sie hat bei der Bank „erneut erhebliche Mängel bei der Prävention von Geldwäsche und Terrorismusfinanzierung“
             festgestellt, Maßnahmen angeordnet und zwei Bußgelder festgesetzt.
           </p>
           <p>
-            Ich habe dort kein Konto und empfehle sie darum nicht. Was ihr Konto kostet, steht unter <TL to="/blog/islamische-bank-deutschland">Islamische Bank Deutschland</TL>.
+            Wir empfehlen sie nicht, weil wir sie nicht selbst ausprobiert haben.
+          </p>
+          <p>
+            Was das Konto kostet, steht unter <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>. Was Kunden über Konto und App sagen,
+            steht unter <TL to="/blog/kt-bank-erfahrungen">{beitragName("/blog/kt-bank-erfahrungen")}</TL>.
           </p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 3: Platz 1 des Girokonto-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_GRATIS ? `${NR_EINS.name}: ${NR_EINS_ZINS}` : undefined}
-        knopfText={`Zur ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <section>
         <H2 id={H.inflation.id}>{H.inflation.text}</H2>
@@ -450,11 +494,30 @@ const GirokontoOhneZinsen = () => (
           <p>
             In unserem Vergleich liegt {DEPOT_EINS.anbieter.name} auf Platz {DEPOT_EINS.platz} von {depotAnzahl} Depots, alle siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
           </p>
+          <Bild text="Auf dem Konto liegt Geld. Im Depot liegen Anteile. Der Unterschied entscheidet, ob dein Geld weniger wert wird oder nicht.">
+            <IlluDepot />
+          </Bild>
           <p>
-            Welche Anlagen du im Depot kaufst, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL> und <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
+            Welche Anlagen du im Depot kaufst, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>. Was beim Zins verboten ist, erklärt{" "}
+            <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.
+          </p>
+          <p>
+            Welche Fehler am Anfang Geld kosten, steht unter <TL to="/blog/haeufige-fehler">{beitragName("/blog/haeufige-fehler")}</TL>.
           </p>
         </Fliesstext>
       </section>
+
+      {/* Aufruf 3: Platz 1 des Girokonto-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
+      <Base44Aufruf
+        form="eins"
+        titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
+        satz={NR_EINS_GRATIS ? `Laut Anbieter: ${NR_EINS_ZINS}` : undefined}
+        knopfText={`Zur ${NR_EINS.name}`}
+        ziel={NR_EINS.link!}
+        partner
+        logos={[NR_EINS_LOGO]}
+        stelle="text-nr1"
+      />
 
       <PartnerHinweis />
 

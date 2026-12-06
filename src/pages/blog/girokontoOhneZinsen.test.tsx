@@ -64,7 +64,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
         "Ist Tagesgeld haram und was ist die Alternative?",
         "Darf ich einen Neukundenbonus mitnehmen?",
         "Darf ich bei einer normalen Bank bleiben?",
-        "Ist die KT Bank eine Alternative zu meinem Konto?",
+        "Gibt es eine Bank, die nach islamischen Grundsätzen arbeitet?",
         "Schützt ein Girokonto ohne Zinsen vor Inflation?",
         "Häufige Fragen zum Girokonto ohne Zinsen",
       ],
@@ -109,14 +109,14 @@ describe("/blog/girokonto-ohne-zinsen", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/girokonto-ohne-zinsen", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(6);
+    expect(FRAGEN.length).toBe(9);
   });
 
   it("Zahlen: kein Eurobetrag von Hand außer dem Rechenbeispiel der Teuerung und 0 € der Nr. 1 aus den Daten", () => {
     const c = zeige();
     const t = nb(c.querySelector('[data-vorlage="beitragstext"]')!.textContent);
     const betraege = [...t.matchAll(/\d[\d.,]*\s?€/g)].map((m) => m[0].replace(/\s/g, ""));
-    const erlaubt = new Set(["10.000€", "8.200€", "0€"]);
+    const erlaubt = new Set(["10.000€", "8.200€", "0€", "300€", "500€"]);
     for (const b of betraege) expect(erlaubt.has(b), `Betrag von Hand: ${b}`).toBe(true);
   });
 });

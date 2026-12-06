@@ -100,12 +100,14 @@ describe("Blog-Register", () => {
   });
 
   // SEO107 Nacht (E2): auch die 16 umgezogenen Wissensbeiträge tragen als Namen in der Übersicht wortgleich die H1 ihrer Seite.
-  it("der Name der 16 umgezogenen Wissensbeiträge ist wortgleich die H1 der Seite und das Datum der 6. Dezember 2026", () => {
+  it("der Name der 22 umgezogenen Wissensbeiträge ist wortgleich die H1 der Seite und das Datum der 6. Dezember 2026", () => {
     const umgezogen = [
       "girokonto-ohne-zinsen", "ist-versicherung-haram", "ist-leasing-haram", "halal-gold-kaufen",
       "halal-kredit-ohne-zinsen", "ratenzahlung-haram", "haus-kaufen-ohne-zinsen", "auto-kaufen-ohne-zinsen",
       "sukuk", "sind-aktien-halal", "trading-forex-cfd", "kreditkarte-halal",
       "zinsen-im-islam", "ist-bitcoin-halal", "zakat-auf-aktien-etf-krypto", "dispo-und-schulden",
+      // SEO107 E3: die sechs Seiten der Gruppe W5.
+      "nisab", "maysir", "erbe", "ertraege-reinigen", "gharar", "haeufige-fehler",
     ];
     for (const slug of umgezogen) {
       const b = wissenBeitraege.find((x) => x.slug === slug)!;

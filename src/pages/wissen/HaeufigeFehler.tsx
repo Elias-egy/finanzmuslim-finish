@@ -17,6 +17,7 @@ import {
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/haeufige-fehler, Umbau in die Form „Wissensbeitrag und Erklärer“ (SEO107 Nacht, 06.12.2026, Bau-Helfer W5, Zeile L50 der Bauliste,
@@ -308,7 +309,7 @@ const HaeufigeFehler = () => (
           <p>Hourani sagt: Haram-Einkünfte darf die Firma nicht behalten, sie müssen weggegeben werden. Tut die Firma es nicht, muss der Aktionär dieses Haram-Geld abführen.</p>
           <p>Du rechnest den Betrag selbst aus: unreine Einnahmen der Firma geteilt durch alle Aktien, mal deine Aktien.</p>
           <p>
-            Den Weg, die Rechnung und den Rechner findest du unter <TL to="/blog/ertraege-reinigen">Dividenden reinigen</TL> und im <TL to="/bereinigungsrechner">Bereinigungsrechner</TL>.
+            Den Weg, die Rechnung und den Rechner findest du unter <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL> und im <TL to="/bereinigungsrechner">Bereinigungsrechner</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -320,7 +321,7 @@ const HaeufigeFehler = () => (
           <p>Der Stichtag ist der Tag, an dem dein Vermögen den Nisab erreicht. Du notierst ihn in islamischer Zeitrechnung, denn das islamische Jahr ist circa elf Tage kürzer als das gregorianische.</p>
           <p>Vergeht ein Mondjahr, ist die Zakat Pflicht. Kein Gelehrter würde dich tadeln, wenn du sie zu früh bezahlst, sagt Hourani. Alle Gelehrten tadeln dich, wenn du sie zu spät bezahlst.</p>
           <p>
-            Wie viel es wird, zeigt der <TL to="/zakat-rechner">Zakat Rechner</TL>. Die Grenze erklärt <TL to="/blog/nisab">Nisab</TL>, die Aktien <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETF und Krypto</TL>.
+            Wie viel es wird, zeigt der <TL to="/zakat-rechner">Zakat Rechner</TL>. Die Grenze erklärt <TL to="/blog/nisab">{beitragName("/blog/nisab")}</TL>, die Aktien <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETF und Krypto</TL>.
           </p>
         </Fliesstext>
       </section>

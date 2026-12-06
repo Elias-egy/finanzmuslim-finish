@@ -50,6 +50,7 @@ describe("/blog/sind-versicherungen-haram", () => {
     pruefeAntwortZuerst(c, { hauptwort: "Sind Versicherungen haram", namen: ["Krankenversicherung"], moneyPage: "/vergleich/depot" });
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
     expect(erste).toContain("3 der 10 gängigen Arten sind Pflicht");
+    expect(nb(c.textContent)).toContain("Eine islamische Versicherung gab es in Deutschland im April 2026 nicht zu kaufen");
   });
 
   it("Überschriften: jede H2 eine Frage, die Frage der Zeile wörtlich in der FAQ, Absätze kurz, keine Verbotswörter, keine Gedankenstriche", () => {
@@ -57,11 +58,11 @@ describe("/blog/sind-versicherungen-haram", () => {
     pruefeAufbau(c, {
       h2: [
         "Kurz gesagt",
-        "Welche Versicherungen sind Pflicht und welche freiwillig?",
+        "Welche Versicherungen gibt es auf einen Blick?",
         "Warum sind Versicherungen haram?",
         "Welche Versicherungen sind Pflicht und damit ausgenommen?",
         "Ist die Krankenversicherung haram?",
-        "Was wäre aus deinem Beitrag als Sparplan geworden?",
+        "Beitrag oder Halal Investments: Was wäre aus deinem Beitrag geworden?",
         "Wann ist eine freiwillige Versicherung erlaubt?",
         "Ist eine Lebensversicherung haram?",
         "Ist die Berufsunfähigkeitsversicherung haram?",

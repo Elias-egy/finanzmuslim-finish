@@ -31,7 +31,7 @@ describe("/blog/ist-leasing-haram", () => {
 
   it("Kopf: Hauptwort vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Depot, F-Bild", () => {
     const c = zeige();
-    expect(TITEL).toBe("Ist Leasing haram? Wann es halal ist 2026: 5 Punkte");
+    expect(TITEL).toBe("Ist Leasing haram? Wann es 2026 halal ist: 5 Punkte");
     expect(TITLE_TAG).toBe("Ist Leasing haram? Wann es halal ist: 5 Punkte");
     pruefeKopf(c, {
       hauptwort: "Ist Leasing haram",
@@ -137,7 +137,8 @@ describe("/blog/ist-leasing-haram", () => {
     const t = nb(kopie.textContent);
     const betraege = [...t.matchAll(/\d[\d.,]*\s?€/g)].map((m) => m[0].replace(/\s/g, ""));
     const erlaubt = new Set(["300€", "10.000€", "12.000€", "100€", "602€", "399€", "4.000€"]);
-    const fremd = betraege.filter((b) => !erlaubt.has(b));
+    // Die Ersparnis des Abos im Jahr (1.600 €) wird aus `rechnung` in src/data/autoAboCheck.ts gerechnet, nicht getippt.
+    const fremd = betraege.filter((b) => !erlaubt.has(b) && b !== "1.600€");
     // Die Rechenbeispiel-Summe („heute rund X €“) kommt aus polster und den Kursen, nie von Hand.
     expect(fremd.length, `Beträge von Hand: ${fremd.join(", ")}`).toBeLessThanOrEqual(1);
     if (fremd.length) expect(t).toContain(`Als Sparplan wären es heute rund ${fremd[0].replace("€", " €")}`);
