@@ -59,11 +59,12 @@ describe("Broker-Freebie: Seite und Messung", () => {
     expect(container.textContent).not.toMatch(/Scalable|Honorable/i);
   });
 
-  it("zeigt die Order als Grundpreis ohne „ab“ und nennt den Kreditrahmen nur bei flatex", () => {
+  it("zeigt die Order als Grundpreis ohne „ab“, der flatex-Satz zum Kreditrahmen ist weg (VG27)", () => {
     const { container } = zeige();
     const zeile = [...container.querySelectorAll("tr")].find((t) => t.textContent?.startsWith("Order ab"))!;
     expect([...zeile.querySelectorAll("td")].map((t) => t.textContent)).toEqual(["0,95 €", "1 €", "5,90 €"]);
-    expect(container.querySelector("[data-broker-regeln]")!.textContent).toMatch(/flatex lehnst du den Kreditrahmen ab/);
+    expect(container.querySelector("[data-broker-regeln]")!.textContent).not.toMatch(/Kreditrahmen/);
+    expect(container.querySelector("[data-broker-regeln]")!.textContent).toMatch(/Einen Wertpapierkredit beantragst du nicht\./);
   });
 
   it("zeigt dieselben drei Anbieter in derselben Reihenfolge wie der Depot-Vergleich, S Broker zuerst, und verlinkt direkt auf /vergleich/depot (VG23)", () => {

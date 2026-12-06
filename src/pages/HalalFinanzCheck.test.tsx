@@ -334,7 +334,8 @@ describe("Depot-Check", () => {
     expect(auch.querySelector(".hc-auch-h")!.textContent).toBe("Passt auch gut");
     expect(auch.querySelector(".hc-auch-fit")!.textContent).toMatch(/^\d+% Übereinstimmung$/);
     expect(auch.textContent).toContain("flatex");
-    expect(auch.textContent).toContain("Kreditrahmen ab");
+    expect(auch.textContent).not.toContain("Kreditrahmen"); // VG27 (flatex-Mail 03.12.2026, Elias VG26-02): flatex richtet keinen Kredit mehr automatisch ein
+    expect(auch.textContent).toContain("Verlustrisiken");
     expect(screen.getByRole("link", { name: /Depot ansehen\*/ }).getAttribute("href")).toBe("/out/flatex?src=fchpflza");
     expect(container.textContent).not.toMatch(/Alternative|Girokonto|norisbank|Zweitdepot/);
     // Ohne heutiges Depot kein Vergleich der beiden; seit RN15 ohne Antwort-Pillen und ohne Satz im Kopf (Elias RN14-02 „Das kann weg“).

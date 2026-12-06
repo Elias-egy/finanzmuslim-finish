@@ -159,15 +159,6 @@ const depot: DokGruppe = {
             gelesen: HEUTE,
           },
         },
-        {
-          // flatex.de/produkte-handel/produkte/wertpapierkredite/: „Kreditvergabe: Für Neukunden mit Kontoeröffnung automatisch“,
-          // „Ablehnung: … teilen Sie uns dies bitte in Textform mit“ (gelesen 19.11.2026). Der Text zum Kopieren steht im Depot-Vergleich.
-          id: "flatex-kredit",
-          titel: "Verzicht auf den Kredit",
-          satz: "Bei flatex richtet sich der Kredit mit der Kontoeröffnung von selbst ein. Den fertigen Text zum Verzichten findest du im Depot-Vergleich.",
-          knopf: "Zum Text",
-          ziel: { art: "intern", pfad: "/vergleich/depot" },
-        },
       ],
     },
     {

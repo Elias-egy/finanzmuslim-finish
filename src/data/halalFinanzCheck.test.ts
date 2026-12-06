@@ -679,10 +679,12 @@ describe("Ergebnis Depot", () => {
     expect(e.vergleichTitel).toBeUndefined();
   });
 
-  it("flatex nennt den Kreditrahmen, Smartbroker+ hat keine Pflicht, auch auf dem Depot-Weg", () => {
-    expect(depot(ohne("halal")).pflicht).toMatch(/Kreditrahmen/);
+  // VG27 (flatex-Mail 03.12.2026, Elias VG26-02): flatex richtet keinen Kredit mehr automatisch ein; die Pflicht nennt nur noch Depotgebühr und Risikohinweis.
+  it("flatex nennt Depotgebühr und Risiko, keinen Kreditrahmen mehr, Smartbroker+ hat keine Pflicht, auch auf dem Depot-Weg", () => {
+    expect(depot(ohne("halal")).pflicht).toMatch(/^Depotgebühr .*Verlustrisiken/);
+    expect(depot(ohne("halal")).pflicht).not.toMatch(/Kreditrahmen/);
     expect(depot(ohne("kosten")).pflicht).toBeUndefined();
-    expect(depot(mit("trade-republic-depot", "halal")).pflicht).toMatch(/Kreditrahmen/);
+    expect(depot(mit("trade-republic-depot", "halal")).pflicht).not.toMatch(/Kreditrahmen/);
   });
 
   it("vorteile: das gewählte Thema steht zuerst, höchstens vier, keine Doppelten, nur Werte aus dem Vergleich (RN10-07)", () => {

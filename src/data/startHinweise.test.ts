@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import { startHinweise } from "./startHinweise";
 
 describe("Hinweise auf der Startseite (Seite mit dem Video)", () => {
-  it("flatex trägt die Achtung zum Kredit", () => {
-    expect(startHinweise("flatex", "depot").map((h) => h.art)).toContain("achtung");
+  // VG27 (flatex-Mail 03.12.2026, Elias VG26-02): flatex richtet keinen Kredit mehr automatisch ein.
+  it("flatex trägt keine Achtung zum Kredit mehr", () => {
+    expect(startHinweise("flatex", "depot").map((h) => h.art)).not.toContain("achtung");
   });
   it("Scalable trägt den Tarif-Hinweis zu Prime+ mit dem Produkt im Titel", () => {
     const t = startHinweise("scalable", "depot").find((h) => h.art === "tarif");

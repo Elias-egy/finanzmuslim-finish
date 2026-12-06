@@ -74,12 +74,12 @@ describe("Broker-Freebie /vorlagen/broker-vergleich (BT1, 13.11.2026)", () => {
       }
   });
 
-  it("flatex: Kreditrahmen ist belegt und steht auf der Karte, bei den anderen nicht", () => {
-    const fx = BROKER_KARTEN.find((k) => k.id === "flatex-depot")!;
-    expect(fx.kreditAutomatisch).toBe(true);
-    expect(BROKER_KARTEN.filter((k) => k.kreditAutomatisch).map((k) => k.id)).toEqual(["flatex-depot"]);
-    const b = (roh("flatex-depot").quellen as Record<string, { hinweis: string } | null>).kreditAbStart;
-    expect(b?.hinweis).toContain("Kreditvergabe: Für Neukunden mit Kontoeröffnung automatisch");
+  // VG27 (flatex-Mail 03.12.2026, Elias VG26-02): flatex richtet keinen Kredit mehr automatisch ein.
+  it("flatex: kein automatischer Kredit mehr, belegt mit der Mail vom 03.12.2026, keine Karte nennt einen Kredit", () => {
+    expect(BROKER_KARTEN.filter((k) => k.kreditAutomatisch).map((k) => k.id)).toEqual([]);
+    const b = (roh("flatex-depot").quellen as Record<string, { hinweis: string; stand: string } | null>).kreditAbStart;
+    expect(b?.stand).toBe("03.12.2026");
+    expect(b?.hinweis).toContain("no longer automatically set up");
   });
 
   it("flatex-Sparplan ab 1 € hat einen eigenen Beleg mit Datum", () => {
