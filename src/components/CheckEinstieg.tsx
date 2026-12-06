@@ -29,7 +29,7 @@ import "@/styles/checkEinstieg.css";
  * wird. Und die Leute wollen nur auf diesen Knopf drücken.“ Der Knopf öffnet den Check ganz normal (/check?quelle=…, erst die
  * Verkaufsseite mit Elias), nie „Quiz starten“.
  *
- * Die Vorschau spielt einen echten Weg durch den Check: Konto „Neues Bankkonto“, „Viel Bargeld“, Ergebnis BBBank; Depot „Depot zum
+ * Die Vorschau spielt einen echten Weg durch den Check: Konto „Neues Girokonto“, „Viel Bargeld“, Ergebnis BBBank; Depot „Depot zum
  * Investieren“, „Möglichst viele Halal-Anlagen“, Ergebnis flatex. Match und Prozent rechnet ergebnisAus, nichts von Hand (RN15-03:
  * bewusst nicht die norisbank, damit das eigene Ergebnis nicht abgesprochen wirkt). Wer weniger Bewegung will, sieht gleich das Ende.
  *
@@ -115,14 +115,14 @@ export const STIMMEN_MAX = 2;
 
 /** Titel und Satz (Elias RN16-12: „54 Bankkonten, 35 Depots. Ich habe sie alle getestet. Und dann unten … um Muslimen zu helfen, habe
  * ich einen riesen Vergleich aufgestellt“; „Nicht Girokonten, man kann hier erstmal Bankkonten schreiben“). Zahlen aus halalFinanzCheck.ts. */
-export const TITEL_ZAHLEN = `${KONTEN_GETESTET} Bankkonten, ${DEPOTS_GETESTET} Depots.`;
+export const TITEL_ZAHLEN = `${KONTEN_GETESTET} Girokonten, ${DEPOTS_GETESTET} Depots.`;
 export const TITEL = "Ich habe sie alle getestet.";
 /** RN16-15 („Um Muslim zu helfen, das ist nicht so gut … die meisten Muslime wissen nicht, dass ihr Konto Zinsen zahlt … Mehr FOMO.
  * Deswegen habe ich den Test erstellt, der nach ein paar Fragen dir sagt, welcher Anbieter deinen Halal-Wünschen am besten entspricht“).
  * „ob“ statt „dass“: dass die meisten Konten Zinsen zahlen, ist nicht belegt. */
 // RN16-19: Elias' Wortlaut („Viele Muslime wissen nicht, dass ihr Bankkonto ihnen Zinsen zahlt oder ein Dispo einräumt. Deshalb habe ich
 // fast 90 Anbieter verglichen und einen Test gebaut. Und dann das danach.“); 54 Bankkonten und 35 Depots sind 89.
-export const SATZ = "Viele Muslime wissen nicht, dass ihr Bankkonto ihnen Zinsen zahlt oder einen Dispo einräumt. Deshalb habe ich fast 90 Anbieter verglichen und einen Test gebaut: Nach ein paar Fragen weißt du, welcher Anbieter am besten zu deinen Halal-Wünschen passt.";
+export const SATZ = "Viele Muslime wissen nicht, dass ihr Girokonto ihnen Zinsen zahlt oder einen Dispo einräumt. Deshalb habe ich fast 90 Anbieter verglichen und einen Test gebaut: Nach ein paar Fragen weißt du, welcher Anbieter am besten zu deinen Halal-Wünschen passt.";
 
 /** Gold-Seite (Elias 22.11., L6-Gold): „35 Anbieter für Gold. Ich habe sie alle getestet. Viele Muslime wissen nicht, dass sie in Gold
  * Online investieren können. Und trotzdem als Besitz haben … Deswegen habe ich 35 Online-Anbieter verglichen. Und einen Test gebaut.“ */

@@ -62,7 +62,7 @@ describe("Check in Österreich (VG21)", () => {
     setzeBrowser("Europe/Vienna");
     const { container } = zeige("/check?art=konto&quelle=boykottliste&schritt=fragen");
     await lade();
-    await tippeText("Neues Bankkonto");
+    await tippeText("Neues Girokonto");
     await tippeText("Fast nur mit Karte");
     await lade();
     // Keine Frage „Bei welcher Bank bist du heute?“, gleich das Ergebnis.
@@ -108,7 +108,7 @@ describe("Check in Österreich (VG21)", () => {
   it("Deutschland wählen (?land=de) zeigt wieder den deutschen Check mit der Bank-Frage", async () => {
     setzeBrowser("Europe/Vienna");
     zeige("/check?art=konto&schritt=fragen&land=de");
-    await tippeText("Neues Bankkonto");
+    await tippeText("Neues Girokonto");
     await tippeText("Fast nur mit Karte");
     expect(titel()).toBe("Bei welcher Bank bist du heute?");
   });
@@ -116,7 +116,7 @@ describe("Check in Österreich (VG21)", () => {
   it("Berlin: der deutsche Check wie bisher", async () => {
     setzeBrowser("Europe/Berlin");
     zeige("/check?art=konto&schritt=fragen");
-    await tippeText("Neues Bankkonto");
+    await tippeText("Neues Girokonto");
     await tippeText("Fast nur mit Karte");
     expect(titel()).toBe("Bei welcher Bank bist du heute?");
   });

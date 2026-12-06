@@ -244,8 +244,8 @@ export const giroFragen = (): Array<{ frage: string; antwort: string }> => {
      „Das KT Bank Geschäftskonto als Islamic-Konto“, GeschaeftsRatgeber.tsx), das Etikett „Islamic-Konto“ ist nur die Bezeichnung der Kontoart (islamicKonto.ts). */
   if (eins) {
     f.push({
-      frage: "Welches Bankkonto ist halal?",
-      antwort: `Ob ein Bankkonto halal ist, hängt davon ab, ob dein Guthaben Zinsen bringt, ob dir ein Dispo eingeräumt wird und ob die Karte ohne Kredit kommt. Bei ${giroOhneZinsen} der ${giroAnzahl} Konten in unserem Vergleich kannst du das Guthaben ohne Zinsen nutzen, bei ${giroOhneDispo} wird dir ab Start kein Dispo eingeräumt. Vorn liegt ${eins.name}.`,
+      frage: "Welches Girokonto ist halal?",
+      antwort: `Ob ein Girokonto halal ist, hängt davon ab, ob dein Guthaben Zinsen bringt, ob dir ein Dispo eingeräumt wird und ob die Karte ohne Kredit kommt. Bei ${giroOhneZinsen} der ${giroAnzahl} Konten in unserem Vergleich kannst du das Guthaben ohne Zinsen nutzen, bei ${giroOhneDispo} wird dir ab Start kein Dispo eingeräumt. Vorn liegt ${eins.name}.`,
     });
   }
   const kt = girokontoAnzeige.find((x) => x.id === "kt-bank-girokonto");

@@ -51,7 +51,7 @@ describe("Verkaufsseite", () => {
   it("zeigt bei jeder Quelle zuerst die Verkaufsseite, nicht die erste Frage", () => {
     for (const quelle of ["aktienliste", "halal-anlagen", "boykottliste", "homepage"]) {
       const { unmount } = zeige(`/check?quelle=${quelle}`);
-      expect(titel()).toBe("Welches Konto oder Depot passt wirklich zu dir?");
+      expect(titel()).toBe("Welches Girokonto oder Depot passt wirklich zu dir?");
       expect(screen.queryByText("Was willst du als Erstes halal machen?")).toBeNull();
       expect(screen.getAllByRole("button", { name: /Selbsttest starten|Erste Frage starten/ }).length).toBeGreaterThanOrEqual(3);
       unmount();
@@ -136,7 +136,7 @@ describe("Verkaufsseite", () => {
 
   it("mit ?art= trägt die Verkaufsseite das eine Thema", () => {
     const k = zeige("/check?art=konto");
-    expect(titel()).toBe("Welches Bankkonto passt wirklich zu dir?");
+    expect(titel()).toBe("Welches Girokonto passt wirklich zu dir?");
     k.unmount();
     zeige("/check?art=depot");
     expect(titel()).toBe("Welches Depot passt wirklich zu dir?");
@@ -166,13 +166,13 @@ describe("Chat", () => {
     );
     expect(titel()).toBe("Was suchst du gerade?");
     expect([...container.querySelectorAll(".hc-wahlen .hc-wahl")].map((b) => b.textContent)).toEqual([
-      "Neues Bankkontoam beliebtesten",
+      "Neues Girokontoam beliebtesten",
       "Depot zum Investieren",
       "Geschäftskonto",
       "Noch unsicher",
     ]);
     expect(screen.getByRole("button", { name: /Zurück/ })).toBeTruthy();
-    await tippeText("Neues Bankkonto");
+    await tippeText("Neues Girokonto");
     expect(titel()).toBe("Wie bezahlst du meistens?");
     expect(container.querySelectorAll(".hc-wahlen .hc-wahl")).toHaveLength(3);
   });
@@ -181,7 +181,7 @@ describe("Chat", () => {
     const { container } = zeige("/check?schritt=fragen");
     await tippeText("Noch unsicher");
     expect(titel()).toBe("Wie bezahlst du meistens?");
-    expect(container.querySelector(".hc-chat .hc-sprech")?.textContent).toBe("Kein Problem. Dann fang mit dem Konto an, das ist der leichteste Schritt.");
+    expect(container.querySelector(".hc-chat .hc-sprech")?.textContent).toBe("Kein Problem. Dann fang mit dem Girokonto an, das ist der leichteste Schritt.");
   });
 
   it("„Selbsttest starten“ öffnet auf derselben Route die erste Frage: Bankkonto immer grün „am beliebtesten“, aus der Aktien-Liste dazu orange „passt zu deiner Liste“ (RN16-08)", async () => {
@@ -201,7 +201,7 @@ describe("Chat", () => {
 describe("Bankkonto-Check", () => {
   it("Weg: Wie bezahlst du, Bank suchen, Ergebnis „Dein Ergebnis: ein kostenloses Girokonto bei norisbank“ mit einem Knopf", async () => {
     const { container } = zeige("/check?art=konto&quelle=boykottliste&schritt=fragen");
-    await tippeText("Neues Bankkonto");
+    await tippeText("Neues Girokonto");
     await tippeText("Fast nur mit Karte");
     expect(titel()).toBe("Bei welcher Bank bist du heute?");
     // Schnellwahl (Elias RN9-01: „scrollbar“): 28 Banken (RN16-05) in einem Scroll-Rahmen, „Noch kein Konto“ steht fest darunter, außerhalb der Liste.
@@ -233,7 +233,7 @@ describe("Bankkonto-Check", () => {
 
   it("Tippen filtert sofort: „v“ zeigt als ersten Vorschlag Volksbank, Enter nimmt ihn", async () => {
     const { container } = zeige("/check?art=konto&schritt=fragen");
-    await tippeText("Neues Bankkonto");
+    await tippeText("Neues Girokonto");
     await tippeText("Fast nur mit Karte");
     const feld = screen.getByRole("textbox") as HTMLInputElement;
     fireEvent.change(feld, { target: { value: "v" } });
@@ -248,7 +248,7 @@ describe("Bankkonto-Check", () => {
 
   it("Phantasiebank wird nie „nicht gefunden“: „übernehmen“ ist der Vorschlag, das Ergebnis läuft weiter", async () => {
     const { container } = zeige("/check?art=konto&schritt=fragen");
-    await tippeText("Neues Bankkonto");
+    await tippeText("Neues Girokonto");
     await tippeText("Karte und ab und zu Bargeld");
     const feld = screen.getByRole("textbox");
     fireEvent.change(feld, { target: { value: "Phantasiebank" } });
@@ -265,7 +265,7 @@ describe("Bankkonto-Check", () => {
 
   it("nur „Viel Bargeld“ führt zur BBBank", async () => {
     zeige("/check?art=konto&schritt=fragen");
-    await tippeText("Neues Bankkonto");
+    await tippeText("Neues Girokonto");
     await tippeText("Viel Bargeld, ich will in eine Filiale");
     await tippeText("Volksbank");
     expect(titel()).toBe("Dein Ergebnis: ein kostenloses Girokonto bei der BBBank");
@@ -274,7 +274,7 @@ describe("Bankkonto-Check", () => {
 
   it("„Noch kein Konto“ zeigt das Match ohne heutige Bank: eine Spalte, kein Vergleichstitel", async () => {
     const { container } = zeige("/check?art=konto&schritt=fragen");
-    await tippeText("Neues Bankkonto");
+    await tippeText("Neues Girokonto");
     await tippeText("Fast nur mit Karte");
     await tippeText("Noch kein Konto");
     expect(titel()).toBe("Dein Ergebnis: ein kostenloses Girokonto bei norisbank");
@@ -284,20 +284,20 @@ describe("Bankkonto-Check", () => {
 
   it("norisbank als heutige Bank: freundlicher Satz ohne Knopf", async () => {
     const { container } = zeige("/check?art=konto&schritt=fragen");
-    await tippeText("Neues Bankkonto");
+    await tippeText("Neues Girokonto");
     await tippeText("Fast nur mit Karte");
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "norisbank" } });
     fireEvent.click(container.querySelector(".hc-vorschlaege button")!);
     await act(async () => {
       vi.advanceTimersByTime(300);
     });
-    expect(titel()).toBe("Du hast schon ein Konto ohne Zinsen auf dein Guthaben");
+    expect(titel()).toBe("Du hast schon ein Girokonto ohne Zinsen auf dein Guthaben");
     expect(screen.queryByRole("link")).toBeNull();
   });
 
   it("der Bankname kommt nie in die Adresse", async () => {
     zeige("/check?art=konto&schritt=fragen");
-    await tippeText("Neues Bankkonto");
+    await tippeText("Neues Girokonto");
     await tippeText("Fast nur mit Karte");
     await tippeText("Sparkasse");
     expect(titel()).toBe("Dein Ergebnis: ein kostenloses Girokonto bei norisbank");
@@ -437,9 +437,9 @@ describe("Depot-Check", () => {
 });
 
 describe("Ohne art und aus dem Freebie", () => {
-  it("ohne art: erste Frage, Neues Bankkonto und Noch unsicher führen in den Bankkonto-Weg, Depot in den Depot-Weg", async () => {
+  it("ohne art: erste Frage, Neues Girokonto und Noch unsicher führen in den Bankkonto-Weg, Depot in den Depot-Weg", async () => {
     const a = zeige("/check?schritt=fragen");
-    await tippeText("Neues Bankkonto");
+    await tippeText("Neues Girokonto");
     expect(titel()).toBe("Wie bezahlst du meistens?");
     a.unmount();
     const b = zeige("/check?schritt=fragen");
@@ -487,10 +487,10 @@ describe("Ohne art und aus dem Freebie", () => {
       return e;
     };
     for (const q of ["homepage", "boykottliste", "kopf"]) {
-      expect(etiketten(`/check?quelle=${q}&schritt=fragen`), q).toEqual(["Neues Bankkontoam beliebtesten", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
+      expect(etiketten(`/check?quelle=${q}&schritt=fragen`), q).toEqual(["Neues Girokontoam beliebtesten", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
     }
     for (const q of ["aktienliste", "halal-anlagen"]) {
-      expect(etiketten(`/check?quelle=${q}&schritt=fragen`), q).toEqual(["Neues Bankkontoam beliebtesten", "Depot zum Investierenpasst zu deiner Liste", "Geschäftskonto", "Noch unsicher"]);
+      expect(etiketten(`/check?quelle=${q}&schritt=fragen`), q).toEqual(["Neues Girokontoam beliebtesten", "Depot zum Investierenpasst zu deiner Liste", "Geschäftskonto", "Noch unsicher"]);
     }
   });
 
@@ -514,7 +514,7 @@ describe("Ohne art und aus dem Freebie", () => {
 describe("Ladescreen und Endbildschirm (RN11)", () => {
   const kontoWeg = async (adresse: string) => {
     const r = zeige(adresse);
-    await tippeText("Neues Bankkonto");
+    await tippeText("Neues Girokonto");
     await tippeText("Fast nur mit Karte");
     await tippeText("Sparkasse");
     return r;
@@ -561,7 +561,7 @@ describe("Ladescreen und Endbildschirm (RN11)", () => {
     expect(container.querySelector(".hc-erg-ring")).toBeTruthy();
     // Unter der Überschrift ein, zwei Sätze aus den eigenen Antworten, normale Textfarbe, keine Pillen.
     const satz = container.querySelector(".hc-erg-kopf-text .hc-erg-match-satz")!;
-    expect(satz.textContent).toBe("Du hast dein Konto bei der Sparkasse und zahlst fast nur mit Karte. Du suchst ein Konto, das günstig und flexibel ist.");
+    expect(satz.textContent).toBe("Du hast dein Konto bei der Sparkasse und zahlst fast nur mit Karte. Du suchst ein Girokonto, das günstig und flexibel ist.");
     expect(container.querySelector("h1")!.nextElementSibling).toBe(satz);
     expect(container.querySelector(".hc-erg-antw")).toBeNull();
     expect(container.textContent).toContain("Sparkasse und norisbank im Vergleich");
@@ -608,10 +608,10 @@ describe("Ladescreen und Endbildschirm (RN11)", () => {
 
   it("ohne Bank von heute: kein Überzug, aber Sätze, Stimmen und der offene Aufruf unten", async () => {
     const r = zeige("/check?art=konto&schritt=fragen");
-    await tippeText("Neues Bankkonto");
+    await tippeText("Neues Girokonto");
     await tippeText("Fast nur mit Karte");
     await tippeText("Noch kein Konto");
-    expect(r.container.querySelector(".hc-erg-match-satz")!.textContent).toBe("Du hast noch kein Konto und zahlst fast nur mit Karte. Du suchst ein Konto, das günstig und flexibel ist.");
+    expect(r.container.querySelector(".hc-erg-match-satz")!.textContent).toBe("Du hast noch kein Girokonto und zahlst fast nur mit Karte. Du suchst ein Girokonto, das günstig und flexibel ist.");
     expect(r.container.querySelector(".hc-erg-ueberzug")).toBeNull();
     expect(r.container.querySelector(".hc-erg-eroeffnen h2")!.textContent).toBe("Jetzt bei norisbank eröffnen");
     expect(r.container.querySelectorAll("a[href^='/out/']")).toHaveLength(2);

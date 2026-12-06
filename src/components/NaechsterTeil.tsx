@@ -65,7 +65,7 @@ const NaechsterTeil = ({ wort, quelle: quelleDirekt, className = "" }: Props) =>
         Dein Ergebnis in unter 60 Sekunden
       </h2>
       <p className="ce-satz">
-        Aus {KONTEN_GETESTET} Bankkonten und {DEPOTS_GETESTET} Depots, die ich alle selbst getestet habe.
+        Aus {KONTEN_GETESTET} Girokonten und {DEPOTS_GETESTET} Depots, die ich alle selbst getestet habe.
       </p>
       {/* RN16-41 („nicht so winzig … mindestens noch zwei Testimonials rein. Unten. Zwei unwichtigere zu dem Thema“) */}
       {stimmen.length > 0 && (

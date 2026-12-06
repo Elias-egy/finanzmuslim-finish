@@ -56,7 +56,7 @@ describe("Geschäftskonto im einen Selbsttest", () => {
     const { container } = zeige("/check?schritt=fragen");
     expect(frage()).toBe("Was suchst du gerade?");
     expect([...container.querySelectorAll(".hc-wahlen .hc-wahl")].map((b) => b.textContent)).toEqual([
-      "Neues Bankkontoam beliebtesten",
+      "Neues Girokontoam beliebtesten",
       "Depot zum Investieren",
       "Geschäftskonto",
       "Noch unsicher",
@@ -106,7 +106,7 @@ describe("Geschäftskonto im einen Selbsttest", () => {
     await tippe("Geschäftskonto");
     fireEvent.click(screen.getByText("Zurück").closest("button")!);
     expect(frage()).toBe("Was suchst du gerade?");
-    await tippe("Neues Bankkonto");
+    await tippe("Neues Girokonto");
     expect(frage()).toBe("Wie bezahlst du meistens?");
   });
 

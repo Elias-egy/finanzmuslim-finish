@@ -226,16 +226,16 @@ const HalalFinanzCheck = () => {
 
   const titel =
     artAdresse === "konto"
-      ? "Bankkonto-Check: Welches Konto passt zu dir? | finanzmuslim"
+      ? "Girokonto-Check: Welches Girokonto passt zu dir? | finanzmuslim"
       : artAdresse === "depot"
         ? "Depot-Check: Welches Halal-Depot passt zu dir? | finanzmuslim"
-        : "Halal-Finanz-Check: Konto, Depot oder beides? | finanzmuslim";
+        : "Halal-Finanz-Check: Girokonto, Depot oder beides? | finanzmuslim";
 
   return (
     <div ref={oben} className="hc">
       <Seo
         title={titel}
-        description="Beantworte kurze Fragen und sieh, womit du halal startest: zinsfreies Bankkonto oder Halal-Depot."
+        description="Beantworte kurze Fragen und sieh, womit du halal startest: zinsfreies Girokonto oder Halal-Depot."
         path="/check"
         noindex
       />

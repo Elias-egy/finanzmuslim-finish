@@ -282,7 +282,7 @@ const kontoErgebnis = (a: Antworten, quelle: CheckQuelle, fassung: Fassung): Kon
   if (schonDa) {
     return {
       ...basis,
-      ueberschrift: "Du hast schon ein Konto ohne Zinsen auf dein Guthaben",
+      ueberschrift: "Du hast schon ein Girokonto ohne Zinsen auf dein Guthaben",
       satz: `Bei ${bei} bist du richtig.`,
       schonDa: true,
       rechts: empfehlungSpalte(k, true),
@@ -749,7 +749,7 @@ export const ergebnisAus = (a: Antworten, quelle: CheckQuelle, fassung: Fassung 
 /** „Deine Antworten“ im Depot-Ergebnis: je gegebene Antwort ein kurzes Häkchen. */
 export const antwortZeilen = (a: Antworten): string[] => {
   const z: string[] = [];
-  if (a.ziel) z.push({ konto: "Neues Bankkonto", invest: "Depot zum Investieren", geschaeft: "Geschäftskonto", unsicher: "Noch unsicher", beides: "Konto und Depot" }[a.ziel]);
+  if (a.ziel) z.push({ konto: "Neues Girokonto", invest: "Depot zum Investieren", geschaeft: "Geschäftskonto", unsicher: "Noch unsicher", beides: "Girokonto und Depot" }[a.ziel]);
   if (a.zahlung) z.push({ karte: "Fast nur mit Karte", "karte-bar": "Karte und Bargeld", bar: "Viel Bargeld" }[a.zahlung]);
   if (a.hatDepot) z.push(a.hatDepot === "ja" ? "Schon ein Depot" : "Noch kein Depot");
   if (a.depotHeute) z.push(`Depot bei ${a.depotHeute.name}`);
@@ -926,9 +926,9 @@ export const kurzVorteile = (e: Ergebnis): string[] => {
 // Leser selbst angegeben hat (Bezahlweise, Bank von heute, beim Depot Anlage und Wichtigstes); „günstig“ deckt sich mit 0 € im Monat.
 
 const KONTO_ZAHLUNG: Record<Zahlung, { sie: string; wunsch: string }> = {
-  karte: { sie: "zahlst fast nur mit Karte", wunsch: "Du suchst ein Konto, das günstig und flexibel ist." },
-  "karte-bar": { sie: "zahlst mit Karte und ab und zu bar", wunsch: "Du suchst ein Konto, bei dem beides günstig bleibt." },
-  bar: { sie: "zahlst viel bar", wunsch: "Du suchst ein günstiges Konto mit Filiale." },
+  karte: { sie: "zahlst fast nur mit Karte", wunsch: "Du suchst ein Girokonto, das günstig und flexibel ist." },
+  "karte-bar": { sie: "zahlst mit Karte und ab und zu bar", wunsch: "Du suchst ein Girokonto, bei dem beides günstig bleibt." },
+  bar: { sie: "zahlst viel bar", wunsch: "Du suchst ein günstiges Girokonto mit Filiale." },
 };
 const PRAEF_WICHTIG: Record<Praef, string> = { halal: "viele Halal-Anlagen", kosten: "niedrige Kosten", mix: "viele Halal-Anlagen bei niedrigen Kosten" };
 /** Bei Gold (Elias 22.11.): die Wichtig-Antworten Nur Gold, mehrere Edelmetalle, niedrige Kosten als ganzer Satz. */
@@ -945,9 +945,9 @@ export const matchSatz = (e: Ergebnis, a: Antworten): string => {
   if (e.art === "konto") {
     const z = a.zahlung ? KONTO_ZAHLUNG[a.zahlung] : undefined;
     const bank = a.bank;
-    const heute = bank?.kind === "keine" ? "Du hast noch kein Konto" : bank ? `Du hast dein Konto bei ${bank.dativ || bank.name}` : "";
+    const heute = bank?.kind === "keine" ? "Du hast noch kein Girokonto" : bank ? `Du hast dein Konto bei ${bank.dativ || bank.name}` : "";
     const erster = heute ? (z ? `${heute} und ${z.sie}.` : `${heute}.`) : z ? `Du ${z.sie}.` : "";
-    return [erster, z?.wunsch ?? "Du suchst ein Konto, das günstig und flexibel ist."].filter(Boolean).join(" ");
+    return [erster, z?.wunsch ?? "Du suchst ein Girokonto, das günstig und flexibel ist."].filter(Boolean).join(" ");
   }
   const depot = a.depotHeute ? `Du hast dein Depot bei ${a.depotHeute.dativ || a.depotHeute.name || "einer anderen Bank"}.` : a.hatDepot === "nein" ? "Du hast noch kein Depot." : "";
   if (a.anlage === "gold" && a.praef) return [depot, GOLD_WUNSCH[a.praef]].filter(Boolean).join(" ");

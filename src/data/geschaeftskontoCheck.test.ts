@@ -192,7 +192,7 @@ describe("Ergebnis", () => {
 
 describe("Getrennte Wege", () => {
   it("VG24-02: ein Selbsttest, Geschäftskonto steht genau als dritte Antwort der ersten Frage, alle anderen Fragen des Checks nennen nichts davon", () => {
-    expect(FRAGEN.ziel.optionen.map((o) => o.titel)).toEqual(["Neues Bankkonto", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
+    expect(FRAGEN.ziel.optionen.map((o) => o.titel)).toEqual(["Neues Girokonto", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
     const texte = [
       ...Object.values(FRAGEN).flatMap((f) =>
         [f.warum, f.titel, ...f.optionen.filter((o) => !(f.id === "ziel" && o.wert === "geschaeft")).flatMap((o) => [o.titel, o.unter ?? ""])],

@@ -95,13 +95,13 @@ const Pfeil = () => <ArrowRight className="hc-pfeil" aria-hidden />;
 /** Kopf der Verkaufsseite je Art: Konto zwei Fragen (Elias' Wort Bankkonto), Depot drei, ohne art beides. */
 const KOPF: Record<"alle" | Art, { h1: string; lead: string; fragen: string; wort: string }> = {
   alle: {
-    h1: "Welches Konto oder Depot passt wirklich zu dir?",
+    h1: "Welches Girokonto oder Depot passt wirklich zu dir?",
     lead: "Wenige kurze Fragen, dann siehst du dein Ergebnis für Konto oder Depot, mit allen Kosten und dem Grund, warum es zu dir passt.",
     fragen: "wenige",
     wort: "Wenige",
   },
   konto: {
-    h1: "Welches Bankkonto passt wirklich zu dir?",
+    h1: "Welches Girokonto passt wirklich zu dir?",
     lead: "Drei kurze Fragen, dann siehst du dein Ergebnis mit allen Kosten und dem Grund, warum es zu dir passt.",
     fragen: "3",
     wort: "Drei",

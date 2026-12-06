@@ -66,7 +66,7 @@ describe("Halal-Finanz-Check, zwei Arten auf einem Gerüst (RN8)", () => {
     expect(FRAGEN.ziel.warum).toBe(
       "Assalamu alaikum! Ich habe 35 Depots und 54 Girokonten selbst getestet, um Muslimen zu helfen, und will dir nur das zeigen, was wirklich zu dir passt.",
     );
-    expect(FRAGEN.ziel.optionen.map((o) => o.titel)).toEqual(["Neues Bankkonto", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
+    expect(FRAGEN.ziel.optionen.map((o) => o.titel)).toEqual(["Neues Girokonto", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
     expect(artVon({ ziel: "konto" })).toBe("konto");
     expect(artVon({ ziel: "unsicher" })).toBe("konto");
     expect(artVon({ ziel: "beides" })).toBe("konto");
@@ -178,7 +178,7 @@ describe("Halal-Finanz-Check, zwei Arten auf einem Gerüst (RN8)", () => {
       const f = zielFrage(q);
       expect(f.titel).toBe("Was suchst du gerade?");
       expect(f.warum).toBe(FRAGEN.ziel.warum);
-      expect(f.optionen.map((o) => o.titel)).toEqual(["Neues Bankkonto", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
+      expect(f.optionen.map((o) => o.titel)).toEqual(["Neues Girokonto", "Depot zum Investieren", "Geschäftskonto", "Noch unsicher"]);
       expect(frageFuer("ziel", {}, q)).toEqual(f);
     }
     // Alle anderen Fragen tragen nie ein Etikett, auch nicht je Quelle.
@@ -197,7 +197,7 @@ describe("Halal-Finanz-Check, zwei Arten auf einem Gerüst (RN8)", () => {
     expect(ANGEBOTE_GETESTET).toBe(89);
   });
 
-  it("Etikett heißt „am beliebtesten“, im Standard nur an „Neues Bankkonto“ (Elias RN8-06), sonst an keiner Antwort", () => {
+  it("Etikett heißt „am beliebtesten“, im Standard nur an „Neues Girokonto“ (Elias RN8-06), sonst an keiner Antwort", () => {
     expect(ETIKETT).toBe("am beliebtesten");
     const etiketten = Object.values(FRAGEN).flatMap((f) => f.optionen.map((o) => o.etikett).filter(Boolean));
     expect(etiketten).toEqual(["am beliebtesten"]);
@@ -378,7 +378,7 @@ describe("Ergebnis Bankkonto", () => {
   it("wählt jemand die norisbank als heutige Bank: freundlicher Satz, kein Knopf, kein Link", () => {
     const e = konto({ art: "konto", zahlung: "karte", bank: bank("norisbank") });
     expect(e.schonDa).toBe(true);
-    expect(e.ueberschrift).toBe("Du hast schon ein Konto ohne Zinsen auf dein Guthaben");
+    expect(e.ueberschrift).toBe("Du hast schon ein Girokonto ohne Zinsen auf dein Guthaben");
     expect(e.link).toBeUndefined();
     expect(e.knopf).toBe("");
     // Mit Filiale ist die BBBank die Empfehlung, die norisbank-Kundschaft bekommt dann das normale Ergebnis.
@@ -505,11 +505,11 @@ describe("Ergebnis Bankkonto", () => {
 
   it("matchSatz: ein, zwei Sätze aus den eigenen Antworten (Elias RN15-01), nie ein Prozentzeichen, nie „Polster“", () => {
     const satz = (a: Antworten) => matchSatz(ergebnisAus({ ziel: "konto", art: "konto", ...a }, "homepage")!, { ziel: "konto", art: "konto", ...a });
-    expect(satz({ zahlung: "karte", bank: bank("trade-republic") })).toBe("Du hast dein Konto bei Trade Republic und zahlst fast nur mit Karte. Du suchst ein Konto, das günstig und flexibel ist.");
-    expect(satz({ zahlung: "karte", bank: bank("ing") })).toBe("Du hast dein Konto bei der ING und zahlst fast nur mit Karte. Du suchst ein Konto, das günstig und flexibel ist.");
-    expect(satz({ zahlung: "karte-bar", bank: bank("grp-sparkasse") })).toBe("Du hast dein Konto bei der Sparkasse und zahlst mit Karte und ab und zu bar. Du suchst ein Konto, bei dem beides günstig bleibt.");
-    expect(satz({ zahlung: "bar", bank: bank("grp-volksbank") })).toBe("Du hast dein Konto bei der Volksbank und zahlst viel bar. Du suchst ein günstiges Konto mit Filiale.");
-    expect(satz({ zahlung: "karte", bank: KEINE_BANK })).toBe("Du hast noch kein Konto und zahlst fast nur mit Karte. Du suchst ein Konto, das günstig und flexibel ist.");
+    expect(satz({ zahlung: "karte", bank: bank("trade-republic") })).toBe("Du hast dein Konto bei Trade Republic und zahlst fast nur mit Karte. Du suchst ein Girokonto, das günstig und flexibel ist.");
+    expect(satz({ zahlung: "karte", bank: bank("ing") })).toBe("Du hast dein Konto bei der ING und zahlst fast nur mit Karte. Du suchst ein Girokonto, das günstig und flexibel ist.");
+    expect(satz({ zahlung: "karte-bar", bank: bank("grp-sparkasse") })).toBe("Du hast dein Konto bei der Sparkasse und zahlst mit Karte und ab und zu bar. Du suchst ein Girokonto, bei dem beides günstig bleibt.");
+    expect(satz({ zahlung: "bar", bank: bank("grp-volksbank") })).toBe("Du hast dein Konto bei der Volksbank und zahlst viel bar. Du suchst ein günstiges Girokonto mit Filiale.");
+    expect(satz({ zahlung: "karte", bank: KEINE_BANK })).toBe("Du hast noch kein Girokonto und zahlst fast nur mit Karte. Du suchst ein Girokonto, das günstig und flexibel ist.");
     expect(satz({ zahlung: "karte", bank: freieWahl("Phantasiebank") })).toContain("bei Phantasiebank");
     // Ist das Match schon das eigene Konto, bleibt der Satz leer (dort steht der freundliche Satz).
     expect(satz({ zahlung: "karte", bank: bank("norisbank") })).toBe("");

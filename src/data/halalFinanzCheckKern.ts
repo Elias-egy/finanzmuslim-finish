@@ -101,21 +101,21 @@ export const UEBERSCHRIFT: Record<CheckQuelle, string> = {
   "boykottfreie-aktien": "Wo kaufst du die Aktien aus der Liste?",
   "halal-anlagen": "Wo kaufst du ETFs und Gold aus deiner Liste?",
   boykottliste: "Du achtest beim Einkaufen drauf. Und bei deiner Bank?",
-  homepage: "Konto, Depot oder beides?",
-  kopf: "Konto, Depot oder beides?",
-  menue: "Konto, Depot oder beides?",
-  quiz: "Konto, Depot oder beides?",
-  "vertrags-ampel": "Konto, Depot oder beides?",
-  "auto-abo": "Konto, Depot oder beides?",
-  "baraka-blocker": "Konto, Depot oder beides?",
-  rizq: "Konto, Depot oder beides?",
+  homepage: "Girokonto, Depot oder beides?",
+  kopf: "Girokonto, Depot oder beides?",
+  menue: "Girokonto, Depot oder beides?",
+  quiz: "Girokonto, Depot oder beides?",
+  "vertrags-ampel": "Girokonto, Depot oder beides?",
+  "auto-abo": "Girokonto, Depot oder beides?",
+  "baraka-blocker": "Girokonto, Depot oder beides?",
+  rizq: "Girokonto, Depot oder beides?",
   "gold-plan": "Wo kaufst du dein Gold?",
   "sukuk-plan": "Wo kaufst du deine Sukuk?",
   "etf-plan": "Wo kaufst du deine Halal-ETFs?",
   "portfolio-plan": "Wo setzt du deinen Plan um?",
   "broker-vergleich": "Welcher Broker passt zu dir?",
-  guide: "Konto, Depot oder beides?",
-  klartext: "Konto, Depot oder beides?",
+  guide: "Girokonto, Depot oder beides?",
+  klartext: "Girokonto, Depot oder beides?",
 };
 
 /** Welche Art ein Freebie-Einstieg betont (RN8): Boykott-Liste und die Freebies rund um Konto und Alltag Bankkonto, die Anlagen-Freebies Depot. Seit RN10-07 nur noch die Lage des grünen Etiketts, die Fragen sind überall gleich. */
@@ -160,7 +160,7 @@ export type Art = "konto" | "depot";
 export const artAus = (wert: string | null | undefined): Art | undefined => (wert === "konto" || wert === "depot" ? wert : undefined);
 
 /**
- * Erste Frage jedes direkten Einstiegs (Elias RN8-06): „Was suchst du gerade?“. Neues Bankkonto und Noch unsicher führen in den
+ * Erste Frage jedes direkten Einstiegs (Elias RN8-06): „Was suchst du gerade?“. Neues Girokonto und Noch unsicher führen in den
  * Bankkonto-Weg (der leichteste Schritt, KONTO bringt 57 % der Leser-Einnahmen), Depot in den Depot-Weg. „beides“ bleibt nur für
  * alte Adressen (?ziel=beides) und wird nicht mehr angeboten.
  */
@@ -208,7 +208,7 @@ export type Option = { wert: string; titel: string; unter?: string; etikett?: st
 /** `warum` ist die erste Sprechblase (ein Satz, warum Elias fragt), `titel` die zweite (die Frage selbst). */
 export type Frage = { id: FrageId; warum: string; titel: string; optionen: Option[] };
 
-/** Grünes Etikett an „Neues Bankkonto“ (Elias RN8-06: „in grün am beliebtesten“). */
+/** Grünes Etikett an „Neues Girokonto“ (Elias RN8-06: „in grün am beliebtesten“). */
 export const ETIKETT = "am beliebtesten";
 /** Grünes Etikett an „Depot zum Investieren“, wenn jemand über die Aktien-Liste oder die Halal-Anlagen-Liste kommt (Elias RN10-07: „bei Depot passt zur Liste“). */
 export const ETIKETT_LISTE = "passt zu deiner Liste";
@@ -220,7 +220,7 @@ export const DEPOTS_GETESTET = 35;
 export const KONTEN_GETESTET = 54;
 
 /** Zweite Frage nach „Noch unsicher“: statt des Grundes ein Satz, der den Bankkonto-Weg erklärt. */
-export const UNSICHER_SATZ = "Kein Problem. Dann fang mit dem Konto an, das ist der leichteste Schritt.";
+export const UNSICHER_SATZ = "Kein Problem. Dann fang mit dem Girokonto an, das ist der leichteste Schritt.";
 
 export const FRAGEN: Record<FrageId, Frage> = {
   ziel: {
@@ -228,7 +228,7 @@ export const FRAGEN: Record<FrageId, Frage> = {
     warum: `Assalamu alaikum! Ich habe ${DEPOTS_GETESTET} Depots und ${KONTEN_GETESTET} Girokonten selbst getestet, um Muslimen zu helfen, und will dir nur das zeigen, was wirklich zu dir passt.`,
     titel: "Was suchst du gerade?",
     optionen: [
-      { wert: "konto", titel: "Neues Bankkonto", etikett: ETIKETT },
+      { wert: "konto", titel: "Neues Girokonto", etikett: ETIKETT },
       { wert: "invest", titel: "Depot zum Investieren" },
       // VG24-02 (Elias: „du hast nur ein Selbsttest. Der sagt neues Bankkonto, Depot zum Investieren oder Geschäftskonto. Und dann kann noch
       // unsicher raus“): ein Selbsttest für alles, Geschäftskonto führt im selben Chat in die Geschäftskonto-Runde.
@@ -306,8 +306,8 @@ export const ANLAGE_TEXT: Record<Anlage, string> = { etf: "ETFs", aktien: "Einze
 
 /**
  * Das grüne Etikett der ersten Frage je Einstieg (Elias RN10-07: „das Quiz ist überall gleich, nur dieser eine Farbtouch sagt, was passt“).
- * Standard: „Neues Bankkonto“ mit „am beliebtesten“. Wer über die Aktien-Liste oder die Halal-Anlagen-Liste kommt, sieht das Etikett
- * „passt zu deiner Liste“ an „Depot zum Investieren“, und „Neues Bankkonto“ hat dann keins (so diktiert). Für die weiteren Anlagen-Freebies
+ * Standard: „Neues Girokonto“ mit „am beliebtesten“. Wer über die Aktien-Liste oder die Halal-Anlagen-Liste kommt, sieht das Etikett
+ * „passt zu deiner Liste“ an „Depot zum Investieren“, und „Neues Girokonto“ hat dann keins (so diktiert). Für die weiteren Anlagen-Freebies
  * (Gold-Plan, Sukuk-Plan, Portfolio-Plan: „passt zu deinem Plan“; Broker-Vergleich: „passt zu deinem Vergleich“) sitzt dasselbe Etikett
  * an „Depot zum Investieren“, nur mit dem Wort, das zum Freebie passt (Wahl der Umsetzung, nicht Elias' Wortlaut). Alle anderen Einstiege passen
  * ohnehin zum Standard.
@@ -331,7 +331,7 @@ export const hinweisJeQuelle = (quelle: CheckQuelle): { ziel: Ziel; etikett: str
 };
 
 /**
- * Die erste Frage „Was suchst du gerade?“ für einen Einstieg: überall dieselben Antworten. „Neues Bankkonto“ trägt immer das grüne
+ * Die erste Frage „Was suchst du gerade?“ für einen Einstieg: überall dieselben Antworten. „Neues Girokonto“ trägt immer das grüne
  * „am beliebtesten“ (Elias RN16-08: „dass natürlich immer noch in grün bleibt, hey, das beliebteste ist das Bankkonto“); wer aus einem
  * Anlagen-Freebie kommt, sieht dazu an „Depot zum Investieren“ das orange Etikett („in eine andere orange gefleckt … er versteht, dass ich
  * mich für Aktien interessiere“). Ersetzt RN10-07, wo das grüne Etikett zum Depot wanderte.

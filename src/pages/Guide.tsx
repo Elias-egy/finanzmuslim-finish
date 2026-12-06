@@ -20,7 +20,7 @@ const Guide = () => (
   <div className="min-h-screen bg-background">
     <Seo
       title="Halal Starter Guide kostenlos als PDF | finanzmuslim"
-      description="Der kostenlose Halal Starter Guide auf 14 Seiten: Zinsen im Alltag erkennen, Bankkonto ohne Zinsen, erstes Depot und die häufigsten Fehler. Per Mail als PDF."
+      description="Der kostenlose Halal Starter Guide auf 14 Seiten: Zinsen im Alltag erkennen, Girokonto ohne Zinsen, erstes Depot und die häufigsten Fehler. Per Mail als PDF."
       path="/guide"
       noindex
       brotkrumen={[{ name: "Halal Starter Guide", path: "/guide" }]}
