@@ -3,13 +3,15 @@ import { MemoryRouter } from "react-router-dom";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { girokontoAnzeige } from "./anzeige/girokonto";
 import { istStartOderKontaktseite, zinsenAbschaltenJeBank } from "./kiFragen";
-import GirokontoOhneZinsen from "@/pages/wissen/GirokontoOhneZinsen";
+import GirokontoOhneZinsen, { kurzWerte } from "@/pages/wissen/GirokontoOhneZinsen";
 
 /**
  * B7 (Prüfung 10 M2, S4): Tabelle „Zinsen abschalten je Bank“ auf /blog/girokonto-ohne-zinsen.
  * 1. Jede Zeile hat eine Quelle mit Datum: eine Seite oder ein Dokument der Bank (keine Start-, Kontakt- oder Chat-Seite) oder ihre schriftliche Antwort.
  * 2. Kein „Du musst nichts einstellen“, wo die Bank selbst einen Handgriff nennt (Dispo im Girokonto-Vergleich nicht „gut“, Haspa: Überziehungssperre).
  * 3. Die Tabelle führt nicht aus der Seite heraus; die Quellen stehen klein unter dem Beitrag, je Bank eine.
+ * SEO108 (Elias SEO108-01: „Du könntest auch eher machen so Dispozinsen, normale Zinsen. Und dann halt an, aus.“): Die Tabelle zeigt je Bank kurze Werte, die aus dem
+ * Satz der Bank gelesen werden (`kurzWerte`); der Satz selbst bleibt in den Daten und trägt die Werte.
  */
 const ZEILEN = zinsenAbschaltenJeBank();
 
@@ -69,7 +71,7 @@ describe("Zinsen abschalten je Bank", () => {
     const tabelle = h.parentElement!.querySelector("table") ?? container.querySelector("table")!;
     expect(tabelle).not.toBeNull();
     expect(tabelle.querySelectorAll("a").length).toBe(0);
-    for (const z of ZEILEN) expect(tabelle.textContent).toContain(z.satz);
+    for (const z of ZEILEN) for (const w of kurzWerte(z)) expect(tabelle.textContent, `${z.bank}: ${w}`).toContain(w);
     const quellen = container.querySelector("#quellen-zinsen-je-bank")!;
     expect(quellen).not.toBeNull();
     for (const z of ZEILEN) expect(quellen.textContent).toContain(`${z.quelle.titel}, ${z.quelle.stand}`);

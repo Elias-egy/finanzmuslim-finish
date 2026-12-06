@@ -94,7 +94,7 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
     expect(folgt(c.querySelector(`#${H.kurz.id}`)!, bloecke[0])).toBe(true);
     expect(folgt(bloecke[0], c.querySelector(`#${H.kunden.id}`)!)).toBe(true);
-    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Konten aus ${giroAnzahl}`);
+    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`);
     expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
     expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe("/vorlagen/girokonto-bonus");
     expect(bloecke[0].querySelectorAll("p").length, "Top 3 ohne Zeile (Elias SEO103-05)").toBe(1);

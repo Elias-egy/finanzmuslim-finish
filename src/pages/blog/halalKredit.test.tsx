@@ -79,7 +79,7 @@ describe("/blog/halal-kredit", () => {
   it("Aufrufe: Top 3 der Konten zum Freebie, Selbsttest der Konten, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
     const c = zeige();
     pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Konten aus ${giroAnzahl}`,
+      top3Titel: `Meine Top 3 Konten für Muslime aus ${giroAnzahl}`,
       top3Ziel: TOP3_ZIEL_KONTO,
       matchTitel: selbsttestTitel("konto", giroAnzahl),
       matchZiel: MATCH_ZIEL_KONTO,
@@ -92,7 +92,7 @@ describe("/blog/halal-kredit", () => {
   it("Links: Money Page, Geschwister, nur Adressen, die es gibt", () => {
     const c = zeige();
     pruefeLinks(c, {
-      pflicht: [GIRO, "/blog/ratenzahlung-haram", "/blog/auto-kaufen-ohne-zinsen", "/blog/haus-kaufen-ohne-zinsen", "/blog/zinsen-im-islam", "/blog/kt-bank-erfahrungen", "/blog/kreditkarte-halal"],
+      pflicht: [GIRO, "/blog/ratenzahlung-haram", "/blog/auto-kaufen-ohne-zinsen", "/blog/haus-kaufen-ohne-zinsen", "/blog/zinsen-im-islam", "/blog/islamische-bank-deutschland", "/blog/kreditkarte-halal"],
       geschwisterMin: 4,
     });
     expect(c.querySelector('a[href="/blog/auto-kaufen-ohne-zinsen-halal"]')).toBeNull();

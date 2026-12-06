@@ -100,7 +100,7 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
   it("Links: Money Page, Geschwister mit Registernamen, nur Adressen, die es gibt", () => {
     const c = zeige();
     pruefeLinks(c, {
-      pflicht: [DEPOT, "/blog/halal-kredit", "/blog/ratenzahlung-haram", "/blog/ist-leasing-haram", "/blog/zinsen-im-islam", "/blog/haus-kaufen-ohne-zinsen", "/blog/sind-versicherungen-haram", "/blog/kt-bank-erfahrungen", "/vorlagen/vertrags-ampel/voll-6kd2", "/sparzielrechner", "/kreditkostenrechner"],
+      pflicht: [DEPOT, "/blog/halal-kredit", "/blog/ratenzahlung-haram", "/blog/ist-leasing-haram", "/blog/zinsen-im-islam", "/blog/haus-kaufen-ohne-zinsen", "/blog/sind-versicherungen-haram", "/blog/islamische-bank-deutschland", "/vorlagen/vertrags-ampel/voll-6kd2", "/sparzielrechner", "/kreditkostenrechner"],
       geschwisterMin: 4,
     });
     expect(text(c).querySelector('a[href="/vergleich/depot"]')!.textContent).toBe("Die besten Halal-Depots im Vergleich");

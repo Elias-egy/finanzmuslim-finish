@@ -1,15 +1,29 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import GirokontoOhneZinsen, { FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/GirokontoOhneZinsen";
-import { giroOhneZinsen } from "@/data/giroRatgeber";
+import { readFileSync } from "fs";
+import path from "path";
+import GirokontoOhneZinsen, { FRAGEN, H, HOURANI, KOSTEN_SPALTEN, KURZ_SPALTEN, META, TITEL, TITLE_TAG, kostenWerte, kurzWerte } from "@/pages/wissen/GirokontoOhneZinsen";
+import { girokontoAnzeige } from "@/data/anzeige/girokonto";
+import { giroOhneZinsen, giroReihe } from "@/data/giroRatgeber";
 import { ZINSEN_ABSCHALTEN_FRAGE, zinsenAbschaltenJeBank } from "@/data/kiFragen";
+import { zinsHinweis } from "@/data/zinsHinweise";
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
-import { GIRO, MATCH_ZIEL_KONTO, NR_EINS, giroAnzahl } from "@/pages/blog/bankDaten";
-import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { GIRO, MATCH_ZIEL_KONTO, NR_EINS, giroAnzahl, tabellenZeile, zinsKurz } from "@/pages/blog/bankDaten";
+import { PASST_ZU_KONTO } from "@/pages/blog/bankZeilen";
+import { nb, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
 
-/** SEO107 Nacht (06.12.2026), Helfer W1, Zeile L06: /blog/girokonto-ohne-zinsen im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. */
+const ANDERE_BANKEN = /KT Bank|Norisbank|BBBank|Consorsbank|Trade Republic|DKB|Revolut|N26|Sparkasse|ING|Commerzbank|S Broker|Scalable/;
+/** Seiten, die erst mit Elias' eigenem Test live gehen (KT Bank, Norisbank) oder nie (Traders Place): Elias SEO108-01, w4. */
+const NICHT_LIVE = ["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen", "/blog/traders-place-erfahrungen"];
+const QUELLE = readFileSync(path.resolve(__dirname, "../wissen/GirokontoOhneZinsen.tsx"), "utf8");
+
+/**
+ * SEO108 (06.12.2026), Bau-Helfer A: /blog/girokonto-ohne-zinsen nach ENDSYSTEM 2.5 Vorlage 2 (BAUPLAN Abschnitt 4) und Elias' Wortlaut
+ * (raw/2026-12-06-elias-seo108-01-… Z. 7): Hook mit Islam-Bezug („Viele Muslime fragen sich …“), keine Zählung als Einstieg, Tabelle mit kurzen Werten statt Sätzen,
+ * Bild „Im Minus läuft der Zins …“ und die alten Bilder raus, BaFin-Absatz raus (w5), Sheikh Ibrahim Hourani im Satz, wo es passt (w7), Aufruf 1 „für Muslime“.
+ */
 describe("/blog/girokonto-ohne-zinsen", () => {
   beforeAll(() => {
     const leer = class {
@@ -29,10 +43,14 @@ describe("/blog/girokonto-ohne-zinsen", () => {
         <GirokontoOhneZinsen />
       </MemoryRouter>,
     ).container;
+  const text = (c: HTMLElement) => c.querySelector('[data-vorlage="beitragstext"]')!;
+  const abschnitt = (c: HTMLElement, id: string) => c.querySelector(`#${id}`)!.closest("section")!;
+  const tabelleZeilen = (t: Element) =>
+    new Map([...t.querySelectorAll("tbody tr")].map((r) => [nb(r.querySelector("th, td")!.textContent), [...r.querySelectorAll("td")].map((td) => nb(td.textContent))]));
 
-  it("Kopf: Hauptwort vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Bankkonto, F-Bild", () => {
+  it("Kopf: Hauptwort vorn in Title, H1 und Meta, H1 nach der Vorlage „der komplette Guide für Muslime“ ohne Zählung, Title-Tag die gemessene Fassung, Meta ohne „51 von 57“", () => {
     const c = zeige();
-    expect(TITEL).toBe("Girokonto ohne Zinsen: Was du 2026 in zehn Minuten umstellst");
+    expect(TITEL).toBe("Girokonto ohne Zinsen in 2026: der komplette Guide für Muslime");
     expect(TITLE_TAG).toBe("Girokonto ohne Zinsen: Was du in zehn Minuten umstellst");
     pruefeKopf(c, {
       hauptwort: "Girokonto ohne Zinsen",
@@ -44,25 +62,41 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       aktualisiert: "06.12.2026",
       jahrInH1: true,
     });
+    for (const t of [TITEL, TITLE_TAG, META]) expect(t, t).not.toMatch(/\d+ von \d+/);
+    expect(META).toContain("Viele Muslime fragen sich");
   });
 
-  it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel", () => {
+  it("Hook: „Viele Muslime fragen sich …“ mit dem Hauptwort im ersten Satz, dann die Antwort mit Name und Zahl laut Anbieter, keine Zählung, Money Page im ersten Drittel", () => {
     const c = zeige();
-    pruefeAntwortZuerst(c, { hauptwort: "Girokonto ohne Zinsen", namen: [NR_EINS.name], moneyPage: GIRO });
-    const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
-    expect(erste).toContain(`${giroOhneZinsen} von ${giroAnzahl} Konten`);
-    expect(erste).toContain("laut Anbieter");
+    const erste = text(c).querySelector("p")!;
+    expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
+    const t = nb(erste.textContent);
+    expect(t).toBe(
+      `Viele Muslime fragen sich, ob sie ein Girokonto ohne Zinsen führen können. Ja: Du setzt den Dispo auf null und lässt jedes Tagesgeld leer. Bei der ${NR_EINS.name} zahlt das Konto laut Anbieter keine Zinsen und kostet 0 € im Monat.`,
+    );
+    expect(t.split(/(?<=[.!?])\s+/)[0]).toContain("Girokonto ohne Zinsen");
+    expect(t.length).toBeLessThan(240);
+    expect(t).not.toMatch(/\d+ von \d+/);
+    expect(NR_EINS.werte.zinsfreiAbStart).toBe("gut");
+    expect(String(NR_EINS.werte.kontofuehrung)).toMatch(/^0\s?€$/);
+    // Money Page im ersten Drittel
+    const links = [...text(c).querySelectorAll(`a[href="${GIRO}"]`)];
+    expect(links.length).toBeGreaterThan(0);
+    const r = document.createRange();
+    r.setStart(text(c), 0);
+    r.setEndBefore(links[0]);
+    expect(nb(r.cloneContents().textContent).length / nb(text(c).textContent).length).toBeLessThan(0.34);
   });
 
-  it("Überschriften: jede H2 eine Frage, die drei KI-Fragen der Zeile wörtlich (zwei als H2, eine als FAQ), Absätze kurz, keine Verbotswörter", () => {
+  it("Überschriften nach Vorlage 2: jede H2 eine Frage, die drei KI-Fragen der Zeile wörtlich, Absätze kurz, keine Verbotswörter, keine Überschrift doppelt", () => {
     const c = zeige();
     pruefeAufbau(c, {
       h2: [
         "Kurz gesagt",
+        "Woran hängt es, ob dein Girokonto Zinsen hat?",
         ZINSEN_ABSCHALTEN_FRAGE,
         "Wie stelle ich mein Girokonto in zehn Minuten um?",
-        "Ist Tagesgeld haram und was ist die Alternative?",
-        "Darf ich einen Neukundenbonus mitnehmen?",
+        "Was kostet ein Girokonto ohne Zinsen?",
         "Darf ich bei einer normalen Bank bleiben?",
         "Gibt es eine Bank, die nach islamischen Grundsätzen arbeitet?",
         "Schützt ein Girokonto ohne Zinsen vor Inflation?",
@@ -74,24 +108,113 @@ describe("/blog/girokonto-ohne-zinsen", () => {
         "Ist Tagesgeld haram und was ist die Alternative?",
       ],
     });
+    // je Weg eine H3 (Vorlage 2)
+    const h3 = [...abschnitt(c, H.umstellen.id).querySelectorAll("h3")].map((h) => h.textContent);
+    expect(h3).toEqual(["Warum ist der Dispo der wichtigste Handgriff?", "Ist Tagesgeld haram und was ist die Alternative?", "Was ist mit dem Neukundenbonus?"]);
+    const alle = [...c.querySelectorAll("h2, h3")].map((h) => nb(h.textContent));
+    expect(new Set(alle).size).toBe(alle.length);
   });
 
-  it("Tabelle: je Bank der Satz aus den Daten, ohne Links, Quellen klein unter der FAQ", () => {
+  it("Tabelle „So bleibt dein Girokonto ohne Zinsen“: kurze Werte statt Sätzen, jeder Wert aus dem Satz der Bank oder dem Feld, keine Links, Quellen klein unter der FAQ", () => {
     const c = zeige();
     const zeilen = zinsenAbschaltenJeBank();
-    const tabelle = c.querySelector("table")!;
-    expect(tabelle.querySelectorAll("tbody tr").length).toBe(zeilen.length);
+    const tabelle = abschnitt(c, H.abschalten.id).querySelector("table")!;
+    expect([...tabelle.querySelectorAll("thead th")].map((th) => nb(th.textContent))).toEqual(["Bank", ...KURZ_SPALTEN]);
+    expect(KURZ_SPALTEN).toEqual(["Guthabenzinsen", "Dispo ab Start", "Zinskonto daneben", "Was du tust"]);
+    const z = tabelleZeilen(tabelle);
+    expect([...z.keys()]).toEqual(zeilen.map((x) => x.bank));
     expect(tabelle.querySelectorAll("a").length).toBe(0);
-    for (const z of zeilen) expect(nb(tabelle.textContent)).toContain(nb(z.satz));
+    for (const zeile of zeilen) {
+      const werte = z.get(zeile.bank)!;
+      expect(werte).toEqual(kurzWerte(zeile));
+      // kurz: kein Satz, höchstens 18 Zeichen (Elias SEO108-01: „an, aus“)
+      for (const w of werte) {
+        expect(w.length, `${zeile.bank}: ${w}`).toBeLessThanOrEqual(18);
+        expect(w, w).not.toMatch(/\.\s*$/);
+      }
+      const konto = girokontoAnzeige.find((x) => x.name === zeile.bank && x.werte.zinsfreiAbStart === "gut" && zinsHinweis("girokonto", x))!;
+      expect(konto.werte.zinsfreiAbStart).toBe("gut");
+      expect(["aus", "0 %"]).toContain(werte[0]);
+      if (werte[0] === "0 %") expect(zeile.satz).toMatch(/0 % Zinsen/);
+      expect(werte[1]).toBe(konto.werte.keinDispoAbStart === "gut" ? "aus" : "kleiner Puffer");
+    }
+    // Stichproben gegen den Wortlaut der Bank
+    expect(z.get("Norisbank")).toEqual(["aus", "aus", "Top-Zinskonto", "nichts einzahlen"]);
+    expect(z.get("N26")).toEqual(["aus", "aus", "nur auf Antrag", "nicht eröffnen"]);
+    expect(z.get("Trade Republic")).toEqual(["aus", "aus", "Zinsfunktion", "Funktion auslassen"]);
+    expect(z.get("Hamburger Sparkasse")).toEqual(["aus", "kleiner Puffer", "nicht genannt", "Sperre verlangen"]);
     const quellen = c.querySelector("#quellen-zinsen-je-bank")!;
-    for (const z of zeilen) expect(quellen.textContent).toContain(`${z.quelle.titel}, ${z.quelle.stand}`);
+    for (const x of zeilen) expect(quellen.textContent).toContain(`${x.quelle.titel}, ${x.quelle.stand}`);
     expect(c.querySelector("#faq")!.compareDocumentPosition(quellen) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(nb(abschnitt(c, H.abschalten.id).textContent)).toContain(`${giroOhneZinsen} der ${giroAnzahl} Konten in meinem Vergleich nutzt du laut Anbieter ohne Zinsen.`);
   });
 
-  it("Aufrufe: Top 3 der Konten zum Freebie, Selbsttest der Konten, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Tabelle „Was kostet ein Girokonto ohne Zinsen?“: Platz 1 bis 3 aus den Daten, „Passt zu“ zuletzt, Nebenwort „zinsfreies Konto“ im Text", () => {
+    const c = zeige();
+    const s = abschnitt(c, H.kosten.id);
+    const tabelle = s.querySelector("table")!;
+    expect([...tabelle.querySelectorAll("thead th")].map((th) => nb(th.textContent))).toEqual(["Konto", ...KOSTEN_SPALTEN]);
+    expect(KOSTEN_SPALTEN.at(-1)).toBe("Passt zu");
+    const z = tabelleZeilen(tabelle);
+    const top3 = giroReihe.slice(0, 3);
+    expect([...z.keys()]).toEqual(top3.map((a) => a.name));
+    for (const a of top3) {
+      expect(z.get(a.name)).toEqual(kostenWerte(a.id).map((x) => nb(x)));
+      expect(z.get(a.name)![0]).toBe(nb(tabellenZeile(a.id).kosten));
+      expect(z.get(a.name)![1]).toBe(zinsKurz(a.id));
+      expect(a.werte.keinDispoAbStart).toBe("gut");
+      expect(z.get(a.name)![4]).toBe(PASST_ZU_KONTO[a.id]);
+    }
+    expect(nb(s.textContent)).toContain("Ein zinsfreies Konto muss nicht teuer sein");
+    expect(nb(s.querySelector("p")!.textContent)).toMatch(/^Oft nichts\. Die Norisbank kostet 0 € im Monat, ohne Bedingung\./);
+  });
+
+  it("Elias SEO108-01: kein Bild „Im Minus läuft der Zins“, keine alten Bilder, kein BaFin-Absatz, keine Links auf Seiten, die nicht live gehen", () => {
+    const c = zeige();
+    const t = nb(c.textContent);
+    expect(t).not.toMatch(/Im Minus läuft der Zins/);
+    expect(QUELLE).not.toMatch(/IlluDispo|IlluDepot|<Bild\b/);
+    expect(t).not.toMatch(/BaFin|Bußgeld|Geldwäsche|Mängel/);
+    expect(t).not.toMatch(/empfehlen sie nicht|nicht selbst ausprobiert/);
+    for (const a of c.querySelectorAll("a[href]")) expect(NICHT_LIVE, a.getAttribute("href")!).not.toContain(a.getAttribute("href")!.split(/[?#]/)[0]);
+  });
+
+  it("Religiöse Aussagen: die Sätze der alten Fassung stehen, neu sind nur zwei Sätze mit Sheikh Ibrahim Hourani im Satz, ohne Klammer, ohne Anbieter im Absatz", () => {
+    const c = zeige();
+    const t = nb(text(c).textContent);
+    // alte Fassung (git c9296714), wörtlich oder wie in W1 nach Prüfung P4
+    for (const alt of [
+      "Gibt es keine ernsthafte Alternative für das, was du brauchst, gilt das Konto nicht als verboten, aber auch nicht als guter Zustand.",
+      "Gibt es eine Alternative, die genauso professionell arbeitet und alles kann, was du brauchst, fällt der Grund weg, bei der Zinsbank zu bleiben.",
+      "Kontoführungsgebühren sind kein Zins, sondern das Entgelt für eine Dienstleistung, und daran ist nichts auszusetzen.",
+      "Beide Seiten sind sich in einem Punkt einig: Was du selbst unterschreibst, verantwortest du. Da hört jede Notwendigkeit auf.",
+      "Die Zinsen wegzugeben heilt nicht den Vertrag, den du unterschrieben hast.",
+      "Hast du Rücklagen, Gold oder Geld auf einem anderen Konto, bist du gehalten, das Minus damit auszugleichen. Jeder neue Gang ins Minus zählt für sich.",
+      "Eine Weiterempfehlungsprämie ist etwas anderes. Du bekommst sie dafür, dass du jemanden vermittelt hast, also für eine Leistung.",
+      "Beim Girokonto lässt sich mit der Unvermeidbarkeit argumentieren, bei diesen Konten nicht.",
+    ])
+      expect(t, alt).toContain(alt);
+    // neu: zwei Sätze, gestützt auf ~/hourani/positionen/bankkonten.md (Folge 13, 00:09:47 bis 00:10:01 und 00:14:01)
+    const neu = [
+      "Sheikh Ibrahim Hourani nennt Tagesgeld, Festgeld und Sparbuch klar haram, weil sie dir einen festen Zins auf dein Geld zahlen.",
+      "Nach Sheikh Ibrahim Hourani sieht die große Mehrheit der heutigen Gelehrten dein Girokonto als Darlehen an die Bank: Sie arbeitet mit deinem Geld und schuldet dir den gleichen Betrag zurück.",
+    ];
+    for (const n of neu) expect(t, n).toContain(n);
+    expect(HOURANI).toBe("Sheikh Ibrahim Hourani");
+    expect((t.match(/Hourani/g) ?? []).length).toBe(2);
+    expect(t).not.toMatch(/\(\s*Sheikh|Hourani\s*\)/);
+    for (const p of text(c).querySelectorAll("p, li")) {
+      if (/Hourani/.test(p.textContent ?? "")) expect(nb(p.textContent), "Regel 46").not.toMatch(ANDERE_BANKEN);
+    }
+    // die Fundstellen stehen im Code neben dem Satz
+    for (const zeit of ["00:09:55", "00:10:01", "00:14:01"]) expect(QUELLE).toContain(zeit);
+    expect(t).not.toMatch(/Pflicht|verpflicht/);
+  });
+
+  it("Aufrufe: „Meine Top 3 Konten für Muslime“ zum Freebie, Selbsttest der Konten, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
     const c = zeige();
     pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Konten aus ${giroAnzahl}`,
+      top3Titel: `Meine Top 3 Konten für Muslime aus ${giroAnzahl}`,
       top3Ziel: TOP3_ZIEL_KONTO,
       matchTitel: selbsttestTitel("konto", giroAnzahl),
       matchZiel: MATCH_ZIEL_KONTO,
@@ -112,11 +235,16 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     expect(FRAGEN.length).toBe(9);
   });
 
-  it("Zahlen: kein Eurobetrag von Hand außer dem Rechenbeispiel der Teuerung und 0 € der Nr. 1 aus den Daten", () => {
+  it("Zahlen: im Fließtext kein Eurobetrag von Hand außer dem Rechenbeispiel der Teuerung und 0 € der Nr. 1 aus den Daten; Länge 1.200 bis 2.000 Wörter", () => {
     const c = zeige();
-    const t = nb(c.querySelector('[data-vorlage="beitragstext"]')!.textContent);
+    const kopie = text(c).cloneNode(true) as Element;
+    kopie.querySelectorAll("table").forEach((t) => t.remove());
+    const t = nb(kopie.textContent);
     const betraege = [...t.matchAll(/\d[\d.,]*\s?€/g)].map((m) => m[0].replace(/\s/g, ""));
-    const erlaubt = new Set(["10.000€", "8.200€", "0€", "300€", "500€"]);
+    const erlaubt = new Set(["10.000€", "8.200€", "0€"]);
     for (const b of betraege) expect(erlaubt.has(b), `Betrag von Hand: ${b}`).toBe(true);
+    const woerter = nb(text(c).textContent).split(/\s+/).filter(Boolean).length;
+    expect(woerter, `Wörter im Text: ${woerter}`).toBeGreaterThanOrEqual(1200);
+    expect(woerter, `Wörter im Text: ${woerter}`).toBeLessThanOrEqual(2000);
   });
 });

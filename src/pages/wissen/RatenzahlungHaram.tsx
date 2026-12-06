@@ -313,7 +313,7 @@ const RatenzahlungHaram = () => (
       </section>
 
       {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Konten, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Konten aus ${giroAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL_KONTO} logos={GIRO_LOGOS} stelle="text-frueh" />
+      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL_KONTO} logos={GIRO_LOGOS} stelle="text-frueh" />
 
       <section>
         <H2 id={H.haram.id}>{H.haram.text}</H2>
@@ -515,7 +515,11 @@ const RatenzahlungHaram = () => (
           </p>
           <p>
             {NR_EINS_GRATIS ? `Die ${NR_EINS.name} kostet 0 € im Monat, ohne Bedingung. ` : ""}
-            Alle Konten und ihre Preise siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>. Wie du dein Konto in zehn Minuten umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
+            Alle Konten und ihre Preise siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
+          </p>
+          {/* SEO108: eigener Absatz, weil der neue Titel der Zielseite (Linktext) den Absatz über 240 Zeichen brachte. */}
+          <p>
+            Wie du dein Konto in zehn Minuten umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
           </p>
           <p>
             Der Dispo ist die teuerste Form, später zu zahlen. Wie du aus dem Minus kommst, steht unter <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>.

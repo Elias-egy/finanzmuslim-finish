@@ -64,7 +64,8 @@ const Blog = () => {
   return (
     <main className="bg-background">
       <Seo
-        title="Blog: Halal investieren und Geld anlegen | finanzmuslim"
+        /* SEO108 (bericht-livegang.md Abschnitt 3 Zeile 3 und 5c): „halal investieren“ nur auf /blog/halal-investieren, darum nicht mehr im Title der Übersicht; kein Hauptwort eines Beitrags. */
+        title="Blog: Geld im Islam, Anlagen und Konten | finanzmuslim"
         description="Lerne, wie du dein Geld halal anlegst: Halal ETFs, Gold und ein Girokonto ohne Zinsen. Beiträge von Elias El-Gendy für Muslime in Deutschland."
         path="/blog"
         brotkrumen={[{ name: "Blog", path: "/blog" }]}

@@ -279,7 +279,7 @@ const KreditkarteHalal = () => (
         </Fliesstext>
       </section>
 
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Konten aus ${giroAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL_KONTO} logos={GIRO_LOGOS} stelle="text-frueh" />
+      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL_KONTO} logos={GIRO_LOGOS} stelle="text-frueh" />
 
       <section>
         <H2 id={H.unterschied.id}>{H.unterschied.text}</H2>

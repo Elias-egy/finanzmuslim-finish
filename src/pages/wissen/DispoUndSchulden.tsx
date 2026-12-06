@@ -262,7 +262,7 @@ const DispoUndSchulden = () => (
       <Base44Aufruf
         erster
         form="top3"
-        titel={`Meine Top 3 Konten aus ${giroAnzahl}`}
+        titel={`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`}
         knopfText="Zu meiner Top 3"
         ziel={TOP3_ZIEL_KONTO}
         logos={GIRO_LOGOS}

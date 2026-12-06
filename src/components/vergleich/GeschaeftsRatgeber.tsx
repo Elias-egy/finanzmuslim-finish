@@ -1,6 +1,7 @@
 import { KONTO_APP_BILDER } from "@/data/kontoAppBilder";
 import { APP_BILD_QUELLE } from "@/data/depotAppBilder";
 import { Link } from "react-router-dom";
+import { beitragName } from "@/data/wissenBeitraege";
 import { ArrowRight } from "lucide-react";
 import {
   Accordion,
@@ -371,11 +372,11 @@ export const GeschaeftsRatgeber = ({
             Die Kontoführung kostet {String(kt.werte.kontofuehrung ?? "")}, beleglose Buchungen sind frei. Die Debitkarte:{" "}
             {String(kt.werte.debitkarte ?? "")}. Eröffnen kannst du das Konto nur in einer Filiale.
           </RText>
-          {/* B4b (Plan v3 K11): Weg zur KT-Bank-Seite. Linktext ist ihr Title-Anfang, keine gestrichene Aufruf-Bauart. */}
+          {/* SEO108 (Elias SEO108-01: KT Bank Erfahrungen geht erst mit seinem eigenen Test live): Weg zur Bank-Seite statt zur KT-Bank-Seite, Linktext ihr Titel. */}
           <RText>
-            Was Kunden über die Bank sagen und was ihr privates Girokonto kostet:{" "}
-            <Link to="/blog/kt-bank-erfahrungen" className="font-semibold text-primary hover:underline">
-              KT Bank Erfahrungen
+            Was die Bank über sich sagt und was ihr privates Girokonto kostet:{" "}
+            <Link to="/blog/islamische-bank-deutschland" className="font-semibold text-primary hover:underline">
+              {beitragName("/blog/islamische-bank-deutschland")}
             </Link>
           </RText>
           <AppBilder bilder={KONTO_APP_BILDER["kt-bank"]} quelle={`Bilder: App der KT Bank im ${APP_BILD_QUELLE}, gilt für alle Konten der Bank`} />

@@ -551,7 +551,7 @@ const HalalKreditOhneZinsen = () => (
       </section>
 
       {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Konten, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Konten aus ${giroAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL_KONTO} logos={GIRO_LOGOS} stelle="text-frueh" />
+      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL_KONTO} logos={GIRO_LOGOS} stelle="text-frueh" />
 
       <section>
         <H2 id={H.haram.id}>{H.haram.text}</H2>
@@ -727,7 +727,7 @@ const HalalKreditOhneZinsen = () => (
           <p>Auch eine Bank, die sich islamisch nennt, darf dir kein Geld gegen mehr Geld leihen. Möglich ist ein Kauf mit offenem Aufschlag wie bei Murabaha.</p>
           <p>Murabaha ist einer der Verträge des islamischen Finanzwesens, auf Englisch Islamic Banking.</p>
           <p>
-            Erfahrungen mit der KT Bank liest du hier: <TL to="/blog/kt-bank-erfahrungen">{beitragName("/blog/kt-bank-erfahrungen")}</TL>.
+            Was die KT Bank über sich sagt, liest du hier: <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>.
           </p>
           <p>In Deutschland gibt es eine Bank, die sich islamisch nennt. Ihre Baufinanzierung war für einen Gelehrten im September 2025 trotzdem keine halale Lösung.</p>
         </Fliesstext>

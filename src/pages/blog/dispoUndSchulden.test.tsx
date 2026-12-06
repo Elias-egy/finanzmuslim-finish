@@ -93,7 +93,7 @@ describe("/blog/dispo-und-schulden", () => {
   it("Aufrufe: Top 3 der Konten zum Freebie, Selbsttest der Konten, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
     const c = zeige();
     pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Konten aus ${giroAnzahl}`,
+      top3Titel: `Meine Top 3 Konten für Muslime aus ${giroAnzahl}`,
       top3Ziel: TOP3_ZIEL_KONTO,
       matchTitel: selbsttestTitel("konto", giroAnzahl),
       matchZiel: MATCH_ZIEL_KONTO,

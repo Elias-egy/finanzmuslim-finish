@@ -185,8 +185,10 @@ const Index = () => {
   return (
   <>
     <Seo
-      title="Halal investieren in Deutschland | finanzmuslim"
-      description="Halal investieren in Deutschland: geprüfte Anlagen, Rechner und Vergleiche. Finde heraus, welches Depot ohne Zinsgeschäft arbeitet."
+      /* SEO108 (Bericht data/seo/seo108/bericht-livegang.md Abschnitt 3 Zeile 3 und 5c): „halal investieren“ trägt nur noch /blog/halal-investieren.
+         Die Startseite holt ihre Klicks über die Marke („finanzmuslim“ 360 Einblendungen, Platz 1; November 41 von 87 Klicks), darum Marke vorn. */
+      title="finanzmuslim: Vergleiche, Rechner und Guides"
+      description="finanzmuslim: geprüfte Anlagen, Rechner und Vergleiche für Muslime in Deutschland. Finde heraus, welches Depot und welches Konto ohne Zinsgeschäft arbeitet."
       path="/"
       jsonLd={startseiteJsonLd}
     />

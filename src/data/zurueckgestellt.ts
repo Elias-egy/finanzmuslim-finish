@@ -34,3 +34,20 @@ export const BEITRAEGE_ZURUECK: WissenBeitrag[] = [
   { slug: "scalable-capital-vs-trade-republic", name: "Scalable Capital vs Trade Republic vs S Broker: Welches Depot ist das beste für Muslime in 2026?", motiv: "handy", desc: "Sieh, wo du als Muslim die meisten Halal ETFs ohne Zinsen kaufst und was die Order kostet.", thema: "Investieren", datum: "4. Dezember 2026" },
   { slug: "s-broker-vs-trade-republic", name: "S Broker vs Trade Republic vs Smartbroker+: Welches Depot ist das beste für Muslime in 2026?", motiv: "handy", desc: "Sieh, wo du als Muslim die meisten Halal ETFs ohne Zinsen kaufst und was die Order bei den drei kostet.", thema: "Investieren", datum: "4. Dezember 2026" },
 ];
+
+/**
+ * SEO108 (06.12.2026), Elias (raw/2026-12-06-elias-seo108-01-struktur-wie-andere-bank-seite-hooks-antworten-semrush-behalten.md Z. 7): „Erfahrung aber noch nicht
+ * live, weil ich möchte ja meinen eigenen, meinen eigenen Test live schalten. Das kann warten.“ und w4 „Traders Place Erfahrungen. … Das ist doch voll irrelevant“.
+ * Bericht data/seo/seo108/bericht-livegang.md Abschnitt 3 Zeile 1. Anders als ZURUECKGESTELLT bleiben die Routen in App.tsx (Auftrag Hauptsitzung SEO108): Die Seiten
+ * sind erreichbar, aber vorgerendert mit „noindex“ (routen.ts nichtIndexiert) und stehen in keiner Sitemap, keinem Register (Blog-Übersicht, Weiterlesen),
+ * keinem Feed und nicht in llms.txt. Kein Beitrag, der live geht, verlinkt sie (Test vergleichBlogLinks und je Seite).
+ * Wiedereinhängen: Einträge unten zurück ins Register, die Adressen aus nichtIndexiert zurück in festeRouten (routen.ts), llms.txt, dann node scripts/rss.mjs und
+ * node scripts/sitemap.mjs.
+ */
+export const ERFAHRUNG_NICHT_LIVE = ["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen", "/blog/traders-place-erfahrungen"] as const;
+
+export const BEITRAEGE_NICHT_LIVE: WissenBeitrag[] = [
+  { slug: "kt-bank-erfahrungen", name: "KT Bank Erfahrungen 2026: was Kunden über Konto, App und Kosten sagen", motiv: "karte", desc: "Sieh, was Kunden über das Konto der KT Bank sagen und was es kostet.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "norisbank-erfahrungen", name: "Norisbank Erfahrungen 2026: was Kunden über Konto, App und Service sagen", motiv: "karte", desc: "Sieh, was Kunden über das Konto der Norisbank sagen und was es kostet.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "traders-place-erfahrungen", name: "Traders Place Erfahrungen 2026: was Kunden über Depot, App und Service sagen", motiv: "handy", desc: "Sieh, was Kunden über Traders Place sagen, was das Depot kostet und welchen Platz es im Vergleich hat.", thema: "Investieren", datum: "6. Dezember 2026" },
+];

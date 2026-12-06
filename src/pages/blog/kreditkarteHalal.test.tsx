@@ -81,7 +81,7 @@ describe("/blog/kreditkarte-halal", () => {
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     const bloecke = [...text.querySelectorAll('[data-vorlage="aufruf-block"]')];
     expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
-    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Konten aus ${giroAnzahl}`);
+    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`);
     expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL_KONTO);
     expect(nb(bloecke[1].textContent)).toContain(selbsttestTitel("konto", giroAnzahl));
     expect(bloecke[1].querySelector("a")!.getAttribute("href")).toBe(MATCH_ZIEL_KONTO);

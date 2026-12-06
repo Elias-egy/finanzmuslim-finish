@@ -110,8 +110,8 @@ const VergleichGirokonto = () => (
     sortiertNach={<ReihenfolgeSatz />}
     weiterlesen={[
       /* SEO107 (05-system.md Regel 26): die wichtigsten Beiträge des Bündels „Konto“ zuerst, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite).
-         Die Erfahrungsseiten KT Bank und Norisbank stehen ab SEO107 E3 im Register. */
-      ...registerKarten("/blog/girokonto-ohne-zinsen", "/blog/islamische-bank-deutschland", "/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen"),
+         SEO108: die Erfahrungsseiten KT Bank und Norisbank gehen erst mit Elias' eigenem Test live (raw/2026-12-06-elias-seo108-01-…), darum hier keine Karten dorthin. */
+      ...registerKarten("/blog/girokonto-ohne-zinsen", "/blog/islamische-bank-deutschland"),
       { to: "/blog/kreditkarte-halal", name: beitragName("/blog/kreditkarte-halal"), text: "Was gilt islamisch, und was reicht im Alltag." },
       { to: "/blog/dispo-und-schulden", name: beitragName("/blog/dispo-und-schulden"), text: "Zwei Wege aus dem Minus." },
       { to: "/blog/zinsen-im-islam", name: beitragName("/blog/zinsen-im-islam"), text: "Warum Geld gegen mehr Geld verboten ist." },

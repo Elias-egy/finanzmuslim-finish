@@ -468,7 +468,7 @@ const HausKaufenOhneZinsen = () => (
             Nach eigener Angabe hat die KT Bank eine Immobilienfinanzierung im Programm. Sie ist die einzige Bank in Deutschland mit Vollbanklizenz, die sich islamisch nennt.
           </p>
           <p>
-            Was die KT Bank über sich sagt und was sie kostet, steht unter <TL to="/blog/kt-bank-erfahrungen">{beitragName("/blog/kt-bank-erfahrungen")}</TL>.
+            Was die KT Bank über sich sagt und was sie kostet, steht unter <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>.
           </p>
         </Fliesstext>
       </section>

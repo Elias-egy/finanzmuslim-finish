@@ -490,7 +490,7 @@ const AutoKaufenOhneZinsen = () => (
         <H2 id={H.kt.id}>{H.kt.text}</H2>
         <Fliesstext>
           <p>
-            Erfahrungen mit der KT Bank liest du hier: <TL to="/blog/kt-bank-erfahrungen">{beitragName("/blog/kt-bank-erfahrungen")}</TL>.
+            Was die KT Bank über sich sagt, liest du hier: <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>.
           </p>
         </Fliesstext>
       </section>

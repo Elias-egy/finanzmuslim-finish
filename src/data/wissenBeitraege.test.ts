@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { beitragPfad, wissenBeitraege } from "./wissenBeitraege";
-import { alleRouten, weiterleitungen, wissenUmzug } from "./routen";
+import { alleRouten, nichtIndexiert, weiterleitungen, wissenUmzug } from "./routen";
 import { TITEL as TITEL_HALAL_ETF } from "@/pages/blog/HalalEtf";
 import { TITEL as TITEL_BANK } from "@/pages/blog/IslamischeBankDeutschland";
 import { H1_TITEL as TITEL_SCALABLE } from "@/pages/blog/ScalableVsTradeRepublic";
@@ -14,7 +14,7 @@ import { TITEL as TITEL_ZAKAT } from "@/pages/blog/Zakat";
 import { TITEL as TITEL_SPENDEN } from "@/pages/blog/SpendenImIslam";
 import { TITEL as TITEL_GOLDSPARPLAN } from "@/pages/blog/Goldsparplan";
 import { TITEL as TITEL_HALAL_AKTIEN } from "@/pages/blog/HalalAktien";
-import { BEITRAEGE_ZURUECK, ZURUECKGESTELLT } from "./zurueckgestellt";
+import { BEITRAEGE_NICHT_LIVE, BEITRAEGE_ZURUECK, ERFAHRUNG_NICHT_LIVE, ZURUECKGESTELLT } from "./zurueckgestellt";
 
 /* SEO43: /wissen wird /blog. Das Register, die Sitemap und die Weiterleitungen müssen dieselben Adressen tragen,
    und das Datum auf der Übersicht ist das Datum, das die Seite selbst zeigt. */
@@ -77,7 +77,7 @@ describe("Blog-Register", () => {
   // M8 (Runde 4 Nacharbeit): die Übersicht trägt die neuen Titel und Beschreibungen der drei Muster
   it("die drei Muster der Runde 4 tragen in der Übersicht die neuen Titel: sieben Halal ETFs, S Broker statt Sukuk, Bankkonto statt Girokonto ohne KT Bank", () => {
     // SEO106 B7: die zwei zurückgestellten Versus-Seiten stehen in BEITRAEGE_ZURUECK, ihre Namen werden dort weiter geprüft.
-    const b = (slug: string) => [...wissenBeitraege, ...BEITRAEGE_ZURUECK].find((x) => x.slug === slug)!;
+    const b = (slug: string) => [...wissenBeitraege, ...BEITRAEGE_ZURUECK, ...BEITRAEGE_NICHT_LIVE].find((x) => x.slug === slug)!;
     expect(b("halal-etfs").desc).toMatch(/sieben Halal ETFs/);
     expect(b("halal-etfs").desc).not.toMatch(/\bacht\b/);
     expect(b("scalable-capital-vs-trade-republic").name).toBe("Scalable Capital vs Trade Republic vs S Broker: Welches Depot ist das beste für Muslime in 2026?");
@@ -89,7 +89,7 @@ describe("Blog-Register", () => {
 
   // SEO103 Nacht Schritt 2 (titel-korrektur.tsv): der Name in der Übersicht ist die H1 des Beitrags; die Zahl N steht in der H1 aus den Daten, hier gegengeprüft.
   it("der Name der sechs Beiträge in der Übersicht ist wortgleich die H1 der Seite", () => {
-    const name = (slug: string) => [...wissenBeitraege, ...BEITRAEGE_ZURUECK].find((x) => x.slug === slug)!.name;
+    const name = (slug: string) => [...wissenBeitraege, ...BEITRAEGE_ZURUECK, ...BEITRAEGE_NICHT_LIVE].find((x) => x.slug === slug)!.name;
     expect(name("halal-etfs")).toBe(TITEL_HALAL_ETF);
     expect(name("islamische-bank-deutschland")).toBe(TITEL_BANK);
     expect(name("scalable-capital-vs-trade-republic")).toBe(TITEL_SCALABLE);
@@ -128,7 +128,7 @@ describe("Blog-Register", () => {
       "halal-aktien": TITEL_HALAL_AKTIEN,
     };
     for (const [slug, h1] of Object.entries(soll)) {
-      const b = wissenBeitraege.find((x) => x.slug === slug)!;
+      const b = [...wissenBeitraege, ...BEITRAEGE_NICHT_LIVE].find((x) => x.slug === slug)!;
       expect(b.name, slug).toBe(h1);
       expect(b.datum, slug).toBe("6. Dezember 2026");
     }
@@ -149,6 +149,22 @@ describe("Blog-Register", () => {
         expect(d, pfad).not.toContain(`"${pfad}"`);
         expect(d, pfad).not.toContain(`"${pfad.replace("/blog/", "")}"`);
       }
+    }
+  });
+
+  // SEO108 (Elias SEO108-01: „Erfahrung aber noch nicht live“, w4 Traders Place; bericht-livegang.md Abschnitt 3 Zeile 1): Die drei Erfahrungsseiten behalten ihre Route,
+  // tragen noindex und stehen in keinem Register, keiner Sitemap, keinem Feed und nicht in llms.txt.
+  it("die drei Erfahrungsseiten gehen nicht live: Route bleibt, noindex, nicht in Register, Sitemap, Feed und llms.txt", () => {
+    const app = readFileSync("src/App.tsx", "utf8");
+    const oeffentlich = ["public/sitemap.xml", "public/llms.txt", "public/rss.xml"].map((d) => readFileSync(d, "utf8"));
+    expect([...ERFAHRUNG_NICHT_LIVE]).toEqual(["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen", "/blog/traders-place-erfahrungen"]);
+    expect(BEITRAEGE_NICHT_LIVE.map((b) => `/blog/${b.slug}`)).toEqual([...ERFAHRUNG_NICHT_LIVE]);
+    for (const pfad of ERFAHRUNG_NICHT_LIVE) {
+      expect(app, pfad).toContain(`path="${pfad}"`);
+      expect(pfade, pfad).not.toContain(pfad);
+      expect(nichtIndexiert, pfad).toContain(pfad);
+      expect(wissenBeitraege.map(beitragPfad), pfad).not.toContain(pfad);
+      for (const d of oeffentlich) expect(d, pfad).not.toContain(pfad);
     }
   });
 });

@@ -161,8 +161,8 @@ const VergleichGeschaeftskonto = () => (
     ratgeber={<GeschaeftsRatgeber auszeichnung={AUSZEICHNUNGEN.nummerEins} kriterien={KRITERIEN} faq={FAQ} />}
     weiterlesen={[
       /* SEO107 (05-system.md Regel 26): die Beiträge des Bündels „Konto“, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite).
-         Die KT-Bank-Seite heißt künftig /blog/kt-bank-erfahrungen; die Hauptsitzung zieht die Adresse hier und im Register um. */
-      ...registerKarten("/blog/islamische-bank-deutschland", "/blog/kt-bank-erfahrungen"),
+         SEO108: /blog/kt-bank-erfahrungen geht erst mit Elias' eigenem Test live (raw/2026-12-06-elias-seo108-01-…), darum hier keine Karte dorthin. */
+      ...registerKarten("/blog/islamische-bank-deutschland"),
       { to: "/vergleiche/methodik", name: "So bewerten wir", text: "Wie aus den Merkmalen eine Note wird." },
     ]}
     schluss="Diese Seite ist keine Anlageberatung und keine Empfehlung für eine bestimmte Bank. Über die Zulässigkeit eines Vertrags entscheidest du selbst, im Zweifel mit einem Gelehrten."

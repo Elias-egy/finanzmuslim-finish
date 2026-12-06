@@ -57,3 +57,17 @@ export const zeilenGegen = (idA: string, idB: string): VergleichsZeile[] => {
     { merkmal: "Platz im Vergleich", werte: paar((id) => `${platzVon(id)} von ${giroAnzahl}`) },
   ];
 };
+
+/**
+ * „Passt zu“ je Konto (03-regeln B7: zuletzt in der Tabelle), für die Bank-Seite (KT Bank gegen Top 3) und Girokonto ohne Zinsen (Kosten der Top 3), SEO108.
+ * Nur aus den Daten und Elias' Wort; die Tests beider Seiten halten die Felder dahinter fest.
+ * KT Bank: Elias SEO107-01 Z. 8 („willst du aber nur ein Konto haben, um Geld zu lagern? … dann ist es meine Empfehlung“).
+ * Norisbank: `passtZu` ihres Eintrags auf der Bank-Seite (Hauptkonto, Bargeld einzahlen an Automaten der Deutschen Bank). BBBank: Filialen ja, Einzahlen in Filialen.
+ * Consorsbank: keine Filialen, kostenlos ab Geldeingang (kontofuehrung „0 € ab 700 € Geldeingang oder unter 31“).
+ */
+export const PASST_ZU_KONTO: Record<string, string> = {
+  "kt-bank-girokonto": "Geld lagern bei einer islamischen Bank",
+  "norisbank-top-girokonto": "Hauptkonto, auch mit Bargeld",
+  "bbbank-bettersmart": "Konto mit Filiale vor Ort",
+  "consorsbank-girokonto": "Online-Konto mit festem Geldeingang",
+};
