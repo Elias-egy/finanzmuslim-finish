@@ -61,7 +61,7 @@ describe("/blog/haus-kaufen-ohne-zinsen", () => {
         "Wie funktioniert der gemeinsame Hauskauf mit einem Partner?",
         "Gilt die Fatwa von 1999 auch für mich?",
         "Gibt es eine islamische Baufinanzierung in Deutschland?",
-        "Bietet die KT Bank eine Immobilienfinanzierung ohne Zinsen an?",
+        "Bietet die KT Bank eine Baufinanzierung an?",
         "Kann ich ein Haus direkt vom Eigentümer in Raten kaufen?",
         "Worauf muss ich im Vertrag achten?",
         "Wie spare ich als Muslim für ein Haus, ohne dass Zinsen anfallen?",
@@ -70,7 +70,7 @@ describe("/blog/haus-kaufen-ohne-zinsen", () => {
       fragenWoertlich: [
         "Wie kann ich als Muslim in Deutschland ein Haus kaufen, ohne Zinsen?",
         "Wie spare ich als Muslim für ein Haus, ohne dass Zinsen anfallen?",
-        "Bietet die KT Bank eine Immobilienfinanzierung ohne Zinsen an?",
+        "Bietet die KT Bank eine Baufinanzierung an?",
         "Gibt es eine islamische Baufinanzierung in Deutschland?",
       ],
     });
@@ -99,7 +99,7 @@ describe("/blog/haus-kaufen-ohne-zinsen", () => {
   it("Links: Money Page, ETF Sparplan Vergleich (Linkplan), Geschwister mit Registernamen, nur Adressen, die es gibt", () => {
     const c = zeige();
     pruefeLinks(c, {
-      pflicht: [DEPOT, "/vergleich/etf-sparplan", "/blog/halal-kredit", "/blog/ratenzahlung-haram", "/blog/ist-leasing-haram", "/blog/sind-versicherungen-haram", "/blog/islamische-bank-deutschland", "/blog/halal-investieren"],
+      pflicht: [DEPOT, "/vergleich/etf-sparplan", "/blog/halal-kredit", "/blog/ratenzahlung-haram", "/blog/ist-leasing-haram", "/blog/sind-versicherungen-haram", "/blog/kt-bank-erfahrungen", "/blog/halal-investieren"],
       geschwisterMin: 4,
     });
     expect(text(c).querySelector('a[href="/vergleich/etf-sparplan"]')!.textContent).toBe("ETF Sparplan Vergleich");

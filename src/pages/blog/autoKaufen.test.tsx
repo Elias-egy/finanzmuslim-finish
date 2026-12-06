@@ -57,9 +57,9 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
         "Kurz gesagt",
         "Auto kaufen ohne Zinsen halal: welche Möglichkeiten gibt es?",
         "Warum ist eine Autofinanzierung über die Bank haram?",
-        "Ist eine Null-Prozent-Finanzierung halal?",
+        "Was steckt hinter 0 Prozent im Autohaus?",
         "Wie kann ich ein Auto ohne Zinsen finanzieren?",
-        "Was ist Murabaha beim Autokauf?",
+        "Wie kaufst du ein Auto über einen Zwischenhändler?",
         "Woran erkenne ich eine echte Halal-Autofinanzierung?",
         "Gibt es in Deutschland eine halal Autofinanzierung?",
         "Kann ich über die KT Bank ein Auto finanzieren?",
@@ -100,7 +100,7 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
   it("Links: Money Page, Geschwister mit Registernamen, nur Adressen, die es gibt", () => {
     const c = zeige();
     pruefeLinks(c, {
-      pflicht: [DEPOT, "/blog/halal-kredit", "/blog/ratenzahlung-haram", "/blog/ist-leasing-haram", "/blog/zinsen-im-islam", "/blog/haus-kaufen-ohne-zinsen", "/blog/sind-versicherungen-haram", "/blog/islamische-bank-deutschland", "/sparzielrechner", "/kreditkostenrechner"],
+      pflicht: [DEPOT, "/blog/halal-kredit", "/blog/ratenzahlung-haram", "/blog/ist-leasing-haram", "/blog/zinsen-im-islam", "/blog/haus-kaufen-ohne-zinsen", "/blog/sind-versicherungen-haram", "/blog/kt-bank-erfahrungen", "/vorlagen/vertrags-ampel/voll-6kd2", "/sparzielrechner", "/kreditkostenrechner"],
       geschwisterMin: 4,
     });
     expect(text(c).querySelector('a[href="/vergleich/depot"]')!.textContent).toBe("Die besten Halal-Depots im Vergleich");
@@ -124,8 +124,8 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
     const tabellen = [...text(c).querySelectorAll("table")];
     expect(tabellen.length).toBe(2);
     expect(tabellen[0].querySelectorAll("tbody tr").length).toBe(5);
-    expect(tabellen[1].querySelectorAll("tbody tr").length).toBe(3);
+    expect(tabellen[1].querySelectorAll("tbody tr").length).toBe(4);
     expect(c.querySelector('button[aria-label^="Video abspielen"]')).not.toBeNull();
-    expect(FRAGEN.length).toBe(6);
+    expect(FRAGEN.length).toBe(9);
   });
 });

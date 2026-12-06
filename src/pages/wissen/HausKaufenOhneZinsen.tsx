@@ -54,7 +54,7 @@ const orderNrEins = String(NR_EINS.werte.orderkosten ?? "").replace(/\s?€$/, "
 const kontoPlatz = platzVon(KONTO_EINS.id);
 
 const SCHLUSS = {
-  titel: "Dein Eigenanteil im Halal-Depot, ohne Zinsen aufs Guthaben",
+  titel: "Dein Eigenanteil im Depot, laut Anbieter ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -69,7 +69,7 @@ export const TITEL = "Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026";
 /** Title-Tag gleich der H1, 56 Zeichen, ein Doppelpunkt, Jahr dabei (Entscheid der Hauptsitzung). */
 export const TITLE_TAG = "Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026";
 export const META =
-  "Haus kaufen ohne Zinsen in Deutschland: Was Gelehrte zum Baukredit sagen, wie Murabaha und der gemeinsame Kauf funktionieren und wie du ohne Zinsen ansparst.";
+  "Haus kaufen ohne Zinsen in Deutschland: Was Sheikh Ibrahim Hourani zum Baukredit sagt, wie Murabaha und der gemeinsame Kauf funktionieren und wie du ansparst.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -80,7 +80,7 @@ const H = {
   musharaka: { id: "gemeinsam-kaufen", text: "Wie funktioniert der gemeinsame Hauskauf mit einem Partner?" },
   fatwa: { id: "fatwa-1999", text: "Gilt die Fatwa von 1999 auch für mich?" },
   deutschland: { id: "baufinanzierung-deutschland", text: "Gibt es eine islamische Baufinanzierung in Deutschland?" },
-  kt: { id: "kt-bank-baufinanzierung", text: "Bietet die KT Bank eine Immobilienfinanzierung ohne Zinsen an?" },
+  kt: { id: "kt-bank-baufinanzierung", text: "Bietet die KT Bank eine Baufinanzierung an?" },
   raten: { id: "ratenkauf-eigentuemer", text: "Kann ich ein Haus direkt vom Eigentümer in Raten kaufen?" },
   vertrag: { id: "worauf-achten", text: "Worauf muss ich im Vertrag achten?" },
   sparen: { id: "sparen-ohne-zinsen", text: "Wie spare ich als Muslim für ein Haus, ohne dass Zinsen anfallen?" },
@@ -126,7 +126,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Was ist mit der KfW-Förderung?",
     antwort: [
-      "Die KfW vergibt günstige Kredite. Ein Zuschuss, den du nicht zurückzahlst, ist etwas anderes als ein Kredit.",
+      "Die KfW vergibt zinsverbilligte Kredite, und ein Kredit bleibt ein Kredit. Reine Zuschüsse, die nicht zurückgezahlt werden müssen, sind etwas anderes.",
       "Wie du ein konkretes Programm einordnest, klärst du mit einem Gelehrten.",
     ],
   },
@@ -148,7 +148,7 @@ export const FRAGEN: Frage[] = [
     frage: "Wen frage ich, bevor ich mich auf die Fatwa berufe?",
     antwort: [
       "Du gehst zu einem Gelehrten, der in diesem Thema qualifiziert ist, und beschreibst ihm deine Situation. Er muss Gegenfragen stellen.",
-      "Hourani sagt: Wer mit der Erlaubnis eines qualifizierten Gelehrten handelt, hat keine Sünde dabei. Ein Imam um die Ecke, der nur kurz antwortet, reicht dafür nicht.",
+      "Ein Gelehrter, der deine Lage nicht kennt und nur kurz antwortet, reicht dafür nicht.",
     ],
   },
   {
@@ -241,9 +241,10 @@ const HausKaufenOhneZinsen = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 240 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Haus kaufen ohne Zinsen: Den normalen Baukredit hält Sheikh Ibrahim Hourani für klar nicht zulässig. Eine halale Alternative kennt er in Deutschland nicht. Zum Ansparen liegt {NR_EINS.name} auf
+          Haus kaufen ohne Zinsen: Den normalen Baukredit hält Sheikh Ibrahim Hourani für nicht zulässig. Eine halale Finanzierung kennt er Stand September 2025 nicht. Zum Ansparen liegt {NR_EINS.name} auf
           Platz {nr1.platz} von {depotAnzahl} Depots.
         </p>
+        <p>Den Ratenkauf vom Eigentümer nennt er halal.</p>
         <p>
           Alle {depotAnzahl} Depots mit Kosten siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
@@ -257,10 +258,7 @@ const HausKaufenOhneZinsen = () => (
               <strong>Baukredit:</strong> Ein normaler Baukredit ist nach Sheikh Ibrahim Hourani nicht zulässig, weil der Aufschlag allein durch Zeit entsteht.
             </li>
             <li>
-              <strong>Modelle:</strong> Hourani nennt Murabaha, Miete mit Kaufende und die abnehmende Musharaka. Einen fertigen Anbieter in Deutschland kennt er nicht.
-            </li>
-            <li>
-              <strong>Miete mit Kauf am Ende:</strong> Es zählen zwei getrennte Verträge, nicht einer.
+              <strong>Modelle:</strong> Hourani nennt Murabaha, Miete mit Kaufende (es zählen zwei getrennte Verträge, nicht einer) und die abnehmende Musharaka. Einen fertigen Anbieter in Deutschland kennt er nicht.
             </li>
             <li>
               <strong>Fatwa von 1999:</strong> Sie erlaubt den Zinskredit nicht. Sie stützt sich auf Dringlichkeit und muss für dich persönlich geprüft werden.
@@ -282,7 +280,7 @@ const HausKaufenOhneZinsen = () => (
         <H2 id={H.wege.id}>{H.wege.text}</H2>
         <Fliesstext>
           <p>
-            Der unstrittigste Weg ist ein Ratenkauf direkt vom privaten Eigentümer. Zum Ansparen eines Eigenanteils liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
+            Nach Hourani ist der Ratenkauf direkt vom privaten Eigentümer halal, aber selten. Zum Ansparen eines Eigenanteils liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
           </p>
           <p>
             Daneben nennt Hourani drei Modelle, bei denen jemand das Haus zuerst selbst erwirbt: Murabaha, Miete mit Kaufende und die abnehmende Musharaka. Alle drei stehen weiter unten.
@@ -315,8 +313,7 @@ const HausKaufenOhneZinsen = () => (
         <H2 id={H.baukredit.id}>{H.baukredit.text}</H2>
         <Fliesstext>
           <p>Bei einem Baukredit leiht dir die Bank Geld. Nach der Laufzeit hast du deutlich mehr zurückgezahlt, als du bekommen hast.</p>
-          <p>Sheikh Ibrahim Hourani sagt, aus islamischer Sicht sei das ganz klar haram. Es gebe keinen Zweifel daran, dass diese Immobilienfinanzierung Riba ist.</p>
-          <p>Das Zinsverbot meint: Jedes Darlehen, das dem Darlehensgeber einen Nutzen bringt, ist Riba. Darauf gibt es nach Hourani einen Konsens der Gelehrten.</p>
+          <p>Sheikh Ibrahim Hourani sagt, aus islamischer Sicht sei das ganz klar haram. Es gebe keinen Zweifel daran, dass diese Immobilienfinanzierung haram ist.</p>
           <p>So läuft ein normaler Baukredit nach seiner Beschreibung ab: Es ist ein Annuitätendarlehen, das an einen jährlichen Zinssatz geknüpft ist.</p>
           <p>Normale Banken verlangen von normalen Leuten etwa 20 % Eigenkapital. Den Zinssatz legt die Bank in der Regel für zehn Jahre fest.</p>
           <p>Danach bleibt eine offene Restschuld. Am Anfang tilgst du meist nur fünf bis zehn Prozent, der Standard sind 32 bis 35 Jahre Laufzeit.</p>
@@ -330,7 +327,9 @@ const HausKaufenOhneZinsen = () => (
         <H2 id={H.murabaha.id}>{H.murabaha.text}</H2>
         <Fliesstext>
           <p>Bei Murabaha kauft die Bank das Haus selbst und verkauft es mit einem Gewinnaufschlag an dich weiter. Diesen Preis zahlst du in Raten.</p>
-          <p>Der Aufschlag steht am Anfang fest und ändert sich danach nicht mehr. Ein Aufschlag für Zeit, die später dazukommt, wäre dagegen wieder Riba.</p>
+          <p>Der Aufschlag steht am Anfang fest und ändert sich danach nicht mehr. Ein Aufschlag für Zeit, die später dazukommt, wäre dagegen wieder Zins.</p>
+          <p>Bei einer echten Murabaha sind es zwei eigenständige Kaufverträge, die nicht miteinander gekoppelt sind. Dein Wunsch, das Haus zu kaufen, ist der einzige Grund, warum die Bank es kauft.</p>
+          <p>Das Versprechen vorher darf nicht bindend sein: Du darfst nach dem Ankauf nicht gezwungen werden, der Bank das Haus abzukaufen. Wäre es bindend, wäre es nach Hourani ein Riba-Vertrag.</p>
           <p>Für Immobilien in Deutschland nennt Hourani Murabaha trotzdem nicht praxisrelevant. Als ersten Grund nennt er die Steuern.</p>
           <p>Kauft die Bank das Haus, fällt Grunderwerbsteuer an. Verkauft sie es innerhalb von zehn Jahren weiter, kommt Spekulationssteuer dazu, und beim Kunden fällt Grunderwerbsteuer noch einmal an.</p>
           <p>Du zahlst damit Steuern über Steuern, nur damit diese Art der Finanzierung möglich wird.</p>
@@ -396,11 +395,8 @@ const HausKaufenOhneZinsen = () => (
             <li>Nein: Der Geldgeber darf dich nicht drängen oder zwingen, Anteile abzukaufen.</li>
             <li>Ja: Es ist auch der Bedeutung nach eine Partnerschaft, ihr teilt Gewinn und Verlust.</li>
           </ul>
-          <p>Die meisten klassischen Gelehrten lehnen die Kalkulation der Wirtschaftler ab, weil sie dem Geist einer Partnerschaft widerspricht.</p>
-          <p>Wirst du zahlungsunfähig, gibt es in einer Partnerschaft keine Zinsfestsetzung. Man sucht gemeinsam eine Lösung. Eine Genossenschaft nennt Hourani als weitere mögliche Art.</p>
-          <p>Wirst du zahlungsunfähig, landest du nach seinen Worten nicht auf der Straße, weil Partner Gewinn und Verlust teilen.</p>
-          <p>Hourani sagt, er habe im Islamic Finance Advisory eine Firma zertifiziert, die PFIDA heißt. Die Gelder der Partner-Investoren kommen dort als eine Art Crowdinvestment zusammen.</p>
-        </Fliesstext>
+          <p>Eine Genossenschaft nennt Hourani als weitere mögliche Art.</p>
+          <p>Wirst du zahlungsunfähig, landest du nach seinen Worten nicht auf der Straße, weil Partner Gewinn und Verlust teilen.</p>        </Fliesstext>
       </section>
 
       <section>
@@ -425,9 +421,9 @@ const HausKaufenOhneZinsen = () => (
           <p>Ihr Grundgedanke war, den Muslimen in Europa das Leben zu erleichtern. Für Deutschland sei dieser Gedanke nach Hourani gar nicht real.</p>
           <p>Sie erlaubt höchstens eine Immobilie für den eigenen Gebrauch. Die Notwendigkeit muss abgeschätzt werden und verhältnismäßig sein.</p>
           <p>Hourani nennt sie ein Werkzeug für eine Person, die sich wirklich in einer Notlage befindet. Ein qualifizierter Gelehrter muss dafür Gegenfragen stellen.</p>
-          <p>Ein Beispiel aus der Praxis: In Frankfurt kündigte ein Vermieter den Mietvertrag, weil die Familie das fünfte Kind bekommen hatte. Die Gelehrten erklärten die Fatwa dort für gültig.</p>
+          <p>Ein Beispiel aus der Praxis: In Frankfurt kündigte ein Vermieter den Mietvertrag, weil die Familie das fünfte Kind bekommen hatte. Der Gelehrte, der den Fall prüfte, hielt die Härte für gegeben.</p>
           <p>Die Auflage lautete, so schnell wie möglich abzubezahlen. Das ist der Unterschied zwischen einer geprüften Ausnahme und einem Freibrief.</p>
-          <p>Wer sich ohne Prüfung auf die Fatwa beruft, muss das nach Hourani vor Allah rechtfertigen.</p>
+          <p>Bevor du dich auf die Fatwa berufst, frag einen qualifizierten Gelehrten, der deine Lage kennt.</p>
         </Fliesstext>
       </section>
 
@@ -444,9 +440,8 @@ const HausKaufenOhneZinsen = () => (
           <p>
             Nach eigener Angabe hat die KT Bank eine Immobilienfinanzierung im Programm. Sie ist die einzige Bank in Deutschland mit Vollbanklizenz, die sich islamisch nennt.
           </p>
-          <p>Sheikh Ibrahim Hourani nennt auch die Immobilienfinanzierung von der Bank, die sich islamisch nennt, keine Halal-Alternative (Stand September 2025).</p>
           <p>
-            Was die KT Bank über sich sagt, steht unter <TL to="/blog/islamische-bank-deutschland">Islamische Bank Deutschland 2026: Es gibt nur eine, die KT Bank</TL>.
+            Was die KT Bank über sich sagt und was sie kostet, steht unter <TL to="/blog/kt-bank-erfahrungen">{beitragName("/blog/kt-bank-erfahrungen")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -454,7 +449,7 @@ const HausKaufenOhneZinsen = () => (
       <section>
         <H2 id={H.raten.id}>{H.raten.text}</H2>
         <Fliesstext>
-          <p>Ja, und das ist der unstrittigste Weg. Ein Ratenkauf zwischen zwei Privatpersonen ist nach Hourani halal, weil es Geld gegen Ware ist und nur zwei Personen beteiligt sind.</p>
+          <p>Ja. Ein Ratenkauf zwischen zwei Privatpersonen ist nach Hourani halal, weil es Geld gegen Ware ist und nur zwei Personen beteiligt sind.</p>
           <p>Er berichtet von einem kleinen Reihenhaus in Gelsenkirchen für 260.000 Euro. Käufer und Verkäufer einigten sich auf Raten über fünf Jahre.</p>
           <p>Er sagt aber auch: Das ist eine Möglichkeit, die selten ist. Wie viele Hausbesitzer kennst du, die gerade ihr Haus verkaufen wollen?</p>
           <p>Oft verkaufen Großimmobilieninvestoren über Maklerbüros, und die haben keine Lust, jahrelang auf ihr Geld zu warten. Auch im Erbfall wollen viele das Geld sofort haben.</p>
@@ -474,7 +469,7 @@ const HausKaufenOhneZinsen = () => (
               <strong>Kauft der Anbieter das Haus wirklich?</strong> Wenn er nur Geld überweist und ein Formular anders beschriftet, ist es ein Kredit mit anderem Namen. Frag nach dem Grundbucheintrag.
             </li>
             <li>
-              <strong>Was passiert bei Zahlungsverzug?</strong> Eine Erhöhung der Schuld wegen Zahlungsverzug nennt Hourani „Haram über Haram“. Der Preis steht fest.
+              <strong>Was passiert bei Zahlungsverzug?</strong> Ein zulässiger Vertrag kennt keine Verzugszinsen. Der Preis steht fest und darf nicht wachsen, weil du später zahlst.
             </li>
             <li>
               <strong>Wer haftet für das Gebäude?</strong> Der Käufer ist Eigentümer und haftet für die Immobilie. Bei einer Mischung aus Miete und Kauf ist das unklar.
@@ -483,6 +478,9 @@ const HausKaufenOhneZinsen = () => (
               <strong>Gibt es einen Nachweis, und darfst du ihn lesen?</strong> Frag nach dem Zertifikat einer anerkannten Stelle.
             </li>
           </ul>
+          <p>
+            Prüf auch den Vertrag, den du schon hast: Der <TL to="/vorlagen/vertrags-ampel/voll-6kd2">Halal Vertrags-Check</TL> ordnet Kredit, Bausparen und Leasing ein.
+          </p>
         </Fliesstext>
       </section>
 
@@ -522,7 +520,7 @@ const HausKaufenOhneZinsen = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={nrEinsEtf ? `${nrEinsEtf.x} von ${nrEinsEtf.y} Halal ETFs und Fonds, die Order für ${orderNrEins}.` : undefined}
+        satz={nrEinsEtf ? `${nrEinsEtf.x} von ${nrEinsEtf.y} Halal ETFs und Fonds, Order ab ${orderNrEins}.` : undefined}
         knopfText={`Zu ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

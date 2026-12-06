@@ -20,6 +20,8 @@ import { anzahl, depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { NR_EINS as KONTO_EINS, giroAnzahl, platzVon } from "@/pages/blog/bankDaten";
 import { beitragName } from "@/data/wissenBeitraege";
+import { Bild } from "@/components/beitrag";
+import { IlluRaten } from "@/components/illu";
 
 /**
  * /blog/auto-kaufen-ohne-zinsen, Umbau in die Form „Guide“ (SEO107 Nacht, 06.12.2026, Helfer W2, Zeile L17 der Bauliste, Blatt 05-system.md Abschnitt 3.5 und 4).
@@ -54,7 +56,7 @@ const orderNrEins = String(NR_EINS.werte.orderkosten ?? "").replace(/\s?€$/, "
 const kontoPlatz = platzVon(KONTO_EINS.id);
 
 const SCHLUSS = {
-  titel: "Dein Auto-Geld im Halal-Depot, ohne Zinsen aufs Guthaben",
+  titel: "Dein Auto-Geld im Depot, laut Anbieter ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -69,15 +71,15 @@ export const TITEL = "Auto kaufen ohne Zinsen halal? Der komplette Guide 2026";
 /** Title-Tag nach titel.tsv Z. 40 (Empfehlung variante_1), 53 Zeichen, ohne Jahr. */
 export const TITLE_TAG = "Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich";
 export const META =
-  "Auto kaufen ohne Zinsen halal? Bankkredit und 0 % fallen weg. Ratenkauf beim Händler, Murabaha und der Test für echte Anbieter: so geht es ohne Zinsen.";
+  "Auto kaufen ohne Zinsen halal? Bankkredit und 0 % über die Bank fallen weg. Ratenkauf beim Händler, Murabaha und der Test für echte Anbieter: so geht es.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   wege: { id: "auto-kaufen-ohne-zinsen-halal", text: "Auto kaufen ohne Zinsen halal: welche Möglichkeiten gibt es?" },
   bank: { id: "bank-haram", text: "Warum ist eine Autofinanzierung über die Bank haram?" },
-  nullProzent: { id: "null-prozent", text: "Ist eine Null-Prozent-Finanzierung halal?" },
+  nullProzent: { id: "null-prozent", text: "Was steckt hinter 0 Prozent im Autohaus?" },
   finanzieren: { id: "auto-finanzieren-ohne-zinsen", text: "Wie kann ich ein Auto ohne Zinsen finanzieren?" },
-  murabaha: { id: "murabaha", text: "Was ist Murabaha beim Autokauf?" },
+  murabaha: { id: "zwischenhaendler", text: "Wie kaufst du ein Auto über einen Zwischenhändler?" },
   echt: { id: "echte-halal-finanzierung", text: "Woran erkenne ich eine echte Halal-Autofinanzierung?" },
   deutschland: { id: "halal-auto-finanzieren", text: "Gibt es in Deutschland eine halal Autofinanzierung?" },
   kt: { id: "kt-bank-autofinanzierung", text: "Kann ich über die KT Bank ein Auto finanzieren?" },
@@ -126,7 +128,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Muss ein muslimischer Händler mir das Auto in Raten verkaufen?",
     antwort: [
-      "Nein. Hourani sagt, dass ein Händler Muslim ist, heißt nicht, dass er dir das Auto in Raten verkaufen muss. Das ist nicht seine Pflicht, nicht sein Geschäftsmodell.",
+      "Nein. Hourani sagt, dass ein Händler Muslim ist, heißt nicht, dass er dir das Auto in Raten verkaufen muss. Es gehört nicht zu seinem Geschäftsmodell.",
       "Auf Bekanntschaftsebene klappt es manchmal, etwa mit einer Zahlung in drei Schritten. Fremden Käufern verkaufen Händler so eher nicht.",
     ],
   },
@@ -145,10 +147,31 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Was mache ich, wenn ich das Auto dringend brauche?",
+    frage: "Was mache ich, wenn ich das Auto beruflich brauche?",
     antwort: [
-      "Hourani sagt, ein Fahrzeug stellt je nach Wohnort eine Dringlichkeit dar. Auf dem Land ist der Alltag für eine normale Familie ohne Fahrzeug kaum zu bestreiten.",
-      "Eine Fatwa gibt sich niemand selbst. Geh mit deiner Lage zu einem qualifizierten Gelehrten, der sie kennt.",
+      "Zuerst den Preis senken: Ein günstigeres Auto bar zu kaufen löst die Frage. Danach kommen der Ratenkauf direkt beim Händler und ein zinsloses Darlehen von Bekannten.",
+      "Ob bei dir eine Notlage vorliegt, beurteilt nur ein qualifizierter Gelehrter, der deine Lage kennt.",
+    ],
+  },
+  {
+    frage: "Ist eine Autofinanzierung über die Bank haram?",
+    antwort: [
+      "Ja, sagt Hourani: Im Endeffekt ist es haram, ein Auto über eine hausinterne oder eine externe Bank zu finanzieren. Die Bank gibt Geld und bekommt mehr Geld zurück.",
+      "Ein Angebot mit 0 % über die Bank ändert daran nichts, weil der Aufschlag dann im Kaufpreis steckt.",
+    ],
+  },
+  {
+    frage: "Woran erkenne ich, ob eine Halal-Autofinanzierung echt ist?",
+    antwort: [
+      "An der Gewährleistung. Frag, an wen du dich bei einem Mangel am Auto wendest. Ist das der Anbieter, war er Eigentümer und Verkäufer.",
+      "Ist es das Autohaus, hat der Anbieter nur Geld gegeben. Dann ist es ein umbenanntes Darlehen.",
+    ],
+  },
+  {
+    frage: "Halal Finanzierung Auto: gibt es das in Deutschland?",
+    antwort: [
+      "Hourani kannte Ende 2025 in Deutschland kein Unternehmen, das ihm gezeigt hat, dass es ein Auto halal finanziert. Möglich wäre ein solches Angebot.",
+      "Behauptet jemand, eine Halal-Fahrzeugfinanzierung anzubieten, frag nach dem Zertifikat einer anerkannten Stelle.",
     ],
   },
   {
@@ -188,6 +211,7 @@ const graph = () => ({
       "@id": `${URL_VOLL}#video`,
       name: VIDEO_LEASING.titel,
       description: "Elias zeigt, wie Leasing als Muslim geprüft wird.",
+      duration: `PT${Math.floor(VIDEO_LEASING.dauer / 60)}M${VIDEO_LEASING.dauer % 60}S`,
       hasPart: videoClips(VIDEO_LEASING.id, KAPITEL_LEASING, VIDEO_LEASING.dauer),
       thumbnailUrl: `${SITE}${VIDEO_LEASING.bild}`,
       uploadDate: VIDEO_LEASING.hochgeladen,
@@ -246,7 +270,7 @@ const AutoKaufenOhneZinsen = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 240 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Auto kaufen ohne Zinsen halal? Über eine Bank nicht, sagt Sheikh Ibrahim Hourani, auch nicht mit 0 %. Ein Ratenkauf direkt beim Händler geht. Zum Ansparen liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
+          Auto kaufen ohne Zinsen halal? Über einen Bankkredit nicht, sagt Sheikh Ibrahim Hourani, auch nicht mit 0 %. Ein Ratenkauf direkt beim Händler geht. Zum Ansparen liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
         </p>
         <p>
           Alle {depotAnzahl} Depots mit Kosten siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
@@ -258,10 +282,7 @@ const AutoKaufenOhneZinsen = () => (
         <Fliesstext>
           <ul>
             <li>
-              <strong>Bank:</strong> Eine Autofinanzierung über die eigene Bank oder die Bank des Herstellers ist nach Sheikh Ibrahim Hourani haram.
-            </li>
-            <li>
-              <strong>Null Prozent:</strong> Mit einer Bank dahinter bleibt auch eine Finanzierung mit 0 % haram, weil der Zins im Preis steckt.
+              <strong>Bank:</strong> Eine Autofinanzierung über die eigene Bank oder die Bank des Herstellers ist nach Sheikh Ibrahim Hourani haram, auch mit 0 % über die Bank.
             </li>
             <li>
               <strong>Ratenkauf:</strong> Beim Händler ohne Bank darf der Ratenpreis höher sein als der Barpreis, wenn er vor Vertragsschluss feststeht.
@@ -318,13 +339,12 @@ const AutoKaufenOhneZinsen = () => (
           <p>Sheikh Ibrahim Hourani sagt, im Endeffekt ist es haram, ein Auto über eine hausinterne oder eine externe Bank zu finanzieren.</p>
           <p>Läuft es über eine externe Bank, ist es nach ihm Riba, ganz klar und haram.</p>
           <p>Bei der Autobank eines Herstellers gibt es unter Gelehrten eine Debatte. Es geht darum, ob eine Tochterbank eine eigene Person ist oder nur der Geldbeutel des Konzerns.</p>
-          <p>Ist die Bank keine hundertprozentige Tochter, ist sie nach Hourani ganz klar eine eigene Person, und jede Finanzierung dort ist Riba.</p>
-          <p>Bei einer hundertprozentigen Tochter ohne stille Beteiligte kann es nach der Gegenmeinung sein, dass es nicht als Riba gilt. Der Vertrag bleibt trotzdem haram.</p>
-          <p>Als einen Grund nennt Hourani den Eigentumsvorbehalt, der im islamischen Wirtschaftsrecht komplett kontrovers ist.</p>
-          <p>Für dich als normalen Muslim ist die Unterscheidung nach Hourani nicht weiter relevant. Für einen Mufti kann sie im Einzelfall eine Rolle spielen.</p>
-          <p>Eine Fatwa gibt sich niemand selbst. Sie kommt von einem qualifizierten Gelehrten, der deine Lage kennt.</p>
+          <p>Wäre sie nur der Geldbeutel des Konzerns, wäre es kein Geschäft zwischen zwei Personen und damit keine Riba im engeren Sinn.</p>
+          <p>Beide Auffassungen kommen beim Käufer trotzdem am selben Punkt heraus. Der Vertrag enthält in beiden Fällen einen Zinssatz, Verzugszinsen und einen Eigentumsvorbehalt: Das Auto gehört bis zur letzten Rate der Bank.</p>
+          <p>Er bleibt deshalb auch dann nicht in Ordnung, wenn die Riba-Frage im Konzern offen bleibt.</p>
+          <p>Im Autohaus begegnet dir die Debatte so: Manche Verkäufer sagen, die Hausbank sei nur der Hersteller selbst und deshalb unproblematisch. Das ändert nichts an dem Papier, das du unterschreibst.</p>
           <p>
-            Wie das Verbot begründet wird, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
+            Wie das Verbot begründet wird, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -332,8 +352,8 @@ const AutoKaufenOhneZinsen = () => (
       <section>
         <H2 id={H.nullProzent.id}>{H.nullProzent.text}</H2>
         <Fliesstext>
-          <p>Nicht, wenn eine Bank dahintersteht. Hourani nennt die Masche mit der Null-Prozent-Aktion auch haram.</p>
-          <p>Das Autohaus rechnet aus, was die Bank an Zinsen verdient hätte, und schlägt diesen Betrag auf den Kaufpreis auf.</p>
+          <p>Ein Ausweg ist es nicht, wenn eine Bank dahintersteht. Hourani nennt die Masche mit der Null-Prozent-Aktion auch haram.</p>
+          <p>Bei dieser Masche rechnet das Autohaus aus, was die Bank an Zinsen verdient hätte, und schlägt diesen Betrag auf den Kaufpreis auf.</p>
           <p>Das Beispiel stammt von Hourani:</p>
           <ul>
             <li>Das Auto kostet 10.000 Euro.</li>
@@ -367,15 +387,18 @@ const AutoKaufenOhneZinsen = () => (
               <strong>Du entscheidest dich einmal.</strong> Du wählst einen der beiden Preise, und dabei bleibt es. Ein Wechsel während des Vertrags ist nicht möglich.
             </li>
             <li>
-              <strong>Später zahlen kostet nichts extra.</strong> Eine Erhöhung der Schuld wegen Zahlungsverzug nennt Hourani „Haram über Haram“.
+              <strong>Später zahlen darf nichts kosten.</strong> Bei Verzug darf keine Gebühr und kein Aufschlag anfallen, der sich nach der Verzugsdauer richtet.
             </li>
           </ol>
         </Fliesstext>
+        <Bild text="Ein Beispiel mit kleineren Zahlen: ein Preis in bar, ein höherer in Raten. Beide stehen vor der Unterschrift fest, du wählst einmal.">
+          <IlluRaten />
+        </Bild>
         <H3 id="warum-kaum-ein-haendler">Warum bietet das kaum ein Händler an?</H3>
         <Fliesstext>
           <p>Weil er sein Geld erst nach und nach zurückbekommt. Hourani sagt, dadurch verliere er seine Liquidität. Er will das Geld sofort haben, um neue Autos einzukaufen.</p>
           <p>Dazu kommen Erinnerungen und Mahnungen, wenn jemand nicht zahlt. Banken machen das als Tagesgeschäft, Händler nicht.</p>
-          <p>Ein muslimischer Händler muss dir das Auto deshalb nicht in Raten verkaufen. Das ist nicht seine Pflicht, nicht sein Geschäftsmodell.</p>
+          <p>Ein muslimischer Händler muss dir das Auto deshalb nicht in Raten verkaufen. Es gehört nicht zu seinem Geschäftsmodell.</p>
           <p>Auf Bekanntschaftsebene klappt es manchmal, etwa mit einer Zahlung in drei Schritten. Fragen kostet nichts.</p>
           <p>Brauchst du Geld, nennt Hourani an anderer Stelle ein zinsloses Darlehen von Bekannten die bessere Version.</p>
           <p>
@@ -387,7 +410,7 @@ const AutoKaufenOhneZinsen = () => (
       <section>
         <H2 id={H.murabaha.id}>{H.murabaha.text}</H2>
         <Fliesstext>
-          <p>Bei Murabaha kauft ein Unternehmen das Auto, das du haben willst, und verkauft es dir mit einem Aufschlag in Raten weiter.</p>
+          <p>Bei einer Murabaha kauft ein Unternehmen das Auto, das du haben willst, und verkauft es dir mit einem Aufschlag in Raten weiter.</p>
           <p>Hourani sagt dazu: Das ist das, was ein ganz normaler Händler macht. Der Fachname lautet al-Murabaha lil-amir bi-sch-schira.</p>
           <p>Murabaha kommt von Ribh, das heißt Gewinn. Es ist ein Weiterverkauf mit einem Gewinnaufschlag für den, der einen Auftrag gibt, etwas zu kaufen.</p>
           <p>So läuft es ab:</p>
@@ -405,11 +428,10 @@ const AutoKaufenOhneZinsen = () => (
           <p>Bei Autos ist das einfacher als bei Immobilien. Die Steuern zahlt erst der Endverbraucher bei der Anmeldung, nicht der Zwischenhändler.</p>
           <p>Hourani nennt es eine Möglichkeit, die existiert und die auch nach deutschem Recht möglich wäre.</p>
           <p>In der arabischen und islamischen Welt laufen die meisten Fahrzeugfinanzierungen über Murabaha.</p>
-          <p>Nach Hourani ist Murabaha in allen vier Rechtsschulen akzeptiert. Manche Gelehrte haben gesagt, es sei haram.</p>
           <p>Ein Beteiligungsmodell wie die abnehmende Musharaka wäre bei Autos theoretisch möglich. Die Rentabilität ist nach Hourani aber sehr gering.</p>
           <p>Ein Auto hat viele laufende Kosten, die der Partner mittragen müsste. Dazu kommt der hohe Wertverlust, vor allem bei Neuwagen.</p>
           <p>
-            Wie die abnehmende Musharaka beim Haus funktioniert, steht unter <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
+            Wie die abnehmende Musharaka und die Murabaha unter ihren Bedingungen beim Haus funktionieren, steht unter <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -421,18 +443,19 @@ const AutoKaufenOhneZinsen = () => (
           <p>Ist die Bank wirklich Eigentümerin, gehst du bei einem Mangel zur Bank und nicht zum Händler.</p>
           <p>Frag den Anbieter deshalb: Wenn mit dem Auto etwas passiert, zu wem gehe ich? Hourani sagt, an solchen Fragen lassen sich die Haftungs- und Eigentumsverhältnisse festmachen.</p>
           <p>Eine Garantieabsicherung über eine Versicherung ändert daran nichts. Die Gewährleistung bleibt beim Händler, die Bank war dann nur Geldgeber.</p>
-          <p>Hourani sagt: Keine Bank ist aktuell Eigentümer von Autos. Viele denken, das passiere schon, aber das ist nicht so.</p>
+          <p>Hat der Anbieter das Auto nie besessen, hat er dir kein Auto verkauft, sondern Geld geliehen. Dann ist der Aufschlag Zins, egal wie er im Vertrag heißt.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel="Frage"
             kompakt
-            beschriftung="Ein echter Verkauf gegen ein umbenanntes Darlehen, an drei Fragen geprüft"
+            beschriftung="Ein echter Verkauf gegen ein umbenanntes Darlehen, an vier Fragen geprüft"
             spalten={["Echter Verkauf", "Umbenanntes Darlehen"]}
             zeilen={[
               { schluessel: "eigentum", merkmal: "Wem gehört das Auto zuerst?", werte: ["Dem Anbieter: Er kauft es und wird vollständiger Eigentümer.", "Dem Händler: Der Anbieter überweist nur Geld."] },
               { schluessel: "mangel", merkmal: "Wohin gehst du bei einem Mangel?", werte: ["Zum Anbieter als Verkäufer.", "Zum Autohaus."] },
               { schluessel: "vertrag", merkmal: "Was steht im Vertrag?", werte: ["Einkaufspreis und Aufschlag, beides offen.", "Nur andere Wörter: Statt Zins steht dort Profit."] },
+              { schluessel: "verzug", merkmal: "Was passiert bei einer späten Zahlung?", werte: ["Der Preis ändert sich nicht mehr, egal wie lange du zahlst.", "Es gibt eine Klausel für den Fall, dass du zu spät zahlst."] },
             ]}
             quelle="Quelle: Sheikh Ibrahim Hourani, ilmCast Folge 21, Stand Ende 2025."
           />
@@ -446,7 +469,7 @@ const AutoKaufenOhneZinsen = () => (
         <H2 id={H.deutschland.id}>{H.deutschland.text}</H2>
         <Fliesstext>
           <p>Nicht als geprüftes Angebot, soweit Sheikh Ibrahim Hourani es kennt. Sein Stand Ende 2025: Er kennt kein Unternehmen, das halal ein Auto finanziert.</p>
-          <p>Er kennt Unternehmen, die es behaupten. Eines davon hatte einen Scheich im Hintergrund und ging laut Hourani wegen fehlender Professionalität schnell wieder kaputt.</p>
+          <p>Es gibt Unternehmen, die es behaupten. Ein Anbieter, der von einem Gelehrten begleitet wurde, existiert nicht mehr.</p>
           <p>Er hat Anbieter selbst angeschrieben und sehr oft keine Antwort bekommen. Einmal hieß es nur, er solle in die FAQ auf der Website schauen.</p>
           <p>Es wäre möglich, so ein Unternehmen zu gründen. Hourani hofft, dass irgendwann eines kommt, das sich Halal-Autofinanzierungen zum Ziel macht.</p>
           <p>Man kann nach seinen Worten nicht darauf hoffen, dass man zufällig ein Halal-Produkt findet. Es braucht jemanden, der es zertifiziert.</p>
@@ -461,15 +484,13 @@ const AutoKaufenOhneZinsen = () => (
       <section>
         <H2 id={H.kt.id}>{H.kt.text}</H2>
         <Fliesstext>
-          <p>Ja, die KT Bank bietet eine Fahrzeugfinanzierung an. Sie ist die einzige Bank in Deutschland mit Vollbanklizenz, die sich islamisch nennt.</p>
-          <p>So beschreibt sie es auf ihrer Seite: Sie kauft das ausgewählte Fahrzeug direkt vom Händler und verkauft es dir mit einem Finanzierungsaufschlag weiter. Den Kaufpreis plus Aufschlag zahlst du in Raten.</p>
-          <p>Finanziert werden Beträge von 5.000 bis 80.000 Euro bei Laufzeiten von 6 bis 100 Monaten. Es gibt nur Fahrzeuge von Unternehmen oder Händlern, keine Privatverkäufe.</p>
-          <p>Laut Bank gibt es keine Sondertilgungen. Den Fahrzeugbrief verwahrt sie während der Laufzeit als Sicherheit.</p>
+          <p>Laut ihrer eigenen Seite bietet die KT Bank eine Fahrzeugfinanzierung an. Sie kauft das Fahrzeug direkt vom Händler und verkauft es dir mit einem Finanzierungsaufschlag weiter.</p>
+          <p>Laut Bank gibt es Beträge von 5.000 bis 80.000 Euro bei 6 bis 100 Monaten, nur für Fahrzeuge von Unternehmen oder Händlern. Den Fahrzeugbrief verwahrt sie als Sicherheit.</p>
           <p>Die Bank nennt ihr Modell islamkonform und verweist auf ein islamrechtliches Gutachten.</p>
-          <p>Hourani nennt die KT Bank in Folge 21 nicht beim Namen. Bei der Immobilienfinanzierung der Bank nannte er im September 2025 keine Halal-Alternative.</p>
-          <p>Prüf das Angebot mit den zwei Fragen von oben: Wer trägt die Gewährleistung, und wer hat das Zertifikat ausgestellt?</p>
+          <p>Zur Fahrzeugfinanzierung der KT Bank hat sich Hourani in Folge 21 nicht geäußert.</p>
+          <p>Auf ihrer Seite schreibt die Bank nicht, wer das Auto vor dem Verkauf besitzt und wer für Mängel haftet. Frag nach beidem und nach dem Zertifikat.</p>
           <p>
-            Was die KT Bank über sich sagt, steht unter <TL to="/blog/islamische-bank-deutschland">Islamische Bank Deutschland 2026: Es gibt nur eine, die KT Bank</TL>.
+            Alles zur KT Bank steht unter <TL to="/blog/kt-bank-erfahrungen">{beitragName("/blog/kt-bank-erfahrungen")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -497,16 +518,15 @@ const AutoKaufenOhneZinsen = () => (
               <strong>Leasing-Rückläufer der Bank:</strong> Gehört das Auto wirklich der Bank und verkauft sie es in Raten, wäre das nach Hourani okay. Ihre Verträge bleiben problematisch, weil sie Verzugszinsen und Eigentumsvorbehalt enthalten.
             </li>
             <li>
-              <strong>Ballonrate und Mietkauf:</strong> Hourani nennt Modelle mit Anzahlung, kleiner Monatsrate und Ablösesumme am Ende. Manche verbinden das mit einer Art Mietkauf. Er zählt sie zu den Finanzierungen der Banken.
+              <strong>Ballonrate und Schlussrate:</strong> Niedrige Monatsraten und am Ende eine höhere Schlussrate. Steht eine Bank dahinter, bleibt es ein verzinstes Darlehen. Kommt der Vertrag vom Händler ohne Bank, gelten die drei Punkte des Ratenkaufs.
             </li>
             <li>
-              <strong>Der Händler vermittelt dir die Bank:</strong> Viele Gebrauchtwagenhändler haben einen Vertrag mit einer Bank und bekommen eine Provision. Hourani nennt ihr Einkommen daraus gemischt mit Haram.
+              <strong>Leasing statt Kauf:</strong> Leasing ist kein Kredit, sondern Miete, und wird anders beurteilt. Das steht unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
             </li>
             <li>
-              <strong>Neuwagen vom Hersteller:</strong> Beim Agenturmodell ist der Händler der Eigentümer. Die Hersteller-Bank hat mit ihm nichts zu tun, und es läuft eine ganz normale Zinsfinanzierung.
+              <strong>Der Händler vermittelt dir die Bank:</strong> Kommt das Geld von einer Bank und bekommt der Händler dafür eine Provision, ist es eine Bankfinanzierung mit einem Verkäufer als Vermittler.
             </li>
           </ul>
-          <p>Für einen Händler, der halal verdienen will, nennt Hourani drei Wege: nur Direktkauf anbieten, Ratenkauf anbieten oder Kunden mit ihrer eigenen Finanzierung kommen lassen, ohne dass er sie vermittelt.</p>
         </Fliesstext>
       </section>
 
@@ -520,9 +540,20 @@ const AutoKaufenOhneZinsen = () => (
             {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen auf dem Guthaben. Als Konto liegt {KONTO_EINS.name} auf Platz {kontoPlatz} von {giroAnzahl}.
           </p>
           <p>Brauchst du das Geld in den nächsten ein, zwei Jahren, liegt es auf einem Girokonto ohne Zinsen sicher. Hast du mehr Zeit, kann es im Depot arbeiten.</p>
+          <p>Praktisch gehen die meisten diese Wege, in dieser Reihenfolge:</p>
+          <ol>
+            <li>Ein günstigeres Auto bar kaufen. Das ist der Weg ohne Kleingedrucktes.</li>
+            <li>Sparen und später bar kaufen. Bis dahin ein sehr günstiges Fahrzeug fahren oder öffentliche Verkehrsmittel nutzen.</li>
+            <li>Den Händler nach einem Ratenkauf ohne Bank fragen. Beim kleinen Gebrauchtwagenhändler klappt das eher als beim Vertragshaus.</li>
+            <li>Ein zinsloses Darlehen im Umfeld, bei Familie oder Freunden, ohne Aufschlag.</li>
+          </ol>
+          <p>Keine Bankfinanzierung, auch nicht mit 0 % über die Bank. Keine Halal-Finanzierung ohne Zertifikat einer anerkannten Stelle.</p>
           <p>
             Wann du den Kaufpreis zusammen hast, zeigt dir der <TL to="/sparzielrechner">Sparrechner</TL>. Was ein Autokredit an Zinsen kostet, rechnet der{" "}
             <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> aus.
+          </p>
+          <p>
+            Prüf auch den Vertrag, den du im Autohaus bekommst: Der <TL to="/vorlagen/vertrags-ampel/voll-6kd2">Halal Vertrags-Check</TL> ordnet Kredit, Ratenkauf und Leasing ein.
           </p>
           <p>Ein Auto hat laufende Kosten: Versicherung, Tankkosten, Steuern und eventuell Reparaturen. Plane sie neben der Rate mit ein.</p>
           <p>
@@ -537,7 +568,7 @@ const AutoKaufenOhneZinsen = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={nrEinsEtf ? `${nrEinsEtf.x} von ${nrEinsEtf.y} Halal ETFs und Fonds, die Order für ${orderNrEins}.` : undefined}
+        satz={nrEinsEtf ? `${nrEinsEtf.x} von ${nrEinsEtf.y} Halal ETFs und Fonds, Order ab ${orderNrEins}.` : undefined}
         knopfText={`Zu ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

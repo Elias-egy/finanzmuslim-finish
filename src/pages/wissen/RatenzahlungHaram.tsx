@@ -1,5 +1,7 @@
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
+import { Bild } from "@/components/beitrag";
+import { IlluHandel } from "@/components/illu";
 import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
@@ -43,7 +45,7 @@ const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 const SCHLUSS = {
-  titel: "Sparen statt Raten: ein Konto ohne Dispo und Zinsen",
+  titel: "Sparen statt Raten: ein Konto ohne Dispo, laut Anbieter ohne Zinsen",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -55,7 +57,6 @@ const SCHLUSS = {
 
 const NR_EINS_GRATIS = kontoGratis(NR_EINS.id);
 const NR_EINS_ZINS = zinsHinweis("girokonto", daten(NR_EINS.id)) ?? "";
-const NR_EINS_OHNE_ZINS_DISPO = NR_EINS.werte.zinsfreiAbStart === "gut" && NR_EINS.werte.keinDispoAbStart === "gut";
 /** Beispiel Sofa (Beispielzahlen, keine Daten eines Anbieters): bar, in zwölf Raten, Rate. */
 const SOFA = { bar: 1000, raten: 1200, anzahl: 12 };
 const SOFA_RATE = SOFA.raten / SOFA.anzahl;
@@ -108,6 +109,30 @@ const PRODUKTE: { id: string; produkt: string; anbieter: string }[] = [
   { id: "paypal-frist", produkt: "PayPal: Frist verlängern", anbieter: "Auf insgesamt 60 oder 84 Tage, gegen Gebühr. Die Höhe zeigt PayPal erst im Konto." },
 ];
 
+/** Die fünf Fälle des alten Beitrags (Abschnitt „Klarna, PayPal und die Bezahlseite im Onlineshop“), Einordnung und Grund wie dort. */
+const FAELLE: { id: string; fall: string; wort: string; warum: string }[] = [
+  {
+    id: "spaeter-summe",
+    fall: "Später zahlen, in einer Summe",
+    wort: "meist unproblematisch",
+    warum: "Du zahlst in 14 oder 30 Tagen denselben Betrag. Ein reiner Zahlungsaufschub des Händlers, kein Kredit. Achte nur darauf, was bei Verzug passiert.",
+  },
+  { id: "raten-gleich", fall: "Raten beim Händler, Preis unverändert", wort: "in Ordnung", warum: "Die Summe aller Raten entspricht dem Preis, und es steht kein Kreditvertrag dahinter." },
+  {
+    id: "raten-aufschlag",
+    fall: "Raten mit Aufschlag beim Händler",
+    wort: "erlaubt, wenn der Preis vorher feststand",
+    warum: "Der höhere Ratenpreis ist zulässig, solange du vor der Unterschrift beide Preise kanntest und sich danach nichts mehr ändert.",
+  },
+  {
+    id: "partnerbank",
+    fall: "Ratenkauf über die Partnerbank",
+    wort: "Kreditvertrag",
+    warum: "Erkennbar an Bonitätsprüfung, Einkommensangaben und einem Bankennamen im Kleingedruckten. Mit einer Bank dazwischen bleibt es ein Kredit, auch wenn 0 % draufsteht.",
+  },
+  { id: "verzug", fall: "Verzugszinsen in den Bedingungen", wort: "fällt weg", warum: "Wächst die Schuld, wenn du zu spät zahlst, ist die Zinsklausel schon vereinbart." },
+];
+
 /** Muster der Daten: jede fest geschriebene Aussage des Beitrags wird von den Daten getragen (Test). */
 export const DATEN_AUSSAGEN = {
   "Konten ohne Zinsen laut Anbieter liegen unter allen Konten": giroOhneZinsen > 0 && giroOhneZinsen <= giroAnzahl,
@@ -116,6 +141,7 @@ export const DATEN_AUSSAGEN = {
   "Die Zinsangabe des Anbieters zu Platz 1 steht in den Daten": NR_EINS_ZINS.length > 0,
   "Der Ratenpreis im Beispiel liegt über dem Barpreis, die Rate geht auf": SOFA.raten > SOFA.bar && SOFA_RATE * SOFA.anzahl === SOFA.raten,
   "Sechs Produkte von zwei Anbietern": PRODUKTE.length === 6,
+  "Fünf Fälle wie im alten Beitrag": FAELLE.length === 5,
 };
 
 /* ------------------------------------------------------------------ */
@@ -157,8 +183,7 @@ export const FRAGEN: Frage[] = [
     frage: "Darf ich eine Kreditkarte für Ratenzahlung nutzen?",
     antwort: [
       "Die Teilzahlungsfunktion, oft Revolving genannt, arbeitet mit Zinsen und gehört zu den klarsten Fällen.",
-      "Zur Karte selbst gibt es zwei Auffassungen. Nach der ersten ist schon die Unterschrift unter einen Vertrag haram, der Zinsen erlaubt.",
-      "Die zweite lässt sie nur bei echtem Bedarf zu und wenn du jeden Monat alles vollständig ausgleichst.",
+      "Bei der Karte selbst gibt es zwei Auffassungen: Manche halten sie für unproblematisch, solange der volle Betrag jeden Monat ausgeglichen wird, andere sehen schon in der Unterschrift unter einen Vertrag mit Zinsklausel das Problem.",
       <>
         Mehr dazu unter <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>.
       </>,
@@ -168,6 +193,7 @@ export const FRAGEN: Frage[] = [
     frage: "Ich habe schon etwas auf Raten gekauft. Was mache ich jetzt?",
     antwort: [
       "Prüf zuerst, mit wem du den Vertrag hast: mit dem Händler oder mit einer Bank. Zinsen und Aufschläge stehen im Vertrag.",
+      "Die verbreitete Empfehlung ist, den Restbetrag so schnell wie möglich abzulösen, wenn Zinsen oder Aufschläge anfallen. Wo das nicht geht, zahlt man wie vereinbart weiter und vermeidet solche Verträge künftig.",
       <>
         Wie du aus dem Minus kommst, steht unter <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>. Wie du deinen Fall einordnest, klärst du mit einem Gelehrten.
       </>,
@@ -316,6 +342,9 @@ const RatenzahlungHaram = () => (
             ]}
           />
         </div>
+        <Bild text="Beim Kauf tauschst du Geld gegen Ware, beide Seiten geben etwas her. Genau das unterscheidet ihn vom Darlehen.">
+          <IlluHandel />
+        </Bild>
       </section>
 
       {/* Aufruf 2: Selbsttest, führt zum Check der Konten. */}
@@ -343,7 +372,7 @@ const RatenzahlungHaram = () => (
               <strong>Danach ändert sich nichts mehr.</strong> Der vereinbarte Gesamtpreis ist fix. Es gibt keinen Rabatt, wenn du früher fertig bist, und keinen Aufschlag, wenn du später bist.
             </li>
             <li>
-              <strong>Bei Verzug kommt nichts dazu.</strong> Eine Erhöhung der Schuld wegen Zahlungsverzug nennt ein Gelehrter „Haram über Haram“. Steht sie in den Bedingungen, ist es kein reiner
+              <strong>Bei Verzug kommt nichts dazu.</strong> Eine Erhöhung der Schuld wegen Zahlungsverzug gilt nach verbreiteter Auffassung als Zins. Steht sie in den Bedingungen, ist es kein reiner
               Kaufvertrag mehr.
             </li>
           </ol>
@@ -354,11 +383,11 @@ const RatenzahlungHaram = () => (
         <H2 id={H.null.id}>{H.null.text}</H2>
         <Fliesstext>
           <p>
-            Läuft sie über eine Bank, nein. Eine Bank überweist dem Händler sofort den vollen Betrag, und du hast danach einen Vertrag mit dieser Bank. Damit hast du kein Zahlungsziel bekommen, sondern ein
+            Läuft sie über eine Bank, nach verbreiteter Auffassung nicht. Eine Bank überweist dem Händler sofort den vollen Betrag, und du hast danach einen Vertrag mit dieser Bank. Damit hast du kein Zahlungsziel bekommen, sondern ein
             Darlehen.
           </p>
           <p>
-            Ob die Bank mehr zurückbekommt oder gleich viel, ändert an der Art des Vertrags nichts. Gelehrte sagen es so: Wenn es um eine Finanzierung geht, bleibt es auch bei 0 % ein Zinsvertrag.
+            Ob die Bank mehr zurückbekommt oder gleich viel, ändert an der Art des Vertrags nichts.
           </p>
           <p>
             Hier hören die meisten Erklärungen im Internet auf. Du unterschreibst einen Kreditvertrag mit einer Bank, und darauf kommt es an, nicht auf die Zahl, die auf dem Werbeschild steht.
@@ -403,8 +432,20 @@ const RatenzahlungHaram = () => (
           />
         </div>
         <Fliesstext>
+          <p>Dazu kommen fünf Fälle, die im Bezahlvorgang am häufigsten vorkommen.</p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Fall"
+            kompakt
+            beschriftung="Fünf Fälle bei Ratenzahlung mit Einordnung und Grund"
+            spalten={["Einordnung", "Warum"]}
+            zeilen={FAELLE.map((f) => ({ schluessel: f.id, merkmal: f.fall, werte: [f.wort, f.warum] }))}
+          />
+        </div>
+        <Fliesstext>
           <p>Bei Klarna kommt es darauf an, welchen Knopf du drückst. Entscheidest du dich für den Ratenkauf, prüft Klarna deine Bonität. Den Zinssatz findest du in den AGB.</p>
-          <p>Wer pünktlich zahlt, zahlt beim Kauf auf Rechnung den Preis aus dem Shop. Verspätungs- und Mahngebühren stehen in den AGB, prüf sie vorher.</p>
+          <p>Laut Klarna-AGB (Stand 16.09.2026) gilt beim Kauf auf Rechnung eine Frist von 30 Tagen ab Versand. Verspätungs- und Mahngebühren stehen in den AGB, prüf sie vorher.</p>
         </Fliesstext>
       </section>
 
@@ -412,11 +453,14 @@ const RatenzahlungHaram = () => (
         <H2 id={H.paypal.id}>{H.paypal.text}</H2>
         <Fliesstext>
           <p>
-            Laut PayPal bieten einzelne Händler die Ratenzahlung mit 0 % effektivem Jahreszins an. Du schließt den Vertrag aber mit PayPal ab, und PayPal schreibt selbst, dass es dabei der Kreditgeber ist.
+            PayPal Ratenzahlung ohne Zinsen gibt es laut PayPal nur bei einzelnen Händlern: Sie bieten die Ratenzahlung mit 0 % effektivem Jahreszins an.
           </p>
-          <p>Wenn es um eine Finanzierung geht, bleibt es nach der Auffassung, die wir hier wiedergeben, auch bei 0 % ein Zinsvertrag. Bei „Bezahlung nach 30 Tagen“ steht in den Bedingungen keine Zinsbestimmung.</p>
+          <p>Du schließt den Vertrag aber mit PayPal ab, und PayPal schreibt selbst, dass es dabei der Kreditgeber ist.</p>
           <p>
-            Verlängerst du die Frist, verlangt PayPal dafür eine Gebühr. Welche, siehst du erst im Konto. Wer wissen will, wie Gelehrte Gebühren für Zeit einordnen, liest <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
+            Wie du so einen Vertrag einordnest, steht unter <TL to="/blog/halal-kredit">{beitragName("/blog/halal-kredit")}</TL>. Bei „Bezahlung nach 30 Tagen“ steht in den Bedingungen keine Zinsbestimmung.
+          </p>
+          <p>
+            Verlängerst du die Frist, verlangt PayPal dafür eine Gebühr. Welche, siehst du erst im Konto. Was beim Zins verboten ist, erklärt <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.
           </p>
           <p>
             Was beim Leasing eines Autos gilt, steht in <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
@@ -438,10 +482,10 @@ const RatenzahlungHaram = () => (
               <strong>Kannte ich beide Preise vor der Unterschrift?</strong> Bar und in Raten, beide auf dem Tisch.
             </li>
             <li>
-              <strong>Steht irgendwo ein Zinssatz oder ein effektiver Jahreszins?</strong> Dann ist es ein Kreditvertrag.
+              <strong>Steht irgendwo ein Zinssatz oder eine Gebühr?</strong> Dann ist es ein Zinsgeschäft.
             </li>
             <li>
-              <strong>Was passiert, wenn ich zu spät zahle?</strong> Wächst die Summe durch den Verzug, nennt ein Gelehrter das „Haram über Haram“.
+              <strong>Was passiert, wenn ich zu spät zahle?</strong> Wächst die Summe durch den Verzug, ist es ein Zinsvertrag.
             </li>
           </ul>
           <p>
@@ -468,6 +512,9 @@ const RatenzahlungHaram = () => (
             Der Dispo ist die teuerste Form, später zu zahlen. Wie du aus dem Minus kommst, steht unter <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>.
           </p>
           <p>
+            Wer die Rate lieber in ein Depot ansparen will, findet die Anbieter unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
+          </p>
+          <p>
             Dieselbe Frage bei der größten Anschaffung findest du unter <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
           </p>
         </Fliesstext>
@@ -477,7 +524,7 @@ const RatenzahlungHaram = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_OHNE_ZINS_DISPO ? "Ohne Guthabenzinsen, Dispo nur auf Antrag." : undefined}
+        satz={NR_EINS_ZINS ? `Laut Anbieter: ${NR_EINS_ZINS}` : undefined}
         knopfText={`Zur ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner
