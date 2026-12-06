@@ -895,12 +895,12 @@ export const Base44AufrufRechts = ({
   );
 };
 
-/** true, solange ein Block „Meine Top 3“ (`aufruf-block`, Variante c3) im Bild ist; ohne IntersectionObserver (Tests, alte Browser) immer false. */
+/** true, solange ein Block „Meine Top 3“ (`aufruf-block` mit Form top3 oder Variante c3) im Bild ist; ohne IntersectionObserver (Tests, alte Browser) immer false. */
 function useTop3ImBild(): boolean {
   const [imBild, setImBild] = useState(false);
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
-    const bloecke = Array.from(document.querySelectorAll('[data-vorlage="aufruf-block"][data-variante="c3"]'));
+    const bloecke = Array.from(document.querySelectorAll('[data-vorlage="aufruf-block"][data-form="top3"], [data-vorlage="aufruf-block"][data-variante="c3"]'));
     if (bloecke.length === 0) return;
     const sichtbar = new Set<Element>();
     const beobachter = new IntersectionObserver((eintraege) => {

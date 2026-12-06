@@ -595,13 +595,13 @@ describe("Karte rechts: ab oben sichtbar, weg nur beim Block „Meine Top 3“ (
     } as unknown as typeof IntersectionObserver;
     const c = zeige(
       <Base44Seite kopf={<div />} rechts={<Base44AufrufRechts titel="T" knopfText="Los" ziel="/x" />}>
-        <aside data-vorlage="aufruf-block" data-variante="c3">Top 3</aside>
+        <aside data-vorlage="aufruf-block" data-form="top3">Top 3</aside>
       </Base44Seite>,
     );
     const karte = c.querySelector('[data-vorlage="aufruf-rechts"]')!;
     expect(karte.parentElement!.className).not.toMatch(/pt-\[/);
     expect(karte.getAttribute("data-versteckt")).toBeNull();
-    const block = c.querySelector('[data-variante="c3"]')!;
+    const block = c.querySelector('[data-form="top3"]')!;
     act(() => melde!([{ target: block, isIntersecting: true }]));
     expect(karte.getAttribute("data-versteckt")).toBe("ja");
     act(() => melde!([{ target: block, isIntersecting: false }]));
