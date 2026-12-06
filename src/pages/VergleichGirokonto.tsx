@@ -8,7 +8,8 @@ import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { Link } from "react-router-dom";
 import { ISLAMIC_KONTO_FILTER } from "@/data/islamicKonto";
 import { sortiertSatz } from "@/data/reihenfolgeText";
-import { vornGirokonto } from "@/data/antwortZuerst";
+import { vornGirokonto, einleitungAbsaetze } from "@/data/antwortZuerst";
+import { einleitungGirokonto } from "@/data/vergleichEinleitung";
 
 const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Girokonto" };
 
@@ -102,14 +103,7 @@ const VergleichGirokonto = () => (
     seoText={SEO_TEXT}
     einheit="Konten"
     vorn={vornGirokonto}
-    einleitung={(vorn) => (
-      <p>
-        Über dein Girokonto kommt das Gehalt und geht die Miete. Ich habe {girokontoAnzeige.length} Konten nach{" "}
-        {GIRO_ZEILEN.length - 1} Kriterien verglichen, vor allem nach dem, was in normalen Vergleichen fehlt: ob dein Geld ab
-        Start ohne Zinsen liegt, ob dir kein Dispo eingeräumt wird und ob die Karte ohne Kreditrahmen kommt.
-        {vorn ? ` ${vorn}` : ""}
-      </p>
-    )}
+    einleitung={(vorn) => <>{einleitungAbsaetze(einleitungGirokonto(), vorn).map((t) => <p key={t}>{t}</p>)}</>}
     zeilen={GIRO_ZEILEN}
     anbieter={girokontoAnzeige}
     sortiertNach={<ReihenfolgeSatz />}

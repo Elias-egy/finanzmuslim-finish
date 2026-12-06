@@ -11,7 +11,8 @@ import { fuerWen, geschaeftsFragen, geschaeftsName, geschaeftsTop } from "@/data
 import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { anzahlOhneZinsen } from "@/data/vergleichHelfer";
-import { vornGeschaeftskonto } from "@/data/antwortZuerst";
+import { vornGeschaeftskonto, einleitungAbsaetze } from "@/data/antwortZuerst";
+import { einleitungGeschaeftskonto } from "@/data/vergleichEinleitung";
 
 /**
  * Geschäftskonto-Vergleich (VG2, 23.11.2026, Elias: „Geschäftskonto könnte aber noch ganz oben sein.“). Aufbau wie
@@ -136,14 +137,7 @@ const VergleichGeschaeftskonto = () => (
     einheit="Konten"
     vorn={vornGeschaeftskonto}
     auszeichnungen={AUSZEICHNUNGEN}
-    einleitung={(vorn) => (
-      <p>
-        Ich habe {ANZAHL} Geschäftskonten von {ANBIETER} Anbietern für Selbstständige und Gründer verglichen. Dabei habe ich
-        darauf geachtet, dass dein Geld ohne Guthabenzins liegt, dir kein Dispo eingeräumt wird und die Karte ohne Kredit
-        kommt.
-        {vorn ? ` ${vorn}` : ""}
-      </p>
-    )}
+    einleitung={(vorn) => <>{einleitungAbsaetze(einleitungGeschaeftskonto(), vorn).map((t) => <p key={t}>{t}</p>)}</>}
     zeilen={GESCHAEFT_ZEILEN}
     anbieter={geschaeftskontoAnzeige}
     kategorie="geschaeftskonto"

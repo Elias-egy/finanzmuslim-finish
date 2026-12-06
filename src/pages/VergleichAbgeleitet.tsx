@@ -6,7 +6,8 @@ import { juengsterStand } from "@/lib/juengsterStand";
 import { etfSparplanDepots } from "@/data/abgeleiteteVergleiche";
 import type { VergleichsZeile } from "@/components/vergleich/vergleichTypen";
 import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
-import { vornEtfSparplan } from "@/data/antwortZuerst";
+import { vornEtfSparplan, einleitungAbsaetze } from "@/data/antwortZuerst";
+import { einleitungEtfSparplan } from "@/data/vergleichEinleitung";
 import { sparplanKiFragen } from "@/data/kiFragen";
 import { RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { anlageVon, etfListe, sparplanAnzahl } from "@/data/halalEtfListe";
@@ -312,14 +313,7 @@ export const VergleichEtfSparplan = () => (
     seoText={`ETF Sparplan Vergleich 2026: ${etfSparplanDepots.length} Depots mit kostenlosem ETF-Sparplan, in denen du Halal-ETFs ohne Zinsen kaufen kannst, schon ab 1 € Sparrate jeden Monat.`}
     einheit="Depots"
     vorn={vornEtfSparplan}
-    einleitung={(vorn) => (
-      <p>
-        Jeden Monat ein fester Betrag, automatisch angelegt: So bauen die meisten ihr Vermögen auf. Ich habe{" "}
-        {etfSparplanDepots.length} Depots verglichen, in denen der ETF-Sparplan nichts kostet, du Halal-ETFs kaufen kannst
-        und dein Geld ohne Zinsen liegt.
-        {vorn ? ` ${vorn}` : ""}
-      </p>
-    )}
+    einleitung={(vorn) => <>{einleitungAbsaetze(einleitungEtfSparplan(), vorn).map((t) => <p key={t}>{t}</p>)}</>}
     depot
     zeilen={mitVorn(DEPOT_ZEILEN, ["halalEtfsFonds", "etfSparplanKosten", "sparrate"])}
     anbieter={etfSparplanDepots}

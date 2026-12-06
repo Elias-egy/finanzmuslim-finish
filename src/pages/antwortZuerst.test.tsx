@@ -11,6 +11,8 @@ import KtBankHalal from "./blog/KtBankHalal";
 import TradeRepublicHalal from "./blog/TradeRepublicHalal";
 import { ANTWORT_JE_VERGLEICH, ERSTE_SECHS_JE_VERGLEICH, ERSTER_JE_VERGLEICH, KURZ_JE_VERGLEICH } from "@/data/kiFragen";
 import {
+  ERSTER_ABSATZ_MAX,
+  einleitungAbsaetze,
   ANTWORT_MAX_ZEICHEN,
   ANTWORT_MAX_ZEICHEN_FLATEX,
   VORN_MAX_ZEICHEN,
@@ -21,6 +23,13 @@ import {
   vornGeschaeftskonto,
   vornGirokonto,
 } from "@/data/antwortZuerst";
+import {
+  einleitungDepot,
+  einleitungEdelmetalle,
+  einleitungEtfSparplan,
+  einleitungGeschaeftskonto,
+  einleitungGirokonto,
+} from "@/data/vergleichEinleitung";
 import { kostenKurz } from "@/data/kostenKurz";
 import { istFlatexDepot } from "@/data/flatexHinweise";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
@@ -143,6 +152,15 @@ const VORN_JE_VERGLEICH: Record<keyof typeof KURZ_JE_VERGLEICH, (a: RohAnbieter)
 };
 const vornGrenze = (pfad: string, a: RohAnbieter) => (istFlatexDepot(a.id) && pfad === "/vergleich/etf-sparplan" ? VORN_MAX_ZEICHEN_FLATEX : VORN_MAX_ZEICHEN);
 
+/** Die Sätze der Einleitung je Vergleich (Elias' Wortlaut, `vergleichEinleitung.ts`). */
+const EINLEITUNG_JE_VERGLEICH: Record<keyof typeof KURZ_JE_VERGLEICH, () => string[]> = {
+  "/vergleich/depot": einleitungDepot,
+  "/vergleich/girokonto": einleitungGirokonto,
+  "/vergleich/geschaeftskonto": einleitungGeschaeftskonto,
+  "/vergleich/edelmetalle": einleitungEdelmetalle,
+  "/vergleich/etf-sparplan": einleitungEtfSparplan,
+};
+
 /** Die Autorzeile (Name, Datum, Lesezeit) ist kein Absatz der Antwort; erlaubt ist die Antwort vor ihr oder gleich danach (Auftrag B4b). Name und Datum stehen ohne Leerzeichen im Text („Elias El-GendyAktualisiert am“), darum ohne Wortgrenze. */
 const istAutorzeile = (p: Element) => /^Elias El-Gendy/.test(text(p)) || /^(Aktualisiert|Veröffentlicht|\d+ Min)/.test(text(p));
 
@@ -187,9 +205,13 @@ describe("B4b Antwort zuerst und KI-Fragen als Zwischentitel", () => {
         const vorn = VORN_JE_VERGLEICH[pfad as keyof typeof VORN_JE_VERGLEICH](erster!);
         // Aus den Daten gebaut, nie abgetippt: derselbe Satz wie die Funktion, am Ende des Absatzes.
         expect(text(p).endsWith(glatt(vorn)), `${pfad}: Absatz endet mit dem Satz`).toBe(true);
-        // Erst Methode („Ich habe … verglichen“), dann das Ergebnis.
-        expect(text(p).indexOf("Ich habe")).toBeGreaterThanOrEqual(0);
-        expect(text(p).indexOf("Ich habe")).toBeLessThan(text(p).indexOf(glatt(vorn)));
+        // 05-system Regel 5 (Nacharbeit SEO107, Prüfer P1 Fund 15): der erste Absatz unter 300 Zeichen, damit die KI-Suche ihn als Antwort nimmt.
+        expect(text(p).length, `${pfad}: erster Absatz ${text(p).length} Zeichen`).toBeLessThan(ERSTER_ABSATZ_MAX);
+        // Steht die Methode („Ich habe … verglichen“) im ersten Absatz, dann vor dem Ergebnis; sonst im zweiten Absatz derselben Einleitung. Kein Satz fehlt, keiner ist umformuliert.
+        if (/Ich habe/.test(text(p))) expect(text(p).indexOf("Ich habe")).toBeLessThan(text(p).indexOf(glatt(vorn)));
+        const einleitung = text(p.parentElement);
+        for (const satz of EINLEITUNG_JE_VERGLEICH[pfad as keyof typeof EINLEITUNG_JE_VERGLEICH]()) expect(einleitung, satz).toContain(glatt(satz));
+        expect(einleitung).toContain("Ich habe");
         expect(text(p)).toContain(erster!.name);
         expect(vorn).toMatch(/^Vorn liegt /);
         // B7 (Prüfung 10 H14): „Vorn liegt“ trägt keine Ziffer; geprüft wird darum die Kostenzahl aus dem Datenfeld des ersten Platzes.
@@ -230,6 +252,21 @@ describe("B4b Antwort zuerst und KI-Fragen als Zwischentitel", () => {
           expect(t, t).not.toMatch(/ohne Dispo|und Dispo|\bbeste[nrs]?\b/i);
           // Nach dem Doppelpunkt beginnt ein ganzer Satz groß („Dort kaufst du …“, „Der ETF-Sparplan …“), ein Satzteil mit „laut Anbieter“ oder einer Zahl.
           expect(t, t).toMatch(/^Vorn liegt [^:]*: (?:[A-ZÄÖÜ]|\d|laut Anbieter)/);
+        }
+      });
+
+      it("der erste Absatz bleibt für jeden der ersten sechs der Rangfolge unter 300 Zeichen und endet mit „Vorn liegt …“, alle Sätze der Einleitung bleiben erhalten", () => {
+        const sechs = ERSTE_SECHS_JE_VERGLEICH[pfad as keyof typeof ERSTE_SECHS_JE_VERGLEICH]();
+        expect(sechs.length).toBeGreaterThanOrEqual(6);
+        const saetze = EINLEITUNG_JE_VERGLEICH[pfad as keyof typeof EINLEITUNG_JE_VERGLEICH]();
+        for (const a of sechs) {
+          const vorn = VORN_JE_VERGLEICH[pfad as keyof typeof VORN_JE_VERGLEICH](a);
+          const [erster, ...rest] = einleitungAbsaetze(saetze, vorn);
+          expect(erster.length, erster).toBeLessThan(ERSTER_ABSATZ_MAX);
+          expect(erster.endsWith(vorn), erster).toBe(true);
+          expect(rest.length).toBeLessThanOrEqual(1);
+          const alles = `${erster} ${rest.join(" ")}`;
+          for (const satz of saetze) expect(alles, satz).toContain(satz);
         }
       });
 

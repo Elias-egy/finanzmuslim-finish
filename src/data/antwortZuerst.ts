@@ -268,3 +268,17 @@ export const vornEtfSparplan = (a: RohAnbieter): string => {
   const rest = teile.length > 1 ? `${teile.slice(0, -1).join(", ")}, und ${teile[teile.length - 1]}` : (teile[0] ?? null);
   return vornSatz(a.name, rest && grossAnfang(rest));
 };
+
+/* ---------- Einleitung in zwei Absätze (SEO107 Nacharbeit, 05-system Regel 5) ----------
+ * Der erste Absatz unter der H1 bleibt unter 300 Zeichen, damit die KI-Suche ihn als Antwort nimmt. Absatz 1 ist der Satz mit der Methode („Ich habe … verglichen“)
+ * und direkt dahinter „Vorn liegt …“. Passt das nicht unter die Grenze, steht „Vorn liegt …“ allein. Alle übrigen Sätze der Einleitung stehen unverändert und
+ * in ihrer Reihenfolge im zweiten Absatz; kein Satz wird umformuliert, nur verschoben. */
+export const ERSTER_ABSATZ_MAX = 300;
+
+/** Die Absätze der Einleitung: der erste unter `ERSTER_ABSATZ_MAX` Zeichen (ohne „Vorn liegt …“, etwa in den Länderfassungen, bleibt alles ein Absatz). */
+export const einleitungAbsaetze = (saetze: string[], vorn: string | null): string[] => {
+  if (!vorn) return [saetze.join(" ")];
+  const methode = saetze.filter((s) => /\bIch habe\b/.test(s) && `${s} ${vorn}`.length < ERSTER_ABSATZ_MAX).sort((a, b) => a.length - b.length)[0];
+  const rest = saetze.filter((s) => s !== methode);
+  return [methode ? `${methode} ${vorn}` : vorn, ...(rest.length ? [rest.join(" ")] : [])];
+};

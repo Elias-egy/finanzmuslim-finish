@@ -7,7 +7,8 @@ import { DepotRatgeber } from "@/components/vergleich/DepotRatgeber";
 import { depotFragen, depotOhneZinsen } from "@/data/depotRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
-import { vornDepot } from "@/data/antwortZuerst";
+import { vornDepot, einleitungAbsaetze } from "@/data/antwortZuerst";
+import { einleitungDepot } from "@/data/vergleichEinleitung";
 
 /* Seit 15.11.2026 eine Nummer 1 (Elias, RN3-07: „Flatex als einzige Nummer 1 benutzen ist gut. Smartbroker als Nummer 2.“).
    Der Doppel-Kasten „Unsere zwei Nummer 1“ (A11) ist abgelöst; `meisteHalal` bleibt, greift aber nur, wenn ein anderer als
@@ -125,15 +126,7 @@ const VergleichDepot = () => (
     seoText={SEO_TEXT}
     einheit="Depots"
     vorn={vornDepot}
-    einleitung={(vorn) => (
-      <p>
-        Ein Depot verwahrt deine Aktien und ETFs, ohne Depot geht beim Vermögensaufbau nichts. Ich habe{" "}
-        {depotAnzeige.length} Depots nach {DEPOT_ZEILEN.length - 1} Kriterien verglichen, vor allem nach dem, was in
-        normalen Vergleichen fehlt: ob dein Geld dort ohne Zinsen liegt und welche Halal-ETFs, Sukuk und Edelmetalle du
-        kaufen kannst.
-        {vorn ? ` ${vorn}` : ""}
-      </p>
-    )}
+    einleitung={(vorn) => <>{einleitungAbsaetze(einleitungDepot(), vorn).map((t) => <p key={t}>{t}</p>)}</>}
     depot
     zeilen={DEPOT_ZEILEN}
     anbieter={depotAnzeige}

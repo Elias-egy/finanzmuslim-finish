@@ -21,7 +21,8 @@ import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
 import { RH3, RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { SPITZE_SATZ_EDELMETALL } from "@/data/reihenfolgeText";
-import { vornEdelmetalle } from "@/data/antwortZuerst";
+import { vornEdelmetalle, einleitungAbsaetze } from "@/data/antwortZuerst";
+import { einleitungEdelmetalle } from "@/data/vergleichEinleitung";
 import { goldKiFragen } from "@/data/kiFragen";
 
 /**
@@ -460,14 +461,7 @@ const VergleichEdelmetalle = () => (
     seoText={`Edelmetalle kaufen 2026: ${edelmetallAnzeige.length} Depots im Vergleich, ohne Zinsen nutzbar, mit geprüften Gold- und Silber-ETCs, dem Gold-ETC der Royal Mint und den Kosten pro Kauf.`}
     einheit="Depots"
     vorn={vornEdelmetalle}
-    einleitung={(vorn) => (
-      <p>
-        Gold und Silber kaufst du im Depot als Wertpapier, hinter jedem Anteil liegen Barren im Tresor. Ich habe{" "}
-        {edelmetallAnzeige.length} Depots verglichen, vor allem danach, ob dein Geld dort ohne Zinsen liegt und welche Gold-
-        und Silberpapiere mit Shariah-Zertifikat du kaufen kannst.
-        {vorn ? ` ${vorn}` : ""}
-      </p>
-    )}
+    einleitung={(vorn) => <>{einleitungAbsaetze(einleitungEdelmetalle(), vorn).map((t) => <p key={t}>{t}</p>)}</>}
     zeilen={EDELMETALL_ZEILEN}
     anbieter={edelmetallAnzeige}
     ansichtAlle={edelmetallVergleich}
