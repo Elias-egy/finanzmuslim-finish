@@ -57,7 +57,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       titel: TITEL,
       titleTag: TITLE_TAG,
       meta: META,
-      rubrik: "Bankkonto",
+      rubrik: "Girokonto",
       veroeffentlicht: "16.08.2026",
       aktualisiert: "06.12.2026",
       jahrInH1: true,

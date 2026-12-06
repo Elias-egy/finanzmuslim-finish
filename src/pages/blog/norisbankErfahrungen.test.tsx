@@ -54,7 +54,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     const c = zeige();
     expect(PFAD).toBe("/blog/norisbank-erfahrungen");
     expect(TITLE_TAG).toBe("Norisbank Erfahrungen 2026: Kosten, Zinsen, App und Kritik");
-    expect(TITEL).toBe("Norisbank Erfahrungen 2026: was Kunden über Konto, App und Service sagen");
+    expect(TITEL).toBe("Norisbank Erfahrungen 2026: was Kunden über Girokonto, App und Service sagen");
     expect(TITLE_TAG.startsWith("Norisbank Erfahrungen")).toBe(true);
     expect(TITEL.startsWith("Norisbank Erfahrungen")).toBe(true);
     expect(META.startsWith("Norisbank Erfahrungen")).toBe(true);
@@ -66,7 +66,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(c.querySelectorAll("h1").length).toBe(1);
     expect(c.querySelector("h1")!.textContent).toBe(TITEL);
     expect(document.title).toBe(TITLE_TAG);
-    expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Bankkonto / ${TITEL}`);
+    expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Girokonto / ${TITEL}`);
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 06\.12\.2026/);
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/getestet|meine Erfahrung/);
   });
@@ -109,7 +109,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(nb(bloecke[2].textContent)).toContain(`Platz 1 von ${giroAnzahl} Konten: Norisbank`);
     // Regel 38: „laut Anbieter“ auch im Aufruf-Block und im Schluss
     expect(nb(bloecke[2].textContent)).toContain("Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag.");
-    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Ein Bankkonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo");
+    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Ein Girokonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo");
     expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe("/out/norisbank");
     expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(giroReihe[0].link);
     expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
@@ -137,7 +137,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
       "Was kostet das Girokonto der Norisbank?",
       "Wie schneidet die Norisbank bei Finanzfluss ab?",
       "Zahlt die Norisbank Zinsen aufs Guthaben?",
-      "Wie eröffne ich ein Konto bei der Norisbank?",
+      "Wie eröffne ich ein Girokonto bei der Norisbank?",
       "Wie gut klappt der Kontowechsel zur Norisbank?",
       "Ist mein Geld bei der Norisbank sicher?",
       "Ist die Norisbank für Muslime geeignet?",

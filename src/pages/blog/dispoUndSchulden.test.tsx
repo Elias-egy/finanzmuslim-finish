@@ -29,7 +29,7 @@ describe("/blog/dispo-und-schulden", () => {
       </MemoryRouter>,
     ).container;
 
-  it("Kopf: Hauptwort „Dispo kündigen“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Bankkonto, Jahr nur in der H1", () => {
+  it("Kopf: Hauptwort „Dispo kündigen“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Girokonto, Jahr nur in der H1", () => {
     const c = zeige();
     expect(TITEL).toBe("Dispo kündigen 2026: Die zwei Wege aus dem Minus");
     expect(TITLE_TAG).toBe("Dispo kündigen: Die zwei Wege aus dem Minus");
@@ -38,7 +38,7 @@ describe("/blog/dispo-und-schulden", () => {
       titel: TITEL,
       titleTag: TITLE_TAG,
       meta: META,
-      rubrik: "Bankkonto",
+      rubrik: "Girokonto",
       veroeffentlicht: "05.09.2026",
       aktualisiert: "06.12.2026",
       jahrInH1: true,
@@ -119,7 +119,7 @@ describe("/blog/dispo-und-schulden", () => {
   it("P2b: alter Beitrag ist Maß, Schluss und Karte mit „laut Anbieter“, kein „nicht ins Minus“, kein neues Urteil", () => {
     const c = zeige();
     const t = nb(c.textContent);
-    expect(t).toContain("Ein Konto, laut Anbieter ohne Dispo ab Start");
+    expect(t).toContain("Ein Girokonto, laut Anbieter ohne Dispo ab Start");
     expect(t).not.toContain("auf dem du nicht ins Minus kommst");
     expect(t).not.toMatch(/nicht ins Minus gehen|nicht mehr im Haram|Testament bis zu einem Drittel|zwei Tage im Minus|Lügen ist haram/);
     expect(t).toContain("Wer später wieder kann, sollte deshalb nachzahlen.");

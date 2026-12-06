@@ -75,7 +75,7 @@ export const DATEN_AUSSAGEN = {
 export const TITLE_TAG = "Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte";
 /** H1: wie der Title, dazu das Jahr nur hier (Regel 4). */
 export const TITEL = "Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte, was 2026 gilt";
-export const META = `Kreditkarte halal? Dazu gibt es zwei Meinungen unter Gelehrten. Die Debitkarte reicht fast immer. ${giroOhneZinsen} von ${giroAnzahl} Konten nutzt du laut Anbieter ohne Zinsen.`;
+export const META = `Kreditkarte halal? Dazu gibt es zwei Meinungen unter Gelehrten. Die Debitkarte reicht fast immer. ${giroOhneZinsen} von ${giroAnzahl} Girokonten nutzt du laut Anbieter ohne Zinsen.`;
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -84,7 +84,7 @@ const H = {
   kredit: { id: "kreditkarte-haram", text: "Ist eine Kreditkarte haram?" },
   meinungen: { id: "zwei-meinungen", text: "Was sagen die zwei Meinungen der Gelehrten?" },
   brauche: { id: "brauche-ich-eine-kreditkarte", text: "Brauche ich als Muslim eine Kreditkarte, oder reicht eine Debitkarte?" },
-  konto: { id: "konto-mit-debitkarte", text: "Welches Konto hat eine Debitkarte ohne Zinsen?" },
+  konto: { id: "konto-mit-debitkarte", text: "Welches Girokonto hat eine Debitkarte ohne Zinsen?" },
   falle: { id: "schuldenfalle", text: "Warum ist die Kreditkarte eine Schuldenfalle?" },
   praktisch: { id: "praktisch", text: "Was machst du praktisch?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zur Kreditkarte im Islam" },
@@ -190,7 +190,7 @@ const graph = () => ({
       inLanguage: "de-DE",
     },
     faqSchema(FRAGEN, URL_VOLL),
-    brotkrumenSchema({ rubrik: "Bankkonto", rubrikZiel: GIRO, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
+    brotkrumenSchema({ rubrik: "Girokonto", rubrikZiel: GIRO, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
     {
       "@type": "Person",
       "@id": `${SITE}/ueber-mich#elias`,
@@ -236,7 +236,7 @@ const KreditkarteHalal = () => (
           veroeffentlicht={VEROEFFENTLICHT}
           aktualisiert={AKTUALISIERT}
           url={URL_VOLL}
-          rubrik="Bankkonto"
+          rubrik="Girokonto"
           rubrikZiel={GIRO}
         />
       }

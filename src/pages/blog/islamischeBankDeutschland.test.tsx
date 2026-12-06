@@ -89,7 +89,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(c.querySelectorAll("h1").length).toBe(1);
     expect(c.querySelector("h1")!.textContent).toBe(TITEL);
     expect(document.title).toBe(TITLE_TAG);
-    expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Bankkonto / ${TITEL}`);
+    expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Girokonto / ${TITEL}`);
     expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe("https://finanzmuslim.com/bilder/blog/titelbild-f-bild.jpg");
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 06\.12\.2026/);
   });
@@ -178,7 +178,7 @@ describe("/blog/islamische-bank-deutschland", () => {
       "Ist die Sparkasse islamisch?",
       "Was ist eine gute N26 Alternative für Muslime ohne Zinsen?",
       "Kann ich die KT Bank als Hauptkonto nutzen?",
-      "Wo lege ich Geld an, wenn mein Konto keine Zinsen bringt?",
+      "Wo lege ich Geld an, wenn mein Girokonto keine Zinsen bringt?",
       "Gibt es islamische Banken in Frankfurt und Köln?",
     ]);
     // Elias SEO108-01: „KT Bank verleiht kein Geld gegen Zins. Das hast du jetzt schon dreimal gesagt.“
@@ -413,7 +413,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(t).not.toMatch(/findest du unter|findest du im Beitrag|zeigt der Vergleich|zeigt dir|einfach erklärt|getestet|meine Erfahrung/);
     expect(t).not.toMatch(/[–—]/);
     expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain("Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag.");
-    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Ein Bankkonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo");
+    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Ein Girokonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo");
     expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toContain("laut Anbieter ohne Guthabenzinsen");
     const beitrag = nb(text(c).textContent);
     expect(beitrag).not.toMatch(/\bBeleg|belegt|bestätigt|du solltest|unsere Nummer 1|Unsere Nr\. 1|der beste ETF|das beste für dich|Werbung|bevorzugte Quelle|Polster/i);

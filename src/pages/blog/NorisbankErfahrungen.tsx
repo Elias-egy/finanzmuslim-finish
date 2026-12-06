@@ -70,7 +70,7 @@ export const BEWERTUNGEN = {
   kritischeAnleger: { note: "3,4", berichte: "45" },
 } as const;
 
-export const TITEL = "Norisbank Erfahrungen 2026: was Kunden über Konto, App und Service sagen";
+export const TITEL = "Norisbank Erfahrungen 2026: was Kunden über Girokonto, App und Service sagen";
 export const TITLE_TAG = "Norisbank Erfahrungen 2026: Kosten, Zinsen, App und Kritik";
 export const META = `Norisbank Erfahrungen: Was Kunden im App Store und bei Trustpilot sagen, was das Girokonto kostet und welchen Platz es in meinem Vergleich von ${giroAnzahl} Konten hat.`;
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
@@ -86,7 +86,7 @@ export const NORIS_PLATZ = platzVon(NORIS_ID);
 const NORIS_LOGO = { id: noris.id, name: noris.name, domain: noris.domain };
 const NORIS_ZINS_UND_DISPO = noris.werte.zinsfreiAbStart === "gut" && noris.werte.keinDispoAbStart === "gut";
 const KT_PLATZ = platzVon(KT_ID);
-const SCHLUSS = { titel: "Ein Bankkonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo", knopfText: "Ich möchte starten", ziel: noris.link!, partner: true };
+const SCHLUSS = { titel: "Ein Girokonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo", knopfText: "Ich möchte starten", ziel: noris.link!, partner: true };
 const sterne = (s: unknown) => String(s ?? "").replace(" / 5", "");
 /** Kontoführung im Monat aus den Daten („0 €“). */
 const KONTO_PREIS = geld(w(noris, "kontofuehrung"));
@@ -107,7 +107,7 @@ export const H = {
   kosten: { id: "was-kostet-das-girokonto", text: "Was kostet das Girokonto der Norisbank?" },
   finanzfluss: { id: "finanzfluss-note", text: "Wie schneidet die Norisbank bei Finanzfluss ab?" },
   zinsen: { id: "zinsen-aufs-guthaben", text: "Zahlt die Norisbank Zinsen aufs Guthaben?" },
-  eroeffnen: { id: "konto-eroeffnen", text: "Wie eröffne ich ein Konto bei der Norisbank?" },
+  eroeffnen: { id: "konto-eroeffnen", text: "Wie eröffne ich ein Girokonto bei der Norisbank?" },
   wechsel: { id: "kontowechsel", text: "Wie gut klappt der Kontowechsel zur Norisbank?" },
   sicher: { id: "ist-mein-geld-sicher", text: "Ist mein Geld bei der Norisbank sicher?" },
   muslime: { id: "fuer-muslime-geeignet", text: "Ist die Norisbank für Muslime geeignet?" },
@@ -252,7 +252,7 @@ const graph = () => ({
       image: `${SITE}/elias-el-gendy.webp`,
       email: "elias@finanzmuslim.com",
       worksFor: { "@id": `${SITE}/#organization` },
-      knowsAbout: ["Halal Investieren", "Islamic Finance", "Islamic Banking", "Bankkonto", "Riba"],
+      knowsAbout: ["Halal Investieren", "Islamic Finance", "Islamic Banking", "Girokonto", "Riba"],
       sameAs: PROFILE,
     },
     {
@@ -280,7 +280,7 @@ const NorisbankErfahrungen = () => (
           veroeffentlicht={VEROEFFENTLICHT}
           aktualisiert={AKTUALISIERT}
           url={URL_VOLL}
-          rubrik="Bankkonto"
+          rubrik="Girokonto"
           rubrikZiel={GIRO}
         />
       }

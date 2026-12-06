@@ -47,7 +47,7 @@ export const BEITRAEGE_ZURUECK: WissenBeitrag[] = [
 export const ERFAHRUNG_NICHT_LIVE = ["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen", "/blog/traders-place-erfahrungen"] as const;
 
 export const BEITRAEGE_NICHT_LIVE: WissenBeitrag[] = [
-  { slug: "kt-bank-erfahrungen", name: "KT Bank Erfahrungen 2026: was Kunden über Konto, App und Kosten sagen", motiv: "karte", desc: "Sieh, was Kunden über das Konto der KT Bank sagen und was es kostet.", thema: "Alltag", datum: "6. Dezember 2026" },
-  { slug: "norisbank-erfahrungen", name: "Norisbank Erfahrungen 2026: was Kunden über Konto, App und Service sagen", motiv: "karte", desc: "Sieh, was Kunden über das Konto der Norisbank sagen und was es kostet.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "kt-bank-erfahrungen", name: "KT Bank Erfahrungen 2026: was Kunden über Girokonto, App und Kosten sagen", motiv: "karte", desc: "Sieh, was Kunden über das Girokonto der KT Bank sagen und was es kostet.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "norisbank-erfahrungen", name: "Norisbank Erfahrungen 2026: was Kunden über Girokonto, App und Service sagen", motiv: "karte", desc: "Sieh, was Kunden über das Girokonto der Norisbank sagen und was es kostet.", thema: "Alltag", datum: "6. Dezember 2026" },
   { slug: "traders-place-erfahrungen", name: "Traders Place Erfahrungen 2026: was Kunden über Depot, App und Service sagen", motiv: "handy", desc: "Sieh, was Kunden über Traders Place sagen, was das Depot kostet und welchen Platz es im Vergleich hat.", thema: "Investieren", datum: "6. Dezember 2026" },
 ];

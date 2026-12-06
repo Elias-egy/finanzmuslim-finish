@@ -40,7 +40,7 @@ const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 const SCHLUSS = {
-  titel: "Ein Konto, laut Anbieter ohne Dispo ab Start",
+  titel: "Ein Girokonto, laut Anbieter ohne Dispo ab Start",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -65,7 +65,7 @@ export const DATEN_AUSSAGEN = {
 /** H1: Hauptwort „Dispo kündigen“ vorn (Bauliste L31), das Jahr nur in der H1 (05-system Regel 4, Muslim-Thema). */
 export const TITEL = "Dispo kündigen 2026: Die zwei Wege aus dem Minus";
 export const TITLE_TAG = "Dispo kündigen: Die zwei Wege aus dem Minus";
-export const META = `Dispo kündigen: Auf null zu kommen reicht nicht. ${giroOhneDispo} von ${giroAnzahl} Konten räumen dir laut Anbieter ab Start keinen Dispo ein. Sieh die zwei Wege aus dem Minus.`;
+export const META = `Dispo kündigen: Auf null zu kommen reicht nicht. ${giroOhneDispo} von ${giroAnzahl} Girokonten räumen dir laut Anbieter ab Start keinen Dispo ein. Sieh die zwei Wege aus dem Minus.`;
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -172,7 +172,7 @@ const graph = () => ({
       inLanguage: "de-DE",
     },
     faqSchema(FRAGEN, URL_VOLL),
-    brotkrumenSchema({ rubrik: "Bankkonto", rubrikZiel: GIRO, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
+    brotkrumenSchema({ rubrik: "Girokonto", rubrikZiel: GIRO, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
     {
       "@type": "Person",
       "@id": `${SITE}/ueber-mich#elias`,
@@ -211,7 +211,7 @@ const DispoUndSchulden = () => (
           veroeffentlicht={VEROEFFENTLICHT}
           aktualisiert={AKTUALISIERT}
           url={URL_VOLL}
-          rubrik="Bankkonto"
+          rubrik="Girokonto"
           rubrikZiel={GIRO}
         />
       }

@@ -80,7 +80,7 @@ const TOP3 = giroReihe.slice(0, 3);
 
 const NR_EINS_ZINS_UND_DISPO = NR_EINS.werte.zinsfreiAbStart === "gut" && NR_EINS.werte.keinDispoAbStart === "gut";
 const SCHLUSS = {
-  titel: "Ein Bankkonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo",
+  titel: "Ein Girokonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -88,7 +88,7 @@ const SCHLUSS = {
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 const foto = (src: string, alt: string, breite: number, hoehe: number): EintragFoto | null => (fotoDa(src) ? { src, alt, breite, hoehe } : null);
-const NORIS_FOTO = foto("/blog/islamische-bank/norisbank-ohne-zins.jpg", "Bildschirmfoto der Seite der Norisbank mit den Bankkonten im Überblick", 1456, 827);
+const NORIS_FOTO = foto("/blog/islamische-bank/norisbank-ohne-zins.jpg", "Bildschirmfoto der Seite der Norisbank mit den Girokonten im Überblick", 1456, 827);
 
 const kt = daten(KT_ID);
 const ja = (id: string, feld: string) => ((daten(id).werte as Record<string, unknown>)[feld] === true ? "ja" : "nein");
@@ -128,7 +128,7 @@ export const DATEN_AUSSAGEN = {
  */
 export const TITEL = "Islamische Bank Deutschland 2026: Muss es die KT Bank sein?";
 export const TITLE_TAG = "Islamische Bank Deutschland: Muss es die KT Bank sein?";
-export const META = `Islamische Bank Deutschland: Es gibt nur die KT Bank. Was sie islamisch macht, was ihr im Alltag fehlt und welche Konten laut Anbieter ohne Zinsen gehen.`;
+export const META = `Islamische Bank Deutschland: Es gibt nur die KT Bank. Was sie islamisch macht, was ihr im Alltag fehlt und welche Girokonten laut Anbieter ohne Zinsen gehen.`;
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
@@ -319,10 +319,10 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Wo lege ich Geld an, wenn mein Konto keine Zinsen bringt?",
+    frage: "Wo lege ich Geld an, wenn mein Girokonto keine Zinsen bringt?",
     antwort: [
       <>
-        Dein Bankkonto ist zum Bezahlen da. Vermehren kannst du dein Geld zum Beispiel mit einem <TL to="/blog/halal-etf">Halal ETF</TL> in einem Depot.
+        Dein Girokonto ist zum Bezahlen da. Vermehren kannst du dein Geld zum Beispiel mit einem <TL to="/blog/halal-etf">Halal ETF</TL> in einem Depot.
       </>,
       <>
         Das Depot dafür: <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
@@ -374,7 +374,7 @@ const graph = () => ({
       image: `${SITE}/elias-el-gendy.webp`,
       email: "elias@finanzmuslim.com",
       worksFor: { "@id": `${SITE}/#organization` },
-      knowsAbout: ["Halal Investieren", "Islamic Finance", "Islamic Banking", "Bankkonto", "Riba"],
+      knowsAbout: ["Halal Investieren", "Islamic Finance", "Islamic Banking", "Girokonto", "Riba"],
       sameAs: PROFILE,
     },
     {
@@ -406,7 +406,7 @@ const IslamischeBankDeutschland = () => (
           veroeffentlicht={VEROEFFENTLICHT}
           aktualisiert={AKTUALISIERT}
           url={URL_VOLL}
-          rubrik="Bankkonto"
+          rubrik="Girokonto"
           rubrikZiel={GIRO}
         />
       }

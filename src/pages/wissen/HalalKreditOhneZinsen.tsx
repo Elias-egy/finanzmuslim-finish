@@ -50,7 +50,7 @@ const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 const SCHLUSS = {
-  titel: "Sparen statt Kredit: ein Konto ohne Dispo, laut Anbieter ohne Zinsen",
+  titel: "Sparen statt Kredit: ein Girokonto ohne Dispo, laut Anbieter ohne Zinsen",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -94,7 +94,7 @@ const H = {
   deutschland: { id: "halal-kredit-deutschland", text: "Gibt es in Deutschland einen halal Kredit?" },
   notlage: { id: "notlage", text: "Darf ich in einer Notlage einen Kredit nehmen?" },
   schon: { id: "schon-kredit", text: "Ich habe schon einen Kredit. Was jetzt?" },
-  konto: { id: "konto-statt-dispo", text: "Welches Konto nehme ich statt Dispo und Kredit?" },
+  konto: { id: "konto-statt-dispo", text: "Welches Girokonto nehme ich statt Dispo und Kredit?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen" },
 } as const;
 
@@ -463,7 +463,7 @@ const graph = () => ({
       contentUrl: `https://www.youtube.com/watch?v=${VIDEO.id}`,
     },
     faqSchema(FRAGEN, URL_VOLL),
-    brotkrumenSchema({ rubrik: "Bankkonto", rubrikZiel: GIRO, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
+    brotkrumenSchema({ rubrik: "Girokonto", rubrikZiel: GIRO, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
     {
       "@type": "Person",
       "@id": `${SITE}/ueber-mich#elias`,
@@ -502,7 +502,7 @@ const HalalKreditOhneZinsen = () => (
           veroeffentlicht={VEROEFFENTLICHT}
           aktualisiert={AKTUALISIERT}
           url={URL_VOLL}
-          rubrik="Bankkonto"
+          rubrik="Girokonto"
           rubrikZiel={GIRO}
         />
       }
@@ -792,7 +792,7 @@ const HalalKreditOhneZinsen = () => (
             {giroOhneZinsen} von {giroAnzahl} Konten in unserem Vergleich nutzt du laut Anbieter ohne Zinsen auf dem Guthaben. Bei {giroOhneDispo} wird dir nach der Eröffnung kein Dispo eingeräumt.
           </p>
           <p>
-            Leg die Rate, die du sonst der Bank zahlen würdest, auf ein Konto ohne Dispo und ohne Zinsen. So kommt das Geld für Auto oder Hochzeit zusammen, und du schuldest niemandem etwas.
+            Leg die Rate, die du sonst der Bank zahlen würdest, auf ein Girokonto ohne Dispo und ohne Zinsen. So kommt das Geld für Auto oder Hochzeit zusammen, und du schuldest niemandem etwas.
           </p>
           <p>
             Im Beispiel von oben wollte die Bank {euro(BEISPIEL_RATE)} im Monat. Legst du sie stattdessen zur Seite, hast du nach fünf Jahren rund {euro(BEISPIEL_ZURUECK)} und hast keinen Cent Zinsen gezahlt.
@@ -817,7 +817,7 @@ const HalalKreditOhneZinsen = () => (
             Alle Konten und ihre Preise siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
           <p>
-            Wie du dein Konto in zehn Minuten umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
+            Wie du dein Girokonto in zehn Minuten umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
           </p>
         </Fliesstext>
       </section>

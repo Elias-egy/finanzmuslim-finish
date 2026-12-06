@@ -45,7 +45,7 @@ export const beitragName = (pfad: string): string => {
 export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "halal-etfs", name: "Halal ETF: die 7 besten Islamic ETFs in 2026, der komplette Vergleich", motiv: "etf", desc: "Sieh, was in sieben Halal ETFs steckt, was sie gebracht haben und was sie in Euro kosten.", thema: "Investieren", pfad: "/blog/halal-etf", datum: "6. Dezember 2026" },
   // SEO106 B7 (Prüfung 10 M3): „scalable-capital-vs-trade-republic“ zurückgestellt, Eintrag in src/data/zurueckgestellt.ts (BEITRAEGE_ZURUECK).
-  { slug: "islamische-bank-deutschland", name: "Islamische Bank Deutschland 2026: Muss es die KT Bank sein?", motiv: "karte", desc: "Sieh, welche Bank sich in Deutschland islamisch nennt und was ihr Konto kostet.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "islamische-bank-deutschland", name: "Islamische Bank Deutschland 2026: Muss es die KT Bank sein?", motiv: "karte", desc: "Sieh, welche Bank sich in Deutschland islamisch nennt und was ihr Girokonto kostet.", thema: "Alltag", datum: "6. Dezember 2026" },
   // SEO108: „kt-bank-erfahrungen“, „norisbank-erfahrungen“, „traders-place-erfahrungen“ gehen nicht live (Elias SEO108-01), Einträge in src/data/zurueckgestellt.ts (BEITRAEGE_NICHT_LIVE).
   { slug: "halal-investieren", name: "Halal investieren in 2026: der komplette Guide für Anfänger", motiv: "etf", desc: "Sieh in vier Schritten, wie du als Muslim ohne Zinsen anfängst: Depot, Halal ETF und Sparplan, mit Kosten in Euro.", thema: "Investieren", datum: "4. Dezember 2026" },
   { slug: "trade-republic-halal", name: "Trade Republic Zinsen deaktivieren: ist Trade Republic 2026 dann halal?", motiv: "handy", desc: "Sieh, wie du bei Trade Republic die Zinsen ausschaltest. Dazu sechs Alternativen mit mehr Halal ETFs.", thema: "Investieren", datum: "6. Dezember 2026" },
@@ -58,7 +58,7 @@ export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "ist-bitcoin-halal", name: "Ist Krypto haram? Bitcoin, Ether und Meme-Coins 2026", motiv: "krypto", desc: "Verstehe die drei Kategorien und den echten Streitpunkt.", thema: "Investieren", datum: "6. Dezember 2026" },
   { slug: "ertraege-reinigen", name: "Dividenden reinigen: was du mit Zinsen und Erträgen machst", motiv: "reinigen", desc: "Rechne aus, welchen Anteil du weitergibst, und wer es für dich macht.", thema: "Investieren", datum: "6. Dezember 2026" },
 
-  { slug: "girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen in 2026: der komplette Guide für Muslime", motiv: "karte", desc: "Stell dein Konto in zehn Minuten um.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen in 2026: der komplette Guide für Muslime", motiv: "karte", desc: "Stell dein Girokonto in zehn Minuten um.", thema: "Alltag", datum: "6. Dezember 2026" },
   { slug: "kreditkarte-halal", name: "Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte, was 2026 gilt", motiv: "karteSicher", desc: "Erkenne, welche Karte du unterschreibst.", thema: "Alltag", datum: "6. Dezember 2026" },
   { slug: "dispo-und-schulden", name: "Dispo kündigen 2026: Die zwei Wege aus dem Minus", motiv: "dispo", desc: "Komm in zwei Wegen aus dem Minus.", thema: "Alltag", datum: "6. Dezember 2026" },
   { slug: "halal-kredit-ohne-zinsen", name: "Halal Kredit in 2026: der komplette Guide zum Kredit ohne Zinsen", motiv: "kredit", pfad: "/blog/halal-kredit", desc: "Sieh, was statt Kredit erlaubt ist, und rechne, was Sparen bringt.", thema: "Alltag", datum: "6. Dezember 2026" },

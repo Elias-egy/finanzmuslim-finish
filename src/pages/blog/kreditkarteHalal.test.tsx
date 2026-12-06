@@ -30,7 +30,7 @@ describe("/blog/kreditkarte-halal", () => {
       </MemoryRouter>,
     ).container;
 
-  it("Kopf: Hauptwort vorn in Title, H1 und Meta, ein H1, Title unter 60, Meta 150 bis 160, Rubrik Bankkonto, Jahr nur in der H1", () => {
+  it("Kopf: Hauptwort vorn in Title, H1 und Meta, ein H1, Title unter 60, Meta 150 bis 160, Rubrik Girokonto, Jahr nur in der H1", () => {
     const c = zeige();
     expect(c.querySelectorAll("h1").length).toBe(1);
     expect(c.querySelector("h1")!.textContent).toBe(TITEL);
@@ -41,7 +41,7 @@ describe("/blog/kreditkarte-halal", () => {
     expect(document.title).toBe(TITLE_TAG);
     expect(META.length).toBeGreaterThanOrEqual(150);
     expect(META.length).toBeLessThanOrEqual(160);
-    expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Bankkonto / ${TITEL}`);
+    expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Girokonto / ${TITEL}`);
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 05\.09\.2026.*Aktualisiert 06\.12\.2026/);
   });
 

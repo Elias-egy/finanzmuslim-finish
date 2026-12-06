@@ -30,11 +30,11 @@ describe("/blog/ratenzahlung-haram", () => {
     ).container;
   const text = (c: HTMLElement) => c.querySelector('[data-vorlage="beitragstext"]')!;
 
-  it("Kopf: Hauptwort vorn in Title, H1 und Meta, Title unter 60 (die gemessene Live-Fassung), Meta 150 bis 160, Rubrik Bankkonto, F-Bild", () => {
+  it("Kopf: Hauptwort vorn in Title, H1 und Meta, Title unter 60 (die gemessene Live-Fassung), Meta 150 bis 160, Rubrik Girokonto, F-Bild", () => {
     const c = zeige();
     expect(TITEL).toBe("Ist Ratenzahlung haram? Klarna, PayPal und die eine Frage, die 2026 entscheidet");
     expect(TITLE_TAG).toBe("Ist Ratenzahlung haram? Die eine Frage, die entscheidet");
-    pruefeKopf(c, { hauptwort: "Ist Ratenzahlung haram?", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Bankkonto", veroeffentlicht: "15.08.2026", aktualisiert: "06.12.2026", jahrInH1: true });
+    pruefeKopf(c, { hauptwort: "Ist Ratenzahlung haram?", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Girokonto", veroeffentlicht: "15.08.2026", aktualisiert: "06.12.2026", jahrInH1: true });
   });
 
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel, Länge des Erklärers", () => {

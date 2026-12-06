@@ -216,8 +216,8 @@ export const RUBRIK_JE_BEITRAG: Record<string, { rubrik: string; ziel?: string }
   "/blog/trade-republic-halal": { rubrik: "Depot", ziel: "/vergleich/depot" },
   "/blog/scalable-capital-vs-trade-republic": { rubrik: "Depot", ziel: "/vergleich/depot" },
   "/blog/s-broker-vs-trade-republic": { rubrik: "Depot", ziel: "/vergleich/depot" },
-  "/blog/islamische-bank-deutschland": { rubrik: "Bankkonto", ziel: "/vergleich/girokonto" },
-  "/blog/kt-bank-erfahrungen": { rubrik: "Bankkonto", ziel: "/vergleich/girokonto" },
+  "/blog/islamische-bank-deutschland": { rubrik: "Girokonto", ziel: "/vergleich/girokonto" },
+  "/blog/kt-bank-erfahrungen": { rubrik: "Girokonto", ziel: "/vergleich/girokonto" },
 };
 
 /**

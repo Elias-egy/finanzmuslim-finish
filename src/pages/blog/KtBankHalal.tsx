@@ -78,14 +78,14 @@ export const BEWERTUNGEN = {
   bankingcheck: { note: "3,2", anzahl: "24" },
 } as const;
 
-export const TITEL = "KT Bank Erfahrungen 2026: was Kunden über Konto, App und Kosten sagen";
-export const TITLE_TAG = "KT Bank Erfahrungen 2026: Konto, Kosten, Finanzierung";
+export const TITEL = "KT Bank Erfahrungen 2026: was Kunden über Girokonto, App und Kosten sagen";
+export const TITLE_TAG = "KT Bank Erfahrungen 2026: Girokonto, Kosten, Finanzierung";
 export const META = `KT Bank Erfahrungen: Was Kunden im App Store und bei Trustpilot sagen, was das Girokonto kostet und welchen Platz sie in meinem Vergleich von ${giroAnzahl} Konten hat.`;
 const VEROEFFENTLICHT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT };
 const RECHTSHINWEIS = `Dieser Beitrag dient zu Bildungszwecken und ist keine Bankberatung. Bewertungen und Angaben der Bank wie am ${STAND} gelesen. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben.`;
-const SCHLUSS = { titel: "Ein Bankkonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo", knopfText: "Ich möchte starten", ziel: NR_EINS.link!, partner: true };
+const SCHLUSS = { titel: "Ein Girokonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo", knopfText: "Ich möchte starten", ziel: NR_EINS.link!, partner: true };
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -108,7 +108,7 @@ export const H = {
   kritik: { id: "was-kunden-kritisieren", text: "Was Kunden kritisieren" },
   app: { id: "wie-gut-ist-die-app", text: "Wie gut ist die KT Bank App?" },
   kosten: { id: "was-kostet-das-girokonto", text: "Was kostet das Girokonto der KT Bank?" },
-  eroeffnen: { id: "konto-eroeffnen", text: "Wie eröffne ich ein Konto bei der KT Bank?" },
+  eroeffnen: { id: "konto-eroeffnen", text: "Wie eröffne ich ein Girokonto bei der KT Bank?" },
   sicher: { id: "ist-mein-geld-sicher", text: "Ist mein Geld bei der KT Bank sicher?" },
   kuveyt: { id: "wer-steht-hinter-der-kt-bank", text: "Wer steht hinter der KT Bank?" },
   bafin: { id: "bafin-meldungen", text: "Was hat die BaFin zur KT Bank veröffentlicht?" },
@@ -263,7 +263,7 @@ const graph = () => ({
       image: `${SITE}/elias-el-gendy.webp`,
       email: "elias@finanzmuslim.com",
       worksFor: { "@id": `${SITE}/#organization` },
-      knowsAbout: ["Halal Investieren", "Islamic Finance", "Islamic Banking", "Bankkonto", "Riba"],
+      knowsAbout: ["Halal Investieren", "Islamic Finance", "Islamic Banking", "Girokonto", "Riba"],
       sameAs: PROFILE,
     },
     {
@@ -291,7 +291,7 @@ const KtBankHalal = () => (
           veroeffentlicht={VEROEFFENTLICHT}
           aktualisiert={AKTUALISIERT}
           url={URL_VOLL}
-          rubrik="Bankkonto"
+          rubrik="Girokonto"
           rubrikZiel={GIRO}
         />
       }

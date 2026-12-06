@@ -30,10 +30,10 @@ describe("/blog/halal-kredit", () => {
     ).container;
   const text = (c: HTMLElement) => c.querySelector('[data-vorlage="beitragstext"]')!;
 
-  it("Kopf: Hauptwort „Halal Kredit“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Bankkonto, F-Bild", () => {
+  it("Kopf: Hauptwort „Halal Kredit“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Girokonto, F-Bild", () => {
     const c = zeige();
     expect(TITEL).toBe("Halal Kredit in 2026: der komplette Guide zum Kredit ohne Zinsen");
-    pruefeKopf(c, { hauptwort: "Halal Kredit", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Bankkonto", veroeffentlicht: "16.08.2026", aktualisiert: "06.12.2026", jahrInH1: true });
+    pruefeKopf(c, { hauptwort: "Halal Kredit", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Girokonto", veroeffentlicht: "16.08.2026", aktualisiert: "06.12.2026", jahrInH1: true });
   });
 
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel", () => {
@@ -64,7 +64,7 @@ describe("/blog/halal-kredit", () => {
         "Gibt es in Deutschland einen halal Kredit?",
         "Darf ich in einer Notlage einen Kredit nehmen?",
         "Ich habe schon einen Kredit. Was jetzt?",
-        "Welches Konto nehme ich statt Dispo und Kredit?",
+        "Welches Girokonto nehme ich statt Dispo und Kredit?",
         "Häufige Fragen",
       ],
       fragenWoertlich: ["Ist ein Kredit haram und welche halal Alternativen gibt es?", "Kredit ohne Zinsen halal?", "Gibt es einen islamischen Kredit?", "Gibt es in Deutschland einen halal Kredit?"],

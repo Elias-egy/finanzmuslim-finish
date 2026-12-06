@@ -172,7 +172,7 @@ const H = {
   branchen: { id: "branchen", text: "Welche Branchen fallen weg?" },
   zinsen: { id: "zinsen", text: "Wie viel Zinsen darf eine Firma haben?" },
   eis: { id: "eisdiele", text: "Ein Beispiel: die Eisdiele" },
-  rechner: { id: "rechner", text: "Konto oder Halal ETF: Was wäre aus deinem Geld geworden?" },
+  rechner: { id: "rechner", text: "Girokonto oder Halal ETF: Was wäre aus deinem Geld geworden?" },
   pruefen: { id: "nicht-selbst-pruefen", text: "Muss ich selbst prüfen, ob eine Aktie halal ist?" },
   kaufen: { id: "so-kaufst-du", text: "Wie kaufe ich Aktien, ohne haram zu handeln?" },
   etf: { id: "halal-etf", text: "Halal ETF" },

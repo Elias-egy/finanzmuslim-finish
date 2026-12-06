@@ -300,7 +300,8 @@ export const beitragJsonLd = (opts: {
     // RN20 (Prüfbericht RN19 Punkt 8, VORLAGEN.md §1.3): image ist Pflicht im BlogPosting. Die Vorschaukarte hat jede Seite,
     // gleiche Benennung wie scripts/og-bilder.mjs (Pfad ohne führenden Schrägstrich, „/“ als „--“).
     image: opts.image ?? `${SITE}/og/${opts.path.slice(1).replace(/\//g, "--")}.jpg`,
-    inLanguage: "de-DE",
+    // SEO109 (Elias 06.12., Österreich und andere Länder): Beiträge gelten für alle deutschsprachigen Länder, darum Sprache ohne Land.
+    inLanguage: "de",
     url: `${SITE}${opts.path}`,
     mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE}${opts.path}` },
     author: { "@type": "Person", "@id": PERSON_ID, name: "Elias El-Gendy", url: `${SITE}/ueber-mich` },
@@ -438,7 +439,7 @@ export const startseiteJsonLd = [
     "@type": "WebSite",
     name: "finanzmuslim",
     url: SITE,
-    inLanguage: "de-DE",
+    inLanguage: "de",
     publisher: { "@type": "Organization", name: "finanzmuslim", url: SITE },
   },
   organizationJsonLd,

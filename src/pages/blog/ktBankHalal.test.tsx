@@ -50,8 +50,8 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
   it("Titel: Title und H1 beginnen mit dem Hauptwort „KT Bank Erfahrungen“, Title unter 60 Zeichen, ein Doppelpunkt, eine H1, Meta 150 bis 160", () => {
     const c = zeige();
     expect(PFAD).toBe("/blog/kt-bank-erfahrungen");
-    expect(TITLE_TAG).toBe("KT Bank Erfahrungen 2026: Konto, Kosten, Finanzierung");
-    expect(TITEL).toBe("KT Bank Erfahrungen 2026: was Kunden über Konto, App und Kosten sagen");
+    expect(TITLE_TAG).toBe("KT Bank Erfahrungen 2026: Girokonto, Kosten, Finanzierung");
+    expect(TITEL).toBe("KT Bank Erfahrungen 2026: was Kunden über Girokonto, App und Kosten sagen");
     expect(TITLE_TAG.startsWith("KT Bank Erfahrungen")).toBe(true);
     expect(TITEL.startsWith("KT Bank Erfahrungen")).toBe(true);
     expect(META.startsWith("KT Bank Erfahrungen")).toBe(true);
@@ -63,7 +63,7 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(c.querySelectorAll("h1").length).toBe(1);
     expect(c.querySelector("h1")!.textContent).toBe(TITEL);
     expect(document.title).toBe(TITLE_TAG);
-    expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Bankkonto / ${TITEL}`);
+    expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Girokonto / ${TITEL}`);
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 05\.12\.2026.*Aktualisiert 06\.12\.2026/);
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/getestet|meine Erfahrung/);
   });
@@ -127,7 +127,7 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
       "Was sagen Kunden über die KT Bank?",
       "Wie gut ist die KT Bank App?",
       "Was kostet das Girokonto der KT Bank?",
-      "Wie eröffne ich ein Konto bei der KT Bank?",
+      "Wie eröffne ich ein Girokonto bei der KT Bank?",
       "Ist mein Geld bei der KT Bank sicher?",
       "Was hat die BaFin zur KT Bank veröffentlicht?",
       "Ist die KT Bank halal?",
@@ -397,7 +397,7 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(nb(ohneLinks.textContent)).not.toMatch(/\bbeste[nrs]?\b/i);
     // Block 3, Schluss und rechte Karte: Zinsen nur „laut Anbieter“ (Prüfung P1 Fund 5)
     expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain("Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag.");
-    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Ein Bankkonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo");
+    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Ein Girokonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo");
     expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toContain("laut Anbieter ohne Guthabenzinsen");
     // keine Zinsaussage ohne „laut Bank“, „laut Anbieter“ oder „nach eigener Angabe“ im selben Satz
     for (const e of text(c).querySelectorAll("p, li")) {

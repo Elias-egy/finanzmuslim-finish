@@ -129,6 +129,12 @@ export const SiteFooter = () => (
       <div className="mt-10 border-t border-border pt-6 space-y-2 lg:mt-12">
         <p className="text-[13px] text-muted-foreground">
           © 2026 finanzmuslim
+          {/* SEO109 (Elias 06.12.: „Österreich … auch da bei ChatGPT angezeigt“; Bericht SEO108 Z. 17: Google kennt die /at-Seiten nicht,
+              keine deutsche Seite verlinkte sie). Ein Textlink auf jeder Seite, damit Google und Bing die Österreich-Vergleiche finden. */}
+          {" · "}
+          <Link to="/at/vergleiche" className="underline underline-offset-2 hover:text-foreground">
+            Vergleiche für Österreich
+          </Link>
           {messungAktiv() && (
             <>
               {" · "}

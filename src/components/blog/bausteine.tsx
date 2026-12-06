@@ -897,7 +897,7 @@ export const Bildschirm = ({ src, alt, breite, hoehe, quelle }: { src: string; a
  */
 export const MATCH_TITEL = {
   broker: "Finde deinen passenden Broker als Muslim",
-  konto: "Finde dein passendes Bankkonto als Muslim",
+  konto: "Finde dein passendes Girokonto als Muslim",
   app: "Finde deine passende Investment-App als Muslim",
 } as const;
 
