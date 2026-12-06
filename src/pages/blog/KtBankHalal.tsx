@@ -85,7 +85,7 @@ const VEROEFFENTLICHT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" }
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT };
 const RECHTSHINWEIS = `Dieser Beitrag dient zu Bildungszwecken und ist keine Bankberatung. Bewertungen und Angaben der Bank wie am ${STAND} gelesen. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben.`;
-const SCHLUSS = { titel: "Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten", knopfText: "Ich möchte starten", ziel: NR_EINS.link!, partner: true };
+const SCHLUSS = { titel: `Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter ${giroAnzahl} Girokonten`, knopfText: "Ich möchte starten", ziel: NR_EINS.link!, partner: true };
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 

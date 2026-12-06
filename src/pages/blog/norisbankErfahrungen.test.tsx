@@ -109,7 +109,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(nb(bloecke[2].textContent)).toContain(`Platz 1 von ${giroAnzahl} Konten: Norisbank`);
     // Elias SEO113-01: kein „laut Anbieter“ im Aufruf-Block und im Schluss, der Schluss ist ein Aufruf
     expect(nb(bloecke[2].textContent)).toContain("Ohne Guthabenzinsen und ohne Dispo ab Start.");
-    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten");
+    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toMatch(/Keine\ Zinsen,\ kein\ Dispo,\ für\ jeden\ kostenlos:\ mein\ Platz\ 1\ unter \d+ Girokonten/);
     expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe("/out/norisbank");
     expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(giroReihe[0].link);
     expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");

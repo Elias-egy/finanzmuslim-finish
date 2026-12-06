@@ -140,7 +140,7 @@ const NR_EINS = must(ERSTES, "Platz 1 der Geschäftskonten");
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 const NR_EINS_LINK = must(NR_EINS.link, "Partnerlink von Platz 1");
 const SCHLUSS = {
-  titel: "Keine Zinsen, kein Dispo: mein Platz 1 unter den Geschäftskonten",
+  titel: `Keine Zinsen, kein Dispo: mein Platz 1 unter ${ANZAHL} Geschäftskonten`,
   knopfText: "Ich möchte starten",
   ziel: NR_EINS_LINK,
   partner: true,

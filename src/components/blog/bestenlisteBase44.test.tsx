@@ -582,3 +582,31 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
     expect(bild.querySelector("[data-platz], [data-vorlage='nr-eins']")).toBeNull();
   });
 });
+
+describe("Karte rechts: ab oben sichtbar, weg nur beim Block „Meine Top 3“ (Elias SEO113-02)", () => {
+  it("Seitenspalte ohne Abstand oben; Karte blendet sich aus, solange der Top-3-Block im Bild ist, und kommt danach wieder", async () => {
+    const { act } = await import("@testing-library/react");
+    let melde: ((e: { target: Element; isIntersecting: boolean }[]) => void) | undefined;
+    const alt = globalThis.IntersectionObserver;
+    globalThis.IntersectionObserver = class {
+      constructor(cb: (e: { target: Element; isIntersecting: boolean }[]) => void) { melde = cb; }
+      observe() {}
+      disconnect() {}
+    } as unknown as typeof IntersectionObserver;
+    const c = zeige(
+      <Base44Seite kopf={<div />} rechts={<Base44AufrufRechts titel="T" knopfText="Los" ziel="/x" />}>
+        <aside data-vorlage="aufruf-block" data-variante="c3">Top 3</aside>
+      </Base44Seite>,
+    );
+    const karte = c.querySelector('[data-vorlage="aufruf-rechts"]')!;
+    expect(karte.parentElement!.className).not.toMatch(/pt-\[/);
+    expect(karte.getAttribute("data-versteckt")).toBeNull();
+    const block = c.querySelector('[data-variante="c3"]')!;
+    act(() => melde!([{ target: block, isIntersecting: true }]));
+    expect(karte.getAttribute("data-versteckt")).toBe("ja");
+    act(() => melde!([{ target: block, isIntersecting: false }]));
+    expect(karte.getAttribute("data-versteckt")).toBeNull();
+    globalThis.IntersectionObserver = alt;
+    cleanup();
+  });
+});

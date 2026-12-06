@@ -397,8 +397,8 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(nb(ohneLinks.textContent)).not.toMatch(/\bbeste[nrs]?\b/i);
     // Block 3, Schluss und rechte Karte: kein „laut Anbieter“ (Elias SEO113-01)
     expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain("Ohne Guthabenzinsen und ohne Dispo ab Start.");
-    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten");
-    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toContain("Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten");
+    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toMatch(/Keine\ Zinsen,\ kein\ Dispo,\ für\ jeden\ kostenlos:\ mein\ Platz\ 1\ unter \d+ Girokonten/);
+    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toMatch(/Keine\ Zinsen,\ kein\ Dispo,\ für\ jeden\ kostenlos:\ mein\ Platz\ 1\ unter \d+ Girokonten/);
     expect(nb(c.textContent)).not.toContain("laut Anbieter");
     const woerter = beitrag.split(/\s+/).filter(Boolean).length;
     expect(woerter, `Wörter im Text: ${woerter}`).toBeGreaterThanOrEqual(1800);

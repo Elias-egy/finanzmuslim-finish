@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Check, Link2 } from "lucide-react";
 import eliasPortrait from "@/assets/elias-autor.webp";
@@ -586,7 +586,9 @@ export const Base44Seite = ({
           {/* SEO103-04 (Elias: „deren Call to Action ist … ein bisschen später erst gekommen, deren erster“): die Karte beginnt 1160 px unter dem Anfang der
               Spalten, so weit wie bei Base44 die Karte „Go ahead. Build it yourself.“ unter dem Anfang der Seitenleiste (gemessen 04.12.2026: 925 → 2085 px,
               best-ai-website-builders, 1470 breit). Danach klebt sie wie bisher. */}
-          {rechts && <div className="hidden xl:block xl:pt-[1160px]">{rechts}</div>}
+          {/* SEO113-02 (Elias 07.12.: „Normalerweise ist er oben, dann verschwindet er nur bei diesen meine Top 3 Konten und dann kommt er wieder“, neuer als SEO103-04):
+              die Karte steht ab oben und blendet sich aus, solange der Block „Meine Top 3“ (data-variante c3) im Bild ist (Base44AufrufRechts). */}
+          {rechts && <div className="hidden xl:block">{rechts}</div>}
         </div>
       </div>
     </div>
@@ -861,12 +863,20 @@ export const Base44AufrufRechts = ({
   partner?: boolean;
   /** Blau (Elias SEO104-00: Karte rechts A „passt“); Beige als Ausweichfarbe (SEO103-05: „an der Seite entweder blau oder beige“). */
   flaeche?: "blau" | "beige";
-}) => (
+}) => {
+  const versteckt = useTop3ImBild();
+  return (
   <aside
     data-vorlage="aufruf-rechts"
     data-flaeche={flaeche}
+    data-versteckt={versteckt ? "ja" : undefined}
     aria-label={titel}
-    className={cn("sticky top-[100px] rounded-[16px] px-5 pb-6 pt-5", FLAECHE_SCHRIFT[flaeche])}
+    aria-hidden={versteckt || undefined}
+    className={cn(
+      "sticky top-[100px] rounded-[16px] px-5 pb-6 pt-5 transition-opacity duration-200",
+      versteckt && "pointer-events-none opacity-0",
+      FLAECHE_SCHRIFT[flaeche],
+    )}
     style={AUFRUF_FLAECHE_STIL[flaeche]}
   >
     <AufrufTitel dunkel={flaeche !== "blau"} className="text-[22px] leading-[27px] [text-wrap:balance]">{titel}</AufrufTitel>
@@ -882,7 +892,29 @@ export const Base44AufrufRechts = ({
       <Pfeil />
     </AufrufLink>
   </aside>
-);
+  );
+};
+
+/** true, solange ein Block „Meine Top 3“ (`aufruf-block`, Variante c3) im Bild ist; ohne IntersectionObserver (Tests, alte Browser) immer false. */
+function useTop3ImBild(): boolean {
+  const [imBild, setImBild] = useState(false);
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const bloecke = Array.from(document.querySelectorAll('[data-vorlage="aufruf-block"][data-variante="c3"]'));
+    if (bloecke.length === 0) return;
+    const sichtbar = new Set<Element>();
+    const beobachter = new IntersectionObserver((eintraege) => {
+      for (const e of eintraege) {
+        if (e.isIntersecting) sichtbar.add(e.target);
+        else sichtbar.delete(e.target);
+      }
+      setImBild(sichtbar.size > 0);
+    });
+    bloecke.forEach((b) => beobachter.observe(b));
+    return () => beobachter.disconnect();
+  }, []);
+  return imBild;
+}
 
 /* ------------------------------------------------------------------ */
 /* Foto, Link, Eintrag (B13 bis B15, R8, R9)                           */

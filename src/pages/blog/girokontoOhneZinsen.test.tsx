@@ -303,7 +303,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       einsZiel: NR_EINS.link!,
       nr1Ziel: NR_EINS.link!,
     });
-    for (const sel of ['[data-vorlage="schluss-aufruf"]', '[data-vorlage="aufruf-rechts"]']) expect(nb(c.querySelector(sel)!.textContent), sel).toContain("Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten");
+    for (const sel of ['[data-vorlage="schluss-aufruf"]', '[data-vorlage="aufruf-rechts"]']) expect(nb(c.querySelector(sel)!.textContent), sel).toMatch(/Keine\ Zinsen,\ kein\ Dispo,\ für\ jeden\ kostenlos:\ mein\ Platz\ 1\ unter \d+ Girokonten/);
     expect(nb(c.textContent)).not.toContain("laut Anbieter");
   });
 

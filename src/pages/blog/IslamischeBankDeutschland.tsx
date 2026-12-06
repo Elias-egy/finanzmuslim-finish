@@ -85,7 +85,7 @@ const TOP3 = giroReihe.slice(0, 3);
 
 const NR_EINS_ZINS_UND_DISPO = NR_EINS.werte.zinsfreiAbStart === "gut" && NR_EINS.werte.keinDispoAbStart === "gut";
 const SCHLUSS = {
-  titel: "Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten",
+  titel: `Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter ${giroAnzahl} Girokonten`,
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,

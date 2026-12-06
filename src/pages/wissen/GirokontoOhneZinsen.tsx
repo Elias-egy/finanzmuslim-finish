@@ -51,7 +51,7 @@ const TABELLE_KLASSE =
 export const HOURANI = "Sheikh Ibrahim Hourani";
 
 const SCHLUSS = {
-  titel: "Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten",
+  titel: `Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter ${giroAnzahl} Girokonten`,
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,

@@ -204,7 +204,7 @@ describe("/blog/halal-aktien", () => {
         expect(s, s).not.toMatch(/laut Anbieter/i);
       }
     }
-    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toContain("Halal Aktien kaufen ohne Zinsen aufs Guthaben: mein Platz 1 unter den Depots");
+    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toMatch(/Halal\ Aktien\ kaufen\ ohne\ Zinsen\ aufs\ Guthaben:\ mein\ Platz\ 1\ unter \d+ Depots/);
     expect(nb(c.textContent)).not.toMatch(/laut Anbieter/i);
   });
 

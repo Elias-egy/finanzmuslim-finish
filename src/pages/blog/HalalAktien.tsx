@@ -121,7 +121,7 @@ export const H = {
 const INHALT: InhaltEintrag[] = Object.values(H).map((h) => ({ id: h.id, titel: h.text }));
 
 const SCHLUSS = {
-  titel: "Halal Aktien kaufen ohne Zinsen aufs Guthaben: mein Platz 1 unter den Depots",
+  titel: `Halal Aktien kaufen ohne Zinsen aufs Guthaben: mein Platz 1 unter ${depotAnzahl} Depots`,
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,

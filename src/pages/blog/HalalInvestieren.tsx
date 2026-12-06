@@ -292,7 +292,7 @@ const graph = () => ({
 /* ------------------------------------------------------------------ */
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot ohne Zinsen aufs Guthaben: mein Platz 1 unter den Depots",
+  titel: `Dein erstes Halal-Depot ohne Zinsen aufs Guthaben: mein Platz 1 unter ${depotAnzahl} Depots`,
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
