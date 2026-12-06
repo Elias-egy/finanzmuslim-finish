@@ -106,12 +106,20 @@ describe("/blog/gharar", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/gharar", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(9);
+    expect(FRAGEN.length).toBe(10);
   });
 
   it("Alte Fassung ist das Maß: Beispiele der Überlieferung, Risiko ist nicht Gharar, vier Prüffragen und Pflichtversicherung stehen wie alt, keine eigene Einordnung von Optionen als Gharar", () => {
     const t = nb(zeige().textContent);
     for (const w of ["Der Fisch im Wasser", "Das ungeborene Tier", "Der Steinwurf", "Wassermelone", "Verboten ist nicht das Risiko", "Pflichtversicherungen werden milder beurteilt"]) expect(t).toContain(w);
-    expect(t).not.toMatch(/verbreiteter Auffassung/i);
+    // Optionen und CFDs: die alte FAQ-Antwort „Nach verbreiteter Auffassung ja“ steht wieder da, ohne eigene Begründung der Seite (Nacharbeit nach P6, G-P6-3).
+    expect(t).toContain("Nach verbreiteter Auffassung ja, häufig kommt der Glücksspielcharakter hinzu.");
+    expect(t).not.toContain("Gehandelt wird über etwas, das der Verkäufer nicht besitzt");
+    expect(t).toContain("Dringlichkeit heißt: Ohne wäre es eine erhebliche Härte, du kämst nur mit großer Mühe zurecht.");
+    expect(t).toContain("Notwendigkeit heißt: Es geht wirklich nicht anders, Leben, Gesundheit oder Obdach stehen auf dem Spiel. Deshalb ist beim Zinskredit fast nie Raum für eine Ausnahme.");
+    expect(t).toContain("Warum wird die Versicherung milder beurteilt als der Kredit?");
+    expect(t).toContain("Gharar ist Unklarheit im Vertrag. Maysir ist Glücksspiel, also ein Geschäft, bei dem der Gewinn der einen Seite der Verlust der anderen ist und beides vom Zufall abhängt.");
+    expect(t).toContain("Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken.");
+    expect(t).not.toContain("gibt Positionen von Sheikh Ibrahim Hourani wieder");
   });
 });

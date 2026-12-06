@@ -88,10 +88,16 @@ describe("/blog/maysir", () => {
     expect(nb(zeilen[3].querySelector("th")?.textContent)).toBe("Optionen, Futures und CFDs");
   });
 
-  it("Religiöse Aussagen wie alt: Wettkampf nur mit Einsatz, kein „ekligen“, Lotto beginnt mit Ja", () => {
+  it("Religiöse Aussagen wie alt: Wettkampfform nur eine zusätzliche Bedingung mancher Rechtsschulen, alter Grund „es entsteht nichts“, geprüfte Firma, kein „ekligen“, Lotto beginnt mit Ja", () => {
     const c = zeige();
     const t = nb(c.textContent);
-    expect(t).toContain("wenn darum mit Einsatz gespielt wird");
+    expect(t).toContain("Manche Rechtsschulen verlangen zusätzlich eine Wettkampfform.");
+    expect(t).not.toContain("zählen auch Wettkämpfe dazu");
+    expect(t).toContain("Beim Glücksspiel entsteht nichts. Geld wechselt nur die Seite");
+    expect(t).not.toContain("Feindschaft");
+    expect(t).toContain("Es bleibt ein zulässiger Vertrag.");
+    expect(t).toContain("Der Kauf von Anteilen an einer geprüften Firma ist kein Glücksspiel, weil du Miteigentümer wirst.");
+    expect(t).not.toContain("Hier stehen neun Fälle mit der Einordnung nach den Aussagen von");
     expect(t).not.toContain("ekligen");
     expect(t).toContain("Ja, Lotto ist Glücksspiel.");
     expect(t).toContain("Nach verbreiteter Auffassung fallen sie unter Maysir.");

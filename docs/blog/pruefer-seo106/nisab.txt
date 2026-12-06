@@ -41,14 +41,14 @@ Nisab in Euro
 9.547 €
 Der Nisab wird in Gramm bestimmt, nicht in Euro. Der Eurobetrag ist nur die Umrechnung von heute.
 Der Nisab ist kein fester Eurobetrag. Er hängt am Gold- oder Silberpreis und ändert sich jeden Tag.
-Als Bezug gilt reines Gold, also 24 Karat. Ob 22 oder 24 Karat zählen, ist unter Gelehrten umstritten.
+Als Bezug gilt reines Gold, also 24 Karat. Ob 22 oder 24 Karat zählen, ist unter Gelehrten umstritten. Wer mit 22 Karat rechnet, liegt vertretbar.
 Die Preise stammen aus Terminkursen von Yahoo Finance und weichen meist ein bis zwei Prozent vom Spotpreis ab. Für eine taggenaue Berechnung nimm den Preis deines eigenen Stichtags.
 Günstig starten? Welches der 70 Depots passt zu dir?
 Dann weiß ich, ob ich dein Depot neben ein anderes stellen kann.
 Hast du schon ein Depot?
 Ja
 Nein, noch nicht
-Der Nisab ist die Vermögensgrenze, ab der Zakat überhaupt fällig wird. Wer darunter liegt, zahlt keine Zakat.
+Der Nisab ist die Vermögensgrenze, ab der Zakat überhaupt fällig wird. Wer darunter liegt, zahlt keine Zakat. Wer selbst wenig hat, soll nicht abgeben müssen.
 Festgelegt ist er in Gewicht, nicht in Geld: 20 Dinar Gold oder 200 Dirham Silber. Das sind 85 Gramm Gold oder 595 Gramm Silber.
 Weil Silber heute im Verhältnis viel billiger ist als Gold, liegen die beiden Grenzen weit auseinander. Daraus entsteht die Frage, welche der beiden Grenzen gilt.
 Beide Maßstäbe werden vertreten. Laut Sheikh Ibrahim Hourani nehmen drei der vier großen Rechtsschulen Gold, die Hanbaliten nehmen Silber.
@@ -75,16 +75,15 @@ Gerechnet wird mit dem, was am Stichtag da ist. Nicht mit dem Durchschnitt des J
 Streng genommen hätte jeder Betrag sein eigenes Jahr. Heute lässt sich aber nicht mehr nachvollziehen, aus welchem Geld welche Ausgabe bezahlt wurde. Darum gilt ein Stichtag für das ganze Vermögen, auch für den Lohn, der letzte Woche kam.
 Zu früh zu zahlen ist unproblematisch, zu spät nicht.
 Nach der Grundregel beginnt die Zählung von vorn, sobald du den Nisab wieder überschreitest.
-Im Madhab von Abu Hanifa gibt es eine Sonderregel: Wer nur leicht um den Nisab schwankt, zahlt trotzdem.
+Nach hanafitischer Auffassung genügt es dagegen, wenn Anfang und Ende des Mondjahres über der Grenze liegen, dazwischen darf es schwanken.
 Es kommt darauf an, warum du darunter fällst. Fällst du wegen einer Ausgabe darunter, beginnt die Zählung neu.
 Fällst du nur deshalb darunter, weil der Nisab gestiegen ist, empfiehlt Sheikh Ibrahim Hourani dafür die Meinung von Abu Hanifa. Dann beginnt das Jahr nicht neu.
 Verglichen wird der Nisab mit deinem zakatpflichtigen Vermögen, nicht mit deinem Konto allein. Dazu gehören Bargeld und Guthaben, Gold und Silber, Handelsware sowie Aktien, ETFs und Sukuk.
 Dein Girokonto zählt mit, weil du jederzeit darüber verfügen kannst.
-Handelsware ist laut Sheikh Ibrahim Hourani jede Ware, die zum Verkauf angeboten wird, auch eine Immobilie. Für sie gilt derselbe Nisab wie für Geld.
 Nicht dazu zählt, was du selbst nutzt: die eigene Wohnung, das Auto, Möbel, Werkzeug. Kurzfristig fällige Schulden werden nach verbreiteter Auffassung vorher abgezogen.
 Bei langfristig gehaltenen Aktien und ETFs setzt unser Zakat Rechner nicht den vollen Wert an, sondern ein Viertel davon. Er nimmt dir diese Rechnung ab und zeigt dir gleich, ob du über der Grenze liegst.
 Wie Aktien, ETFs und Krypto genau zählen und welche Schulden du abziehst, steht unter Zakat auf Aktien, ETFs und Krypto.
-Die Zakat geht an Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht gezahlt.
+Der sichere Weg sind Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht gezahlt, du müsstest sie dann noch einmal geben.
 Alles zu den Empfängern steht unter Zakat in 2026: was es ist, wer zahlt, wie viel und an wen.
 Wenn du Aktien oder ETFs hast, kommt neben der Zakat ein zweiter Betrag auf dich zu, der unerlaubte Ertragsanteil. Er zählt nicht als Zakat und wird getrennt gerechnet.
 Wie das geht, steht unter Dividenden reinigen: was du mit Zinsen und Erträgen machst.
@@ -96,19 +95,20 @@ Wie hoch ist der Nisab?
 Der Nisab entspricht 85 Gramm Gold oder 595 Gramm Silber. Am 05.12.2026 sind das 9.547 € nach Gold und 815 € nach Silber.
 In Euro ist er keine feste Größe, weil er am Tagespreis hängt.
 Silber oder Gold, welcher Nisab gilt?
+Beide werden vertreten. Drei der vier großen Rechtsschulen nehmen Gold, die Hanbaliten Silber.
 Die Silber-Seite führt an, dass die niedrigere Grenze besser für Arme und Bedürftige ist. Beides ist vertretbar, wichtig ist, den einmal gewählten Maßstab beizubehalten.
 Warum liegen die beiden Grenzen so weit auseinander?
 Zur Zeit der Festlegung waren 85 Gramm Gold und 595 Gramm Silber etwa gleich viel wert. Seitdem ist Silber im Verhältnis zu Gold stark gefallen.
 Die Gewichte sind gleich geblieben, das Wertverhältnis nicht.
 Was ist, wenn ich unterjährig unter den Nisab falle?
-Nach der Grundregel beginnt die Zählung von vorn, sobald du die Grenze wieder überschreitest. Im Madhab von Abu Hanifa gibt es eine Sonderregel für alle, die nur leicht um den Nisab schwanken.
-Fällst du nur deshalb darunter, weil der Nisab gestiegen ist und nicht wegen einer Ausgabe, empfiehlt Sheikh Ibrahim Hourani die Meinung von Abu Hanifa.
+Nach der Grundregel beginnt die Zählung von vorn, sobald du die Grenze wieder überschreitest. Nach hanafitischer Auffassung genügt es dagegen, wenn Anfang und Ende des Mondjahres über der Grenze liegen, dazwischen darf es schwanken.
+Fällst du nur deshalb darunter, weil der Nisab gestiegen ist und nicht wegen einer Ausgabe, empfiehlt Sheikh Ibrahim Hourani die Meinung von Abu Hanifa. Dann beginnt das Jahr nicht neu.
 Welches Datum nehme ich als Stichtag?
 Den Tag, an dem dein Vermögen den Nisab erreicht hat, notiert im islamischen Kalender.
 Ein deutsches Datum wandert jedes Jahr um elf Tage, weil das Mondjahr kürzer ist.
 Zählt mein Haus zum Nisab?
 Die selbst genutzte Wohnung zählt nicht, ebenso wenig das eigene Auto, Möbel oder Arbeitsgeräte.
-Eine Immobilie, die zum Verkauf steht, gilt dagegen als Handelsware. Das nennt auch Sheikh Ibrahim Hourani so.
+Eine Immobilie, die du gekauft hast, um sie weiterzuverkaufen, gilt dagegen als Handelsware und zählt mit ihrem Marktwert mit.
 Wie viel Zakat zahle ich, wenn ich über dem Nisab liege?
 2,5 Prozent, also ein Vierzigstel. Du zahlst auf dein Vermögen insgesamt, nicht nur auf den Betrag oberhalb der Grenze. Die ganze Rechnung steht unter Zakat in 2026: was es ist, wer zahlt, wie viel und an wen.
 An wen darf ich die Zakat geben?

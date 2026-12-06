@@ -37,7 +37,7 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt Positionen von Sheikh Ibrahim Hourani wieder und dient ausschließlich zu Bildungszwecken. Er ist weder Rechtsberatung noch Fatwa und ersetzt weder einen Fachanwalt für Erbrecht oder einen Notar noch einen Gelehrten. Wer welchen Anteil bekommt, hängt davon ab, wer von der Verwandtschaft da ist; Sonderfälle gehören zu einem Gelehrten. Angaben zum deutschen Recht beruhen auf dem Stand Dezember 2026 und können sich ändern.";
+  "Dieser Beitrag ist eine stark vereinfachte Übersicht zu Bildungszwecken. Er ist weder Rechtsberatung noch Fatwa und ersetzt weder einen Fachanwalt für Erbrecht oder einen Notar noch einen Gelehrten. Die genannten Anteile gelten für einfache Standardfälle; bei Enkeln, Halbgeschwistern, vorverstorbenen Kindern, mehreren Ehen oder Auslandsvermögen gelten abweichende Regeln. Zwischen den Rechtsschulen bestehen Unterschiede. Angaben zum deutschen Recht und zur Rechtswahl beruhen auf dem Stand Dezember 2026 und können sich ändern.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -138,6 +138,13 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Nein. Die 2:1-Regel gilt nur, wenn Brüder und Schwestern auf gleicher Ebene stehen. Dann bekommt der Sohn das Doppelte der Tochter.",
       "Ein Mufti in Ägypten hat nach Houranis Bericht neun Fälle aufgelistet, in denen die Frau mehr bekommt als der Mann.",
+    ],
+  },
+  {
+    frage: "Warum erbt der Sohn dort, wo die Regel gilt, doppelt so viel?",
+    antwort: [
+      "Nach klassischer Lehre ist der Mann unterhaltspflichtig für Frau und Familie, die Frau nicht. Was sie erbt, gehört ihr allein und muss für niemanden ausgegeben werden.",
+      "Der Anteil hängt also an einer Pflicht.",
     ],
   },
   {
@@ -279,7 +286,8 @@ const Erbe = () => (
         <Fliesstext>
           <p>Islamisches Erbrecht regelt, wer nach einem Todesfall wie viel bekommt. Sheikh Ibrahim Hourani sagt: Allah hat jeder Person ihren Anteil fest zugeschrieben.</p>
           <p>Die Quelle sind drei Verse in der Sure an-Nisa: Vers 11 und 12 und der letzte Vers der Sure.</p>
-          <p>Allah ist darin so genau, dass es keinen Freiraum für Interpretationen gibt. Hourani sieht darin ein Zeichen, wie hoch beim Erbe das Streitpotenzial unter den Menschen ist.</p>
+          <p>Die Anteile stehen weitgehend fest und sind nicht Verhandlungssache. Allah gibt nach Houranis Worten keinen großen Freiraum für Interpretationen.</p>
+          <p>Hourani sieht darin ein Zeichen, wie hoch beim Erbe das Streitpotenzial unter den Menschen ist.</p>
           <p>Er nennt das Erbe den Punkt, der den Zusammenhalt einer Familie nachhaltig gefährdet.</p>
         </Fliesstext>
       </section>
@@ -287,7 +295,7 @@ const Erbe = () => (
       <section>
         <H2 id={H.funktioniert.id}>{H.funktioniert.text}</H2>
         <Fliesstext>
-          <p>In vier Stufen: Bestattung, Schulden, Testament bis 1/3, dann die Haupterben. Verteilt wird nicht sofort. Aus der Erbmasse werden zuerst die Bestattungskosten bezahlt, danach die Schulden.</p>
+          <p>In vier Stufen: Bestattung, Schulden, Testament bis 1/3, dann die Haupterben. Verteilt wird nicht sofort. Aus der Erbmasse werden zuerst die Bestattungskosten bezahlt, angemessen und ohne Aufwand, danach die Schulden.</p>
           <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
             <IlluErbeStufen />
             <figcaption className="mt-3 text-[16px] leading-6">Erst die Bestattung, dann die Schulden, dann das Testament bis 1/3. Den Rest bekommen die Haupterben.</figcaption>
@@ -304,7 +312,7 @@ const Erbe = () => (
       <section>
         <H2 id={H.wer.id}>{H.wer.text}</H2>
         <Fliesstext>
-          <p>Wer erbt, hängt davon ab, wer da ist: Nähere Verwandte blockieren entferntere. Jede verwandte Person gehört zu den Haupterben, sagt Hourani. Das Erbrecht unterscheidet die Verwandtschaftsgrade sehr genau.</p>
+          <p>Wer erbt, hängt davon ab, wer da ist: Nähere Verwandte blockieren entferntere. Das Erbrecht unterscheidet die Verwandtschaftsgrade sehr genau.</p>
           <p>Es kommt darauf an, über wen die Verwandtschaft geht. Auf Arabisch heißen die Großeltern je nach Seite anders: Vater vom Vater, Mutter vom Vater, Vater von der Mutter, Mutter von der Mutter.</p>
           <p>Wer tatsächlich etwas bekommt, hängt davon ab, wer von der Verwandtschaft da ist. Näher verwandte Erben blockieren entferntere.</p>
           <p>Dieses Prinzip heißt Al-Hajb. Existiert ein Sohn, bekommt er das Erbe und blockiert alle, die unter ihm stehen, auch die Enkel.</p>
@@ -320,7 +328,7 @@ const Erbe = () => (
         </div>
         <Fliesstext>
           <p>In diesem Fall hat die Tochter am meisten bekommen. Welcher Anteil in welcher Lage gilt, steht laut Hourani in der Weisheit von Allah.</p>
-          <p>Gelehrte haben solche Fälle gesammelt, wann wer wie viel bekommt. Die häufigsten Anteile stehen in der Übersicht darunter.</p>
+          <p>Die häufigsten Anteile stehen in der Übersicht darunter.</p>
           <p>Sie deckt den Normalfall ab: eine Familie mit Ehepartner, Kindern und gegebenenfalls lebenden Eltern. Sie ist bewusst vereinfacht und ersetzt keine Einzelfallprüfung.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
@@ -345,8 +353,7 @@ const Erbe = () => (
         <Fliesstext>
           <p>Nein. Die Regel gilt nur, wenn Brüder und Schwestern auf gleicher Ebene stehen. Dann bekommt der Sohn das Doppelte der Tochter.</p>
           <p>Die Grundlage ist Sure an-Nisa, Vers 11. Hourani sagt: Das ist oft das Einzige, was die Leute kennen.</p>
-          <p>Ein Mufti in Ägypten hat Fälle gegenübergestellt. Die Erbfälle, in denen eine Frau mehr bekommt als ein Mann, sind nach seiner Zählung mehr als die, in denen der Mann mehr bekommt.</p>
-          <p>Er hat neun Konstellationen aufgelistet, in denen die Frau mehr bekommt. Das Beispiel mit Tochter und Eltern oben ist eine davon.</p>
+          <p>Ein Mufti in Ägypten hat neun Konstellationen aufgelistet, in denen die Frau mehr bekommt. Das Beispiel mit Tochter und Eltern oben ist eine davon.</p>
           <p>Houranis Begründung für die 2:1-Regel: Im klassischen islamischen Familiensystem ist die Frau immer in einem finanziell geschützten Rahmen.</p>
           <p>Als Tochter hat sie den Vater als Unterhaltspflichtigen. Heiratet sie, ist es der Mann. Stirbt der Mann und sie hat Kinder, sind es die Kinder.</p>
           <p>Sie ist nach seinen Worten nicht verpflichtet, für sich zu sorgen oder für jemand anderen Unterhalt zu zahlen. Der Mann ist unterhaltspflichtig.</p>
@@ -369,7 +376,7 @@ const Erbe = () => (
         <H2 id={H.testament.id}>{H.testament.text}</H2>
         <Fliesstext>
           <p>Hourani nennt einen wichtigen Hadith: Der Prophet sagte, kein Testament an Haupterben. Haupterben sind vom Testament ausgeschlossen.</p>
-          <p>Das Testament betrifft also andere Menschen oder Einrichtungen und umfasst bis zu einem Drittel der Erbmasse.</p>
+          <p>Das Testament betrifft also Menschen oder Einrichtungen, die ohnehin nichts erben würden, und umfasst bis zu einem Drittel der Erbmasse.</p>
           <p>Im Testament sollte man laut Hourani auflisten, ob man Schulden und Forderungen hat und ob noch Zakat offen ist.</p>
           <p>Er schlägt vor, den Stichtag der Zakat zu nennen, damit die Hinterbliebenen nachsehen können, ob sie bezahlt wurde.</p>
           <p>Stirbt jemand krank über den Stichtag hinweg und konnte die Zakat nicht zahlen, sollen die Hinterbliebenen sie zahlen.</p>

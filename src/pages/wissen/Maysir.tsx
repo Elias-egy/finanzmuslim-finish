@@ -94,7 +94,7 @@ const FAELLE: { schluessel: string; fall: string; einordnung: string; warum: str
     schluessel: "lotto",
     fall: "Lotto, Sportwetten, Casino",
     einordnung: "Glücksspiel",
-    warum: "Einsatz, Zufall und der Gewinn des einen ist der Verlust des anderen. Das ist der klare Fall.",
+    warum: "Einsatz, Zufall und der Gewinn des einen ist der Verlust des anderen. Das ist der klare Fall. Darüber besteht Einigkeit.",
   },
   {
     schluessel: "lootbox",
@@ -111,7 +111,7 @@ const FAELLE: { schluessel: string; fall: string; einordnung: string; warum: str
   {
     schluessel: "cfd",
     fall: "Optionen, Futures und CFDs",
-    einordnung: "Haram",
+    einordnung: "Maysir",
     warum: "Hourani nennt Optionen, Futures und CFDs haram, CFDs dazu eine Spekulation in einer Wette. Gewettet wird auf eine Kursbewegung, ohne dass jemand die Sache besitzt.",
   },
   {
@@ -123,8 +123,8 @@ const FAELLE: { schluessel: string; fall: string; einordnung: string; warum: str
   {
     schluessel: "meme",
     fall: "Meme-Coins",
-    einordnung: "Wette",
-    warum: "Hourani nennt die restlichen Meme-Coins Spielspaß, auf den man setzt und wettet. Die einen gewinnen durch den Verlust der anderen.",
+    einordnung: "Maysir",
+    warum: "Hourani nennt Meme-Coins Spielspaß, auf den man setzt und wettet. Die einen gewinnen durch den Verlust der anderen.",
   },
   {
     schluessel: "aktien",
@@ -155,7 +155,7 @@ export const FRAGEN: Frage[] = [
     frage: "Was bedeutet Maysir?",
     antwort: [
       "Glücksspiel. Gemeint ist eine Transaktion, bei der eine Person auf Kosten der anderen einen Gewinn erzielt.",
-      "Es wird ein Einsatz gegeben, der Zufall entscheidet, und eine Person geht komplett leer aus.",
+      "Es wird ein Einsatz gegeben, der Zufall entscheidet, und eine Person geht komplett leer aus. Es entsteht dabei nichts, Geld wechselt nur die Seite.",
     ],
   },
   {
@@ -169,7 +169,8 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ist Aktienhandel Glücksspiel?",
     antwort: [
-      "Hourani sagt ausdrücklich, dass der Aktienkauf nicht das Urteil von Glücksspiel hat. Er nennt es aber sehr fragwürdig, wie manche Anleger sich dabei verhalten.",
+      "Der Kauf von Anteilen an einer geprüften Firma ist kein Glücksspiel, weil du Miteigentümer wirst.",
+      "Hourani sagt ausdrücklich, dass der Aktienkauf nicht das Urteil von Glücksspiel hat; sehr fragwürdig nennt er, wie manche Anleger sich dabei verhalten.",
     ],
   },
   {
@@ -311,9 +312,7 @@ const Maysir = () => (
         <H2 id={H.sportwetten.id}>{H.sportwetten.text}</H2>
         <Fliesstext>
           <p>Wetten zählen zum Glücksspiel, und das lehnt der Islam laut Sheikh Ibrahim Hourani kategorisch ab. Er macht es zu einer der großen Sünden.</p>
-          <p>
-            Manche Gelehrte zählen auch Wettkämpfe dazu, wenn darum mit Einsatz gespielt wird, etwa Pferderennen, Würfel-, Karten- oder Schachspiele und Sport.
-          </p>
+          <p>Zwei Dinge müssen zusammenkommen: ein Einsatz und ein Zufall, der über den Ausgang entscheidet. Manche Rechtsschulen verlangen zusätzlich eine Wettkampfform.</p>
         </Fliesstext>
       </section>
 
@@ -345,7 +344,8 @@ const Maysir = () => (
         <H2 id={H.gluecksspiel.id}>{H.gluecksspiel.text}</H2>
         <Fliesstext>
           <p>Der Islam lehnt Glücksspiel kategorisch ab und macht es zu einer der großen Sünden, sagt Sheikh Ibrahim Hourani.</p>
-          <p>Er nennt als Grund, dass es Feindschaft unter die Leute bringt und dass man Geld ohne Recht nimmt.</p>
+          <p>Beim Glücksspiel entsteht nichts. Geld wechselt nur die Seite, und der Zufall entscheidet, welche.</p>
+          <p>Bei jedem erlaubten Geschäft können beide Seiten gewinnen, beim Glücksspiel nur eine.</p>
           <p>Dazu kommt der Suchtfaktor, den der Islam zusätzlich kritisiert.</p>
         </Fliesstext>
       </section>
@@ -353,7 +353,7 @@ const Maysir = () => (
       <section>
         <H2 id={H.faelle.id}>{H.faelle.text}</H2>
         <Fliesstext>
-          <p>Die Frage kommt selten bei Lotto. Sie kommt bei Dingen, die harmlos aussehen. Hier stehen neun Fälle mit der Einordnung nach den Aussagen von Sheikh Ibrahim Hourani.</p>
+          <p>Die Frage kommt selten bei Lotto. Sie kommt bei Dingen, die harmlos aussehen. Hier stehen neun Fälle mit ihrer Einordnung.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -385,7 +385,7 @@ const Maysir = () => (
       <section>
         <H2 id={H.wette.id}>{H.wette.text}</H2>
         <Fliesstext>
-          <p>Der Aktienkauf bekommt nicht das Urteil des Glücksspiels. Die Art und Weise, wie Menschen sich dabei verhalten, nennt Hourani sehr fragwürdig.</p>
+          <p>Der Aktienkauf bekommt nicht das Urteil des Glücksspiels. Es bleibt ein zulässiger Vertrag. Die Art und Weise, wie Menschen sich dabei verhalten, nennt Hourani sehr fragwürdig.</p>
           <p>Er beschreibt es so: Wer neu in Aktien geht, ist ständig am Handy, schaut auf Charts und versucht Analysen. Das ist wie so eine Art Glücksspiel.</p>
           <p>
             Bei Wetten auf fallende Kurse ist es anders. Hourani nennt sie einfach nur Glücksspiel. Mehr zu Anteilen an Firmen steht unter <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL>

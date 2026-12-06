@@ -107,7 +107,7 @@ describe("/blog/ertraege-reinigen", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/ertraege-reinigen", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(10);
+    expect(FRAGEN.length).toBe(11);
   });
 
   it("Zahlen: Euro nur im erfundenen Beispiel (2.000.000 €, 0,04 €, 8 €) und im Bild, keine Preise der Apps", () => {
@@ -130,6 +130,18 @@ describe("/blog/ertraege-reinigen", () => {
     expect(t).toContain("Keine Spendenquittung nutzen, wenn du dadurch Steuern sparst");
     expect(t).toContain("Nachtrag zum Verkaufsprospekt vom 22. Dezember 2025");
     expect(t).toContain("weder als Zakat noch als Sadaqa");
+    expect(t).not.toMatch(/Zinskonto behalten, wenn|erlaubt dir nicht, ein Zinskonto|erlaubt dir nicht, das Konto/);
+    expect(t).toContain("Ob du ein Zinskonto behalten darfst, steht unter Zinsen im Islam.");
+    expect(t).toContain("Bei diesen ETFs gibt der Fonds den unreinen Anteil selbst weiter, für ihre Ausschüttungen musst du nichts mehr tun. Bei allen anderen bleibt die Bereinigung bei dir.");
+    expect(t).not.toContain("entscheidet diese Seite nicht");
+    expect(t).toContain("Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken.");
+    expect(t).not.toContain("gibt Positionen von Sheikh Ibrahim Hourani wieder");
+    expect(t).toContain("zwischen Gelehrten unterschiedliche Auffassungen");
+    expect(t).toContain("Warum überhaupt eine Toleranz? Weil sonst fast keine Aktie übrig bliebe.");
+    expect(t).toContain("Was bedeutet Aktienbereinigung?");
+    expect(t).toContain("Wie viel Prozent muss ich bereinigen?");
+    expect(t).toContain("Bei Gold, Silber und Sukuk stellt sich die Frage in der Regel gar nicht");
+    expect(t).toContain("Viele Gelehrte schließen ehrenhafte Zwecke aus, Hourani nennt den Bau einer Moschee und Korankopien.");
     const h = [...c.querySelectorAll("h2")].find((x) => x.textContent === "Wohin geht das unreine Geld?")!;
     expect(nb(h.parentElement!.querySelector("p")!.textContent)).toMatch(/^An Arme, etwa als Essen und Trinken/);
   });

@@ -36,7 +36,7 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt Positionen von Sheikh Ibrahim Hourani wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechtsberatung. Ob in deinem Vertrag eine Dringlichkeit vorliegt, beurteilt ein Gelehrter, der deine Lage kennt. Zur Reichweite von Gharar, zur Beurteilung einzelner Vertragsarten und dazu, wann eine Dringlichkeit vorliegt, bestehen zwischen den Rechtsschulen unterschiedliche Auffassungen.";
+  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechtsberatung. Ob in deinem Vertrag eine Dringlichkeit vorliegt, beurteilt ein Gelehrter, der deine Lage kennt. Zur Reichweite von Gharar, zur Beurteilung einzelner Vertragsarten und dazu, wann eine Dringlichkeit vorliegt, bestehen zwischen den Rechtsschulen unterschiedliche Auffassungen.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -159,6 +159,13 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
+    frage: "Warum wird die Versicherung milder beurteilt als der Kredit?",
+    antwort: [
+      "Weil die Hürde für eine Ausnahme unterschiedlich hoch ist. Ein Vertrag, der wegen Unklarheit beanstandet wird, kann bei einer Dringlichkeit zulässig werden.",
+      "Ein Zinsvertrag erst bei einer echten Notwendigkeit, also wenn es wirklich nicht anders geht.",
+    ],
+  },
+  {
     frage: "Wer entscheidet, ob eine Dringlichkeit vorliegt?",
     antwort: [
       "Ein Gelehrter. Hourani sagt: Nur ein Gelehrter kann einschätzen, ob man in einer Notwendigkeit oder in einer Dringlichkeit ist.",
@@ -167,7 +174,8 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Sind Optionen und CFDs wegen Gharar verboten?",
     antwort: [
-      "Hourani nennt Derivate wie Futures, Options und Swaps haram, in Einstimmigkeit. Ob er den Grund in Gharar sieht, sagt er an dieser Stelle nicht.",
+      "Nach verbreiteter Auffassung ja, häufig kommt der Glücksspielcharakter hinzu.",
+      "Hourani nennt Derivate wie Futures, Options und Swaps haram, in Einstimmigkeit; den Grund Gharar nennt er an dieser Stelle nicht.",
       "Mehr dazu steht unter Ist Trading haram?",
     ],
   },
@@ -327,6 +335,7 @@ const Gharar = () => (
       <section>
         <H2 id={H.maysir.id}>{H.maysir.text}</H2>
         <Fliesstext>
+          <p>Gharar ist Unklarheit im Vertrag. Maysir ist Glücksspiel, also ein Geschäft, bei dem der Gewinn der einen Seite der Verlust der anderen ist und beides vom Zufall abhängt.</p>
           <p>Glücksspiel ist die extremste Form von Gharar, die existieren kann, sagt Hourani. Deshalb erwähnen viele Gelehrte beides zusammen.</p>
           <p>Es kann irreführend sein, wenn man das Thema nicht von Grund auf studiert hat. Manche Gelehrte zählen bestimmte Gharar-Transaktionen zum Glücksspiel.</p>
           <p>Andere bezeichnen das Glücksspiel selten auch als Gharar. Es kommt darauf an, wie sie es vorher definiert haben.</p>
@@ -384,6 +393,8 @@ const Gharar = () => (
         <Fliesstext>
           <p>Hourani sagt es am Versicherungsvertrag. Ist er ein Gharar-Vertrag, ist er verboten, könnte aber erlaubt werden, wenn eine Dringlichkeit besteht.</p>
           <p>Ist er ein Riba-Vertrag, ist er nur erlaubt, wenn eine Notwendigkeit besteht.</p>
+          <p>Dringlichkeit heißt: Ohne wäre es eine erhebliche Härte, du kämst nur mit großer Mühe zurecht.</p>
+          <p>Notwendigkeit heißt: Es geht wirklich nicht anders, Leben, Gesundheit oder Obdach stehen auf dem Spiel. Deshalb ist beim Zinskredit fast nie Raum für eine Ausnahme.</p>
           <p>Ob du in einer Dringlichkeit oder Notwendigkeit bist, kann nur ein Gelehrter einschätzen. Hourani rät, das mit einem Gelehrten zu besprechen.</p>
           <p>
             Zu Riba lies <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>.

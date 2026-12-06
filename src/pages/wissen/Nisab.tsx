@@ -115,7 +115,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Silber oder Gold, welcher Nisab gilt?",
     antwort: [
-      "Beide Maßstäbe werden vertreten. Laut Sheikh Ibrahim Hourani nehmen drei der vier großen Rechtsschulen Gold, die Hanbaliten nehmen Silber.",
+      "Beide werden vertreten. Drei der vier großen Rechtsschulen nehmen Gold, die Hanbaliten Silber.",
       "Die Silber-Seite führt an, dass die niedrigere Grenze besser für Arme und Bedürftige ist. Beides ist vertretbar, wichtig ist, den einmal gewählten Maßstab beizubehalten.",
     ],
   },
@@ -129,8 +129,8 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Was ist, wenn ich unterjährig unter den Nisab falle?",
     antwort: [
-      "Nach der Grundregel beginnt die Zählung von vorn, sobald du die Grenze wieder überschreitest. Im Madhab von Abu Hanifa gibt es eine Sonderregel für alle, die nur leicht um den Nisab schwanken.",
-      "Fällst du nur deshalb darunter, weil der Nisab gestiegen ist und nicht wegen einer Ausgabe, empfiehlt Sheikh Ibrahim Hourani die Meinung von Abu Hanifa.",
+      "Nach der Grundregel beginnt die Zählung von vorn, sobald du die Grenze wieder überschreitest. Nach hanafitischer Auffassung genügt es dagegen, wenn Anfang und Ende des Mondjahres über der Grenze liegen, dazwischen darf es schwanken.",
+      "Fällst du nur deshalb darunter, weil der Nisab gestiegen ist und nicht wegen einer Ausgabe, empfiehlt Sheikh Ibrahim Hourani die Meinung von Abu Hanifa. Dann beginnt das Jahr nicht neu.",
     ],
   },
   {
@@ -144,7 +144,7 @@ export const FRAGEN: Frage[] = [
     frage: "Zählt mein Haus zum Nisab?",
     antwort: [
       "Die selbst genutzte Wohnung zählt nicht, ebenso wenig das eigene Auto, Möbel oder Arbeitsgeräte.",
-      "Eine Immobilie, die zum Verkauf steht, gilt dagegen als Handelsware. Das nennt auch Sheikh Ibrahim Hourani so.",
+      "Eine Immobilie, die du gekauft hast, um sie weiterzuverkaufen, gilt dagegen als Handelsware und zählt mit ihrem Marktwert mit.",
     ],
   },
   {
@@ -298,7 +298,7 @@ const Nisab = () => (
           </figure>
           <p>Der Nisab ist kein fester Eurobetrag. Er hängt am Gold- oder Silberpreis und ändert sich jeden Tag.</p>
           <p>
-            Als Bezug gilt reines Gold, also 24 Karat. Ob 22 oder 24 Karat zählen, ist unter Gelehrten umstritten.
+            Als Bezug gilt reines Gold, also 24 Karat. Ob 22 oder 24 Karat zählen, ist unter Gelehrten umstritten. Wer mit 22 Karat rechnet, liegt vertretbar.
           </p>
           <p>
             Die Preise stammen aus Terminkursen von {nisabDaten.quelle.split(",")[0]} und weichen meist ein bis zwei Prozent vom Spotpreis ab. Für eine taggenaue Berechnung nimm den Preis deines eigenen Stichtags.
@@ -312,7 +312,7 @@ const Nisab = () => (
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
-          <p>Der Nisab ist die Vermögensgrenze, ab der Zakat überhaupt fällig wird. Wer darunter liegt, zahlt keine Zakat.</p>
+          <p>Der Nisab ist die Vermögensgrenze, ab der Zakat überhaupt fällig wird. Wer darunter liegt, zahlt keine Zakat. Wer selbst wenig hat, soll nicht abgeben müssen.</p>
           <p>
             Festgelegt ist er in Gewicht, nicht in Geld: 20 Dinar Gold oder 200 Dirham Silber. Das sind 85 Gramm Gold oder 595 Gramm Silber.
           </p>
@@ -375,7 +375,7 @@ const Nisab = () => (
         <H3 id={H.unter.id}>{H.unter.text}</H3>
         <Fliesstext>
           <p>Nach der Grundregel beginnt die Zählung von vorn, sobald du den Nisab wieder überschreitest.</p>
-          <p>Im Madhab von Abu Hanifa gibt es eine Sonderregel: Wer nur leicht um den Nisab schwankt, zahlt trotzdem.</p>
+          <p>Nach hanafitischer Auffassung genügt es dagegen, wenn Anfang und Ende des Mondjahres über der Grenze liegen, dazwischen darf es schwanken.</p>
           <p>Es kommt darauf an, warum du darunter fällst. Fällst du wegen einer Ausgabe darunter, beginnt die Zählung neu.</p>
           <p>Fällst du nur deshalb darunter, weil der Nisab gestiegen ist, empfiehlt Sheikh Ibrahim Hourani dafür die Meinung von Abu Hanifa. Dann beginnt das Jahr nicht neu.</p>
         </Fliesstext>
@@ -386,7 +386,6 @@ const Nisab = () => (
         <Fliesstext>
           <p>Verglichen wird der Nisab mit deinem zakatpflichtigen Vermögen, nicht mit deinem Konto allein. Dazu gehören Bargeld und Guthaben, Gold und Silber, Handelsware sowie Aktien, ETFs und Sukuk.</p>
           <p>Dein Girokonto zählt mit, weil du jederzeit darüber verfügen kannst.</p>
-          <p>Handelsware ist laut Sheikh Ibrahim Hourani jede Ware, die zum Verkauf angeboten wird, auch eine Immobilie. Für sie gilt derselbe Nisab wie für Geld.</p>
           <p>Nicht dazu zählt, was du selbst nutzt: die eigene Wohnung, das Auto, Möbel, Werkzeug. Kurzfristig fällige Schulden werden nach verbreiteter Auffassung vorher abgezogen.</p>
           <p>
             Bei langfristig gehaltenen Aktien und ETFs setzt unser <TL to="/zakat-rechner">Zakat Rechner</TL> nicht den vollen Wert an, sondern ein Viertel davon. Er nimmt dir diese Rechnung ab und zeigt dir gleich, ob du über der Grenze
@@ -402,7 +401,7 @@ const Nisab = () => (
       <section>
         <H2 id={H.wohin.id}>{H.wohin.text}</H2>
         <Fliesstext>
-          <p>Die Zakat geht an Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht gezahlt.</p>
+          <p>Der sichere Weg sind Arme und Bedürftige. Falsch verteilte Zakat gilt als nicht gezahlt, du müsstest sie dann noch einmal geben.</p>
           <p>
             Alles zu den Empfängern steht unter <TL to="/blog/zakat">{beitragName("/blog/zakat")}</TL>.
           </p>

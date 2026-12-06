@@ -34,7 +34,7 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt Positionen von Sheikh Ibrahim Hourani wieder und dient ausschließlich zu Bildungszwecken. Er ist weder Anlageberatung noch Fatwa und ersetzt keinen Gelehrten. Was für deine Lage gilt, klärt ein Gelehrter. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
+  "Dieser Beitrag dient ausschließlich zu Bildungszwecken und ist weder Anlageberatung noch Fatwa. Er beschreibt allgemeine Muster, keine auf deine Lage zugeschnittene Empfehlung. Was für deine Lage gilt, klärt ein Gelehrter. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -344,7 +344,7 @@ const HaeufigeFehler = () => (
           <p>Der Fehler: Wer anlegt, erhöht sein Vermögen, und damit steigt auch die Zakat. Viele merken das erst, wenn der Stichtag da ist und das Geld im Depot steckt.</p>
           <p>Besser: Einen festen Stichtag wählen, im islamischen Kalender notiert, und den Betrag vorher ausrechnen, damit er bereitliegt.</p>
           <p>Wie viel es wird, zeigt der <TL to="/zakat-rechner">Zakat Rechner</TL>, die Grenze erklärt <TL to="/blog/nisab">{beitragName("/blog/nisab")}</TL>.</p>
-          <p>Kein Gelehrter würde dich tadeln, wenn du die Zakat zu früh bezahlst, sagt Hourani. Alle Gelehrten tadeln dich, wenn du sie zu spät bezahlst.</p>
+          <p>Zu früh zu zahlen ist unproblematisch, zu spät nicht.</p>
         </Fliesstext>
         <Fliesstext>
           <p>Zwölf Fehler, und elf davon kosten nichts, wenn man sie vorher kennt. Der zwölfte kostet nur Aufmerksamkeit einmal im Jahr.</p>

@@ -37,7 +37,7 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt Positionen von Sheikh Ibrahim Hourani wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Steuer- oder Anlageberatung. Ob dir nach einer Spende des Fonds noch ein Betrag bleibt, und was für deinen Einzelfall gilt, klärt ein Gelehrter. Angaben zu Anbietern und Apps beruhen auf deren öffentlichen Seiten, Stand September 2026. Die Zahlen im Beispiel und im Bild sind erfunden.";
+  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Steuer- oder Anlageberatung. Zur Höhe des Reinigungssatzes, zur Behandlung thesaurierender Fonds und zur zulässigen Verwendung des Betrags bestehen zwischen Gelehrten unterschiedliche Auffassungen. Angaben zu Anbietern und Apps beruhen auf deren öffentlichen Seiten, Stand September 2026. Die Zahlen im Beispiel und im Bild sind erfunden.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -109,6 +109,20 @@ const BEISPIEL: { schluessel: string; schritt: string; rechnung: string; beispie
 
 export const FRAGEN: Frage[] = [
   {
+    frage: "Was bedeutet Aktienbereinigung?",
+    antwort: [
+      "Auch geprüfte Firmen haben kleine Erträge aus Zinsen oder aus Nebengeschäften, die nicht erlaubt sind.",
+      "Der darauf entfallende Anteil deiner Erträge wird ausgerechnet und weitergegeben, ohne dafür eine Belohnung zu erwarten. Auf Arabisch heißt das Tathir, auf Englisch Purification.",
+    ],
+  },
+  {
+    frage: "Wie viel Prozent muss ich bereinigen?",
+    antwort: [
+      "Das hängt vom Fonds oder von der Aktie ab. Viele Anbieter veröffentlichen einmal im Jahr einen Satz, oft im niedrigen einstelligen Prozentbereich der Ausschüttung.",
+      "Fehlt die Angabe, wird verbreitet der maximal zulässige Anteil aus dem Screening angesetzt, also fünf Prozent der Erträge.",
+    ],
+  },
+  {
     frage: "Zählt das weitergegebene Geld als Sadaqa?",
     antwort: [
       "Nein. Hourani sagt: Man sagt zwar, das ist eine Spende, aber es gilt nicht als Sadaqa für die Person, sondern sie gibt das einfach weg.",
@@ -120,12 +134,6 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Nein. Nach Houranis Worten darf das Geld nicht für ehrenhafte Zwecke gespendet werden, also nicht für den Bau einer Moschee und nicht für Korankopien.",
       "Möglich sind Essen und Trinken für Arme oder Verbrauchsgüter wie Seife und Toilettenpapier.",
-    ],
-  },
-  {
-    frage: "Darf ich das Zinskonto behalten, wenn ich die Zinsen weitergebe?",
-    antwort: [
-      "Nein. Hourani sagt: Dass du das Geld weggibst, erlaubt dir nicht, das Konto zu haben. Das Sparbuch, das Festgeld und das Tagesgeld sind das Problem.",
     ],
   },
   {
@@ -146,7 +154,8 @@ export const FRAGEN: Frage[] = [
     frage: "Welche ETFs spenden den unreinen Anteil selbst?",
     antwort: [
       "Bei den vier iShares-ETFs unserer Liste nennt der Verkaufsprospekt vom 21.09.2026 die Spende: Kleine Anteile aus nicht erlaubten Quellen werden an Organisationen gespendet, die das Gremium des Fonds genehmigt hat.",
-      "Die vier HSBC Islamic Screened ETFs spenden den unreinen Anteil einmal im Jahr aus dem Fonds. Für weitere ETFs nennt diese Seite keine Quelle.",
+      "Die vier HSBC Islamic Screened ETFs spenden den unreinen Anteil einmal im Jahr aus dem Fonds.",
+      "Bei diesen ETFs gibt der Fonds den unreinen Anteil selbst weiter, für ihre Ausschüttungen musst du nichts mehr tun. Bei allen anderen bleibt die Bereinigung bei dir.",
     ],
   },
   {
@@ -273,8 +282,8 @@ const ErtraegeReinigen = () => (
           <ul>
             <li>Zinsen sind Geld, das dir nicht zusteht. Du gibst es weiter.</li>
             <li>Es geht nicht in den Bau einer Moschee und nicht in Korankopien. Es zählt weder als Zakat noch als Sadaqa.</li>
-            <li>Das Weitergeben erlaubt dir nicht, ein Zinskonto zu behalten.</li>
             <li>Bei Aktien muss der Aktionär das Haram-Geld abführen, wenn die Firma es nicht tut.</li>
+            <li>Bei Fonds, die den unreinen Anteil selbst weitergeben, musst du nichts mehr tun. Bei allen anderen bleibt es bei dir.</li>
             <li>Den Betrag rechnest du je Aktie aus: unreine Einnahmen geteilt durch alle Aktien, mal deine Aktien.</li>
           </ul>
         </Fliesstext>
@@ -288,10 +297,8 @@ const ErtraegeReinigen = () => (
         <Fliesstext>
           <p>Du gibst sie weiter. Sheikh Ibrahim Hourani nennt Zinsen das sündhafte Geld, das einem islamisch gesehen nicht zusteht. Man nimmt das und man gibt das weiter.</p>
           <p>Gegeben wird es nicht als Sadaqa. Man sagt zwar, das ist eine Spende, aber sie gilt nicht als Sadaqa für die Person. Sie gibt das einfach weg.</p>
-          <p>Dass du das Geld weggibst, erlaubt dir nicht, das Konto zu haben, sagt Hourani. Das Sparbuch, das Festgeldkonto und das Tagesgeldkonto sind das Problem.</p>
-          <p>Die Zinsen kommen aus dem Vertrag, und der Vertrag ist das Problematische. Hourani fragt: Warum hast du das Konto überhaupt, wenn du die Zinsen sowieso weggeben willst?</p>
           <p>
-            Mehr dazu steht unter <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>. Wie du dein Konto umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">Girokonto ohne Zinsen</TL>.
+            Ob du ein Zinskonto behalten darfst, steht unter <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>. Wie du dein Konto umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">Girokonto ohne Zinsen</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -300,7 +307,7 @@ const ErtraegeReinigen = () => (
         <H2 id={H.wohin.id}>{H.wohin.text}</H2>
         <Fliesstext>
           <p>An Arme, etwa als Essen und Trinken, oder für Verbrauchsgüter wie Toilettenpapier und Seife für die Moschee, dann ist das Geld weg. Nicht für ehrenhafte Zwecke.</p>
-          <p>Das heißt nach Houranis Worten: nicht für den Bau einer Moschee und nicht für Korankopien.</p>
+          <p>Viele Gelehrte schließen ehrenhafte Zwecke aus, Hourani nennt den Bau einer Moschee und Korankopien.</p>
           <p>Nicht auf die Zakat anrechnen. Beides sind verschiedene Dinge.</p>
           <p>Keine Spendenquittung nutzen, wenn du dadurch Steuern sparst. Dann hättest du wieder einen Vorteil davon.</p>
           <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
@@ -318,6 +325,7 @@ const ErtraegeReinigen = () => (
           <p>Darum gilt der AAOIFI-Standard von 2006. Haram-Einkünfte dürfen höchstens 5 % aller Einkünfte sein, Zinskredite und zinsbringende Anlagen je höchstens 30 % des Marktkapitalisierungswerts.</p>
           <p>Die Grenze ändert nichts am unreinen Geld. Hourani sagt: Haram-Geld dürfen sie nicht behalten, es muss weggegeben werden.</p>
           <p>Die fünf Prozent sind eine Toleranz beim Kauf, kein Freibrief beim Behalten.</p>
+          <p>Warum überhaupt eine Toleranz? Weil sonst fast keine Aktie übrig bliebe. Ein Grundsatz der Gelehrten ist, dass Kleinigkeiten übersehen werden, die man nicht vermeiden kann.</p>
           <p>Manche Gelehrte sind strenger und lassen bei Zinsen gar keine Toleranz zu. Wer ihnen folgt, kauft solche Aktien nicht.</p>
           <p>Dieser Beitrag folgt dem AAOIFI-Standard, weil die geprüften Fonds in unserer Datenbank darauf aufbauen.</p>
           <p>
@@ -337,7 +345,8 @@ const ErtraegeReinigen = () => (
           <p>
             Bei den vier iShares-ETFs unserer Liste nennt der Verkaufsprospekt vom 21.09.2026 eine Spende. Kleine Anteile aus nicht erlaubten Quellen werden durch eine Spende an Organisationen „purified“, die das Gremium des Fonds genehmigt hat.
           </p>
-          <p>Der Fonds kann nicht garantieren, wofür eine Organisation das Geld verwendet. Ob dir darüber hinaus etwas bleibt, entscheidet diese Seite nicht. Für weitere ETFs nennt sie keine Quelle.</p>
+          <p>Der Fonds kann nicht garantieren, wofür eine Organisation das Geld verwendet.</p>
+          <p>Bei diesen ETFs gibt der Fonds den unreinen Anteil selbst weiter, für ihre Ausschüttungen musst du nichts mehr tun. Bei allen anderen bleibt die Bereinigung bei dir.</p>
           <p>Bei den vier HSBC-ETFs steht die Regel im Nachtrag zum Verkaufsprospekt vom 22. Dezember 2025.</p>
         </Fliesstext>
       </section>
@@ -361,6 +370,7 @@ const ErtraegeReinigen = () => (
           <p>Ein thesaurierender ETF zahlt nichts aus, der Ertrag steckt im Kurs. Weist der Anbieter einen Betrag je Anteil aus, rechnest du 0,04 € mal 150 Anteile, das sind 6,00 €.</p>
           <p>Fehlt die Angabe, nimm die Ausschüttung eines vergleichbaren ausschüttenden Fonds als Näherung oder die Fünf-Prozent-Schätzung auf die jährliche Rendite.</p>
           <p>Kursgewinne musst du nicht bereinigen. Bereinigt wird nur der Ertragsanteil aus Zinsen oder Nebengeschäften, nicht der Gewinn aus dem Verkauf deiner Anteile.</p>
+          <p>Bei Gold, Silber und Sukuk stellt sich die Frage in der Regel gar nicht, dort gibt es keine Firmengewinne.</p>
           <p>
             Wer nicht selbst rechnen will, nimmt den <TL to="/bereinigungsrechner">Bereinigungsrechner</TL>. Du trägst Ausschüttung und Satz ein.
           </p>

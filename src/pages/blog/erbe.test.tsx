@@ -100,6 +100,17 @@ describe("/blog/erbe", () => {
     expect(t).toContain("gegenüber Menschen wie gegenüber Gott, etwa noch offene Zakat");
     expect(t).toContain("Beides wird aus dem Nachlass beglichen, bevor irgendetwas verteilt wird");
     expect(t).not.toContain("Fast jede verwandte Person");
+    expect(t).not.toContain("Jede verwandte Person gehört zu den Haupterben");
+    expect(t).toContain("Das Testament betrifft also Menschen oder Einrichtungen, die ohnehin nichts erben würden, und umfasst bis zu einem Drittel der Erbmasse.");
+    expect(t).toContain("Die Anteile stehen weitgehend fest und sind nicht Verhandlungssache.");
+    expect(t).toContain("keinen großen Freiraum für Interpretationen");
+    expect(t).not.toContain("Gelehrte haben solche Fälle gesammelt");
+    expect(t).toContain("angemessen und ohne Aufwand");
+    expect(t).toContain("Warum erbt der Sohn dort, wo die Regel gilt, doppelt so viel?");
+    expect(t).toContain("Der Anteil hängt also an einer Pflicht.");
+    expect(t).toContain("Dieser Beitrag ist eine stark vereinfachte Übersicht zu Bildungszwecken.");
+    expect(t).toContain("bei Enkeln, Halbgeschwistern, vorverstorbenen Kindern, mehreren Ehen oder Auslandsvermögen gelten abweichende Regeln. Zwischen den Rechtsschulen bestehen Unterschiede.");
+    expect(t).not.toContain("gibt Positionen von Sheikh Ibrahim Hourani wieder");
     expect(t).not.toContain("diese Seite nennt keine weiteren Anteile");
     expect(t).not.toContain("ob man irgendwo Schulden hat");
     const h2 = (txt: string) => [...c.querySelectorAll("h2")].find((h) => nb(h.textContent) === txt)!;
@@ -133,7 +144,7 @@ describe("/blog/erbe", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/erbe", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(7);
+    expect(FRAGEN.length).toBe(8);
   });
 
   it("Zahlen: kein Eurobetrag im Text, das Erklärbild nennt nur Stufen", () => {

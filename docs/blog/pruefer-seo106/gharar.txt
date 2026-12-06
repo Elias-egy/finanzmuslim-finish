@@ -45,6 +45,7 @@ Das Muster: Eine Seite zahlt sicher, die andere liefert unsicher. Der Gewinn hä
 Genau das steckt auch in modernen Verträgen, nur besser formuliert.
 Kleines Gharar stört nicht. Wer eine Wassermelone kauft, weiß auch nicht, wie sie innen aussieht. Wer eine Wohnung mietet, weiß nicht, wie viel Wasser er verbrauchen wird.
 Solche Reste sind unvermeidbar und werden hingenommen. Zum Problem wird Gharar erst, wenn er wesentlich ist, also wenn er den Kern des Geschäfts betrifft.
+Gharar ist Unklarheit im Vertrag. Maysir ist Glücksspiel, also ein Geschäft, bei dem der Gewinn der einen Seite der Verlust der anderen ist und beides vom Zufall abhängt.
 Glücksspiel ist die extremste Form von Gharar, die existieren kann, sagt Hourani. Deshalb erwähnen viele Gelehrte beides zusammen.
 Es kann irreführend sein, wenn man das Thema nicht von Grund auf studiert hat. Manche Gelehrte zählen bestimmte Gharar-Transaktionen zum Glücksspiel.
 Andere bezeichnen das Glücksspiel selten auch als Gharar. Es kommt darauf an, wie sie es vorher definiert haben.
@@ -88,6 +89,8 @@ Hourani sagt zum Glücksspiel: Wüssten beide Personen, wie es ausgeht, würde e
 Bleibt eine der vier Antworten offen, heißt das nicht sofort verboten. Es heißt: nachlesen, nachfragen, und im Zweifel jemanden fragen, der sich auskennt.
 Hourani sagt es am Versicherungsvertrag. Ist er ein Gharar-Vertrag, ist er verboten, könnte aber erlaubt werden, wenn eine Dringlichkeit besteht.
 Ist er ein Riba-Vertrag, ist er nur erlaubt, wenn eine Notwendigkeit besteht.
+Dringlichkeit heißt: Ohne wäre es eine erhebliche Härte, du kämst nur mit großer Mühe zurecht.
+Notwendigkeit heißt: Es geht wirklich nicht anders, Leben, Gesundheit oder Obdach stehen auf dem Spiel. Deshalb ist beim Zinskredit fast nie Raum für eine Ausnahme.
 Ob du in einer Dringlichkeit oder Notwendigkeit bist, kann nur ein Gelehrter einschätzen. Hourani rät, das mit einem Gelehrten zu besprechen.
 Zu Riba lies Zinsen im Islam.
 Hourani nennt Derivate haram, in Einstimmigkeit. Er kenne keinen Gelehrten, der das erlaubt hat.
@@ -114,10 +117,14 @@ Hourani sagt: Entweder ist der Versicherungsvertrag ein Riba-Vertrag oder ein Gh
 Er nennt den Gharar dort extrem. Pflichtversicherungen werden milder beurteilt, weil sie unvermeidbar sind.
 Mehr dazu steht unter Sind Versicherungen haram?
 Am Versicherungsvertrag sagt Hourani: Ist er ein Gharar-Vertrag, ist er verboten, könnte aber erlaubt werden, wenn eine Dringlichkeit besteht.
+Warum wird die Versicherung milder beurteilt als der Kredit?
+Weil die Hürde für eine Ausnahme unterschiedlich hoch ist. Ein Vertrag, der wegen Unklarheit beanstandet wird, kann bei einer Dringlichkeit zulässig werden.
+Ein Zinsvertrag erst bei einer echten Notwendigkeit, also wenn es wirklich nicht anders geht.
 Wer entscheidet, ob eine Dringlichkeit vorliegt?
 Ein Gelehrter. Hourani sagt: Nur ein Gelehrter kann einschätzen, ob man in einer Notwendigkeit oder in einer Dringlichkeit ist.
 Sind Optionen und CFDs wegen Gharar verboten?
-Hourani nennt Derivate wie Futures, Options und Swaps haram, in Einstimmigkeit. Ob er den Grund in Gharar sieht, sagt er an dieser Stelle nicht.
+Nach verbreiteter Auffassung ja, häufig kommt der Glücksspielcharakter hinzu.
+Hourani nennt Derivate wie Futures, Options und Swaps haram, in Einstimmigkeit; den Grund Gharar nennt er an dieser Stelle nicht.
 Mehr dazu steht unter Ist Trading haram?
 Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben
-Dieser Beitrag gibt Positionen von Sheikh Ibrahim Hourani wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechtsberatung. Ob in deinem Vertrag eine Dringlichkeit vorliegt, beurteilt ein Gelehrter, der deine Lage kennt. Zur Reichweite von Gharar, zur Beurteilung einzelner Vertragsarten und dazu, wann eine Dringlichkeit vorliegt, bestehen zwischen den Rechtsschulen unterschiedliche Auffassungen.
+Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechtsberatung. Ob in deinem Vertrag eine Dringlichkeit vorliegt, beurteilt ein Gelehrter, der deine Lage kennt. Zur Reichweite von Gharar, zur Beurteilung einzelner Vertragsarten und dazu, wann eine Dringlichkeit vorliegt, bestehen zwischen den Rechtsschulen unterschiedliche Auffassungen.
