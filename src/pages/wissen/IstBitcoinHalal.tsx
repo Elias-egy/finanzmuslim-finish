@@ -1,220 +1,110 @@
-import { useMemo, useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
-import { ArrowDown, ChevronDown } from "lucide-react";
 import Seo from "@/components/Seo";
-import { kursFuerKrypto, kursStand, renditeText } from "@/lib/kurse";
-import eliasPortrait from "@/assets/elias-autor.webp";
-import { PLATZ1 } from "@/lib/polster";
-import { etfListe, etfsBei } from "@/data/halalEtfListe";
+import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
+import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
 import {
-  AnbieterKasten,
-  AutorAufruf,
-  BIO,
-  Etikett,
-  GoogleKasten,
-  H2,
-  INSTAGRAM,
-  Karte,
-  KartenReihe,
-  KartenTabelle,
-  Kernsatz,
-  LINKEDIN,
-  LINKEDIN_FIRMA,
-  Marke,
-  PROFILE,
-  Seitenleiste,
-  SITE,
-  Tabelle,
-  Text,
-  TL,
-  useAktiv,
-  YOUTUBE,
-} from "@/components/blog/bausteine";
+  Base44Aufruf,
+  Base44AufrufRechts,
+  Base44Inhalt,
+  Base44Kopf,
+  Base44Schluss,
+  Base44Seite,
+  Base44Titelbild,
+  PartnerHinweis,
+  SELBSTTEST_TEXT,
+  type InhaltEintrag,
+  selbsttestTitel,
+} from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
+import { TITELBILD_F_JPG } from "@/data/titelbilder";
+import { kursFuerKrypto, kursStand, renditeText } from "@/lib/kurse";
 
 /**
- * „Ist Bitcoin halal?“, neu gebaut in SEO93 (01.12.2026) im Aufbau von /blog/ist-leasing-haram (Skill seo-beitrag, Beitragskarte
- * fundament/research/quellen/SEO-GUIDE-Z2aCQ5YKaTU/beitraege/ist-bitcoin-halal.seo.json im Vault). Hauptwort „ist bitcoin halal“
- * (Ahrefs DE 20, 01.12.2026). Jede Halal-Aussage aus ~/hourani/positionen/krypto.md, forex-trading.md und zakat.md (ilmCast Ep. 17)
- * und der Sharia-Analyse des Shariyah Review Bureau (shariyah.net, gelesen 01.12.2026); auf der Seite ohne Gelehrtennamen.
- * Begleitdatei docs/blog/pruefer-seo93/ist-bitcoin-halal.txt.belege.md. Werbung nur Depot (Regelbuch seo-und-blog Nie:
- * „Keine Werbung für Krypto und Prüf-Apps“).
- * SEO94 (h6, 01.12.2026): 11 Ersatzsätze des Halal-Prüfers wortgleich (~/.claude/handoffs/seo93-pruefberichte/halal-ist-bitcoin-halal.md),
- * Seiten-Prüfer M1 (eigene Zahl aus src/data/kurse.json im Einstieg und als Tabelle), M2 (Gelehrte als Tabelle, kürzer), S1, S2, S3, S5, S8, S9, S10;
- * Nebenwörter „ist bitcoin haram“ (60) und „ist krypto haram“ (50) als H2 (h4-chance-je-seite.md).
+ * /blog/ist-bitcoin-halal, Umbau in die Form „Wissensbeitrag und Erklärer“ (SEO107 Nacht, 06.12.2026, Bau-Helfer W4, Zeile L30 der Bauliste,
+ * Blatt 05-system.md Abschnitt 3.4 und 4): Hauptwort „ist krypto haram“ (50 Suchen, Bauliste) wortgleich vorn in Title, H1 und erstem Satz,
+ * Nebenwörter „bitcoin halal“, „ist krypto halal“, „krypto islam“ (je 20) und „ist bitcoin haram“ (60) als Frage-H2 und im Text, die Frage
+ * „Ist Bitcoin halal und wo kaufen Muslime Krypto?“ wortgleich als H2. Gleiche Datei, gleicher Default-Export, gleiche Adresse.
+ * Die drei Aufrufe gehen zum Depot-Vergleich (Regelbuch seo-und-blog Nie: keine Werbung für Krypto; 03-regeln H6: Krypto nie als Hauptaufruf).
+ * Zum Krypto Börsen Vergleich führen nur zwei Textlinks wie auf der Live-Seite (Bauliste „Verweis: /vergleich/krypto (2x)“), keiner neu.
+ * Religiöse Aussagen sind die des alten Beitrags in der Sache gleich (Prüfbericht SEO93/SEO94), je mit ihrer Quelle in
+ * docs/blog/pruefer-seo106/ist-bitcoin-halal.txt.belege.md; neu ist keine. Notiz: Vault data/seo/nacht-2026-12-06/bau-w4.md.
  */
 
 const PFAD = "/blog/ist-bitcoin-halal";
-const TITEL = "Ist Bitcoin halal? Der komplette Guide 2026";
-/** Title-Tag mit „| finanzmuslim“ 58 Zeichen; H1 ist derselbe Titel. */
-const SEO_TITEL = TITEL;
-const META =
-  "Ist Bitcoin halal? Für Bitcoin gibt es eine Sharia-Analyse, doch Gelehrte sind uneins. Was erlaubt ist, was wegfällt, Ether, Meme-Coins und dein erster Schritt.";
+const URL_VOLL = `${SITE}${PFAD}`;
+const DEPOT = "/vergleich/depot";
+const KRYPTO = "/vergleich/krypto";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
-const AKTUALISIERT = { text: "01.12.2026", iso: "2026-12-01T09:00:00+01:00" };
-const LESEZEIT = 6;
+const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zu Bitcoin gibt es abweichende Auffassungen. Kryptowährungen schwanken stark, ein Totalverlust ist möglich.";
-
-/** Knopf aller Aufrufe (E17: einzeilig „Halal anlegen“). */
-const KNOPF = "Halal anlegen";
-
-type Abschnitt = { id: string; titel: string; leiste?: boolean; kurz?: string };
-const ABSCHNITTE: Abschnitt[] = [
-  /** Überschrift der Karten-Reihe (bausteine KartenReihe, id kurzer-vergleich), darum nur im Inhaltsverzeichnis. */
-  { id: "kurzer-vergleich", titel: "3 Arten von Krypto auf einen Blick", leiste: true, kurz: "3 Arten von Krypto" },
-  { id: "das-wichtigste", titel: "Das Wichtigste", leiste: true },
-  { id: "uebersicht", titel: "Ist Bitcoin haram?", leiste: true, kurz: "Was geht, was nicht" },
-  { id: "wer-sagt-was", titel: "Ist Krypto haram?", leiste: true, kurz: "Wer erlaubt, wer verbietet" },
-  { id: "waehrung-oder-ware", titel: "Ist Bitcoin eine Währung?", leiste: true, kurz: "Währung oder Ware" },
-  { id: "argumente", titel: "Ist Krypto halal?", leiste: true, kurz: "Welche Argumente zählen" },
-  { id: "wenn-du-kaufst", titel: "Wenn du Bitcoin kaufen willst", leiste: true, kurz: "Wenn du kaufen willst" },
-  { id: "haeufige-fragen", titel: "Häufige Fragen", leiste: true },
-  { id: "naechster-schritt", titel: "Dein nächster Schritt" },
-];
-const titelVon = (id: string) => ABSCHNITTE.find((a) => a.id === id)!.titel;
-const LEISTE = ABSCHNITTE.filter((a) => a.leiste);
-const Ueber = ({ id }: { id: string }) => <H2 id={id}>{titelVon(id)}</H2>;
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
 /* ------------------------------------------------------------------ */
 
-type Ton = "gruen" | "gelb" | "rot";
+/** Nr. 1 des Depot-Vergleichs (S Broker), Name, Partnerlink und Platz kommen aus den Daten. */
+const nr1 = topDrei()[0];
+const NR_EINS = nr1.anbieter;
+const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 
-/** Drei Arten von Krypto (ilmCast Ep. 17, 00:49:31 bis 00:53:16), Etiketten nach C6. Reihenfolge nach Seiten-Prüfer S3: was der Leser sucht zuerst. */
-const ARTEN: { art: string; marke: string; ton: Ton; was: string; warum: string; ziel: string }[] = [
-  {
-    art: "Bitcoin und Ether",
-    marke: "je nach Gelehrtem",
-    ton: "gelb",
-    was: "Die großen, bekannten Coins mit hohem Marktwert",
-    warum: "Eine Sharia-Analyse findet keinen Einwand, Gremien sind trotzdem uneins.",
-    ziel: "wer-sagt-was",
-  },
-  {
-    art: "Meme-Coins",
-    marke: "fällt weg",
-    ton: "rot",
-    was: "Coins ohne Projekt dahinter, oft aus Spaß gestartet",
-    warum: "Eine Wette auf die Nachfrage. Der eine gewinnt, was der andere verliert.",
-    ziel: "uebersicht",
-  },
-  {
-    art: "Digitales Zentralbankgeld",
-    marke: "klar erlaubt",
-    ton: "gruen",
-    was: "Ein digitaler Euro oder Dollar, ausgegeben von einer Zentralbank",
-    warum: "Der Staat steht für den Wert, also gelten die Regeln für Geld.",
-    ziel: "waehrung-oder-ware",
-  },
-];
-
-/** Was du mit Bitcoin machst. Einordnung je Zeile aus der Begleitdatei (ilmCast Ep. 17). */
-const TUN: { tun: string; marke: string; ton: Ton; warum: string }[] = [
-  {
-    tun: "Bitcoin kaufen und behalten",
-    marke: "je nach Gelehrtem",
-    ton: "gelb",
-    warum: "Es gibt Gelehrte, die es erlauben, und Gremien, die es verbieten.",
-  },
-  {
-    tun: "Mit Hebel handeln",
-    marke: "fällt weg",
-    ton: "rot",
-    warum: "Der Hebel ist ein Darlehen vom Broker. Ein Gelehrter nennt das haram, egal in welcher Form. Beim Devisenhandel spricht er sogar von Einstimmigkeit der Gelehrten.",
-  },
-  {
-    tun: "CFDs auf den Bitcoin-Kurs",
-    marke: "fällt weg",
-    ton: "rot",
-    warum: "Ein CFD ist eine Wette auf den Kurs, ein Coin gehört dir dabei nie.",
-  },
-  {
-    tun: "Meme-Coins kaufen",
-    marke: "fällt weg",
-    ton: "rot",
-    warum: "Kein Projekt dahinter, nur die Hoffnung, dass nach dir jemand mehr zahlt.",
-  },
-];
-
-const DREIER = [
-  { name: "Traders Place", logo: "/bilder/blog/halal-etf/logos/traders-place-wortmarke.svg", out: "/out/traders-place" },
-  { name: "Smartbroker+", logo: "/bilder/blog/halal-etf/logos/smartbroker.webp", out: "/out/smartbroker" },
-  { name: "Scalable Capital", logo: "/bilder/blog/halal-etf/logos/scalable.webp", out: "/out/scalable" },
-];
-// Wie /blog/ist-leasing-haram: Sparplan auf Platz 1 aus sparplanBei der Liste, Traders Place nach Elias' eigenem Depot (SEO31).
-const sparplanPlatz1 = (name: string) => name === "Traders Place" || PLATZ1.sparplanBei.some((s) => s.startsWith(name.split(" ")[0]));
-const ANBIETER = DREIER.map((d) => ({
-  ...d,
-  zeilen: [
-    sparplanPlatz1(d.name) ? `Sparplan auf ${PLATZ1.name}` : `Sparplan auf ${PLATZ1.name} noch nicht nachgesehen`,
-    `Halal ETFs aus unserer Liste: ${etfsBei(d.name)} von ${etfListe.length}`,
-    d.name === "Smartbroker+" ? "Zinsen nur auf eigenem Zinskonto" : "Zinsen aufs Guthaben: 0 %",
-  ],
-}));
-
-const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
-  {
-    lead: "Für Bitcoin gibt es eine Sharia-Analyse.",
-    text: "Drei Gelehrte eines Prüfbüros aus Bahrain haben nach ihren eigenen Maßstäben nichts gefunden, was gegen die Scharia spricht.",
-  },
-  { lead: "Die Gelehrten sind trotzdem uneins.", text: "Manche erlauben Bitcoin, einige Fatwa-Räte verbieten es." },
-  { lead: "Die Schwankung ist kein Grund.", text: "Etwas Erlaubtes kann genauso schwanken wie etwas Verbotenes." },
-  { lead: "Hebel und Meme-Coins fallen weg.", text: "Den Hebel nennt ein Gelehrter haram, weil der Broker dir Geld leiht. Meme-Coins sieht er als Wette." },
-  {
-    lead: "Erst das Depot, dann Krypto.",
-    text: (
-      <>
-        Krypto schwankt am stärksten. Fang mit einem Sparplan an und misch Bitcoin höchstens dazu. Welche Depots dafür passen, siehst du unter{" "}
-        <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
-      </>
-    ),
-  },
-];
-
-/** `link` erscheint nur auf der Seite hinter der Antwort, das Schema bleibt reiner Text (Seiten-Prüfer S8). */
-const FRAGEN: { frage: string; antwort: string; link?: { to: string; text: string } }[] = [
-  {
-    frage: "Ist Bitcoin halal oder haram?",
-    antwort:
-      "Beides wird vertreten. Eine Sharia-Analyse aus Bahrain findet keinen Einwand gegen Bitcoin, einige Fatwa-Räte verbieten es. Ein Gelehrter zählt es zu den zweifelhaften Dingen, bis ein großes Gremium endgültig entschieden hat.",
-  },
-  {
-    frage: "Ist Krypto verboten?",
-    antwort:
-      "Nicht nach allen Gelehrten. Fatwa-Räte in einigen Ländern, etwa in Ägypten und der Türkei, haben Krypto verboten. Das große internationale Fiqh-Gremium hatte sich nach Aussage eines Gelehrten (Stand Januar 2026) noch nicht dazu geäußert.",
-  },
-  {
-    frage: "Ist Ethereum halal?",
-    antwort:
-      "Ether steht in derselben Gruppe wie Bitcoin. Die Gelehrten desselben Prüfbüros aus Bahrain haben auch Ethereum geprüft und nach ihren Maßstäben keinen Einwand gefunden. Unter Gelehrten ist die Frage aber genauso offen.",
-  },
-  {
-    frage: "Sind Meme-Coins halal?",
-    antwort:
-      "Nein. Hinter ihnen steht kein Projekt, der Preis hängt nur daran, ob nach dir noch jemand kauft. Ein Gelehrter nennt das eine Wette, bei der die einen durch den Verlust der anderen gewinnen, und damit haram. Nach seinen Worten nennen die Gelehrten Meme-Coins generell haram.",
-  },
-  {
-    frage: "Ist Bitcoin eine Aktie?",
-    antwort:
-      "Nein. Mit einer Aktie kaufst du einen Teil einer Firma, hinter Bitcoin steht keine Firma. Wann Aktien halal sind, steht im Beitrag Sind Aktien haram.",
-    link: { to: "/blog/sind-aktien-haram", text: "Sind Aktien haram?" },
-  },
-  {
-    frage: "Muss ich auf Bitcoin Zakat zahlen?",
-    antwort:
-      "Ja. Krypto zählt zur Zakat, mit 2,5 Prozent, egal ob man Bitcoin als Währung oder als Ware sieht.",
-    link: { to: "/blog/zakat-auf-aktien-etf-krypto", text: "Zakat auf Krypto" },
-  },
-];
-
-/** Seiten-Prüfer M1: eigene Zahl statt erfundener Szene. Bitcoin in Euro aus src/data/kurse.json (Yahoo Finance), zur Bauzeit gerechnet
- *  wie beispielWert() in IstLeasingHaram.tsx. 500 € vor einem Jahr, heute auf 10 € gerundet. */
+/** Bitcoin in Euro aus src/data/kurse.json (Yahoo Finance), Rendite wie die Anlagen-Datenbank. */
 const BTC = kursFuerKrypto("Bitcoin");
-const BTC_500 = BTC?.r1j != null ? `${(Math.round((500 * (1 + BTC.r1j / 100)) / 10) * 10).toLocaleString("de-DE")} €` : null;
 
-/** Vier Stimmen zu Bitcoin, je Zeile wortgleich die Sätze aus dem Halal-Prüfbericht SEO93 (Seiten-Prüfer M2: Tabelle statt Fließtext). */
+/** Aussagen, die fest im Text stehen und nur gelten, solange die Daten sie tragen (Test istBitcoinHalal.test.tsx). */
+export const DATEN_AUSSAGEN = {
+  /** Die Nr. 1 des Depot-Vergleichs hat Partnerlink (Block 3, Karte rechts, Schluss) */
+  nrEinsMitLink: Boolean(NR_EINS.link),
+  /** Der Antwortsatz nennt eine Zahl der Depots ohne Zinsen laut Anbieter */
+  depotZahlDa: depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
+  /** Die Kurstabelle hat ihre drei Werte aus kurse.json */
+  kursDa: Boolean(BTC && BTC.r6m != null && BTC.r1j != null && BTC.r5j != null),
+};
+
+/* ------------------------------------------------------------------ */
+/* Titel, Meta                                                         */
+/* ------------------------------------------------------------------ */
+
+/**
+ * H1: Hauptwort „Ist Krypto haram?“ wortgleich vorn (Bauliste L30), danach die gesuchte Bitcoin-Frage und das Jahr (05-system Regel 4: Muslim-Thema,
+ * Jahr nur in der H1). Das Wort „für Muslime“ hängt nicht an (Regel 3), „Beleg“ und Co. stehen nicht darin (Regel 32).
+ */
+export const TITEL = "Ist Krypto haram? Ist Bitcoin halal? Der Stand 2026";
+/** Title-Tag ohne Jahr, ohne Doppelpunkt. */
+export const TITLE_TAG = "Ist Krypto haram? Ist Bitcoin halal? Was Gelehrte sagen";
+export const META =
+  "Ist Krypto haram? Für Bitcoin gibt es eine Sharia-Analyse ohne Einwand, doch Gelehrte sind uneins. Sieh, was wegfällt, was offen ist und was du zuerst tust.";
+
+const H = {
+  kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
+  krypto: { id: "ist-krypto-haram", text: "Ist Krypto haram?" },
+  bitcoin: { id: "ist-bitcoin-haram", text: "Ist Bitcoin haram?" },
+  arten: { id: "arten-von-krypto", text: "Welche Arten von Krypto gibt es?" },
+  waehrung: { id: "waehrung-oder-ware", text: "Ist Bitcoin eine Währung oder eine Ware?" },
+  halal: { id: "ist-krypto-halal", text: "Ist Krypto halal?" },
+  kaufen: { id: "bitcoin-halal-und-kaufen", text: "Ist Bitcoin halal und wo kaufen Muslime Krypto?" },
+  fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Krypto im Islam" },
+} as const;
+
+const INHALT: InhaltEintrag[] = [
+  { id: H.kurz.id, titel: H.kurz.text },
+  { id: H.krypto.id, titel: H.krypto.text },
+  { id: H.bitcoin.id, titel: H.bitcoin.text },
+  { id: H.arten.id, titel: H.arten.text },
+  { id: H.waehrung.id, titel: H.waehrung.text },
+  { id: H.halal.id, titel: H.halal.text },
+  { id: H.kaufen.id, titel: H.kaufen.text },
+  { id: H.fragen.id, titel: H.fragen.text },
+];
+
+/* ------------------------------------------------------------------ */
+/* Tabellen                                                            */
+/* ------------------------------------------------------------------ */
+
+const TABELLE_KLASSE =
+  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+
+/** Vier Stimmen zu Bitcoin, je Zeile wortgleich die Sätze aus dem Halal-Prüfbericht SEO93. */
 const STIMMEN: { wer: string; wie: string; warum: string }[] = [
   {
     wer: "Shariyah Review Bureau, Bahrain",
@@ -240,419 +130,362 @@ const STIMMEN: { wer: string; wie: string; warum: string }[] = [
   },
 ];
 
-const PASST_DAZU: { to: string; name: string; text: string }[] = [
-  { to: "/halal-anlagen/bitcoin", name: "Bitcoin in der Anlagen-Datenbank", text: "Kurs und Sharia-Analyse auf einen Blick." },
-  { to: "/blog/maysir", name: "Glücksspiel (Maysir)", text: "Warum Hebel und Wetten wegfallen." },
-  { to: "/blog/sind-aktien-haram", name: "Sind Aktien haram?", text: "Der Weg, mit dem die meisten anfangen." },
-  { to: "/zakat-rechner", name: "Zakat Rechner", text: "Mit eigenem Feld für Krypto." },
-  // SEO106 (Linkplan): Zubringer für Trading (5 eingehende Links), Satz aus dem Beitragsregister (wissenBeitraege).
-  { to: "/blog/trading-forex-cfd", name: "Ist Trading haram?", text: "Warum Hebel, Swap und Short kein Handel sind." },
+/** Was du mit Bitcoin machst. Einordnung je Zeile aus dem Prüfbericht (ilmCast Ep. 17). */
+const TUN: { tun: string; wie: string; warum: string }[] = [
+  {
+    tun: "Bitcoin kaufen und behalten",
+    wie: "je nach Gelehrtem",
+    warum: "Es gibt Gelehrte, die es erlauben, und Gremien, die es verbieten.",
+  },
+  {
+    tun: "Mit Hebel handeln",
+    wie: "fällt weg",
+    warum:
+      "Der Hebel ist ein Darlehen vom Broker. Ein Gelehrter nennt das haram, egal in welcher Form. Beim Devisenhandel spricht er sogar von Einstimmigkeit der Gelehrten.",
+  },
+  { tun: "CFDs auf den Bitcoin-Kurs", wie: "fällt weg", warum: "Ein CFD ist eine Wette auf den Kurs, ein Coin gehört dir dabei nie." },
+  { tun: "Meme-Coins kaufen", wie: "fällt weg", warum: "Kein Projekt dahinter, nur die Hoffnung, dass nach dir jemand mehr zahlt." },
+];
+
+/** Drei Arten von Krypto (ilmCast Ep. 17, 00:49:31 bis 00:53:16). */
+const ARTEN: { art: string; wie: string; was: string; warum: string }[] = [
+  {
+    art: "Bitcoin und Ether",
+    wie: "je nach Gelehrtem",
+    was: "Die großen, bekannten Coins mit hohem Marktwert",
+    warum: "Eine Sharia-Analyse findet keinen Einwand, Gremien sind trotzdem uneins.",
+  },
+  {
+    art: "Meme-Coins",
+    wie: "fällt weg",
+    was: "Coins ohne Projekt dahinter, oft aus Spaß gestartet",
+    warum: "Eine Wette auf die Nachfrage. Der eine gewinnt, was der andere verliert.",
+  },
+  {
+    art: "Digitales Zentralbankgeld",
+    wie: "klar erlaubt",
+    was: "Ein digitaler Euro oder Dollar, ausgegeben von einer Zentralbank",
+    warum: "Der Staat steht für den Wert, also gelten die Regeln für Geld.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Fragen                                                              */
+/* ------------------------------------------------------------------ */
+
+export const FRAGEN: Frage[] = [
+  {
+    frage: "Ist Bitcoin halal oder haram?",
+    antwort:
+      "Beides wird vertreten. Eine Sharia-Analyse aus Bahrain findet keinen Einwand gegen Bitcoin, einige Fatwa-Räte verbieten es. Ein Gelehrter zählt es zu den zweifelhaften Dingen, bis ein großes Gremium endgültig entschieden hat.",
+  },
+  {
+    frage: "Ist Krypto verboten?",
+    antwort:
+      "Nicht nach allen Gelehrten. Fatwa-Räte in einigen Ländern, etwa in Ägypten und der Türkei, haben Krypto verboten. Das große internationale Fiqh-Gremium hatte sich nach Aussage eines Gelehrten (Stand Januar 2026) noch nicht dazu geäußert.",
+  },
+  {
+    frage: "Ist Ethereum halal?",
+    antwort:
+      "Ether steht in derselben Gruppe wie Bitcoin. Die Gelehrten desselben Prüfbüros aus Bahrain haben auch Ethereum geprüft und nach ihren Maßstäben keinen Einwand gefunden. Unter Gelehrten ist die Frage aber genauso offen.",
+  },
+  {
+    frage: "Sind Meme-Coins halal?",
+    antwort: [
+      "Nein. Hinter ihnen steht kein Projekt, der Preis hängt nur daran, ob nach dir noch jemand kauft.",
+      "Ein Gelehrter nennt das eine Wette, bei der die einen durch den Verlust der anderen gewinnen, und damit haram. Nach seinen Worten nennen die Gelehrten Meme-Coins generell haram.",
+    ],
+  },
+  {
+    frage: "Ist Bitcoin eine Aktie?",
+    antwort: [
+      "Nein. Mit einer Aktie kaufst du einen Teil einer Firma, hinter Bitcoin steht keine Firma.",
+      <>
+        Wann Aktien halal sind, steht unter <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL>
+      </>,
+    ],
+  },
+  {
+    frage: "Muss ich auf Bitcoin Zakat zahlen?",
+    antwort: [
+      "Ja. Krypto zählt zur Zakat, mit 2,5 Prozent, egal ob man Bitcoin als Währung oder als Ware sieht.",
+      <>
+        Rechne es mit dem <TL to="/zakat-rechner">Zakat Rechner</TL> aus. Wie Zakat auf dein Depot geht, steht unter{" "}
+        <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien und ETFs</TL>.
+      </>,
+    ],
+  },
+  {
+    frage: "Wo kann ich als Muslim Krypto kaufen?",
+    antwort: [
+      <>
+        Eine Übersicht der Börsen steht im <TL to={KRYPTO}>Krypto Börsen Vergleich</TL>. Ob eine Börse halal ist, sagt diese Seite nicht.
+      </>,
+      "Wichtig sind echte Coins statt CFDs und kein Hebel.",
+    ],
+  },
 ];
 
 /* ------------------------------------------------------------------ */
 /* Schema                                                              */
 /* ------------------------------------------------------------------ */
 
-const graph = () => {
-  const url = `${SITE}${PFAD}`;
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BlogPosting",
-        "@id": `${url}#beitrag`,
-        headline: TITEL,
-        description: META,
-        mainEntityOfPage: url,
-        url,
-        author: { "@id": `${SITE}/ueber-mich#elias` },
-        publisher: { "@id": `${SITE}/#organization` },
-        isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "finanzmuslim Blog", url: `${SITE}/blog` },
-        datePublished: VEROEFFENTLICHT.iso,
-        dateModified: AKTUALISIERT.iso,
-        inLanguage: "de-DE",
-        image: `${SITE}/og/blog--ist-bitcoin-halal.jpg`,
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${url}#fragen`,
-        mainEntity: FRAGEN.map((f) => ({ "@type": "Question", name: f.frage, acceptedAnswer: { "@type": "Answer", text: f.antwort } })),
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Start", item: SITE },
-          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
-          { "@type": "ListItem", position: 3, name: TITEL, item: url },
-        ],
-      },
-      {
-        "@type": "Person",
-        "@id": `${SITE}/ueber-mich#elias`,
-        name: "Elias El-Gendy",
-        jobTitle: "Gründer von finanzmuslim",
-        description: BIO,
-        url: `${SITE}/ueber-mich`,
-        image: `${SITE}/elias-el-gendy.webp`,
-        worksFor: { "@id": `${SITE}/#organization` },
-        sameAs: PROFILE,
-      },
-      {
-        "@type": "Organization",
-        "@id": `${SITE}/#organization`,
-        name: "finanzmuslim",
-        url: SITE,
-        logo: `${SITE}/apple-touch-icon.png`,
-        sameAs: [INSTAGRAM, "https://www.tiktok.com/@finanz.muslim", YOUTUBE, LINKEDIN_FIRMA],
-      },
-    ],
-  };
+const graph = () => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": `${URL_VOLL}#beitrag`,
+      headline: TITEL,
+      description: META,
+      image: `${SITE}${TITELBILD_F_JPG}`,
+      mainEntityOfPage: URL_VOLL,
+      url: URL_VOLL,
+      author: { "@id": `${SITE}/ueber-mich#elias` },
+      publisher: { "@id": `${SITE}/#organization` },
+      isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "finanzmuslim Blog", url: `${SITE}/blog` },
+      datePublished: VEROEFFENTLICHT.iso,
+      dateModified: AKTUALISIERT.iso,
+      inLanguage: "de-DE",
+    },
+    faqSchema(FRAGEN, URL_VOLL),
+    brotkrumenSchema({ rubrik: "Depot", rubrikZiel: DEPOT, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
+    {
+      "@type": "Person",
+      "@id": `${SITE}/ueber-mich#elias`,
+      name: "Elias El-Gendy",
+      jobTitle: "Gründer von finanzmuslim",
+      description: BIO,
+      url: `${SITE}/ueber-mich`,
+      image: `${SITE}/elias-el-gendy.webp`,
+      worksFor: { "@id": `${SITE}/#organization` },
+      knowsAbout: ["Krypto im Islam", "Bitcoin halal", "Islamic Finance", "Halal Investieren", "Depot"],
+      sameAs: PROFILE,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE}/#organization`,
+      name: "finanzmuslim",
+      url: SITE,
+      logo: `${SITE}/apple-touch-icon.png`,
+      sameAs: [INSTAGRAM, "https://www.tiktok.com/@finanz.muslim", YOUTUBE, LINKEDIN_FIRMA],
+    },
+  ],
+});
+
+const SCHLUSS = {
+  titel: "Dein erstes Halal-Depot, ohne Zinsen aufs Guthaben",
+  knopfText: "Ich möchte starten",
+  ziel: NR_EINS.link!,
+  partner: true,
 };
 
 /* ------------------------------------------------------------------ */
 /* Seite                                                               */
 /* ------------------------------------------------------------------ */
 
-const Fett = ({ children }: { children: ReactNode }) => <strong className="font-semibold text-foreground">{children}</strong>;
+const IstBitcoinHalal = () => (
+  <main className="bg-background">
+    <Seo title={TITLE_TAG} description={META} path={PFAD} image={`${SITE}${TITELBILD_F_JPG}`} jsonLd={graph()} />
+    <Base44Seite
+      kopf={
+        <Base44Kopf
+          titel={TITEL}
+          bild={<Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />}
+          veroeffentlicht={VEROEFFENTLICHT}
+          aktualisiert={AKTUALISIERT}
+          url={URL_VOLL}
+          rubrik="Depot"
+          rubrikZiel={DEPOT}
+        />
+      }
+      inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
+      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
+      fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
+    >
+      {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
+      <Fliesstext>
+        <p data-antwort-zuerst="">
+          Ist Krypto haram? Die Gelehrten sind uneins, Hebel und Meme-Coins fallen sicher weg. Als Fundament dient ein Depot. {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut
+          Anbieter ohne Zinsen, zum Beispiel bei {NR_EINS.name}.
+        </p>
+        <p>
+          Welche Depots das sind, steht unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Was die Gelehrten zu Bitcoin sagen, liest du gleich.
+        </p>
+      </Fliesstext>
 
-const IstBitcoinHalal = () => {
-  const [offen, setOffen] = useState(false);
-  const ids = useMemo(() => LEISTE.map((a) => a.id), []);
-  const aktiv = useAktiv(ids);
+      <section>
+        <H2 id={H.kurz.id}>{H.kurz.text}</H2>
+        <Fliesstext>
+          <ul>
+            <li>
+              <strong>Für Bitcoin gibt es eine Sharia-Analyse.</strong> Drei Gelehrte eines Prüfbüros aus Bahrain haben nach ihren eigenen Maßstäben nichts gefunden, was gegen die
+              Scharia spricht.
+            </li>
+            <li>
+              <strong>Die Gelehrten sind trotzdem uneins.</strong> Manche erlauben Bitcoin, einige Fatwa-Räte verbieten es.
+            </li>
+            <li>
+              <strong>Die Schwankung ist kein Grund.</strong> Etwas Erlaubtes kann genauso schwanken wie etwas Verbotenes.
+            </li>
+            <li>
+              <strong>Hebel und Meme-Coins fallen weg.</strong> Den Hebel nennt ein Gelehrter haram, weil der Broker dir Geld leiht. Meme-Coins sieht er als Wette.
+            </li>
+            <li>
+              <strong>Erst das Depot, dann Krypto.</strong> Krypto schwankt am stärksten. Fang mit einem Sparplan an und misch Bitcoin höchstens dazu.
+            </li>
+          </ul>
+        </Fliesstext>
+      </section>
 
-  const inhalt = (
-    <ol>
-      {LEISTE.map((a) => (
-        <li key={a.id}>
-          <a
-            href={`#${a.id}`}
-            aria-current={aktiv === a.id ? "location" : undefined}
-            className={`block border-l-2 py-[7px] pl-3 text-[15px] leading-snug transition-colors hover:text-primary ${
-              aktiv === a.id ? "border-primary font-semibold text-primary" : "border-border text-foreground/70"
-            }`}
-          >
-            {a.kurz ?? a.titel}
-          </a>
-        </li>
-      ))}
-    </ol>
-  );
+      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
+      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-vorn" />
 
-  return (
-    <main className="bg-background">
-      <Seo title={`${SEO_TITEL} | finanzmuslim`} description={META} path={PFAD} jsonLd={graph()} />
-      <div className="container py-8 md:py-12">
-        <div className="mx-auto max-w-[720px] xl:grid xl:max-w-[1048px] xl:grid-cols-[280px_minmax(0,720px)] xl:gap-12">
-          <Seitenleiste
-            inhalt={inhalt}
-            etikett="Erst das Fundament"
-            titel="Erst ein Depot, dann Krypto?"
-            text="Ein Sparplan im Depot ist das Fundament. Im Vergleich siehst du, welches Depot keine Zinsen aufs Guthaben zahlt."
-            ziel="/vergleich/depot"
-            knopf={KNOPF}
+      <section>
+        <H2 id={H.krypto.id}>{H.krypto.text}</H2>
+        <Fliesstext>
+          <p>Beides wird vertreten. Manche Gelehrte erlauben Bitcoin, einige Fatwa-Räte verbieten Krypto. Eine Antwort, die für alle gilt, gibt es heute nicht.</p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Wer"
+            beschriftung="Stimmen zu Bitcoin: Shariyah Review Bureau, einzelne Gelehrte und ein Gremium, Fatwa-Räte in Ägypten und der Türkei, andere Gelehrte und das internationale Fiqh-Gremium"
+            spalten={["Einordnung", "Warum"]}
+            zeilen={STIMMEN.map((z) => ({ schluessel: z.wer, merkmal: z.wer, werte: [z.wie, z.warum] }))}
           />
-
-          <div className="min-w-0">
-            <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-2 font-mono text-[12px] uppercase tracking-[0.12em] text-muted-foreground">
-              <Link to="/blog" className="text-primary hover:underline">
-                Blog
-              </Link>
-              <span aria-hidden>/</span>
-              <span>Ist Bitcoin halal?</span>
-            </nav>
-
-            <article className="mt-6">
-              <h1 className="font-titel mt-2 text-[32px] leading-[1.07] tracking-[-0.03em] text-foreground [text-wrap:balance] md:text-[42px]">{TITEL}</h1>
-              <p className="mt-4 max-w-[600px] text-[18px] leading-[1.5] text-foreground/75">
-                Für Bitcoin gibt es eine Sharia-Analyse ohne Einwand. Hebel und Meme-Coins fallen sicher weg.
-              </p>
-              <div data-vorlage="autorzeile" className="mt-6 flex items-start justify-between gap-4 border-b border-border pb-6">
-                <div className="flex gap-3">
-                  <img src={eliasPortrait} alt="Elias El-Gendy" width={48} height={48} className="h-12 w-12 shrink-0 object-cover" />
-                  <div className="leading-snug">
-                    <a href={LINKEDIN} rel="author noopener noreferrer" target="_blank" className="text-[15px] font-semibold text-foreground underline underline-offset-[3px] hover:text-primary">
-                      Elias El-Gendy
-                    </a>
-                    <p className="mt-0.5 font-mono text-[12px] text-muted-foreground">{LESEZEIT} Min. Lesezeit</p>
-                    <p className="mt-2 text-[14px] text-foreground/75">Gründer von finanzmuslim</p>
-                  </div>
-                </div>
-                <div className="text-right font-mono text-[12px] leading-relaxed text-muted-foreground">
-                  <p className="uppercase tracking-[0.12em]">Veröffentlicht</p>
-                  <time dateTime={VEROEFFENTLICHT.iso}>{VEROEFFENTLICHT.text}</time>
-                  <p className="mt-1.5 uppercase tracking-[0.12em]">Aktualisiert</p>
-                  <time dateTime={AKTUALISIERT.iso}>{AKTUALISIERT.text}</time>
-                </div>
-              </div>
-
-              {/* Kurzvergleich direkt nach der Autorzeile wie frontal (Tor S-REIHENFOLGE-KOPF, Skill seo-beitrag Schritt 10). */}
-              <div className="mt-8">
-                <KartenReihe etikett="Kurzer Vergleich" titel="3 Arten von Krypto auf einen Blick" anzahl={ARTEN.length}>
-                  {ARTEN.map((a, i) => (
-                    <Karte key={a.art} nummer={i + 1} kopf={a.art} erste={i === 0}>
-                      <Marke ton={a.ton}>{a.marke}</Marke>
-                      <Etikett className="mt-4">Was es ist</Etikett>
-                      <p className="mt-1 text-[15px] leading-snug text-foreground">{a.was}</p>
-                      <Etikett className="mt-3">Warum</Etikett>
-                      <p className="mt-1 text-[15px] font-semibold leading-snug text-foreground">{a.warum}</p>
-                      <a
-                        href={`#${a.ziel}`}
-                        className="mb-4 mt-5 flex min-h-[44px] items-center justify-center gap-1.5 border border-border bg-muted/60 py-2.5 font-mono text-[12px] uppercase tracking-[0.12em] text-foreground transition-colors hover:border-foreground sm:mt-auto"
-                      >
-                        Zum Abschnitt
-                        <ArrowDown className="h-3.5 w-3.5" aria-hidden />
-                      </a>
-                    </Karte>
-                  ))}
-                </KartenReihe>
-              </div>
-
-              <nav aria-label="Auf dieser Seite" className="mt-7 border-y border-border xl:hidden">
-                <button
-                  type="button"
-                  onClick={() => setOffen((v) => !v)}
-                  aria-expanded={offen}
-                  className="flex min-h-[48px] w-full items-center justify-between font-mono text-[12px] uppercase tracking-[0.14em] text-foreground"
-                >
-                  Auf dieser Seite
-                  <ChevronDown className={`h-4 w-4 transition-transform ${offen ? "rotate-180" : ""}`} aria-hidden />
-                </button>
-                {offen && <div className="pb-3">{inhalt}</div>}
-              </nav>
-
-              {/* Einstieg als kleine Szene wie frontal, die Antwort in den ersten 100 Wörtern */}
-              <div className="mt-8">
-                <Text>
-                  <p>
-                    {BTC_500
-                      ? `Dein Kumpel zeigt dir am Handy seine Bitcoin. Aus 500 €, die er vor einem Jahr gekauft hat, sind heute rund ${BTC_500} geworden.`
-                      : "Dein Kumpel zeigt dir am Handy seine Bitcoin."}{" "}
-                    Du überlegst, ob du mitmachst. Aber darfst du das als Muslim überhaupt?
-                  </p>
-                  <p>
-                    Ist Bitcoin halal? Für Bitcoin gibt es eine Sharia-Analyse ohne Einwand, die Gelehrten sind sich trotzdem uneins. Sicher wegfallen der
-                    Hebel und Meme-Coins.
-                  </p>
-                </Text>
-
-                <section className="mt-10 border-l-2 border-primary bg-muted px-5 py-6 md:px-8 md:py-7">
-                  <Ueber id="das-wichtigste" />
-                  <ul className="mt-5 space-y-3.5 text-[16px] leading-[1.6] text-foreground/75">
-                    {WICHTIGSTES.map((w) => (
-                      <li key={w.lead} className="flex gap-3">
-                        <span className="mt-[10px] h-1.5 w-1.5 shrink-0 bg-primary" aria-hidden />
-                        <span>
-                          <Fett>{w.lead}</Fett> {w.text}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-
-                <section className="mt-14">
-                  <Ueber id="uebersicht" />
-                  <Text>
-                    <p>Bei Bitcoin zählt, was du damit machst. Beim Kaufen sind die Gelehrten uneins, einiges andere fällt sicher weg.</p>
-                  </Text>
-                  <KartenTabelle
-                    kopf={["Was du machst", "Einordnung", "Warum"]}
-                    zeilen={TUN.map((t) => ({
-                      schluessel: t.tun,
-                      werte: [t.tun, <Marke ton={t.ton}>{t.marke}</Marke>, t.warum],
-                    }))}
-                  />
-                  <Kernsatz>Ob Bitcoin erlaubt ist, ist offen. Dass Hebel und Wetten wegfallen, ist es nicht.</Kernsatz>
-                </section>
-
-                {/* Google-Kasten nach der ersten Tabelle wie /blog/ist-leasing-haram (SEO89). */}
-                <GoogleKasten />
-
-                <AnbieterKasten titel="Depots für dein Fundament" anbieter={ANBIETER} />
-
-                <section className="mt-14">
-                  <Ueber id="wer-sagt-was" />
-                  <KartenTabelle
-                    kopf={["Wer", "Einordnung", "Warum"]}
-                    zeilen={STIMMEN.map((z) => ({ schluessel: z.wer, werte: [z.wer, z.wie, z.warum] }))}
-                  />
-                  <Kernsatz>Darum gibt es heute keine Antwort, die für alle gilt.</Kernsatz>
-                </section>
-
-                <section className="mt-14">
-                  <Ueber id="waehrung-oder-ware" />
-                  <Text>
-                    <p>
-                      <Fett>Eher eine Währung.</Fett> Ein großer Gelehrter tendiert dazu, dass Bitcoin einer Währung am nächsten ist. Nur hat es kaum ein Land
-                      als Geld anerkannt.
-                    </p>
-                    <p>
-                      <Fett>Eher eine Ware.</Fett> Andere große Gelehrte tendieren dazu, dass Bitcoin eine virtuelle Handelsware ist, also eine Ware und kein Geld.
-                    </p>
-                    <p>
-                      Klar ist der Fall beim digitalen Zentralbankgeld. Der Staat steht für den Wert, also gelten die Regeln für Geld.
-                    </p>
-                  </Text>
-                </section>
-
-                <AutorAufruf
-                  bild={eliasPortrait}
-                  etikett="In die Praxis"
-                  titel="Erst das Fundament, dann die Beimischung"
-                  text="Bevor du über Bitcoin nachdenkst, steht bei den meisten noch kein Depot. Ein Sparplan ist der ruhige Anfang. Im Vergleich siehst du, welches Depot dafür passt und keine Zinsen aufs Guthaben zahlt."
-                  ziel="/vergleich/depot"
-                  knopf={KNOPF}
-                />
-
-                <section className="mt-14">
-                  <Ueber id="argumente" />
-                  <Text>
-                    <p>Drei Argumente hörst du oft. Die Schwankung zählt nicht, die fehlende Deckung nur, wenn man Bitcoin als Währung sieht.</p>
-                    <p>
-                      <Fett>Die Schwankung.</Fett> Bitcoin schwankt heftig, das stimmt. Das macht es nicht haram, denn etwas Erlaubtes kann genauso
-                      schwanken wie etwas Verbotenes.
-                    </p>
-                    <p>
-                      <Fett>Keine Deckung, kein Staat.</Fett> Auch Papiergeld ist nicht durch einen echten Wert gedeckt. Gegen Bitcoin als Ware ist das kein
-                      starkes Argument.
-                    </p>
-                    <p>
-                      <Fett>Wohin es führt.</Fett> Das ist der Einwand mit Gewicht. Die Sorge: Gilt Bitcoin als erlaubt, greifen viele bald zu jeder Krypto bis
-                      zu den Meme-Coins.
-                    </p>
-                  </Text>
-                </section>
-
-                <section className="mt-14">
-                  <Ueber id="wenn-du-kaufst" />
-                  <Text>
-                    <p>
-                      <Fett>Kauf echte Coins.</Fett> Bei einem CFD wettest du nur auf den Kurs, ein Coin gehört dir nie.
-                    </p>
-                    <p>
-                      <Fett>Lass den Hebel weg.</Fett> Er ist ein Darlehen vom Broker und damit raus, egal wie Bitcoin selbst eingeordnet wird.
-                    </p>
-                    <p>
-                      <Fett>Nur Geld, das du lange nicht brauchst.</Fett> Krypto schwankt am stärksten. Steht dein Depot noch nicht, fang dort an. Das Depot
-                      ist für deinen Sparplan, nicht für Bitcoin.
-                    </p>
-                  </Text>
-                  {BTC && (
-                    <Tabelle
-                      kopf={[{ titel: "Kurs" }, { titel: "6 Monate", rechts: true }, { titel: "1 Jahr", rechts: true }, { titel: "5 Jahre", rechts: true }]}
-                      zeilen={[
-                        {
-                          schluessel: "bitcoin",
-                          name: "Bitcoin",
-                          unter: "in Euro",
-                          zellen: [BTC.r6m, BTC.r1j, BTC.r5j].map((w, i) => (
-                            <span key={i} className={w == null ? "text-muted-foreground" : w < 0 ? "text-loss" : "text-gain"}>
-                              {renditeText(w) ?? "–"}
-                            </span>
-                          )),
-                        },
-                      ]}
-                      quelle={`Yahoo Finance, Kurse in Euro, Stand ${kursStand}.`}
-                    />
-                  )}
-                  <Text>
-                    <p>
-                      Kurs und Sharia-Analyse findest du unter <TL to="/halal-anlagen/bitcoin">Bitcoin in der Anlagen-Datenbank</TL>.
-                    </p>
-                  </Text>
-                </section>
-
-                <section className="mt-12">
-                  <Ueber id="haeufige-fragen" />
-                  <div className="mt-4 max-w-[664px] border-b border-border">
-                    {FRAGEN.map((f, i) => (
-                      <details key={f.frage} open={i === 0} className="group border-t border-border">
-                        <summary className="flex min-h-[48px] cursor-pointer list-none items-start justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
-                          <h3 className="text-[18px] font-semibold leading-snug text-foreground">{f.frage}</h3>
-                          <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-foreground transition-transform group-open:rotate-180" aria-hidden />
-                        </summary>
-                        <p className="pb-5 text-[17px] leading-[1.65] text-foreground/75">
-                          {f.antwort}
-                          {f.link && (
-                            <>
-                              {" "}
-                              Mehr dazu: <TL to={f.link.to}>{f.link.text}</TL>
-                            </>
-                          )}
-                        </p>
-                      </details>
-                    ))}
-                  </div>
-                </section>
-
-                <section className="mt-12">
-                  <Ueber id="naechster-schritt" />
-                  <Text>
-                    <p>
-                      Leg zuerst einen Sparplan im Depot an. Welches Depot das kann und keine Zinsen aufs Guthaben zahlt, siehst du unter{" "}
-                      <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
-                    </p>
-                  </Text>
-                </section>
-
-                <AnbieterKasten titel="Depots für dein Fundament" anbieter={ANBIETER} />
-
-                <aside className="mt-12 border border-border p-5 md:p-6" aria-labelledby="ueber-den-autor">
-                  <Etikett>
-                    <span id="ueber-den-autor">Über den Autor</span>
-                  </Etikett>
-                  <div className="mt-3 flex flex-col gap-4 sm:flex-row">
-                    <img src={eliasPortrait} alt="Elias El-Gendy" width={72} height={72} loading="lazy" className="h-[72px] w-[72px] shrink-0 object-cover" />
-                    <div>
-                      <p className="text-[17px] font-semibold text-foreground">
-                        <Link to="/ueber-mich" className="hover:text-primary">
-                          Elias El-Gendy
-                        </Link>
-                      </p>
-                      <p className="mt-1 text-[15px] leading-relaxed text-foreground/75">{BIO}</p>
-                      <p className="mt-1 flex flex-wrap gap-x-5 text-[15px] [&>a]:inline-flex [&>a]:min-h-[44px] [&>a]:items-center">
-                        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-                          LinkedIn
-                        </a>
-                        <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-                          Instagram
-                        </a>
-                        <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-                          YouTube
-                        </a>
-                      </p>
-                    </div>
-                  </div>
-                </aside>
-
-                <aside className="mt-10" aria-labelledby="passt-dazu">
-                  <p id="passt-dazu" className="font-titel text-[22px] text-foreground">
-                    Passt dazu
-                  </p>
-                  <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-                    {PASST_DAZU.map((p) => (
-                      <li key={p.to}>
-                        <Link to={p.to} className="block h-full border border-border p-4 transition-colors hover:border-primary">
-                          <span className="block text-[16px] font-semibold text-foreground">{p.name}</span>
-                          <span className="mt-1 block text-[14px] text-muted-foreground">{p.text}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </aside>
-
-                <footer className="mt-8">
-                  <p className="text-[13px] leading-relaxed text-muted-foreground">
-                    * Werbung: Eröffnest du über meinen Link ein Depot, bekomme ich eine Provision, ohne Mehrkosten für dich.
-                  </p>
-                  <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>
-                </footer>
-              </div>
-            </article>
-          </div>
         </div>
-      </div>
-    </main>
-  );
-};
+        <Fliesstext>
+          <p>
+            <strong>Darum gibt es heute keine Antwort, die für alle gilt.</strong>
+          </p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.bitcoin.id}>{H.bitcoin.text}</H2>
+        <Fliesstext>
+          <p>Bei Bitcoin zählt, was du damit machst. Beim Kaufen sind die Gelehrten uneins, einiges andere fällt sicher weg.</p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Was du machst"
+            beschriftung="Was du mit Bitcoin machst und wie es eingeordnet wird: kaufen und behalten, mit Hebel handeln, CFDs auf den Kurs, Meme-Coins kaufen"
+            spalten={["Einordnung", "Warum"]}
+            zeilen={TUN.map((t) => ({ schluessel: t.tun, merkmal: t.tun, werte: [t.wie, t.warum] }))}
+          />
+        </div>
+        <Fliesstext>
+          <p>
+            <strong>Ob Bitcoin erlaubt ist, ist offen. Dass Hebel und Wetten wegfallen, ist es nicht.</strong>
+          </p>
+          <p>
+            Warum Wetten wegfallen, steht unter <TL to="/blog/maysir">Sportwetten haram?</TL> Wie es bei Hebel, Swap und Short aussieht, steht unter{" "}
+            <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
+          </p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.arten.id}>{H.arten.text}</H2>
+        <Fliesstext>
+          <p>Ein Gelehrter teilt Krypto in drei Arten. Jede ordnet er anders ein.</p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Art"
+            beschriftung="Drei Arten von Krypto: Bitcoin und Ether, Meme-Coins und digitales Zentralbankgeld mit Einordnung, Beschreibung und Grund"
+            spalten={["Einordnung", "Was es ist", "Warum"]}
+            zeilen={ARTEN.map((a) => ({ schluessel: a.art, merkmal: a.art, werte: [a.wie, a.was, a.warum] }))}
+          />
+        </div>
+      </section>
+
+      {/* Aufruf 2: Selbsttest der Depots (05-system Regel 15 b). */}
+      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
+
+      <section>
+        <H2 id={H.waehrung.id}>{H.waehrung.text}</H2>
+        <Fliesstext>
+          <p>
+            <strong>Eher eine Währung.</strong> Ein großer Gelehrter tendiert dazu, dass Bitcoin einer Währung am nächsten ist. Nur hat es kaum ein Land als Geld anerkannt.
+          </p>
+          <p>
+            <strong>Eher eine Ware.</strong> Andere große Gelehrte tendieren dazu, dass Bitcoin eine virtuelle Handelsware ist, also eine Ware und kein Geld.
+          </p>
+          <p>Klar ist der Fall beim digitalen Zentralbankgeld. Der Staat steht für den Wert, also gelten die Regeln für Geld.</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.halal.id}>{H.halal.text}</H2>
+        <Fliesstext>
+          <p>Das ist offen. Drei Argumente hörst du oft. Die Schwankung zählt nicht, die fehlende Deckung nur, wenn man Bitcoin als Währung sieht.</p>
+          <p>
+            <strong>Die Schwankung.</strong> Bitcoin schwankt heftig, das stimmt. Das macht es nicht haram, denn etwas Erlaubtes kann genauso schwanken wie etwas Verbotenes.
+          </p>
+          <p>
+            <strong>Keine Deckung, kein Staat.</strong> Auch Papiergeld ist nicht durch einen echten Wert gedeckt. Gegen Bitcoin als Ware ist das kein starkes Argument.
+          </p>
+          <p>
+            <strong>Wohin es führt.</strong> Das ist der Einwand mit Gewicht. Die Sorge: Gilt Bitcoin als erlaubt, greifen viele bald zu jeder Krypto bis zu den Meme-Coins.
+          </p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.kaufen.id}>{H.kaufen.text}</H2>
+        <Fliesstext>
+          <p>Ob Bitcoin halal ist, ist offen. Wenn du kaufen willst, zählen drei Dinge.</p>
+          <p>
+            <strong>Kauf echte Coins.</strong> Bei einem CFD wettest du nur auf den Kurs, ein Coin gehört dir nie.
+          </p>
+          <p>
+            <strong>Lass den Hebel weg.</strong> Er ist ein Darlehen vom Broker und damit raus, egal wie Bitcoin selbst eingeordnet wird.
+          </p>
+          <p>
+            <strong>Nur Geld, das du lange nicht brauchst.</strong> Krypto schwankt am stärksten. Steht dein Depot noch nicht, fang dort an.
+          </p>
+          <p>
+            Eine Übersicht der Börsen steht im <TL to={KRYPTO}>Krypto Börsen Vergleich</TL>. Kurs und Sharia-Analyse findest du unter{" "}
+            <TL to="/halal-anlagen/bitcoin">Bitcoin in der Anlagen-Datenbank</TL>.
+          </p>
+        </Fliesstext>
+        {BTC && (
+          <div className={TABELLE_KLASSE}>
+            <RuhigeTabelle
+              merkmalTitel="Kurs"
+              beschriftung={`Kursänderung von Bitcoin in Euro über 6 Monate, 1 Jahr und 5 Jahre, Yahoo Finance, Stand ${kursStand}`}
+              spalten={["6 Monate", "1 Jahr", "5 Jahre"]}
+              zeilen={[{ schluessel: "bitcoin", merkmal: "Bitcoin in Euro", werte: [BTC.r6m, BTC.r1j, BTC.r5j].map((w) => renditeText(w) ?? "keine Angabe") }]}
+            />
+          </div>
+        )}
+        <Fliesstext>
+          <p>Quelle: Yahoo Finance, Kurse in Euro, Stand {kursStand}.</p>
+        </Fliesstext>
+      </section>
+
+      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
+      <Base44Aufruf
+        form="eins"
+        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
+        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen.`}
+        knopfText={`Zu ${NR_EINS.name}`}
+        ziel={NR_EINS.link!}
+        partner
+        logos={[NR_EINS_LOGO]}
+        stelle="text-nr1"
+      />
+
+      <PartnerHinweis />
+
+      <section id="faq">
+        <H2 id={H.fragen.id}>{H.fragen.text}</H2>
+        <FragenOffen fragen={FRAGEN} />
+      </section>
+    </Base44Seite>
+  </main>
+);
 
 export default IstBitcoinHalal;

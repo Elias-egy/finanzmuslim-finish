@@ -1,427 +1,516 @@
-import Seo, { beitragJsonLd } from "@/components/Seo";
-import BeitragSeite, { type BeitragAbschnitt, type BeitragFrage } from "@/components/BeitragSeite";
-import { IlluHandel, IlluZins } from "@/components/illu";
+import Seo from "@/components/Seo";
+import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
+import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
 import {
-  B,
-  Begriff,
-  Beispiel,
-  Bild,
-  Checkliste,
-  Frage,
-  Gegenueber,
-  Hinweis,
-  L,
-  Merksatz,
-  PasstDazu,
-  Schritte,
-} from "@/components/beitrag";
+  Base44Aufruf,
+  Base44AufrufRechts,
+  Base44Inhalt,
+  Base44Kopf,
+  Base44Schluss,
+  Base44Seite,
+  Base44Titelbild,
+  PartnerHinweis,
+  SELBSTTEST_TEXT,
+  type InhaltEintrag,
+  selbsttestTitel,
+} from "@/components/blog/bestenlisteBase44";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
+import { TITELBILD_F_JPG } from "@/data/titelbilder";
+import { IlluHandel, IlluZins } from "@/components/illu";
 
-const abschnitte: BeitragAbschnitt[] = [
-  {
-    id: "worum-es-geht",
-    titel: "Was ist Riba?",
-    inhalt: (
-      <>
-        <p>
-          Das Zinsverbot heißt auf Arabisch <B>Riba</B>. Übersetzt bedeutet das Wort Zuwachs oder Vermehrung.
-          Gemeint ist eine ganz bestimmte Art von Zuwachs:
-        </p>
-        <Merksatz>Geld, das mehr wird, nur weil Zeit vergeht.</Merksatz>
-        <p>
-          Du leihst jemandem 100 Euro und willst 110 zurück. Für die zusätzlichen 10 Euro hat niemand
-          gearbeitet, niemand etwas hergestellt und niemand ein Risiko getragen. Sie entstehen allein daraus,
-          dass ein Jahr vergangen ist.
-        </p>
-        <p>
-          Genau das ist der Kern. Nicht Gewinn ist verboten, nicht Handel, nicht Reichtum. Verboten ist der
-          Zuwachs ohne Gegenleistung und ohne Risiko.
-        </p>
-        <Bild text="Links und rechts steht dasselbe Geld. Der einzige Unterschied ist die Zeit dazwischen. Genau das meint das Zinsverbot. Der arabische Begriff dafür ist Riba.">
-          <IlluZins />
-        </Bild>
-      </>
-    ),
-  },
-  {
-    id: "missverstaendnis-zeit",
-    titel: "Das große Missverständnis: Zeit darf Geld kosten",
-    inhalt: (
-      <>
-        <Frage>Wenn Geld nicht durch Zeit wachsen darf, ist dann jeder Ratenkauf verboten?</Frage>
-        <p>
-          Nein, und dieses Missverständnis richtet mehr Schaden an als fast jedes andere. Es ist nicht die
-          Zeit an sich, die das Problem ist. Das Problem ist <B>Zeit gegen Geld im Darlehen</B>. Wer Geld
-          verleiht und mehr Geld zurückverlangt, macht Riba. Wer eine <B>Ware</B> verkauft und für die
-          Ratenzahlung einen höheren Preis nimmt, macht Handel.
-        </p>
-        <Beispiel
-          titel="Zweimal Zeit, zwei Urteile"
-          rechnung={[
-            "Erlaubt: Sofa bar 1.000 € oder in Raten 1.200 €, du wählst vor dem Vertrag",
-            "Verboten: Bank leiht dir 1.000 €, du zahlst 1.200 € zurück",
-          ]}
-          ergebnis="Im ersten Fall wird eine Ware verkauft. Im zweiten wird Geld verliehen."
-        >
-          <p>
-            Beim Ratenkauf muss der Preis vor Vertragsschluss feststehen und darf danach nicht mehr steigen.
-            {/* SEO93 (h5, Regel SEO54): vor dem ersten Kasten nur der Vergleich; der Beitrag Ratenzahlung steht unten unter „Passt dazu“. */}
-          </p>
-        </Beispiel>
-        <Merksatz>Nicht die Zeit ist verboten, sondern der Aufschlag auf geliehenes Geld.</Merksatz>
-      </>
-    ),
-  },
-  {
-    id: "quellen",
-    titel: "Wo das herkommt",
-    inhalt: (
-      <>
-        <p>
-          Das Verbot steht mehrfach im Quran. Die bekannteste Stelle ist <B>Sure 2, Vers 275</B>. Dort wird
-          der Handel ausdrücklich erlaubt und der Zins ausdrücklich davon abgegrenzt. Das ist der wichtigste
-          Satz für das Verständnis: Es geht nicht darum, Geld zu vermehren, sondern darum, wie.
-        </p>
-        <p>
-          In den <B>Versen 278 und 279</B> derselben Sure wird es deutlicher. Wer nicht davon ablässt, dem
-          wird Krieg von Gott und seinem Gesandten angekündigt. Diese Schärfe findet sich im Quran bei kaum
-          einem anderen Thema im Bereich des Geldes. Zugleich steht dort, dass man sein eingesetztes Kapital
-          behalten darf. Man soll niemanden ausbeuten und selbst nicht ausgebeutet werden.
-        </p>
-        <p>
-          In der Überlieferung des Propheten Muhammad ﷺ wird das ausgeweitet. Ein bekannter Bericht nennt nicht nur den,
-          der Zinsen nimmt, sondern auch den, der sie zahlt, den, der den Vertrag aufschreibt, und die Zeugen.
-        </p>
-        <Hinweis titel="Warum das für dich praktisch wird: Bürgschaft">
-          <p>
-            Aus diesem Bericht leiten Gelehrte ab, dass auch das Mitwirken zählt. Der häufigste Fall in
-            deutschen Familien: Eltern bürgen für den Zinskredit ihrer Kinder oder unterschreiben mit. Wer
-            mitunterschreibt, steht mit im Vertrag, und das ist etwas anderes als danebenzustehen.
-          </p>
-        </Hinweis>
-        <p>
-          Das ist bewusst kurz gehalten und ohne wörtliche Übersetzung. Wer die Stellen genau lesen will,
-          sollte sie in einer Ausgabe mit Kommentar nachschlagen oder mit jemandem durchgehen, der sich damit
-          auskennt.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "zwei-arten",
-    titel: "Es gibt zwei Arten, und beide begegnen dir im Alltag",
-    inhalt: (
-      <>
-        <p>Islamische Gelehrte unterscheiden zwei Formen. Die Namen musst du dir nicht merken, die Unterschiede schon.</p>
-        <Begriff wort="Zins auf Zeit" arabisch="Riba an-Nasi'a">
-          Der Fall, den jeder kennt. Kredit, Dispo, Tagesgeld, Festgeld, Bausparvertrag. Geld wird verliehen
-          und kommt größer zurück.
-        </Begriff>
-        <Begriff wort="Ungleicher Tausch" arabisch="Riba al-Fadl">
-          Betrifft bestimmte Waren, vor allem Gold, Silber und einige Grundnahrungsmittel. Tauscht man
-          Gleiches gegen Gleiches, muss die Menge gleich sein und die Übergabe sofort erfolgen. Deshalb gelten
-          beim <L to="/blog/halal-gold-kaufen">Goldkauf</L> besondere Regeln.
-        </Begriff>
-        <p>
-          Für den Alltag in Deutschland ist die erste Form die wichtigere. Sie steckt in fast jedem
-          Bankprodukt. Und sie hat zwei Gesichter, die man auseinanderhalten sollte:
-        </p>
-        <Schritte
-          schritte={[
-            {
-              titel: "Der Aufschlag beim Abschluss",
-              text: "Du leihst 10.000 Euro und schuldest 11.500. Der Aufschlag steht schon im Vertrag. Das ist der Fall, an den jeder denkt.",
-            },
-            {
-              titel: "Der Aufschlag beim Verzug",
-              text: "Du kannst eine Rate nicht zahlen, und die Schuld wird dafür erhöht. Genau das war die Form, die zur Zeit der Offenbarung üblich war: Kannst du nicht zahlen, zahlst du mehr. Sie ist bis heute in Verzugszinsen und Mahngebühren eingebaut, und sie ist der Grund, warum Schulden von selbst wachsen.",
-            },
-          ]}
-        />
-      </>
-    ),
-  },
-  {
-    id: "betroffen",
-    titel: "Was betroffen ist und was nicht",
-    inhalt: (
-      <>
-        <p>
-          Viele meinen, im Islam sei fast alles rund ums Geld verboten. Das Gegenteil stimmt. Der allergrößte
-          Teil des Wirtschaftslebens ist ausdrücklich erlaubt.
-        </p>
-        <Gegenueber
-          links={{
-            titel: "Zins, also betroffen",
-            ton: "rot",
-            punkte: [
-              "Ratenkredit und Autokredit",
-              "Dispo auf dem Girokonto",
-              "Tagesgeld, Festgeld, Sparbuch",
-              "Bausparvertrag",
-              "Klassische Lebens- und Rentenversicherung",
-              "Anleihen mit festem Kupon",
-              "Kreditkarte mit Teilzahlung",
-              "Verzugszinsen und Mahnaufschläge",
-            ],
-          }}
-          rechts={{
-            titel: "Kein Zins, also erlaubt",
-            ton: "gruen",
-            punkte: [
-              "Handel, kaufen und verkaufen",
-              "Ratenkauf beim Händler mit festem Preis",
-              "Miete und Vermietung",
-              "Gewinn aus einem Unternehmen",
-              "Aktien, wenn die Firma geprüft ist",
-              "Lohn für Arbeit",
-              "Gewinnbeteiligung mit geteiltem Risiko",
-              "Ein zinsloses Darlehen unter Freunden",
-            ],
-          }}
-        />
-        <p>
-          Der Unterschied ist immer derselbe. Wo jemand ein Risiko trägt oder eine Leistung erbringt, ist der
-          Ertrag verdient. Wo jemand nur wartet, ist er es nicht.{" "}
-          {/* SEO106 (Umbau-Karte zinsen-im-islam): belegt in belege/islamische-bank.md Nr. 14 (Murabaha, Kauf mit Gewinnaufschlag) und Nr. 27 (Ijara, Miete). */}
-          {/* SEO106 K-Korr2 (Prüfung 4, S3): auf das zurückgenommen, was Nr. 14 und Nr. 28 tragen. */}
-          Mit solchen Verträgen arbeitet das islamische Finanzwesen, auf Englisch Islamic Banking, etwa mit dem Kauf mit
-          offenem Aufschlag (Murabaha) oder der Miete (Idschara).
-        </p>
-        {/* SEO106 (Linkplan): Zubringer für den Leasing-Beitrag (4 eingehende Links). */}
-        <p>
-          Wie das beim Leasing aussieht, steht in <L to="/blog/ist-leasing-haram">Ist Leasing haram?</L>
-        </p>
-        <Bild text="Beim Handel geben beide Seiten etwas her. Genau das unterscheidet ihn vom Zins, wo nur eine Seite wartet.">
-          <IlluHandel />
-        </Bild>
-      </>
-    ),
-  },
-  {
-    id: "warum",
-    titel: "Warum sind Zinsen haram?",
-    inhalt: (
-      <>
-        <Frage>Was ist so schlimm daran, wenn beide freiwillig unterschreiben?</Frage>
-        <p>
-          Die Frage kommt oft, gerade von jüngeren Leuten, und sie ist berechtigt. Es gibt mehrere
-          Begründungen, die Gelehrte anführen.
-        </p>
-        <p>
-          <B>Das Risiko wird einseitig verteilt.</B> Wer Zinsen bekommt, verdient unabhängig davon, ob das
-          Geschäft des anderen läuft. Geht es schief, trägt es der eine allein. Bei einer Gewinnbeteiligung
-          tragen beide.
-        </p>
-        <p>
-          <B>Geld arbeitet nicht.</B> Geld ist ein Tauschmittel, kein Produktionsmittel. Wer aus Geld allein
-          mehr Geld macht, hat nichts geschaffen, was vorher nicht da war. Was er bekommt, kommt von jemand
-          anderem.
-        </p>
-        <p>
-          <B>Es trifft die Falschen.</B> Zinsen zahlt, wer Geld braucht. Zinsen bekommt, wer welches übrig
-          hat. Über die Zeit fließt Vermögen zuverlässig von unten nach oben.
-        </p>
-        <p>
-          <B>Schulden wachsen von selbst.</B> Wer einmal in Verzug gerät, kommt schwer wieder heraus, weil die
-          Summe weiterläuft, auch wenn er nichts tut.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "was-tun",
-    titel: "Was tun, wenn du schon Zinsen hast?",
-    inhalt: (
-      <>
-        <p>
-          Fast jeder, der in Deutschland ein Konto hat, hatte schon Zinsen. Das ist kein Grund für Panik und
-          schon gar nicht für Verzweiflung.
-        </p>
-        <Schritte
-          schritte={[
-            {
-              titel: "Aufhören, nicht ausrechnen",
-              text: "Dispo auf null setzen, Zinsgutschriften abbestellen, verzinste Konten auflösen, laufende Kredite so schnell wie möglich ablösen. Was künftig nicht mehr anfällt, muss auch nicht bereinigt werden.",
-            },
-            {
-              titel: "Den Betrag ausrechnen",
-              text: "Was schon angefallen ist, findest du auf der Jahressteuerbescheinigung oder im Kontoauszug. Eine grobe Schätzung ist besser als gar nichts.",
-            },
-            {
-              titel: "Weitergeben, ohne Lohn zu erwarten",
-              text: "Der Betrag wird abgegeben. Das ist keine Spende und zählt nicht als Zakat. Du entledigst dich eines Betrags, der dir nicht zusteht.",
-            },
-          ]}
-        />
-        <Hinweis titel="Wohin das Geld darf und wohin nicht">
-          <p>
-            Hier machen viele denselben Fehler. Zinsgeld gehört <B>nicht</B> in den Moscheebau und nicht in
-            Korankopien. Ehrenhafte Zwecke werden von Gelehrten ausdrücklich ausgeschlossen. Was geht: Essen
-            und Trinken für Arme, Verbrauchsgüter, direkte Hilfe für Bedürftige. Und ein Punkt, den man leicht
-            übersieht: Es reicht nicht, das Geld beiseitezulegen. Wer es liegen lässt, hält es weiterhin.
-          </p>
-        </Hinweis>
-        <p>
-          <B>Beim Kredit wird es schwieriger.</B> Wer in einem laufenden Vertrag steckt, sollte prüfen, ob
-          eine vorzeitige Ablösung möglich ist und was sie kostet. Wo das nicht geht, zahlt man wie vereinbart
-          weiter. Einen Vertrag zu brechen und in noch größere Not zu geraten, ist keine Lösung. Das Ziel ist
-          der Ausstieg, nicht der Zusammenbruch. Bei größeren Beträgen und bei einer laufenden Baufinanzierung
-          gehört das besprochen, mit einem Gelehrten und mit jemandem, der die Zahlen versteht.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "missverstaendnisse",
-    titel: "Drei Missverständnisse",
-    inhalt: (
-      <>
-        <Checkliste
-          punkte={[
-            {
-              art: "nein",
-              text: (
-                <>
-                  <B>„Ohne Zinsen verliere ich durch die Inflation.“</B> Das ist ein echtes Problem, aber kein
-                  Argument für Zinsen. Es ist ein Argument dagegen, Geld auf dem Konto liegen zu lassen. Wer
-                  sein Geld in Sachwerte legt, also in Anteile an Firmen, in Gold oder in Immobilien, entgeht
-                  der Inflation ohne einen einzigen Zins.
-                </>
-              ),
-            },
-            {
-              art: "nein",
-              text: (
-                <>
-                  <B>„Es gibt in Deutschland keine Alternative.“</B> Für den Kredit stimmt das weitgehend, das
-                  Angebot ist dünn. Beim Anlegen stimmt es nicht. Geprüfte Fonds, Aktien und Gold sind über
-                  jedes normale Depot erreichbar. Was fehlt, ist die Information, nicht das Produkt.
-                </>
-              ),
-            },
-            {
-              art: "nein",
-              text: (
-                <>
-                  <B>„Ein bisschen Zins ist doch nicht so schlimm.“</B> Diese Abwägung steht niemandem außer
-                  dir selbst zu, und sie ist auch nicht nötig. Bei den meisten Verträgen liegt die zinsfreie
-                  Alternative direkt daneben und kostet nichts extra.
-                </>
-              ),
-            },
-          ]}
-        />
-        {/* SEO106 (Linkplan): Zubringer für Gharar (5 eingehende Links). */}
-        <p>
-          Was Unsicherheit in einem Vertrag bedeutet, steht in <L to="/blog/gharar">Gharar</L>.
-        </p>
-      </>
-    ),
-  },
+/**
+ * /blog/zinsen-im-islam, Umbau in die Form „Wissensbeitrag und Erklärer“ (SEO107 Nacht, 06.12.2026, Bau-Helfer W4, Zeile L38 der Bauliste,
+ * Blatt 05-system.md Abschnitt 3.4 und 4): Hauptwort „Zinsen im Islam“ (zinsen islam 210 und zinsen im islam 210 Suchen, KD 25; Schreibweise
+ * „im“ nach titel.tsv) wortgleich vorn in Title, H1 und erstem Satz, Nebenwörter „riba“ (1.000), „sind zinsen haram“ (110), „riba islam“ (170) als
+ * Frage-H2 und im Text, drei Aufrufe (Top 3, Selbsttest, Platz 1 von den Depots), Karte rechts, Schluss.
+ * Gleiche Datei, gleicher Default-Export, gleiche Adresse. Zahlen kommen aus dem Depot-Vergleich (depotRatgeber), nie von Hand.
+ * „riba“ gehört nur dieser Seite: /wissen/was-ist-riba leitet hierher weiter (src/data/routen.ts Z. 316), WasIstRiba.tsx hat keine eigene Route.
+ * Religiöse Aussagen sind die des alten Beitrags in der Sache gleich, mit ihrer Quelle (docs/blog/pruefer-seo106/zinsen-im-islam.txt.belege.md);
+ * neu ist keine. Notiz: Vault data/seo/nacht-2026-12-06/bau-w4.md.
+ */
+
+const PFAD = "/blog/zinsen-im-islam";
+const URL_VOLL = `${SITE}${PFAD}`;
+const DEPOT = "/vergleich/depot";
+const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
+const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const RECHTSHINWEIS =
+  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechts- oder Anlageberatung. Quranstellen sind sinngemäß wiedergegeben und nicht wörtlich übersetzt. Innerhalb der Rechtsschulen gibt es zu einzelnen Punkten abweichende Auffassungen, besonders beim Umgang mit bereits bestehenden Verträgen und bei der Verwendung des Zinsbetrags. Die Zahlen in den Beispielen sind erfunden.";
+const TABELLE_KLASSE =
+  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+
+/* ------------------------------------------------------------------ */
+/* Daten                                                               */
+/* ------------------------------------------------------------------ */
+
+/** Nr. 1 des Depot-Vergleichs (S Broker), Name, Partnerlink und Platz kommen aus den Daten. */
+const nr1 = topDrei()[0];
+const NR_EINS = nr1.anbieter;
+const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
+
+/** Aussagen, die fest im Text stehen und nur gelten, solange die Daten sie tragen (Test zinsenImIslam.test.tsx). */
+export const DATEN_AUSSAGEN = {
+  /** Die Nr. 1 des Depot-Vergleichs hat Partnerlink (Block 3, Karte rechts, Schluss) */
+  nrEinsMitLink: Boolean(NR_EINS.link),
+  /** Der Antwortsatz nennt eine Zahl der Depots ohne Zinsen laut Anbieter */
+  depotZahlDa: depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
+};
+
+/* ------------------------------------------------------------------ */
+/* Titel, Meta                                                         */
+/* ------------------------------------------------------------------ */
+
+/**
+ * H1: Hauptwort „Zinsen im Islam“ vorn (Bauliste L38), danach die gemessene Frage der Live-Fassung „was Riba ist“ (nebenwort riba 1.000) und
+ * „sind zinsen haram“ (110); Jahr nur in der H1 (05-system Regel 4, Muslim-Thema). der Zusatz „Riba …“ aus titel.tsv Variante 2 bleibt ohne das Nie-Wort aus Regel 32.
+ */
+export const TITEL = "Zinsen im Islam 2026: Was ist Riba und warum sind Zinsen haram?";
+/** Title-Tag: der Stand des Zweigs (SEO106 B13 Paket 1), 58 Zeichen, ohne Jahr. */
+export const TITLE_TAG = "Zinsen im Islam: Was ist Riba und warum sind Zinsen haram?";
+export const META =
+  "Zinsen im Islam: Riba ist Geld, das nur mehr wird, weil Zeit vergeht. Sieh, was darunter fällt, was nicht, und was du tust, wenn du schon Zinsen bekommen hast.";
+
+const H = {
+  kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
+  riba: { id: "was-ist-riba", text: "Was ist Riba?" },
+  haram: { id: "sind-zinsen-haram", text: "Sind Zinsen haram?" },
+  warum: { id: "warum-sind-zinsen-haram", text: "Warum sind Zinsen haram?" },
+  zeit: { id: "aufschlag-fuer-zeit", text: "Ist jeder Aufschlag für spätere Zahlung Zins?" },
+  arten: { id: "zwei-arten-von-riba", text: "Welche zwei Arten von Riba gibt es?" },
+  vertraege: { id: "welche-vertraege", text: "Welche Verträge fallen unter Zinsen und welche nicht?" },
+  tun: { id: "was-tun-bei-zinsen", text: "Was tue ich, wenn ich schon Zinsen bekommen habe?" },
+  alternative: { id: "alternative-zu-zinsen", text: "Gibt es in Deutschland eine Alternative zu Zinsen?" },
+  fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Zinsen im Islam" },
+} as const;
+
+const INHALT: InhaltEintrag[] = [
+  { id: H.kurz.id, titel: H.kurz.text },
+  { id: H.riba.id, titel: H.riba.text },
+  { id: H.haram.id, titel: H.haram.text },
+  { id: H.warum.id, titel: H.warum.text },
+  { id: H.zeit.id, titel: H.zeit.text },
+  { id: H.arten.id, titel: H.arten.text },
+  { id: H.vertraege.id, titel: H.vertraege.text },
+  { id: H.tun.id, titel: H.tun.text },
+  { id: H.alternative.id, titel: H.alternative.text },
+  { id: H.fragen.id, titel: H.fragen.text },
 ];
 
-const faq: BeitragFrage[] = [
-  {
-    frage: "Sind Zinsen im Islam haram?",
-    antwort:
-      "Ja. Das Verbot steht im Quran, unter anderem in Sure 2, Vers 275 sowie 278 und 279. Gemeint ist Geld, das allein durch Zeitablauf mehr wird. Handel, Miete, Lohn und Gewinnbeteiligung sind davon ausdrücklich nicht betroffen.",
-  },
-  {
-    frage: "Ist jeder Aufschlag für spätere Zahlung Zins?",
-    antwort:
-      "Nein. Verboten ist der Aufschlag auf geliehenes Geld. Verkauft dir ein Händler eine Ware in Raten zu einem höheren Preis, ist das Handel, solange der Preis vor Vertragsschluss feststeht und danach nicht mehr steigt. Sobald eine Bank dazwischentritt und Geld verleiht, ist es wieder Zins.",
-  },
+/* ------------------------------------------------------------------ */
+/* Fragen                                                              */
+/* ------------------------------------------------------------------ */
+
+export const FRAGEN: Frage[] = [
   {
     frage: "Sind auch Zinsen haram, die ich bekomme, ohne sie zu wollen?",
-    antwort:
-      "Bei einem Girokonto fallen Gutschriften manchmal ohne dein Zutun an. Sie werden ausgerechnet und weggegeben, und die Verzinsung wird abgestellt. Anders liegt es bei Tagesgeld, Festgeld und Sparbuch: Dort ist nicht nur der Ertrag das Problem, sondern das Konto selbst, denn du hast es genau dafür eröffnet. Die Zinsen wegzugeben macht ein solches Konto nicht in Ordnung.",
+    antwort: [
+      "Bei einem Girokonto fallen Gutschriften manchmal ohne dein Zutun an. Sie werden ausgerechnet und weggegeben, und die Verzinsung wird abgestellt.",
+      "Anders liegt es bei Tagesgeld, Festgeld und Sparbuch: Dort ist nicht nur der Ertrag das Problem, sondern das Konto selbst, denn du hast es genau dafür eröffnet. Die Zinsen wegzugeben macht ein solches Konto nicht in Ordnung.",
+    ],
   },
   {
     frage: "Darf ich Zinsgeld an die Moschee spenden?",
-    antwort:
-      "Nach verbreiteter Auffassung nicht. Ehrenhafte Zwecke wie Moscheebau oder Korankopien werden ausgeschlossen. Üblich ist die Weitergabe an Bedürftige und für Verbrauchsgüter, etwa Essen und Trinken. Wichtig ist auch: Das Geld muss wirklich weitergegeben werden, es beiseitezulegen genügt nicht.",
+    antwort: [
+      "Nach verbreiteter Auffassung nicht. Ehrenhafte Zwecke wie Moscheebau oder Korankopien werden ausgeschlossen.",
+      "Üblich ist die Weitergabe an Bedürftige und für Verbrauchsgüter, etwa Essen und Trinken. Wichtig ist auch: Das Geld muss wirklich weitergegeben werden, es beiseitezulegen genügt nicht.",
+    ],
   },
   {
     frage: "Darf ich für einen Zinskredit bürgen?",
-    antwort:
-      "Wer mitunterschreibt, steht mit im Zinsvertrag. Aus dem bekannten Bericht, der neben dem Zinsnehmer auch den Zahler, den Schreiber und die Zeugen nennt, leiten Gelehrte ab, dass auch das Mitwirken zählt. Das trifft besonders Eltern, die für ihre Kinder unterschreiben sollen.",
+    antwort: [
+      "Wer mitunterschreibt, steht mit im Zinsvertrag. Aus dem bekannten Bericht, der neben dem Zinsnehmer auch den Zahler, den Schreiber und die Zeugen nennt, leiten Gelehrte ab, dass auch das Mitwirken zählt.",
+      "Das trifft besonders Eltern, die für ihre Kinder unterschreiben sollen.",
+    ],
   },
   {
     frage: "Was ist mit Zinsen, die ich in Deutschland zahlen muss, etwa Verzugszinsen vom Amt?",
-    antwort:
-      "Was der Staat oder ein Gläubiger einseitig auferlegt, hast du nicht vereinbart. Viele Gelehrte behandeln das anders als einen freiwillig geschlossenen Zinsvertrag. Sicher ist: vermeiden, wo es geht.",
+    antwort: [
+      "Was der Staat oder ein Gläubiger einseitig auferlegt, hast du nicht vereinbart. Ob es wie ein freiwillig geschlossener Zinsvertrag zählt, entscheidet diese Seite nicht.",
+      "Sicher ist: vermeiden, wo es geht.",
+    ],
   },
   {
     frage: "Ist die Inflation nicht auch eine Art Zins?",
-    antwort:
-      "Nein. Inflation ist ein Kaufkraftverlust, kein vereinbarter Zuwachs zwischen zwei Vertragsparteien. Sie ist ein Grund, sein Geld anzulegen, aber keine Rechtfertigung für Zinsen.",
+    antwort: [
+      "Nein. Inflation ist ein Kaufkraftverlust, kein vereinbarter Zuwachs zwischen zwei Vertragsparteien.",
+      "Sie ist ein Grund, sein Geld anzulegen, aber keine Rechtfertigung für Zinsen.",
+    ],
+  },
+  {
+    frage: "Verliere ich ohne Zinsen nicht Geld durch die Inflation?",
+    antwort: [
+      "Das ist ein echtes Problem, aber kein Argument für Zinsen. Es ist ein Argument dagegen, Geld auf dem Konto liegen zu lassen.",
+      "Wer sein Geld in Sachwerte legt, also in Anteile an Firmen, in Gold oder in Immobilien, hält gegen die Inflation, ohne dass er Geld verleiht.",
+    ],
   },
 ];
 
-const beschreibung =
-  "Zinsen sind im Islam Riba, und Riba ist verboten. Welche Verträge darunter fallen und was du mit Zinsen machst, die du schon bekommen hast, Schritt für Schritt.";
+/* ------------------------------------------------------------------ */
+/* Schema                                                              */
+/* ------------------------------------------------------------------ */
 
-/** B13 Paket 1 (S/umstellen.tsv Z. 15): Hauptwort „zinsen im islam“ (210, KD 23, Wahl aus Sprachgefühl statt „islam zinsen“, P1 H15),
- *  dazu die gemessenen Fragen „warum sind zinsen haram“ (140) und „riba islam“ (170) als Frage in Title und H2. */
-export const SEO_TITEL = "Zinsen im Islam: Was ist Riba und warum sind Zinsen haram?";
-export const TITEL = "Zinsen im Islam: Was ist Riba?";
+const graph = () => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": `${URL_VOLL}#beitrag`,
+      headline: TITEL,
+      description: META,
+      image: `${SITE}${TITELBILD_F_JPG}`,
+      mainEntityOfPage: URL_VOLL,
+      url: URL_VOLL,
+      author: { "@id": `${SITE}/ueber-mich#elias` },
+      publisher: { "@id": `${SITE}/#organization` },
+      isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "finanzmuslim Blog", url: `${SITE}/blog` },
+      datePublished: VEROEFFENTLICHT.iso,
+      dateModified: AKTUALISIERT.iso,
+      inLanguage: "de-DE",
+    },
+    faqSchema(FRAGEN, URL_VOLL),
+    brotkrumenSchema({ rubrik: "Depot", rubrikZiel: DEPOT, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
+    {
+      "@type": "Person",
+      "@id": `${SITE}/ueber-mich#elias`,
+      name: "Elias El-Gendy",
+      jobTitle: "Gründer von finanzmuslim",
+      description: BIO,
+      url: `${SITE}/ueber-mich`,
+      image: `${SITE}/elias-el-gendy.webp`,
+      worksFor: { "@id": `${SITE}/#organization` },
+      knowsAbout: ["Riba", "Zinsen im Islam", "Islamic Finance", "Halal Investieren", "Depot"],
+      sameAs: PROFILE,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE}/#organization`,
+      name: "finanzmuslim",
+      url: SITE,
+      logo: `${SITE}/apple-touch-icon.png`,
+      sameAs: [INSTAGRAM, "https://www.tiktok.com/@finanz.muslim", YOUTUBE, LINKEDIN_FIRMA],
+    },
+  ],
+});
+
+const SCHLUSS = {
+  titel: "Dein erstes Halal-Depot, ohne Zinsen aufs Guthaben",
+  knopfText: "Ich möchte starten",
+  ziel: NR_EINS.link!,
+  partner: true,
+};
+
+/* ------------------------------------------------------------------ */
+/* Seite                                                               */
+/* ------------------------------------------------------------------ */
 
 const ZinsenImIslam = () => (
-  <>
-    <Seo
-      title={SEO_TITEL}
-      description={beschreibung}
-      path="/blog/zinsen-im-islam"
-      jsonLd={beitragJsonLd({
-        titel: TITEL,
-        beschreibung,
-        path: "/blog/zinsen-im-islam",
-        datePublished: "16. August 2026",
-        dateModified: "5. Dezember 2026",
-        faq,
-      })}
-    />
-    <BeitragSeite
-      slug="zinsen-im-islam"
-      titel={TITEL}
-      untertitel="Der Begriff, an dem alles andere hängt. Und das Missverständnis, das die meisten mitschleppen."
-      kurzGesagt={[
-        "Verboten ist Geld, das mehr wird, nur weil Zeit vergeht.",
-        "Nicht die Zeit ist das Problem, sondern der Aufschlag auf geliehenes Geld. Ein Ratenkauf beim Händler ist Handel.",
-        "Handel, Miete, Lohn und Gewinnbeteiligung sind ausdrücklich erlaubt.",
-        "Betroffen sind Kredit, Dispo, Tagesgeld, Festgeld, Bausparvertrag und auch Verzugszinsen.",
-        "Wer schon Zinsen hat: erst abstellen, dann den Betrag weitergeben, aber nicht an Moschee oder Koran.",
-        "Wer mitbürgt, steht mit im Vertrag.",
-      ]}
-      abschnitte={abschnitte}
-      faq={faq}
-      datePublished="16. August 2026"
-      dateModified="5. Dezember 2026"
-      boxMitteNach={4}
-      rechtshinweis="Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechts- oder Anlageberatung. Quranstellen sind sinngemäß wiedergegeben und nicht wörtlich übersetzt. Innerhalb der Rechtsschulen gibt es zu einzelnen Punkten abweichende Auffassungen, besonders beim Umgang mit bereits bestehenden Verträgen und bei der Verwendung des Zinsbetrags. Die Zahlen in den Beispielen sind erfunden."
-      boxOben={{
-        kategorie: "Vorlage",
-        ueberschrift: "Welche deiner Verträge betroffen sind",
-        linkZiel: "/vorlagen/vertrags-ampel/voll-6kd2",
-        text: "Grün, gelb oder rot für zwölf Verträge aus dem Alltag.",
-        knopf: "Zum Halal Vertrags-Check",
-      }}
-      boxMitte={{
-        kategorie: "Depot",
-        ueberschrift: "Anlegen, ohne dass Zinsen mitlaufen",
-        linkZiel: "/vergleich/depot",
-      }}
+  <main className="bg-background">
+    <Seo title={TITLE_TAG} description={META} path={PFAD} image={`${SITE}${TITELBILD_F_JPG}`} jsonLd={graph()} />
+    <Base44Seite
+      kopf={
+        <Base44Kopf
+          titel={TITEL}
+          bild={<Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />}
+          veroeffentlicht={VEROEFFENTLICHT}
+          aktualisiert={AKTUALISIERT}
+          url={URL_VOLL}
+          rubrik="Depot"
+          rubrikZiel={DEPOT}
+        />
+      }
+      inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
+      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
+      fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      <PasstDazu
-        punkte={[
-          { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "der Fall, der im Alltag am häufigsten vorkommt." },
-          { to: "/blog/girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen", text: "was du an deinem Konto in zehn Minuten umstellen kannst." },
-          { to: "/blog/haus-kaufen-ohne-zinsen", name: "Haus kaufen ohne Zinsen", text: "wie das bei der größten Anschaffung des Lebens aussieht." },
-          { to: "/blog/halal-kredit", name: "Halal Kredit", text: "welche Verträge einen Kredit ersetzen können." },
-        ]}
+      {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
+      <Fliesstext>
+        <p data-antwort-zuerst="">
+          Zinsen im Islam: Verboten ist Geld, das nur mehr wird, weil Zeit vergeht. Das Verbot heißt Riba. {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen,
+          zum Beispiel bei {NR_EINS.name}.
+        </p>
+        <p>
+          Welche Depots das sind, steht unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Für dein Girokonto lies{" "}
+          <TL to="/blog/girokonto-ohne-zinsen">Girokonto ohne Zinsen</TL>.
+        </p>
+      </Fliesstext>
+
+      <section>
+        <H2 id={H.kurz.id}>{H.kurz.text}</H2>
+        <Fliesstext>
+          <ul>
+            <li>Verboten ist Geld, das mehr wird, nur weil Zeit vergeht.</li>
+            <li>Nicht die Zeit ist das Problem, sondern der Aufschlag auf geliehenes Geld. Ein Ratenkauf beim Händler ist Handel.</li>
+            <li>Handel, Miete, Lohn und Gewinnbeteiligung sind ausdrücklich erlaubt.</li>
+            <li>Betroffen sind Kredit, Dispo, Tagesgeld, Festgeld, Bausparvertrag und auch Verzugszinsen.</li>
+            <li>Wer schon Zinsen hat: erst abstellen, dann den Betrag weitergeben, aber nicht an Moschee oder Koran. Wer mitbürgt, steht mit im Vertrag.</li>
+          </ul>
+        </Fliesstext>
+      </section>
+
+      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
+      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-vorn" />
+
+      <section>
+        <H2 id={H.riba.id}>{H.riba.text}</H2>
+        <Fliesstext>
+          <p>
+            Das Zinsverbot heißt auf Arabisch <strong>Riba</strong>. Übersetzt bedeutet das Wort Zuwachs oder Vermehrung. Gemeint ist eine ganz bestimmte Art von Zuwachs:
+          </p>
+          <p>
+            <strong>Geld, das mehr wird, nur weil Zeit vergeht.</strong>
+          </p>
+          <p>
+            Du leihst jemandem 100 Euro und willst 110 zurück. Für die zusätzlichen 10 Euro hat niemand gearbeitet, niemand etwas hergestellt und niemand ein Risiko getragen. Sie
+            entstehen allein daraus, dass ein Jahr vergangen ist.
+          </p>
+          <p>Genau das ist der Kern. Nicht Gewinn ist verboten, nicht Handel, nicht Reichtum. Verboten ist der Zuwachs ohne Gegenleistung und ohne Risiko.</p>
+          <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
+            <IlluZins />
+            <figcaption className="mt-3 text-[16px] leading-6">
+              Links und rechts steht dasselbe Geld. Der einzige Unterschied ist die Zeit dazwischen. Genau das meint das Zinsverbot. Der arabische Begriff dafür ist Riba.
+            </figcaption>
+          </figure>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.haram.id}>{H.haram.text}</H2>
+        <Fliesstext>
+          <p>Ja. Das Verbot steht im Quran, unter anderem in Sure 2, Vers 275 sowie 278 und 279. Gemeint ist Geld, das allein durch Zeitablauf mehr wird.</p>
+          <p>
+            In Vers 275 wird der Handel ausdrücklich erlaubt und der Zins ausdrücklich davon abgegrenzt. Das ist der wichtigste Satz für das Verständnis: Es geht nicht darum, Geld zu
+            vermehren, sondern darum, wie.
+          </p>
+          <p>
+            In den Versen 278 und 279 wird es deutlicher. Wer nicht davon ablässt, dem wird Krieg von Gott und seinem Gesandten angekündigt. Diese Schärfe findet sich im Quran bei
+            kaum einem anderen Thema im Bereich des Geldes.
+          </p>
+          <p>Zugleich steht dort, dass man sein eingesetztes Kapital behalten darf. Man soll niemanden ausbeuten und selbst nicht ausgebeutet werden.</p>
+          <p>
+            In der Überlieferung des Propheten Muhammad ﷺ wird das ausgeweitet. Ein bekannter Bericht nennt nicht nur den, der Zinsen nimmt, sondern auch den, der sie zahlt, den,
+            der den Vertrag aufschreibt, und die Zeugen.
+          </p>
+          <p>
+            Aus diesem Bericht leiten Gelehrte ab, dass auch das Mitwirken zählt.
+          </p>
+          <p>
+            Der häufigste Fall in deutschen Familien: Eltern bürgen für den Zinskredit ihrer Kinder oder unterschreiben mit. Wer mitunterschreibt, steht mit im Vertrag, und das ist
+            etwas anderes als danebenzustehen.
+          </p>
+          <p>
+            Das ist bewusst kurz gehalten und ohne wörtliche Übersetzung. Wer die Stellen genau lesen will, sollte sie in einer Ausgabe mit Kommentar nachschlagen oder mit jemandem
+            durchgehen, der sich damit auskennt.
+          </p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.warum.id}>{H.warum.text}</H2>
+        <Fliesstext>
+          <p>Gelehrte nennen mehrere Gründe. Vier davon stehen hier, damit du die Richtung siehst.</p>
+          <ul>
+            <li>
+              <strong>Das Risiko wird einseitig verteilt.</strong> Wer Zinsen bekommt, verdient unabhängig davon, ob das Geschäft des anderen läuft. Geht es schief, trägt es der eine
+              allein. Bei einer Gewinnbeteiligung tragen beide.
+            </li>
+            <li>
+              <strong>Geld arbeitet nicht.</strong> Geld ist ein Tauschmittel, kein Produktionsmittel. Wer aus Geld allein mehr Geld macht, hat nichts geschaffen, was vorher nicht
+              da war.
+            </li>
+            <li>
+              <strong>Die Notlage wird ausgenutzt.</strong> Zinsen zahlt, wer Geld braucht. Die Not des Schuldners darf der Geldgeber nicht ausnutzen.
+            </li>
+            <li>
+              <strong>Schulden wachsen von selbst.</strong> Wer einmal in Verzug gerät, kommt schwer wieder heraus, weil die Summe weiterläuft, auch wenn er nichts tut.
+            </li>
+          </ul>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.zeit.id}>{H.zeit.text}</H2>
+        <Fliesstext>
+          <p>
+            Nein. Dieses Missverständnis richtet mehr Schaden an als fast jedes andere. Nicht die Zeit an sich ist das Problem, sondern Zeit gegen Geld im Darlehen.
+          </p>
+          <p>
+            Wer Geld verleiht und mehr Geld zurückverlangt, macht Riba. Wer eine Ware verkauft und für die Ratenzahlung einen höheren Preis nimmt, macht Handel.
+          </p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Fall"
+            beschriftung="Zweimal Zeit, zwei Urteile: Ratenkauf beim Händler und Darlehen von der Bank im Vergleich"
+            spalten={["Ratenkauf beim Händler", "Darlehen von der Bank"]}
+            zeilen={[
+              { schluessel: "was", merkmal: "Was passiert?", werte: ["Eine Ware wird verkauft.", "Geld wird verliehen."] },
+              {
+                schluessel: "preis",
+                merkmal: "Beispiel",
+                werte: ["Sofa bar 1.000 € oder in Raten 1.200 €, du wählst vor dem Vertrag.", "Die Bank leiht dir 1.000 €, du zahlst 1.200 € zurück."],
+              },
+              { schluessel: "urteil", merkmal: "Wie es zählt", werte: ["Handel, erlaubt.", "Zins, verboten."] },
+            ]}
+          />
+        </div>
+        <Fliesstext>
+          <p>Beim Ratenkauf muss der Preis vor Vertragsschluss feststehen und darf danach nicht mehr steigen.</p>
+          <p>
+            <strong>Nicht die Zeit ist verboten, sondern der Aufschlag auf geliehenes Geld.</strong> Ob Raten zur Falle werden, steht unter{" "}
+            <TL to="/blog/ratenzahlung-haram">Ist Ratenzahlung haram?</TL>
+          </p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.arten.id}>{H.arten.text}</H2>
+        <Fliesstext>
+          <p>Islamische Gelehrte unterscheiden zwei Formen. Die Namen musst du dir nicht merken, die Unterschiede schon.</p>
+          <ul>
+            <li>
+              <strong>Zins auf Zeit (Riba an-Nasi&apos;a).</strong> Der Fall, den jeder kennt. Kredit, Dispo, Tagesgeld, Festgeld, Bausparvertrag. Geld wird verliehen und kommt größer
+              zurück.
+            </li>
+            <li>
+              <strong>Ungleicher Tausch (Riba al-Fadl).</strong> Betrifft bestimmte Waren, vor allem Gold, Silber und einige Grundnahrungsmittel. Tauscht man Gleiches gegen Gleiches,
+              muss die Menge gleich sein und die Übergabe sofort erfolgen. Deshalb gelten beim <TL to="/blog/halal-gold-kaufen">Goldkauf</TL> besondere Regeln.
+            </li>
+          </ul>
+          <p>Für den Alltag in Deutschland ist die erste Form die wichtigere. Sie steckt in fast jedem Bankprodukt. Und sie hat zwei Gesichter:</p>
+          <ol>
+            <li>
+              <strong>Der Aufschlag beim Abschluss.</strong> Du leihst 10.000 Euro und schuldest 11.500. Der Aufschlag steht schon im Vertrag. Das ist der Fall, an den jeder denkt.
+            </li>
+            <li>
+              <strong>Der Aufschlag beim Verzug.</strong> Du kannst eine Rate nicht zahlen, und die Schuld wird dafür erhöht. Genau das war die Form, die zur Zeit der Offenbarung
+              üblich war. Sie steckt bis heute in Verzugszinsen und Mahngebühren.
+            </li>
+          </ol>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.vertraege.id}>{H.vertraege.text}</H2>
+        <Fliesstext>
+          <p>
+            Viele meinen, im Islam sei fast alles rund ums Geld verboten. Das Gegenteil stimmt. Der allergrößte Teil des Wirtschaftslebens ist ausdrücklich erlaubt.
+          </p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Vertrag"
+            beschriftung="Verträge aus dem Alltag und ob in ihnen Zins steckt: Kredit, Dispo, Tagesgeld, Bausparvertrag, Versicherung, Anleihe, Kreditkarte, Verzugszinsen, Ratenkauf, Miete, Unternehmensgewinn, Aktien, Lohn, Gewinnbeteiligung und zinsloses Darlehen"
+            spalten={["Zins?", "Woran es hängt"]}
+            zeilen={[
+              { schluessel: "kredit", merkmal: "Ratenkredit und Autokredit", werte: ["Ja", "Geld wird verliehen und kommt größer zurück."] },
+              { schluessel: "dispo", merkmal: "Dispo auf dem Girokonto", werte: ["Ja", "Geld wird verliehen und kommt größer zurück."] },
+              { schluessel: "tagesgeld", merkmal: "Tagesgeld, Festgeld, Sparbuch", werte: ["Ja", "Du verleihst Geld und bekommst mehr zurück."] },
+              { schluessel: "bauspar", merkmal: "Bausparvertrag", werte: ["Ja", "Geld wird verliehen und kommt größer zurück."] },
+              { schluessel: "leben", merkmal: "Klassische Lebens- und Rentenversicherung", werte: ["Ja", "Geld wird verliehen und kommt größer zurück."] },
+              { schluessel: "anleihe", merkmal: "Anleihe mit festem Kupon", werte: ["Ja", "Du verleihst Geld und bekommst mehr zurück."] },
+              { schluessel: "karte", merkmal: "Kreditkarte mit Teilzahlung", werte: ["Ja", "Geld wird verliehen und kommt größer zurück."] },
+              { schluessel: "verzug", merkmal: "Verzugszinsen und Mahnaufschläge", werte: ["Ja", "Die Schuld wächst, weil du nicht zahlen kannst."] },
+              { schluessel: "ratenkauf", merkmal: "Ratenkauf beim Händler mit festem Preis", werte: ["Nein", "Eine Ware wird verkauft, der Preis steht vorher fest."] },
+              { schluessel: "miete", merkmal: "Miete und Vermietung", werte: ["Nein", "Du überlässt eine Sache gegen Entgelt."] },
+              { schluessel: "gewinn", merkmal: "Gewinn aus einem Unternehmen", werte: ["Nein", "Wer das Risiko trägt, bekommt den Gewinn."] },
+              { schluessel: "aktien", merkmal: "Aktien, wenn die Firma geprüft ist", werte: ["Nein", "Du hältst einen Anteil am Unternehmen."] },
+              { schluessel: "lohn", merkmal: "Lohn für Arbeit", werte: ["Nein", "Jemand hat eine Leistung erbracht."] },
+              { schluessel: "beteiligung", merkmal: "Gewinnbeteiligung mit geteiltem Risiko", werte: ["Nein", "Beide tragen Gewinn und Verlust."] },
+              { schluessel: "darlehen", merkmal: "Ein Darlehen unter Freunden ohne Aufschlag", werte: ["Nein", "Zurück kommt nur, was du verliehen hast."] },
+            ]}
+          />
+        </div>
+        <Fliesstext>
+          <p>
+            Der Unterschied ist immer derselbe. Wo jemand ein Risiko trägt oder eine Leistung erbringt, ist der Ertrag verdient. Wo jemand nur wartet, ist er es nicht.
+          </p>
+          <p>
+            Mit solchen Verträgen arbeitet das islamische Finanzwesen, auf Englisch Islamic Banking, etwa mit dem Kauf mit offenem Aufschlag (Murabaha) oder der Miete (Idschara).
+            Wie das beim Leasing aussieht, steht in <TL to="/blog/ist-leasing-haram">Ist Leasing haram?</TL>
+          </p>
+          <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
+            <IlluHandel />
+            <figcaption className="mt-3 text-[16px] leading-6">Beim Handel geben beide Seiten etwas her. Genau das unterscheidet ihn vom Zins, wo nur eine Seite wartet.</figcaption>
+          </figure>
+        </Fliesstext>
+      </section>
+
+      {/* Aufruf 2: Selbsttest der Depots (05-system Regel 15 b). */}
+      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
+
+      <section>
+        <H2 id={H.tun.id}>{H.tun.text}</H2>
+        <Fliesstext>
+          <p>Fast jeder, der in Deutschland ein Konto hat, hatte schon Zinsen. Das ist kein Grund für Panik und schon gar nicht für Verzweiflung.</p>
+          <ol>
+            <li>
+              <strong>Aufhören, nicht ausrechnen.</strong> Dispo auf null setzen, Zinsgutschriften abbestellen, verzinste Konten auflösen, laufende Kredite so schnell wie möglich
+              ablösen. Was künftig nicht mehr anfällt, muss auch nicht bereinigt werden.
+            </li>
+            <li>
+              <strong>Den Betrag ausrechnen.</strong> Was schon angefallen ist, findest du auf der Jahressteuerbescheinigung oder im Kontoauszug. Eine grobe Schätzung ist besser als
+              gar nichts.
+            </li>
+            <li>
+              <strong>Weitergeben, ohne Lohn zu erwarten.</strong> Der Betrag wird abgegeben. Das ist keine Spende und zählt nicht als Zakat. Du entledigst dich eines Betrags, der
+              dir nicht zusteht.
+            </li>
+          </ol>
+          <p>
+            Hier machen viele denselben Fehler: Zinsgeld gehört nicht in den Moscheebau und nicht in Korankopien. Ehrenhafte Zwecke werden von Gelehrten ausdrücklich ausgeschlossen.
+          </p>
+          <p>
+            Was geht: Essen und Trinken für Arme, Verbrauchsgüter, direkte Hilfe für Bedürftige. Es reicht auch nicht, das Geld beiseitezulegen. Wer es liegen lässt, hält es weiterhin.
+          </p>
+          <p>
+            Beim Kredit wird es schwieriger. Wer in einem laufenden Vertrag steckt, sollte prüfen, ob eine vorzeitige Ablösung möglich ist und was sie kostet. Wo das nicht geht, zahlt
+            man wie vereinbart weiter.
+          </p>
+          <p>Einen Vertrag zu brechen und in noch größere Not zu geraten, ist keine Lösung. Das Ziel ist der Ausstieg, nicht der Zusammenbruch.</p>
+          <p>
+            Bei größeren Beträgen und bei einer laufenden Baufinanzierung gehört das besprochen, mit einem Gelehrten und mit jemandem, der die Zahlen versteht. Mehr dazu steht
+            unter <TL to="/blog/halal-kredit">Halal Kredit</TL> und <TL to="/blog/haus-kaufen-ohne-zinsen">Haus kaufen ohne Zinsen</TL>.
+          </p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.alternative.id}>{H.alternative.text}</H2>
+        <Fliesstext>
+          <p>Beim Kredit stimmt das weitgehend, das Angebot ist dünn. Beim Anlegen stimmt es nicht.</p>
+          <p>
+            Geprüfte Fonds, Aktien und Gold sind über jedes normale Depot erreichbar. Was fehlt, ist die Information, nicht das Produkt. In unserem Vergleich nutzt du {depotOhneZinsen} von{" "}
+            {depotAnzahl} Depots laut Anbieter ohne Zinsen, vorn liegt {NR_EINS.name} auf Platz {nr1.platz}.
+          </p>
+          <p>
+            Wie du dein Depot aufbaust, steht unter <TL to="/blog/halal-investieren">Halal investieren</TL>, die Fonds unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>. Was
+            Unsicherheit in einem Vertrag bedeutet, steht in <TL to="/blog/gharar">Gharar</TL>.
+          </p>
+        </Fliesstext>
+      </section>
+
+      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
+      <Base44Aufruf
+        form="eins"
+        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
+        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen.`}
+        knopfText={`Zu ${NR_EINS.name}`}
+        ziel={NR_EINS.link!}
+        partner
+        logos={[NR_EINS_LOGO]}
+        stelle="text-nr1"
       />
-    </BeitragSeite>
-  </>
+
+      <PartnerHinweis />
+
+      <section id="faq">
+        <H2 id={H.fragen.id}>{H.fragen.text}</H2>
+        <FragenOffen fragen={FRAGEN} />
+      </section>
+    </Base44Seite>
+  </main>
 );
 
 export default ZinsenImIslam;
