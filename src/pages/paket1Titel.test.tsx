@@ -32,7 +32,7 @@ const SEITEN = [
     pfad: "/blog/zinsen-im-islam",
     Seite: ZinsenImIslam,
     title: "Zinsen im Islam: Was ist Riba und warum sind Zinsen haram?",
-    h1: "Zinsen im Islam: Was ist Riba?",
+    h1: "Zinsen im Islam 2026: Was ist Riba und warum sind Zinsen haram?",
     h2: ["Was ist Riba?", "Warum sind Zinsen haram?"],
   },
   {

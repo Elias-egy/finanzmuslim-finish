@@ -11,9 +11,10 @@ import { DEPOT_AUFRUF_ZIEL, SELBSTTEST_TEXT, selbsttestTitel } from "@/component
 import { TOP3_ZIEL } from "@/config/top3Ziel";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
-import { GESAMT_DE, VORN_SATZ, fotoAdresse } from "./blog/HalalEtf";
+import { ANTWORT_ZUERST, GESAMT_DE, TITEL, TITLE_TAG, VORN_SATZ, fotoAdresse } from "./blog/HalalEtf";
 
 /** Liegt das Foto wirklich im Ordner public? (D11: ein Eintrag greift nur, wenn die Datei da ist.) */
+const zahlWortTest = (n: number) => ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"][n];
 const dateiDa = (src: string) => existsSync(path.resolve(__dirname, "../../public", src.replace(/^\//, "")));
 
 // SEO81 (25.11.2026): Fließtext und Tabelle von /blog/halal-etf nannten verschiedene Depotzahlen (Text 27, Tabelle 34).
@@ -402,7 +403,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
   // H2 (Runde 4): oben kein Aufruf „Top 3 Depots“; wer überspringen will, springt zur Liste der ETFs. Durchgang 2 (R3): Google-Kasten ganz oben, nach dem Einstieg kein Block.
   it("H2: früh kein „Top 3 Depots“, Sprung zur Liste der ETFs, kein Google-Kasten, nach dem Einstieg der Selbsttest", () => {
     const c = zeige();
-    const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
+    const erster = c.querySelector('[data-vorlage="beitragstext"] p strong')!.closest("p")!;
     expect(erster.querySelector("strong")?.textContent).toBe("Willst du gleich die sieben Halal ETFs sehen? Zur Liste der besten Halal ETFs →");
     expect(erster.querySelector("a")?.getAttribute("href")).toBe("#die-besten-halal-etfs");
     expect(c.querySelector("#die-besten-halal-etfs")).not.toBeNull();
@@ -443,7 +444,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect([...teilen.querySelectorAll("a, button")].map((x) => x.getAttribute("aria-label"))).toEqual(["Auf LinkedIn teilen", "Auf WhatsApp teilen", "Auf Facebook teilen", "Link kopieren"]);
     expect(c.textContent).not.toMatch(/Folgen/);
     // B8: erste Zeile fett mit Link; D2: das Ziel ist der Depot-Vergleich, dort steht die Nummer 1 aus den Daten vorn
-    const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
+    const erster = c.querySelector('[data-vorlage="beitragstext"] p strong')!.closest("p")!;
     expect(erster.querySelector("strong")?.textContent).toBe("Willst du gleich die sieben Halal ETFs sehen? Zur Liste der besten Halal ETFs →");
     expect(erster.querySelector("a")?.getAttribute("href")).toBe("#die-besten-halal-etfs");
     // B17, R5: Inhalt mit allen H2 und den acht Einträgen (H3), so lang wie bei Base44, kein Ring
@@ -625,5 +626,62 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(mitBeleg.length).toBe(etfListe.filter((e) => e.name.startsWith("iShares")).length);
     // Platz 1: der Satz mit der Spende steht, weil der Beleg da ist
     expect(c.querySelector(`article#${anker(etfListe[0])}`)!.textContent).toContain("den kleinen unreinen Anteil spendet der Fonds selbst");
+  });
+
+  // SEO107 L03: dieselbe Zahl in Titel, H1, Title-Tag, Meta, Text, Schema (live stand 8, im Zweig zählt die Liste ohne den Sukuk-ETF sieben).
+  it("SEO107 L03: Titel, H1, Title-Tag, Meta, Text und Schema nennen dieselbe Zahl wie die Liste der Einträge", () => {
+    const c = zeige();
+    const n = etfListe.length;
+    expect(n).toBe(c.querySelectorAll("article[id]").length);
+    expect(n).toBe(c.querySelector("table")!.querySelectorAll("tbody tr").length);
+    expect(TITEL).toBe(`Halal ETF: die ${n} besten Islamic ETFs in 2026, der komplette Vergleich`);
+    expect(TITLE_TAG).toBe(`Halal ETF 2026: die ${n} besten Islamic ETFs im Vergleich`);
+    expect(TITLE_TAG.length).toBeLessThan(60);
+    expect(c.querySelector("h1")!.textContent).toBe(TITEL);
+    expect(document.title).toBe(TITLE_TAG);
+    expect(c.querySelector("h2#die-besten-halal-etfs")!.textContent).toBe(`Die ${n} besten Halal ETFs`);
+    const meta = document.head.querySelector('meta[name="description"]')!.getAttribute("content")!;
+    expect(meta).toContain(`${n} Islamic ETFs`);
+    expect(meta.length).toBeGreaterThanOrEqual(150);
+    expect(meta.length).toBeLessThanOrEqual(160);
+    // keine andere Zahl als Zahl der Liste vor „besten“ oder „ETFs im Vergleich“
+    const text = (c.textContent ?? "").replace(/\u00a0/g, " ");
+    for (const m of text.matchAll(/\b(\d+) besten/g)) expect(Number(m[1]), m[0]).toBe(n);
+    // Antwort zuerst (Regel 5): erster Absatz, Hauptwort vorn, Name und Zahl aus den Daten, unter 300 Zeichen
+    const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
+    expect(erster.textContent).toBe(ANTWORT_ZUERST.replace(/\u00a0/g, "\u00a0"));
+    expect(ANTWORT_ZUERST.startsWith("Halal ETF:")).toBe(true);
+    expect(ANTWORT_ZUERST).toContain(etfListe[0].name);
+    expect(ANTWORT_ZUERST).toContain(zahlWortTest(n));
+    expect(ANTWORT_ZUERST.length).toBeLessThan(300);
+    // Money Page im ersten Drittel des Textes
+    const gesamt = (c.querySelector('[data-vorlage="beitragstext"]')!.textContent ?? "").length;
+    const link = c.querySelector('[data-vorlage="beitragstext"] a[href="/vergleich/depot"]')!;
+    const davor = (() => {
+      const r = document.createRange();
+      r.setStart(c.querySelector('[data-vorlage="beitragstext"]')!, 0);
+      r.setEndBefore(link);
+      return r.toString().length;
+    })();
+    expect(davor / gesamt).toBeLessThan(1 / 3);
+    // KI-Fragen der Bauliste als Fragen im FAQ, Antwort im ersten Satz unter 300 Zeichen
+    const fragen = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')];
+    for (const f of [
+      "Welche Halal ETFs kann ich in Deutschland kaufen und bei welchem Broker?",
+      "Sind ETFs haram?",
+      "Ich habe 100 Euro im Monat übrig. Wo kann ich das als Muslim halal anlegen?",
+    ]) {
+      const h = fragen.find((x) => x.textContent === f);
+      expect(h, f).toBeDefined();
+      expect((/^.+?[.?!](?=\s|$)/.exec(h!.nextElementSibling!.textContent ?? "")?.[0] ?? "").length, f).toBeLessThan(300);
+    }
+    // Brotkrumen im Schema tragen dieselbe Rubrik wie der Pfad
+    const stufen = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
+      .flatMap((sk) => {
+        const j = JSON.parse(sk.textContent ?? "[]");
+        return (Array.isArray(j) ? j : [j]).flatMap((k) => k["@graph"] ?? [k]);
+      })
+      .find((k) => k["@type"] === "BreadcrumbList")!.itemListElement.map((i: { name: string }) => i.name);
+    expect(stufen).toEqual(["Start", "Blog", "Halal ETF", TITEL]);
   });
 });

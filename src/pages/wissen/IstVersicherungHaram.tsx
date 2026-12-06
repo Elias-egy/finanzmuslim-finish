@@ -47,6 +47,7 @@ import {
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/sind-versicherungen-haram, Umbau in die Form „Guide“ im neuen Design (SEO107 Nacht, 06.12.2026, Helfer W1, Zeile L07 der Bauliste, Blatt
@@ -63,7 +64,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const ETF_SPARPLAN = "/vergleich/etf-sparplan";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
-const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
+const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Versicherungs- oder Anlageberatung. Zu einzelnen Punkten gibt es abweichende Auffassungen, ob bei dir eine Notlage vorliegt, klärst du mit einem Gelehrten. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
 const TABELLE_KLASSE =
@@ -344,7 +345,7 @@ export const FRAGEN: Frage[] = [
     frage: "Brauche ich beim Leasing eine Vollkasko?",
     antwort: [
       <>
-        Beim Leasing zwingt dich der Geber zu einer Vollkasko. Das ist eine zusätzliche Problematik, mehr dazu unter <TL to="/blog/ist-leasing-haram">Ist Leasing haram?</TL>
+        Beim Leasing zwingt dich der Geber zu einer Vollkasko. Das ist eine zusätzliche Problematik, mehr dazu unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
       </>,
     ],
   },
@@ -850,7 +851,7 @@ const IstVersicherungHaram = () => (
           </p>
           <p>Trittst du bei, um an die Versicherung zu kommen, ist es dieselbe Sünde wie ein Abschluss.</p>
           <p>
-            Warum beim Leasing eine Vollkasko verlangt wird, steht unter <TL to="/blog/ist-leasing-haram">Ist Leasing haram?</TL>
+            Warum beim Leasing eine Vollkasko verlangt wird, steht unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -901,8 +902,11 @@ const IstVersicherungHaram = () => (
             klärst du mit einem Gelehrten.
           </p>
           <p>
-            Man braucht nicht für alles eine Takaful, man soll auf Allah vertrauen (Tawakkul). Das erkläre ich im Video von Minute 2:36 bis 3:02. Mehr zum unsicheren Vertrag steht unter{" "}
-            <TL to="/blog/gharar">Was ist Gharar?</TL> und <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>.
+            Man braucht nicht für alles eine Takaful, man soll auf Allah vertrauen (Tawakkul). Das erkläre ich im Video von Minute 2:36 bis 3:02.
+          </p>
+          <p>
+            Mehr zum unsicheren Vertrag steht unter{" "}
+            <TL to="/blog/gharar">Was ist Gharar?</TL> und <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
           </p>
         </Fliesstext>
       </section>

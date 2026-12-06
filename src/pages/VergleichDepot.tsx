@@ -9,6 +9,7 @@ import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
 import { vornDepot, einleitungAbsaetze } from "@/data/antwortZuerst";
 import { einleitungDepot } from "@/data/vergleichEinleitung";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /* Seit 15.11.2026 eine Nummer 1 (Elias, RN3-07: „Flatex als einzige Nummer 1 benutzen ist gut. Smartbroker als Nummer 2.“).
    Der Doppel-Kasten „Unsere zwei Nummer 1“ (A11) ist abgelöst; `meisteHalal` bleibt, greift aber nur, wenn ein anderer als
@@ -142,11 +143,11 @@ const VergleichDepot = () => (
     weiterlesen={[
       /* SEO107 (05-system.md Regel 26): die wichtigsten Beiträge des Bündels „Depot“ zuerst, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite). */
       ...registerKarten("/blog/halal-investieren", "/blog/halal-etf", "/blog/trade-republic-halal"),
-      { to: "/blog/sind-aktien-haram", name: "Sind Aktien haram?", text: "Wann eine Aktie halal ist und wer das prüft." },
-      { to: "/blog/sukuk", name: "Sukuk", text: "Was hinter islamischen Anleihen steckt." },
+      { to: "/blog/sind-aktien-haram", name: beitragName("/blog/sind-aktien-haram"), text: "Wann eine Aktie halal ist und wer das prüft." },
+      { to: "/blog/sukuk", name: beitragName("/blog/sukuk"), text: "Was hinter islamischen Anleihen steckt." },
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
       // SEO106 (Linkplan): Zubringer für den Zakat-Beitrag, Satz aus dem Beitragsregister (wissenBeitraege).
-      { to: "/blog/zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien", text: "Rechne aus, was dein Depot an Zakat kostet." },
+      { to: "/blog/zakat-auf-aktien-etf-krypto", name: beitragName("/blog/zakat-auf-aktien-etf-krypto"), text: "Rechne aus, was dein Depot an Zakat kostet." },
     ]}
     ratgeber={<DepotRatgeber auszeichnungen={AUSZEICHNUNGEN} kriterien={KRITERIEN} faq={FAQ} />}
     schluss="Diese Seite ist keine Anlageberatung und keine Anlageempfehlung. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust."

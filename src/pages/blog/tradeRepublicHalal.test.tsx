@@ -35,12 +35,15 @@ describe("/blog/trade-republic-halal", () => {
     expect(c.querySelector('[data-vorlage="beitragstext"] p')!.textContent).not.toContain(DEPOT_HALAL_SATZ);
   });
 
-  it("B1 Paket 1: Title und H1 beginnen mit dem Hauptwort „Trade Republic halal“, ein H1, Title-Tag unter 60, Meta 150 bis 160", () => {
+  it("SEO107 Z04: Title, H1 und erster Satz beginnen mit dem Hauptwort „Trade Republic Zinsen deaktivieren“, ein H1, Title-Tag unter 60 ohne Jahr, Jahr in der H1, Meta 150 bis 160", () => {
     const c = zeige();
-    expect(TITEL).toBe("Trade Republic halal? Was Muslime bei Zinsen und Depot wissen müssen");
-    expect(TITLE_TAG).toBe("Trade Republic halal? Zinsen abschalten, 6 Alternativen");
+    expect(TITEL).toBe("Trade Republic Zinsen deaktivieren: ist Trade Republic 2026 dann halal?");
+    expect(TITLE_TAG).toBe("Trade Republic Zinsen deaktivieren: ist es dann halal?");
     expect(TITLE_TAG.length).toBeLessThanOrEqual(60);
-    pruefeKopf(c, TITEL, TITLE_TAG, META, { jahr: false, aktualisiert: "05.12.2026" });
+    expect(TITLE_TAG).not.toMatch(/2026/);
+    expect(TITEL.startsWith("Trade Republic Zinsen deaktivieren")).toBe(true);
+    expect(c.querySelector('[data-vorlage="beitragstext"] p')!.textContent!.startsWith("Trade Republic Zinsen deaktivieren:")).toBe(true);
+    pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "05.12.2026" });
     // SEO104: das Erfahrungsbild, EIN Querformat-Bild aus einer Datei (Elias SEO103-04), Teilen-Bild dasselbe
     const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-foto"]')!;
     expect(bild.getAttribute("src")).toBe("/bilder/blog/trade-republic-halal/titelbild.jpg");
@@ -66,10 +69,10 @@ describe("/blog/trade-republic-halal", () => {
     expect([...c.querySelectorAll("h2")].map((h) => h.textContent)).toEqual([
       "Kurz gesagt: Trade Republic für Muslime",
       "Was ist Trade Republic?",
-      "Was du bei Trade Republic bekommst",
-      "Trade Republic Zinsen deaktivieren",
+      "Was bekommst du bei Trade Republic?",
+      "Wie kannst du bei Trade Republic die Zinsen deaktivieren?",
       "Ist Trade Republic halal?",
-      "Trade Republic Alternative",
+      "Gibt es eine Trade Republic Alternative mit mehr Halal ETFs?",
       "Welche Trade Republic Alternative passt zu dir?",
       "Was ist eine gute Trade Republic Alternative für Muslime?",
       "Fazit",
@@ -86,7 +89,7 @@ describe("/blog/trade-republic-halal", () => {
     // Elias SEO103-05: Top 3 ohne Zeile; der Platz von Trade Republic steht im Text
     expect(c.querySelector('[data-vorlage="aufruf-block"]')!.textContent).not.toContain("steht bei uns auf Platz");
     expect(c.querySelector('[data-vorlage="beitragstext"]')!.textContent).toContain(`liegt Trade Republic auf Platz ${TR_PLATZ} von`);
-    for (const href of ["/blog/halal-etf", "/vergleich/depot"]) expect(c.querySelector(`a[href="${href}"]`), href).not.toBeNull();
+    for (const href of ["/blog/halal-etf", "/blog/halal-investieren", "/vergleich/depot"]) expect(c.querySelector(`a[href="${href}"]`), href).not.toBeNull();
     // B1: die zusammengelegte Seite verlinkt die alte Adresse nicht mehr
     expect(c.querySelector('a[href="/blog/trade-republic-alternative"]')).toBeNull();
   });
@@ -110,6 +113,22 @@ describe("/blog/trade-republic-halal", () => {
     const satz = ki.closest("section")!.querySelector("p")!.textContent!.split(/(?<=\.)\s/)[0];
     expect(satz.length).toBeLessThan(300);
     expect(satz).toContain("Trade Republic Alternative");
+  });
+
+  // SEO107 Z04: ki_fragen der Bauliste als Frage, Antwort im ersten Satz unter 300 Zeichen, Anfang der Seite wortgleich das Hauptwort
+  it("SEO107 Z04: die KI-Fragen stehen wörtlich, der erste Satz der Antwort ist kürzer als 300 Zeichen, die Frage zu den Zinsen trägt die Antwort „Ja“ nur mit dem Beleg", () => {
+    const c = zeige();
+    const h3 = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')];
+    const frage = h3.find((h) => h.textContent === "Kann ich bei Trade Republic die Zinsen ausschalten?")!;
+    expect(frage).toBeDefined();
+    const antwort = frage.nextElementSibling!.textContent ?? "";
+    expect(antwort.split(/(?<=\.)\s/)[0].length).toBeLessThan(300);
+    expect(antwort.startsWith("Ja, das geht in der App.")).toBe(DATEN_AUSSAGEN.zinsenNurAufWunsch);
+    expect(h3.find((h) => h.textContent === "Ist Trade Republic halal?")).toBeDefined();
+    // laut Anbieter: Die Aussage zu den Zinsen im ersten Satz hängt am Link auf die Zinsseite von Trade Republic
+    const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
+    expect(erster.textContent).toContain("Zinsseite von Trade Republic laufen Zinsen erst, wenn du sie selbst einschaltest");
+    expect(erster.textContent!.length).toBeLessThan(300);
   });
 
   // B3 (Prüfung 8, M2): was die alte Seite /blog/trade-republic-alternative hatte, zurück in der Bauart der Bestenlisten, alles aus den Daten

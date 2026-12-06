@@ -33,6 +33,7 @@ import { anzahl, depotAnzahl, depotReihe } from "@/data/depotRatgeber";
 import { kostenKurz } from "@/data/kostenKurz";
 import { IlluSukuk } from "@/components/illu";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/sukuk, Wissensbeitrag „Sukuk“ im neuen Design (Nacht SEO107, 06.12.2026, Bau-Helfer W3, Bauliste L29).
@@ -527,8 +528,11 @@ const Sukuk = () => (
           </p>
           <p>Welche Verteilung für dich passt, entscheidest du selbst oder mit jemandem, der dich und deine Lage kennt. Diese Seite gibt keine Empfehlung ab.</p>
           <p>
-            Mehr zu den Gründen, warum die Anleihe ein Problem ist, steht unter <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>. Gold als zweite Beimischung findest du unter{" "}
-            <TL to="/blog/halal-gold-kaufen">Halal Gold kaufen</TL>, Aktien unter <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL>
+            Mehr zu den Gründen, warum die Anleihe ein Problem ist, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
+          </p>
+          <p>
+            Gold als zweite Beimischung findest du unter{" "}
+            <TL to="/blog/halal-gold-kaufen">{beitragName("/blog/halal-gold-kaufen")}</TL>, Aktien unter <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>

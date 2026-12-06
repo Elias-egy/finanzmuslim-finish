@@ -10,6 +10,7 @@ import { ISLAMIC_KONTO_FILTER } from "@/data/islamicKonto";
 import { sortiertSatz } from "@/data/reihenfolgeText";
 import { vornGirokonto, einleitungAbsaetze } from "@/data/antwortZuerst";
 import { einleitungGirokonto } from "@/data/vergleichEinleitung";
+import { beitragName } from "@/data/wissenBeitraege";
 
 const AUSZEICHNUNGEN = { nummerEins: "Bestes Halal-Girokonto" };
 
@@ -111,12 +112,12 @@ const VergleichGirokonto = () => (
       /* SEO107 (05-system.md Regel 26): die wichtigsten Beiträge des Bündels „Konto“ zuerst, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite).
          Die KT-Bank-Seite heißt künftig /blog/kt-bank-erfahrungen; die Hauptsitzung zieht die Adresse hier und im Register um. */
       ...registerKarten("/blog/girokonto-ohne-zinsen", "/blog/islamische-bank-deutschland", "/blog/kt-bank-erfahrungen"),
-      { to: "/blog/kreditkarte-halal", name: "Kreditkarte oder Debitkarte", text: "Was gilt islamisch, und was reicht im Alltag." },
-      { to: "/blog/dispo-und-schulden", name: "Dispo und Schulden", text: "Zwei Wege aus dem Minus." },
-      { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "Warum Geld gegen mehr Geld verboten ist." },
+      { to: "/blog/kreditkarte-halal", name: beitragName("/blog/kreditkarte-halal"), text: "Was gilt islamisch, und was reicht im Alltag." },
+      { to: "/blog/dispo-und-schulden", name: beitragName("/blog/dispo-und-schulden"), text: "Zwei Wege aus dem Minus." },
+      { to: "/blog/zinsen-im-islam", name: beitragName("/blog/zinsen-im-islam"), text: "Warum Geld gegen mehr Geld verboten ist." },
       // SEO106 (Linkplan): Zubringer für schwache Beiträge, Sätze aus dem Beitragsregister (wissenBeitraege).
-      { to: "/blog/ratenzahlung-haram", name: "Ist Ratenzahlung haram?", text: "Prüf an der Kasse, wann Raten zur Zinsfalle werden." },
-      { to: "/blog/halal-kredit", name: "Halal Kredit", text: "Sieh, was statt Kredit erlaubt ist, und rechne, was Sparen bringt." },
+      { to: "/blog/ratenzahlung-haram", name: beitragName("/blog/ratenzahlung-haram"), text: "Prüf an der Kasse, wann Raten zur Zinsfalle werden." },
+      { to: "/blog/halal-kredit", name: beitragName("/blog/halal-kredit"), text: "Sieh, was statt Kredit erlaubt ist, und rechne, was Sparen bringt." },
     ]}
     giro={{ besonders: BESONDERS }}
     kategorie="girokonto"

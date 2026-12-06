@@ -22,6 +22,7 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { KAPITEL_LEASING, VIDEO_LEASING } from "@/data/blogVideos";
 import { depotAnzahl } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/ist-leasing-haram, Umbau in die Form „Wissensbeitrag und Erklärer“ im neuen Design (SEO107 Nacht, 06.12.2026, Helfer W1, Zeile L08 der Bauliste,
@@ -38,7 +39,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const ETF_SPARPLAN = "/vergleich/etf-sparplan";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
+const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zu einzelnen Punkten gibt es abweichende Auffassungen, maßgeblich ist dein eigener Vertrag. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
 const TABELLE_KLASSE =
@@ -530,7 +531,7 @@ const IstLeasingHaram = () => (
         <Fliesstext>
           <p>Wem das Auto gehört, der trägt sein Risiko. Schiebt der Vertrag es dir zu, ist es keine Miete mehr.</p>
           <p>
-            Dass der Leasinggeber eine Vollkasko verlangt, ist eine eigene Frage. Mehr dazu unter <TL to="/blog/sind-versicherungen-haram">Sind Versicherungen haram?</TL>
+            Dass der Leasinggeber eine Vollkasko verlangt, ist eine eigene Frage. Mehr dazu unter <TL to="/blog/sind-versicherungen-haram">{beitragName("/blog/sind-versicherungen-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -619,15 +620,15 @@ const IstLeasingHaram = () => (
             12.000&nbsp;€ in Raten, und dabei bleibt es.
           </p>
           <p>
-            Mehr dazu unter <TL to="/blog/ratenzahlung-haram">Ist Ratenzahlung haram?</TL>
+            Mehr dazu unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
           </p>
           <p>
             <strong>Erst sparen, dann kaufen.</strong> Wer die Rate ein paar Jahre zur Seite legt, hat den Preis eines guten Gebrauchten zusammen. Was das im Depot bringt, zeigt der{" "}
             <a href={`#${H.rechner.id}`}>Rechner unten</a>.
           </p>
           <p>
-            Auch über den Händler und ohne Bank kommst du an ein Auto: <TL to="/blog/auto-kaufen-ohne-zinsen">Auto finanzieren ohne Zinsen</TL>. Was statt eines Kredits erlaubt ist, steht unter{" "}
-            <TL to="/blog/halal-kredit">Halal Kredit</TL>.
+            Auch über den Händler und ohne Bank kommst du an ein Auto: <TL to="/blog/auto-kaufen-ohne-zinsen">{beitragName("/blog/auto-kaufen-ohne-zinsen")}</TL>. Was statt eines Kredits erlaubt ist, steht unter{" "}
+            <TL to="/blog/halal-kredit">{beitragName("/blog/halal-kredit")}</TL>.
           </p>
         </Fliesstext>
       </section>

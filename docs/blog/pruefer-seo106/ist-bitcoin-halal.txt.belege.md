@@ -92,3 +92,5 @@ S-edf184ac: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/IstBitcoinHalal
 S-f8cfcef4: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/IstBitcoinHalal.tsx, Rechtshinweis im Fuß, Haftungsaussage ohne Urteil über eine Sache, 2026-12-06
 S-7598308e: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/IstBitcoinHalal.tsx, Rechtshinweis im Fuß, Haftungsaussage ohne Urteil über eine Sache, 2026-12-06
 S-ab0dc779: Beleg: ~/hourani/positionen/krypto.md, ilmCast Ep. 17, 01:07:03: „Man muss dazu sagen, ganz klar, das ist kein Grund.“ „Etwas, was halal ist, kann dementsprechend Schwankungen haben. Etwas, was haram ist, kann dementsprechend Schwankungen haben.“, 2026-12-01
+
+S-a2026106: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/IstBitcoinHalal.tsx, Satz mit Linktext auf einen Beitrag, Vergleich oder Rechner ohne eigene Aussage; Anker aus src/data/ankertexte.ts und Titel der Zielseite, 2026-12-06

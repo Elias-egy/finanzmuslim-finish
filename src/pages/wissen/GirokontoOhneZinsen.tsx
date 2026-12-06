@@ -22,6 +22,7 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, daten, giroAnzahl, kontoGratis, platzVon } from "@/pages/blog/bankDaten";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/girokonto-ohne-zinsen, Umbau in die Form „Wissensbeitrag und Erklärer“ (SEO107 Nacht, 06.12.2026, Helfer W1, Zeile L06 der Bauliste,
@@ -36,7 +37,7 @@ const PFAD = "/blog/girokonto-ohne-zinsen";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
+const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Rechts- oder Anlageberatung. Zu einzelnen Punkten, besonders zum Konto bei normalen Banken, gibt es unter Gelehrten abweichende Auffassungen.";
 const TABELLE_KLASSE =
@@ -146,7 +147,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Bei einer Karte, die jeden Monat den vollen Betrag abbucht, fallen keine Zinsen an. Andere halten schon die Unterschrift unter einen Vertrag mit Zinsklausel für das Problem. Die Teilzahlung arbeitet in jedem Fall mit Zinsen.",
       <>
-        Am einfachsten ist eine Debitkarte, die sofort vom Konto abbucht. Mehr dazu unter <TL to="/blog/kreditkarte-halal">Kreditkarte halal?</TL>
+        Am einfachsten ist eine Debitkarte, die sofort vom Konto abbucht. Mehr dazu unter <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>.
       </>,
     ],
   },
@@ -350,7 +351,7 @@ const GirokontoOhneZinsen = () => (
           <p>Den Dispo nur nicht zu nutzen reicht nicht, solange er eingeräumt ist. Setz den Rahmen aktiv auf null. Die Bank rät davon ab, das ist ihr Geschäft. Es ist trotzdem dein Konto.</p>
           <p>
             Hast du Rücklagen oder Geld auf einem anderen Konto, gleiche das Minus damit aus. Jeder neue Gang ins Minus zählt für sich. Wie du wieder herauskommst, steht unter{" "}
-            <TL to="/blog/dispo-und-schulden">Dispo und Schulden</TL>.
+            <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -450,7 +451,7 @@ const GirokontoOhneZinsen = () => (
             In unserem Vergleich liegt {DEPOT_EINS.anbieter.name} auf Platz {DEPOT_EINS.platz} von {depotAnzahl} Depots, alle siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
           </p>
           <p>
-            Welche Anlagen du im Depot kaufst, steht unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL> und <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>.
+            Welche Anlagen du im Depot kaufst, steht unter <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL> und <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
           </p>
         </Fliesstext>
       </section>

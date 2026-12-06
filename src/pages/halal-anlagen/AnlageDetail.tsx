@@ -40,6 +40,7 @@ import { zusammensetzungFuer } from "@/data/zusammensetzung";
 import { regionFuer } from "@/data/anlageRegion";
 import { NACHWEIS } from "@/data/anlagenNachweis";
 import { kursFuerAnlage, kursQuelle, kursStand } from "@/lib/kurse";
+import { beitragName } from "@/data/wissenBeitraege";
 
 const erklaerung: Record<string, string> = ERTRAG_ERKLAERUNG;
 
@@ -207,7 +208,7 @@ const AnlageDetail = () => {
           {hatEigenenBeitrag(anlage) && (
             <p className="mt-2 text-[15px]">
               <Link to="/blog/ist-bitcoin-halal" className="font-semibold text-primary hover:underline">
-                Die ganze Diskussion: Ist Bitcoin halal? ›
+                Die ganze Diskussion: {beitragName("/blog/ist-bitcoin-halal")} ›
               </Link>
             </p>
           )}

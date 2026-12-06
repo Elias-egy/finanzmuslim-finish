@@ -1,40 +1,41 @@
 import type { ReactNode } from "react";
 import Seo from "@/components/Seo";
+import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, YOUTUBE } from "@/components/blog/bausteine";
 import {
-  BIO,
-  INSTAGRAM,
-  LINKEDIN_FIRMA,
-  PROFILE,
-  SITE,
-  TL,
-  YOUTUBE,
-  Werbung,
-} from "@/components/blog/bausteine";
-import { Base44Titelbild } from "@/components/blog/bestenlisteBase44";
-import { TITELBILD_F_JPG } from "@/data/titelbilder";
-import {
-  AufrufBlock,
-  AutorKasten,
-  BeitragsKopf,
-  BeitragsRahmen,
-  brotkrumenSchema,
-  DasWichtigsteListe,
   Fliesstext,
   FragenOffen,
-  GoogleKastenRuhig,
   H2,
   H3,
-  InhaltLinks,
+  MATCH_ZIEL,
   RuhigeTabelle,
-  SchlussAufruf,
-  SchrittKopf,
+  TOP3_ZIEL,
+  brotkrumenSchema,
   faqSchema,
   topDrei,
-  type Eintrag,
   type Frage,
 } from "@/components/blog/bausteine2";
+import {
+  Base44Aufruf,
+  Base44AufrufRechts,
+  Base44Inhalt,
+  Base44Kopf,
+  Base44Link,
+  Base44Schluss,
+  Base44Seite,
+  Base44Titelbild,
+  PartnerHinweis,
+  SELBSTTEST_TEXT,
+  type InhaltEintrag,
+  selbsttestTitel,
+} from "@/components/blog/bestenlisteBase44";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { TITELBILD_F_JPG } from "@/data/titelbilder";
+import { DOKUMENTE_TITEL } from "@/data/dokumente";
 import { kostenKurz } from "@/data/kostenKurz";
-import { DEPOT_HALAL_SATZ, anzahl, tradeRepublic } from "@/data/depotRatgeber";
+import { TITLE_TAG as TITEL_HALAL_ETF } from "./HalalEtf";
+import { TITLE_TAG as TITEL_HALAL_INVESTIEREN } from "./HalalInvestieren";
+import { TITLE_TAG as TITEL_TR_HALAL } from "./TradeRepublicHalal";
+import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, tradeRepublic } from "@/data/depotRatgeber";
 import { ANLAGEN_KAUFBAR, ANLAGE_ZEILE } from "@/data/anlagenKaufbar";
 import { anlageVon } from "@/data/halalEtfListe";
 import { SPITZE_SATZ_DEPOT } from "@/data/reihenfolgeText";
@@ -82,31 +83,34 @@ import { kreditKurz, kreditSache, zinsHinweis } from "@/data/zinsHinweise";
  * SBP    smartbrokerplus.de/de-de/depotuebertrag/ (FAQ „Wie erfolgt der Depotübertrag von Trade Republic zu SMARTBROKER+?“, März 2026)
  * ESTG   gesetze-im-internet.de/estg/__43a.html
  * REPO   src/data/brokerVergleich.ts, kostenKurz.ts, zinsHinweise.ts, rangfolge.ts (DEPOT_SPITZE), reihenfolgeText.ts
+ *
+ * SEO107 Nacht, Bau-Helfer Z (06.12.2026), Z06: Umbau auf die Form des Erklärers (05-system.md 3.4, Abschnitt 4): Base44Seite statt BeitragsRahmen, Antwort zuerst mit dem
+ * hauptwort „Trade Republic Depotübertrag“ (gemessen: „trade republic depotübertrag“ 1.000 Suchen, KD 21, Vault data/seo/quellen/semrush-2026-12/namen-anschlusswoerter.tsv;
+ * „trade republic depot übertragen“ 480, KD 16), drei Blöcke top3, match, eins, Karte rechts, Schluss, ein PartnerHinweis. Das Wort „depotübertrag“ allein (720) gehört
+ * /dokumente (L14); die Trennung steht im Titel durch „Trade Republic“ vorn. Bleibt Entwurf: noindex, nicht in der Sitemap (Elias SEO99-17: Thema „sehr schlecht“, Freigabe nur auf sein Ja).
  */
 
 const PFAD = "/blog/trade-republic-depotuebertrag";
 const URL_VOLL = `${SITE}${PFAD}`;
-const DATUM = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
+const VEROEFFENTLICHT = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
+const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const RECHTSHINWEIS =
+  "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
 
-const TITEL = "Trade Republic Depotübertrag in 5 Schritten zum neuen Depot";
-const TITLE_TAG = TITEL;
-/** Rubrik im Pfad „Finanzmuslim Blog / Depot wechseln / Titel“ und in der Marke über dem Titel. */
-const RUBRIK = "Depot wechseln";
+export const TITEL = "Trade Republic Depotübertrag in 5 Schritten zum neuen Depot";
+export const TITLE_TAG = TITEL;
+/** Regel 7: Rubrik als Props am Kopf und im Schema; „Depot wechseln“ hat keine eigene Seite, der Pfad führt zum Depot-Vergleich. */
+const RUBRIK = { rubrik: "Depot", ziel: "/vergleich/depot" };
 // Meta ohne „in der App starten“ (Menüweg ist nicht belegt, Prüfer S2); 150 bis 160 Zeichen, Hauptwort vorn, kein Doppelpunkt.
-const META =
+export const META =
   "Trade Republic Depotübertrag 2026 in fünf Schritten. Warum er dich keinen Cent kostet und was du vor dem Umzug in dein neues Depot noch verkaufen musst.";
 /**
- * Einstieg direkt unter dem Kopf (Elias SEO99-13: „Immer ein Einleitungssatz“, Base44 „Learning how to build an internal tool without
- * coding takes an afternoon now“). Ersetzt Unterzeile und die zwei ersten Absätze, der erste Bildschirm bleibt ohne Fließtext.
+ * Antwort zuerst (05-system Regel 1, 5): beginnt wortgleich mit dem Hauptwort „Trade Republic Depotübertrag“, Name und Zahl, unter 300 Zeichen.
  * VZ („Das hat der Bundesgerichtshof im Jahr 2004 entschieden“, keine Gebühren); BAFIN („innerhalb von längstens drei Wochen ausgeführt
  * werden soll“); REPO DEPOT_HALAL_SATZ, halalEtfsFonds und zinsfreiAbStart der drei vorderen Depots.
  */
-const EINSTIEG = (
-  <>
-    Der Umzug deines Trade Republic Depots kostet nichts und soll längstens drei Wochen dauern. Als Muslim zählt vor allem das Ziel, ein
-    Depot mit deinen Halal ETFs und ohne Zinsen.
-  </>
-);
+export const ANTWORT_ZUERST =
+  "Trade Republic Depotübertrag: Er kostet dich nichts und soll laut BaFin längstens drei Wochen dauern. Als Muslim zählt vor allem das Ziel, ein Depot mit deinen Halal ETFs und ohne Zinsen.";
 
 /* ------------------------------------------------------------------ */
 /* Daten aus dem Depot-Vergleich                                       */
@@ -119,6 +123,15 @@ const must = <T,>(x: T | null | undefined, was: string): T => {
 const tr: RohAnbieter = must(tradeRepublic as RohAnbieter | undefined, "Trade Republic");
 const drei = topDrei();
 if (drei.length < 3) throw new Error("Weniger als drei Depots mit Partnerlink vorn im Depot-Vergleich");
+/** Die Nr. 1 des Depot-Vergleichs mit Partnerlink für Block 3, Karte rechts und Schluss (Name und Platz aus den Daten, nie von Hand). */
+const NR_EINS = drei[0].anbieter;
+const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
+const SCHLUSS = {
+  titel: "Das Depot, in das deine Halal ETFs ohne Zinsen umziehen",
+  knopfText: "Ich möchte starten",
+  ziel: NR_EINS.link!,
+  partner: true,
+};
 
 const euroText = (s: string) => s.replace(/(\d)\s?€/g, "$1 €");
 const etf = (a: RohAnbieter) => must(anzahl(a, "halalEtfsFonds"), `Halal-ETFs ${a.name}`);
@@ -239,23 +252,23 @@ const H4 = ({ children }: { children: ReactNode }) => (
   <h4 className="mb-2 mt-8 text-[19px] font-semibold leading-[27px] text-foreground md:text-[20px]">{children}</h4>
 );
 
-/** Volle Überschriften wie auf der Seite (Elias SEO99-11: „da stehen echte Sachen“); 12 Einträge, damit die Schritte sichtbar bleiben. */
-const EINTRAEGE: Eintrag[] = [
-  { id: "das-wichtigste", titel: "Das Wichtigste" },
+/** Inhaltsverzeichnis wie bei Base44: alle H2, dazu die Schritte als H3. */
+const EINTRAEGE: InhaltEintrag[] = [
+  { id: "kurz-gesagt", titel: "Kurz gesagt" },
   { id: "warum", titel: "Warum von Trade Republic wechseln?" },
-  { id: "wohin", titel: "Worauf achtest du beim neuen Depot?" },
-  { id: "fuenf-schritte", titel: "Depotübertrag Trade Republic in fünf Schritten" },
-  { id: "schritt-1", titel: "01. Neues Depot eröffnen und Depotnummer notieren", tief: true },
-  { id: "schritt-2", titel: "02. Bruchstücke verkaufen und Sparpläne beenden", tief: true },
-  { id: "schritt-3", titel: "03. Kaufabrechnungen sichern", tief: true },
-  { id: "schritt-4", titel: "04. Übertrag beauftragen", tief: true },
-  { id: "schritt-5", titel: "05. Einbuchung abwarten und Kaufkurse prüfen", tief: true },
+  { id: "wohin", titel: "Wohin soll ich mein Trade Republic Depot als Muslim übertragen?" },
+  { id: "fuenf-schritte", titel: "Wie läuft der Trade Republic Depotübertrag in fünf Schritten ab?" },
+  { id: "schritt-1", titel: "Schritt 1: Neues Depot eröffnen und Depotnummer notieren", tief: true },
+  { id: "schritt-2", titel: "Schritt 2: Bruchstücke verkaufen und Sparpläne beenden", tief: true },
+  { id: "schritt-3", titel: "Schritt 3: Kaufabrechnungen sichern", tief: true },
+  { id: "schritt-4", titel: "Schritt 4: Übertrag beauftragen", tief: true },
+  { id: "schritt-5", titel: "Schritt 5: Einbuchung abwarten und Kaufkurse prüfen", tief: true },
   { id: "danach", titel: "Kündigst du Trade Republic danach?" },
   { id: "fehler", titel: "Typische Fehler beim Übertrag" },
   { id: "haeufige-fragen", titel: "Häufige Fragen" },
 ];
 
-/** „Das Wichtigste“: steht nach dem ersten Absatz und wiederholt ihn nicht (Prüfer M3, M4); der Muslim-Bezug aus den Depot-Daten. */
+/** „Kurz gesagt“: steht nach dem ersten Absatz und wiederholt ihn nicht (Prüfer M3, M4); der Muslim-Bezug aus den Depot-Daten. */
 const WICHTIGSTES: string[] = [
   // VZPDF Schritt 2 und 3: „Der zweite Schritt ist die Eröffnung eines neuen Depots.“ / „Ist das neue Depot eröffnet, steht der Umzug Ihrer Wertpapiere … an.“
   "Zuerst eröffnest du das neue Depot, danach beauftragst du den Übertrag.",
@@ -274,6 +287,14 @@ const WICHTIGSTES: string[] = [
 ];
 
 const FRAGEN: Frage[] = [
+  {
+    // SEO107 Z06: die ki_frage der Bauliste wörtlich (Antwort in den ersten Sätzen); Antwort aus VZPDF (Reihenfolge), TRSUP und FTTR (Bruchstücke), FTTR (Formular).
+    frage: "Wie ziehe ich mein Depot von Trade Republic um?",
+    antwort: [
+      "Du eröffnest zuerst das neue Depot und beauftragst danach den Übertrag. Bruchstücke aus Sparplänen verkaufst du vorher, denn nur ganze Stücke ziehen um.",
+      "Den Antrag stellst du mit dem Formular deines neuen Brokers oder von Trade Republic. Den Weg klärst du vorher mit dem neuen Broker.",
+    ],
+  },
   {
     // Antwort nur aus den Depot-Daten: topDrei, zinsfreiAbStart, kreditKurz, halalEtfsFonds über anlagenKaufbar.
     frage: "Wohin soll ich mein Trade Republic Depot als Muslim übertragen?",
@@ -341,7 +362,7 @@ const FRAGEN: Frage[] = [
 /* Schema                                                              */
 /* ------------------------------------------------------------------ */
 
-const graph = () => ({
+export const graph = () => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -355,13 +376,12 @@ const graph = () => ({
       publisher: { "@id": `${SITE}/#organization` },
       isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "finanzmuslim Blog", url: `${SITE}/blog` },
       image: `${SITE}${TITELBILD_F_JPG}`,
-      datePublished: DATUM.iso,
-      dateModified: DATUM.iso,
+      datePublished: VEROEFFENTLICHT.iso,
+      dateModified: AKTUALISIERT.iso,
       inLanguage: "de-DE",
     },
     faqSchema(FRAGEN, URL_VOLL),
-    // Dieselben Stufen wie der Pfad über dem Titel; die Rubrik hat noch keine eigene Seite und steht darum nur sichtbar (Baustein).
-    brotkrumenSchema({ rubrik: RUBRIK, titel: TITEL, url: URL_VOLL }),
+    brotkrumenSchema({ rubrik: RUBRIK.rubrik, rubrikZiel: RUBRIK.ziel, titel: TITEL, url: URL_VOLL }),
     {
       "@type": "Person",
       "@id": `${SITE}/ueber-mich#elias`,
@@ -384,75 +404,58 @@ const graph = () => ({
   ],
 });
 
-/** Autorbox vor dem Schluss (Bauplan Ablauf Wechsel-Anleitung „11. Autorbox“, Prüfer M8): gemeinsamer Baustein AutorKasten. */
-const Autorbox = () => <AutorKasten className="mt-12 max-w-[760px]" />;
-
 /* ------------------------------------------------------------------ */
 /* Seite                                                               */
 /* ------------------------------------------------------------------ */
 
+const TABELLE_KLASSE =
+  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+const nrEinsEtf = etf(NR_EINS);
+const orderNrEins = euroText(String(NR_EINS.werte.orderkosten ?? ""));
+
 const TradeRepublicDepotuebertrag = () => (
   <main className="bg-background">
     <Seo title={TITLE_TAG} description={META} path={PFAD} noindex image={`${SITE}${TITELBILD_F_JPG}`} jsonLd={graph()} />
-    <BeitragsRahmen
+    <Base44Seite
       kopf={
-        <BeitragsKopf
-          variante="bild-rechts"
-          rubrik={RUBRIK}
+        <Base44Kopf
           titel={TITEL}
           // SEO104 (Elias SEO103-01: „Benutze es überall außer … Dreier, Alternativen, Erfahrung“): ein Erklärer bekommt das F-Bild.
           bild={<Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />}
-          veroeffentlicht={DATUM}
-          aktualisiert={DATUM}
+          veroeffentlicht={VEROEFFENTLICHT}
+          aktualisiert={AKTUALISIERT}
           url={URL_VOLL}
+          rubrik={RUBRIK.rubrik}
+          rubrikZiel={RUBRIK.ziel}
         />
       }
-      einstieg={EINSTIEG}
-      leiste={
-        /* Seitenkarte R1 (Match) nach Elias' Wahl SEO99-13; Lesefortschritt (Ring P2) aus der Wortzahl der Spalte. */
-        <InhaltLinks eintraege={EINTRAEGE} karte="r1" />
-      }
-      schluss={
-        <SchlussAufruf
-          oberzeile="Dein nächster Schritt"
-          titel={
-            <>
-              Erst das Ziel,
-              <br />
-              dann der Umzug
-            </>
-          }
-          satz="Sieh dir unsere vorderen Depots an und eröffne das, in das deine Wertpapiere ziehen sollen."
-          knopfText="Alle Depots für Muslime vergleichen"
-          ziel="/vergleich/depot"
-        />
-      }
+      inhalt={<Base44Inhalt eintraege={EINTRAEGE} immerKleben />}
+      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
+      fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      <DasWichtigsteListe punkte={WICHTIGSTES} />
-
-      {/* Wie bei Base44 (Claude-Anleitung): unter dem Kurzüberblick gleich die Tabelle der Schritte, ohne eigene Überschrift. */}
-      <RuhigeTabelle
-        beschriftung="Die fünf Schritte des Depotübertrags"
-        merkmalTitel="Schritt"
-        spalten={["Was du tust"]}
-        zeilen={[
-          { schluessel: "01", merkmal: "01 Neues Depot eröffnen", werte: ["Prüfen, ob es deine Halal ETFs führt, und die Depotnummer notieren"] },
-          { schluessel: "02", merkmal: "02 Aufräumen", werte: ["Bruchstücke verkaufen, Sparpläne und offene Limit-Orders beenden"] },
-          { schluessel: "03", merkmal: "03 Abrechnungen sichern", werte: ["Kaufabrechnungen und Portfolioauszüge herunterladen"] },
-          { schluessel: "04", merkmal: "04 Übertrag beauftragen", werte: ["Den Weg mit dem neuen Broker klären, Antrag ausfüllen, Angaben prüfen"] },
-          { schluessel: "05", merkmal: "05 Abwarten und prüfen", werte: ["Einbuchung abwarten, dann die Kaufkurse im neuen Depot prüfen"] },
-        ]}
-      />
-
+      {/* Antwort zuerst (Regel 5). */}
       <Fliesstext>
-        {/* VZPDF: „In dieser Zeit können Sie nicht über die übertragenen Wertpapiere verfügen.“ */}
-        <p>
-          Die ersten vier Schritte erledigst du selbst. Danach arbeiten die Banken, und du wartest, bis deine Papiere im neuen Depot ankommen.
-        </p>
+        <p>{ANTWORT_ZUERST}</p>
       </Fliesstext>
 
-      {/* Elias SEO99-11: „das mit Google auch deutlich weiter oben“; Lage direkt nach dem Text zur Schritt-Tabelle, neuer ruhiger Baustein aus bausteine2. */}
-      <GoogleKastenRuhig />
+      <section>
+        <H2 id="kurz-gesagt">Kurz gesagt</H2>
+        <Fliesstext>
+          <ul>
+            {WICHTIGSTES.map((punkt) => (
+              <li key={punkt}>{punkt}</li>
+            ))}
+          </ul>
+          {/* Regel 25: die Money Page im ersten Drittel. */}
+          <p>
+            Alle {depotAnzahl} Depots nebeneinander siehst du unter <Base44Link href="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</Base44Link>.
+          </p>
+        </Fliesstext>
+      </section>
+
+      {/* Block 1 (Regel 15 a): Top 3 der Depots, zum Freebie, vor der ersten Antwort-H2. */}
+      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-frueh" />
 
       <section>
         <H2 id="warum">Warum von Trade Republic wechseln?</H2>
@@ -480,23 +483,19 @@ const TradeRepublicDepotuebertrag = () => (
       </section>
 
       <section>
-        <H2 id="wohin">Worauf achtest du beim neuen Depot?</H2>
+        <H2 id="wohin">Wohin soll ich mein Trade Republic Depot als Muslim übertragen?</H2>
         <Fliesstext>
           {/* REPO depotRatgeber.ts DEPOT_HALAL_SATZ, wortgleich wie im Depot-Vergleich. */}
           <p>{DEPOT_HALAL_SATZ}</p>
           <p>In der Tabelle stehen die drei vorderen Depots aus unserem Depot-Vergleich, mit dem, was für dich beim Umzug zählt.</p>
         </Fliesstext>
+        <div className={TABELLE_KLASSE}>
         <RuhigeTabelle
           beschriftung="Die drei vorderen Depots: deine Halal-ETFs von Trade Republic, Zinsen, Kosten und wie der Übertrag zu ihnen läuft"
           spalten={drei.map((d) => d.anbieter.name)}
           zeilen={depotZeilen}
-          quelle={
-            <span className="flex flex-wrap items-center gap-x-2">
-              <Werbung />
-              <span>* Eröffnest du über meinen Link ein Depot, bekomme ich eine Provision, ohne Mehrkosten für dich.</span>
-            </span>
-          }
         />
+        </div>
         <Fliesstext>
           {/* REPO brokerVergleich.ts: Stände 15.09. bis 11.11.2026; depotgebuehr „0€“ bei allen drei; TR „6 von 12“ und „orderkosten“ „1€“ (Prüfer L3). */}
           <p>
@@ -517,6 +516,10 @@ const TradeRepublicDepotuebertrag = () => (
           </p>
           {/* FTDW: Sparplan beim alten Depot beenden und beim neuen neu erstellen. Ob es den Sparplan auf jeden ETF gibt, steht für S Broker nicht in unseren Daten (sparplanAuf null), darum als Auftrag an den Leser. */}
           <p>Sparst du monatlich in einen Halal ETF, sieh vorher nach, ob es dafür im neuen Depot einen Sparplan gibt.</p>
+          <p>
+            Welche Halal ETFs es überhaupt gibt, steht unter <Base44Link href="/blog/halal-etf">{TITEL_HALAL_ETF}</Base44Link>. Fängst du ganz neu an, hilft dir{" "}
+            <Base44Link href="/blog/halal-investieren">{TITEL_HALAL_INVESTIEREN}</Base44Link>.
+          </p>
         </Fliesstext>
 
         <H3>Liegt dein Guthaben dort ohne Zinsen?</H3>
@@ -533,18 +536,30 @@ const TradeRepublicDepotuebertrag = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf im Text, Fassung C1 nach Elias' Wahl SEO99-13 („Ich finde C1 aber auch gut, aber C1 ist bisschen too much“): dunkler
-          Block mit dem Match-Ergebnis als Bild (Smartbroker+), abgespeckt, ohne Zusatzzeile („Öffnet unseren Halal Check, in Klammern
-          kostenlos, auch. Das steht da niemals.“). Ersetzt die Match-Animation aus SEO99-11; führt zum Match (MATCH_ZIEL). */}
-      <AufrufBlock variante="c1" stelle="text-33" />
+      {/* Block 2 (Regel 15 b): Selbsttest zum Check, unter der Tabelle der Depots. */}
+      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
-        <H2 id="fuenf-schritte">Depotübertrag Trade Republic in fünf Schritten</H2>
+        <H2 id="fuenf-schritte">Wie läuft der Trade Republic Depotübertrag in fünf Schritten ab?</H2>
         <Fliesstext>
-          <p>So ziehst du deine Wertpapiere von Trade Republic in dein neues Depot.</p>
+          <p>So ziehst du deine Wertpapiere von Trade Republic in dein neues Depot. Die ersten vier Schritte erledigst du selbst, danach arbeiten die Banken.</p>
         </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            beschriftung="Die fünf Schritte des Depotübertrags"
+            merkmalTitel="Schritt"
+            spalten={["Was du tust"]}
+            zeilen={[
+              { schluessel: "01", merkmal: "01 Neues Depot eröffnen", werte: ["Prüfen, ob es deine Halal ETFs führt, und die Depotnummer notieren"] },
+              { schluessel: "02", merkmal: "02 Aufräumen", werte: ["Bruchstücke verkaufen, Sparpläne und offene Limit-Orders beenden"] },
+              { schluessel: "03", merkmal: "03 Abrechnungen sichern", werte: ["Kaufabrechnungen und Portfolioauszüge herunterladen"] },
+              { schluessel: "04", merkmal: "04 Übertrag beauftragen", werte: ["Den Weg mit dem neuen Broker klären, Antrag ausfüllen, Angaben prüfen"] },
+              { schluessel: "05", merkmal: "05 Abwarten und prüfen", werte: ["Einbuchung abwarten, dann die Kaufkurse im neuen Depot prüfen"] },
+            ]}
+          />
+        </div>
 
-        <SchrittKopf id="schritt-1" nummer={1} titel="Neues Depot eröffnen und Depotnummer notieren" />
+        <H3 id="schritt-1">Schritt 1: Neues Depot eröffnen und Depotnummer notieren</H3>
         <Fliesstext>
           {/* FTDW: „Prüfe daher vor dem Depotwechsel, ob Deine Wertpapiere beim neuen Anbieter handelbar sind.“ */}
           <p>
@@ -557,7 +572,7 @@ const TradeRepublicDepotuebertrag = () => (
         </Fliesstext>
         {/* Bild entfernt (Prüfer S5, L4). Hierher kommt: Elias' Bildschirmfoto der App seines neuen Brokers mit der Depotnummer, Nummer geschwärzt. */}
 
-        <SchrittKopf id="schritt-2" nummer={2} titel="Bruchstücke verkaufen und Sparpläne beenden" />
+        <H3 id="schritt-2">Schritt 2: Bruchstücke verkaufen und Sparpläne beenden</H3>
         <Fliesstext>
           {/* FTTR: „beispielsweise 4,7 oder 0,9 Anteile eines Wertpapiers“; TRSUP: „Nur ganze Aktien bieten Stimmrechte und können an andere Depots übertragen werden.“ */}
           <p>
@@ -574,7 +589,7 @@ const TradeRepublicDepotuebertrag = () => (
         </Fliesstext>
         {/* Bild entfernt (Prüfer S5, L4). Hierher kommt: Elias' Bildschirmfoto einer Position im Trade-Republic-Portfolio mit Nachkommastellen in der Stückzahl. */}
 
-        <SchrittKopf id="schritt-3" nummer={3} titel="Kaufabrechnungen sichern" />
+        <H3 id="schritt-3">Schritt 3: Kaufabrechnungen sichern</H3>
         <Fliesstext>
           {/* FTTR: „Du findest sie unter „Dokumente“, wenn Du auf Dein Profil … in der App klickst und runterscrollst. Relevant für Dein Depot sind die „Portfolioauszüge“.“ Links oder rechts oben ist strittig (FTTR „oben links“, SBP „oben rechts“), darum ohne Ortsangabe. Foto und Menüname von Elias. */}
           <p>
@@ -589,7 +604,7 @@ const TradeRepublicDepotuebertrag = () => (
         </Fliesstext>
         {/* Bild entfernt. Hierher kommt: Elias' Bildschirmfoto von Profil, Dokumente mit den Portfolioauszügen in seiner Trade-Republic-App. */}
 
-        <SchrittKopf id="schritt-4" nummer={4} titel="Übertrag beauftragen" />
+        <H3 id="schritt-4">Schritt 4: Übertrag beauftragen</H3>
         <H4>Welchen Weg nimmst du?</H4>
         <Fliesstext className="mt-0">
           {/* VZPDF: „Manche Institute bieten einen Depot-Umzugsservice an … Sie können den Übertrag der Wertpapiere aber auch selbst bei Ihrem alten Anbieter veranlassen.“ */}
@@ -623,6 +638,9 @@ const TradeRepublicDepotuebertrag = () => (
             01 ein.
           </p>
           <p>Prüf alle Angaben genau, bevor du den Antrag abschickst. So verzögert sich der Übertrag nicht wegen eines Tippfehlers.</p>
+          <p>
+            Formulare für den Übertrag zu mehreren Brokern findest du unter <Base44Link href="/dokumente">{DOKUMENTE_TITEL.replace(" | finanzmuslim", "")}</Base44Link>.
+          </p>
           {/* ESTG Abs. 3 Satz 6: „Überträgt der Gläubiger … vollständig auf ein anderes Depot, hat die abgebende auszahlende Stelle … auf Verlangen des Gläubigers … die Höhe des nicht ausgeglichenen Verlusts mitzuteilen“ */}
           <p>
             Ziehst du alle Wertpapiere um, kann dein Verlusttopf mit. Darin merkt sich die Bank Verluste und verrechnet sie mit späteren Gewinnen.
@@ -632,7 +650,7 @@ const TradeRepublicDepotuebertrag = () => (
         {/* Bild entfernt (Prüfer S2, S5). Hierher kommen: Elias' Bildschirmfotos aus seiner Trade-Republic-App vom Weg zum Übertrag nach außen
             (falls es ihn gibt) und von der Wahl „ganzes Depot oder einzelne Positionen“ mit Empfängerdaten, Nummern geschwärzt, nicht absenden. */}
 
-        <SchrittKopf id="schritt-5" nummer={5} titel="Einbuchung abwarten und Kaufkurse prüfen" />
+        <H3 id="schritt-5">Schritt 5: Einbuchung abwarten und Kaufkurse prüfen</H3>
         <Fliesstext>
           {/* VZPDF: „Also sind weder Käufe noch Verkäufe möglich.“ */}
           <p>Jetzt arbeiten die Banken. In dieser Zeit kannst du die Papiere, die umziehen, weder kaufen noch verkaufen.</p>
@@ -667,14 +685,6 @@ const TradeRepublicDepotuebertrag = () => (
         {/* Bild entfernt. Hierher kommt: Elias' Bildschirmfoto einer Bestätigung oder eines Status des Übertrags (Mail oder App), falls es eins gibt. */}
       </section>
 
-      <Fliesstext>
-        {/* Früher ein zweiter Aufruf-Block; jetzt genau ein Block je Beitrag (C1 oben), hier nur noch ein Satz mit Link. */}
-        <p>
-          Noch unsicher, welches Depot es wird? Im <TL to="/vergleich/depot">Depot-Vergleich</TL> siehst du alle Depots für Muslime
-          nebeneinander.
-        </p>
-      </Fliesstext>
-
       <section>
         <H2 id="danach">Kündigst du Trade Republic danach?</H2>
         <Fliesstext>
@@ -690,6 +700,9 @@ const TradeRepublicDepotuebertrag = () => (
         <Fliesstext>
           {/* TRZINS: „Aktiviere die Zinsfunktion in der App und erhalte Zinsen auf dein gesamtes Cash.“; REPO zinsHinweise trade-republic „Lass sie aus.“ Ob das Guthaben beim Übertrag mitgeht, steht in keiner Quelle (Frage an Elias). */}
           <p>Dann sieh nach, ob die Zinsfunktion aus ist. Zinsen gibt es dort nur, wenn du sie einschaltest.</p>
+          <p>
+            Mehr dazu erklärt der Beitrag „<Base44Link href="/blog/trade-republic-halal">{TITEL_TR_HALAL}</Base44Link>“.
+          </p>
           {/* TRZINS: „indem du zum Tab „Cash“ > Kachel „Zinsen“ > „Verwalten“ > „Deaktivieren“ navigierst. Wenn du sie deaktivierst, erhältst du auf nicht investiertes Cash keine Zinsen mehr.“ */}
           <p>
             Abschalten kannst du sie laut Trade Republic unter <F>Cash</F>, dann die Kachel <F>Zinsen</F>, dann <F>Verwalten</F> und{" "}
@@ -697,6 +710,18 @@ const TradeRepublicDepotuebertrag = () => (
           </p>
         </Fliesstext>
       </section>
+
+      {/* Block 3 (Regel 15 c): Platz 1 aus den Daten, direkt zum Partner. Danach im Text kein Aufruf mehr. */}
+      <Base44Aufruf
+        form="eins"
+        titel={`Platz ${drei[0].platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
+        satz={`${nrEinsEtf.x} von ${nrEinsEtf.y} Halal ETFs und Fonds, die Order für ${orderNrEins}.`}
+        knopfText={`Zu ${NR_EINS.name}`}
+        ziel={NR_EINS.link!}
+        partner
+        logos={[NR_EINS_LOGO]}
+        stelle="text-nr1"
+      />
 
       <section>
         <H2 id="fehler">Typische Fehler beim Übertrag</H2>
@@ -720,12 +745,13 @@ const TradeRepublicDepotuebertrag = () => (
         </Fliesstext>
       </section>
 
+      <PartnerHinweis />
+
       <section>
         <H2 id="haeufige-fragen">Häufige Fragen</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
-      <Autorbox />
-    </BeitragsRahmen>
+    </Base44Seite>
   </main>
 );
 

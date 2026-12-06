@@ -25,6 +25,7 @@ import { suchname } from "@/data/anlageSuchname";
 import { regionFuer } from "@/data/anlageRegion";
 import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 import { inGruppen, type Gruppe } from "@/lib/anlageGruppen";
+import { beitragName } from "@/data/wissenBeitraege";
 
 const BauartHilfe = () => (
   <Popover>
@@ -531,9 +532,9 @@ const HalalAnlagen = () => {
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {[
               { to: "/blog/halal-etf", name: "Beste Halal ETFs 2026", text: "Acht Halal ETFs mit Kosten und Rendite." },
-              { to: "/blog/sind-aktien-haram", name: "Sind Aktien haram?", text: "Wann eine Aktie halal ist und wer das prüft." },
-              { to: "/blog/sukuk", name: "Sukuk", text: "Was hinter islamischen Anleihen steckt." },
-              { to: "/blog/halal-gold-kaufen", name: "Halal Gold kaufen", text: "Fünf Wege von Barren bis Gold-ETC." },
+              { to: "/blog/sind-aktien-haram", name: beitragName("/blog/sind-aktien-haram"), text: "Wann eine Aktie halal ist und wer das prüft." },
+              { to: "/blog/sukuk", name: beitragName("/blog/sukuk"), text: "Was hinter islamischen Anleihen steckt." },
+              { to: "/blog/halal-gold-kaufen", name: beitragName("/blog/halal-gold-kaufen"), text: "Fünf Wege von Barren bis Gold-ETC." },
             ].map((b) => (
               <li key={b.to}>
                 <Link to={b.to} className="block h-full rounded-lg border border-border p-4 transition-colors hover:border-primary">

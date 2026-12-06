@@ -18,6 +18,7 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { IlluHandel, IlluZins } from "@/components/illu";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/zinsen-im-islam, Umbau in die Form „Wissensbeitrag und Erklärer“ (SEO107 Nacht, 06.12.2026, Bau-Helfer W4, Zeile L38 der Bauliste,
@@ -232,7 +233,7 @@ const ZinsenImIslam = () => (
         </p>
         <p>
           Welche Depots das sind, steht unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Für dein Girokonto lies{" "}
-          <TL to="/blog/girokonto-ohne-zinsen">Girokonto ohne Zinsen</TL>.
+          <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
         </p>
       </Fliesstext>
 
@@ -359,7 +360,7 @@ const ZinsenImIslam = () => (
           <p>Beim Ratenkauf muss der Preis vor Vertragsschluss feststehen und darf danach nicht mehr steigen.</p>
           <p>
             <strong>Nicht die Zeit ist verboten, sondern der Aufschlag auf geliehenes Geld.</strong> Ob Raten zur Falle werden, steht unter{" "}
-            <TL to="/blog/ratenzahlung-haram">Ist Ratenzahlung haram?</TL>
+            <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -375,7 +376,7 @@ const ZinsenImIslam = () => (
             </li>
             <li>
               <strong>Ungleicher Tausch (Riba al-Fadl).</strong> Betrifft bestimmte Waren, vor allem Gold, Silber und einige Grundnahrungsmittel. Tauscht man Gleiches gegen Gleiches,
-              muss die Menge gleich sein und die Übergabe sofort erfolgen. Deshalb gelten beim <TL to="/blog/halal-gold-kaufen">Goldkauf</TL> besondere Regeln.
+              muss die Menge gleich sein und die Übergabe sofort erfolgen. Deshalb gelten beim Goldkauf besondere Regeln, nachzulesen in <TL to="/blog/halal-gold-kaufen">{beitragName("/blog/halal-gold-kaufen")}</TL>.
             </li>
           </ul>
           <p>Für den Alltag in Deutschland ist die erste Form die wichtigere. Sie steckt in fast jedem Bankprodukt. Und sie hat zwei Gesichter:</p>
@@ -428,7 +429,9 @@ const ZinsenImIslam = () => (
           </p>
           <p>
             Mit solchen Verträgen arbeitet das islamische Finanzwesen, auf Englisch Islamic Banking, etwa mit dem Kauf mit offenem Aufschlag (Murabaha) oder der Miete (Idschara).
-            Wie das beim Leasing aussieht, steht in <TL to="/blog/ist-leasing-haram">Ist Leasing haram?</TL>
+          </p>
+          <p>
+            Wie das beim Leasing aussieht, steht in <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
           </p>
           <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
             <IlluHandel />
@@ -470,8 +473,10 @@ const ZinsenImIslam = () => (
           </p>
           <p>Einen Vertrag zu brechen und in noch größere Not zu geraten, ist keine Lösung. Das Ziel ist der Ausstieg, nicht der Zusammenbruch.</p>
           <p>
-            Bei größeren Beträgen und bei einer laufenden Baufinanzierung gehört das besprochen, mit einem Gelehrten und mit jemandem, der die Zahlen versteht. Mehr dazu steht
-            unter <TL to="/blog/halal-kredit">Halal Kredit</TL> und <TL to="/blog/haus-kaufen-ohne-zinsen">Haus kaufen ohne Zinsen</TL>.
+            Bei größeren Beträgen und bei einer laufenden Baufinanzierung gehört das besprochen, mit einem Gelehrten und mit jemandem, der die Zahlen versteht.
+          </p>
+          <p>
+            Mehr dazu steht unter <TL to="/blog/halal-kredit">{beitragName("/blog/halal-kredit")}</TL> und <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
           </p>
         </Fliesstext>
       </section>

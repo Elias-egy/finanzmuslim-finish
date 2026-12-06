@@ -61,6 +61,8 @@ import { fotoDa } from "@/lib/blogFotos";
 const PFAD = "/blog/trade-republic-halal";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
+/** SEO107 Regel 7: Rubrik über die Props an den Kopf, dieselbe Stufe im Schema der Brotkrumen. */
+const RUBRIK = { rubrik: "Depot", ziel: DEPOT };
 const VEROEFFENTLICHT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
 const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
 const RECHTSHINWEIS =
@@ -293,31 +295,37 @@ const einsEuroSparplan = ALTERNATIVEN.filter((a) => sparrateMin(a) === "1");
 /* Titel, Meta                                                         */
 /* ------------------------------------------------------------------ */
 
-/** B1 (Plan v2 Abschnitt 9): H1 beginnt wortgleich mit dem Hauptwort „Trade Republic halal“. */
-export const TITEL = "Trade Republic halal? Was Muslime bei Zinsen und Depot wissen müssen";
-/** Title-Tag unter 60 Zeichen (P1 S1): Hauptwort vorn, dazu „Zinsen abschalten“ und die Alternativen. */
-export const TITLE_TAG = `Trade Republic halal? Zinsen abschalten, ${N} Alternativen`;
-export const META = `Trade Republic halal? So schaltest du die Zinsen ab, das kostet es, und ${trE.x} von ${trE.y} Halal ETFs kaufst du dort. Dazu ${N} Alternativen aus unserem Vergleich.`;
+/**
+ * SEO107 Z04 (Bauliste, Hauptwort „trade republic zinsen deaktivieren“, Semrush 90, KD 25; titel.tsv, Zeile /blog/trade-republic-zinsen-deaktivieren): Hauptwort wortgleich vorn in
+ * Title-Tag, H1 und erstem Satz (05-system Regel 1). Das Jahr steht nur in der H1 (Regel 4: Muslim-Thema). Vorher (B1 Paket 1): Hauptwort „trade republic halal“ (20 Suchen).
+ */
+export const TITEL = "Trade Republic Zinsen deaktivieren: ist Trade Republic 2026 dann halal?";
+/** Title-Tag unter 60 Zeichen, Hauptwort vorn, ohne Jahr (Regel 4). */
+export const TITLE_TAG = "Trade Republic Zinsen deaktivieren: ist es dann halal?";
+export const META = `Trade Republic Zinsen deaktivieren: So geht es in der App, das kostet es, und ${trE.x} von ${trE.y} Halal ETFs kaufst du dort. Dazu ${N} Alternativen aus unserem Vergleich.`;
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt: Trade Republic für Muslime" },
   was: { id: "was-ist-trade-republic", text: "Was ist Trade Republic?" },
-  bekommst: { id: "was-du-bekommst", text: "Was du bei Trade Republic bekommst" },
+  bekommst: { id: "was-du-bekommst", text: "Was bekommst du bei Trade Republic?" },
   etfs: { id: "halal-etfs-bei-trade-republic", text: "Halal ETFs bei Trade Republic" },
   sukukGold: { id: "islamische-anleihen-und-gold", text: "Islamische Anleihen und Gold" },
   sparplan: { id: "sparplan", text: "Sparplan" },
   kosten: { id: "trade-republic-kosten", text: "Trade Republic Kosten" },
-  zinsen: { id: "trade-republic-zinsen-deaktivieren", text: "Trade Republic Zinsen deaktivieren" },
+  zinsen: { id: "trade-republic-zinsen-deaktivieren", text: "Wie kannst du bei Trade Republic die Zinsen deaktivieren?" },
   passt: { id: "ist-trade-republic-halal", text: "Ist Trade Republic halal?" },
   kredit: { id: "kredit-und-derivate", text: "Kredit und Derivate" },
   auswahl: { id: "halal-auswahl", text: "Die Halal-Auswahl" },
-  alternativen: { id: "trade-republic-alternative", text: "Trade Republic Alternative" },
+  alternativen: {
+    id: "trade-republic-alternative",
+    text: DATEN_AUSSAGEN.sechsAlternativen ? "Gibt es eine Trade Republic Alternative mit mehr Halal ETFs?" : "Welche Trade Republic Alternative gibt es?",
+  },
   welche: { id: "welche-alternative-passt", text: "Welche Trade Republic Alternative passt zu dir?" },
   apps: { id: "apps-wie-trade-republic", text: "Apps wie Trade Republic" },
   kiFrage: { id: "gute-trade-republic-alternative", text: "Was ist eine gute Trade Republic Alternative für Muslime?" },
   fazit: { id: "fazit", text: "Fazit" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Trade Republic und halal" },
-} as const;
+};
 
 const INHALT: InhaltEintrag[] = [
   { id: H.kurz.id, titel: H.kurz.text },
@@ -359,8 +367,9 @@ const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Wie schalte ich bei Trade Republic die Zinsen ab?",
-    antwort: [`${ZINS_AUS_SCHRITTE} Danach bekommst du auf Geld, das nicht angelegt ist, keine Zinsen mehr.`],
+    // SEO107 (ki_fragen der Zeile Z04): die Frage wörtlich, die Antwort im ersten Satz; „Ja“ nur, wo der Beleg der Zinsseite es trägt.
+    frage: "Kann ich bei Trade Republic die Zinsen ausschalten?",
+    antwort: [`${DATEN_AUSSAGEN.zinsenNurAufWunsch ? "Ja, das geht in der App. " : ""}${ZINS_AUS_SCHRITTE} Danach bekommst du auf Geld, das nicht angelegt ist, keine Zinsen mehr.`],
   },
   {
     frage: "Welche Halal ETFs gibt es bei Trade Republic?",
@@ -440,7 +449,7 @@ const graph = () => ({
         ]
       : []),
     faqSchema(FRAGEN, URL_VOLL),
-    brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
+    brotkrumenSchema({ rubrik: RUBRIK.rubrik, rubrikZiel: RUBRIK.ziel, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
     {
       "@type": "Person",
       "@id": `${SITE}/ueber-mich#elias`,
@@ -496,6 +505,8 @@ const TradeRepublicHalal = () => (
           veroeffentlicht={VEROEFFENTLICHT}
           aktualisiert={AKTUALISIERT}
           url={URL_VOLL}
+          rubrik={RUBRIK.rubrik}
+          rubrikZiel={RUBRIK.ziel}
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
@@ -506,13 +517,14 @@ const TradeRepublicHalal = () => (
       <Fliesstext>
         {/* B1 (Hebel 3, Antwort zuerst): der erste Absatz beantwortet die Zinsfrage mit Hauptwort, Zahl und dem Beleg von Trade Republic. */}
         <p>
+          {/* SEO107 Z04: erster Satz beginnt wortgleich mit dem Hauptwort „Trade Republic Zinsen deaktivieren“; die Aussage zu den Zinsen steht nur „laut Anbieter“ mit dem Link auf dessen Zinsseite. */}
           {DATEN_AUSSAGEN.zinsenNurAufWunsch
-            ? "Bei Trade Republic laufen Zinsen erst, wenn du sie selbst einschaltest, und du kannst sie in der App deaktivieren: So steht es auf der "
-            : "Wie Trade Republic Zinsen auf dein Guthaben zahlt, steht auf der "}
+            ? "Trade Republic Zinsen deaktivieren: Das geht in der App, und laut der "
+            : "Trade Republic Zinsen deaktivieren: Wie Trade Republic Zinsen auf dein Guthaben zahlt, steht auf der "}
           <a href={TR_ZINS_QUELLE} target="_blank" rel="noopener noreferrer">
             Zinsseite von Trade Republic
           </a>
-          . Dort kaufst du {trE.x} der {trE.y} Halal ETFs und Fonds aus unserem Vergleich.
+          {DATEN_AUSSAGEN.zinsenNurAufWunsch ? " laufen Zinsen erst, wenn du sie selbst einschaltest" : ""}. Dort kaufst du {trE.x} der {trE.y} Halal ETFs und Fonds aus unserem Vergleich.
         </p>
         {/* B3 (Prüfung 8, M2 und H4): gleich nach der Antwort der Weg zum Depot-Vergleich, mit Elias' freigegebenem Satz (Regelbuch seo-und-blog, „CTA-Text“);
             der Satz über den eigenen Text („Hier steht, was das für dich heißt.“) ist gestrichen. */}
@@ -655,6 +667,10 @@ const TradeRepublicHalal = () => (
           <p>
             Reichen dir {trE.x} Halal ETFs, passt Trade Republic.{TR_ETFS.includes("iShares MSCI World Islamic") ? " Darunter ist der iShares MSCI World Islamic." : ""} Welcher ETF wofür passt, steht unter{" "}
             <TL to="/blog/halal-etf">Beste Halal ETFs 2026</TL>.
+          </p>
+          {/* SEO107 Regel 25: zweites Geschwister im Bündel Depot, der Guide. */}
+          <p>
+            Wie du als Anfänger startest, steht in <TL to="/blog/halal-investieren">Halal investieren: der komplette Guide für Anfänger</TL>.
           </p>
         </Fliesstext>
       </section>

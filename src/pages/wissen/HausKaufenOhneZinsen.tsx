@@ -18,6 +18,7 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { anzahl, depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { NR_EINS as KONTO_EINS, giroAnzahl, platzVon } from "@/pages/blog/bankDaten";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/haus-kaufen-ohne-zinsen, Umbau in die Form „Guide“ (SEO107 Nacht, 06.12.2026, Helfer W2, Zeile L16 der Bauliste, Blatt 05-system.md Abschnitt 3.5 und 4).
@@ -63,12 +64,12 @@ const SCHLUSS = {
 /* Titel, Meta                                                         */
 /* ------------------------------------------------------------------ */
 
-/** H1 nach titel.tsv Z. 38 (Spalte H1, Empfehlung variante_1): Hauptwort vorn, Jahr in der H1 (05-system Regel 4). */
-export const TITEL = "Islamische Baufinanzierung in 2026: so kaufst du als Muslim ein Haus ohne Zinsen";
-/** Title-Tag nach titel.tsv Z. 38 (Empfehlung variante_1), 51 Zeichen, ein Doppelpunkt, ohne Jahr. */
-export const TITLE_TAG = "Islamische Baufinanzierung: Haus kaufen ohne Zinsen";
+/** Titel-Entscheid der Hauptsitzung 06.12.2026: „haus kaufen ohne zinsen“ 70 Suchen, „islamische baufinanzierung“ 20, die Adresse trägt das erste. Hauptwort vorn in Title, H1, Meta und erstem Satz. */
+export const TITEL = "Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026";
+/** Title-Tag gleich der H1, 56 Zeichen, ein Doppelpunkt, Jahr dabei (Entscheid der Hauptsitzung). */
+export const TITLE_TAG = "Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026";
 export const META =
-  "Islamische Baufinanzierung in Deutschland: Was Gelehrte zum Baukredit sagen, wie Murabaha und der gemeinsame Kauf funktionieren und wie du ohne Zinsen ansparst.";
+  "Haus kaufen ohne Zinsen in Deutschland: Was Gelehrte zum Baukredit sagen, wie Murabaha und der gemeinsame Kauf funktionieren und wie du ohne Zinsen ansparst.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -240,7 +241,7 @@ const HausKaufenOhneZinsen = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 240 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Islamische Baufinanzierung: Den normalen Baukredit hält Sheikh Ibrahim Hourani für klar nicht zulässig. Eine halale Alternative kennt er in Deutschland nicht. Zum Ansparen liegt {NR_EINS.name} auf
+          Haus kaufen ohne Zinsen: Den normalen Baukredit hält Sheikh Ibrahim Hourani für klar nicht zulässig. Eine halale Alternative kennt er in Deutschland nicht. Zum Ansparen liegt {NR_EINS.name} auf
           Platz {nr1.platz} von {depotAnzahl} Depots.
         </p>
         <p>
@@ -376,7 +377,7 @@ const HausKaufenOhneZinsen = () => (
           </p>
           <p>Für Banken sieht Hourani darin keine wirkliche Alternative. Denkbar sei es eher über eine GmbH.</p>
           <p>
-            Dieselbe Frage nach Eigentum und Haftung stellt sich beim Leasing, mehr dazu unter <TL to="/blog/ist-leasing-haram">Ist Leasing haram?</TL>
+            Dieselbe Frage nach Eigentum und Haftung stellt sich beim Leasing, mehr dazu unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -459,7 +460,7 @@ const HausKaufenOhneZinsen = () => (
           <p>Oft verkaufen Großimmobilieninvestoren über Maklerbüros, und die haben keine Lust, jahrelang auf ihr Geld zu warten. Auch im Erbfall wollen viele das Geld sofort haben.</p>
           <p>Auch einen Mietkauf mit einem privaten Eigentümer hält er für möglich, eher bei kleineren Wohnungen.</p>
           <p>
-            Wie ein Ratenkauf ohne Bank aufgebaut ist, steht unter <TL to="/blog/ratenzahlung-haram">Ist Ratenzahlung haram?</TL> Mehr zum Hintergrund unter <TL to="/blog/halal-kredit">Halal Kredit</TL>.
+            Wie ein Ratenkauf ohne Bank aufgebaut ist, steht unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>. Mehr zum Hintergrund unter <TL to="/blog/halal-kredit">{beitragName("/blog/halal-kredit")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -511,7 +512,7 @@ const HausKaufenOhneZinsen = () => (
           </p>
           <p>Ein Muslim, der in seinem Leben keine Immobilie besitzt, sei nicht erniedrigt. Den Druck, unbedingt zu kaufen, nennt er oft familiär und gesellschaftlich.</p>
           <p>
-            Die Gebäudeversicherung ist beim Hauskauf die nächste Frage, mehr dazu unter <TL to="/blog/sind-versicherungen-haram">Sind Versicherungen haram?</TL> Wie du als Anfänger anfängst, steht unter{" "}
+            Die Gebäudeversicherung ist beim Hauskauf die nächste Frage, mehr dazu unter <TL to="/blog/sind-versicherungen-haram">{beitragName("/blog/sind-versicherungen-haram")}</TL>. Wie du als Anfänger anfängst, steht unter{" "}
             <TL to="/blog/halal-investieren">Halal investieren in 2026: der komplette Guide für Anfänger</TL>.
           </p>
         </Fliesstext>

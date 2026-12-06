@@ -7,6 +7,7 @@ import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
 import { RH3, RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { SPITZE_SATZ_KRYPTO } from "@/data/reihenfolgeText";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * Krypto-Vergleich.
@@ -66,7 +67,7 @@ const ArtenText = () => (
       Die Datenbank ist keine Liste aller zulässigen Münzen. Die Begründungen im Einzelnen stehen
       in{" "}
       <Link to="/blog/ist-bitcoin-halal" className="font-semibold text-primary hover:underline">
-        Ist Bitcoin halal?
+        {beitragName("/blog/ist-bitcoin-halal")}
       </Link>
       .
     </RText>
@@ -300,12 +301,12 @@ const VergleichKrypto = () => (
       />
     }
     weiterlesen={[
-      { to: "/blog/ist-bitcoin-halal", name: "Ist Bitcoin halal?", text: "Die drei Kategorien und der echte Streitpunkt." },
-      { to: "/blog/zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien und ETFs", text: "Was von Depot und Krypto in die Zakat-Rechnung geht." },
+      { to: "/blog/ist-bitcoin-halal", name: beitragName("/blog/ist-bitcoin-halal"), text: "Die drei Kategorien und der echte Streitpunkt." },
+      { to: "/blog/zakat-auf-aktien-etf-krypto", name: beitragName("/blog/zakat-auf-aktien-etf-krypto"), text: "Was von Depot und Krypto in die Zakat-Rechnung geht." },
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
       // SEO106 (Linkplan): Zubringer für Maysir und Trading, Sätze aus dem Beitragsregister (wissenBeitraege).
       { to: "/blog/maysir", name: "Glücksspiel im Islam: Maysir", text: "Sieh, wo Investieren zur Wette wird." },
-      { to: "/blog/trading-forex-cfd", name: "Ist Trading haram?", text: "Sieh, warum Hebel, Swap und Short kein Handel sind." },
+      { to: "/blog/trading-forex-cfd", name: beitragName("/blog/trading-forex-cfd"), text: "Sieh, warum Hebel, Swap und Short kein Handel sind." },
     ]}
     schluss="Diese Seite ist keine Anlageberatung und keine Empfehlung für eine bestimmte Börse. Kryptowährungen schwanken stark, ein Totalverlust ist möglich."
   />

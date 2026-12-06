@@ -124,7 +124,7 @@ describe("/blog/ist-bitcoin-halal", () => {
     expect(krypto.length).toBe(2);
     expect(krypto.every((a) => nb(a.textContent) === "Krypto Börsen Vergleich")).toBe(true);
     expect(nb(c.querySelector('a[href="/zakat-rechner"]')!.textContent)).toBe("Zakat Rechner");
-    expect(nb(c.querySelector('a[href="/blog/trading-forex-cfd"]')!.textContent)).toBe("Ist Trading haram?");
+    expect(nb(c.querySelector('a[href="/blog/trading-forex-cfd"]')!.textContent)).toBe("Ist Trading haram? Daytrading, Forex und CFDs");
   });
 
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {

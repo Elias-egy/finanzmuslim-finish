@@ -52,6 +52,7 @@ import { flatexWertHinweis } from "@/data/flatexHinweise";
 import { FussnoteZeile } from "./VergleichsBausteine";
 import { KiFragen, kiEintraege } from "./KiFragen";
 import { depotKiFragen } from "@/data/kiFragen";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /* B4b: Fragen, wie Leute sie einer KI stellen (ki-fragen-kaufnah.tsv Nr. 3, 15, 48), nach „Was ist ein Depot?“. */
 const KI_FRAGEN = depotKiFragen();
@@ -199,7 +200,7 @@ export const DepotRatgeber = ({
         Am einfachsten ist ein Halal-ETF. Dort hat ein Scharia-Gremium die Firmen schon geprüft, du kaufst mit einem Klick viele
         auf einmal. Wie du eine einzelne Aktie selbst prüfst, steht im Beitrag{" "}
         <Link to="/blog/sind-aktien-haram" className="font-semibold text-primary hover:underline">
-          Sind Aktien haram?
+          {beitragName("/blog/sind-aktien-haram")}
         </Link>
         .
       </RText>
@@ -344,7 +345,7 @@ export const DepotRatgeber = ({
                 Alle {sukuk.von} Sukuk-ETFs und Fonds gibt es bei {sukuk.alle.length} Depots, mindestens einen bei {sukuk.eins}.
                 Was hinter Sukuk steckt, liest du im Beitrag{" "}
                 <Link to="/blog/sukuk" className="font-semibold text-primary hover:underline">
-                  Sukuk
+                  {beitragName("/blog/sukuk")}
                 </Link>
                 .
               </>

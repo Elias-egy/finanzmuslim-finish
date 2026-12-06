@@ -77,3 +77,6 @@ S-05b8358b: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/ZakatAufAktienE
 S-edf184ac: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/ZakatAufAktienEtfKrypto.tsx, Titel, Überschrift oder Frage ohne eigene Aussage; die Antwort darunter trägt den Beleg, 2026-12-06
 S-49851d72: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/ZakatAufAktienEtfKrypto.tsx, Rechtshinweis im Fuß, Haftungsaussage über abweichende Auffassungen; zum Nisab Ep. 07 00:01:25 „nur die Hanbalitische Rechtsschule sagt, dass man sich nach dem Silber Nisab richtet“, 2026-12-06
 S-d86d63cb: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/ZakatAufAktienEtfKrypto.tsx, Rechtshinweis im Fuß, Haftungsaussage über abweichende Auffassungen; zum Nisab Ep. 07 00:01:25 „nur die Hanbalitische Rechtsschule sagt, dass man sich nach dem Silber Nisab richtet“, 2026-12-06
+
+S-0500c631: Beleg: ~/Documents/dev/fm-blog-acht/src/data/wissenBeitraege.ts, Name des verlinkten Beitrags im Register (Linktext gleich dem Titel der Zielseite), keine eigene Aussage, 2026-12-06
+S-f8c32489: Beleg: ~/Documents/dev/fm-blog-acht/src/data/wissenBeitraege.ts, Name des verlinkten Beitrags im Register (Linktext gleich dem Titel der Zielseite), keine eigene Aussage, 2026-12-06

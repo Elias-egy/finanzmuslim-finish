@@ -31,6 +31,7 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { anlageVon, etfListe } from "@/data/halalEtfListe";
 import { anzahl, depotAnzahl } from "@/data/depotRatgeber";
 import { IlluHebel } from "@/components/illu";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/trading-forex-cfd, Erklärer „Ist Trading haram?“ im neuen Design (Nacht SEO107, 06.12.2026, Bau-Helfer W3, Bauliste L27).
@@ -145,7 +146,7 @@ const FRAGEN: Frage[] = [
     antwort: [
       "Ja, bei Hebel, Leerverkäufen, Futures, CFDs und Forex. Sheikh Ibrahim Hourani nennt das islamische Urteil dazu haram.",
       <>
-        Kaufen und halten von Aktien ist eine eigene Frage. Sie steht unter <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL>
+        Kaufen und halten von Aktien ist eine eigene Frage. Sie steht unter <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.
       </>,
     ],
   },
@@ -560,7 +561,7 @@ const TradingForexCfd = () => (
                 werte: [
                   "eigene Frage",
                   <>
-                    Du wirst Miteigentümer an einem echten Geschäft. Ob die einzelne Firma in Ordnung ist, steht in <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL>
+                    Du wirst Miteigentümer an einem echten Geschäft. Ob die einzelne Firma in Ordnung ist, steht in <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.
                   </>,
                 ],
               },
@@ -585,7 +586,7 @@ const TradingForexCfd = () => (
                 werte: [
                   "eigene Frage",
                   <>
-                    Das ist eine andere Debatte als das Trading damit. Sie steht in <TL to="/blog/ist-bitcoin-halal">Ist Bitcoin halal?</TL> Mit Hebel gilt dasselbe wie bei Forex.
+                    Das ist eine andere Debatte als das Trading damit. Sie steht in <TL to="/blog/ist-bitcoin-halal">{beitragName("/blog/ist-bitcoin-halal")}</TL>. Mit Hebel gilt dasselbe wie bei Forex.
                   </>,
                 ],
               },

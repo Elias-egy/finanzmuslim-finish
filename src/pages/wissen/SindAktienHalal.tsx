@@ -37,6 +37,7 @@ import { kostenKurz } from "@/data/kostenKurz";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { kursStand } from "@/lib/kurse";
 import { PLATZ1, polster, zahlAus } from "@/lib/polster";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/sind-aktien-haram, Guide „Sind Aktien haram?“ im neuen Design (Nacht SEO107, 06.12.2026, Bau-Helfer W3, Bauliste L18).
@@ -234,7 +235,7 @@ const FRAGEN: Frage[] = [
     antwort: [
       "Hebel, CFDs, Optionen, Futures, Leerverkäufe und Forex sind haram. Kaufst du echte Aktien, gelten dieselben Regeln wie bei jeder Aktie.",
       <>
-        Mehr dazu steht unter <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
+        Mehr dazu steht unter <TL to="/blog/trading-forex-cfd">{beitragName("/blog/trading-forex-cfd")}</TL>.
       </>,
     ],
   },
@@ -311,7 +312,7 @@ const FRAGEN: Frage[] = [
       "Nein. Eine Anleihe ist ein Darlehen, für das du Zinsen bekommst.",
       "Die halal Alternative heißt Sukuk: Du bekommst einen Anteil am Gewinn eines Projekts statt Zinsen.",
       <>
-        Wie das aussieht, steht unter <TL to="/blog/sukuk">Sukuk</TL>.
+        Wie das aussieht, steht unter <TL to="/blog/sukuk">{beitragName("/blog/sukuk")}</TL>.
       </>,
     ],
   },
@@ -854,7 +855,7 @@ const SindAktienHalal = () => {
               </li>
             </ul>
             <p>
-              Bei Derivaten und beim Hebel sind sich die Gelehrten einig: Das ist haram. Mehr dazu: <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
+              Bei Derivaten und beim Hebel sind sich die Gelehrten einig: Das ist haram. Mehr dazu: <TL to="/blog/trading-forex-cfd">{beitragName("/blog/trading-forex-cfd")}</TL>.
             </p>
           </Fliesstext>
         </section>
@@ -870,11 +871,11 @@ const SindAktienHalal = () => {
                 <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>: jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle.
               </li>
               <li>
-                <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien und ETFs</TL>: was dein Depot an Zakat kostet.
+                <TL to="/blog/zakat-auf-aktien-etf-krypto">{beitragName("/blog/zakat-auf-aktien-etf-krypto")}</TL>: was dein Depot an Zakat kostet.
               </li>
 
               <li>
-                <TL to="/blog/sukuk">Sukuk: die islamische Alternative zur Anleihe</TL>: wie du Zinsen ersetzt, wenn du nicht nur Aktien willst.
+                <TL to="/blog/sukuk">{beitragName("/blog/sukuk")}</TL>: wie du Zinsen ersetzt, wenn du nicht nur Aktien willst.
               </li>
             </ul>
           </Fliesstext>

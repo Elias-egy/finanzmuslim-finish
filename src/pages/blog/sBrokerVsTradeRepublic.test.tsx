@@ -10,7 +10,7 @@ import { depotAnzeige } from "@/data/anzeige/depot";
 import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA } from "@/data/halalDepotSaetze";
 import { fotoDa } from "@/lib/blogFotos";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
-import SBrokerVsTradeRepublic, { DATEN_AUSSAGEN, H1_TITEL, META, TITEL, TITELBILD_LOGOS, TITELBILD_PODEST, TITLE_TAG } from "./SBrokerVsTradeRepublic";
+import SBrokerVsTradeRepublic, { ANTWORT_ZUERST, DATEN_AUSSAGEN, H1_TITEL, META, TITEL, TITELBILD_LOGOS, TITELBILD_PODEST, TITLE_TAG } from "./SBrokerVsTradeRepublic";
 
 const DEPOT_AUFRUF_ZIEL = "/vergleich/depot";
 const TOP3_ZIEL = "/vorlagen/broker-vergleich";
@@ -158,14 +158,30 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     const woerter = absaetze.map((p) => p.textContent).join(" ").trim().split(/\s+/).length;
     expect(woerter).toBeGreaterThanOrEqual(50);
     expect(woerter).toBeLessThanOrEqual(110);
-    expect(absaetze[0].textContent).toMatch(/^Jeder vergleicht Kosten\. Als Muslim/);
-    expect(absaetze[0].textContent).toMatch(/islamisch geprüfte Fonds, die du an der Börse kaufst/);
-    expect(absaetze[1].textContent).toBe(
+    // SEO107 Z08 (05-system Regel 1, 5): erster Absatz mit dem Hauptwort vorn, Name und Zahl, unter 300 Zeichen
+    expect(absaetze[0].textContent).toBe(ANTWORT_ZUERST);
+    expect(ANTWORT_ZUERST).toBe(
+      "S Broker vs Trade Republic: S Broker liegt in unserem Vergleich von 70 Depots auf Platz 1 und hat mit 11 von 12 die meisten Halal ETFs, Smartbroker+ folgt auf Platz 2 und Trade Republic auf Platz 11.",
+    );
+    expect(ANTWORT_ZUERST.length).toBeLessThan(300);
+    expect(absaetze[1].textContent).toMatch(/^Jeder vergleicht Kosten\. Als Muslim/);
+    expect(absaetze[1].textContent).toMatch(/islamisch geprüfte Fonds, die du an der Börse kaufst/);
+    expect(absaetze[2].textContent).toBe(
       "Die drei unterscheiden sich vor allem hier: S Broker hat die größte Halal-Auswahl, Smartbroker+ Orders von 500 € an ohne Gebühr, Trade Republic als einzige einen Sparplan jede Woche. Ohne Zinsen geht es bei allen drei.",
     );
-    expect(absaetze[2].textContent).toBe(
-      "S Broker liegt in unserem Vergleich von 70 Depots auf Platz 1 und hat mit 11 von 12 die meisten Halal ETFs, Smartbroker+ folgt auf Platz 2 und Trade Republic auf Platz 11.",
-    );
+    // Money Page im ersten Drittel (Regel 25), vor dem ersten Aufruf
+    const depotLink = c.querySelector('[data-vorlage="beitragstext"] a[href="/vergleich/depot"]')!;
+    expect(depotLink.textContent).toBe(ANKER_VERGLEICH["/vergleich/depot"]);
+    const vorn = (c.querySelector("main")!.textContent ?? "").indexOf(depotLink.textContent ?? "") / (c.querySelector("main")!.textContent ?? "").length;
+    expect(vorn).toBeLessThan(1 / 3);
+    // Rubrik im Schema der Brotkrumen (Regel 7)
+    const krumen = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
+      .flatMap((sk) => {
+        const j = JSON.parse(sk.textContent ?? "[]");
+        return (Array.isArray(j) ? j : [j]).flatMap((k) => k["@graph"] ?? [k]);
+      })
+      .find((k) => k["@type"] === "BreadcrumbList");
+    expect(krumen.itemListElement.map((e: { name: string }) => e.name)).toEqual(["Start", "Finanzmuslim Blog", "Depot", H1_TITEL]);
     expect(c.querySelector('[data-vorlage="google-quelle-ruhig"]')).toBeNull();
     expect(c.querySelector('a[href*="google.com/preferences/source"]')).toBeNull();
     expect(c.querySelector("#das-wichtigste")).toBeNull();

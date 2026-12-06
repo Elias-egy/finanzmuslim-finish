@@ -80,3 +80,6 @@ S-43b605ea: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/DispoUndSchulde
 S-22b13645: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/DispoUndSchulden.tsx, Rechtshinweis im Fuß, Haftungsaussage ohne Urteil über eine Sache, 2026-12-06
 S-795fd0ce: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/DispoUndSchulden.tsx, Rechtshinweis im Fuß, Haftungsaussage ohne Urteil über eine Sache, 2026-12-06
 S-1bd776a0: Beleg: ~/hourani/positionen/schulden.md, ilmCast Ep. 13 00:27:24 „Aber man kann ja auch sagen, hey, man hat das mit irgendeiner Schuldnerberatung abgesprochen.“; Ep. 13 00:27:30 „Wenn man das mit einer Schuldnerberatung abgesprochen hat,“; der Rechtshinweis zur Schuldnerberatung im Fuß ist Haftungsaussage ohne Urteil, 2026-12-06
+
+S-253df4c8: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/DispoUndSchulden.tsx, Satz mit Linktext auf einen Beitrag oder Vergleich ohne eigene Aussage; Anker aus src/data/ankertexte.ts und wissenBeitraege.ts, 2026-12-06
+S-8c93922a: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/DispoUndSchulden.tsx, Satz mit Linktext auf einen Beitrag oder Vergleich ohne eigene Aussage; Anker aus src/data/ankertexte.ts und wissenBeitraege.ts, 2026-12-06

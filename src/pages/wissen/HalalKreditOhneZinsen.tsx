@@ -26,6 +26,7 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, artikel, daten, giroAnzahl, kontoGratis, platzVon, w } from "@/pages/blog/bankDaten";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/halal-kredit, Umbau in die Form „Guide“ (SEO107 Nacht, 06.12.2026, Helfer W2, Zeile L13 der Bauliste, Blatt 05-system.md Abschnitt 3.5 und 4).
@@ -172,7 +173,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Spar die Rate vorher an und kauf bar, oder kauf direkt beim Händler in Raten zu einem festen Preis. Ein Autokredit über die Bank des Herstellers oder eine andere Bank ist haram.",
       <>
-        Alle Wege stehen unter <TL to="/blog/auto-kaufen-ohne-zinsen">Auto kaufen ohne Zinsen</TL>.
+        Alle Wege stehen unter <TL to="/blog/auto-kaufen-ohne-zinsen">{beitragName("/blog/auto-kaufen-ohne-zinsen")}</TL>.
       </>,
     ],
   },
@@ -181,7 +182,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Bei Banken in Deutschland gab es im September 2025 keine. Möglich sind ein Ratenkauf vom Eigentümer oder ein gemeinsamer Kauf mit einem Partner, bei dem du Anteil für Anteil übernimmst.",
       <>
-        Mehr dazu unter <TL to="/blog/haus-kaufen-ohne-zinsen">Haus kaufen ohne Zinsen</TL>.
+        Mehr dazu unter <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
       </>,
     ],
   },
@@ -190,7 +191,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Nicht, wenn du direkt beim Verkäufer kaufst und der Preis vor der Unterschrift feststeht. Steckt eine Bank dahinter, ist es ein Kredit und haram.",
       <>
-        Auch zu Klarna und PayPal findest du Antworten unter <TL to="/blog/ratenzahlung-haram">Ist Ratenzahlung haram?</TL>
+        Auch zu Klarna und PayPal findest du Antworten unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
       </>,
     ],
   },
@@ -200,7 +201,7 @@ export const FRAGEN: Frage[] = [
       "Zahlst du mit der Kreditkarte in Raten, verlangt die Bank Zinsen, und das ist haram.",
       "Gelehrte sehen die Karte selbst unterschiedlich: Nach der strengeren Meinung ist sie haram, die andere lässt sie nur bei echter Dringlichkeit zu. Die Debitkarte bucht sofort von deinem Konto ab und reicht fast immer.",
       <>
-        Mehr dazu unter <TL to="/blog/kreditkarte-halal">Kreditkarte halal?</TL>
+        Mehr dazu unter <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>.
       </>,
     ],
   },
@@ -603,7 +604,7 @@ const HalalKreditOhneZinsen = () => (
           </p>
           <p>Auch ein Dispo ist ein Kredit: Rutscht dein Konto ins Minus, zahlst du der Bank Zinsen. Darum fängt Sparen bei einem Konto ohne Dispo an.</p>
           <p>
-            Wie das Verbot begründet wird, steht unter <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>.
+            Wie das Verbot begründet wird, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
           </p>
         </Fliesstext>
 
@@ -644,7 +645,7 @@ const HalalKreditOhneZinsen = () => (
           </p>
           <p>Viele Händler machen das nicht, weil ihnen dann das Geld fehlt. Fragen lohnt sich trotzdem.</p>
           <p>
-            <TL to="/blog/ratenzahlung-haram">Ist Ratenzahlung haram?</TL> Dort geht es auch um Klarna und PayPal.
+            <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>. Dort geht es auch um Klarna und PayPal.
           </p>
         </Fliesstext>
 
@@ -739,14 +740,14 @@ const HalalKreditOhneZinsen = () => (
           </p>
           <p>Manche Anbieter nennen es islamkonforme Finanzierung. Frag nach dem Zertifikat einer anerkannten Stelle, hinter der vertrauenswürdige Gelehrte stehen, und fehlt es, lass die Finger davon.</p>
           <p>
-            Die Wege zum Auto stehen unter <TL to="/blog/auto-kaufen-ohne-zinsen">Auto kaufen ohne Zinsen</TL>, zum Leasing unter <TL to="/blog/ist-leasing-haram">Ist Leasing haram?</TL>
+            Die Wege zum Auto stehen unter <TL to="/blog/auto-kaufen-ohne-zinsen">{beitragName("/blog/auto-kaufen-ohne-zinsen")}</TL>, zum Leasing unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
           </p>
           <p>
             <strong>Haus.</strong> Eine halale Baufinanzierung bei einer Bank gab es im September 2025 nicht.
           </p>
           <p>
             Ein Weg, den Gelehrte beschreiben, ist ein echter gemeinsamer Kauf mit einem Partner, bei dem du Anteil für Anteil übernimmst. Mehr dazu in{" "}
-            <TL to="/blog/haus-kaufen-ohne-zinsen">Haus kaufen ohne Zinsen</TL>.
+            <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
           </p>
           <p>
             <strong>Miete ist keine Schande.</strong> Wohnst du dein Leben lang zur Miete, bist du als Muslim deshalb nicht arm dran.
@@ -777,7 +778,7 @@ const HalalKreditOhneZinsen = () => (
             <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> aus.
           </p>
           <p>
-            Wie du aus dem Minus am Konto kommst, steht unter <TL to="/blog/dispo-und-schulden">Dispo und Schulden</TL>. Wie du aus Schulden rauskommst, zeige ich dir im Video.
+            Wie du aus dem Minus am Konto kommst, steht unter <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>. Wie du aus Schulden rauskommst, zeige ich dir im Video.
           </p>
         </Fliesstext>
         <Video id={VIDEO.id} titel={VIDEO.titel} bild={VIDEO_BILD} />
@@ -815,7 +816,7 @@ const HalalKreditOhneZinsen = () => (
             Alle Konten und ihre Preise siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
           <p>
-            Wie du dein Konto in zehn Minuten umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">Girokonto ohne Zinsen</TL>.
+            Wie du dein Konto in zehn Minuten umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
           </p>
         </Fliesstext>
       </section>

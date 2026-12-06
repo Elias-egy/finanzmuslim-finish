@@ -103,6 +103,8 @@ const TITELBILD = TITELBILD_F_JPG;
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 // VG24-08: am 03.12. geändert (Aufrufe, Kopf am Handy). SEO106: am 05.12. Meta, UCITS, Shariah-compliant, Ankertexte.
 const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
+/** SEO107 Regel 7: Rubrik über die Props an den Kopf, nicht über RUBRIK_JE_BEITRAG; dieselbe Stufe im Schema der Brotkrumen. */
+const RUBRIK = { rubrik: "Halal ETF", ziel: "/vergleich/etf-sparplan" };
 
 
 /** Tabellen in der weißen Karte (R7, Base44: „das Schwarz ist dicker“): Namen in der ersten Spalte fett und dunkel, Unterzeile lesbar. */
@@ -190,6 +192,11 @@ const SPENDE_FONDS_SATZ =
 /** Wie viele ETFs der Liste das vorderste Depot des Depot-Vergleichs führt (N9), aus anlagenKaufbar.ts über etfsBei. */
 /** Die Nr. 1 des Depot-Vergleichs mit Partnerlink (/out/…) für „Entdecke unsere Nr. 1“ und den Schluss (A4); Name und Link aus den Daten. */
 const NR_EINS = topDrei()[0].anbieter;
+/**
+ * Antwort zuerst (SEO107, 05-system Regel 5): erster Satz mit dem Hauptwort „Halal ETF“ wortgleich vorn, dann der erste Eintrag der Liste mit Kosten in Prozent und Euro
+ * aus den Daten. Kein „der beste“: die Liste ordnet nach „am besten für“ (Elias SEO102-01).
+ */
+export const ANTWORT_ZUERST = `Halal ETF: Vorn in unserer Liste von ${zahlWort(etfListe.length)} Islamic ETFs steht der ${PLATZ_EINS.name}, der bekannteste Einstieg. Er kostet ${anlageVon(PLATZ_EINS.isin).kostenLabel.replace(" %", "\u00a0%")} im Jahr, bei 10.000 € also ${kostenEuro(PLATZ_EINS)}.`;
 const vornDepot = NR_EINS.name;
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 /** Schluss (A3, A4, H5): Titel aus Elias' Wortlaut, Knopf mit dem Namen der Nr. 1 aus den Daten. Die Karte rechts wiederholt ihn wie bei Base44 (Runde 5). */
@@ -259,8 +266,19 @@ const INHALT: InhaltEintrag[] = [
  * Halal-Sätze stehen wortgleich wie in der Fassung vor dem Umbau (a4bf845).
  */
 const FRAGEN: Frage[] = [
+  /* SEO107 (ki_fragen der Bauliste, Zeile L03): „Welche Halal ETFs kann ich in Deutschland kaufen und bei welchem Broker?“ wörtlich als Frage, die Antwort im ersten Satz mit Zahl und Namen aus den Daten. */
   {
-    frage: "Ist ein ETF halal oder haram?",
+    frage: "Welche Halal ETFs kann ich in Deutschland kaufen und bei welchem Broker?",
+    antwort: [
+      `In Deutschland kannst du ${GESAMT_DE} Halal ETFs auf Aktien kaufen, ${zahlWort(etfListe.length)} davon stehen in dieser Liste. ${beispielDepots} führen alle ${zahlWort(etfListe.length)}.`,
+      <>
+        {VORN_SATZ ? `${VORN_SATZ} ` : ""}
+        <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>
+      </>,
+    ],
+  },
+  {
+    frage: "Sind ETFs haram?",
     antwort: [
       "Ein normaler ETF kauft auch Banken und Versicherungen. Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen.",
       <>
@@ -309,6 +327,16 @@ const FRAGEN: Frage[] = [
     antwort: [
       `Auf dieser Liste ${anlageVon(guenstigste[0].isin).kostenLabel.replace(/\s*%$/, "")} bis ${anlageVon(teuerster.isin).kostenLabel} im Jahr, bei 10.000 € also ${zahlDe(kostenMin * 100)} bis ${kostenEuro(teuerster)}. Dazu kommen die Gebühren deines Depots, bei vielen sind es 0\u00a0€.`,
       `Ein aktiver Shariah-Fonds aus unserer Datenbank kostet ${AKTIV_FONDS.kostenLabel} im Jahr, bei 10.000 € also ${euro(AKTIV_FONDS.kosten * 100)}. Am günstigsten sind hier ${aufzaehlung(guenstigste.map((e) => `Platz ${e.platz}`))} mit je ${anlageVon(guenstigste[0].isin).kostenLabel}.`,
+    ],
+  },
+  /* SEO107 (ki_fragen, Zeile L03): „Ich habe 100 Euro im Monat übrig. Wo kann ich das als Muslim halal anlegen?“ */
+  {
+    frage: "Ich habe 100 Euro im Monat übrig. Wo kann ich das als Muslim halal anlegen?",
+    antwort: [
+      `Mit 100 € im Monat startest du einen Sparplan auf einen Halal ETF, zum Beispiel auf den ${PLATZ_EINS.name}. Einen Sparplan darauf bieten ${sparplanAnzahl(PLATZ_EINS)} Depots.`,
+      <>
+        Welches Depot dafür passt, zeigt der <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
+      </>,
     ],
   },
   {
@@ -360,8 +388,8 @@ const graph = () => ({
       })),
     },
     faqSchema(FRAGEN, URL_VOLL),
-    // Dieselben Stufen wie der Pfad über dem Titel: „Blog / Titel“ (B1, keine Rubrik).
-    brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
+    // Dieselben Stufen wie der Pfad über dem Titel: „Blog / Rubrik / Titel“.
+    brotkrumenSchema({ rubrik: RUBRIK.rubrik, rubrikZiel: RUBRIK.ziel, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
     {
       "@type": "Person",
       "@id": `${SITE}/ueber-mich#elias`,
@@ -574,6 +602,8 @@ const HalalEtf = () => {
             veroeffentlicht={VEROEFFENTLICHT}
             aktualisiert={AKTUALISIERT}
             url={URL_VOLL}
+            rubrik={RUBRIK.rubrik}
+            rubrikZiel={RUBRIK.ziel}
           />
         }
         inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
@@ -583,6 +613,8 @@ const HalalEtf = () => {
       >
         {/* VG24-08 (Elias: „nimm dieses bevorzugte Quelle raus. Ist egal jetzt“): kein Google-Kasten, in allen drei Beiträgen gleich. */}
         <Fliesstext>
+          {/* SEO107 Regel 5 (Antwort zuerst, Hauptwort „Halal ETF“ vorn im ersten Satz, Name und Zahl aus den Daten, unter 300 Zeichen); die Zeile mit dem Sprung zur Liste folgt (ENDSYSTEM 4: erste Zeile fett mit Link). */}
+          <p>{ANTWORT_ZUERST}</p>
           {/* H2 (Elias SEO102-02: „Top 3 Depots macht keinen Sinn, wenn man oben eigentlich um die Anlagen geht … dann musst du es irgendwie anders überspringen“): wer überspringen will, springt zur Liste der ETFs, gleiches Thema. */}
           <p>
             <strong>
@@ -610,6 +642,9 @@ const HalalEtf = () => {
             <p>
               Verglichen habe ich, was du beim Kauf merkst: die Kosten im Jahr in Prozent und in Euro bei 10.000 €, die Größe des Fonds, die Zahl der
               Aktien und bei wie vielen von {depots} Depots du den ETF kaufen kannst.
+            </p>
+            <p>
+              Alle {depotAnzahl} Depots mit ihrer Rangfolge siehst du unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
             </p>
             <p>
               Die {zahlWort(etfListe.length)} ETFs hier kaufen nur, was eine Shariah-Prüfung besteht. Wie ich prüfe, steht in der{" "}
@@ -750,9 +785,9 @@ const HalalEtf = () => {
                     {anbieterName(e)}
                   </a>
                 ),
-                werte: [e.rendite1J, e.rendite3J, e.rendite5J].map((r) => r ?? "–"),
+                werte: [e.rendite1J, e.rendite3J, e.rendite5J].map((r) => r ?? "k. A."),
               }))}
-              quelle="In Euro mit Ausschüttungen. Ein Strich heißt: So lange gibt es den Fonds noch nicht. Vergangene Rendite ist kein Versprechen."
+              quelle="In Euro mit Ausschüttungen. k. A. heißt: So lange gibt es den Fonds noch nicht. Vergangene Rendite ist kein Versprechen."
             />
           </div>
         </section>
@@ -810,6 +845,7 @@ const HalalEtf = () => {
               Ein Halal ETF ist ein Fonds, der nur Aktien oder <TL to="/blog/sukuk">Sukuk</TL> kauft, die eine Shariah-Prüfung bestehen. Andere Namen dafür
               sind islamische ETFs, auf Englisch Islamic ETF. Wie jeder ETF wird er an der Börse gehandelt.
             </p>
+            <p>Manche suchen auch nach ETF halal oder Helal ETF, gemeint ist dasselbe.</p>
             <p>Die ETFs dieser Liste tragen im vollen Namen den Zusatz UCITS ETF, also Fonds nach den Regeln der EU.</p>
             <p>
               Raus fliegt, womit eine Firma ihr Geld nicht verdienen darf: Banken, Versicherungen, Alkohol, Glücksspiel. Raus fliegt auch, wer zu viele

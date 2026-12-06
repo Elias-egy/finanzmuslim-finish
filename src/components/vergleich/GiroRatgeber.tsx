@@ -60,6 +60,7 @@ import {
   sonstPreis,
   vorteile,
 } from "@/data/giroRatgeber";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /** „A, B und C“ */
 const reihe = (namen: string[]) =>
@@ -333,7 +334,7 @@ export const GiroRatgeber = ({
         Kommt ein Tagesgeld mit dem Konto, zahle dort nichts ein. Wie du dein Konto in zehn Minuten umstellst, steht im
         Beitrag{" "}
         <Link to="/blog/girokonto-ohne-zinsen" className="font-semibold text-primary hover:underline">
-          Girokonto ohne Zinsen
+          {beitragName("/blog/girokonto-ohne-zinsen")}
         </Link>
         .
       </RText>
@@ -351,14 +352,14 @@ export const GiroRatgeber = ({
       <RText>
         Was du tun kannst, wenn schon ein Dispo im Minus steht, liest du in{" "}
         <Link to="/blog/dispo-und-schulden" className="font-semibold text-primary hover:underline">
-          Dispo und Schulden
+          {beitragName("/blog/dispo-und-schulden")}
         </Link>
         .
       </RText>
       <RText>
         Auch bei der Karte geht es um Kredit. Welche Karte islamisch passt, steht im Beitrag{" "}
         <Link to="/blog/kreditkarte-halal" className="font-semibold text-primary hover:underline">
-          Kreditkarte oder Debitkarte
+          {beitragName("/blog/kreditkarte-halal")}
         </Link>
         .
       </RText>

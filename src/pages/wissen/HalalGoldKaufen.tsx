@@ -31,6 +31,7 @@ import {
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/halal-gold-kaufen, Umbau in die Form „Bestenliste und Vergleich“ im neuen Design (SEO107 Nacht, 06.12.2026, Helfer W1, Zeile L12 der Bauliste,
@@ -45,7 +46,7 @@ const PFAD = "/blog/halal-gold-kaufen";
 const URL_VOLL = `${SITE}${PFAD}`;
 const EDELMETALLE = "/vergleich/edelmetalle";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" };
+const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Steuer- oder Anlageberatung. Genannte Produkte sind Beispiele und keine Empfehlung. Innerhalb der Rechtsschulen gibt es zu einzelnen Punkten abweichende Auffassungen, besonders bei Gold als Wertpapier, bei Sparplänen und beim getragenen Schmuck. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.";
 const TABELLE_KLASSE =
@@ -803,7 +804,7 @@ const HalalGoldKaufen = () => (
           </p>
           <p>Der Satz beträgt 2,5 Prozent auf den Wert, nicht auf den Gewinn. Umstritten ist der Schmuck, den eine Frau regelmäßig trägt. Wer sichergehen will, rechnet ihn mit.</p>
           <p>
-            Wie du Gold und Depot zusammen rechnest, steht in <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto</TL>.
+            Wie du Gold und Depot zusammen rechnest, steht in <TL to="/blog/zakat-auf-aktien-etf-krypto">{beitragName("/blog/zakat-auf-aktien-etf-krypto")}</TL>.
           </p>
           <p>Gold ist Sparen, kein Investieren. Es zahlt keine Miete und keinen Gewinn. Es hält Kaufkraft.</p>
         </Fliesstext>

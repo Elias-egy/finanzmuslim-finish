@@ -17,6 +17,7 @@ import {
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/zakat-auf-aktien-etf-krypto, Umbau in die Form „Wissensbeitrag und Erklärer“ (SEO107 Nacht, 06.12.2026, Bau-Helfer W4, Zeile L32 der Bauliste,
@@ -406,11 +407,11 @@ const ZakatAufAktienEtfKrypto = () => (
         </div>
         <Fliesstext>
           <p>
-            Ob du eine bestimmte Münze überhaupt halten solltest, ist eine andere Frage. Sie steht unter <TL to="/blog/ist-bitcoin-halal">Ist Krypto haram?</TL> Eine Übersicht der
+            Ob du eine bestimmte Münze überhaupt halten solltest, ist eine andere Frage. Sie steht unter <TL to="/blog/ist-bitcoin-halal">{beitragName("/blog/ist-bitcoin-halal")}</TL>. Eine Übersicht der
             Börsen steht im <TL to={KRYPTO}>Krypto Börsen Vergleich</TL>.
           </p>
           <p>
-            Was ein Sukuk ist, steht unter <TL to="/blog/sukuk">Sukuk</TL>. Wie du Gold als Wertpapier im Depot hältst, siehst du unter{" "}
+            Was ein Sukuk ist, steht unter <TL to="/blog/sukuk">{beitragName("/blog/sukuk")}</TL>. Wie du Gold als Wertpapier im Depot hältst, siehst du unter{" "}
             <TL to={EDELMETALLE}>{ANKER_VERGLEICH[EDELMETALLE]}</TL>.
           </p>
         </Fliesstext>
@@ -430,7 +431,7 @@ const ZakatAufAktienEtfKrypto = () => (
             <li>Nicht abgezogen werden Ausgaben, die erst geplant sind. Ein Urlaub im Sommer ist keine Schuld.</li>
           </ul>
           <p>
-            Ein dauerhafter Dispo ist ein Zinsvertrag. Wie du herauskommst, steht unter <TL to="/blog/dispo-und-schulden">Dispo kündigen</TL>.
+            Ein dauerhafter Dispo ist ein Zinsvertrag. Wie du herauskommst, steht unter <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -492,7 +493,7 @@ const ZakatAufAktienEtfKrypto = () => (
             <strong>Und wenn du in den letzten Jahren nie Zakat gezahlt hast?</strong> Nachholen, so gut es geht.
           </p>
           <p>Schätze die vergangenen Jahre anhand alter Kontoauszüge und Jahressteuerbescheinigungen, rechne eher großzügig und zahle in Schritten, wenn es auf einmal nicht geht.</p>
-          <p>Danach fängst du mit einem festen Stichtag sauber an. Mehr zum Depot steht unter <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL></p>
+          <p>Danach fängst du mit einem festen Stichtag sauber an. Mehr zum Depot steht unter <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.</p>
         </Fliesstext>
       </section>
 

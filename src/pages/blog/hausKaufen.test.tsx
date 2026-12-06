@@ -32,16 +32,16 @@ describe("/blog/haus-kaufen-ohne-zinsen", () => {
     ).container;
   const text = (c: HTMLElement) => c.querySelector('[data-vorlage="beitragstext"]')!;
 
-  it("Kopf: Hauptwort „Islamische Baufinanzierung“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Depot, F-Bild", () => {
+  it("Kopf: Hauptwort „Haus kaufen ohne Zinsen“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Depot, F-Bild", () => {
     const c = zeige();
-    expect(TITEL).toBe("Islamische Baufinanzierung in 2026: so kaufst du als Muslim ein Haus ohne Zinsen");
-    expect(TITLE_TAG).toBe("Islamische Baufinanzierung: Haus kaufen ohne Zinsen");
-    pruefeKopf(c, { hauptwort: "Islamische Baufinanzierung", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Depot", veroeffentlicht: "15.08.2026", aktualisiert: "06.12.2026", jahrInH1: true });
+    expect(TITEL).toBe("Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026");
+    expect(TITLE_TAG).toBe("Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026");
+    pruefeKopf(c, { hauptwort: "Haus kaufen ohne Zinsen", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Depot", veroeffentlicht: "15.08.2026", aktualisiert: "06.12.2026", jahrInH1: true });
   });
 
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel, Länge des Guides", () => {
     const c = zeige();
-    pruefeAntwortZuerst(c, { hauptwort: "Islamische Baufinanzierung", namen: [NR_EINS.name], moneyPage: DEPOT });
+    pruefeAntwortZuerst(c, { hauptwort: "Haus kaufen ohne Zinsen", namen: [NR_EINS.name], moneyPage: DEPOT });
     expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain(`Platz 1 von ${depotAnzahl} Depots`);
   });
 

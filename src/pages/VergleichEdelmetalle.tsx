@@ -24,6 +24,7 @@ import { SPITZE_SATZ_EDELMETALL } from "@/data/reihenfolgeText";
 import { vornEdelmetalle, einleitungAbsaetze } from "@/data/antwortZuerst";
 import { einleitungEdelmetalle } from "@/data/vergleichEinleitung";
 import { goldKiFragen } from "@/data/kiFragen";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * Edelmetalle im Vergleich (Elias, 06.10.2026): dieselben Depots wie im Depot-Vergleich, noch
@@ -172,7 +173,7 @@ const HaendlerText = () => (
     <RText>
       Ausführlich mit Begründung, dazu Altgold beim Juwelier und Zakat auf Gold:{" "}
       <Link to="/blog/halal-gold-kaufen" className="font-semibold text-primary hover:underline">
-        Halal Gold kaufen
+        {beitragName("/blog/halal-gold-kaufen")}
       </Link>
       .
     </RText>
@@ -503,7 +504,7 @@ const VergleichEdelmetalle = () => (
       ...registerKarten("/blog/halal-gold-kaufen", "/blog/nisab"),
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
       // SEO106 (Linkplan): Satz aus dem Beitragsregister (wissenBeitraege).
-      { to: "/blog/zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien und ETFs", text: "Rechne aus, was dein Depot an Zakat kostet." },
+      { to: "/blog/zakat-auf-aktien-etf-krypto", name: beitragName("/blog/zakat-auf-aktien-etf-krypto"), text: "Rechne aus, was dein Depot an Zakat kostet." },
     ]}
     schluss="Diese Seite ist keine Anlageberatung und keine Fatwa. Sie gibt bekannte Positionen wieder, bei Gold als Wertpapier und bei Sparplänen gibt es abweichende Auffassungen. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust. Steuerliche Angaben sind keine Steuerberatung."
   />

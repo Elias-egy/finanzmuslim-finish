@@ -20,6 +20,7 @@ import { giroOhneZinsen, giroVorn, kontofuehrung } from "@/data/giroRatgeber";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, geld, giroAnzahl, kontoGratis, platzVon } from "@/pages/blog/bankDaten";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/kreditkarte-halal, Erklärer „Kreditkarte halal?“ im neuen Design (Nacht SEO107, 06.12.2026, Bau-Helfer W3, Bauliste L28).
@@ -322,8 +323,10 @@ const KreditkarteHalal = () => (
           </p>
           <p>Ob die Debitkarte kostenlos ist oder eine Jahresgebühr hat, ändert daran nichts.</p>
           <p>
-            Was am Konto hängt, hängt an der Karte. Wenn dein Girokonto Habenzinsen zahlt oder einen Dispo hat, ist das eine Frage an das Konto, nicht an die Karte. Wie du dein Konto sauber aufstellst,
-            steht in <TL to="/blog/girokonto-ohne-zinsen">Girokonto ohne Zinsen</TL>.
+            Was am Konto hängt, hängt an der Karte. Wenn dein Girokonto Habenzinsen zahlt oder einen Dispo hat, ist das eine Frage an das Konto, nicht an die Karte.
+          </p>
+          <p>
+            Wie du dein Konto sauber aufstellst, steht in <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
           </p>
           <p>Nicht jedes Girokonto bietet überhaupt eine Debitkarte an, manche haben nur die reine Girocard.</p>
         </Fliesstext>
@@ -496,8 +499,8 @@ const KreditkarteHalal = () => (
             Wer sich für die zweite Meinung entscheidet und eine Karte führt, sollte deshalb so mit ihr umgehen, als leihe er sich bei jedem Einkauf Geld bei der Bank. Denn genau das tut er.
           </p>
           <p>
-            Wie du aus dem Minus wieder herauskommst, steht in <TL to="/blog/dispo-und-schulden">Dispo und Schulden</TL>. Dieselbe Frage für Käufe an der Kasse beantwortet{" "}
-            <TL to="/blog/ratenzahlung-haram">Ratenkauf</TL>.
+            Wie du aus dem Minus wieder herauskommst, steht in <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>. Dieselbe Frage für Käufe an der Kasse beantwortet{" "}
+            <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -533,7 +536,7 @@ const KreditkarteHalal = () => (
             Der wird beim Kündigen der Karte oft übersehen.
           </p>
           <p>
-            Warum ein Zinsvertrag auch ohne gezahlte Zinsen ein Problem ist, erklärt <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>.
+            Warum ein Zinsvertrag auch ohne gezahlte Zinsen ein Problem ist, erklärt <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
           </p>
         </Fliesstext>
       </section>

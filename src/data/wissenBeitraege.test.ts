@@ -88,6 +88,22 @@ describe("Blog-Register", () => {
     expect(name("kt-bank-erfahrungen")).toBe(TITEL_KT);
   });
 
+  // SEO107 Nacht (E2): auch die 16 umgezogenen Wissensbeiträge tragen als Namen in der Übersicht wortgleich die H1 ihrer Seite.
+  it("der Name der 16 umgezogenen Wissensbeiträge ist wortgleich die H1 der Seite und das Datum der 6. Dezember 2026", () => {
+    const umgezogen = [
+      "girokonto-ohne-zinsen", "ist-versicherung-haram", "ist-leasing-haram", "halal-gold-kaufen",
+      "halal-kredit-ohne-zinsen", "ratenzahlung-haram", "haus-kaufen-ohne-zinsen", "auto-kaufen-ohne-zinsen",
+      "sukuk", "sind-aktien-halal", "trading-forex-cfd", "kreditkarte-halal",
+      "zinsen-im-islam", "ist-bitcoin-halal", "zakat-auf-aktien-etf-krypto", "dispo-und-schulden",
+    ];
+    for (const slug of umgezogen) {
+      const b = wissenBeitraege.find((x) => x.slug === slug)!;
+      const h1 = readFileSync(datei(slug), "utf8").match(/export const TITEL = "([^"]*)"/)?.[1];
+      expect(b.name, slug).toBe(h1);
+      expect(b.datum, slug).toBe("6. Dezember 2026");
+    }
+  });
+
   // SEO106 B7 (Prüfung 10 M3): zurückgestellte Seiten stehen in keinem Register, keiner Route, keiner Sitemap, keinem Feed und nicht in llms.txt.
   it("zurückgestellte Seiten werden nicht veröffentlicht", () => {
     const app = readFileSync("src/App.tsx", "utf8");

@@ -287,6 +287,8 @@ export const H1_TITEL = `${NAMEN}: Welches Depot ist das beste für Muslime in 2
 /* S Broker fällt aus dem Title (die dritte Wahl wird nicht mitgesucht, D2), dafür steht das Jahr drin; die H1 bleibt Elias' Muster. */
 export const TITLE_TAG = "Scalable Capital vs Trade Republic für Muslime 2026";
 export const TITEL = H1_TITEL;
+/** Regel 7: Rubrik über die Props am Kopf und im Schema (vorher nur über RUBRIK_JE_BEITRAG). */
+const RUBRIK = { rubrik: "Depot", ziel: "/vergleich/depot" };
 export const META = `Scalable Capital, Trade Republic oder S Broker? Der Vergleich für Muslime: Zinsen, Halal ETFs, Order und Sparplan, dazu S Broker mit ${zahl(sbE)} Halal ETFs.`;
 
 /**
@@ -316,10 +318,20 @@ const unterschiedSatz = (() => {
  * dann worin sich die drei unterscheiden und was für Muslime zuerst zählt, dann die Antwort aus den Daten (keine Zinsen bei allen drei, S Broker vorn).
  * Am Handy je höchstens sechs Zeilen (N3).
  */
+/**
+ * SEO107 Z05 (05-system Regel 5, 3.2): Der erste Absatz beantwortet die gesuchte Frage mit dem Hauptwort vorn („Scalable Capital vs Trade Republic“, 1.600 Suchen,
+ * Bauliste Z05), Name und Zahl, unter 300 Zeichen: für mehr Halal ETFs passt eher Scalable Capital, für den Sparplan jede Woche Trade Republic, vor beiden liegt S Broker.
+ * Er steht nur, wenn die Daten es tragen (scEtfZwischen, nurTrWoechentlich, S Broker Platz 1); sonst steht das Hauptwort vor dem alten Satz über S Broker.
+ */
+export const ANTWORT_ZUERST =
+  DATEN_AUSSAGEN.scEtfZwischen && DATEN_AUSSAGEN.nurTrWoechentlich && platz(sb) === 1 && sbE.x > scE.x
+    ? `Scalable Capital vs Trade Republic: Für mehr Halal ETFs passt eher Scalable Capital (${zahl(scE)}), für einen Sparplan jede Woche Trade Republic. Vor beiden liegt S Broker auf Platz 1 von ${depotAnzahl} Depots.`
+    : `Scalable Capital vs Trade Republic: ${hookSbVorn}`;
+
 const HOOK = [
+  ANTWORT_ZUERST,
   "Jeder vergleicht Kosten. Als Muslim brauchst du eine andere Frage: Liegt dein Geld ohne Zinsen, und kannst du dort deine Halal ETFs kaufen? Das sind islamisch geprüfte Fonds, die du an der Börse kaufst.",
   ...(unterschiedSatz ? [`${unterschiedSatz} Ohne Zinsen geht es bei allen drei.`] : []),
-  hookSbVorn,
 ];
 
 /** Inhaltsverzeichnis wie bei Base44 (R5): alle H2 und die H3, so lang wie die Seite sie hat. */
@@ -343,9 +355,10 @@ const EINTRAEGE: InhaltEintrag[] = [
 
 const FRAGEN: Frage[] = [
   {
-    frage: "Wer ist besser, Scalable Capital oder Trade Republic?",
+    // SEO107 Z05: wörtlich die ki_frage der Bauliste („Scalable Capital oder Trade Republic, was ist besser für einen Muslim?“); Regel 33: kein „der Beste“, sondern „passt für“.
+    frage: "Scalable Capital oder Trade Republic, was ist besser für einen Muslim?",
     antwort: [
-      `Scalable Capital ist besser, wenn du mehr Halal ETFs willst. Dort kaufst du ${scE.x} der ${scE.y} Halal ETFs und Fonds aus unserem Vergleich, bei Trade Republic ${trE.x}.`,
+      `Für mehr Halal ETFs passt Scalable Capital besser. Dort kaufst du ${scE.x} der ${scE.y} Halal ETFs und Fonds aus unserem Vergleich, bei Trade Republic ${trE.x}.`,
       `Wer jede Woche sparen will, findet das nur bei Trade Republic. Die Kosten sind fast gleich, eine Order kostet ${orderEuro(sc)} gegen ${orderEuro(tr)}. Vor beiden liegt in unserem Vergleich S Broker.`,
     ],
   },
@@ -416,7 +429,7 @@ const graph = () => ({
       image: `${SITE}${TITELBILD.dreierScalable.src}`,
     },
     faqSchema(FRAGEN, URL_VOLL),
-    brotkrumenSchema({ rubrik: "", titel: H1_TITEL, url: URL_VOLL }),
+    brotkrumenSchema({ rubrik: RUBRIK.rubrik, rubrikZiel: RUBRIK.ziel, titel: H1_TITEL, url: URL_VOLL }),
     {
       "@type": "Person",
       "@id": `${SITE}/ueber-mich#elias`,
@@ -556,6 +569,8 @@ const ScalableVsTradeRepublic = () => (
       kopf={
         <Base44Kopf
           titel={H1_TITEL}
+          rubrik={RUBRIK.rubrik}
+          rubrikZiel={RUBRIK.ziel}
           bild={
             // SEO104 (Elias SEO103-04: „der Dreiervergleich … als ein Bild“, SEO103-05: S Broker in die Mitte, Scalable links; SEO103-10: Gesichter kleiner, Kinn sichtbar): EIN Bild aus einer Datei.
             // Die Plätze im Bild (Nr. 1, 6, 11) stammen aus dem Depot-Vergleich vom 04.12.2026; der Test prüft sie gegen die Daten.
@@ -578,6 +593,10 @@ const ScalableVsTradeRepublic = () => (
         {HOOK.map((absatz) => (
           <p key={absatz}>{absatz}</p>
         ))}
+        {/* SEO107 Z05 (Regel 25): die Money Page im ersten Drittel, noch vor dem ersten Aufruf. */}
+        <p>
+          Alle {depotAnzahl} Depots mit Platz, Kosten und Halal ETFs siehst du unter <Base44Link href="/vergleich/depot">{ANKER_DEPOT}</Base44Link>.
+        </p>
       </Fliesstext>
 
       {/* Block 1 (VG24-08: „Dann kommt der erste Call to Action. For Scalable versus Trade Republic auf einen Blick. Davor kommt der erste“): die Top 3 aus dem Depot-Vergleich. */}

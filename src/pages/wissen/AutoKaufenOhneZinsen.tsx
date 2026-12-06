@@ -19,6 +19,7 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { anzahl, depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { NR_EINS as KONTO_EINS, giroAnzahl, platzVon } from "@/pages/blog/bankDaten";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/auto-kaufen-ohne-zinsen, Umbau in die Form „Guide“ (SEO107 Nacht, 06.12.2026, Helfer W2, Zeile L17 der Bauliste, Blatt 05-system.md Abschnitt 3.5 und 4).
@@ -323,7 +324,7 @@ const AutoKaufenOhneZinsen = () => (
           <p>Für dich als normalen Muslim ist die Unterscheidung nach Hourani nicht weiter relevant. Für einen Mufti kann sie im Einzelfall eine Rolle spielen.</p>
           <p>Eine Fatwa gibt sich niemand selbst. Sie kommt von einem qualifizierten Gelehrten, der deine Lage kennt.</p>
           <p>
-            Wie das Verbot begründet wird, steht unter <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>.
+            Wie das Verbot begründet wird, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
           </p>
         </Fliesstext>
       </section>
@@ -342,7 +343,7 @@ const AutoKaufenOhneZinsen = () => (
           <p>Weil da 0 % Zinsen steht, denken die Leute, es sei halal. Hourani sagt: Das ist nicht so, es bleibt trotzdem haram.</p>
           <p>Der Grund: Es ist egal, ob der Aufschlag als jährlicher Prozentsatz läuft oder gleich im Preis steht. Die Bank gibt Geld und bekommt mehr Geld zurück.</p>
           <p>
-            Ein höherer Preis allein ist es nicht. Beim Ratenkauf direkt beim Händler ist er gestattet. Warum, steht unter <TL to="/blog/ratenzahlung-haram">Ist Ratenzahlung haram?</TL>
+            Ein höherer Preis allein ist es nicht. Beim Ratenkauf direkt beim Händler ist er gestattet. Warum, steht unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -378,7 +379,7 @@ const AutoKaufenOhneZinsen = () => (
           <p>Auf Bekanntschaftsebene klappt es manchmal, etwa mit einer Zahlung in drei Schritten. Fragen kostet nichts.</p>
           <p>Brauchst du Geld, nennt Hourani an anderer Stelle ein zinsloses Darlehen von Bekannten die bessere Version.</p>
           <p>
-            Mehr zu den erlaubten Wegen steht unter <TL to="/blog/halal-kredit">Halal Kredit</TL>.
+            Mehr zu den erlaubten Wegen steht unter <TL to="/blog/halal-kredit">{beitragName("/blog/halal-kredit")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -408,7 +409,7 @@ const AutoKaufenOhneZinsen = () => (
           <p>Ein Beteiligungsmodell wie die abnehmende Musharaka wäre bei Autos theoretisch möglich. Die Rentabilität ist nach Hourani aber sehr gering.</p>
           <p>Ein Auto hat viele laufende Kosten, die der Partner mittragen müsste. Dazu kommt der hohe Wertverlust, vor allem bei Neuwagen.</p>
           <p>
-            Wie die abnehmende Musharaka beim Haus funktioniert, steht unter <TL to="/blog/haus-kaufen-ohne-zinsen">Haus kaufen ohne Zinsen</TL>.
+            Wie die abnehmende Musharaka beim Haus funktioniert, steht unter <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -482,7 +483,7 @@ const AutoKaufenOhneZinsen = () => (
         <Video id={VIDEO_LEASING.id} titel={VIDEO_LEASING.titel} bild={VIDEO_LEASING.bild} kapitel={KAPITEL_LEASING} />
         <Fliesstext>
           <p>
-            Wie du einen Leasingvertrag Punkt für Punkt prüfst, steht unter <TL to="/blog/ist-leasing-haram">Ist Leasing haram?</TL>
+            Wie du einen Leasingvertrag Punkt für Punkt prüfst, steht unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -525,7 +526,7 @@ const AutoKaufenOhneZinsen = () => (
           </p>
           <p>Ein Auto hat laufende Kosten: Versicherung, Tankkosten, Steuern und eventuell Reparaturen. Plane sie neben der Rate mit ein.</p>
           <p>
-            Zur Versicherung steht mehr unter <TL to="/blog/sind-versicherungen-haram">Sind Versicherungen haram?</TL>
+            Zur Versicherung steht mehr unter <TL to="/blog/sind-versicherungen-haram">{beitragName("/blog/sind-versicherungen-haram")}</TL>.
           </p>
           <p>Der Preisunterschied zwischen Neu- und Gebrauchtwagen ist nach Hourani extrem. Ein Gebrauchtwagen kostet nach seiner Schätzung 10 bis 15 % weniger.</p>
           <p>Wie du als Anfänger mit dem Anlegen anfängst, steht unter <TL to="/blog/halal-investieren">Halal investieren in 2026: der komplette Guide für Anfänger</TL>.</p>

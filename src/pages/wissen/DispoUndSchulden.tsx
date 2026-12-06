@@ -18,6 +18,7 @@ import { giroOhneDispo } from "@/data/giroRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, daten, giroAnzahl, w } from "@/pages/blog/bankDaten";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/dispo-und-schulden, Umbau in die Form „Wissensbeitrag und Erklärer“ (SEO107 Nacht, 06.12.2026, Helfer W4, Zeile L31 der Bauliste,
@@ -276,7 +277,7 @@ const DispoUndSchulden = () => (
             Sheikh Ibrahim Hourani sagt im ilmCast-Podcast: Du kannst zwei Tage im Minus sein und wieder herauskommen, und trotzdem werden dir für diese zwei Tage Zinsen berechnet. Der
             Zinssatz läuft täglich.
           </p>
-          <p>Wer dauerhaft im Dispo lebt, macht damit nicht eine Zinsschuld, sondern jeden Tag eine neue. Was am Zins genau das Problem ist, steht unter <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>.</p>
+          <p>Wer dauerhaft im Dispo lebt, macht damit nicht eine Zinsschuld, sondern jeden Tag eine neue. Was am Zins genau das Problem ist, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL></p>
           <p>
             Hourani nennt den Weg heraus: vom Kontokorrentkonto auf ein Girokonto wechseln. Auf einem Girokonto kannst du nicht ins Minus gehen.
           </p>
@@ -433,12 +434,12 @@ const DispoUndSchulden = () => (
             <li>Führ ein Girokonto ohne Dispo. Dort kannst du nicht ins Minus gehen.</li>
             <li>Leg Ausgaben, die sicher kommen, monatlich zurück: Versicherung, Reparaturen, Autosteuer, Reisen.</li>
             <li>
-              Aktiviere bei der Kreditkarte keine Teilzahlung, sie arbeitet mit Zinsen. Mehr dazu unter <TL to="/blog/kreditkarte-halal">Kreditkarte halal?</TL>
+              Aktiviere bei der Kreditkarte keine Teilzahlung, sie arbeitet mit Zinsen. Mehr dazu unter <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>.
             </li>
             <li>Spar nicht neben einer laufenden Zinsschuld. Erst tilgen, dann sparen.</li>
           </ul>
           <p>
-            Welche Punkte bei einem Konto ohne Zinsen zählen, steht unter <TL to="/blog/girokonto-ohne-zinsen">Girokonto ohne Zinsen</TL>. Vorn im Vergleich liegt die {NR_EINS.name}.
+            Welche Punkte bei einem Konto ohne Zinsen zählen, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>. Vorn im Vergleich liegt die {NR_EINS.name}.
           </p>
         </Fliesstext>
       </section>

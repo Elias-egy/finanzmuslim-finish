@@ -268,12 +268,20 @@ const hookSbVorn =
     ? `S Broker liegt in unserem Vergleich von ${depotAnzahl} Depots auf Platz 1 und hat mit ${zahl(sbE)} die meisten Halal ETFs, Smartbroker+ folgt auf Platz ${platz(sm)} und Trade Republic auf Platz ${platz(tr)}.`
     : `Die meisten Halal ETFs hat ${DATEN_AUSSAGEN.sbMeisteEtfs ? `S Broker mit ${zahl(sbE)}` : "keiner der drei allein"}, in unserem Vergleich von ${depotAnzahl} Depots liegen S Broker auf Platz ${platz(sb)}, Smartbroker+ auf Platz ${platz(sm)} und Trade Republic auf Platz ${platz(tr)}.`;
 
-/** Einstieg: erst der Widerspruch („Jeder vergleicht Kosten, aber als Muslime haben wir andere“), dann worin sich die drei unterscheiden, dann die Antwort aus den Daten. */
+/**
+ * SEO107 Z08 (05-system Regel 1, 5): Der erste Absatz beginnt wortgleich mit dem Hauptwort „S Broker vs Trade Republic“ (Bauliste Z08, 110 Suchen) und beantwortet
+ * mit Name und Zahl, unter 300 Zeichen. Danach der Widerspruch („Jeder vergleicht Kosten“), dann worin sich die drei unterscheiden.
+ */
+export const ANTWORT_ZUERST = `S Broker vs Trade Republic: ${hookSbVorn}`;
+
 const HOOK = [
+  ANTWORT_ZUERST,
   "Jeder vergleicht Kosten. Als Muslim brauchst du eine andere Frage: Liegt dein Geld ohne Zinsen, und kannst du dort deine Halal ETFs kaufen? Das sind islamisch geprüfte Fonds, die du an der Börse kaufst.",
   ...(unterschiedSatz ? [`${unterschiedSatz} Ohne Zinsen geht es bei allen drei.`] : []),
-  hookSbVorn,
 ];
+
+/** Regel 7: Rubrik über die Props am Kopf und im Schema (vorher nur über RUBRIK_JE_BEITRAG). */
+const RUBRIK = { rubrik: "Depot", ziel: "/vergleich/depot" };
 
 /** Inhaltsverzeichnis wie bei Base44: alle H2 und die H3, so lang wie die Seite sie hat. */
 const EINTRAEGE: InhaltEintrag[] = [
@@ -297,7 +305,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Was ist besser, S Broker oder Trade Republic?",
     antwort: [
-      `S Broker ist besser, wenn du mehr Halal ETFs willst. Dort kaufst du ${sbE.x} der ${sbE.y} Halal ETFs und Fonds aus unserem Vergleich, bei Trade Republic ${trE.x}.`,
+      `Für mehr Halal ETFs passt S Broker besser. Dort kaufst du ${sbE.x} der ${sbE.y} Halal ETFs und Fonds aus unserem Vergleich, bei Trade Republic ${trE.x}.`,
       `Wer jede Woche sparen will, findet das nur bei Trade Republic. Eine Order kostet bei S Broker ${orderEuro(sb)}, bei Trade Republic ${orderEuro(tr)}.${
         DATEN_AUSSAGEN.plaetzeFolge ? ` Smartbroker+ liegt in unserem Vergleich dazwischen, auf Platz ${platz(sm)}.` : ""
       }`,
@@ -377,7 +385,7 @@ const graph = () => ({
       image: SM_FOTO_DA ? `${SITE}/og/blog--s-broker-vs-trade-republic.jpg` : `${SITE}${TITELBILD_F_JPG}`,
     },
     faqSchema(FRAGEN, URL_VOLL),
-    brotkrumenSchema({ rubrik: "", titel: H1_TITEL, url: URL_VOLL }),
+    brotkrumenSchema({ rubrik: RUBRIK.rubrik, rubrikZiel: RUBRIK.ziel, titel: H1_TITEL, url: URL_VOLL }),
     {
       "@type": "Person",
       "@id": `${SITE}/ueber-mich#elias`,
@@ -522,6 +530,8 @@ const SBrokerVsTradeRepublic = () => (
       kopf={
         <Base44Kopf
           titel={H1_TITEL}
+          rubrik={RUBRIK.rubrik}
+          rubrikZiel={RUBRIK.ziel}
           bild={
             SM_FOTO_DA ? (
               <TitelbildStartseiten
@@ -547,6 +557,10 @@ const SBrokerVsTradeRepublic = () => (
         {HOOK.map((absatz) => (
           <p key={absatz}>{absatz}</p>
         ))}
+        {/* SEO107 Z08 (Regel 25): die Money Page im ersten Drittel, noch vor dem ersten Aufruf. */}
+        <p>
+          Alle {depotAnzahl} Depots mit Platz, Kosten und Halal ETFs siehst du unter <Base44Link href="/vergleich/depot">{ANKER_DEPOT}</Base44Link>.
+        </p>
       </Fliesstext>
 
       {/* Block 1 (VG24-08): die Top 3 aus dem Depot-Vergleich, direkt vor dem ersten Abschnitt. */}

@@ -5,6 +5,7 @@ import { RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { SCREENER_ZEILEN, SCREENER_FILTER } from "@/data/screenerVergleich";
 import { screenerAnzeige } from "@/data/anzeige/screener";
 import { zahlwort } from "@/data/anzahlen";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * Vergleich der Apps, die einzelne Aktien auf Halal prüfen.
@@ -76,9 +77,9 @@ const UrteileText = () => (
       ]}
     />
     <RText>
-      Die drei Grenzwerte, um die es geht, stehen im{" "}
+      Die drei Grenzwerte, um die es geht, stehen im Beitrag{" "}
       <Link to="/blog/sind-aktien-haram" className="font-semibold text-primary hover:underline">
-        Beitrag „Sind Aktien haram?“
+        {beitragName("/blog/sind-aktien-haram")}
       </Link>
       , und wie man den zu spendenden Anteil ausrechnet, zeigt der{" "}
       <Link to="/bereinigungsrechner" className="font-semibold text-primary hover:underline">
@@ -190,7 +191,7 @@ const VergleichScreener = () => (
       </>
     }
     weiterlesen={[
-      { to: "/blog/sind-aktien-haram", name: "Sind Aktien haram?", text: "Die Grenzwerte hinter dem Urteil einer App." },
+      { to: "/blog/sind-aktien-haram", name: beitragName("/blog/sind-aktien-haram"), text: "Die Grenzwerte hinter dem Urteil einer App." },
       { to: "/blog/ertraege-reinigen", name: "Aktienbereinigung", text: "Was mit dem unreinen Anteil der Dividende geschieht." },
     ]}
     zeilen={SCREENER_ZEILEN}

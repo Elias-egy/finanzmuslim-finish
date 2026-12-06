@@ -30,6 +30,16 @@ export type WissenBeitrag = {
 /** Adresse eines Beitrags: eigene oder /blog/<slug>. */
 export const beitragPfad = (b: WissenBeitrag) => b.pfad ?? `/blog/${b.slug}`;
 
+/**
+ * Name eines Beitrags nach seiner Adresse (SEO107 E2): der Linktext auf einen Beitrag ist sein Titel, und der steht nur hier im Register
+ * (Name = H1 der Seite, Test `wissenBeitraege.test.ts`). Wer verlinkt, schreibt den Namen nicht ab, sondern liest ihn mit `beitragName("/blog/...")`.
+ */
+export const beitragName = (pfad: string): string => {
+  const b = wissenBeitraege.find((x) => beitragPfad(x) === pfad);
+  if (!b) throw new Error(`Kein Beitrag im Register mit der Adresse ${pfad}`);
+  return b.name;
+};
+
 /* Reihenfolge nach dem Leser (SEO43, Vault-Skill leser-finanzmuslim): zuerst Geld anlegen, dann das Girokonto,
    Grundbegriffe und Pflichten danach; Bereinigung und Krypto nie oben („Krypto, wird eh nicht so oft gesucht“). */
 export const wissenBeitraege: WissenBeitrag[] = [
@@ -40,29 +50,29 @@ export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "halal-investieren", name: "Halal investieren in 2026: der komplette Guide für Anfänger", motiv: "etf", desc: "Sieh in vier Schritten, wie du als Muslim ohne Zinsen anfängst: Depot, Halal ETF und Sparplan, mit Kosten in Euro.", thema: "Investieren", datum: "4. Dezember 2026" },
   { slug: "trade-republic-halal", name: "Trade Republic halal? Was Muslime bei Zinsen und Depot wissen müssen", motiv: "handy", desc: "Sieh, wie du bei Trade Republic die Zinsen ausschaltest. Dazu sechs Alternativen mit mehr Halal ETFs.", thema: "Investieren", datum: "5. Dezember 2026" },
   // SEO106 B7: „s-broker-vs-trade-republic“ zurückgestellt, Eintrag in src/data/zurueckgestellt.ts.
-  { slug: "sind-aktien-halal", name: "Sind Aktien haram?", motiv: "aktienPruefen", desc: "Sieh, wann Aktien halal sind und wer das für dich prüft. Rechne, was 100 € im Monat im Halal ETF gebracht hätten.", thema: "Investieren", pfad: "/blog/sind-aktien-haram", datum: "5. Dezember 2026" },
-  { slug: "halal-gold-kaufen", name: "Halal Gold kaufen", motiv: "gold", desc: "Kauf Gold richtig: Händler, online oder Sparplan.", thema: "Investieren", datum: "4. November 2026" },
-  { slug: "sukuk", name: "Sukuk", motiv: "sukuk", desc: "Sieh, was hinter islamischen Anleihen steckt.", thema: "Investieren", datum: "5. Dezember 2026" },
-  { slug: "ist-bitcoin-halal", name: "Ist Bitcoin halal?", motiv: "krypto", desc: "Verstehe die drei Kategorien und den echten Streitpunkt.", thema: "Investieren", datum: "1. Dezember 2026" },
+  { slug: "sind-aktien-halal", name: "Sind Aktien haram? Der komplette Guide 2026", motiv: "aktienPruefen", desc: "Sieh, wann Aktien halal sind und wer das für dich prüft. Rechne, was 100 € im Monat im Halal ETF gebracht hätten.", thema: "Investieren", pfad: "/blog/sind-aktien-haram", datum: "6. Dezember 2026" },
+  { slug: "halal-gold-kaufen", name: "Ist Gold haram? Halal Gold kaufen 2026: 5 Wege im Vergleich", motiv: "gold", desc: "Kauf Gold richtig: Händler, online oder Sparplan.", thema: "Investieren", datum: "6. Dezember 2026" },
+  { slug: "sukuk", name: "Sukuk 2026: die islamische Alternative zur Anleihe", motiv: "sukuk", desc: "Sieh, was hinter islamischen Anleihen steckt.", thema: "Investieren", datum: "6. Dezember 2026" },
+  { slug: "ist-bitcoin-halal", name: "Ist Krypto haram? Ist Bitcoin halal? Der Stand 2026", motiv: "krypto", desc: "Verstehe die drei Kategorien und den echten Streitpunkt.", thema: "Investieren", datum: "6. Dezember 2026" },
   { slug: "ertraege-reinigen", name: "Dividenden reinigen", motiv: "reinigen", desc: "Rechne aus, welchen Anteil du weitergibst, und wer es für dich macht.", thema: "Investieren", datum: "5. September 2026" },
 
-  { slug: "girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen", motiv: "karte", desc: "Stell dein Konto in zehn Minuten um.", thema: "Alltag", datum: "5. Dezember 2026" },
-  { slug: "kreditkarte-halal", name: "Kreditkarte halal?", motiv: "karteSicher", desc: "Erkenne, welche Karte du unterschreibst.", thema: "Alltag", datum: "5. Dezember 2026" },
-  { slug: "dispo-und-schulden", name: "Dispo und Schulden", motiv: "dispo", desc: "Komm in zwei Wegen aus dem Minus.", thema: "Alltag", datum: "5. September 2026" },
-  { slug: "halal-kredit-ohne-zinsen", name: "Halal Kredit", motiv: "kredit", pfad: "/blog/halal-kredit", desc: "Sieh, was statt Kredit erlaubt ist, und rechne, was Sparen bringt.", thema: "Alltag", datum: "5. Dezember 2026" },
-  { slug: "ratenzahlung-haram", name: "Ist Ratenzahlung haram?", motiv: "raten", desc: "Prüf an der Kasse, wann Raten zur Zinsfalle werden.", thema: "Alltag", datum: "5. Dezember 2026" },
-  { slug: "auto-kaufen-ohne-zinsen", name: "Auto finanzieren ohne Zinsen: diese drei Wege gibt es", motiv: "auto", desc: "Finde den Weg, der ohne Bank auskommt.", thema: "Alltag", datum: "5. Dezember 2026" },
-  { slug: "ist-leasing-haram", name: "Ist Leasing haram?", motiv: "auto", desc: "Prüf deinen Vertrag an fünf Punkten. Rechne, was deine Rate im Depot gebracht hätte.", thema: "Alltag", datum: "5. Dezember 2026" },
-  { slug: "haus-kaufen-ohne-zinsen", name: "Haus kaufen ohne Zinsen", motiv: "haus", desc: "Sieh drei Wege, ein Haus ohne Zinsen zu finanzieren.", thema: "Alltag", datum: "5. Dezember 2026" },
-  { slug: "ist-versicherung-haram", name: "Sind Versicherungen haram?", motiv: "versicherung", pfad: "/blog/sind-versicherungen-haram", desc: "Sieh, welche Versicherung Pflicht ist und welche nicht. Rechne, was dein Beitrag halal angelegt gebracht hätte.", thema: "Alltag", datum: "5. Dezember 2026" },
+  { slug: "girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen: Was du 2026 in zehn Minuten umstellst", motiv: "karte", desc: "Stell dein Konto in zehn Minuten um.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "kreditkarte-halal", name: "Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte, was 2026 gilt", motiv: "karteSicher", desc: "Erkenne, welche Karte du unterschreibst.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "dispo-und-schulden", name: "Dispo kündigen 2026: Die zwei Wege aus dem Minus", motiv: "dispo", desc: "Komm in zwei Wegen aus dem Minus.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "halal-kredit-ohne-zinsen", name: "Halal Kredit in 2026: der komplette Guide zum Kredit ohne Zinsen", motiv: "kredit", pfad: "/blog/halal-kredit", desc: "Sieh, was statt Kredit erlaubt ist, und rechne, was Sparen bringt.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "ratenzahlung-haram", name: "Ist Ratenzahlung haram? Klarna, PayPal und die eine Frage, die 2026 entscheidet", motiv: "raten", desc: "Prüf an der Kasse, wann Raten zur Zinsfalle werden.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "auto-kaufen-ohne-zinsen", name: "Auto kaufen ohne Zinsen halal? Der komplette Guide 2026", motiv: "auto", desc: "Finde den Weg, der ohne Bank auskommt.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "ist-leasing-haram", name: "Ist Leasing haram? Wann es halal ist 2026: 5 Punkte", motiv: "auto", desc: "Prüf deinen Vertrag an fünf Punkten. Rechne, was deine Rate im Depot gebracht hätte.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "haus-kaufen-ohne-zinsen", name: "Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026", motiv: "haus", desc: "Sieh drei Wege, ein Haus ohne Zinsen zu finanzieren.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "ist-versicherung-haram", name: "Sind Versicherungen haram? Der komplette Guide 2026", motiv: "versicherung", pfad: "/blog/sind-versicherungen-haram", desc: "Sieh, welche Versicherung Pflicht ist und welche nicht. Rechne, was dein Beitrag halal angelegt gebracht hätte.", thema: "Alltag", datum: "6. Dezember 2026" },
 
-  { slug: "zinsen-im-islam", name: "Zinsen im Islam", motiv: "zins", desc: "Verstehe, was verboten ist und was ausdrücklich nicht.", thema: "Grundlagen", datum: "5. Dezember 2026" },
+  { slug: "zinsen-im-islam", name: "Zinsen im Islam 2026: Was ist Riba und warum sind Zinsen haram?", motiv: "zins", desc: "Verstehe, was verboten ist und was ausdrücklich nicht.", thema: "Grundlagen", datum: "6. Dezember 2026" },
   { slug: "haeufige-fehler", name: "12 Fehler beim halal Investieren", motiv: "fehler", desc: "Umgeh zwölf Stolperfallen, die am Anfang Geld kosten.", thema: "Grundlagen", datum: "5. September 2026" },
   { slug: "gharar", name: "Was ist Gharar", motiv: "gharar", desc: "Prüf jeden Vertrag an vier Fragen.", thema: "Grundlagen", datum: "5. September 2026" },
   { slug: "maysir", name: "Sportwetten haram?", motiv: "maysir", desc: "Sieh, wo Investieren zur Wette wird.", thema: "Grundlagen", datum: "5. September 2026" },
-  { slug: "trading-forex-cfd", name: "Ist Trading haram?", motiv: "trading", desc: "Sieh, warum Hebel, Swap und Short kein Handel sind.", thema: "Grundlagen", datum: "5. Dezember 2026" },
+  { slug: "trading-forex-cfd", name: "Ist Trading haram? Daytrading, Forex und CFDs", motiv: "trading", desc: "Sieh, warum Hebel, Swap und Short kein Handel sind.", thema: "Grundlagen", datum: "6. Dezember 2026" },
 
-  { slug: "zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien und ETFs", motiv: "zakat", desc: "Rechne aus, was dein Depot an Zakat kostet.", thema: "Pflichten", datum: "5. Dezember 2026" },
+  { slug: "zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien, ETFs und Krypto berechnen 2026", motiv: "zakat", desc: "Rechne aus, was dein Depot an Zakat kostet.", thema: "Pflichten", datum: "6. Dezember 2026" },
   { slug: "nisab", name: "Nisab 2026", motiv: "nisab", desc: "Sieh, ab welchem Vermögen Zakat fällig wird.", thema: "Pflichten", datum: "5. Dezember 2026" },
   { slug: "erbe", name: "Erbe nach islamischem Recht", motiv: "erbe", desc: "Regel dein Erbe, bevor deutsches Recht es tut.", thema: "Pflichten", datum: "5. September 2026" },
 ];

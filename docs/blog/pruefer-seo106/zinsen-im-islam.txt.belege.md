@@ -76,3 +76,9 @@ S-b09b6f5a: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/ZinsenImIslam.t
 S-edf184ac: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/ZinsenImIslam.tsx, Titel, Überschrift oder Frage ohne eigene Aussage; die Antwort darunter trägt den Beleg, 2026-12-06
 S-e1103f44: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/ZinsenImIslam.tsx, Rechtshinweis im Fuß, Haftungsaussage ohne Urteil über eine Sache, 2026-12-06
 S-64d590a1: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/ZinsenImIslam.tsx, Rechtshinweis im Fuß, Haftungsaussage ohne Urteil über eine Sache, 2026-12-06
+
+S-42805877: Beleg: ~/Documents/dev/fm-blog-acht/src/data/wissenBeitraege.ts, Name des verlinkten Beitrags im Register (Linktext gleich dem Titel der Zielseite), keine eigene Aussage, 2026-12-06
+S-5b80270f: Beleg: ~/Documents/dev/fm-blog-acht/src/data/wissenBeitraege.ts, Name des verlinkten Beitrags im Register (Linktext gleich dem Titel der Zielseite), keine eigene Aussage, 2026-12-06
+S-657b8f39: Beleg: ~/Documents/dev/fm-blog-acht/src/data/wissenBeitraege.ts, Name des verlinkten Beitrags im Register (Linktext gleich dem Titel der Zielseite), keine eigene Aussage, 2026-12-06
+S-82ca132e: Beleg: ~/Documents/dev/fm-blog-acht/src/data/wissenBeitraege.ts, Name des verlinkten Beitrags im Register (Linktext gleich dem Titel der Zielseite), keine eigene Aussage, 2026-12-06
+S-d2e6e18e: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/ZinsenImIslam.tsx, Satz mit Linktext auf einen Beitrag oder Vergleich ohne eigene Aussage; Anker aus src/data/ankertexte.ts, 2026-12-06

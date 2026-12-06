@@ -41,7 +41,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       meta: META,
       rubrik: "Bankkonto",
       veroeffentlicht: "16.08.2026",
-      aktualisiert: "05.12.2026",
+      aktualisiert: "06.12.2026",
       jahrInH1: true,
     });
   });

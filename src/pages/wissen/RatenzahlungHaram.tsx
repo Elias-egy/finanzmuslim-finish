@@ -20,6 +20,7 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, artikel, daten, giroAnzahl, kontoGratis, platzVon } from "@/pages/blog/bankDaten";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/ratenzahlung-haram, Umbau in die Form „Erklärer“ (SEO107 Nacht, 06.12.2026, Helfer W2, Zeile L15 der Bauliste, Blatt 05-system.md Abschnitt 3.4 und 4).
@@ -134,7 +135,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Läuft sie über eine Bank, nach verbreiteter Auffassung nicht. Du unterschreibst einen Kreditvertrag, auch wenn der Zins bei null steht.",
       <>
-        Ein Ratenkauf direkt beim Händler ohne Bank ist der Weg ohne Kredit. Mehr zum Hintergrund unter <TL to="/blog/halal-kredit">Halal Kredit</TL>.
+        Ein Ratenkauf direkt beim Händler ohne Bank ist der Weg ohne Kredit. Mehr zum Hintergrund unter <TL to="/blog/halal-kredit">{beitragName("/blog/halal-kredit")}</TL>.
       </>,
     ],
   },
@@ -159,7 +160,7 @@ export const FRAGEN: Frage[] = [
       "Zur Karte selbst gibt es zwei Auffassungen. Nach der ersten ist schon die Unterschrift unter einen Vertrag haram, der Zinsen erlaubt.",
       "Die zweite lässt sie nur bei echtem Bedarf zu und wenn du jeden Monat alles vollständig ausgleichst.",
       <>
-        Mehr dazu unter <TL to="/blog/kreditkarte-halal">Kreditkarte halal?</TL>
+        Mehr dazu unter <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>.
       </>,
     ],
   },
@@ -168,7 +169,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Prüf zuerst, mit wem du den Vertrag hast: mit dem Händler oder mit einer Bank. Zinsen und Aufschläge stehen im Vertrag.",
       <>
-        Wie du aus dem Minus kommst, steht unter <TL to="/blog/dispo-und-schulden">Dispo und Schulden</TL>. Wie du deinen Fall einordnest, klärst du mit einem Gelehrten.
+        Wie du aus dem Minus kommst, steht unter <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>. Wie du deinen Fall einordnest, klärst du mit einem Gelehrten.
       </>,
     ],
   },
@@ -415,10 +416,10 @@ const RatenzahlungHaram = () => (
           </p>
           <p>Wenn es um eine Finanzierung geht, bleibt es nach der Auffassung, die wir hier wiedergeben, auch bei 0 % ein Zinsvertrag. Bei „Bezahlung nach 30 Tagen“ steht in den Bedingungen keine Zinsbestimmung.</p>
           <p>
-            Verlängerst du die Frist, verlangt PayPal dafür eine Gebühr. Welche, siehst du erst im Konto. Wer wissen will, wie Gelehrte Gebühren für Zeit einordnen, liest <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>.
+            Verlängerst du die Frist, verlangt PayPal dafür eine Gebühr. Welche, siehst du erst im Konto. Wer wissen will, wie Gelehrte Gebühren für Zeit einordnen, liest <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
           </p>
           <p>
-            Was beim Leasing eines Autos gilt, steht in <TL to="/blog/ist-leasing-haram">Ist Leasing haram?</TL>
+            Was beim Leasing eines Autos gilt, steht in <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -461,11 +462,13 @@ const RatenzahlungHaram = () => (
           </p>
           <p>
             {NR_EINS_GRATIS ? `Die ${NR_EINS.name} kostet 0 € im Monat, ohne Bedingung. ` : ""}
-            Alle Konten und ihre Preise siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>. Wie du dein Konto in zehn Minuten umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">Girokonto ohne Zinsen</TL>.
+            Alle Konten und ihre Preise siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>. Wie du dein Konto in zehn Minuten umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
           </p>
           <p>
-            Der Dispo ist die teuerste Form, später zu zahlen. Wie du aus dem Minus kommst, steht unter <TL to="/blog/dispo-und-schulden">Dispo und Schulden</TL>. Dieselbe Frage bei der größten Anschaffung
-            findest du unter <TL to="/blog/haus-kaufen-ohne-zinsen">Haus kaufen ohne Zinsen</TL>.
+            Der Dispo ist die teuerste Form, später zu zahlen. Wie du aus dem Minus kommst, steht unter <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>.
+          </p>
+          <p>
+            Dieselbe Frage bei der größten Anschaffung findest du unter <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
           </p>
         </Fliesstext>
       </section>

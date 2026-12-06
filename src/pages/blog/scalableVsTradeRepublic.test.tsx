@@ -9,7 +9,7 @@ const TOP3_ZIEL = "/vorlagen/broker-vergleich";
 const ANKER_DEPOT = ANKER_VERGLEICH["/vergleich/depot"];
 import { depotAnzahl, depotOhneZinsen, depotReihe } from "@/data/depotRatgeber";
 import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA } from "@/data/halalDepotSaetze";
-import ScalableVsTradeRepublic, { DATEN_AUSSAGEN, H1_TITEL, META, scalableVorn, TITEL, TITELBILD_PODEST, TITLE_TAG } from "./ScalableVsTradeRepublic";
+import ScalableVsTradeRepublic, { ANTWORT_ZUERST, DATEN_AUSSAGEN, H1_TITEL, META, scalableVorn, TITEL, TITELBILD_PODEST, TITLE_TAG } from "./ScalableVsTradeRepublic";
 
 /**
  * SEO86: Die Paarseite sagt „Scalable Capital liegt vorn“ im ersten Satz. Das stimmt nur, solange die Daten des Depot-Vergleichs es
@@ -121,11 +121,14 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     const woerter = (hook.textContent ?? "").trim().split(/\s+/).length;
     expect(woerter).toBeGreaterThanOrEqual(50);
     expect(woerter).toBeLessThanOrEqual(110);
-    expect(hookAbsaetze[0].textContent).toMatch(/^Jeder vergleicht Kosten\. Als Muslim/);
+    // SEO107 Z05 (05-system Regel 5, 3.2): der erste Absatz ist die Antwort mit dem Hauptwort vorn, Name und Zahl, unter 300 Zeichen
+    expect(hookAbsaetze[0].textContent).toBe(ANTWORT_ZUERST);
+    expect(ANTWORT_ZUERST).toMatch(/^Scalable Capital vs Trade Republic: Für mehr Halal ETFs passt eher Scalable Capital \(8 von 12\), für einen Sparplan jede Woche Trade Republic\. Vor beiden liegt S Broker auf Platz 1 von 70 Depots\.$/);
+    expect(ANTWORT_ZUERST.length).toBeLessThan(300);
+    expect(hookAbsaetze[1].textContent).toMatch(/^Jeder vergleicht Kosten\. Als Muslim/);
     // V4: „Halal ETFs“ wird im Einstieg erklärt
-    expect(hookAbsaetze[0].textContent).toMatch(/islamisch geprüfte Fonds, die du an der Börse kaufst/);
-    expect(hookAbsaetze[1].textContent).toMatch(/^Die drei unterscheiden sich hier: S Broker hat die größte Halal-Auswahl und unter 250\u00a0€ die günstigste Order, Scalable Capital nur deutsche Börsen, Trade Republic als einzige einen Sparplan jede Woche\. Ohne Zinsen geht es bei allen drei\.$/);
-    expect(hookAbsaetze[2].textContent).toMatch(/^S Broker liegt in unserem Vergleich von 70 Depots auf Platz 1 und hat mit 11 von 12 die meisten Halal ETFs, unter den zwei Apps liegt Scalable Capital vorn\./);
+    expect(hookAbsaetze[1].textContent).toMatch(/islamisch geprüfte Fonds, die du an der Börse kaufst/);
+    expect(hookAbsaetze[2].textContent).toMatch(/^Die drei unterscheiden sich hier: S Broker hat die größte Halal-Auswahl und unter 250\u00a0€ die günstigste Order, Scalable Capital nur deutsche Börsen, Trade Republic als einzige einen Sparplan jede Woche\. Ohne Zinsen geht es bei allen drei\.$/);
     expect(c.querySelector("#das-wichtigste")).toBeNull();
     expect(c.textContent).not.toMatch(/Das Wichtigste/);
     // VG24-08 (Elias: „Dann kommt der erste Call to Action … auf einen Blick. Davor kommt der erste“, „nimm dieses bevorzugte Quelle raus“): kein Google-Kasten, Top 3
@@ -527,5 +530,28 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     const text = faq.mainEntity.map((q: { acceptedAnswer: { text: string } }) => q.acceptedAnswer.text).join(" ");
     expect(text).toContain("steht unter Beste Halal ETFs 2026.");
     expect(text).not.toMatch(/[<>]|object Object/);
+  });
+  // SEO107 Z05 (05-system Abnahme): Meta, Hauptwort vorn, Money Page im ersten Drittel, ki_frage wörtlich, Rubrik über die Props und im Schema
+  it("SEO107 Z05: Meta 150 bis 160, erster Absatz mit Hauptwort, Money Page im ersten Drittel, ki_frage als erste FAQ, Rubrik im Schema", () => {
+    const c = zeige();
+    expect(META.length).toBeGreaterThanOrEqual(150);
+    expect(META.length).toBeLessThanOrEqual(160);
+    const text = c.querySelector('[data-vorlage="beitragstext"]')!;
+    expect(text.querySelector("p")!.textContent).toBe(ANTWORT_ZUERST);
+    const links = [...text.querySelectorAll('a[href="/vergleich/depot"]')];
+    expect(links.length).toBeGreaterThan(0);
+    const gesamt = (c.querySelector("main")!.textContent ?? "").length;
+    const davor = (c.querySelector("main")!.textContent ?? "").indexOf(links[0].textContent ?? "");
+    expect(davor / gesamt).toBeLessThan(1 / 3);
+    expect(links[0].textContent).toBe(ANKER_DEPOT);
+    const fragen = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].map((h) => h.textContent);
+    expect(fragen[0]).toBe("Scalable Capital oder Trade Republic, was ist besser für einen Muslim?");
+    const krumen = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
+      .flatMap((sk) => {
+        const j = JSON.parse(sk.textContent ?? "[]");
+        return (Array.isArray(j) ? j : [j]).flatMap((k) => k["@graph"] ?? [k]);
+      })
+      .find((k) => k["@type"] === "BreadcrumbList");
+    expect(krumen.itemListElement.map((e: { name: string }) => e.name)).toEqual(["Start", "Finanzmuslim Blog", "Depot", H1_TITEL]);
   });
 });

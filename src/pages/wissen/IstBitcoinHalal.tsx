@@ -18,6 +18,7 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { kursFuerKrypto, kursStand, renditeText } from "@/lib/kurse";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /blog/ist-bitcoin-halal, Umbau in die Form „Wissensbeitrag und Erklärer“ (SEO107 Nacht, 06.12.2026, Bau-Helfer W4, Zeile L30 der Bauliste,
@@ -201,7 +202,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Nein. Mit einer Aktie kaufst du einen Teil einer Firma, hinter Bitcoin steht keine Firma.",
       <>
-        Wann Aktien halal sind, steht unter <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL>
+        Wann Aktien halal sind, steht unter <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.
       </>,
     ],
   },
@@ -211,7 +212,7 @@ export const FRAGEN: Frage[] = [
       "Ja. Krypto zählt zur Zakat, mit 2,5 Prozent, egal ob man Bitcoin als Währung oder als Ware sieht.",
       <>
         Rechne es mit dem <TL to="/zakat-rechner">Zakat Rechner</TL> aus. Wie Zakat auf dein Depot geht, steht unter{" "}
-        <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien und ETFs</TL>.
+        <TL to="/blog/zakat-auf-aktien-etf-krypto">{beitragName("/blog/zakat-auf-aktien-etf-krypto")}</TL>.
       </>,
     ],
   },
@@ -381,7 +382,7 @@ const IstBitcoinHalal = () => (
           </p>
           <p>
             Warum Wetten wegfallen, steht unter <TL to="/blog/maysir">Sportwetten haram?</TL> Wie es bei Hebel, Swap und Short aussieht, steht unter{" "}
-            <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
+            <TL to="/blog/trading-forex-cfd">{beitragName("/blog/trading-forex-cfd")}</TL>.
           </p>
         </Fliesstext>
       </section>
