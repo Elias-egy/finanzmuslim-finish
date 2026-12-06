@@ -179,7 +179,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     for (const a of c.querySelectorAll("a[href]")) expect(NICHT_LIVE, a.getAttribute("href")!).not.toContain(a.getAttribute("href")!.split(/[?#]/)[0]);
   });
 
-  it("Religiöse Aussagen: die Sätze der alten Fassung stehen, neu sind nur zwei Sätze mit Sheikh Ibrahim Hourani im Satz, ohne Klammer, ohne Anbieter im Absatz", () => {
+  it("Religiöse Aussagen: die Sätze der alten Fassung stehen, Hourani mit Namen nur bei klaren Urteilen, ohne Folge und Minuten, ohne Anbieter im Absatz", () => {
     const c = zeige();
     const t = nb(text(c).textContent);
     // alte Fassung (git c9296714), wörtlich oder wie in W1 nach Prüfung P4
@@ -192,20 +192,15 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       "Beim Girokonto lässt sich mit der Unvermeidbarkeit argumentieren, bei diesen Konten nicht.",
     ])
       expect(t, alt).toContain(alt);
-    // neu: zwei Sätze, gestützt auf ~/hourani/positionen/bankkonten.md (Folge 13, 00:09:47 bis 00:10:01 und 00:14:01)
+    // Elias SEO110-01: Hourani mit Namen nur bei klaren Urteilen (Tagesgeld, normale Bank, Kreditkarte), keine Folge und keine Minuten im Text
     const neu = [
       "Sheikh Ibrahim Hourani nennt Tagesgeld, Festgeld und Sparbuch klar haram, weil sie dir einen festen Zins auf dein Geld zahlen.",
-      "Nach Sheikh Ibrahim Hourani sieht die große Mehrheit der heutigen Gelehrten dein Girokonto als Darlehen an die Bank: Sie arbeitet mit deinem Geld und schuldet dir den gleichen Betrag zurück.",
+      "Die große Mehrheit der heutigen Gelehrten sieht dein Girokonto als Darlehen an die Bank: Sie arbeitet mit deinem Geld und schuldet dir den gleichen Betrag zurück.",
+      "Sheikh Ibrahim Hourani sagt dazu: Es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank haram ist, vor allem, weil wir nicht wirklich eine Alternative haben.",
+      "Gäbe es eine Bank ohne Zinsgeschäft, die genauso alles kann, was du brauchst, sähe er das anders.",
+      "Kontoführungsgebühren sind kein Zins, sondern bezahlen Leistungen wie die Karte. Am besten nimmst du trotzdem ein Konto ohne Gebühr.",
     ];
-    for (const n of neu) expect(t, n).toContain(n);
-    // SEO109 religiöser Prüfer (G19, G20, G21): Houranis Wortlaut, ein Satz je Fundstelle (Folge 13, 00:31:44, 00:33:52 bis 00:34:05, 00:38:48, 00:38:55, 00:15:18 bis 00:15:31, 00:38:29)
-    const neu109 = [
-      "Gibt es eine Alternative, die genauso professionell arbeitet und alles kann, was du brauchst, sind Konten bei herkömmlichen Zinsbanken für ihn dann haram.",
-      "Für die Lage heute sagt er: Es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank haram ist, vor allem, weil wir nicht wirklich eine Alternative haben.",
-      "Kontoführungsgebühren sind kein Prozentsatz deiner Einlage, sondern Kosten für Leistungen wie die Karte. Ein klares Haram sind sie für ihn nicht.",
-      "Problematisch bleibt, dass du Geld zahlst, um der Bank ein Darlehen zu geben. Darum rät er zu einer Bank ohne Kontoführungsgebühren.",
-    ];
-    for (const n of neu109) {
+    for (const n of neu) {
       expect(t, n).toContain(n);
       const trager = [...text(c).querySelectorAll("p, li")].filter((e) => nb(e.textContent).includes(n));
       expect(trager.length, n).toBeGreaterThan(0);
@@ -213,12 +208,12 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     }
     expect(t).not.toContain("daran ist nichts auszusetzen");
     expect(t).not.toContain("fällt der Grund weg, bei der Zinsbank zu bleiben");
-    // Houranis Schluss zur Lage heute kommt nach der Alternative-Zeile und vor der Gebühren-Zeile (G20 vor G19 gelesen)
-    expect(t.indexOf(neu109[0])).toBeLessThan(t.indexOf(neu109[1]));
-    expect(t.indexOf(neu109[1])).toBeLessThan(t.indexOf(neu109[2]));
+    expect(t.indexOf(neu[1])).toBeLessThan(t.indexOf(neu[2]));
+    expect(t.indexOf(neu[2])).toBeLessThan(t.indexOf(neu[3]));
     expect(HOURANI).toBe("Sheikh Ibrahim Hourani");
-    // zwei im Abschnitt (Tagesgeld, Darlehen) und zwei in den FAQ-Antworten (Kontoführungsgebühren, Kreditkarte, SEO109); sonst „er“
-    expect((t.match(/Hourani/g) ?? []).length).toBe(4);
+    // Abschnitt: Tagesgeld und normale Bank; FAQ: Kreditkarte. Sonst „er“ oder ohne Namen
+    expect((t.match(/Hourani/g) ?? []).length).toBe(3);
+    expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ilmCast/);
     expect(t).not.toMatch(/\(\s*Sheikh|Hourani\s*\)/);
     for (const p of text(c).querySelectorAll("p, li")) {
       if (/Hourani/.test(p.textContent ?? "")) expect(nb(p.textContent), "Regel 46").not.toMatch(ANDERE_BANKEN);
@@ -235,18 +230,17 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     const als = (f: (typeof FRAGEN)[number]) => nb(liste(f).join(" "));
     const g = als(gebuehren);
     const k = als(karte);
+    // Elias SEO110-01 (w12): kürzer, ohne Namen; Inhalt nach bankkonten.md Z. 76 bis 81, 180
     for (const x of [
-      "Sheikh Ibrahim Hourani sagt: Ein klares Urteil, dass sie 100 % haram sind, gibt es nicht.",
-      "Die Gebühr ist kein Prozentsatz von dem, was du einzahlst, sondern Kosten für Leistungen wie die Karte.",
-      "Problematisch bleibt, dass du Geld zahlst, um der Bank ein Darlehen zu geben.",
-      "Sein Rat: am besten eine Bank ohne Kontoführungsgebühren.",
+      "Als klar haram gelten sie nicht. Die Gebühr ist kein Prozentsatz deines Guthabens, sondern bezahlt Leistungen wie die Karte.",
+      "Am besten nimmst du trotzdem ein Konto ohne Kontoführungsgebühr.",
     ]) expect(g, x).toContain(x);
-    expect(g).not.toMatch(/kein religiöses Problem|Kostenpunkt/);
+    expect(g).not.toMatch(/kein religiöses Problem|Kostenpunkt|Hourani/);
+    // Kreditkarte: Name einmal, beim klaren Urteil (kreditkarte-debitkarte.md Z. 95 bis 127)
     for (const x of [
-      "Dazu gibt es unter heutigen Gelehrten zwei Meinungen, sagt Sheikh Ibrahim Hourani.",
-      "Die erste: Eine Kreditkarte ist haram, weil du einen Vertrag unterschreibst, der Zinsen erlaubt.",
+      "Unter heutigen Gelehrten gibt es zwei Meinungen.",
+      "Die erste: Eine Kreditkarte ist haram, weil du einen Vertrag unterschreibst, der Zinsen erlaubt. Sheikh Ibrahim Hourani empfiehlt jedem Muslim diese Meinung.",
       "Die zweite erlaubt sie nur bei echter Dringlichkeit, nicht aus Bequemlichkeit, und nur wenn du sicher jede Abrechnung voll bezahlst.",
-      "Er selbst empfiehlt jedem Muslim die erste Meinung.",
     ]) expect(k, x).toContain(x);
     expect(k).not.toMatch(/unproblematisch/);
     for (const a of [...liste(gebuehren), ...liste(karte)]) {

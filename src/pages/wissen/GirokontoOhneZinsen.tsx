@@ -206,10 +206,9 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Sind Kontoführungsgebühren erlaubt?",
     antwort: [
-      // Folge 13, 00:15:27, 00:15:18, 00:15:31, 00:15:37, 00:38:29 (Fundstellen im Kommentar bei „Kontoführungsgebühren“ unten). Kein Anbieter in dieser Antwort (Regel 46).
-      "Sheikh Ibrahim Hourani sagt: Ein klares Urteil, dass sie 100 % haram sind, gibt es nicht.",
-      "Die Gebühr ist kein Prozentsatz von dem, was du einzahlst, sondern Kosten für Leistungen wie die Karte. Problematisch bleibt, dass du Geld zahlst, um der Bank ein Darlehen zu geben.",
-      "Sein Rat: am besten eine Bank ohne Kontoführungsgebühren.",
+      // Folge 13, 00:15:27, 00:15:31, 00:15:37, 00:38:29 (bankkonten.md Z. 76 bis 81, 180). Ohne Namen und kürzer nach Elias SEO110-01 („diese Hurani-Dinger sind teilweise too much“).
+      "Als klar haram gelten sie nicht. Die Gebühr ist kein Prozentsatz deines Guthabens, sondern bezahlt Leistungen wie die Karte.",
+      "Am besten nimmst du trotzdem ein Konto ohne Kontoführungsgebühr.",
       <>
         Alle Preise siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
       </>,
@@ -227,11 +226,10 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ist eine Kreditkarte erlaubt?",
     antwort: [
-      // Folge 13, 00:56:29, 00:57:04, 00:57:14, 00:57:48, 00:57:52, 00:58:51 (kreditkarte-debitkarte.md). Kein Anbieter in dieser Antwort (Regel 46).
-      "Dazu gibt es unter heutigen Gelehrten zwei Meinungen, sagt Sheikh Ibrahim Hourani.",
-      "Die erste: Eine Kreditkarte ist haram, weil du einen Vertrag unterschreibst, der Zinsen erlaubt.",
+      // Folge 13, 00:56:29, 00:57:04, 00:57:14, 00:57:48, 00:57:52, 00:58:51 (kreditkarte-debitkarte.md Z. 95 bis 127). Name einmal, beim klaren Urteil (Elias SEO110-01).
+      "Unter heutigen Gelehrten gibt es zwei Meinungen.",
+      "Die erste: Eine Kreditkarte ist haram, weil du einen Vertrag unterschreibst, der Zinsen erlaubt. Sheikh Ibrahim Hourani empfiehlt jedem Muslim diese Meinung.",
       "Die zweite erlaubt sie nur bei echter Dringlichkeit, nicht aus Bequemlichkeit, und nur wenn du sicher jede Abrechnung voll bezahlst.",
-      "Er selbst empfiehlt jedem Muslim die erste Meinung.",
       "Die Teilzahlungsfunktion arbeitet in jedem Fall mit Zinsen.",
       <>
         Am einfachsten ist eine Debitkarte, die sofort vom Konto abbucht. Mehr dazu unter <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>.
@@ -512,7 +510,7 @@ const GirokontoOhneZinsen = () => (
         </div>
       </section>
 
-      {/* Religiöse Abstufung der alten Fassung (c9296714 Z. 197 bis 236), neu mit Hourani als Quelle des ersten Satzes. Kein Anbieter in diesen Absätzen (Regel 46). */}
+      {/* Religiöse Abstufung der alten Fassung (c9296714 Z. 197 bis 236), Hourani einmal mit Namen (Elias SEO110-01). Kein Anbieter in diesen Absätzen (Regel 46). */}
       <section>
         <H2 id={H.normal.id}>{H.normal.text}</H2>
         <Fliesstext>
@@ -522,25 +520,23 @@ const GirokontoOhneZinsen = () => (
             Alt (c9296714 Z. 203): „Nach der Auffassung der Mehrheit ist dein Girokonto rechtlich ein Darlehen an die Bank: Sie arbeitet mit deinem Geld und schuldet dir denselben Betrag zurück.“
           */}
           <p>
-            Nach {HOURANI} sieht die große Mehrheit der heutigen Gelehrten dein Girokonto als Darlehen an die Bank: Sie arbeitet mit deinem Geld und schuldet dir den gleichen Betrag zurück.
+            Die große Mehrheit der heutigen Gelehrten sieht dein Girokonto als Darlehen an die Bank: Sie arbeitet mit deinem Geld und schuldet dir den gleichen Betrag zurück.
           </p>
-          <p>Daraus folgt eine Abstufung:</p>
-          <ul>
-            <li>Gibt es keine ernsthafte Alternative für das, was du brauchst, gilt das Konto nicht als verboten, aber auch nicht als guter Zustand.</li>
-            {/* Folge 13, 00:31:44: „Die herkömmlichen Zinsbanken, Konten sind dann eine Sünde im Islam und sind haram, okay?“; 00:33:52: „wenn eine Alternative in derselben Professionalität mit denselben oder mit den Services, die du brauchst, gegeben ist,“ 00:34:05: „dann ist es einfach zu sagen, dass die anderen Konten haram sind.“ */}
-            <li>Gibt es eine Alternative, die genauso professionell arbeitet und alles kann, was du brauchst, sind Konten bei herkömmlichen Zinsbanken für ihn dann haram.</li>
-            {/* Folge 13, 00:38:48: „Aber es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank Haram ist.“ 00:38:55: „Vor allem in unserer Situation, wo wir nicht wirklich eine Alternative haben.“ */}
-            <li>
-              Für die Lage heute sagt er: Es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank haram ist, vor allem, weil wir nicht wirklich eine Alternative haben.
-            </li>
-            {/*
-              Folge 13, 00:15:27: „Also das ist kein klares Urteil, dass man sagt, hey, das ist 100% haram.“; 00:15:18: „Problematisch, dass du Geld zahlen musst, um jemandem ein Darlehen zu geben.“;
-              00:15:31: „Weil diese Kontoführungsgebühren sind kein Prozentsatz von dem, was du einzahlst oder nicht einzahlst,“ 00:15:37: „sondern sind meistens irgendwelche Servicebereitstellungskosten, Kartenausstellung …“;
-              00:38:29: „Nimm am besten eine Bank, die keine Kontoführungsgebühren hat oder erhebt.“
-            */}
-            <li>Kontoführungsgebühren sind kein Prozentsatz deiner Einlage, sondern Kosten für Leistungen wie die Karte. Ein klares Haram sind sie für ihn nicht.</li>
-            <li>Problematisch bleibt, dass du Geld zahlst, um der Bank ein Darlehen zu geben. Darum rät er zu einer Bank ohne Kontoführungsgebühren.</li>
-          </ul>
+          {/*
+            Klare Antwort mit Namen, einmal (Elias SEO110-01: „Nur wenn die Leute wirklich eine klare Antwort brauchen“). bankkonten.md Z. 188, 192, Folge 13: 00:38:48 „Aber es ist
+            schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank Haram ist.“ 00:38:55 „Vor allem in unserer Situation, wo wir nicht wirklich eine Alternative haben.“
+            Z. 136, 140, 144: 00:31:14 „die keine Kredite vergibt und nicht … aktiv teilnimmt“; 00:33:52 „wenn eine Alternative in derselben Professionalität … gegeben ist,“ 00:34:05
+            „dann ist es einfach zu sagen, dass die anderen Konten haram sind.“
+          */}
+          <p>
+            {HOURANI} sagt dazu: Es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank haram ist, vor allem, weil wir nicht wirklich eine Alternative haben.
+          </p>
+          <p>
+            Gibt es keine ernsthafte Alternative für das, was du brauchst, gilt das Konto nicht als verboten, aber auch nicht als guter Zustand. Gäbe es eine Bank ohne Zinsgeschäft, die
+            genauso alles kann, was du brauchst, sähe er das anders.
+          </p>
+          {/* bankkonten.md Z. 76 bis 81, 180: kein Prozentsatz, Servicekosten; „kein klares Urteil … 100% haram“; „Nimm am besten eine Bank, die keine Kontoführungsgebühren hat“. */}
+          <p>Kontoführungsgebühren sind kein Zins, sondern bezahlen Leistungen wie die Karte. Am besten nimmst du trotzdem ein Konto ohne Gebühr.</p>
           <p>Bei der Bankwahl zählt nicht das Wort islamisch im Namen. Frag dich:</p>
           <ul>
             <li>Verlangt sie Kontoführungsgebühren?</li>

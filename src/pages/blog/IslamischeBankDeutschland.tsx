@@ -58,7 +58,8 @@ import { KT_FILIALEN, KT_FILIALEN_QUELLE, OHNE_ZINS_UND_DISPO, PASST_ZU_KONTO, a
  * Folge nach Elias: Hook für Muslime, die Stufen „islamisch“ mit kurzer Tabelle, die KT Bank in einem Abschnitt, „KT Bank gegen meine Top 3“,
  * „Muss ich als Muslim zur KT Bank?“ mit Sheikh Ibrahim Hourani als Quelle (Elias w7: im Satz, nur wo es passt), „Was, wenn die KT Bank nicht reicht?“
  * mit dem Vergleich. Art: Erklärer, Vorlage 2 (ENDSYSTEM 2.5). Nur die KT Bank heißt „islamische Bank“ (Elias SEO100-06).
- * Hourani nennt keinen Anbieter, darum steht die KT Bank nie im selben Absatz wie seine Aussagen (SYSTEM-BEITRAG Regel 46).
+ * Hourani nennt die KT Bank selbst beim Namen (~/hourani/positionen/islamic-banking.md Z. 379, 395, 411); seine KT-Sätze stehen nach Elias SEO110-01 im Abschnitt
+ * „Muss ich als Muslim zur KT Bank?“. Sonst steht kein Anbieter neben einem Urteil von ihm (SYSTEM-BEITRAG Regel 46).
  * Quelle Hourani: ~/hourani/positionen/bankkonten.md, ilmCast Folge 13 (10.04.2026), Zeit je Satz im Kommentar über dem Absatz.
  * Nebenwörter der Beitragskarte (islamische-bank-deutschland.seo.json): Platz je Wort in der Notiz data/seo/seo108/bau-a.md.
  * Entscheidungen mit Quelle: data/seo/seo108/bau-a.md.
@@ -190,14 +191,8 @@ const KT_MINUS = (() => {
   if (DATEN_AUSSAGEN.ktOhneEinzahlen) t.push("kein Bargeld einzahlen");
   return t;
 })();
-/** Dieselben Punkte als Frage an den Leser (Elias' Ich-Sicht im Abschnitt „Muss ich …“). */
-const KT_ALLTAG_FRAGE = (() => {
-  const t: string[] = [];
-  if (DATEN_AUSSAGEN.ktOhneApplePay) t.push("ohne Apple Pay");
-  if (/^\d+$/.test(w(kt, "abhebungen"))) t.push(`mit ${w(kt, "abhebungen")} kostenlosen Abhebungen im Monat`);
-  if (DATEN_AUSSAGEN.ktOhneEinzahlen) t.push("ohne Bargeld einzahlen");
-  return t;
-})();
+/** Was die KT Bank laut Vergleichsdaten nicht kann, als Beispiel für „mehr von deinem Girokonto“ (Elias SEO110-01). */
+const KT_MEHR = [DATEN_AUSSAGEN.ktOhneEinzahlen ? "Bargeld einzahlen" : "", DATEN_AUSSAGEN.ktOhneApplePay ? "Apple Pay" : ""].filter(Boolean);
 
 /**
  * Stufen-Tabelle (Elias SEO108-01: „Es gibt Banken, die komplett islamisch sind, also auch kein Geldverleih. Gibt's eine Banken, die ohne Zinsen arbeiten“;
@@ -205,7 +200,7 @@ const KT_ALLTAG_FRAGE = (() => {
  * Zeile „Bank verleiht selbst Geld gegen Zins“: KT Bank nach ihrer Seite (KT_QUELLE), normale Banken „in der Regel ja“ nach der Bundesbank (BUNDESBANK_QUELLE);
  * nicht „ja“, weil es Banken ohne Kreditvergabe gibt (Hourani Folge 13, 00:38:37 „Es gibt ja einige Online-Banken, die keine Kredite vergeben.“).
  */
-export const STUFEN_SPALTEN = ["Islamische Bank", "Konto ohne Zinsen", "Konto mit Zinsen oder Dispo"];
+export const STUFEN_SPALTEN = ["Islamische Bank", "Girokonto ohne Zinsen", "Girokonto mit Zinsen oder Dispo"];
 const s = DATEN_AUSSAGEN.stufen;
 export const STUFEN_ZEILEN: { merkmal: string; werte: string[] }[] = [
   { merkmal: "Zinsen aufs Guthaben", werte: ["nein, laut Bank", "nein, laut Anbieter", `ja bei ${s.mitZins} von ${s.mit}`] },
@@ -422,7 +417,7 @@ const IslamischeBankDeutschland = () => (
       */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Viele Muslime suchen ein Konto, bei dem ihr Geld nicht im Zinssystem arbeitet. In Deutschland nennt sich genau eine Bank islamisch: die KT Bank in Frankfurt. Sie{" "}
+          Viele Muslime suchen ein Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. In Deutschland nennt sich genau eine Bank islamisch: die KT Bank in Frankfurt. Sie{" "}
           {extern(KT_QUELLE, "verleiht nach eigener Angabe kein Geld gegen Zins")}.
         </p>
         <p>Ob sie dir reicht, hängt an deinem Alltag.</p>
@@ -465,7 +460,7 @@ const IslamischeBankDeutschland = () => (
         <Fliesstext>
           <p>Islamische Banken verzichten nach eigener Angabe auf Zinsen auch dort, wo du sie nicht siehst. Es gibt drei Stufen.</p>
           <p>
-            Eine islamische Bank zahlt dir nach eigener Angabe keine Zinsen und verleiht selbst kein Geld gegen Zins. Ein normales Konto ohne Zinsen zahlt dir nichts, aber die Bank arbeitet weiter mit
+            Eine islamische Bank zahlt dir nach eigener Angabe keine Zinsen und verleiht selbst kein Geld gegen Zins. Ein normales Girokonto ohne Zinsen zahlt dir nichts, aber die Bank arbeitet weiter mit
             Zinsen.
           </p>
         </Fliesstext>
@@ -473,7 +468,7 @@ const IslamischeBankDeutschland = () => (
           <RuhigeTabelle
             merkmalTitel="Merkmal"
             kompakt
-            beschriftung="Drei Stufen: islamische Bank, Konto ohne Zinsen und Konto mit Zinsen oder Dispo, laut Anbieter"
+            beschriftung="Drei Stufen: islamische Bank, Girokonto ohne Zinsen und Girokonto mit Zinsen oder Dispo, laut Anbieter"
             spalten={STUFEN_SPALTEN}
             hervorgehobeneSpalte={0}
             zeilen={STUFEN_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: z.werte }))}
@@ -485,9 +480,9 @@ const IslamischeBankDeutschland = () => (
             Warum zählt die dritte Zeile? Normale Banken finanzieren sich laut der {extern(BUNDESBANK_QUELLE, "Deutschen Bundesbank")} zum Teil mit den Einlagen ihrer Kunden und
             vergeben Kredite gegen Zins.
           </p>
-          <p>Ein Konto ohne Zinsen macht darum noch keine zinsfreie Bank: Auch dein Geld ohne Zinsen arbeitet dort weiter. Daran bist du nicht aktiv beteiligt.</p>
+          <p>Ein Girokonto ohne Zinsen macht darum noch keine zinsfreie Bank: Auch dein Geld ohne Zinsen arbeitet dort weiter. Daran bist du nicht aktiv beteiligt.</p>
           <p>
-            Wie du ein normales Konto ohne Zinsen einrichtest: <TL to="/blog/girokonto-ohne-zinsen">{TITEL_GIRO_OHNE_ZINSEN}</TL>.
+            Wie du ein normales Girokonto ohne Zinsen einrichtest: <TL to="/blog/girokonto-ohne-zinsen">{TITEL_GIRO_OHNE_ZINSEN}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -545,47 +540,37 @@ const IslamischeBankDeutschland = () => (
       <Base44Aufruf form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
 
       {/*
-        Elias SEO108-01: „Muss ich zur KT Bank? Die KT Bank ist stark, aber es ist nicht deine Pflicht … wenn eine Notwendigkeit besteht, was natürlich für ein
-        Bankkonto in Deutschland der Fall ist.“ Houranis Sätze stehen ohne Anbieter (Regel 46), Elias' Sicht danach in Ich-Form (SEO107-01 Z. 8).
+        Elias SEO110-01 (raw/2026-12-06-elias-seo110-01-antworten-w9-w15-hourani-sparsam.md): „muss ich als Muslim zur KT-Bank, musst du nicht“; Houranis eigene Sätze
+        über die KT Bank auf die Bank-Seite; Verlauf „Frage, Antwort, und was, wenn es nicht für mich ist, und dann die Lösung“; Hourani nur, wo Leute eine klare Antwort
+        brauchen, keine Folge und keine Minuten im Text. Ersetzt für die KT-Sätze die alte Regel 46 (kein Anbieter neben Hourani).
       */}
       <section>
         <H2 id={H.muss.id}>{H.muss.text}</H2>
         <Fliesstext>
-          <p>Es kommt darauf an, was dein Konto können muss.</p>
-          {/* Folge 13, 00:02:58: „Wir sind in einer Welt, in der du eigentlich ohne ein Konto nicht an der, sag ich mal, am alltäglichen Leben der Gesellschaft teilnehmen kannst.“ */}
-          <p>{HOURANI} sagt im ilmCast, Folge 13: Ohne Konto kannst du heute am alltäglichen Leben der Gesellschaft nicht teilnehmen.</p>
+          <p>Nein, musst du nicht. Es kommt darauf an, was dein Konto können muss.</p>
           {/*
-            Folge 13, 00:31:14: „… die keine Kredite vergibt und nicht an dem, sage ich mal, an dem Rebersystem aktiv teilnimmt,“; 00:31:27: „dann stellt das eine
-            islamische Alternative dar und man sollte bei dieser Bank ein Konto haben oder dieses Konto verwenden.“
-          */}
-          <p>Gibt es eine Bank, die keine Kredite vergibt und nicht aktiv am Zinssystem teilnimmt, ist das für ihn eine islamische Alternative. Dann sollte man dort ein Konto haben.</p>
-          {/*
-            Folge 13, 00:31:44: „Die herkömmlichen Zinsbanken, Konten sind dann eine Sünde im Islam und sind haram, okay?“; 00:33:52: „wenn eine Alternative in derselben
-            Professionalität mit denselben oder mit den Services, die du brauchst, gegeben ist,“ 00:34:05: „dann ist es einfach zu sagen, dass die anderen Konten haram sind.“
-          */}
-          <p>Gibt es so eine Alternative mit den Leistungen, die du brauchst, nennt er Konten bei herkömmlichen Zinsbanken haram.</p>
-          {/* Folge 13, 00:34:13: „Alle Services brauchst du, sondern du musst schauen, die, die du wirklich brauchst.“; 00:34:20 bis 00:34:25: Gewerbetreibender mit Kassenbestand braucht eine Bank, wo er Geld einzahlen kann. */}
-          <p>
-            Maßstab sind für ihn nur die Leistungen, die du wirklich brauchst. Sein Beispiel: Wer als Gewerbetreibender Bargeld einzahlt, braucht eine Bank, bei der das geht.
-          </p>
-          {/*
-            Folge 13, 00:33:11 bis 00:33:13: „Und ich tendiere eher dahin. Zu sagen, dass sie stellt keine Alternative dar, wenn sie aufgrund des schlechten Services, aufgrund
-            der fehlenden Angebote …“; 00:38:02 bis 00:38:13: „wenn es keine Alternativbanken gibt, dann wäre so ein Girokonto bei einer Zinsbank … nur ein Akruh und nicht Haram.“
+            islamic-banking.md Z. 411 bis 416, Folge 13: 00:39:15 „Es ist für uns Muslime in Deutschland wichtig, die KT-Bank zu supporten.“; 00:42:19 „Aber mit Vorsicht zu genießen.“
+            Z. 395 bis 401: 00:08:14 „Ich finde, man sollte die Bank nicht irgendwie anprangern“, 00:08:19 „oder verteufeln“; 00:08:27 bis 00:08:34 „Und auf der anderen Seite kann man
+            aber auch nicht sagen: Hey, guck mal, die Bank sagt, sie handelt islamkonform. Alles ist islamkonform, okay?“
           */}
           <p>
-            Fehlen einer Bank Leistungen oder guter Service, ist sie nach seiner Tendenz keine Alternative. Ohne Alternative nennt er ein Girokonto bei einer Zinsbank makruh, also
-            unerwünscht, aber nicht haram.
+            {HOURANI} sagt: „Es ist für uns Muslime in Deutschland wichtig, die KT-Bank zu supporten.“ Er sagt aber auch: „Aber mit Vorsicht zu genießen.“
           </p>
-          {/* Folge 13, 00:38:48: „Aber es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank Haram ist.“ 00:38:55: „Vor allem in unserer Situation, wo wir nicht wirklich eine Alternative haben.“ */}
+          <p>Man soll die Bank nicht verteufeln, aber auch nicht alles für islamkonform halten, nur weil sie es von sich sagt.</p>
+          {/*
+            bankkonten.md Z. 188 und 192, Folge 13: 00:38:48 „Aber es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank Haram ist.“ 00:38:55 „Vor allem in unserer
+            Situation, wo wir nicht wirklich eine Alternative haben.“ Z. 164, 00:34:13: „Alle Services brauchst du, sondern du musst schauen, die, die du wirklich brauchst.“
+          */}
           <p>
-            Für die Lage heute sagt er: Es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank haram ist, vor allem, weil wir nicht wirklich eine Alternative haben.
+            Zum Girokonto bei einer normalen Bank sagt er: Es ist schwer zu sagen, dass es haram ist, vor allem, weil wir nicht wirklich eine Alternative haben. Entscheidend sind für
+            ihn die Leistungen, die du wirklich brauchst.
           </p>
-          {/* Folge 13, 00:38:17 bis 00:38:33: „nimm eine Bank, die … die Anforderungen hat, die du brauchst.“ „Nimm am besten eine Bank, die keine Kontoführungsgebühren hat oder erhebt.“ „Nimm eine Bank, die keine Kredite vergibt.“ */}
-          <p>Sein Rat zur Bankwahl: eine Bank, die hat, was du brauchst, keine Kontoführungsgebühren nimmt und keine Kredite vergibt.</p>
         </Fliesstext>
         <Fliesstext>
+          <p>Ich sehe das so: Willst du Geld nur lagern, ist die KT Bank meine Empfehlung. Kommst du auch im Alltag gut mit ihr aus, super.</p>
           <p>
-            Ich sehe das so: Willst du Geld nur lagern, ist die KT Bank meine Empfehlung. Brauchst du dein Konto jeden Tag, prüf, ob du {nennen(KT_ALLTAG_FRAGE)} auskommst.
+            Brauchst du mehr von deinem Girokonto{KT_MEHR.length ? `, etwa ${KT_MEHR.join(" oder ")}` : ""}, kannst du ein normales Girokonto nehmen. Achte dann
+            darauf, dass es dir keine Zinsen zahlt und keinen Dispo einräumt.
           </p>
           <p>
             Brauchst du ein Konto für dein Geschäft, schau unter <TL to={GESCHAEFT}>{ANKER_VERGLEICH[GESCHAEFT]}</TL>.

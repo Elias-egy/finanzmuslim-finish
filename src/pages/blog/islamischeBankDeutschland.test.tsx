@@ -45,7 +45,8 @@ const NICHT_LIVE = ["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen", 
  * mit kurzer Tabelle, die KT Bank in einem Abschnitt, „KT Bank gegen meine Top 3“ mit „Passt zu“ zuletzt, „Muss ich als Muslim zur KT Bank?“ mit Sheikh Ibrahim
  * Hourani als Quelle (Elias w7), „Was, wenn die KT Bank nicht reicht?“. Allgemeine Prüfungen des alten Tests bleiben: nur die KT Bank heißt islamische Bank,
  * Links in Routen, Partnerlinks sponsored nofollow, Absätze unter 240 Zeichen, Schema, kein Gedankenstrich, Wortverbote. Die Sperre „kein Gelehrter“ fällt
- * (Elias w7: Hourani als Quelle); dafür steht kein Anbieter im selben Absatz wie seine Aussagen (SYSTEM-BEITRAG Regel 46).
+ * (Elias w7: Hourani als Quelle); dafür steht kein Anbieter im selben Absatz wie seine Aussagen (SYSTEM-BEITRAG Regel 46), außer seinen eigenen Sätzen über die KT Bank
+ * (Elias SEO110-01).
  */
 describe("/blog/islamische-bank-deutschland", () => {
   beforeAll(() => {
@@ -99,7 +100,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     const erste = text(c).querySelector("p")!;
     expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
     expect(nb(erste.textContent)).toBe(
-      "Viele Muslime suchen ein Konto, bei dem ihr Geld nicht im Zinssystem arbeitet. In Deutschland nennt sich genau eine Bank islamisch: die KT Bank in Frankfurt. Sie verleiht nach eigener Angabe kein Geld gegen Zins.",
+      "Viele Muslime suchen ein Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. In Deutschland nennt sich genau eine Bank islamisch: die KT Bank in Frankfurt. Sie verleiht nach eigener Angabe kein Geld gegen Zins.",
     );
     expect(nb(erste.textContent).length).toBeLessThan(240);
     expect(nb(erste.nextElementSibling!.textContent)).toBe("Ob sie dir reicht, hängt an deinem Alltag.");
@@ -225,7 +226,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     const c = zeige();
     const tabelle = abschnitt(c, H.stufen.id).querySelector("table")!;
     expect([...tabelle.querySelectorAll("thead th")].map((th) => nb(th.textContent))).toEqual(["Merkmal", ...STUFEN_SPALTEN]);
-    expect(STUFEN_SPALTEN).toEqual(["Islamische Bank", "Konto ohne Zinsen", "Konto mit Zinsen oder Dispo"]);
+    expect(STUFEN_SPALTEN).toEqual(["Islamische Bank", "Girokonto ohne Zinsen", "Girokonto mit Zinsen oder Dispo"]);
     const z = tabelleZeilen(tabelle);
     expect([...z.keys()]).toEqual(STUFEN_ZEILEN.map((x) => x.merkmal));
     // kurze Werte, keine Sätze (Elias SEO108-02)
@@ -312,34 +313,40 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(t).not.toMatch(/mau|schwach|schlecht|enttäusch|Wucher|Sünde|halal|haram/i);
   });
 
-  it("„Muss ich als Muslim zur KT Bank?“: Sheikh Ibrahim Hourani im Satz, ohne Klammer, kein Anbieter in seinen Absätzen, Elias' Sicht getrennt in Ich-Form", () => {
+  it("„Muss ich als Muslim zur KT Bank?“: Frage, Antwort, Houranis KT-Sätze wörtlich, was wenn nicht für mich, Lösung (Elias SEO110-01)", () => {
     const c = zeige();
     const s = abschnitt(c, H.muss.id);
     const absaetze = [...s.querySelectorAll("p")].map((p) => nb(p.textContent));
-    expect(absaetze[0]).toBe("Es kommt darauf an, was dein Konto können muss.");
-    const hourani = [
-      "Sheikh Ibrahim Hourani sagt im ilmCast, Folge 13: Ohne Konto kannst du heute am alltäglichen Leben der Gesellschaft nicht teilnehmen.",
-      "Gibt es eine Bank, die keine Kredite vergibt und nicht aktiv am Zinssystem teilnimmt, ist das für ihn eine islamische Alternative. Dann sollte man dort ein Konto haben.",
-      "Gibt es so eine Alternative mit den Leistungen, die du brauchst, nennt er Konten bei herkömmlichen Zinsbanken haram.",
-      "Maßstab sind für ihn nur die Leistungen, die du wirklich brauchst. Sein Beispiel: Wer als Gewerbetreibender Bargeld einzahlt, braucht eine Bank, bei der das geht.",
-      "Fehlen einer Bank Leistungen oder guter Service, ist sie nach seiner Tendenz keine Alternative. Ohne Alternative nennt er ein Girokonto bei einer Zinsbank makruh, also unerwünscht, aber nicht haram.",
-      // B17 (SEO109), Folge 13, 00:38:48 und 00:38:55
-      "Für die Lage heute sagt er: Es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank haram ist, vor allem, weil wir nicht wirklich eine Alternative haben.",
-      "Sein Rat zur Bankwahl: eine Bank, die hat, was du brauchst, keine Kontoführungsgebühren nimmt und keine Kredite vergibt.",
-    ];
-    expect(absaetze.slice(1, 1 + hourani.length)).toEqual(hourani);
-    // Regel 46: kein Anbieter im selben Absatz wie eine Aussage von Hourani; kein Absatz mit Anbieter nennt ihn
-    for (const a of hourani) expect(a, a).not.toMatch(ALLE_BANKEN);
-    for (const a of absaetze.filter((x) => ALLE_BANKEN.test(x))) expect(a, a).not.toMatch(/Hourani|er nennt|für ihn|seiner|Sein /);
-    // Elias w7: der Name steht im Satz, nicht in Klammern, und nicht in jedem Satz
-    expect(HOURANI).toBe("Sheikh Ibrahim Hourani");
+    // Elias SEO110-01: „muss ich als Muslim zur KT-Bank, musst du nicht“
+    expect(absaetze[0]).toBe("Nein, musst du nicht. Es kommt darauf an, was dein Konto können muss.");
+    // Houranis eigene Sätze über die KT Bank, wortgleich aus ~/hourani/positionen/islamic-banking.md Z. 412 und 416
+    expect(absaetze[1]).toContain("„Es ist für uns Muslime in Deutschland wichtig, die KT-Bank zu supporten.“");
+    expect(absaetze[1]).toContain("„Aber mit Vorsicht zu genießen.“");
+    expect(absaetze[1].startsWith("Sheikh Ibrahim Hourani sagt:")).toBe(true);
+    // B17 (SEO109) bleibt sinngleich: bankkonten.md Z. 188 und 192
+    expect(absaetze[2]).toBe("Man soll die Bank nicht verteufeln, aber auch nicht alles für islamkonform halten, nur weil sie es von sich sagt.");
+    expect(absaetze[3]).toBe(
+      "Zum Girokonto bei einer normalen Bank sagt er: Es ist schwer zu sagen, dass es haram ist, vor allem, weil wir nicht wirklich eine Alternative haben. Entscheidend sind für ihn die Leistungen, die du wirklich brauchst.",
+    );
+    // Elias SEO110-01: keine Folge, keine Minuten, Hourani nicht in jedem Satz
     const alles = nb(text(c).textContent);
+    expect(alles).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ilmCast/);
     expect(alles).not.toMatch(/\(\s*Sheikh|Hourani\s*\)/);
     expect((alles.match(/Sheikh Ibrahim Hourani/g) ?? []).length).toBeLessThanOrEqual(2);
+    expect(HOURANI).toBe("Sheikh Ibrahim Hourani");
     expect(alles).not.toMatch(/Fatwa|Pflicht|verpflicht/);
-    // SEO109 religiöser Prüfer: Houranis Schluss zur Lage heute (B17) steht ohne Anbieter, „Kurz gesagt“ nennt Hourani nicht (B3), Selbstbild nur „nach eigener Angabe“ (B4, B5, B9), Entlastung (B7)
-    expect(absaetze.find((a) => a.startsWith("Für die Lage heute sagt er"))).toBeDefined();
-    expect(absaetze.find((a) => a.startsWith("Für die Lage heute sagt er"))).not.toMatch(ALLE_BANKEN);
+    // Regel 46 bleibt für alle anderen Anbieter: neben Houranis Sätzen steht nur die KT Bank, die er selbst nennt
+    for (const a of absaetze.slice(1, 4)) expect(a.replace(/KT-Bank|KT Bank|die Bank/g, ""), a).not.toMatch(ALLE_BANKEN);
+    // Verlauf: Elias' Sicht in Ich-Form, dann „mehr vom Girokonto“, dann die Lösung im nächsten Abschnitt
+    expect(absaetze[4]).toBe("Ich sehe das so: Willst du Geld nur lagern, ist die KT Bank meine Empfehlung. Kommst du auch im Alltag gut mit ihr aus, super.");
+    expect(absaetze[5]).toBe(
+      "Brauchst du mehr von deinem Girokonto, etwa Bargeld einzahlen oder Apple Pay, kannst du ein normales Girokonto nehmen. Achte dann darauf, dass es dir keine Zinsen zahlt und keinen Dispo einräumt.",
+    );
+    expect(werte("kt-bank-girokonto").applePay).toBe(false);
+    expect(s.querySelector('a[href="/vergleich/geschaeftskonto"]')).not.toBeNull();
+    const ids = [...c.querySelectorAll("h2")].map((h) => h.id);
+    expect(ids.indexOf(H.reicht.id)).toBe(ids.indexOf(H.muss.id) + 1);
+    // SEO109 religiöser Prüfer bleibt: „Kurz gesagt“ ohne Hourani (B3), Selbstbild „nach eigener Angabe“ (B4, B5, B9), Entlastung (B7)
     const kurz = abschnitt(c, H.kurz.id);
     expect(nb(kurz.textContent)).not.toMatch(/Hourani|Maßstab/);
     expect(alles).toContain("Islamische Banken verzichten nach eigener Angabe auf Zinsen auch dort, wo du sie nicht siehst.");
@@ -347,16 +354,10 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(alles).toContain("Statt eines Kredits kauft die Bank nach eigener Angabe für dich.");
     expect(alles).toContain("Auch dein Geld ohne Zinsen arbeitet dort weiter. Daran bist du nicht aktiv beteiligt.");
     expect(alles).not.toMatch(/echte islamische Bank|Dafür gibt es in Deutschland genau/);
-    // Elias' Sicht (SEO107-01 Z. 8) steht in Ich-Form, getrennt von Houranis Absätzen
-    const ich = absaetze.find((a) => a.startsWith("Ich sehe das so"))!;
-    expect(ich).toBe("Ich sehe das so: Willst du Geld nur lagern, ist die KT Bank meine Empfehlung. Brauchst du dein Konto jeden Tag, prüf, ob du ohne Apple Pay, mit 3 kostenlosen Abhebungen im Monat und ohne Bargeld einzahlen auskommst.");
-    expect(werte("kt-bank-girokonto").applePay).toBe(false);
-    expect(werte("kt-bank-girokonto").abhebungen).toBe("3");
-    expect(s.querySelector('a[href="/vergleich/geschaeftskonto"]')).not.toBeNull();
-    // die Hourani-Absätze stehen in einem eigenen Block, Elias' Sicht in einem zweiten
+    // Houranis Absätze und Elias' Sicht stehen in zwei Blöcken
     const bloecke = [...s.querySelectorAll(":scope > div")].filter((d) => d.querySelector("p"));
     expect(bloecke.length).toBeGreaterThanOrEqual(2);
-    expect(nb(bloecke[0].textContent)).not.toMatch(ALLE_BANKEN);
+    expect(nb(bloecke[1].textContent)).not.toMatch(/Hourani/);
   });
 
   it("Norisbank als einziger Eintrag: Punkte und Kosten stimmen mit den Daten, 0 € ohne Bedingung, Partnerlink mit Sternchen", () => {
