@@ -3,15 +3,12 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import RatenzahlungHaram, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/RatenzahlungHaram";
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
-import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { depotAnzahl } from "@/data/depotRatgeber";
+import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { giroOhneDispo, giroOhneZinsen } from "@/data/giroRatgeber";
-import { ANKER_GIRO, GIRO, giroAnzahl } from "./bankDaten";
+import { ANKER_GIRO, GIRO, MATCH_ZIEL_KONTO, NR_EINS, giroAnzahl } from "./bankDaten";
 import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
 
-/** Elias, Rückmeldung 06.12.2026: Die Norisbank steht nur in Beiträgen über das Konto selbst, dieser Beitrag führt zum Depot-Vergleich (Muster „Auto kaufen ohne Zinsen“). */
-const NR_EINS = topDrei()[0].anbieter;
-const DEPOT = "/vergleich/depot";
+/** SEO112, Elias SEO111-02: Aufruf-Blöcke „Top 3 Konten für Muslime“ ja, Bank-Name nie im Fließtext. Sparen statt Raten ist kurzfristig, darum Konto statt Depot. */
 
 /** SEO107 Nacht (06.12.2026), Helfer W2, Zeile L15: /blog/ratenzahlung-haram als Erklärer im neuen Design (05-system.md Abschnitt 3.4 und 4). */
 describe("/blog/ratenzahlung-haram", () => {
@@ -42,13 +39,16 @@ describe("/blog/ratenzahlung-haram", () => {
     pruefeKopf(c, { hauptwort: "Ist Ratenzahlung haram?", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Girokonto", veroeffentlicht: "15.08.2026", aktualisiert: "06.12.2026", jahrInH1: true });
   });
 
-  it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel, Länge des Erklärers", () => {
+  it("Antwort zuerst: Hauptwort vorn, Name aus der H1 und Zahl, Money Page im ersten Drittel; kein Bank-Name im Fließtext, nur in den Aufruf-Blöcken", () => {
     const c = zeige();
-    pruefeAntwortZuerst(c, { hauptwort: "Ist Ratenzahlung haram?", namen: [NR_EINS.name], moneyPage: DEPOT });
-    const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
-    expect(erste).toContain(`Platz 1 von ${depotAnzahl} Depots`);
+    pruefeAntwortZuerst(c, { hauptwort: "Ist Ratenzahlung haram?", namen: ["Klarna", "PayPal"], moneyPage: GIRO });
     expect(text(c).querySelector(`a[href="${GIRO}"]`)!.textContent).toBe(ANKER_GIRO);
-    expect(c.textContent).not.toContain("Norisbank");
+    const fliesstext = [...text(c).querySelectorAll("p, li")]
+      .filter((e) => !e.closest('[data-vorlage="aufruf-block"], [data-vorlage="aufruf-rechts"], [data-vorlage="schluss-aufruf"], [data-vorlage="partner-hinweis"]'))
+      .map((e) => nb(e.textContent))
+      .join(" ");
+    expect(fliesstext).not.toContain(NR_EINS.name);
+    expect(fliesstext).not.toMatch(/Norisbank|BBBank|Consorsbank|Traders Place/);
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
@@ -78,14 +78,14 @@ describe("/blog/ratenzahlung-haram", () => {
     expect(antwort).toMatch(/^Ratenzahlung ist nicht automatisch verboten\./);
   });
 
-  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe: Top 3 der Konten zum Freebie, Selbsttest der Konten, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
     const c = zeige();
     pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
-      top3Ziel: TOP3_ZIEL,
-      matchTitel: selbsttestTitel("depot", depotAnzahl),
-      matchZiel: MATCH_ZIEL,
-      einsTitel: `Platz 1 von ${depotAnzahl} Depots: ${NR_EINS.name}`,
+      top3Titel: `Meine Top 3 Konten für Muslime aus ${giroAnzahl}`,
+      top3Ziel: TOP3_ZIEL_KONTO,
+      matchTitel: selbsttestTitel("konto", giroAnzahl),
+      matchZiel: MATCH_ZIEL_KONTO,
+      einsTitel: `Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`,
       einsZiel: NR_EINS.link!,
       nr1Ziel: NR_EINS.link!,
     });

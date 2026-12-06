@@ -159,6 +159,7 @@ describe("Blog-Register", () => {
   it("die drei Erfahrungsseiten und der Halal-Kredit-Guide gehen nicht live: Route bleibt, noindex, nicht in Register, Sitemap, Feed und llms.txt", () => {
     const app = readFileSync("src/App.tsx", "utf8");
     const oeffentlich = ["public/sitemap.xml", "public/llms.txt", "public/rss.xml"].map((d) => readFileSync(d, "utf8"));
+    const menue = readFileSync("src/components/site/navData.ts", "utf8");
     expect([...ERFAHRUNG_NICHT_LIVE]).toEqual(["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen", "/blog/traders-place-erfahrungen"]);
     expect(BEITRAEGE_NICHT_LIVE.map(beitragPfad)).toEqual([...ERFAHRUNG_NICHT_LIVE, ...RATGEBER_NICHT_LIVE]);
     for (const pfad of [...ERFAHRUNG_NICHT_LIVE, ...RATGEBER_NICHT_LIVE]) {
@@ -167,6 +168,8 @@ describe("Blog-Register", () => {
       expect(nichtIndexiert, pfad).toContain(pfad);
       expect(wissenBeitraege.map(beitragPfad), pfad).not.toContain(pfad);
       for (const d of oeffentlich) expect(d, pfad).not.toContain(pfad);
+      // SEO112 (Elias SEO111-01 „Kredit erst auch mal raus“): auch kein Menüpunkt, der auf eine noindex-Seite zeigt.
+      expect(menue, pfad).not.toContain(`"${pfad}"`);
     }
   });
 });

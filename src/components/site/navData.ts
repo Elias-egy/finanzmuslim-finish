@@ -41,7 +41,6 @@ export const navGroups: NavGroup[] = [
           { label: "Girokonto ohne Zinsen", to: "/blog/girokonto-ohne-zinsen" },
           { label: "Kreditkarte halal?", to: "/blog/kreditkarte-halal" },
           { label: "Dispo kündigen", to: "/blog/dispo-und-schulden" },
-          { label: "Halal Kredit", to: "/blog/halal-kredit" },
           { label: "Ist Ratenzahlung haram?", to: "/blog/ratenzahlung-haram" },
           { label: "Haus kaufen ohne Zinsen", to: "/blog/haus-kaufen-ohne-zinsen" },
           { label: "Auto kaufen ohne Zinsen halal?", to: "/blog/auto-kaufen-ohne-zinsen" },
