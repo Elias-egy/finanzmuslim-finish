@@ -2880,7 +2880,7 @@ export const SCHWEIZ: LandDaten = {
   "edelmetalle": {
     entwurf: true,
     stand: "30.11.2026",
-    quellenHinweis: "Basis: Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026. Royal Mint Gold-ETC: in der Schweiz zugelassen laut HANetf (Registrierungen, SIX-Notierung RMAU SW), kaufbar laut Anbieter oder Sparplan-Angebot bei justETF Schweiz. Eigene Halal-Prüfung mit Anbieter-Belegen.",
+    quellenHinweis: "Basis: Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026. Royal Mint Gold-ETC: in der Schweiz zugelassen laut HANetf (Registrierungen, SIX-Notierung RMAU SW), kaufbar im Angebot der Broker oder im Sparplan-Angebot bei justETF Schweiz. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Depots, in denen du mit Wohnsitz in der Schweiz den Royal Mint Gold-ETC kaufen kannst. Hinter jedem Anteil liegt echtes Gold, Barren und Münzen lassen sich ausliefern."],
     untertitel: "Welcher Broker passt, wenn du Gold islamkonform kaufen willst",
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Nur solche Depots stehen in diesem Vergleich."}, {"titel": "Royal Mint kaufbar", "text": "Kannst du dort den Royal Mint Gold-ETC kaufen? Er ist in der Schweiz zugelassen, nur Depots mit Beleg stehen hier."}, {"titel": "Halal-Anlagen im selben Depot", "text": "Bekommst du im selben Depot auch Halal-ETFs, die in der Schweiz zugelassen sind? Gold gehört zum Anlegen, du brauchst dafür kein zweites Depot."}, {"titel": "Kosten pro Kauf", "text": "Was kostet dich ein Kauf? Es zählen Depotgebühr, Orderkosten, Handelsplätze, Service und App."}],

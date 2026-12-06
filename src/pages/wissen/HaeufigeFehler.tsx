@@ -186,7 +186,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben",
+  titel: "Dein erstes Halal-Depot ohne Zinsen aufs Guthaben: mein Platz 1 unter den Depots",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -309,7 +309,7 @@ const HaeufigeFehler = () => (
         <H3 id="fehler-8">8. Das Verrechnungskonto vergessen</H3>
         <Fliesstext>
           <p>Der Fehler: Der ETF ist geprüft, das Geld daneben liegt auf einem verzinsten Verrechnungskonto. Damit läuft genau das Zinsgeschäft mit, das vermieden werden sollte.</p>
-          <p>Besser: Beim Broker die Verzinsung abschalten, wo es geht. Bei {depotOhneZinsen} von {depotAnzahl} Depots läuft das Guthaben laut Anbieter ohne Zinsen.</p>
+          <p>Besser: Beim Broker die Verzinsung abschalten, wo es geht. Bei {depotOhneZinsen} von {depotAnzahl} Depots läuft das Guthaben ohne Zinsen.</p>
           <p><TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL> zeigt, welche das sind. Mehr zum Konto steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.</p>
         </Fliesstext>
         <H3 id="fehler-9">9. Die Erträge nicht reinigen</H3>
@@ -364,7 +364,7 @@ const HaeufigeFehler = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen.`}
+        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du ohne Zinsen.`}
         knopfText={`Zu ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

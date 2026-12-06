@@ -51,7 +51,7 @@ describe("/blog/dispo-und-schulden", () => {
     pruefeAntwortZuerst(c, { hauptwort: "Dispo kündigen", namen: [], moneyPage: GIRO });
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
     expect(erste).toContain(`${giroOhneDispo} von ${giroAnzahl} Konten`);
-    expect(erste).toContain("laut Anbieter");
+    expect(erste).not.toContain("laut Anbieter");
     expect(erste).toContain("ab Start");
   });
 
@@ -116,10 +116,11 @@ describe("/blog/dispo-und-schulden", () => {
     expect(FRAGEN.map((f) => f.frage)).toContain("Muss ich mein Gold verkaufen, um den Dispo zu tilgen?");
   });
 
-  it("P2b: alter Beitrag ist Maß, Schluss und Karte mit „laut Anbieter“, kein „nicht ins Minus“, kein neues Urteil", () => {
+  it("P2b: alter Beitrag ist Maß, Schluss und Karte ohne „laut Anbieter“, kein „nicht ins Minus“, kein neues Urteil", () => {
     const c = zeige();
     const t = nb(c.textContent);
-    expect(t).toContain("Ein Girokonto, laut Anbieter ohne Dispo ab Start");
+    expect(t).toContain("Raus aus dem Dispo: ein Konto ohne Dispo und ohne Zinsen, für jeden kostenlos");
+    expect(t).not.toContain("laut Anbieter");
     expect(t).not.toContain("auf dem du nicht ins Minus kommst");
     expect(t).not.toMatch(/nicht ins Minus gehen|nicht mehr im Haram|Testament bis zu einem Drittel|zwei Tage im Minus|Lügen ist haram/);
     expect(t).toContain("Wer später wieder kann, sollte deshalb nachzahlen.");

@@ -30,7 +30,7 @@ export const GESCHAEFT_ZEILEN: VergleichsZeile[] = [
     gruppe: "halal",
     imRaster: true,
     hinweis:
-      "Grün: Das Konto zahlt laut Anbieter keinen Guthabenzins. Zinsen gibt es höchstens auf einem eigenen Konto, bei dem du selbst entscheidest, ob du Geld einzahlst. Offen: Der Anbieter schreibt dazu bisher nichts Ausdrückliches, wir fragen nach. Das ist kein Urteil. Rot: Der Anbieter zahlt Zinsen auf das Guthaben, solche Konten stehen ganz hinten.",
+      "Grün: Das Konto zahlt keinen Guthabenzins. Zinsen gibt es höchstens auf einem eigenen Konto, bei dem du selbst entscheidest, ob du Geld einzahlst. Offen: Der Anbieter schreibt dazu bisher nichts Ausdrückliches, wir fragen nach. Das ist kein Urteil. Rot: Der Anbieter zahlt Zinsen auf das Guthaben, solche Konten stehen ganz hinten.",
   },
   { key: "keinDispoAbStart", label: "Kein Dispo ab Start", art: "ampel", gruppe: "halal", imRaster: true, hinweis: "Wird nach der Eröffnung kein Dispokredit eingeräumt? Ein Kredit nur auf eigenen Antrag zählt als erfüllt. Offen: Der Anbieter belegt es bisher nicht ausdrücklich." },
   { key: "karteOhneKredit", label: "Karte ohne Kredit", art: "ampel", gruppe: "halal", hinweis: "Gibt es eine Debitkarte ohne Kreditrahmen? Gibt es nur eine Kreditkarte, ist das Merkmal nicht erfüllt. Offen: Der Anbieter belegt es bisher nicht ausdrücklich." },
@@ -273,7 +273,7 @@ const FYRST: Halal = {
   zinsfreiAbStart: offen(
     "https://www.fyrst.de/dam/fyrst/pdf/fyrst_agbs.pdf",
     "FYRST AGB Abschnitt 7",
-    `AGB, Abschnitt 7 Abs. 1: ${AGB_NICHT_VERPFLICHTET} Ein Satz, dass das Konto ohne Guthabenzins läuft, steht dort nicht. Zinsen gibt es laut Anbieter auf dem eigenen Tagesgeldkonto (https://www.fyrst.de/konten/tagesgeldkonto.html). Das Preis- und Leistungsverzeichnis (https://www.fyrst.de/dam/fyrst/pdf/FYRST_PLV.pdf, Stand 1. Oktober 2026, gelesen 30.11.2026) enthält keine Zeile zum Guthabenzins. Nachfrage im Faden der Deutschen Bank vom 30.11.2026 läuft.`,
+    `AGB, Abschnitt 7 Abs. 1: ${AGB_NICHT_VERPFLICHTET} Ein Satz, dass das Konto ohne Guthabenzins läuft, steht dort nicht. Zinsen gibt es auf dem eigenen Tagesgeldkonto (https://www.fyrst.de/konten/tagesgeldkonto.html). Das Preis- und Leistungsverzeichnis (https://www.fyrst.de/dam/fyrst/pdf/FYRST_PLV.pdf, Stand 1. Oktober 2026, gelesen 30.11.2026) enthält keine Zeile zum Guthabenzins. Nachfrage im Faden der Deutschen Bank vom 30.11.2026 läuft.`,
   ),
   keinDispoAbStart: beleg(
     "https://www.fyrst.de/finanzierung/businesskreditlinie.html",
@@ -291,7 +291,7 @@ const POSTBANK: Halal = {
   zinsfreiAbStart: schriftlich(
     "https://www.postbank.de/dam/postbank/pdf/geschaeftskunden/Postbank-AGB-Starterpaket-GK-FK-921-001-273-0926.pdf",
     "Postbank E-Mail-Team, Mail vom 26.11.2026",
-    `Schriftlich bestätigt vom Postbank E-Mail-Team (business@postbank.de) am 26.11.2026: „Guthaben auf Geschäftskonten wird nicht verzinst.“ Dazu AGB Starterpaket (Version 09.26), Nr. 7 Abs. 1: ${AGB_NICHT_VERPFLICHTET} Zinsen gibt es laut Anbieter nur auf dem eigenen Business Tagesgeld.`,
+    `Schriftlich bestätigt vom Postbank E-Mail-Team (business@postbank.de) am 26.11.2026: „Guthaben auf Geschäftskonten wird nicht verzinst.“ Dazu AGB Starterpaket (Version 09.26), Nr. 7 Abs. 1: ${AGB_NICHT_VERPFLICHTET} Zinsen gibt es nur auf dem eigenen Business Tagesgeld.`,
     "26.11.2026",
   ),
   keinDispoAbStart: beleg(
@@ -317,7 +317,7 @@ const deutscheBank = (karte: Quelle): Halal => ({
   zinsfreiAbStart: schriftlich(
     "https://www.deutsche-bank.de/gk/produktloesungen/konto-karte/geschaeftskonten.html",
     "Deutsche Bank Kundenservice, Mail vom 27.11.2026",
-    "Schriftlich bestätigt vom Deutsche Bank Kundenservice (online.service@db.com) am 27.11.2026: „Zahlungsverkehrskonten für Geschäftskunden der Deutschen Bank sind nicht verzinst. Wenn ein gewerbliches Konto für Einlagen benötigt wird, muss ein entsprechendes Produkt eingerichtet werden.“ Das gilt für die Geschäftskonten BasicKonto, ClassicKonto, PremiumKonto und Gründerkonto. Zinsen gibt es laut Anbieter nur auf dem eigenen Business Tagesgeld.",
+    "Schriftlich bestätigt vom Deutsche Bank Kundenservice (online.service@db.com) am 27.11.2026: „Zahlungsverkehrskonten für Geschäftskunden der Deutschen Bank sind nicht verzinst. Wenn ein gewerbliches Konto für Einlagen benötigt wird, muss ein entsprechendes Produkt eingerichtet werden.“ Das gilt für die Geschäftskonten BasicKonto, ClassicKonto, PremiumKonto und Gründerkonto. Zinsen gibt es nur auf dem eigenen Business Tagesgeld.",
     "27.11.2026",
   ),
   keinDispoAbStart: beleg(
@@ -367,7 +367,7 @@ const TARGOBANK: Halal = {
   zinsfreiAbStart: offen(
     TARGO_PLV,
     "Targobank Preis- und Leistungsverzeichnis",
-    "Preis- und Leistungsverzeichnis (Stand 20. November 2026), Teil Geschäftskunden: Unter „Guthaben- und Sollzinsen“ stehen nur Sollzinsen, eine Zeile zum Guthabenzins des Business-Kontos gibt es nicht. Zinsen gibt es laut Anbieter auf dem eigenen Business-Tagesgeld-Konto.",
+    "Preis- und Leistungsverzeichnis (Stand 20. November 2026), Teil Geschäftskunden: Unter „Guthaben- und Sollzinsen“ stehen nur Sollzinsen, eine Zeile zum Guthabenzins des Business-Kontos gibt es nicht. Zinsen gibt es auf dem eigenen Business-Tagesgeld-Konto.",
   ),
   keinDispoAbStart: beleg(
     "https://www.targobank.de/de/geschaeftskunden/konten.html",

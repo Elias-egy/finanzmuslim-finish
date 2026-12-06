@@ -262,7 +262,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben",
+  titel: "Dein erstes Halal-Depot ohne Zinsen aufs Guthaben: mein Platz 1 unter den Depots",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -298,7 +298,7 @@ const TradingForexCfd = () => (
           {pz(guenstigsterKosten)} im Jahr.
         </p>
         <p>
-          Es sieht aus wie Handel, funktioniert aber wie eine Wette. Welche Depots Aktien und ETFs ohne Hebel führen und laut Anbieter ohne Zinsen aufs Guthaben, zeigt dir der Vergleich:{" "}
+          Es sieht aus wie Handel, funktioniert aber wie eine Wette. Welche Depots Aktien und ETFs ohne Hebel führen und ohne Zinsen aufs Guthaben nutzbar sind, zeigt dir der Vergleich:{" "}
           <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>
@@ -619,7 +619,7 @@ const TradingForexCfd = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${nrEinsEtf.x} von ${nrEinsEtf.y} Halal-ETFs und Fonds, laut Anbieter ohne Zinsen aufs Guthaben.`}
+        satz={`${nrEinsEtf.x} von ${nrEinsEtf.y} Halal-ETFs und Fonds, ohne Zinsen aufs Guthaben.`}
         knopfText={`Zu ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

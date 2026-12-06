@@ -78,8 +78,8 @@ describe("/blog/halal-kredit", () => {
 
   it("Tabelle der drei vorderen Konten ohne Platz-Spalte, mit Quelle und Stand", () => {
     const c = zeige();
-    const tabelle = [...c.querySelectorAll("table")].find((t) => /Zinsen laut Anbieter/.test(t.textContent ?? ""))!;
-    expect([...tabelle.querySelectorAll("thead th")].map((h) => nb(h.textContent))).toEqual(["Konto", "Kontoführung", "Zinsen laut Anbieter"]);
+    const tabelle = [...c.querySelectorAll("table")].find((t) => /Kontoführung/.test(t.textContent ?? "") && /Zinsen/.test(t.textContent ?? "") && !/Platz 1 von/.test(t.textContent ?? ""))!;
+    expect([...tabelle.querySelectorAll("thead th")].map((h) => nb(h.textContent))).toEqual(["Konto", "Kontoführung", "Zinsen"]);
     expect([...tabelle.querySelectorAll("th, td")].filter((x) => /Platz|\bvon \d+$/.test(nb(x.textContent)))).toEqual([]);
     expect(tabelle.querySelectorAll("tbody tr").length).toBe(3);
     expect(nb(tabelle.closest("figure")!.textContent)).toContain("Stand 06.12.2026");
@@ -96,6 +96,10 @@ describe("/blog/halal-kredit", () => {
       einsZiel: NR_EINS.link!,
       nr1Ziel: NR_EINS.link!,
     });
+    for (const sel of ['[data-vorlage="schluss-aufruf"]', '[data-vorlage="aufruf-rechts"]']) {
+      expect(nb(c.querySelector(sel)!.textContent), sel).toContain("Spar statt Kredit: keine Zinsen, kein Dispo, für jeden kostenlos");
+    }
+    expect(nb(c.textContent)).not.toContain("laut Anbieter");
   });
 
   it("Links: Money Page, Geschwister, nur Adressen, die es gibt", () => {

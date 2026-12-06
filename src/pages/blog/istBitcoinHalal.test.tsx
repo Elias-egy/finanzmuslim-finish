@@ -49,7 +49,7 @@ describe("/blog/ist-bitcoin-halal", () => {
     expect(TITLE_TAG).not.toMatch(/2026/);
   });
 
-  it("Antwort zuerst: Hauptwort vorn, die Frage wird beantwortet (Stimmen), Depot und Zahl im zweiten Absatz laut Anbieter, Money Page im ersten Drittel", () => {
+  it("Antwort zuerst: Hauptwort vorn, die Frage wird beantwortet (Stimmen), Depot und Zahl im zweiten Absatz ohne „laut Anbieter“, Money Page im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Ist Krypto haram?", namen: ["Shariyah Review Bureau"], moneyPage: "/vergleich/depot" });
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
@@ -58,7 +58,7 @@ describe("/blog/ist-bitcoin-halal", () => {
     expect(erste).toContain("Hebel und Meme-Coins fallen sicher weg");
     const zweite = nb(c.querySelector("p[data-antwort-zuerst]")!.nextElementSibling!.textContent);
     expect(zweite).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
-    expect(zweite).toContain("laut Anbieter");
+    expect(zweite).not.toMatch(/laut Anbieter/i);
     // SEO112 (Elias): kein Anbieter im Text, nur im Aufruf-Block
     expect(zweite).not.toContain(nr1.anbieter.name);
   });

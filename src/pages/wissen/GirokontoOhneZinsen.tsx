@@ -51,7 +51,7 @@ const TABELLE_KLASSE =
 export const HOURANI = "Sheikh Ibrahim Hourani";
 
 const SCHLUSS = {
-  titel: "Ein Girokonto ohne Zinsen auf dem Guthaben, laut Anbieter",
+  titel: "Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -131,7 +131,7 @@ const TOP3_APP_BILDER = [
   { id: "bbbank-bettersmart", src: "/vergleich/konto-app/bbbank-2.webp", alt: "App der BBBank: Karte für Apple Pay aktivieren", breite: 1080, hoehe: 1920 },
 ].filter((b) => TOP3.some((a) => a.id === b.id));
 // SEO111 (Elias SEO110-08): keine Spalte „Platz“ mit „1 von 57“, die Reihenfolge der Zeilen ist die des Vergleichs.
-export const KOSTEN_SPALTEN = ["Kosten im Monat", "Zinsen laut Anbieter", "Dispo", "Passt zu"];
+export const KOSTEN_SPALTEN = ["Kosten im Monat", "Zinsen", "Dispo", "Passt zu"];
 export const kostenWerte = (id: string) => [tabellenZeile(id).kosten, zinsKurz(id), dispoKurz(id), PASST_ZU_KONTO[id] ?? ""];
 
 /* ------------------------------------------------------------------ */
@@ -182,7 +182,7 @@ const INHALT: InhaltEintrag[] = [
 /* Fragen                                                              */
 /* ------------------------------------------------------------------ */
 
-/** FAQ je Bank (Prüfer B, Plan Punkt 2): nur Werte aus der Tabelle je Bank (Daten, laut Anbieter), kein Urteil. */
+/** FAQ je Bank (Prüfer B, Plan Punkt 2): nur Werte aus der Tabelle je Bank (Daten), kein Urteil. */
 const bankFrage = (bank: string, name: string, imText = name): Frage => {
   const z = ZINS_ZEILEN.find((x) => x.bank === bank)!;
   const [guthaben, dispo] = kurzWerte(z);
@@ -190,10 +190,10 @@ const bankFrage = (bank: string, name: string, imText = name): Frage => {
     frage: `Ist ${name} halal?`,
     antwort: [
       "Ein Halal-Urteil gebe ich nicht ab.",
-      `Laut Anbieter: ${z.satz}`,
+      z.satz,
       `In der Tabelle oben steht für ${imText}: Guthabenzinsen ${guthaben}, Dispo ab Start ${dispo}.`,
       <>
-        Alle Konten mit Zinsen, Dispo und Karte laut Anbieter: <TL to={GIRO}>{ANKER_GIRO}</TL>.
+        Alle Konten mit Zinsen, Dispo und Karte: <TL to={GIRO}>{ANKER_GIRO}</TL>.
       </>,
     ],
   };
@@ -206,7 +206,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Ein Urteil über dein Konto fälle ich hier nicht. Prüf bei deiner Sparkasse, ob dein Guthaben Zinsen bekommt und ob dir ein Dispo eingeräumt ist, und stell beides ab.",
       <>
-        Was die Hamburger Sparkasse uns geschrieben hat, steht in der <TL to={`${PFAD}#${H.abschalten.id}`}>Tabelle oben</TL>. Welche Konten du laut Anbieter ohne Zinsen nutzt:{" "}
+        Was die Hamburger Sparkasse uns geschrieben hat, steht in der <TL to={`${PFAD}#${H.abschalten.id}`}>Tabelle oben</TL>. Welche Konten du ohne Zinsen nutzt:{" "}
         <TL to={GIRO}>{ANKER_GIRO}</TL>.
       </>,
     ],
@@ -369,12 +369,12 @@ const GirokontoOhneZinsen = () => (
     >
       {/*
         Hook (Elias SEO108-01: „Islambezug unten zum Beispiel. Viele Muslime fragen sich …“; keine Zählung als Einstieg): die Frage des Lesers mit dem Hauptwort,
-        dann die Antwort in einem Satz mit Name und Zahl aus den Daten und „laut Anbieter“ (03-regeln B4, C3; ENDSYSTEM Vorlage 2 „Einstieg mit der Antwort“).
+        dann die Antwort in einem Satz mit Name und Zahl aus den Daten (03-regeln B4, C3; ENDSYSTEM Vorlage 2 „Einstieg mit der Antwort“).
       */}
       <Fliesstext>
         <p data-antwort-zuerst="">
           Viele Muslime fragen sich, ob sie ein Girokonto ohne Zinsen führen können. Ja: Du kündigst den Dispo und löst Tagesgeld, Festgeld und Sparbuch auf.
-          {NR_EINS_OHNE_ZINS ? ` Bei der ${NR_EINS.name} zahlt das Konto laut Anbieter keine Zinsen${NR_EINS_GRATIS ? " und kostet 0 € im Monat" : ""}.` : ""}
+          {NR_EINS_OHNE_ZINS ? ` Bei der ${NR_EINS.name} zahlt das Konto keine Zinsen${NR_EINS_GRATIS ? " und kostet 0 € im Monat" : ""}.` : ""}
         </p>
         <p>
           Alle {giroAnzahl} Konten mit Kosten und Karten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
@@ -431,7 +431,7 @@ const GirokontoOhneZinsen = () => (
         <H2 id={H.abschalten.id}>{H.abschalten.text}</H2>
         <Fliesstext>
           <p>
-            Bei den meisten Banken mit wenigen Handgriffen. {giroOhneZinsen} der {giroAnzahl} Konten in meinem Vergleich nutzt du laut Anbieter ohne Zinsen.
+            Bei den meisten Banken mit wenigen Handgriffen. {giroOhneZinsen} der {giroAnzahl} Konten in meinem Vergleich nutzt du ohne Zinsen.
           </p>
           <p>Oft laufen Zinsen nur auf einem eigenen Tagesgeld- oder Extra-Konto. Das eröffnest du nicht oder lässt es leer. So geht es bei jeder Bank:</p>
         </Fliesstext>
@@ -439,7 +439,7 @@ const GirokontoOhneZinsen = () => (
           <RuhigeTabelle
             merkmalTitel="Bank"
             kompakt
-            beschriftung="So bleibt dein Girokonto ohne Zinsen: Guthabenzinsen, Dispo ab Start, Zinskonto daneben und was du tust, je Bank, laut Anbieter"
+            beschriftung="So bleibt dein Girokonto ohne Zinsen: Guthabenzinsen, Dispo ab Start, Zinskonto daneben und was du tust, je Bank"
             spalten={KURZ_SPALTEN}
             zeilen={ZINS_ZEILEN.map((z) => ({ schluessel: z.bank, merkmal: z.bank, werte: kurzWerte(z) }))}
             quelle={`Angaben der Anbieter, Stand ${AKTUALISIERT.text}. Quellen je Bank unter dem Beitrag.`}
@@ -541,7 +541,7 @@ const GirokontoOhneZinsen = () => (
           <RuhigeTabelle
             merkmalTitel="Konto"
             kompakt
-            beschriftung="Was ein Girokonto ohne Zinsen kostet: die ersten drei Konten des Halal Girokonto Vergleichs mit Kosten im Monat, Zinsen laut Anbieter, Dispo und passt zu"
+            beschriftung="Was ein Girokonto ohne Zinsen kostet: die ersten drei Konten des Halal Girokonto Vergleichs mit Kosten im Monat, Zinsen, Dispo und passt zu"
             spalten={KOSTEN_SPALTEN}
             zeilen={TOP3.map((a) => ({ schluessel: a.id, merkmal: a.name, werte: kostenWerte(a.id) }))}
             quelle={`Angaben der Anbieter, gesammelt im Girokonto-Vergleich auf finanzmuslim.com, Stand ${AKTUALISIERT.text}.`}
@@ -602,7 +602,7 @@ const GirokontoOhneZinsen = () => (
         <H3 id={H.kt.id}>{H.kt.text}</H3>
         <Fliesstext>
           <p>Die KT Bank AG in Frankfurt nennt sich die erste Bank in Deutschland, die nach den Grundsätzen des islamischen Bankwesens arbeitet.</p>
-          <p>Sie gehört zur türkischen Kuveyt Türk und baut ihr Islamic Banking nach eigener Angabe seit 2015 in Deutschland auf.</p>
+          <p>Sie gehört zur türkischen Kuveyt Türk und baut ihr Islamic Banking seit 2015 in Deutschland auf.</p>
           <p>
             Was ihr Konto kostet und wem es im Alltag reicht, steht unter <TL to={BANK_SEITE}>{beitragName(BANK_SEITE)}</TL>.
           </p>
@@ -635,7 +635,7 @@ const GirokontoOhneZinsen = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_GRATIS ? `Laut Anbieter: ${NR_EINS_ZINS}` : undefined}
+        satz={NR_EINS_GRATIS ? NR_EINS_ZINS : undefined}
         knopfText={`Zur ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

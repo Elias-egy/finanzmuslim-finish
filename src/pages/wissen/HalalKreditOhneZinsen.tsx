@@ -50,7 +50,7 @@ const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 const SCHLUSS = {
-  titel: "Sparen statt Kredit: ein Girokonto ohne Dispo, laut Anbieter ohne Zinsen",
+  titel: "Spar statt Kredit: keine Zinsen, kein Dispo, für jeden kostenlos",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -227,7 +227,7 @@ const BEISPIEL_RATE = BEISPIEL_ZURUECK / BEISPIEL.monate;
 
 /** Muster der Daten: jede fest geschriebene Aussage des Beitrags wird von den Daten getragen (Test). */
 export const DATEN_AUSSAGEN = {
-  "Konten ohne Zinsen laut Anbieter liegen unter allen Konten": giroOhneZinsen > 0 && giroOhneZinsen <= giroAnzahl,
+  "Konten ohne Zinsen liegen unter allen Konten": giroOhneZinsen > 0 && giroOhneZinsen <= giroAnzahl,
   "Konten ohne Dispo ab Start liegen unter allen Konten": giroOhneDispo > 0 && giroOhneDispo <= giroAnzahl,
   "Platz 1 der Konten hat einen Partnerlink": Boolean(NR_EINS.link) && platzVon(NR_EINS.id) === 1,
   "Die drei vorderen Konten haben eine Zinsangabe des Anbieters": KONTEN_ZEILEN.length === 3 && KONTEN_ZEILEN.every((k) => k.zins.length > 0),
@@ -789,7 +789,7 @@ const HalalKreditOhneZinsen = () => (
         <H2 id={H.konto.id}>{H.konto.text}</H2>
         <Fliesstext>
           <p>
-            {giroOhneZinsen} von {giroAnzahl} Konten in unserem Vergleich nutzt du laut Anbieter ohne Zinsen auf dem Guthaben. Bei {giroOhneDispo} wird dir nach der Eröffnung kein Dispo eingeräumt.
+            {giroOhneZinsen} von {giroAnzahl} Konten in unserem Vergleich nutzt du ohne Zinsen auf dem Guthaben. Bei {giroOhneDispo} wird dir nach der Eröffnung kein Dispo eingeräumt.
           </p>
           <p>
             Leg die Rate, die du sonst der Bank zahlen würdest, auf ein Girokonto ohne Dispo und ohne Zinsen. So kommt das Geld für Auto oder Hochzeit zusammen, und du schuldest niemandem etwas.
@@ -802,8 +802,8 @@ const HalalKreditOhneZinsen = () => (
           <RuhigeTabelle
             merkmalTitel="Konto"
             kompakt
-            beschriftung={`Die drei vorderen Konten aus dem Girokonto-Vergleich in seiner Reihenfolge: Kontoführung und Zinsen auf dem Guthaben laut Anbieter`}
-            spalten={["Kontoführung", "Zinsen laut Anbieter"]}
+            beschriftung={`Die drei vorderen Konten aus dem Girokonto-Vergleich in seiner Reihenfolge: Kontoführung und Zinsen auf dem Guthaben`}
+            spalten={["Kontoführung", "Zinsen"]}
             zeilen={KONTEN_ZEILEN.map((k) => ({
               schluessel: k.id,
               merkmal: k.name,
@@ -827,7 +827,7 @@ const HalalKreditOhneZinsen = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_ZINS ? `Laut Anbieter: ${NR_EINS_ZINS}` : undefined}
+        satz={NR_EINS_ZINS ? NR_EINS_ZINS : undefined}
         knopfText={`Zur ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

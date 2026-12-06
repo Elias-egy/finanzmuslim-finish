@@ -89,6 +89,10 @@ describe("/blog/ratenzahlung-haram", () => {
       einsZiel: NR_EINS.link!,
       nr1Ziel: NR_EINS.link!,
     });
+    for (const sel of ['[data-vorlage="schluss-aufruf"]', '[data-vorlage="aufruf-rechts"]']) {
+      expect(nb(c.querySelector(sel)!.textContent), sel).toContain("Spar statt in Raten: keine Zinsen, kein Dispo, für jeden kostenlos");
+    }
+    expect(nb(c.textContent)).not.toContain("laut Anbieter");
     expect(folgt(c.querySelector('[data-vorlage="partner-hinweis"]')!, c.querySelector('[data-vorlage="fragen-offen"]')!)).toBe(true);
   });
 
@@ -103,7 +107,7 @@ describe("/blog/ratenzahlung-haram", () => {
     expect(FRAGEN.length).toBe(7);
   });
 
-  it("Inhalt: Beispiel mit Zahlen, Produkte laut Anbieter mit Stand ohne Zinssätze, Zahlen aus den Daten", () => {
+  it("Inhalt: Beispiel mit Zahlen, Produkte von Klarna und PayPal mit Stand ohne Zinssätze, Zahlen aus den Daten", () => {
     const c = zeige();
     const t = nb(text(c).textContent);
     expect(t).toContain("Das Sofa kostet bar 1.000 € und in 12 Raten zu 100 € zusammen 1.200 €");

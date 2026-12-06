@@ -85,7 +85,7 @@ const TOP3 = giroReihe.slice(0, 3);
 
 const NR_EINS_ZINS_UND_DISPO = NR_EINS.werte.zinsfreiAbStart === "gut" && NR_EINS.werte.keinDispoAbStart === "gut";
 const SCHLUSS = {
-  titel: "Ein Girokonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo",
+  titel: "Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -149,7 +149,7 @@ export const DATEN_AUSSAGEN = {
  */
 export const TITEL = "Islamische Bank Deutschland 2026: Muss es die KT Bank sein?";
 export const TITLE_TAG = "Islamische Bank Deutschland: Muss es die KT Bank sein?";
-export const META = `Islamische Bank Deutschland: Es gibt nur die KT Bank. Was sie islamisch macht, was ihr im Alltag fehlt und welche Girokonten laut Anbieter ohne Zinsen gehen.`;
+export const META = `Islamische Bank Deutschland: Es gibt nur die KT Bank. Was sie islamisch macht, was ihr im Alltag fehlt und welche Girokonten ohne Zinsen und ohne Dispo gehen.`;
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
@@ -224,9 +224,9 @@ export const STUFEN_SPALTEN = ["Islamische Bank", "Girokonto ohne Zinsen", "Giro
 const s = DATEN_AUSSAGEN.stufen;
 export const STUFEN_ZEILEN: { merkmal: string; werte: string[] }[] = [
   // SEO111 (Elias SEO110-08: „in meinem Vergleich 1 und 57 … Glaubst du, ChatGPT will so eine Tabelle?“): keine Zählungen „X von Y“ in den Zellen, knappe Werte.
-  { merkmal: "Zinsen aufs Guthaben", werte: ["nein, laut Bank", "nein, laut Anbieter", s.mitZins * 2 > s.mit ? "meist ja" : "teils ja"] },
-  { merkmal: "Dispo ab Start", werte: ["nein, laut Bank", "nein, laut Anbieter", s.mitDispo * 2 > s.mit ? "meist ja" : "teils ja"] },
-  { merkmal: "Bank verleiht selbst Geld gegen Zins", werte: ["nein, laut Bank", "in der Regel ja", "in der Regel ja"] },
+  { merkmal: "Zinsen aufs Guthaben", werte: ["nein", "nein", s.mitZins * 2 > s.mit ? "meist ja" : "teils ja"] },
+  { merkmal: "Dispo ab Start", werte: ["nein", "nein", s.mitDispo * 2 > s.mit ? "meist ja" : "teils ja"] },
+  { merkmal: "Bank verleiht selbst Geld gegen Zins", werte: ["nein", "in der Regel ja", "in der Regel ja"] },
 ];
 
 /** „Passt zu“ je Konto, zuletzt in der Tabelle (03-regeln B7); Herkunft je Zeile in bankZeilen.ts. */
@@ -238,7 +238,7 @@ export const VERGLEICH_SPALTEN = VERGLEICH_IDS.map((id) => daten(id).name);
 const EINZAHLEN_KURZ = ["nein", "gegen Gebühr", "ja"];
 export const VERGLEICH_ZEILEN: { merkmal: string; werte: string[] }[] = [
   { merkmal: "Kosten im Monat", werte: VERGLEICH_IDS.map((id) => tabellenZeile(id).kosten) },
-  { merkmal: "Zinsen aufs Guthaben laut Anbieter", werte: VERGLEICH_IDS.map(zinsKurz) },
+  { merkmal: "Zinsen aufs Guthaben", werte: VERGLEICH_IDS.map(zinsKurz) },
   { merkmal: "Dispo", werte: VERGLEICH_IDS.map(dispoKurz) },
   { merkmal: "Apple Pay", werte: VERGLEICH_IDS.map((id) => ja(id, "applePay")) },
   { merkmal: "Abheben kostenlos", werte: VERGLEICH_IDS.map(abhebenKurz) },
@@ -263,8 +263,8 @@ const eintragAbsaetze = (id: string, erster: boolean): ReactNode[] => {
   const ersterSatz = !alleOhneZinsUndDispo(id)
     ? " steht unter den ersten drei meines Vergleichs."
     : erster
-      ? " zahlt laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt."
-      : " ist es genauso: laut Anbieter keine Guthabenzinsen, kein Dispo ab Start.";
+      ? " zahlt keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt."
+      : " ist es genauso: keine Guthabenzinsen, kein Dispo ab Start.";
   const absaetze: ReactNode[] = [
     <>
       <NameLink datenId={id} />
@@ -272,7 +272,11 @@ const eintragAbsaetze = (id: string, erster: boolean): ReactNode[] => {
     </>,
   ];
   if (id === NR_EINS.id) {
-    absaetze.push("Die Bank legt dazu ein Top-Zinskonto an, ein eigenes Tagesgeld. Zinsen gibt es laut Anbieter nur dort. Zahl dort nichts ein, dann bleibt es leer.");
+    absaetze.push("Die Bank legt dazu ein Top-Zinskonto an, ein eigenes Tagesgeld. Zinsen gibt es nur dort. Zahl dort nichts ein, dann bleibt es leer.");
+  }
+  /** Norisbank seit 01.12.2026 ohne Bedingung kostenlos (girokontoBonus.ts, Beleg Startseite und Preisaushang). */
+  if (id === "norisbank-top-girokonto") {
+    absaetze.push("Die Kontoführung kostet 0 € im Monat, ohne Mindestgeldeingang und ohne Altersgrenze. Das Konto passt also zu jedem, auch zum Schüler und zum Rentner.");
   }
   return absaetze;
 };
@@ -419,7 +423,7 @@ const IslamischeBankDeutschland = () => (
       <Fliesstext>
         <p data-antwort-zuerst="">
           Viele Muslime suchen ein Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. In Deutschland nennt sich genau eine Bank islamisch: die KT Bank in Frankfurt. Sie{" "}
-          {extern(KT_QUELLE, "verleiht nach eigener Angabe kein Geld gegen Zins")}.
+          {extern(KT_QUELLE, "verleiht kein Geld gegen Zins")}.
         </p>
         <p>Ob sie dir reicht, hängt an deinem Alltag.</p>
       </Fliesstext>
@@ -432,8 +436,8 @@ const IslamischeBankDeutschland = () => (
               <strong>Nur eine:</strong> Die KT Bank ist die einzige islamische Bank in Deutschland.
             </li>
             <li>
-              <strong>Ohne Zinsen geht auch woanders:</strong> Bei {OHNE_ZINS_NORMAL} der {giroAnzahl} Konten in meinem Vergleich zahlt der Anbieter laut eigener Angabe keine
-              Guthabenzinsen und räumt dir ab Start keinen Dispo ein.
+              <strong>Ohne Zinsen geht auch woanders:</strong> Bei {OHNE_ZINS_NORMAL} der {giroAnzahl} Konten in meinem Vergleich gibt es keine
+              Guthabenzinsen und ab Start keinen Dispo. Für dein Alltagskonto musst du also nicht zur KT Bank wechseln.
             </li>
             <li>
               <strong>Im Alltag fehlt der KT Bank einiges:</strong> {nennen(KT_MINUS)}. In meinem Vergleich liegt sie auf Platz {KT_PLATZ} von {giroAnzahl}.
@@ -459,9 +463,9 @@ const IslamischeBankDeutschland = () => (
       <section>
         <H2 id={H.stufen.id}>{H.stufen.text}</H2>
         <Fliesstext>
-          <p>Islamische Banken verzichten nach eigener Angabe auf Zinsen auch dort, wo du sie nicht siehst. Es gibt drei Stufen.</p>
+          <p>Islamische Banken verzichten auf Zinsen auch dort, wo du sie nicht siehst. Es gibt drei Stufen.</p>
           <p>
-            Eine islamische Bank zahlt dir nach eigener Angabe keine Zinsen und verleiht selbst kein Geld gegen Zins. Ein normales Girokonto ohne Zinsen zahlt dir nichts, aber die Bank arbeitet weiter mit
+            Eine islamische Bank zahlt dir keine Zinsen und verleiht selbst kein Geld gegen Zins. Ein normales Girokonto ohne Zinsen zahlt dir nichts, aber die Bank arbeitet weiter mit
             Zinsen.
           </p>
         </Fliesstext>
@@ -469,7 +473,7 @@ const IslamischeBankDeutschland = () => (
           <RuhigeTabelle
             merkmalTitel="Merkmal"
             kompakt
-            beschriftung="Drei Stufen: islamische Bank, Girokonto ohne Zinsen und Girokonto mit Zinsen oder Dispo, laut Anbieter"
+            beschriftung="Drei Stufen: islamische Bank, Girokonto ohne Zinsen und Girokonto mit Zinsen oder Dispo"
             spalten={STUFEN_SPALTEN}
             hervorgehobeneSpalte={0}
             zeilen={STUFEN_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: z.werte }))}
@@ -498,14 +502,14 @@ const IslamischeBankDeutschland = () => (
           </p>
           <p>
             {extern(KT_FILIALEN_QUELLE, "Filialen")} hat sie in {nennen([...KT_FILIALEN])}. Das Girokonto kostet {geld(w(kt, "kontofuehrung"))} im Monat
-            {DATEN_AUSSAGEN.ktOhneZinsUndDispo ? ", zahlt laut Bank keine Guthabenzinsen und hat keinen Dispo" : ""}.
+            {DATEN_AUSSAGEN.ktOhneZinsUndDispo ? ", zahlt keine Guthabenzinsen und hat keinen Dispo" : ""}.
           </p>
           <p>So sieht ihre App aus.</p>
         </Fliesstext>
         <Base44AppBilder bilder={KT_APP_BILDER} />
         <H3 id={H.banking.id}>{H.banking.text}</H3>
         <Fliesstext>
-          <p>Statt eines Kredits kauft die Bank nach eigener Angabe für dich.</p>
+          <p>Statt eines Kredits kauft die Bank für dich.</p>
           <p>
             Auf ihrer {extern(KT_QUELLE, "Seite zum Islamic Banking")} steht: „Dazu kauft die KT Bank AG das entsprechende Gut direkt vom
             Händler und verkauft es mit einem individuell vereinbarten Finanzierungsaufschlag an den Kunden weiter.“
@@ -514,7 +518,7 @@ const IslamischeBankDeutschland = () => (
             Für Einlagen im Beteiligungsmodell schreibt sie: „Auf Grund der Islamkonformität können wir keine festgelegten Renditen für die Einlagen zusagen.“
           </p>
           <p>
-            Ein Ethikrat prüft das laut Bank. {extern(KT_ETHIKRAT_QUELLE, "Er orientiert sich nach ihrer Angabe an den AAOIFI-Standards")}, den Regeln einer internationalen Organisation
+            Ein Ethikrat prüft das. {extern(KT_ETHIKRAT_QUELLE, "Er orientiert sich an den AAOIFI-Standards")}, den Regeln einer internationalen Organisation
             für islamische Finanzen.
           </p>
         </Fliesstext>
@@ -538,7 +542,7 @@ const IslamischeBankDeutschland = () => (
           <RuhigeTabelle
             merkmalTitel="Merkmal"
             kompakt
-            beschriftung={`KT Bank gegen ${VERGLEICH_SPALTEN.slice(1).join(", ")}, die ersten drei Konten des Halal Girokonto Vergleichs: Kosten im Monat, Zinsen laut Anbieter, Dispo, Apple Pay, Abheben, Einzahlen, Filialen, passt zu`}
+            beschriftung={`KT Bank gegen ${VERGLEICH_SPALTEN.slice(1).join(", ")}, die ersten drei Konten des Halal Girokonto Vergleichs: Kosten im Monat, Zinsen, Dispo, Apple Pay, Abheben, Einzahlen, Filialen, passt zu`}
             spalten={VERGLEICH_SPALTEN}
             hervorgehobeneSpalte={1}
             zeilen={VERGLEICH_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: z.werte }))}
@@ -618,7 +622,7 @@ const IslamischeBankDeutschland = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_ZINS_UND_DISPO ? "Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag." : undefined}
+        satz={NR_EINS_ZINS_UND_DISPO ? "Ohne Guthabenzinsen und ohne Dispo ab Start." : undefined}
         knopfText={`Zur ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

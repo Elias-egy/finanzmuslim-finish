@@ -337,7 +337,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben",
+  titel: "Dein erstes Halal-Depot ohne Zinsen aufs Guthaben: mein Platz 1 unter den Depots",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -567,7 +567,7 @@ const SindAktienHalal = () => {
           </p>
           <p>Dein Kollege schwärmt von seinen Aktien. Du hast jeden Monat 100 € übrig und fragst dich: Darf ich das als Muslim überhaupt?</p>
           <p>
-            Welche Depots Halal ETFs führen und laut Anbieter ohne Zinsen aufs Guthaben, zeigt dir der Vergleich: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+            Welche Depots Halal ETFs führen und ohne Zinsen aufs Guthaben nutzbar sind, zeigt dir der Vergleich: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
           </p>
         </Fliesstext>
 
@@ -768,7 +768,7 @@ const SindAktienHalal = () => {
             <p>Du brauchst ein Depot bei einem Online-Broker. Dann gehst du in vier Schritten vor.</p>
             <ol>
               <li>
-                <strong>Depot wählen.</strong> Achte darauf, dass dein Guthaben im Depot keine Zinsen bekommt. Das zeigt dir je Depot laut Anbieter der Vergleich: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+                <strong>Depot wählen.</strong> Achte darauf, dass dein Guthaben im Depot keine Zinsen bekommt. Das zeigt dir je Depot der Vergleich: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
               </li>
               <li>
                 <strong>Halal ETF suchen.</strong> Gib im Depot die ISIN ein, die zwölfstellige Kennnummer des ETFs. Die ISIN jedes ETFs steht in der <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>.
@@ -818,7 +818,7 @@ const SindAktienHalal = () => {
           <H2 id={H.depot.id}>{H.depot.text}</H2>
           <Fliesstext>
             <p>
-              Fang mit einem Sparplan auf einen Halal ETF an. Den kaufst du über ein Depot bei einem Online-Broker. {depotOhneZinsen} der {depotAnzahl} Depots aus unserem Vergleich kannst du laut Anbieter
+              Fang mit einem Sparplan auf einen Halal ETF an. Den kaufst du über ein Depot bei einem Online-Broker. {depotOhneZinsen} der {depotAnzahl} Depots aus unserem Vergleich kannst du
               ohne Zinsen nutzen.
             </p>
             <p>
@@ -855,7 +855,7 @@ const SindAktienHalal = () => {
         <Base44Aufruf
           form="eins"
           titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-          satz={`${nrEinsEtf.x} von ${nrEinsEtf.y} Halal-ETFs und Fonds, laut Anbieter ohne Zinsen aufs Guthaben.`}
+          satz={`${nrEinsEtf.x} von ${nrEinsEtf.y} Halal-ETFs und Fonds, ohne Zinsen aufs Guthaben.`}
           knopfText={`Zu ${NR_EINS.name}`}
           ziel={NR_EINS.link!}
           partner

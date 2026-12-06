@@ -99,7 +99,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     const erste = text(c).querySelector("p")!;
     expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
     expect(nb(erste.textContent)).toBe(
-      "Viele Muslime suchen ein Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. In Deutschland nennt sich genau eine Bank islamisch: die KT Bank in Frankfurt. Sie verleiht nach eigener Angabe kein Geld gegen Zins.",
+      "Viele Muslime suchen ein Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. In Deutschland nennt sich genau eine Bank islamisch: die KT Bank in Frankfurt. Sie verleiht kein Geld gegen Zins.",
     );
     expect(nb(erste.textContent).length).toBeLessThan(240);
     expect(nb(erste.nextElementSibling!.textContent)).toBe("Ob sie dir reicht, hängt an deinem Alltag.");
@@ -235,9 +235,9 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(nb(tabelle.textContent)).not.toMatch(/\bvon \d+\b|Platz|meinem Vergleich/);
     expect(1 + (ohne - 1) + mit.length).toBe(giroAnzahl);
     const anteil = (n: number) => (n * 2 > mit.length ? "meist ja" : "teils ja");
-    expect(z.get("Zinsen aufs Guthaben")).toEqual(["nein, laut Bank", "nein, laut Anbieter", anteil(mit.filter((a) => a.werte.zinsfreiAbStart !== "gut").length)]);
-    expect(z.get("Dispo ab Start")).toEqual(["nein, laut Bank", "nein, laut Anbieter", anteil(mit.filter((a) => a.werte.keinDispoAbStart !== "gut").length)]);
-    expect(z.get("Bank verleiht selbst Geld gegen Zins")).toEqual(["nein, laut Bank", "in der Regel ja", "in der Regel ja"]);
+    expect(z.get("Zinsen aufs Guthaben")).toEqual(["nein", "nein", anteil(mit.filter((a) => a.werte.zinsfreiAbStart !== "gut").length)]);
+    expect(z.get("Dispo ab Start")).toEqual(["nein", "nein", anteil(mit.filter((a) => a.werte.keinDispoAbStart !== "gut").length)]);
+    expect(z.get("Bank verleiht selbst Geld gegen Zins")).toEqual(["nein", "in der Regel ja", "in der Regel ja"]);
     expect(DATEN_AUSSAGEN.stufen.islamisch).toBe(1);
     // Bundesbank als Sachsatz mit Link, ohne Urteil über normale Banken
     const t = nb(abschnitt(c, H.stufen.id).textContent);
@@ -254,14 +254,14 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(top3.map((a) => a.name)).toEqual(["Norisbank", "BBBank", "Consorsbank"]);
     expect(tabelle.closest("figure")!.querySelector("div")!.className).toContain("overflow-x-auto");
     const z = tabelleZeilen(tabelle);
-    expect([...z.keys()]).toEqual(["Kosten im Monat", "Zinsen aufs Guthaben laut Anbieter", "Dispo", "Apple Pay", "Abheben kostenlos", "Bargeld einzahlen", "Filialen", "Passt zu"]);
+    expect([...z.keys()]).toEqual(["Kosten im Monat", "Zinsen aufs Guthaben", "Dispo", "Apple Pay", "Abheben kostenlos", "Bargeld einzahlen", "Filialen", "Passt zu"]);
     expect([...z.keys()].at(-1)).toBe("Passt zu");
     expect(VERGLEICH_ZEILEN.map((x) => x.merkmal)).toEqual([...z.keys()]);
     const ids = ["kt-bank-girokonto", ...top3.map((a) => a.id)];
     // SEO111 (Elias SEO110-08): keine Zeile „Platz im Vergleich“, keine Zelle „X von Y“
     expect(nb(tabelle.textContent)).not.toMatch(/\bvon \d+\b|Platz|meinem Vergleich/);
     expect(z.get("Kosten im Monat")).toEqual(ids.map((id) => nb(tabellenZeile(id).kosten)));
-    expect(z.get("Zinsen aufs Guthaben laut Anbieter")).toEqual(ids.map(zinsKurz));
+    expect(z.get("Zinsen aufs Guthaben")).toEqual(ids.map(zinsKurz));
     for (const id of ids) {
       expect(werte(id).zinsfreiAbStart, id).toBe("gut");
       expect(werte(id).keinDispoAbStart, id).toBe("gut");
@@ -297,7 +297,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(t).toContain("„Als erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“");
     expect(t).toContain("„Dazu kauft die KT Bank AG das entsprechende Gut direkt vom Händler und verkauft es mit einem individuell vereinbarten Finanzierungsaufschlag an den Kunden weiter.“");
     expect(t).toContain("„Auf Grund der Islamkonformität können wir keine festgelegten Renditen für die Einlagen zusagen.“");
-    expect(t).toContain("Ein Ethikrat prüft das laut Bank.");
+    expect(t).toContain("Ein Ethikrat prüft das.");
     const links = [...s.querySelectorAll("a")].map((a) => a.getAttribute("href"));
     expect(links).toEqual([KT_EINZIGE_QUELLE, KT_FILIALEN_QUELLE, KT_QUELLE, KT_ETHIKRAT_QUELLE]);
     for (const a of s.querySelectorAll("a[href^=http]")) expect(a.getAttribute("rel")).toBe("noopener noreferrer");
@@ -306,7 +306,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(nb(c.textContent)).not.toMatch(/Mannheim/);
     expect(werte("kt-bank-girokonto").filialen).toBe(true);
     expect(DATEN_AUSSAGEN.ktOhneZinsUndDispo).toBe(true);
-    expect(t).toContain("zahlt laut Bank keine Guthabenzinsen und hat keinen Dispo");
+    expect(t).toContain("zahlt keine Guthabenzinsen und hat keinen Dispo");
     expect(t).not.toMatch(/mau|schwach|schlecht|enttäusch|Wucher|Sünde|halal|haram/i);
   });
 
@@ -346,9 +346,9 @@ describe("/blog/islamische-bank-deutschland", () => {
     // SEO109 religiöser Prüfer bleibt: „Kurz gesagt“ ohne Hourani (B3), Selbstbild „nach eigener Angabe“ (B4, B5, B9), Entlastung (B7)
     const kurz = abschnitt(c, H.kurz.id);
     expect(nb(kurz.textContent)).not.toMatch(/Hourani|Maßstab/);
-    expect(alles).toContain("Islamische Banken verzichten nach eigener Angabe auf Zinsen auch dort, wo du sie nicht siehst.");
-    expect(alles).toContain("Eine islamische Bank zahlt dir nach eigener Angabe keine Zinsen und verleiht selbst kein Geld gegen Zins.");
-    expect(alles).toContain("Statt eines Kredits kauft die Bank nach eigener Angabe für dich.");
+    expect(alles).toContain("Islamische Banken verzichten auf Zinsen auch dort, wo du sie nicht siehst.");
+    expect(alles).toContain("Eine islamische Bank zahlt dir keine Zinsen und verleiht selbst kein Geld gegen Zins.");
+    expect(alles).toContain("Statt eines Kredits kauft die Bank für dich.");
     expect(alles).toContain("Auch dein Geld ohne Zinsen arbeitet dort weiter. Daran bist du nicht aktiv beteiligt.");
     expect(alles).not.toMatch(/echte islamische Bank|Dafür gibt es in Deutschland genau/);
     // Houranis Absätze und Elias' Sicht stehen in zwei Blöcken
@@ -368,7 +368,7 @@ describe("/blog/islamische-bank-deutschland", () => {
       const w = werte(a.id);
       const t = nb(art.textContent);
       // M15 (SEO112): der volle Satz steht nur beim ersten Eintrag, bei den anderen kurz, nie viermal wortgleich
-      expect(t, a.id).toContain(i === 0 ? "laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : "laut Anbieter keine Guthabenzinsen, kein Dispo ab Start.");
+      expect(t, a.id).toContain(i === 0 ? "zahlt keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : "ist es genauso: keine Guthabenzinsen, kein Dispo ab Start.");
       expect(t, a.id).not.toMatch(/Platz \d|\d+ von \d+/);
       expect(t, a.id).toContain(nb(`Kosten: ${i === 0 ? "0 € im Monat, ohne Bedingung" : tabellenZeile(a.id).kosten}`));
       expect(t, a.id).toContain(`Passt zu: ${PASST_ZU[a.id]}.`);
@@ -388,7 +388,7 @@ describe("/blog/islamische-bank-deutschland", () => {
       expect(art.querySelectorAll("figcaption").length, a.id).toBe(0);
     }
     const noris = nb(arts[0].textContent);
-    expect(noris).toContain("Zinsen gibt es laut Anbieter nur dort.");
+    expect(noris).toContain("Zinsen gibt es nur dort.");
     expect(nb(arts[2].textContent)).toContain("Bargeld einzahlen: nicht möglich");
     // die Einleitung nennt die ersten drei des Vergleichs, ohne Platzzahl
     const reicht = abschnitt(c, H.reicht.id);
@@ -400,7 +400,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(DATEN_AUSSAGEN.nrEinsNoris).toBe(true);
   });
 
-  it("FAQ: Fragen wörtlich, Antworten nur laut Anbieter, Nebenwörter, keine Marken-Alternative, FAQPage gleich den sichtbaren Fragen", () => {
+  it("FAQ: Fragen wörtlich, Antworten ohne „laut Anbieter“, Nebenwörter, keine Marken-Alternative, FAQPage gleich den sichtbaren Fragen", () => {
     const c = zeige();
     const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;
     const antwort = (frage: string) => nb([...faq.querySelectorAll("h3")].find((h) => h.textContent === frage)!.parentElement!.textContent).replace(frage, "");
@@ -422,16 +422,17 @@ describe("/blog/islamische-bank-deutschland", () => {
     for (const a of faq.querySelectorAll('a[href^="/out/"]')) expect(a.getAttribute("rel")).toBe("sponsored nofollow");
   });
 
-  it("Regeln: keine Finanzierungsprodukte, keine Wortverbote, kein Gedankenstrich, kein „beste“, Zinsen nur laut Anbieter in Aufrufen, Länge 1.200 bis 2.000 Wörter (03-regeln B15, Wissen)", () => {
+  it("Regeln: keine Finanzierungsprodukte, keine Wortverbote, kein Gedankenstrich, kein „beste“, kein „laut Anbieter“ in Aufrufen, Länge 1.200 bis 2.000 Wörter (03-regeln B15, Wissen)", () => {
     const c = zeige();
     const t = nb(c.textContent);
     expect(t).not.toMatch(/Immobilie|Baufinanzierung|Autofinanzierung|Kredit ohne|Murabaha|Festgeld|Goldkonto/);
     expect(t).not.toMatch(/Bußgeld|Geldwäsche|Mängel|Sonderbeauftragt|BaFin/);
     expect(t).not.toMatch(/findest du unter|findest du im Beitrag|zeigt der Vergleich|zeigt dir|einfach erklärt|getestet|meine Erfahrung/);
     expect(t).not.toMatch(/[–—]/);
-    expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain("Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag.");
-    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Ein Girokonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo");
-    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toContain("laut Anbieter ohne Guthabenzinsen");
+    expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain("Ohne Guthabenzinsen und ohne Dispo ab Start.");
+    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten");
+    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toContain("Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten");
+    expect(nb(c.textContent)).not.toContain("laut Anbieter");
     const beitrag = nb(text(c).textContent);
     expect(beitrag).not.toMatch(/\bBeleg|belegt|bestätigt|du solltest|unsere Nummer 1|Unsere Nr\. 1|der beste ETF|das beste für dich|Werbung|bevorzugte Quelle|Polster/i);
     const ohneLinks = text(c).cloneNode(true) as Element;

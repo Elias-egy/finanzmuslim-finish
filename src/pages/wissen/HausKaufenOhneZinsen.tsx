@@ -52,7 +52,7 @@ const nrEinsEtf = anzahl(NR_EINS, "halalEtfsFonds");
 const orderNrEins = String(NR_EINS.werte.orderkosten ?? "").replace(/\s?€$/, " €");
 
 const SCHLUSS = {
-  titel: "Dein Eigenanteil im Depot, laut Anbieter ohne Zinsen aufs Guthaben",
+  titel: "Spar deinen Eigenanteil im Depot an, ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -105,7 +105,7 @@ const INHALT: InhaltEintrag[] = [
 export const DATEN_AUSSAGEN = {
   "Platz 1 des Depot-Vergleichs hat einen Partnerlink": Boolean(NR_EINS.link) && nr1.platz === 1,
   "Die Halal ETFs und Fonds der Nr. 1 stehen in den Daten": nrEinsEtf != null && orderNrEins.length > 0,
-  "Depots ohne Zinsen laut Anbieter liegen unter allen Depots": depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
+  "Depots ohne Zinsen liegen unter allen Depots": depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
 };
 
 /* ------------------------------------------------------------------ */
@@ -285,7 +285,7 @@ const HausKaufenOhneZinsen = () => (
               <strong>Ratenkauf vom Eigentümer:</strong> Ein Ratenkauf direkt vom privaten Eigentümer ist der unstrittigste Weg von allen.
             </li>
             <li>
-              <strong>Ansparen:</strong> {depotOhneZinsen} von {depotAnzahl} Depots in unserem Vergleich nutzt du laut Anbieter ohne Zinsen auf dem Guthaben.
+              <strong>Ansparen:</strong> {depotOhneZinsen} von {depotAnzahl} Depots in unserem Vergleich nutzt du ohne Zinsen auf dem Guthaben.
             </li>
           </ul>
         </Fliesstext>
@@ -517,7 +517,7 @@ const HausKaufenOhneZinsen = () => (
             Du legst den Eigenanteil in ein Depot oder Konto, auf dem dein Guthaben keine Zinsen bekommt. In unserem Vergleich liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
           </p>
           <p>
-            {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen auf dem Guthaben.
+            {depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen auf dem Guthaben.
           </p>
           <p>
             Wer statt zu tilgen jeden Monat anlegt, findet Depots mit kostenlosem Sparplan unter <TL to={ETF_SPARPLAN}>{ANKER_VERGLEICH[ETF_SPARPLAN]}</TL>.

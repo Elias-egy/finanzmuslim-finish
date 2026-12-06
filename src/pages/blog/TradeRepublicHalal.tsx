@@ -364,7 +364,7 @@ const FRAGEN: Frage[] = [
     frage: "Ist Trade Republic halal?",
     antwort: [
       `Ein Halal-Urteil gebe ich nicht ab. ${DEPOT_HALAL_SATZ}`,
-      `${DATEN_AUSSAGEN.ohneZinsen ? "Laut Anbieter bekommst du keine Zinsen, wenn die Zinsfunktion in der App aus ist. " : ""}Dort kaufst du ${trE.x} der ${trE.y} Halal ETFs und Fonds aus unserem Vergleich.`,
+      `${DATEN_AUSSAGEN.ohneZinsen ? "Du bekommst keine Zinsen, wenn die Zinsfunktion in der App aus ist. " : ""}Dort kaufst du ${trE.x} der ${trE.y} Halal ETFs und Fonds aus unserem Vergleich.`,
     ],
   },
   {
@@ -647,7 +647,7 @@ const TradeRepublicHalal = () => (
         <H2 id={H.passt.id}>{H.passt.text}</H2>
         <Fliesstext>
           <p>
-            Ein Halal-Urteil gebe ich nicht ab. {DATEN_AUSSAGEN.ohneZinsen ? "Laut Anbieter bekommst du keine Zinsen, wenn die Zinsfunktion in der App aus ist." : ""}
+            Ein Halal-Urteil gebe ich nicht ab. {DATEN_AUSSAGEN.ohneZinsen ? "Du bekommst keine Zinsen, wenn die Zinsfunktion in der App aus ist." : ""}
           </p>
           <p>{DEPOT_HALAL_SATZ}</p>
         </Fliesstext>

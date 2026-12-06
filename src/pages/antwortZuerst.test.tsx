@@ -242,8 +242,8 @@ describe("B4b Antwort zuerst und KI-Fragen als Zwischentitel", () => {
         // B7 (Prüfung 10 S1): die Spalte zählt ETFs und Fonds.
         if (/Halal-ETFs/.test(vorn)) expect(vorn).toContain("Halal-ETFs und Fonds");
         expect(p?.querySelector("a, button")).toBeNull();
-        // Zins-Aussage nur mit „laut Anbieter“, nie „der beste“ (im ganzen Absatz).
-        if (/Zins/.test(vorn)) expect(vorn).toContain("laut Anbieter");
+        // Elias SEO113-01 (07.12.2026): nie „laut Anbieter“, nie „der beste“ (im ganzen Absatz).
+        expect(vorn).not.toContain("laut Anbieter");
         expect(text(p)).not.toMatch(/\bbeste[nrs]?\b/i);
         for (const k of kern ?? []) expect(text(p)).toContain(k);
       });
@@ -265,10 +265,10 @@ describe("B4b Antwort zuerst und KI-Fragen als Zwischentitel", () => {
           expect(t.length, t).toBeLessThanOrEqual(vornGrenze(pfad, a));
           expect(t, t).toMatch(/^Vorn liegt .+[.]$/);
           expect(t, t).toContain(a.name);
-          if (/Zins|Dispo/.test(t)) expect(t, t).toContain("laut Anbieter");
+          expect(t, t).not.toContain("laut Anbieter");
           expect(t, t).not.toMatch(/ohne Dispo|und Dispo|\bbeste[nrs]?\b/i);
-          // Nach dem Doppelpunkt beginnt ein ganzer Satz groß („Dort kaufst du …“, „Der ETF-Sparplan …“), ein Satzteil mit „laut Anbieter“ oder einer Zahl.
-          expect(t, t).toMatch(/^Vorn liegt [^:]*: (?:[A-ZÄÖÜ]|\d|laut Anbieter)/);
+          // Nach dem Doppelpunkt beginnt ein ganzer Satz groß („Dort kaufst du …“, „Der ETF-Sparplan …“), ein Satzteil mit „ein Girokonto ohne Zinsen“, „keine Zinsen“ oder einer Zahl.
+          expect(t, t).toMatch(/^Vorn liegt [^:]*: (?:[A-ZÄÖÜ]|\d|ein (?:Giro|Geschäfts)konto ohne Zinsen|keine Zinsen)/);
         }
       });
 
@@ -295,7 +295,7 @@ describe("B4b Antwort zuerst und KI-Fragen als Zwischentitel", () => {
           const grenze = istFlatexDepot(a.id) && pfad === "/vergleich/etf-sparplan" ? ANTWORT_MAX_ZEICHEN_FLATEX : ANTWORT_MAX_ZEICHEN;
           expect(t.length, t).toBeLessThanOrEqual(grenze);
           expect(t, t).toMatch(/^Platz 1: /);
-          if (/Zins|Dispo/.test(t)) expect(t, t).toContain("laut Anbieter");
+          expect(t, t).not.toContain("laut Anbieter");
           expect(t, t).not.toMatch(/ohne Dispo|und Dispo|\bbeste[nrs]?\b/i);
           // Prüfung 10 H5: nach dem Namen beginnt der Rest groß („Platz 1: X. keine …“ war möglich).
           expect(t, t).not.toMatch(/^Platz 1: [^.]*\. [a-zäöü]/);

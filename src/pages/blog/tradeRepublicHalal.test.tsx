@@ -131,7 +131,7 @@ describe("/blog/trade-republic-halal", () => {
     expect(antwort.split(/(?<=\.)\s/)[0].length).toBeLessThan(300);
     expect(antwort.startsWith("Ja, das geht in der App.")).toBe(DATEN_AUSSAGEN.zinsenNurAufWunsch);
     expect(h3.find((h) => h.textContent === "Ist Trade Republic halal?")).toBeDefined();
-    // laut Anbieter: Die Aussage zu den Zinsen im ersten Satz hängt am Link auf die Zinsseite von Trade Republic
+    // Die Aussage zu den Zinsen im ersten Satz hängt am Link auf die Zinsseite von Trade Republic
     const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
     expect(erster.textContent).toContain("Zinsseite von Trade Republic laufen Zinsen erst, wenn du sie selbst einschaltest");
     expect(erster.textContent!.length).toBeLessThan(300);

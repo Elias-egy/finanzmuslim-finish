@@ -84,7 +84,7 @@ export const NORIS_PLATZ = platzVon(NORIS_ID);
 const NORIS_LOGO = { id: noris.id, name: noris.name, domain: noris.domain };
 const NORIS_ZINS_UND_DISPO = noris.werte.zinsfreiAbStart === "gut" && noris.werte.keinDispoAbStart === "gut";
 const KT_PLATZ = platzVon(KT_ID);
-const SCHLUSS = { titel: "Ein Girokonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo", knopfText: "Ich möchte starten", ziel: noris.link!, partner: true };
+const SCHLUSS = { titel: "Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten", knopfText: "Ich möchte starten", ziel: noris.link!, partner: true };
 const sterne = (s: unknown) => String(s ?? "").replace(" / 5", "");
 /** Kontoführung im Monat aus den Daten („0 €“). */
 const KONTO_PREIS = geld(w(noris, "kontofuehrung"));
@@ -160,7 +160,7 @@ const FRAGEN: Frage[] = [
         Die Norisbank GmbH sitzt in Bonn und ist laut ihrer {extern(NB_QUELLEN.startseite, "Startseite")} ein Unternehmen der Deutsche Bank Gruppe.
       </>,
       <>
-        Einlagen sind laut Bank bis 100.000 € je Kunde gesetzlich gesichert, siehe {extern(NB_QUELLEN.sicherheit, "Fragen zur Sicherheit")}.
+        Einlagen sind bis 100.000 € je Kunde gesetzlich gesichert, siehe {extern(NB_QUELLEN.sicherheit, "Fragen zur Sicherheit")}.
       </>,
     ],
   },
@@ -196,7 +196,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Hat die Norisbank einen Dispo?",
     antwort: NORIS_ZINS_UND_DISPO
-      ? ["Nach der Eröffnung räumt dir die Norisbank laut Anbieter keinen Dispo ein.", "Laut den Vertragsbedingungen der Bank räumt sie einen Dispo nur auf Antrag und nach Prüfung ein."]
+      ? ["Nach der Eröffnung räumt dir die Norisbank keinen Dispo ein.", "Laut den Vertragsbedingungen der Bank räumt sie einen Dispo nur auf Antrag und nach Prüfung ein."]
       : "Das hängt vom Konto ab, laut meinem Vergleich.",
   },
   {
@@ -291,7 +291,7 @@ const NorisbankErfahrungen = () => (
       <Fliesstext>
         <p data-antwort-zuerst="">
           Norisbank Erfahrungen: Die App hat im {extern(NB_QUELLEN.appStore, "App Store")} {BEWERTUNGEN.appStore.note} von 5 Sternen aus {BEWERTUNGEN.appStore.anzahl} Bewertungen, die Bank bei{" "}
-          {extern(NB_QUELLEN.trustpilot, "Trustpilot")} {BEWERTUNGEN.trustpilot.note} aus {BEWERTUNGEN.trustpilot.anzahl} (Stand {STAND}). Zinsen aufs Guthaben zahlt das Konto laut Anbieter nicht. In
+          {extern(NB_QUELLEN.trustpilot, "Trustpilot")} {BEWERTUNGEN.trustpilot.note} aus {BEWERTUNGEN.trustpilot.anzahl} (Stand {STAND}). Zinsen aufs Guthaben zahlt das Konto nicht. In
           meinem Vergleich von {giroAnzahl} Girokonten liegt es auf Platz {NORIS_PLATZ}.
         </p>
       </Fliesstext>
@@ -305,13 +305,13 @@ const NorisbankErfahrungen = () => (
               {BEWERTUNGEN.finanztip.berichte} Berichte positiv, {BEWERTUNGEN.finanztip.negativ} % negativ.
             </li>
             <li>
-              <strong>Lob:</strong> Kunden loben die App und den Kontowechselservice. Das Konto kostet laut Bank {KONTO_PREIS} im Monat.
+              <strong>Lob:</strong> Kunden loben die App und den Kontowechselservice. Das Konto kostet {KONTO_PREIS} im Monat.
             </li>
             <li>
               <strong>Kritik:</strong> Kunden klagen über die Eröffnung per Post, über die Hotline und über Probleme beim Login.
             </li>
             <li>
-              <strong>Platz im Vergleich:</strong> Die Norisbank liegt auf Platz {NORIS_PLATZ} von {giroAnzahl}. Guthabenzinsen zahlt sie laut Anbieter nicht.
+              <strong>Platz im Vergleich:</strong> Die Norisbank liegt auf Platz {NORIS_PLATZ} von {giroAnzahl}. Guthabenzinsen zahlt sie nicht.
             </li>
             <li>
               <strong>Für wen:</strong> Für den Alltag mit Karte, Apple Pay und kostenlosem Bargeld. Beim Service gehen die Meinungen weit auseinander.
@@ -469,14 +469,14 @@ const NorisbankErfahrungen = () => (
         <H2 id={H.kosten.id}>{H.kosten.text}</H2>
         <Fliesstext>
           <p>
-            Das Top-Girokonto kostet laut Bank {KONTO_PREIS} im Monat. Die Bank schreibt auf ihrer {extern(NB_QUELLEN.startseite, "Startseite")}, das Konto gebe es ohne Mindestaltersgrenze und Geldeingang.
+            Das Top-Girokonto kostet {KONTO_PREIS} im Monat. Die Bank schreibt auf ihrer {extern(NB_QUELLEN.startseite, "Startseite")}, das Konto gebe es ohne Mindestaltersgrenze und Geldeingang.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel="Merkmal"
             kompakt
-            beschriftung="Das Top-Girokonto der Norisbank: Kontoführung, Zinsen laut Anbieter, Dispo, Karten, Apple Pay und Bargeld"
+            beschriftung="Das Top-Girokonto der Norisbank: Kontoführung, Zinsen, Dispo, Karten, Apple Pay und Bargeld"
             spalten={["Norisbank"]}
             zeilen={KOSTEN_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: [z.werte[0]] }))}
             quelle={`Angaben der Anbieter laut meinem Girokonto-Vergleich, Stand ${AKTUALISIERT.text}.`}
@@ -514,8 +514,8 @@ const NorisbankErfahrungen = () => (
       <section>
         <H2 id={H.zinsen.id}>{H.zinsen.text}</H2>
         <Fliesstext>
-          <p>Laut Anbieter zahlt das Top-Girokonto keine Zinsen aufs Guthaben.</p>
-          <p>Laut Anbieter gilt: {ZINS_SATZ}</p>
+          <p>Das Top-Girokonto zahlt keine Zinsen aufs Guthaben. Du musst dafür nichts extra abstellen.</p>
+          <p>{ZINS_SATZ}</p>
           <p>
             {extern(NB_QUELLEN.finanzfluss, "Finanzfluss")} führt das Top-Zinskonto als kostenloses Unterkonto mit Zinsen. Zinsen auf dem Girokonto selbst nennt es „nicht enthalten“.
           </p>
@@ -554,10 +554,10 @@ const NorisbankErfahrungen = () => (
         <H2 id={H.sicher.id}>{H.sicher.text}</H2>
         <Fliesstext>
           <p>
-            Dein Geld auf dem Konto ist laut Bank bis 100.000 € je Kunde gesichert, über die Entschädigungseinrichtung deutscher Banken. Das steht in den {extern(NB_QUELLEN.sicherheit, "Fragen zur Sicherheit")} der Bank.
+            Dein Geld auf dem Konto ist bis 100.000 € je Kunde gesichert, über die Entschädigungseinrichtung deutscher Banken. Das steht in den {extern(NB_QUELLEN.sicherheit, "Fragen zur Sicherheit")} der Bank.
           </p>
           <p>
-            Dazu ist die Norisbank laut Bank freiwilliges Mitglied im Einlagensicherungsfonds des Bundesverbandes deutscher Banken. Einen Betrag nennt sie dafür nicht, die Grenze richtet sich nach dem Eigenkapital der Bank.
+            Dazu ist die Norisbank freiwilliges Mitglied im Einlagensicherungsfonds des Bundesverbandes deutscher Banken. Einen Betrag nennt sie dafür nicht, die Grenze richtet sich nach dem Eigenkapital der Bank.
           </p>
           <p>Die Norisbank GmbH sitzt in Bonn und gehört laut ihrer Startseite zur Deutsche Bank Gruppe.</p>
         </Fliesstext>
@@ -566,8 +566,9 @@ const NorisbankErfahrungen = () => (
       <section>
         <H2 id={H.muslime.id}>{H.muslime.text}</H2>
         <Fliesstext>
-          <p>Ein Halal-Urteil gebe ich nicht ab. Ich zeige dir, was der Anbieter zu Zinsen schreibt.</p>
-          <p>Laut Anbieter zahlt das Top-Girokonto keine Zinsen aufs Guthaben. Zinsen gibt es laut Anbieter nur auf dem Top-Zinskonto, einem eigenen Konto.</p>
+          <p>Ein Halal-Urteil gebe ich nicht ab. Ich zeige dir, wie das Konto mit Zinsen und Dispo umgeht.</p>
+          <p>Das Top-Girokonto zahlt keine Zinsen aufs Guthaben. Zinsen gibt es nur auf dem Top-Zinskonto, einem eigenen Konto.</p>
+          <p>Das Top-Zinskonto musst du nicht nutzen. Lässt du es leer, fallen dort keine Zinsen an, und dein Girokonto bleibt ganz ohne Zinsen.</p>
           <p>
             Die Norisbank ist eine normale Bank. Wie sich die KT Bank von normalen Banken unterscheidet, steht im Beitrag <TL to={BANK_SEITE}>{BANK_SEITE_ANKER}</TL>.
           </p>
@@ -594,10 +595,10 @@ const NorisbankErfahrungen = () => (
         <Fliesstext>
           <p>
             Auf Platz {platzVon(ALTERNATIVEN[0])} und {platzVon(ALTERNATIVEN[1])} meines Vergleichs folgen <NameLink datenId={ALTERNATIVEN[0]} /> und <NameLink datenId={ALTERNATIVEN[1]} />.
-            {ALTERNATIVEN_OHNE_ZINS ? " Beide zahlen laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : ""}
+            {ALTERNATIVEN_OHNE_ZINS ? " Beide zahlen keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : ""}
           </p>
           <p>
-            Bei {OHNE_ZINS_UND_DISPO} der {giroAnzahl} Konten in meinem Vergleich zahlt der Anbieter laut eigener Angabe keine Guthabenzinsen und räumt dir ab Start keinen Dispo ein.
+            Bei {OHNE_ZINS_UND_DISPO} der {giroAnzahl} Konten in meinem Vergleich gibt es keine Guthabenzinsen und ab Start keinen Dispo.
           </p>
           <p>
             Wenn du eine islamische Bank willst, ist das die KT Bank. Sie liegt auf Platz {KT_PLATZ} von {giroAnzahl}.
@@ -610,7 +611,7 @@ const NorisbankErfahrungen = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${NORIS_PLATZ} von ${giroAnzahl} Konten: ${noris.name}`}
-        satz={NORIS_ZINS_UND_DISPO ? "Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag." : undefined}
+        satz={NORIS_ZINS_UND_DISPO ? "Ohne Guthabenzinsen und ohne Dispo ab Start." : undefined}
         knopfText={`Zur ${noris.name}`}
         ziel={noris.link!}
         partner

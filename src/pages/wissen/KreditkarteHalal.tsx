@@ -75,7 +75,7 @@ export const DATEN_AUSSAGEN = {
 export const TITLE_TAG = "Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte";
 /** H1: wie der Title, dazu das Jahr nur hier (Regel 4). */
 export const TITEL = "Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte, was 2026 gilt";
-export const META = `Kreditkarte halal? Dazu gibt es zwei Meinungen unter Gelehrten. Die Debitkarte reicht fast immer. ${giroOhneZinsen} von ${giroAnzahl} Girokonten nutzt du laut Anbieter ohne Zinsen.`;
+export const META = `Kreditkarte halal? Dazu gibt es zwei Meinungen unter Gelehrten. Die Debitkarte reicht fast immer. ${giroOhneZinsen} von ${giroAnzahl} Girokonten nutzt du ohne Zinsen aufs Guthaben.`;
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -215,7 +215,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Ein Girokonto, laut Anbieter ohne Zinsen auf dem Guthaben",
+  titel: "Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -251,7 +251,7 @@ const KreditkarteHalal = () => (
           Kreditkarte halal? Dazu gibt es zwei Meinungen. Die Debitkarte reicht in den allermeisten Fällen: Bei vielen Konten kostet sie {DEBIT_KOSTEN} im Monat.
         </p>
         <p>
-          Welche Konten laut Anbieter ohne Zinsen und mit Debitkarte laufen, zeigt dir der Vergleich: <TL to={GIRO}>{ANKER_GIRO}</TL>.
+          Welche Konten ohne Zinsen und mit Debitkarte laufen, zeigt dir der Vergleich: <TL to={GIRO}>{ANKER_GIRO}</TL>.
         </p>
       </Fliesstext>
 
@@ -463,17 +463,17 @@ const KreditkarteHalal = () => (
         <H2 id={H.konto.id}>{H.konto.text}</H2>
         <Fliesstext>
           <p>
-            Laut Anbieter zum Beispiel die {NR_EINS.name}, Platz 1 von {giroAnzahl}, Debitkarte {DEBIT_KOSTEN} im Monat.
+            Zum Beispiel die {NR_EINS.name}, Platz 1 von {giroAnzahl}, Debitkarte {DEBIT_KOSTEN} im Monat.
           </p>
           <p>
             Die Karte teilt das Urteil des Kontos. Hier stehen die fünf vorderen Konten unseres Vergleichs mit der
-            Debitkarte laut Anbieter.
+            Debitkarte.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel="Konto"
-            beschriftung="Die fünf vorderen Konten des Girokonto-Vergleichs in seiner Reihenfolge: Debitkarte, Girocard und Kontoführung laut Anbieter"
+            beschriftung="Die fünf vorderen Konten des Girokonto-Vergleichs in seiner Reihenfolge: Debitkarte, Girocard und Kontoführung"
             spalten={["Debitkarte", "Girocard", "Kontoführung"]} kompakt
             zeilen={giroVorn.map((a) => ({
               schluessel: a.id,
@@ -548,7 +548,7 @@ const KreditkarteHalal = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_GRATIS ? `${NR_EINS.name}: Kontoführung ${geld(NR_EINS.werte.kontofuehrung)}, Debitkarte ohne Kredit laut Anbieter.` : undefined}
+        satz={NR_EINS_GRATIS ? `${NR_EINS.name}: Kontoführung ${geld(NR_EINS.werte.kontofuehrung)}, Debitkarte ohne Kredit.` : undefined}
         knopfText={`Zur ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

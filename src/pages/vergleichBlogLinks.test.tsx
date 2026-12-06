@@ -64,7 +64,7 @@ describe("Vergleiche: die wichtigsten Beiträge des Bündels, Linktext gleich Ti
     });
   }
 
-  it("Geschäftskonto: die Frage zu Kontist und Qonto steht im FAQ-Schema, Antwort aus den Daten mit „laut Anbieter“, höchstens 10 Fragen (SEO107, L05)", () => {
+  it("Geschäftskonto: die Frage zu Kontist und Qonto steht im FAQ-Schema, Antwort aus den Daten ohne „laut Anbieter“, höchstens 10 Fragen (SEO107, L05)", () => {
     render(
       <MemoryRouter initialEntries={["/vergleich/geschaeftskonto"]}>
         <VergleichGeschaeftskonto />
@@ -78,7 +78,8 @@ describe("Vergleiche: die wichtigsten Beiträge des Bündels, Linktext gleich Ti
     const k = fragen.find((f) => /Kontist/.test(f.name) && /Qonto/.test(f.name));
     expect(k, "Frage zu Kontist und Qonto").toBeDefined();
     expect(k!.acceptedAnswer.text).toMatch(/Tarife von Kontist/);
-    expect(k!.acceptedAnswer.text).toContain("laut Anbieter");
+    expect(k!.acceptedAnswer.text).not.toContain("laut Anbieter");
+    expect(k!.acceptedAnswer.text).toContain("ohne Zinsen aufs Guthaben");
     expect(k!.acceptedAnswer.text).not.toMatch(/\bbeste[nrs]?\b|[–—]/i);
   });
 });

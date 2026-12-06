@@ -198,7 +198,7 @@ const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domai
 const NR_EINS_ETFS = String(NR_EINS.werte.halalEtfsFonds ?? "");
 
 const SCHLUSS = {
-  titel: "Eine Rate, die dir gehört",
+  titel: "Statt Leasing: spar dein Auto im Depot an, ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -674,7 +674,7 @@ const IstLeasingHaram = () => (
           <p>
             Gib deine Leasingrate ein. Links steht, was dir beim Leasing am Ende gehört. Rechts, was dieselbe Rate als Sparplan in {PLATZ1.name} gebracht hätte.
           </p>
-          <p>Das ist laut Anbieter ein Halal ETF, also ein Fonds, der viele Firmen auf einmal kauft.</p>
+          <p>Gerechnet ist mit einem Halal ETF, also einem Fonds, der viele Firmen auf einmal kauft und sie nach Shariah-Regeln auswählt.</p>
           {beispielWert() && (
             <p>
               Bei {BEISPIEL.rate}&nbsp;€ Rate über {BEISPIEL.monate} Monate gehört dir beim Leasing am Ende nichts. Als Sparplan wären es heute rund {beispielWert()}.
@@ -693,7 +693,7 @@ const IstLeasingHaram = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={NR_EINS_ETFS ? `Laut Anbieter ${NR_EINS_ETFS} Halal-ETFs und Fonds.` : undefined}
+        satz={NR_EINS_ETFS ? `${NR_EINS_ETFS} Halal-ETFs und Fonds.` : undefined}
         knopfText={`Zu ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

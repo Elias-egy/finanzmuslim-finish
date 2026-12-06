@@ -67,13 +67,13 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     expect(META).toContain("Viele Muslime fragen sich");
   });
 
-  it("Hook: „Viele Muslime fragen sich …“ mit dem Hauptwort im ersten Satz, dann die Antwort mit Name und Zahl laut Anbieter, keine Zählung, Money Page im ersten Drittel", () => {
+  it("Hook: „Viele Muslime fragen sich …“ mit dem Hauptwort im ersten Satz, dann die Antwort mit Name und Zahl, keine Zählung, Money Page im ersten Drittel", () => {
     const c = zeige();
     const erste = text(c).querySelector("p")!;
     expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
     const t = nb(erste.textContent);
     expect(t).toBe(
-      `Viele Muslime fragen sich, ob sie ein Girokonto ohne Zinsen führen können. Ja: Du kündigst den Dispo und löst Tagesgeld, Festgeld und Sparbuch auf. Bei der ${NR_EINS.name} zahlt das Konto laut Anbieter keine Zinsen und kostet 0 € im Monat.`,
+      `Viele Muslime fragen sich, ob sie ein Girokonto ohne Zinsen führen können. Ja: Du kündigst den Dispo und löst Tagesgeld, Festgeld und Sparbuch auf. Bei der ${NR_EINS.name} zahlt das Konto keine Zinsen und kostet 0 € im Monat.`,
     );
     expect(t.split(/(?<=[.!?])\s+/)[0]).toContain("Girokonto ohne Zinsen");
     expect(t.length).toBeLessThan(240);
@@ -146,7 +146,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     const quellen = c.querySelector("#quellen-zinsen-je-bank")!;
     for (const x of zeilen) expect(quellen.textContent).toContain(`${x.quelle.titel}, ${x.quelle.stand}`);
     expect(c.querySelector("#faq")!.compareDocumentPosition(quellen) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(nb(abschnitt(c, H.abschalten.id).textContent)).toContain(`${giroOhneZinsen} der ${giroAnzahl} Konten in meinem Vergleich nutzt du laut Anbieter ohne Zinsen.`);
+    expect(nb(abschnitt(c, H.abschalten.id).textContent)).toContain(`${giroOhneZinsen} der ${giroAnzahl} Konten in meinem Vergleich nutzt du ohne Zinsen.`);
   });
 
   it("Tabelle „Was kostet ein Girokonto ohne Zinsen?“: Platz 1 bis 3 aus den Daten, „Passt zu“ zuletzt, Nebenwort „zinsfreies Konto“ im Text", () => {
@@ -255,7 +255,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     expect(k).not.toMatch(ANDERE_BANKEN);
   });
 
-  it("SEO112 (Prüfer B, Plan Punkt 2): FAQ „Ist N26 halal?“, „Ist Revolut halal?“, „Ist die Sparkasse halal?“ nur mit Werten laut Anbieter aus den Daten, kein Urteil, Link zum Girokonto-Vergleich; kein islamisches Girokonto, Sparkasse verweist auf die Tabelle", () => {
+  it("SEO112 (Prüfer B, Plan Punkt 2): FAQ „Ist N26 halal?“, „Ist Revolut halal?“, „Ist die Sparkasse halal?“ nur mit Werten aus den Daten, kein Urteil, Link zum Girokonto-Vergleich; kein islamisches Girokonto, Sparkasse verweist auf die Tabelle", () => {
     const c = zeige();
     const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;
     const frage = (f: string) => [...faq.querySelectorAll("h3")].find((h) => h.textContent === f)!.parentElement!;
@@ -266,7 +266,8 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       const z = tabelle.find((x) => x.bank === bank)!;
       const [guthaben, dispo] = kurzWerte(z);
       expect(t, f).toContain("Ein Halal-Urteil gebe ich nicht ab.");
-      expect(t, f).toContain(`Laut Anbieter: ${z.satz}`);
+      expect(t, f).toContain(z.satz);
+      expect(t, f).not.toContain("laut Anbieter");
       expect(t, f).toContain(`Guthabenzinsen ${guthaben}, Dispo ab Start ${dispo}`);
       expect(k.querySelector(`a[href="${GIRO}"]`), f).not.toBeNull();
       expect(t, f).not.toMatch(/ist halal\.|ist haram|erlaubt/);
@@ -302,6 +303,8 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       einsZiel: NR_EINS.link!,
       nr1Ziel: NR_EINS.link!,
     });
+    for (const sel of ['[data-vorlage="schluss-aufruf"]', '[data-vorlage="aufruf-rechts"]']) expect(nb(c.querySelector(sel)!.textContent), sel).toContain("Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten");
+    expect(nb(c.textContent)).not.toContain("laut Anbieter");
   });
 
   it("Links: Money Page, Geschäftskonto-Vergleich (Linkplan), Geschwister, nur Adressen, die es gibt", () => {

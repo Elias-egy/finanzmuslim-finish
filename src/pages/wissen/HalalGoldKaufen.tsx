@@ -205,7 +205,7 @@ export const FRAGEN: Frage[] = [
     frage: "Ist ein Gold-ETF oder Gold-ETC halal?",
     antwort: [
       "Zu den fünf Gold-ETCs in diesem Beitrag liegt ein Nachweis vor: ein Shariah-Zertifikat von Amanie bei Royal Mint und Invesco, ein Prüfbericht des Al-Qalam-Panels bei den drei WisdomTree-ETCs.",
-      "Laut Anbieter liegt hinter ihnen echtes Gold im Tresor. Ob das als Übergabe reicht, sehen Gelehrte unterschiedlich.",
+      "Hinter ihnen liegt echtes Gold im Tresor. Ob das als Übergabe reicht, sehen Gelehrte unterschiedlich.",
     ],
   },
   {
@@ -606,7 +606,7 @@ const HalalGoldKaufen = () => (
       <section>
         <H2 id={H.etc.id}>{H.etc.text}</H2>
         <Fliesstext>
-          <p>Ein Gold-ETC ist ein Wertpapier, das du im Depot kaufst wie eine Aktie. Laut Anbieter liegt hinter den guten echtes Metall im Tresor, jeder Barren mit Nummer und in Listen erfasst.</p>
+          <p>Ein Gold-ETC ist ein Wertpapier, das du im Depot kaufst wie eine Aktie. Hinter den guten liegt echtes Metall im Tresor, jeder Barren mit Nummer und in Listen erfasst.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -662,7 +662,7 @@ const HalalGoldKaufen = () => (
         <H2 id={H.liste.id}>{H.liste.text}</H2>
         <Fliesstext>
           <p>
-            Diese {GOLD.length} Gold-ETCs haben ein Shariah-Zertifikat, das du selbst nachlesen kannst. Laut Anbieter liegen hinter jedem echte Barren im Tresor. Kosten im Jahr in Prozent und in Euro bei
+            Diese {GOLD.length} Gold-ETCs haben ein Shariah-Zertifikat, das du selbst nachlesen kannst. Hinter jedem liegen echte Barren im Tresor. Kosten im Jahr in Prozent und in Euro bei
             10.000&nbsp;€.
           </p>
         </Fliesstext>
@@ -714,7 +714,7 @@ const HalalGoldKaufen = () => (
               </Link>,
               `${a.kostenLabel} im Jahr, also ${euro(a.kosten * 100)} bei 10.000 €.${depots(a.isin) ? ` Bei ${depots(a.isin)} Depots zu haben.` : ""}`,
               a.isin === ROYAL_MINT
-                ? "Laut Anbieter liegt das Gold im Tresor der Royal Mint in Wales und nicht bei einer Bank, Privatanleger können sich Barren und Münzen ausliefern lassen. Darum ist der Gewinn nach einem Jahr steuerfrei."
+                ? "Das Gold liegt im Tresor der Royal Mint in Wales und nicht bei einer Bank, Privatanleger können sich Barren und Münzen ausliefern lassen. Darum ist der Gewinn nach einem Jahr steuerfrei."
                 : `Geprüft von ${pruefer(a.zertifizierer)}.`,
             ]}
             passtZu={PASST_ZU[a.isin] ?? "Wer einen Gold-ETC mit Zertifikat sucht."}

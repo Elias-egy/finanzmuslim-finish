@@ -546,7 +546,7 @@ describe("Geschäftskonto: Seite", () => {
     expect(alle.length).toBeLessThanOrEqual(10);
     const halal = alle.find((f) => f.frage === "Welches Geschäftskonto ist halal?")!;
     expect(halal.antwort).toContain(`Von den ${geschaeftskontoAnzeige.length} Konten`);
-    expect(halal.antwort).toContain(`bei ${geschaeftskontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "gut").length}, dass das Hauptkonto keinen Guthabenzins zahlt`);
+    expect(halal.antwort).toContain(`zahlen ${geschaeftskontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "gut").length} keinen Guthabenzins auf das Hauptkonto`);
     expect(halal.antwort).toContain(`Bei ${geschaeftskontoAnzeige.filter((a) => a.werte.keinDispoAbStart === "gut").length} wird kein Dispo eingeräumt`);
     expect(alle.find((f) => f.frage === "Ist ein Geschäftskonto ein Girokonto?")!.antwort).toMatch(/^Ja, im Kern ist ein Geschäftskonto ein Girokonto für geschäftliche Zahlungen/);
     expect(alle.some((f) => /Schufa/i.test(f.frage))).toBe(false);

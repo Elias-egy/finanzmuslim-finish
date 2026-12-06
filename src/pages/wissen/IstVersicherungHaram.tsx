@@ -781,7 +781,7 @@ const IstVersicherungHaram = () => (
             Gib ein, was du im Monat für freiwillige Versicherungen zahlst. Links steht, was davon übrig ist, wenn kein Schaden kommt. Rechts, was derselbe Betrag als Sparplan in {PLATZ1.name}{" "}
             gebracht hätte.
           </p>
-          <p>Das ist laut Anbieter ein Halal ETF, also ein Fonds, der viele Firmen auf einmal kauft.</p>
+          <p>Gerechnet ist mit einem Halal ETF, also einem Fonds, der viele Firmen auf einmal kauft und sie nach Shariah-Regeln auswählt.</p>
         </Fliesstext>
         <Rechner />
         <Fliesstext>
@@ -854,7 +854,7 @@ const IstVersicherungHaram = () => (
         <Fliesstext>
           <p>Du brauchst ein Depot und einen Sparplan auf einen Halal ETF. Das Geld bleibt deins und arbeitet für dich, auch wenn kein Schaden kommt.</p>
           <p>
-            <strong>Depot wählen.</strong> Im Vergleich siehst du {depotAnzahl} Depots. Platz {nr1.platz} ist {NR_EINS.name}, laut Anbieter mit {NR_EINS_ETFS} Halal-ETFs und Fonds.
+            <strong>Depot wählen.</strong> Im Vergleich siehst du {depotAnzahl} Depots. Platz {nr1.platz} ist {NR_EINS.name}, mit {NR_EINS_ETFS} Halal-ETFs und Fonds.
           </p>
           <p>
             <strong>Sparplan einrichten.</strong> Wähle einen Halal ETF und trag den Betrag ein, den du sonst als Beitrag zahlst. Der Sparplan zieht ihn danach jeden Monat vom Konto.
@@ -935,7 +935,7 @@ const IstVersicherungHaram = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={NR_EINS_ETFS ? `Laut Anbieter ${NR_EINS_ETFS} Halal-ETFs und Fonds.` : undefined}
+        satz={NR_EINS_ETFS ? `${NR_EINS_ETFS} Halal-ETFs und Fonds.` : undefined}
         knopfText={`Zu ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

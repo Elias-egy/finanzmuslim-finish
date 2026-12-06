@@ -215,7 +215,7 @@ export const startPartner: StartPartner[] = [
     fakten: [
       {
         titel: "Kapitalerträge inklusive",
-        text: "Laut Anbieter fragt das Programm nach der Anlage KAP für Kapitalerträge. Dividenden und Gewinne aus Verkäufen trägst du dort ein.",
+        text: "Das Programm fragt nach der Anlage KAP für Kapitalerträge. Dividenden und Gewinne aus Verkäufen trägst du dort ein.",
       },
       {
         titel: "Daten vom Finanzamt",
@@ -223,7 +223,7 @@ export const startPartner: StartPartner[] = [
       },
       {
         titel: "Auf jedem Gerät",
-        text: "Das Programm läuft laut Anbieter am PC, Mac, Tablet und Smartphone. Die Standardfassung erlaubt eine Abgabe je Lizenz, die Fassung plus bis zu fünf.",
+        text: "Das Programm läuft am PC, Mac, Tablet und Smartphone. Die Standardfassung erlaubt eine Abgabe je Lizenz, die Fassung plus bis zu fünf.",
       },
     ],
     checklisteTitel: ["2 Punkte für deine Erträge", "in der Steuererklärung"],
@@ -278,7 +278,7 @@ export const startPartner: StartPartner[] = [
       },
       {
         titel: "Auch für Selbstständige",
-        text: "Laut Anbieter erstellt wundertax Einkommensteuer, Einnahmenüberschussrechnung und Umsatzsteuer automatisch.",
+        text: "wundertax erstellt Einkommensteuer, Einnahmenüberschussrechnung und Umsatzsteuer automatisch.",
       },
     ],
     checklisteTitel: ["2 Punkte für deine Erträge", "in der Steuererklärung"],
@@ -1890,7 +1890,7 @@ export const startPartner: StartPartner[] = [
       allgemeineFaq,
       {
         q: "Gibt es auf dem Konto Zinsen?",
-        a: "Nein. Nach den Bedingungen der Partnerbank Swan ist das Konto unverzinslich. Das Cashback von Accountable ist laut Anbieter kein Zins.",
+        a: "Nein. Nach den Bedingungen der Partnerbank Swan ist das Konto unverzinslich. Das Cashback von Accountable ist kein Zins.",
       },
       {
         q: "Ist ein Geschäftskonto überhaupt halal?",

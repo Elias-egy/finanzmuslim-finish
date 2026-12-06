@@ -61,7 +61,7 @@ export const zeilenGegen = (idA: string, idB: string): VergleichsZeile[] => {
   const ja = (id: string, feld: string) => ((daten(id).werte as Record<string, unknown>)[feld] === true ? "ja" : "nein");
   return [
     { merkmal: "Kontoführung", werte: paar((id) => geld(w(daten(id), "kontofuehrung")) + " im Monat") },
-    { merkmal: "Zinsen aufs Guthaben laut Anbieter", werte: paar(zinsKurz) },
+    { merkmal: "Zinsen aufs Guthaben", werte: paar(zinsKurz) },
     { merkmal: "Dispo", werte: paar(dispoKurz) },
     { merkmal: "Girocard", werte: paar((id) => (hatGirocard(id) ? geld(w(daten(id), "girocard")) : "keine")) },
     { merkmal: "Mastercard", werte: paar(karteMitPreis) },

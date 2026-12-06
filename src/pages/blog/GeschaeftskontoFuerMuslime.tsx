@@ -140,7 +140,7 @@ const NR_EINS = must(ERSTES, "Platz 1 der Geschäftskonten");
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 const NR_EINS_LINK = must(NR_EINS.link, "Partnerlink von Platz 1");
 const SCHLUSS = {
-  titel: "Ein Geschäftskonto, laut Anbieter ohne Zinsen und ohne Dispo ab Start",
+  titel: "Keine Zinsen, kein Dispo: mein Platz 1 unter den Geschäftskonten",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS_LINK,
   partner: true,
@@ -164,15 +164,15 @@ export const DATEN_AUSSAGEN = {
 };
 
 /** Antwort zuerst (Regel 1, 5): beginnt wortgleich mit dem Hauptwort, Name und Zahl aus den Daten, unter 300 Zeichen. */
-export const ANTWORT_ZUERST = `Geschäftskonto eröffnen als Muslim: Bei ${OHNE_ZINSEN} von ${ANZAHL} Konten in unserem Vergleich schreibt der Anbieter, dass das Konto ohne Zinsen läuft. Platz 1 hat ${name(NR_EINS)}.`;
-export const META = `Geschäftskonto eröffnen und dabei auf Zinsen und Dispo achten: ${OHNE_ZINSEN} von ${ANZAHL} Konten laufen laut Anbieter ohne Zinsen. Die fünf vorn im Vergleich, mit Kosten.`;
+export const ANTWORT_ZUERST = `Geschäftskonto eröffnen als Muslim: Bei ${OHNE_ZINSEN} von ${ANZAHL} Konten in unserem Vergleich läuft das Konto ohne Zinsen. Platz 1 hat ${name(NR_EINS)}.`;
+export const META = `Geschäftskonto eröffnen und dabei auf Zinsen und Dispo achten: ${OHNE_ZINSEN} von ${ANZAHL} Konten laufen ohne Zinsen. Die fünf vorn im Vergleich, mit Kosten und Unterkonten.`;
 
 const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
   {
     lead: `${OHNE_ZINSEN} von ${ANZAHL} Konten gehen ohne Zinsen.`,
-    text: "Bei diesen Konten schreibt der Anbieter selbst, dass das Hauptkonto keinen Guthabenzins zahlt.",
+    text: "Bei diesen Konten zahlt das Hauptkonto keinen Guthabenzins.",
   },
-  { lead: "Kein Dispo ab Start.", text: "Ein Dispo ist ein Kredit mit Zinsen. Laut Anbieter wird dir bei den Konten vorn keiner eingeräumt." },
+  { lead: "Kein Dispo ab Start.", text: "Ein Dispo ist ein Kredit mit Zinsen. Bei den Konten vorn gibt es keinen." },
   {
     lead: `Platz 1 ist ${name(NR_EINS)}.`,
     text: `${kontofuehrung(NR_EINS)}, ${unterkonten(NR_EINS)} Unterkonten, für ${fuerWen(NR_EINS)}.`,
@@ -201,7 +201,7 @@ const FRAGEN: Frage[] = [
     // ki_frage der Zeile Z07 wörtlich; Antwort nur aus den Daten des Vergleichs.
     frage: "Welches Geschäftskonto ist für Muslime geeignet?",
     antwort: [
-      `Geeignet sind Konten, die laut Anbieter ohne Zinsen auf dem Guthaben und ohne Dispo ab Start laufen. In unserem Vergleich sind das ${OHNE_ZINSEN} von ${ANZAHL} Konten.`,
+      `Geeignet sind Konten, die ohne Zinsen auf dem Guthaben und ohne Dispo ab Start laufen. In unserem Vergleich sind das ${OHNE_ZINSEN} von ${ANZAHL} Konten.`,
       `Platz 1 hat ${name(NR_EINS)}, am besten für ${fuerWen(NR_EINS)}. Für eine GbR, UG oder GmbH steht ${konto("vivid-business-free-start") ? "Vivid Business Free Start" : "ein anderes Konto"} am weitesten vorn.`,
     ],
   },
@@ -209,7 +209,7 @@ const FRAGEN: Frage[] = [
     frage: "Gibt es ein islamisches Geschäftskonto in Deutschland?",
     antwort: [
       "Die KT Bank schreibt über sich, sie sei die „erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“.",
-      "Ihr Geschäftskonto wird laut Antrag unverzinslich und ohne Dispo geführt, eröffnen kannst du es in einer Filiale. Daneben gibt es Konten anderer Banken, die laut Anbieter ohne Zinsen und ohne Dispo laufen.",
+      "Ihr Geschäftskonto wird laut Antrag unverzinslich und ohne Dispo geführt, eröffnen kannst du es in einer Filiale. Daneben gibt es Konten anderer Banken, die ohne Zinsen und ohne Dispo laufen.",
     ],
   },
   {
@@ -222,7 +222,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Gibt es ein Geschäftskonto mit Dispo ohne Zinsen?",
     antwort: [
-      "Ein Dispo ist ein Kredit mit Sollzinsen. Laut Anbieter wird dir bei den Konten vorn in unserem Vergleich nach der Eröffnung keiner eingeräumt.",
+      "Ein Dispo ist ein Kredit mit Sollzinsen. Bei den Konten vorn in unserem Vergleich gibt es nach der Eröffnung keinen.",
       "Die KT Bank schreibt im Antrag: „Ein Dispositionskredit wird nicht eingeräumt.“",
     ],
   },
@@ -333,7 +333,7 @@ const Konto = ({ a, nummer }: { a: RohAnbieter; nummer: number }) => {
       name={name(a)}
       foto={null}
       absaetze={[
-        `${platz ? `Platz ${platz} von ${ANBIETER} im Vergleich. ` : ""}Laut Anbieter keine Zinsen auf dem Guthaben und kein Dispo ab Start.`,
+        `${platz ? `Platz ${platz} von ${ANBIETER} im Vergleich. ` : ""}Keine Zinsen auf dem Guthaben und kein Dispo ab Start.`,
         ...(tun ? [`Was du für 0 % Zinsen tust: ${tun}`] : []),
         ...(a.link
           ? [
@@ -400,7 +400,7 @@ const GeschaeftskontoFuerMuslime = () => (
         <H2 id="geeignet">Welches Geschäftskonto ist für Muslime geeignet?</H2>
         <Fliesstext>
           <p>
-            Geeignet sind Konten, die laut Anbieter ohne Zinsen und ohne Dispo ab Start laufen. Hier die fünf Anbieter vorn in unserem Vergleich, jeder mit seinem Konto auf dem
+            Geeignet sind Konten, die ohne Zinsen und ohne Dispo ab Start laufen. Hier die fünf Anbieter vorn in unserem Vergleich, jeder mit seinem Konto auf dem
             besten Platz.
           </p>
         </Fliesstext>
@@ -526,7 +526,7 @@ const GeschaeftskontoFuerMuslime = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${platzVon(NR_EINS.id) ?? 1} von ${ANBIETER} Anbietern: ${NR_EINS.name}`}
-        satz={`${kontofuehrung(NR_EINS)}, ${unterkonten(NR_EINS)} Unterkonten, laut Anbieter keine Zinsen und kein Dispo ab Start.`}
+        satz={`${kontofuehrung(NR_EINS)}, ${unterkonten(NR_EINS)} Unterkonten, keine Zinsen und kein Dispo ab Start.`}
         knopfText={`Zu ${NR_EINS.name}`}
         ziel={NR_EINS_LINK}
         partner

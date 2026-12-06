@@ -153,7 +153,7 @@ export const geschaeftsFragen = (): Array<{ frage: string; antwort: string }> =>
   const platzEins = geschaeftsSieger ?? geschaeftsReihe[0];
   f.push({
     frage: "Welches Geschäftskonto ist halal?",
-    antwort: `Ein Geschäftskonto ist nicht von sich aus halal. Es zählt, ob dein Guthaben ohne Zinsen liegt, ob dir kein Dispo ab Start eingeräumt wird und ob die Karte ohne Kredit kommt. Von den ${geschaeftsAnzahl} Konten in unserem Vergleich schreibt der Anbieter bei ${geschaeftsOhneZinsen}, dass das Hauptkonto keinen Guthabenzins zahlt. Bei ${geschaeftsOhneDispo} wird kein Dispo eingeräumt, bei ${geschaeftsKarteOhneKredit} kommt die Karte ohne Kredit.${platzEins ? ` Vorn steht ${geschaeftsName(platzEins)}.` : ""}`,
+    antwort: `Ein Geschäftskonto ist nicht von sich aus halal. Es zählt, ob dein Guthaben ohne Zinsen liegt, ob dir kein Dispo ab Start eingeräumt wird und ob die Karte ohne Kredit kommt. Von den ${geschaeftsAnzahl} Konten in unserem Vergleich zahlen ${geschaeftsOhneZinsen} keinen Guthabenzins auf das Hauptkonto. Bei ${geschaeftsOhneDispo} wird kein Dispo eingeräumt, bei ${geschaeftsKarteOhneKredit} kommt die Karte ohne Kredit.${platzEins ? ` Vorn steht ${geschaeftsName(platzEins)}.` : ""}`,
   });
   f.push({
     frage: "Ist ein Geschäftskonto ein Girokonto?",
@@ -163,7 +163,7 @@ export const geschaeftsFragen = (): Array<{ frage: string; antwort: string }> =>
   f.push({
     frage: "Gibt es ein islamisches Geschäftskonto in Deutschland?",
     antwort:
-      "Die KT Bank schreibt über sich, sie sei die „erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“. Ihr Geschäftskonto wird laut Antrag unverzinslich und ohne Dispo geführt, eröffnen kannst du es in einer Filiale. Daneben gibt es Konten anderer Banken, die laut Anbieter ohne Zinsen und ohne Dispo laufen.",
+      "Die KT Bank schreibt über sich, sie sei die „erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“. Ihr Geschäftskonto wird laut Antrag unverzinslich und ohne Dispo geführt, eröffnen kannst du es in einer Filiale. Daneben gibt es Konten anderer Banken, die ohne Zinsen und ohne Dispo laufen.",
   });
   f.push({
     frage: "Ist ein Geschäftskonto mit Zinsen haram?",

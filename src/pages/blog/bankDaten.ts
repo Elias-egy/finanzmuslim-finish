@@ -63,7 +63,7 @@ const ZINSEN_KURZ: Record<string, string> = {
 };
 export const zinsKurz = (id: string) => {
   const a = daten(id);
-  if (a.werte.zinsfreiAbStart !== "gut" || !ZINSEN_KURZ[id]) throw new Error(`${id}: keine Zinsangabe laut Anbieter`);
+  if (a.werte.zinsfreiAbStart !== "gut" || !ZINSEN_KURZ[id]) throw new Error(`${id}: keine Zinsangabe`);
   return ZINSEN_KURZ[id];
 };
 

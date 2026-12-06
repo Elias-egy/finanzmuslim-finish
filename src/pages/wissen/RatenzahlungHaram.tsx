@@ -58,7 +58,7 @@ const TABELLE_KLASSE =
 const NR_EINS_ZINS = zinsHinweis("girokonto", daten(NR_EINS.id)) ?? "";
 
 const SCHLUSS = {
-  titel: "Sparen statt Raten: ein Girokonto ohne Dispo, laut Anbieter ohne Zinsen",
+  titel: "Spar statt in Raten: keine Zinsen, kein Dispo, für jeden kostenlos",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -144,7 +144,7 @@ const FAELLE: { id: string; fall: string; wort: string; warum: string }[] = [
 export const DATEN_AUSSAGEN = {
   "Platz 1 der Konten hat einen Partnerlink": Boolean(NR_EINS.link) && platzVon(NR_EINS.id) === 1,
   "Die Zinsangabe des Anbieters zu Platz 1 steht in den Daten": NR_EINS_ZINS.length > 0,
-  "Konten ohne Zinsen laut Anbieter liegen unter allen Konten": giroOhneZinsen > 0 && giroOhneZinsen <= giroAnzahl,
+  "Konten ohne Zinsen liegen unter allen Konten": giroOhneZinsen > 0 && giroOhneZinsen <= giroAnzahl,
   "Konten ohne Dispo ab Start liegen unter allen Konten": giroOhneDispo > 0 && giroOhneDispo <= giroAnzahl,
   "Der Ratenpreis im Beispiel liegt über dem Barpreis, die Rate geht auf": SOFA.raten > SOFA.bar && SOFA_RATE * SOFA.anzahl === SOFA.raten,
   "Sechs Produkte von zwei Anbietern": PRODUKTE.length === 6,
@@ -441,7 +441,7 @@ const RatenzahlungHaram = () => (
             merkmalTitel="Produkt"
             kompakt
             beschriftung="Produkte von Klarna und PayPal mit dem, was der Anbieter selbst zum Vertrag schreibt"
-            spalten={["Laut Anbieter"]}
+            spalten={["Bedingungen"]}
             zeilen={PRODUKTE.map((p) => ({ schluessel: p.id, merkmal: p.produkt, werte: [p.anbieter] }))}
             quelle="Stand der Anbieterseiten: 16.09.2026. Zinssätze nennen wir hier nicht, sie ändern sich je Händler und Laufzeit. Maßgeblich sind die Angaben des Anbieters im Bezahlvorgang."
           />
@@ -514,7 +514,7 @@ const RatenzahlungHaram = () => (
         <H2 id={H.sparen.id}>{H.sparen.text}</H2>
         <Fliesstext>
           <p>
-            Du legst die Rate auf ein Konto ohne Zinsen und kaufst später bar. {giroOhneZinsen} von {giroAnzahl} Konten in unserem Vergleich nutzt du laut Anbieter ohne Zinsen auf dem Guthaben, bei{" "}
+            Du legst die Rate auf ein Konto ohne Zinsen und kaufst später bar. {giroOhneZinsen} von {giroAnzahl} Konten in unserem Vergleich nutzt du ohne Zinsen auf dem Guthaben, bei{" "}
             {giroOhneDispo} wird dir nach der Eröffnung kein Dispo eingeräumt.
           </p>
           <p>
@@ -540,7 +540,7 @@ const RatenzahlungHaram = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_ZINS ? `Laut Anbieter: ${NR_EINS_ZINS}` : undefined}
+        satz={NR_EINS_ZINS ? NR_EINS_ZINS : undefined}
         knopfText={`Zur ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

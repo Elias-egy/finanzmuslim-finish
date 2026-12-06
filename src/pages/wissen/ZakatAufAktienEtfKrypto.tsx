@@ -194,7 +194,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben",
+  titel: "Dein erstes Halal-Depot ohne Zinsen aufs Guthaben: mein Platz 1 unter den Depots",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -230,7 +230,7 @@ const ZakatAufAktienEtfKrypto = () => (
           Zakat auf Aktien: 2,5 Prozent, wenn dein Vermögen ein volles Mondjahr über dem Nisab liegt. Zum Handel zählt der volle Depotwert, bei langfristigem Halten rechnet unser Zakat Rechner mit einem Viertel.
         </p>
         <p>
-          Für dein Depot: {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen. Welche das sind, steht unter{" "}
+          Für dein Depot: {depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen. Welche das sind, steht unter{" "}
           <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>
@@ -500,7 +500,7 @@ const ZakatAufAktienEtfKrypto = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen.`}
+        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du ohne Zinsen.`}
         knopfText={`Zu ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

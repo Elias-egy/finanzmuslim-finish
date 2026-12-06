@@ -196,7 +196,7 @@ const EINTRAEGE = SPAR_DEPOTS.map((b, i) => {
       <>
         <NameLink name={a.name} link={a.link} /> liegt im Edelmetalle-Vergleich auf Platz {b.platz} von {ANZAHL_DEPOTS}.
       </>,
-      ...(zins ? [`Laut Anbieter: ${zins}`] : []),
+      ...(zins ? [zins] : []),
     ] as ReactNode[],
     passtZu: z?.kauf?.startsWith("0€") ? "Wer ohne Ordergebühr kaufen will." : b.platz === 1 ? "Wer Gold-ETC und ETFs im selben Depot kaufen will." : `Wer schon bei ${a.name} ein Depot hat.`,
     punkte: [
@@ -421,7 +421,7 @@ const Goldsparplan = () => (
             merkmalTitel="Depot"
             kompakt
             beschriftung="Depots mit Sparplan auf den Gold-ETC der Royal Mint in der Reihenfolge des Edelmetalle-Vergleichs: Order, Sparplan-Gebühr für ETF-Sparpläne und ob das Depot ohne Zinsen nutzbar ist"
-            spalten={["Order", "Sparplan-Gebühr laut Depot-Vergleich (ETF)", "Ohne Zinsen nutzbar laut Anbieter"]}
+            spalten={["Order", "Sparplan-Gebühr laut Depot-Vergleich (ETF)", "Ohne Zinsen nutzbar"]}
             zeilen={SPAR_DEPOTS.map((b) => {
               const z = kaufZeile(b.anbieter.name);
               return {
@@ -487,7 +487,7 @@ const Goldsparplan = () => (
         <Fliesstext>
           <p>Ein eigenes Urteil gebe ich nicht ab, ich zeige dir, was die Anbieter und ihre Prüfer sagen.</p>
           <p>
-            INAIA lässt seinen Gold- und Silbersparplan laut eigener Angabe von Minhaj Shari&apos;ah Financial Advisory in Dubai nach den AAOIFI-Kriterien prüfen. Für Auvesta und SOLIT haben wir keinen
+            INAIA lässt seinen Gold- und Silbersparplan von Minhaj Shari&apos;ah Financial Advisory in Dubai nach den AAOIFI-Kriterien prüfen. Für Auvesta und SOLIT haben wir keinen
             solchen Nachweis gefunden.
           </p>
           <p>

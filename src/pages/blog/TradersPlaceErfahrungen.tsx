@@ -74,7 +74,7 @@ export const META = `Traders Place Erfahrungen: Was Kunden im App Store und bei 
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT };
-const RECHTSHINWEIS = `Dieser Beitrag dient zu Bildungszwecken und ist keine Anlageberatung. Bewertungen und Angaben des Anbieters wie am ${STAND} gelesen. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust. Preise und Bedingungen kann der Anbieter ändern.`;
+const RECHTSHINWEIS = `Dieser Beitrag dient zu Bildungszwecken und ist keine Anlageberatung. Bewertungen und Konditionen wie am ${STAND} gelesen. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust. Preise und Bedingungen kann der Anbieter ändern.`;
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -184,7 +184,7 @@ const FRAGEN: Frage[] = [
     frage: "Ist Traders Place seriös?",
     antwort: [
       <>
-        Traders Place nennt sich auf der {extern(TP_QUELLEN.startseite, "Startseite")} ein deutsches Wertpapierinstitut. Depot und Verrechnungskonto führt laut Anbieter die {w(tp, "bank")}.
+        Traders Place nennt sich auf der {extern(TP_QUELLEN.startseite, "Startseite")} ein deutsches Wertpapierinstitut. Depot und Verrechnungskonto führt die {w(tp, "bank")}.
       </>,
       "Wie die Kunden den Anbieter erleben, steht oben mit Quelle und Datum.",
     ],
@@ -201,7 +201,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Was kostet ein Depot bei Traders Place?",
     antwort: [
-      `Laut Anbieter kostet die Depotführung ${KOSTEN_ZEILEN[0].wert}. Die Order kostet ${KOSTEN_ZEILEN[1].wert}.`,
+      `Die Depotführung kostet ${KOSTEN_ZEILEN[0].wert}. Die Order kostet ${KOSTEN_ZEILEN[1].wert}.`,
       <>
         Alle Zahlen stammen aus meinem Vergleich, Stand {AKTUALISIERT.text}. Die Preise des Anbieters stehen in seinem Konditionen-Bereich auf der {extern(TP_QUELLEN.startseite, "Startseite")}.
       </>,
@@ -241,7 +241,7 @@ const FRAGEN: Frage[] = [
   },
   {
     frage: "Zahlt Traders Place Zinsen aufs Guthaben?",
-    antwort: ["Laut Anbieter zahlt das Verrechnungskonto keine Zinsen aufs Guthaben.", `Laut Anbieter gilt: ${ZINS_SATZ}`],
+    antwort: ["Das Verrechnungskonto zahlt keine Zinsen aufs Guthaben.", ZINS_SATZ],
   },
 ];
 
@@ -317,7 +317,7 @@ const TradersPlaceErfahrungen = () => (
       <Fliesstext>
         <p data-antwort-zuerst="">
           Traders Place Erfahrungen: Die App hat im {extern(TP_QUELLEN.appStore, "App Store")} {BEWERTUNGEN.appStore.note} von 5 Sternen aus {BEWERTUNGEN.appStore.anzahl} Bewertungen, der Anbieter bei{" "}
-          {extern(TP_QUELLEN.trustpilot, "Trustpilot")} {BEWERTUNGEN.trustpilot.note} aus {BEWERTUNGEN.trustpilot.anzahl} (Stand {STAND}). Zinsen aufs Guthaben zahlt das Verrechnungskonto laut Anbieter nicht. In
+          {extern(TP_QUELLEN.trustpilot, "Trustpilot")} {BEWERTUNGEN.trustpilot.note} aus {BEWERTUNGEN.trustpilot.anzahl} (Stand {STAND}). Zinsen aufs Guthaben zahlt das Verrechnungskonto nicht. In
           meinem Vergleich von {depotAnzahl} Depots liegt es auf Platz {TP_PLATZ}.
         </p>
       </Fliesstext>
@@ -331,7 +331,7 @@ const TradersPlaceErfahrungen = () => (
               {BEWERTUNGEN.finanztip.berichte} Berichte positiv, {BEWERTUNGEN.finanztip.negativ} % negativ.
             </li>
             <li>
-              <strong>Lob:</strong> Kunden loben die niedrigen Kosten und die breite Auswahl. Die Depotführung kostet laut Anbieter {KOSTEN_ZEILEN[0].wert}.
+              <strong>Lob:</strong> Kunden loben die niedrigen Kosten und die breite Auswahl. Die Depotführung kostet {KOSTEN_ZEILEN[0].wert}.
             </li>
             <li>
               <strong>Kritik:</strong> Kunden klagen über Ausfälle und Login-Probleme im November 2026, über späte Echtzeitüberweisungen und über einen langsamen Kundenservice.
@@ -477,7 +477,7 @@ const TradersPlaceErfahrungen = () => (
         <H2 id={H.kosten.id}>{H.kosten.text}</H2>
         <Fliesstext>
           <p>
-            Die Depotführung kostet laut Anbieter {KOSTEN_ZEILEN[0].wert}. Die Order kostet {KOSTEN_ZEILEN[1].wert}. Der Anbieter wirbt auf seiner {extern(TP_QUELLEN.startseite, "Startseite")} mit „Handle ab € 0,-“ zuzüglich marktüblicher Spreads.
+            Die Depotführung kostet {KOSTEN_ZEILEN[0].wert}. Die Order kostet {KOSTEN_ZEILEN[1].wert}. Der Anbieter wirbt auf seiner {extern(TP_QUELLEN.startseite, "Startseite")} mit „Handle ab € 0,-“ zuzüglich marktüblicher Spreads.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
@@ -492,7 +492,7 @@ const TradersPlaceErfahrungen = () => (
         </div>
         <Fliesstext>
           <p>
-            Für ETF-Sparpläne zahlst du laut Anbieter {KOSTEN_ZEILEN[2].wert}. Einen Aktien-Sparplan führt der Anbieter für {KOSTEN_ZEILEN[3].wert}.
+            Für ETF-Sparpläne zahlst du {KOSTEN_ZEILEN[2].wert}. Einen Aktien-Sparplan führt der Anbieter für {KOSTEN_ZEILEN[3].wert}.
           </p>
           <p>
             Der Anbieter nennt seine Preise zuzüglich marktüblicher Spreads. Dazu kommen die Produktkosten der Fonds.
@@ -521,10 +521,10 @@ const TradersPlaceErfahrungen = () => (
       <section>
         <H2 id={H.zinsen.id}>{H.zinsen.text}</H2>
         <Fliesstext>
-          <p>Laut Anbieter zahlt das Verrechnungskonto keine Zinsen aufs Guthaben.</p>
-          <p>Laut Anbieter gilt: {ZINS_SATZ}</p>
+          <p>Das Verrechnungskonto zahlt keine Zinsen aufs Guthaben.</p>
+          <p>{ZINS_SATZ}</p>
           <p>
-            Zinsen auf Guthaben gibt es laut Anbieter nur auf einem eigenen Zinskonto. Dafür brauchst du ein Depot bei Traders Place. Einzahlen kannst du laut Anbieter nur von deinem Verrechnungskonto.
+            Zinsen auf Guthaben gibt es nur auf einem eigenen Zinskonto. Dafür brauchst du ein Depot bei Traders Place. Einzahlen kannst du nur von deinem Verrechnungskonto.
           </p>
           <p>Die Höhe der Zinsen dort nenne ich nicht, mein Vergleich führt sie für dieses Depot nicht.</p>
         </Fliesstext>
@@ -548,7 +548,7 @@ const TradersPlaceErfahrungen = () => (
         <H2 id={H.sicher.id}>{H.sicher.text}</H2>
         <Fliesstext>
           <p>
-            Traders Place nennt sich auf der {extern(TP_QUELLEN.startseite, "Startseite")} ein deutsches Wertpapierinstitut. Depot und Verrechnungskonto führt laut Anbieter die {w(tp, "bank")}.
+            Traders Place nennt sich auf der {extern(TP_QUELLEN.startseite, "Startseite")} ein deutsches Wertpapierinstitut. Depot und Verrechnungskonto führt die {w(tp, "bank")}.
           </p>
           <p>Mein Vergleich und Finanzfluss nennen dieselbe depotführende Bank.</p>
           <p>Zur Einlagensicherung habe ich auf der Startseite keine Angabe gefunden. Frag den Anbieter direkt, bevor du größere Beträge einzahlst.</p>
@@ -558,14 +558,14 @@ const TradersPlaceErfahrungen = () => (
       <section>
         <H2 id={H.muslime.id}>{H.muslime.text}</H2>
         <Fliesstext>
-          <p>Ein Halal-Urteil gebe ich nicht ab. Ich zeige dir, was der Anbieter zu Zinsen schreibt und was du kaufen kannst.</p>
-          <p>Laut Anbieter zahlt das Verrechnungskonto keine Zinsen aufs Guthaben. Zinsen gibt es laut Anbieter nur auf dem Zinskonto, einem eigenen Konto.</p>
+          <p>Ein Halal-Urteil gebe ich nicht ab. Ich zeige dir, wie das Depot mit Zinsen umgeht und was du kaufen kannst.</p>
+          <p>Das Verrechnungskonto zahlt keine Zinsen aufs Guthaben. Zinsen gibt es nur auf dem Zinskonto, einem eigenen Konto.</p>
           {TP_ETF && TP_SUKUK && TP_ETC ? (
             <p>
               Aus meinem Vergleich der Halal-Anlagen kaufst du bei Traders Place {TP_ETF.text}, {TP_SUKUK.text} und {TP_ETC.text}. Grundlage ist die Wertpapiersuche des Anbieters vom 16.10.2026.
             </p>
           ) : null}
-          {FEHLENDE_ETFS.length > 0 ? <p>Nicht im Angebot sind dort laut Anbieter zum Beispiel {FEHLENDE_ETFS.join(" und ")}.</p> : null}
+          {FEHLENDE_ETFS.length > 0 ? <p>Nicht im Angebot sind dort zum Beispiel {FEHLENDE_ETFS.join(" und ")}.</p> : null}
           <p>
             Welche Halal-ETFs es gibt, steht im Beitrag <TL to={ETF_SEITE}>{HALAL_ETF_TITEL}</TL>.
           </p>
@@ -576,7 +576,7 @@ const TradersPlaceErfahrungen = () => (
         <H2 id={H.fuerWen.id}>{H.fuerWen.text}</H2>
         <Fliesstext>
           <p>
-            Traders Place passt, wenn dir niedrige Kosten wichtig sind. Die Depotführung kostet laut Anbieter {KOSTEN_ZEILEN[0].wert}, und Orders ab 500 € sind laut meinem Vergleich gebührenfrei.
+            Traders Place passt, wenn dir niedrige Kosten wichtig sind. Die Depotführung kostet {KOSTEN_ZEILEN[0].wert}, und Orders ab 500 € sind laut meinem Vergleich gebührenfrei.
           </p>
           <p>Auch die Auswahl ist breit: Sparpläne ab 1 € und Handel an mehreren Handelsplätzen, laut meinem Vergleich in Deutschland, Europa und den USA.</p>
           <p>Weniger passt es, wenn du dich auf einen immer erreichbaren Zugang verlassen willst. Im November 2026 berichten Kunden von mehreren Ausfällen.</p>

@@ -271,7 +271,7 @@ export const giroFragen = (): Array<{ frage: string; antwort: string }> => {
     if (drei.length === 3) {
       const alleOhneZins = drei.every((a) => a.werte.zinsfreiAbStart === "gut");
       const alleOhneDispo = drei.every((a) => a.werte.keinDispoAbStart === "gut");
-      const merkmal = alleOhneZins && alleOhneDispo ? " Alle drei zahlen laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : "";
+      const merkmal = alleOhneZins && alleOhneDispo ? " Alle drei zahlen keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : "";
       f.push({
         frage: "Was ist eine gute N26 oder Revolut Alternative für Muslime?",
         antwort: `In unserem Vergleich liegen vorn: Platz 1 ${drei[0].name}, Platz 2 ${drei[1].name}, Platz 3 ${drei[2].name}.${merkmal} Dasselbe gilt, wenn du eine Sparkasse Alternative suchst.`,

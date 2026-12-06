@@ -54,7 +54,7 @@ const nrEinsEtf = anzahl(NR_EINS, "halalEtfsFonds");
 const orderNrEins = String(NR_EINS.werte.orderkosten ?? "").replace(/\s?€$/, " €");
 
 const SCHLUSS = {
-  titel: "Dein Auto-Geld im Depot, laut Anbieter ohne Zinsen aufs Guthaben",
+  titel: "Spar dein Auto im Depot an, ohne Zinsen aufs Guthaben",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -107,7 +107,7 @@ const INHALT: InhaltEintrag[] = [
 export const DATEN_AUSSAGEN = {
   "Platz 1 des Depot-Vergleichs hat einen Partnerlink": Boolean(NR_EINS.link) && nr1.platz === 1,
   "Die Halal ETFs und Fonds der Nr. 1 stehen in den Daten": nrEinsEtf != null && orderNrEins.length > 0,
-  "Depots ohne Zinsen laut Anbieter liegen unter allen Depots": depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
+  "Depots ohne Zinsen liegen unter allen Depots": depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
 };
 
 /* ------------------------------------------------------------------ */
@@ -295,7 +295,7 @@ const AutoKaufenOhneZinsen = () => (
               <strong>Anbieter:</strong> Ein Gelehrter kannte Ende 2025 in Deutschland kein Unternehmen, das ihm gezeigt hat, dass es ein Auto halal finanziert.
             </li>
             <li>
-              <strong>Ansparen:</strong> {depotOhneZinsen} von {depotAnzahl} Depots in unserem Vergleich nutzt du laut Anbieter ohne Zinsen auf dem Guthaben.
+              <strong>Ansparen:</strong> {depotOhneZinsen} von {depotAnzahl} Depots in unserem Vergleich nutzt du ohne Zinsen auf dem Guthaben.
             </li>
           </ul>
         </Fliesstext>
@@ -535,7 +535,7 @@ const AutoKaufenOhneZinsen = () => (
             Du legst das Geld in ein Depot oder Konto, auf dem dein Guthaben keine Zinsen bekommt. In unserem Vergleich liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
           </p>
           <p>
-            {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen auf dem Guthaben.
+            {depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen auf dem Guthaben.
           </p>
           <p>Brauchst du das Geld in den nächsten ein, zwei Jahren, liegt es auf einem Girokonto ohne Zinsen sicher. Hast du mehr Zeit, kann es im Depot arbeiten.</p>
           <p>Praktisch gehen die meisten diese Wege, in dieser Reihenfolge:</p>

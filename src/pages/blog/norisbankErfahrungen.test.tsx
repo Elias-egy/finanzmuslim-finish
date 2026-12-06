@@ -71,13 +71,13 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/getestet|meine Erfahrung/);
   });
 
-  it("Antwort zuerst: erster Absatz mit Schnitt und Zahl je Quelle, Stand, Zins laut Anbieter und Platz aus den Daten, Links auf die Quellen", () => {
+  it("Antwort zuerst: erster Absatz mit Schnitt und Zahl je Quelle, Stand, Zins und Platz aus den Daten, Links auf die Quellen", () => {
     const c = zeige();
     const erste = text(c).querySelector("p")!;
     expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
     const platz = giroReihe.findIndex((a) => a.id === NORIS_ID) + 1;
     expect(nb(erste.textContent)).toBe(
-      `Norisbank Erfahrungen: Die App hat im App Store 4,6 von 5 Sternen aus 35.907 Bewertungen, die Bank bei Trustpilot 1,5 aus 2.907 (Stand 06.12.2026). Zinsen aufs Guthaben zahlt das Konto laut Anbieter nicht. In meinem Vergleich von ${giroAnzahl} Girokonten liegt es auf Platz ${platz}.`,
+      `Norisbank Erfahrungen: Die App hat im App Store 4,6 von 5 Sternen aus 35.907 Bewertungen, die Bank bei Trustpilot 1,5 aus 2.907 (Stand 06.12.2026). Zinsen aufs Guthaben zahlt das Konto nicht. In meinem Vergleich von ${giroAnzahl} Girokonten liegt es auf Platz ${platz}.`,
     );
     expect(nb(erste.textContent).length).toBeLessThan(300);
     expect(BEWERTUNGEN.appStore).toEqual({ note: "4,6", anzahl: "35.907" });
@@ -107,9 +107,9 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(nb(bloecke[1].textContent)).toContain(selbsttestTitel("konto", giroAnzahl));
     // Block 3 und Schluss führen zur Norisbank selbst (Platz 1)
     expect(nb(bloecke[2].textContent)).toContain(`Platz 1 von ${giroAnzahl} Konten: Norisbank`);
-    // Regel 38: „laut Anbieter“ auch im Aufruf-Block und im Schluss
-    expect(nb(bloecke[2].textContent)).toContain("Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag.");
-    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Ein Girokonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo");
+    // Elias SEO113-01: kein „laut Anbieter“ im Aufruf-Block und im Schluss, der Schluss ist ein Aufruf
+    expect(nb(bloecke[2].textContent)).toContain("Ohne Guthabenzinsen und ohne Dispo ab Start.");
+    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten");
     expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe("/out/norisbank");
     expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(giroReihe[0].link);
     expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
@@ -240,11 +240,11 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Merkmal", "Norisbank"]);
     const zeilen = new Map([...tabelle.querySelectorAll("tbody tr")].map((r) => [nb(r.querySelector("th, td")!.textContent), nb(r.querySelector("td")!.textContent)]));
     const n = werte(NORIS_ID);
-    expect([...zeilen.keys()]).toEqual(["Kontoführung", "Zinsen aufs Guthaben laut Anbieter", "Dispo", "Girocard", "Mastercard", "Apple Pay und Google Pay", "Bargeld abheben", "Bargeld einzahlen"]);
+    expect([...zeilen.keys()]).toEqual(["Kontoführung", "Zinsen aufs Guthaben", "Dispo", "Girocard", "Mastercard", "Apple Pay und Google Pay", "Bargeld abheben", "Bargeld einzahlen"]);
     expect(nb(tabelle.textContent)).not.toMatch(/Platz|\bvon \d{2}\b/);
     expect(zeilen.get("Kontoführung")).toBe(`${String(n.kontofuehrung).replace(/\s?€/, " €")} im Monat`);
     expect(zeilen.get("Kontoführung")).toBe("0 € im Monat");
-    expect(zeilen.get("Zinsen aufs Guthaben laut Anbieter")).toBe(zinsKurz(NORIS_ID));
+    expect(zeilen.get("Zinsen aufs Guthaben")).toBe(zinsKurz(NORIS_ID));
     expect(n.zinsfreiAbStart).toBe("gut");
     expect(zeilen.get("Dispo")).toBe("keiner ab Start");
     expect(n.keinDispoAbStart).toBe("gut");
@@ -259,7 +259,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(String(n.bargeldEinzahlen)).toMatch(/Deutschen Bank/);
     expect(zeilen.has("Platz im Vergleich")).toBe(false);
     const t = nb(s.textContent);
-    expect(t).toContain("Das Top-Girokonto kostet laut Bank 0 € im Monat.");
+    expect(t).toContain("Das Top-Girokonto kostet 0 € im Monat.");
     expect(t).toContain("Bargeld abheben kannst du ohne Grenze kostenlos.");
     expect(t).toContain("Einzahlen kannst du kostenlos an Geldautomaten der Deutschen Bank mit Einzahlfunktion.");
     expect(n.sepaKostenlos).toBe(true);
@@ -268,13 +268,13 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(tabelle.closest("figure")!.textContent).toContain("Angaben der Anbieter laut meinem Girokonto-Vergleich, Stand 06.12.2026.");
   });
 
-  it("Zinsen, Eröffnen, Sicherheit: Zins nur laut Anbieter mit dem Satz des Vergleichs, Eröffnung nach den Daten, Einlagensicherung nach der Bank", () => {
+  it("Zinsen, Eröffnen, Sicherheit: Zins mit dem Satz des Vergleichs, ohne „laut Anbieter“, Eröffnung nach den Daten, Einlagensicherung nach der Bank", () => {
     const c = zeige();
     const z = nb(abschnitt(c, H.zinsen.id).textContent);
     const satz = zinsHinweis("girokonto", girokontoAnzeige.find((a) => a.id === NORIS_ID)!);
     expect(satz).toBe("Zinsen gibt es nur auf dem Top-Zinskonto, einem eigenen Konto. Zahle dort nichts ein.");
-    expect(z).toContain("Laut Anbieter zahlt das Top-Girokonto keine Zinsen aufs Guthaben.");
-    expect(z).toContain(`Laut Anbieter gilt: ${satz}`);
+    expect(z).toContain("Das Top-Girokonto zahlt keine Zinsen aufs Guthaben.");
+    expect(z).toContain(satz!);
     expect(z).toContain("Finanzfluss führt das Top-Zinskonto als kostenloses Unterkonto mit Zinsen");
     expect(abschnitt(c, H.zinsen.id).querySelector('a[href="/blog/girokonto-ohne-zinsen"]')).not.toBeNull();
     const e = nb(abschnitt(c, H.eroeffnen.id).textContent);
@@ -294,7 +294,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     const s = abschnitt(c, H.muslime.id);
     const t = nb(s.textContent);
     expect(t).toContain("Ein Halal-Urteil gebe ich nicht ab.");
-    expect(t).toContain("Laut Anbieter zahlt das Top-Girokonto keine Zinsen aufs Guthaben.");
+    expect(t).toContain("Das Top-Girokonto zahlt keine Zinsen aufs Guthaben.");
     expect(t).toContain("Die Norisbank ist eine normale Bank.");
     expect(t.replace("Ein Halal-Urteil gebe ich nicht ab.", "")).not.toMatch(/halal|haram|Pflicht|erlaubt|verboten|Fatwa|Gelehrt|Hourani/i);
     expect([...s.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/blog/islamische-bank-deutschland"]);
@@ -311,12 +311,12 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     const s = abschnitt(c, H.alternativen.id);
     const t = nb(s.textContent);
     expect(t).toContain(`Auf Platz 2 und 3 meines Vergleichs folgen ${giroReihe[1].name}`);
-    expect(t).toContain("Beide zahlen laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.");
+    expect(t).toContain("Beide zahlen keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.");
     for (const a of [giroReihe[1], giroReihe[2]]) {
       expect(a.werte.zinsfreiAbStart).toBe("gut");
       expect(a.werte.keinDispoAbStart).toBe("gut");
     }
-    expect(t).toContain(`Bei ${OHNE_ZINS_UND_DISPO} der ${giroAnzahl} Konten in meinem Vergleich zahlt der Anbieter laut eigener Angabe keine Guthabenzinsen und räumt dir ab Start keinen Dispo ein.`);
+    expect(t).toContain(`Bei ${OHNE_ZINS_UND_DISPO} der ${giroAnzahl} Konten in meinem Vergleich gibt es keine Guthabenzinsen und ab Start keinen Dispo.`);
     expect(OHNE_ZINS_UND_DISPO).toBe(giroReihe.filter((a) => a.werte.zinsfreiAbStart === "gut" && a.werte.keinDispoAbStart === "gut").length);
     expect(t).toContain("Wenn du eine islamische Bank willst, ist das die KT Bank.");
     // die KT-Bank-Erfahrungsseite geht nicht live (RATGEBER und ERFAHRUNG_NICHT_LIVE): kein Link dorthin
@@ -333,7 +333,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     const f = nb(faq.textContent);
     const n = werte(NORIS_ID);
     expect(f).toContain("Die Norisbank GmbH sitzt in Bonn und ist laut ihrer Startseite ein Unternehmen der Deutsche Bank Gruppe.");
-    expect(f).toContain("Einlagen sind laut Bank bis 100.000 € je Kunde gesetzlich gesichert");
+    expect(f).toContain("Einlagen sind bis 100.000 € je Kunde gesetzlich gesichert");
     expect(f).toContain("Bei Trustpilot hat die Norisbank 1,5 von 5 Sternen aus 2.907 Bewertungen (Stand 06.12.2026).");
     expect(f).toContain("77 % der Bewertungen geben einen Stern, 10 % fünf Sterne.");
     expect(n.filialen).toBe(false);
@@ -342,7 +342,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(f).toContain("Ja. In meinem Vergleich zahlst du bei der Norisbank mit Apple Pay und Google Pay.");
     expect(f).toContain(`kostet das Abheben im Euro-Ausland ${String(n.auslandAbheben).replace(/\s?€/, " €")}, das Abheben in Fremdwährung ${String(n.auslandFremdAbheben).replace(/\s?€/, " €")} und das Zahlen in Fremdwährung ${String(n.auslandFremdZahlen).replace(/\s?€/, " €")}`);
     expect(n.auslandAbheben).toBe("0 €");
-    expect(f).toContain("Nach der Eröffnung räumt dir die Norisbank laut Anbieter keinen Dispo ein.");
+    expect(f).toContain("Nach der Eröffnung räumt dir die Norisbank keinen Dispo ein.");
     expect(f).toContain("In meinem Vergleich führe ich bei der Norisbank keine Prämie.");
     for (const q of [NB_QUELLEN.startseite, NB_QUELLEN.sicherheit, NB_QUELLEN.trustpilot, NB_QUELLEN.finanzfluss]) expect(faq.querySelector(`a[href="${q}"]`), q).not.toBeNull();
   });
@@ -391,13 +391,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     const ohneLinks = text(c).cloneNode(true) as Element;
     ohneLinks.querySelectorAll("a").forEach((a) => a.remove());
     expect(nb(ohneLinks.textContent)).not.toMatch(/\bbeste[nrs]?\b/i);
-    // keine Zinsaussage ohne „laut Bank“, „laut Anbieter“, „laut eigener Angabe“ oder „laut Rezension“ im selben Satz
-    for (const e of text(c).querySelectorAll("p, li")) {
-      if (e.closest("table, aside") || e.querySelector("p")) continue;
-      for (const satz of nb(e.textContent).split(/(?<=[.!?])\s+/)) {
-        if (/Guthabenzins|Zinsen aufs Guthaben|keine Zinsen/.test(satz) && !/laut Bank|laut Anbieter|laut eigener Angabe|nach eigener Angabe|laut Rezension/i.test(satz)) expect.fail(`Zins ohne Quelle: ${satz}`);
-      }
-    }
+    expect(nb(c.textContent)).not.toContain("laut Anbieter");
     const woerter = beitrag.split(/\s+/).filter(Boolean).length;
     expect(woerter, `Wörter im Text: ${woerter}`).toBeGreaterThanOrEqual(1800);
     expect(woerter, `Wörter im Text: ${woerter}`).toBeLessThanOrEqual(2800);

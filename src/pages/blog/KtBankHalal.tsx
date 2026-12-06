@@ -85,7 +85,7 @@ const VEROEFFENTLICHT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" }
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT };
 const RECHTSHINWEIS = `Dieser Beitrag dient zu Bildungszwecken und ist keine Bankberatung. Bewertungen und Angaben der Bank wie am ${STAND} gelesen. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben.`;
-const SCHLUSS = { titel: "Ein Girokonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo", knopfText: "Ich möchte starten", ziel: NR_EINS.link!, partner: true };
+const SCHLUSS = { titel: "Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten", knopfText: "Ich möchte starten", ziel: NR_EINS.link!, partner: true };
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -167,8 +167,8 @@ const FRAGEN: Frage[] = [
       </>,
       "Aufsicht führen die BaFin und die Europäische Zentralbank.",
       <>
-        Guthaben auf dem GiroKonto ({extern(KT_QUELLEN.informationsbogen, "Informationsbogen")}) und im {extern(KT_QUELLEN.festgeld, "FestgeldKonto")} sind laut Bank bis 100.000 € über die Entschädigungseinrichtung deutscher Banken
-        gesichert. Das {extern(KT_QUELLEN.beteiligungskonto, "BeteiligungsKonto")} ist laut Bank nicht gesetzlich gesichert.
+        Guthaben auf dem GiroKonto ({extern(KT_QUELLEN.informationsbogen, "Informationsbogen")}) und im {extern(KT_QUELLEN.festgeld, "FestgeldKonto")} sind bis 100.000 € über die Entschädigungseinrichtung deutscher Banken
+        gesichert. Das {extern(KT_QUELLEN.beteiligungskonto, "BeteiligungsKonto")} ist nicht gesetzlich gesichert.
       </>,
       <>
         Was die BaFin zur Bank veröffentlicht hat, steht oben unter „{H.bafin.text}“.
@@ -216,7 +216,7 @@ const FRAGEN: Frage[] = [
     frage: "Hat die KT Bank ein Festgeld?",
     antwort: [
       <>
-        Ja. Das {extern(KT_QUELLEN.festgeld, "FestgeldKonto")} gibt es laut Bank ab 1.000 € mit Laufzeiten von 3 bis 60 Monaten.
+        Ja. Das {extern(KT_QUELLEN.festgeld, "FestgeldKonto")} gibt es ab 1.000 € mit Laufzeiten von 3 bis 60 Monaten.
       </>,
       "Die Konditionen stehen im Festgeldrechner der Bank und hängen von der Laufzeit ab.",
     ],
@@ -225,9 +225,9 @@ const FRAGEN: Frage[] = [
     frage: "Hat die KT Bank ein Goldkonto?",
     antwort: [
       <>
-        Ja. Mit dem {extern(KT_QUELLEN.goldkonto, "GoldKonto")} kaufst du laut Bank digital physisches Gold, schon ab 1 €. Eine Lieferung ist ab 10 g möglich.
+        Ja. Mit dem {extern(KT_QUELLEN.goldkonto, "GoldKonto")} kaufst du digital physisches Gold, schon ab 1 €. Eine Lieferung ist ab 10 g möglich.
       </>,
-      "Aufbewahrung, Kontoführung und Transaktionen kosten laut Bank nichts. Bei einer Lieferung trägst du die Lieferkosten. Verwahrt wird das Gold in Hochsicherheitstresoren in Deutschland.",
+      "Aufbewahrung, Kontoführung und Transaktionen kosten nichts. Bei einer Lieferung trägst du die Lieferkosten. Verwahrt wird das Gold in Hochsicherheitstresoren in Deutschland.",
     ],
   },
 ];
@@ -304,7 +304,7 @@ const KtBankHalal = () => (
       <Fliesstext>
         <p data-antwort-zuerst="">
           KT Bank Erfahrungen: Im {extern(KT_QUELLEN.appStore, "App Store")} hat die KT Bank {BEWERTUNGEN.appStore.note} von 5 Sternen aus {BEWERTUNGEN.appStore.anzahl} Bewertungen, bei{" "}
-          {extern(KT_QUELLEN.trustpilot, "Trustpilot")} {BEWERTUNGEN.trustpilot.note} aus {BEWERTUNGEN.trustpilot.anzahl} (Stand {STAND}). Zinsen aufs Guthaben zahlt sie laut Bank nicht. In
+          {extern(KT_QUELLEN.trustpilot, "Trustpilot")} {BEWERTUNGEN.trustpilot.note} aus {BEWERTUNGEN.trustpilot.anzahl} (Stand {STAND}). Zinsen aufs Guthaben zahlt sie nicht. In
           meinem Vergleich von {giroAnzahl} Girokonten liegt sie auf Platz {KT_PLATZ}.
         </p>
       </Fliesstext>
@@ -318,7 +318,7 @@ const KtBankHalal = () => (
               {BEWERTUNGEN.finanztip.berichte} Berichte positiv.
             </li>
             <li>
-              <strong>Lob:</strong> Kunden loben vor allem die Beratung und die Mitarbeiter. Das Konto kostet laut Bank 0 € im Monat.
+              <strong>Lob:</strong> Kunden loben vor allem die Beratung und die Mitarbeiter. Das Konto kostet 0 € im Monat.
             </li>
             <li>
               <strong>Kritik:</strong> Kunden nennen schwere Erreichbarkeit, eine lange Kontoeröffnung und Probleme mit der App. Apple Pay fehlt.
@@ -457,14 +457,14 @@ const KtBankHalal = () => (
         <H2 id={H.kosten.id}>{H.kosten.text}</H2>
         <Fliesstext>
           <p>
-            Das {extern(KT_QUELLEN.girokonto, "GiroKonto")} kostet laut Bank 0 € im Monat. Einen Dispo gibt es nicht. Die Bank schreibt: „Kostenlos bedeutet bei uns kostenlos“.
+            Das {extern(KT_QUELLEN.girokonto, "GiroKonto")} kostet 0 € im Monat. Einen Dispo gibt es nicht. Die Bank schreibt: „Kostenlos bedeutet bei uns kostenlos“.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel="Merkmal"
             kompakt
-            beschriftung="Das Girokonto der KT Bank: Kontoführung, Zinsen laut Anbieter, Dispo, Karten, Apple Pay und Bargeld"
+            beschriftung="Das Girokonto der KT Bank: Kontoführung, Zinsen, Dispo, Karten, Apple Pay und Bargeld"
             spalten={["KT Bank"]}
             zeilen={KOSTEN_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: [z.werte[0]] }))}
             quelle={`Angaben der Anbieter laut meinem Girokonto-Vergleich, Stand ${AKTUALISIERT.text}.`}
@@ -476,7 +476,7 @@ const KtBankHalal = () => (
             Fremdwährung kostet das 1,50 %.
           </p>
           <p>
-            Drei Bargeldauszahlungen im Monat in Euro sind kostenfrei, jede weitere kostet 3,00 €. An mehr als 2.500 Euronet-Automaten in Deutschland hebst du mit der Karte laut Bank kostenfrei ab.
+            Drei Bargeldauszahlungen im Monat in Euro sind kostenfrei, jede weitere kostet 3,00 €. An mehr als 2.500 Euronet-Automaten in Deutschland hebst du mit der Karte kostenfrei ab.
           </p>
           <p>
             {KT_MINUS.einzahlen ? "Bargeld einzahlen geht nicht. Geld kommt nur per Überweisung von einem anderen Konto auf dein KT-Konto." : ""} Überweisungen im Online-Banking kosten nichts, in der Filiale
@@ -490,7 +490,7 @@ const KtBankHalal = () => (
       <section>
         <H2 id={H.eroeffnen.id}>{H.eroeffnen.text}</H2>
         <Fliesstext>
-          <p>Das GiroKonto eröffnest du laut Bank komplett online, in rund 10 Minuten.</p>
+          <p>Das GiroKonto eröffnest du komplett online, in rund 10 Minuten.</p>
           <p>Du bestätigst dich per Video-Ident mit Personalausweis oder Reisepass, oder per Konto-Ident über das Online-Banking deines bisherigen Kontos.</p>
           <p>Laut Bank reicht zur Eröffnung ein Geldeingang von nur 1 €.</p>
           <p>Mit dem kostenlosen Kontowechselservice informiert die Bank deine Zahlungspartner über die neue Bankverbindung.</p>
@@ -503,7 +503,7 @@ const KtBankHalal = () => (
         <H2 id={H.sicher.id}>{H.sicher.text}</H2>
         <Fliesstext>
           <p>
-            Dein Geld auf dem GiroKonto ist laut Bank bis 100.000 € je Kunde gesichert, über die Entschädigungseinrichtung deutscher Banken. Das steht im{" "}
+            Dein Geld auf dem GiroKonto ist bis 100.000 € je Kunde gesichert, über die Entschädigungseinrichtung deutscher Banken. Das steht im{" "}
             {extern(KT_QUELLEN.informationsbogen, "Informationsbogen für den Einleger")}.
           </p>
           <p>
@@ -587,7 +587,7 @@ const KtBankHalal = () => (
         <Fliesstext>
           <p>Die KT Bank passt, wenn du Geld nur lagern willst und eine islamische Bank möchtest. Dann ist sie meine Empfehlung.</p>
           <p>
-            Als Zweitkonto kostet sie laut Bank 0 € im Monat.
+            Als Zweitkonto kostet sie 0 € im Monat.
             {KT_MINUS.pay && /^\d+$/.test(w(kt, "abhebungen")) ? ` Als Hauptkonto fehlt dir einiges: Apple Pay und Google Pay gibt es nicht, und kostenlos abheben kannst du nur ${w(kt, "abhebungen")} Mal im Monat.` : ""}
           </p>
           <p>
@@ -601,7 +601,7 @@ const KtBankHalal = () => (
         <Fliesstext>
           <p>
             Die <NameLink datenId={NR_EINS.id} name="Norisbank" /> liegt in meinem Vergleich auf Platz {platzVon(NR_EINS.id)} von {giroAnzahl}. Das Konto kostet {istNull(geld(w(NR_EINS, "kontofuehrung"))) ? "0 €" : geld(w(NR_EINS, "kontofuehrung"))} im Monat.
-            {NR_EINS_ZINS_UND_DISPO ? " Sie zahlt laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : ""}
+            {NR_EINS_ZINS_UND_DISPO ? " Sie zahlt keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : ""}
           </p>
           <p>
             Anders als bei der KT Bank hebst du dort ohne Grenze kostenlos Bargeld ab. Du zahlst mit Apple Pay oder Google Pay, und einzahlen kannst du kostenlos an Automaten der Deutschen Bank.
@@ -617,7 +617,7 @@ const KtBankHalal = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_ZINS_UND_DISPO ? "Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag." : undefined}
+        satz={NR_EINS_ZINS_UND_DISPO ? "Ohne Guthabenzinsen und ohne Dispo ab Start." : undefined}
         knopfText={`Zur ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

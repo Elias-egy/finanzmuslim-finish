@@ -97,7 +97,7 @@ const AUSZEICHNUNGEN = { nummerEins: "Bestes Geschäftskonto" };
 
 /**
  * SEO107 (06.12.2026, Bauliste L05): „kontist alternative“ (140) und „qonto alternative“ (110) als eine Frage, Antwort nur aus den Daten des Vergleichs:
- * Zahl der Tarife je Haus, ab wie viel Euro, und wer vorn liegt. Zinsen nur „laut Anbieter“ und nur, wenn die Daten „gut“ führen; kein Halal-Urteil.
+ * Zahl der Tarife je Haus, ab wie viel Euro, und wer vorn liegt. Zinsen nur, wenn die Daten „gut“ führen; kein Halal-Urteil.
  * Die zwei vordersten Häuser nehmen weder Kontist noch Qonto selbst.
  */
 const alternativenFrage = () => {
@@ -110,7 +110,7 @@ const alternativenFrage = () => {
   const gratis = vorn.every((a) => a.werte.kontofuehrung === "0 €");
   return {
     frage: "Welche Alternativen gibt es zu Kontist und Qonto?",
-    antwort: `${tarife("kontist").length} Tarife von Kontist und ${tarife("qonto").length} von Qonto stehen in unserem Vergleich${ab0("kontist") && ab0("qonto") ? ", jeweils der kleinste für 0 € im Monat" : ""}. Vorn liegen ${geschaeftsName(eins)} und ${geschaeftsName(zwei)}${gratis ? ", beide mit 0 € Kontoführung" : ""}${zinsfrei ? ", laut Anbieter ohne Zinsen aufs Guthaben" : ""}. ${geschaeftsName(eins)} ist für ${fuerWen(eins)}, ${geschaeftsName(zwei)} für ${fuerWen(zwei)}.`,
+    antwort: `${tarife("kontist").length} Tarife von Kontist und ${tarife("qonto").length} von Qonto stehen in unserem Vergleich${ab0("kontist") && ab0("qonto") ? ", jeweils der kleinste für 0 € im Monat" : ""}. Vorn liegen ${geschaeftsName(eins)} und ${geschaeftsName(zwei)}${gratis ? ", beide mit 0 € Kontoführung" : ""}${zinsfrei ? ", ohne Zinsen aufs Guthaben" : ""}. ${geschaeftsName(eins)} ist für ${fuerWen(eins)}, ${geschaeftsName(zwei)} für ${fuerWen(zwei)}.`,
   };
 };
 

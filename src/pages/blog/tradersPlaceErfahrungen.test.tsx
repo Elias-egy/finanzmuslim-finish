@@ -22,7 +22,7 @@ const NOCH_NICHT_EINGEHAENGT = new Set<string>([]);
 /**
  * SEO107 Nacht, Bau-Helfer N1 (06.12.2026): /blog/traders-place-erfahrungen (Zeile N01), Art Anbieter-Beitrag Erfahrungen (05-system.md 3.3), im Aufbau von ktBankHalal.test.tsx.
  * Schnitt und Zahl je Quelle im ersten Absatz, Kundenstimmen mit Quelle und Datum (höchstens drei Zitate je Quelle, unter 25 Wörtern, ohne Namen),
- * Kosten und Platz aus den Daten, Zinsen nur laut Anbieter, kein Halal-Urteil, keine Prämie, keine „getestet“-Aussage, Aufrufe zur Nr. 1 des Depot-Vergleichs (nicht zu Traders Place).
+ * Kosten und Platz aus den Daten, Zinsen als klare Tatsache ohne „laut Anbieter“, kein Halal-Urteil, keine Prämie, keine „getestet“-Aussage, Aufrufe zur Nr. 1 des Depot-Vergleichs (nicht zu Traders Place).
  */
 describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
   beforeAll(() => {
@@ -71,12 +71,12 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/getestet|meine Erfahrung/);
   });
 
-  it("Antwort zuerst: erster Absatz mit Schnitt und Zahl je Quelle, Stand, Zins laut Anbieter und Platz aus den Daten, Links auf die Quellen", () => {
+  it("Antwort zuerst: erster Absatz mit Schnitt und Zahl je Quelle, Stand, Zins und Platz aus den Daten, Links auf die Quellen", () => {
     const c = zeige();
     const erste = text(c).querySelector("p")!;
     expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
     expect(nb(erste.textContent)).toBe(
-      `Traders Place Erfahrungen: Die App hat im App Store 4,4 von 5 Sternen aus 2.240 Bewertungen, der Anbieter bei Trustpilot 2,2 aus 264 (Stand 06.12.2026). Zinsen aufs Guthaben zahlt das Verrechnungskonto laut Anbieter nicht. In meinem Vergleich von ${depotAnzahl} Depots liegt es auf Platz ${platz}.`,
+      `Traders Place Erfahrungen: Die App hat im App Store 4,4 von 5 Sternen aus 2.240 Bewertungen, der Anbieter bei Trustpilot 2,2 aus 264 (Stand 06.12.2026). Zinsen aufs Guthaben zahlt das Verrechnungskonto nicht. In meinem Vergleich von ${depotAnzahl} Depots liegt es auf Platz ${platz}.`,
     );
     expect(nb(erste.textContent).length).toBeLessThan(300);
     expect(BEWERTUNGEN.appStore).toEqual({ note: "4,4", anzahl: "2.240" });
@@ -258,13 +258,13 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     expect(zeilen.get("Depotführende Bank")).toBe("Baader Bank AG");
     expect(zeilen.has("Platz im Vergleich")).toBe(false);
     const t = nb(s.textContent);
-    expect(t).toContain("Die Depotführung kostet laut Anbieter 0 €.");
+    expect(t).toContain("Die Depotführung kostet 0 €.");
     expect(t).toContain("mit „Handle ab € 0,-“ zuzüglich marktüblicher Spreads");
     expect(s.querySelector(`a[href="${TP_QUELLEN.startseite}"]`)).not.toBeNull();
     expect(tabelle.closest("figure")!.textContent).toContain("Angaben der Anbieter laut meinem Depot-Vergleich, Stand 06.12.2026.");
   });
 
-  it("Finanzfluss, Zinsen, Übertrag, Bank: Zahlen aus den Quellen, Zins nur laut Anbieter mit dem Satz des Vergleichs, Bank aus den Daten, Datum je Kundenstimme", () => {
+  it("Finanzfluss, Zinsen, Übertrag, Bank: Zahlen aus den Quellen, Zins mit dem Satz des Vergleichs, Bank aus den Daten, Datum je Kundenstimme", () => {
     const c = zeige();
     const ff = nb(abschnitt(c, H.finanzfluss.id).textContent);
     expect(ff).toContain("auf Platz 1, mit der Note sehr gut (4,7). Die Liste umfasst 74 Produkte, Stand 5. Dezember 2026.");
@@ -273,8 +273,8 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     const z = nb(abschnitt(c, H.zinsen.id).textContent);
     const satz = zinsHinweis("depot", depotAnzeige.find((a) => a.id === TP_ID)!);
     expect(satz).toBe("Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen. Zinsen gibt es nur auf dem Zinskonto: Eröffne es nicht.");
-    expect(z).toContain("Laut Anbieter zahlt das Verrechnungskonto keine Zinsen aufs Guthaben.");
-    expect(z).toContain(`Laut Anbieter gilt: ${satz}`);
+    expect(z).toContain("Das Verrechnungskonto zahlt keine Zinsen aufs Guthaben.");
+    expect(z).toContain(satz);
     expect(z).toContain("Die Höhe der Zinsen dort nenne ich nicht");
     expect(z).not.toMatch(/\d,\d+ ?%\s+(p\. ?a\.|Zinsen)/);
     const u = abschnitt(c, H.uebertrag.id);
@@ -284,7 +284,7 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     const b = nb(abschnitt(c, H.sicher.id).textContent);
     expect(werte(TP_ID).bank).toBe("Baader Bank AG");
     expect(b).toContain("ein deutsches Wertpapierinstitut");
-    expect(b).toContain("führt laut Anbieter die Baader Bank AG");
+    expect(b).toContain("führt die Baader Bank AG");
     expect(b).toContain("Zur Einlagensicherung habe ich auf der Startseite keine Angabe gefunden.");
     expect(abschnitt(c, H.sicher.id).querySelector(`a[href="${TP_QUELLEN.startseite}"]`)).not.toBeNull();
   });
@@ -298,7 +298,7 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     expect(n.halalSukuk).toBe("2 von 3");
     expect(n.halalEdelmetalle).toBe("7 von 7");
     expect(t).toContain("Ein Halal-Urteil gebe ich nicht ab.");
-    expect(t).toContain("Laut Anbieter zahlt das Verrechnungskonto keine Zinsen aufs Guthaben.");
+    expect(t).toContain("Das Verrechnungskonto zahlt keine Zinsen aufs Guthaben.");
     expect(t).toContain("kaufst du bei Traders Place 9 der 12 Halal-ETFs und Fonds, 2 der 3 Sukuk und alle 7 Gold- und Silber-ETCs.");
     expect(t).toContain("Grundlage ist die Wertpapiersuche des Anbieters vom 16.10.2026.");
     expect(t.replace("Ein Halal-Urteil gebe ich nicht ab.", "")).not.toMatch(/haram|Pflicht|erlaubt|verboten|Fatwa|Gelehrt|Hourani|zulässig|konform/i);
@@ -328,19 +328,19 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     expect(s.querySelector('[data-vorlage="aufruf-satz"] a')!.getAttribute("href")).toBe("/vergleich/depot");
   });
 
-  it("FAQ: Antworten mit Zahl und Quelle, Kosten aus den Daten, Zins laut Anbieter, keine Prämie", () => {
+  it("FAQ: Antworten mit Zahl und Quelle, Kosten aus den Daten, Zins ohne „laut Anbieter“, keine Prämie", () => {
     const c = zeige();
     const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;
     const f = nb(faq.textContent);
     expect(f).toContain("Traders Place nennt sich auf der Startseite ein deutsches Wertpapierinstitut.");
     expect(f).toContain("Bei Trustpilot hat Traders Place 2,2 von 5 Sternen aus 264 Bewertungen (Stand 06.12.2026).");
     expect(f).toContain("47 % der Bewertungen geben einen Stern, 30 % fünf Sterne.");
-    expect(f).toContain("Laut Anbieter kostet die Depotführung 0 €. Die Order kostet 0,95 € je Order unter 500 €, ab 500 €: 0 €.");
+    expect(f).toContain("Die Depotführung kostet 0 €. Die Order kostet 0,95 € je Order unter 500 €, ab 500 €: 0 €.");
     expect(f).toContain("Die Sparrate liegt laut meinem Vergleich bei 1 € bis 7.500 €.");
     expect(f).toContain("Im App Store steht die App bei 4,4 von 5 Sternen aus 2.240 Bewertungen (Stand 06.12.2026).");
     expect(f).toContain(`Traders Place liegt in meinem Vergleich auf Platz ${platz} von ${depotAnzahl} Depots. Auf Platz 1 steht ${nrEins.name}.`);
     expect(f).toContain("In meinem Vergleich führe ich bei Traders Place keine Prämie.");
-    expect(f).toContain("Laut Anbieter zahlt das Verrechnungskonto keine Zinsen aufs Guthaben.");
+    expect(f).toContain("Das Verrechnungskonto zahlt keine Zinsen aufs Guthaben.");
     for (const q of [TP_QUELLEN.startseite, TP_QUELLEN.trustpilot, TP_QUELLEN.appStore]) expect(faq.querySelector(`a[href="${q}"]`), q).not.toBeNull();
   });
 
@@ -363,13 +363,8 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     const ohneLinks = text(c).cloneNode(true) as Element;
     ohneLinks.querySelectorAll("a").forEach((a) => a.remove());
     expect(nb(ohneLinks.textContent)).not.toMatch(/\bbeste[nrs]?\b/i);
-    // keine Zinsaussage ohne „laut Bank“, „laut Anbieter“, „laut eigener Angabe“ oder „laut Rezension“ im selben Satz
-    for (const e of text(c).querySelectorAll("p, li")) {
-      if (e.closest("table, aside") || e.querySelector("p")) continue;
-      for (const satz of nb(e.textContent).split(/(?<=[.!?])\s+/)) {
-        if (/Guthabenzins|Zinsen aufs Guthaben|keine Zinsen/.test(satz) && !/laut Bank|laut Anbieter|laut eigener Angabe|nach eigener Angabe|laut Rezension/i.test(satz)) expect.fail(`Zins ohne Quelle: ${satz}`);
-      }
-    }
+    // SEO113-01 (Elias): Zinsaussagen stehen als klare Tatsache, nie mit „laut Anbieter“
+    expect(nb(text(c).textContent)).not.toMatch(/laut Anbieter/i);
     const woerter = beitrag.split(/\s+/).filter(Boolean).length;
     expect(woerter, `Wörter im Text: ${woerter}`).toBeGreaterThanOrEqual(1800);
     expect(woerter, `Wörter im Text: ${woerter}`).toBeLessThanOrEqual(2800);

@@ -190,26 +190,28 @@ describe("/blog/halal-aktien", () => {
     expect(text(c).querySelectorAll('a[href="/vergleich/screening-apps"]').length).toBe(1);
   });
 
-  it("Zinsaussagen zu Anbietern tragen „laut Anbieter“: Antwort zuerst, Kaufen, Traden, Schluss, Karte rechts, Meta", () => {
+  it("Zinsaussagen stehen ohne „laut Anbieter“: Antwort zuerst, Kaufen, Traden, Schluss, Karte rechts, Meta", () => {
     const c = zeige();
-    expect(META).toMatch(/laut Anbieter ohne Zinsen/);
-    expect(nb(text(c).querySelector("p")!.textContent)).toMatch(/laut Anbieter ohne Zinsen/);
+    expect(META).toMatch(/ohne Zinsen/);
+    expect(META).not.toMatch(/laut Anbieter/i);
+    expect(nb(text(c).querySelector("p")!.textContent)).not.toMatch(/laut Anbieter/i);
     for (const p of c.querySelectorAll("p, h2, h3, a, button, li")) {
       if (p.closest("nav, header, [data-vorlage='inhalt'], table")) continue;
       if (p.querySelector("p, li, a")) continue;
       const s = nb(p.textContent);
       if (/ohne Zinsen|0 % Zinsen|Zinsen aufs Guthaben/.test(s) && !/Zinsen und dem|Zinsen, in/.test(s)) {
         if (/^Antwort/.test(s)) continue;
-        expect(s, s).toMatch(/laut Anbieter|Laut Anbieter/);
+        expect(s, s).not.toMatch(/laut Anbieter/i);
       }
     }
-    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toMatch(/laut Anbieter ohne Zinsen/);
+    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toContain("Halal Aktien kaufen ohne Zinsen aufs Guthaben: mein Platz 1 unter den Depots");
+    expect(nb(c.textContent)).not.toMatch(/laut Anbieter/i);
   });
 
   it("Zahlen aus den Daten: Zählung der Depots ohne Zinsen, Order und Halal-ETF-Zahl der drei vorderen Depots, Aktienfonds und Kosten, Positionen des ETFs, Sparplan ab", () => {
     const c = zeige();
     const t = nb(c.textContent);
-    expect(t).toContain(`${depotOhneZinsen} der ${depotAnzahl} Depots aus unserem Vergleich kannst du laut Anbieter ohne Zinsen nutzen.`);
+    expect(t).toContain(`${depotOhneZinsen} der ${depotAnzahl} Depots aus unserem Vergleich kannst du ohne Zinsen nutzen.`);
     const tabelle = abschnitt(c, H.kaufen.id).querySelector("table")!;
     expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Depot", "Order", "Halal ETFs und Fonds"]);
     expect([...tabelle.querySelectorAll("th, td")].filter((x) => /Platz/.test(nb(x.textContent)))).toEqual([]);
@@ -227,7 +229,7 @@ describe("/blog/halal-aktien", () => {
     expect(t).toContain(`${etfListe[0].name} laut justETF ${etfListe[0].positionen}`);
     const etfTabelle = abschnitt(c, H.etf.id).querySelector("table")!;
     expect(nb(etfTabelle.textContent)).toContain(`beim ${etfListe[0].name} ${etfListe[0].positionen}`);
-    expect(nb(abschnitt(c, H.kaufen.id).textContent)).toContain(`Laut Anbieter gilt bei ${NR1.name}: Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen.`);
+    expect(nb(abschnitt(c, H.kaufen.id).textContent)).toContain(`Bei ${NR1.name} gilt: Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen.`);
   });
 
   it("Regeln: Wortverbote, kein Gedankenstrich, kein „beste“ außer in Linktexten, Absätze höchstens 240 Zeichen, keine neuen Stichwörter, Länge", () => {

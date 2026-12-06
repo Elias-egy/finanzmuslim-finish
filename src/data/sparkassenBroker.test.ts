@@ -13,7 +13,7 @@ describe("/sparkassen-broker", () => {
     expect(NR1.halal.map((z) => z.wert)).toEqual([w.halalEtfsFonds, w.halalSukuk, w.halalEdelmetalle].map(String));
   });
 
-  it("beide Depots sind laut Anbieter-Beleg ohne Zinsen nutzbar und haben einen Satz dazu", () => {
+  it("beide Depots sind ohne Zinsen nutzbar und haben einen Satz dazu", () => {
     for (const d of [NR1, NR2]) {
       expect(depotAnzeige.find((a) => a.id === d.id)!.werte.zinsfreiAbStart).toBe("gut");
       expect(d.zinsen.length).toBeGreaterThan(10);

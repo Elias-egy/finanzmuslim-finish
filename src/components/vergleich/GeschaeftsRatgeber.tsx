@@ -134,8 +134,8 @@ export const GeschaeftsRatgeber = ({
       <RText>
         Für diesen Vergleich haben wir {geschaeftsAnzahl} Geschäftskonten von {geschaeftsAnbieter} Anbietern angesehen. Bei
         jedem zählen vier Dinge: Zinsen auf dem Guthaben, Dispo ab Start, eine Karte ohne Kredit und die Kosten. Bei{" "}
-        {geschaeftsOhneZinsen} der {geschaeftsAnzahl} Konten schreibt der Anbieter selbst, dass das Hauptkonto keinen
-        Guthabenzins zahlt.
+        {geschaeftsOhneZinsen} der {geschaeftsAnzahl} Konten zahlt das Hauptkonto keinen
+        Guthabenzins.
         {geschaeftsOffen > 0 && ` Bei ${geschaeftsOffen} steht der Zins auf „Offen“, und wir fragen nach.`}
       </RText>
       {/* VG22 (SEO99, vg22/seo-vergleiche.md 1.3): Tabelle „Geschäftskonto halal: die drei Merkmale“ im ersten Abschnitt. Nur Werte aus den Daten
@@ -228,7 +228,7 @@ export const GeschaeftsRatgeber = ({
       <RH2 id="konten-im-test">Konten im Test: Welches Geschäftskonto passt zu Muslimen?</RH2>
       <RText>
         Hier stehen die {zahlwort(geschaeftsTop.length)} Anbieter, die in unserem Vergleich vorn liegen, jeder mit seinem besten Konto. Bei
-        allen gibt es laut Anbieter keine Zinsen auf dem Guthaben und keinen Dispo ab Start.
+        allen gibt es keine Zinsen auf dem Guthaben und keinen Dispo ab Start.
       </RText>
       {geschaeftsTop.map((a) => {
         const marke = siegerKasten && a.id === siegerKasten.id ? auszeichnung : null;

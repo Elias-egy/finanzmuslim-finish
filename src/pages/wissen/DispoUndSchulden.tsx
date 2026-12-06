@@ -41,7 +41,7 @@ const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
 const SCHLUSS = {
-  titel: "Ein Girokonto, laut Anbieter ohne Dispo ab Start",
+  titel: "Raus aus dem Dispo: ein Konto ohne Dispo und ohne Zinsen, für jeden kostenlos",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -66,7 +66,7 @@ export const DATEN_AUSSAGEN = {
 /** H1: Hauptwort „Dispo kündigen“ vorn (Bauliste L31), das Jahr nur in der H1 (05-system Regel 4, Muslim-Thema). */
 export const TITEL = "Dispo kündigen 2026: Die zwei Wege aus dem Minus";
 export const TITLE_TAG = "Dispo kündigen: Die zwei Wege aus dem Minus";
-export const META = `Dispo kündigen: Auf null zu kommen reicht nicht. ${giroOhneDispo} von ${giroAnzahl} Girokonten räumen dir laut Anbieter ab Start keinen Dispo ein. Sieh die zwei Wege aus dem Minus.`;
+export const META = `Dispo kündigen: Auf null zu kommen reicht nicht. ${giroOhneDispo} von ${giroAnzahl} Girokonten räumen dir ab Start keinen Dispo ein. Sieh die zwei Wege aus dem Minus im Überblick.`;
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -239,7 +239,7 @@ const DispoUndSchulden = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Dispo kündigen: Auf null zu kommen reicht nicht, du kündigst den Rahmen. {giroOhneDispo} von {giroAnzahl} Konten räumen dir laut Anbieter ab Start keinen Dispo ein.
+          Dispo kündigen: Auf null zu kommen reicht nicht, du kündigst den Rahmen. {giroOhneDispo} von {giroAnzahl} Konten räumen dir ab Start keinen Dispo ein.
         </p>
         <p>
           Alle {giroAnzahl} Konten mit Kosten und Karten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
@@ -290,7 +290,7 @@ const DispoUndSchulden = () => (
           <p>
             Welche Fehler am Anfang Geld kosten, steht unter <TL to="/blog/haeufige-fehler">{beitragName("/blog/haeufige-fehler")}</TL>.
           </p>
-          <p>Der Weg heraus: vom Kontokorrentkonto auf ein Girokonto wechseln. Ohne eingeräumten Dispo kommst du kaum ins Minus.</p>
+          <p>Der Weg heraus: vom Kontokorrentkonto auf ein Girokonto wechseln. Ohne Dispo kommst du kaum ins Minus.</p>
         </Fliesstext>
       </section>
 
@@ -448,7 +448,7 @@ const DispoUndSchulden = () => (
           <p>Der Dispo entsteht selten durch eine große Ausgabe. Meist sind es drei kleine in einem Monat, in dem etwas kaputtgeht.</p>
           <ul>
             <li>Bau eine Rücklage auf, die etwa drei Monatsausgaben deckt, auf einem eigenen Konto ohne Karte.</li>
-            <li>Führ ein Girokonto ohne eingeräumten Dispo. Ohne Rahmen kommst du kaum ins Minus.</li>
+            <li>Führ ein Girokonto ohne Dispo. Ohne Rahmen kommst du kaum ins Minus.</li>
             <li>Leg Ausgaben, die sicher kommen, monatlich zurück: Versicherung, Reparaturen, Autosteuer, Reisen.</li>
             <li>
               Aktiviere bei der Kreditkarte keine Teilzahlung, sie arbeitet mit Zinsen. Mehr dazu unter <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>.
@@ -468,7 +468,7 @@ const DispoUndSchulden = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${platzVon(NR_EINS.id)} von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_OHNE_DISPO ? `${NR_EINS.name}: kein Dispo ab Start, laut Anbieter.` : undefined}
+        satz={NR_EINS_OHNE_DISPO ? `${NR_EINS.name}: kein Dispo ab Start.` : undefined}
         knopfText={`Zur ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

@@ -100,6 +100,8 @@ describe("/blog/kreditkarte-halal", () => {
       expect(k.textContent).toBe("Ich möchte starten");
       expect(k.getAttribute("href")).toBe(NR_EINS.link);
     }
+    for (const sel of ['[data-vorlage="schluss-aufruf"]', '[data-vorlage="aufruf-rechts"]']) expect(nb(c.querySelector(sel)!.textContent), sel).toContain("Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten");
+    expect(nb(c.textContent)).not.toContain("laut Anbieter");
     expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
     for (const a of c.querySelectorAll('a[href^="/out/"]')) expect(a.getAttribute("rel")).toBe("sponsored nofollow");
     for (const img of c.querySelectorAll("img")) {

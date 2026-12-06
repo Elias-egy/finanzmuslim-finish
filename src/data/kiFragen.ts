@@ -75,7 +75,7 @@ export const depotKiFragen = (): KiFrage[] => {
     id: "welches-depot-ist-halal",
     nr: 3,
     frage: "Welches Depot ist halal in Deutschland?",
-    antwort: `${DEPOT_HALAL_SATZ} ${depotOhneZinsen} der ${depotAnzahl} Depots kannst du laut Anbieter ohne Zinsen nutzen${erster ? `, vorn liegt ${erster.name}` : ""}.`,
+    antwort: `${DEPOT_HALAL_SATZ} ${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen${erster ? `, vorn liegt ${erster.name}` : ""}.`,
   });
   /* Die meisten Halal-ETFs und Fonds unter den Depots ohne Zinsen, in der Reihenfolge der Liste. */
   const ohne = depotReihe.filter((a) => a.werte.zinsfreiAbStart === "gut" && zahl(a, "halalEtfsFonds"));
@@ -89,7 +89,7 @@ export const depotKiFragen = (): KiFrage[] => {
       nr: 15,
       frage: "Bei welchem Depot bekomme ich die meisten Halal-ETFs?",
       kurz: "Bei welchem Depot die meisten Halal-ETFs?",
-      antwort: `${max === von ? `Alle ${von}` : `${max} der ${von}`} Halal-ETFs und Fonds aus unserem Vergleich kaufst du bei ${namen(nm)}${nm.length > 2 ? " Depots" : ""}, laut Anbieter ohne Zinsen aufs Guthaben.`,
+      antwort: `${max === von ? `Alle ${von}` : `${max} der ${von}`} Halal-ETFs und Fonds aus unserem Vergleich kaufst du bei ${namen(nm)}${nm.length > 2 ? " Depots" : ""}, ohne Zinsen aufs Guthaben.`,
     });
   }
   const hinweis = erster ? zinsHinweis("depot", erster) : undefined;
@@ -131,7 +131,7 @@ export const giroKiFragen = (): KiFrage[] => {
       nr: 43,
       frage: "Welches Girokonto ohne Zinsen hat gerade einen Neukundenbonus?",
       kurz: "Girokonto ohne Zinsen mit Neukundenbonus",
-      antwort: `Die BBBank zahlt Neukunden laut ihrer Seite ${BBBANK_PRAEMIE.betrag} € Startprämie zum ${bb.produkt} Konto, das laut Anbieter ohne Zinsen aufs Guthaben läuft${p ? `. Im Vergleich steht es auf Platz ${p}` : ""}.`,
+      antwort: `Die BBBank zahlt Neukunden laut ihrer Seite ${BBBANK_PRAEMIE.betrag} € Startprämie zum ${bb.produkt} Konto, das ohne Zinsen aufs Guthaben läuft${p ? `. Im Vergleich steht es auf Platz ${p}` : ""}.`,
     });
   }
   const noris = girokontoAnzeige.find((a) => a.id === "norisbank-top-girokonto");
@@ -143,7 +143,7 @@ export const giroKiFragen = (): KiFrage[] => {
       id: "norisbank-fuer-muslime",
       nr: 44,
       frage: "Ist die norisbank für Muslime geeignet?",
-      antwort: `Die Norisbank zahlt laut Anbieter keinen Zins auf das Guthaben des ${noris.produkt}s${dispo}${/^0\s?€$/.test(String(noris.werte.kontofuehrung ?? "").trim()) ? ", die Kontoführung kostet 0 € ohne Bedingung" : ""}.${hinweis ? ` ${hinweis}` : ""}${p ? ` Im Vergleich steht sie auf Platz ${p}.` : ""}`,
+      antwort: `Die Norisbank zahlt keinen Zins auf das Guthaben des ${noris.produkt}s${dispo}${/^0\s?€$/.test(String(noris.werte.kontofuehrung ?? "").trim()) ? ", die Kontoführung kostet 0 € ohne Bedingung" : ""}.${hinweis ? ` ${hinweis}` : ""}${p ? ` Im Vergleich steht sie auf Platz ${p}.` : ""}`,
     });
   }
   return f;
@@ -201,7 +201,7 @@ export const sparplanKiFragen = (): KiFrage[] => {
       nr: 22,
       frage: "Welche App ist für Muslime am besten, um in ETFs zu investieren?",
       kurz: "Welche App für ETFs?",
-      antwort: `Unter den ersten 5 unseres ETF-Sparplan-Vergleichs hat ${beste.name} die beste Bewertung im App Store, ${ios.replace(" / ", " von ")}${android ? `, bei Google Play ${android.replace(" / ", " von ")}` : ""}, und dein Guthaben bleibt dort laut Anbieter ohne Zinsen.`,
+      antwort: `Unter den ersten 5 unseres ETF-Sparplan-Vergleichs hat ${beste.name} die beste Bewertung im App Store, ${ios.replace(" / ", " von ")}${android ? `, bei Google Play ${android.replace(" / ", " von ")}` : ""}, und dein Guthaben bleibt dort ohne Zinsen.`,
     });
   }
   return f;
@@ -293,7 +293,7 @@ const ZINS_AUSNAHME: Record<string, { quelle?: ZinsQuelle; satz?: string }> = {
   N26: { quelle: { titel: QUELLE_TITEL.N26, url: "https://n26.com/de-de/tagesgeldkonto", stand: "05.12.2026" } },
   "Hamburger Sparkasse": {
     quelle: { titel: "Hamburger Sparkasse, schriftliche Antwort an uns", stand: "21.09.2026" },
-    satz: "Dein Guthaben auf dem Girokonto wird nicht verzinst. Einen kleinen Überziehungspuffer gibt es laut Bank in der Regel: Verlange bei der Eröffnung eine Überziehungssperre.",
+    satz: "Dein Guthaben auf dem Girokonto wird nicht verzinst. Einen kleinen Überziehungspuffer gibt es in der Regel: Verlange bei der Eröffnung eine Überziehungssperre.",
   },
 };
 
@@ -317,4 +317,4 @@ export const zinsenAbschaltenJeBank = (): ZinsZeile[] =>
 export const ZINSEN_ABSCHALTEN_FRAGE = "Wie kann ich bei meinem Girokonto die Zinsen abschalten?";
 
 export const zinsenAbschaltenAntwort = (): string =>
-  `${giroOhneZinsen} der ${giroAnzahl} Konten in unserem Vergleich kannst du laut Anbieter ohne Zinsen nutzen. Oft laufen Zinsen nur auf einem eigenen Tagesgeld- oder Extra-Konto: Das eröffnest du nicht oder lässt es leer.`;
+  `${giroOhneZinsen} der ${giroAnzahl} Konten in unserem Vergleich kannst du ohne Zinsen nutzen. Oft laufen Zinsen nur auf einem eigenen Tagesgeld- oder Extra-Konto: Das eröffnest du nicht oder lässt es leer.`;

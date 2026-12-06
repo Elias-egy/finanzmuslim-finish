@@ -198,7 +198,7 @@ const graph = () => ({
 });
 
 const SCHLUSS = {
-  titel: "Dein erstes Halal-Depot, laut Anbieter ohne Zinsen aufs Guthaben",
+  titel: "Dein erstes Halal-Depot ohne Zinsen aufs Guthaben: mein Platz 1 unter den Depots",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -231,7 +231,7 @@ const ZinsenImIslam = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Zinsen im Islam: Verboten ist Geld, das nur mehr wird, weil Zeit vergeht. Das Verbot heißt Riba. {depotOhneZinsen} von {depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen.
+          Zinsen im Islam: Verboten ist Geld, das nur mehr wird, weil Zeit vergeht. Das Verbot heißt Riba. {depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen.
         </p>
         <p>
           Welche Depots das sind, steht unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Für dein Girokonto lies{" "}
@@ -480,7 +480,7 @@ const ZinsenImIslam = () => (
           <p>Ja, beim Anlegen: Geprüfte Fonds, Aktien und Gold sind über jedes normale Depot erreichbar. Beim Kredit ist das Angebot dünn.</p>
           <p>
             Was fehlt, ist die Information, nicht das Produkt. In unserem Vergleich nutzt du {depotOhneZinsen} von{" "}
-            {depotAnzahl} Depots laut Anbieter ohne Zinsen, vorn liegt {NR_EINS.name} auf Platz {nr1.platz}.
+            {depotAnzahl} Depots ohne Zinsen, vorn liegt {NR_EINS.name} auf Platz {nr1.platz}.
           </p>
           <p>
             Wie du dein Depot aufbaust, steht unter <TL to="/blog/halal-investieren">Halal investieren</TL>, die Fonds unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
@@ -498,7 +498,7 @@ const ZinsenImIslam = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du laut Anbieter ohne Zinsen.`}
+        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du ohne Zinsen.`}
         knopfText={`Zu ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

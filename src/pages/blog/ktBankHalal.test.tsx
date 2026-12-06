@@ -74,7 +74,7 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
     const platz = giroReihe.findIndex((a) => a.id === "kt-bank-girokonto") + 1;
     expect(nb(erste.textContent)).toBe(
-      `KT Bank Erfahrungen: Im App Store hat die KT Bank 3,7 von 5 Sternen aus 218 Bewertungen, bei Trustpilot 4,0 aus 1.242 (Stand 06.12.2026). Zinsen aufs Guthaben zahlt sie laut Bank nicht. In meinem Vergleich von ${giroAnzahl} Girokonten liegt sie auf Platz ${platz}.`,
+      `KT Bank Erfahrungen: Im App Store hat die KT Bank 3,7 von 5 Sternen aus 218 Bewertungen, bei Trustpilot 4,0 aus 1.242 (Stand 06.12.2026). Zinsen aufs Guthaben zahlt sie nicht. In meinem Vergleich von ${giroAnzahl} Girokonten liegt sie auf Platz ${platz}.`,
     );
     expect(nb(erste.textContent).length).toBeLessThan(300);
     expect(BEWERTUNGEN.appStore).toEqual({ note: "3,7", anzahl: "218" });
@@ -227,10 +227,10 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Merkmal", "KT Bank"]);
     const zeilen = new Map([...tabelle.querySelectorAll("tbody tr")].map((r) => [nb(r.querySelector("th, td")!.textContent), nb(r.querySelector("td")!.textContent)]));
     const kt = werte("kt-bank-girokonto");
-    expect([...zeilen.keys()]).toEqual(["Kontoführung", "Zinsen aufs Guthaben laut Anbieter", "Dispo", "Girocard", "Mastercard", "Apple Pay und Google Pay", "Bargeld abheben", "Bargeld einzahlen"]);
+    expect([...zeilen.keys()]).toEqual(["Kontoführung", "Zinsen aufs Guthaben", "Dispo", "Girocard", "Mastercard", "Apple Pay und Google Pay", "Bargeld abheben", "Bargeld einzahlen"]);
     expect(nb(tabelle.textContent)).not.toMatch(/Platz|\bvon \d{2}\b/);
     expect(zeilen.get("Kontoführung")).toBe(`${String(kt.kontofuehrung).replace(/\s?€/, " €")} im Monat`);
-    expect(zeilen.get("Zinsen aufs Guthaben laut Anbieter")).toBe(zinsKurz("kt-bank-girokonto"));
+    expect(zeilen.get("Zinsen aufs Guthaben")).toBe(zinsKurz("kt-bank-girokonto"));
     expect(kt.zinsfreiAbStart).toBe("gut");
     expect(zeilen.get("Dispo")).toBe("keiner ab Start");
     expect(kt.keinDispoAbStart).toBe("gut");
@@ -276,8 +276,8 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(faq).not.toMatch(/Mannheim/);
     // FAQ „Ist die KT Bank seriös?“ (Prüfung P1 Fund 2 und 3): Lizenz nur mit Jahr und Verivox-Datum, Einlagensicherung genau mit der Ausnahme
     expect(faq).toContain("Die BaFin erteilte ihr 2015 die Vollbanklizenz, laut einem Verivox-Bericht vom 31.03.2015.");
-    expect(faq).toContain("Guthaben auf dem GiroKonto (Informationsbogen) und im FestgeldKonto sind laut Bank bis 100.000 € über die Entschädigungseinrichtung deutscher Banken gesichert.");
-    expect(faq).toContain("Das BeteiligungsKonto ist laut Bank nicht gesetzlich gesichert.");
+    expect(faq).toContain("Guthaben auf dem GiroKonto (Informationsbogen) und im FestgeldKonto sind bis 100.000 € über die Entschädigungseinrichtung deutscher Banken gesichert.");
+    expect(faq).toContain("Das BeteiligungsKonto ist nicht gesetzlich gesichert.");
     expect(faq).not.toContain("Einlagen sind bis 100.000 €");
     const seriös = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((h) => h.textContent === "Ist die KT Bank seriös?")!.parentElement!;
     expect([...seriös.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual([KT_QUELLEN.verivox, KT_QUELLEN.informationsbogen, KT_QUELLEN.festgeld, KT_QUELLEN.beteiligungskonto]);
@@ -286,7 +286,7 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
       return (Array.isArray(j) ? j : [j]).flatMap((k) => k["@graph"] ?? [k]);
     });
     const schema = JSON.stringify(knoten.find((k) => k["@type"] === "FAQPage"));
-    expect(schema).toContain("Das BeteiligungsKonto ist laut Bank nicht gesetzlich gesichert.");
+    expect(schema).toContain("Das BeteiligungsKonto ist nicht gesetzlich gesichert.");
     expect(schema).not.toMatch(/1\. Juli 2015|Einlagen sind bis/);
   });
 
@@ -367,14 +367,14 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(t).toContain(`liegt in meinem Vergleich auf Platz 1 von ${giroAnzahl}`);
     expect(t).toContain("Das Konto kostet 0 € im Monat.");
     expect(String(noris.kontofuehrung)).toMatch(/^0\s?€/);
-    expect(t).toContain("Sie zahlt laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.");
+    expect(t).toContain("Sie zahlt keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.");
     expect(noris.zinsfreiAbStart).toBe("gut");
     expect(noris.keinDispoAbStart).toBe("gut");
     expect(noris.abhebungen).toBe("Unbegrenzt");
     expect(noris.applePay).toBe(true);
     expect(String(noris.bargeldEinzahlen)).toMatch(/Deutschen Bank/);
     expect(t).toContain(`Auf Platz 2 und 3 folgen ${giroReihe[1].name}`);
-    expect(t).not.toContain("Beide zahlen laut Anbieter");
+    expect(t).not.toContain("Beide zahlen keine");
     const link = s.querySelector('a[rel~="sponsored"]')!;
     expect(link.getAttribute("href")).toBe("/out/norisbank");
     expect(link.textContent).toBe("Norisbank*");
@@ -395,17 +395,11 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     const ohneLinks = text(c).cloneNode(true) as Element;
     ohneLinks.querySelectorAll("a").forEach((a) => a.remove());
     expect(nb(ohneLinks.textContent)).not.toMatch(/\bbeste[nrs]?\b/i);
-    // Block 3, Schluss und rechte Karte: Zinsen nur „laut Anbieter“ (Prüfung P1 Fund 5)
-    expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain("Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag.");
-    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Ein Girokonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo");
-    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toContain("laut Anbieter ohne Guthabenzinsen");
-    // keine Zinsaussage ohne „laut Bank“, „laut Anbieter“ oder „nach eigener Angabe“ im selben Satz
-    for (const e of text(c).querySelectorAll("p, li")) {
-      if (e.closest("table, aside") || e.querySelector("p")) continue;
-      for (const satz of nb(e.textContent).split(/(?<=[.!?])\s+/)) {
-        if (/Guthabenzins|Zinsen aufs Guthaben|keine Zinsen/.test(satz) && !/laut Bank|laut Anbieter|nach eigener Angabe|laut Rezension/.test(satz)) expect.fail(`Zins ohne Quelle: ${satz}`);
-      }
-    }
+    // Block 3, Schluss und rechte Karte: kein „laut Anbieter“ (Elias SEO113-01)
+    expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain("Ohne Guthabenzinsen und ohne Dispo ab Start.");
+    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten");
+    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toContain("Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter den Girokonten");
+    expect(nb(c.textContent)).not.toContain("laut Anbieter");
     const woerter = beitrag.split(/\s+/).filter(Boolean).length;
     expect(woerter, `Wörter im Text: ${woerter}`).toBeGreaterThanOrEqual(1800);
     expect(woerter, `Wörter im Text: ${woerter}`).toBeLessThanOrEqual(2800);

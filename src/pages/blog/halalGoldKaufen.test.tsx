@@ -137,14 +137,15 @@ describe("/blog/halal-gold-kaufen", () => {
     expect(t).toContain("sehen Gelehrte unterschiedlich");
   });
 
-  it("Nacharbeit P2a: Urteil im ersten Satz und in der Meta wie alt, Anbieter-Aussagen mit „laut Anbieter“, kein „Goldsparplan“ in einer H2", () => {
+  it("Nacharbeit P2a: Urteil im ersten Satz und in der Meta wie alt, Anbieter-Aussagen ohne „laut Anbieter“, kein „Goldsparplan“ in einer H2", () => {
     const c = zeige();
     expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain("Gold kaufen ist erlaubt, wenn Zahlung und Übergabe zusammenfallen");
     expect(META).toContain("Gold kaufen ist erlaubt, wenn Zahlung und Übergabe zusammenfallen");
     const t = nb(c.querySelector('[data-vorlage="beitragstext"]')!.textContent);
-    expect(t).toContain("Laut Anbieter liegen hinter jedem echte Barren im Tresor");
-    expect(t).toContain("Laut Anbieter liegt hinter den guten echtes Metall im Tresor");
-    expect(t).toContain("Laut Anbieter liegt das Gold im Tresor der Royal Mint");
+    expect(t).toContain("Hinter jedem liegen echte Barren im Tresor");
+    expect(t).toContain("Hinter den guten liegt echtes Metall im Tresor");
+    expect(t).toContain("Das Gold liegt im Tresor der Royal Mint");
+    expect(t).not.toMatch(/laut Anbieter/i);
     expect(t).toContain("Laut INAIA wird der Gold- und Silbersparplan von Minhaj Shari'ah Financial Advisory in Dubai nach den AAOIFI-Kriterien geprüft");
     expect(t).not.toMatch(/INAIA aus Deutschland lässt/);
     for (const h of c.querySelectorAll("h2")) expect(h.textContent, "Hauptwort von /blog/goldsparplan nicht in einer H2").not.toMatch(/goldsparplan/i);

@@ -9,7 +9,7 @@
  * KI-Frage im Ratgeber (`kiFragen.ts`) und deren Tests.
  *
  * Regeln (Regelbuch woerter-und-ton.md, startseite-und-navigation.md Nie; memory halal-plus-leistung-und-niedrige-kosten): eine Zins-Aussage nur,
- * wenn die Daten „gut“ führen (Beleg vom Anbieter in `quellen.zinsfreiAbStart`), immer mit „laut Anbieter“; daneben Leistung und Kosten; kein
+ * wenn die Daten „gut“ führen (Beleg vom Anbieter in `quellen.zinsfreiAbStart`), ohne den Zusatz „laut Anbieter“ (Elias 07.12.2026); daneben Leistung und Kosten; kein
  * Link, kein Kleingedrucktes, kein „der beste“, kein eigenes Halal-Urteil. Höchstens zwei Sätze.
  */
 import type { RohAnbieter } from "./vergleichHelfer";
@@ -53,7 +53,7 @@ const kontofuehrungGiro = (a: RohAnbieter) => {
 /** Girokonto-Vergleich (K1), lange Fassung für die KI-Frage im Ratgeber (`kiFragen.ts`): „Girokonto ohne Zinsen“ als Kaufwort im ersten Satz, Dispo, Kontoführung. */
 export const antwortGirokonto = (a: RohAnbieter): string => {
   const merkmale = ohneZinsen(a)
-    ? `ein Girokonto ohne Zinsen aufs Guthaben${ohneDispo(a) ? " und ohne Dispo ab Start" : ""}, laut Anbieter.`
+    ? `ein Girokonto ohne Zinsen aufs Guthaben${ohneDispo(a) ? " und ohne Dispo ab Start" : ""}.`
     : "";
   const kf = kontofuehrungGiro(a);
   return [`Auf Platz 1 liegt ${a.name}:${merkmale ? ` ${merkmale}` : ""}`, kf ? `Die Kontoführung kostet ${kf}.` : ""]
@@ -66,7 +66,7 @@ export const antwortGirokonto = (a: RohAnbieter): string => {
 export const antwortGeschaeftskonto = (a: RohAnbieter): string => {
   const name = a.produkt && !/gesch(ä|ae)ftskonto/i.test(a.produkt) ? `${a.name} ${a.produkt}` : a.name;
   const merkmale = ohneZinsen(a)
-    ? `ein Geschäftskonto ohne Zinsen aufs Guthaben${ohneDispo(a) ? " und ohne Dispo ab Start" : ""}, laut Anbieter.`
+    ? `ein Geschäftskonto ohne Zinsen aufs Guthaben${ohneDispo(a) ? " und ohne Dispo ab Start" : ""}.`
     : "";
   const k = text(a, "kontofuehrung");
   const kf = /^[\d,]+\s?€$/.test(k) ? `${euro(k)} im Monat` : null;
@@ -85,7 +85,7 @@ export const antwortEdelmetalle = (a: RohAnbieter): string => {
   // Prüfung 10 H5: „ab 9,90 €“ ohne „für“ davor.
   const kosten = o ? (o.startsWith("ab ") ? ` ${o} je Order` : ` für ${o} je Order`) : "";
   const satz1 = `Auf Platz 1 liegt ${a.name}${was ? `: Dort kaufst du ${was}${kosten}.` : "."}`;
-  return [satz1, ohneZinsen(a) ? "Dein Guthaben bleibt dort laut Anbieter ohne Zinsen." : ""].filter(Boolean).join(" ");
+  return [satz1, ohneZinsen(a) ? "Dein Guthaben bleibt dort ohne Zinsen." : ""].filter(Boolean).join(" ");
 };
 
 /** ETF-Sparplan (K4), lange Fassung für die KI-Frage im Ratgeber: Kosten des Sparplans, Halal-ETFs, Zinsen. flatex nur mit seinem Kostenhinweis (financeAds-Auflage). */
@@ -95,12 +95,12 @@ export const antwortEtfSparplan = (a: RohAnbieter): string => {
   const etf = zahlText(a, "halalEtfsFonds", "Halal-ETFs und Fonds");
   const teil = [kosten ? `Der ETF-Sparplan kostet ${kosten}` : "", etf ? `du kaufst dort ${etf}` : ""].filter(Boolean).join(", und ");
   const satz1 = `Auf Platz 1 liegt ${a.name}${teil ? `: ${teil}.` : "."}`;
-  return [satz1, ohneZinsen(a) ? "Dein Guthaben bleibt laut Anbieter ohne Zinsen." : ""].filter(Boolean).join(" ");
+  return [satz1, ohneZinsen(a) ? "Dein Guthaben bleibt ohne Zinsen." : ""].filter(Boolean).join(" ");
 };
 
 /* ---------- Kurze Antwort unter der H1 (B6, 05.12.2026; B7 Prüfung 10 M1, S1, S2) ----------
  * Am Handy (390 px) soll die Antwort höchstens drei Zeilen füllen, damit die erste Anbieterkarte oben bleibt (Schwelle in CLAUDE.md: unter 650 px).
- * Darum ein Satz, höchstens `ANTWORT_MAX_ZEICHEN` Zeichen, gleicher Bau wie oben, nur kürzer: „Platz 1: Name. Merkmale, laut Anbieter.“
+ * Darum ein Satz, höchstens `ANTWORT_MAX_ZEICHEN` Zeichen, gleicher Bau wie oben, nur kürzer: „Platz 1: Name. Merkmale.“
  * Jede Teilaussage kommt aus einem Datenfeld mit Beleg und sagt beim Kürzen nicht mehr als das Feld (Prüfung 10 M1):
  * - Zinsen: `zinsfreiAbStart` „gut“ → „Guthaben ohne Zinsen“ (Girokonto: „Girokonto ohne Zinsen“, das Kaufwort; gemeint ist das Guthaben wie in der langen Fassung).
  * - Dispo: `keinDispoAbStart` „gut“ → „kein Dispo ab Start“, wörtlich wie das Feld. Nie „ohne Dispo“: das Feld sagt nur, dass zum Start keiner eingeräumt
@@ -120,10 +120,9 @@ const kurzZahl = (a: RohAnbieter, key: string, was: string) => {
   return z.x === z.y ? `alle ${z.y} ${was}` : `${z.x} von ${z.y} ${was}`;
 };
 
-/** „Platz 1: Name.“ plus Merkmale, durch Komma getrennt; „laut Anbieter“ am Ende, wenn eine Zins- oder Dispo-Aussage dabei ist. */
-const kurz = (name: string, merkmale: Array<string | null | false>, mitQuelle: boolean) => {
+/** „Platz 1: Name.“ plus Merkmale, durch Komma getrennt. */
+const kurz = (name: string, merkmale: Array<string | null | false>) => {
   const m = merkmale.filter((x): x is string => Boolean(x));
-  if (mitQuelle) m.push("laut Anbieter");
   return `Platz 1: ${name}.${m.length ? ` ${m.join(", ")}.` : ""}`;
 };
 
@@ -146,7 +145,7 @@ const HALAL_ETFS_FONDS = "Halal-ETFs und Fonds";
 /** Depot-Vergleich (K2): Zinsen, Halal-ETFs und Fonds, Kosten einer Order. */
 export const kurzDepot = (a: RohAnbieter): string => {
   const o = kurzKosten.depot(a);
-  return kurz(a.name, [ohneZinsen(a) && "Guthaben ohne Zinsen", kurzZahl(a, "halalEtfsFonds", HALAL_ETFS_FONDS), o && `${o} je Order`], ohneZinsen(a));
+  return kurz(a.name, [ohneZinsen(a) && "Guthaben ohne Zinsen", kurzZahl(a, "halalEtfsFonds", HALAL_ETFS_FONDS), o && `${o} je Order`]);
 };
 
 /** Girokonto-Vergleich (K1): „Girokonto ohne Zinsen“ als Kaufwort, Dispo wie das Feld, Kontoführung. */
@@ -155,7 +154,6 @@ export const kurzGirokonto = (a: RohAnbieter): string => {
   return kurz(
     a.name,
     [ohneZinsen(a) && "Girokonto ohne Zinsen", ohneZinsen(a) && ohneDispo(a) && "kein Dispo ab Start", k && `${k} Kontoführung`],
-    ohneZinsen(a),
   );
 };
 
@@ -165,8 +163,8 @@ export const kurzGeschaeftskonto = (a: RohAnbieter): string => {
   const k = kurzKosten.geschaeftskonto(a);
   /* Tarifnamen sind hier lang („Vivid Business Free Start“): Passt der Satz mit Dispo nicht unter die Grenze, steht der Dispo nur in der langen Fassung (KF 20). */
   return passend([
-    kurz(name, [ohneZinsen(a) && "Geschäftskonto ohne Zinsen", ohneZinsen(a) && ohneDispo(a) && "kein Dispo ab Start", k && `${k} Kontoführung`], ohneZinsen(a)),
-    kurz(name, [ohneZinsen(a) && "Geschäftskonto ohne Zinsen", k && `${k} Kontoführung`], ohneZinsen(a)),
+    kurz(name, [ohneZinsen(a) && "Geschäftskonto ohne Zinsen", ohneZinsen(a) && ohneDispo(a) && "kein Dispo ab Start", k && `${k} Kontoführung`]),
+    kurz(name, [ohneZinsen(a) && "Geschäftskonto ohne Zinsen", k && `${k} Kontoführung`]),
   ]);
 };
 
@@ -174,7 +172,7 @@ export const kurzGeschaeftskonto = (a: RohAnbieter): string => {
 export const kurzEdelmetalle = (a: RohAnbieter): string => {
   const o = kurzKosten.edelmetalle(a);
   const gold = text(a, "royalMint") === "ja" ? "Gold-ETC der Royal Mint" : kurzZahl(a, "gold", "Gold-ETCs");
-  return kurz(a.name, [gold, o && `${o} je Order`, ohneZinsen(a) && "Guthaben ohne Zinsen"], ohneZinsen(a));
+  return kurz(a.name, [gold, o && `${o} je Order`, ohneZinsen(a) && "Guthaben ohne Zinsen"]);
 };
 
 /** ETF-Sparplan (K4): Kosten des Sparplans, Halal-ETFs und Fonds, Zinsen. Kommt flatex auf Platz 1, steht zusätzlich der Kostenhinweis (financeAds-Auflage) und der Satz wird länger. */
@@ -183,7 +181,7 @@ export const kurzEtfSparplan = (a: RohAnbieter): string => {
   const kosten = k ? `ETF-Sparplan ${k}${istFlatexDepot(a.id) ? ` ${FLATEX_SPARPLAN_KOSTEN}` : ""}` : null;
   /* Lange Namen („Scalable Capital“): sonst „Halal-Fonds“, auch die ETFs sind Fonds; die lange Fassung (KF 26) sagt „Halal-ETFs und Fonds“. */
   return passend(
-    [HALAL_ETFS_FONDS, "Halal-Fonds"].map((was) => kurz(a.name, [kosten, kurzZahl(a, "halalEtfsFonds", was), ohneZinsen(a) && "Guthaben ohne Zinsen"], ohneZinsen(a))),
+    [HALAL_ETFS_FONDS, "Halal-Fonds"].map((was) => kurz(a.name, [kosten, kurzZahl(a, "halalEtfsFonds", was), ohneZinsen(a) && "Guthaben ohne Zinsen"])),
     istFlatexDepot(a.id) ? ANTWORT_MAX_ZEICHEN_FLATEX : ANTWORT_MAX_ZEICHEN,
   );
 };
@@ -194,7 +192,7 @@ export const kurzEtfSparplan = (a: RohAnbieter): string => {
  * in der Einleitung (Finanzfluss: erst die Methode, dann das Ergebnis; Vault data/seo/nacht-2026-12-06/07-vergleiche-platz1.md). Gleiche Quelle wie
  * vorher: `VergleichsSeite` gibt den ersten Platz der Liste hinein, die Zahlen sind seine angezeigten Werte, nichts ist abgetippt.
  *
- * Regeln wie oben: eine Zins- oder Dispo-Aussage nur, wenn die Daten „gut“ führen, immer mit „laut Anbieter“; Dispo nur als „kein Dispo ab Start“;
+ * Regeln wie oben: eine Zins- oder Dispo-Aussage nur, wenn die Daten „gut“ führen, ohne „laut Anbieter“; Dispo nur als „kein Dispo ab Start“;
  * kein „beste“, kein Link, kein eigenes Halal-Urteil. Die Länderseiten (`/at/`, `/ch/`) rufen diese Sätze nie auf: `VergleichsSeite` baut sie nur für
  * Deutschland, sonst stünde dort eine deutsche Nummer 1. */
 export const VORN_MAX_ZEICHEN = 200;
@@ -206,7 +204,7 @@ export const VORN_MAX_ZEICHEN_FLATEX = 280;
 const mitArtikel = (name: string) => (/(bank|Bank|Sparkasse)\b/.test(name) || /^(DKB|ING)\b/.test(name) ? `die ${name}` : name);
 const vornSatz = (name: string, rest: string | null) => `Vorn liegt ${mitArtikel(name)}${rest ? `: ${rest}.` : "."}`;
 
-/** Nach dem Doppelpunkt beginnt ein ganzer Satz groß („Dort kaufst du …“), ein Satzteil klein („laut Anbieter …“). */
+/** Nach dem Doppelpunkt beginnt ein ganzer Satz groß („Dort kaufst du …“), ein Satzteil klein („ein Girokonto ohne Zinsen …“). */
 const grossAnfang = (t: string | null) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : null);
 
 /** Der Tarifname nur, wenn er mehr sagt als „Geschäftskonto“. */
@@ -218,13 +216,13 @@ const aufzaehlung = (teile: Array<string | null | false>) => {
   return t.length <= 1 ? (t[0] ?? null) : `${t.slice(0, -1).join(", ")} und ${t[t.length - 1]}`;
 };
 
-/** Girokonto: „laut Anbieter ein Girokonto ohne Zinsen aufs Guthaben, kein Dispo ab Start und 0 € Kontoführung“. */
+/** Girokonto: „ein Girokonto ohne Zinsen aufs Guthaben, kein Dispo ab Start und 0 € Kontoführung“. */
 export const vornGirokonto = (a: RohAnbieter): string => {
   const k = kurzKosten.girokonto(a);
   const quelle = ohneZinsen(a);
   return vornSatz(
     a.name,
-    aufzaehlung([quelle && "laut Anbieter ein Girokonto ohne Zinsen aufs Guthaben", quelle && ohneDispo(a) && "kein Dispo ab Start", k && `${k} Kontoführung`]),
+    aufzaehlung([quelle && "ein Girokonto ohne Zinsen aufs Guthaben", quelle && ohneDispo(a) && "kein Dispo ab Start", k && `${k} Kontoführung`]),
   );
 };
 
@@ -234,20 +232,20 @@ export const vornGeschaeftskonto = (a: RohAnbieter): string => {
   const quelle = ohneZinsen(a);
   return vornSatz(
     geschaeftsName(a),
-    aufzaehlung([quelle && "laut Anbieter ein Geschäftskonto ohne Zinsen aufs Guthaben", quelle && ohneDispo(a) && "kein Dispo ab Start", k && `${k} Kontoführung im Monat`]),
+    aufzaehlung([quelle && "ein Geschäftskonto ohne Zinsen aufs Guthaben", quelle && ohneDispo(a) && "kein Dispo ab Start", k && `${k} Kontoführung im Monat`]),
   );
 };
 
-/** Depot: „laut Anbieter keine Zinsen aufs Guthaben, 11 von 12 Halal-ETFs und Fonds und 0,95 € je Order“. */
+/** Depot: „keine Zinsen aufs Guthaben, 11 von 12 Halal-ETFs und Fonds und 0,95 € je Order“. */
 export const vornDepot = (a: RohAnbieter): string => {
   const o = kurzKosten.depot(a);
   return vornSatz(
     a.name,
-    aufzaehlung([ohneZinsen(a) && "laut Anbieter keine Zinsen aufs Guthaben", kurzZahl(a, "halalEtfsFonds", HALAL_ETFS_FONDS), o && `${o} je Order`]),
+    aufzaehlung([ohneZinsen(a) && "keine Zinsen aufs Guthaben", kurzZahl(a, "halalEtfsFonds", HALAL_ETFS_FONDS), o && `${o} je Order`]),
   );
 };
 
-/** Edelmetalle: „Dort kaufst du den Gold-ETC der Royal Mint und alle 4 weiteren Gold-ETCs für 0,95 € je Order, dein Guthaben bleibt laut Anbieter ohne Zinsen.“ */
+/** Edelmetalle: „Dort kaufst du den Gold-ETC der Royal Mint und alle 4 weiteren Gold-ETCs für 0,95 € je Order, dein Guthaben bleibt ohne Zinsen.“ */
 export const vornEdelmetalle = (a: RohAnbieter): string => {
   const rm = text(a, "royalMint") === "ja";
   const gold = zahlText(a, "gold", rm ? "weiteren Gold-ETCs" : "Gold-ETCs");
@@ -255,16 +253,16 @@ export const vornEdelmetalle = (a: RohAnbieter): string => {
   const o = order(a);
   const kosten = o ? (o.startsWith("ab ") ? ` ${o} je Order` : ` für ${o} je Order`) : "";
   const kauf = was ? `Dort kaufst du ${was}${kosten}` : null;
-  const zins = ohneZinsen(a) ? "dein Guthaben bleibt laut Anbieter ohne Zinsen" : null;
+  const zins = ohneZinsen(a) ? "dein Guthaben bleibt ohne Zinsen" : null;
   return vornSatz(a.name, grossAnfang([kauf, zins].filter(Boolean).join(", ")));
 };
 
-/** ETF-Sparplan: „Der ETF-Sparplan kostet 0 €, du kaufst dort 11 von 12 Halal-ETFs und Fonds, und dein Guthaben bleibt laut Anbieter ohne Zinsen.“ flatex mit dem Kostenhinweis der financeAds-Auflage. */
+/** ETF-Sparplan: „Der ETF-Sparplan kostet 0 €, du kaufst dort 11 von 12 Halal-ETFs und Fonds, und dein Guthaben bleibt ohne Zinsen.“ flatex mit dem Kostenhinweis der financeAds-Auflage. */
 export const vornEtfSparplan = (a: RohAnbieter): string => {
   const k = kurzKosten.etfSparplan(a);
   const kosten = k ? `Der ETF-Sparplan kostet ${k}${istFlatexDepot(a.id) ? ` ${FLATEX_SPARPLAN_KOSTEN}` : ""}` : null;
   const etf = kurzZahl(a, "halalEtfsFonds", HALAL_ETFS_FONDS);
-  const zins = ohneZinsen(a) ? "dein Guthaben bleibt laut Anbieter ohne Zinsen" : null;
+  const zins = ohneZinsen(a) ? "dein Guthaben bleibt ohne Zinsen" : null;
   const teile = [kosten, etf && `du kaufst dort ${etf}`, zins].filter((x): x is string => Boolean(x));
   /* Drei Teilsätze, darum „, und“ vor dem letzten. */
   const rest = teile.length > 1 ? `${teile.slice(0, -1).join(", ")}, und ${teile[teile.length - 1]}` : (teile[0] ?? null);

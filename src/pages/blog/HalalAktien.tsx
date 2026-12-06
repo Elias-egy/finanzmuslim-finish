@@ -106,7 +106,7 @@ export const DATEN_AUSSAGEN = {
  */
 export const TITEL = "Halal Aktien in 2026: der komplette Guide mit Liste";
 export const TITLE_TAG = "Halal Aktien: der komplette Guide mit Liste";
-export const META = `Halal Aktien: ${AUSZUG_ANZAHL} Namen aus meiner Liste mit Prüfung laut Musaffa, wie du Aktien prüfst und das Depot, das laut Anbieter ohne Zinsen läuft, ab Order ${ORDER_NR_EINS}.`;
+export const META = `Halal Aktien: ${AUSZUG_ANZAHL} Namen aus meiner Liste mit Prüfung laut Musaffa, wie du Aktien prüfst und das Depot, das ohne Zinsen läuft, ab Order ${ORDER_NR_EINS}.`;
 
 export const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -121,7 +121,7 @@ export const H = {
 const INHALT: InhaltEintrag[] = Object.values(H).map((h) => ({ id: h.id, titel: h.text }));
 
 const SCHLUSS = {
-  titel: "Dein Depot für Halal Aktien, laut Anbieter ohne Zinsen aufs Guthaben",
+  titel: "Halal Aktien kaufen ohne Zinsen aufs Guthaben: mein Platz 1 unter den Depots",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -251,7 +251,7 @@ const HalalAktien = () => (
       <Fliesstext>
         <p data-antwort-zuerst="">
           Halal Aktien sind Aktien von Firmen, die ein Prüfer als halal einstuft. Meine Liste nennt {LISTE_ANZAHL} davon, geprüft von Musaffa, Stand {PRUEFSTAND}. Kaufen kannst du sie in einem Depot,
-          das laut Anbieter ohne Zinsen läuft, vorn liegt {NR_EINS.name}.
+          das ohne Zinsen läuft, vorn liegt {NR_EINS.name}.
         </p>
         <p>
           Alle {depotAnzahl} Depots nebeneinander: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
@@ -344,7 +344,7 @@ const HalalAktien = () => (
         <H2 id={H.kaufen.id}>{H.kaufen.text}</H2>
         <Fliesstext>
           <p>
-            {depotOhneZinsen} der {depotAnzahl} Depots aus unserem Vergleich kannst du laut Anbieter ohne Zinsen nutzen. Die ersten drei kosten so viel:
+            {depotOhneZinsen} der {depotAnzahl} Depots aus unserem Vergleich kannst du ohne Zinsen nutzen. Die ersten drei kosten so viel:
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
@@ -367,13 +367,13 @@ const HalalAktien = () => (
         <Fliesstext>
           {DATEN_AUSSAGEN.nrEinsNullZins && (
             <p>
-              Laut Anbieter gilt bei {NR_EINS.name}: {ZINS_NR_EINS}
+              Bei {NR_EINS.name} gilt: {ZINS_NR_EINS}
             </p>
           )}
           <p>
             Alle Depots nebeneinander: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
           </p>
-          <p>Meinst du mit Traden den Kauf von Aktien, gehst du so vor: im selben Depot, das laut Anbieter ohne Zinsen läuft, nur ohne Hebel und ohne Kredit des Brokers.</p>
+          <p>Meinst du mit Traden den Kauf von Aktien, gehst du so vor: im selben Depot, das ohne Zinsen läuft, nur ohne Hebel und ohne Kredit des Brokers.</p>
           <p>Bei CFDs und Optionen besitzt du nichts. Beim Hebel leiht dir der Broker Geld gegen Zins.</p>
           {/* (ilmCast, Folge 17, 00:16:02) */}
           <p>Den Hebel nennen Gelehrte haram, nach der Gelehrtenquelle unten sogar einstimmig.</p>
@@ -408,7 +408,7 @@ const HalalAktien = () => (
               },
               { schluessel: "firmen", merkmal: "Firmen", werte: ["eine", `beim ${ETF_EINS.name} ${ETF_EINS.positionen}`] },
             ]}
-            quelle={`Kosten laut Anbieter, Zahl der Firmen laut justETF, Stand ${POSITIONEN_STAND}.`}
+            quelle={`Kosten wie im Depot-Vergleich, Zahl der Firmen laut justETF, Stand ${POSITIONEN_STAND}.`}
           />
         </div>
         <Fliesstext>

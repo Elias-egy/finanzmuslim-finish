@@ -152,7 +152,7 @@ describe("/blog/goldsparplan", () => {
     expect(t).toContain(`zwischen ${fmt(Math.min(...kosten))} und ${fmt(Math.max(...kosten))} Prozent im Jahr`);
     expect(t).toContain(`In meiner Datenbank stehen ${GOLD.length} Gold-ETCs`);
     const tabelle = abschnitt(c, H.depots.id).querySelector("table")!;
-    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Depot", "Order", "Sparplan-Gebühr laut Depot-Vergleich (ETF)", "Ohne Zinsen nutzbar laut Anbieter"]);
+    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Depot", "Order", "Sparplan-Gebühr laut Depot-Vergleich (ETF)", "Ohne Zinsen nutzbar"]);
     // lesbar für KI: kein Platz im Tabellenkopf, in Zeilen oder Zellen; die Reihenfolge der Zeilen zeigt den Rang
     expect([...tabelle.querySelectorAll("th, td")].filter((x) => /Platz|\bvon \d+$/.test(nb(x.textContent)))).toEqual([]);
     const zeilen = [...tabelle.querySelectorAll("tbody tr")];
@@ -185,7 +185,7 @@ describe("/blog/goldsparplan", () => {
     const s = abschnitt(c, H.halal.id);
     const t = nb(s.textContent);
     expect(t).toContain("Ein eigenes Urteil gebe ich nicht ab, ich zeige dir, was die Anbieter und ihre Prüfer sagen.");
-    expect(t).toContain("INAIA lässt seinen Gold- und Silbersparplan laut eigener Angabe von Minhaj Shari'ah Financial Advisory in Dubai nach den AAOIFI-Kriterien prüfen.");
+    expect(t).toContain("INAIA lässt seinen Gold- und Silbersparplan von Minhaj Shari'ah Financial Advisory in Dubai nach den AAOIFI-Kriterien prüfen.");
     expect(t).toContain("Für Auvesta und SOLIT haben wir keinen solchen Nachweis gefunden.");
     expect(t).toContain("Der Gold-ETC der Royal Mint hat laut HANetf jedes Jahr ein Shariah-Zertifikat von Amanie Advisors.");
     expect(RM.zertifizierer).toMatch(/^Amanie Advisors/);
@@ -218,7 +218,7 @@ describe("/blog/goldsparplan", () => {
     expect(nb(text(c).textContent)).not.toMatch(/\d\s?(%|Prozent) (deines|des) (Vermögens|Portfolios)|höchstens \d+ Prozent/);
   });
 
-  it("FAQ „Gold, das halal ist“: kein Halal-Urteil der Seite, keine Händler ohne Nachweis; Zinsaussagen je Depot tragen „laut Anbieter“", () => {
+  it("FAQ „Gold, das halal ist“: kein Halal-Urteil der Seite, keine Händler ohne Nachweis; Zinsaussagen je Depot stehen ohne „laut Anbieter“", () => {
     const c = zeige();
     const faq = nb(c.querySelector('[data-vorlage="fragen-offen"]')!.textContent);
     // SEO112 (Prüfer B 17): die FAQ „Wo kann ich als Muslim Gold kaufen, das halal ist?“ steht nur im Edelmetalle-Vergleich; das Zertifikat der Royal Mint steht hier im Halal-Abschnitt
@@ -228,7 +228,7 @@ describe("/blog/goldsparplan", () => {
     const passt = abschnitt(c, H.passt.id);
     for (const p of passt.querySelectorAll("p")) {
       const s = nb(p.textContent);
-      if (/Zinsen|verzinst/.test(s) && !/was der Anbieter zu den Zinsen/.test(s)) expect(s, s).toMatch(/^Laut Anbieter: /);
+      if (/Zinsen|verzinst/.test(s) && !/was der Anbieter zu den Zinsen/.test(s)) expect(s, s).not.toMatch(/laut Anbieter/i);
     }
     expect(passt.textContent).toContain("Wer Gold-ETC und ETFs im selben Depot kaufen will.");
   });

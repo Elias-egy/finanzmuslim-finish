@@ -51,7 +51,7 @@ describe("/blog/zinsen-im-islam", () => {
     pruefeAntwortZuerst(c, { hauptwort: "Zinsen im Islam", namen: [], moneyPage: "/vergleich/depot" });
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
     expect(erste).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
-    expect(erste).toContain("laut Anbieter");
+    expect(erste).not.toMatch(/laut Anbieter/i);
     expect(erste).toContain("Riba");
   });
 

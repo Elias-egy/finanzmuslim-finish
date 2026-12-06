@@ -191,7 +191,7 @@ const VergleichSteuersoftware = () => (
         </p>
         <p>
           Für dich zählt vor allem eine Zeile. Wenn du anlegst, brauchst du ein Programm, das
-          Kapitalerträge kann. Alle {zahlwort(ANZAHL)} nehmen sie laut Anbieter an.
+          Kapitalerträge kann. Alle {zahlwort(ANZAHL)} nehmen sie an.
         </p>
       </>
     }
