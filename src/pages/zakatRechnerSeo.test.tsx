@@ -6,6 +6,10 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { calculatorJsonLd } from "@/components/Seo";
 import nisabDaten from "@/data/nisab.json";
 import Zakatrechner from "@/pages/Zakatrechner";
+import { TITEL as NISAB_TITEL } from "@/pages/wissen/Nisab";
+import { TITLE_TAG as ZAKAT_AKTIEN_TITEL } from "@/pages/wissen/ZakatAufAktienEtfKrypto";
+import { TITLE_TAG as HALAL_INVESTIEREN_TITEL } from "@/pages/blog/HalalInvestieren";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 /* SEO106, Helfer D: /zakat-rechner für „zakat rechner“ (Semrush DE 1.300 Suchen, KD 9) und die ungültigen
    Datenblöcke der 8 Rechner. Googles „Software App“ verlangt aggregateRating oder review; die haben wir nicht,
@@ -79,8 +83,8 @@ describe("/zakat-rechner: Title, H1, Meta und Text (SEO106)", () => {
     expect(document.title.startsWith("Zakat Rechner")).toBe(true);
     expect(document.title).toContain("2026");
     expect(document.title.length).toBeLessThan(60);
-    // B16 Paket 1: die H1 trägt beide Schreibweisen
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Zakat Rechner (Zekat Rechner)");
+    // L35 (SEO107): die H1 ist das Hauptwort allein (titel.tsv), keine zweite Schreibweise in Klammern
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Zakat Rechner");
     const meta = document.head.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
     expect(meta).toContain("Zakat Rechner");
     expect(meta.length).toBeGreaterThanOrEqual(150);
@@ -140,8 +144,11 @@ describe("/zakat-rechner: Title, H1, Meta und Text (SEO106)", () => {
   it("interne Links: Nisab-Beitrag, Zakat auf Aktien, Depot-Vergleich, je mit sprechendem Text", () => {
     const { container } = zeige();
     const links = [...container.querySelectorAll("a")].map((a) => [a.getAttribute("href"), a.textContent?.trim()]);
-    expect(links).toContainEqual(["/blog/nisab", "Nisab 2026: ab welchem Vermögen Zakat fällig wird"]);
-    expect(links).toContainEqual(["/blog/zakat-auf-aktien-etf-krypto", "Zakat auf Aktien, ETFs und Krypto"]);
+    // L35: Linktext gleich Titel der Zielseite (05-system.md Regel 27); die Titel kommen aus den Seiten selbst
+    expect(links).toContainEqual(["/blog/nisab", NISAB_TITEL]);
+    expect(links).toContainEqual(["/blog/zakat-auf-aktien-etf-krypto", ZAKAT_AKTIEN_TITEL]);
+    expect(links).toContainEqual(["/blog/halal-investieren", HALAL_INVESTIEREN_TITEL]);
+    expect(links).toContainEqual(["/vergleich/depot", ANKER_VERGLEICH["/vergleich/depot"]]);
     expect(links).toContainEqual(["/vergleich/depot", "Zum Depot-Vergleich"]);
   });
 
@@ -150,5 +157,42 @@ describe("/zakat-rechner: Title, H1, Meta und Text (SEO106)", () => {
     const text = container.textContent ?? "";
     expect(text).not.toMatch(/Polster/i);
     expect(text).not.toMatch(/[–—]/);
+  });
+
+  it("L35: Antwort-Absatz direkt unter der H1, unter 300 Zeichen, mit Hauptwort und 2,5 Prozent", () => {
+    zeige();
+    const h1 = screen.getByRole("heading", { level: 1 });
+    const erster = h1.parentElement!.querySelector("p")!;
+    expect(erster.textContent!.length).toBeLessThan(300);
+    expect(erster.textContent).toContain("Zakat Rechner");
+    expect(erster.textContent).toContain("2,5 Prozent");
+  });
+
+  it("L35: vier Frage-H2 im Text, Antwort steht im ersten Satz darunter", () => {
+    const { container } = zeige();
+    const h2 = [...container.querySelectorAll("h2")].map((h) => h.textContent ?? "");
+    for (const frage of [
+      "Wie berechne ich meine Zakat?",
+      "Wie hoch ist der Nisab heute?",
+      "Wer muss Zakat zahlen?",
+      "Was zählt zum zakatpflichtigen Vermögen?",
+    ]) {
+      expect(h2, frage).toContain(frage);
+      const h = [...container.querySelectorAll("h2")].find((x) => x.textContent === frage)!;
+      const antwort = h.nextElementSibling;
+      expect(antwort?.tagName, frage).toBe("P");
+      expect(antwort!.textContent!.length, frage).toBeGreaterThan(40);
+    }
+  });
+
+  it("L35: „Zekat Rechner“ und „Zakat Calculator“ stehen in der Fragenliste und im FAQ-Datenblock, nicht im Title und nicht in der H1", () => {
+    const { container } = zeige();
+    expect(document.title).not.toMatch(/Zekat/i);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).not.toMatch(/Zekat/i);
+    expect(container.textContent).toContain("Zekat Rechner");
+    const faq = ldKnoten().find((k) => k["@type"] === "FAQPage") as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    const eintrag = faq.mainEntity.find((e) => /Zekat Rechner/.test(e.name));
+    expect(eintrag?.name).toContain("Zakat Calculator");
+    expect(eintrag!.acceptedAnswer.text.length).toBeGreaterThan(40);
   });
 });

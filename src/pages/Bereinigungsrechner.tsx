@@ -2,6 +2,7 @@ import BereinigungsRechner from "@/components/BereinigungsRechner";
 import RechnerSeite from "@/components/RechnerSeite";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import { Link } from "react-router-dom";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 const reinigungFaq = [
   {
@@ -52,8 +53,8 @@ const Bereinigungsrechner = () => (
       title="Bereinigungsrechner"
       intro={
         <p>
-          Auch eine geprüfte Aktie lässt einen kleinen unreinen Rest übrig. Trag zwei Zahlen ein und
-          sieh, welchen Betrag du weitergibst.
+          Der Bereinigungsrechner zeigt, welchen unreinen Anteil deiner Dividenden du weitergibst. Auch eine
+          geprüfte Aktie lässt einen kleinen Rest übrig. Trag zwei Zahlen ein: Ausschüttung und Satz.
         </p>
       }
       unterRechner={
@@ -98,7 +99,7 @@ const Bereinigungsrechner = () => (
             <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
               Welcher Fonds welchen Satz nennt und welcher seit 2026 selbst im Fonds reinigt, steht in{" "}
               <Link to="/blog/ertraege-reinigen" className="text-primary hover:underline">
-                Aktienbereinigung
+                Dividenden reinigen: was du mit Zinsen und Erträgen machst
               </Link>
               .
             </p>
@@ -150,9 +151,9 @@ const Bereinigungsrechner = () => (
           <div>
             <h2 className="text-2xl font-bold text-foreground">Wann du es machst</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Einmal im Jahr reicht. Der praktischste Termin ist der Tag, an dem du ohnehin deine{" "}
+              Einmal im Jahr reicht. Der praktischste Termin ist der Tag, an dem du ohnehin deine Zakat mit dem{" "}
               <Link to="/zakat-rechner" className="text-primary hover:underline">
-                Zakat
+                Zakat Rechner
               </Link>{" "}
               ausrechnest. Dann liegen die Zahlen schon auf dem Tisch, und du vergisst es nicht. Gebraucht wird
               in beiden Fällen dasselbe: der Depotauszug und die Jahressteuerbescheinigung deines Brokers.
@@ -163,7 +164,7 @@ const Bereinigungsrechner = () => (
             <p className="mt-3 leading-relaxed text-muted-foreground">
               Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im{" "}
               <Link to="/vergleich/depot" className="text-primary hover:underline">
-                Halal Depot Vergleich
+                {ANKER_VERGLEICH["/vergleich/depot"]}
               </Link>
               .
             </p>

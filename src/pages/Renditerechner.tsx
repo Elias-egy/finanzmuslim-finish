@@ -2,6 +2,7 @@ import ReturnCalculator from "@/components/ReturnCalculator";
 import RechnerSeite from "@/components/RechnerSeite";
 import { Link } from "react-router-dom";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 /**
  * /renditerechner — nutzt jetzt das einheitliche Rechner-Muster (RechnerSeite).
@@ -25,7 +26,8 @@ const rechnerFaq: { q: string; a: string; link?: { to: string; text: string } }[
     q: "Was ist ein Sukuk?",
     // SEO106 (Umbau-Karte renditerechner, Widerspruch): angeglichen an /blog/sukuk FAQ „Deshalb gilt der Sukuk als islamkonforme Alternative zur Anleihe.“ Satz zu Bauform und Prüfstelle gestrichen (Prüfung 4, M2: kein Gelehrtenbeleg, gegen Elias' Regel „Sukuk ist in sich Halal“, vergleiche-und-rangfolge.md Z. 87).
     a: "Sukuk gelten als islamkonforme Alternative zur Anleihe. Anders als eine Anleihe verbriefen sie keinen verzinsten Kredit, sondern einen Anteil an einem realen Vermögenswert und dessen Erträgen.",
-    link: { to: "/blog/sukuk", text: "Mehr zu Sukuk" },
+    // Linktext gleich Titel der Zielseite (05-system.md Regel 27, TITLE_TAG in src/pages/wissen/Sukuk.tsx).
+    link: { to: "/blog/sukuk", text: "Sukuk: die islamische Alternative zur Anleihe" },
   },
   {
     q: "Mit welcher Rendite rechnet der Rechner?",
@@ -59,14 +61,14 @@ const Renditerechner = () => (
       title="Renditerechner"
       intro={
         <p>
-          Trag ein, was du heute hast und was du monatlich zurücklegst. Sieh, wie dein Kapital über
-          die Jahre wachsen kann, ohne Zinsprodukte.
+          Der Renditerechner zeigt, wie dein Geld mit Aktien-ETFs, Sukuk, Gold und Silber wachsen kann, ohne
+          Zinsprodukte. Mit der Annahme von 6 Prozent im Jahr werden 1.000 € Start und 200 € im Monat in 10 Jahren zu 34.286 €.
         </p>
       }
       erklaerung={
         <>
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Wie Vermögensaufbau über die Zeit funktioniert</h2>
+            <h2 className="text-2xl font-bold text-foreground">Wie funktioniert Vermögensaufbau über die Zeit?</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               Vermögensaufbau lebt von zwei Dingen: von dem, was du regelmäßig zurücklegst, und von
               der Zeit, die dein Kapital arbeiten kann. Erträge, die du nicht entnimmst, bleiben
@@ -75,9 +77,13 @@ const Renditerechner = () => (
               macht diesen Effekt sichtbar.{" "}
               {/* SEO106 (Linkplan): Zubringer für den ETF-Sparplan-Vergleich, der Rechner rechnet einen Betrag im Monat.
                   K-Korr4 (Prüfung 5, M1 und S8): Elias' freigegebener Wortlaut (SEO28) statt „Wo du … anlegst, siehst du unter …“. */}
-              Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im Vergleich der{" "}
+              Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im{" "}
               <Link to="/vergleich/etf-sparplan" className="text-primary hover:underline">
-                Halal-ETF-Sparpläne
+                {ANKER_VERGLEICH["/vergleich/etf-sparplan"]}
+              </Link>
+              . Wie du startest, steht in{" "}
+              <Link to="/blog/halal-investieren" className="text-primary hover:underline">
+                Halal investieren: der komplette Guide für Anfänger
               </Link>
               .
             </p>
@@ -85,17 +91,18 @@ const Renditerechner = () => (
 
           {/* SEO106 (Umbau-Karte renditerechner, Länge): Werte beim Öffnen aus ReturnCalculator.tsx (1.000 €, 200 €, 10 Jahre, 6 %), Ergebnis dort gerechnet. */}
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Ein Beispiel</h2>
+            <h2 className="text-2xl font-bold text-foreground">Wie viel wird aus 200 € im Monat?</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Der Rechner startet mit 1.000 € Startbetrag, 200 € im Monat, 10 Jahren und 6 Prozent
-              Rendite im Jahr. Eingezahlt hast du dann 25.000 €. Der Rechner zeigt am Ende 34.286 €,
-              also 9.286 € mehr, als du selbst eingezahlt hast. Mit 0 Prozent blieben es 25.000 €.
-              Stell auf 20 Jahre, und aus 49.000 € Eingezahltem werden 93.895 €. Die 6 Prozent sind eine Annahme zum Vergleichen, keine Zusage.
+              Bei 6 Prozent Rendite im Jahr werden aus 1.000 € Startbetrag und 200 € im Monat nach 10 Jahren 34.286 €.
+              Eingezahlt hast du dann 25.000 €, also sind es 9.286 € mehr, als du selbst eingezahlt hast.
+              Mit 0 Prozent blieben es 25.000 €. Stell auf 20 Jahre, und aus 49.000 € Eingezahltem werden
+              93.895 €. Der Rechner startet mit genau diesen Werten. Die 6 Prozent sind eine Annahme zum
+              Vergleichen, keine Zusage.
             </p>
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Warum wir von Rendite sprechen, nicht von Zins</h2>
+            <h2 className="text-2xl font-bold text-foreground">Warum heißt es Rendite und nicht Zins?</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               Zins ist eine feste Vergütung dafür, dass Geld verliehen wird, unabhängig davon, ob
               damit etwas erwirtschaftet wird. Genau das ist Riba und im islamischen Recht untersagt.

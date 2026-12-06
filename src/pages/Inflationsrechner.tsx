@@ -2,6 +2,7 @@ import InflationsRechner from "@/components/InflationsRechner";
 import RechnerSeite from "@/components/RechnerSeite";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import { Link } from "react-router-dom";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 const inflationFaq = [
   {
@@ -48,8 +49,9 @@ const Inflationsrechner = () => (
       title="Inflationsrechner"
       intro={
         <p>
-          Sieh, was dein Geld auf dem Konto in ein paar Jahren noch wert ist. Die Summe bleibt
-          gleich, das ist ja das Tückische daran.
+          Der Inflationsrechner zeigt, was dein Geld auf dem Konto in ein paar Jahren noch wert ist. Die Summe
+          bleibt gleich, die Kaufkraft nicht: Bei 2 Prozent Inflation verliert Geld in zehn Jahren rund ein Fünftel
+          seines Werts.
         </p>
       }
       unterRechner={
@@ -106,7 +108,19 @@ const Inflationsrechner = () => (
               {/* SEO106 (Linkplan): Zubringer für den Gold-Vergleich, ohne Halal-Aussage. K-Korr4 (Prüfung 5, S8): ohne die Schablone „Wo du …“. */}
               Gold geht auch als Wertpapier im Depot:{" "}
               <Link to="/vergleich/edelmetalle" className="text-primary hover:underline">
-                Depots für Gold im Vergleich
+                {ANKER_VERGLEICH["/vergleich/edelmetalle"]}
+              </Link>
+              . Ein Depot für Aktien-ETFs findest du hier:{" "}
+              <Link to="/vergleich/depot" className="text-primary hover:underline">
+                {ANKER_VERGLEICH["/vergleich/depot"]}
+              </Link>
+              . Mehr zu Gold steht in{" "}
+              <Link to="/blog/halal-gold-kaufen" className="text-primary hover:underline">
+                Ist Gold haram? Halal Gold kaufen: 5 Wege im Vergleich
+              </Link>
+              , mehr zu Sukuk in{" "}
+              <Link to="/blog/sukuk" className="text-primary hover:underline">
+                Sukuk: die islamische Alternative zur Anleihe
               </Link>
               .
             </p>

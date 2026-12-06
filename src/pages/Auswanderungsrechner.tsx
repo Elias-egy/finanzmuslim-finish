@@ -3,6 +3,7 @@ import RechnerSeite from "@/components/RechnerSeite";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import { Link } from "react-router-dom";
 import { alleQuellen } from "@/data/auswandern";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 /**
  * /auswanderungsrechner
@@ -65,22 +66,26 @@ const Auswanderungsrechner = () => (
       title="Auswanderungsrechner"
       intro={
         <p>
-          Sieh, wie weit dein Geld beim Auswandern in die Türkei, nach Dubai oder Saudi-Arabien reicht, und was
-          Deutschland beim Wegzug noch von dir will.
+          Der Auswanderungsrechner zeigt, wie weit dein Netto beim Auswandern in die Türkei, nach Dubai oder
+          Saudi-Arabien reicht: In der Türkei fühlen sich 3.000 Euro an wie rund 5.950 Euro in Deutschland. Dazu
+          die Steuer, die Deutschland beim Wegzug noch will.
         </p>
       }
       unterRechner={
         <>
           <div className="rounded-lg border border-border bg-card p-5 md:p-6">
-            <h2 className="text-[19px] font-bold text-foreground">So wird gerechnet</h2>
+            <h2 className="text-[19px] font-bold text-foreground">Wie viel ist mein Netto beim Auswandern in die Türkei wert?</h2>
+            <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
+              Die Türkei liegt bei rund 50 Prozent des deutschen Preisniveaus, also fühlen sich 3.000 Euro dort
+              an wie rund 5.950 Euro hier. So kommt die Zahl zustande.
+            </p>
             <p className="mt-3 rounded-lg border border-border bg-card px-4 py-3 text-[16px] font-semibold leading-[26px] text-foreground md:text-[18px]">
               Netto ÷ (Preisniveau Zielland ÷ Preisniveau Deutschland)
             </p>
             <p className="mt-3 text-[15px] leading-[24px] text-muted-foreground">
               Das Preisniveau eines Landes ist sein Kaufkraftparitäts-Faktor für den privaten Konsum
-              geteilt durch den Wechselkurs, beides Weltbank, Datenjahr 2024. Für die Türkei ergibt das
-              rund 50 Prozent von Deutschland: 3.000 Euro dort fühlen sich an wie rund 5.950 Euro hier.
-              Es ist ein Landesdurchschnitt, keine Stadtzahl.
+              geteilt durch den Wechselkurs, beides Weltbank, Datenjahr 2024. Es ist ein Landesdurchschnitt,
+              keine Stadtzahl.
             </p>
           </div>
           {/* Quellen zugeklappt: wichtig als Beleg, aber niemand liest die Liste zuerst. */}
@@ -129,23 +134,30 @@ const Auswanderungsrechner = () => (
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Der Teil, den fast niemand kennt</h2>
+            <h2 className="text-2xl font-bold text-foreground">Was will Deutschland beim Wegzug noch von mir?</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Über Preise und Visa reden alle. Über das, was Deutschland beim Wegzug noch will, redet
-              kaum jemand, und das ist der teurere Teil. Die Wegzugsbesteuerung galt lange als Thema
-              für Firmeninhaber. Seit sie auch Fonds- und ETF-Anteile ab 500.000 Euro
-              Anschaffungskosten erfasst, trifft sie Leute, die einfach lange und viel gespart haben.
-              Dazu die zehnjährige Nachwirkung für deutsche Staatsangehörige in Niedrigsteuerländern
-              und die Tatsache, dass die großen Neobroker das Depot nicht mitziehen lassen. Wer das
-              vorher weiß, plant anders.
+              Vor allem die Wegzugsbesteuerung: Deutschland besteuert Anteile beim Wegzug, als hättest du
+              sie verkauft. Sie galt lange als Thema für Firmeninhaber. Seit sie auch Fonds- und
+              ETF-Anteile ab 500.000 Euro Anschaffungskosten erfasst, trifft sie Leute, die einfach lange
+              und viel gespart haben.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Dazu kommen die zehnjährige Nachwirkung für deutsche Staatsangehörige in Niedrigsteuerländern
+              und die Tatsache, dass die großen Neobroker das Depot nicht mitziehen lassen. Über Preise und
+              Visa reden alle, über diesen Teil kaum jemand, und er ist der teurere. Wer das vorher weiß,
+              plant anders. Wohin das Depot dann zieht, findest du hier:{" "}
+              <Link to="/vergleich/depot" className="text-primary hover:underline">
+                {ANKER_VERGLEICH["/vergleich/depot"]}
+              </Link>
+              .
             </p>
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Warum drei Länder</h2>
+            <h2 className="text-2xl font-bold text-foreground">Welche Länder rechnet der Auswanderungsrechner?</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Die Türkei, die VAE und Saudi-Arabien sind die drei Ziele, nach denen unsere Leser am
-              häufigsten fragen. Sie könnten verschiedener kaum sein: Die Türkei hat ein Abkommen mit
+              Der Rechner zeigt die Türkei, die VAE und Saudi-Arabien, die drei Ziele, nach denen
+              unsere Leser am häufigsten fragen. Sie könnten verschiedener kaum sein: Die Türkei hat ein Abkommen mit
               Deutschland, einen progressiven Steuertarif und eine Währung, die Erspartes frisst. Die
               VAE haben keine Steuer auf Gehälter, aber auch kein Abkommen mehr und einen Aufenthalt,
               der am Arbeitgeber hängt. Saudi-Arabien hat eigene Aufenthaltstitel für Investoren und
@@ -165,17 +177,17 @@ const Auswanderungsrechner = () => (
               </Link>
               , und wie die Zakat auf ein Depot gerechnet wird, in{" "}
               <Link to="/blog/zakat-auf-aktien-etf-krypto" className="text-primary hover:underline">
-                Zakat auf Aktien, ETFs und Krypto
+                Zakat auf Aktien, ETFs und Krypto berechnen
+              </Link>
+              . Wie du neu anlegst, steht in{" "}
+              <Link to="/blog/halal-investieren" className="text-primary hover:underline">
+                Halal investieren: der komplette Guide für Anfänger
               </Link>
               .{" "}
               {/* SEO106 (Linkplan): Zubringer für den Depot- und den Girokonto-Vergleich. K-Korr4 (Prüfung 5, S8): Grammatik („findest du unter Die besten …“). */}
-              Depots dafür zeigt der{" "}
-              <Link to="/vergleich/depot" className="text-primary hover:underline">
-                Halal Depot Vergleich
-              </Link>
-              , Konten der{" "}
+              Konten zeigt der{" "}
               <Link to="/vergleich/girokonto" className="text-primary hover:underline">
-                Halal Girokonto Vergleich
+                {ANKER_VERGLEICH["/vergleich/girokonto"]}
               </Link>
               .
             </p>

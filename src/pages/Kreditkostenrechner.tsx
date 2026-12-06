@@ -65,8 +65,8 @@ const Kreditkostenrechner = () => (
       title="Kreditkostenrechner"
       intro={
         <p>
-          Sieh, was ein Kredit über die Jahre wirklich kostet. Die Bank zeigt dir die Rate, wir
-          zeigen dir die Summe.
+          Der Kreditkostenrechner zeigt, was ein Kredit über die ganze Laufzeit an Zinsen kostet. Die Bank zeigt dir die
+          Rate, wir zeigen dir die Summe, dazu, was dieselbe Rate gespart statt gezahlt bringen würde.
         </p>
       }
       unterRechner={
@@ -105,7 +105,7 @@ const Kreditkostenrechner = () => (
               ist im Koran ausdrücklich verboten. Wie das im Alltag aussieht und was ausdrücklich
               nicht darunter fällt, steht in{" "}
               <Link to="/blog/zinsen-im-islam" className="text-primary hover:underline">
-                Zinsen im Islam
+                Zinsen im Islam: Was ist Riba und warum sind Zinsen haram?
               </Link>
               .{" "}
               {/* SEO106 (Linkplan): Zubringer für den Girokonto-Vergleich, Thema Dispo. K-Korr4 Runde 5 (Prüfung 6, H5): ohne die Schablone „findest du unter“. */}
@@ -125,15 +125,15 @@ const Kreditkostenrechner = () => (
               Ziel statt in sechs, und die Zinsen bleiben bei dir. Beim Haus dauert es länger, als
               die meisten warten können, und dafür gibt es andere Wege:{" "}
               <Link to="/blog/haus-kaufen-ohne-zinsen" className="text-primary hover:underline">
-                Haus kaufen ohne Zinsen
+                Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026
               </Link>{" "}
               und{" "}
               <Link to="/blog/halal-kredit" className="text-primary hover:underline">
-                Halal Kredit
+                Halal Kredit: der komplette Guide zum Kredit ohne Zinsen
               </Link>
               . Für alles, was kein Haus ist, ist der Rechner die Antwort:{" "}
               <Link to="/blog/auto-kaufen-ohne-zinsen" className="text-primary hover:underline">
-                Auto kaufen ohne Zinsen halal
+                Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich
               </Link>
               .
             </p>

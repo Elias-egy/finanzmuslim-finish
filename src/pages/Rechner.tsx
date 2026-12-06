@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Calculator, ChevronRight, Globe, Percent, PiggyBank, Sparkles, Target, TrendingDown, TrendingUp } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Seo from "@/components/Seo";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import rechnerRender from "@/assets/rechner-v2.webp";
 
 /** `was`: ein Satz, was der Rechner beantwortet, aus den Beschreibungen der Rechner-Seiten (SEO106, Umbau-Karte rechner). */
@@ -21,9 +22,12 @@ export const rechnerListe: Rechner[] = [
 
 const ZAHLWORT = ["Null", "Ein", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben", "Acht", "Neun", "Zehn", "Elf", "Zwölf"];
 const anzahl = rechnerListe.filter((r) => r.to).length;
-/* SEO106 (Umbau-Karte rechner): Title beginnt mit der Adresse „Rechner“, Meta ohne Reihe, die Zahl kommt aus der Liste. */
-const TITLE_TAG = "Rechner für deine Finanzen 2026: von Zakat bis Rendite";
-const META = `Rechner für deine Finanzen: ${ZAHLWORT[anzahl] ?? anzahl} kostenlose Rechner von Zakat bis Rendite, gebaut für Muslime und ohne Anmeldung nutzbar. Das Ergebnis siehst du sofort.`;
+/* SEO106 (Umbau-Karte rechner): Title beginnt mit der Adresse „Rechner“, Meta ohne Reihe, die Zahl kommt aus der Liste.
+   SEO107 (R1, L41): „Zakat“ steht nicht mehr in Title und Meta. „zakat berechnen“ landete hier statt auf /zakat-rechner (Bauliste L41, Befund
+   Kannibalisierung); die Übersicht verlinkt den Zakat Rechner in der ersten Kachel. */
+const ZAHL = ZAHLWORT[anzahl] ?? String(anzahl);
+const TITLE_TAG = `Rechner für deine Finanzen 2026: ${ZAHL.toLowerCase()} kostenlose Werkzeuge`;
+const META = `Rechner für deine Finanzen: ${ZAHL} kostenlose Rechner für Sparziel, Budget, Rendite, Kredit und Auswandern, gebaut für Muslime und ohne Anmeldung nutzbar.`;
 
 const Kachel = ({ name, icon: Icon, to, was }: Rechner) => {
   const inhalt = (
@@ -83,7 +87,8 @@ const Rechner = () => (
             Rechner für deine Finanzen
           </h1>
           <p className="mt-1 text-[15px] text-muted-foreground">
-            Werkzeuge, die dir konkrete Antworten geben. Kostenlos und ohne Anmeldung.
+            {ZAHL} kostenlose Rechner für deine Finanzen: vom Sparziel bis zur Rendite, vom Budget bis zum Kredit. Du trägst
+            deine Zahlen ein und siehst das Ergebnis sofort, ohne Anmeldung.
           </p>
         </header>
         <img
@@ -103,9 +108,17 @@ const Rechner = () => (
       </div>
       {/* SEO106 (Linkplan): die Zakat-Seiten verlinken sich untereinander, Zielwort „nisab 2026“. */}
       <p className="mt-6 text-[16px] leading-relaxed text-foreground">
-        Ab welchem Vermögen Zakat fällig wird, steht in{" "}
+        Die Grenze für die Zakat steht in{" "}
         <Link to="/blog/nisab" className="font-semibold text-primary hover:underline">
-          Nisab 2026
+          Nisab 2026: ab welchem Vermögen Zakat fällig wird
+        </Link>
+        . Wo du dein Geld anlegst, zeigt{" "}
+        <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">
+          {ANKER_VERGLEICH["/vergleich/depot"]}
+        </Link>
+        , wie du startest, steht in{" "}
+        <Link to="/blog/halal-investieren" className="font-semibold text-primary hover:underline">
+          Halal investieren: der komplette Guide für Anfänger
         </Link>
         .
       </p>

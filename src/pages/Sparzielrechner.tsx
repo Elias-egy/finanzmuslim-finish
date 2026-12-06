@@ -62,13 +62,17 @@ const Sparzielrechner = () => (
       title="Sparzielrechner"
       intro={
         <p>
-          Rechne aus, wann du dein Ziel zusammen hast: die Hajj, das Auto ohne Kredit, das
-          Eigenkapital. Ein Betrag im Monat, ein Datum.
+          Der Sparzielrechner ist ein Sparrechner für dein Ziel: die Hajj, das Auto ohne Kredit, das
+          Eigenkapital. Du gibst den Betrag im Monat ein und siehst das Datum. 8.000 € mit 250 € im Monat
+          sind nach 32 Monaten zusammen.
         </p>
       }
       unterRechner={
         <div className="rounded-lg border border-border bg-card p-5 md:p-6">
-          <h2 className="text-[19px] font-bold text-foreground">So wird gerechnet</h2>
+          <h2 className="text-[19px] font-bold text-foreground">Wie berechne ich mein Sparziel?</h2>
+          <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
+            Du teilst, was bis zum Ziel fehlt, durch den Betrag im Monat. So sieht die Formel aus.
+          </p>
           <p className="mt-3 rounded-lg border border-border bg-card px-4 py-3 text-[16px] font-semibold leading-[26px] text-foreground md:text-[18px]">
             Monate = (Ziel − schon gespart) ÷ Betrag im Monat
           </p>
@@ -91,18 +95,18 @@ const Sparzielrechner = () => (
               {/* SEO106 (Linkplan): Zubringer für Haus und Auto, die der Rechner im Title nennt. */}
               Wie du ohne Kredit ans Ziel kommst, steht in den Beiträgen{" "}
               <Link to="/blog/haus-kaufen-ohne-zinsen" className="text-primary hover:underline">
-                Haus kaufen ohne Zinsen
+                Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026
               </Link>{" "}
               und{" "}
               <Link to="/blog/auto-kaufen-ohne-zinsen" className="text-primary hover:underline">
-                Auto kaufen ohne Zinsen halal
+                Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich
               </Link>
               .
             </p>
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Konto oder Depot</h2>
+            <h2 className="text-2xl font-bold text-foreground">Soll ich auf ein Konto oder in ein Depot sparen?</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               Für alles unter drei Jahren gehört das Geld auf ein Konto ohne Zins, wo es nicht
               schwankt. Für Ziele in fünf oder zehn Jahren kann ein Depot mit geprüften Anlagen
@@ -114,7 +118,7 @@ const Sparzielrechner = () => (
               </Link>
               , wie ein Konto ohne Zinsen geht, in{" "}
               <Link to="/blog/girokonto-ohne-zinsen" className="text-primary hover:underline">
-                Girokonto ohne Zinsen
+                Girokonto ohne Zinsen: Was du in zehn Minuten umstellst
               </Link>
               .{" "}
               {/* SEO106 (Linkplan): Zubringer für den Girokonto- und den ETF-Sparplan-Vergleich. K-Korr4 (Prüfung 5, S8): Grammatik („findest du unter Girokonten …“). */}
@@ -132,14 +136,16 @@ const Sparzielrechner = () => (
 
           {/* SEO106 (Umbau-Karte sparzielrechner, Länge): Zahlen aus sparMonate() in src/lib/rechner.ts, Startbetrag 0. */}
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Sparrechner mit Rendite</h2>
+            <h2 className="text-2xl font-bold text-foreground">Wie viel bringt Rendite beim Sparplan?</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Je weiter dein Ziel weg ist, desto mehr zählt die Rendite. Beim Eigenkapital fürs Haus
+              brauchen 60.000 € mit 500 € im Monat bei 0 Prozent 120 Monate, also zehn Jahre. Mit
+              5 Prozent im Jahr sind es 98 Monate, gut acht Jahre.
+            </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               Bei der Hajj macht die Rendite kaum etwas aus. 8.000 € mit 250 € im Monat dauern bei
-              0 Prozent 32 Monate, bei 5 Prozent im Jahr 31 Monate. Beim Eigenkapital fürs Haus sieht
-              es anders aus: 60.000 € mit 500 € im Monat brauchen bei 0 Prozent 120 Monate, also zehn
-              Jahre. Mit 5 Prozent im Jahr sind es 98 Monate, gut acht Jahre. Die 5 Prozent sind eine
-              Annahme zum Vergleichen, keine Zusage. Je weiter dein Ziel weg ist, desto mehr zählt die
-              Rendite.
+              0 Prozent 32 Monate, bei 5 Prozent im Jahr 31 Monate. Die 5 Prozent sind eine Annahme
+              zum Vergleichen, keine Zusage.
             </p>
           </div>
 

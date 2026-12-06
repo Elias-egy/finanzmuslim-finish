@@ -64,13 +64,16 @@ const Budgetrechner = () => (
       title="Budgetrechner"
       intro={
         <p>
-          Sieh, wohin dein Geld jeden Monat geht: deine monatlichen Einnahmen gegen deine Ausgaben.
-          Vier Zahlen reichen.
+          Der Budgetrechner ist ein Haushaltsrechner: Er zieht von deinem Netto Wohnen, feste Kosten und Alltag ab
+          und zeigt, wie viel im Monat frei bleibt. Bei 3.000 € netto und 2.200 € Ausgaben sind es 800 €.
         </p>
       }
       unterRechner={
         <div className="rounded-lg border border-border bg-card p-5 md:p-6">
-          <h2 className="text-[19px] font-bold text-foreground">So wird gerechnet</h2>
+          <h2 className="text-[19px] font-bold text-foreground">Wie rechne ich mein Haushaltsbudget?</h2>
+          <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
+            Du ziehst von deinem Netto Wohnen, feste Kosten und Alltag ab, der Rest ist der freie Teil. So sieht die Formel aus.
+          </p>
           <p className="mt-3 rounded-lg border border-border bg-card px-4 py-3 text-[16px] font-semibold leading-[26px] text-foreground md:text-[18px]">
             Frei = Netto − Wohnen − feste Kosten − Alltag
           </p>
@@ -95,12 +98,11 @@ const Budgetrechner = () => (
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Der freie Teil hat einen Namen</h2>
+            <h2 className="text-2xl font-bold text-foreground">Was mache ich mit dem freien Teil?</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Was übrig bleibt, ist dein finanzieller Spielraum, und der verschwindet, wenn er keinen
-              Platz hat. Deshalb bekommt der grüne
-              Teil am Tag nach dem Gehalt ein eigenes Ziel: ein Notgroschen, die Hajj, das Auto ohne
-              Kredit, ein Depot. Der{" "}
+              Gib ihm am Tag nach dem Gehalt ein eigenes Ziel: ein Notgroschen, die Hajj, das Auto ohne
+              Kredit, ein Depot. Was übrig bleibt, ist dein finanzieller Spielraum, und der verschwindet,
+              wenn er keinen Platz hat. Der{" "}
               <Link to="/sparzielrechner" className="text-primary hover:underline">
                 Sparzielrechner
               </Link>{" "}
@@ -111,14 +113,18 @@ const Budgetrechner = () => (
               <Link to="/vergleich/girokonto" className="text-primary hover:underline">
                 Halal Girokonto Vergleich
               </Link>
+              . Wer Schulden hat, findet die Reihenfolge in{" "}
+              <Link to="/blog/dispo-und-schulden" className="text-primary hover:underline">
+                Dispo kündigen: Die zwei Wege aus dem Minus
+              </Link>
               .
             </p>
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Was die Faustregel nicht weiß</h2>
+            <h2 className="text-2xl font-bold text-foreground">Passt die 50/30/20-Regel zu meinem Budget?</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              50/30/20 stammt aus den USA und rechnet mit amerikanischen Mieten. In München oder
+              Nur zum Teil, denn 50/30/20 stammt aus den USA und rechnet mit amerikanischen Mieten. In München oder
               Frankfurt liegt das Wohnen allein oft über 40 Prozent, dann ist die Hälfte fürs Nötige
               nicht zu halten. Das ist kein Grund, die Regel wegzuwerfen, sondern sie zu lesen wie
               gemeint: Der letzte Teil, das Aufbauen, ist der, der nie auf null fallen sollte. Wenn

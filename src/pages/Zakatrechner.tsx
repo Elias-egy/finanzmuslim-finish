@@ -5,6 +5,7 @@ import Aufruf from "@/components/Aufruf";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import nisabDaten from "@/data/nisab.json";
 import { nisabEuro } from "@/lib/nisab";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 const eur = (n: number) =>
   n.toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -22,6 +23,11 @@ const TextLink = ({ to, children }: { to: string; children: string }) => (
  */
 
 const zakatFaq = [
+  {
+    // L35 (SEO107): „zekat rechner“ (720, KD 15) und „zakat calculator“ (390) als Nebenwörter, hier in der Fragenliste statt in Titel oder H1.
+    q: "Ist der Zakat Rechner auch ein Zakat Calculator oder Zekat Rechner?",
+    a: "Ja, das ist dasselbe Werkzeug. Zakat Calculator ist die englische Bezeichnung, Zekat Rechner die türkische Schreibweise von Zakat. Du trägst Geld, Gold und Depot ein und siehst, ob du den Nisab erreichst und wie viel Zakat fällig wird.",
+  },
   {
     q: "Muss man Zakat auf Aktien und ETFs zahlen?",
     a: "Ja, Aktien und ETF-Anteile gehören zum zakatpflichtigen Vermögen. Umstritten ist die Bemessungsgrundlage: Wer Anteile zum Weiterverkauf hält, zahlt nach verbreiteter Auffassung 2,5 % auf den vollen Marktwert. Wer langfristig investiert bleibt, setzt nach anderer Auffassung nur den Anteil an, der auf zakatpflichtige Vermögenswerte des Unternehmens entfällt.",
@@ -65,9 +71,10 @@ const zakatFaq = [
  */
 const NisabWerte = () => (
   <div id="nisab-werte" className="card-surface scroll-mt-24 p-5 md:p-6">
-    <h2 className="text-[19px] font-bold text-foreground">Aktuelle Nisab-Werte</h2>
+    <h2 className="text-[19px] font-bold text-foreground">Wie hoch ist der Nisab heute?</h2>
     <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
-      Der Nisab ist die Grenze, ab der Zakat fällig wird. Er ist in Gewicht festgelegt.
+      Der Nisab ist die Grenze, ab der Zakat fällig wird: {nisabDaten.nisabGoldGramm} Gramm Gold oder{" "}
+      {nisabDaten.nisabSilberGramm} Gramm Silber, in Euro die beiden Werte hier.
     </p>
     <ul className="mt-3 space-y-1 text-[15px] leading-[24px] text-foreground">
       <li>
@@ -106,7 +113,10 @@ const NisabWerte = () => (
 const UnterDemRechner = () => (
   <>
     <div className="rounded-lg border border-border bg-card p-5 md:p-6">
-      <h2 className="text-[19px] font-bold text-foreground">So wird gerechnet</h2>
+      <h2 className="text-[19px] font-bold text-foreground">Wie berechne ich meine Zakat?</h2>
+      <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
+        Du rechnest 2,5 Prozent auf dein zakatpflichtiges Vermögen, wenn es den Nisab erreicht. So sieht die Formel aus.
+      </p>
       {/* Auf dem Handy zweizeilig statt in einem Scrollkasten. Eine Formel,
           von der man die Hälfte wegschieben muss, liest niemand. */}
       <p className="mt-3 rounded-lg border border-border bg-card px-4 py-3 text-[16px] font-semibold leading-[26px] text-foreground md:text-[18px]">
@@ -127,6 +137,9 @@ const UnterDemRechner = () => (
         <li>Bemessung: 12.000 € + 2.000 € − 2.000 € = 12.000 €</li>
         <li className="font-semibold">Zakat: 12.000 € × 2,5 % = 300 €</li>
       </ul>
+      <p className="mt-3 text-[15px] leading-[24px] text-muted-foreground">
+        Ein Depot für dein Vermögen findest du hier: <TextLink to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TextLink>.
+      </p>
     </div>
 
     <NisabWerte />
@@ -159,7 +172,8 @@ const UnterDemRechner = () => (
       <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
         Trag den Depotwert oben bei „Im Depot angelegt“ ein und wähl unter „Mehr Angaben“, wie du
         hältst. Mehr dazu steht in{" "}
-        <TextLink to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto</TextLink>.
+        <TextLink to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto berechnen</TextLink>. Wie du anlegst,
+        steht in <TextLink to="/blog/halal-investieren">Halal investieren: der komplette Guide für Anfänger</TextLink>.
       </p>
       {/* SEO106 Prüfung Fund 1: Hinführung in Elias' freigegebenem Aufruf-Wortlaut (Regelbuch seo-und-blog, Gilt:
           „das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen“, SEO28, 02.11.). Der alte Satz
@@ -194,13 +208,13 @@ const Zakatrechner = () => (
     />
     <RechnerSeite
       name="Zakat Rechner"
-      // B16 Paket 1 (S/umstellen.tsv Z. 22): „zekat rechner“ (720, KD 15) als zweite Schreibweise in der H1, der Title bleibt.
-      title="Zakat Rechner (Zekat Rechner)"
+      // L35 (SEO107): H1 wie titel.tsv („Zakat Rechner“); die Schreibweise „Zekat Rechner“ (720, KD 15) steht seit B16 in der Fragenliste, nicht mehr in Klammern.
+      title="Zakat Rechner"
       intro={
         <>
           <p>
-            Zakat auf Bargeld ist einfach. Sobald ein Depot dazukommt, wird es unübersichtlich.
-            Trag zwei Zahlen ein und sieh, worauf du wirklich zahlst.
+            Der Zakat Rechner zeigt, wie viel Zakat du zahlst: 2,5 Prozent auf Geld, Gold und Depot,
+            sobald dein Vermögen den Nisab erreicht. Trag deine Zahlen ein und sieh, worauf du wirklich zahlst.
           </p>
         </>
       }
@@ -219,7 +233,7 @@ const Zakatrechner = () => (
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Wer zahlt Zakat</h2>
+            <h2 className="text-2xl font-bold text-foreground">Wer muss Zakat zahlen?</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               Zakatpflichtig ist, wer volljährig und zurechnungsfähig ist und dessen Vermögen den
               Nisab überschreitet und ein volles Mondjahr über dieser Schwelle geblieben ist. Wer
@@ -229,7 +243,7 @@ const Zakatrechner = () => (
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Was zum zakatpflichtigen Vermögen zählt</h2>
+            <h2 className="text-2xl font-bold text-foreground">Was zählt zum zakatpflichtigen Vermögen?</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               Dazu gehören Bargeld und Guthaben, Gold und Silber, Handelsware sowie Wertpapiere wie
               Aktien, ETF-Anteile und Sukuk. Nicht dazu zählen üblicherweise Dinge, die du selbst
