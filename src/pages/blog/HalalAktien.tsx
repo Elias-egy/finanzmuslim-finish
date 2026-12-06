@@ -106,7 +106,7 @@ export const DATEN_AUSSAGEN = {
  */
 export const TITEL = "Halal Aktien in 2026: der komplette Guide mit Liste";
 export const TITLE_TAG = "Halal Aktien: der komplette Guide mit Liste";
-export const META = `Halal Aktien: ${AUSZUG_ANZAHL} Namen aus meiner Liste mit Prüfung laut Musaffa, wie du Aktien prüfst und das Depot, das ohne Zinsen läuft, ab Order ${ORDER_NR_EINS}.`;
+export const META = `Halal Aktien: ${AUSZUG_ANZAHL} Namen aus meiner Liste mit Prüfung laut Musaffa, wie du Aktien prüfst und das Depot, das ohne Zinsen aufs Guthaben läuft, ab Order ${ORDER_NR_EINS}.`;
 
 export const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
