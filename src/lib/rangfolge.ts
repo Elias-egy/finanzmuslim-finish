@@ -1,4 +1,5 @@
 import type { RohAnbieter, RohWert } from "@/data/vergleichHelfer";
+import { halalExtraFuer } from "@/data/halalExtra";
 import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GESCHAEFT_FINANZ_MAX, GIRO_FINANZ_MAX, KRYPTO_FINANZ_MAX } from "@/data/finanzMax";
 import { finanzNote, kostenlosReicht } from "@/lib/vergleichLeser";
 import { anzeigeNote, sterne } from "@/lib/anzeigeNote";
@@ -105,6 +106,10 @@ import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
  *    Traders Place je 4,7 auf 1 bis 3 (`EDELMETALL_SPITZE`, `EDELMETALL_FESTE_NOTE`), alle anderen höchstens 4,7 (`EDELMETALL_DECKEL`). ETF-Sparplan:
  *    eigene Spitze S Broker, flatex, Traders Place, Smartbroker+ (`ETF_SPARPLAN_SPITZE`, `RangOptionen.liste`), die Noten bleiben die des Depots. Krypto:
  *    Bitvavo fest 4,5 (`KRYPTO_FESTE_NOTE`). Immer gilt: Die angezeigten Noten steigen in der Reihe nie (Regel 7, `anzeigeNote`).
+ * 19. Halal-Extra (Elias NP3-06 und VL1-02, 06.12.2026, raw/2026-12-06-elias-vl1-02-ja-halal-extra-vl-guide-kampagne.md im Vault): Wer ein
+ *    Halal-Angebot hat, das es im Vergleich bei höchstens zwei Anbietern gibt, bekommt 0,5 Punkte auf die Note, höchstens 5 (`src/data/halalExtra.ts`,
+ *    Liste mit Beleg je Eintrag). Heute KT Bank Giro- und Geschäftskonto (Islamic Banking). Geld zählt dafür nie. comdirect und finvesto nicht:
+ *    Kein Halal-ETF ist dort VL-fähig (FNZ Bank, 06.12.2026), siehe Kopf von `halalExtra.ts`.
  */
 
 /** Regel 13: feste Spitze im deutschen Depot-Vergleich (Elias VG5-03, 24.11.2026, „erstmal“). */
@@ -223,6 +228,8 @@ export type Bewertet = {
   halalVorKredit: number;
   /** Regel 14: gerechnete Note, wenn die angezeigte fest gesetzt ist. */
   noteGerechnet?: number;
+  /** Regel 19: Punkte aus dem Halal-Extra, die in `note` stecken (0,5), sonst nicht gesetzt. */
+  halalExtra?: number;
 };
 export type NichtBewertet = { anbieter: RohAnbieter; grund: "noch nicht geprüft" | "Anfrage läuft"; fehlt: string[] };
 export type Abgeraten = { anbieter: RohAnbieter; grund: string };
@@ -718,12 +725,16 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
       const angefragt = opt.offeneAnfragen?.has(anbieter.haus ?? anbieter.id) ?? false;
       nichtBewertet.push({ anbieter, grund: angefragt ? "Anfrage läuft" : "noch nicht geprüft", fehlt: u.fehlt });
     } else {
-      // Regel 8: Halal-Teil und Kosten je zur Hälfte, kein weiteres Kriterium (seit 25.11.2026).
-      const festeNote = festeNoteFuer(kategorie, anbieter, runde(u.note));
+      // Regel 8: Halal-Teil und Kosten je zur Hälfte (seit 25.11.2026). Regel 19: dazu das Halal-Extra (VL1, 06.12.2026, `src/data/halalExtra.ts`),
+      // nur im Vergleich selbst, nicht im geführten Test (`opt.anteilN`), der nach den Anlagen des Besuchers rechnet.
+      const extra = opt.anteilN ? 0 : halalExtraFuer(kategorie, anbieter.id);
+      const gerechnet = runde(Math.min(5, u.note + extra));
+      const festeNote = festeNoteFuer(kategorie, anbieter, gerechnet);
       bewertet.push({
         anbieter,
-        note: festeNote ?? runde(u.note),
-        ...(festeNote !== undefined ? { noteGerechnet: runde(u.note) } : {}),
+        note: festeNote ?? gerechnet,
+        ...(festeNote !== undefined ? { noteGerechnet: gerechnet } : {}),
+        ...(extra > 0 ? { halalExtra: extra } : {}),
         halal: runde(u.halal),
         kosten: u.kosten === null ? null : runde(u.kosten),
         uneingeschraenkt: u.uneingeschraenkt,

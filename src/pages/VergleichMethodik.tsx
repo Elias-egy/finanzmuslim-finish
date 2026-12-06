@@ -13,7 +13,8 @@ import { KRYPTO_ZEILEN } from "@/data/kryptoVergleich";
  * Zahlen kommen aus bewertung.ts. Ein Test prüft, dass sie zu den
  * Datendateien passen, damit Seite und Rechnung nicht auseinanderlaufen.
  * Vom 15.11. bis 25.11.2026 nannte die Seite das Zusatzkriterium „Bei meinen Lesern beliebt“ (5 %). Seit 25.11.2026 ist es
- * raus (Elias VG5-05: kein faires Kriterium); die Note ist überall Halal und Kosten je zur Hälfte.
+ * raus (Elias VG5-05: kein faires Kriterium); die Note ist überall Halal und Kosten je zur Hälfte. Seit 06.12.2026 kommt das Halal-Extra dazu
+ * (Elias NP3-06, VL1-02: „in der Methodik angeben“, `src/data/halalExtra.ts`); der Satz „Ein weiteres Kriterium gibt es nicht“ steht seitdem danach.
  */
 
 const prozent = (x: number) => `${Math.round(x * 100)} %`;
@@ -88,7 +89,7 @@ const VergleichMethodik = () => (
       </header>
 
       <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
-        <h2 className="text-2xl font-bold text-foreground">Zwei Regeln</h2>
+        <h2 className="text-2xl font-bold text-foreground">Zwei Regeln und ein Extra</h2>
         <p>
           <strong>Erstens: ohne Zinsen nutzbar.</strong> Ein Anbieter bekommt nur eine Note, wenn
           dein Guthaben ohne Zins liegt oder du die Zinsen abschalten kannst. Startet das Konto mit
@@ -98,7 +99,13 @@ const VergleichMethodik = () => (
         <p>
           <strong>Zweitens: Halal und Kosten zählen gleich.</strong> Die Note setzt sich zu{" "}
           {prozent(GEWICHT_HALAL)} aus den übrigen Halal-Merkmalen und zu {prozent(GEWICHT_FINANZ)} aus
-          Kosten und Konditionen zusammen. Ein weiteres Kriterium gibt es nicht, auch im Depot-, Girokonto- und Edelmetall-Vergleich nicht.
+          Kosten und Konditionen zusammen.
+        </p>
+        <p>
+          <strong>Dazu das Halal-Extra (seit 06.12.2026).</strong> Wer ein Halal-Angebot hat, das es in einem Vergleich
+          höchstens bei zwei Anbietern gibt, bekommt 0,5 Punkte auf die Note, höchstens bis 5. Heute ist das die KT Bank im
+          Girokonto- und Geschäftskonto-Vergleich mit Islamic Banking. Ob ein Anbieter uns Provision zahlt, zählt dafür nicht.
+          Ein weiteres Kriterium gibt es nicht.
         </p>
       </section>
 

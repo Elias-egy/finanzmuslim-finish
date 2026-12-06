@@ -450,7 +450,13 @@ export const GeschaeftsRatgeber = ({
         Ein Geschäftskonto-Vergleich schaut meist nur auf die Kosten. Für Muslime kommen drei Fragen dazu, und Halal und Kosten
         zählen bei uns je zur Hälfte:
       </RText>
-      <RListe punkte={kriterien} />
+      <RListe
+        punkte={[
+          ...kriterien,
+          /* VL1 (06.12.2026): Halal-Extra, Regel 19 der Rangfolge. */
+          { titel: "Halal-Extra", text: "0,5 Punkte für ein Halal-Angebot, das es höchstens bei zwei Banken gibt. Heute die KT Bank mit Islamic Banking." },
+        ]}
+      />
       <p className="mt-3 text-[18px] leading-[28px]">
         <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
           So entsteht die Bewertung

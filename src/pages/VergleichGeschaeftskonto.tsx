@@ -59,13 +59,14 @@ const ReihenfolgeSatz = () => (
 const Reihenfolge = () => (
   <section className="mt-4 rounded-lg border border-border px-4 py-3 lg:mt-10 lg:px-6 lg:py-5">
     <p className="text-[14px] leading-snug text-muted-foreground lg:hidden">
-      Zuerst Konten mit zinsfreiem Hauptkonto, dann Konten mit offener Zins-Frage. Dazu zählen Halal-Merkmale und Kosten je zur Hälfte.
+      Zuerst Konten mit zinsfreiem Hauptkonto, dann Konten mit offener Zins-Frage. Dazu zählen Halal-Merkmale und Kosten je zur Hälfte, plus Halal-Extra.
     </p>
     <p className="hidden text-[16px] font-bold text-foreground lg:block">Sortiert nach Zins, dann nach Halal-Merkmalen und Kosten</p>
     <p className="mt-1 hidden text-[15px] leading-[24px] text-muted-foreground lg:block">
       Zuerst stehen Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt. Danach folgen die Konten, bei denen
       das noch offen ist, ganz hinten, wer Zinsen zahlt. In jeder Gruppe zählen Halal-Merkmale (Zinsen, Dispo, Karte ohne Kredit) und Kosten
-      (Kontoführung, Buchungen, Bargeld, Karte, Unterkonten, Buchhaltung, Einlagensicherung) je zur Hälfte.{" "}
+      (Kontoführung, Buchungen, Bargeld, Karte, Unterkonten, Buchhaltung, Einlagensicherung) je zur Hälfte. Dazu kommen 0,5 Punkte Halal-Extra
+      für ein Halal-Angebot, das es höchstens bei zwei Anbietern gibt, heute die KT Bank mit Islamic Banking.{" "}
       <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
         So bewerten wir
       </Link>
