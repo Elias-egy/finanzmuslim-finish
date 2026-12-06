@@ -1,0 +1,258 @@
+import { render } from "@testing-library/react";
+import { readFileSync } from "fs";
+import path from "path";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import HalalAktien, { AKTUALISIERT, AUSZUG, AUSZUG_ANZAHL, DATEN_AUSSAGEN, FRAGEN, FREEBIE_SEITE, H, LISTE_ANZAHL, META, TITEL, TITLE_TAG, VEROEFFENTLICHT } from "./HalalAktien";
+import { topDrei } from "@/components/blog/bausteine2";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
+import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN } from "@/data/halalDepotSaetze";
+import { halalAnlagen } from "@/data/halalAnlagen";
+import { etfListe } from "@/data/halalEtfListe";
+import { findPartnerLink } from "@/data/partnerLinks";
+import { PRUEFSTAND, aktien } from "@/data/top100Aktien";
+import { SCREENER_TITEL } from "@/pages/VergleichScreener";
+import { TITEL as TITEL_SIND_AKTIEN_HARAM } from "@/pages/wissen/SindAktienHalal";
+import { TITEL as TITEL_HALAL_ETF } from "./HalalEtf";
+import { TITEL as TITEL_HALAL_INVESTIEREN } from "./HalalInvestieren";
+import { nbsp, ohneKarte, pruefeAufrufe, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
+
+const nb = nbsp;
+const ROUTEN = new Set([...readFileSync(path.resolve(__dirname, "../../App.tsx"), "utf8").matchAll(/path="([^"]+)"/g)].map((m) => m[1]));
+const NR1 = topDrei()[0].anbieter;
+
+/**
+ * SEO107 Nacht, Bau-Helfer N2 (06.12.2026): /blog/halal-aktien, Zeile N03 der Bauliste, Art Guide (05-system.md 3.5).
+ * Namen nur aus top100Aktien.ts (Elias SEO107-01: höchstens 20 Namen als Tabelle, mit Quelle Musaffa und Stand), für die ganze Liste der Link zum Freebie.
+ */
+describe("/blog/halal-aktien", () => {
+  beforeAll(() => {
+    const leer = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+    vi.stubGlobal("ResizeObserver", leer);
+    vi.stubGlobal("IntersectionObserver", leer);
+  });
+  afterEach(() => {
+    document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
+  });
+  const zeige = () =>
+    render(
+      <MemoryRouter initialEntries={["/blog/halal-aktien"]}>
+        <HalalAktien />
+      </MemoryRouter>,
+    ).container;
+  const text = (c: HTMLElement) => c.querySelector('[data-vorlage="beitragstext"]')!;
+  const abschnitt = (c: HTMLElement, id: string) => c.querySelector(`#${id}`)!.closest("section")!;
+
+  it("Kopf: Hauptwort „Halal Aktien“ wortgleich vorn in Title, H1, Meta; Title unter 60 ohne Jahr, Jahr in der H1, Meta 150 bis 160, eine H1, Rubrik Aktien", () => {
+    const c = zeige();
+    expect(TITLE_TAG).toBe("Halal Aktien: der komplette Guide mit Liste");
+    expect(TITEL).toBe("Halal Aktien in 2026: der komplette Guide mit Liste");
+    for (const t of [TITEL, TITLE_TAG, META]) expect(t.startsWith("Halal Aktien"), t).toBe(true);
+    expect(TITLE_TAG.length).toBeLessThan(60);
+    expect(TITLE_TAG).not.toMatch(/2026/);
+    expect(TITEL).toMatch(/2026/);
+    expect(META.length).toBeGreaterThanOrEqual(150);
+    expect(META.length).toBeLessThanOrEqual(160);
+    expect(c.querySelectorAll("h1").length).toBe(1);
+    expect(c.querySelector("h1")!.textContent).toBe(TITEL);
+    expect(document.title).toBe(TITLE_TAG);
+    expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Aktien / ${TITEL}`);
+    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 06\.12\.2026/);
+    expect(VEROEFFENTLICHT.text).toBe("06.12.2026");
+    expect(AKTUALISIERT.text).toBe("06.12.2026");
+    // Muster der Art: kein „besten“, kein „Halal ETF“ im Titel (das Wort gehört /blog/halal-etf)
+    expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/beste|Halal ETF|sind aktien haram/i);
+  });
+
+  it("Antwort zuerst: Hauptwort vorn, Zahl, Prüfer, Stand und Name der Nr. 1 aus den Daten, unter 300 Zeichen; Money Page im zweiten Absatz", () => {
+    const c = zeige();
+    const erste = text(c).querySelector("p")!;
+    expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
+    const t = nb(erste.textContent);
+    expect(t.startsWith("Halal Aktien sind Aktien von Firmen")).toBe(true);
+    expect(t).toContain(`Meine Liste nennt ${aktien.length} davon, geprüft von Musaffa, Stand ${PRUEFSTAND}.`);
+    expect(t).toContain(`vorn liegt ${NR1.name}.`);
+    expect(t.length).toBeLessThan(300);
+    expect(NR1.name).toBe("S Broker");
+    const zweite = text(c).querySelectorAll("p")[1];
+    expect(zweite.querySelector('a[href="/vergleich/depot"]')!.textContent).toBe(ANKER_VERGLEICH["/vergleich/depot"]);
+    expect(nb(zweite.textContent)).toContain(`Alle ${depotAnzahl} Depots`);
+  });
+
+  it("drei Blöcke top3, match, eins nach dem Muster der Depot-Seiten (pruefeAufrufe): Ordnung, Ziele, Knopftexte, Nr. 1 aus den Daten, danach kein Aufruf, genau ein PartnerHinweis", () => {
+    const c = zeige();
+    pruefeAufrufe(c);
+    const bloecke = [...text(c).querySelectorAll('[data-vorlage="aufruf-block"]')];
+    expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
+    expect(Boolean(bloecke[0].compareDocumentPosition(c.querySelector(`#${H.was.id}`)!) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+    expect(Boolean(c.querySelector(`#${H.kurz.id}`)!.compareDocumentPosition(bloecke[0]) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+    // der Partnerlink steht erst ab Block 3 und im Schluss: im Text vor Block 1 kein /out/-Link
+    const vorBlock1 = [...text(c).querySelectorAll('a[href^="/out/"]')].filter((a) => Boolean(a.compareDocumentPosition(bloecke[0]) & Node.DOCUMENT_POSITION_FOLLOWING));
+    expect(vorBlock1).toEqual([]);
+  });
+
+  it("Überschriften: jede H2 außer „Kurz gesagt“ und „Häufige Fragen“ eine Frage, KI-Fragen wörtlich, Nebenwörter „halal aktien liste“, „halal aktien kaufen“, „islamkonforme aktien“, „halal aktien app“ im Text, erster Satz unter jeder Frage-H2 unter 300 Zeichen", () => {
+    const c = zeige();
+    const h2 = [...text(c).querySelectorAll("h2")].map((h) => h.textContent!);
+    expect(h2).toEqual(Object.values(H).map((h) => h.text));
+    for (const t of h2.filter((x) => x !== H.kurz.text && x !== H.fragen.text)) expect(t.endsWith("?"), t).toBe(true);
+    for (const f of ["Welche Aktien sind halal und wo finde ich eine Liste?", "Wie prüfe ich, ob eine Aktie halal ist?", "Wo kann ich als Muslim traden?"]) expect(h2).toContain(f);
+    expect(h2.some((x) => /Halal Aktien kaufen/.test(x))).toBe(true);
+    expect(h2.some((x) => /Islamkonforme Aktien/.test(x))).toBe(true);
+    const t = nb(text(c).textContent);
+    expect(t).toMatch(/Liste/);
+    expect(FRAGEN.map((f) => f.frage)).toContain("Gibt es eine App für Halal Aktien?");
+    for (const h of c.querySelectorAll("h2")) {
+      if (!(h.textContent ?? "").endsWith("?")) continue;
+      const p = h.closest("section")!.querySelector("p")!;
+      expect(nb(p.textContent).split(/(?<=[.!?:])\s+/)[0].length).toBeLessThan(300);
+    }
+    const fragen = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].map((h) => h.textContent);
+    expect(fragen).toEqual(FRAGEN.map((f) => f.frage));
+  });
+
+  it("Namen: nur aus top100Aktien.ts, höchstens 20, in der Tabelle mit Quelle Musaffa und Stand 01.11.2026, kein Name im Fließtext, keine Kaufempfehlung, kein „beste Aktie“", () => {
+    const c = zeige();
+    expect(Object.values(DATEN_AUSSAGEN).every(Boolean), JSON.stringify(DATEN_AUSSAGEN)).toBe(true);
+    expect(PRUEFSTAND).toBe("01.11.2026");
+    expect(AUSZUG_ANZAHL).toBeLessThanOrEqual(20);
+    expect(AUSZUG.length).toBe(AUSZUG_ANZAHL);
+    expect(LISTE_ANZAHL).toBe(100);
+    const tabelle = abschnitt(c, H.liste.id).querySelector("table")!;
+    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Aktie", "Rang", "Kürzel", "Bekannt für", "Prüfung laut Musaffa"]);
+    const zeilen = [...tabelle.querySelectorAll("tbody tr")];
+    expect(zeilen.length).toBe(AUSZUG_ANZAHL);
+    zeilen.forEach((r, i) => {
+      const a = aktien[i];
+      expect(nb(r.querySelector("th")!.textContent)).toBe(a.name);
+      expect([...r.querySelectorAll("td")].map((td) => nb(td.textContent))).toEqual([String(a.rang), a.ticker, a.bekanntFuer, "Halal"]);
+      expect(a.status).toBe("Halal");
+      expect(a.quelle).toBe("M");
+    });
+    const fig = tabelle.closest("figure")!.textContent!;
+    expect(fig).toContain(`Halal-Screening: Musaffa-Einzelprüfung, Stand ${PRUEFSTAND}, Methodik auf Basis der AAOIFI-Kriterien.`);
+    expect(fig).toContain(`Auszug aus ${LISTE_ANZAHL} Aktien, Ränge 1 bis ${AUSZUG_ANZAHL} meiner Liste.`);
+    // außerhalb der Tabelle keiner der 100 Namen im Text (Namen nur mit Quelle und Stand)
+    const ohneTabelle = text(c).cloneNode(true) as Element;
+    ohneTabelle.querySelectorAll("table, figure").forEach((x) => x.remove());
+    const rest = nb(ohneTabelle.textContent);
+    for (const a of aktien) if (a.name.length > 3) expect(rest.includes(a.name), a.name).toBe(false);
+    const ganz = nb(text(c).textContent);
+    expect(ganz).toContain("Halal-Screening und Boykottprüfung sind zwei getrennte Prüfungen, diese Liste bildet nur die erste ab.");
+    expect(ganz).toContain("Die genannten Unternehmen und Aktien sind Beispiele, keine Empfehlung zum Kauf, Halten oder Verkauf und keine Anlageberatung. Zu Musaffa besteht keine Partnerschaft.");
+    expect(ganz).not.toMatch(/Kaufempfehlung|beste Aktie|beste Aktien|bester Wert|jetzt kaufen|Kursziel|Rendite/i);
+    // der Link zur ganzen Liste führt zum vorhandenen Freebie
+    const freebie = text(c).querySelector(`a[href="${FREEBIE_SEITE}"]`)!;
+    expect(freebie.textContent).toBe("100 bekannte Aktien, einzeln geprüft");
+    expect(FREEBIE_SEITE).toBe("/vorlagen/top-100-halal-aktien/voll-8mq4");
+  });
+
+  it("Religiöse Sätze nur wortgleich aus den Daten und den geprüften Seiten, kein eigenes Urteil, keine Gelehrten, keine Grenzwerte", () => {
+    const c = zeige();
+    const t = nb(text(c).textContent);
+    for (const s of [KAUF_GESCHAEFT, KAUF_FINANZEN, KREDIT_MARGIN, DERIVATE]) expect(t, s).toContain(nb(s));
+    expect(t).toContain("Selbst prüfen musst du nicht. Ein zertifizierter Halal ETF macht das für dich, bei einzelnen Aktien hilft eine App.");
+    expect(t).toContain("Bei CFDs und Optionen besitzt du nichts. Beim Hebel leiht dir der Broker Geld gegen Zins. Darum fällt beides weg.");
+    expect(t).not.toMatch(/Gelehrt|Fatwa|Hourani|Sheikh|IIFA|Schuldenquote|\d+\s?%\s?Schulden|Prozent der Einnahmen|Toleranz/i);
+    // Ein Halal-Urteil über einzelne Firmen gibt die Seite nur als Aussage des Prüfers (Musaffa) wieder
+    for (const p of text(c).querySelectorAll("p, li")) {
+      if (p.closest("table")) continue;
+      const s = nb(p.textContent);
+      if (/\b(ist|sind) (eine )?(halal|haram)\b/i.test(s) && !/Aktie ist halal|Halal Aktien sind Aktien von Firmen, die ein Prüfer/.test(s) && !/Ob sie halal ist/.test(s)) {
+        expect(s, s).toMatch(/Prüfer|Musaffa|Erst wenn beides passt|damit haram|sind haram|Optionen, Futures und Swaps/);
+      }
+    }
+    expect(abschnitt(c, H.was.id).querySelector(`a[href="/blog/sind-aktien-haram"]`)!.textContent).toBe(TITEL_SIND_AKTIEN_HARAM);
+  });
+
+  it("Zahlen aus den Daten: Zählung der Depots ohne Zinsen, Order und Halal-ETF-Zahl der drei vorderen Depots, Aktienfonds und Kosten, Positionen des ETFs, Sparplan ab", () => {
+    const c = zeige();
+    const t = nb(c.textContent);
+    expect(t).toContain(`${depotOhneZinsen} der ${depotAnzahl} Depots aus unserem Vergleich kannst du ohne Zinsen nutzen.`);
+    const tabelle = abschnitt(c, H.kaufen.id).querySelector("table")!;
+    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Depot", "Platz", "Order", "Halal ETFs und Fonds"]);
+    const zeilen = [...tabelle.querySelectorAll("tbody tr")];
+    const drei = topDrei();
+    expect(zeilen.length).toBe(3);
+    zeilen.forEach((r, i) => {
+      expect(nb(r.querySelector("th")!.textContent)).toBe(drei[i].anbieter.name);
+      expect(nb(r.querySelectorAll("td")[0].textContent)).toBe(`${drei[i].platz} von ${depotAnzahl}`);
+    });
+    const fonds = halalAnlagen.filter((a) => a.kategorie === "aktien");
+    expect(t).toContain(`${fonds.length} Aktienfonds mit Nachweis, der günstigste kostet ${Math.min(...fonds.map((a) => a.kosten)).toLocaleString("de-DE", { minimumFractionDigits: 2 })} Prozent im Jahr`);
+    expect(t).toContain(`${etfListe[0].name} laut justETF ${etfListe[0].positionen}`);
+    const etfTabelle = abschnitt(c, H.etf.id).querySelector("table")!;
+    expect(nb(etfTabelle.textContent)).toContain(`beim ${etfListe[0].name} ${etfListe[0].positionen}`);
+    expect(nb(abschnitt(c, H.kaufen.id).textContent)).toContain(`Bei ${NR1.name} gilt: Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen.`);
+  });
+
+  it("Regeln: Wortverbote, kein Gedankenstrich, kein „beste“ außer in Linktexten, Absätze höchstens 240 Zeichen, keine neuen Stichwörter, Länge", () => {
+    const c = zeige();
+    pruefeText(c);
+    const t = ohneKarte(c);
+    expect(t).not.toMatch(/[–—]/);
+    expect(t).not.toMatch(/einfach erklärt|getestet|meine Erfahrung|islamische Bank/);
+    const ohneLinks = text(c).cloneNode(true) as Element;
+    ohneLinks.querySelectorAll("a").forEach((a) => a.remove());
+    expect(nb(ohneLinks.textContent)).not.toMatch(/\bbeste[nrs]?\b/i);
+    // keine Instagram-Stichwörter im Text (nur LISTE, GUIDE, VERTRAG bleiben, hier keines)
+    expect(t).not.toMatch(/Kommentiere|Stichwort|\bAKTIE\b|\bLISTE\b/);
+    const woerter = nb(text(c).textContent).split(/\s+/).filter(Boolean).length;
+    expect(woerter, `Wörter im Text: ${woerter}`).toBeGreaterThanOrEqual(800);
+  });
+
+  it("Links: jedes Ziel ist eine Route, Partnerlinks in partnerLinks.ts, Money Page im ersten Drittel, Geschwister mit Titel als Linktext, Alt-Texte", () => {
+    const c = zeige();
+    pruefeBilderUndLinks(c);
+    for (const a of c.querySelectorAll("a[href]")) {
+      const href = a.getAttribute("href")!;
+      if (/^(https?:|#|mailto:)/.test(href)) continue;
+      const pfad = href.split(/[?#]/)[0];
+      expect(pfad, href).not.toBe("/blog/halal-aktien");
+      if (pfad.startsWith("/out/")) {
+        expect(findPartnerLink(pfad.slice(5)), href).toBeTruthy();
+        expect(a.getAttribute("rel"), href).toBe("sponsored nofollow");
+      } else if (pfad.startsWith("/vorlagen/") && pfad.split("/").length === 4) {
+        expect(ROUTEN.has("/vorlagen/:slug/:schluessel"), href).toBe(true);
+      } else expect(ROUTEN.has(pfad), href).toBe(true);
+    }
+    const links = [...text(c).querySelectorAll("a")];
+    const erster = links.findIndex((a) => a.getAttribute("href") === "/vergleich/depot");
+    expect(erster).toBeGreaterThanOrEqual(0);
+    const gesamt = nb(text(c).textContent).length;
+    const davor = nb(text(c).textContent.slice(0, text(c).textContent!.indexOf(links[erster].textContent!))).length;
+    expect(davor / gesamt).toBeLessThan(0.34);
+    const sib: [string, string][] = [
+      ["/blog/sind-aktien-haram", TITEL_SIND_AKTIEN_HARAM],
+      ["/blog/halal-etf", TITEL_HALAL_ETF],
+      ["/blog/halal-investieren", TITEL_HALAL_INVESTIEREN],
+      ["/vergleich/screening-apps", SCREENER_TITEL],
+    ];
+    for (const [href, titel] of sib) expect(text(c).querySelector(`a[href="${href}"]`)!.textContent, href).toBe(titel);
+    expect(text(c).querySelector('a[href="/halal-anlagen"]')).not.toBeNull();
+  });
+
+  it("FAQ und Schema: FAQPage gleich den sichtbaren Fragen, BlogPosting, Brotkrumen, Person, Organization", () => {
+    const c = zeige();
+    const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;
+    const antworten = [...faq.querySelectorAll("h3")].map((h) => nb(h.parentElement!.textContent));
+    expect(antworten[0]).toContain(`${LISTE_ANZAHL} bekannte Aktien, einzeln geprüft laut Musaffa, Stand ${PRUEFSTAND}.`);
+    expect(antworten[1]).toContain(`alle ${LISTE_ANZAHL} Namen`);
+    expect(antworten[3]).toContain(`bei ${NR1.name} kostet sie`);
+    const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => {
+      const j = JSON.parse(s.textContent ?? "[]");
+      return (Array.isArray(j) ? j : [j]).flatMap((k) => k["@graph"] ?? [k]);
+    });
+    const typ = (x: string) => knoten.find((k) => k["@type"] === x);
+    expect(typ("BlogPosting").headline).toBe(TITEL);
+    expect(typ("FAQPage").mainEntity.map((q: { name: string }) => q.name)).toEqual([...faq.querySelectorAll("h3")].map((h) => h.textContent));
+    expect(typ("BreadcrumbList").itemListElement.map((e: { name: string }) => e.name)).toEqual(["Start", "Blog", TITEL]);
+    expect(typ("Person")).toBeTruthy();
+    expect(typ("Organization")).toBeTruthy();
+  });
+});

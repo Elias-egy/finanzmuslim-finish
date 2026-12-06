@@ -1,0 +1,445 @@
+import Seo from "@/components/Seo";
+import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE, euro } from "@/components/blog/bausteine";
+import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
+import {
+  Base44Aufruf,
+  Base44AufrufRechts,
+  Base44Inhalt,
+  Base44Kopf,
+  Base44Schluss,
+  Base44Seite,
+  Base44Titelbild,
+  PartnerHinweis,
+  SELBSTTEST_TEXT,
+  type InhaltEintrag,
+  selbsttestTitel,
+} from "@/components/blog/bestenlisteBase44";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { depotAnzahl, depotOhneZinsen, anzahl, sparplanStart } from "@/data/depotRatgeber";
+import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN } from "@/data/halalDepotSaetze";
+import { halalAnlagen } from "@/data/halalAnlagen";
+import { POSITIONEN_STAND, etfListe } from "@/data/halalEtfListe";
+import { FREEBIE_PDFS } from "@/data/freebiePdfs";
+import { PRUEFSTAND, aktien } from "@/data/top100Aktien";
+import { TITELBILD_F_JPG } from "@/data/titelbilder";
+import { zinsHinweis } from "@/data/zinsHinweise";
+import { SCREENER_TITEL } from "@/pages/VergleichScreener";
+import { TITEL as TITEL_SIND_AKTIEN_HARAM } from "@/pages/wissen/SindAktienHalal";
+import { TITEL as TITEL_HALAL_ETF } from "./HalalEtf";
+import { TITEL as TITEL_HALAL_INVESTIEREN } from "./HalalInvestieren";
+
+/**
+ * /blog/halal-aktien, neu am 06.12.2026 (SEO107 Nacht, Bau-Helfer N2, Zeile N03 der Bauliste, 05-system.md 3.5 Guide, Vorbild HalalInvestieren.tsx).
+ * Hauptwort „halal aktien“ (140 im Monat, KD 13), Nebenwort „halal aktien liste“ (50). Elias SEO107-01: „Darf der neue Beitrag halal Aktien? Ja, na klar darf er das.“
+ * und sein Ja, Namen aus der Liste der 100 Halal-Aktien zu zeigen: höchstens 20 Namen als Tabelle, genau mit Quelle und Stand (Musaffa-Einzelprüfung, Stand PRUEFSTAND),
+ * für die ganze Liste der Link zum vorhandenen Freebie. Kein „beste Aktie“, keine Kaufempfehlung. Abgrenzung: „sind aktien haram“ gehört /blog/sind-aktien-haram,
+ * die Datenbank der Fonds /halal-anlagen, diese Seite „halal aktien“ und „halal aktien liste“. Alle Zahlen und Namen stammen aus den Daten (top100Aktien.ts, depotRatgeber.ts,
+ * halalAnlagen.ts, halalEtfListe.ts), keine ist abgetippt. Religiöse Sätze nur wortgleich aus halalDepotSaetze.ts und den geprüften Seiten, jede mit ihrer Belegzeile in
+ * docs/blog/pruefer-seo106/halal-aktien.txt.belege.md.
+ */
+
+const PFAD = "/blog/halal-aktien";
+const URL_VOLL = `${SITE}${PFAD}`;
+const DEPOT = "/vergleich/depot";
+const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
+const RECHTSHINWEIS =
+  "Dieser Beitrag dient zu Bildungszwecken und ist keine Anlageberatung. Die genannten Unternehmen und Aktien sind Beispiele, keine Empfehlung zum Kauf, Halten oder Verkauf. Aktien können im Wert fallen. Preise und Bedingungen kann der Anbieter ändern, maßgeblich sind seine Angaben.";
+const TABELLE_KLASSE =
+  "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
+
+/* ------------------------------------------------------------------ */
+/* Daten                                                               */
+/* ------------------------------------------------------------------ */
+
+/** Der Auszug aus der Liste: die Ränge 1 bis AUSZUG_ANZAHL, so wie sie in top100Aktien.ts stehen (kein Eingriff in die Reihenfolge, keine Auswahl nach Kurs). Höchstens 20 (Elias SEO107). */
+export const AUSZUG_ANZAHL = 15;
+export const AUSZUG = aktien.slice(0, AUSZUG_ANZAHL);
+export const LISTE_ANZAHL = aktien.length;
+export const FREEBIE_SEITE = FREEBIE_PDFS.aktie.seite;
+const FREEBIE_ANKER = "100 bekannte Aktien, einzeln geprüft";
+
+const AKTIENFONDS = halalAnlagen.filter((a) => a.kategorie === "aktien");
+const FONDS_ANZAHL = AKTIENFONDS.length;
+const FONDS_AB = Math.min(...AKTIENFONDS.map((a) => a.kosten));
+const FONDS_AB_TEXT = FONDS_AB.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ETF_EINS = etfListe[0];
+
+const TOP_DREI = topDrei();
+const nr1 = TOP_DREI[0];
+const NR_EINS = nr1.anbieter;
+const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
+const euroZeichen = (s: string | undefined) => (s ?? "").replace(/(\d)\s?€/g, "$1 €");
+const ORDER_NR_EINS = euroZeichen(String(NR_EINS.werte.orderkosten ?? ""));
+const ZINS_NR_EINS = zinsHinweis("depot", NR_EINS) ?? "";
+const NR_EINS_HALAL_ETF = anzahl(NR_EINS, "halalEtfsFonds");
+const START = sparplanStart();
+const nennen = (l: string[]) => (l.length <= 1 ? (l[0] ?? "") : `${l.slice(0, -1).join(", ")} und ${l[l.length - 1]}`);
+
+/** Aussagen, die fest im Text stehen und nur gelten, solange die Daten sie tragen (Test halalAktien.test.tsx). */
+export const DATEN_AUSSAGEN = {
+  /** Alle Aktien des Auszugs stehen in der Liste mit Status „Halal“ und Quelle Musaffa („M“) */
+  auszugMusaffa: AUSZUG.length > 0 && AUSZUG.length <= 20 && AUSZUG.every((a) => a.status === "Halal" && a.quelle === "M"),
+  /** Die Liste hat 100 Aktien, alle am Prüfstand nachgeprüft */
+  liste100: LISTE_ANZAHL === 100,
+  /** Der Prüfstand ist der 01.11.2026 (Musaffa-Einzelprüfung) */
+  pruefstand: PRUEFSTAND === "01.11.2026",
+  /** Die Nr. 1 des Depot-Vergleichs hat einen Partnerlink und ist ohne Zinsen nutzbar */
+  nrEinsMitLink: Boolean(NR_EINS.link) && NR_EINS.werte.zinsfreiAbStart === "gut",
+  /** Bei der Nr. 1 steht „0 % Zinsen“ in der Aussage laut Anbieter */
+  nrEinsNullZins: /0 % Zinsen/.test(ZINS_NR_EINS),
+  /** Die Nr. 1 führt Halal ETFs und Fonds laut Zählung */
+  nrEinsEtfZahl: NR_EINS_HALAL_ETF !== null,
+  /** Der erste ETF der Liste hat Positionen laut justETF */
+  etfEinsPositionen: ETF_EINS.positionen > 0,
+};
+
+/* ------------------------------------------------------------------ */
+/* Titel                                                               */
+/* ------------------------------------------------------------------ */
+
+/**
+ * H1 nach 05-system 3.5 („{Hauptwort} in 2026: der komplette Guide …“), Hauptwort „Halal Aktien“ wortgleich vorn; der Title-Tag ohne Jahr (Muslim-Thema, Regel 4).
+ * Bauliste N03, Vorschlag: „Halal Aktien: Liste, Kriterien und wo du sie kaufst“ und „Halal Aktien in 2026: der komplette Guide mit Liste“.
+ */
+export const TITEL = "Halal Aktien in 2026: der komplette Guide mit Liste";
+export const TITLE_TAG = "Halal Aktien: der komplette Guide mit Liste";
+export const META = `Halal Aktien: ${AUSZUG_ANZAHL} Namen aus meiner Liste mit Prüfung laut Musaffa, wie du Aktien prüfst und das Depot ohne Zinsen, in dem du sie kaufst, ab Order ${ORDER_NR_EINS}.`;
+
+export const H = {
+  kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
+  was: { id: "was-sind-halal-aktien", text: "Was sind Halal Aktien?" },
+  liste: { id: "welche-aktien-sind-halal", text: "Welche Aktien sind halal und wo finde ich eine Liste?" },
+  pruefen: { id: "wie-pruefe-ich-eine-aktie", text: "Wie prüfe ich, ob eine Aktie halal ist?" },
+  kaufen: { id: "halal-aktien-kaufen", text: "Wie kann ich Halal Aktien kaufen?" },
+  trading: { id: "als-muslim-traden", text: "Wo kann ich als Muslim traden?" },
+  etf: { id: "islamkonforme-aktien-oder-etf", text: "Islamkonforme Aktien oder ein ETF?" },
+  fragen: { id: "haeufige-fragen", text: "Häufige Fragen" },
+} as const;
+
+const INHALT: InhaltEintrag[] = Object.values(H).map((h) => ({ id: h.id, titel: h.text }));
+
+const SCHLUSS = {
+  titel: "Dein Depot für Halal Aktien, ohne Zinsen aufs Guthaben",
+  knopfText: "Ich möchte starten",
+  ziel: NR_EINS.link!,
+  partner: true,
+};
+
+/* ------------------------------------------------------------------ */
+/* Fragen                                                              */
+/* ------------------------------------------------------------------ */
+
+export const FRAGEN: Frage[] = [
+  {
+    frage: "Gibt es einen Katalog der Aktien, die man nach dem Islam kaufen kann?",
+    antwort: [
+      `Ja, meine Liste: ${LISTE_ANZAHL} bekannte Aktien, einzeln geprüft laut Musaffa, Stand ${PRUEFSTAND}.`,
+      <>
+        Als Fonds stehen {FONDS_ANZAHL} Aktienfonds in der <TL to="/halal-anlagen">Halal Anlagen Datenbank</TL>, mit ISIN, Kosten und dem Nachweis, den wir dazu gefunden haben.
+      </>,
+    ],
+  },
+  {
+    frage: "Wo finde ich die ganze Liste der Halal Aktien?",
+    antwort: [
+      <>
+        Kostenlos hier: <TL to={FREEBIE_SEITE}>{FREEBIE_ANKER}</TL>.
+      </>,
+      `Dort stehen alle ${LISTE_ANZAHL} Namen mit dem Ergebnis von Musaffa, Stand ${PRUEFSTAND}.`,
+    ],
+  },
+  {
+    frage: "Gibt es eine App für Halal Aktien?",
+    antwort: [
+      "Ja, Prüf-Apps zeigen dir für einzelne Firmen, ob sie eine Prüfung bestehen.",
+      <>
+        Welche es gibt, steht im <TL to="/vergleich/screening-apps">{SCREENER_TITEL}</TL>.
+      </>,
+    ],
+  },
+  {
+    frage: "Wie viel Geld brauche ich für Halal Aktien?",
+    antwort: [
+      START ? `Wenig. Bei ${nennen(START.namen)} startet ein Sparplan auf einen Halal ETF schon mit ${START.ab} € im Monat.` : "Wenig.",
+      `Eine einzelne Aktie kaufst du mit der Order deines Depots, bei ${NR_EINS.name} kostet sie ${ORDER_NR_EINS}.`,
+    ],
+  },
+  {
+    frage: "Sind Halal Aktien sicher?",
+    antwort: "Nein, nicht vor Kursverlusten. Halal sagt, was du kaufst, nicht wie sich der Kurs bewegt.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Schema                                                              */
+/* ------------------------------------------------------------------ */
+
+const graph = () => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": `${URL_VOLL}#beitrag`,
+      headline: TITEL,
+      description: META,
+      image: `${SITE}${TITELBILD_F_JPG}`,
+      mainEntityOfPage: URL_VOLL,
+      url: URL_VOLL,
+      author: { "@id": `${SITE}/ueber-mich#elias` },
+      publisher: { "@id": `${SITE}/#organization` },
+      isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "finanzmuslim Blog", url: `${SITE}/blog` },
+      datePublished: VEROEFFENTLICHT.iso,
+      dateModified: AKTUALISIERT.iso,
+      inLanguage: "de-DE",
+    },
+    faqSchema(FRAGEN, URL_VOLL),
+    brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
+    {
+      "@type": "Person",
+      "@id": `${SITE}/ueber-mich#elias`,
+      name: "Elias El-Gendy",
+      jobTitle: "Gründer von finanzmuslim",
+      description: BIO,
+      url: `${SITE}/ueber-mich`,
+      image: `${SITE}/elias-el-gendy.webp`,
+      email: "elias@finanzmuslim.com",
+      worksFor: { "@id": `${SITE}/#organization` },
+      knowsAbout: ["Halal Investieren", "Islamic Finance", "Aktien", "Halal Aktien"],
+      sameAs: PROFILE,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE}/#organization`,
+      name: "finanzmuslim",
+      url: SITE,
+      logo: `${SITE}/apple-touch-icon.png`,
+      description: "Bildung für islamkonformes (halal) Investieren: Guides, Rechner und Kriterien-Checks für Muslime in Deutschland.",
+      founder: { "@id": `${SITE}/ueber-mich#elias` },
+      contactPoint: { "@type": "ContactPoint", email: "elias@finanzmuslim.com", contactType: "customer support" },
+      sameAs: [INSTAGRAM, "https://www.tiktok.com/@finanz.muslim", YOUTUBE, LINKEDIN_FIRMA],
+    },
+  ],
+});
+
+/* ------------------------------------------------------------------ */
+/* Seite                                                               */
+/* ------------------------------------------------------------------ */
+
+const HalalAktien = () => (
+  <main className="bg-background">
+    <Seo title={TITLE_TAG} description={META} path={PFAD} image={`${SITE}${TITELBILD_F_JPG}`} jsonLd={graph()} />
+    <Base44Seite
+      kopf={
+        <Base44Kopf
+          titel={TITEL}
+          bild={<Base44Titelbild alt="Das Zeichen von finanzmuslim auf blauer Fläche" />}
+          veroeffentlicht={VEROEFFENTLICHT}
+          aktualisiert={AKTUALISIERT}
+          url={URL_VOLL}
+          rubrik="Aktien"
+          rubrikZiel={DEPOT}
+        />
+      }
+      inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
+      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
+      fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
+    >
+      {/* Antwort zuerst: Hauptwort wortgleich vorn, Zahl und Name aus den Daten, unter 300 Zeichen; die Money Page (Depot-Vergleich) im zweiten Absatz. */}
+      <Fliesstext>
+        <p data-antwort-zuerst="">
+          Halal Aktien sind Aktien von Firmen, die ein Prüfer als halal einstuft. Meine Liste nennt {LISTE_ANZAHL} davon, geprüft von Musaffa, Stand {PRUEFSTAND}. Kaufen kannst du sie in einem Depot
+          ohne Zinsen, vorn liegt {NR_EINS.name}.
+        </p>
+        <p>
+          Alle {depotAnzahl} Depots siehst du im <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+        </p>
+      </Fliesstext>
+
+      <section>
+        <H2 id={H.kurz.id}>{H.kurz.text}</H2>
+        <Fliesstext>
+          <ul>
+            <li>
+              <strong>Zwei Schritte je Firma:</strong> erst das Geschäft, dann wie die Firma mit Geld umgeht.
+            </li>
+            <li>
+              <strong>Meine Liste:</strong> {LISTE_ANZAHL} Aktien, einzeln geprüft laut Musaffa, Stand {PRUEFSTAND}. Hier siehst du {AUSZUG_ANZAHL} davon.
+            </li>
+            <li>
+              <strong>Schon geprüft:</strong> {FONDS_ANZAHL} Aktienfonds mit Nachweis, der günstigste kostet {FONDS_AB_TEXT} Prozent im Jahr, bei 10.000&nbsp;€ also {euro(FONDS_AB * 100)}.
+            </li>
+            <li>
+              <strong>Depot:</strong> {NR_EINS.name} liegt in unserem Vergleich vorn, die Order kostet {ORDER_NR_EINS}.
+            </li>
+            <li>
+              <strong>Was wegfällt:</strong> Hebel, CFDs und der Kredit des Brokers.
+            </li>
+          </ul>
+        </Fliesstext>
+      </section>
+
+      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
+      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-frueh" />
+
+      <section>
+        <H2 id={H.was.id}>{H.was.text}</H2>
+        <Fliesstext>
+          <p>Eine Aktie ist ein Anteil an einer Firma. Ob sie halal ist, hängt an zwei Schritten.</p>
+          <p>{KAUF_GESCHAEFT}</p>
+          <p>{KAUF_FINANZEN}</p>
+          <p>
+            Ob Aktien überhaupt erlaubt sind, beantwortet <TL to="/blog/sind-aktien-haram">{TITEL_SIND_AKTIEN_HARAM}</TL>.
+          </p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.liste.id}>{H.liste.text}</H2>
+        <Fliesstext>
+          <p>
+            Meine Liste hat {LISTE_ANZAHL} bekannte Aktien, einzeln geprüft von Musaffa. Hier siehst du einen Auszug, die Ränge 1 bis {AUSZUG_ANZAHL}.
+          </p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Aktie"
+            kompakt
+            beschriftung={`Auszug aus meiner Liste der ${LISTE_ANZAHL} Halal Aktien: Rang, Aktie, Kürzel, bekannt für und Prüfung laut Musaffa`}
+            spalten={["Rang", "Kürzel", "Bekannt für", "Prüfung laut Musaffa"]}
+            zeilen={AUSZUG.map((a) => ({ schluessel: a.ticker, merkmal: a.name, werte: [String(a.rang), a.ticker, a.bekanntFuer, a.status] }))}
+            quelle={`Halal-Screening: Musaffa-Einzelprüfung, Stand ${PRUEFSTAND}, Methodik auf Basis der AAOIFI-Kriterien. Auszug aus ${LISTE_ANZAHL} Aktien, Ränge 1 bis ${AUSZUG_ANZAHL} meiner Liste.`}
+          />
+        </div>
+        <Fliesstext>
+          <p>Halal-Screening und Boykottprüfung sind zwei getrennte Prüfungen, diese Liste bildet nur die erste ab.</p>
+          <p>Die genannten Unternehmen und Aktien sind Beispiele, keine Empfehlung zum Kauf, Halten oder Verkauf und keine Anlageberatung. Zu Musaffa besteht keine Partnerschaft.</p>
+          <p>
+            Alle {LISTE_ANZAHL} Namen bekommst du kostenlos: <TL to={FREEBIE_SEITE}>{FREEBIE_ANKER}</TL>.
+          </p>
+        </Fliesstext>
+      </section>
+
+      {/* Aufruf 2 (Regel 15 b): Selbsttest zum Check, unter der Liste. */}
+      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
+
+      <section>
+        <H2 id={H.pruefen.id}>{H.pruefen.text}</H2>
+        <Fliesstext>
+          <p>Du prüfst zwei Dinge: erst das Geschäft der Firma, dann wie sie mit Geld umgeht.</p>
+          <p>Selbst prüfen musst du nicht. Ein zertifizierter Halal ETF macht das für dich, bei einzelnen Aktien hilft eine App.</p>
+          <p>
+            Welche Apps es gibt, steht im <TL to="/vergleich/screening-apps">{SCREENER_TITEL}</TL>.
+          </p>
+          <p>Der Status einer Aktie kann sich ändern, darum steht bei meiner Liste der Stand der Prüfung dabei.</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.kaufen.id}>{H.kaufen.text}</H2>
+        <Fliesstext>
+          <p>
+            {depotOhneZinsen} der {depotAnzahl} Depots aus unserem Vergleich kannst du ohne Zinsen nutzen. Die ersten drei kosten so viel:
+          </p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Depot"
+            kompakt
+            beschriftung="Die ersten drei Depots des Depot-Vergleichs: Platz, Order und Zahl der Halal ETFs und Fonds"
+            spalten={["Platz", "Order", "Halal ETFs und Fonds"]}
+            zeilen={TOP_DREI.map(({ anbieter, platz }) => {
+              const z = anzahl(anbieter, "halalEtfsFonds");
+              return {
+                schluessel: anbieter.id,
+                merkmal: anbieter.name,
+                werte: [`${platz} von ${depotAnzahl}`, euroZeichen(String(anbieter.werte.orderkosten ?? "")), z ? `${z.x} von ${z.y}` : "offen"],
+              };
+            })}
+            quelle={`Preise und Zählung laut Depot-Vergleich, Stand ${AKTUALISIERT.text}.`}
+          />
+        </div>
+        <Fliesstext>
+          {DATEN_AUSSAGEN.nrEinsNullZins && (
+            <p>
+              Bei {NR_EINS.name} gilt: {ZINS_NR_EINS}
+            </p>
+          )}
+          <p>
+            Alle Depots nebeneinander siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+          </p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.trading.id}>{H.trading.text}</H2>
+        <Fliesstext>
+          <p>Wenn du mit Traden Aktien kaufen meinst: im selben Depot ohne Zinsen, nur ohne Hebel und ohne Kredit des Brokers.</p>
+          <p>Bei CFDs und Optionen besitzt du nichts. Beim Hebel leiht dir der Broker Geld gegen Zins. Darum fällt beides weg.</p>
+          <p>{KREDIT_MARGIN}</p>
+          <p>{DERIVATE}</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.etf.id}>{H.etf.text}</H2>
+        <Fliesstext>
+          <p>
+            Für den Anfang ist ein Halal ETF meist leichter, weil er viele Firmen auf einmal hält: der {ETF_EINS.name} laut justETF {ETF_EINS.positionen}, Stand {POSITIONEN_STAND}.
+          </p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Merkmal"
+            kompakt
+            beschriftung="Einzelaktie und Halal ETF im Vergleich: Kosten und Zahl der Firmen"
+            spalten={["Einzelaktie", "Halal ETF"]}
+            zeilen={[
+              {
+                schluessel: "kosten",
+                merkmal: "Kosten",
+                werte: [`die Order beim Kauf, bei ${NR_EINS.name} ${ORDER_NR_EINS}`, `ab ${FONDS_AB_TEXT} Prozent im Jahr, bei 10.000 € also ${euro(FONDS_AB * 100)}`],
+              },
+              { schluessel: "firmen", merkmal: "Firmen", werte: ["eine", `beim ${ETF_EINS.name} ${ETF_EINS.positionen}`] },
+            ]}
+            quelle={`Kosten laut Anbieter, Zahl der Firmen laut justETF, Stand ${POSITIONEN_STAND}.`}
+          />
+        </div>
+        <Fliesstext>
+          <p>
+            Welche Halal ETFs es gibt, steht in <TL to="/blog/halal-etf">{TITEL_HALAL_ETF}</TL>.
+          </p>
+          <p>
+            Wie du insgesamt startest, steht in <TL to="/blog/halal-investieren">{TITEL_HALAL_INVESTIEREN}</TL>.
+          </p>
+          <p>
+            Die Fonds mit Nachweis findest du in der <TL to="/halal-anlagen">Halal Anlagen Datenbank</TL>.
+          </p>
+        </Fliesstext>
+      </section>
+
+      {/* Aufruf 3 (Regel 15 c): Platz 1 des Depot-Vergleichs, Partnerlink direkt. Danach kein Aufruf mehr. */}
+      <Base44Aufruf
+        form="eins"
+        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
+        satz={NR_EINS_HALAL_ETF ? `${NR_EINS_HALAL_ETF.x} von ${NR_EINS_HALAL_ETF.y} Halal ETFs und Fonds, die Order für ${ORDER_NR_EINS}.` : undefined}
+        knopfText={`Zu ${NR_EINS.name}`}
+        ziel={NR_EINS.link!}
+        partner
+        logos={[NR_EINS_LOGO]}
+        stelle="text-nr1"
+      />
+
+      <PartnerHinweis />
+
+      <section id="faq">
+        <H2 id={H.fragen.id}>{H.fragen.text}</H2>
+        <FragenOffen fragen={FRAGEN} />
+      </section>
+    </Base44Seite>
+  </main>
+);
+
+export default HalalAktien;
