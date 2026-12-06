@@ -23,7 +23,7 @@ Häufige Fragen
 KT Bank Erfahrungen: Im App Store hat die KT Bank 3,7 von 5 Sternen aus 218 Bewertungen, bei Trustpilot 4,0 aus 1.242 (Stand 06.12.2026). Zinsen aufs Guthaben zahlt sie laut Bank nicht. In meinem Vergleich von 57 Girokonten liegt sie auf Platz 40.
 Bewertungen: App Store 3,7 von 5, Trustpilot 4,0 von 5. Bei Finanztip sind 54 % der 28 Berichte positiv.
 Lob: Kunden loben vor allem die Beratung und die Mitarbeiter. Das Konto kostet laut Bank 0 € im Monat.
-Kritik: Kunden nennen schwere Erreichbarkeit, eine lange Kontoeröffnung und eine App, in der Daueraufträge umständlich sind. Apple Pay fehlt.
+Kritik: Kunden nennen schwere Erreichbarkeit, eine lange Kontoeröffnung und Probleme mit der App. Apple Pay fehlt.
 Platz im Vergleich: Die KT Bank liegt auf Platz 40 von 57. Die Norisbank liegt auf Platz 1.
 Für wen: Als Zweitkonto, wenn du Geld lagern willst.
 Alle 57 Konten nebeneinander siehst du im Halal Girokonto Vergleich.
@@ -48,14 +48,17 @@ Die Filiale in Berlin beschreibt eine Rezension vom 26.01.2026 als hell, modern 
 Ein Kunde lobt am 01.10.2026 das Girokonto und die digitale Karte im Online-Banking. Er wünscht sich nur Google Pay. Eine Kfz-Finanzierung nennt eine Rezension vom 27.03.2026 einfach und transparent.
 Am häufigsten ist die Klage über den Service. Eine Rezension vom 13.08.2026 nennt unbeantwortete E-Mails und Anrufe. Bei Finanztip schreibt ein Kunde am 28.10.2026: „Arbeiten und wichtige Erledigungen bleiben wochenlang liegen.“
 Mehrere Ein-Stern-Rezensionen auf Trustpilot berichten von einer Kündigung des Kontos ohne nachvollziehbaren Grund (01.11.2025 bis 25.09.2026). Eine Rezension vom 17.12.2025 nennt gesperrte Überweisungen ohne Vorwarnung.
-Zur Kontoeröffnung gehen die Berichte auseinander. Eine Rezension vom 13.05.2026 trägt den Titel „Eröffnen Sie auf keinen Fall ein Konto bei der KT BANK online“.
+Zur Kontoeröffnung gehen die Berichte auseinander. Eine Rezension vom 13.05.2026 trägt den Titel „Eröffnen Sie auf keinen Fall ein Konto bei der KT BANK online …“.
 Bei Finanztip schreibt ein Kunde am 12.10.2020: „Ich habe 3 Wochen alles versucht ein Girokonto zu eröffnen.“ Ein anderer Trustpilot-Kunde berichtet dagegen von einer sehr schnellen Eröffnung.
 Fehlendes Apple Pay ist ein Dauerthema. Ein Bericht bei Finanztip vom 08.07.2024 nennt es als Erstes. Eine Rezension vom 01.10.2026 wünscht sich Google Pay, die Antwort der Bank vom 13.10.2026 geht darauf nicht ein.
 Bei der Karte kritisiert eine Rezension die Gebühr für die physische Debitkarte. Eine andere schreibt am 07.07.2026, die Ersatzkarte sei erst kurz vor einer Reise angekommen.
 Im App Store steht die App „KT Bank Mobile Banking“ bei 3,7 von 5 Sternen aus 218 Bewertungen, aktuell in Version 8.1. Bewertungen bei Google Play konnte ich am 06.12.2026 nicht abrufen.
-Im App Store loben Nutzer, dass die App übersichtlich ist und du dich mit dem Fingerabdruck anmeldest.
-Kritik gibt es an den Daueraufträgen: Sie lassen sich laut Rezensionen nicht ordentlich bearbeiten oder stornieren. Push-Mitteilungen gelten als unzuverlässig, und bei Empfängern sind die Funktionen begrenzt.
-Eine Rezension auf Trustpilot vom 29.07.2026 nennt Umsätze, die verzögert erscheinen, und Daueraufträge, die nur am Laptop gehen. Eine Verknüpfung mit Finanzguru gibt es laut ihr nicht.
+Am 26.10.2026 hat die Bank laut App Store eine überarbeitete App veröffentlicht (Version 8.0). Ein Teil der Bewertungen stammt aus der Zeit davor.
+Vor der neuen App lobten Nutzer im App Store 2022, dass die App übersichtlich ist und du dich mit dem Fingerabdruck anmeldest. Sie bemängelten damals unzuverlässige Push-Mitteilungen.
+Eine Rezension vom 21.12.2023 kritisiert, dass sich Daueraufträge nicht anlegen lassen. Eine auf Trustpilot vom 29.07.2026 nennt Umsätze, die verzögert erscheinen, und Daueraufträge, die nur am Laptop gehen.
+Zur neuen App gehen die Meinungen auseinander. Eine Rezension vom 27.10.2026 nennt sie schick und einfach.
+Eine vom 28.10.2026 nennt sie schöner, vermisst aber das automatische Ergänzen der IBAN. Rezensionen vom 02.11.2026 und 30.11.2026 berichten, dass die App hängt oder sich nicht öffnen lässt.
+Auf der Seite zum GiroKonto bewirbt die Bank die neue App unter anderem mit dem Verwalten von Daueraufträgen.
 In der App siehst du deine Ausgaben. Die Karte sperrst du dort selbst, auch die PIN änderst du in der App.
 Das GiroKonto kostet laut Bank 0 € im Monat. Einen Dispo gibt es nicht. Die Bank schreibt: „Kostenlos bedeutet bei uns kostenlos“.
 Merkmal: KT Bank
@@ -89,36 +92,36 @@ Wie lange es insgesamt bis zum fertigen Konto dauert, nennt die Bank nicht. Was 
 Dein Geld auf dem GiroKonto ist laut Bank bis 100.000 € je Kunde gesichert, über die Entschädigungseinrichtung deutscher Banken. Das steht im Informationsbogen für den Einleger.
 Anders beim BeteiligungsKonto. Auf der Produktseite steht: „Das KT BeteiligungsKonto unterliegt nicht der gesetzlichen Einlagensicherung.“
 Aufsicht führen die BaFin und die Europäische Zentralbank.
-Die KT Bank AG ist laut Verivox eine hundertprozentige Tochter der Kuveyt Türk Katılım Bankası aus Istanbul. Ihr Sitz ist in Frankfurt am Main, am Platz der Einheit 2.
+Die KT Bank AG ist laut ihrer Seite Über uns ein Unternehmen der Kuveyt Türk Beteiligungsbank A.Ş. Deren Hauptgesellschafter ist mit über 58 Prozent das Kuwait Finance House.
+Auf ihrer Seite zum Islamic Banking nennt die Bank das Kuwait Finance House ihre Muttergesellschaft, seit 1977 am Markt. Der Sitz der KT Bank ist in Frankfurt am Main, am Platz der Einheit 2.
 Die BaFin veröffentlicht Maßnahmen gegen Banken auf ihrer Seite. Zur KT Bank stehen dort drei Meldungen. Ich gebe nur wieder, was dort steht.
 Meldung vom 18.11.2026: Die BaFin hat bei der KT Bank erneut erhebliche Mängel bei der Prävention von Geldwäsche und Terrorismusfinanzierung festgestellt. Sie hat angeordnet, dass die Bank diese Mängel beseitigt.
 Außerdem muss die Bank ihre Kundendaten aktualisieren. Das Mandat des Sonderbeauftragten hat die BaFin erweitert. Für versäumte Fristen droht sie Zwangsgeld an.
 Dazu setzte die BaFin zwei Bußgelder fest: 140.000 € wegen Verstößen gegen das Geldwäschegesetz und 11.000 € wegen fehlerhafter und unterlassener Meldungen an den Kontenvergleich der BaFin sowie Verstößen gegen Informationspflichten.
 Das größere Bußgeld betrifft laut BaFin die Jahre 2024 und 2025: Die Bank habe Geschäftsbeziehungen nicht kontinuierlich überwacht und Geldwäscheverdachtsmeldungen verspätet abgegeben.
+Die beiden Bußgeldbescheide sind laut BaFin seit dem 22.05.2026 und dem 04.09.2026 rechtskräftig.
 Der Bescheid mit den Maßnahmen ist seit dem 14.10.2026 rechtskräftig.
 Meldung vom 23.01.2025: Die BaFin hat 30 Bußgelder von je 20.000 € festgesetzt, zusammen 600.000 €, wegen Verstößen gegen das Geldwäschegesetz und das Kreditwesengesetz. Der Bescheid ist rechtskräftig.
 Meldung vom 24.11.2023: Die BaFin verpflichtete die Bank zu einer ordnungsgemäßen Geschäftsorganisation und bestellte einen Sonderbeauftragten, der die Umsetzung überwacht.
-Zusätzliche Eigenmittel muss die Bank vorhalten, bis die Mängel behoben sind. Ein Bußgeld über 7.500 € setzte die BaFin ebenfalls fest.
-Ein Urteil fälle ich hier nicht. Die KT Bank sagt über sich auf ihrer Seite zum Islamic Banking: „konsequenter Verzicht auf verzinslichen Geldverleih (auf Arabisch ‚Riba‘)“.
-Ein Ethikrat prüft das laut Bank. Er orientiert sich nach ihrer Angabe an den AAOIFI-Standards.
-Mehr dazu, wie die Bank sich beschreibt und wie sie sich von normalen Banken unterscheidet, steht im Beitrag Islamische Bank Deutschland.
-Die KT Bank schreibt: „Die KT Bank AG verleiht kein Geld gegen Zins, sondern finanziert für ihre Kunden den Erwerb von Konsum- oder Investitionsgütern.“
-Wie das geht, beschreibt die Bank so: „Dazu kauft die KT Bank AG das entsprechende Gut direkt vom Händler und verkauft es mit einem individuell vereinbarten Finanzierungsaufschlag an den Kunden weiter.“
+Dazu ordnete die BaFin 2023 an, dass die Bank zusätzliche Eigenmittel vorhält, bis die organisatorischen Mängel beseitigt sind. Ein Bußgeld über 7.500 € setzte die BaFin ebenfalls fest.
+Ein Urteil fälle ich hier nicht. Wie die Bank selbst ihr Modell beschreibt, steht im Beitrag Islamische Bank Deutschland.
 Zu den Finanzierungen gehen die Erfahrungen auseinander. Eine Kfz-Finanzierung nennt eine Rezension vom 27.03.2026 einfach und transparent.
 Andere berichten von Absagen nach Monaten und von abgelehnten Anträgen in der Probezeit (Mai bis Juli 2026, Trustpilot).
-Die KT Bank passt, wenn du Geld nur lagern willst, dir die Funktionen im Alltag egal sind und du eine islamische Bank möchtest. Dann ist sie meine Empfehlung.
+Eine Rezension auf Trustpilot vom 02.01.2026 trägt den Titel „Die nehmen Zinsen“. Die Bank antwortet am 24.03.2026, sie arbeite nicht mit Zinsen im klassischen Sinn, sondern mit einem von Anfang an festen Finanzierungsaufschlag.
+Die Bank schreibt auf ihrer Seite zum Islamic Banking: „Die KT Bank AG verleiht kein Geld gegen Zins, sondern finanziert für ihre Kunden den Erwerb von Konsum- oder Investitionsgütern.“
+Die KT Bank passt, wenn du Geld nur lagern willst und eine islamische Bank möchtest. Dann ist sie meine Empfehlung.
 Als Zweitkonto kostet sie laut Bank 0 € im Monat. Als Hauptkonto fehlt dir einiges: Apple Pay und Google Pay gibt es nicht, und kostenlos abheben kannst du nur 3 Mal im Monat.
 Brauchst du ein Konto für dein Geschäft, schau in den Geschäftskonto Vergleich.
 Die Norisbank* liegt in meinem Vergleich auf Platz 1 von 57. Das Konto kostet 0 € im Monat. Sie zahlt laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.
 Anders als bei der KT Bank hebst du dort ohne Grenze kostenlos Bargeld ab. Du zahlst mit Apple Pay oder Google Pay, und einzahlen kannst du kostenlos an Automaten der Deutschen Bank.
-Auf Platz 2 und 3 folgen BBBank* und Consorsbank*. Beide zahlen laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.
+Auf Platz 2 und 3 folgen BBBank* und Consorsbank*.
 Willst du alle 57 Konten nebeneinander sehen? Halal Girokonto Vergleich →
 Platz 1 von 57 Konten: Norisbank
-Ohne Guthabenzinsen, Dispo nur auf Antrag.
+Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag.
 * Links mit Sternchen und Knöpfe, die direkt zu einem Anbieter führen, sind Partnerlinks. Eröffnest du darüber ein Konto oder Depot, bekomme ich eine Provision, für dich ohne Mehrkosten.
 Ist die KT Bank seriös?
-Die KT Bank AG sitzt in Frankfurt am Main. Die BaFin erteilte ihr laut Verivox im März 2015 die Banklizenz, am 1. Juli 2015 begann das Geschäft.
-Aufsicht führen die BaFin und die Europäische Zentralbank. Einlagen sind bis 100.000 € über die Entschädigungseinrichtung deutscher Banken gesichert.
+Die KT Bank AG sitzt in Frankfurt am Main. Die BaFin erteilte ihr 2015 die Vollbanklizenz, laut einem Verivox-Bericht vom 31.03.2015.
+Guthaben auf dem GiroKonto (Informationsbogen) und im FestgeldKonto sind laut Bank bis 100.000 € über die Entschädigungseinrichtung deutscher Banken gesichert. Das BeteiligungsKonto ist laut Bank nicht gesetzlich gesichert.
 Was die BaFin zur Bank veröffentlicht hat, steht oben unter „Was hat die BaFin zur KT Bank veröffentlicht?“.
 Wie gut ist die KT Bank bei Trustpilot?
 Bei Trustpilot hat die KT Bank 4,0 von 5 Sternen aus 1.242 Bewertungen (Stand 06.12.2026).
@@ -140,5 +143,5 @@ Die Konditionen stehen im Festgeldrechner der Bank und hängen von der Laufzeit 
 Hat die KT Bank ein Goldkonto?
 Ja. Mit dem GoldKonto kaufst du laut Bank digital physisches Gold, schon ab 1 €. Eine Lieferung ist ab 10 g möglich.
 Aufbewahrung, Kontoführung und Transaktionen kosten laut Bank nichts. Bei einer Lieferung trägst du die Lieferkosten. Verwahrt wird das Gold in Hochsicherheitstresoren in Deutschland.
-Ein Bankkonto ohne Guthabenzinsen und ohne eingeräumten Dispo
+Ein Bankkonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo
 Dieser Beitrag dient zu Bildungszwecken und ist keine Bankberatung. Bewertungen und Angaben der Bank wie am 06.12.2026 gelesen. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben.

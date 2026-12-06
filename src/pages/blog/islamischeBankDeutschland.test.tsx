@@ -143,7 +143,6 @@ describe("/blog/islamische-bank-deutschland", () => {
       "Kurz gesagt",
       "Gibt es in Deutschland eine islamische Bank?",
       "Was macht die KT Bank zur islamischen Bank?",
-      "Welche Bank ist halal in Deutschland?",
       "Wie unterscheiden sich KT Bank und Norisbank?",
       "Wo liegt die KT Bank im Vergleich?",
       "Muss ich als Muslim zur KT Bank?",
@@ -158,9 +157,17 @@ describe("/blog/islamische-bank-deutschland", () => {
       expect(satz.length, satz).toBeLessThan(300);
     }
     const h3 = [...c.querySelectorAll("section > h3, h3[id]")].map((h) => h.textContent);
-    for (const t of ["Muslimische Bank: nur für Muslime?", "Kann ich ein normales Konto ohne Zinsen nutzen?"]) expect(h3).toContain(t);
+    for (const t of ["Muslimische Bank: nur für Muslime?", "Kann ich ein normales Konto ohne Zinsen nutzen?", "Was ist dann der Unterschied?"]) expect(h3).toContain(t);
+    // Elias Z. 8: H2 mit einem Antwortsatz, dann erst die normalen Konten, dann der Unterschied; die Halal-H2 gibt es nicht mehr, die Frage steht in der FAQ
+    const was = abschnitt(c, H.was.id);
+    expect(nb(was.querySelector("p")!.textContent)).toBe("Die KT Bank verleiht nach eigener Angabe kein Geld gegen Zins.");
+    const reihe = [...was.querySelectorAll("h2, h3")].map((h) => h.textContent);
+    expect(reihe).toEqual(["Was macht die KT Bank zur islamischen Bank?", "Kann ich ein normales Konto ohne Zinsen nutzen?", "Was ist dann der Unterschied?"]);
+    expect(folgt(c.querySelector(`#${H.normal.id}`)!, c.querySelector(`#${H.unterschied.id}`)!)).toBe(true);
+    expect(c.querySelector("#welche-bank-ist-halal")).toBeNull();
     const fragen = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].map((h) => h.textContent);
     expect(fragen).toEqual([
+      "Welche Bank ist halal in Deutschland?",
       "Ist N26 halal?",
       "Ist Revolut halal?",
       "Ist die Sparkasse islamisch?",
@@ -224,11 +231,15 @@ describe("/blog/islamische-bank-deutschland", () => {
     const c = zeige();
     const s = abschnitt(c, H.was.id);
     const t = nb(s.textContent);
+    // Reihenfolge: normale Konten (48 von 57), dann der Unterschied (Bundesbank, Daran bist du nicht aktiv beteiligt), dann die Sätze der Bank
+    expect(t.indexOf("Bei ")).toBeLessThan(t.indexOf("Der Unterschied liegt hinter deinem Konto"));
+    expect(t.indexOf("Daran bist du nicht aktiv beteiligt")).toBeLessThan(t.indexOf("„konsequenter"));
+    expect(t.indexOf("„konsequenter")).toBeLessThan(t.indexOf("Ein Ethikrat prüft"));
     expect(t).toContain("„konsequenter Verzicht auf verzinslichen Geldverleih (auf Arabisch ‚Riba‘)“");
     expect(t).toContain("„Die KT Bank AG verleiht kein Geld gegen Zins, sondern finanziert für ihre Kunden den Erwerb von Konsum- oder Investitionsgütern.“");
     const links = [...s.querySelectorAll("a")].map((a) => a.getAttribute("href"));
-    expect(links).toEqual([KT_QUELLE, KT_ETHIKRAT_QUELLE, BUNDESBANK_QUELLE]);
-    for (const a of s.querySelectorAll("a")) expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(links).toEqual(["/blog/girokonto-ohne-zinsen", BUNDESBANK_QUELLE, KT_QUELLE, KT_ETHIKRAT_QUELLE]);
+    for (const a of s.querySelectorAll("a[href^=http]")) expect(a.getAttribute("rel")).toBe("noopener noreferrer");
     expect(t).toContain("„Dazu kauft die KT Bank AG das entsprechende Gut direkt vom Händler und verkauft es mit einem individuell vereinbarten Finanzierungsaufschlag an den Kunden weiter.“");
     expect(t).toContain("„Auf Grund der Islamkonformität können wir keine festgelegten Renditen für die Einlagen zusagen.“");
     expect(t).toContain("Der Unterschied liegt hinter deinem Konto: Normale Banken finanzieren sich laut der Deutschen Bundesbank zum Teil mit den Einlagen ihrer Kunden und vergeben Kredite mit einem Kreditzins.");
@@ -258,7 +269,7 @@ describe("/blog/islamische-bank-deutschland", () => {
       "Apple Pay und Google Pay",
       "Bargeld abheben",
       "Bargeld einzahlen",
-      "App-Bewertung",
+      "App-Bewertung (App Store)",
       "Filialen",
       "Platz im Vergleich",
     ]);
@@ -282,7 +293,8 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(zeilen.get("Bargeld abheben")).toEqual([`${kt.abhebungen} im Monat`, noris.abhebungen === "Unbegrenzt" ? "unbegrenzt" : "?"]);
     expect(zeilen.get("Bargeld einzahlen")![0].startsWith("nicht möglich")).toBe(kt.bargeldEinzahlen === "nicht möglich");
     expect(zeilen.get("Bargeld einzahlen")![1]).toBe("kostenlos an Automaten der Deutschen Bank");
-    expect(zeilen.get("App-Bewertung")).toEqual([`iOS ${kt.appIos}, Android ${kt.appAndroid}`, `iOS ${noris.appIos}, Android ${noris.appAndroid}`]);
+    // Google Play war am 06.12.2026 nicht lesbar: nur der App Store steht in der Tabelle (Prüfung P1 Fund 4, Entscheid Hauptsitzung)
+    expect(zeilen.get("App-Bewertung (App Store)")).toEqual([String(kt.appIos), String(noris.appIos)]);
     expect(zeilen.get("Filialen")).toEqual([kt.filialen ? "ja" : "nein", noris.filialen ? "ja" : "nein"]);
     const platzKt = giroReihe.findIndex((a) => a.id === "kt-bank-girokonto") + 1;
     expect(zeilen.get("Platz im Vergleich")).toEqual([`${platzKt} von ${giroAnzahl}`, `1 von ${giroAnzahl}`]);
@@ -298,7 +310,10 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(t).toContain(`kostenlos abheben kannst du nur ${kt.abhebungen} Mal im Monat`);
     if (kt.bargeldEinzahlen === "nicht möglich") expect(t).toContain("Bargeld einzahlen geht nicht");
     expect(t).toContain("Die Karte kostet 2,50 € im Monat");
-    expect(t).toContain(`${kt.appIos} im App Store und ${kt.appAndroid} bei Google Play`);
+    expect(t).toContain(`Die App steht im App Store bei ${kt.appIos} (Stand 06.12.2026).`);
+    expect(t).toContain("Ihr Konto zahlt laut Bank keine Guthabenzinsen, und einen Dispo gibt es nicht.");
+    expect(DATEN_AUSSAGEN.ktOhneZinsUndDispo).toBe(true);
+    expect(nb(c.textContent)).not.toMatch(/Android|Google Play/);
     expect(t).not.toMatch(/mau|schwach|schlecht|enttäusch/i);
   });
 
@@ -327,12 +342,10 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(nb(c.textContent)).not.toMatch(/Mannheim/);
     expect(werte("kt-bank-girokonto").filialen).toBe(true);
     expect(gibtEs).toContain("Ihre Muttergesellschaft ist laut Bank das Kuwait Finance House, seit 1977 am Markt.");
-    const halal = nb(abschnitt(c, H.halal.id).textContent);
-    expect(halal).toContain("Eine islamische Bank ist in Deutschland nur die KT Bank. Ein Halal-Urteil über einzelne Banken gebe ich nicht ab, ich zeige dir, was die Anbieter selbst sagen.");
-    expect(halal).toContain("Die KT Bank sagt über sich, dass sie auf verzinslichen Geldverleih verzichtet.");
-    expect(halal).toContain("Ihr Konto zahlt laut Bank keine Guthabenzinsen, und einen Dispo gibt es nicht.");
-    expect(DATEN_AUSSAGEN.ktOhneZinsUndDispo).toBe(true);
-    expect(halal.replace(H.halal.text, "").replace("Ein Halal-Urteil über einzelne Banken gebe ich nicht ab", "")).not.toMatch(/halal|haram|erlaubt|verboten/i);
+    // „Welche Bank ist halal in Deutschland?“ steht nur noch in der FAQ, ohne Urteil (Entscheid Hauptsitzung, Prüfung P1 Fund 8)
+    const frage = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((h) => h.textContent === "Welche Bank ist halal in Deutschland?")!;
+    const antwort = nb(frage.parentElement!.textContent).replace("Welche Bank ist halal in Deutschland?", "");
+    expect(antwort).toBe("Ein Halal-Urteil über einzelne Banken gebe ich nicht ab. Eine islamische Bank ist in Deutschland nur die KT Bank. Bei den anderen zeige ich dir, was der Anbieter zu Zinsen und Dispo sagt.");
     expect(nb(c.textContent)).not.toMatch(/Die Karte kostet 30 € im Jahr/);
   });
 
@@ -344,6 +357,8 @@ describe("/blog/islamische-bank-deutschland", () => {
     const w = werte("norisbank-top-girokonto");
     const t = nb(art.textContent);
     expect(t).toContain(`liegt in meinem Vergleich auf Platz 1 von ${giroAnzahl}`);
+    expect(t).toContain("Das Konto selbst zahlt laut Anbieter keine Zinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.");
+    expect(t).toContain("Zinsen gibt es laut Anbieter nur dort.");
     for (const li of [...art.querySelectorAll("li")].map((x) => nb(x.textContent))) {
       if (/^Girocard und \w+ Debitkarte kosten 0 €/.test(li)) {
         expect(String(w.girocard)).toMatch(/^0\s?€/);
@@ -371,14 +386,19 @@ describe("/blog/islamische-bank-deutschland", () => {
     const antworten = [...faq.querySelectorAll("h3")].map((h) => nb(h.parentElement!.textContent));
     const n26 = girokontoAnzeige.find((a) => a.id === "n26-standard")!;
     const revolut = girokontoAnzeige.find((a) => a.id === "revolut-standard")!;
-    expect(antworten[0]).toContain(zinsHinweis("girokonto", n26)!);
-    expect(antworten[1]).toContain(zinsHinweis("girokonto", revolut)!);
-    expect(antworten[2]).toContain("Nein. Nur die KT Bank nennt sich islamische Bank.");
-    expect(antworten[2]).toContain("Hamburger Sparkasse");
-    expect(antworten[2]).toContain("Bei deiner Sparkasse kann es anders sein");
-    expect(antworten[3]).toContain(`Die Norisbank* liegt in meinem Vergleich auf Platz 1 von ${giroAnzahl}.`);
-    expect(antworten[6]).toContain("Platz der Einheit 2");
-    expect(antworten[7]).toContain("erste und einzige Bank in Deutschland mit islamkonformem Geschäftsmodell");
+    expect(antworten[1]).toContain(zinsHinweis("girokonto", n26)!);
+    expect(antworten[2]).toContain(zinsHinweis("girokonto", revolut)!);
+    // jede Zinsaussage trägt „laut Anbieter“ (Prüfung P1 Fund 5); die Sätze in zinsHinweise.ts bleiben unverändert
+    expect(antworten[1]).toContain("Laut Anbieter gilt bei N26");
+    expect(antworten[2]).toContain("Laut Anbieter gilt bei Revolut");
+    expect(antworten[3]).toContain("Nein. Nur die KT Bank nennt sich islamische Bank.");
+    expect(antworten[3]).toContain("Hamburger Sparkasse");
+    expect(antworten[3]).toContain("Bei deiner Sparkasse kann es anders sein");
+    expect(antworten[4]).toContain(`Die Norisbank* liegt in meinem Vergleich auf Platz 1 von ${giroAnzahl}.`);
+    expect(antworten[4]).toContain("laut Anbieter keine Guthabenzinsen");
+    expect(faq.querySelectorAll('a[href="/blog/girokonto-ohne-zinsen"]').length).toBe(1);
+    expect(antworten[7]).toContain("Platz der Einheit 2");
+    expect(antworten[8]).toContain("erste und einzige Bank in Deutschland mit islamkonformem Geschäftsmodell");
     for (const a of faq.querySelectorAll('a[href^="/out/"]')) expect(a.getAttribute("rel")).toBe("sponsored nofollow");
   });
 
@@ -390,6 +410,13 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(t).not.toMatch(/Bußgeld|Geldwäsche|Mängel|Sonderbeauftragt/);
     expect(t).not.toMatch(/findest du unter|findest du im Beitrag|zeigt der Vergleich|zeigt dir|einfach erklärt|getestet|meine Erfahrung/);
     expect(t).not.toMatch(/[–—]/);
+    // Zinsen nur „laut Anbieter“: Block 3, Schlusstitel und rechte Karte (Prüfung P1 Fund 5)
+    expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain("Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag.");
+    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Ein Bankkonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo");
+    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toContain("laut Anbieter ohne Guthabenzinsen");
+    // höchstens zwei Glieder in den Reihen (Prüfung P1 Fund 20)
+    expect(t).toContain("Bei Karte und Bargeld liegen sie auseinander.");
+    expect(t).toContain("wenn du Geld nur lagern willst und eine islamische Bank möchtest. Dann ist sie meine Empfehlung.");
     const beitrag = nb(text(c).textContent);
     expect(beitrag).not.toMatch(/\bBeleg|belegt|bestätigt|du solltest|unsere Nummer 1|Unsere Nr\. 1|der beste ETF|das beste für dich|Werbung|bevorzugte Quelle|Polster/i);
     // „beste“ nie in einem Satz des Beitrags (Linktexte tragen den Titel der Zielseite, 05-system Regel 27, und zählen nicht)

@@ -63,6 +63,7 @@ export const KT_QUELLEN = {
   festgeld: "https://www.kt-bank.de/privatkunden/sparen/festgeldkonto/",
   goldkonto: "https://www.kt-bank.de/privatkunden/konten/goldkonto/",
   filialen: KT_FILIALEN_QUELLE,
+  ueberUns: "https://www.kt-bank.de/ueber-uns/",
   verivox: "https://www.verivox.de/geldanlage/nachrichten/kuveyt-tuerk-bank-erste-islamische-bank-in-deutschland-103855/",
   bafin2026: "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Massnahmen/60b_KWG_84_WpIG_und_57_GwG/meldung_2026_11_18_kt_bank_ag.html",
   bafin2025: "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Massnahmen/60b_KWG_84_WpIG_und_57_GwG/meldung_2025_01_23_KT_Bank_AG.html",
@@ -84,7 +85,7 @@ const VEROEFFENTLICHT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" }
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT };
 const RECHTSHINWEIS = `Dieser Beitrag dient zu Bildungszwecken und ist keine Bankberatung. Bewertungen und Angaben der Bank wie am ${STAND} gelesen. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben.`;
-const SCHLUSS = { titel: "Ein Bankkonto ohne Guthabenzinsen und ohne eingeräumten Dispo", knopfText: "Ich möchte starten", ziel: NR_EINS.link!, partner: true };
+const SCHLUSS = { titel: "Ein Bankkonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo", knopfText: "Ich möchte starten", ziel: NR_EINS.link!, partner: true };
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -97,8 +98,8 @@ const KT_MINUS = {
   pay: kt.werte.applePay === false,
 };
 const ktKarte = karteMitPreis(KT_ID).replace(/^Mastercard /, "");
-/** Tabelle „Was kostet das Girokonto?“: dieselben Zeilen wie auf der Bank-Seite, nur die KT Bank, ohne App-Bewertung (die Zahl steht oben aus dem App Store vom 06.12.2026). */
-const KOSTEN_ZEILEN = zeilenGegen(KT_ID, KT_ID).filter((z) => z.merkmal !== "App-Bewertung" && z.merkmal !== "Filialen");
+/** Tabelle „Was kostet das Girokonto?“: dieselben Zeilen wie auf der Bank-Seite, nur die KT Bank, ohne App-Bewertung (die Zahl steht im Abschnitt zur App). */
+const KOSTEN_ZEILEN = zeilenGegen(KT_ID, KT_ID).filter((z) => z.merkmal !== "App-Bewertung (App Store)" && z.merkmal !== "Filialen");
 
 export const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -156,16 +157,19 @@ const NameLink = ({ datenId, name }: { datenId: string; name?: string }) => {
 };
 
 const ALTERNATIVEN = [giroReihe[1].id, giroReihe[2].id];
-const ALTERNATIVEN_OHNE_ZINS = ALTERNATIVEN.every((id) => daten(id).werte.zinsfreiAbStart === "gut" && daten(id).werte.keinDispoAbStart === "gut");
 
 const FRAGEN: Frage[] = [
   {
     frage: "Ist die KT Bank seriös?",
     antwort: [
       <>
-        Die KT Bank AG sitzt in Frankfurt am Main. Die BaFin erteilte ihr laut {extern(KT_QUELLEN.verivox, "Verivox")} im März 2015 die Banklizenz, am 1. Juli 2015 begann das Geschäft.
+        Die KT Bank AG sitzt in Frankfurt am Main. Die BaFin erteilte ihr 2015 die Vollbanklizenz, laut einem {extern(KT_QUELLEN.verivox, "Verivox-Bericht")} vom 31.03.2015.
       </>,
-      "Aufsicht führen die BaFin und die Europäische Zentralbank. Einlagen sind bis 100.000 € über die Entschädigungseinrichtung deutscher Banken gesichert.",
+      "Aufsicht führen die BaFin und die Europäische Zentralbank.",
+      <>
+        Guthaben auf dem GiroKonto ({extern(KT_QUELLEN.informationsbogen, "Informationsbogen")}) und im {extern(KT_QUELLEN.festgeld, "FestgeldKonto")} sind laut Bank bis 100.000 € über die Entschädigungseinrichtung deutscher Banken
+        gesichert. Das {extern(KT_QUELLEN.beteiligungskonto, "BeteiligungsKonto")} ist laut Bank nicht gesetzlich gesichert.
+      </>,
       <>
         Was die BaFin zur Bank veröffentlicht hat, steht oben unter „{H.bafin.text}“.
       </>,
@@ -317,7 +321,7 @@ const KtBankHalal = () => (
               <strong>Lob:</strong> Kunden loben vor allem die Beratung und die Mitarbeiter. Das Konto kostet laut Bank 0 € im Monat.
             </li>
             <li>
-              <strong>Kritik:</strong> Kunden nennen schwere Erreichbarkeit, eine lange Kontoeröffnung und eine App, in der Daueraufträge umständlich sind. Apple Pay fehlt.
+              <strong>Kritik:</strong> Kunden nennen schwere Erreichbarkeit, eine lange Kontoeröffnung und Probleme mit der App. Apple Pay fehlt.
             </li>
             <li>
               <strong>Platz im Vergleich:</strong> Die KT Bank liegt auf Platz {KT_PLATZ} von {giroAnzahl}. Die Norisbank liegt auf Platz 1.
@@ -404,7 +408,7 @@ const KtBankHalal = () => (
             Mehrere Ein-Stern-Rezensionen auf {extern(KT_QUELLEN.trustpilotEinSterne, "Trustpilot")} berichten von einer Kündigung des Kontos ohne nachvollziehbaren Grund (01.11.2025 bis 25.09.2026). Eine Rezension vom 17.12.2025 nennt gesperrte Überweisungen ohne Vorwarnung.
           </p>
           <p>
-            Zur Kontoeröffnung gehen die Berichte auseinander. Eine Rezension vom 13.05.2026 trägt den Titel „Eröffnen Sie auf keinen Fall ein Konto bei der KT BANK online“.</p>
+            Zur Kontoeröffnung gehen die Berichte auseinander. Eine Rezension vom 13.05.2026 trägt den Titel „Eröffnen Sie auf keinen Fall ein Konto bei der KT BANK online …“.</p>
           <p>Bei Finanztip schreibt ein Kunde am 12.10.2020: „Ich habe 3 Wochen alles versucht ein Girokonto zu eröffnen.“ Ein anderer Trustpilot-Kunde berichtet dagegen von einer sehr schnellen Eröffnung.</p>
           <p>
             Fehlendes Apple Pay ist ein Dauerthema. Ein Bericht bei Finanztip vom 08.07.2024 nennt es als Erstes. Eine Rezension vom 01.10.2026 wünscht sich Google Pay, die Antwort der Bank vom 13.10.2026
@@ -423,13 +427,22 @@ const KtBankHalal = () => (
             Im {extern(KT_QUELLEN.appStore, "App Store")} steht die App „KT Bank Mobile Banking“ bei {BEWERTUNGEN.appStore.note} von 5 Sternen aus {BEWERTUNGEN.appStore.anzahl} Bewertungen, aktuell in Version 8.1.
             Bewertungen bei Google Play konnte ich am {STAND} nicht abrufen.
           </p>
-          <p>Im App Store loben Nutzer, dass die App übersichtlich ist und du dich mit dem Fingerabdruck anmeldest.</p>
           <p>
-            Kritik gibt es an den Daueraufträgen: Sie lassen sich laut Rezensionen nicht ordentlich bearbeiten oder stornieren. Push-Mitteilungen gelten als unzuverlässig, und bei Empfängern sind die
-            Funktionen begrenzt.
+            Am 26.10.2026 hat die Bank laut {extern(KT_QUELLEN.appStore, "App Store")} eine überarbeitete App veröffentlicht (Version 8.0). Ein Teil der Bewertungen stammt aus der Zeit davor.
           </p>
           <p>
-            Eine Rezension auf Trustpilot vom 29.07.2026 nennt Umsätze, die verzögert erscheinen, und Daueraufträge, die nur am Laptop gehen. Eine Verknüpfung mit Finanzguru gibt es laut ihr nicht.
+            Vor der neuen App lobten Nutzer im App Store 2022, dass die App übersichtlich ist und du dich mit dem Fingerabdruck anmeldest. Sie bemängelten damals unzuverlässige Push-Mitteilungen.
+          </p>
+          <p>
+            Eine Rezension vom 21.12.2023 kritisiert, dass sich Daueraufträge nicht anlegen lassen. Eine auf Trustpilot vom 29.07.2026 nennt Umsätze, die verzögert erscheinen, und Daueraufträge, die nur am
+            Laptop gehen.
+          </p>
+          <p>Zur neuen App gehen die Meinungen auseinander. Eine Rezension vom 27.10.2026 nennt sie schick und einfach.</p>
+          <p>
+            Eine vom 28.10.2026 nennt sie schöner, vermisst aber das automatische Ergänzen der IBAN. Rezensionen vom 02.11.2026 und 30.11.2026 berichten, dass die App hängt oder sich nicht öffnen lässt.
+          </p>
+          <p>
+            Auf der Seite zum {extern(KT_QUELLEN.girokonto, "GiroKonto")} bewirbt die Bank die neue App unter anderem mit dem Verwalten von Daueraufträgen.
           </p>
           <p>In der App siehst du deine Ausgaben. Die Karte sperrst du dort selbst, auch die PIN änderst du in der App.</p>
         </Fliesstext>
@@ -496,8 +509,12 @@ const KtBankHalal = () => (
         <H3 id={H.kuveyt.id}>{H.kuveyt.text}</H3>
         <Fliesstext>
           <p>
-            Die KT Bank AG ist laut {extern(KT_QUELLEN.verivox, "Verivox")} eine hundertprozentige Tochter der Kuveyt Türk Katılım Bankası aus Istanbul. Ihr Sitz ist in Frankfurt am Main, am Platz der
-            Einheit 2.
+            Die KT Bank AG ist laut ihrer Seite {extern(KT_QUELLEN.ueberUns, "Über uns")} ein Unternehmen der Kuveyt Türk Beteiligungsbank A.Ş. Deren Hauptgesellschafter ist mit über 58 Prozent das Kuwait
+            Finance House.
+          </p>
+          <p>
+            Auf ihrer {extern(KT_QUELLEN.islamicBanking, "Seite zum Islamic Banking")} nennt die Bank das Kuwait Finance House ihre Muttergesellschaft, seit 1977 am Markt. Der Sitz der KT Bank ist in Frankfurt
+            am Main, am Platz der Einheit 2.
           </p>
         </Fliesstext>
       </section>
@@ -508,18 +525,28 @@ const KtBankHalal = () => (
         <Fliesstext>
           <p>Die BaFin veröffentlicht Maßnahmen gegen Banken auf ihrer Seite. Zur KT Bank stehen dort drei Meldungen. Ich gebe nur wieder, was dort steht.</p>
           <p>
-            {extern(KT_QUELLEN.bafin2026, "Meldung vom 18.11.2026")}: Die BaFin hat bei der KT Bank erneut erhebliche Mängel bei der Prävention von Geldwäsche und Terrorismusfinanzierung festgestellt. Sie hat angeordnet, dass die Bank diese Mängel beseitigt.</p>\n          <p>Außerdem muss die Bank ihre Kundendaten aktualisieren. Das Mandat des Sonderbeauftragten hat die BaFin erweitert. Für versäumte Fristen droht sie Zwangsgeld an.</p>
+            {extern(KT_QUELLEN.bafin2026, "Meldung vom 18.11.2026")}: Die BaFin hat bei der KT Bank erneut erhebliche Mängel bei der Prävention von Geldwäsche und Terrorismusfinanzierung festgestellt. Sie hat
+            angeordnet, dass die Bank diese Mängel beseitigt.
+          </p>
+          <p>Außerdem muss die Bank ihre Kundendaten aktualisieren. Das Mandat des Sonderbeauftragten hat die BaFin erweitert. Für versäumte Fristen droht sie Zwangsgeld an.</p>
           <p>
-            Dazu setzte die BaFin zwei Bußgelder fest: 140.000 € wegen Verstößen gegen das Geldwäschegesetz und 11.000 € wegen fehlerhafter und unterlassener Meldungen an den Kontenvergleich der BaFin sowie Verstößen gegen Informationspflichten.</p>
+            Dazu setzte die BaFin zwei Bußgelder fest: 140.000 € wegen Verstößen gegen das Geldwäschegesetz und 11.000 € wegen fehlerhafter und unterlassener Meldungen an den Kontenvergleich der BaFin sowie
+            Verstößen gegen Informationspflichten.
+          </p>
           <p>Das größere Bußgeld betrifft laut BaFin die Jahre 2024 und 2025: Die Bank habe Geschäftsbeziehungen nicht kontinuierlich überwacht und Geldwäscheverdachtsmeldungen verspätet abgegeben.</p>
+          <p>Die beiden Bußgeldbescheide sind laut BaFin seit dem 22.05.2026 und dem 04.09.2026 rechtskräftig.</p>
           <p>Der Bescheid mit den Maßnahmen ist seit dem 14.10.2026 rechtskräftig.</p>
           <p>
             {extern(KT_QUELLEN.bafin2025, "Meldung vom 23.01.2025")}: Die BaFin hat 30 Bußgelder von je 20.000 € festgesetzt, zusammen 600.000 €, wegen Verstößen gegen das Geldwäschegesetz und das
             Kreditwesengesetz. Der Bescheid ist rechtskräftig.
           </p>
           <p>
-            {extern(KT_QUELLEN.bafin2023, "Meldung vom 24.11.2023")}: Die BaFin verpflichtete die Bank zu einer ordnungsgemäßen Geschäftsorganisation und bestellte einen Sonderbeauftragten, der die Umsetzung überwacht.</p>
-          <p>Zusätzliche Eigenmittel muss die Bank vorhalten, bis die Mängel behoben sind. Ein Bußgeld über 7.500 € setzte die BaFin ebenfalls fest.</p>
+            {extern(KT_QUELLEN.bafin2023, "Meldung vom 24.11.2023")}: Die BaFin verpflichtete die Bank zu einer ordnungsgemäßen Geschäftsorganisation und bestellte einen Sonderbeauftragten, der die Umsetzung
+            überwacht.
+          </p>
+          <p>
+            Dazu ordnete die BaFin 2023 an, dass die Bank zusätzliche Eigenmittel vorhält, bis die organisatorischen Mängel beseitigt sind. Ein Bußgeld über 7.500 € setzte die BaFin ebenfalls fest.
+          </p>
         </Fliesstext>
       </section>
 
@@ -527,14 +554,7 @@ const KtBankHalal = () => (
         <H2 id={H.halal.id}>{H.halal.text}</H2>
         <Fliesstext>
           <p>
-            Ein Urteil fälle ich hier nicht. Die KT Bank sagt über sich auf ihrer {extern(KT_QUELLEN.islamicBanking, "Seite zum Islamic Banking")}: „konsequenter Verzicht auf verzinslichen Geldverleih (auf
-            Arabisch ‚Riba‘)“.
-          </p>
-          <p>
-            Ein Ethikrat prüft das laut Bank. {extern(KT_QUELLEN.ethikrat, "Er orientiert sich nach ihrer Angabe an den AAOIFI-Standards")}.
-          </p>
-          <p>
-            Mehr dazu, wie die Bank sich beschreibt und wie sie sich von normalen Banken unterscheidet, steht im Beitrag <TL to={BANK_SEITE}>{BANK_SEITE_ANKER}</TL>.
+            Ein Urteil fälle ich hier nicht. Wie die Bank selbst ihr Modell beschreibt, steht im Beitrag <TL to={BANK_SEITE}>{BANK_SEITE_ANKER}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -542,23 +562,25 @@ const KtBankHalal = () => (
       <section>
         <H2 id={H.finanzierung.id}>{H.finanzierung.text}</H2>
         <Fliesstext>
+          <p>Zu den Finanzierungen gehen die Erfahrungen auseinander. Eine Kfz-Finanzierung nennt eine Rezension vom 27.03.2026 einfach und transparent.</p>
           <p>
-            Die KT Bank schreibt: „Die KT Bank AG verleiht kein Geld gegen Zins, sondern finanziert für ihre Kunden den Erwerb von Konsum- oder Investitionsgütern.“
+            Andere berichten von Absagen nach Monaten und von abgelehnten Anträgen in der Probezeit (Mai bis Juli 2026, {extern(KT_QUELLEN.trustpilotEinSterne, "Trustpilot")}).
           </p>
           <p>
-            Wie das geht, beschreibt die Bank so: „Dazu kauft die KT Bank AG das entsprechende Gut direkt vom Händler und verkauft es mit einem individuell vereinbarten Finanzierungsaufschlag an den
-            Kunden weiter.“
+            Eine Rezension auf {extern(KT_QUELLEN.trustpilotEinSterne, "Trustpilot")} vom 02.01.2026 trägt den Titel „Die nehmen Zinsen“. Die Bank antwortet am 24.03.2026, sie arbeite nicht mit Zinsen im
+            klassischen Sinn, sondern mit einem von Anfang an festen Finanzierungsaufschlag.
           </p>
           <p>
-            Zu den Finanzierungen gehen die Erfahrungen auseinander. Eine Kfz-Finanzierung nennt eine Rezension vom 27.03.2026 einfach und transparent.</p>
-          <p>Andere berichten von Absagen nach Monaten und von abgelehnten Anträgen in der Probezeit (Mai bis Juli 2026, {extern(KT_QUELLEN.trustpilotEinSterne, "Trustpilot")}).</p>
+            Die Bank schreibt auf ihrer {extern(KT_QUELLEN.islamicBanking, "Seite zum Islamic Banking")}: „Die KT Bank AG verleiht kein Geld gegen Zins, sondern finanziert für ihre Kunden den Erwerb von
+            Konsum- oder Investitionsgütern.“
+          </p>
         </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.fuerWen.id}>{H.fuerWen.text}</H2>
         <Fliesstext>
-          <p>Die KT Bank passt, wenn du Geld nur lagern willst, dir die Funktionen im Alltag egal sind und du eine islamische Bank möchtest. Dann ist sie meine Empfehlung.</p>
+          <p>Die KT Bank passt, wenn du Geld nur lagern willst und eine islamische Bank möchtest. Dann ist sie meine Empfehlung.</p>
           <p>
             Als Zweitkonto kostet sie laut Bank 0 € im Monat.
             {KT_MINUS.pay && /^\d+$/.test(w(kt, "abhebungen")) ? ` Als Hauptkonto fehlt dir einiges: Apple Pay und Google Pay gibt es nicht, und kostenlos abheben kannst du nur ${w(kt, "abhebungen")} Mal im Monat.` : ""}
@@ -581,7 +603,6 @@ const KtBankHalal = () => (
           </p>
           <p>
             Auf Platz {platzVon(ALTERNATIVEN[0])} und {platzVon(ALTERNATIVEN[1])} folgen <NameLink datenId={ALTERNATIVEN[0]} /> und <NameLink datenId={ALTERNATIVEN[1]} />.
-            {ALTERNATIVEN_OHNE_ZINS ? " Beide zahlen laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : ""}
           </p>
         </Fliesstext>
         <Base44SatzAufruf frage={`Willst du alle ${giroAnzahl} Konten nebeneinander sehen?`} linkText={ANKER_GIRO} ziel={GIRO} stelle="text-mitte" />
@@ -591,7 +612,7 @@ const KtBankHalal = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_ZINS_UND_DISPO ? "Ohne Guthabenzinsen, Dispo nur auf Antrag." : undefined}
+        satz={NR_EINS_ZINS_UND_DISPO ? "Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag." : undefined}
         knopfText={`Zur ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

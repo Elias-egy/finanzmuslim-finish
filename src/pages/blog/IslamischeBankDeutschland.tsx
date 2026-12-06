@@ -75,7 +75,7 @@ const KT_PLATZ = platzVon(KT_ID);
 
 const NR_EINS_ZINS_UND_DISPO = NR_EINS.werte.zinsfreiAbStart === "gut" && NR_EINS.werte.keinDispoAbStart === "gut";
 const SCHLUSS = {
-  titel: "Ein Bankkonto ohne Guthabenzinsen und ohne eingeräumten Dispo",
+  titel: "Ein Bankkonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -120,8 +120,8 @@ export const H = {
   gibtEs: { id: "gibt-es-eine-islamische-bank", text: "Gibt es in Deutschland eine islamische Bank?" },
   muslimisch: { id: "muslimische-bank", text: "Muslimische Bank: nur für Muslime?" },
   was: { id: "was-macht-die-kt-bank-islamisch", text: "Was macht die KT Bank zur islamischen Bank?" },
-  halal: { id: "welche-bank-ist-halal", text: "Welche Bank ist halal in Deutschland?" },
   normal: { id: "normales-konto-ohne-zinsen", text: "Kann ich ein normales Konto ohne Zinsen nutzen?" },
+  unterschied: { id: "was-ist-dann-der-unterschied", text: "Was ist dann der Unterschied?" },
   tabelle: { id: "kt-bank-gegen-norisbank", text: "Wie unterscheiden sich KT Bank und Norisbank?" },
   platz: { id: "kt-bank-im-vergleich", text: "Wo liegt die KT Bank im Vergleich?" },
   muss: { id: "muss-ich-zur-kt-bank", text: "Muss ich als Muslim zur KT Bank?" },
@@ -136,8 +136,8 @@ const INHALT: InhaltEintrag[] = [
   { id: H.gibtEs.id, titel: H.gibtEs.text },
   { id: H.muslimisch.id, titel: H.muslimisch.text, tief: true },
   { id: H.was.id, titel: H.was.text },
-  { id: H.halal.id, titel: H.halal.text },
   { id: H.normal.id, titel: H.normal.text, tief: true },
+  { id: H.unterschied.id, titel: H.unterschied.text, tief: true },
   { id: H.tabelle.id, titel: H.tabelle.text },
   { id: H.platz.id, titel: H.platz.text },
   { id: H.muss.id, titel: H.muss.text },
@@ -179,7 +179,6 @@ const ktMinus = (() => {
   const t: string[] = [];
   if (DATEN_AUSSAGEN.ktOhneApplePay) t.push("Apple Pay und Google Pay gibt es nicht");
   if (/^\d+$/.test(w(kt, "abhebungen"))) t.push(`kostenlos abheben kannst du nur ${w(kt, "abhebungen")} Mal im Monat`);
-  if (DATEN_AUSSAGEN.ktOhneEinzahlen) t.push("Bargeld einzahlen geht nicht");
   return t;
 })();
 /** Wofür ein anderes Konto besser passt: nur, was die Daten der KT Bank als fehlend führen. */
@@ -187,7 +186,6 @@ const FUER_ANDERE = (() => {
   const t: string[] = [];
   if (DATEN_AUSSAGEN.ktOhneApplePay) t.push("mit Apple Pay zahlen");
   if (!/^unbegrenzt$/i.test(w(kt, "abhebungen"))) t.push("ohne Grenze abheben");
-  if (DATEN_AUSSAGEN.ktOhneEinzahlen) t.push("Bargeld einzahlen");
   return t.length > 0 ? `Willst du ${nennen(t)}, passt ein anderes Konto besser.` : "";
 })();
 const ktKarte = karteMitPreis(KT_ID).replace(/^Mastercard /, "");
@@ -206,8 +204,8 @@ const NORIS_ABSAETZE: ReactNode[] = [
   <>
     Die <NameLink datenId={NR_EINS.id} name="Norisbank" /> liegt in meinem Vergleich auf Platz {platzVon(NR_EINS.id)} von {giroAnzahl}.
   </>,
-  "Das Konto selbst zahlt keine Zinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.",
-  "Mit dem Konto legt die Bank ein Top-Zinskonto an, ein eigenes Tagesgeld. Zinsen gibt es nur dort. Zahl dort nichts ein, dann bleibt es leer.",
+  "Das Konto selbst zahlt laut Anbieter keine Zinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.",
+  "Mit dem Konto legt die Bank ein Top-Zinskonto an, ein eigenes Tagesgeld. Zinsen gibt es laut Anbieter nur dort. Zahl dort nichts ein, dann bleibt es leer.",
 ];
 const NORIS_PUNKTE = ["Girocard und Mastercard Debitkarte kosten 0 €", "Bargeld abheben ohne Grenze kostenlos", "Apple Pay oder Google Pay, im Ausland kosten Abheben und Bezahlen nichts"];
 
@@ -217,10 +215,14 @@ const NORIS_PUNKTE = ["Girocard und Mastercard Debitkarte kosten 0 €", "Bargel
 
 const FRAGEN: Frage[] = [
   {
+    frage: "Welche Bank ist halal in Deutschland?",
+    antwort: "Ein Halal-Urteil über einzelne Banken gebe ich nicht ab. Eine islamische Bank ist in Deutschland nur die KT Bank. Bei den anderen zeige ich dir, was der Anbieter zu Zinsen und Dispo sagt.",
+  },
+  {
     frage: "Ist N26 halal?",
     antwort: [
       <>
-        <NameLink datenId="n26-standard" />: {n26Zins}
+        Laut Anbieter gilt bei <NameLink datenId="n26-standard" />: {n26Zins}
       </>,
       `Einen Dispo bekommst du bei N26 nur, wenn du ihn selbst in der App beantragst. N26 liegt in meinem Vergleich auf Platz ${platzVon("n26-standard")} von ${giroAnzahl}.`,
     ],
@@ -229,7 +231,7 @@ const FRAGEN: Frage[] = [
     frage: "Ist Revolut halal?",
     antwort: [
       <>
-        <NameLink datenId="revolut-standard" />: {revolutZins}
+        Laut Anbieter gilt bei <NameLink datenId="revolut-standard" />: {revolutZins}
       </>,
       `Einen Dispo bietet Revolut in Deutschland nicht an. Revolut liegt in meinem Vergleich auf Platz ${platzVon("revolut-standard")} von ${giroAnzahl}.`,
     ],
@@ -247,6 +249,9 @@ const FRAGEN: Frage[] = [
       <>
         Die <NameLink datenId={NR_EINS.id} name="Norisbank" /> liegt in meinem Vergleich auf Platz {platzVon(NR_EINS.id)} von {giroAnzahl}.
         {NR_EINS_ZINS_UND_DISPO ? " Sie zahlt laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : ""}
+      </>,
+      <>
+        Mehr dazu: <TL to="/blog/girokonto-ohne-zinsen">{TITEL_GIRO_OHNE_ZINSEN}</TL>.
       </>,
     ],
   },
@@ -413,9 +418,30 @@ const IslamischeBankDeutschland = () => (
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
+          <p>Die KT Bank verleiht nach eigener Angabe kein Geld gegen Zins.</p>
+        </Fliesstext>
+        <H3 id={H.normal.id}>{H.normal.text}</H3>
+        <Fliesstext>
           <p>
-            Die KT Bank verleiht nach eigener Angabe kein Geld gegen Zins. Auf ihrer {extern(KT_QUELLE, "Seite zum Islamic Banking")} steht: „konsequenter Verzicht auf verzinslichen
-            Geldverleih (auf Arabisch ‚Riba‘)“.
+            Viele normale Konten nutzt du laut Anbieter ohne Guthabenzinsen. Bei {OHNE_ZINS_UND_DISPO} der {giroAnzahl} Konten in meinem Vergleich zahlt der Anbieter laut eigener Angabe keine
+            Guthabenzinsen und räumt dir ab Start keinen Dispo ein.
+          </p>
+          <p>
+            Mehr dazu: <TL to="/blog/girokonto-ohne-zinsen">{TITEL_GIRO_OHNE_ZINSEN}</TL>.
+          </p>
+        </Fliesstext>
+        <H3 id={H.unterschied.id}>{H.unterschied.text}</H3>
+        <Fliesstext>
+          <p>
+            Der Unterschied liegt hinter deinem Konto: Normale Banken finanzieren sich laut der {extern(BUNDESBANK_QUELLE, "Deutschen Bundesbank")} zum Teil mit den Einlagen ihrer Kunden und
+            vergeben Kredite mit einem Kreditzins.
+          </p>
+          <p>
+            Auch wenn du selbst keine Zinsen bekommst, arbeitet die Bank mit dem Geld auf deinem Konto weiter. Daran bist du nicht aktiv beteiligt. Die KT Bank sagt öffentlich, dass sie auf
+            Geldverleih gegen Zins verzichtet.
+          </p>
+          <p>
+            Auf ihrer {extern(KT_QUELLE, "Seite zum Islamic Banking")} steht: „konsequenter Verzicht auf verzinslichen Geldverleih (auf Arabisch ‚Riba‘)“.
           </p>
           <p>
             Und weiter: „Die KT Bank AG verleiht kein Geld gegen Zins, sondern finanziert für ihre Kunden den Erwerb von Konsum- oder Investitionsgütern.“
@@ -430,37 +456,6 @@ const IslamischeBankDeutschland = () => (
           <p>
             Ein Ethikrat prüft das laut Bank. {extern(KT_ETHIKRAT_QUELLE, "Er orientiert sich nach ihrer Angabe an den AAOIFI-Standards")}.
           </p>
-          <p>
-            Der Unterschied liegt hinter deinem Konto: Normale Banken finanzieren sich laut der {extern(BUNDESBANK_QUELLE, "Deutschen Bundesbank")} zum Teil mit den Einlagen ihrer Kunden und
-            vergeben Kredite mit einem Kreditzins.
-          </p>
-          <p>
-            Auch wenn du selbst keine Zinsen bekommst, arbeitet die Bank mit dem Geld auf deinem Konto weiter. Daran bist du nicht aktiv beteiligt. Die KT Bank sagt öffentlich, dass sie auf
-            Geldverleih gegen Zins verzichtet.
-          </p>
-        </Fliesstext>
-      </section>
-
-      <section>
-        <H2 id={H.halal.id}>{H.halal.text}</H2>
-        <Fliesstext>
-          <p>
-            Eine islamische Bank ist in Deutschland nur die KT Bank. Ein Halal-Urteil über einzelne Banken gebe ich nicht ab, ich zeige dir, was die Anbieter selbst sagen.
-          </p>
-          <p>
-            Die KT Bank sagt über sich, dass sie auf verzinslichen Geldverleih verzichtet.
-            {DATEN_AUSSAGEN.ktOhneZinsUndDispo ? " Ihr Konto zahlt laut Bank keine Guthabenzinsen, und einen Dispo gibt es nicht." : ""}
-          </p>
-        </Fliesstext>
-        <H3 id={H.normal.id}>{H.normal.text}</H3>
-        <Fliesstext>
-          <p>
-            Viele normale Konten nutzt du laut Anbieter ohne Guthabenzinsen. Bei {OHNE_ZINS_UND_DISPO} der {giroAnzahl} Konten in meinem Vergleich zahlt der Anbieter laut eigener Angabe keine
-            Guthabenzinsen und räumt dir ab Start keinen Dispo ein.
-          </p>
-          <p>
-            Mehr dazu: <TL to="/blog/girokonto-ohne-zinsen">{TITEL_GIRO_OHNE_ZINSEN}</TL>.
-          </p>
         </Fliesstext>
       </section>
 
@@ -468,7 +463,7 @@ const IslamischeBankDeutschland = () => (
         <H2 id={H.tabelle.id}>{H.tabelle.text}</H2>
         <Fliesstext>
           <p>
-            {DATEN_AUSSAGEN.beideGratis ? "Beide Konten kosten 0 € im Monat. " : ""}Bei Karte, Abheben und Einzahlen liegen sie auseinander.
+            {DATEN_AUSSAGEN.beideGratis ? "Beide Konten kosten 0 € im Monat. " : ""}Bei Karte und Bargeld liegen sie auseinander.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
@@ -492,9 +487,14 @@ const IslamischeBankDeutschland = () => (
           <p>
             Nach den allgemeinen Kriterien liegt die KT Bank in meinem Vergleich auf Platz {KT_PLATZ} von {giroAnzahl}. Der Vergleich rechnet das islamische Konzept nicht mit.
           </p>
-          {ktMinus.length > 0 && <p>Im Alltag fällt das auf: {nennen(ktMinus)}.</p>}
+          {ktMinus.length > 0 && (
+            <p>
+              Im Alltag fällt das auf: {nennen(ktMinus)}.{DATEN_AUSSAGEN.ktOhneEinzahlen ? " Bargeld einzahlen geht nicht." : ""}
+            </p>
+          )}
+          {DATEN_AUSSAGEN.ktOhneZinsUndDispo && <p>Ihr Konto zahlt laut Bank keine Guthabenzinsen, und einen Dispo gibt es nicht.</p>}
           <p>
-            Die Karte kostet {ktKarte}, die App bewerten Nutzer mit {w(kt, "appIos")} im App Store und {w(kt, "appAndroid")} bei Google Play.
+            Die Karte kostet {ktKarte}. Die App steht im App Store bei {w(kt, "appIos")} (Stand {AKTUALISIERT.text}).
           </p>
         </Fliesstext>
       </section>
@@ -512,7 +512,7 @@ const IslamischeBankDeutschland = () => (
         <H2 id={H.fuerWen.id}>{H.fuerWen.text}</H2>
         <Fliesstext>
           <p>
-            Die KT Bank passt, wenn du Geld nur lagern willst, dir die Funktionen im Alltag egal sind und du eine islamische Bank möchtest. Dann ist sie meine Empfehlung.
+            Die KT Bank passt, wenn du Geld nur lagern willst und eine islamische Bank möchtest. Dann ist sie meine Empfehlung.
           </p>
           <p>{FUER_ANDERE}</p>
           <p>
@@ -554,7 +554,7 @@ const IslamischeBankDeutschland = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_ZINS_UND_DISPO ? "Ohne Guthabenzinsen, Dispo nur auf Antrag." : undefined}
+        satz={NR_EINS_ZINS_UND_DISPO ? "Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag." : undefined}
         knopfText={`Zur ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
         partner

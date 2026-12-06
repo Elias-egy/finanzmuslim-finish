@@ -183,7 +183,7 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(zitate).toEqual([
       "Die Mitarbeiter sind sehr engagiert und arbeiten professionell.",
       "Arbeiten und wichtige Erledigungen bleiben wochenlang liegen.",
-      "Eröffnen Sie auf keinen Fall ein Konto bei der KT BANK online",
+      "Eröffnen Sie auf keinen Fall ein Konto bei der KT BANK online …",
       "Ich habe 3 Wochen alles versucht ein Girokonto zu eröffnen.",
     ]);
     for (const z of zitate) expect(z.split(/\s+/).length, z).toBeLessThan(25);
@@ -201,14 +201,23 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     for (const q of [KT_QUELLEN.appStore, KT_QUELLEN.trustpilot, KT_QUELLEN.trustpilotEinSterne, KT_QUELLEN.finanztip]) expect(links).toContain(q);
   });
 
-  it("App: Zahl aus dem App Store, kein Google-Play-Wert, Kritik und Lob mit Quelle", () => {
+  it("App: Zahl aus dem App Store, kein Google-Play-Wert, neue App seit 26.10.2026 mit Link, Lob und Kritik von 2022 mit Jahr", () => {
     const c = zeige();
-    const t = nb(abschnitt(c, H.app.id).textContent);
+    const s = abschnitt(c, H.app.id);
+    const t = nb(s.textContent);
     expect(t).toContain("bei 3,7 von 5 Sternen aus 218 Bewertungen");
     expect(t).toContain("Bewertungen bei Google Play konnte ich am 06.12.2026 nicht abrufen.");
     expect(t).not.toMatch(/Android/);
-    expect(t).toContain("Daueraufträge");
-    expect(abschnitt(c, H.app.id).querySelector(`a[href="${KT_QUELLEN.appStore}"]`)).not.toBeNull();
+    // Prüfung P1 Fund 6: neue App seit 26.10.2026, ältere Stimmen mit Jahr, jüngere Stimmen mit Datum
+    expect(t).toContain("Am 26.10.2026 hat die Bank laut App Store eine überarbeitete App veröffentlicht (Version 8.0). Ein Teil der Bewertungen stammt aus der Zeit davor.");
+    expect(t).toContain("Vor der neuen App lobten Nutzer im App Store 2022, dass die App übersichtlich ist und du dich mit dem Fingerabdruck anmeldest.");
+    expect(t).toContain("Eine Rezension vom 21.12.2023 kritisiert, dass sich Daueraufträge nicht anlegen lassen.");
+    expect(t).toContain("Eine Rezension vom 27.10.2026 nennt sie schick und einfach.");
+    expect(t).toContain("Eine vom 28.10.2026 nennt sie schöner, vermisst aber das automatische Ergänzen der IBAN.");
+    expect(t).toContain("Rezensionen vom 02.11.2026 und 30.11.2026 berichten, dass die App hängt oder sich nicht öffnen lässt.");
+    expect(t).toContain("bewirbt die Bank die neue App unter anderem mit dem Verwalten von Daueraufträgen.");
+    expect(s.querySelectorAll(`a[href="${KT_QUELLEN.appStore}"]`).length).toBeGreaterThanOrEqual(2);
+    expect(s.querySelector(`a[href="${KT_QUELLEN.girokonto}"]`)).not.toBeNull();
   });
 
   it("Kosten: Tabelle nur KT Bank, Werte aus den Daten; Karte 30 € im Jahr = 2,50 € im Monat; Abheben, Einzahlen, Überweisen nach der Bank", () => {
@@ -255,13 +264,30 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     const t = nb(sicher.textContent);
     expect(t).toContain("bis 100.000 € je Kunde gesichert");
     expect(t).toContain("„Das KT BeteiligungsKonto unterliegt nicht der gesetzlichen Einlagensicherung.“");
-    expect([...sicher.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual([KT_QUELLEN.informationsbogen, KT_QUELLEN.beteiligungskonto, KT_QUELLEN.verivox]);
-    expect(t).toContain("hundertprozentige Tochter der Kuveyt Türk Katılım Bankası aus Istanbul");
+    // Prüfung P1 Fund 1 und 17: nur, was die Seiten der Bank selbst sagen (Über uns, Islamic Banking); Verivox nur noch in der FAQ
+    expect([...sicher.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual([KT_QUELLEN.informationsbogen, KT_QUELLEN.beteiligungskonto, KT_QUELLEN.ueberUns, KT_QUELLEN.islamicBanking]);
+    expect(t).toContain("ein Unternehmen der Kuveyt Türk Beteiligungsbank A.Ş. Deren Hauptgesellschafter ist mit über 58 Prozent das Kuwait Finance House.");
+    expect(t).toContain("nennt die Bank das Kuwait Finance House ihre Muttergesellschaft, seit 1977 am Markt.");
+    expect(nb(c.textContent)).not.toMatch(/hundertprozentig|1\. Juli 2015|Katılım Bankası aus Istanbul/);
     expect([...KT_FILIALEN]).toEqual(["Berlin", "Frankfurt", "Köln", "München"]);
     expect(KT_FILIALEN_QUELLE).toBe("https://www.kt-bank.de/kundenservice/filialen/");
     const faq = nb(c.querySelector('[data-vorlage="fragen-offen"]')!.textContent);
     expect(faq).toContain("Filialen in Berlin, Frankfurt, Köln und München");
     expect(faq).not.toMatch(/Mannheim/);
+    // FAQ „Ist die KT Bank seriös?“ (Prüfung P1 Fund 2 und 3): Lizenz nur mit Jahr und Verivox-Datum, Einlagensicherung genau mit der Ausnahme
+    expect(faq).toContain("Die BaFin erteilte ihr 2015 die Vollbanklizenz, laut einem Verivox-Bericht vom 31.03.2015.");
+    expect(faq).toContain("Guthaben auf dem GiroKonto (Informationsbogen) und im FestgeldKonto sind laut Bank bis 100.000 € über die Entschädigungseinrichtung deutscher Banken gesichert.");
+    expect(faq).toContain("Das BeteiligungsKonto ist laut Bank nicht gesetzlich gesichert.");
+    expect(faq).not.toContain("Einlagen sind bis 100.000 €");
+    const seriös = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((h) => h.textContent === "Ist die KT Bank seriös?")!.parentElement!;
+    expect([...seriös.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual([KT_QUELLEN.verivox, KT_QUELLEN.informationsbogen, KT_QUELLEN.festgeld, KT_QUELLEN.beteiligungskonto]);
+    const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')].flatMap((x) => {
+      const j = JSON.parse(x.textContent ?? "[]");
+      return (Array.isArray(j) ? j : [j]).flatMap((k) => k["@graph"] ?? [k]);
+    });
+    const schema = JSON.stringify(knoten.find((k) => k["@type"] === "FAQPage"));
+    expect(schema).toContain("Das BeteiligungsKonto ist laut Bank nicht gesetzlich gesichert.");
+    expect(schema).not.toMatch(/1\. Juli 2015|Einlagen sind bis/);
   });
 
   it("BaFin: nur Sachangaben der drei BaFin-Meldungen mit Link und Datum, keine Wertung", () => {
@@ -273,6 +299,9 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect([...s.querySelectorAll("a")].map((a) => a.textContent)).toEqual(["Meldung vom 18.11.2026", "Meldung vom 23.01.2025", "Meldung vom 24.11.2023"]);
     expect(t).toContain("zwei Bußgelder fest: 140.000 € wegen Verstößen gegen das Geldwäschegesetz und 11.000 €");
     expect(t).toContain("seit dem 14.10.2026 rechtskräftig");
+    expect(t).toContain("Die beiden Bußgeldbescheide sind laut BaFin seit dem 22.05.2026 und dem 04.09.2026 rechtskräftig.");
+    expect(t).toContain("Dazu ordnete die BaFin 2023 an, dass die Bank zusätzliche Eigenmittel vorhält, bis die organisatorischen Mängel beseitigt sind.");
+    expect(t).not.toMatch(/\\n/);
     expect(t).toContain("30 Bußgelder von je 20.000 € festgesetzt, zusammen 600.000 €");
     expect(30 * 20000).toBe(600000);
     expect(t).toContain("Ein Bußgeld über 7.500 €");
@@ -281,16 +310,17 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(t).not.toMatch(/du solltest|rate ich|empfehle ich|Das bedeutet für dich/);
   });
 
-  it("Halal: nur Sätze der Bank mit Link, kein eigenes Urteil, keine Namen von Gelehrten, Verweis auf die Bank-Seite", () => {
+  it("Halal: nur ein Satz mit Link auf die Bank-Seite, kein eigenes Urteil, keine Namen von Gelehrten, keine doppelten Texte", () => {
     const c = zeige();
     const s = abschnitt(c, H.halal.id);
     const t = nb(s.textContent);
-    expect(t).toContain("Ein Urteil fälle ich hier nicht.");
-    expect(t).toContain("„konsequenter Verzicht auf verzinslichen Geldverleih (auf Arabisch ‚Riba‘)“");
-    expect(t).toContain("Er orientiert sich nach ihrer Angabe an den AAOIFI-Standards");
-    expect([...s.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual([KT_QUELLEN.islamicBanking, KT_QUELLEN.ethikrat, "/blog/islamische-bank-deutschland"]);
+    expect(t).toContain("Ein Urteil fälle ich hier nicht. Wie die Bank selbst ihr Modell beschreibt, steht im Beitrag Islamische Bank Deutschland.");
+    expect([...s.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/blog/islamische-bank-deutschland"]);
     expect(s.querySelector('a[href="/blog/islamische-bank-deutschland"]')!.textContent).toBe("Islamische Bank Deutschland");
+    expect(s.querySelectorAll("p").length).toBe(1);
     expect(t.replace(H.halal.text, "")).not.toMatch(/Hourani|Sheikh|Fatwa|Tabtaba|Al-Harbi|Abdulsalam|Odabaşı|Gelehrt/);
+    // Prüfung P1 Fund 18: Riba-Zitat, Ethikrat und das zweite Finanzierungszitat stehen nur auf der Bank-Seite
+    expect(nb(c.textContent)).not.toMatch(/Riba|Ethikrat|AAOIFI|Dazu kauft die KT Bank AG/);
     // „islamische Bank“ steht nirgends zusammen mit einer anderen Bank (Elias SEO100-06)
     for (const e of c.querySelectorAll("p, li, td, th, figcaption")) {
       if (e.querySelector("p, li")) continue;
@@ -298,12 +328,15 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     }
   });
 
-  it("Finanzierung: Selbstaussage der Bank wörtlich, Stimmen mit Datum, Festgeld und Goldkonto nur mit Link auf die Seite der Bank", () => {
+  it("Finanzierung: Kundenstimmen zuerst, Selbstaussage der Bank in einem Satz, Zins-Rezension vom 02.01.2026 mit Antwort der Bank, Festgeld und Goldkonto nur mit Link auf die Seite der Bank", () => {
     const c = zeige();
-    const t = nb(abschnitt(c, H.finanzierung.id).textContent);
+    const s = abschnitt(c, H.finanzierung.id);
+    const t = nb(s.textContent);
+    expect(nb(s.querySelector("p")!.textContent)).toMatch(/^Zu den Finanzierungen gehen die Erfahrungen auseinander\./);
+    expect(t.indexOf("27.03.2026")).toBeLessThan(t.indexOf("„Die KT Bank AG verleiht kein Geld gegen Zins"));
+    expect(t).toContain("Eine Rezension auf Trustpilot vom 02.01.2026 trägt den Titel „Die nehmen Zinsen“. Die Bank antwortet am 24.03.2026, sie arbeite nicht mit Zinsen im klassischen Sinn, sondern mit einem von Anfang an festen Finanzierungsaufschlag.");
     expect(t).toContain("„Die KT Bank AG verleiht kein Geld gegen Zins, sondern finanziert für ihre Kunden den Erwerb von Konsum- oder Investitionsgütern.“");
-    expect(t).toContain("„Dazu kauft die KT Bank AG das entsprechende Gut direkt vom Händler und verkauft es mit einem individuell vereinbarten Finanzierungsaufschlag an den Kunden weiter.“");
-    expect(t).toContain("27.03.2026");
+    expect(s.querySelector(`a[href="${KT_QUELLEN.islamicBanking}"]`)).not.toBeNull();
     expect(t).not.toMatch(/Murabaha|Tawarruq/);
     const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;
     expect(faq.querySelector(`a[href="${KT_QUELLEN.festgeld}"]`)).not.toBeNull();
@@ -318,7 +351,7 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     const c = zeige();
     const s = abschnitt(c, H.fuerWen.id);
     const t = nb(s.textContent);
-    expect(t).toContain("Die KT Bank passt, wenn du Geld nur lagern willst, dir die Funktionen im Alltag egal sind und du eine islamische Bank möchtest. Dann ist sie meine Empfehlung.");
+    expect(t).toContain("Die KT Bank passt, wenn du Geld nur lagern willst und eine islamische Bank möchtest. Dann ist sie meine Empfehlung.");
     expect(t).toContain(`Als Hauptkonto fehlt dir einiges: Apple Pay und Google Pay gibt es nicht, und kostenlos abheben kannst du nur ${werte("kt-bank-girokonto").abhebungen} Mal im Monat.`);
     expect(werte("kt-bank-girokonto").applePay).toBe(false);
     expect(s.querySelector('a[href="/vergleich/geschaeftskonto"]')).not.toBeNull();
@@ -341,6 +374,7 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(noris.applePay).toBe(true);
     expect(String(noris.bargeldEinzahlen)).toMatch(/Deutschen Bank/);
     expect(t).toContain(`Auf Platz 2 und 3 folgen ${giroReihe[1].name}`);
+    expect(t).not.toContain("Beide zahlen laut Anbieter");
     const link = s.querySelector('a[rel~="sponsored"]')!;
     expect(link.getAttribute("href")).toBe("/out/norisbank");
     expect(link.textContent).toBe("Norisbank*");
@@ -361,6 +395,10 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     const ohneLinks = text(c).cloneNode(true) as Element;
     ohneLinks.querySelectorAll("a").forEach((a) => a.remove());
     expect(nb(ohneLinks.textContent)).not.toMatch(/\bbeste[nrs]?\b/i);
+    // Block 3, Schluss und rechte Karte: Zinsen nur „laut Anbieter“ (Prüfung P1 Fund 5)
+    expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain("Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag.");
+    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Ein Bankkonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo");
+    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toContain("laut Anbieter ohne Guthabenzinsen");
     // keine Zinsaussage ohne „laut Bank“, „laut Anbieter“ oder „nach eigener Angabe“ im selben Satz
     for (const e of text(c).querySelectorAll("p, li")) {
       if (e.closest("table, aside") || e.querySelector("p")) continue;

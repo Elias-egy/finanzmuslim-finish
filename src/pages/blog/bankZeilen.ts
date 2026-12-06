@@ -52,7 +52,7 @@ export const zeilenGegen = (idA: string, idB: string): VergleichsZeile[] => {
     { merkmal: "Apple Pay und Google Pay", werte: paar((id) => ja(id, "applePay")) },
     { merkmal: "Bargeld abheben", werte: paar(abhebenKurz) },
     { merkmal: "Bargeld einzahlen", werte: paar((id) => tabellenZeile(id).einzahlen) },
-    { merkmal: "App-Bewertung", werte: paar((id) => `iOS ${w(daten(id), "appIos")}, Android ${w(daten(id), "appAndroid")}`) },
+    { merkmal: "App-Bewertung (App Store)", werte: paar((id) => `${w(daten(id), "appIos")}`) },
     { merkmal: "Filialen", werte: paar((id) => ja(id, "filialen")) },
     { merkmal: "Platz im Vergleich", werte: paar((id) => `${platzVon(id)} von ${giroAnzahl}`) },
   ];
