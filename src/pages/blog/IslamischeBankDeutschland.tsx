@@ -98,8 +98,8 @@ const kt = daten(KT_ID);
 /**
  * Startseiten-Screenshots der Banken wie bis 0d396804 (Elias SEO112-01: „Screenshots waren doch immer wichtig“; ENDSYSTEM B6: abgerundete Ecken, kein Rahmen,
  * keine Unterzeile, ohne Zins-, Prämien- und Altersvorsorge-Werbung, ohne Mauszeiger). Ein Bild steht nur, wenn die Datei da ist (`fotoDa`).
- * Ohne Bild bleiben Norisbank und Consorsbank: Auf dem alten Norisbank-Bild stehen Flaschen und ein Mauszeiger, auf dem Consorsbank-Bild „200 Euro Prämie“.
- * Neue Screenshots stehen in data/seo/seo108/seo112-bau-a.md.
+ * Norisbank und Consorsbank seit 06.12. mit neuen Bildern (das alte Norisbank-Bild hatte Flaschen und einen Mauszeiger, das alte Consorsbank-Bild „200 Euro Prämie“):
+ * Norisbank /girokonto/privatkunden/vergleich-girokonten.html oben, Consorsbank /web/Girokonto/Kontaktloses-Bezahlen oben (die Girokonto-Seite wirbt oben mit Prämie).
  */
 const foto = (src: string, alt: string, breite: number, hoehe: number): EintragFoto | null => (fotoDa(src) ? { src, alt, breite, hoehe } : null);
 const KT_FOTO = foto("/blog/islamische-bank/kt-bank.jpg", "Bildschirmfoto der Startseite der KT Bank mit dem Satz Hallo, neues Banking", 1438, 818);
@@ -108,7 +108,9 @@ const KT_APP_BILDER = [
   { src: "/vergleich/konto-app/kt-bank-2.webp", alt: "App der KT Bank: Mastercard Debitkarte zum Girokonto", breite: 1080, hoehe: 1920 },
 ];
 const KONTO_FOTO: Record<string, EintragFoto | null> = {
+  "norisbank-top-girokonto": foto("/blog/islamische-bank/norisbank-girokonto.jpg", "Bildschirmfoto der Girokonto-Seite der Norisbank mit dem Satz Mehr Freiheit im Alltag, Girokonto inklusive", 1440, 810),
   "bbbank-bettersmart": foto("/blog/islamische-bank/bbbank-girokonto.jpg", "Bildschirmfoto der Seite „Unsere Karten“ zum Girokonto der BBBank", 1280, 720),
+  "consorsbank-girokonto": foto("/blog/islamische-bank/consorsbank-girokonto.jpg", "Bildschirmfoto der Girokonto-Seite der Consorsbank zum kontaktlosen Bezahlen", 1440, 810),
 };
 const ja = (id: string, feld: string) => ((daten(id).werte as Record<string, unknown>)[feld] === true ? "ja" : "nein");
 

@@ -383,8 +383,9 @@ describe("/blog/islamische-bank-deutschland", () => {
       const link = art.querySelector('a[rel~="sponsored"]')!;
       expect(link.getAttribute("href"), a.id).toBe(a.link);
       expect(link.textContent).toBe(`${a.name}*`);
-      // B6: nur die BBBank hat heute ein sauberes Startseiten-Bild (Norisbank und Consorsbank: neuer Screenshot nötig, siehe seo112-bau-a.md)
-      expect(art.querySelectorAll("img").length).toBe(a.id === "bbbank-bettersmart" ? 1 : 0);
+      // B6: jeder der drei Einträge hat genau ein sauberes Bild der Anbieterseite, ohne Unterzeile
+      expect(art.querySelectorAll("img").length, a.id).toBe(1);
+      expect(art.querySelectorAll("figcaption").length, a.id).toBe(0);
     }
     const noris = nb(arts[0].textContent);
     expect(noris).toContain("Zinsen gibt es laut Anbieter nur dort.");
