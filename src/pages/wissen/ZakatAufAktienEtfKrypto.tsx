@@ -433,7 +433,7 @@ const ZakatAufAktienEtfKrypto = () => (
         <H2 id={H.wohin.id}>{H.wohin.text}</H2>
         <Fliesstext>
           <p>
-            Der sichere Weg sind Arme und Bedürftige, falsch gegebene Zakat gilt als nicht gezahlt. Alles zu den Empfängern steht unter{" "}
+            Der sichere Weg sind Arme und Bedürftige. Falsch gegebene Zakat gilt als nicht gezahlt, sie muss noch einmal gegeben werden. Alles zu den Empfängern steht unter{" "}
             <TL to="/blog/zakat#zakat-spenden">{beitragName("/blog/zakat")}</TL>.
           </p>
           <p>Der Unterschied zur Bereinigung ist wichtig genug, um ihn einmal auszuschreiben: Zakat ist eine Pflicht auf dein Vermögen, für die du Lohn erwartest.</p>

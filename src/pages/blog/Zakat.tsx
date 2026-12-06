@@ -415,7 +415,15 @@ const Zakat = () => (
             In Deutschland, Österreich und der Schweiz organisiert kein Staat die Zakat, und gibt es keinen Staat, der das organisiert, bleibst du nach einer Gelehrtenquelle bei zwei Empfängergruppen, den Armen und den Bedürftigen.
           </p>
           {/* Fundstelle: (Folge 6, 00:08:30 bis 00:08:33) */}
-          <p>Kommt die Zakat nicht rechtmäßig an, hast du sie nach ihm islamisch gesehen nicht gezahlt.</p>
+          <p>Kommt die Zakat nicht rechtmäßig an, hast du sie nach ihm islamisch gesehen nicht gezahlt. Sie muss dann noch einmal gegeben werden.</p>
+          <p>Die Ja-Nein-Liste dazu:</p>
+          <ul>
+            <li>Ja: an Arme und Bedürftige, direkt oder über eine anerkannte Organisation mit Zakat-Verwendung.</li>
+            <li>Ja: innerhalb der eigenen Verwandtschaft, sofern du für die Person nicht ohnehin unterhaltspflichtig bist.</li>
+            <li>Nein: nicht für den Bau einer Moschee, Korankopien oder allgemeine Vereinsarbeit. Das sind Sadaqa-Zwecke, keine Zakat-Empfänger.</li>
+            <li>Nein: nicht an Eltern, Kinder oder den Ehepartner, für die du ohnehin sorgen musst.</li>
+            <li>Nein: nicht mit der Bereinigung deiner Aktienerträge verrechnen. Das sind zwei verschiedene Dinge.</li>
+          </ul>
         </Fliesstext>
       </section>
 

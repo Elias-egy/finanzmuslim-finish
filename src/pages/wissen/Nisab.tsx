@@ -401,7 +401,7 @@ const Nisab = () => (
       <section>
         <H2 id={H.wohin.id}>{H.wohin.text}</H2>
         <Fliesstext>
-          <p>Der sichere Weg sind Arme und Bedürftige, falsch verteilte Zakat gilt als nicht gezahlt.</p>
+          <p>Der sichere Weg sind Arme und Bedürftige, falsch verteilte Zakat gilt als nicht gezahlt. Du müsstest sie dann noch einmal geben.</p>
           <p>
             Alles zu den Empfängern steht unter <TL to="/blog/zakat#zakat-spenden">{beitragName("/blog/zakat")}</TL>.
           </p>
