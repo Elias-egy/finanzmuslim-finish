@@ -1,0 +1,197 @@
+import { expect } from "vitest";
+import { readFileSync } from "fs";
+import path from "path";
+import { TOP3_ZIEL } from "@/components/blog/bausteine2";
+
+/**
+ * Gemeinsame Prüfungen der vier umgebauten alten Wissensbeiträge der Gruppe W1 (SEO107 Nacht, 06.12.2026): girokonto-ohne-zinsen, sind-versicherungen-haram,
+ * ist-leasing-haram, halal-gold-kaufen. Maß ist 05-system.md Abschnitt 2 und 5 (Vault data/seo/nacht-2026-12-06/). Nur für diese vier Tests; die
+ * Muster-Prüfung der Depot-Beiträge (musterPruefung.ts) passt nicht, weil Rubrik, Aufrufe und Wörterverbote bei Konto und Gold anders sind.
+ */
+
+export const nb = (s: string | null | undefined) => (s ?? "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+const folgt = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+
+const APP = readFileSync(path.resolve(__dirname, "../../App.tsx"), "utf8");
+const ROUTEN = [...APP.matchAll(/<Route path="([^"]+)" element=\{<([A-Za-z]+)/g)].map((m) => ({ pfad: m[1], element: m[2] }));
+const ALTE = new Set(ROUTEN.filter((r) => r.element === "AlteAdresse").map((r) => r.pfad));
+const echt = ROUTEN.filter((r) => r.element !== "AlteAdresse").map((r) => r.pfad);
+/** Gibt es die Adresse als echte Route (nicht als Weiterleitung AlteAdresse)? Platzhalter wie :slug zählen als beliebiges Stück. */
+export const routeDa = (href: string) => {
+  const p = href.split("#")[0].split("?")[0].replace(/\/+$/, "") || "/";
+  if (ALTE.has(p)) return false;
+  return echt.some((r) => r === p || new RegExp(`^${r.replace(/:[A-Za-z]+/g, "[^/]+")}$`).test(p));
+};
+
+/** Wörter, die in keinem Beitragstext stehen (05-system Regel 32, Wörterverbote der Muster-Prüfung), ohne die Karte des Selbsttests. */
+const VERBOTEN = /\bBeleg|belegt|bestätigt|du solltest|unsere Nummer 1|Unsere Nr\. 1|der beste ETF|das beste für dich|Werbung|bevorzugte Quelle|einfach erklärt|getestet|meine Erfahrung/i;
+const ANDERE_BANKEN = /Norisbank|BBBank|Consorsbank|Trade Republic|DKB|Revolut|N26|Sparkasse|Consors/;
+
+const text = (c: HTMLElement) => c.querySelector('[data-vorlage="beitragstext"]')!;
+export const ohneKarte = (el: Element): string => {
+  const kopie = el.cloneNode(true) as Element;
+  kopie.querySelectorAll('[data-vorlage="aufruf-block"][data-form="match"]').forEach((k) => k.remove());
+  return nb(kopie.textContent);
+};
+
+/** Titel, Meta, Pfad, Autorzeile: Hauptwort vorn in Title, H1, Meta; Title unter 60; Meta 150 bis 160; genau eine H1 (05-system Regeln 1, 2, 7, 13). */
+export const pruefeKopf = (
+  c: HTMLElement,
+  o: { hauptwort: string; titel: string; titleTag: string; meta: string; rubrik: string; aktualisiert: string; veroeffentlicht: string; jahrInH1?: boolean },
+) => {
+  expect(c.querySelectorAll("h1").length).toBe(1);
+  expect(c.querySelector("h1")!.textContent).toBe(o.titel);
+  for (const [name, t] of [["H1", o.titel], ["Title", o.titleTag], ["Meta", o.meta]] as const) {
+    expect(t.toLowerCase().startsWith(o.hauptwort.toLowerCase()), `${name} beginnt mit dem Hauptwort: ${t}`).toBe(true);
+  }
+  expect(o.titleTag.length, o.titleTag).toBeLessThan(60);
+  expect(document.title).toBe(o.titleTag);
+  expect(o.meta.length, o.meta).toBeGreaterThanOrEqual(150);
+  expect(o.meta.length, o.meta).toBeLessThanOrEqual(160);
+  expect((o.titleTag.match(/:/g) ?? []).length).toBeLessThanOrEqual(1);
+  expect(o.titleTag).not.toMatch(/für Muslime$/);
+  if (o.jahrInH1) expect(o.titel).toMatch(/2026/);
+  expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / ${o.rubrik} / ${o.titel}`);
+  expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe(o.rubrik);
+  expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(
+    new RegExp(`Elias El-Gendy.*Veröffentlicht ${o.veroeffentlicht.replace(/\./g, "\\.")}.*Aktualisiert ${o.aktualisiert.replace(/\./g, "\\.")}`),
+  );
+  expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe("https://finanzmuslim.com/bilder/blog/titelbild-f-bild.jpg");
+  expect(c.querySelector('[data-vorlage="titelbild-illustration"]')).not.toBeNull();
+};
+
+/** Antwort zuerst: der erste Absatz nennt das Hauptwort wortgleich vorn, Name und Zahl, unter 300 Zeichen; die Money Page steht im ersten Drittel. */
+export const pruefeAntwortZuerst = (c: HTMLElement, o: { hauptwort: string; namen: string[]; moneyPage: string }) => {
+  const erste = text(c).querySelector("p")!;
+  expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
+  const t = nb(erste.textContent);
+  expect(t.toLowerCase().startsWith(o.hauptwort.toLowerCase()), t).toBe(true);
+  expect(t.length, t).toBeLessThan(300);
+  expect(t).toMatch(/\d/);
+  expect(o.namen.some((n) => t.includes(n)), t).toBe(true);
+  // Money Page im ersten Drittel des Textes
+  const gesamt = nb(text(c).textContent).length;
+  const links = [...text(c).querySelectorAll(`a[href="${o.moneyPage}"]`)];
+  expect(links.length, `Link auf ${o.moneyPage}`).toBeGreaterThan(0);
+  const davor = nb(
+    (() => {
+      const r = document.createRange();
+      r.setStart(text(c), 0);
+      r.setEndBefore(links[0]);
+      return r.cloneContents().textContent;
+    })(),
+  ).length;
+  expect(davor / gesamt, `Money Page nach ${Math.round((davor / gesamt) * 100)} % des Textes`).toBeLessThan(0.34);
+};
+
+/** Überschriften und Absätze: jede H2 außer „Kurz gesagt“ eine Frage, darunter der erste Satz unter 300 Zeichen, Absätze höchstens 240, keine verbotenen Wörter, keine Gedankenstriche. */
+export const pruefeAufbau = (c: HTMLElement, o: { h2: string[]; fragenWoertlich: string[] }) => {
+  expect([...c.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(o.h2);
+  for (const h of c.querySelectorAll("h2")) {
+    const t = h.textContent ?? "";
+    if (t === "Kurz gesagt" || t.startsWith("Häufige Fragen")) continue;
+    expect(t.endsWith("?"), `H2 ist eine Frage: ${t}`).toBe(true);
+    const p = h.parentElement!.querySelector("p");
+    if (!p) continue;
+    const satz = nb(p.textContent).split(/(?<=[.!?:])\s+/)[0];
+    expect(satz.length, `${t} -> ${satz}`).toBeLessThan(300);
+  }
+  const alle = [...c.querySelectorAll("h2, h3")].map((h) => nb(h.textContent));
+  for (const f of o.fragenWoertlich) expect(alle, f).toContain(f);
+  const zuLang: string[] = [];
+  for (const p of text(c).querySelectorAll("p")) {
+    if (p.closest("aside")) continue;
+    const t = nb(p.textContent);
+    if (t.length > 240) zuLang.push(`${t.length}: ${t.slice(0, 70)}`);
+  }
+  expect(zuLang, "Absätze über 240 Zeichen").toEqual([]);
+  const alles = ohneKarte(text(c));
+  expect(alles).not.toMatch(VERBOTEN);
+  expect(alles).not.toMatch(/[–—]/);
+  expect(nb(c.textContent)).not.toMatch(/[–—]/);
+  // „islamische Bank“ nur für die KT Bank (05-system Regel 29)
+  for (const el of text(c).querySelectorAll("p, li, h2, h3")) {
+    const t = nb(el.textContent).replace(/Islamische Bank Deutschland/g, "");
+    if (/islamische[nrsm]? Bank/i.test(t)) {
+      expect(t, t).toMatch(/KT Bank/);
+      expect(t, t).not.toMatch(ANDERE_BANKEN);
+    }
+  }
+};
+
+/** Drei Blöcke top3, match, eins in dieser Ordnung, danach kein Aufruf; Knopftexte höchstens vier Wörter; Schluss und Karte rechts „Ich möchte starten“ zur Nr. 1; ein PartnerHinweis. */
+export const pruefeAufrufe = (
+  c: HTMLElement,
+  o: { top3Titel: string; top3Ziel: string; matchTitel: string; matchZiel: string; einsTitel: string; einsZiel: string; nr1Ziel: string; keinZwang?: boolean },
+) => {
+  const t = text(c);
+  const bloecke = [...t.querySelectorAll('[data-vorlage="aufruf-block"]')];
+  expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
+  expect(nb(bloecke[0].textContent)).toContain(o.top3Titel);
+  expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(o.top3Ziel);
+  expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
+  expect(bloecke[0].querySelectorAll("p").length, "Top 3 ohne Zeile").toBe(1);
+  expect(nb(bloecke[1].textContent)).toContain(o.matchTitel);
+  expect(bloecke[1].querySelector("a")!.getAttribute("href")).toBe(o.matchZiel);
+  expect(nb(bloecke[2].textContent)).toContain(o.einsTitel);
+  expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(o.einsZiel);
+  if (o.einsZiel.startsWith("/out/")) expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
+  for (let i = 0; i < bloecke.length - 1; i++) {
+    const zwischen = [...t.querySelectorAll("h2")].filter((h) => folgt(bloecke[i], h) && folgt(h, bloecke[i + 1]));
+    expect(zwischen.length, `zwischen Block ${i + 1} und ${i + 2}`).toBeGreaterThan(0);
+  }
+  expect([...t.querySelectorAll('aside, [data-vorlage="aufruf-satz"]')].filter((x) => folgt(bloecke[2], x))).toEqual([]);
+  // Block 1 nach „Kurz gesagt“ und vor der ersten weiteren H2
+  const h2 = [...t.querySelectorAll("h2")];
+  expect(folgt(h2[0], bloecke[0]) && folgt(bloecke[0], h2[1])).toBe(true);
+  for (const a of c.querySelectorAll('[data-vorlage="aufruf-block"] a, [data-vorlage="aufruf-rechts"] a, [data-vorlage="schluss-aufruf"] a')) {
+    expect((a.textContent ?? "").trim().split(/\s+/).length).toBeLessThanOrEqual(4);
+  }
+  for (const k of [c.querySelector('[data-vorlage="aufruf-rechts"] a')!, c.querySelector('[data-vorlage="schluss-aufruf"] a')!]) {
+    expect(k.textContent).toBe("Ich möchte starten");
+    expect(k.getAttribute("href")).toBe(o.nr1Ziel);
+  }
+  expect(c.querySelector('[data-vorlage="aufruf-rechts"]')!.getAttribute("data-flaeche")).toBe("blau");
+  expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
+  const partner = [...c.querySelectorAll('a[href^="/out/"]')];
+  expect(partner.length).toBeGreaterThan(0);
+  for (const a of partner) expect(a.getAttribute("rel")).toBe("sponsored nofollow");
+  for (const img of c.querySelectorAll("img")) {
+    const deko = img.getAttribute("aria-hidden") === "true" || img.closest("[aria-hidden='true']");
+    if (!deko) expect((img.getAttribute("alt") ?? "").length, img.outerHTML.slice(0, 100)).toBeGreaterThan(5);
+  }
+};
+
+/** Interne Links: jede Adresse gibt es als Route (05-system Regel 25 bis 27), zwei bis vier Geschwister im Text, Linktext nicht nichtssagend. */
+export const pruefeLinks = (c: HTMLElement, o: { pflicht: string[]; geschwisterMin?: number }) => {
+  const hrefs = [...c.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")!);
+  for (const h of hrefs) {
+    if (h.startsWith("http") || h.startsWith("#") || h.startsWith("/out/") || h.startsWith("mailto:")) continue;
+    expect(routeDa(h), `Route fehlt oder Weiterleitung: ${h}`).toBe(true);
+  }
+  for (const p of o.pflicht) expect(hrefs, p).toContain(p);
+  const geschwister = new Set(
+    [...text(c).querySelectorAll("a[href^='/blog/']")].map((a) => a.getAttribute("href")!.split("#")[0]).filter((h) => h !== window.location.pathname),
+  );
+  expect(geschwister.size, [...geschwister].join(", ")).toBeGreaterThanOrEqual(o.geschwisterMin ?? 2);
+  for (const a of text(c).querySelectorAll("a")) expect(nb(a.textContent).length).toBeGreaterThan(3);
+};
+
+/** JSON-LD: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; die FAQ-Fragen stehen im Schema wie im Text. */
+export const pruefeSchema = (c: HTMLElement, o: { url: string; faqFragen: string[] }) => {
+  const skripte = [...document.querySelectorAll('script[type="application/ld+json"]')];
+  expect(skripte.length).toBeGreaterThan(0);
+  const graph = skripte.flatMap((sk) => {
+    const j = JSON.parse(sk.textContent ?? "[]");
+    return (Array.isArray(j) ? j : [j]).flatMap((k) => k["@graph"] ?? [k]);
+  }) as Array<Record<string, unknown>>;
+  const typen = graph.map((g) => g["@type"]);
+  for (const t of ["BlogPosting", "FAQPage", "BreadcrumbList", "Person", "Organization"]) expect(typen, t).toContain(t);
+  const faq = graph.find((g) => g["@type"] === "FAQPage") as { mainEntity: { name: string }[] };
+  expect(faq.mainEntity.map((q) => q.name)).toEqual(o.faqFragen);
+  expect((graph.find((g) => g["@type"] === "BlogPosting") as { url: string }).url).toBe(o.url);
+  const fragenImText = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].map((h) => h.textContent);
+  expect(fragenImText).toEqual(o.faqFragen);
+};
+
+export { TOP3_ZIEL };

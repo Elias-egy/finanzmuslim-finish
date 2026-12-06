@@ -1,0 +1,146 @@
+import { render } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import HalalGoldKaufen, { FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/HalalGoldKaufen";
+import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
+import { MATCH_ZIEL, TOP3_ZIEL } from "@/components/blog/bausteine2";
+import { depotAnzahl } from "@/data/depotRatgeber";
+import { edelmetallAnzeige } from "@/data/anzeige/edelmetall";
+import { EDELMETALL_FINANZ_MAX } from "@/data/finanzMax";
+import { rangfolge } from "@/lib/rangfolge";
+import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+
+/** SEO107 Nacht (06.12.2026), Helfer W1, Zeile L12: /blog/halal-gold-kaufen im Muster Bestenliste und Vergleich nach 05-system.md Abschnitt 3.1 und 4. */
+const NR1 = rangfolge(edelmetallAnzeige, "edelmetall", { finanzMax: EDELMETALL_FINANZ_MAX }).gerankt[0].anbieter;
+describe("/blog/halal-gold-kaufen", () => {
+  beforeAll(() => {
+    const leer = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+    vi.stubGlobal("ResizeObserver", leer);
+    vi.stubGlobal("IntersectionObserver", leer);
+  });
+  afterEach(() => {
+    document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
+  });
+  const zeige = () =>
+    render(
+      <MemoryRouter initialEntries={["/blog/halal-gold-kaufen"]}>
+        <HalalGoldKaufen />
+      </MemoryRouter>,
+    ).container;
+
+  it("Kopf: „Ist Gold haram?“ wortgleich vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Gold, F-Bild", () => {
+    const c = zeige();
+    expect(TITEL).toBe("Ist Gold haram? Halal Gold kaufen 2026: 5 Wege im Vergleich");
+    expect(TITLE_TAG).toBe("Ist Gold haram? Halal Gold kaufen: 5 Wege im Vergleich");
+    pruefeKopf(c, {
+      hauptwort: "Ist Gold haram",
+      titel: TITEL,
+      titleTag: TITLE_TAG,
+      meta: META,
+      rubrik: "Gold",
+      veroeffentlicht: "16.08.2026",
+      aktualisiert: "05.12.2026",
+      jahrInH1: true,
+    });
+  });
+
+  it("Antwort zuerst: Hauptwort vorn, Zahl der Gold-ETCs und Platz 1 aus den Daten, Edelmetall-Vergleich im ersten Drittel", () => {
+    const c = zeige();
+    pruefeAntwortZuerst(c, { hauptwort: "Ist Gold haram", namen: [NR1.name], moneyPage: "/vergleich/edelmetalle" });
+    const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
+    expect(erste).toMatch(/\d Gold-ETCs haben ein Shariah-Zertifikat/);
+  });
+
+  it("Überschriften: jede H2 eine Frage, die Frage der Zeile wörtlich, Absätze kurz, keine Verbotswörter, keine Gedankenstriche", () => {
+    const c = zeige();
+    pruefeAufbau(c, {
+      h2: [
+        "Kurz gesagt",
+        "Ist Gold haram?",
+        "Welche Wege zum Gold gibt es?",
+        "Darf ich Gold online kaufen?",
+        "Ist ein Gold-ETF oder Gold-ETC halal?",
+        "Welche Gold-ETCs haben ein Shariah-Zertifikat?",
+        "Ist ein Goldsparplan halal?",
+        "Darf ich Altgold beim Juwelier in Zahlung geben?",
+        "Was fällt bei Gold klar weg?",
+        "Was wäre aus deinem Geld in Gold geworden?",
+        "Wie versteuerst du Gold und wann zahlst du Zakat?",
+        "Wie habe ich verglichen?",
+        "Häufige Fragen zu Gold im Islam",
+      ],
+      fragenWoertlich: ["Ist Gold haram?", "Ist ein Goldsparplan halal?"],
+    });
+  });
+
+  it("Tabellen und Einträge: fünf Wege mit Sprung zum Abschnitt, Gold-ETCs mit Zertifikat als Einträge, jeder mit Zertifikat und ISIN", () => {
+    const c = zeige();
+    const wege = c.querySelector("table")!;
+    expect(wege.querySelectorAll("tbody tr").length).toBe(5);
+    for (const a of wege.querySelectorAll("tbody th a")) expect(c.querySelector(`[id="${a.getAttribute("href")!.slice(1)}"]`)).not.toBeNull();
+    const eintraege = [...c.querySelectorAll('article[data-vorlage="eintrag"]')];
+    expect(eintraege.length).toBeGreaterThanOrEqual(3);
+    for (const e of eintraege) {
+      expect(e.textContent).toMatch(/Passt zu:/);
+      expect(e.textContent).toMatch(/Kosten:/);
+      expect(e.querySelector('a[href^="http"]'), "Zertifikat").not.toBeNull();
+      expect(e.textContent).toMatch(/ISIN [A-Z]{2}[A-Z0-9]{9}\d/);
+    }
+    expect(eintraege[0].textContent).toContain("Royal Mint");
+  });
+
+  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest Depot, Platz 1 für Gold direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+    const c = zeige();
+    pruefeAufrufe(c, {
+      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
+      top3Ziel: TOP3_ZIEL,
+      matchTitel: selbsttestTitel("depot", depotAnzahl),
+      matchZiel: MATCH_ZIEL,
+      einsTitel: `Platz 1 von ${edelmetallAnzeige.length} Depots für Gold: ${NR1.name}`,
+      einsZiel: NR1.link!,
+      nr1Ziel: NR1.link!,
+    });
+  });
+
+  it("Links: Edelmetall-Vergleich (Linkplan), Zakat-Rechner, Zakat auf Aktien, ETF und Krypto, Nisab, nur Adressen, die es gibt", () => {
+    const c = zeige();
+    pruefeLinks(c, { pflicht: ["/vergleich/edelmetalle", "/zakat-rechner", "/blog/zakat-auf-aktien-etf-krypto", "/blog/nisab", "/blog/halal-etf", "/inflationsrechner"] });
+  });
+
+  it("Rechner: Betrag, Häufigkeit, Gold-ETC und drei Zeiträume; Prüfbericht als Bild mit Beschreibung", () => {
+    const c = zeige();
+    expect(c.querySelector("#gold-betrag")).not.toBeNull();
+    expect(c.querySelectorAll('[role="group"][aria-label="Wie oft du einzahlst"] button').length).toBe(2);
+    expect(c.querySelectorAll('[role="group"][aria-label="Gold-ETC wählen"] button').length).toBeGreaterThanOrEqual(3);
+    expect(c.querySelector('img[src$="wisdomtree-pruefbericht-al-qalam.webp"]')!.getAttribute("alt")!.length).toBeGreaterThan(20);
+  });
+
+  it("Schema und FAQ: BlogPosting, ItemList, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
+    const c = zeige();
+    pruefeSchema(c, { url: "https://finanzmuslim.com/blog/halal-gold-kaufen", faqFragen: FRAGEN.map((f) => f.frage) });
+    const typen = [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => {
+      const j = JSON.parse(s.textContent ?? "[]");
+      return (Array.isArray(j) ? j : [j]).flatMap((k) => k["@graph"] ?? [k]).map((g: { "@type": string }) => g["@type"]);
+    });
+    expect(typen).toContain("ItemList");
+  });
+
+  it("Religiöse Aussagen: kein Gelehrter mit Namen, keine Nummer 1 als Urteil, Gelehrte unterschiedlich bei Gold im Depot", () => {
+    const c = zeige();
+    const t = nb(c.querySelector('[data-vorlage="beitragstext"]')!.textContent);
+    expect(t).not.toMatch(/Hourani|Ibn Abidin|Usmani/);
+    expect(t).not.toMatch(/Nummer 1|Nr\. 1/);
+    expect(t).toContain("sehen Gelehrte unterschiedlich");
+  });
+
+  it("Länge: Bestenliste 2.400 bis 3.600 Wörter (Zählung wie der Prüftext)", () => {
+    const c = zeige();
+    const w = nb(c.textContent).split(" ").length;
+    expect(w, `Wörter: ${w}`).toBeGreaterThanOrEqual(2400);
+    expect(w, `Wörter: ${w}`).toBeLessThanOrEqual(3600);
+  });
+});
