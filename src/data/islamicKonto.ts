@@ -4,7 +4,8 @@
  * Filter auch Islamic-Konto machen … Es bleibt trotzdem hinten.“).
  *
  * Das ist nur die Bezeichnung der Kontoart: Die KT Bank nennt ihre Konten selbst so. Es ist kein Halal-Urteil und kein Beleg
- * für ein Merkmal. Rangfolge, Note und Platz ändern sich nicht (`src/lib/rangfolge.ts` liest den Wert nicht).
+ * für ein Merkmal. Das Etikett selbst ändert nichts an der Rangfolge. Seit 06.12.2026 bekommen beide Konten aber das Halal-Extra
+ * (+0,5 auf die Note, `src/data/halalExtra.ts`, Elias VL1-02); „Es bleibt trotzdem hinten“ ist damit ersetzt.
  */
 export const ISLAMIC_KONTO_TEXT = "Islamic-Konto";
 

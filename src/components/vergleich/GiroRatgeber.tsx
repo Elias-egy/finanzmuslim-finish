@@ -718,6 +718,11 @@ export const GiroRatgeber = ({
             titel: "Kosten",
             text: "Kontoführung, Girocard und Debitkarte, Bargeld abheben und einzahlen, Gebühren im Ausland, Apple Pay und Google Pay, Überweisung, Support, Kontowechsel, App und Ident-Verfahren.",
           },
+          /* VL1 (06.12.2026): Halal-Extra, Regel 19 der Rangfolge. */
+          {
+            titel: "Halal-Extra",
+            text: "0,5 Punkte für ein Halal-Angebot, das es höchstens bei zwei Banken gibt. Heute die KT Bank mit Islamic Banking.",
+          },
         ]}
       />
       {giroOffen > 0 && (

@@ -6,6 +6,13 @@
  */
 
 /**
+ * Regel 19 der Rangfolge, Halal-Extra (Elias NP3-06 und VL1-02, 06.12.2026, `src/data/halalExtra.ts`): offen genannt, gleich für alle (UWG § 5b Abs. 2).
+ */
+export const HALAL_EXTRA_KURZ = "dazu 0,5 Punkte Halal-Extra für ein Halal-Angebot, das es höchstens bei zwei Anbietern gibt";
+export const HALAL_EXTRA_SATZ =
+  "Dazu kommt das Halal-Extra: Wer ein Halal-Angebot hat, das es in unserem Vergleich höchstens bei zwei Anbietern gibt, bekommt 0,5 Punkte auf die Note. Heute ist das die KT Bank mit Islamic Banking. Ob ein Anbieter uns Provision zahlt, zählt dafür nicht.";
+
+/**
  * Regel 13 der Rangfolge (Elias VG5-03, 24.11.2026): Die ersten Plätze im Depot legt Elias selbst fest. Das muss der Leser
  * erfahren (UWG § 5b Abs. 2: Hauptkriterien der Rangliste nennen), sonst stimmt der Satz „In jeder Gruppe zählt die Note“ nicht.
  */
@@ -43,7 +50,7 @@ export const sortiertSatz = (was?: "Depot" | "Girokonto" | "Sparplan"): string =
         ? `${SPITZE_SATZ_SPARPLAN} `
         : "") +
   "Zuerst stehen Angebote, bei denen wir beim Anbieter geprüft haben, dass es ohne Zinsen geht, danach die mit offener Zins-Frage, ganz hinten, wer Zinsen zahlt. " +
-  "Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte. Was wir an einem Angebot verdienen, zählt nie.";
+  `Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte${was === "Girokonto" ? `, ${HALAL_EXTRA_KURZ}` : ""}. Was wir an einem Angebot verdienen, zählt nie.`;
 
 /** Antwort auf „Wie entsteht die Reihenfolge?“. */
 export const reihenfolgeAntwort = (was: "Depot" | "Konto" | "Sparplan"): string => {
@@ -51,6 +58,7 @@ export const reihenfolgeAntwort = (was: "Depot" | "Konto" | "Sparplan"): string 
   return [
     "Die Note besteht zur Hälfte aus Halal-Merkmalen und zur Hälfte aus Kosten und Konditionen.",
     `Jedes Halal-Merkmal prüfen wir beim Anbieter.`,
+    HALAL_EXTRA_SATZ,
     ...(depot
       ? [
           "Ein Halal-ETF zählt doppelt so viel wie ein Sukuk oder ein Edelmetall, Royal Mint Gold zählt wie ein ETF. Räumt dir ein Depot ab Start einen Kredit ein, zählen die Halal-Merkmale 10 % weniger.",
@@ -81,12 +89,13 @@ export const sortiertSatzGeschaeft = (): string =>
   `${SPITZE_SATZ_GESCHAEFT} ` +
   "Jeder Tarif steht auf einem eigenen Platz. " +
   "Zuerst stehen Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt, danach die mit offener Zins-Frage, ganz hinten, wer Zinsen zahlt. " +
-  "Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte. Was wir an einem Konto verdienen, zählt nie.";
+  `Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte, ${HALAL_EXTRA_KURZ}. Was wir an einem Konto verdienen, zählt nie.`;
 
 export const reihenfolgeAntwortGeschaeft = (): string =>
   [
     "Die Note besteht zur Hälfte aus Halal-Merkmalen und zur Hälfte aus Kosten und Konditionen.",
     "Zu den Halal-Merkmalen zählen Zinsen, Dispo und Karte ohne Kredit. Jedes prüfen wir beim Anbieter.",
+    HALAL_EXTRA_SATZ,
     "Zu den Kosten zählen Kontoführung, Buchungen, Bargeld, Debitkarte, Unterkonten, Buchhaltung und Einlagensicherung, wie bei Finanzfluss gewichtet, ohne Tagesgeld.",
     "Zinsen, Aktionszinsen und Renditen von Geldmarktfonds zählen nie als Vorteil.",
     "Wie viel wir an einem Konto verdienen, zählt für die gerechnete Note nie.",
