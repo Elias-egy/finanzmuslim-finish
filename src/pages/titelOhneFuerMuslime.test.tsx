@@ -43,9 +43,9 @@ import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
  * (Vault data/seo/quellen/semrush-2026-12/beitragsplan/titel/titel.md und titel.tsv, 45 Seiten).
  * Geprüft sind die 34 Seiten aus titel.tsv (B1 Paket 1: /blog/trade-republic-alternative ist mit /blog/trade-republic-halal zusammengelegt), deren Adresse heute im Code steht. Nicht dabei: 5 Seiten ohne Code (/blog/zakat, /blog/zakat-ul-fitr,
  * /blog/umrah-kosten, /tr/zekat-hesaplama, /blog/kt-bank-erfahrungen) und 5, deren tsv-Adresse noch nicht die Adresse im Code ist
- * (/blog/muslimische-bank, /blog/kt-bank-halal, /blog/trade-republic-zinsen-deaktivieren, /blog/ist-trading-haram, /blog/islamische-baufinanzierung).
+ * (/blog/muslimische-bank, /blog/kt-bank-erfahrungen, /blog/trade-republic-zinsen-deaktivieren, /blog/ist-trading-haram, /blog/islamische-baufinanzierung).
  * SEO106 B4a: Revolut-, N26- und Sparkasse-Alternative sind weggefallen (nie live), ihre H2 stehen auf /blog/islamische-bank-deutschland; dazu geprüft die Bank-Seite
- * und /blog/kt-bank-halal (Plan v3 B2, B5): 33 Seiten.
+ * und /blog/kt-bank-erfahrungen (Plan v3 B2, B5): 33 Seiten.
  */
 
 /** Seiten, für die titel.tsv den Zusatz „für Muslime“ ausdrücklich behält (Spalte deutung): kein Muslim-Wort im Suchwort, bei Krypto darf „Halal“ nicht in den Title. */
@@ -78,7 +78,7 @@ const SEITEN: [string, () => JSX.Element][] = [
   ["/vergleich/screening-apps", VergleichScreener],
   ["/vergleich/etf-sparplan", VergleichEtfSparplan],
   ["/blog/islamische-bank-deutschland", IslamischeBankDeutschland],
-  ["/blog/kt-bank-halal", KtBankHalal],
+  ["/blog/kt-bank-erfahrungen", KtBankHalal],
   ["/blog/scalable-capital-vs-trade-republic", ScalableVsTradeRepublic],
   ["/blog/halal-investieren", HalalInvestieren],
   ["/blog/halal-etf", HalalEtf],

@@ -373,9 +373,9 @@ export const GeschaeftsRatgeber = ({
           </RText>
           {/* B4b (Plan v3 K11): Weg zur KT-Bank-Seite. Linktext ist ihr Title-Anfang, keine gestrichene Aufruf-Bauart. */}
           <RText>
-            Was die Bank selbst über Zinsen und Dispo sagt und was ihr privates Girokonto kostet:{" "}
-            <Link to="/blog/kt-bank-halal" className="font-semibold text-primary hover:underline">
-              KT Bank halal?
+            Was Kunden über die Bank sagen und was ihr privates Girokonto kostet:{" "}
+            <Link to="/blog/kt-bank-erfahrungen" className="font-semibold text-primary hover:underline">
+              KT Bank Erfahrungen
             </Link>
           </RText>
           <AppBilder bilder={KONTO_APP_BILDER["kt-bank"]} quelle={`Bilder: App der KT Bank im ${APP_BILD_QUELLE}, gilt für alle Konten der Bank`} />

@@ -18,7 +18,7 @@ const datei = (slug: string) => {
   if (slug === "scalable-capital-vs-trade-republic") return "src/pages/blog/ScalableVsTradeRepublic.tsx";
   // SEO106 B4a: Bank-Seite und KT-Bank-Seite (Plan v3 B2, B5).
   if (slug === "islamische-bank-deutschland") return "src/pages/blog/IslamischeBankDeutschland.tsx";
-  if (slug === "kt-bank-halal") return "src/pages/blog/KtBankHalal.tsx";
+  if (slug === "kt-bank-erfahrungen") return "src/pages/blog/KtBankHalal.tsx";
   // SEO103-8: die neuen Beiträge nach den Mustern liegen ebenfalls unter src/pages/blog.
   if (slug === "s-broker-vs-trade-republic") return "src/pages/blog/SBrokerVsTradeRepublic.tsx";
   // SEO103 Nacht: Muster Guide (D7) und Erfahrung (C5).
@@ -85,7 +85,7 @@ describe("Blog-Register", () => {
     expect(name("islamische-bank-deutschland")).toBe(TITEL_BANK);
     expect(name("scalable-capital-vs-trade-republic")).toBe(TITEL_SCALABLE);
     expect(name("s-broker-vs-trade-republic")).toBe(TITEL_S_BROKER);
-    expect(name("kt-bank-halal")).toBe(TITEL_KT);
+    expect(name("kt-bank-erfahrungen")).toBe(TITEL_KT);
   });
 
   // SEO106 B7 (Prüfung 10 M3): zurückgestellte Seiten stehen in keinem Register, keiner Route, keiner Sitemap, keinem Feed und nicht in llms.txt.

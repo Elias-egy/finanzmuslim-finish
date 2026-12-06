@@ -116,7 +116,7 @@ const VergleichGirokonto = () => (
     weiterlesen={[
       /* SEO107 (05-system.md Regel 26): die wichtigsten Beiträge des Bündels „Konto“ zuerst, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite).
          Die KT-Bank-Seite heißt künftig /blog/kt-bank-erfahrungen; die Hauptsitzung zieht die Adresse hier und im Register um. */
-      ...registerKarten("/blog/girokonto-ohne-zinsen", "/blog/islamische-bank-deutschland", "/blog/kt-bank-halal"),
+      ...registerKarten("/blog/girokonto-ohne-zinsen", "/blog/islamische-bank-deutschland", "/blog/kt-bank-erfahrungen"),
       { to: "/blog/kreditkarte-halal", name: "Kreditkarte oder Debitkarte", text: "Was gilt islamisch, und was reicht im Alltag." },
       { to: "/blog/dispo-und-schulden", name: "Dispo und Schulden", text: "Zwei Wege aus dem Minus." },
       { to: "/blog/zinsen-im-islam", name: "Zinsen im Islam", text: "Warum Geld gegen mehr Geld verboten ist." },

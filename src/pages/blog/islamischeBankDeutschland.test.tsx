@@ -1,7 +1,18 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import IslamischeBankDeutschland, { H, KONTEN_IDS, KT_QUELLE, META, NORMALE_IDS, TITEL, TITLE_TAG, unterschiede } from "./IslamischeBankDeutschland";
+import IslamischeBankDeutschland, {
+  BUNDESBANK_QUELLE,
+  DATEN_AUSSAGEN,
+  H,
+  KT_ETHIKRAT_QUELLE,
+  KT_QUELLE,
+  KT_SEITE,
+  KT_SEITE_ANKER,
+  META,
+  TITEL,
+  TITLE_TAG,
+} from "./IslamischeBankDeutschland";
 import { existsSync, readFileSync } from "fs";
 import path from "path";
 import { giroAnzahl, giroReihe, giroTop3 } from "@/data/giroRatgeber";
@@ -11,22 +22,22 @@ import { findPartnerLink } from "@/data/partnerLinks";
 import { SELBSTTEST_TEXT, selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { norisMitBedingung } from "@/data/norisbankBedingung";
 import { zinsHinweis } from "@/data/zinsHinweise";
-import { EINZAHLEN_KURZ, KT_ABHEBEN_ZELLE, KT_EINZIGE_QUELLE, KT_FILIAL_STAEDTE, KT_KARTE_ZELLE, zinsKurz } from "./bankDaten";
+import { KT_EINZIGE_QUELLE, zinsKurz } from "./bankDaten";
+import { KT_FILIALEN, KT_FILIALEN_QUELLE, OHNE_ZINS_UND_DISPO, karteMitPreis } from "./bankZeilen";
+import { pruefeBilderUndLinks, nbsp } from "./musterPruefung";
 
 const dateiDa = (src: string) => existsSync(path.resolve(__dirname, "../../../public", src.replace(/^\//, "")));
-const nb = (s: string | null | undefined) => (s ?? "").replace(/\u00a0/g, " ");
-const NAMEN = ["KT Bank", "Norisbank", "BBBank", "Consorsbank", "Trade Republic", "DKB", "Revolut"];
-const NORMALE_NAMEN = NAMEN.slice(1);
+const nb = nbsp;
 const ANDERE_BANKEN = /Norisbank|BBBank|Consorsbank|Trade Republic|DKB|Revolut|N26|Sparkasse|meine Bank|Haspa/;
 const werte = (id: string) => girokontoAnzeige.find((a) => a.id === id)!.werte as Record<string, unknown>;
-/** Alle Pfade, die App.tsx als Route kennt (wie der alte Test der KT-Alternative: kein Link ins Leere). */
+/** Alle Pfade, die App.tsx als Route kennt (kein Link ins Leere). */
 const ROUTEN = new Set([...readFileSync(path.resolve(__dirname, "../../App.tsx"), "utf8").matchAll(/path="([^"]+)"/g)].map((m) => m[1]));
 
 /**
- * SEO106 B4a (05.12.2026), nachgezogen in B5 (Prüfung 9, M1 bis M3, S1, S2, S4, S5): /blog/islamische-bank-deutschland nach Top-Level-Plan v3 Zeile B2.
- * Hauptwort vorn, Antwort im ersten Absatz, KI-Fragen wörtlich als H2, echte Tabelle mit Zinsen laut Anbieter, N26, Revolut und Sparkasse als Abschnitte,
- * nur die KT Bank heißt „islamische Bank“ (Elias SEO100-06), keine Bauart „KT Bank und 6 weitere“ (SEO102-02), kein Gelehrter, keine Finanzierung,
- * keine BaFin-Meldung, Norisbank ohne Bedingung. Die von Hand geschriebenen Werte werden gegen die Daten geprüft, damit sie nicht still veralten.
+ * SEO107 Nacht, Bau-Helfer G1 (06.12.2026): /blog/islamische-bank-deutschland nach Bauzettel 1 (06-bauzettel-bank-und-kt.md) und Elias' Wortlaut vom 06.12. Z. 8.
+ * Hauptwort vorn, Antwort im ersten Absatz, Elias' Denkordnung der Abschnitte, KI-Fragen wörtlich als Überschrift, Tabelle KT Bank gegen Norisbank aus den Daten,
+ * nur die KT Bank heißt „islamische Bank“ (Elias SEO100-06), Abschnitt „Muss ich als Muslim zur KT Bank?“ ohne Urteil, Pflicht und Gelehrte.
+ * Die von Hand geschriebenen Werte werden gegen die Daten geprüft, damit sie nicht still veralten.
  */
 describe("/blog/islamische-bank-deutschland", () => {
   beforeAll(() => {
@@ -49,68 +60,95 @@ describe("/blog/islamische-bank-deutschland", () => {
       </MemoryRouter>,
     ).container;
   const text = (c: HTMLElement) => c.querySelector('[data-vorlage="beitragstext"]')!;
+  const abschnitt = (c: HTMLElement, id: string) => c.querySelector(`#${id}`)!.closest("section")!;
+  const folgt = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 
-  it("Titel: Title und H1 beginnen wortgleich mit dem Hauptwort, H1 nennt nur die eine islamische Bank, Title unter 60, eine H1, Meta 150 bis 160", () => {
+  it("Titel: Title und H1 beginnen wortgleich mit dem Hauptwort, Jahr nur in der H1, keine andere Bank im Titel, Title unter 60, eine H1, Meta 150 bis 160", () => {
     const c = zeige();
+    expect(TITLE_TAG).toBe("Islamische Bank Deutschland: Es gibt nur eine, die KT Bank");
+    expect(TITEL).toBe("Islamische Bank Deutschland 2026: Es gibt nur eine, die KT Bank");
     expect(TITLE_TAG.startsWith("Islamische Bank Deutschland")).toBe(true);
     expect(TITEL.startsWith("Islamische Bank Deutschland")).toBe(true);
     expect(META.startsWith("Islamische Bank Deutschland")).toBe(true);
     expect(TITLE_TAG.length).toBeLessThan(60);
+    expect(TITLE_TAG).not.toMatch(/2026/);
     expect(META.length).toBeGreaterThanOrEqual(150);
     expect(META.length).toBeLessThanOrEqual(160);
-    expect(TITEL).toBe("Islamische Bank Deutschland: Es gibt nur eine, die KT Bank");
-    for (const t of [TITEL, TITLE_TAG]) {
+    for (const t of [TITEL, TITLE_TAG, META]) {
       expect(t, t).not.toMatch(ANDERE_BANKEN);
-      expect(t, t).not.toMatch(/\d+ (weitere|andere|normale)?\s?(Konten|Banken)|Konten|Guthabenzinsen/);
+      expect(t, t).not.toMatch(/\d+ (weitere|andere|normale)\s(Konten|Banken)/);
     }
     expect(c.querySelectorAll("h1").length).toBe(1);
     expect(c.querySelector("h1")!.textContent).toBe(TITEL);
     expect(document.title).toBe(TITLE_TAG);
     expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Bankkonto / ${TITEL}`);
     expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe("https://finanzmuslim.com/bilder/blog/titelbild-f-bild.jpg");
+    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 06\.12\.2026/);
   });
 
-  it("Antwort zuerst: der erste Absatz nennt die islamische Bank mit Namen, Zahl und Links auf die Angaben der Bank; danach die Top 3 mit Knopf", () => {
+  it("Antwort zuerst: der erste Absatz nennt die eine islamische Bank mit Namen und Zahl, unter 300 Zeichen, Link auf die Selbstaussage der Bank", () => {
     const c = zeige();
     const erste = text(c).querySelector("p")!;
     expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
-    expect(erste.textContent).toMatch(/islamische Bank/);
-    expect(erste.textContent).toMatch(/KT Bank/);
-    expect(erste.textContent).toContain(String(giroAnzahl));
-    expect(nb(erste.textContent)).not.toMatch(ANDERE_BANKEN);
+    expect(nb(erste.textContent)).toBe(
+      `Eine islamische Bank gibt es in Deutschland genau einmal: die KT Bank in Frankfurt. Sie verzichtet nach eigener Angabe auf verzinslichen Geldverleih. Für dein Alltagskonto liegt in meinem Vergleich von ${giroAnzahl} Konten trotzdem die Norisbank vorn.`,
+    );
+    expect(nb(erste.textContent).length).toBeLessThan(300);
+    expect(DATEN_AUSSAGEN.nrEinsNoris).toBe(true);
+    expect(giroReihe[0].name).toBe("Norisbank");
     const links = [...erste.querySelectorAll("a")];
-    expect(links.map((a) => a.getAttribute("href"))).toEqual([KT_QUELLE, KT_EINZIGE_QUELLE]);
-    for (const a of links) expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(links.map((a) => a.getAttribute("href"))).toEqual([KT_QUELLE]);
+    expect(links[0].getAttribute("rel")).toBe("noopener noreferrer");
+    // Satz für Satz: wo „islamische Bank“ steht, steht keine andere Bank
+    const saetze = nb(erste.textContent).split(/(?<=[.!?])\s+/);
+    expect(saetze.filter((s) => /islamisch\w* Bank/.test(s)).join(" ")).not.toMatch(ANDERE_BANKEN);
+  });
+
+  it("drei Blöcke top3, match, eins; Block 1 nach „Kurz gesagt“ und vor der ersten Antwort-H2, Knopftexte, Ziele, danach kein Aufruf, genau ein PartnerHinweis vor der FAQ", () => {
+    const c = zeige();
     const bloecke = [...text(c).querySelectorAll('[data-vorlage="aufruf-block"]')];
     expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
     expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
-    // der Block folgt direkt auf den Einstieg, vor der ersten H2
-    const folgt = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(folgt(c.querySelector(`#${H.kurz.id}`)!, bloecke[0])).toBe(true);
     expect(folgt(bloecke[0], c.querySelector(`#${H.gibtEs.id}`)!)).toBe(true);
-    expect(bloecke[0].querySelector("a")!.textContent).toBe("Zeig mir den Vergleich");
+    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Konten aus ${giroAnzahl}`);
+    expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
+    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe("/vorlagen/girokonto-bonus");
+    expect(bloecke[0].querySelectorAll("p").length, "Top 3 ohne Zeile (Elias SEO103-05)").toBe(1);
     const namen = [...bloecke[0].querySelectorAll("ol img, ol [title]")].map((x) => x.getAttribute("alt") ?? x.getAttribute("title") ?? "").join(" | ");
     for (const a of giroTop3) expect(namen).toContain(a.name);
     expect(bloecke[1].querySelector('a[href="/check?art=konto"]')!.textContent).toBe(SELBSTTEST_TEXT);
-    expect(bloecke[1].textContent).toContain(selbsttestTitel("konto", giroAnzahl));
+    expect(nb(bloecke[1].textContent)).toContain(selbsttestTitel("konto", giroAnzahl));
+    expect(nb(bloecke[2].textContent)).toContain(`Platz 1 von ${giroAnzahl} Konten: Norisbank`);
     expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(giroReihe[0].link);
     expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
+    // Block 2 steht unter der Tabelle, zwischen je zwei Blöcken liegt eine H2 (R1.41)
+    expect(folgt(c.querySelector(`#${H.tabelle.id}`)!, bloecke[1])).toBe(true);
+    for (let i = 0; i < 2; i++) expect([...text(c).querySelectorAll("h2")].filter((h) => folgt(bloecke[i], h) && folgt(h, bloecke[i + 1])).length).toBeGreaterThan(0);
+    expect([...text(c).querySelectorAll('aside, [data-vorlage="aufruf-satz"]')].filter((x) => folgt(bloecke[2], x))).toEqual([]);
+    for (const a of c.querySelectorAll('[data-vorlage="aufruf-block"] a, [data-vorlage="aufruf-rechts"] a, [data-vorlage="schluss-aufruf"] a')) expect((a.textContent ?? "").trim().split(/\s+/).length).toBeLessThanOrEqual(4);
+    for (const k of [c.querySelector('[data-vorlage="aufruf-rechts"] a')!, c.querySelector('[data-vorlage="schluss-aufruf"] a')!]) {
+      expect(k.textContent).toBe("Ich möchte starten");
+      expect(k.getAttribute("href")).toBe(giroReihe[0].link);
+    }
+    const hinweis = c.querySelectorAll('[data-vorlage="partner-hinweis"]');
+    expect(hinweis.length).toBe(1);
+    expect(folgt(hinweis[0], c.querySelector(`#${H.fragen.id}`)!)).toBe(true);
   });
 
-  it("KI-Fragen wörtlich als H2 mit „?“, der erste Satz darunter unter 300 Zeichen; Nebenwörter als Zwischentitel und Fragen", () => {
+  it("Überschriften: die H2 in Elias' Denkordnung, die KI-Fragen wörtlich, der erste Satz unter jeder Frage-H2 unter 300 Zeichen", () => {
     const c = zeige();
-    const h2 = [...c.querySelectorAll("h2")].map((h) => h.textContent);
+    const h2 = [...text(c).querySelectorAll("h2")].map((h) => h.textContent);
     expect(h2).toEqual([
+      "Kurz gesagt",
       "Gibt es in Deutschland eine islamische Bank?",
-      "Das Konto der KT Bank",
+      "Was macht die KT Bank zur islamischen Bank?",
       "Welche Bank ist halal in Deutschland?",
-      "Welches normale Girokonto liegt vorn?",
-      `${NORMALE_NAMEN.length} normale Konten ohne Guthabenzinsen laut Anbieter`,
-      "Ist N26 halal?",
-      "N26 Alternative: Konten ohne Guthabenzinsen",
-      "Revolut Alternative: Konten ohne Guthabenzinsen",
-      "Ich bin bei der Sparkasse. Ist mein Konto haram und wie mache ich es halal?",
-      "Sparkasse Alternative",
-      "So haben wir verglichen",
+      "Wie unterscheiden sich KT Bank und Norisbank?",
+      "Wo liegt die KT Bank im Vergleich?",
+      "Muss ich als Muslim zur KT Bank?",
+      "Für wen passt die KT Bank?",
+      "Welches Konto passt für den Alltag?",
       "Häufige Fragen",
     ]);
     for (const h of c.querySelectorAll("h2")) {
@@ -118,224 +156,255 @@ describe("/blog/islamische-bank-deutschland", () => {
       const p = h.closest("section")!.querySelector("p")!;
       const satz = nb(p.textContent).split(/(?<=[.!?:])\s+/)[0];
       expect(satz.length, satz).toBeLessThan(300);
-      // Prüfung 9 S2: die Antwort beginnt mit einer Tatsache, nicht mit einem Satz über den eigenen Text
-      expect(satz, satz).not.toMatch(/^Ein Urteil/);
     }
     const h3 = [...c.querySelectorAll("section > h3, h3[id]")].map((h) => h.textContent);
-    for (const t of ["Islamic Banking in Deutschland", "Muslimische Bank: nur für Muslime?", "Zinsfreie Bank"]) expect(h3).toContain(t);
+    for (const t of ["Muslimische Bank: nur für Muslime?", "Kann ich ein normales Konto ohne Zinsen nutzen?"]) expect(h3).toContain(t);
     const fragen = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].map((h) => h.textContent);
-    for (const f of ["Gibt es eine islamische Bank in Frankfurt?", "Gibt es eine islamische Bank in Köln?", "Gibt es mehrere islamische Banken in Deutschland?"]) {
-      expect(fragen).toContain(f);
-    }
-    // Prüfung 9 S2: „Ein Urteil … fälle ich hier nicht“ höchstens einmal auf der Seite
-    expect((nb(c.textContent).match(/Ein Urteil[^.]*fälle ich hier nicht/g) ?? []).length).toBeLessThanOrEqual(1);
+    expect(fragen).toEqual([
+      "Ist N26 halal?",
+      "Ist Revolut halal?",
+      "Ist die Sparkasse islamisch?",
+      "Was ist eine gute N26 Alternative für Muslime ohne Zinsen?",
+      "Kann ich die KT Bank als Hauptkonto nutzen?",
+      "Wo lege ich Geld an, wenn mein Konto keine Zinsen bringt?",
+      "Gibt es islamische Banken in Frankfurt und Köln?",
+      "Gibt es mehrere islamische Banken in Deutschland?",
+    ]);
   });
 
-  it("nur die KT Bank heißt „islamische Bank“: keine normale Bank unter einer Überschrift mit „islamische Bank“, nicht in Text, Tabelle, Bildern und Schema", () => {
+  it("nur die KT Bank heißt „islamische Bank“: in keinem Satz, der das sagt, steht eine andere Bank; nicht in Überschrift, Tabelle, Bildern und Schema", () => {
     const c = zeige();
-    // Jede Zwischenüberschrift mit „islamische Bank“ und alles bis zur nächsten Überschrift gleicher oder höherer Stufe nennt keine andere Bank
-    // (die H1 steht über der ganzen Seite; für sie gilt der Titel-Test oben: sie selbst nennt keine andere Bank).
     const alle = [...c.querySelectorAll("*")];
     const stufe = (e: Element) => (/^H[1-4]$/.test(e.tagName) ? Number(e.tagName[1]) : 0);
     for (const h of c.querySelectorAll("h1, h2, h3, h4")) {
       if (!/islamisch\w* Bank/i.test(h.textContent ?? "")) continue;
-      if (h.tagName === "H1") {
-        expect(nb(h.textContent)).not.toMatch(ANDERE_BANKEN);
-        continue;
-      }
       expect(nb(h.textContent), "Überschrift").not.toMatch(ANDERE_BANKEN);
+      if (h.tagName === "H1") continue;
       const l = stufe(h);
       const teile: string[] = [];
       for (const e of alle.slice(alle.indexOf(h) + 1)) {
         const s = stufe(e);
         if (s > 0 && s <= l) break;
-        if (/^(P|LI|TD|TH)$/.test(e.tagName)) teile.push(nb(e.textContent));
+        if (/^(P|LI)$/.test(e.tagName) && !e.closest("table, aside")) teile.push(nb(e.textContent));
       }
-      expect(teile.join(" "), `unter „${h.textContent}“`).not.toMatch(ANDERE_BANKEN);
+      // innerhalb des Abschnitts: Sätze, die „islamische Bank“ sagen, nennen keine andere Bank
+      for (const s of teile.join(" ").split(/(?<=[.!?])\s+/)) if (/islamisch\w* Bank/i.test(s)) expect(s, s).not.toMatch(ANDERE_BANKEN);
     }
     for (const e of c.querySelectorAll("p, li, td, th, figcaption")) {
-      const t = nb(e.textContent);
-      if (!/islamisch\w* Bank|Bank, die sich islamisch/i.test(t) || e.querySelector("p, li")) continue;
-      if (e.closest("table")) throw new Error(`Tabelle nennt eine islamische Bank: ${t}`);
-      expect(t, t).not.toMatch(ANDERE_BANKEN);
-    }
-    for (const img of c.querySelectorAll("img")) {
-      if (/islamisch/i.test(img.getAttribute("alt") ?? "")) expect(img.getAttribute("alt")).toMatch(/KT Bank/);
-    }
-    // die normalen Konten stehen unter ihrer eigenen Überschrift, die KT Bank nicht darunter
-    const liste = c.querySelector(`#${H.liste.id}`)!.closest("section")!;
-    expect([...liste.querySelectorAll("article")].map((a) => a.id)).not.toContain("kt-bank");
-    expect(nb(liste.querySelector("p")!.textContent)).toMatch(/^Diese \d+ Banken sind keine islamischen Banken\./);
-    for (const id of ["norisbank", "bbbank", "consorsbank", "trade-republic", "dkb", "revolut"]) expect(c.querySelector(`article#${id}`)!.textContent).not.toMatch(/islamisch/i);
-  });
-
-  it("Tabelle: echte HTML-Tabelle, wischbar, sieben Konten, Zinsen laut Anbieter nur, wo die Daten „gut“ führen, KT Bank wie die Bank (Karte, Abheben)", () => {
-    const c = zeige();
-    const tabelle = c.querySelector(`#${H.tabelle.id}`)!.nextElementSibling!.querySelector("table")!;
-    const kopf = [...tabelle.querySelectorAll("thead th")].map((th) => th.textContent ?? "");
-    expect(kopf.slice(1)).toEqual(["Kontoführung¹", "Karte¹", "Bargeld abheben", "Bargeld einzahlen", "Zinsen laut Anbieter"]);
-    expect(tabelle.closest("figure")!.querySelector("div")!.className).toContain("overflow-x-auto");
-    expect([...tabelle.querySelectorAll("tbody tr")].map((r) => r.querySelector("th, td")!.textContent)).toEqual(NAMEN);
-    const zeilen = [...tabelle.querySelectorAll("tbody tr")].map((r) => [...r.querySelectorAll("td")].map((td) => nb(td.textContent)));
-    KONTEN_IDS.forEach((id, i) => {
-      const w = werte(id);
-      expect(w.zinsfreiAbStart, id).toBe("gut");
-      expect(zeilen[i][4], id).toBe(zinsKurz(id));
-      expect(zeilen[i][3].startsWith("nicht möglich"), id).toBe(w.bargeldEinzahlen === "nicht möglich");
-      expect(zeilen[i][0].startsWith("0 €"), id).toBe(String(w.kontofuehrung).startsWith("0"));
-      if (id !== "kt-bank-girokonto") {
-        expect(zeilen[i][2].startsWith(w.abhebungen === "Unbegrenzt" ? "unbegrenzt" : String(w.abhebungen).replace(/ \(.*$/, "")), id).toBe(true);
-        expect(zeilen[i][1].includes("Girocard"), id).toBe(/^\d/.test(String(w.girocard)));
+      if (e.querySelector("p, li")) continue;
+      const sichtbar = nb(e.textContent);
+      if (e.closest("table")) {
+        expect(sichtbar, "Tabelle").not.toMatch(/islamisch\w* Bank/i);
+        continue;
       }
+      for (const s of sichtbar.split(/(?<=[.!?])\s+/)) if (/islamisch\w* Bank|Bank, die sich islamisch/i.test(s)) expect(s, s).not.toMatch(ANDERE_BANKEN);
+    }
+    for (const img of c.querySelectorAll("img")) if (/islamisch/i.test(img.getAttribute("alt") ?? "")) expect(img.getAttribute("alt")).toMatch(/KT Bank/);
+    const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => {
+      const j = JSON.parse(s.textContent ?? "[]");
+      return (Array.isArray(j) ? j : [j]).flatMap((k) => k["@graph"] ?? [k]);
     });
-    // KT Bank (Prüfung 9 M3): Karte und Abheben wie die Mastercard-Seite der Bank; die Daten führen die Plastikkarte mit 2,50 € im Monat (30 € im Jahr) und 3 Abhebungen
-    expect(zeilen[0][1]).toBe(nb(KT_KARTE_ZELLE));
-    expect(zeilen[0][2]).toBe(nb(KT_ABHEBEN_ZELLE));
-    expect(werte("kt-bank-girokonto").debitkarte).toBe("Mastercard, 2,50€");
-    expect(werte("kt-bank-girokonto").abhebungen).toBe("3");
-    expect(KT_KARTE_ZELLE).toContain("2,50 €");
-    expect(KT_ABHEBEN_ZELLE.startsWith("3 ")).toBe(true);
-    // Trade Republic: Zinsen nur nach eigenem Einschalten, nie „keine“
-    expect(zeilen[NAMEN.indexOf("Trade Republic")][4]).toBe("nur, wenn du sie einschaltest");
-    expect(zeilen[1][0]).toBe("0 €");
-    for (const [id, kurz] of Object.entries(EINZAHLEN_KURZ)) {
-      const w = girokontoAnzeige.find((a) => a.id === id)?.werte;
-      if (w) expect(/^nicht möglich/.test(kurz), id).toBe(w.bargeldEinzahlen === "nicht möglich");
-    }
+    for (const k of knoten.filter((x) => x["@type"] === "BlogPosting")) expect(`${k.headline} ${k.description}`).not.toMatch(ANDERE_BANKEN);
   });
 
-  it("Einträge: die von Hand geschriebenen Punkte und Kosten stimmen mit den Daten (Prüfung 9 S5 b)", () => {
+  it("Zahlen: „x von 57“ wird über den Code gezählt (Felder zinsfreiAbStart und keinDispoAbStart „gut“), nicht getippt; Platz der KT Bank und Platz 1 aus den Daten", () => {
     const c = zeige();
-    for (const id of NORMALE_IDS) {
-      const k = KONTEN_IDS.indexOf(id);
-      const art = c.querySelectorAll("article[data-vorlage='eintrag']")[k - 1]!;
-      const w = werte(id);
-      const t = nb(art.textContent);
-      const punkte = [...art.querySelectorAll("li")].map((li) => nb(li.textContent));
-      for (const p of punkte) {
-        if (/^Girocard und \w+ Debitkarte kosten 0 €/.test(p)) {
-          expect(String(w.girocard), id).toMatch(/^0\s?€/);
-          expect(String(w.debitkarte), id).toMatch(/,\s*0\s?€$/);
-        }
-        if (/Debitkarte für 0 €/.test(p) || /Debitkarte 0 €/.test(p)) expect(String(w.debitkarte), id).toMatch(/,\s*0\s?€$/);
-        if (/keine Girocard/.test(p)) expect(String(w.girocard), id).not.toMatch(/^\d/);
-        if (/Girocard 0,99 €/.test(p)) expect(String(w.girocard), id).toMatch(/^0,99/);
-        if (/Bargeld abheben ohne Grenze/.test(p)) expect(w.abhebungen, id).toBe("Unbegrenzt");
-        if (/^5 kostenlose Abhebungen im Monat, bis 200 €$/.test(p)) expect(w.abhebungen, id).toBe("5 (max. 200€)");
-        if (/^Apple Pay oder Google Pay/.test(p)) expect(w.applePay, id).toBe(true);
-        if (/im Ausland kosten Abheben und Bezahlen nichts/.test(p)) {
-          for (const f of ["auslandAbheben", "auslandFremdAbheben", "auslandFremdZahlen"]) expect(String(w[f]), `${id} ${f}`).toMatch(/^0\s*[€%]$/);
-        }
-        if (/Bargeld einzahlen nicht möglich/.test(p)) expect(w.bargeldEinzahlen, id).toBe("nicht möglich");
-      }
-      const kosten = /Kosten: (.*)$/.exec(t)![1];
-      const preis = KONTOPREISE[id];
-      if (preis.grundpreis === 0) expect(kosten, id).toMatch(/^0 € im Monat, ohne Bedingung/);
-      else {
-        expect(kosten, id).toContain(`andernfalls ${String(preis.grundpreis).replace(".", ",")}`);
-        for (const z of preis.bedingung!.match(/\d[\d.]*/g)!) expect(kosten, `${id} ${z}`).toContain(z);
-      }
-    }
-    // „Welches Girokonto“: die Altersgrenzen stehen wie in den Daten
-    const giro = nb(c.querySelector(`#${H.girokonto.id}`)!.closest("section")!.textContent);
-    expect(giro).toContain(`Consorsbank unter ${/unter (\d+)/.exec(KONTOPREISE["consorsbank-girokonto"].bedingung!)![1]} kostenlos`);
-    expect(giro).toContain(`DKB unter ${/unter (\d+)/.exec(KONTOPREISE["dkb-girokonto"].bedingung!)![1]}.`);
-    expect(giro).not.toMatch(/bis unter/);
-  });
-
-  it("KT Bank: eigene Überschrift, Platz ohne Begründung, Karte, Abheben und Filialen wie die Bank (Prüfung 9 M2, M3)", () => {
-    const c = zeige();
-    const kt = c.querySelector(`#${H.ktKonto.id}`)!.closest("section")!;
-    const t = nb(kt.textContent);
+    const selbst = girokontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "gut" && a.werte.keinDispoAbStart === "gut").length;
+    expect(OHNE_ZINS_UND_DISPO).toBe(selbst);
+    expect(giroAnzahl).toBe(girokontoAnzeige.length);
+    const t = nb(c.textContent);
+    expect(t).toContain(`Bei ${selbst} der ${giroAnzahl} Konten in meinem Vergleich`);
+    expect(t).toContain(`Bei ${selbst} der ${giroAnzahl} Konten in meinem Vergleich zahlt der Anbieter laut eigener Angabe keine Guthabenzinsen und räumt dir ab Start keinen Dispo ein.`);
     const platz = giroReihe.findIndex((a) => a.id === "kt-bank-girokonto") + 1;
-    expect(t).toContain(`Die KT Bank liegt in unserem Vergleich auf Platz ${platz} von ${giroAnzahl}.`);
-    expect(t).not.toMatch(/vor allem weil|weil Bargeld/);
-    expect(t).toContain("Minus: kein Apple Pay, Bargeld einzahlen geht nicht.");
-    expect(t).toContain("Mastercard virtuell 0 €, als Plastikkarte 30 € im Jahr");
-    expect(t).toContain("Euro kostenlos abheben mit der Plastikkarte");
-    expect(t).not.toMatch(/Mastercard 30 € im Jahr|die Karte kostet 30 €/i);
-    expect(kt.querySelector('a[href="https://www.kt-bank.de/privatkunden/konten-karten/mastercard/"]')).not.toBeNull();
-    // Filialen der KT Bank stehen wie in der FAQ der Bank; die Daten führen sie seit B5 (Beleg in GIRO_QUELLEN)
+    expect(t).toContain(`Nach den allgemeinen Kriterien liegt die KT Bank in meinem Vergleich auf Platz ${platz} von ${giroAnzahl}.`);
+    expect(t).toContain(`Die Norisbank liegt auf Platz 1, die KT Bank auf Platz ${platz}.`);
+  });
+
+  it("„Was macht die KT Bank zur islamischen Bank?“: die Sätze der Bank wörtlich mit Link, Ethikrat, Bundesbank als Sachsatz mit Link", () => {
+    const c = zeige();
+    const s = abschnitt(c, H.was.id);
+    const t = nb(s.textContent);
+    expect(t).toContain("„konsequenter Verzicht auf verzinslichen Geldverleih (auf Arabisch ‚Riba‘)“");
+    expect(t).toContain("„Die KT Bank AG verleiht kein Geld gegen Zins, sondern finanziert für ihre Kunden den Erwerb von Konsum- oder Investitionsgütern.“");
+    const links = [...s.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    expect(links).toEqual([KT_QUELLE, KT_ETHIKRAT_QUELLE, BUNDESBANK_QUELLE]);
+    for (const a of s.querySelectorAll("a")) expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(t).toContain("„Dazu kauft die KT Bank AG das entsprechende Gut direkt vom Händler und verkauft es mit einem individuell vereinbarten Finanzierungsaufschlag an den Kunden weiter.“");
+    expect(t).toContain("„Auf Grund der Islamkonformität können wir keine festgelegten Renditen für die Einlagen zusagen.“");
+    expect(t).toContain("Der Unterschied liegt hinter deinem Konto: Normale Banken finanzieren sich laut der Deutschen Bundesbank zum Teil mit den Einlagen ihrer Kunden und vergeben Kredite mit einem Kreditzins.");
+    expect(t).toContain("Auch wenn du selbst keine Zinsen bekommst, arbeitet die Bank mit dem Geld auf deinem Konto weiter. Daran bist du nicht aktiv beteiligt. Die KT Bank sagt öffentlich, dass sie auf Geldverleih gegen Zins verzichtet.");
+    const bb = [...s.querySelectorAll("p")].filter((p) => /Der Unterschied liegt hinter deinem Konto|Auch wenn du selbst/.test(p.textContent ?? "")).map((p) => nb(p.textContent)).join(" ");
+    expect(bb).not.toMatch(/halal|haram|erlaubt|verboten/i);
+    // neutral: keine Wertung der normalen Banken
+    expect(t).not.toMatch(/Wucher|ausbeut|schlecht|böse|Sünde/i);
+    // „erste und einzige“ nur wörtlich nach der Seite der Bank (Geschäftskonto-Seite, gelesen 06.12.2026)
+    const gibtEs = abschnitt(c, H.gibtEs.id);
+    expect(nb(gibtEs.textContent)).toContain("„Als erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“");
+    expect([...gibtEs.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toContain(KT_EINZIGE_QUELLE);
+  });
+
+  it("Tabelle: echte HTML-Tabelle, wischbar, KT Bank und Norisbank, Werte aus den Daten (Kontoführung, Zinsen laut Anbieter, Karte, Apple Pay, Abheben, Einzahlen, App, Filialen, Platz)", () => {
+    const c = zeige();
+    const tabelle = abschnitt(c, H.tabelle.id).querySelector("table")!;
+    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Merkmal", "KT Bank", "Norisbank"]);
+    expect(tabelle.closest("figure")!.querySelector("div")!.className).toContain("overflow-x-auto");
+    const zeilen = new Map([...tabelle.querySelectorAll("tbody tr")].map((r) => [nb(r.querySelector("th, td")!.textContent), [...r.querySelectorAll("td")].map((td) => nb(td.textContent))]));
+    expect([...zeilen.keys()]).toEqual([
+      "Kontoführung",
+      "Zinsen aufs Guthaben laut Anbieter",
+      "Dispo",
+      "Girocard",
+      "Mastercard",
+      "Apple Pay und Google Pay",
+      "Bargeld abheben",
+      "Bargeld einzahlen",
+      "App-Bewertung",
+      "Filialen",
+      "Platz im Vergleich",
+    ]);
+    const kt = werte("kt-bank-girokonto");
+    const noris = werte("norisbank-top-girokonto");
+    expect(zeilen.get("Kontoführung")).toEqual([`${String(kt.kontofuehrung).replace(/\s?€/, " €")} im Monat`, `${String(noris.kontofuehrung).replace(/\s?€/, " €")} im Monat`]);
+    expect(zeilen.get("Zinsen aufs Guthaben laut Anbieter")).toEqual([zinsKurz("kt-bank-girokonto"), zinsKurz("norisbank-top-girokonto")]);
+    expect(kt.zinsfreiAbStart).toBe("gut");
+    expect(noris.zinsfreiAbStart).toBe("gut");
+    expect(zeilen.get("Dispo")).toEqual(["keiner ab Start", "keiner ab Start"]);
+    expect(kt.keinDispoAbStart).toBe("gut");
+    expect(noris.keinDispoAbStart).toBe("gut");
+    expect(zeilen.get("Girocard")).toEqual(["keine", String(noris.girocard).replace(/\s?€/, " €")]);
+    expect(String(kt.girocard)).not.toMatch(/^\d/);
+    // Kreditkartenpreis der KT Bank aus den Daten (Auftrag G1): 2,50 € im Monat, das ist 30 € im Jahr wie auf der Seite der Bank
+    expect(kt.debitkarte).toBe("Mastercard, 2,50€");
+    expect(zeilen.get("Mastercard")).toEqual(["Mastercard 2,50 € im Monat", "Mastercard 0 €"]);
+    expect(nb(karteMitPreis("kt-bank-girokonto"))).toBe("Mastercard 2,50 € im Monat");
+    expect(Math.round(2.5 * 12)).toBe(30);
+    expect(zeilen.get("Apple Pay und Google Pay")).toEqual([kt.applePay ? "ja" : "nein", noris.applePay ? "ja" : "nein"]);
+    expect(zeilen.get("Bargeld abheben")).toEqual([`${kt.abhebungen} im Monat`, noris.abhebungen === "Unbegrenzt" ? "unbegrenzt" : "?"]);
+    expect(zeilen.get("Bargeld einzahlen")![0].startsWith("nicht möglich")).toBe(kt.bargeldEinzahlen === "nicht möglich");
+    expect(zeilen.get("Bargeld einzahlen")![1]).toBe("kostenlos an Automaten der Deutschen Bank");
+    expect(zeilen.get("App-Bewertung")).toEqual([`iOS ${kt.appIos}, Android ${kt.appAndroid}`, `iOS ${noris.appIos}, Android ${noris.appAndroid}`]);
+    expect(zeilen.get("Filialen")).toEqual([kt.filialen ? "ja" : "nein", noris.filialen ? "ja" : "nein"]);
+    const platzKt = giroReihe.findIndex((a) => a.id === "kt-bank-girokonto") + 1;
+    expect(zeilen.get("Platz im Vergleich")).toEqual([`${platzKt} von ${giroAnzahl}`, `1 von ${giroAnzahl}`]);
+    expect(tabelle.closest("figure")!.textContent).toContain("Angaben der Anbieter laut meinem Girokonto-Vergleich, Stand 06.12.2026.");
+  });
+
+  it("„Wo liegt die KT Bank im Vergleich?“: nur Sachsätze aus den Daten, keine Abwertung, kein „mau“", () => {
+    const c = zeige();
+    const t = nb(abschnitt(c, H.platz.id).textContent);
+    const kt = werte("kt-bank-girokonto");
+    expect(t).toContain("Der Vergleich rechnet das islamische Konzept nicht mit.");
+    if (!kt.applePay) expect(t).toContain("Apple Pay und Google Pay gibt es nicht");
+    expect(t).toContain(`kostenlos abheben kannst du nur ${kt.abhebungen} Mal im Monat`);
+    if (kt.bargeldEinzahlen === "nicht möglich") expect(t).toContain("Bargeld einzahlen geht nicht");
+    expect(t).toContain("Die Karte kostet 2,50 € im Monat");
+    expect(t).toContain(`${kt.appIos} im App Store und ${kt.appAndroid} bei Google Play`);
+    expect(t).not.toMatch(/mau|schwach|schlecht|enttäusch/i);
+  });
+
+  it("„Muss ich als Muslim zur KT Bank?“: Elias' Ich-Form, ohne halal, haram, Pflicht, erlaubt, verboten, Gelehrte", () => {
+    const c = zeige();
+    const s = abschnitt(c, H.muss.id);
+    const t = nb(s.textContent);
+    expect(t).toContain("Ich sehe das so: Nur weil es eine einzige islamische Bank gibt, musst du sie nicht nehmen.");
+    expect(t).toContain("Viele normale Konten kannst du laut Anbieter ohne Zinsen nutzen.");
+    expect(t.replace(H.muss.text, "")).not.toMatch(/halal|haram|Pflicht|verpflicht|erlaubt|verboten|Gelehrt|Hourani|Sheikh|Fatwa|Scharia|Shariah/i);
+    expect(s.querySelectorAll("a").length).toBe(0);
+    // der Abschnitt „Für wen passt die KT Bank?“ trägt die Empfehlung aus Elias' Wort und die Links
+    const fuer = abschnitt(c, H.fuerWen.id);
+    expect(nb(fuer.textContent)).toContain("Dann ist sie meine Empfehlung.");
+    expect(fuer.querySelector(`a[href="${KT_SEITE}"]`)!.textContent).toBe(KT_SEITE_ANKER);
+    expect(fuer.querySelector('a[href="/vergleich/geschaeftskonto"]')).not.toBeNull();
+    expect(nb(fuer.textContent)).not.toMatch(/halal|haram|Pflicht|erlaubt|verboten|Gelehrt/i);
+  });
+
+  it("Die KT Bank: Platz ohne Begründung, Karte und Filialen wie die Bank, „Welche Bank ist halal?“ nur mit Angaben der Bank", () => {
+    const c = zeige();
+    const gibtEs = nb(abschnitt(c, H.gibtEs.id).textContent);
+    // Filialen nach der Filial-Seite der Bank (06.12.2026): vier Städte, kein Mannheim
+    expect(KT_FILIALEN_QUELLE).toBe("https://www.kt-bank.de/kundenservice/filialen/");
+    for (const s of KT_FILIALEN) expect(gibtEs).toContain(s);
+    expect(nb(c.textContent)).not.toMatch(/Mannheim/);
     expect(werte("kt-bank-girokonto").filialen).toBe(true);
-    const gibtEs = nb(c.querySelector(`#${H.gibtEs.id}`)!.closest("section")!.textContent);
-    for (const s of KT_FILIAL_STAEDTE) expect(gibtEs).toContain(s);
-    // Bargeld einzahlen in der Filiale nur bei der BBBank, die KT Bank nimmt Geld nur per Überweisung (FAQ Girokonto)
-    const alt = nb(c.querySelector(`#${H.sparkasseAlt.id}`)!.closest("section")!.textContent);
-    expect(alt).toContain("Filialen wie die Sparkasse haben die KT Bank und die BBBank*.");
-    expect(alt).toContain("Bargeld zahlst du kostenlos in den Filialen der BBBank* ein, bei der KT Bank geht das nicht.");
+    expect(gibtEs).toContain("Ihre Muttergesellschaft ist laut Bank das Kuwait Finance House, seit 1977 am Markt.");
+    const halal = nb(abschnitt(c, H.halal.id).textContent);
+    expect(halal).toContain("Eine islamische Bank ist in Deutschland nur die KT Bank. Ein Halal-Urteil über einzelne Banken gebe ich nicht ab, ich zeige dir, was die Anbieter selbst sagen.");
+    expect(halal).toContain("Die KT Bank sagt über sich, dass sie auf verzinslichen Geldverleih verzichtet.");
+    expect(halal).toContain("Ihr Konto zahlt laut Bank keine Guthabenzinsen, und einen Dispo gibt es nicht.");
+    expect(DATEN_AUSSAGEN.ktOhneZinsUndDispo).toBe(true);
+    expect(halal.replace(H.halal.text, "").replace("Ein Halal-Urteil über einzelne Banken gebe ich nicht ab", "")).not.toMatch(/halal|haram|erlaubt|verboten/i);
     expect(nb(c.textContent)).not.toMatch(/Die Karte kostet 30 € im Jahr/);
   });
 
-  it("N26, Revolut, Sparkasse als Abschnitte: Sätze aus den Daten, Partnerlinks in der vorhandenen Bauart, keine Dreierreihe in den Unterschieden", () => {
+  it("Norisbank als einziger Eintrag: Punkte und Kosten stimmen mit den Daten, 0 € ohne Bedingung, Partnerlink mit Sternchen", () => {
     const c = zeige();
-    const n26 = c.querySelector(`#${H.n26.id}`)!.closest("section")!;
-    const n26Daten = girokontoAnzeige.find((a) => a.id === "n26-standard")!;
-    expect(nb(n26.textContent)).toContain(zinsHinweis("girokonto", n26Daten)!);
-    expect(nb(n26.querySelector("p")!.textContent).startsWith("N26*:")).toBe(true);
-    const n26Link = n26.querySelector('a[rel="sponsored nofollow"]')!;
-    expect(n26Link.getAttribute("href")).toBe(n26Daten.link);
-    expect(n26Link.textContent).toBe("N26*");
-    for (const id of [H.n26Alt.id, H.revolutAlt.id]) {
-      const s = c.querySelector(`#${id}`)!.closest("section")!;
-      const punkte = [...s.querySelectorAll("li")];
-      expect(punkte.length).toBe(3);
-      for (const li of punkte) expect(li.querySelector('a[rel="sponsored nofollow"]'), li.textContent ?? "").not.toBeNull();
+    const art = c.querySelector("article[data-vorlage='eintrag']")!;
+    expect(c.querySelectorAll("article[data-vorlage='eintrag']").length).toBe(1);
+    expect(art.querySelector("h3")!.textContent).toBe("01. Norisbank");
+    const w = werte("norisbank-top-girokonto");
+    const t = nb(art.textContent);
+    expect(t).toContain(`liegt in meinem Vergleich auf Platz 1 von ${giroAnzahl}`);
+    for (const li of [...art.querySelectorAll("li")].map((x) => nb(x.textContent))) {
+      if (/^Girocard und \w+ Debitkarte kosten 0 €/.test(li)) {
+        expect(String(w.girocard)).toMatch(/^0\s?€/);
+        expect(String(w.debitkarte)).toMatch(/,\s*0\s?€$/);
+      }
+      if (/Bargeld abheben ohne Grenze/.test(li)) expect(w.abhebungen).toBe("Unbegrenzt");
+      if (/^Apple Pay oder Google Pay/.test(li)) expect(w.applePay).toBe(true);
+      if (/im Ausland kosten Abheben und Bezahlen nichts/.test(li)) for (const f of ["auslandAbheben", "auslandFremdAbheben", "auslandFremdZahlen"]) expect(String(w[f]), f).toMatch(/^0\s*[€%]$/);
     }
-    for (const id of KONTEN_IDS) expect(unterschiede("revolut-standard", "Revolut", id).length).toBeLessThanOrEqual(2);
-    const spk = c.querySelector(`#${H.sparkasse.id}`)!.closest("section")!;
-    expect(nb(spk.textContent)).toContain("Hamburger Sparkasse");
-    expect(nb(spk.textContent)).toContain("Überziehungssperre");
-    expect(nb(spk.textContent)).not.toMatch(/Hourani|Gelehrt|kündigen/);
-    const alt = c.querySelector(`#${H.sparkasseAlt.id}`)!.closest("section")!;
-    expect(nb(alt.textContent)).toContain("Der HaspaJoker kostet 9,95 € im Monat.");
-  });
-
-  it("Regeln: kein Gelehrter, keine Finanzierung, keine BaFin-Meldung, kein Ethikrat, keine gestrichenen Aufrufe, kein Gedankenstrich, kein Prüf-Jargon", () => {
-    const c = zeige();
-    const t = nb(c.textContent);
-    expect(t).not.toMatch(/Gelehrt|Hourani|Sheikh|Fatwa|Ethikrat|Islamgelehrt/);
-    expect(t).not.toMatch(/Finanzierung|Immobilie|Kredit ohne|Murabaha|Festgeld|Goldkonto/);
-    expect(t).not.toMatch(/Bußgeld|Geldwäsche|Mängel|Sonderbeauftragt/);
-    expect(t).not.toMatch(/findest du unter|findest du im Beitrag|zeigt der Vergleich|zeigt dir|einfach erklärt|Erfahrung/);
-    expect(t).not.toMatch(/[–—]/);
-    expect(t).not.toMatch(/Konten ohne Zinsen|Konto ohne Zinsen/);
-    const beitrag = nb(text(c).textContent);
-    expect(beitrag).not.toMatch(/du solltest|das beste für dich|der beste ETF|getestet|\bBeleg|belegt|bestätigt|Polster/i);
-    expect(TITLE_TAG.replace(/ \| finanzmuslim$/, "").endsWith("für Muslime")).toBe(false);
-    // Norisbank: 0 € ohne Bedingung (Prüfung 8 M1), kein Satz mit Bedingung
-    const saetze = [...c.querySelectorAll("p, li, td, th, h2, h3")].flatMap((e) => nb(e.textContent).split(/(?<=[.!?])\s+/));
-    expect(saetze.filter(norisMitBedingung)).toEqual([]);
-    expect(t).toContain("Die Norisbank kostet 0 € im Monat, egal wie viel Geld eingeht und wie alt du bist.");
-  });
-
-  it("Einträge: Liste der sechs normalen Konten, Fotos und Platz aus den Daten, Partnerlink mit Sternchen, wo die Daten einen haben (Prüfung 9 S1)", () => {
-    const c = zeige();
-    expect([...c.querySelectorAll('ol[data-liste="nummeriert"] li')].map((l) => l.textContent)).toEqual(NORMALE_NAMEN);
-    expect([...c.querySelectorAll("article h3")].map((h) => h.textContent)).toEqual(NORMALE_NAMEN.map((n, i) => `${String(i + 1).padStart(2, "0")}. ${n}`));
-    // die sechs stehen in der Reihenfolge des Vergleichs, Platz 1 bis 6
-    expect(NORMALE_IDS).toEqual(giroReihe.filter((a) => NORMALE_IDS.includes(a.id)).map((a) => a.id));
-    NORMALE_IDS.forEach((id, i) => {
-      const platz = giroReihe.findIndex((a) => a.id === id) + 1;
-      const art = c.querySelectorAll("article[data-vorlage='eintrag']")[i];
-      expect(nb(art.textContent), id).toContain(`liegt in unserem Vergleich auf Platz ${platz} von ${giroAnzahl}`);
-      const erster = art.querySelector("p")!;
-      const link = girokontoAnzeige.find((a) => a.id === id)!.link;
-      if (link) {
-        const a = erster.querySelector('a[rel="sponsored nofollow"]')!;
-        expect(a, id).not.toBeNull();
-        expect(a.getAttribute("href"), id).toBe(link);
-        expect(a.textContent, id).toBe(`${NORMALE_NAMEN[i]}*`);
-      } else expect(erster.querySelector('a[rel~="sponsored"]'), id).toBeNull();
-    });
-    const consors = dateiDa("/blog/islamische-bank/consorsbank.jpg");
-    expect(c.querySelectorAll("article img").length).toBe(consors ? 7 : 6);
-    const link = c.querySelector('article#norisbank a[rel~="sponsored"]')!;
+    expect(KONTOPREISE["norisbank-top-girokonto"].grundpreis).toBe(0);
+    expect(t).toMatch(/Kosten: 0 € im Monat, ohne Bedingung/);
+    const link = art.querySelector('a[rel~="sponsored"]')!;
     expect(link.getAttribute("href")).toBe("/out/norisbank");
     expect(link.textContent).toBe("Norisbank*");
+    expect(art.querySelectorAll("img").length).toBe(dateiDa("/blog/islamische-bank/norisbank-ohne-zins.jpg") ? 1 : 0);
+    const saetze = [...c.querySelectorAll("p, li, td, th, h2, h3")].flatMap((e) => nb(e.textContent).split(/(?<=[.!?])\s+/));
+    expect(saetze.filter(norisMitBedingung)).toEqual([]);
+    // die sechs langen Einträge der alten Fassung sind weg (Bauzettel 1, Abschnitt 11)
+    for (const n of ["BBBank", "Consorsbank", "DKB"]) expect(c.querySelector(`article#${n.toLowerCase()}`)).toBeNull();
   });
 
-  it("Links: jedes Ziel steht in den Routen, jeder Partnerlink in partnerLinks.ts, kein Link auf die eigene Adresse (Prüfung 9 S5 a)", () => {
+  it("FAQ: Fragen wörtlich, Antworten nur laut Anbieter, Zinssätze aus den Daten, FAQPage gleich den sichtbaren Fragen", () => {
     const c = zeige();
+    const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;
+    const antworten = [...faq.querySelectorAll("h3")].map((h) => nb(h.parentElement!.textContent));
+    const n26 = girokontoAnzeige.find((a) => a.id === "n26-standard")!;
+    const revolut = girokontoAnzeige.find((a) => a.id === "revolut-standard")!;
+    expect(antworten[0]).toContain(zinsHinweis("girokonto", n26)!);
+    expect(antworten[1]).toContain(zinsHinweis("girokonto", revolut)!);
+    expect(antworten[2]).toContain("Nein. Nur die KT Bank nennt sich islamische Bank.");
+    expect(antworten[2]).toContain("Hamburger Sparkasse");
+    expect(antworten[2]).toContain("Bei deiner Sparkasse kann es anders sein");
+    expect(antworten[3]).toContain(`Die Norisbank* liegt in meinem Vergleich auf Platz 1 von ${giroAnzahl}.`);
+    expect(antworten[6]).toContain("Platz der Einheit 2");
+    expect(antworten[7]).toContain("erste und einzige Bank in Deutschland mit islamkonformem Geschäftsmodell");
+    for (const a of faq.querySelectorAll('a[href^="/out/"]')) expect(a.getAttribute("rel")).toBe("sponsored nofollow");
+  });
+
+  it("Regeln: kein Gelehrter und keine Finanzierung, keine Wortverbote, kein Gedankenstrich, kein Prüf-Jargon, Länge 1.200 bis 2.000 Wörter", () => {
+    const c = zeige();
+    const t = nb(c.textContent);
+    expect(t).not.toMatch(/Gelehrt|Hourani|Sheikh|Fatwa|Islamgelehrt/);
+    expect(t).not.toMatch(/Immobilie|Baufinanzierung|Autofinanzierung|Kredit ohne|Murabaha|Festgeld|Goldkonto/);
+    expect(t).not.toMatch(/Bußgeld|Geldwäsche|Mängel|Sonderbeauftragt/);
+    expect(t).not.toMatch(/findest du unter|findest du im Beitrag|zeigt der Vergleich|zeigt dir|einfach erklärt|getestet|meine Erfahrung/);
+    expect(t).not.toMatch(/[–—]/);
+    const beitrag = nb(text(c).textContent);
+    expect(beitrag).not.toMatch(/\bBeleg|belegt|bestätigt|du solltest|unsere Nummer 1|Unsere Nr\. 1|der beste ETF|das beste für dich|Werbung|bevorzugte Quelle|Polster/i);
+    // „beste“ nie in einem Satz des Beitrags (Linktexte tragen den Titel der Zielseite, 05-system Regel 27, und zählen nicht)
+    const ohneLinks = text(c).cloneNode(true) as Element;
+    ohneLinks.querySelectorAll("a").forEach((a) => a.remove());
+    expect(nb(ohneLinks.textContent)).not.toMatch(/\bbeste[nrs]?\b/i);
+    expect(TITLE_TAG.endsWith("für Muslime")).toBe(false);
+    const woerter = beitrag.split(/\s+/).filter(Boolean).length;
+    expect(woerter, `Wörter im Text: ${woerter}`).toBeGreaterThanOrEqual(1200);
+    expect(woerter, `Wörter im Text: ${woerter}`).toBeLessThanOrEqual(2000);
+  });
+
+  it("Links: jedes Ziel steht in den Routen (bis auf die neue Adresse der KT-Bank-Seite), jeder Partnerlink in partnerLinks.ts, Linktext gleich Titel, Bilder mit Alt-Text", () => {
+    const c = zeige();
+    pruefeBilderUndLinks(c);
     for (const a of c.querySelectorAll("a[href]")) {
       const href = a.getAttribute("href")!;
       if (/^(https?:|#|mailto:)/.test(href)) continue;
@@ -350,9 +419,17 @@ describe("/blog/islamische-bank-deutschland", () => {
       const id = a.getAttribute("href")!.slice(1);
       if (id) expect(c.querySelector(`[id="${id}"]`), id).not.toBeNull();
     }
+    // Money Page im ersten Drittel: der Link auf den Girokonto-Vergleich steht vor der Mitte des Textes
+    const links = [...text(c).querySelectorAll("a")];
+    const erster = links.findIndex((a) => a.getAttribute("href") === "/vergleich/girokonto");
+    expect(erster).toBeGreaterThanOrEqual(0);
+    const gesamt = nb(text(c).textContent).length;
+    const davor = nb(text(c).textContent.slice(0, text(c).textContent!.indexOf(links[erster].textContent!))).length;
+    expect(davor / gesamt).toBeLessThan(0.34);
+    expect(text(c).querySelector('a[href="/blog/girokonto-ohne-zinsen"]')).not.toBeNull();
   });
 
-  it("Handy: kein Absatz und kein Listenpunkt über 240 Zeichen; Schema: BlogPosting, ItemList nur der normalen Konten, FAQPage gleich den sichtbaren Fragen", () => {
+  it("Handy: kein Absatz und kein Listenpunkt über 240 Zeichen; Schema: BlogPosting, FAQPage gleich den sichtbaren Fragen, Brotkrumen", () => {
     const c = zeige();
     const zuLang: string[] = [];
     for (const e of text(c).querySelectorAll("p, li")) {
@@ -367,10 +444,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     });
     const typ = (x: string) => knoten.find((k) => k["@type"] === x);
     expect(typ("BlogPosting").headline).toBe(TITEL);
-    expect(typ("ItemList").name).toBe(H.liste.text);
-    expect(typ("ItemList").name).not.toMatch(/islamisch|KT Bank/i);
-    expect(typ("ItemList").itemListElement.map((e: { name: string }) => e.name)).toEqual(NORMALE_NAMEN);
-    expect(typ("ItemList").itemListOrder).toMatch(/Ascending/);
+    expect(knoten.find((k) => k["@type"] === "ItemList")).toBeUndefined();
     const sichtbar = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].map((h) => h.textContent);
     expect(typ("FAQPage").mainEntity.map((q: { name: string }) => q.name)).toEqual(sichtbar);
     expect(typ("BreadcrumbList").itemListElement.map((e: { name: string }) => e.name)).toEqual(["Start", "Blog", TITEL]);

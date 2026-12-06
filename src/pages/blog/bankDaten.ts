@@ -3,7 +3,7 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { giroAnzahl, giroReihe, giroTop3, kontofuehrung } from "@/data/giroRatgeber";
 
 /**
- * Gemeinsame Daten der Bank-Seite (/blog/islamische-bank-deutschland) und der KT-Bank-Seite (/blog/kt-bank-halal), SEO106 B4a (05.12.2026).
+ * Gemeinsame Daten der Bank-Seite (/blog/islamische-bank-deutschland) und der KT-Bank-Seite (/blog/kt-bank-erfahrungen), SEO106 B4a (05.12.2026).
  * Jede Zahl und jeder Platz kommt aus dem Girokonto-Vergleich (`girokontoAnzeige`, `giroReihe`), nie von Hand. Die kurzen Zellen der Tabellen
  * (Bargeld einzahlen, Zinsen laut Anbieter) stehen hier wörtlich; ein Test prüft sie gegen die Felder der Daten, damit sie nicht still veralten.
  * Ersetzt kontoAlternative.tsx (Vorlage der Seiten Revolut-, N26-, Sparkasse-Alternative, die nie live waren und weggefallen sind).
@@ -84,8 +84,8 @@ export const hatGirocard = (id: string) => /^\d/.test(w(daten(id), "girocard"));
 export const KT_KARTE_ZELLE = "Mastercard virtuell 0 €, als Plastikkarte 2,50 €";
 export const KT_ABHEBEN_ZELLE = "3 im Monat in Euro, mit der Plastikkarte";
 export const KT_MASTERCARD_QUELLE = "https://www.kt-bank.de/privatkunden/konten-karten/mastercard/";
-/** KT Bank, FAQ Allgemeines (https://www.kt-bank.de/kundenservice/faq/allgemeines/, 05.12.2026): Filialen „in Mannheim, Frankfurt, Berlin, Köln und München“. */
-export const KT_FILIAL_STAEDTE = ["Mannheim", "Frankfurt", "Berlin", "Köln", "München"] as const;
+/** KT Bank, Filial-Seite der Bank (https://www.kt-bank.de/kundenservice/filialen/, gelesen 06.12.2026, Quellenblatt 08): Berlin, Frankfurt, Köln, München. Die FAQ Allgemeines (05.12.2026) nennt zusätzlich Mannheim; die Filial-Seite gilt (Elias-Auftrag E1, 06.12.2026). */
+export const KT_FILIAL_STAEDTE = ["Berlin", "Frankfurt", "Köln", "München"] as const;
 export const KT_FAQ_ALLGEMEIN = "https://www.kt-bank.de/kundenservice/faq/allgemeines/";
 /**
  * KT Bank über sich auf der Seite ihres Geschäftskontos (https://www.kt-bank.de/firmenkunden/konten/geschaeftskonto/, per curl gelesen am 05.12.2026):

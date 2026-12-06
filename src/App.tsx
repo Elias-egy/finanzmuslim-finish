@@ -200,7 +200,7 @@ const App = () => (
                 /blog/…-Adresse fällt in die Fehlerseite, nicht auf die Übersicht. */}
             <Route path="/blog/halal-etf" element={<HalalEtf />} />
             <Route path="/blog/islamische-bank-deutschland" element={<IslamischeBankDeutschland />} />
-            <Route path="/blog/kt-bank-halal" element={<KtBankHalal />} />
+            <Route path="/blog/kt-bank-erfahrungen" element={<KtBankHalal />} />
             {/* B1 Paket 1: zusammengelegt mit /blog/trade-republic-halal, die alte Adresse leitet dorthin (routen.ts weiterleitungen). */}
             <Route path="/blog/trade-republic-alternative" element={<AlteAdresse />} />
             <Route path="/blog/halal-investieren" element={<HalalInvestieren />} />

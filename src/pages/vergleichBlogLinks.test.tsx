@@ -14,9 +14,9 @@ import { beitragPfad, wissenBeitraege } from "@/data/wissenBeitraege";
  * Die Links stehen nicht im Absatz unter dem Untertitel (Elias 02.12.2026, VG22-04: „keine blauen Links darin, kein Hinweis auf Blogbeiträge“).
  */
 const SEITEN = [
-  { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto", ziele: ["/blog/girokonto-ohne-zinsen", "/blog/islamische-bank-deutschland", "/blog/kt-bank-halal"] },
+  { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto", ziele: ["/blog/girokonto-ohne-zinsen", "/blog/islamische-bank-deutschland", "/blog/kt-bank-erfahrungen"] },
   { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot", ziele: ["/blog/halal-investieren", "/blog/halal-etf", "/blog/trade-republic-halal"] },
-  { name: "Geschäftskonto", Seite: VergleichGeschaeftskonto, pfad: "/vergleich/geschaeftskonto", ziele: ["/blog/islamische-bank-deutschland", "/blog/kt-bank-halal"] },
+  { name: "Geschäftskonto", Seite: VergleichGeschaeftskonto, pfad: "/vergleich/geschaeftskonto", ziele: ["/blog/islamische-bank-deutschland", "/blog/kt-bank-erfahrungen"] },
   { name: "Edelmetalle", Seite: VergleichEdelmetalle, pfad: "/vergleich/edelmetalle", ziele: ["/blog/halal-gold-kaufen", "/blog/nisab"] },
   { name: "ETF-Sparplan", Seite: VergleichEtfSparplan, pfad: "/vergleich/etf-sparplan", ziele: ["/blog/halal-etf", "/blog/halal-investieren"] },
 ];

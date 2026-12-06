@@ -108,9 +108,9 @@ const FRAGE_SEITEN: Seite[] = [
     fragen: ["Gibt es in Deutschland eine islamische Bank?", "Welche Bank ist halal in Deutschland?"], // KF 9, 18
   },
   {
-    name: "KT Bank halal",
+    name: "KT Bank Erfahrungen",
     Seite: KtBankHalal,
-    pfad: "/blog/kt-bank-halal",
+    pfad: "/blog/kt-bank-erfahrungen",
     kern: ["KT Bank", "Zins"],
     fragen: ["Ist die KT Bank halal?"],
   },

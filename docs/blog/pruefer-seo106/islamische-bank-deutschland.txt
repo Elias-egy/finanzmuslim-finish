@@ -1,237 +1,116 @@
-Ein Bankkonto ohne Guthabenzinsen und ohne eingeräumten Dispo
-Ich möchte starten
-[&_tbody_th]:font-extrabold [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]
-font-semibold text-foreground hover:text-primary
-KT Bank
-Bildschirmfoto der Startseite der KT Bank
-Norisbank
-Bildschirmfoto der Seite der Norisbank mit den Bankkonten im Überblick
-BBBank
-Bildschirmfoto der Seite „Unsere Karten“ zum Bankkonto der BBBank
-Consorsbank
-Bildschirmfoto der Bankkonto-Seite der Consorsbank
-Trade Republic
-Bildschirmfoto der Startseite von Trade Republic: ein Mann mit Zeitschrift vor einem Weihnachtsbaum
-Bildschirmfoto der Bankkonto-Seite der DKB
-Revolut
-Bildschirmfoto der Bankkonto-Seite von Revolut
 Islamische Bank Deutschland: Es gibt nur eine, die KT Bank
-Islamische Bank Deutschland 2026: die KT Bank im Check
-Islamische Bank Deutschland: Es gibt nur eine, die KT Bank.
-Sieh, was ihr Konto kostet und welche normalen Banken laut Anbieter keine Guthabenzinsen zahlen.
-Dieser Beitrag dient zu Bildungszwecken und ist keine Bankberatung.
-Die Reihenfolge folgt unserem Girokonto-Vergleich.
-Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben.
+Islamische Bank Deutschland: die KT Bank. Was sie islamisch macht, wo sie in meinem Vergleich der Girokonten liegt und welches Konto für den Alltag passt.
+Islamische Bank Deutschland 2026: Es gibt nur eine, die KT Bank
+Bankkonto
+Elias El-Gendy
+Veröffentlicht 06.12.2026Aktualisiert 06.12.2026
+Inhalt
+Kurz gesagt
 Gibt es in Deutschland eine islamische Bank?
-Das Konto der KT Bank
-Islamic Banking in Deutschland
 Muslimische Bank: nur für Muslime?
-Zinsfreie Bank
+Was macht die KT Bank zur islamischen Bank?
 Welche Bank ist halal in Deutschland?
-Die … Konten in der Tabelle
-Welches normale Girokonto liegt vorn?
-… normale Konten ohne Guthabenzinsen laut Anbieter
-Ist N26 halal?
-N26 Alternative: Konten ohne Guthabenzinsen
-Revolut Alternative: Konten ohne Guthabenzinsen
-Ich bin bei der Sparkasse.
-Ist mein Konto haram und wie mache ich es halal?
-Sparkasse Alternative
-So haben wir verglichen
+Kann ich ein normales Konto ohne Zinsen nutzen?
+Wie unterscheiden sich KT Bank und Norisbank?
+Wo liegt die KT Bank im Vergleich?
+Muss ich als Muslim zur KT Bank?
+Für wen passt die KT Bank?
+Welches Konto passt für den Alltag?
 Häufige Fragen
-… liegt in unserem Vergleich auf Platz … von ….
-Die
-…… liegt in unserem Vergleich auf Platz … von ….
-…*
-eine Girocard für …… (…: keine)
-im Monat
-Bargeld einzahlen …
-Unbegrenzt
-Abheben ohne Grenze (…: …)
-Kontoführung 0 € ohne Bedingung (…: … im Monat)
-: Platz …, ….
-… Mal im Monat Euro kostenlos abheben mit der Plastikkarte, in Fremdwährung …
-auslandFremdAbheben
-Das Bankkonto kostet 0 €, ohne Mindesteingang und ohne Dispo.
-kein Apple Pay
-bargeldEinzahlen
-nicht möglich
-Bargeld einzahlen geht nicht
-Minus: ….
-Darum taugt sie für viele nicht als Hauptkonto, wohl aber als Zweitkonto.
-Die KT Bank
-Die KT Bank verzichtet nach eigener Angabe auf verzinslichen Geldverleih.
-Bei uns ist ihr Konto als Islamic-Konto gekennzeichnet.
-dir, wenn dein Geld bei einer islamischen Bank liegen soll, meist als Zweitkonto.
-Islamic-Konto: keine Zinsen und kein Dispo
-Mastercard virtuell 0 €, als Plastikkarte 30 € im Jahr
-0 € im Monat für das Konto.
-Die Mastercard kostet virtuell 0 €, als Plastikkarte 30 € im Jahr.
-Die Norisbank* liegt in unserem Vergleich auf Platz … von … und ist damit unsere Nr. 1.
+Eine islamische Bank gibt es in Deutschland genau einmal: die KT Bank in Frankfurt. Sie verzichtet nach eigener Angabe auf verzinslichen Geldverleih. Für dein Alltagskonto liegt in meinem Vergleich von 57 Konten trotzdem die Norisbank vorn.
+Nur eine: Die KT Bank ist die einzige islamische Bank in Deutschland. Das schreibt sie selbst.
+Was sie islamisch macht: Sie verleiht nach eigener Angabe kein Geld gegen Zins.
+Normale Konten: Bei 48 der 57 Konten in meinem Vergleich zahlt der Anbieter laut eigener Angabe keine Guthabenzinsen und räumt dir ab Start keinen Dispo ein.
+Für den Alltag: Die Norisbank liegt auf Platz 1, die KT Bank auf Platz 40. Zum Geld lagern kann die KT Bank reichen.
+Alle 57 Konten nebeneinander siehst du im Halal Girokonto Vergleich.
+Meine Top 3 Konten aus 57
+Norisbank Logo
+BBBank Logo
+Consorsbank Logo
+Ja, eine: die KT Bank AG in Frankfurt am Main. Ihre Muttergesellschaft ist laut Bank das Kuwait Finance House, seit 1977 am Markt.
+Die Bank schreibt über sich: „Als erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“.
+Filialen hat sie in Berlin, Frankfurt, Köln und München. Aufsicht führen die Europäische Zentralbank und die BaFin.
+Nein. Die KT Bank schreibt, sie sei offen für alle Kunden, unabhängig von Nationalität oder Religionszugehörigkeit.
+Die KT Bank verleiht nach eigener Angabe kein Geld gegen Zins. Auf ihrer Seite zum Islamic Banking steht: „konsequenter Verzicht auf verzinslichen Geldverleih (auf Arabisch ‚Riba‘)“.
+Und weiter: „Die KT Bank AG verleiht kein Geld gegen Zins, sondern finanziert für ihre Kunden den Erwerb von Konsum- oder Investitionsgütern.“
+Wie das geht, beschreibt die Bank so: „Dazu kauft die KT Bank AG das entsprechende Gut direkt vom Händler und verkauft es mit einem individuell vereinbarten Finanzierungsaufschlag an den Kunden weiter.“
+Für Einlagen im Beteiligungsmodell schreibt sie: „Auf Grund der Islamkonformität können wir keine festgelegten Renditen für die Einlagen zusagen.“
+Ein Ethikrat prüft das laut Bank. Er orientiert sich nach ihrer Angabe an den AAOIFI-Standards.
+Der Unterschied liegt hinter deinem Konto: Normale Banken finanzieren sich laut der Deutschen Bundesbank zum Teil mit den Einlagen ihrer Kunden und vergeben Kredite mit einem Kreditzins.
+Auch wenn du selbst keine Zinsen bekommst, arbeitet die Bank mit dem Geld auf deinem Konto weiter. Daran bist du nicht aktiv beteiligt. Die KT Bank sagt öffentlich, dass sie auf Geldverleih gegen Zins verzichtet.
+Eine islamische Bank ist in Deutschland nur die KT Bank. Ein Halal-Urteil über einzelne Banken gebe ich nicht ab, ich zeige dir, was die Anbieter selbst sagen.
+Die KT Bank sagt über sich, dass sie auf verzinslichen Geldverleih verzichtet. Ihr Konto zahlt laut Bank keine Guthabenzinsen, und einen Dispo gibt es nicht.
+Viele normale Konten nutzt du laut Anbieter ohne Guthabenzinsen. Bei 48 der 57 Konten in meinem Vergleich zahlt der Anbieter laut eigener Angabe keine Guthabenzinsen und räumt dir ab Start keinen Dispo ein.
+Mehr dazu: Girokonto ohne Zinsen: Was du 2026 in zehn Minuten umstellst.
+Beide Konten kosten 0 € im Monat. Bei Karte, Abheben und Einzahlen liegen sie auseinander.
+Merkmal: KT Bank: Norisbank
+Kontoführung: 0 € im Monat: 0 € im Monat
+Zinsen aufs Guthaben laut Anbieter: keine: keine, Tagesgeld leer lassen
+Dispo: keiner ab Start: keiner ab Start
+Girocard: keine: 0 €
+Mastercard: Mastercard 2,50 € im Monat: Mastercard 0 €
+Apple Pay und Google Pay: nein: ja
+Bargeld abheben: 3 im Monat: unbegrenzt
+Bargeld einzahlen: nicht möglich, nur per Überweisung: kostenlos an Automaten der Deutschen Bank
+App-Bewertung: iOS 3,8 / 5, Android 2,7 / 5: iOS 4,7 / 5, Android 4,4 / 5
+Filialen: ja: nein
+Platz im Vergleich: 40 von 57: 1 von 57
+Angaben der Anbieter laut meinem Girokonto-Vergleich, Stand 06.12.2026.
+Welches der 57 Konten passt zu dir?
+Bei welcher Bank bist du heute?
+Deutsche Bank Logo
+Commerzbank Logo
+ING Logo
+Postbank Logo
+DKB Logo
+N26 Logo
+Nach den allgemeinen Kriterien liegt die KT Bank in meinem Vergleich auf Platz 40 von 57. Der Vergleich rechnet das islamische Konzept nicht mit.
+Im Alltag fällt das auf: Apple Pay und Google Pay gibt es nicht, kostenlos abheben kannst du nur 3 Mal im Monat und Bargeld einzahlen geht nicht.
+Die Karte kostet 2,50 € im Monat, die App bewerten Nutzer mit 3,8 / 5 im App Store und 2,7 / 5 bei Google Play.
+Ich sehe das so: Nur weil es eine einzige islamische Bank gibt, musst du sie nicht nehmen.
+Viele normale Konten kannst du laut Anbieter ohne Zinsen nutzen.
+Die KT Bank passt, wenn du Geld nur lagern willst, dir die Funktionen im Alltag egal sind und du eine islamische Bank möchtest. Dann ist sie meine Empfehlung.
+Willst du mit Apple Pay zahlen, ohne Grenze abheben und Bargeld einzahlen, passt ein anderes Konto besser.
+Als Zweitkonto kostet sie laut Bank 0 € und braucht keinen Mindestgeldeingang. Was Kunden über sie sagen, steht unter KT Bank Erfahrungen.
+Brauchst du ein Konto für dein Geschäft, schau in den Geschäftskonto Vergleich.
+Als Hauptkonto fehlt bei der KT Bank vieles. Darum habe ich geschaut, welche normalen Konten laut Anbieter ohne Guthabenzinsen gehen und im Alltag mehr leisten.
+01. Norisbank
+Bildschirmfoto der Seite der Norisbank mit den Bankkonten im Überblick
+Die Norisbank* liegt in meinem Vergleich auf Platz 1 von 57.
 Das Konto selbst zahlt keine Zinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.
-Mit dem Konto legt die Bank ein Top-Zinskonto an, ein eigenes Tagesgeld.
-Zinsen gibt es nur dort.
-Zahl dort nichts ein, dann bleibt es leer.
-deinem Hauptkonto, auch wenn du Bargeld einzahlen willst.
+Mit dem Konto legt die Bank ein Top-Zinskonto an, ein eigenes Tagesgeld. Zinsen gibt es nur dort. Zahl dort nichts ein, dann bleibt es leer.
+Passt zu: deinem Hauptkonto, auch wenn du Bargeld einzahlen willst.
+Das Wichtigste:
 Girocard und Mastercard Debitkarte kosten 0 €
 Bargeld abheben ohne Grenze kostenlos
 Apple Pay oder Google Pay, im Ausland kosten Abheben und Bezahlen nichts
-0 € im Monat, ohne Bedingung und für jedes Alter.
-Beim BetterSmart Konto der BBBank wird dein Guthaben nicht verzinst.
-Einstellen musst du dafür nichts.
-Einen Dispo räumt dir die BBBank nach der Eröffnung nicht ein.
-Die BBBank hat Filialen.
-Dort zahlst du Bargeld kostenlos ein, an anderer Stelle nicht.
-dir, wenn du eine Filiale in der Nähe willst.
-Girocard und Visa Debitkarte kosten 0 €
-0 € im Monat unter 30 oder bei 1.000 € Geldeingang, jeweils mit e-Postfach, andernfalls 4,95 €.
-Die Consorsbank verzinst das Guthaben auf dem Bankkonto nicht.
-Einen Dispo bekommst du nach der Eröffnung nicht.
-Bargeld einzahlen geht nicht, abheben dafür ohne Grenze.
-dir, wenn du unter 31 bist oder 700 € Geldeingang im Monat hast.
-0 € im Monat bei 700 € Geldeingang oder unter 31, andernfalls 4 €.
-Trade Republic zahlt Zinsen auf dein Cash erst, wenn du die Zinsfunktion in der App einschaltest.
-Lass sie aus.
-Einen Dispo gibt es bei Trade Republic gar nicht.
-Eine Girocard gibt es nicht, du zahlst mit der Visa Debitkarte.
-Für dein Depot bei Trade Republic: Trade Republic Alternative.
-dir, wenn das Konto ohne jede Bedingung 0 € kosten soll.
-Visa Debitkarte für 0 €, keine Girocard
-Apple Pay oder Google Pay, Bargeld einzahlen nicht möglich
-0 € im Monat, ohne Bedingung.
-Dein Guthaben auf dem DKB-Konto hat 0 % Zinsen.
-Du musst nichts einstellen.
-Das Konto startet als reines Guthabenkonto, einen Dispo kannst du laut DKB im Moment gar nicht beantragen.
-Bargeld zahlst du gegen 1,5 % im Shop ein.
-dir, wenn du mit der Visa Debitkarte zahlst und keine Girocard brauchst.
-Visa Debitkarte 0 €, Girocard 0,99 € im Monat
-0 € im Monat bei 700 € Geldeingang oder unter 28, andernfalls 4,50 €.
-Auf dein Guthaben im Hauptkonto zahlt Revolut keine Zinsen.
-Zinsen gibt es nur im Tagesgeldkonto: Zahl dort nichts ein.
-Einen Dispo bietet Revolut in Deutschland nicht an.
-Bargeld einzahlen geht nicht.
-dir, wenn du alles in der App erledigst.
-Mastercard Debitkarte für 0 €, keine Girocard
-5 kostenlose Abhebungen im Monat, bis 200 €
-$1 Mal im Monat, bis $2 €
-$1 Mal im Monat
-Gibt es eine islamische Bank in Frankfurt?
-Ja.
-Die KT Bank AG sitzt in Frankfurt am Main, am Platz der Einheit 2, und hat dort eine Filiale.
-Gibt es eine islamische Bank in Köln?
-Die KT Bank hat laut eigener Seite eine Filiale in Köln, dazu in ….
-Köln
-Gibt es mehrere islamische Banken in Deutschland?
-Nein.
-Die KT Bank schreibt über sich, sie sei die erste und einzige Bank in Deutschland mit islamkonformem Geschäftsmodell.
-Kann ich die KT Bank als Hauptkonto nutzen?
-Ja, aber mit Einschränkungen im Alltag.
-Bargeld einzahlen geht nicht, Geld kommt nur per Überweisung aufs Konto.
-Die KT Bank schreibt selbst, dass du ihr Konto kostenlos als Zweitkonto führen kannst.
-Muss ich das Tagesgeld nutzen, das mit dem Konto kommt?
-Manche Banken legen mit dem Bankkonto ein Tagesgeld an, etwa die Norisbank.
-Zinsen gibt es nur auf Geld, das du dort einzahlst.
-Zahl dort nichts ein.
-Wo lege ich Geld an, wenn das Konto keine Zinsen bringt?
-Dein Bankkonto ist zum Bezahlen da.
-Vermehren kannst du dein Geld zum Beispiel mit einem Halal ETF in einem Depot.
-Das Depot dafür: ….
-Für Ersparnisse in Gold: Gold kaufen halal.
-BlogPosting
-…#beitrag
-…/ueber-mich#elias
-…/#organization
-Blog
-…/blog#blog
-finanzmuslim Blog
-…/blog
-de-DE
-ItemList
-…#liste
-ListItem
-Person
-Elias El-Gendy
-Gründer von finanzmuslim
-…/ueber-mich
-…/elias-el-gendy.webp
-elias@finanzmuslim.com
-Halal Investieren
-Islamic Finance
-Islamic Banking
-Bankkonto
-Riba
-Organization
-…/apple-touch-icon.png
-Bildung für islamkonformes (halal) Investieren: Guides, Rechner und Kriterien-Checks für Muslime in Deutschland.
-ContactPoint
-customer support
-Das Zeichen von finanzmuslim auf blauer Fläche
-Die KT Bank in Frankfurt nennt sich selbst eine islamische Bank und die erste und einzige in Deutschland .
-In unserem Vergleich mit … Konten ist sie die einzige mit Islamic-Konto.
-Ein Konto ohne Guthabenzinsen gibt es laut Anbieter auch bei … normalen Banken, und nach der Eröffnung wird dir dort kein Dispo eingeräumt.
-In unserem … liegt … vorn : 0 € Kontoführung, ohne Bedingung.
-.
-Die Top 3 aus … Konten in unserem Vergleich
-Zeig mir den Vergleich
-Ja, die KT Bank AG in Frankfurt.
-Sie schreibt über sich, sie sei die erste und einzige Bank in Deutschland mit islamkonformem Geschäftsmodell.
-Filialen hat sie in ….
-Ihre Muttergesellschaft ist laut Bank das Kuwait Finance House, seit 1977 am Markt.
-Aufsicht führen die Europäische Zentralbank und die BaFin.
-Das Girokonto der KT Bank kostet laut Bank 0 € im Monat, ohne Zinsen und ohne Dispo.
-Nach eigener Angabe verzichtet die KT Bank auf verzinslichen Geldverleih und unterlegt jede Transaktion mit einem Gut.
-Die KT Bank schreibt, sie sei offen für alle Kunden, unabhängig von Nationalität oder Religionszugehörigkeit.
-Die KT Bank schreibt, sie pflege ein zinsfreies Bankwesen.
-Darum zahlt ihre Mastercard nur von deinem Guthaben.
-Passt zu:
-Das Wichtigste:
-Kosten:
-Bei … normalen Banken aus unserem Vergleich nutzt du das Konto laut Anbieter ohne Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.
-Name
-Die … Konten mit Kontoführung, Karte, Bargeld abheben, Bargeld einzahlen und Zinsen auf das Guthaben laut Anbieter
-Kontoführung¹
-Karte¹
-Bargeld abheben
-Bargeld einzahlen
-Zinsen laut Anbieter
-¹ Preise im Monat.
-Gilt der Preis nur unter einer Bedingung, steht sie dabei, den Preis ohne Bedingung findest du beim Konto.
-Bargeld abheben ist in der Zahl der Abhebungen kostenlos.
-In unserem … liegt die vorn.
-Die Norisbank kostet 0 € im Monat, egal wie viel Geld eingeht und wie alt du bist.
-Bist du jung, ist die Consorsbank unter 31 kostenlos und die DKB unter 28.
-Bargeld zahlst du bei der Norisbank am Automaten ein und bei der BBBank in der Filiale.
-Diese … Banken sind keine islamischen Banken.
-Ihr Konto nutzt du laut Anbieter ohne Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.
-Willst du alle … Konten nebeneinander sehen?
-Platz 1 von … Konten: …
+Kosten: 0 € im Monat, ohne Bedingung und für jedes Alter.
+Auf Platz 2 und 3 folgen BBBank* und Consorsbank*. Beide zahlen laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.
+Willst du alle 57 Konten nebeneinander sehen? Halal Girokonto Vergleich →
+Platz 1 von 57 Konten: Norisbank
 Ohne Guthabenzinsen, Dispo nur auf Antrag.
-Zur …
-Einen Dispo bekommst du bei N26 nur, wenn du ihn selbst in der App beantragst.
-N26 liegt in unserem Vergleich auf Platz … von ….
-Bei N26 gibt es keine Girocard, und Bargeld einzahlen kostet ….
-Diese Konten aus unserem Vergleich nutzt du ebenfalls ohne Guthabenzinsen:
-Bei Revolut gibt es keine Girocard, und Bargeld einzahlen geht nicht.
-Kostenlos abheben kannst du ….
-Hier hast du mehr:
-Prüf bei deiner Sparkasse, ob dein Guthaben Zinsen bekommt und ob dir ein Dispo eingeräumt ist.
-Ein Urteil über dein Konto fälle ich hier nicht.
-In unserem Vergleich steht eine Sparkasse, die Hamburger Sparkasse.
-Beim HaspaJoker gilt laut Bank: …
-Einen Dispo stellt sie laut eigener Antwort nicht automatisch ein.
-Einen kleinen Überziehungspuffer gibt es aber in der Regel: Verlange bei der Eröffnung eine Überziehungssperre.
-Bei deiner Sparkasse kann es anders sein.
-Frag dort nach Zinsen aufs Guthaben und nach dem Dispo.
-Der HaspaJoker kostet … im Monat.
-0 € ohne Bedingung kosten .
-Filialen wie die Sparkasse haben .
-…
-hat
-und der
-Bargeld zahlst du kostenlos in den Filialen … ein , bei … geht das nicht.
-Eine Girocard für 0 € haben ….
-Verglichen habe ich, ob dein Guthaben Zinsen bekommt und ob dir ein Dispo eingeräumt wird.
-Danach zählen Kosten und Alltag.
-Die KT Bank steht vorn, weil sie die einzige Bank mit Islamic-Konto in unserem Vergleich ist.
-Das ist kein Rang, ihren Platz siehst du bei ihrem Konto.
-Die … normalen Konten stehen in der Reihenfolge aus dem ….
+* Links mit Sternchen und Knöpfe, die direkt zu einem Anbieter führen, sind Partnerlinks. Eröffnest du darüber ein Konto oder Depot, bekomme ich eine Provision, für dich ohne Mehrkosten.
+Ist N26 halal?
+N26*: Zinsen gibt es nur auf dem Tagesgeldkonto, das du in der App eigens eröffnen müsstest. Eröffne es nicht.
+Einen Dispo bekommst du bei N26 nur, wenn du ihn selbst in der App beantragst. N26 liegt in meinem Vergleich auf Platz 8 von 57.
+Ist Revolut halal?
+Revolut: Auf dein Guthaben im Hauptkonto zahlt Revolut keine Zinsen. Zinsen gibt es nur im Tagesgeldkonto: Zahle dort nichts ein.
+Einen Dispo bietet Revolut in Deutschland nicht an. Revolut liegt in meinem Vergleich auf Platz 6 von 57.
+Ist die Sparkasse islamisch?
+Nein. Nur die KT Bank nennt sich islamische Bank.
+In meinem Vergleich steht die Hamburger Sparkasse. Beim HaspaJoker gilt laut Bank: Dein Guthaben auf dem Girokonto wird nicht verzinst. Bei deiner Sparkasse kann es anders sein, frag dort nach Zinsen aufs Guthaben und nach dem Dispo.
+Was ist eine gute N26 Alternative für Muslime ohne Zinsen?
+Die Norisbank* liegt in meinem Vergleich auf Platz 1 von 57. Sie zahlt laut Anbieter keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt.
+Kann ich die KT Bank als Hauptkonto nutzen?
+Ja, aber mit Einschränkungen im Alltag. Bargeld einzahlen geht nicht, Geld kommt nur per Überweisung aufs Konto.
+Die KT Bank schreibt selbst, dass du ihr Konto kostenlos und ohne Mindestgeldeingang als Zweitkonto führen kannst.
+Wo lege ich Geld an, wenn mein Konto keine Zinsen bringt?
+Dein Bankkonto ist zum Bezahlen da. Vermehren kannst du dein Geld zum Beispiel mit einem Halal ETF in einem Depot.
+Das Depot dafür: Die besten Halal-Depots im Vergleich.
+Gibt es islamische Banken in Frankfurt und Köln?
+Ja, die KT Bank AG. Sie sitzt in Frankfurt am Main, am Platz der Einheit 2, und hat dort eine Filiale.
+Eine Filiale in Köln gibt es laut ihrer Seite auch, dazu in Berlin und München.
+Gibt es mehrere islamische Banken in Deutschland?
+Nein. Die KT Bank schreibt über sich, sie sei die erste und einzige Bank in Deutschland mit islamkonformem Geschäftsmodell.
+Ein Bankkonto ohne Guthabenzinsen und ohne eingeräumten Dispo
+Dieser Beitrag dient zu Bildungszwecken und ist keine Bankberatung. Die Reihenfolge folgt unserem Girokonto-Vergleich. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben.

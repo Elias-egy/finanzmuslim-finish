@@ -24,7 +24,7 @@ const SEITEN: [string, string, ComponentType][] = [
   ["/blog/halal-etf", "Halal ETF", HalalEtf],
   // SEO106 B4a: Bank-Seite und KT-Bank-Seite statt Bestes Bankkonto und der vier Alternativen-Seiten (nie live, weggefallen).
   ["/blog/islamische-bank-deutschland", "Islamische Bank Deutschland", IslamischeBankDeutschland],
-  ["/blog/kt-bank-halal", "KT Bank halal", KtBankHalal],
+  ["/blog/kt-bank-erfahrungen", "KT Bank Erfahrungen", KtBankHalal],
 ];
 
 describe("Farbfolge der Aufrufe in den elf Beiträgen", () => {
