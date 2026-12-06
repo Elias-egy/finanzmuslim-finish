@@ -297,7 +297,7 @@ const graph = () => ({
       isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "finanzmuslim Blog", url: `${SITE}/blog` },
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
-      inLanguage: "de-DE",
+      inLanguage: "de",
       video: { "@id": `${URL_VOLL}#video` },
     },
     {

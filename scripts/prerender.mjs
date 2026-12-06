@@ -254,6 +254,14 @@ const main = async () => {
         timeout: 30000,
       });
       await seoFertig(seite);
+      /* SEO109 (Bericht SEO108 Z. 90, Roh-HTML 06.12.): der Cookie-Banner stand im HTML vor der H1, sein Text war der erste
+         Absatz jeder Seite für Google und KI. Er liegt fest am Rand (position fixed), darum ändert seine Stelle im DOM nichts
+         am Bild; die App rendert mit createRoot ohnehin neu. Hier ans Ende von #root, hinter Inhalt und Fuß. */
+      await seite.evaluate(() => {
+        const banner = document.querySelector('[role="dialog"][aria-labelledby="einwilligung-titel"]');
+        const root = document.getElementById("root");
+        if (banner && root) root.appendChild(banner);
+      });
       const html = aufraeumen(
         await seite.evaluate(() => "<!DOCTYPE html>\n" + document.documentElement.outerHTML),
         pfad,

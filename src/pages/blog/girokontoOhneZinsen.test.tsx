@@ -72,7 +72,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
     const t = nb(erste.textContent);
     expect(t).toBe(
-      `Viele Muslime fragen sich, ob sie ein Girokonto ohne Zinsen führen können. Ja: Du setzt den Dispo auf null und lässt jedes Tagesgeld leer. Bei der ${NR_EINS.name} zahlt das Konto laut Anbieter keine Zinsen und kostet 0 € im Monat.`,
+      `Viele Muslime fragen sich, ob sie ein Girokonto ohne Zinsen führen können. Ja: Du kündigst den Dispo und löst Tagesgeld, Festgeld und Sparbuch auf. Bei der ${NR_EINS.name} zahlt das Konto laut Anbieter keine Zinsen und kostet 0 € im Monat.`,
     );
     expect(t.split(/(?<=[.!?])\s+/)[0]).toContain("Girokonto ohne Zinsen");
     expect(t.length).toBeLessThan(240);
@@ -185,8 +185,6 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     // alte Fassung (git c9296714), wörtlich oder wie in W1 nach Prüfung P4
     for (const alt of [
       "Gibt es keine ernsthafte Alternative für das, was du brauchst, gilt das Konto nicht als verboten, aber auch nicht als guter Zustand.",
-      "Gibt es eine Alternative, die genauso professionell arbeitet und alles kann, was du brauchst, fällt der Grund weg, bei der Zinsbank zu bleiben.",
-      "Kontoführungsgebühren sind kein Zins, sondern das Entgelt für eine Dienstleistung, und daran ist nichts auszusetzen.",
       "Beide Seiten sind sich in einem Punkt einig: Was du selbst unterschreibst, verantwortest du. Da hört jede Notwendigkeit auf.",
       "Die Zinsen wegzugeben heilt nicht den Vertrag, den du unterschrieben hast.",
       "Hast du Rücklagen, Gold oder Geld auf einem anderen Konto, bist du gehalten, das Minus damit auszugleichen. Jeder neue Gang ins Minus zählt für sich.",
@@ -200,8 +198,27 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       "Nach Sheikh Ibrahim Hourani sieht die große Mehrheit der heutigen Gelehrten dein Girokonto als Darlehen an die Bank: Sie arbeitet mit deinem Geld und schuldet dir den gleichen Betrag zurück.",
     ];
     for (const n of neu) expect(t, n).toContain(n);
+    // SEO109 religiöser Prüfer (G19, G20, G21): Houranis Wortlaut, ein Satz je Fundstelle (Folge 13, 00:31:44, 00:33:52 bis 00:34:05, 00:38:48, 00:38:55, 00:15:18 bis 00:15:31, 00:38:29)
+    const neu109 = [
+      "Gibt es eine Alternative, die genauso professionell arbeitet und alles kann, was du brauchst, sind Konten bei herkömmlichen Zinsbanken für ihn dann haram.",
+      "Für die Lage heute sagt er: Es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank haram ist, vor allem, weil wir nicht wirklich eine Alternative haben.",
+      "Kontoführungsgebühren sind kein Prozentsatz deiner Einlage, sondern Kosten für Leistungen wie die Karte. Ein klares Haram sind sie für ihn nicht.",
+      "Problematisch bleibt, dass du Geld zahlst, um der Bank ein Darlehen zu geben. Darum rät er zu einer Bank ohne Kontoführungsgebühren.",
+    ];
+    for (const n of neu109) {
+      expect(t, n).toContain(n);
+      const trager = [...text(c).querySelectorAll("p, li")].filter((e) => nb(e.textContent).includes(n));
+      expect(trager.length, n).toBeGreaterThan(0);
+      for (const e of trager) expect(nb(e.textContent), `Regel 46: ${n}`).not.toMatch(ANDERE_BANKEN);
+    }
+    expect(t).not.toContain("daran ist nichts auszusetzen");
+    expect(t).not.toContain("fällt der Grund weg, bei der Zinsbank zu bleiben");
+    // Houranis Schluss zur Lage heute kommt nach der Alternative-Zeile und vor der Gebühren-Zeile (G20 vor G19 gelesen)
+    expect(t.indexOf(neu109[0])).toBeLessThan(t.indexOf(neu109[1]));
+    expect(t.indexOf(neu109[1])).toBeLessThan(t.indexOf(neu109[2]));
     expect(HOURANI).toBe("Sheikh Ibrahim Hourani");
-    expect((t.match(/Hourani/g) ?? []).length).toBe(2);
+    // zwei im Abschnitt (Tagesgeld, Darlehen) und zwei in den FAQ-Antworten (Kontoführungsgebühren, Kreditkarte, SEO109); sonst „er“
+    expect((t.match(/Hourani/g) ?? []).length).toBe(4);
     expect(t).not.toMatch(/\(\s*Sheikh|Hourani\s*\)/);
     for (const p of text(c).querySelectorAll("p, li")) {
       if (/Hourani/.test(p.textContent ?? "")) expect(nb(p.textContent), "Regel 46").not.toMatch(ANDERE_BANKEN);
@@ -209,6 +226,44 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     // die Fundstellen stehen im Code neben dem Satz
     for (const zeit of ["00:09:55", "00:10:01", "00:14:01"]) expect(QUELLE).toContain(zeit);
     expect(t).not.toMatch(/Pflicht|verpflicht/);
+  });
+
+  it("FAQ (SEO109): Kontoführungsgebühren und Kreditkarte nach Houranis Wortlaut, kein Anbieter in diesen Antworten, kein Gedankenstrich", () => {
+    const gebuehren = FRAGEN.find((f) => f.frage === "Sind Kontoführungsgebühren erlaubt?")!;
+    const karte = FRAGEN.find((f) => f.frage === "Ist eine Kreditkarte erlaubt?")!;
+    const liste = (f: (typeof FRAGEN)[number]) => ([] as unknown[]).concat(f.antwort).filter((a): a is string => typeof a === "string");
+    const als = (f: (typeof FRAGEN)[number]) => nb(liste(f).join(" "));
+    const g = als(gebuehren);
+    const k = als(karte);
+    for (const x of [
+      "Sheikh Ibrahim Hourani sagt: Ein klares Urteil, dass sie 100 % haram sind, gibt es nicht.",
+      "Die Gebühr ist kein Prozentsatz von dem, was du einzahlst, sondern Kosten für Leistungen wie die Karte.",
+      "Problematisch bleibt, dass du Geld zahlst, um der Bank ein Darlehen zu geben.",
+      "Sein Rat: am besten eine Bank ohne Kontoführungsgebühren.",
+    ]) expect(g, x).toContain(x);
+    expect(g).not.toMatch(/kein religiöses Problem|Kostenpunkt/);
+    for (const x of [
+      "Dazu gibt es unter heutigen Gelehrten zwei Meinungen, sagt Sheikh Ibrahim Hourani.",
+      "Die erste: Eine Kreditkarte ist haram, weil du einen Vertrag unterschreibst, der Zinsen erlaubt.",
+      "Die zweite erlaubt sie nur bei echter Dringlichkeit, nicht aus Bequemlichkeit, und nur wenn du sicher jede Abrechnung voll bezahlst.",
+      "Er selbst empfiehlt jedem Muslim die erste Meinung.",
+    ]) expect(k, x).toContain(x);
+    expect(k).not.toMatch(/unproblematisch/);
+    for (const a of [...liste(gebuehren), ...liste(karte)]) {
+      expect(a, a).not.toMatch(ANDERE_BANKEN);
+      expect(a, a).not.toMatch(/[–—]/);
+      expect(a.length, a).toBeLessThan(240);
+    }
+    expect(g).not.toMatch(ANDERE_BANKEN);
+    expect(k).not.toMatch(ANDERE_BANKEN);
+  });
+
+  it("Kreditkarte-Handgriff (G9): Teilzahlung aus und die Debitkarte der alten Fassung; Inflation (G26): kein „löst das Zinsproblem“", () => {
+    const c = zeige();
+    const t = nb(text(c).textContent);
+    expect(t).toContain("Schalte die Teilzahlung aus, dann bucht die Bank jeden Monat alles ab. Einfacher ist eine Debitkarte mit Visa oder Mastercard, die sofort vom Konto abbucht.");
+    expect(t).not.toMatch(/löst das Zinsproblem/);
+    expect(t).toContain("Ein Girokonto ohne Zinsen nimmt die Zinsen vom Konto.");
   });
 
   it("Aufrufe: „Meine Top 3 Konten für Muslime“ zum Freebie, Selbsttest der Konten, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {

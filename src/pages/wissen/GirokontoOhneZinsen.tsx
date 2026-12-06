@@ -206,10 +206,11 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Sind Kontoführungsgebühren erlaubt?",
     antwort: [
-      "Ja. Eine monatliche Gebühr ist das Entgelt für eine Dienstleistung, kein Zins.",
-      "Sie ist ein Kostenpunkt beim Vergleich, kein religiöses Problem.",
+      // Folge 13, 00:15:27, 00:15:18, 00:15:31, 00:15:37, 00:38:29 (Fundstellen im Kommentar bei „Kontoführungsgebühren“ unten). Kein Anbieter in dieser Antwort (Regel 46).
+      "Sheikh Ibrahim Hourani sagt: Ein klares Urteil, dass sie 100 % haram sind, gibt es nicht.",
+      "Die Gebühr ist kein Prozentsatz von dem, was du einzahlst, sondern Kosten für Leistungen wie die Karte. Problematisch bleibt, dass du Geld zahlst, um der Bank ein Darlehen zu geben.",
+      "Sein Rat: am besten eine Bank ohne Kontoführungsgebühren.",
       <>
-        {NR_EINS_GRATIS ? `Die ${NR_EINS.name} kostet 0 € im Monat, ohne Bedingung. ` : ""}
         Alle Preise siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
       </>,
     ],
@@ -226,7 +227,11 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ist eine Kreditkarte erlaubt?",
     antwort: [
-      "Eine Karte, bei der der volle Betrag jeden Monat abgebucht wird und keine Zinsen anfallen, wird von vielen als unproblematisch angesehen. Andere halten schon die Unterschrift unter einen Vertrag mit Zinsklausel für das Problem.",
+      // Folge 13, 00:56:29, 00:57:04, 00:57:14, 00:57:48, 00:57:52, 00:58:51 (kreditkarte-debitkarte.md). Kein Anbieter in dieser Antwort (Regel 46).
+      "Dazu gibt es unter heutigen Gelehrten zwei Meinungen, sagt Sheikh Ibrahim Hourani.",
+      "Die erste: Eine Kreditkarte ist haram, weil du einen Vertrag unterschreibst, der Zinsen erlaubt.",
+      "Die zweite erlaubt sie nur bei echter Dringlichkeit, nicht aus Bequemlichkeit, und nur wenn du sicher jede Abrechnung voll bezahlst.",
+      "Er selbst empfiehlt jedem Muslim die erste Meinung.",
       "Die Teilzahlungsfunktion arbeitet in jedem Fall mit Zinsen.",
       <>
         Am einfachsten ist eine Debitkarte, die sofort vom Konto abbucht. Mehr dazu unter <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>.
@@ -261,7 +266,7 @@ const graph = () => ({
       isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "finanzmuslim Blog", url: `${SITE}/blog` },
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
-      inLanguage: "de-DE",
+      inLanguage: "de",
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
@@ -338,7 +343,7 @@ const GirokontoOhneZinsen = () => (
       */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Viele Muslime fragen sich, ob sie ein Girokonto ohne Zinsen führen können. Ja: Du setzt den Dispo auf null und lässt jedes Tagesgeld leer.
+          Viele Muslime fragen sich, ob sie ein Girokonto ohne Zinsen führen können. Ja: Du kündigst den Dispo und löst Tagesgeld, Festgeld und Sparbuch auf.
           {NR_EINS_OHNE_ZINS ? ` Bei der ${NR_EINS.name} zahlt das Konto laut Anbieter keine Zinsen${NR_EINS_GRATIS ? " und kostet 0 € im Monat" : ""}.` : ""}
         </p>
         <p>
@@ -429,7 +434,7 @@ const GirokontoOhneZinsen = () => (
               eine Belohnung zu erwarten.
             </li>
             <li>
-              <strong>Kreditkarte auf volle Abrechnung stellen.</strong> Schalte die Teilzahlung aus, dann bucht die Bank jeden Monat alles ab.
+              <strong>Kreditkarte auf volle Abrechnung stellen.</strong> Schalte die Teilzahlung aus, dann bucht die Bank jeden Monat alles ab. Einfacher ist eine Debitkarte mit Visa oder Mastercard, die sofort vom Konto abbucht.
             </li>
             <li>
               <strong>Keine Bonusaktion für Einlagen mitnehmen.</strong> Mehr dazu weiter unten.
@@ -522,8 +527,19 @@ const GirokontoOhneZinsen = () => (
           <p>Daraus folgt eine Abstufung:</p>
           <ul>
             <li>Gibt es keine ernsthafte Alternative für das, was du brauchst, gilt das Konto nicht als verboten, aber auch nicht als guter Zustand.</li>
-            <li>Gibt es eine Alternative, die genauso professionell arbeitet und alles kann, was du brauchst, fällt der Grund weg, bei der Zinsbank zu bleiben.</li>
-            <li>Kontoführungsgebühren sind kein Zins, sondern das Entgelt für eine Dienstleistung, und daran ist nichts auszusetzen.</li>
+            {/* Folge 13, 00:31:44: „Die herkömmlichen Zinsbanken, Konten sind dann eine Sünde im Islam und sind haram, okay?“; 00:33:52: „wenn eine Alternative in derselben Professionalität mit denselben oder mit den Services, die du brauchst, gegeben ist,“ 00:34:05: „dann ist es einfach zu sagen, dass die anderen Konten haram sind.“ */}
+            <li>Gibt es eine Alternative, die genauso professionell arbeitet und alles kann, was du brauchst, sind Konten bei herkömmlichen Zinsbanken für ihn dann haram.</li>
+            {/* Folge 13, 00:38:48: „Aber es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank Haram ist.“ 00:38:55: „Vor allem in unserer Situation, wo wir nicht wirklich eine Alternative haben.“ */}
+            <li>
+              Für die Lage heute sagt er: Es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank haram ist, vor allem, weil wir nicht wirklich eine Alternative haben.
+            </li>
+            {/*
+              Folge 13, 00:15:27: „Also das ist kein klares Urteil, dass man sagt, hey, das ist 100% haram.“; 00:15:18: „Problematisch, dass du Geld zahlen musst, um jemandem ein Darlehen zu geben.“;
+              00:15:31: „Weil diese Kontoführungsgebühren sind kein Prozentsatz von dem, was du einzahlst oder nicht einzahlst,“ 00:15:37: „sondern sind meistens irgendwelche Servicebereitstellungskosten, Kartenausstellung …“;
+              00:38:29: „Nimm am besten eine Bank, die keine Kontoführungsgebühren hat oder erhebt.“
+            */}
+            <li>Kontoführungsgebühren sind kein Prozentsatz deiner Einlage, sondern Kosten für Leistungen wie die Karte. Ein klares Haram sind sie für ihn nicht.</li>
+            <li>Problematisch bleibt, dass du Geld zahlst, um der Bank ein Darlehen zu geben. Darum rät er zu einer Bank ohne Kontoführungsgebühren.</li>
           </ul>
           <p>Bei der Bankwahl zählt nicht das Wort islamisch im Namen. Frag dich:</p>
           <ul>
@@ -554,7 +570,7 @@ const GirokontoOhneZinsen = () => (
         <H2 id={H.inflation.id}>{H.inflation.text}</H2>
         <Fliesstext>
           <p>
-            Nein. Ein Konto ohne Zinsen löst das Zinsproblem, aber nicht das Problem, dass Geld auf dem Konto jedes Jahr weniger wert wird. Bei 2 % Teuerung haben {euroZahl(10000)} nach zehn
+            Nein. Ein Girokonto ohne Zinsen nimmt die Zinsen vom Konto. Es löst nicht das Problem, dass Geld auf dem Konto jedes Jahr weniger wert wird. Bei 2 % Teuerung haben {euroZahl(10000)} nach zehn
             Jahren nur noch rund {euroZahl(KAUFKRAFT)} Kaufkraft.
           </p>
           <p>

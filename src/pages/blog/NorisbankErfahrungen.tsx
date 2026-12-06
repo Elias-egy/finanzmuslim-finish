@@ -238,7 +238,7 @@ const graph = () => ({
       about: { "@type": "BankOrCreditUnion", name: "norisbank GmbH", url: "https://www.norisbank.de/" },
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
-      inLanguage: "de-DE",
+      inLanguage: "de",
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),

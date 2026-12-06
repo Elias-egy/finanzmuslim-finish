@@ -115,7 +115,7 @@ const FRAGE_SEITEN: Seite[] = [
     name: "Islamische Bank Deutschland",
     Seite: IslamischeBankDeutschland,
     pfad: "/blog/islamische-bank-deutschland",
-    kern: ["islamische Bank", "KT Bank"],
+    kern: ["islamisch", "KT Bank"], // SEO109 B1: „In Deutschland nennt sich genau eine Bank islamisch: die KT Bank in Frankfurt.“ (Prüfer, Hourani sagt „von sich behauptet, islamisch zu sein“)
     fragen: ["Gibt es in Deutschland eine islamische Bank?", "Welche Bank ist halal in Deutschland?"], // KF 9, 18
   },
   {

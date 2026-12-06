@@ -263,7 +263,7 @@ const graph = () => ({
       about: { "@type": "Organization", name: "Traders Place", url: TP_QUELLEN.startseite },
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
-      inLanguage: "de-DE",
+      inLanguage: "de",
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "Depot", rubrikZiel: DEPOT, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),

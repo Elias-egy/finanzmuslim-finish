@@ -180,7 +180,7 @@ const graph = () => ({
       isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "finanzmuslim Blog", url: `${SITE}/blog` },
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
-      inLanguage: "de-DE",
+      inLanguage: "de",
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "Zakat", rubrikZiel: RECHNER, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),

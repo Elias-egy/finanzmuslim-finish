@@ -378,7 +378,7 @@ export const graph = () => ({
       image: `${SITE}${TITELBILD_F_JPG}`,
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
-      inLanguage: "de-DE",
+      inLanguage: "de",
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: RUBRIK.rubrik, rubrikZiel: RUBRIK.ziel, titel: TITEL, url: URL_VOLL }),

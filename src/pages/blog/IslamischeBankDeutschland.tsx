@@ -360,7 +360,7 @@ const graph = () => ({
       isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "finanzmuslim Blog", url: `${SITE}/blog` },
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
-      inLanguage: "de-DE",
+      inLanguage: "de",
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
@@ -422,7 +422,7 @@ const IslamischeBankDeutschland = () => (
       */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Viele Muslime suchen ein Konto, bei dem ihr Geld nicht im Zinssystem arbeitet. Dafür gibt es in Deutschland genau eine islamische Bank: die KT Bank in Frankfurt. Sie{" "}
+          Viele Muslime suchen ein Konto, bei dem ihr Geld nicht im Zinssystem arbeitet. In Deutschland nennt sich genau eine Bank islamisch: die KT Bank in Frankfurt. Sie{" "}
           {extern(KT_QUELLE, "verleiht nach eigener Angabe kein Geld gegen Zins")}.
         </p>
         <p>Ob sie dir reicht, hängt an deinem Alltag.</p>
@@ -441,10 +441,6 @@ const IslamischeBankDeutschland = () => (
             </li>
             <li>
               <strong>Im Alltag fehlt der KT Bank einiges:</strong> {nennen(KT_MINUS)}. In meinem Vergleich liegt sie auf Platz {KT_PLATZ} von {giroAnzahl}.
-            </li>
-            {/* Hourani Folge 13, 00:34:13: „Alle Services brauchst du, sondern du musst schauen, die, die du wirklich brauchst.“ Ohne Anbieter im Punkt (Regel 46). */}
-            <li>
-              <strong>Maßstab:</strong> {HOURANI} schaut auf die Leistungen, die du wirklich brauchst.
             </li>
           </ul>
           <p>
@@ -467,9 +463,9 @@ const IslamischeBankDeutschland = () => (
       <section>
         <H2 id={H.stufen.id}>{H.stufen.text}</H2>
         <Fliesstext>
-          <p>Islamische Banken verzichten auf Zinsen auch dort, wo du sie nicht siehst. Es gibt drei Stufen.</p>
+          <p>Islamische Banken verzichten nach eigener Angabe auf Zinsen auch dort, wo du sie nicht siehst. Es gibt drei Stufen.</p>
           <p>
-            Eine islamische Bank zahlt dir keine Zinsen und verleiht selbst kein Geld gegen Zins. Ein normales Konto ohne Zinsen zahlt dir nichts, aber die Bank arbeitet weiter mit
+            Eine islamische Bank zahlt dir nach eigener Angabe keine Zinsen und verleiht selbst kein Geld gegen Zins. Ein normales Konto ohne Zinsen zahlt dir nichts, aber die Bank arbeitet weiter mit
             Zinsen.
           </p>
         </Fliesstext>
@@ -489,7 +485,7 @@ const IslamischeBankDeutschland = () => (
             Warum zählt die dritte Zeile? Normale Banken finanzieren sich laut der {extern(BUNDESBANK_QUELLE, "Deutschen Bundesbank")} zum Teil mit den Einlagen ihrer Kunden und
             vergeben Kredite gegen Zins.
           </p>
-          <p>Ein Konto ohne Zinsen macht darum noch keine zinsfreie Bank: Auch dein Geld ohne Zinsen arbeitet dort weiter.</p>
+          <p>Ein Konto ohne Zinsen macht darum noch keine zinsfreie Bank: Auch dein Geld ohne Zinsen arbeitet dort weiter. Daran bist du nicht aktiv beteiligt.</p>
           <p>
             Wie du ein normales Konto ohne Zinsen einrichtest: <TL to="/blog/girokonto-ohne-zinsen">{TITEL_GIRO_OHNE_ZINSEN}</TL>.
           </p>
@@ -510,7 +506,7 @@ const IslamischeBankDeutschland = () => (
         </Fliesstext>
         <H3 id={H.banking.id}>{H.banking.text}</H3>
         <Fliesstext>
-          <p>Statt eines Kredits kauft die Bank für dich.</p>
+          <p>Statt eines Kredits kauft die Bank nach eigener Angabe für dich.</p>
           <p>
             Auf ihrer {extern(KT_QUELLE, "Seite zum Islamic Banking")} steht: „Dazu kauft die KT Bank AG das entsprechende Gut direkt vom
             Händler und verkauft es mit einem individuell vereinbarten Finanzierungsaufschlag an den Kunden weiter.“
@@ -562,7 +558,7 @@ const IslamischeBankDeutschland = () => (
             Folge 13, 00:31:14: „… die keine Kredite vergibt und nicht an dem, sage ich mal, an dem Rebersystem aktiv teilnimmt,“; 00:31:27: „dann stellt das eine
             islamische Alternative dar und man sollte bei dieser Bank ein Konto haben oder dieses Konto verwenden.“
           */}
-          <p>Gibt es eine echte islamische Bank, die keine Kredite vergibt, ist das für ihn eine Alternative. Dann sollte man dort sein Konto haben.</p>
+          <p>Gibt es eine Bank, die keine Kredite vergibt und nicht aktiv am Zinssystem teilnimmt, ist das für ihn eine islamische Alternative. Dann sollte man dort ein Konto haben.</p>
           {/*
             Folge 13, 00:31:44: „Die herkömmlichen Zinsbanken, Konten sind dann eine Sünde im Islam und sind haram, okay?“; 00:33:52: „wenn eine Alternative in derselben
             Professionalität mit denselben oder mit den Services, die du brauchst, gegeben ist,“ 00:34:05: „dann ist es einfach zu sagen, dass die anderen Konten haram sind.“
@@ -579,6 +575,10 @@ const IslamischeBankDeutschland = () => (
           <p>
             Fehlen einer Bank Leistungen oder guter Service, ist sie nach seiner Tendenz keine Alternative. Ohne Alternative nennt er ein Girokonto bei einer Zinsbank makruh, also
             unerwünscht, aber nicht haram.
+          </p>
+          {/* Folge 13, 00:38:48: „Aber es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank Haram ist.“ 00:38:55: „Vor allem in unserer Situation, wo wir nicht wirklich eine Alternative haben.“ */}
+          <p>
+            Für die Lage heute sagt er: Es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank haram ist, vor allem, weil wir nicht wirklich eine Alternative haben.
           </p>
           {/* Folge 13, 00:38:17 bis 00:38:33: „nimm eine Bank, die … die Anforderungen hat, die du brauchst.“ „Nimm am besten eine Bank, die keine Kontoführungsgebühren hat oder erhebt.“ „Nimm eine Bank, die keine Kredite vergibt.“ */}
           <p>Sein Rat zur Bankwahl: eine Bank, die hat, was du brauchst, keine Kontoführungsgebühren nimmt und keine Kredite vergibt.</p>

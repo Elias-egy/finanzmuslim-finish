@@ -99,7 +99,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     const erste = text(c).querySelector("p")!;
     expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
     expect(nb(erste.textContent)).toBe(
-      "Viele Muslime suchen ein Konto, bei dem ihr Geld nicht im Zinssystem arbeitet. Dafür gibt es in Deutschland genau eine islamische Bank: die KT Bank in Frankfurt. Sie verleiht nach eigener Angabe kein Geld gegen Zins.",
+      "Viele Muslime suchen ein Konto, bei dem ihr Geld nicht im Zinssystem arbeitet. In Deutschland nennt sich genau eine Bank islamisch: die KT Bank in Frankfurt. Sie verleiht nach eigener Angabe kein Geld gegen Zins.",
     );
     expect(nb(erste.textContent).length).toBeLessThan(240);
     expect(nb(erste.nextElementSibling!.textContent)).toBe("Ob sie dir reicht, hängt an deinem Alltag.");
@@ -319,10 +319,12 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(absaetze[0]).toBe("Es kommt darauf an, was dein Konto können muss.");
     const hourani = [
       "Sheikh Ibrahim Hourani sagt im ilmCast, Folge 13: Ohne Konto kannst du heute am alltäglichen Leben der Gesellschaft nicht teilnehmen.",
-      "Gibt es eine echte islamische Bank, die keine Kredite vergibt, ist das für ihn eine Alternative. Dann sollte man dort sein Konto haben.",
+      "Gibt es eine Bank, die keine Kredite vergibt und nicht aktiv am Zinssystem teilnimmt, ist das für ihn eine islamische Alternative. Dann sollte man dort ein Konto haben.",
       "Gibt es so eine Alternative mit den Leistungen, die du brauchst, nennt er Konten bei herkömmlichen Zinsbanken haram.",
       "Maßstab sind für ihn nur die Leistungen, die du wirklich brauchst. Sein Beispiel: Wer als Gewerbetreibender Bargeld einzahlt, braucht eine Bank, bei der das geht.",
       "Fehlen einer Bank Leistungen oder guter Service, ist sie nach seiner Tendenz keine Alternative. Ohne Alternative nennt er ein Girokonto bei einer Zinsbank makruh, also unerwünscht, aber nicht haram.",
+      // B17 (SEO109), Folge 13, 00:38:48 und 00:38:55
+      "Für die Lage heute sagt er: Es ist schwer zu sagen, dass ein Girokonto bei einer herkömmlichen Bank haram ist, vor allem, weil wir nicht wirklich eine Alternative haben.",
       "Sein Rat zur Bankwahl: eine Bank, die hat, was du brauchst, keine Kontoführungsgebühren nimmt und keine Kredite vergibt.",
     ];
     expect(absaetze.slice(1, 1 + hourani.length)).toEqual(hourani);
@@ -335,6 +337,16 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(alles).not.toMatch(/\(\s*Sheikh|Hourani\s*\)/);
     expect((alles.match(/Sheikh Ibrahim Hourani/g) ?? []).length).toBeLessThanOrEqual(2);
     expect(alles).not.toMatch(/Fatwa|Pflicht|verpflicht/);
+    // SEO109 religiöser Prüfer: Houranis Schluss zur Lage heute (B17) steht ohne Anbieter, „Kurz gesagt“ nennt Hourani nicht (B3), Selbstbild nur „nach eigener Angabe“ (B4, B5, B9), Entlastung (B7)
+    expect(absaetze.find((a) => a.startsWith("Für die Lage heute sagt er"))).toBeDefined();
+    expect(absaetze.find((a) => a.startsWith("Für die Lage heute sagt er"))).not.toMatch(ALLE_BANKEN);
+    const kurz = abschnitt(c, H.kurz.id);
+    expect(nb(kurz.textContent)).not.toMatch(/Hourani|Maßstab/);
+    expect(alles).toContain("Islamische Banken verzichten nach eigener Angabe auf Zinsen auch dort, wo du sie nicht siehst.");
+    expect(alles).toContain("Eine islamische Bank zahlt dir nach eigener Angabe keine Zinsen und verleiht selbst kein Geld gegen Zins.");
+    expect(alles).toContain("Statt eines Kredits kauft die Bank nach eigener Angabe für dich.");
+    expect(alles).toContain("Auch dein Geld ohne Zinsen arbeitet dort weiter. Daran bist du nicht aktiv beteiligt.");
+    expect(alles).not.toMatch(/echte islamische Bank|Dafür gibt es in Deutschland genau/);
     // Elias' Sicht (SEO107-01 Z. 8) steht in Ich-Form, getrennt von Houranis Absätzen
     const ich = absaetze.find((a) => a.startsWith("Ich sehe das so"))!;
     expect(ich).toBe("Ich sehe das so: Willst du Geld nur lagern, ist die KT Bank meine Empfehlung. Brauchst du dein Konto jeden Tag, prüf, ob du ohne Apple Pay, mit 3 kostenlosen Abhebungen im Monat und ohne Bargeld einzahlen auskommst.");

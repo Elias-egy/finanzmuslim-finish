@@ -434,7 +434,7 @@ const graph = () => ({
       about: { "@type": "Organization", name: "Trade Republic", url: "https://traderepublic.com" },
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
-      inLanguage: "de-DE",
+      inLanguage: "de",
     },
     // B3 (Prüfung 8, M2): die Alternativen als Liste in der Reihenfolge des Depot-Vergleichs, wie auf der alten Seite.
     ...(DATEN_AUSSAGEN.nichtPlatzEins

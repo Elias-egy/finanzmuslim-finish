@@ -249,7 +249,7 @@ const graph = () => ({
       about: { "@type": "BankOrCreditUnion", name: "KT Bank AG", url: "https://www.kt-bank.de/" },
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
-      inLanguage: "de-DE",
+      inLanguage: "de",
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
