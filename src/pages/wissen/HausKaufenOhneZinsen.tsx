@@ -162,7 +162,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Warum ist Murabaha bei einem Haus in Deutschland so teuer?",
     antwort: [
-      "Hourani nennt als ersten Grund die Steuern. Die Bank müsste das Haus selbst kaufen, dabei fällt Grunderwerbsteuer an.",
+      "Der erste Grund sind die Steuern. Die Bank müsste das Haus selbst kaufen, dabei fällt Grunderwerbsteuer an.",
       "Verkauft sie innerhalb von zehn Jahren weiter, kommt Spekulationssteuer dazu, und beim Kunden fällt Grunderwerbsteuer noch einmal an.",
     ],
   },
@@ -176,7 +176,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Wie viel Eigenkapital braucht man für ein Haus?",
     antwort: [
-      "Normale Banken verlangen nach Hourani von normalen Leuten etwa 20 % Eigenkapital. Es gibt auch Banken, die in gewissen Fällen alles oder sogar mehr finanzieren.",
+      "Normale Banken verlangen von normalen Leuten etwa 20 % Eigenkapital. Es gibt auch Banken, die in gewissen Fällen alles oder sogar mehr finanzieren.",
       "Beides setzt einen Zinskredit voraus. Kaufst du ohne Kredit, bestimmt allein dein Erspartes, was du kaufen kannst.",
     ],
   },
@@ -276,10 +276,10 @@ const HausKaufenOhneZinsen = () => (
         <Fliesstext>
           <ul>
             <li>
-              <strong>Baukredit:</strong> Ein normaler Baukredit ist nach Sheikh Ibrahim Hourani nicht zulässig, weil der Aufschlag allein durch Zeit entsteht.
+              <strong>Baukredit:</strong> Ein normaler Baukredit ist nach einem Gelehrten nicht zulässig, weil der Aufschlag allein durch Zeit entsteht.
             </li>
             <li>
-              <strong>Modelle:</strong> Es gibt drei anerkannte Alternativen: Murabaha, Miete mit Kaufende und die abnehmende Musharaka. Bei allen kauft der Anbieter das Haus zuerst selbst. Bei der Miete mit Kaufende entscheidet, ob es ein Vertrag ist oder zwei getrennte. Einen fertigen Anbieter in Deutschland kennt Hourani nicht.
+              <strong>Modelle:</strong> Es gibt drei anerkannte Alternativen: Murabaha, Miete mit Kaufende und die abnehmende Musharaka. Bei allen kauft der Anbieter das Haus zuerst selbst. Bei der Miete mit Kaufende entscheidet, ob es ein Vertrag ist oder zwei getrennte. Einen fertigen Anbieter in Deutschland kennt ein Gelehrter nicht.
             </li>
             <li>
               <strong>Fatwa von 1999:</strong> Die Fatwa von 1999 hebt das Zinsverbot nicht auf. Sie ist eine Härtefallregel, die geprüft werden muss.
@@ -312,12 +312,14 @@ const HausKaufenOhneZinsen = () => (
           <p>Es gibt auch eine bekannte Fatwa, auf die sich viele berufen. Was sie wirklich sagt, steht weiter unten.</p>
           <p>Die Tabelle zeigt die Wege im Überblick.</p>
         </Fliesstext>
+        {/* Fundstelle der Quelle unter der Tabelle: ilmCast Folge 22 */}
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel="Weg"
             kompakt
             beschriftung="Die Wege zum Haus ohne Zinskredit im Überblick"
-            spalten={["Einordnung", "Für Deutschland (nach Hourani)"]}
+            // Spaltenkopf früher: „Für Deutschland (nach Hourani)“
+            spalten={["Einordnung", "Für Deutschland"]}
             zeilen={[
               { schluessel: "baukredit", merkmal: "Normaler Baukredit", werte: ["Nicht zulässig.", "Üblich, aber keine Lösung."] },
               { schluessel: "ratenkauf", merkmal: "Ratenkauf vom Eigentümer", werte: ["Zulässig, weil nur zwei Personen beteiligt sind.", "Möglich, aber selten."] },
@@ -325,7 +327,7 @@ const HausKaufenOhneZinsen = () => (
               { schluessel: "ijara", merkmal: "Miete mit Kaufende", werte: ["Erlaubt, wenn es zwei Verträge sind.", "Für Banken keine wirkliche Alternative."] },
               { schluessel: "musharaka", merkmal: "Abnehmende Musharaka", werte: ["Von vielen Gelehrten bevorzugt.", "Keine klassische Art, ein Haus zu finanzieren. Projekte laufen in England."] },
             ]}
-            quelle="Quelle der Spalte „Für Deutschland“: Sheikh Ibrahim Hourani, ilmCast Folge 22, Stand September 2025."
+            quelle="Quelle der Spalte „Für Deutschland“: Sheikh Ibrahim Hourani, Stand September 2025."
           />
         </div>
       </section>
@@ -353,7 +355,7 @@ const HausKaufenOhneZinsen = () => (
           <p>Bei einer echten Murabaha sind es zwei eigenständige Kaufverträge, die nicht miteinander gekoppelt sind. Dein Wunsch, das Haus zu kaufen, ist der einzige Grund, warum die Bank es kauft.</p>
           <p>Du musst den Einkaufspreis der Bank kennen, nicht nur den Endpreis. Genau das unterscheidet diesen Vertrag von einem normalen Verkauf: Der Verkäufer legt offen, was er selbst gezahlt hat, und nennt seinen Aufschlag.</p>
           <p>Und du darfst nach dem Ankauf nicht gezwungen werden, der Bank das Haus abzukaufen. Dein Versprechen im Vorfeld bindet dich religiös, aber es ist kein Vertrag.</p>
-          <p>Für Immobilien in Deutschland nennt Hourani Murabaha trotzdem nicht praxisrelevant. Als ersten Grund nennt er die Steuern.</p>
+          <p>Für Immobilien in Deutschland ist Murabaha trotzdem nicht praxisrelevant. Der erste Grund sind die Steuern.</p>
           <p>Kauft die Bank das Haus, fällt Grunderwerbsteuer an. Verkauft sie es innerhalb von zehn Jahren weiter, kommt Spekulationssteuer dazu, und beim Kunden fällt Grunderwerbsteuer noch einmal an.</p>
           <p>Du zahlst damit Steuern über Steuern, nur damit diese Art der Finanzierung möglich wird.</p>
         </Fliesstext>
@@ -365,7 +367,7 @@ const HausKaufenOhneZinsen = () => (
       <section>
         <H2 id={H.miete.id}>{H.miete.text}</H2>
         <Fliesstext>
-          <p>Es kommt auf die Bauart an. Den Mietkauf, wie er in Deutschland üblich ist, nennt Hourani islamisch problematisch oder nicht gestattet.</p>
+          <p>Es kommt auf die Bauart an. Den Mietkauf, wie er in Deutschland üblich ist, nennt ein Gelehrter islamisch problematisch oder nicht gestattet.</p>
           <p>Der Grund: Bei jedem Kauf gibt es eine sofortige Eigentumsübertragung. Einen Eigentumsvorbehalt gibt es im islamischen Recht nicht.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
@@ -387,7 +389,7 @@ const HausKaufenOhneZinsen = () => (
               },
               {
                 schluessel: "urteil",
-                merkmal: "Wie ordnet Hourani es ein?",
+                merkmal: "Wie wird es eingeordnet?",
                 werte: ["Nicht gestattet, die beiden zu vereinen.", "Erlaubt ist eine Miete, die im Kauf endet."],
               },
             ]}
@@ -397,7 +399,7 @@ const HausKaufenOhneZinsen = () => (
           <p>
             Erlaubt ist eine Miete, die im Kauf endet. Du mietest eine bestimmte Zeit, und danach kaufst du das Haus. So verschmelzen Miete und Kauf nicht.
           </p>
-          <p>Für Banken sieht Hourani darin keine wirkliche Alternative. Denkbar sei es eher über eine GmbH.</p>
+          <p>Für Banken sieht er darin keine wirkliche Alternative. Denkbar sei es eher über eine GmbH.</p>
           <p>Achte außerdem darauf, wer die Lasten trägt: Solange der Anbieter Eigentümer ist, gehören größere Reparaturen und die Gebäudeversicherung zu ihm.</p>
           <p>Manche Verträge schieben dir das trotzdem zu. Dann hast du die Pflichten eines Eigentümers, aber nicht seine Rechte, und genau das kritisieren Gelehrte, wie beim Leasing auch.</p>
           <p>
@@ -412,7 +414,7 @@ const HausKaufenOhneZinsen = () => (
           <p>Das Modell heißt abnehmende Musharaka. Musharaka bedeutet Partnerschaft: Du und dein Partner kaufen das Haus gemeinsam.</p>
           <p>Bringt dein Partner 80 % ein, zahlst du ihm Miete für diese 80 %. Gleichzeitig kaufst du ihm Anteile ab, und deine Miete sinkt entsprechend.</p>
           <p>Das läuft, bis dir 100 % gehören und deinem Partner 0 %. Die Mietzahlungen sind der Gewinn des Geldgebers.</p>
-          <p>Hourani nennt es keine klassische Art, ein Haus zu finanzieren. In England laufen nach seinen Worten Projekte mit diesem Modell sehr erfolgreich.</p>
+          <p>Es ist keine klassische Art, ein Haus zu finanzieren. In England laufen nach Aussage eines Gelehrten Projekte mit diesem Modell sehr erfolgreich.</p>
           <p>Der Grund, warum viele Gelehrte dieses Modell bevorzugen: Der Geldgeber ist die ganze Zeit wirklich Miteigentümer.</p>
           <p>Sinkt der Wert des Hauses, trifft es ihn mit. Er trägt echtes Risiko, und deshalb darf er auch verdienen.</p>
           <p>Diese Punkte entscheiden, ob das Modell hält, was der Name verspricht:</p>
@@ -422,7 +424,7 @@ const HausKaufenOhneZinsen = () => (
             <li>Nein: Der Geldgeber darf dich nicht drängen oder zwingen, Anteile abzukaufen.</li>
             <li>Ja: Es ist auch der Bedeutung nach eine Partnerschaft, ihr teilt Gewinn und Verlust.</li>
           </ul>
-          <p>Eine Genossenschaft nennt Hourani als weitere mögliche Art. Auch die deutsche Baugenossenschaft ist ein verwandter Gedanke, wenn auch ohne islamische Prüfung.</p>
+          <p>Als weitere mögliche Art nennt ein Gelehrter eine Genossenschaft. Auch die deutsche Baugenossenschaft ist ein verwandter Gedanke, wenn auch ohne islamische Prüfung.</p>
           <p>Wirst du zahlungsunfähig, landest du nach seinen Worten nicht auf der Straße, weil Partner Gewinn und Verlust teilen.</p>        </Fliesstext>
       </section>
 
@@ -446,7 +448,7 @@ const HausKaufenOhneZinsen = () => (
             </li>
           </ol>
           <p>Sie erlaubt höchstens eine Immobilie für den eigenen Gebrauch. Die Notwendigkeit muss abgeschätzt werden und verhältnismäßig sein.</p>
-          <p>Hourani nennt sie ein Werkzeug für eine Person, die sich wirklich in einer Notlage befindet. Ein qualifizierter Gelehrter muss dafür Gegenfragen stellen.</p>
+          <p>Ein Gelehrter nennt sie ein Werkzeug für eine Person, die sich wirklich in einer Notlage befindet. Ein qualifizierter Gelehrter muss dafür Gegenfragen stellen.</p>
           <p>Ein Beispiel aus der Praxis: In Frankfurt kündigte ein Vermieter den Mietvertrag, weil die Familie das fünfte Kind bekommen hatte. Der Gelehrte, der den Fall prüfte, hielt die Härte für gegeben.</p>
           <p>Die Auflage lautete, so schnell wie möglich abzubezahlen. Das ist der Unterschied zwischen einer geprüften Ausnahme und einem Freibrief.</p>
           <p>Wer sich ungeprüft auf die Fatwa beruft, hat keine Ausnahme in der Hand, sondern nur einen Zinsvertrag.</p>
@@ -457,7 +459,7 @@ const HausKaufenOhneZinsen = () => (
       <section>
         <H2 id={H.deutschland.id}>{H.deutschland.text}</H2>
         <Fliesstext>
-          <p>Nicht als fertige halale Lösung. Sheikh Ibrahim Hourani kennt Stand September 2025 keine Halal-Alternative für eine Immobilienfinanzierung in Deutschland.</p>
+          <p>Nicht als fertige halale Lösung. Ein Gelehrter kennt Stand September 2025 keine Halal-Alternative für eine Immobilienfinanzierung in Deutschland.</p>
           <p>Auch von einem Kreditinstitut wie einer Bank kenne er keine, ein Haus halal zu finanzieren. Er nennt es eine Aussage nach seinem Wissensstand.</p>
           <p>Wir haben zu den Anbietern, die sich islamisch nennen, noch keine geprüften Konditionen. Sobald wir sie haben, findest du sie hier im Vergleich.</p>
         </Fliesstext>
@@ -476,7 +478,7 @@ const HausKaufenOhneZinsen = () => (
       <section>
         <H2 id={H.raten.id}>{H.raten.text}</H2>
         <Fliesstext>
-          <p>Ja. Ein Ratenkauf zwischen zwei Privatpersonen ist nach Hourani halal, weil es Geld gegen Ware ist und nur zwei Personen beteiligt sind.</p>
+          <p>Ja. Ein Ratenkauf zwischen zwei Privatpersonen ist nach einem Gelehrten halal, weil es Geld gegen Ware ist und nur zwei Personen beteiligt sind.</p>
           <p>Er berichtet von einem kleinen Reihenhaus in Gelsenkirchen für 260.000 Euro. Käufer und Verkäufer einigten sich auf Raten über fünf Jahre.</p>
           <p>Er sagt aber auch: Das ist eine Möglichkeit, die selten ist. Wie viele Hausbesitzer kennst du, die gerade ihr Haus verkaufen wollen?</p>
           <p>Oft verkaufen Großimmobilieninvestoren über Maklerbüros, und die haben keine Lust, jahrelang auf ihr Geld zu warten. Auch im Erbfall wollen viele das Geld sofort haben.</p>
@@ -533,9 +535,9 @@ const HausKaufenOhneZinsen = () => (
           </p>
           <p>Welcher Weg besser ist, hängt an deiner Miete, deinem Ort und deinem Einkommen. Rechne es einmal ehrlich durch.</p>
           <p>
-            Hourani sagt dazu: In Deutschland haben Mieter manchmal mehr Rechte als Vermieter. Wirtschaftlich sei es vielleicht sogar dümmer, ein Haus für den Eigenbedarf zu kaufen.
+            Ein Gelehrter sagt dazu: In Deutschland haben Mieter manchmal mehr Rechte als Vermieter. Wirtschaftlich sei es vielleicht sogar dümmer, ein Haus für den Eigenbedarf zu kaufen.
           </p>
-          <p>Wer zur Miete wohnt, ist nicht schlechter gestellt. Den Druck, unbedingt zu kaufen, nennt Hourani oft familiär und gesellschaftlich.</p>
+          <p>Wer zur Miete wohnt, ist nicht schlechter gestellt. Den Druck, unbedingt zu kaufen, nennt er oft familiär und gesellschaftlich.</p>
           <p>
             Die Gebäudeversicherung ist beim Hauskauf die nächste Frage, mehr dazu unter <TL to="/blog/sind-versicherungen-haram">{beitragName("/blog/sind-versicherungen-haram")}</TL>. Wie du als Anfänger anfängst, steht unter{" "}
             <TL to="/blog/halal-investieren">Halal investieren in 2026: der komplette Guide für Anfänger</TL>.

@@ -141,8 +141,15 @@ describe("/blog/ertraege-reinigen", () => {
     expect(t).toContain("Was bedeutet Aktienbereinigung?");
     expect(t).toContain("Wie viel Prozent muss ich bereinigen?");
     expect(t).toContain("Bei Gold, Silber und Sukuk stellt sich die Frage in der Regel gar nicht");
-    expect(t).toContain("Viele Gelehrte schließen ehrenhafte Zwecke aus, Hourani nennt den Bau einer Moschee und Korankopien.");
+    expect(t).toContain("Viele Gelehrte schließen ehrenhafte Zwecke aus, einer nennt den Bau einer Moschee und Korankopien.");
     const h = [...c.querySelectorAll("h2")].find((x) => x.textContent === "Wohin geht das unreine Geld?")!;
     expect(nb(h.parentElement!.querySelector("p")!.textContent)).toMatch(/^An Arme, etwa als Essen und Trinken/);
+  });
+
+  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der volle Name höchstens dreimal", () => {
+    const t = nb(zeige().textContent);
+    expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast, Folge/);
+    expect((t.match(/Sheikh Ibrahim Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
+    expect((t.match(/Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
   });
 });

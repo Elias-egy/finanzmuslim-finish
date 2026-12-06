@@ -166,4 +166,10 @@ describe("/blog/nisab", () => {
     expect(t).toContain("ein Viertel");
     expect(t).not.toMatch(/30 Prozent|× 30 %/);
   });
+
+  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der volle Name höchstens dreimal", () => {
+    const t = nb(zeige().textContent);
+    expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|von Minute|ilmCast, Folge/);
+    expect((t.match(/Sheikh Ibrahim Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
+  });
 });

@@ -106,31 +106,31 @@ const FAELLE: { schluessel: string; fall: string; einordnung: string; warum: str
     schluessel: "forex",
     fall: "Forex und Daytrading",
     einordnung: "Glücksspiel",
-    warum: "Sheikh Ibrahim Hourani nennt Forex ein Casino, in das du zum Wetten gehst. Eine Strategie ändert das nicht: Auch Poker spielt man strategisch.",
+    warum: "Forex ist nach einem Gelehrten ein Casino, in das du zum Wetten gehst. Eine Strategie ändert das nicht: Auch Poker spielt man strategisch.",
   },
   {
     schluessel: "cfd",
     fall: "Optionen, Futures und CFDs",
     einordnung: "Maysir",
-    warum: "Hourani nennt Optionen, Futures und CFDs haram, CFDs dazu eine Spekulation in einer Wette. Gewettet wird auf eine Kursbewegung, ohne dass jemand die Sache besitzt.",
+    warum: "Ein Gelehrter nennt Optionen, Futures und CFDs haram, CFDs dazu eine Spekulation in einer Wette. Gewettet wird auf eine Kursbewegung, ohne dass jemand die Sache besitzt.",
   },
   {
     schluessel: "short",
     fall: "Wetten auf fallende Kurse",
     einordnung: "Glücksspiel",
-    warum: "Wer darauf wettet, verdient daran, dass die eigentlichen Aktionäre verlieren. Hourani nennt das einfach nur Glücksspiel.",
+    warum: "Wer darauf wettet, verdient daran, dass die eigentlichen Aktionäre verlieren. Ein Gelehrter nennt das einfach nur Glücksspiel.",
   },
   {
     schluessel: "meme",
     fall: "Meme-Coins",
     einordnung: "Maysir",
-    warum: "Hourani nennt Meme-Coins Spielspaß, auf den man setzt und wettet. Die einen gewinnen durch den Verlust der anderen.",
+    warum: "Meme-Coins sind nach einem Gelehrten Spielspaß, auf den man setzt und wettet. Die einen gewinnen durch den Verlust der anderen.",
   },
   {
     schluessel: "aktien",
     fall: "Aktien kaufen",
     einordnung: "Nicht das Urteil des Glücksspiels",
-    warum: "Hourani sagt ausdrücklich, dass der Aktienkauf nicht das Urteil von Glücksspiel hat. Ob die Firma geprüft ist, ist eine eigene Frage.",
+    warum: "Ein Gelehrter sagt ausdrücklich, dass der Aktienkauf nicht das Urteil von Glücksspiel hat. Ob die Firma geprüft ist, ist eine eigene Frage.",
   },
   {
     schluessel: "gewinnspiel",
@@ -142,7 +142,7 @@ const FAELLE: { schluessel: string; fall: string; einordnung: string; warum: str
     schluessel: "versicherung",
     fall: "Versicherungen",
     einordnung: "Kommt darauf an",
-    warum: "Hourani nennt Glücksspiel die höchste Form von Gharar und das Geschäft der Versicherung wirkliches Zocken. Bei Pflichtversicherungen kann man ein Auge zudrücken.",
+    warum: "Glücksspiel ist die höchste Form von Gharar. Das Geschäft der Versicherung nennt ein Gelehrter wirkliches Zocken. Bei Pflichtversicherungen kann man nach ihm ein Auge zudrücken.",
   },
 ];
 
@@ -170,21 +170,21 @@ export const FRAGEN: Frage[] = [
     frage: "Ist Aktienhandel Glücksspiel?",
     antwort: [
       "Der Kauf von Anteilen an einer geprüften Firma ist kein Glücksspiel, weil du Miteigentümer wirst.",
-      "Hourani sagt ausdrücklich, dass der Aktienkauf nicht das Urteil von Glücksspiel hat; sehr fragwürdig nennt er, wie manche Anleger sich dabei verhalten.",
+      "Ein Gelehrter sagt ausdrücklich, dass der Aktienkauf nicht das Urteil von Glücksspiel hat; sehr fragwürdig nennt er, wie manche Anleger sich dabei verhalten.",
     ],
   },
   {
     frage: "Sind Optionen, Futures und CFDs Maysir?",
     antwort: [
       <>
-        Hourani nennt Optionen, Futures und CFDs haram, CFDs dazu eine Spekulation in einer Wette. Mehr dazu unter <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
+        Ein Gelehrter nennt Optionen, Futures und CFDs haram, CFDs dazu eine Spekulation in einer Wette. Mehr dazu unter <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
       </>,
     ],
   },
   {
     frage: "Warum ist eine Wette auf fallende Kurse besonders kritisch?",
     antwort: [
-      "Weil du daran verdienst, dass die eigentlichen Aktionäre alles verlieren. Hourani nennt das einfach nur Glücksspiel.",
+      "Weil du daran verdienst, dass die eigentlichen Aktionäre alles verlieren. Ein Gelehrter nennt das einfach nur Glücksspiel.",
     ],
   },
   {
@@ -299,7 +299,7 @@ const Maysir = () => (
             <li>Maysir heißt Glücksspiel: Einsatz, Zufall und der Gewinn des einen ist der Verlust des anderen.</li>
             <li>Lotto, Sportwetten und Casino sind der klare Fall.</li>
             <li>Der Aktienkauf hat nicht das Urteil des Glücksspiels. Fragwürdig kann das Verhalten sein.</li>
-            <li>Optionen, Futures und CFDs nennt Hourani haram, Forex und Wetten auf fallende Kurse Glücksspiel.</li>
+            <li>Optionen, Futures und CFDs nennt ein Gelehrter haram, Forex und Wetten auf fallende Kurse Glücksspiel.</li>
             <li>Neben dem Vertrag ist die Sucht ein eigener Kritikpunkt.</li>
           </ul>
         </Fliesstext>
@@ -311,7 +311,7 @@ const Maysir = () => (
       <section>
         <H2 id={H.sportwetten.id}>{H.sportwetten.text}</H2>
         <Fliesstext>
-          <p>Wetten zählen zum Glücksspiel, und das lehnt der Islam laut Sheikh Ibrahim Hourani kategorisch ab. Er macht es zu einer der großen Sünden.</p>
+          <p>Wetten zählen zum Glücksspiel, und das lehnt der Islam laut einem Gelehrten kategorisch ab. Der Islam macht es zu einer der großen Sünden.</p>
           <p>Zwei Dinge müssen zusammenkommen: ein Einsatz und ein Zufall, der über den Ausgang entscheidet. Manche Rechtsschulen verlangen zusätzlich eine Wettkampfform.</p>
         </Fliesstext>
       </section>
@@ -327,7 +327,7 @@ const Maysir = () => (
           <p>Das Grundmuster: Es wird ein Einsatz gegeben, der Zufall entscheidet, und eine Person geht komplett leer aus, die andere komplett als Gewinner.</p>
           <p>Bei den Schafiiten gilt das Kriterium: Immer wenn es mit Einsatz ist und der Gewinner alles bekommt, zählt es dazu.</p>
           <p>
-            Maysir und <TL to="/blog/gharar">Gharar</TL> treten oft zusammen auf. Gharar ist Unklarheit im Vertrag, Maysir ist der Wettcharakter. Glücksspiel nennt Hourani die höchste Form von Gharar.
+            Maysir und <TL to="/blog/gharar">Gharar</TL> treten oft zusammen auf. Gharar ist Unklarheit im Vertrag, Maysir ist der Wettcharakter. Glücksspiel ist die höchste Form von Gharar.
           </p>
         </Fliesstext>
       </section>
@@ -335,7 +335,7 @@ const Maysir = () => (
       <section>
         <H2 id={H.lotto.id}>{H.lotto.text}</H2>
         <Fliesstext>
-          <p>Ja, Lotto ist Glücksspiel. Lotterien nennt Sheikh Ibrahim Hourani zusammen mit Spielotheken und Wetten als heutige Form davon.</p>
+          <p>Ja, Lotto ist Glücksspiel. Lotterien zählen zusammen mit Spielotheken und Wetten zu den heutigen Formen davon.</p>
           <p>Die Merkmale von Glücksspiel stehen oben unter „Was ist Maysir?“.</p>
         </Fliesstext>
       </section>
@@ -377,7 +377,7 @@ const Maysir = () => (
         <H2 id={H.sucht.id}>{H.sucht.text}</H2>
         <Fliesstext>
           <p>Beim Glücksspiel wird nicht nur der Vertrag kritisiert, sondern auch das, was es mit Menschen macht.</p>
-          <p>Hourani sagt, man sieht Leute, die ihr komplettes Geld verloren haben, ihre Familie und ihren Verstand durch diese Sucht.</p>
+          <p>Ein Gelehrter sagt, man sieht Leute, die ihr komplettes Geld verloren haben, ihre Familie und ihren Verstand durch diese Sucht.</p>
           <p>Auch bei neuen Anlegern sieht er ein krasses Suchtverhalten, als ob sie ins Casino gehen.</p>
         </Fliesstext>
       </section>
@@ -385,10 +385,10 @@ const Maysir = () => (
       <section>
         <H2 id={H.wette.id}>{H.wette.text}</H2>
         <Fliesstext>
-          <p>Der Aktienkauf bekommt nicht das Urteil des Glücksspiels. Es bleibt ein zulässiger Vertrag. Die Art und Weise, wie Menschen sich dabei verhalten, nennt Hourani sehr fragwürdig.</p>
+          <p>Der Aktienkauf bekommt nicht das Urteil des Glücksspiels. Es bleibt ein zulässiger Vertrag. Die Art und Weise, wie Menschen sich dabei verhalten, nennt ein Gelehrter sehr fragwürdig.</p>
           <p>Er beschreibt es so: Wer neu in Aktien geht, ist ständig am Handy, schaut auf Charts und versucht Analysen. Das ist wie so eine Art Glücksspiel.</p>
           <p>
-            Bei Wetten auf fallende Kurse ist es anders. Hourani nennt sie einfach nur Glücksspiel. Mehr zu Anteilen an Firmen steht unter <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL>
+            Bei Wetten auf fallende Kurse ist es anders. Er nennt sie einfach nur Glücksspiel. Mehr zu Anteilen an Firmen steht unter <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL>
           </p>
         </Fliesstext>
       </section>

@@ -151,22 +151,22 @@ describe("/blog/halal-aktien", () => {
     expect(FREEBIE_SEITE).toBe("/vorlagen/top-100-halal-aktien/voll-8mq4");
   });
 
-  it("Religiöse Sätze: jedes halal und haram trägt seine Zuschreibung (Hourani mit Folge und Zeit oder der Prüfer Musaffa), die Seite urteilt nicht selbst, keine Grenzwerte", () => {
+  it("Religiöse Sätze: jedes halal und haram trägt seine Zuschreibung (Hourani, „nach ihm“, „er“ oder ein Gelehrter, ohne Folge und Zeit im Text, oder der Prüfer Musaffa), die Seite urteilt nicht selbst, keine Grenzwerte", () => {
     const c = zeige();
     const t = nb(text(c).textContent);
     expect(t).toContain("Selbst prüfen musst du nicht. Ein zertifizierter Halal ETF macht das für dich, bei einzelnen Aktien hilft eine App.");
     expect(t).toContain("Bei CFDs und Optionen besitzt du nichts. Beim Hebel leiht dir der Broker Geld gegen Zins.");
     expect(t).not.toMatch(/Fatwa der Seite.*Fatwa der Seite|IIFA|Schuldenquote|\d+\s?%\s?Schulden|Prozent der Einnahmen|Toleranz/i);
     expect(t).not.toMatch(/Erst wenn beides passt, ist die Aktie halal|damit haram|Darum fällt beides weg|Kauf sie nicht/);
-    // Jeder Absatz mit „haram“ oder „halal nennt“ nennt Hourani und Folge mit Zeit; Absätze mit „ist halal/haram“ nennen Prüfer oder Hourani
+    // Jeder Absatz mit „haram“ oder „halal nennt“ nennt Hourani, „nach ihm“, „er“ oder einen Gelehrten (Folge und Zeit stehen als Kommentar im Code, SEO110-01); Absätze mit „ist halal/haram“ nennen Prüfer oder Hourani
     for (const p of text(c).querySelectorAll("p, li")) {
       if (p.closest("table, figure")) continue;
       const kopie = p.cloneNode(true) as Element;
       kopie.querySelectorAll("a").forEach((x) => x.remove());
       const s = nb(kopie.textContent);
       if (/\bharam\b|nennt er die Aktie halal/i.test(s)) {
-        expect(s, s).toMatch(/Sheikh Ibrahim Hourani/);
-        expect(s, s).toMatch(/Folge \d+, \d\d:\d\d:\d\d/);
+        expect(s, s).toMatch(/Sheikh Ibrahim Hourani|nach ihm|nennt er die Aktie halal|einem Gelehrten/);
+        expect(s, s).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d/);
       }
       if (/\b(ist|sind) (eine )?(halal|haram)\b/i.test(s) && !/Aktie ist halal\?|Ob sie halal ist|Halal Aktien sind Aktien von Firmen, die ein Prüfer/.test(s)) {
         expect(s, s).toMatch(/Sheikh Ibrahim Hourani|Prüfer|Musaffa/);
@@ -288,5 +288,11 @@ describe("/blog/halal-aktien", () => {
     expect(typ("BreadcrumbList").itemListElement.map((e: { name: string }) => e.name)).toEqual(["Start", "Blog", TITEL]);
     expect(typ("Person")).toBeTruthy();
     expect(typ("Organization")).toBeTruthy();
+  });
+
+  it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im sichtbaren Text, der volle Name höchstens dreimal", () => {
+    const t = nb(zeige().textContent);
+    expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast/);
+    expect(t.split("Sheikh Ibrahim Hourani").length - 1).toBeLessThanOrEqual(3);
   });
 });

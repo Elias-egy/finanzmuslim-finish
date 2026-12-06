@@ -151,4 +151,10 @@ describe("/blog/sind-versicherungen-haram", () => {
     expect(w, `Wörter: ${w}`).toBeGreaterThanOrEqual(2300);
     expect(w, `Wörter: ${w}`).toBeLessThanOrEqual(3600);
   });
+
+  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der volle Name höchstens dreimal", () => {
+    const t = nb(zeige().textContent);
+    expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|von Minute|ilmCast, Folge/);
+    expect((t.match(/Sheikh Ibrahim Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
+  });
 });

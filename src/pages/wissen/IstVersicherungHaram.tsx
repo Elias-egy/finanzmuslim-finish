@@ -773,9 +773,10 @@ const IstVersicherungHaram = () => (
           <p>
             <strong>Freiwillig ist, was du dazukaufst.</strong> Eine Zahnzusatzversicherung schließt du freiwillig ab. Die private Krankenversicherung ist freiwillig.
           </p>
+          {/* Fundstelle im eigenen Video: Video ab Minute 19:10 (s=1150) */}
           <p>
             Wer sie wählt, um Geld zu sparen, schließt freiwillig ab, und dafür gilt das Urteil für freiwillige Versicherungen. So erkläre ich es im{" "}
-            <VideoLink s={1150}>Video ab Minute 19:10</VideoLink>.
+            <VideoLink s={1150}>Video an dieser Stelle</VideoLink>.
           </p>
         </Fliesstext>
       </section>
@@ -887,16 +888,18 @@ const IstVersicherungHaram = () => (
         </Fliesstext>
         <Topfbild />
         <Fliesstext>
+          {/* Fundstelle im eigenen Video: Video ab Minute 27:10 (s=1630) */}
           <p>
             Ein Anbieter aus Luxemburg hat es mit einer Lebensversicherung versucht und um 2018 aufgehört, weil kaum jemand sie wollte. Auch ich sage im{" "}
-            <VideoLink s={1630}>Video ab Minute 27:10</VideoLink>: Eine Alternative zur üblichen Versicherung gibt es hier nicht.
+            <VideoLink s={1630}>Video an dieser Stelle</VideoLink>: Eine Alternative zur üblichen Versicherung gibt es hier nicht.
           </p>
           <p>
             Große Versicherer bieten Takaful nur im Ausland an. Eine Versicherung auf Gegenseitigkeit gibt es hier nur sehr vereinzelt, etwa als Sterbekasse in einem Verein. Ob der Aufbau stimmt,
             klärst du mit einem Gelehrten.
           </p>
+          {/* Fundstelle im eigenen Video: Das erkläre ich im Video von Minute 2:36 bis 3:02 (s=156) */}
           <p>
-            Man braucht nicht für alles eine Takaful, man soll auf Allah vertrauen (Tawakkul). Das erkläre ich im Video von Minute 2:36 bis 3:02.
+            Man braucht nicht für alles eine Takaful, man soll auf Allah vertrauen (Tawakkul). Das erkläre ich im <VideoLink s={156}>Video an dieser Stelle</VideoLink>.
           </p>
           <p>
             Mehr zum unsicheren Vertrag steht unter{" "}

@@ -74,7 +74,7 @@ const ORDER_NR_EINS = euroZeichen(String(NR_EINS.werte.orderkosten ?? ""));
 const ZINS_NR_EINS = zinsHinweis("depot", NR_EINS) ?? "";
 const NR_EINS_HALAL_ETF = anzahl(NR_EINS, "halalEtfsFonds");
 const START = sparplanStart();
-/** Quelle der Aussagen zu halal und haram (ilmCast, ~/hourani/positionen/aktien.md), jede Aussage trägt Folge und Zeit. */
+/** Quelle der Aussagen zu halal und haram (ilmCast, ~/hourani/positionen/aktien.md). Folge und Zeit stehen als Kommentar über dem jeweiligen Satz, nicht im sichtbaren Text (Elias SEO110-01). */
 const HOURANI = "Sheikh Ibrahim Hourani";
 const nennen = (l: string[]) => (l.length <= 1 ? (l[0] ?? "") : `${l.slice(0, -1).join(", ")} und ${l[l.length - 1]}`);
 
@@ -264,7 +264,7 @@ const HalalAktien = () => (
         <Fliesstext>
           <ul>
             <li>
-              <strong>Zwei Schritte je Firma:</strong> nach {HOURANI} zählt erst das Geschäft, dann wie die Firma mit Geld umgeht.
+              <strong>Zwei Schritte je Firma:</strong> nach einem Gelehrten zählt erst das Geschäft, dann wie die Firma mit Geld umgeht.
             </li>
             <li>
               <strong>Meine Liste:</strong> {LISTE_ANZAHL} Aktien, einzeln geprüft laut Musaffa, Stand {PRUEFSTAND}. Hier siehst du {AUSZUG_ANZAHL} davon.
@@ -276,7 +276,7 @@ const HalalAktien = () => (
               <strong>Depot:</strong> {NR_EINS.name} liegt in unserem Vergleich vorn, die Order kostet {ORDER_NR_EINS}.
             </li>
             <li>
-              <strong>Was nach {HOURANI} wegfällt:</strong> Hebel, der Kredit des Brokers, Optionen, Futures und Swaps.
+              <strong>Was nach einem Gelehrten wegfällt:</strong> Hebel, der Kredit des Brokers, Optionen, Futures und Swaps.
             </li>
           </ul>
         </Fliesstext>
@@ -288,9 +288,12 @@ const HalalAktien = () => (
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
-          <p>Eine Aktie ist ein Anteil an einer Firma. Ob sie halal ist, hängt nach {HOURANI} an zwei Schritten (ilmCast, Folge 18, 00:59:08).</p>
-          <p>Der erste Schritt ist das Geschäft: Eine Aktie kaufst du nur von einer Firma, deren Geschäft erlaubt ist. Als Beispiele nennt {HOURANI} Banken, Versicherungen, Alkohol, Tabak und Waffen (Folge 18, 00:19:56).</p>
-          <p>Der zweite Schritt ist der Umgang mit Geld: etwa wie viele Schulden mit Zinsen die Firma hat. Passt beides, nennt {HOURANI} die Aktie halal (Folge 18, 01:23:57). Prüfer wie Musaffa prüfen nach den AAOIFI-Kriterien.</p>
+          {/* (ilmCast, Folge 18, 00:59:08) */}
+          <p>Eine Aktie ist ein Anteil an einer Firma. Ob sie halal ist, hängt nach {HOURANI} an zwei Schritten.</p>
+          {/* (Folge 18, 00:19:56) */}
+          <p>Der erste Schritt ist das Geschäft: Eine Aktie kaufst du nur von einer Firma, deren Geschäft erlaubt ist. Als Beispiele nennt er Banken, Versicherungen, Alkohol, Tabak und Waffen.</p>
+          {/* (Folge 18, 01:23:57) */}
+          <p>Der zweite Schritt ist der Umgang mit Geld: etwa wie viele Schulden mit Zinsen die Firma hat. Passt beides, nennt er die Aktie halal. Prüfer wie Musaffa prüfen nach den AAOIFI-Kriterien.</p>
           <p>
             Ob Aktien überhaupt erlaubt sind, beantwortet <TL to="/blog/sind-aktien-haram">{TITEL_SIND_AKTIEN_HARAM}</TL>.
           </p>
@@ -379,9 +382,12 @@ const HalalAktien = () => (
         <Fliesstext>
           <p>Wenn du mit Traden Aktien kaufen meinst: im selben Depot, das laut Anbieter ohne Zinsen läuft, nur ohne Hebel und ohne Kredit des Brokers.</p>
           <p>Bei CFDs und Optionen besitzt du nichts. Beim Hebel leiht dir der Broker Geld gegen Zins.</p>
-          <p>Den Hebel nennt {HOURANI} haram, nach ihm einstimmig unter den Gelehrten (ilmCast, Folge 17, 00:16:02).</p>
-          <p>Manche Broker leihen dir Geld auf dein Depot, als Wertpapierkredit oder Margin. Das ist ein Darlehen mit Zinsen, nach {HOURANI} haram (Folge 18, 01:18:56).</p>
-          <p>Optionen, Futures und Swaps sind nach {HOURANI} haram, nach seiner Aussage einstimmig (Folge 18, 01:15:04). Das gilt auch, wenn dein Broker sie anbietet.</p>
+          {/* (ilmCast, Folge 17, 00:16:02) */}
+          <p>Den Hebel nennt {HOURANI} haram, nach ihm einstimmig unter den Gelehrten.</p>
+          {/* (Folge 18, 01:18:56) */}
+          <p>Manche Broker leihen dir Geld auf dein Depot, als Wertpapierkredit oder Margin. Das ist ein Darlehen mit Zinsen, nach ihm haram.</p>
+          {/* (Folge 18, 01:15:04) */}
+          <p>Optionen, Futures und Swaps sind nach ihm haram, nach seiner Aussage einstimmig. Das gilt auch, wenn dein Broker sie anbietet.</p>
         </Fliesstext>
       </section>
 

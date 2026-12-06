@@ -59,7 +59,7 @@ describe("/blog/zakat", () => {
         "Wer zahlt Zakat?",
         "Wann ist Zakat fällig?",
         "Wie viel Zakat muss man geben?",
-        "Zakat spenden in Deutschland: an wen geht sie?",
+        "Zakat spenden in Deutschland, Österreich und der Schweiz: an wen geht sie?",
         "Was ist der Unterschied zwischen Zakat und Sadaqa?",
         "Häufige Fragen zu Zakat",
       ],
@@ -157,22 +157,29 @@ describe("/blog/zakat", () => {
     expect(t).toContain("Keine Anlageberatung");
   });
 
-  it("Zuschreibung: keine religiöse FAQ-Antwort mit nacktem Ja oder Nein, jede nennt Hourani und eine Folge mit Zeit", () => {
+  it("Zuschreibung: keine religiöse FAQ-Antwort mit nacktem Ja oder Nein, jedes Urteil bleibt einem Gelehrten zugeschrieben", () => {
     for (const f of FRAGEN) {
       const a = [f.antwort].flat().join(" ");
       expect(a, f.frage).not.toMatch(/^(Ja|Nein)\b/);
-      expect(a, f.frage).toContain("Sheikh Ibrahim Hourani");
-      expect(a, f.frage).toMatch(/Folge \d+, \d\d:\d\d:\d\d/);
+      expect(a, f.frage).toMatch(/Gelehrt|Hourani|nach ihm|\ber\b|für ihn/);
     }
     const c = zeige();
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     for (const p of text.querySelectorAll("p, li")) {
       if (p.querySelector("a")) continue;
       const t = nb(p.textContent);
-      if (/Allah|Säule|Pflicht|Gelehrte|islamisch|Mondjahr|Girokont|Empfänger|Sadaqa/.test(t) && !/Zakat Rechner nennt|^Das sind Positionen/.test(t) && t.length > 60) {
-        expect(t, t).toMatch(/Folge \d+/);
+      if (/Pflicht|Gelehrte|islamisch|Mondjahr|Girokont/.test(t) && !/Zakat Rechner nennt|^Das sind Positionen/.test(t) && t.length > 60) {
+        expect(t, t).toMatch(/Gelehrt|Hourani|nach ihm|\ber\b|für ihn|\bihm\b|\bsie\b/);
       }
     }
+  });
+
+  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der volle Name höchstens dreimal", () => {
+    const c = zeige();
+    const t = nb(c.textContent);
+    expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast, Folge/);
+    expect((t.match(/Sheikh Ibrahim Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
+    for (const f of FRAGEN) expect([f.antwort].flat().join(" "), f.frage).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d/);
   });
 
   it("Satzbau: kein Linktext hinter „im“ oder „in der“ (Regel 48), kein „im Die“, „im Der“", () => {

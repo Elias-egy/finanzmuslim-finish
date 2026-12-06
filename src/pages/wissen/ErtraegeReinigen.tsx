@@ -125,14 +125,14 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Zählt das weitergegebene Geld als Sadaqa?",
     antwort: [
-      "Nein. Hourani sagt: Man sagt zwar, das ist eine Spende, aber es gilt nicht als Sadaqa für die Person, sondern sie gibt das einfach weg.",
+      "Nein. Ein Gelehrter sagt: Man sagt zwar, das ist eine Spende, aber es gilt nicht als Sadaqa für die Person, sondern sie gibt das einfach weg.",
       "Auf die Zakat rechnest du es auch nicht an. Beides sind verschiedene Dinge.",
     ],
   },
   {
     frage: "Darf ich Zinsen für den Bau einer Moschee spenden?",
     antwort: [
-      "Nein. Nach Houranis Worten darf das Geld nicht für ehrenhafte Zwecke gespendet werden, also nicht für den Bau einer Moschee und nicht für Korankopien.",
+      "Nein. Nach Sheikh Ibrahim Hourani darf das Geld nicht für ehrenhafte Zwecke gespendet werden, also nicht für den Bau einer Moschee und nicht für Korankopien.",
       "Möglich sind Essen und Trinken für Arme oder Verbrauchsgüter wie Seife und Toilettenpapier.",
     ],
   },
@@ -140,7 +140,7 @@ export const FRAGEN: Frage[] = [
     frage: "Wer muss bei Aktien das unreine Geld abführen?",
     antwort: [
       "Zuerst die Firma. Sie darf Haram-Einkünfte nicht behalten.",
-      "Tut sie es nicht, muss der Aktionär das Haram-Geld abführen, sagt Hourani.",
+      "Tut sie es nicht, muss der Aktionär das Haram-Geld abführen, sagt ein Gelehrter.",
     ],
   },
   {
@@ -295,7 +295,7 @@ const ErtraegeReinigen = () => (
       <section>
         <H2 id={H.zinsen.id}>{H.zinsen.text}</H2>
         <Fliesstext>
-          <p>Du gibst sie weiter. Sheikh Ibrahim Hourani nennt Zinsen das sündhafte Geld, das einem islamisch gesehen nicht zusteht. Man nimmt das und man gibt das weiter.</p>
+          <p>Du gibst sie weiter. Ein Gelehrter nennt Zinsen das sündhafte Geld, das einem islamisch gesehen nicht zusteht. Man nimmt das und man gibt das weiter.</p>
           <p>Gegeben wird es nicht als Sadaqa. Man sagt zwar, das ist eine Spende, aber sie gilt nicht als Sadaqa für die Person. Sie gibt das einfach weg.</p>
           <p>
             Ob du ein Zinskonto behalten darfst, steht unter <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>. Wie du dein Konto umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">Girokonto ohne Zinsen</TL>.
@@ -307,7 +307,7 @@ const ErtraegeReinigen = () => (
         <H2 id={H.wohin.id}>{H.wohin.text}</H2>
         <Fliesstext>
           <p>An Arme, etwa als Essen und Trinken, oder für Verbrauchsgüter wie Toilettenpapier und Seife für die Moschee, dann ist das Geld weg. Nicht für ehrenhafte Zwecke.</p>
-          <p>Viele Gelehrte schließen ehrenhafte Zwecke aus, Hourani nennt den Bau einer Moschee und Korankopien.</p>
+          <p>Viele Gelehrte schließen ehrenhafte Zwecke aus, einer nennt den Bau einer Moschee und Korankopien.</p>
           <p>Nicht auf die Zakat anrechnen. Beides sind verschiedene Dinge.</p>
           <p>Keine Spendenquittung nutzen, wenn du dadurch Steuern sparst. Dann hättest du wieder einen Vorteil davon.</p>
           <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
@@ -321,9 +321,9 @@ const ErtraegeReinigen = () => (
       <section>
         <H2 id={H.warum.id}>{H.warum.text}</H2>
         <Fliesstext>
-          <p>Macht eine Firma neben ihrem Geschäft anderswo Geld, fließt das auch in deine Dividende, sagt Hourani. Als Aktionär besitzt du einen Teil von jedem kleinen Punkt der Firma.</p>
+          <p>Macht eine Firma neben ihrem Geschäft anderswo Geld, fließt das auch in deine Dividende, sagt ein Gelehrter. Als Aktionär besitzt du einen Teil von jedem kleinen Punkt der Firma.</p>
           <p>Darum gilt der AAOIFI-Standard von 2006. Haram-Einkünfte dürfen höchstens 5 % aller Einkünfte sein, Zinskredite und zinsbringende Anlagen je höchstens 30 % des Marktkapitalisierungswerts.</p>
-          <p>Die Grenze ändert nichts am unreinen Geld. Hourani sagt: Haram-Geld dürfen sie nicht behalten, es muss weggegeben werden.</p>
+          <p>Die Grenze ändert nichts am unreinen Geld. Ein Gelehrter sagt: Haram-Geld dürfen sie nicht behalten, es muss weggegeben werden.</p>
           <p>Die fünf Prozent sind eine Toleranz beim Kauf, kein Freibrief beim Behalten.</p>
           <p>Warum überhaupt eine Toleranz? Weil sonst fast keine Aktie übrig bliebe. Ein Grundsatz der Gelehrten ist, dass Kleinigkeiten übersehen werden, die man nicht vermeiden kann.</p>
           <p>Manche Gelehrte sind strenger und lassen bei Zinsen gar keine Toleranz zu. Wer ihnen folgt, kauft solche Aktien nicht.</p>
@@ -341,7 +341,7 @@ const ErtraegeReinigen = () => (
         <H2 id={H.wer.id}>{H.wer.text}</H2>
         <Fliesstext>
           <p>Zuerst die Firma. Sie ist verpflichtet, das Haram-Geld wegzugeben, denn es ist Haram-Geld und sie darf es nicht behalten.</p>
-          <p>In der Praxis tun das große Firmen nicht. Hourani sagt: Wenn die Firma es nicht macht, muss der Aktionär dieses Haram-Geld abführen.</p>
+          <p>In der Praxis tun das große Firmen nicht. Sheikh Ibrahim Hourani sagt: Wenn die Firma es nicht macht, muss der Aktionär dieses Haram-Geld abführen.</p>
           <p>
             Bei den vier iShares-ETFs unserer Liste nennt der Verkaufsprospekt vom 21.09.2026 eine Spende. Kleine Anteile aus nicht erlaubten Quellen werden durch eine Spende an Organisationen „purified“, die das Gremium des Fonds genehmigt hat.
           </p>
@@ -354,7 +354,7 @@ const ErtraegeReinigen = () => (
       <section>
         <H2 id={H.rechnen.id}>{H.rechnen.text}</H2>
         <Fliesstext>
-          <p>Hourani beschreibt den Weg so: Du bekommst eine Dividende und rechnest selbst aus, wie viel Haram-Geld die Firma bekommen hat.</p>
+          <p>Ein Gelehrter beschreibt den Weg so: Du bekommst eine Dividende und rechnest selbst aus, wie viel Haram-Geld die Firma bekommen hat.</p>
           <p>Das teilst du durch die Aktien der Firma am Markt und weißt, wie viel Haram-Geld auf eine Aktie fällt. Das multiplizierst du mit deinen Aktien. Diesen Wert führst du ab.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
@@ -380,7 +380,7 @@ const ErtraegeReinigen = () => (
       <section>
         <H2 id={H.apps.id}>{H.apps.text}</H2>
         <Fliesstext>
-          <p>Hourani nennt es für eine normale Privatperson realistisch unmöglich, die Screenings selbst zu machen. Dafür gibt es Apps.</p>
+          <p>Ein Gelehrter nennt es für eine normale Privatperson realistisch unmöglich, die Screenings selbst zu machen. Dafür gibt es Apps.</p>
           <p>Musaffa nennt in der Preistabelle einen Manual Purification Calculator, auch in der Gratis-Fassung. Zoya weist den Anteil nicht konformer Einnahmen aus, den Betrag zum Spenden rechnest du selbst.</p>
           <p>
             Beide Apps stehen im <TL to="/vergleich/screening-apps">Vergleich der Screening-Apps</TL>.

@@ -137,7 +137,7 @@ export const FRAGEN: Frage[] = [
     frage: "Erbt ein Mann immer doppelt so viel wie eine Frau?",
     antwort: [
       "Nein. Die 2:1-Regel gilt nur, wenn Brüder und Schwestern auf gleicher Ebene stehen. Dann bekommt der Sohn das Doppelte der Tochter.",
-      "Ein Mufti in Ägypten hat nach Houranis Bericht neun Fälle aufgelistet, in denen die Frau mehr bekommt als der Mann.",
+      "Ein Mufti in Ägypten hat nach dem Bericht eines Gelehrten neun Fälle aufgelistet, in denen die Frau mehr bekommt als der Mann.",
     ],
   },
   {
@@ -158,7 +158,7 @@ export const FRAGEN: Frage[] = [
     frage: "Was passiert mit offenen Schulden und offener Zakat?",
     antwort: [
       "Beides wird aus dem Nachlass beglichen, bevor irgendetwas verteilt wird. Nach den Bestattungskosten kommen die Schulden, erst dann das Testament.",
-      "Stirbt jemand krank, bevor er die Zakat zahlen konnte, sollen die Hinterbliebenen sie noch zahlen, sagt Hourani.",
+      "Stirbt jemand krank, bevor er die Zakat zahlen konnte, sollen die Hinterbliebenen sie noch zahlen, sagt ein Gelehrter.",
     ],
   },
   {
@@ -284,10 +284,10 @@ const Erbe = () => (
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
-          <p>Islamisches Erbrecht regelt, wer nach einem Todesfall wie viel bekommt. Sheikh Ibrahim Hourani sagt: Allah hat jeder Person ihren Anteil fest zugeschrieben.</p>
+          <p>Islamisches Erbrecht regelt, wer nach einem Todesfall wie viel bekommt. Ein Gelehrter sagt: Allah hat jeder Person ihren Anteil fest zugeschrieben.</p>
           <p>Die Quelle sind drei Verse in der Sure an-Nisa: Vers 11 und 12 und der letzte Vers der Sure.</p>
-          <p>Die Anteile stehen weitgehend fest und sind nicht Verhandlungssache. Allah gibt nach Houranis Worten keinen großen Freiraum für Interpretationen.</p>
-          <p>Hourani sieht darin ein Zeichen, wie hoch beim Erbe das Streitpotenzial unter den Menschen ist.</p>
+          <p>Die Anteile stehen weitgehend fest und sind nicht Verhandlungssache. Allah gibt nach seinen Worten keinen großen Freiraum für Interpretationen.</p>
+          <p>Er sieht darin ein Zeichen, wie hoch beim Erbe das Streitpotenzial unter den Menschen ist.</p>
           <p>Er nennt das Erbe den Punkt, der den Zusammenhalt einer Familie nachhaltig gefährdet.</p>
         </Fliesstext>
       </section>
@@ -301,11 +301,11 @@ const Erbe = () => (
             <figcaption className="mt-3 text-[16px] leading-6">Erst die Bestattung, dann die Schulden, dann das Testament bis 1/3. Den Rest bekommen die Haupterben.</figcaption>
           </figure>
           <p>Bleibt etwas übrig, wird das Testament ausgeführt, bis zu einem Drittel der Erbmasse. Der Rest gehört den Haupterben.</p>
-          <p>Die Schulden stehen vor der Verteilung, weil die Schuld das Recht einer anderen Person ist, sagt Hourani. Sie muss vorher beglichen werden.</p>
+          <p>Die Schulden stehen vor der Verteilung, weil die Schuld das Recht einer anderen Person ist, sagt ein Gelehrter. Sie muss vorher beglichen werden.</p>
           <p>Alle offenen Verbindlichkeiten werden beglichen, gegenüber Menschen wie gegenüber Gott, etwa noch offene Zakat. Erst was danach übrig ist, wird verteilt.</p>
           <p>Eine Schuld wird nur auf zwei Wegen beglichen: Entweder du bezahlst sie oder der Gläubiger erlässt sie. Auch ein Insolvenzverfahren und eine Restschuldbefreiung ändern das nicht.</p>
-          <p>Hourani erzählt dazu vom Propheten: Eine Person wird für die Schuld bestraft, die sie hat, bis sie für sie beglichen wird.</p>
-          <p>Wie ernst das genommen wird, zeigt auch die Überlieferung, die Hourani nennt: Selbst dem, der auf dem Weg Gottes fällt, werde alles vergeben, mit Ausnahme seiner Schulden.</p>
+          <p>Ein Gelehrter erzählt dazu vom Propheten: Eine Person wird für die Schuld bestraft, die sie hat, bis sie für sie beglichen wird.</p>
+          <p>Wie ernst das genommen wird, zeigt auch die Überlieferung, die ein Gelehrter nennt: Selbst dem, der auf dem Weg Gottes fällt, werde alles vergeben, mit Ausnahme seiner Schulden.</p>
         </Fliesstext>
       </section>
 
@@ -316,18 +316,18 @@ const Erbe = () => (
           <p>Es kommt darauf an, über wen die Verwandtschaft geht. Auf Arabisch heißen die Großeltern je nach Seite anders: Vater vom Vater, Mutter vom Vater, Vater von der Mutter, Mutter von der Mutter.</p>
           <p>Wer tatsächlich etwas bekommt, hängt davon ab, wer von der Verwandtschaft da ist. Näher verwandte Erben blockieren entferntere.</p>
           <p>Dieses Prinzip heißt Al-Hajb. Existiert ein Sohn, bekommt er das Erbe und blockiert alle, die unter ihm stehen, auch die Enkel.</p>
-          <p>Ein Beispiel von Hourani: Jemand stirbt, ist nicht verheiratet und hinterlässt eine Tochter. Beide Eltern leben noch.</p>
+          <p>Ein Beispiel von einem Gelehrten: Jemand stirbt, ist nicht verheiratet und hinterlässt eine Tochter. Beide Eltern leben noch.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel="Wer"
-            beschriftung="Das Beispiel von Hourani: unverheiratet, eine Tochter, beide Eltern leben"
-            spalten={["Anteil", "So sagt es Hourani"]}
+            beschriftung="Das Beispiel eines Gelehrten: unverheiratet, eine Tochter, beide Eltern leben"
+            spalten={["Anteil", "So sagt er es"]}
             zeilen={BEISPIEL.map((z) => ({ schluessel: z.schluessel, merkmal: z.wer, werte: [z.anteil, z.wortlaut] }))}
           />
         </div>
         <Fliesstext>
-          <p>In diesem Fall hat die Tochter am meisten bekommen. Welcher Anteil in welcher Lage gilt, steht laut Hourani in der Weisheit von Allah.</p>
+          <p>In diesem Fall hat die Tochter am meisten bekommen. Welcher Anteil in welcher Lage gilt, steht laut diesem Gelehrten in der Weisheit von Allah.</p>
           <p>Die häufigsten Anteile stehen in der Übersicht darunter.</p>
           <p>Sie deckt den Normalfall ab: eine Familie mit Ehepartner, Kindern und gegebenenfalls lebenden Eltern. Sie ist bewusst vereinfacht und ersetzt keine Einzelfallprüfung.</p>
         </Fliesstext>
@@ -352,9 +352,9 @@ const Erbe = () => (
         <H2 id={H.doppelt.id}>{H.doppelt.text}</H2>
         <Fliesstext>
           <p>Nein. Die Regel gilt nur, wenn Brüder und Schwestern auf gleicher Ebene stehen. Dann bekommt der Sohn das Doppelte der Tochter.</p>
-          <p>Die Grundlage ist Sure an-Nisa, Vers 11. Hourani sagt: Das ist oft das Einzige, was die Leute kennen.</p>
+          <p>Die Grundlage ist Sure an-Nisa, Vers 11. Ein Gelehrter sagt: Das ist oft das Einzige, was die Leute kennen.</p>
           <p>Ein Mufti in Ägypten hat neun Konstellationen aufgelistet, in denen die Frau mehr bekommt. Das Beispiel mit Tochter und Eltern oben ist eine davon.</p>
-          <p>Houranis Begründung für die 2:1-Regel: Im klassischen islamischen Familiensystem ist die Frau immer in einem finanziell geschützten Rahmen.</p>
+          <p>Die Begründung eines Gelehrten für die 2:1-Regel: Im klassischen islamischen Familiensystem ist die Frau immer in einem finanziell geschützten Rahmen.</p>
           <p>Als Tochter hat sie den Vater als Unterhaltspflichtigen. Heiratet sie, ist es der Mann. Stirbt der Mann und sie hat Kinder, sind es die Kinder.</p>
           <p>Sie ist nach seinen Worten nicht verpflichtet, für sich zu sorgen oder für jemand anderen Unterhalt zu zahlen. Der Mann ist unterhaltspflichtig.</p>
           <p>Darum ist es auf derselben Ebene logisch, dass der Junge mehr Geld braucht als das Mädchen und das Doppelte bekommt.</p>
@@ -375,9 +375,9 @@ const Erbe = () => (
       <section>
         <H2 id={H.testament.id}>{H.testament.text}</H2>
         <Fliesstext>
-          <p>Hourani nennt einen wichtigen Hadith: Der Prophet sagte, kein Testament an Haupterben. Haupterben sind vom Testament ausgeschlossen.</p>
+          <p>Sheikh Ibrahim Hourani nennt einen wichtigen Hadith: Der Prophet sagte, kein Testament an Haupterben. Haupterben sind vom Testament ausgeschlossen.</p>
           <p>Das Testament betrifft also Menschen oder Einrichtungen, die ohnehin nichts erben würden, und umfasst bis zu einem Drittel der Erbmasse.</p>
-          <p>Im Testament sollte man laut Hourani auflisten, ob man Schulden und Forderungen hat und ob noch Zakat offen ist.</p>
+          <p>Im Testament sollte man laut ihm auflisten, ob man Schulden und Forderungen hat und ob noch Zakat offen ist.</p>
           <p>Er schlägt vor, den Stichtag der Zakat zu nennen, damit die Hinterbliebenen nachsehen können, ob sie bezahlt wurde.</p>
           <p>Stirbt jemand krank über den Stichtag hinweg und konnte die Zakat nicht zahlen, sollen die Hinterbliebenen sie zahlen.</p>
           <p>Zur Form: Ein handschriftliches Testament muss vollständig von dir selbst geschrieben und unterschrieben sein. Ort und Datum sollen darin stehen.</p>

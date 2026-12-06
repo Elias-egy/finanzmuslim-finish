@@ -135,4 +135,10 @@ describe("/blog/maysir", () => {
     for (const b of betraege) expect(b, `Betrag von Hand: ${b}`).toBe("100€");
     expect(nb(c.textContent)).toContain("Der Betrag im Bild ist ein erfundenes Beispiel.");
   });
+
+  it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im sichtbaren Text, der volle Name höchstens dreimal", () => {
+    const t = nb(zeige().textContent);
+    expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast/);
+    expect(t.split("Sheikh Ibrahim Hourani").length - 1).toBeLessThanOrEqual(3);
+  });
 });

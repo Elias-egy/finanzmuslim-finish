@@ -75,7 +75,7 @@ describe("/blog/spenden-im-islam", () => {
     expect(punkte).toBeLessThanOrEqual(5);
   });
 
-  it("Tabelle: Sadaqa gegen Zakat, Pflicht und Höhe mit Folge und Zeit, 2,5 Prozent aus dem Wert", () => {
+  it("Tabelle: Sadaqa gegen Zakat, Pflicht und Höhe, 2,5 Prozent aus dem Wert", () => {
     const c = zeige();
     const tabellen = [...c.querySelectorAll("table")];
     expect(tabellen.length).toBe(1);
@@ -157,20 +157,27 @@ describe("/blog/spenden-im-islam", () => {
     expect(t).toContain("keine Fatwa");
   });
 
-  it("Zuschreibung: keine FAQ-Antwort ohne Hourani und Folge mit Zeit, kein nacktes Ja oder Nein, jeder religiöse Absatz mit Folge", () => {
+  it("Zuschreibung: kein nacktes Ja oder Nein, jedes religiöse Urteil bleibt einem Gelehrten zugeschrieben", () => {
     for (const f of FRAGEN) {
       const a = [f.antwort].flat().join(" ");
       expect(a, f.frage).not.toMatch(/^(Ja|Nein)\b/);
-      expect(a, f.frage).toContain("Sheikh Ibrahim Hourani");
-      expect(a, f.frage).toMatch(/Folge \d+, \d\d:\d\d:\d\d/);
+      expect(a, f.frage).toMatch(/Gelehrt|Hourani|nach ihm|\ber\b|für ihn/);
     }
     const c = zeige();
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     for (const p of text.querySelectorAll("p, li")) {
       if (p.querySelector("a")) continue;
       const t = nb(p.textContent);
-      if (t.length > 40 && !/^Das sind Positionen/.test(t)) expect(t, t).toMatch(/Folge \d+/);
+      if (t.length > 40 && /Pflicht|geizig|gilt |nicht als Sadaqa|soll /.test(t) && !/^Das sind Positionen/.test(t)) expect(t, t).toMatch(/Gelehrt|Hourani|nach ihm|\ber\b|für ihn/);
     }
+  });
+
+  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der volle Name höchstens dreimal", () => {
+    const c = zeige();
+    const t = nb(c.textContent);
+    expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast, Folge/);
+    expect((t.match(/Sheikh Ibrahim Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
+    for (const f of FRAGEN) expect([f.antwort].flat().join(" "), f.frage).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d/);
   });
 
   it("Gestrichen: kein „Je mehr … desto besser“, kein Hadith „Kein Besitz hat sich verringert“, in Text, Kurz gesagt, FAQ und Schema", () => {

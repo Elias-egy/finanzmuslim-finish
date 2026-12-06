@@ -120,4 +120,10 @@ describe("/blog/haus-kaufen-ohne-zinsen", () => {
     expect(t).toContain("Die Zahlen sind erfunden");
     expect(nb(c.querySelector("footer, [data-vorlage='fuss']")?.textContent ?? c.textContent)).toContain("Die Zahlen in den Beispielen sind erfunden");
   });
+
+  it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im sichtbaren Text, der volle Name höchstens dreimal", () => {
+    const t = nb(zeige().textContent);
+    expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast/);
+    expect(t.split("Sheikh Ibrahim Hourani").length - 1).toBeLessThanOrEqual(3);
+  });
 });

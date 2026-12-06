@@ -66,7 +66,7 @@ describe("/blog/gharar", () => {
         "Woran erkennst du, was in einem Vertrag unbekannt ist?",
         "Welche vier Fragen helfen bei jedem Vertrag?",
         "Wann kann ein Gharar-Vertrag erlaubt werden?",
-        "Was sagt Hourani zu Optionen, Futures und CFDs?",
+        "Was sagt ein Gelehrter zu Optionen, Futures und CFDs?",
         "Häufige Fragen zu Gharar",
       ],
       fragenWoertlich: ["Was ist Gharar?"],
@@ -121,5 +121,11 @@ describe("/blog/gharar", () => {
     expect(t).toContain("Gharar ist Unklarheit im Vertrag. Maysir ist Glücksspiel, also ein Geschäft, bei dem der Gewinn der einen Seite der Verlust der anderen ist und beides vom Zufall abhängt.");
     expect(t).toContain("Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken.");
     expect(t).not.toContain("gibt Positionen von Sheikh Ibrahim Hourani wieder");
+  });
+
+  it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im sichtbaren Text, der volle Name höchstens dreimal", () => {
+    const t = nb(zeige().textContent);
+    expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast/);
+    expect(t.split("Sheikh Ibrahim Hourani").length - 1).toBeLessThanOrEqual(3);
   });
 });

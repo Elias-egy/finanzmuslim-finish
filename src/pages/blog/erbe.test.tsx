@@ -73,11 +73,11 @@ describe("/blog/erbe", () => {
     });
   });
 
-  it("Tabellen: Houranis Beispiel und die elf Zeilen der alten Anteilstabelle", () => {
+  it("Tabellen: das Beispiel eines Gelehrten und die elf Zeilen der alten Anteilstabelle", () => {
     const c = zeige();
     const tabellen = [...c.querySelectorAll("table")];
     expect(tabellen.length).toBe(2);
-    expect([...tabellen[0].querySelectorAll("thead th")].map((h) => nb(h.textContent))).toEqual(["Wer", "Anteil", "So sagt es Hourani"]);
+    expect([...tabellen[0].querySelectorAll("thead th")].map((h) => nb(h.textContent))).toEqual(["Wer", "Anteil", "So sagt er es"]);
     const zeilen = [...tabellen[0].querySelectorAll("tbody tr")].map((z) => nb(z.textContent));
     expect(zeilen.length).toBe(3);
     expect(zeilen[0]).toContain("Tochter");
@@ -156,5 +156,12 @@ describe("/blog/erbe", () => {
   it("Der alte Text ohne Quelle ist weg: kein „Miteigentümer“, keine Anteile für Ehepartner, keine Aussage zur Einordnung der 2:1-Regel „heute diskutiert“", () => {
     const t = nb(zeige().textContent);
     expect(t).not.toMatch(/heute diskutiert|bekannte Überlieferung|Fall in Ägypten|Gelehrter in Ägypten/);
+  });
+
+  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der volle Name höchstens dreimal", () => {
+    const t = nb(zeige().textContent);
+    expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast, Folge/);
+    expect((t.match(/Sheikh Ibrahim Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
+    expect((t.match(/Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
   });
 });

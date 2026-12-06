@@ -118,4 +118,10 @@ describe("/blog/haeufige-fehler", () => {
     expect(t).toContain("Zu früh zu zahlen ist unproblematisch, zu spät nicht.");
     expect(t).not.toContain("Kein Gelehrter würde dich tadeln");
   });
+
+  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der volle Name höchstens dreimal", () => {
+    const t = nb(zeige().textContent);
+    expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|von Minute|ilmCast, Folge/);
+    expect((t.match(/Sheikh Ibrahim Hourani/g) ?? []).length).toBeLessThanOrEqual(3);
+  });
 });
