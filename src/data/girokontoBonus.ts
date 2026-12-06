@@ -183,6 +183,12 @@ export const BBBANK_PRAEMIE = {
  * die Begründung oder die Karte verkauft hat. Höchstens zwölf Zeichen, klein, wie Scalable es für die SubID verlangt.
  */
 export const GIRO_BONUS_SRC = {
+  /** VK1 (05.12.2026): Fassung vk1. Knopf bei der norisbank direkt unter der Karte (Hauptknopf), der gleiche nach dem Einwand, BBBank, Consorsbank, Vergleich und Test. */
+  vk1Noris: "vk1noris",
+  vk1Noris2: "vk1noris2",
+  vk1Bb: "vk1bb",
+  vk1Cons: "vk1cons",
+  vk1Alle: "vk1alle",
   /** Obere BBBank-Karte (Name seit H15 „kopf“, vorher der einzige große Knopf). */
   kopf: "gbkopf",
   /** Obere norisbank-Karte (RK1-B, 14.11.2026). */
@@ -194,3 +200,9 @@ export const GIRO_BONUS_SRC = {
 } as const;
 
 export const euro = (n: number) => `${n.toLocaleString("de-DE", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 })}\u00a0€`;
+
+/**
+ * Kennung der Fassung dieser Seite (VK1, 05.12.2026): hängt als Eigenschaft `fassung` an partner_klick, freebie_ende und
+ * freebie_check_klick. Ohne Eigenschaft ist es die Fassung davor (GB1). So lassen sich vorher und nachher trennen.
+ */
+export const GIRO_BONUS_FASSUNG = "vk1";

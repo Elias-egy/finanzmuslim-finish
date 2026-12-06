@@ -41,6 +41,8 @@ const Entry = ({ item, onClick }: { item: NavEntry; onClick?: () => void }) =>
  */
 /** Vergleichsseiten ohne Guide-Leiste (SEO92): /vergleiche, /vergleiche/methodik, /vergleich/…, auch unter /at oder /ch. */
 const VERGLEICH_PFAD = /^(\/[a-z]{2})?\/vergleiche?(\/|$)/;
+/** VK1 (Elias 05.12.2026: „Das Freebie. Keine Ablenkung … Wir wollen den Fokus rein auf die Konten machen.“): auf dem Konto-Freebie keine Guide-Leiste und kein goldener Knopf oben. */
+const KONTO_FREEBIE_PFAD = /^\/vorlagen\/girokonto-bonus\/?$/;
 
 /* VG23-02 (Elias 03.12.2026: „Und auch dieses Match finden. Probier mal da auch die Call to Actions besser zu machen … Guck mal, was ein
    guter Call to Action wäre“): der Kopfknopf heißt wie der Aufruf im Blog „Finde dein Match“ (Elias SEO102-02, A2: „Finde dein Match“
@@ -171,7 +173,7 @@ export const SiteHeader = () => {
           Ablenkung ist“): auf den Beiträgen entfällt die Leiste. */}
       {/* SEO92 (Elias 30.11.2026 auf „Soll die Leiste auf den Vergleichsseiten bleiben?“: „Er soll nicht da bleiben. Bei Finanzfluss
           ist es auch nicht.“): auf allen Vergleichsseiten (/vergleiche, /vergleich/…, auch mit Länderkürzel) entfällt sie. */}
-      {pathname !== "/guide" && !beitragsKopf && !VERGLEICH_PFAD.test(pathname) && (
+      {pathname !== "/guide" && !beitragsKopf && !VERGLEICH_PFAD.test(pathname) && !KONTO_FREEBIE_PFAD.test(pathname) && (
         <Link
           to="/guide"
           className="flex items-center justify-center gap-2.5 border-b border-[hsl(var(--leiste-gelb-linie))] bg-[hsl(var(--leiste-gelb))] px-4 py-3 text-center text-[14px] leading-snug text-foreground transition-[filter] hover:brightness-[.97] md:py-[21px] md:text-[18px]"
@@ -316,7 +318,7 @@ export const SiteHeader = () => {
                     vermehren“ zum geführten Vergleich. */}
                 {/* RN5 Phase 1: derselbe Knopf führt zum Halal-Finanz-Check, Text „Investiere halal“ (startseite-und-navigation,
                     Gilt 04.11.: „lieber sowas wie investiere halal“). */}
-                {!landSeite && (
+                {!landSeite && !KONTO_FREEBIE_PFAD.test(pathname) && (
                 <a
                   href={MIT_OS ? "/investment-os/" : geschaeftKopf ? geschaeftCheckLink(geschaeftKopf) : "/check?quelle=kopf"}
                   className="group hidden rounded-full min-[900px]:inline-block"
