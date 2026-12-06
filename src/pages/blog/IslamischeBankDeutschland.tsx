@@ -47,7 +47,7 @@ import {
   w,
   zinsKurz,
 } from "./bankDaten";
-import { KT_FILIALEN, KT_FILIALEN_QUELLE, OHNE_ZINS_UND_DISPO, PASST_ZU_KONTO, abhebenKurz, dispoKurz } from "./bankZeilen";
+import { KT_FILIALEN, KT_FILIALEN_QUELLE, OHNE_ZINS_UND_DISPO, PASST_ZU_KONTO, abhebenKurz, dispoKurz, ktExtraSaetze } from "./bankZeilen";
 
 /**
  * /blog/islamische-bank-deutschland, neu gebaut am 06.12.2026 (SEO108, Bau-Helfer A) aus dem Entwurf der Hauptsitzung
@@ -77,6 +77,8 @@ export const BUNDESBANK_QUELLE = "https://www.bundesbank.de/resource/blob/794132
 export const HOURANI = "Sheikh Ibrahim Hourani";
 const GESCHAEFT = "/vergleich/geschaeftskonto";
 const KT_PLATZ = platzVon(KT_ID);
+/** Halal-Extra der KT Bank, erklärt wie Elias es sagt (VW1-01), aus bankZeilen.ts. */
+const KT_EXTRA = ktExtraSaetze(KT_PLATZ, giroAnzahl);
 const TOP3 = giroReihe.slice(0, 3);
 
 const NR_EINS_ZINS_UND_DISPO = NR_EINS.werte.zinsfreiAbStart === "gut" && NR_EINS.werte.keinDispoAbStart === "gut";
@@ -518,9 +520,16 @@ const IslamischeBankDeutschland = () => (
       <section>
         <H2 id={H.top3.id}>{H.top3.text}</H2>
         <Fliesstext>
-          <p>
-            Die KT Bank liegt in meinem Vergleich auf Platz {KT_PLATZ} von {giroAnzahl}. Mein Vergleich zählt Zinsen und Dispo mit, dafür bekommt sie Punkte. Für die Top 3 reicht das nicht.
-          </p>
+          {KT_EXTRA ? (
+            <>
+              <p>Islamic Banking mit eigenem Ethikrat hat sonst keine Bank im Vergleich. {KT_EXTRA[0]}</p>
+              <p>{KT_EXTRA[1]}</p>
+            </>
+          ) : (
+            <p>
+              Die KT Bank liegt in meinem Vergleich auf Platz {KT_PLATZ} von {giroAnzahl}. Für die Top 3 reicht das nicht.
+            </p>
+          )}
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle

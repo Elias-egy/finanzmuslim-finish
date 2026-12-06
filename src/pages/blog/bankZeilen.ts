@@ -1,3 +1,4 @@
+import { HALAL_EXTRA, HALAL_EXTRA_PUNKTE } from "@/data/halalExtra";
 import { KT_FILIAL_STAEDTE, daten, geld, giroAnzahl, giroReihe, istNull, platzVon, tabellenZeile, w, zinsKurz, hatGirocard } from "./bankDaten";
 
 /**
@@ -10,6 +11,21 @@ import { KT_FILIAL_STAEDTE, daten, geld, giroAnzahl, giroReihe, istNull, platzVo
  * Die Städte stehen in `KT_FILIAL_STAEDTE` (bankDaten.ts), eine Quelle für beide Seiten; die FAQ der Bank nennt zusätzlich Mannheim, die Filial-Seite gilt.
  */
 export const KT_FILIALEN = KT_FILIAL_STAEDTE;
+
+/**
+ * Halal-Extra der KT Bank im Girokonto-Vergleich (VL1, src/data/halalExtra.ts, Regel 19 in rangfolge.ts), erklärt wie Elias es sagt (VW1-01, Vault
+ * raw/2026-12-06-elias-vw1-01-wartet-fragen-unnoetig-antworten.md: „ich hab's hoch gewertet, weil es halal ist, aber eben, weil die anderen Sachen eher so echt
+ * unterdurchschnittlich sind, kommt man trotzdem nur auf Platz 19“). „nach eigener Angabe“ wie überall auf der Bank-Seite, kein eigenes Halal-Urteil.
+ * Fällt das Extra weg, gibt es keinen Satz (null), damit nie ein falscher Grund im Text steht.
+ */
+export const KT_HALAL_EXTRA = HALAL_EXTRA["kt-bank-girokonto"] ? String(HALAL_EXTRA_PUNKTE).replace(".", ",") : null;
+export const ktExtraSaetze = (platz: number, anzahl: number): [string, string] | null =>
+  KT_HALAL_EXTRA
+    ? [
+        `In meinem Vergleich bekommt sie ${KT_HALAL_EXTRA} Punkte extra: Ich habe sie hoch gewertet, weil sie nach eigener Angabe halal arbeitet.`,
+        `Weil die anderen Kriterien eher unterdurchschnittlich sind, kommt sie trotzdem nur auf Platz ${platz} von ${anzahl}.`,
+      ]
+    : null;
 export const KT_FILIALEN_QUELLE = "https://www.kt-bank.de/kundenservice/filialen/";
 
 /** Zahl der Konten, bei denen der Anbieter laut den Daten keine Guthabenzinsen zahlt und ab Start keinen Dispo einräumt (Felder `zinsfreiAbStart` und `keinDispoAbStart` „gut“), gezählt über die ganze Liste. */

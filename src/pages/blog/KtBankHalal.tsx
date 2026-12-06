@@ -21,7 +21,7 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { ANKER_GIRO, GIRO, GIRO_LOGOS, KT_ID, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, daten, giroAnzahl, giroReihe, istNull, geld, nennen, platzVon, w } from "./bankDaten";
-import { KT_FILIALEN, KT_FILIALEN_QUELLE, karteMitPreis, zeilenGegen } from "./bankZeilen";
+import { KT_FILIALEN, KT_FILIALEN_QUELLE, karteMitPreis, ktExtraSaetze, zeilenGegen } from "./bankZeilen";
 
 /**
  * /blog/kt-bank-erfahrungen (Datei und Export heißen weiter KtBankHalal), umgebaut am 06.12.2026 (SEO107 Nacht, Bau-Helfer G1) nach Bauzettel 2
@@ -324,8 +324,13 @@ const KtBankHalal = () => (
               <strong>Kritik:</strong> Kunden nennen schwere Erreichbarkeit, eine lange Kontoeröffnung und Probleme mit der App. Apple Pay fehlt.
             </li>
             <li>
-              <strong>Platz im Vergleich:</strong> Die KT Bank liegt auf Platz {KT_PLATZ} von {giroAnzahl}. Die Norisbank liegt auf Platz 1.
+              <strong>Platz im Vergleich:</strong> {ktExtraSaetze(KT_PLATZ, giroAnzahl)?.[1] ?? `Die KT Bank liegt auf Platz ${KT_PLATZ} von ${giroAnzahl}.`}
             </li>
+            {ktExtraSaetze(KT_PLATZ, giroAnzahl) && (
+              <li>
+                <strong>Halal-Extra:</strong> {ktExtraSaetze(KT_PLATZ, giroAnzahl)![0]}
+              </li>
+            )}
             <li>
               <strong>Für wen:</strong> Als Zweitkonto, wenn du Geld lagern willst.
             </li>
