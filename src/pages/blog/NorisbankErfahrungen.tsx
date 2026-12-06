@@ -86,7 +86,7 @@ export const NORIS_PLATZ = platzVon(NORIS_ID);
 const NORIS_LOGO = { id: noris.id, name: noris.name, domain: noris.domain };
 const NORIS_ZINS_UND_DISPO = noris.werte.zinsfreiAbStart === "gut" && noris.werte.keinDispoAbStart === "gut";
 const KT_PLATZ = platzVon(KT_ID);
-const SCHLUSS = { titel: "Ein Bankkonto ohne Guthabenzinsen und ohne eingeräumten Dispo", knopfText: "Ich möchte starten", ziel: noris.link!, partner: true };
+const SCHLUSS = { titel: "Ein Bankkonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo", knopfText: "Ich möchte starten", ziel: noris.link!, partner: true };
 const sterne = (s: unknown) => String(s ?? "").replace(" / 5", "");
 /** Kontoführung im Monat aus den Daten („0 €“). */
 const KONTO_PREIS = geld(w(noris, "kontofuehrung"));
@@ -215,7 +215,7 @@ const FRAGEN: Frage[] = [
     antwort: [
       "In meinem Vergleich führe ich bei der Norisbank keine Prämie.",
       <>
-        Alle {giroAnzahl} Konten mit ihren Kosten siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>.
+        Alle {giroAnzahl} Konten mit ihren Kosten siehst du hier: <TL to={GIRO}>{ANKER_GIRO}</TL>.
       </>,
     ],
   },
@@ -320,7 +320,7 @@ const NorisbankErfahrungen = () => (
             </li>
           </ul>
           <p>
-            Alle {giroAnzahl} Konten nebeneinander siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>.
+            Alle {giroAnzahl} Konten nebeneinander siehst du hier: <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -332,7 +332,7 @@ const NorisbankErfahrungen = () => (
         <H2 id={H.kunden.id}>{H.kunden.text}</H2>
         <Fliesstext>
           <p>
-            Die Meinungen sind geteilt. Ich zeige dir, was Kunden öffentlich schreiben, jeweils mit Quelle. Gelesen habe ich sie am {STAND}.
+            Ich zeige dir, was Kunden öffentlich schreiben, jeweils mit Quelle. Gelesen habe ich sie am {STAND}.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
@@ -375,8 +375,8 @@ const NorisbankErfahrungen = () => (
         </div>
         <Fliesstext>
           <p>
-            Die Zahlen gehen weit auseinander. Bei Trustpilot geben {BEWERTUNGEN.trustpilot.eins} % der Bewertungen einen Stern und {BEWERTUNGEN.trustpilot.fuenf} % fünf Sterne. Bei Bankingcheck liegt der
-            Schnitt bei {BEWERTUNGEN.bankingcheck.note}.
+            Bei Trustpilot liegt der Schnitt bei {BEWERTUNGEN.trustpilot.note} aus {BEWERTUNGEN.trustpilot.anzahl} Bewertungen: {BEWERTUNGEN.trustpilot.eins} % geben einen Stern und {BEWERTUNGEN.trustpilot.fuenf} % fünf Sterne. Bei
+            Finanztip sind {BEWERTUNGEN.finanztip.negativ} % der {BEWERTUNGEN.finanztip.berichte} Berichte negativ. Bei Bankingcheck liegt der Schnitt bei {BEWERTUNGEN.bankingcheck.note} aus {BEWERTUNGEN.bankingcheck.anzahl}.
           </p>
           <p>
             Trustpilot vermerkt, dass das Unternehmen zuletzt nicht zu Bewertungen eingeladen hat. Die Zahlen sind deshalb womöglich nicht repräsentativ.
@@ -450,7 +450,7 @@ const NorisbankErfahrungen = () => (
         <H2 id={H.service.id}>{H.service.text}</H2>
         <Fliesstext>
           <p>
-            Hier gehen die Erfahrungen am weitesten auseinander. Laut meinem Vergleich erreichst du die Norisbank per {w(noris, "kundenservice")}, und {extern(NB_QUELLEN.finanzfluss, "Finanzfluss")} nennt sie 24 Stunden am Tag erreichbar.
+            Zum Service gibt es Stimmen in beide Richtungen. Laut meinem Vergleich erreichst du die Norisbank per {w(noris, "kundenservice")}, und {extern(NB_QUELLEN.finanzfluss, "Finanzfluss")} nennt sie 24 Stunden am Tag erreichbar.
           </p>
           <p>
             {extern(NB_QUELLEN.bankingcheck, "Bankingcheck")} gibt für Service, Beratung und Support {BEWERTUNGEN.bankingcheck.note} von 5.
@@ -509,7 +509,7 @@ const NorisbankErfahrungen = () => (
           </p>
           <p>Dazu nennt Finanzfluss Apple Pay, Google Pay und Samsung Pay. Abheben im Euro-Ausland und Zahlen in Fremdwährung kosten bei Finanzfluss 0 €.</p>
           <p>Eine Filiale hat die Norisbank bei Finanzfluss nicht. Bei einem Gemeinschaftskonto ist die Bestätigung nur per Post-Ident möglich.</p>
-          <p>Finanzfluss und Bankingcheck sehen die Bank deutlich besser als Trustpilot. Beide Bilder gehören zusammen, darum stehen sie hier nebeneinander.</p>
+          <p>Finanzfluss nennt {BEWERTUNGEN.finanzfluss.note}, Bankingcheck {BEWERTUNGEN.bankingcheck.note}, Trustpilot {BEWERTUNGEN.trustpilot.note}. Alle drei Zahlen stehen hier nebeneinander.</p>
         </Fliesstext>
       </section>
 
@@ -517,7 +517,7 @@ const NorisbankErfahrungen = () => (
         <H2 id={H.zinsen.id}>{H.zinsen.text}</H2>
         <Fliesstext>
           <p>Laut Anbieter zahlt das Top-Girokonto keine Zinsen aufs Guthaben.</p>
-          <p>{ZINS_SATZ}</p>
+          <p>Laut Anbieter gilt: {ZINS_SATZ}</p>
           <p>
             {extern(NB_QUELLEN.finanzfluss, "Finanzfluss")} führt das Top-Zinskonto als kostenloses Unterkonto mit Zinsen. Zinsen auf dem Girokonto selbst nennt es „nicht enthalten“.
           </p>
@@ -582,11 +582,11 @@ const NorisbankErfahrungen = () => (
           <p>
             Die Norisbank passt für den Alltag. Karte und Bargeld kosten nichts, du zahlst mit Apple Pay oder Google Pay, und Bargeld einzahlen geht laut meinem Vergleich an Automaten der Deutschen Bank.
           </p>
-          <p>Eine eigene Filiale hat sie laut meinem Vergleich nicht. Beim Service gehen die Erfahrungen weit auseinander, das zeigen die Zahlen oben.</p>
+          <p>Eine eigene Filiale hat sie laut meinem Vergleich nicht. Zum Service gibt es Stimmen in beide Richtungen, siehe oben.</p>
           <p>Weniger passt sie, wenn du Beratung vor Ort willst oder oft Bargeld einzahlst: Das geht nur an den Automaten der Deutschen Bank.</p>
           <p>Wenn du das Konto zu einem festen Termin brauchst, fang früh an. Kunden berichten von zwei bis drei Wochen, bis alle Briefe mit den Zugangsdaten da sind.</p>
           <p>
-            Bevor du dich entscheidest, lies die Kritik oben und schau dir die anderen Konten im <TL to={GIRO}>{ANKER_GIRO}</TL> an.
+            Bevor du dich entscheidest, lies die Kritik oben und schau dir die anderen Konten an: <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -612,7 +612,7 @@ const NorisbankErfahrungen = () => (
       <Base44Aufruf
         form="eins"
         titel={`Platz ${NORIS_PLATZ} von ${giroAnzahl} Konten: ${noris.name}`}
-        satz={NORIS_ZINS_UND_DISPO ? "Ohne Guthabenzinsen, Dispo nur auf Antrag." : undefined}
+        satz={NORIS_ZINS_UND_DISPO ? "Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag." : undefined}
         knopfText={`Zur ${noris.name}`}
         ziel={noris.link!}
         partner

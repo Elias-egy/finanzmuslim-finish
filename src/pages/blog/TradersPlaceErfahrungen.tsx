@@ -229,7 +229,7 @@ const FRAGEN: Frage[] = [
     antwort: [
       `Traders Place liegt in meinem Vergleich auf Platz ${TP_PLATZ} von ${depotAnzahl} Depots. Auf Platz 1 steht ${NR_EINS.name}.`,
       <>
-        Alle {depotAnzahl} Depots mit Kosten und Halal ETFs siehst du im <TL to={DEPOT}>{ANKER_DEPOT}</TL>.
+        Alle {depotAnzahl} Depots mit Kosten und Halal ETFs siehst du hier: <TL to={DEPOT}>{ANKER_DEPOT}</TL>.
       </>,
     ],
   },
@@ -242,7 +242,7 @@ const FRAGEN: Frage[] = [
   },
   {
     frage: "Zahlt Traders Place Zinsen aufs Guthaben?",
-    antwort: ["Laut Anbieter zahlt das Verrechnungskonto keine Zinsen aufs Guthaben.", ZINS_SATZ],
+    antwort: ["Laut Anbieter zahlt das Verrechnungskonto keine Zinsen aufs Guthaben.", `Laut Anbieter gilt: ${ZINS_SATZ}`],
   },
 ];
 
@@ -345,19 +345,19 @@ const TradersPlaceErfahrungen = () => (
             </li>
           </ul>
           <p>
-            Alle {depotAnzahl} Depots nebeneinander siehst du im <TL to={DEPOT}>{ANKER_DEPOT}</TL>.
+            Alle {depotAnzahl} Depots nebeneinander siehst du hier: <TL to={DEPOT}>{ANKER_DEPOT}</TL>.
           </p>
         </Fliesstext>
       </section>
 
       {/* Block 1 (05-system Regel 15 a): Top 3 der Depots, zum Freebie, vor der ersten H2 der Antworten. */}
-      <Base44Aufruf erster form="top3" titel="Meine Halal-Top 3 aus den Depots" knopfText="Zu meiner Top 3" stelle="text-frueh" />
+      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" stelle="text-frueh" />
 
       <section>
         <H2 id={H.kunden.id}>{H.kunden.text}</H2>
         <Fliesstext>
           <p>
-            Die Meinungen gehen auseinander, mit deutlichem Schwerpunkt bei der Kritik. Ich zeige dir, was Kunden öffentlich schreiben, jeweils mit Quelle. Gelesen habe ich sie am {STAND}.
+            Ich zeige dir, was Kunden öffentlich schreiben, jeweils mit Quelle. Gelesen habe ich sie am {STAND}.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
@@ -390,7 +390,8 @@ const TradersPlaceErfahrungen = () => (
         </div>
         <Fliesstext>
           <p>
-            Die Zahlen gehen weit auseinander. Bei Trustpilot geben {BEWERTUNGEN.trustpilot.eins} % der Bewertungen einen Stern und {BEWERTUNGEN.trustpilot.fuenf} % fünf Sterne. Bei Finanztip sind {BEWERTUNGEN.finanztip.negativ} % der Berichte negativ.
+            Bei Trustpilot liegt der Schnitt bei {BEWERTUNGEN.trustpilot.note} aus {BEWERTUNGEN.trustpilot.anzahl} Bewertungen: {BEWERTUNGEN.trustpilot.eins} % geben einen Stern und {BEWERTUNGEN.trustpilot.fuenf} % fünf Sterne. Bei
+            Finanztip sind {BEWERTUNGEN.finanztip.negativ} % der {BEWERTUNGEN.finanztip.berichte} Berichte negativ. Im App Store liegt die App bei {BEWERTUNGEN.appStore.note} aus {BEWERTUNGEN.appStore.anzahl}.
           </p>
           <p>Trustpilot vermerkt, dass der Anbieter um Bewertungen bittet. Laut Trustpilot hat der Anbieter alle negativen Bewertungen beantwortet, meist innerhalb von 48 Stunden.</p>
           <p>
@@ -432,6 +433,10 @@ const TradersPlaceErfahrungen = () => (
           <p>
             Weitere Themen sind die Übersicht in der App (Finanztip 11.09.2026, 14.09.2026, 11.11.2026, 23.11.2026, 01.12.2026) und Sparpläne, die nicht zum gewählten Betrag ausgeführt wurden (Finanztip 12.11.2026).
           </p>
+          <p>
+            Der Anbieter antwortet auf {extern(TP_QUELLEN.trustpilotEinSterne, "Trustpilot")} am 19.11.2026 auf die Bewertung vom 18.11.2026: Seine Trading-Anwendung sei vorübergehend nur eingeschränkt verfügbar gewesen, er entschuldige sich.
+          </p>
+          <p>Dieselbe Antwort steht am 25.11.2026 unter der Bewertung vom 23.11.2026.</p>
         </Fliesstext>
       </section>
 
@@ -454,7 +459,7 @@ const TradersPlaceErfahrungen = () => (
         <H2 id={H.service.id}>{H.service.text}</H2>
         <Fliesstext>
           <p>
-            Hier fällt das Urteil der Kunden am deutlichsten aus. Laut meinem Vergleich erreichst du Traders Place per {w(tp, "kundenservice")}.
+            Zum Service gibt es Stimmen in beide Richtungen. Laut meinem Vergleich erreichst du Traders Place per {w(tp, "kundenservice")}.
           </p>
           <p>
             Bei {extern(TP_QUELLEN.finanztip, "Finanztip")} schreiben Kunden am 06.11.2026 von vorgefertigten Antworten im Chat und von tagelangem Warten auf eine Reaktion. Am 09.11.2026 steht, eine Wertpapierabrechnung dauere mehrere Tage.
@@ -509,7 +514,7 @@ const TradersPlaceErfahrungen = () => (
           </p>
           <p>Als Bank führt Finanzfluss die Baader Bank AG. Für die Apps nennt es iOS {BEWERTUNGEN.finanzfluss.ios} von 5 und Android {BEWERTUNGEN.finanzfluss.android} von 5.</p>
           <p>
-            Finanzfluss vergleicht laut eigener Angabe die wichtigsten Konditionen. Die Kunden bei Trustpilot und Finanztip schreiben über den Alltag mit dem Zugang. Beide Bilder gehören zusammen, darum stehen sie hier nebeneinander.
+            Finanzfluss nennt {BEWERTUNGEN.finanzfluss.note}, Trustpilot {BEWERTUNGEN.trustpilot.note}. Beide Zahlen stehen hier nebeneinander.
           </p>
         </Fliesstext>
       </section>
@@ -518,7 +523,7 @@ const TradersPlaceErfahrungen = () => (
         <H2 id={H.zinsen.id}>{H.zinsen.text}</H2>
         <Fliesstext>
           <p>Laut Anbieter zahlt das Verrechnungskonto keine Zinsen aufs Guthaben.</p>
-          <p>{ZINS_SATZ}</p>
+          <p>Laut Anbieter gilt: {ZINS_SATZ}</p>
           <p>
             Zinsen auf Guthaben gibt es laut Anbieter nur auf einem eigenen Zinskonto. Dafür brauchst du ein Depot bei Traders Place. Einzahlen kannst du laut Anbieter nur von deinem Verrechnungskonto.
           </p>
@@ -578,7 +583,7 @@ const TradersPlaceErfahrungen = () => (
           <p>Weniger passt es, wenn du dich auf einen immer erreichbaren Zugang verlassen willst. Im November 2026 berichten Kunden von mehreren Ausfällen.</p>
           <p>Auch wer einen schnellen Service oder einen zügigen Depotübertrag braucht, findet in den Berichten wenig Zuspruch.</p>
           <p>
-            Bevor du dich entscheidest, lies die Kritik oben und schau dir die anderen Depots im <TL to={DEPOT}>{ANKER_DEPOT}</TL> an.
+            Bevor du dich entscheidest, lies die Kritik oben und schau dir die anderen Depots an: <TL to={DEPOT}>{ANKER_DEPOT}</TL>.
           </p>
         </Fliesstext>
       </section>

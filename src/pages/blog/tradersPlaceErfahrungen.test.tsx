@@ -96,6 +96,7 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
     expect(folgt(c.querySelector(`#${H.kurz.id}`)!, bloecke[0])).toBe(true);
     expect(folgt(bloecke[0], c.querySelector(`#${H.kunden.id}`)!)).toBe(true);
+    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Depots aus ${depotAnzahl}`);
     expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
     expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe("/vorlagen/broker-vergleich");
     expect(bloecke[0].querySelectorAll("p").length, "Top 3 ohne Zeile (Elias SEO103-05)").toBe(1);
@@ -182,7 +183,10 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     expect([...tabelle.closest("figure")!.querySelectorAll("figcaption a")].map((a) => a.getAttribute("href"))).toEqual([TP_QUELLEN.appStore, TP_QUELLEN.trustpilot, TP_QUELLEN.finanztip, TP_QUELLEN.finanzfluss]);
     const t = nb(s.textContent);
     expect(t).toContain("Ich zeige dir, was Kunden öffentlich schreiben, jeweils mit Quelle.");
-    expect(t).toContain("Bei Trustpilot geben 47 % der Bewertungen einen Stern und 30 % fünf Sterne.");
+    expect(t).toContain("Bei Trustpilot liegt der Schnitt bei 2,2 aus 264 Bewertungen: 47 % geben einen Stern und 30 % fünf Sterne. Bei Finanztip sind 72 % der 189 Berichte negativ.");
+    expect(t).not.toMatch(/Die Meinungen gehen auseinander|Schwerpunkt|weit auseinander|am deutlichsten/);
+    // Anbieter-Antwort auf Trustpilot mit Datum (P3 Fund 25)
+    expect(t).toContain("Der Anbieter antwortet auf Trustpilot am 19.11.2026 auf die Bewertung vom 18.11.2026");
     expect(t).toContain("Bei Bankingcheck und bei Kritische Anleger konnte ich am 06.12.2026 keine Bewertungen zu Traders Place abrufen.");
     // Zitate: genau diese, jedes unter 25 Wörtern, je Quelle höchstens drei, mit Datum im selben Absatz
     const zitate = [...t.matchAll(/„([^“]+)“/g)].map((m) => m[1]).filter((z) => z !== "Depot");
@@ -269,7 +273,7 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     const satz = zinsHinweis("depot", depotAnzeige.find((a) => a.id === TP_ID)!);
     expect(satz).toBe("Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen. Zinsen gibt es nur auf dem Zinskonto: Eröffne es nicht.");
     expect(z).toContain("Laut Anbieter zahlt das Verrechnungskonto keine Zinsen aufs Guthaben.");
-    expect(z).toContain(satz!);
+    expect(z).toContain(`Laut Anbieter gilt: ${satz}`);
     expect(z).toContain("Die Höhe der Zinsen dort nenne ich nicht");
     expect(z).not.toMatch(/\d,\d+ ?%\s+(p\. ?a\.|Zinsen)/);
     const u = abschnitt(c, H.uebertrag.id);
@@ -348,6 +352,8 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     expect(t).not.toMatch(/getestet|meine Erfahrung|meine Erfahrungen|ich habe das Depot|mein Depot bei Traders Place|Ich habe kein Depot|Ich habe ein Depot|Ich habe ein Konto/i);
     expect(t).not.toMatch(/findest du unter|findest du im Beitrag|zeigt der Vergleich|zeigt dir|einfach erklärt/);
     expect(t).not.toMatch(/[–—]/);
+    // Regel 48: Linktexte aus ANKER_VERGLEICH stehen nie hinter „im“ oder „in der“
+    expect(t).not.toMatch(/\b(im|in der) (Die besten Halal-Depots im Vergleich|Halal Girokonto Vergleich|Die |Der |Das )/);
     expect(t).toContain("Ich zeige dir, was Kunden öffentlich schreiben, jeweils mit Quelle.");
     const beitrag = nb(text(c).textContent);
     expect(beitrag).not.toMatch(/\bBeleg|belegt|bestätigt|du solltest|unsere Nummer 1|Unsere Nr\. 1|der beste ETF|das beste für dich|Werbung|bevorzugte Quelle|Polster/i);

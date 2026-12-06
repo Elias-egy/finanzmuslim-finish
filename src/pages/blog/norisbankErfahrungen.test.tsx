@@ -107,6 +107,9 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(nb(bloecke[1].textContent)).toContain(selbsttestTitel("konto", giroAnzahl));
     // Block 3 und Schluss führen zur Norisbank selbst (Platz 1)
     expect(nb(bloecke[2].textContent)).toContain(`Platz 1 von ${giroAnzahl} Konten: Norisbank`);
+    // Regel 38: „laut Anbieter“ auch im Aufruf-Block und im Schluss
+    expect(nb(bloecke[2].textContent)).toContain("Laut Anbieter ohne Guthabenzinsen, Dispo nur auf Antrag.");
+    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("Ein Bankkonto, laut Anbieter ohne Guthabenzinsen und ohne eingeräumten Dispo");
     expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe("/out/norisbank");
     expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(giroReihe[0].link);
     expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
@@ -188,8 +191,9 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
       NB_QUELLEN.kritischeAnleger,
     ]);
     const t = nb(s.textContent);
-    expect(t).toContain("Die Meinungen sind geteilt. Ich zeige dir, was Kunden öffentlich schreiben, jeweils mit Quelle.");
-    expect(t).toContain("Bei Trustpilot geben 77 % der Bewertungen einen Stern und 10 % fünf Sterne.");
+    expect(t).toContain("Ich zeige dir, was Kunden öffentlich schreiben, jeweils mit Quelle.");
+    expect(t).not.toMatch(/Die Meinungen sind geteilt|weit auseinander|am weitesten|deutlich besser/);
+    expect(t).toContain("Bei Trustpilot liegt der Schnitt bei 1,5 aus 2.907 Bewertungen: 77 % geben einen Stern und 10 % fünf Sterne. Bei Finanztip sind 65 % der 318 Berichte negativ.");
     expect(t).toContain("nicht repräsentativ");
     // Zitate: genau diese, jedes unter 25 Wörtern, je Quelle höchstens drei, mit Datum im selben Absatz
     const zitate = [...t.matchAll(/„([^“]+)“/g)].map((m) => m[1]).filter((z) => z !== "Girokonto" && z !== "Was Kunden kritisieren");
@@ -269,7 +273,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     const satz = zinsHinweis("girokonto", girokontoAnzeige.find((a) => a.id === NORIS_ID)!);
     expect(satz).toBe("Zinsen gibt es nur auf dem Top-Zinskonto, einem eigenen Konto. Zahle dort nichts ein.");
     expect(z).toContain("Laut Anbieter zahlt das Top-Girokonto keine Zinsen aufs Guthaben.");
-    expect(z).toContain(satz!);
+    expect(z).toContain(`Laut Anbieter gilt: ${satz}`);
     expect(z).toContain("Finanzfluss führt das Top-Zinskonto als kostenloses Unterkonto mit Zinsen");
     expect(abschnitt(c, H.zinsen.id).querySelector('a[href="/blog/girokonto-ohne-zinsen"]')).not.toBeNull();
     const e = nb(abschnitt(c, H.eroeffnen.id).textContent);
@@ -375,6 +379,8 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(t).not.toMatch(/getestet|meine Erfahrung|meine Erfahrungen|ich habe das Konto|mein Konto bei der Norisbank|Ich habe kein Konto|Ich habe ein Konto/i);
     expect(t).not.toMatch(/findest du unter|findest du im Beitrag|zeigt der Vergleich|zeigt dir|einfach erklärt/);
     expect(t).not.toMatch(/[–—]/);
+    // Regel 48: Linktexte aus ANKER_VERGLEICH stehen nie hinter „im“ oder „in der“
+    expect(t).not.toMatch(/\b(im|in der) (Die besten Halal-Depots im Vergleich|Halal Girokonto Vergleich|Die |Der |Das )/);
     expect(t).toContain("Ich zeige dir, was Kunden öffentlich schreiben, jeweils mit Quelle.");
     const beitrag = nb(text(c).textContent);
     expect(beitrag).not.toMatch(/\bBeleg|belegt|bestätigt|du solltest|unsere Nummer 1|Unsere Nr\. 1|der beste ETF|das beste für dich|Werbung|bevorzugte Quelle|Polster/i);
