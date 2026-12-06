@@ -1,0 +1,131 @@
+import { render } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import AutoKaufenOhneZinsen, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/AutoKaufenOhneZinsen";
+import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
+import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
+import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
+import { giroAnzahl } from "@/data/giroRatgeber";
+import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+
+/** SEO107 Nacht (06.12.2026), Helfer W2, Zeile L17: /blog/auto-kaufen-ohne-zinsen als Guide im neuen Design (05-system.md Abschnitt 3.5 und 4). */
+const NR_EINS = topDrei()[0].anbieter;
+const DEPOT = "/vergleich/depot";
+
+describe("/blog/auto-kaufen-ohne-zinsen", () => {
+  beforeAll(() => {
+    const leer = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+    vi.stubGlobal("ResizeObserver", leer);
+    vi.stubGlobal("IntersectionObserver", leer);
+  });
+  afterEach(() => {
+    document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
+  });
+  const zeige = () =>
+    render(
+      <MemoryRouter initialEntries={["/blog/auto-kaufen-ohne-zinsen"]}>
+        <AutoKaufenOhneZinsen />
+      </MemoryRouter>,
+    ).container;
+  const text = (c: HTMLElement) => c.querySelector('[data-vorlage="beitragstext"]')!;
+
+  it("Kopf: Hauptwort „Auto kaufen ohne Zinsen halal“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Depot, F-Bild", () => {
+    const c = zeige();
+    expect(TITEL).toBe("Auto kaufen ohne Zinsen halal? Der komplette Guide 2026");
+    expect(TITLE_TAG).toBe("Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich");
+    pruefeKopf(c, { hauptwort: "Auto kaufen ohne Zinsen halal", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Depot", veroeffentlicht: "05.09.2026", aktualisiert: "06.12.2026", jahrInH1: true });
+  });
+
+  it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel", () => {
+    const c = zeige();
+    pruefeAntwortZuerst(c, { hauptwort: "Auto kaufen ohne Zinsen halal", namen: [NR_EINS.name], moneyPage: DEPOT });
+    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain(`Platz 1 von ${depotAnzahl} Depots`);
+  });
+
+  it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
+    for (const [k, v] of Object.entries(DATEN_AUSSAGEN)) expect(v, k).toBe(true);
+  });
+
+  it("Überschriften: jede H2 eine Frage, zwei KI-Fragen und Nebenwörter wörtlich, Absätze kurz, keine Verbotswörter, „islamische Bank“ nur mit der KT Bank", () => {
+    const c = zeige();
+    pruefeAufbau(c, {
+      h2: [
+        "Kurz gesagt",
+        "Auto kaufen ohne Zinsen halal: welche Möglichkeiten gibt es?",
+        "Warum ist eine Autofinanzierung über die Bank haram?",
+        "Ist eine Null-Prozent-Finanzierung halal?",
+        "Wie kann ich ein Auto ohne Zinsen finanzieren?",
+        "Was ist Murabaha beim Autokauf?",
+        "Woran erkenne ich eine echte Halal-Autofinanzierung?",
+        "Gibt es in Deutschland eine halal Autofinanzierung?",
+        "Kann ich über die KT Bank ein Auto finanzieren?",
+        "Ist Leasing eine Lösung statt Kauf?",
+        "Welche Sonderfälle begegnen mir beim Autokauf?",
+        "Wie spare ich auf ein Auto, ohne dass Zinsen anfallen?",
+        "Häufige Fragen",
+      ],
+      fragenWoertlich: [
+        "Auto kaufen ohne Zinsen halal: welche Möglichkeiten gibt es?",
+        "Kann ich über die KT Bank ein Auto finanzieren?",
+        "Wie kann ich ein Auto ohne Zinsen finanzieren?",
+        "Gibt es in Deutschland eine halal Autofinanzierung?",
+      ],
+    });
+    const t = nb(text(c).textContent);
+    expect(t).not.toMatch(/islamische[nrsm]? Bank\b/);
+    // KI-Frage 1: Name und Zahl in den ersten Sätzen
+    const frage = [...c.querySelectorAll("h2")].find((h) => h.textContent === "Auto kaufen ohne Zinsen halal: welche Möglichkeiten gibt es?")!;
+    const antwort = nb(frage.closest("section")!.querySelector("p")!.textContent);
+    expect(antwort).toContain(NR_EINS.name);
+    expect(antwort).toContain(String(depotAnzahl));
+  });
+
+  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+    const c = zeige();
+    pruefeAufrufe(c, {
+      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
+      top3Ziel: TOP3_ZIEL,
+      matchTitel: selbsttestTitel("depot", depotAnzahl),
+      matchZiel: MATCH_ZIEL,
+      einsTitel: `Platz 1 von ${depotAnzahl} Depots: ${NR_EINS.name}`,
+      einsZiel: NR_EINS.link!,
+      nr1Ziel: NR_EINS.link!,
+    });
+  });
+
+  it("Links: Money Page, Geschwister mit Registernamen, nur Adressen, die es gibt", () => {
+    const c = zeige();
+    pruefeLinks(c, {
+      pflicht: [DEPOT, "/blog/halal-kredit", "/blog/ratenzahlung-haram", "/blog/ist-leasing-haram", "/blog/zinsen-im-islam", "/blog/haus-kaufen-ohne-zinsen", "/blog/sind-versicherungen-haram", "/blog/islamische-bank-deutschland", "/sparzielrechner", "/kreditkostenrechner"],
+      geschwisterMin: 4,
+    });
+    expect(text(c).querySelector('a[href="/vergleich/depot"]')!.textContent).toBe("Die besten Halal-Depots im Vergleich");
+    expect(c.querySelector('a[href="/blog/auto-kaufen-ohne-zinsen-halal"]')).toBeNull();
+  });
+
+  it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization, VideoObject; Fragen wie im Text", () => {
+    const c = zeige();
+    pruefeSchema(c, { url: "https://finanzmuslim.com/blog/auto-kaufen-ohne-zinsen", faqFragen: FRAGEN.map((f) => f.frage) });
+    expect([...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent).join("")).toContain('"VideoObject"');
+  });
+
+  it("Inhalt: Beispiel von Hourani, Fünf-Wege-Tabelle, Prüf-Tabelle, Video, Zahlen aus den Daten, Angaben der KT Bank", () => {
+    const c = zeige();
+    const t = nb(text(c).textContent);
+    expect(t).toContain("Das Auto kostet 10.000 Euro");
+    expect(t).toContain("12.000 Euro bei einem Zinssatz von 0 %");
+    expect(t).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
+    expect(t).toContain(`von ${giroAnzahl}`);
+    expect(t).toContain("5.000 bis 80.000 Euro");
+    const tabellen = [...text(c).querySelectorAll("table")];
+    expect(tabellen.length).toBe(2);
+    expect(tabellen[0].querySelectorAll("tbody tr").length).toBe(5);
+    expect(tabellen[1].querySelectorAll("tbody tr").length).toBe(3);
+    expect(c.querySelector('button[aria-label^="Video abspielen"]')).not.toBeNull();
+    expect(FRAGEN.length).toBe(6);
+  });
+});

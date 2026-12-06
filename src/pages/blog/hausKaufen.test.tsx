@@ -1,0 +1,123 @@
+import { render } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import HausKaufenOhneZinsen, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/HausKaufenOhneZinsen";
+import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
+import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
+import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
+import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+
+/** SEO107 Nacht (06.12.2026), Helfer W2, Zeile L16: /blog/haus-kaufen-ohne-zinsen als Guide im neuen Design (05-system.md Abschnitt 3.5 und 4). */
+const NR_EINS = topDrei()[0].anbieter;
+const DEPOT = "/vergleich/depot";
+
+describe("/blog/haus-kaufen-ohne-zinsen", () => {
+  beforeAll(() => {
+    const leer = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+    vi.stubGlobal("ResizeObserver", leer);
+    vi.stubGlobal("IntersectionObserver", leer);
+  });
+  afterEach(() => {
+    document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
+  });
+  const zeige = () =>
+    render(
+      <MemoryRouter initialEntries={["/blog/haus-kaufen-ohne-zinsen"]}>
+        <HausKaufenOhneZinsen />
+      </MemoryRouter>,
+    ).container;
+  const text = (c: HTMLElement) => c.querySelector('[data-vorlage="beitragstext"]')!;
+
+  it("Kopf: Hauptwort „Islamische Baufinanzierung“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Depot, F-Bild", () => {
+    const c = zeige();
+    expect(TITEL).toBe("Islamische Baufinanzierung in 2026: so kaufst du als Muslim ein Haus ohne Zinsen");
+    expect(TITLE_TAG).toBe("Islamische Baufinanzierung: Haus kaufen ohne Zinsen");
+    pruefeKopf(c, { hauptwort: "Islamische Baufinanzierung", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Depot", veroeffentlicht: "15.08.2026", aktualisiert: "06.12.2026", jahrInH1: true });
+  });
+
+  it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel, Länge des Guides", () => {
+    const c = zeige();
+    pruefeAntwortZuerst(c, { hauptwort: "Islamische Baufinanzierung", namen: [NR_EINS.name], moneyPage: DEPOT });
+    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain(`Platz 1 von ${depotAnzahl} Depots`);
+  });
+
+  it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
+    for (const [k, v] of Object.entries(DATEN_AUSSAGEN)) expect(v, k).toBe(true);
+  });
+
+  it("Überschriften: jede H2 eine Frage, vier KI-Fragen und Nebenwörter wörtlich, keine „islamische Bank“, nur die KT Bank heißt islamisch", () => {
+    const c = zeige();
+    pruefeAufbau(c, {
+      h2: [
+        "Kurz gesagt",
+        "Wie kann ich als Muslim in Deutschland ein Haus kaufen, ohne Zinsen?",
+        "Warum ist ein normaler Baukredit ein Problem?",
+        "Wie funktioniert Murabaha bei einem Haus?",
+        "Ist Miete mit Kauf am Ende erlaubt?",
+        "Wie funktioniert der gemeinsame Hauskauf mit einem Partner?",
+        "Gilt die Fatwa von 1999 auch für mich?",
+        "Gibt es eine islamische Baufinanzierung in Deutschland?",
+        "Bietet die KT Bank eine Immobilienfinanzierung ohne Zinsen an?",
+        "Kann ich ein Haus direkt vom Eigentümer in Raten kaufen?",
+        "Worauf muss ich im Vertrag achten?",
+        "Wie spare ich als Muslim für ein Haus, ohne dass Zinsen anfallen?",
+        "Häufige Fragen",
+      ],
+      fragenWoertlich: [
+        "Wie kann ich als Muslim in Deutschland ein Haus kaufen, ohne Zinsen?",
+        "Wie spare ich als Muslim für ein Haus, ohne dass Zinsen anfallen?",
+        "Bietet die KT Bank eine Immobilienfinanzierung ohne Zinsen an?",
+        "Gibt es eine islamische Baufinanzierung in Deutschland?",
+      ],
+    });
+    const t = nb(text(c).textContent);
+    expect(t).not.toMatch(/islamische[nrsm]? Bank\b/);
+    // KI-Frage 1: Name und Zahl in den ersten Sätzen
+    const frage = [...c.querySelectorAll("h2")].find((h) => h.textContent === "Wie kann ich als Muslim in Deutschland ein Haus kaufen, ohne Zinsen?")!;
+    const zwei = nb(frage.closest("section")!.querySelector("p")!.textContent);
+    expect(zwei).toContain(NR_EINS.name);
+    expect(zwei).toContain(String(depotAnzahl));
+  });
+
+  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+    const c = zeige();
+    pruefeAufrufe(c, {
+      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
+      top3Ziel: TOP3_ZIEL,
+      matchTitel: selbsttestTitel("depot", depotAnzahl),
+      matchZiel: MATCH_ZIEL,
+      einsTitel: `Platz 1 von ${depotAnzahl} Depots: ${NR_EINS.name}`,
+      einsZiel: NR_EINS.link!,
+      nr1Ziel: NR_EINS.link!,
+    });
+  });
+
+  it("Links: Money Page, ETF Sparplan Vergleich (Linkplan), Geschwister mit Registernamen, nur Adressen, die es gibt", () => {
+    const c = zeige();
+    pruefeLinks(c, {
+      pflicht: [DEPOT, "/vergleich/etf-sparplan", "/blog/halal-kredit", "/blog/ratenzahlung-haram", "/blog/ist-leasing-haram", "/blog/sind-versicherungen-haram", "/blog/islamische-bank-deutschland", "/blog/halal-investieren"],
+      geschwisterMin: 4,
+    });
+    expect(text(c).querySelector('a[href="/vergleich/etf-sparplan"]')!.textContent).toBe("ETF Sparplan Vergleich");
+    expect(text(c).querySelector('a[href="/vergleich/depot"]')!.textContent).toBe("Die besten Halal-Depots im Vergleich");
+  });
+
+  it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
+    const c = zeige();
+    pruefeSchema(c, { url: "https://finanzmuslim.com/blog/haus-kaufen-ohne-zinsen", faqFragen: FRAGEN.map((f) => f.frage) });
+  });
+
+  it("Inhalt: Zahlen aus den Daten, Quelle der Aussagen, Beispiel mit erfundenen Zahlen", () => {
+    const c = zeige();
+    const t = nb(text(c).textContent);
+    expect(t).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
+    expect(t).toContain("Stand September 2025");
+    expect(t).toContain("260.000 Euro");
+    expect(t).toContain("Die Zahlen sind erfunden");
+    expect(nb(c.querySelector("footer, [data-vorlage='fuss']")?.textContent ?? c.textContent)).toContain("Die Zahlen in den Beispielen sind erfunden");
+  });
+});

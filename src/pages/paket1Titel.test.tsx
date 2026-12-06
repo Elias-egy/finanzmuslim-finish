@@ -17,9 +17,9 @@ const SEITEN = [
   {
     pfad: "/blog/auto-kaufen-ohne-zinsen",
     Seite: AutoKaufenOhneZinsen,
-    title: "Auto finanzieren ohne Zinsen 2026: die 3 Wege im Überblick",
-    h1: "Auto finanzieren ohne Zinsen: diese drei Wege gibt es",
-    h2: ["Autofinanzierung ohne Zinsen: warum die Bank wegfällt", "Auto kaufen ohne Zinsen halal?", "Auto kaufen ohne Zinsen: Ratenkauf beim Händler", "Halal Auto finanzieren in Deutschland: gibt es das?"],
+    title: "Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich",
+    h1: "Auto kaufen ohne Zinsen halal? Der komplette Guide 2026",
+    h2: ["Auto kaufen ohne Zinsen halal: welche Möglichkeiten gibt es?", "Wie kann ich ein Auto ohne Zinsen finanzieren?", "Gibt es in Deutschland eine halal Autofinanzierung?"],
   },
   {
     pfad: "/blog/maysir",
