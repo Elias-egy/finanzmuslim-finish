@@ -225,21 +225,26 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ist der Dispo schon Zins, wenn ich nur zwei Tage im Minus bin?",
     antwort: [
-      "Ja. Dispozinsen werden tagesgenau berechnet, es gibt keine Kulanzfrist. Wer Rücklagen hat, ist gehalten, damit auszugleichen. Der sicherste Weg ist, den Dispo aktiv auf null zu setzen, statt ihn nur nicht zu nutzen.",
+      <>
+        Ja. Dispozinsen werden tagesgenau berechnet, es gibt keine Kulanzfrist. Mehr dazu unter <TL to={`${PFAD}#${H.dispo.id}`}>{H.dispo.text}</TL>.
+      </>,
     ],
   },
   {
     frage: "Darf ich einen Neukundenbonus mitnehmen?",
     antwort: [
-      "Wenn die Prämie daran hängt, dass du Geld einzahlst, eine Summe liegen lässt oder die Karte oft benutzt, ist sie ein Zuschlag auf dein Guthaben und damit dasselbe wie Zins.",
-      "Eine Weiterempfehlungsprämie ist etwas anderes, dort wird eine Leistung vergütet.",
+      <>
+        Hängt die Prämie daran, dass du Geld einzahlst, eine Summe liegen lässt oder die Karte oft benutzt, ist sie ein Zuschlag auf dein Guthaben und damit dasselbe wie Zins. Die Einzelheiten stehen unter{" "}
+        <TL to={`${PFAD}#${H.bonus.id}`}>{H.bonus.text}</TL>.
+      </>,
     ],
   },
   {
     frage: "Reicht es, wenn ich die Zinsen vom Tagesgeldkonto weggebe?",
     antwort: [
-      "Beim Girokonto fallen Zinsen an, ohne dass du sie wolltest. Ein Tagesgeld-, Festgeld- oder Sparkonto eröffnest du genau dafür.",
-      "Die Zinsen wegzugeben ändert nichts an dem Vertrag, den du dafür geschlossen hast. Solche Konten werden aufgelöst.",
+      <>
+        Nein. Die Zinsen wegzugeben ändert nichts an dem Vertrag, den du dafür geschlossen hast. Die Begründung steht unter <TL to={`${PFAD}#${H.tagesgeld.id}`}>{H.tagesgeld.text}</TL>.
+      </>,
     ],
   },
   {

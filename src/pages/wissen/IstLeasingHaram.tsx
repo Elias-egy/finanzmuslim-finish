@@ -144,7 +144,7 @@ const WEGE: { weg: string; marke: string; ton: Ton; besonders: string; zahlst: s
     weg: "Autokredit oder Ballonrate",
     marke: "fällt weg",
     ton: "rot",
-    besonders: "Kleine Raten, das Auto wird deins",
+    besonders: "Kleine Raten über eine Bank",
     zahlst: "Raten an die Bank, oft eine große Schlussrate",
     haken: "Ein Kredit mit Zins bei einer Bank",
     passt: "Keinen, der halal bleiben will",

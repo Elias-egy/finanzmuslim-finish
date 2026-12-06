@@ -446,7 +446,7 @@ const graph = () => ({
  * IE000X9FTI22: assetmanagement.hsbc.de ist in Chrome gesperrt); die Fotos von Invesco und HANetf liegen unter den festen Namen unten. Alle sind echte
  * Seiten der Anbieter, keine justETF-Fotos.
  */
-const ANBIETER_BILD: Record<string, { datei: string; quelle: string }> = {
+const ANBIETER_BILD: Record<string, { datei: string; quelle: string; alt?: string }> = {
   IE00B27YCN58: { datei: "ishares-msci-world-islamic", quelle: "iShares" },
   IE00B296QM64: { datei: "ishares-msci-usa-islamic", quelle: "iShares" },
   IE00B27YCP72: { datei: "ishares-msci-em-islamic", quelle: "iShares" },
@@ -456,7 +456,9 @@ const ANBIETER_BILD: Record<string, { datei: string; quelle: string }> = {
   IE000UOXRAM8: { datei: "invesco-dow-jones-islamic", quelle: "Invesco" },
   IE000LFC57H7: { datei: "invesco-msci-acwi-islamic", quelle: "Invesco" },
   IE00BMYMHS24: { datei: "hanetf-saturna-al-kawthar", quelle: "HANetf" },
-  IE000X9FTI22: { datei: "hsbc-msci-world-islamic", quelle: "HSBC" },
+  /* SEO112 Schlussprüfung: assetmanagement.hsbc.de ist in Chrome gesperrt. Das Bild ist deshalb der Kopf unserer Datenbank-Ansicht (stand vorher live,
+     public/bilder/blog/halal-etf/hsbc-msci-world-islamic-screened.webp), auf 16:9 zugeschnitten; darum steht im Alt-Text nicht „auf HSBC“. */
+  IE000X9FTI22: { datei: "hsbc-msci-world-islamic", quelle: "HSBC", alt: "Ansicht des HSBC MSCI World Islamic Screened in unserer Datenbank" },
 };
 export const fotoAdresse = (isin: string): string | null => {
   const b = ANBIETER_BILD[isin];
@@ -465,7 +467,7 @@ export const fotoAdresse = (isin: string): string | null => {
 };
 const fotoVon = (e: EtfEintrag): EintragFoto | null => {
   const src = fotoAdresse(e.isin);
-  return src ? { src, alt: `Bildschirmfoto der Seite des ${e.name} auf ${ANBIETER_BILD[e.isin].quelle}`, breite: 1280, hoehe: 720 } : null;
+  return src ? { src, alt: ANBIETER_BILD[e.isin].alt ?? `Bildschirmfoto der Seite des ${e.name} auf ${ANBIETER_BILD[e.isin].quelle}`, breite: 1280, hoehe: 720 } : null;
 };
 
 /**
@@ -883,7 +885,7 @@ const HalalEtf = () => {
             </p>
             {/* 03.12.2026 (SEO103-8, Tor S-LINKS-OBEN, Elias SEO54 „oben nur der passende Vergleich“): der Absatz stand im Einstieg vor dem ersten Anbieter-Link, jetzt hier, wortgleich. */}
             <p>
-              Mehr dazu: <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>, <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL> und{" "}
+              Mehr dazu: <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL> und{" "}
               <TL to="/blog/halal-investieren">{beitragName("/blog/halal-investieren")}</TL>.
             </p>
             <p>

@@ -131,7 +131,7 @@ export const META = `Goldsparplan: Gold jeden Monat kaufen, als Gold-ETC im Depo
 export const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   was: { id: "was-ist-ein-goldsparplan", text: "Was ist ein Goldsparplan?" },
-  etc: { id: "was-ist-ein-gold-etc", text: "Was ist ein Gold-ETC?" },
+  etc: { id: "was-ist-ein-gold-etc", text: "Wie funktioniert ein Gold-ETC im Sparplan?" },
   depots: { id: "welche-depots-fuehren-den-sparplan", text: "Welche Depots führen einen Goldsparplan auf den Royal-Mint-ETC?" },
   passt: { id: "welches-depot-passt", text: "Welches Depot passt für deinen Goldsparplan?" },
   kosten: { id: "was-kostet-ein-goldsparplan", text: "Was kostet ein Goldsparplan?" },

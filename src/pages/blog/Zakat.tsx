@@ -416,9 +416,14 @@ const Zakat = () => (
           </p>
           {/* Fundstelle: (Folge 6, 00:08:30 bis 00:08:33) */}
           <p>Kommt die Zakat nicht rechtmäßig an, hast du sie nach ihm islamisch gesehen nicht gezahlt. Sie muss dann noch einmal gegeben werden.</p>
-          <p>Die Ja-Nein-Liste dazu:</p>
+          {/* Fundstellen Ja-Nein-Liste, Hourani, ilmCast:
+              Ja Arme und Bedürftige: Folge 6, 00:06:11 bis 00:06:17 (ohne Staat bleibt es bei den Armen und Bedürftigen); Organisation nur staatlich zugelassen: Folge 6, 00:07:17 bis 00:07:26 „eine vom Staat zugelassene Organisation … Das funktioniert“ (Wortlaut wegen Whisper-Fehler „Säcke“ nur im Teil ohne Zakat-Wort zitiert), davor 00:05:10 bis 00:05:22 kein Verein oder Hilfsorganisation darf einsammeln;
+              Ja Verwandtschaft ohne Unterhaltspflicht und Nein Eltern, Kinder, Ehepartner: Folge 25, 01:18:32 bis 01:18:48;
+              Nein Moschee, Korankopien, Vereinsarbeit: Folge 25 (Projekte trägt die Spende, nicht die Zakat) und Folge 6, 00:08:10 (nicht selbst in ein Projekt geben);
+              Nein nicht mit der Bereinigung verrechnen: Folge 13, 00:11:27 (Zinsgeld gilt nicht als Sadaqa). */}
+          <p>Nach ihm gilt dazu diese Ja-Nein-Liste. Eine Organisation kommt nach ihm nur in Frage, wenn es „eine vom Staat zugelassene Organisation“ ist.</p>
           <ul>
-            <li>Ja: an Arme und Bedürftige, direkt oder über eine anerkannte Organisation mit Zakat-Verwendung.</li>
+            <li>Ja: an Arme und Bedürftige.</li>
             <li>Ja: innerhalb der eigenen Verwandtschaft, sofern du für die Person nicht ohnehin unterhaltspflichtig bist.</li>
             <li>Nein: nicht für den Bau einer Moschee, Korankopien oder allgemeine Vereinsarbeit. Das sind Sadaqa-Zwecke, keine Zakat-Empfänger.</li>
             <li>Nein: nicht an Eltern, Kinder oder den Ehepartner, für die du ohnehin sorgen musst.</li>
