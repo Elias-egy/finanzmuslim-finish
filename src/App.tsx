@@ -96,6 +96,7 @@ const VorlageGirokontoBonus = lazy(() => import("./pages/vorlagen/GirokontoBonus
 const VorlageBrokerVergleich = lazy(() => import("./pages/vorlagen/BrokerVergleich.tsx"));
 // VG26: Österreich-Fassung des KONTO-Freebies (Elias 06.12.2026).
 const VorlageGirokontoBonusAt = lazy(() => import("./pages/vorlagen/at/GirokontoBonusAt.tsx"));
+const VorlageBrokerVergleichAt = lazy(() => import("./pages/vorlagen/at/BrokerVergleichAt.tsx"));
 const VorlageGeschaeftskontoVergleich = lazy(() => import("./pages/vorlagen/GeschaeftskontoVergleich.tsx"));
 const SparkassenBroker = lazy(() => import("./pages/SparkassenBroker.tsx"));
 const Newsletter = lazy(() => import("./pages/Newsletter.tsx"));
@@ -279,6 +280,7 @@ const App = () => (
             <Route path={BF_VOLL_PFAD} element={<VorlageBoykottfreiVoll />} />
             <Route path="/vorlagen/girokonto-bonus" element={<VorlageGirokontoBonus />} />
             <Route path="/at/vorlagen/girokonto-bonus" element={<VorlageGirokontoBonusAt />} />
+            <Route path="/at/vorlagen/broker-vergleich" element={<VorlageBrokerVergleichAt />} />
             <Route path="/vorlagen/broker-vergleich" element={<VorlageBrokerVergleich />} />
             <Route path="/vorlagen/geschaeftskonto-vergleich" element={<VorlageGeschaeftskontoVergleich />} />
             {/* Nicht verlinkt, noindex, nicht in der Sitemap: Opt-in, Danke, volle Fassung. */}

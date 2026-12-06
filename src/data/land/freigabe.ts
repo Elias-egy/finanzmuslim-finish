@@ -25,6 +25,15 @@ export const FREIGEGEBEN: Record<Exclude<Land, "de">, readonly string[]> = {
   ch: [],
 };
 
+/**
+ * Freebies mit eigener Länderfassung (VG26/VG27, Elias VG26-01: „wenn du auf Österreich klickst, ein neues Freebie erscheint“; VG19-05
+ * „Österreicher sofort erkennen“). Deutsche Grundadressen; die Länderfassung liegt unter `/<land>` davor.
+ */
+export const FREEBIE_LAND: Record<Exclude<Land, "de">, readonly string[]> = {
+  at: ["/vorlagen/girokonto-bonus", "/vorlagen/broker-vergleich"],
+  ch: [],
+};
+
 /** Hat der Vergleich dieser Adresse im Land eine fertige Liste? Deutschland immer. */
 export const landFreigegebenSchlank = (land: Land, pfad: string): boolean =>
   land === "de" || FREIGEGEBEN[land].includes(ohneLandPraefix(pfad));

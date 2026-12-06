@@ -47,7 +47,8 @@ describe("Broker-Freebie: Seite und Messung", () => {
 
   it("führt mit dem Vergleich ein und gibt am Ende die freie Wahl: S Broker, Smartbroker+, flatex wie im Depot-Vergleich (GB1, VG23)", () => {
     const { container } = zeige();
-    expect(container.querySelector("[data-broker-versprechen] a")).toBeNull();
+    // VG27: Oben steht nur die Länderwahl (Elias VG26-01), kein Anbieter-Knopf.
+    expect([...container.querySelectorAll("[data-broker-versprechen] a")].filter((a) => !a.closest('nav[aria-label="Land wählen"]'))).toEqual([]);
     const wahl = container.querySelector("[data-broker-wahl]")!;
     const karten = [...wahl.querySelectorAll("[data-broker-karte]")].map((k) => k.getAttribute("data-broker-karte"));
     expect(karten).toEqual(["s-broker", "smartbroker", "flatex"]);

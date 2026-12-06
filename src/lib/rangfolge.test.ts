@@ -852,16 +852,22 @@ describe("rangfolge: echte Daten", () => {
 describe("automatischer Kredit im Depot (Elias, 12.10.2026; ohne Abzug seit 07.11.2026; Platz 1 frei seit 15.11.2026)", () => {
   const flatex = () => brokerVergleich.find((a) => a.id === "flatex-depot")!;
 
-  it("zieht seit 24.11.2026 ein Zehntel vom Halal-Teil ab und sperrt Platz 1 im Depot weiter nicht (Regel 12, Elias VG5-01: „Flatex … mit dem Dispo 10 Prozent nur runternehmen, dass er ungefähr auf 3 bis 4 kommt“)", () => {
+  // Der Abzug (Regel 12, Elias VG5-01: „Flatex … mit dem Dispo 10 Prozent nur runternehmen“) galt dem automatischen Kredit. Seit der
+  // flatex-Mail vom 03.12.2026 gibt es ihn nicht mehr (VG27, Elias VG26-02: „alles aktualisieren bei Flatex, wenn es weg ist“): kein Abzug,
+  // die Plätze bleiben (S Broker 1, flatex 3). Die Regel bleibt für jedes Depot, das wieder „teils“ trägt (Test darunter).
+  it("flatex hat seit 03.12.2026 keinen automatischen Kredit mehr: kein Abzug, Platz 3, S Broker bleibt Nummer 1; der Faktor bleibt 0,9", () => {
     const r = rangfolge(brokerVergleich, "depot");
-    const mit = r.gerankt.find((b) => b.anbieter.id === "flatex-depot")!;
-    expect(flatex().werte.kreditAbStart).toBe("teils");
+    const fx = r.gerankt.find((b) => b.anbieter.id === "flatex-depot")!;
+    expect(flatex().werte.kreditAbStart).toBe("gut");
     expect(FAKTOR_KREDIT).toBe(0.9);
-    expect(mit.kredit).toBe(true);
-    expect(mit.uneingeschraenkt).toBe(true);
-    expect(mit.halal).toBeCloseTo(mit.halalVorKredit * 0.9, 1);
-    expect(mit.platz).toBe(3);
+    expect(fx.kredit).toBe(false);
+    expect(fx.halal).toBe(fx.halalVorKredit);
+    expect(fx.platz).toBe(3);
     expect(ids(nummerEins(r))).toEqual(["s-broker-direkt-depot"]);
+    const a = depot("mit-kredit", { kreditAbStart: "teils", zinsfreiAbStart: "gut" }, { link: "/out/x" });
+    const b = rangfolge([a], "depot", { finanzMax: MAX_DEPOT }).gerankt[0];
+    expect(b.kredit).toBe(true);
+    expect(b.halal).toBeCloseTo(b.halalVorKredit * 0.9, 1);
   });
 
   it("sperrt Platz 1 nur noch im Edelmetall-Vergleich", () => {

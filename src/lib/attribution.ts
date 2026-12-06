@@ -160,6 +160,9 @@ export const VALID_SRC = [
   "atgbnr1b",
   "atgbalt",
   "atbv",
+  "atbv1",
+  "atbv2",
+  "atbv3",
   // DM2: Seite /norisbank („Warum die Norisbank meine Nummer 1 ist“), drei Knöpfe (src/data/norisbankNummerEins.ts NORIS_SRC).
   "nr1noris1",
   "nr1noris2",

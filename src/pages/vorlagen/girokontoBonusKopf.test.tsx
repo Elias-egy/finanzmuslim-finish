@@ -19,7 +19,8 @@ describe("Girokonto-Bonus Fassung vk1: Versprechen, Nummer 1 mit einem Hauptknop
   it("zeigt oben das Versprechen ohne Knopf und ohne Guide oder andere Freebies", () => {
     const { container } = zeige();
     const kopf = container.querySelector("[data-gb-versprechen]")!;
-    expect(kopf.querySelector("a")).toBeNull();
+    // VG27: Oben steht nur die Länderwahl (Elias VG26-01), kein Anbieter-Knopf.
+    expect([...kopf.querySelectorAll("a")].filter((a) => !a.closest('nav[aria-label="Land wählen"]'))).toEqual([]);
     expect(container.textContent).not.toMatch(/Starter Guide|Klartext Guide|Newsletter/i);
   });
 

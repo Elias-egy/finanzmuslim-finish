@@ -6,6 +6,7 @@ import { DEPOTS_GETESTET } from "@/data/halalFinanzCheckKern";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import { ANBIETER_LOGOS } from "@/data/anbieterLogos";
 import eliasAutor from "@/assets/elias-autor.webp";
+import { LandWahl } from "@/components/land/LandWahl";
 import { BROKER_SRC, brokerLink, type BrokerKarte } from "@/data/brokerFreebie";
 import { BROKER_PLAETZE, DEPOT_VERGLEICH_PFAD } from "@/data/brokerSeitePlaetze";
 import { ereignis } from "@/lib/messung";
@@ -86,14 +87,18 @@ const BrokerVergleich = () => {
       <main className="bg-background" data-vorlage="broker-vergleich">
         <div className="mx-auto w-full max-w-[640px] px-4 pb-16 pt-8 md:pt-12">
           {/* 1. Versprechen aus dem Video */}
+          {/* Oben rechts die Länderwahl (VG27, Elias VG26-01: „oben rechts, wie auf meiner Hauptseite“). */}
           <header data-broker-versprechen>
-            <div className="flex items-center gap-3">
-              <img src={eliasAutor} alt="Elias El-Gendy" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
-              <p className="text-[15px] leading-tight text-foreground">
-                <b>Elias El-Gendy</b>
-                <br />
-                Über 30 Broker verglichen
-              </p>
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <img src={eliasAutor} alt="Elias El-Gendy" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
+                <p className="text-[15px] leading-tight text-foreground">
+                  <b>Elias El-Gendy</b>
+                  <br />
+                  Über 30 Broker verglichen
+                </p>
+              </div>
+              <LandWahl />
             </div>
             <h1 className="mt-5 text-[32px] font-extrabold leading-[1.1] tracking-tight text-foreground md:text-[40px]">
               Das sind meine Top 3 Broker

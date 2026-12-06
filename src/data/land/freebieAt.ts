@@ -10,8 +10,9 @@
  *
  * - Konto: die ersten drei des Girokonto-Vergleichs (Elias: „mit meinen anderen 3 Konten“). Wer keinen eigenen Partnerweg hat, bekommt
  *   keinen Anbieter-Knopf, nur den Weg in den Vergleich (Regel wie im Vergleich: kein Knopf ohne Partnerlink).
- * - Broker: die ersten drei Depots mit eigenem Partnerweg, wie das deutsche Broker-Freebie (`depotTop3.ts`: „Nur mit eigenem
- *   Partnerweg … der Aufruf führt aber zum Angebot“).
+ * - Broker: die ersten drei des Depot-Vergleichs, die echte Top 3 (Elias VG26-02, 06.12.2026: „meine Top 3 muss nicht die mit dem
+ *   Partnerlinks sein, sondern die man wirklich in meiner Top 3 ist“; Regelbuch freebies-und-guides.md Gilt „Aufrufe und Werbung“).
+ *   Ohne eigenen Partnerweg kein Anbieter-Knopf, sondern der Weg in den Vergleich, wie beim Konto.
  */
 import { landVergleich } from "@/data/land";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
@@ -29,6 +30,8 @@ export const AT_SRC = {
   kontoNr1b: "atgbnr1b",
   kontoAlt: "atgbalt",
   broker: "atbv",
+  /** Knopf je Platz im Broker-Freebie Österreich (Platz 1 bis 3), Kennung des Wegs in den Vergleich ist `broker`. */
+  brokerPlatz: ["atbv1", "atbv2", "atbv3"],
 } as const;
 
 type Ordnung = { geordnet: RohAnbieter[]; stand: string | null; anzahl: number };
@@ -98,7 +101,8 @@ export type AtBroker = {
   id: string;
   name: string;
   domain: string;
-  out: string;
+  /** Kurzname des aktiven Partnerlinks, sonst null (dann kein Anbieter-Knopf, nur der Weg in den Vergleich). */
+  out: string | null;
   etfs: string;
   sukuk: string;
   gold: string;
@@ -115,13 +119,12 @@ const depot = ordne(AT_DEPOT_VERGLEICH_PFAD, "depot", DEPOT_FINANZ_MAX);
 const ersterBetrag = (s: string) => s.match(/^([\d.,]+)\s?€/)?.[1].concat(" €") ?? s;
 
 export const AT_BROKER: AtBroker[] = depot.geordnet
-  .filter((a) => aktiverKurzname(a) && text(a, "zinsfreiAbStart") === "gut")
   .slice(0, 3)
   .map((a) => ({
     id: a.id,
     name: a.name,
     domain: a.domain ?? "",
-    out: aktiverKurzname(a)!,
+    out: aktiverKurzname(a),
     etfs: text(a, "halalEtfsFonds") || "–",
     sukuk: text(a, "halalSukuk") || "–",
     gold: text(a, "halalEdelmetalle") || "–",
@@ -129,7 +132,7 @@ export const AT_BROKER: AtBroker[] = depot.geordnet
     order: ersterBetrag(text(a, "orderkosten")),
     sparplanAb: ersterBetrag(text(a, "sparrate")),
     sparplanKosten: text(a, "etfSparplanKosten"),
-    zinsfrei: true,
+    zinsfrei: text(a, "zinsfreiAbStart") === "gut",
   }));
 
 export const AT_DEPOTS_VERGLICHEN = depot.anzahl;

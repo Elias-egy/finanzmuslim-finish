@@ -220,6 +220,8 @@ export const FREEBIES_AUS: string[] = [
   // VG26: Österreich-Fassung des KONTO-Freebies.
   "/at/vorlagen/girokonto-bonus",
   "/vorlagen/broker-vergleich",
+  // VG27: Österreich-Fassung des BROKER-Freebies.
+  "/at/vorlagen/broker-vergleich",
   "/vorlagen/geschaeftskonto-vergleich",
 ];
 

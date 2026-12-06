@@ -553,15 +553,16 @@ describe("Depot mit automatischem Kredit: nie im Kasten, nie ohne Hinweis (Elias
         expect(achtung?.text, t.anbieter.id).toMatch(/Textform/);
       }
     }
-    expect(gesehen).toBeGreaterThan(0);
+    // VG27: Seit der flatex-Mail vom 03.12.2026 trägt kein deutsches Depot mehr einen automatischen Kredit; die Regel bleibt für später.
+    expect(gesehen).toBe(0);
   });
 
-  it("flatex als Empfehlung bei großer Halal-Auswahl steht mit der Achtung da", () => {
+  it("flatex als Empfehlung bei großer Halal-Auswahl steht ohne Kredit-Achtung da (flatex-Mail 03.12.2026, VG27)", () => {
     const auswahl = { ...auswahlAus("depot", { vorhaben: ["anlegen"], wichtig: ["auswahl"] }), wuensche: [] };
     const erster = werteAus(depot.anbieter, depot.kategorie, depot.finanzMax, auswahl).passt[0];
     expect(erster.anbieter.id).toBe("flatex-depot");
-    expect(erster.anbieter.werte.kreditAbStart).toBe("teils");
-    expect(angebotsHinweise(erster.anbieter, depot.zeilen, depot.kategorie).map((h) => h.art)).toContain("achtung");
+    expect(erster.anbieter.werte.kreditAbStart).toBe("gut");
+    expect(angebotsHinweise(erster.anbieter, depot.zeilen, depot.kategorie).map((h) => h.art)).not.toContain("achtung");
   });
 
   it("kein Depot trägt den Kredit-Abzug ohne Achtung-Text", () => {
