@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { Check, Minus, TriangleAlert, X } from "lucide-react";
 import { dealFuer, schildText } from "@/data/deals";
 import { useLand } from "@/lib/useLand";
+import type { Land } from "@/lib/land";
+import { GIRO_AMPEL_TEXT, KREDIT_WORT } from "@/data/land/landTexte";
 
 /**
  * Bausteine der Girokonto-Karten am Handy, wie Finanzfluss (PH2-01, Elias 15.11.2026): eine Hakenzeile,
@@ -57,20 +59,23 @@ const debitTeile = (s: string | null | undefined): { marke: string; preis: strin
 };
 
 /**
- * Die Zeile mit dem Haken: nur, was die Zins- und Dispo-Ampel des Kontos belegt. `dispo` ist das Wort des Landes
- * (DACH1 Prüfung 2: in Österreich „Überziehung“, nicht „Dispo“).
+ * Die Zeile mit dem Haken: nur, was die Zins- und Dispo-Ampel des Kontos belegt. Das Wort für den Kredit und die Sätze der
+ * Ampel kommen je Land aus `landTexte.ts` (VG27-01, Elias 06.12.2026): Deutschland „Dispo“, Österreich „Überziehung“, Schweiz „Überzug“.
+ * In Österreich und der Schweiz ist das Gute „nicht möglich“ (grün: der Anbieter belegt, dass das Konto nicht ins Minus gehen kann);
+ * bei Gelb ist nichts eingeräumt, ein ungeplantes Minus ist aber möglich, also nichts abzuschalten.
  */
 export const zinsDispoZeile = (
   zinsfrei: string | undefined,
   keinDispo: string | undefined,
-  dispo = "Dispo",
-  /** Österreich und Schweiz (Elias VG20-01): Dort ist bei Gelb nichts eingeräumt, also nichts abzuschalten; das Preisblatt nennt nur eine Überschreitung. */
-  ueberschreitung = false,
+  land: Land = "de",
 ): { text: string; zeichen: "ja" | "teils" | "offen" | "nein" } => {
-  if (zinsfrei === "gut" && keinDispo === "gut") return { text: `Ohne Zinsen, ohne ${dispo}`, zeichen: "ja" };
-  if (zinsfrei === "gut" && keinDispo === "teils") return { text: ueberschreitung ? "Ohne Zinsen, Überschreitung möglich" : `Ohne Zinsen, ${dispo} abschaltbar`, zeichen: "teils" };
-  if (zinsfrei === "teils" && keinDispo === "gut") return { text: `Zinsen abschaltbar, ohne ${dispo}`, zeichen: "teils" };
-  if (zinsfrei === "teils" && keinDispo === "teils") return { text: ueberschreitung ? "Zinsen abschaltbar, Überschreitung möglich" : `Zinsen und ${dispo} abschaltbar`, zeichen: "teils" };
+  const dispo = KREDIT_WORT[land];
+  const lt = land === "de" ? null : GIRO_AMPEL_TEXT[land];
+  if (zinsfrei === "gut" && keinDispo === "gut") return { text: lt ? `Ohne Zinsen, ${lt.gut}` : `Ohne Zinsen, ohne ${dispo}`, zeichen: "ja" };
+  if (zinsfrei === "gut" && keinDispo === "teils") return { text: lt ? `Ohne Zinsen, ${lt.teils}` : `Ohne Zinsen, ${dispo} abschaltbar`, zeichen: "teils" };
+  if (zinsfrei === "gut" && keinDispo === "schlecht" && lt) return { text: `Ohne Zinsen, ${lt.schlecht}`, zeichen: "nein" };
+  if (zinsfrei === "teils" && keinDispo === "gut") return { text: lt ? `Zinsen abschaltbar, ${lt.gut}` : `Zinsen abschaltbar, ohne ${dispo}`, zeichen: "teils" };
+  if (zinsfrei === "teils" && keinDispo === "teils") return { text: lt ? `Zinsen abschaltbar, ${lt.teils}` : `Zinsen und ${dispo} abschaltbar`, zeichen: "teils" };
   if (zinsfrei === "gut") return { text: "Ohne Zinsen", zeichen: "ja" };
   if (zinsfrei === "teils") return { text: "Zinsen abschaltbar", zeichen: "teils" };
   // Geschäftskonto (VG2-04): offen ist kein Urteil, rot heißt, der Anbieter zahlt Zinsen auf das Guthaben.
@@ -230,7 +235,7 @@ export const GiroKacheln = ({ w }: { w: GiroWerte }) => {
 /** Haken, Kacheln und „Besonders“ in einem Stück, für Karte und Nummer-1-Kasten. */
 export const GiroInhalt = ({ w, besonders }: { w: GiroWerte; besonders?: string[] }) => {
   const land = useLand();
-  const z = zinsDispoZeile(w.zinsfrei, w.keinDispo, land === "at" ? "Überziehung" : "Dispo", land !== "de");
+  const z = zinsDispoZeile(w.zinsfrei, w.keinDispo, land);
   const Icon = z.zeichen === "ja" ? Check : z.zeichen === "teils" ? TriangleAlert : z.zeichen === "nein" ? X : Minus;
   const farbe =
     z.zeichen === "ja" ? "text-success" : z.zeichen === "teils" ? "text-warning" : z.zeichen === "nein" ? "text-destructive" : "text-muted-foreground/60";

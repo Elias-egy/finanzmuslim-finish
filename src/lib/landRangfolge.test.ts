@@ -147,10 +147,31 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
       "bitpanda-depot-at", "dkb-depot-at", "n26-depot-at", "dadat-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at",
     ]);
     expect(platz("girokonto", "girokonto", GIRO_FINANZ_MAX)).toEqual([
-      "dkb-girokonto-at", "n26-standard-at", "trade-republic-girokonto-at", "revolut-standard-at", "bunq-free-at", "bank-austria-online-konto-at",
-      "raiffeisen-girokonto-smart-at", "rlb-kaernten-smart-konto-at", "easybank-easy-gratis-at", "bunq-core-at", "bunq-pro-at", "bank-burgenland-active-at",
-      "bunq-elite-at", "bank-direkt-gehaltskonto-at", "vkb-kontopaket-smart-at", "bank99-smartkonto99-at", "hypo-ooe-konto-smart-at", "bawag-kontobox-small-at",
-      "hypo-tirol-konto-pur-at", "btv-btvkonto-at", "vivid-plus-at", "vivid-prime-at", "schelhammer-kontopaket-basis-at", "dadat-girokonto-at", "vivid-standard-at",
+      "dkb-girokonto-at",
+      "n26-standard-at",
+      "trade-republic-girokonto-at",
+      "revolut-standard-at",
+      "bunq-free-at",
+      "bank-austria-online-konto-at",
+      "raiffeisen-girokonto-smart-at",
+      "bunq-core-at",
+      "bunq-pro-at",
+      "bunq-elite-at",
+      "rlb-kaernten-smart-konto-at",
+      "easybank-easy-gratis-at",
+      "bank-direkt-gehaltskonto-at",
+      "bank-burgenland-active-at",
+      "vkb-kontopaket-smart-at",
+      "bank99-smartkonto99-at",
+      "bawag-kontobox-small-at",
+      "hypo-ooe-konto-smart-at",
+      "hypo-tirol-konto-pur-at",
+      "btv-btvkonto-at",
+      "vivid-plus-at",
+      "vivid-prime-at",
+      "schelhammer-kontopaket-basis-at",
+      "dadat-girokonto-at",
+      "vivid-standard-at",
     ]);
     // VG20: Depot, Gold und Sparplan stehen ab Platz 2 nach Note, die Note steigt nie (Traders Place bleibt auf 1).
     for (const [schluessel, kategorie, max] of [["depot", "depot", DEPOT_FINANZ_MAX], ["edelmetalle", "edelmetall", EDELMETALL_FINANZ_MAX], ["etf-sparplan", "depot", DEPOT_FINANZ_MAX]] as const) {
@@ -176,12 +197,15 @@ describe("Feste Rangfolge der Länderlisten (DACH1)", () => {
     const d = SCHWEIZ.depot;
     expect(festeOrdnung(d.anbieter, d.reihenfolge!, "depot", rangfolge(d.anbieter, "depot")).siegerId).toBeNull();
     const g = SCHWEIZ.girokonto;
-    expect(festeOrdnung(g.anbieter, g.reihenfolge!, "girokonto", rangfolge(g.anbieter, "girokonto")).siegerId).toBe("n26-standard-ch");
-    // VG17: 20 Privatkonten in der Reihenfolge der Rangfolge-Regel; UBS (4,41) vor neon (4,37), Yuh zuletzt (Zins offen).
+    // VG27-01 (06.12.2026): N26 belegt „ungeplantes Minus möglich“ (AGB Ziffer 11.2), ist also gelb und nicht „ohne Einschränkung“; kein anderes Konto hat einen Link, also keine Nummer 1.
+    expect(festeOrdnung(g.anbieter, g.reihenfolge!, "girokonto", rangfolge(g.anbieter, "girokonto")).siegerId).toBeNull();
+    // 23 Privatkonten in der Reihenfolge der Rangfolge-Regel; neon (4,37) führt, dann N26 und UBS; Yuh (Zins offen) vor den drei roten, Bank Linth zuletzt.
     const og = festeOrdnung(g.anbieter, g.reihenfolge!, "girokonto", rangfolge(g.anbieter, "girokonto"));
-    expect(og.platz.get("ubs-privatkonto-easy-ch")).toBe(2);
-    expect(og.platz.get("neon-free-ch")).toBe(3);
+    expect(og.platz.get("neon-free-ch")).toBe(1);
+    expect(og.platz.get("n26-standard-ch")).toBe(2);
+    expect(og.platz.get("ubs-privatkonto-easy-ch")).toBe(3);
     expect(og.platz.get("yuh-konto-ch")).toBe(20);
+    expect(og.platz.get("bank-linth-privatkonto-ch")).toBe(23);
   });
 
   /* VG17 (Elias 30.11.2026: „nicht, dass ich nach einer Woche die ganze Rangfolge hin und her wechsle“): Die feste Reihenfolge

@@ -1,18 +1,21 @@
 /**
- * Schweiz-Version der Vergleiche (DACH1, 23.11.2026). HANDGEPFLEGT, Stand 30.11.2026 (VG17: Rangfolge geprüft, Privatkonto 20, Depot 9,
+ * Schweiz-Version der Vergleiche (DACH1, 23.11.2026). HANDGEPFLEGT, Stand 06.12.2026 (VG27-01: Privatkonto 23 mit drei roten, Depot 9, VG17: Rangfolge geprüft,
  * Edelmetalle 2). Seit VG18 (01.12.2026, Elias) war nur das Privatkonto öffentlich; seit VG20 (01.12.2026, Elias: „Schweiz an sich mal draußen lassen“) ist die Schweiz ganz draußen: alle Listen `entwurf: true`, keine Sitemap, noindex, keine Umstellung. Beträge in CHF direkt im Wert, wo die Quelle CHF nennt (Finanzfluss Broker-Vergleich
  * Schweiz, Stand 01.10.2026; Preislisten der Banken). flatex trägt die Halal-Belege des deutschen Vergleichs (dasselbe Depot, Wohnsitz
  * außerhalb Deutschlands laut flatex möglich).
  *
  * Reihenfolge (VG17, Elias 30.11.2026): Jede Liste steht in der Reihenfolge, die `rangfolge()` aus den belegten Kriterien errechnet
  * (erst Zins-Stufe, dann Note absteigend, bei gleicher Note Link, Halal-Teil, Kosten, Service). Ein Test hält das fest: Wer eine Zelle
- * belegt, rückt nach derselben Regel, nie nach Bauchgefühl. Wer das Guthaben automatisch verzinst (Bank Linth, Bank CIC, Zak), steht
- * nicht in den Listen, ebenso Saxo (Zins läuft laut eigener Seite automatisch). 0,000 % im Preisblatt gilt als ohne Zinsen.
+ * belegt, rückt nach derselben Regel, nie nach Bauchgefühl. Wer das Guthaben automatisch verzinst (Bank Linth, Bank CIC, Zak), steht seit
+ * VG27-01 (Elias 06.12.2026: „rot sichtbar lassen“) ganz unten und rot in der Liste. Saxo (Zins laut eigener Seite) steht nicht in den Listen,
+ * weil Saxo den CHF-Satz nicht nennt. Cornèrtrader ist raus (Elias 06.12.2026: vor allem CFDs; `zurueckgestellt.ts`). Trade Republic ist nicht
+ * drin: Der Beleg, dass Kunden mit Wohnsitz Schweiz ein Konto eröffnen können, fehlt. 0,000 % im Preisblatt gilt als ohne Zinsen (Elias 06.12.2026).
  * Zählung: zehn Halal-ETFs (HSBC USA laut HSBC-Factsheet Art. 120 KAG, die übrigen neun mit Schweizer Vertreter laut justETF), der
  * iShares USD Sukuk (BlackRock Schweiz) und der Royal Mint Gold-ETC (HANetf: Schweiz zugelassen).
- * Dispo-Maßstab (VG17): „gut“, wenn die Bank den Überzug ausschließt oder an Einverständnis, Vereinbarung oder Antrag bindet;
- * „teils“, wenn sie einen Überzugszins nennt, ohne ihn zu binden (Überzug ohne Antrag nicht ausgeschlossen, wie easybank in Österreich);
- * sonst offen (null).
+ * Überzug-Maßstab (VG27-01, Elias 06.12.2026: „Du willst ja, dass Überschreitung nicht möglich ist“): „gut“ nur, wenn die Bank belegt, dass das
+ * Konto nicht ins Minus gehen kann (Guthabenbasis, Überzüge nicht möglich oder nicht erlaubt, keine Überziehungsmöglichkeit); „teils“, wenn kein
+ * Rahmen eingeräumt wird, ein Minus aber nicht ausgeschlossen ist (Sollzins als Preisposition, Überzug nur mit Einverständnis, nichts bei der
+ * Eröffnung); „schlecht“, wenn bei der Eröffnung ein Rahmen eingeräumt wird; sonst offen (null).
  * Krypto und ETF-Sparplan bleiben „in Vorbereitung“, bis mehr als ein Anbieter belegt ist.
  */
 import { leereListe, type LandDaten } from "./typen";
@@ -22,7 +25,7 @@ export const SCHWEIZ: LandDaten = {
   "depot": {
     /* Prüfung DACH1 M-3 (23.11.2026): bis die Lücken geklärt sind „In Vorbereitung“. */
     entwurf: true,
-    stand: "30.11.2026",
+    stand: "06.12.2026",
     quellenHinweis: "Basis: Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026, Preise in CHF; eigene Halal-Prüfung mit Anbieter-Belegen. flatex: Halal-Belege des deutschen Vergleichs, dasselbe Depot. Trading 212: Hilfeseiten des Anbieters und justETF Schweiz. neon invest, Yuh, PostFinance, Migros Bank, DEGIRO und Zürcher Kantonalbank: Preise aus dem Finanzfluss Broker-Vergleich Schweiz und den Preislisten der Anbieter, Zins, Kredit und Papiere aus Seiten der Anbieter, gelesen am 30.11.2026. Gezählt werden die zehn Halal-ETFs, der iShares USD Sukuk und der Royal Mint Gold-ETC, die in der Schweiz zugelassen sind (HSBC, BlackRock, HANetf, justETF Schweiz). Was ein Anbieter nicht belegt, steht als offen.",
     einleitung: ["Hier stehen Depots, die du mit Wohnsitz in der Schweiz eröffnen kannst. Die Preise stehen in CHF, wo der Anbieter sie so nennt.", "Für Muslime entscheiden zwei Punkte: Liegt dein Geld ohne Zinsen, und welche Halal-ETFs und welches Gold kannst du dort kaufen?"],
     kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Ein Ja steht nur mit Beleg des Anbieters. Fehlt der Beleg, steht Offen."}, {"titel": "Halal-Anlagen für die Schweiz", "text": "Kannst du dort die zehn Halal-ETFs kaufen, dazu den iShares USD Sukuk und den Royal Mint Gold-ETC? Gezählt wird nur, was in der Schweiz zugelassen ist."}],
@@ -40,7 +43,7 @@ export const SCHWEIZ: LandDaten = {
           "zinsfreiAbStart": "gut",
           "halalEtfsFonds": "10 von 10",
           "halalSukuk": "1 von 1",
-          "kreditAbStart": "teils",
+          "kreditAbStart": "gut",
           "depotgebuehr": "0 CHF",
           "orderkosten": "5,90 CHF an der SIX",
           "etfSparplanKosten": "0 %",
@@ -55,7 +58,7 @@ export const SCHWEIZ: LandDaten = {
           "zinsfreiAbStart": {
             "url": "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf",
             "stand": "20.09.2026",
-            "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in der Schweiz: Preis- und Leistungsverzeichnis gültig ab 24.08.2026, „Cash-Konto Zinssätze … Guthabenzins 0,00 % p. a. (freibleibend)“ / Fremdwährungskonto (flatex.de FAQ): „Die Eröffnung geht ganz einfach über Ihre flatex classic unter Service > Service > Fremdwährungskonto anlegen.“ Wertpapierkredit (flatex.de/produkte-handel/produkte/wertpapierkredite, gelesen 12.10.2026): „Kreditvergabe: Für Neukunden mit Kontoeröffnung automatisch; eine Antragstellung ist nicht notwendig.“ „Zinsberechnung: quartalsweise nachträglich auf die Inanspruchnahme“. „Ablehnung: Wenn Sie auf die Vorteile des problemlosen und sofort frei verfügbaren Dispositionsrahmens verzichten möchten, teilen Sie uns dies bitte in Textform mit.“ Wohnsitz außerhalb Deutschlands: „Selbstverständlich funktioniert dies auch mit Wohnsitz außerhalb Deutschlands.“ (flatex.de, FAQ Kontoeröffnung aus dem Ausland, gelesen 23.11.2026)."
+            "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in der Schweiz: Preis- und Leistungsverzeichnis gültig ab 24.08.2026, „Cash-Konto Zinssätze … Guthabenzins 0,00 % p. a. (freibleibend)“ / Fremdwährungskonto (flatex.de FAQ): „Die Eröffnung geht ganz einfach über Ihre flatex classic unter Service > Service > Fremdwährungskonto anlegen.“"
           },
           "halalEtfsFonds": {
             "url": "https://www.flatex.de/produkte-handel/produkte/etfs/ergebnisse/",
@@ -69,8 +72,8 @@ export const SCHWEIZ: LandDaten = {
           },
           "kreditAbStart": {
             "url": "https://www.flatex.de/produkte-handel/produkte/wertpapierkredite/",
-            "stand": "12.10.2026",
-            "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in der Schweiz: flatex.de, Wertpapierkredite, gelesen 12.10.2026: „Kreditvergabe: Für Neukunden mit Kontoeröffnung automatisch; eine Antragstellung ist nicht notwendig.“ „Zinsberechnung: quartalsweise nachträglich auf die Inanspruchnahme“. „Ablehnung: Wenn Sie auf die Vorteile des problemlosen und sofort frei verfügbaren Dispositionsrahmens verzichten möchten, teilen Sie uns dies bitte in Textform mit.“"
+            "stand": "03.12.2026",
+            "hinweis": "Mail von flatexDEGIRO Affiliates (Thomas Meier) vom 03.12.2026, Beleg vervollstaendiger/ausgang/runde/belege/flatexdegiro/2026-12-03-964a4aea.txt: „It is possible to open an account or securities account with flatex from Switzerland. A securities loan is no longer automatically set up when opening an account with flatex DE or flatex AT. If needed, it can be requested at a later date.“ Bis dahin flatex.de, Wertpapierkredite (gelesen 12.10.2026): „Kreditvergabe: Für Neukunden mit Kontoeröffnung automatisch“."
           },
           "depotgebuehr": {
             "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
@@ -263,7 +266,7 @@ export const SCHWEIZ: LandDaten = {
           "kreditAbStart": {
             "url": "https://www.neon-free.ch/",
             "stand": "27.11.2026",
-            "hinweis": "neon, Mail von Julia Hagenbuch (Senior Growth Manager) vom 27.11.2026: „Nein, neon bietet keinen Dispo oder Kredit an. Man kann ausschliesslich so viel ausgeben, wie als Guthaben auf dem Konto vorhanden ist.“ Beleg ~/rebrand/data/vergleiche/belege/neon/2026-11-27-8f265e54.txt."
+            "hinweis": "neon, Mail von Julia Hagenbuch (Senior Growth Manager) vom 27.11.2026: neon verneint einen Kredit und schreibt (wörtlich, gekürzt): „Man kann ausschliesslich so viel ausgeben, wie als Guthaben auf dem Konto vorhanden ist.“ Beleg ~/rebrand/data/vergleiche/belege/neon/2026-11-27-8f265e54.txt."
           },
           "depotgebuehr": {
             "url": "https://www.neon-free.ch/en/faq/what-fees-do-i-pay-when-i-invest",
@@ -425,7 +428,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "degiro-ch",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "halalEtfsFonds": "6 von 10 bestätigt",
+          "halalEtfsFonds": "9 von 10 bestätigt",
           "halalSukuk": "1 von 1",
           "kreditAbStart": "gut",
           "depotgebuehr": "0 CHF",
@@ -436,28 +439,33 @@ export const SCHWEIZ: LandDaten = {
           "handelsplaetze": "CH, EU, USA, Sonstige",
           "appIos": "4,3 / 5",
           "kundenservice": "Telefon",
-          "halalEdelmetalle": null
+          "halalEdelmetalle": "0 von 1"
         },
         "quellen": {
           "zinsfreiAbStart": {
             "url": "https://www.degiro.ch/helpdesk/de/ueberweisungen-und-geld/zahlt-degiro-zinsen-auf-nicht-investiertes-bargeld",
             "stand": "30.11.2026",
-            "hinweis": "DEGIRO Schweiz, Helpdesk (gelesen 30.11.2026): „Derzeit zahlen wir keine Zinsen auf nicht investiertes Bargeld, das auf Ihrem Geldkonto gehalten wird.“"
+            "hinweis": "DEGIRO Schweiz, Helpdesk (gelesen 30.11.2026): „Derzeit zahlen wir keine Zinsen auf nicht investiertes Bargeld, das auf Ihrem Geldkonto gehalten wird.“ Schriftlich, Mail von flatexDEGIRO Affiliates (Thomas Meier) vom 02.12.2026 an Elias, Belege vervollstaendiger/ausgang/runde/belege/flatexdegiro/2026-12-02-0bded4ae.txt und -3b104b56.txt, auf die Frage, ob nicht investiertes Geld bei DEGIRO für Kunden in der Schweiz ohne Zins bleibt: „DEGIRO does not pay interest on uninvested cash.“"
           },
           "kreditAbStart": {
             "url": "https://www.degiro.ch/anlegen/wertpapierkredit",
             "stand": "30.11.2026",
-            "hinweis": "DEGIRO Schweiz, Wertpapierkredit (gelesen 30.11.2026): „Du kannst einen Wertpapierkredit in deinem Konto aktivieren, nachdem du die vorvertraglichen Informationen geprüft, den Eignungstest bestanden und die Bedingungen akzeptiert hast“. Der Kredit entsteht also nicht mit der Kontoeröffnung."
+            "hinweis": "DEGIRO Schweiz, Wertpapierkredit (gelesen 30.11.2026): „Du kannst einen Wertpapierkredit in deinem Konto aktivieren, nachdem du die vorvertraglichen Informationen geprüft, den Eignungstest bestanden und die Bedingungen akzeptiert hast“. Der Kredit entsteht also nicht mit der Kontoeröffnung. Schriftlich, Mail von flatexDEGIRO Affiliates (Thomas Meier) vom 02.12.2026 an Elias, Belege vervollstaendiger/ausgang/runde/belege/flatexdegiro/2026-12-02-0bded4ae.txt und -3b104b56.txt, auf die Frage, ob bei der Eröffnung automatisch Margin oder ein Kredit eingeräumt wird: „No, new clients open the 'Basic' account type which does not allow margin trading.“"
           },
           "halalEtfsFonds": {
             "url": "https://www.degiro.ch/preise/etf-core-selection",
             "stand": "30.11.2026",
-            "hinweis": "DEGIRO Schweiz, Liste „ETF Kernauswahl“ (die handelbaren ETFs mit 0 € Provision, ISIN-genau, gelesen 30.11.2026) führt sechs der zehn Halal-ETFs: IE00B27YCN58 (iShares MSCI World Islamic), IE00B296QM64 (iShares MSCI USA Islamic), IE000UOXRAM8 (Invesco Dow Jones Islamic Global Developed Markets), IE000X9FTI22 (HSBC MSCI World Islamic), IE000I5NV504 (HSBC MSCI USA Islamic), IE000AGFZM58 (HSBC MSCI Europe Islamic). Nicht in dieser Liste: IE00B27YCP72, IE000LFC57H7, IE0009BC6K22, IE00BMYMHS24; ob sie außerhalb der Kernauswahl kaufbar sind, steht dort nicht. Alle zehn Halal-ETFs unserer Liste sind in der Schweiz zum Vertrieb zugelassen: Der HSBC MSCI USA Islamic (IE000I5NV504) laut HSBC-Factsheet vom 31.10.2026: „The ETF is authorized for distribution in Switzerland within the meaning of Article 120 of the Federal Collective Investment Schemes Act (CISA).“ (SIX-Notierung HIUA SW, assetmanagement.hsbc.ch, gelesen 30.11.2026). Für die übrigen neun nennt justETF Schweiz (Profilseite je ISIN, gelesen 30.11.2026) einen Schweizer Vertreter und eine Zahlstelle: iShares MSCI World Islamic (IE00B27YCN58), iShares MSCI USA Islamic (IE00B296QM64), iShares MSCI EM Islamic (IE00B27YCP72), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), HSBC MSCI World Islamic (IE000X9FTI22), HSBC MSCI Europe Islamic (IE000AGFZM58), HSBC MSCI Emerging Markets Islamic (IE0009BC6K22) und Saturna Al-Kawthar (IE00BMYMHS24). Comgest und Franklin sind Fonds und zählen hier nicht."
+            "hinweis": "DEGIRO Schweiz, Liste „ETF Kernauswahl“ (die handelbaren ETFs mit 0 € Provision, ISIN-genau, gelesen 30.11.2026) führt sechs der zehn Halal-ETFs; dazu bestätigt DEGIRO schriftlich am 02.12.2026 (Mail von flatexDEGIRO Affiliates (Thomas Meier) vom 02.12.2026) drei weitere für Schweizer DEGIRO-Konten: „IE00B27YCP72 iShares MSCI Emerging Markets Islamic --> Available for CH & DE DEGIRO accounts“, „IE000LFC57H7 Invesco MSCI ACWI Islamic M-Series --> Available for CH & DE & AT DEGIRO accounts“ und „IE00BMYMHS24 HANetf Saturna Al-Kawthar Global Focused Equity UCITS ETF --> Yes, available for Swiss DEGIRO accounts“. Damit sind neun der zehn bestätigt; IE0009BC6K22 ist offen. Die sechs aus der Kernauswahl: IE00B27YCN58 (iShares MSCI World Islamic), IE00B296QM64 (iShares MSCI USA Islamic), IE000UOXRAM8 (Invesco Dow Jones Islamic Global Developed Markets), IE000X9FTI22 (HSBC MSCI World Islamic), IE000I5NV504 (HSBC MSCI USA Islamic), IE000AGFZM58 (HSBC MSCI Europe Islamic). Nicht in der Kernauswahl, aber schriftlich bestätigt: IE00B27YCP72, IE000LFC57H7, IE00BMYMHS24; offen: IE0009BC6K22. Alle zehn Halal-ETFs unserer Liste sind in der Schweiz zum Vertrieb zugelassen: Der HSBC MSCI USA Islamic (IE000I5NV504) laut HSBC-Factsheet vom 31.10.2026: „The ETF is authorized for distribution in Switzerland within the meaning of Article 120 of the Federal Collective Investment Schemes Act (CISA).“ (SIX-Notierung HIUA SW, assetmanagement.hsbc.ch, gelesen 30.11.2026). Für die übrigen neun nennt justETF Schweiz (Profilseite je ISIN, gelesen 30.11.2026) einen Schweizer Vertreter und eine Zahlstelle: iShares MSCI World Islamic (IE00B27YCN58), iShares MSCI USA Islamic (IE00B296QM64), iShares MSCI EM Islamic (IE00B27YCP72), Invesco Dow Jones Islamic Global Developed Markets (IE000UOXRAM8), Invesco MSCI ACWI Islamic (IE000LFC57H7), HSBC MSCI World Islamic (IE000X9FTI22), HSBC MSCI Europe Islamic (IE000AGFZM58), HSBC MSCI Emerging Markets Islamic (IE0009BC6K22) und Saturna Al-Kawthar (IE00BMYMHS24). Comgest und Franklin sind Fonds und zählen hier nicht."
           },
           "halalSukuk": {
             "url": "https://www.degiro.ch/preise/etf-core-selection",
             "stand": "30.11.2026",
             "hinweis": "DEGIRO Schweiz, Liste „ETF Kernauswahl“ (gelesen 30.11.2026): „iShares USD Sukuk UCITS ETF USD (Dist)“, IE000929U2U9. iShares USD Sukuk (IE000929U2U9): In der Schweiz zugelassen laut BlackRock, Produktseite (ishares.com/ch/individual/en/products/333903, gelesen 30.11.2026): „BlackRock Asset Management Schweiz AG, Bahnhofstrasse 39, CH-8001 Zurich, is the Swiss Representative“, SIX-Notierung SKUK seit 30.04.2024."
+          },
+          "halalEdelmetalle": {
+            "url": "https://www.degiro.ch/anlegen/etf",
+            "stand": "02.12.2026",
+            "hinweis": "Schriftlich, Mail von flatexDEGIRO Affiliates (Thomas Meier) vom 02.12.2026 an Elias, Belege vervollstaendiger/ausgang/runde/belege/flatexdegiro/2026-12-02-0bded4ae.txt und -3b104b56.txt, auf die Frage, ob Kunden in der Schweiz das Papier kaufen können: „XS2115336336 Royal Mint Responsibly Sourced Physical Gold ETC --> No, not available for Swiss DEGIRO accounts. However, available for German DEGIRO accounts.“"
           },
           "depotgebuehr": {
             "url": "https://www.degiro.ch/preise",
@@ -516,8 +524,9 @@ export const SCHWEIZ: LandDaten = {
           "abzug": 0
         },
         "halalAnlagenPunkte": {
-          "halalEtfsFonds": 6,
-          "halalSukuk": 1
+          "halalEtfsFonds": 9,
+          "halalSukuk": 1,
+        "halalEdelmetalle": 0
         }
       },
       {
@@ -789,7 +798,7 @@ export const SCHWEIZ: LandDaten = {
           "zinsfreiAbStart": {
             "url": "https://helpcentre.trading212.com/hc/en-us/articles/15475153380637-How-can-I-start-earning-interest-on-my-cash",
             "stand": "30.11.2026",
-            "hinweis": "Trading 212 Help Centre, „How can I start earning interest on my cash“ (gelesen 23.11.2026): „Tap the 'Enable' button.“ Der Zins läuft also erst, wenn du ihn selbst einschaltest. Help Centre, „What is interest on cash“ (gelesen 25.11.2026): „You can disable it at any time via the 'Interest on cash' dashboard in your app“. Kunden mit Wohnsitz Schweiz führt Trading 212 bei derselben Gesellschaft wie Kunden in Deutschland und Österreich, der Trading 212 EU GmbH (Help Centre, „What are the supported countries?“, helpcentre.trading212.com/hc/en-us/articles/12933782261917, gelesen 30.11.2026: „Based on your country of residence, your newly created account would be under one of our four entities“, unter „Trading 212 EU GmbH“ steht „Switzerland“)."
+            "hinweis": "Trading 212 Help Centre, „How can I start earning interest on my cash“ (gelesen 23.11.2026): „Tap the 'Enable' button.“ Der Zins läuft also erst, wenn du ihn selbst einschaltest. Help Centre, „What is interest on cash“ (gelesen 25.11.2026): „You can disable it at any time via the 'Interest on cash' dashboard in your app“. Kunden mit Wohnsitz Schweiz führt Trading 212 bei derselben Gesellschaft wie Kunden in Deutschland und Österreich, der Trading 212 EU GmbH (Help Centre, „What are the supported countries?“, helpcentre.trading212.com/hc/en-us/articles/12933782261917, gelesen 30.11.2026: „Based on your country of residence, your newly created account would be under one of our four entities“, unter „Trading 212 EU GmbH“ steht „Switzerland“). Elias 06.12.2026 (VG27-01): Trading 212 darf in der Schweiz empfohlen werden, auch weil der Zins nur nach eigener Aktivierung läuft (wie in Österreich und Deutschland)."
           },
           "halalEtfsFonds": {
             "url": "https://www.trading212.com/de/trading-instruments/invest",
@@ -873,10 +882,11 @@ export const SCHWEIZ: LandDaten = {
   "girokonto": {
     /* VG18 (01.12.2026, Elias: „Nur Privatkonto“): das Schweizer Privatkonto geht mit dem Dezember-Update live, N26 mit Link auf Platz 1. Depot, Gold, Krypto und Sparplan bleiben Entwurf, bis es Links gibt. */
     entwurf: true,
-    stand: "30.11.2026",
-    quellenHinweis: "Basis: Preislisten und Bedingungen der Banken für die Schweiz, gelesen am 23.11.2026. Yuh, PostFinance, Raiffeisen, Zürcher, Berner, Luzerner, St. Galler, Waadtländer, Basler, Basellandschaftliche, Schaffhauser und Appenzeller Kantonalbank, Valiant, Alternative Bank Schweiz und BPS (Suisse): Preislisten, Zinsseiten und Konditionen der Banken, gelesen am 30.11.2026. Bei den meisten steht der Zins mit 0 % in der Zinsliste der Bank. Eigene Halal-Prüfung mit Anbieter-Belegen.",
-    einleitung: ["Hier stehen Privatkonten, die du mit Wohnsitz in der Schweiz eröffnen kannst.", "Für Muslime entscheiden drei Punkte: Liegt dein Geld ohne Zinsen, gibt es keinen Überzug ab Start, und kommt die Karte ohne Kreditrahmen?"],
-    reihenfolge: ["n26-standard-ch", "ubs-privatkonto-easy-ch", "neon-free-ch", "zkb-privatkonto-ch", "migros-bank-privatkonto-ch", "bkb-privatkonto-ch", "postfinance-privatkonto-ch", "appkb-privatkonto-ch", "shkb-privatkonto-ch", "bekb-privatkonto-ch", "raiffeisen-privatkonto-ch", "bcv-privatkonto-ch", "lukb-privatkonto-ch", "bps-suisse-privatkonto-ch", "sgkb-privatkonto-ch", "abs-privatkonto-ch", "revolut-standard-ch", "blkb-privatkonto-ch", "valiant-privatkonto-ch", "yuh-konto-ch"],
+    stand: "06.12.2026",
+    quellenHinweis: "Basis: Preislisten und Bedingungen der Banken für die Schweiz, gelesen am 23.11.2026. Yuh, PostFinance, Raiffeisen, Zürcher, Berner, Luzerner, St. Galler, Waadtländer, Basler, Basellandschaftliche, Schaffhauser und Appenzeller Kantonalbank, Valiant, Alternative Bank Schweiz und BPS (Suisse): Preislisten, Zinsseiten und Konditionen der Banken, gelesen am 30.11.2026. Bei den meisten steht der Zins mit 0 % in der Zinsliste der Bank. Bank Linth, Bank CIC und Zak (rot, Zins läuft automatisch): Antwort der Bank vom 26.11.2026, Kontosortiment und Zinsseite der Banken, gelesen am 23.11.2026. Eigene Halal-Prüfung mit Anbieter-Belegen.",
+    einleitung: ["Hier stehen Privatkonten, die du mit Wohnsitz in der Schweiz eröffnen kannst.", "Für Muslime entscheiden drei Punkte: Liegt dein Geld ohne Zinsen, kann dein Konto nicht ins Minus gehen (kein Überzug möglich), und kommt die Karte ohne Kreditrahmen?"],
+    kriterien: [{"titel": "Ohne Zinsen nutzbar", "text": "Kein Guthabenzins und kein verzinstes Unterkonto, oder lässt sich beides abschalten? Schreibt der Anbieter dazu nichts Ausdrückliches, steht „Offen“, das ist kein Urteil. Geht das nicht, steht das Konto ganz hinten."}, {"titel": "Kein Überzug möglich", "text": "Kann dein Konto nicht ins Minus gehen? Grün steht nur, wenn die Bank das belegt. Gelb heißt: Es wird kein Überzug eingeräumt, ein ungeplantes Minus ist aber möglich. Rot: Ein Überzug wird bei der Eröffnung eingeräumt."}, {"titel": "Karte ohne Kredit", "text": "Ist die Standardkarte ohne Kreditrahmen und ohne Teilzahlung?"}],
+    reihenfolge: ["neon-free-ch", "n26-standard-ch", "ubs-privatkonto-easy-ch", "zkb-privatkonto-ch", "migros-bank-privatkonto-ch", "bkb-privatkonto-ch", "postfinance-privatkonto-ch", "appkb-privatkonto-ch", "shkb-privatkonto-ch", "raiffeisen-privatkonto-ch", "bekb-privatkonto-ch", "bcv-privatkonto-ch", "lukb-privatkonto-ch", "sgkb-privatkonto-ch", "abs-privatkonto-ch", "revolut-standard-ch", "bps-suisse-privatkonto-ch", "blkb-privatkonto-ch", "valiant-privatkonto-ch", "yuh-konto-ch", "zak-privatkonto-ch", "cic-privatkonto-ch", "bank-linth-privatkonto-ch"],
     anbieter: [
       {
         "id": "n26-standard-ch",
@@ -887,7 +897,7 @@ export const SCHWEIZ: LandDaten = {
         "link": "/out/n26-ch",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "gut",
+          "keinDispoAbStart": "teils",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 € (Konto in Euro)",
           "debitkarte": "Mastercard, 0 €",
@@ -916,7 +926,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://docs.n26.com/legal/06+EU/01+Account/en/03account-terms-and-conditions-en.pdf",
             "stand": "23.11.2026",
-            "hinweis": "AGB N26 current account, 2.3: „The account is managed as credit account.“ und „an overdraft credit contract subject to your credit rating can also be concluded with us separately.“ Ein Dispo gibt es also nur mit eigenem Vertrag."
+            "hinweis": "AGB N26 current account, 2.3: „The account is managed as credit account.“ und „an overdraft credit contract subject to your credit rating can also be concluded with us separately.“ Ziffer 11.2 derselben AGB (Version 3.0, 19.06.2026, gelesen 06.12.2026): „If no overdraft credit contract has been concluded, we have agreed upon a variable borrowing rate (“account overdraft borrowing rate”) for the overdrawn amount“, und Ziffer 2.3: „Please note the overdraft facility on the basis of staggered synchronisation processes (Clause 11).“ Ein Rahmen wird nur mit eigenem Vertrag eingeräumt, ein Minus schließt N26 aber nicht aus. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
           },
           "karteOhneKredit": {
             "url": "https://docs.n26.com/legal/06+EU/01+Account/en/03account-terms-and-conditions-en.pdf",
@@ -1024,7 +1034,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.neon-free.ch/",
             "stand": "27.11.2026",
-            "hinweis": "neon, Mail von Julia Hagenbuch (Senior Growth Manager) vom 27.11.2026: „Nein, neon bietet keinen Dispo oder Kredit an. Man kann ausschliesslich so viel ausgeben, wie als Guthaben auf dem Konto vorhanden ist.“ Beleg ~/rebrand/data/vergleiche/belege/neon/2026-11-27-8f265e54.txt."
+            "hinweis": "neon, Mail von Julia Hagenbuch (Senior Growth Manager) vom 27.11.2026: neon verneint einen Kredit und schreibt (wörtlich, gekürzt): „Man kann ausschliesslich so viel ausgeben, wie als Guthaben auf dem Konto vorhanden ist.“ Beleg ~/rebrand/data/vergleiche/belege/neon/2026-11-27-8f265e54.txt."
           },
           "filialen": {
             "url": "https://www.neon-free.ch/en/blog/the-neon-customer-service-completely-without-branch",
@@ -1142,7 +1152,7 @@ export const SCHWEIZ: LandDaten = {
           "zinsfreiAbStart": {
             "url": "https://www.migrosbank.ch/de/privatpersonen/konten-karten/konten/privatkonto.html",
             "stand": "23.11.2026",
-            "hinweis": "Migros Bank, Privatkonto: „Privatkonto CHF: 0,000%“."
+            "hinweis": "Migros Bank, Privatkonto: „Privatkonto CHF: 0,000%“. Elias 06.12.2026 (VG27-01): 0,000 % zählt als ohne Zinsen."
           },
           "karteOhneKredit": {
             "url": "https://www.migrosbank.ch/de/privatpersonen/konten-karten/konten/privatkonto.html",
@@ -1207,7 +1217,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.migrosbank.ch/de/dam/downloads/de/broschuere/preis-broschuere.pdf",
             "stand": "30.11.2026",
-            "hinweis": "Migros Bank, Preise für Dienstleistungen, gültig ab 1. Januar 2026: „Überzug und Verzug (wenn nicht separat vereinbart) Konto, Limite, Darlehen oder Leasing in CHF, jährlich 8,000%“. Gelb, weil ein Überzug ohne Antrag nicht ausgeschlossen ist (derselbe Maßstab wie bei easybank in Österreich)."
+            "hinweis": "Migros Bank, Preise für Dienstleistungen, gültig ab 1. Januar 2026: „Überzug und Verzug (wenn nicht separat vereinbart) Konto, Limite, Darlehen oder Leasing in CHF, jährlich 8,000%“. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
           }
         },
         "finanzPunkte": {
@@ -1236,7 +1246,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "ubs",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "gut",
+          "keinDispoAbStart": "teils",
           "karteOhneKredit": "gut",
           "kontofuehrung": "0 CHF (Eröffnung nur in der App)",
           "debitkarte": "UBS Debitkarte, 0 CHF",
@@ -1260,12 +1270,12 @@ export const SCHWEIZ: LandDaten = {
           "zinsfreiAbStart": {
             "url": "https://www.ubs.com/ch/de/services/accounts-and-cards/interest-rates-privates.html",
             "stand": "23.11.2026",
-            "hinweis": "UBS Zinssätze für Privatkunden, gültig ab 24.06.2026: „UBS Privatkonto CHF 0,000%“, dazu „Je nach Zinssituation und Höhe der Guthaben kann eine Guthabengebühr anfallen (aktuell 0,000%).“ Wortlaut per WebFetch gelesen, ubs.com sperrt direkte Abrufe."
+            "hinweis": "UBS Zinssätze für Privatkunden, gültig ab 24.06.2026: „UBS Privatkonto CHF 0,000%“, dazu „Je nach Zinssituation und Höhe der Guthaben kann eine Guthabengebühr anfallen (aktuell 0,000%).“ Wortlaut per WebFetch gelesen, ubs.com sperrt direkte Abrufe. Elias 06.12.2026 (VG27-01): 0,000 % zählt als ohne Zinsen."
           },
           "keinDispoAbStart": {
             "url": "https://www.ubs.com/content/dam/ubs/ch/swissbank/private/zahlen-und-sparen/konten/dienstleistungen-und-preise.pdf",
             "stand": "23.11.2026",
-            "hinweis": "UBS Dienstleistungen und Preise, gültig ab 23.09.2026: „Kontoüberziehung: mit Einverständnis der Bank möglich“. Ein Überzug wird also nicht von selbst eingeräumt."
+            "hinweis": "UBS Dienstleistungen und Preise, gültig ab 23.09.2026: „Kontoüberziehung: mit Einverständnis der Bank möglich“. Ein Überzug wird also nicht von selbst eingeräumt, die Bank schließt ihn aber nicht aus. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
           },
           "karteOhneKredit": {
             "url": "https://www.ubs.com/content/dam/ubs/ch/swissbank/private/zahlen-und-sparen/konten/dienstleistungen-und-preise.pdf",
@@ -1727,7 +1737,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.raiffeisen.ch/content/dam/www/zuerich/pdf-neu/zinsen-preise/konto-zinsen-pk-2026-ab-01-01-2026-de.pdf",
             "stand": "30.11.2026",
-            "hinweis": "Raiffeisenbank Zürich, Konten und Zinssätze Privatkunden: „Bei kurzfristigen Kontoüberzügen belastet die Bank einen Sollzins, der sich nach dem Markt richtet und derzeit und bis auf weiteres 10% beträgt“. Gelb, weil ein Überzug ohne Antrag nicht ausgeschlossen ist (derselbe Maßstab wie bei easybank in Österreich)."
+            "hinweis": "Raiffeisenbank Zürich, Konten und Zinssätze Privatkunden: „Bei kurzfristigen Kontoüberzügen belastet die Bank einen Sollzins, der sich nach dem Markt richtet und derzeit und bis auf weiteres 10% beträgt“. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
           }
         },
         "finanzPunkte": {
@@ -1805,7 +1815,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.zkb.ch/de/private/zinsen-preise.html",
             "stand": "30.11.2026",
-            "hinweis": "ZKB, Zinsen und Preise für Privatkunden (gelesen 30.11.2026): „Bei kurzfristigen Kontoüberziehungen wird ein Sollzins verrechnet, der sich nach dem Markt richtet.“ Gelb, weil ein Überzug ohne Antrag nicht ausgeschlossen ist (derselbe Maßstab wie bei easybank in Österreich)."
+            "hinweis": "ZKB, Zinsen und Preise für Privatkunden (gelesen 30.11.2026): „Bei kurzfristigen Kontoüberziehungen wird ein Sollzins verrechnet, der sich nach dem Markt richtet.“ Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
           },
           "abhebungen": {
             "url": "https://www.zkb.ch/media/zkb/dokumente/legal/preisuebersichten/preisuebersicht-konditionen-privatkunden.pdf",
@@ -1864,7 +1874,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bekb",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "gut",
+          "keinDispoAbStart": "teils",
           "karteOhneKredit": "gut",
           "kontofuehrung": "30 CHF im Jahr (2,50 CHF im Monat)",
           "debitkarte": "Debit Mastercard, 50 CHF im Jahr",
@@ -1888,7 +1898,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bekb.ch/privatkunden/konten-und-karten/zahlungskonten/privatkonto",
             "stand": "30.11.2026",
-            "hinweis": "BEKB, Privatkonto: „Kreditmöglichkeiten Nicht vorgesehen, Kontoüberziehungszinssatz 9%“."
+            "hinweis": "BEKB, Privatkonto: „Kreditmöglichkeiten Nicht vorgesehen, Kontoüberziehungszinssatz 9%“. Der Überziehungszinssatz steht als Preisposition, ein Minus wird nicht ausgeschlossen. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
           },
           "karteOhneKredit": {
             "url": "https://www.bekb.ch/de/privatkunden/konten-und-karten/bankkarten-und-kreditkarten/debit-mastercard",
@@ -2006,7 +2016,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.lukb.ch/.dam/c1efa61d-26cb-4e7d-9055-710245fc51dc/LUKB-Zinssaetze-im-Ueberblick-passiv.pdf",
             "stand": "30.11.2026",
-            "hinweis": "LUKB, Zinssätze im Überblick (gelesen 30.11.2026): „Allgemeiner Überzugszinssatz für Konten in CHF 9.750 %“. Gelb, weil ein Überzug ohne Antrag nicht ausgeschlossen ist (derselbe Maßstab wie bei easybank in Österreich)."
+            "hinweis": "LUKB, Zinssätze im Überblick (gelesen 30.11.2026): „Allgemeiner Überzugszinssatz für Konten in CHF 9.750 %“. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
           }
         },
         "finanzPunkte": {
@@ -2143,7 +2153,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bcv",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "gut",
+          "keinDispoAbStart": "teils",
           "karteOhneKredit": "gut",
           "kontofuehrung": "3,50 CHF im Monat",
           "debitkarte": "Visa Debit, im Monatspreis enthalten",
@@ -2167,7 +2177,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bcv.ch/content/dam/bcv/brochure---flyer/40-710-Affiche-Taux-Comptes-web.pdf",
             "stand": "30.11.2026",
-            "hinweis": "BCV, Taux des comptes, Fußnote: „Les dépassements autorisés par la Banque sont soumis à conditions et ils doivent faire l’objet d’un accord écrit particulier.“ (Übersetzung: Von der Bank bewilligte Überschreitungen unterliegen Bedingungen und brauchen eine besondere schriftliche Vereinbarung.) Dazu: „Tout découvert enregistré sur un compte de la gamme entraîne la perception d’un intérêt débiteur, calculé selon les taux du marché mais au maximum de 12%“."
+            "hinweis": "BCV, Taux des comptes, Fußnote: „Les dépassements autorisés par la Banque sont soumis à conditions et ils doivent faire l’objet d’un accord écrit particulier.“ (Übersetzung: Von der Bank bewilligte Überschreitungen unterliegen Bedingungen und brauchen eine besondere schriftliche Vereinbarung.) Dazu: „Tout découvert enregistré sur un compte de la gamme entraîne la perception d’un intérêt débiteur, calculé selon les taux du marché mais au maximum de 12%“. Bewilligte Überschreitungen und ein Sollzins stehen im Preisplan, ein Minus wird nicht ausgeschlossen. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
           },
           "karteOhneKredit": {
             "url": "https://www.bcv.ch/content/dam/bcv/brochure---flyer/42-558_Brochure-Tarifs-web.pdf",
@@ -2353,7 +2363,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bkb.ch/de/privatkunden/konten-und-karten/konditionen-und-zinssaetze",
             "stand": "30.11.2026",
-            "hinweis": "BKB, Konditionen und Zinssätze (gelesen 30.11.2026): „Sollzins bei Überzügen auf CHF- und Euro-Konti: 12 % p.a.“ Gelb, weil ein Überzug ohne Antrag nicht ausgeschlossen ist (derselbe Maßstab wie bei easybank in Österreich)."
+            "hinweis": "BKB, Konditionen und Zinssätze (gelesen 30.11.2026): „Sollzins bei Überzügen auf CHF- und Euro-Konti: 12 % p.a.“ Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
           }
         },
         "finanzPunkte": {
@@ -2676,7 +2686,7 @@ export const SCHWEIZ: LandDaten = {
         "haus": "bps-suisse",
         "werte": {
           "zinsfreiAbStart": "gut",
-          "keinDispoAbStart": "gut",
+          "keinDispoAbStart": "teils",
           "karteOhneKredit": "gut",
           "kontofuehrung": "5 CHF im Monat",
           "debitkarte": "Debit Mastercard, 5 CHF im Monat",
@@ -2700,7 +2710,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.bps-suisse.ch/",
             "stand": "25.11.2026",
-            "hinweis": "Schriftliche Antwort der BPS (Suisse), Call Center, vom 25.11.2026 auf die Frage „Wird bei Ihrem Privatkonto ein Dispo, eine Überziehung oder ein Kredit automatisch mit der Eröffnung eingeräumt?“: „Nein, es gibt keine Überziehung bei der Eröffnung eine Konto“."
+            "hinweis": "Schriftliche Antwort der BPS (Suisse), Call Center, vom 25.11.2026 auf die Frage, ob bei der Eröffnung automatisch ein Überzug, eine Überziehung oder ein Kredit eingeräumt wird: „Nein, es gibt keine Überziehung bei der Eröffnung eine Konto“. Die Antwort sagt nur, dass bei der Eröffnung nichts eingeräumt wird, nicht dass ein Minus unmöglich ist. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen eingeräumt, ein ungeplantes Minus ist aber möglich."
           },
           "karteOhneKredit": {
             "url": "https://www.bps-suisse.ch/debit_mastercard.shtml",
@@ -2798,7 +2808,7 @@ export const SCHWEIZ: LandDaten = {
           "keinDispoAbStart": {
             "url": "https://www.appkb.ch/",
             "stand": "25.11.2026",
-            "hinweis": "Schriftliche Antwort der Appenzeller Kantonalbank (Sandro Meier, Stv. Leiter Privatkundenberatung) vom 25.11.2026 auf die Frage „Wird bei Ihrem Konto oder Depot ein Dispo, eine Überziehung oder ein Kredit automatisch mit der Eröffnung eingeräumt?“: „Nein, wir gewähren keine Überzüge.“"
+            "hinweis": "Schriftliche Antwort der Appenzeller Kantonalbank (Sandro Meier, Stv. Leiter Privatkundenberatung) vom 25.11.2026 auf die Frage, ob bei der Eröffnung automatisch ein Überzug, eine Überziehung oder ein Kredit eingeräumt wird: „Nein, wir gewähren keine Überzüge.“"
           },
           "karteOhneKredit": {
             "url": "https://www.appkb.ch/private/zahlen-sparen/karten/debit-mastercard",
@@ -2873,13 +2883,182 @@ export const SCHWEIZ: LandDaten = {
           "ausland": 0.0,
           "abzug": 0
         }
+      },
+      {
+        "id": "bank-linth-privatkonto-ch",
+        "name": "Bank Linth",
+        "produkt": "Privatkonto",
+        "domain": "banklinth.ch",
+        "haus": "bank-linth",
+        "werte": {
+          "zinsfreiAbStart": "schlecht",
+          "keinDispoAbStart": "teils",
+          "karteOhneKredit": null,
+          "kontofuehrung": null,
+          "debitkarte": null,
+          "applePay": null,
+          "abhebungen": null,
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": null,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": null
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.banklinth.ch/",
+            "stand": "26.11.2026",
+            "hinweis": "Schriftliche Antwort von Service Direkt LLB (Schweiz) AG (Bank Linth) vom 26.11.2026: „Guthaben auf Konten oder dem Verrechnungskonto eines Depots werden gemäss den jeweils gültigen Konditionen automatisch verzinst. Der Kunde muss hierfür keine separate Aktivierung oder Einschaltung vornehmen.“ Elias 06.12.2026 (VG27-01): Dieses Konto verzinst automatisch und bleibt rot sichtbar in der Liste."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.banklinth.ch/",
+            "stand": "26.11.2026",
+            "hinweis": "Schriftliche Antwort von Service Direkt LLB (Schweiz) AG (Bank Linth) vom 26.11.2026: „Grundsätzlich werden mit der Konto- oder Depoteröffnung keine Kreditlimiten oder Überziehungsmöglichkeiten automatisch eingeräumt. Bei Vorliegen bestimmter Voraussetzungen kann jedoch im Zusammenhang mit einer Debitkarte eine Überziehungslimite von CHF 1'500.– gewährt werden.“ Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen automatisch eingeräumt, ein Minus wird aber nicht ausgeschlossen."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 0,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 0,
+          "einzahlen": 0,
+          "mobilesBezahlen": 0,
+          "sepa": 0,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "cic-privatkonto-ch",
+        "name": "Bank CIC (Schweiz)",
+        "produkt": "Privatkonto",
+        "domain": "cic.ch",
+        "haus": "cic-ch",
+        "werte": {
+          "zinsfreiAbStart": "schlecht",
+          "keinDispoAbStart": "teils",
+          "karteOhneKredit": null,
+          "kontofuehrung": null,
+          "debitkarte": null,
+          "applePay": null,
+          "abhebungen": null,
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": null,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": null
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.cic.ch/dam/jcr:e7ef6f9f-103b-44f3-8988-ff3186b52e21/Kontosortiment_Privatpersonen.pdf",
+            "stand": "23.11.2026",
+            "hinweis": "Bank CIC (Schweiz), Kontosortiment Privatpersonen, „Letzte Aktualisierung 12.11.2025“: „Privatkonto ... Zinssatz CHF 0,03%  EUR 0,00%  USD 0,00%  GBP 0,00%“. Der Zins steht ohne Hinweis auf eine Aktivierung im Konto, er läuft also von selbst. Elias 06.12.2026 (VG27-01): Dieses Konto verzinst automatisch und bleibt rot sichtbar in der Liste."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.cic.ch/dam/jcr:e7ef6f9f-103b-44f3-8988-ff3186b52e21/Kontosortiment_Privatpersonen.pdf",
+            "stand": "23.11.2026",
+            "hinweis": "Bank CIC (Schweiz), Kontosortiment Privatpersonen: „Kontoüberzüge: Nicht vorgesehen. Individuell freigegebene Überzüge werden mit einem Verzugszins verzinst.“ Fußnote: „Sollzins bei Kontoüberschreitungen p. a.: CHF 9,00%, EUR 8,50%, GBP und USD 8,00%.“ Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen automatisch eingeräumt, ein Minus wird aber nicht ausgeschlossen."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 0,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 0,
+          "abheben": 0,
+          "einzahlen": 0,
+          "mobilesBezahlen": 0,
+          "sepa": 0,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
+      },
+      {
+        "id": "zak-privatkonto-ch",
+        "name": "Zak (Bank Cler)",
+        "produkt": "Privatkonto Zak",
+        "domain": "cler.ch",
+        "haus": "bank-cler",
+        "werte": {
+          "zinsfreiAbStart": "schlecht",
+          "keinDispoAbStart": "teils",
+          "karteOhneKredit": null,
+          "kontofuehrung": "0 CHF im Monat",
+          "debitkarte": "Visa Debit, 0 CHF",
+          "applePay": null,
+          "abhebungen": null,
+          "bargeldEinzahlen": null,
+          "auslandAbheben": null,
+          "auslandFremdAbheben": null,
+          "auslandFremdZahlen": null,
+          "sepaKostenlos": null,
+          "kundenservice": null,
+          "filialen": null,
+          "appIos": null
+        },
+        "quellen": {
+          "zinsfreiAbStart": {
+            "url": "https://www.cler.ch/de/info/zinssatze-fur-privatkunden",
+            "stand": "23.11.2026",
+            "hinweis": "Bank Cler, Zinssätze für Privatkunden, Privatkonto Zak: „0,050%“ mit Fußnote „Gilt bis zu einem Kontoguthaben von 25'000 CHF. Ab 25'000 CHF 0,0% Zins.“ Der Zins steht ohne Hinweis auf eine Aktivierung im Konto, er läuft also von selbst. Elias 06.12.2026 (VG27-01): Dieses Konto verzinst automatisch und bleibt rot sichtbar in der Liste."
+          },
+          "keinDispoAbStart": {
+            "url": "https://www.cler.ch/de/info/zinssatze-fur-privatkunden",
+            "stand": "23.11.2026",
+            "hinweis": "Bank Cler, Zinssätze für Privatkunden, Fußnote Privatkonto Zak: „Bei Überzügen auf dem Konto kommt ein Sollzins von 11,5% pro Jahr zur Anwendung.“ Ob ein Überzug ab Start eingeräumt wird, steht dort nicht. Gelb (Elias VG27-01, 06.12.2026: Das Gute ist „nicht möglich“): Es wird kein Rahmen automatisch eingeräumt, ein Minus wird aber nicht ausgeschlossen."
+          },
+          "kontofuehrung": {
+            "url": "https://www.cler.ch/de/info/zak/preis",
+            "stand": "23.11.2026",
+            "hinweis": "Bank Cler, Zak Preise: Zak „Gratis Konto“, 0 CHF im Monat."
+          },
+          "debitkarte": {
+            "url": "https://www.cler.ch/de/zak",
+            "stand": "23.11.2026",
+            "hinweis": "Bank Cler, Zak: „Gratis Visa Debitkarte mit Mobile Payment“."
+          }
+        },
+        "finanzPunkte": {
+          "kontofuehrung": 15,
+          "bankkarte": 0,
+          "girocard": 0,
+          "debitkarte": 5,
+          "abheben": 0,
+          "einzahlen": 0,
+          "mobilesBezahlen": 0,
+          "sepa": 0,
+          "support": 0,
+          "kontowechsel": 0,
+          "app": 0,
+          "ident": 0,
+          "ohneBedingung": 0,
+          "ausland": 0.0,
+          "abzug": 0
+        }
       }
     ],
   },
   krypto: leereListe(),
   "edelmetalle": {
     entwurf: true,
-    stand: "30.11.2026",
+    stand: "06.12.2026",
     quellenHinweis: "Basis: Finanzfluss Broker-Vergleich Schweiz, Stand 01.10.2026. Royal Mint Gold-ETC: in der Schweiz zugelassen laut HANetf (Registrierungen, SIX-Notierung RMAU SW), kaufbar laut Anbieter oder Sparplan-Angebot bei justETF Schweiz. Eigene Halal-Prüfung mit Anbieter-Belegen.",
     einleitung: ["Hier stehen Depots, in denen du mit Wohnsitz in der Schweiz den Royal Mint Gold-ETC kaufen kannst. Hinter jedem Anteil liegt echtes Gold, Barren und Münzen lassen sich ausliefern."],
     untertitel: "Welcher Broker passt, wenn du Gold islamkonform kaufen willst",
@@ -2899,7 +3078,7 @@ export const SCHWEIZ: LandDaten = {
           "zinsfreiAbStart": "gut",
           "halalEtfsFonds": "10 von 10",
           "halalSukuk": "1 von 1",
-          "kreditAbStart": "teils",
+          "kreditAbStart": "gut",
           "depotgebuehr": "0 CHF",
           "orderkosten": "5,90 CHF an der SIX",
           "etfSparplanKosten": "0 %",
@@ -2915,7 +3094,7 @@ export const SCHWEIZ: LandDaten = {
           "zinsfreiAbStart": {
             "url": "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf",
             "stand": "20.09.2026",
-            "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in der Schweiz: Preis- und Leistungsverzeichnis gültig ab 24.08.2026, „Cash-Konto Zinssätze … Guthabenzins 0,00 % p. a. (freibleibend)“ / Fremdwährungskonto (flatex.de FAQ): „Die Eröffnung geht ganz einfach über Ihre flatex classic unter Service > Service > Fremdwährungskonto anlegen.“ Wertpapierkredit (flatex.de/produkte-handel/produkte/wertpapierkredite, gelesen 12.10.2026): „Kreditvergabe: Für Neukunden mit Kontoeröffnung automatisch; eine Antragstellung ist nicht notwendig.“ „Zinsberechnung: quartalsweise nachträglich auf die Inanspruchnahme“. „Ablehnung: Wenn Sie auf die Vorteile des problemlosen und sofort frei verfügbaren Dispositionsrahmens verzichten möchten, teilen Sie uns dies bitte in Textform mit.“ Wohnsitz außerhalb Deutschlands: „Selbstverständlich funktioniert dies auch mit Wohnsitz außerhalb Deutschlands.“ (flatex.de, FAQ Kontoeröffnung aus dem Ausland, gelesen 23.11.2026)."
+            "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in der Schweiz: Preis- und Leistungsverzeichnis gültig ab 24.08.2026, „Cash-Konto Zinssätze … Guthabenzins 0,00 % p. a. (freibleibend)“ / Fremdwährungskonto (flatex.de FAQ): „Die Eröffnung geht ganz einfach über Ihre flatex classic unter Service > Service > Fremdwährungskonto anlegen.“"
           },
           "halalEtfsFonds": {
             "url": "https://www.flatex.de/produkte-handel/produkte/etfs/ergebnisse/",
@@ -2929,8 +3108,8 @@ export const SCHWEIZ: LandDaten = {
           },
           "kreditAbStart": {
             "url": "https://www.flatex.de/produkte-handel/produkte/wertpapierkredite/",
-            "stand": "12.10.2026",
-            "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in der Schweiz: flatex.de, Wertpapierkredite, gelesen 12.10.2026: „Kreditvergabe: Für Neukunden mit Kontoeröffnung automatisch; eine Antragstellung ist nicht notwendig.“ „Zinsberechnung: quartalsweise nachträglich auf die Inanspruchnahme“. „Ablehnung: Wenn Sie auf die Vorteile des problemlosen und sofort frei verfügbaren Dispositionsrahmens verzichten möchten, teilen Sie uns dies bitte in Textform mit.“"
+            "stand": "03.12.2026",
+            "hinweis": "Mail von flatexDEGIRO Affiliates (Thomas Meier) vom 03.12.2026, Beleg vervollstaendiger/ausgang/runde/belege/flatexdegiro/2026-12-03-964a4aea.txt: „It is possible to open an account or securities account with flatex from Switzerland. A securities loan is no longer automatically set up when opening an account with flatex DE or flatex AT. If needed, it can be requested at a later date.“ Bis dahin flatex.de, Wertpapierkredite (gelesen 12.10.2026): „Kreditvergabe: Für Neukunden mit Kontoeröffnung automatisch“."
           },
           "depotgebuehr": {
             "url": "https://www.finanzfluss.de/vergleich/broker-schweiz/",
@@ -3029,7 +3208,7 @@ export const SCHWEIZ: LandDaten = {
           "zinsfreiAbStart": {
             "url": "https://helpcentre.trading212.com/hc/en-us/articles/15475153380637-How-can-I-start-earning-interest-on-my-cash",
             "stand": "30.11.2026",
-            "hinweis": "Trading 212 Help Centre, „How can I start earning interest on my cash“ (gelesen 23.11.2026): „Tap the 'Enable' button.“ Der Zins läuft also erst, wenn du ihn selbst einschaltest. Help Centre, „What is interest on cash“ (gelesen 25.11.2026): „You can disable it at any time via the 'Interest on cash' dashboard in your app“. Kunden mit Wohnsitz Schweiz führt Trading 212 bei derselben Gesellschaft wie Kunden in Deutschland und Österreich, der Trading 212 EU GmbH (Help Centre, „What are the supported countries?“, helpcentre.trading212.com/hc/en-us/articles/12933782261917, gelesen 30.11.2026: „Based on your country of residence, your newly created account would be under one of our four entities“, unter „Trading 212 EU GmbH“ steht „Switzerland“)."
+            "hinweis": "Trading 212 Help Centre, „How can I start earning interest on my cash“ (gelesen 23.11.2026): „Tap the 'Enable' button.“ Der Zins läuft also erst, wenn du ihn selbst einschaltest. Help Centre, „What is interest on cash“ (gelesen 25.11.2026): „You can disable it at any time via the 'Interest on cash' dashboard in your app“. Kunden mit Wohnsitz Schweiz führt Trading 212 bei derselben Gesellschaft wie Kunden in Deutschland und Österreich, der Trading 212 EU GmbH (Help Centre, „What are the supported countries?“, helpcentre.trading212.com/hc/en-us/articles/12933782261917, gelesen 30.11.2026: „Based on your country of residence, your newly created account would be under one of our four entities“, unter „Trading 212 EU GmbH“ steht „Switzerland“). Elias 06.12.2026 (VG27-01): Trading 212 darf in der Schweiz empfohlen werden, auch weil der Zins nur nach eigener Aktivierung läuft (wie in Österreich und Deutschland)."
           },
           "halalEtfsFonds": {
             "url": "https://www.trading212.com/de/trading-instruments/invest",

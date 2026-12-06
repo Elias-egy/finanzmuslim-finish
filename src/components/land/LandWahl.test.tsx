@@ -257,7 +257,7 @@ describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
 
   it("VG17/VG20: Edelmetalle und Privatkonto der Schweiz bleiben bis zur Freigabe von Elias „In Vorbereitung“ (Elias 01.12.2026: „Schweiz an sich mal draußen lassen“)", () => {
     expect(landVergleich("ch", "/vergleich/edelmetalle")?.anbieter.length).toBe(2);
-    expect(landVergleich("ch", "/vergleich/girokonto")?.anbieter.length).toBe(20);
+    expect(landVergleich("ch", "/vergleich/girokonto")?.anbieter.length).toBe(23);
     expect(landVergleich("ch", "/vergleich/depot")?.anbieter.length).toBe(9);
     for (const [pfad, Seite] of [
       ["/ch/vergleich/edelmetalle", <VergleichEdelmetalle key="e" />],
@@ -273,5 +273,27 @@ describe("Schweiz in Vorbereitung (DACH1, Prüfung M-3)", () => {
     privat.unmount();
     expect(landFreigegeben("ch", "/vergleich/edelmetalle")).toBe(false);
     expect(landFreigegeben("ch", "/vergleich/etf-sparplan")).toBe(false);
+  });
+
+  /* VG27-01 (06.12.2026): neon hat die Partnerschaft an die Bedingung geknüpft, dass die Schweizer Fassung das Wort „Dispo“ nicht enthält
+     („Den Begriff «Dispo» kennt man in der Schweiz zum Beispiel kaum“, Mail 04.12.2026). Der Entwurf (`?entwurf=1`, nur im Entwicklungsserver) zeigt die Listen. */
+  it("die Schweizer Entwürfe zeigen ihre Anbieter und sagen nie „Dispo“, sondern „Überzug“", () => {
+    for (const [pfad, Seite, mindestens] of [
+      ["/ch/vergleich/girokonto?entwurf=1", <VergleichGirokonto key="g" />, 8],
+      ["/ch/vergleich/depot?entwurf=1", <VergleichDepot key="d" />, 8],
+      ["/ch/vergleich/edelmetalle?entwurf=1", <VergleichEdelmetalle key="e" />, 2],
+    ] as const) {
+      const { container, unmount } = zeige(pfad, Seite);
+      const text = container.textContent ?? "";
+      expect(text, pfad).not.toContain("In Vorbereitung");
+      expect(text, pfad).not.toContain("Dispo");
+      const liste = landVergleich("ch", pfad.split("?")[0].replace("/ch", ""))!;
+      expect(liste.anbieter.length, pfad).toBeGreaterThanOrEqual(mindestens);
+      if (pfad.includes("girokonto")) {
+        expect(text).toContain("Kein Überzug möglich");
+        for (const name of ["Bank Linth", "Zak", "Bank CIC"]) expect(text, name).toContain(name);
+      }
+      unmount();
+    }
   });
 });
