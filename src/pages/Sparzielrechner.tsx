@@ -122,11 +122,11 @@ const Sparzielrechner = () => (
               </Link>
               .{" "}
               {/* SEO106 (Linkplan): Zubringer für den Girokonto- und den ETF-Sparplan-Vergleich. K-Korr4 (Prüfung 5, S8): Grammatik („findest du unter Girokonten …“). */}
-              Konten ohne Zins stehen im{" "}
+              Konten ohne Zins stehen unter{" "}
               <Link to="/vergleich/girokonto" className="text-primary hover:underline">
                 Halal Girokonto Vergleich
               </Link>
-              , Depots mit Sparplan im{" "}
+              , Depots mit Sparplan unter{" "}
               <Link to="/vergleich/etf-sparplan" className="text-primary hover:underline">
                 ETF Sparplan Vergleich
               </Link>

@@ -271,7 +271,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Welche Halal ETFs kann ich in Deutschland kaufen und bei welchem Broker?",
     antwort: [
-      `In Deutschland kannst du ${GESAMT_DE} Halal ETFs auf Aktien kaufen, ${zahlWort(etfListe.length)} davon stehen in dieser Liste. ${beispielDepots} führen alle ${zahlWort(etfListe.length)}.`,
+      `In unserer Datenbank stehen ${GESAMT_DE} Halal ETFs auf Aktien, die du in Deutschland kaufen kannst, ${zahlWort(etfListe.length)} davon stehen in dieser Liste. ${beispielDepots} führen alle ${zahlWort(etfListe.length)}.`,
       <>
         {VORN_SATZ ? `${VORN_SATZ} ` : ""}
         <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>
@@ -310,7 +310,7 @@ const FRAGEN: Frage[] = [
     frage: "Welche ETFs sind scharia-konform?",
     antwort: [
       `So nennen sich ETFs mit Islamic oder Shariah im Namen. Auf Englisch heißen sie Shariah-compliant. Alle ${zahlWort(etfListe.length)} in dieser Liste kaufen nur, was eine Shariah-Prüfung besteht.`,
-      `In Deutschland habe ich ${GESAMT_DE} Aktien-ETFs gefunden, die du kaufen kannst, ${zahlWort(etfListe.length)} davon stehen hier.`,
+      `In unserer Datenbank stehen ${GESAMT_DE} Aktien-ETFs, die du in Deutschland kaufen kannst, ${zahlWort(etfListe.length)} davon stehen hier.`,
     ],
   },
   {
@@ -633,7 +633,9 @@ const HalalEtf = () => {
                 {euro(startwert.wert)} geworden.{" "}
               </>
             ) : null}
-            In Deutschland kannst du {GESAMT_DE} Halal ETFs auf Aktien kaufen. Hier stehen die {zahlWort(etfListe.length)} aus unserer Liste.
+          </p>
+          <p>
+            In unserer Datenbank stehen {GESAMT_DE} Halal ETFs auf Aktien, die du in Deutschland kaufen kannst. Hier stehen die {zahlWort(etfListe.length)} aus unserer Liste.
           </p>
         </Fliesstext>
 

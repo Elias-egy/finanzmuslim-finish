@@ -1,37 +1,39 @@
 import { render } from "@testing-library/react";
+import { writeFileSync } from "fs";
 import { MemoryRouter } from "react-router-dom";
-import { writeFileSync } from "node:fs";
-import { it, vi } from "vitest";
+import { beforeAll, describe, it, vi } from "vitest";
+import K from "@/pages/wissen/HalalKreditOhneZinsen";
+import R, { META as MR, TITLE_TAG as TR } from "@/pages/wissen/RatenzahlungHaram";
+import H from "@/pages/wissen/HausKaufenOhneZinsen";
+import A, { META as MA, TITLE_TAG as TA } from "@/pages/wissen/AutoKaufenOhneZinsen";
+import * as KM from "@/pages/wissen/HalalKreditOhneZinsen";
+import * as HM from "@/pages/wissen/HausKaufenOhneZinsen";
 
-const SEITEN: Record<string, () => Promise<{ default: React.ComponentType; TITLE_TAG: string; META: string }>> = {
-  "halal-kredit": () => import("@/pages/wissen/HalalKreditOhneZinsen"),
-  "ratenzahlung-haram": () => import("@/pages/wissen/RatenzahlungHaram"),
-  "haus-kaufen-ohne-zinsen": () => import("@/pages/wissen/HausKaufenOhneZinsen"),
-  "auto-kaufen-ohne-zinsen": () => import("@/pages/wissen/AutoKaufenOhneZinsen"),
+const SEITEN: Record<string, { C: any; t: string; m: string }> = {
+  "halal-kredit": { C: K, t: (KM as any).TITLE_TAG, m: (KM as any).META },
+  "ratenzahlung-haram": { C: R, t: TR, m: MR },
+  "haus-kaufen-ohne-zinsen": { C: H, t: (HM as any).TITLE_TAG, m: (HM as any).META },
+  "auto-kaufen-ohne-zinsen": { C: A, t: TA, m: MA },
 };
-it("dump", async () => {
-  const leer = class { observe() {} unobserve() {} disconnect() {} };
-  vi.stubGlobal("ResizeObserver", leer);
-  vi.stubGlobal("IntersectionObserver", leer);
-  const wer = process.env.DUMP_SLUG!;
-  const modul = await SEITEN[wer]();
-  const Seite = modul.default;
-  const c = render(<MemoryRouter><Seite /></MemoryRouter>).container;
-  const zeilen: string[] = [modul.TITLE_TAG, modul.META];
-  c.querySelectorAll("h1,h2,h3,p,li,tr,summary,figcaption,button,a[href]").forEach((e) => {
-    if (e.tagName === "TR") {
-      const zellen = [...e.querySelectorAll("th,td")].map((z) => (z.textContent ?? "").replace(/\s+/g, " ").trim()).filter(Boolean);
-      if (zellen.length) zeilen.push(zellen.join(" | "));
-      return;
-    }
-    if (e.closest("tr") && e.tagName !== "TR") return;
-    if (e.tagName === "A" && (e.closest("p,li,td,th") || !e.textContent?.trim())) return;
-    if (e.tagName === "P" && e.closest("li")) return;
-    if (e.tagName === "LI" && e.querySelector("li")) return;
-    const t = (e.textContent ?? "").replace(/\s+/g, " ").trim();
-    if (t) zeilen.push(t);
+describe("dump", () => {
+  beforeAll(() => {
+    const leer = class { observe() {} unobserve() {} disconnect() {} };
+    vi.stubGlobal("ResizeObserver", leer);
+    vi.stubGlobal("IntersectionObserver", leer);
   });
-  const seen = new Set<string>();
-  const aus = zeilen.filter((z) => (seen.has(z) ? false : (seen.add(z), true)));
-  writeFileSync(process.env.DUMP_OUT!, aus.join("\n") + "\n");
+  it("dump", () => {
+    const slug = process.env.DUMP_SLUG!;
+    const { C, t, m } = SEITEN[slug];
+    const c = render(<MemoryRouter initialEntries={["/blog/" + slug]}><C /></MemoryRouter>).container;
+    const nb = (s: string | null) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
+    const z: string[] = [t, m];
+    const sel = "h1,h2,h3,h4,p,li,tr,figcaption,summary";
+    c.querySelectorAll(sel).forEach((e) => {
+      if (e.tagName === "TR") { z.push([...e.children].map((x) => nb(x.textContent)).join(" | ")); return; }
+      if (e.tagName === "LI" && e.querySelector("p,li")) return;
+      if (e.tagName === "P" && e.closest("li")) { z.push(nb(e.textContent)); return; }
+      z.push(nb(e.textContent));
+    });
+    writeFileSync(process.env.DUMP_OUT!, z.join("\n") + "\n");
+  });
 });

@@ -796,7 +796,7 @@ const IstVersicherungHaram = () => (
           </p>
           <p>Fällt der Kurs stark, kann der Wert unter dem Eingezahlten liegen. Dann färbt sich die Zahl rot.</p>
           <p>
-            Den gesparten Beitrag legst du jeden Monat an. Welche Depots einen Sparplan ohne Kosten bieten, siehst du im <TL to={ETF_SPARPLAN}>{ANKER_VERGLEICH[ETF_SPARPLAN]}</TL>.
+            Den gesparten Beitrag legst du jeden Monat an. Welche Depots einen Sparplan ohne Kosten bieten, siehst du unter <TL to={ETF_SPARPLAN}>{ANKER_VERGLEICH[ETF_SPARPLAN]}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -920,7 +920,7 @@ const IstVersicherungHaram = () => (
           </p>
           <p>
             <strong>Girokonto prüfen.</strong> Dein Geld auf dem Girokonto soll dir keine Zinsen bringen. Wie du das umstellst, steht unter{" "}
-            <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>, die Konten im <TL to={GIRO}>{ANKER_GIRO}</TL>.
+            <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>, die Konten unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
           <p>
             <strong>Ersparnisse aufbauen.</strong> Was du sonst als Beitrag zahlst, legst du als Sparplan an. Was das bringt, zeigt der <a href={`#${H.rechner.id}`}>Rechner oben</a>.

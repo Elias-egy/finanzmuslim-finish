@@ -363,8 +363,8 @@ const FRAGEN: Frage[] = [
   {
     frage: "Ist Trade Republic halal?",
     antwort: [
-      DEPOT_HALAL_SATZ,
-      `${DATEN_AUSSAGEN.ohneZinsen ? "Trade Republic kannst du ohne Zinsen nutzen, wenn die Zinsfunktion in der App aus ist. " : ""}Dort kaufst du ${trE.x} der ${trE.y} Halal ETFs und Fonds aus unserem Vergleich.`,
+      `Ein Halal-Urteil gebe ich nicht ab. ${DEPOT_HALAL_SATZ}`,
+      `${DATEN_AUSSAGEN.ohneZinsen ? "Laut Anbieter bekommst du keine Zinsen, wenn die Zinsfunktion in der App aus ist. " : ""}Dort kaufst du ${trE.x} der ${trE.y} Halal ETFs und Fonds aus unserem Vergleich.`,
     ],
   },
   {
@@ -624,7 +624,7 @@ const TradeRepublicHalal = () => (
           </p>
           {/* SEO106 (Linkplan): schlichter Textlink zum ETF-Sparplan-Vergleich. */}
           <p>
-            Die Sparpläne anderer Depots stehen im <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
+            Die Sparpläne anderer Depots stehen unter <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
           </p>
         </Fliesstext>
         <H3 id={H.kosten.id}>{H.kosten.text}</H3>
@@ -650,9 +650,9 @@ const TradeRepublicHalal = () => (
         <H2 id={H.passt.id}>{H.passt.text}</H2>
         <Fliesstext>
           <p>
-            {DATEN_AUSSAGEN.ohneZinsen ? "Trade Republic kannst du ohne Zinsen nutzen, wenn die Zinsfunktion in der App aus ist. " : ""}
-            {DEPOT_HALAL_SATZ}
+            Ein Halal-Urteil gebe ich nicht ab. {DATEN_AUSSAGEN.ohneZinsen ? "Laut Anbieter bekommst du keine Zinsen, wenn die Zinsfunktion in der App aus ist." : ""}
           </p>
+          <p>{DEPOT_HALAL_SATZ}</p>
         </Fliesstext>
         <H3 id={H.kredit.id}>{H.kredit.text}</H3>
         <Fliesstext>
@@ -784,7 +784,7 @@ const TradeRepublicHalal = () => (
             </p>
             {/* B3 (Prüfung 8, M2, H5): die Antwort führt in den Depot-Vergleich. */}
             <p>
-              Die ersten drei im <TL to={DEPOT}>Halal Depot Vergleich</TL> sind {reihe(VORAN.slice(0, 3).map((a) => a.name))}.
+              Die ersten drei laut <TL to={DEPOT}>Halal Depot Vergleich</TL> sind {reihe(VORAN.slice(0, 3).map((a) => a.name))}.
             </p>
           </Fliesstext>
         </section>

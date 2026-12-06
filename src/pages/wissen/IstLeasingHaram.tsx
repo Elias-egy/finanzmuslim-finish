@@ -692,7 +692,7 @@ const IstLeasingHaram = () => (
         <Rechner />
         <Fliesstext>
           <p>
-            Die Rate, die du nicht ans Autohaus zahlst, legst du jeden Monat an. Welche Depots einen Sparplan ohne Kosten bieten, siehst du im <TL to={ETF_SPARPLAN}>{ANKER_VERGLEICH[ETF_SPARPLAN]}</TL>.
+            Die Rate, die du nicht ans Autohaus zahlst, legst du jeden Monat an. Welche Depots einen Sparplan ohne Kosten bieten, siehst du unter <TL to={ETF_SPARPLAN}>{ANKER_VERGLEICH[ETF_SPARPLAN]}</TL>.
           </p>
         </Fliesstext>
       </section>

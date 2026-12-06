@@ -140,7 +140,7 @@ const NR_EINS = must(ERSTES, "Platz 1 der Geschäftskonten");
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 const NR_EINS_LINK = must(NR_EINS.link, "Partnerlink von Platz 1");
 const SCHLUSS = {
-  titel: "Das Geschäftskonto, das ohne Zinsen und ohne Dispo startet",
+  titel: "Ein Geschäftskonto, laut Anbieter ohne Zinsen und ohne Dispo ab Start",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS_LINK,
   partner: true,
@@ -172,7 +172,7 @@ const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
     lead: `${OHNE_ZINSEN} von ${ANZAHL} Konten gehen ohne Zinsen.`,
     text: "Bei diesen Konten schreibt der Anbieter selbst, dass das Hauptkonto keinen Guthabenzins zahlt.",
   },
-  { lead: "Kein Dispo ab Start.", text: "Ein Dispo ist ein Kredit mit Zinsen. Bei den Konten vorn wird dir keiner eingeräumt." },
+  { lead: "Kein Dispo ab Start.", text: "Ein Dispo ist ein Kredit mit Zinsen. Laut Anbieter wird dir bei den Konten vorn keiner eingeräumt." },
   {
     lead: `Platz 1 ist ${name(NR_EINS)}.`,
     text: `${kontofuehrung(NR_EINS)}, ${unterkonten(NR_EINS)} Unterkonten, für ${fuerWen(NR_EINS)}.`,
@@ -215,14 +215,14 @@ const FRAGEN: Frage[] = [
   {
     frage: "Ist ein Geschäftskonto mit Zinsen haram?",
     antwort: [
-      "Zinsen sind Riba, und Riba ist im Islam verboten. Darum stehen in unserem Vergleich zuerst Konten, deren Guthaben nicht verzinst wird.",
+      "Zinsen gelten im Islam als Riba, mehr dazu im Beitrag Zinsen im Islam. Darum stehen in unserem Vergleich zuerst Konten, deren Guthaben nicht verzinst wird.",
       "Zahlt ein Anbieter Zinsen auf das Guthaben, steht sein Konto ganz hinten.",
     ],
   },
   {
     frage: "Gibt es ein Geschäftskonto mit Dispo ohne Zinsen?",
     antwort: [
-      "Ein Dispo ist ein Kredit mit Sollzinsen. Bei den Konten vorn in unserem Vergleich wird dir nach der Eröffnung keiner eingeräumt.",
+      "Ein Dispo ist ein Kredit mit Sollzinsen. Laut Anbieter wird dir bei den Konten vorn in unserem Vergleich nach der Eröffnung keiner eingeräumt.",
       "Die KT Bank schreibt im Antrag: „Ein Dispositionskredit wird nicht eingeräumt.“",
     ],
   },
@@ -432,7 +432,7 @@ const GeschaeftskontoFuerMuslime = () => (
         <H3>Zinsen auf dem Guthaben</H3>
         <Fliesstext>
           <p>
-            Zinsen sind Riba, und Riba ist im Islam verboten. Zahlt ein Geschäftskonto Zinsen auf dein Guthaben, steht es in unserem Vergleich ganz hinten.
+            Zinsen gelten im Islam als Riba. Zahlt ein Geschäftskonto Zinsen auf dein Guthaben, steht es in unserem Vergleich ganz hinten.
           </p>
           <p>
             Oft stecken die Zinsen auf Geschäftskonto-Guthaben aber in einem zweiten Konto: Tagesgeld, Zinskonto oder ein Geldmarktfonds. Die eröffnest du nicht.
@@ -516,7 +516,7 @@ const GeschaeftskontoFuerMuslime = () => (
         </div>
         <Fliesstext>
           <p>
-            Willst du ein Konto bei der KT Bank und hast eine Filiale in der Nähe, lies oben den Abschnitt zur KT Bank. Konten für jede Rechtsform findest du im{" "}
+            Willst du ein Konto bei der KT Bank und hast eine Filiale in der Nähe, lies oben den Abschnitt zur KT Bank. Konten für jede Rechtsform findest du unter{" "}
             <Base44Link href={VERGLEICH}>{ANKER_GESCHAEFT}</Base44Link>.
           </p>
         </Fliesstext>

@@ -115,7 +115,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Ein Urteil über dein Konto fälle ich hier nicht. Prüf bei deiner Sparkasse, ob dein Guthaben Zinsen bekommt und ob dir ein Dispo eingeräumt ist, und stell beides ab.",
       <>
-        Welche Konten du laut Anbieter ohne Zinsen nutzt, steht im <TL to={GIRO}>{ANKER_GIRO}</TL>. Zur Hamburger Sparkasse steht mehr unter{" "}
+        Welche Konten du laut Anbieter ohne Zinsen nutzt, steht unter <TL to={GIRO}>{ANKER_GIRO}</TL>. Zur Hamburger Sparkasse steht mehr unter{" "}
         <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>.
       </>,
     ],
@@ -155,7 +155,7 @@ export const FRAGEN: Frage[] = [
       "Sie ist ein Kostenpunkt beim Vergleich, kein religiöses Problem.",
       <>
         {NR_EINS_GRATIS ? `Die ${NR_EINS.name} kostet 0 € im Monat, ohne Bedingung. ` : ""}
-        Alle Preise siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>.
+        Alle Preise siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
       </>,
     ],
   },
@@ -285,7 +285,7 @@ const GirokontoOhneZinsen = () => (
           lässt jedes Tagesgeld leer.
         </p>
         <p>
-          Alle {giroAnzahl} Konten mit Kosten und Karten siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>.
+          Alle {giroAnzahl} Konten mit Kosten und Karten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
         </p>
       </Fliesstext>
 

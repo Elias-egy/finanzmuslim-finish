@@ -32,7 +32,7 @@ export const navGroups: NavGroup[] = [
           { label: "Sukuk", to: "/blog/sukuk" },
           { label: "Ist Gold haram? Halal Gold kaufen", to: "/blog/halal-gold-kaufen" },
           { label: "Goldsparplan", to: "/blog/goldsparplan" },
-          { label: "Ist Krypto haram? Ist Bitcoin halal?", to: "/blog/ist-bitcoin-halal" },
+          { label: "Ist Krypto haram?", to: "/blog/ist-bitcoin-halal" },
         ],
       },
       {

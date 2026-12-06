@@ -231,7 +231,7 @@ const DispoUndSchulden = () => (
           Beispiel die {NR_EINS.name}.
         </p>
         <p>
-          Alle {giroAnzahl} Konten mit Kosten und Karten siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>.
+          Alle {giroAnzahl} Konten mit Kosten und Karten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
         </p>
       </Fliesstext>
 

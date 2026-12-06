@@ -492,8 +492,8 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     const t = c.textContent ?? "";
     expect(t).not.toMatch(/Hier sind alle acht/);
     expect(GESAMT_DE).toBe(etfListe.length + 3);
-    expect(c.querySelector('[data-vorlage="beitragstext"]')!.textContent).toContain(`In Deutschland kannst du ${GESAMT_DE} Halal ETFs auf Aktien kaufen. Hier stehen die sieben aus unserer Liste.`);
-    expect(t).toContain(`In Deutschland habe ich ${GESAMT_DE} Aktien-ETFs gefunden, die du kaufen kannst, sieben davon stehen hier.`);
+    expect(c.querySelector('[data-vorlage="beitragstext"]')!.textContent).toContain(`In unserer Datenbank stehen ${GESAMT_DE} Halal ETFs auf Aktien, die du in Deutschland kaufen kannst. Hier stehen die sieben aus unserer Liste.`);
+    expect(t).toContain(`In unserer Datenbank stehen ${GESAMT_DE} Aktien-ETFs, die du in Deutschland kaufen kannst, sieben davon stehen hier.`);
     expect(document.head.querySelector('meta[name="description"]')?.getAttribute("content") ?? "").toContain(`Halal ETF Vergleich 2026: ${etfListe.length} Islamic ETFs`); // SEO106 K4: Meta nach Umbau-Karte halal-etf
     expect(c.querySelectorAll("#weitere-halal-etfs ~ div a, section:has(#weitere-halal-etfs) a").length).toBe(3);
   });

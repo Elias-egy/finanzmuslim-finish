@@ -485,7 +485,7 @@ const KreditkarteHalal = () => (
         </div>
         <Fliesstext>
           <p>
-            Alle {giroAnzahl} Konten mit Kosten und Karten siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>.
+            Alle {giroAnzahl} Konten mit Kosten und Karten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
         </Fliesstext>
       </section>

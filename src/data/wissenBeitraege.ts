@@ -57,7 +57,7 @@ export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "halal-gold-kaufen", name: "Ist Gold haram? Halal Gold kaufen 2026: 5 Wege im Vergleich", motiv: "gold", desc: "Kauf Gold richtig: Händler, online oder Sparplan.", thema: "Investieren", datum: "6. Dezember 2026" },
   { slug: "goldsparplan", name: "Goldsparplan 2026: Gold-ETC im Sparplan kaufen, 5 Depots im Überblick", motiv: "gold", desc: "Sieh, wie du jeden Monat Gold als Gold-ETC im Depot oder beim Händler sparst, mit Kosten und Steuer.", thema: "Investieren", datum: "6. Dezember 2026" },
   { slug: "sukuk", name: "Sukuk 2026: die islamische Alternative zur Anleihe", motiv: "sukuk", desc: "Sieh, was hinter islamischen Anleihen steckt.", thema: "Investieren", datum: "6. Dezember 2026" },
-  { slug: "ist-bitcoin-halal", name: "Ist Krypto haram? Ist Bitcoin halal? Der Stand 2026", motiv: "krypto", desc: "Verstehe die drei Kategorien und den echten Streitpunkt.", thema: "Investieren", datum: "6. Dezember 2026" },
+  { slug: "ist-bitcoin-halal", name: "Ist Krypto haram? Bitcoin, Ether und Meme-Coins 2026", motiv: "krypto", desc: "Verstehe die drei Kategorien und den echten Streitpunkt.", thema: "Investieren", datum: "6. Dezember 2026" },
   { slug: "ertraege-reinigen", name: "Dividenden reinigen: was du mit Zinsen und Erträgen machst", motiv: "reinigen", desc: "Rechne aus, welchen Anteil du weitergibst, und wer es für dich macht.", thema: "Investieren", datum: "6. Dezember 2026" },
 
   { slug: "girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen: Was du 2026 in zehn Minuten umstellst", motiv: "karte", desc: "Stell dein Konto in zehn Minuten um.", thema: "Alltag", datum: "6. Dezember 2026" },

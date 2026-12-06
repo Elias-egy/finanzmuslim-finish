@@ -390,7 +390,7 @@ const IslamischeBankDeutschland = () => (
             </li>
           </ul>
           <p>
-            Alle {giroAnzahl} Konten nebeneinander siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>.
+            Alle {giroAnzahl} Konten nebeneinander siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -519,7 +519,7 @@ const IslamischeBankDeutschland = () => (
             Als Zweitkonto kostet sie laut Bank 0 € und braucht keinen Mindestgeldeingang. Was Kunden über sie sagen, steht unter <TL to={KT_SEITE}>{KT_SEITE_ANKER}</TL>.
           </p>
           <p>
-            Brauchst du ein Konto für dein Geschäft, schau in den <TL to={GESCHAEFT}>{ANKER_VERGLEICH[GESCHAEFT]}</TL>.
+            Brauchst du ein Konto für dein Geschäft, schau unter <TL to={GESCHAEFT}>{ANKER_VERGLEICH[GESCHAEFT]}</TL>.
           </p>
         </Fliesstext>
       </section>

@@ -331,7 +331,7 @@ const KtBankHalal = () => (
             </li>
           </ul>
           <p>
-            Alle {giroAnzahl} Konten nebeneinander siehst du im <TL to={GIRO}>{ANKER_GIRO}</TL>.
+            Alle {giroAnzahl} Konten nebeneinander siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -586,7 +586,7 @@ const KtBankHalal = () => (
             {KT_MINUS.pay && /^\d+$/.test(w(kt, "abhebungen")) ? ` Als Hauptkonto fehlt dir einiges: Apple Pay und Google Pay gibt es nicht, und kostenlos abheben kannst du nur ${w(kt, "abhebungen")} Mal im Monat.` : ""}
           </p>
           <p>
-            Brauchst du ein Konto für dein Geschäft, schau in den <TL to={GESCHAEFT}>{ANKER_VERGLEICH[GESCHAEFT]}</TL>.
+            Brauchst du ein Konto für dein Geschäft, schau unter <TL to={GESCHAEFT}>{ANKER_VERGLEICH[GESCHAEFT]}</TL>.
           </p>
         </Fliesstext>
       </section>

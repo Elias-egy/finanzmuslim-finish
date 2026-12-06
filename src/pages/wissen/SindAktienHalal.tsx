@@ -271,7 +271,7 @@ const FRAGEN: Frage[] = [
         ? `Bei manchen Depots startet ein Sparplan schon ab ${start.ab} € im Monat. Wie viel du anlegst, entscheidest du selbst.`
         : "Das hängt vom Depot ab. Die niedrigste Sparrate je Depot steht im Vergleich.",
       <>
-        Die Sparrate je Depot steht im <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
+        Die Sparrate je Depot steht unter <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
       </>,
     ],
   },
@@ -852,7 +852,7 @@ const SindAktienHalal = () => {
           </div>
           <Fliesstext>
             <p>
-              Alle Depots nebeneinander zeigt dir der Vergleich: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Sparpläne auf Halal ETFs vergleichst du im{" "}
+              Alle Depots nebeneinander zeigt dir der Vergleich: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Sparpläne auf Halal ETFs vergleichst du unter{" "}
               <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
             </p>
           </Fliesstext>

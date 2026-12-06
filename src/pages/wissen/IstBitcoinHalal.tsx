@@ -233,7 +233,7 @@ export const FRAGEN: Frage[] = [
     frage: "Wo kann ich als Muslim Krypto kaufen?",
     antwort: [
       <>
-        Eine Übersicht der Börsen steht im <TL to={KRYPTO}>Krypto Börsen Vergleich</TL>.
+        Eine Übersicht der Börsen steht unter <TL to={KRYPTO}>Krypto Börsen Vergleich</TL>.
       </>,
       "Kauf dort echte Coins statt CFDs und lass den Hebel weg.",
     ],
@@ -446,7 +446,7 @@ const IstBitcoinHalal = () => (
             <strong>Nur Geld, das du lange nicht brauchst.</strong> Krypto schwankt am stärksten. Steht dein Depot noch nicht, fang dort an.
           </p>
           <p>
-            Eine Übersicht der Börsen steht im <TL to={KRYPTO}>Krypto Börsen Vergleich</TL>. Kurs und Sharia-Analyse findest du unter{" "}
+            Eine Übersicht der Börsen steht unter <TL to={KRYPTO}>Krypto Börsen Vergleich</TL>. Kurs und Sharia-Analyse findest du unter{" "}
             <TL to="/halal-anlagen/bitcoin">Bitcoin in der Anlagen-Datenbank</TL>.
           </p>
         </Fliesstext>

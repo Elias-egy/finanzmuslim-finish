@@ -162,7 +162,7 @@ const Bereinigungsrechner = () => (
                 statt „Ob dein Depot Zinsen aufs Guthaben zahlt, siehst du im …“, dem gestrichenen Aufruf in neuer Form.
                 K-Korr4 Runde 5 (Prüfung 6, H3): als eigener Absatz statt im Satzfluss über den Termin. */}
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im{" "}
+              Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du hier:{" "}
               <Link to="/vergleich/depot" className="text-primary hover:underline">
                 {ANKER_VERGLEICH["/vergleich/depot"]}
               </Link>
