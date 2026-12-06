@@ -23,4 +23,13 @@ describe("Gelehrte nie als Mitwirkende (Regel 46a)", () => {
     }
     expect(geprueft).toBeGreaterThan(20);
   });
+
+  it("wer auf „die Gelehrtenquelle“ verweist, nennt sie unten in der Quellenzeile", () => {
+    for (const o of ORDNER) {
+      for (const f of readdirSync(o).filter((n) => n.endsWith(".tsx") && !n.includes(".test."))) {
+        const s = readFileSync(join(o, f), "utf8");
+        if (/Gelehrtenquelle(?!:)/.test(s)) expect(s, f).toContain("Gelehrtenquelle: Sheikh Ibrahim Hourani.");
+      }
+    }
+  });
 });
