@@ -1,0 +1,80 @@
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { describe, expect, it } from "vitest";
+import { kontoDetail } from "@/data/kontoDetail";
+import KontoDetail from "./KontoDetail";
+import GirokontoGuide from "./GirokontoGuide";
+import GirokontoCheck from "./GirokontoCheck";
+import NorisbankNummerEins from "./NorisbankNummerEins";
+
+// YT13 (06.12.2026): Detailseiten und Anmeldeseiten der zwei YouTube-Videos (Skripte der Agentur ScaleRetain vom 05.12.2026).
+const zeige = (el: React.ReactElement, pfad = "/x") => render(<MemoryRouter initialEntries={[pfad]}>{el}</MemoryRouter>);
+
+describe("Detailseite KT Bank", () => {
+  it("zeigt Platz, Note und woran die KT Bank Punkte verliert, ohne Partnerknopf und ohne Halal-Urteil", () => {
+    const d = kontoDetail("kt-bank");
+    const { container } = zeige(<KontoDetail slug="kt-bank" />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("KT Bank GiroKonto");
+    expect(container.querySelector("[data-konto-platz]")?.textContent).toContain(`Platz ${d.platz} von ${d.von}`);
+    expect(container.querySelector("[data-konto-platz]")?.textContent).toContain(d.note);
+    expect(screen.getByText("Wo Punkte fehlen")).toBeTruthy();
+    expect(container.querySelectorAll("[data-konto-verlust]").length).toBe(d.verluste.length);
+    expect(container.querySelector("a[rel~=sponsored]")).toBeNull();
+    expect(screen.getByText(/Ein Halal-Urteil gebe ich hier nicht ab/)).toBeTruthy();
+    expect(container.textContent).not.toMatch(/[—–]/);
+    expect(container.textContent).not.toMatch(/Bankkonto/);
+  });
+});
+
+describe("Detailseiten Consorsbank, BBBank, Trade Republic", () => {
+  it("Consorsbank und BBBank haben einen Partnerknopf mit gültiger Zählkennung, Trade Republic keinen", () => {
+    const c = zeige(<KontoDetail slug="consorsbank" />);
+    const knopf = c.container.querySelector("a[rel~=sponsored]") as HTMLAnchorElement;
+    expect(knopf.getAttribute("href")).toBe("/out/consorsbank-girokonto?src=yt13cons1");
+    expect(c.container.querySelector("[data-konto-praemie]")?.textContent).toContain("200");
+    c.unmount();
+    const b = zeige(<KontoDetail slug="bbbank" />);
+    expect((b.container.querySelector("a[rel~=sponsored]") as HTMLAnchorElement).getAttribute("href")).toBe("/out/bbbank-bettersmart?src=yt13bb1");
+    expect(b.container.querySelector("[data-konto-praemie]")?.textContent).toContain("50");
+    b.unmount();
+    const t = zeige(<KontoDetail slug="trade-republic" />);
+    expect(t.container.querySelector("a[rel~=sponsored]")).toBeNull();
+    expect(t.container.querySelector("[data-werbehinweis]")).toBeNull();
+  });
+});
+
+describe("Norisbank: zwei Konten, eine Bank", () => {
+  it("zeigt das Top-Girokonto und das Girokonto Plus getrennt, mit der Angabe zu den Zinsen", () => {
+    const { container } = zeige(<NorisbankNummerEins />);
+    const plus = container.querySelector("[data-noris-plus]");
+    const top = container.querySelector("[data-noris-top]");
+    expect(plus?.textContent).toContain("Girokonto Plus");
+    expect(plus?.textContent).toContain("Zinsen auf dein Guthaben");
+    expect(plus?.textContent).toContain("0,05");
+    expect(plus?.textContent).toContain("Davon rate ich ab");
+    expect(top?.textContent).toContain("Keine Zinsen auf dein Guthaben");
+  });
+});
+
+describe("Anmeldeseiten", () => {
+  it("/girokonto-guide: Vorname, E-Mail, Knopf „Guide schicken“, Dreier-Mockup, kein Newsletter-Haken", () => {
+    const { container } = zeige(<GirokontoGuide />, "/girokonto-guide");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Dein Girokonto ohne Zinsen, in 10 Minuten umgestellt");
+    expect(screen.getByRole("img", { name: /Girokonto Guide/ })).toBeTruthy();
+    expect(screen.getByPlaceholderText("Vorname")).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Guide schicken/ })).toBeTruthy();
+    expect(container.querySelector("input[type=checkbox]")).toBeNull();
+    expect(container.textContent).not.toMatch(/Newsletter/);
+    expect(container.textContent).not.toMatch(/Bankkonto/);
+  });
+
+  it("/girokonto-check: Name genau „Halal Girokonto Check“, Vorname, E-Mail, Knopf „Check schicken“", () => {
+    const { container } = zeige(<GirokontoCheck />, "/girokonto-check");
+    expect(container.textContent).toContain("Halal Girokonto Check");
+    expect(screen.getByRole("img", { name: /Halal Girokonto Check/ })).toBeTruthy();
+    expect(screen.getByPlaceholderText("Vorname")).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Check schicken/ })).toBeTruthy();
+    expect(container.querySelector("input[type=checkbox]")).toBeNull();
+    expect(container.textContent).not.toMatch(/[—–]/);
+  });
+});

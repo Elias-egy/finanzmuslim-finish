@@ -49,7 +49,7 @@ const feld =
   "h-12 w-full rounded-lg border border-border bg-background px-4 text-[16px] text-foreground placeholder:text-muted-foreground/70 transition focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/15";
 
 /** Was die Karte vom Freebie braucht: die Opt-in-Freebies aus `optin.ts`. */
-export type KartenFreebie = Pick<OptinFreebie, "ueberschrift" | "nutzen" | "knopf"> & { id: string };
+export type KartenFreebie = Pick<OptinFreebie, "ueberschrift" | "nutzen" | "knopf"> & { id: string; direkt?: boolean };
 
 type Props = {
   freebie: KartenFreebie;
@@ -139,7 +139,7 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
         nachAbsenden(vorname.trim());
         return;
       }
-      if (freebie.id === "guide") {
+      if (freebie.id === "guide" || freebie.direkt) {
         const state: DankeState = { vorname: vorname.trim() };
         navigate(`/danke/${freebie.id}`, { state });
         return;
@@ -290,8 +290,8 @@ const OptinKarte = ({ freebie, variante = "eingebettet", ohneUeberschrift = fals
                 type="text"
                 name="vorname"
                 autoComplete="given-name"
-                placeholder={freebie.id === "guide" ? "Vorname" : "Vorname (freiwillig)"}
-                aria-label={freebie.id === "guide" ? "Vorname" : "Vorname, freiwillig"}
+                placeholder={freebie.id === "guide" || freebie.direkt ? "Vorname" : "Vorname (freiwillig)"}
+                aria-label={freebie.id === "guide" || freebie.direkt ? "Vorname" : "Vorname, freiwillig"}
                 value={vorname}
                 onChange={(e) => setVorname(e.target.value)}
                 className={feld}

@@ -256,6 +256,13 @@ export const nichtIndexiert: string[] = [
   "/sparkassen-broker",
   // DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“ zum Verschicken in DMs. Ohne Eintrag hier keine eigene Datei, der Hoster antwortet mit 404.
   "/norisbank",
+  // YT13 (06.12.2026): Detailseiten für Skript 1 der YouTube-Agentur und die zwei Anmeldeseiten der Lead Magnets (alle noindex).
+  "/kt-bank",
+  "/consorsbank",
+  "/bbbank",
+  "/trade-republic",
+  "/girokonto-guide",
+  "/girokonto-check",
   // Freebie „Halal und boykottfrei“ (RN20, Wort FREE): volle Liste unter geheimem Pfad, noindex. Die kurze Seite ist seit VG24-05 weg.
   BF_VOLL_PFAD,
 ];
@@ -382,6 +389,12 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/sparkassen-broker", grund: "Brücke zum Verschicken in DMs (DM2), nicht im Hauptsystem, setzt noindex" },
   { pfad: "/depot-nummer-1", grund: "Weiterleitung auf die Nummer 1 des Depot-Vergleichs (Guides), gehört nicht in den Index" },
   { pfad: "/norisbank", grund: "Seite „Warum die Norisbank meine Nummer 1 ist“ für die DMs (DM2), nimmt dem Girokonto-Vergleich die Suchen weg, setzt noindex" },
+  { pfad: "/kt-bank", grund: "Detailseite KT Bank GiroKonto für das YouTube-Video (YT13), nimmt dem Girokonto-Vergleich die Suchen weg, setzt noindex" },
+  { pfad: "/consorsbank", grund: "Detailseite Consorsbank Girokonto für das YouTube-Video (YT13), setzt noindex" },
+  { pfad: "/bbbank", grund: "Detailseite BBBank BetterSmart für das YouTube-Video (YT13), setzt noindex" },
+  { pfad: "/trade-republic", grund: "Detailseite Trade Republic Girokonto für das YouTube-Video (YT13), setzt noindex" },
+  { pfad: "/girokonto-guide", grund: "Anmeldeseite Girokonto Guide für das YouTube-Video (YT13), setzt noindex wie /guide" },
+  { pfad: "/girokonto-check", grund: "Anmeldeseite Halal Girokonto Check für das YouTube-Video (YT13), setzt noindex wie /guide" },
   { pfad: BF_VOLL_PFAD, grund: "volle Liste des Freebies Halal und boykottfrei, geheimer Pfad, setzt noindex (RN20)" },
   { pfad: "/check", grund: "Halal-Finanz-Check mit Verkaufsseite vor den Fragen (RN5, RN7), setzt noindex" },
   { pfad: GESCHAEFT_CHECK_PFAD, grund: "Geschäftskonto-Check, eigene Fragerunde nur für Geschäftskonten (SEO89), setzt noindex" },

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, X } from "lucide-react";
 import Seo from "@/components/Seo";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
@@ -13,6 +13,7 @@ import {
   NORIS_NOTE_WERT,
   NORIS_OUT,
   NORIS_PLATZ,
+  NORIS_PLUS,
   NORIS_SCHRITTE,
   NR2,
   NR2_SRC,
@@ -142,6 +143,63 @@ const NorisbankNummerEins = () => (
           </div>
         </div>
       </section>
+
+      {/* YT13 (06.12.2026): Top-Girokonto und Girokonto Plus getrennt, jeweils mit der Angabe zu den Zinsen (Skript 1, Teil 3). */}
+      {NORIS_PLUS.vorhanden && (
+        <section className="border-t border-border bg-background py-12 md:py-16" data-noris-zwei-konten>
+          <div className="container max-w-[960px]">
+            <div className="text-center">
+              <span className="eyebrow">Gleiche Bank, zwei Konten</span>
+              <h2 className="headline mt-3 text-3xl md:text-4xl">Top-Girokonto oder Girokonto Plus?</h2>
+              <p className="mx-auto mt-3 max-w-xl text-[16px] text-foreground md:text-[17px]">
+                Die Norisbank hat zwei Girokonten. Nur eins ist meine Nummer 1. Achte beim Eröffnen auf den Namen.
+              </p>
+            </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              <div className="card-surface p-5 md:p-6" data-noris-top>
+                <p className="text-[13px] font-semibold uppercase tracking-wide text-gain">Das nehme ich</p>
+                <h3 className="mt-1 text-[19px] font-bold text-foreground">Top-Girokonto</h3>
+                <p className="mt-1 text-[15px] text-foreground/80">
+                  Platz {NORIS_PLATZ} von {KONTEN_IM_VERGLEICH}, {NORIS_NOTE}
+                </p>
+                <ul className="mt-3 space-y-2">
+                  {["Keine Zinsen auf dein Guthaben", "Kein Dispo ab Start", "0\u00a0€ Kontoführung, ohne Bedingung"].map((p) => (
+                    <li key={p} className="flex items-start gap-2 text-[15px] leading-snug text-foreground">
+                      <Haken className="mt-0.5 h-4 w-4" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="card-surface p-5 md:p-6" data-noris-plus>
+                <p className="text-[13px] font-semibold uppercase tracking-wide text-loss">Davon rate ich ab</p>
+                <h3 className="mt-1 text-[19px] font-bold text-foreground">{NORIS_PLUS.produkt}</h3>
+                <p className="mt-1 text-[15px] text-foreground/80">Im Vergleich ganz hinten, ohne Note</p>
+                <ul className="mt-3 space-y-2">
+                  <li className="flex items-start gap-2 text-[15px] leading-snug text-foreground">
+                    <X className="mt-0.5 h-4 w-4 shrink-0 text-loss" strokeWidth={3} aria-hidden />
+                    <span>
+                      Zinsen auf dein Guthaben{NORIS_PLUS.zinsSatz ? `, ${NORIS_PLUS.zinsSatz} im Jahr` : ""}
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2 text-[15px] leading-snug text-foreground">
+                    <X className="mt-0.5 h-4 w-4 shrink-0 text-loss" strokeWidth={3} aria-hidden />
+                    <span>Einen Weg, die Zinsen abzuschalten, nennt die Norisbank nicht</span>
+                  </li>
+                </ul>
+                {NORIS_PLUS.belegUrl && (
+                  <p className="mt-3 text-[13px] leading-snug text-muted-foreground">
+                    <a href={NORIS_PLUS.belegUrl} rel="noopener noreferrer" target="_blank" className="underline underline-offset-2">
+                      Preisaushang der Norisbank
+                    </a>
+                    , im Vergleich gelesen am {NORIS_PLUS.belegStand}.
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* S3: Schritte wie auf der Brückenseite, dann der letzte Knopf */}
       <section className="border-t border-border bg-background py-14 md:py-20" data-noris-schritte>

@@ -13,6 +13,7 @@ import { anbieterZahl, instagramFollower, vergleichsSeiten } from "@/data/beweis
 import { optinFreebie } from "@/data/optin";
 import type { DankeState } from "@/components/optin/OptinKarte";
 import DankeGuide from "@/components/optin/DankeGuide";
+import DankeKonto from "@/components/optin/DankeKonto";
 
 /**
  * /danke/<freebie> (Baustein 30), Aufbau nach der SKAILE-Danke-Seite (Vault raw
@@ -165,6 +166,8 @@ const Danke = () => {
   if (!freebie) return <Navigate to="/" replace />;
   // AG4-08: der Guide hat seine eigene Glückwunsch-Seite (components/optin/DankeGuide.tsx), ein Schritt: der Match-Test.
   if (freebie.id === "guide") return <DankeGuide vorname={state?.vorname} />;
+  // YT13: die zwei YouTube-Lead-Magnets haben dieselbe Glückwunsch-Seite mit eigenem Namen und Bild.
+  if (freebie.id === "girokonto-guide" || freebie.id === "girokonto-check") return <DankeKonto id={freebie.id} vorname={state?.vorname} />;
 
   // RN6: Check ersetzt das alte Quiz; das Vorhaben aus dem Freebie wird die erste Antwort.
   const ziel = checkZielAusVorhaben(state?.vorhaben?.length ? vorhabenListe(state.vorhaben) : "");

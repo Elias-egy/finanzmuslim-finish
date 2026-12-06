@@ -17,6 +17,9 @@ const Index = lazy(() => import("./pages/Index.tsx"));
 const InvestmentStart = lazy(() => import("./pages/InvestmentStart.tsx"));
 const DepotNummerEins = lazy(() => import("./pages/DepotNummerEins.tsx"));
 const NorisbankNummerEins = lazy(() => import("./pages/NorisbankNummerEins.tsx"));
+const KontoDetail = lazy(() => import("./pages/KontoDetail.tsx"));
+const GirokontoGuide = lazy(() => import("./pages/GirokontoGuide.tsx"));
+const GirokontoCheck = lazy(() => import("./pages/GirokontoCheck.tsx"));
 const Guide = lazy(() => import("./pages/Guide.tsx"));
 const Impressum = lazy(() => import("./pages/Impressum.tsx"));
 const Datenschutz = lazy(() => import("./pages/Datenschutz.tsx"));
@@ -200,6 +203,14 @@ const App = () => (
             <Route path="/depot-nummer-1" element={<DepotNummerEins />} />
             {/* DM2 (30.11.2026): „Warum die Norisbank meine Nummer 1 ist“, Seite für die DMs, noindex. */}
             <Route path="/norisbank" element={<NorisbankNummerEins />} />
+            {/* YT13 (06.12.2026): Detailseiten, die Skript 1 der YouTube-Agentur im Bildschirm zeigt. noindex wie /norisbank. */}
+            <Route path="/kt-bank" element={<KontoDetail slug="kt-bank" />} />
+            <Route path="/consorsbank" element={<KontoDetail slug="consorsbank" />} />
+            <Route path="/bbbank" element={<KontoDetail slug="bbbank" />} />
+            <Route path="/trade-republic" element={<KontoDetail slug="trade-republic" />} />
+            {/* YT13: Anmeldeseiten der zwei YouTube-Lead-Magnets, nirgends verlinkt, noindex wie /guide. */}
+            <Route path="/girokonto-guide" element={<GirokontoGuide />} />
+            <Route path="/girokonto-check" element={<GirokontoCheck />} />
             <Route path="/sparkassen-broker" element={<SparkassenBroker />} />
             <Route path="/vergleich/girokonto" element={<VergleichGirokonto />} />
             <Route path="/vergleich/krypto" element={<VergleichKrypto />} />

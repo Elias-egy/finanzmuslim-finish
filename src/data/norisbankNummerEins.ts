@@ -192,3 +192,21 @@ export const NORIS_SCHRITTE: { titel: string; text: string }[] = [
   { titel: "Per Video- oder Post-Ident bestätigen", text: "Ausweis in die Kamera halten oder in der Postfiliale vorzeigen." },
   { titel: "Loslegen", text: "Die Karte kommt per Post, danach Apple Pay einrichten." },
 ];
+
+/**
+ * YT13 (06.12.2026): Skript 1 der Agentur zeigt in Teil 3 zuerst das Top-Girokonto, dann das Girokonto Plus „mit den Angaben zu den
+ * Zinsen“. Das Girokonto Plus steht im Girokonto-Vergleich ganz hinten, ohne Note („Zinsen nicht abschaltbar“). Alles hier kommt aus
+ * den Vergleichsdaten (Beleg im Feld quellen.zinsfreiAbStart, Preisaushang der Norisbank), nichts ist neu eingetragen.
+ */
+const plus = girokontoAnzeige.find((a) => a.id === "norisbank-girokonto-plus");
+const plusBeleg = (plus?.quellen as Record<string, { url?: string; stand?: string; hinweis?: string }> | undefined)?.zinsfreiAbStart;
+export const NORIS_PLUS = {
+  vorhanden: Boolean(plus?.abgeraten),
+  produkt: plus?.produkt ?? "Girokonto Plus",
+  /** Der Satz zum Zins aus dem Preisaushang, wörtlich aus dem Vergleich. */
+  belegHinweis: plusBeleg?.hinweis ?? "",
+  belegUrl: plusBeleg?.url ?? "",
+  belegStand: plusBeleg?.stand ?? "",
+  /** 0,05 % bis 50.000 €, wie im Preisaushang (03.08.2026). Nur anzeigen, wenn der Beleg die Zahl nennt. */
+  zinsSatz: /0,05\s?%/.test(plusBeleg?.hinweis ?? "") ? "0,05\u00a0%" : null,
+};

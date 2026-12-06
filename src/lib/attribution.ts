@@ -160,6 +160,16 @@ export const VALID_SRC = [
   "nr1noris2",
   "nr1noris3",
   "nr1noris2nd",
+  // YT13 (06.12.2026): Detailseiten /consorsbank und /bbbank (src/data/kontoDetail.ts DETAIL_SRC), je drei Knöpfe; Knöpfe im Girokonto Guide (PDF).
+  "yt13cons1",
+  "yt13cons2",
+  "yt13cons3",
+  "yt13bb1",
+  "yt13bb2",
+  "yt13bb3",
+  "ggnoris",
+  "ggbb",
+  "ggcons",
   // BT1: Broker-Freebie /vorlagen/broker-vergleich, je Stelle (src/data/brokerFreebie.ts BROKER_SRC).
   "bvsb",
   "bvsbd",
