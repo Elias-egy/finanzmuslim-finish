@@ -48,6 +48,9 @@ const KONTO_FREEBIE_PFAD = /^\/vorlagen\/girokonto-bonus\/?$/;
 const FREEBIE_PFAD =
   /^(\/[a-z]{2})?\/(vorlagen|gratis|danke|dein-plan|dein-portfolioplan|deine-boykottliste|dein-gold|dein-etf|dein-sukuk|girokonto-guide|girokonto-check)(\/|$)/;
 
+/** YT13-02: Startseite mit oder ohne Länderkürzel, nur dort steht die Guide-Leiste. */
+const STARTSEITE_PFAD = /^(\/[a-z]{2})?\/?$/;
+
 /* VG23-02 (Elias 03.12.2026: „Und auch dieses Match finden. Probier mal da auch die Call to Actions besser zu machen … Guck mal, was ein
    guter Call to Action wäre“): der Kopfknopf heißt wie der Aufruf im Blog „Finde dein Match“ (Elias SEO102-02, A2: „Finde dein Match“
    bleibt). Seit 03.12.2026 überall „Selbsttest starten“ (Elias: „Nenne zum Beispiel Selbsttest“; Wort wie bei Depot-Findern und Versicherungs-Checks). Du-Form, sagt, was du bekommst, und ist auf Seite und Blog dasselbe Wort. Gold mit dunkler Schrift und Pfeil, damit er auf der
@@ -163,7 +166,10 @@ export const SiteHeader = () => {
           Ablenkung ist“): auf den Beiträgen entfällt die Leiste. */}
       {/* SEO92 (Elias 30.11.2026 auf „Soll die Leiste auf den Vergleichsseiten bleiben?“: „Er soll nicht da bleiben. Bei Finanzfluss
           ist es auch nicht.“): auf allen Vergleichsseiten (/vergleiche, /vergleich/…, auch mit Länderkürzel) entfällt sie. */}
-      {pathname !== "/guide" && !beitragsKopf && !VERGLEICH_PFAD.test(pathname) && !FREEBIE_PFAD.test(pathname) && (
+      {/* YT13-02 (Elias 07.12.2026: „aus den ganzen Seiten kann mein Halal Starter Guide jetzt da raus. Also grundlegend ist es gut auf
+          der Hauptseite, aber auf den Unterseiten macht es, glaube ich, keinen Sinn.“): die Leiste steht nur noch auf der Startseite
+          (auch /at und /ch). Die Ausnahmen für Beiträge, Vergleiche und Freebies darunter sind damit mit abgedeckt. */}
+      {STARTSEITE_PFAD.test(pathname) && !beitragsKopf && !VERGLEICH_PFAD.test(pathname) && !FREEBIE_PFAD.test(pathname) && (
         <Link
           to="/guide"
           className="flex items-center justify-center gap-2.5 border-b border-[hsl(var(--leiste-gelb-linie))] bg-[hsl(var(--leiste-gelb))] px-4 py-3 text-center text-[14px] leading-snug text-foreground transition-[filter] hover:brightness-[.97] md:py-[21px] md:text-[18px]"

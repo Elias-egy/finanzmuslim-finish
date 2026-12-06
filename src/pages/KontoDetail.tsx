@@ -1,10 +1,12 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, X } from "lucide-react";
+import { ArrowRight, Check, Star, X } from "lucide-react";
 import Seo from "@/components/Seo";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import { NurDeutschlandZeile } from "@/components/land/LandKnopf";
 import { Sterne } from "@/components/vergleich/VergleichsBausteine";
 import { kontoDetail, knopfSrc, type DetailSlug, type DetailZeile } from "@/data/kontoDetail";
+import { HALAL_EXTRA } from "@/data/halalExtra";
 
 /**
  * Detailseite eines Girokontos (YT13, 06.12.2026): KT Bank, Consorsbank, BBBank BetterSmart, Trade Republic. Gleiche Form wie
@@ -38,6 +40,39 @@ const ZeileAnsicht = ({ zeile }: { zeile: DetailZeile }) => (
   </div>
 );
 
+
+/** Große Sterne für den Abschnitt „Deine Note in Sternen“ (YT13-02): gut lesbar im Video, Anteil je Stern in halben Schritten. */
+const GrossSterne = ({ wert, anzahl = 5, groesse = 30 }: { wert: number; anzahl?: number; groesse?: number }) => {
+  const halb = Math.round(wert * 2) / 2;
+  return (
+    <span className="inline-flex items-center gap-1" aria-hidden data-gross-sterne={halb}>
+      {Array.from({ length: anzahl }, (_, i) => {
+        const anteil = Math.min(1, Math.max(0, halb - i));
+        return (
+          <span key={i} className="relative inline-block" style={{ width: groesse, height: groesse }}>
+            <Star className="absolute inset-0 text-muted-foreground/30" style={{ width: groesse, height: groesse }} strokeWidth={1.6} />
+            {anteil > 0 && (
+              <span className="absolute inset-0 overflow-hidden" style={{ width: `${anteil * 100}%` }}>
+                <Star className="fill-warning text-warning" style={{ width: groesse, height: groesse }} strokeWidth={1.6} />
+              </span>
+            )}
+          </span>
+        );
+      })}
+    </span>
+  );
+};
+
+const SternZeile = ({ titel, text, kind }: { titel: string; text: string; kind: ReactNode }) => (
+  <div className="flex flex-col gap-2 border-b border-border py-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+    <div className="min-w-0">
+      <p className="text-[18px] font-bold leading-snug text-foreground">{titel}</p>
+      <p className="mt-0.5 text-[15px] leading-snug text-foreground/75">{text}</p>
+    </div>
+    <div className="shrink-0">{kind}</div>
+  </div>
+);
+
 const eigeneNamen: Record<DetailSlug, string> = {
   "kt-bank": "KT Bank",
   consorsbank: "Consorsbank",
@@ -47,6 +82,8 @@ const eigeneNamen: Record<DetailSlug, string> = {
 
 const KontoDetail = ({ slug }: { slug: DetailSlug }) => {
   const d = kontoDetail(slug);
+  const kostenSterne = d.kostenMax ? (d.kostenPunkte / d.kostenMax) * 5 : 0;
+  const extra = d.halalExtra ? HALAL_EXTRA[d.id] : undefined;
   const kurzname = d.link?.replace("/out/", "") ?? null;
   const knopf = (stelle: "oben" | "mitte" | "ende") =>
     kurzname ? (
@@ -136,26 +173,36 @@ const KontoDetail = ({ slug }: { slug: DetailSlug }) => {
           </div>
         </section>
 
-        <section className="border-t border-border bg-background py-12 md:py-16" data-konto-kriterien>
-          <div className="container max-w-[960px]">
+        <section className="border-t border-border bg-background py-12 md:py-16" data-konto-sterne>
+          <div className="container max-w-[760px]">
             <div className="text-center">
-              <span className="eyebrow">Dein Check</span>
-              <h2 className="headline mt-3 text-3xl md:text-4xl">Alle Kriterien im Check</h2>
-              <p className="mx-auto mt-3 max-w-xl text-[16px] text-foreground md:text-[17px]">
-                Die Zahlen stehen genauso im Girokonto-Vergleich. Kosten: {d.kostenPunkte} von {d.kostenMax} Punkten.
-              </p>
+              <span className="eyebrow">Die Note</span>
+              <h2 className="headline mt-3 text-3xl md:text-4xl">So entsteht die Note</h2>
+              <p className="mx-auto mt-3 max-w-xl text-[16px] text-foreground md:text-[17px]">Halal und Kosten zählen je zur Hälfte.</p>
             </div>
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
-              {d.gruppen.map((g) => (
-                <div key={g.titel} className="card-surface p-5 md:p-6" data-konto-gruppe={g.titel}>
-                  <h3 className="text-[17px] font-bold text-foreground">{g.titel}</h3>
-                  <div className="mt-2">
-                    {g.zeilen.map((z) => (
-                      <ZeileAnsicht key={z.titel} zeile={z} />
-                    ))}
-                  </div>
-                </div>
-              ))}
+            <div className="card-surface mt-8 px-5 md:px-7">
+              <SternZeile titel="Halal" text="Zinsen, Dispo und Karte" kind={<GrossSterne wert={d.halalNote} />} />
+              <SternZeile titel="Kosten" text="Kontoführung, Karten, Abheben und mehr" kind={<GrossSterne wert={kostenSterne} />} />
+              {extra && (
+                <SternZeile
+                  titel="Halal-Extra"
+                  text={extra.angebot}
+                  kind={
+                    <span className="inline-flex items-center gap-2" data-halal-extra>
+                      <span className="text-[20px] font-extrabold text-primary">+</span>
+                      <GrossSterne wert={0.5} anzahl={1} />
+                      <span className="text-[16px] font-bold text-foreground">halber Stern</span>
+                    </span>
+                  }
+                />
+              )}
+            </div>
+            <div className="mt-6 flex flex-col items-center gap-2 text-center" data-konto-ergebnis>
+              <p className="text-[15px] font-semibold uppercase tracking-wide text-muted-foreground">Ergebnis</p>
+              <GrossSterne wert={d.noteWert} groesse={44} />
+              <p className="text-[20px] font-bold text-foreground">
+                {d.note}, Platz {d.platz} von {d.von}
+              </p>
             </div>
           </div>
         </section>
@@ -164,12 +211,8 @@ const KontoDetail = ({ slug }: { slug: DetailSlug }) => {
           <section className="border-t border-border bg-background py-12 md:py-16" data-konto-verluste>
             <div className="container max-w-[760px]">
               <div className="text-center">
-                <span className="eyebrow">Die Note</span>
+                <span className="eyebrow">Im Detail</span>
                 <h2 className="headline mt-3 text-3xl md:text-4xl">Wo Punkte fehlen</h2>
-                <p className="mx-auto mt-3 max-w-xl text-[16px] text-foreground md:text-[17px]">
-                  Halal und Kosten zählen je zur Hälfte. Bei den Halal-Fragen holt dieses Konto {d.halalNote} von 5 Punkten.
-                  {d.halalExtra ? " Dazu kommt das Halal-Extra." : ""}
-                </p>
               </div>
               <ul className="mt-8 space-y-2.5">
                 {d.verluste.map((v) => (
@@ -202,6 +245,30 @@ const KontoDetail = ({ slug }: { slug: DetailSlug }) => {
             </div>
           </section>
         )}
+
+        <section className="border-t border-border bg-background py-12 md:py-16" data-konto-kriterien>
+          <div className="container max-w-[960px]">
+            <div className="text-center">
+              <span className="eyebrow">Dein Check</span>
+              <h2 className="headline mt-3 text-3xl md:text-4xl">Alle Kriterien im Check</h2>
+              <p className="mx-auto mt-3 max-w-xl text-[16px] text-foreground md:text-[17px]">
+                Die Zahlen stehen genauso im Girokonto-Vergleich. Kosten: {String(d.kostenPunkte).replace(".", ",")} von {d.kostenMax} Punkten.
+              </p>
+            </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              {d.gruppen.map((g) => (
+                <div key={g.titel} className="card-surface p-5 md:p-6" data-konto-gruppe={g.titel}>
+                  <h3 className="text-[17px] font-bold text-foreground">{g.titel}</h3>
+                  <div className="mt-2">
+                    {g.zeilen.map((z) => (
+                      <ZeileAnsicht key={z.titel} zeile={z} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <section className="border-t border-border bg-background py-12 md:py-16" data-konto-ende>
           <div className="container max-w-3xl text-center">

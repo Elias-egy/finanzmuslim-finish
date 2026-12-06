@@ -32,13 +32,19 @@ describe("Guide-Leiste oben (VW1)", () => {
     "/at/vorlagen/girokonto-bonus",
     "/girokonto-guide",
     "/girokonto-check",
+    // YT13-02 (Elias 07.12.2026): nur noch auf der Hauptseite, auf keiner Unterseite.
+    "/check",
+    "/dokumente",
+    "/newsletter",
+    "/kt-bank",
+    "/norisbank",
   ])("fehlt auf %s", (pfad) => {
     zeige(pfad);
     expect(leiste()).toHaveLength(0);
     expect(screen.getAllByRole("link", { name: /finanzmuslim/i }).length).toBeGreaterThan(0);
   });
 
-  it.each(["/", "/check", "/dokumente", "/newsletter"])("bleibt auf %s", (pfad) => {
+  it.each(["/", "/at"])("bleibt auf %s", (pfad) => {
     zeige(pfad);
     expect(leiste().length).toBeGreaterThan(0);
   });
