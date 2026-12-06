@@ -20,14 +20,14 @@ const Haken = ({ className = "h-5 w-5" }: { className?: string }) => (
 );
 
 const ZeileAnsicht = ({ zeile }: { zeile: DetailZeile }) => (
-  <div className="flex items-start justify-between gap-4 border-b border-border py-3 last:border-b-0">
+  <div className="flex items-start justify-between gap-3 border-b border-border py-2 last:border-b-0">
     <div className="min-w-0">
-      <p className="text-[15px] font-medium leading-snug text-foreground">{zeile.titel}</p>
-      {zeile.zusatz && <p className="mt-0.5 text-[14px] leading-snug text-foreground/75">{zeile.zusatz}</p>}
+      <p className={`text-[15px] font-medium leading-snug ${zeile.minus ? "text-loss" : "text-foreground"}`}>{zeile.titel}</p>
+      {zeile.zusatz && <p className="text-[13px] leading-snug text-foreground/70">{zeile.zusatz}</p>}
     </div>
-    <span className="shrink-0 text-right text-[15px] font-semibold">
+    <span className="shrink-0 text-right text-[15px] font-semibold" data-rot={zeile.minus ? "ja" : undefined}>
       {zeile.wert === null ? (
-        <Haken />
+        zeile.minus ? <X className="h-5 w-5 text-loss" strokeWidth={3} aria-label="schwach" /> : <Haken />
       ) : zeile.minus ? (
         <span className="inline-flex items-center gap-1 whitespace-nowrap text-loss">
           <X className="h-4 w-4" strokeWidth={3} aria-hidden />
@@ -39,7 +39,6 @@ const ZeileAnsicht = ({ zeile }: { zeile: DetailZeile }) => (
     </span>
   </div>
 );
-
 
 /** Große Sterne für den Abschnitt „Deine Note in Sternen“ (YT13-02): gut lesbar im Video, Anteil je Stern in halben Schritten. */
 const GrossSterne = ({ wert, anzahl = 5, groesse = 30 }: { wert: number; anzahl?: number; groesse?: number }) => {
@@ -246,20 +245,21 @@ const KontoDetail = ({ slug }: { slug: DetailSlug }) => {
           </section>
         )}
 
-        <section className="border-t border-border bg-background py-12 md:py-16" data-konto-kriterien>
-          <div className="container max-w-[960px]">
+        {/* YT13-03 (Elias 07.12.2026: „Alle Kriterien im Check, die 5 Stück … dass man es in einem Frame … auf einer Seite“): am Laptop
+            drei Spalten, enge Zeilen, alles in einem Bild; was Punkte kostet, steht rot. */}
+        <section className="border-t border-border bg-background py-10 lg:py-8" data-konto-kriterien>
+          <div className="container max-w-[1180px]">
             <div className="text-center">
-              <span className="eyebrow">Dein Check</span>
-              <h2 className="headline mt-3 text-3xl md:text-4xl">Alle Kriterien im Check</h2>
-              <p className="mx-auto mt-3 max-w-xl text-[16px] text-foreground md:text-[17px]">
-                Die Zahlen stehen genauso im Girokonto-Vergleich. Kosten: {String(d.kostenPunkte).replace(".", ",")} von {d.kostenMax} Punkten.
+              <h2 className="headline text-3xl md:text-[34px]">Alle Kriterien im Check</h2>
+              <p className="mx-auto mt-2 max-w-xl text-[15px] text-foreground/80">
+                <span className="font-semibold text-loss">Rot</span> heißt: Hier verliert das Konto Punkte.
               </p>
             </div>
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <div className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
               {d.gruppen.map((g) => (
-                <div key={g.titel} className="card-surface p-5 md:p-6" data-konto-gruppe={g.titel}>
-                  <h3 className="text-[17px] font-bold text-foreground">{g.titel}</h3>
-                  <div className="mt-2">
+                <div key={g.titel} className="card-surface px-4 py-3" data-konto-gruppe={g.titel}>
+                  <h3 className="text-[16px] font-bold text-foreground">{g.titel}</h3>
+                  <div className="mt-1">
                     {g.zeilen.map((z) => (
                       <ZeileAnsicht key={z.titel} zeile={z} />
                     ))}

@@ -148,8 +148,13 @@ const VERLUST_TITEL: Record<string, string> = {
   ohneBedingung: "Ohne Bedingung kostenlos",
 };
 
-const baueGruppen = (werte: Record<string, unknown>): DetailGruppe[] => {
+/** YT13-03 (Elias 07.12.2026: „im Alltag und im Ausland ist auch schlecht, das kannst du auch in Rot markieren. Mastercard auch in Rot“):
+ *  Eine Zeile ist rot, wenn das Konto beim zugehörigen Kosten-Kriterium Punkte verliert (finanzPunkte unter GIRO_FINANZ_MAX). */
+const baueGruppen = (werte: Record<string, unknown>, punkte: Record<string, number> = {}): DetailGruppe[] => {
   const wert = (key: string) => zeileText(key, werte);
+  const verliert = (key: string) => key in GIRO_FINANZ_MAX && (punkte[key] ?? 0) < GIRO_FINANZ_MAX[key] - 0.001;
+  const kostenlos = (s: string) => /^(0 €|0,00 €|kostenlos|–|)$/i.test(s.trim());
+  const auslandRot = (key: string) => verliert("ausland") && !kostenlos(wert(key));
   const kf = wert("kontofuehrung");
   const kfKurz = kf.match(/^[\d.,]+ €/)?.[0] ?? kf;
   const abheben = wert("abhebungen");
@@ -164,25 +169,25 @@ const baueGruppen = (werte: Record<string, unknown>): DetailGruppe[] => {
     {
       titel: "Kosten",
       zeilen: [
-        { titel: "Kontoführung", wert: kfKurz, zusatz: kf !== kfKurz ? kf : undefined },
-        { titel: "Girocard", wert: girocardNein ? "keine" : wert("girocard"), minus: girocardNein },
-        { titel: "Debitkarte", wert: wert("debitkarte") || "–" },
-        { titel: "Überweisungen", wert: werte.sepaKostenlos ? "0 €" : "kostet" },
+        { titel: "Kontoführung", wert: kfKurz, zusatz: kf !== kfKurz ? kf : undefined, minus: verliert("kontofuehrung") },
+        { titel: "Girocard", wert: girocardNein ? "keine" : wert("girocard"), minus: girocardNein || verliert("girocard") },
+        { titel: "Debitkarte", wert: wert("debitkarte") || "–", minus: verliert("debitkarte") },
+        { titel: "Überweisungen", wert: werte.sepaKostenlos ? "0 €" : "kostet", minus: verliert("sepa") },
       ],
     },
     {
       titel: "Bargeld",
       zeilen: [
-        { titel: "Abheben", wert: abheben === "Unbegrenzt" ? "unbegrenzt" : `${abheben} im Monat`, zusatz: "Kostenlose Abhebungen im Monat" },
+        { titel: "Abheben", wert: abheben === "Unbegrenzt" ? "unbegrenzt" : `${abheben} im Monat`, zusatz: "Kostenlose Abhebungen im Monat", minus: verliert("abheben") },
         { titel: "Einzahlen", wert: einzahlenNein ? "nicht möglich" : null, minus: einzahlenNein, zusatz: einzahlenNein ? undefined : wert("bargeldEinzahlen") },
       ],
     },
     {
       titel: "Im Ausland",
       zeilen: [
-        { titel: "Abheben im Euro-Ausland", wert: wert("auslandAbheben") || "–" },
-        { titel: "Abheben in Fremdwährung", wert: wert("auslandFremdAbheben") || "–" },
-        { titel: "Bezahlen in Fremdwährung", wert: wert("auslandFremdZahlen") || "–" },
+        { titel: "Abheben im Euro-Ausland", wert: wert("auslandAbheben") || "–", minus: auslandRot("auslandAbheben") },
+        { titel: "Abheben in Fremdwährung", wert: wert("auslandFremdAbheben") || "–", minus: auslandRot("auslandFremdAbheben") },
+        { titel: "Bezahlen in Fremdwährung", wert: wert("auslandFremdZahlen") || "–", minus: auslandRot("auslandFremdZahlen") },
       ],
     },
     {
@@ -190,9 +195,9 @@ const baueGruppen = (werte: Record<string, unknown>): DetailGruppe[] => {
       zeilen: [
         { titel: "Apple Pay und Google Pay", wert: werte.applePay ? null : "nein", minus: !werte.applePay },
         { titel: "Kontowechsel-Service", wert: werte.kontowechsel ? null : "nein", minus: !werte.kontowechsel },
-        { titel: "App", wert: `${leer(werte.appIos).replace(" / 5", "")} von 5`, zusatz: `Im App Store. Bei Google Play ${leer(werte.appAndroid).replace(" / 5", "")}.` },
-        { titel: "Ident-Verfahren", wert: null, zusatz: leer(werte.ident) },
-        { titel: "Support", wert: null, zusatz: leer(werte.kundenservice) },
+        { titel: "App", wert: `${leer(werte.appIos).replace(" / 5", "")} von 5`, zusatz: `Im App Store. Bei Google Play ${leer(werte.appAndroid).replace(" / 5", "")}.`, minus: verliert("app") },
+        { titel: "Ident-Verfahren", wert: null, zusatz: leer(werte.ident), minus: verliert("ident") },
+        { titel: "Support", wert: null, zusatz: leer(werte.kundenservice), minus: verliert("support") },
       ],
     },
   ];
@@ -256,7 +261,7 @@ export const kontoDetail = (slug: DetailSlug): KontoDetail => {
     halalNote: b.halal,
     halalExtra: Boolean((b as { halalExtra?: number }).halalExtra),
     werte,
-    gruppen: baueGruppen(werte),
+    gruppen: baueGruppen(werte, punkte),
     verluste,
     kurz,
     praemie: praemieFuer(id),
