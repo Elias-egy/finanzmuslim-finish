@@ -24,7 +24,7 @@ export const KONTO_LEAD = {
     seite: "/girokonto-check",
     gruppe: "YouTube Girokonto Check",
     pdf: "/guides/finanzmuslim-halal-girokonto-check.pdf",
-    seiten: 3,
-    pdfZeile: "3 Seiten. Die fünf Fehler zum Abhaken, eine fertige Nachricht an deine Bank und die Zinsen zusammengerechnet.",
+    seiten: 8,
+    pdfZeile: "8 Seiten. Die fünf Fehler zum Abhaken, je Fehler eine Beispiel-Ansicht fürs Handy, eine fertige Nachricht an deine Bank und die Zinsen zusammengerechnet.",
   },
 } as const;
