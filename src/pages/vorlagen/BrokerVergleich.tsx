@@ -9,6 +9,7 @@ import eliasAutor from "@/assets/elias-autor.webp";
 import { BROKER_SRC, brokerLink, type BrokerKarte } from "@/data/brokerFreebie";
 import { BROKER_PLAETZE, DEPOT_VERGLEICH_PFAD } from "@/data/brokerSeitePlaetze";
 import { ereignis } from "@/lib/messung";
+import { normalerLink } from "@/lib/anbieterZiel";
 import { FLATEX_RISIKO, FLATEX_VERWAHR } from "@/data/flatexHinweise";
 import { useEffect, useRef } from "react";
 
@@ -156,17 +157,27 @@ const BrokerVergleich = () => {
             <p className="mt-1 text-[15px] leading-snug text-foreground">Werbung: Über meine Links bekomme ich eine Provision, für dich kostet es nichts extra.</p>
             <ul className="mt-4 grid gap-4">
               {DREI.map((k, i) => (
-                <li key={k.id} className={`rounded-xl bg-card p-4 ${i < 1 ? "border-2 border-primary" : "border border-border"}`} data-broker-karte={k.out}>
+                <li key={k.id} className={`rounded-xl bg-card p-4 ${i < 1 ? "border-2 border-primary" : "border border-border"}`} data-broker-karte={k.out || k.id}>
                   <div className="flex items-center gap-3">
                     <AnbieterLogo name={k.name} domain={k.domain} gross />
                     {!ANBIETER_LOGOS[k.domain] && <p className="text-[20px] font-extrabold leading-tight text-foreground">{k.name}</p>}
                     <span className="ml-auto text-[13px] font-bold text-primary">{PLATZ(i)}</span>
                   </div>
                   <p className="mt-2 text-[16px] leading-snug text-foreground">{grund(k)}</p>
-                  <a href={brokerLink(k.out, k.src)} rel="sponsored noopener" onClick={() => klick(k)} className="btn-spark mt-3 w-full">
-                    Bei {k.name} eröffnen*
-                    <ArrowRight className="h-5 w-5" aria-hidden />
-                  </a>
+                  {k.out ? (
+                    <a href={brokerLink(k.out, k.src)} rel="sponsored noopener" onClick={() => klick(k)} className="btn-spark mt-3 w-full">
+                      Bei {k.name} eröffnen*
+                      <ArrowRight className="h-5 w-5" aria-hidden />
+                    </a>
+                  ) : (
+                    /* Variante A: steht ein Depot ohne Partnerlink auf Platz 1 bis 3, führt sein Knopf als normaler Link auf seine Website (kein /out/, kein Stern, kein sponsored). */
+                    normalerLink(k) && (
+                      <a href={normalerLink(k)!.href} target="_blank" rel="nofollow noopener" data-normaler-link className="btn-spark mt-3 w-full">
+                        Zu {k.name}
+                        <ArrowRight className="h-5 w-5" aria-hidden />
+                      </a>
+                    )
+                  )}
                   {/* flatex (financeAds, 30.11.2026): an jedem Knopf der Risikohinweis in Textgröße. */}
                   {k.out === "flatex" && <p className="mt-2 text-[16px] leading-snug text-foreground" data-flatex-risiko>{FLATEX_RISIKO}</p>}
                 </li>

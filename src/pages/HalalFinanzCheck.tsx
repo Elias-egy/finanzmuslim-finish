@@ -146,7 +146,7 @@ const HalalFinanzCheck = () => {
       fassung,
       art: ergebnis.art === "konto" ? "konto" : "depot",
       ergebnis: ergebnis.art,
-      anbieter: ergebnis.anbieter.out,
+      anbieter: ergebnis.anbieter.out || ergebnis.anbieter.name,
       land,
       // Nur die Gruppe der Bank von heute, nie der freie Text. In Österreich gibt es weder Bank-Frage noch Prozent-Passung.
       ...("passung" in ergebnis

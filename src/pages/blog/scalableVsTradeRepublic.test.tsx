@@ -108,9 +108,8 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     const rang = (id: string) => depotReihe.findIndex((a) => a.id === id) + 1;
     // Seit 07.12.2026 (Regel 20) steht Scalable Capital nach Formel auf Platz 8 statt der festen 6; die Plätze kommen aus depotReihe.
     expect([rang("s-broker-direkt-depot"), rang("scalable-capital-free-broker"), rang("trade-republic-depot")]).toEqual([1, 8, 11]);
-    // OFFEN (07.12.2026): Das Titelbild ist eine Bilddatei mit den Plätzen vom 04.12.2026 (Nr. 1, 6, 11) und muss mit `titelbilder_v5.py` (PLATZ) neu gebaut werden, weil Scalable
-    // nach Formel auf 8 steht. Bis dahin beschreibt der Alt-Text, was die Datei zeigt; Quelle der Aufgabe: Vault data/seo/seo115/bau-variante-a.md, offene Punkte.
-    expect(bild.getAttribute("alt")).toContain("S Broker (Nr. 1), Scalable Capital (Nr. 6) und Trade Republic (Nr. 11)");
+    // 07.12.2026: Zahl im Titelbild auf Nr. 8 geändert (Scalable nach Formel); Alt-Text beschreibt das Bild.
+    expect(bild.getAttribute("alt")).toContain("S Broker (Nr. 1), Scalable Capital (Nr. 8) und Trade Republic (Nr. 11)");
     expect(c.querySelector('[data-vorlage="muslim-bezug"]')).toBeNull();
     // R1: nichts mehr von der zite-Fassung
     expect(c.querySelector('[data-vorlage="zite-kopf"], [data-vorlage="zite-handy-pille"], [data-vorlage="zite-textkarte"], [data-vorlage="zite-inhalt"]')).toBeNull();

@@ -28,11 +28,14 @@
  * ändert das Ergebnis nicht). Die Fassung steht am Ende der Kennung am Partnerlink (a oder b), damit Abschlüsse je Fassung zählbar sind.
  */
 import { BBBANK_PRAEMIE, BONUS_KONTEN, euro, type BonusKonto } from "@/data/girokontoBonus";
-import { BROKER_KARTEN, type BrokerKarte } from "@/data/brokerFreebie";
+import { BROKER_KARTEN, BROKER_SRC, baueBrokerKarte, type BrokerKarte } from "@/data/brokerFreebie";
 import type { Fassung } from "@/lib/abTest";
 import { bankPreis, bankRoh, bankWerte, produktRoh, produktWerte, type BankAmpel, type BankWahl, type BankWerte } from "@/data/bankSuche";
 import type { Kontopreis } from "@/data/kontopreise";
-import { brokerVergleich } from "@/data/brokerVergleich";
+import { brokerVergleich, DEPOT_FINANZ_MAX } from "@/data/brokerVergleich";
+import { depotAnzeige } from "@/data/anzeige/depot";
+import { werteAus } from "@/lib/vergleichAssistent";
+import { normalerLink } from "@/lib/anbieterZiel";
 import { depotWerte, type DepotWahl, type DepotWerte } from "@/data/depotSuche";
 import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
 import { FLATEX_RISIKO, FLATEX_VERWAHR } from "@/data/flatexHinweise";
@@ -62,7 +65,11 @@ import {
 export * from "./halalFinanzCheckKern";
 
 
-export type Anbieter = { kurz: "fl" | "sb" | "tp" | "no" | "bb"; out: string; name: string; domain: string; produkt: string };
+/**
+ * Kurzcode des Anbieters in der Kennung am Knopf. `sd` S Broker, `sc` Scalable, `pt` jeder andere Partner, `nl` ein Depot ohne Partnerlink
+ * (Variante A, Regel 20: auch ein Depot ohne Partnerlink kann Match sein; sein `out` ist leer, der Knopf ist ein normaler Link zur Website).
+ */
+export type Anbieter = { kurz: "fl" | "sb" | "tp" | "no" | "bb" | "sd" | "sc" | "pt" | "nl"; out: string; name: string; domain: string; produkt: string };
 
 export type Zeile = { label: string; wert: string; zusatz?: string[] };
 export type Spalte = { name: string; domain?: string; produkt?: string; zeilen: Zeile[] };
@@ -123,6 +130,8 @@ export type DepotErgebnis = {
   pflicht?: string;
   knopf: string;
   link: string;
+  /** Falsch bei einem Depot ohne Partnerlink: dann ist `link` die Website des Anbieters (normaler Link, kein /out/, kein Stern, kein „Werbung“). */
+  partner: boolean;
   /** „Übereinstimmung mit deinen Antworten“, berechnet in passungProzent, höchstens 98. */
   passung: number;
   /** Nur nach „Ich habe schon ein Depot“: das heutige Depot ist schon das Match. */
@@ -148,6 +157,8 @@ export type AuchGut = {
   preis: string;
   pflicht?: string;
   link: string;
+  /** Wie bei `DepotErgebnis.partner`. */
+  partner: boolean;
 };
 
 export type Ergebnis = KontoErgebnis | DepotErgebnis;
@@ -340,7 +351,7 @@ export const royalMintKaufbar = (kurz: DepotKurz): boolean =>
 type VorteilsKey = "etfs" | "gold-sukuk" | "gold" | "royal" | "sparplan" | "gebuehr" | "order";
 
 /** Genaue Vorteile, nur Werte aus brokerFreebie.ts (Depot-Vergleich) und anlagenKaufbar.ts. Das gewählte Thema (Worin willst du investieren?) steht zuerst. */
-const depotVorteile = (d: BrokerKarte, kurz: DepotKurz, anlage: Anlage | undefined): string[] => {
+const depotVorteile = (d: BrokerKarte, kurz: Anbieter["kurz"], anlage: Anlage | undefined): string[] => {
   const zeilen: Partial<Record<VorteilsKey, string>> = {
     etfs: `${d.etfs} Halal-ETFs und Fonds aus meinem Vergleich`,
     "gold-sukuk": `Gold und Silber ${d.gold}, Sukuk ${d.sukuk}`,
@@ -349,7 +360,7 @@ const depotVorteile = (d: BrokerKarte, kurz: DepotKurz, anlage: Anlage | undefin
     gebuehr: `${d.depotgebuehr} Depotgebühr`,
     order: `Order ${d.order}`,
   };
-  if (royalMintKaufbar(kurz)) zeilen.royal = "Royal Mint Gold-ETC hier kaufbar, zertifiziert und auslieferbar";
+  if (kurz === "fl" || kurz === "sb" || kurz === "tp" ? royalMintKaufbar(kurz) : false) zeilen.royal = "Royal Mint Gold-ETC hier kaufbar, zertifiziert und auslieferbar";
   const basis: VorteilsKey[] =
     kurz === "fl"
       ? ["etfs", "gold-sukuk", "sparplan", "gebuehr"]
@@ -365,49 +376,98 @@ const depotVorteile = (d: BrokerKarte, kurz: DepotKurz, anlage: Anlage | undefin
     .slice(0, 4);
 };
 
-/** Die drei Depots des Checks. */
+/** Die drei Depots mit eigenem Text im Check. */
 export type DepotKurz = "fl" | "sb" | "tp";
-const DEPOT_KARTE: Record<DepotKurz, { anbieter: Anbieter; karte: BrokerKarte; pflicht?: string; titel: string; ueberschrift: string }> = {
+type DepotEintrag = {
+  anbieter: Anbieter;
+  karte: BrokerKarte;
+  pflicht?: string;
+  titel: string;
+  ueberschrift: string;
+  kurz: Anbieter["kurz"];
+  /** Mit Partnerlink (/out/…) oder ohne: dann führt der Knopf als normaler Link auf die Website. */
+  partner: boolean;
+};
+const DEPOT_KARTE: Record<DepotKurz, Omit<DepotEintrag, "kurz" | "partner">> = {
   fl: { anbieter: A_FLATEX, karte: FLATEX, pflicht: FLATEX_PFLICHT, titel: "Depot mit der größten Halal-Auswahl", ueberschrift: "Dein Ergebnis: ein Halal-Depot bei flatex" },
   sb: { anbieter: A_SB, karte: SB, titel: "Depot ohne Depotgebühr", ueberschrift: "Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+" },
   tp: { anbieter: A_TP, karte: TP, titel: "Viele Halal-Anlagen ohne Depotgebühr", ueberschrift: "Dein Ergebnis: ein Halal-Depot bei Traders Place" },
 };
 
 /**
- * Welches Depot oben steht und welches darunter (Elias RN7, RN11-03, RN16-06): Halal-Auswahl gleich flatex über Smartbroker+, Kosten
- * gleich Smartbroker+ über flatex, Mix gleich Smartbroker+ über Traders Place. Beim Mix entscheidet die gerechnete Passung, wenn
- * Traders Place echt vorn liegt, damit oben nie die kleinere Zahl steht.
+ * Variante A (Elias, 07.12.2026, Regel 20: „Provision kauft keinen Platz“): Die Depots des Checks sind die ersten der Formel-Reihenfolge des
+ * Depot-Vergleichs (`werteAus` ohne Wünsche, dieselbe Reihenfolge wie /vergleich/depot), mit oder ohne Partnerlink. Der Partnerlink ist kein Filter.
+ * Ein Depot ohne Partnerlink bekommt einen normalen Link zur Website (`normalerLink`), kein /out/, keinen Stern.
  */
-export const depotPaar = (a: Antworten): [DepotKurz, DepotKurz] => {
-  if (a.praef === "kosten") return ["sb", "fl"];
-  if (a.praef === "mix") return passungProzent(TP, a) > passungProzent(SB, a) ? ["tp", "sb"] : ["sb", "tp"];
-  // Elias 22.11. (L6G): „ja smartbroker vorne“ bei Gold und mehreren Edelmetallen; oben steht nie die kleinere Zahl.
-  if (a.anlage === "gold") return passungProzent(SB, a) > passungProzent(FLATEX, a) ? ["sb", "fl"] : ["fl", "sb"];
-  return ["fl", "sb"];
+const DEPOT_POOL = 7;
+const KURZ_JE_OUT: Record<string, Anbieter["kurz"]> = { flatex: "fl", smartbroker: "sb", "traders-place": "tp", "s-broker": "sd", scalable: "sc" };
+
+const formelDepots = (): string[] =>
+  werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] })
+    .passt.filter((t) => !t.kredit)
+    .map((t) => t.anbieter.id);
+
+/** Der Eintrag zu einem Depot der Formel-Reihenfolge; die drei bekannten behalten ihre Texte, jedes andere bekommt neutrale Texte ohne eigenes Halal-Urteil. */
+const depotEintrag = (id: string): DepotEintrag | null => {
+  const roh = depotAnzeige.find((x) => x.id === id);
+  if (!roh) return null;
+  const out = roh.link?.match(/^\/out\/([^/?]+)/)?.[1] ?? "";
+  const bekannt = (Object.keys(DEPOT_KARTE) as DepotKurz[]).find((k) => DEPOT_KARTE[k].karte.id === id);
+  if (bekannt) return { ...DEPOT_KARTE[bekannt], kurz: bekannt, partner: Boolean(out) };
+  const karte = BROKER_KARTEN.find((k) => k.id === id) ?? baueBrokerKarte(id, out, "weitere", BROKER_SRC.vergleich);
+  const kurz = out ? (KURZ_JE_OUT[out] ?? "pt") : "nl";
+  return {
+    kurz,
+    partner: Boolean(out),
+    karte,
+    anbieter: { kurz, out, name: karte.name, domain: karte.domain, produkt: "Depot" },
+    titel: "Depot aus meinem Vergleich",
+    ueberschrift: `Dein Ergebnis: ein Depot bei ${karte.name}`,
+  };
 };
 
-const depotTeil = (kurz: DepotKurz, a: Antworten) => {
+/** Zum Wunsch „Worin willst du investieren?“: Gold verlangt Edelmetalle, ETFs verlangen Halal-ETFs im Vergleich; sonst kein Filter. */
+const passtZurAnlage = (k: BrokerKarte, a: Antworten): boolean =>
+  a.anlage === "gold" ? anteilVon(k.gold) > 0 : a.anlage === "etf" ? anteilVon(k.etfs) > 0 : true;
+
+/**
+ * Das Paar des Checks: aus den ersten sieben Depots der Formel-Reihenfolge diejenigen, die zu den Angaben passen („Worin willst du investieren?“,
+ * Depot mit allen Werten), nach der Passung zu den eigenen Antworten (Anlage, halal, Kosten oder Mix); bei gleicher Passung gilt die Reihenfolge der Formel.
+ * Der Partnerlink geht nirgends ein.
+ */
+export const depotPaar = (a: Antworten): [DepotEintrag, DepotEintrag] => {
+  const alle = formelDepots()
+    .slice(0, DEPOT_POOL)
+    .map((id, i) => ({ e: depotEintrag(id), i }))
+    .filter((x): x is { e: DepotEintrag; i: number } => x.e !== null && passungRechenbar(werteVonKarte(x.e.karte)));
+  const passend = alle.filter((x) => passtZurAnlage(x.e.karte, a));
+  // Betrag (nur Fassung b) und „schon ein Depot“ ändern die Zahl, aber nie das Depot (Elias RN7, RN9-03): die Wahl rechnet ohne beide.
+  const fuerWahl: Antworten = { ...a, betrag: undefined, hatDepot: undefined };
+  const pool = (passend.length >= 2 ? passend : alle).map((x) => ({ ...x, p: passungProzent(x.e.karte, fuerWahl) }));
+  pool.sort((x, y) => y.p - x.p || x.i - y.i);
+  return [pool[0].e, pool[1].e];
+};
+
+const depotTeil = (d: DepotEintrag, a: Antworten) => {
   const und = a.anlage && ANLAGE_SATZ[a.anlage] ? ` und ${ANLAGE_SATZ[a.anlage]}` : "";
-  const k = DEPOT_KARTE[kurz];
+  const k = d;
   // Elias 22.11. (L6-Gold): bei Gold eigene Wichtig-Antworten (Nur Gold, mehrere Edelmetalle, niedrige Kosten), also eigene Sätze.
   if (a.anlage === "gold") {
     const goldSatz =
       a.praef === "mix"
         ? `Du willst nur Gold, zertifiziert und günstig. ${k.anbieter.name} verbindet beides.`
         : a.praef === "kosten"
-          ? "Du willst Gold zu möglichst niedrigen Kosten. Dafür passt Smartbroker+."
-          : kurz === "sb"
-            ? "Du willst mehrere Edelmetalle wie Gold und Silber. Smartbroker+ hat sie in meinem Vergleich alle, zu niedrigeren Kosten."
-            : "Du willst mehrere Edelmetalle wie Gold und Silber. flatex hat in meinem Vergleich die größte Halal-Auswahl.";
-    return { ...k, kurz, satz: goldSatz };
+          ? `Du willst Gold zu möglichst niedrigen Kosten. Dafür passt ${k.anbieter.name}.`
+          : `Du willst mehrere Edelmetalle wie Gold und Silber. ${k.anbieter.name} hat in meinem Vergleich ${k.karte.gold} Edelmetalle.`;
+    return { ...k, satz: goldSatz };
   }
   const satz =
     a.praef === "mix"
       ? `Du willst viele Halal-Anlagen bei niedrigen Kosten${und}. ${k.anbieter.name} verbindet beides.`
-      : kurz === "sb"
-        ? `Du willst möglichst niedrige Kosten${und}. Dafür passt Smartbroker+.`
-        : `Du willst möglichst viele Halal-Anlagen${und}. flatex hat in meinem Vergleich die größte Halal-Auswahl.`;
-  return { ...k, kurz, satz };
+      : a.praef === "kosten"
+        ? `Du willst möglichst niedrige Kosten${und}. Dafür passt ${k.anbieter.name}.`
+        : `Du willst möglichst viele Halal-Anlagen${und}. ${k.anbieter.name} hat in meinem Vergleich ${k.karte.etfs} Halal-ETFs und Fonds.`;
+  return { ...k, satz };
 };
 
 // ---------------------------------------------------------------------------
@@ -617,8 +677,8 @@ const depotVergleich = (
 };
 
 /** Das zweite Depot aus depotPaar, gerechnet mit denselben Antworten. Fehlt, wenn es schon das heutige ist. */
-const auchGutVon = (kurz: DepotKurz, a: Antworten, quelle: CheckQuelle, fassung: Fassung): AuchGut | undefined => {
-  const o = depotTeil(kurz, a);
+const auchGutVon = (eintrag: DepotEintrag, a: Antworten, quelle: CheckQuelle, fassung: Fassung): AuchGut | undefined => {
+  const o = depotTeil(eintrag, a);
   const heute = a.depotHeute;
   if (heute?.kind === "depot" && heute.id === o.karte.id) return undefined;
   return {
@@ -631,7 +691,8 @@ const auchGutVon = (kurz: DepotKurz, a: Antworten, quelle: CheckQuelle, fassung:
       .slice(0, 3),
     preis: `${o.karte.depotgebuehr} Depotgebühr`,
     pflicht: o.pflicht,
-    link: outLink(quelle, o.anbieter, fassung, "z"),
+    link: depotLink(o, quelle, fassung, "z"),
+    partner: o.partner,
   };
 };
 
@@ -651,7 +712,8 @@ const depotErgebnis = (a: Antworten, quelle: CheckQuelle, fassung: Fassung): Dep
     vorteile: depotVorteile(d.karte, d.kurz, a.anlage),
     pflicht: d.pflicht,
     knopf: "Depot eröffnen",
-    link: outLink(quelle, d.anbieter, fassung),
+    link: depotLink(d, quelle, fassung),
+    partner: d.partner,
     passung,
     schonDa,
     auchGut: schonDa ? undefined : auchGutVon(unten, a, quelle, fassung),
@@ -660,7 +722,7 @@ const depotErgebnis = (a: Antworten, quelle: CheckQuelle, fassung: Fassung): Dep
   if (schonDa) {
     return { ...basis, ueberschrift: `Dein Depot bei ${d.anbieter.name} passt schon`, satz: `Bei ${d.anbieter.name} bist du richtig.` };
   }
-  if (heute.kind === "depot" && DEPOT_BLEIBEN.includes(heute.id)) return depotBleiben(heute, a, quelle, fassung);
+  if (heute.kind === "depot" && DEPOT_BLEIBEN.includes(heute.id)) return depotBleiben(heute, a, quelle, fassung, oben);
   const w = depotWerte(heute);
   const heutePassung = passungRechenbar(w) ? passungAusWerten(w, a) : null;
   return {
@@ -675,12 +737,13 @@ const depotErgebnis = (a: Antworten, quelle: CheckQuelle, fassung: Fassung): Dep
  * RN18-05 (Elias: „Ja, wer dort schon ein Depot hat, kann bleiben. Außer bei flatex, weil das der einzige ist. Also ich würde flatex oft
  * anzeigen und sagen, hey, 12 von 12 Halal-Anlagen, vielleicht das im Vergleich setzen. Aber gleichzeitig auch die Ordergebühren beim
  * anderen hervorheben. Dann kann die Person selber entscheiden.“). Trading 212 und Scalable rechnen im Check gleich gut oder besser als das
- * Match (RN17). Dann steht oben „passt schon“ mit der Passung des eigenen Depots, darunter flatex mit der Order als Preis, im Vergleich
+ * Match (RN17). Dann steht oben „passt schon“ mit der Passung des eigenen Depots, darunter das Match (seit Variante A, Regel 20, aus Formel und Antworten statt fest flatex) mit der Order als Preis, im Vergleich
  * immer Halal-ETFs und Order vorn. Kein „Passt auch gut“.
  */
 const DEPOT_BLEIBEN = ["trading-212-depot", "scalable-capital-free-broker"];
-const depotBleiben = (heute: DepotWahl, a: Antworten, quelle: CheckQuelle, fassung: Fassung): DepotErgebnis => {
-  const d = depotTeil("fl", a);
+const depotBleiben = (heute: DepotWahl, a: Antworten, quelle: CheckQuelle, fassung: Fassung, match: DepotEintrag): DepotErgebnis => {
+  // Regel 20: Daneben steht das Match aus Formel und Antworten, nicht mehr fest flatex.
+  const d = depotTeil(match, a);
   const passung = passungProzent(d.karte, a);
   const w = depotWerte(heute);
   const heutePassung = passungRechenbar(w) ? passungAusWerten(w, a) : null;
@@ -688,13 +751,14 @@ const depotBleiben = (heute: DepotWahl, a: Antworten, quelle: CheckQuelle, fassu
     art: "depot",
     anbieter: d.anbieter,
     ueberschrift: `Dein Depot bei ${heute.name} passt schon`,
-    satz: `Du kannst bleiben. flatex hat alle ${d.karte.etfs} Halal-ETFs und Fonds aus meinem Vergleich, kostet aber ${d.karte.order} je Order. Entscheide selbst, was dir wichtiger ist.`,
+    satz: `Du kannst bleiben. ${d.anbieter.name} hat ${d.karte.etfs} Halal-ETFs und Fonds aus meinem Vergleich, kostet aber ${d.karte.order} je Order. Entscheide selbst, was dir wichtiger ist.`,
     kartenTitel: d.titel,
     preis: `Order ${d.karte.order}`,
     vorteile: depotVorteile(d.karte, d.kurz, a.anlage),
     pflicht: d.pflicht,
     knopf: "Depot eröffnen",
-    link: outLink(quelle, d.anbieter, fassung),
+    link: depotLink(d, quelle, fassung),
+    partner: d.partner,
     passung: heutePassung ?? passung,
     schonDa: false,
     bleiben: true,
@@ -731,7 +795,7 @@ const QUELLE_KURZ: Record<CheckQuelle, string> = {
   klartext: "kt",
 };
 // VG21: „at“ steht für die Empfehlungen im Österreich-Match (src/data/landCheck.ts), ein Anbieter-Kürzel für alle; welcher Anbieter, sagt /out/<kurzname>.
-export const CHECK_SRC = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt)(fl|sb|no|bb|at)[zx]?[ab]?$/;
+export const CHECK_SRC = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt)(fl|sb|tp|sd|sc|pt|no|bb|at)[zx]?[ab]?$/;
 export const checkSrc = (quelle: CheckQuelle, anbieter: Anbieter, fassung: Fassung = "a", zusatz?: "z" | "x"): string =>
   `fc${QUELLE_KURZ[quelle]}${anbieter.kurz}${zusatz ?? ""}${fassung}`;
 /** Kennung und Link im Österreich-Match: gleiche Form wie `checkSrc`, Anbieter-Kürzel „at“; der Kurzname ist ein Link aus der Österreich-Liste. */
@@ -741,6 +805,9 @@ export const outLinkLand = (kurzname: string, quelle: CheckQuelle, fassung: Fass
   `/out/${kurzname}?src=${checkSrcLand(quelle, fassung, zusatz)}`;
 export const outLink = (quelle: CheckQuelle, anbieter: Anbieter, fassung: Fassung = "a", zusatz?: "z" | "x"): string =>
   `/out/${anbieter.out}?src=${checkSrc(quelle, anbieter, fassung, zusatz)}`;
+/** Der Knopf eines Depots: mit Partnerlink der Weg über /out, ohne der normale Link zur Website des Anbieters (Regel 20), sonst der Depot-Vergleich. */
+const depotLink = (d: { partner: boolean; anbieter: Anbieter }, quelle: CheckQuelle, fassung: Fassung, zusatz?: "z" | "x"): string =>
+  d.partner ? outLink(quelle, d.anbieter, fassung, zusatz) : (normalerLink({ name: d.anbieter.name, domain: d.anbieter.domain })?.href ?? "/vergleich/depot");
 
 export const ergebnisAus = (a: Antworten, quelle: CheckQuelle, fassung: Fassung = "a"): Ergebnis | null => {
   if (a.ziel === "geschaeft" || naechsteFrage(a, fassung) !== null) return null;
@@ -1218,7 +1285,9 @@ export const einrichtungVon = (e: Ergebnis): Einrichtung | null => {
       ],
     };
   }
-  const kurz: DepotKurz = e.anbieter.kurz === "sb" || e.anbieter.kurz === "tp" ? e.anbieter.kurz : "fl";
+  // Nur für die drei Depots mit belegter Einrichtung (brokerStart.ts); jedes andere Depot der Formel (S Broker, Trading 212 …) zeigt die Karte nicht, nie eine fremde App.
+  if (e.anbieter.kurz !== "fl" && e.anbieter.kurz !== "sb" && e.anbieter.kurz !== "tp") return null;
+  const kurz: DepotKurz = e.anbieter.kurz;
   const { app, ident } = EINRICHTUNG_APP[kurz];
   const kapest = (brokerVergleich.find((b) => b.id === VERGLEICH_ID[kurz])?.werte as Record<string, unknown> | undefined)?.kapest === true;
   return {

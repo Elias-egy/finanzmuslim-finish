@@ -404,19 +404,18 @@ const BausteinAbschnitt = ({ baustein, antworten, nummer, mehrere }: { baustein:
   const e = useMemo(() => werteAus(baustein.anbieter, baustein.kategorie, baustein.finanzMax, auswahl), [baustein, auswahl]);
   const [sichtbar, setSichtbar] = useState(3);
   const [erster, ...rest] = e.passt;
-  /* Hat die Empfehlung keine Einrichtungsseite, steht der beste Treffer mit einer
-     sichtbar darunter statt in der Klappe. Die Reihenfolge bleibt, wie sie ist. */
-  const mitEinrichtung = erster && !erster.anbieter.link ? rest.find((t) => t.anbieter.link) : undefined;
+  /* Variante A (Elias, 07.12.2026, Regel 20): Die Reihenfolge entsteht allein aus den Angaben und der Formel. Ein Partnerlink rückt
+     keinen Anbieter nach vorn; die frühere Karte „Passt auch, mit Anleitung zum Start“ (erster Treffer mit Partnerlink) ist entfallen. */
   /* Die Leiste über den Fragen nennt den höchsten Bonus. Steht er bei keinem der
      sichtbaren Treffer, bekommt das Angebot mit dem höchsten Bonus einen eigenen Platz. */
   const hatBonus = (t?: Treffer) => !!t && !!dealFuer(t.anbieter.id);
   const mitBonus =
-    erster && !hatBonus(erster) && !hatBonus(mitEinrichtung)
+    erster && !hatBonus(erster)
       ? rest
-          .filter((t) => t !== mitEinrichtung && hatBonus(t))
+          .filter((t) => hatBonus(t))
           .sort((x, y) => dealFuer(y.anbieter.id)!.betrag! - dealFuer(x.anbieter.id)!.betrag!)[0]
       : undefined;
-  const weitere = rest.filter((t) => t !== mitEinrichtung && t !== mitBonus);
+  const weitere = rest.filter((t) => t !== mitBonus);
 
   return (
     <section className="mt-10 first:mt-6">
@@ -436,15 +435,6 @@ const BausteinAbschnitt = ({ baustein, antworten, nummer, mehrere }: { baustein:
         <p className="mt-4 rounded-lg border border-border bg-card p-4 text-[15px] text-muted-foreground">
           Noch erfüllt kein Anbieter alle deine Angaben nachweislich. Nimm eine Angabe zurück oder sieh in den ganzen Vergleich.
         </p>
-      )}
-
-      {mitEinrichtung && (
-        <div className="mt-4">
-          <p className="text-[13px] font-semibold text-muted-foreground">Passt auch, mit Anleitung zum Start</p>
-          <ul className="mt-2">
-            <TrefferKarte t={mitEinrichtung} baustein={baustein} auswahl={auswahl} />
-          </ul>
-        </div>
       )}
 
       {mitBonus && (

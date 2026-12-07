@@ -20,7 +20,7 @@ describe("Österreich-Match (VG21)", () => {
     expect(naechsteFrage({ ziel: "invest" }, "a", "at")).toBe(naechsteFrage({ ziel: "invest" }, "a", "de"));
   });
 
-  it("Platz 1 kommt aus der Rangfolge der Liste (Formel), nie fest eingetragen, und hat einen aktiven -at-Link", () => {
+  it("Platz 1 kommt aus der Rangfolge der Liste (Formel), nie fest eingetragen; der Partnerlink zählt nicht (Regel 20)", () => {
     for (const [a, pfad, kat] of [
       [konto, "/vergleich/girokonto", "girokonto"],
       [depot, "/vergleich/depot", "depot"],
@@ -30,36 +30,41 @@ describe("Österreich-Match (VG21)", () => {
       expect(e, pfad).not.toBeNull();
       const liste = landVergleich("at", pfad)!;
       const fest = festeOrdnung(liste.anbieter, kat, rangfolge(liste.anbieter, kat, { anteilN: liste.anteilN }));
-      // Der Check nennt den ersten Eintrag der Reihenfolge der Seite (Formel, Regel 20), den er mit aktivem Partnerlink im Land verlinken kann; Platz 1 der
-      // Seite geht vor, wenn er einen hat. Hat er keinen (Smartbroker+ in Österreich), rückt der nächste nach: Das ist die Grenze des Checks, nicht der Rangfolge.
-      const verlinkbar = [...liste.anbieter]
+      // Der Check nennt den ersten Eintrag der Reihenfolge der Seite (Formel, Regel 20), mit oder ohne Partnerlink; Platz 1 der Seite geht vor, wenn er geeignet ist
+      // (Zins belegt, nicht abgeraten). Ohne aktiven Partnerlink (Smartbroker+ in Österreich) führt der Knopf als normaler Link auf die Website.
+      const geeignet = [...liste.anbieter]
         .sort((x, y) => fest.platz.get(x.id)! - fest.platz.get(y.id)!)
-        .filter((a) => {
-          const k = a.link?.match(/^\/out\/([^/?]+)/)?.[1];
-          return Boolean(k && k.endsWith("-at") && findPartnerLink(k)?.aktiv) && !a.abgeraten && a.werte.zinsfreiAbStart === "gut";
-        });
-      const erwartet = verlinkbar.find((a) => a.id === fest.siegerId) ?? verlinkbar[0];
+        .filter((a) => !a.abgeraten && a.werte.zinsfreiAbStart === "gut" && a.domain);
+      const erwartet = geeignet.find((a) => a.id === fest.siegerId) ?? geeignet[0];
       expect(e.anbieter.id).toBe(erwartet.id);
       expect(e.anbieter.id).toMatch(/-at$/);
-      expect(e.anbieter.out).toMatch(/-at$/);
-      expect(findPartnerLink(e.anbieter.out)?.aktiv).toBe(true);
-      expect(findPartnerLink(e.anbieter.out)?.land).toBe("at");
-      expect(e.link).toBe(`/out/${e.anbieter.out}?src=fchpata`);
-      expect(e.auchGut ? findPartnerLink(e.auchGut.anbieter.out)?.aktiv : true).toBe(true);
+      const ziel = (x: { out: string; domain?: string }, z?: string) =>
+        x.out ? `/out/${x.out}?src=fchpat${z ?? ""}a` : `https://${x.domain}`;
+      if (e.anbieter.out) {
+        expect(e.anbieter.out).toMatch(/-at$/);
+        expect(findPartnerLink(e.anbieter.out)?.aktiv).toBe(true);
+        expect(findPartnerLink(e.anbieter.out)?.land).toBe("at");
+      }
+      expect(e.partner).toBe(Boolean(e.anbieter.out));
+      expect(e.link).toBe(ziel(e.anbieter));
+      expect(e.auchGut ? (e.auchGut.anbieter.out ? findPartnerLink(e.auchGut.anbieter.out)?.aktiv : true) : true).toBe(true);
       expect(e.auchGut?.anbieter.id).not.toBe(e.anbieter.id);
-      expect(e.auchGut?.link).toBe(`/out/${e.auchGut?.anbieter.out}?src=fchpatza`);
+      if (e.auchGut) expect(e.auchGut.link).toBe(ziel(e.auchGut.anbieter, "z"));
     }
   });
 
-  it("Kandidaten haben nur aktive Links, zurückgestellte Anbieter (Scalable, Smartbroker+) fehlen, keine Prozent-Felder", () => {
+  it("Kandidaten haben aktive Partnerlinks oder keinen (dann normaler Link, Regel 20); zurückgestellte Partner (Scalable, Smartbroker+) führen nie über /out/, keine Prozent-Felder", () => {
     for (const k of ["/vergleich/girokonto", "/vergleich/depot", "/vergleich/edelmetalle"]) {
       const art = k.includes("giro") ? konto : k.includes("edel") ? gold : depot;
       const w = landKandidaten("at", { pfad: k, kategorie: k.includes("giro") ? "girokonto" : k.includes("edel") ? "edelmetall" : "depot", wort: "", vergleichText: "", knopf: "" } as never);
       expect(w.length).toBeGreaterThan(0);
       for (const { a, out } of w) {
-        expect(out).toMatch(/-at$/);
+        if (out) expect(out).toMatch(/-at$/);
         expect(/scalable|smartbroker/.test(out)).toBe(false);
+        if (!out) expect(a.domain, a.id).toBeTruthy();
       }
+      // Wer keinen aktiven Partnerlink hat, bleibt Kandidat: der Partnerlink ist kein Filter.
+      expect(w.some((x) => !x.out) || k !== "/vergleich/depot").toBe(true);
       expect(Object.keys(landErgebnis(art, "homepage", "a", "at")!)).not.toContain("passung");
     }
   });

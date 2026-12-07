@@ -7,6 +7,7 @@ import { depotAnzeige } from "./vergleichAnzeige";
 import { DEPOT_FINANZ_MAX, brokerVergleich } from "./brokerVergleich";
 import { werteAus } from "@/lib/vergleichAssistent";
 import { findPartnerLink } from "./partnerLinks";
+import { depotReihe } from "./depotRatgeber";
 import { istGueltigeQuelle } from "@/lib/attribution";
 import { festeRouten, nichtIndexiert, noindexFolgen } from "./routen";
 
@@ -15,11 +16,11 @@ const roh = (id: string) => brokerVergleich.find((a) => a.id === id)!;
 const rang = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] }).passt;
 
 describe("Broker-Freebie /vorlagen/broker-vergleich (BT1, 13.11.2026)", () => {
-  it("zeigt als Top 3 die ersten drei Depots mit Partnerweg in der Rangfolge des Depot-Vergleichs (VG23; seit 07.12.2026 nach Formel, kein Name fest)", () => {
+  it("zeigt als Top 3 die ersten drei Depots in der Rangfolge des Depot-Vergleichs, mit oder ohne Partnerweg (VG23; seit 07.12.2026 nach Formel, kein Name fest)", () => {
     // Elias (SEO99-17, 02.12.): „Die Top 3 soll an die neuen Vergleich angeglichen werden. Ja, soll sie.“ S Broker ist im Depot-Vergleich Platz 1.
     // Die Seite liest die Plätze aus derselben Quelle wie der Vergleich; der Test hält die Gleichheit mit der Rangfolge fest.
     expect(rang.length).toBeGreaterThan(0);
-    const ersteDrei = rang.filter((t) => !t.kredit && t.anbieter.link).slice(0, 3);
+    const ersteDrei = rang.filter((t) => !t.kredit).slice(0, 3);
     expect(BROKER_PLAETZE.map((k) => k.id)).toEqual(ersteDrei.map((t) => t.anbieter.id));
     expect(BROKER_PLAETZE.map((k) => k.id)).toEqual(TOP3.map((t) => t.id));
     // Platz 1 ist die Nummer 1 des Depot-Vergleichs nach Formel (S Broker, Beleg Vault data/seo/seo115/rangfolge-vorher-nachher.md).
@@ -27,10 +28,39 @@ describe("Broker-Freebie /vorlagen/broker-vergleich (BT1, 13.11.2026)", () => {
     expect(BROKER_PLAETZE[0].id).toBe("s-broker-direkt-depot");
   });
 
+  it("Regel 20: Die Top 3 hängen nicht am Partnerlink. Mit allen Links, ohne jeden Link und im Ist-Zustand sind es dieselben drei wie die ersten drei der Formel", () => {
+    const formel = (liste: typeof depotAnzeige) =>
+      werteAus(liste, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] })
+        .passt.filter((t) => !t.kredit)
+        .slice(0, 3)
+        .map((t) => t.anbieter.id);
+    const ohneLinks = depotAnzeige.map((a) => ({ ...a, link: undefined })) as typeof depotAnzeige;
+    const alleLinks = depotAnzeige.map((a) => ({ ...a, link: `/out/${a.id}` })) as typeof depotAnzeige;
+    expect(formel(ohneLinks)).toEqual(formel(depotAnzeige));
+    expect(formel(alleLinks)).toEqual(formel(depotAnzeige));
+    expect(TOP3.map((t) => t.id)).toEqual(formel(depotAnzeige));
+    expect(BROKER_PLAETZE.map((k) => k.id)).toEqual(formel(ohneLinks));
+    // Die Nummern „Nr. 1“ bis „Nr. 3“ sind die Plätze im Depot-Vergleich: jede Karte steht dort an genau dieser Stelle der Formel-Reihenfolge, vorn und ohne Lücke.
+    const gesamt = rang.filter((t) => !t.kredit).map((t) => t.anbieter.id);
+    expect(BROKER_PLAETZE.map((k) => gesamt.indexOf(k.id))).toEqual([0, 1, 2]);
+    // Die Zahlen „Nr. 1“ bis „Nr. 3“ auf der Seite, im Blog-Block und im Freebie-Kasten sind die Plätze 1 bis 3 der Liste des Depot-Vergleichs (/vergleich/depot).
+    expect(BROKER_PLAETZE.map((k) => depotReihe.findIndex((a) => a.id === k.id) + 1)).toEqual([1, 2, 3]);
+    // Ein Depot ohne Partnerlink bekommt einen normalen Link zur Website, nie einen /out/-Weg.
+    for (const t of TOP3.filter((x) => !x.partner)) {
+      expect(t.link, t.id).toBe(`https://${t.domain}`);
+      expect(BROKER_PLAETZE.find((k) => k.id === t.id)!.out, t.id).toBe("");
+    }
+    for (const t of TOP3.filter((x) => x.partner)) expect(t.link, t.id).toMatch(/^\/out\//);
+  });
+
   it("jede der drei Karten hat eine eigene Kennung und denselben Partnerweg wie der Depot-Vergleich; Scalable steht nicht darunter", () => {
     expect(new Set(BROKER_PLAETZE.map((k) => k.src)).size).toBe(3);
-    expect(BROKER_PLAETZE.map((k) => k.src)).not.toContain(BROKER_SRC.vergleich);
-    for (const k of BROKER_PLAETZE) expect(vergleich(k.id).link, k.id).toBe(`/out/${k.out}`);
+    // Ein Depot ohne eigene Karte (Trading 212 ohne Partnerlink) trägt die Sammel-Kennung; alle mit Karte tragen ihre eigene.
+    for (const k of BROKER_PLAETZE) if (BROKER_KARTEN.some((b) => b.id === k.id)) expect(k.src).not.toBe(BROKER_SRC.vergleich);
+    for (const k of BROKER_PLAETZE) {
+      if (k.out) expect(vergleich(k.id).link, k.id).toBe(`/out/${k.out}`);
+      else expect(vergleich(k.id).link, k.id).toBeFalsy();
+    }
     expect(BROKER_PLAETZE.map((k) => k.id)).not.toContain("scalable-capital-free-broker");
     expect(DEPOT_VERGLEICH_PFAD).toBe("/vergleich/depot");
   });

@@ -205,7 +205,7 @@ export const QUELLEN_FAMILIE = /^(?:dm|fb|ml|nl|[mgv][0-9])[a-z0-9]{0,18}$/;
 // VG21: at = Empfehlung im Österreich-Match.
 // RN6: qz = alle, die früher ins alte Quiz /vergleich/start kamen (Check ersetzt das Quiz).
 // RN10-07: je Freebie-Seite mit Kasten eine eigene Stelle: va Vertrags-Ampel, aa Auto-Abo, bb Baraka-Blocker, rq Rizq, gp Gold-Plan, sp Sukuk-Plan, pp Portfolio-Plan, bv Broker-Vergleich, gd Halal Starter Guide, kt Halal Klartext Guide.
-const CHECK_STELLE = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt)(fl|sb|no|bb|at)[zx]?[ab]?$/;
+const CHECK_STELLE = /^fc(ak|bf|ha|bo|hp|ko|me|qz|va|aa|bb|rq|gp|sp|ep|pp|bv|gd|kt)(fl|sb|tp|sd|sc|pt|no|bb|at)[zx]?[ab]?$/;
 // SEO89 (30.11.2026): Knöpfe im Geschäftskonto-Check, fg plus Einstieg (ko Kopf, me Menü, bl Beitrag, fr Freebie, bu Stichwort Business, hp sonst) plus Anbieter (nb N26 Business,
 // vb Vivid Business, ac Accountable, bq bunq, td Tide, gk andere), gleiche Form wie src/data/geschaeftskontoCheck.ts GESCHAEFT_SRC.
 const GESCHAEFT_STELLE = /^fg(ko|me|hp|bl|fr|bu)(nb|vb|ac|bq|td|gk)$/;

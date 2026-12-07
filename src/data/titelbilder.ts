@@ -22,7 +22,7 @@ export const TITELBILD = {
   ),
   dreierScalable: bild(
     "/bilder/blog/scalable-capital-vs-trade-republic/titelbild.jpg",
-    "Die Startseiten von S Broker (Nr. 1), Scalable Capital (Nr. 6) und Trade Republic (Nr. 11) nebeneinander in einem Bild",
+    "Die Startseiten von S Broker (Nr. 1), Scalable Capital (Nr. 8) und Trade Republic (Nr. 11) nebeneinander in einem Bild",
   ),
   /** Für den Beitrag KT Bank vs Norisbank (entsteht in einem anderen Arbeitsbaum, die Hauptsitzung verbindet ihn). */
   versusKtNorisbank: bild("/bilder/blog/kt-bank-vs-norisbank/titelbild.jpg", "KT Bank und Norisbank nebeneinander mit ihren Startseiten, in der Mitte vs"),

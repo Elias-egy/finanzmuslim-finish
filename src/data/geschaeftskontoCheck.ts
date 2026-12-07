@@ -10,11 +10,13 @@
  * (geschaeftsRatgeber.ts geschaeftsWasPasst): Rechtsform, Bargeld einzahlen, Unterkonten oder nichts zahlen.
  *
  * Das Match ist nie von Hand gesetzt: das erste Konto in der Reihenfolge des Geschäftskonto-Vergleichs (geschaeftsReihe), das laut
- * Anbieter ohne Zinsen nutzbar ist, keinen Dispo ab Start hat, eine Karte ohne Kredit hat, einen aktiven Partnerlink hat („wir können
- * nicht etwas auf die 1 packen, wo wir keinen Link haben“, Elias 08.11.) und zu den Antworten passt. Alle Werte kommen aus
+ * Anbieter ohne Zinsen nutzbar ist, keinen Dispo ab Start hat, eine Karte ohne Kredit hat und zu den Antworten passt. Seit Variante A (Elias,
+ * 07.12.2026, Regel 20: „Provision kauft keinen Platz“) zählt der Partnerlink nicht mehr: Auch ein Konto ohne Partnerlink kann das Match sein und
+ * bekommt einen normalen Link zur Website des Anbieters (`normalerLink`, ohne /out/, ohne Stern). Alle Werte kommen aus
  * geschaeftskontoVergleich.ts (Linie VG12, hier nur gelesen).
  */
 import { GESCHAEFT_FINANZ_MAX } from "@/data/finanzMax";
+import { normalerLink } from "@/lib/anbieterZiel";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { G_EINSTIEGE, type GEinstieg } from "@/data/geschaeftskontoCheckPfad";
@@ -116,8 +118,11 @@ const monatlich = (a: RohAnbieter) => Number(w(a, "kontofuehrung").replace(/\./g
 const hatUnterkonten = (a: RohAnbieter) => Boolean(w(a, "unterkonten")) && w(a, "unterkonten") !== "Keine";
 const ohneGrundgebuehr = (a: RohAnbieter) => w(a, "kontofuehrung") === "0 €";
 
-/** Konten, die als Match in Frage kommen: alle drei Halal-Merkmale grün und ein aktiver Partnerlink. Reihenfolge wie im Vergleich. */
-export const gKandidaten = (reihe: RohAnbieter[] = geschaeftsReihe): RohAnbieter[] => reihe.filter((a) => gruen(a) && Boolean(a.link));
+/** Hat das Konto einen Knopf: einen Partnerlink oder (Regel 20) eine Website für den normalen Link? */
+const hatKnopf = (a: RohAnbieter) => Boolean(a.link) || normalerLink({ name: a.name, domain: a.domain }) !== null;
+
+/** Konten, die als Match in Frage kommen: alle drei Halal-Merkmale grün und ein Knopf (Partnerlink oder normaler Link, Regel 20). Reihenfolge wie im Vergleich. */
+export const gKandidaten = (reihe: RohAnbieter[] = geschaeftsReihe): RohAnbieter[] => reihe.filter((a) => gruen(a) && hatKnopf(a));
 
 /**
  * Das Match: das erste Konto der Vergleichs-Reihenfolge, das zu allen Antworten passt. Passt keins, fällt zuerst „Was ist dir wichtiger?“
@@ -215,7 +220,10 @@ export type GErgebnis = {
   /** Was du für null Zinsen tust, Satz des Vergleichs (zinsHinweise.ts), nur wenn es einen gibt. */
   pflicht?: string;
   knopf: string;
+  /** Mit Partnerlink der Weg über /out, sonst (Regel 20) der normale Link zur Website des Anbieters. */
   link: string;
+  /** Falsch bei einem Konto ohne Partnerlink: kein Stern, kein „Werbung“, `rel="nofollow noopener"`. */
+  partner: boolean;
   passung: number;
   /** Orange Etikett „passt zu deiner Anfrage“, je nach Herkunft (gHinweis). */
   hinweis?: string;
@@ -245,7 +253,10 @@ const gVorteile = (k: RohAnbieter, a: GAntworten): string[] => {
 export const gErgebnisAus = (a: GAntworten, quelle: GQuelle, reiheDaten: RohAnbieter[] = geschaeftsReihe): GErgebnis | null => {
   if (gNaechsteFrage(a) !== null) return null;
   const k = gMatch(a, reiheDaten);
-  if (!k || !k.link || !a.rechtsform) return null;
+  if (!k || !a.rechtsform) return null;
+  const partner = Boolean(k.link);
+  const normal = normalerLink({ name: k.name, domain: k.domain });
+  if (!partner && !normal) return null;
   const wunsch =
     a.bargeld === "ja"
       ? bargeldMoeglich(k)
@@ -267,7 +278,8 @@ export const gErgebnisAus = (a: GAntworten, quelle: GQuelle, reiheDaten: RohAnbi
     // SEO89 Seiten-Prüfer S3: keine graue Zeile ohne Handlung; „Eröffne es nicht.“ (Tagesgeld) bleibt
     pflicht: ((p) => (p && !p.includes("Du musst nichts einstellen") ? p : undefined))(zinsHinweis("geschaeftskonto", k)),
     knopf: "Konto eröffnen",
-    link: gOutLink(quelle, k),
+    link: partner ? gOutLink(quelle, k) : normal!.href,
+    partner,
     passung: gPassung(k, a),
     hinweis: gHinweis(quelle),
   };

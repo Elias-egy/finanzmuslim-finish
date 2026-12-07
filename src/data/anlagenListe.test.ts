@@ -48,8 +48,8 @@ describe("Liste (MC7d13)", () => {
 
   it("Top 3 statt Rot (MC7d13d): die drei besten Depots, alle ab dem ersten Tag ohne Zinsen, mit Wortmarke", () => {
     expect(TOP3).toHaveLength(3);
-    // Seit 07.12.2026 (Regel 20): die ersten drei Depots mit Partnerweg in der Reihenfolge der Formel, kein Name fest; Platz 1 ist die Nummer 1 des Depot-Vergleichs.
-    const formel = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] }).passt.filter((t) => !t.kredit && t.anbieter.link).slice(0, 3);
+    // Seit 07.12.2026 (Regel 20): die ersten drei Depots in der Reihenfolge der Formel, mit oder ohne Partnerweg, kein Name fest; Platz 1 ist die Nummer 1 des Depot-Vergleichs.
+    const formel = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] }).passt.filter((t) => !t.kredit).slice(0, 3);
     expect(TOP3.map((d) => d.id)).toEqual(formel.map((t) => t.anbieter.id));
     expect(TOP3[0].id).toBe("s-broker-direkt-depot");
     expect(TOP3.filter((d) => d.nr1)).toHaveLength(1);
@@ -59,8 +59,9 @@ describe("Liste (MC7d13)", () => {
       expect(d.punkte).toHaveLength(6);
       expect(d.punkte[0]).toEqual({ text: "Guthaben ohne Zinsen", wert: "", ok: true });
       expect(`${d.punkte[1].text} ${d.punkte[1].wert}`).toMatch(new RegExp(`^Islamic ETFs und Fonds: (mind\\. )?\\d+ von ${ETF_ZAHL}$`));
-      expect(d.link).toMatch(/^\/out\//);
-      expect(existsSync(`public/guides/assets/logos/${d.domain}.wortmarke.svg`), d.domain).toBe(true);
+      expect(d.link).toMatch(d.partner ? /^\/out\// : /^https:\/\//);
+      // Mit Partnerweg liegt die Wortmarke bereit; ein Depot ohne Partnerlink (Regel 20) zeigt, wo sie fehlt, das runde Logo (Wortmarke-Fallback in DepotAufruf).
+      if (d.partner) expect(existsSync(`public/guides/assets/logos/${d.domain}.wortmarke.svg`), d.domain).toBe(true);
     }
     expect(CHECK.map((d) => d.gross)).toEqual([`6 von ${ETF_ZAHL}`, "Zinsen"]);
     expect(seite).not.toMatch(/bg-loss-soft|AlertTriangle/);

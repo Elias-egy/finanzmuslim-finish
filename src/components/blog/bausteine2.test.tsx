@@ -312,13 +312,11 @@ describe("bausteine2: Fragen mit Absätzen und Links, Das Wichtigste, Schluss-Au
     const c = aufruf(<AufrufBlock variante="c3" />);
     expect(c.textContent).toContain(`Aus unserem Depot-Vergleich mit ${depotAnzahl} Depots`);
     expect(c.querySelectorAll('[data-variante="c3"] ol > li').length).toBe(3);
-    // Seit 07.12.2026 (Regel 20): die ersten drei Depots mit Partnerweg in der Reihenfolge der Formel, kein Name fest.
-    expect(topDreiSeite().map((k) => k.out)).toEqual(
-      werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] })
-        .passt.filter((t) => !t.kredit && t.anbieter.link)
-        .slice(0, 3)
-        .map((t) => t.anbieter.link!.replace(/^\/out\//, "").split("?")[0]),
-    );
+    // Seit 07.12.2026 (Regel 20): die ersten drei Depots in der Reihenfolge der Formel (Platz 1 bis 3 des Depot-Vergleichs), mit oder ohne Partnerweg, kein Name fest.
+    const formel = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] }).passt.filter((t) => !t.kredit).slice(0, 3);
+    expect(topDreiSeite().map((k) => k.id)).toEqual(formel.map((t) => t.anbieter.id));
+    // Die Nummern im Block sind genau diese Plätze.
+    expect(Array.from(c.querySelectorAll('[data-variante="c3"] ol > li')).map((li) => li.textContent?.charAt(0))).toEqual(["1", "2", "3"]);
     expect(topDreiSeite().map((k) => k.id)).toEqual(BROKER_PLAETZE.map((k) => k.id));
   });
 

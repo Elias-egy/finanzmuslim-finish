@@ -19,6 +19,7 @@ import {
   artVon,
   vergleichBeideHalal,
   checkEinstiegLink,
+  depotPaar,
   ergebnisAus,
   ersteAntwortAus,
   frageFuer,
@@ -48,6 +49,9 @@ import { BONUS_KONTEN } from "@/data/girokontoBonus";
 import { freieWahl, KEINE_BANK, suche, wahlVon, bankNachId } from "@/data/bankSuche";
 import { depotNachId, depotWahlVon, depotWerte, freieDepotWahl } from "@/data/depotSuche";
 import { istGueltigeQuelle, istHerkunft } from "@/lib/attribution";
+import { depotAnzeige } from "@/data/anzeige/depot";
+import { DEPOT_FINANZ_MAX } from "@/data/brokerVergleich";
+import { werteAus } from "@/lib/vergleichAssistent";
 
 const durch = (a: Antworten) => ergebnisAus(a, "aktienliste");
 const durchB = (a: Antworten) => ergebnisAus(a, "aktienliste", "b");
@@ -55,6 +59,9 @@ const konto = (a: Antworten) => durch(a) as KontoErgebnis;
 const depot = (a: Antworten, b = false) => (b ? durchB(a) : durch(a)) as DepotErgebnis;
 const bank = (id: string) => wahlVon(bankNachId(id)!);
 const heuteDepot = (id: string) => depotWahlVon(depotNachId(id)!);
+/** Regel 20 (Variante A): das Match ist das erste Depot des Paares aus Formel-Reihenfolge und eigenen Antworten, mit oder ohne Partnerlink. */
+const oben = (a: Antworten) => depotPaar(a)[0];
+const unten = (a: Antworten) => depotPaar(a)[1];
 const leer = (t?: string) => (t ?? "").replace(/\u00a0/g, " ");
 const FL = BROKER_KARTEN.find((d) => d.id === "flatex-depot")!;
 const SB = BROKER_KARTEN.find((d) => d.id === "smartbroker-plus-depot")!;
@@ -228,9 +235,11 @@ describe("Halal-Finanz-Check, zwei Arten auf einem Gerüst (RN8)", () => {
       expect(ART_JE_QUELLE[q as CheckQuelle], q).toBe(art);
       expect(UEBERSCHRIFT[q as CheckQuelle].length, q).toBeGreaterThan(10);
       expect(UEBERSCHRIFT[q as CheckQuelle], q).not.toMatch(/–|—|!|Finde, was zu dir passt/);
-      const e = durchB({ art: "depot", hatDepot: "nein", praef: "kosten", anlage: "etf", betrag: "unter50" }) as DepotErgebnis;
+      // Eine Kennung gibt es nur für einen Partnerweg; ein Depot ohne Partnerlink (Regel 20) hat keinen /out/-Knopf.
+      const paar = depotPaar({ art: "depot", hatDepot: "nein", praef: "kosten", anlage: "etf", betrag: "unter50" });
+      const e = { anbieter: paar.find((x) => x.partner)!.anbieter };
       const src = checkSrc(q as CheckQuelle, e.anbieter, "b");
-      expect(src, q).toBe(`fc${kurz}sbb`);
+      expect(src, q).toBe(`fc${kurz}${e.anbieter.kurz}b`);
       expect(CHECK_SRC.test(src), q).toBe(true);
       expect(istGueltigeQuelle(src), q).toBe(true);
       expect(istHerkunft(src), q).toBe(false);
@@ -552,19 +561,22 @@ describe("Ergebnis Bankkonto", () => {
       const start = BROKER_START[kurz === "fl" ? "flatex" : "smartbroker"];
       expect(EINRICHTUNG_APP[kurz]).toEqual({ app: start.app.name, ident: start.ident!.name });
     }
-    const e = ergebnisAus({ art: "depot", hatDepot: "nein", praef: "kosten", anlage: "offen" }, "homepage")!;
-    expect(einrichtungVon(e)).toEqual({
+    const e = ergebnisAus({ art: "depot", hatDepot: "nein", praef: "kosten", anlage: "offen" }, "homepage") as DepotErgebnis;
+    // Smartbroker+ hat die belegte Einrichtung; jedes andere Depot der Formel (Regel 20) zeigt keine Karte, nie eine fremde App.
+    expect(einrichtungVon({ ...e, anbieter: { ...e.anbieter, kurz: "sb" } })).toEqual({
       titel: "Einrichtung super easy",
       zeilen: ["Ausweisen mit der POSTIDENT-App am Handy", "Alles in der App Smartbroker+, für iPhone und Android", "Steuern führt die Bank für dich ab"],
     });
+    expect(einrichtungVon({ ...e, anbieter: { ...e.anbieter, kurz: "nl" } })).toBeNull();
+    expect(einrichtungVon({ ...e, anbieter: { ...e.anbieter, kurz: "sd" } })).toBeNull();
   });
 
   it("„Weiß noch nicht“ rechnet mit der Standard-Aufteilung, stellt nichts nach vorn und steht im Ladescreen", () => {
     const a = { art: "depot", hatDepot: "nein", praef: "halal", anlage: "offen" } as Antworten;
     const ohne = { ...a, anlage: undefined };
     const e = ergebnisAus(a, "homepage") as DepotErgebnis;
-    expect(e.passung).toBe(passungProzent(BROKER_KARTEN.find((k) => k.id === "flatex-depot")!, ohne));
-    expect(e.satz).toBe("Du willst möglichst viele Halal-Anlagen. flatex hat in meinem Vergleich die größte Halal-Auswahl.");
+    expect(e.passung).toBe(passungProzent(oben(a).karte, ohne));
+    expect(e.satz).toBe(`Du willst möglichst viele Halal-Anlagen. ${oben(a).anbieter.name} hat in meinem Vergleich ${oben(a).karte.etfs} Halal-ETFs und Fonds.`);
     expect(ladenTexte(a).schritte[1]).toBe("ETFs, Gold und Sukuk je Depot zählen");
     expect(antwortZeilen(a)).toContain("Anlage noch offen");
   });
@@ -581,18 +593,16 @@ describe("Ergebnis Depot", () => {
     ...extra,
   });
 
-  it("Halal-Auswahl führt zu flatex, Kosten zu Smartbroker+, kein Girokonto-Kasten, keine Alternative, Art immer „depot“", () => {
+  it("Das Match kommt aus der Formel-Reihenfolge und den eigenen Antworten, kein Girokonto-Kasten, keine Alternative, Art immer „depot“", () => {
     for (const anlage of ["etf", "aktien", "gold"] as const) {
-      const halal = depot({ ...ohne("halal"), anlage });
-      // Elias 22.11. (L6G): „ja smartbroker vorne“ bei Gold und mehreren Edelmetallen.
-      expect(halal.anbieter.out).toBe(anlage === "gold" ? "smartbroker" : "flatex");
-      expect(halal.art).toBe("depot");
-      expect(halal.ueberschrift).toBe(anlage === "gold" ? "Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+" : "Dein Ergebnis: ein Halal-Depot bei flatex");
-      const kosten = depot({ ...ohne("kosten"), anlage });
-      expect(kosten.anbieter.out).toBe("smartbroker");
-      expect(kosten.art).toBe("depot");
-      expect(kosten.ueberschrift).toBe("Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+");
-      for (const e of [halal, kosten]) {
+      for (const praef of ["halal", "kosten"] as const) {
+        const a = { ...ohne(praef), anlage };
+        const e = depot(a);
+        expect(e.anbieter.out).toBe(oben(a).anbieter.out);
+        expect(e.anbieter.name).toBe(oben(a).anbieter.name);
+        expect(e.art).toBe("depot");
+        expect(e.ueberschrift).toBe(oben(a).ueberschrift);
+        expect(e.ueberschrift).toMatch(/^Dein Ergebnis: ein .*Depot bei /);
         expect(e.knopf).toBe("Depot eröffnen");
         expect(e.schonDa).toBe(false);
         expect(e.satz.length).toBeGreaterThan(20);
@@ -608,38 +618,40 @@ describe("Ergebnis Depot", () => {
     // Früher: Erfahrung „depot“ gab ein Zweitdepot bei Smartbroker+. Jetzt zählt auch hier „Was ist dir wichtiger?“.
     const halal = depot(mit("trade-republic-depot", "halal"));
     expect(halal.art).toBe("depot");
-    expect(halal.anbieter.out).toBe("flatex");
+    expect(halal.anbieter.name).toBe(oben(mit("trade-republic-depot", "halal")).anbieter.name);
+    expect(halal.anbieter.name).toBe(depot(ohne("halal", { anlage: "etf" })).anbieter.name);
     expect(halal.knopf).toBe("Depot eröffnen");
     const kosten = depot(mit("trade-republic-depot", "kosten"));
     expect(kosten.art).toBe("depot");
-    expect(kosten.anbieter.out).toBe("smartbroker");
+    expect(kosten.anbieter.name).toBe(oben(mit("trade-republic-depot", "kosten")).anbieter.name);
     expect(kosten.knopf).toBe("Depot eröffnen");
     for (const e of [halal, kosten]) expect(JSON.stringify(e)).not.toMatch(/zweitdepot/i);
   });
 
   it("ist das heutige Depot schon das Match: schonDa, „Dein Depot bei <Name> passt schon“, keine Spalten", () => {
-    const fl = depot(mit("flatex-depot", "halal"));
-    expect(fl.schonDa).toBe(true);
-    expect(fl.ueberschrift).toBe("Dein Depot bei flatex passt schon");
-    expect(fl.links).toBeUndefined();
-    expect(fl.rechts).toBeUndefined();
-    expect(fl.vergleichTitel).toBeUndefined();
-    const sb = depot(mit("smartbroker-plus-depot", "kosten"));
-    expect(sb.schonDa).toBe(true);
-    expect(sb.ueberschrift).toBe("Dein Depot bei Smartbroker+ passt schon");
-    // Das andere der beiden Depots ist nicht das Match: normales Ergebnis mit Vergleich.
-    const andersrum = depot(mit("flatex-depot", "kosten"));
+    const a = mit("trade-republic-depot", "halal");
+    const top = oben(a);
+    const schon = depot({ ...a, depotHeute: heuteDepot(top.karte.id) });
+    expect(schon.schonDa).toBe(true);
+    expect(schon.ueberschrift).toBe(`Dein Depot bei ${top.anbieter.name} passt schon`);
+    expect(schon.links).toBeUndefined();
+    expect(schon.rechts).toBeUndefined();
+    expect(schon.vergleichTitel).toBeUndefined();
+    // Das zweite Depot des Paares ist nicht das Match: normales Ergebnis mit Vergleich.
+    const zweit = unten(a);
+    const andersrum = depot({ ...a, depotHeute: heuteDepot(zweit.karte.id) });
     expect(andersrum.schonDa).toBe(false);
-    expect(andersrum.anbieter.out).toBe("smartbroker");
-    expect(andersrum.vergleichTitel).toBe("flatex und Smartbroker+ im Vergleich");
+    expect(andersrum.anbieter.name).toBe(top.anbieter.name);
+    expect(andersrum.vergleichTitel).toBe(`${zweit.anbieter.name} und ${top.anbieter.name} im Vergleich`);
   });
 
   it("anderes Depot von heute: links heute, rechts Match, Zeilen wie im Vergleich, Titel „<Depot> und <Match> im Vergleich“", () => {
     const e = depot(mit("trade-republic-depot", "halal"));
     expect(e.schonDa).toBe(false);
-    expect(e.vergleichTitel).toBe("Trade Republic und flatex im Vergleich");
+    const topH = oben(mit("trade-republic-depot", "halal"));
+    expect(e.vergleichTitel).toBe(`Trade Republic und ${topH.anbieter.name} im Vergleich`);
     expect(e.links?.name).toBe("Trade Republic");
-    expect(e.rechts?.name).toBe("flatex");
+    expect(e.rechts?.name).toBe(topH.anbieter.name);
     const labels = ["Passt zu deinen Antworten", "Halal-ETFs und Fonds", "Gold und Silber", "Sukuk", "Depotgebühr", "Order", "Sparplan ab", "Guthaben"];
     expect(e.links?.zeilen.map((z) => z.label)).toEqual(labels);
     expect(e.rechts?.zeilen.map((z) => z.label)).toEqual(labels);
@@ -648,12 +660,13 @@ describe("Ergebnis Depot", () => {
     expect(e.links?.zeilen[0].wert).toMatch(/^\d+ %$/);
     expect(Number(e.links!.zeilen[0].wert.replace(" %", ""))).toBeLessThanOrEqual(PASSUNG_MAX);
     // Rechts stehen die Werte der Brokerkarte.
-    expect(e.rechts?.zeilen[1].wert).toBe(FL.etfs);
-    expect(e.rechts?.zeilen[4].wert).toBe(FL.depotgebuehr);
-    // Kosten-Match: Smartbroker+ rechts.
+    expect(e.rechts?.zeilen[1].wert).toBe(topH.karte.etfs);
+    expect(e.rechts?.zeilen[4].wert).toBe(topH.karte.depotgebuehr);
+    // Kosten-Match: das Match aus Formel und Antworten rechts.
+    const topK = oben(mit("trade-republic-depot", "kosten"));
     const k = depot(mit("trade-republic-depot", "kosten"));
-    expect(k.vergleichTitel).toBe("Trade Republic und Smartbroker+ im Vergleich");
-    expect(k.rechts?.zeilen[5].wert).toBe(SB.order);
+    expect(k.vergleichTitel).toBe(`Trade Republic und ${topK.anbieter.name} im Vergleich`);
+    expect(k.rechts?.zeilen[5].wert).toBe(topK.karte.order);
   });
 
   it("unbekannte Depots (Sparkasse-Gruppe, Volksbank, freier Text) zeigen „–“, nie eine Zahl", () => {
@@ -666,7 +679,7 @@ describe("Ergebnis Depot", () => {
       expect(e.rechts?.zeilen[0].wert).toMatch(/^\d+ %$/);
     }
     const frei = depot({ art: "depot", hatDepot: "ja", depotHeute: freieDepotWahl("Phantasiedepot"), praef: "halal", anlage: "etf" });
-    expect(frei.vergleichTitel).toBe("Dein Depot und flatex im Vergleich");
+    expect(frei.vergleichTitel).toBe(`Dein Depot und ${oben({ art: "depot", hatDepot: "ja", praef: "halal", anlage: "etf" }).anbieter.name} im Vergleich`);
     expect(frei.links?.name).toBe("Phantasiedepot");
     expect(depotWerte(freieDepotWahl("x"))).toBeNull();
     expect(depotWerte(heuteDepot("grp-sparkasse"))).toBeNull();
@@ -686,15 +699,16 @@ describe("Ergebnis Depot", () => {
   });
 
   it("vorteile: das gewählte Thema steht zuerst, höchstens vier, keine Doppelten, nur Werte aus dem Vergleich (RN10-07)", () => {
-    const fl = (anlage: Antworten["anlage"]) => depot({ ...ohne("halal"), anlage }).vorteile;
-    expect(fl("etf")[0]).toBe(`${FL.etfs} Halal-ETFs und Fonds aus meinem Vergleich`);
-    expect(fl("aktien")[0]).toBe(`Order ${FL.order}`);
-    expect(fl("gold")[0]).toMatch(/^Royal Mint Gold-ETC/);
-    expect(fl("gold")[1]).toBe(`Gold und Silber ${FL.gold}`);
-    const sb = (anlage: Antworten["anlage"]) => depot({ ...ohne("kosten"), anlage }).vorteile;
-    expect(sb("etf")[0]).toBe(`${SB.etfs} Halal-ETFs und Fonds aus meinem Vergleich`);
-    expect(sb("aktien")[0]).toBe(`Order ${SB.order}`);
-    expect(sb("gold")[1]).toBe(`Gold und Silber ${SB.gold}`);
+    // Das Thema steht beim Match aus Formel und Antworten (Regel 20) zuerst, mit den Werten seiner Karte.
+    for (const praef of ["halal", "kosten"] as const) {
+      const k = (anlage: Antworten["anlage"]) => oben({ ...ohne(praef), anlage }).karte;
+      const v = (anlage: Antworten["anlage"]) => depot({ ...ohne(praef), anlage }).vorteile;
+      expect(v("etf")[0]).toBe(`${k("etf").etfs} Halal-ETFs und Fonds aus meinem Vergleich`);
+      expect(v("aktien")[0]).toBe(`Order ${k("aktien").order}`);
+      const gold = v("gold");
+      expect(gold.some((x) => x === `Gold und Silber ${k("gold").gold}`)).toBe(true);
+      expect(gold.slice(0, 2).some((x) => /^(Royal Mint Gold-ETC|Gold und Silber )/.test(x))).toBe(true);
+    }
     for (const anlage of ["etf", "aktien", "gold"] as const) {
       for (const praef of ["halal", "kosten"] as const) {
         const v = depot({ ...ohne(praef), anlage }).vorteile;
@@ -711,11 +725,12 @@ describe("Ergebnis Depot", () => {
   });
 
   it("Royal Mint (zertifiziert, auslieferbar) nur dort, wo anlagenKaufbar.ts den Kauf mit Anbieter-Beleg zeigt", () => {
-    // Beide Häuser tragen im Datenbestand einen Einzelbeleg für XS2115336336; fehlt er, fällt die Zeile weg (nie ohne Beleg).
+    // Beide Häuser tragen im Datenbestand einen Einzelbeleg für XS2115336336; fehlt er, fällt die Zeile weg (nie ohne Beleg). Ein Depot ohne eigene Belegzeile (Regel 20) zeigt sie nie.
     expect(royalMintKaufbar("fl")).toBe(true);
     expect(royalMintKaufbar("sb")).toBe(true);
     for (const praef of ["halal", "kosten"] as const) {
-      expect(depot(ohne(praef, { anlage: "gold" })).vorteile.filter((v) => /Royal Mint/.test(v))).toHaveLength(1);
+      const g = depot(ohne(praef, { anlage: "gold" }));
+      expect(g.vorteile.filter((v) => /Royal Mint/.test(v))).toHaveLength(["fl", "sb", "tp"].includes(g.anbieter.kurz) && royalMintKaufbar(g.anbieter.kurz as "fl" | "sb" | "tp") ? 1 : 0);
       for (const anlage of ["etf", "aktien"] as const) expect(depot(ohne(praef, { anlage })).vorteile.join(" ")).not.toMatch(/Royal Mint/);
     }
   });
@@ -727,14 +742,22 @@ describe("Ergebnis Depot", () => {
   });
   it("„Passt auch gut“ zeigt das andere Depot mit eigener Passung und Kennung Zusatz z, nicht wenn es schon das heutige ist (Elias RN11-03)", () => {
     const a = { art: "depot", ziel: "invest", hatDepot: "nein", praef: "halal", anlage: "etf" } as unknown as Antworten;
+    const [o, u] = depotPaar(a);
     const e = ergebnisAus(a, "homepage") as DepotErgebnis;
-    expect(e.anbieter.kurz).toBe("fl");
-    expect(e.auchGut!.anbieter.kurz).toBe("sb");
-    expect(e.auchGut!.passung).toBe(passungProzent(BROKER_KARTEN.find((k) => k.id === "smartbroker-plus-depot")!, a));
-    expect(e.auchGut!.link).toBe("/out/smartbroker?src=fchpsbza");
-    expect(CHECK_SRC.test("fchpsbza")).toBe(true);
-    const mitSb = { ...a, hatDepot: "ja", depotHeute: depotWahlVon(depotNachId("smartbroker-plus-depot")!) } as unknown as Antworten;
-    expect((ergebnisAus(mitSb, "homepage") as DepotErgebnis).auchGut).toBeUndefined();
+    expect(e.anbieter.kurz).toBe(o.kurz);
+    expect(e.auchGut!.anbieter.kurz).toBe(u.kurz);
+    expect(e.auchGut!.passung).toBe(passungProzent(u.karte, a));
+    if (u.partner) {
+      expect(e.auchGut!.link).toBe(`/out/${u.anbieter.out}?src=fchp${u.kurz}za`);
+      expect(CHECK_SRC.test(`fchp${u.kurz}za`)).toBe(true);
+      expect(e.auchGut!.partner).toBe(true);
+    } else {
+      // Regel 20: ohne Partnerlink ein normaler Link zur Website, kein /out/.
+      expect(e.auchGut!.link).toBe(`https://${u.anbieter.domain}`);
+      expect(e.auchGut!.partner).toBe(false);
+    }
+    const mitU = { ...a, hatDepot: "ja", depotHeute: depotWahlVon(depotNachId(u.karte.id)!) } as unknown as Antworten;
+    expect((ergebnisAus(mitU, "homepage") as DepotErgebnis).auchGut).toBeUndefined();
   });
 });
 
@@ -786,8 +809,8 @@ describe("Passung in Prozent (RN8-03), berechnet und nie fest", () => {
     expect(zahlen.some((z) => z !== passungProzent(SB, mitAnlage("halal", undefined)))).toBe(true);
     // Das Depot bleibt, wie die Anlage auch fällt: „Was ist dir wichtiger?“ entscheidet.
     for (const x of ["etf", "aktien", "gold"] as const) {
-      expect(depot({ ...ohneD("halal"), anlage: x }).anbieter.out).toBe(x === "gold" ? "smartbroker" : "flatex");
-      expect(depot({ ...ohneD("kosten"), anlage: x }).anbieter.out).toBe("smartbroker");
+      expect(depot({ ...ohneD("halal"), anlage: x }).anbieter.name).toBe(oben({ ...ohneD("halal"), anlage: x }).anbieter.name);
+      expect(depot({ ...ohneD("kosten"), anlage: x }).anbieter.name).toBe(oben({ ...ohneD("kosten"), anlage: x }).anbieter.name);
     }
   });
 
@@ -805,8 +828,9 @@ describe("Passung in Prozent (RN8-03), berechnet und nie fest", () => {
     for (const x of ["aktien", "gold"] as const) {
       const ha = a("halal", { anlage: x });
       expect(Math.abs(passungProzent(SB, ha) - passungProzent(FL, ha)), `halal ${x}`).toBeLessThanOrEqual(5);
-      // Gold entschieden (Elias 22.11. L6G): oben steht nie die kleinere Zahl, Smartbroker+ vorn.
-      expect(depot(ha).anbieter.out).toBe(x === "gold" ? "smartbroker" : "flatex");
+      // Regel 20: Das Match kommt aus Formel und Antworten; oben steht nie die kleinere Zahl des Paares.
+      expect(depot(ha).anbieter.name).toBe(oben(ha).anbieter.name);
+      expect(depot(ha).passung).toBeGreaterThanOrEqual(passungProzent(unten(ha).karte, ha));
     }
   });
 
@@ -837,7 +861,7 @@ describe("Passung in Prozent (RN8-03), berechnet und nie fest", () => {
     expect(e1.anbieter.out).toBe(e2.anbieter.out);
     expect(e1.satz).toBe(e2.satz);
     expect(e1.vorteile).toEqual(e2.vorteile);
-    expect(e1.passung).toBeLessThan(e2.passung);
+    expect(e1.passung).toBeLessThanOrEqual(e2.passung);
     expect(antwortZeilen({ ...basis, betrag: "50bis200" })).toContain("50 bis 200 € im Monat");
     // Die gewählte Anlage und die Depot-Antwort stehen auch bei „Deine Antworten“.
     expect(antwortZeilen(basis)).toContain(ANLAGE_TEXT.aktien);
@@ -858,7 +882,11 @@ describe("Kennung am Knopf", () => {
     const e = konto({ art: "konto", zahlung: "karte", bank: bank("ing") });
     expect(outLink("aktienliste", e.anbieter)).toBe("/out/norisbank?src=fcaknoa");
     expect(outLink("aktienliste", e.anbieter, "b")).toBe("/out/norisbank?src=fcaknob");
-    expect(durchB({ art: "depot", hatDepot: "nein", praef: "kosten", anlage: "aktien", betrag: "unter50" })).toMatchObject({ link: "/out/smartbroker?src=fcaksbb" });
+    // Ein Partner-Depot führt über /out mit Kennung; ein Depot ohne Partnerlink (Regel 20) über den normalen Link zur Website.
+    const kosten = { art: "depot", hatDepot: "nein", praef: "kosten", anlage: "aktien", betrag: "unter50" } as const;
+    const top = oben(kosten);
+    expect(durchB(kosten)).toMatchObject({ link: top.partner ? `/out/${top.anbieter.out}?src=fcak${top.kurz}b` : `https://${top.anbieter.domain}`, partner: top.partner });
+    expect(outLink("aktienliste", { kurz: "sb", out: "smartbroker", name: "Smartbroker+", domain: "smartbrokerplus.de", produkt: "Depot" }, "b")).toBe("/out/smartbroker?src=fcaksbb");
     for (const src of ["fcakno", "fcakflz", "fchpsb", "fcbobb", "fcakfla", "fcaknob", "fcakflzb", "fcqzsbxa"]) {
       expect(CHECK_SRC.test(src)).toBe(true);
       expect(istGueltigeQuelle(src)).toBe(true);
@@ -868,10 +896,10 @@ describe("Kennung am Knopf", () => {
 
   it("Die Kennung der Fassung ist je Fassung unterscheidbar, die Quelle steckt nur in der Kennung", () => {
     const basis = { art: "depot", hatDepot: "nein", praef: "halal", anlage: "gold" } as const;
-    const a = depot(basis);
-    const b = depot({ ...basis, betrag: "50bis200" }, true);
-    expect(outLink("homepage", a.anbieter, "a")).toMatch(/src=fchpsba$/);
-    expect(outLink("homepage", b.anbieter, "b")).toMatch(/src=fchpsbb$/);
+    // Die Kennung hängt am Partner-Depot des Paares; ein Depot ohne Partnerlink hat keine.
+    const p = depotPaar(basis).find((x) => x.partner)!;
+    expect(outLink("homepage", p.anbieter, "a")).toMatch(new RegExp(`src=fchp${p.kurz}a$`));
+    expect(outLink("homepage", p.anbieter, "b")).toMatch(new RegExp(`src=fchp${p.kurz}b$`));
     const ak = ergebnisAus(basis, "aktienliste") as DepotErgebnis;
     const bo = ergebnisAus(basis, "boykottliste") as DepotErgebnis;
     expect(ak.satz).toBe(bo.satz);
@@ -881,7 +909,8 @@ describe("Kennung am Knopf", () => {
 
   it("auch auf dem Depot-Weg mit heutigem Depot bleibt die Kennung gleich, das heutige Depot steckt nie darin", () => {
     const e = depot({ art: "depot", hatDepot: "ja", depotHeute: heuteDepot("trade-republic-depot"), praef: "halal", anlage: "etf" });
-    expect(e.link).toBe("/out/flatex?src=fcakfla");
+    const top = oben({ art: "depot", hatDepot: "ja", depotHeute: heuteDepot("trade-republic-depot"), praef: "halal", anlage: "etf" });
+    expect(e.link).toBe(top.partner ? `/out/${top.anbieter.out}?src=fcak${top.kurz}a` : `https://${top.anbieter.domain}`);
     expect(e.link).not.toMatch(/trade|republic/i);
   });
 });
@@ -895,17 +924,18 @@ describe("Depot: Ein Mix aus beiden (RN16-06)", () => {
     expect(FRAGEN.praef.optionen.map((o) => o.titel)).toEqual(["Möglichst viele Halal-Anlagen", "Möglichst niedrige Kosten", "Ein Mix aus beiden"]);
   });
 
-  it("zeigt Smartbroker+ und darunter Traders Place, beide gerechnet, oben nie die kleinere Zahl", () => {
+  it("zeigt das Paar aus Formel und Antworten, beide gerechnet, oben nie die kleinere Zahl", () => {
     for (const anlage of ["etf", "aktien", "gold", "offen"] as const) {
-      const e = mix(anlage);
-      const namen = [e.anbieter.name, e.auchGut?.anbieter.name].sort();
-      expect(namen).toEqual(["Smartbroker+", "Traders Place"]);
-      expect(e.passung).toBeGreaterThanOrEqual(e.auchGut!.passung);
       const a = { art: "depot" as const, hatDepot: "nein" as const, praef: "mix" as const, anlage };
-      expect([e.passung, e.auchGut!.passung].sort()).toEqual([passungProzent(sb, a), passungProzent(tp, a)].sort());
+      const [o, u] = depotPaar(a);
+      const e = mix(anlage);
+      expect(e.anbieter.name).toBe(o.anbieter.name);
+      expect(e.auchGut?.anbieter.name).toBe(u.anbieter.name);
+      expect(e.passung).toBeGreaterThanOrEqual(e.auchGut!.passung);
+      expect([e.passung, e.auchGut!.passung]).toEqual([passungProzent(o.karte, a), passungProzent(u.karte, a)]);
     }
-    expect(mix("offen").anbieter.name).toBe("Smartbroker+");
-    expect(mix("offen").auchGut?.link).toBe("/out/traders-place?src=fchptpza");
+    const [, u] = depotPaar({ art: "depot", hatDepot: "nein", praef: "mix", anlage: "offen" });
+    expect(mix("offen").auchGut?.link).toBe(u.partner ? `/out/${u.anbieter.out}?src=fchp${u.kurz}za` : `https://${u.anbieter.domain}`);
   });
 });
 
@@ -929,8 +959,12 @@ describe("Depot-Vergleich bei bestehendem Depot wie beim Konto (RN17, Elias RN16
     expect(z).toHaveLength(4);
     expect(z[0].label).toBe("Passt zu deinen Antworten");
     expect(z[0].rechts.ja).toBe(true);
-    expect(z[1]).toMatchObject({ label: "Kosten je Sparplan-Rate", links: { text: expect.stringMatching(/^1,5\s%$/), nein: true }, rechts: { text: expect.stringMatching(/^0\s€$/), ja: true } });
-    expect(z[2]).toMatchObject({ label: "Order", links: { text: expect.stringMatching(/^3,90\s€$/), nein: true }, rechts: { text: expect.stringMatching(/^1\s€$/), ja: true } });
+    // Rechts stehen die Werte des Matches aus Formel und Antworten (Regel 20), links die des heutigen Depots mit Kreuz.
+    expect(z[1]).toMatchObject({ label: "Kosten je Sparplan-Rate", links: { text: expect.stringMatching(/^1,5\s%$/), nein: true }, rechts: { ja: true } });
+    // Die dritte Zeile ist die nächste Zeile, in der das Match belegt vorn liegt (Halal-ETFs oder Order, je nach Match); links immer mit Kreuz.
+    expect(["Halal-ETFs und Fonds", "Order"]).toContain(z[2].label);
+    expect(z[2]).toMatchObject({ links: { nein: true }, rechts: { ja: true } });
+    expect(z[3]).toMatchObject({ links: { nein: true }, rechts: { ja: true } });
     // Zinsen auf das Guthaben, wo das heutige Depot sie hat, stehen zuerst.
     expect(vergleichZeilen(mit("ing-direkt-depot", "kosten", "aktien"))[1]).toMatchObject({ label: "Zinsen auf Guthaben", links: { nein: true }, rechts: { ja: true } });
   });
@@ -942,32 +976,42 @@ describe("Depot-Vergleich bei bestehendem Depot wie beim Konto (RN17, Elias RN16
   });
 });
 
-describe("Trading 212 und Scalable: Depot passt schon, flatex daneben (RN18-05)", () => {
-  const mit = (id: string, praef: "halal" | "kosten", anlage: Antworten["anlage"]) =>
-    depot({ art: "depot", hatDepot: "ja", depotHeute: heuteDepot(id), praef, anlage, betrag: "50bis200" });
+describe("Trading 212 und Scalable: Depot passt schon, das Match daneben (RN18-05, seit Regel 20 aus Formel und Antworten statt fest flatex)", () => {
+  const eingabe = (id: string, praef: "halal" | "kosten", anlage: Antworten["anlage"]): Antworten => ({ art: "depot", hatDepot: "ja", depotHeute: heuteDepot(id), praef, anlage, betrag: "50bis200" });
+  const mit = (id: string, praef: "halal" | "kosten", anlage: Antworten["anlage"]) => depot(eingabe(id, praef, anlage));
 
-  it("oben „passt schon“ mit der eigenen Passung, flatex mit der Order als Preis, kein „Passt auch gut“", () => {
+  it("oben „passt schon“ mit der eigenen Passung: entweder ist das Depot schon das Match, oder das Match steht mit der Order als Preis daneben, kein „Passt auch gut“", () => {
+    let bleiben = 0;
     for (const id of ["trading-212-depot", "scalable-capital-free-broker"])
       for (const praef of ["halal", "kosten"] as const)
         for (const anlage of ["etf", "aktien", "gold"] as const) {
           const e = mit(id, praef, anlage);
+          const top = oben(eingabe(id, praef, anlage));
           expect(e.ueberschrift, `${id} ${praef} ${anlage}`).toMatch(/^Dein Depot bei .+ passt schon$/);
+          expect(e.auchGut).toBeUndefined();
+          if (top.karte.id === id) {
+            expect(e.schonDa).toBe(true);
+            continue;
+          }
+          bleiben++;
           expect(e.bleiben).toBe(true);
           expect(e.schonDa).toBe(false);
-          expect(e.anbieter.name).toBe("flatex");
-          expect(e.preis).toMatch(/^Order ab 5,90\s€$/);
-          expect(e.auchGut).toBeUndefined();
+          expect(e.anbieter.name).toBe(top.anbieter.name);
+          expect(e.preis).toBe(`Order ${top.karte.order}`);
           expect(e.passung).toBe(Number(e.links!.zeilen[0].wert.replace(/\D/g, "")));
-          expect(e.satz).toMatch(/12 von 12 Halal-ETFs/);
+          expect(e.satz).toContain(`${top.karte.etfs} Halal-ETFs`);
         }
+    expect(bleiben).toBeGreaterThan(0);
   });
 
-  it("im Vergleich immer zuerst Halal-ETFs (flatex vorn), dann Order (das eigene Depot vorn)", () => {
-    const z = vergleichZeilen(mit("trading-212-depot", "kosten", "aktien"));
+  it("im Vergleich immer zuerst Halal-ETFs (das Match vorn), dann Order, wo das heutige Depot nicht schon das Match ist", () => {
+    const a = eingabe("scalable-capital-free-broker", "kosten", "aktien");
+    expect(oben(a).karte.id).not.toBe("scalable-capital-free-broker");
+    const z = vergleichZeilen(depot(a));
     expect(z).toHaveLength(4);
-    expect(z[1]).toMatchObject({ label: "Halal-ETFs und Fonds", links: { text: "10 von 12", nein: true }, rechts: { text: "12 von 12", ja: true } });
-    expect(z[2]).toMatchObject({ label: "Order", links: { ja: true }, rechts: { text: expect.stringMatching(/^ab 5,90\s€$/), nein: true } });
-    expect(matchSatz(mit("scalable-capital-free-broker", "halal", "etf"), {})).toMatch(/^Du kannst bleiben\./);
+    expect(z[1].label).toBe("Halal-ETFs und Fonds");
+    expect(z[2].label).toBe("Order");
+    expect(matchSatz(depot(eingabe("scalable-capital-free-broker", "halal", "etf")), {})).toMatch(/^Du kannst bleiben\./);
   });
 
   it("der Ladescreen sucht keinen Ersatz, er vergleicht", () => {
@@ -980,3 +1024,46 @@ describe("Trading 212 und Scalable: Depot passt schon, flatex daneben (RN18-05)"
   });
 });
 
+
+describe("Regel 20 (Variante A): Der Check wählt nicht nach Partnerlink", () => {
+  const formel = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] })
+    .passt.filter((t) => !t.kredit)
+    .map((t) => t.anbieter.id);
+  const alle: Antworten[] = (["etf", "aktien", "gold", "offen"] as const).flatMap((anlage) =>
+    (["halal", "kosten", "mix"] as const).map((praef) => ({ art: "depot" as const, hatDepot: "nein" as const, anlage, praef })),
+  );
+
+  it("das Paar stammt aus den ersten sieben Depots der Formel-Reihenfolge des Depot-Vergleichs, mit oder ohne Partnerlink", () => {
+    for (const a of alle) for (const d of depotPaar(a)) expect(formel.slice(0, 7), `${a.anlage} ${a.praef}`).toContain(d.karte.id);
+  });
+
+  it("ein Depot ohne Partnerlink kann Match sein und bekommt den normalen Link zur Website, kein /out/", () => {
+    const ohneLink = alle.filter((a) => !depotPaar(a)[0].partner);
+    expect(ohneLink.length).toBeGreaterThan(0);
+    for (const a of ohneLink) {
+      const o = depotPaar(a)[0];
+      expect(depotAnzeige.find((x) => x.id === o.karte.id)?.link).toBeFalsy();
+      const e = ergebnisAus(a, "homepage") as DepotErgebnis;
+      expect(e.partner).toBe(false);
+      expect(e.link).toBe(`https://${o.anbieter.domain}`);
+      expect(e.link).not.toMatch(/\/out\//);
+    }
+  });
+
+  it("jedes Partner-Depot des Paares führt weiter über /out mit gültiger Kennung", () => {
+    for (const a of alle) {
+      const e = ergebnisAus(a, "homepage") as DepotErgebnis;
+      if (!e.partner) continue;
+      expect(e.link).toMatch(/^\/out\/[a-z0-9-]+\?src=fchp[a-z]{2}a$/);
+      expect(istGueltigeQuelle(e.link.split("src=")[1])).toBe(true);
+    }
+  });
+
+  it("die Formel-Nummer 1 steht im Pool, auch wenn sie keinen oder einen Partnerlink hat; die Wahl ändert sich nicht mit dem Betrag oder einem vorhandenen Depot", () => {
+    for (const a of alle) {
+      expect(depotPaar({ ...a, betrag: "unter50" })[0].karte.id).toBe(depotPaar({ ...a, betrag: "ueber200" })[0].karte.id);
+      expect(depotPaar({ ...a, hatDepot: "ja" })[0].karte.id).toBe(depotPaar(a)[0].karte.id);
+    }
+    expect(formel[0]).toBe("s-broker-direkt-depot");
+  });
+});

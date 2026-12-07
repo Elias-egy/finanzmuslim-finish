@@ -8,6 +8,7 @@ import { depotAnzeige } from "@/data/anzeige/depot";
 import { DEPOT_FINANZ_MAX } from "@/data/brokerVergleich";
 import { werteAus } from "@/lib/vergleichAssistent";
 import { kostenKurz } from "@/data/kostenKurz";
+import { normalerLink } from "@/lib/anbieterZiel";
 
 const werteVon = (id: string) => (depotAnzeige.find((a) => a.id === id)?.werte ?? {}) as Record<string, unknown>;
 
@@ -16,8 +17,9 @@ const werteVon = (id: string) => (depotAnzeige.find((a) => a.id === id)?.werte ?
  * 15.11.2026 gehört flatex dazu (Elias, RN3-07: „Flatex als einzige Nummer 1“); `kredit` ist im Depot nie mehr gesetzt.
  * Der Test hält fest, dass alle drei ab dem ersten Tag ohne Zinsen sind.
  */
-// Nur mit eigenem Partnerweg: Seit A11 steht Trading 212 ohne Link in der Liste weit vorn, der Aufruf führt aber zum Angebot.
-const GEREIHT = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] }).passt.filter((t) => !t.kredit && t.anbieter.link);
+// Variante A (Elias, 07.12.2026, Regel 20): Provision kauft keinen Platz. Die Top 3 sind die ersten drei der Formel, mit oder ohne
+// Partnerlink; ein Depot ohne Partnerlink bekommt einen normalen Link zu seiner Website (`normalerLink`, ohne Stern, ohne /out/).
+const GEREIHT = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] }).passt.filter((t) => !t.kredit);
 
 const karte = (t: (typeof GEREIHT)[number], i: number, nr1Erlaubt = true) => {
   const w = t.anbieter.werte as Record<string, unknown>;
@@ -34,8 +36,10 @@ const karte = (t: (typeof GEREIHT)[number], i: number, nr1Erlaubt = true) => {
     id: t.anbieter.id,
     name: t.anbieter.name,
     domain: t.anbieter.domain ?? "",
-    /** Partnerweg aus dem Depot-Vergleich (/out/…), sonst der Vergleich selbst. */
-    link: t.anbieter.link ?? "/vergleich/depot",
+    /** Mit Partnerlink der Partnerweg (/out/…), sonst der normale Link zur Website des Anbieters, sonst der Vergleich selbst. */
+    link: t.anbieter.link ?? normalerLink({ name: t.anbieter.name, domain: t.anbieter.domain })?.href ?? "/vergleich/depot",
+    /** Wahr nur bei einem Partnerweg (/out/…): nur dieser trägt Stern, „Werbung“ und `rel="sponsored"`. */
+    partner: Boolean(t.anbieter.link),
     nr1: nr1Erlaubt && i === 0,
     zinsfreiAbStart: w.zinsfreiAbStart === "gut",
     /**

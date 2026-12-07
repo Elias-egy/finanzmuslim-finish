@@ -3,8 +3,9 @@
  *
  * Der Match nennt in Österreich nur Anbieter, die man mit Wohnsitz in Österreich eröffnen kann: Einträge der Österreich-Listen
  * (`src/data/land/oesterreich.ts`, Ids und Kurznamen mit `-at`). Nichts steht hier fest: Platz 1 und „Passt auch gut“ kommen
- * aus der Rangfolge der Liste (`festeOrdnung`, seit 07.12.2026 die Formel wie auf der Vergleichsseite) und brauchen einen aktiven
- * Partnerlink, weil der Match nur über /out/ verlinkt; ohne ihn steht der Eintrag nicht im Match (offener Punkt: normaler Link, Bau SEO115 Variante A). Keine Prozent-Passung (die rechnet nur für die deutschen Anbieter),
+ * aus der Rangfolge der Liste (`festeOrdnung`, seit 07.12.2026 die Formel wie auf der Vergleichsseite). Variante A (Elias, 07.12.2026,
+ * Regel 20: „Provision kauft keinen Platz“): Ein aktiver Partnerlink ist kein Filter. Mit ihm führt der Knopf über /out/, ohne ihn (Smartbroker+
+ * in Österreich) als normaler Link zur Website des Anbieters (`normalerLink`, ohne Stern, ohne „Werbung“). Keine Prozent-Passung (die rechnet nur für die deutschen Anbieter),
  * keine erfundene Zahl: die Haken kommen aus den Werten der Liste (Zins `gut`, „x von y“ Halal-ETFs).
  *
  * Geladen wird dieses Modul erst, wenn der Besucher ein anderes Land als Deutschland sieht (dynamischer Import in
@@ -16,6 +17,7 @@ import { landVergleich } from "@/data/land";
 import { finanzMaxFuerLand } from "@/data/land/landTexte";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { findPartnerLink } from "@/data/partnerLinks";
+import { normalerLink } from "@/lib/anbieterZiel";
 import { festeOrdnung } from "@/lib/landRangfolge";
 import { rangfolge, type RangKategorie } from "@/lib/rangfolge";
 import { LAENDER, landPfad, type Land } from "@/lib/land";
@@ -29,11 +31,12 @@ export type LandAnbieter = {
   name: string;
   produkt: string;
   domain?: string;
-  /** Kurzname unter `/out/`, endet auf `-at`. */
+  /** Kurzname unter `/out/`, endet auf `-at`; leer bei einem Anbieter ohne aktiven Partnerlink (Regel 20). */
   out: string;
 };
 
-export type LandAuchGut = { anbieter: LandAnbieter; vorteile: string[]; link: string; knopf: string };
+/** `partner` falsch: `link` ist die Website des Anbieters (normaler Link, kein /out/, kein Stern). */
+export type LandAuchGut = { anbieter: LandAnbieter; vorteile: string[]; link: string; knopf: string; partner: boolean };
 
 export type LandErgebnis = {
   land: Exclude<Land, "de">;
@@ -45,6 +48,8 @@ export type LandErgebnis = {
   vorteile: string[];
   knopf: string;
   link: string;
+  /** Falsch bei einem Anbieter ohne aktiven Partnerlink: `link` ist dann die Website des Anbieters (Regel 20). */
+  partner: boolean;
   auchGut?: LandAuchGut;
   /** Seite des Vergleichs im Land, für „Alle … ansehen“. */
   vergleichPfad: string;
@@ -84,9 +89,14 @@ export const landVorteile = (a: RohAnbieter, land: Land): string[] => {
 
 const zuAnbieter = (a: RohAnbieter, out: string): LandAnbieter => ({ id: a.id, name: a.name, produkt: a.produkt, domain: a.domain, out });
 
+/** Der Knopf: mit Partnerlink der Weg über /out mit Kennung, sonst die Website des Anbieters (normaler Link). */
+const knopfLink = (k: { a: RohAnbieter; out: string }, quelle: CheckQuelle, fassung: Fassung, zusatz?: "z" | "x"): string =>
+  k.out ? outLinkLand(k.out, quelle, fassung, zusatz) : normalerLink({ name: k.a.name, domain: k.a.domain })!.href;
+
 /**
- * Die geordnete Länderliste mit aktivem Link: erster Eintrag ist der Match. Reihenfolge der Seite (`festeOrdnung`), nie fest
- * eingetragen. Ein Eintrag ohne aktiven Link, ohne Zins-Beleg („gut“) oder mit Warnung (`abgeraten`) rückt nicht vor.
+ * Die geordnete Länderliste: erster Eintrag ist der Match. Reihenfolge der Seite (`festeOrdnung`), nie fest eingetragen. Ein Eintrag ohne
+ * Zins-Beleg („gut“) oder mit Warnung (`abgeraten`) rückt nicht vor. Der Partnerlink ist kein Filter (Regel 20): Hat der Eintrag keinen aktiven,
+ * ist `out` leer und der Knopf ein normaler Link zur Website; ganz ohne Website steht er nicht im Match.
  */
 export const landKandidaten = (land: Exclude<Land, "de">, wahl: Wahl): Array<{ a: RohAnbieter; out: string }> => {
   const liste = landVergleich(land, wahl.pfad);
@@ -97,8 +107,9 @@ export const landKandidaten = (land: Exclude<Land, "de">, wahl: Wahl): Array<{ a
   const platz = (a: RohAnbieter) => fest.platz.get(a.id) ?? Number.MAX_SAFE_INTEGER;
   const geordnet = [...liste.anbieter].sort((x, y) => platz(x) - platz(y));
   const kandidaten = geordnet.flatMap((a) => {
+    if (a.abgeraten || a.werte.zinsfreiAbStart !== "gut") return [];
     const out = aktiverKurzname(a, land);
-    return out && !a.abgeraten && a.werte.zinsfreiAbStart === "gut" ? [{ a, out }] : [];
+    return out || normalerLink({ name: a.name, domain: a.domain }) ? [{ a, out: out ?? "" }] : [];
   });
   // Platz 1 der Seite (Unsere Nummer 1) geht vor, wenn er geeignet ist; sonst der erste geeignete in der Reihenfolge der Seite.
   const sieger = kandidaten.findIndex((k) => k.a.id === fest.siegerId);
@@ -107,8 +118,8 @@ export const landKandidaten = (land: Exclude<Land, "de">, wahl: Wahl): Array<{ a
 };
 
 /**
- * Das Ergebnis für Besucher aus Österreich oder null, wenn die Fragen noch laufen oder die Liste keinen Eintrag mit aktivem Link
- * hat. Fragen: wie in Deutschland, nur ohne „Bei welcher Bank bist du heute?“ (siehe `naechsteFrage` mit Land).
+ * Das Ergebnis für Besucher aus Österreich oder null, wenn die Fragen noch laufen oder die Liste keinen Eintrag mit Knopf
+ * (Partnerlink oder Website) hat. Fragen: wie in Deutschland, nur ohne „Bei welcher Bank bist du heute?“ (siehe `naechsteFrage` mit Land).
  */
 export const landErgebnis = (
   a: Antworten,
@@ -129,13 +140,15 @@ export const landErgebnis = (
     kartenTitel: wahl.wort,
     vorteile: landVorteile(erster.a, land),
     knopf: wahl.knopf,
-    link: outLinkLand(erster.out, quelle, fassung),
+    link: knopfLink(erster, quelle, fassung),
+    partner: Boolean(erster.out),
     auchGut: zweiter
       ? {
           anbieter: zuAnbieter(zweiter.a, zweiter.out),
           vorteile: landVorteile(zweiter.a, land),
-          link: outLinkLand(zweiter.out, quelle, fassung, "z"),
+          link: knopfLink(zweiter, quelle, fassung, "z"),
           knopf: wahl.knopf,
+          partner: Boolean(zweiter.out),
         }
       : undefined,
     vergleichPfad: landPfad(wahl.pfad, land),

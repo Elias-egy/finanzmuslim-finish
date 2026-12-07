@@ -70,7 +70,7 @@ describe("Geschäftskonto im einen Selbsttest", () => {
     expect(container.querySelectorAll(".hc-striche li[data-an]")).toHaveLength(2);
   });
 
-  it("drei Antworten, Ladescreen, dann das Ergebnis mit zwei Knöpfen über /out und der Kennung der Herkunft", async () => {
+  it("drei Antworten, Ladescreen, dann das Ergebnis mit zwei Knöpfen (Partner: /out mit der Kennung der Herkunft, sonst normaler Link zur Website)", async () => {
     const { container } = zeige("/check?quelle=kopf&schritt=fragen");
     await tippe("Geschäftskonto");
     await tippe("Freiberufler");
@@ -82,11 +82,25 @@ describe("Geschäftskonto im einen Selbsttest", () => {
     expect(container.textContent).toContain("Dein passendes Geschäftskonto wird gesucht");
     await ladeFertig();
     const m = gMatch({ rechtsform: "freiberufler", bargeld: "nein", wichtig: "unterkonten" })!;
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(`Dein Ergebnis: ein kostenloses Geschäftskonto bei ${m.name}`);
+    // Die Antwort war „Unterkonten für die Steuer“, nicht „im Monat nichts zahlen“: „kostenloses“ steht nur, wenn das Konto wirklich 0 € Kontoführung hat (Daten, nicht fest).
+    // Ein kostenloses Konto ist nur dann Pflicht, wenn der Leser es verlangt („Im Monat nichts zahlen“, geprüft in geschaeftskontoCheck.test.ts).
+    const gratis = m.werte.kontofuehrung === "0 €";
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(`Dein Ergebnis: ein ${gratis ? "kostenloses " : ""}Geschäftskonto bei ${m.name}`);
     const knoepfe = [...container.querySelectorAll<HTMLAnchorElement>("a.hc-erg-btn")];
     expect(knoepfe.length).toBe(2);
-    for (const k of knoepfe) expect(k.getAttribute("href")).toMatch(new RegExp(`^${m.link}\\?src=fgko[a-z]{2}$`));
-    expect(container.textContent).toContain("Werbelink");
+    if (m.link) {
+      for (const k of knoepfe) expect(k.getAttribute("href")).toMatch(new RegExp(`^${m.link}\\?src=fgko[a-z]{2}$`));
+      expect(container.textContent).toContain("Werbelink");
+    } else {
+      // Regel 20: ohne Partnerlink ein normaler Link zur Website, kein /out/, kein Stern, kein „Werbung“.
+      for (const k of knoepfe) {
+        expect(k.getAttribute("href")).toBe(`https://${m.domain}`);
+        expect(k.getAttribute("rel")).toBe("nofollow noopener");
+        expect(k.textContent).toBe(`Zu ${m.name}`);
+      }
+      expect(container.textContent).not.toContain("Werbelink");
+      expect(container.querySelector(".hc-wb-werbung")).toBeNull();
+    }
     expect(container.textContent).not.toMatch(/Passt auch gut/);
   });
 
@@ -97,7 +111,7 @@ describe("Geschäftskonto im einen Selbsttest", () => {
     await tippe("Ja, regelmäßig");
     await ladeFertig();
     const m = gMatch({ rechtsform: "gesellschaft", bargeld: "ja" })!;
-    expect(container.querySelector("a.hc-erg-btn")!.getAttribute("href")).toMatch(new RegExp(`^${m.link}\\?src=fghp`));
+    expect(container.querySelector("a.hc-erg-btn")!.getAttribute("href")).toMatch(m.link ? new RegExp(`^${m.link}\\?src=fghp`) : new RegExp(`^https://${m.domain}$`));
     expect(container.querySelector(".hc-erg-anfrage")).toBeNull();
   });
 

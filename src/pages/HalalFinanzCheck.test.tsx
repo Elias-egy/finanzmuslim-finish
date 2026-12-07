@@ -321,21 +321,29 @@ describe("Depot-Check", () => {
     await tippeText("Einzelne Aktien");
     expect(titel()).toBe("Was ist dir wichtiger?");
     await tippeText("Möglichst niedrige Kosten");
-    expect(titel()).toBe("Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+");
+    // Regel 20 (Variante A): Das Match kommt aus der Formel-Reihenfolge und den Antworten, auch ohne Partnerlink: hier Trading 212, dazu Smartbroker+ als „Passt auch gut“.
+    expect(titel()).toBe("Dein Ergebnis: ein Depot bei Trading 212");
     expect(container.querySelector(".hc-erg-ring")?.getAttribute("aria-label")).toMatch(/^Passt zu \d+ Prozent zu dir$/);
     expect(container.textContent).toContain("Übereinstimmung mit deinen Antworten");
-    // Karte, „Passt auch gut“ und der offene Aufruf unten (Elias RN15-01): drei Links.
+    // Karte, „Passt auch gut“ und der offene Aufruf unten (Elias RN15-01): drei Links. Trading 212 hat keinen Partnerlink: normaler Link zur Website, ohne Stern, ohne /out/.
     expect(screen.getAllByRole("link")).toHaveLength(3);
-    expect(screen.getByRole("link", { name: /Depot eröffnen\*/ }).getAttribute("href")).toBe("/out/smartbroker?src=fchpsba");
-    expect(screen.getByRole("link", { name: /Bei Smartbroker\+ eröffnen\*/ }).getAttribute("href")).toBe("/out/smartbroker?src=fchpsba");
+    const normal = screen.getAllByRole("link", { name: /^Zu Trading 212$/ });
+    expect(normal).toHaveLength(2);
+    for (const a of normal) {
+      expect(a.getAttribute("href")).toBe("https://trading212.com");
+      expect(a.getAttribute("rel")).toBe("nofollow noopener");
+      expect(a.getAttribute("target")).toBe("_blank");
+      expect(a.textContent).not.toContain("*");
+    }
+    expect(container.querySelector(".hc-wb-werbung")).toBeNull();
     expect(container.querySelector(".hc-erg-match-satz")!.textContent).toBe("Du hast noch kein Depot. Du willst einzelne Aktien kaufen und legst Wert auf niedrige Kosten.");
-    // „Passt auch gut“ (Elias RN11-03): flatex mit eigener gerechneter Übereinstimmung, eigener Knopf mit Kennung Zusatz z, Pflichtsatz.
+    // „Passt auch gut“ (Elias RN11-03): Smartbroker+ mit eigener gerechneter Übereinstimmung und eigenem Partnerknopf mit Kennung Zusatz z; der Werbehinweis steht, weil ein Partnerlink im Bild ist.
     const auch = container.querySelector(".hc-auch")!;
     expect(auch.querySelector(".hc-auch-h")!.textContent).toBe("Passt auch gut");
     expect(auch.querySelector(".hc-auch-fit")!.textContent).toMatch(/^\d+% Übereinstimmung$/);
-    expect(auch.textContent).toContain("flatex");
-    expect(auch.textContent).toContain("Kreditrahmen ab");
-    expect(screen.getByRole("link", { name: /Depot ansehen\*/ }).getAttribute("href")).toBe("/out/flatex?src=fchpflza");
+    expect(auch.textContent).toContain("Smartbroker+");
+    expect(screen.getByRole("link", { name: /Depot ansehen\*/ }).getAttribute("href")).toBe("/out/smartbroker?src=fchpsbza");
+    expect(container.querySelector(".hc-werbung")).not.toBeNull();
     expect(container.textContent).not.toMatch(/Alternative|Girokonto|norisbank|Zweitdepot/);
     // Ohne heutiges Depot kein Vergleich der beiden; seit RN15 ohne Antwort-Pillen und ohne Satz im Kopf (Elias RN14-02 „Das kann weg“).
     expect(container.textContent).not.toMatch(/im Vergleich/);
@@ -353,10 +361,11 @@ describe("Depot-Check", () => {
     await tippeText("Mehrere Edelmetalle");
     expect(titel()).toBe("Wie viel möchtest du im Monat anlegen?");
     await tippeText("50 bis 200 €");
-    expect(titel()).toBe("Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+");
+    expect(titel()).toBe("Dein Ergebnis: ein Depot bei Trading 212");
     // Die Anlage steht seit RN15 nicht mehr als Pille, aber in den Vorteilen vorn.
     expect(document.querySelector(".hc-erg-haken")!.textContent).toMatch(/Gold und Silber/);
-    expect(screen.getByRole("link", { name: /Depot eröffnen\*/ }).getAttribute("href")).toBe("/out/smartbroker?src=fchpsbb");
+    // Ohne Partnerlink: normaler Link zur Website, kein /out/, kein Stern.
+    expect(screen.getAllByRole("link", { name: /^Zu Trading 212$/ })[0].getAttribute("href")).toBe("https://trading212.com");
   });
 
   it("Ja fragt „Wo hast du dein Depot?“ (DepotSuche) und führt dann über „Was ist dir wichtiger?“ und „Worin willst du investieren?“ (Elias RN9-03, RN10-07)", async () => {
@@ -397,8 +406,8 @@ describe("Depot-Check", () => {
     });
     await tippeText("Einzelne Aktien");
     await tippeText("Möglichst niedrige Kosten");
-    expect(titel()).toBe("Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+");
-    expect(container.textContent).toContain("Dein Depot und Smartbroker+ im Vergleich");
+    expect(titel()).toBe("Dein Ergebnis: ein Depot bei Trading 212");
+    expect(container.textContent).toContain("Dein Depot und Trading 212 im Vergleich");
     expect(container.textContent).toContain("Phantasiedepot");
     const vs = container.querySelector(".hc-gg") as HTMLElement;
     expect(vs.textContent).toContain("–");
