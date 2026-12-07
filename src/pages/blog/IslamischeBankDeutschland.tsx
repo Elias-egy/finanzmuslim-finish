@@ -71,6 +71,8 @@ const PFAD = "/blog/islamische-bank-deutschland";
 const URL_VOLL = `${SITE}${PFAD}`;
 /** Seite der Bank, auf der sie ihr Prinzip beschreibt (gelesen 05.12.2026 und 06.12.2026). */
 export const KT_QUELLE = "https://www.kt-bank.de/ueber-uns/islamic-banking/";
+/** Seite der KT Bank zum Girokonto (gelesen 07.12.2026): „Ihr GiroKonto kostet 0 € – ohne Dispo und ohne Überziehungszinsen.“ und „Kostenlos bedeutet bei uns kostenlos – keine Gebühren, keine Zinsen, kein Dispositionskredit.“ */
+export const KT_GIRO_QUELLE = "https://www.kt-bank.de/privatkunden/konten-karten/girokonto/";
 /** Seite des Ethikrats der KT Bank (gelesen 06.12.2026): „Das überprüft und überwacht der Ethikrat, welcher sich an den international anerkannten AAOIFI-Standards orientiert.“ */
 export const KT_ETHIKRAT_QUELLE = "https://www.kt-bank.de/ueber-uns/ethikrat/";
 /** Deutsche Bundesbank, Monatsbericht April 2019, „Zinsweitergabe im Niedrigzinsumfeld“, S. 48 (Abruf 06.12.2026). */
@@ -151,7 +153,9 @@ export const TITEL = "Islamische Bank Deutschland 2026: Muss es die KT Bank sein
 export const TITLE_TAG = "Islamische Bank Deutschland: Muss es die KT Bank sein?";
 export const META = `Islamische Bank Deutschland: Es gibt nur die KT Bank. Was sie islamisch macht, was ihr im Alltag fehlt und welche Girokonten ohne Zinsen und ohne Dispo gehen.`;
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
+/** Stand der Vergleichsdaten in den Tabellen (Daten zuletzt am 06.12.2026 gesammelt, am 07.12.2026 nicht neu erhoben); AKTUALISIERT ist das Datum der Textänderung. */
+const DATEN_STAND = "06.12.2026";
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
 const RECHTSHINWEIS =
   "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Bankberatung. Die Reihenfolge folgt unserem Girokonto-Vergleich. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
@@ -422,7 +426,7 @@ const IslamischeBankDeutschland = () => (
       */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Viele Muslime suchen ein Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. In Deutschland nennt sich genau eine Bank islamisch: die KT Bank in Frankfurt. Sie{" "}
+          Ja, eine: In Deutschland nennt sich genau eine Bank islamisch, die KT Bank in Frankfurt. Viele Muslime suchen ein Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. Die KT Bank{" "}
           {extern(KT_QUELLE, "verleiht kein Geld gegen Zins")}.
         </p>
         <p>Ob sie dir reicht, hängt an deinem Alltag.</p>
@@ -477,7 +481,7 @@ const IslamischeBankDeutschland = () => (
             spalten={STUFEN_SPALTEN}
             hervorgehobeneSpalte={0}
             zeilen={STUFEN_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: z.werte }))}
-            quelle={`Angaben der Anbieter, gesammelt im Girokonto-Vergleich auf finanzmuslim.com, Stand ${AKTUALISIERT.text}.`}
+            quelle={`Angaben der Anbieter, gesammelt im Girokonto-Vergleich auf finanzmuslim.com, Stand ${DATEN_STAND}.`}
           />
         </div>
         <Fliesstext>
@@ -501,7 +505,7 @@ const IslamischeBankDeutschland = () => (
             {extern(KT_EINZIGE_QUELLE, "Als erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell")}“.
           </p>
           <p>
-            {extern(KT_FILIALEN_QUELLE, "Filialen")} hat sie in {nennen([...KT_FILIALEN])}. Das Girokonto kostet {geld(w(kt, "kontofuehrung"))} im Monat
+            {extern(KT_FILIALEN_QUELLE, "Filialen")} hat sie in {nennen([...KT_FILIALEN])}. {extern(KT_GIRO_QUELLE, "Das Girokonto")} kostet {geld(w(kt, "kontofuehrung"))} im Monat
             {DATEN_AUSSAGEN.ktOhneZinsUndDispo ? ", zahlt keine Guthabenzinsen und hat keinen Dispo" : ""}.
           </p>
           <p>So sieht ihre App aus.</p>
@@ -546,7 +550,7 @@ const IslamischeBankDeutschland = () => (
             spalten={VERGLEICH_SPALTEN}
             hervorgehobeneSpalte={1}
             zeilen={VERGLEICH_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: z.werte }))}
-            quelle={`Angaben der Anbieter, gesammelt im Girokonto-Vergleich auf finanzmuslim.com, Stand ${AKTUALISIERT.text}.`}
+            quelle={`Angaben der Anbieter, gesammelt im Girokonto-Vergleich auf finanzmuslim.com, Stand ${DATEN_STAND}.`}
           />
         </div>
       </section>

@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import Seo from "@/components/Seo";
-import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
+import { BIO, ExternLink, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
 import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
@@ -65,7 +65,9 @@ const DEPOT = "/vergleich/depot";
 /** SEO107 Regel 7: Rubrik über die Props an den Kopf, dieselbe Stufe im Schema der Brotkrumen. */
 const RUBRIK = { rubrik: "Depot", ziel: DEPOT };
 const VEROEFFENTLICHT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
+/** Stand der Vergleichsdaten in den Tabellen (Daten zuletzt am 06.12.2026 gesammelt, am 07.12.2026 nicht neu erhoben); AKTUALISIERT ist das Datum der Textänderung. */
+const DATEN_STAND = "06.12.2026";
 const RECHTSHINWEIS =
   "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Anlageberatung. Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
 
@@ -137,6 +139,8 @@ const iosZahl = (a: RohAnbieter) => Number(String(a.werte.appIos).replace(",", "
 const zahlDe = (n: number) => String(n).replace(".", ",");
 /** Beleg der Zinsfrage: Zinsseite von Trade Republic aus dem Depot-Vergleich. */
 export const TR_ZINS_QUELLE = String(tr.quellen?.zinsfreiAbStart?.url ?? "");
+/** Wertpapierliste von Trade Republic (Instrument Universe), Quelle der Halal-ETF-, Sukuk- und Gold-Zahlen im Depot-Vergleich. */
+export const TR_LISTE_QUELLE = String(tr.quellen?.halalEtfsFonds?.url ?? "");
 
 /** Aussagen, die fest im Text stehen und nur gelten, solange die Daten sie tragen (Test tradeRepublicHalal.test.tsx). */
 export const DATEN_AUSSAGEN = {
@@ -517,15 +521,15 @@ const TradeRepublicHalal = () => (
     >
       <Fliesstext>
         {/* B1 (Hebel 3, Antwort zuerst): der erste Absatz beantwortet die Zinsfrage mit Hauptwort, Zahl und dem Beleg von Trade Republic. */}
-        <p>
-          {/* SEO107 Z04: erster Satz beginnt wortgleich mit dem Hauptwort „Trade Republic Zinsen deaktivieren“; die Aussage zu den Zinsen steht nur „laut Anbieter“ mit dem Link auf dessen Zinsseite. */}
+        <p data-antwort-zuerst="">
+          {/* SEO107 Z04: erster Satz beginnt wortgleich mit dem Hauptwort „Trade Republic Zinsen deaktivieren“. SEO115: „Ja“ vorn, nur wo die Zinsseite von Trade Republic es trägt, und der Satz nennt die Seite. */}
           {DATEN_AUSSAGEN.zinsenNurAufWunsch
-            ? "Trade Republic Zinsen deaktivieren: Das geht in der App, und laut der "
+            ? "Trade Republic Zinsen deaktivieren: Ja, das geht in der App. Auf der "
             : "Trade Republic Zinsen deaktivieren: Wie Trade Republic Zinsen auf dein Guthaben zahlt, steht auf der "}
           <a href={TR_ZINS_QUELLE} target="_blank" rel="noopener noreferrer">
             Zinsseite von Trade Republic
           </a>
-          {DATEN_AUSSAGEN.zinsenNurAufWunsch ? " laufen Zinsen erst, wenn du sie selbst einschaltest" : ""}. Dort kaufst du {trE.x} der {trE.y} Halal ETFs und Fonds aus unserem Vergleich.
+          {DATEN_AUSSAGEN.zinsenNurAufWunsch ? " steht, dass Zinsen erst laufen, wenn du sie selbst einschaltest" : ""}. Dort kaufst du {trE.x} der {trE.y} Halal ETFs und Fonds aus unserem Vergleich.
         </p>
         {/* B3 (Prüfung 8, M2 und H4): gleich nach der Antwort der Weg zum Depot-Vergleich, mit Elias' freigegebenem Satz (Regelbuch seo-und-blog, „CTA-Text“);
             der Satz über den eigenen Text („Hier steht, was das für dich heißt.“) ist gestrichen. */}
@@ -566,7 +570,12 @@ const TradeRepublicHalal = () => (
               { schluessel: "etf", merkmal: "Halal ETFs und Fonds", werte: [`${trE.x} von ${trE.y}`] },
               { schluessel: "sukuk-gold", merkmal: "Islamische Anleihen, Gold und Silber", werte: [`${trS.x} von ${trS.y}, ${trG.x} von ${trG.y}`] },
             ]}
-            quelle={`Angaben der Anbieter laut Depot-Vergleich, Stand ${AKTUALISIERT.text}.`}
+            quelle={
+              <>
+                Angaben der Anbieter laut Depot-Vergleich, Stand {DATEN_STAND}. Zinsen: <ExternLink href={TR_ZINS_QUELLE}>Zinsseite von Trade Republic</ExternLink>. Halal ETFs und Fonds, Sukuk und Gold:{" "}
+                <ExternLink href={TR_LISTE_QUELLE}>Wertpapierliste von Trade Republic</ExternLink>.
+              </>
+            }
           />
         </div>
       </section>
@@ -702,7 +711,7 @@ const TradeRepublicHalal = () => (
                 ),
                 werte: [`${etfVon(a).x} von ${etfVon(a).y}`, order(a)],
               }))}
-              quelle={`Angaben der Anbieter laut Depot-Vergleich, Stand ${AKTUALISIERT.text}.`}
+              quelle={`Angaben der Anbieter laut Depot-Vergleich, Stand ${DATEN_STAND}.`}
             />
           </div>
           {ALTERNATIVEN.map((a, i) => {

@@ -132,7 +132,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     const fett = [...gut.querySelectorAll("li > strong")].map((x) => x.textContent);
     expect(fett).toContain("Wo du kaufen kannst:");
     expect(fett).toContain("Das Depot:");
-    expect(c.querySelector("h2#weitere-halal-etfs")!.textContent).toBe("Weitere Halal ETFs, die man kennen sollte");
+    expect(c.querySelector("h2#weitere-halal-etfs")!.textContent).toBe("Welche weiteren Halal ETFs gibt es?");
     // D6: kein Etikett „Werbung“ mehr, genau ein Hinweis unten über den Fragen
     expect(c.querySelector('[data-etikett="werbung"]')).toBeNull();
     expect(c.textContent).not.toMatch(/Werbung/);
@@ -446,7 +446,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Halal ETF");
     // B4/B5: Autor, Veröffentlicht … Aktualisiert, Teilen nur LinkedIn, WhatsApp, Link kopieren
     const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
-    expect(kopf.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 16\.08\.2026.*Aktualisiert 06\.12\.2026/);
+    expect(kopf.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 16\.08\.2026.*Aktualisiert 07\.12\.2026/);
     const teilen = c.querySelector('[data-vorlage="teilen"]')!;
     expect([...teilen.querySelectorAll("a, button")].map((x) => x.getAttribute("aria-label"))).toEqual(["Auf LinkedIn teilen", "Auf WhatsApp teilen", "Auf Facebook teilen", "Link kopieren"]);
     expect(c.textContent).not.toMatch(/Folgen/);

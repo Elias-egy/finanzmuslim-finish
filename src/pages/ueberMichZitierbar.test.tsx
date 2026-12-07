@@ -1,0 +1,88 @@
+import { render } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import UeberMich from "./UeberMich";
+import { LINKEDIN_ELIAS, ORGANISATION_ID, ORGANISATION_SAMEAS, PERSON_ID } from "@/components/Seo";
+import { PROFILE } from "@/components/blog/bausteine";
+import { ANZAHL_DEPOTS, ANZAHL_KONTEN } from "@/data/anzahlen";
+
+/**
+ * SEO115 Upgrade 6 (Vault data/seo/seo115/entwuerfe-upgrades-3-6.md, Bauvorgabe Punkt 5): /ueber-mich als Entitätsseite. Entitätssatz oben, eine Faktentabelle mit caption und
+ * th scope=row, Person mit derselben @id und denselben Profilen wie überall, Organization mit denselben Profilen wie `ORGANISATION_SAMEAS`, keine Fragen über Elias, keine Gedankenstriche.
+ */
+
+beforeAll(() => {
+  const leer = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+  vi.stubGlobal("ResizeObserver", leer);
+  vi.stubGlobal("IntersectionObserver", leer);
+});
+afterEach(() => {
+  document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
+});
+
+const nb = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
+const zeige = () =>
+  render(
+    <MemoryRouter initialEntries={["/ueber-mich"]}>
+      <UeberMich />
+    </MemoryRouter>,
+  ).container;
+const knoten = () =>
+  [...document.head.querySelectorAll('script[type="application/ld+json"]')]
+    .flatMap((s) => {
+      const j = JSON.parse(s.textContent ?? "[]");
+      return Array.isArray(j) ? j : [j];
+    })
+    .flatMap((k) => k["@graph"] ?? [k]) as Array<Record<string, any>>;
+
+describe("/ueber-mich zitierbar", () => {
+  it("Entitätssatz in dritter Person unter der H1, Marke in den ersten fünf Wörtern, H1 bleibt", () => {
+    const c = zeige();
+    expect(c.querySelector("h1")!.textContent).toBe("Assalamu alaikum, ich bin Elias");
+    const erster = nb(c.querySelector("h1")!.parentElement!.querySelector("p")!.textContent);
+    expect(erster.split(" ").slice(0, 5).join(" ")).toContain("finanzmuslim");
+    expect(erster).toMatch(/^finanzmuslim ist ein Vergleichsportal für Muslime in Deutschland/);
+    expect(erster).toContain("Elias El-Gendy");
+    expect(erster).not.toMatch(/\bseit\b|gegründet (im|in) \d{4}/i);
+  });
+
+  it("genau eine Tabelle mit caption und th scope=row, Zahlen aus anzahlen.ts, keine Zahl von Hand und keine unbestätigten Fakten", () => {
+    const c = zeige();
+    const tabellen = c.querySelectorAll("table");
+    expect(tabellen.length).toBe(1);
+    expect(nb(tabellen[0].querySelector("caption")!.textContent).length).toBeGreaterThan(20);
+    expect(tabellen[0].querySelectorAll('tbody th[scope="row"]').length).toBe(tabellen[0].querySelectorAll("tbody tr").length);
+    const t = nb(tabellen[0].textContent);
+    expect(t).toContain(`Verglichene Depots${ANZAHL_DEPOTS}`);
+    expect(t).toContain(`Verglichene Girokonten${ANZAHL_KONTEN}`);
+    expect(t).not.toMatch(/Sachkunde|34d|34f|TauRes|Abonnenten|Follower|gegründet|seit \d{4}/i);
+    expect(tabellen[0].closest("section")!.querySelector("h2")!.textContent).toBe("Kurz und knapp");
+  });
+
+  it("Schema: Person mit @id und sameAs gleich PROFILE, Organization mit sameAs gleich ORGANISATION_SAMEAS", () => {
+    zeige();
+    const alle = knoten();
+    const person = alle.find((k) => k["@type"] === "ProfilePage")!.mainEntity;
+    expect(person["@id"]).toBe(PERSON_ID);
+    expect(person.sameAs).toEqual(PROFILE);
+    expect(person.sameAs).toContain(LINKEDIN_ELIAS);
+    expect(person.worksFor["@id"]).toBe(ORGANISATION_ID);
+    expect(person.address.addressLocality).toBe("Hamburg");
+    expect(person.foundingDate).toBeUndefined();
+    const org = alle.find((k) => k["@type"] === "Organization")!;
+    expect(org["@id"]).toBe(ORGANISATION_ID);
+    expect(org.sameAs).toEqual(ORGANISATION_SAMEAS);
+    // die Profile der Person und der Organisation sind in der Schreibweise gleich (Instagram, TikTok, YouTube)
+    for (const p of PROFILE.slice(0, 3)) expect(ORGANISATION_SAMEAS).toContain(p);
+  });
+
+  it("keine Fragen über Elias oder die Marke, keine Gedankenstriche", () => {
+    const c = zeige();
+    expect([...c.querySelectorAll("h2, h3")].filter((h) => /\?$/.test(nb(h.textContent)))).toEqual([]);
+    expect(nb(c.textContent)).not.toMatch(/[–—]/);
+  });
+});

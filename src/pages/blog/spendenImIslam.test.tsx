@@ -28,7 +28,7 @@ describe("/blog/spenden-im-islam", () => {
 
   it("Kopf: Hauptwort „Spenden im Islam“ vorn in Title, H1 und Meta, Title unter 60 ohne Jahr, Jahr in der H1, Rubrik Zakat", () => {
     const c = zeige();
-    pruefeKopf(c, { hauptwort: "Spenden im Islam", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Zakat", veroeffentlicht: "06.12.2026", aktualisiert: "06.12.2026", jahrInH1: true });
+    pruefeKopf(c, { hauptwort: "Spenden im Islam", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Zakat", veroeffentlicht: "06.12.2026", aktualisiert: "07.12.2026", jahrInH1: true });
     expect(TITLE_TAG).not.toMatch(/2026/);
     expect(TITLE_TAG).toBe("Spenden im Islam: was Sadaqa ist und wie viel du gibst");
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/einfach erklärt|\bBeleg/i);
@@ -84,7 +84,7 @@ describe("/blog/spenden-im-islam", () => {
     expect(t).toContain("2,5 Prozent ab dem Nisab");
     expect(t).toContain("Keine feste Vorgabe");
     expect(t).not.toMatch(/Was sie bewirkt|Reinigt/);
-    expect(tabellen[0].querySelectorAll("tbody tr").length).toBe(2);
+    expect(tabellen[0].querySelectorAll("tbody tr").length).toBe(3); // SEO115: dazu die Zeile „An wen?“
   });
 
   it("Aufruf: ein fetter Satz im ersten Drittel zum Zakat Rechner, Karte rechts und Schluss zum Rechner, kein Depot-Block, kein Partner, keine Spendenorganisation", () => {
@@ -114,7 +114,8 @@ describe("/blog/spenden-im-islam", () => {
     }
     expect(schluss.querySelectorAll("img").length).toBe(0);
     const externe = [...c.querySelectorAll("a[href^='http']")].map((a) => a.getAttribute("href")!).filter((h) => !h.includes("finanzmuslim.com"));
-    expect(externe.filter((h) => !/instagram|tiktok|youtube|linkedin/.test(h))).toEqual([]);
+    // SEO115: Quellen mit Link (Börsenlexikon für den Zakat-Satz, quran.com für Sure 3, Vers 92), keine Hilfswerke.
+    expect(externe.filter((h) => !/instagram|tiktok|youtube|linkedin|boersennews\.de|quran\.com\/3\/92/.test(h))).toEqual([]);
     expect(nb(c.textContent)).not.toMatch(/Islamic Relief|Help Dunya|Hasene|Muslim Aid|Spendenkonto|IBAN/i);
   });
 

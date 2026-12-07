@@ -31,7 +31,7 @@ describe("/blog/zakat", () => {
 
   it("Kopf: Hauptwort „Zakat“ vorn in Title, H1 und Meta, Title unter 60 ohne Jahr, Jahr in der H1, Rubrik Zakat", () => {
     const c = zeige();
-    pruefeKopf(c, { hauptwort: "Zakat", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Zakat", veroeffentlicht: "06.12.2026", aktualisiert: "06.12.2026", jahrInH1: true });
+    pruefeKopf(c, { hauptwort: "Zakat", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Zakat", veroeffentlicht: "06.12.2026", aktualisiert: "07.12.2026", jahrInH1: true });
     expect(TITLE_TAG).not.toMatch(/2026/);
     expect(TITLE_TAG).toBe("Zakat: wer zahlt, wie viel und an wen");
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/einfach erklärt/i);
@@ -77,8 +77,9 @@ describe("/blog/zakat", () => {
 
   it("Eine Tabelle „Zakat auf einen Blick“ (SEO112, Prüfer B 19) und kein Nisab-Abschnitt: der Nisab steht in zwei Sätzen mit Euro aus den Daten, die Einzelheiten trägt /blog/nisab", () => {
     const c = zeige();
-    expect(c.querySelectorAll("table").length).toBe(1);
-    const zeilen = [...c.querySelectorAll("table tbody tr")].map((r) => nb(r.textContent));
+    // SEO115: dazu eine zweite Tabelle „Drei Rechenbeispiele“ (Rangliste Teil B), die erste bleibt „Zakat auf einen Blick“.
+    expect(c.querySelectorAll("table").length).toBe(2);
+    const zeilen = [...c.querySelectorAll("table")[0].querySelectorAll("tbody tr")].map((r) => nb(r.textContent));
     expect(zeilen).toEqual([
       "Satz2,5 %",
       `Nisab nach Gold${nisabDaten.nisabGoldGramm} Gramm, rund ${eur(nisabEuro("gold"))}`,
@@ -152,7 +153,7 @@ describe("/blog/zakat", () => {
     const c = zeige();
     const t = ohneKarte(c.querySelector('[data-vorlage="beitragstext"]')!);
     const betraege = [...t.matchAll(/\d[\d.,]*\s?€/g)].map((m) => m[0].replace(/\s/g, ""));
-    const erlaubt = new Set([eur(nisabEuro("gold")), eur(nisabEuro("silber")), eur(10000), eur(250)].map((s) => s.replace(/\s/g, "")));
+    const erlaubt = new Set([eur(nisabEuro("gold")), eur(nisabEuro("silber")), eur(10000), eur(250), eur(25000), eur(625), eur(5000), eur(0)].map((s) => s.replace(/\s/g, "")));
     expect(betraege.length).toBeGreaterThan(0);
     for (const b of betraege) expect(erlaubt.has(b), `Betrag von Hand: ${b}`).toBe(true);
   });

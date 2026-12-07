@@ -7,6 +7,8 @@ import nisabDaten from "@/data/nisab.json";
 import { nisabEuro } from "@/lib/nisab";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { beitragName } from "@/data/wissenBeitraege";
+import { Tabelle } from "@/components/beitrag";
+import { ExternLink } from "@/components/blog/bausteine";
 
 const eur = (n: number) =>
   n.toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -85,6 +87,18 @@ const NisabWerte = () => (
         Wert für {nisabDaten.nisabSilberGramm} Gramm Silber: <strong>{eur(nisabEuro("silber"))}</strong>
       </li>
     </ul>
+    <Tabelle
+      unterschrift={`Nisab in Gramm und Euro: ${nisabDaten.nisabGoldGramm} Gramm Gold und ${nisabDaten.nisabSilberGramm} Gramm Silber, Preise vom ${nisabDaten.stand}`}
+      kopf={["Maßstab", "Gramm", "Wert in Euro"]}
+      zeilen={[
+        ["Gold", `${nisabDaten.nisabGoldGramm} Gramm`, eur(nisabEuro("gold"))],
+        ["Silber", `${nisabDaten.nisabSilberGramm} Gramm`, eur(nisabEuro("silber"))],
+      ]}
+    />
+    <p className="text-[14px] leading-5 text-muted-foreground">
+      Stand {nisabDaten.stand}. Satz, Gramm und Mondjahr nennt auch <ExternLink href={QUELLE_ZAKAT}>das Börsenlexikon</ExternLink>. Preise: Terminkurse für{" "}
+      <ExternLink href={QUELLE_GOLD}>Gold</ExternLink> und <ExternLink href={QUELLE_SILBER}>Silber</ExternLink>, in Euro umgerechnet.
+    </p>
     <p className="mt-3 text-[15px] leading-[24px] text-muted-foreground">
       Gerechnet mit den Preisen vom {nisabDaten.stand}. Der Eurobetrag ändert sich mit dem Gold- und Silberpreis jeden
       Tag.
@@ -111,8 +125,28 @@ const NisabWerte = () => (
  * sind eigene Suchanfragen. Wer danach sucht, will die Antwort neben dem
  * Rechner sehen und nicht hinter einem Reiter suchen.
  */
+const QUELLE_ZAKAT = "https://www.boersennews.de/lexikon/begriff/zakat-islamische-vermoegensabgabe/5208/";
+const QUELLE_GOLD = "https://finance.yahoo.com/quote/GC%3DF/";
+const QUELLE_SILBER = "https://finance.yahoo.com/quote/SI%3DF/";
+
 const UnterDemRechner = () => (
   <>
+    {/* SEO115 (zitierbar): „Kurz gesagt“ mit den Zahlen der Seite, alle Euro-Werte aus nisab.json, derselbe Stand wie der Kasten darunter. */}
+    <div id="kurz-gesagt" className="card-surface scroll-mt-24 p-5 md:p-6">
+      <h2 className="text-[19px] font-bold text-foreground">Kurz gesagt</h2>
+      <ul className="mt-3 list-disc space-y-1 pl-5 text-[15px] leading-[24px] text-foreground">
+        <li>Die Zakat beträgt 2,5 Prozent auf dein zakatpflichtiges Vermögen.</li>
+        <li>
+          Sie wird fällig, wenn dein Vermögen den Nisab erreicht und ein volles Mondjahr darüber bleibt.
+        </li>
+        <li>
+          Der Nisab entspricht {nisabDaten.nisabGoldGramm} Gramm Gold, das sind {eur(nisabEuro("gold"))}, oder {nisabDaten.nisabSilberGramm} Gramm Silber, das sind {eur(nisabEuro("silber"))} (Preise vom{" "}
+          {nisabDaten.stand}).
+        </li>
+        <li>Wer unter dem Nisab liegt, zahlt keine Zakat.</li>
+      </ul>
+    </div>
+
     <div className="rounded-lg border border-border bg-card p-5 md:p-6">
       <h2 className="text-[19px] font-bold text-foreground">Wie berechne ich meine Zakat?</h2>
       <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
@@ -213,7 +247,7 @@ const Zakatrechner = () => (
       title="Zakat Rechner"
       intro={
         <>
-          <p>
+          <p data-antwort-zuerst="">
             Der Zakat Rechner zeigt, wie viel Zakat du zahlst: 2,5 Prozent auf Geld, Gold und Depot,
             sobald dein Vermögen den Nisab erreicht. Trag deine Zahlen ein und sieh, worauf du wirklich zahlst.
           </p>

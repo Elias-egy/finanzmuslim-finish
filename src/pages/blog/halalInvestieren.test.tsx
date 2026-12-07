@@ -38,7 +38,7 @@ describe("/blog/halal-investieren", () => {
     const c = zeige();
     expect(TITEL).toBe("Halal investieren in 2026: der komplette Guide für Anfänger");
     expect(TITLE_TAG.startsWith("Halal investieren")).toBe(true);
-    pruefeKopf(c, TITEL, TITLE_TAG, META);
+    pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "07.12.2026" });
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
@@ -52,7 +52,8 @@ describe("/blog/halal-investieren", () => {
       "Kurz gesagt",
       "Halal investieren auf einen Blick",
       "Was heißt halal oder islamkonform investieren?",
-      "So fängst du an: halal investieren in vier Schritten",
+      "Wie fange ich an, halal zu investieren?",
+      "Wie viel Geld brauche ich zum Start?",
       "ETF für Anfänger: so funktioniert ein Halal ETF",
       "Aktien für Anfänger: einzelne Halal-Aktien",
       "Gold und islamische Anleihen als Beimischung",

@@ -8,6 +8,7 @@ import IslamischeBankDeutschland, {
   H,
   HOURANI,
   KT_ETHIKRAT_QUELLE,
+  KT_GIRO_QUELLE,
   KT_QUELLE,
   META,
   PASST_ZU,
@@ -91,7 +92,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(document.title).toBe(TITLE_TAG);
     expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Girokonto / ${TITEL}`);
     expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe("https://finanzmuslim.com/bilder/blog/titelbild-f-bild.jpg");
-    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 06\.12\.2026/);
+    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 07\.12\.2026/);
   });
 
   it("Hook: der Muslim und seine Sorge zuerst, dann die eine islamische Bank mit Namen und Link auf ihre Selbstaussage, unter 300 Zeichen", () => {
@@ -99,7 +100,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     const erste = text(c).querySelector("p")!;
     expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
     expect(nb(erste.textContent)).toBe(
-      "Viele Muslime suchen ein Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. In Deutschland nennt sich genau eine Bank islamisch: die KT Bank in Frankfurt. Sie verleiht kein Geld gegen Zins.",
+      "Ja, eine: In Deutschland nennt sich genau eine Bank islamisch, die KT Bank in Frankfurt. Viele Muslime suchen ein Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. Die KT Bank verleiht kein Geld gegen Zins.",
     );
     expect(nb(erste.textContent).length).toBeLessThan(240);
     expect(nb(erste.nextElementSibling!.textContent)).toBe("Ob sie dir reicht, hängt an deinem Alltag.");
@@ -299,7 +300,8 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(t).toContain("„Auf Grund der Islamkonformität können wir keine festgelegten Renditen für die Einlagen zusagen.“");
     expect(t).toContain("Ein Ethikrat prüft das.");
     const links = [...s.querySelectorAll("a")].map((a) => a.getAttribute("href"));
-    expect(links).toEqual([KT_EINZIGE_QUELLE, KT_FILIALEN_QUELLE, KT_QUELLE, KT_ETHIKRAT_QUELLE]);
+    // SEO115: dazu die Girokonto-Seite der KT Bank für Kosten, Zinsen und Dispo (Abruf 07.12.2026).
+    expect(links).toEqual([KT_EINZIGE_QUELLE, KT_FILIALEN_QUELLE, KT_GIRO_QUELLE, KT_QUELLE, KT_ETHIKRAT_QUELLE]);
     for (const a of s.querySelectorAll("a[href^=http]")) expect(a.getAttribute("rel")).toBe("noopener noreferrer");
     expect(KT_FILIALEN_QUELLE).toBe("https://www.kt-bank.de/kundenservice/filialen/");
     for (const ort of KT_FILIALEN) expect(t).toContain(ort);

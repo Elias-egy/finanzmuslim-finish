@@ -1,7 +1,7 @@
 import Seo from "@/components/Seo";
 import { beitragName } from "@/data/wissenBeitraege";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
-import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
+import { BIO, ExternLink, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
 import { Fliesstext, FragenOffen, H2, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
 import {
   Base44AufrufRechts,
@@ -29,8 +29,14 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
 const PFAD = "/blog/spenden-im-islam";
 const URL_VOLL = `${SITE}${PFAD}`;
 const RECHNER = "/zakat-rechner";
+/**
+ * SEO115 (zitierbar, 07.12.2026): Quellen, gelesen am 07.12.2026. Börsenlexikon (boersennews.de): „Die allgemeine Zakat-Rate beträgt 2,5 % des zakatpflichtigen Vermögens“;
+ * quran.com/3/92 (Sure 3, Vers 92): „You will never achieve righteousness until you donate some of what you cherish.“
+ */
+const QUELLE_ZAKAT = "https://www.boersennews.de/lexikon/begriff/zakat-islamische-vermoegensabgabe/5208/";
+const QURAN_92 = "https://quran.com/3/92";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
 const RECHTSHINWEIS = "Dieser Beitrag gibt Positionen von Gelehrten wieder und ist keine Fatwa. Gelehrtenquelle: Sheikh Ibrahim Hourani. Für deinen eigenen Fall frag einen Gelehrten.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
@@ -290,7 +296,18 @@ const SpendenImIslam = () => (
                 // Fundstellen: Sadaqa (Folge 9, 00:02:00); Zakat (Folge 17, 00:55:54 und Folge 7, 00:05:13)
                 werte: ["Keine feste Vorgabe", `${SATZ_TEXT} ab dem Nisab`],
               },
+              // Fundstellen: Zakat (Folge 6, 00:06:11 bis 00:06:17); Sadaqa (Folge 25, Projekte trägt die Spende, nicht die Zakat)
+              {
+                schluessel: "empfaenger",
+                merkmal: "An wen?",
+                werte: ["Auch Projekte wie Moschee und Koranausgaben", "Arme und Bedürftige, wenn kein Staat sie organisiert"],
+              },
             ]}
+            quelle={
+              <>
+                Stand {AKTUALISIERT.text}, Positionen eines Gelehrten, keine Fatwa. Den Satz der Zakat nennt auch <ExternLink href={QUELLE_ZAKAT}>das Börsenlexikon</ExternLink>.
+              </>
+            }
           />
         </div>
       </section>
@@ -354,7 +371,7 @@ const SpendenImIslam = () => (
           {/* Fundstelle: (Folge 5, 00:05:28 und 00:06:16) */}
           <p>Ein Gelehrter gibt zwei Challenges mit.</p>
           {/* Fundstelle: (Folge 5, 00:05:28 bis 00:05:38) */}
-          <p>Bei der ersten nennt er den Vers, in dem Allah sagt: „ihr werdet nicht die Stufe von der Güte, von Al-Birr erreichen, bis ihr von dem ausgebt, was ihr liebt.“</p>
+          <p>Bei der ersten nennt er <ExternLink href={QURAN_92}>den Vers</ExternLink>, in dem Allah sagt: „ihr werdet nicht die Stufe von der Güte, von Al-Birr erreichen, bis ihr von dem ausgebt, was ihr liebt.“</p>
           {/* Fundstelle: (Folge 5, 00:05:40 bis 00:05:47) */}
           <p>Diesen Vers soll nach ihm jeder Muslim mindestens einmal im Leben praktizieren.</p>
           {/* Fundstelle: (Folge 5, 00:05:47 bis 00:05:56) */}
