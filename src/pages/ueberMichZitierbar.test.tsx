@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import UeberMich from "./UeberMich";
 import { LINKEDIN_ELIAS, ORGANISATION_ID, ORGANISATION_SAMEAS, PERSON_ID } from "@/components/Seo";
-import { PROFILE } from "@/components/blog/bausteine";
+import { LINKEDIN_FIRMA, PROFILE } from "@/components/blog/bausteine";
 import { ANZAHL_DEPOTS, ANZAHL_KONTEN } from "@/data/anzahlen";
 
 /**
@@ -59,7 +59,14 @@ describe("/ueber-mich zitierbar", () => {
     const t = nb(tabellen[0].textContent);
     expect(t).toContain(`Verglichene Depots${ANZAHL_DEPOTS}`);
     expect(t).toContain(`Verglichene Girokonten${ANZAHL_KONTEN}`);
-    expect(t).not.toMatch(/Sachkunde|34d|34f|TauRes|Abonnenten|Follower|gegründet|seit \d{4}/i);
+    // SEO115-08 (Elias 07.12.2026): bestandene Sachkundeprüfungen, Follower und LinkedIn-Firmenseite stehen jetzt in der Tabelle; weiter kein Gründungsjahr und keine Beratung bei TauRes.
+    expect(t).toContain("Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)Bei der IHK bestanden, Oktober 2025");
+    expect(t).toContain("Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)Bei der IHK bestanden, März 2026");
+    expect(t).toContain("Nicht als Vermittler registriert, keine Anlageberatung");
+    expect(t).toContain("Über 22.000 Follower auf Instagram");
+    expect(t).not.toMatch(/TauRes|Abonnenten|gegründet|seit \d{4}|Gründungsjahr/i);
+    const firma = [...tabellen[0].querySelectorAll("a")].find((a) => a.getAttribute("href") === LINKEDIN_FIRMA);
+    expect(firma).toBeTruthy();
     expect(tabellen[0].closest("section")!.querySelector("h2")!.textContent).toBe("Kurz und knapp");
   });
 
@@ -73,6 +80,11 @@ describe("/ueber-mich zitierbar", () => {
     expect(person.worksFor["@id"]).toBe(ORGANISATION_ID);
     expect(person.address.addressLocality).toBe("Hamburg");
     expect(person.foundingDate).toBeUndefined();
+    expect(person.hasCredential.map((c: Record<string, any>) => [c.name, c.dateCreated, c["@type"]])).toEqual([
+      ["Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)", "2025-10", "EducationalOccupationalCredential"],
+      ["Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)", "2026-03", "EducationalOccupationalCredential"],
+    ]);
+    expect(ORGANISATION_SAMEAS).toContain(LINKEDIN_FIRMA);
     const org = alle.find((k) => k["@type"] === "Organization")!;
     expect(org["@id"]).toBe(ORGANISATION_ID);
     expect(org.sameAs).toEqual(ORGANISATION_SAMEAS);

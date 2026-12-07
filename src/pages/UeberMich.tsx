@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Aufruf from "@/components/Aufruf";
 import Seo, { GRUENDER_TITEL, LINKEDIN_ELIAS, ORGANISATION_ID, PERSON_ID, organizationJsonLd } from "@/components/Seo";
-import { INSTAGRAM, PROFILE, TL } from "@/components/blog/bausteine";
+import { INSTAGRAM, LINKEDIN_FIRMA, PROFILE, TL } from "@/components/blog/bausteine";
 import { Tabelle } from "@/components/beitrag";
 import { ANZAHL_DEPOTS, ANZAHL_HALAL_ANLAGEN, ANZAHL_KONTEN, ANZAHL_KRYPTO } from "@/data/anzahlen";
 import { BookOpen, Mail, Scale, ShieldCheck } from "lucide-react";
@@ -20,8 +20,10 @@ const SITE = "https://finanzmuslim.com";
 /**
  * SEO115 (Upgrade 6, Vault data/seo/seo115/entwuerfe-upgrades-3-6.md): ProfilePage mit der Person (gleiche @id wie in jedem Beitrag, sameAs gleich `PROFILE`) und, als zweiter
  * Knoten, derselbe Organization-Block wie auf der Startseite (`organizationJsonLd`, sameAs gleich `ORGANISATION_SAMEAS` in Seo.tsx). Nichts Neues erfunden: Sitz Hamburg steht im Impressum.
- * Nicht gesetzt, bis Elias antwortet: foundingDate, Qualifikation, Abonnentenzahl.
+ * SEO115-08 (Elias 07.12.2026, Vault raw/2026-12-07-elias-seo115-08-sachkunde-follower-linkedin-erst-zeigen.md): Sachkundeprüfungen § 34d (Oktober 2025) und § 34f (März 2026) bestanden, über 22.000 Follower,
+ * LinkedIn-Firmenseite existiert. Nicht gesetzt: foundingDate (Elias: „kein Gründungsjahr, es ist ja kein festes Unternehmen“).
  */
+const IHK = { "@type": "Organization", name: "Industrie- und Handelskammer (IHK)" };
 const person = [
   {
     "@context": "https://schema.org",
@@ -38,6 +40,22 @@ const person = [
       worksFor: { "@id": ORGANISATION_ID },
       address: { "@type": "PostalAddress", addressLocality: "Hamburg", addressCountry: "DE" },
       sameAs: PROFILE,
+      hasCredential: [
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)",
+          credentialCategory: "certificate",
+          recognizedBy: IHK,
+          dateCreated: "2025-10",
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          name: "Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)",
+          credentialCategory: "certificate",
+          recognizedBy: IHK,
+          dateCreated: "2026-03",
+        },
+      ],
     },
   },
   organizationJsonLd,
@@ -164,13 +182,17 @@ const UeberMich = () => (
       <h2 className="headline text-2xl md:text-3xl">Kurz und knapp</h2>
       {/* Faktentabelle (Rob, About-SOP Abschnitt 7 „Key Facts“): nur Fakten aus Repo und Impressum, Zahlen aus anzahlen.ts. */}
       <Tabelle
-        unterschrift="finanzmuslim auf einen Blick: Name, Art, Gründer, Sitz, Zahl der verglichenen Depots, Girokonten und Krypto-Börsen, Halal-Anlagen im Katalog, Einnahmen, Kontakt und Profile"
+        unterschrift="finanzmuslim auf einen Blick: Name, Art, Gründer, Sitz, bestandene Sachkundeprüfungen, Status, Reichweite, Zahl der verglichenen Depots, Girokonten und Krypto-Börsen, Halal-Anlagen im Katalog, Einnahmen, Kontakt und Profile"
         kopf={["Angabe", "Wert"]}
         zeilen={[
           ["Name", "finanzmuslim"],
           ["Art", "Vergleichsportal und Bildungsseite für halal Investieren, mit Vergleichen, Rechnern und Beiträgen"],
           ["Gründer und Betreiber", "Elias El-Gendy"],
           ["Sitz", "Hamburg"],
+          ["Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)", "Bei der IHK bestanden, Oktober 2025"],
+          ["Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)", "Bei der IHK bestanden, März 2026"],
+          ["Status", "Nicht als Vermittler registriert, keine Anlageberatung"],
+          ["Reichweite", "Über 22.000 Follower auf Instagram (@finanz.muslim)"],
           ["Verglichene Depots", String(ANZAHL_DEPOTS)],
           ["Verglichene Girokonten", String(ANZAHL_KONTEN)],
           ["Geprüfte Krypto-Börsen", String(ANZAHL_KRYPTO)],
@@ -190,6 +212,7 @@ const UeberMich = () => (
                 ["TikTok", PROFILE[1]],
                 ["YouTube", PROFILE[2]],
                 ["Elias El-Gendy auf LinkedIn", PROFILE[3]],
+                ["finanzmuslim auf LinkedIn", LINKEDIN_FIRMA],
               ].map(([name, href]) => (
                 <a key={href} href={href} className="text-primary hover:underline" target="_blank" rel="me noopener noreferrer">
                   {name}
@@ -206,8 +229,9 @@ const UeberMich = () => (
         <h2 className="headline text-xl md:text-2xl">Was ich nicht bin</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
           Ich bin kein Gelehrter und spreche keine Fatwa. Wo es um religiöse Urteile geht, nenne ich die
-          Quelle, auf die ich mich stütze. Ich bin auch kein Anlageberater: Die Inhalte helfen dir, selbst
-          eine gute Entscheidung zu treffen, sie ersetzen keine Beratung.
+          Quelle, auf die ich mich stütze. Ich bin auch kein Anlageberater: Die Sachkundeprüfungen nach § 34d
+          und § 34f GewO habe ich bestanden, als Vermittler bin ich aber nicht registriert. Die Inhalte helfen dir,
+          selbst eine gute Entscheidung zu treffen, sie ersetzen keine Beratung.
         </p>
       </div>
     </section>

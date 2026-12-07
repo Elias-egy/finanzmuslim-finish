@@ -16,13 +16,14 @@ import { Check, Mail } from "lucide-react";
  * - TikTok 6.143 Follower: Vault data/tiktok.json, stand 2026-12-03 (Display API).
  * - Newsletter „über 1.600“ und Instagram „über 20.000“: Elias 03.12.2026 (raw/2026-12-03-elias-vg24-07-kooperation-ueber-20000-newsletter-ueber-1600.md)
  *   (MailerLite). Eine neuere Zahl lag nicht vor, deshalb steht ihr Datum an der Kachel.
+ * SEO115-08 (Elias 07.12.2026: „über 22.000 Follower … also ich habe 22.700“, Vault raw/2026-12-07-elias-seo115-08-sachkunde-follower-linkedin-erst-zeigen.md): Instagram „Über 22.000“.
  * Weggefallen: „1,5 Mio.+ Aufrufe auf TikTok“ (Stand 16.09.) für die Instagram-Aufrufe, „80+ Seiten“ für den Newsletter.
  */
 
 const STAND = "03.12.2026";
 
 const reichweite = [
-  { wert: "Über 20.000", was: "Follower auf Instagram", wo: "@finanz.muslim" },
+  { wert: "Über 22.000", was: "Follower auf Instagram", wo: "@finanz.muslim" },
   { wert: "4,3 Mio.+", was: "Aufrufe auf Instagram", wo: "in den letzten 30 Tagen" },
   { wert: "6.100+", was: "Follower auf TikTok", wo: "@finanz.muslim" },
   { wert: "Über 1.600", was: "Abonnenten im Newsletter", wo: "Stand 03.12.2026" },

@@ -22,7 +22,7 @@ export const LINKEDIN_FIRMA = "https://www.linkedin.com/company/finanzmuslim";
 export const PROFILE = [INSTAGRAM, "https://www.tiktok.com/@finanz.muslim", YOUTUBE, LINKEDIN];
 export const GOOGLE_QUELLE = "https://www.google.com/preferences/source?q=finanzmuslim.com";
 export const BIO =
-  "Elias El-Gendy hat die Sachkundeprüfungen nach § 34d und § 34f GewO abgeschlossen. Bei TauRes in Hamburg hat er Kunden zu islamkonformen Investments beraten. Auf Instagram (@finanz.muslim) erklärt er über 15.000 Abonnenten, wie Halal Finance funktioniert.";
+  "Elias El-Gendy hat die Sachkundeprüfungen nach § 34d und § 34f GewO abgeschlossen. Bei TauRes in Hamburg hat er Kunden zu islamkonformen Investments beraten. Auf Instagram (@finanz.muslim) erklärt er über 22.000 Followern, wie Halal Finance funktioniert.";
 
 export const euro = (n: number) => `${Math.round(n).toLocaleString("de-DE")} €`;
 export const gross = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
