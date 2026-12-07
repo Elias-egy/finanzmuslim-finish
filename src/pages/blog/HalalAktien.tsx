@@ -1,7 +1,7 @@
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE, euro } from "@/components/blog/bausteine";
 import { beitragName } from "@/data/wissenBeitraege";
-import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -27,6 +27,9 @@ import { SCREENER_TITEL } from "@/pages/VergleichScreener";
 import { TITEL as TITEL_SIND_AKTIEN_HARAM } from "@/pages/wissen/SindAktienHalal";
 import { TITEL as TITEL_HALAL_ETF } from "./HalalEtf";
 import { TITEL as TITEL_HALAL_INVESTIEREN } from "./HalalInvestieren";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("halal-aktien");
 
 /**
  * /blog/halal-aktien, neu am 06.12.2026 (SEO107 Nacht, Bau-Helfer N2, Zeile N03 der Bauliste, 05-system.md 3.5 Guide, Vorbild HalalInvestieren.tsx).
@@ -45,7 +48,7 @@ const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" }
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
 const RECHTSHINWEIS =
-  "Aussagen zu halal und haram geben Gelehrte und die genannten Prüfer wieder. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
+  "Aussagen zu halal und haram geben Gelehrte und die genannten Prüfer wieder.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -193,6 +196,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
@@ -438,6 +442,7 @@ const HalalAktien = () => (
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

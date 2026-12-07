@@ -1,7 +1,7 @@
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, Video, YOUTUBE } from "@/components/blog/bausteine";
 import { VIDEO_SCHULDEN } from "@/data/blogVideos";
-import { Fliesstext, FragenOffen, H2, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -20,6 +20,9 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, daten, giroAnzahl, platzVon, w } from "@/pages/blog/bankDaten";
 import { beitragName } from "@/data/wissenBeitraege";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("dispo-und-schulden");
 
 /**
  * /blog/dispo-und-schulden, Umbau in die Form „Wissensbeitrag und Erklärer“ (SEO107 Nacht, 06.12.2026, Helfer W4, Zeile L31 der Bauliste,
@@ -171,6 +174,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
       video: { "@id": `${URL_VOLL}#video` },
     },
     {
@@ -482,6 +486,7 @@ const DispoUndSchulden = () => (
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

@@ -14,6 +14,8 @@ import {
   faqSchema,
   topDrei,
   type Frage,
+  Quellen,
+  quellenZitate,
 } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
@@ -38,6 +40,9 @@ import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { kursStand } from "@/lib/kurse";
 import { PLATZ1, polster, zahlAus } from "@/lib/polster";
 import { beitragName } from "@/data/wissenBeitraege";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("sind-aktien-haram");
 
 /**
  * /blog/sind-aktien-haram, Guide „Sind Aktien haram?“ im neuen Design (Nacht SEO107, 06.12.2026, Bau-Helfer W3, Bauliste L18).
@@ -310,6 +315,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "Depot", rubrikZiel: DEPOT, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
@@ -869,6 +875,7 @@ const SindAktienHalal = () => {
           <H2 id={H.fragen.id}>{H.fragen.text}</H2>
           <FragenOffen fragen={FRAGEN} />
         </section>
+        <Quellen eintraege={QUELLEN_LISTE} />
       </Base44Seite>
     </main>
   );

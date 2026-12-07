@@ -1,6 +1,6 @@
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -19,6 +19,9 @@ import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { kursFuerKrypto, kursStand, renditeText } from "@/lib/kurse";
 import { beitragName } from "@/data/wissenBeitraege";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("ist-bitcoin-halal");
 
 /**
  * /blog/ist-bitcoin-halal, Umbau in die Form „Wissensbeitrag und Erklärer“ (SEO107 Nacht, 06.12.2026, Bau-Helfer W4, Zeile L30 der Bauliste,
@@ -259,6 +262,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "Depot", rubrikZiel: DEPOT, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
@@ -480,6 +484,7 @@ const IstBitcoinHalal = () => (
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

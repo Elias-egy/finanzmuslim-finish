@@ -5,7 +5,7 @@ import IstVersicherungHaram, { FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wi
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
 import { depotAnzahl } from "@/data/depotRatgeber";
-import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W1, Zeile L07: /blog/sind-versicherungen-haram im Muster Guide und Wissensbeitrag nach 05-system.md Abschnitt 3.4, 3.5 und 4. */
 const NR1 = topDrei()[0];
@@ -130,7 +130,7 @@ describe("/blog/sind-versicherungen-haram", () => {
 
   it("Religiöse Aussagen: kein Gelehrter mit Namen, kein eigenes Urteil, Notlage nur über einen Gelehrten", () => {
     const c = zeige();
-    const t = nb(c.querySelector('[data-vorlage="beitragstext"]')!.textContent);
+    const t = ohneQuellen(c.querySelector('[data-vorlage="beitragstext"]') as HTMLElement);
     expect(t).not.toMatch(/Hourani|Ibn Abidin|Usmani/);
     expect(t).toContain("Das klärst du mit einem Gelehrten");
   });
@@ -152,9 +152,11 @@ describe("/blog/sind-versicherungen-haram", () => {
     expect(w, `Wörter: ${w}`).toBeLessThanOrEqual(3600);
   });
 
-  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Quellenzeile (SEO110-03)", () => {
-    const t = nb(zeige().textContent);
+  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Liste Quellen mit Name und Werk (SEO110-03, SEO115-11)", () => {
+    const c = zeige();
+    const t = ohneQuellen(c);
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|von Minute|ilmCast, Folge/);
-    expect((t.split("Gelehrtenquelle: Sheikh Ibrahim Hourani.").join("").match(/Hourani/g) ?? []).length).toBeLessThanOrEqual(1);
+    expect((t.match(/Hourani/g) ?? []).length).toBeLessThanOrEqual(1);
+    pruefeQuellenGelehrte(c);
   });
 });

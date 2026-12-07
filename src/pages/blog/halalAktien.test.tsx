@@ -16,6 +16,7 @@ import { TITEL as TITEL_SIND_AKTIEN_HARAM } from "@/pages/wissen/SindAktienHalal
 import { TITEL as TITEL_HALAL_ETF } from "./HalalEtf";
 import { TITEL as TITEL_HALAL_INVESTIEREN } from "./HalalInvestieren";
 import { nbsp, ohneKarte, pruefeAufrufe, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
+import { ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 const nb = nbsp;
 const ROUTEN = new Set([...readFileSync(path.resolve(__dirname, "../../App.tsx"), "utf8").matchAll(/path="([^"]+)"/g)].map((m) => m[1]));
@@ -98,8 +99,8 @@ describe("/blog/halal-aktien", () => {
   it("Überschriften: jede H2 außer „Kurz gesagt“ und „Häufige Fragen“ eine Frage, KI-Fragen wörtlich, Nebenwörter „halal aktien liste“, „halal aktien kaufen“, „islamkonforme aktien“, „halal aktien app“ im Text, erster Satz unter jeder Frage-H2 unter 300 Zeichen", () => {
     const c = zeige();
     const h2 = [...text(c).querySelectorAll("h2")].map((h) => h.textContent!);
-    expect(h2).toEqual(Object.values(H).map((h) => h.text));
-    for (const t of h2.filter((x) => x !== H.kurz.text && x !== H.fragen.text)) expect(t.endsWith("?"), t).toBe(true);
+    expect(h2).toEqual([...Object.values(H).map((h) => h.text), "Quellen"]);
+    for (const t of h2.filter((x) => x !== H.kurz.text && x !== H.fragen.text && x !== "Quellen")) expect(t.endsWith("?"), t).toBe(true);
     for (const f of ["Welche Aktien sind halal und wo finde ich eine Liste?", "Wie prüfe ich, ob eine Aktie halal ist?"]) expect(h2).toContain(f);
     // SEO112 (Prüfer B 12): „Wo kann ich als Muslim traden?“ gehört /blog/trading-forex-cfd, hier steht der Inhalt am Ende von „Wie kann ich Halal Aktien kaufen?“ mit Link
     expect(h2).not.toContain("Wo kann ich als Muslim traden?");
@@ -175,7 +176,7 @@ describe("/blog/halal-aktien", () => {
         expect(s, s).toMatch(/Sheikh Ibrahim Hourani|Prüfer|Musaffa|Gelehrt/);
       }
     }
-    expect(c.textContent).toContain("Aussagen zu halal und haram geben Gelehrte und die genannten Prüfer wieder. Gelehrtenquelle: Sheikh Ibrahim Hourani.");
+    expect(c.textContent).toContain("Aussagen zu halal und haram geben Gelehrte und die genannten Prüfer wieder.");
     expect(c.textContent).not.toContain("keine Fatwa der Seite");
     expect(abschnitt(c, H.was.id).querySelector(`a[href="/blog/sind-aktien-haram"]`)!.textContent).toBe(TITEL_SIND_AKTIEN_HARAM);
     // keine eigene H2 zu „sind aktien haram“
@@ -299,9 +300,11 @@ describe("/blog/halal-aktien", () => {
     expect(typ("Organization")).toBeTruthy();
   });
 
-  it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Quellenzeile (SEO110-03)", () => {
-    const t = nb(zeige().textContent);
+  it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im Text, der Name höchstens einmal im Text, sonst nur in der Liste Quellen mit Name und Werk (SEO110-03, SEO115-11)", () => {
+    const c = zeige();
+    const t = ohneQuellen(c);
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast/);
-    expect(t.split("Gelehrtenquelle: Sheikh Ibrahim Hourani.").join("").split("Hourani").length - 1).toBeLessThanOrEqual(1);
+    expect(t.split("Hourani").length - 1).toBeLessThanOrEqual(1);
+    pruefeQuellenGelehrte(c);
   });
 });

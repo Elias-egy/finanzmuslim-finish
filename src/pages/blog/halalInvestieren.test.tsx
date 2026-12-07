@@ -61,6 +61,7 @@ describe("/blog/halal-investieren", () => {
       "Checkliste: bevor du anfängst",
       "Was du noch wissen musst",
       "Häufige Fragen zu halal investieren",
+      "Quellen",
     ]);
     // Aufruf 1 nach „Kurz gesagt“, Aufruf 2 nach „Auf einen Blick“, Aufruf 3 nach dem Depot-Abschnitt
     const bloecke = [...c.querySelectorAll('[data-vorlage="aufruf-block"]')];

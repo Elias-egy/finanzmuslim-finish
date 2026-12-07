@@ -17,6 +17,7 @@ import { ROYAL_MINT, ROYAL_MINT_SPARPLAN } from "@/data/royalMint";
 import { rangfolge } from "@/lib/rangfolge";
 import { TITEL as TITEL_HALAL_GOLD } from "@/pages/wissen/HalalGoldKaufen";
 import { nbsp, ohneKarte, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
+import { ohneQuellen } from "./wissenPruefung";
 
 const nb = nbsp;
 const ROUTEN = new Set([...readFileSync(path.resolve(__dirname, "../../App.tsx"), "utf8").matchAll(/path="([^"]+)"/g)].map((m) => m[1]));
@@ -125,8 +126,8 @@ describe("/blog/goldsparplan", () => {
   it("Überschriften: jede H2 außer „Kurz gesagt“ und „Häufige Fragen“ eine Frage, Nebenwörter „gold etc“ und „gold etf“ im Text, FAQ wie die KI-Fragen, erster Satz unter jeder Frage-H2 unter 300 Zeichen", () => {
     const c = zeige();
     const h2 = [...text(c).querySelectorAll("h2")].map((h) => h.textContent!);
-    expect(h2).toEqual(Object.values(H).map((h) => h.text));
-    for (const t of h2.filter((x) => x !== H.kurz.text && x !== H.fragen.text)) expect(t.endsWith("?"), t).toBe(true);
+    expect(h2).toEqual([...Object.values(H).map((h) => h.text), "Quellen"]);
+    for (const t of h2.filter((x) => x !== H.kurz.text && x !== H.fragen.text && x !== "Quellen")) expect(t.endsWith("?"), t).toBe(true);
     expect(h2).toContain("Ist ein Goldsparplan halal?");
     const t = nb(text(c).textContent);
     expect(t).toMatch(/Gold-ETC/);
@@ -195,7 +196,7 @@ describe("/blog/goldsparplan", () => {
     expect(s.querySelector('a[href="/blog/halal-gold-kaufen"]')).not.toBeNull();
     // keine Pflicht, kein Verbot, kein Gelehrter, kein „ist halal“ als eigene Aussage
     expect(t.replace(H.halal.text, "")).not.toMatch(/\bist halal\b|\bist haram\b|Pflicht|verboten|Gelehrt|Fatwa|Hourani/);
-    expect(nb(c.textContent)).not.toMatch(/Fatwa|Hourani|Sheikh/);
+    expect(ohneQuellen(c)).not.toMatch(/Fatwa|Hourani|Sheikh/);
     // nur die eine Prüfung von INAIA: Name und Land stehen in den Daten des Weges
     expect(DATEN_AUSSAGEN.inaia).toBe(true);
   });

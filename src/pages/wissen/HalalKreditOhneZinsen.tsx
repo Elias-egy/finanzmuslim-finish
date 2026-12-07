@@ -5,7 +5,7 @@ import { kursStand } from "@/lib/kurse";
 import { PLATZ1, polster, zahlAus } from "@/lib/polster";
 import { konsumzins } from "@/data/rechnerQuellen";
 import { BIO, Etikett, euro, INSTAGRAM, LINKEDIN_FIRMA, Person, Pfeil, PROFILE, SITE, TL, Video, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, RuhigeTabelle, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, RuhigeTabelle, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -27,6 +27,9 @@ import { zinsHinweis } from "@/data/zinsHinweise";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, artikel, daten, giroAnzahl, kontoGratis, platzVon, w } from "@/pages/blog/bankDaten";
 import { beitragName } from "@/data/wissenBeitraege";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("halal-kredit");
 
 /**
  * /blog/halal-kredit, Umbau in die Form „Guide“ (SEO107 Nacht, 06.12.2026, Helfer W2, Zeile L13 der Bauliste, Blatt 05-system.md Abschnitt 3.5 und 4).
@@ -448,6 +451,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
       video: { "@id": `${URL_VOLL}#video` },
     },
     {
@@ -838,6 +842,7 @@ const HalalKreditOhneZinsen = () => (
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

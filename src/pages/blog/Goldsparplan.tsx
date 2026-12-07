@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE, euro } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -32,6 +32,9 @@ import { zinsHinweis } from "@/data/zinsHinweise";
 import { rangfolge } from "@/lib/rangfolge";
 import { TITEL as TITEL_HALAL_GOLD } from "@/pages/wissen/HalalGoldKaufen";
 import { TITEL as TITEL_HALAL_INVESTIEREN } from "./HalalInvestieren";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("goldsparplan");
 
 /**
  * /blog/goldsparplan, neu am 06.12.2026 (SEO107 Nacht, Bau-Helfer N2, Zeile N02 der Bauliste, 05-system.md 3.1 Bestenliste, Vorbild HalalEtf.tsx und halal-gold-kaufen).
@@ -277,6 +280,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
     },
     {
       "@type": "ItemList",
@@ -540,6 +544,7 @@ const Goldsparplan = () => (
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

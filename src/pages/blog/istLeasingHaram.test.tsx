@@ -5,7 +5,7 @@ import IstLeasingHaram, { FRAGEN, IONIQ, META, TITEL, TITLE_TAG, polster } from 
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
 import { depotAnzahl } from "@/data/depotRatgeber";
-import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W1, Zeile L08: /blog/ist-leasing-haram im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. */
 const NR1 = topDrei()[0];
@@ -125,7 +125,7 @@ describe("/blog/ist-leasing-haram", () => {
 
   it("Religiöse Aussagen: kein Gelehrter mit Namen, Selbstständige und bestehende Verträge nur über einen Gelehrten", () => {
     const c = zeige();
-    const t = nb(c.querySelector('[data-vorlage="beitragstext"]')!.textContent);
+    const t = ohneQuellen(c.querySelector('[data-vorlage="beitragstext"]') as HTMLElement);
     expect(t).not.toMatch(/Hourani|Ibn Abidin|Usmani/);
     expect(t).toContain("klärst du mit einem Gelehrten");
   });

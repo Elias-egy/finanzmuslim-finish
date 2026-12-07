@@ -1,6 +1,6 @@
 import Seo from "@/components/Seo";
 import { BIO, ExternLink, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
   Base44AufrufRechts,
   Base44Inhalt,
@@ -16,6 +16,9 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import nisabDaten from "@/data/nisab.json";
 import { nisabEuro } from "@/lib/nisab";
 import { beitragName } from "@/data/wissenBeitraege";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("zakat");
 
 /**
  * /blog/zakat, neue Seite im Muster Wissensbeitrag (Nacht SEO107, 06.12.2026, Bau-Helfer N3, Zeile N17 der Bauliste, Blatt 05-system.md Abschnitt 3.4).
@@ -37,7 +40,7 @@ const RECHNER = "/zakat-rechner";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt Positionen von Gelehrten wieder. Gelehrtenquelle: Sheikh Ibrahim Hourani. Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab.";
+  "Dieser Beitrag gibt Positionen von Gelehrten wieder. Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab.";
 
 /**
  * SEO115 (zitierbar, 07.12.2026): Quellen mit Adresse. Gelesen am 07.12.2026, die Seite trägt die Aussage:
@@ -207,6 +210,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "Zakat", rubrikZiel: RECHNER, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
@@ -490,6 +494,7 @@ const Zakat = () => (
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

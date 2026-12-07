@@ -135,6 +135,7 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
       "Für wen passt die KT Bank?",
       "Welche Alternativen zur KT Bank gibt es?",
       "Häufige Fragen",
+      "Quellen",
     ]);
     // geprüft von nurEineIslamischeBank.test.ts: H.kuveyt muss als Überschrift bestehen
     expect(H.kuveyt.text).toBe("Wer steht hinter der KT Bank?");

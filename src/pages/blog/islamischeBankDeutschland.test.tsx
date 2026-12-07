@@ -29,6 +29,7 @@ import { norisMitBedingung } from "@/data/norisbankBedingung";
 import { KT_EINZIGE_QUELLE, tabellenZeile, zinsKurz } from "./bankDaten";
 import { KT_FILIALEN, KT_FILIALEN_QUELLE, OHNE_ZINS_UND_DISPO } from "./bankZeilen";
 import { pruefeBilderUndLinks, nbsp } from "./musterPruefung";
+import { ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 const dateiDa = (src: string) => existsSync(path.resolve(__dirname, "../../../public", src.replace(/^\//, "")));
 const nb = nbsp;
@@ -155,6 +156,7 @@ describe("/blog/islamische-bank-deutschland", () => {
       "Muss ich als Muslim zur KT Bank?",
       "Was, wenn die KT Bank nicht reicht?",
       "Häufige Fragen zur islamischen Bank",
+      "Quellen",
     ]);
     expect(new Set(h2).size).toBe(h2.length);
     // die eine H3 im Text trägt das Nebenwort „islamic banking deutschland“ (110)
@@ -328,8 +330,9 @@ describe("/blog/islamische-bank-deutschland", () => {
       "Zum Girokonto bei einer normalen Bank sagen Gelehrte: Es ist schwer zu sagen, dass es haram ist, vor allem, weil es keine echte Alternative gibt. Entscheidend sind die Leistungen, die du wirklich brauchst.",
     );
     // Elias SEO110-01: keine Folge, keine Minuten, Hourani nicht in jedem Satz
-    const alles = nb(text(c).textContent);
+    const alles = ohneQuellen(text(c) as HTMLElement);
     expect(alles).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ilmCast/);
+    pruefeQuellenGelehrte(c);
     expect(alles).not.toMatch(/\(\s*Sheikh|Hourani\s*\)/);
     expect((alles.match(/Sheikh Ibrahim Hourani/g) ?? []).length).toBeLessThanOrEqual(2);
     expect(HOURANI).toBe("Sheikh Ibrahim Hourani");

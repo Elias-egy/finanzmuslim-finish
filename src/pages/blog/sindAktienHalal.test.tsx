@@ -58,7 +58,7 @@ describe("/blog/sind-aktien-haram", () => {
   it("jede H2 ist eine Frage oder „Kurz gesagt“, keine H2 „Ist Trading haram?“ (gehört L27)", () => {
     const c = zeige();
     const h2 = [...c.querySelectorAll('[data-vorlage="beitragstext"] h2')].map((h) => h.textContent ?? "");
-    for (const t of h2) expect(t === "Kurz gesagt" || t.startsWith("Häufige Fragen") || t.endsWith("?"), t).toBe(true);
+    for (const t of h2) expect(t === "Kurz gesagt" || t.startsWith("Häufige Fragen") || t === "Quellen" || t.endsWith("?"), t).toBe(true);
     expect(h2).toContain("Sind Aktien halal?");
     expect(h2).not.toContain("Ist Trading haram?");
   });

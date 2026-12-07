@@ -1,7 +1,7 @@
 import Seo from "@/components/Seo";
 import { Base44AppBilder } from "@/components/blog/appBilderPaar";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -26,6 +26,9 @@ import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, daten, giroAnzahl, kontoGratis, platzVon, tabellenZeile, zinsKurz } from "@/pages/blog/bankDaten";
 import { PASST_ZU_KONTO, dispoKurz } from "@/pages/blog/bankZeilen";
 import { beitragName } from "@/data/wissenBeitraege";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("girokonto-ohne-zinsen");
 
 /**
  * /blog/girokonto-ohne-zinsen, SEO108 (06.12.2026, Bau-Helfer A) nach ENDSYSTEM 2.5 Vorlage 2 (Vault data/seo/ENDSYSTEM.md Z. 397; BAUPLAN Abschnitt 4) und Elias' Wortlaut
@@ -43,8 +46,6 @@ const DEPOT = "/vergleich/depot";
 const BANK_SEITE = "/blog/islamische-bank-deutschland";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const RECHTSHINWEIS =
-  "Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 /** Hourani, ilmCast Folge 13 (~/hourani/positionen/bankkonten.md). Name im Satz, nie in Klammern, nur wo es passt (Elias w7). */
@@ -296,6 +297,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
@@ -346,7 +348,6 @@ const GirokontoOhneZinsen = () => (
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={
         <div className="max-w-[760px] space-y-4 text-[13px] leading-relaxed text-muted-foreground">
-          <p>{RECHTSHINWEIS}</p>
           <p id="quellen-zinsen-je-bank">
             Quellen zur Tabelle je Bank:{" "}
             {ZINS_ZEILEN.map((z, i) => (
@@ -648,6 +649,7 @@ const GirokontoOhneZinsen = () => (
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

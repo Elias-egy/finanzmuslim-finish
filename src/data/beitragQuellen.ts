@@ -1,0 +1,291 @@
+/**
+ * Quellen je Beitrag (SEO115-11, Elias 07.12.2026: „diese und diese Aussage kam aus denen“). Jeder Beitrag endet mit dem Abschnitt „Quellen“ (Baustein `Quellen` in
+ * bausteine2.tsx), der diese Liste zeigt: je Eintrag eine Aussage des Beitrags und die Quelle, aus der sie kommt. Der Schlüssel ist die Adresse ohne /blog/.
+ *
+ * Regeln: nur Aussagen, die wirklich im Beitrag stehen, und nur Quellen, die sie tragen (Fundstellen in docs/blog/pruefer-seo106/<beitrag>.txt.belege.md und in den
+ * Daten der Seite). Links nur bei öffentlichen Dokumenten; `stand` ist das Datum, an dem die Quelle gelesen wurde. Gelehrte stehen nur als „Sheikh Ibrahim Hourani, ilmCast“,
+ * nie mit Folge, Minute oder Link, nie als Autor oder Mitwirkender (SEO110-03). Keine Aussage über Nr. 1 eines Vergleichs, die sich mit den Daten ändert.
+ */
+export type QuellenEintrag = { aussage: string; quelle: string; url?: string; stand?: string };
+
+/** Gelehrter als Quelle: Name und Werk, kein Link, keine Folge (SEO110-03, SEO115-11). */
+export const GELEHRTER_QUELLE = "Sheikh Ibrahim Hourani, ilmCast";
+
+const H = GELEHRTER_QUELLE;
+
+export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
+  "halal-etf": [
+    { aussage: "Für die iShares Islamic ETFs hat ein eigenes Gremium eine Fatwa erteilt und prüft jährlich", quelle: "Verkaufsprospekt der iShares II plc vom 21.09.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf", stand: "06.12.2026" },
+    { aussage: "Bei den iShares Islamic ETFs spendet der Fonds den kleinen unreinen Anteil selbst", quelle: "Verkaufsprospekt der iShares II plc vom 21.09.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf", stand: "06.12.2026" },
+    { aussage: "Shariah-Zertifikat des Invesco Dow Jones Islamic ETF gilt für das Geschäftsjahr 2023", quelle: "Shariah-Zertifikat von Amanie Advisors zum Invesco Dow Jones Islamic Global Developed Markets UCITS ETF", url: "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/fund/ssb-certificate/invesco-dow-jones-islamic-global-developed-markets-ucits-etf_ssb-certficate_en_2023.pdf", stand: "06.12.2026" },
+    { aussage: "Shariah-Zertifikat des Saturna Al Kawthar ETF gilt für das Geschäftsjahr 2025", quelle: "Shariah-Zertifikat von Amanie Advisors zum Saturna Al Kawthar Global Focused Equity UCITS ETF", url: "https://hanetf.com/wp-content/assets/Saturna%20Al%20Kawthar%20-%20Shariah%20Compliance%20Cert%20FYE%20-%202025%20(Final%20&%20Executed).pdf", stand: "06.12.2026" },
+    { aussage: "Ein Shariah-Ausschuss bei HSBC überwacht den ETF und bescheinigt jährlich die Einhaltung", quelle: "Factsheet des HSBC MSCI World Islamic Screened UCITS ETF vom 30.09.2026", url: "https://www.assetmanagement.hsbc.co.uk/api/v1/download/document/ie000x9fti22/gb/en/factsheet", stand: "06.12.2026" },
+    { aussage: "Die MSCI Islamic Indizes filtern Firmen nach Geschäftsfeldern und nach Verschuldung", quelle: "Methodik der MSCI Islamic Index Series", url: "https://www.msci.com/index/methodology/latest/Islamic", stand: "06.12.2026" },
+    { aussage: "Rendite der Halal ETFs über 1, 3 und 5 Jahre in Euro mit Ausschüttungen", quelle: "Kursdaten von justETF", url: "https://www.justetf.com/de/", stand: "30.10.2026" },
+  ],
+  "islamische-bank-deutschland": [
+    { aussage: "KT Bank nennt sich erste und einzige Bank mit islamkonformem Geschäftsmodell in Deutschland", quelle: "Geschäftskonto-Seite der KT Bank AG", url: "https://www.kt-bank.de/firmenkunden/konten/geschaeftskonto/", stand: "06.12.2026" },
+    { aussage: "Geschäftsmodell der KT Bank ohne Zinskredite, mit vereinbartem Aufschlag beim Verkauf von Gütern", quelle: "Seite zum Islamic Banking der KT Bank AG", url: "https://www.kt-bank.de/ueber-uns/islamic-banking/", stand: "06.12.2026" },
+    { aussage: "Für Einlagen im Beteiligungsmodell sagt die KT Bank keine festgelegten Renditen zu", quelle: "Seite zum Islamic Banking der KT Bank AG", url: "https://www.kt-bank.de/ueber-uns/islamic-banking/", stand: "06.12.2026" },
+    { aussage: "Der Ethikrat der KT Bank orientiert sich an den AAOIFI-Standards", quelle: "Seite zum Ethikrat der KT Bank AG", url: "https://www.kt-bank.de/ueber-uns/ethikrat/", stand: "06.12.2026" },
+    { aussage: "Normale Banken finanzieren sich zum Teil mit Kundeneinlagen und vergeben Kredite gegen Zins", quelle: "Monatsbericht der Deutschen Bundesbank vom April 2019 zur Zinsweitergabe im Niedrigzinsumfeld", url: "https://www.bundesbank.de/resource/blob/794132/adf33ddb2ee5562b097d1725637f213d/mL/2019-04-niedrigzinsumfeld-data.pdf", stand: "06.12.2026" },
+    { aussage: "Das Top-Girokonto der Norisbank zahlt keine Guthabenzinsen, Zinsen gibt es nur auf dem Top-Zinskonto", quelle: "Preis- und Leistungsverzeichnis der Norisbank", url: "https://www.norisbank.de/dam/norisbank/de/shared/pdf/Preis_und_Leistungsverzeichnis.pdf", stand: "05.11.2026" },
+    { aussage: "Position zur KT Bank als Alternative zur Zinsbank, wichtig zu unterstützen, aber mit Vorsicht", quelle: H },
+    { aussage: "Urteil zum Girokonto bei einer normalen Bank, wenn es keine echte Alternative gibt", quelle: H },
+  ],
+  "kt-bank-erfahrungen": [
+    { aussage: "Das GiroKonto der KT Bank kostet 0 € im Monat, ohne Dispo und ohne Überziehungszinsen", quelle: "GiroKonto-Seite der KT Bank AG", url: "https://www.kt-bank.de/privatkunden/konten/girokonto/", stand: "06.12.2026" },
+    { aussage: "Geschäftsmodell der KT Bank ohne Zinskredite, mit festem Aufschlag beim Erwerb von Gütern", quelle: "Seite zum Islamic Banking der KT Bank AG", url: "https://www.kt-bank.de/ueber-uns/islamic-banking/", stand: "06.12.2026" },
+    { aussage: "Guthaben auf dem GiroKonto sind bis 100.000 € über die deutsche Einlagensicherung geschützt", quelle: "Informationsbogen für den Einleger der KT Bank AG", url: "https://www.kt-bank.de/dokumente/informationsbogen-fuer-den-einleger/", stand: "06.12.2026" },
+    { aussage: "BaFin stellte bei der KT Bank erneut Mängel bei der Geldwäscheprävention fest", quelle: "Meldung der BaFin vom 18.11.2026 zur KT Bank AG", url: "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Massnahmen/60b_KWG_84_WpIG_und_57_GwG/meldung_2026_11_18_kt_bank_ag.html", stand: "06.12.2026" },
+    { aussage: "BaFin setzte 30 Bußgelder von je 20.000 € wegen Verstößen gegen das Geldwäschegesetz fest", quelle: "Meldung der BaFin vom 23.01.2025 zur KT Bank AG", url: "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Massnahmen/60b_KWG_84_WpIG_und_57_GwG/meldung_2025_01_23_KT_Bank_AG.html", stand: "06.12.2026" },
+    { aussage: "Sternebewertung und Zahl der Bewertungen der KT Bank bei Trustpilot", quelle: "Trustpilot-Seite der KT Bank", url: "https://de.trustpilot.com/review/www.kt-bank.de", stand: "06.12.2026" },
+    { aussage: "Bewertung der App KT Bank Mobile Banking im App Store", quelle: "App-Store-Seite der KT Bank Mobile Banking App", url: "https://apps.apple.com/de/app/kt-bank-mobile-banking/id1345993618", stand: "06.12.2026" },
+    { aussage: "Anteil positiver und negativer Kundenberichte zur KT Bank bei Finanztip", quelle: "Erfahrungsseite zur KT Bank bei Finanztip", url: "https://www.finanztip.de/erfahrungen/kt-bank/", stand: "06.12.2026" },
+  ],
+  "norisbank-erfahrungen": [
+    { aussage: "Das Top-Girokonto der Norisbank zahlt keine Guthabenzinsen, Zinsen gibt es auf dem Top-Zinskonto", quelle: "Preis- und Leistungsverzeichnis der Norisbank", url: "https://www.norisbank.de/dam/norisbank/de/shared/pdf/Preis_und_Leistungsverzeichnis.pdf", stand: "05.11.2026" },
+    { aussage: "Einen Dispo räumt die Norisbank nur auf Antrag und nach Prüfung der Bonität ein", quelle: "Informationen und Bedingungen der Norisbank zum Girokonto", url: "https://www.norisbank.de/dam/norisbank/de/shared/pdf/150_Informationen_und_Bedingungen.pdf", stand: "14.10.2026" },
+    { aussage: "Das Top-Zinskonto führt Finanzfluss als kostenloses Unterkonto mit Zinsen", quelle: "Girokonto-Vergleich von Finanzfluss", url: "https://www.finanzfluss.de/vergleich/girokonto/", stand: "06.12.2026" },
+    { aussage: "Finanzfluss führt die Norisbank im Girokonto-Vergleich auf Platz 1 mit der Note sehr gut", quelle: "Girokonto-Vergleich von Finanzfluss", url: "https://www.finanzfluss.de/vergleich/girokonto/", stand: "06.12.2026" },
+    { aussage: "Einlagen bei der Norisbank sind bis 100.000 € je Kunde gesetzlich gesichert", quelle: "Fragen zur Sicherheit der Norisbank", url: "https://www.norisbank.de/service/kontakt-und-wissen/haeufige-fragen/faq-sicherheit.html", stand: "06.12.2026" },
+    { aussage: "Sternebewertung und Zahl der Bewertungen der Norisbank bei Trustpilot", quelle: "Trustpilot-Seite der Norisbank", url: "https://de.trustpilot.com/review/www.norisbank.de", stand: "06.12.2026" },
+    { aussage: "Bewertung der App norisbank im App Store", quelle: "App-Store-Seite der App norisbank Mobile", url: "https://apps.apple.com/de/app/norisbank-mobile/id425156857", stand: "06.12.2026" },
+    { aussage: "Kundenberichte zur Norisbank bei Finanztip zu App, Service und Online-Umzug", quelle: "Erfahrungsseite zur Norisbank bei Finanztip", url: "https://www.finanztip.de/erfahrungen/norisbank/", stand: "06.12.2026" },
+  ],
+  "traders-place-erfahrungen": [
+    { aussage: "Verrechnungskonto bei Traders Place mit 0 Prozent Guthabenzins, Zinsen nur auf dem Zinskonto", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },
+    { aussage: "Welche Halal ETFs, Sukuk und Edelmetalle bei Traders Place kaufbar sind", quelle: "Wertpapiersuche von Traders Place", url: "https://www.tradersplace.de/wertpapiersuche", stand: "16.10.2026" },
+    { aussage: "Finanzfluss führt Traders Place im Depot-Vergleich auf Platz 1 mit der Note sehr gut", quelle: "Depot-Vergleich von Finanzfluss", url: "https://www.finanzfluss.de/vergleich/depot/", stand: "06.12.2026" },
+    { aussage: "Finanzfluss nennt kostenlose Depotführung und ETF-Sparpläne ab 1 € ohne Gebühr bei Traders Place", quelle: "Depot-Vergleich von Finanzfluss", url: "https://www.finanzfluss.de/vergleich/depot/", stand: "06.12.2026" },
+    { aussage: "Traders Place wirbt mit Handel ab 0 € zuzüglich marktüblicher Spreads", quelle: "Startseite von Traders Place", url: "https://www.tradersplace.de/", stand: "06.12.2026" },
+    { aussage: "Sternebewertung und Zahl der Bewertungen von Traders Place bei Trustpilot", quelle: "Trustpilot-Seite von Traders Place", url: "https://de.trustpilot.com/review/tradersplace.de", stand: "06.12.2026" },
+    { aussage: "Bewertung der Traders Place App im App Store", quelle: "App-Store-Seite der Traders Place App", url: "https://apps.apple.com/de/app/traders-place/id6450201119", stand: "06.12.2026" },
+    { aussage: "Kundenberichte zu Kosten, Service und Depotübertrag bei Traders Place auf Finanztip", quelle: "Erfahrungsseite zu Traders Place bei Finanztip", url: "https://www.finanztip.de/erfahrungen/traders-place/", stand: "06.12.2026" },
+  ],
+  "halal-investieren": [
+    { aussage: "Urteil des Gelehrten zu Aktien, Geschäftszweck der Firma und Umgang mit Geld und Schulden", quelle: H },
+    { aussage: "Urteil des Gelehrten zu Zinsen auf dem Guthaben und zum Spenden der Zinsen", quelle: H },
+    { aussage: "Urteil des Gelehrten zu Broker-Kredit (Margin) sowie zu Optionen, Futures und Swaps", quelle: H },
+    { aussage: "Die MSCI Islamic Indizes schließen Banken, Versicherungen und Alkohol aus", quelle: "Methodik der MSCI Islamic Index Series", url: "https://www.msci.com/index/methodology/latest/Islamic", stand: "03.11.2026" },
+    { aussage: "Guthabenzins 0,00 Prozent im Jahr beim Depot der flatex Bank", quelle: "Formular der flatex Bank zu den Zinsen", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "06.12.2026" },
+    { aussage: "Bei den iShares Islamic ETFs spendet der Fonds den kleinen unreinen Anteil selbst", quelle: "Verkaufsprospekt der iShares II plc vom 21.09.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf" },
+  ],
+  "trade-republic-halal": [
+    { aussage: "Bei Trade Republic laufen Zinsen erst nach dem Einschalten und lassen sich in der App deaktivieren", quelle: "Zinsseite von Trade Republic", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
+    { aussage: "Welche Halal ETFs und Fonds bei Trade Republic kaufbar sind", quelle: "Wertpapierliste von Trade Republic", url: "https://assets.traderepublic.com/assets/files/DE/Instrument_Universe_DE_de.pdf", stand: "15.09.2026" },
+    { aussage: "Urteil des Gelehrten zu Zinsen auf dem Guthaben und zum Spenden der Zinsen", quelle: H },
+    { aussage: "Urteil des Gelehrten zu Broker-Kredit (Margin) sowie zu Optionen, Futures und Swaps", quelle: H },
+    { aussage: "Guthabenzins 0,00 Prozent auf dem Verrechnungskonto bei S Broker", quelle: "Preisübersicht von S Broker", url: "https://www.sbroker.de/handel/preisuebersicht", stand: "19.09.2026" },
+    { aussage: "Guthabenzins 0,00 Prozent im Jahr beim Depot der flatex Bank", quelle: "Formular der flatex Bank zu den Zinsen", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "20.09.2026" },
+    { aussage: "Guthabenzins 0 Prozent auf den Verrechnungskonten bei Scalable Capital", quelle: "Zinsübersicht von Scalable Capital", url: "https://de.scalable.capital/zinsuebersicht", stand: "28.09.2026" },
+    { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },
+  ],
+  "trade-republic-depotuebertrag": [
+    { aussage: "Sparpläne und Limit-Orders im alten Depot beenden, bevor die Wertpapiere übertragen werden", quelle: "Ratgeber von Finanztip zum Depotübertrag von Trade Republic", url: "https://www.finanztip.de/wertpapierdepot/depotwechsel/depotuebertrag-trade-republic/", stand: "15.01.2026" },
+    { aussage: "Die meisten Banken und Broker nehmen nur Wertpapiere an, die bei ihnen handelbar sind", quelle: "Ratgeber von Finanztip zum Depotwechsel", url: "https://www.finanztip.de/wertpapierdepot/depotwechsel/", stand: "10.12.2025" },
+    { aussage: "Zinsen bei Trade Republic abschalten über Cash, Kachel Zinsen, Verwalten und Deaktivieren", quelle: "Zinsseite von Trade Republic", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
+    { aussage: "Bei flatex ist der Wertpapierkredit für Neukunden ab Start dabei und wird in Textform abgelehnt", quelle: "Seite zu Wertpapierkrediten der flatex Bank", url: "https://www.flatex.de/produkte-handel/produkte/wertpapierkredite/", stand: "12.10.2026" },
+    { aussage: "Urteil des Gelehrten zu Zinsen auf dem Guthaben, zu Margin-Krediten und zur Wahl der Firmen", quelle: H },
+    { aussage: "Ein Depotübertrag soll nach Vorgabe der BaFin innerhalb von längstens drei Wochen ausgeführt werden", quelle: "FAQ der BaFin zum Depotübertrag" },
+    { aussage: "Die alte Bank darf für den Depotwechsel keine Gebühren verlangen, so der Bundesgerichtshof 2004", quelle: "Wissensseite der Verbraucherzentrale zum Wertpapierdepot" },
+  ],
+  "goldsparplan": [
+    { aussage: "Gold-ETC der Royal Mint hat ein jährliches Shariah-Zertifikat von Amanie Advisors", quelle: "Shariah-Zertifikat 2025 zum Royal Mint ETC bei HANetf", url: "https://hanetf.com/wp-content/assets/The%20Royal%20Mint%20ETC%20-%20Shariah%20Compliance%20Cert%20-%202025.pdf", stand: "06.12.2026" },
+    { aussage: "Beim Royal Mint ETC lösen Privatanleger Barren und Münzen ein, das Gold liegt in Wales", quelle: "Produktseite des Royal Mint Responsibly Sourced Physical Gold ETC bei HANetf", url: "https://hanetf.com/de/fund/rmau-the-royal-mint-responsibly-sourced-physical-gold-etc/", stand: "06.12.2026" },
+    { aussage: "INAIA nennt für die Lagerung 1 € im Monat und Tresore in Deutschland und der Schweiz", quelle: "Seite zum Gold Dinar von INAIA", url: "https://www.inaia.finance/en/gold-dinar/", stand: "16.09.2026" },
+    { aussage: "INAIA lässt den Sparplan von Minhaj Shari'ah Financial Advisory nach AAOIFI-Kriterien prüfen", quelle: "Seite zum Gold Dinar von INAIA", url: "https://www.inaia.finance/en/gold-dinar/", stand: "16.09.2026" },
+    { aussage: "Bundesfinanzhof entschied 2020 zur Steuer auf Papiere mit Anspruch auf Lieferung physischen Goldes", quelle: "Entscheidung des Bundesfinanzhofs vom 16.06.2020 (VIII R 7/17)", url: "https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE202010206/", stand: "06.12.2026" },
+    { aussage: "Einordnung von Sparplan-Verträgen und Abschlussgebühren bei Gold, Position des Gelehrten", quelle: H },
+  ],
+  "halal-aktien": [
+    { aussage: "Zwei Schritte je Aktie, erst Geschäftszweck der Firma, dann Umgang mit Geld, Position des Gelehrten", quelle: H },
+    { aussage: "Urteil des Gelehrten zum Hebel beim Handel", quelle: H },
+    { aussage: "Urteil des Gelehrten zu Wertpapierkredit und Margin beim Broker", quelle: H },
+    { aussage: "Urteil des Gelehrten zu Optionen, Futures und Swaps", quelle: H },
+    { aussage: "Einzelprüfung der Aktien meiner Liste durch Musaffa nach Kriterien auf Basis von AAOIFI", quelle: "Halal-Screening von Musaffa, Einzelprüfung der Aktien", stand: "01.11.2026" },
+    { aussage: "Guthabenzins 0,00 Prozent auf dem Verrechnungskonto bei S Broker", quelle: "Preisübersicht von S Broker", url: "https://www.sbroker.de/handel/preisuebersicht", stand: "19.09.2026" },
+  ],
+  "girokonto-ohne-zinsen": [
+    { aussage: "Urteil des Gelehrten zu Tagesgeld, Festgeld und Sparbuch mit festem Zinssatz", quelle: H },
+    { aussage: "Urteil des Gelehrten zum Girokonto bei einer normalen Bank und zur fehlenden Alternative", quelle: H },
+    { aussage: "Positionen des Gelehrten zu Dispozinsen und zum Weggeben von Zinsen", quelle: H },
+    { aussage: "Positionen des Gelehrten zu Boni für Einlagen, Kontoführungsgebühren und Kreditkarten", quelle: H },
+    { aussage: "Das Top-Girokonto der Norisbank zahlt keine Guthabenzinsen, Zinsen gibt es auf dem Top-Zinskonto", quelle: "Preis- und Leistungsverzeichnis der Norisbank", url: "https://www.norisbank.de/dam/norisbank/de/shared/pdf/Preis_und_Leistungsverzeichnis.pdf", stand: "05.11.2026" },
+    { aussage: "Bei Trade Republic laufen Zinsen nur nach eigener Aktivierung in der App", quelle: "Seite von Trade Republic zu Zinsen", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
+    { aussage: "Guthabenzinsen 0,00 Prozent im Jahr auf dem Girokonto der DKB", quelle: "Preis- und Leistungsverzeichnis der DKB", url: "https://dok.dkb.de/pdf/plv_pk_konten.pdf", stand: "20.09.2026" },
+    { aussage: "Zinsen gibt es bei der ING nur auf dem kostenlosen Extra-Konto, nicht auf dem Girokonto", quelle: "Kundenservice zum Girokonto der ING", url: "https://www.ing.de/girokonto/kundenservice/", stand: "20.09.2026" },
+  ],
+  "zinsen-im-islam": [
+    { aussage: "Handel ist erlaubt und Zins verboten in Sure 2 Vers 275", quelle: "Koran, Sure 2, Vers 275 auf quran.com", url: "https://quran.com/2/275", stand: "07.12.2026" },
+    { aussage: "Aufforderung, übrig gebliebenen Zins aufzugeben, in Vers 278", quelle: "Koran, Sure 2, Vers 278 auf quran.com", url: "https://quran.com/2/278", stand: "07.12.2026" },
+    { aussage: "Ankündigung des Krieges und Recht auf das eingesetzte Kapital in Vers 279", quelle: "Koran, Sure 2, Vers 279 auf quran.com", url: "https://quran.com/2/279", stand: "07.12.2026" },
+    { aussage: "Bericht über Zinsnehmer, Zahler, Schreiber und Zeugen", quelle: "Sahih Muslim 1598 auf hadithunlocked.com", url: "https://hadithunlocked.com/muslim:1598", stand: "07.12.2026" },
+    { aussage: "Position des Gelehrten zu Zins als Aufschlag für Zeitaufschub, Verzugsaufschlag und Ratenkauf", quelle: H },
+    { aussage: "Position des Gelehrten zu Zinskonten und zur Weitergabe von Zinsen", quelle: H },
+    { aussage: "Position des Gelehrten zum Bürgen für einen Zinskredit", quelle: H },
+  ],
+  "halal-gold-kaufen": [
+    { aussage: "Urteil des Gelehrten zu Gold als Ribaware, Übergabe (Qabd), Online-Kauf und Altgold", quelle: H },
+    { aussage: "Shariah-Zertifikat für die Gold-ETCs von Royal Mint und Invesco", quelle: "Shariah-Zertifikat von Amanie Advisors zum Invesco Physical Gold ETC", url: "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/fund/ssb-certificate/invesco-physical-gold-and-silver-etc_ssb-certficate_en_2025.pdf", stand: "06.12.2026" },
+    { aussage: "Prüfbericht zu den WisdomTree-Gold-ETCs und zur Abwicklung nach zwei Tagen", quelle: "Prüfbericht des Al-Qalam Shariah Panel vom 22.06.2026", url: "https://www.wisdomtree.eu/-/media/eu-media-files/other-documents/regulatory/sharia-compliant-certificate.pdf", stand: "06.12.2026" },
+    { aussage: "Steuerfreiheit von Gold-Wertpapieren mit Lieferanspruch", quelle: "Bundesfinanzhof, Urteil VIII R 7/17 vom 16.06.2020" },
+    { aussage: "Prüfung des Gold- und Silbersparplans nach AAOIFI-Kriterien", quelle: "Seite Gold Dinar von INAIA", url: "https://www.inaia.finance/en/gold-dinar/", stand: "06.12.2026" },
+    { aussage: "Position des Gelehrten zu Goldsparplänen und zur Abschlussgebühr", quelle: H },
+    { aussage: "Position des Gelehrten zu Zakat auf Gold, 2,5 Prozent und Nisab von 85 Gramm", quelle: H },
+  ],
+  "ist-leasing-haram": [
+    { aussage: "Urteil des Gelehrten zu Leasing als Miete, Haftung und Nebenkosten im Vertrag", quelle: H },
+    { aussage: "Position des Gelehrten zum Auto-Abo als islamische Form des Leasings", quelle: H },
+    { aussage: "Urteil des Gelehrten zur Autofinanzierung über eine Bank und zum Ratenkauf", quelle: H },
+    { aussage: "Position des Gelehrten zu Leasing für Gewerbetreibende im Einzelfall", quelle: H },
+    { aussage: "Abo-Rate und Leasingrate im Beispiel Hyundai IONIQ 5", quelle: "Angebote von MOCEAN und Hyundai Finance", stand: "05.11.2026" },
+  ],
+  "sind-versicherungen-haram": [
+    { aussage: "Urteil des Gelehrten zu freiwilligen Versicherungen und zur Lebensversicherung", quelle: H },
+    { aussage: "Position des Gelehrten zu Pflichtversicherungen und zum Zwang", quelle: H },
+    { aussage: "Position des Gelehrten zur Notlage bei Teilkasko, Vollkasko und Haftpflicht", quelle: H },
+    { aussage: "Einordnung der Versicherung auf Gegenseitigkeit (Takaful) und ihrer Verfügbarkeit in Deutschland", quelle: H },
+  ],
+  "sind-aktien-haram": [
+    { aussage: "Urteil des Gelehrten zu Aktien, Geschäftszweck und Finanzmanagement der Firma", quelle: H },
+    { aussage: "Position des Gelehrten zu den Grenzen für Zinsschulden, Zinsanlagen und verbotene Einnahmen", quelle: H },
+    { aussage: "Urteil des Gelehrten zu Derivaten, Hebel, Margin und Anleihen", quelle: H },
+    { aussage: "Ausgeschlossene Branchen beim Scharia-Fonds Comgest Growth Europe S", quelle: "Verkaufsprospekt der Comgest Growth plc, Fassung vom 31.03.2026, Seite 105", url: "https://www.comgest.com/-/media/feature/data/fund-documentation/2026/05/05/13/02/05054c97-8099-45ed-8746-8618f3e3107f.pdf", stand: "06.11.2026" },
+    { aussage: "Grenze von 5 Prozent für nicht Scharia-konforme Umsätze nach AAOIFI-Standards", quelle: "Verkaufsprospekt der Comgest Growth plc, Seite 106", url: "https://www.comgest.com/-/media/feature/data/fund-documentation/2026/05/05/13/02/05054c97-8099-45ed-8746-8618f3e3107f.pdf", stand: "05.11.2026" },
+  ],
+  "haus-kaufen-ohne-zinsen": [
+    { aussage: "Urteil des Gelehrten zum Baukredit und zur Immobilienfinanzierung in Deutschland", quelle: H },
+    { aussage: "Position des Gelehrten zu Murabaha, Miete mit Kaufende und abnehmender Musharaka", quelle: H },
+    { aussage: "Position des Gelehrten zum Ratenkauf vom Eigentümer und zum Mieten statt Kaufen", quelle: H },
+    { aussage: "Einordnung der Fatwa von 1999 des Europäischen Rats für Fatwa und Forschung", quelle: H },
+    { aussage: "Die KT Bank beschreibt ihr Geschäftsmodell als islamkonform", quelle: "Seite Islamic Banking der KT Bank", url: "https://www.kt-bank.de/ueber-uns/islamic-banking/", stand: "05.12.2026" },
+  ],
+  "halal-kredit": [
+    { aussage: "Urteil des Gelehrten zum Kredit mit Zinsen, auch bei einer 0-Prozent-Finanzierung", quelle: H },
+    { aussage: "Position des Gelehrten zu Ratenkauf, Murabaha und Autofinanzierung durch Banken", quelle: H },
+    { aussage: "Position des Gelehrten zu Kreditkarte und Debitkarte", quelle: H },
+    { aussage: "Position des Gelehrten zu Haus-Ausnahme bei Notlage und zinslosem Darlehen unter Menschen", quelle: H },
+    { aussage: "Durchschnittlicher Zinssatz für Privatkredite im Rechner", quelle: "Deutsche Bundesbank Zinsstatistik zu Konsumentenkrediten", url: "https://api.statistiken.bundesbank.de/rest/data/BBIM1/M.DE.B.A2B.A.R.A.2250.EUR.N", stand: "07.11.2026" },
+  ],
+  "auto-kaufen-ohne-zinsen": [
+    { aussage: "Urteil des Gelehrten zur Autofinanzierung über eine Bank und zur Null-Prozent-Aktion", quelle: H },
+    { aussage: "Position des Gelehrten zu Ratenkauf beim Händler, Murabaha und Gewährleistung", quelle: H },
+    { aussage: "Stand des Gelehrten zu halalen Autofinanzierungen in Deutschland und zum Zertifikat", quelle: H },
+    { aussage: "Position des Gelehrten zu Leasing-Rückläufern, Ballonrate und zinslosem Darlehen", quelle: H },
+  ],
+  "kreditkarte-halal": [
+    { aussage: "Position des Gelehrten zur Debitkarte als Urteil des Kontos und zu ihren Gebühren", quelle: H },
+    { aussage: "Position des Gelehrten zur Kreditkarte, zwei Meinungen und Dringlichkeit", quelle: H },
+    { aussage: "Einordnung des Gelehrten zu Kartenarten, Visa und Mastercard und zu Zinsen bei Teilzahlung", quelle: H },
+  ],
+  "dispo-und-schulden": [
+    { aussage: "Position des Gelehrten zum Dispo als tägliche Zinsschuld und zum Kündigen des Rahmens", quelle: H },
+    { aussage: "Position des Gelehrten zur Ablösung aus eigenem Vermögen und zu festen Abbauschritten", quelle: H },
+    { aussage: "Einordnung des Gelehrten zu Schulden als verpönt und zur Restschuldbefreiung", quelle: H },
+  ],
+  "ratenzahlung-haram": [
+    { aussage: "Urteil des Gelehrten zu Ratenkauf mit festem Preis und zur Finanzierung mit 0 Prozent", quelle: H },
+    { aussage: "Position des Gelehrten zu Aufschlag bei Verzug und zum zinslosen Darlehen von Bekannten", quelle: H },
+    { aussage: "Position des Gelehrten zur Kreditkarte in Raten", quelle: H },
+    { aussage: "Frist von 30 Tagen beim Kauf auf Rechnung", quelle: "AGB Kauf auf Rechnung von Klarna, Version 3.3.0", stand: "16.09.2026" },
+    { aussage: "Bonitätsprüfung und Ratenkauf bei Klarna", quelle: "Hilfeseite Ratenkauf von Klarna", stand: "16.09.2026" },
+    { aussage: "PayPal als Kreditgeber bei der Ratenzahlung", quelle: "Hilfeseite Ratenzahlung von PayPal", stand: "16.09.2026" },
+    { aussage: "Keine Zinsbestimmung bei Bezahlung nach 30 Tagen", quelle: "Bedingungen Bezahlung nach 30 Tagen von PayPal, Stand August 2025", stand: "16.09.2026" },
+  ],
+  "ist-bitcoin-halal": [
+    { aussage: "Vorläufige Sharia-Analyse zu Bitcoin durch drei Gelehrte, keine Fatwa", quelle: "Sharia-Analyse zu Bitcoin des Shariyah Review Bureau", url: "https://shariyah.net/cryptocurrencies/bitcoin/", stand: "01.12.2026" },
+    { aussage: "Sharia-Analyse zu Ethereum des Prüfbüros aus Bahrain", quelle: "Sharia-Analyse zu Ethereum des Shariyah Review Bureau", url: "https://shariyah.net/cryptocurrencies/ethereum/", stand: "01.12.2026" },
+    { aussage: "Einordnung des Gelehrten zu Bitcoin und zu Fatwa-Räten in Ägypten und der Türkei", quelle: H },
+    { aussage: "Urteil des Gelehrten zu Hebel, Margin und Devisenhandel", quelle: H },
+    { aussage: "Urteil des Gelehrten zu Meme-Coins", quelle: H },
+    { aussage: "Position des Gelehrten zu Bitcoin als Währung oder Ware und zur Zakat auf Krypto", quelle: H },
+  ],
+  "trading-forex-cfd": [
+    { aussage: "Begrenzung des Hebels für Privatanleger bei großen Währungspaaren in der EU", quelle: "Pressemitteilung der ESMA vom 27.03.2018", url: "https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors", stand: "06.12.2026" },
+    { aussage: "Anteil der Privatkundenkonten mit Verlust beim CFD Handel von IG", quelle: "Risikohinweis von IG Österreich", url: "https://www.ig.com/at/risikohinweis", stand: "06.12.2026" },
+    { aussage: "Urteil des Gelehrten zum Hebel als Darlehen des Brokers", quelle: H },
+    { aussage: "Urteil des Gelehrten zu CFDs, Leerverkäufen, Futures und Forex als Wette", quelle: H },
+    { aussage: "Einordnung des Gelehrten zu Swap-Gebühr und islamischem Konto", quelle: H },
+    { aussage: "Einordnung des Gelehrten zu Daytrading und Suchtverhalten beim Anlegen", quelle: H },
+  ],
+  "zakat": [
+    { aussage: "Einordnung des Gelehrten zu Zakat als dritter Säule und als Pflicht im Unterschied zur Sadaqa", quelle: H },
+    { aussage: "Positionen des Gelehrten zu Nisab, Mondjahr und Satz der Zakat", quelle: H },
+    { aussage: "Position des Gelehrten zu Girokonto, Finanzwerten und dem Zeitpunkt der Zahlung", quelle: H },
+    { aussage: "Position des Gelehrten zu den Empfängern der Zakat ohne Staat", quelle: H },
+    { aussage: "Goldpreis als Terminkurs für den Nisab in Euro", quelle: "Yahoo Finance, Gold-Terminkontrakt GC=F", url: "https://finance.yahoo.com/quote/GC%3DF/", stand: "06.12.2026" },
+    { aussage: "Silberpreis als Terminkurs für den Nisab in Euro", quelle: "Yahoo Finance, Silber-Terminkontrakt SI=F", url: "https://finance.yahoo.com/quote/SI%3DF/", stand: "06.12.2026" },
+  ],
+  "spenden-im-islam": [
+    { aussage: "Position des Gelehrten zu Sadaqa als freiwilliger Tat ohne feste Höhe, anders als die Zakat", quelle: H },
+    { aussage: "Aussagen des Gelehrten zu Ikhlas, Reinigung und zur Frage, ob Spenden ärmer machen", quelle: H },
+    { aussage: "Aussagen des Gelehrten zu Geiz, zwei Challenges und zum Spenden ohne Nachrechnen", quelle: H },
+    { aussage: "Position des Gelehrten zu gespendetem Zinsgeld", quelle: H },
+    { aussage: "Vers über die Stufe der Güte, die man durch Ausgaben von dem erreicht, was man liebt", quelle: "Koran, Sure 3, Vers 92, auf quran.com", url: "https://quran.com/3/92", stand: "07.12.2026" },
+  ],
+  "zakat-auf-aktien-etf-krypto": [
+    { aussage: "Position des Gelehrten zu Krypto, Währung oder Handelsware, und zum Satz von 2,5 Prozent", quelle: H },
+    { aussage: "Position des Gelehrten zu vollständigem Eigentum und zum Girokonto", quelle: H },
+    { aussage: "Positionen des Gelehrten zu Mondjahr, Stichtag und früher oder später Zahlung", quelle: H },
+    { aussage: "Position des Gelehrten zu Empfängern ohne Staat und zu falsch gegebener Zakat", quelle: H },
+  ],
+  "nisab": [
+    { aussage: "Position des Gelehrten zu Nisab in Gold und Silber und zu den Rechtsschulen", quelle: H },
+    { aussage: "Positionen des Gelehrten zu Stichtag, Mondjahr, Zeitpunkt der Zahlung und Satz der Zakat", quelle: H },
+    { aussage: "Position des Gelehrten zum Unterschreiten des Nisab durch einen gestiegenen Goldpreis", quelle: H },
+    { aussage: "Position des Gelehrten zu den Empfängern der Zakat und zu falsch gegebener Zakat", quelle: H },
+    { aussage: "Goldpreis als Terminkurs für den Nisab in Euro", quelle: "Yahoo Finance, Gold-Terminkontrakt GC=F", url: "https://finance.yahoo.com/quote/GC%3DF/", stand: "06.12.2026" },
+    { aussage: "Silberpreis als Terminkurs für den Nisab in Euro", quelle: "Yahoo Finance, Silber-Terminkontrakt SI=F", url: "https://finance.yahoo.com/quote/SI%3DF/", stand: "06.12.2026" },
+  ],
+  "erbe": [
+    { aussage: "Position des Gelehrten zu festen Erbanteilen in der Sure an-Nisa und zur 2 zu 1 Regel", quelle: H },
+    { aussage: "Position des Gelehrten zur Reihenfolge Bestattung, Schulden, Testament bis zu einem Drittel", quelle: H },
+    { aussage: "Position des Gelehrten zu Testament an Haupterben und zu offener Zakat im Todesfall", quelle: H },
+    { aussage: "Regelung zum Pflichtteil von Abkömmlingen, Eltern und Ehegatten", quelle: "Bürgerliches Gesetzbuch, § 2303", url: "https://www.gesetze-im-internet.de/bgb/__2303.html", stand: "06.12.2026" },
+    { aussage: "Form des handschriftlichen Testaments mit Ort und Datum", quelle: "Bürgerliches Gesetzbuch, § 2247", url: "https://www.gesetze-im-internet.de/bgb/__2247.html", stand: "06.12.2026" },
+    { aussage: "Notarielle Beurkundung beim Verzicht auf den Pflichtteil", quelle: "Bürgerliches Gesetzbuch, § 2348", url: "https://www.gesetze-im-internet.de/bgb/__2348.html", stand: "06.12.2026" },
+    { aussage: "Anwendbares Erbrecht nach gewöhnlichem Aufenthalt und Möglichkeit der Rechtswahl", quelle: "Verordnung (EU) Nr. 650/2012, Artikel 21 und 22", url: "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32012R0650", stand: "06.12.2026" },
+  ],
+  "sukuk": [
+    { aussage: "Einordnung des Gelehrten zu Sukuk als Alternative zur Anleihe mit Anteil am Projekt", quelle: H },
+    { aussage: "Position des Gelehrten zu Anleihen als Darlehen mit Zins und zum Handel mit dem Schuldschein", quelle: H },
+    { aussage: "Feststellung von Muhammad Taqi Usmani zu Sukuk im Jahr 2008", quelle: "Gulf News, Artikel vom Juni 2008 zu Muhammad Taqi Usmani und Sukuk", url: "https://gulfnews.com/business/markets/sukuk-should-be-equity-instruments-1.110624", stand: "06.12.2026" },
+    { aussage: "Prüfstelle des Sukuk-Fonds iShares USD Sukuk UCITS ETF", quelle: "Verkaufsprospekt der iShares II plc", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf", stand: "06.12.2026" },
+    { aussage: "Prüfstelle des Sukuk-Fonds Xtrackers II Salam USD Global Aggregate Sukuk", quelle: "Verkaufsprospekt der Xtrackers II, Anhang zum Salam-Sukuk-ETF", url: "https://etf.dws.com/download/asset/338a9b54-af7b-4d09-ad33-9bcaacb30ac5", stand: "06.12.2026" },
+    { aussage: "Prüfstelle des Sukuk-Fonds BNP Paribas Islamic Fund Hilal Income", quelle: "Halbjahresbericht des BNP Paribas Islamic Fund zum 30.06.2020", url: "https://fondsdocs.edisoft.de/getDoc.php?d=99-65740-12", stand: "06.12.2026" },
+  ],
+  "gharar": [
+    { aussage: "Definition des Gelehrten von Gharar als unbekannte Komponente im Tauschvertrag", quelle: H },
+    { aussage: "Einordnung des Gelehrten zu Glücksspiel als extremster Form von Gharar und zum Wort Maysir", quelle: H },
+    { aussage: "Einordnung des Gelehrten zu Versicherungsverträgen, Pflichtversicherungen und Dringlichkeit", quelle: H },
+    { aussage: "Urteil des Gelehrten zu Derivaten wie Futures, Optionen und Swaps", quelle: H },
+  ],
+  "haeufige-fehler": [
+    { aussage: "Positionen des Gelehrten zu Dispo, Zinsen auf dem Konto und Prämien der Bank", quelle: H },
+    { aussage: "Positionen des Gelehrten zu Stichtag im islamischen Kalender und Zeitpunkt der Zakat", quelle: H },
+    { aussage: "Position des Gelehrten zu Haram-Geld aus Erträgen, das Aktionäre abführen", quelle: H },
+    { aussage: "Aussage des Gelehrten zur Streuung der Anlage", quelle: H },
+  ],
+  "ertraege-reinigen": [
+    { aussage: "Position des Gelehrten zu Zinsen auf dem Konto und zur Verwendung des weitergegebenen Geldes", quelle: H },
+    { aussage: "Position des Gelehrten zu Haram-Einkünften der Firma und zur Berechnung je Aktie", quelle: H },
+    { aussage: "Grenzen des AAOIFI-Standards von 2006 für unreine Einnahmen, wie der Gelehrte sie nennt", quelle: H },
+    { aussage: "Spende nicht erlaubter Ertragsanteile bei den vier iShares ETFs der Liste", quelle: "Verkaufsprospekt der iShares II plc vom 21.09.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf", stand: "06.12.2026" },
+    { aussage: "Rechner für die Reinigung in der Preistabelle von Musaffa", quelle: "Preistabelle von Musaffa", url: "https://musaffa.com/pricing", stand: "27.09.2026" },
+    { aussage: "Ausweis des Anteils nicht konformer Einnahmen in der App Zoya", quelle: "Zoya, Leitfaden zur Reinigung von Aktien", url: "https://blog.zoya.finance/stock-purification-guide/", stand: "26.09.2026" },
+  ],
+  "maysir": [
+    { aussage: "Definition des Gelehrten von Maysir mit Einsatz, Zufall und einem leer ausgehenden Teilnehmer", quelle: H },
+    { aussage: "Einordnung des Gelehrten zu Lotterien, Spielotheken und Wetten als Glücksspiel", quelle: H },
+    { aussage: "Urteil des Gelehrten zu Optionen, Futures, CFDs, Forex und Wetten auf fallende Kurse", quelle: H },
+    { aussage: "Einordnung des Gelehrten zu Aktienkauf, Suchtverhalten und Versicherungen", quelle: H },
+  ],
+};
+
+/** Die Quellen eines Beitrags; ein unbekannter Schlüssel ist ein Fehler, damit kein Beitrag ohne Liste erscheint. */
+export const quellenVon = (slug: string): QuellenEintrag[] => {
+  const e = BEITRAG_QUELLEN[slug];
+  if (!e) throw new Error(`Keine Quellen für den Beitrag ${slug}`);
+  return e;
+};

@@ -4,8 +4,9 @@ import { ArrowRight, Check, ChevronDown, Facebook, Instagram, Link2, Linkedin, Y
 import eliasPortrait from "@/assets/elias-autor.webp";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
 import { TOP3_ZIEL } from "@/config/top3Ziel";
-import { BIO, Etikett, GOOGLE_QUELLE, INSTAGRAM, LINKEDIN, SITE, Titelbild, YOUTUBE } from "@/components/blog/bausteine";
+import { BIO, Etikett, ExternLink, GOOGLE_QUELLE, INSTAGRAM, LINKEDIN, SITE, Titelbild, YOUTUBE } from "@/components/blog/bausteine";
 import { ANBIETER_LOGOS } from "@/data/anbieterLogos";
+import type { QuellenEintrag } from "@/data/beitragQuellen";
 import { BROKER_KARTEN, type BrokerKarte } from "@/data/brokerFreebie";
 import { BROKER_PLAETZE } from "@/data/brokerSeitePlaetze";
 import { depotAnzahl, depotOhneZinsen, depotReihe, depotVorn } from "@/data/depotRatgeber";
@@ -1797,4 +1798,49 @@ export const GoogleKastenRuhig = ({ className }: { className?: string } = {}) =>
       Hinzufügen <span aria-hidden>→</span>
     </span>
   </a>
+);
+
+/* ------------------------------------------------------------------ */
+/* Quellen am Ende des Beitrags (SEO115-11)                            */
+/* ------------------------------------------------------------------ */
+
+/** Eintrag der Liste „Quellen“ (Typ und Daten in src/data/beitragQuellen.ts): eine Aussage des Beitrags und die Quelle, aus der sie kommt. */
+export type { QuellenEintrag };
+
+const istGelehrter = (e: QuellenEintrag) => /^Sheikh /.test(e.quelle);
+
+/**
+ * Zitierte Quellen fürs Artikel-Schema (`citation` am BlogPosting): nur Einträge mit öffentlicher Adresse, je Adresse einmal.
+ * Gelehrte tauchen hier nie auf, sie haben keine Adresse.
+ */
+export const quellenZitate = (eintraege: QuellenEintrag[]) => {
+  const gesehen = new Set<string>();
+  const zitate = eintraege
+    .filter((e) => e.url && !gesehen.has(e.url) && gesehen.add(e.url))
+    .map((e) => ({ "@type": "CreativeWork", name: e.quelle, url: e.url }));
+  return zitate.length > 0 ? zitate : undefined;
+};
+
+/**
+ * Abschnitt „Quellen“ am Ende eines Beitrags (H2, normaler Fließtext in Größe und Farbe, kein Kleingedrucktes): je Zeile „Aussage: Quelle (Stand)“.
+ * Der Link steht nur, wo die Quelle ein öffentliches Dokument ist. Nennt die Liste einen Gelehrten, sagt ein Satz, dass er Quelle einer Aussage ist und nicht
+ * Mitwirkender des Beitrags (Elias SEO115-11: „nicht so tun, als wäre es sein Beitrag“).
+ */
+export const Quellen = ({ eintraege }: { eintraege: QuellenEintrag[] }) => (
+  <section id="quellen" data-vorlage="quellen">
+    <H2 id="quellen-liste">Quellen</H2>
+    <Fliesstext>
+      <p>Diese Aussagen dieses Beitrags kommen aus diesen Quellen.</p>
+      <ul>
+        {eintraege.map((e) => (
+          <li key={`${e.aussage}|${e.quelle}`}>
+            {e.aussage}:{" "}
+            {e.url ? <ExternLink href={e.url}>{e.quelle}</ExternLink> : e.quelle}
+            {e.stand ? ` (${/^Stand/.test(e.stand) ? e.stand : `Stand ${e.stand}`})` : ""}
+          </li>
+        ))}
+      </ul>
+      {eintraege.some(istGelehrter) && <p>Gelehrte stehen hier als Quelle einzelner Aussagen.</p>}
+    </Fliesstext>
+  </section>
 );

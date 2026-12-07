@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import SpendenImIslam, { DATEN_AUSSAGEN, FRAGEN, LINKTEXT, META, TITEL, TITLE_TAG } from "./SpendenImIslam";
 import { TITEL as ZAKAT_TITEL } from "./Zakat";
-import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeKopf, pruefeSchema, routeDa } from "./wissenPruefung";
+import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeKopf, pruefeSchema, routeDa, ohneQuellen, pruefeQuellenGelehrte, quellenText } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Bau-Helfer N3, Zeile N16: /blog/spenden-im-islam im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4, Aufruf zum Zakat Rechner. */
 describe("/blog/spenden-im-islam", () => {
@@ -156,7 +156,7 @@ describe("/blog/spenden-im-islam", () => {
     expect(t).not.toMatch(/einfach erklärt/i);
     expect(t).not.toMatch(/ist haram|ist halal|ist verboten|ist erlaubt/i);
     expect(t).not.toContain("keine Fatwa");
-    expect(t).toContain("Gelehrtenquelle: Sheikh Ibrahim Hourani.");
+    expect(quellenText(c)).toContain("Sheikh Ibrahim Hourani, ilmCast");
   });
 
   it("Zuschreibung: kein nacktes Ja oder Nein, jedes religiöse Urteil bleibt einem Gelehrten zugeschrieben", () => {
@@ -174,12 +174,13 @@ describe("/blog/spenden-im-islam", () => {
     }
   });
 
-  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Quellenzeile (SEO110-03)", () => {
+  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Liste Quellen mit Name und Werk (SEO110-03, SEO115-11)", () => {
     const c = zeige();
-    const t = nb(c.textContent);
+    const t = ohneQuellen(c);
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast, Folge/);
-    expect((t.split("Gelehrtenquelle: Sheikh Ibrahim Hourani.").join("").match(/Hourani/g) ?? []).length).toBeLessThanOrEqual(1);
+    expect((t.match(/Hourani/g) ?? []).length).toBeLessThanOrEqual(1);
     for (const f of FRAGEN) expect([f.antwort].flat().join(" "), f.frage).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d/);
+    pruefeQuellenGelehrte(c);
   });
 
   it("Gestrichen: kein „Je mehr … desto besser“, kein Hadith „Kein Besitz hat sich verringert“, in Text, Kurz gesagt, FAQ und Schema", () => {

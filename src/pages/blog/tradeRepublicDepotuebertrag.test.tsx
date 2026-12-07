@@ -71,6 +71,7 @@ describe("/blog/trade-republic-depotuebertrag", () => {
       "Kündigst du Trade Republic danach?",
       "Typische Fehler beim Übertrag",
       "Häufige Fragen",
+      "Quellen",
     ]);
     expect([...c.querySelectorAll('[data-vorlage="beitragstext"] h3')].map((h) => h.textContent).filter((t) => /^Schritt \d/.test(t ?? "")).length).toBe(5);
     const fragen = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].map((h) => h.textContent);

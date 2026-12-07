@@ -5,7 +5,7 @@ import ErtraegeReinigen, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W5, Zeile L48: /blog/ertraege-reinigen im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. */
 describe("/blog/ertraege-reinigen", () => {
@@ -146,9 +146,11 @@ describe("/blog/ertraege-reinigen", () => {
     expect(nb(h.parentElement!.querySelector("p")!.textContent)).toMatch(/^An Arme, etwa als Essen und Trinken/);
   });
 
-  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Quellenzeile (SEO110-03)", () => {
-    const t = nb(zeige().textContent);
+  it("Hourani sparsam (SEO110-01): keine Folge, keine Zeitangabe im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Liste Quellen mit Name und Werk (SEO110-03, SEO115-11)", () => {
+    const c = zeige();
+    const t = ohneQuellen(c);
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast, Folge/);
-    expect((t.split("Gelehrtenquelle: Sheikh Ibrahim Hourani.").join("").match(/Hourani/g) ?? []).length).toBeLessThanOrEqual(1);
+    expect((t.match(/Hourani/g) ?? []).length).toBeLessThanOrEqual(1);
+    pruefeQuellenGelehrte(c);
   });
 });

@@ -12,6 +12,8 @@ import {
   faqSchema,
   topDrei,
   type Frage,
+  Quellen,
+  quellenZitate,
 } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
@@ -39,6 +41,9 @@ import { fotoDa } from "@/lib/blogFotos";
 import { Base44AppBilder } from "@/components/blog/appBilderPaar";
 import { VIDEO_DEPOT_EROEFFNEN } from "@/data/blogVideos";
 import { beitragName } from "@/data/wissenBeitraege";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("halal-investieren");
 
 /**
  * D7 „Halal investieren in 2026: der komplette Guide für Anfänger“, erstes Muster der Art „Kompletter Guide“ (SEO103 Nacht, 04.12.2026).
@@ -250,6 +255,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
       video: { "@id": `${URL_VOLL}#video` },
     },
     {
@@ -611,6 +617,7 @@ const HalalInvestieren = () => (
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

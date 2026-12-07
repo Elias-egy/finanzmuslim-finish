@@ -26,6 +26,8 @@ import {
   faqSchema,
   topDrei,
   type Frage,
+  Quellen,
+  quellenZitate,
 } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
@@ -62,6 +64,9 @@ import {
   sparplanAnzahl,
   type EtfEintrag,
 } from "@/data/halalEtfListe";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("halal-etf");
 
 /**
  * „Halal ETF 2026: die 7 besten im ganzen Überblick“ (vor Runde 4: die 8 besten), Umbau SEO100 am 03.12.2026: die Bestenliste eins zu eins nach
@@ -375,6 +380,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
       video: { "@id": `${URL_VOLL}#video` },
     },
     {
@@ -907,6 +913,7 @@ const HalalEtf = () => {
           <H2 id={H.fragen.id}>{H.fragen.text}</H2>
           <FragenOffen fragen={FRAGEN} />
         </section>
+        <Quellen eintraege={QUELLEN_LISTE} />
       </Base44Seite>
     </main>
   );

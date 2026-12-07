@@ -5,7 +5,7 @@ import Maysir, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W5, Zeile L39: /blog/maysir im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. */
 describe("/blog/maysir", () => {
@@ -136,9 +136,11 @@ describe("/blog/maysir", () => {
     expect(nb(c.textContent)).toContain("Der Betrag im Bild ist ein erfundenes Beispiel.");
   });
 
-  it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im sichtbaren Text, der Name höchstens einmal im Text, sonst nur in der Quellenzeile (SEO110-03)", () => {
-    const t = nb(zeige().textContent);
+  it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im Text, der Name höchstens einmal im Text, sonst nur in der Liste Quellen mit Name und Werk (SEO110-03, SEO115-11)", () => {
+    const c = zeige();
+    const t = ohneQuellen(c);
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast/);
-    expect(t.split("Gelehrtenquelle: Sheikh Ibrahim Hourani.").join("").split("Hourani").length - 1).toBeLessThanOrEqual(1);
+    expect(t.split("Hourani").length - 1).toBeLessThanOrEqual(1);
+    pruefeQuellenGelehrte(c);
   });
 });

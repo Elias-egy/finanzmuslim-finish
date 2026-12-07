@@ -59,7 +59,7 @@ describe("/blog/trading-forex-cfd", () => {
     const c = zeige();
     const h = [...c.querySelectorAll('[data-vorlage="beitragstext"] h2, [data-vorlage="beitragstext"] h3')].map((x) => x.textContent ?? "");
     const h2 = [...c.querySelectorAll('[data-vorlage="beitragstext"] h2')].map((x) => x.textContent ?? "");
-    for (const t of h2) expect(t === "Kurz gesagt" || t.startsWith("Häufige Fragen") || t.endsWith("?"), t).toBe(true);
+    for (const t of h2) expect(t === "Kurz gesagt" || t.startsWith("Häufige Fragen") || t === "Quellen" || t.endsWith("?"), t).toBe(true);
     for (const t of ["Ist Trading haram?", "Wo kann ich als Muslim traden?", "Ist Forex halal?", "Sind CFDs haram?", "Ist Daytrading haram?"]) expect(h2, t).toContain(t);
     expect(h.length).toBeGreaterThan(10);
   });

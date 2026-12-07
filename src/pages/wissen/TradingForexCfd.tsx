@@ -12,6 +12,8 @@ import {
   faqSchema,
   topDrei,
   type Frage,
+  Quellen,
+  quellenZitate,
 } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
@@ -32,6 +34,9 @@ import { anlageVon, etfListe } from "@/data/halalEtfListe";
 import { anzahl, depotAnzahl } from "@/data/depotRatgeber";
 import { IlluHebel } from "@/components/illu";
 import { beitragName } from "@/data/wissenBeitraege";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("trading-forex-cfd");
 
 /**
  * /blog/trading-forex-cfd, Erklärer „Ist Trading haram?“ im neuen Design (Nacht SEO107, 06.12.2026, Bau-Helfer W3, Bauliste L27).
@@ -235,6 +240,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "Depot", rubrikZiel: DEPOT, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
@@ -633,6 +639,7 @@ const TradingForexCfd = () => (
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

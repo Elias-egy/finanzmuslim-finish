@@ -144,8 +144,9 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
       "Für wen passt die Norisbank?",
       "Welche Alternativen zur Norisbank gibt es?",
       "Häufige Fragen",
+      "Quellen",
     ]);
-    for (const t of h2.slice(1, -1)) expect(t!.endsWith("?"), t!).toBe(true);
+    for (const t of h2.slice(1, -2)) expect(t!.endsWith("?"), t!).toBe(true);
     expect([...c.querySelectorAll("h3[id]")].map((h) => h.textContent)).toEqual(["Was Kunden loben", "Was Kunden kritisieren"]);
     for (const h of c.querySelectorAll("h2")) {
       if (!(h.textContent ?? "").endsWith("?")) continue;

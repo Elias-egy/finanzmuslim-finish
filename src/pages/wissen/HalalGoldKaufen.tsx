@@ -13,7 +13,7 @@ import { edelmetallAnzeige } from "@/data/anzeige/edelmetall";
 import { EDELMETALL_FINANZ_MAX } from "@/data/finanzMax";
 import nisab from "@/data/nisab.json";
 import { BIO, Etikett, euro, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -32,6 +32,9 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { beitragName } from "@/data/wissenBeitraege";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("halal-gold-kaufen");
 
 /**
  * /blog/halal-gold-kaufen, Umbau in die Form „Bestenliste und Vergleich“ im neuen Design (SEO107 Nacht, 06.12.2026, Helfer W1, Zeile L12 der Bauliste,
@@ -259,6 +262,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
     },
     {
       "@type": "ItemList",
@@ -871,6 +875,7 @@ const HalalGoldKaufen = () => (
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

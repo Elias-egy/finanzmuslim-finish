@@ -8,7 +8,7 @@ import { depotAnzahl } from "@/data/depotRatgeber";
 import { edelmetallAnzeige } from "@/data/anzeige/edelmetall";
 import { EDELMETALL_FINANZ_MAX } from "@/data/finanzMax";
 import { rangfolge } from "@/lib/rangfolge";
-import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { nb, ohneQuellen, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W1, Zeile L12: /blog/halal-gold-kaufen im Muster Bestenliste und Vergleich nach 05-system.md Abschnitt 3.1 und 4. */
 const NR1 = rangfolge(edelmetallAnzeige, "edelmetall", { finanzMax: EDELMETALL_FINANZ_MAX }).gerankt[0].anbieter;
@@ -131,7 +131,7 @@ describe("/blog/halal-gold-kaufen", () => {
 
   it("Religiöse Aussagen: kein Gelehrter mit Namen, keine Nummer 1 als Urteil, Gelehrte unterschiedlich bei Gold im Depot", () => {
     const c = zeige();
-    const t = nb(c.querySelector('[data-vorlage="beitragstext"]')!.textContent);
+    const t = ohneQuellen(c.querySelector('[data-vorlage="beitragstext"]') as HTMLElement);
     expect(t).not.toMatch(/Hourani|Ibn Abidin|Usmani/);
     expect(t).not.toMatch(/Nummer 1|Nr\. 1/);
     expect(t).toContain("sehen Gelehrte unterschiedlich");

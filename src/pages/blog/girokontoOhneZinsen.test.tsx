@@ -13,7 +13,7 @@ import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { GIRO, MATCH_ZIEL_KONTO, NR_EINS, giroAnzahl, tabellenZeile, zinsKurz } from "@/pages/blog/bankDaten";
 import { PASST_ZU_KONTO } from "@/pages/blog/bankZeilen";
-import { nb, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { nb, ohneQuellen, pruefeQuellenGelehrte, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
 
 const ANDERE_BANKEN = /KT Bank|Norisbank|BBBank|Consorsbank|Trade Republic|DKB|Revolut|N26|Sparkasse|ING|Commerzbank|S Broker|Scalable/;
 /** Seiten, die erst mit Elias' eigenem Test live gehen (KT Bank, Norisbank) oder nie (Traders Place): Elias SEO108-01, w4. */
@@ -184,7 +184,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
 
   it("Religiöse Aussagen: die Sätze der alten Fassung stehen, Hourani mit Namen nur bei klaren Urteilen, ohne Folge und Minuten, ohne Anbieter im Absatz", () => {
     const c = zeige();
-    const t = nb(text(c).textContent);
+    const t = ohneQuellen(text(c) as HTMLElement);
     // alte Fassung (git c9296714), wörtlich oder wie in W1 nach Prüfung P4
     for (const alt of [
       "Gibt es keine ernsthafte Alternative für das, was du brauchst, gilt das Konto nicht als verboten, aber auch nicht als guter Zustand.",
@@ -214,8 +214,9 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     expect(t.indexOf(neu[1])).toBeLessThan(t.indexOf(neu[2]));
     expect(t.indexOf(neu[2])).toBeLessThan(t.indexOf(neu[3]));
     expect(HOURANI).toBe("Sheikh Ibrahim Hourani");
-    // SEO110-03: ein wörtliches Zitat mit Namen (normale Bank), sonst „Gelehrte“; der Name steht unten in der Quellenzeile
-    expect((t.split("Gelehrtenquelle: Sheikh Ibrahim Hourani.").join("").match(/Hourani/g) ?? []).length).toBe(1);
+    // SEO110-03: ein wörtliches Zitat mit Namen (normale Bank), sonst „Gelehrte“; der Name steht unten in der Liste Quellen (SEO115-11)
+    expect((t.match(/Hourani/g) ?? []).length).toBe(1);
+    pruefeQuellenGelehrte(c);
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ilmCast/);
     expect(t).not.toMatch(/\(\s*Sheikh|Hourani\s*\)/);
     for (const p of text(c).querySelectorAll("p, li")) {

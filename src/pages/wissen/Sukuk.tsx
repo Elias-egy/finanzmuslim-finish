@@ -12,6 +12,8 @@ import {
   faqSchema,
   topDrei,
   type Frage,
+  Quellen,
+  quellenZitate,
 } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
@@ -34,6 +36,9 @@ import { kostenKurz } from "@/data/kostenKurz";
 import { IlluSukuk } from "@/components/illu";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { beitragName } from "@/data/wissenBeitraege";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("sukuk");
 
 /**
  * /blog/sukuk, Wissensbeitrag „Sukuk“ im neuen Design (Nacht SEO107, 06.12.2026, Bau-Helfer W3, Bauliste L29).
@@ -232,6 +237,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "Depot", rubrikZiel: DEPOT, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
@@ -556,6 +562,7 @@ const Sukuk = () => (
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

@@ -62,7 +62,7 @@ describe("/blog/sukuk", () => {
   it("jede H2 ist eine Frage oder „Kurz gesagt“, die Nebenwörter stehen als H2", () => {
     const c = zeige();
     const h2 = [...c.querySelectorAll('[data-vorlage="beitragstext"] h2')].map((h) => h.textContent ?? "");
-    for (const t of h2) expect(t === "Kurz gesagt" || t.startsWith("Häufige Fragen") || t.endsWith("?"), t).toBe(true);
+    for (const t of h2) expect(t === "Kurz gesagt" || t.startsWith("Häufige Fragen") || t === "Quellen" || t.endsWith("?"), t).toBe(true);
     expect(h2).toContain("Was ist Sukuk?");
     expect(h2).toContain("Was ist der Unterschied zwischen Sukuk und Anleihe?");
   });

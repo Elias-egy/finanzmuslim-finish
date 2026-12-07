@@ -13,6 +13,8 @@ import {
   faqSchema,
   topDrei,
   type Frage,
+  Quellen,
+  quellenZitate,
 } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
@@ -41,6 +43,9 @@ import { anlageVon } from "@/data/halalEtfListe";
 import { UNABHAENGIG_SATZ } from "@/data/reihenfolgeText";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { kreditKurz, kreditSache, zinsHinweis } from "@/data/zinsHinweise";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("trade-republic-depotuebertrag");
 
 /**
  * Titel, Fassung 4 nach Elias' Wahl SEO99-13 (02.12.2026, raw/2026-12-02-elias-seo99-13-werkstatt-wahl-…md): Hauptwort vorn, dahinter
@@ -379,6 +384,7 @@ export const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: RUBRIK.rubrik, rubrikZiel: RUBRIK.ziel, titel: TITEL, url: URL_VOLL }),
@@ -751,6 +757,7 @@ const TradeRepublicDepotuebertrag = () => (
         <H2 id="haeufige-fragen">Häufige Fragen</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

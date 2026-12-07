@@ -30,6 +30,8 @@ import {
   faqSchema,
   topDrei,
   type Frage,
+  Quellen,
+  quellenZitate,
 } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
@@ -49,6 +51,9 @@ import { depotAnzahl } from "@/data/depotRatgeber";
 import { ANKER_GIRO, GIRO } from "@/pages/blog/bankDaten";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { beitragName } from "@/data/wissenBeitraege";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("sind-versicherungen-haram");
 
 /**
  * /blog/sind-versicherungen-haram, Umbau in die Form „Guide“ im neuen Design (SEO107 Nacht, 06.12.2026, Helfer W1, Zeile L07 der Bauliste, Blatt
@@ -412,6 +417,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
       video: { "@id": `${URL_VOLL}#video` },
     },
     {
@@ -942,6 +948,7 @@ const IstVersicherungHaram = () => (
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

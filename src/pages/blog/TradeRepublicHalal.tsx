@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import Seo from "@/components/Seo";
 import { BIO, ExternLink, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -29,6 +29,9 @@ import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDe
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { fotoDa } from "@/lib/blogFotos";
 import { beitragName } from "@/data/wissenBeitraege";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("trade-republic-halal");
 
 /**
  * C5 „Ist Trade Republic halal? Erfahrungen 2026 mit Zinsen, Kosten und Halal ETFs“, erstes Muster der Art „Erfahrung und Deep Dive“ (SEO103 Nacht, 04.12.2026).
@@ -439,6 +442,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
     },
     // B3 (Prüfung 8, M2): die Alternativen als Liste in der Reihenfolge des Depot-Vergleichs, wie auf der alten Seite.
     ...(DATEN_AUSSAGEN.nichtPlatzEins
@@ -826,6 +830,7 @@ const TradeRepublicHalal = () => (
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

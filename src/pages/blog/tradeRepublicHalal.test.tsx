@@ -79,6 +79,7 @@ describe("/blog/trade-republic-halal", () => {
       "Was ist eine gute Trade Republic Alternative für Muslime?",
       "Fazit",
       "Häufige Fragen zu Trade Republic und halal",
+      "Quellen",
     ]);
     expect(c.textContent).not.toMatch(/Meine Erfahrung|Was Nutzer sagen/);
   });

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -50,6 +50,9 @@ import {
   zinsKurz,
 } from "./bankDaten";
 import { KT_FILIALEN, KT_FILIALEN_QUELLE, OHNE_ZINS_UND_DISPO, PASST_ZU_KONTO, abhebenKurz, dispoKurz, ktExtraSaetze } from "./bankZeilen";
+import { quellenVon } from "@/data/beitragQuellen";
+
+const QUELLEN_LISTE = quellenVon("islamische-bank-deutschland");
 
 /**
  * /blog/islamische-bank-deutschland, neu gebaut am 06.12.2026 (SEO108, Bau-Helfer A) aus dem Entwurf der Hauptsitzung
@@ -158,7 +161,7 @@ const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
 const DATEN_STAND = "06.12.2026";
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
 const RECHTSHINWEIS =
-  "Die Reihenfolge folgt unserem Girokonto-Vergleich. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
+  "Die Reihenfolge folgt unserem Girokonto-Vergleich.";
 
 /** Überschriften in Elias' Reihenfolge (SEO108-01). Keine Überschrift wiederholt eine andere. */
 export const H = {
@@ -365,6 +368,7 @@ const graph = () => ({
       datePublished: VEROEFFENTLICHT.iso,
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
+      citation: quellenZitate(QUELLEN_LISTE),
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "", titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
@@ -640,6 +644,7 @@ const IslamischeBankDeutschland = () => (
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );

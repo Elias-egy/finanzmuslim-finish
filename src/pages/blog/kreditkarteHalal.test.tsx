@@ -66,7 +66,7 @@ describe("/blog/kreditkarte-halal", () => {
     const c = zeige();
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     const h2 = [...text.querySelectorAll("h2")].map((h) => h.textContent ?? "");
-    for (const t of h2) expect(t === "Kurz gesagt" || t.startsWith("Häufige Fragen") || t.endsWith("?"), t).toBe(true);
+    for (const t of h2) expect(t === "Kurz gesagt" || t.startsWith("Häufige Fragen") || t === "Quellen" || t.endsWith("?"), t).toBe(true);
     expect(h2).toContain("Brauche ich als Muslim eine Kreditkarte, oder reicht eine Debitkarte?");
     expect(h2).toContain("Ist eine Kreditkarte haram?");
     for (const p of text.querySelectorAll("p")) {

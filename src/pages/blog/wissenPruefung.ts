@@ -87,12 +87,16 @@ export const pruefeAntwortZuerst = (c: HTMLElement, o: { hauptwort: string; name
   expect(davor / gesamt, `Money Page nach ${Math.round((davor / gesamt) * 100)} % des Textes`).toBeLessThan(0.34);
 };
 
-/** Überschriften und Absätze: jede H2 außer „Kurz gesagt“ eine Frage, darunter der erste Satz unter 300 Zeichen, Absätze höchstens 240, keine verbotenen Wörter, keine Gedankenstriche. */
+/** Überschriften und Absätze: jede H2 außer „Kurz gesagt“, „Häufige Fragen“ und „Quellen“ eine Frage, darunter der erste Satz unter 300 Zeichen, Absätze höchstens 240, keine verbotenen Wörter, keine Gedankenstriche. */
 export const pruefeAufbau = (c: HTMLElement, o: { h2: string[]; fragenWoertlich: string[] }) => {
-  expect([...c.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(o.h2);
+  // SEO115-11: jeder Beitrag endet mit der H2 „Quellen“ (keine Frage, steht nicht in den Listen der Tests)
+  // (Die Seiten, die nicht veröffentlicht sind, haben den Abschnitt noch nicht; ob jede veröffentlichte Seite ihn hat, prüft quellenAbschnitt.test.tsx.)
+  const alleH2 = [...c.querySelectorAll("h2")].map((h) => h.textContent);
+  if (alleH2.includes("Quellen")) expect(alleH2[alleH2.length - 1], "Quellen ist die letzte H2").toBe("Quellen");
+  expect(alleH2.filter((t) => t !== "Quellen")).toEqual(o.h2);
   for (const h of c.querySelectorAll("h2")) {
     const t = h.textContent ?? "";
-    if (t === "Kurz gesagt" || t.startsWith("Häufige Fragen")) continue;
+    if (t === "Kurz gesagt" || t.startsWith("Häufige Fragen") || t === "Quellen") continue;
     expect(t.endsWith("?"), `H2 ist eine Frage: ${t}`).toBe(true);
     const p = h.parentElement!.querySelector("p");
     if (!p) continue;
@@ -196,5 +200,31 @@ export const pruefeSchema = (c: HTMLElement, o: { url: string; faqFragen: string
   const fragenImText = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].map((h) => h.textContent);
   expect(fragenImText).toEqual(o.faqFragen);
 };
+
+/** Der Seitentext ohne den Abschnitt „Quellen“ (SEO115-11): dort steht der Gelehrte mit Name und Werk, im Text sonst nach SEO110-03 höchstens einmal. */
+export const ohneQuellen = (c: HTMLElement): string => {
+  const kopie = c.cloneNode(true) as HTMLElement;
+  kopie.querySelectorAll('[data-vorlage="quellen"]').forEach((k) => k.remove());
+  return nb(kopie.textContent);
+};
+
+/**
+ * Quellen und Gelehrte (SEO115-11, ersetzt die Fußzeile „Gelehrtenquelle: Sheikh Ibrahim Hourani.“): der Gelehrte steht in der Liste nur als „Sheikh Ibrahim Hourani, ilmCast“,
+ * ohne Folge, Minute und Link, nie als Autor oder Mitwirkender (SEO110-03).
+ */
+export const pruefeQuellenGelehrte = (c: HTMLElement) => {
+  const k = c.querySelector('[data-vorlage="quellen"]')!;
+  expect(k, "Abschnitt Quellen").not.toBeNull();
+  const t = nb(k.textContent);
+  expect(t).not.toMatch(/Folge \d+|Episode|Ep\. \d|\d\d:\d\d:\d\d|ab Minute|von Minute/);
+  expect(t).not.toMatch(/Mitautor|Co-Autor|geschrieben von|geprüft von|Autor des Beitrags|mitgewirkt/);
+  for (const m of t.matchAll(/Hourani/g)) {
+    expect(t.slice(Math.max(0, m.index! - 15), m.index! + 16), "Name mit Titel und Werk").toBe("Sheikh Ibrahim Hourani, ilmCast");
+  }
+  for (const a of k.querySelectorAll("a")) expect(a.textContent ?? "", "Gelehrter ohne Link").not.toMatch(/Hourani|ilmCast|Sheikh/);
+};
+
+/** Der Abschnitt „Quellen“ einer Seite (Text). */
+export const quellenText = (c: HTMLElement): string => nb(c.querySelector('[data-vorlage="quellen"]')?.textContent);
 
 export { TOP3_ZIEL };
