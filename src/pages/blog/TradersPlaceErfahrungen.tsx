@@ -74,7 +74,8 @@ export const META = `Traders Place Erfahrungen: Was Kunden im App Store und bei 
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT };
-const RECHTSHINWEIS = `Dieser Beitrag dient zu Bildungszwecken und ist keine Anlageberatung. Bewertungen und Konditionen wie am ${STAND} gelesen. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust. Preise und Bedingungen kann der Anbieter ändern.`;
+const RECHTSHINWEIS =
+  `Bewertungen und Konditionen wie am ${STAND} gelesen.`;
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -565,7 +566,7 @@ const TradersPlaceErfahrungen = () => (
       <section>
         <H2 id={H.muslime.id}>{H.muslime.text}</H2>
         <Fliesstext>
-          <p>Ein Halal-Urteil gebe ich nicht ab. Ich zeige dir, wie das Depot mit Zinsen umgeht und was du kaufen kannst.</p>
+          <p>Ich zeige dir, wie das Depot mit Zinsen umgeht und was du kaufen kannst.</p>
           <p>Das Verrechnungskonto zahlt keine Zinsen aufs Guthaben. Zinsen gibt es nur auf dem Zinskonto, einem eigenen Konto.</p>
           {TP_ETF && TP_SUKUK && TP_ETC ? (
             <p>

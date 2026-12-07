@@ -410,7 +410,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(antwort("Gibt es in Deutschland eine islamische Bank?")).toContain("erste und einzige Bank in Deutschland mit islamkonformem Geschäftsmodell");
     expect(antwort("Gibt es in Deutschland eine islamische Bank?")).toContain("Eine muslimische Bank nur für Muslime ist sie nicht");
     expect(antwort("Welche Bank ist halal in Deutschland?")).toBe(
-      "Ein Halal-Urteil über einzelne Banken gebe ich nicht ab. Suchst du eine Halal Bank, zeige ich dir, was der Anbieter zu Zinsen und Dispo sagt. Eine islamische Bank ist in Deutschland nur die KT Bank.",
+      "Suchst du eine Halal Bank, zeige ich dir hier, was der Anbieter zu Zinsen und Dispo sagt, jeweils mit Quelle und Stand. Eine islamische Bank ist in Deutschland nur die KT Bank.",
     );
     // Elias, Rückmeldung 06.12.2026: Markenfragen (N26, Revolut, Sparkasse) gehören nicht auf diese Seite, die Sparkasse beantwortet „Girokonto ohne Zinsen“
     const fragenText = [...faq.querySelectorAll("h3")].map((h) => h.textContent ?? "");

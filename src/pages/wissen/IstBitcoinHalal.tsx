@@ -37,8 +37,6 @@ const DEPOT = "/vergleich/depot";
 const KRYPTO = "/vergleich/krypto";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const RECHTSHINWEIS =
-  "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zu Bitcoin gibt es abweichende Auffassungen. Kryptowährungen schwanken stark, ein Totalverlust ist möglich.";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -316,7 +314,6 @@ const IstBitcoinHalal = () => (
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
       rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
-      fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       {/* Antwort zuerst (P2b B3): die Frage des Hauptworts wird beantwortet, mit den alten Aussagen der Stimmen-Tabelle. Name des Prüfbüros und Zahl stehen im ersten Absatz; Depot und Zahl der Depots im zweiten. */}
       <Fliesstext>

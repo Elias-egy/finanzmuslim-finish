@@ -134,9 +134,9 @@ describe("/blog/ertraege-reinigen", () => {
     expect(t).toContain("Ob du ein Zinskonto behalten darfst, steht unter Zinsen im Islam.");
     expect(t).toContain("Bei diesen ETFs gibt der Fonds den unreinen Anteil selbst weiter, für ihre Ausschüttungen musst du nichts mehr tun. Bei allen anderen bleibt die Bereinigung bei dir.");
     expect(t).not.toContain("entscheidet diese Seite nicht");
-    expect(t).toContain("Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken.");
+    expect(t).not.toContain("dient ausschließlich zu Bildungszwecken");
     expect(t).not.toContain("gibt Positionen von Sheikh Ibrahim Hourani wieder");
-    expect(t).toContain("zwischen Gelehrten unterschiedliche Auffassungen");
+    expect(t).not.toContain("unterschiedliche Auffassungen");
     expect(t).toContain("Warum überhaupt eine Toleranz? Weil sonst fast keine Aktie übrig bliebe.");
     expect(t).toContain("Was bedeutet Aktienbereinigung?");
     expect(t).toContain("Wie viel Prozent muss ich bereinigen?");

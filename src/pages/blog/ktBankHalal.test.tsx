@@ -314,9 +314,10 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     const c = zeige();
     const s = abschnitt(c, H.halal.id);
     const t = nb(s.textContent);
-    expect(t).toContain("Ein Urteil fälle ich hier nicht. Wie die Bank selbst ihr Modell beschreibt, steht im Beitrag Islamische Bank Deutschland.");
+    expect(t).toContain("Wie die Bank selbst ihr Modell beschreibt, steht im Beitrag Islamische Bank Deutschland.");
     expect([...s.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/blog/islamische-bank-deutschland"]);
     expect(s.querySelector('a[href="/blog/islamische-bank-deutschland"]')!.textContent).toBe("Islamische Bank Deutschland");
+    expect(t).not.toContain("Urteil fälle ich hier nicht");
     expect(s.querySelectorAll("p").length).toBe(1);
     expect(t.replace(H.halal.text, "")).not.toMatch(/Hourani|Sheikh|Fatwa|Tabtaba|Al-Harbi|Abdulsalam|Odabaşı|Gelehrt/);
     // Prüfung P1 Fund 18: Riba-Zitat, Ethikrat und das zweite Finanzierungszitat stehen nur auf der Bank-Seite

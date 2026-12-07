@@ -47,7 +47,7 @@ const QURAN_278 = "https://quran.com/2/278";
 const QURAN_279 = "https://quran.com/2/279";
 const HADITH_MUSLIM = "https://hadithunlocked.com/muslim:1598";
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechts- oder Anlageberatung. Quranstellen sind sinngemäß wiedergegeben und nicht wörtlich übersetzt. Innerhalb der Rechtsschulen gibt es zu einzelnen Punkten abweichende Auffassungen, besonders beim Umgang mit bereits bestehenden Verträgen und bei der Verwendung des Zinsbetrags. Die Zahlen in den Beispielen sind erfunden.";
+  "Quranstellen sind sinngemäß wiedergegeben und nicht wörtlich übersetzt. Die Zahlen in den Beispielen sind erfunden.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 

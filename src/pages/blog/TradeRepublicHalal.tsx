@@ -69,7 +69,7 @@ const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
 /** Stand der Vergleichsdaten in den Tabellen (Daten zuletzt am 06.12.2026 gesammelt, am 07.12.2026 nicht neu erhoben); AKTUALISIERT ist das Datum der Textänderung. */
 const DATEN_STAND = "06.12.2026";
 const RECHTSHINWEIS =
-  "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Anlageberatung. Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
+  "Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich.";
 
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
@@ -367,7 +367,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Ist Trade Republic halal?",
     antwort: [
-      `Ein Halal-Urteil gebe ich nicht ab. ${DEPOT_HALAL_SATZ}`,
+      DEPOT_HALAL_SATZ,
       `${DATEN_AUSSAGEN.ohneZinsen ? "Du bekommst keine Zinsen, wenn die Zinsfunktion in der App aus ist. " : ""}Dort kaufst du ${trE.x} der ${trE.y} Halal ETFs und Fonds aus unserem Vergleich.`,
     ],
   },
@@ -655,9 +655,7 @@ const TradeRepublicHalal = () => (
       <section>
         <H2 id={H.passt.id}>{H.passt.text}</H2>
         <Fliesstext>
-          <p>
-            Ein Halal-Urteil gebe ich nicht ab. {DATEN_AUSSAGEN.ohneZinsen ? "Du bekommst keine Zinsen, wenn die Zinsfunktion in der App aus ist." : ""}
-          </p>
+          {DATEN_AUSSAGEN.ohneZinsen && <p>Du bekommst keine Zinsen, wenn die Zinsfunktion in der App aus ist.</p>}
           <p>{DEPOT_HALAL_SATZ}</p>
         </Fliesstext>
         <H3 id={H.kredit.id}>{H.kredit.text}</H3>

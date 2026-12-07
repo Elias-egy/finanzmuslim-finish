@@ -113,7 +113,8 @@ describe("/blog/haeufige-fehler", () => {
     expect(t).toContain("ist gehalten, damit zu tilgen");
     expect(t).toContain("ist aber ein Zuschlag auf dein Guthaben, und damit dasselbe wie Zins");
     expect(t).not.toMatch(/Cannabis|Rüstungskonzern/);
-    expect(t).toContain("Dieser Beitrag dient ausschließlich zu Bildungszwecken und ist weder Anlageberatung noch Fatwa. Er beschreibt allgemeine Muster, keine auf deine Lage zugeschnittene Empfehlung.");
+    expect(t).not.toContain("dient ausschließlich zu Bildungszwecken");
+    expect(t).not.toContain("weder Anlageberatung noch Fatwa");
     expect(t).not.toContain("gibt Positionen von Sheikh Ibrahim Hourani wieder");
     expect(t).toContain("Zu früh zu zahlen ist unproblematisch, zu spät nicht.");
     expect(t).not.toContain("Kein Gelehrter würde dich tadeln");

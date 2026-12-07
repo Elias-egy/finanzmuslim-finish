@@ -64,7 +64,7 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
 const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Anlageberatung. Zahlen und Reihenfolge stammen aus unseren Vergleichen. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
+  "Zahlen und Reihenfolge stammen aus unseren Vergleichen.";
 
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";

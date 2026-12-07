@@ -136,7 +136,6 @@ const WasIstRiba = () => (
         { name: "Renditerechner", desc: "Sehen, wie Vermögen ohne Zins über die Jahre wachsen kann.", to: "/renditerechner" },
         { name: ANKER_VERGLEICH["/vergleich/depot"], desc: "Broker nach Zinsen, Kredit und Hebelprodukten geprüft.", to: "/vergleich/depot" },
       ]}
-      hinweis="Dieser Beitrag ist keine Rechts- oder Anlageberatung."
     />
   </>
 );

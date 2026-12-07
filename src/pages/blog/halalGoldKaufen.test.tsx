@@ -163,7 +163,7 @@ describe("/blog/halal-gold-kaufen", () => {
       expect(e.textContent).toMatch(/Depots: /);
     }
     const hinweis = nb(c.textContent);
-    expect(hinweis).toContain("Er ist keine Fatwa");
+    expect(hinweis).not.toContain("Er ist keine Fatwa");
   });
 
   it("Länge: Bestenliste 2.400 bis 3.600 Wörter (Zählung wie der Prüftext)", () => {

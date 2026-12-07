@@ -48,8 +48,6 @@ const ETF_SPARPLAN = "/vergleich/etf-sparplan";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
-const RECHTSHINWEIS =
-  "Dieser Beitrag dient zu Bildungszwecken und ist keine Anlage- oder Steuerberatung. Gold-ETCs sind Wertpapiere und können im Wert fallen. Preise und Bedingungen kann der Anbieter ändern, maßgeblich sind seine Angaben.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 const STEUER_ABRUF = "06.12.2026";
@@ -338,7 +336,6 @@ const Goldsparplan = () => (
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
       rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
-      fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen; die Money Page im zweiten Absatz. */}
       <Fliesstext>
@@ -366,9 +363,6 @@ const Goldsparplan = () => (
             </li>
             <li>
               <strong>Steuer:</strong> Für Papiere mit Anspruch auf Lieferung von Gold sieht der Bundesfinanzhof keinen steuerpflichtigen Kapitalertrag, ob das für deinen ETC gilt, klärt dein Steuerberater.
-            </li>
-            <li>
-              <strong>Prüfung:</strong> Ein Urteil gebe ich nicht ab, ich nenne, was Anbieter und Prüfer selbst sagen.
             </li>
           </ul>
         </Fliesstext>
@@ -485,7 +479,6 @@ const Goldsparplan = () => (
       <section>
         <H2 id={H.halal.id}>{H.halal.text}</H2>
         <Fliesstext>
-          <p>Ein eigenes Urteil gebe ich nicht ab, ich zeige dir, was die Anbieter und ihre Prüfer sagen.</p>
           <p>
             INAIA lässt seinen Gold- und Silbersparplan von Minhaj Shari&apos;ah Financial Advisory in Dubai nach den AAOIFI-Kriterien prüfen. Für Auvesta und SOLIT haben wir keinen
             solchen Nachweis gefunden.
@@ -510,7 +503,7 @@ const Goldsparplan = () => (
           <p>
             Beim Royal-Mint-ETC können Privatanleger laut {extern(HANETF_QUELLE, "HANetf")} physische Barren und Münzen einlösen (Stand {STEUER_ABRUF}).
           </p>
-          <p>Ob das Finanzamt deinen ETC genauso behandelt und wie lange du ihn halten musst, klärt dein Steuerberater. Das ist keine Steuerberatung.</p>
+          <p>Ob das Finanzamt deinen ETC genauso behandelt und wie lange du ihn halten musst, klärt dein Steuerberater.</p>
         </Fliesstext>
       </section>
 

@@ -158,7 +158,7 @@ const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
 const DATEN_STAND = "06.12.2026";
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
 const RECHTSHINWEIS =
-  "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Bankberatung. Die Reihenfolge folgt unserem Girokonto-Vergleich. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
+  "Die Reihenfolge folgt unserem Girokonto-Vergleich. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 
 /** Überschriften in Elias' Reihenfolge (SEO108-01). Keine Überschrift wiederholt eine andere. */
 export const H = {
@@ -313,7 +313,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Welche Bank ist halal in Deutschland?",
     antwort:
-      "Ein Halal-Urteil über einzelne Banken gebe ich nicht ab. Suchst du eine Halal Bank, zeige ich dir, was der Anbieter zu Zinsen und Dispo sagt. Eine islamische Bank ist in Deutschland nur die KT Bank.",
+      "Suchst du eine Halal Bank, zeige ich dir hier, was der Anbieter zu Zinsen und Dispo sagt, jeweils mit Quelle und Stand. Eine islamische Bank ist in Deutschland nur die KT Bank.",
   },
   {
     frage: "Kann ich die KT Bank als Hauptkonto nutzen?",

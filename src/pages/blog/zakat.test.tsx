@@ -172,13 +172,15 @@ describe("/blog/zakat", () => {
     for (const b of betraege) expect(erlaubt.has(b), `Betrag von Hand: ${b}`).toBe(true);
   });
 
-  it("Inhalt: kein Zakat al-Fitr, kein „einfach erklärt“, keine Spendenorganisation, keine Eigenurteile, Rechtshinweis im Fuß", () => {
+  it("Inhalt: kein Zakat al-Fitr, kein „einfach erklärt“, keine Spendenorganisation, keine Eigenurteile, keine Fatwa-Verneinung im Fuß", () => {
     const c = zeige();
     const t = nb(c.textContent);
     expect(t).not.toMatch(/Fitr|Fitra|einfach erklärt|Islamic Relief|Muslim Aid|Zakat Foundation/i);
     expect(t).not.toMatch(/ist haram|ist halal|ist verboten|ist erlaubt/i);
-    expect(t).toContain("keine Fatwa");
-    expect(t).toContain("Keine Anlageberatung");
+    expect(t).not.toContain("keine Fatwa");
+    expect(t).not.toContain("Keine Anlageberatung");
+    expect(t).toContain("Das sind Positionen eines Gelehrten.");
+    expect(t).toContain("Gelehrtenquelle: Sheikh Ibrahim Hourani.");
   });
 
   it("Zuschreibung: keine religiöse FAQ-Antwort mit nacktem Ja oder Nein, jedes Urteil bleibt einem Gelehrten zugeschrieben", () => {

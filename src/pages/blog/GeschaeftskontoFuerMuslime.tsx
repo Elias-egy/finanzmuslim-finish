@@ -60,7 +60,7 @@ export const TITLE_TAG = "Geschäftskonto eröffnen 2026: welches Konto ohne Zin
 const VEROEFFENTLICHT = { text: "25.11.2026", iso: "2026-11-25T09:00:00+01:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Die Reihenfolge ist die unseres Geschäftskonto-Vergleichs. Über die Zulässigkeit eines Vertrags entscheidest du selbst, im Zweifel mit einem Gelehrten.";
+  "Die Reihenfolge ist die unseres Geschäftskonto-Vergleichs.";
 
 /* ------------------------------------------------------------------ */
 /* Daten, alle aus dem Geschäftskonto-Vergleich                        */

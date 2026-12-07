@@ -95,7 +95,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const VEROEFFENTLICHT = { text: "02.12.2026", iso: "2026-12-02T09:00:00+01:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag ist keine Fatwa und keine Anlageberatung. Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
+  "Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich.";
 
 export const TITEL = "Trade Republic Depotübertrag in 5 Schritten zum neuen Depot";
 export const TITLE_TAG = TITEL;

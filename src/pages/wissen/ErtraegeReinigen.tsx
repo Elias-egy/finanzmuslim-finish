@@ -38,7 +38,7 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und keine Steuer- oder Anlageberatung. Zur Höhe des Reinigungssatzes, zur Behandlung thesaurierender Fonds und zur zulässigen Verwendung des Betrags bestehen zwischen Gelehrten unterschiedliche Auffassungen. Angaben zu Anbietern und Apps beruhen auf deren öffentlichen Seiten, Stand September 2026. Die Zahlen im Beispiel und im Bild sind erfunden. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
+  "Angaben zu Anbietern und Apps beruhen auf deren öffentlichen Seiten, Stand September 2026. Die Zahlen im Beispiel und im Bild sind erfunden. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 

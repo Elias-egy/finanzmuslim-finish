@@ -45,7 +45,7 @@ const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" }
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
 const RECHTSHINWEIS =
-  "Dieser Beitrag dient zu Bildungszwecken und ist keine Anlageberatung. Die genannten Unternehmen und Aktien sind Beispiele, keine Empfehlung zum Kauf, Halten oder Verkauf. Aktien können im Wert fallen. Preise und Bedingungen kann der Anbieter ändern, maßgeblich sind seine Angaben. Aussagen zu halal und haram geben Gelehrte und die genannten Prüfer wieder, keine Fatwa der Seite. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
+  "Aussagen zu halal und haram geben Gelehrte und die genannten Prüfer wieder. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -321,7 +321,6 @@ const HalalAktien = () => (
         </div>
         <Fliesstext>
           <p>Halal-Screening und Boykottprüfung sind zwei getrennte Prüfungen, diese Liste bildet nur die erste ab.</p>
-          <p>Die genannten Unternehmen und Aktien sind Beispiele, keine Empfehlung zum Kauf, Halten oder Verkauf und keine Anlageberatung. Zu Musaffa besteht keine Partnerschaft.</p>
           <p>
             Alle {LISTE_ANZAHL} Namen bekommst du kostenlos: <TL to={FREEBIE_SEITE}>{FREEBIE_ANKER}</TL>.
           </p>

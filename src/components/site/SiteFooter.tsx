@@ -148,6 +148,9 @@ export const SiteFooter = () => (
           Mit * markierte Links sind Werbe- oder Affiliate-Links. Wenn du darüber ein Produkt abschließt,
           erhalte ich eine Provision. Für dich entstehen dadurch keine Mehrkosten.
         </p>
+        <p className="text-[13px] text-muted-foreground">
+          Die Inhalte sind keine Anlageberatung. Geldanlage ist mit Risiken verbunden, bis hin zum Totalverlust.
+        </p>
       </div>
     </div>
   </footer>

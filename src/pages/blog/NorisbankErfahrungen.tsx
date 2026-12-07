@@ -74,7 +74,8 @@ export const META = `Norisbank Erfahrungen: Was Kunden im App Store und bei Trus
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT };
-const RECHTSHINWEIS = `Dieser Beitrag dient zu Bildungszwecken und ist keine Bankberatung. Bewertungen und Angaben der Bank wie am ${STAND} gelesen. Preise und Bedingungen kann die Bank ändern, maßgeblich sind ihre Angaben.`;
+const RECHTSHINWEIS =
+  `Bewertungen und Angaben der Bank wie am ${STAND} gelesen.`;
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -566,7 +567,7 @@ const NorisbankErfahrungen = () => (
       <section>
         <H2 id={H.muslime.id}>{H.muslime.text}</H2>
         <Fliesstext>
-          <p>Ein Halal-Urteil gebe ich nicht ab. Ich zeige dir, wie das Konto mit Zinsen und Dispo umgeht.</p>
+          <p>Ich zeige dir, wie das Konto mit Zinsen und Dispo umgeht.</p>
           <p>Das Top-Girokonto zahlt keine Zinsen aufs Guthaben. Zinsen gibt es nur auf dem Top-Zinskonto, einem eigenen Konto.</p>
           <p>Das Top-Zinskonto musst du nicht nutzen. Lässt du es leer, fallen dort keine Zinsen an, und dein Girokonto bleibt ganz ohne Zinsen.</p>
           <p>

@@ -265,7 +265,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       const t = nb(k.textContent);
       const z = tabelle.find((x) => x.bank === bank)!;
       const [guthaben, dispo] = kurzWerte(z);
-      expect(t, f).toContain("Ein Halal-Urteil gebe ich nicht ab.");
+      expect(t, f).not.toContain("Halal-Urteil gebe ich nicht ab");
       expect(t, f).toContain(z.satz);
       expect(t, f).not.toContain("laut Anbieter");
       expect(t, f).toContain(`Guthabenzinsen ${guthaben}, Dispo ab Start ${dispo}`);

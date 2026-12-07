@@ -119,7 +119,7 @@ describe("/blog/gharar", () => {
     expect(t).toContain("Notwendigkeit heißt: Es geht wirklich nicht anders, Leben, Gesundheit oder Obdach stehen auf dem Spiel. Deshalb ist beim Zinskredit fast nie Raum für eine Ausnahme.");
     expect(t).toContain("Warum wird die Versicherung milder beurteilt als der Kredit?");
     expect(t).toContain("Gharar ist Unklarheit im Vertrag. Maysir ist Glücksspiel, also ein Geschäft, bei dem der Gewinn der einen Seite der Verlust der anderen ist und beides vom Zufall abhängt.");
-    expect(t).toContain("Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken.");
+    expect(t).not.toContain("dient ausschließlich zu Bildungszwecken");
     expect(t).not.toContain("gibt Positionen von Sheikh Ibrahim Hourani wieder");
   });
 

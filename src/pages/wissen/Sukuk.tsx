@@ -53,8 +53,6 @@ const DEPOT = "/vergleich/depot";
 const USMANI_QUELLE = "https://gulfnews.com/business/markets/sukuk-should-be-equity-instruments-1.110624";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const RECHTSHINWEIS =
-  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa, keine Anlageberatung und keine Empfehlung. Zur Zulässigkeit einzelner Sukuk-Bauformen bestehen unterschiedliche Auffassungen, insbesondere zu Murabaha-Sukuk und zu Rückkaufzusagen. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
 
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
@@ -289,7 +287,6 @@ const Sukuk = () => (
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
       rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
-      fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       <Fliesstext>
         <p data-antwort-zuerst="">
@@ -532,7 +529,7 @@ const Sukuk = () => (
             Ein Nebeneffekt, der praktisch ist: Bei Sukuk stellt sich die Frage nach der <TL to="/blog/ertraege-reinigen">Bereinigung</TL> in der Regel nicht, weil es keine Firmengewinne gibt, in
             denen ein unreiner Rest stecken könnte.
           </p>
-          <p>Welche Verteilung für dich passt, entscheidest du selbst oder mit jemandem, der dich und deine Lage kennt. Diese Seite gibt keine Empfehlung ab.</p>
+          <p>Welche Verteilung für dich passt, entscheidest du selbst oder mit jemandem, der dich und deine Lage kennt.</p>
           <p>
             Mehr zu den Gründen, warum die Anleihe ein Problem ist, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
           </p>

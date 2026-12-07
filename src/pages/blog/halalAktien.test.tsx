@@ -145,7 +145,8 @@ describe("/blog/halal-aktien", () => {
     for (const a of aktien) if (a.name.length > 3) expect(rest.includes(a.name), a.name).toBe(false);
     const ganz = nb(text(c).textContent);
     expect(ganz).toContain("Halal-Screening und Boykottprüfung sind zwei getrennte Prüfungen, diese Liste bildet nur die erste ab.");
-    expect(ganz).toContain("Die genannten Unternehmen und Aktien sind Beispiele, keine Empfehlung zum Kauf, Halten oder Verkauf und keine Anlageberatung. Zu Musaffa besteht keine Partnerschaft.");
+    expect(ganz).not.toContain("Zu Musaffa besteht keine Partnerschaft");
+    expect(ganz).not.toContain("keine Anlageberatung");
     expect(ganz).not.toMatch(/Kaufempfehlung|beste Aktie|beste Aktien|bester Wert|jetzt kaufen|Kursziel|Rendite/i);
     // der Link zur ganzen Liste führt zum vorhandenen Freebie
     const freebie = text(c).querySelector(`a[href="${FREEBIE_SEITE}"]`)!;
@@ -174,7 +175,8 @@ describe("/blog/halal-aktien", () => {
         expect(s, s).toMatch(/Sheikh Ibrahim Hourani|Prüfer|Musaffa|Gelehrt/);
       }
     }
-    expect(c.textContent).toContain("Aussagen zu halal und haram geben Gelehrte und die genannten Prüfer wieder, keine Fatwa der Seite. Gelehrtenquelle: Sheikh Ibrahim Hourani.");
+    expect(c.textContent).toContain("Aussagen zu halal und haram geben Gelehrte und die genannten Prüfer wieder. Gelehrtenquelle: Sheikh Ibrahim Hourani.");
+    expect(c.textContent).not.toContain("keine Fatwa der Seite");
     expect(abschnitt(c, H.was.id).querySelector(`a[href="/blog/sind-aktien-haram"]`)!.textContent).toBe(TITEL_SIND_AKTIEN_HARAM);
     // keine eigene H2 zu „sind aktien haram“
     expect([...c.querySelectorAll("h2")].some((h) => /haram/i.test(h.textContent ?? ""))).toBe(false);

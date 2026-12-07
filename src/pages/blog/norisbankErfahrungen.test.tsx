@@ -293,10 +293,10 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     const c = zeige();
     const s = abschnitt(c, H.muslime.id);
     const t = nb(s.textContent);
-    expect(t).toContain("Ein Halal-Urteil gebe ich nicht ab.");
+    expect(t).not.toContain("Halal-Urteil gebe ich nicht ab");
     expect(t).toContain("Das Top-Girokonto zahlt keine Zinsen aufs Guthaben.");
     expect(t).toContain("Die Norisbank ist eine normale Bank.");
-    expect(t.replace("Ein Halal-Urteil gebe ich nicht ab.", "")).not.toMatch(/halal|haram|Pflicht|erlaubt|verboten|Fatwa|Gelehrt|Hourani/i);
+    expect(t).not.toMatch(/halal|haram|Pflicht|erlaubt|verboten|Fatwa|Gelehrt|Hourani/i);
     expect([...s.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/blog/islamische-bank-deutschland"]);
     expect(s.querySelector("a")!.textContent).toBe("Islamische Bank Deutschland");
     // „islamische Bank“ steht nirgends zusammen mit einer anderen Bank (Elias SEO100-06)

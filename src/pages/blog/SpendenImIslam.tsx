@@ -36,7 +36,8 @@ const RECHNER = "/zakat-rechner";
 const QURAN_92 = "https://quran.com/3/92";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
-const RECHTSHINWEIS = "Dieser Beitrag gibt Positionen von Gelehrten wieder und ist keine Fatwa. Gelehrtenquelle: Sheikh Ibrahim Hourani. Für deinen eigenen Fall frag einen Gelehrten.";
+const RECHTSHINWEIS =
+  "Dieser Beitrag gibt Positionen von Gelehrten wieder. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -263,7 +264,7 @@ const SpendenImIslam = () => (
             {/* Fundstelle: (Folge 13, 00:11:27) */}
             <li>Gespendetes Zinsgeld gilt nach ihm für dich nicht als Sadaqa.</li>
           </ul>
-          <p>Das sind Positionen eines Gelehrten, keine Fatwa.</p>
+          <p>Das sind Positionen eines Gelehrten.</p>
         </Fliesstext>
       </section>
 
@@ -304,7 +305,7 @@ const SpendenImIslam = () => (
             ]}
             quelle={
               <>
-                Stand {AKTUALISIERT.text}, Positionen eines Gelehrten, keine Fatwa.
+                Stand {AKTUALISIERT.text}, Positionen eines Gelehrten.
               </>
             }
           />

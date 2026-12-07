@@ -297,11 +297,11 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     expect(n.halalEtfsFonds).toBe("9 von 12");
     expect(n.halalSukuk).toBe("2 von 3");
     expect(n.halalEdelmetalle).toBe("7 von 7");
-    expect(t).toContain("Ein Halal-Urteil gebe ich nicht ab.");
+    expect(t).not.toContain("Halal-Urteil gebe ich nicht ab");
     expect(t).toContain("Das Verrechnungskonto zahlt keine Zinsen aufs Guthaben.");
     expect(t).toContain("kaufst du bei Traders Place 9 der 12 Halal-ETFs und Fonds, 2 der 3 Sukuk und alle 7 Gold- und Silber-ETCs.");
     expect(t).toContain("Grundlage ist die Wertpapiersuche des Anbieters vom 16.10.2026.");
-    expect(t.replace("Ein Halal-Urteil gebe ich nicht ab.", "")).not.toMatch(/haram|Pflicht|erlaubt|verboten|Fatwa|Gelehrt|Hourani|zulässig|konform/i);
+    expect(t).not.toMatch(/haram|Pflicht|erlaubt|verboten|Fatwa|Gelehrt|Hourani|zulässig|konform/i);
     expect([...s.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/blog/halal-etf"]);
     // „islamische Bank“ steht nirgends zusammen mit einem Anbieter
     for (const e of c.querySelectorAll("p, li, td, th, figcaption")) {

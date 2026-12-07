@@ -34,7 +34,7 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag dient ausschließlich zu Bildungszwecken und ist weder Anlageberatung noch Fatwa. Er beschreibt allgemeine Muster, keine auf deine Lage zugeschnittene Empfehlung. Was für deine Lage gilt, klärt ein Gelehrter. Gelehrtenquelle: Sheikh Ibrahim Hourani. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
+  "Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */

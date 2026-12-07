@@ -108,8 +108,11 @@ describe("/blog/erbe", () => {
     expect(t).toContain("angemessen und ohne Aufwand");
     expect(t).toContain("Warum erbt der Sohn dort, wo die Regel gilt, doppelt so viel?");
     expect(t).toContain("Der Anteil hängt also an einer Pflicht.");
-    expect(t).toContain("Dieser Beitrag ist eine stark vereinfachte Übersicht zu Bildungszwecken.");
-    expect(t).toContain("bei Enkeln, Halbgeschwistern, vorverstorbenen Kindern, mehreren Ehen oder Auslandsvermögen gelten abweichende Regeln. Zwischen den Rechtsschulen bestehen Unterschiede.");
+    // SEO115 (Elias 07.12.): die Hinweise „keine Fatwa“, „Bildungszwecke“ und Ähnliches sind raus, die Quellenzeile bleibt
+    expect(t).toContain("Dieser Beitrag ist eine stark vereinfachte Übersicht.");
+    expect(t).not.toContain("zu Bildungszwecken");
+    expect(t).toContain("bei Enkeln, Halbgeschwistern, vorverstorbenen Kindern, mehreren Ehen oder Auslandsvermögen gelten abweichende Regeln.");
+    expect(t).not.toContain("Zwischen den Rechtsschulen bestehen Unterschiede");
     expect(t).not.toContain("gibt Positionen von Sheikh Ibrahim Hourani wieder");
     expect(t).not.toContain("diese Seite nennt keine weiteren Anteile");
     expect(t).not.toContain("ob man irgendwo Schulden hat");

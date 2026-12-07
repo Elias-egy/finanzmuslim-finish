@@ -47,10 +47,6 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const EDELMETALLE = "/vergleich/edelmetalle";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const RECHTSHINWEIS = [
-  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Steuer- oder Anlageberatung.",
-  "Genannte Produkte sind Beispiele und keine Empfehlung. Innerhalb der Rechtsschulen gibt es zu einzelnen Punkten abweichende Auffassungen, besonders bei Gold als Wertpapier, bei Sparplänen und beim getragenen Schmuck. Vergangene Kursentwicklung ist kein Versprechen für die Zukunft.",
-];
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -213,7 +209,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Ja, wenn das Wertpapier dir einen Anspruch auf Lieferung von Gold gibt und voll mit Gold gedeckt ist. Dann ist der Gewinn nach einem Jahr steuerfrei wie bei einem Barren.",
       "Das hat der Bundesfinanzhof so entschieden (Urteil VIII R 7/17 vom 16.06.2020). Der Royal-Mint-ETC gibt diesen Anspruch.",
-      "Bei den meisten anderen Gold-ETCs greift die Abgeltungsteuer. Das ist keine Steuerberatung.",
+      "Bei den meisten anderen Gold-ETCs greift die Abgeltungsteuer.",
     ],
   },
   {
@@ -237,7 +233,6 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Wie viel Gold sollte man haben?",
     antwort: [
-      "Dazu geben wir keine Empfehlung ab, das wäre Anlageberatung.",
       "Was sich sagen lässt: Gold wirft nichts ab, es zahlt keine Miete und keinen Gewinn. Es ist ein Wertspeicher, kein Einkommen.",
     ],
   },
@@ -482,13 +477,6 @@ const HalalGoldKaufen = () => (
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
       rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
-      fuss={
-        <div className="max-w-[760px] space-y-4 text-[13px] leading-relaxed text-muted-foreground">
-          {RECHTSHINWEIS.map((t) => (
-            <p key={t}>{t}</p>
-          ))}
-        </div>
-      }
     >
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Zahl und Name aus den Daten, unter 300 Zeichen; die Money Page (Edelmetall-Vergleich) im zweiten Absatz. */}
       <Fliesstext>
@@ -555,7 +543,7 @@ const HalalGoldKaufen = () => (
             beschriftung="Fünf Wege zu Gold: Einordnung, wann das Gold dir gehört und was beim Verkauf mit dem Gewinn passiert"
             spalten={["Einordnung", "Wann es dir gehört", "Gewinn beim Verkauf"]}
             zeilen={WEGE.map((w) => ({ schluessel: w.weg, merkmal: <a href={`#${w.ziel}`}>{w.weg}</a>, werte: [w.marke, w.wann, w.steuer] }))}
-            quelle="Steuer nach derzeitiger Rechtslage, keine Steuerberatung. Einordnung nach den Positionen weiter unten im Beitrag."
+            quelle="Steuer nach derzeitiger Rechtslage. Einordnung nach den Positionen weiter unten im Beitrag."
           />
         </div>
         <Fliesstext>
@@ -835,7 +823,7 @@ const HalalGoldKaufen = () => (
         <Fliesstext>
           <p>Anlagegold ist beim Kauf von der Umsatzsteuer befreit. Verkaufst du physisches Gold nach mehr als einem Jahr, ist der Gewinn nach derzeitiger Rechtslage steuerfrei.</p>
           <p>Bei Wertpapieren gilt das, wenn sie dir einen Anspruch auf Lieferung von Gold geben und voll mit Gold gedeckt sind (Bundesfinanzhof, Urteil VIII R 7/17 vom 16.06.2020).</p>
-          <p>Der Royal-Mint-ETC gibt diesen Anspruch. Bei den meisten anderen Gold-ETCs geht das nicht, dort greift die Abgeltungsteuer. Das ist keine Steuerberatung.</p>
+          <p>Der Royal-Mint-ETC gibt diesen Anspruch. Bei den meisten anderen Gold-ETCs geht das nicht, dort greift die Abgeltungsteuer.</p>
           <p>Zakat wird fällig, sobald du über dem Nisab liegst und das Gold ein Mondjahr besitzt.</p>
           <p>
             Der Nisab liegt bei 85 Gramm Gold oder 595 Gramm Silber, heute rund {euro(nisabEuro("gold"))} oder {euro(nisabEuro("silber"))}. Drei der vier großen Rechtsschulen nehmen Gold, eine

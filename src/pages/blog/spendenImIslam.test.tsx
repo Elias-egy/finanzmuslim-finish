@@ -150,12 +150,13 @@ describe("/blog/spenden-im-islam", () => {
     expect(t.match(/\d+(,\d+)? ?Prozent/g)!.every((x) => x === "2,5 Prozent")).toBe(true);
   });
 
-  it("Inhalt: kein „einfach erklärt“, keine Eigenurteile, Rechtshinweis im Fuß", () => {
+  it("Inhalt: kein „einfach erklärt“, keine Eigenurteile, keine Fatwa-Verneinung im Fuß", () => {
     const c = zeige();
     const t = nb(c.textContent);
     expect(t).not.toMatch(/einfach erklärt/i);
     expect(t).not.toMatch(/ist haram|ist halal|ist verboten|ist erlaubt/i);
-    expect(t).toContain("keine Fatwa");
+    expect(t).not.toContain("keine Fatwa");
+    expect(t).toContain("Gelehrtenquelle: Sheikh Ibrahim Hourani.");
   });
 
   it("Zuschreibung: kein nacktes Ja oder Nein, jedes religiöse Urteil bleibt einem Gelehrten zugeschrieben", () => {

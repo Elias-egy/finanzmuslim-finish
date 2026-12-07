@@ -36,7 +36,7 @@ const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechtsberatung. Ob in deinem Vertrag eine Dringlichkeit vorliegt, beurteilt ein Gelehrter, der deine Lage kennt. Zur Reichweite von Gharar, zur Beurteilung einzelner Vertragsarten und dazu, wann eine Dringlichkeit vorliegt, bestehen zwischen den Rechtsschulen unterschiedliche Auffassungen. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
+  "Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 

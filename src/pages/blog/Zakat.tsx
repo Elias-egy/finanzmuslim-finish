@@ -37,7 +37,7 @@ const RECHNER = "/zakat-rechner";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt Positionen von Gelehrten wieder und ist keine Fatwa. Gelehrtenquelle: Sheikh Ibrahim Hourani. Für deinen eigenen Fall frag einen Gelehrten. Keine Anlageberatung. Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab.";
+  "Dieser Beitrag gibt Positionen von Gelehrten wieder. Gelehrtenquelle: Sheikh Ibrahim Hourani. Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab.";
 
 /**
  * SEO115 (zitierbar, 07.12.2026): Quellen mit Adresse. Gelesen am 07.12.2026, die Seite trägt die Aussage:
@@ -318,7 +318,7 @@ const Zakat = () => (
             {/* Fundstelle: (Folge 6, 00:06:14) */}
             <li>Ohne Staat, der die Zakat organisiert, bleibt er bei den Armen und den Bedürftigen als Empfängern.</li>
           </ul>
-          <p>Das sind Positionen eines Gelehrten, keine Fatwa.</p>
+          <p>Das sind Positionen eines Gelehrten.</p>
         </Fliesstext>
         {/* SEO112 (Prüfer B 19, R1.32): eine Tabelle „Zakat auf einen Blick“, alle Werte stehen schon im Text und kommen aus den Daten. */}
         <RuhigeTabelle
@@ -334,7 +334,7 @@ const Zakat = () => (
           ]}
           quelle={
             <>
-              Stand {AKTUALISIERT.text}, Positionen eines Gelehrten, keine Fatwa. Preise vom {nisabDaten.stand}: Terminkurse für{" "}
+              Stand {AKTUALISIERT.text}, Positionen eines Gelehrten. Preise vom {nisabDaten.stand}: Terminkurse für{" "}
               <ExternLink href={QUELLE_GOLD}>Gold</ExternLink> und <ExternLink href={QUELLE_SILBER}>Silber</ExternLink>, in Euro umgerechnet.
             </>
           }

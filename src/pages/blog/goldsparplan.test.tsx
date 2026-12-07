@@ -185,7 +185,7 @@ describe("/blog/goldsparplan", () => {
     const c = zeige();
     const s = abschnitt(c, H.halal.id);
     const t = nb(s.textContent);
-    expect(t).toContain("Ein eigenes Urteil gebe ich nicht ab, ich zeige dir, was die Anbieter und ihre Prüfer sagen.");
+    expect(t).not.toContain("Urteil gebe ich nicht ab");
     expect(t).toContain("INAIA lässt seinen Gold- und Silbersparplan von Minhaj Shari'ah Financial Advisory in Dubai nach den AAOIFI-Kriterien prüfen.");
     expect(t).toContain("Für Auvesta und SOLIT haben wir keinen solchen Nachweis gefunden.");
     expect(t).toContain("Der Gold-ETC der Royal Mint hat laut HANetf jedes Jahr ein Shariah-Zertifikat von Amanie Advisors.");
@@ -214,7 +214,7 @@ describe("/blog/goldsparplan", () => {
     expect(nb(s.textContent)).not.toMatch(/steuerfrei|Abgeltungsteuer|wie ein Barren/);
     expect(nb(c.textContent)).not.toMatch(/nach einem Jahr steuerfrei/);
     expect(s.querySelector('a[href^="https://www.bundesfinanzhof.de/"]')).not.toBeNull();
-    expect(nb(s.textContent)).toContain("Das ist keine Steuerberatung.");
+    expect(nb(s.textContent)).not.toContain("Das ist keine Steuerberatung.");
     // Prozente stehen nur als Kosten des ETC (laufende Kosten), nie als Anteil am Vermögen
     expect(nb(text(c).textContent)).not.toMatch(/\d\s?(%|Prozent) (deines|des) (Vermögens|Portfolios)|höchstens \d+ Prozent/);
   });

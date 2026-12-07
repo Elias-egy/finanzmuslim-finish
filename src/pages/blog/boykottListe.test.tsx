@@ -164,9 +164,11 @@ describe("/blog/boykott-liste", () => {
     expect(t).toContain(`${starkeFirmen.length} weitere`);
   });
 
-  it("Rechtshinweis im Fuß, Bild mit Alt-Text", () => {
+  it("Kein grauer Hinweis im Fuß (SEO115), Quellenliste bleibt, Bild mit Alt-Text", () => {
     const c = zeige();
-    expect(nb(c.textContent)).toContain("kein eigenes Urteil");
+    expect(nb(c.textContent)).not.toContain("kein eigenes Urteil");
+    expect(nb(c.textContent)).not.toContain("ruft nicht zum Boykott auf");
+    expect(nb(c.textContent)).toContain("Quellen:");
     for (const img of c.querySelectorAll("img")) {
       const deko = img.getAttribute("aria-hidden") === "true" || img.closest("[aria-hidden='true']");
       if (!deko) expect((img.getAttribute("alt") ?? "").length).toBeGreaterThan(5);

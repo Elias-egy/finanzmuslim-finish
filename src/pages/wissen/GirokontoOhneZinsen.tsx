@@ -44,7 +44,7 @@ const BANK_SEITE = "/blog/islamische-bank-deutschland";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Rechts- oder Anlageberatung. Zu einzelnen Punkten, besonders zum Konto bei normalen Banken, gibt es unter Gelehrten abweichende Auffassungen. Gelehrtenquelle: Sheikh Ibrahim Hourani.";
+  "Gelehrtenquelle: Sheikh Ibrahim Hourani.";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 /** Hourani, ilmCast Folge 13 (~/hourani/positionen/bankkonten.md). Name im Satz, nie in Klammern, nur wo es passt (Elias w7). */
@@ -189,7 +189,6 @@ const bankFrage = (bank: string, name: string, imText = name): Frage => {
   return {
     frage: `Ist ${name} halal?`,
     antwort: [
-      "Ein Halal-Urteil gebe ich nicht ab.",
       z.satz,
       `In der Tabelle oben steht für ${imText}: Guthabenzinsen ${guthaben}, Dispo ab Start ${dispo}.`,
       <>
@@ -204,7 +203,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ich bin bei der Sparkasse. Ist mein Konto haram und wie mache ich es halal?",
     antwort: [
-      "Ein Urteil über dein Konto fälle ich hier nicht. Prüf bei deiner Sparkasse, ob dein Guthaben Zinsen bekommt und ob dir ein Dispo eingeräumt ist, und stell beides ab.",
+      "Prüf bei deiner Sparkasse, ob dein Guthaben Zinsen bekommt und ob dir ein Dispo eingeräumt ist, und stell beides ab.",
       <>
         Was die Hamburger Sparkasse uns geschrieben hat, steht in der <TL to={`${PFAD}#${H.abschalten.id}`}>Tabelle oben</TL>. Welche Konten du ohne Zinsen nutzt:{" "}
         <TL to={GIRO}>{ANKER_GIRO}</TL>.

@@ -116,8 +116,6 @@ const RUBRIK = { rubrik: "Halal ETF", ziel: "/vergleich/etf-sparplan" };
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
-const RECHTSHINWEIS =
-  "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Anlageberatung. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust. Vergangene Renditen sind kein Versprechen für die Zukunft.";
 
 /* ------------------------------------------------------------------ */
 /* Zahlen und Namen aus den Daten                                       */
@@ -626,7 +624,6 @@ const HalalEtf = () => {
         inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
         rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
         schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} bild={SCHLUSS_BILD} />}
-        fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
       >
         {/* VG24-08 (Elias: „nimm dieses bevorzugte Quelle raus. Ist egal jetzt“): kein Google-Kasten, in allen drei Beiträgen gleich. */}
         <Fliesstext>
