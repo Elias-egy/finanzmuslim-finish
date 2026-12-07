@@ -5,6 +5,8 @@ import { AngebotsDialog } from "./AngebotsDialog";
 import {
   AnbieterName,
   AngebotsKnopf,
+  AnbieterSeitenKnopf,
+  anbieterSeite,
   BonusSchild,
   NotenBlock,
   ZellInhalt,
@@ -178,7 +180,16 @@ export const VergleichsTabelle = ({
     "sticky left-0 z-20 flex min-h-[60px] items-center border-b border-r border-border bg-card px-3 py-2 text-[13px] text-foreground";
   const angebot = (s: VergleichsSpalte) => (
     <div className="w-full">
-      <AngebotsKnopf link={s.link} abgeraten={s.abgeraten} inTabelle />
+      {!s.link && !s.abgeraten && s.platz != null && s.platz <= 2 && anbieterSeite(s.domain) ? (
+        /* Variante B: Platz 1 oder 2 ohne Partnerlink bekommt einen normalen Link zu seiner Seite, ohne Stern. */
+        <AnbieterSeitenKnopf
+          name={s.anbieter}
+          domain={s.domain}
+          className="fm-knopf min-h-[52px] rounded-lg px-3 text-[14px] font-bold leading-tight bg-primary text-primary-foreground transition-colors hover:bg-primary-hover"
+        />
+      ) : (
+        <AngebotsKnopf link={s.link} abgeraten={s.abgeraten} inTabelle />
+      )}
       {!s.abgeraten && <BonusSchild anbieterId={s.id} />}
     </div>
   );

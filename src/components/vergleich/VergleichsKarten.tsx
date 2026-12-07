@@ -5,12 +5,14 @@ import { AnbieterLogo } from "@/components/AnbieterLogo";
 import {
   AnbieterName,
   AngebotsKnopf,
+  AnbieterSeitenKnopf,
   BonusSchild,
   NotenBlock,
   ProduktDetails,
   auszeichnungFarbe,
   auszeichnungGrund,
   auszeichnungVon,
+  anbieterSeite,
 } from "./VergleichsBausteine";
 import {
   KEINE_ANGABE,
@@ -284,6 +286,15 @@ const Karte = ({
               <GiroKnopfHinweis anbieter={spalte.id} className="mb-2.5" />
               <AngebotsKnopf link={spalte.link} breit klein />
               <BonusSchild anbieterId={spalte.id} />
+            </div>
+          ) : !spalte.abgeraten && spalte.platz != null && spalte.platz <= 2 && anbieterSeite(spalte.domain) ? (
+            /* Variante B: Platz 1 oder 2 ohne Partnerlink bekommt einen normalen Link zu seiner Seite, ohne Stern. */
+            <div className="mt-3">
+              <AnbieterSeitenKnopf
+                name={spalte.anbieter}
+                domain={spalte.domain}
+                className="fm-knopf min-h-[44px] w-full rounded-lg bg-primary px-3 text-[15px] font-bold leading-tight text-primary-foreground transition-colors hover:bg-primary-hover"
+              />
             </div>
           ) : (
             !spalte.abgeraten && (

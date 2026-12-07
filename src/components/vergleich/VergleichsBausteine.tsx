@@ -212,6 +212,27 @@ export const BonusSchild = ({ anbieterId, className = "" }: { anbieterId: string
   );
 };
 
+/* ------------------------------------------------- Link ohne Partnerlink */
+
+/**
+ * SEO115 Variante B: Steht ein Anbieter ohne Partnerlink vorn (Platz 1 oder 2, Kasten „Unsere Nummer 1“), führt sein Knopf als normaler Link zu seiner
+ * eigenen Seite: `https://` plus Domain, ohne Stern, ohne „Werbung“, ohne /out/ und ohne SubID. Fehlt die Domain, gibt es keinen Knopf.
+ */
+export const anbieterSeite = (domain?: string): string | null => {
+  const d = (domain ?? "").trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+  return /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/[^\s]*)?$/i.test(d) ? `https://${d}` : null;
+};
+
+export const AnbieterSeitenKnopf = ({ name, domain, className }: { name: string; domain?: string; className: string }) => {
+  const ziel = anbieterSeite(domain);
+  if (!ziel) return null;
+  return (
+    <a href={ziel} target="_blank" rel="nofollow noopener" className={className}>
+      Zu {name}
+    </a>
+  );
+};
+
 /* ----------------------------------------------------------- Angebotsknopf */
 
 export const AngebotsKnopf = ({

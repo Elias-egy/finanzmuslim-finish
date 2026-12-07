@@ -250,7 +250,7 @@ const FAQ = [
   {
     frage: "Wie entsteht die Reihenfolge?",
     antwort:
-      "Halal-Merkmale und Kosten zählen je zur Hälfte zur Note. Jedes Halal-Merkmal belegen wir beim Anbieter, eine Partnerschaft ändert keine Note. Haben mehrere Börsen gleich viele Sterne, steht zuerst, was du über unseren Link eröffnen kannst. Danach entscheidet die Note. Die Note von Bitvavo lege ich selbst fest, alle anderen rechnet die Seite.",
+      "Halal-Merkmale und Kosten zählen je zur Hälfte zur Note. Jedes Halal-Merkmal belegen wir beim Anbieter, eine Partnerschaft ändert keine Note. Haben mehrere Börsen gleich viele Sterne, steht zuerst, was du über unseren Link eröffnen kannst. Danach entscheidet die Note. Platz 1 bekommt nur eine Börse ohne Zinsen ab Start, die du über unseren Link eröffnen kannst. Auch Platz 2 steht bei einer Börse mit unserem Link, wenn es eine gibt. Die Note von Bitvavo lege ich selbst fest, alle anderen rechnet die Seite.",
   },
   {
     frage: "Was ist mit Krypto-ETPs, etwa bei Scalable Capital?",

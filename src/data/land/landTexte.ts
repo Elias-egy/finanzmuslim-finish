@@ -91,7 +91,7 @@ export type LandSprache = {
   seoZusatz: string;
   /** Satz oben auf der Länderseite. */
   einleitung: string;
-  /** Satz unter dem Vergleich zur Rangfolge im Land. */
+  /** Satz zur Rangfolge im Land (Variante B, 07.12.2026: ehrlich, die Liste ist von Hand geordnet). Die Seite zeigt ihn heute nicht über der Liste (Regelbuch, 02.12.); die Methodik-Seite sagt dasselbe. */
   rangHinweis: string;
 };
 
@@ -100,12 +100,12 @@ export const LAND_SPRACHE: Record<Exclude<Land, "de">, LandSprache> = {
     seoZusatz: "Österreich",
     einleitung: "Hier steht die Auswahl für Österreich: Anbieter, die du dort nutzen kannst, mit eigener Rangfolge und eigenen Links.",
     rangHinweis:
-      "Unsere Rangfolge für Österreich: Voraussetzung ist ein Konto ohne Zinsen, belegt vom Anbieter. Die Note besteht je zur Hälfte aus dem Halal-Teil (kaufbare Halal-Anlagen, beim Girokonto keine Überziehung ab Start und Karte ohne Kredit) und aus den Kosten. Platz 1 bekommt nur ein Anbieter mit einem Partnerlink, der in Österreich gilt.",
+      "Die Reihenfolge dieser Liste lege ich selbst fest. Die Noten rechnet die Seite je zur Hälfte aus dem Halal-Teil (kaufbare Halal-Anlagen, beim Girokonto keine Überziehung ab Start und Karte ohne Kredit) und aus den Kosten, ohne Geld. Platz 1 bekommt nur ein Anbieter mit einem Partnerlink, der in Österreich gilt.",
   },
   ch: {
     seoZusatz: "Schweiz",
     einleitung: "Hier steht die Auswahl für die Schweiz: Anbieter, die du dort nutzen kannst, mit eigener Rangfolge, eigenen Links und Preisen in CHF.",
     rangHinweis:
-      "Unsere Rangfolge für die Schweiz: Zuerst zählt, was ohne Zinsen nutzbar und beim Anbieter belegt ist, dann die Kosten.",
+      "Die Reihenfolge dieser Liste lege ich selbst fest. Die Noten rechnet die Seite nach Halal-Merkmalen und Kosten, ohne Geld.",
   },
 };

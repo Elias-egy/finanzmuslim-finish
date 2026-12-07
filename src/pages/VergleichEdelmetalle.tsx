@@ -458,7 +458,7 @@ const FAQ = [
   {
     frage: "Wie entsteht die Reihenfolge?",
     antwort:
-      `Die ersten drei Plätze und ihre Noten lege ich selbst fest, keines der anderen Depots steht über diesen Noten. Danach stehen die Depots vorn, bei denen du unsere Nummer 1 bei Gold kaufen kannst. Dann besteht die Note je zur Hälfte aus Halal-Anlagen und aus den Kosten pro Kauf. Im Halal-Teil zählt zur Hälfte, wie viele der Gold- und Silber-ETCs wir beim Anbieter einzeln belegt haben, und zur Hälfte, wie viele Halal-ETFs und Sukuk du im selben Depot bekommst. Wie viel wir an einem Depot verdienen, zählt nie.`,
+      `Die ersten drei Plätze und ihre Noten lege ich selbst fest, keines der anderen Depots steht über diesen Noten. Danach stehen die Depots vorn, bei denen du unsere Nummer 1 bei Gold kaufen kannst. Dann besteht die Note je zur Hälfte aus Halal-Anlagen und aus den Kosten pro Kauf. Im Halal-Teil zählt zur Hälfte, wie viele der Gold- und Silber-ETCs wir beim Anbieter einzeln belegt haben, und zur Hälfte, wie viele Halal-ETFs und Sukuk du im selben Depot bekommst. In die Note geht kein Geld ein, auch keine Provision und kein Partnerlink. Platz 1 bekommt nur ein Depot ohne Zinsen ab Start, das dir keinen Kredit einräumt. Platz 2 steht bei einem Depot mit unserem Link, wenn es eines gibt, bei dem wir beim Anbieter geprüft haben, dass es ohne Zinsen geht.`,
   },
   {
     frage: "Welcher Gold-ETC ist eure Nummer 1?",
@@ -526,7 +526,7 @@ const VergleichEdelmetalle = () => (
     ansichtAlle={edelmetallVergleich}
     tabelleWieDepot
     depot={KACHELN}
-    sortiertNach={`${SPITZE_SATZ_EDELMETALL} Danach stehen Depots mit Royal Mint vorn. Dann zählen Halal-Anlagen und Kosten pro Kauf je zur Hälfte. Was wir an einem Depot verdienen, zählt nie.`}
+    sortiertNach={`${SPITZE_SATZ_EDELMETALL} Danach stehen Depots mit Royal Mint vorn. Dann zählen Halal-Anlagen und Kosten pro Kauf je zur Hälfte. In die Note geht kein Geld ein.`}
     kategorie="edelmetall"
     finanzMax={EDELMETALL_FINANZ_MAX}
     filter={EDELMETALL_FILTER}

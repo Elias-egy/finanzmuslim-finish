@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, ChevronDown, ChevronRight } from "lucide-react";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
-import { BonusSchild, NotenBlock, ProduktDetails } from "./VergleichsBausteine";
+import { AnbieterSeitenKnopf, BonusSchild, NotenBlock, ProduktDetails } from "./VergleichsBausteine";
 import { GiroInhalt } from "./GiroKarten";
 import { DepotInhalt, kachelnVon, type DepotStil } from "./DepotKarten";
 import { STIL_BLAU } from "./karteStil";
@@ -258,6 +258,16 @@ export const NummerEins = ({
             )}
           </div>
         )}
+        {/* Variante B: ohne Partnerlink ein normaler Link zur Seite des Anbieters, ohne Stern. */}
+        {!anbieter.link && (
+          <div className={`mt-2.5 xl:mt-3 ${stil ? "lg:order-4" : ""}`}>
+            <AnbieterSeitenKnopf
+              name={anbieter.name}
+              domain={anbieter.domain}
+              className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-primary px-4 text-[16px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
+            />
+          </div>
+        )}
         <BonusSchild anbieterId={anbieter.id} className={stil ? "lg:order-4" : ""} />
         {spalte && (
           <div className="lg:hidden">
@@ -351,6 +361,15 @@ export const ZweiNummerEins = ({
                     {FLATEX_RISIKO}
                   </p>
                 )}
+              </div>
+            )}
+            {!anbieter.link && (
+              <div className="mt-auto">
+                <AnbieterSeitenKnopf
+                  name={anbieter.name}
+                  domain={anbieter.domain}
+                  className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-primary px-2 text-[15px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
+                />
               </div>
             )}
             <BonusSchild anbieterId={anbieter.id} />

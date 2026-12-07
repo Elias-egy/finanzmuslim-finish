@@ -84,6 +84,17 @@ const WieIchGeldVerdiene = () => (
                   keine Mehrkosten. Du kannst jedes Depot und Konto jederzeit auch direkt
                   beim Anbieter eröffnen, dann bekomme ich nichts.
                 </p>
+                {/* SEO115 Variante B: genau, was der Code tut. Die Note kennt kein Geld, die Reihenfolge kennt den Partnerlink an drei Stellen. */}
+                <p className="mt-3 text-muted-foreground leading-relaxed">
+                  Ob ein Anbieter mir Provision zahlt, ändert seine Note nie. Auf die Reihenfolge wirkt ein Partnerlink an
+                  drei Stellen: bei gleicher Note, auf Platz 1 und auf Platz 2. Ein Anbieter ohne Partnerlink, der vorn
+                  steht, bekommt von mir einen normalen Link zu seiner Seite, ohne Stern. Wie die Reihenfolge entsteht,
+                  steht in der{" "}
+                  <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
+                    Methodik
+                  </Link>
+                  .
+                </p>
               </div>
             </div>
           </li>

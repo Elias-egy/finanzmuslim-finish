@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AlertTriangle, Check, ChevronRight, Lightbulb, ListTree, X } from "lucide-react";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
 import { Base44Inhalt, type InhaltEintrag } from "@/components/blog/base44Inhalt";
-import { AngebotsKnopf, BonusSchild } from "./VergleichsBausteine";
+import { AngebotsKnopf, AnbieterSeitenKnopf, BonusSchild, anbieterSeite } from "./VergleichsBausteine";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
 /**
@@ -130,7 +130,15 @@ export const VergleichsRatgeber = ({
               {nummerEins.name} {nummerEins.produkt}
             </p>
             <div className="p-3">
-              <AngebotsKnopf link={nummerEins.link} klein />
+              {nummerEins.link || !anbieterSeite(nummerEins.domain) ? (
+                <AngebotsKnopf link={nummerEins.link} klein />
+              ) : (
+                <AnbieterSeitenKnopf
+                  name={nummerEins.name}
+                  domain={nummerEins.domain}
+                  className="fm-knopf min-h-[44px] rounded-lg bg-primary px-3 text-[15px] font-bold leading-tight text-primary-foreground transition-colors hover:bg-primary-hover"
+                />
+              )}
               <BonusSchild anbieterId={nummerEins.id} />
             </div>
           </div>

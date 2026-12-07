@@ -3,6 +3,9 @@
  * Satz über der Liste. Pflicht nach UWG § 5b Abs. 2 (Hauptkriterien und Gewichte einer Rangliste nennen) und Anhang
  * Nr. 11a (bezahlte bessere Platzierung nie ohne Hinweis). Seit 25.11.2026 (Elias VG5-05) zählt die Note nur Halal-Merkmale
  * und Kosten, je zur Hälfte; das Kriterium „Bei meinen Lesern beliebt“ ist raus und steht nirgends mehr im Text.
+ * SEO115 Variante B (07.12.2026): Die Texte sagen genau, was `rangfolge.ts` tut. In die Note geht kein Geld ein. Auf die Reihenfolge wirkt der
+ * Partnerlink bei gleicher Note (Depot, Girokonto, Krypto), auf Platz 1 und auf Platz 2. Die ersten Plätze stehen von Hand fest. Das Wort
+ * „unabhängig“ steht für die Rangfolge nirgends, solange diese Regeln gelten.
  */
 
 /**
@@ -50,7 +53,7 @@ export const sortiertSatz = (was?: "Depot" | "Girokonto" | "Sparplan"): string =
         ? `${SPITZE_SATZ_SPARPLAN} `
         : "") +
   "Zuerst stehen Angebote, bei denen wir beim Anbieter geprüft haben, dass es ohne Zinsen geht, danach die mit offener Zins-Frage, ganz hinten, wer Zinsen zahlt. " +
-  `Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte${was === "Girokonto" ? `, ${HALAL_EXTRA_KURZ}` : ""}. Was wir an einem Angebot verdienen, zählt nie.`;
+  `Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte${was === "Girokonto" ? `, ${HALAL_EXTRA_KURZ}` : ""}. In die Note geht kein Geld ein. Bei gleicher Note steht zuerst, was du über unseren Link eröffnen kannst.`;
 
 /** Antwort auf „Wie entsteht die Reihenfolge?“. */
 export const reihenfolgeAntwort = (was: "Depot" | "Konto" | "Sparplan"): string => {
@@ -64,13 +67,13 @@ export const reihenfolgeAntwort = (was: "Depot" | "Konto" | "Sparplan"): string 
           "Ein Halal-ETF zählt doppelt so viel wie ein Sukuk oder ein Edelmetall, Royal Mint Gold zählt wie ein ETF. Räumt dir ein Depot ab Start einen Kredit ein, zählen die Halal-Merkmale 10 % weniger.",
         ]
       : []),
-    `Wie viel wir an einem ${depot ? "Depot" : "Konto"} verdienen, zählt nie.`,
+    `In die Note geht kein Geld ein, auch keine Provision und kein Partnerlink.`,
     was === "Depot" ? SPITZE_SATZ_DEPOT : was === "Sparplan" ? SPITZE_SATZ_SPARPLAN : SPITZE_SATZ_GIRO,
-    `Die Liste steht in drei Gruppen: zuerst alle ${depot ? "Depots" : "Konten"}, bei denen wir beim Anbieter geprüft haben, dass dein Guthaben ohne Zinsen liegt oder sich der Zins abschalten lässt, danach alle, bei denen der Anbieter dazu nichts schreibt („Offen“), ganz hinten, wer Zinsen zahlt, die sich nicht abschalten lassen. In jeder Gruppe zählt die Note, die du siehst. Bei gleicher Note steht zuerst, was du über unseren Link eröffnen kannst.`,
+    `Die Liste steht in drei Gruppen: zuerst alle ${depot ? "Depots" : "Konten"}, bei denen wir beim Anbieter geprüft haben, dass dein Guthaben ohne Zinsen liegt oder sich der Zins abschalten lässt, danach alle, bei denen der Anbieter dazu nichts schreibt („Offen“), ganz hinten, wer Zinsen zahlt, die sich nicht abschalten lassen. In jeder Gruppe zählt die Note, die du siehst. Bei gleicher Note steht zuerst, was du über unseren Link eröffnen kannst, ${depot ? "danach das Depot mit dem größeren Halal-Teil, dann" : "danach"} die genaue Note vor dem Runden.`,
     "Was nicht beim Anbieter geprüft ist, zählt 0 Punkte und wird nie geschätzt.",
     depot
-      ? "Platz 1 bekommt nur ein Depot ohne Zinsen ab Start, das du über unseren Link eröffnen kannst. Auch Platz 2 steht bei einem Depot mit unserem Link, wenn es ein zweites gibt, bei dem wir geprüft haben, dass der Zins aus ist oder sich abschalten lässt; alle übrigen stehen nach Note."
-      : "Platz 1 bekommt nur ein Konto, das ohne Zinsen, ohne Dispo und ohne Kartenkredit startet und das du über unseren Link eröffnen kannst. Auch Platz 2 steht bei einem Konto mit unserem Link, wenn es ein zweites gibt, bei dem wir geprüft haben, dass der Zins aus ist oder sich abschalten lässt; alle übrigen stehen nach Note.",
+      ? "Platz 1 bekommt nur ein Depot ohne Zinsen ab Start, das du über unseren Link eröffnen kannst. Auch Platz 2 steht bei einem Depot mit unserem Link, wenn es ein zweites gibt, bei dem wir beim Anbieter geprüft haben, dass es ohne Zinsen geht; alle übrigen stehen nach Note."
+      : "Platz 1 bekommt nur ein Konto, das ohne Zinsen, ohne Dispo und ohne Kartenkredit startet und das du über unseren Link eröffnen kannst. Auch Platz 2 steht bei einem Konto mit unserem Link, wenn es ein zweites gibt, bei dem wir beim Anbieter geprüft haben, dass es ohne Zinsen geht; alle übrigen stehen nach Note.",
   ].join(" ");
 };
 
@@ -89,7 +92,7 @@ export const sortiertSatzGeschaeft = (): string =>
   `${SPITZE_SATZ_GESCHAEFT} ` +
   "Jeder Tarif steht auf einem eigenen Platz. " +
   "Zuerst stehen Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt, danach die mit offener Zins-Frage, ganz hinten, wer Zinsen zahlt. " +
-  `Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte, ${HALAL_EXTRA_KURZ}. Was wir an einem Konto verdienen, zählt nie.`;
+  `Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte, ${HALAL_EXTRA_KURZ}. In die Note geht kein Geld ein.`;
 
 export const reihenfolgeAntwortGeschaeft = (): string =>
   [
@@ -98,9 +101,9 @@ export const reihenfolgeAntwortGeschaeft = (): string =>
     HALAL_EXTRA_SATZ,
     "Zu den Kosten zählen Kontoführung, Buchungen, Bargeld, Debitkarte, Unterkonten, Buchhaltung und Einlagensicherung, wie bei Finanzfluss gewichtet, ohne Tagesgeld.",
     "Zinsen, Aktionszinsen und Renditen von Geldmarktfonds zählen nie als Vorteil.",
-    "Wie viel wir an einem Konto verdienen, zählt für die gerechnete Note nie.",
+    "In die gerechnete Note geht kein Geld ein, auch keine Provision und kein Partnerlink.",
     SPITZE_SATZ_GESCHAEFT,
     "Jeder Tarif steht auf einem eigenen Platz, auch mehrere Tarife desselben Anbieters.",
-    "Die Liste steht in drei Gruppen: zuerst alle Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt, danach alle, bei denen der Anbieter dazu nichts Ausdrückliches schreibt („Offen“), ganz hinten, wer Zinsen auf das Guthaben zahlt. In jeder Gruppe entscheidet die Note. Nur die ersten beiden Plätze stehen bei Konten mit unserem Link, wenn es einen zweiten gibt, bei dem wir den Zins geprüft haben; alle übrigen stehen nach Note.",
+    "Die Liste steht in drei Gruppen: zuerst alle Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt, danach alle, bei denen der Anbieter dazu nichts Ausdrückliches schreibt („Offen“), ganz hinten, wer Zinsen auf das Guthaben zahlt. In jeder Gruppe entscheidet die Note. Platz 1 bekommt nur ein Konto, das ohne Zinsen, ohne Dispo und ohne Kartenkredit startet. Platz 2 steht bei einem Konto mit unserem Link, wenn es eines gibt, bei dem wir beim Anbieter geprüft haben, dass es ohne Zinsen geht; alle übrigen stehen nach Note.",
     "Was der Anbieter bei Dispo oder Karte nicht ausdrücklich schreibt, zählt als nicht erfüllt, bis wir es beim Anbieter geprüft haben.",
   ].join(" ");

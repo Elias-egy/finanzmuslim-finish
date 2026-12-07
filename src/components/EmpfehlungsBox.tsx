@@ -67,13 +67,16 @@ const EmpfehlungsBox = ({
         {angebot && (
           <p className="mt-3 border-l-2 border-primary pl-4 text-[16px] font-semibold text-foreground">{angebot}</p>
         )}
-        <p className="mt-5 text-[13px] text-muted-foreground">
-          Werbung. Für dich entstehen keine Mehrkosten.
-        </p>
+        {/* Variante B: „Werbung“ steht nur an einem Partnerlink (/out/). Ein normaler Link zur Seite des Anbieters trägt den Hinweis nicht. */}
+        {linkZiel?.startsWith("/out/") && (
+          <p className="mt-5 text-[13px] text-muted-foreground">
+            Werbung. Für dich entstehen keine Mehrkosten.
+          </p>
+        )}
         <Link
           to={linkZiel ?? "/vergleiche"}
           rel={linkZiel?.startsWith("/out/") ? "sponsored nofollow" : undefined}
-          className="btn-primary mt-2"
+          className={`btn-primary ${linkZiel?.startsWith("/out/") ? "mt-2" : "mt-5"}`}
         >
           Zu {anbieter}
         </Link>
