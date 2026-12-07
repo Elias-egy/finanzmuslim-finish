@@ -116,6 +116,10 @@ import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
  *    (`landRangfolge.ts`). Es bleiben, für alle gleich: Stufen (Regeln 9 und 10), Halal-Gewichte und Abzüge (Regel 12), Regel 11 ohne Link, Royal Mint
  *    vorn im Edelmetall (`royalMintKaufbar`), `KREDIT_NIE_PLATZ_EINS`, das Halal-Extra (Regel 19) und `feinwert`. Der Test
  *    `src/lib/unabhaengig.test.ts` rechnet jede Liste mit und ohne Partnerlinks und verlangt dieselbe Reihenfolge und dieselben Noten.
+ * 21. Methodik 2 (Elias, 07.12.2026, SEO115-14): Depot, ETF-Sparplan und Edelmetall zählen bei den Kosten nur Depotgebühr, Order- und Sparplankosten,
+ *    Steuerabführung und versteckte Gebühren, mit den Finanzfluss-Punkten; eine Mindestgebühr zählt wie eine feste Gebühr (kleine Orders). App-Bewertung,
+ *    Handelsplätze, Service, Sparraten und Intervalle zählen dort nicht, auch nicht im `feinwert`. Halal-Gewichte (Regel 12) und Zins-Check bleiben.
+ *    Siehe `KOSTEN_MERKMALE_DEPOT`, `kostenPunkteDepot`, `depotKosten`.
  */
 
 /**
@@ -386,6 +390,53 @@ const kostenAus = (a: RohAnbieter, finanzMax: Record<string, number>): number | 
   a.finanzPunkte && Object.keys(a.finanzPunkte).length > 0 ? finanzNote(a, finanzMax, []) : null;
 
 /**
+ * Regel 21, Methodik 2 (Elias, 07.12.2026, SEO115-14, wörtlich: „lass uns eine nehmen, die unseren Werten entspricht und sowas wie App oder so
+ * komplett liegen lässt“, raw/2026-12-07-elias-seo115-14-methodik-nach-unseren-werten.md im Vault; Kriterien und Gründe vor dem Rechnen festgelegt in
+ * data/seo/seo115/methodik-2.md im Vault). Depot, ETF-Sparplan und Edelmetall zählen bei den Kosten nur, was Geld kostet: Depotgebühr, Order- und
+ * Sparplankosten (je fest und in Prozent), Steuerabführung und den Abzug für versteckte Gebühren (`abzug`). Die Punkte je Merkmal bleiben die der
+ * Finanzfluss-Punktetabelle (`DEPOT_FINANZ_MAX`). App-Bewertung, Handelsplätze, Kundenservice, Sparraten und Intervalle zählen nicht, auch nicht bei
+ * Gleichstand (`feinwert` gilt in diesen Listen nicht). Deutschland: 44 Punkte, Edelmetall 34.
+ */
+export const KOSTEN_MERKMALE_DEPOT: readonly string[] = ["depotgebuehr", "orderPauschal", "orderProzent", "etfSparplanPauschal", "etfSparplanProzent", "kapest"];
+
+/** Höchstpunkte der Kosten nach Regel 21: nur die Merkmale aus `KOSTEN_MERKMALE_DEPOT`, die die Liste führt (Edelmetall ohne Sparplan, Schweiz ohne Steuer). */
+export const nurKosten = (finanzMax: Record<string, number>): Record<string, number> =>
+  Object.fromEntries(Object.entries(finanzMax).filter(([k]) => KOSTEN_MERKMALE_DEPOT.includes(k)));
+
+/** Mindestgebühr aus dem Kostenwortlaut des Anbieters („min. 9,90€“, „mindestens 19 €“, „min. 5$“), die erste Angabe zählt. Sonst null. */
+export const mindestGebuehr = (w: RohWert | undefined): number | null => {
+  const m = typeof w === "string" ? w.match(/(?:\bmin\.|\bmindestens)\s*(\d+(?:[.,]\d+)?)\s*(?:€|\$|EUR\b|USD\b)/i) : null;
+  return m ? Number(m[1].replace(",", ".")) : null;
+};
+
+/** Stufen der festen Gebühr wie in `depot_punkte` von bauen.py: Order 0 € 6, bis 1 € 4, bis 5 € 2; Sparplan 0 € 4, bis 1 € 8/3, bis 2 € 4/3. */
+const stufeOrder = (euro: number) => (euro === 0 ? 6 : euro <= 1 ? 4 : euro <= 5 ? 2 : 0);
+const stufeSparplan = (euro: number) => (euro === 0 ? 4 : euro <= 1 ? 8 / 3 : euro <= 2 ? 4 / 3 : 0);
+
+/**
+ * Regel 21, kleine Orders (Elias: Orderkosten auch bei kleinen Beträgen): Eine Mindestgebühr zählt wie eine feste Gebühr, bei Order und Sparplan.
+ * „0,25 %, mindestens 9,90 €“ kostet bei einer kleinen Order 9,90 € und bekommt die Punkte einer festen Gebühr von 9,90 €. Senkt nur, hebt nie.
+ * Zuschläge für kleine Orders („1 € unter 500 €“) stehen als belegte Punkte in `PUNKTE_KORREKTUREN` (Daten, nicht Regel).
+ */
+export const kostenPunkteDepot = (a: RohAnbieter): RohAnbieter["finanzPunkte"] => {
+  const p = a.finanzPunkte;
+  if (!p) return p;
+  const order = mindestGebuehr(a.werte.orderkosten);
+  const sparplan = mindestGebuehr(a.werte.etfSparplanKosten);
+  return {
+    ...p,
+    ...(order !== null && typeof p.orderPauschal === "number" ? { orderPauschal: Math.min(p.orderPauschal, stufeOrder(order)) } : {}),
+    ...(sparplan !== null && typeof p.etfSparplanPauschal === "number"
+      ? { etfSparplanPauschal: Math.min(p.etfSparplanPauschal, stufeSparplan(sparplan)) }
+      : {}),
+  };
+};
+
+/** Kosten-Teil von Depot, ETF-Sparplan und Edelmetall nach Regel 21, 0 bis 5. */
+export const depotKosten = (a: RohAnbieter, finanzMax: Record<string, number>): number | null =>
+  kostenAus({ ...a, finanzPunkte: kostenPunkteDepot(a) }, nurKosten(finanzMax));
+
+/**
  * "x von N", "mind. x von N" und "x von N bestätigt": x ist die Zahl der belegten Treffer. Alles andere ist kein Beleg.
  * „bestätigt“ schreiben die Länderlisten statt „mind.“ (DACH1, Regelbuch Nie: keine „mindestens“-Angaben auf der Seite).
  */
@@ -452,7 +503,8 @@ const depotUrteil = (
   const alleRein = kategorie === "depot";
   if (alleRein ? a.abgeraten && tuer !== "schlecht" : tuer === "schlecht" || a.abgeraten) return { art: "abgeraten", grund: "Zinsen nicht abschaltbar" };
 
-  const kosten = kostenAus(a, finanzMax) ?? 0;
+  // Regel 21 (Methodik 2): nur Kostenmerkmale, kleine Orders mit Mindestgebühr.
+  const kosten = depotKosten(a, finanzMax) ?? 0;
   const { halal, halalVorKredit, kredit } = depotHalal(a, zeilen, alleRein);
   const sperrt = kredit && KREDIT_NIE_PLATZ_EINS.has(kategorie);
   return { art: "bewertet", halal, kosten, note: halbe(halal, kosten), uneingeschraenkt: tuer === "gut" && !sperrt, kredit, halalVorKredit };
@@ -585,7 +637,7 @@ export const unbelegteWerte = (a: RohAnbieter, kategorie: RangKategorie, opt: Ra
           return !(m !== null && Number(m[2]) === n && typeof a.halalAnlagenPunkte?.[key] === "number");
         })
         .map(([key]) => key),
-      ...(kostenAus(a, finanzMax) === null ? ["finanzPunkte"] : []),
+      ...(depotKosten(a, finanzMax) === null ? ["finanzPunkte"] : []),
     ];
   }
   if (kategorie === "steuer") {
@@ -656,7 +708,9 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
   const gleichauf = (p: Omit<Bewertet, "platz">, q: Omit<Bewertet, "platz">) =>
     vorrang(kategorie, p, q) ||
     depotGleichstand(kategorie, p, q) ||
-    q.note - p.note || (q.kosten ?? 0) - (p.kosten ?? 0) || q.halal - p.halal || feinwert(q.anbieter) - feinwert(p.anbieter);
+    q.note - p.note || (q.kosten ?? 0) - (p.kosten ?? 0) || q.halal - p.halal ||
+    // Regel 21: In Depot, ETF-Sparplan und Edelmetall entscheiden App-Bewertung und Service-Wege nie, auch nicht bei Gleichstand.
+    (kategorie === "depot" || kategorie === "edelmetall" ? 0 : feinwert(q.anbieter) - feinwert(p.anbieter));
   bewertet.sort((p, q) => gleichauf(p, q) || nachName(p.anbieter, q.anbieter));
   // Regel 6: Platz 1 bekommt nur, wer ohne Einschränkung ist (Zins-Tor grün, keine rote Grundlage, Edelmetall ohne Kredit ab Start). Ob wir zu
   // diesem Anbieter einen Partnerlink haben, spielt seit 07.12.2026 keine Rolle (Regel 20). Alle anderen behalten ihre Reihenfolge nach Formel.

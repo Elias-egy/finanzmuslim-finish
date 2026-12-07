@@ -101,7 +101,7 @@ describe("Check in Österreich (VG21)", () => {
     // zur Website (kein /out/, kein Stern); der Partner (Traders Place) steht darunter über /out/ mit Kennung.
     const alle = screen.getAllByRole("link");
     const out = alle.map((a) => a.getAttribute("href") ?? "").filter((h) => h.startsWith("/out/"));
-    expect(out.length).toBeGreaterThanOrEqual(1);
+    // Methodik 2 (Regel 21, 07.12.2026): Nummer 1 in Österreich ist Trade Republic, ohne Partnerlink; ein Partnerweg steht nur, wenn ein Anbieter des Paars einen hat.
     for (const h of out) expect(h).toMatch(/^\/out\/[a-z0-9-]+-at\?src=fchpat(z)?a$/);
     const normal = alle.filter((a) => a.hasAttribute("data-normaler-link"));
     expect(normal.length).toBeGreaterThanOrEqual(2);
@@ -111,12 +111,12 @@ describe("Check in Österreich (VG21)", () => {
       expect(a.textContent).toMatch(/^Zu /);
       expect(a.textContent).not.toContain("*");
     }
-    expect(container.querySelector("h1")?.textContent).toMatch(/Smartbroker\+/);
+    expect(container.querySelector("h1")?.textContent).toMatch(/Trade Republic/);
     expect(container.querySelector(".hc-auch-h")?.textContent).toBe("Passt auch gut");
     expect(container.querySelector(".hc-auch-fit")).toBeNull();
     expect(container.textContent).not.toMatch(/%|Prozent/);
-    // Kein Partnerknopf mit Stern für Smartbroker+ (dort kein Partnerlink): sein Knopf ist der normale Link.
-    expect(screen.queryByRole("link", { name: /Smartbroker\+ eröffnen\*/ })).toBeNull();
+    // Kein Partnerknopf mit Stern für Trade Republic (dort kein Partnerlink): sein Knopf ist der normale Link.
+    expect(screen.queryByRole("link", { name: /Trade Republic eröffnen\*/ })).toBeNull();
   });
 
   it("Deutschland wählen (?land=de) zeigt wieder den deutschen Check mit der Bank-Frage", async () => {

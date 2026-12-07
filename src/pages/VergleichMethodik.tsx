@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import Seo from "@/components/Seo";
 import { FINANZ_MAX_SUMME, GEWICHT_FINANZ, GEWICHT_HALAL } from "@/lib/bewertung";
-import { AMPEL_GEWICHTE, geschaeftStufe, stufe } from "@/lib/rangfolge";
+import { AMPEL_GEWICHTE, geschaeftStufe, nurKosten, stufe } from "@/lib/rangfolge";
+import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX } from "@/data/finanzMax";
 import { KRYPTO_ZEILEN } from "@/data/kryptoVergleich";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
@@ -45,6 +46,11 @@ export const DATENSTAND = [girokontoAnzeige, depotAnzeige, geschaeftskontoAnzeig
   .reduce((neu, d) => (datumZahl(d) > datumZahl(neu) ? d : neu), UPDATE_TAG);
 
 const prozent = (x: number) => `${Math.round(x * 100)} %`;
+const summe = (m: Record<string, number>) => Object.values(m).reduce((s, x) => s + x, 0);
+
+/** Regel 21 (Methodik 2): Depot und Edelmetalle zählen nur Kostenmerkmale, Höchstpunkte aus derselben Funktion wie die Rechnung. */
+export const KOSTEN_MAX_DEPOT = summe(nurKosten(DEPOT_FINANZ_MAX));
+export const KOSTEN_MAX_EDELMETALL = summe(nurKosten(EDELMETALL_FINANZ_MAX));
 
 const kategorien = [
   {
@@ -53,8 +59,8 @@ const kategorien = [
     halal: [
       "Halal-Anlagen: wie viele der 22 Anlagen aus unserem Halal-Anlagen-Vergleich kaufbar sind, getrennt nach 12 ETFs und Fonds, 3 Sukuk und 7 Edelmetallen, 100 %",
     ],
-    finanz: "Depotgebühr, Order- und Sparplankosten, Sparrate, Intervalle, Handelsplätze, Steuerabführung, Service, App",
-    max: FINANZ_MAX_SUMME.depot,
+    finanz: "Depotgebühr 16, Orderkosten 9 (feste Gebühr 6, Prozent 3), Sparplankosten 10 (feste Gebühr 4, Prozent 6), Steuer wird abgeführt 9. Für kleine Orders zählt eine Mindestgebühr oder ein Zuschlag unter 500 € wie eine feste Gebühr. Versteckte Gebühren kosten Punkte. Gilt auch für den ETF-Sparplan-Vergleich.",
+    max: KOSTEN_MAX_DEPOT,
   },
   {
     titel: "Edelmetalle",
@@ -63,8 +69,8 @@ const kategorien = [
       "Gold und Silber: wie viele der 7 Gold- und Silber-ETCs aus unserem Halal-Anlagen-Vergleich kaufbar sind, 50 %",
       "Alle Halal-Anlagen im selben Depot: wie viele der 22 Anlagen kaufbar sind, wie im Depot-Vergleich, 50 %",
     ],
-    finanz: "Depotgebühr, Orderkosten, Handelsplätze, Steuerabführung, Service, App",
-    max: FINANZ_MAX_SUMME.edelmetall,
+    finanz: "Depotgebühr 16, Orderkosten 9 (feste Gebühr 6, Prozent 3, kleine Orders wie im Depot), Steuer wird abgeführt 9",
+    max: KOSTEN_MAX_EDELMETALL,
   },
   {
     titel: "Girokonto",
@@ -208,7 +214,9 @@ const VergleichMethodik = () => (
         <p>
           Kosten und Konditionen übernehmen wir aus dem öffentlichen Vergleich von Finanzfluss (Daten:
           Biallo) und vergeben Punkte nach deren veröffentlichter Punktetabelle. Kriterien, die nur
-          für Zinssparer zählen, etwa die Höhe des Guthabenzinses, haben wir gestrichen.
+          für Zinssparer zählen, etwa die Höhe des Guthabenzinses, haben wir gestrichen. Bei Depots,
+          ETF-Sparplänen und Edelmetallen zählt nur, was dich Geld kostet: App-Bewertung, Handelsplätze
+          und Service-Wege fließen dort nicht in die Note.
         </p>
         <p>
           Jedes Halal-Merkmal belegen wir beim Anbieter selbst: im Preis- und Leistungsverzeichnis,
@@ -259,7 +267,7 @@ const VergleichMethodik = () => (
         <p>
           Die Liste ordnet nach der Note. In Depot, Girokonto und Krypto zählt die Note, die du siehst: eine Stelle nach dem Komma, abgerundet.
           Bei gleicher angezeigter Note entscheidet die genaue Note, im Depot zuerst der größere Halal-Teil. In den übrigen Vergleichen
-          entscheidet gleich die genaue Note. Ist sie gleich, folgen Kosten, Halal-Teil, Kleinigkeiten wie die App-Bewertung und zuletzt der Name.
+          entscheidet gleich die genaue Note. Ist sie gleich, folgen Kosten, Halal-Teil, bei Konten und Krypto Kleinigkeiten wie die App-Bewertung, und zuletzt der Name.
           Im Edelmetall-Vergleich stehen Depots mit Royal Mint Gold-ETC vorn.
         </p>
         <p>

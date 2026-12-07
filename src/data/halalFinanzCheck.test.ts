@@ -1064,6 +1064,7 @@ describe("Regel 20 (Variante A): Der Check wählt nicht nach Partnerlink", () =>
       expect(depotPaar({ ...a, betrag: "unter50" })[0].karte.id).toBe(depotPaar({ ...a, betrag: "ueber200" })[0].karte.id);
       expect(depotPaar({ ...a, hatDepot: "ja" })[0].karte.id).toBe(depotPaar(a)[0].karte.id);
     }
-    expect(formel[0]).toBe("s-broker-direkt-depot");
+    // Methodik 2 (Regel 21, 07.12.2026): Formel-Nummer 1 ist Trading 212, ohne Partnerlink.
+    expect(formel[0]).toBe("trading-212-depot");
   });
 });

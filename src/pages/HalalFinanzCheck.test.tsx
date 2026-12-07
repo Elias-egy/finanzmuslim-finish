@@ -3,6 +3,7 @@ import { MemoryRouter, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import HalalFinanzCheck from "@/pages/HalalFinanzCheck";
+import { depotAnzeige } from "@/data/anzeige/depot";
 
 /**
  * Halal-Finanz-Check RN7 und RN8: zuerst die Verkaufsseite, dann die Fragen als Chat auf derselben Route, zwei Arten (?art=konto, ?art=depot). Fassung per Speicher gesetzt
@@ -337,12 +338,12 @@ describe("Depot-Check", () => {
     }
     expect(container.querySelector(".hc-wb-werbung")).toBeNull();
     expect(container.querySelector(".hc-erg-match-satz")!.textContent).toBe("Du hast noch kein Depot. Du willst einzelne Aktien kaufen und legst Wert auf niedrige Kosten.");
-    // „Passt auch gut“ (Elias RN11-03): Smartbroker+ mit eigener gerechneter Übereinstimmung und eigenem Partnerknopf mit Kennung Zusatz z; der Werbehinweis steht, weil ein Partnerlink im Bild ist.
+    // „Passt auch gut“ (Elias RN11-03): seit Methodik 2 (Regel 21, 07.12.2026) S Broker mit eigener gerechneter Übereinstimmung und eigenem Partnerknopf mit Kennung Zusatz z; der Werbehinweis steht, weil ein Partnerlink im Bild ist.
     const auch = container.querySelector(".hc-auch")!;
     expect(auch.querySelector(".hc-auch-h")!.textContent).toBe("Passt auch gut");
     expect(auch.querySelector(".hc-auch-fit")!.textContent).toMatch(/^\d+% Übereinstimmung$/);
-    expect(auch.textContent).toContain("Smartbroker+");
-    expect(screen.getByRole("link", { name: /Depot ansehen\*/ }).getAttribute("href")).toBe("/out/smartbroker?src=fchpsbza");
+    expect(auch.textContent).toContain("S Broker");
+    expect(screen.getByRole("link", { name: /Depot ansehen\*/ }).getAttribute("href")).toMatch(/^\/out\/s-broker\?src=fchp[a-z]+za$/);
     expect(container.querySelector(".hc-werbung")).not.toBeNull();
     expect(container.textContent).not.toMatch(/Alternative|Girokonto|norisbank|Zweitdepot/);
     // Ohne heutiges Depot kein Vergleich der beiden; seit RN15 ohne Antwort-Pillen und ohne Satz im Kopf (Elias RN14-02 „Das kann weg“).
@@ -424,13 +425,16 @@ describe("Depot-Check", () => {
     expect(container.textContent).not.toMatch(/im Vergleich/);
   });
 
-  it("Gold: Royal Mint (zertifiziert, auslieferbar) steht als erster Vorteil, nur mit Beleg aus den Daten", async () => {
+  it("Gold: Royal Mint (zertifiziert, auslieferbar) steht als Vorteil nur mit Beleg aus den Daten", async () => {
     const { container } = zeige("/check?art=depot&schritt=fragen", "a");
     await tippeText("Depot zum Investieren");
     await tippeText("Nein, noch nicht");
     await tippeText("Gold und Silber");
     await tippeText("Mehrere Edelmetalle");
-    expect(container.textContent).toContain("Royal Mint Gold-ETC hier kaufbar, zertifiziert und auslieferbar");
+    // Methodik 2 (Regel 21, 07.12.2026): Das Match ist Trading 212 ohne Royal-Mint-Beleg, darum steht der Satz dort nicht.
+    expect(titel()).toBe("Dein Ergebnis: ein Depot bei Trading 212");
+    expect(String(depotAnzeige.find((a) => a.id === "trading-212-depot")!.werte.royalMint ?? "")).not.toMatch(/^ja/);
+    expect(container.textContent).not.toContain("Royal Mint Gold-ETC hier kaufbar, zertifiziert und auslieferbar");
   });
 
   it("Zurück geht Frage für Frage bis zur ersten, die Antworten verschwinden mit", async () => {
