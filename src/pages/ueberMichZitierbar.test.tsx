@@ -60,8 +60,13 @@ describe("/ueber-mich zitierbar", () => {
     expect(t).toContain(`Verglichene Depots${ANZAHL_DEPOTS}`);
     expect(t).toContain(`Verglichene Girokonten${ANZAHL_KONTEN}`);
     // SEO115-08 (Elias 07.12.2026): bestandene Sachkundeprüfungen, Follower und LinkedIn-Firmenseite stehen jetzt in der Tabelle; weiter kein Gründungsjahr und keine Beratung bei TauRes.
-    expect(t).toContain("Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)Bei der IHK bestanden, Oktober 2025");
-    expect(t).toContain("Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)Bei der IHK bestanden, März 2026");
+    // SEO115-10 (Vault data/seo/seo115/audit-restpunkte.md Punkt 1): Kammer und amtlicher Prüfungstitel nach VersVermV und FinVermV Anlage 2.
+    expect(t).toContain(
+      "Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)Bestanden im Oktober 2025 vor der IHK Ostbrandenburg (Prüfung „Geprüfter Fachmann für Versicherungsvermittlung IHK“)",
+    );
+    expect(t).toContain(
+      "Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)Bestanden im März 2026 vor der Handelskammer Hamburg (Prüfung „Geprüfter Finanzanlagenfachmann IHK“)",
+    );
     expect(t).toContain("Nicht als Vermittler registriert, keine Anlageberatung");
     expect(t).toContain("Über 22.000 Follower auf Instagram");
     expect(t).not.toMatch(/TauRes|Abonnenten|gegründet|seit \d{4}|Gründungsjahr/i);
@@ -84,6 +89,12 @@ describe("/ueber-mich zitierbar", () => {
       ["Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)", "2025-10", "EducationalOccupationalCredential"],
       ["Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)", "2026-03", "EducationalOccupationalCredential"],
     ]);
+    expect(person.hasCredential.map((c: Record<string, any>) => [c.alternateName, c.recognizedBy.name])).toEqual([
+      ["Geprüfter Fachmann für Versicherungsvermittlung IHK", "IHK Ostbrandenburg"],
+      ["Geprüfter Finanzanlagenfachmann IHK", "Handelskammer Hamburg"],
+    ]);
+    // Sachkunde ist keine Erlaubnis: jede Bescheinigung sagt das im Schema, der Kasten „Was ich nicht bin“ im Text.
+    for (const c of person.hasCredential) expect(c.description).toContain("Keine Erlaubnis und kein Eintrag im Vermittlerregister");
     expect(ORGANISATION_SAMEAS).toContain(LINKEDIN_FIRMA);
     const org = alle.find((k) => k["@type"] === "Organization")!;
     expect(org["@id"]).toBe(ORGANISATION_ID);

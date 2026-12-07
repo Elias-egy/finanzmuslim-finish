@@ -22,8 +22,13 @@ const SITE = "https://finanzmuslim.com";
  * Knoten, derselbe Organization-Block wie auf der Startseite (`organizationJsonLd`, sameAs gleich `ORGANISATION_SAMEAS` in Seo.tsx). Nichts Neues erfunden: Sitz Hamburg steht im Impressum.
  * SEO115-08 (Elias 07.12.2026, Vault raw/2026-12-07-elias-seo115-08-sachkunde-follower-linkedin-erst-zeigen.md): Sachkundeprüfungen § 34d (Oktober 2025) und § 34f (März 2026) bestanden, über 22.000 Follower,
  * LinkedIn-Firmenseite existiert. Nicht gesetzt: foundingDate (Elias: „kein Gründungsjahr, es ist ja kein festes Unternehmen“).
+ * SEO115-10 (Vault data/seo/seo115/audit-restpunkte.md Punkt 1): Kammer und Ort nach Elias' Wortlaut vom 03.11.2026
+ * (raw/2026-11-03-elias-seo36-linkedin-entwurf-feedback-foto-grau.md: „Finanzanlagenfachmann … 25.3.26 in Hamburg und 34D … 10.10.2025 Frankfurt an der Oder“),
+ * Prüfungstitel nach VersVermV Anlage 2 und FinVermV Anlage 2, „vor der Industrie- und Handelskammer“ nach § 34d Abs. 5 und § 34f Abs. 2 Nr. 4 GewO.
+ * Sachkunde ist keine Erlaubnis: kein Eintrag im Vermittlerregister (Elias 07.12.2026).
  */
-const IHK = { "@type": "Organization", name: "Industrie- und Handelskammer (IHK)" };
+const IHK_OSTBRANDENBURG = { "@type": "Organization", name: "IHK Ostbrandenburg", url: "https://www.ihk.de/ostbrandenburg" };
+const HANDELSKAMMER_HAMBURG = { "@type": "Organization", name: "Handelskammer Hamburg", url: "https://www.handelskammer-hamburg.de" };
 const person = [
   {
     "@context": "https://schema.org",
@@ -44,15 +49,21 @@ const person = [
         {
           "@type": "EducationalOccupationalCredential",
           name: "Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)",
+          alternateName: "Geprüfter Fachmann für Versicherungsvermittlung IHK",
+          description:
+            "Sachkundeprüfung nach § 34d Abs. 5 GewO vor der IHK Ostbrandenburg bestanden. Keine Erlaubnis und kein Eintrag im Vermittlerregister.",
           credentialCategory: "certificate",
-          recognizedBy: IHK,
+          recognizedBy: IHK_OSTBRANDENBURG,
           dateCreated: "2025-10",
         },
         {
           "@type": "EducationalOccupationalCredential",
           name: "Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)",
+          alternateName: "Geprüfter Finanzanlagenfachmann IHK",
+          description:
+            "Sachkundeprüfung nach § 34f Abs. 2 Nr. 4 GewO vor der Handelskammer Hamburg bestanden. Keine Erlaubnis und kein Eintrag im Vermittlerregister.",
           credentialCategory: "certificate",
-          recognizedBy: IHK,
+          recognizedBy: HANDELSKAMMER_HAMBURG,
           dateCreated: "2026-03",
         },
       ],
@@ -189,8 +200,14 @@ const UeberMich = () => (
           ["Art", "Vergleichsportal und Bildungsseite für halal Investieren, mit Vergleichen, Rechnern und Beiträgen"],
           ["Gründer und Betreiber", "Elias El-Gendy"],
           ["Sitz", "Hamburg"],
-          ["Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)", "Bei der IHK bestanden, Oktober 2025"],
-          ["Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)", "Bei der IHK bestanden, März 2026"],
+          [
+            "Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)",
+            "Bestanden im Oktober 2025 vor der IHK Ostbrandenburg (Prüfung „Geprüfter Fachmann für Versicherungsvermittlung IHK“)",
+          ],
+          [
+            "Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)",
+            "Bestanden im März 2026 vor der Handelskammer Hamburg (Prüfung „Geprüfter Finanzanlagenfachmann IHK“)",
+          ],
           ["Status", "Nicht als Vermittler registriert, keine Anlageberatung"],
           ["Reichweite", "Über 22.000 Follower auf Instagram (@finanz.muslim)"],
           ["Verglichene Depots", String(ANZAHL_DEPOTS)],
@@ -230,7 +247,8 @@ const UeberMich = () => (
         <p className="mt-3 leading-relaxed text-muted-foreground">
           Ich bin kein Gelehrter und spreche keine Fatwa. Wo es um religiöse Urteile geht, nenne ich die
           Quelle, auf die ich mich stütze. Ich bin auch kein Anlageberater: Die Sachkundeprüfungen nach § 34d
-          und § 34f GewO habe ich bestanden, als Vermittler bin ich aber nicht registriert. Die Inhalte helfen dir,
+          und § 34f GewO habe ich vor der IHK bestanden. Eine Erlaubnis als Vermittler habe ich nicht, im
+          Vermittlerregister stehe ich nicht. Die Inhalte helfen dir,
           selbst eine gute Entscheidung zu treffen, sie ersetzen keine Beratung.
         </p>
       </div>
