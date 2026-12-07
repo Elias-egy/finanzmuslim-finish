@@ -27,7 +27,7 @@ const alleTexte = [
   ...NR2.punkte,
 ];
 
-describe("/norisbank: Warum die Norisbank meine Nummer 1 ist", () => {
+describe("/norisbank: Norisbank Girokonto im Check (DM2, Überschrift seit YT14-03)", () => {
   it("die Norisbank ist Nummer 1 im Girokonto-Vergleich, sonst stimmt der Titel nicht mehr", () => {
     expect(siegerDerSeite(girokontoAnzeige, "girokonto", GIRO_FINANZ_MAX)?.id).toBe(NORIS_ID);
     expect(NORIS_PLATZ).toBe(1);

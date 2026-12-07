@@ -112,6 +112,14 @@ describe("So entsteht die Note (YT13-04)", () => {
     expect(n.container.querySelector("h1")?.previousElementSibling?.hasAttribute("data-titel-logo")).toBe(true);
   });
 
+  it("YT14-03: /norisbank trägt die Überschrift wie die anderen Detailseiten, „Norisbank Girokonto im Check.“", () => {
+    const n = zeige(<NorisbankNummerEins />);
+    expect(n.container.querySelector("h1")?.textContent).toBe("Norisbank Girokonto im Check.");
+    n.unmount();
+    const c = zeige(<KontoDetail slug="consorsbank" />);
+    expect(c.container.querySelector("h1")?.textContent).toBe("Consorsbank Girokonto im Check.");
+  });
+
   it("Der erste Abschnitt ist nur Titel mit Platz und Note, die Note-Aufschlüsselung folgt direkt, Haken und Knopf kommen danach", () => {
     const { container } = zeige(<KontoDetail slug="consorsbank" />);
     const kopf = container.querySelector("[data-konto-kopf]");

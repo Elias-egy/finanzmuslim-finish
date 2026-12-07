@@ -45,11 +45,11 @@ describe("Dokumente: Aufbau", () => {
     expect(DOKUMENTE.map((g) => g.id)).toEqual(["match", "depot", "konto", "listen", "rechner"]);
   });
 
-  it("Rangfolge: Depot flatex vor Smartbroker+, Girokonto norisbank vor BBBank", () => {
+  it("Rangfolge: Depot flatex vor Smartbroker+, Girokonto norisbank, BBBank, Consorsbank", () => {
     const depot = DOKUMENTE.find((g) => g.id === "depot")!.bloecke.map((b) => b.id);
     const konto = DOKUMENTE.find((g) => g.id === "konto")!.bloecke.map((b) => b.id);
     expect(depot).toEqual(["flatex", "smartbroker"]);
-    expect(konto).toEqual(["norisbank", "bbbank"]);
+    expect(konto).toEqual(["norisbank", "bbbank", "consorsbank"]);
   });
 
   it("kein Gedankenstrich im sichtbaren Text und kein Video als Weg", () => {
@@ -140,7 +140,7 @@ describe("Dokumente: Adressen der Anbieter", () => {
   });
 
   it("jeder Partner-Knopf zeigt auf einen aktiven Partnerlink mit gültiger Stelle", () => {
-    expect(partner.length).toBe(4);
+    expect(partner.length).toBe(5);
     for (const { k, ziel } of partner) {
       expect(findPartnerLink(ziel.kurzname)?.aktiv, k.id).toBe(true);
       expect(istGueltigeQuelle(ziel.src), `${k.id}: ${ziel.src}`).toBe(true);
@@ -152,5 +152,24 @@ describe("Dokumente: Adressen der Anbieter", () => {
 
   it("eigene Stellen sind kurz genug für die SubID (Kleinbuchstaben, höchstens zwölf Zeichen)", () => {
     for (const s of Object.values(DOKUMENTE_SRC)) expect(s).toMatch(/^[a-z0-9]{1,12}$/);
+  });
+});
+
+// YT14 (07.12.2026): Der Girokonto Guide (Seite 7) verlinkt je Bank finanzmuslim.com/dokumente#<bank>.
+describe("Dokumente: Anker je Bank", () => {
+  const seite = readFileSync(resolve(__dirname, "../pages/Dokumente.tsx"), "utf8");
+  it("jeder Block trägt seine Kennung als Anker, die Seite springt ihn nach dem Laden an", () => {
+    expect(seite).toMatch(/id=\{block\.id\}/);
+    expect(seite).toMatch(/scrollIntoView/);
+  });
+  it("die drei Banken des Guides haben einen Block mit Wechselservice", () => {
+    const konto = DOKUMENTE.find((g) => g.id === "konto")!;
+    for (const id of ["norisbank", "bbbank", "consorsbank"]) {
+      const b = konto.bloecke.find((x) => x.id === id);
+      expect(b, id).toBeTruthy();
+      expect(b!.karten.some((k) => k.ziel.art === "extern"), id).toBe(true);
+    }
+    const ids = DOKUMENTE.flatMap((g) => g.bloecke.map((b) => b.id));
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });

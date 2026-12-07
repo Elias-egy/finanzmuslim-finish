@@ -1,5 +1,5 @@
-import { Fragment } from "react";
-import { Link } from "react-router-dom";
+import { Fragment, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { ChevronRight, ExternalLink, Mail } from "lucide-react";
 import Seo from "@/components/Seo";
 import Aufruf from "@/components/Aufruf";
@@ -102,8 +102,9 @@ const Karte = ({ karte }: { karte: DokKarte }) => (
   </article>
 );
 
+/* YT14 (07.12.2026): Jeder Block trägt seine Kennung als Anker, der Girokonto Guide verlinkt /dokumente#norisbank, #bbbank, #consorsbank. */
 const Block = ({ block }: { block: DokBlock }) => (
-  <div className="mt-8 first:mt-6" data-dok-block={block.id}>
+  <div id={block.id} className="mt-8 scroll-mt-24 first:mt-6" data-dok-block={block.id}>
     {block.anbieter && (
       <div className="mb-3 flex items-center gap-3">
         <AnbieterLogo name={block.anbieter.name} domain={block.anbieter.domain} gross />
@@ -191,37 +192,57 @@ const Videos = () => (
   </section>
 );
 
-const Dokumente = () => (
-  <main className="bg-background" data-seite="dokumente">
-    <Seo
-      title={DOKUMENTE_TITEL}
-      description={DOKUMENTE_BESCHREIBUNG}
-      path="/dokumente"
-      brotkrumen={[{ name: "Dokumente", path: "/dokumente" }]}
-      jsonLd={jsonLd}
-    />
-    <div className="container py-10 md:py-14">
-      <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
-        <Link to="/" className="hover:text-primary">
-          Start
-        </Link>
-        <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-        <span className="text-foreground">Dokumente</span>
-      </nav>
+/** Die Seite lädt nach (lazy), der Browser findet den Anker beim ersten Aufruf noch nicht: nach dem Zeichnen selbst hinspringen. */
+const useAnkerSprung = () => {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    // Zweimal: Logos und Bilder darüber laden nach und schieben den Block noch etwas nach unten.
+    const sprung = () => document.getElementById(id)?.scrollIntoView({ block: "start" });
+    const t1 = window.setTimeout(sprung, 300);
+    const t2 = window.setTimeout(sprung, 1200);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [hash]);
+};
 
-      <header className="mt-6 max-w-3xl">
-        <h1 className="text-[40px] font-bold leading-[1.05] tracking-tight text-foreground md:text-[56px]">Dokumente</h1>
-        <p className="mt-4 text-[18px] leading-relaxed text-foreground md:text-[20px]">{DOKUMENTE_EINLEITUNG}</p>
-      </header>
+const Dokumente = () => {
+  useAnkerSprung();
+  return (
+    <main className="bg-background" data-seite="dokumente">
+      <Seo
+        title={DOKUMENTE_TITEL}
+        description={DOKUMENTE_BESCHREIBUNG}
+        path="/dokumente"
+        brotkrumen={[{ name: "Dokumente", path: "/dokumente" }]}
+        jsonLd={jsonLd}
+      />
+      <div className="container py-10 md:py-14">
+        <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
+          <Link to="/" className="hover:text-primary">
+            Start
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+          <span className="text-foreground">Dokumente</span>
+        </nav>
 
-      {DOKUMENTE.map((g) => (
-        <Fragment key={g.id}>
-          <Gruppe gruppe={g} />
-          {g.id === "depot" && <Videos />}
-        </Fragment>
-      ))}
-    </div>
-  </main>
-);
+        <header className="mt-6 max-w-3xl">
+          <h1 className="text-[40px] font-bold leading-[1.05] tracking-tight text-foreground md:text-[56px]">Dokumente</h1>
+          <p className="mt-4 text-[18px] leading-relaxed text-foreground md:text-[20px]">{DOKUMENTE_EINLEITUNG}</p>
+        </header>
+
+        {DOKUMENTE.map((g) => (
+          <Fragment key={g.id}>
+            <Gruppe gruppe={g} />
+            {g.id === "depot" && <Videos />}
+          </Fragment>
+        ))}
+      </div>
+    </main>
+  );
+};
 
 export default Dokumente;

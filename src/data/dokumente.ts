@@ -65,6 +65,7 @@ const FLATEX = { name: "flatex", domain: "flatex.de" } as const;
 const SMARTBROKER = { name: "Smartbroker+", domain: "smartbrokerplus.de" } as const;
 const NORISBANK = { name: "norisbank", domain: "norisbank.de" } as const;
 const BBBANK = { name: "BBBank", domain: "bbbank.de" } as const;
+const CONSORSBANK = { name: "Consorsbank", domain: "consorsbank.de" } as const;
 
 /** Stellen der Partner-Knöpfe in der SubID (src/lib/attribution.ts VALID_SRC), Kleinbuchstaben, höchstens zwölf Zeichen. */
 export const DOKUMENTE_SRC = {
@@ -72,6 +73,7 @@ export const DOKUMENTE_SRC = {
   smartbroker: "doksb",
   norisbank: "doknb",
   bbbank: "dokbb",
+  consorsbank: "dokco",
   tradersPlace: "doktp",
   scalable: "doksc",
 } as const;
@@ -229,7 +231,7 @@ const depot: DokGruppe = {
 const konto: DokGruppe = {
   id: "konto",
   titel: "Konto wechseln",
-  satz: "Beide Banken haben einen Kontowechselservice. Du musst nicht jeden Zahlungspartner einzeln anschreiben.",
+  satz: "Alle drei Banken haben einen Kontowechselservice. Du musst nicht jeden Zahlungspartner einzeln anschreiben.",
   bloecke: [
     {
       id: "norisbank",
@@ -296,6 +298,36 @@ const konto: DokGruppe = {
             url: "https://www.bbbank.de/privatkunden/girokonto/kontowechsel.html",
             quelle: "https://www.bbbank.de/privatkunden/girokonto/kontowechsel.html",
             gelesen: HEUTE,
+          },
+        },
+      ],
+    },
+    {
+      // YT14 (07.12.2026): Platz 3 im Girokonto-Vergleich, der Girokonto Guide (Seite 7) verlinkt /dokumente#consorsbank.
+      id: "consorsbank",
+      titel: "Consorsbank",
+      anbieter: CONSORSBANK,
+      karten: [
+        {
+          id: "consorsbank-eroeffnen",
+          titel: "Konto bei der Consorsbank eröffnen",
+          satz: "Hier eröffnest du dein Konto direkt bei der Consorsbank.",
+          knopf: "Konto eröffnen*",
+          ziel: { art: "partner", kurzname: "consorsbank-girokonto", src: DOKUMENTE_SRC.consorsbank },
+        },
+        {
+          // consorsbank.de/web/Girokonto/Kontowechsel, gelesen 07.12.2026: „Nach Kontoeröffnung melden Sie sich über unseren bewährten
+          // Partner Qwist im Online-Banking Ihrer alten Bank an …“; Daueraufträge richtet man selbst neu ein. Knopf „Konto wechseln“
+          // führt zu consorsbank.kontenwechsel.de (Qwist). Wir verlinken die Seite der Consorsbank selbst.
+          id: "consorsbank-wechsel",
+          titel: "Kontowechselservice",
+          satz: "Kostenlos über den Partner Qwist: Er meldet deine neue IBAN bei deinen Zahlungspartnern. Daueraufträge legst du selbst neu an.",
+          knopf: "Kontowechsel ansehen",
+          ziel: {
+            art: "extern",
+            url: "https://www.consorsbank.de/web/Girokonto/Kontowechsel",
+            quelle: "https://www.consorsbank.de/web/Girokonto/Kontowechsel",
+            gelesen: "07.12.2026",
           },
         },
       ],

@@ -193,6 +193,8 @@ export const VALID_SRC = [
   "doksc",
   "doknb",
   "dokbb",
+  // YT14 (07.12.2026): Consorsbank-Block auf /dokumente.
+  "dokco",
   // DM2 (30.11.2026): Unterseite /sparkassen-broker, je Stelle (src/data/sparkassenBroker.ts SB_SRC).
   "sbkopf",
   "sbwarum",

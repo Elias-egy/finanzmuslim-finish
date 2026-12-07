@@ -70,7 +70,7 @@ const ZeileAnsicht = ({ zeile }: { zeile: Zeile }) => (
 const NorisbankNummerEins = () => (
   <>
     <Seo
-      title="Warum die Norisbank meine Nummer 1 ist | finanzmuslim"
+      title="Norisbank Girokonto im Check | finanzmuslim"
       description={`Komplett zinsfrei, kein Dispo ab Start und 0 € fürs Abheben, Einzahlen und Bezahlen in Fremdwährung: Platz ${NORIS_PLATZ} von ${KONTEN_IM_VERGLEICH} Girokonten.`}
       path="/norisbank"
       noindex
@@ -83,11 +83,12 @@ const NorisbankNummerEins = () => (
       {/* YT13-09 (Elias 07.12.2026): oben nur der Titel mit Platz und Note, direkt darunter „So entsteht die Note“, Haken und Knopf weiter unten. */}
       <section className="bg-background text-foreground" data-noris-kopf>
         <div className="container pb-8 pt-10 text-center md:pb-10 md:pt-14 lg:pb-6 lg:pt-9">
-          {/* YT13-10: Logo links neben dem Titel, wie auf den anderen Detailseiten. */}
+          {/* YT13-10: Logo links neben dem Titel, wie auf den anderen Detailseiten. YT14-03 (Elias 07.12.2026: „mach norisbank auch nur mit so einer
+              überschrift Norisbank Girokonto im Check“): Überschrift in derselben Form wie KontoDetail.tsx. */}
           <div className="mx-auto flex max-w-[1040px] flex-col items-center gap-4 lg:flex-row lg:justify-center lg:gap-3">
             <TitelLogo name="Norisbank" domain="norisbank.de" faktor={1.45} />
             <h1 className="headline text-[30px] leading-[1.08] text-foreground sm:text-[38px] md:text-[46px] lg:text-left lg:text-[40px]">
-              Warum die Norisbank <span className="text-primary">meine Nummer 1 ist.</span>
+              Norisbank Girokonto <span className="text-primary">im Check.</span>
             </h1>
           </div>
           <p className="mt-5 text-[16px] leading-snug text-foreground lg:text-[18px]">
