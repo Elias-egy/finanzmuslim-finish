@@ -114,8 +114,8 @@ describe("/blog/spenden-im-islam", () => {
     }
     expect(schluss.querySelectorAll("img").length).toBe(0);
     const externe = [...c.querySelectorAll("a[href^='http']")].map((a) => a.getAttribute("href")!).filter((h) => !h.includes("finanzmuslim.com"));
-    // SEO115: Quellen mit Link (Börsenlexikon für den Zakat-Satz, quran.com für Sure 3, Vers 92), keine Hilfswerke.
-    expect(externe.filter((h) => !/instagram|tiktok|youtube|linkedin|boersennews\.de|quran\.com\/3\/92/.test(h))).toEqual([]);
+    // SEO115: Quellen mit Link (quran.com für Sure 3, Vers 92), keine Hilfswerke.
+    expect(externe.filter((h) => !/instagram|tiktok|youtube|linkedin|quran\.com\/3\/92/.test(h))).toEqual([]);
     expect(nb(c.textContent)).not.toMatch(/Islamic Relief|Help Dunya|Hasene|Muslim Aid|Spendenkonto|IBAN/i);
   });
 

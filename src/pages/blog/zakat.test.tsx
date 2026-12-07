@@ -96,6 +96,20 @@ describe("/blog/zakat", () => {
     expect(t).not.toMatch(/Reingehalt|Karat|fängst du wieder bei null|Rechtsschule|hanbal|hanafi|schafi|malik/i);
   });
 
+  it("Rechenbeispiele: die Zeile „Unter dem Gold-Nisab“ ist dem Gold-Maßstab zugeschrieben, der Silber-Fall steht mit Betrag in der Quellenzeile, keine Börsen-Quelle", () => {
+    const c = zeige();
+    const tabelle = c.querySelectorAll("table")[1];
+    const zeilen = [...tabelle.querySelectorAll("tbody tr")].map((r) => nb(r.textContent));
+    expect(zeilen[2]).toBe(`Unter dem Gold-Nisab${eur(5000)}0 € nach dem Gold-Nisab`);
+    expect(nb(tabelle.closest("div")!.textContent)).not.toContain("keine Zakat");
+    expect(nb(tabelle.closest("figure")?.textContent ?? tabelle.parentElement!.parentElement!.textContent)).toContain(
+      `Nach dem Silber-Nisab (rund ${eur(nisabEuro("silber"))}) wären bei ${eur(5000)} ${eur(5000 * 0.025)} fällig.`,
+    );
+    expect(5000).toBeGreaterThan(nisabEuro("silber"));
+    expect(5000).toBeLessThan(nisabEuro("gold"));
+    expect([...c.querySelectorAll("a")].map((a) => a.getAttribute("href")).filter((h) => /boersennews/.test(h ?? ""))).toEqual([]);
+  });
+
   it("Aufruf: ein fetter Satz im ersten Drittel zum Zakat Rechner, Karte rechts und Schluss zum Rechner, kein Depot-Block, kein Partner", () => {
     const c = zeige();
     expect(c.querySelectorAll('[data-vorlage="aufruf-block"]').length).toBe(0);
@@ -153,7 +167,7 @@ describe("/blog/zakat", () => {
     const c = zeige();
     const t = ohneKarte(c.querySelector('[data-vorlage="beitragstext"]')!);
     const betraege = [...t.matchAll(/\d[\d.,]*\s?€/g)].map((m) => m[0].replace(/\s/g, ""));
-    const erlaubt = new Set([eur(nisabEuro("gold")), eur(nisabEuro("silber")), eur(10000), eur(250), eur(25000), eur(625), eur(5000), eur(0)].map((s) => s.replace(/\s/g, "")));
+    const erlaubt = new Set([eur(nisabEuro("gold")), eur(nisabEuro("silber")), eur(10000), eur(250), eur(25000), eur(625), eur(5000), eur(125), eur(0)].map((s) => s.replace(/\s/g, "")));
     expect(betraege.length).toBeGreaterThan(0);
     for (const b of betraege) expect(erlaubt.has(b), `Betrag von Hand: ${b}`).toBe(true);
   });

@@ -30,10 +30,9 @@ const PFAD = "/blog/spenden-im-islam";
 const URL_VOLL = `${SITE}${PFAD}`;
 const RECHNER = "/zakat-rechner";
 /**
- * SEO115 (zitierbar, 07.12.2026): Quellen, gelesen am 07.12.2026. Börsenlexikon (boersennews.de): „Die allgemeine Zakat-Rate beträgt 2,5 % des zakatpflichtigen Vermögens“;
+ * SEO115 (zitierbar, 07.12.2026): Quellen, gelesen am 07.12.2026.
  * quran.com/3/92 (Sure 3, Vers 92): „You will never achieve righteousness until you donate some of what you cherish.“
  */
-const QUELLE_ZAKAT = "https://www.boersennews.de/lexikon/begriff/zakat-islamische-vermoegensabgabe/5208/";
 const QURAN_92 = "https://quran.com/3/92";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
@@ -305,7 +304,7 @@ const SpendenImIslam = () => (
             ]}
             quelle={
               <>
-                Stand {AKTUALISIERT.text}, Positionen eines Gelehrten, keine Fatwa. Den Satz der Zakat nennt auch <ExternLink href={QUELLE_ZAKAT}>das Börsenlexikon</ExternLink>.
+                Stand {AKTUALISIERT.text}, Positionen eines Gelehrten, keine Fatwa.
               </>
             }
           />

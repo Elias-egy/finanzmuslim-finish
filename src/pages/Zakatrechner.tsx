@@ -96,7 +96,7 @@ const NisabWerte = () => (
       ]}
     />
     <p className="text-[14px] leading-5 text-muted-foreground">
-      Stand {nisabDaten.stand}. Satz, Gramm und Mondjahr nennt auch <ExternLink href={QUELLE_ZAKAT}>das Börsenlexikon</ExternLink>. Preise: Terminkurse für{" "}
+      Stand {nisabDaten.stand}. Preise: Terminkurse für{" "}
       <ExternLink href={QUELLE_GOLD}>Gold</ExternLink> und <ExternLink href={QUELLE_SILBER}>Silber</ExternLink>, in Euro umgerechnet.
     </p>
     <p className="mt-3 text-[15px] leading-[24px] text-muted-foreground">
@@ -125,7 +125,6 @@ const NisabWerte = () => (
  * sind eigene Suchanfragen. Wer danach sucht, will die Antwort neben dem
  * Rechner sehen und nicht hinter einem Reiter suchen.
  */
-const QUELLE_ZAKAT = "https://www.boersennews.de/lexikon/begriff/zakat-islamische-vermoegensabgabe/5208/";
 const QUELLE_GOLD = "https://finance.yahoo.com/quote/GC%3DF/";
 const QUELLE_SILBER = "https://finance.yahoo.com/quote/SI%3DF/";
 

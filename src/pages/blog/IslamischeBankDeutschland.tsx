@@ -426,7 +426,7 @@ const IslamischeBankDeutschland = () => (
       */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Ja, eine: In Deutschland nennt sich genau eine Bank islamisch, die KT Bank in Frankfurt. Viele Muslime suchen ein Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. Die KT Bank{" "}
+          In Deutschland nennt sich genau eine Bank islamisch, die KT Bank in Frankfurt. Viele Muslime suchen ein Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. Die KT Bank{" "}
           {extern(KT_QUELLE, "verleiht kein Geld gegen Zins")}.
         </p>
         <p>Ob sie dir reicht, hängt an deinem Alltag.</p>

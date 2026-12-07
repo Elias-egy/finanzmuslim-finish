@@ -41,12 +41,9 @@ const RECHTSHINWEIS =
 
 /**
  * SEO115 (zitierbar, 07.12.2026): Quellen mit Adresse. Gelesen am 07.12.2026, die Seite trägt die Aussage:
- * Börsenlexikon der Börsen-Zeitung (boersennews.de): „Die allgemeine Zakat-Rate beträgt 2,5 % des zakatpflichtigen Vermögens“, „Nisab basierend auf Gold: 85 Gramm Gold“,
- * „Nisab basierend auf Silber: 595 Gramm Silber“, „Das Vermögen muss über ein volles Mondjahr hinweg im Besitz gewesen sein“;
  * Yahoo Finance GC=F (Gold-Terminkontrakt, USD) und SI=F (Silber-Terminkontrakt, USD): die Preisquelle von src/data/nisab.json (Quelle dort benannt).
  * Keine Hilfswerk-Seite als Quelle (Test: kein Islamic Relief, Muslim Aid, Zakat Foundation).
  */
-const QUELLE_ZAKAT = "https://www.boersennews.de/lexikon/begriff/zakat-islamische-vermoegensabgabe/5208/";
 const QUELLE_GOLD = "https://finance.yahoo.com/quote/GC%3DF/";
 const QUELLE_SILBER = "https://finance.yahoo.com/quote/SI%3DF/";
 
@@ -88,6 +85,8 @@ export const DATEN_AUSSAGEN = {
   beispielUeberNisab: BEISPIEL > nisabEuro("gold"),
   /** Das große Beispiel liegt über dem Gold-Nisab, das kleine darunter (Tabelle „Drei Rechenbeispiele“) */
   beispielTabelle: BEISPIEL_GROSS > nisabEuro("gold") && BEISPIEL_KLEIN < nisabEuro("gold"),
+  /** Der Silber-Satz in der Quellenzeile der Tabelle stimmt nur, solange das kleine Beispiel über dem Silber-Nisab liegt */
+  beispielKleinUeberSilber: BEISPIEL_KLEIN > nisabEuro("silber"),
   /** Silber liegt unter Gold (Tabelle, Antwortsatz) */
   silberUnterGold: nisabEuro("silber") < nisabEuro("gold"),
   /** Zakat ist ein Vierzigstel (B23) */
@@ -335,8 +334,7 @@ const Zakat = () => (
           ]}
           quelle={
             <>
-              Stand {AKTUALISIERT.text}, Positionen eines Gelehrten, keine Fatwa. Satz und Mondjahr nennt auch <ExternLink href={QUELLE_ZAKAT}>das Börsenlexikon</ExternLink>, dort auch den Nisab
-              von {GOLD_GRAMM} Gramm Gold oder {SILBER_GRAMM} Gramm Silber. Preise vom {nisabDaten.stand}: Terminkurse für{" "}
+              Stand {AKTUALISIERT.text}, Positionen eines Gelehrten, keine Fatwa. Preise vom {nisabDaten.stand}: Terminkurse für{" "}
               <ExternLink href={QUELLE_GOLD}>Gold</ExternLink> und <ExternLink href={QUELLE_SILBER}>Silber</ExternLink>, in Euro umgerechnet.
             </>
           }
@@ -418,16 +416,16 @@ const Zakat = () => (
         <div>
           <RuhigeTabelle
             merkmalTitel="Beispiel"
-            beschriftung={`Drei Rechenbeispiele für Zakat: ${BEISPIEL_TEXT} auf dem Konto, ${eur(BEISPIEL_GROSS)} aus Konto und Gold zusammen und ${eur(BEISPIEL_KLEIN)} unter dem Nisab, jeweils mit der Zakat in Euro`}
+            beschriftung={`Drei Rechenbeispiele für Zakat: ${BEISPIEL_TEXT} auf dem Konto, ${eur(BEISPIEL_GROSS)} aus Konto und Gold zusammen und ${eur(BEISPIEL_KLEIN)} unter dem Gold-Nisab, jeweils mit der Zakat in Euro`}
             spalten={["Am Stichtag", "Zakat"]}
             zeilen={[
               { schluessel: "konto", merkmal: "Nur Konto", werte: [BEISPIEL_TEXT, BEISPIEL_ZAKAT_TEXT] },
               { schluessel: "gold", merkmal: "Konto und Gold zusammen", werte: [eur(BEISPIEL_GROSS), eur(BEISPIEL_GROSS * SATZ)] },
-              { schluessel: "darunter", merkmal: "Unter dem Nisab", werte: [eur(BEISPIEL_KLEIN), "0 €, keine Zakat"] },
+              { schluessel: "darunter", merkmal: "Unter dem Gold-Nisab", werte: [eur(BEISPIEL_KLEIN), "0 € nach dem Gold-Nisab"] },
             ]}
             quelle={
               <>
-                Gerechnet mit {SATZ_TEXT} vom Wert am Stichtag, Stand {AKTUALISIERT.text}. Den Satz nennt auch <ExternLink href={QUELLE_ZAKAT}>das Börsenlexikon</ExternLink>. Aktien und ETFs
+                Gerechnet mit {SATZ_TEXT} vom Wert am Stichtag, Stand {AKTUALISIERT.text}. Der Gelehrte richtet sich nach dem Gold-Nisab. Nach dem Silber-Nisab (rund {SILBER}) wären bei {eur(BEISPIEL_KLEIN)} {eur(BEISPIEL_KLEIN * SATZ)} fällig. Aktien und ETFs
                 stehen im Beitrag dazu.
               </>
             }
