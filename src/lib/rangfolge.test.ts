@@ -1002,7 +1002,7 @@ describe("Regel 7 und 8: angezeigte Note, Halal und Kosten je zur Hälfte, kein 
       readFileSync(join(__dirname, "..", "pages", "VergleichEdelmetalle.tsx"), "utf8"),
     ];
     for (const t of texte) expect(t).not.toMatch(/beliebt|Lesern|47,5/i);
-    expect(sortiertSatz("Depot")).toContain("Die ersten sieben Plätze und ihre Noten lege ich selbst fest.");
+    expect(sortiertSatz("Depot")).toContain("Die ersten sieben Plätze und sechs ihrer Noten lege ich selbst fest. Die Note von BBBank und die aller anderen Depots rechnet die Seite nach Halal-Merkmalen und Kosten.");
     expect(sortiertSatz("Depot")).toContain("je zur Hälfte");
   });
   it("die Rangfolge liest die Leser-Eröffnungen nicht mehr", () => {

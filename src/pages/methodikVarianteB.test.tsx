@@ -75,6 +75,29 @@ describe("Methodik-Seite Variante B", () => {
     expect(t).toContain("Diese Plätze und Noten lege ich selbst fest");
   });
 
+  it("nennt jede Abweichung von der Note, an der Geld wirkt oder die von Hand kommt: sechs Punkte, auch Platz 1 und 2 mit Partnerlink und Royal Mint", () => {
+    const { container } = zeige(<VergleichMethodik />);
+    const t = text(container);
+    expect(t).toContain("Davon weicht sie an sechs Stellen ab, die wir offen nennen");
+    expect(t).not.toContain("drei Abweichungen");
+    const liste = [...container.querySelectorAll("ol > li")].map((l) => l.textContent ?? "");
+    expect(liste).toHaveLength(6);
+    expect(liste[0]).toMatch(/^Zins-Check: In Depot, Girokonto und Geschäftskonto/);
+    expect(liste[1]).toMatch(/^Gleiche Note: In Depot, Girokonto und Krypto steht zuerst, was du über unseren Partnerlink eröffnen kannst/);
+    expect(liste[2]).toMatch(/^Platz 1: .*in Depot, Girokonto und Krypto wenn möglich nur an eins mit Partnerlink/);
+    expect(liste[3]).toMatch(/^Platz 2: .*Angebot mit Partnerlink, wenn es eins gibt/);
+    expect(liste[4]).toMatch(/^Edelmetall: .*Royal Mint Gold-ETC/);
+    expect(liste[5]).toMatch(/^Von Hand: /);
+    for (const z of liste) expect(z).not.toMatch(/unabhängig|laut Anbieter|Bankkonto|[–—]/i);
+  });
+
+  it("Girokonto in der Handliste sagt nur, was heute und nach gerechneten Noten wahr ist: drei Plätze, Noten stehen über der Liste", () => {
+    const { container } = zeige(<VergleichMethodik />);
+    const t = text(container);
+    expect(t).toContain("Girokonto: die ersten drei Plätze (norisbank, BBBank und Consorsbank). Wie ihre Noten entstehen, steht über der Liste im Vergleich.");
+    expect(t).not.toContain("die ersten drei Plätze und ihre Noten");
+  });
+
   it("die Tabelle hat caption, Spaltenköpfe mit scope und Zahlen aus den Daten", () => {
     const { container } = zeige(<VergleichMethodik />);
     const tabelle = container.querySelector("table")!;

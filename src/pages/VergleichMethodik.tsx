@@ -228,9 +228,17 @@ const VergleichMethodik = () => (
           liegt der Beleg vor.
         </p>
         <p>
-          Die Reihenfolge folgt der Note, die du siehst, mit drei Abweichungen, die wir offen nennen: den Gruppen des
-          Zins-Checks (oben), dem Gleichstand und den Plätzen, die ich von Hand festlege. Die beiden letzten stehen weiter unten.
+          Die Reihenfolge folgt der Note, die du siehst. Davon weicht sie an sechs Stellen ab, die wir offen nennen.
+          Die Einzelheiten stehen oben und in den Abschnitten darunter:
         </p>
+        <ol className="list-decimal space-y-1 pl-6 text-[16px] text-foreground">
+          <li>Zins-Check: In Depot, Girokonto und Geschäftskonto stehen erst die Angebote, die sich ohne Zinsen nutzen lassen, dann die offenen, ganz hinten die mit Zinsen, die sich nicht abschalten lassen.</li>
+          <li>Gleiche Note: In Depot, Girokonto und Krypto steht zuerst, was du über unseren Partnerlink eröffnen kannst.</li>
+          <li>Platz 1: Er geht nur an ein Angebot ohne Zinsen ab Start, in Depot, Girokonto und Krypto wenn möglich nur an eins mit Partnerlink.</li>
+          <li>Platz 2: In Depot, ETF-Sparplan, Girokonto, Geschäftskonto, Edelmetall und Krypto steht hier ein Angebot mit Partnerlink, wenn es eins gibt, das ohne Zinsen startet.</li>
+          <li>Edelmetall: Depots, bei denen der Royal Mint Gold-ETC belegt kaufbar ist, stehen vor den übrigen Depots, hinter den drei festen ersten Plätzen.</li>
+          <li>Von Hand: Die Plätze und Noten, die ich selbst festlege, stehen im Abschnitt „Was ich von Hand festlege“.</li>
+        </ol>
       </section>
 
       <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
@@ -297,13 +305,14 @@ const VergleichMethodik = () => (
         <ul className="list-disc space-y-1 pl-6 text-[16px] text-foreground">
           <li>Depot: die ersten sieben Plätze, bei den ersten sechs auch die Note.</li>
           <li>ETF-Sparplan: die ersten sechs Plätze, mit denselben Noten wie im Depot.</li>
-          <li>Girokonto: die ersten drei Plätze und ihre Noten.</li>
+          <li>Girokonto: die ersten drei Plätze (norisbank, BBBank und Consorsbank). Wie ihre Noten entstehen, steht über der Liste im Vergleich.</li>
           <li>Edelmetall: die ersten drei Plätze mit der Note 4,7. Alle anderen Depots zeigen höchstens 4,7.</li>
           <li>Geschäftskonto: die ersten drei Plätze (Accountable, Vivid und N26). Accountable hat die feste Note 4,7, Vivid und N26 zeigen höchstens 4,6.</li>
           <li>Krypto: die Note von Bitvavo.</li>
           <li>
             Österreich und Schweiz: die Reihenfolge der Listen. Die Noten rechnet die Seite nach Halal-Merkmalen und
-            Kosten, und sie zeigt sie nur, wenn sie in dieser Reihenfolge nie steigen.
+            Kosten, im Depot Österreich stehen vier Noten von Hand fest. Sie zeigt Noten nur, wenn sie in dieser
+            Reihenfolge nie steigen.
           </li>
         </ul>
         <p>
@@ -329,7 +338,7 @@ const VergleichMethodik = () => (
       <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
         <h2 className="text-2xl font-bold text-foreground">Änderungen der Methodik</h2>
         <ul className="list-disc space-y-1 pl-6 text-[16px] text-foreground">
-          <li>07.12.2026: Diese Seite beschreibt genau, wie die Reihenfolge entsteht: Zins-Check, Gleichstand, Platz 1 und 2 mit Partnerlink und die Plätze von Hand. Die Regeln selbst blieben gleich.</li>
+          <li>07.12.2026: Diese Seite beschreibt genau, wie die Reihenfolge entsteht: Zins-Check, Gleichstand, Platz 1 und 2 mit Partnerlink, Royal Mint im Edelmetall und die Plätze von Hand. Die Regeln selbst blieben gleich.</li>
           <li>06.12.2026: Halal-Extra für Halal-Angebote, die es höchstens bei zwei Anbietern gibt.</li>
           <li>02.12.2026: Feste erste Plätze und Noten in Girokonto, ETF-Sparplan, Edelmetall und Krypto.</li>
           <li>01.12.2026: Platz 2 steht bei einem Angebot mit Partnerlink, wenn es eins gibt. Feste erste drei Plätze im Geschäftskonto.</li>

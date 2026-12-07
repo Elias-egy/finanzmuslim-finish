@@ -20,7 +20,7 @@ export const HALAL_EXTRA_SATZ =
  * erfahren (UWG § 5b Abs. 2: Hauptkriterien der Rangliste nennen), sonst stimmt der Satz „In jeder Gruppe zählt die Note“ nicht.
  */
 export const SPITZE_SATZ_DEPOT =
-  "Die ersten sieben Plätze und ihre Noten lege ich selbst fest. Alle anderen Depots rechnet die Seite nach Halal-Merkmalen und Kosten.";
+  "Die ersten sieben Plätze und sechs ihrer Noten lege ich selbst fest. Die Note von BBBank und die aller anderen Depots rechnet die Seite nach Halal-Merkmalen und Kosten.";
 
 /**
  * Regel 15 und 18 der Rangfolge (Elias, 25.11. und 02.12.2026): Die ersten drei Plätze im Girokonto (norisbank, BBBank, Consorsbank) und ihre Noten

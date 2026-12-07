@@ -100,7 +100,7 @@ export const LAND_SPRACHE: Record<Exclude<Land, "de">, LandSprache> = {
     seoZusatz: "Österreich",
     einleitung: "Hier steht die Auswahl für Österreich: Anbieter, die du dort nutzen kannst, mit eigener Rangfolge und eigenen Links.",
     rangHinweis:
-      "Die Reihenfolge dieser Liste lege ich selbst fest. Die Noten rechnet die Seite je zur Hälfte aus dem Halal-Teil (kaufbare Halal-Anlagen, beim Girokonto keine Überziehung ab Start und Karte ohne Kredit) und aus den Kosten, ohne Geld. Platz 1 bekommt nur ein Anbieter mit einem Partnerlink, der in Österreich gilt.",
+      "Die Reihenfolge dieser Liste lege ich selbst fest. Die Noten rechnet die Seite je zur Hälfte aus dem Halal-Teil (kaufbare Halal-Anlagen, beim Girokonto keine Überziehung ab Start und Karte ohne Kredit) und aus den Kosten, ohne Geld. Im Depot stehen vier Noten von Hand fest. Platz 1 bekommt nur ein Anbieter mit einem Partnerlink, der in Österreich gilt.",
   },
   ch: {
     seoZusatz: "Schweiz",
