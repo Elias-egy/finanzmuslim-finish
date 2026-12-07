@@ -73,14 +73,37 @@ describe("So entsteht die Note (YT13-04)", () => {
     const { container } = zeige(<KontoDetail slug="kt-bank" />);
     expect(container.querySelector("[data-note-reihe] [data-note-kachel=extra]")?.textContent).toContain("halber Stern");
     const kosten = container.querySelector("[data-note-kachel=kosten]")?.textContent ?? "";
-    expect(kosten).toMatch(/Es fehlen \d+ Punkte: Karten/);
+    expect(kosten).toMatch(/Es fehlen \d+ Punkte\./);
+    expect(container.querySelector("[data-note-abzuege]")?.textContent).toMatch(/Abzüge bei den Kosten: 20 Punkte, weil es keine Girocard gibt/);
     expect(container.querySelector("[data-note-festgelegt]")).toBeNull();
   });
 
-  it("Consorsbank: die festgelegte Note 4,7 steht neben der gerechneten", () => {
+  it("Consorsbank: die 4,7 kommen über die Kostenpunkte (Kontoführung nur mit Bedingung, kein Einzahlen), ohne Satz zur festgelegten Note", () => {
     const { container } = zeige(<KontoDetail slug="consorsbank" />);
-    expect(container.querySelector("[data-note-festgelegt]")?.textContent).toMatch(/Rechnerisch käme die Consorsbank auf \d,\d/);
+    expect(container.querySelector("[data-note-kachel=kosten]")?.textContent).toContain("81 von 88 Punkten");
+    const abzug = container.querySelector("[data-note-abzuege]")?.textContent ?? "";
+    expect(abzug).toContain("4 Punkte, weil die Kontoführung nur mit Bedingung kostenlos ist");
+    expect(abzug).toContain("3 Punkte, weil du kein Bargeld einzahlen kannst");
+    expect(container.querySelector("[data-note-festgelegt]")).toBeNull();
     expect(container.querySelector("[data-note-kachel=ergebnis]")?.textContent).toContain("4,7");
+  });
+
+  it("BBBank: 84 von 88 Punkten, Abzug nur wegen der Bedingung (ab 1.000 € Geldeingang), Ergebnis 4,7", () => {
+    const { container } = zeige(<KontoDetail slug="bbbank" />);
+    expect(container.querySelector("[data-note-kachel=kosten]")?.textContent).toContain("84 von 88 Punkten");
+    expect(container.querySelector("[data-note-abzuege]")?.textContent).toContain("4 Punkte, weil die Kontoführung nur mit Bedingung kostenlos ist");
+    expect(container.querySelector("[data-note-kachel=ergebnis]")?.textContent).toContain("4,7");
+    expect(container.querySelector("[data-note-festgelegt]")).toBeNull();
+  });
+
+  it("Der erste Abschnitt ist nur Titel mit Platz und Note, die Note-Aufschlüsselung folgt direkt, Haken und Knopf kommen danach", () => {
+    const { container } = zeige(<KontoDetail slug="consorsbank" />);
+    const kopf = container.querySelector("[data-konto-kopf]");
+    expect(kopf?.querySelector("a")).toBeNull();
+    expect(kopf?.querySelector("[data-konto-punkte]")).toBeNull();
+    expect(kopf?.nextElementSibling?.hasAttribute("data-konto-sterne")).toBe(true);
+    expect(container.querySelector("[data-konto-kurz] [data-konto-punkte]")).not.toBeNull();
+    expect(container.textContent).not.toMatch(/direkt beim Anbieter abschließen/);
   });
 });
 

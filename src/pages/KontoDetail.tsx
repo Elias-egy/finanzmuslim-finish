@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, X } from "lucide-react";
 import Seo from "@/components/Seo";
-import AnbieterLogo from "@/components/AnbieterLogo";
 import { NurDeutschlandZeile } from "@/components/land/LandKnopf";
 import { Sterne } from "@/components/vergleich/VergleichsBausteine";
 import { kontoDetail, knopfSrc, type DetailSlug, type DetailZeile } from "@/data/kontoDetail";
@@ -20,12 +19,12 @@ const Haken = ({ className = "h-5 w-5" }: { className?: string }) => (
 );
 
 const ZeileAnsicht = ({ zeile }: { zeile: DetailZeile }) => (
-  <div className="flex items-start justify-between gap-3 border-b border-border py-2 last:border-b-0 lg:flex-wrap lg:gap-x-2 lg:gap-y-0 lg:py-1.5">
+  <div className="flex items-start justify-between gap-3 border-b border-border/70 py-3 last:border-b-0 lg:flex-wrap lg:gap-x-2 lg:gap-y-0.5 lg:py-3">
     <div className="min-w-0 lg:grow lg:basis-24">
-      <p className={`text-[15px] font-medium leading-snug lg:text-[14px] ${zeile.minus ? "text-loss" : "text-foreground"}`}>{zeile.titel}</p>
-      {zeile.zusatz && <p className="text-[13px] leading-snug text-foreground/70 lg:text-[12px]">{zeile.zusatz}</p>}
+      <p className={`text-[16px] font-medium leading-snug lg:text-[15px] ${zeile.minus ? "text-loss" : "text-foreground"}`}>{zeile.titel}</p>
+      {zeile.zusatz && <p className="mt-0.5 text-[14px] leading-snug text-foreground/70 lg:text-[13px]">{zeile.zusatz}</p>}
     </div>
-    <span className="shrink-0 text-right text-[15px] font-semibold lg:ml-auto lg:text-[14px]" data-rot={zeile.minus ? "ja" : undefined}>
+    <span className="shrink-0 text-right text-[16px] font-semibold lg:ml-auto lg:text-[15px]" data-rot={zeile.minus ? "ja" : undefined}>
       {zeile.wert === null ? (
         zeile.minus ? <X className="h-5 w-5 text-loss" strokeWidth={3} aria-label="schwach" /> : <Haken />
       ) : zeile.minus ? (
@@ -64,10 +63,7 @@ const KontoDetail = ({ slug }: { slug: DetailSlug }) => {
         </Link>
       </div>
     ) : (
-      <div className="mx-auto flex w-full max-w-[460px] flex-col items-center gap-3" data-konto-knopf={stelle}>
-        <p className="text-center text-[15px] leading-snug text-foreground/80">
-          {d.name} {d.produkt} kannst du direkt beim Anbieter abschließen. Wir haben dafür keinen Partnerlink.
-        </p>
+      <div className="mx-auto flex w-full max-w-[460px] flex-col items-center" data-konto-knopf={stelle}>
         <Link
           to="/vergleich/girokonto"
           className="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg bg-primary px-8 py-4 text-[17px] font-bold tracking-normal text-primary-foreground transition-colors hover:bg-primary-hover md:text-[18px]"
@@ -90,80 +86,41 @@ const KontoDetail = ({ slug }: { slug: DetailSlug }) => {
           <NurDeutschlandZeile kategorie="girokonto" />
         </div>
 
-        {/* YT13-04 (07.12.2026): am Laptop zwei Spalten, damit Titel, Note, Haken, Bedingung und Prämie in einem Bild stehen (1.176 × 593 Pixel unter
-            der Leiste) und das Feld unten rechts für Elias' Kachel frei bleibt. Am Handy untereinander wie bisher. */}
+        {/* YT13-09 (Elias 07.12.2026: „warum du so viel auf die Hauptseite getan hast … für einen YouTube-Zuschauer too much“): oben nur der Titel mit
+            Platz und Note, direkt darunter „So entsteht die Note“. Haken, Prämie und Knopf stehen weiter unten (Abschnitt „Kurz gesagt“). */}
         <section className="bg-background text-foreground" data-konto-kopf>
-          <div className="container pb-10 pt-8 md:pb-14 md:pt-12 lg:pb-6 lg:pt-5">
-            <div className="mx-auto lg:grid lg:max-w-[1080px] lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-x-10 lg:gap-y-3">
-              <div className="mx-auto max-w-[820px] text-center lg:col-start-1 lg:row-start-1 lg:mx-0 lg:max-w-none lg:pt-4 lg:text-left">
-                <h1 className="headline text-[30px] leading-[1.06] text-foreground sm:text-[38px] md:text-[46px] lg:text-[40px]">
-                  {eigeneNamen[slug]} {d.produkt} <br className="hidden sm:block" />
-                  <span className="text-primary">im Check.</span>
-                </h1>
-                <div className="mt-4 flex items-center justify-center lg:justify-start">
-                  <p className="inline-flex items-center gap-2 rounded-lg border border-border bg-card py-1 pl-1 pr-4 text-[14px] font-semibold text-foreground md:text-[15px]">
-                    <span className="-m-1 scale-[0.8]">
-                      <AnbieterLogo name={d.name} domain={d.domain} />
-                    </span>
-                    {d.produkt} bei {d.name}
-                  </p>
-                </div>
-                <p className="mt-3 text-[15px] leading-snug text-foreground md:text-[16px] lg:text-[17px]" data-konto-platz>
-                  Platz {d.platz} von {d.von} im Girokonto-Vergleich,{" "}
-                  <span className="inline-flex items-center gap-2 whitespace-nowrap align-middle">
-                    <b>{d.note}</b>
-                    <Sterne note={d.noteWert} />
-                  </span>
-                </p>
-              </div>
-
-              <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-                <ul className="mx-auto mt-6 max-w-[460px] space-y-2.5 lg:mx-0 lg:mt-2 lg:max-w-none lg:space-y-2" data-konto-punkte>
-                  {d.kurz.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5 rounded-lg border border-border bg-card px-4 py-3 text-[16px] font-semibold leading-snug text-foreground lg:py-2">
-                      <Haken className="mt-0.5 h-5 w-5" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-
-                {d.praemie && (
-                  <div className="mx-auto mt-4 max-w-[460px] rounded-lg border border-border bg-accent/50 px-4 py-3 text-left lg:mx-0 lg:mt-3 lg:max-w-none lg:py-2" data-konto-praemie>
-                    <p className="text-[16px] font-bold leading-snug text-foreground">{d.praemie.titel}</p>
-                    <p className="mt-1 text-[14px] leading-snug text-foreground/80 lg:text-[13px]">{d.praemie.bedingungen}</p>
-                    <p className="mt-1 text-[13px] leading-snug text-muted-foreground">
-                      <a href={d.praemie.url} rel="noopener noreferrer" target="_blank" className="underline underline-offset-2">
-                        Beim Anbieter gelesen am {d.praemie.stand}
-                      </a>
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              <div className="mt-6 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-start">{knopf("oben")}</div>
-            </div>
+          <div className="container pb-8 pt-10 text-center md:pb-10 md:pt-14 lg:pb-6 lg:pt-9">
+            <h1 className="headline text-[30px] leading-[1.08] text-foreground sm:text-[38px] md:text-[46px] lg:text-[44px]">
+              {eigeneNamen[slug]} {d.produkt} <span className="text-primary">im Check.</span>
+            </h1>
+            <p className="mt-5 text-[16px] leading-snug text-foreground lg:text-[18px]" data-konto-platz>
+              Platz {d.platz} von {d.von} im Girokonto-Vergleich,{" "}
+              <span className="inline-flex items-center gap-2 whitespace-nowrap align-middle">
+                <b>{d.note}</b>
+                <Sterne note={d.noteWert} />
+              </span>
+            </p>
           </div>
         </section>
 
         <NoteAufbau aufbau={d.aufbau} name={`die ${d.name}`} extra={extra} />
 
-        {d.verluste.length > 0 && (
-          <section className="border-t border-border bg-background py-12 md:py-16 lg:py-8" data-konto-verluste>
+        {d.verluste.length > 3 && (
+          <section className="border-t border-border bg-background py-14 md:py-20 lg:py-12" data-konto-verluste>
             <div className="container max-w-[760px] lg:max-w-[1040px]">
               <div className="text-center">
-                <span className="eyebrow">Im Detail</span>
-                <h2 className="headline mt-3 text-3xl md:text-4xl">Wo Punkte fehlen</h2>
+                <h2 className="headline text-3xl md:text-4xl lg:text-[34px]">Wo Punkte fehlen</h2>
               </div>
-              <ul className="mt-8 space-y-2.5 lg:mt-5 lg:grid lg:grid-cols-2 lg:gap-2.5 lg:space-y-0">
+              <ul className="mt-9 divide-y divide-border/70 lg:mt-7 lg:grid lg:grid-cols-2 lg:gap-x-14 lg:divide-y-0">
                 {d.verluste.map((v) => (
-                  <li key={v.titel} className="rounded-lg border border-border bg-card px-4 py-3" data-konto-verlust={v.titel}>
+                  <li key={v.titel} className="py-4 lg:border-b lg:border-border/70 lg:py-3.5" data-konto-verlust={v.titel}>
                     <div className="flex items-baseline justify-between gap-4">
-                      <p className="text-[16px] font-bold text-foreground">{v.titel}</p>
-                      <p className="shrink-0 text-[15px] font-semibold text-foreground">
+                      <p className="text-[17px] font-bold text-foreground lg:text-[16px]">{v.titel}</p>
+                      <p className="shrink-0 text-[16px] font-semibold text-loss lg:text-[15px]">
                         {String(v.punkte).replace(".", ",")} von {String(v.max).replace(".", ",")}
                       </p>
                     </div>
-                    <p className="mt-0.5 text-[14px] leading-snug text-foreground/75">{v.grund}</p>
+                    <p className="mt-1 text-[15px] leading-snug text-foreground/75 lg:text-[14px]">{v.grund}</p>
                   </li>
                 ))}
               </ul>
@@ -171,8 +128,33 @@ const KontoDetail = ({ slug }: { slug: DetailSlug }) => {
           </section>
         )}
 
+        {/* YT13-03 (Elias 07.12.2026: „Alle Kriterien im Check, die 5 Stück … dass man es in einem Frame … auf einer Seite“): am Laptop
+            fünf Spalten (die fünf Gruppen), enge Zeilen, alles in einem Bild; was Punkte kostet, steht rot. */}
+        <section className="border-t border-border bg-background py-14 md:py-20 lg:py-12" data-konto-kriterien>
+          <div className="container max-w-[1240px]">
+            <div className="text-center">
+              <h2 className="headline text-3xl md:text-4xl lg:text-[34px]">Alle Kriterien im Check</h2>
+              <p className="mx-auto mt-3 max-w-xl text-[16px] text-foreground/80">
+                <span className="font-semibold text-loss">Rot</span> heißt: Hier verliert das Konto Punkte.
+              </p>
+            </div>
+            <div className="mt-9 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:mt-7 lg:grid-cols-5 lg:gap-x-7 lg:gap-y-0">
+              {d.gruppen.map((g) => (
+                <div key={g.titel} data-konto-gruppe={g.titel}>
+                  <h3 className="border-b-2 border-foreground/15 pb-2.5 text-[17px] font-bold text-foreground">{g.titel}</h3>
+                  <div>
+                    {g.zeilen.map((z) => (
+                      <ZeileAnsicht key={z.titel} zeile={z} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {slug === "kt-bank" && (
-          <section className="border-t border-border bg-background py-10 md:py-14" data-konto-islamic>
+          <section className="border-t border-border bg-background py-14 md:py-20" data-konto-islamic>
             <div className="container max-w-[680px]">
               <h2 className="headline text-2xl md:text-3xl">Und ist die KT Bank halal?</h2>
               <p className="mt-3 text-[16px] leading-relaxed text-foreground">
@@ -186,50 +168,41 @@ const KontoDetail = ({ slug }: { slug: DetailSlug }) => {
           </section>
         )}
 
-        {/* YT13-03 (Elias 07.12.2026: „Alle Kriterien im Check, die 5 Stück … dass man es in einem Frame … auf einer Seite“): am Laptop
-            fünf Spalten (die fünf Gruppen), enge Zeilen, alles in einem Bild; was Punkte kostet, steht rot. */}
-        <section className="border-t border-border bg-background py-10 lg:py-6" data-konto-kriterien>
-          <div className="container max-w-[1240px]">
+        {/* „Kurz gesagt“: Haken, Prämie und der eine Knopf, bewusst nach der Note und den Kriterien. */}
+        <section className="border-t border-border bg-background py-14 md:py-20 lg:py-10" data-konto-ende data-konto-kurz>
+          <div className="container max-w-[1040px]">
             <div className="text-center">
-              <h2 className="headline text-3xl md:text-[34px]">Alle Kriterien im Check</h2>
-              <p className="mx-auto mt-2 max-w-xl text-[15px] text-foreground/80">
-                <span className="font-semibold text-loss">Rot</span> heißt: Hier verliert das Konto Punkte.
-              </p>
+              <h2 className="headline text-3xl md:text-4xl lg:text-[34px]">Kurz gesagt</h2>
             </div>
-            <div className="mt-6 grid gap-3 md:grid-cols-2 lg:mt-4 lg:grid-cols-5 lg:gap-2.5">
-              {d.gruppen.map((g) => (
-                <div key={g.titel} className="card-surface px-4 py-3 lg:px-3" data-konto-gruppe={g.titel}>
-                  <h3 className="text-[16px] font-bold text-foreground">{g.titel}</h3>
-                  <div className="mt-1">
-                    {g.zeilen.map((z) => (
-                      <ZeileAnsicht key={z.titel} zeile={z} />
-                    ))}
-                  </div>
+            <div className={`mt-9 grid gap-8 lg:mt-7 lg:gap-12 ${d.praemie ? "lg:grid-cols-2" : "mx-auto max-w-[520px]"}`}>
+              <ul className="space-y-3 lg:space-y-2.5" data-konto-punkte>
+                {d.kurz.map((p) => (
+                  <li key={p} className="flex items-start gap-3 rounded-lg border border-border bg-card px-4 py-3.5 text-[16px] font-semibold leading-snug text-foreground lg:py-3">
+                    <Haken className="mt-0.5 h-5 w-5" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              {d.praemie && (
+                <div className="rounded-lg border border-border bg-accent/50 px-5 py-5 text-left" data-konto-praemie>
+                  <p className="text-[17px] font-bold leading-snug text-foreground">{d.praemie.titel}</p>
+                  <p className="mt-2 text-[14px] leading-relaxed text-foreground/80">{d.praemie.bedingungen}</p>
+                  <p className="mt-2 text-[13px] leading-snug text-muted-foreground">
+                    <a href={d.praemie.url} rel="noopener noreferrer" target="_blank" className="underline underline-offset-2">
+                      Beim Anbieter gelesen am {d.praemie.stand}
+                    </a>
+                  </p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="border-t border-border bg-background py-12 md:py-16" data-konto-ende>
-          <div className="container max-w-3xl text-center">
-            <h2 className="headline text-3xl leading-[1.05] text-foreground md:text-4xl">
-              {kurzname ? (
-                <>
-                  Bereit? <span className="text-primary">Eröffne es online.</span>
-                </>
-              ) : (
-                <>
-                  Und die <span className="text-primary">anderen Konten?</span>
-                </>
               )}
-            </h2>
-            <div className="mt-8">{knopf("ende")}</div>
-            <p className="mt-6">
-              <Link to="/vergleich/girokonto" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary hover:underline">
-                Alle {d.von} Girokonten im Vergleich <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-            </p>
+            </div>
+            <div className="mt-10 lg:mt-8">{knopf("oben")}</div>
+            {kurzname && (
+              <p className="mt-6 text-center">
+                <Link to="/vergleich/girokonto" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary hover:underline">
+                  Alle {d.von} Girokonten im Vergleich <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+              </p>
+            )}
           </div>
         </section>
 

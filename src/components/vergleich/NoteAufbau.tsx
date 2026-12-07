@@ -34,27 +34,65 @@ export const GrossSterne = ({ wert, anzahl = 5, groesse = 30 }: { wert: number; 
 
 const zahl = (x: number) => String(Math.round(x * 10) / 10).replace(".", ",");
 
-const Kachel = ({ titel, sterneWert, anzahl, gross, haupt, text, hervor, daten }: { titel: string; sterneWert: number; anzahl?: number; gross: ReactNode; haupt?: boolean; text: ReactNode; hervor?: boolean; daten: string }) => (
+/** Operatorzeichen zwischen den Kacheln: am Handy zwischen den gestapelten Kacheln, am Laptop zwischen den Spalten. */
+const Zeichen = ({ z }: { z: "+" | "=" }) => (
+  <span className="flex items-center justify-center py-0.5 text-[30px] font-bold leading-none text-muted-foreground/70 lg:px-1 lg:py-0" aria-hidden>
+    {z}
+  </span>
+);
+
+const Kachel = ({
+  titel,
+  gewicht,
+  sterneWert,
+  anzahl,
+  gross,
+  haupt,
+  text,
+  hervor,
+  daten,
+}: {
+  titel: string;
+  gewicht?: string;
+  sterneWert: number;
+  anzahl?: number;
+  gross: ReactNode;
+  haupt?: boolean;
+  text: ReactNode;
+  hervor?: boolean;
+  daten: string;
+}) => (
   <div
-    className={`flex flex-col items-center rounded-lg border px-4 py-4 text-center ${hervor ? "border-primary/40 bg-accent/60" : "border-border bg-card"}`}
+    className={`flex flex-col items-center rounded-xl border px-5 py-6 text-center lg:min-w-0 lg:flex-1 lg:py-5 ${hervor ? "border-primary/40 bg-accent/60" : "border-border bg-card"}`}
     data-note-kachel={daten}
   >
-    <p className="text-[18px] font-bold leading-snug text-foreground">{titel}</p>
-    <div className="mt-2">
+    <p className="flex items-center gap-2 text-[19px] font-bold leading-snug text-foreground">
+      {titel}
+      {gewicht && <span className="rounded-full bg-muted px-2.5 py-0.5 text-[13px] font-semibold text-foreground/70">{gewicht}</span>}
+    </p>
+    <div className="mt-3">
       <GrossSterne wert={sterneWert} anzahl={anzahl} groesse={haupt ? 34 : 32} />
     </div>
-    <p className="mt-2 text-[22px] font-extrabold leading-tight text-foreground">{gross}</p>
-    <p className="mt-1 text-[14px] leading-snug text-foreground/75">{text}</p>
+    <p className="mt-3 text-[22px] font-extrabold leading-tight text-foreground">{gross}</p>
+    <p className="mt-1.5 text-[15px] leading-snug text-foreground/75">{text}</p>
   </div>
 );
 
-/** Nennt die größten fehlenden Posten, höchstens drei. */
+const punkteText = (n: number) => `${String(n).replace(".", ",")} ${n === 1 ? "Punkt" : "Punkte"}`;
+
+/** Der kurze Satz zu den Abzügen: je Posten die Punkte und der belegte Grund, höchstens drei, größte zuerst. */
+const abzugSatz = (a: Daten): string | null => {
+  if (a.verluste.length === 0) return null;
+  const teile = a.verluste.slice(0, 3).map((v) => `${punkteText(Math.round((v.max - v.punkte) * 10) / 10)}, weil ${v.weil}`);
+  const mehr = a.verluste.length > 3 ? ` Dazu kommen ${a.verluste.length - 3} kleinere Posten.` : "";
+  return `${teile.join("; ")}.${mehr}`;
+};
+
+/** „Es fehlen 7 Punkte“ für die Kosten-Kachel. */
 const fehlSatz = (a: Daten) => {
   const fehlt = Math.round(a.kostenMax - a.kostenPunkte);
   if (a.verluste.length === 0 || fehlt <= 0) return "Es fehlt kein Punkt.";
-  const namen = a.verluste.slice(0, 3).map((v) => v.titel);
-  const mehr = a.verluste.length > 3 ? " und mehr" : "";
-  return `Es ${fehlt === 1 ? "fehlt 1 Punkt" : `fehlen ${fehlt} Punkte`}: ${namen.join(", ")}${mehr}.`;
+  return `Es ${fehlt === 1 ? "fehlt 1 Punkt" : `fehlen ${fehlt} Punkte`}.`;
 };
 
 type Props = {
@@ -69,25 +107,28 @@ type Props = {
 const NoteAufbau = ({ aufbau, name, extra, kostenGrund }: Props) => {
   const a = aufbau;
   const volleHalal = a.halalNote >= 4.995;
+  const abzug = abzugSatz(a);
   return (
-    <section className="border-t border-border bg-background py-10 md:py-14 lg:py-7" data-konto-sterne>
+    <section className="border-t border-border bg-background py-14 md:py-20 lg:py-12" data-konto-sterne>
       <div className="container max-w-[1040px]">
         <div className="text-center">
-          <span className="eyebrow lg:hidden">Die Note</span>
-          <h2 className="headline mt-3 text-3xl md:text-4xl lg:mt-0 lg:text-[32px]">So entsteht die Note</h2>
-          <p className="mx-auto mt-2 max-w-xl text-[16px] text-foreground md:text-[17px] lg:text-[16px]">Halal und Kosten zählen je zur Hälfte.</p>
+          <h2 className="headline text-3xl md:text-4xl lg:text-[34px]">So entsteht die Note</h2>
+          <p className="mx-auto mt-3 max-w-xl text-[17px] text-foreground lg:text-[16px]">Halal und Kosten zählen je zur Hälfte.</p>
         </div>
-        <div className={`mt-6 grid gap-3 lg:mt-4 ${extra ? "lg:grid-cols-4" : "lg:grid-cols-3"}`} data-note-reihe>
+        <div className="mt-9 flex flex-col gap-3 lg:mt-7 lg:flex-row lg:items-stretch lg:gap-2" data-note-reihe>
           <Kachel
             daten="halal"
             titel="Halal"
+            gewicht="50 %"
             sterneWert={sterne(a.halalNote)}
             gross={`${zahl(a.halalNote)} von 5`}
             text={volleHalal ? "Zinsen, Dispo und Karte: alle drei Fragen mit Ja." : "Zinsen, Dispo und Karte."}
           />
+          <Zeichen z="+" />
           <Kachel
             daten="kosten"
             titel="Kosten"
+            gewicht="50 %"
             sterneWert={sterne(a.kostenSterne)}
             gross={`${Math.round(a.kostenPunkte)} von ${a.kostenMax} Punkten`}
             text={
@@ -98,27 +139,23 @@ const NoteAufbau = ({ aufbau, name, extra, kostenGrund }: Props) => {
             }
           />
           {extra && (
-            <Kachel
-              daten="extra"
-              titel="Halal-Extra"
-              sterneWert={0.5}
-              anzahl={1}
-              gross="+ halber Stern"
-              text={extra.angebot}
-            />
+            <>
+              <Zeichen z="+" />
+              <Kachel daten="extra" titel="Halal-Extra" sterneWert={0.5} anzahl={1} gross="+ halber Stern" text={extra.angebot} />
+            </>
           )}
-          <Kachel
-            daten="ergebnis"
-            titel="Ergebnis"
-            sterneWert={sterne(a.noteWert)}
-            haupt
-            hervor
-            gross={a.note}
-            text={`Platz ${a.platz} von ${a.von}`}
-          />
+          <Zeichen z="=" />
+          <Kachel daten="ergebnis" titel="Ergebnis" sterneWert={sterne(a.noteWert)} haupt hervor gross={a.note} text={`Platz ${a.platz} von ${a.von}`} />
         </div>
-        {a.gerechnet && (
-          <p className="mx-auto mt-4 max-w-2xl text-center text-[15px] leading-snug text-foreground/85" data-note-festgelegt>
+        {abzug && (
+          <p className="mx-auto mt-8 max-w-[640px] text-[17px] leading-relaxed text-foreground lg:mx-0 lg:mt-6 lg:max-w-[600px] lg:text-[16px]" data-note-abzuege>
+            <b>Abzüge bei den Kosten:</b> {abzug}
+          </p>
+        )}
+        {/* Consorsbank und BBBank (Elias YT13-07 und YT13-09, 07.12.2026): Die 4,7 kommen über die Kostenpunkte, darum steht dort kein Satz zur festgelegten Note.
+            Wo kein Abzug die Note erklärt (Norisbank: 88 von 88 Punkten, festgelegt 4,8), bleibt der ehrliche Satz stehen. */}
+        {a.gerechnet && !abzug && (
+          <p className="mx-auto mt-8 max-w-2xl text-center text-[16px] leading-snug text-foreground/85 lg:mt-6" data-note-festgelegt>
             Rechnerisch käme {name} auf {a.gerechnet}. Die ersten drei Plätze und ihre Noten lege ich selbst fest.
           </p>
         )}

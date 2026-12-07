@@ -42,7 +42,8 @@ export type DetailZeile = {
 
 export type DetailGruppe = { titel: string; zeilen: DetailZeile[] };
 
-export type Verlust = { titel: string; punkte: number; max: number; grund: string };
+/** `weil` ergänzt „… Punkte, weil“ im kurzen Abzüge-Satz („die Kontoführung nur mit Bedingung kostenlos ist“). */
+export type Verlust = { titel: string; punkte: number; max: number; grund: string; weil: string };
 
 export type KontoDetail = {
   slug: DetailSlug;
@@ -130,9 +131,43 @@ const verlustGrund = (key: string, werte: Record<string, unknown>): string => {
     case "ident":
       return `Ident: ${zeileText("ident", werte)}`;
     case "ohneBedingung":
-      return "Kostenlos nur mit Bedingung";
+      return `Kontoführung ${zeileText("kontofuehrung", werte)}`;
     default:
       return "";
+  }
+};
+
+/** Kurzer Grund für den Abzüge-Satz, nur aus den Werten des Vergleichs. Fortsetzung von „… Punkte, weil“. */
+const verlustWeil = (key: string, werte: Record<string, unknown>): string => {
+  switch (key) {
+    case "ohneBedingung":
+      return "die Kontoführung nur mit Bedingung kostenlos ist";
+    case "einzahlen":
+      return istNichtVorhanden(werte.bargeldEinzahlen) ? "du kein Bargeld einzahlen kannst" : "Bargeld einzahlen nur eingeschränkt geht";
+    case "karten": {
+      const g = istNichtVorhanden(werte.girocard);
+      return g ? "es keine Girocard gibt" : "die Karten Geld kosten";
+    }
+    case "abheben":
+      return "Bargeld abheben im Monat nicht unbegrenzt kostenlos ist";
+    case "mobilesBezahlen":
+      return werte.applePay === false ? "Apple Pay und Google Pay fehlen" : "Apple Pay und Google Pay nur teilweise gehen";
+    case "ausland":
+      return "im Ausland Gebühren anfallen";
+    case "app":
+      return "die App schlechter bewertet ist";
+    case "kontofuehrung":
+      return "die Kontoführung Geld kostet";
+    case "sepa":
+      return "Überweisungen Geld kosten";
+    case "support":
+      return "der Support eingeschränkt ist";
+    case "kontowechsel":
+      return "es keinen Kontowechsel-Service gibt";
+    case "ident":
+      return "das Ident-Verfahren eingeschränkt ist";
+    default:
+      return "Punkte fehlen";
   }
 };
 
@@ -172,7 +207,7 @@ const baueGruppen = (werte: Record<string, unknown>, punkte: Record<string, numb
     {
       titel: "Kosten",
       zeilen: [
-        { titel: "Kontoführung", wert: kfKurz, zusatz: kf !== kfKurz ? kf : undefined, minus: verliert("kontofuehrung") },
+        { titel: "Kontoführung", wert: kfKurz, zusatz: kf !== kfKurz ? kf : undefined, minus: verliert("kontofuehrung") || verliert("ohneBedingung") },
         { titel: "Girocard", wert: girocardNein ? "keine" : wert("girocard"), minus: girocardNein || verliert("girocard") },
         { titel: "Debitkarte", wert: wert("debitkarte") || "–", minus: verliert("debitkarte") },
         { titel: "Überweisungen", wert: werte.sepaKostenlos ? "0 €" : "kostet", minus: verliert("sepa") },
@@ -254,7 +289,7 @@ export const noteAufbau = (id: string): NoteAufbau => {
   for (const [k, max] of Object.entries(GIRO_FINANZ_MAX)) if (!kartenKeys.includes(k)) posten.push({ key: k, punkte: punkte[k] ?? 0, max });
   const verluste: Verlust[] = posten
     .filter((p) => p.punkte < p.max - 0.001 && VERLUST_TITEL[p.key])
-    .map((p) => ({ titel: VERLUST_TITEL[p.key], punkte: Math.round(p.punkte * 10) / 10, max: p.max, grund: verlustGrund(p.key, werte) }))
+    .map((p) => ({ titel: VERLUST_TITEL[p.key], punkte: Math.round(p.punkte * 10) / 10, max: p.max, grund: verlustGrund(p.key, werte), weil: verlustWeil(p.key, werte) }))
     .sort((x, y) => y.max - y.punkte - (x.max - x.punkte));
   const kostenMax = Object.values(GIRO_FINANZ_MAX).reduce((s, v) => s + v, 0);
   const kostenPunkte = Object.entries(GIRO_FINANZ_MAX).reduce((s, [k]) => s + (punkte[k] ?? 0), 0);
