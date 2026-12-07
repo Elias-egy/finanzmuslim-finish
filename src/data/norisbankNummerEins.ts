@@ -45,7 +45,7 @@ export const NORIS_NOTE = `${noteWort(treffer?.note?.gesamt ?? null)} (${noteZah
 
 /**
  * YT13-04 (Elias 07.12.2026): Wie sich die Note zusammensetzt (Halal, Kosten, Ergebnis), aus derselben Funktion wie die Detailseiten.
- * Das Top-Girokonto holt Halal 5 und Kosten 88 von 88 Punkten, die Note 4,8 ist festgelegt (Regel 18 der Rangfolge, VG21-03).
+ * Das Top-Girokonto holt Halal 5 und Kosten 88 von 88 Punkten, die Note ist gerechnet (5,0, Regel 20 der Rangfolge, YT13-10).
  */
 export const NORIS_AUFBAU = noteAufbau(NORIS_ID);
 

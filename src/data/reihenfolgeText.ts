@@ -20,11 +20,11 @@ export const SPITZE_SATZ_DEPOT =
   "Die ersten sieben Plätze und ihre Noten lege ich selbst fest. Alle anderen Depots rechnet die Seite nach Halal-Merkmalen und Kosten.";
 
 /**
- * Regel 15 und 18 der Rangfolge (Elias, 25.11. und 02.12.2026): Die ersten drei Plätze im Girokonto (norisbank, BBBank, Consorsbank) und ihre Noten
- * legt Elias selbst fest. Gleiche Pflicht wie beim Depot: Der Leser erfährt es über der Liste.
+ * Regel 15 und 20 der Rangfolge (Elias, 25.11. und YT13-10, 07.12.2026): Die ersten drei Plätze im Girokonto (norisbank, BBBank, Consorsbank) legt Elias
+ * in dieser Reihenfolge fest, ihre Noten sind gerechnet wie bei allen anderen. Gleiche Pflicht wie beim Depot: Der Leser erfährt es über der Liste.
  */
 export const SPITZE_SATZ_GIRO =
-  "Die ersten drei Plätze und ihre Noten lege ich selbst fest. Alle anderen Konten rechnet die Seite nach Halal-Merkmalen und Kosten.";
+  "Die ersten drei Plätze stehen in meiner festen Reihenfolge. Ihre Noten und die aller anderen Konten rechnet die Seite nach Halal-Merkmalen und Kosten.";
 
 /**
  * Regel 18 der Rangfolge (Elias VG21-03, 02.12.2026): Im Edelmetall-Vergleich legt Elias die ersten drei Plätze und ihre Noten selbst fest, alle anderen

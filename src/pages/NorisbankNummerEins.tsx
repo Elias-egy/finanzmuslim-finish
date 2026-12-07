@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check, X } from "lucide-react";
 import Seo from "@/components/Seo";
 import AnbieterLogo from "@/components/AnbieterLogo";
+import TitelLogo from "@/components/vergleich/TitelLogo";
 import GiroKnopfHinweis from "@/components/GiroKnopfHinweis";
 import { NurDeutschlandZeile } from "@/components/land/LandKnopf";
 import { Sterne } from "@/components/vergleich/VergleichsBausteine";
@@ -82,9 +83,13 @@ const NorisbankNummerEins = () => (
       {/* YT13-09 (Elias 07.12.2026): oben nur der Titel mit Platz und Note, direkt darunter „So entsteht die Note“, Haken und Knopf weiter unten. */}
       <section className="bg-background text-foreground" data-noris-kopf>
         <div className="container pb-8 pt-10 text-center md:pb-10 md:pt-14 lg:pb-6 lg:pt-9">
-          <h1 className="headline text-[30px] leading-[1.08] text-foreground sm:text-[38px] md:text-[46px] lg:text-[44px]">
-            Warum die Norisbank <span className="text-primary">meine Nummer 1 ist.</span>
-          </h1>
+          {/* YT13-10: Logo links neben dem Titel, wie auf den anderen Detailseiten. */}
+          <div className="mx-auto flex max-w-[1040px] flex-col items-center gap-4 lg:flex-row lg:justify-center lg:gap-3">
+            <TitelLogo name="Norisbank" domain="norisbank.de" faktor={1.45} />
+            <h1 className="headline text-[30px] leading-[1.08] text-foreground sm:text-[38px] md:text-[46px] lg:text-left lg:text-[40px]">
+              Warum die Norisbank <span className="text-primary">meine Nummer 1 ist.</span>
+            </h1>
+          </div>
           <p className="mt-5 text-[16px] leading-snug text-foreground lg:text-[18px]">
             Platz {NORIS_PLATZ} von {KONTEN_IM_VERGLEICH} im Girokonto-Vergleich,{" "}
             <span className="inline-flex items-center gap-2 whitespace-nowrap align-middle">
@@ -95,8 +100,8 @@ const NorisbankNummerEins = () => (
         </div>
       </section>
 
-      {/* YT13-04: So entsteht die 4,8, Halal und Kosten in Sternen */}
-      <NoteAufbau aufbau={NORIS_AUFBAU} name="die Norisbank" kostenGrund={NORIS_KOSTEN_GRUND} />
+      {/* YT13-04: So entsteht die Note, Halal und Kosten in Sternen */}
+      <NoteAufbau aufbau={NORIS_AUFBAU} name="Norisbank" domain="norisbank.de" kostenGrund={NORIS_KOSTEN_GRUND} />
 
       {/* S2: Alle Kriterien, Form von „Dein Check“ */}
       <section className="border-t border-border bg-background py-14 md:py-20 lg:py-12" data-noris-kriterien>

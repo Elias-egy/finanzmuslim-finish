@@ -6,6 +6,7 @@ import { Sterne } from "@/components/vergleich/VergleichsBausteine";
 import { kontoDetail, knopfSrc, type DetailSlug, type DetailZeile } from "@/data/kontoDetail";
 import { HALAL_EXTRA } from "@/data/halalExtra";
 import NoteAufbau from "@/components/vergleich/NoteAufbau";
+import TitelLogo from "@/components/vergleich/TitelLogo";
 
 /**
  * Detailseite eines Girokontos (YT13, 06.12.2026): KT Bank, Consorsbank, BBBank BetterSmart, Trade Republic. Gleiche Form wie
@@ -90,9 +91,14 @@ const KontoDetail = ({ slug }: { slug: DetailSlug }) => {
             Platz und Note, direkt darunter „So entsteht die Note“. Haken, Prämie und Knopf stehen weiter unten (Abschnitt „Kurz gesagt“). */}
         <section className="bg-background text-foreground" data-konto-kopf>
           <div className="container pb-8 pt-10 text-center md:pb-10 md:pt-14 lg:pb-6 lg:pt-9">
-            <h1 className="headline text-[30px] leading-[1.08] text-foreground sm:text-[38px] md:text-[46px] lg:text-[44px]">
-              {eigeneNamen[slug]} {d.produkt} <span className="text-primary">im Check.</span>
-            </h1>
+            {/* YT13-10 (Elias 07.12.2026: „Logos auf jeden Fall rein … mindestens links neben KT Bank“): das Logo steht links neben dem Namen,
+                am Handy über dem Titel. */}
+            <div className="mx-auto flex max-w-[1040px] flex-col items-center gap-4 lg:flex-row lg:justify-center lg:gap-3">
+              <TitelLogo name={d.name} domain={d.domain} faktor={1.7} />
+              <h1 className="headline text-[30px] leading-[1.08] text-foreground sm:text-[38px] md:text-[46px] lg:text-left lg:text-[44px]">
+                {eigeneNamen[slug]} {d.produkt} <span className="text-primary">im Check.</span>
+              </h1>
+            </div>
             <p className="mt-5 text-[16px] leading-snug text-foreground lg:text-[18px]" data-konto-platz>
               Platz {d.platz} von {d.von} im Girokonto-Vergleich,{" "}
               <span className="inline-flex items-center gap-2 whitespace-nowrap align-middle">
@@ -103,7 +109,7 @@ const KontoDetail = ({ slug }: { slug: DetailSlug }) => {
           </div>
         </section>
 
-        <NoteAufbau aufbau={d.aufbau} name={`die ${d.name}`} extra={extra} />
+        <NoteAufbau aufbau={d.aufbau} name={d.name} domain={d.domain} extra={extra} />
 
         {d.verluste.length > 3 && (
           <section className="border-t border-border bg-background py-14 md:py-20 lg:py-12" data-konto-verluste>

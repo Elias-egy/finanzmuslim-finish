@@ -937,19 +937,19 @@ describe("Regel 7 und 8: angezeigte Note, Halal und Kosten je zur Hälfte, kein 
     expect(r.gerankt[0].anbieter.link).toBeTruthy();
     expect(r.gerankt.slice(7).every((b) => anzeigeNote(b.note) <= 4.3)).toBe(true);
   });
-  it("Girokonto: norisbank 4,8 fest auf 1 (Regel 18), BBBank und Consorsbank je 4,7 auf 2 und 3, Trade Republic 4 (mit Kriterium Ausland, PH2-01), Sterne in Reihe", () => {
+  it("Girokonto: norisbank, BBBank, Consorsbank auf 1 bis 3 mit gerechneten Noten (Regel 20, YT13-10), Trade Republic 4 (mit Kriterium Ausland, PH2-01), Sterne in Reihe", () => {
     const r = rangfolge(girokontoVergleich, "girokonto");
     expect(ids(r.gerankt.slice(0, 4))).toEqual(["norisbank-top-girokonto", "bbbank-bettersmart", "consorsbank-girokonto", "trade-republic-girokonto"]);
     // meine Bank (1 % im Ausland) steht hinter DKB und Revolut, nicht mehr auf Platz 3.
     expect(ids(r.gerankt.slice(4, 7))).toEqual(["dkb-girokonto", "revolut-standard", "meine-bank-mein-girokonto"]);
-    // Elias VG21-03: „Norisbank 4,8 und die anderen 4,7“. Vorher zeigten alle drei 4,8 und wirkten wie Platz 1; die gerechneten Noten bleiben in `noteGerechnet`.
-    expect(r.gerankt.slice(0, 4).map((b) => anzeigeNote(b.note))).toEqual([4.8, 4.7, 4.7, 4.7]);
-    expect(r.gerankt.slice(0, 3).map((b) => b.note)).toEqual([4.8, 4.7, 4.7]);
+    // Elias YT13-10 (07.12.2026): „Wir können ja echt die echten Noten machen.“ Keine festen Noten mehr (Regel 20): gerechnet 5,00, 4,89, 4,80, angezeigt
+    // (abgerundet) 5,0, 4,8, 4,8. Die Reihenfolge bleibt dieselbe wie vorher mit festen Noten, auch ohne feste Spitze.
+    expect(r.gerankt.slice(0, 4).map((b) => anzeigeNote(b.note))).toEqual([5, 4.8, 4.8, 4.7]);
+    expect(r.gerankt.slice(0, 3).map((b) => b.note)).toEqual([5, 4.89, 4.8]);
     expect(r.gerankt[0].anbieter.link).toBe("/out/norisbank");
     expect(r.gerankt[0].uneingeschraenkt).toBe(true);
     expect(r.gerankt.slice(0, 3).map((b) => b.platz)).toEqual([1, 2, 3]);
-    expect(r.gerankt.slice(0, 3).every((b) => typeof b.noteGerechnet === "number")).toBe(true);
-    expect(r.gerankt.slice(3).some((b) => typeof b.noteGerechnet === "number")).toBe(false);
+    expect(r.gerankt.some((b) => typeof b.noteGerechnet === "number")).toBe(false);
     // Platz 1 und 2 haben einen Partnerlink (Regel 16).
     expect(r.gerankt.slice(0, 2).every((b) => Boolean(b.anbieter.link))).toBe(true);
     // Die angezeigten Noten steigen in der Reihe nie (Regel 7).
@@ -967,8 +967,9 @@ describe("Regel 7 und 8: angezeigte Note, Halal und Kosten je zur Hälfte, kein 
     // Danach folgt der Rest nach Note, ohne Link-Vorrang vor der Note.
     expect(mitSpitze.slice(3, 6)).toEqual(["trade-republic-girokonto", "dkb-girokonto", "revolut-standard"]);
   });
-  it("Girokonto Regel 15 und 18: der Satz über der Liste sagt offen, dass die ersten drei Plätze und ihre Noten festgelegt sind, auf der Hauptliste", () => {
-    expect(sortiertSatz("Girokonto")).toContain("Die ersten drei Plätze und ihre Noten lege ich selbst fest.");
+  it("Girokonto Regel 15 und 20: der Satz über der Liste sagt offen, dass die ersten drei Plätze in fester Reihenfolge stehen und die Noten gerechnet sind, auf der Hauptliste", () => {
+    expect(sortiertSatz("Girokonto")).toContain("Die ersten drei Plätze stehen in meiner festen Reihenfolge. Ihre Noten und die aller anderen Konten rechnet die Seite");
+    expect(sortiertSatz("Girokonto")).not.toContain("ihre Noten lege ich selbst fest");
     expect(sortiertSatz("Girokonto")).toContain("je zur Hälfte");
     expect(sortiertSatz("Girokonto")).not.toMatch(/Gedankenstrich|–|—/);
     expect(reihenfolgeAntwort("Konto")).toContain(SPITZE_SATZ_GIRO);

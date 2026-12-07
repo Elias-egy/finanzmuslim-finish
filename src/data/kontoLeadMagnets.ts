@@ -15,8 +15,8 @@ export const KONTO_LEAD = {
     gruppe: "YouTube Girokonto Guide",
     /** PDF unter public/guides/, wie die anderen Guide-PDFs. */
     pdf: "/guides/finanzmuslim-girokonto-guide.pdf",
-    seiten: 10,
-    pdfZeile: "10 Seiten. Wo du die Prüffragen nachschlägst, meine Top 3 mit Bedingungen und Bonus und dein Kontowechsel Schritt für Schritt.",
+    seiten: 9,
+    pdfZeile: "9 Seiten. Wo du die Prüffragen nachschlägst, meine Top 3 mit Bedingungen und Bonus und dein Kontowechsel Schritt für Schritt.",
   },
   "girokonto-check": {
     id: "girokonto-check" as const,

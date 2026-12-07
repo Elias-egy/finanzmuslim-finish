@@ -2,7 +2,6 @@ import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { GIRO_FINANZ_MAX } from "@/data/girokontoVergleich";
 import { deals } from "@/data/deals";
 import { noteWort, noteZahl } from "@/components/vergleich/vergleichTypen";
-import { anzeigeNote } from "@/lib/anzeigeNote";
 import { rangfolge } from "@/lib/rangfolge";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
@@ -252,8 +251,8 @@ const praemieFuer = (id: string) => {
 
 /**
  * Wie sich die Note eines Girokontos zusammensetzt (YT13-04, Elias 07.12.2026: „wie sich die 4,8 durchsetzt … bei den Sternen ein bisschen mehr
- * machen, dass es auch hilfreich ist für Leute“). Alles aus dem Girokonto-Vergleich: Halal-Sterne, Kosten-Punkte, Halal-Extra, und ob die Note
- * festgelegt ist (Regel 18 der Rangfolge: die ersten drei Plätze legt Elias selbst fest, `noteGerechnet` hält, was gerechnet käme).
+ * machen, dass es auch hilfreich ist für Leute“). Alles aus dem Girokonto-Vergleich: Halal-Sterne, Kosten-Punkte, Halal-Extra. Seit YT13-10
+ * (Elias: „Wir können ja echt die echten Noten machen“) sind alle Noten gerechnet, auch die der ersten drei Plätze (Regel 20 der Rangfolge).
  */
 export type NoteAufbau = {
   id: string;
@@ -267,8 +266,6 @@ export type NoteAufbau = {
   /** Kosten auf der Fünf-Sterne-Skala. */
   kostenSterne: number;
   halalExtra: boolean;
-  /** Nur wenn die angezeigte Note festgelegt ist und von der gerechneten abweicht: die gerechnete Note als Text, etwa „5,0“. */
-  gerechnet: string | null;
   /** Die fehlenden Kosten-Posten, größter Verlust zuerst. */
   verluste: Verlust[];
 };
@@ -293,7 +290,6 @@ export const noteAufbau = (id: string): NoteAufbau => {
     .sort((x, y) => y.max - y.punkte - (x.max - x.punkte));
   const kostenMax = Object.values(GIRO_FINANZ_MAX).reduce((s, v) => s + v, 0);
   const kostenPunkte = Object.entries(GIRO_FINANZ_MAX).reduce((s, [k]) => s + (punkte[k] ?? 0), 0);
-  const gerechnet = (b as { noteGerechnet?: number }).noteGerechnet;
   return {
     id,
     platz: b.platz,
@@ -305,7 +301,6 @@ export const noteAufbau = (id: string): NoteAufbau => {
     kostenMax,
     kostenSterne: kostenMax ? (kostenPunkte / kostenMax) * 5 : 0,
     halalExtra: Boolean((b as { halalExtra?: number }).halalExtra),
-    gerechnet: gerechnet !== undefined && anzeigeNote(gerechnet) !== anzeigeNote(b.note) ? (noteZahl(gerechnet) ?? null) : null,
     verluste,
   };
 };

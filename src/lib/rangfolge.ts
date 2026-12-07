@@ -158,13 +158,15 @@ export const EDELMETALL_FESTE_NOTE: Readonly<Record<string, number>> = {
 };
 /** Regel 18: Alle anderen Depots im Edelmetall-Vergleich zeigen höchstens diese Note, damit die Reihe nach der Spitze nie steigt. */
 export const EDELMETALL_DECKEL = 4.7;
-/** Regel 15 und 18: norisbank, BBBank und Consorsbank fest auf 1 bis 3 im Girokonto-Vergleich (Elias, 25.11.2026 und VG21-03, 02.12.2026). */
+/** Regel 15 und 18: norisbank, BBBank und Consorsbank fest auf 1 bis 3 im Girokonto-Vergleich (Elias, 25.11.2026 und VG21-03, 02.12.2026). Seit Regel 20 nur noch die Reihenfolge, die Noten sind gerechnet. */
 export const GIRO_SPITZE: readonly string[] = ["norisbank-top-girokonto", "bbbank-bettersmart", "consorsbank-girokonto"];
-export const GIRO_FESTE_NOTE: Readonly<Record<string, number>> = {
-  "norisbank-top-girokonto": 4.8,
-  "bbbank-bettersmart": 4.7,
-  "consorsbank-girokonto": 4.7,
-};
+/**
+ * Regel 20 (Elias YT13-10, 07.12.2026, wörtlich: „Wir können ja echt die echten Noten machen.“, raw/2026-12-07-elias-yt13-10-logos-echte-noten-story-
+ * reels-wechseldienst.md im Vault): Die drei Girokonten an der Spitze zeigen ihre gerechnete Note, keine feste mehr. Gemessen am 07.12.2026:
+ * Norisbank 5,00, BBBank 4,89, Consorsbank 4,80 (angezeigt 5,0, 4,8, 4,8); die Reihenfolge der drei bleibt dieselbe, auch ohne `GIRO_SPITZE`.
+ * Ein Abzug für „keine eigene Filiale“ gibt es nicht, weil der Vergleich dafür kein Kosten-Kriterium hat (`GIRO_FINANZ_MAX`).
+ */
+export const GIRO_FESTE_NOTE: Readonly<Record<string, number>> = {};
 /** Regel 18: Bitvavo zeigt 4,5, nicht 4,7 auf Platz 3 (Elias VG21-03, 02.12.2026). */
 export const KRYPTO_FESTE_NOTE: Readonly<Record<string, number>> = { "bitvavo-standard": 4.5 };
 /**

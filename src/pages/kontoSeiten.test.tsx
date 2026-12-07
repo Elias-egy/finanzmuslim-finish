@@ -57,15 +57,17 @@ describe("Norisbank: zwei Konten, eine Bank", () => {
 });
 
 describe("So entsteht die Note (YT13-04)", () => {
-  it("Norisbank: Halal, Kosten und Ergebnis in einer Reihe, die festgelegte 4,8 ehrlich erklärt", () => {
+  it("Norisbank: Halal, Kosten und Ergebnis in einer Reihe, die echte gerechnete Note 5,0 ohne Satz zur festgelegten Note", () => {
     const { container } = zeige(<NorisbankNummerEins />);
     const reihe = container.querySelector("[data-note-reihe]");
     expect(reihe?.querySelector("[data-note-kachel=halal]")?.textContent).toContain("5 von 5");
     expect(reihe?.querySelector("[data-note-kachel=kosten]")?.textContent).toContain("88 von 88 Punkten");
     expect(reihe?.querySelector("[data-note-kachel=kosten]")?.textContent).toContain("Es fehlt kein Punkt");
     expect(reihe?.querySelector("[data-note-kachel=kosten]")?.textContent).toContain("ohne Bedingung");
-    expect(reihe?.querySelector("[data-note-kachel=ergebnis]")?.textContent).toContain("4,8");
-    expect(container.querySelector("[data-note-festgelegt]")?.textContent).toMatch(/Rechnerisch käme die Norisbank auf 5,0/);
+    expect(reihe?.querySelector("[data-note-kachel=ergebnis]")?.textContent).toContain("5,0");
+    // YT13-10 (Elias: „Wir können ja echt die echten Noten machen“): kein Satz „Rechnerisch käme …“, keine festgelegte Note.
+    expect(container.querySelector("[data-note-festgelegt]")).toBeNull();
+    expect(container.textContent).not.toMatch(/Rechnerisch käme|lege ich selbst fest/);
     expect(container.textContent).not.toMatch(/[—–]/);
   });
 
@@ -78,22 +80,36 @@ describe("So entsteht die Note (YT13-04)", () => {
     expect(container.querySelector("[data-note-festgelegt]")).toBeNull();
   });
 
-  it("Consorsbank: die 4,7 kommen über die Kostenpunkte (Kontoführung nur mit Bedingung, kein Einzahlen), ohne Satz zur festgelegten Note", () => {
+  it("Consorsbank: die gerechnete 4,8 kommt über die Kostenpunkte (Kontoführung nur mit Bedingung, kein Einzahlen), ohne Satz zur festgelegten Note", () => {
     const { container } = zeige(<KontoDetail slug="consorsbank" />);
     expect(container.querySelector("[data-note-kachel=kosten]")?.textContent).toContain("81 von 88 Punkten");
     const abzug = container.querySelector("[data-note-abzuege]")?.textContent ?? "";
     expect(abzug).toContain("4 Punkte, weil die Kontoführung nur mit Bedingung kostenlos ist");
     expect(abzug).toContain("3 Punkte, weil du kein Bargeld einzahlen kannst");
     expect(container.querySelector("[data-note-festgelegt]")).toBeNull();
-    expect(container.querySelector("[data-note-kachel=ergebnis]")?.textContent).toContain("4,7");
+    expect(container.querySelector("[data-note-kachel=ergebnis]")?.textContent).toContain("4,8");
   });
 
-  it("BBBank: 84 von 88 Punkten, Abzug nur wegen der Bedingung (ab 1.000 € Geldeingang), Ergebnis 4,7", () => {
+  it("BBBank: 84 von 88 Punkten, Abzug nur wegen der Bedingung (ab 1.000 € Geldeingang), gerechnet 4,89, angezeigt 4,8 (abgerundet wie überall)", () => {
     const { container } = zeige(<KontoDetail slug="bbbank" />);
     expect(container.querySelector("[data-note-kachel=kosten]")?.textContent).toContain("84 von 88 Punkten");
     expect(container.querySelector("[data-note-abzuege]")?.textContent).toContain("4 Punkte, weil die Kontoführung nur mit Bedingung kostenlos ist");
-    expect(container.querySelector("[data-note-kachel=ergebnis]")?.textContent).toContain("4,7");
+    expect(container.querySelector("[data-note-kachel=ergebnis]")?.textContent).toContain("4,8");
     expect(container.querySelector("[data-note-festgelegt]")).toBeNull();
+  });
+
+  it("YT13-10: Das Logo der Bank steht links neben dem Titel (Detailseiten und /norisbank) und in der Ergebnis-Kachel", () => {
+    for (const slug of ["kt-bank", "consorsbank", "bbbank", "trade-republic"] as const) {
+      const { container, unmount } = zeige(<KontoDetail slug={slug} />);
+      const h1 = container.querySelector("h1");
+      const logo = h1?.parentElement?.querySelector("[data-titel-logo]");
+      expect(logo, slug).not.toBeNull();
+      expect(h1?.previousElementSibling).toBe(logo);
+      expect(container.querySelector("[data-note-kachel=ergebnis] [data-titel-logo]"), slug).not.toBeNull();
+      unmount();
+    }
+    const n = zeige(<NorisbankNummerEins />);
+    expect(n.container.querySelector("h1")?.previousElementSibling?.hasAttribute("data-titel-logo")).toBe(true);
   });
 
   it("Der erste Abschnitt ist nur Titel mit Platz und Note, die Note-Aufschlüsselung folgt direkt, Haken und Knopf kommen danach", () => {

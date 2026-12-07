@@ -3,6 +3,7 @@ import { Star } from "lucide-react";
 import { sterne } from "@/lib/anzeigeNote";
 import type { HalalExtraEintrag } from "@/data/halalExtra";
 import type { NoteAufbau as Daten } from "@/data/kontoDetail";
+import TitelLogo from "@/components/vergleich/TitelLogo";
 
 /**
  * „So entsteht die Note“ (YT13-02 und YT13-04, Elias 07.12.2026): Halal-Sterne, Kosten-Sterne, Halal-Extra und Ergebnis in einer Reihe, damit man
@@ -51,6 +52,7 @@ const Kachel = ({
   text,
   hervor,
   daten,
+  kopf,
 }: {
   titel: string;
   gewicht?: string;
@@ -61,11 +63,14 @@ const Kachel = ({
   text: ReactNode;
   hervor?: boolean;
   daten: string;
+  /** Etwas über dem Titel der Kachel, zum Beispiel das Logo der Bank im Ergebnis. */
+  kopf?: ReactNode;
 }) => (
   <div
     className={`flex flex-col items-center rounded-xl border px-5 py-6 text-center lg:min-w-0 lg:flex-1 lg:py-5 ${hervor ? "border-primary/40 bg-accent/60" : "border-border bg-card"}`}
     data-note-kachel={daten}
   >
+    {kopf && <div className="mb-3">{kopf}</div>}
     <p className="flex items-center gap-2 text-[19px] font-bold leading-snug text-foreground">
       {titel}
       {gewicht && <span className="rounded-full bg-muted px-2.5 py-0.5 text-[13px] font-semibold text-foreground/70">{gewicht}</span>}
@@ -97,14 +102,15 @@ const fehlSatz = (a: Daten) => {
 
 type Props = {
   aufbau: Daten;
-  /** Name der Bank für den Satz zur festgelegten Note, etwa „Norisbank“. */
+  /** Name und Domain der Bank, für das Logo in der Ergebnis-Kachel. */
   name: string;
+  domain?: string;
   extra?: HalalExtraEintrag;
   /** Ein Satz, der die Kosten-Sterne erklärt, wo der Vergleich dazu einen Beleg hat (zum Beispiel Norisbank seit 01.12.2026). */
   kostenGrund?: string;
 };
 
-const NoteAufbau = ({ aufbau, name, extra, kostenGrund }: Props) => {
+const NoteAufbau = ({ aufbau, name, domain, extra, kostenGrund }: Props) => {
   const a = aufbau;
   const volleHalal = a.halalNote >= 4.995;
   const abzug = abzugSatz(a);
@@ -145,18 +151,20 @@ const NoteAufbau = ({ aufbau, name, extra, kostenGrund }: Props) => {
             </>
           )}
           <Zeichen z="=" />
-          <Kachel daten="ergebnis" titel="Ergebnis" sterneWert={sterne(a.noteWert)} haupt hervor gross={a.note} text={`Platz ${a.platz} von ${a.von}`} />
+          <Kachel
+            daten="ergebnis"
+            titel="Ergebnis"
+            kopf={<TitelLogo name={name} domain={domain} faktor={1.1} />}
+            sterneWert={sterne(a.noteWert)}
+            haupt
+            hervor
+            gross={a.note}
+            text={`Platz ${a.platz} von ${a.von}`}
+          />
         </div>
         {abzug && (
           <p className="mx-auto mt-8 max-w-[640px] text-[17px] leading-relaxed text-foreground lg:mx-0 lg:mt-6 lg:max-w-[600px] lg:text-[16px]" data-note-abzuege>
             <b>Abzüge bei den Kosten:</b> {abzug}
-          </p>
-        )}
-        {/* Consorsbank und BBBank (Elias YT13-07 und YT13-09, 07.12.2026): Die 4,7 kommen über die Kostenpunkte, darum steht dort kein Satz zur festgelegten Note.
-            Wo kein Abzug die Note erklärt (Norisbank: 88 von 88 Punkten, festgelegt 4,8), bleibt der ehrliche Satz stehen. */}
-        {a.gerechnet && !abzug && (
-          <p className="mx-auto mt-8 max-w-2xl text-center text-[16px] leading-snug text-foreground/85 lg:mt-6" data-note-festgelegt>
-            Rechnerisch käme {name} auf {a.gerechnet}. Die ersten drei Plätze und ihre Noten lege ich selbst fest.
           </p>
         )}
       </div>
