@@ -43,7 +43,7 @@ describe("/blog/trade-republic-halal", () => {
     expect(TITLE_TAG).not.toMatch(/2026/);
     expect(TITEL.startsWith("Trade Republic Zinsen deaktivieren")).toBe(true);
     expect(c.querySelector('[data-vorlage="beitragstext"] p')!.textContent!.startsWith("Trade Republic Zinsen deaktivieren:")).toBe(true);
-    pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "06.12.2026" });
+    pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "07.12.2026" });
     // SEO104: das Erfahrungsbild, EIN Querformat-Bild aus einer Datei (Elias SEO103-04), Teilen-Bild dasselbe
     const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-foto"]')!;
     expect(bild.getAttribute("src")).toBe("/bilder/blog/trade-republic-halal/titelbild.jpg");
@@ -133,7 +133,7 @@ describe("/blog/trade-republic-halal", () => {
     expect(h3.find((h) => h.textContent === "Ist Trade Republic halal?")).toBeDefined();
     // Die Aussage zu den Zinsen im ersten Satz hängt am Link auf die Zinsseite von Trade Republic
     const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
-    expect(erster.textContent).toContain("Zinsseite von Trade Republic laufen Zinsen erst, wenn du sie selbst einschaltest");
+    expect(erster.textContent).toContain("Ja, das geht in der App. Auf der Zinsseite von Trade Republic steht, dass Zinsen erst laufen, wenn du sie selbst einschaltest");
     expect(erster.textContent!.length).toBeLessThan(300);
   });
 

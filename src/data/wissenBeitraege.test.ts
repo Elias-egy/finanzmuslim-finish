@@ -115,7 +115,8 @@ describe("Blog-Register", () => {
       const b = [...wissenBeitraege, ...BEITRAEGE_NICHT_LIVE].find((x) => x.slug === slug)!;
       const h1 = readFileSync(datei(slug), "utf8").match(/export const TITEL = "([^"]*)"/)?.[1];
       expect(b.name, slug).toBe(h1);
-      expect(b.datum, slug).toBe("6. Dezember 2026");
+      // SEO115: zinsen-im-islam wurde am 7. Dezember 2026 zitierbar gemacht (Quellen, „Ja“ vorn), die anderen blieben am 6.
+      expect(b.datum, slug).toBe(slug === "zinsen-im-islam" ? "7. Dezember 2026" : "6. Dezember 2026");
     }
   });
 
@@ -132,7 +133,8 @@ describe("Blog-Register", () => {
     for (const [slug, h1] of Object.entries(soll)) {
       const b = [...wissenBeitraege, ...BEITRAEGE_NICHT_LIVE].find((x) => x.slug === slug)!;
       expect(b.name, slug).toBe(h1);
-      expect(b.datum, slug).toBe("6. Dezember 2026");
+      // SEO115: zakat und spenden-im-islam am 7. Dezember 2026 zitierbar gemacht, die vier anderen blieben am 6.
+      expect(b.datum, slug).toBe(["zakat", "spenden-im-islam"].includes(slug) ? "7. Dezember 2026" : "6. Dezember 2026");
     }
   });
 

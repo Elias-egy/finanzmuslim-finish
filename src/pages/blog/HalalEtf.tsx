@@ -4,6 +4,7 @@ import Seo from "@/components/Seo";
 import { cn } from "@/lib/utils";
 import {
   BIO,
+  ExternLink,
   INSTAGRAM,
   LINKEDIN_FIRMA,
   PROFILE,
@@ -106,7 +107,7 @@ const META = `Halal ETF Vergleich 2026: ${etfListe.length} Islamic ETFs mit Kost
 const TITELBILD = TITELBILD_F_JPG;
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 // VG24-08: am 03.12. geändert (Aufrufe, Kopf am Handy). SEO106: am 05.12. Meta, UCITS, Shariah-compliant, Ankertexte.
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
 /** SEO107 Regel 7: Rubrik über die Props an den Kopf, nicht über RUBRIK_JE_BEITRAG; dieselbe Stufe im Schema der Brotkrumen. */
 const RUBRIK = { rubrik: "Halal ETF", ziel: "/vergleich/etf-sparplan" };
 
@@ -200,7 +201,7 @@ const NR_EINS = topDrei()[0].anbieter;
  * Antwort zuerst (SEO107, 05-system Regel 5): erster Satz mit dem Hauptwort „Halal ETF“ wortgleich vorn, dann der erste Eintrag der Liste mit Kosten in Prozent und Euro
  * aus den Daten. Kein „der beste“: die Liste ordnet nach „am besten für“ (Elias SEO102-01).
  */
-export const ANTWORT_ZUERST = `Halal ETF: Vorn in unserer Liste von ${zahlWort(etfListe.length)} Islamic ETFs steht der ${PLATZ_EINS.name}, der bekannteste Einstieg. Er kostet ${anlageVon(PLATZ_EINS.isin).kostenLabel.replace(" %", "\u00a0%")} im Jahr, bei 10.000 € also ${kostenEuro(PLATZ_EINS)}.`;
+export const ANTWORT_ZUERST = `Halal ETF: Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen. Vorn in unserer Liste von ${zahlWort(etfListe.length)} Islamic ETFs steht der ${PLATZ_EINS.name}. Er kostet ${anlageVon(PLATZ_EINS.isin).kostenLabel.replace(" %", "\u00a0%")} im Jahr, bei 10.000 € also ${kostenEuro(PLATZ_EINS)}.`;
 const vornDepot = NR_EINS.name;
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 /** Schluss (A3, A4, H5): Titel aus Elias' Wortlaut, Knopf mit dem Namen der Nr. 1 aus den Daten. Die Karte rechts wiederholt ihn wie bei Base44 (Runde 5). */
@@ -231,14 +232,14 @@ const amBestenFuer = (e: EtfEintrag) => e.amBestenFuer;
 
 /** Die Überschriften stehen hier einmal, im Text und im Inhaltsverzeichnis (B17: ganze Überschriften, wie bei Base44). */
 const H = {
-  verglichen: { id: "so-haben-wir-verglichen", text: "So haben wir verglichen" },
+  verglichen: { id: "so-haben-wir-verglichen", text: "Wie haben wir die Halal ETFs verglichen?" },
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt: die besten Halal ETFs" },
   tabelle: { id: "vergleichstabelle", text: "Vergleichstabelle" },
   liste: { id: "die-besten-halal-etfs", text: `Die ${etfListe.length} besten Halal ETFs` },
-  weitere: { id: "weitere-halal-etfs", text: "Weitere Halal ETFs, die man kennen sollte" },
-  welcher: { id: "welcher-passt", text: "So wählst du den passenden Halal ETF" },
+  weitere: { id: "weitere-halal-etfs", text: "Welche weiteren Halal ETFs gibt es?" },
+  welcher: { id: "welcher-passt", text: "Welcher Halal ETF passt zu dir?" },
   rendite: { id: "rendite", text: "Rendite über 1, 3 und 5 Jahre" },
-  ausmacht: { id: "was-macht-gute-halal-etfs-aus", text: "Was einen guten Halal ETF ausmacht" },
+  ausmacht: { id: "was-macht-gute-halal-etfs-aus", text: "Was macht einen guten Halal ETF aus?" },
   merkmale: { id: "darauf-achten", text: "Darauf achten" },
   was: { id: "was-ist-ein-halal-etf", text: "Was ist ein Halal ETF?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Halal ETFs" },
@@ -630,7 +631,7 @@ const HalalEtf = () => {
         {/* VG24-08 (Elias: „nimm dieses bevorzugte Quelle raus. Ist egal jetzt“): kein Google-Kasten, in allen drei Beiträgen gleich. */}
         <Fliesstext>
           {/* SEO107 Regel 5 (Antwort zuerst, Hauptwort „Halal ETF“ vorn im ersten Satz, Name und Zahl aus den Daten, unter 300 Zeichen); die Zeile mit dem Sprung zur Liste folgt (ENDSYSTEM 4: erste Zeile fett mit Link). */}
-          <p>{ANTWORT_ZUERST}</p>
+          <p data-antwort-zuerst="">{ANTWORT_ZUERST}</p>
           {/* H2 (Elias SEO102-02: „Top 3 Depots macht keinen Sinn, wenn man oben eigentlich um die Anlagen geht … dann musst du es irgendwie anders überspringen“): wer überspringen will, springt zur Liste der ETFs, gleiches Thema. */}
           <p>
             <strong>
@@ -714,7 +715,11 @@ const HalalEtf = () => {
                 ),
                 werte: [`${anlageVon(e.isin).kostenLabel} · ${kostenEuro(e)}`.replace(/ /g, "\u00a0"), groesseKurz(e.groesseMio), zahlDe(e.positionen), amBestenFuer(e)],
               }))}
-              quelle="¹ Die Kosten gelten im Jahr, in Prozent und in Euro bei 10.000 €. Angaben der Anbieter, Stand 06.12.2026."
+              quelle={
+                <>
+                  ¹ Die Kosten gelten im Jahr, in Prozent und in Euro bei 10.000 €. Angaben der Anbieter, je ETF in unserer <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>, Stand 06.12.2026.
+                </>
+              }
             />
           </div>
         </section>
@@ -814,7 +819,12 @@ const HalalEtf = () => {
                 ),
                 werte: [e.rendite1J, e.rendite3J, e.rendite5J].map((r) => r ?? "k. A."),
               }))}
-              quelle="In Euro mit Ausschüttungen, Quelle justETF, Stand 30.10.2026. k. A. heißt: So lange gibt es den Fonds noch nicht. Vergangene Rendite ist kein Versprechen."
+              quelle={
+                <>
+                  In Euro mit Ausschüttungen, Quelle <ExternLink href="https://www.justetf.com/de/">justETF</ExternLink>, Stand 30.10.2026. k. A. heißt: So lange gibt es den Fonds noch nicht. Vergangene Rendite ist
+                  kein Versprechen.
+                </>
+              }
             />
           </div>
           {/* SEO112 M2 (Prüfer A, Leser-Regel 6): der Rechner stand live vor der Liste, hier nach der Renditetabelle, ohne die alte Depot-Liste. */}

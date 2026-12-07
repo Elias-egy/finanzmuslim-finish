@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import Aufruf from "@/components/Aufruf";
-import Seo from "@/components/Seo";
+import Seo, { GRUENDER_TITEL, LINKEDIN_ELIAS, ORGANISATION_ID, PERSON_ID, organizationJsonLd } from "@/components/Seo";
+import { INSTAGRAM, PROFILE, TL } from "@/components/blog/bausteine";
+import { Tabelle } from "@/components/beitrag";
+import { ANZAHL_DEPOTS, ANZAHL_HALAL_ANLAGEN, ANZAHL_KONTEN, ANZAHL_KRYPTO } from "@/data/anzahlen";
 import { BookOpen, Mail, Scale, ShieldCheck } from "lucide-react";
 import portrait from "@/assets/story-elias-paneele.jpg";
 
@@ -14,25 +17,35 @@ import portrait from "@/assets/story-elias-paneele.jpg";
 
 const SITE = "https://finanzmuslim.com";
 
-const person = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  url: `${SITE}/ueber-mich`,
-  mainEntity: {
-    "@type": "Person",
-    "@id": `${SITE}/ueber-mich#elias`,
-    name: "Elias El-Gendy",
-    jobTitle: "Gründer von finanzmuslim",
-    email: "elias@finanzmuslim.com",
+/**
+ * SEO115 (Upgrade 6, Vault data/seo/seo115/entwuerfe-upgrades-3-6.md): ProfilePage mit der Person (gleiche @id wie in jedem Beitrag, sameAs gleich `PROFILE`) und, als zweiter
+ * Knoten, derselbe Organization-Block wie auf der Startseite (`organizationJsonLd`, sameAs gleich `ORGANISATION_SAMEAS` in Seo.tsx). Nichts Neues erfunden: Sitz Hamburg steht im Impressum.
+ * Nicht gesetzt, bis Elias antwortet: foundingDate, Qualifikation, Abonnentenzahl.
+ */
+const person = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
     url: `${SITE}/ueber-mich`,
-    sameAs: [
-      "https://instagram.com/finanz.muslim",
-      "https://tiktok.com/@finanz.muslim",
-      "https://youtube.com/@finanz.muslim",
-      "https://www.linkedin.com/in/elias-el-gendy",
-    ],
+    mainEntity: {
+      "@type": "Person",
+      "@id": PERSON_ID,
+      name: "Elias El-Gendy",
+      jobTitle: GRUENDER_TITEL,
+      email: "elias@finanzmuslim.com",
+      url: `${SITE}/ueber-mich`,
+      knowsAbout: organizationJsonLd.founder.knowsAbout,
+      worksFor: { "@id": ORGANISATION_ID },
+      address: { "@type": "PostalAddress", addressLocality: "Hamburg", addressCountry: "DE" },
+      sameAs: PROFILE,
+    },
   },
-};
+  organizationJsonLd,
+];
+
+/** Entitätssatz in dritter Person, Marke in den ersten fünf Wörtern (Rob, About-SOP Abschnitt 1). */
+const ENTITAETSSATZ =
+  "finanzmuslim ist ein Vergleichsportal für Muslime in Deutschland, das Girokonten, Depots, Gold und Krypto-Börsen danach prüft, ob sich ein Angebot ohne Zinsen nutzen lässt. Gegründet hat es Elias El-Gendy, der es von Hamburg aus betreibt.";
 
 const punkte = [
   {
@@ -74,14 +87,15 @@ const UeberMich = () => (
         <div>
           <span className="badge-note">Über mich</span>
           <h1 className="headline mt-5 text-4xl leading-[1.05] md:text-[52px]">Assalamu alaikum, ich bin Elias</h1>
-          <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-[17px]">
+          <p className="mt-5 text-base font-medium leading-relaxed text-foreground md:text-[17px]">{ENTITAETSSATZ}</p>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-[17px]">
             Ich habe finanzmuslim gegründet und betreibe es unabhängig. Hier erkläre ich, wie Muslime in
             Deutschland ihr Geld anlegen können, ohne Zinsen und ohne sich etwas schönzureden.
           </p>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-[17px]">
             Angefangen hat es auf Instagram und TikTok als{" "}
             <a
-              href="https://instagram.com/finanz.muslim"
+              href={INSTAGRAM}
               className="font-semibold text-primary hover:underline"
               target="_blank"
               rel="noopener noreferrer"
@@ -116,7 +130,7 @@ const UeberMich = () => (
           So verdiene ich Geld
         </Link>
         <a
-          href="https://www.linkedin.com/in/elias-el-gendy"
+          href={LINKEDIN_ELIAS}
           className="text-primary hover:underline"
           target="_blank"
           rel="me noopener noreferrer"
@@ -144,6 +158,47 @@ const UeberMich = () => (
         </Link>
         .
       </p>
+    </section>
+
+    <section className="container max-w-4xl pb-4 md:pb-6">
+      <h2 className="headline text-2xl md:text-3xl">Kurz und knapp</h2>
+      {/* Faktentabelle (Rob, About-SOP Abschnitt 7 „Key Facts“): nur Fakten aus Repo und Impressum, Zahlen aus anzahlen.ts. */}
+      <Tabelle
+        unterschrift="finanzmuslim auf einen Blick: Name, Art, Gründer, Sitz, Zahl der verglichenen Depots, Girokonten und Krypto-Börsen, Halal-Anlagen im Katalog, Einnahmen, Kontakt und Profile"
+        kopf={["Angabe", "Wert"]}
+        zeilen={[
+          ["Name", "finanzmuslim"],
+          ["Art", "Vergleichsportal und Bildungsseite für halal Investieren, mit Vergleichen, Rechnern und Beiträgen"],
+          ["Gründer und Betreiber", "Elias El-Gendy"],
+          ["Sitz", "Hamburg"],
+          ["Verglichene Depots", String(ANZAHL_DEPOTS)],
+          ["Verglichene Girokonten", String(ANZAHL_KONTEN)],
+          ["Geprüfte Krypto-Börsen", String(ANZAHL_KRYPTO)],
+          ["Halal-Anlagen im Katalog", String(ANZAHL_HALAL_ANLAGEN)],
+          [
+            "Womit die Seite Geld verdient",
+            <>
+              Partnerlinks, mit * markiert. Anbieter, die die Kriterien nicht erfüllen, bekommen keinen Link. <TL to="/wie-ich-geld-verdiene">So verdiene ich Geld</TL>
+            </>,
+          ],
+          ["Kontakt", <a key="mail" href="mailto:elias@finanzmuslim.com" className="text-primary hover:underline">elias@finanzmuslim.com</a>],
+          [
+            "Profile",
+            <span key="profile" className="flex flex-wrap gap-x-4 gap-y-1">
+              {[
+                ["Instagram", PROFILE[0]],
+                ["TikTok", PROFILE[1]],
+                ["YouTube", PROFILE[2]],
+                ["Elias El-Gendy auf LinkedIn", PROFILE[3]],
+              ].map(([name, href]) => (
+                <a key={href} href={href} className="text-primary hover:underline" target="_blank" rel="me noopener noreferrer">
+                  {name}
+                </a>
+              ))}
+            </span>,
+          ],
+        ]}
+      />
     </section>
 
     <section className="container max-w-4xl pb-12 md:pb-16">

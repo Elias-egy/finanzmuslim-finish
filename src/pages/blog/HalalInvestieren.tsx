@@ -62,7 +62,7 @@ const PFAD = "/blog/halal-investieren";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
-const AKTUALISIERT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
+const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag dient zu Bildungszwecken, ist keine Fatwa und keine Anlageberatung. Zahlen und Reihenfolge stammen aus unseren Vergleichen. Investitionen in Wertpapiere sind mit Risiken verbunden, bis hin zum Totalverlust.";
 
@@ -144,7 +144,8 @@ const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   blick: { id: "auf-einen-blick", text: "Halal investieren auf einen Blick" },
   was: { id: "was-ist-halal-investieren", text: "Was heißt halal oder islamkonform investieren?" },
-  start: { id: "so-faengst-du-an", text: "So fängst du an: halal investieren in vier Schritten" },
+  start: { id: "so-faengst-du-an", text: "Wie fange ich an, halal zu investieren?" },
+  geld: { id: "wie-viel-geld-zum-start", text: "Wie viel Geld brauche ich zum Start?" },
   s1: { id: "schritt-depot", text: "1. Depot ohne Zinsen eröffnen" },
   s2: { id: "schritt-zinsen", text: "2. Zinsen aufs Guthaben auslassen" },
   s3: { id: "schritt-etf", text: "3. Halal ETF wählen" },
@@ -173,6 +174,7 @@ const INHALT: InhaltEintrag[] = [
   { id: H.s2.id, titel: H.s2.text, tief: true },
   { id: H.s3.id, titel: H.s3.text, tief: true },
   { id: H.s4.id, titel: H.s4.text, tief: true },
+  { id: H.geld.id, titel: H.geld.text },
   { id: H.etf.id, titel: H.etf.text },
   { id: H.aktien.id, titel: H.aktien.text },
   { id: H.gold.id, titel: H.gold.text },
@@ -185,6 +187,12 @@ const INHALT: InhaltEintrag[] = [
 /* ------------------------------------------------------------------ */
 /* Fragen                                                              */
 /* ------------------------------------------------------------------ */
+
+/** Antwort auf „Wie viel Geld brauche ich zum Start?“ (SEO115: steht als H2 im Text, nicht mehr in der FAQ, damit die Frage nur einmal steht). Zahlen aus den Daten. */
+const START_ANTWORT =
+  DATEN_AUSSAGEN.sparplanAbEins && start
+    ? `Bei ${reihe(start.namen)} startet der Sparplan schon mit ${start.ab} €. Bei ${NR_EINS.name} geht es ab ${String(NR_EINS.werte.sparrate ?? "").match(/^[\d.,]+/)?.[0] ?? ""} € im Monat.`
+    : `Bei ${NR_EINS.name} geht es ab ${String(NR_EINS.werte.sparrate ?? "").match(/^[\d.,]+/)?.[0] ?? ""} € im Monat.`;
 
 const FRAGEN: Frage[] = [
   {
@@ -204,14 +212,6 @@ const FRAGEN: Frage[] = [
     frage: "Was ist ein Halal Investment?",
     antwort: [
       "Eine Geldanlage, die nach islamischen Regeln erlaubt ist. Zum Beispiel Halal ETFs, islamische Anleihen (Sukuk) oder Gold-ETCs, die eine Shariah-Prüfung bestehen.",
-    ],
-  },
-  {
-    frage: "Wie viel Geld brauche ich zum Start?",
-    antwort: [
-      DATEN_AUSSAGEN.sparplanAbEins && start
-        ? `Bei ${reihe(start.namen)} startet der Sparplan schon mit ${start.ab} €. Bei ${NR_EINS.name} geht es ab ${String(NR_EINS.werte.sparrate ?? "").match(/^[\d.,]+/)?.[0] ?? ""} € im Monat.`
-        : `Bei ${NR_EINS.name} geht es ab ${String(NR_EINS.werte.sparrate ?? "").match(/^[\d.,]+/)?.[0] ?? ""} € im Monat.`,
     ],
   },
   {
@@ -391,6 +391,11 @@ const HalalInvestieren = () => (
                 werte: [`${pz(goldK.min)} bis ${pz(goldK.max)}, ${bei10000(goldK.min)} bis ${bei10000(goldK.max)}`, `${GOLD.length} ETCs`, "Gold im selben Depot"],
               },
             ]}
+            quelle={
+              <>
+                Kosten nach den Angaben der Anbieter, je Anlage in unserer <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>. Stand {AKTUALISIERT.text}.
+              </>
+            }
           />
         </div>
         <Fliesstext>
@@ -463,6 +468,16 @@ const HalalInvestieren = () => (
         <Base44AppBilder
           bilder={[{ src: "/vergleich/depot-app/scalable-1.webp", alt: "App eines Depots: Seite eines Sukuk ETF mit der Schaltfläche Jetzt einrichten Sparplan", breite: 1080, hoehe: 2207 }]}
         />
+      </section>
+
+      <section>
+        <H2 id={H.geld.id}>{H.geld.text}</H2>
+        <Fliesstext>
+          <p>{START_ANTWORT}</p>
+          <p>
+            Welche Depots einen Sparplan ab einem kleinen Betrag haben, siehst du unter <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
+          </p>
+        </Fliesstext>
       </section>
 
       <section>

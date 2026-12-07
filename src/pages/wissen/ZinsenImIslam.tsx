@@ -1,5 +1,5 @@
 import Seo from "@/components/Seo";
-import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
+import { BIO, ExternLink, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
 import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
@@ -35,7 +35,17 @@ const PFAD = "/blog/zinsen-im-islam";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
+/**
+ * SEO115 (zitierbar, 07.12.2026): Quellen mit Adresse, gelesen am 07.12.2026. quran.com/2/275 (Sure 2, Vers 275: „But Allah has permitted trading and forbidden interest.“),
+ * quran.com/2/278 („O believers! Fear Allah, and give up outstanding interest if you are ˹true˺ believers.“), quran.com/2/279 („If you do not, then beware of a war with Allah and His
+ * Messenger!“ und „But if you repent, you may retain your principal“), hadithunlocked.com/muslim:1598 (Sahih Muslim 1598: der Prophet verfluchte den, der Zinsen nimmt, den, der sie
+ * zahlt, den, der sie aufschreibt, und den Zeugen: „They are all equal.“).
+ */
+const QURAN_275 = "https://quran.com/2/275";
+const QURAN_278 = "https://quran.com/2/278";
+const QURAN_279 = "https://quran.com/2/279";
+const HADITH_MUSLIM = "https://hadithunlocked.com/muslim:1598";
 const RECHTSHINWEIS =
   "Dieser Beitrag gibt bekannte Positionen wieder und dient ausschließlich zu Bildungszwecken. Er ist keine Fatwa und ersetzt weder die Auskunft eines Gelehrten noch eine Rechts- oder Anlageberatung. Quranstellen sind sinngemäß wiedergegeben und nicht wörtlich übersetzt. Innerhalb der Rechtsschulen gibt es zu einzelnen Punkten abweichende Auffassungen, besonders beim Umgang mit bereits bestehenden Verträgen und bei der Verwendung des Zinsbetrags. Die Zahlen in den Beispielen sind erfunden.";
 const TABELLE_KLASSE =
@@ -231,7 +241,7 @@ const ZinsenImIslam = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Zinsen im Islam: Verboten ist Geld, das nur mehr wird, weil Zeit vergeht. Das Verbot heißt Riba. {depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen.
+          Zinsen im Islam: Ja, Zinsen sind haram. Verboten ist Geld, das nur mehr wird, weil Zeit vergeht. Das Verbot heißt Riba. {depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen.
         </p>
         <p>
           Welche Depots das sind, steht unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Für dein Girokonto lies{" "}
@@ -281,7 +291,10 @@ const ZinsenImIslam = () => (
       <section>
         <H2 id={H.haram.id}>{H.haram.text}</H2>
         <Fliesstext>
-          <p>Ja. Das Verbot steht im Quran, unter anderem in Sure 2, Vers 275 sowie 278 und 279. Gemeint ist Geld, das allein durch Zeitablauf mehr wird.</p>
+          <p>
+            Ja. Das Verbot steht im Quran, unter anderem in Sure 2, <ExternLink href={QURAN_275}>Vers 275</ExternLink> sowie <ExternLink href={QURAN_278}>Vers 278</ExternLink> und{" "}
+            <ExternLink href={QURAN_279}>Vers 279</ExternLink>. Gemeint ist Geld, das allein durch Zeitablauf mehr wird.
+          </p>
           <p>
             In Vers 275 wird der Handel ausdrücklich erlaubt und der Zins ausdrücklich davon abgegrenzt. Das ist der wichtigste Satz für das Verständnis: Es geht nicht darum, Geld zu
             vermehren, sondern darum, wie.
@@ -292,7 +305,7 @@ const ZinsenImIslam = () => (
           </p>
           <p>Zugleich steht dort, dass man sein eingesetztes Kapital behalten darf. Man soll niemanden ausbeuten und selbst nicht ausgebeutet werden.</p>
           <p>
-            In der Überlieferung des Propheten Muhammad ﷺ wird das ausgeweitet. Ein bekannter Bericht nennt nicht nur den, der Zinsen nimmt, sondern auch den, der sie zahlt, den,
+            In der Überlieferung des Propheten Muhammad ﷺ wird das ausgeweitet. <ExternLink href={HADITH_MUSLIM}>Ein bekannter Bericht</ExternLink> nennt nicht nur den, der Zinsen nimmt, sondern auch den, der sie zahlt, den,
             der den Vertrag aufschreibt, und die Zeugen.
           </p>
           <p>
@@ -356,6 +369,11 @@ const ZinsenImIslam = () => (
               },
               { schluessel: "urteil", merkmal: "Wie es zählt", werte: ["Handel, erlaubt.", "Zins, verboten."] },
             ]}
+            quelle={
+              <>
+                Stand {AKTUALISIERT.text}. Grundlage ist <ExternLink href={QURAN_275}>Sure 2, Vers 275</ExternLink>: Handel ist erlaubt, Zins verboten.
+              </>
+            }
           />
         </div>
         <Fliesstext>
@@ -427,6 +445,11 @@ const ZinsenImIslam = () => (
               { schluessel: "gewinnbeteilig", merkmal: "Gewinnbeteiligung mit geteiltem Risiko", werte: ["Kein Zins, also erlaubt"] },
               { schluessel: "einzinslosesda", merkmal: "Ein zinsloses Darlehen unter Freunden", werte: ["Kein Zins, also erlaubt"] },
             ]}
+            quelle={
+              <>
+                Stand {AKTUALISIERT.text}. Grundlage ist <ExternLink href={QURAN_275}>Sure 2, Vers 275</ExternLink>. Ob ein Vertrag Zins enthält, hängt am Aufschlag auf geliehenes Geld.
+              </>
+            }
           />
         </div>
         <Fliesstext>

@@ -35,6 +35,15 @@ export function TL({ to, children }: { to: string; children: ReactNode }) {
   );
 }
 
+/** SEO115 (zitierbar): Link auf eine externe Quelle im Beitrag, in einem neuen Tab, im Stil von TL. */
+export function ExternLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-2 hover:no-underline">
+      {children}
+    </a>
+  );
+}
+
 export const H2 = ({ id, children }: { id: string; children: ReactNode }) => (
   <h2 id={id} className="font-titel scroll-mt-24 text-[25px] leading-[1.2] text-foreground md:text-[28px]">
     {children}
