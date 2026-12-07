@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BEITRAG_QUELLEN, GELEHRTER_QUELLE, quellenVon } from "@/data/beitragQuellen";
+import { BEITRAG_QUELLEN, GELEHRTER_QUELLE, quellenVon, quellenZeilen } from "@/data/beitragQuellen";
 
 /**
  * Elias SEO110-03 (raw/2026-12-06-elias-seo110-03-hourani-nie-als-mitwirkender-hoechstens-einmal.md), SYSTEM-BEITRAG Regel 46a:
@@ -57,5 +57,19 @@ describe("Gelehrte nie als Mitwirkende (Regel 46a)", () => {
       }
     }
     expect(gelehrte).toBeGreaterThan(50);
+  });
+
+  it("Quellen: Aussagen des Gelehrten stehen gebündelt in einer Zeile, der Name höchstens dreimal je Beitrag (Schlussprüfung A, M3; memory hourani-sparsam)", () => {
+    let mitGelehrtem = 0;
+    for (const [slug, eintraege] of Object.entries(BEITRAG_QUELLEN)) {
+      const zeilen = quellenZeilen(eintraege);
+      const mitName = zeilen.filter((z) => z.quelle === GELEHRTER_QUELLE);
+      if (mitName.length === 0) continue;
+      mitGelehrtem++;
+      expect(mitName.length, `${slug}: eine Zeile je Quelle ohne Link`).toBe(1);
+      expect(mitName.reduce((n, z) => n + z.aussagen.length, 0), `${slug}: keine Aussage geht verloren`).toBe(eintraege.filter((e) => e.quelle === GELEHRTER_QUELLE).length);
+      expect(mitName.length, `${slug}: Name höchstens dreimal`).toBeLessThanOrEqual(3);
+    }
+    expect(mitGelehrtem).toBeGreaterThan(20);
   });
 });

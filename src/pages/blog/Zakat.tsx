@@ -40,7 +40,7 @@ const RECHNER = "/zakat-rechner";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
 const RECHTSHINWEIS =
-  "Dieser Beitrag gibt Positionen von Gelehrten wieder. Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab.";
+  "Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab.";
 
 /**
  * SEO115 (zitierbar, 07.12.2026): Quellen mit Adresse. Gelesen am 07.12.2026, die Seite trägt die Aussage:

@@ -289,3 +289,22 @@ export const quellenVon = (slug: string): QuellenEintrag[] => {
   if (!e) throw new Error(`Keine Quellen für den Beitrag ${slug}`);
   return e;
 };
+
+/** Eine Zeile der sichtbaren Liste: ein einzelner Eintrag („Aussage: Quelle“) oder gebündelte Aussagen derselben Quelle ohne Link („Quelle: Aussage; Aussage“). */
+export type QuellenZeile = { aussagen: string[]; quelle: string; url?: string; stand?: string; gebuendelt: boolean };
+
+/**
+ * Bündelt Einträge mit gleicher Quelle und ohne Link zu einer Zeile (Schlussprüfung A, M3: der Name des Gelehrten steht je Beitrag höchstens dreimal;
+ * SEO115-11: keine Aussage geht verloren). Einträge mit Link bleiben je eine Zeile, die Reihenfolge folgt dem ersten Eintrag der Quelle.
+ */
+export const quellenZeilen = (eintraege: QuellenEintrag[]): QuellenZeile[] => {
+  const zeilen: QuellenZeile[] = [];
+  for (const e of eintraege) {
+    const gruppe = e.url ? undefined : zeilen.find((z) => !z.url && z.quelle === e.quelle && z.stand === e.stand);
+    if (gruppe) {
+      gruppe.aussagen.push(e.aussage);
+      gruppe.gebuendelt = true;
+    } else zeilen.push({ aussagen: [e.aussage], quelle: e.quelle, url: e.url, stand: e.stand, gebuendelt: false });
+  }
+  return zeilen;
+};

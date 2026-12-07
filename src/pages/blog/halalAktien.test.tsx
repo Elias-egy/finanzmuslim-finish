@@ -176,7 +176,7 @@ describe("/blog/halal-aktien", () => {
         expect(s, s).toMatch(/Sheikh Ibrahim Hourani|Prüfer|Musaffa|Gelehrt/);
       }
     }
-    expect(c.textContent).toContain("Aussagen zu halal und haram geben Gelehrte und die genannten Prüfer wieder.");
+    expect(c.textContent).not.toContain("Aussagen zu halal und haram geben Gelehrte und die genannten Prüfer wieder.");
     expect(c.textContent).not.toContain("keine Fatwa der Seite");
     expect(abschnitt(c, H.was.id).querySelector(`a[href="/blog/sind-aktien-haram"]`)!.textContent).toBe(TITEL_SIND_AKTIEN_HARAM);
     // keine eigene H2 zu „sind aktien haram“

@@ -4,12 +4,12 @@ import { render } from "@testing-library/react";
 import type { ComponentType } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { BEITRAG_QUELLEN } from "@/data/beitragQuellen";
+import { BEITRAG_QUELLEN, quellenZeilen } from "@/data/beitragQuellen";
 import { nb, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 /**
  * SEO115-11 (Elias 07.12.2026: „Wenn ich ihn als Quelle angebe unten, diese und diese Aussage kam aus denen“; Zitate und Quellen erhöhen die Sichtbarkeit in KI-Antworten,
- * GEO-Studie Aggarwal et al. 2024): jeder veröffentlichte Beitrag unter /blog endet mit der sichtbaren H2 „Quellen“ und 3 bis 8 Zeilen „Aussage: Quelle (Stand)“.
+ * GEO-Studie Aggarwal et al. 2024): jeder veröffentlichte Beitrag unter /blog endet mit der sichtbaren H2 „Quellen“ und 3 bis 8 Zeilen „Aussage: Quelle (Stand)“ (Aussagen derselben Quelle ohne Link gebündelt: „Quelle: Aussage; Aussage“; mindestens 3 Aussagen).
  * „Veröffentlicht“ heißt: Route in App.tsx mit einer Seite aus src/pages/blog oder src/pages/wissen (keine Weiterleitung AlteAdresse).
  */
 const APP = readFileSync(join(process.cwd(), "src/App.tsx"), "utf8");
@@ -41,7 +41,7 @@ describe("Quellen am Ende jedes Beitrags (SEO115-11)", () => {
   });
 
   it.each(BEITRAEGE.map((b) => [b.slug, b.datei]))(
-    "/blog/%s: H2 „Quellen“ zuletzt, 3 bis 8 Zeilen, normale Schrift, Links nur zu öffentlichen Dokumenten, Gelehrte nur mit Name und Werk, citation im Schema",
+    "/blog/%s: H2 „Quellen“ zuletzt, 3 bis 8 Zeilen oder mindestens 3 Aussagen, normale Schrift, Links nur zu öffentlichen Dokumenten, Gelehrte nur mit Name und Werk, citation im Schema",
     async (slug, datei) => {
       const laden = SEITEN[`/src/pages/${datei}.tsx`];
       expect(laden, `Seite ${datei}`).toBeDefined();
@@ -62,9 +62,13 @@ describe("Quellen am Ende jedes Beitrags (SEO115-11)", () => {
       expect(abschnitt).not.toBeNull();
       expect(abschnitt.querySelector("h2")!.textContent).toBe("Quellen");
       const zeilen = [...abschnitt.querySelectorAll("li")];
-      expect(zeilen.length, "Zeilen in Quellen").toBeGreaterThanOrEqual(3);
+      const aussagen = BEITRAG_QUELLEN[slug].length;
       expect(zeilen.length, "Zeilen in Quellen").toBeLessThanOrEqual(8);
-      expect(zeilen.length).toBe(BEITRAG_QUELLEN[slug].length);
+      expect(zeilen.length >= 3 || aussagen >= 3, "3 bis 8 Zeilen oder mindestens 3 Aussagen").toBe(true);
+      expect(zeilen.length).toBe(quellenZeilen(BEITRAG_QUELLEN[slug]).length);
+      // Name des Gelehrten je Beitrag höchstens dreimal (Schlussprüfung A, M3), in der Liste nur einmal je Quelle
+      expect(((abschnitt.textContent ?? "").match(/Hourani/g) ?? []).length, "Hourani in der Liste").toBeLessThanOrEqual(1);
+      expect(((c.textContent ?? "").match(/Hourani/g) ?? []).length, "Hourani auf der Seite").toBeLessThanOrEqual(3);
       for (const z of zeilen) {
         const t = nb(z.textContent);
         expect(t, t).toMatch(/^[^:]+: \S.*[^:]$/);
