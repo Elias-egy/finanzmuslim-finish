@@ -12,6 +12,7 @@ import {
   RH2,
   RH3,
   RHinweis,
+  RKurzGesagt,
   RListe,
   RTabelle,
   RText,
@@ -54,6 +55,7 @@ import { KiFragen, kiEintraege } from "./KiFragen";
 import { FaqAntwort } from "./FaqAntwort";
 import { depotKiFragen } from "@/data/kiFragen";
 import { beitragName } from "@/data/wissenBeitraege";
+import { depotKurzGesagt, depotPasstZuReihe, depotWasPasst } from "@/data/zitierbar";
 
 /* B4b: Fragen, wie Leute sie einer KI stellen (ki-fragen-kaufnah.tsv Nr. 3, 15, 48), nach „Was ist ein Depot?“. */
 const KI_FRAGEN = depotKiFragen();
@@ -141,6 +143,8 @@ export const DepotRatgeber = ({
         Kannst du ein Depot ohne Zinsen führen, und wie viele Halal-Anlagen kaufst du dort? Dazu kommen die Kosten.
       </RText>
       <RText>{depotOhneZinsenSatz()}</RText>
+      {/* SEO115 U1: „Kurz gesagt“ wie beim Geschäftskonto, je Punkt eine Zahl aus den Daten (src/data/zitierbar.ts). */}
+      <RKurzGesagt punkte={depotKurzGesagt()} />
       {/* VIDEO-PLATZ (SEO85-Prüfbericht): Hier gehört später Elias' Video „So eröffnest du dein Halal-Depot“ hin, als H3 mit VideoObject im Schema,
           ohne Marke oder mit der aktuellen Nummer 1 (SEO83-03: kein Video zu einem Anbieter, der nicht vorn liegt). Zweiter Platz: unter „So eröffnest du dein Depot“. */}
 
@@ -268,6 +272,14 @@ export const DepotRatgeber = ({
         Das passende Depot hängt davon ab, was du kaufen willst und wie oft. Die meisten Leser gehören zu einem von zwei
         Typen.
       </RText>
+      {/* SEO115 U1: Tabelle „Wenn du …, nimm …“ wie beim Geschäftskonto; je Zeile das erste Depot ohne Zinsen und ohne Kredit-Hinweis, das laut Daten dazu passt. */}
+      {depotWasPasst().length > 0 && (
+        <RTabelle
+          unterschrift="Das Depot ohne Zinsen, das je Lage vorn liegt"
+          kopf={["Wenn du …", "Nimm", "Order"]}
+          zeilen={depotWasPasst().map(({ wenn, a, order }) => [wenn, a.name, order])}
+        />
+      )}
       <RH3 id="einfach-starten">Du willst einfach starten</RH3>
       <RText>
         Du legst jeden Monat einen kleinen Betrag in einen oder zwei Halal-ETFs. Dann zählen ein kostenloser Sparplan und eine
@@ -411,12 +423,13 @@ export const DepotRatgeber = ({
       <RText>So viel zahlst du bei den {depotVorn.length} Depots vorn im Vergleich.</RText>
       <RTabelle
         unterschrift="Kosten der Depots vorn im Vergleich"
-        kopf={["Depot", "Depotgebühr", "Order", "ETF-Sparplan"]}
-        zeilen={depotVorn.map((a) => [
+        kopf={["Depot", "Depotgebühr", "Order", "ETF-Sparplan", "Passt zu"]}
+        zeilen={depotVorn.map((a, i) => [
           a.name,
           mitFussnote(a.id, "depotgebuehr", String(a.werte.depotgebuehr ?? "–")),
           kostenKurz(a.id, "orderkosten") ?? String(a.werte.orderkosten ?? "–"),
           mitFussnote(a.id, "etfSparplanKosten", String(a.werte.etfSparplanKosten ?? "–")),
+          depotPasstZuReihe(depotVorn)[i],
         ])}
       />
 

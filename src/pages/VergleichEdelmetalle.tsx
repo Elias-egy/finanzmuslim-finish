@@ -18,13 +18,16 @@ import { juengsterStand } from "@/lib/juengsterStand";
 import { rangfolge } from "@/lib/rangfolge";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
-import { RH3, RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
+import { RH3, RKurzGesagt, RListe, RTabelle, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { SPITZE_SATZ_EDELMETALL } from "@/data/reihenfolgeText";
 import { vornEdelmetalle, einleitungAbsaetze } from "@/data/antwortZuerst";
 import { einleitungEdelmetalle } from "@/data/vergleichEinleitung";
 import { goldKiFragen } from "@/data/kiFragen";
 import { beitragName } from "@/data/wissenBeitraege";
+import { anzahl } from "@/data/depotRatgeber";
+import { zahlwort } from "@/data/anzahlen";
+import { goldPasstZuReihe, goldWasPasst, orderText } from "@/data/zitierbar";
 
 /**
  * Edelmetalle im Vergleich (Elias, 06.10.2026): dieselben Depots wie im Depot-Vergleich, noch
@@ -83,6 +86,7 @@ const WegeText = () => (
       Zahlung und Übergabe im selben Moment stattfinden. Diese drei Wege übergeben echtes Metall.
     </RText>
     <Tabelle
+      unterschrift="Die drei Wege zu echtem Gold und Silber: wer sie anbietet, was sie kosten und die Steuer nach einem Jahr"
       kopf={["Weg", "Wer das anbietet", "Was es kostet", "Steuer nach einem Jahr"]}
       zeilen={EDELMETALL_WEGE.map((w) => [
         <>
@@ -198,6 +202,74 @@ const KOSTEN_BIS = GOLD_ETCS[GOLD_ETCS.length - 1]?.kostenLabel;
 /** Laufende Kosten des Royal-Mint-ETC bei 500 € im Jahr, in Euro. */
 const RM_500 = `${((500 * prozent(RM.kostenLabel)) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 const ORDER_NULL = edelmetallAnzeige.filter((a) => a.werte.orderkosten === "0€").length;
+
+/**
+ * SEO115 U1, M11 und M12 (Vault data/seo/seo115/80-20-upgrades.md): Tabelle der fünf Depots vorn gleich nach dem ersten Absatz, dazu „Kurz gesagt“ und die
+ * Tabelle „Wenn du …, nimm …“ wie beim Geschäftskonto. Reihenfolge wie die Liste oben (Nummer 1 zuerst, dann nach Platz), alle Werte aus den Daten.
+ */
+const SIEGER_DER_SEITE = siegerDerSeite(edelmetallAnzeige, "edelmetall", EDELMETALL_FINANZ_MAX);
+const EDELMETALL_REIHE = [
+  ...(SIEGER_DER_SEITE ? [SIEGER_DER_SEITE] : []),
+  ...rangfolge(edelmetallAnzeige, "edelmetall", { finanzMax: EDELMETALL_FINANZ_MAX })
+    .gerankt.map((b) => b.anbieter)
+    .filter((a) => a.id !== SIEGER_DER_SEITE?.id),
+];
+const EDELMETALL_VORN = EDELMETALL_REIHE.slice(0, 5);
+const wertText = (a: { werte: Record<string, unknown> }, k: string) => String(a.werte[k] ?? "").trim() || "–";
+/** „4 von 4“ und „3 von 3“ als „4 von 4 Gold, 3 von 3 Silber“. */
+const goldSilber = (a: { werte: Record<string, unknown> }) => `${wertText(a, "gold")} Gold, ${wertText(a, "silber")} Silber`;
+
+const AnbieterTabelle = () => (
+  <>
+    <RText>Die {zahlwort(EDELMETALL_VORN.length)} Depots vorn im Vergleich, mit dem, was beim Kauf von Gold und Silber zählt.</RText>
+    <RTabelle
+      unterschrift="Die Depots für Edelmetalle vorn im Vergleich: Royal-Mint-ETC, Gold- und Silber-ETCs, Order"
+      kopf={["Depot", "Royal-Mint-ETC", "Gold- und Silber-ETCs", "Order", "Passt zu"]}
+      zeilen={EDELMETALL_VORN.map((a, i) => [
+        a.name,
+        String(a.werte.royalMint ?? "").startsWith("ja") ? "Kaufbar" : "–",
+        goldSilber(a),
+        orderText(a),
+        goldPasstZuReihe(EDELMETALL_VORN)[i],
+      ])}
+    />
+  </>
+);
+
+const kurzGesagt = () => {
+  const s = SIEGER_DER_SEITE;
+  const rm = s && String(s.werte.royalMint ?? "").startsWith("ja");
+  const g = s ? anzahl(s, "halalEdelmetalle") : null;
+  const gruende = s
+    ? [s.werte.zinsfreiAbStart === "gut" ? "ohne Zinsen nutzbar" : "", rm ? "Royal-Mint-ETC kaufbar" : "", g ? `dort kaufst du ${g.text}` : ""].filter(Boolean)
+    : [];
+  return [
+    ...(s ? [{ titel: "Vorn", text: `${s.name}.${gruende.length ? ` ${gruende.join(", ").replace(/^./, (c) => c.toUpperCase())}.` : ""}` }] : []),
+    { titel: "Royal Mint", text: `Bei ${RM_DEPOTS.length} Depots kannst du den Gold-ETC der Royal Mint kaufen.` },
+    { titel: "Order", text: `Bei ${ORDER_NULL} von ${edelmetallAnzeige.length} Depots kostet die Order 0 €.` },
+    ...(KOSTEN_VON && KOSTEN_BIS ? [{ titel: "Kosten", text: `Die zertifizierten Gold-ETCs kosten ${KOSTEN_VON} bis ${KOSTEN_BIS} im Jahr.` }] : []),
+    { titel: "Wege", text: `Neben dem Depot gibt es ${zahlwort(EDELMETALL_WEGE.length)} Wege, bei denen echtes Metall übergeben wird.` },
+  ];
+};
+
+const WasPasstText = () => {
+  const zeilen = goldWasPasst(EDELMETALL_REIHE);
+  return (
+    <>
+      <RText>
+        Welches Depot für Gold passt, hängt von dem ab, was dir wichtig ist. Je Lage steht hier das erste Depot ohne Zinsen, in dem du den Royal-Mint-ETC
+        kaufen kannst und das laut Daten dazu passt.
+      </RText>
+      {zeilen.length > 0 && (
+        <RTabelle
+          unterschrift="Das Depot für Gold ohne Zinsen, das je Lage vorn liegt"
+          kopf={["Wenn du …", "Nimm", "Order"]}
+          zeilen={zeilen.map(({ wenn, a, order }) => [wenn, a.name, order])}
+        />
+      )}
+    </>
+  );
+};
 
 const GoldEtcText = () => (
   <>
@@ -468,11 +540,26 @@ const VergleichEdelmetalle = () => (
       <BeschreibungsBlock
         abschnitte={[
           /* B4b: Frage, wie Leute sie einer KI stellen (ki-fragen-kaufnah.tsv Nr. 13), als H2 mit Antwortsatz aus den Daten. */
-          ...goldKiFragen().map((f) => ({ id: f.id, titel: f.kurz ?? f.frage, ueberschrift: f.frage, inhalt: <RText>{f.antwort}</RText> })),
+          ...goldKiFragen().map((f, i) => ({
+            id: f.id,
+            titel: f.kurz ?? f.frage,
+            ueberschrift: f.frage,
+            inhalt:
+              i === 0 ? (
+                <>
+                  <RText>{f.antwort}</RText>
+                  <AnbieterTabelle />
+                  <RKurzGesagt punkte={kurzGesagt()} />
+                </>
+              ) : (
+                <RText>{f.antwort}</RText>
+              ),
+          })),
           { id: "was-ist-ein-gold-etc", titel: "Was ist ein Gold-ETC?", inhalt: <GoldEtcText /> },
           { id: "physisch-oder-depot", titel: "Physisch oder im Depot?", ueberschrift: "Physisches Gold oder Gold im Depot?", inhalt: <PhysischText /> },
           { id: "drei-wege", titel: "Drei Wege zu Gold und Silber", inhalt: <WegeText /> },
           { id: "kosten-goldkauf", titel: "Kosten beim Goldkauf", inhalt: <KostenText /> },
+          { id: "welches-depot-gold", titel: "Welches Depot passt?", ueberschrift: "Welches Depot für Gold passt zu dir?", inhalt: <WasPasstText /> },
           { id: "gold-sicher", titel: "Wie sicher ist Gold im Depot?", inhalt: <SicherText /> },
           { id: "gold-kaufen-schritte", titel: "Schritt für Schritt", ueberschrift: "Gold kaufen im Depot Schritt für Schritt", inhalt: <SchritteText /> },
           { id: "silber-platin-rohstoffe", titel: "Silber, Platin und Rohstoffe", ueberschrift: "Silber, Platin und die anderen Rohstoffe", inhalt: <RohstoffeText /> },

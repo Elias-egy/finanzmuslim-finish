@@ -13,6 +13,7 @@ import {
   RH2,
   RH3,
   RHinweis,
+  RKurzGesagt,
   RListe,
   RTabelle,
   RText,
@@ -62,6 +63,7 @@ import {
   vorteile,
 } from "@/data/giroRatgeber";
 import { beitragName } from "@/data/wissenBeitraege";
+import { giroKurzGesagt, giroPasstZuReihe, giroWasPasst } from "@/data/zitierbar";
 
 /** „A, B und C“ */
 const reihe = (namen: string[]) =>
@@ -167,6 +169,8 @@ export const GiroRatgeber = ({
         Kosten.
       </RText>
       <RText>{giroOhneZinsenSatz()}</RText>
+      {/* SEO115 U1: „Kurz gesagt“ wie beim Geschäftskonto, je Punkt eine Zahl aus den Daten (src/data/zitierbar.ts). */}
+      <RKurzGesagt punkte={giroKurzGesagt()} />
       {/* VG22 (SEO99, vg22/seo-vergleiche.md 2.3): Tabelle „Halal Girokonto: die drei Merkmale“ im ersten Abschnitt. Konten: `giroVorn` (höchstens fünf), Werte nur
           aus den Daten (zinsfreiAbStart, keinDispoAbStart, karteOhneKredit, Kontoführung), gleiche Spalten wie beim Geschäftskonto. */}
       <RH3 id="halal-girokonto">Halal Girokonto: die drei Merkmale</RH3>
@@ -260,13 +264,14 @@ export const GiroRatgeber = ({
       <RText>So viel zahlst du bei den {giroVorn.length} Konten vorn im Vergleich.</RText>
       <RTabelle
         unterschrift="Kosten der Girokonten vorn im Vergleich"
-        kopf={["Konto", "Kontoführung", "Girocard", "Debitkarte", "Bargeld abheben"]}
-        zeilen={giroVorn.map((a) => [
+        kopf={["Konto", "Kontoführung", "Girocard", "Debitkarte", "Bargeld abheben", "Passt zu"]}
+        zeilen={giroVorn.map((a, i) => [
           <Nimm key={a.id} a={a} />,
           kontofuehrung(a) || "–",
           String(a.werte.girocard ?? "–"),
           String(a.werte.debitkarte ?? "–"),
           String(a.werte.abhebungen ?? "–"),
+          giroPasstZuReihe(giroVorn)[i],
         ])}
       />
 
@@ -572,6 +577,14 @@ export const GiroRatgeber = ({
       <RText>
         Beantworte dir vor der Eröffnung diese Fragen. Dann findest du in der Tabelle oben schnell dein Konto.
       </RText>
+      {/* SEO115 U1: Tabelle „Wenn du …, nimm …“ wie beim Geschäftskonto; je Zeile das erste Konto ohne Zinsen und ohne Dispo, das laut Daten dazu passt. */}
+      {giroWasPasst().length > 0 && (
+        <RTabelle
+          unterschrift="Das Girokonto ohne Zinsen, das je Lage vorn liegt"
+          kopf={["Wenn du …", "Nimm", "Kontoführung"]}
+          zeilen={giroWasPasst().map(({ wenn, a, fuehrung }) => [wenn, <Nimm key={wenn} a={a} />, fuehrung])}
+        />
+      )}
       <RListe
         punkte={[
           {

@@ -257,10 +257,12 @@ export const Kennzahlen = ({ zahlen }: { zahlen: { wert: string; label: string; 
 /* Tabelle wie halalwallet (Elias SEO47): auch am Handy eine echte       */
 /* Tabelle, erste Spalte steht fest, breite Tabellen wischt man seitlich.*/
 /* ------------------------------------------------------------------ */
-export const Tabelle = ({ kopf, zeilen }: { kopf: string[]; zeilen: ReactNode[][] }) => (
+export const Tabelle = ({ kopf, zeilen, unterschrift }: { kopf: string[]; zeilen: ReactNode[][]; unterschrift?: string }) => (
   <div className="my-6">
     <div className="overflow-x-auto border border-border">
       <table className="w-max min-w-full border-collapse text-[15px]">
+        {/* SEO115 M12: echte <caption> (unsichtbar) für Suchmaschinen und KI, wie bei den Blog-Tabellen. */}
+        {unterschrift && <caption className="sr-only">{unterschrift}</caption>}
         <thead>
           <tr className="bg-muted text-left">
             {kopf.map((k, j) => (

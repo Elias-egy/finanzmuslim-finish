@@ -1,0 +1,80 @@
+import { cleanup, render } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import VergleichDepot from "./VergleichDepot";
+import VergleichGirokonto from "./VergleichGirokonto";
+import VergleichGeschaeftskonto from "./VergleichGeschaeftskonto";
+import VergleichEdelmetalle from "./VergleichEdelmetalle";
+import VergleichKrypto from "./VergleichKrypto";
+import VergleichSteuersoftware from "./VergleichSteuersoftware";
+import VergleichScreener from "./VergleichScreener";
+import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
+
+/*
+ * SEO115 (07.12.2026), Upgrade 1 und M10 bis M12 (Vault data/seo/seo115/80-20-upgrades.md): Depot, Girokonto, ETF-Sparplan und Edelmetalle sind nach dem Vorbild
+ * des Geschäftskonto-Vergleichs zitierbar gebaut: „Kurz gesagt“ mit Zahlen, Spalte „Passt zu“, Tabelle „Wenn du …, nimm …“. Jede Tabelle der Vergleiche trägt eine
+ * echte <caption>. Die Texte entstehen aus den Daten; hier steht nur, dass die Bausteine da sind und nichts Verbotenes enthalten.
+ */
+const SEITEN = [
+  { pfad: "/vergleich/depot", Seite: VergleichDepot, neu: true },
+  { pfad: "/vergleich/girokonto", Seite: VergleichGirokonto, neu: true },
+  { pfad: "/vergleich/etf-sparplan", Seite: VergleichEtfSparplan, neu: true },
+  { pfad: "/vergleich/edelmetalle", Seite: VergleichEdelmetalle, neu: true },
+  { pfad: "/vergleich/geschaeftskonto", Seite: VergleichGeschaeftskonto, neu: false },
+  { pfad: "/vergleich/krypto", Seite: VergleichKrypto, neu: false },
+  { pfad: "/vergleich/steuersoftware", Seite: VergleichSteuersoftware, neu: false },
+  { pfad: "/vergleich/screening-apps", Seite: VergleichScreener, neu: false },
+];
+
+describe("Vergleiche zitierbar (SEO115 U1, M10 bis M12)", () => {
+  beforeAll(() => {
+    const leer = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+    vi.stubGlobal("ResizeObserver", leer);
+    vi.stubGlobal("IntersectionObserver", leer);
+    window.scrollTo = vi.fn();
+  });
+  afterEach(cleanup);
+
+  for (const { pfad, Seite, neu } of SEITEN) {
+    it(`${pfad}: jede Tabelle hat eine <caption>${neu ? ", dazu Kurz gesagt, Passt zu und Wenn du … nimm" : ""}`, () => {
+      const { container } = render(
+        <MemoryRouter initialEntries={[pfad]}>
+          <Seite />
+        </MemoryRouter>,
+      );
+      const tabellen = [...container.querySelectorAll("table")];
+      for (const t of tabellen) expect(t.querySelector("caption")?.textContent?.trim().length ?? 0, t.outerHTML.slice(0, 200)).toBeGreaterThan(10);
+      if (!neu) return;
+      expect(tabellen.length).toBeGreaterThanOrEqual(2);
+      const kurz = [...container.querySelectorAll("h3")].filter((h) => h.textContent?.trim() === "Kurz gesagt");
+      expect(kurz.length).toBe(1);
+      const liste = kurz[0].nextElementSibling as HTMLElement;
+      expect(liste.tagName).toBe("UL");
+      const punkte = [...liste.querySelectorAll("li")];
+      expect(punkte.length).toBeGreaterThanOrEqual(4);
+      expect(punkte.length).toBeLessThanOrEqual(5);
+      // Je Punkt eine harte Zahl aus den Daten; „Vorn“ nennt den Namen, „Wege“ zählt in Worten.
+      expect(punkte.filter((li) => /\d/.test(li.textContent ?? "")).length).toBeGreaterThanOrEqual(3);
+      const koepfe = tabellen.map((t) => [...t.querySelectorAll("thead th")].map((th) => th.textContent?.trim()));
+      expect(koepfe.some((k) => k.includes("Passt zu"))).toBe(true);
+      expect(koepfe.some((k) => k[0] === "Wenn du …" && k[1] === "Nimm")).toBe(true);
+      // Verboten in den neuen Texten: „laut Anbieter“, „Bankkonto“ (Wort ist Girokonto), Gedankenstrich als Satzzeichen.
+      const text = [liste, ...tabellen.filter((t) => [...t.querySelectorAll("thead th")].some((th) => ["Passt zu", "Wenn du …"].includes(th.textContent?.trim() ?? "")))]
+        .map((e) => e.textContent ?? "")
+        .join(" ");
+      expect(text).not.toMatch(/laut (dem )?Anbieter|laut Bank|nach eigener Angabe/i);
+      expect(text).not.toContain("Bankkonto");
+      expect(text).not.toMatch(/\s[—–]\s/);
+      // Zum Nachlesen in der Ausgabe: Kurz gesagt und die zwei Tabellen mit „Passt zu“ und „Wenn du …“.
+      const zeilen = (k: string) =>
+        tabellen
+          .filter((t) => [...t.querySelectorAll("thead th")].some((th) => th.textContent?.trim() === k))
+          .map((t) => [...t.querySelectorAll("tbody tr")].map((r) => [...r.children].map((c) => c.textContent?.trim()).join(" | ")).join("\n"));
+      console.log(`INHALT ${pfad}\nKURZ: ${punkte.map((p) => p.textContent).join(" // ")}\nPASST:\n${zeilen("Passt zu").join("\n")}\nWENN:\n${zeilen("Wenn du …").join("\n")}`);
+    });
+  }
+});

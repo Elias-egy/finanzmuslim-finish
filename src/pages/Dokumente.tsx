@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight, ExternalLink, Mail } from "lucide-react";
-import Seo from "@/components/Seo";
+import Seo, { ORGANISATION_KURZ } from "@/components/Seo";
 import Aufruf from "@/components/Aufruf";
 import { AnbieterLogo } from "@/components/AnbieterLogo";
 import { ereignis } from "@/lib/messung";
@@ -33,7 +33,7 @@ const jsonLd = {
   url: `${SITE}/dokumente`,
   inLanguage: "de-DE",
   isPartOf: { "@type": "WebSite", name: "finanzmuslim", url: SITE },
-  publisher: { "@type": "Organization", name: "finanzmuslim", url: SITE },
+  publisher: ORGANISATION_KURZ,
   mainEntity: {
     "@type": "ItemList",
     itemListElement: alleKarten()

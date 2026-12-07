@@ -9,11 +9,14 @@ import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
 import { vornEtfSparplan, einleitungAbsaetze } from "@/data/antwortZuerst";
 import { einleitungEtfSparplan } from "@/data/vergleichEinleitung";
 import { sparplanKiFragen } from "@/data/kiFragen";
-import { RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
+import { RKurzGesagt, RListe, RTabelle, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { anlageVon, etfListe, sparplanAnzahl } from "@/data/halalEtfListe";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { beitragName } from "@/data/wissenBeitraege";
+import { rangfolge } from "@/lib/rangfolge";
+import { anzahl } from "@/data/depotRatgeber";
+import { euroText, orderText, sparplanPasstZuReihe, sparplanWasPasst, sparrateAbZahl } from "@/data/zitierbar";
 
 /**
  * Der ETF-Sparplan-Vergleich aus den Daten des Depot-Vergleichs (Elias, 23.11.2026, VG1, Auswahl in
@@ -75,6 +78,65 @@ const BEISPIEL = (() => {
   return { name: x.e.kurz ?? x.e.name, kosten: x.kosten, isin: x.e.isin, euro: `${((1200 * p) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €` };
 })();
 const ab = SPARPLAN_AB !== null ? `${String(SPARPLAN_AB).replace(".", ",")} €` : null;
+
+/**
+ * SEO115 U1, M10 und M12 (Vault data/seo/seo115/80-20-upgrades.md): Kurztabelle der fünf Depots vorn gleich nach dem ersten Absatz, dazu „Kurz gesagt“
+ * und die Tabelle „Wenn du …, nimm …“ wie beim Geschäftskonto. Reihenfolge wie die Liste oben (Nummer 1 zuerst, dann nach Platz), alle Werte aus den Daten.
+ */
+const SPARPLAN_REIHE = [
+  ...(SPARPLAN_SIEGER ? [SPARPLAN_SIEGER] : []),
+  ...rangfolge(etfSparplanDepots, "depot", { finanzMax: DEPOT_FINANZ_MAX, liste: "etf-sparplan" })
+    .gerankt.map((b) => b.anbieter)
+    .filter((a) => a.id !== SPARPLAN_SIEGER?.id),
+];
+const SPARPLAN_VORN = SPARPLAN_REIHE.slice(0, 5);
+const sparrateText = (a: (typeof etfSparplanDepots)[number]) => (sparrateAbZahl(a) !== null ? euroText(sparrateAbZahl(a) as number) : "–");
+
+const KurzTabelle = () => (
+  <>
+    <RText>Die {SPARPLAN_VORN.length} Depots vorn im Vergleich, mit dem, was beim Sparplan zählt.</RText>
+    <RTabelle
+      unterschrift="Die Sparplan-Depots vorn im Vergleich: Sparplan ab, Halal-ETFs und Fonds, Order"
+      kopf={["Depot", "Sparplan ab", "Halal-ETFs und Fonds", "Order", "Passt zu"]}
+      zeilen={SPARPLAN_VORN.map((a, i) => [a.name, sparrateText(a), wert(a, "halalEtfsFonds") || "–", orderText(a), sparplanPasstZuReihe(SPARPLAN_VORN)[i]])}
+    />
+  </>
+);
+
+const kurzGesagt = () => {
+  const s = SPARPLAN_SIEGER;
+  const etf = s ? anzahl(s, "halalEtfsFonds") : null;
+  const gruende = s
+    ? [
+        s.werte.zinsfreiAbStart === "gut" ? "ohne Zinsen nutzbar" : "",
+        sparrateAbZahl(s) !== null ? `Sparplan ab ${euroText(sparrateAbZahl(s) as number)}` : "",
+        etf ? `dort kaufst du ${etf.text}` : "",
+      ].filter(Boolean)
+    : [];
+  return [
+    ...(s ? [{ titel: "Vorn", text: `${s.name}.${gruende.length ? ` ${gruende.join(", ").replace(/^./, (c) => c.toUpperCase())}.` : ""}` }] : []),
+    ...(ab ? [{ titel: "Start", text: `Ein Sparplan startet in dieser Liste schon ab ${ab} im Monat.` }] : []),
+    { titel: "Kosten", text: `Bei ${SPARPLAN_GANZ_FREI} von ${etfSparplanDepots.length} Depots kostet die Ausführung immer 0 €.` },
+    { titel: "Rhythmus", text: `Bei ${SPARPLAN_WOECHENTLICH} von ${etfSparplanDepots.length} Depots geht der Sparplan auch wöchentlich.` },
+    { titel: "Auswahl", text: `${ETF_MIT_SPARPLAN.length} der ${etfListe.length} Halal-ETFs und Fonds aus unserem Beitrag kannst du als Sparplan besparen.` },
+  ];
+};
+
+const WasPasstText = () => {
+  const zeilen = sparplanWasPasst(SPARPLAN_REIHE);
+  return (
+    <>
+      <RText>Welches Depot für deinen Sparplan passt, hängt von dem ab, was dir wichtig ist. Je Lage steht hier das erste Depot ohne Zinsen, das laut Daten dazu passt.</RText>
+      {zeilen.length > 0 && (
+        <RTabelle
+          unterschrift="Das Sparplan-Depot ohne Zinsen, das je Lage vorn liegt"
+          kopf={["Wenn du …", "Nimm", "Sparplan ab"]}
+          zeilen={zeilen.map(({ wenn, a, ab: von }) => [wenn, a.name, von])}
+        />
+      )}
+    </>
+  );
+};
 
 const WieText = () => (
   <>
@@ -332,7 +394,21 @@ export const VergleichEtfSparplan = () => (
       <BeschreibungsBlock
         abschnitte={[
           /* B4b: Fragen, wie Leute sie einer KI stellen (ki-fragen-kaufnah.tsv Nr. 26, 22), als H2 mit Antwortsatz aus den Daten. */
-          ...sparplanKiFragen().map((f) => ({ id: f.id, titel: f.kurz ?? f.frage, ueberschrift: f.frage, inhalt: <RText>{f.antwort}</RText> })),
+          ...sparplanKiFragen().map((f, i) => ({
+            id: f.id,
+            titel: f.kurz ?? f.frage,
+            ueberschrift: f.frage,
+            inhalt:
+              i === 0 ? (
+                <>
+                  <RText>{f.antwort}</RText>
+                  <KurzTabelle />
+                  <RKurzGesagt punkte={kurzGesagt()} />
+                </>
+              ) : (
+                <RText>{f.antwort}</RText>
+              ),
+          })),
           {
             id: "was-ist-ein-etf-sparplan",
             titel: "Was ist ein ETF-Sparplan?",
@@ -358,6 +434,7 @@ export const VergleichEtfSparplan = () => (
           { id: "sukuk-und-gold-sparplan", titel: "Sukuk und Gold", ueberschrift: "Sparplan auf Sukuk und Gold", inhalt: <SukukGoldText /> },
           { id: "sparplan-kosten", titel: "Kosten", ueberschrift: "Kosten eines ETF-Sparplans", inhalt: <KostenText /> },
           { id: "fuer-wen-sparplan", titel: "Für wen passt er?", ueberschrift: "Für wen passt ein ETF-Sparplan?", inhalt: <FuerWenText /> },
+          { id: "welches-sparplan-depot", titel: "Welches Depot passt?", ueberschrift: "Welches Sparplan-Depot passt zu dir?", inhalt: <WasPasstText /> },
           { id: "sparplan-einrichten", titel: "Sparplan einrichten", ueberschrift: "Sparplan einrichten in fünf Schritten", inhalt: <EinrichtenText /> },
           { id: "sparplan-aendern", titel: "Ändern, pausieren, kündigen", ueberschrift: "Sparplan ändern, pausieren, kündigen", inhalt: <AendernText /> },
         ]}

@@ -64,8 +64,9 @@ const Blog = () => {
   return (
     <main className="bg-background">
       <Seo
-        /* SEO108 (bericht-livegang.md Abschnitt 3 Zeile 3 und 5c): „halal investieren“ nur auf /blog/halal-investieren, darum nicht mehr im Title der Übersicht; kein Hauptwort eines Beitrags. */
-        title="Blog: Geld im Islam, Anlagen und Konten | finanzmuslim"
+        /* SEO108 (bericht-livegang.md Abschnitt 3 Zeile 3 und 5c): „halal investieren“ nur auf /blog/halal-investieren, darum nicht mehr im Title der Übersicht; kein Hauptwort eines Beitrags.
+           SEO115 Muss 1 (ergebnis-muss-soll.md): Title und H1 der Übersicht ohne Geldwort („Geld halal anlegen“ raus), damit /blog nicht die Wörter der Einzelbeiträge zieht. */
+        title="Alle Beiträge zu Geld im Islam | finanzmuslim"
         description="Lerne, wie du dein Geld halal anlegst: Halal ETFs, Gold und ein Girokonto ohne Zinsen. Beiträge von Elias El-Gendy für Muslime in Deutschland."
         path="/blog"
         brotkrumen={[{ name: "Blog", path: "/blog" }]}
@@ -81,7 +82,7 @@ const Blog = () => {
 
         <header className="mx-auto mt-6 max-w-5xl">
           <p className="inline-block rounded-[3px] bg-[hsl(var(--blog-marke))] px-2.5 py-1 text-[15px] leading-5 text-foreground">Blog</p>
-          <h1 className="mt-6 text-[32px] leading-[38px] tracking-[-0.045em] text-foreground [text-wrap:balance] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]">Geld halal anlegen</h1>
+          <h1 className="mt-6 text-[32px] leading-[38px] tracking-[-0.045em] text-foreground [text-wrap:balance] lg:text-[42px] lg:leading-[48px] xl:text-[50px] xl:leading-[57px]">Alle Beiträge</h1>
           <p className="mt-4 max-w-[600px] text-[18px] leading-[1.5] text-foreground/75">
             Finde, was du kaufst, wo du es kaufst und was es kostet: von Halal ETFs bis zum Girokonto ohne Zinsen.
           </p>

@@ -174,7 +174,8 @@ const Vergleiche = () => {
   return (
   <main className="bg-background">
     <Seo
-      title={land === "de" ? "Halal Depot, Konto und Börse im Vergleich | finanzmuslim" : `Halal Depot, Konto und Börse im Vergleich (${LAENDER[land].name}) | finanzmuslim`}
+      /* SEO115 M9 und Soll 8 (80-20-upgrades.md): kein „Halal Depot“ vorn, das Wort gehört /vergleich/depot; Länder unter 60 Zeichen. */
+      title={land === "de" ? "Alle Vergleiche: Depot, Girokonto, Gold | finanzmuslim" : `Alle Vergleiche für ${LAENDER[land].mitArtikel} | finanzmuslim`}
       description={
         land === "de"
           ? "Vergleiche Depots, Girokonten, Krypto-Börsen, Edelmetalle und Screening-Apps nach Halal-Merkmalen: ohne Zinsen nutzbar, geprüfte Anlagen und Kosten."

@@ -309,10 +309,20 @@ export const wissenUmzug: [string, string][] = [
   // Titel und Adresse tragen die meistgesuchte Schreibweise „sind versicherungen haram“ (Elias SEO69, 07.11.2026)
   ["/wissen/ist-versicherung-haram", "/blog/sind-versicherungen-haram"],
   // Titel und Adresse nach „halal kredit“ (250 Suchen vor „halal kredit ohne zinsen“ 40, Elias SEO69, SEITENKARTE Z. 45)
-  ["/wissen/halal-kredit-ohne-zinsen", "/blog/halal-kredit"],
+  // SEO115 M8 (80-20-upgrades.md): /blog/halal-kredit ist noindex (RATGEBER_NICHT_LIVE), die Signale der alten Adresse („halal kredit“,
+  // „kredit ohne zinsen halal“) gehen darum an die indexierte Seite, auf der „kredit ohne zinsen halal“ schon Platz 42 hat.
+  // Geht /blog/halal-kredit live, hier und bei /blog/halal-kredit-ohne-zinsen zurück auf /blog/halal-kredit.
+  ["/wissen/halal-kredit-ohne-zinsen", "/blog/haus-kaufen-ohne-zinsen"],
   // B7 Paket 1 (Top-Level-Plan v2): der Umzug nach -halal (SEO86) ist zurückgenommen, die live Adresse bleibt wie auf main.
   ["/wissen/auto-kaufen-ohne-zinsen", "/blog/auto-kaufen-ohne-zinsen"],
 ];
+
+/** Entfernte Freebie-Adressen, die auf einen indexierten Beitrag statt auf die Startseite führen (SEO115 M5, M6). */
+const ENTFERNTE_ZIELE: Record<string, string> = {
+  "/vorlagen/halal-anlagen": "/blog/halal-aktien",
+  "/vorlagen/aktien-check": "/blog/halal-aktien",
+  "/vorlagen/auto-abo-check": "/blog/auto-kaufen-ohne-zinsen",
+};
 
 export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   { von: "/zakatrechner", nach: "/zakat-rechner" },
@@ -337,7 +347,7 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   ...wissenUmzug.map(([von, nach]) => ({ von, nach, seo: true })),
   // Alte Blog-Adresse der Versicherung (SEO69, Titel und Adresse nach „sind versicherungen haram“), ohne noindex wie oben.
   { von: "/blog/ist-versicherung-haram", nach: "/blog/sind-versicherungen-haram", seo: true },
-  { von: "/blog/halal-kredit-ohne-zinsen", nach: "/blog/halal-kredit", seo: true },
+  { von: "/blog/halal-kredit-ohne-zinsen", nach: "/blog/haus-kaufen-ohne-zinsen", seo: true },
   // B1 Paket 1 (Top-Level-Plan v2): Trade Republic Alternative ist mit /blog/trade-republic-halal zusammengelegt. Die Adresse war am 25.11.2026
   // rund sechs Stunden live (78709385, zurück mit 3dae87d2), darum eine Zwischenseite mit Canonical aufs Ziel, ohne noindex wie die Umzüge oben.
   { von: "/blog/trade-republic-alternative", nach: "/blog/trade-republic-halal", seo: true },
@@ -364,7 +374,12 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   { von: "/vorlagen", nach: "/" },
   // VG24-05 (Elias 03.12.2026: „Vorlagen gibt es, sollten wir gar nicht mehr haben“): nur die Freebies aus den Instagram-Abläufen
   // bleiben. Die übrigen Adressen leiten auf die Startseite, alte Mails landen so nicht im 404.
-  ...ENTFERNTE_FREEBIE_ADRESSEN.map((von) => ({ von, nach: "/" })),
+  // SEO115 M5 und M6 (80-20-upgrades.md): drei dieser Adressen trugen Suchwörter (GSC: „aktien halal“, „islamische aktien“, „halal auto
+  // finanzieren“) und leiteten mit noindex auf die Startseite. Sie führen jetzt auf den passenden indexierten Beitrag, ohne noindex
+  // (seo: true), damit Google die Signale weitergibt. /vorlagen und alle übrigen bleiben bei der Startseite.
+  ...ENTFERNTE_FREEBIE_ADRESSEN.map((von) =>
+    von in ENTFERNTE_ZIELE ? { von, nach: ENTFERNTE_ZIELE[von], seo: true } : { von, nach: "/" },
+  ),
 ];
 
 export const bewusstDraussen: { pfad: string; grund: string }[] = [
@@ -400,7 +415,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/wissen/*", grund: "Weiterleitungen auf /blog/… (SEO43), ohne noindex" },
   { pfad: "/wissen/was-ist-riba", grund: "Weiterleitung auf /blog/zinsen-im-islam" },
   { pfad: "/blog/ist-versicherung-haram", grund: "Weiterleitung auf /blog/sind-versicherungen-haram (SEO69), ohne noindex" },
-  { pfad: "/blog/halal-kredit-ohne-zinsen", grund: "Weiterleitung auf /blog/halal-kredit (SEO69), ohne noindex" },
+  { pfad: "/blog/halal-kredit-ohne-zinsen", grund: "Weiterleitung auf /blog/haus-kaufen-ohne-zinsen (SEO69, SEO115 M8), ohne noindex" },
   { pfad: "/blog/trade-republic-alternative", grund: "Weiterleitung auf /blog/trade-republic-halal (B1 Paket 1, zusammengelegt), ohne noindex" },
   { pfad: "/wissen/halal-etfs", grund: "Weiterleitung auf /blog/halal-etf (SEO24), ohne noindex" },
   { pfad: "/reinigungsrechner", grund: "Weiterleitung auf /bereinigungsrechner, seit 05.09.2026 umbenannt" },

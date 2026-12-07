@@ -31,6 +31,27 @@ export const ORGANISATION_ID = `${SITE}/#organization`;
 /** LinkedIn-Profil von Elias, an einer Stelle (Autorenkasten der Vergleiche, Schema, Organisation). */
 export const LINKEDIN_ELIAS = "https://www.linkedin.com/in/elias-el-gendy";
 
+/**
+ * SEO115 M14 (Vault data/seo/seo115/80-20-upgrades.md): ein gemeinsamer Organization-Block für alle Seiten. Vorher trugen Beiträge, Vergleiche und die
+ * Startseite drei verschiedene Fassungen (mit und ohne sameAs und founder, „Gruender“ ohne ü neben „Gründer von finanzmuslim“). Jetzt stehen überall
+ * dieselbe @id, dieselben Profile und derselbe Gründer; die Startseite ergänzt Logo, Beschreibung und Fachgebiete (`organizationJsonLd`).
+ */
+export const GRUENDER_TITEL = "Gründer von finanzmuslim";
+export const ORGANISATION_SAMEAS = [
+  "https://www.instagram.com/finanz.muslim/",
+  "https://www.tiktok.com/@finanz.muslim",
+  "https://www.youtube.com/@finanz.muslim",
+  "https://www.linkedin.com/company/finanzmuslim",
+];
+export const ORGANISATION_KURZ = {
+  "@type": "Organization",
+  "@id": ORGANISATION_ID,
+  name: "finanzmuslim",
+  url: SITE,
+  sameAs: ORGANISATION_SAMEAS,
+  founder: { "@type": "Person", "@id": PERSON_ID, name: "Elias El-Gendy", url: `${SITE}/ueber-mich`, jobTitle: GRUENDER_TITEL, sameAs: [LINKEDIN_ELIAS] },
+} as const;
+
 /** Erzeugt oder aktualisiert ein <meta>-Tag im <head>. */
 const setMeta = (attr: "name" | "property", key: string, content: string) => {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -78,7 +99,7 @@ const webPage = (titel: string, beschreibung: string, url: string) => ({
   url,
   inLanguage: "de-DE",
   isPartOf: { "@type": "WebSite", name: "finanzmuslim", url: SITE },
-  publisher: { "@type": "Organization", name: "finanzmuslim", url: SITE },
+  publisher: ORGANISATION_KURZ,
 });
 
 const breadcrumb = (stufen: { name: string; path: string }[]) => ({
@@ -306,7 +327,7 @@ export const beitragJsonLd = (opts: {
     url: `${SITE}${opts.path}`,
     mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE}${opts.path}` },
     author: { "@type": "Person", "@id": PERSON_ID, name: "Elias El-Gendy", url: `${SITE}/ueber-mich` },
-    publisher: { "@type": "Organization", "@id": ORGANISATION_ID, name: "finanzmuslim", url: SITE },
+    publisher: ORGANISATION_KURZ,
     isPartOf: { "@type": "Blog", "@id": `${SITE}/blog#blog`, name: "finanzmuslim Blog", url: `${SITE}/blog` },
     datePublished: isoDatum(opts.datePublished),
     ...(opts.dateModified ? { dateModified: isoDatum(opts.dateModified) } : {}),
@@ -346,16 +367,11 @@ export const organizationJsonLd = {
     "@id": PERSON_ID,
     name: "Elias El-Gendy",
     url: `${SITE}/ueber-mich`,
-    jobTitle: "Gruender",
+    jobTitle: GRUENDER_TITEL,
     knowsAbout: ["Halal Investieren", "Islamic Finance", "ETF", "Sukuk", "Riba"],
     sameAs: [LINKEDIN_ELIAS],
   },
-  sameAs: [
-    "https://www.instagram.com/finanz.muslim/",
-    "https://www.tiktok.com/@finanz.muslim",
-    "https://www.youtube.com/@finanz.muslim",
-    "https://www.linkedin.com/company/finanzmuslim",
-  ],
+  sameAs: ORGANISATION_SAMEAS,
 };
 
 /**
@@ -441,7 +457,7 @@ export const startseiteJsonLd = [
     name: "finanzmuslim",
     url: SITE,
     inLanguage: "de",
-    publisher: { "@type": "Organization", name: "finanzmuslim", url: SITE },
+    publisher: ORGANISATION_KURZ,
   },
   organizationJsonLd,
 ];

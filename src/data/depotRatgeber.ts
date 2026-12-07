@@ -152,7 +152,7 @@ export const tradeRepublicText = () => {
 };
 
 /** Der Sieger-Satz für den Anfang des Ratgebers: Name und Grund aus den Daten, nie von Hand. Ohne Sieger kein Satz. */
-export const depotSiegerSatz = (): string | null => {
+export const depotSiegerGruende = (): { name: string; gruende: string[] } | null => {
   const a = depotVorn.find((x) => x.id === depotSiegerId);
   if (!a) return null;
   const etf = anzahl(a, "halalEtfsFonds");
@@ -164,7 +164,13 @@ export const depotSiegerSatz = (): string | null => {
     order,
     etf ? `dort kaufst du ${etf.text}` : "",
   ].filter(Boolean);
-  return `In unserem Vergleich liegt ${a.name} vorn${gruende.length ? `: ${gruende.join(", ")}` : ""}.`;
+  return { name: a.name, gruende };
+};
+
+export const depotSiegerSatz = (): string | null => {
+  const g = depotSiegerGruende();
+  if (!g) return null;
+  return `In unserem Vergleich liegt ${g.name} vorn${g.gruende.length ? `: ${g.gruende.join(", ")}` : ""}.`;
 };
 
 /** Niedrigster Betrag in Euro aus „1€ bis 5.000€“ oder „ab 0,95€“, sonst null. */

@@ -1,5 +1,6 @@
 import Seo from "@/components/Seo";
 import { beitragName } from "@/data/wissenBeitraege";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
 import { Fliesstext, FragenOffen, H2, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage } from "@/components/blog/bausteine2";
 import {
@@ -378,6 +379,10 @@ const SpendenImIslam = () => (
           <p>Dazu sagt er: Dass du das Geld weggibst, erlaubt dir nicht, das Konto zu haben.</p>
           <p>
             Mehr dazu: <TL to="/blog/zinsen-im-islam">{LINKTEXT.zinsen}</TL>. Wie du Erträge reinigst, steht hier: <TL to="/blog/ertraege-reinigen">{LINKTEXT.bereinigung}</TL>.
+          </p>
+          {/* SEO115 M13 (80-20-upgrades.md): ein Satz in den Kaufweg, kein Partner und kein Depot-Block; Zinsgeld ist der Punkt, an dem das Konto selbst zählt. */}
+          <p>
+            Wer Zinsen gar nicht erst bekommen will, sieht hier die Konten, deren Guthaben ohne Zinsen liegt: <TL to="/vergleich/girokonto">{ANKER_VERGLEICH["/vergleich/girokonto"]}</TL>.
           </p>
         </Fliesstext>
       </section>
