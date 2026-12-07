@@ -13,6 +13,7 @@ import type { VergleichsSpalte, VergleichsZeile } from "./vergleichTypen";
 import { FLATEX_RISIKO, flatexWertHinweis, istFlatexLink } from "@/data/flatexHinweise";
 import { landPfad } from "@/lib/land";
 import { useLand } from "@/lib/useLand";
+import { normalerLink } from "@/lib/anbieterZiel";
 
 /**
  * Die Bauteile, die bei Finanzfluss auf jeder Vergleichsseite gleich sind:
@@ -109,8 +110,8 @@ const gruende = (anbieter: RohAnbieter, zeilen: VergleichsZeile[]) => {
 /**
  * Der Kasten, der bei Finanzfluss "Bestes Depot" heißt. Die Nummer 1 entsteht aus
  * dem, was belegt ist (siehe `nummerEins` in `src/lib/rangfolge.ts`). Ein Partnerlink
- * ändert keine Note; in Depot, Girokonto und Krypto steht bei gleicher Sternzahl zuerst,
- * was einen eigenen Link hat (`linkVorrang`). Die Gründe darunter kommen aus den Zeilen des
+ * ändert weder Note noch Platz (Regel 20, 07.12.2026); hat die Nummer 1 keinen, führt der Knopf
+ * normal auf ihre Seite (`normalerLink`). Die Gründe darunter kommen aus den Zeilen des
  * Vergleichs: erfüllte Halal-Merkmale zuerst, dann die zwei Kostenwerte aus dem Raster.
  *
  * Auf dem Handy ersetzt der Kasten die Karte der Nummer 1. Deshalb trägt er dort dieselben
@@ -129,8 +130,6 @@ export const NummerEins = ({
   anbieter: RohAnbieter;
   zeilen: VergleichsZeile[];
   einheit: string;
-  /** Der Vergleich stellt bei gleicher Sternzahl zuerst, was einen eigenen Link hat (bleibt für die Aufrufer, steht nicht mehr am Kasten). */
-  linkVorrang?: boolean;
   /** Die Nummer 1 als Spalte des Vergleichs, für die „Produktdetails“ auf dem Handy. */
   spalte?: VergleichsSpalte;
   /** Text im Kopfstreifen, im Depot-Vergleich „Bestes Halal-Depot“ (Elias CV17F, CV18F). */
@@ -144,6 +143,8 @@ export const NummerEins = ({
 }) => {
   const [offen, setOffen] = useState(false);
   const { halal, kosten } = gruende(anbieter, zeilen);
+  /* Regel 20 (07.12.2026): Ohne Partnerlink führt Name und Knopf der Nummer 1 normal auf die Seite des Anbieters, ohne Stern. */
+  const normal = normalerLink(anbieter);
   const stil = Boolean(giro || depot);
   const punkte = stil ? [] : [...halal, ...kosten];
   /* VG19 (Elias 01.12.2026: „Steuern kommt dann als Unterinfo … nicht bei Best Halal Depot reinpacken“): Der Kasten trägt keinen Steuerhinweis mehr,
@@ -176,6 +177,10 @@ export const NummerEins = ({
                 <Link to={anbieter.link} rel="sponsored nofollow" className="text-primary underline underline-offset-2 hover:text-primary-hover">
                   <span className="font-bold">{anbieter.name}</span> {anbieter.produkt}*
                 </Link>
+              ) : normal ? (
+                <a href={normal.href} target="_blank" rel="nofollow noopener" className="text-primary underline underline-offset-2 hover:text-primary-hover">
+                  <span className="font-bold">{anbieter.name}</span> {anbieter.produkt}
+                </a>
               ) : (
                 <>
                   <span className="font-bold">{anbieter.name}</span> {anbieter.produkt}
@@ -258,6 +263,18 @@ export const NummerEins = ({
             )}
           </div>
         )}
+        {!anbieter.link && normal && (
+          <div className={`mt-2.5 xl:mt-3 ${stil ? "lg:order-4" : ""}`}>
+            <a
+              href={normal.href}
+              target="_blank"
+              rel="nofollow noopener"
+              className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-primary px-4 text-[16px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
+            >
+              Zu {normal.name}
+            </a>
+          </div>
+        )}
         <BonusSchild anbieterId={anbieter.id} className={stil ? "lg:order-4" : ""} />
         {spalte && (
           <div className="lg:hidden">
@@ -317,6 +334,10 @@ export const ZweiNummerEins = ({
                 <Link to={anbieter.link} rel="sponsored nofollow" className="text-primary underline underline-offset-2 hover:text-primary-hover">
                   <span className="font-bold">{anbieter.name}</span>*
                 </Link>
+              ) : normalerLink(anbieter) ? (
+                <a href={normalerLink(anbieter)!.href} target="_blank" rel="nofollow noopener" className="text-primary underline underline-offset-2 hover:text-primary-hover">
+                  <span className="font-bold">{anbieter.name}</span>
+                </a>
               ) : (
                 <span className="font-bold">{anbieter.name}</span>
               )}
@@ -351,6 +372,18 @@ export const ZweiNummerEins = ({
                     {FLATEX_RISIKO}
                   </p>
                 )}
+              </div>
+            )}
+            {!anbieter.link && normalerLink(anbieter) && (
+              <div className="mt-auto">
+                <a
+                  href={normalerLink(anbieter)!.href}
+                  target="_blank"
+                  rel="nofollow noopener"
+                  className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-primary px-2 text-[15px] font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
+                >
+                  Zu {anbieter.name}
+                </a>
               </div>
             )}
             <BonusSchild anbieterId={anbieter.id} />

@@ -15,15 +15,16 @@ const roh = (id: string) => brokerVergleich.find((a) => a.id === id)!;
 const rang = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] }).passt;
 
 describe("Broker-Freebie /vorlagen/broker-vergleich (BT1, 13.11.2026)", () => {
-  it("zeigt als Top 3 die ersten drei Depots mit Partnerweg in der Rangfolge des Depot-Vergleichs: S Broker, Smartbroker+, flatex (VG23)", () => {
+  it("zeigt als Top 3 die ersten drei Depots mit Partnerweg in der Rangfolge des Depot-Vergleichs (VG23; seit 07.12.2026 nach Formel, kein Name fest)", () => {
     // Elias (SEO99-17, 02.12.): „Die Top 3 soll an die neuen Vergleich angeglichen werden. Ja, soll sie.“ S Broker ist im Depot-Vergleich Platz 1.
     // Die Seite liest die Plätze aus derselben Quelle wie der Vergleich; der Test hält die Gleichheit mit der Rangfolge fest.
     expect(rang.length).toBeGreaterThan(0);
     const ersteDrei = rang.filter((t) => !t.kredit && t.anbieter.link).slice(0, 3);
     expect(BROKER_PLAETZE.map((k) => k.id)).toEqual(ersteDrei.map((t) => t.anbieter.id));
     expect(BROKER_PLAETZE.map((k) => k.id)).toEqual(TOP3.map((t) => t.id));
-    expect(BROKER_PLAETZE.map((k) => k.id)).toEqual(["s-broker-direkt-depot", "smartbroker-plus-depot", "flatex-depot"]);
-    expect(rang.filter((t) => t.anbieter.link)[0].anbieter.id).toBe("s-broker-direkt-depot");
+    // Platz 1 ist die Nummer 1 des Depot-Vergleichs nach Formel (S Broker, Beleg Vault data/seo/seo115/rangfolge-vorher-nachher.md).
+    expect(rang.filter((t) => t.anbieter.link)[0].anbieter.id).toBe(rang.filter((t) => !t.kredit)[0].anbieter.id);
+    expect(BROKER_PLAETZE[0].id).toBe("s-broker-direkt-depot");
   });
 
   it("jede der drei Karten hat eine eigene Kennung und denselben Partnerweg wie der Depot-Vergleich; Scalable steht nicht darunter", () => {

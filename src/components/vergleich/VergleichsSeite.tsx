@@ -32,7 +32,7 @@ import {
   meisteHalalVon,
   type RohAnbieter,
 } from "@/data/vergleichHelfer";
-import { LINK_VORRANG, rangfolge, type RangKategorie, type RangListe } from "@/lib/rangfolge";
+import { rangfolge, type RangKategorie, type RangListe } from "@/lib/rangfolge";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { ANSICHT_A3, ansichtA3, platzZeilen, type AnsichtEintrag } from "@/lib/platzAnsicht";
 import { KreditWarnung } from "@/components/KreditWarnung";
@@ -323,7 +323,7 @@ export const VergleichsSeite = ({
   const landSeite = land !== "de" ? LAND_SPRACHE[land] : null;
   /* Feste Rangfolge eines Landes: der Satz über der Liste sagt, wonach sie geordnet ist, nicht der deutsche Notensatz. */
   const sortiertNach =
-    landSeite && eigeneListe?.reihenfolge && !beispiel ? (
+    landSeite && eigeneListe && !beispiel ? (
       <>
         {landSeite.rangHinweis}
       </>
@@ -379,12 +379,9 @@ export const VergleichsSeite = ({
      Rangfolge und jede Spalte trägt ihren Platz. Sonst bleibt es alphabetisch. */
   const rang =
     kategorie && finanzMax ? rangfolge(anbieter, kategorie, { finanzMax, anteilN: beispiel ? undefined : eigeneListe?.anteilN, liste: rangListe }) : null;
-  /* DACH1: Länderlisten mit fester Rangfolge (`reihenfolge` in src/data/land/). Platz und Nummer 1 kommen aus
-     `festeOrdnung`, die Note nur, wenn sie in dieser Reihenfolge absteigt. */
-  const fest =
-    !beispiel && eigeneListe?.reihenfolge && kategorie
-      ? festeOrdnung(anbieter, eigeneListe.reihenfolge, kategorie, rang)
-      : null;
+  /* Länderlisten (Österreich, Schweiz): Platz und Nummer 1 kommen aus `festeOrdnung`, das seit 07.12.2026 die Reihenfolge der Formel nimmt
+     (Regel 20, kein Wert von Hand, kein Partnerlink), die Note nur, wenn sie in dieser Reihenfolge absteigt. `reihenfolge` in src/data/land/ wird nicht mehr gelesen. */
+  const fest = !beispiel && eigeneListe && kategorie ? festeOrdnung(anbieter, kategorie, rang) : null;
   const sieger = fest
     ? ohneNummerEins
       ? null
@@ -670,7 +667,6 @@ export const VergleichsSeite = ({
               anbieter={siegerAnzeige ?? sieger}
               zeilen={zeilen}
               einheit={einheit}
-              linkVorrang={kategorie ? LINK_VORRANG.has(kategorie) : false}
               spalte={baueSpalten([siegerAnzeige ?? sieger], zeilen, kategorie)[0]}
               auszeichnung={nummerEinsText}
               note={noteVon?.get(sieger.id) ?? null}

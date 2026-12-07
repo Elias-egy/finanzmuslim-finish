@@ -3,8 +3,8 @@
  *
  * Der Match nennt in Österreich nur Anbieter, die man mit Wohnsitz in Österreich eröffnen kann: Einträge der Österreich-Listen
  * (`src/data/land/oesterreich.ts`, Ids und Kurznamen mit `-at`). Nichts steht hier fest: Platz 1 und „Passt auch gut“ kommen
- * aus der festen Rangfolge der Liste (`festeOrdnung`, dieselbe Rechnung wie die Vergleichsseite) und brauchen einen aktiven
- * Partnerlink; ohne ihn steht der Eintrag nicht im Match. Keine Prozent-Passung (die rechnet nur für die deutschen Anbieter),
+ * aus der Rangfolge der Liste (`festeOrdnung`, seit 07.12.2026 die Formel wie auf der Vergleichsseite) und brauchen einen aktiven
+ * Partnerlink, weil der Match nur über /out/ verlinkt; ohne ihn steht der Eintrag nicht im Match (offener Punkt: normaler Link, Bau SEO115 Variante A). Keine Prozent-Passung (die rechnet nur für die deutschen Anbieter),
  * keine erfundene Zahl: die Haken kommen aus den Werten der Liste (Zins `gut`, „x von y“ Halal-ETFs).
  *
  * Geladen wird dieses Modul erst, wenn der Besucher ein anderes Land als Deutschland sieht (dynamischer Import in
@@ -93,15 +93,15 @@ export const landKandidaten = (land: Exclude<Land, "de">, wahl: Wahl): Array<{ a
   if (!liste || liste.entwurf || liste.anbieter.length === 0) return [];
   const finanzMax = wahl.kategorie === "depot" ? finanzMaxFuerLand(DEPOT_FINANZ_MAX, land) : wahl.kategorie === "girokonto" ? finanzMaxFuerLand(GIRO_FINANZ_MAX, land) : undefined;
   const rang = rangfolge(liste.anbieter, wahl.kategorie, { finanzMax, anteilN: liste.anteilN });
-  const fest = liste.reihenfolge ? festeOrdnung(liste.anbieter, liste.reihenfolge, wahl.kategorie, rang) : null;
-  const platz = (a: RohAnbieter) => fest?.platz.get(a.id) ?? Number.MAX_SAFE_INTEGER;
+  const fest = festeOrdnung(liste.anbieter, wahl.kategorie, rang);
+  const platz = (a: RohAnbieter) => fest.platz.get(a.id) ?? Number.MAX_SAFE_INTEGER;
   const geordnet = [...liste.anbieter].sort((x, y) => platz(x) - platz(y));
   const kandidaten = geordnet.flatMap((a) => {
     const out = aktiverKurzname(a, land);
     return out && !a.abgeraten && a.werte.zinsfreiAbStart === "gut" ? [{ a, out }] : [];
   });
   // Platz 1 der Seite (Unsere Nummer 1) geht vor, wenn er geeignet ist; sonst der erste geeignete in der Reihenfolge der Seite.
-  const sieger = kandidaten.findIndex((k) => k.a.id === fest?.siegerId);
+  const sieger = kandidaten.findIndex((k) => k.a.id === fest.siegerId);
   if (sieger > 0) kandidaten.unshift(...kandidaten.splice(sieger, 1));
   return kandidaten;
 };

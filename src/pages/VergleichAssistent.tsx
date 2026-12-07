@@ -10,6 +10,7 @@ import { BonusSchild } from "@/components/vergleich/VergleichsBausteine";
 import { HinweisKasten } from "@/components/vergleich/HinweisKasten";
 import { motive, type MotivName } from "@/components/motive";
 import { FLATEX_RISIKO, istFlatexLink } from "@/data/flatexHinweise";
+import { normalerLink } from "@/lib/anbieterZiel";
 import {
   aktiveFragen,
   auswahlAus,
@@ -300,6 +301,14 @@ const Weiter = ({ t, baustein, gross }: { t: Treffer; baustein: Baustein; gross?
       )}
       <BonusSchild anbieterId={t.anbieter.id} />
     </div>
+  ) : gross && normalerLink(t.anbieter) ? (
+    /* Regel 20 (07.12.2026): Die Empfehlung ohne Partnerlink führt normal auf die Seite des Anbieters, ohne Stern und ohne „Anzeige“. */
+    <div>
+      <a href={normalerLink(t.anbieter)!.href} target="_blank" rel="nofollow noopener" className={`${knopf} min-h-[56px] text-[17px]`}>
+        Zu {t.anbieter.name}
+      </a>
+      <BonusSchild anbieterId={t.anbieter.id} />
+    </div>
   ) : (
     <div>
       {gross ? (
@@ -555,7 +564,7 @@ const Ergebnis = ({ antworten, neu, aendern, feier }: { antworten: Antworten; ne
       </div>
 
       <p className="mt-5 text-[13px] leading-relaxed text-muted-foreground">
-        Die Reihenfolge entsteht aus deinen Angaben und aus dem, was wir beim Anbieter belegt haben. Eine Partnerschaft ändert keine Note. Bei gleich vielen Sternen steht zuerst, was du über unseren Link eröffnen kannst. Das ist ein Vergleich von
+        Die Reihenfolge entsteht aus deinen Angaben und aus dem, was wir beim Anbieter belegt haben. Ob ein Anbieter uns Provision zahlt, ändert weder seine Note noch seinen Platz. Das ist ein Vergleich von
         Anbietern und keine Anlageberatung.
         {mitStern &&
           " * Mit Stern markierte Links sind Werbe- oder Affiliate-Links. Wenn du darüber ein Produkt abschließt, erhalte ich eine Provision. Für dich entstehen dadurch keine Mehrkosten."}

@@ -4,6 +4,7 @@ import { AnbieterLogo } from "@/components/AnbieterLogo";
 import { Base44Inhalt, type InhaltEintrag } from "@/components/blog/base44Inhalt";
 import { AngebotsKnopf, BonusSchild } from "./VergleichsBausteine";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
+import { normalerLink } from "@/lib/anbieterZiel";
 
 /**
  * Der Blogteil unter einer Vergleichstabelle wie bei Finanzfluss im hellen Modus (Vault hermes/funnel-pruefung/
@@ -130,7 +131,7 @@ export const VergleichsRatgeber = ({
               {nummerEins.name} {nummerEins.produkt}
             </p>
             <div className="p-3">
-              <AngebotsKnopf link={nummerEins.link} klein />
+              <AngebotsKnopf link={nummerEins.link} klein normal={normalerLink(nummerEins)} />
               <BonusSchild anbieterId={nummerEins.id} />
             </div>
           </div>

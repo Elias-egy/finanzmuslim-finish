@@ -1,5 +1,5 @@
 import type { RohAnbieter } from "@/data/vergleichHelfer";
-import { ANTEIL_N, BASIS, depotGleichstand, depotHalal, LINK_VORRANG, PLATZ_ZWEI_MIT_LINK, platzZweiTauglich, rangfolge, spitzenRang, vorrang, type Bewertet, type RangKategorie, type RangListe } from "@/lib/rangfolge";
+import { ANTEIL_N, BASIS, depotGleichstand, depotHalal, rangfolge, vorrang, type Bewertet, type RangKategorie, type RangListe } from "@/lib/rangfolge";
 import { finanzNote } from "@/lib/vergleichLeser";
 
 export { ANTEIL_N, BASIS, finanzNote };
@@ -18,9 +18,9 @@ export { ANTEIL_N, BASIS, finanzNote };
  * 2. Ein unbekannter Wert erfüllt nie einen Wunsch. Der Anbieter steht dann
  *    unter "noch nicht geprüft", nicht unter "passt". Dort steht auch, wem die
  *    Rangfolge noch keine Note gibt.
- * 3. Partnerlink, Provision, Startseite und Finanzfluss-Rang fließen in keine Note ein.
- *    Die Reihenfolge folgt Regel 2 der Rangfolge (`vorrang`): In Depot, Girokonto und Krypto
- *    steht bei gleicher Sternzahl zuerst, was über unseren Link eröffnet werden kann.
+ * 3. Partnerlink, Provision, Startseite und Finanzfluss-Rang fließen weder in eine Note noch in die Reihenfolge ein
+ *    (Regel 20 der Rangfolge, Elias 07.12.2026). Die Empfehlung richtet sich allein nach der Note (`vorrang`)
+ *    und den Antworten des Lesers.
  * 4. Antworten ändern Filter, die Gewichte des Kosten-Teils und, bei "große Halal-Auswahl",
  *    die Sortierung nach dem Halal-Teil, nie Halal-Teil, Note oder Gruppe selbst. Die
  *    angezeigte Note ist immer die der Rangfolge.
@@ -180,7 +180,7 @@ export const werteAus = (
   auswahl: Auswahl,
   /** Häuser mit laufender Anfrage, für den Grund in "noch nicht geprüft". */
   offeneAnfragen?: ReadonlySet<string>,
-  /** Regel 18: Liste mit eigener fester Spitze (ETF-Sparplan). */
+  /** Benennt die Liste (ETF-Sparplan); seit 07.12.2026 ohne Wirkung auf die Reihenfolge. */
   rangListe?: RangListe,
 ): Ergebnis => {
   const r = rangfolge(liste, kategorie, { finanzMax, offeneAnfragen, liste: rangListe });
@@ -240,33 +240,16 @@ export const werteAus = (
     else passt.push(treffer);
   }
 
-  // Regel 13 der Rangfolge: feste Spitze im deutschen Depot, solange der Leser nichts gewählt hat (keine Priorität, kein Wunsch, keine Anlage, keine Gewichtung).
-  const spitze = (t: Treffer) => (auswahl.prioritaet || auswahl.wuensche.length > 0 || (auswahl.anlagen?.length ?? 0) > 0 || auswahl.gewichte.length > 0 ? -1 : spitzenRang(kategorie, t.anbieter.id, rangListe));
-  const nachSpitze = (p: Treffer, q: Treffer) => {
-    const a = spitze(p);
-    const b = spitze(q);
-    return a >= 0 && b >= 0 ? a - b : a >= 0 ? -1 : b >= 0 ? 1 : 0;
-  };
   const ordnung = (p: Treffer, q: Treffer) =>
-    nachSpitze(p, q) ||
     vorrang(kategorie, { note: p.sortWert, anbieter: p.anbieter }, { note: q.sortWert, anbieter: q.anbieter }) ||
     depotGleichstand(kategorie, { halal: p.note?.halal ?? 0, anbieter: p.anbieter }, { halal: q.note?.halal ?? 0, anbieter: q.anbieter }) ||
     q.sortWert - p.sortWert ||
     position.get(p.anbieter.id)! - position.get(q.anbieter.id)!;
   passt.sort(ordnung);
-  // Regel 7 der Rangfolge steckt in `vorrang`: bei gleicher angezeigter Note zuerst der eigene Link.
   // Regel 6 der Rangfolge: Platz 1 nur ohne Abstellen (Elias, 07.11.2026, CV20F; Kredit ab Start im Depot seit 15.11.2026 frei). Ausnahme: Wer ausdrücklich
-  // die größte Auswahl will, bekommt das Depot mit Kredit weiter vorn (Elias, 12.10.2026). Wie in der Rangfolge
-  // nur mit eigenem Link, wo Regel 2 gilt (A11: „nicht etwas auf die 1 packen, wo wir keinen Link haben“).
-  const mitLink = passt.findIndex((t) => !t.kredit && (!LINK_VORRANG.has(kategorie) || Boolean(t.anbieter.link)));
-  const ersterFrei = auswahl.prioritaet?.nachHalal ? 0 : mitLink >= 0 ? mitLink : passt.findIndex((t) => !t.kredit);
+  // die größte Auswahl will, bekommt das Depot mit Kredit weiter vorn (Elias, 12.10.2026). Ein Partnerlink zählt dafür seit 07.12.2026 nicht mehr (Regel 20).
+  const ersterFrei = auswahl.prioritaet?.nachHalal ? 0 : passt.findIndex((t) => !t.kredit);
   if (ersterFrei > 0) passt.unshift(...passt.splice(ersterFrei, 1));
-  // Regel 16 der Rangfolge (Elias, 01.12.2026): Platz 2 hat wie Platz 1 einen Link, solange der Leser nichts gewählt hat. Mit Antworten entscheiden seine Wünsche.
-  const ohneWahl = !auswahl.prioritaet && auswahl.wuensche.length === 0 && (auswahl.anlagen?.length ?? 0) === 0 && auswahl.gewichte.length === 0;
-  if (ohneWahl && PLATZ_ZWEI_MIT_LINK.has(kategorie) && passt.length > 2 && passt[0].anbieter.link && !passt[1].anbieter.link) {
-    const zweiter = passt.findIndex((t, i) => i > 1 && !t.kredit && platzZweiTauglich(kategorie, t.anbieter));
-    if (zweiter > 1) passt.splice(1, 0, ...passt.splice(zweiter, 1));
-  }
   ungeprueft.sort((p, q) => p.ungeprueft.length - q.ungeprueft.length || position.get(p.anbieter.id)! - position.get(q.anbieter.id)!);
 
   return { passt, ungeprueft, raus };

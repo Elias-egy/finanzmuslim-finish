@@ -54,12 +54,14 @@ describe("geführter Vergleich", () => {
     expect(kurz(werteAus(mit, "krypto", MAX, leer))).toEqual(kurz(werteAus(ohne, "krypto", MAX, leer)));
   });
 
-  it("stellt bei gleicher Sternzahl zuerst, was einen eigenen Link hat, wie die Rangfolge", () => {
+  it("stellt bei gleicher Sternzahl die höhere Note zuerst, ein eigener Link zählt nicht (Regel 20, 07.12.2026), wie die Rangfolge", () => {
     const liste = [krypto("a", {}, { gebuehren: 80, sicherheit: 20 }), krypto("b", {}, { gebuehren: 78, sicherheit: 20 }, "/out/b")];
     const e = werteAus(liste, "krypto", MAX, leer);
     expect(e.passt.map((t) => t.anbieter.id)).toEqual(rangfolge(liste, "krypto", { finanzMax: MAX }).gerankt.map((b) => b.anbieter.id));
-    expect(e.passt[0].anbieter.id).toBe("b");
-    expect(e.passt[0].sortWert).toBeLessThan(e.passt[1].sortWert);
+    expect(e.passt[0].anbieter.id).toBe("a");
+    expect(e.passt[0].sortWert).toBeGreaterThanOrEqual(e.passt[1].sortWert);
+    const ohneLink = liste.map(({ link: _l, ...x }) => x as RohAnbieter);
+    expect(werteAus(ohneLink, "krypto", MAX, leer).passt.map((t) => t.anbieter.id)).toEqual(e.passt.map((t) => t.anbieter.id));
   });
 
   it("liefert bei gleichen Antworten dieselbe Reihenfolge, egal wie die Liste sortiert ist", () => {
@@ -491,14 +493,17 @@ describe("vorhabenAusSuche", () => {
 describe("Depot mit automatischem Kredit im geführten Test (Elias, 12.10.2026)", () => {
   const d = () => bausteine.find((b) => b.id === "depot")!;
 
-  it("steht bei Wunsch nach vielen Anlagen vorn, ohne Wunsch seit 24.11.2026 auf 3 (Regel 12, Elias VG5-01: „Flatex … dass er ungefähr auf 3 bis 4 kommt“)", () => {
+  it("steht bei Wunsch nach vielen Anlagen vorn, ohne Wunsch nach der Formel hinter den Besten (Regel 12, Elias VG5-01; seit 07.12.2026 ohne feste Spitze)", () => {
     const auswahl = { ...auswahlAus("depot", { vorhaben: ["anlegen"], wichtig: ["auswahl"] }), wuensche: [] };
     const viele = werteAus(d().anbieter, d().kategorie, d().finanzMax, auswahl);
     expect(viele.passt[0].anbieter.id).toBe("flatex-depot");
     const normal = werteAus(d().anbieter, d().kategorie, d().finanzMax, leer);
     expect(normal.passt[0].anbieter.id).toBe("s-broker-direkt-depot");
-    expect(ids(normal.passt).indexOf("flatex-depot")).toBe(2);
-    expect(normal.passt[2].kredit).toBe(false);
+    // Regel 20: Kein fester Platz 3 mehr; flatex steht, wo die Formel ihn hinstellt, und nicht an erster Stelle.
+    const platz = ids(normal.passt).indexOf("flatex-depot");
+    expect(platz).toBeGreaterThan(0);
+    expect(normal.passt[platz].kredit).toBe(false);
+    expect(ids(normal.passt)).toEqual(rangfolge(d().anbieter, d().kategorie, { finanzMax: d().finanzMax }).gerankt.map((b) => b.anbieter.id).filter((id) => ids(normal.passt).includes(id)));
   });
 
   it("lässt kein Zins-Tor teils herein", () => {

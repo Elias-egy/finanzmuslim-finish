@@ -24,6 +24,7 @@ import { WeitereTarife } from "./WeitereTarife";
 import { GiroInhalt, type GiroWerte } from "./GiroKarten";
 import { DepotInhalt, kachelnVon, type DepotStil, type DepotWerte } from "./DepotKarten";
 import { stilVon } from "./karteStil";
+import { normalerLinkVorn } from "@/lib/anbieterZiel";
 
 /**
  * Dieselben Daten wie in der Tabelle, nur als Karten fuer Handy und Tablet. Auf dem Handy ist die
@@ -284,6 +285,11 @@ const Karte = ({
               <GiroKnopfHinweis anbieter={spalte.id} className="mb-2.5" />
               <AngebotsKnopf link={spalte.link} breit klein />
               <BonusSchild anbieterId={spalte.id} />
+            </div>
+          ) : normalerLinkVorn(spalte) ? (
+            /* Regel 20 (07.12.2026): Steht ein Anbieter ohne Partnerlink auf Platz 1 oder 2, führt sein Knopf normal auf seine Seite, ohne Stern. */
+            <div className="mt-3">
+              <AngebotsKnopf normal={normalerLinkVorn(spalte)} breit klein />
             </div>
           ) : (
             !spalte.abgeraten && (

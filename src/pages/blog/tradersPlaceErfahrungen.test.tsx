@@ -314,8 +314,9 @@ describe("/blog/traders-place-erfahrungen (TradersPlaceErfahrungen)", () => {
     const c = zeige();
     const s = abschnitt(c, H.alternativen.id);
     const t = nb(s.textContent);
-    const top = topDrei();
-    expect(t).toContain(`Auf Platz 1 meines Vergleichs steht ${top[0].anbieter.name}*, auf Platz 2 ${top[1].anbieter.name}* und auf Platz 3 ${top[2].anbieter.name}*. Traders Place folgt auf Platz ${platz}.`);
+    // Seit 07.12.2026 (Regel 20): die drei vorderen Anbieter mit Partnerlink außer Traders Place selbst, mit ihrem echten Platz (Trading 212 ohne Partnerlink kann dazwischen stehen).
+    const top = depotReihe.filter((a) => a.link && a.id !== TP_ID).slice(0, 3).map((a) => ({ anbieter: a, platz: depotReihe.findIndex((x) => x.id === a.id) + 1 }));
+    expect(t).toContain(`Auf Platz ${top[0].platz} meines Vergleichs steht ${top[0].anbieter.name}*, auf Platz ${top[1].platz} ${top[1].anbieter.name}* und auf Platz ${top[2].platz} ${top[2].anbieter.name}*. Traders Place liegt auf Platz ${platz}.`);
     expect(t).toContain(`${nrEins.name} führt laut meinem Vergleich 11 der 12 Halal-ETFs und Fonds, Traders Place 9 der 12 Halal-ETFs und Fonds.`);
     expect(werte(nrEins.id).halalEtfsFonds).toBe("11 von 12");
     const nbn = (id: string) => String(depotNote.get(id)).replace(".", ",");

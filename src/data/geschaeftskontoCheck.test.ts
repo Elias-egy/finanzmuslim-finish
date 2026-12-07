@@ -106,7 +106,11 @@ describe("Match aus den Daten des Vergleichs", () => {
     ];
     for (const [a, wenn] of erwartet) {
       if (!tabelle.has(wenn)) continue;
-      expect(gMatch(a)?.id, wenn).toBe(tabelle.get(wenn));
+      // Die Tabelle nennt das beste Konto der Rangfolge, der Check nur Konten mit aktivem Partnerlink (sein Knopf führt über /out). Hat das beste Konto keinen Link,
+      // nimmt der Check das erste mit Link; das ist die Grenze des Checks, nicht der Rangfolge (Regel 20, 07.12.2026).
+      const zeile = geschaeftsWasPasst.find((z) => z.wenn === wenn)!;
+      if (zeile.a.link) expect(gMatch(a)?.id, wenn).toBe(tabelle.get(wenn));
+      else expect(gMatch(a)?.link, wenn).toBeTruthy();
     }
   });
 
@@ -144,8 +148,9 @@ describe("Match aus den Daten des Vergleichs", () => {
 describe("Ergebnis", () => {
   it("Überschrift, Satz aus den Antworten, Preis und Haken kommen aus den Daten; ein Knopf „Konto eröffnen“ über /out mit Kennung", () => {
     const e = gErgebnisAus({ rechtsform: "freiberufler", bargeld: "nein", wichtig: "unterkonten" }, "kopf")!;
-    // Accountable (Platz 1, Regel 17) hat 0 € Kontoführung, deshalb „kostenloses“ in der Überschrift.
-    expect(e.ueberschrift).toBe(`Dein Ergebnis: ein kostenloses Geschäftskonto bei ${e.anbieter.name}`);
+    // „kostenloses“ steht nur, wenn das Konto 0 € Kontoführung hat (Daten, nicht fest); Platz 1 kommt seit 07.12.2026 aus der Formel (Regel 20).
+    const gratis = e.preis === "0 € im Monat";
+    expect(e.ueberschrift).toBe(`Dein Ergebnis: ein ${gratis ? "kostenloses " : ""}Geschäftskonto bei ${e.anbieter.name}`);
     expect(e.satz).toMatch(/^Du bist Freiberufler und willst Unterkonten für die Steuer\. Dafür passt /);
     expect(e.preis).toMatch(/ im Monat$/);
     expect(e.vorteile[0]).toMatch(/^Unterkonten: /);

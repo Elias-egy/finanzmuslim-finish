@@ -38,6 +38,10 @@ const AT_METALL_UNIVERSUM =
   "Royal Mint Physical Gold ETC (XS2115336336), HANetf, Registrations „Austria“. ETCs sind keine OGAW und stehen nicht im FMA-Register.";
 
 /**
+ * Seit 07.12.2026 (Elias SEO115-07, Regel 20 in `src/lib/rangfolge.ts`) liest niemand mehr die Felder `reihenfolge`: Die Seiten ordnen die Länderlisten allein
+ * nach der Formel von `rangfolge()` (`src/lib/landRangfolge.ts`), ohne Link-Pflicht für Platz 1 und 2 und ohne die Ausnahme der Punkte 3, 3a und 3b. Die Felder und
+ * die Regeln darunter bleiben als Daten und Geschichte liegen.
+ *
  * VG16 Rangfolge (30.11.2026, Elias: erst alle Anbieter geordnet und begründet, ohne auf Geld zu achten, damit die Reihenfolge
  * nach einer Woche nicht wechselt). Regeln der `reihenfolge` in allen fünf Listen:
  * 1. Sie folgt der angezeigten Note (eine Stelle, abgerundet, Formel `rangfolge.ts`), nie dem Link oder der Provision.

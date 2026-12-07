@@ -116,15 +116,35 @@ export const kontoText = (a: RohAnbieter): string[] =>
     a.werte.keinDispoAbStart === "gut" ? "Ein Dispo wird dir nach der Eröffnung nicht eingeräumt." : "",
   ].filter(Boolean);
 
-/** Zeilen der Tabelle „Was passt zu wem“: je Bedarf das Konto mit dem besten Platz, das laut Daten dazu passt. Fehlt ein Konto, fällt die Zeile weg. */
+/**
+ * Zeilen der Tabelle „Was passt zu wem“: je Bedarf das Konto mit dem besten Platz der Rangfolge, das laut Daten dazu passt (ohne Zinsen, kein Dispo ab Start, Karte ohne
+ * Kredit, Rechtsform aus den Daten, Kosten aus `kontofuehrung`, Bargeld aus `einzahlen`). Seit 07.12.2026 (Regel 20 in `rangfolge.ts`) steht hier kein Kontoname mehr
+ * von Hand: Die Konten kommen aus `geschaeftsReihe`, die allein der Formel folgt. Fehlt ein Konto, fällt die Zeile weg.
+ */
+const gruenFuerAlle = (a: RohAnbieter) => a.werte.zinsfreiAbStart === "gut" && a.werte.keinDispoAbStart === "gut" && a.werte.karteOhneKredit === "gut";
+const freiGewerbe = (a: RohAnbieter) => a.werte.freiberufler === true && a.werte.gewerbe === true;
+const gesellschaft = (a: RohAnbieter) => a.werte.kapitalgesellschaft === true && String(a.werte.fuerWen ?? "").split(/,\s*/).includes("GbR");
+const bargeldMoeglich = (a: RohAnbieter) => !["", "Nicht möglich", "Nicht angegeben"].includes(w(a, "einzahlen"));
+const monatlich = (a: RohAnbieter) => Number(w(a, "kontofuehrung").replace(/\./g, "").replace(",", ".").match(/[\d.]+/)?.[0] ?? Infinity);
+const mitUnterkonten = (a: RohAnbieter) => Boolean(w(a, "unterkonten")) && w(a, "unterkonten") !== "Keine";
+
+/** Das erste Konto der Rangfolge, das passt. Mit `guenstigstes` das mit der niedrigsten Kontoführung im Monat, bei gleichem Preis der bessere Platz. */
+export const geschaeftsErsterFuer = (passt: (a: RohAnbieter) => boolean, guenstigstes = false): RohAnbieter | undefined => {
+  const treffer = geschaeftsReihe.filter((a) => gruenFuerAlle(a) && passt(a));
+  return guenstigstes ? treffer.map((a, i) => ({ a, i })).sort((p, q) => monatlich(p.a) - monatlich(q.a) || p.i - q.i)[0]?.a : treffer[0];
+};
+
+/** Das beste Konto der Rangfolge, bei dem Bargeld einzahlen nichts kostet (Zeile „Bargeld einzahlen willst, ohne dafür zu zahlen“ im Beitrag). */
+export const geschaeftsBargeldFrei = (): RohAnbieter | undefined => geschaeftsErsterFuer((a) => w(a, "einzahlen") === "0 €");
+
 export const geschaeftsWasPasst: { wenn: string; a: RohAnbieter }[] = (
   [
-    { wenn: "Freiberufler oder Gewerbe bist und Unterkonten für die Steuer willst", a: geschaeftsKonto("accountable-geschaeftskonto") },
-    { wenn: "Freiberufler oder Gewerbe bist und im Monat nichts zahlen willst", a: geschaeftsKonto("accountable-geschaeftskonto") },
-    { wenn: "eine GbR, UG oder GmbH führst", a: geschaeftsKonto("vivid-business-free-start") },
-    // VG24-05: wie der Selbsttest bei „Bargeld ja“: das günstigste Konto, das Bargeld annimmt (Accountable und Vivid nehmen keins).
-    { wenn: "Freiberufler oder Gewerbe bist und Bargeld einzahlen willst", a: geschaeftsKonto("n26-business-standard") },
-    { wenn: "eine GbR, UG oder GmbH führst und Bargeld einzahlen willst", a: geschaeftsKonto("bunq-core-business") },
+    { wenn: "Freiberufler oder Gewerbe bist und Unterkonten für die Steuer willst", a: geschaeftsErsterFuer((a) => freiGewerbe(a) && mitUnterkonten(a)) },
+    { wenn: "Freiberufler oder Gewerbe bist und im Monat nichts zahlen willst", a: geschaeftsErsterFuer((a) => freiGewerbe(a) && w(a, "kontofuehrung") === "0 €") },
+    { wenn: "eine GbR, UG oder GmbH führst", a: geschaeftsErsterFuer(gesellschaft) },
+    // VG24-05: wie der Selbsttest bei „Bargeld ja“: das günstigste Konto, das Bargeld annimmt.
+    { wenn: "Freiberufler oder Gewerbe bist und Bargeld einzahlen willst", a: geschaeftsErsterFuer((a) => freiGewerbe(a) && bargeldMoeglich(a), true) },
+    { wenn: "eine GbR, UG oder GmbH führst und Bargeld einzahlen willst", a: geschaeftsErsterFuer((a) => gesellschaft(a) && bargeldMoeglich(a), true) },
   ] as { wenn: string; a: RohAnbieter | undefined }[]
 ).filter((z): z is { wenn: string; a: RohAnbieter } => Boolean(z.a));
 
@@ -142,7 +162,7 @@ export const siegerMerkmale = (a: RohAnbieter): string[] =>
  */
 export const geschaeftsFragen = (): Array<{ frage: string; antwort: string }> => {
   const eins = geschaeftsTop[0];
-  const vivid = geschaeftsKonto("vivid-business-free-start");
+  const vivid = geschaeftsErsterFuer(gesellschaft);
   const f: Array<{ frage: string; antwort: string }> = [];
   f.push({
     frage: "Welches ist das beste Geschäftskonto für Muslime?",

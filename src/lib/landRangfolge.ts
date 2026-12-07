@@ -1,30 +1,21 @@
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { anzeigeNote } from "@/lib/anzeigeNote";
-import { BASIS, LINK_VORRANG, type RangKategorie, type Rangliste } from "@/lib/rangfolge";
+import { BASIS, type RangKategorie, type Rangliste } from "@/lib/rangfolge";
 
 /**
- * Feste Rangfolge der Länderlisten (DACH1, 23.11.2026). Vorbild ist die feste Reihenfolge, die der deutsche Code vom
- * 08.11. bis 15.11.2026 setzte (`LESER_REIHENFOLGE` und `leserZuerst` in `src/lib/rangfolge.ts`, Commit 55cb5c8): die
- * genannten Einträge in dieser Reihenfolge vorn, danach der Rest. Die Note rechnet `rangfolge()` wie in Deutschland.
+ * Rangfolge der Länderlisten (Österreich, Schweiz). Seit 07.12.2026 (Elias SEO115-07, „mach die Rangfolge oder mach die Methodik so und gib an,
+ * dass sie komplett unabhängig ist“, Regel 20 in `src/lib/rangfolge.ts`) gibt es hier nichts mehr von Hand: Die Reihenfolge ist die Reihenfolge der
+ * Formel (`rangfolge()`, dieselbe Rechnung wie in Deutschland), ein Partnerlink zählt weder für Platz 1 noch für Platz 2 noch bei gleicher Note.
+ * Aufgehoben sind die feste `reihenfolge` der Länderdaten (DACH1, 23.11.2026; die Felder liegen als Daten weiter in `src/data/land/*.ts`, werden aber
+ * nicht mehr gelesen), Regel 6 mit Link-Pflicht, Regel 16 (Platz 2 mit Link) und die Ausnahme Österreich (`LISTEN_NACH_NOTE_AT`, VG19-02/-03).
  *
- * Es bleiben drei deutsche Regeln:
- * - Regel 6 (Elias A11: „nicht etwas auf die 1 packen, wo wir keinen Link haben“): Platz 1 bekommt nur ein Eintrag mit
- *   eigenem Link und ohne Einschränkung. Erfüllt der erste der Liste das nicht, rückt der erste, der es erfüllt, nach vorn,
- *   alle anderen behalten ihre Reihenfolge.
- * - Regel 16 (Elias, 01.12.2026): Auch Platz 2 bekommt einen Eintrag mit eigenem Link, wenn es einen gibt (Zins belegt aus oder abschaltbar,
- *   keine rote Grundlage); alle anderen behalten ihre Reihenfolge.
- * - Ausnahme Österreich (Elias, 01.12.2026, VG19-02 „Trade Republic auf 2“ und VG19-03 „Smartbroker+ auf 2“, Vault
- *   raw/2026-12-01-elias-vg19-02-tr-platz-2-at-fq-neu-beantragen.md, raw/2026-12-01-elias-vg19-03-smartbroker-platz-2-at.md): Im Depot-,
- *   Edelmetall- und ETF-Sparplan-Vergleich Österreich gilt Regel 16 nicht. Platz 1 bleibt der Eintrag mit gültigem Link (Traders Place),
- *   ab Platz 2 steht jeder nach Note, auch ohne Link (Depot und Sparplan: Smartbroker+, Edelmetalle: Trade Republic). Erkannt werden die drei
- *   Listen an `LISTEN_NACH_NOTE_AT`. Girokonto, Krypto, Deutschland und die Schweiz behalten Regel 16.
- * - Regel 7 (Elias A11: „die Sterne dürfen ja nicht in der falschen Reihenfolge sein“): Die Note steht nur, wenn jeder
- *   Eintrag eine hat und sie in der festen Reihenfolge nie steigt. Sonst zeigt die Seite Plätze ohne Note.
+ * Es bleibt Regel 7 (Elias A11: „die Sterne dürfen ja nicht in der falschen Reihenfolge sein“): Die Note steht nur, wenn jeder Eintrag eine hat und
+ * sie in dieser Reihenfolge nie steigt. Sonst zeigt die Seite Plätze ohne Note.
  */
 export type FesteOrdnung = {
   /** Platz je Anbieter-ID, 1 zuerst, ohne geteilte Plätze. */
   platz: Map<string, number>;
-  /** Wer im Kasten „Unsere Nummer 1“ steht: Platz 1, wenn er Link und keine Einschränkung hat. */
+  /** Wer im Kasten „Unsere Nummer 1“ steht: Platz 1, wenn er ohne Einschränkung ist (Zins-Tor grün, keine rote Grundlage). Der Partnerlink zählt nicht. */
   siegerId: string | null;
   /** Die Note zeigen: alle haben eine, und sie steigt in der Reihenfolge nie. */
   noteZeigen: boolean;
@@ -41,41 +32,17 @@ const ohneEinschraenkung = (a: RohAnbieter, kategorie: RangKategorie, rang: Rang
 };
 
 /**
- * Ausnahme zu Regel 16 (Elias, 01.12.2026, VG19-02/-03): In diesen drei Österreich-Listen (erkannt an ihrem Platz-1-Eintrag) steht ab Platz 2
- * jeder nach Note, ohne dass ein Eintrag mit Link nach vorn gezogen wird.
+ * Die Ordnung einer Länderliste aus der Formel: erst alle Gerankten in der Reihenfolge von `rangfolge()`, dahinter, wer noch keine Note hat
+ * (nicht bewertet, abgeraten) in der Reihenfolge der Liste.
  */
-export const LISTEN_NACH_NOTE_AT: ReadonlySet<string> = new Set(["traders-place-depot-at", "traders-place-depot-gold-at", "traders-place-sparplan-at"]);
-
-export const festeOrdnung = (
-  anbieter: readonly RohAnbieter[],
-  reihenfolge: readonly string[],
-  kategorie: RangKategorie,
-  rang: Rangliste | null,
-): FesteOrdnung => {
+export const festeOrdnung = (anbieter: readonly RohAnbieter[], kategorie: RangKategorie, rang: Rangliste | null): FesteOrdnung => {
   const nachId = new Map(anbieter.map((a) => [a.id, a]));
-  const vorn = reihenfolge.map((id) => nachId.get(id)).filter((a): a is RohAnbieter => a !== undefined);
-  const rest = anbieter.filter((a) => !reihenfolge.includes(a.id));
-  const liste = [...vorn, ...rest];
-
-  const mussLink = LINK_VORRANG.has(kategorie);
-  const geeignet = (a: RohAnbieter) => ohneEinschraenkung(a, kategorie, rang) && (!mussLink || Boolean(a.link));
-  const erster = liste.findIndex(geeignet);
-  if (erster > 0) liste.unshift(...liste.splice(erster, 1));
-
-  // Regel 16 (Elias, 01.12.2026, VG18: „Wir wollen die ersten 1-2 Plätze auf jeden Fall als Link haben.“): Hat Platz 2 keinen Link, rückt der beste
-  // Eintrag dahinter nach vorn, der einen Link hat, Zins belegt aus oder abschaltbar („gut“) und keine rote Grundlage. Alle anderen behalten
-  // ihre Reihenfolge nach Note. Gibt es keinen, bleibt Platz 2 nach Note (Lücke, bis eine Zusage kommt).
-  const basisKategorie = kategorie === "depot" || kategorie === "girokonto" || kategorie === "krypto" ? BASIS[kategorie] : [];
-  const platzZweiOk = (a: RohAnbieter) => Boolean(a.link) && a.werte.zinsfreiAbStart === "gut" && !basisKategorie.some((k) => a.werte[k] === "schlecht");
-  // Ausnahme Österreich (VG19-02/-03): in diesen Listen ab Platz 2 nach Note, Regel 16 zieht niemanden nach vorn.
-  const nachNote = liste.some((a) => LISTEN_NACH_NOTE_AT.has(a.id));
-  if (!nachNote && liste.length > 2 && liste[0].link && !liste[1].link) {
-    const zweiter = liste.findIndex((a, i) => i > 1 && platzZweiOk(a));
-    if (zweiter > 1) liste.splice(1, 0, ...liste.splice(zweiter, 1));
-  }
+  const vorn = (rang?.gerankt ?? []).map((b) => nachId.get(b.anbieter.id)).filter((a): a is RohAnbieter => a !== undefined);
+  const vornIds = new Set(vorn.map((a) => a.id));
+  const liste = [...vorn, ...anbieter.filter((a) => !vornIds.has(a.id))];
 
   const platz = new Map(liste.map((a, i) => [a.id, i + 1]));
-  const siegerId = liste.length > 0 && geeignet(liste[0]) && Boolean(liste[0].link) ? liste[0].id : null;
+  const siegerId = liste.length > 0 && ohneEinschraenkung(liste[0], kategorie, rang) ? liste[0].id : null;
 
   const note = new Map(rang?.gerankt.map((b) => [b.anbieter.id, anzeigeNote(b.note)]) ?? []);
   const noten = liste.map((a) => note.get(a.id));

@@ -87,10 +87,10 @@ export const platzZeilen = (kategorie: RangKategorie, finanzMax: Record<string, 
     z("sterne", "Sterne", "Note auf halbe Sterne gerundet."),
     z(
       "vorrang",
-      kategorie === "edelmetall" ? "Vorrang Royal Mint" : "Vorrang eigener Link",
+      kategorie === "edelmetall" ? "Vorrang Royal Mint" : "Gleiche Note",
       kategorie === "edelmetall"
         ? "Depots mit belegtem Royal Mint Gold-ETC stehen vor allen anderen, danach die Note."
-        : "Bei gleichen Sternen steht zuerst, was über unseren Link eröffnet werden kann, danach die Note.",
+        : "Bei gleicher angezeigter Note entscheidet die genaue Note. Ein Partnerlink zählt nicht.",
     ),
     z("sicher", `Alle ${n} Anlagen geklärt?`, "Geklärt heißt: für jede Anlage ein Ja oder Nein mit Beleg vom Anbieter oder aus deiner App-Suche."),
     z("ja", "Kaufbar", "Mit Beleg, woher das Ja kommt."),

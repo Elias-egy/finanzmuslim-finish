@@ -209,7 +209,10 @@ describe("Vergleichsdaten edelmetalle", () => {
     // innerhalb von 0,04 Punkten; Smartbroker+ steht damit auf Platz 3, Elias' Wunsch „Smartbroker vorne“ ist offen und wird nicht erzwungen.
     // Regel 14 (Elias VG5-06, 25.11.2026): „Smart Broker hat doch alle Edelmetalle … Da kann Smart Broker bei Edelmetall auf 1.“
     // VG21-03 (Elias, 02.12.2026): S Broker 1, Smartbroker+ 2, Traders Place 3, alle drei 4,7 (Regel 18); danach Trading 212 nach Note.
-    expect(gerankt.slice(0, 4).map((b) => b.anbieter.name)).toEqual(["S Broker", "Smartbroker+", "Traders Place", "Trading 212"]);
+    // Regel 20 (07.12.2026): keine feste Spitze und keine feste Note mehr. Nach Royal Mint entscheidet die genaue Note; Platz 1 darf nur vorgezogen sein, wenn ein Kredit ab Start ihn sperrt.
+    const mitRm = gerankt.filter((b) => String(b.anbieter.werte.royalMint).startsWith("ja"));
+    mitRm.slice(2).forEach((b, i) => expect(b.note, `${b.anbieter.id} nach ${mitRm[i + 1].anbieter.id}`).toBeLessThanOrEqual(mitRm[i + 1].note));
+    for (const b of gerankt) expect("noteGerechnet" in b, b.anbieter.id).toBe(false);
   });
 
   it("hat für jede Zeile der Seite einen Wert aus dem Depot-Vergleich oder der Zählung", () => {

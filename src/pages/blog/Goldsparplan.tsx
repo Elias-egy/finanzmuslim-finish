@@ -198,7 +198,7 @@ const EINTRAEGE = SPAR_DEPOTS.map((b, i) => {
       </>,
       ...(zins ? [zins] : []),
     ] as ReactNode[],
-    passtZu: z?.kauf?.startsWith("0€") ? "Wer ohne Ordergebühr kaufen will." : b.platz === 1 ? "Wer Gold-ETC und ETFs im selben Depot kaufen will." : `Wer schon bei ${a.name} ein Depot hat.`,
+    passtZu: z?.kauf?.startsWith("0€") ? "Wer ohne Ordergebühr kaufen will." : i === 0 ? "Wer Gold-ETC und ETFs im selben Depot kaufen will." : `Wer schon bei ${a.name} ein Depot hat.`,
     punkte: [
       <>
         Sparplan auf den Royal-Mint-ETC laut {extern(sp.beleg.url, portalName(sp.beleg.url))}, Stand {sp.beleg.stand}

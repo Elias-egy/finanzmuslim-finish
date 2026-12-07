@@ -5,6 +5,7 @@ import AnbieterLogo from "@/components/AnbieterLogo";
 import { hatLogos, logosFuer } from "@/lib/anbieterLogos";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { FLATEX_RISIKO, istFlatexLink } from "@/data/flatexHinweise";
+import { istPartnerWeg } from "@/lib/anbieterZiel";
 
 export type EmpfehlungsBoxProps = {
   /** Zum Beispiel "Depot" oder "Girokonto". */
@@ -67,16 +68,25 @@ const EmpfehlungsBox = ({
         {angebot && (
           <p className="mt-3 border-l-2 border-primary pl-4 text-[16px] font-semibold text-foreground">{angebot}</p>
         )}
-        <p className="mt-5 text-[13px] text-muted-foreground">
-          Werbung. Für dich entstehen keine Mehrkosten.
-        </p>
-        <Link
-          to={linkZiel ?? "/vergleiche"}
-          rel={linkZiel?.startsWith("/out/") ? "sponsored nofollow" : undefined}
-          className="btn-primary mt-2"
-        >
-          Zu {anbieter}
-        </Link>
+        {/* Regel 20 (07.12.2026): „Werbung“ und `sponsored` nur beim Partnerweg (/out/). Ein normaler Link zur Seite des Anbieters trägt keins von beiden. */}
+        {istPartnerWeg(linkZiel) && (
+          <p className="mt-5 text-[13px] text-muted-foreground">
+            Werbung. Für dich entstehen keine Mehrkosten.
+          </p>
+        )}
+        {linkZiel && /^https?:\/\//i.test(linkZiel) ? (
+          <a href={linkZiel} target="_blank" rel="nofollow noopener" className="btn-primary mt-5">
+            Zu {anbieter}
+          </a>
+        ) : (
+          <Link
+            to={linkZiel ?? "/vergleiche"}
+            rel={istPartnerWeg(linkZiel) ? "sponsored nofollow" : undefined}
+            className={istPartnerWeg(linkZiel) ? "btn-primary mt-2" : "btn-primary mt-5"}
+          >
+            Zu {anbieter}
+          </Link>
+        )}
         {/* VG21: Besucher aus Österreich bekommen zusätzlich den Knopf zum Vergleich ihres Landes (Plan Schritt 8a). */}
         <LandKnopf ziel={fertigeVergleiche[kategorie]} className="mt-3" />
         {istFlatexLink(linkZiel) && (

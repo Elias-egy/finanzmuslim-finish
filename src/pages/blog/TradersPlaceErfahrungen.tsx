@@ -97,7 +97,14 @@ const note = (id: string) => String(depotNote.get(id) ?? "").replace(".", ",");
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 const TP_LOGO = { id: tp.id, name: tp.name, domain: tp.domain };
 const SCHLUSS = { titel: "Das Depot auf Platz 1 meines Vergleichs", knopfText: "Ich möchte starten", ziel: NR_EINS.link!, partner: true };
-const ALTERNATIVEN = [topDrei()[0], topDrei()[1], topDrei()[2]].map((t) => t.anbieter);
+/**
+ * Die drei vorderen Anbieter mit Partnerlink außer Traders Place selbst, mit ihrem echten Platz im Vergleich. Seit 07.12.2026 (Regel 20) steht Traders Place nach Formel
+ * unter den ersten Plätzen; ein Aufruf zu ihm selbst gibt es auf dieser Seite nie. Plätze ohne Partnerlink (Trading 212) kommen als Platz vor, nicht als Aufruf.
+ */
+const ALTERNATIVEN = depotReihe
+  .filter((a) => a.link && a.id !== TP_ID)
+  .slice(0, 3)
+  .map((a) => ({ anbieter: a, platz: depotReihe.findIndex((x) => x.id === a.id) + 1 }));
 
 const w = (a: RohAnbieter, feld: string) => String(a.werte[feld] ?? "");
 /** „0,95€ je Order unter 500€“ wird „0,95 € je Order unter 500 €“. */
@@ -591,7 +598,7 @@ const TradersPlaceErfahrungen = () => (
         <H2 id={H.alternativen.id}>{H.alternativen.text}</H2>
         <Fliesstext>
           <p>
-            Auf Platz 1 meines Vergleichs steht <NameLink anbieter={ALTERNATIVEN[0]} />, auf Platz 2 <NameLink anbieter={ALTERNATIVEN[1]} /> und auf Platz 3 <NameLink anbieter={ALTERNATIVEN[2]} />. Traders Place folgt auf Platz {TP_PLATZ}.
+            Auf Platz {ALTERNATIVEN[0].platz} meines Vergleichs steht <NameLink anbieter={ALTERNATIVEN[0].anbieter} />, auf Platz {ALTERNATIVEN[1].platz} <NameLink anbieter={ALTERNATIVEN[1].anbieter} /> und auf Platz {ALTERNATIVEN[2].platz} <NameLink anbieter={ALTERNATIVEN[2].anbieter} />. Traders Place liegt auf Platz {TP_PLATZ}.
           </p>
           {NR_ETF ? (
             <p>

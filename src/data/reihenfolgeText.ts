@@ -2,7 +2,8 @@
  * Ein Wortlaut für „Wie entsteht die Reihenfolge?“ im Depot- und Girokonto-Vergleich, auf der Methodik-Seite und im
  * Satz über der Liste. Pflicht nach UWG § 5b Abs. 2 (Hauptkriterien und Gewichte einer Rangliste nennen) und Anhang
  * Nr. 11a (bezahlte bessere Platzierung nie ohne Hinweis). Seit 25.11.2026 (Elias VG5-05) zählt die Note nur Halal-Merkmale
- * und Kosten, je zur Hälfte; das Kriterium „Bei meinen Lesern beliebt“ ist raus und steht nirgends mehr im Text.
+ * und Kosten, je zur Hälfte; das Kriterium „Bei meinen Lesern beliebt“ ist raus. Stand 07.12.2026 (Regel 20): Hauptkriterien und Gewichte sind genannt, Provision und Partnerlink
+ * zählen für Note und Platz nie, keine Spitze und keine Note ist von Hand gesetzt.
  */
 
 /**
@@ -13,44 +14,17 @@ export const HALAL_EXTRA_SATZ =
   "Dazu kommt das Halal-Extra: Wer ein Halal-Angebot hat, das es in unserem Vergleich höchstens bei zwei Anbietern gibt, bekommt 0,5 Punkte auf die Note. Heute ist das die KT Bank mit Islamic Banking. Ob ein Anbieter uns Provision zahlt, zählt dafür nicht.";
 
 /**
- * Regel 13 der Rangfolge (Elias VG5-03, 24.11.2026): Die ersten Plätze im Depot legt Elias selbst fest. Das muss der Leser
- * erfahren (UWG § 5b Abs. 2: Hauptkriterien der Rangliste nennen), sonst stimmt der Satz „In jeder Gruppe zählt die Note“ nicht.
+ * Regel 20 der Rangfolge (Elias, 07.12.2026, SEO115-07, „mach die Rangfolge oder mach die Methodik so und gib an, dass sie komplett unabhängig ist“):
+ * Die Reihenfolge rechnet die Seite allein aus den Daten. Der Satz steht über jeder Liste, in jeder Antwort auf „Wie entsteht die Reihenfolge?“ und auf der
+ * Methodik-Seite. Er ist wahr, weil `src/lib/unabhaengig.test.ts` jede Liste mit und ohne Partnerlinks rechnet und dieselbe Reihenfolge verlangt.
+ * Die früheren Sätze „lege ich selbst fest“ (Regeln 13 bis 18) sind weg.
  */
-export const SPITZE_SATZ_DEPOT =
-  "Die ersten sieben Plätze und ihre Noten lege ich selbst fest. Alle anderen Depots rechnet die Seite nach Halal-Merkmalen und Kosten.";
-
-/**
- * Regel 15 und 18 der Rangfolge (Elias, 25.11. und 02.12.2026): Die ersten drei Plätze im Girokonto (norisbank, BBBank, Consorsbank) und ihre Noten
- * legt Elias selbst fest. Gleiche Pflicht wie beim Depot: Der Leser erfährt es über der Liste.
- */
-export const SPITZE_SATZ_GIRO =
-  "Die ersten drei Plätze und ihre Noten lege ich selbst fest. Alle anderen Konten rechnet die Seite nach Halal-Merkmalen und Kosten.";
-
-/**
- * Regel 18 der Rangfolge (Elias VG21-03, 02.12.2026): Im Edelmetall-Vergleich legt Elias die ersten drei Plätze und ihre Noten selbst fest, alle anderen
- * Depots zeigen höchstens dieselbe Note. Der Leser erfährt es über der Liste (UWG § 5b Abs. 2).
- */
-export const SPITZE_SATZ_EDELMETALL =
-  "Die ersten drei Plätze und ihre Noten lege ich selbst fest. Alle anderen Depots rechnet die Seite nach Halal-Anlagen und Kosten pro Kauf, keines steht über diesen Noten.";
-
-/** Regel 18 der Rangfolge: Im ETF-Sparplan-Vergleich stehen die ersten Plätze in eigener Reihenfolge (S Broker, flatex, Traders Place, Smartbroker+). */
-export const SPITZE_SATZ_SPARPLAN =
-  "Die ersten sechs Plätze und ihre Noten lege ich selbst fest. Alle anderen Depots rechnet die Seite nach Halal-Merkmalen und Kosten.";
-
-/** Regel 18 der Rangfolge: Bei Krypto legt Elias die Note von Bitvavo selbst fest. */
-export const SPITZE_SATZ_KRYPTO = "Die Note von Bitvavo lege ich selbst fest. Alle anderen Anbieter rechnet die Seite nach Halal-Merkmalen und Kosten.";
+export const UNABHAENGIG_SATZ = "Kein Platz und keine Note setzen wir von Hand. Ob ein Anbieter uns Provision zahlt, ändert weder seine Note noch seinen Platz.";
 
 /** Der Satz über der Liste, vor dem Link zur Methodik. */
 export const sortiertSatz = (was?: "Depot" | "Girokonto" | "Sparplan"): string =>
-  (was === "Depot"
-    ? `${SPITZE_SATZ_DEPOT} `
-    : was === "Girokonto"
-      ? `${SPITZE_SATZ_GIRO} `
-      : was === "Sparplan"
-        ? `${SPITZE_SATZ_SPARPLAN} `
-        : "") +
   "Zuerst stehen Angebote, bei denen wir beim Anbieter geprüft haben, dass es ohne Zinsen geht, danach die mit offener Zins-Frage, ganz hinten, wer Zinsen zahlt. " +
-  `Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte${was === "Girokonto" ? `, ${HALAL_EXTRA_KURZ}` : ""}. Was wir an einem Angebot verdienen, zählt nie.`;
+  `Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte${was === "Girokonto" ? `, ${HALAL_EXTRA_KURZ}` : ""}. ${UNABHAENGIG_SATZ}`;
 
 /** Antwort auf „Wie entsteht die Reihenfolge?“. */
 export const reihenfolgeAntwort = (was: "Depot" | "Konto" | "Sparplan"): string => {
@@ -59,18 +33,14 @@ export const reihenfolgeAntwort = (was: "Depot" | "Konto" | "Sparplan"): string 
     "Die Note besteht zur Hälfte aus Halal-Merkmalen und zur Hälfte aus Kosten und Konditionen.",
     `Jedes Halal-Merkmal prüfen wir beim Anbieter.`,
     HALAL_EXTRA_SATZ,
-    ...(depot
-      ? [
-          "Ein Halal-ETF zählt doppelt so viel wie ein Sukuk oder ein Edelmetall, Royal Mint Gold zählt wie ein ETF. Räumt dir ein Depot ab Start einen Kredit ein, zählen die Halal-Merkmale 10 % weniger.",
-        ]
-      : []),
-    `Wie viel wir an einem ${depot ? "Depot" : "Konto"} verdienen, zählt nie.`,
-    was === "Depot" ? SPITZE_SATZ_DEPOT : was === "Sparplan" ? SPITZE_SATZ_SPARPLAN : SPITZE_SATZ_GIRO,
-    `Die Liste steht in drei Gruppen: zuerst alle ${depot ? "Depots" : "Konten"}, bei denen wir beim Anbieter geprüft haben, dass dein Guthaben ohne Zinsen liegt oder sich der Zins abschalten lässt, danach alle, bei denen der Anbieter dazu nichts schreibt („Offen“), ganz hinten, wer Zinsen zahlt, die sich nicht abschalten lassen. In jeder Gruppe zählt die Note, die du siehst. Bei gleicher Note steht zuerst, was du über unseren Link eröffnen kannst.`,
-    "Was nicht beim Anbieter geprüft ist, zählt 0 Punkte und wird nie geschätzt.",
     depot
-      ? "Platz 1 bekommt nur ein Depot ohne Zinsen ab Start, das du über unseren Link eröffnen kannst. Auch Platz 2 steht bei einem Depot mit unserem Link, wenn es ein zweites gibt, bei dem wir geprüft haben, dass der Zins aus ist oder sich abschalten lässt; alle übrigen stehen nach Note."
-      : "Platz 1 bekommt nur ein Konto, das ohne Zinsen, ohne Dispo und ohne Kartenkredit startet und das du über unseren Link eröffnen kannst. Auch Platz 2 steht bei einem Konto mit unserem Link, wenn es ein zweites gibt, bei dem wir geprüft haben, dass der Zins aus ist oder sich abschalten lässt; alle übrigen stehen nach Note.",
+      ? "Ein Halal-ETF zählt doppelt so viel wie ein Sukuk oder ein Edelmetall, Royal Mint Gold zählt wie ein ETF. Räumt dir ein Depot ab Start einen Kredit ein, zählen die Halal-Merkmale 10 % weniger."
+      : "Räumt dir ein Girokonto ab Start einen Dispo ein, den du abschalten kannst, zählen die Halal-Merkmale 10 % weniger.",
+    `Die Liste steht in drei Gruppen: zuerst alle ${depot ? "Depots" : "Konten"}, bei denen wir beim Anbieter geprüft haben, dass dein Guthaben ohne Zinsen liegt oder sich der Zins abschalten lässt, danach alle, bei denen der Anbieter dazu nichts schreibt („Offen“), ganz hinten, wer Zinsen zahlt, die sich nicht abschalten lassen. In jeder Gruppe zählt die Note, die du siehst.`,
+    depot ? "Bei gleicher Note steht zuerst das Depot mit dem größeren Halal-Teil." : "Bei gleicher Note entscheidet die genaue Note vor dem Runden.",
+    "Was nicht beim Anbieter geprüft ist, zählt 0 Punkte und wird nie geschätzt.",
+    depot ? "Platz 1 bekommt nur ein Depot ohne Zinsen ab Start." : "Platz 1 bekommt nur ein Girokonto, das ohne Zinsen, ohne Dispo und ohne Kartenkredit startet.",
+    UNABHAENGIG_SATZ,
   ].join(" ");
 };
 
@@ -78,18 +48,10 @@ export const reihenfolgeAntwort = (was: "Depot" | "Konto" | "Sparplan"): string 
  * Geschäftskonto (VG2, 23.11.2026): Die Note besteht je zur Hälfte aus Halal-Merkmalen und Kosten. „Bei meinen Lesern beliebt“
  * gibt es hier nicht, weil es keine Eröffnungen über unsere Links gibt. Fehlt es in der Rechnung, steht es auch nicht im Text.
  */
-/**
- * Regel 17 der Rangfolge (Elias VG20-01, 01.12.2026): Die ersten drei Plätze im Geschäftskonto und die Noten von Accountable, Vivid und
- * N26 legt Elias selbst fest. Gleiche Pflicht wie beim Depot (UWG § 5b Abs. 2): Der Leser erfährt es über der Liste.
- */
-export const SPITZE_SATZ_GESCHAEFT =
-  "Die ersten drei Plätze und die Noten von Accountable, Vivid und N26 lege ich selbst fest. Alle anderen Konten rechnet die Seite nach Halal-Merkmalen und Kosten.";
-
 export const sortiertSatzGeschaeft = (): string =>
-  `${SPITZE_SATZ_GESCHAEFT} ` +
   "Jeder Tarif steht auf einem eigenen Platz. " +
   "Zuerst stehen Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt, danach die mit offener Zins-Frage, ganz hinten, wer Zinsen zahlt. " +
-  `Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte, ${HALAL_EXTRA_KURZ}. Was wir an einem Konto verdienen, zählt nie.`;
+  `Innerhalb jeder Gruppe zählt unsere Note: Halal-Merkmale und Kosten je zur Hälfte, ${HALAL_EXTRA_KURZ}. ${UNABHAENGIG_SATZ}`;
 
 export const reihenfolgeAntwortGeschaeft = (): string =>
   [
@@ -98,9 +60,8 @@ export const reihenfolgeAntwortGeschaeft = (): string =>
     HALAL_EXTRA_SATZ,
     "Zu den Kosten zählen Kontoführung, Buchungen, Bargeld, Debitkarte, Unterkonten, Buchhaltung und Einlagensicherung, wie bei Finanzfluss gewichtet, ohne Tagesgeld.",
     "Zinsen, Aktionszinsen und Renditen von Geldmarktfonds zählen nie als Vorteil.",
-    "Wie viel wir an einem Konto verdienen, zählt für die gerechnete Note nie.",
-    SPITZE_SATZ_GESCHAEFT,
     "Jeder Tarif steht auf einem eigenen Platz, auch mehrere Tarife desselben Anbieters.",
-    "Die Liste steht in drei Gruppen: zuerst alle Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt, danach alle, bei denen der Anbieter dazu nichts Ausdrückliches schreibt („Offen“), ganz hinten, wer Zinsen auf das Guthaben zahlt. In jeder Gruppe entscheidet die Note. Nur die ersten beiden Plätze stehen bei Konten mit unserem Link, wenn es einen zweiten gibt, bei dem wir den Zins geprüft haben; alle übrigen stehen nach Note.",
+    "Die Liste steht in drei Gruppen: zuerst alle Konten, bei denen wir beim Anbieter geprüft haben, dass das Hauptkonto keinen Guthabenzins zahlt, danach alle, bei denen der Anbieter dazu nichts Ausdrückliches schreibt („Offen“), ganz hinten, wer Zinsen auf das Guthaben zahlt. In jeder Gruppe entscheidet die Note.",
     "Was der Anbieter bei Dispo oder Karte nicht ausdrücklich schreibt, zählt als nicht erfüllt, bis wir es beim Anbieter geprüft haben.",
+    UNABHAENGIG_SATZ,
   ].join(" ");

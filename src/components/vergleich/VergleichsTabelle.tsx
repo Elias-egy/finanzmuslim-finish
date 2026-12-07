@@ -16,6 +16,7 @@ import { hatEinzelheiten, type VergleichsSpalte, type VergleichsZeile } from "./
 import { istMindestens } from "@/lib/platzAnsicht";
 import { flatexWertHinweis } from "@/data/flatexHinweise";
 import { stilVon } from "./karteStil";
+import { normalerLinkVorn } from "@/lib/anbieterZiel";
 import { WeitereTarife } from "./WeitereTarife";
 
 /** Klassen ohne leere Teile und doppelte Leerzeichen zusammensetzen. Bewusst nicht `cn` (tailwind-merge): das würde sich
@@ -178,7 +179,7 @@ export const VergleichsTabelle = ({
     "sticky left-0 z-20 flex min-h-[60px] items-center border-b border-r border-border bg-card px-3 py-2 text-[13px] text-foreground";
   const angebot = (s: VergleichsSpalte) => (
     <div className="w-full">
-      <AngebotsKnopf link={s.link} abgeraten={s.abgeraten} inTabelle />
+      <AngebotsKnopf link={s.link} abgeraten={s.abgeraten} inTabelle normal={normalerLinkVorn(s)} />
       {!s.abgeraten && <BonusSchild anbieterId={s.id} />}
     </div>
   );

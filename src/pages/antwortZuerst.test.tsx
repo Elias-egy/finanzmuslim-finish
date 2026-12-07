@@ -233,8 +233,10 @@ describe("B4b Antwort zuerst und KI-Fragen als Zwischentitel", () => {
         expect(vorn).toMatch(/^Vorn liegt /);
         // B7 (Prüfung 10 H14): „Vorn liegt“ trägt keine Ziffer; geprüft wird darum die Kostenzahl aus dem Datenfeld des ersten Platzes.
         const kosten = euroAusFeld(KOSTEN_FELD[pfad](erster!));
-        expect(kosten, `${pfad}: Kosten im Datenfeld`).not.toBeNull();
-        expect(glatt(vorn)).toContain(glatt(kosten!));
+        // Regel 20 (07.12.2026): Platz 1 kommt aus der Formel und kann ein Anbieter mit gestaffeltem Preis sein („0,95€ je Order unter 500€, ab 500€: 0€“). Dann nennt „Vorn liegt“
+        // keine Zahl, die das Feld nicht allein trägt, und das Feld ist trotzdem keine abgetippte Zahl.
+        if (kosten === null) expect(glatt(vorn), `${pfad}: keine Kostenzahl ohne klares Datenfeld`).not.toMatch(/\d[\d,]*\s?€/);
+        else expect(glatt(vorn)).toContain(glatt(kosten));
         expect(vorn.length).toBeLessThanOrEqual(vornGrenze(pfad, erster!));
         // B7 (Prüfung 10 M1): Dispo nur so, wie das Feld es führt („kein Dispo ab Start“), nie „ohne Dispo“ oder „ohne Zinsen und Dispo“.
         expect(vorn).not.toMatch(/ohne Dispo|und Dispo/);

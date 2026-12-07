@@ -12,6 +12,17 @@ import { findStartPartner } from "@/data/investmentStart";
 import { ZURUECKGESTELLT } from "@/data/land/zurueckgestellt";
 import { landFreigegeben, landVergleich } from "@/data/land";
 import Vergleiche from "@/pages/Vergleiche";
+import { rangfolge } from "@/lib/rangfolge";
+import { festeOrdnung } from "@/lib/landRangfolge";
+import { DEPOT_FINANZ_MAX } from "@/data/finanzMax";
+import { finanzMaxFuerLand } from "@/data/land/landTexte";
+
+/** Die Nummer 1 der Österreich-Liste nach Formel (Regel 20, 07.12.2026), kein Name fest: dieselbe Rechnung wie die Seite. */
+const siegerAt = (pfad: string, kategorie: "depot" | "edelmetall") => {
+  const liste = landVergleich("at", pfad)!;
+  const rang = rangfolge(liste.anbieter, kategorie, { finanzMax: finanzMaxFuerLand(DEPOT_FINANZ_MAX, "at"), anteilN: liste.anteilN });
+  return liste.anbieter.find((a) => a.id === festeOrdnung(liste.anbieter, kategorie, rang).siegerId)!;
+};
 
 beforeAll(() => {
   // jsdom kennt ResizeObserver und IntersectionObserver nicht; die Vergleichstabelle braucht ihn nur zum Messen der Wischstelle.
@@ -127,7 +138,7 @@ describe("Nummer 1 in Österreich (DACH1, Prüfung S-1)", () => {
     expect(container.querySelector('[data-steuer-hinweis="at"]')).toBeNull();
     expect(vergleichsText(container)).not.toContain("Steuer einmal im Jahr selbst angeben");
     const kasten = container.querySelector('section[aria-label="Bestes Halal-Depot"]');
-    expect(kasten?.textContent).toContain("Traders Place");
+    expect(kasten?.textContent).toContain(siegerAt("/vergleich/depot", "depot").name);
     expect(kasten?.textContent).not.toMatch(/Steuer/);
     // Die Zeile der Tabelle trägt für jedes der 13 Depots ein Zeichen „ja“ oder „nein“, passend zu `kapest` der Daten.
     const label = [...container.querySelectorAll("span")].find((e) => e.textContent === "Steuereinfach (KESt wird abgeführt)")!;
@@ -190,10 +201,11 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
     const { container } = zeige("/at/vergleich/depot", <VergleichDepot />);
     // Kasten „Bestes Halal-Depot“ wie in Deutschland: Zähler statt Namen, Depotgebühr und Kosten pro Order.
     const kasten = container.querySelector('section[aria-label="Bestes Halal-Depot"]')!.textContent!;
-    expect(kasten).toContain("Halal-ETFs und Fonds5 von 6");
-    expect(kasten).toContain("Sukuk1 von 1");
-    expect(kasten).toContain("Depotgebühr (Jahr)0 €");
-    expect(kasten).toContain("Kosten pro Orderab 0,95 €");
+    const sieger = siegerAt("/vergleich/depot", "depot");
+    expect(kasten).toContain(`Halal-ETFs und Fonds${sieger.werte.halalEtfsFonds}`);
+    expect(kasten).toContain(`Sukuk${sieger.werte.halalSukuk}`);
+    expect(kasten).toContain("Depotgebühr (Jahr)");
+    expect(kasten).toMatch(/Kosten pro Order(ab )?\d/);
     expect(container.textContent).toContain("8 von 8");
     for (const alt of ["Alle 4 Halal-ETFs", "3 Halal-ETFs", "2 Halal-ETFs", "nicht kaufbar"]) expect(container.textContent, alt).not.toContain(alt);
     expect(container.textContent).not.toMatch(/von 4(?!\d)|bestätigt|mind\./);

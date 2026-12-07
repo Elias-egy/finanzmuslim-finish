@@ -86,7 +86,8 @@ describe("/blog/goldsparplan", () => {
     expect(t.length).toBeLessThan(300);
     const anzahl = GERANKT.filter((b) => b.anbieter.haus && sparHaeuser.has(b.anbieter.haus)).length;
     expect(t).toContain(`laut Portalen ${anzahl} von ${edelmetallAnzeige.length} Depots als Sparplan, vorn liegt ${NR1.name}.`);
-    expect(NR1.name).toBe("S Broker");
+    // Seit 07.12.2026 (Regel 20) kein fester Name: Platz 1 im Edelmetalle-Vergleich ist, wen die Formel vorn sieht.
+    expect(NR1.id).toBe(GERANKT[0].anbieter.id);
     const zweite = text(c).querySelectorAll("p")[1];
     expect(zweite.querySelector(`a[href="/vergleich/edelmetalle"]`)!.textContent).toBe(ANKER_VERGLEICH["/vergleich/edelmetalle"]);
     expect(nb(zweite.textContent)).toContain(`Hier geht es um den Sparplan. Gold kaufen im Ganzen und alle ${edelmetallAnzeige.length} Depots für Gold: `);

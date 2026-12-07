@@ -25,6 +25,9 @@ import {
 } from "./bausteine2";
 import { GOOGLE_QUELLE, INSTAGRAM, YOUTUBE } from "./bausteine";
 import { depotAnzahl } from "@/data/depotRatgeber";
+import { depotAnzeige } from "@/data/anzeige/depot";
+import { DEPOT_FINANZ_MAX } from "@/data/finanzMax";
+import { werteAus } from "@/lib/vergleichAssistent";
 import { festeRouten, nichtIndexiert } from "@/data/routen";
 
 describe("bausteine2: Fragen mit Absätzen und Links, Das Wichtigste, Schluss-Aufruf", () => {
@@ -309,7 +312,13 @@ describe("bausteine2: Fragen mit Absätzen und Links, Das Wichtigste, Schluss-Au
     const c = aufruf(<AufrufBlock variante="c3" />);
     expect(c.textContent).toContain(`Aus unserem Depot-Vergleich mit ${depotAnzahl} Depots`);
     expect(c.querySelectorAll('[data-variante="c3"] ol > li').length).toBe(3);
-    expect(topDreiSeite().map((k) => k.out)).toEqual(["s-broker", "smartbroker", "flatex"]);
+    // Seit 07.12.2026 (Regel 20): die ersten drei Depots mit Partnerweg in der Reihenfolge der Formel, kein Name fest.
+    expect(topDreiSeite().map((k) => k.out)).toEqual(
+      werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] })
+        .passt.filter((t) => !t.kredit && t.anbieter.link)
+        .slice(0, 3)
+        .map((t) => t.anbieter.link!.replace(/^\/out\//, "").split("?")[0]),
+    );
     expect(topDreiSeite().map((k) => k.id)).toEqual(BROKER_PLAETZE.map((k) => k.id));
   });
 

@@ -20,7 +20,7 @@ describe("Österreich-Match (VG21)", () => {
     expect(naechsteFrage({ ziel: "invest" }, "a", "at")).toBe(naechsteFrage({ ziel: "invest" }, "a", "de"));
   });
 
-  it("Platz 1 kommt aus der festen Rangfolge der Liste, nie fest eingetragen, und hat einen aktiven -at-Link", () => {
+  it("Platz 1 kommt aus der Rangfolge der Liste (Formel), nie fest eingetragen, und hat einen aktiven -at-Link", () => {
     for (const [a, pfad, kat] of [
       [konto, "/vergleich/girokonto", "girokonto"],
       [depot, "/vergleich/depot", "depot"],
@@ -29,8 +29,17 @@ describe("Österreich-Match (VG21)", () => {
       const e = landErgebnis(a, "homepage", "a", "at")!;
       expect(e, pfad).not.toBeNull();
       const liste = landVergleich("at", pfad)!;
-      const fest = festeOrdnung(liste.anbieter, liste.reihenfolge!, kat, rangfolge(liste.anbieter, kat, { anteilN: liste.anteilN }));
-      expect(e.anbieter.id).toBe(fest.siegerId);
+      const fest = festeOrdnung(liste.anbieter, kat, rangfolge(liste.anbieter, kat, { anteilN: liste.anteilN }));
+      // Der Check nennt den ersten Eintrag der Reihenfolge der Seite (Formel, Regel 20), den er mit aktivem Partnerlink im Land verlinken kann; Platz 1 der
+      // Seite geht vor, wenn er einen hat. Hat er keinen (Smartbroker+ in Österreich), rückt der nächste nach: Das ist die Grenze des Checks, nicht der Rangfolge.
+      const verlinkbar = [...liste.anbieter]
+        .sort((x, y) => fest.platz.get(x.id)! - fest.platz.get(y.id)!)
+        .filter((a) => {
+          const k = a.link?.match(/^\/out\/([^/?]+)/)?.[1];
+          return Boolean(k && k.endsWith("-at") && findPartnerLink(k)?.aktiv) && !a.abgeraten && a.werte.zinsfreiAbStart === "gut";
+        });
+      const erwartet = verlinkbar.find((a) => a.id === fest.siegerId) ?? verlinkbar[0];
+      expect(e.anbieter.id).toBe(erwartet.id);
       expect(e.anbieter.id).toMatch(/-at$/);
       expect(e.anbieter.out).toMatch(/-at$/);
       expect(findPartnerLink(e.anbieter.out)?.aktiv).toBe(true);

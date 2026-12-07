@@ -45,14 +45,18 @@ describe("Broker-Freebie: Seite und Messung", () => {
     expect(ereignis).toHaveBeenCalledWith("freebie_ende", expect.objectContaining({ wort: "broker-vergleich" }));
   });
 
-  it("führt mit dem Vergleich ein und gibt am Ende die freie Wahl: S Broker, Smartbroker+, flatex wie im Depot-Vergleich (GB1, VG23)", () => {
+  it("führt mit dem Vergleich ein und gibt am Ende die freie Wahl: die ersten drei Depots mit Partnerweg in der Reihenfolge des Depot-Vergleichs (GB1, VG23; seit 07.12.2026 nach Formel)", () => {
     const { container } = zeige();
     expect(container.querySelector("[data-broker-versprechen] a")).toBeNull();
     const wahl = container.querySelector("[data-broker-wahl]")!;
     const karten = [...wahl.querySelectorAll("[data-broker-karte]")].map((k) => k.getAttribute("data-broker-karte"));
-    expect(karten).toEqual(["s-broker", "smartbroker", "flatex"]);
+    // Regel 20 (07.12.2026): Die Reihenfolge ist die der Formel, nicht fest. Die Karten sind die ersten drei Depots mit Partnerweg, weil die Seite zu Partnerangeboten führt.
+    const plaetze = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] })
+      .passt.filter((t) => !t.kredit && t.anbieter.link)
+      .slice(0, 3);
+    expect(karten).toEqual(plaetze.map((t) => t.anbieter.link!.replace(/^\/out\//, "").split("?")[0]));
     expect(wahl.querySelector('[data-broker-karte="s-broker"] a')!.getAttribute("href")).toBe("/out/s-broker?src=bvsbd");
-    expect(wahl.querySelector('[data-broker-karte="flatex"] a')!.getAttribute("href")).toBe("/out/flatex?src=bvfx");
+    if (karten.includes("flatex")) expect(wahl.querySelector('[data-broker-karte="flatex"] a')!.getAttribute("href")).toBe("/out/flatex?src=bvfx");
     // Elias 03.12.2026: „Scalable nicht“, keine Honorable Mention mehr, kein Scalable-Link und kein Name auf der Seite.
     expect(wahl.querySelector("[data-broker-weitere]")).toBeNull();
     expect(container.querySelector('a[href*="scalable"]')).toBeNull();
@@ -62,7 +66,10 @@ describe("Broker-Freebie: Seite und Messung", () => {
   it("zeigt die Order als Grundpreis ohne „ab“ und nennt den Kreditrahmen nur bei flatex", () => {
     const { container } = zeige();
     const zeile = [...container.querySelectorAll("tr")].find((t) => t.textContent?.startsWith("Order ab"))!;
-    expect([...zeile.querySelectorAll("td")].map((t) => t.textContent)).toEqual(["0,95 €", "1 €", "5,90 €"]);
+    const preise = [...zeile.querySelectorAll("td")].map((t) => t.textContent ?? "");
+    expect(preise).toHaveLength(3);
+    // Grundpreis je Order, nie „ab“ und nie ein Staffelzusatz.
+    for (const p of preise) expect(p).toMatch(/^\d+(,\d+)?\s?€$/);
     expect(container.querySelector("[data-broker-regeln]")!.textContent).toMatch(/flatex lehnst du den Kreditrahmen ab/);
   });
 

@@ -84,6 +84,14 @@ const WieIchGeldVerdiene = () => (
                   keine Mehrkosten. Du kannst jedes Depot und Konto jederzeit auch direkt
                   beim Anbieter eröffnen, dann bekomme ich nichts.
                 </p>
+                {/* SEO115 (Elias 07.12.2026, Regel 20 in rangfolge.ts): Die Reihenfolge hängt nicht an der Provision; der Test unabhaengig.test.ts belegt es. */}
+                <p className="mt-3 text-muted-foreground leading-relaxed">
+                  Ob ein Anbieter mir Provision zahlt, ändert weder seine Note noch seinen Platz im Vergleich. Wie die Reihenfolge entsteht, steht in der{" "}
+                  <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
+                    Methodik
+                  </Link>
+                  .
+                </p>
               </div>
             </div>
           </li>

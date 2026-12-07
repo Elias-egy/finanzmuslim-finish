@@ -56,6 +56,9 @@ describe("Islamic-Konto (KT Bank)", () => {
     const ohne = rangfolge(ohneMerkmal(girokontoAnzeige), "girokonto", { finanzMax: GIRO_FINANZ_MAX }).gerankt;
     expect(mit.map((b) => [b.anbieter.id, b.platz, b.note])).toEqual(ohne.map((b) => [b.anbieter.id, b.platz, b.note]));
     // VL1 (06.12.2026): Halal-Extra +0,5 (3,78 auf 4,28), die KT Bank steht in der Gruppe 4,2 statt auf Platz 40 („Es bleibt trotzdem hinten“ ersetzt).
-    expect(mit.find((b) => b.anbieter.id === "kt-bank-girokonto")!.platz).toBe(19);
+    // Seit 07.12.2026 (Regel 20) ohne feste Spitze und feste Noten: Platz 17 statt 19, gerechnet aus derselben Formel für alle.
+    const kt = mit.find((b) => b.anbieter.id === "kt-bank-girokonto")!;
+    expect(kt.note).toBe(4.28);
+    expect(kt.platz).toBe(17);
   });
 });

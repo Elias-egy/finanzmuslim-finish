@@ -64,6 +64,7 @@ import {
 } from "@/data/giroRatgeber";
 import { beitragName } from "@/data/wissenBeitraege";
 import { giroKurzGesagt, giroPasstZuReihe, giroWasPasst } from "@/data/zitierbar";
+import { normalerLink } from "@/lib/anbieterZiel";
 
 /** „A, B und C“ */
 const reihe = (namen: string[]) =>
@@ -763,9 +764,9 @@ export const GiroRatgeber = ({
             Für die meisten reicht ein Konto mit 0 € Kontoführung, einer kostenlosen Karte und ohne Dispo ab Start. Welches
             das für dich ist, hängt vor allem an deinem Geldeingang und deinem Alter.
           </RText>
-          {sieger.link && sieger.werte.zinsfreiAbStart !== "schlecht" && (
+          {(sieger.link || normalerLink(sieger)) && sieger.werte.zinsfreiAbStart !== "schlecht" && (
             <div className="mt-6 max-w-sm">
-              <AngebotsKnopf link={sieger.link} />
+              <AngebotsKnopf link={sieger.link} normal={normalerLink(sieger)} />
             </div>
           )}
         </>

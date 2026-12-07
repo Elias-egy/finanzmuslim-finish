@@ -56,6 +56,7 @@ import { FaqAntwort } from "./FaqAntwort";
 import { depotKiFragen } from "@/data/kiFragen";
 import { beitragName } from "@/data/wissenBeitraege";
 import { depotKurzGesagt, depotPasstZuReihe, depotWasPasst } from "@/data/zitierbar";
+import { normalerLink } from "@/lib/anbieterZiel";
 
 /* B4b: Fragen, wie Leute sie einer KI stellen (ki-fragen-kaufnah.tsv Nr. 3, 15, 48), nach „Was ist ein Depot?“. */
 const KI_FRAGEN = depotKiFragen();
@@ -617,9 +618,9 @@ export const DepotRatgeber = ({
             In unserem Depot-Vergleich liegt {sieger.name} vorn. Schau vor dem Abschluss oben beim Broker, was du für null
             Zinsen tun musst.
           </RText>
-          {sieger.link && (
+          {(sieger.link || normalerLink(sieger)) && (
             <div className="mt-6 max-w-sm">
-              <AngebotsKnopf link={sieger.link} />
+              <AngebotsKnopf link={sieger.link} normal={normalerLink(sieger)} />
             </div>
           )}
         </>

@@ -2,8 +2,14 @@ import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import Seo from "@/components/Seo";
 import { FINANZ_MAX_SUMME, GEWICHT_FINANZ, GEWICHT_HALAL } from "@/lib/bewertung";
-import { AMPEL_GEWICHTE } from "@/lib/rangfolge";
+import { AMPEL_GEWICHTE, geschaeftStufe, stufe } from "@/lib/rangfolge";
 import { KRYPTO_ZEILEN } from "@/data/kryptoVergleich";
+import { depotAnzeige } from "@/data/anzeige/depot";
+import { girokontoAnzeige } from "@/data/anzeige/girokonto";
+import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
+import { juengsterStand } from "@/lib/juengsterStand";
+import { UPDATE_TAG } from "@/data/vergleichUpdate";
+import type { RohAnbieter } from "@/data/vergleichHelfer";
 
 /**
  * Offenlegung der Bewertung. Zwei Gründe: Partner wie Trading 212 fragen
@@ -15,7 +21,44 @@ import { KRYPTO_ZEILEN } from "@/data/kryptoVergleich";
  * Vom 15.11. bis 25.11.2026 nannte die Seite das Zusatzkriterium „Bei meinen Lesern beliebt“ (5 %). Seit 25.11.2026 ist es
  * raus (Elias VG5-05: kein faires Kriterium); die Note ist überall Halal und Kosten je zur Hälfte. Seit 06.12.2026 kommt das Halal-Extra dazu
  * (Elias NP3-06, VL1-02: „in der Methodik angeben“, `src/data/halalExtra.ts`); der Satz „Ein weiteres Kriterium gibt es nicht“ steht seitdem danach.
+ *
+ * Stand 07.12.2026 (Elias SEO115-07, „mach die Rangfolge oder mach die Methodik so und gib an, dass sie komplett unabhängig ist“): Die Seite sagt, was
+ * der Code tut (Regel 20 in `src/lib/rangfolge.ts`): Die Reihenfolge entsteht allein aus der Formel, kein Partnerlink und keine Handarbeit. Jeder Satz hier
+ * hat eine Regel im Code; `src/lib/unabhaengig.test.ts` belegt den Kernsatz, `src/pages/methodikUnabhaengig.test.tsx` prüft diese Seite. Neue Methodik-Änderung:
+ * Eintrag in `AENDERUNGEN` und `METHODIK_STAND` ändern.
  */
+
+/** Stand der Methodik, steht klein unter der Einleitung. Bei jeder Änderung der Regeln neu setzen und in `AENDERUNGEN` eintragen. */
+export const METHODIK_STAND = "07.12.2026";
+
+/** Änderungen der Methodik, neueste zuerst. */
+export const AENDERUNGEN: ReadonlyArray<{ datum: string; text: string }> = [
+  { datum: "07.12.2026", text: "Kein Platz und keine Note mehr von Hand, der Partnerlink zählt auch bei gleicher Note nicht mehr. Seitdem rechnet die Seite die ganze Reihenfolge aus den Daten." },
+  { datum: "06.12.2026", text: "Halal-Extra für Halal-Angebote, die es höchstens bei zwei Anbietern gibt." },
+  { datum: "25.11.2026", text: "Das Kriterium „Bei meinen Lesern beliebt“ ist raus, weil es Anbieter benachteiligte, über die noch niemand eröffnet hatte." },
+  { datum: "24.11.2026", text: "Ein Halal-ETF zählt doppelt, Kredit oder Dispo ab Start kostet 10 % des Halal-Teils." },
+  { datum: "23.11.2026", text: "Jeder Anbieter bekommt einen Platz, in drei Gruppen nach dem Zins-Check." },
+];
+
+/**
+ * Der Zins-Check in Zahlen, gezählt aus denselben Listen wie die Vergleichsseiten und mit denselben Stufen wie die Rangfolge
+ * (`stufe`, `geschaeftStufe`): Stufe 0 ohne Zinsen nutzbar (belegt aus oder abschaltbar), Stufe 1 offen, Stufe 2 Zinsen gehen nicht aus.
+ */
+const zaehle = (liste: readonly RohAnbieter[], stufeVon: (a: RohAnbieter) => number) => {
+  const je = [0, 1, 2].map((n) => liste.filter((a) => stufeVon(a) === n).length);
+  return { geprueft: liste.length, ohne: je[0], offen: je[1], nichtAus: je[2] };
+};
+export const ZINS_CHECK = [
+  { name: "Girokonten", ...zaehle(girokontoAnzeige, (a) => stufe("girokonto", a)) },
+  { name: "Depots", ...zaehle(depotAnzeige, (a) => stufe("depot", a)) },
+  { name: "Geschäftskonten", ...zaehle(geschaeftskontoAnzeige, geschaeftStufe) },
+];
+
+const datumZahl = (d: string) => Number(d.split(".").reverse().join(""));
+/** Datenstand: der Tag des Updates der Vergleichsseiten oder der jüngste Beleg in den drei Listen, was später liegt (wie `seitenStand` in `VergleichsSeite`). */
+export const DATENSTAND = [girokontoAnzeige, depotAnzeige, geschaeftskontoAnzeige]
+  .map((l) => juengsterStand(l, UPDATE_TAG))
+  .reduce((neu, d) => (datumZahl(d) > datumZahl(neu) ? d : neu), UPDATE_TAG);
 
 const prozent = (x: number) => `${Math.round(x * 100)} %`;
 
@@ -64,7 +107,7 @@ const VergleichMethodik = () => (
   <main className="bg-background">
     <Seo
       title="So bewerten wir Anbieter | finanzmuslim"
-      description="Lies nach, wie die Vergleiche entstehen: ohne Zinsen nutzbar als Voraussetzung, feste Halal-Merkmale und Kosten nach einer offenen Punktetabelle."
+      description="Lies nach, wie die Vergleiche entstehen: erst der Zins-Check, dann Halal-Merkmale und Kosten. Provision ändert weder Note noch Platz."
       path="/vergleiche/methodik"
       brotkrumen={[
         { name: "Vergleiche", path: "/vergleiche" },
@@ -86,20 +129,41 @@ const VergleichMethodik = () => (
           Prüfe selbst, wie eine Note entsteht: erst die Zinsen, dann Halal-Merkmale und Kosten
           nach festen Regeln.
         </p>
+        <p className="mt-2 text-[13px] text-muted-foreground">Stand der Methodik: {METHODIK_STAND}</p>
       </header>
 
       <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
-        <h2 className="text-2xl font-bold text-foreground">Zwei Regeln und ein Extra</h2>
+        <h2 className="text-2xl font-bold text-foreground">Unabhängig: Provision kauft keinen Platz</h2>
         <p>
-          <strong>Erstens: ohne Zinsen nutzbar.</strong> Ein Anbieter bekommt nur eine Note, wenn
-          dein Guthaben ohne Zins liegt oder du die Zinsen abschalten kannst. Startet das Konto mit
-          Zinsen und du musst sie selbst abschalten, zählen die Halal-Merkmale nur halb. Lassen sie sich
-          nicht abschalten, erscheint der Anbieter im Vergleich, aber ohne Note.
+          Note und Platz rechnet die Seite aus den Daten, für jeden Anbieter nach denselben Regeln. Kein Platz und
+          keine Note setzen wir von Hand. Ob ein Anbieter uns Provision zahlt, ändert weder seine Note noch seinen
+          Platz. Steht ein Anbieter ohne Partnerlink vorn, bleibt er vorn.
+        </p>
+        <p>
+          Das prüft bei jeder Änderung ein automatischer Test: Er rechnet jede Liste einmal mit und einmal ohne
+          Partnerlinks. Beide Male muss dieselbe Reihenfolge herauskommen.
+        </p>
+      </section>
+
+      <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
+        <h2 className="text-2xl font-bold text-foreground">Der Zins-Check zuerst</h2>
+        <p>
+          <strong>Erstens: der Zins-Check.</strong> Bevor ein Anbieter eine Note bekommt, prüfen wir bei ihm selbst, ob
+          dein Guthaben ohne Zins liegt oder du die Zinsen abschalten kannst. Das nennen wir den Zins-Check. Startet das
+          Konto mit Zinsen und du musst sie selbst abschalten, zählen die Halal-Merkmale nur halb. Schreibt der Anbieter
+          dazu nichts, steht er als „Offen“ hinter den geprüften. Zahlt er Zinsen, die sich nicht abschalten lassen,
+          steht er ganz hinten. So steht es in Depot, Girokonto und Geschäftskonto. Bei Krypto und Edelmetallen steht ein
+          Anbieter erst in der Liste, wenn sein Zins belegt ist.
         </p>
         <p>
           <strong>Zweitens: Halal und Kosten zählen gleich.</strong> Die Note setzt sich zu{" "}
           {prozent(GEWICHT_HALAL)} aus den übrigen Halal-Merkmalen und zu {prozent(GEWICHT_FINANZ)} aus
           Kosten und Konditionen zusammen.
+        </p>
+        <p>
+          <strong>Drittens: feste Gewichte.</strong> Im Depot zählt ein Halal-ETF oder Fonds doppelt so viel wie ein Sukuk
+          oder ein Edelmetall, der Royal Mint Gold-ETC zählt wie ein ETF. Räumt dir ein Depot ab Start einen Kredit ein
+          oder ein Girokonto einen Dispo, den du abschalten kannst, zählen die Halal-Merkmale 10 % weniger.
         </p>
         <p>
           <strong>Dazu das Halal-Extra (seit 06.12.2026).</strong> Wer ein Halal-Angebot hat, das es in einem Vergleich
@@ -184,9 +248,42 @@ const VergleichMethodik = () => (
           liegt der Beleg vor.
         </p>
         <p>
-          Die Reihenfolge folgt der Note, die du siehst. Von Anbietern, bei denen sich die Zinsen nicht
-          abschalten lassen, raten wir ab.
+          Die Reihenfolge folgt der Note, die du siehst. Bei gleicher Note steht im Depot zuerst, wer den größeren
+          Halal-Teil hat, sonst entscheidet die genaue Note vor dem Runden. Im Edelmetall-Vergleich stehen Depots mit
+          Royal Mint Gold-ETC vorn.
         </p>
+      </section>
+
+      <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
+        <h2 className="text-2xl font-bold text-foreground">Was der Zins-Check bisher zeigt</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[520px] border-collapse text-left text-[15px]">
+            <caption className="pb-2 text-left text-[14px] text-muted-foreground">
+              Konten und Depots in Deutschland, die sich ohne Zinsen nutzen lassen, Stand {DATENSTAND}
+            </caption>
+            <thead>
+              <tr className="border-b border-border">
+                <th scope="col" className="py-2 pr-4 font-semibold text-foreground">Vergleich</th>
+                <th scope="col" className="py-2 pr-4 font-semibold text-foreground">Geprüft</th>
+                <th scope="col" className="py-2 pr-4 font-semibold text-foreground">Ohne Zinsen nutzbar</th>
+                <th scope="col" className="py-2 pr-4 font-semibold text-foreground">Offen</th>
+                <th scope="col" className="py-2 font-semibold text-foreground">Zinsen gehen nicht aus</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ZINS_CHECK.map((z) => (
+                <tr key={z.name} className="border-b border-border">
+                  <th scope="row" className="py-2 pr-4 font-normal text-foreground">{z.name}</th>
+                  <td className="py-2 pr-4">{z.geprueft}</td>
+                  <td className="py-2 pr-4">{z.ohne}</td>
+                  <td className="py-2 pr-4">{z.offen}</td>
+                  <td className="py-2">{z.nichtAus}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>Du darfst diese Zahlen mit Quelle nennen: finanzmuslim.com/vergleiche/methodik.</p>
       </section>
 
       <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
@@ -196,23 +293,33 @@ const VergleichMethodik = () => (
           <li>Kosten und Konditionen: {prozent(GEWICHT_FINANZ)}</li>
         </ul>
         <p>
-          Bei gleicher Note steht zuerst, was du über unseren Link eröffnen kannst. Platz 1 bekommt nur
-          ein Angebot ohne Zinsen ab Start, das du über unseren Link eröffnen kannst. Im Girokonto muss
-          es dazu ohne Dispo und ohne Kartenkredit starten.
+          Platz 1 bekommt nur ein Angebot ohne Zinsen ab Start. Im Girokonto muss es dazu ohne Dispo und ohne
+          Kartenkredit starten. Ob wir zu diesem Angebot einen Partnerlink haben, spielt keine Rolle.
         </p>
       </section>
 
       <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
         <h2 className="text-2xl font-bold text-foreground">Partnerschaften</h2>
         <p>
-          Wir bekommen von einigen Anbietern eine Provision, wenn du über unseren Link eröffnest.
-          Kriterien und Gewichte gelten für alle gleich. Der Link wirkt an einer Stelle, offen genannt:
-          Bei gleicher Note steht zuerst, was du über unseren Link eröffnen kannst. In die Note selbst
-          geht er nie ein. Wie viel ich an einem Anbieter verdiene, zählt nie.{" "}
+          Wir bekommen von einigen Anbietern eine Provision, wenn du über unseren Link eröffnest. Diese Links tragen
+          einen Stern (*). Kriterien und Gewichte gelten für alle gleich. Ob und wie viel ein Anbieter zahlt, ändert
+          weder seine Note noch seinen Platz. Steht ein Anbieter ohne Partnerlink auf Platz 1 oder 2, führt sein Knopf
+          als normaler Link auf seine Seite, ohne Stern.{" "}
           <Link to="/wie-ich-geld-verdiene" className="font-semibold text-primary hover:underline">
             Wie ich Geld verdiene
           </Link>
         </p>
+      </section>
+
+      <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
+        <h2 className="text-2xl font-bold text-foreground">Änderungen der Methodik</h2>
+        <ul className="space-y-2 text-[16px] text-foreground">
+          {AENDERUNGEN.map((a) => (
+            <li key={a.datum}>
+              {a.datum}: {a.text}
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   </main>

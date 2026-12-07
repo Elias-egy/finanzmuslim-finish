@@ -15,7 +15,7 @@ import { GESCHAEFT_FAQ } from "./geschaeftskontoFaq";
 import { geschaeftsFragen } from "./geschaeftsRatgeber";
 import { PRODUKT_UNTERSCHIEDE } from "./produktUnterschiede";
 import { zahlwort } from "./anzahlen";
-import { geschaeftStufe, LINK_VORRANG, nummerEins, rangfolge } from "@/lib/rangfolge";
+import { ANZEIGE_REIHENFOLGE, geschaeftStufe, nummerEins, rangfolge } from "@/lib/rangfolge";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { luecken } from "@/lib/vollstaendig";
 import VergleichGeschaeftskonto from "@/pages/VergleichGeschaeftskonto";
@@ -357,47 +357,41 @@ describe("Geschäftskonto: Rangfolge", () => {
     expect(rang(mitLink(geschaeftskontoAnzeige, "grenke")).gerankt[0].anbieter.haus).not.toBe("grenke");
   });
 
-  it("gibt ohne Partnerlink keinen Kasten Nummer 1, die Liste ist trotzdem gerankt", () => {
+  it("gibt auch ohne Partnerlink die Nummer 1 nach Formel: Kasten und Liste folgen derselben Rechnung (Regel 20, 07.12.2026)", () => {
     const basis = ohneLinks(geschaeftskontoAnzeige);
-    // Der Platz 1 der Liste ist ein Konto ohne Einschränkung. Die Seite zeigt den Kasten nur, wenn dieses Konto einen Link hat.
     const sieger = siegerDerSeite(basis, "geschaeftskonto", GESCHAEFT_FINANZ_MAX);
-    // Regel 17 (Elias VG20-01, 01.12.2026): Accountable steht fest auf Platz 1.
-    expect(sieger?.id).toBe("accountable-geschaeftskonto");
-    expect(sieger?.link).toBeUndefined();
     const r = rang(basis);
+    // Platz 1 der Liste ist ein Konto ohne Einschränkung und derselbe Eintrag wie im Kasten, mit oder ohne Link.
+    expect(r.gerankt[0].uneingeschraenkt).toBe(true);
+    expect(sieger?.id).toBe(r.gerankt[0].anbieter.id);
     expect(r.gerankt[0].platz).toBe(1);
-    expect(r.gerankt[0].anbieter.id).toBe("accountable-geschaeftskonto");
+    expect(siegerDerSeite(geschaeftskontoAnzeige, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.id).toBe(sieger?.id);
   });
 
-  it("ranked unabhängig vom Link (Elias VG2-04, Regel 17 VG20-01): Accountable steht mit und ohne Link fest auf Platz 1 mit 4,7, danach Vivid und N26 mit höchstens 4,6", () => {
+  it("rankt unabhängig vom Link (Elias VG2-04, Regel 20 vom 07.12.2026): gleiche Reihenfolge und Noten mit und ohne Link, keine feste Spitze, keine Deckel", () => {
     const mit = rang(geschaeftskontoAnzeige);
     const ohne = rang(ohneLinks(geschaeftskontoAnzeige));
     expect(mit.gerankt.map((b) => b.anbieter.id)).toEqual(ohne.gerankt.map((b) => b.anbieter.id));
-    expect(mit.gerankt[0].anbieter.id).toBe("accountable-geschaeftskonto");
-    const acc = mit.gerankt.find((b) => b.anbieter.id === "accountable-geschaeftskonto")!;
-    expect(acc.platz).toBe(1);
-    expect(acc.note).toBe(4.7);
-    expect(acc.note).toBe(ohne.gerankt.find((b) => b.anbieter.id === "accountable-geschaeftskonto")!.note);
-    expect(nummerEins(mit).map((b) => b.anbieter.id)).toEqual(["accountable-geschaeftskonto"]);
-    // Platz 2 und 3: bester Vivid-Tarif und bester N26-Tarif, beide mit der festen Spitze.
-    expect(mit.gerankt.slice(1, 3).map((b) => b.anbieter.id)).toEqual(["vivid-business-free-start", "n26-business-smart"]);
-    // Vivid und N26 zeigen höchstens 4,6, damit die Noten in der Reihe bleiben; die gerechnete Note bleibt erhalten.
-    for (const b of mit.gerankt.filter((x) => x.anbieter.haus === "vivid" || x.anbieter.haus === "n26")) expect(b.note, b.anbieter.id).toBeLessThanOrEqual(4.6);
-    // Der Kasten der Seite braucht einen Link am Sieger: Accountable hat den Link von financeAds.
-    expect(siegerDerSeite(geschaeftskontoAnzeige, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.link).toBe("/out/accountable");
+    expect(mit.gerankt.map((b) => b.note)).toEqual(ohne.gerankt.map((b) => b.note));
+    // Jede Note ist die gerechnete, Halal-Teil und Kosten je zur Hälfte; Accountable steht nicht mehr fest auf 4,7, Vivid und N26 haben keinen Deckel von 4,6.
+    for (const b of mit.gerankt) {
+      expect("noteGerechnet" in b, b.anbieter.id).toBe(false);
+      // Regel 19: das Halal-Extra (KT Bank) steht in `halalExtra` und zählt für alle Anbieter mit seltenem Halal-Angebot gleich.
+      expect(b.note, b.anbieter.id).toBeCloseTo(0.5 * b.halal + 0.5 * (b.kosten ?? 0) + (b.halalExtra ?? 0), 1);
+    }
+    expect(nummerEins(mit).map((b) => b.anbieter.id)).toEqual(nummerEins(ohne).map((b) => b.anbieter.id));
+    // Nummer 1 mit einem Link: Der Kasten der Seite hat dann einen Partnerlink, sonst einen normalen Link zur Seite des Anbieters.
+    expect(siegerDerSeite(geschaeftskontoAnzeige, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.link).toMatch(/^\/out\//);
   });
 
-  it("zeigt den Kasten von selbst, sobald das Konto ganz vorn einen Link hat, ändert aber die Reihenfolge nie", () => {
+  it("zeigt den Kasten immer für Platz 1 und ändert die Reihenfolge nie, wenn ein Haus einen Link bekommt oder verliert", () => {
     const basis = rang(ohneLinks(geschaeftskontoAnzeige)).gerankt.map((b) => b.anbieter.id);
-    for (const haus of ["tide", "vivid", "n26"]) {
+    const ersterId = siegerDerSeite(ohneLinks(geschaeftskontoAnzeige), "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.id;
+    for (const haus of ["tide", "vivid", "n26", "accountable"]) {
       const liste = mitLink(ohneLinks(geschaeftskontoAnzeige), haus);
       expect(rang(liste).gerankt.map((b) => b.anbieter.id), haus).toEqual(basis);
+      expect(siegerDerSeite(liste, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.id, haus).toBe(ersterId);
     }
-    const acc = mitLink(ohneLinks(geschaeftskontoAnzeige), "accountable");
-    expect(siegerDerSeite(acc, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.link).toBe("/out/accountable");
-    // Ein Link an N26 allein macht N26 nicht zum Sieger: Platz 1 ist fest Accountable (Regel 17).
-    const n26 = mitLink(ohneLinks(geschaeftskontoAnzeige), "n26");
-    expect(siegerDerSeite(n26, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.link).toBeUndefined();
   });
 
   it("ändert die Note nie durch einen Link", () => {
@@ -405,9 +399,12 @@ describe("Geschäftskonto: Rangfolge", () => {
     for (const b of rang(mitLink(mitLink(geschaeftskontoAnzeige, "tide"), "vivid")).gerankt) expect(b.note, b.anbieter.id).toBe(ohne.get(b.anbieter.id));
   });
 
-  it("ändert die Rangfolge der anderen Vergleiche nicht: dort gilt der Link-Vorrang weiter", () => {
-    expect(LINK_VORRANG.has("geschaeftskonto")).toBe(false);
-    for (const k of ["depot", "girokonto", "krypto"] as const) expect(LINK_VORRANG.has(k), k).toBe(true);
+  it("liest in keinem Vergleich einen Link (Regel 20, 07.12.2026): `ANZEIGE_REIHENFOLGE` ordnet nach angezeigter Note, nie nach Link", () => {
+    expect(ANZEIGE_REIHENFOLGE.has("geschaeftskonto")).toBe(false);
+    for (const k of ["depot", "girokonto", "krypto"] as const) expect(ANZEIGE_REIHENFOLGE.has(k), k).toBe(true);
+    const ohne = rang(geschaeftskontoAnzeige).gerankt.map((b) => b.anbieter.id);
+    const mit = rang(mitLink(mitLink(geschaeftskontoAnzeige, "tide"), "vivid")).gerankt.map((b) => b.anbieter.id);
+    expect(mit).toEqual(ohne);
   });
 });
 
@@ -614,12 +611,14 @@ describe("Geschäftskonto: Reihenfolge nach VG16 (Elias, 30.11.2026: „erstmal 
     for (const x of Object.values(u)) expect(x.satz).not.toMatch(/dieselben wie bei den anderen/);
   });
 
-  it("die Reihenfolge ist stabil: Platz folgt aus Stufe, Note und den Kriterien, nie von Hand (Top 10 und Ende)", () => {
+  it("die Reihenfolge ist stabil: Platz folgt aus Stufe, Note und den Kriterien, nie von Hand, und mit Platz 1 auch ohne Link (Regel 20, 07.12.2026)", () => {
     const r = rang(geschaeftskontoAnzeige);
-    expect(r.gerankt.slice(0, 10).map((b) => b.anbieter.id)).toEqual([
-      "accountable-geschaeftskonto", "vivid-business-free-start", "n26-business-smart", "n26-business-standard", "vivid-freelance-standard",
-      "n26-business-go", "vivid-business-basic", "vivid-freelance-prime", "n26-business-metal", "grenke-business-professional",
-    ]);
+    // Stufe aufsteigend, innerhalb der Stufe fällt die genaue Note; Platz 1 darf vorgezogen sein (Regel 6).
+    r.gerankt.slice(2).forEach((b, i) => {
+      const p = r.gerankt[i + 1];
+      expect(geschaeftStufe(b.anbieter), `${b.anbieter.id} nach ${p.anbieter.id}`).toBeGreaterThanOrEqual(geschaeftStufe(p.anbieter));
+      if (geschaeftStufe(b.anbieter) === geschaeftStufe(p.anbieter)) expect(b.note, `${b.anbieter.id} nach ${p.anbieter.id}`).toBeLessThanOrEqual(p.note);
+    });
     // VG17: dazu Commerzbank Klassik und Premium (Mitteilung des Anbieters vom 20.11.2026: 3,75 % p.a. Guthabenverzinsung).
     expect(r.gerankt.slice(69).map((b) => b.anbieter.haus).sort()).toEqual(["commerzbank", "commerzbank", "wise"]);
     for (const b of r.gerankt.slice(69)) expect(b.anbieter.werte.zinsfreiAbStart).toBe("schlecht");

@@ -38,7 +38,7 @@ import { TITLE_TAG as TITEL_TR_HALAL } from "./TradeRepublicHalal";
 import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, tradeRepublic } from "@/data/depotRatgeber";
 import { ANLAGEN_KAUFBAR, ANLAGE_ZEILE } from "@/data/anlagenKaufbar";
 import { anlageVon } from "@/data/halalEtfListe";
-import { SPITZE_SATZ_DEPOT } from "@/data/reihenfolgeText";
+import { UNABHAENGIG_SATZ } from "@/data/reihenfolgeText";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { kreditKurz, kreditSache, zinsHinweis } from "@/data/zinsHinweise";
 
@@ -82,7 +82,7 @@ import { kreditKurz, kreditSache, zinsHinweis } from "@/data/zinsHinweise";
  * TRZINS traderepublic.com/de-de/zinsen (Seiten-Payload _payload.json, Frage „Kann ich die Zinsen deaktivieren?“)
  * SBP    smartbrokerplus.de/de-de/depotuebertrag/ (FAQ „Wie erfolgt der Depotübertrag von Trade Republic zu SMARTBROKER+?“, März 2026)
  * ESTG   gesetze-im-internet.de/estg/__43a.html
- * REPO   src/data/brokerVergleich.ts, kostenKurz.ts, zinsHinweise.ts, rangfolge.ts (DEPOT_SPITZE), reihenfolgeText.ts
+ * REPO   src/data/brokerVergleich.ts, kostenKurz.ts, zinsHinweise.ts, rangfolge.ts, reihenfolgeText.ts
  *
  * SEO107 Nacht, Bau-Helfer Z (06.12.2026), Z06: Umbau auf die Form des Erklärers (05-system.md 3.4, Abschnitt 4): Base44Seite statt BeitragsRahmen, Antwort zuerst mit dem
  * hauptwort „Trade Republic Depotübertrag“ (gemessen: „trade republic depotübertrag“ 1.000 Suchen, KD 21, Vault data/seo/quellen/semrush-2026-12/namen-anschlusswoerter.tsv;
@@ -503,8 +503,8 @@ const TradeRepublicDepotuebertrag = () => (
             {DEPOT_FREI_ALLE ? " Das Depot selbst kostet bei allen drei 0 € im Jahr." : ""} Bei Trade Republic sind es {etf(tr).x} von{" "}
             {etf(tr).y} Halal-ETFs und Fonds, eine Order kostet dort {euroText(String(tr.werte.orderkosten ?? ""))}.
           </p>
-          {/* Wortgleich wie im Depot-Vergleich (REPO reihenfolgeText.ts SPITZE_SATZ_DEPOT), Prüfer S6. */}
-          <p>{SPITZE_SATZ_DEPOT}</p>
+          {/* Wortgleich wie im Depot-Vergleich (REPO reihenfolgeText.ts UNABHAENGIG_SATZ), Prüfer S6. */}
+          <p>{UNABHAENGIG_SATZ}</p>
         </Fliesstext>
 
         <H3>Führt das neue Depot deine Halal ETFs?</H3>

@@ -86,9 +86,10 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     });
   });
 
-  it("Plätze am 03.12.2026 aus depotReihe: S Broker 1, Smartbroker+ 2, Trade Republic 11 von 70, nie von Hand", () => {
+  it("Plätze aus depotReihe, nie von Hand: S Broker 1, danach Smartbroker+, dann Trade Republic 11 von 70 (Stand 07.12.2026 nach Formel, Regel 20)", () => {
     expect(depotAnzahl).toBe(70);
-    expect([rang(SB), rang(SM), rang(TR)]).toEqual([1, 2, 11]);
+    // Seit 07.12.2026 steht Smartbroker+ nach Formel auf Platz 6, nicht mehr auf der festen 2 (Regeln 13 und 14 aufgehoben).
+    expect([rang(SB), rang(SM), rang(TR)]).toEqual([1, 6, 11]);
     expect(topDrei()[0].anbieter.id).toBe(SB);
   });
 
@@ -162,7 +163,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     // SEO107 Z08 (05-system Regel 1, 5): erster Absatz mit dem Hauptwort vorn, Name und Zahl, unter 300 Zeichen
     expect(absaetze[0].textContent).toBe(ANTWORT_ZUERST);
     expect(ANTWORT_ZUERST).toBe(
-      "S Broker vs Trade Republic: S Broker liegt in unserem Vergleich von 70 Depots auf Platz 1 und hat mit 11 von 12 die meisten Halal ETFs, Smartbroker+ folgt auf Platz 2 und Trade Republic auf Platz 11.",
+      `S Broker vs Trade Republic: S Broker liegt in unserem Vergleich von 70 Depots auf Platz 1 und hat mit 11 von 12 die meisten Halal ETFs, Smartbroker+ folgt auf Platz ${rang(SM)} und Trade Republic auf Platz 11.`,
     );
     expect(ANTWORT_ZUERST.length).toBeLessThan(300);
     expect(absaetze[1].textContent).toMatch(/^Jeder vergleicht Kosten\. Als Muslim/);
@@ -282,7 +283,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     ]);
     const zeile = (n: number) => [...abschnitt.querySelectorAll(`tbody tr:nth-child(${n}) td`)].map((td) => (td.textContent ?? "").replace(/\u00a0/g, " "));
     expect(zeile(1)).toEqual([`${rang(SB)} von 70`, `${rang(TR)} von 70`, `${rang(SM)} von 70`]);
-    expect(zeile(2)).toEqual(["11 von 12 Halal ETFs, unsere Nr. 1", "nur, wenn du die App hast", "8 von 12 Halal ETFs, Platz 2"]);
+    expect(zeile(2)).toEqual(["11 von 12 Halal ETFs, unsere Nr. 1", "nur, wenn du die App hast", `8 von 12 Halal ETFs, Platz ${rang(SM)}`]);
     expect(zeile(3)).toEqual(["ja, KontoPlus nicht beantragen", "ja, Zinsfunktion aus lassen", "ja, Zinskonto nicht eröffnen"]);
     expect(zeile(4)).toEqual([von(SB, "halalEtfsFonds"), von(TR, "halalEtfsFonds"), von(SM, "halalEtfsFonds")]);
     expect(zeile(5)).toEqual(["0,95 €", "1 €", "1 €, ab 500 €: 0 €"]);
@@ -394,14 +395,14 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     const t = (passt.textContent ?? "").replace(/ /g, " ");
     expect(t).toContain("Dann nimm S Broker, bei uns Platz 1 von 70. Du kaufst dort 11 von 12 Halal ETFs und Fonds, auch die vier Halal ETFs von HSBC, und eine Order kostet 0,95 €.");
     expect(t).toContain(
-      "Dann nimm Smartbroker+, bei uns Platz 2 von 70. Du kaufst dort 8 von 12 Halal ETFs und Fonds, alle 3 islamischen Anleihen (Sukuk), Gold und Silber, und Orders von 500 € an kosten nichts.",
+      `Dann nimm Smartbroker+, bei uns Platz ${rang(SM)} von 70. Du kaufst dort 8 von 12 Halal ETFs und Fonds, alle 3 islamischen Anleihen (Sukuk), Gold und Silber, und Orders von 500 € an kosten nichts.`,
     );
     expect(c.querySelector('p[data-vorlage="aufruf-satz"]')).toBeNull();
     const fazit = c.querySelector("#fazit")!.closest("section")!;
     expect(c.querySelector("#fazit")!.textContent).toBe("Mein Fazit");
     const absaetze = [...fazit.querySelectorAll(":scope > div:first-of-type p")].map((p) => (p.textContent ?? "").replace(/ /g, " "));
     expect(absaetze[0]).toBe("S Broker liegt in unserem Vergleich auf Platz 1 von 70 Depots: Du kaufst dort 11 von 12 Halal ETFs und Fonds und zahlst 0,95 € je Order.");
-    expect(absaetze[1]).toBe("Smartbroker oder Trade Republic? Smartbroker+ liegt bei uns auf Platz 2 von 70 und hat 8 von 12 Halal ETFs, Trade Republic liegt auf Platz 11 mit 6.");
+    expect(absaetze[1]).toBe(`Smartbroker oder Trade Republic? Smartbroker+ liegt bei uns auf Platz ${rang(SM)} von 70 und hat 8 von 12 Halal ETFs, Trade Republic liegt auf Platz 11 mit 6.`);
     expect(absaetze[2]).toBe("Trade Republic passt nur, wenn du die App schon hast und dir die 6 Halal ETFs reichen.");
     expect(fazit.querySelector("a[href='/vergleich/depot']")!.textContent).toBe(ANKER_DEPOT);
     expect(fazit.textContent).not.toMatch(/nachgesehen|nach denselben Punkten/);
@@ -492,7 +493,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     }
     expect(fragen.querySelector('a[href="/blog/halal-etf"]')?.textContent).toBe(beitragName("/blog/halal-etf"));
     const antwort = (frage: string) => (h3.indexOf(frage), [...fragen.querySelectorAll("h3")].find((h) => h.textContent === frage)!.nextElementSibling!.textContent ?? "").replace(/ /g, " ");
-    expect(antwort("Was ist besser, S Broker oder Trade Republic?")).toContain("Eine Order kostet bei S Broker 0,95 €, bei Trade Republic 1 €. Smartbroker+ liegt in unserem Vergleich dazwischen, auf Platz 2.");
+    expect(antwort("Was ist besser, S Broker oder Trade Republic?")).toContain(`Eine Order kostet bei S Broker 0,95 €, bei Trade Republic 1 €. Smartbroker+ liegt in unserem Vergleich dazwischen, auf Platz ${rang(SM)}.`);
     expect(antwort("Smartbroker vs Trade Republic: Was ist für Anfänger besser?")).toContain("Der ETF-Sparplan kostet bei beiden 0 € und startet mit 1 €.");
     expect(antwort("Smartbroker vs Trade Republic: Was ist für Anfänger besser?")).toContain("8 von 12 Halal ETFs bei Smartbroker+, 6 bei Trade Republic");
     expect(antwort("Smartbroker plus vs Trade Republic: Welche Halal ETFs gibt es?")).toContain("Bei Smartbroker+ kaufst du 8 der 12 Halal ETFs und Fonds aus unserem Vergleich, dazu alle 3 islamischen Anleihen (Sukuk). Es fehlen die vier Halal ETFs von HSBC.");
@@ -521,12 +522,12 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     expect(post.dateModified).toMatch(/^2026-12-04/);
   });
 
-  it("geschützte Leerzeichen: „8 von 12“, „Platz 2“ und „500 €“ in den schmalen Zellen brechen nie mitten in der Angabe", () => {
+  it("geschützte Leerzeichen: „8 von 12“, „Platz N“ und „500 €“ in den schmalen Zellen brechen nie mitten in der Angabe", () => {
     const c = zeige(true);
     const abschnitt = c.querySelector("#ueberblick")!.closest("section")!;
     const fuer = abschnitt.querySelectorAll("tbody tr:nth-child(2) td")[2].textContent ?? "";
     expect(fuer).toContain("8\u00a0von\u00a012");
-    expect(fuer).toContain("Platz\u00a02");
+    expect(fuer).toContain(`Platz\u00a0${rang(SM)}`);
     expect(abschnitt.querySelectorAll("tbody tr:nth-child(5) td")[2].textContent).toBe("1\u00a0€, ab\u00a0500\u00a0€: 0\u00a0€");
   });
 });

@@ -112,8 +112,8 @@ export const GeschaeftsRatgeber = ({
   faq: Array<{ frage: string; antwort: string }>;
 }) => {
   const sieger = geschaeftsSieger;
-  /* Kasten „Nummer 1“ und Auszeichnung nur mit Partnerlink (Elias, 08.11.2026), die Liste und das Fazit nicht. */
-  const siegerKasten = sieger?.link ? sieger : null;
+  /* Kasten „Nummer 1“ und Auszeichnung für Platz 1 der Formel, mit Partnerlink oder mit normalem Link (Regel 20, 07.12.2026; vorher nur mit Partnerlink). */
+  const siegerKasten = sieger ?? null;
   const kt = geschaeftsKt;
   return (
     <VergleichsRatgeber eintraege={EINTRAEGE} nummerEins={siegerKasten} auszeichnung={auszeichnung}>

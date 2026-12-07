@@ -9,6 +9,8 @@ import { existsSync } from "node:fs";
 import { istGueltigeQuelle } from "@/lib/attribution";
 import { depotAnzeige } from "./vergleichAnzeige";
 import { empfehlbar } from "./vergleichAssistent";
+import { werteAus } from "@/lib/vergleichAssistent";
+import { DEPOT_FINANZ_MAX } from "./brokerVergleich";
 import { nichtIndexiert } from "./routen";
 import { optinFreebie, vollPfad } from "./optin";
 
@@ -46,8 +48,10 @@ describe("Liste (MC7d13)", () => {
 
   it("Top 3 statt Rot (MC7d13d): die drei besten Depots, alle ab dem ersten Tag ohne Zinsen, mit Wortmarke", () => {
     expect(TOP3).toHaveLength(3);
-    // Seit 24.11.2026 (Regel 12, Elias VG5-01): Smartbroker+ 1, S Broker 2, flatex 3.
-    expect(TOP3.map((d) => d.id)).toEqual(["s-broker-direkt-depot", "smartbroker-plus-depot", "flatex-depot"]);
+    // Seit 07.12.2026 (Regel 20): die ersten drei Depots mit Partnerweg in der Reihenfolge der Formel, kein Name fest; Platz 1 ist die Nummer 1 des Depot-Vergleichs.
+    const formel = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] }).passt.filter((t) => !t.kredit && t.anbieter.link).slice(0, 3);
+    expect(TOP3.map((d) => d.id)).toEqual(formel.map((t) => t.anbieter.id));
+    expect(TOP3[0].id).toBe("s-broker-direkt-depot");
     expect(TOP3.filter((d) => d.nr1)).toHaveLength(1);
     for (const d of TOP3) {
       expect(d.zinsfreiAbStart, d.id).toBe(true);

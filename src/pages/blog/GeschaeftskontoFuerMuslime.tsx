@@ -26,6 +26,7 @@ import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { rangfolge } from "@/lib/rangfolge";
 import { nachHaus } from "@/lib/hausGruppen";
 import { geschaeftCheckLink } from "@/data/geschaeftskontoCheckPfad";
+import { geschaeftsBargeldFrei, geschaeftsWasPasst } from "@/data/geschaeftsRatgeber";
 import { TITLE_TAG as TITEL_GIRO_OHNE_ZINSEN } from "@/pages/wissen/GirokontoOhneZinsen";
 import { TITLE_TAG as TITEL_ZINSEN_IM_ISLAM } from "@/pages/wissen/ZinsenImIslam";
 
@@ -187,13 +188,17 @@ const WICHTIGSTES: { lead: string; text: ReactNode }[] = [
  * Tabelle „Was passt zu wem“ (Seiten-Prüfer SEO84 MUSS 4): je Bedarf das Konto mit dem besten Platz, das laut Daten dazu passt
  * (Rechtsform aus fuerWen, Kosten aus kontofuehrung, Bargeld aus einzahlen). Fehlt ein Konto in den Daten, fällt die Zeile weg.
  */
-const konto = (id: string) => geschaeftskontoAnzeige.find((a) => a.id === id);
+/* Seit 07.12.2026 (Regel 20 in `rangfolge.ts`) steht hier kein Kontoname mehr von Hand: Die ersten drei Zeilen sind die der Tabelle des Vergleichs (`geschaeftsWasPasst`,
+   aus der Rangfolge), die vierte das beste Konto der Rangfolge mit kostenlosem Bargeld-Einzahlen. */
+const zeileVon = (wenn: string) => geschaeftsWasPasst.find((z) => z.wenn === wenn)?.a;
+const GBR_KONTO = zeileVon("eine GbR, UG oder GmbH führst");
 const WAS_PASST: { wenn: string; a: RohAnbieter | undefined }[] = [
-  { wenn: "Freiberufler oder Gewerbe bist und Unterkonten für die Steuer willst", a: konto("n26-business-smart") },
-  { wenn: "Freiberufler oder Gewerbe bist und im Monat nichts zahlen willst", a: konto("n26-business-standard") },
-  { wenn: "eine GbR, UG oder GmbH führst", a: konto("vivid-business-free-start") },
-  { wenn: "Bargeld einzahlen willst, ohne dafür zu zahlen", a: konto("bunq-core-business") },
-];
+  "Freiberufler oder Gewerbe bist und Unterkonten für die Steuer willst",
+  "Freiberufler oder Gewerbe bist und im Monat nichts zahlen willst",
+  "eine GbR, UG oder GmbH führst",
+]
+  .map((wenn) => ({ wenn, a: zeileVon(wenn) }))
+  .concat([{ wenn: "Bargeld einzahlen willst, ohne dafür zu zahlen", a: geschaeftsBargeldFrei() }]);
 
 
 const FRAGEN: Frage[] = [
@@ -202,7 +207,7 @@ const FRAGEN: Frage[] = [
     frage: "Welches Geschäftskonto ist für Muslime geeignet?",
     antwort: [
       `Geeignet sind Konten, die ohne Zinsen auf dem Guthaben und ohne Dispo ab Start laufen. In unserem Vergleich sind das ${OHNE_ZINSEN} von ${ANZAHL} Konten.`,
-      `Platz 1 hat ${name(NR_EINS)}, am besten für ${fuerWen(NR_EINS)}. Für eine GbR, UG oder GmbH steht ${konto("vivid-business-free-start") ? "Vivid Business Free Start" : "ein anderes Konto"} am weitesten vorn.`,
+      `Platz 1 hat ${name(NR_EINS)}, am besten für ${fuerWen(NR_EINS)}. Für eine GbR, UG oder GmbH steht ${GBR_KONTO ? name(GBR_KONTO) : "ein anderes Konto"} am weitesten vorn.`,
     ],
   },
   {

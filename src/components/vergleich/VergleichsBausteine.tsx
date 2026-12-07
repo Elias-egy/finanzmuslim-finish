@@ -6,6 +6,7 @@ import { flatexWertHinweis, istFlatexLink, FLATEX_RISIKO } from "@/data/flatexHi
 import { ereignis } from "@/lib/messung";
 import { sterne } from "@/lib/anzeigeNote";
 import { Link } from "react-router-dom";
+import type { NormalerLink } from "@/lib/anbieterZiel";
 import {
   KEINE_ANGABE,
   einzelheiten,
@@ -220,8 +221,14 @@ export const AngebotsKnopf = ({
   abgeraten = false,
   klein = false,
   inTabelle = false,
+  normal = null,
 }: {
   link?: string;
+  /**
+   * Anbieter ohne Partnerlink auf Platz 1 oder 2 (Regel 20, 07.12.2026): normaler Link auf seine Seite, „Zu {Name}“, ohne Stern, ohne „Werbung“.
+   * Gilt nur, wenn `link` fehlt.
+   */
+  normal?: NormalerLink | null;
   breit?: boolean;
   /** Tabelle am Laptop: der Knopf ist überall gleich groß, der Risikohinweis von flatex steht in Zellgröße (13 px) klein darunter. */
   inTabelle?: boolean;
@@ -239,6 +246,18 @@ export const AngebotsKnopf = ({
   const basis = `fm-knopf ${klein ? "min-h-[44px] text-[15px]" : "min-h-[52px] text-[14px]"} rounded-lg px-3 font-bold leading-tight`;
   /* Ohne Partnerlink wie bei Finanzfluss: derselbe Knopf, blass und nicht klickbar,
      mit dem Hinweis, dass man das Angebot beim Anbieter selbst abschließt. */
+  if (!link && !abgeraten && normal) {
+    return (
+      <a
+        href={normal.href}
+        target="_blank"
+        rel="nofollow noopener"
+        className={`${basis} bg-primary text-primary-foreground transition-colors hover:bg-primary-hover`}
+      >
+        Zu {normal.name}
+      </a>
+    );
+  }
   if (!link && !abgeraten) {
     return (
       <button

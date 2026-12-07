@@ -9,7 +9,6 @@ import { GESCHAEFT_FAQ } from "@/data/geschaeftskontoFaq";
 import { GeschaeftsRatgeber } from "@/components/vergleich/GeschaeftsRatgeber";
 import { fuerWen, geschaeftsFragen, geschaeftsName, geschaeftsTop } from "@/data/geschaeftsRatgeber";
 import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
-import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { anzahlOhneZinsen } from "@/data/vergleichHelfer";
 import { vornGeschaeftskonto, einleitungAbsaetze } from "@/data/antwortZuerst";
 import { einleitungGeschaeftskonto } from "@/data/vergleichEinleitung";
@@ -21,8 +20,8 @@ import { einleitungGeschaeftskonto } from "@/data/vergleichEinleitung";
  * Anbieter ranken“) stehen alle 71 Tarife der 23 Anbieter von Finanzfluss drin; seit VG22-04 (Elias, 02.12.2026: „jedes einzelne Tarif sollte reinkommen“) steht wieder jeder Tarif auf eigenem Platz (VG21-03 hatte einen Platz je Haus) (seit VG3 KT Bank, 23.11.2026, zusätzlich das KT GeschäftsKonto), gerankt in drei Stufen (`src/lib/rangfolge.ts`, Regel 9):
  * belegt ohne Guthabenzins, offen (der Anbieter schreibt nichts Ausdrückliches), belegt mit Zins.
  *
- * Der Kasten „Nummer 1“ erscheint von selbst, sobald das Konto ganz vorn einen Partnerlink hat (Elias, 08.11.2026: „wir können
- * nicht etwas auf die 1 packen, wo wir keinen Link haben“). Platz 1 der Liste hängt seit VG2-04 nicht mehr am Link, nur der Kasten.
+ * Der Kasten „Nummer 1“ gehört seit 07.12.2026 (Regel 20 in `src/lib/rangfolge.ts`, Elias SEO115-07) immer dem Konto auf Platz 1 der Formel. Hat es keinen
+ * Partnerlink, führt sein Knopf als normaler Link auf die Seite des Anbieters, ohne Stern (vorher gab es den Kasten nur mit Partnerlink, Elias 08.11.2026).
  */
 /** Tag und Monat des Updates aller Vergleiche (src/data/vergleichUpdate.ts). SEO93-04 (Elias 01.12.2026): Dezember-Update, kein Autor, kein
     „Veröffentlicht“ oder „Aktualisiert“ auf Vergleichsseiten. Der Tag steht nur noch in der Fußnote „Stand“ und als dateModified. */
@@ -42,9 +41,6 @@ const OFFEN = geschaeftskontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "
 const SEO_TITEL = "Geschäftskonto Vergleich 2026: bestes kostenloses Konto";
 /* K-Korr4 (Prüfung 5, S4): ohne angehängtes „für Muslime“ (Elias SEO106-15); Länge mit „Finde“ und „Geschäftskonten“ wieder 150 bis 160, drei Glieder (Prüfung 6, H6). */
 const SEO_TEXT = `Geschäftskonto Vergleich 2026: ${ANBIETER} Anbieter, ${ANZAHL} Tarife, ${OHNE_ZINSEN} ohne Zinsen nutzbar. Finde kostenlose Geschäftskonten für Selbstständige, Freiberufler und GmbH.`;
-
-/** Die Nummer 1 gibt es als Kasten nur mit Partnerlink. Ohne Link bleibt die Liste gerankt, der Kasten fehlt. */
-const SIEGER_HAT_LINK = Boolean(siegerDerSeite(geschaeftskontoAnzeige, "geschaeftskonto", GESCHAEFT_FINANZ_MAX)?.link);
 
 /** Der Vergütungshinweis steht nur, wenn ein Konto einen Partnerlink hat. */
 const MIT_PARTNER = geschaeftskontoAnzeige.some((a) => a.link);
@@ -143,7 +139,6 @@ const VergleichGeschaeftskonto = () => (
     anbieter={geschaeftskontoAnzeige}
     kategorie="geschaeftskonto"
     finanzMax={GESCHAEFT_FINANZ_MAX}
-    ohneNummerEins={!SIEGER_HAT_LINK}
     giro={{ besonders: {} }}
     reihenfolge={<Reihenfolge />}
     kennzahlenMax={4}
