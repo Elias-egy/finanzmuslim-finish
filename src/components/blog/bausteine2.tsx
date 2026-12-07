@@ -1807,8 +1807,6 @@ export const GoogleKastenRuhig = ({ className }: { className?: string } = {}) =>
 /** Eintrag der Liste „Quellen“ (Typ und Daten in src/data/beitragQuellen.ts): eine Aussage des Beitrags und die Quelle, aus der sie kommt. */
 export type { QuellenEintrag };
 
-const istGelehrter = (e: QuellenEintrag) => /^Sheikh /.test(e.quelle);
-
 /**
  * Zitierte Quellen fürs Artikel-Schema (`citation` am BlogPosting): nur Einträge mit öffentlicher Adresse, je Adresse einmal.
  * Gelehrte tauchen hier nie auf, sie haben keine Adresse.
@@ -1848,7 +1846,6 @@ export const Quellen = ({ eintraege }: { eintraege: QuellenEintrag[] }) => (
           </li>
         ))}
       </ul>
-      {eintraege.some(istGelehrter) && <p>Gelehrte stehen hier als Quelle einzelner Aussagen.</p>}
     </Fliesstext>
   </section>
 );
