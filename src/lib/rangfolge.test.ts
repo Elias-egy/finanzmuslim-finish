@@ -707,7 +707,7 @@ describe("rangfolge: Der Partnerlink zählt nicht für den Platz (Regel 20, Elia
   it("echte Daten: Die Nummer 1 in Depot, Girokonto und Krypto kommt aus der Formel, mit oder ohne Partnerlink", () => {
     const eins = (liste: RohAnbieter[], kategorie: RangKategorie) => nummerEins(rangfolge(liste, kategorie));
     // Nach Formel bleiben S Broker (Depot) und norisbank (Girokonto) vorn, Krypto steht Finst vorn (Sicherheit nach Anbieter-Beleg: App-Bestätigung, 50 statt 25 Punkte, 07.12.2026), vorher Bitvavo: Vault data/seo/seo115/rangfolge-vorher-nachher.md.
-    expect(ids(eins(brokerVergleich, "depot"))).toEqual(["s-broker-direkt-depot"]);
+    expect(ids(eins(brokerVergleich, "depot"))).toEqual(["flatex-depot"]); // 08.12.2026: flatex ohne Kredit-Abzug (Mail 03.12.2026), vorher S Broker
     expect(ids(eins(girokontoVergleich, "girokonto"))).toEqual(["norisbank-top-girokonto"]);
     expect(ids(eins(kryptoVergleich, "krypto"))).toEqual(["finst-standard"]);
     for (const [liste, kategorie] of [[brokerVergleich, "depot"], [girokontoVergleich, "girokonto"], [kryptoVergleich, "krypto"]] as const) {
@@ -864,17 +864,18 @@ describe("rangfolge: echte Daten", () => {
 describe("automatischer Kredit im Depot (Elias, 12.10.2026; ohne Abzug seit 07.11.2026; Platz 1 frei seit 15.11.2026)", () => {
   const flatex = () => brokerVergleich.find((a) => a.id === "flatex-depot")!;
 
-  it("zieht seit 24.11.2026 ein Zehntel vom Halal-Teil ab und sperrt Platz 1 im Depot weiter nicht (Regel 12, Elias VG5-01: „Flatex … mit dem Dispo 10 Prozent nur runternehmen, dass er ungefähr auf 3 bis 4 kommt“)", () => {
+  it("zieht für flatex keinen Abzug mehr ab (Kredit-Faktor 0,9 bleibt für andere Depots mit Kredit ab Start), Platz 1 im Depot ist nie gesperrt (Regel 12, Elias VG5-01: „Flatex … mit dem Dispo 10 Prozent nur runternehmen, dass er ungefähr auf 3 bis 4 kommt“)", () => {
     const r = rangfolge(brokerVergleich, "depot");
     const mit = r.gerankt.find((b) => b.anbieter.id === "flatex-depot")!;
-    expect(flatex().werte.kreditAbStart).toBe("teils");
+    // 08.12.2026 (flatex-Mail 03.12.2026, Elias 07.11. „flatex ohne Kredit-Abzug“): flatex richtet keinen Kredit mehr automatisch ein, kreditAbStart „gut“, kein Abzug.
+    expect(flatex().werte.kreditAbStart).toBe("gut");
     expect(FAKTOR_KREDIT).toBe(0.9);
-    expect(mit.kredit).toBe(true);
+    expect(mit.kredit).toBe(false);
     expect(mit.uneingeschraenkt).toBe(true);
-    expect(mit.halal).toBeCloseTo(mit.halalVorKredit * 0.9, 1);
-    // Regel 20 (07.12.2026): Der Platz folgt der Formel, kein fester Platz 3 mehr.
+    expect(mit.halal).toBe(mit.halalVorKredit);
+    // Regel 20 (07.12.2026): Der Platz folgt der Formel; ohne Abzug führt flatex.
     nachFormelGeordnet("depot", r);
-    expect(ids(nummerEins(r))).toEqual(["s-broker-direkt-depot"]);
+    expect(ids(nummerEins(r))).toEqual(["flatex-depot"]);
   });
 
   it("sperrt Platz 1 nur noch im Edelmetall-Vergleich", () => {
@@ -1017,7 +1018,7 @@ describe("Regel 7 und 8: angezeigte Note, Halal und Kosten je zur Hälfte, kein 
   it("eine Nummer 1 im Depot: kein zweiter Kasten, weil flatex und BBBank mit 22 von 22 gleichauf die meisten Halal-Anlagen haben", () => {
     const sieger = siegerDerSeite(depotAnzeige, "depot", DEPOT_FINANZ_MAX);
     const r = rangfolge(depotAnzeige, "depot", { finanzMax: DEPOT_FINANZ_MAX });
-    expect(sieger?.id).toBe("s-broker-direkt-depot");
+    expect(sieger?.id).toBe("flatex-depot"); // 08.12.2026: ohne Kredit-Abzug
     expect(meisteHalalVon(depotAnzeige, DEPOT_ZEILEN, new Set(r.gerankt.map((b) => b.anbieter.id)), sieger?.id)).toBeNull();
   });
 });

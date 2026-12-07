@@ -329,7 +329,8 @@ const kontoErgebnis = (a: Antworten, quelle: CheckQuelle, fassung: Fassung): Kon
 };
 
 /* flatex (financeAds, 30.11.2026): zu jeder 0-€-Depotgebühr die Fußnote, an jedem Knopf der Risikohinweis. Beides steht in der Zeile unter dem Knopf. */
-const FLATEX_PFLICHT = `Bei flatex lehnst du bei der Eröffnung den Kreditrahmen ab. Depotgebühr ${FLATEX.depotgebuehr}, ${FLATEX_VERWAHR}. ${FLATEX_RISIKO}`;
+// VG27: Der Satz zum Kreditrahmen fällt weg, flatex richtet seit 03.12.2026 (Mail) keinen Kredit mehr automatisch ein (Elias VG26-02).
+const FLATEX_PFLICHT = `Depotgebühr ${FLATEX.depotgebuehr}, ${FLATEX_VERWAHR}. ${FLATEX_RISIKO}`;
 
 /** „Übertrag ohne Gebühren“: flatex FAQ Depotübertrag „Unsererseits werden für die Übertragung keine Gebühren erhoben“, Smartbroker+ „Der Übertrag innerhalb Deutschlands ist komplett kostenfrei“ (brokerStart.ts, wechselUrl). */
 const WECHSEL_VORTEIL: Record<"fl" | "sb", string> = {

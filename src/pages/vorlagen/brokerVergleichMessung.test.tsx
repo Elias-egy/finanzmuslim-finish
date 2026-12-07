@@ -70,17 +70,18 @@ describe("Broker-Freebie: Seite und Messung", () => {
     expect(container.textContent).not.toMatch(/Scalable|Honorable/i);
   });
 
-  it("zeigt die Order als Grundpreis ohne „ab“ und nennt den Kreditrahmen nur bei flatex", () => {
+  it("zeigt die Order als Grundpreis ohne „ab“, der flatex-Satz zum Kreditrahmen ist weg (VG27)", () => {
     const { container } = zeige();
     const zeile = [...container.querySelectorAll("tr")].find((t) => t.textContent?.startsWith("Order ab"))!;
     const preise = [...zeile.querySelectorAll("td")].map((t) => t.textContent ?? "");
     expect(preise).toHaveLength(3);
     // Grundpreis je Order, nie „ab“ und nie ein Staffelzusatz.
     for (const p of preise) expect(p).toMatch(/^\d+(,\d+)?\s?€$/);
-    expect(container.querySelector("[data-broker-regeln]")!.textContent).toMatch(/flatex lehnst du den Kreditrahmen ab/);
+    expect(container.querySelector("[data-broker-regeln]")!.textContent).not.toMatch(/Kreditrahmen/);
+    expect(container.querySelector("[data-broker-regeln]")!.textContent).toMatch(/Einen Wertpapierkredit beantragst du nicht\./);
   });
 
-  it("zeigt dieselben drei Anbieter in derselben Reihenfolge wie der Depot-Vergleich, S Broker zuerst, und verlinkt direkt auf /vergleich/depot (VG23)", () => {
+  it("zeigt dieselben drei Anbieter in derselben Reihenfolge wie der Depot-Vergleich, flatex zuerst (Formel seit 08.12.2026), und verlinkt direkt auf /vergleich/depot (VG23)", () => {
     const { container } = zeige();
     const plaetze = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] })
       .passt.filter((t) => !t.kredit)
@@ -91,7 +92,7 @@ describe("Broker-Freebie: Seite und Messung", () => {
       expect(kopf[i]).toContain(t.anbieter.name);
       expect(kopf[i]).toContain(`Nr. ${i + 1}`);
     });
-    expect(plaetze[0].anbieter.name).toBe("S Broker");
+    expect(plaetze[0].anbieter.name).toBe("flatex");
     const karten = [...container.querySelectorAll("[data-broker-karte]")].map((k) => k.getAttribute("data-broker-karte"));
     expect(karten).toEqual(plaetze.map((t) => (t.anbieter.link ? t.anbieter.link.replace("/out/", "") : t.anbieter.id)));
     const ganz = container.querySelector("[data-broker-ganzer-vergleich] a")!;

@@ -146,7 +146,8 @@ const BrokerVergleich = () => {
           <section className="mt-8 rounded-xl border border-border bg-card p-4" data-broker-regeln>
             <p className="text-[17px] font-extrabold text-foreground">So bleibt dein Depot ohne Zinsen</p>
             <ul className="mt-2 space-y-1.5 text-[16px] leading-snug text-foreground">
-              <li>Bei flatex lehnst du den Kreditrahmen ab.</li>
+              {/* VG27 (Elias VG26-02, flatex-Mail 03.12.2026): kein automatischer Kredit mehr, der flatex-Satz ist weg. */}
+              <li>Einen Wertpapierkredit beantragst du nicht.</li>
               <li>Ein Zinskonto oder Tagesgeld eröffnest du nicht.</li>
             </ul>
           </section>

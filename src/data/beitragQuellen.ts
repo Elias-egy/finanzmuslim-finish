@@ -85,7 +85,6 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Sparpläne und Limit-Orders im alten Depot beenden, bevor die Wertpapiere übertragen werden", quelle: "Ratgeber von Finanztip zum Depotübertrag von Trade Republic", url: "https://www.finanztip.de/wertpapierdepot/depotwechsel/depotuebertrag-trade-republic/", stand: "15.01.2026" },
     { aussage: "Die meisten Banken und Broker nehmen nur Wertpapiere an, die bei ihnen handelbar sind", quelle: "Ratgeber von Finanztip zum Depotwechsel", url: "https://www.finanztip.de/wertpapierdepot/depotwechsel/", stand: "10.12.2025" },
     { aussage: "Zinsen bei Trade Republic abschalten über Cash, Kachel Zinsen, Verwalten und Deaktivieren", quelle: "Zinsseite von Trade Republic", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
-    { aussage: "Bei flatex ist der Wertpapierkredit für Neukunden ab Start dabei und wird in Textform abgelehnt", quelle: "Seite zu Wertpapierkrediten der flatex Bank", url: "https://www.flatex.de/produkte-handel/produkte/wertpapierkredite/", stand: "12.10.2026" },
     { aussage: "Urteil des Gelehrten zu Zinsen auf dem Guthaben, zu Margin-Krediten und zur Wahl der Firmen", quelle: H },
     { aussage: "Ein Depotübertrag soll nach Vorgabe der BaFin innerhalb von längstens drei Wochen ausgeführt werden", quelle: "FAQ der BaFin zum Depotübertrag" },
     { aussage: "Die alte Bank darf für den Depotwechsel keine Gebühren verlangen, so der Bundesgerichtshof 2004", quelle: "Wissensseite der Verbraucherzentrale zum Wertpapierdepot" },

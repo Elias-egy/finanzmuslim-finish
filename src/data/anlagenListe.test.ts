@@ -51,7 +51,7 @@ describe("Liste (MC7d13)", () => {
     // Seit 07.12.2026 (Regel 20): die ersten drei Depots in der Reihenfolge der Formel, mit oder ohne Partnerweg, kein Name fest; Platz 1 ist die Nummer 1 des Depot-Vergleichs.
     const formel = werteAus(depotAnzeige, "depot", DEPOT_FINANZ_MAX, { wuensche: [], gewichte: [] }).passt.filter((t) => !t.kredit).slice(0, 3);
     expect(TOP3.map((d) => d.id)).toEqual(formel.map((t) => t.anbieter.id));
-    expect(TOP3[0].id).toBe("s-broker-direkt-depot");
+    expect(TOP3[0].id).toBe("flatex-depot"); // 08.12.2026: flatex ohne Kredit-Abzug (Mail 03.12.2026) führt nach Formel, vorher S Broker
     expect(TOP3.filter((d) => d.nr1)).toHaveLength(1);
     for (const d of TOP3) {
       expect(d.zinsfreiAbStart, d.id).toBe(true);
