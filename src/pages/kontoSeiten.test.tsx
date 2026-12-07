@@ -56,6 +56,34 @@ describe("Norisbank: zwei Konten, eine Bank", () => {
   });
 });
 
+describe("So entsteht die Note (YT13-04)", () => {
+  it("Norisbank: Halal, Kosten und Ergebnis in einer Reihe, die festgelegte 4,8 ehrlich erklärt", () => {
+    const { container } = zeige(<NorisbankNummerEins />);
+    const reihe = container.querySelector("[data-note-reihe]");
+    expect(reihe?.querySelector("[data-note-kachel=halal]")?.textContent).toContain("5 von 5");
+    expect(reihe?.querySelector("[data-note-kachel=kosten]")?.textContent).toContain("88 von 88 Punkten");
+    expect(reihe?.querySelector("[data-note-kachel=kosten]")?.textContent).toContain("Es fehlt kein Punkt");
+    expect(reihe?.querySelector("[data-note-kachel=kosten]")?.textContent).toContain("ohne Bedingung");
+    expect(reihe?.querySelector("[data-note-kachel=ergebnis]")?.textContent).toContain("4,8");
+    expect(container.querySelector("[data-note-festgelegt]")?.textContent).toMatch(/Rechnerisch käme die Norisbank auf 5,0/);
+    expect(container.textContent).not.toMatch(/[—–]/);
+  });
+
+  it("KT Bank: Halal-Extra als vierte Kachel, Kosten nennen die größten fehlenden Posten, keine festgelegte Note", () => {
+    const { container } = zeige(<KontoDetail slug="kt-bank" />);
+    expect(container.querySelector("[data-note-reihe] [data-note-kachel=extra]")?.textContent).toContain("halber Stern");
+    const kosten = container.querySelector("[data-note-kachel=kosten]")?.textContent ?? "";
+    expect(kosten).toMatch(/Es fehlen \d+ Punkte: Karten/);
+    expect(container.querySelector("[data-note-festgelegt]")).toBeNull();
+  });
+
+  it("Consorsbank: die festgelegte Note 4,7 steht neben der gerechneten", () => {
+    const { container } = zeige(<KontoDetail slug="consorsbank" />);
+    expect(container.querySelector("[data-note-festgelegt]")?.textContent).toMatch(/Rechnerisch käme die Consorsbank auf \d,\d/);
+    expect(container.querySelector("[data-note-kachel=ergebnis]")?.textContent).toContain("4,7");
+  });
+});
+
 describe("Anmeldeseiten", () => {
   it("/girokonto-guide: Vorname, E-Mail, Knopf „Guide schicken“, Dreier-Mockup, kein Newsletter-Haken", () => {
     const { container } = zeige(<GirokontoGuide />, "/girokonto-guide");

@@ -2,6 +2,7 @@ import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { GIRO_FINANZ_MAX } from "@/data/girokontoVergleich";
 import { deals } from "@/data/deals";
 import { noteWort, noteZahl } from "@/components/vergleich/vergleichTypen";
+import { anzeigeNote } from "@/lib/anzeigeNote";
 import { rangfolge } from "@/lib/rangfolge";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
@@ -64,6 +65,8 @@ export type KontoDetail = {
   werte: Record<string, unknown>;
   gruppen: DetailGruppe[];
   verluste: Verlust[];
+  /** Wie sich die Note zusammensetzt (Sterne-Abschnitt). */
+  aufbau: NoteAufbau;
   /** Die drei Fragen des Vergleichs in kurzen Haken-Sätzen. */
   kurz: string[];
   praemie: { titel: string; betrag: number; bedingungen: string; stand: string; url: string } | null;
@@ -212,14 +215,38 @@ const praemieFuer = (id: string) => {
   return d ? { titel: d.titel, betrag: d.betrag!, bedingungen: d.bedingungen, stand: d.quelle!.stand, url: d.quelle!.url } : null;
 };
 
-export const kontoDetail = (slug: DetailSlug): KontoDetail => {
-  const id = DETAIL_SLUGS[slug];
-  const a = girokontoAnzeige.find((x) => x.id === id) as RohAnbieter & { finanzPunkte?: Record<string, number> };
+/**
+ * Wie sich die Note eines Girokontos zusammensetzt (YT13-04, Elias 07.12.2026: „wie sich die 4,8 durchsetzt … bei den Sternen ein bisschen mehr
+ * machen, dass es auch hilfreich ist für Leute“). Alles aus dem Girokonto-Vergleich: Halal-Sterne, Kosten-Punkte, Halal-Extra, und ob die Note
+ * festgelegt ist (Regel 18 der Rangfolge: die ersten drei Plätze legt Elias selbst fest, `noteGerechnet` hält, was gerechnet käme).
+ */
+export type NoteAufbau = {
+  id: string;
+  platz: number;
+  von: number;
+  noteWert: number;
+  note: string;
+  halalNote: number;
+  kostenPunkte: number;
+  kostenMax: number;
+  /** Kosten auf der Fünf-Sterne-Skala. */
+  kostenSterne: number;
+  halalExtra: boolean;
+  /** Nur wenn die angezeigte Note festgelegt ist und von der gerechneten abweicht: die gerechnete Note als Text, etwa „5,0“. */
+  gerechnet: string | null;
+  /** Die fehlenden Kosten-Posten, größter Verlust zuerst. */
+  verluste: Verlust[];
+};
+
+const gelesen = (id: string) => {
+  const a = girokontoAnzeige.find((x) => x.id === id) as (RohAnbieter & { finanzPunkte?: Record<string, number> }) | undefined;
   const b = rang.gerankt.find((x) => x.anbieter.id === id);
   if (!a || !b) throw new Error(`Konto ${id} fehlt im Girokonto-Vergleich`);
-  const werte = a.werte as Record<string, unknown>;
-  const punkte = (a.finanzPunkte ?? {}) as Record<string, number>;
+  return { a, b, werte: a.werte as Record<string, unknown>, punkte: (a.finanzPunkte ?? {}) as Record<string, number> };
+};
 
+export const noteAufbau = (id: string): NoteAufbau => {
+  const { b, werte, punkte } = gelesen(id);
   // Karten zusammenfassen: bankkarte + girocard + debitkarte als ein Posten.
   const posten: { key: string; punkte: number; max: number }[] = [];
   const kartenKeys = ["bankkarte", "girocard", "debitkarte"];
@@ -231,6 +258,28 @@ export const kontoDetail = (slug: DetailSlug): KontoDetail => {
     .sort((x, y) => y.max - y.punkte - (x.max - x.punkte));
   const kostenMax = Object.values(GIRO_FINANZ_MAX).reduce((s, v) => s + v, 0);
   const kostenPunkte = Object.entries(GIRO_FINANZ_MAX).reduce((s, [k]) => s + (punkte[k] ?? 0), 0);
+  const gerechnet = (b as { noteGerechnet?: number }).noteGerechnet;
+  return {
+    id,
+    platz: b.platz,
+    von: rang.gerankt.length,
+    noteWert: b.note,
+    note: `${noteWort(b.note)} (${noteZahl(b.note)})`,
+    halalNote: b.halal,
+    kostenPunkte: Math.round(kostenPunkte * 10) / 10,
+    kostenMax,
+    kostenSterne: kostenMax ? (kostenPunkte / kostenMax) * 5 : 0,
+    halalExtra: Boolean((b as { halalExtra?: number }).halalExtra),
+    gerechnet: gerechnet !== undefined && anzeigeNote(gerechnet) !== anzeigeNote(b.note) ? (noteZahl(gerechnet) ?? null) : null,
+    verluste,
+  };
+};
+
+export const kontoDetail = (slug: DetailSlug): KontoDetail => {
+  const id = DETAIL_SLUGS[slug];
+  const { a, werte, punkte } = gelesen(id);
+  const aufbau = noteAufbau(id);
+  const { platz, von, noteWert, note, kostenPunkte, kostenMax, halalNote, halalExtra, verluste } = aufbau;
 
   const kurz: string[] = [];
   if (werte.zinsfreiAbStart === "gut") kurz.push("Keine Zinsen aufs Guthaben");
@@ -252,14 +301,15 @@ export const kontoDetail = (slug: DetailSlug): KontoDetail => {
     produkt: a.produkt,
     domain: a.domain ?? "",
     link: a.link ?? null,
-    platz: b.platz,
-    von: rang.gerankt.length,
-    noteWert: b.note,
-    note: `${noteWort(b.note)} (${noteZahl(b.note)})`,
-    kostenPunkte: Math.round(kostenPunkte * 10) / 10,
+    platz,
+    von,
+    noteWert,
+    note,
+    kostenPunkte,
     kostenMax,
-    halalNote: b.halal,
-    halalExtra: Boolean((b as { halalExtra?: number }).halalExtra),
+    halalNote,
+    halalExtra,
+    aufbau,
     werte,
     gruppen: baueGruppen(werte, punkte),
     verluste,

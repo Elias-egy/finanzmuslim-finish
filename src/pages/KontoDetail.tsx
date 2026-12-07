@@ -1,12 +1,12 @@
-import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Star, X } from "lucide-react";
+import { ArrowRight, Check, X } from "lucide-react";
 import Seo from "@/components/Seo";
 import AnbieterLogo from "@/components/AnbieterLogo";
 import { NurDeutschlandZeile } from "@/components/land/LandKnopf";
 import { Sterne } from "@/components/vergleich/VergleichsBausteine";
 import { kontoDetail, knopfSrc, type DetailSlug, type DetailZeile } from "@/data/kontoDetail";
 import { HALAL_EXTRA } from "@/data/halalExtra";
+import NoteAufbau from "@/components/vergleich/NoteAufbau";
 
 /**
  * Detailseite eines Girokontos (YT13, 06.12.2026): KT Bank, Consorsbank, BBBank BetterSmart, Trade Republic. Gleiche Form wie
@@ -20,12 +20,12 @@ const Haken = ({ className = "h-5 w-5" }: { className?: string }) => (
 );
 
 const ZeileAnsicht = ({ zeile }: { zeile: DetailZeile }) => (
-  <div className="flex items-start justify-between gap-3 border-b border-border py-2 last:border-b-0">
-    <div className="min-w-0">
-      <p className={`text-[15px] font-medium leading-snug ${zeile.minus ? "text-loss" : "text-foreground"}`}>{zeile.titel}</p>
-      {zeile.zusatz && <p className="text-[13px] leading-snug text-foreground/70">{zeile.zusatz}</p>}
+  <div className="flex items-start justify-between gap-3 border-b border-border py-2 last:border-b-0 lg:flex-wrap lg:gap-x-2 lg:gap-y-0 lg:py-1.5">
+    <div className="min-w-0 lg:grow lg:basis-24">
+      <p className={`text-[15px] font-medium leading-snug lg:text-[14px] ${zeile.minus ? "text-loss" : "text-foreground"}`}>{zeile.titel}</p>
+      {zeile.zusatz && <p className="text-[13px] leading-snug text-foreground/70 lg:text-[12px]">{zeile.zusatz}</p>}
     </div>
-    <span className="shrink-0 text-right text-[15px] font-semibold" data-rot={zeile.minus ? "ja" : undefined}>
+    <span className="shrink-0 text-right text-[15px] font-semibold lg:ml-auto lg:text-[14px]" data-rot={zeile.minus ? "ja" : undefined}>
       {zeile.wert === null ? (
         zeile.minus ? <X className="h-5 w-5 text-loss" strokeWidth={3} aria-label="schwach" /> : <Haken />
       ) : zeile.minus ? (
@@ -40,38 +40,6 @@ const ZeileAnsicht = ({ zeile }: { zeile: DetailZeile }) => (
   </div>
 );
 
-/** Große Sterne für den Abschnitt „Deine Note in Sternen“ (YT13-02): gut lesbar im Video, Anteil je Stern in halben Schritten. */
-const GrossSterne = ({ wert, anzahl = 5, groesse = 30 }: { wert: number; anzahl?: number; groesse?: number }) => {
-  const halb = Math.round(wert * 2) / 2;
-  return (
-    <span className="inline-flex items-center gap-1" aria-hidden data-gross-sterne={halb}>
-      {Array.from({ length: anzahl }, (_, i) => {
-        const anteil = Math.min(1, Math.max(0, halb - i));
-        return (
-          <span key={i} className="relative inline-block" style={{ width: groesse, height: groesse }}>
-            <Star className="absolute inset-0 text-muted-foreground/30" style={{ width: groesse, height: groesse }} strokeWidth={1.6} />
-            {anteil > 0 && (
-              <span className="absolute inset-0 overflow-hidden" style={{ width: `${anteil * 100}%` }}>
-                <Star className="fill-warning text-warning" style={{ width: groesse, height: groesse }} strokeWidth={1.6} />
-              </span>
-            )}
-          </span>
-        );
-      })}
-    </span>
-  );
-};
-
-const SternZeile = ({ titel, text, kind }: { titel: string; text: string; kind: ReactNode }) => (
-  <div className="flex flex-col gap-2 border-b border-border py-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-    <div className="min-w-0">
-      <p className="text-[18px] font-bold leading-snug text-foreground">{titel}</p>
-      <p className="mt-0.5 text-[15px] leading-snug text-foreground/75">{text}</p>
-    </div>
-    <div className="shrink-0">{kind}</div>
-  </div>
-);
-
 const eigeneNamen: Record<DetailSlug, string> = {
   "kt-bank": "KT Bank",
   consorsbank: "Consorsbank",
@@ -81,7 +49,6 @@ const eigeneNamen: Record<DetailSlug, string> = {
 
 const KontoDetail = ({ slug }: { slug: DetailSlug }) => {
   const d = kontoDetail(slug);
-  const kostenSterne = d.kostenMax ? (d.kostenPunkte / d.kostenMax) * 5 : 0;
   const extra = d.halalExtra ? HALAL_EXTRA[d.id] : undefined;
   const kurzname = d.link?.replace("/out/", "") ?? null;
   const knopf = (stelle: "oben" | "mitte" | "ende") =>
@@ -123,97 +90,71 @@ const KontoDetail = ({ slug }: { slug: DetailSlug }) => {
           <NurDeutschlandZeile kategorie="girokonto" />
         </div>
 
+        {/* YT13-04 (07.12.2026): am Laptop zwei Spalten, damit Titel, Note, Haken, Bedingung und Prämie in einem Bild stehen (1.176 × 593 Pixel unter
+            der Leiste) und das Feld unten rechts für Elias' Kachel frei bleibt. Am Handy untereinander wie bisher. */}
         <section className="bg-background text-foreground" data-konto-kopf>
-          <div className="container pb-10 pt-8 md:pb-14 md:pt-12">
-            <div className="mx-auto max-w-[820px] text-center">
-              <h1 className="headline text-[30px] leading-[1.06] text-foreground sm:text-[38px] md:text-[46px]">
-                {eigeneNamen[slug]} {d.produkt} <br className="hidden sm:block" />
-                <span className="text-primary">im Check.</span>
-              </h1>
-              <div className="mt-4 flex items-center justify-center">
-                <p className="inline-flex items-center gap-2 rounded-lg border border-border bg-card py-1 pl-1 pr-4 text-[14px] font-semibold text-foreground md:text-[15px]">
-                  <span className="-m-1 scale-[0.8]">
-                    <AnbieterLogo name={d.name} domain={d.domain} />
-                  </span>
-                  {d.produkt} bei {d.name}
-                </p>
-              </div>
-              <p className="mt-3 text-[15px] leading-snug text-foreground md:text-[16px]" data-konto-platz>
-                Platz {d.platz} von {d.von} im Girokonto-Vergleich,{" "}
-                <span className="inline-flex items-center gap-2 whitespace-nowrap align-middle">
-                  <b>{d.note}</b>
-                  <Sterne note={d.noteWert} />
-                </span>
-              </p>
-            </div>
-
-            <ul className="mx-auto mt-6 max-w-[460px] space-y-2.5" data-konto-punkte>
-              {d.kurz.map((p) => (
-                <li key={p} className="flex items-start gap-2.5 rounded-lg border border-border bg-card px-4 py-3 text-[16px] font-semibold leading-snug text-foreground">
-                  <Haken className="mt-0.5 h-5 w-5" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-
-            {d.praemie && (
-              <div className="mx-auto mt-4 max-w-[460px] rounded-lg border border-border bg-accent/50 px-4 py-3 text-left" data-konto-praemie>
-                <p className="text-[16px] font-bold leading-snug text-foreground">{d.praemie.titel}</p>
-                <p className="mt-1 text-[14px] leading-snug text-foreground/80">{d.praemie.bedingungen}</p>
-                <p className="mt-1 text-[13px] leading-snug text-muted-foreground">
-                  <a href={d.praemie.url} rel="noopener noreferrer" target="_blank" className="underline underline-offset-2">
-                    Beim Anbieter gelesen am {d.praemie.stand}
-                  </a>
-                </p>
-              </div>
-            )}
-
-            <div className="mt-6">{knopf("oben")}</div>
-          </div>
-        </section>
-
-        <section className="border-t border-border bg-background py-12 md:py-16" data-konto-sterne>
-          <div className="container max-w-[760px]">
-            <div className="text-center">
-              <span className="eyebrow">Die Note</span>
-              <h2 className="headline mt-3 text-3xl md:text-4xl">So entsteht die Note</h2>
-              <p className="mx-auto mt-3 max-w-xl text-[16px] text-foreground md:text-[17px]">Halal und Kosten zählen je zur Hälfte.</p>
-            </div>
-            <div className="card-surface mt-8 px-5 md:px-7">
-              <SternZeile titel="Halal" text="Zinsen, Dispo und Karte" kind={<GrossSterne wert={d.halalNote} />} />
-              <SternZeile titel="Kosten" text="Kontoführung, Karten, Abheben und mehr" kind={<GrossSterne wert={kostenSterne} />} />
-              {extra && (
-                <SternZeile
-                  titel="Halal-Extra"
-                  text={extra.angebot}
-                  kind={
-                    <span className="inline-flex items-center gap-2" data-halal-extra>
-                      <span className="text-[20px] font-extrabold text-primary">+</span>
-                      <GrossSterne wert={0.5} anzahl={1} />
-                      <span className="text-[16px] font-bold text-foreground">halber Stern</span>
+          <div className="container pb-10 pt-8 md:pb-14 md:pt-12 lg:pb-6 lg:pt-5">
+            <div className="mx-auto lg:grid lg:max-w-[1080px] lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-x-10 lg:gap-y-3">
+              <div className="mx-auto max-w-[820px] text-center lg:col-start-1 lg:row-start-1 lg:mx-0 lg:max-w-none lg:pt-4 lg:text-left">
+                <h1 className="headline text-[30px] leading-[1.06] text-foreground sm:text-[38px] md:text-[46px] lg:text-[40px]">
+                  {eigeneNamen[slug]} {d.produkt} <br className="hidden sm:block" />
+                  <span className="text-primary">im Check.</span>
+                </h1>
+                <div className="mt-4 flex items-center justify-center lg:justify-start">
+                  <p className="inline-flex items-center gap-2 rounded-lg border border-border bg-card py-1 pl-1 pr-4 text-[14px] font-semibold text-foreground md:text-[15px]">
+                    <span className="-m-1 scale-[0.8]">
+                      <AnbieterLogo name={d.name} domain={d.domain} />
                     </span>
-                  }
-                />
-              )}
-            </div>
-            <div className="mt-6 flex flex-col items-center gap-2 text-center" data-konto-ergebnis>
-              <p className="text-[15px] font-semibold uppercase tracking-wide text-muted-foreground">Ergebnis</p>
-              <GrossSterne wert={d.noteWert} groesse={44} />
-              <p className="text-[20px] font-bold text-foreground">
-                {d.note}, Platz {d.platz} von {d.von}
-              </p>
+                    {d.produkt} bei {d.name}
+                  </p>
+                </div>
+                <p className="mt-3 text-[15px] leading-snug text-foreground md:text-[16px] lg:text-[17px]" data-konto-platz>
+                  Platz {d.platz} von {d.von} im Girokonto-Vergleich,{" "}
+                  <span className="inline-flex items-center gap-2 whitespace-nowrap align-middle">
+                    <b>{d.note}</b>
+                    <Sterne note={d.noteWert} />
+                  </span>
+                </p>
+              </div>
+
+              <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                <ul className="mx-auto mt-6 max-w-[460px] space-y-2.5 lg:mx-0 lg:mt-2 lg:max-w-none lg:space-y-2" data-konto-punkte>
+                  {d.kurz.map((p) => (
+                    <li key={p} className="flex items-start gap-2.5 rounded-lg border border-border bg-card px-4 py-3 text-[16px] font-semibold leading-snug text-foreground lg:py-2">
+                      <Haken className="mt-0.5 h-5 w-5" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+
+                {d.praemie && (
+                  <div className="mx-auto mt-4 max-w-[460px] rounded-lg border border-border bg-accent/50 px-4 py-3 text-left lg:mx-0 lg:mt-3 lg:max-w-none lg:py-2" data-konto-praemie>
+                    <p className="text-[16px] font-bold leading-snug text-foreground">{d.praemie.titel}</p>
+                    <p className="mt-1 text-[14px] leading-snug text-foreground/80 lg:text-[13px]">{d.praemie.bedingungen}</p>
+                    <p className="mt-1 text-[13px] leading-snug text-muted-foreground">
+                      <a href={d.praemie.url} rel="noopener noreferrer" target="_blank" className="underline underline-offset-2">
+                        Beim Anbieter gelesen am {d.praemie.stand}
+                      </a>
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-6 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-start">{knopf("oben")}</div>
             </div>
           </div>
         </section>
+
+        <NoteAufbau aufbau={d.aufbau} name={`die ${d.name}`} extra={extra} />
 
         {d.verluste.length > 0 && (
-          <section className="border-t border-border bg-background py-12 md:py-16" data-konto-verluste>
-            <div className="container max-w-[760px]">
+          <section className="border-t border-border bg-background py-12 md:py-16 lg:py-8" data-konto-verluste>
+            <div className="container max-w-[760px] lg:max-w-[1040px]">
               <div className="text-center">
                 <span className="eyebrow">Im Detail</span>
                 <h2 className="headline mt-3 text-3xl md:text-4xl">Wo Punkte fehlen</h2>
               </div>
-              <ul className="mt-8 space-y-2.5">
+              <ul className="mt-8 space-y-2.5 lg:mt-5 lg:grid lg:grid-cols-2 lg:gap-2.5 lg:space-y-0">
                 {d.verluste.map((v) => (
                   <li key={v.titel} className="rounded-lg border border-border bg-card px-4 py-3" data-konto-verlust={v.titel}>
                     <div className="flex items-baseline justify-between gap-4">
@@ -246,18 +187,18 @@ const KontoDetail = ({ slug }: { slug: DetailSlug }) => {
         )}
 
         {/* YT13-03 (Elias 07.12.2026: „Alle Kriterien im Check, die 5 Stück … dass man es in einem Frame … auf einer Seite“): am Laptop
-            drei Spalten, enge Zeilen, alles in einem Bild; was Punkte kostet, steht rot. */}
-        <section className="border-t border-border bg-background py-10 lg:py-8" data-konto-kriterien>
-          <div className="container max-w-[1180px]">
+            fünf Spalten (die fünf Gruppen), enge Zeilen, alles in einem Bild; was Punkte kostet, steht rot. */}
+        <section className="border-t border-border bg-background py-10 lg:py-6" data-konto-kriterien>
+          <div className="container max-w-[1240px]">
             <div className="text-center">
               <h2 className="headline text-3xl md:text-[34px]">Alle Kriterien im Check</h2>
               <p className="mx-auto mt-2 max-w-xl text-[15px] text-foreground/80">
                 <span className="font-semibold text-loss">Rot</span> heißt: Hier verliert das Konto Punkte.
               </p>
             </div>
-            <div className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid gap-3 md:grid-cols-2 lg:mt-4 lg:grid-cols-5 lg:gap-2.5">
               {d.gruppen.map((g) => (
-                <div key={g.titel} className="card-surface px-4 py-3" data-konto-gruppe={g.titel}>
+                <div key={g.titel} className="card-surface px-4 py-3 lg:px-3" data-konto-gruppe={g.titel}>
                   <h3 className="text-[16px] font-bold text-foreground">{g.titel}</h3>
                   <div className="mt-1">
                     {g.zeilen.map((z) => (

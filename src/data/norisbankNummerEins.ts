@@ -2,6 +2,7 @@ import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { GIRO_FINANZ_MAX } from "@/data/girokontoVergleich";
 import { noteWort, noteZahl } from "@/components/vergleich/vergleichTypen";
 import { werteAus } from "@/lib/vergleichAssistent";
+import { noteAufbau } from "@/data/kontoDetail";
 
 /**
  * /norisbank: „Warum die Norisbank meine Nummer 1 ist“ (DM2, Elias 30.11.2026, Vault
@@ -41,6 +42,15 @@ export const KONTEN_IM_VERGLEICH = girokontoAnzeige.length;
 /** Note als Zahl für die Sterne wie im Vergleich (Elias, 30.11.2026: „die Sterne immer dazu packen“). */
 export const NORIS_NOTE_WERT = treffer?.note?.gesamt ?? null;
 export const NORIS_NOTE = `${noteWort(treffer?.note?.gesamt ?? null)} (${noteZahl(treffer?.note?.gesamt ?? null)})`;
+
+/**
+ * YT13-04 (Elias 07.12.2026): Wie sich die Note zusammensetzt (Halal, Kosten, Ergebnis), aus derselben Funktion wie die Detailseiten.
+ * Das Top-Girokonto holt Halal 5 und Kosten 88 von 88 Punkten, die Note 4,8 ist festgelegt (Regel 18 der Rangfolge, VG21-03).
+ */
+export const NORIS_AUFBAU = noteAufbau(NORIS_ID);
+
+/** Warum die Kosten so gut abschneiden: seit 01.12.2026 bedingungslos kostenlos (Beleg bei der Zeile „Kontoführung“ unten). */
+export const NORIS_KOSTEN_GRUND = "Seit dem 1. Dezember 2026 kostet die Kontoführung 0 €, ohne Bedingung.";
 
 /** Werte genau wie im Vergleich, damit Seite und Vergleich nie auseinanderlaufen. */
 export const norisWerte = (treffer?.anbieter.werte ?? {}) as Record<string, unknown>;
