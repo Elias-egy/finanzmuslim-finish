@@ -4497,7 +4497,7 @@ export const OESTERREICH: LandDaten = {
           "auszahlungBitcoin": "2,61 €",
           "sparplan": true,
           "regulierung": "MiCA-Lizenz (Niederlande)",
-          "sicherheit": "2FA per SMS",
+          "sicherheit": "2FA mit gekoppelter App (Gerätebindung)",
           "einzahlung": "SEPA-Echtzeitüberweisung",
           "mindestbetrag": "0,05€"
         },
@@ -4553,9 +4553,9 @@ export const OESTERREICH: LandDaten = {
             "hinweis": "Finanzfluss Krypto-Börsen-Vergleich (Deutschland), dasselbe Angebot für Kunden in Österreich."
           },
           "sicherheit": {
-            "url": "https://www.finanzfluss.de/vergleich/krypto-boersen/",
-            "stand": "14.09.2026",
-            "hinweis": "Finanzfluss Krypto-Börsen-Vergleich (Deutschland), dasselbe Angebot für Kunden in Österreich."
+            "url": "https://finst.com/en/security",
+            "stand": "07.12.2026",
+            "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich. Finst-Sicherheitsseite, abgerufen am 07.12.2026 (englisch): „2-Factor Authentication (2FA) is enabled by default to protect you and your assets“ und „Pair your account with trusted devices, ensuring that only you have access to your account and assets.“ Finst-Hilfe „Does Finst offer Two-Factor Authentication (2FA)?“ (Stand der Seite 26.03.2023): „you’ll need either a confirmation from a paired device (App) or an SMS code“; auf dem gekoppelten Gerät zählen Sicherheitszertifikat und PIN, Fingerabdruck oder Gesichtserkennung, im Web-Login wird ein QR-Code mit der App gescannt („only the owner of the phone can ever access the account“), der SMS-Code ist der Ersatz. Finst-Ratgeber vom 27.08.2025: „Link your account to trusted devices so that only you have access to your account and assets.“ Ersetzt „2FA per SMS“ aus dem Finanzfluss-Vergleich (Stand 14.09.2026)."
           },
           "einzahlung": {
             "url": "https://www.finanzfluss.de/vergleich/krypto-boersen/",
@@ -4572,7 +4572,7 @@ export const OESTERREICH: LandDaten = {
           "gebuehren": 100,
           "transparenz": 100,
           "transferkosten": 40,
-          "sicherheit": 25,
+          "sicherheit": 50,
           "verifizierung": 40,
           "bezahlmethoden": 50,
           "mica": 30,

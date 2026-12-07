@@ -706,10 +706,10 @@ describe("rangfolge: Der Partnerlink zählt nicht für den Platz (Regel 20, Elia
 
   it("echte Daten: Die Nummer 1 in Depot, Girokonto und Krypto kommt aus der Formel, mit oder ohne Partnerlink", () => {
     const eins = (liste: RohAnbieter[], kategorie: RangKategorie) => nummerEins(rangfolge(liste, kategorie));
-    // Nach Formel bleiben S Broker (Depot) und norisbank (Girokonto) vorn, Krypto steht ohne Partnerlink vorn (Bitvavo): Vault data/seo/seo115/rangfolge-vorher-nachher.md.
+    // Nach Formel bleiben S Broker (Depot) und norisbank (Girokonto) vorn, Krypto steht Finst vorn (Sicherheit nach Anbieter-Beleg: App-Bestätigung, 50 statt 25 Punkte, 07.12.2026), vorher Bitvavo: Vault data/seo/seo115/rangfolge-vorher-nachher.md.
     expect(ids(eins(brokerVergleich, "depot"))).toEqual(["s-broker-direkt-depot"]);
     expect(ids(eins(girokontoVergleich, "girokonto"))).toEqual(["norisbank-top-girokonto"]);
-    expect(ids(eins(kryptoVergleich, "krypto"))).toEqual(["bitvavo-standard"]);
+    expect(ids(eins(kryptoVergleich, "krypto"))).toEqual(["finst-standard"]);
     for (const [liste, kategorie] of [[brokerVergleich, "depot"], [girokontoVergleich, "girokonto"], [kryptoVergleich, "krypto"]] as const) {
       const r = rangfolge(liste, kategorie);
       stufenAufsteigend(kategorie, r);
@@ -1122,9 +1122,10 @@ describe("Regel 20: keine festen Spitzen, keine Deckel, keine festen Noten (Elia
     nachFormelGeordnet("krypto", r);
     expect(steigtNie(r.gerankt.slice(0, 12))).toBe(true);
     for (const b of r.gerankt) expect("noteGerechnet" in b, b.anbieter.id).toBe(false);
-    // Nach Formel steht Bitvavo (kein Partnerlink) vorn: Vault data/seo/seo115/rangfolge-vorher-nachher.md.
-    expect(r.gerankt[0].anbieter.id).toBe("bitvavo-standard");
-    expect(r.gerankt[0].anbieter.link).toBeUndefined();
+    // Nach Formel steht Finst vorn, seit seine Sicherheit nach dem Anbieter-Beleg mit 50 Punkten zählt (07.12.2026), Bitvavo (kein Partnerlink) folgt auf Platz 2.
+    expect(r.gerankt[0].anbieter.id).toBe("finst-standard");
+    expect(r.gerankt[1].anbieter.id).toBe("bitvavo-standard");
+    expect(r.gerankt[1].anbieter.link).toBeUndefined();
   });
 
   it("Girokonto: Platz 1 bis 3 stehen nach Formel, ob mit oder ohne Partnerlink", () => {

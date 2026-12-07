@@ -113,6 +113,10 @@ export const PUNKTE_KORREKTUREN: Record<string, Record<string, number>> = {
   // jeder Verkauf und alle anderen Käufe 0,99 €. Halb zwischen 0 € (6) und bis 1 € (4), weil die 0 € nur für Käufe
   // dieser vier Anbieter gelten (A12, 08.11.2026: vorher 4 aus der ersten Zahl „0,99€“).
   "scalable-capital-free-broker": { orderPauschal: 5 },
+  // SEO115, 07.12.2026: Sicherheit nach dem Beleg des Anbieters statt „2FA per SMS“ aus dem Finanzfluss-Vergleich. Regel von bauen.py
+  // unverändert: Bestätigung über App oder gekoppeltes Smartphone gibt 50 von 50 (Quellen `sicherheit` unten).
+  "finst-standard": { sicherheit: 50 },
+  "finanzen-net-zero-krypto": { sicherheit: 50 },
 };
 
 export const DEPOT_WERTE: Werte = {
@@ -484,8 +488,8 @@ export const KRYPTO_WERTE: Werte = {
   "coinbase-advanced": { echteCoins: "gut", ...kryptoOptIn, eigeneWallet: "gut" },
   "coinbase-standard": { echteCoins: "gut", ...kryptoOptIn, eigeneWallet: "gut" },
   "etoro-krypto": { zinsfreiAbStart: "gut", zinsfreiesModell: "schlecht" },
-  "finanzen-net-zero-krypto": { ...kryptoOptIn, eigeneWallet: "schlecht" },
-  "finst-standard": { echteCoins: "gut", ...kryptoOptIn, eigeneWallet: "gut" },
+  "finanzen-net-zero-krypto": { ...kryptoOptIn, eigeneWallet: "schlecht", sicherheit: "2FA mit eigener App (Secure TAN)" },
+  "finst-standard": { echteCoins: "gut", ...kryptoOptIn, eigeneWallet: "gut", sicherheit: "2FA mit gekoppelter App (Gerätebindung)" },
   "flatex-krypto": { ...kryptoOptIn, eigeneWallet: "schlecht" },
   "justtrade-krypto": { ...kryptoOptIn, eigeneWallet: "schlecht" },
   "kraken-pro": { echteCoins: "gut", ...kryptoOptIn, eigeneWallet: "gut" },
@@ -517,7 +521,9 @@ export const KRYPTO_QUELLEN: Quellen = {
     zinsfreiAbStart: { url: "https://relai.app/de/", stand: "23.09.2026", hinweis: "Schriftlich bestätigt vom Relai-Support am 21.09.2026 (Antwort des Assistenten „Relai AI“): „In der Relai App gibt es keine Zinsen, Rewards oder automatische Erträge auf Guthaben.“ und „Es gibt kein Abo oder Kontomodell, das Zinsen, Staking oder gebundene Token enthält. Funktionen wie Margin, Hebel oder Lending sind in der App nicht vorgesehen.“ Dazu relai.app: „Die gekauften Bitcoin werden automatisch in dein persönliches Self-Custody-Wallet in der App übertragen und gehören von Anfang an dir.“" },
     zinsfreiesModell: { url: "https://relai.app/de/", stand: "23.09.2026", hinweis: "Schriftlich bestätigt vom Relai-Support am 21.09.2026 (Antwort des Assistenten „Relai AI“): „In der Relai App gibt es keine Zinsen, Rewards oder automatische Erträge auf Guthaben.“ und „Es gibt kein Abo oder Kontomodell, das Zinsen, Staking oder gebundene Token enthält. Funktionen wie Margin, Hebel oder Lending sind in der App nicht vorgesehen.“ Dazu relai.app: „Die gekauften Bitcoin werden automatisch in dein persönliches Self-Custody-Wallet in der App übertragen und gehören von Anfang an dir.“" },
   },
-  "finanzen-net-zero-krypto": { eigeneWallet: { url: "https://www.finanzen.net/zero/krypto/", stand: "27.09.2026", hinweis: "finanzen.net-zero-FAQ „Können Kryptowährungen von außen auf die finanzen.net zero Wallet oder von der finanzen.net zero Wallet nach außen übertragen werden?“: „Nein, das geht leider nicht.“ Ersetzt am 27.09.2026 den Finanzfluss-Vergleich als Quelle." },
+  "finanzen-net-zero-krypto": {
+    sicherheit: { url: "https://apps.apple.com/de/app/finanzen-invest-secure-tan/id1531074456", stand: "07.12.2026", hinweis: "App-Store-Eintrag der Secure TAN App von finanzen.net zero (jetzt „Finanzen invest“), abgerufen am 07.12.2026, Version 2.0.1: „Mit der kostenlosen Finanzen invest Secure TAN App gibst du deine Transaktionen, Überweisungen und andere Vorgänge bequem, schnell und sicher frei.“ und „Sobald du eine Session freigeben möchtest, erhältst du eine direkte Push-Benachrichtigung zur Freigabe in der App.“ Das Gerät wird im Sicherheitsbereich des Depots gekoppelt. Ersetzt „2FA per SMS“ aus dem Finanzfluss-Vergleich (Stand 14.09.2026)." },
+    eigeneWallet: { url: "https://www.finanzen.net/zero/krypto/", stand: "27.09.2026", hinweis: "finanzen.net-zero-FAQ „Können Kryptowährungen von außen auf die finanzen.net zero Wallet oder von der finanzen.net zero Wallet nach außen übertragen werden?“: „Nein, das geht leider nicht.“ Ersetzt am 27.09.2026 den Finanzfluss-Vergleich als Quelle." },
     zinsfreiAbStart: { url: "https://www.finanzen.net/zero/", stand: "22.09.2026", hinweis: "Schriftlich bestätigt vom finanzen.net-zero-Support am 22.09.2026 (Anfrage 3706816): „Wir bieten aktuell weder ein Modell noch ein Konto an, bei dem wir Zinsen ausschütten. Ein Abomodell wird ebenfalls nicht angeboten.“" },
     zinsfreiesModell: { url: "https://www.finanzen.net/zero/", stand: "22.09.2026", hinweis: "Schriftlich bestätigt vom finanzen.net-zero-Support am 22.09.2026 (Anfrage 3706816): „Wir bieten aktuell weder ein Modell noch ein Konto an, bei dem wir Zinsen ausschütten. Ein Abomodell wird ebenfalls nicht angeboten.“" },
   },
@@ -564,7 +570,9 @@ export const KRYPTO_QUELLEN: Quellen = {
     zinsfreiAbStart: { url: "https://www.smartbrokerplus.de/de-de/kryptowaehrungen-kaufen/", stand: "21.09.2026", hinweis: "Schriftlich bestätigt vom Smartbroker+-Kundenservice am 16.09.2026: „Das Guthaben auf dem Zinskonto wird nicht verzinst. Wir bieten dafür ein Zinskonto an, was Sie eröffnen können aber nicht müssen.“ Gemeint ist das Verrechnungskonto; das Zinskonto ist freiwillig." },
     zinsfreiesModell: { url: "https://www.smartbrokerplus.de/de-de/kryptowaehrungen-kaufen/", stand: "21.09.2026", hinweis: "Schriftlich bestätigt vom Smartbroker+-Kundenservice am 16.09.2026: „Das Konto kann auch ohne Kreditfunktionen genutzt werden.“ Das Zinskonto ist freiwillig." },
   },
-  "finst-standard": { echteCoins: { url: "https://help.finst.com/de/article/wie-kann-ich-kryptowahrungen-an-eine-externe-wallet-auszahlen-abheben-1x588wu/", stand: "27.09.2026", hinweis: "Auszahlung auf eine eigene Wallet ist laut Anbieter möglich, das geht nur mit echten Coins: „Es ist möglich, deine Krypto an verschiedene Exchanges oder persönliche Wallets zu senden.“ Ersetzt am 27.09.2026 den Finanzfluss-Vergleich als Quelle." }, eigeneWallet: { url: "https://help.finst.com/de/article/wie-kann-ich-kryptowahrungen-an-eine-externe-wallet-auszahlen-abheben-1x588wu/", stand: "27.09.2026", hinweis: "„Es ist möglich, deine Krypto an verschiedene Exchanges oder persönliche Wallets zu senden.“ Einschränkung laut Anbieter: „Abhebungen auf selbst gehostete Wallets (z. B. Ledger, MetaMask usw.) sind weiterhin möglich.“ Ersetzt am 27.09.2026 den Finanzfluss-Vergleich als Quelle." } },
+  "finst-standard": {
+    sicherheit: { url: "https://finst.com/en/security", stand: "07.12.2026", hinweis: "Finst-Sicherheitsseite, abgerufen am 07.12.2026 (englisch): „2-Factor Authentication (2FA) is enabled by default to protect you and your assets“ und „Pair your account with trusted devices, ensuring that only you have access to your account and assets.“ Finst-Hilfe „Does Finst offer Two-Factor Authentication (2FA)?“ (Stand der Seite 26.03.2023): „you’ll need either a confirmation from a paired device (App) or an SMS code“; auf dem gekoppelten Gerät zählen Sicherheitszertifikat und PIN, Fingerabdruck oder Gesichtserkennung, im Web-Login wird ein QR-Code mit der App gescannt („only the owner of the phone can ever access the account“), der SMS-Code ist der Ersatz. Finst-Ratgeber vom 27.08.2025: „Link your account to trusted devices so that only you have access to your account and assets.“ Ersetzt „2FA per SMS“ aus dem Finanzfluss-Vergleich (Stand 14.09.2026)." },
+    echteCoins: { url: "https://help.finst.com/de/article/wie-kann-ich-kryptowahrungen-an-eine-externe-wallet-auszahlen-abheben-1x588wu/", stand: "27.09.2026", hinweis: "Auszahlung auf eine eigene Wallet ist laut Anbieter möglich, das geht nur mit echten Coins: „Es ist möglich, deine Krypto an verschiedene Exchanges oder persönliche Wallets zu senden.“ Ersetzt am 27.09.2026 den Finanzfluss-Vergleich als Quelle." }, eigeneWallet: { url: "https://help.finst.com/de/article/wie-kann-ich-kryptowahrungen-an-eine-externe-wallet-auszahlen-abheben-1x588wu/", stand: "27.09.2026", hinweis: "„Es ist möglich, deine Krypto an verschiedene Exchanges oder persönliche Wallets zu senden.“ Einschränkung laut Anbieter: „Abhebungen auf selbst gehostete Wallets (z. B. Ledger, MetaMask usw.) sind weiterhin möglich.“ Ersetzt am 27.09.2026 den Finanzfluss-Vergleich als Quelle." } },
 };
 
 /** Kaufbar-Treffer, die trotz Beleg bis zur Gegenprobe nicht gezeigt werden: ISIN -> Anbieter.
