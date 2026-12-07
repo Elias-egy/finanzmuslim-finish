@@ -138,10 +138,6 @@ const WieIchGeldVerdiene = () => (
               <span className="text-primary font-bold shrink-0">·</span>
               <span>Keine Renditeversprechen.</span>
             </li>
-            <li className="flex gap-3">
-              <span className="text-primary font-bold shrink-0">·</span>
-              <span>Keine Fatwa. Ich bin kein Gelehrter.</span>
-            </li>
           </ul>
         </div>
 

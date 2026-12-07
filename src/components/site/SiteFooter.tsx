@@ -149,7 +149,7 @@ export const SiteFooter = () => (
           erhalte ich eine Provision. Für dich entstehen dadurch keine Mehrkosten.
         </p>
         <p className="text-[13px] text-muted-foreground">
-          Die Inhalte sind keine Anlageberatung. Geldanlage ist mit Risiken verbunden, bis hin zum Totalverlust.
+          Keine Anlageberatung.
         </p>
       </div>
     </div>

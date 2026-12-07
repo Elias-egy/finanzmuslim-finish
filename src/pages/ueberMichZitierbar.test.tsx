@@ -62,12 +62,13 @@ describe("/ueber-mich zitierbar", () => {
     // SEO115-08 (Elias 07.12.2026): bestandene Sachkundeprüfungen, Follower und LinkedIn-Firmenseite stehen jetzt in der Tabelle; weiter kein Gründungsjahr und keine Beratung bei TauRes.
     // SEO115-10 (Vault data/seo/seo115/audit-restpunkte.md Punkt 1): Kammer und amtlicher Prüfungstitel nach VersVermV und FinVermV Anlage 2.
     expect(t).toContain(
-      "Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)Bestanden im Oktober 2025 vor der IHK Ostbrandenburg (Prüfung „Geprüfter Fachmann für Versicherungsvermittlung IHK“)",
+      "Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)Abgeschlossen im Oktober 2025 vor der IHK Ostbrandenburg (Prüfung „Geprüfter Fachmann für Versicherungsvermittlung IHK“)",
     );
     expect(t).toContain(
-      "Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)Bestanden im März 2026 vor der Handelskammer Hamburg (Prüfung „Geprüfter Finanzanlagenfachmann IHK“)",
+      "Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)Abgeschlossen im März 2026 vor der Handelskammer Hamburg (Prüfung „Geprüfter Finanzanlagenfachmann IHK“)",
     );
-    expect(t).toContain("Nicht als Vermittler registriert, keine Anlageberatung");
+    // SEO115-12 (Elias 07.12.2026): nur sagen, was er hat. Keine Zeile über Status, Register oder Erlaubnis.
+    expect(t).not.toMatch(/Status|Vermittler registriert|Vermittlerregister|Erlaubnis|Anlageberatung/);
     expect(t).toContain("Über 22.000 Follower auf Instagram");
     expect(t).not.toMatch(/TauRes|Abonnenten|gegründet|seit \d{4}|Gründungsjahr/i);
     const firma = [...tabellen[0].querySelectorAll("a")].find((a) => a.getAttribute("href") === LINKEDIN_FIRMA);
@@ -93,14 +94,26 @@ describe("/ueber-mich zitierbar", () => {
       ["Geprüfter Fachmann für Versicherungsvermittlung IHK", "IHK Ostbrandenburg"],
       ["Geprüfter Finanzanlagenfachmann IHK", "Handelskammer Hamburg"],
     ]);
-    // Sachkunde ist keine Erlaubnis: jede Bescheinigung sagt das im Schema, der Kasten „Was ich nicht bin“ im Text.
-    for (const c of person.hasCredential) expect(c.description).toContain("Keine Erlaubnis und kein Eintrag im Vermittlerregister");
+    // SEO115-12: jede Bescheinigung nennt im Schema nur die abgeschlossene Prüfung mit Kammer, keine Verneinung.
+    for (const c of person.hasCredential) {
+      expect(c.description).toMatch(/vor der (IHK Ostbrandenburg|Handelskammer Hamburg) abgeschlossen\.$/);
+      expect(c.description).not.toMatch(/\b(keine?|nicht|kein)\b|Erlaubnis|Vermittlerregister/i);
+    }
     expect(ORGANISATION_SAMEAS).toContain(LINKEDIN_FIRMA);
     const org = alle.find((k) => k["@type"] === "Organization")!;
     expect(org["@id"]).toBe(ORGANISATION_ID);
     expect(org.sameAs).toEqual(ORGANISATION_SAMEAS);
     // die Profile der Person und der Organisation sind in der Schreibweise gleich (Instagram, TikTok, YouTube)
     for (const p of PROFILE.slice(0, 3)) expect(ORGANISATION_SAMEAS).toContain(p);
+  });
+
+  it("SEO115-12: keine Verneinung über Elias in Text und Schema, Kasten „Qualifikation und Quellen“ statt „Was ich nicht bin“", () => {
+    const c = zeige();
+    const text = nb(c.textContent);
+    expect(text).not.toMatch(/Was ich nicht bin|kein Gelehrter|keine Fatwa|kein Anlageberater|keine Erlaubnis|Vermittlerregister|nicht als Vermittler|ersetzen keine Beratung/i);
+    expect([...c.querySelectorAll("h2")].map((h) => nb(h.textContent))).toContain("Qualifikation und Quellen");
+    expect(text).toContain("habe ich vor der IHK abgeschlossen");
+    expect(JSON.stringify(knoten())).not.toMatch(/Vermittlerregister|Keine Erlaubnis|Nicht als Vermittler/);
   });
 
   it("keine Fragen über Elias oder die Marke, keine Gedankenstriche", () => {

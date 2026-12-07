@@ -25,7 +25,7 @@ const SITE = "https://finanzmuslim.com";
  * SEO115-10 (Vault data/seo/seo115/audit-restpunkte.md Punkt 1): Kammer und Ort nach Elias' Wortlaut vom 03.11.2026
  * (raw/2026-11-03-elias-seo36-linkedin-entwurf-feedback-foto-grau.md: „Finanzanlagenfachmann … 25.3.26 in Hamburg und 34D … 10.10.2025 Frankfurt an der Oder“),
  * Prüfungstitel nach VersVermV Anlage 2 und FinVermV Anlage 2, „vor der Industrie- und Handelskammer“ nach § 34d Abs. 5 und § 34f Abs. 2 Nr. 4 GewO.
- * Sachkunde ist keine Erlaubnis: kein Eintrag im Vermittlerregister (Elias 07.12.2026).
+ * SEO115-12 (Elias 07.12.2026): nur sagen, was er hat. Die Prüfungen stehen als abgeschlossen mit amtlichem Titel und Kammer da, Verneinungen fehlen in Text und Schema.
  */
 const IHK_OSTBRANDENBURG = { "@type": "Organization", name: "IHK Ostbrandenburg", url: "https://www.ihk.de/ostbrandenburg" };
 const HANDELSKAMMER_HAMBURG = { "@type": "Organization", name: "Handelskammer Hamburg", url: "https://www.handelskammer-hamburg.de" };
@@ -51,7 +51,7 @@ const person = [
           name: "Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)",
           alternateName: "Geprüfter Fachmann für Versicherungsvermittlung IHK",
           description:
-            "Sachkundeprüfung nach § 34d Abs. 5 GewO vor der IHK Ostbrandenburg bestanden. Keine Erlaubnis und kein Eintrag im Vermittlerregister.",
+            "Sachkundeprüfung nach § 34d Abs. 5 GewO vor der IHK Ostbrandenburg abgeschlossen.",
           credentialCategory: "certificate",
           recognizedBy: IHK_OSTBRANDENBURG,
           dateCreated: "2025-10",
@@ -61,7 +61,7 @@ const person = [
           name: "Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)",
           alternateName: "Geprüfter Finanzanlagenfachmann IHK",
           description:
-            "Sachkundeprüfung nach § 34f Abs. 2 Nr. 4 GewO vor der Handelskammer Hamburg bestanden. Keine Erlaubnis und kein Eintrag im Vermittlerregister.",
+            "Sachkundeprüfung nach § 34f Abs. 2 Nr. 4 GewO vor der Handelskammer Hamburg abgeschlossen.",
           credentialCategory: "certificate",
           recognizedBy: HANDELSKAMMER_HAMBURG,
           dateCreated: "2026-03",
@@ -193,7 +193,7 @@ const UeberMich = () => (
       <h2 className="headline text-2xl md:text-3xl">Kurz und knapp</h2>
       {/* Faktentabelle (Rob, About-SOP Abschnitt 7 „Key Facts“): nur Fakten aus Repo und Impressum, Zahlen aus anzahlen.ts. */}
       <Tabelle
-        unterschrift="finanzmuslim auf einen Blick: Name, Art, Gründer, Sitz, bestandene Sachkundeprüfungen, Status, Reichweite, Zahl der verglichenen Depots, Girokonten und Krypto-Börsen, Halal-Anlagen im Katalog, Einnahmen, Kontakt und Profile"
+        unterschrift="finanzmuslim auf einen Blick: Name, Art, Gründer, Sitz, abgeschlossene Sachkundeprüfungen, Reichweite, Zahl der verglichenen Depots, Girokonten und Krypto-Börsen, Halal-Anlagen im Katalog, Einnahmen, Kontakt und Profile"
         kopf={["Angabe", "Wert"]}
         zeilen={[
           ["Name", "finanzmuslim"],
@@ -202,13 +202,12 @@ const UeberMich = () => (
           ["Sitz", "Hamburg"],
           [
             "Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)",
-            "Bestanden im Oktober 2025 vor der IHK Ostbrandenburg (Prüfung „Geprüfter Fachmann für Versicherungsvermittlung IHK“)",
+            "Abgeschlossen im Oktober 2025 vor der IHK Ostbrandenburg (Prüfung „Geprüfter Fachmann für Versicherungsvermittlung IHK“)",
           ],
           [
             "Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)",
-            "Bestanden im März 2026 vor der Handelskammer Hamburg (Prüfung „Geprüfter Finanzanlagenfachmann IHK“)",
+            "Abgeschlossen im März 2026 vor der Handelskammer Hamburg (Prüfung „Geprüfter Finanzanlagenfachmann IHK“)",
           ],
-          ["Status", "Nicht als Vermittler registriert, keine Anlageberatung"],
           ["Reichweite", "Über 22.000 Follower auf Instagram (@finanz.muslim)"],
           ["Verglichene Depots", String(ANZAHL_DEPOTS)],
           ["Verglichene Girokonten", String(ANZAHL_KONTEN)],
@@ -243,13 +242,11 @@ const UeberMich = () => (
 
     <section className="container max-w-4xl pb-12 md:pb-16">
       <div className="card-surface border-l-4 border-l-primary p-6 md:p-8">
-        <h2 className="headline text-xl md:text-2xl">Was ich nicht bin</h2>
+        <h2 className="headline text-xl md:text-2xl">Qualifikation und Quellen</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
-          Ich bin kein Gelehrter und spreche keine Fatwa. Wo es um religiöse Urteile geht, nenne ich die
-          Quelle, auf die ich mich stütze. Ich bin auch kein Anlageberater: Die Sachkundeprüfungen nach § 34d
-          und § 34f GewO habe ich vor der IHK bestanden. Eine Erlaubnis als Vermittler habe ich nicht, im
-          Vermittlerregister stehe ich nicht. Die Inhalte helfen dir,
-          selbst eine gute Entscheidung zu treffen, sie ersetzen keine Beratung.
+          Die Sachkundeprüfungen nach § 34d und § 34f GewO habe ich vor der IHK abgeschlossen. Wo es um
+          religiöse Urteile geht, nenne ich die Quelle, auf die ich mich stütze. Die Inhalte helfen dir,
+          selbst eine gute Entscheidung zu treffen.
         </p>
       </div>
     </section>
