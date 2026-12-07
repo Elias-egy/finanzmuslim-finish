@@ -245,12 +245,12 @@ const FAQ = [
   {
     frage: "Warum ist ein Anbieter mit rotem Bezahlmodell nie die Nummer 1?",
     antwort:
-      "Weil sein kostenpflichtiges Modell am Zins hängt: Es verlangt gebundene Token oder es rechnet sich über die Verzinsung deines Guthabens. Solche Anbieter stehen bei uns nie auf Platz 1, auch wenn wir daran verdienen könnten. Kaufen kannst du dort trotzdem zinsfrei, deshalb stehen sie in der Liste.",
+      "Weil sein kostenpflichtiges Modell am Zins hängt: Es verlangt gebundene Token oder es rechnet sich über die Verzinsung deines Guthabens. Solche Anbieter stehen bei uns nie auf Platz 1. Kaufen kannst du dort trotzdem zinsfrei, deshalb stehen sie in der Liste.",
   },
   {
     frage: "Wie entsteht die Reihenfolge?",
     antwort:
-      `Halal-Merkmale und Kosten zählen je zur Hälfte zur Note. Jedes Halal-Merkmal belegen wir beim Anbieter. Es zählt die Note, die du siehst; bei gleicher Note entscheidet die genaue Note vor dem Runden. Platz 1 bekommt nur eine Börse ohne Zinsen ab Start und ohne zinsgebundenes Bezahlmodell. ${UNABHAENGIG_SATZ}`,
+      `Halal-Merkmale und Kosten zählen je zur Hälfte zur Note. Jedes Halal-Merkmal belegen wir beim Anbieter. Es zählt die Note, die du siehst; bei gleicher angezeigter Note entscheidet die genaue Note. Platz 1 bekommt nur eine Börse ohne Zinsen ab Start und ohne zinsgebundenes Bezahlmodell. ${UNABHAENGIG_SATZ}`,
   },
   {
     frage: "Was ist mit Krypto-ETPs, etwa bei Scalable Capital?",
@@ -277,7 +277,7 @@ const VergleichKrypto = () => (
     }
     zeilen={KRYPTO_ZEILEN}
     anbieter={kryptoAnzeige}
-    sortiertNach={`Sortiert nach unserer Note: Halal-Merkmale und Kosten zählen je zur Hälfte. ${UNABHAENGIG_SATZ}`}
+    sortiertNach={`Sortiert nach unserer Note: Halal-Merkmale und Kosten zählen je zur Hälfte.`}
     kategorie="krypto"
     finanzMax={KRYPTO_FINANZ_MAX}
     filter={KRYPTO_FILTER}

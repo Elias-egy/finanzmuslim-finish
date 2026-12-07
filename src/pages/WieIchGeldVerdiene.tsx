@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Seo from "@/components/Seo";
-import { Mail, Star, Users } from "lucide-react";
+import { Mail, Star } from "lucide-react";
 import { partnerNamen } from "@/data/partnerLinks";
 
 /**
@@ -16,7 +16,7 @@ const WieIchGeldVerdiene = () => (
   <div className="min-h-screen bg-background">
     <Seo
       title="So verdiene ich Geld: Transparenz | finanzmuslim"
-      description="Wie sich finanzmuslim finanziert: Affiliate-Links, der kostenlose Guide und die Regel, warum Vertrauen vor Provision kommt."
+      description="Wie sich finanzmuslim finanziert: Affiliate-Links und der kostenlose Guide."
       path="/wie-ich-geld-verdiene"
       brotkrumen={[{ name: "Wie ich Geld verdiene", path: "/wie-ich-geld-verdiene" }]}
     />
@@ -84,9 +84,9 @@ const WieIchGeldVerdiene = () => (
                   keine Mehrkosten. Du kannst jedes Depot und Konto jederzeit auch direkt
                   beim Anbieter eröffnen, dann bekomme ich nichts.
                 </p>
-                {/* SEO115 (Elias 07.12.2026, Regel 20 in rangfolge.ts): Die Reihenfolge hängt nicht an der Provision; der Test unabhaengig.test.ts belegt es. */}
+                {/* SEO115-09 (Elias 07.12.2026): ein ruhiger Satz; der Test unabhaengig.test.ts belegt ihn. */}
                 <p className="mt-3 text-muted-foreground leading-relaxed">
-                  Ob ein Anbieter mir Provision zahlt, ändert weder seine Note noch seinen Platz im Vergleich. Wie die Reihenfolge entsteht, steht in der{" "}
+                  Ob ein Anbieter mir eine Provision zahlt, hat keinen Einfluss auf Note oder Platz im Vergleich. Wie die Reihenfolge entsteht, steht in der{" "}
                   <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
                     Methodik
                   </Link>
@@ -122,26 +122,6 @@ const WieIchGeldVerdiene = () => (
             </div>
           </li>
         </ol>
-
-        <div className="mt-10 card-surface p-6 md:p-8 border-l-4 border-l-primary">
-          <div className="flex items-start gap-4">
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Users className="h-5 w-5" aria-hidden />
-            </span>
-            <div>
-              <h2 className="headline text-xl md:text-2xl">Die wichtigste Regel</h2>
-              <p className="mt-3 text-foreground leading-relaxed font-medium">
-                Zuerst wird geprüft, dann wird über eine Partnerschaft gesprochen.
-                Nie umgekehrt.
-              </p>
-              <p className="mt-3 text-muted-foreground leading-relaxed">
-                Anbieter ohne Partnerschaft stehen trotzdem in meinen Vergleichen,
-                weil ein Vergleich sonst wertlos wäre. Nur weil ein Anbieter nicht
-                vergütet, wird er nicht ausgeblendet.
-              </p>
-            </div>
-          </div>
-        </div>
 
         <div className="mt-10 card-surface p-6 md:p-8">
           <h2 className="headline text-xl md:text-2xl">Was ich nicht mache</h2>

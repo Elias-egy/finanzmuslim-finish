@@ -32,7 +32,7 @@ describe("Geführter Check: Reihenfolge nur nach Passung (Regel 20)", () => {
   it("zeigt keine Karte „Passt auch, mit Anleitung zum Start“ und kein Partner rückt vor", () => {
     const c = zeige();
     expect(c.textContent).not.toContain("mit Anleitung zum Start");
-    expect(c.textContent).toContain("ändert weder seine Note noch seinen Platz");
+    expect(c.textContent).toContain("hat keinen Einfluss auf Note oder Platz");
   });
 
   it("Fall mit Nr. 1 ohne Partnerlink: Trading 212 vorn, BBBank dahinter, S Broker (Partner) dritte Stelle; der Partner rückt nicht als eigene Karte vor", () => {

@@ -208,7 +208,6 @@ const CheckVerkaufsseite = ({ onStart, art }: { onStart: (stelle: string) => voi
         <section className="hc-schritte hc-wrap" data-reveal>
           <div className="hc-schritte-kopf">
             <h2 className="hc-h2">So entsteht deine Empfehlung</h2>
-            <p className="hc-grau-text">Kein Ranking nach Provision. Partnerlinks sind offen gekennzeichnet.</p>
           </div>
           <div className="hc-zeilen hc-zeilen--zwei">
             {SCHRITTE.map((s) => {
@@ -300,8 +299,7 @@ const CheckVerkaufsseite = ({ onStart, art }: { onStart: (stelle: string) => voi
             <p className="hc-fuss-titel">Werbehinweis &amp; Transparenz</p>
             <p>
               Einige Links auf dieser Seite sind Partnerlinks. Eröffnest du darüber ein Konto oder Depot, erhält Finanzmuslim eine
-              Provision, für dich ändert sich am Preis nichts. Die Empfehlung beruht auf deinen Antworten und eigenen Tests, nicht auf
-              der Höhe der Provision. Sie ist keine Anlageberatung, und Investitionen bergen das Risiko von Verlusten.
+              Provision, für dich ändert sich am Preis nichts. Auf die Empfehlung hat die Provision keinen Einfluss. Sie ist keine Anlageberatung, und Investitionen bergen das Risiko von Verlusten.
             </p>
           </div>
           <p className="hc-fuss-links">

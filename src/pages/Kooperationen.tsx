@@ -40,7 +40,7 @@ const themen = [
 
 const regeln = [
   "Ich nehme nur Produkte auf, die sich ohne Zinsen nutzen lassen, oder bei denen sich Zinsen abschalten lassen.",
-  "Erst prüfe ich den Anbieter, dann sprechen wir über eine Partnerschaft. Eine Provision ändert keine Bewertung.",
+  "Erst prüfe ich den Anbieter, dann sprechen wir über eine Partnerschaft. Eine Provision hat keinen Einfluss auf Note oder Platz.",
   "Partnerlinks sind mit * gekennzeichnet und als gesponserte Links ausgezeichnet.",
   "Kein Keyword-Bidding auf Markennamen, keine Gutscheinseiten, kein Incentive-Traffic.",
 ];

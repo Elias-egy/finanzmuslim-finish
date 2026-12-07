@@ -9,7 +9,6 @@
  */
 import type { VergleichsZeile } from "@/components/vergleich/vergleichTypen";
 import type { Land } from "@/lib/land";
-import { UNABHAENGIG_SATZ } from "@/data/reihenfolgeText";
 
 /** Andere Beschriftung einer Zeile je Land (Schlüssel der Zeile zu neuem Wort). */
 const ZEILEN_WORT: Record<Land, Record<string, string>> = {
@@ -101,12 +100,12 @@ export const LAND_SPRACHE: Record<Exclude<Land, "de">, LandSprache> = {
     seoZusatz: "Österreich",
     einleitung: "Hier steht die Auswahl für Österreich: Anbieter, die du dort nutzen kannst, mit eigener Rangfolge und eigenen Links.",
     rangHinweis:
-      `Unsere Rangfolge für Österreich: Zuerst zählt, was beim Anbieter belegt ohne Zinsen nutzbar ist. Die Note besteht je zur Hälfte aus dem Halal-Teil (kaufbare Halal-Anlagen, beim Girokonto keine Überziehung ab Start und Karte ohne Kredit) und aus den Kosten. ${UNABHAENGIG_SATZ}`,
+      `Unsere Rangfolge für Österreich: Zuerst zählt, was beim Anbieter belegt ohne Zinsen nutzbar ist. Die Note besteht je zur Hälfte aus dem Halal-Teil (kaufbare Halal-Anlagen, beim Girokonto keine Überziehung ab Start und Karte ohne Kredit) und aus den Kosten.`,
   },
   ch: {
     seoZusatz: "Schweiz",
     einleitung: "Hier steht die Auswahl für die Schweiz: Anbieter, die du dort nutzen kannst, mit eigener Rangfolge, eigenen Links und Preisen in CHF.",
     rangHinweis:
-      `Unsere Rangfolge für die Schweiz: Zuerst zählt, was beim Anbieter belegt ohne Zinsen nutzbar ist. Die Note besteht je zur Hälfte aus dem Halal-Teil und aus den Kosten. ${UNABHAENGIG_SATZ}`,
+      `Unsere Rangfolge für die Schweiz: Zuerst zählt, was beim Anbieter belegt ohne Zinsen nutzbar ist. Die Note besteht je zur Hälfte aus dem Halal-Teil und aus den Kosten.`,
   },
 };

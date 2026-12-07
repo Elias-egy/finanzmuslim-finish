@@ -441,7 +441,7 @@ const KRITERIEN = [
   },
   {
     titel: "Royal Mint kaufbar",
-    text: "Kannst du dort unsere Nummer 1 bei Gold kaufen? Diese Depots stehen hinter den ersten drei Plätzen vorne.",
+    text: "Kannst du dort unsere Nummer 1 bei Gold kaufen? Diese Depots stehen in der Liste vorn.",
   },
   {
     titel: "Gold, Silber und alles andere",
@@ -526,7 +526,7 @@ const VergleichEdelmetalle = () => (
     ansichtAlle={edelmetallVergleich}
     tabelleWieDepot
     depot={KACHELN}
-    sortiertNach={`Depots, bei denen du den Royal Mint Gold-ETC kaufen kannst, stehen vorn. Danach zählen Halal-Anlagen und Kosten pro Kauf je zur Hälfte. Platz 1 bekommt kein Depot, das dir ab Start einen Kredit einräumt. ${UNABHAENGIG_SATZ}`}
+    sortiertNach={`Depots, bei denen du den Royal Mint Gold-ETC kaufen kannst, stehen vorn. Danach zählen Halal-Anlagen und Kosten pro Kauf je zur Hälfte. Platz 1 bekommt kein Depot, das dir ab Start einen Kredit einräumt.`}
     kategorie="edelmetall"
     finanzMax={EDELMETALL_FINANZ_MAX}
     filter={EDELMETALL_FILTER}

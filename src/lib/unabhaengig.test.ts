@@ -19,9 +19,9 @@ import { finanzMaxFuerLand } from "@/data/land/landTexte";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
 /**
- * SEO115, 07.12.2026 (Elias: „mach die Rangfolge oder mach die Methodik so und gib an, dass sie komplett unabhängig ist“): Der Satz „Ob ein Anbieter uns
- * Provision zahlt, ändert weder seine Note noch seinen Platz“ steht auf der Seite. Dieser Test macht ihn wahr: Jede Liste, jede Länderliste und der geführte
- * Check geben dieselben Plätze und dieselben Noten, ob die Anbieter einen Partnerlink haben oder nicht. Er prüft keinen Anbieternamen auf einem Platz.
+ * SEO115, 07.12.2026 (Elias: „mach die Rangfolge oder mach die Methodik so und gib an, dass sie komplett unabhängig ist“): Der Satz „Ob ein Anbieter uns eine
+ * Provision zahlt, hat keinen Einfluss auf Note oder Platz“ (`UNABHAENGIG_SATZ`) steht auf der Seite. Dieser Test macht ihn wahr: Jede Liste, jede Länderliste und
+ * der geführte Check geben dieselben Plätze und dieselben Noten, ob die Anbieter einen Partnerlink haben oder nicht. Er prüft keinen Anbieternamen auf einem Platz.
  */
 
 const ohneLinks = (liste: readonly RohAnbieter[]): RohAnbieter[] => liste.map(({ link: _link, ...rest }) => rest as RohAnbieter);

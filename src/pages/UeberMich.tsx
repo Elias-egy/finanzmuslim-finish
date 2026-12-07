@@ -79,7 +79,7 @@ const punkte = [
   {
     icon: ShieldCheck,
     titel: "Offen, womit ich Geld verdiene",
-    text: "Manche Links sind Partnerlinks und mit * markiert. Geprüft wird vorher, und wer die Kriterien nicht erfüllt, bekommt keinen Link, auch wenn er zahlen würde.",
+    text: "Manche Links sind Partnerlinks und mit * markiert. Wie ich damit Geld verdiene, steht offen auf einer eigenen Seite.",
   },
 ];
 
@@ -200,7 +200,7 @@ const UeberMich = () => (
           [
             "Womit die Seite Geld verdient",
             <>
-              Partnerlinks, mit * markiert. Anbieter, die die Kriterien nicht erfüllen, bekommen keinen Link. <TL to="/wie-ich-geld-verdiene">So verdiene ich Geld</TL>
+              Partnerlinks, mit * markiert. <TL to="/wie-ich-geld-verdiene">So verdiene ich Geld</TL>
             </>,
           ],
           ["Kontakt", <a key="mail" href="mailto:elias@finanzmuslim.com" className="text-primary hover:underline">elias@finanzmuslim.com</a>],

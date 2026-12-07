@@ -959,8 +959,9 @@ describe("Regel 7 und 8: angezeigte Note, Halal und Kosten je zur Hälfte, kein 
     const noten = r.gerankt.map((b) => anzeigeNote(b.note));
     expect(noten.slice(0, 12).every((n, i) => i === 0 || n <= noten[i - 1])).toBe(true);
   });
-  it("Girokonto: der Satz über der Liste nennt Kriterien und Unabhängigkeit, nie „lege ich selbst fest“ (Regel 20)", () => {
-    expect(sortiertSatz("Girokonto")).toContain(UNABHAENGIG_SATZ);
+  it("Girokonto: der Satz über der Liste nennt die Kriterien, der Satz zur Unabhängigkeit steht nur in der Antwort, nie „lege ich selbst fest“ (SEO115-09)", () => {
+    expect(sortiertSatz("Girokonto")).not.toContain(UNABHAENGIG_SATZ);
+    expect(sortiertSatz("Girokonto")).not.toMatch(/Provision|Partnerlink|unabhängig/i);
     expect(sortiertSatz("Girokonto")).toContain("je zur Hälfte");
     expect(sortiertSatz("Girokonto")).not.toMatch(/Gedankenstrich|–|—/);
     expect(reihenfolgeAntwort("Konto")).toContain(UNABHAENGIG_SATZ);
@@ -992,12 +993,11 @@ describe("Regel 7 und 8: angezeigte Note, Halal und Kosten je zur Hälfte, kein 
   it("kein Text für Leser nennt „beliebt“, „Lesern“ oder 47,5 % (Texte, Methodik, Edelmetall-Seite)", () => {
     const texte = [
       sortiertSatz("Depot"), sortiertSatz(), reihenfolgeAntwort("Depot"), reihenfolgeAntwort("Konto"),
-      // Die Änderungsliste (Eintrag vom 25.11.2026) nennt das entfernte Kriterium ausdrücklich, das ist ihr Zweck.
-      readFileSync(join(__dirname, "..", "pages", "VergleichMethodik.tsx"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/export const AENDERUNGEN[\s\S]*?\n\];/, ""),
+      readFileSync(join(__dirname, "..", "pages", "VergleichMethodik.tsx"), "utf8").replace(/\/\*[\s\S]*?\*\//g, ""),
       readFileSync(join(__dirname, "..", "pages", "VergleichEdelmetalle.tsx"), "utf8"),
     ];
     for (const t of texte) expect(t).not.toMatch(/beliebt|Lesern|47,5/i);
-    expect(sortiertSatz("Depot")).toContain(UNABHAENGIG_SATZ);
+    expect(sortiertSatz("Depot")).not.toContain(UNABHAENGIG_SATZ);
     expect(sortiertSatz("Depot")).toContain("je zur Hälfte");
   });
   it("die Rangfolge liest die Leser-Eröffnungen nicht mehr", () => {

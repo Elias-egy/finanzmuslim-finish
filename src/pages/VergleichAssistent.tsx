@@ -23,6 +23,7 @@ import {
 } from "@/data/vergleichAssistent";
 import { dealFuer, hoechsterBonus } from "@/data/deals";
 import { angebotsHinweise } from "@/data/vergleichHelfer";
+import { UNABHAENGIG_SATZ } from "@/data/reihenfolgeText";
 import { hatZeichen } from "@/components/vergleich/vergleichTypen";
 import { vorhabenAusSuche, werteAus, type Auswahl, type Treffer } from "@/lib/vergleichAssistent";
 
@@ -554,7 +555,7 @@ const Ergebnis = ({ antworten, neu, aendern, feier }: { antworten: Antworten; ne
       </div>
 
       <p className="mt-5 text-[13px] leading-relaxed text-muted-foreground">
-        Die Reihenfolge entsteht aus deinen Angaben und aus dem, was wir beim Anbieter belegt haben. Ob ein Anbieter uns Provision zahlt, ändert weder seine Note noch seinen Platz. Das ist ein Vergleich von
+        Die Reihenfolge entsteht aus deinen Angaben und aus dem, was wir beim Anbieter belegt haben. {UNABHAENGIG_SATZ} Das ist ein Vergleich von
         Anbietern und keine Anlageberatung.
         {mitStern &&
           " * Mit Stern markierte Links sind Werbe- oder Affiliate-Links. Wenn du darüber ein Produkt abschließt, erhalte ich eine Provision. Für dich entstehen dadurch keine Mehrkosten."}

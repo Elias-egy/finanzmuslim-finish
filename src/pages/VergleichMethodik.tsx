@@ -8,37 +8,21 @@ import { depotAnzeige } from "@/data/anzeige/depot";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
 import { juengsterStand } from "@/lib/juengsterStand";
+import { UNABHAENGIG_SATZ } from "@/data/reihenfolgeText";
 import { UPDATE_TAG } from "@/data/vergleichUpdate";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
 /**
- * Offenlegung der Bewertung. Zwei Gründe: Partner wie Trading 212 fragen
- * danach, und ein Vergleichsportal muss die Hauptkriterien seiner Reihenfolge
- * nennen und sagen, ob Provisionen sie beeinflussen.
+ * Offenlegung der Bewertung: Ein Vergleichsportal muss die Hauptkriterien seiner Reihenfolge und ihre Gewichte nennen (UWG § 5b Abs. 2).
  *
- * Zahlen kommen aus bewertung.ts. Ein Test prüft, dass sie zu den
- * Datendateien passen, damit Seite und Rechnung nicht auseinanderlaufen.
- * Vom 15.11. bis 25.11.2026 nannte die Seite das Zusatzkriterium „Bei meinen Lesern beliebt“ (5 %). Seit 25.11.2026 ist es
- * raus (Elias VG5-05: kein faires Kriterium); die Note ist überall Halal und Kosten je zur Hälfte. Seit 06.12.2026 kommt das Halal-Extra dazu
- * (Elias NP3-06, VL1-02: „in der Methodik angeben“, `src/data/halalExtra.ts`); der Satz „Ein weiteres Kriterium gibt es nicht“ steht seitdem danach.
- *
- * Stand 07.12.2026 (Elias SEO115-07, „mach die Rangfolge oder mach die Methodik so und gib an, dass sie komplett unabhängig ist“): Die Seite sagt, was
- * der Code tut (Regel 20 in `src/lib/rangfolge.ts`): Die Reihenfolge entsteht allein aus der Formel, kein Partnerlink und keine Handarbeit. Jeder Satz hier
- * hat eine Regel im Code; `src/lib/unabhaengig.test.ts` belegt den Kernsatz, `src/pages/methodikUnabhaengig.test.tsx` prüft diese Seite. Neue Methodik-Änderung:
- * Eintrag in `AENDERUNGEN` und `METHODIK_STAND` ändern.
+ * Zahlen kommen aus bewertung.ts. Ein Test prüft, dass sie zu den Datendateien passen, damit Seite und Rechnung nicht auseinanderlaufen.
+ * Stand 07.12.2026 (Elias SEO115-09): kurz und ruhig. Kriterien, Bewertung, Gewichte, die Reihenfolge nach der gerechneten Note und ein Satz, dass die
+ * Provision weder Note noch Platz ändert (`UNABHAENGIG_SATZ`, steht nur hier und in der Frage „Wie entsteht die Reihenfolge?“). Jeder Satz hat eine Regel in
+ * `src/lib/rangfolge.ts`. Kein Abschnitt über Abweichungen, Handarbeit oder Partnerlinks, kein Änderungsprotokoll der Rechenregeln.
  */
 
-/** Stand der Methodik, steht klein unter der Einleitung. Bei jeder Änderung der Regeln neu setzen und in `AENDERUNGEN` eintragen. */
+/** Stand der Methodik, steht klein unter der Einleitung. Bei jeder Änderung der Regeln neu setzen. */
 export const METHODIK_STAND = "07.12.2026";
-
-/** Änderungen der Methodik, neueste zuerst. */
-export const AENDERUNGEN: ReadonlyArray<{ datum: string; text: string }> = [
-  { datum: "07.12.2026", text: "Kein Platz und keine Note mehr von Hand, der Partnerlink zählt auch bei gleicher Note nicht mehr. Seitdem rechnet die Seite die ganze Reihenfolge aus den Daten." },
-  { datum: "06.12.2026", text: "Halal-Extra für Halal-Angebote, die es höchstens bei zwei Anbietern gibt." },
-  { datum: "25.11.2026", text: "Das Kriterium „Bei meinen Lesern beliebt“ ist raus, weil es Anbieter benachteiligte, über die noch niemand eröffnet hatte." },
-  { datum: "24.11.2026", text: "Ein Halal-ETF zählt doppelt, Kredit oder Dispo ab Start kostet 10 % des Halal-Teils." },
-  { datum: "23.11.2026", text: "Jeder Anbieter bekommt einen Platz, in drei Gruppen nach dem Zins-Check." },
-];
 
 /**
  * Der Zins-Check in Zahlen, gezählt aus denselben Listen wie die Vergleichsseiten und mit denselben Stufen wie die Rangfolge
@@ -107,7 +91,7 @@ const VergleichMethodik = () => (
   <main className="bg-background">
     <Seo
       title="So bewerten wir Anbieter | finanzmuslim"
-      description="Lies nach, wie die Vergleiche entstehen: erst der Zins-Check, dann Halal-Merkmale und Kosten. Provision ändert weder Note noch Platz."
+      description="Lies nach, wie die Vergleiche entstehen: erst der Zins-Check, dann Halal-Merkmale und Kosten."
       path="/vergleiche/methodik"
       brotkrumen={[
         { name: "Vergleiche", path: "/vergleiche" },
@@ -127,23 +111,13 @@ const VergleichMethodik = () => (
         <h1 className="text-3xl font-bold leading-tight text-foreground md:text-4xl">So bewerten wir</h1>
         <p className="mt-3 text-[17px] text-muted-foreground">
           Prüfe selbst, wie eine Note entsteht: erst die Zinsen, dann Halal-Merkmale und Kosten
-          nach festen Regeln.
+          nach festen Regeln. Die Note wird gerechnet, die Liste ordnet nach der Note. {UNABHAENGIG_SATZ}{" "}
+          <Link to="/wie-ich-geld-verdiene" className="font-semibold text-primary hover:underline">
+            Wie ich Geld verdiene
+          </Link>
         </p>
         <p className="mt-2 text-[13px] text-muted-foreground">Stand der Methodik: {METHODIK_STAND}</p>
       </header>
-
-      <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
-        <h2 className="text-2xl font-bold text-foreground">Unabhängig: Provision kauft keinen Platz</h2>
-        <p>
-          Note und Platz rechnet die Seite aus den Daten, für jeden Anbieter nach denselben Regeln. Kein Platz und
-          keine Note setzen wir von Hand. Ob ein Anbieter uns Provision zahlt, ändert weder seine Note noch seinen
-          Platz. Steht ein Anbieter ohne Partnerlink vorn, bleibt er vorn.
-        </p>
-        <p>
-          Das prüft bei jeder Änderung ein automatischer Test: Er rechnet jede Liste einmal mit und einmal ohne
-          Partnerlinks. Beide Male muss dieselbe Reihenfolge herauskommen.
-        </p>
-      </section>
 
       <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
         <h2 className="text-2xl font-bold text-foreground">Der Zins-Check zuerst</h2>
@@ -168,8 +142,7 @@ const VergleichMethodik = () => (
         <p>
           <strong>Dazu das Halal-Extra (seit 06.12.2026).</strong> Wer ein Halal-Angebot hat, das es in einem Vergleich
           höchstens bei zwei Anbietern gibt, bekommt 0,5 Punkte auf die Note, höchstens bis 5. Heute ist das die KT Bank im
-          Girokonto- und Geschäftskonto-Vergleich mit Islamic Banking. Ob ein Anbieter uns Provision zahlt, zählt dafür nicht.
-          Ein weiteres Kriterium gibt es nicht.
+          Girokonto- und Geschäftskonto-Vergleich mit Islamic Banking. Ein weiteres Kriterium gibt es nicht.
         </p>
       </section>
 
@@ -247,11 +220,6 @@ const VergleichMethodik = () => (
           des Anbieters. Es zählen nur Anlagen mit Beleg. „mind. 3 von 12“ heißt: Für drei Anlagen
           liegt der Beleg vor.
         </p>
-        <p>
-          Die Reihenfolge folgt der Note, die du siehst. Bei gleicher Note steht im Depot zuerst, wer den größeren
-          Halal-Teil hat, sonst entscheidet die genaue Note vor dem Runden. Im Edelmetall-Vergleich stehen Depots mit
-          Royal Mint Gold-ETC vorn.
-        </p>
       </section>
 
       <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
@@ -287,39 +255,16 @@ const VergleichMethodik = () => (
       </section>
 
       <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
-        <h2 className="text-2xl font-bold text-foreground">Depot und Girokonto</h2>
-        <ul className="space-y-1 text-[16px] text-foreground">
-          <li>Halal-Merkmale: {prozent(GEWICHT_HALAL)}</li>
-          <li>Kosten und Konditionen: {prozent(GEWICHT_FINANZ)}</li>
-        </ul>
+        <h2 className="text-2xl font-bold text-foreground">So entsteht die Reihenfolge</h2>
         <p>
-          Platz 1 bekommt nur ein Angebot ohne Zinsen ab Start. Im Girokonto muss es dazu ohne Dispo und ohne
-          Kartenkredit starten. Ob wir zu diesem Angebot einen Partnerlink haben, spielt keine Rolle.
+          Die Liste ordnet nach der Note. In Depot, Girokonto und Krypto zählt die Note, die du siehst: eine Stelle nach dem Komma, abgerundet.
+          Bei gleicher angezeigter Note entscheidet die genaue Note, im Depot zuerst der größere Halal-Teil. In den übrigen Vergleichen
+          entscheidet gleich die genaue Note. Ist sie gleich, folgen Kosten, Halal-Teil, Kleinigkeiten wie die App-Bewertung und zuletzt der Name.
+          Im Edelmetall-Vergleich stehen Depots mit Royal Mint Gold-ETC vorn.
         </p>
-      </section>
-
-      <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
-        <h2 className="text-2xl font-bold text-foreground">Partnerschaften</h2>
         <p>
-          Wir bekommen von einigen Anbietern eine Provision, wenn du über unseren Link eröffnest. Diese Links tragen
-          einen Stern (*). Kriterien und Gewichte gelten für alle gleich. Ob und wie viel ein Anbieter zahlt, ändert
-          weder seine Note noch seinen Platz. Steht ein Anbieter ohne Partnerlink auf Platz 1 oder 2, führt sein Knopf
-          als normaler Link auf seine Seite, ohne Stern.{" "}
-          <Link to="/wie-ich-geld-verdiene" className="font-semibold text-primary hover:underline">
-            Wie ich Geld verdiene
-          </Link>
+          Platz 1 bekommt nur ein Angebot ohne Zinsen ab Start. Im Girokonto muss es dazu ohne Dispo und ohne Kartenkredit starten.
         </p>
-      </section>
-
-      <section className="mt-10 space-y-4 text-[16px] leading-[26px] text-foreground/90">
-        <h2 className="text-2xl font-bold text-foreground">Änderungen der Methodik</h2>
-        <ul className="space-y-2 text-[16px] text-foreground">
-          {AENDERUNGEN.map((a) => (
-            <li key={a.datum}>
-              {a.datum}: {a.text}
-            </li>
-          ))}
-        </ul>
       </section>
     </div>
   </main>

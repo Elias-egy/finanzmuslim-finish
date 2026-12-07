@@ -43,8 +43,7 @@ const SEO_TEXT = `Steuersoftware Vergleich 2026: ${zahlwort(ANZAHL, true)} Steue
 const Reihenfolge = () => (
   <section className="mt-4 rounded-lg border border-border px-4 py-3 lg:mt-10 lg:px-6 lg:py-5">
     <p className="text-[14px] leading-snug text-muted-foreground lg:hidden">
-      Sortiert nach Leistung und Preis, je zur Hälfte. Die beiden kostenlosen stehen oben und
-      zahlen uns nichts.
+      Sortiert nach Leistung und Preis, je zur Hälfte.
     </p>
     <p className="hidden text-[16px] font-bold text-foreground lg:block">
       Sortiert nach Leistung und Preis
@@ -52,8 +51,7 @@ const Reihenfolge = () => (
     <p className="mt-1 hidden text-[15px] leading-[24px] text-muted-foreground lg:block">
       Leistung und Preis zählen je zur Hälfte. Zur Leistung gehören die Daten vom Finanzamt,
       Vermietung, Selbstständige und worauf das Programm läuft. Oben stehen die beiden
-      kostenlosen Programme. Von denen bekommen wir nichts, und sie sind für viele trotzdem die
-      richtige Wahl.
+      kostenlosen Programme.
     </p>
   </section>
 );
