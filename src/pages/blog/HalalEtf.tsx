@@ -266,6 +266,7 @@ const INHALT: InhaltEintrag[] = [
   { id: H.merkmale.id, titel: H.merkmale.text, tief: true },
   { id: H.was.id, titel: H.was.text },
   { id: H.fragen.id, titel: H.fragen.text },
+  { id: "quellen-liste", titel: "Quellen" },
 ];
 
 /**

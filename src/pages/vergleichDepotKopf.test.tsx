@@ -7,7 +7,10 @@ import VergleichGeschaeftskonto from "./VergleichGeschaeftskonto";
 import VergleichEdelmetalle from "./VergleichEdelmetalle";
 import VergleichKrypto from "./VergleichKrypto";
 import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
-import { UPDATE_MONAT } from "@/data/vergleichUpdate";
+import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
+import { kryptoAnzeige } from "@/data/anzeige/krypto";
+import { juengsterStand } from "@/lib/juengsterStand";
+import { datumLang } from "@/components/vergleich/AutorZeile";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
@@ -129,7 +132,11 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         expect(namen.length).toBeGreaterThan(0);
         for (const a of namen) expect(a.textContent?.trim()).toBe("Elias El-Gendy");
         expect(container.querySelector('img[src*="elias-autor"]')).not.toBeNull();
-        expect(text).toContain("Aktualisiert am: 3. Dezember 2026");
+        // Der Seitenstand ist UPDATE_TAG, außer ein Beleg der Daten ist jünger (Krypto: Finst-Sicherheitsdaten vom 07.12.2026; VergleichsSeite seitenStand).
+        const tagZahl = (t: string) => t.split(".").reverse().join("");
+        const stand = name === "Krypto" ? juengsterStand(kryptoAnzeige, "16.09.2026") : UPDATE_TAG;
+        const erwartet = tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
+        expect(text).toContain(`Aktualisiert am: ${datumLang(erwartet)}`);
       });
 
       it("Title und H1 mit höchstens einem Doppelpunkt, Title unter 60 Zeichen ohne festen Zusatz (SEO106 K-Titel)", () => {

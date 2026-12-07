@@ -204,7 +204,13 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
       "was-macht-gute-halal-etfs-aus",
       "was-ist-ein-halal-etf",
       "haeufige-fragen",
+      "quellen-liste",
     ]);
+    // SEO115-11: der Abschnitt „Quellen“ ist der letzte H2 und zeigt die Quellen des Beitrags
+    const quellen = c.querySelector('[data-vorlage="quellen"]')!;
+    expect(quellen.querySelector("h2")!.id).toBe("quellen-liste");
+    expect(quellen.querySelectorAll("li").length).toBeGreaterThanOrEqual(3);
+    expect(quellen.textContent).toContain("Verkaufsprospekt der iShares II plc");
     // R6, D9, VG24-08: drei blaue Blöcke im Text (Selbsttest nach dem Einstieg, „Wo kaufst du diese ETFs?“ unter „Kurz gesagt“, die Nr. 1 nach dem letzten Eintrag) und ein Satz-Aufruf, der gelbe C3 ist weg
     const folgt = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     const bloecke = [...c.querySelectorAll('[data-vorlage="aufruf-block"]')];
