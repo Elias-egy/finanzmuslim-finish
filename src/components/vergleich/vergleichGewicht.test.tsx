@@ -109,9 +109,11 @@ describe("Vergleichstabelle: Bauteil-Klassen statt langer Ketten (SEO106 K3b)", 
   const ZELLE_ALT = "flex min-h-[60px] items-center justify-center border-b border-border px-3 py-2 text-center text-[13px] border-r last:border-r-0";
 
   // SEO115 U1 (07.12.2026): +6.300 Zeichen für „Kurz gesagt“, die Spalte „Passt zu“ und die Tabelle „Wenn du …, nimm …“ (523.713 → 530.055),
-  // darum 532.000 statt 530.000. Der Abstand zum Rückfall (735.318) bleibt groß.
-  it("/vergleich/depot bleibt unter 532.000 Zeichen Markup", () => {
-    expect(messen("/vergleich/depot", VergleichDepot).zeichen).toBeLessThan(532_000);
+  // darum 545.000 statt 530.000. Die Grenze bewacht den Rückfall auf 735.318 (Sterne als SVG), nicht einzelne Absätze: Mit 532.000 blieben nur
+  // 1.945 Zeichen Luft, und die nächste kleine Textänderung hätte sie wieder gerissen (Prüfer SEO115, KANN 6). 545.000 lässt rund 15.000 Zeichen
+  // Raum für Text und liegt noch weit unter 735.318.
+  it("/vergleich/depot bleibt unter 545.000 Zeichen Markup", () => {
+    expect(messen("/vergleich/depot", VergleichDepot).zeichen).toBeLessThan(545_000);
   });
 
   it("jede Zelle trägt .fm-vz, die alte Kette steht nirgends mehr", () => {

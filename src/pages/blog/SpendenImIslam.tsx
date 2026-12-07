@@ -382,7 +382,7 @@ const SpendenImIslam = () => (
           </p>
           {/* SEO115 M13 (80-20-upgrades.md): ein Satz in den Kaufweg, kein Partner und kein Depot-Block; Zinsgeld ist der Punkt, an dem das Konto selbst zählt. */}
           <p>
-            Wer Zinsen gar nicht erst bekommen will, sieht hier die Konten, deren Guthaben ohne Zinsen liegt: <TL to="/vergleich/girokonto">{ANKER_VERGLEICH["/vergleich/girokonto"]}</TL>.
+            Wer gar keine Zinsen bekommen will, findet hier die Girokonten, die du ohne Zinsen nutzen kannst: <TL to="/vergleich/girokonto">{ANKER_VERGLEICH["/vergleich/girokonto"]}</TL>.
           </p>
         </Fliesstext>
       </section>

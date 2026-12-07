@@ -68,6 +68,11 @@ describe("Vergleiche zitierbar (SEO115 U1, M10 bis M12)", () => {
         .join(" ");
       expect(text).not.toMatch(/laut (dem )?Anbieter|laut Bank|nach eigener Angabe/i);
       expect(text).not.toContain("Bankkonto");
+      expect(text).not.toMatch(/laut Daten/);
+      // Girokonto-Text (MUSS 2): nie „Konto“ oder „Konten“ allein, immer „Girokonto“ / „Girokonten“.
+      if (pfad === "/vergleich/girokonto") expect(text).not.toMatch(/(?<!Giro)\b[Kk]onto\b|(?<!Giro)\b[Kk]onten\b/);
+      // ETF-Sparplan, Depot, Edelmetalle (MUSS 1): die Zeile „die meisten Halal-ETFs“ nennt den Kredit ab Start, sonst steht dort ein Depot, das sie nicht trägt.
+      if (pfad === "/vergleich/etf-sparplan") expect(text).toContain("die meisten Halal-ETFs und Fonds in einem Depot ohne Kredit ab Start willst");
       expect(text).not.toMatch(/\s[—–]\s/);
       // Zum Nachlesen in der Ausgabe: Kurz gesagt und die zwei Tabellen mit „Passt zu“ und „Wenn du …“.
       const zeilen = (k: string) =>

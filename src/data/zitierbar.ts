@@ -52,7 +52,7 @@ export const sparrateAbZahl = (a: RohAnbieter): number | null => {
 };
 export const euroText = (n: number) => `${String(n).replace(".", ",")} €`;
 
-/** Je Lage das erste Konto oder Depot der Liste, das laut Daten dazu passt. Fehlt eines, fällt die Zeile weg. */
+/** Je Lage das erste Konto oder Depot der Liste, das dazu passt. Fehlt eines, fällt die Zeile weg. */
 export const lagen = (liste: readonly RohAnbieter[], regeln: { wenn: string; pass: (a: RohAnbieter) => boolean }[]): Lage[] =>
   regeln.flatMap((r) => {
     const a = liste.find(r.pass);
@@ -70,29 +70,31 @@ export const giroKurzGesagt = (): Punkt[] => {
   const punkte: Punkt[] = [];
   const sieger = giroVorn.find((a) => a.id === giroSiegerId);
   if (sieger) {
-    const m = giroMerkmale(sieger);
+    // Norisbank ist seit 01.12.2026 bedingungslos kostenlos (Elias DM3-03): Gratis-Kontoführung steht bei der Nummer 1 zuerst, wenn die Daten sie tragen.
+    const m = [...(kontofuehrungGratis(sieger) ? ["Kontoführung 0 € ohne Bedingung"] : []), ...giroMerkmale(sieger)];
     punkte.push({ titel: "Vorn", text: `${sieger.name}.${m.length ? ` ${gross(reihe(m))}.` : ""}` });
   }
-  punkte.push({ titel: "Ohne Zinsen", text: `${giroOhneZinsen} von ${giroAnzahl} Konten lassen sich ohne Zinsen nutzen.` });
-  punkte.push({ titel: "Ohne Dispo", text: `Bei ${giroOhneDispo} von ${giroAnzahl} Konten wird dir nach der Eröffnung kein Dispo eingeräumt.` });
+  punkte.push({ titel: "Ohne Zinsen", text: `${giroOhneZinsen} von ${giroAnzahl} Girokonten lassen sich ohne Zinsen nutzen.` });
+  punkte.push({ titel: "Ohne Dispo", text: `Bei ${giroOhneDispo} von ${giroAnzahl} Girokonten wird dir nach der Eröffnung kein Dispo eingeräumt.` });
   const gratis = giroVorn.filter(kontofuehrungGratis).length;
-  if (gratis > 0) punkte.push({ titel: "Kosten", text: `Bei ${gratis} der ${giroVorn.length} Konten vorn kostet die Kontoführung immer 0 €.` });
-  punkte.push({ titel: "Bargeld", text: `Bei ${giroOhneEinzahlen} von ${giroAnzahl} Konten kannst du kein Bargeld einzahlen.` });
+  if (gratis > 0) punkte.push({ titel: "Kosten", text: `Bei ${gratis} der ${giroVorn.length} Girokonten vorn kostet die Kontoführung immer 0 €.` });
+  punkte.push({ titel: "Bargeld", text: `Bei ${giroOhneEinzahlen} von ${giroAnzahl} Girokonten kannst du kein Bargeld einzahlen.` });
   return punkte;
 };
 
-/** Was laut Daten zu einem Konto passt, nach Gewicht geordnet (kein Urteil, nur Merkmale der Daten). */
+/** Was zu einem Girokonto passt, nach Gewicht geordnet (kein Urteil, nur Merkmale der Daten). */
 const giroKandidaten = (a: RohAnbieter): string[] => {
   const k: string[] = [];
+  // Kostenlose Kontoführung ohne Bedingung zuerst: Das stärkste Merkmal gehört der Nummer 1 (Norisbank, Elias DM3-03), nicht dem Konto, das es zufällig später zugeteilt bekommt.
+  if (kontofuehrungGratis(a)) k.push("wer die Kontoführung ohne Bedingung für 0 € will");
   if (a.werte.filialen === true) k.push("wer eine Filiale in der Nähe will");
   if (giroBargeldKostenlos(a)) k.push("wer Bargeld kostenlos einzahlen will");
-  if (kontofuehrungGratis(a)) k.push("wer die Kontoführung ohne Bedingung für 0 € will");
   const alter = altersGrenze(a);
   const ein = mindestEingang(a);
   if (alter !== null && ein) k.push(`wer unter ${alter} ist oder ab ${ein} Geldeingang hat`);
   else if (alter !== null) k.push(`wer unter ${alter} ist`);
   else if (ein) k.push(`wer ab ${ein} Geldeingang hat`);
-  k.push("wer ein Konto ohne Zinsen und ohne Dispo will");
+  if (giroZinsfreiOhneDispo(a)) k.push("wer ein Girokonto ohne Zinsen und ohne Dispo will");
   return k;
 };
 
@@ -104,12 +106,18 @@ export const verteilePasstZu = (liste: readonly RohAnbieter[], kandidaten: (a: R
   const benutzt = new Set<string>();
   return liste.map((a) => {
     const k = kandidaten(a);
-    const wahl = k.find((t) => !benutzt.has(t)) ?? k[0];
+    const wahl = k.find((t) => !benutzt.has(t)) ?? k[0] ?? "–";
     benutzt.add(wahl);
     return wahl;
   });
 };
 export const giroPasstZuReihe = (liste: readonly RohAnbieter[]): string[] => verteilePasstZu(liste, giroKandidaten);
+
+/** Für die Zeile „unter 30“: die Kontoführung für diese Leser (0 € unter der Grenze), nicht die Kurzform mit dem Geldeingang einer anderen Gruppe. */
+const jungFuehrung = (a: RohAnbieter): string => {
+  const alter = altersGrenze(a);
+  return alter === null ? kontofuehrung(a) || "–" : `0 € unter ${alter}${/e-Postfach/.test(w(a, "kontofuehrung")) ? ", mit e-Postfach" : ""}`;
+};
 
 /** Tabelle „Wenn du …, nimm …“ des Girokonto-Vergleichs. Nur Konten ohne Guthabenzins, ohne Dispo und mit Karte ohne Kredit. */
 export const giroWasPasst = (): (Lage & { fuehrung: string })[] => {
@@ -120,7 +128,7 @@ export const giroWasPasst = (): (Lage & { fuehrung: string })[] => {
     { wenn: "eine Filiale in der Nähe willst", pass: (a) => a.werte.filialen === true },
     ...(jung ? [{ wenn: `unter ${altersGrenze(jung)} Jahre alt bist`, pass: (a: RohAnbieter) => altersGrenze(a) !== null }] : []),
     { wenn: "die Kontoführung ohne Bedingung für 0 € willst", pass: kontofuehrungGratis },
-  ]).map((l) => ({ ...l, fuehrung: kontofuehrung(l.a) || "–" }));
+  ]).map((l) => ({ ...l, fuehrung: l.wenn.startsWith("unter ") ? jungFuehrung(l.a) : kontofuehrung(l.a) || "–" }));
 };
 
 /* ------------------------------------------------------------------------------------------------ Depot */
@@ -133,6 +141,13 @@ const halalAlle = (a: RohAnbieter, key: "halalEtfsFonds" | "halalSukuk") => {
 };
 const sparWoechentlich = (a: RohAnbieter) => /Woche/.test(w(a, "intervalle"));
 const auslandBoerse = (a: RohAnbieter) => /USA/.test(w(a, "handelsplaetze"));
+/** Der Rückfall-Satz „ohne Zinsen und ohne Depotgebühr“ steht nur, wenn die Daten beides tragen. */
+const zinsfreiOhneGebuehr = (a: RohAnbieter) => a.werte.zinsfreiAbStart === "gut" && w(a, "depotgebuehr") === "0€";
+/** Ab 10 Halal-ETFs und Fonds, aber nicht alle: die Zahl aus den Daten als Merkmal (gleiche Schwelle wie bei Edelmetalle). */
+const fastAlleEtfs = (a: RohAnbieter): string | null => {
+  const e = anzahl(a, "halalEtfsFonds");
+  return e && e.x >= 10 && e.x < e.y ? `wer ${e.x} von ${e.y} Halal-ETFs und Fonds in einem Depot will` : null;
+};
 /** Kurzform der Order wie in den Tabellen der Seiten. */
 export const orderText = (a: RohAnbieter): string => kostenKurz(a.id, "orderkosten") ?? (w(a, "orderkosten") || "–");
 
@@ -153,11 +168,13 @@ const depotKandidaten = (a: RohAnbieter): string[] => {
   const k: string[] = [];
   if (orderNull(a)) k.push("wer ohne Ordergebühr kaufen will");
   if (halalAlle(a, "halalEtfsFonds")) k.push("wer alle Halal-ETFs und Fonds in einem Depot will");
+  const fast = fastAlleEtfs(a);
+  if (fast) k.push(fast);
   if (sparWoechentlich(a)) k.push("wer öfter als monatlich sparen will");
   const ab = sparrateAbZahl(a);
   if (ab !== null && ab <= 1) k.push(`wer schon mit ${euroText(ab)} im Monat sparen will`);
   if (auslandBoerse(a)) k.push("wer auch an Börsen im Ausland kaufen will");
-  k.push("wer ein Depot ohne Zinsen und ohne Depotgebühr will");
+  if (zinsfreiOhneGebuehr(a)) k.push("wer ein Depot ohne Zinsen und ohne Depotgebühr will");
   return k;
 };
 export const depotPasstZuReihe = (liste: readonly RohAnbieter[]): string[] => verteilePasstZu(liste, depotKandidaten);
@@ -180,7 +197,9 @@ const sparplanKandidaten = (a: RohAnbieter): string[] => {
   if (sparWoechentlich(a)) k.push("wer öfter als monatlich sparen will");
   if (orderNull(a)) k.push("wer ohne Ordergebühr kaufen will");
   if (halalAlle(a, "halalEtfsFonds")) k.push("wer alle Halal-ETFs und Fonds in einem Depot will");
-  k.push("wer ein Depot ohne Zinsen und ohne Depotgebühr will");
+  const fast = fastAlleEtfs(a);
+  if (fast) k.push(fast);
+  if (zinsfreiOhneGebuehr(a)) k.push("wer ein Depot ohne Zinsen und ohne Depotgebühr will");
   return k;
 };
 export const sparplanPasstZuReihe = (liste: readonly RohAnbieter[]): string[] => verteilePasstZu(liste, sparplanKandidaten);
@@ -205,7 +224,7 @@ export const sparplanWasPasst = (liste: readonly RohAnbieter[]): (Lage & { ab: s
     { wenn: "schon mit 1 € im Monat starten willst", pass: (a) => sparrateAbZahl(a) === 1 },
     { wenn: "jede Woche sparen willst", pass: sparWoechentlich },
     { wenn: "ohne Ordergebühr kaufen willst", pass: orderNull },
-    { wenn: "die meisten Halal-ETFs und Fonds in einem Depot willst", pass: (a) => meiste > 0 && anzahl(a, "halalEtfsFonds")?.x === meiste },
+    { wenn: "die meisten Halal-ETFs und Fonds in einem Depot ohne Kredit ab Start willst", pass: (a) => meiste > 0 && anzahl(a, "halalEtfsFonds")?.x === meiste },
   ]).map((l) => ({ ...l, ab: sparrateAbZahl(l.a) !== null ? euroText(sparrateAbZahl(l.a) as number) : "–" }));
 };
 

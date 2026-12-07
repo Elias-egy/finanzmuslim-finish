@@ -257,12 +257,12 @@ const WasPasstText = () => {
   return (
     <>
       <RText>
-        Welches Depot für Gold passt, hängt von dem ab, was dir wichtig ist. Je Lage steht hier das erste Depot ohne Zinsen, in dem du den Royal-Mint-ETC
-        kaufen kannst und das laut Daten dazu passt.
+        Welches Depot für Gold passt, hängt von dem ab, was dir wichtig ist. Je Lage steht hier das erste Depot ohne Zinsen und ohne Kredit ab Start, in dem
+        du den Royal-Mint-ETC kaufen kannst und das dazu passt.
       </RText>
       {zeilen.length > 0 && (
         <RTabelle
-          unterschrift="Das Depot für Gold ohne Zinsen, das je Lage vorn liegt"
+          unterschrift="Das Depot für Gold ohne Zinsen und ohne Kredit ab Start, das je Lage vorn liegt"
           kopf={["Wenn du …", "Nimm", "Order"]}
           zeilen={zeilen.map(({ wenn, a, order }) => [wenn, a.name, order])}
         />

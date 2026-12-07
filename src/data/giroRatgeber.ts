@@ -246,7 +246,7 @@ export const giroFragen = (): Array<{ frage: string; antwort: string }> => {
   if (eins) {
     f.push({
       frage: "Welches Bankkonto ist halal?",
-      antwort: `Ob ein Bankkonto halal ist, hängt davon ab, ob dein Guthaben Zinsen bringt, ob dir ein Dispo eingeräumt wird und ob die Karte ohne Kredit kommt. Bei ${giroOhneZinsen} der ${giroAnzahl} Konten in unserem Vergleich kannst du das Guthaben ohne Zinsen nutzen, bei ${giroOhneDispo} wird dir ab Start kein Dispo eingeräumt. Vorn liegt ${eins.name}.`,
+      antwort: `Ob ein Girokonto halal ist, hängt davon ab, ob dein Guthaben Zinsen bringt, ob dir ein Dispo eingeräumt wird und ob die Karte ohne Kredit kommt. Bei ${giroOhneZinsen} der ${giroAnzahl} Girokonten in unserem Vergleich kannst du das Guthaben ohne Zinsen nutzen, bei ${giroOhneDispo} wird dir ab Start kein Dispo eingeräumt. Vorn liegt ${eins.name}.`,
     });
   }
   const kt = girokontoAnzeige.find((x) => x.id === "kt-bank-girokonto");

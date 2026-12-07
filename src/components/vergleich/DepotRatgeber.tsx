@@ -272,10 +272,10 @@ export const DepotRatgeber = ({
         Das passende Depot hängt davon ab, was du kaufen willst und wie oft. Die meisten Leser gehören zu einem von zwei
         Typen.
       </RText>
-      {/* SEO115 U1: Tabelle „Wenn du …, nimm …“ wie beim Geschäftskonto; je Zeile das erste Depot ohne Zinsen und ohne Kredit-Hinweis, das laut Daten dazu passt. */}
+      {/* SEO115 U1: Tabelle „Wenn du …, nimm …“ wie beim Geschäftskonto; je Zeile das erste Depot ohne Zinsen und ohne Kredit-Hinweis, das dazu passt. */}
       {depotWasPasst().length > 0 && (
         <RTabelle
-          unterschrift="Das Depot ohne Zinsen, das je Lage vorn liegt"
+          unterschrift="Das Depot ohne Zinsen und ohne Kredit ab Start, das je Lage vorn liegt"
           kopf={["Wenn du …", "Nimm", "Order"]}
           zeilen={depotWasPasst().map(({ wenn, a, order }) => [wenn, a.name, order])}
         />

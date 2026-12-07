@@ -126,10 +126,10 @@ const WasPasstText = () => {
   const zeilen = sparplanWasPasst(SPARPLAN_REIHE);
   return (
     <>
-      <RText>Welches Depot für deinen Sparplan passt, hängt von dem ab, was dir wichtig ist. Je Lage steht hier das erste Depot ohne Zinsen, das laut Daten dazu passt.</RText>
+      <RText>Welches Depot für deinen Sparplan passt, hängt von dem ab, was dir wichtig ist. Je Lage steht hier das erste Depot ohne Zinsen und ohne Kredit ab Start, das dazu passt.</RText>
       {zeilen.length > 0 && (
         <RTabelle
-          unterschrift="Das Sparplan-Depot ohne Zinsen, das je Lage vorn liegt"
+          unterschrift="Das Sparplan-Depot ohne Zinsen und ohne Kredit ab Start, das je Lage vorn liegt"
           kopf={["Wenn du …", "Nimm", "Sparplan ab"]}
           zeilen={zeilen.map(({ wenn, a, ab: von }) => [wenn, a.name, von])}
         />
