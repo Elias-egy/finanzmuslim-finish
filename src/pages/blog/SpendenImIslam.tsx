@@ -356,7 +356,7 @@ const SpendenImIslam = () => (
         <H2 id={H.nachrechnen.id}>{H.nachrechnen.text}</H2>
         <Fliesstext>
           {/* Fundstelle: (Folge 5, 00:05:04 bis 00:05:09) */}
-          <p>Ein Gelehrter erzählt von sieben Gruppen, die der Prophet beschrieben hat und die am Tag der Auferstehung unter einem Schatten versammelt werden.</p>
+          <p>Ein Gelehrter erzählt von sieben Gruppen, die der Prophet ﷺ beschrieben hat und die am Tag der Auferstehung unter einem Schatten versammelt werden.</p>
           {/* Fundstelle: (Folge 5, 00:05:09 bis 00:05:13) */}
           <p>Zu ihnen gehört eine Person, bei der die linke Hand nicht weiß, was die rechte gespendet hat.</p>
           {/* Fundstelle: (Folge 5, 00:05:13 bis 00:05:18) */}

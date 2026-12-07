@@ -28,3 +28,11 @@ S-1b097eba: Beleg: ~/hourani/transkripte/06_clip-die-richtige-verteilung-deiner-
 S-71ea229b: Beleg: ~/Documents/dev/fm-blog-acht/src/components/ZakatCalculator.tsx, Titel der Karte und des Schlusses zum Zakat Rechner ohne eigene Aussage; die Antwort trägt Name und Zweck des Rechners auf /zakat-rechner, 2026-12-06
 S-2ade7b08: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/Nisab.tsx, Rechtshinweis der Seite: nennt, dass der Beitrag Positionen eines Gelehrten wiedergibt und keine Fatwa ist; Verzicht auf ein eigenes Urteil, keine Aussage in der Sache, 2026-12-06
 S-f823a6ce: Beleg: ~/Documents/dev/fm-blog-acht/src/pages/wissen/Nisab.tsx, Rechtshinweis der Seite: Verweis an einen Gelehrten, keine Aussage in der Sache, 2026-12-06
+
+## SEO115 Nachtrag (07.12.2026): neue Sätze
+
+S-8ac3f456: Beleg: ~/Documents/dev/fm-seo115/src/pages/blog/SpendenImIslam.tsx, Rechtshinweis der Seite: nennt, dass der Beitrag Positionen eines Gelehrten wiedergibt und keine Fatwa ist; Verzicht auf ein eigenes Urteil, keine Aussage in der Sache, 2026-12-07
+S-f03820ab: Beleg: ~/Documents/dev/fm-seo115/src/pages/blog/SpendenImIslam.tsx, Rechtshinweis der Seite: nennt, dass der Beitrag Positionen eines Gelehrten wiedergibt und keine Fatwa ist; Verzicht auf ein eigenes Urteil, keine Aussage in der Sache, 2026-12-07
+S-e261f008: Beleg: ~/Documents/dev/fm-seo115/src/pages/blog/SpendenImIslam.tsx, Satz mit Linktext auf einen Beitrag oder Vergleich ohne eigene Aussage; Anker aus ~/Documents/dev/fm-seo115/src/data/ankertexte.ts, 2026-12-07
+S-d7d74742: Beleg: ~/hourani/transkripte/06_clip-die-richtige-verteilung-deiner-zakat-einfach-erklaert.srt, Ep. 06 00:01:41 „Das ist Pflicht von Allah s.w.t.“; ~/hourani/transkripte/17_reichtum-oder-paradies-das-sagt-der-islam-zu-krypto-und-forextrading.srt Ep. 17 00:55:54 „es ist Sakerpflichtig mit 2,5 Prozent, so wie wir es kennen.“; ~/hourani/transkripte/07_clip-so-entrichtest-du-die-zakat-mondjahr-stichtag-und-nisaab.srt Ep. 07 00:05:13 „und ein Mondjahr vergeht, dann ist die Zakat Pflicht.“, 2026-12-06
+S-e624987a: Beleg: ~/hourani/transkripte/05_clip-sadaqah-ist-kein-verlust-sie-ist-dein-wahres-vermoegen.srt, Ep. 05 00:05:04 „Der Prophet hat ja die Leute beschrieben, die am Tag der Auferstehung unter einem Schatten versammelt werden,“ 00:05:09 „sieben Gruppen, und einer von diesen Gruppen ist eine Person“, 2026-12-07
