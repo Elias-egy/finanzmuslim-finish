@@ -270,7 +270,7 @@ export const stilVorwahl = (
 export const GOLD_FAVORIT_FAKTEN = [
   "Zertifiziert",
   "Du kannst dir das Gold liefern lassen, als Barren oder Münzen",
-  "Nach zwölf Monaten ist der Gewinn steuerfrei. Gold, das du dir nicht liefern lassen kannst, zahlt 26,375 % Steuer auf den Gewinn",
+  "Nach zwölf Monaten ist der Gewinn steuerfrei, weil du dir das Gold liefern lassen kannst und es voll mit Gold gedeckt ist. Gold ohne beides zahlt 26,375 % Steuer auf den Gewinn",
 ] as const;
 
 /**

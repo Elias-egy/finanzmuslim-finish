@@ -351,14 +351,6 @@ export const anlageVon = (isin: string) => {
   return a;
 };
 
-/**
- * SEO117 Runde 6, Prüfung 6a: Der Satz „Sparplan bei Scalable nur für PRIME+“ steht nicht auf der Seite. Elias am 03.11.2026 (SEO42,
- * raw/2026-11-03-elias-seo42-leser-profil-skill-tabelle-langweilig.md) zu „Sparplan bei. Nur Scalable Prime und sowas“: „Das macht alles gar keinen Sinn.
- * Das stimmt ja gar nicht.“ Der Eintrag „Scalable PRIME+“ in `sparplanBei` ist der Name des Angebots bei justETF, kein Beleg, dass FREE den Sparplan nicht hat;
- * Scalable nennt für alle Broker-Modelle 0 € je Sparplanausführung ab 1 € (de.scalable.capital/trading-gebuehren, 08.12.2026). Darum immer null.
- */
-export const scalableNurPrimeSatz = (_liste: EtfEintrag[]): string | null => null;
-
 /** Sparplan-Depots ohne Doppelzählung: Scalable PRIME+ ist ein Tarif von Scalable und zählt nur, wenn Scalable selbst fehlt. */
 export const sparplanDepots = (e: EtfEintrag) =>
   e.sparplanBei.includes("Scalable") ? e.sparplanBei.filter((s) => s !== "Scalable PRIME+") : e.sparplanBei;

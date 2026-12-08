@@ -58,7 +58,7 @@ export const EDELMETALL_ZEILEN: VergleichsZeile[] = [
     art: "text",
     gruppe: "halal",
     imRaster: true,
-    hinweis: "Unsere Nummer 1 bei Gold: Barren und Münzen lassen sich ausliefern, ein jährliches Shariah-Zertifikat liegt vor, und der Gewinn ist nach einem Jahr steuerfrei.",
+    hinweis: "Unsere Nummer 1 bei Gold: Barren und Münzen lassen sich ausliefern, der ETC ist voll mit Gold gedeckt, ein jährliches Shariah-Zertifikat liegt vor, und mit diesem Lieferanspruch ist der Gewinn nach einem Jahr steuerfrei.",
   },
   {
     key: "gold",
@@ -273,7 +273,7 @@ export const EDELMETALL_WEGE: RohAnbieter[] = [
       einstieg: "ein Anteil, oft unter 100 Euro",
       aufbewahrung: "Tresor der Verwahrstelle, bei RMAU die Royal Mint in Wales",
       sparplan: true,
-      steuer: "Royal Mint steuerfrei, sonst je nach Bedingungen",
+      steuer: "Royal Mint steuerfrei nach 1 Jahr (lieferbar, voll mit Gold gedeckt), sonst je nach Bedingungen",
     },
     quellen: {
       uebergabe: {

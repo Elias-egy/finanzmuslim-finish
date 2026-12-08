@@ -51,11 +51,11 @@ export const BASICS: Basic[] = [
     zahlen: [
       { wert: "1.000 €", label: "im Jahr steuerfrei, Single" },
       { wert: "2.000 €", label: "im Jahr steuerfrei, verheiratet" },
-      { wert: "12 Monate", label: "halten: Gewinn aus Gold und Krypto steuerfrei" },
+      { wert: "12 Monate", label: "halten: Gewinn aus lieferbarem Gold und Krypto steuerfrei" },
     ],
     schritte: [
       "Freistellungsauftrag einmal beim Depot einrichten. Dann bleiben 1.000 € Gewinn im Jahr ohne Steuer, sonst zieht das Depot sie automatisch ab.",
-      "Gold und Krypto länger als zwölf Monate halten: dann ist der Gewinn steuerfrei. Bei Gold nur, wenn du dir das Gold liefern lassen kannst.",
+      "Gold und Krypto länger als zwölf Monate halten: dann ist der Gewinn steuerfrei. Bei Gold nur, wenn du dir das Gold liefern lassen kannst und es voll mit Gold gedeckt ist.",
     ],
     hinweis: "Ein Reformentwurf von Juli 2026 will die Frist für Krypto abschaffen, ist aber noch kein Gesetz.",
     hinweisNur: "krypto",

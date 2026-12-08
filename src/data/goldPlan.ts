@@ -31,7 +31,7 @@ export const PREIS_STAND = nisab.stand;
  * MC7d17). Inhalt wie `src/pages/wissen/HalalGoldKaufen.tsx`, Hinweis „Steuer, damit es vollständig ist“.
  */
 export const GOLD_STEUER =
-  "Bei den meisten Gold-ETCs zahlst du auf den Gewinn Abgeltungsteuer. Steuerfrei nach einem Jahr ist der Gewinn nur bei physischem Gold oder wenn du dir das Gold ausliefern lassen kannst. Das ist keine Steuerberatung.";
+  "Bei den meisten Gold-ETCs zahlst du auf den Gewinn Abgeltungsteuer. Steuerfrei nach einem Jahr ist der Gewinn nur bei physischem Gold oder wenn das Papier dir einen Anspruch auf Lieferung gibt und voll mit Gold gedeckt ist. Das ist keine Steuerberatung.";
 
 export const grammText = (g: number) =>
   g < 10 ? g.toLocaleString("de-DE", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) : String(Math.round(g));

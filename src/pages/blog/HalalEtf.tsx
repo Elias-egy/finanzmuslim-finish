@@ -343,7 +343,7 @@ const MATRIX_STAND = etfListe
   .sort((a, b) => a.split(".").reverse().join("").localeCompare(b.split(".").reverse().join("")))
   .at(-1)!;
 const TRADERS_PLACE_SPARPLAN = sparplanAuf("Traders Place");
-/* Prüfung R6: kein Satz „Sparplan bei Scalable nur für PRIME+“ (Elias SEO42, 03.11.2026: „Das macht alles gar keinen Sinn. Das stimmt ja gar nicht.“; halalEtfListe.ts, Prüfung 6a). */
+/* Prüfung R6: kein Satz „Sparplan bei Scalable nur für PRIME+“ (Elias SEO42, 03.11.2026: „Das macht alles gar keinen Sinn. Das stimmt ja gar nicht.“; Prüfung 6a). */
 
 
 /* ------------------------------------------------------------------ */
