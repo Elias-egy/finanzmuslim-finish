@@ -338,6 +338,13 @@ export const GiroRatgeber = ({
         darum in unserer Tabelle nach, was beim Konto gilt.
       </RText>
       <RText>
+        Eine Bank mit islamischem Geschäftsmodell gibt es in Deutschland einmal. Was sie im Alltag kann, steht unter{" "}
+        <Link to="/blog/islamische-bank-deutschland" className="font-semibold text-primary hover:underline">
+          islamische Bank: was die KT Bank im Alltag kann
+        </Link>
+        .
+      </RText>
+      <RText>
         Kommt ein Tagesgeld mit dem Konto, zahle dort nichts ein. Wie du dein Konto in zehn Minuten umstellst, steht im
         Beitrag{" "}
         <Link to="/blog/girokonto-ohne-zinsen" className="font-semibold text-primary hover:underline">

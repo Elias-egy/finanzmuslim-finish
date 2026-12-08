@@ -535,6 +535,9 @@ const RatenzahlungHaram = () => (
             Wer die Rate lieber in ein Depot ansparen will, findet die Anbieter unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
           </p>
           <p>
+            Wie die KT Bank Käufe in Raten ohne Zinsen finanziert, liest du unter <TL to="/blog/islamische-bank-deutschland#islamischer-kredit">Gibt es einen islamischen Kredit?</TL>
+          </p>
+          <p>
             Dieselbe Frage bei der größten Anschaffung findest du unter <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
           </p>
         </Fliesstext>

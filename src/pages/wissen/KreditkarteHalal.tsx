@@ -332,6 +332,9 @@ const KreditkarteHalal = () => (
           <p>
             Wie du dein Konto sauber aufstellst, steht in <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
           </p>
+          <p>
+            Zur Debitkarte gehört ein Konto. Was die KT Bank bietet, steht unter <TL to="/blog/islamische-bank-deutschland">KT Bank und Islamic Banking</TL>.
+          </p>
           <p>Nicht jedes Girokonto bietet überhaupt eine Debitkarte an, manche haben nur die reine Girocard.</p>
         </Fliesstext>
       </section>

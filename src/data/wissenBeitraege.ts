@@ -45,7 +45,7 @@ export const beitragName = (pfad: string): string => {
 export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "halal-etfs", name: "Halal ETF: die 7 besten Islamic ETFs in 2026, der komplette Vergleich", motiv: "etf", desc: "Sieh, was in sieben Halal ETFs steckt, was sie gebracht haben und was sie in Euro kosten.", thema: "Investieren", pfad: "/blog/halal-etf", datum: "7. Dezember 2026" },
   // SEO106 B7 (Prüfung 10 M3): „scalable-capital-vs-trade-republic“ zurückgestellt, Eintrag in src/data/zurueckgestellt.ts (BEITRAEGE_ZURUECK).
-  { slug: "islamische-bank-deutschland", name: "Islamische Bank Deutschland 2026: Muss es die KT Bank sein?", motiv: "karte", desc: "Sieh, welche Bank sich in Deutschland islamisch nennt und was ihr Girokonto kostet.", thema: "Alltag", datum: "7. Dezember 2026" },
+  { slug: "islamische-bank-deutschland", name: "Islamische Bank Deutschland 2026: Muss es die KT Bank sein?", motiv: "karte", desc: "Sieh, welche Bank sich in Deutschland islamisch nennt und was ihr Girokonto kostet.", thema: "Alltag", datum: "8. Dezember 2026" },
   // SEO108: „kt-bank-erfahrungen“, „norisbank-erfahrungen“, „traders-place-erfahrungen“ gehen nicht live (Elias SEO108-01), Einträge in src/data/zurueckgestellt.ts (BEITRAEGE_NICHT_LIVE).
   // 06.12.2026: „halal-kredit-ohne-zinsen“ (/blog/halal-kredit) geht mit dem ersten Release nicht live, Eintrag ebenda (RATGEBER_NICHT_LIVE).
   { slug: "halal-investieren", name: "Halal investieren in 2026: der komplette Guide für Anfänger", motiv: "etf", desc: "Sieh in vier Schritten, wie du als Muslim ohne Zinsen anfängst: Depot, Halal ETF und Sparplan, mit Kosten in Euro.", thema: "Investieren", datum: "7. Dezember 2026" },

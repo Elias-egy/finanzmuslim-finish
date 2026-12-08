@@ -1,11 +1,20 @@
 import { Link } from "react-router-dom";
 import { VergleichsSeite } from "@/components/vergleich/VergleichsSeite";
 import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
-import { RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
+import { RKurzGesagt, RListe, RTabelle, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { SCREENER_ZEILEN, SCREENER_FILTER } from "@/data/screenerVergleich";
 import { screenerAnzeige } from "@/data/anzeige/screener";
 import { zahlwort } from "@/data/anzahlen";
 import { beitragName } from "@/data/wissenBeitraege";
+import {
+  SCREENER_REIHE,
+  namenReihe,
+  screenerJaNein,
+  screenerMassstab,
+  screenerPasstZuReihe,
+  screenerWasPasst,
+  screenerZaehl,
+} from "@/data/zitierbarKryptoScreener";
 
 /**
  * Vergleich der Apps, die einzelne Aktien auf Halal prüfen.
@@ -52,6 +61,58 @@ const BrauchstDuText = () => (
     />
   </>
 );
+
+/**
+ * SEO116 Hebel 6 (Vault data/seo/seo116/maximum-urteil.md): dieselben Bausteine wie bei Depot, Girokonto, ETF-Sparplan und Edelmetallen seit Release 1:
+ * Tabelle der Apps mit der Spalte „Passt zu“, „Kurz gesagt“ mit je einer Zahl, Tabelle „Wenn du …, nimm …“. Alle Werte aus `screenerAnzeige` (Helfer in
+ * `zitierbarKryptoScreener.ts`). Die Seite hat keine Nummer 1 (`ohneNummerEins`), darum kein „Vorn“ und in „Nimm“ alle Apps, die zur Lage passen. Keine Werbung
+ * für Prüf-Apps (Regelbuch seo-und-blog, Nie): kein Link, nur Namen.
+ */
+const AnbieterTabelle = () => (
+  <>
+    <RText>Die {zahlwort(SCREENER_REIHE.length)} Apps im Vergleich, mit dem, was beim Prüfen einer Aktie zählt.</RText>
+    <RTabelle
+      unterschrift="Die Screening-Apps im Vergleich: Maßstab, Depot verbinden, Zakat Rechner und wozu sie passen"
+      kopf={["App", "Maßstab", "Depot verbinden", "Zakat Rechner", "Passt zu"]}
+      zeilen={SCREENER_REIHE.map((a, i) => [
+        a.name,
+        screenerMassstab(a),
+        screenerJaNein(a, "depot"),
+        screenerJaNein(a, "zakat"),
+        screenerPasstZuReihe(SCREENER_REIHE)[i],
+      ])}
+    />
+  </>
+);
+
+const kurzGesagt = () => {
+  const z = screenerZaehl;
+  return [
+    { titel: "Maßstab", text: `${z.aaoifi} von ${z.alle} Apps prüfen nach AAOIFI, die vierte lässt dich unter fünf Regelwerken wählen.` },
+    { titel: "Gremium", text: `Bei ${z.gremium} von ${z.alle} Apps ist das Prüfgremium mit Namen genannt.` },
+    { titel: "Reinigung", text: `${z.reinigung} von ${z.alle} Apps rechnen den Betrag zum Reinigen aus.` },
+    { titel: "Zakat", text: `${z.zakat} von ${z.alle} Apps haben einen Zakat Rechner.` },
+    { titel: "Deutsche Aktien", text: `${z.deutsch} von ${z.alle} Apps führen Deutschland unter ihren Märkten, alle ${z.englisch} sind auf Englisch.` },
+  ];
+};
+
+const WasPasstText = () => {
+  const zeilen = screenerWasPasst();
+  return (
+    <>
+      <RText>
+        Welche App passt, hängt davon ab, was dir wichtig ist. Je Lage stehen hier alle Apps der Liste, die dazu passen.
+      </RText>
+      {zeilen.length > 0 && (
+        <RTabelle
+          unterschrift="Die Screening-Apps, die je Lage passen"
+          kopf={["Wenn du …", "Nimm"]}
+          zeilen={zeilen.map(({ wenn, apps }) => [wenn, namenReihe(apps)])}
+        />
+      )}
+    </>
+  );
+};
 
 const UrteileText = () => (
   <>
@@ -203,14 +264,27 @@ const VergleichScreener = () => (
     filter={SCREENER_FILTER}
     stand="16.09.2026"
     standHinweis="Alle Angaben beim Anbieter geprüft"
+    aktualisiert="08.12.2026"
     quellenHinweis="Alle Angaben stammen von den Seiten der Anbieter und aus dem App Store, geprüft zwischen dem 16.09. und dem 21.10.2026. Bei Zoya erhalten wir eine Vergütung, wenn du über unseren Link startest (Werbung). Die übrigen Apps sind keine Partner von uns, und keine bezahlt für die Aufnahme."
     kriterien={KRITERIEN}
     faq={FAQ}
     ratgeber={
       <BeschreibungsBlock
         abschnitte={[
-          { id: "brauchst-du-eine-app", titel: "Brauchst du so eine App?", ueberschrift: "Brauchst du so eine App überhaupt?", inhalt: <BrauchstDuText /> },
+          {
+            id: "brauchst-du-eine-app",
+            titel: "Brauchst du so eine App?",
+            ueberschrift: "Brauchst du so eine App überhaupt?",
+            inhalt: (
+              <>
+                <BrauchstDuText />
+                <AnbieterTabelle />
+                <RKurzGesagt punkte={kurzGesagt()} />
+              </>
+            ),
+          },
           { id: "verschiedene-urteile", titel: "Warum zwei Apps verschiedene Urteile fällen", inhalt: <UrteileText /> },
+          { id: "welche-app-passt", titel: "Welche App passt?", ueberschrift: "Welche Screening-App passt zu dir?", inhalt: <WasPasstText /> },
         ]}
         kriterienTitel="Worauf wir bei Halal achten"
         kriterien={KRITERIEN}

@@ -395,6 +395,9 @@ const Sukuk = () => (
         <H3 id={H.bauformen.id}>{H.bauformen.text}</H3>
         <Fliesstext>
           <p>Sukuk sind kein einheitliches Produkt. Der Name sagt nur, dass es Anteile sind. Was dahintersteckt, entscheidet die Bauform.</p>
+          <p>
+            Mit denselben Verträgen arbeiten auch Banken, nachzulesen unter <TL to="/blog/islamische-bank-deutschland#murabaha-musharaka-mudaraba">Murabaha, Musharaka und Mudaraba</TL>.
+          </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle

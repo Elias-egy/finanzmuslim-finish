@@ -316,11 +316,14 @@ export const wissenUmzug: [string, string][] = [
   ["/wissen/auto-kaufen-ohne-zinsen", "/blog/auto-kaufen-ohne-zinsen"],
 ];
 
-/** Entfernte Freebie-Adressen, die auf einen indexierten Beitrag statt auf die Startseite führen (SEO115 M5, M6). */
+/** Entfernte Freebie-Adressen, die auf einen indexierten Beitrag statt auf die Startseite führen (SEO115 M5, M6; SEO116 Hebel 2). */
 const ENTFERNTE_ZIELE: Record<string, string> = {
   "/vorlagen/halal-anlagen": "/blog/halal-aktien",
   "/vorlagen/aktien-check": "/blog/halal-aktien",
   "/vorlagen/auto-abo-check": "/blog/auto-kaufen-ohne-zinsen",
+  // SEO116 Hebel 2 (maximum-urteil.md): beide sprangen auf die Startseite mit noindex, Perplexity zitierte sie noch bei „halal aktien liste“ und „gold kaufen“.
+  "/vorlagen/top-100-halal-aktien": "/blog/halal-aktien",
+  "/vorlagen/gold-check": "/blog/goldsparplan",
 };
 
 export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
