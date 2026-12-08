@@ -1,218 +1,76 @@
-import { useState } from "react";
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import type { ReactNode } from "react";
 import Seo from "@/components/Seo";
-import { kursStand } from "@/lib/kurse";
-import { PLATZ1, polster, zahlAus } from "@/lib/polster";
 import { konsumzins } from "@/data/rechnerQuellen";
-import { BIO, Etikett, euro, INSTAGRAM, LINKEDIN_FIRMA, Person, Pfeil, PROFILE, SITE, TL, Video, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, RuhigeTabelle, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
-import {
-  Base44Aufruf,
-  Base44AufrufRechts,
-  Base44Inhalt,
-  Base44Kopf,
-  Base44Schluss,
-  Base44Seite,
-  Base44Titelbild,
-  PartnerHinweis,
-  SELBSTTEST_TEXT,
-  type InhaltEintrag,
-  selbsttestTitel,
-} from "@/components/blog/bestenlisteBase44";
-import { ANKER_VERGLEICH } from "@/data/ankertexte";
-import { depotAnzahl } from "@/data/depotRatgeber";
-import { giroOhneDispo, giroOhneZinsen, giroTop3 } from "@/data/giroRatgeber";
+import { BIO, euro, INSTAGRAM, LINKEDIN_FIRMA, Person, Pfeil, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
+import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
+import { Base44Aufruf, Base44AufrufRechts, Base44Inhalt, Base44Kopf, Base44Schluss, Base44Seite, Base44Titelbild, PartnerHinweis, type InhaltEintrag } from "@/components/blog/bestenlisteBase44";
+import { kontofuehrungGratis } from "@/data/giroRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
-import { zinsHinweis } from "@/data/zinsHinweise";
-import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
-import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, artikel, daten, giroAnzahl, kontoGratis, platzVon, w } from "@/pages/blog/bankDaten";
+import { ANKER_GIRO, GIRO, NR_EINS, NR_EINS_LOGO, giroAnzahl, platzVon } from "@/pages/blog/bankDaten";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
 
 const QUELLEN_LISTE = quellenVon("halal-kredit");
 
 /**
- * /blog/halal-kredit, Umbau in die Form „Guide“ (SEO107 Nacht, 06.12.2026, Helfer W2, Zeile L13 der Bauliste, Blatt 05-system.md Abschnitt 3.5 und 4).
- * Hauptwort „halal kredit“ (250 Suchen, Ahrefs 07.11.2026, Semrush 260) wortgleich vorn in Title, H1 und erstem Satz. Nebenwörter der Zeile als H2 und im Text:
- * „kredit ohne zinsen halal“ (H2, die der Test paket1Titel.test.tsx erwartet), „islamischer kredit“, „islamische bank kredit“ (nur mit der KT Bank, die sich so nennt),
- * „kredit ohne zinsen“ (Title). Die KI-Frage „Ist ein Kredit haram und welche halal Alternativen gibt es?“ steht wortgleich als erste H2, die Antwort in den ersten zwei Sätzen.
- * Aufruf-Ziel ist der Girokonto-Vergleich (Bündel Konto). Drei Blöcke (Top 3, Selbsttest, Platz 1), Karte rechts, Schluss „Ich möchte starten“.
- * Gleiche Datei, gleicher Export, gleiche Adresse. Zahlen kommen aus dem Girokonto-Vergleich (giroRatgeber, bankDaten), nie von Hand; die Beispielzahlen des Ratenkaufs
- * und des Rechners stehen als Konstanten oben. Religiöse Aussagen sind die des alten Beitrags in der Sache gleich, mit ihrer Quelle (docs/blog/pruefer-seo106/halal-kredit.txt.belege.md);
- * neu ist keine. Notiz: Vault data/seo/nacht-2026-12-06/bau-w2.md.
+ * /blog/halal-kredit, grundlegend neu geschrieben in SEO117 (08.12.2026) nach Elias' Wortlaut
+ * (Vault raw/2026-12-08-elias-seo117-06-halal-kredit-intern-weiter-satz-ueber-uns.md): „die Leute kommen mit der Frage, wo kann ich einen Halal-Kredit machen oder
+ * geht das? … KT-Bank als Anbieter, ist das überhaupt möglich? Wie sollte sowas aufgebaut sein? Ein Kredit besteht ja daraus, Geld gegen mehr Geld zu tauschen oder zu
+ * leihen. Wie könnte das also halal? Also nicht, dass du irgendwie sagst, 3 Wege, Geld investieren oder Geld lagern.“
+ *
+ * Aufbau: Antwort zuerst, dann die Fragen in der Reihenfolge, in der sich ein Leser sie stellt (gibt es das, warum ist ein Kredit nicht halal, wie geht es ohne Zinsen,
+ * ist der Aufschlag nicht auch Zins, welche Anbieter, was passt wofür, was tun ohne Anbieter). Der Rechner „Kredit oder Sparplan“, die Liste „sieben Wege“ und das
+ * Video vom alten Stand sind raus (Elias: kein „Geld investieren oder Geld lagern“ als Antwort).
+ *
+ * Quellen je Aussage (Vault data/seo/seo117/bau-halal-kredit.md, Begleitdatei docs/blog/pruefer-seo117/halal-kredit.txt.belege.md):
+ *  - KT Bank: Seiten zur Finanzierung (KT_FIN_*), Gutachten des Ethikrats (KT_GUTACHTEN, je Produkt ein PDF auf der Seite Zertifikate), Ethikrat (KT_ETHIKRAT), alle
+ *    gelesen per curl am 08.12.2026. Die Zahlen der Tabelle (Beträge, Laufzeiten, Bedingungen) stehen wortgleich auf diesen Seiten.
+ *  - Verbraucherzentrale Berlin, „Verbraucherinformation: Islamic Finance“ (VZ_QUELLE): Riba-Verbot aller Rechtsschulen, Murabaha-Modell, Kritik „nur gerade noch tolerabel“.
+ *  - Internationale Islamische Fiqh-Akademie (OIC), Beschluss 179 (19/5) vom 30.04.2009 (IIFA_QUELLE): organisiertes Tawarruq verboten.
+ *  - Sheikh Ibrahim Hourani, ilmCast (~/hourani/positionen/riba.md, autofinanzierung.md, immobilienfinanzierung.md, schulden.md): im Text nur „Gelehrte“ oder „ein
+ *    Gelehrter“, kein Zitat, Name nur unten in den Quellen (Elias SEO110-03).
+ * Kein eigenes Halal-Urteil: Wo Gelehrte und der Ethikrat der Bank verschieden urteilen, stehen beide Seiten da, die Entscheidung bleibt beim Leser und seinem Gelehrten.
+ * Aufrufe nach SEO116-04 und SEO116-09 (Elias 08.12.2026): eine Brücke vom Zinsproblem des Kredits zum eigenen Girokonto mit genau einem Aufruf danach, Karte rechts
+ * und Schluss zu Platz 1 des Girokonto-Vergleichs. Name, Link und Zahl aus den Daten (bankDaten), nie von Hand.
  */
 
 const PFAD = "/blog/halal-kredit";
 const URL_VOLL = `${SITE}${PFAD}`;
-const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const STAND_KT = "08.12.2026";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
-const SCHLUSS = {
-  titel: "Spar statt Kredit: keine Zinsen, kein Dispo, für jeden kostenlos",
-  knopfText: "Ich möchte starten",
-  ziel: NR_EINS.link!,
-  partner: true,
-};
-
 /* ------------------------------------------------------------------ */
-/* Daten                                                               */
+/* Quellen im Text (gelesen per curl am 08.12.2026)                    */
 /* ------------------------------------------------------------------ */
 
-const NR_EINS_GRATIS = kontoGratis(NR_EINS.id);
-const NR_EINS_ZINS = zinsHinweis("girokonto", daten(NR_EINS.id)) ?? "";
-/** Erstes Depot des Depot-Vergleichs (für den Sparplan), nie von Hand. */
-const DEPOT_EINS = topDrei()[0];
-/** Beispiel Ratenkauf: Auto bar und in Raten (Beispielzahlen, keine Daten eines Anbieters). */
-const BEISPIEL_BAR = 10_000;
-const BEISPIEL_RATEN = 12_000;
+/** Übersicht der Finanzierungen für Privatkunden: Immobilie, Fahrzeug, Verbraucher. */
+export const KT_FIN = "https://www.kt-bank.de/privatkunden/finanzierung/";
+/** Fahrzeug: „5.000 € bis 80.000 €“, „6 bis 100 Monate“, „Wir finanzieren ausschließlich Fahrzeuge, die von Unternehmen oder Händlern verkauft werden.“, FAQ zu Aufschlag und Zins, vorzeitiges Ende „mit einer zusätzlichen Gebühr“. */
+export const KT_FIN_AUTO = "https://www.kt-bank.de/privatkunden/finanzierung/fahrzeugfinanzierung/";
+/** Verbraucher: „Bis zu 80.000 €“, „Ab 5.000 €“, „12 bis 84 Monate“, „Nicht finanziert werden Barauszahlungen und die Umfinanzierung bestehender Finanzierungen.“ */
+export const KT_FIN_KONSUM = "https://www.kt-bank.de/privatkunden/finanzierung/verbraucherfinanzierung/";
+/** Immobilie: „Bis zu 30 Jahre“ in Etappen von 10 Jahren, „Bestandsimmobilie, keine Bau- oder Neubaufinanzierung“, unbefristeter Arbeitsvertrag, „Positive Bonität ohne negative SCHUFA-Einträge“, Nebenkosten trägt der Kunde. */
+export const KT_FIN_HAUS = "https://www.kt-bank.de/privatkunden/finanzierung/immobilienfinanzierung/";
+/** Seite Zertifikate mit den Gutachten des Ethikrats je Produkt (Fahrzeug, Fahrzeug Tawarruq, Ratenkredit, Verbraucher Tawarruq, Immobilie bis und über 10 Jahre, Immobilie Tawarruq). */
+export const KT_GUTACHTEN = "https://www.kt-bank.de/kundenservice/zertifikate/";
+/** Ethikrat: „orientiert sich an den international anerkannten AAOIFI-Standards“. */
+export const KT_ETHIKRAT = "https://www.kt-bank.de/ueber-uns/ethikrat/";
+/** Verbraucherzentrale Berlin, Verbraucherinformation Islamic Finance (Stand 16.06.2015). */
+export const VZ_QUELLE = "https://www.verbraucherzentrale-berlin.de/sites/default/files/migration_files/media236385A.pdf";
+/** Internationale Islamische Fiqh-Akademie, Beschluss 179 (19/5), 2009: „Structured and inverse tawaruq are prohibited …“. */
+export const IIFA_QUELLE = "https://iifa-aifi.org/en/2302.html";
+
+const extern = (href: string, text: ReactNode) => (
+  <a href={href} target="_blank" rel="noopener noreferrer">
+    {text}
+  </a>
+);
 
 /* ------------------------------------------------------------------ */
-/* Titel, Meta                                                         */
-/* ------------------------------------------------------------------ */
-
-/** H1 (titel.tsv, SEO106 K-Titel): Hauptwort „Halal Kredit“ vorn, „kredit ohne zinsen“ (1.300 Suchen) dahinter, das Jahr nur in der H1 (05-system Regel 4). */
-export const TITEL = "Halal Kredit in 2026: der komplette Guide zum Kredit ohne Zinsen";
-/** Title-Tag, 56 Zeichen, ohne Jahr. */
-export const TITLE_TAG = "Halal Kredit: der komplette Guide zum Kredit ohne Zinsen";
-export const META =
-  "Halal Kredit ohne Zinsen: Warum ein Kredit von der Bank auch mit 0 % ein Problem bleibt und welcher Ratenkauf erlaubt ist. Mit Rechner für Kredit oder Sparplan.";
-
-const H = {
-  kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
-  haram: { id: "kredit-haram-alternativen", text: "Ist ein Kredit haram und welche halal Alternativen gibt es?" },
-  warum: { id: "warum", text: "Warum ist ein Kredit haram?" },
-  nullProzent: { id: "null-prozent", text: "Ist ein Kredit mit 0 Prozent halal?" },
-  ohneZinsen: { id: "kredit-ohne-zinsen", text: "Kredit ohne Zinsen halal?" },
-  ratenkauf: { id: "ratenkauf", text: "Ist der Ratenkauf beim Händler erlaubt?" },
-  rechner: { id: "rechner", text: "Was kostet ein Kredit im Vergleich zum Sparplan?" },
-  sparen: { id: "sparen", text: "Wie komme ich zu Auto oder Möbeln, ohne einen Kredit zu nehmen?" },
-  murabaha: { id: "kauf-ueber-die-bank", text: "Wann ist ein Kauf über die Bank kein Kredit?" },
-  erkennen: { id: "zinsen-erkennen", text: "Woran erkenne ich Zinsen in einem Angebot?" },
-  islamisch: { id: "islamischer-kredit", text: "Gibt es einen islamischen Kredit?" },
-  deutschland: { id: "halal-kredit-deutschland", text: "Gibt es in Deutschland einen halal Kredit?" },
-  notlage: { id: "notlage", text: "Darf ich in einer Notlage einen Kredit nehmen?" },
-  schon: { id: "schon-kredit", text: "Ich habe schon einen Kredit. Was jetzt?" },
-  konto: { id: "konto-statt-dispo", text: "Welches Girokonto nehme ich statt Dispo und Kredit?" },
-  fragen: { id: "haeufige-fragen", text: "Häufige Fragen" },
-} as const;
-
-const INHALT: InhaltEintrag[] = [
-  { id: H.kurz.id, titel: H.kurz.text },
-  { id: H.haram.id, titel: H.haram.text },
-  { id: H.warum.id, titel: H.warum.text },
-  { id: H.nullProzent.id, titel: H.nullProzent.text, tief: true },
-  { id: H.ohneZinsen.id, titel: H.ohneZinsen.text },
-  { id: H.ratenkauf.id, titel: H.ratenkauf.text },
-  { id: H.rechner.id, titel: H.rechner.text, tief: true },
-  { id: H.sparen.id, titel: H.sparen.text },
-  { id: H.murabaha.id, titel: H.murabaha.text },
-  { id: H.erkennen.id, titel: H.erkennen.text },
-  { id: H.islamisch.id, titel: H.islamisch.text },
-  { id: H.deutschland.id, titel: H.deutschland.text },
-  { id: H.notlage.id, titel: H.notlage.text },
-  { id: H.schon.id, titel: H.schon.text },
-  { id: H.konto.id, titel: H.konto.text },
-  { id: H.fragen.id, titel: H.fragen.text },
-];
-
-/** Sieben Wege zu Auto oder Wohnung: Einordnung, Grund und Handgriff, aus dem alten Beitrag; `ziel` ist der Abschnitt dazu. */
-const WEGE: { weg: string; marke: string; warum: string; tun: string; ziel: string }[] = [
-  { weg: "Erst sparen, dann kaufen", marke: "ohne Zins", warum: "Kein Zins, und alles gehört dir", tun: "Sparplan und Girokonto ohne Zinsen", ziel: H.sparen.id },
-  { weg: "Geld von Familie oder Freunden", marke: "ohne Aufschlag kein Zins", warum: "So wie gegeben, so bekommen", tun: "Kein Geschenk, bis alles zurück ist", ziel: H.ohneZinsen.id },
-  { weg: "Ratenkauf beim Händler", marke: "erlaubt", warum: "Ein Kauf zwischen zwei Personen, kein Darlehen", tun: "Preis vor der Unterschrift festmachen", ziel: H.ratenkauf.id },
-  { weg: "Kauf über die Bank (Murabaha)", marke: "je nach Vertrag", warum: "Nur erlaubt, wenn die Bank wirklich Eigentümerin ist", tun: "Nach dem Zertifikat fragen", ziel: H.murabaha.id },
-  { weg: "Kredit von der Bank", marke: "haram", warum: "Die Bank bekommt mehr zurück, als sie dir gegeben hat", tun: "Nicht unterschreiben, erst sparen", ziel: H.warum.id },
-  { weg: "0-Prozent-Finanzierung", marke: "haram, wenn eine Bank dazwischen ist", warum: "Sobald eine Bank dazwischen ist, bleibt es Zins", tun: "Nach dem Ratenpreis ohne Bank fragen", ziel: H.nullProzent.id },
-  { weg: "Kreditkarte in Raten", marke: "haram", warum: "Fürs Aufschieben verlangt die Bank Zinsen", tun: "Mit Debitkarte zahlen, sie bucht sofort ab", ziel: H.fragen.id },
-];
-
-const VIDEO = { id: "rtiipeOk5zw", titel: "Der Schnellste Weg als Muslim raus aus Schulden zu Kommen", hochgeladen: "2026-05-11" };
-const VIDEO_BILD = "/bilder/blog/halal-kredit/video-schulden-vorschau.jpg";
-
-/** Die drei vorderen Konten des Girokonto-Vergleichs mit Platz, Kontoführung und Zinsangabe des Anbieters. */
-const KONTEN_ZEILEN = giroTop3.map((a) => ({
-  id: a.id,
-  name: a.name,
-  platz: platzVon(a.id),
-  kosten: w(daten(a.id), "kontofuehrung").replace(/\s?€/g, " €"),
-  zins: zinsHinweis("girokonto", daten(a.id)) ?? "",
-}));
-
-/* ------------------------------------------------------------------ */
-/* Fragen                                                              */
-/* ------------------------------------------------------------------ */
-
-export const FRAGEN: Frage[] = [
-  {
-    frage: "Gibt es einen halal Kredit?",
-    antwort:
-      "Nicht von einer Bank, die mit Zinsen arbeitet. Erlaubt sind der Ratenkauf beim Verkäufer und ein Kauf über die Bank, wenn sie wirklich Eigentümerin wird und der Vertrag sonst stimmt. Am einfachsten: erst sparen, dann bar kaufen.",
-  },
-  {
-    frage: "Wann steckt kein Zins im Kredit?",
-    antwort: "Wenn du genau den Betrag zurückzahlst, den du bekommen hast. Bekommt der Geldgeber mehr zurück, ist es Zins. So etwas findest du unter Menschen, nicht bei einer Bank.",
-  },
-  {
-    frage: "Ist ein Kredit halal, wenn er von einer Bank kommt, die sich islamisch nennt?",
-    antwort:
-      "Nicht, wenn sie dir Geld gegen mehr Geld leiht. Auch eine Bank, die sich islamisch nennt, darf das nicht. Möglich ist ein Kauf mit offenem Aufschlag wie bei Murabaha, wenn die Bank wirklich Eigentümerin wird und für Mängel haftet.",
-  },
-  {
-    frage: "Welche Bank gibt Kredit ohne Zinsen?",
-    antwort: "2025 kannte ein Gelehrter in Deutschland keine Bank, die ein Auto oder ein Haus halal finanziert. Eine 0-Prozent-Finanzierung, bei der eine Bank dazwischen ist, bleibt ein Kredit und damit haram.",
-  },
-  {
-    frage: "Halal Kredit Auto: Wie kaufe ich ein Auto ohne Zinsen?",
-    antwort: [
-      "Spar die Rate vorher an und kauf bar, oder kauf direkt beim Händler in Raten zu einem festen Preis. Ein Autokredit über die Bank des Herstellers oder eine andere Bank ist haram.",
-      <>
-        Alle Wege stehen unter <TL to="/blog/auto-kaufen-ohne-zinsen">{beitragName("/blog/auto-kaufen-ohne-zinsen")}</TL>.
-      </>,
-    ],
-  },
-  {
-    frage: "Halal Kredit Haus: Gibt es eine halal Baufinanzierung?",
-    antwort: [
-      "Bei Banken in Deutschland gab es im September 2025 keine. Möglich sind ein Ratenkauf vom Eigentümer oder ein gemeinsamer Kauf mit einem Partner, bei dem du Anteil für Anteil übernimmst.",
-      <>
-        Mehr dazu unter <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
-      </>,
-    ],
-  },
-  {
-    frage: "Ist Ratenzahlung haram?",
-    antwort: [
-      "Nicht, wenn du direkt beim Verkäufer kaufst und der Preis vor der Unterschrift feststeht. Steckt eine Bank dahinter, ist es ein Kredit und haram.",
-      <>
-        Auch zu Klarna und PayPal findest du Antworten unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
-      </>,
-    ],
-  },
-  {
-    frage: "Ist die Kreditkarte haram?",
-    antwort: [
-      "Zahlst du mit der Kreditkarte in Raten, verlangt die Bank Zinsen, und das ist haram.",
-      "Gelehrte sehen die Karte selbst unterschiedlich: Nach der strengeren Meinung ist sie haram, die andere lässt sie nur bei echter Dringlichkeit zu. Die Debitkarte bucht sofort von deinem Konto ab und reicht fast immer.",
-      <>
-        Mehr dazu unter <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>.
-      </>,
-    ],
-  },
-  {
-    frage: "Darf ich Geld von meiner Familie leihen?",
-    antwort: "Wenn du genau den Betrag zurückgibst, steckt kein Zins drin. Bis alles zurückgezahlt ist, nimmt der Geldgeber kein Geschenk von dir an. Wer sicher sein will, fragt einen Gelehrten.",
-  },
-  {
-    frage: "Was ist Murabaha?",
-    antwort: "Die Bank kauft die Sache selbst und verkauft sie dir mit einem offenen Aufschlag in Raten weiter. Erlaubt ist das nur, wenn sie wirklich Eigentümerin wird und für Mängel haftet.",
-  },
-];
-
-/* ------------------------------------------------------------------ */
-/* Rechnung                                                            */
+/* Beispiel mit Zahlen (Beispielzahlen, keine Daten eines Anbieters)  */
 /* ------------------------------------------------------------------ */
 
 /** Monatsrate eines Kredits zum Effektivzins: Monatszins aus (1 + Jahreszins)^(1/12), Annuität wie im Kreditkostenrechner. */
@@ -221,22 +79,194 @@ const kreditRate = (betrag: number, zinsProzent: number, monate: number) => {
   return i === 0 ? betrag / monate : (betrag * i) / (1 - Math.pow(1 + i, -monate));
 };
 
-/** Beispiel im Bild: 10.000 € über 5 Jahre zum Durchschnittszins der Bundesbank, dieselbe Rechnung wie im Rechner. */
-const BEISPIEL = { betrag: 10_000, monate: 60 };
-const BEISPIEL_ZURUECK = kreditRate(BEISPIEL.betrag, konsumzins.prozent, BEISPIEL.monate) * BEISPIEL.monate;
-const BEISPIEL_RATE = BEISPIEL_ZURUECK / BEISPIEL.monate;
+/** Ein Auto für 20.000 € über vier Jahre. Der Zinskredit rechnet mit dem Durchschnitt der Bundesbank für Privatkredite, der Aufschlag ist eine Beispielzahl. */
+const BEISPIEL = { preis: 20_000, monate: 48, aufschlag: 3_200 };
+const ZINS_RATE = kreditRate(BEISPIEL.preis, konsumzins.prozent, BEISPIEL.monate);
+const ZINS_GESAMT = ZINS_RATE * BEISPIEL.monate;
+const MURABAHA_GESAMT = BEISPIEL.preis + BEISPIEL.aufschlag;
+const MURABAHA_RATE = MURABAHA_GESAMT / BEISPIEL.monate;
+const ABSTAND = Math.abs(ZINS_GESAMT - MURABAHA_GESAMT);
+const PROZENT = konsumzins.prozent.toLocaleString("de-DE");
+
+/** Platz 1 des Girokonto-Vergleichs für die Brücke und die Aufrufe (Elias SEO116-09: „Keine Zinsen, kein Dispo, für jeden kostenlos“, nur was die Daten tragen). */
+const EINS_TEILE = [
+  NR_EINS.werte.zinsfreiAbStart === "gut" ? "keine Zinsen" : "",
+  NR_EINS.werte.keinDispoAbStart === "gut" ? "kein Dispo" : "",
+  kontofuehrungGratis(NR_EINS) ? "für jeden kostenlos" : "",
+].filter(Boolean);
+const EINS_SATZ = EINS_TEILE.length > 0 ? `${EINS_TEILE.join(", ").replace(/^./, (b) => b.toUpperCase())}.` : undefined;
+
+const SCHLUSS = {
+  titel: `Finde dein zinsfreies Girokonto: mein Platz 1 unter ${giroAnzahl} Girokonten`,
+  knopfText: "Ich möchte starten",
+  ziel: NR_EINS.link ?? GIRO,
+  partner: Boolean(NR_EINS.link),
+};
 
 /** Muster der Daten: jede fest geschriebene Aussage des Beitrags wird von den Daten getragen (Test). */
 export const DATEN_AUSSAGEN = {
-  "Konten ohne Zinsen liegen unter allen Konten": giroOhneZinsen > 0 && giroOhneZinsen <= giroAnzahl,
-  "Konten ohne Dispo ab Start liegen unter allen Konten": giroOhneDispo > 0 && giroOhneDispo <= giroAnzahl,
-  "Platz 1 der Konten hat einen Partnerlink": Boolean(NR_EINS.link) && platzVon(NR_EINS.id) === 1,
-  "Die drei vorderen Konten haben eine Zinsangabe des Anbieters": KONTEN_ZEILEN.length === 3 && KONTEN_ZEILEN.every((k) => k.zins.length > 0),
-  "Platz 1 der Depots hat einen Partnerlink": Boolean(DEPOT_EINS.anbieter.link),
-  "Der Ratenpreis im Beispiel liegt über dem Barpreis": BEISPIEL_RATEN > BEISPIEL_BAR,
-  "Der Kredit im Bild kostet mehr als er bringt": BEISPIEL_ZURUECK > BEISPIEL.betrag,
-  "Sieben Wege, die ersten vier nicht haram, die letzten drei zuletzt (Elias 07.11.: nicht die ersten drei haram)": WEGE.length === 7 && WEGE.slice(0, 4).every((x) => !x.marke.startsWith("haram")) && WEGE.slice(4).every((x) => x.marke.startsWith("haram")),
+  "Im Beispiel kostet der Zinskredit mehr, als er bringt": ZINS_GESAMT > BEISPIEL.preis,
+  "Im Beispiel liegen Zinskredit und Kauf mit Aufschlag weniger als 10 Prozent auseinander (Satz „fast gleich“)": ABSTAND < BEISPIEL.preis * 0.1,
+  "Platz 1 der Girokonten ist Platz 1 und hat einen Partnerlink": Boolean(NR_EINS.link) && platzVon(NR_EINS.id) === 1,
+  "„zinsfreies Girokonto“ im Aufruf trägt nur, solange Platz 1 keine Zinsen aufs Guthaben zahlt": NR_EINS.werte.zinsfreiAbStart === "gut",
 };
+
+/* ------------------------------------------------------------------ */
+/* Titel, Meta                                                         */
+/* ------------------------------------------------------------------ */
+
+/** H1: Hauptwort „Halal Kredit“ vorn (Semrush 260, KD 44, Runde 2 vom 08.12.2026), dann die Frage, mit der die Leute kommen (Elias SEO117-06). */
+export const TITEL = "Halal Kredit in 2026: Gibt es ihn und wie funktioniert er?";
+/** Title-Tag, 50 Zeichen, ohne Jahr. */
+export const TITLE_TAG = "Halal Kredit: Gibt es ihn und wie funktioniert er?";
+export const META =
+  "Halal Kredit: Ein Kredit mit Zinsen ist Riba. So funktionieren Murabaha und Musharaka ohne Zinsen, das bietet die KT Bank, und das sehen Gelehrte kritisch.";
+
+const H = {
+  kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
+  gibt: { id: "gibt-es-halal-kredit", text: "Gibt es einen Halal Kredit?" },
+  warum: { id: "warum-kein-kredit", text: "Warum ist ein normaler Kredit nicht halal?" },
+  null: { id: "null-prozent", text: "Ist ein Kredit mit 0 Prozent halal?" },
+  wie: { id: "kredit-ohne-zinsen", text: "Wie funktioniert ein Kredit ohne Zinsen?" },
+  murabaha: { id: "murabaha", text: "Was ist Murabaha?" },
+  musharaka: { id: "musharaka", text: "Was ist Musharaka?" },
+  ijara: { id: "ijara", text: "Was ist Ijara?" },
+  tawarruq: { id: "tawarruq", text: "Was ist Tawarruq?" },
+  beispiel: { id: "beispiel", text: "Wie sieht das mit Zahlen aus?" },
+  aufschlag: { id: "aufschlag-oder-zins", text: "Ist der Aufschlag nicht auch nur ein Zins?" },
+  erkennen: { id: "kauf-oder-kredit", text: "Woran erkenne ich, ob es ein Kauf oder ein Kredit ist?" },
+  anbieter: { id: "anbieter-deutschland", text: "Welche Anbieter gibt es in Deutschland?" },
+  kt: { id: "kt-bank", text: "Was bietet die KT Bank an?" },
+  ktHalal: { id: "kt-bank-halal", text: "Ist die Finanzierung der KT Bank halal?" },
+  weitere: { id: "weitere-anbieter", text: "Gibt es weitere Anbieter?" },
+  passt: { id: "auto-haus-anschaffung", text: "Was passt für Auto, Haus oder Anschaffung?" },
+  keiner: { id: "kein-anbieter", text: "Was tun, wenn kein Anbieter zu dir passt?" },
+  fragen: { id: "haeufige-fragen", text: "Häufige Fragen" },
+} as const;
+
+const INHALT: InhaltEintrag[] = [
+  { id: H.kurz.id, titel: H.kurz.text },
+  { id: H.gibt.id, titel: H.gibt.text },
+  { id: H.warum.id, titel: H.warum.text },
+  { id: H.wie.id, titel: H.wie.text },
+  { id: H.beispiel.id, titel: H.beispiel.text, tief: true },
+  { id: H.aufschlag.id, titel: H.aufschlag.text },
+  { id: H.anbieter.id, titel: H.anbieter.text },
+  { id: H.kt.id, titel: H.kt.text, tief: true },
+  { id: H.ktHalal.id, titel: H.ktHalal.text, tief: true },
+  { id: H.passt.id, titel: H.passt.text },
+  { id: H.keiner.id, titel: H.keiner.text },
+  { id: H.fragen.id, titel: H.fragen.text },
+];
+
+/* ------------------------------------------------------------------ */
+/* Tabellen                                                            */
+/* ------------------------------------------------------------------ */
+
+/** Die Modelle auf einen Blick: wie es läuft, wem die Sache gehört, wo es das in Deutschland gibt. Kein Urteil in der Tabelle, das steht im Text mit Quelle. */
+export const MODELLE: { modell: string; ablauf: string; eigentum: string; deutschland: string }[] = [
+  { modell: "Zinskredit", ablauf: "Die Bank leiht dir Geld, du zahlst mehr zurück", eigentum: "Dir, von Anfang an", deutschland: "Bei fast jeder Bank" },
+  { modell: "Ratenkauf beim Verkäufer", ablauf: "Der Verkäufer verkauft dir die Sache in Raten zu einem festen Preis", eigentum: "Erst dem Verkäufer, dann dir", deutschland: "Wenn Händler oder Eigentümer mitmachen" },
+  { modell: "Murabaha", ablauf: "Die Bank kauft die Sache und verkauft sie dir mit festem Aufschlag in Raten", eigentum: "Erst der Bank, dann dir", deutschland: "KT Bank für Auto und Anschaffungen" },
+  { modell: "Musharaka", ablauf: "Ihr kauft gemeinsam, danach kaufst du der Bank ihren Anteil ab", eigentum: "Euch beiden, am Ende dir", deutschland: "KT Bank für Wohnung und Haus" },
+  { modell: "Tawarruq", ablauf: "Die Bank verkauft dir Metall in Raten, es wird gleich weiterverkauft, du bekommst das Geld", eigentum: "Das Metall nur kurz dir", deutschland: "KT Bank, wo Murabaha nicht geht" },
+  { modell: "Ijara", ablauf: "Die Bank kauft die Sache und vermietet sie dir, am Ende gehört sie dir", eigentum: "Der Bank bis zum Ende", deutschland: "Bei der KT Bank nicht für Privatkunden" },
+];
+
+/** Die drei Finanzierungen der KT Bank für Privatkunden, Werte wortgleich von ihren Seiten und aus den Gutachten (Stand STAND_KT). */
+export const KT_PRODUKTE: { name: string; wofuer: string; betrag: string; laufzeit: string; vertrag: string }[] = [
+  {
+    name: "FahrzeugFinanzierung",
+    wofuer: "Neu- und Gebrauchtwagen, auch Motorrad, nur vom Händler",
+    betrag: "5.000 bis 80.000 €",
+    laufzeit: "6 bis 100 Monate",
+    vertrag: "Murabaha, die Bank kauft auf ihren Namen. Geht das nicht, Tawarruq",
+  },
+  {
+    name: "VerbraucherFinanzierung",
+    wofuer: "Möbel, Küche, Reise, Studium, Hadsch und Umra, Solaranlage",
+    betrag: "5.000 bis 80.000 €",
+    laufzeit: "12 bis 84 Monate",
+    vertrag: "Murabaha, bei Dienstleistungen Tawarruq",
+  },
+  {
+    name: "ImmobilienFinanzierung",
+    wofuer: "Bestehende Wohnung oder Haus in Deutschland, kein Neubau",
+    betrag: "Kaufpreis ohne Nebenkosten",
+    laufzeit: "Bis 30 Jahre, in Etappen von 10 Jahren",
+    vertrag: "Musharaka über eine GbR, danach Anschluss mit Murabaha oder Tawarruq",
+  },
+];
+
+/** Was passt wofür: Wege mit Abschnitt und Beitrag dazu. */
+export const WOFUER: { fall: string; wege: string; ziel: string }[] = [
+  { fall: "Auto", wege: "Ratenkauf beim Händler ohne Bank, Murabaha der KT Bank, vorher ansparen", ziel: "/blog/auto-kaufen-ohne-zinsen" },
+  { fall: "Wohnung oder Haus", wege: "Musharaka der KT Bank, gemeinsamer Kauf mit einem Partner, Ratenkauf vom Eigentümer, Miete", ziel: "/blog/haus-kaufen-ohne-zinsen" },
+  { fall: "Möbel, Handy, Reise", wege: "Ratenkauf beim Händler ohne Bank, Murabaha der KT Bank ab 5.000 €, vorher ansparen", ziel: "/blog/ratenzahlung-haram" },
+];
+
+/* ------------------------------------------------------------------ */
+/* Fragen                                                              */
+/* ------------------------------------------------------------------ */
+
+export const FRAGEN: Frage[] = [
+  {
+    frage: "Was ist ein islamischer Kredit?",
+    antwort:
+      "So nennen viele eine Finanzierung ohne Zinskredit. Meist ist es Murabaha: Die Bank kauft die Sache und verkauft sie dir mit festem Aufschlag in Raten. Geld gegen mehr Geld leiht auch eine islamische Bank wie die KT Bank nicht.",
+  },
+  {
+    frage: "Gibt die KT Bank einen Kredit ohne Zinsen?",
+    antwort: [
+      "Sie gibt keinen Zinskredit. Sie finanziert Auto, Anschaffungen und bestehende Immobilien über Kauf mit Aufschlag oder über eine gemeinsame Gesellschaft. Für jede Finanzierung gibt es ein Gutachten ihres Ethikrats.",
+      <>
+        Mehr zur Bank unter <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>.
+      </>,
+    ],
+  },
+  {
+    frage: "Bekomme ich einen Halal Kredit trotz Schufa?",
+    antwort:
+      "Für die Immobilie verlangt die KT Bank eine positive Bonität ohne negative SCHUFA-Einträge. Auch Auto und Anschaffungen finanziert sie erst nach Prüfung der Bonität.",
+  },
+  {
+    frage: "Ist eine 0-Prozent-Finanzierung halal?",
+    antwort: [
+      "Nicht, wenn eine Bank dazwischen ist. Dann bleibt es ein Kredit, auch mit 0 %. Zahlst du direkt beim Verkäufer in Raten und der Preis steht vorher fest, ist es ein Kauf.",
+      <>
+        Auch zu Klarna und PayPal steht mehr unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
+      </>,
+    ],
+  },
+  {
+    frage: "Darf ich Geld von meiner Familie leihen?",
+    antwort: "Ja, wenn du genau den Betrag zurückgibst. Bis alles zurück ist, nimmt der Geldgeber kein Geschenk von dir an. Sonst wird aus der Hilfe ein Vorteil für ihn.",
+  },
+  {
+    frage: "Darf ich in einer Notlage einen Kredit nehmen?",
+    antwort:
+      "Der Kredit bleibt haram. Beim Haus kennen Gelehrte eine Ausnahme für echte Not, etwa für eine Familie ohne Wohnung. Ob du in einer bist, klärst du mit einem Gelehrten. Ein Wunsch reicht nicht.",
+  },
+  {
+    frage: "Ich habe schon einen Kredit. Was jetzt?",
+    antwort: [
+      "Nimm keinen neuen dazu, und sprich mit einem Gelehrten über deinen Weg raus. Jeder Euro, den du früher zurückzahlst, spart dir Zinsen.",
+      <>
+        Was dich dein Kredit kostet, rechnet der <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> aus. Wie du aus dem Minus kommst, steht unter{" "}
+        <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>.
+      </>,
+    ],
+  },
+  {
+    frage: "Ist die Kreditkarte haram?",
+    antwort: [
+      "Zahlst du mit der Kreditkarte in Raten, verlangt die Bank Zinsen, und das ist haram. Zur Karte selbst gibt es unter Gelehrten zwei Meinungen. Die Debitkarte bucht sofort ab und reicht fast immer.",
+      <>
+        Mehr dazu unter <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>.
+      </>,
+    ],
+  },
+];
 
 /* ------------------------------------------------------------------ */
 /* Grafik im Stil des Versicherungs-Beitrags (Elias SEO57: schwarz-weiß, gestrichelt, frei stehend) */
@@ -244,14 +274,14 @@ export const DATEN_AUSSAGEN = {
 
 const ROT = "hsl(var(--loss))";
 
-/** Die Bank gibt 10.000 €, zurück gehen mehr: das Mehr ist der Zins, rot markiert. */
+/** Die Bank gibt 20.000 €, zurück gehen mehr: das Mehr ist der Zins, rot markiert. Zahlen wie im Beispiel unten. */
 const Geldbild = () => (
   <figure className="mt-7 max-w-[460px]">
     <svg
       viewBox="0 0 360 114"
       className="h-auto w-full text-foreground"
       role="img"
-      aria-label={`Kredit: Die Bank gibt dir heute ${euro(BEISPIEL.betrag)}. Zurück zahlst du in fünf Jahren ${euro(BEISPIEL_ZURUECK)}. Das Mehr ist der Zins.`}
+      aria-label={`Kredit: Die Bank gibt dir heute ${euro(BEISPIEL.preis)}. Zurück zahlst du in vier Jahren ${euro(ZINS_GESAMT)}. Das Mehr ist der Zins.`}
     >
       <Person x={44} />
       <Person x={316} />
@@ -262,7 +292,7 @@ const Geldbild = () => (
         Du
       </text>
       <text x={180} y={21} textAnchor="middle" className="fill-muted-foreground text-[14px]">
-        {euro(BEISPIEL.betrag)} heute
+        {euro(BEISPIEL.preis)} heute
       </text>
       <Pfeil von={72} bis={288} y={30} />
       <g stroke={ROT} strokeWidth={1.4} fill="none">
@@ -270,165 +300,15 @@ const Geldbild = () => (
         <path d="M79 55.5 L72 60 L79 64.5" />
       </g>
       <text x={180} y={80} textAnchor="middle" className="text-[14px]" fill={ROT}>
-        {euro(BEISPIEL_ZURUECK)} in 5 Jahren
+        {euro(ZINS_GESAMT)} in 4 Jahren
       </text>
     </svg>
     <figcaption className="mt-2 text-[14px] leading-snug">
-      <span className="block font-semibold text-loss">{euro(BEISPIEL_ZURUECK - BEISPIEL.betrag)} mehr: das ist der Zins</span>
-      <span className="block text-muted-foreground">bei {konsumzins.prozent.toLocaleString("de-DE")} % im Jahr, dem Durchschnitt der Bundesbank für Privatkredite</span>
+      <span className="block font-semibold text-loss">{euro(ZINS_GESAMT - BEISPIEL.preis)} mehr: das ist der Zins</span>
+      <span className="block text-muted-foreground">bei {PROZENT} % im Jahr, dem Durchschnitt der Bundesbank für Privatkredite</span>
     </figcaption>
   </figure>
 );
-
-/* ------------------------------------------------------------------ */
-/* Rechner „Kredit oder Sparplan“ (Karte, Kopfkarte eigenes_stueck)    */
-/* ------------------------------------------------------------------ */
-
-const LAUFZEITEN = [12, 36, 60];
-/** Eingabe ohne Kappung, damit eine gekappte Zahl beim Verlassen des Feldes sichtbar zurückgeschrieben wird. */
-const roh = (t: string) => Number(t.replace(/\./g, "").replace(",", ".")) || 0;
-
-const Rechner = () => {
-  const [betragText, setBetragText] = useState("10000");
-  const [zinsText, setZinsText] = useState(konsumzins.prozent.toLocaleString("de-DE"));
-  const [monate, setMonate] = useState(60);
-  const betrag = zahlAus(betragText);
-  const zins = Math.min(zahlAus(zinsText), 30);
-  const rate = betrag ? kreditRate(betrag, zins, monate) : 0;
-  const zurueck = rate * monate;
-  const erg = polster(rate, monate);
-  const schalter = (an: boolean) => `min-h-[44px] flex-1 px-3 py-2.5 text-[15px] font-semibold transition-colors ${an ? "bg-foreground text-background" : "bg-background text-foreground hover:bg-muted"}`;
-  const farbe = erg && erg.wert < erg.eingezahlt ? "loss" : "gain";
-  const feld = "mt-1.5 flex items-center border border-border bg-background focus-within:border-foreground";
-  const eingabe = "w-full bg-transparent px-3 py-2.5 text-[16px] tabular-nums text-foreground outline-none";
-  return (
-    <div data-vorlage="rechner-kredit-sparplan" className="mt-5 border border-border bg-card p-4 md:p-5">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="kredit-betrag" className="block">
-            <Etikett>Preis</Etikett>
-          </label>
-          <div className={feld}>
-            <input
-              id="kredit-betrag"
-              inputMode="decimal"
-              placeholder="10.000"
-              value={betragText}
-              onChange={(x) => setBetragText(x.target.value.replace(/[^\d.,]/g, ""))}
-              onBlur={() => roh(betragText) > 100_000 && setBetragText("100000")}
-              className={eingabe}
-            />
-            <span className="pr-3 text-[16px] text-muted-foreground">€</span>
-          </div>
-        </div>
-        <div>
-          <label htmlFor="kredit-zins" className="block">
-            <Etikett>Zins im Jahr</Etikett>
-          </label>
-          <div className={feld}>
-            <input
-              id="kredit-zins"
-              inputMode="decimal"
-              value={zinsText}
-              onChange={(x) => setZinsText(x.target.value.replace(/[^\d.,]/g, ""))}
-              onBlur={() => roh(zinsText) > 30 && setZinsText("30")}
-              className={eingabe}
-            />
-            <span className="pr-3 text-[16px] text-muted-foreground">%</span>
-          </div>
-        </div>
-      </div>
-      <Etikett className="mt-4">Laufzeit</Etikett>
-      <div className="mt-1.5 flex border border-border" role="group" aria-label="Laufzeit in Jahren">
-        {LAUFZEITEN.map((m, i) => (
-          <button key={m} type="button" aria-pressed={monate === m} onClick={() => setMonate(m)} className={`${i ? "border-l border-border " : ""}${schalter(monate === m)}`}>
-            {m / 12} {m === 12 ? "Jahr" : "Jahre"}
-          </button>
-        ))}
-      </div>
-
-      <p className="mt-5 text-[15px] text-foreground">
-        Rate im Monat: <span className="font-semibold tabular-nums">{euro(rate)}</span>
-      </p>
-      <div className="mt-3 grid grid-cols-2 gap-2" aria-live="polite">
-        <div className="min-w-0 border border-border bg-background px-3 py-3 sm:px-4 sm:py-4">
-          <Etikett>Kredit</Etikett>
-          <p className="mt-1.5 text-[13px] text-muted-foreground sm:text-[14px]">Du zahlst zurück</p>
-          <p className="text-[18px] font-semibold tabular-nums text-foreground sm:text-[24px]">{euro(zurueck)}</p>
-          <p className="mt-2 text-[13px] text-muted-foreground sm:text-[14px]">Davon Zinsen</p>
-          <p className="text-[18px] font-semibold tabular-nums text-loss sm:text-[24px]">{euro(zurueck - betrag)}</p>
-          {zins === 0 ? (
-            <a href={`#${H.nullProzent.id}`} className="mt-2 block text-[13px] leading-snug text-foreground underline underline-offset-[3px] hover:text-primary">
-              Mit Bank dazwischen bleibt auch 0 % haram.
-            </a>
-          ) : (
-            <p className="mt-2 text-[13px] leading-snug text-muted-foreground">Die Zinsen gehören der Bank.</p>
-          )}
-        </div>
-        <div className="min-w-0 border border-foreground bg-background px-3 py-3 shadow-[inset_0_0_0_1px_hsl(var(--foreground))] sm:px-4 sm:py-4">
-          <Etikett>Sparplan</Etikett>
-          <p className="mt-1.5 text-[13px] text-muted-foreground sm:text-[14px]">Du zahlst ein</p>
-          <p className="text-[18px] font-semibold tabular-nums text-foreground sm:text-[24px]">{euro(zurueck)}</p>
-          <p className="mt-2 text-[13px] text-muted-foreground sm:text-[14px]">Wäre heute wert</p>
-          <p className={`text-[18px] font-semibold tabular-nums sm:text-[24px] ${farbe === "loss" ? "text-loss" : "text-gain"}`}>{euro(erg ? erg.wert : 0)}</p>
-          <p className="mt-2 text-[13px] leading-snug text-muted-foreground">Gehört dir, danach kaufst du bar.</p>
-        </div>
-      </div>
-
-      {erg && (
-        <p className="mt-4 text-[15px] leading-relaxed text-foreground">
-          {erg.renditeJahr >= 0
-            ? `Der Fonds legte in diesem Zeitraum rund ${(erg.renditeJahr * 100).toLocaleString("de-DE", { maximumFractionDigits: 1 })} % im Jahr zu. Ein ETF schwankt, es kann auch weniger werden.`
-            : `Der Fonds verlor in diesem Zeitraum rund ${(-erg.renditeJahr * 100).toLocaleString("de-DE", { maximumFractionDigits: 1 })} % im Jahr. Ein ETF schwankt.`}
-        </p>
-      )}
-
-      {erg && (
-        <div className="mt-5 border border-border bg-background px-2 pb-2 pt-3 sm:px-3">
-          <div className="flex flex-wrap gap-x-5 gap-y-1 px-1 text-[13px] text-muted-foreground" aria-hidden>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/70" /> Eingezahlt
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className={`h-2.5 w-2.5 rounded-full ${farbe === "gain" ? "bg-gain" : "bg-loss"}`} /> Wert im Depot
-            </span>
-          </div>
-          <div className="mt-2 h-[180px] sm:h-[220px]" role="img" aria-label={`Eingezahlt ${euro(erg.eingezahlt)}, heute wert ${euro(erg.wert)}`}>
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={erg.kurve.map((p) => ({ ...p, wert: Math.round(p.wert) }))} margin={{ top: 6, right: 8, bottom: 0, left: 0 }}>
-                <CartesianGrid stroke="hsl(var(--border))" vertical={false} />
-                <XAxis
-                  dataKey="x"
-                  ticks={erg.kurve.filter((d) => d.x.endsWith("-01")).map((d) => d.x)}
-                  interval={0}
-                  tickFormatter={(x: string) => x.slice(0, 4)}
-                  tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <YAxis
-                  width={56}
-                  tickFormatter={(v: number) => Math.round(v).toLocaleString("de-DE")}
-                  tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
-                  axisLine={false}
-                  tickLine={false}
-                  domain={[0, "auto"]}
-                />
-                <Tooltip formatter={(v: number, n: string) => [euro(v), n === "wert" ? "Wert im Depot" : "Eingezahlt"]} contentStyle={{ fontSize: 13, borderRadius: 4 }} />
-                <Area type="monotone" dataKey="eingezahlt" stroke="hsl(var(--muted-foreground))" fill="hsl(var(--muted))" strokeWidth={1.5} isAnimationActive={false} />
-                <Area type="monotone" dataKey="wert" stroke={`hsl(var(--${farbe}))`} fill={`hsl(var(--${farbe}-soft))`} fillOpacity={0.7} strokeWidth={2} isAnimationActive={false} />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      )}
-
-      <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">
-        Zins vorab: Durchschnitt der Bundesbank für Privatkredite, {konsumzins.monat}. Monatskurse bis {kursStand}, ohne Depotkosten.
-      </p>
-    </div>
-  );
-};
 
 /* ------------------------------------------------------------------ */
 /* Schema                                                              */
@@ -452,17 +332,6 @@ const graph = () => ({
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
       citation: quellenZitate(QUELLEN_LISTE),
-      video: { "@id": `${URL_VOLL}#video` },
-    },
-    {
-      "@type": "VideoObject",
-      "@id": `${URL_VOLL}#video`,
-      name: VIDEO.titel,
-      description: "Elias zeigt, wie du als Muslim aus Schulden herauskommst.",
-      thumbnailUrl: `${SITE}${VIDEO_BILD}`,
-      uploadDate: VIDEO.hochgeladen,
-      embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEO.id}`,
-      contentUrl: `https://www.youtube.com/watch?v=${VIDEO.id}`,
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: "Girokonto", rubrikZiel: GIRO, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
@@ -512,18 +381,14 @@ const HalalKreditOhneZinsen = () => (
       rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
+      {/* Antwort zuerst: Hauptwort wortgleich vorn, die Antwort auf „geht das?“ in drei Sätzen, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Halal Kredit: Von einer Bank gibt es keinen, auch nicht mit 0 %. Erlaubt ist der Ratenkauf beim Verkäufer. Zum Sparen liegt {artikel(NR_EINS.name)} auf Platz{" "}
-          {platzVon(NR_EINS.id)} von {giroAnzahl} Konten.
+          Halal Kredit: Geld leihen und mehr zurückzahlen ist Zins und damit haram. Halal kann nur ein Kauf sein: Die Bank kauft die Sache und verkauft sie dir mit festem Aufschlag in
+          Raten. In Deutschland bietet das die KT Bank an.
         </p>
         <p>
-          Alle {giroAnzahl} Konten mit Kosten und Karten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
-        </p>
-        <p>
-          Das Auto ist kaputt, oder die Familie braucht eine größere Wohnung. Die Bank bietet dir einen Kredit an, das Autohaus sogar 0 %. Du suchst einen halal Kredit ohne Zinsen, den du als
-          Muslim unterschreiben darfst.
+          Das Auto macht es nicht mehr lange, oder ihr braucht eine größere Wohnung. Die Bank bietet dir einen Kredit an. Und du fragst dich, ob das als Muslim irgendwie halal geht.
         </p>
       </Fliesstext>
 
@@ -532,309 +397,310 @@ const HalalKreditOhneZinsen = () => (
         <Fliesstext>
           <ul>
             <li>
-              <strong>Zinsen sind haram, darüber sind sich die Gelehrten einig.</strong> Jeder Kredit, der dem Geldgeber mehr zurückbringt, ist Zins, auch wenn es nur ein Cent ist.
+              <strong>Ein Kredit ist Geld gegen mehr Geld.</strong> Dieses Mehr ist Riba, also Zins. Das Verbot erkennen alle islamischen Rechtsschulen an.
             </li>
             <li>
-              <strong>0 % ändert nichts, wenn eine Bank dazwischen ist.</strong> Dann bleibt es haram, egal was auf dem Schild steht.
+              <strong>Halal geht nur über eine echte Sache.</strong> Die Bank kauft sie und verkauft sie dir weiter, oder ihr kauft gemeinsam.
             </li>
             <li>
-              <strong>Erlaubt ist der Ratenkauf ohne Bank.</strong> Du kaufst direkt beim Verkäufer, und der Preis steht vor der Unterschrift fest.
+              <strong>Die KT Bank finanziert Auto, Wohnung und Anschaffungen so.</strong> Für jede Finanzierung gibt es ein Gutachten ihres Ethikrats.
             </li>
             <li>
-              <strong>2025 kannte ein Gelehrter in Deutschland kein geprüftes Angebot.</strong> Weder für das Auto noch für das Haus. Frag bei jedem Anbieter nach dem Zertifikat einer anerkannten Stelle.
+              <strong>Ehrlich gesagt kann der Aufschlag so viel kosten wie ein Zins.</strong> Manche Gelehrte sehen einzelne Modelle darum kritisch.
             </li>
             <li>
-              <strong>Sparen kostet keinen Zins, der Dispo ist ein Kredit.</strong> Was du sonst an Zinsen zahlst, bleibt bei dir. Rutschst du ins Minus, laufen Zinsen. Welche Konten ohne Zinsen und ohne Dispo auskommen, siehst du unter{" "}
-              <TL to={GIRO}>{ANKER_GIRO}</TL>.
+              <strong>Auch der Dispo ist ein Kredit.</strong> Welche Girokonten ohne Zinsen und ohne Dispo auskommen, siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
             </li>
           </ul>
         </Fliesstext>
       </section>
 
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Konten, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL_KONTO} logos={GIRO_LOGOS} stelle="text-frueh" />
-
       <section>
-        <H2 id={H.haram.id}>{H.haram.text}</H2>
+        <H2 id={H.gibt.id}>{H.gibt.text}</H2>
         <Fliesstext>
           <p>
-            Ja, ein Kredit mit Zinsen ist haram. Erlaubt sind der Ratenkauf beim Verkäufer und das zinsfreie Darlehen unter Menschen. Am meisten bleibt dir beim Sparen, vorn liegt {artikel(NR_EINS.name)}{" "}
-            (Platz {platzVon(NR_EINS.id)} von {giroAnzahl} Konten).
+            Einen Kredit, bei dem die Bank dir Geld leiht und mehr zurückbekommt, gibt es halal nicht. Es gibt aber Finanzierungen, die als Handel aufgebaut sind.
           </p>
-          <p>Zinsen sind haram, darüber sind sich die Gelehrten einig. Jeder Kredit, der dem Geldgeber mehr zurückbringt, ist Zins, auch wenn es nur ein Cent ist.</p>
-          <p>Entscheidend ist eine Frage: Bekommt jemand mehr Geld zurück, als er dir gegeben hat? Dann ist es Zins.</p>
-          <p>Die Tabelle zeigt sieben Wege zu Auto oder Wohnung und wie jeder eingeordnet wird.</p>
+          <p>Am Ende hast du das Auto oder die Wohnung und zahlst in Raten. Der Unterschied liegt im Weg dahin: Die Bank verdient am Verkauf einer Sache, nicht am Verleihen von Geld.</p>
+          <p>Die Tabelle zeigt die Modelle und wo du sie in Deutschland findest.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
-            merkmalTitel="Weg"
+            merkmalTitel="Modell"
             kompakt
-            beschriftung="Sieben Wege zu Auto oder Wohnung mit Einordnung, Grund und dem, was du tust"
-            spalten={["Einordnung", "Warum", "Was du tust"]}
-            zeilen={WEGE.map((a) => ({
-              schluessel: a.weg,
-              merkmal: (
-                <a href={`#${a.ziel}`} className="block hover:text-primary">
-                  {a.weg}
-                </a>
-              ),
-              werte: [a.marke, a.warum, a.tun],
-            }))}
+            beschriftung="Zinskredit, Ratenkauf, Murabaha, Musharaka, Tawarruq und Ijara: wie es läuft, wem die Sache gehört und wo es das in Deutschland gibt"
+            spalten={["So läuft es", "Wem gehört die Sache?", "In Deutschland"]}
+            zeilen={MODELLE.map((m) => ({ schluessel: m.modell, merkmal: m.modell, werte: [m.ablauf, m.eigentum, m.deutschland] }))}
+            quelle={`Gutachten des Ethikrats und Seiten der KT Bank zur Finanzierung, Verbraucherzentrale Berlin, Stand ${STAND_KT}.`}
           />
         </div>
       </section>
-
-      {/* Aufruf 2: Selbsttest, führt zum Check der Konten. */}
-      <Base44Aufruf form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
 
       <section>
         <H2 id={H.warum.id}>{H.warum.text}</H2>
         <Fliesstext>
-          <p>Bei einem Kredit gibt dir die Bank Geld und bekommt mehr Geld zurück. Dieses Mehr ist Zins. Ein Zinskredit ist ein Riba-Vertrag.</p>
+          <p>Weil du Geld leihst und mehr Geld zurückzahlst. Dieses Mehr ist Riba, also Zins.</p>
         </Fliesstext>
         <Geldbild />
         <Fliesstext>
-          <p>Eine Grenze nach unten gibt es nicht, auch ein Cent ist haram. Und Zinsen sind die einzige Sünde, für die Allah im Koran einen Krieg erklärt.</p>
+          <p>Nach Gelehrten ist jedes Darlehen Riba, das dem Geldgeber einen Vorteil bringt. Eine Grenze nach unten gibt es nicht, auch ein Cent zählt.</p>
           <p>
-            <strong>Ein Kredit ist Geld gegen mehr Geld. Daran ändert kein Name etwas.</strong>
+            Das Verbot der Riba erkennen alle islamischen Rechtsschulen an, schreibt die {extern(VZ_QUELLE, "Verbraucherzentrale Berlin")}. Darum hilft auch ein anderer Name nichts.
           </p>
-          <p>Auch ein Dispo ist ein Kredit: Rutscht dein Konto ins Minus, zahlst du der Bank Zinsen. Darum fängt Sparen bei einem Konto ohne Dispo an.</p>
           <p>
-            Wie das Verbot begründet wird, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>
+            <strong>Ein Kredit bleibt Geld gegen mehr Geld.</strong>
+          </p>
+          <p>
+            Wie das Verbot begründet wird, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.
           </p>
         </Fliesstext>
 
-        <H2 id={H.nullProzent.id}>{H.nullProzent.text}</H2>
+        <H3 id={H.null.id}>{H.null.text}</H3>
         <Fliesstext>
+          <p>Nicht, wenn eine Bank dazwischen ist. Das Autohaus schreibt 0 % drauf, bezahlt wird aber oft über eine Bank. Der Händler bekommt dafür von ihr eine Provision.</p>
+          <p>Die Bank gibt Geld und bekommt mehr zurück, nur auf einem Umweg. Darum bleibt es ein Kredit, und der ist haram.</p>
           <p>
-            Nicht, wenn eine Bank dazwischen ist. Das Autohaus schreibt 0 % drauf, bezahlt wird aber oft über eine Bank: Sie überweist dem Händler den Preis, und du zahlst ihr in Raten zurück. Dann ist es
-            ein Kredit, und der bleibt haram.
-          </p>
-          <p>
-            Zahlst du ohne Bank direkt beim Verkäufer in Raten, ist das ein Kauf. Mehr dazu steht unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
-          </p>
-          <p>Der Händler kann dafür von der Bank eine Provision bekommen. Ob die Bank ihren Aufschlag als Prozent oder als festen Betrag nimmt, ändert nichts.</p>
-          <p>
-            Auch „Halal Finanzierung“ auf dem Schild sagt allein nichts. Das Wort halal ist in Deutschland nicht geschützt, und ein Händler kann es draufschreiben, obwohl es Zins bleibt.
+            Ohne Bank sieht es anders aus. Zahlst du direkt beim Verkäufer in Raten und der Preis steht vor der Unterschrift fest, ist es ein Kauf. Mehr dazu unter{" "}
+            <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
           </p>
         </Fliesstext>
+
+        {/* Brücke zum Girokonto (Elias SEO116-09): das Zinsproblem des Kredits springt hier auf das eigene Girokonto über, danach genau ein Aufruf. Kein Bank-Name in der Brücke. */}
+        <div data-vorlage="bruecke-girokonto">
+          <Fliesstext>
+            <p>Zinsen stecken auch dort, wo du sie nicht erwartest. Die wenigsten Muslime wissen, dass sie tagtäglich mit Zinsen arbeiten, obwohl sie es mit einem kurzen Check und zehn Minuten Wechsel schon ändern können.</p>
+            <p>Dein Girokonto zahlt vielleicht Zinsen aufs Guthaben oder räumt dir einen Dispo ein. Rutschst du ins Minus, ist das ein Kredit, und die Bank verlangt Zinsen.</p>
+          </Fliesstext>
+        </div>
+        <Base44Aufruf
+          form="eins"
+          titel={`Platz 1 von ${giroAnzahl} Girokonten: ${NR_EINS.name}`}
+          satz={EINS_SATZ}
+          knopfText={`Zur ${NR_EINS.name}`}
+          ziel={SCHLUSS.ziel}
+          partner={SCHLUSS.partner}
+          logos={[NR_EINS_LOGO]}
+          stelle="text-bruecke"
+        />
       </section>
 
       <section>
-        <H2 id={H.ohneZinsen.id}>{H.ohneZinsen.text}</H2>
+        <H2 id={H.wie.id}>{H.wie.text}</H2>
         <Fliesstext>
-          <p>
-            Von einer Bank nicht. Unter Menschen geht ein zinsfreies Darlehen: Es steckt kein Zins drin, wenn genau der Betrag zurückkommt, den du geliehen hast. So wie gegeben, so bekommen.
-          </p>
-          <p>Leihst du dir Geld bei Familie oder Freunden, nimmt der Geldgeber bis zur Rückzahlung kein Geschenk von dir an. Sonst wird aus der Hilfe ein Vorteil für ihn.</p>
-          <p>Ein islamischer Kredit von einer Bank kann darum kein Darlehen sein. Möglich ist ein Kauf. Wie das geht, steht weiter unten bei Murabaha.</p>
-        </Fliesstext>
-      </section>
-
-      <section>
-        <H2 id={H.ratenkauf.id}>{H.ratenkauf.text}</H2>
-        <Fliesstext>
-          <p>Ja, wenn du direkt beim Verkäufer kaufst und der Preis vor der Unterschrift feststeht. Ohne Bank ist es Handel, mit Bank dazwischen wird es haram.</p>
-          <p>Kaufst du direkt beim Verkäufer in Raten, ist das ein Kauf zwischen zwei Personen. Er darf dafür einen höheren Preis verlangen als bei Barzahlung.</p>
-          <p>
-            <strong>Ein Beispiel.</strong> Das Auto kostet bar {euro(BEISPIEL_BAR)}, in Raten {euro(BEISPIEL_RATEN)}. Du wählst vor der Unterschrift, danach steht der Preis fest.
-          </p>
-          <p>
-            <strong>Kein Aufschlag bei Verspätung.</strong> Zahlst du später, kommt nichts dazu. Eine Gebühr fürs Zuspätkommen wäre Zins.
-          </p>
-          <p>Viele Händler machen das nicht, weil ihnen dann das Geld fehlt. Fragen lohnt sich trotzdem.</p>
-          <p>
-            <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>. Dort geht es auch um Klarna und PayPal.
-          </p>
+          <p>Indem die Bank kein Geld verleiht, sondern handelt. Sie kauft die Sache und verkauft sie dir weiter, oder sie kauft sie gemeinsam mit dir.</p>
+          <p>Ihr Gewinn ist dann ein Aufschlag auf den Preis. Er steht beim Kauf fest und wächst nicht mit der Zeit.</p>
         </Fliesstext>
 
-        <H2 id={H.rechner.id}>{H.rechner.text}</H2>
+        <H3 id={H.murabaha.id}>{H.murabaha.text}</H3>
         <Fliesstext>
-          <p>
-            Gib den Preis ein. Links steht, was ein Kredit zum Durchschnittszins kostet. Rechts, was dieselbe Rate als Sparplan in {PLATZ1.name} gebracht hätte.
-          </p>
-          <p>Das ist ein zertifizierter Halal ETF, also ein Fonds, der viele Firmen auf einmal kauft.</p>
+          <p>Murabaha heißt Verkauf mit Gewinnaufschlag. So läuft es bei einem Auto:</p>
+          <ol>
+            <li>Du suchst das Auto beim Händler aus.</li>
+            <li>Die Bank kauft es, die Rechnung läuft auf die Bank.</li>
+            <li>Die Bank verkauft dir das Auto mit einem festen Aufschlag.</li>
+            <li>Du zahlst den Gesamtpreis in festen Raten ab.</li>
+          </ol>
+          <p>Damit es ein echter Kauf ist, nennen Gelehrte Bedingungen. Die Bank wird wirklich Eigentümerin, bevor sie verkauft. Sie haftet für Mängel. Und die Schuld wächst nicht, wenn du zu spät zahlst.</p>
         </Fliesstext>
-        <Rechner />
-        <Fliesstext>
-          <p>
-            Läuft bei dir schon ein Kredit? Der <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> nimmt deinen eigenen Zins und deine Laufzeit und zeigt, was dich der Kredit bis zur letzten Rate
-            kostet.
-          </p>
-        </Fliesstext>
-      </section>
 
-      <section>
-        <H2 id={H.sparen.id}>{H.sparen.text}</H2>
+        <H3 id={H.musharaka.id}>{H.musharaka.text}</H3>
         <Fliesstext>
-          <p>Du sparst die Rate, die du sonst der Bank zahlen würdest, und kaufst später bar.</p>
-          <p>Dieser Weg macht am wenigsten Spaß und bringt am meisten. Du brauchst keinen Vertrag, den jemand prüfen muss, und die Zinsen bleiben bei dir.</p>
-          <p>Gibt es keine halale Möglichkeit, verzichten wir lieber, als Zinsen zu nehmen. Das fällt schwer, wenn alle um dich herum finanzieren.</p>
-          <p>Leg jeden Monat die Rate, die du sonst der Bank zahlen würdest, auf ein Girokonto ohne Zinsen oder in einen Sparplan. So bezahlst du später Auto oder Möbel bar.</p>
-          <p>
-            Für den Sparplan liegt in unserem Vergleich {DEPOT_EINS.anbieter.name} auf Platz {DEPOT_EINS.platz} von {depotAnzahl} Depots. Alle siehst du unter{" "}
-            <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
-          </p>
+          <p>Musharaka heißt Partnerschaft. Du und die Bank kaufen die Wohnung gemeinsam. Danach gehen ihre Anteile Stück für Stück an dich.</p>
+          <p>Gelehrte beschreiben dafür die abnehmende Musharaka. Du zahlst Miete für den Teil, der noch dem Partner gehört, und kaufst ihm Anteile ab. Je mehr dir gehört, desto weniger Miete.</p>
+          <p>Eine Bedingung betonen sie dabei: Der Partner darf dir seinen Anteil nicht teurer verkaufen, als er ihn bezahlt hat. Sein Gewinn ist die Miete.</p>
         </Fliesstext>
-      </section>
 
-      <section>
-        <H2 id={H.murabaha.id}>{H.murabaha.text}</H2>
+        <H3 id={H.ijara.id}>{H.ijara.text}</H3>
         <Fliesstext>
-          <p>Bei einem Kauf über die Bank (Murabaha) leiht dir die Bank kein Geld, sie kauft die Sache selbst. Danach verkauft sie dir das Auto mit einem Aufschlag, den du kennst, und du zahlst in Raten.</p>
-          <p>
-            Wie Murabaha beim Haus aussieht und unter welchen Bedingungen es gilt, steht unter <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
-          </p>
-          <p>
-            <strong>Die Bank wird Eigentümerin.</strong> Sie kauft das Auto ganz, bevor sie es dir verkauft.
-          </p>
-          <p>
-            <strong>Die Bank haftet für Mängel.</strong> Ist etwas mit dem Auto, gehst du zur Bank und nicht zum Händler.
-          </p>
-          <p>
-            <strong>Die Schuld wächst nicht.</strong> Zahlst du zu spät, kommt nichts dazu.
-          </p>
-          <p>
-            <strong>Der einfachste Test: Wer haftet für einen Mangel? Ist es nicht die Bank, war sie nur Geldgeber.</strong>
-          </p>
+          <p>Ijara heißt Miete. Bei der Miete, die im Kauf endet, kauft die Bank die Sache ganz, vermietet sie dir und verkauft sie dir am Ende.</p>
+          <p>Gelehrte nennen das einen erlaubten Weg, wenn die Bank vorher wirklich Eigentümerin ist. Bei der KT Bank steht Ijara nicht unter den Finanzierungen für Privatkunden.</p>
         </Fliesstext>
-      </section>
 
-      <section>
-        <H2 id={H.erkennen.id}>{H.erkennen.text}</H2>
+        <H3 id={H.tawarruq.id}>{H.tawarruq.text}</H3>
         <Fliesstext>
-          <p>Stell dir bei jedem Angebot vier Fragen.</p>
-          <ul>
-            <li>
-              <strong>Wer gibt das Geld?</strong> Überweist eine Bank dem Händler den Preis und du zahlst ihr in Raten zurück, ist es ein Kredit. Kaufst du direkt beim Verkäufer, ist es ein Kauf.
-            </li>
-            <li>
-              <strong>Was kommt zurück?</strong> Bekommt der Geldgeber mehr, als er gegeben hat, ist es Zins. Mit einer Bank dazwischen gilt das auch bei 0 %.
-            </li>
-            <li>
-              <strong>Was passiert bei Verspätung?</strong> Wächst die Schuld, ist es Zins. Beim Ratenkauf zu festem Preis kommt nichts dazu.
-            </li>
-            <li>
-              <strong>Wer haftet für einen Mangel?</strong> Bei Murabaha die Bank. Ist sie es nicht, war sie nur Geldgeber.
-            </li>
-          </ul>
-          <p>Auf das Schild kommt es nicht an: Das Wort halal ist in Deutschland nicht geschützt. Frag nach dem Zertifikat einer anerkannten Stelle.</p>
+          <p>Bei Tawarruq geht es um Bargeld. Die Bank kauft Metall und verkauft es dir in Raten mit Aufschlag. Das Metall wird sofort weiterverkauft, und du bekommst das Geld.</p>
+          <p>
+            Die {extern(IIFA_QUELLE, "Internationale Islamische Fiqh-Akademie")} hat 2009 das organisierte Tawarruq verboten. Gemeint ist der Fall, in dem der Geldgeber auch den Weiterverkauf
+            selbst erledigt.
+          </p>
+          <p>Denn am Ende steht Geld heute gegen mehr Geld später. Die Akademie nennt das einen Trick, um an Riba zu kommen.</p>
         </Fliesstext>
-      </section>
 
-      <section>
-        <H2 id={H.islamisch.id}>{H.islamisch.text}</H2>
-        <Fliesstext>
-          <p>Auch eine Bank, die sich islamisch nennt, darf dir kein Geld gegen mehr Geld leihen. Möglich ist ein Kauf mit offenem Aufschlag wie bei Murabaha.</p>
-          <p>Murabaha ist einer der Verträge des islamischen Finanzwesens, auf Englisch Islamic Banking.</p>
-          <p>
-            Was die KT Bank über sich sagt, liest du hier: <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>.
-          </p>
-          <p>In Deutschland gibt es eine Bank, die sich islamisch nennt. Ihre Baufinanzierung war für einen Gelehrten im September 2025 trotzdem keine halale Lösung.</p>
-        </Fliesstext>
-      </section>
-
-      <section>
-        <H2 id={H.deutschland.id}>{H.deutschland.text}</H2>
+        <H3 id={H.beispiel.id}>{H.beispiel.text}</H3>
         <Fliesstext>
           <p>
-            <strong>Auto.</strong> Ende 2025 kannte ein Gelehrter in Deutschland kein Unternehmen, das Autos halal finanziert. Einen geprüften Halal-Bank-Kredit kannte er also nicht.
-          </p>
-          <p>Manche Anbieter nennen es islamkonforme Finanzierung. Frag nach dem Zertifikat einer anerkannten Stelle, hinter der vertrauenswürdige Gelehrte stehen, und fehlt es, lass die Finger davon.</p>
-          <p>
-            Die Wege zum Auto stehen unter <TL to="/blog/auto-kaufen-ohne-zinsen">{beitragName("/blog/auto-kaufen-ohne-zinsen")}</TL>, zum Leasing unter <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
-          </p>
-          <p>
-            <strong>Haus.</strong> Eine halale Baufinanzierung bei einer Bank gab es im September 2025 nicht.
-          </p>
-          <p>
-            Ein Weg, den Gelehrte beschreiben, ist ein echter gemeinsamer Kauf mit einem Partner, bei dem du Anteil für Anteil übernimmst. Mehr dazu in{" "}
-            <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
-          </p>
-          <p>
-            <strong>Miete ist keine Schande.</strong> Wohnst du dein Leben lang zur Miete, bist du als Muslim deshalb nicht arm dran.
-          </p>
-        </Fliesstext>
-      </section>
-
-      <section>
-        <H2 id={H.notlage.id}>{H.notlage.text}</H2>
-        <Fliesstext>
-          <p>
-            Der Kredit bleibt haram. Beim Haus kennen Gelehrte eine Ausnahme für echte Not, etwa für eine Familie, der die Wohnung gekündigt wurde und die keine neue findet.
-          </p>
-          <p>Ob du in einer bist, entscheidet ein Gelehrter. Darüber sind Gelehrte nicht einig.</p>
-          <p>Du gehst zu einem Gelehrten, der sich damit auskennt, und schilderst ihm alles.</p>
-          <p>Ein Wunsch reicht nicht: „Ich hätte gern ein Haus“ ist keine Notlage. Im bekannten Fall war die Auflage: so schnell wie möglich abzahlen.</p>
-          <p>
-            <strong>Die Ausnahme macht den Zins nicht halal. Sie ist ein Notausgang für den Einzelfall.</strong>
-          </p>
-        </Fliesstext>
-      </section>
-
-      <section>
-        <H2 id={H.schon.id}>{H.schon.text}</H2>
-        <Fliesstext>
-          <p>
-            Nimm keinen neuen dazu, und sprich mit einem Gelehrten über deinen Weg raus. Jeder Euro, den du früher zurückzahlst, spart dir Zinsen. Was dich dein Kredit kostet, rechnet der{" "}
-            <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> aus.
-          </p>
-          <p>
-            Wie du aus dem Minus am Konto kommst, steht unter <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>. Wie du aus Schulden rauskommst, zeige ich dir im Video.
-          </p>
-        </Fliesstext>
-        <Video id={VIDEO.id} titel={VIDEO.titel} bild={VIDEO_BILD} />
-      </section>
-
-      <section>
-        <H2 id={H.konto.id}>{H.konto.text}</H2>
-        <Fliesstext>
-          <p>
-            {giroOhneZinsen} von {giroAnzahl} Konten in unserem Vergleich nutzt du ohne Zinsen auf dem Guthaben. Bei {giroOhneDispo} wird dir nach der Eröffnung kein Dispo eingeräumt.
-          </p>
-          <p>
-            Leg die Rate, die du sonst der Bank zahlen würdest, auf ein Girokonto ohne Dispo und ohne Zinsen. So kommt das Geld für Auto oder Hochzeit zusammen, und du schuldest niemandem etwas.
-          </p>
-          <p>
-            Im Beispiel von oben wollte die Bank {euro(BEISPIEL_RATE)} im Monat. Legst du sie stattdessen zur Seite, hast du nach fünf Jahren rund {euro(BEISPIEL_ZURUECK)} und hast keinen Cent Zinsen gezahlt.
+            <strong>Ein Beispiel mit ausgedachten Zahlen.</strong> Du willst ein Auto für {euro(BEISPIEL.preis)} und zahlst über vier Jahre ab. Links ein Kredit zum Durchschnittszins, rechts
+            ein Kauf mit Aufschlag.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
-            merkmalTitel="Konto"
+            merkmalTitel="Im Beispiel"
             kompakt
-            beschriftung={`Die drei vorderen Konten aus dem Girokonto-Vergleich in seiner Reihenfolge: Kontoführung und Zinsen auf dem Guthaben`}
-            spalten={["Kontoführung", "Zinsen"]}
-            zeilen={KONTEN_ZEILEN.map((k) => ({
-              schluessel: k.id,
-              merkmal: k.name,
-              werte: [k.kosten, k.zins],
+            beschriftung="Beispiel: Auto für 20.000 € über vier Jahre, als Zinskredit und als Kauf mit Aufschlag"
+            spalten={["Zinskredit", "Murabaha"]}
+            zeilen={[
+              { schluessel: "was", merkmal: "Was passiert", werte: [`Die Bank leiht dir ${euro(BEISPIEL.preis)}`, `Die Bank kauft das Auto für ${euro(BEISPIEL.preis)}`] },
+              { schluessel: "plus", merkmal: "Was dazukommt", werte: [`${PROZENT} % Zins im Jahr`, `${euro(BEISPIEL.aufschlag)} Aufschlag, einmal festgelegt`] },
+              { schluessel: "rate", merkmal: "Rate im Monat", werte: [euro(ZINS_RATE), euro(MURABAHA_RATE)] },
+              { schluessel: "summe", merkmal: "Du zahlst zurück", werte: [euro(ZINS_GESAMT), euro(MURABAHA_GESAMT)] },
+              { schluessel: "spaet", merkmal: "Zahlst du später", werte: ["Die Schuld wächst weiter", "Der Preis bleibt gleich"] },
+            ]}
+            quelle={`Beispielzahlen. Zins: Durchschnitt der Bundesbank für Privatkredite, ${konsumzins.monat}. Der Aufschlag ist ausgedacht, kein Angebot einer Bank.`}
+          />
+        </div>
+        <Fliesstext>
+          <p>Am Ende liegen beide nur {euro(ABSTAND)} auseinander. Der Unterschied steckt im Vertrag: Beim Kauf steht der Preis fest, und die Bank hat eine Sache verkauft statt Geld verliehen.</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.aufschlag.id}>{H.aufschlag.text}</H2>
+        <Fliesstext>
+          <p>Vom Betrag her kann er fast gleich aussehen, das zeigt das Beispiel. Darum ist diese Frage berechtigt, und Gelehrte stellen sie auch.</p>
+          <p>
+            Die {extern(VZ_QUELLE, "Verbraucherzentrale Berlin")} schreibt: Viele Rechtsgelehrte sehen eine Murabaha, die sich an westlichen Zinssätzen orientiert, nur als gerade noch tolerabel.
+            Sie vermeide das Zinsprinzip nicht im Grundsatz.
+          </p>
+          <p>
+            Die KT Bank sieht den Unterschied im Handel. {extern(KT_FIN_AUTO, "Auf ihrer Seite")} steht: Der Aufschlag ist Gewinn aus einem Handelsgeschäft mit einem realen Gegenwert. Beim
+            Zins wird Geld gegen mehr Geld verliehen.
+          </p>
+          <p>Für dich zählt darum, wie der Vertrag gebaut ist, nicht wie er heißt.</p>
+        </Fliesstext>
+
+        <H3 id={H.erkennen.id}>{H.erkennen.text}</H3>
+        <Fliesstext>
+          <p>Stell dir bei jedem Angebot vier Fragen.</p>
+          <ul>
+            <li>
+              <strong>Wem gehört die Sache, bevor du sie kaufst?</strong> Kauft die Bank sie wirklich, ist es ein Kauf. Überweist sie nur den Preis an den Händler, ist sie Geldgeber.
+            </li>
+            <li>
+              <strong>Wer haftet für einen Mangel?</strong> Bei Murabaha die Bank. Ist sie es nicht, war sie nur Geldgeber.
+            </li>
+            <li>
+              <strong>Was passiert, wenn du zu spät zahlst?</strong> Wächst die Schuld, ist es Zins.
+            </li>
+            <li>
+              <strong>Gibt es ein Gutachten?</strong> Es sollte von einer anerkannten Stelle kommen, hinter der vertrauenswürdige Gelehrte stehen. Fehlt es, lass die Finger davon.
+            </li>
+          </ul>
+          <p>Auf das Schild kommt es nicht an. Das Wort halal ist in Deutschland nicht geschützt.</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.anbieter.id}>{H.anbieter.text}</H2>
+        <Fliesstext>
+          <p>
+            Für Privatkunden finanziert in Deutschland die KT Bank ohne Zinskredit. Sie nennt sich die einzige Bank in Deutschland mit islamkonformem Geschäftsmodell.
+          </p>
+          <p>
+            Mehr zur Bank selbst steht unter <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>.
+          </p>
+        </Fliesstext>
+
+        <H3 id={H.kt.id}>{H.kt.text}</H3>
+        <Fliesstext>
+          <p>
+            Die KT Bank hat {extern(KT_FIN, "drei Finanzierungen für Privatkunden")}: für Fahrzeuge, für Anschaffungen und für Immobilien. Die Tabelle zeigt, was sie abdecken.
+          </p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Finanzierung"
+            kompakt
+            beschriftung="Die drei Finanzierungen der KT Bank für Privatkunden: wofür, Betrag, Laufzeit und Vertrag"
+            spalten={["Wofür", "Betrag", "Laufzeit", "Vertrag"]}
+            zeilen={KT_PRODUKTE.map((p) => ({ schluessel: p.name, merkmal: p.name, werte: [p.wofuer, p.betrag, p.laufzeit, p.vertrag] }))}
+            quelle={`Seiten der KT Bank zu Fahrzeug, Verbraucher und Immobilie und Gutachten des Ethikrats, Stand ${STAND_KT}.`}
+          />
+        </div>
+        <Fliesstext>
+          <p>Drei Punkte entscheiden oft, ob es für dich passt.</p>
+          <ul>
+            <li>
+              <strong>Das Auto muss vom Händler kommen.</strong> {extern(KT_FIN_AUTO, "Privatverkäufe finanziert die Bank nicht")}.
+            </li>
+            <li>
+              <strong>Die Immobilie muss schon stehen.</strong> {extern(KT_FIN_HAUS, "Neubau finanziert sie nicht")}, und Notar und Makler zahlst du selbst.
+            </li>
+            <li>
+              <strong>Einen laufenden Kredit löst sie nicht ab.</strong> {extern(KT_FIN_KONSUM, "Umfinanzierungen und Bargeld sind ausgeschlossen")}.
+            </li>
+          </ul>
+          <p>Was die Finanzierung kostet, hängt von Betrag und Laufzeit ab. Die Bank rechnet es dir auf ihrer Seite aus.</p>
+        </Fliesstext>
+
+        <H3 id={H.ktHalal.id}>{H.ktHalal.text}</H3>
+        <Fliesstext>
+          <p>
+            Ihr Ethikrat hat für jede Finanzierung ein {extern(KT_GUTACHTEN, "islamrechtliches Gutachten")} geschrieben und hält sie für erlaubt. Er orientiert sich an den{" "}
+            {extern(KT_ETHIKRAT, "AAOIFI-Standards")}, den Regeln einer internationalen Organisation für islamische Finanzen.
+          </p>
+          <p>Gelehrte sehen das nicht alle so. Ein Gelehrter, der in Deutschland zu Finanzen lehrt, sah die Immobilienfinanzierung der Bank im September 2025 nicht als halale Lösung.</p>
+          <p>
+            Beim Auto sagte er Ende 2025, aktuell sei keine Bank Eigentümerin der Autos, die sie finanziert. Sein Test ist die Haftung: Gehst du bei einem Mangel zur Bank oder zum Händler?
+          </p>
+          <p>
+            Das Gutachten zur Verbraucherfinanzierung sagt selbst: Nach deutschem Recht hat die Bank beim Direkterwerb nur einen Anspruch auf das Eigentum. Islamrechtlich sieht der Ethikrat
+            sie trotzdem als Eigentümerin.
+          </p>
+          <p>Bei der Immobilie verkauft die Bank dir ihre Anteile an der GbR mit einem Aufschlag. Gelehrte nennen für den gemeinsamen Kauf die Bedingung, dass der Partner seinen Anteil nicht teurer verkauft.</p>
+          <p>Ob dir das Gutachten reicht, klärst du am besten mit einem Gelehrten, dem du vertraust. Nimm die Fragen von oben mit.</p>
+        </Fliesstext>
+
+        <H3 id={H.weitere.id}>{H.weitere.text}</H3>
+        <Fliesstext>
+          <p>Eine zweite Bank mit Finanzierungen ohne Zinskredit für Privatkunden haben wir in Deutschland nicht gefunden. Im Netz versprechen Vermittler eine halal Autofinanzierung.</p>
+          <p>Frag dort, wer das Auto kauft, wer für Mängel haftet und welche Gelehrten das Gutachten unterschrieben haben.</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.passt.id}>{H.passt.text}</H2>
+        <Fliesstext>
+          <p>Das hängt davon ab, was du kaufen willst. Beim Auto gibt es die meisten Wege, beim Haus die wenigsten.</p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Wofür"
+            kompakt
+            beschriftung="Was es für Auto, Wohnung oder Haus und Anschaffungen gibt, mit dem Beitrag dazu"
+            spalten={["Was es gibt", "Mehr dazu"]}
+            zeilen={WOFUER.map((x) => ({
+              schluessel: x.fall,
+              merkmal: x.fall,
+              werte: [x.wege, <TL key={x.ziel} to={x.ziel}>{beitragName(x.ziel)}</TL>],
             }))}
-            quelle={`Angaben der Anbieter laut Girokonto-Vergleich, Stand ${AKTUALISIERT.text}.`}
           />
         </div>
         <Fliesstext>
           <p>
-            {NR_EINS_GRATIS ? `Die ${NR_EINS.name} kostet 0 € im Monat, ohne Bedingung. ` : ""}
-            Alle Konten und ihre Preise siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
+            <strong>Beim Auto</strong> fragst du zuerst den Händler nach einem Ratenkauf ohne Bank zu festem Preis. Viele machen das nicht, fragen lohnt sich trotzdem. Zum Leasing steht mehr unter{" "}
+            <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
           </p>
           <p>
-            Wie du dein Girokonto in zehn Minuten umstellst, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
+            <strong>Beim Haus</strong> ist ein Ratenkauf direkt vom Eigentümer halal, weil er nur zwischen zwei Personen stattfindet. Das ist selten. Miete ist keine Schande, auch nicht für ein ganzes Leben.
+          </p>
+          <p>
+            <strong>Bei Anschaffungen</strong> beginnt die KT Bank erst ab 5.000 €. Darunter bleibt der Ratenkauf beim Händler, wenn keine Bank dahintersteht.
           </p>
         </Fliesstext>
       </section>
 
-      {/* Aufruf 3: Platz 1 des Girokonto-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_ZINS ? NR_EINS_ZINS : undefined}
-        knopfText={`Zur ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
+      <section>
+        <H2 id={H.keiner.id}>{H.keiner.text}</H2>
+        <Fliesstext>
+          <p>Dann spar die Rate an, bevor du kaufst. So brauchst du keinen Vertrag, den jemand prüfen muss, und die Sache gehört dir sofort.</p>
+          <p>Oder du leihst dir Geld von Familie oder Freunden. Kommt genau der Betrag zurück, den du bekommen hast, steckt kein Zins drin.</p>
+          <p>
+            Leg die Rate jeden Monat auf ein Girokonto ohne Zinsen und ohne Dispo. Welche das sind, siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>. Wie der Wechsel geht, steht unter{" "}
+            <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
+          </p>
+        </Fliesstext>
+      </section>
 
       <PartnerHinweis />
 

@@ -42,7 +42,7 @@ const SEITEN = [
     h1: "Ist Trading haram? Daytrading, Forex und CFDs",
     h2: [],
   },
-  { pfad: "/blog/halal-kredit", Seite: HalalKreditOhneZinsen, title: null, h1: null, h2: ["Kredit ohne Zinsen halal?"] },
+  { pfad: "/blog/halal-kredit", Seite: HalalKreditOhneZinsen, title: null, h1: null, h2: ["Wie funktioniert ein Kredit ohne Zinsen?"] },
   { pfad: "/vergleich/screening-apps", Seite: VergleichScreener, title: "Halal Check für Aktien: vier Apps im Vergleich", h1: "Halal Check für Aktien: vier Apps im Vergleich", h2: [] },
 ];
 
