@@ -220,9 +220,11 @@ describe("Methodik Dezember 2026: jede Note gleich der Rechner-Note", () => {
   it("Übernahme der Anbieter-Belege: nur Werte mit Beleg, offene Werte bleiben ohne Eintrag (zählen 0 Punkte), Consorsbank-Sitz bleibt nein", () => {
     const eintraege = Object.entries(ANBIETER_BELEGE);
     const zahl = (k: (typeof MERKMALE)[number]) => eintraege.filter(([, e]) => e[k]).length;
-    expect([zahl("handelsplaetze"), zahl("kundenservice"), zahl("sitz")]).toEqual([38, 58, 63]);
+    // 38, 58, 63 aus der Tabelle Deutschland, dazu 4 Banken aus Österreich (DADAT, easybank, Bank Direkt, Börse Live: Handelsplätze, Service, Sitz) und die Erste Bank (Service, Sitz).
+    expect([zahl("handelsplaetze"), zahl("kundenservice"), zahl("sitz")]).toEqual([42, 63, 68]);
     for (const [id, e] of eintraege) {
-      expect(brokerVergleich.some((a) => a.id === id), id).toBe(true);
+      // Die Belege der österreichischen Banken tragen die ID ihres Österreich-Depots.
+      if (!id.endsWith("-at")) expect(brokerVergleich.some((a) => a.id === id), id).toBe(true);
       for (const k of MERKMALE) {
         const b = e[k];
         if (!b) continue;
@@ -326,5 +328,32 @@ describe("Methodik Dezember 2026: jede Note gleich der Rechner-Note", () => {
     expect(w.halal.max).toBe(15); // 6 ETFs und Fonds, 1 Sukuk, 8 Edelmetalle (Royal Mint steckt darin)
     expect(w.halal.punkte).toBe(15);
     expect(w.zeilen.find((z) => z.kriterium === "Kundenservice-Wege")?.punkte).toBe(4);
+  });
+});
+
+describe("Österreich (SEO117): Sitz und Handelsplätze der österreichischen Banken", () => {
+  const AT_BANKEN = ["dadat-depot-at", "easybank-depot-at", "bank-direkt-depot-at", "boerse-live-depot-at"];
+  it("Belege der vier Banken: Handelsplätze 1 (Wiener Börse zählt als Inland), Service mit Telefon ohne Rückruf-Punkte, Sitz in Österreich zählt dort 1", () => {
+    for (const id of AT_BANKEN) {
+      const e = ANBIETER_BELEGE[id];
+      expect(e.handelsplaetze, id).toMatchObject({ anteil: 1, stand: "08.12.2026" });
+      expect(e.sitz, id).toMatchObject({ anteil: 0, anteilAt: 1 });
+      expect(e.kundenservice?.url, id).toMatch(/^https:\/\//);
+    }
+    expect(ANBIETER_BELEGE["dadat-depot-at"].kundenservice).toMatchObject({ wert: "Telefon, E-Mail, Rückrufwunsch", anteil: 0.8 });
+    expect(ANBIETER_BELEGE["easybank-depot-at"].kundenservice).toMatchObject({ anteil: 1 });
+    // Erste Bank: keine Börsenliste gefunden, Handelsplätze ohne Beleg.
+    expect(ANBIETER_BELEGE["erste-bank-selfinvest-depot-at"]?.handelsplaetze).toBeUndefined();
+  });
+  it("Der Rechenweg in Österreich nennt den Sitz in Deutschland oder Österreich; Deutschland behält seine Zeile und zählt Bitpanda (Wien) nicht", () => {
+    const at = brokerVergleich.find((x) => x.id === "bitpanda-depot")!;
+    const land = landVergleich("at", "/vergleich/depot")!;
+    const sitz = (w: ReturnType<typeof depotRechenweg>) => w.zeilen.find((z) => z.kriterium.startsWith("Sitz der depotführenden Bank"))!;
+    const de = depotRechenweg(at);
+    expect(sitz(de)).toMatchObject({ kriterium: "Sitz der depotführenden Bank in Deutschland", punkte: 0 });
+    const mitAt = depotRechenweg(at, ANBIETER_BELEGE, { anteilN: land.anteilN, belegId: "bitpanda-depot", at: true });
+    expect(sitz(mitAt)).toMatchObject({ kriterium: "Sitz der depotführenden Bank in Deutschland oder Österreich", punkte: 1, max: 1 });
+    expect(belegIdFuerOesterreich("dadat-depot-gold-at")).toBe("dadat-depot-at");
+    expect(belegIdFuerOesterreich("n26-depot-at")).toBe("n26-standard-depot");
   });
 });

@@ -497,7 +497,7 @@ export const edelmetallKosten = (a: RohAnbieter, finanzMax: Record<string, numbe
   }
   const abzug = Math.min(0, a.finanzPunkte.abzug ?? 0);
   const schluessel = land?.belegId ?? a.id;
-  const zusatz = zusatzZeilen(ANBIETER_BELEGE[schluessel], DEPOT_ZUSATZ[schluessel]);
+  const zusatz = zusatzZeilen(ANBIETER_BELEGE[schluessel], DEPOT_ZUSATZ[schluessel], land?.at);
   const gesamt = max + zusatz.max;
   const teil = gesamt === 0 ? 0 : 5 * Math.min(1, Math.max(0, (punkte + abzug + zusatz.punkte) / gesamt));
   return { kosten: { punkte, max }, abzug, zusatz, teil };
@@ -789,7 +789,7 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
   // Regel 23: Die Schweiz führt ihre eigene Zahl der Anlagen (`opt.anteilN`) und rechnet weiter wie live, ohne Regel 21 und 22.
   const liveKern = Boolean(opt.anteilN) && opt.land !== "at" && !opt.alterKern;
   for (const anbieter of liste) {
-    const land: LandOptionen | undefined = opt.land === "at" ? { anteilN, belegId: belegIdFuerOesterreich(anbieter.id) } : undefined;
+    const land: LandOptionen | undefined = opt.land === "at" ? { anteilN, belegId: belegIdFuerOesterreich(anbieter.id), at: true } : undefined;
     const u = urteil(anbieter, kategorie, finanzMax, anteilN, nachGenauerNote, liveKern, land);
     if (u.art === "abgeraten") abgeraten.push({ anbieter, grund: u.grund });
     else if (u.art === "offen") {

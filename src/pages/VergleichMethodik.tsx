@@ -392,7 +392,9 @@ const VergleichMethodik = () => (
           für Zinssparer zählen, etwa die Höhe des Guthabenzinses, haben wir gestrichen. Im Edelmetall-Vergleich zählen die Kosten
           eines Kaufs: Depotgebühr, Orderkosten und die Steuer, die der Anbieter abführt. Im Depot-Vergleich, im ETF-Sparplan-Vergleich und im
           Edelmetall-Vergleich kommen zu diesen Kosten die Handelsplätze, die Kundenservice-Wege und der Sitz der depotführenden Bank dazu, jeweils mit Beleg vom
-          Anbieter; was dort nicht belegt ist, zählt 0 Punkte. Die App-Bewertung zählt in diesen drei Vergleichen nicht.
+          Anbieter; was dort nicht belegt ist, zählt 0 Punkte. Die App-Bewertung zählt in diesen drei Vergleichen nicht. In den
+          Vergleichen für Österreich zählt beim Sitz eine depotführende Bank in Deutschland oder Österreich, und bei den Handelsplätzen reicht ein Handelsplatz im
+          Inland, weil es dort nur die Wiener Börse gibt.
         </p>
         <p>
           Jedes Halal-Merkmal belegen wir beim Anbieter selbst: im Preis- und Leistungsverzeichnis,

@@ -28,6 +28,30 @@ export const ANBIETER_BELEGE: Readonly<Record<string, AnbieterBelegeJeDepot>> = 
       "stand": "08.12.2026"
     }
   },
+  "bank-direkt-depot-at": {
+    "handelsplaetze": {
+      "wert": "Österreich 1, Europa ohne Österreich 31 (Deutschland 9), USA 6, Sonstige 5; insgesamt 43 Online-Börsenplätze, Seite nennt auch „65 internationale Börsen“",
+      "anteil": 1,
+      "url": "https://www.bankdirekt.at/de/kurse-und-maerkte/basiswissen/Orderrichtlinien/boersehandel.html ; https://www.bankdirekt.at/de/produkte/wertpapiere.html",
+      "stand": "08.12.2026",
+      "zitat": "\"Folgende Börsenplätze sind über Internet verfügbar Wien Deutsche Börse Xetra Deutsche Börse Frankfurt München Stuttgart Düsseldorf Hamburg Hannover Tradegate-Berlin gettex Amsterdam London Schweiz Schweizer Börse Blue Chips Paris Brüssel Athen Hongkong Kopenhagen Dublin Helsinki Lissabon Luxemburg Madrid Spanische Börse Mailand Stockholm New York Nasdaq Nasdaq OTC Nasdaq OTC BB NYSE MKT NYSE Arca Toronto Bratislava Budapest Prag Warschau SWX Quotematch AG Tokio Singapur Sydney Oslo\" ; \"ermöglichen den Handel von Wertpapieren an 65 internationalen Börsen\""
+    },
+    "kundenservice": {
+      "wert": "Telefon, E-Mail",
+      "anteil": 0.8,
+      "url": "https://www.bankdirekt.at/de/ueber-uns/kontakt.html",
+      "stand": "08.12.2026",
+      "zitat": "\"Kundenservice Tel: +43 (0) 599 34000 075 E-Mail: service@bankdirekt.at\" ; \"Bankwerktage 7:00 - 21:00 Uhr, Samstags 9:00 - 17:00 Uhr\" (kein Chat auf der Kontaktseite oder der Wertpapierseite gefunden)"
+    },
+    "sitz": {
+      "wert": "nein, depotführende Bank Raiffeisenlandesbank Oberösterreich AG, Linz",
+      "anteil": 0,
+      "url": "https://www.bankdirekt.at/de/ueber-uns/kontakt.html ; https://www.bankdirekt.at/de/home/agb-und-impressum.html",
+      "stand": "08.12.2026",
+      "wertAt": "ja, depotführende Bank Raiffeisenlandesbank Oberösterreich AG, Linz",
+      "anteilAt": 1
+    }
+  },
   "bbbank-depot": {
     "kundenservice": {
       "wert": "Telefon, E-Mail",
@@ -99,7 +123,33 @@ export const ANBIETER_BELEGE: Readonly<Record<string, AnbieterBelegeJeDepot>> = 
       "wert": "nein, depotführende Bank Bitpanda Financial Services GmbH (Zweigniederlassung Berlin für Kunden mit Wohnsitz in Deutschland), Wien (Hauptsitz laut Impressum); Berlin Branch nur als Zweigniederlassung genannt",
       "anteil": 0,
       "url": "https://cdn.bitpanda.com/terms-and-conditions/investor-information-equity-bitpanda-de-latest.pdf ; https://www.bitpanda.com/de/legal/legal-notice",
-      "stand": "08.12.2026"
+      "stand": "08.12.2026",
+      "wertAt": "ja, depotführende Bank Bitpanda Financial Services GmbH, Wien",
+      "anteilAt": 1
+    }
+  },
+  "boerse-live-depot-at": {
+    "handelsplaetze": {
+      "wert": "Österreich 1, Europa ohne Österreich 31 (Deutschland 9), USA 6, Sonstige 5; insgesamt 43 Online-Börsenplätze, Seite nennt auch „65 Handelsplätze weltweit“",
+      "anteil": 1,
+      "url": "https://www.boerse-live.at/de/handeln/orderrichtlinien/boersehandel.html ; https://www.boerse-live.at/de/handeln/auftragserfassung/boersehandel.html",
+      "stand": "08.12.2026",
+      "zitat": "\"Folgende Börsenplätze sind über Internet verfügbar Wien Deutsche Börse Xetra Deutsche Börse Frankfurt München Stuttgart Düsseldorf Hamburg Hannover Tradegate-Berlin gettex Amsterdam London Schweiz Schweizer Börse Blue Chips Paris Brüssel Athen Hongkong Kopenhagen Dublin Helsinki Lissabon Luxemburg Madrid Spanische Börse Mailand Stockholm New York Nasdaq Nasdaq OTC Nasdaq OTC BB NYSE MKT NYSE Arca Toronto Bratislava Budapest Prag Warschau SWX Quotematch AG Tokio Singapur Sydney Oslo\" ; \"aus 65 Handelsplätzen weltweit auswählen\""
+    },
+    "kundenservice": {
+      "wert": "Telefon, E-Mail",
+      "anteil": 0.8,
+      "url": "https://www.boerse-live.at/de/start/agb-impressum.html",
+      "stand": "08.12.2026",
+      "zitat": "\"Telefon: +43 732 / 6596 - 0 E-Mail: boerse-live@rlbooe.at\" (Telefon ist die Zentrale der Raiffeisenlandesbank OÖ laut Impressum; keine eigene Hotline und kein Chat auf boerse-live.at gefunden)"
+    },
+    "sitz": {
+      "wert": "nein, depotführende Bank Raiffeisenlandesbank Oberösterreich AG, Linz",
+      "anteil": 0,
+      "url": "https://www.boerse-live.at/de/start/agb-impressum.html",
+      "stand": "08.12.2026",
+      "wertAt": "ja, depotführende Bank Raiffeisenlandesbank Oberösterreich AG, Linz",
+      "anteilAt": 1
     }
   },
   "bunq-stocks": {
@@ -288,6 +338,30 @@ export const ANBIETER_BELEGE: Readonly<Record<string, AnbieterBelegeJeDepot>> = 
       "stand": "08.12.2026"
     }
   },
+  "dadat-depot-at": {
+    "handelsplaetze": {
+      "wert": "Österreich 1, Europa ohne Österreich 15 (Deutschland 3 Zeilen, 12 weitere Länder), USA 1, Sonstige 4",
+      "anteil": 1,
+      "url": "https://www.dad.at/boerse-depot/depot-trading/wertpapierdepot",
+      "stand": "08.12.2026",
+      "zitat": "\"Börse WIEN\" ; \"Deutschland - Xetra Frankfurt\" ; \"Deutschland - Gettex\" ; \"Deutschland - alle weiteren Börsen\" ; \"Belgien, Italien, Portugal, Niederlande, Frankreich\" ; \"Schweiz (SWX)\" ; \"UK (GBP, EUR, USD notiert)\" ; \"Hongkong\" ; \"Alle anderen Märkte auf Anfrage\""
+    },
+    "kundenservice": {
+      "wert": "Telefon, E-Mail, Rückrufwunsch",
+      "anteil": 0.8,
+      "url": "https://www.dad.at/ueber-uns/kontakt/kontaktdaten ; https://www.dad.at/ueber-uns/kontakt/rueckruf",
+      "stand": "08.12.2026",
+      "zitat": "\"Service- & Orderhotline: 050 - 33 66 99\" ; \"Rückruf anfordern\" ; \"Mo - Fr 8:00 - 16:30 Uhr\" ; \"Mailadresse\" (E-Mail-Adresse steht auf der Seite geschützt, im Seitencode office@dad.at; kein Chat auf Kontakt- und Rückrufseite)"
+    },
+    "sitz": {
+      "wert": "nein, depotführende Bank Schelhammer Capital Bank AG (Marke DADAT), Wien",
+      "anteil": 0,
+      "url": "https://www.dad.at/footer-menue/rechtliches/impressum",
+      "stand": "08.12.2026",
+      "wertAt": "ja, depotführende Bank Schelhammer Capital Bank AG (Marke DADAT), Wien",
+      "anteilAt": 1
+    }
+  },
   "degiro-depot": {
     "handelsplaetze": {
       "wert": "Deutschland 3, Europa 17, USA 4, Sonstige 6",
@@ -330,6 +404,47 @@ export const ANBIETER_BELEGE: Readonly<Record<string, AnbieterBelegeJeDepot>> = 
       "anteil": 1,
       "url": "https://dok.dkb.de/pdf/plv_pk_depot.pdf ; https://www.dkb.de/ueber-uns/impressum",
       "stand": "08.12.2026"
+    }
+  },
+  "easybank-depot-at": {
+    "handelsplaetze": {
+      "wert": "Österreich 1, Europa ohne Österreich 20 (Deutschland 9, 11 weitere Länder), USA 4, Sonstige 5",
+      "anteil": 1,
+      "url": "https://www.easybank.at/easybank/boersenhandel",
+      "stand": "08.12.2026",
+      "zitat": "\"Österreich – Börse Wien\" ; \"Deutschland – Börse Gettex\" ; \"Deutschland – Börse Tradegate\" ; \"Deutschland – Börse Xetra Frankfurt\" ; \"Deutschland – Parkettbörsen\" ; \"Amerika, Nasdaq, NYSE & Co\" ; \"Australien – Börse Sydney\" ; \"Kanada – Börse Toronto & Börse Vancouver\" ; \"Spanien – Börse Madrid\" (Parkettbörsen: Düsseldorf, Frankfurt, Frankfurt Zertifikate, Hamburg, Hannover, Stuttgart; weitere Länder: Belgien, Dänemark, Finnland, Frankreich, Großbritannien, Italien, Niederlande, Norwegen, Portugal, Schweden, Spanien; Sonstige: Sydney, Hongkong, Tokyo, Toronto, Vancouver)"
+    },
+    "kundenservice": {
+      "wert": "Telefon, E-Mail, Chat",
+      "anteil": 1,
+      "url": "https://www.easybank.at/easybank/faq ; https://www.easybank.at/easybank/impressum ; https://www.easybank.at/easybank/kontaktnummern",
+      "stand": "08.12.2026",
+      "zitat": "\"Telefon: +43 (0) 570 05 - 500\" ; \"Wertpapierservices: Mo. – Fr. 9:00 17:30 Uhr\" ; \"E-Mail: kundenservice@bawag.at\" ; \"Der easybank Chat in der App gibt Ihnen sofort eine Antwort auf Ihre Frage.\" ; \"Wenn Sie persönliche Unterstützung benötigen, werden Sie zu unserem Kundenservice weitergeleitet.\""
+    },
+    "sitz": {
+      "wert": "nein, depotführende Bank BAWAG P.S.K. Bank für Arbeit und Wirtschaft und Österreichische Postsparkasse AG (Marke easybank), Wien",
+      "anteil": 0,
+      "url": "https://www.easybank.at/easybank/impressum",
+      "stand": "08.12.2026",
+      "wertAt": "ja, depotführende Bank BAWAG P.S.K. Bank für Arbeit und Wirtschaft und Österreichische Postsparkasse AG (Marke easybank), Wien",
+      "anteilAt": 1
+    }
+  },
+  "erste-bank-selfinvest-depot-at": {
+    "kundenservice": {
+      "wert": "Telefon, E-Mail",
+      "anteil": 0.8,
+      "url": "https://www.sparkasse.at/erstebank/wir-ueber-uns/impressum",
+      "stand": "08.12.2026",
+      "zitat": "\"Telefon – 24h Service: +43 (0)5 0100 - 20111\" ; \"E-Mail: service@s-servicecenter.at\" (kein Chat geprüft gefunden)"
+    },
+    "sitz": {
+      "wert": "nein, depotführende Bank Erste Bank der oesterreichischen Sparkassen AG, Wien",
+      "anteil": 0,
+      "url": "https://www.sparkasse.at/erstebank/wir-ueber-uns/impressum",
+      "stand": "08.12.2026",
+      "wertAt": "ja, depotführende Bank Erste Bank der oesterreichischen Sparkassen AG, Wien",
+      "anteilAt": 1
     }
   },
   "fidelity-fondsdepot": {

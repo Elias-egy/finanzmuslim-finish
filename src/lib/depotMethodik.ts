@@ -168,6 +168,8 @@ const ZUSATZ_ZEILEN: ReadonlyArray<{ key: "handelsplaetze" | "kundenservice" | "
   { key: "kundenservice", label: "Kundenservice-Wege" },
   { key: "sitz", label: "Sitz der depotführenden Bank in Deutschland" },
 ];
+/** In den Österreich-Listen zählt für eine depotführende Bank in Deutschland oder Österreich (Elias, 08.12.2026, SEO117, Entscheidung der Hauptsitzung). */
+const SITZ_LABEL_AT = "Sitz der depotführenden Bank in Deutschland oder Österreich";
 
 const OHNE_ZUSATZ: PunktWert = { wert: "keine Angabe", anteil: null };
 const OHNE_BELEG: PunktWert = { wert: "nicht belegt", anteil: 0 };
@@ -177,10 +179,18 @@ const OHNE_BELEG: PunktWert = { wert: "nicht belegt", anteil: 0 };
  * `anteilN` ist die Zahl der Papiere je Halal-Zeile im Land (Österreich 6, 1, 8; der Royal Mint Gold-ETC steckt dort in den 8 und zählt wie jeder Gold-ETC einen Punkt),
  * `belegId` das deutsche Depot derselben Bank, dessen Anbieter-Beleg (Handelsplätze, Kundenservice, Sitz) gilt. Ohne Beleg zählt ein Zusatzkriterium 0 Punkte.
  */
-export type LandOptionen = { anteilN?: Record<string, number>; belegId?: string };
+export type LandOptionen = { anteilN?: Record<string, number>; belegId?: string; at?: boolean };
 
 /** Das deutsche Depot derselben Bank zu einer Österreich-ID („flatex-depot-at“, „flatex-depot-gold-at“, „smartbroker-plus-sparplan-at“), sonst die ID selbst. */
-const BELEG_ALIAS: Readonly<Record<string, string>> = { "scalable-capital-depot": "scalable-capital-free-broker" };
+const BELEG_ALIAS: Readonly<Record<string, string>> = {
+  "scalable-capital-depot": "scalable-capital-free-broker",
+  "n26-depot": "n26-standard-depot",
+  // Österreichische Banken ohne deutsches Gegenstück: der Beleg steht unter der Österreich-ID des Depots (SEO117, Belege vom 08.12.2026).
+  "dadat-depot": "dadat-depot-at",
+  "easybank-depot": "easybank-depot-at",
+  "bank-direkt-depot": "bank-direkt-depot-at",
+  "boerse-live-depot": "boerse-live-depot-at",
+};
 export const belegIdFuerOesterreich = (id: string): string => {
   const m = id.match(/^(.*?)-(?:depot|sparplan)(?:-gold)?-at$/);
   const de = m ? `${m[1]}-depot` : id;
@@ -195,6 +205,7 @@ export const belegIdFuerOesterreich = (id: string): string => {
 export const zusatzZeilen = (
   beleg: AnbieterBelegeJeDepot | undefined,
   zusatz: (typeof DEPOT_ZUSATZ)[string] | undefined,
+  at = false,
 ): { zeilen: Zeile[]; punkte: number; max: number } => {
   const zeilen: Zeile[] = [];
   let punkte = 0;
@@ -203,7 +214,9 @@ export const zusatzZeilen = (
     const b = beleg?.[z.key];
     const zeigt = zusatz?.[z.key];
     const ohneBeleg = !b && !zeigt?.quelle && z.key !== "sitz";
-    const e: PunktWert = b ? { wert: b.wert, anteil: b.anteil } : ohneBeleg ? OHNE_BELEG : (zeigt ?? OHNE_ZUSATZ);
+    // Österreich-Liste, Sitz in Österreich: der Beleg trägt Wert und Anteil für Österreich (`wertAt`, `anteilAt`).
+    const sitzAt = at && z.key === "sitz" && b?.anteilAt !== undefined;
+    const e: PunktWert = b ? { wert: sitzAt ? (b.wertAt ?? b.wert) : b.wert, anteil: sitzAt ? (b.anteilAt as number) : b.anteil } : ohneBeleg ? OHNE_BELEG : (zeigt ?? OHNE_ZUSATZ);
     const gw = ZUSATZ_GEWICHT[z.key];
     max += gw;
     punkte += (e.anteil ?? 0) * gw;
@@ -214,7 +227,7 @@ export const zusatzZeilen = (
         : z.key === "sitz"
           ? { text: "Rechtsname der depotführenden Bank" }
           : null;
-    zeilen.push({ gruppe: "kosten", kriterium: z.label, wert: e.wert, punkte: (e.anteil ?? 0) * gw, max: gw, quelle });
+    zeilen.push({ gruppe: "kosten", kriterium: at && z.key === "sitz" ? SITZ_LABEL_AT : z.label, wert: e.wert, punkte: (e.anteil ?? 0) * gw, max: gw, quelle });
   }
   return { zeilen, punkte, max };
 };
@@ -298,7 +311,7 @@ export const depotRechenweg = (
     max: 0,
     quelle: finanzfluss(),
   });
-  const zus = zusatzZeilen(beleg, zusatz);
+  const zus = zusatzZeilen(beleg, zusatz, land.at);
   zeilen.push(...zus.zeilen);
   kMax += zus.max;
   kSumme += zus.punkte;

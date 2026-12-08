@@ -12,6 +12,9 @@
  *   sitz_bank, sitz_ort, sitz_url, sitz_de (ja oder nein), sitz_stand (optional, sonst service_stand), sitz_zitat   Sitz der depotführenden Bank
  * Die Vault-Tabelle nutzt die Spaltennamen handelsplaetze_* und sitz_in_de_neu (siehe ALIAS) und Zellen in Anführungszeichen wie CSV. Ist der Anteil der Handelsplätze leer,
  * aber die Zählung je Region steht da, rechnet das Skript die Stufe nach der Regel aus der Zählung (`stufeAusZaehlung`); ohne Zählung bleibt der Wert offen.
+ * Österreich (SEO117): Spalte handelsplaetze_anteil_inland1 (nur Zeilen österreichischer Banken, Inland zählt ab 1 Platz, es gibt nur die Wiener Börse) ersetzt den Anteil der
+ * Handelsplätze; Spalte sitz_in_at (ja) trägt für die Österreich-Listen `wertAt` und `anteilAt` ein (dort zählt eine depotführende Bank in Deutschland oder Österreich).
+ * Eine Zeile mit nur Sitz-Spalten ergänzt einen vorhandenen Beleg derselben Datei-ID, sie ersetzt ihn nicht (Reihenfolge der Dateien: erst Deutschland, dann Österreich).
  * Stand als 2026-12-08 oder 08.12.2026. Mehrere Adressen in einer Zelle trennt „ ; “, in die Tabelle kommt die erste.
  *
  * Übernommen wird nur, was belegt ist: Adresse und Stand vorhanden, Anteil eine Zahl von 0 bis 1, Wert beginnt nicht mit „offen“. Alles andere bleibt offen und
@@ -105,7 +108,8 @@ for (const datei of dateien) {
     if (!id) continue;
     const e = (belege[id] ??= {});
 
-    const hp = { wert: text(r.hp_wert), anteil: zahl(r.hp_anteil_neu) ?? (text(r.hp_anteil_neu) === "" ? stufeAusZaehlung(r.hp_wert) : null), url: url(r.hp_url), stand: stand(r.hp_stand) };
+    const anteilHp = text(r.handelsplaetze_anteil_inland1) !== "" ? r.handelsplaetze_anteil_inland1 : r.hp_anteil_neu;
+    const hp = { wert: text(r.hp_wert), anteil: zahl(anteilHp) ?? (text(anteilHp) === "" ? stufeAusZaehlung(r.hp_wert) : null), url: url(r.hp_url), stand: stand(r.hp_stand) };
     if (hp.wert && hp.url && hp.stand && hp.anteil !== null && !/^offen/i.test(hp.wert)) {
       e.handelsplaetze = { ...hp, ...(text(r.hp_zitat) ? { zitat: text(r.hp_zitat) } : {}) };
       nHp++;
@@ -121,13 +125,17 @@ for (const datei of dateien) {
     const sitzStand = stand(r.sitz_stand) || stand(r.service_stand) || stand(r.hp_stand);
     if ((de === "ja" || de === "nein") && text(r.sitz_bank) && url(r.sitz_url) && sitzStand) {
       const ort = text(r.sitz_ort) ? `, ${text(r.sitz_ort)}` : "";
-      e.sitz = {
+      const imInland = text(r.sitz_in_at).toLowerCase() === "ja";
+      const neu = {
         wert: de === "ja" ? `ja, depotführende Bank ${text(r.sitz_bank)}${ort}` : `nein, depotführende Bank ${text(r.sitz_bank)}${ort}`,
         anteil: de === "ja" ? 1 : 0,
         url: url(r.sitz_url),
         stand: sitzStand,
         ...(text(r.sitz_zitat) ? { zitat: text(r.sitz_zitat) } : {}),
+        ...(imInland && de === "nein" ? { wertAt: `ja, depotführende Bank ${text(r.sitz_bank)}${ort}`, anteilAt: 1 } : {}),
       };
+      // Ein Beleg aus einer früheren Datei bleibt, die Österreich-Angabe kommt dazu.
+      e.sitz = e.sitz ? { ...e.sitz, ...(neu.anteilAt !== undefined ? { wertAt: neu.wertAt, anteilAt: neu.anteilAt } : {}) } : neu;
       nSitz++;
     } else offen.push(`${id} Sitz: ${text(r.sitz_bank) || "leer"}`);
 

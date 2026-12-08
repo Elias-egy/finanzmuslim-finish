@@ -18,7 +18,8 @@ export type PunktWert = { wert: string; anteil: number | null; quelle?: string }
  * Eintrag in `ANBIETER_BELEGE` (`src/data/anbieterBelege.ts`, erzeugt aus der Beleg-Tabelle mit `scripts/anbieter-belege-uebernehmen.mjs`), gilt er statt des Werts
  * unten und die Quelle-Spalte zeigt Adresse und Stand. `anteil` wie bei `PunktWert` (0 bis 1, null = nicht belegt).
  */
-export type AnbieterBeleg = { wert: string; anteil: number | null; url: string; stand: string; zitat?: string };
+/** `wertAt` und `anteilAt` (nur beim Sitz): was in den Österreich-Listen gilt, wenn der Sitz der depotführenden Bank in Österreich liegt (dort zählt Deutschland oder Österreich). */
+export type AnbieterBeleg = { wert: string; anteil: number | null; url: string; stand: string; zitat?: string; wertAt?: string; anteilAt?: number };
 export type AnbieterBelegeJeDepot = Partial<Record<"handelsplaetze" | "kundenservice" | "sitz", AnbieterBeleg>>;
 
 export type DepotZusatz = {
