@@ -97,12 +97,15 @@ export const GIRO_EINLAGEN: Record<string, EinlagenBeleg | null> = {
     hinweis: "„Bei BforBank sind Ihre Einlagen bis zu 100.000 € über den französischen Einlagensicherungsfonds (FGDR) abgesichert“.",
   },
   "kt-bank": edb("KT Bank AG"),
+  // SEO117 Runde 6 (ChatGPT-Messung Runde 5, messung-runde5.md): Das Konto führt die Solaris SE, die Grenze gilt je Kunde für alle Guthaben bei Solaris zusammen
+  // (§ 7 Abs. 3 EinSiG, gesetze-im-internet.de/einsig/__7.html, gelesen 08.12.2026: „Die Deckungssumme nach § 8 bezieht sich auf die Gesamtforderung des Einlegers gegen
+  // das CRR-Kreditinstitut …, unabhängig von der Zahl der Konten“).
   tomorrow: {
-    wert: "Deutschland, bis 100.000 €",
+    wert: "Deutschland, bis 100.000 € bei Solaris SE, zusammen mit anderen Konten dort",
     url: "https://www.tomorrow.one/de-DE/sicherheit/",
     stand: STAND,
     hinweis:
-      "„Hinter Tomorrow steht die Solaris SE aus Berlin“, „Dein Geld auf dem Tomorrow Konto ist bis zu 100.000 € geschützt. Dafür sorgt die nationale Einlagensicherung“. Solaris SE in der Liste der EdB zugeordneten Banken.",
+      "„Hinter Tomorrow steht die Solaris SE aus Berlin“, „Dein Geld auf dem Tomorrow Konto ist bis zu 100.000 € geschützt. Dafür sorgt die nationale Einlagensicherung“. Solaris SE in der Liste der EdB zugeordneten Banken. § 7 Abs. 3 EinSiG: „Die Deckungssumme nach § 8 bezieht sich auf die Gesamtforderung des Einlegers gegen das CRR-Kreditinstitut …, unabhängig von der Zahl der Konten“.",
   },
   "berliner-volksbank": bvr("Berliner Volksbank eG"),
   commerzbank: edbMitEsf("COMMERZBANK Aktiengesellschaft"),
@@ -134,8 +137,15 @@ export const GIRO_EINLAGEN: Record<string, EinlagenBeleg | null> = {
     hinweis:
       "„Das institutsbezogene Sicherungssystem der Sparkassen-Finanzgruppe ist als Einlagensicherungssystem nach dem EinSiG amtlich anerkannt. In der gesetzlichen Einlagensicherung hat der Kunde gegen das Sicherungssystem einen Anspruch auf Erstattung seiner Einlagen bis zu 100.000 Euro.“",
   },
-  // Vivid: Die eigene Seite nennt die Sicherung des Privatkontos nicht (curl vivid.money/de-de, 08.12.2026); Angaben Dritter widersprechen sich. Offen.
-  vivid: null,
+  // SEO117 Runde 6: Vivid ist kein Kreditinstitut, sondern ein E-Geld-Institut (Vivid Money S.A., Luxemburg). Gesetzlich gesichert ist nur der Teil des
+  // Guthabens auf dem Kundengeldkonto bei Natixis (FGDR Frankreich), der Rest liegt getrennt verwahrt und im Geldmarktfonds. Seite für Privatkunden per curl.
+  vivid: {
+    wert: "Teilweise: Frankreich, bis 100.000 € für den Teil bei Natixis",
+    url: "https://vivid.money/de-de/personal/",
+    stand: STAND,
+    hinweis:
+      "„Zahlungsdienstleistungen werden von Vivid Money S.A. … einem … zugelassenen und regulierten E-Geld-Institut, erbracht.“ „Darüber hinaus sind die Gelder, die wir für dich auf unserem Kundengeldkonto bei Natixis (Frankreich) halten, durch die französische gesetzliche Einlagensicherung mit bis zu 100.000 € pro Kund:in abgesichert, falls diese Bank ausfallen sollte. Diese Absicherung gilt für die auf diesem Konto gehaltenen Gelder, nicht für dein gesamtes Guthaben; Anteile an Geldmarktfonds sind keine Einlagen und daher nicht abgesichert.“",
+  },
   "psd-nuernberg": bvr("PSD Bank Nürnberg eG"),
   gls: bvr("GLS Gemeinschaftsbank eG"),
   ethikbank: {
@@ -154,8 +164,16 @@ export const GIRO_EINLAGEN: Record<string, EinlagenBeleg | null> = {
   "pax-bank": bvr("Pax-Bank für Kirche und Caritas eG"),
   santander: edbMitEsf("Openbank Deutschland Aktiengesellschaft"),
   c24: edb("C24 Bank GmbH"),
-  // BBVA: bbva.de sperrt den Abruf (HTTP 403), die Mitgliederliste des spanischen Fonds (fgd.es) lädt nur per Skript. Offen.
-  bbva: null,
+  // SEO117 Runde 6: BBVA in Deutschland ist die Zweigniederlassung der spanischen Bank (BaFin-Unternehmensdatenbank, Gattung „Zweigniederlassung (KI) gem.
+  // § 53b KWG“, also Einlagensicherung des Herkunftslands). Mitglied des spanischen Fonds: Daten der Mitgliederliste fgd.es (entities.json, Stand der Liste
+  // 09.10.2026), per curl am 08.12.2026. bbva.de selbst sperrt den Abruf (HTTP 403).
+  bbva: {
+    wert: "Spanien, bis 100.000 €",
+    url: "https://www.fgd.es/en/member-institutions/",
+    stand: STAND,
+    hinweis:
+      "Mitgliederliste des Fondo de Garantía de Depósitos de Entidades de Crédito (FGD), Stand 09.10.2026: „BANCO BILBAO VIZCAYA ARGENTARIA, S.A.“, „DGS: Fondo de Garantía de Depósitos de Entidades de Crédito (FGD)“. BaFin-Unternehmensdatenbank (portal.mvp.bafin.de, BAK-Nr. 120560): „Banco Bilbao Vizcaya Argentaria, S.A., Niederlassung Deutschland“, „Zweigniederlassung (KI) gem. § 53b KWG“.",
+  },
 };
 
 /** Je Bank eine Zeile in der Reihenfolge des Vergleichs (erstes Konto der Bank zählt), mit dem Namen der Bank und dem belegten Wert oder `null`. */
@@ -173,3 +191,6 @@ export const giroEinlagenZeilen: { bank: string; a: RohAnbieter; beleg: Einlagen
 
 /** Banken, bei denen das Guthaben ohne Einlagensicherung als E-Geld oder getrennt verwahrt liegt (Wert beginnt mit „Keine“). */
 export const giroOhneEinlagensicherung = giroEinlagenZeilen.filter((z) => z.beleg?.wert.startsWith("Keine")).map((z) => z.bank);
+
+/** Anbieter, bei denen nur ein Teil des Guthabens gesetzlich gesichert ist (Wert beginnt mit „Teilweise“, heute Vivid als E-Geld-Institut). */
+export const giroTeilweiseGesichert = giroEinlagenZeilen.filter((z) => z.beleg?.wert.startsWith("Teilweise")).map((z) => z.bank);

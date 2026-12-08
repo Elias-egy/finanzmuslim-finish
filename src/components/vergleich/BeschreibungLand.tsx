@@ -1158,7 +1158,8 @@ const edelmetalleAt = (liste: LandVergleich, land: Land): Block => {
       inhalt: (
         <>
           {/* Aus der Einleitung von VergleichEdelmetalle.tsx, ohne „Silber“: In Österreich zählt nur Gold (oesterreich.ts, LandWahl.test.tsx). */}
-          <RText>Gold kaufst du im Depot als Wertpapier, das physisch hinterlegt ist: Hinter jedem Anteil liegen Barren im Tresor.</RText>
+          {/* SEO117 Runde 6: „gold kaufen österreich“ 320 (Semrush Growth Actions, Update content 23) als natürlicher Satzanfang. */}
+          <RText>Gold kaufen in Österreich geht auch im Depot, als Wertpapier, das physisch hinterlegt ist: Hinter jedem Anteil liegen Barren im Tresor.</RText>
           <RText>
             So ein Papier heißt Gold-ETC. Du kaufst und verkaufst es wie eine Aktie, an jedem Börsentag. Einen Tresor oder einen Händler
             brauchst du nicht.
@@ -1293,6 +1294,13 @@ const edelmetalleAt = (liste: LandVergleich, land: Land): Block => {
       antwort:
         "Dazu geben wir keine Empfehlung ab, das wäre Anlageberatung. Was sich sagen lässt: Gold wirft nichts ab, es zahlt keine Miete und keinen Gewinn. Es ist ein Wertspeicher, kein Einkommen. Und auf den Bestand fällt jedes Jahr Zakat an.",
     },
+    /* SEO117 Runde 6: „als deutscher gold in österreich kaufen“ 90 (KD 22, Growth Actions Update content 23). Antwort nur, was wir geprüft haben:
+       diese Liste gilt für Wohnsitz in Österreich, die deutsche Liste steht unter /vergleich/edelmetalle. */
+    {
+      frage: "Kann ich als Deutscher Gold in Österreich kaufen?",
+      antwort:
+        "Die Depots auf dieser Seite haben wir für einen Wohnsitz in Österreich geprüft. Wohnst du in Deutschland, stehen deine Depots für Gold-ETCs im deutschen Edelmetall-Vergleich, mit derselben Nummer 1, dem Gold-ETC der Royal Mint.",
+    },
     reihenfolgeFrageAt(`Zuerst stehen die Depots, bei denen du unsere Nummer 1 bei Gold kaufen kannst. Dann besteht die Note je zur Hälfte aus Halal-Anlagen und aus den Kosten pro Kauf. Im Halal-Teil zählt zur Hälfte, wie viele der Gold-ETCs wir beim Anbieter einzeln belegt haben, und zur Hälfte, wie viele Halal-ETFs und Sukuk du im selben Depot bekommst. Platz 1 bekommt kein Depot, das dir ab Start einen Kredit einräumt. ${AT_RECHNUNG_SATZ} ${UNABHAENGIG_SATZ}`),
   ];
 
@@ -1363,8 +1371,8 @@ const sparplanAt = (liste: LandVergleich, land: Land): Block => {
             Nicht jeder Halal-ETF darf in Österreich verkauft werden. Wir zählen nur ETFs, bei denen der Herausgeber Österreich als
             zugelassenes Land nennt.
           </RText>
-          {/* Wortgleich aus den Fragen von VergleichAbgeleitet.tsx („Kann ich jeden Halal-ETF als Sparplan besparen?“). */}
-          <RText>Ob ein bestimmter ETF auch als Sparplan geht, zeigt dir der Anbieter beim Anlegen des Sparplans.</RText>
+          {/* Antwort auf die Frage aus VergleichAbgeleitet.tsx („Kann ich jeden Halal-ETF als Sparplan besparen?“); SEO117 Runde 6: „etf sparplanfähig“ 70 (Semrush Growth Actions, Update content 5). */}
+          <RText>Ob ein ETF sparplanfähig ist, zeigt dir der Anbieter beim Anlegen des Sparplans.</RText>
           <RH3>Kein Kredit</RH3>
           <RText>Lehne Zinsen und Kredit ab, wo der Broker sie anbietet.</RText>
         </>

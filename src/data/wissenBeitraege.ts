@@ -56,7 +56,7 @@ export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "depot-eroeffnen", name: "Depot eröffnen 2026: Schritt für Schritt ohne Zinsen", motiv: "handy", desc: "Sieh in fünf Schritten, wie du ein Depot eröffnest und was du je Depot auslässt, damit dein Guthaben ohne Zinsen bleibt.", thema: "Investieren", datum: "8. Dezember 2026" },
   { slug: "kinderdepot", name: "Kinderdepot 2026: Geld fürs Kind anlegen ohne Zinsen", motiv: "etf", desc: "Sieh, bei welchen Depots dein Kind ohne Zinsen spart und wie du sein Kinderdepot eröffnest.", thema: "Investieren", datum: "8. Dezember 2026" },
   // SEO106 B7: „s-broker-vs-trade-republic“ zurückgestellt, Eintrag in src/data/zurueckgestellt.ts.
-  { slug: "halal-aktien", name: "Halal Aktien in 2026: der komplette Guide mit Liste", motiv: "aktienPruefen", desc: "Sieh, welche Aktien laut Musaffa halal sind, wie du selbst prüfst und wo du sie ohne Zinsen kaufst.", thema: "Investieren", datum: "8. Dezember 2026" },
+  { slug: "halal-aktien", name: "Halal Aktien in 2026: der komplette Guide mit Liste", motiv: "aktienPruefen", desc: "Sieh, welche Aktien nach der Prüfung von Musaffa halal sind, wie du selbst prüfst und wo du sie ohne Zinsen kaufst.", thema: "Investieren", datum: "8. Dezember 2026" },
   { slug: "sind-aktien-halal", name: "Sind Aktien haram? Der komplette Guide 2026", motiv: "aktienPruefen", desc: "Sieh, wann Aktien halal sind und wer das für dich prüft. Rechne, was 100 € im Monat im Halal ETF gebracht hätten.", thema: "Investieren", pfad: "/blog/sind-aktien-haram", datum: "8. Dezember 2026" },
   { slug: "halal-gold-kaufen", name: "Ist Gold haram? Halal Gold kaufen 2026: 5 Wege im Vergleich", motiv: "gold", desc: "Kauf Gold richtig: Händler, online oder Sparplan.", thema: "Investieren", datum: "8. Dezember 2026" },
   { slug: "goldsparplan", name: "Goldsparplan 2026: sinnvoll und halal? Gold-ETC im Sparplan, 5 Depots", motiv: "gold", desc: "Sieh, wie du jeden Monat Gold als Gold-ETC im Depot oder beim Händler sparst, mit Kosten und Steuer.", thema: "Investieren", datum: "8. Dezember 2026" },
@@ -81,7 +81,7 @@ export const wissenBeitraege: WissenBeitrag[] = [
 
   { slug: "zakat", name: "Zakat in 2026: was es ist, wer zahlt, wie viel und an wen", motiv: "zakat", desc: "Sieh, wer Zakat zahlt, wie viel es ist und an wen sie geht.", thema: "Pflichten", datum: "8. Dezember 2026" },
   { slug: "spenden-im-islam", name: "Spenden im Islam 2026: was Sadaqa ist und wie viel du gibst", motiv: "zakat", desc: "Sieh, was Sadaqa ist und wie viel du freiwillig gibst.", thema: "Pflichten", datum: "8. Dezember 2026" },
-  { slug: "zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien, ETFs und Krypto 2026: So rechnest du", motiv: "zakat", desc: "Rechne aus, was dein Depot an Zakat kostet.", thema: "Pflichten", datum: "6. Dezember 2026" },
+  { slug: "zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien, ETFs und Krypto 2026: So rechnest du", motiv: "zakat", desc: "Rechne aus, was dein Depot an Zakat kostet.", thema: "Pflichten", datum: "8. Dezember 2026" },
   { slug: "nisab", name: "Nisab 2026: ab welchem Vermögen Zakat fällig wird", motiv: "nisab", desc: "Sieh, ab welchem Vermögen Zakat fällig wird.", thema: "Pflichten", datum: "8. Dezember 2026" },
   { slug: "erbe", name: "Islamisches Erbrecht: was in Deutschland zählt", motiv: "erbe", desc: "Sieh, was beim Erbe zählt und wie du ein Testament nach deutschem Recht schreibst.", thema: "Pflichten", datum: "8. Dezember 2026" },
 ];

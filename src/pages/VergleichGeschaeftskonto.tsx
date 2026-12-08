@@ -106,7 +106,9 @@ const alternativenFrage = () => {
   const gratis = vorn.every((a) => a.werte.kontofuehrung === "0 €");
   return {
     frage: "Welche Alternativen gibt es zu Kontist und Qonto?",
-    antwort: `${tarife("kontist").length} Tarife von Kontist und ${tarife("qonto").length} von Qonto stehen in unserem Vergleich${ab0("kontist") && ab0("qonto") ? ", jeweils der kleinste für 0 € im Monat" : ""}. Vorn liegen ${geschaeftsName(eins)} und ${geschaeftsName(zwei)}${gratis ? ", beide mit 0 € Kontoführung" : ""}${zinsfrei ? ", ohne Zinsen aufs Guthaben" : ""}. ${geschaeftsName(eins)} ist für ${fuerWen(eins)}, ${geschaeftsName(zwei)} für ${fuerWen(zwei)}.`,
+    // SEO117 Runde 6 (Semrush On Page SEO Checker, vergleich-geschaeftskonto: „qonto alternative“ und „kontist alternative“ fehlten wortgleich im Text):
+    // beide Wörter im ersten Satz der Antwort, Zahlen weiter aus den Daten.
+    antwort: `Als Kontist Alternative oder Qonto Alternative liegen in unserem Vergleich ${geschaeftsName(eins)} und ${geschaeftsName(zwei)} vorn${gratis ? ", beide mit 0 € Kontoführung" : ""}${zinsfrei ? ", ohne Zinsen aufs Guthaben" : ""}. ${geschaeftsName(eins)} ist für ${fuerWen(eins)}, ${geschaeftsName(zwei)} für ${fuerWen(zwei)}. Daneben stehen ${tarife("kontist").length} Tarife von Kontist und ${tarife("qonto").length} von Qonto im Vergleich${ab0("kontist") && ab0("qonto") ? ", jeweils der kleinste für 0 € im Monat" : ""}.`,
   };
 };
 

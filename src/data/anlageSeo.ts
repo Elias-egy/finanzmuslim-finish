@@ -193,6 +193,35 @@ export const seoBeschreibung = (a: Anlage): string => {
   );
 };
 
+/**
+ * SEO117 Runde 6 (Semrush Growth Actions, Update content 9 und 25, Vault data/seo/seo117/semrush-growth-actions.md): Wörter, mit denen Leser die Anlage
+ * suchen und die auf der Seite bisher nicht wortgleich standen, als ein Satz aus den Daten unter dem Antwortsatz.
+ * - iShares MSCI World Islamic: „msci world islamic etf“ 110 (KD 15), „msci world islamic“ 320 (Write content 1, gehört nach funnel-landkarte.md dieser
+ *   Seite). Index: justETF-Profil IE00B27YCN58, „bildet den MSCI World Islamic Index nach“ (abgerufen 08.12.2026); Größe und Auflage aus halalAnlagen.ts.
+ * - WisdomTree Physical Gold: „wisdomtree gold“ 140 (KD 17); die Seite verlinkt die anderen Gold-ETCs von WisdomTree aus der Datenbank,
+ *   „wisdomtree physical swiss gold“ (260) bleibt Hauptwort der eigenen Seite.
+ * Kein Halal-Urteil: nur Index, Größe und welche Produkte es gibt.
+ */
+export type AnlageZusatz = { satz: string; geschwister: Anlage[] };
+export const anlageZusatz = (a: Anlage): AnlageZusatz | null => {
+  if (a.slug === "ishares-msci-world-islamic") {
+    const aktien = halalAnlagen.filter((x) => x.kategorie === "aktien" && x.groesseSortierwert !== undefined);
+    const groesster = aktien.every((x) => (x.groesseSortierwert ?? 0) <= (a.groesseSortierwert ?? 0));
+    return {
+      satz: `Der ${H1NAME[a.slug]} bildet den MSCI World Islamic Index nach. Dieser MSCI World Islamic ETF ist seit dem ${a.auflage} am Markt${
+        groesster && a.groesse ? ` und mit ${a.groesse} Fondsvolumen der größte Halal ETF auf Aktien in unserer Datenbank` : ""
+      }.`,
+      geschwister: [],
+    };
+  }
+  if (a.slug === "wisdomtree-physical-gold") {
+    const gold = halalAnlagen.filter((x) => x.anbieter === "WisdomTree" && x.kategorie === "gold" && x.zertifizierer.startsWith("Al-Qalam"));
+    if (gold.length < 2) return null;
+    return { satz: `WisdomTree Gold gibt es in unserer Datenbank als ${gold.length} ETCs mit Shariah-Prüfbericht:`, geschwister: gold };
+  }
+  return null;
+};
+
 /** Die H1: beginnt wie der Title mit dem Namen (SEO90); Krypto behält die Frage. */
 export const h1Text = (a: Anlage): string => {
   if (nameVorn(a)) {

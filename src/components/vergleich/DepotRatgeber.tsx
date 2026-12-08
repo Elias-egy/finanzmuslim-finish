@@ -47,6 +47,7 @@ import {
   depotSiegerSatz,
   vorteile,
 } from "@/data/depotRatgeber";
+import { etfListe as halalEtfListe, scalableNurPrimeSatz } from "@/data/halalEtfListe";
 import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { flatexWertHinweis } from "@/data/flatexHinweise";
@@ -210,8 +211,9 @@ export const DepotRatgeber = ({
       <RText>{KAUF_GESCHAEFT}</RText>
       <RText>{KAUF_FINANZEN}</RText>
       <RText>
-        Am einfachsten ist ein Halal-ETF. Dort hat ein Scharia-Gremium die Firmen schon geprüft, du kaufst mit einem Klick viele
-        auf einmal. Wie du eine einzelne Aktie selbst prüfst, steht im Beitrag{" "}
+        {/* SEO117 Runde 6: „scharia konforme“ (Semrush On Page SEO Checker, vergleich-depot, Semantik) als „Scharia-konforme Firmen“; „scharia-konforme etfs“ bleibt Nebenwort von /blog/halal-etf. */}
+        Am einfachsten ist ein Halal-ETF. Er kauft nur Scharia-konforme Firmen, die ein Gremium schon geprüft hat, und du kaufst mit einem
+        Klick viele auf einmal. Wie du eine einzelne Aktie selbst prüfst, steht im Beitrag{" "}
         <Link to="/blog/sind-aktien-haram" className="font-semibold text-primary hover:underline">
           {beitragName("/blog/sind-aktien-haram")}
         </Link>
@@ -667,6 +669,10 @@ export const DepotRatgeber = ({
         kopf={["Depot", "Halal ETFs im Sparplan", "Sparplan ab"]}
         zeilen={sparplan.map((z) => [z.anbieter.name, `${z.auf} von ${sparplanVon}`, z.ab ?? "–"])}
       />
+      {/* SEO117 Runde 6: Sparplan bei Scalable Capital nur für PRIME+ belegt (halalEtfListe.ts, scalableNurPrimeSatz). */}
+      {sparplan.some((z) => z.anbieter.name === "Scalable Capital") && scalableNurPrimeSatz(halalEtfListe) && (
+        <RText>{scalableNurPrimeSatz(halalEtfListe)}</RText>
+      )}
 
       {sieger && (
         <>

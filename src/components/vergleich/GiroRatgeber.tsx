@@ -25,7 +25,7 @@ import { KiFragen, kiEintraege } from "./KiFragen";
 import { ZinsCheckBlock, zinsCheckEintrag } from "./ZinsCheckBlock";
 import { FaqAntwort } from "./FaqAntwort";
 import { giroKiFragen } from "@/data/kiFragen";
-import { giroEinlagenZeilen, giroOhneEinlagensicherung } from "@/data/giroEinlagensicherung";
+import { giroEinlagenZeilen, giroOhneEinlagensicherung, giroTeilweiseGesichert } from "@/data/giroEinlagensicherung";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import {
   altersGrenze,
@@ -294,8 +294,9 @@ export const GiroRatgeber = ({
           <>
             <RH2 id="islamisches-girokonto">Islamisches Girokonto: KT Bank oder normales Girokonto ohne Zinsen?</RH2>
             <RText>
-              Ein islamisches Girokonto führt in Deutschland nur die KT Bank, sie beschreibt sich selbst als Bank mit islamkonformem Geschäftsmodell. Ein normales Girokonto
-              ohne Guthabenzinsen hat zum Beispiel {nr1.name}, vorn in unserem Vergleich.
+              {/* SEO117 Runde 6: „islamisches konto eröffnen“ (Checker, Semantik); nur eine islamische Bank (Regelbuch seo-und-blog, Nie 03.12.). */}
+              Ein islamisches Girokonto führt in Deutschland nur die KT Bank, sie beschreibt sich selbst als Bank mit islamkonformem Geschäftsmodell. Willst du ein islamisches Konto
+              eröffnen, geht das beim Girokonto also nur dort. Ein normales Girokonto ohne Guthabenzinsen hat zum Beispiel {nr1.name}, vorn in unserem Vergleich.
             </RText>
             <RText>Was im Alltag anders ist, zeigt die Tabelle.</RText>
             <RTabelle
@@ -345,7 +346,8 @@ export const GiroRatgeber = ({
         punkte={[
           {
             titel: "Kontoführung",
-            text: `Der feste Preis im Monat. Bei ${giroOhneMindesteingangAnzahl} Konten ohne Zinsen ist er immer 0 €, bei vielen anderen nur mit Bedingung.`,
+            // SEO117 Runde 6: „monatliche gebühr“ (Semrush On Page SEO Checker, vergleich-girokonto, Semantik).
+            text: `Die monatliche Gebühr fürs Konto. Bei ${giroOhneMindesteingangAnzahl} Konten ohne Zinsen ist sie immer 0 €, bei vielen anderen nur mit Bedingung.`,
           },
           { titel: "Karten", text: "Girocard und Debitkarte kosten bei manchen Banken extra, oft ein bis zwei Euro im Monat." },
           { titel: "Bargeld", text: "Abheben an fremden Automaten und Einzahlen kosten bei vielen Konten eine Gebühr." },
@@ -486,7 +488,8 @@ export const GiroRatgeber = ({
       </RText>
       <RH3 id="bargeld">Bargeld abheben und einzahlen</RH3>
       <RText>
-        Abheben ist meist kein Problem. Bei {giroUnbegrenztAbheben} der {giroAnzahl} Konten hebst du unbegrenzt kostenlos ab,
+        {/* SEO117 Runde 6: „kostenlos geld abheben“ (Checker, Semantik), Zahl aus den Daten wie vorher. */}
+        Abheben ist meist kein Problem. Bei {giroUnbegrenztAbheben} der {giroAnzahl} Konten kannst du unbegrenzt kostenlos Geld abheben,
         bei vielen anderen einige Male im Monat.
       </RText>
       <RText>
@@ -805,8 +808,13 @@ export const GiroRatgeber = ({
       </RText>
 
       <RH2 id="girokonto-sicher">Wie sicher ist dein Girokonto?</RH2>
-      <RText>Dein Guthaben auf dem Girokonto ist wie bei jeder Bank in der EU bis 100.000 € gesetzlich abgesichert.</RText>
-      <RText>Geht die Bank pleite, bekommst du dein Geld bis zu dieser Summe zurück.</RText>
+      {/* SEO117 Runde 6 (ChatGPT-Messung Runde 5: Einleitung nicht pauschal): Grenze je Kunde und Bank, alle Konten bei derselben Bank zusammen (§ 7 Abs. 3 EinSiG),
+          E-Geld-Anbieter ohne oder nur mit teilweiser Sicherung stehen darunter aus den Daten. */}
+      <RText>Bei einer Bank in der EU ist dein Guthaben auf dem Girokonto bis 100.000 € gesetzlich abgesichert.</RText>
+      <RText>
+        Geht die Bank pleite, bekommst du dein Geld bis zu dieser Summe zurück. Die Grenze gilt je Bank für alle deine Konten dort zusammen, auch wenn du sie
+        über verschiedene Apps eröffnet hast.
+      </RText>
       {/* Quelle: https://www.gesetze-im-internet.de/einsig/__8.html (§ 8 Abs. 1 EinSiG, 100 000 Euro) und Richtlinie 2014/49/EU Art. 6
           (gleiche Deckungssumme in jedem EU-Land), https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32014L0049, gelesen 01.12.2026. */}
       <RText>
@@ -819,6 +827,13 @@ export const GiroRatgeber = ({
         <RText>
           {giroOhneEinlagensicherung.length === 1 ? "Eine Ausnahme ist" : "Ausnahmen sind"} {reihe(giroOhneEinlagensicherung)}. Dort gibt es keine
           Einlagensicherung, dein Geld wird getrennt vom Geld des Anbieters verwahrt.
+        </RText>
+      )}
+      {/* SEO117 Runde 6: Vivid ist ein E-Geld-Institut, gesichert ist nur der Teil bei der Partnerbank Natixis (Beleg in giroEinlagensicherung.ts). */}
+      {giroTeilweiseGesichert.length > 0 && (
+        <RText>
+          Bei {reihe(giroTeilweiseGesichert)} ist nur der Teil deines Guthabens gesetzlich gesichert, der bei der Partnerbank liegt. Den Rest verwahrt{" "}
+          {giroTeilweiseGesichert.length === 1 ? "der Anbieter" : "jeder Anbieter"} getrennt vom eigenen Geld.
         </RText>
       )}
       <RTabelle

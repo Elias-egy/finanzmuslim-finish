@@ -169,7 +169,7 @@ const WieText = () => (
       ]}
     />
     <RText>
-      Am Ausführungstag kauft das Depot für deinen Betrag Anteile. Reicht er nicht für einen ganzen Anteil, bekommst du einen
+      Am Ausführungstag kauft das Depot für deine monatliche Sparrate ETF-Anteile. Reicht sie nicht für einen ganzen Anteil, bekommst du einen
       Bruchteil.
     </RText>
     <RText>
@@ -190,8 +190,9 @@ const WieText = () => (
 const HalalEtfsText = () => (
   <>
     <RText>
-      In unserem Beitrag stehen {etfListe.length} Halal-ETFs und Fonds. Diese {ETF_MIT_SPARPLAN.length} davon kannst du als
-      Sparplan besparen, mit ihren Kosten und der Zahl der Depots, bei denen das geht.
+      {/* SEO117 Runde 6 (Semrush On Page SEO Checker, vergleich-etf-sparplan, Semantik „sparplanfähige etfs“, „monatliche sparraten“, „etf anteile“, „sparplan anlegen“). */}
+      In unserem Beitrag stehen {etfListe.length} Halal-ETFs und Fonds. Diese {ETF_MIT_SPARPLAN.length} davon sind sparplanfähige ETFs, mit ihren Kosten und der
+      Zahl der Depots, bei denen das geht.
     </RText>
     <RListe
       punkte={ETF_MIT_SPARPLAN.map(({ e, n, kosten }) => ({
@@ -204,7 +205,7 @@ const HalalEtfsText = () => (
       <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
         {beitragName("/blog/halal-etf")}
       </Link>
-      . Ob ein ETF bei deinem Depot als Sparplan geht, zeigt dir der Anbieter beim Anlegen.
+      . Ob ein ETF bei deinem Depot als Sparplan geht, zeigt dir der Anbieter, wenn du den Sparplan anlegst.
     </RText>
     {SPARPLAN_PHYSISCH > 0 && (
       <RText>

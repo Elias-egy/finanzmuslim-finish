@@ -166,7 +166,7 @@ const UnterDemRechner = () => (
       </p>
       <p className="mt-3 text-[15px] leading-[24px] text-muted-foreground">
         0,025 sind die 2,5 Prozent. Der Depotanteil ist bei langfristig gehaltenen Anteilen ein Viertel
-        des Depotwerts, beim Handel der volle Wert.
+        des Depotwerts, beim Handel der volle Wert. Das Viertel ist eine Schätzung der National Zakat Foundation aus Großbritannien.
       </p>
 
       <h3 className="mt-6 text-[17px] font-bold text-foreground">Ein Beispiel</h3>

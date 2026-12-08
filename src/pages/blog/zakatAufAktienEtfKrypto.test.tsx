@@ -40,7 +40,7 @@ describe("/blog/zakat-auf-aktien-etf-krypto", () => {
       meta: META,
       rubrik: "Depot",
       veroeffentlicht: "05.09.2026",
-      aktualisiert: "06.12.2026",
+      aktualisiert: "08.12.2026", // SEO117 Runde 6: Viertel als Schätzung mit Quelle
       jahrInH1: true,
     });
     expect(TITLE_TAG).not.toMatch(/2026/);
@@ -85,6 +85,7 @@ describe("/blog/zakat-auf-aktien-etf-krypto", () => {
     expect(t).toContain("Ein Viertel des Depotwerts, darauf 2,5 Prozent.");
     expect(t).toContain("2,5 Prozent auf den ganzen Depotwert.");
     expect(t).toContain("Das Viertel ist eine Näherung, kein feststehender Wert.");
+    expect(t).toContain("Die Schätzung kommt von der National Zakat Foundation in Großbritannien.");
     expect(t).toContain("2,5 Prozent sind ein Vierzigstel: Von vierzig Teilen gibst du einen ab");
     expect(t).not.toMatch(/30 Prozent|× 30 %/);
     const tabelle = c.querySelector("table")!;

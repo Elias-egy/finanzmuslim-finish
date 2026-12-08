@@ -71,7 +71,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Urteil des Gelehrten zu Aktien, Geschäftszweck der Firma und Umgang mit Geld und Schulden", quelle: H },
     { aussage: "Urteil des Gelehrten zu Zinsen auf dem Guthaben und zum Spenden der Zinsen", quelle: H },
     { aussage: "Urteil des Gelehrten zu Broker-Kredit (Margin) sowie zu Optionen, Futures und Swaps", quelle: H },
-    { aussage: "Die MSCI Islamic Indizes schließen Banken, Versicherungen und Alkohol aus", quelle: "Methodik der MSCI Islamic Index Series", url: "https://www.msci.com/index/methodology/latest/Islamic", stand: "03.11.2026" },
+    { aussage: "Die MSCI Islamic Indizes schließen Banken, Versicherungen, Alkohol und Glücksspiel aus", quelle: "Methodik der MSCI Islamic Index Series", url: "https://www.msci.com/index/methodology/latest/Islamic", stand: "08.12.2026" },
     { aussage: "Guthabenzins 0,00 Prozent im Jahr beim Depot der flatex Bank", quelle: "Formular der flatex Bank zu den Zinsen", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "06.12.2026" },
     { aussage: "Bei den iShares Islamic ETFs spendet der Fonds den kleinen unreinen Anteil selbst", quelle: "Verkaufsprospekt der iShares II plc vom 21.09.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf" },
     /* SEO117 Runde 3: Raten-Tabelle (Monatskurse) und Krypto-Zeile der Tabelle „Auf einen Blick“. */
@@ -281,6 +281,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Position des Gelehrten zu vollständigem Eigentum und zum Girokonto", quelle: H },
     { aussage: "Positionen des Gelehrten zu Mondjahr, Stichtag und früher oder später Zahlung", quelle: H },
     { aussage: "Position des Gelehrten zu Empfängern ohne Staat und zu falsch gegebener Zakat", quelle: H },
+    { aussage: "Ein Viertel des Kurswerts als Schätzung für langfristig gehaltene Aktien, geprüft an den Bilanzen der FTSE 100", quelle: "National Zakat Foundation, Zakat on shares", url: "https://nzf.org.uk/knowledge/zakat-on-shares/", stand: "08.12.2026" },
   ],
   "nisab": [
     { aussage: "Position des Gelehrten zu Nisab in Gold und Silber und zu den Rechtsschulen", quelle: H },

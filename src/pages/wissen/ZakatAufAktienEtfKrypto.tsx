@@ -39,7 +39,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const EDELMETALLE = "/vergleich/edelmetalle";
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Der Wert von einem Viertel für langfristig gehaltene Anteile ist eine Näherung, kein feststehender Wert. Die Zahlen in den Beispielen sind erfunden.";
 const TABELLE_KLASSE =
@@ -288,7 +288,14 @@ const ZakatAufAktienEtfKrypto = () => (
             8.000 €, und darauf 200 € Zakat.
           </p>
           <p>Derselbe Depotwert, zwei Bemessungen. Die Absicht entscheidet, nicht die Höhe.</p>
+          {/* SEO117 Runde 6 (ChatGPT-Messung Runde 5: 25-Prozent-Ansatz als Schätzmethode mit Quelle): National Zakat Foundation (UK), „Zakat on shares“,
+              nzf.org.uk/knowledge/zakat-on-shares/, gelesen 08.12.2026: „we recommend 25% of the market value as a suitable proxy … established by reviewing the
+              balance sheets of the FTSE 100 companies. 66 out of 100 had net Zakatable assets below 25%“, „Approved by Mufti Amjad 8th August 2023“. */}
           <p>Das Viertel ist eine Näherung, kein feststehender Wert. Wer es genauer will, liest die Bilanz der Firma und rechnet den Anteil selbst aus.</p>
+          <p>
+            Die Schätzung kommt von der National Zakat Foundation in Großbritannien. Sie hat die Bilanzen der 100 größten britischen Firmen geprüft, bei 66 lag der zakatpflichtige
+            Anteil unter 25 Prozent.
+          </p>
           <p>Bei einem breiten ETF mit hunderten Positionen ist das nicht machbar, deshalb rechnet unser Zakat Rechner dort mit der Näherung.</p>
           <p>Im Zweifel nimmst du die höhere Bemessung. Zu viel gegeben zu haben ist der kleinere Fehler.</p>
           <p>Und wer wechselt, sollte es nicht jedes Jahr neu tun: eine Absicht, ein Weg, dabei bleiben.</p>

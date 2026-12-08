@@ -496,11 +496,15 @@ const HalalInvestieren = () => (
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
           <p>
-            Halal investieren heißt: Du legst dein Geld so an, wie es der Islam erlaubt. Manche sagen islamkonform investieren oder islamisch investieren, gemeint ist dasselbe.
+            Halal investieren heißt: Du legst dein Geld nach den islamischen Prinzipien an. Manche sagen islamkonform investieren oder islamisch investieren, gemeint ist dasselbe.
           </p>
           {/* SEO117 R1: „als muslim investieren“, „zinsfrei investieren“ (Landkarte 1c, 4; unter der Semrush-Schwelle). */}
           <p>Willst du als Muslim investieren, investierst du zinsfrei: Dein Gewinn kommt aus echten Geschäften, nicht aus Zinsen.</p>
           <p>{KAUF_GESCHAEFT}</p>
+          {/* SEO117 Runde 6 (Semrush On Page SEO Checker, halal-investieren, Semantik „alkohol glücksspiel“, „islamischen prinzipien“): Beleg MSCI Islamic Index Series
+              Methodology, December 2025 (msci.com/index/methodology/latest/Islamic, gelesen 08.12.2026), Business Activity Screening: „Alcohol“, „Gambling / Casino:
+              owners and operators of casinos and gaming facilities, including companies providing lottery and betting services“. Kein Halal-Urteil, nur was der Index ausschließt. */}
+          <p>Bei Halal ETFs auf einen MSCI Islamic Index fallen neben Alkohol auch Firmen mit Glücksspiel weg, etwa Casinos, Lotto und Sportwetten.</p>
           <p>{KAUF_FINANZEN}</p>
           <p>{ZINS_RIBA} Darum zählt auch, wo dein Geld liegt, solange es noch nicht angelegt ist.</p>
           <p>{DEPOT_HALAL_SATZ}</p>

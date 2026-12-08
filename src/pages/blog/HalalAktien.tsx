@@ -124,7 +124,7 @@ export const DATEN_AUSSAGEN = {
  */
 export const TITEL = "Halal Aktien in 2026: der komplette Guide mit Liste";
 export const TITLE_TAG = "Halal Aktien: der komplette Guide mit Liste";
-export const META = `Halal Aktien: ${AUSZUG_ANZAHL} Namen aus meiner Liste mit Prüfung laut Musaffa, wie du Aktien prüfst und das Depot, das ohne Zinsen aufs Guthaben läuft, ab Order ${ORDER_NR_EINS}.`;
+export const META = `Halal Aktien: ${AUSZUG_ANZAHL} Namen aus meiner Liste mit Prüfung von Musaffa, wie du Aktien prüfst und das Depot, das ohne Zinsen aufs Guthaben läuft, ab Order ${ORDER_NR_EINS}.`;
 
 export const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -153,7 +153,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Gibt es einen Katalog der Aktien, die man nach dem Islam kaufen kann?",
     antwort: [
-      `Ja, meine Liste: ${LISTE_ANZAHL} bekannte Aktien, einzeln geprüft laut Musaffa, Stand ${PRUEFSTAND}.`,
+      `Ja, meine Liste: ${LISTE_ANZAHL} bekannte Aktien, einzeln geprüft von Musaffa, Stand ${PRUEFSTAND}.`,
       <>
         Als Fonds stehen {FONDS_ANZAHL} Aktienfonds auf einer eigenen Seite, mit ISIN, Kosten und dem Nachweis, den wir dazu gefunden haben: <TL to="/halal-anlagen">Halal Anlagen Datenbank</TL>.
       </>,
@@ -165,7 +165,7 @@ export const FRAGEN: Frage[] = [
       <>
         Kostenlos hier: <TL to={FREEBIE_SEITE}>{FREEBIE_ANKER}</TL>.
       </>,
-      `In dieser Halal Aktien Liste stehen alle ${LISTE_ANZAHL} Namen mit dem Ergebnis von Musaffa, Stand ${PRUEFSTAND}.`,
+      `In dieser Liste stehen alle ${LISTE_ANZAHL} Namen mit dem Ergebnis von Musaffa, Stand ${PRUEFSTAND}.`,
     ],
   },
   {
@@ -284,7 +284,7 @@ const HalalAktien = () => (
               <strong>Zwei Schritte je Firma:</strong> nach einem Gelehrten zählt erst das Geschäft, dann wie die Firma mit Geld umgeht.
             </li>
             <li>
-              <strong>Meine Liste:</strong> {LISTE_ANZAHL} Aktien, einzeln geprüft laut Musaffa, Stand {PRUEFSTAND}. Hier siehst du {AUSZUG_ANZAHL} davon.
+              <strong>Meine Liste:</strong> {LISTE_ANZAHL} Aktien, einzeln geprüft von Musaffa, Stand {PRUEFSTAND}. Hier siehst du {AUSZUG_ANZAHL} davon.
             </li>
             <li>
               <strong>Schon geprüft:</strong> {FONDS_ANZAHL} Aktienfonds mit Nachweis, der günstigste kostet {FONDS_AB_TEXT} Prozent im Jahr, bei 10.000&nbsp;€ also {euro(FONDS_AB * 100)}.
@@ -334,8 +334,8 @@ const HalalAktien = () => (
           <RuhigeTabelle
             merkmalTitel="Aktie"
             kompakt
-            beschriftung={`Auszug aus meiner Liste der ${LISTE_ANZAHL} Halal Aktien: Rang, Aktie, Kürzel, bekannt für und Prüfung laut Musaffa`}
-            spalten={["Rang", "Kürzel", "Bekannt für", "Prüfung laut Musaffa, Stand"]}
+            beschriftung={`Auszug aus meiner Liste der ${LISTE_ANZAHL} Aktien: Rang, Aktie, Kürzel, bekannt für und Prüfung von Musaffa`}
+            spalten={["Rang", "Kürzel", "Bekannt für", "Prüfung von Musaffa, Stand"]}
             zeilen={AUSZUG.map((a) => ({ schluessel: a.ticker, merkmal: a.name, werte: [String(a.rang), a.ticker, a.bekanntFuer, `${a.status}, ${PRUEFSTAND}`] }))}
             quelle={`Halal-Screening: Musaffa-Einzelprüfung, Stand ${PRUEFSTAND}, Methodik auf Basis der AAOIFI-Kriterien. Auszug aus ${LISTE_ANZAHL} Aktien, Ränge 1 bis ${AUSZUG_ANZAHL} meiner Liste.`}
           />

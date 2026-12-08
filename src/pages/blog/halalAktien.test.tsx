@@ -126,7 +126,7 @@ describe("/blog/halal-aktien", () => {
     expect(AUSZUG.length).toBe(AUSZUG_ANZAHL);
     expect(LISTE_ANZAHL).toBe(100);
     const tabelle = abschnitt(c, H.liste.id).querySelector("table")!;
-    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Aktie", "Rang", "Kürzel", "Bekannt für", "Prüfung laut Musaffa, Stand"]);
+    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Aktie", "Rang", "Kürzel", "Bekannt für", "Prüfung von Musaffa, Stand"]);
     const zeilen = [...tabelle.querySelectorAll("tbody tr")];
     expect(zeilen.length).toBe(AUSZUG_ANZAHL);
     zeilen.forEach((r, i) => {
@@ -285,7 +285,7 @@ describe("/blog/halal-aktien", () => {
     const c = zeige();
     const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;
     const antworten = [...faq.querySelectorAll("h3")].map((h) => nb(h.parentElement!.textContent));
-    expect(antworten[0]).toContain(`${LISTE_ANZAHL} bekannte Aktien, einzeln geprüft laut Musaffa, Stand ${PRUEFSTAND}.`);
+    expect(antworten[0]).toContain(`${LISTE_ANZAHL} bekannte Aktien, einzeln geprüft von Musaffa, Stand ${PRUEFSTAND}.`);
     expect(antworten[1]).toContain(`alle ${LISTE_ANZAHL} Namen`);
     expect(antworten[3]).toContain(`bei ${NR1.name} kostet sie`);
     const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => {

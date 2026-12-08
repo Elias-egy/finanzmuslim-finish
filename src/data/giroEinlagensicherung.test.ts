@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GIRO_EINLAGEN, giroEinlagenZeilen, giroOhneEinlagensicherung } from "./giroEinlagensicherung";
+import { GIRO_EINLAGEN, giroEinlagenZeilen, giroOhneEinlagensicherung, giroTeilweiseGesichert } from "./giroEinlagensicherung";
 import { giroReihe } from "./giroRatgeber";
 
 /**
@@ -19,14 +19,18 @@ describe("Girokonto: Einlagensicherung je Bank (SEO117 R5)", () => {
       expect(b.url, haus).toMatch(/^https:\/\//);
       expect(b.stand, haus).toMatch(/^\d{2}\.\d{2}\.\d{4}$/);
       expect(b.hinweis.length, haus).toBeGreaterThan(20);
-      expect(b.wert, haus).toMatch(/^(Deutschland|Frankreich|Litauen|Schweden|Niederlande), bis 100\.000 €|^Keine, /);
+      expect(b.wert, haus).toMatch(/^(Teilweise: )?(Deutschland|Frankreich|Litauen|Schweden|Niederlande|Spanien), bis 100\.000 €|^Keine, /);
       expect(b.wert, haus).not.toMatch(/\blaut\b| – /);
     }
   });
 
-  it("offene Banken stehen leer, nicht geschätzt (Vivid, BBVA)", () => {
-    expect(GIRO_EINLAGEN.vivid).toBeNull();
-    expect(GIRO_EINLAGEN.bbva).toBeNull();
+  it("Runde 6: Vivid und BBVA mit Beleg (E-Geld teilweise gesichert, spanischer Fonds)", () => {
+    expect(GIRO_EINLAGEN.vivid?.wert).toMatch(/^Teilweise: Frankreich/);
+    expect(GIRO_EINLAGEN.vivid?.hinweis).toMatch(/E-Geld-Institut/);
+    expect(GIRO_EINLAGEN.bbva?.wert).toBe("Spanien, bis 100.000 €");
+    expect(GIRO_EINLAGEN.bbva?.hinweis).toMatch(/BANCO BILBAO VIZCAYA ARGENTARIA/);
+    expect(giroTeilweiseGesichert).toContain("Vivid");
+    expect(giroOhneEinlagensicherung).not.toContain("Vivid");
   });
 
   it("E-Geld-Konten ohne Einlagensicherung werden genannt", () => {

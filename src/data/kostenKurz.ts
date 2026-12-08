@@ -54,7 +54,10 @@ export const KOSTEN_KURZ: Record<string, Record<string, string>> = {
   "pax-bank-online-brokerage": { orderkosten: "ab 10€" },
   "revolut-standard": { orderkosten: "ab 1€" },
   "santander-wertpapierdepot": { orderkosten: "ab 7,90€" },
-  "scalable-capital-free-broker": { orderkosten: "0,99€, ETF-Kauf ab 250€: 0€" },
+  // SEO117 Runde 6 (Prüfung Runde 5 A): 0 € ab 250 € gilt nur für ETFs von Amundi, iShares, Vanguard und Xtrackers (de.scalable.capital/trading-gebuehren,
+  // 08.12.2026: „FREE: 0 € für Käufe von PRIME ETFs (alle ETFs von Amundi, iShares, Vanguard, Xtrackers) ab 250 € Volumen, 0,99 € für sonstige Trades“).
+  // Die Halal ETFs von Invesco, HSBC und Saturna kosten 0,99 €. Die Kurzform sagt darum „manche ETFs“, der ganze Satz nennt die vier Häuser.
+  "scalable-capital-free-broker": { orderkosten: "0,99€, manche ETFs ab 250€: 0€" },
   "scalable-capital-prime-plus-broker": { orderkosten: "0,99€, ab 250€: 0€" },
   "smartbroker-plus-depot": { orderkosten: "1€, ab 500€: 0€" },
   "traders-place-depot": { orderkosten: "0,95€, ab 500€: 0€" },

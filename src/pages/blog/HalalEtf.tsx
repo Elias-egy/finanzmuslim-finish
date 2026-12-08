@@ -66,6 +66,7 @@ import {
   RENDITE_JAHR,
   RENDITE_JAHR_ABRUF,
   RENDITE_STAND,
+  scalableNurPrimeSatz,
   sparplanAnzahl,
   sparplanAuf,
   WELT_OHNE_FILTER,
@@ -343,6 +344,8 @@ const MATRIX_STAND = etfListe
   .sort((a, b) => a.split(".").reverse().join("").localeCompare(b.split(".").reverse().join("")))
   .at(-1)!;
 const TRADERS_PLACE_SPARPLAN = sparplanAuf("Traders Place");
+/** SEO117 Runde 6: Sparplan bei Scalable Capital nur für PRIME+ belegt, kenntlich unter Sparplan-Tabelle und Matrix (halalEtfListe.ts). */
+const SCALABLE_PRIME = scalableNurPrimeSatz(etfListe);
 
 
 /* ------------------------------------------------------------------ */
@@ -452,7 +455,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Können Nicht-Muslime in Halal ETFs investieren?",
     antwort: [
-      `Ja. Ein Halal ETF ist ein normaler UCITS ETF an der Börse, den jeder in seinem Depot kaufen kann, Platz 1 zum Beispiel bei ${kaufbarBei(PLATZ_EINS.isin).length} Depots.`,
+      `Ja. Das sind normale UCITS ETFs an der Börse, die jeder in seinem Depot kaufen kann, Platz 1 zum Beispiel bei ${kaufbarBei(PLATZ_EINS.isin).length} Depots.`,
       "Die Shariah-Prüfung betrifft nur die Firmen im Fonds, nicht dich als Käufer.",
     ],
   },
@@ -852,7 +855,7 @@ const HalalEtf = () => {
           <H2 id={H.kurz.id}>{H.kurz.text}</H2>
           <Fliesstext>
             <p>
-              Hier siehst du in einer Zeile, wozu jeder der {zahlWort(etfListe.length)} Halal ETFs passt. Kosten, Größe und Zahl der Aktien stehen in der Tabelle darunter.
+              Hier siehst du in einer Zeile, wozu jeder der {zahlWort(etfListe.length)} ETFs passt. Kosten, Größe und Zahl der Aktien stehen in der Tabelle darunter.
             </p>
             {/* Wie die TL;DR-Liste bei Base44 („Base44: Best overall for …“): je ETF der Kurzname fett und wozu er passt. */}
             <ul data-liste="kurz-ueberblick">
@@ -871,7 +874,7 @@ const HalalEtf = () => {
             <RuhigeTabelle
               merkmalTitel="Name"
               kompakt
-              beschriftung={`Die ${zahlWort(etfListe.length)} Halal ETFs mit Kosten im Jahr, Ertrag, Sparplan, Shariah-Prüfung, Größe, Zahl der Aktien, Domizil, ISIN und wofür sie am besten passen`}
+              beschriftung={`Die ${zahlWort(etfListe.length)} ETFs mit Kosten im Jahr, Ertrag, Sparplan, Shariah-Prüfung, Größe, Zahl der Aktien, Domizil, ISIN und wofür sie am besten passen`}
               spalten={["Kosten¹", "Ertrag", "Sparplan bei²", "Shariah-Prüfung", "Größe", "Aktien", "Domizil", "ISIN", "Am besten für"]}
               zeilen={etfListe.map((e) => ({
                 schluessel: e.isin,
@@ -1047,6 +1050,7 @@ const HalalEtf = () => {
             />
           </div>
           <Fliesstext>
+            {SCALABLE_PRIME && SPARPLAN_ZEILEN.some((z) => z.a.name === "Scalable Capital") && <p data-scalable-prime>{SCALABLE_PRIME}</p>}
             <p>
               Alle Depots mit ihren Sparplan-Kosten: <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
             </p>
@@ -1095,6 +1099,11 @@ const HalalEtf = () => {
                 Bei Traders Place gibt es den Sparplan auf mindestens {TRADERS_PLACE_SPARPLAN - 1} der {zahlWort(etfListe.length)} ETFs, das habe ich im eigenen Depot gesehen. In der
                 Tabelle steht dort Kauf, bis jeder ETF einzeln belegt ist.
               </p>
+            </Fliesstext>
+          )}
+          {SCALABLE_PRIME && MATRIX_DEPOTS.includes("Scalable Capital") && (
+            <Fliesstext>
+              <p>{SCALABLE_PRIME}</p>
             </Fliesstext>
           )}
         </section>
@@ -1151,7 +1160,7 @@ const HalalEtf = () => {
         <section>
           <H2 id={H.vorNachteile.id}>{H.vorNachteile.text}</H2>
           <Fliesstext>
-            <p>Jeder Halal ETF hat Vor- und Nachteile. Hier stehen die wichtigsten, jeweils mit Zahl.</p>
+            <p>Jeder dieser ETFs hat Vor- und Nachteile. Hier stehen die wichtigsten, jeweils mit Zahl.</p>
             <p>
               <strong>Vorteile</strong>
             </p>

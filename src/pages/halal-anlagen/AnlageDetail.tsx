@@ -21,6 +21,7 @@ import { suchname } from "@/data/anlageSuchname";
 import {
   ERTRAG_ERKLAERUNG,
   antwortSatz,
+  anlageZusatz,
   faqFuer,
   fragtHalal,
   hatEigenenBeitrag,
@@ -107,6 +108,7 @@ const AnlageDetail = () => {
   const kennung = kennungFuer(anlage.isin);
   const kaufDaten = kaufbar ? kaufTabelleFuer(anlage, kaufbar) : undefined;
   const bestFuer = amBestenFuer(anlage);
+  const zusatz = anlageZusatz(anlage);
   const hatZusammensetzung =
     !!zus && ((zus.positionen?.length ?? 0) > 0 || (zus.laender?.length ?? 0) > 0 || (zus.branchen?.length ?? 0) > 0);
 
@@ -206,6 +208,25 @@ const AnlageDetail = () => {
           <p className={`${frageH2(anlage) ? "mt-2" : "mt-4"} max-w-2xl text-[17px] leading-[1.5] text-foreground`}>
             {antwortSatz(anlage)}
           </p>
+          {/* SEO117 Runde 6: Wörter, mit denen Leser suchen, als Satz aus den Daten (anlageZusatz in anlageSeo.ts). */}
+          {zusatz && (
+            <p className="mt-3 max-w-2xl text-[16px] leading-[1.5] text-foreground" data-testid="anlage-zusatz">
+              {zusatz.satz}
+              {zusatz.geschwister.map((g, i) => (
+                <span key={g.slug}>
+                  {i === 0 ? " " : i === zusatz.geschwister.length - 1 ? " und " : ", "}
+                  {g.slug === anlage.slug ? (
+                    suchname(g)
+                  ) : (
+                    <Link to={`/halal-anlagen/${g.slug}`} className="font-semibold text-primary hover:underline">
+                      {suchname(g)}
+                    </Link>
+                  )}
+                </span>
+              ))}
+              {zusatz.geschwister.length > 0 ? "." : ""}
+            </p>
+          )}
           {hatEigenenBeitrag(anlage) && (
             <p className="mt-2 text-[15px]">
               <Link to="/blog/ist-bitcoin-halal" className="font-semibold text-primary hover:underline">

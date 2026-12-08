@@ -174,6 +174,23 @@ const groesseKurz = (a: (typeof GOLD)[number]) => {
   const w = a.groesse?.includes("$") ? "$" : "€";
   return mio >= 1000 ? `${(mio / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 })} Mrd. ${w}` : `${mio.toLocaleString("de-DE")} Mio. ${w}`;
 };
+/**
+ * SEO117 Runde 6 (ChatGPT-Messung Runde 5, messung-runde5.md, P0 „Gold-Steuer produktspezifisch belegen“): je Gold-ETC dieser Liste Emittent und ob die Lieferung
+ * von Gold an Privatanleger belegt ist. Quellen: HANetf-Produktseite RMAU (Einlösung in Barren und Münzen bei der Royal Mint, Gold den Anlegern zugeordnet,
+ * Emittent HANetf ETC Securities plc, gelesen 08.12.2026 in Runde 5); Invesco: Prospekt der Invesco Physical Markets plc vom 04.06.2026 (oesterreich.ts);
+ * WisdomTree: Prüfbericht des Al-Qalam-Panels an den Vorstand von WisdomTree Metal Securities (halalAnlagen.ts). Eine Lieferung an Privatanleger ist für
+ * Invesco und WisdomTree bei uns nicht belegt (Emittenten-Seiten per curl gesperrt, HTTP 403 und 406 am 08.12.2026). Kein Urteil betrifft eins dieser Produkte selbst.
+ */
+const EMITTENT: Record<string, string> = {
+  [ROYAL_MINT]: "HANetf ETC Securities plc",
+  IE00B579F325: "Invesco Physical Markets plc",
+  JE00B1VS3770: "WisdomTree Metal Securities",
+  JE00BN2CJ301: "WisdomTree Metal Securities",
+  JE00B588CD74: "WisdomTree Metal Securities",
+};
+const LIEFERUNG_BELEGT: Record<string, string> = {
+  [ROYAL_MINT]: "ja, Barren und Münzen bei der Royal Mint, Gold den Anlegern zugeordnet",
+};
 const depots = (isin: string) => (ANLAGEN_KAUFBAR[isin]?.kaufbar.length ? kaufbarBei(isin).length : null);
 const pruefer = (z: string | undefined) => (z ?? "").split(",")[0];
 const prozentText = (r: number | undefined) =>
@@ -919,9 +936,34 @@ const HalalGoldKaufen = () => (
             statt Gold Geld verlangen kannst (VIII R 7/17).
           </p>
           <p>
-            Ob dein ETC diesen Anspruch gibt, steht in seinen Bedingungen. Beim Royal-Mint-ETC lässt du dir Barren und Münzen bei der Royal Mint ausliefern. Bei anderen ETCs prüfst du
-            die Bedingungen oder fragst deinen Steuerberater.
+            Ob dein ETC diesen Anspruch gibt, steht in seinen Bedingungen. Die Tabelle zeigt je Gold-ETC dieser Liste, was wir dazu beim Emittenten gefunden haben.
           </p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE} data-gold-steuer>
+          <RuhigeTabelle
+            kompakt
+            merkmalTitel="Gold-ETC"
+            beschriftung="Gold-ETCs dieser Liste: Emittent und ob Privatanleger sich das Gold liefern lassen können"
+            spalten={["Emittent", "Gold an dich lieferbar?"]}
+            zeilen={GOLD.map((a) => ({
+              schluessel: a.isin,
+              merkmal: (
+                <>
+                  {kurzName(a.name, a.anbieter)}
+                  <span className="block text-[13px] font-normal leading-5 text-muted-foreground">{a.isin}</span>
+                </>
+              ),
+              werte: [EMITTENT[a.isin] ?? "k.\u00a0A.", LIEFERUNG_BELEGT[a.isin] ?? "keine Angabe gefunden"],
+            }))}
+            quelle="Royal Mint: Produktseite von HANetf, Stand 08.12.2026. Invesco: Prospekt der Invesco Physical Markets plc vom 04.06.2026. WisdomTree: Prüfbericht des Al-Qalam-Panels vom 22.06.2026."
+          />
+        </div>
+        <Fliesstext>
+          <p>
+            Nur beim Royal-Mint-ETC haben wir gefunden, dass Privatanleger sich das Gold liefern lassen. Ein Urteil zu genau diesem ETC gibt es nicht, die Urteile betrafen Xetra-Gold und
+            Gold Bullion Securities.
+          </p>
+          <p>Bei den anderen ETCs prüfst du die Bedingungen oder fragst deinen Steuerberater.</p>
         </Fliesstext>
         <Fliesstext>
           <p>Zakat wird fällig, sobald du über dem Nisab liegst und das Gold ein Mondjahr besitzt.</p>
