@@ -7,7 +7,7 @@
 > Rechner für Muslime, die in Aktien, ETFs, Sukuk, Gold und Silber anlegen wollen.
 
 finanzmuslim wird von Elias El-Gendy in Hamburg betrieben. Die Seite bildet und
-vergleicht, sie berät nicht und führt keine Order aus. Wo Gelehrte uneins sind,
+vergleicht. Wo Gelehrte uneins sind,
 werden beide Auffassungen genannt. Ungeprüftes heißt wörtlich „noch nicht
 geprüft".
 
@@ -26,9 +26,8 @@ geprüft".
   Kursverlauf und häufigen Fragen. Kurse sind Schlusskurse, keine Echtzeitkurse.
 - [Alle Vergleiche](/vergleiche): Übersicht aller Anbietervergleiche für Deutschland.
 - [Alle Vergleiche für Österreich](/at/vergleiche): Girokonten, Depots, Gold und Krypto-Börsen für Muslime in Österreich.
-- [Depot-Vergleich](/vergleich/depot): Broker nach vier Kriterien, die in
-  normalen Vergleichen fehlen: Guthabenzins, Wertpapierkredit, Hebelprodukte,
-  sharia-konforme ETFs.
+- [Depot-Vergleich](/vergleich/depot): Depots für Muslime. Erst der Zins-Check beim Anbieter, dann
+  Halal-Anlagen (Halal-ETFs, Sukuk, Gold) und Kosten mit offener Punktetabelle.
 - [Girokonto-Vergleich](/vergleich/girokonto): Girokonten für Muslime, die sich ohne Zinsen nutzen lassen.
 - [Geschäftskonto-Vergleich](/vergleich/geschaeftskonto): Geschäftskonten für Muslime, die sich ohne Zinsen nutzen lassen.
 - [Krypto-Börsen](/vergleich/krypto): Börsen, bei denen du echte Coins zinsfrei kaufst.

@@ -113,7 +113,6 @@ const host = (url: string) => {
 };
 
 const QuelleZelle = ({ q }: { q: Quelle | null }) => {
-  if (q?.offen) return null;
   if (!q || (!q.url && !q.text)) return <>kein Beleg, zählt 0 Punkte</>;
   const stand = q.stand ? `, Stand ${q.stand}` : "";
   return q.url ? (
@@ -308,7 +307,8 @@ const VergleichMethodik = () => (
           Kosten und Konditionen zusammen.
         </p>
         <p>
-          <strong>Drittens: feste Gewichte.</strong> Im Depot-Vergleich zählt jede kaufbare Anlage einen Punkt, der Royal Mint
+          <strong>Drittens: feste Gewichte.</strong> Im Depot-Vergleich zählt jede kaufbare Anlage einen Punkt, ein Fonds mit Ausgabeaufschlag weniger
+          (mit Rabatt 0,75 Punkte, voller oder unbekannter Aufschlag 0,5 Punkte), der Royal Mint
           Gold-ETC {zahlDe(GEWICHT_ROYAL_MINT_DEPOT)} Punkte. Im Edelmetall-Vergleich und in den Listen für Österreich und die Schweiz
           zählt ein Halal-ETF oder Fonds doppelt so viel wie ein Sukuk oder ein Edelmetall, der Royal Mint Gold-ETC wie ein ETF.
           Räumt dir ein Depot ab Start einen Kredit ein oder ein Girokonto einen Dispo, den du abschalten kannst, zählen die
@@ -389,10 +389,10 @@ const VergleichMethodik = () => (
         <p>
           Kosten und Konditionen übernehmen wir aus dem öffentlichen Vergleich von Finanzfluss (Daten:
           Biallo) und vergeben Punkte nach deren veröffentlichter Punktetabelle. Kriterien, die nur
-          für Zinssparer zählen, etwa die Höhe des Guthabenzinses, haben wir gestrichen. Bei Depots,
-          Edelmetallen zählt nur, was dich Geld kostet: App-Bewertung, Handelsplätze
-          und Service-Wege fließen dort nicht in die Note. Im Depot-Vergleich und im ETF-Sparplan-Vergleich kommen Handelsplätze,
-          Kundenservice-Wege und der Sitz der depotführenden Bank dazu, die App-Bewertung zählt dort nicht.
+          für Zinssparer zählen, etwa die Höhe des Guthabenzinses, haben wir gestrichen. Im Edelmetall-Vergleich zählt nur, was dich
+          Geld kostet: Depotgebühr, Orderkosten und die Steuer, die der Anbieter abführt. Im Depot-Vergleich und im ETF-Sparplan-Vergleich
+          kommen zu diesen Kosten die Handelsplätze, die Kundenservice-Wege und der Sitz der depotführenden Bank dazu, jeweils mit Beleg vom
+          Anbieter; was dort nicht belegt ist, zählt 0 Punkte. Die App-Bewertung zählt in diesen drei Vergleichen nicht.
         </p>
         <p>
           Jedes Halal-Merkmal belegen wir beim Anbieter selbst: im Preis- und Leistungsverzeichnis,

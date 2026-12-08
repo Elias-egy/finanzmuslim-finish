@@ -551,7 +551,7 @@ describe("Ladescreen und Endbildschirm (RN11)", () => {
     expect(container.querySelector(".hc-erg--bereit")).toBeTruthy();
   });
 
-  it("Depot-Ladescreen nennt die gewählte Anlage und zählt bis 35 Depots", async () => {
+  it("Depot-Ladescreen nennt die gewählte Anlage und zählt bis zur Zahl der Depots im Depot-Vergleich (aus den Daten)", async () => {
     const { container } = zeige("/check?art=depot&schritt=fragen", "a");
     await tippeText("Depot zum Investieren");
     await tippeText("Nein, noch nicht");
@@ -560,7 +560,7 @@ describe("Ladescreen und Endbildschirm (RN11)", () => {
     const laden = container.querySelector(".hc-laden")!;
     expect(laden.textContent).toContain("Dein passendes Halal-Depot wird gesucht");
     expect(laden.textContent).toContain("Gold und Silber je Depot prüfen");
-    expect(laden.textContent).toContain("von 35 Depots verglichen");
+    expect(laden.textContent).toContain(`von ${depotAnzeige.length} Depots verglichen`);
   });
 
   it("Ergebnis (nur Fassung A, Elias RN15-01): Ring, Sätze unter „Dein Ergebnis“, Karte mit Logo, Liste Sparkasse gegen norisbank, 30.000, zwei Konto-Stimmen, Überzug, offener Aufruf, zwei Links", async () => {

@@ -48,7 +48,6 @@ import {
   type Art,
   type Betrag,
   type CheckQuelle,
-  DEPOTS_GETESTET,
   type Frage,
   NORIS,
   BB,
@@ -144,7 +143,7 @@ export type DepotErgebnis = {
   depotVergleich?: VergleichZeile[];
   /** „Passt auch gut“ wie im Original (Elias RN11-03): das andere der beiden Depots mit eigener Passung und eigenem Knopf. */
   auchGut?: AuchGut;
-  /** RN18-05: das heutige Depot (Trading 212, Scalable) passt schon, flatex steht nur zum Vergleich daneben. */
+  /** RN18-05: das heutige Depot (Scalable) passt schon, das Match steht nur zum Vergleich daneben. */
   bleiben?: boolean;
 };
 
@@ -737,11 +736,12 @@ const depotErgebnis = (a: Antworten, quelle: CheckQuelle, fassung: Fassung): Dep
 /**
  * RN18-05 (Elias: „Ja, wer dort schon ein Depot hat, kann bleiben. Außer bei flatex, weil das der einzige ist. Also ich würde flatex oft
  * anzeigen und sagen, hey, 12 von 12 Halal-Anlagen, vielleicht das im Vergleich setzen. Aber gleichzeitig auch die Ordergebühren beim
- * anderen hervorheben. Dann kann die Person selber entscheiden.“). Trading 212 und Scalable rechnen im Check gleich gut oder besser als das
- * Match (RN17). Dann steht oben „passt schon“ mit der Passung des eigenen Depots, darunter das Match (seit Variante A, Regel 20, aus Formel und Antworten statt fest flatex) mit der Order als Preis, im Vergleich
+ * anderen hervorheben. Dann kann die Person selber entscheiden.“). Scalable rechnet im Check gleich gut oder besser als das
+ * Match (RN17). Trading 212 steht seit Release 2 (08.12.2026) nicht mehr im Depot-Vergleich Deutschland (Elias SEO115-16: „dann bewerte ich die einfach gar nicht“)
+ * und bekommt hier kein „passt schon“ mehr; wer dort ein Depot hat, wird wie bei jedem anderen Depot behandelt (Prüfung SEO116 S5). Dann steht oben „passt schon“ mit der Passung des eigenen Depots, darunter das Match (seit Variante A, Regel 20, aus Formel und Antworten statt fest flatex) mit der Order als Preis, im Vergleich
  * immer Halal-ETFs und Order vorn. Kein „Passt auch gut“.
  */
-const DEPOT_BLEIBEN = ["trading-212-depot", "scalable-capital-free-broker"];
+const DEPOT_BLEIBEN = ["scalable-capital-free-broker"];
 const depotBleiben = (heute: DepotWahl, a: Antworten, quelle: CheckQuelle, fassung: Fassung, match: DepotEintrag): DepotErgebnis => {
   // Regel 20: Daneben steht das Match aus Formel und Antworten, nicht mehr fest flatex.
   const d = depotTeil(match, a);
@@ -868,6 +868,9 @@ export const bankGruppeFuerMessung = (a: Antworten): string => a.bank?.gruppe ??
 // RN11: Ladescreen-Texte je Weg und das Problem des alten Kontos oder Depots (Wischkarte 2 der Fassung B)
 
 /** Texte des Ladescreens (CheckLaden.tsx). Genau vier Zeilen, die dritte zählt {n} von {max}. */
+/** Zahl der Depots im Depot-Vergleich Deutschland, aus den Daten (nie von Hand). */
+export const DEPOTS_VERGLICHEN = depotAnzeige.length;
+
 export type LadenTexte = { oben: string; titel: string; schritte: [string, string, string, string]; zaehlerMax: number };
 
 const LADEN_ANLAGE: Record<Anlage, string> = {
@@ -901,11 +904,11 @@ export const ladenTexte = (a: Antworten): LadenTexte => {
   const h = a.depotHeute;
   return {
     oben: "Danke für deine Antworten!",
-    // RN18-05: Trading 212 und Scalable dürfen bleiben, dort wird nichts ersetzt, sondern verglichen.
+    // RN18-05: Scalable darf bleiben, dort wird nichts ersetzt, sondern verglichen. Die Zahl der Depots kommt aus dem Depot-Vergleich (Prüfung SEO116 S5).
     titel:
       h && h.name
         ? h.kind === "depot" && DEPOT_BLEIBEN.includes(h.id)
-          ? `${h.name} wird mit ${DEPOTS_GETESTET} Depots verglichen`
+          ? `${h.name} wird mit ${DEPOTS_VERGLICHEN} Depots verglichen`
           : `Passender Ersatz für ${h.name} wird gesucht`
         : "Dein passendes Halal-Depot wird gesucht",
     schritte: [
@@ -922,7 +925,7 @@ export const ladenTexte = (a: Antworten): LadenTexte => {
       "{n} von {max} Depots verglichen",
       "Dein Ergebnis berechnen",
     ],
-    zaehlerMax: DEPOTS_GETESTET,
+    zaehlerMax: DEPOTS_VERGLICHEN,
   };
 };
 

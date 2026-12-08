@@ -30,7 +30,7 @@ const RM = halalAnlagen.find((a) => a.isin === ROYAL_MINT)!;
 const GOLD = halalAnlagen.filter((a) => a.kategorie === "gold");
 const sparHaeuser = new Set(
   ANLAGEN_KAUFBAR[ROYAL_MINT].kaufbar
-    .filter((k) => k.beleg.belegart === "portal" || ROYAL_MINT_SPARPLAN.includes(k.anbieter))
+    .filter((k) => (k.beleg.belegart === "portal" || ROYAL_MINT_SPARPLAN.includes(k.anbieter)) && /finanzfluss|justetf|extraetf|finanzen\.net|finanztip/.test(k.beleg.url))
     .flatMap((k) => [k.haus, ...(k.haeuser ?? [])]),
 );
 
@@ -60,6 +60,13 @@ describe("/blog/goldsparplan", () => {
   const text = (c: HTMLElement) => c.querySelector('[data-vorlage="beitragstext"]')!;
   const abschnitt = (c: HTMLElement, id: string) => c.querySelector(`#${id}`)!.closest("section")!;
   const folgt = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+
+  it("Prüfung SEO116 M1: kein Sparplan „laut Finanzfluss“ für Trade Republic (Kaufbeleg ist ein Verzeichnis des Anbieters ohne Sparplan), das Haus steht nicht in der Sparplan-Liste", () => {
+    const c = zeige();
+    expect(sparHaeuser.has("trade-republic")).toBe(false);
+    expect(c.textContent ?? "").not.toMatch(/Trade Republic[^.]{0,200}laut Finanzfluss|laut Finanzfluss[^.]{0,200}Trade Republic/);
+    expect(c.textContent ?? "").not.toMatch(/Sparplan auf den Royal-Mint-ETC laut Finanzfluss, Stand 04\.11\.2026/);
+  });
 
   it("Kopf: Hauptwort wortgleich vorn in Title, H1, Meta; Title unter 60, Meta 150 bis 160, eine H1, Jahr im Title (Geld-Wort), Rubrik Gold", () => {
     const c = zeige();

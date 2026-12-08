@@ -27,7 +27,7 @@ import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 import { EDELMETALL_WEGE } from "@/data/edelmetallVergleich";
 import { EDELMETALL_FINANZ_MAX } from "@/data/finanzMax";
 import { halalAnlagen } from "@/data/halalAnlagen";
-import { ROYAL_MINT, ROYAL_MINT_SPARPLAN, ROYAL_MINT_SPARPLAN_QUELLE } from "@/data/royalMint";
+import { ROYAL_MINT, ROYAL_MINT_SPARPLAN } from "@/data/royalMint";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { rangfolge } from "@/lib/rangfolge";
@@ -88,11 +88,13 @@ const portalName = (url: string) => PORTALE.find(([r]) => r.test(url))?.[1] ?? "
 /** Der Eintrag der Kaufbar-Liste, der den Sparplan auf den Royal-Mint-ETC belegt: ein Portal (belegart portal, seit 07.11.2026) oder die Liste ROYAL_MINT_SPARPLAN (Finanzfluss, justETF). */
 const sparEintragRoh = (haus: string | undefined) =>
   haus ? KAUFBAR.kaufbar.find((k) => [k.haus, ...(k.haeuser ?? [])].includes(haus) && (k.beleg.belegart === "portal" || ROYAL_MINT_SPARPLAN.includes(k.anbieter))) : undefined;
-/** Ist der Kaufbeleg des Hauses kein Portal (Trade Republic: Verzeichnis des Anbieters), steht der Sparplan bei Finanzfluss (`ROYAL_MINT_SPARPLAN_QUELLE`). */
+/**
+ * Der Sparplan steht nur dort, wo die Quelle ihn selbst nennt (Portal-Seite des Eintrags). Trade Republic: Der Kaufbeleg ist das Instrument-Verzeichnis des Anbieters und
+ * nennt keinen Sparplan, einen Anbieter-Beleg dafür haben wir nicht; das Haus steht deshalb nicht in der Sparplan-Liste (Prüfung SEO116 M1).
+ */
 const sparEintrag = (haus: string | undefined) => {
   const k = sparEintragRoh(haus);
-  if (!k) return undefined;
-  return PORTALE.some(([r]) => r.test(k.beleg.url)) ? k : { ...k, beleg: { ...k.beleg, ...ROYAL_MINT_SPARPLAN_QUELLE } };
+  return k && PORTALE.some(([r]) => r.test(k.beleg.url)) ? k : undefined;
 };
 const SPAR_ALLE = GERANKT.filter((b) => sparEintrag(b.anbieter.haus));
 const SPAR_ANZAHL = SPAR_ALLE.length;

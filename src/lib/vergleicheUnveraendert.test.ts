@@ -75,7 +75,9 @@ describe("Release 2: alle Vergleiche außer Depot Deutschland und ETF-Sparplan D
     expect(Object.keys(alt).length).toBeGreaterThanOrEqual(12);
     expect(Object.keys(jetzt)).toEqual(Object.keys(alt));
   });
-  for (const name of Object.keys(alt).filter((n) => n !== "DE Edelmetall")) {
+  // Österreich und die Schweiz rechnen seit der Prüfung SEO116 (08.12.2026) wie live auf origin/main, ohne Methodik 2 und Release 2; das hält `landUnveraendert.test.ts`
+  // gegen `vergleicheLiveLaender.json`. Die Momentaufnahme oben zeigt für sie noch den Stand mit Methodik 2 und wird für sie nicht mehr verlangt.
+  for (const name of Object.keys(alt).filter((n) => n !== "DE Edelmetall" && !/^(AT|CH) /.test(n))) {
     it(`${name}: Platz, Note, Halal-Teil und Kosten-Teil je Anbieter unverändert`, () => {
       expect(jetzt[name]).toEqual(alt[name]);
     });

@@ -31,7 +31,7 @@ export const reihenfolgeAntwort = (was: "Depot" | "Konto" | "Sparplan"): string 
     `Jedes Halal-Merkmal prüfen wir beim Anbieter.`,
     HALAL_EXTRA_SATZ,
     depot
-      ? "Jede kaufbare Halal-Anlage zählt einen Punkt, Royal Mint Gold 1,75 Punkte. Räumt dir ein Depot ab Start einen Kredit ein, zählen die Halal-Merkmale 10 % weniger."
+      ? "Jede kaufbare Halal-Anlage zählt einen Punkt, ein Fonds mit Ausgabeaufschlag weniger (mit Rabatt 0,75 Punkte, voller oder unbekannter Aufschlag 0,5 Punkte), Royal Mint Gold 1,75 Punkte. Räumt dir ein Depot ab Start einen Kredit ein, zählen die Halal-Merkmale 10 % weniger."
       : "Räumt dir ein Girokonto ab Start einen Dispo ein, den du abschalten kannst, zählen die Halal-Merkmale 10 % weniger.",
     `Die Liste steht in drei Gruppen: zuerst alle ${depot ? "Depots" : "Konten"}, bei denen wir beim Anbieter geprüft haben, dass dein Guthaben ohne Zinsen liegt oder sich der Zins abschalten lässt, danach alle, bei denen der Anbieter dazu nichts schreibt („Offen“), ganz hinten, wer Zinsen zahlt, die sich nicht abschalten lassen. In jeder Gruppe zählt ${depot ? "die genaue Note" : "die Note, die du siehst"}.`,
     depot ? "" : "Bei gleicher angezeigter Note entscheidet die genaue Note.",

@@ -90,8 +90,7 @@ const royalMintBelegt = (a: RohAnbieter): boolean =>
 
 const runde2 = (x: number) => Math.round(x * 100) / 100;
 
-/** `offen`: Der Wert zählt, der Beleg vom Anbieter fehlt noch; die Quelle-Spalte bleibt dann leer. */
-export type QuelleRef = { text?: string; url?: string; stand?: string; offen?: boolean };
+export type QuelleRef = { text?: string; url?: string; stand?: string };
 
 export type Zeile = {
   gruppe: "halal" | "kosten";
@@ -171,6 +170,7 @@ const ZUSATZ_ZEILEN: ReadonlyArray<{ key: "handelsplaetze" | "kundenservice" | "
 ];
 
 const OHNE_ZUSATZ: PunktWert = { wert: "keine Angabe", anteil: null };
+const OHNE_BELEG: PunktWert = { wert: "nicht belegt", anteil: 0 };
 
 /** Der volle Rechenweg einer Note: jede Zeile mit Wert, Punkten und Quelle, dann Halal-Teil, Kosten-Teil und Note. */
 export const depotRechenweg = (a: RohAnbieter, anbieterBelege: Readonly<Record<string, AnbieterBelegeJeDepot>> = ANBIETER_BELEGE): Rechenweg => {
@@ -241,18 +241,22 @@ export const depotRechenweg = (a: RohAnbieter, anbieterBelege: Readonly<Record<s
   });
   for (const z of ZUSATZ_ZEILEN) {
     // Ein Beleg von der Seite des Anbieters (`ANBIETER_BELEGE`) geht vor: sein Wert, sein Anteil, Adresse und Stand in der Quelle-Spalte.
+    // Handelsplätze und Kundenservice-Wege ohne Beleg vom Anbieter zählen 0 Punkte und werden nie geschätzt (Elias, 08.12.2026, SEO116-05: „Anbieter-Seiten“;
+    // Methodik-Seite: „Was nicht beim Anbieter geprüft ist, zählt 0 Punkte“). Auch der alte Wert aus der Punktetabelle von Finanzfluss zählt dann nicht.
     const b = beleg?.[z.key];
-    const e: PunktWert = b ? { wert: b.wert, anteil: b.anteil } : (zusatz?.[z.key] ?? OHNE_ZUSATZ);
+    const zeigt = zusatz?.[z.key];
+    const ohneBeleg = !b && !zeigt?.quelle && z.key !== "sitz";
+    const e: PunktWert = b ? { wert: b.wert, anteil: b.anteil } : ohneBeleg ? OHNE_BELEG : (zeigt ?? OHNE_ZUSATZ);
     const gw = ZUSATZ_GEWICHT[z.key];
     kMax += gw;
     kSumme += (e.anteil ?? 0) * gw;
-    const quelle: QuelleRef = b
+    const quelle: QuelleRef | null = b
       ? { url: b.url.split(/\s*;\s*/)[0], stand: b.stand }
       : e.quelle
         ? { text: e.quelle }
         : z.key === "sitz"
           ? { text: "Rechtsname der depotführenden Bank" }
-          : { offen: true };
+          : null;
     zeilen.push({
       gruppe: "kosten",
       kriterium: z.label,

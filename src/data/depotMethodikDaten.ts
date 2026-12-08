@@ -6,7 +6,8 @@
  * - `order`: feste Gebühr je Order in Euro, ohne Prozentanteil und ohne Mindestgebühr (die kommt aus dem Wortlaut `werte.orderkosten`).
  *   `orderKlein`: feste Gebühr bei kleinen Orders (zum Beispiel „1 € unter 500 €“). null: nicht belegt, dann zählen die Punkte aus `finanzPunkte`.
  * - `handelsplaetze`, `kundenservice`, `sitz`: Wert, Anteil der möglichen Punkte (0 bis 1, null = nicht belegt, zählt 0 Punkte) und, wo es eine
- *   eigene Quelle gibt, diese. Ohne eigene Quelle bleibt die Quelle-Spalte leer (offen, bis der Beleg vom Anbieter da ist, `ANBIETER_BELEGE`).
+ *   eigene Quelle gibt, diese. Ohne eigene Quelle und ohne Eintrag in `ANBIETER_BELEGE` zählen Handelsplätze und Kundenservice 0 Punkte und die Quelle-Spalte zeigt „kein Beleg, zählt 0 Punkte“
+ *   (Elias, 08.12.2026, SEO116-05: Anbieter-Seiten; Prüfung SEO116 M2); der Wert hier gilt dann nicht.
  *
  * Die Rechnung steht in `src/lib/depotMethodik.ts`, der Test `src/lib/depotMethodik.test.ts` hält sie gegen die Rechner-Tabelle.
  */

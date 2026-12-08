@@ -267,7 +267,7 @@ export const OESTERREICH: LandDaten = {
           "etfSparplanProzent": 6,
           "etfSparplanPauschal": 4,
           "orderProzent": 3,
-          "orderPauschal": 4, /* Methodik 2, 07.12.2026: Zuschlag unter 500 € bis 1 € gibt 4, Beleg orderkosten oben */
+          "orderPauschal": 6,
           "mindestsparrate": 3,
           "maximalsparrate": 0.667,
           "intervalle": 2.5,
@@ -352,7 +352,7 @@ export const OESTERREICH: LandDaten = {
           "etfSparplanProzent": 6,
           "etfSparplanPauschal": 4,
           "orderProzent": 3,
-          "orderPauschal": 4, /* Methodik 2, 07.12.2026: Zuschlag unter 500 € bis 1 € gibt 4, Beleg orderkosten oben */
+          "orderPauschal": 6,
           "mindestsparrate": 3,
           "maximalsparrate": 0.667,
           "intervalle": 2.5,
@@ -4863,7 +4863,7 @@ export const OESTERREICH: LandDaten = {
           "etfSparplanProzent": 6,
           "etfSparplanPauschal": 4,
           "orderProzent": 3,
-          "orderPauschal": 4, /* Methodik 2, 07.12.2026: Zuschlag unter 500 € bis 1 € gibt 4, Beleg orderkosten oben */
+          "orderPauschal": 6,
           "mindestsparrate": 3,
           "maximalsparrate": 0.667,
           "intervalle": 2.5,
@@ -4954,7 +4954,7 @@ export const OESTERREICH: LandDaten = {
           "etfSparplanProzent": 6,
           "etfSparplanPauschal": 4,
           "orderProzent": 3,
-          "orderPauschal": 4, /* Methodik 2, 07.12.2026: Zuschlag unter 500 € bis 1 € gibt 4, Beleg orderkosten oben */
+          "orderPauschal": 6,
           "mindestsparrate": 3,
           "maximalsparrate": 0.667,
           "intervalle": 2.5,
@@ -5827,7 +5827,7 @@ export const OESTERREICH: LandDaten = {
           "etfSparplanProzent": 6,
           "etfSparplanPauschal": 4,
           "orderProzent": 3,
-          "orderPauschal": 4, /* Methodik 2, 07.12.2026: Zuschlag unter 500 € bis 1 € gibt 4, Beleg orderkosten oben */
+          "orderPauschal": 6,
           "mindestsparrate": 3,
           "maximalsparrate": 0.667,
           "intervalle": 2.5,
@@ -5912,7 +5912,7 @@ export const OESTERREICH: LandDaten = {
           "etfSparplanProzent": 6,
           "etfSparplanPauschal": 4,
           "orderProzent": 3,
-          "orderPauschal": 4, /* Methodik 2, 07.12.2026: Zuschlag unter 500 € bis 1 € gibt 4, Beleg orderkosten oben */
+          "orderPauschal": 6,
           "mindestsparrate": 3,
           "maximalsparrate": 0.667,
           "intervalle": 2.5,

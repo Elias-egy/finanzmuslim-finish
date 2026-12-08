@@ -2419,7 +2419,7 @@ export const startPartner: StartPartner[] = [
       },
       {
         q: "Richtet flatex einen Kredit ein?",
-        a: "Nein. Laut flatex wird bei der Kontoeröffnung kein Wertpapierkredit mehr eingerichtet, er kommt nur auf deinen Antrag. Hast du aus früherer Zeit noch einen flex-Kredit, teilst du flatex in Textform mit, dass du darauf verzichtest.",
+        a: "Nein. flatex richtet bei der Kontoeröffnung keinen Wertpapierkredit mehr ein, er kommt nur auf deinen Antrag. Hast du aus früherer Zeit noch einen flex-Kredit, teilst du flatex in Textform mit, dass du darauf verzichtest.",
       },
       boerseFaq,
     ],

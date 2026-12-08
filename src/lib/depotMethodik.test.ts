@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import tabelle from "@/lib/fixtures/rechnerTabelle20261208.json";
 import { brokerVergleich } from "@/data/brokerVergleich";
 import { depotAnzeige } from "@/data/anzeige/depot";
+import { etfSparplanDepots } from "@/data/abgeleiteteVergleiche";
 import { DEPOT_FINANZ_MAX } from "@/data/finanzMax";
 import { depotRechenweg, KOSTEN_GEWICHT, ORDER_STUFEN, ZUSATZ_GEWICHT } from "@/lib/depotMethodik";
 import { rangfolge } from "@/lib/rangfolge";
@@ -26,45 +27,75 @@ const GEWICHT = { handelsplaetze: 3, kundenservice: 5, sitz: 1 } as const;
  * nicht ändern (und für alle 70 mit den heutigen Werten, `depotRechenweg(a, {})`); die übrigen haben ihre neue genaue Note in `NEUE_NOTE`.
  */
 const heute = (id: string, k: (typeof MERKMALE)[number]) => DEPOT_ZUSATZ[id]?.[k]?.anteil ?? 0;
-const neuerAnteil = (id: string, k: (typeof MERKMALE)[number]) => ANBIETER_BELEGE[id]?.[k]?.anteil ?? heute(id, k);
+/**
+ * Der Anteil, der jetzt zählt (Prüfung SEO116 M2): mit Anbieter-Beleg dessen Anteil. Ohne Beleg zählen Handelsplätze und Kundenservice 0 Punkte, auch wenn die Daten
+ * noch den alten Wert von Finanzfluss führen; nur ein eigener Quelltext in `DEPOT_ZUSATZ` (Anbieter-Dokument) und der Sitz zählen weiter.
+ */
+const neuerAnteil = (id: string, k: (typeof MERKMALE)[number]) => {
+  const b = ANBIETER_BELEGE[id]?.[k];
+  if (b) return b.anteil ?? 0;
+  return k === "sitz" || DEPOT_ZUSATZ[id]?.[k]?.quelle ? heute(id, k) : 0;
+};
 const hatNeuenWert = (id: string) => MERKMALE.some((k) => Math.abs(neuerAnteil(id, k) - heute(id, k)) > 1e-9);
 
-/** Neue genaue Note (ungerundet, mit VL) der Depots, bei denen ein Beleg vom Anbieter einen Anteil ändert. Gewichte unverändert (3, 5, 1). */
+/** Neue genaue Note (ungerundet, mit VL) der Depots, bei denen ein Beleg vom Anbieter oder das Fehlen eines Belegs (0 Punkte) einen Anteil ändert. Gewichte unverändert (3, 5, 1). */
 const NEUE_NOTE: Readonly<Record<string, number>> = {
-  "s-broker-direkt-depot": 4.607315,
-  "flatex-depot": 4.588484,
-  "smartbroker-plus-depot": 4.475736,
-  "traders-place-depot": 4.429865,
-  "tradegate-direct-depot": 4.303718,
-  "dkb-depot": 3.387197,
-  "finvesto-wertpapierdepot": 2.929623,
-  "degiro-depot": 2.520521,
-  "fidelity-fondsdepot": 2.1521,
+  "bbbank-depot": 4.241968,
+  "bbbank-depot-neo": 2.443385,
   "bison-broker": 2.072429,
-  "targobank-direkt-depot": 2.069491,
-  "pax-bank-klassisches-depot": 1.918035,
-  "pax-bank-online-brokerage": 1.918035,
+  "bunq-stocks": 0.917431,
+  "bux-basic": 1.336432,
+  "comdirect-depot": 3.528609,
+  "comdirect-pure-depot": 3.102004,
+  "commerzbank-direktdepot": 1.089450,
+  "commerzbank-klassikdepot": 1.089450,
   "commerzbank-premiumdepot": 1.720183,
-  "vivid-standard": 1.619942,
-  "bux-basic": 1.474046,
+  "consorsbank-depot": 4.211371,
+  "degiro-depot": 2.520521,
+  "dkb-depot": 3.387197,
+  "fidelity-fondsdepot": 2.152100,
+  "finanzen-net-zero-depot": 3.539232,
   "finvesto-depot": 1.315548,
   "finvesto-depot-basis": 1.315548,
-  "commerzbank-direktdepot": 1.08945,
-  "commerzbank-klassikdepot": 1.08945,
-  "santander-wertpapierdepot": 2.110389,
-  "targobank-klassik-depot": 1.632263,
-  "lynx-margin-konto": 1.46789,
+  "finvesto-wertpapierdepot": 2.929623,
+  "flatex-depot": 4.588484,
+  "fnz-flex-basic": 1.422018,
+  "fnz-flex-premium": 1.422018,
+  "fnz-flex-select": 1.422018,
+  "fnz-flex-standard": 1.422018,
   "fnz-wertpapierdepot": 1.364679,
-  "targobank-plus-depot": 1.295872,
-  "bunq-stocks": 0.917431,
-  "ing-direkt-depot": 2.098624,
-  "xtb-depot": 2.041284,
+  "joe-broker-depot": 2.083349,
+  "lynx-margin-konto": 1.467890,
+  "maxblue-wertpapier-sparplan": 2.085949,
+  "santander-wertpapierdepot": 2.110389,
+  "pax-bank-klassisches-depot": 1.918035,
+  "pax-bank-online-brokerage": 1.918035,
+  "revolut-metal-depot": 1.456422,
+  "revolut-plus-depot": 1.456422,
+  "revolut-premium-depot": 1.456422,
+  "revolut-standard": 1.456422,
+  "revolut-ultra-depot": 1.513761,
+  "s-broker-direkt-depot": 4.607315,
+  "smartbroker-plus-depot": 4.475736,
+  "s-neo": 0.733945,
+  "targobank-direkt-depot": 2.000684,
+  "targobank-klassik-depot": 1.563456,
+  "targobank-plus-depot": 1.227064,
+  "trade-republic-depot": 3.871197,
+  "tradegate-direct-depot": 4.303718,
+  "traders-place-depot": 4.429865,
+  "trading-212-depot": 4.317238,
+  "vivid-plus-depot": 1.295872,
+  "vivid-prime-depot": 1.295872,
+  "vivid-standard": 1.551134,
+  "bux-plus": 0.963303,
+  "bux-prime": 1.020642,
+  "hypovereinsbank-hvb-depot": 1.089450,
   "hypovereinsbank-smartdepot": 1.823394,
+  "ing-direkt-depot": 2.098624,
   "lynx-depot": 1.227064,
-  "bux-plus": 1.100917,
-  "bux-prime": 1.08945,
-  "hypovereinsbank-hvb-depot": 1.08945,
   "willbe-depot": 1.009174,
+  "xtb-depot": 2.041284,
 };
 /** Die genaue Note, wie sie jetzt gilt: die des Rechners, bei geänderten Anteilen die neue. */
 const exaktJetzt = (z: Zeile) => NEUE_NOTE[z.id] ?? z.exakt;
@@ -76,15 +107,15 @@ describe("Methodik Dezember 2026: jede Note gleich der Rechner-Note", () => {
     for (const z of TABELLE) expect(brokerVergleich.some((a) => a.id === z.id), z.id).toBe(true);
   });
 
-  it("mit den heutigen Werten (ohne Anbieter-Belege) weichen Note, Halal-Teil und Kosten-Teil jedes Depots höchstens 0,005 vom Rechner ab", () => {
+  it("ohne Anbieter-Belege rechnet jedes Depot den Rechner-Wert, nur Handelsplätze und Service ohne Beleg zählen 0 statt des alten Werts (Halal-Teil unverändert)", () => {
     const abweichungen: string[] = [];
     for (const z of TABELLE) {
       const a = brokerVergleich.find((x) => x.id === z.id)!;
       const w = depotRechenweg(a, {});
-      if (Math.abs(r2(Math.min(5, w.noteExakt)) - z.note) > ABWEICHUNG) abweichungen.push(`${z.id} Note ${r2(w.noteExakt)} statt ${z.note}`);
+      const delta = MERKMALE.reduce((s, k) => s + ((k === "sitz" || DEPOT_ZUSATZ[z.id]?.[k]?.quelle ? heute(z.id, k) : 0) - heute(z.id, k)) * GEWICHT[k], 0);
+      const erwartet = z.exakt + (0.5 * 5 * delta) / w.kosten.max;
+      if (Math.abs(w.noteExakt - erwartet) > 1e-6) abweichungen.push(`${z.id} genaue Note ${w.noteExakt} statt ${erwartet}`);
       if (Math.abs(r2(w.halal.teil) - z.halal) > ABWEICHUNG) abweichungen.push(`${z.id} Halal ${r2(w.halal.teil)} statt ${z.halal}`);
-      if (Math.abs(r2(w.kosten.teil) - z.kosten) > ABWEICHUNG) abweichungen.push(`${z.id} Kosten ${r2(w.kosten.teil)} statt ${z.kosten}`);
-      if (Math.abs(w.noteExakt - z.exakt) > 1e-6) abweichungen.push(`${z.id} genaue Note ${w.noteExakt} statt ${z.exakt}`);
     }
     expect(abweichungen).toEqual([]);
   });
@@ -92,7 +123,7 @@ describe("Methodik Dezember 2026: jede Note gleich der Rechner-Note", () => {
   it("Depots ohne neuen Wert aus den Anbieter-Belegen: Note, Halal-Teil und Kosten-Teil weichen höchstens 0,005 vom Rechner ab", () => {
     const abweichungen: string[] = [];
     const geprueft = TABELLE.filter((z) => !hatNeuenWert(z.id));
-    expect(geprueft.length).toBeGreaterThan(30);
+    expect(geprueft.length).toBeGreaterThan(10);
     for (const z of geprueft) {
       const a = brokerVergleich.find((x) => x.id === z.id)!;
       const w = depotRechenweg(a);
@@ -140,7 +171,7 @@ describe("Methodik Dezember 2026: jede Note gleich der Rechner-Note", () => {
     expect(r.gerankt.map((b) => b.anbieter.id)).toEqual(erwartet);
   });
 
-  it("neue Rangfolge nach den Anbieter-Belegen: S Broker 4,61 vor flatex 4,59, Smartbroker+ 4,48 auf 3, Scalable Capital auf 4 vor Consorsbank, Traders Place (4,43) auf 6", () => {
+  it("neue Rangfolge ohne Punkte für unbelegte Werte: S Broker 4,61 vor flatex 4,59, Smartbroker+ 4,48 auf 3, Scalable Capital auf 4, Traders Place (4,43) auf 5, tradegate.direct auf 6, Consorsbank (4,21) auf 8", () => {
     const r = rangfolge(depotAnzeige, "depot", { finanzMax: DEPOT_FINANZ_MAX }).gerankt;
     const b = (id: string) => r.find((x) => x.anbieter.id === id)!;
     expect(r.slice(0, 6).map((x) => x.anbieter.id)).toEqual([
@@ -148,12 +179,16 @@ describe("Methodik Dezember 2026: jede Note gleich der Rechner-Note", () => {
       "flatex-depot",
       "smartbroker-plus-depot",
       "scalable-capital-free-broker",
-      "consorsbank-depot",
       "traders-place-depot",
+      "tradegate-direct-depot",
     ]);
-    expect(r.slice(0, 6).map((x) => x.note)).toEqual([4.61, 4.59, 4.48, 4.45, 4.44, 4.43]);
+    expect(r.slice(0, 6).map((x) => x.note)).toEqual([4.61, 4.59, 4.48, 4.45, 4.43, 4.3]);
     expect(b("smartbroker-plus-depot").platz).toBe(3);
-    expect(b("traders-place-depot").platz).toBe(6);
+    expect(b("traders-place-depot").platz).toBe(5);
+    expect([b("bbbank-depot").platz, b("bbbank-depot").note]).toEqual([7, 4.24]);
+    expect([b("consorsbank-depot").platz, b("consorsbank-depot").note]).toEqual([8, 4.21]);
+    expect([b("trade-republic-depot").platz, b("trade-republic-depot").note]).toEqual([9, 3.87]);
+    expect([b("comdirect-depot").platz, b("comdirect-depot").note]).toEqual([13, 3.53]);
   });
 
   it("gleiche genaue Note: Reihenfolge nach Name, die Plätze laufen fortlaufend, nie geteilt (Pax-Bank Klassisches Depot und Online-Brokerage)", () => {
@@ -179,7 +214,7 @@ describe("Methodik Dezember 2026: jede Note gleich der Rechner-Note", () => {
     }
   });
 
-  it("Übernahme der Anbieter-Belege: nur Werte mit Beleg, offene Werte bleiben ohne Eintrag (rechnen wie heute), Consorsbank-Sitz bleibt nein", () => {
+  it("Übernahme der Anbieter-Belege: nur Werte mit Beleg, offene Werte bleiben ohne Eintrag (zählen 0 Punkte), Consorsbank-Sitz bleibt nein", () => {
     const eintraege = Object.entries(ANBIETER_BELEGE);
     const zahl = (k: (typeof MERKMALE)[number]) => eintraege.filter(([, e]) => e[k]).length;
     expect([zahl("handelsplaetze"), zahl("kundenservice"), zahl("sitz")]).toEqual([38, 57, 63]);
@@ -219,6 +254,31 @@ describe("Methodik Dezember 2026: jede Note gleich der Rechner-Note", () => {
     expect(zeile(mit, "Sitz der depotführenden Bank in Deutschland")).toEqual(zeile(vorher, "Sitz der depotführenden Bank in Deutschland"));
     const delta = (1.5 - zeile(vorher, "Handelsplätze").punkte + (4 - zeile(vorher, "Kundenservice-Wege").punkte)) / mit.kosten.max;
     expect(mit.kosten.teil - vorher.kosten.teil).toBeCloseTo(5 * delta, 9);
+  });
+
+  it("Handelsplätze und Kundenservice ohne Anbieter-Beleg zählen 0 Punkte, im Depot-Vergleich und im ETF-Sparplan (Methodik-Seite: „Was nicht beim Anbieter geprüft ist, zählt 0 Punkte“)", () => {
+    let ohne = 0;
+    for (const liste of [depotAnzeige, etfSparplanDepots]) {
+      for (const a of liste) {
+        for (const [k, kriterium] of [["handelsplaetze", "Handelsplätze"], ["kundenservice", "Kundenservice-Wege"]] as const) {
+          const z = depotRechenweg(a).zeilen.find((x) => x.kriterium === kriterium)!;
+          if (ANBIETER_BELEGE[a.id]?.[k] || DEPOT_ZUSATZ[a.id]?.[k]?.quelle) continue;
+          ohne++;
+          expect(z.punkte, `${a.id} ${kriterium}`).toBe(0);
+          expect(z.wert, `${a.id} ${kriterium}`).toBe("nicht belegt");
+          expect(z.quelle, `${a.id} ${kriterium}`).toBeNull();
+        }
+      }
+    }
+    expect(ohne).toBeGreaterThan(30);
+  });
+
+  it("Prüfung SEO116 M2: Consorsbank (Service ohne Beleg) liegt hinter Traders Place, tradegate.direct und BBBank", () => {
+    const r = rangfolge(depotAnzeige, "depot", { finanzMax: DEPOT_FINANZ_MAX }).gerankt;
+    const platz = (id: string) => r.find((b) => b.anbieter.id === id)!.platz;
+    expect(platz("consorsbank-depot")).toBeGreaterThan(platz("traders-place-depot"));
+    expect(platz("consorsbank-depot")).toBeGreaterThan(platz("tradegate-direct-depot"));
+    expect(platz("consorsbank-depot")).toBeGreaterThan(platz("bbbank-depot"));
   });
 
   it("die Gewichte sind die aus dem Rechner", () => {

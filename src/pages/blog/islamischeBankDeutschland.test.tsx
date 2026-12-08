@@ -117,14 +117,14 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(saetze.filter((s) => /islamisch\w* Bank/.test(s)).join(" ")).not.toMatch(ANDERE_BANKEN);
   });
 
-  it("drei Blöcke top3, match, eins; „Meine Top 3 Konten für Muslime“; Block 1 nach „Kurz gesagt“, zwischen den Blöcken eine H2, danach kein Aufruf, ein PartnerHinweis vor der FAQ", () => {
+  it("drei Blöcke top3, match, eins; „Meine Top 3 Girokonten für Muslime“; Block 1 nach „Kurz gesagt“, zwischen den Blöcken eine H2, danach kein Aufruf, ein PartnerHinweis vor der FAQ", () => {
     const c = zeige();
     const bloecke = [...text(c).querySelectorAll('[data-vorlage="aufruf-block"]')];
     expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
     expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
     expect(folgt(c.querySelector(`#${H.kurz.id}`)!, bloecke[0])).toBe(true);
     expect(folgt(bloecke[0], c.querySelector(`#${H.stufen.id}`)!)).toBe(true);
-    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`);
+    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Girokonten für Muslime aus ${giroAnzahl}`);
     expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
     expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe("/vorlagen/girokonto-bonus");
     expect(bloecke[0].querySelectorAll("p").length, "Top 3 ohne Zeile (Elias SEO103-05)").toBe(1);
@@ -132,7 +132,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     for (const a of giroTop3) expect(namen).toContain(a.name);
     expect(bloecke[1].querySelector('a[href="/check?art=konto"]')!.textContent).toBe(SELBSTTEST_TEXT);
     expect(nb(bloecke[1].textContent)).toContain(selbsttestTitel("konto", giroAnzahl));
-    expect(nb(bloecke[2].textContent)).toContain(`Platz 1 von ${giroAnzahl} Konten: Norisbank`);
+    expect(nb(bloecke[2].textContent)).toContain(`Platz 1 von ${giroAnzahl} Girokonten: Norisbank`);
     expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(giroReihe[0].link);
     expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
     // Block 2 steht unter der Tabelle „KT Bank gegen meine Top 3“, zwischen je zwei Blöcken liegt eine H2 (R1.41)
@@ -367,7 +367,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(alt.tagName).toBe("H3");
     const altAbsatz = nb(alt.parentElement!.querySelector("p")!.textContent);
     expect(altAbsatz.startsWith("Als Alternative zur KT Bank passt ein normales Girokonto ohne Guthabenzinsen und ohne Dispo ab Start.")).toBe(true);
-    expect(altAbsatz).toContain(`Davon gibt es ${OHNE_ZINS_UND_DISPO - 1} unter den ${giroAnzahl} Konten im Halal Girokonto Vergleich.`);
+    expect(altAbsatz).toContain(`Davon gibt es ${OHNE_ZINS_UND_DISPO - 1} unter den ${giroAnzahl} Girokonten im Halal Girokonto Vergleich.`);
     expect(alt.parentElement!.querySelector("p a")!.getAttribute("href")).toBe("/vergleich/girokonto");
     // FAQ: die zwei neuen Fragen mit Quelle, ohne Gelehrten
     const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;

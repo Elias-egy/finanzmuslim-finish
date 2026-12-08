@@ -106,7 +106,6 @@ describe("Blog-Register", () => {
     "spenden-im-islam": "8. Dezember 2026",
     "haus-kaufen-ohne-zinsen": "8. Dezember 2026",
     "nisab": "8. Dezember 2026",
-    "auto-kaufen-ohne-zinsen": "8. Dezember 2026",
   };
 
   // SEO107 Nacht (E2): auch die 16 umgezogenen Wissensbeiträge tragen als Namen in der Übersicht wortgleich die H1 ihrer Seite.

@@ -507,7 +507,7 @@ const IslamischeBankDeutschland = () => (
               <strong>Nur eine:</strong> Die KT Bank ist die einzige islamische Bank in Deutschland.
             </li>
             <li>
-              <strong>Ohne Zinsen geht auch woanders:</strong> Bei {OHNE_ZINS_NORMAL} der {giroAnzahl} Konten in meinem Vergleich gibt es keine
+              <strong>Ohne Zinsen geht auch woanders:</strong> Bei {OHNE_ZINS_NORMAL} der {giroAnzahl} Girokonten in meinem Vergleich gibt es keine
               Guthabenzinsen und ab Start keinen Dispo. Für dein Alltagskonto musst du also nicht zur KT Bank wechseln.
             </li>
             <li>
@@ -518,7 +518,7 @@ const IslamischeBankDeutschland = () => (
             </li>
           </ul>
           <p>
-            Alle {giroAnzahl} Konten nebeneinander: <TL to={GIRO}>{ANKER_GIRO}</TL>.
+            Alle {giroAnzahl} Girokonten nebeneinander: <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -527,7 +527,7 @@ const IslamischeBankDeutschland = () => (
       <Base44Aufruf
         erster
         form="top3"
-        titel={`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`}
+        titel={`Meine Top 3 Girokonten für Muslime aus ${giroAnzahl}`}
         knopfText="Zu meiner Top 3"
         ziel={TOP3_ZIEL_KONTO}
         logos={GIRO_LOGOS}
@@ -706,7 +706,7 @@ const IslamischeBankDeutschland = () => (
           <RuhigeTabelle
             merkmalTitel="Merkmal"
             kompakt
-            beschriftung={`KT Bank gegen ${VERGLEICH_SPALTEN.slice(1).join(", ")}, die ersten drei Konten des Halal Girokonto Vergleichs: Kosten im Monat, Zinsen, Dispo, Apple Pay, Abheben, Einzahlen, Filialen, passt zu`}
+            beschriftung={`KT Bank gegen ${VERGLEICH_SPALTEN.slice(1).join(", ")}, die ersten drei Girokonten des Halal Girokonto Vergleichs: Kosten im Monat, Zinsen, Dispo, Apple Pay, Abheben, Einzahlen, Filialen, passt zu`}
             spalten={VERGLEICH_SPALTEN}
             hervorgehobeneSpalte={1}
             zeilen={VERGLEICH_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: z.werte }))}
@@ -763,14 +763,14 @@ const IslamischeBankDeutschland = () => (
         <H3 id={H.alternative.id}>{H.alternative.text}</H3>
         <Fliesstext>
           <p>
-            Als Alternative zur KT Bank passt ein normales Girokonto ohne Guthabenzinsen und ohne Dispo ab Start. Davon gibt es {OHNE_ZINS_NORMAL} unter den {giroAnzahl} Konten im{" "}
+            Als Alternative zur KT Bank passt ein normales Girokonto ohne Guthabenzinsen und ohne Dispo ab Start. Davon gibt es {OHNE_ZINS_NORMAL} unter den {giroAnzahl} Girokonten im{" "}
             <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
         </Fliesstext>
         <Fliesstext>
           {/* Elias SEO108-01: „Und was wenn die reicht die KT Bank nicht? Genau dafür haben wir einen realistischen Vergleich gemacht von Bankkonten mit muslimischer Nutzung.“ */}
           <p>
-            Genau dafür habe ich {giroAnzahl} Konten verglichen, mit dem, was für Muslime zählt: Zinsen aufs Guthaben, Dispo, Kosten, Karte und Bargeld.
+            Genau dafür habe ich {giroAnzahl} Girokonten verglichen, mit dem, was für Muslime zählt: Zinsen aufs Guthaben, Dispo, Kosten, Karte und Bargeld.
           </p>
           <p>Das sind die ersten drei meines Girokonto-Vergleichs, in dieser Reihenfolge.</p>
         </Fliesstext>
@@ -787,13 +787,13 @@ const IslamischeBankDeutschland = () => (
             kosten={eintragKosten(a.id)}
           />
         ))}
-        <Base44SatzAufruf frage={`Willst du alle ${giroAnzahl} Konten nebeneinander sehen?`} linkText={ANKER_GIRO} ziel={GIRO} stelle="text-mitte" />
+        <Base44SatzAufruf frage={`Willst du alle ${giroAnzahl} Girokonten nebeneinander sehen?`} linkText={ANKER_GIRO} ziel={GIRO} stelle="text-mitte" />
       </section>
 
       {/* Block 3: Platz 1 direkt zum Partner; danach kein Aufruf mehr. */}
       <Base44Aufruf
         form="eins"
-        titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
+        titel={`Platz 1 von ${giroAnzahl} Girokonten: ${NR_EINS.name}`}
         satz={NR_EINS_ZINS_UND_DISPO ? "Ohne Guthabenzinsen und ohne Dispo ab Start." : undefined}
         knopfText={`Zur ${NR_EINS.name}`}
         ziel={NR_EINS.link!}
