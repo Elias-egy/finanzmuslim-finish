@@ -1,8 +1,10 @@
 # finanzmuslim
 
-> Islamkonform investieren in Deutschland: geprüfte Anlagen, Rechner und
-> Anbietervergleiche. Für Muslime, die in Aktien, ETFs, Sukuk, Gold und Silber
-> anlegen wollen, ohne dass ein Zinsgeschäft mitläuft.
+> finanzmuslim ist ein Vergleichsportal für Muslime: Wir vergleichen Girokonten,
+> Depots, Geschäftskonten, Gold und Krypto-Börsen danach, ob sie sich ohne Zinsen
+> nutzen lassen. Die Vergleiche gelten für Deutschland; für Österreich gibt es
+> Girokonten, Depots, Gold und Krypto-Börsen. Dazu kommen geprüfte Anlagen und
+> Rechner für Muslime, die in Aktien, ETFs, Sukuk, Gold und Silber anlegen wollen.
 
 finanzmuslim wird von Elias El-Gendy in Hamburg betrieben. Die Seite bildet und
 vergleicht, sie berät nicht und führt keine Order aus. Wo Gelehrte uneins sind,
@@ -22,11 +24,13 @@ geprüft".
 - [Ist iShares MSCI World Islamic halal?](/halal-anlagen/ishares-msci-world-islamic): Muster einer
   Einzelseite. Jede Anlage hat eine Seite „Ist <Name> halal?“ mit dem Nachweis der Prüfstelle, Kosten,
   Kursverlauf und häufigen Fragen. Kurse sind Schlusskurse, keine Echtzeitkurse.
-- [Alle Vergleiche](/vergleiche): Übersicht aller Anbietervergleiche.
+- [Alle Vergleiche](/vergleiche): Übersicht aller Anbietervergleiche für Deutschland.
+- [Alle Vergleiche für Österreich](/at/vergleiche): Girokonten, Depots, Gold und Krypto-Börsen für Muslime in Österreich.
 - [Depot-Vergleich](/vergleich/depot): Broker nach vier Kriterien, die in
   normalen Vergleichen fehlen: Guthabenzins, Wertpapierkredit, Hebelprodukte,
   sharia-konforme ETFs.
 - [Girokonto-Vergleich](/vergleich/girokonto): Girokonten für Muslime, die sich ohne Zinsen nutzen lassen.
+- [Geschäftskonto-Vergleich](/vergleich/geschaeftskonto): Geschäftskonten für Muslime, die sich ohne Zinsen nutzen lassen.
 - [Krypto-Börsen](/vergleich/krypto): Börsen, bei denen du echte Coins zinsfrei kaufst.
 - [Edelmetalle](/vergleich/edelmetalle): Welcher Broker passt, wenn du Gold und Silber islamkonform kaufen willst.
 - [Screening-Apps](/vergleich/screening-apps): Werkzeuge, die dir sagen, ob eine Aktie halal ist, und worin sie sich unterscheiden.

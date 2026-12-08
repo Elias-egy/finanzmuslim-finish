@@ -29,6 +29,7 @@ import OsWelt, { OS_GRUND } from "@/components/OsWelt";
 import guideVorschau from "@/assets/halal-starter-guide-vorschau.webp";
 import { MIT_OS } from "@/config/phase";
 import { ANZAHL_HALAL_ANLAGEN } from "@/data/anzahlen";
+import { DIENST_META, DIENST_SATZ } from "@/data/dienstleistung";
 
 import eliasCutout from "@/assets/elias-freigestellt.webp";
 import rechnerRender from "@/assets/rechner-v2.webp";
@@ -186,8 +187,9 @@ const Index = () => {
     <Seo
       /* SEO108 (Bericht data/seo/seo108/bericht-livegang.md Abschnitt 3 Zeile 3 und 5c): „halal investieren“ trägt nur noch /blog/halal-investieren.
          Die Startseite holt ihre Klicks über die Marke („finanzmuslim“ 360 Einblendungen, Platz 1; November 41 von 87 Klicks), darum Marke vorn. */
-      title="finanzmuslim: Vergleiche, Rechner und Guides"
-      description="finanzmuslim: geprüfte Anlagen, Rechner und Vergleiche für Muslime in Deutschland. Finde heraus, welches Depot und welches Konto ohne Zinsgeschäft arbeitet."
+      /* SEO116 S1 (Elias 08.12.2026: „ganz klar definieren, was wir anbieten“): Title und Meta sagen, dass finanzmuslim ein Vergleichsportal ist; Semrush: Dienstleister-Seiten werden am häufigsten zitiert. */
+      title="finanzmuslim: Finanzvergleich für Muslime (Depot, Girokonto)"
+      description={DIENST_META}
       path="/"
       jsonLd={startseiteJsonLd}
     />
@@ -214,7 +216,8 @@ const Index = () => {
                 <br className="hidden sm:block" /> Glauben zu riskieren
               </h1>
               <p className="max-md:order-2 mt-3 kurz:mt-2 max-w-[680px] text-[17px] [text-wrap:balance] leading-[26px] text-muted-foreground md:mt-6 md:text-[22px] md:leading-[32px]">
-                Lerne, wie du dein Geld islamkonform anlegst und Zinsen erkennst.
+                {/* SEO116 S1: der Definitionssatz steht sichtbar im ersten Schirm, an der Stelle der bisherigen Unterzeile. */}
+                {DIENST_SATZ}
                 {/* Am Handy sagt der Knopf direkt darunter dasselbe. */}
                 <span className="hidden md:inline"> Finde die passenden Produkte in wenigen Schritten.</span>
               </p>
