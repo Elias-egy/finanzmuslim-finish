@@ -2,12 +2,9 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import Nisab, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/Nisab";
-import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
-import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
-import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
 import nisabDaten from "@/data/nisab.json";
 import { nisabEuro } from "@/lib/nisab";
-import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
+import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeBrueckeGiro, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W5, Zeile L47: /blog/nisab im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. */
 describe("/blog/nisab", () => {
@@ -23,7 +20,6 @@ describe("/blog/nisab", () => {
   afterEach(() => {
     document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
   });
-  const nr1 = topDrei()[0];
   const eur = (n: number) => n.toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).replace(/\s/g, " ");
   const zeige = () =>
     render(
@@ -42,7 +38,7 @@ describe("/blog/nisab", () => {
       meta: META,
       rubrik: "Depot",
       veroeffentlicht: "16.08.2026",
-      aktualisiert: "06.12.2026",
+      aktualisiert: "08.12.2026",
     });
   });
 
@@ -91,18 +87,13 @@ describe("/blog/nisab", () => {
     expect(nb(c.textContent)).toContain(nisabDaten.stand);
   });
 
-  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe (SEO116-09): Brücke vom Girokonto, das für den Nisab zählt, mit genau einem Aufruf (Platz 1 der Girokonten), keine Depot-Blöcke, Karte rechts und Schluss zu Platz 1 des Girokonto-Vergleichs", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
-      top3Ziel: TOP3_ZIEL,
-      matchTitel: selbsttestTitel("depot", depotAnzahl),
-      matchZiel: MATCH_ZIEL,
-      einsTitel: `Platz ${nr1.platz} von ${depotAnzahl} Depots: ${nr1.anbieter.name}`,
-      einsZiel: nr1.anbieter.link!,
-      nr1Ziel: nr1.anbieter.link!,
-    });
-    expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
+    pruefeBrueckeGiro(c, { anteilMin: 0.4, anteilMax: 0.85 });
+    const bruecke = c.querySelector('[data-vorlage="bruecke-girokonto"]')!;
+    expect(bruecke.closest("section")!.querySelector("h2")!.textContent).toBe("Was zählt zum Vermögen für den Nisab?");
+    // Der Satz zum Girokonto steht direkt vor der Brücke.
+    expect(nb(bruecke.previousElementSibling!.querySelector("p:last-child")!.textContent)).toBe("Dein Girokonto zählt mit, weil du jederzeit darüber verfügen kannst.");
   });
 
   it("Links: Money Page, Zakat Rechner, Zakat-Beitrag und Geschwister, nur Adressen, die es gibt", () => {

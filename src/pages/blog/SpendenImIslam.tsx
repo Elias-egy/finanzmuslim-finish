@@ -1,6 +1,5 @@
 import Seo from "@/components/Seo";
 import { beitragName } from "@/data/wissenBeitraege";
-import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { BIO, ExternLink, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
 import { Fliesstext, FragenOffen, H2, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
@@ -16,6 +15,7 @@ import {
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { quellenVon } from "@/data/beitragQuellen";
 import { GIRO_ENDE } from "./aufrufEnde";
+import { GiroBruecke } from "./GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("spenden-im-islam");
 
@@ -29,6 +29,8 @@ const QUELLEN_LISTE = quellenVon("spenden-im-islam");
  * Keine Spendenorganisation genannt oder verlinkt, kein Betrag in Euro. Aufrufe seit SEO116 (Elias SEO116-04, 08.12.2026): Es gibt keinen Vergleich zum Thema, darum steht der
  * Zakat Rechner in der Mitte als blauer Link in einem Satz (kein Aufruf-Block, kein fetter Satz); Karte rechts und Schluss führen zu Geld, zum Platz 1 des
  * Girokonto-Vergleichs („Finde dein zinsfreies Girokonto“, Name, Platz und Zahl aus den Daten, aufrufEnde.ts), passend zum Abschnitt über Zinsgeld; dazu der Verweis auf /blog/zakat.
+ * Seit SEO116-09 (Elias, 08.12.2026: „nicht, Hausfinanzierung, und es gibt ja auch ein Bankkonto. Sowas wollen wir nicht“): Der angehängte Satz „Wer gar keine Zinsen bekommen
+ * will …“ am Ende des Zinsgeld-Abschnitts ist durch eine Brücke ersetzt (woher die Zinsen kommen: das eigene Girokonto), danach der eine Aufruf im Text (Platz 1 der Girokonten).
  */
 
 const PFAD = "/blog/spenden-im-islam";
@@ -40,7 +42,7 @@ const RECHNER = "/zakat-rechner";
  */
 const QURAN_92 = "https://quran.com/3/92";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -402,11 +404,13 @@ const SpendenImIslam = () => (
           <p>
             Mehr dazu: <TL to="/blog/zinsen-im-islam">{LINKTEXT.zinsen}</TL>. Wie du Erträge reinigst, steht hier: <TL to="/blog/ertraege-reinigen">{LINKTEXT.bereinigung}</TL>.
           </p>
-          {/* SEO115 M13 (80-20-upgrades.md): ein Satz in den Kaufweg, kein Partner und kein Depot-Block; Zinsgeld ist der Punkt, an dem das Konto selbst zählt. */}
-          <p>
-            Wer gar keine Zinsen bekommen will, findet hier die Girokonten, die du ohne Zinsen nutzen kannst: <TL to="/vergleich/girokonto">{ANKER_VERGLEICH["/vergleich/girokonto"]}</TL>.
-          </p>
         </Fliesstext>
+        {/* SEO116-09: Brücke vom Zinsgeld zum Zinsproblem im eigenen Girokonto (statt des angehängten Satzes aus SEO115 M13), danach der eine Aufruf im Text.
+            Sachaussagen wie im Beitrag /blog/girokonto-ohne-zinsen (Dispo, Zinsen aufs Guthaben, „in zehn Minuten“); keine religiöse Aussage. */}
+        <GiroBruecke>
+          <p>Bleibt die Frage, woher solche Zinsen kommen. Die wenigsten Muslime wissen, dass sie über ihr eigenes Girokonto tagtäglich mit Zinsen arbeiten.</p>
+          <p>Ein eingeräumter Dispo oder Zinsen aufs Guthaben reichen schon. Statt Zinsen wegzugeben, stellst du das mit einem kurzen Check und zehn Minuten Wechsel ab.</p>
+        </GiroBruecke>
       </section>
 
       <PartnerHinweis />

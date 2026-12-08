@@ -17,7 +17,8 @@ import nisabDaten from "@/data/nisab.json";
 import { nisabEuro } from "@/lib/nisab";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
-import { DEPOT_ENDE } from "./aufrufEnde";
+import { GIRO_ENDE } from "./aufrufEnde";
+import { GiroBruecke } from "./GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("zakat");
 
@@ -30,8 +31,11 @@ const QUELLEN_LISTE = quellenVon("zakat");
  * Seite. Der Name steht nur unten als Gelehrtenquelle (Elias SEO110-03, Regel 46a), im Text „Gelehrte“ oder „nach einer Gelehrtenquelle“. Folge und Zeit stehen nur als Kommentar über dem Satz. Ohne Rechtsschul-Zuordnung, ohne Reingehalt und Unterschreiten (das trägt /blog/nisab), ohne Krypto, Aktien und Zinsgeld (tragen die Geschwisterseiten).
  * Belege je Satz: docs/blog/pruefer-seo106/zakat.txt.belege.md.
  * Aufrufe seit SEO116 (Elias SEO116-04, 08.12.2026): Es gibt keinen Vergleich zum Thema, darum steht der Zakat Rechner in der Mitte als blauer Link in einem Satz (kein
- * Aufruf-Block, kein fetter Satz), die Karte rechts und der Schluss führen zu Geld: zum Platz 1 des Depot-Vergleichs („Bau dein Vermögen halal auf“, Name, Platz und Zahl
- * aus den Daten, aufrufEnde.ts). Den Weg in den Depot-Vergleich nehmen außerdem der Textlink im zweiten Absatz und der Beitrag zu Aktien und ETFs.
+ * Aufruf-Block, kein fetter Satz), die Karte rechts und der Schluss führen zu Geld.
+ * Seit SEO116-09 (Elias, 08.12.2026: „bei sowas wie der Zakat … die Girokonten sind meist immer besser als die Depots bei weit entfernten Themen … nicht nur zählen muss,
+ * sondern auch weiß, dass sein Konto ohne Zinsen arbeitet“): Unter „Wer zahlt Zakat?“ führt eine Brücke vom Girokonto, das zur Zakat zählt, zum Zinsproblem im eigenen
+ * Girokonto, danach der eine Aufruf im Text (Platz 1 der Girokonten); Karte rechts und Schluss führen zum Platz 1 des Girokonto-Vergleichs („Finde dein zinsfreies
+ * Girokonto“, Name, Platz und Zahl aus den Daten, aufrufEnde.ts). Den Weg in den Depot-Vergleich nehmen weiter der Textlink im zweiten Absatz und der Beitrag zu Aktien und ETFs.
  * Neuer Abschnitt „Worauf zahle ich Zakat und wie viel?“ mit Tabelle (Elias SEO116-04: „worauf zahle ich Zakat … Gold oder was“): nur Aussagen, die in diesem Beitrag oder in
  * /blog/zakat-auf-aktien-etf-krypto schon mit ihrer Quelle stehen.
  * Euro-Werte und Datum kommen aus src/data/nisab.json über src/lib/nisab.ts, das Rechenbeispiel aus dem Code.
@@ -243,10 +247,10 @@ const graph = () => ({
   ],
 });
 
-/** Karte rechts und Schluss: Platz 1 des Depot-Vergleichs (Name, Logo, Link, Platz und Zahl aus den Daten). */
-const SCHLUSS = DEPOT_ENDE.aufruf;
-const NR_EINS = DEPOT_ENDE.anbieter;
-const NR_EINS_LOGO = DEPOT_ENDE.logo;
+/** Karte rechts und Schluss: Platz 1 des Girokonto-Vergleichs (Name, Logo, Link, Platz und Zahl aus den Daten, SEO116-09). */
+const SCHLUSS = GIRO_ENDE.aufruf;
+const NR_EINS = GIRO_ENDE.anbieter;
+const NR_EINS_LOGO = GIRO_ENDE.logo;
 
 /** Grafik zum Rechenbeispiel (Entwurf, Bilder): ein Block mit dem Stichtagswert, davon ein schmaler Streifen als Zakat. Maße aus dem Satz, keine feste Zahl. */
 const BeispielGrafik = () => {
@@ -380,6 +384,14 @@ const Zakat = () => (
             zählen sie mit.
           </p>
         </Fliesstext>
+        {/* SEO116-09: Brücke vom Girokonto, das zur Zakat zählt, zum Zinsproblem im eigenen Girokonto; danach der eine Aufruf im Text. Sachaussagen wie im Beitrag
+            /blog/girokonto-ohne-zinsen („Fünf Dinge an einem Girokonto bringen Zinsen ins Spiel: der Dispo, Zinsen aufs Guthaben …“, „Den Dispo nur nicht zu nutzen reicht nicht,
+            solange er eingeräumt ist“, „in zehn Minuten“); keine religiöse Aussage. */}
+        <GiroBruecke>
+          <p>Dein Girokonto zählt also zur Zakat, und du rechnest es auf den Cent genau. Ob es auch ohne Zinsen arbeitet, prüfen die wenigsten.</p>
+          <p>Dabei arbeiten viele Muslime über ihr eigenes Girokonto tagtäglich mit Zinsen, ohne es zu wissen. Ein eingeräumter Dispo oder Zinsen aufs Guthaben reichen schon.</p>
+          <p>Ändern kannst du das mit einem kurzen Check und zehn Minuten Wechsel.</p>
+        </GiroBruecke>
       </section>
 
       <section>

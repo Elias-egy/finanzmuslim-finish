@@ -2,10 +2,9 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import HausKaufenOhneZinsen, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/HausKaufenOhneZinsen";
-import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
-import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
+import { topDrei } from "@/components/blog/bausteine2";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
-import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
+import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeBrueckeGiro, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W2, Zeile L16: /blog/haus-kaufen-ohne-zinsen als Guide im neuen Design (05-system.md Abschnitt 3.5 und 4). */
 const NR_EINS = topDrei()[0].anbieter;
@@ -36,7 +35,7 @@ describe("/blog/haus-kaufen-ohne-zinsen", () => {
     const c = zeige();
     expect(TITEL).toBe("Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026");
     expect(TITLE_TAG).toBe("Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026");
-    pruefeKopf(c, { hauptwort: "Haus kaufen ohne Zinsen", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Depot", veroeffentlicht: "15.08.2026", aktualisiert: "06.12.2026", jahrInH1: true });
+    pruefeKopf(c, { hauptwort: "Haus kaufen ohne Zinsen", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Depot", veroeffentlicht: "15.08.2026", aktualisiert: "08.12.2026", jahrInH1: true });
   });
 
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel, Länge des Guides", () => {
@@ -84,17 +83,12 @@ describe("/blog/haus-kaufen-ohne-zinsen", () => {
     expect(zwei).not.toContain(NR_EINS.name);
   });
 
-  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe (SEO116-09): Brücke vom Baukredit zum Girokonto mit genau einem Aufruf (Platz 1 der Girokonten), keine Depot-Blöcke, Karte rechts und Schluss zu Platz 1 des Girokonto-Vergleichs", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
-      top3Ziel: TOP3_ZIEL,
-      matchTitel: selbsttestTitel("depot", depotAnzahl),
-      matchZiel: MATCH_ZIEL,
-      einsTitel: `Platz 1 von ${depotAnzahl} Depots: ${NR_EINS.name}`,
-      einsZiel: NR_EINS.link!,
-      nr1Ziel: NR_EINS.link!,
-    });
+    pruefeBrueckeGiro(c, { anteilMin: 0.15, anteilMax: 0.45 });
+    const bruecke = c.querySelector('[data-vorlage="bruecke-girokonto"]')!;
+    expect(bruecke.closest("section")!.querySelector("h2")!.textContent).toBe("Warum ist ein normaler Baukredit ein Problem?");
+    expect(nb(bruecke.textContent)).toContain("Und Zinsen stecken nicht nur im Baukredit.");
   });
 
   it("Links: Money Page, ETF Sparplan Vergleich (Linkplan), Geschwister mit Registernamen, nur Adressen, die es gibt", () => {

@@ -1,8 +1,7 @@
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, Video, YOUTUBE, videoClips } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
-  Base44Aufruf,
   Base44AufrufRechts,
   Base44Inhalt,
   Base44Kopf,
@@ -10,13 +9,13 @@ import {
   Base44Seite,
   Base44Titelbild,
   PartnerHinweis,
-  SELBSTTEST_TEXT,
   type InhaltEintrag,
-  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
+import { GIRO_ENDE } from "@/pages/blog/aufrufEnde";
+import { GiroBruecke } from "@/pages/blog/GiroBruecke";
 import { KAPITEL_LEASING, VIDEO_LEASING } from "@/data/blogVideos";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
-import { anzahl, depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
+import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { beitragName } from "@/data/wissenBeitraege";
 import { Bild } from "@/components/beitrag";
@@ -30,7 +29,11 @@ const QUELLEN_LISTE = quellenVon("auto-kaufen-ohne-zinsen");
  * Hauptwort „auto kaufen ohne zinsen halal“ (210 Suchen, KD 25, Semrush) steht wortgleich vorn in Title, H1, Meta und erstem Satz (titel.tsv Z. 40, Empfehlung variante_1).
  * Die Adresse bleibt (Entscheid der Hauptsitzung 05.12.: keine Adressumzüge live stehender Seiten, nur der Title ändert sich). Das größere Wort „auto finanzieren ohne zinsen“
  * (1.000, KD 27) passt nicht mehr unter 60 Zeichen und steht darum als H2 auf der Seite; „halal auto finanzieren“ (140) und „kt bank autofinanzierung“ (210) ebenfalls als H2.
- * Zwei ki_fragen als H2 wörtlich. Aufruf-Ziel Depot-Vergleich (Bündel Depot), drei Blöcke, Karte rechts, Schluss. Gleiche Datei, gleicher Export, gleiche Adresse.
+ * Zwei ki_fragen als H2 wörtlich. Gleiche Datei, gleicher Export, gleiche Adresse.
+ * Aufrufe seit SEO116-09 (Elias, 08.12.2026: Themen fern vom Abschluss führen zum Girokonto; der Text sagt selbst „Brauchst du das Geld in den nächsten ein, zwei Jahren,
+ * liegt es auf einem Girokonto ohne Zinsen sicher“): Am Ende von „0 % Finanzierung“ führt eine Brücke von den versteckten Zinsen im Autokauf zu den Zinsen im eigenen
+ * Girokonto, danach der eine Aufruf im Text (Platz 1 der Girokonten); Karte rechts und Schluss führen zum Platz 1 des Girokonto-Vergleichs (aufrufEnde.ts). Die drei
+ * Depot-Blöcke sind weg (SEO116-04: „Weniger Call to Actions … Vielleicht einmal in der Mitte“); der Weg zum Depot bleibt im Text (Einstieg, „Wie spare ich …“).
  * Alle religiösen Aussagen stammen aus Hourani Ep. 21 (Autofinanzierung, ~/hourani/positionen/autofinanzierung.md), Ep. 02 (Riba) und Ep. 13 (Darlehen), die Angaben zur KT Bank aus
  * deren eigener Seite (raw/2026-12-06-kt-bank-fahrzeugfinanzierung-seite.md), je Satz in docs/blog/pruefer-seo106/auto-kaufen-ohne-zinsen.txt.belege.md.
  * Aussagen des alten Beitrags ohne Quelle sind gestrichen oder neutral gefasst (bau-w2.md).
@@ -40,7 +43,7 @@ export const PFAD = "/blog/auto-kaufen-ohne-zinsen";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Angaben zum Anbietermarkt beziehen sich auf den Stand Ende 2025.";
 const TABELLE_KLASSE =
@@ -52,16 +55,11 @@ const TABELLE_KLASSE =
 
 const nr1 = topDrei()[0];
 const NR_EINS = nr1.anbieter;
-const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
-const nrEinsEtf = anzahl(NR_EINS, "halalEtfsFonds");
-const orderNrEins = String(NR_EINS.werte.orderkosten ?? "").replace(/\s?€$/, " €");
 
-const SCHLUSS = {
-  titel: "Spar dein Auto im Depot an, ohne Zinsen aufs Guthaben",
-  knopfText: "Ich möchte starten",
-  ziel: NR_EINS.link!,
-  partner: true,
-};
+/** Karte rechts und Schluss: Platz 1 des Girokonto-Vergleichs (SEO116-09), Name, Logo, Link, Platz und Zahl aus den Daten. Die Depot-Nr. 1 oben bleibt für den Text unter „Wie spare ich …“. */
+const SCHLUSS = GIRO_ENDE.aufruf;
+const GIRO_NR_EINS = GIRO_ENDE.anbieter;
+const GIRO_NR_EINS_LOGO = GIRO_ENDE.logo;
 
 /* ------------------------------------------------------------------ */
 /* Titel, Meta                                                         */
@@ -109,7 +107,6 @@ const INHALT: InhaltEintrag[] = [
 /** Muster der Daten: jede fest geschriebene Aussage des Beitrags wird von den Daten getragen (Test). */
 export const DATEN_AUSSAGEN = {
   "Platz 1 des Depot-Vergleichs hat einen Partnerlink": Boolean(NR_EINS.link) && nr1.platz === 1,
-  "Die Halal ETFs und Fonds der Nr. 1 stehen in den Daten": nrEinsEtf != null && orderNrEins.length > 0,
   "Depots ohne Zinsen liegen unter allen Depots": depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
 };
 
@@ -267,8 +264,8 @@ const AutoKaufenOhneZinsen = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
-      schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...SCHLUSS} logo={GIRO_NR_EINS_LOGO} />}
+      schluss={<Base44Schluss {...SCHLUSS} anbieter={GIRO_NR_EINS.name} logo={GIRO_NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 240 Zeichen. */}
@@ -304,9 +301,6 @@ const AutoKaufenOhneZinsen = () => (
           </ul>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-frueh" />
 
       <section>
         <H2 id={H.wege.id}>{H.wege.text}</H2>
@@ -375,10 +369,13 @@ const AutoKaufenOhneZinsen = () => (
             Ein höherer Preis allein ist es nicht. Beim Ratenkauf direkt beim Händler ist er gestattet. Warum, steht unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
           </p>
         </Fliesstext>
+        {/* SEO116-09: Brücke von den versteckten Zinsen beim Autokauf zu den Zinsen im eigenen Girokonto, danach der eine Aufruf im Text. Sachaussagen wie im Beitrag
+            /blog/girokonto-ohne-zinsen (Dispo, Zinsen aufs Guthaben, „in zehn Minuten“); keine religiöse Aussage. */}
+        <GiroBruecke>
+          <p>Und 0 % beim Autohaus ist nicht die einzige Stelle, an der Zinsen gut versteckt sind. Die wenigsten Muslime wissen, dass sie über ihr eigenes Girokonto tagtäglich mit Zinsen arbeiten.</p>
+          <p>Ein eingeräumter Dispo oder Zinsen aufs Guthaben reichen schon. Ändern kannst du das noch vor dem Autokauf, mit einem kurzen Check und zehn Minuten Wechsel.</p>
+        </GiroBruecke>
       </section>
-
-      {/* Aufruf 2: Selbsttest, führt zum Check der Depots. */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.finanzieren.id}>{H.finanzieren.text}</H2>
@@ -566,18 +563,6 @@ const AutoKaufenOhneZinsen = () => (
           <p>Wie du als Anfänger mit dem Anlegen anfängst, steht unter <TL to="/blog/halal-investieren">Halal investieren in 2026: der komplette Guide für Anfänger</TL>.</p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={nrEinsEtf ? `${nrEinsEtf.x} von ${nrEinsEtf.y} Halal ETFs und Fonds, Order ab ${orderNrEins}.` : undefined}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <PartnerHinweis />
 

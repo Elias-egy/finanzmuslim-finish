@@ -4,8 +4,8 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import SpendenImIslam, { DATEN_AUSSAGEN, FRAGEN, LINKTEXT, META, TITEL, TITLE_TAG } from "./SpendenImIslam";
 import { TITEL as ZAKAT_TITEL } from "./Zakat";
 import { ENDE_DATEN_AUSSAGEN } from "./aufrufEnde";
-import { giroAnzahl, giroReihe } from "./bankDaten";
-import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeKopf, pruefeSchema, routeDa, ohneQuellen, pruefeQuellenGelehrte, quellenText } from "./wissenPruefung";
+import { giroAnzahl } from "./bankDaten";
+import { nb, ohneKarte, pruefeAntwortZuerst, pruefeBrueckeGiro, pruefeAufbau, pruefeKopf, pruefeSchema, routeDa, ohneQuellen, pruefeQuellenGelehrte, quellenText } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Bau-Helfer N3, Zeile N16: /blog/spenden-im-islam im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4, Aufruf zum Zakat Rechner. */
 describe("/blog/spenden-im-islam", () => {
@@ -30,7 +30,7 @@ describe("/blog/spenden-im-islam", () => {
 
   it("Kopf: Hauptwort „Spenden im Islam“ vorn in Title, H1 und Meta, Title unter 60 ohne Jahr, Jahr in der H1, Rubrik Zakat", () => {
     const c = zeige();
-    pruefeKopf(c, { hauptwort: "Spenden im Islam", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Zakat", veroeffentlicht: "06.12.2026", aktualisiert: "07.12.2026", jahrInH1: true });
+    pruefeKopf(c, { hauptwort: "Spenden im Islam", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Zakat", veroeffentlicht: "06.12.2026", aktualisiert: "08.12.2026", jahrInH1: true });
     expect(TITLE_TAG).not.toMatch(/2026/);
     expect(TITLE_TAG).toBe("Spenden im Islam: was Sadaqa ist und wie viel du gibst");
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/einfach erklärt|\bBeleg/i);
@@ -89,9 +89,8 @@ describe("/blog/spenden-im-islam", () => {
     expect(tabellen[0].querySelectorAll("tbody tr").length).toBe(3); // SEO115: dazu die Zeile „An wen?“
   });
 
-  it("Aufrufe (SEO116-04): kein Aufruf-Block und kein fetter Satz, der Zakat Rechner steht in der Mitte als blauer Link in einem Satz, Karte rechts und Schluss führen zu Platz 1 des Girokonto-Vergleichs, keine Spendenorganisation", () => {
+  it("Aufrufe (SEO116-04, SEO116-09): der Zakat Rechner steht in der Mitte als blauer Link in einem Satz, die Brücke zum Girokonto im Zinsgeld-Abschnitt mit genau einem Aufruf (Platz 1 der Girokonten), Karte rechts und Schluss zu Platz 1 des Girokonto-Vergleichs, keine Spendenorganisation", () => {
     const c = zeige();
-    expect(c.querySelectorAll('[data-vorlage="aufruf-block"]').length).toBe(0);
     expect(c.querySelectorAll('[data-vorlage="aufruf-satz"]').length).toBe(0);
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     const rechnerLinks = [...text.querySelectorAll('a[href="/zakat-rechner"]')];
@@ -110,23 +109,15 @@ describe("/blog/spenden-im-islam", () => {
     const anteil = davor / nb(text.textContent).length;
     expect(anteil).toBeGreaterThan(0.2);
     expect(anteil).toBeLessThan(0.6);
-    // Rechts und Schluss: Platz 1 der Girokonten aus den Daten, nie von Hand.
+    // Rechts, Schluss und der Aufruf nach der Brücke: Platz 1 der Girokonten aus den Daten, nie von Hand.
     expect(ENDE_DATEN_AUSSAGEN.giroPlatzEinsMitLink).toBe(true);
     expect(ENDE_DATEN_AUSSAGEN.giroPlatzEinsZinsfrei).toBe(true);
-    const nr1 = giroReihe[0];
-    const rechts = c.querySelector('[data-vorlage="aufruf-rechts"]')!;
-    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
-    expect(rechts.getAttribute("data-flaeche")).toBe("blau");
-    for (const k of [rechts, schluss]) {
-      expect(nb(k.textContent)).toContain(`Finde dein zinsfreies Girokonto: mein Platz 1 unter ${giroAnzahl} Girokonten`);
-      const knopf = k.querySelector("a")!;
-      expect(knopf.textContent).toBe("Ich möchte starten");
-      expect(knopf.getAttribute("href")).toBe(nr1.link);
-      expect(knopf.getAttribute("rel")).toBe("sponsored nofollow");
-      expect(knopf.getAttribute("aria-label")).toContain(nr1.name);
-    }
-    expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
-    expect(nb(c.textContent)).not.toMatch(/laut Anbieter|Bankkonto/i);
+    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toContain(`Finde dein zinsfreies Girokonto: mein Platz 1 unter ${giroAnzahl} Girokonten`);
+    pruefeBrueckeGiro(c, { anteilMin: 0.5, anteilMax: 0.95 });
+    // SEO116-09: die Brücke steht im Abschnitt über Zinsgeld und ersetzt den angehängten Satz „Wer gar keine Zinsen bekommen will …“.
+    const bruecke = c.querySelector('[data-vorlage="bruecke-girokonto"]')!;
+    expect(bruecke.closest("section")!.querySelector("h2")!.textContent).toBe("Zählt gespendetes Zinsgeld als Sadaqa?");
+    expect(nb(c.textContent)).not.toMatch(/Wer gar keine Zinsen bekommen will/);
     const externe = [...c.querySelectorAll("a[href^='http']")].map((a) => a.getAttribute("href")!).filter((h) => !h.includes("finanzmuslim.com"));
     // SEO115: Quellen mit Link (quran.com für Sure 3, Vers 92), keine Hilfswerke.
     expect(externe.filter((h) => !/instagram|tiktok|youtube|linkedin|quran\.com\/3\/92/.test(h))).toEqual([]);

@@ -1,8 +1,7 @@
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
-  Base44Aufruf,
   Base44AufrufRechts,
   Base44Inhalt,
   Base44Kopf,
@@ -10,15 +9,15 @@ import {
   Base44Seite,
   Base44Titelbild,
   PartnerHinweis,
-  SELBSTTEST_TEXT,
   type InhaltEintrag,
-  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
-import { anzahl, depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
+import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { GIRO_ENDE } from "@/pages/blog/aufrufEnde";
+import { GiroBruecke } from "@/pages/blog/GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("haus-kaufen-ohne-zinsen");
 
@@ -28,7 +27,11 @@ const QUELLEN_LISTE = quellenVon("haus-kaufen-ohne-zinsen");
  * trägt (titel.tsv Z. 38). Das Wort bezeichnet hier die Suche, nicht eine Bank: Das Wort für Banken im Sinn von Hourani steht auf der Seite nie, die KT Bank ist die einzige, die sich
  * islamisch nennt (Hourani Ep. 13 00:04:47), und auch deren Immobilienfinanzierung nennt Hourani im September 2025 keine halale Lösung (Ep. 22 00:29:14). Nebenwörter der
  * Zeile: „murabaha“ (110), „haus kaufen ohne zinsen“ (70, Adresse), „kt bank baufinanzierung“ (30), „islamic mortgage germany“ (20). Vier ki_fragen als H2.
- * Aufruf-Ziel Depot-Vergleich (Bündel Depot), drei Blöcke, Karte rechts, Schluss. Gleiche Datei, gleicher Export, gleiche Adresse.
+ * Aufrufe seit SEO116-09 (Elias, 08.12.2026: „Aber Hausfinanzierung, dann lieber eher nicht nur bei deinem Haus können Zinsen vorkommen, nein, auch in deinem Bankkonto oder
+ * in deinem Girokonto“): Am Ende von „Warum ist ein normaler Baukredit ein Problem?“ führt eine Brücke vom Zins im Baukredit zum Zins im eigenen Girokonto, danach der eine
+ * Aufruf im Text (Platz 1 der Girokonten); Karte rechts und Schluss führen zum Platz 1 des Girokonto-Vergleichs (aufrufEnde.ts). Die drei Depot-Blöcke (Top 3, Selbsttest,
+ * Platz 1) sind weg (SEO116-04: „Weniger Call to Actions … Vielleicht einmal in der Mitte“); der Weg zum Depot bleibt im Text (Einstieg, „Wie spare ich …“, Sparplan-Vergleich).
+ * Gleiche Datei, gleicher Export, gleiche Adresse.
  * Alle religiösen Aussagen stammen aus Hourani Ep. 22 (Immobilienfinanzierung), Ep. 21 (Ratenkauf) und Ep. 02 (Riba), je Satz in
  * docs/blog/pruefer-seo106/haus-kaufen-ohne-zinsen.txt.belege.md. Aussagen des alten Beitrags ohne Quelle sind neutral gefasst oder gestrichen (bau-w2.md).
  */
@@ -38,7 +41,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const ETF_SPARPLAN = "/vergleich/etf-sparplan";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Die Darstellung der Entscheidung des Europäischen Rats für Fatwa und Forschung von 1999 ist eine Zusammenfassung ihres Inhalts und ihrer Voraussetzungen, keine Anwendung auf einen Einzelfall. Genannte Anbieter sind Beispiele für den deutschen Markt. Die Zahlen in den Beispielen sind erfunden.";
 const TABELLE_KLASSE =
@@ -50,16 +53,11 @@ const TABELLE_KLASSE =
 
 const nr1 = topDrei()[0];
 const NR_EINS = nr1.anbieter;
-const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
-const nrEinsEtf = anzahl(NR_EINS, "halalEtfsFonds");
-const orderNrEins = String(NR_EINS.werte.orderkosten ?? "").replace(/\s?€$/, " €");
 
-const SCHLUSS = {
-  titel: "Spar deinen Eigenanteil im Depot an, ohne Zinsen aufs Guthaben",
-  knopfText: "Ich möchte starten",
-  ziel: NR_EINS.link!,
-  partner: true,
-};
+/** Karte rechts und Schluss: Platz 1 des Girokonto-Vergleichs (SEO116-09), Name, Logo, Link, Platz und Zahl aus den Daten. Die Depot-Nr. 1 oben bleibt für den Text unter „Wie spare ich …“. */
+const SCHLUSS = GIRO_ENDE.aufruf;
+const GIRO_NR_EINS = GIRO_ENDE.anbieter;
+const GIRO_NR_EINS_LOGO = GIRO_ENDE.logo;
 
 /* ------------------------------------------------------------------ */
 /* Titel, Meta                                                         */
@@ -107,7 +105,6 @@ const INHALT: InhaltEintrag[] = [
 /** Muster der Daten: jede fest geschriebene Aussage des Beitrags wird von den Daten getragen (Test). */
 export const DATEN_AUSSAGEN = {
   "Platz 1 des Depot-Vergleichs hat einen Partnerlink": Boolean(NR_EINS.link) && nr1.platz === 1,
-  "Die Halal ETFs und Fonds der Nr. 1 stehen in den Daten": nrEinsEtf != null && orderNrEins.length > 0,
   "Depots ohne Zinsen liegen unter allen Depots": depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
 };
 
@@ -257,8 +254,8 @@ const HausKaufenOhneZinsen = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
-      schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...SCHLUSS} logo={GIRO_NR_EINS_LOGO} />}
+      schluss={<Base44Schluss {...SCHLUSS} anbieter={GIRO_NR_EINS.name} logo={GIRO_NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 240 Zeichen. */}
@@ -294,9 +291,6 @@ const HausKaufenOhneZinsen = () => (
           </ul>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-frueh" />
 
       <section>
         <H2 id={H.wege.id}>{H.wege.text}</H2>
@@ -346,6 +340,12 @@ const HausKaufenOhneZinsen = () => (
           <p>Die Bank trägt dabei kein nennenswertes Risiko, sagt er, weil sie sich extrem absichert. Am Ende zahlt man krasse Summen obendrauf, wodurch das Haus für dich viel teurer wird.</p>
           <p>Der Kern des Zinsverbots ist genau das: Gewinn ohne Risiko und ohne Gegenleistung. Wer etwas verdienen will, soll dafür ein Risiko tragen oder eine Leistung erbringen.</p>
         </Fliesstext>
+        {/* SEO116-09: Brücke vom Zins im Baukredit zum Zins im eigenen Girokonto, danach der eine Aufruf im Text. Sachaussagen wie im Beitrag /blog/girokonto-ohne-zinsen
+            (Dispo, Zinsen aufs Guthaben, „in zehn Minuten“), die 30 Jahre aus dem Absatz oben („30 bis 35 Jahre deines Lebens verschuldet“); keine religiöse Aussage. */}
+        <GiroBruecke>
+          <p>Und Zinsen stecken nicht nur im Baukredit. Die wenigsten Muslime wissen, dass sie über ihr eigenes Girokonto tagtäglich mit Zinsen arbeiten, lange bevor sie an ein Haus denken.</p>
+          <p>Ein eingeräumter Dispo oder Zinsen aufs Guthaben reichen schon. Aus dem Baukredit kommst du 30 Jahre nicht raus, aus diesen Zinsen mit einem kurzen Check und zehn Minuten Wechsel.</p>
+        </GiroBruecke>
       </section>
 
       <section>
@@ -361,9 +361,6 @@ const HausKaufenOhneZinsen = () => (
           <p>Du zahlst damit Steuern über Steuern, nur damit diese Art der Finanzierung möglich wird.</p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 2: Selbsttest, führt zum Check der Depots. */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.miete.id}>{H.miete.text}</H2>
@@ -545,18 +542,6 @@ const HausKaufenOhneZinsen = () => (
           </p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={nrEinsEtf ? `${nrEinsEtf.x} von ${nrEinsEtf.y} Halal ETFs und Fonds, Order ab ${orderNrEins}.` : undefined}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <PartnerHinweis />
 

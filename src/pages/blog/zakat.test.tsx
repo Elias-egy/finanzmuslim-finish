@@ -6,8 +6,7 @@ import { TITEL as NISAB_TITEL } from "@/pages/wissen/Nisab";
 import nisabDaten from "@/data/nisab.json";
 import { nisabEuro } from "@/lib/nisab";
 import { ENDE_DATEN_AUSSAGEN } from "./aufrufEnde";
-import { depotAnzahl, depotReihe } from "@/data/depotRatgeber";
-import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeKopf, pruefeSchema, routeDa, ohneQuellen, pruefeQuellenGelehrte, quellenText } from "./wissenPruefung";
+import { nb, ohneKarte, pruefeAntwortZuerst, pruefeBrueckeGiro, pruefeAufbau, pruefeKopf, pruefeSchema, routeDa, ohneQuellen, pruefeQuellenGelehrte, quellenText } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Bau-Helfer N3, Zeile N17: /blog/zakat im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4, Aufruf zum Zakat Rechner. */
 describe("/blog/zakat", () => {
@@ -113,9 +112,8 @@ describe("/blog/zakat", () => {
     expect([...c.querySelectorAll("a")].map((a) => a.getAttribute("href")).filter((h) => /boersennews/.test(h ?? ""))).toEqual([]);
   });
 
-  it("Aufrufe (SEO116-04): kein Aufruf-Block und kein fetter Satz, der Zakat Rechner steht in der Mitte als blauer Link in einem Satz, Karte rechts und Schluss führen zu Platz 1 des Depot-Vergleichs", () => {
+  it("Aufrufe (SEO116-04, SEO116-09): der Zakat Rechner steht in der Mitte als blauer Link in einem Satz, die Brücke zum Girokonto unter „Wer zahlt Zakat?“ mit genau einem Aufruf (Platz 1 der Girokonten), Karte rechts und Schluss zu Platz 1 des Girokonto-Vergleichs", () => {
     const c = zeige();
-    expect(c.querySelectorAll('[data-vorlage="aufruf-block"]').length).toBe(0);
     expect(c.querySelectorAll('[data-vorlage="aufruf-satz"]').length).toBe(0);
     // Der Rechner steht genau einmal im Text, in einem normalen Satz (Absatz mit Link, kein strong), ungefähr in der Mitte.
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
@@ -135,23 +133,13 @@ describe("/blog/zakat", () => {
     const anteil = davor / nb(text.textContent).length;
     expect(anteil).toBeGreaterThan(0.2);
     expect(anteil).toBeLessThan(0.6);
-    // Rechts und Schluss: Platz 1 der Depots aus den Daten, nie von Hand.
-    expect(ENDE_DATEN_AUSSAGEN.depotPlatzEinsMitLink).toBe(true);
-    const nr1 = depotReihe[0];
-    const rechts = c.querySelector('[data-vorlage="aufruf-rechts"]')!;
-    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
-    expect(rechts.getAttribute("data-flaeche")).toBe("blau");
-    for (const k of [rechts, schluss]) {
-      expect(nb(k.textContent)).toContain(`Bau dein Vermögen halal auf: mein Platz 1 unter ${depotAnzahl} Depots`);
-      const knopf = k.querySelector("a")!;
-      expect(knopf.textContent).toBe("Ich möchte starten");
-      expect(knopf.getAttribute("href")).toBe(nr1.link);
-      expect(knopf.getAttribute("rel")).toBe("sponsored nofollow");
-      expect(knopf.getAttribute("aria-label")).toContain(nr1.name);
-    }
-    // Genau ein Hinweis auf Partnerlinks, weil rechts und Schluss zu einem Partner führen.
-    expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
-    expect(nb(c.textContent)).not.toMatch(/laut Anbieter/i);
+    // SEO116-09: Brücke im Abschnitt „Wer zahlt Zakat?“, direkt nach dem Satz, dass das Girokonto mitzählt.
+    expect(ENDE_DATEN_AUSSAGEN.giroPlatzEinsMitLink).toBe(true);
+    expect(ENDE_DATEN_AUSSAGEN.giroPlatzEinsZinsfrei).toBe(true);
+    pruefeBrueckeGiro(c, { anteilMin: 0.15, anteilMax: 0.4 });
+    const bruecke = c.querySelector('[data-vorlage="bruecke-girokonto"]')!;
+    expect(bruecke.closest("section")!.querySelector("h2")!.textContent).toBe("Wer zahlt Zakat?");
+    expect(nb(bruecke.textContent)).toContain("Dein Girokonto zählt also zur Zakat");
   });
 
   it("Tabelle „Worauf zahle ich Zakat und wie viel?“ (SEO116-04): Antwort im ersten Satz, sieben Vermögensarten, Werte aus den Daten, Verweis auf Zakat auf Aktien, ETFs und Krypto, nur Bekanntes", () => {
@@ -235,6 +223,8 @@ describe("/blog/zakat", () => {
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     for (const p of text.querySelectorAll("p, li")) {
       if (p.querySelector("a")) continue;
+      // SEO116-09: die Brücke zum Girokonto ist keine religiöse Aussage (Zinsen im eigenen Girokonto, Sachaussagen wie in /blog/girokonto-ohne-zinsen).
+      if (p.closest('[data-vorlage="bruecke-girokonto"]')) continue;
       const t = nb(p.textContent);
       if (/Pflicht|Gelehrte|islamisch|Mondjahr|Girokont/.test(t) && !/Zakat Rechner nennt|^Das sind Positionen/.test(t) && t.length > 60) {
         expect(t, t).toMatch(/Gelehrt|Hourani|nach ihm|\ber\b|für ihn|\bihm\b|\bsie\b/);
