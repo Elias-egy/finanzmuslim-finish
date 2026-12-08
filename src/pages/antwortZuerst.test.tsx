@@ -9,6 +9,7 @@ import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
 import IslamischeBankDeutschland from "./blog/IslamischeBankDeutschland";
 import KtBankHalal from "./blog/KtBankHalal";
 import TradeRepublicHalal from "./blog/TradeRepublicHalal";
+import TradeRepublicAlternative from "./blog/TradeRepublicAlternative";
 import NorisbankErfahrungen from "./blog/NorisbankErfahrungen";
 import TradersPlaceErfahrungen from "./blog/TradersPlaceErfahrungen";
 import { ANTWORT_JE_VERGLEICH, ERSTE_SECHS_JE_VERGLEICH, ERSTER_JE_VERGLEICH, KURZ_JE_VERGLEICH } from "@/data/kiFragen";
@@ -145,7 +146,15 @@ const FRAGE_SEITEN: Seite[] = [
     Seite: TradeRepublicHalal,
     pfad: "/blog/trade-republic-halal",
     kern: ["Trade Republic", "Zinsen"],
-    fragen: ["Ist Trade Republic halal?", "Was ist eine gute Trade Republic Alternative für Muslime?"], // KF 24, 5
+    fragen: ["Ist Trade Republic halal?"], // KF 24; KF 5 steht seit SEO116 auf /blog/trade-republic-alternative
+  },
+  // SEO116: eigene Seite „Trade Republic Alternative“, die KI-Frage KF 5 steht wörtlich als H2.
+  {
+    name: "Trade Republic Alternative",
+    Seite: TradeRepublicAlternative,
+    pfad: "/blog/trade-republic-alternative",
+    kern: ["Trade Republic", "Halal ETFs"],
+    fragen: ["Was ist eine gute Trade Republic Alternative für Muslime?"], // KF 5
   },
 ];
 

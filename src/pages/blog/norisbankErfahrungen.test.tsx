@@ -67,7 +67,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(c.querySelector("h1")!.textContent).toBe(TITEL);
     expect(document.title).toBe(TITLE_TAG);
     expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Girokonto / ${TITEL}`);
-    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 06\.12\.2026/);
+    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 08\.12\.2026/);
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/getestet|meine Erfahrung/);
   });
 
@@ -147,7 +147,14 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
       "Quellen",
     ]);
     for (const t of h2.slice(1, -2)) expect(t!.endsWith("?"), t!).toBe(true);
-    expect([...c.querySelectorAll("h3[id]")].map((h) => h.textContent)).toEqual(["Was Kunden loben", "Was Kunden kritisieren"]);
+    // SEO116: die DM-Fragen zu Kosten, Geldeingang und Tagesgeld-Angebot als H3
+    expect([...c.querySelectorAll("h3[id]")].map((h) => h.textContent)).toEqual([
+      "Was Kunden loben",
+      "Was Kunden kritisieren",
+      "Ist die Norisbank wirklich kostenlos?",
+      "Muss bei der Norisbank Geld eingehen?",
+      "Was ist mit dem Tagesgeld-Angebot der Norisbank?",
+    ]);
     for (const h of c.querySelectorAll("h2")) {
       if (!(h.textContent ?? "").endsWith("?")) continue;
       const p = h.closest("section")!.querySelector("p")!;
@@ -443,5 +450,18 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     const sichtbar = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].map((h) => h.textContent);
     expect(typ("FAQPage").mainEntity.map((q: { name: string }) => q.name)).toEqual(sichtbar);
     expect(typ("BreadcrumbList").itemListElement.map((e: { name: string }) => e.name)).toEqual(["Start", "Blog", TITEL]);
+  });
+
+  // SEO116 (Lücke 3 aus dm-themen.md): die DM-Fragen, erster Satz die Antwort, nur aus Daten und Bank-Quellen
+  it("SEO116: kostenlos, Geldeingang und Tagesgeld-Angebot: Antwort im ersten Satz, Preisaushang verlinkt, ab 18, kein Bonus, kein „laut Anbieter“", () => {
+    const c = zeige();
+    const satz = (id: string) => c.querySelector(`h3#${id}`)!.nextElementSibling!.querySelector("p")!.textContent!;
+    expect(satz("ist-die-norisbank-wirklich-kostenlos").startsWith("Ja, das Top-Girokonto kostet seit dem 1. Dezember 2026 für jeden 0 € Kontoführung")).toBe(true);
+    expect(satz("muss-geld-eingehen").startsWith("Nein, die Kontoführung kostet auch ohne Mindestgeldeingang 0 €.")).toBe(true);
+    expect(satz("tagesgeld-angebot")).toContain("gehört zum Top-Zinskonto, einem eigenen Konto");
+    expect(c.querySelector('a[href="https://www.norisbank.de/dam/norisbank/de/shared/pdf/nb_Preisaushang.pdf"]')).not.toBeNull();
+    const text = c.querySelector('[data-vorlage="beitragstext"]')!.textContent ?? "";
+    expect(text).toContain("ab 18 Jahren");
+    expect(text).not.toMatch(/laut Anbieter|Prämie von|Bonus von|Mindestaltersgrenze/);
   });
 });

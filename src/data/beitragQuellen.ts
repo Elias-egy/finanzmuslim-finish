@@ -22,6 +22,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Ein Shariah-Ausschuss bei HSBC überwacht den ETF und bescheinigt jährlich die Einhaltung", quelle: "Factsheet des HSBC MSCI World Islamic Screened UCITS ETF vom 30.09.2026", url: "https://www.assetmanagement.hsbc.co.uk/api/v1/download/document/ie000x9fti22/gb/en/factsheet", stand: "06.12.2026" },
     { aussage: "Die MSCI Islamic Indizes filtern Firmen nach Geschäftsfeldern und nach Verschuldung", quelle: "Methodik der MSCI Islamic Index Series", url: "https://www.msci.com/index/methodology/latest/Islamic", stand: "06.12.2026" },
     { aussage: "Rendite der Halal ETFs über 1, 3 und 5 Jahre in Euro mit Ausschüttungen", quelle: "Kursdaten von justETF", url: "https://www.justetf.com/de/", stand: "30.10.2026" },
+    { aussage: "SPUS: Name, rund 200 Aktien aus dem S&P 500, Kosten 0,45 Prozent im Jahr, Richtlinien der AAOIFI, Zertifikat und Prüfbericht von Raqaba LLC", quelle: "Fondsseite von SP Funds zu SPUS", url: "https://www.sp-funds.com/spus/", stand: "08.12.2026" },
   ],
   "islamische-bank-deutschland": [
     { aussage: "KT Bank nennt sich erste und einzige Bank mit islamkonformem Geschäftsmodell in Deutschland", quelle: "Geschäftskonto-Seite der KT Bank AG", url: "https://www.kt-bank.de/firmenkunden/konten/geschaeftskonto/", stand: "06.12.2026" },
@@ -81,6 +82,13 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Guthabenzins 0,00 Prozent im Jahr beim Depot der flatex Bank", quelle: "Formular der flatex Bank zu den Zinsen", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "20.09.2026" },
     { aussage: "Guthabenzins 0 Prozent auf den Verrechnungskonten bei Scalable Capital", quelle: "Zinsübersicht von Scalable Capital", url: "https://de.scalable.capital/zinsuebersicht", stand: "28.09.2026" },
     { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },
+  ],
+  "trade-republic-alternative": [
+    { aussage: "Welche Halal ETFs, Fonds und Sukuk bei Trade Republic kaufbar sind und welche fehlen", quelle: "Wertpapierliste von Trade Republic", url: "https://assets.traderepublic.com/assets/files/DE/Instrument_Universe_DE_de.pdf", stand: "15.09.2026" },
+    { aussage: "Bei Trade Republic laufen Zinsen erst nach dem Einschalten", quelle: "Zinsseite von Trade Republic", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
+    { aussage: "Guthabenzins 0,00 Prozent auf dem Verrechnungskonto bei S Broker", quelle: "Preisübersicht von S Broker", url: "https://www.sbroker.de/handel/preisuebersicht", stand: "19.09.2026" },
+    { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },
+    { aussage: "Guthabenzins 0,00 Prozent im Jahr beim Depot der flatex Bank", quelle: "Formular der flatex Bank zu den Zinsen", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "20.09.2026" },
   ],
   "trade-republic-depotuebertrag": [
     { aussage: "Sparpläne und Limit-Orders im alten Depot beenden, bevor die Wertpapiere übertragen werden", quelle: "Ratgeber von Finanztip zum Depotübertrag von Trade Republic", url: "https://www.finanztip.de/wertpapierdepot/depotwechsel/depotuebertrag-trade-republic/", stand: "15.01.2026" },
