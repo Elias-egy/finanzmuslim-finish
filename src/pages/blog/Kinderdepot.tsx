@@ -107,7 +107,7 @@ export const KINDERDEPOTS: Kinderdepot[] = [
     id: "traders-place-depot",
     brauchst: "Die Eltern eröffnen es online auf den Namen des Kindes.",
     zinsen: "Verrechnungskonto 0 % Zinsen. Das Zinskonto eröffnest du nicht.",
-    kosten: "Depot 0 €, Order unter 500 € 0,95 €",
+    kosten: "Depot 0 €, Order 0 €, bis 500 € Ordervolumen 0,95 €",
     angebot: "mehr als 2.000 ETFs, über 100 Fonds und über 1.300 Aktien",
     quelle: { kinderdepot: "https://tradersplace.de/angebot/uebersicht/kinderdepot", zinsen: "https://tradersplace.de/konditionen/deine-konditionen" },
   },
@@ -158,7 +158,7 @@ export const DATEN_AUSSAGEN = {
 /** H1 und Title beginnen mit der Adresse (S-TITEL-ADRESSE), Jahr darin, unter 60 Zeichen. */
 export const TITEL = "Kinderdepot 2026: Geld fürs Kind anlegen ohne Zinsen";
 export const TITLE_TAG = TITEL;
-export const META = `Kinderdepot für muslimische Eltern: wer es eröffnet, was du dafür brauchst, was steuerfrei bleibt und bei welchen ${N} Depots dein Kind ohne Zinsen spart.`;
+export const META = `Kinderdepot für muslimische Eltern: Bei ${N} Depots aus unserem Vergleich spart dein Kind ohne Zinsen. So eröffnest du es und nutzt seinen Freibetrag von ${SPARER_PAUSCHBETRAG}.`;
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt: Kinderdepot" },
@@ -190,11 +190,11 @@ const FRAGEN: Frage[] = [
   },
   {
     frage: "Wer entscheidet im Kinderdepot, was gekauft wird?",
-    antwort: ["Nur die Eltern. Dein Kind kann sein Depot mit eigenem Zugang ansehen, aber nichts kaufen oder verkaufen."],
+    antwort: ["Nur die Eltern. Bei flatex und Traders Place kann dein Kind sein Depot mit eigenem Zugang ansehen, aber nichts kaufen oder verkaufen."],
   },
   {
     frage: "Wie viele Kinderdepots kann ich eröffnen?",
-    antwort: ["Eins je Kind. Hast du mehrere Kinder, eröffnest du bei flatex für jedes ein eigenes, eins nach dem anderen."],
+    antwort: ["Bei flatex eins je Kind. Hast du mehrere Kinder, eröffnest du für jedes ein eigenes, eins nach dem anderen."],
   },
   {
     frage: "Ist ein Kinderdepot halal?",
@@ -358,8 +358,11 @@ const Kinderdepot = () => (
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
           <p>Ein Kinderdepot, auch Junior Depot genannt, ist ein Wertpapierdepot auf den Namen deines Kindes. Das Geld darin gehört deinem Kind.</p>
-          <p>Du als Elternteil eröffnest es, legst die Sparpläne an und entscheidest, was gekauft wird. Dein Kind bekommt einen eigenen Zugang und kann sein Depot ansehen.</p>
-          <p>Was du einzahlst, ist ein Geschenk an dein Kind. Eine Familienkasse ist das Kinderdepot nicht.</p>
+          <p>
+            Du als Elternteil eröffnest es, legst die Sparpläne an und entscheidest, was gekauft wird. Bei flatex und Traders Place bekommt dein Kind einen eigenen Zugang und
+            kann sein Depot ansehen.
+          </p>
+          <p>Was du einzahlst, ist ein Geschenk an dein Kind.</p>
         </Fliesstext>
       </section>
 
@@ -388,10 +391,10 @@ const Kinderdepot = () => (
               eröffnest, steht in <TL to="/blog/depot-eroeffnen">{beitragName("/blog/depot-eroeffnen")}</TL>.
             </li>
             <li>
-              <strong>Kinderdepot beantragen.</strong> Du gibst die Daten deines Kindes an und lädst die Geburtsurkunde hoch.
+              <strong>Kinderdepot beantragen.</strong> Bei flatex gibst du die Daten deines Kindes an und lädst die Geburtsurkunde hoch.
             </li>
             <li>
-              <strong>Zweiter Elternteil stimmt zu.</strong> Bei gemeinsamem Sorgerecht stimmen beide zu, erst dann wird das Kinderdepot freigeschaltet.
+              <strong>Zweiter Elternteil stimmt zu.</strong> Bei gemeinsamem Sorgerecht stimmen beide zu, erst dann schaltet flatex das Kinderdepot frei.
             </li>
             <li>
               <strong>Zinsen auslassen.</strong> Kein Tagesgeld, kein Festgeld, kein Zinskonto.

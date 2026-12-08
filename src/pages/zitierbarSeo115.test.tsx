@@ -41,7 +41,7 @@ describe("Vergleiche zitierbar (SEO115 U1, M10 bis M12)", () => {
   afterEach(cleanup);
 
   // SEO116 (Hebel 6, Punkt 5): Krypto und Screening ändern sich inhaltlich und zeigen den 8. Dezember; die Seiten ohne neuen Inhalt bleiben beim Tag des Monats-Updates.
-  it("Aktualisiert am: Krypto, Screening, Depot, ETF-Sparplan, Edelmetalle und Girokonto tragen den 8. Dezember (neue Reihenfolge oder neuer Inhalt), Steuersoftware bleibt beim Update-Tag", () => {
+  it("Aktualisiert am: Krypto, Screening, Depot, ETF-Sparplan, Edelmetalle, Girokonto und Geschäftskonto tragen den 8. Dezember (neue Reihenfolge oder neuer Inhalt), Steuersoftware bleibt beim Update-Tag", () => {
     const datum = (pfad: string, Seite: () => JSX.Element) => {
       const { container } = render(
         <MemoryRouter initialEntries={[pfad]}>
@@ -59,6 +59,8 @@ describe("Vergleiche zitierbar (SEO115 U1, M10 bis M12)", () => {
       ["/vergleich/etf-sparplan", VergleichEtfSparplan],
       ["/vergleich/edelmetalle", VergleichEdelmetalle],
       ["/vergleich/girokonto", VergleichGirokonto],
+      // SEO117 Runde 5: neue Ratgeber-Abschnitte auf dem Geschäftskonto-Vergleich.
+      ["/vergleich/geschaeftskonto", VergleichGeschaeftskonto],
     ] as const) {
       const d = datum(pfad, Seite);
       expect(d.length, pfad).toBeGreaterThan(0);

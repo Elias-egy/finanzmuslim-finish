@@ -102,7 +102,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
   "depot-eroeffnen": [
     { aussage: "Urteil des Gelehrten zu Zinsen auf dem Guthaben und zu Krediten des Brokers (Margin)", quelle: H },
     { aussage: "Guthabenzins 0,00 Prozent auf dem Verrechnungskonto bei S Broker", quelle: "Preisübersicht von S Broker", url: "https://www.sbroker.de/handel/preisuebersicht", stand: "19.09.2026" },
-    { aussage: "Guthabenzins 0,00 Prozent im Jahr beim Depot der flatex Bank", quelle: "Formular der flatex Bank zu den Zinsen", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "20.09.2026" },
+    { aussage: "Guthabenzins 0,00 Prozent auf dem Cash-Konto bei flatex, Order ab 5,90 Euro zuzüglich Fremdkostenpauschale je nach Handelsplatz", quelle: "Preis- und Leistungsverzeichnis von flatex, gültig ab 20.11.2026", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "08.12.2026" },
     { aussage: "Zinsen gibt es bei Smartbroker+ nur auf dem Zinskonto, das du eigens eröffnen müsstest", quelle: "Konditionen von Smartbroker+", url: "https://www.smartbrokerplus.de/de-de/konditionen/", stand: "20.09.2026" },
     { aussage: "Guthabenzins 0 Prozent auf den Verrechnungskonten bei Scalable Capital", quelle: "Zinsübersicht von Scalable Capital", url: "https://de.scalable.capital/zinsuebersicht", stand: "28.09.2026" },
     { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },

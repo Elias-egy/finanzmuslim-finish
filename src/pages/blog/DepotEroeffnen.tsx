@@ -82,19 +82,28 @@ const must = <T,>(x: T | null | undefined, was: string): T => {
 const platzIm = (a: RohAnbieter) => depotReihe.findIndex((x) => x.id === a.id) + 1;
 const euroWert = (s: unknown) => String(s ?? "").replace(/\s?€/g, " €");
 const reihe = (teile: string[], und = "und") => (teile.length > 1 ? `${teile.slice(0, -1).join(", ")} ${und} ${teile[teile.length - 1]}` : (teile[0] ?? ""));
-/** Kosten ohne Kleingedrucktes: „ab 500 €: 0 €“ wird „von 500 € an kostenlos“, „ab 5,90 €“ wird „5,90 €“ (die Order kostet mindestens das). */
+/**
+ * Kosten ohne Kleingedrucktes: „ab 500 €: 0 €“ wird „von 500 € an kostenlos“. Ein einzelner Preis mit „ab“ behält es (Prüfung R5: flatex „ab 5,90 €“,
+ * das Preisverzeichnis ab 20.11.2026 nennt dazu 2,00 € Fremdkostenpauschale an Tradegate, gettex und anderen; „5,90 €“ allein wäre zu wenig).
+ */
 const sauber = (s: string) =>
   s
     .replace(/\bab ([\d.]+) ?€: ?0 ?€/g, "von $1 € an kostenlos")
-    .replace(/^ab ([\d,]+) ?€$/, "$1 €")
-    .replace(/\bab ([\d.]+) ?€/g, "von $1 € an");
+    .replace(/(?<!^)\bab ([\d.]+) ?€/g, "von $1 € an");
 const order = (a: RohAnbieter) => euroWert(sauber(String(kostenKurz(a.id, "orderkosten") ?? a.werte.orderkosten ?? "")));
 const sparrateMin = (a: RohAnbieter) => /^([\d.,]+)\s?€/.exec(String(a.werte.sparrate ?? ""))?.[1] ?? "";
 const etfVon = (a: RohAnbieter) => must(anzahl(a, "halalEtfsFonds"), `Halal ETFs ${a.name}`);
 const etfPhrase = (a: RohAnbieter) => (etfVon(a).x === etfVon(a).y ? `alle ${etfVon(a).y}` : `${etfVon(a).x} der ${etfVon(a).y}`);
 const erster = (s: string | undefined) => (s ?? "").split(/(?<=\.)\s/)[0];
-/** Was nach dem ersten Satz des Zins-Satzes kommt: die Handlung („Aktiviere das Tagesgeld nicht.“); fehlt sie, ist nichts einzustellen. */
-const handlung = (a: RohAnbieter) => (zinsHinweis("depot", a) ?? "").split(/(?<=\.)\s/).slice(1).join(" ");
+/**
+ * Was nach dem ersten Satz des Zins-Satzes kommt: die Handlung („Aktiviere das Tagesgeld nicht.“); fehlt sie, ist nichts einzustellen.
+ * Zeigt die Handlung nur mit „es“ oder „sie“ auf den ersten Satz („Eröffne es nicht.“, „Lass sie aus.“), steht der ganze Zins-Satz (Prüfung R5).
+ */
+const handlung = (a: RohAnbieter) => {
+  const ganz = zinsHinweis("depot", a) ?? "";
+  const rest = ganz.split(/(?<=\.)\s/).slice(1).join(" ");
+  return /^\S+ (es|sie|ihn)\b/.test(rest) ? ganz : rest;
+};
 
 const nr1 = topDrei()[0];
 const NR_EINS = nr1.anbieter;
@@ -133,7 +142,7 @@ export const DATEN_AUSSAGEN = {
 /** H1 und Title beginnen Wort für Wort mit der Adresse (S-TITEL-ADRESSE), Jahr darin, unter 60 Zeichen. */
 export const TITEL = "Depot eröffnen 2026: Schritt für Schritt ohne Zinsen";
 export const TITLE_TAG = TITEL;
-export const META = `Depot eröffnen in fünf Schritten: was du brauchst, was es kostet und was du bei ${VORN[0].name}, ${VORN[1].name} und Co. auslässt, damit dein Guthaben ohne Zinsen bleibt.`;
+export const META = `Depot eröffnen in fünf Schritten: Was du bei ${VORN[0].name}, ${VORN[1].name} und anderen Depots auslässt, damit dein Guthaben ohne Zinsen bleibt, und was eine Order kostet.`;
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt: Depot eröffnen" },
@@ -390,7 +399,7 @@ const DepotEroeffnen = () => (
             <li>ein Handy oder Computer mit Kamera für die Prüfung deines Ausweises</li>
           </ul>
           <p>
-            Hast du noch kein Girokonto ohne Zinsen, findest du eins bei den <TL to={GIROKONTO}>{ANKER_VERGLEICH[GIROKONTO]}</TL>. Für dein Kind eröffnest du ein{" "}
+            Hast du noch kein Girokonto ohne Zinsen, findest du eins im <TL to={GIROKONTO}>{ANKER_VERGLEICH[GIROKONTO]}</TL>. Für dein Kind eröffnest du ein{" "}
             <TL to={KINDERDEPOT}>Kinderdepot</TL>.
           </p>
         </Fliesstext>
@@ -434,11 +443,11 @@ const DepotEroeffnen = () => (
             <H3 id={H.flatex.id}>{H.flatex.text}</H3>
             <Fliesstext>
               <p>
-                {zinsHinweis("depot", flatex)} Bei flatex kaufst du {etfPhrase(flatex)} Halal ETFs und Fonds, Platz {platzIm(flatex)} von {depotAnzahl} in unserem Vergleich.
+                {zinsHinweis("depot", flatex)} Bei flatex kaufst du {etfPhrase(flatex)} Halal ETFs und Fonds. In unserem Vergleich liegt flatex auf Platz {platzIm(flatex)} von {depotAnzahl}.
                 {kreditSache(flatex) ? ` ${kreditSache(flatex)}` : ""} <span data-flatex-risiko>{FLATEX_RISIKO}</span>
               </p>
               <p>
-                Willst du später auch für dein Kind sparen: Ein Kinderdepot bei flatex eröffnest du aus deinem eigenen flatex Depot heraus. Mehr dazu im{" "}
+                Willst du später auch für dein Kind sparen? Ein Kinderdepot bei flatex eröffnest du aus deinem eigenen flatex Depot heraus. Mehr dazu im{" "}
                 <TL to={KINDERDEPOT}>Beitrag zum Kinderdepot</TL>.
               </p>
             </Fliesstext>
@@ -456,7 +465,7 @@ const DepotEroeffnen = () => (
               <strong>Depotführung:</strong> bei {depotGebuehrFrei} der {depotAnzahl} Depots 0 €.
             </li>
             <li>
-              <strong>Order:</strong> unter den ersten fünf von {order(ORDER_MIN)} bei {ORDER_MIN.name} bis {order(ORDER_MAX)} bei {ORDER_MAX.name}.
+              <strong>Order:</strong> unter den ersten fünf zahlst du bei {ORDER_MIN.name} {order(ORDER_MIN)}, bei {ORDER_MAX.name} {order(ORDER_MAX)}.
             </li>
             <li>
               <strong>ETF-Sparplan:</strong> bei {depotSparplanFrei} der {depotAnzahl} Depots ohne Kosten je Ausführung.
@@ -469,7 +478,7 @@ const DepotEroeffnen = () => (
       <section>
         <H2 id={H.danach.id}>{H.danach.text}</H2>
         <Fliesstext>
-          <p>Stell zuerst den Freistellungsauftrag. Dann bleiben 1.000 € Gewinn im Jahr ohne Steuer, sonst zieht das Depot sie automatisch ab.</p>
+          <p>Stell zuerst den Freistellungsauftrag. Dann bleiben 1.000 € Gewinn im Jahr ohne Steuer.</p>
           <p>Bei {depotSteuerAbgefuehrt} der {depotAnzahl} Depots führt der Broker die Steuer für dich ab.</p>
           {DATEN_AUSSAGEN.sparplanAbEins && START && (
             <p>
@@ -497,7 +506,7 @@ const DepotEroeffnen = () => (
       <section>
         <H2 id={H.fazit.id}>{H.fazit.text}</H2>
         <Fliesstext>
-          <p>Ein Depot eröffnest du an einem Abend. Wichtig sind nur die Häkchen, die du nicht setzt: kein Zinskonto, kein Tagesgeld, kein Kredit.</p>
+          <p>Ein Depot eröffnest du online in fünf Schritten. Wichtig sind nur die Häkchen, die du nicht setzt: kein Zinskonto, kein Tagesgeld, kein Kredit.</p>
           <p>
             Bei <NameLink a={NR_EINS} /> hat dein Guthaben 0 % Zinsen, und du kaufst dort {etfPhrase(NR_EINS)} Halal ETFs und Fonds. Alle {depotAnzahl} Depots nebeneinander:{" "}
             <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.

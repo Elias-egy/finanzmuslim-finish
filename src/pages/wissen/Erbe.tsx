@@ -337,8 +337,9 @@ const Erbe = () => (
             zeilen={BEISPIEL.map((z) => ({ schluessel: z.schluessel, merkmal: z.wer, werte: [z.anteil, z.wortlaut] }))}
           />
         </div>
+        {/* Fundstelle (SEO117 R5 nachgelesen): Clip 04 „Die Weisheit des islamischen Erbrechts“, 00:08:34 „das ist eine Sache, die geht zurück auf die Weisheit von Allah“. */}
         <Fliesstext>
-          <p>In diesem Fall hat die Tochter am meisten bekommen. Welcher Anteil in welcher Lage gilt, steht nach diesem Gelehrten in der Weisheit von Allah.</p>
+          <p>In diesem Fall hat die Tochter am meisten bekommen. Welcher Anteil in welcher Lage gilt, geht nach diesem Gelehrten auf die Weisheit von Allah zurück.</p>
           <p>Die häufigsten Anteile stehen in der Übersicht darunter.</p>
           <p>Sie deckt den Normalfall ab: eine Familie mit Ehepartner, Kindern und gegebenenfalls lebenden Eltern. Sie ist bewusst vereinfacht und ersetzt keine Einzelfallprüfung.</p>
         </Fliesstext>
@@ -412,7 +413,7 @@ const Erbe = () => (
         </Fliesstext>
         {/* SEO117 Runde 5: Brücke vom Aufräumen der Konten zum Zinsproblem im eigenen Girokonto (Elias SEO116-09), danach der eine Aufruf im Text. */}
         <GiroBruecke>
-          <p>Ganz oben auf deiner Liste steht fast immer ein Girokonto. Was auf diesem Girokonto jeden Tag passiert, schauen sich die wenigsten an, bevor sie es weitergeben.</p>
+          <p>Ganz oben auf deiner Liste steht fast immer ein Girokonto. Was darauf jeden Tag passiert, schaut sich kaum jemand an.</p>
           <p>
             Dabei arbeiten viele Muslime über ihr eigenes Girokonto tagtäglich mit Zinsen, ohne es zu wissen. Ein eingeräumter Dispo oder Zinsen aufs Guthaben reichen schon. Ändern kannst du das
             heute, mit einem kurzen Check und zehn Minuten Wechsel.

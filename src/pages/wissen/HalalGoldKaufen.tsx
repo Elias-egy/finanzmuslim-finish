@@ -911,7 +911,8 @@ const HalalGoldKaufen = () => (
         <H3 id="gold-etc-steuer">Wann ist der Gewinn aus einem Gold-ETC steuerfrei?</H3>
         <Fliesstext>
           <p>
-            Gibt dir das Papier einen Anspruch auf Lieferung von Gold, ist der Gewinn nach einem Jahr steuerfrei wie bei einem Barren. Die Frist von einem Jahr steht in § 23 EStG.
+            Gibt dir das Papier einen Anspruch auf Lieferung von Gold und ist es voll mit Gold gedeckt, ist der Gewinn nach einem Jahr steuerfrei wie bei einem Barren. Die Frist
+            von einem Jahr steht in § 23 EStG.
           </p>
           <p>
             Der Bundesfinanzhof hat das am 12.05.2015 für Xetra-Gold entschieden (VIII R 35/14). Am 16.06.2020 hat er dasselbe für einen Gold-ETC entschieden, auch wenn du

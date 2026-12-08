@@ -1092,8 +1092,8 @@ const HalalEtf = () => {
           {TRADERS_PLACE_SPARPLAN !== null && MATRIX_DEPOTS.includes("Traders Place") && (
             <Fliesstext>
               <p>
-                Bei Traders Place gibt es den Sparplan auf mindestens {TRADERS_PLACE_SPARPLAN - 1} der {zahlWort(etfListe.length)} ETFs. Ich habe ihn im eigenen Depot gesehen, je ETF
-                aufgeteilt ist das noch nicht, darum steht dort Kauf.
+                Bei Traders Place gibt es den Sparplan auf mindestens {TRADERS_PLACE_SPARPLAN - 1} der {zahlWort(etfListe.length)} ETFs, das habe ich im eigenen Depot gesehen. In der
+                Tabelle steht dort Kauf, bis jeder ETF einzeln belegt ist.
               </p>
             </Fliesstext>
           )}

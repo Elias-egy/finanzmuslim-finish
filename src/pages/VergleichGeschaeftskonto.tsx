@@ -150,6 +150,8 @@ const VergleichGeschaeftskonto = () => (
     ]}
     filter={FILTER}
     stand={AKTUALISIERT}
+    /* SEO117 Runde 5: neue Ratgeber-Abschnitte (Kleinunternehmer, GmbH Konto, Konto je Suche), darum zeigt die Seite den Tag dieser Änderung. */
+    aktualisiert="08.12.2026"
     quellenHinweis={`Kosten und Konditionen: Finanzfluss-Vergleich Geschäftskonto, Stand 11.11.2026. Zinsen, Dispo und Karte: beim Anbieter geprüft, Stand 23.11.2026. Aufgenommen sind alle Tarife des Finanzfluss-Vergleichs. Zusätzlich ist die KT Bank drin (Angaben von kt-bank.de, Stand 23.11.2026).${MIT_PARTNER ? " Bei einigen Anbietern erhalten wir eine Vergütung, wenn du über unseren Link ein Konto eröffnest (Werbung)." : ""}`}
     kriterienTitel="Worauf wir bei Geschäftskonten achten"
     kriterien={KRITERIEN}

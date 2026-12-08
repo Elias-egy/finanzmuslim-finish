@@ -248,8 +248,8 @@ export const GeschaeftsRatgeber = ({
       {/* SEO117 R5: „kostenloses gmbh konto“ (90). Zahl und Name aus den Daten (`geschaeftsGmbhKostenlos`). */}
       {geschaeftsGmbhKostenlos.length > 0 && (
         <RText>
-          Ein kostenloses GmbH Konto ohne Zinsen, ohne Dispo ab Start und mit Karte ohne Kredit gibt es bei{" "}
-          {geschaeftsGmbhKostenlos.length} Konten. Vorn liegt {geschaeftsName(geschaeftsGmbhKostenlos[0])}.
+          Für ein kostenloses GmbH Konto ohne Zinsen hast du {geschaeftsGmbhKostenlos.length} Geschäftskonten zur Wahl. Vorn liegt{" "}
+          {geschaeftsName(geschaeftsGmbhKostenlos[0])}.
         </RText>
       )}
 
@@ -345,13 +345,13 @@ export const GeschaeftsRatgeber = ({
             kostenfrei zu führen klappt, wenn du wenig Bargeld einzahlst und keine Karten für Mitarbeiter brauchst.
           </RText>
           <RText>
-            Ob die Bank es kostenloses Business Konto oder Firmenkonto nennt, zählt dasselbe: 0 € im Monat und kein Zins auf dem
-            Guthaben.
+            Ob die Bank es kostenloses Business Konto oder Firmenkonto nennt, ist egal. Für dich zählen 0 € im Monat und kein Zins auf
+            dem Guthaben.
           </RText>
           {geschaeftsJeSuche.length > 0 && (
             <>
-              <RH3 id="konto-je-suche">Das Konto vorn je Suche</RH3>
-              <RText>Je Suche steht hier das erste Konto ohne Zinsen, ohne Dispo ab Start und mit Karte ohne Kredit.</RText>
+              <RH3 id="konto-je-suche">Welches Konto liegt für dich vorn?</RH3>
+              <RText>Je Zeile steht das erste Geschäftskonto ohne Zinsen aus unserer Rangfolge, das zu deiner Suche passt.</RText>
               <RTabelle
                 unterschrift="Das Geschäftskonto vorn je Suche, nur Konten ohne Zinsen"
                 kopf={["Du suchst", "Vorn im Vergleich", "Kontoführung"]}
@@ -465,7 +465,7 @@ export const GeschaeftsRatgeber = ({
       </RText>
       {/* SEO117 R5: „geschäftskonto eröffnen kostenlos“ (590). Der Filter „Kontoführung kostenlos“ steht im Vergleich oben (FILTER in VergleichGeschaeftskonto). */}
       <RText>
-        Willst du ein Geschäftskonto eröffnen, kostenlos im Monat, wähle oben den Filter „Kontoführung kostenlos“.
+        Du willst ein Geschäftskonto eröffnen, kostenlos geführt? Dann wähle oben den Filter „Kontoführung kostenlos“.
       </RText>
       <RListe
         punkte={[

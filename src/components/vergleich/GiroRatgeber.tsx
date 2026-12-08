@@ -817,8 +817,8 @@ export const GiroRatgeber = ({
           Beleg und Abrufdatum in den Daten. Ohne Beleg bleibt die Zelle leer („–“). */}
       {giroOhneEinlagensicherung.length > 0 && (
         <RText>
-          Bei {reihe(giroOhneEinlagensicherung)} gibt es keine Einlagensicherung. Dein Geld wird dort getrennt vom Geld des
-          Anbieters verwahrt.
+          {giroOhneEinlagensicherung.length === 1 ? "Eine Ausnahme ist" : "Ausnahmen sind"} {reihe(giroOhneEinlagensicherung)}. Dort gibt es keine
+          Einlagensicherung, dein Geld wird getrennt vom Geld des Anbieters verwahrt.
         </RText>
       )}
       <RTabelle

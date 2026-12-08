@@ -740,7 +740,7 @@ const IstVersicherungHaram = () => (
           Karte rechts und Schluss behalten Elias' Wort „Deine Ersparnisse halal anlegen“ (SEO60, Regelbuch: Erklär-Beiträge wie Versicherung führen zum Anlegen).
         */}
         <GiroBruecke>
-          <p>Und Zinsen stecken nicht nur in der Police. Die Beiträge gehen jeden Monat von deinem Girokonto ab, und genau dort schauen die wenigsten hin.</p>
+          <p>Und Zinsen stecken nicht nur in der Police. Die Beiträge gehen jeden Monat von deinem Girokonto ab, und dort schaut kaum jemand hin.</p>
           <p>
             Die wenigsten Muslime wissen, dass sie über ihr eigenes Girokonto tagtäglich mit Zinsen arbeiten. Ein eingeräumter Dispo oder Zinsen aufs Guthaben reichen schon. Ändern kannst du das
             mit einem kurzen Check und zehn Minuten Wechsel.

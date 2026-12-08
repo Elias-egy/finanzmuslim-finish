@@ -494,7 +494,7 @@ const FAQ = [
   {
     frage: "Welcher Gold-ETC lässt sich ausliefern?",
     antwort:
-      "Von den zertifizierten kennen wir einen: den ETC der Royal Mint. Das Gold liegt im Tresor der Royal Mint in Wales statt bei einer Bank, und Privatanleger können sich Barren und Münzen ausliefern lassen. Steuerlich zählt dieser Anspruch: Gibt ein Papier Anspruch auf Lieferung von Gold, ist der Gewinn nach einem Jahr steuerfrei wie bei einem Barren (Bundesfinanzhof, VIII R 35/14 vom 12.05.2015 und VIII R 7/17 vom 16.06.2020). Keine Steuerberatung.",
+      "Von den zertifizierten kennen wir einen: den ETC der Royal Mint. Das Gold liegt im Tresor der Royal Mint in Wales statt bei einer Bank, und Privatanleger können sich Barren und Münzen ausliefern lassen. Dieser Anspruch zählt auch für die Steuer. Gibt ein Papier Anspruch auf Lieferung von Gold und ist es voll mit Gold gedeckt, ist der Gewinn nach einem Jahr steuerfrei wie bei einem Barren (Bundesfinanzhof, VIII R 35/14 vom 12.05.2015 und VIII R 7/17 vom 16.06.2020). Keine Steuerberatung.",
   },
   {
     frage: "Ist Platin halal?",
