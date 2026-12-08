@@ -42,7 +42,7 @@ const PFAD = "/blog/zinsen-im-islam";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 /**
  * SEO115 (zitierbar, 07.12.2026): Quellen mit Adresse, gelesen am 07.12.2026. quran.com/2/275 (Sure 2, Vers 275: „But Allah has permitted trading and forbidden interest.“),
  * quran.com/2/278 („O believers! Fear Allah, and give up outstanding interest if you are ˹true˺ believers.“), quran.com/2/279 („If you do not, then beware of a war with Allah and His

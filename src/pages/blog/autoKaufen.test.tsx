@@ -36,7 +36,7 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
     const c = zeige();
     expect(TITEL).toBe("Auto kaufen ohne Zinsen halal? Der komplette Guide 2026");
     expect(TITLE_TAG).toBe("Auto kaufen ohne Zinsen halal? Halal Auto finanzieren 2026");
-    pruefeKopf(c, { hauptwort: "Auto kaufen ohne Zinsen halal", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Depot", veroeffentlicht: "05.09.2026", aktualisiert: "06.12.2026", jahrInH1: true });
+    pruefeKopf(c, { hauptwort: "Auto kaufen ohne Zinsen halal", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Depot", veroeffentlicht: "05.09.2026", aktualisiert: "08.12.2026", jahrInH1: true });
   });
 
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel", () => {

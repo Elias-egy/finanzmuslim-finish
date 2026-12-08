@@ -57,7 +57,9 @@ const DEPOT = "/vergleich/depot";
 /** Quelle zu Usmani und dem Gremium der AAOIFI (Gulf News, Juni 2008, abgerufen 06.12.2026). */
 const USMANI_QUELLE = "https://gulfnews.com/business/markets/sukuk-should-be-equity-instruments-1.110624";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+/** Stand der Anbieterdaten in den Tabellen (zuletzt am 06.12.2026 gesammelt); AKTUALISIERT ist das Datum der Textänderung (SEO117 Runde 4). */
+const DATEN_STAND = "06.12.2026";
 
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
@@ -524,7 +526,7 @@ const Sukuk = () => (
               merkmal: a.name,
               werte: [sukukZahl(a), orderKurz(a), sparrateAb(a) ? `${sparrateAb(a)} €` : "keine Angabe"],
             }))}
-            quelle={`Angaben der Anbieter laut Depot-Vergleich, Stand ${AKTUALISIERT.text}.`}
+            quelle={`Angaben der Anbieter laut Depot-Vergleich, Stand ${DATEN_STAND}.`}
           />
         </div>
         <Fliesstext>

@@ -61,7 +61,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       meta: META,
       rubrik: "Girokonto",
       veroeffentlicht: "16.08.2026",
-      aktualisiert: "06.12.2026",
+      aktualisiert: "08.12.2026",
       jahrInH1: true,
     });
     for (const t of [TITEL, TITLE_TAG, META]) expect(t, t).not.toMatch(/\d+ von \d+/);

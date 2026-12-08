@@ -38,7 +38,7 @@ const PFAD = "/blog/erbe";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag ist eine stark vereinfachte Übersicht. Die genannten Anteile gelten für einfache Standardfälle; bei Enkeln, Halbgeschwistern, vorverstorbenen Kindern, mehreren Ehen oder Auslandsvermögen gelten abweichende Regeln. Angaben zum deutschen Recht und zur Rechtswahl beruhen auf dem Stand Dezember 2026 und können sich ändern.";
 const TABELLE_KLASSE =

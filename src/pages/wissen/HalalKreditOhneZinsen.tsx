@@ -46,7 +46,9 @@ const PFAD = "/blog/halal-kredit";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+/** Stand der Anbieterdaten in den Tabellen (zuletzt am 06.12.2026 gesammelt); AKTUALISIERT ist das Datum der Textänderung (SEO117 Runde 4). */
+const DATEN_STAND = "06.12.2026";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -804,7 +806,7 @@ const HalalKreditOhneZinsen = () => (
               merkmal: k.name,
               werte: [k.kosten, k.zins],
             }))}
-            quelle={`Angaben der Anbieter laut Girokonto-Vergleich, Stand ${AKTUALISIERT.text}.`}
+            quelle={`Angaben der Anbieter laut Girokonto-Vergleich, Stand ${DATEN_STAND}.`}
           />
         </div>
         <Fliesstext>

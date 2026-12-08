@@ -39,7 +39,9 @@ const QUELLEN_LISTE = quellenVon("kreditkarte-halal");
 const PFAD = "/blog/kreditkarte-halal";
 const URL_VOLL = `${SITE}${PFAD}`;
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+/** Stand der Anbieterdaten in den Tabellen (zuletzt am 06.12.2026 gesammelt); AKTUALISIERT ist das Datum der Textänderung (SEO117 Runde 4). */
+const DATEN_STAND = "06.12.2026";
 const RECHTSHINWEIS =
   "Beschreibungen von Kartenprodukten, Abrechnungsterminen und Zusatzleistungen beziehen sich auf den Marktstand 2026 und können sich je nach Bank unterscheiden.";
 
@@ -488,7 +490,7 @@ const KreditkarteHalal = () => (
               merkmal: a.name,
               werte: [debitKurz(a), girocardKurz(a), geld(kontofuehrung(a))],
             }))}
-            quelle={`Angaben der Anbieter laut Girokonto-Vergleich, Stand ${AKTUALISIERT.text}.`}
+            quelle={`Angaben der Anbieter laut Girokonto-Vergleich, Stand ${DATEN_STAND}.`}
           />
         </div>
         <Fliesstext>

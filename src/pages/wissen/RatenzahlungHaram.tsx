@@ -42,7 +42,7 @@ const QUELLEN_LISTE = quellenVon("ratenzahlung-haram");
 const PFAD = "/blog/ratenzahlung-haram";
 const URL_VOLL = `${SITE}${PFAD}`;
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Angaben zu Zahlungsdiensten stammen von deren eigenen Seiten, Stand 16.09.2026. Die Zahlen in den Beispielen sind erfunden.";
 const TABELLE_KLASSE =

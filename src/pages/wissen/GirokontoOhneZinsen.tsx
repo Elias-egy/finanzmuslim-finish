@@ -51,7 +51,9 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const BANK_SEITE = "/blog/islamische-bank-deutschland";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+/** Stand der Anbieterdaten in den Tabellen (zuletzt am 06.12.2026 gesammelt); AKTUALISIERT ist das Datum der Textänderung (SEO117 Runde 4). */
+const DATEN_STAND = "06.12.2026";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 /** Hourani, ilmCast Folge 13 (~/hourani/positionen/bankkonten.md). Name im Satz, nie in Klammern, nur wo es passt (Elias w7). */
@@ -496,7 +498,7 @@ const GirokontoOhneZinsen = () => (
             beschriftung="So bleibt dein Girokonto ohne Zinsen: Guthabenzinsen, Dispo ab Start, Zinskonto daneben und was du tust, je Bank"
             spalten={KURZ_SPALTEN}
             zeilen={ZINS_ZEILEN.map((z) => ({ schluessel: z.bank, merkmal: z.bank, werte: kurzWerte(z) }))}
-            quelle={`Angaben der Anbieter, Stand ${AKTUALISIERT.text}. Quellen je Bank unter dem Beitrag.`}
+            quelle={`Angaben der Anbieter, Stand ${DATEN_STAND}. Quellen je Bank unter dem Beitrag.`}
           />
         </div>
         {/* SEO112 (Prüfer B 7, K9): Trade Republic braucht einen eingehenden Link aus demselben Thema; unter der Tabelle, weil die Tabelle laut Test keine Links trägt. */}
@@ -612,7 +614,7 @@ const GirokontoOhneZinsen = () => (
             beschriftung="Was ein Girokonto ohne Zinsen kostet: die ersten drei Konten des Halal Girokonto Vergleichs mit Kosten im Monat, Zinsen, Dispo und passt zu"
             spalten={KOSTEN_SPALTEN}
             zeilen={TOP3.map((a) => ({ schluessel: a.id, merkmal: a.name, werte: kostenWerte(a.id) }))}
-            quelle={`Angaben der Anbieter, gesammelt im Girokonto-Vergleich auf finanzmuslim.com, Stand ${AKTUALISIERT.text}.`}
+            quelle={`Angaben der Anbieter, gesammelt im Girokonto-Vergleich auf finanzmuslim.com, Stand ${DATEN_STAND}.`}
           />
         </div>
         {/* SEO112 M4 (Prüfer A, Elias SEO112-01): Bilder der Konten genau hier statt einer zweiten Top-3-Liste; keine eigene H2 mit denselben Namen. */}

@@ -40,7 +40,7 @@ export const PFAD = "/blog/auto-kaufen-ohne-zinsen";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Angaben zum Anbietermarkt beziehen sich auf den Stand Ende 2025.";
 const TABELLE_KLASSE =
