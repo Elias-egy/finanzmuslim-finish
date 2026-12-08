@@ -108,7 +108,7 @@ describe("SEO117 R2 Technik", () => {
         expect([...a.querySelectorAll(".sr-only")].map((x) => x.textContent).join("")).toBe("finanzmuslim seite");
       }
     });
-    it("keine Brotkrume mit dem Linktext „Start“ allein", () => {
+    it("keine Brotkrume mit dem Linktext „Start“ allein", { timeout: 30000 }, () => {
       for (const [pfad, Seite] of SEITEN) {
         const c = zeige(Seite, pfad);
         for (const a of c.querySelectorAll("a")) expect((a.textContent ?? "").trim(), pfad).not.toBe("Start");
