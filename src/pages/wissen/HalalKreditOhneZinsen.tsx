@@ -157,12 +157,13 @@ const INHALT: InhaltEintrag[] = [
 
 /** Wege, an Geld zu kommen, mit Zweck, Zinsen und Haken. Kein Halal-Urteil in der Tabelle, nur Tatsachen mit Quelle. */
 export const WEGE: { weg: string; wofuer: string; zinsen: string; haken: string }[] = [
-  { weg: "Ratenkredit einer Bank", wofuer: "Für alles", zinsen: `Ja, im Schnitt ${PROZENT} % im Jahr`, haken: "Jeder Monat kostet Zinsen" },
-  { weg: "KfW-Studienkredit", wofuer: "Studium, 100 bis 650 € im Monat", zinsen: "Ja, variabel", haken: "Ein normaler Kredit mit Zinsen" },
   { weg: "BAföG", wofuer: "Studium, die Hälfte ist geschenkt", zinsen: "Nein", haken: "6 % Zinsen, wenn du über 45 Tage zu spät zahlst" },
   { weg: "Darlehenskasse des Studierendenwerks", wofuer: "Studium, Notlage, Abschluss", zinsen: "Nein", haken: "Einmalig 1 bis 5 % Gebühr, meist mit Bürgen" },
   { weg: "Familie und Freunde", wofuer: "Für alles", zinsen: "Nein", haken: "Du musst jemanden fragen" },
   { weg: "KT VerbraucherFinanzierung", wofuer: "Anschaffung, Bildung, Reise ab 5.000 €", zinsen: "Nein, fester Aufschlag", haken: "Kein Bargeld, nur gegen Rechnung" },
+  // Zum Vergleich am Ende (Regelbuch seo-und-blog, Nie: keine Liste, bei der die ersten Wege gleich Zinswege sind; Elias SEO71)
+  { weg: "KfW-Studienkredit", wofuer: "Studium, 100 bis 650 € im Monat", zinsen: "Ja, variabel", haken: "Ein normaler Kredit mit Zinsen" },
+  { weg: "Ratenkredit einer Bank", wofuer: "Für alles", zinsen: `Ja, im Schnitt ${PROZENT} % im Jahr`, haken: "Jeder Monat kostet Zinsen" },
 ];
 
 /** Die VerbraucherFinanzierung der KT Bank auf einen Blick, Werte wortgleich von Seite und FAQ der Bank (Stand STAND). */
@@ -183,7 +184,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Was ist ein islamischer Kredit?",
     antwort:
-      "So nennen viele eine Finanzierung ohne Zinsen. Bei der KT Bank ist das ein Kauf mit festem Aufschlag, kein Darlehen. Geld ohne jeden Aufschlag bekommst du eher vom Staat beim BAföG oder aus der Familie.",
+      "So nennen viele eine Finanzierung ohne Zinsen. Bei der KT Bank ist das ein Kauf mit festem Aufschlag, kein Darlehen. Ohne Zinsen leiht dir eher jemand aus der Familie, fürs Studium auch der Staat beim BAföG.",
   },
   {
     frage: "Welchen Kredit gibt die KT Bank als islamische Bank?",
@@ -348,8 +349,8 @@ const HalalKreditOhneZinsen = () => (
       {/* Antwort zuerst (SEO117-12): Geld leihen, Antwort auf „gibt es das?“ im ersten Satz, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Halal Kredit: Ja, wenn du dir Geld leihst und genau diesen Betrag zurückzahlst. Ohne Zinsen leiht dir etwa der Staat beim BAföG oder
-          jemand aus deiner Familie. Die KT Bank zahlt kein Bargeld aus, sie bezahlt nur eine Rechnung.
+          Halal Kredit: Ja, wenn du dir Geld leihst und genau diesen Betrag zurückzahlst. Ohne Zinsen leiht dir etwa die Familie. Beim BAföG kostet nur
+          Verspätung Zinsen. Die KT Bank zahlt kein Bargeld aus, sie bezahlt nur eine Rechnung.
         </p>
         <p>Das Studium kostet mehr als gedacht, oder eine große Ausgabe kommt früher als geplant. Die Bank bietet dir sofort einen Ratenkredit an.</p>
         <p>Und du fragst dich, ob du als Muslim irgendwo Geld leihen kannst, ohne Zinsen zu zahlen.</p>
@@ -366,7 +367,8 @@ const HalalKreditOhneZinsen = () => (
               <strong>Geld ohne Zinsen leihen ist erlaubt.</strong> Du gibst genau zurück, was du bekommen hast.
             </li>
             <li>
-              <strong>Fürs Studium gibt es Geld ohne Zinsen.</strong> Beim BAföG und bei den Darlehenskassen der Studierendenwerke.
+              <strong>Fürs Studium gibt es Geld ohne Zinsen, beim BAföG und bei den Darlehenskassen.</strong> Beide haben einen Haken: Beim BAföG kostet Verspätung Zinsen, die Kassen
+              nehmen eine Gebühr. Klär das vorher mit einem Gelehrten.
             </li>
             <li>
               <strong>Die KT Bank leiht dir kein Bargeld.</strong> Sie bezahlt eine Rechnung, und du zahlst ihr den Preis mit festem Aufschlag in Raten.
@@ -417,7 +419,7 @@ const HalalKreditOhneZinsen = () => (
 
         <H3 id={H.null.id}>{H.null.text}</H3>
         <Fliesstext>
-          <p>Nicht, wenn eine Bank dazwischen ist. Die Bank gibt Geld und bekommt mehr zurück, auch wenn 0 % draufsteht. Darum bleibt es ein Kredit, und der ist haram.</p>
+          <p>Nach Gelehrten nicht, sobald eine Bank dazwischen ist. Auch wenn 0 % draufsteht, bleibt es ein Geschäft Geld gegen Geld, an dem die Bank verdient.</p>
           <p>
             Zahlst du direkt beim Verkäufer in Raten und der Preis steht vorher fest, ist es ein Kauf. Mehr dazu unter{" "}
             <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
@@ -460,14 +462,16 @@ const HalalKreditOhneZinsen = () => (
         <H3 id={H.studium.id}>{H.studium.text}</H3>
         <Fliesstext>
           <p>
-            Zuerst mit dem {extern(BAFOEG_17, "BAföG")}. An der Hochschule bekommst du die Hälfte geschenkt, die andere Hälfte leiht dir der Staat ohne Zinsen.
+            Ohne Zinsen leihen dir der Staat beim {extern(BAFOEG_17, "BAföG")} und die Darlehenskassen der Studierendenwerke, beide mit einem Haken. An der Hochschule bekommst du
+            beim BAföG die Hälfte geschenkt, die andere Hälfte leiht dir der Staat ohne Zinsen.
           </p>
           <p>
             Zurück zahlst du erst {extern(BAFOEG_18, "fünf Jahre nach dem Ende der Höchstdauer deiner Förderung")}, mindestens 130 € im Monat. Nach 77 Raten ist der Rest erlassen.
           </p>
           <p>
-            <strong>Ein Haken:</strong> Zahlst du eine Rate mehr als 45 Tage zu spät, verlangt der Staat 6 % Zinsen im Jahr. Zahl darum pünktlich.
+            <strong>Ein Haken:</strong> Zahlst du eine Rate mehr als 45 Tage zu spät, verlangt der Staat 6 % Zinsen im Jahr auf deine ganze offene Schuld.
           </p>
+          <p>Ob du einen Vertrag mit dieser Klausel unterschreibst, wenn du sicher pünktlich zahlst, klärst du vorher mit einem Gelehrten.</p>
           <p>
             Reicht das nicht, helfen die Darlehenskassen der Studierendenwerke. Die {extern(DAKA, "Daka in NRW")} leiht bis zu 12.000 € ohne Zinsen, behält aber einmalig 5 % für die
             Verwaltung ein.
@@ -514,20 +518,20 @@ const HalalKreditOhneZinsen = () => (
           <p>Über einen Kauf statt eines Darlehens. Das {extern(KT_GUTACHTEN, "Gutachten ihres Ethikrats")} beschreibt zwei Wege.</p>
           <ul>
             <li>
-              <strong>Bei einer Sache wie einer Küche</strong> kann die Bank deinen Kaufvertrag übernehmen und den Händler bezahlen. Dann verkauft sie dir die Küche mit einem vereinbarten
-              Aufschlag. Das heißt Murabaha.
+              <strong>Bei einer Sache wie einer Küche</strong> kann die Bank deinen Kaufvertrag übernehmen und den Händler bezahlen. Dann verkauft sie dir ihren Anspruch auf die
+              Küche mit einem vereinbarten Aufschlag. Das heißt Murabaha.
             </li>
             <li>
               <strong>Bei einer Dienstleistung wie Studium oder Reise</strong>, oder wenn der Händler die Übernahme ausschließt, kauft die Bank Handelsware und verkauft sie dir mit Aufschlag in Raten. In deinem Auftrag verkauft sie die Ware
               danach weiter, und mit dem Erlös wird die Rechnung bezahlt. Das heißt Tawarruq.
             </li>
           </ul>
-          <p>Der Aufschlag steht beim Abschluss fest und bleibt über die ganze Laufzeit gleich. Wie hoch er ist, hängt von Betrag und Laufzeit ab, die Bank rechnet es dir auf ihrer Seite aus.</p>
+          <p>Der Aufschlag steht beim Abschluss fest und bleibt über die ganze Laufzeit gleich. Wie hoch er ist, hängt von der Sache und der Laufzeit ab. Deine Finanzierung rechnet dir der Rechner auf ihrer Seite unverbindlich aus.</p>
         </Fliesstext>
 
         <H3 id={H.aufschlag.id}>{H.aufschlag.text}</H3>
         <Fliesstext>
-          <p>Vom Betrag her kann er ähnlich hoch sein. Den Unterschied sieht die KT Bank im Handel: Sie verkauft eine Sache, statt Geld gegen mehr Geld zu verleihen.</p>
+          <p>Die KT Bank sagt nein: Sie verkauft eine Sache, statt Geld gegen mehr Geld zu verleihen.</p>
           <p>
             Ihr Ethikrat hält beide Wege für erlaubt und orientiert sich an den {extern(KT_ETHIKRAT, "AAOIFI-Standards")}, den Regeln einer internationalen Organisation für islamische
             Finanzen.
@@ -539,8 +543,8 @@ const HalalKreditOhneZinsen = () => (
               {extern(VZ_QUELLE, "Verbraucherzentrale Berlin")}.
             </li>
             <li>
-              <strong>Zum Tawarruq:</strong> Die Fiqh-Akademie hat 2009 das organisierte Tawarruq verboten, bei dem der Geldgeber den Weiterverkauf übernimmt. Bei der KT Bank beauftragst du
-              die Bank mit dem Weiterverkauf.
+              <strong>Zum Tawarruq:</strong> Die Fiqh-Akademie hat 2009 das organisierte Tawarruq verboten. Dabei sorgt der Geldgeber selbst oder über einen Beauftragten
+              dafür, dass die Ware weiterverkauft wird. Im Gutachten der KT Bank verkauft die Bank die Ware in deinem Auftrag weiter.
             </li>
             <li>
               <strong>Zum Eigentum:</strong> Das Gutachten sagt selbst, dass die Bank beim Kauf nach deutschem Recht nur einen Anspruch auf das Eigentum hat. Islamrechtlich sieht der
