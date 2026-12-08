@@ -116,7 +116,7 @@ const BoerseText = () => (
       sieht das für dich fast gleich aus.
     </RText>
     <RText>
-      In unserem Vergleich stehen {N} Angebote. Bei {ECHTE_COINS} davon kaufst du echte Coins statt eines Zertifikats auf den
+      In unserem Krypto-Börsen-Vergleich stehen {N} Angebote. Bei {ECHTE_COINS} davon kaufst du echte Coins statt eines Zertifikats auf den
       Kurs.
     </RText>
     <RText>Krypto schwankt am stärksten. Darum kaufst du sie nur freiwillig und mit Vorsicht.</RText>

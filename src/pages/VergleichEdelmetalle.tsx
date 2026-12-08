@@ -315,6 +315,15 @@ const PhysischText = () => (
       Du startest schon mit einem Anteil, oft unter 100 Euro, und kannst einen Sparplan einrichten. Die Aufbewahrung
       übernimmt eine Verwahrstelle, dafür zahlst du laufende Kosten im Jahr.
     </RText>
+    {/* SEO117 R1: „goldsparplan vergleich“ 260 (Landkarte 4, Semrush führt diese Seite dort auf 67, live 0 Mal) und ein Link auf /blog/goldsparplan (neu, schwach verlinkt). */}
+    <RText>
+      Willst du jeden Monat Gold sparen, ist diese Liste auch dein Goldsparplan Vergleich. Welche Depots einen Sparplan auf
+      den Royal-Mint-ETC führen, steht im Beitrag{" "}
+      <Link to="/blog/goldsparplan" className="font-semibold text-primary hover:underline">
+        {beitragName("/blog/goldsparplan")}
+      </Link>
+      .
+    </RText>
     <RText>
       Für Muslime gilt bei beiden dieselbe Bedingung: Zahlung und Übergabe müssen zusammenfallen. Was das je Weg heißt, steht
       im nächsten Abschnitt.

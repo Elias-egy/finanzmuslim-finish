@@ -278,6 +278,8 @@ const SpendenImIslam = () => (
           <p>Sadaqa ist eine freiwillige Tat. Nach einem Gelehrten gibst du sie in der Gewissheit, dass Allah dich für das vergilt, was du tust.</p>
           {/* Fundstelle: (Folge 5, 00:00:00 bis 00:00:08) */}
           <p>Mit der Sadaqa zeigst du nach ihm dein Ikhlas, sie beweist, dass du freigiebig bist und wirklich an die Akhira glaubst.</p>
+          {/* SEO117 R1: Schreibweisen „sadaka“ 720 und „sadaqah“ (Semrush DE, Karte spenden-im-islam), live 0 Mal; reine Schreibweise, keine neue Aussage. */}
+          <p>Du liest das Wort auch als Sadaka oder Sadaqah, gemeint ist dasselbe.</p>
           {/* Fundstelle: (Folge 5, 00:07:42) */}
           <p>So wie die Zakat dich reinigt und deine Seele läutert, macht es nach ihm auch die Sadaqa.</p>
         </Fliesstext>

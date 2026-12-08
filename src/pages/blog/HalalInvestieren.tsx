@@ -420,6 +420,8 @@ const HalalInvestieren = () => (
           <p>
             Halal investieren heißt: Du legst dein Geld so an, wie es der Islam erlaubt. Manche sagen islamkonform investieren oder islamisch investieren, gemeint ist dasselbe.
           </p>
+          {/* SEO117 R1: „als muslim investieren“, „zinsfrei investieren“ (Landkarte 1c, 4; unter der Semrush-Schwelle). */}
+          <p>Willst du als Muslim investieren, investierst du zinsfrei: Dein Gewinn kommt aus echten Geschäften, nicht aus Zinsen.</p>
           <p>{KAUF_GESCHAEFT}</p>
           <p>{KAUF_FINANZEN}</p>
           <p>{ZINS_RIBA} Darum zählt auch, wo dein Geld liegt, solange es noch nicht angelegt ist.</p>
@@ -461,7 +463,7 @@ const HalalInvestieren = () => (
         <H3 id={H.s4.id}>{H.s4.text}</H3>
         <Fliesstext>
           <p>
-            Mit einem Sparplan kauft dein Depot jeden Monat für einen festen Betrag. Ein Beispiel: {SPARRATE_BEISPIEL}&nbsp;€ im Monat sind nach einem Jahr {euro(jahresSumme)}. Bei
+            Mit einem Sparplan kauft dein Depot jeden Monat für einen festen Betrag. So geht halal sparen ohne Sparbuch. Ein Beispiel: {SPARRATE_BEISPIEL}&nbsp;€ im Monat sind nach einem Jahr {euro(jahresSumme)}. Bei
             einem ETF mit {pz(beispielKosten)} kostet das {kostenBeispielJahr} im Jahr.
           </p>
           {/* SEO106 (Linkplan): Schritt 4 heißt Sparplan, schlichter Textlink zum ETF-Sparplan-Vergleich.
@@ -538,13 +540,17 @@ const HalalInvestieren = () => (
           <p>
             Mehr dazu unter <TL to="/blog/halal-gold-kaufen">{beitragName("/blog/halal-gold-kaufen")}</TL>.
           </p>
+          {/* SEO117 R1: eingehender Link auf /blog/goldsparplan (neu, schwach verlinkt). */}
+          <p>
+            Gold jeden Monat mit einem festen Betrag: <TL to="/blog/goldsparplan">{beitragName("/blog/goldsparplan")}</TL>.
+          </p>
         </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.depot.id}>{H.depot.text}</H2>
         <Fliesstext>
-          <p>Ein Depot für Anfänger braucht drei Dinge:</p>
+          <p>Das beste Depot für Anfänger erkennst du an drei Dingen:</p>
           <ul>
             <li>Dein Guthaben bekommt keine Zinsen.</li>
             <li>Du kaufst dort die Halal ETFs, die du willst.</li>

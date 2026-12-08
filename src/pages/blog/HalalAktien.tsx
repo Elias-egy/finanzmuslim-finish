@@ -148,7 +148,7 @@ export const FRAGEN: Frage[] = [
       <>
         Kostenlos hier: <TL to={FREEBIE_SEITE}>{FREEBIE_ANKER}</TL>.
       </>,
-      `Dort stehen alle ${LISTE_ANZAHL} Namen mit dem Ergebnis von Musaffa, Stand ${PRUEFSTAND}.`,
+      `In dieser Halal Aktien Liste stehen alle ${LISTE_ANZAHL} Namen mit dem Ergebnis von Musaffa, Stand ${PRUEFSTAND}.`,
     ],
   },
   {
@@ -294,6 +294,8 @@ const HalalAktien = () => (
           <p>Der erste Schritt ist das Geschäft: Eine Aktie kaufst du nur von einer Firma, deren Geschäft erlaubt ist. Als Beispiele für Geschäfte, die wegfallen, nennt er Banken, Versicherungen, Alkohol, Tabak und Waffen.</p>
           {/* (Folge 18, 01:23:57) */}
           <p>Der zweite Schritt ist der Umgang mit Geld: etwa wie viele Schulden mit Zinsen die Firma hat. Passt beides, nennt er die Aktie halal. Prüfer wie Musaffa prüfen nach den AAOIFI-Kriterien.</p>
+          {/* SEO117 R1: „islamische aktien“ 20 (Landkarte 4). */}
+          <p>Aktien, die beide Schritte bestehen, heißen Halal Aktien oder auch islamische Aktien.</p>
           <p>
             Ob Aktien überhaupt erlaubt sind, beantwortet <TL to="/blog/sind-aktien-haram">{TITEL_SIND_AKTIEN_HARAM}</TL>.
           </p>

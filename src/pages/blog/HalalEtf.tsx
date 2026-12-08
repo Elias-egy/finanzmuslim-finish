@@ -948,6 +948,14 @@ const HalalEtf = () => {
               Ein Halal ETF ist ein Fonds, der nur Aktien oder <TL to="/blog/sukuk">Sukuk</TL> kauft, die eine Shariah-Prüfung bestehen. Andere Namen dafür
               sind islamische ETFs, auf Englisch Islamic ETF. Wie jeder ETF wird er an der Börse gehandelt.
             </p>
+            {/* SEO117 R1: eingehender Link auf /blog/halal-aktien (neu, schwach verlinkt) mit dem Nebenwort „halal aktien liste“ (50) als Linktext. */}
+            <p>
+              Willst du lieber einzelne Firmen kaufen, schau in meine <TL to="/blog/halal-aktien">Halal Aktien Liste</TL>.
+            </p>
+            {/* SEO117 R1: eingehender Link auf /blog/trade-republic-alternative (neu, schwach verlinkt). */}
+            <p>
+              Bist du bei Trade Republic und willst mehr Halal ETFs: <TL to="/blog/trade-republic-alternative">{beitragName("/blog/trade-republic-alternative")}</TL>.
+            </p>
             <p>Manche suchen auch nach ETF halal oder Helal ETF, gemeint ist dasselbe.</p>
             <p>Die ETFs dieser Liste tragen im vollen Namen den Zusatz UCITS ETF, also Fonds nach den Regeln der EU.</p>
             <p>

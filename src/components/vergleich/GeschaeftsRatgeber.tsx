@@ -302,7 +302,7 @@ export const GeschaeftsRatgeber = ({
         <>
           <RH2 id="kostenloses-geschaeftskonto">Kostenloses Geschäftskonto im Vergleich</RH2>
           <RText>
-            Bei {geschaeftsKostenlos.length} Konten ohne Zinsen kostet die Kontoführung 0 € im Monat. Dazu kommen je nach Konto Kosten für
+            Ein Geschäftskonto kostenlos führen kannst du bei {geschaeftsKostenlos.length} Konten ohne Zinsen, dort kostet die Kontoführung 0 € im Monat. Dazu kommen je nach Konto Kosten für
             Buchungen, Bargeld und weitere Karten.
           </RText>
           <RTabelle
@@ -407,7 +407,7 @@ export const GeschaeftsRatgeber = ({
       <RH2 id="geschaeftskonto-eroeffnen">So eröffnest du dein Geschäftskonto</RH2>
       {/* H9: Der frühere Absatz zu Pflicht und Rechtsform steht jetzt ausführlich unter „Brauchst du ein Geschäftskonto?“. */}
       <RText>
-        Für die Eröffnung brauchst du deinen Ausweis und Unterlagen zu deiner Firma. Welche, hängt von der Rechtsform und der
+        Willst du ein Geschäftskonto eröffnen, brauchst du deinen Ausweis und Unterlagen zu deiner Firma. Welche, hängt von der Rechtsform und der
         Bank ab.
       </RText>
       <RText>

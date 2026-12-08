@@ -161,7 +161,7 @@ export const DepotRatgeber = ({
       </RText>
       <RHinweis titel="Depot und Broker meinen hier dasselbe">
         Der Broker führt deine Käufe aus, im Depot liegen deine Anlagen. Fast jeder Broker bietet beides an, darum
-        vergleichen wir sie zusammen.
+        vergleichen wir sie zusammen. Wer den besten Broker sucht, sucht also auch das beste Depot.
       </RHinweis>
       <RText>
         Ein Depot kostet dich bei den meisten Anbietern nichts. Bei {depotGebuehrFrei} der {depotAnzahl} Depots in unserem
@@ -270,7 +270,7 @@ export const DepotRatgeber = ({
       {/* SEO96: Überschrift in eigenen Worten (vorher wortgleich Finanzfluss, Elias VG19-04 „nicht nachmachen“). */}
       <RH2 id="passendes-depot">Welches Depot passt zu dir?</RH2>
       <RText>
-        Das passende Depot hängt davon ab, was du kaufen willst und wie oft. Die meisten Leser gehören zu einem von zwei
+        Ein bestes Depot für alle gibt es nicht. Welches passt, hängt davon ab, was du kaufen willst und wie oft. Die meisten Leser gehören zu einem von zwei
         Typen.
       </RText>
       {/* SEO115 U1: Tabelle „Wenn du …, nimm …“ wie beim Geschäftskonto; je Zeile das erste Depot ohne Zinsen und ohne Kredit-Hinweis, das dazu passt. */}
@@ -468,7 +468,7 @@ export const DepotRatgeber = ({
       {/* PH1 (15.11.2026): wie Finanzfluss „Wie eröffnest du ein Depot?“ und „Wie kündigst und wechselst du deinen Broker?“. */}
       <RH2 id="depot-eroeffnen">So eröffnest du dein Depot</RH2>
       <RText>
-        Du brauchst deinen Ausweis, deine Steuer-ID und ein Girokonto, von dem das Geld kommt. Hast du noch kein Konto ohne
+        Willst du ein Depot eröffnen, brauchst du deinen Ausweis, deine Steuer-ID und ein Girokonto, von dem das Geld kommt. Hast du noch kein Konto ohne
         Zinsen, findest du eins bei den{" "}
         <Link to="/vergleich/girokonto" className="font-semibold text-primary hover:underline">
           {ANKER_VERGLEICH["/vergleich/girokonto"]}
@@ -544,7 +544,7 @@ export const DepotRatgeber = ({
       </RText>
       <RH3 id="neobroker">Neobroker</RH3>
       <RText>
-        Ein Neobroker läuft vor allem über die App. Eine Order kostet dort oft 0 € oder 1 €. Dafür gibt es kaum Beratung und
+        Ein Neobroker läuft vor allem über die App, darum heißt er oft einfach Trading-App. Eine Order kostet dort oft 0 € oder 1 €. Dafür gibt es kaum Beratung und
         manchmal weniger Handelsplätze.
       </RText>
       <RText>

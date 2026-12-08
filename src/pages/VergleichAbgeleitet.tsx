@@ -126,7 +126,7 @@ const WasPasstText = () => {
   const zeilen = sparplanWasPasst(SPARPLAN_REIHE);
   return (
     <>
-      <RText>Welches Depot für deinen Sparplan passt, hängt von dem ab, was dir wichtig ist. Je Lage steht hier das erste Depot ohne Zinsen und ohne Kredit ab Start, das dazu passt.</RText>
+      <RText>Den besten ETF-Sparplan für alle gibt es nicht. Welches Depot für deinen Sparplan passt, hängt von dem ab, was dir wichtig ist. Je Lage steht hier das erste Depot ohne Zinsen und ohne Kredit ab Start, das dazu passt.</RText>
       {zeilen.length > 0 && (
         <RTabelle
           unterschrift="Das Sparplan-Depot ohne Zinsen und ohne Kredit ab Start, das je Lage vorn liegt"
@@ -421,7 +421,8 @@ export const VergleichEtfSparplan = () => (
                 )}
                 <RText>
                   Ein ETF ist ein Korb mit vielen Aktien. Mit einem Anteil kaufst du ein kleines Stück von allen Firmen darin.
-                  Bei einem Halal-ETF sind nur Firmen im Korb, die eine Shariah-Prüfung bestehen.
+                  Bei einem Halal-ETF sind nur Firmen im Korb, die eine Shariah-Prüfung bestehen. Läuft dein Sparplan auf so einen
+                  Fonds, ist es ein Halal-ETF-Sparplan.
                 </RText>
                 <RText>
                   Der Sparplan ist der einfachste Weg dorthin. Du richtest ihn einmal ein, danach kauft dein Depot jeden Monat

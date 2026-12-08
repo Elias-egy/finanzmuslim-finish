@@ -205,6 +205,8 @@ export const GiroRatgeber = ({
       <RText>
         Ein Girokonto ist das Konto für deinen Alltag. Dein Gehalt kommt dort an, Miete und Lastschriften gehen von dort ab.
       </RText>
+      {/* SEO117 R1 (Elias SEO117-15: Girokonto bleibt Hauptwort, Varianten als Secondary): „bankkonto“ 4.400, „konto“ (Landkarte 1a, Abschnitt 6 Punkt 1). */}
+      <RText>Viele sagen auch Bankkonto oder einfach Konto dazu. Gemeint ist dasselbe.</RText>
       <RText>Mit der Karte zahlst du im Laden und hebst Bargeld ab.</RText>
       <RText>
         Das Wort kommt vom italienischen giro, also Kreislauf. Gemeint ist das Geld, das hereinkommt und wieder hinausgeht.
@@ -271,6 +273,8 @@ export const GiroRatgeber = ({
       <RText>
         Kostenlos heißt bei den meisten Banken: 0 € Kontoführung, wenn jeden Monat genug Geld eingeht oder du jung bist.
       </RText>
+      {/* SEO117 R1: „girokonto ohne gebühren“ 1.900 (Landkarte 1a). */}
+      <RText>Suchst du ein Girokonto ohne Gebühren, schau deshalb zuerst auf die Bedingung hinter den 0 €.</RText>
       {/* H9: Kostenarten als Liste wie im Depot-Block („Welche Kosten können entstehen?“ bei Finanzfluss). */}
       <RText>Beim Girokonto können diese Kosten anfallen:</RText>
       <RListe
@@ -318,7 +322,7 @@ export const GiroRatgeber = ({
           )}
           <RText>
             Bei {giroOhneMindesteingangAnzahl} Konten ohne Zinsen kostet die Kontoführung 0 €, egal wie viel Geld eingeht.
-            Das passt, wenn dein Gehalt auf ein anderes Konto kommt.
+            So ein kostenloses Konto passt, wenn dein Gehalt auf ein anderes Konto kommt, etwa als Zweitkonto.
           </RText>
           <RText>
             Auch wenn du wenig oder unregelmäßig Geld bekommst, etwa im Minijob, bist du mit einem solchen Konto auf der
@@ -537,6 +541,8 @@ export const GiroRatgeber = ({
       <RText>
         Viele Banken fragen bei der Eröffnung die Schufa ab. Steht dort ein negativer Eintrag, lehnen sie den Antrag oft ab.
       </RText>
+      {/* SEO117 R1: „girokonto ohne schufa“ 1.600, KD 38 (Landkarte P4). */}
+      <RText>Darum suchen so viele nach einem Girokonto ohne Schufa.</RText>
       <RH3 id="basiskonto">Dein Recht auf ein Basiskonto</RH3>
       <RText>
         Ein Girokonto bekommst du trotzdem. Jede Bank, die Konten für Privatkunden anbietet, muss dir ein Basiskonto
@@ -661,6 +667,10 @@ export const GiroRatgeber = ({
       </RText>
 
       <RH2 id="girokonto-eroeffnen">So eröffnest du dein Girokonto</RH2>
+      {/* SEO117 R1: „bankkonto online eröffnen“ 1.300, „bankkonto eröffnen“ 2.900 (Landkarte 1a); Zahl wie im Abschnitt „Girokonto für Ausländer“. */}
+      <RText>
+        Ein Bankkonto online eröffnen geht bei {giroFotoIdent} der {giroAnzahl} Konten mit einem Foto von Ausweis und Gesicht in der App.
+      </RText>
       <RText>
         Du brauchst deinen Ausweis oder Reisepass, eine Adresse in Deutschland und ein Handy mit Kamera. Die Steuer-ID fragt
         die Bank im Antrag ab.
@@ -682,6 +692,8 @@ export const GiroRatgeber = ({
         Bei {giroMitWechsel} der {giroAnzahl} Konten gibt es einen Kontowechsel-Service. Er meldet Arbeitgeber, Lastschriften
         und Daueraufträge für dich um.
       </RText>
+      {/* SEO117 R1: „bank wechseln“ 2.400, KD 31 (Landkarte 1a). */}
+      <RText>Willst du die Bank wechseln, musst du also nicht jede Lastschrift selbst umstellen.</RText>
       {/* Quelle: https://www.gesetze-im-internet.de/zkg/__20.html (§ 20 ZKG, Kontenwechselhilfe, nicht bei Banken außerhalb Deutschlands),
           gelesen 01.12.2026. */}
       <RText>

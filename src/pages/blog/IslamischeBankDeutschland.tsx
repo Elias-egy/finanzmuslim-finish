@@ -402,7 +402,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Gibt es islamische Banken in Frankfurt und Köln?",
     antwort: [
-      "Ja, die KT Bank AG. Sie sitzt in Frankfurt am Main, am Platz der Einheit 2, und hat dort eine Filiale.",
+      "Ja, die KT Bank AG ist die islamische Bank in Frankfurt am Main. Sie sitzt am Platz der Einheit 2 und hat dort eine Filiale.",
       <>
         Eine {extern(KT_FILIALEN_QUELLE, "Filiale in Köln")} gibt es laut ihrer Seite auch, dazu in {nennen(KT_FILIALEN.filter((x) => x !== "Köln" && x !== "Frankfurt"))}.
       </>,
@@ -763,7 +763,7 @@ const IslamischeBankDeutschland = () => (
         <H3 id={H.alternative.id}>{H.alternative.text}</H3>
         <Fliesstext>
           <p>
-            Als Alternative zur KT Bank passt ein normales Girokonto ohne Guthabenzinsen und ohne Dispo ab Start. Davon gibt es {OHNE_ZINS_NORMAL} unter den {giroAnzahl} Girokonten im{" "}
+            Als KT Bank Alternative passt ein normales Girokonto ohne Guthabenzinsen und ohne Dispo ab Start. Davon gibt es {OHNE_ZINS_NORMAL} unter den {giroAnzahl} Girokonten im{" "}
             <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
         </Fliesstext>
@@ -772,6 +772,8 @@ const IslamischeBankDeutschland = () => (
           <p>
             Genau dafür habe ich {giroAnzahl} Girokonten verglichen, mit dem, was für Muslime zählt: Zinsen aufs Guthaben, Dispo, Kosten, Karte und Bargeld.
           </p>
+          {/* SEO117 R1: „bank für muslime“ 20 (Landkarte 1a, 4; „beste“ ist auf dieser Seite gesperrt, Test Regeln); folgt aus „Muss ich als Muslim zur KT Bank? Nein“ (Elias SEO110-01). */}
+          <p>Die richtige Bank für Muslime ist darum die, deren Girokonto ohne Zinsen zu deinem Alltag passt.</p>
           <p>Das sind die ersten drei meines Girokonto-Vergleichs, in dieser Reihenfolge.</p>
         </Fliesstext>
         {TOP3.map((a, i) => (

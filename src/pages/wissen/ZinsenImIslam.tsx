@@ -273,7 +273,7 @@ const ZinsenImIslam = () => (
         <H2 id={H.riba.id}>{H.riba.text}</H2>
         <Fliesstext>
           <p>
-            Das Zinsverbot heißt auf Arabisch <strong>Riba</strong>. Übersetzt bedeutet das Wort Zuwachs oder Vermehrung. Gemeint ist eine ganz bestimmte Art von Zuwachs:
+            Das Zinsverbot im Islam heißt auf Arabisch <strong>Riba</strong>. Übersetzt bedeutet das Wort Zuwachs oder Vermehrung. Gemeint ist eine ganz bestimmte Art von Zuwachs:
           </p>
           <p>
             <strong>Geld, das mehr wird, nur weil Zeit vergeht.</strong>
