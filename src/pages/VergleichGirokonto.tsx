@@ -7,7 +7,7 @@ import { giroFragen, giroOhneDispo, giroOhneZinsen } from "@/data/giroRatgeber";
 import { UPDATE_MONAT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { Link } from "react-router-dom";
 import { ISLAMIC_KONTO_FILTER } from "@/data/islamicKonto";
-import { sortiertSatz } from "@/data/reihenfolgeText";
+import { sortiertSatz, reihenfolgeAntwort } from "@/data/reihenfolgeText";
 import { vornGirokonto, einleitungAbsaetze } from "@/data/antwortZuerst";
 import { einleitungGirokonto } from "@/data/vergleichEinleitung";
 import { beitragName } from "@/data/wissenBeitraege";
@@ -74,9 +74,10 @@ const KRITERIEN = [
 ];
 
 /* VG22 (SEO99): zwei neue Fragen in `giroFragen()`, höchstens 10 Fragen je Seite. „Muss ich das Tagesgeld nutzen …?“ (Kasten „Ein Tagesgeld kommt oft dazu:
-   ignoriere es“ und Abschnitt „Guthaben ohne Zinsen“) und „Wie entsteht die Reihenfolge?“ („So vergleichen wir“, Methodik-Seite) fielen als Frage weg. */
+   ignoriere es“ und Abschnitt „Guthaben ohne Zinsen“) fielen als Frage weg. „Wie entsteht die Reihenfolge?“ steht seit SEO117 (M1, Elias: keine eigenen Mengengrenzen) wieder als Frage da. */
 const FAQ = [
   ...giroFragen(),
+  { frage: "Wie entsteht die Reihenfolge?", antwort: reihenfolgeAntwort("Konto") },
   // SEO86 (A14, höchstens 10 Fragen): „Was ist an einem normalen Girokonto problematisch?“ fiel weg (doppelt zu „Was ist ein halal Girokonto?“ und zu den
   // Abschnitten „Zinsen und Dispo“); „Reicht es, den Dispo nicht zu nutzen?“ steht jetzt in „Ist ein Dispokredit haram?“ (giroRatgeber.ts, mit Quelle).
   // SEO86 Beleg-Kommentar (MUSS 8): OFFEN, Halal-Prüfer entscheidet. Gefunden ist nur das Verwandte: Für Dividenden von Firmen mit kleinem Zinsanteil nennt MSCI

@@ -94,14 +94,14 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         if (k?.headline) expect(k.headline).toBe(container.querySelector("h1")?.textContent);
       });
 
-      it("jede FAQ-Antwort steht im Quelltext (nicht nur im Schema), höchstens 10 Fragen", () => {
+      it("jede FAQ-Antwort steht im Quelltext (nicht nur im Schema)", () => {
         const { container } = zeige(Seite, pfad);
         const faq = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
           .flatMap((s) => JSON.parse(s.textContent ?? "[]"))
           .find((k) => k["@type"] === "FAQPage");
         const fragen = faq.mainEntity as { name: string; acceptedAnswer: { text: string } }[];
         expect(fragen.length).toBeGreaterThan(0);
-        expect(fragen.length).toBeLessThanOrEqual(10);
+        // SEO117 (Elias 08.12.2026: keine eigenen Mengengrenzen): keine Obergrenze für Fragen.
         const sichtbar = (container.textContent ?? "").replace(/\s+/g, " ");
         for (const f of fragen) expect(sichtbar, f.name).toContain(f.acceptedAnswer.text.replace(/\s+/g, " "));
       });

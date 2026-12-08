@@ -65,11 +65,11 @@ const KRITERIEN = [
     // SEO92, Plan 3.4: die Anlage, die hier als Beispiel steht, ist mit Namen verlinkt (Text unverändert).
     text: (
       <>
-        Wie viele Halal-ETFs und Fonds, Sukuk und Edelmetalle aus unserem Halal-Anlagen-Vergleich kannst du dort kaufen? Ein Halal-ETF zählt doppelt,{" "}
+        Wie viele Halal-ETFs und Fonds, Sukuk und Edelmetalle aus unserem Halal-Anlagen-Vergleich kannst du dort kaufen? Jede Anlage zählt einen Punkt,{" "}
         <Link to="/halal-anlagen/royal-mint-responsibly-sourced-physical-gold" className="font-semibold text-primary hover:underline">
           Royal Mint Gold
         </Link>{" "}
-        wie ein ETF.
+        1,75 Punkte.
       </>
     ),
   },

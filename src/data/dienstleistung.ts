@@ -32,6 +32,12 @@ export const DIENST_META_AT =
   "finanzmuslim ist ein Vergleichsportal für Muslime in Österreich: Wir vergleichen Girokonten, Depots, Gold und Krypto-Börsen auf Zinsen und Halal-Merkmale.";
 export const dienstMeta = (land: Land): string => (land === "at" ? DIENST_META_AT : DIENST_META);
 
+/** Meta-Beschreibung von /vergleiche (SEO117 S1): Übersicht aller Vergleiche, eigener Wortlaut, damit sie nicht wortgleich mit der Startseite ist. */
+export const VERGLEICHE_META =
+  "Alle Vergleiche von finanzmuslim: Girokonto, Depot, ETF-Sparplan, Geschäftskonto, Gold und Krypto, jeweils geprüft auf Zinsen, Halal-Merkmale und Kosten.";
+/** /vergleiche in Deutschland: eigene Beschreibung; Österreich und Schweiz behalten ihre. */
+export const vergleicheMeta = (land: Land): string => (land === "de" ? VERGLEICHE_META : dienstMeta(land));
+
 /** Welche Länder die Organisation bedient: Deutschland jetzt, Österreich mit den fertigen /at/-Vergleichen. */
 export const LAND_NAMEN: Record<Land, string> = { de: "Deutschland", at: "Österreich", ch: "Schweiz" };
 

@@ -60,11 +60,11 @@ describe("Namensbesitz der Anlagen-Namen", () => {
     expect(container.textContent).toContain("Royal Mint (lieferbar), Invesco, WisdomTree, alle mit jährlichem Zertifikat");
   });
 
-  it("Depot: Royal Mint Gold ist im Kriterientext mit Namen verlinkt, der Satz ist unverändert", () => {
+  it("Depot: Royal Mint Gold ist im Kriterientext mit Namen verlinkt, der Satz entspricht der Rechnung", () => {
     const { container } = zeige(VergleichDepot, "/vergleich/depot");
     const link = container.querySelector(`a[href="${RM}"]`);
     expect(link?.textContent).toBe("Royal Mint Gold");
-    expect(container.textContent).toContain("Ein Halal-ETF zählt doppelt, Royal Mint Gold wie ein ETF.");
+    expect(container.textContent).toContain("Jede Anlage zählt einen Punkt, Royal Mint Gold 1,75 Punkte.");
   });
 
   it("Blog halal-etf: keine H3 eines ETF ist gleich dem Title, der H1 oder dem Suchnamen der Einzelseite", () => {

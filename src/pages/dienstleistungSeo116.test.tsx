@@ -15,7 +15,7 @@ import VergleichSteuersoftware from "./VergleichSteuersoftware";
 import VergleichScreener from "./VergleichScreener";
 import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
 import { organizationJsonLd } from "@/components/Seo";
-import { DIENST_META, DIENST_META_AT, DIENST_SATZ, DIENST_SATZ_AT, DIENSTE } from "@/data/dienstleistung";
+import { DIENST_META, DIENST_META_AT, VERGLEICHE_META, DIENST_SATZ, DIENST_SATZ_AT, DIENSTE } from "@/data/dienstleistung";
 
 /*
  * SEO116 S1 bis S4 (Elias 08.12.2026, raw/2026-12-08-elias-seo116-08-semrush-tipps-dienstleistung-klar-dach.md; Vault data/seo/seo116/semrush-runde2.md,
@@ -101,11 +101,13 @@ describe("SEO116: finanzmuslim als Dienstleister (Vergleichsportal für Muslime)
     expect(JSON.stringify(organizationJsonLd)).not.toMatch(/aggregateRating|Review|ratingValue/);
   });
 
-  it("/vergleiche: der erste Absatz ist wie auf main (Elias SEO117-06: der Satz steht nicht blind auf der Seite), Meta ist der Satz, hreflang de-DE, de-AT und x-default", () => {
+  it("/vergleiche: der erste Absatz ist wie auf main (Elias SEO117-06: der Satz steht nicht blind auf der Seite), Meta ist eine eigene Übersicht, nicht die der Startseite (SEO117 S1), hreflang de-DE, de-AT und x-default", () => {
     const { container } = zeige("/vergleiche", Vergleiche);
     expect(container.querySelector("h1")?.nextElementSibling?.textContent).toMatch(/^Wir prüfen Anbieter nach Kriterien, die in normalen Vergleichen fehlen\./);
     expect(container.textContent).not.toContain(DIENST_SATZ);
-    expect(meta()).toBe(DIENST_META);
+    expect(meta()).toBe(VERGLEICHE_META);
+    expect(meta()).not.toBe(DIENST_META);
+    expect(VERGLEICHE_META.length).toBeLessThan(160);
     expect(hreflang()).toEqual([
       "de-DE https://finanzmuslim.com/vergleiche",
       "de-AT https://finanzmuslim.com/at/vergleiche",

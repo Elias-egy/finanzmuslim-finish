@@ -15,7 +15,7 @@ import type { LucideIcon } from "lucide-react";
 import Seo from "@/components/Seo";
 import { LandWahl } from "@/components/land/LandWahl";
 import { hatLandVersion, landFreigegeben, landHatFreigegebenes } from "@/data/land";
-import { dienstMeta } from "@/data/dienstleistung";
+import { vergleicheMeta } from "@/data/dienstleistung";
 import { LAENDER, landPfad, type Land } from "@/lib/land";
 import { useLand } from "@/lib/useLand";
 import { ANZAHL_APPS, ANZAHL_HALAL_ANLAGEN, ANZAHL_STEUERPROGRAMME, zahlwort } from "@/data/anzahlen";
@@ -178,7 +178,7 @@ const Vergleiche = () => {
       /* SEO115 M9 und Soll 8 (80-20-upgrades.md): kein „Halal Depot“ vorn, das Wort gehört /vergleich/depot; Länder unter 60 Zeichen. */
       title={land === "de" ? "Alle Vergleiche: Depot, Girokonto, Gold | finanzmuslim" : `Alle Vergleiche für ${LAENDER[land].mitArtikel} | finanzmuslim`}
       /* SEO116 S1 und S4: Die Beschreibung sagt, was wir anbieten (Semrush: Dienstleister-Seiten werden am häufigsten zitiert). */
-      description={dienstMeta(land)}
+      description={vergleicheMeta(land)}
       path={landPfad("/vergleiche", land)}
       noindex={leer}
       /* SEO116 S4: hreflang de-DE und de-AT, wo es die Gegenstücke gibt (Deutschland und Österreich); jede Seite nennt sich selbst, x-default ist Deutschland.

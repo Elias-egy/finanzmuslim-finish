@@ -580,7 +580,7 @@ export const DepotRatgeber = ({
           ...kriterien,
           {
             titel: "Kosten",
-            text: "Depotgebühr, Order und Sparplan, dazu Sparrate, Handelsplätze, Steuer, Service und App. Halal und Kosten zählen je zur Hälfte.",
+            text: "Depotgebühr, Order- und Sparplankosten, Steuerabführung, Handelsplätze, Kundenservice-Wege und Sitz der depotführenden Bank, die letzten drei nur mit Beleg vom Anbieter. Halal und Kosten zählen je zur Hälfte.",
           },
         ]}
       />

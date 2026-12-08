@@ -124,7 +124,7 @@ describe("Beschreibungsblock unter den deutschen Vergleichen wie Finanzfluss (H9
         const fragen = block(container).querySelectorAll('[data-state] button[aria-controls], h3 button');
         const n = new Set([...fragen].map((f) => f.textContent)).size;
         expect(n).toBeGreaterThanOrEqual(6);
-        expect(n).toBeLessThanOrEqual(10);
+        // SEO117 (Elias 08.12.2026: keine eigenen Mengengrenzen): keine Obergrenze für Fragen.
       });
 
       it("Inhaltsverzeichnis nennt jede H2 des Blocks mit Anker", () => {
