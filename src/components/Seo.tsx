@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { faqText } from "@/lib/faqText";
+import { DIENSTE, DIENST_SATZ, LAND_NAMEN, dienstLand, dienstZuPfad } from "@/data/dienstleistung";
 
 /**
  * Zentrale SEO-Komponente. Jede oeffentliche Route setzt damit einen EIGENEN
@@ -301,7 +302,31 @@ export const vergleichJsonLd = (opts: {
       acceptedAnswer: { "@type": "Answer", text: faqText(f.antwort) },
     })),
   },
+  ...dienstKnoten(opts.path, opts.beschreibung),
 ];
+
+/**
+ * SEO116 S1 und S4: je Vergleich ein Service-Knoten (Art der Leistung, Anbieter ist die Organisation, bedientes Land aus der Adresse:
+ * `/at/…` Österreich, sonst Deutschland). Keine Bewertung, kein aggregateRating, keine Kundenstimmen: Der Knoten beschreibt nur, was die Seite tut.
+ */
+export const dienstKnoten = (path: string, beschreibung: string) => {
+  const dienst = dienstZuPfad(path);
+  if (!dienst) return [];
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": `${SITE}${path}#dienst`,
+      name: dienst.name,
+      serviceType: dienst.serviceType,
+      description: beschreibung,
+      url: `${SITE}${path}`,
+      provider: { "@type": "Organization", "@id": ORGANISATION_ID, name: "finanzmuslim", url: SITE },
+      areaServed: { "@type": "Country", name: LAND_NAMEN[dienstLand(path)] },
+      audience: { "@type": "Audience", audienceType: "Muslime" },
+    },
+  ];
+};
 
 export const beitragJsonLd = (opts: {
   titel: string;
@@ -360,8 +385,23 @@ export const organizationJsonLd = {
   name: "finanzmuslim",
   url: SITE,
   logo: `${SITE}/apple-touch-icon.png`,
-  description:
-    "Bildung fuer islamkonformes (halal) Investieren: Guides, Rechner und Kriterien-Checks fuer Muslime in Deutschland.",
+  // SEO116 S1: die Dienstleistung als erster Satz (Semrush: Dienstleister-Seiten werden am häufigsten zitiert), vorher „Bildung für islamkonformes Investieren“.
+  description: DIENST_SATZ,
+  areaServed: [
+    { "@type": "Country", name: LAND_NAMEN.de },
+    { "@type": "Country", name: LAND_NAMEN.at },
+  ],
+  // Die Vergleiche als Leistungen der Organisation; je Vergleichsseite steht dasselbe als Service-Knoten (`vergleichJsonLd`).
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Vergleiche von finanzmuslim",
+    itemListElement: DIENSTE.map((d) => ({
+      "@type": "Service",
+      name: d.name,
+      serviceType: d.serviceType,
+      url: `${SITE}${d.pfad}`,
+    })),
+  },
   founder: {
     "@type": "Person",
     "@id": PERSON_ID,
