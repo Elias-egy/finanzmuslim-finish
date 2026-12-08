@@ -172,6 +172,10 @@ export const giroIdents = Array.from(
 export const giroOhneEinzahlen = girokontoAnzeige.filter((a) => text(a, "bargeldEinzahlen") === "nicht möglich").length;
 /** Konten, die du mit einem Foto von Ausweis und Gesicht in der App eröffnest. */
 export const giroFotoIdent = girokontoAnzeige.filter((a) => /Ausweisfoto|Ausweis-Scan/.test(text(a, "ident"))).length;
+/** Konten, bei denen du online per Video, E-Ident oder Ausweisfoto eröffnen kannst. */
+export const giroOnlineIdent = girokontoAnzeige.filter((a) =>
+  /Video-Ident|E-Ident|Ausweisfoto|Ausweis-Scan/.test(text(a, "ident")),
+).length;
 /** Konten, die Post-Ident anbieten. */
 export const giroPostIdent = girokontoAnzeige.filter((a) => text(a, "ident").includes("Post-Ident")).length;
 /** Konten mit Apple Pay oder Google Pay. */
@@ -236,9 +240,14 @@ export const giroFragen = (): Array<{ frage: string; antwort: string }> => {
       antwort: `In unserem Vergleich liegt ${eins.name} vorn${merkmale.length ? `: ${merkmale.join(", ")}` : ""}. Welches Konto zu dir passt, hängt auch davon ab, ob du Bargeld einzahlen willst, eine Filiale brauchst oder mit Apple Pay zahlst. Die Tabelle oben zeigt alle ${giroAnzahl} Konten.`,
     });
   }
+  /* SEO117 R1 (Prüfung SOLL, Landkarte Abschnitt 6 Punkt 2): „girokonto ohne schufa“ 1.600 als Frage; Antwort wie giroSchufaFragen (Zahlungskontengesetz § 31). */
+  f.push({
+    frage: "Gibt es ein Girokonto ohne Schufa?",
+    antwort: "Ja, ein Basiskonto. Jede Bank, die Girokonten für Privatkunden anbietet, muss es dir eröffnen, auch bei einem negativen Schufa-Eintrag. Es läuft nur auf Guthabenbasis, einen Dispo gibt es nicht.",
+  });
   f.push({
     frage: "Was ist ein halal Girokonto?",
-    antwort: `Ein Girokonto ist nicht von sich aus ein halal Konto. Es zählt, ob dein Guthaben ohne Zinsen liegt, ob dir kein Dispo ab Start eingeräumt wird und ob die Karte ohne Kredit kommt. Von den ${giroAnzahl} Konten in unserem Vergleich kannst du ${giroOhneZinsen} ohne Zinsen nutzen.`,
+    antwort: `Ein Girokonto ist nicht von sich aus ein halal Konto oder halal Bankkonto. Es zählt, ob dein Guthaben ohne Zinsen liegt, ob dir kein Dispo ab Start eingeräumt wird und ob die Karte ohne Kredit kommt. Von den ${giroAnzahl} Konten in unserem Vergleich kannst du ${giroOhneZinsen} ohne Zinsen nutzen.`,
   });
   /* VG22 (SEO99, vg22/seo-vergleiche.md 2.3): „Welches Bankkonto ist halal?“ und „Gibt es ein islamisches Girokonto in Deutschland?“. Antworten nur aus den
      Vergleichsdaten, kein eigenes Halal-Urteil. KT Bank so, wie das Repo sie beschreibt: ihre eigene Aussage über sich (wörtlich wie im Abschnitt

@@ -549,7 +549,7 @@ const TradeRepublicAlternative = () => (
           {TR_FEHLT.length > 0 && <p>Es fehlen {reihe(TR_FEHLT)}.</p>}
           <p>Reichen dir {trE.x} Halal ETFs, bleib bei Trade Republic. Willst du mehr, brauchst du ein zweites Depot.</p>
           {/* SEO117 R1: „was ist besser als trade republic“ 400, „trade republic konkurrenz“ (Karte trade-republic-alternative, live 0 Mal); Aussage wie die Überschrift der Liste unten. */}
-          <p>Was besser ist als Trade Republic, hängt darum an deiner Halal-Auswahl. Die Trade Republic Konkurrenz unten führt mehr Halal ETFs.</p>
+          <p>Was besser ist als Trade Republic, hängt darum an deiner Halal-Auswahl.{DATEN_AUSSAGEN.sechsMitMehrEtfs && " Jedes Depot der Trade Republic Konkurrenz unten führt mehr Halal ETFs."}</p>
           <p>
             Wie du bei Trade Republic die Zinsen ausschaltest, steht in <TL to="/blog/trade-republic-halal">{beitragName("/blog/trade-republic-halal")}</TL>.
           </p>

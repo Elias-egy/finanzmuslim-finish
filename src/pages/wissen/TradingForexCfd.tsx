@@ -542,9 +542,9 @@ const TradingForexCfd = () => (
       <section>
         <H2 id={H.traden.id}>{H.traden.text}</H2>
         <Fliesstext>
-          <p>Mit Hebel, CFDs, Leerverkäufen oder Forex gar nicht. Was bleibt, ist, echte Anteile ohne Hebel zu kaufen. Dafür brauchst du ein Depot. So ordnen sich die Fälle ein:</p>
+          <p>Mit Hebel, CFDs, Leerverkäufen oder Forex gar nicht. Was bleibt, ist, echte Anteile ohne Hebel zu kaufen. Dafür brauchst du ein Depot.</p>
           {/* SEO117 R1: „halal trading“ 30, „halal trading app“ 20 (Landkarte 1c, live 0 Mal). */}
-          <p>Suchst du Halal Trading, ist das also der Weg: eine App mit Depot, in der du echte Anteile kaufst.</p>
+          <p>Halal Trading heißt also: echte Anteile ohne Hebel in einer App mit Depot kaufen. So ordnen sich die Fälle ein:</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle

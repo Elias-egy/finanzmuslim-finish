@@ -766,14 +766,14 @@ const IslamischeBankDeutschland = () => (
             Als KT Bank Alternative passt ein normales Girokonto ohne Guthabenzinsen und ohne Dispo ab Start. Davon gibt es {OHNE_ZINS_NORMAL} unter den {giroAnzahl} Girokonten im{" "}
             <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
+          {/* SEO117 R1: „bank für muslime“ 20 (Landkarte 1a, 4; „beste“ ist auf dieser Seite gesperrt, Test Regeln); Beleg Elias SEO110-01 („Muss ich als Muslim zur KT Bank? Nein“). */}
+          <p>Eine Bank für Muslime muss also nicht die KT Bank sein.</p>
         </Fliesstext>
         <Fliesstext>
           {/* Elias SEO108-01: „Und was wenn die reicht die KT Bank nicht? Genau dafür haben wir einen realistischen Vergleich gemacht von Bankkonten mit muslimischer Nutzung.“ */}
           <p>
             Genau dafür habe ich {giroAnzahl} Girokonten verglichen, mit dem, was für Muslime zählt: Zinsen aufs Guthaben, Dispo, Kosten, Karte und Bargeld.
           </p>
-          {/* SEO117 R1: „bank für muslime“ 20 (Landkarte 1a, 4; „beste“ ist auf dieser Seite gesperrt, Test Regeln); folgt aus „Muss ich als Muslim zur KT Bank? Nein“ (Elias SEO110-01). */}
-          <p>Die richtige Bank für Muslime ist darum die, deren Girokonto ohne Zinsen zu deinem Alltag passt.</p>
           <p>Das sind die ersten drei meines Girokonto-Vergleichs, in dieser Reihenfolge.</p>
         </Fliesstext>
         {TOP3.map((a, i) => (

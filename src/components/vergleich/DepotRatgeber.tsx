@@ -270,7 +270,7 @@ export const DepotRatgeber = ({
       {/* SEO96: Überschrift in eigenen Worten (vorher wortgleich Finanzfluss, Elias VG19-04 „nicht nachmachen“). */}
       <RH2 id="passendes-depot">Welches Depot passt zu dir?</RH2>
       <RText>
-        Ein bestes Depot für alle gibt es nicht. Welches passt, hängt davon ab, was du kaufen willst und wie oft. Die meisten Leser gehören zu einem von zwei
+        Welches das beste Depot für dich ist, hängt davon ab, was du kaufen willst und wie oft. Die meisten Leser gehören zu einem von zwei
         Typen.
       </RText>
       {/* SEO115 U1: Tabelle „Wenn du …, nimm …“ wie beim Geschäftskonto; je Zeile das erste Depot ohne Zinsen und ohne Kredit-Hinweis, das dazu passt. */}

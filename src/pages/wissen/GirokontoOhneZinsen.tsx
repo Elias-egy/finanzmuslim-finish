@@ -425,7 +425,7 @@ const GirokontoOhneZinsen = () => (
           </p>
           <p>Fünf Dinge an einem Girokonto bringen Zinsen ins Spiel: der Dispo, Zinsen aufs Guthaben, die Kreditkarte mit Teilzahlung, Boni für Einlagen und angehängte Verträge.</p>
           {/* SEO117 R1: „bankkonto ohne zinsen“ 20 (Landkarte Abschnitt 6 Punkt 5, nur auf dieser Seite). */}
-          <p>Ein Bankkonto ohne Zinsen heißt in der Praxis: Keine dieser fünf Stellen läuft bei dir.</p>
+          <p>Ein Bankkonto ohne Zinsen heißt also: Keins dieser fünf Dinge ist bei dir aktiv.</p>
         </Fliesstext>
       </section>
 
@@ -518,7 +518,7 @@ const GirokontoOhneZinsen = () => (
           <p>Reicht es nicht, die Zinsen einfach wegzugeben? Nein. Die Zinsen wegzugeben heilt nicht den Vertrag, den du unterschrieben hast.</p>
           <p>Beim Girokonto fallen Zinsen an, ohne dass du sie wolltest. Ein Tagesgeldkonto eröffnest du dagegen genau dafür.</p>
           {/* SEO117 R1: „sparkonto ohne zinsen“ 70 (Karte girokonto-ohne-zinsen, live 0 Mal). */}
-          <p>Suchst du ein Sparkonto ohne Zinsen, das dein Geld trotzdem wachsen lässt, brauchst du kein weiteres Konto, sondern ein Depot, und das ist etwas anderes.</p>
+          <p>Suchst du ein Sparkonto ohne Zinsen, damit dein Geld trotzdem wächst, brauchst du ein Depot, kein weiteres Konto.</p>
           <p>
             Legt deine Bank ein Tagesgeld nur mit an, zahl dort nichts ein. Wo du statt Tagesgeld anlegst: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
           </p>
@@ -593,8 +593,7 @@ const GirokontoOhneZinsen = () => (
           </p>
           {/* bankkonten.md Z. 76 bis 81, 180: kein Prozentsatz, Servicekosten; „kein klares Urteil … 100% haram“; „Nimm am besten eine Bank, die keine Kontoführungsgebühren hat“. */}
           <p>Kontoführungsgebühren sind kein Zins, sondern bezahlen Leistungen wie die Karte. Am besten nimmst du trotzdem ein Konto ohne Gebühr.</p>
-          {/* SEO117 R1: „halal bankkonto“ 20 (Landkarte Abschnitt 6 Punkt 5); Aussage unverändert aus bankkonten.md (siehe oben). */}
-          <p>Auch beim halal Bankkonto zählt nicht das Wort islamisch im Namen der Bank. Frag dich:</p>
+          <p>Bei der Bankwahl zählt nicht das Wort islamisch im Namen. Frag dich:</p>
           <ul>
             <li>Verlangt sie Kontoführungsgebühren?</li>
             <li>Vergibt sie selbst Kredite gegen Zinsen?</li>

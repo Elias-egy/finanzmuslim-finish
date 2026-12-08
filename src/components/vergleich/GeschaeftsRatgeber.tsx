@@ -302,7 +302,7 @@ export const GeschaeftsRatgeber = ({
         <>
           <RH2 id="kostenloses-geschaeftskonto">Kostenloses Geschäftskonto im Vergleich</RH2>
           <RText>
-            Ein Geschäftskonto kostenlos führen kannst du bei {geschaeftsKostenlos.length} Konten ohne Zinsen, dort kostet die Kontoführung 0 € im Monat. Dazu kommen je nach Konto Kosten für
+            Ein Geschäftskonto kostenlos führen kannst du bei {geschaeftsKostenlos.length} Konten ohne Zinsen. Dazu kommen je nach Konto Kosten für
             Buchungen, Bargeld und weitere Karten.
           </RText>
           <RTabelle

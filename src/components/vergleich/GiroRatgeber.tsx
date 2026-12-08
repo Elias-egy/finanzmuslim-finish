@@ -39,6 +39,7 @@ import {
   giroApplePay,
   giroEingangSpanne,
   giroFotoIdent,
+  giroOnlineIdent,
   giroMitFiliale,
   giroOhneEinzahlen,
   giroPostIdent,
@@ -541,8 +542,7 @@ export const GiroRatgeber = ({
       <RText>
         Viele Banken fragen bei der Eröffnung die Schufa ab. Steht dort ein negativer Eintrag, lehnen sie den Antrag oft ab.
       </RText>
-      {/* SEO117 R1: „girokonto ohne schufa“ 1.600, KD 38 (Landkarte P4). */}
-      <RText>Darum suchen so viele nach einem Girokonto ohne Schufa.</RText>
+      {/* SEO117 R1: „girokonto ohne schufa“ 1.600, KD 38 (Landkarte P4): steht als Frage in giroFragen (giroRatgeber.ts). */}
       <RH3 id="basiskonto">Dein Recht auf ein Basiskonto</RH3>
       <RText>
         Ein Girokonto bekommst du trotzdem. Jede Bank, die Konten für Privatkunden anbietet, muss dir ein Basiskonto
@@ -669,7 +669,7 @@ export const GiroRatgeber = ({
       <RH2 id="girokonto-eroeffnen">So eröffnest du dein Girokonto</RH2>
       {/* SEO117 R1: „bankkonto online eröffnen“ 1.300, „bankkonto eröffnen“ 2.900 (Landkarte 1a); Zahl wie im Abschnitt „Girokonto für Ausländer“. */}
       <RText>
-        Ein Bankkonto online eröffnen geht bei {giroFotoIdent} der {giroAnzahl} Konten mit einem Foto von Ausweis und Gesicht in der App.
+        Ein Bankkonto online eröffnen geht bei {giroOnlineIdent === giroAnzahl ? `allen ${giroAnzahl}` : `${giroOnlineIdent} der ${giroAnzahl}`} Konten, zum Beispiel per Video in der App. Bei {giroFotoIdent} der {giroAnzahl} reicht sogar ein Foto von Ausweis und Gesicht.
       </RText>
       <RText>
         Du brauchst deinen Ausweis oder Reisepass, eine Adresse in Deutschland und ein Handy mit Kamera. Die Steuer-ID fragt
@@ -693,7 +693,7 @@ export const GiroRatgeber = ({
         und Daueraufträge für dich um.
       </RText>
       {/* SEO117 R1: „bank wechseln“ 2.400, KD 31 (Landkarte 1a). */}
-      <RText>Willst du die Bank wechseln, musst du also nicht jede Lastschrift selbst umstellen.</RText>
+      <RText>Mit diesem Service musst du beim Bank wechseln nicht jede Lastschrift selbst umstellen.</RText>
       {/* Quelle: https://www.gesetze-im-internet.de/zkg/__20.html (§ 20 ZKG, Kontenwechselhilfe, nicht bei Banken außerhalb Deutschlands),
           gelesen 01.12.2026. */}
       <RText>

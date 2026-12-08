@@ -113,7 +113,7 @@ describe("/blog/trade-republic-halal", () => {
     const antwort = frage.nextElementSibling!.textContent ?? "";
     expect(antwort.split(/(?<=\.)\s/)[0].length).toBeLessThan(300);
     // SEO117 R1: Nebenwort „trade republic zinsen abschalten“ (Karte trade-republic-halal) wortgleich in der FAQ-Antwort.
-    expect(antwort.startsWith("Ja, die Zinsen abschalten geht in der App.")).toBe(DATEN_AUSSAGEN.zinsenNurAufWunsch);
+    expect(antwort.startsWith("Ja, du kannst die Zinsen in der App abschalten.")).toBe(DATEN_AUSSAGEN.zinsenNurAufWunsch);
     expect(h3.find((h) => h.textContent === "Ist Trade Republic halal?")).toBeDefined();
     // Die Aussage zu den Zinsen im ersten Satz hängt am Link auf die Zinsseite von Trade Republic
     const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;

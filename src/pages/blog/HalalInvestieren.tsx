@@ -463,8 +463,8 @@ const HalalInvestieren = () => (
         <H3 id={H.s4.id}>{H.s4.text}</H3>
         <Fliesstext>
           <p>
-            Mit einem Sparplan kauft dein Depot jeden Monat für einen festen Betrag. So geht halal sparen ohne Sparbuch. Ein Beispiel: {SPARRATE_BEISPIEL}&nbsp;€ im Monat sind nach einem Jahr {euro(jahresSumme)}. Bei
-            einem ETF mit {pz(beispielKosten)} kostet das {kostenBeispielJahr} im Jahr.
+            Mit einem Sparplan kauft dein Depot jeden Monat für einen festen Betrag. Ein Beispiel: {SPARRATE_BEISPIEL}&nbsp;€ im Monat sind nach einem Jahr {euro(jahresSumme)}. Bei
+            einem ETF mit {pz(beispielKosten)} kostet das {kostenBeispielJahr} im Jahr. So geht halal sparen ohne Sparbuch.
           </p>
           {/* SEO106 (Linkplan): Schritt 4 heißt Sparplan, schlichter Textlink zum ETF-Sparplan-Vergleich.
               K-Korr4 (Prüfung 5, M1): Elias' freigegebener Wortlaut statt „Welches Depot … siehst du im …“ (Nie: CTA „Welches Depot hat deine Halal ETFs ohne Zinsen?“, SEO28). */}
@@ -542,7 +542,7 @@ const HalalInvestieren = () => (
           </p>
           {/* SEO117 R1: eingehender Link auf /blog/goldsparplan (neu, schwach verlinkt). */}
           <p>
-            Gold jeden Monat mit einem festen Betrag: <TL to="/blog/goldsparplan">{beitragName("/blog/goldsparplan")}</TL>.
+            Wie du jeden Monat Gold sparst, steht unter <TL to="/blog/goldsparplan">{beitragName("/blog/goldsparplan")}</TL>.
           </p>
         </Fliesstext>
       </section>

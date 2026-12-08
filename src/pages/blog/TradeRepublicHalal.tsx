@@ -239,7 +239,7 @@ const FRAGEN: Frage[] = [
   {
     // SEO107 (ki_fragen der Zeile Z04): die Frage wörtlich, die Antwort im ersten Satz; „Ja“ nur, wo der Beleg der Zinsseite es trägt.
     frage: "Kann ich bei Trade Republic die Zinsen ausschalten?",
-    antwort: [`${DATEN_AUSSAGEN.zinsenNurAufWunsch ? "Ja, die Zinsen abschalten geht in der App. " : ""}${ZINS_AUS_SCHRITTE} Danach bekommst du auf Geld, das nicht angelegt ist, keine Zinsen mehr.`],
+    antwort: [`${DATEN_AUSSAGEN.zinsenNurAufWunsch ? "Ja, du kannst die Zinsen in der App abschalten. " : ""}${ZINS_AUS_SCHRITTE} Danach bekommst du auf Geld, das nicht angelegt ist, keine Zinsen mehr.`],
   },
   {
     frage: "Welche Halal ETFs gibt es bei Trade Republic?",
