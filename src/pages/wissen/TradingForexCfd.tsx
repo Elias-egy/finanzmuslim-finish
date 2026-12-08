@@ -186,7 +186,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Was ist ein islamisches Trading-Konto?",
     antwort: [
-      "Ein Konto, bei dem der Broker die Swap-Gebühr streicht, also den Zinsausgleich für über Nacht gehaltene Positionen.",
+      "Ein Konto, bei dem der Broker die Swap-Gebühr streicht, also den Zinsausgleich für über Nacht gehaltene Positionen. Auf Englisch heißt es Swap Free Account.",
       "Alles andere bleibt: Hebel, Leerverkäufe, CFDs und die Wettstruktur. Einen kleinen Teil zu ändern macht das Geschäft nicht islamisch.",
     ],
   },
@@ -491,7 +491,7 @@ const TradingForexCfd = () => (
             Brokern sogar so.
           </p>
           <p>
-            Genau an diesem Wort sind muslimische Kunden hängengeblieben, und die Broker haben reagiert: Sie bieten ein „islamisches Konto“ oder „swapfreies Konto“ an. Darin fällt die Swap-Gebühr weg. Sonst
+            Genau an diesem Wort sind muslimische Trader hängengeblieben, und die Broker haben reagiert: Sie bieten ein „islamisches Konto“ oder „swapfreies Konto“ an. Darin fällt die Swap-Gebühr weg. Sonst
             ändert sich nichts.
           </p>
           <p>Ein Bruchteil eines Geschäfts zu ändern macht das Geschäft nicht islamisch. Alles andere bleibt, wie es war.</p>

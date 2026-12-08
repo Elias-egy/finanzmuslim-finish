@@ -19,6 +19,7 @@ import { vergleicheMeta } from "@/data/dienstleistung";
 import { LAENDER, landPfad, type Land } from "@/lib/land";
 import { useLand } from "@/lib/useLand";
 import { ANZAHL_APPS, ANZAHL_HALAL_ANLAGEN, ANZAHL_STEUERPROGRAMME, zahlwort } from "@/data/anzahlen";
+import StartAnker from "@/components/StartAnker";
 
 type Vergleich = { name: string; desc: string; icon: LucideIcon; to?: string };
 type Gruppe = { titel: string; eintraege: Vergleich[] };
@@ -199,7 +200,7 @@ const Vergleiche = () => {
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
       <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
         <Link to="/" className="hidden hover:text-primary sm:inline">
-          Start
+          <StartAnker />
         </Link>
         <ChevronRight className="hidden h-3.5 w-3.5 sm:block" aria-hidden />
         <span className="text-foreground">Vergleiche</span>

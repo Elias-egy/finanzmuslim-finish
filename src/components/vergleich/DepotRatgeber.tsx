@@ -52,6 +52,7 @@ import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { flatexWertHinweis } from "@/data/flatexHinweise";
 import { FussnoteZeile } from "./VergleichsBausteine";
 import { KiFragen, kiEintraege } from "./KiFragen";
+import { ZinsCheckBlock, zinsCheckEintrag } from "./ZinsCheckBlock";
 import { FaqAntwort } from "./FaqAntwort";
 import { depotKiFragen } from "@/data/kiFragen";
 import { beitragName } from "@/data/wissenBeitraege";
@@ -83,6 +84,7 @@ const EINTRAEGE: RatgeberEintrag[] = [
   { id: "beste-halal-depots", titel: "Die besten Halal-Depots 2026" },
   { id: "was-ist-ein-depot", titel: "Was ist ein Depot?" },
   ...kiEintraege(KI_FRAGEN),
+  zinsCheckEintrag("Depots"),
   { id: "worauf-achten", titel: "Worauf achtest du als Muslim beim Depot?" },
   { id: "broker-vergleich", titel: "Welcher Broker passt?" },
   ...depotVorn.slice(0, 3).map((a) => ({ id: `broker-${a.id}`, titel: `${a.name} ${a.produkt}`, tief: true })),
@@ -185,6 +187,8 @@ export const DepotRatgeber = ({
           eigener, jeder Halal-Satz mit Beleg in src/data/halalDepotSaetze.ts. Zahlen nur aus den Daten der Tabelle. */}
       {/* B4b: Fragen, wie Leute sie einer KI stellen, nach „Was ist ein Depot?“ (die zweite H2 bleibt wie bei Finanzfluss, Test beschreibungsBlock). */}
       <KiFragen fragen={KI_FRAGEN} />
+      {/* SEO117 Runde 2 (messung-runde2.md 5.3): der Zins-Check als Antwort-Block, Zahlen aus src/data/zinsCheck.ts. */}
+      <ZinsCheckBlock name="Depots" />
 
       <RH2 id="worauf-achten">Worauf achtest du als Muslim beim Depot?</RH2>
       <RText>
@@ -572,7 +576,8 @@ export const DepotRatgeber = ({
 
       <RH2 id="so-vergleichen-wir">So vergleichen wir die Depots</RH2>
       <RText>
-        Ein ETF-Depot-Vergleich oder Aktien-Depot-Vergleich schaut meist nur auf die Kosten. Für Muslime kommen zwei Fragen
+        {/* SEO117 Runde 2, P12: „depotvergleich“ 1.100 (Karte vergleich-depot, R1 „kein Satz, der nicht gestopft wirkt“). */}
+        Ein normaler Depotvergleich, ob ETF-Depot-Vergleich oder Aktien-Depot-Vergleich, schaut meist nur auf die Kosten. Für Muslime kommen zwei Fragen
         dazu, und alle drei zählen bei uns:
       </RText>
       <RListe

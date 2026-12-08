@@ -19,6 +19,12 @@ import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl } from "@/data/depotRatgeber";
 import { giroOhneZinsen, giroReihe } from "@/data/giroRatgeber";
+
+/* SEO117 Runde 2, P13 (Semrush-Checker /blog/girokonto-ohne-zinsen: „google pay“, „kostenlose abhebungen“): gezählt unter den Konten, die sich ohne Zinsen
+   nutzen lassen (dieselbe Regel wie anzahlOhneZinsen), aus den Zeilen „Apple Pay oder Google Pay“ und „Kostenlose Abhebungen im Monat“ des Girokonto-Vergleichs. */
+const OHNE_ZINS_KONTEN = girokontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "gut" || a.werte.zinsfreiAbStart === "teils");
+const OHNE_ZINS_PAY = OHNE_ZINS_KONTEN.filter((a) => a.werte.applePay === true).length;
+const OHNE_ZINS_ABHEBEN = OHNE_ZINS_KONTEN.filter((a) => String(a.werte.abhebungen ?? "").trim() === "Unbegrenzt").length;
 import { ZINSEN_ABSCHALTEN_FRAGE, type ZinsZeile, zinsenAbschaltenJeBank } from "@/data/kiFragen";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { zinsHinweis } from "@/data/zinsHinweise";
@@ -266,6 +272,24 @@ export const FRAGEN: Frage[] = [
       <>
         Am einfachsten ist eine Debitkarte, die sofort abbucht: <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>
       </>,
+    ],
+  },
+  /* SEO117 Runde 2, P13: „sparbuch“ mit Checker-Semantik „klassische sparbuch“, „kündigungsfrist von drei monaten“, „sparbuch abheben“. Quelle, gelesen 08.12.2026:
+     https://www.gesetze-im-internet.de/rechkredv/__21.html (§ 21 Abs. 4 Nr. 4 RechKredV: Kündigungsfrist von mindestens drei Monaten; Satz 2: ohne Kündigung
+     höchstens 2 000 Euro je Sparkonto und Kalendermonat). Warum das Sparbuch aufgelöst wird, steht oben unter „Ist Tagesgeld haram“ (Hourani Folge 13, 00:09:55). */
+  {
+    frage: "Wie löse ich mein Sparbuch auf?",
+    antwort: [
+      "Ein klassisches Sparbuch hat eine Kündigungsfrist von mindestens drei Monaten. Ohne Kündigung darfst du höchstens 2.000 € im Monat abheben.",
+      <>
+        Danach legst du es auf ein Girokonto ohne Zinsen: <TL to={GIRO}>{ANKER_GIRO}</TL>.
+      </>,
+    ],
+  },
+  {
+    frage: "Kann ich mit einem Girokonto ohne Zinsen Google Pay nutzen und kostenlos Geld abheben?",
+    antwort: [
+      `Ja. Von den ${OHNE_ZINS_KONTEN.length} Konten ohne Zinsen im Vergleich zahlst du bei ${OHNE_ZINS_PAY} mit Apple Pay oder Google Pay, bei ${OHNE_ZINS_ABHEBEN} hebst du unbegrenzt kostenlos ab.`,
     ],
   },
   {

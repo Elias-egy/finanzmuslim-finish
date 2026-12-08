@@ -34,8 +34,8 @@ describe("/blog/haus-kaufen-ohne-zinsen", () => {
   it("Kopf: Hauptwort „Haus kaufen ohne Zinsen“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Depot, F-Bild", () => {
     const c = zeige();
     expect(TITEL).toBe("Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026");
-    expect(TITLE_TAG).toBe("Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026");
-    pruefeKopf(c, { hauptwort: "Haus kaufen ohne Zinsen", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Depot", veroeffentlicht: "15.08.2026", aktualisiert: "08.12.2026", jahrInH1: true });
+    expect(TITLE_TAG).toBe("Haus kaufen ohne Zinsen: Murabaha und gemeinsamer Kauf");
+    pruefeKopf(c, { hauptwort: "Haus kaufen ohne Zinsen", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Depot", veroeffentlicht: "15.08.2026", aktualisiert: "08.12.2026", jahrInH1: true, titleHauptwort: "Haus kaufen ohne Zinsen" });
   });
 
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel, Länge des Guides", () => {

@@ -36,6 +36,7 @@ describe("/blog/ertraege-reinigen", () => {
       hauptwort: "Dividenden reinigen",
       titel: TITEL,
       titleTag: TITLE_TAG,
+      titleHauptwort: "Erträge reinigen",
       meta: META,
       rubrik: "Depot",
       veroeffentlicht: "16.08.2026",

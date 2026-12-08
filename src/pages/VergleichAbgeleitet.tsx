@@ -70,6 +70,17 @@ const ETF_MIT_SPARPLAN = etfListe
   .map((e) => ({ e, n: sparplanAnzahl(e), kosten: anlageVon(e.isin).kostenLabel }))
   .filter((x) => x.n > 0)
   .sort((p, q) => q.n - p.n);
+/* SEO117 Runde 2, P11 (Semrush-Checker /vergleich/etf-sparplan: „physisch replizierende“, „thesaurierende etfs“, „etf anbieter“): Zahlen und Namen aus
+   halalAnlagen.ts (Felder replikation, ertrag, anbieter, Quelle je ETF dort), nie von Hand. */
+const SPARPLAN_PHYSISCH = ETF_MIT_SPARPLAN.filter(({ e }) => /^physisch/.test(anlageVon(e.isin).replikation ?? "")).length;
+const SPARPLAN_THESAURIEREND = ETF_MIT_SPARPLAN.filter(({ e }) => anlageVon(e.isin).ertrag === "thesaurierend").length;
+const SPARPLAN_ANBIETER = (() => {
+  const je = new Map<string, number>();
+  for (const { e } of ETF_MIT_SPARPLAN) je.set(anlageVon(e.isin).anbieter, (je.get(anlageVon(e.isin).anbieter) ?? 0) + 1);
+  const zwei = [...je.entries()].sort((p, q) => q[1] - p[1]).slice(0, 2);
+  // „Die meisten“ nur, wenn die zwei zusammen mehr als die Hälfte auflegen.
+  return zwei.length === 2 && zwei[0][1] + zwei[1][1] > ETF_MIT_SPARPLAN.length / 2 ? zwei.map(([n]) => n) : [];
+})();
 /** Beispiel 100 € im Monat, ein Jahr, mit den laufenden Kosten des ETFs mit den meisten Sparplan-Depots. */
 const BEISPIEL = (() => {
   const x = ETF_MIT_SPARPLAN[0];
@@ -140,12 +151,13 @@ const WasPasstText = () => {
 
 const WieText = () => (
   <>
-    <RText>Für deinen Sparplan legst du ein paar Dinge einmal fest. Danach läuft er von selbst.</RText>
+    {/* SEO117 Runde 2, P11: „etf sparplan für anfänger“ 720 (Karte vergleich-etf-sparplan); Semrush-Checker: 25 und 50 Euro. */}
+    <RText>Ein ETF-Sparplan für Anfänger braucht nur ein paar Angaben, die du einmal festlegst. Danach läuft er von selbst.</RText>
     <RListe
       punkte={[
         {
           titel: "Betrag",
-          text: ab ? `Wie viel jeden Monat angelegt wird. In dieser Liste geht das schon ab ${ab}.` : "Wie viel jeden Monat angelegt wird.",
+          text: ab ? `Wie viel jeden Monat angelegt wird, etwa 25 € oder 50 €. In dieser Liste geht das schon ab ${ab}.` : "Wie viel jeden Monat angelegt wird, etwa 25 € oder 50 €.",
         },
         { titel: "ETF", text: "Welchen ETF du besparst. Du kannst auch mehrere Sparpläne nebeneinander haben." },
         {
@@ -168,7 +180,7 @@ const WieText = () => (
       musst also nie den richtigen Moment abpassen.
     </RText>
     <RText>
-      Schüttet der ETF Gewinne aus, landen sie auf deinem Verrechnungskonto. Bei einem ETF ohne Ausschüttung bleiben sie im
+      Schüttet der ETF Gewinne aus, landen sie auf deinem Verrechnungskonto. Bei einem thesaurierenden ETF, also einem ohne Ausschüttung, bleiben sie im
       Fonds und arbeiten weiter.
     </RText>
   </>
@@ -193,6 +205,14 @@ const HalalEtfsText = () => (
       </Link>
       . Ob ein ETF bei deinem Depot als Sparplan geht, zeigt dir der Anbieter beim Anlegen.
     </RText>
+    {SPARPLAN_PHYSISCH > 0 && (
+      <RText>
+        Physisch replizierende ETFs kaufen die Wertpapiere wirklich, statt sie über ein Tauschgeschäft nachzubilden.{" "}
+        {SPARPLAN_PHYSISCH === ETF_MIT_SPARPLAN.length ? `Das gilt für alle ${SPARPLAN_PHYSISCH} hier.` : `Das gilt für ${SPARPLAN_PHYSISCH} der ${ETF_MIT_SPARPLAN.length} hier.`}
+        {SPARPLAN_THESAURIEREND > 0 && ` ${SPARPLAN_THESAURIEREND} davon sind thesaurierende ETFs, die übrigen schütten aus.`}
+        {SPARPLAN_ANBIETER.length === 2 && ` Die meisten legen die ETF-Anbieter ${SPARPLAN_ANBIETER[0]} und ${SPARPLAN_ANBIETER[1]} auf.`}
+      </RText>
+    )}
   </>
 );
 

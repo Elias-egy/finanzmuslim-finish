@@ -28,6 +28,9 @@ const PARTNER_NAMEN = (() => {
   return n.length > 1 ? `${n.slice(0, -1).join(", ")} und ${n[n.length - 1]}` : n.join("");
 })();
 const NUR_WINDOWS = steuerAnzeige.filter((a) => a.werte.plattform === "nur Windows").length;
+/* SEO117 Runde 2, P14: „steuererklärung app“ 2.900, „steuer app“ 3.600 (Karte vergleich-steuersoftware). Zahl und Namen aus der Zeile „Läuft auf“. */
+const MIT_APP = steuerAnzeige.filter((a) => /iOS|App/.test(String(a.werte.plattform ?? "")));
+const APP_KOSTENLOS = MIT_APP.filter((a) => a.preisEinzel === 0 && /iOS/.test(String(a.werte.plattform ?? ""))).map((a) => a.name);
 
 /**
  * SEO106: Title und H1 beginnen wortgleich mit der Adresse /vergleich/steuersoftware (Regelbuch seo-und-blog, Nie: „Titel und Link nie mit
@@ -97,6 +100,10 @@ const KostenlosText = () => (
       Schritt ab. Bezahlt wird das über das übrige Geschäft des Hauses. Wer dafür kein Konto bei
       einem Vergleichsportal anlegen will, hat mit ELSTER den Weg ohne Firma dazwischen.
     </RText>
+    {/* SEO117 Runde 2, P14: Semrush-Checker „günstige steuererklärung“, „einfache steuerfälle“; Aussage wie in der Frage „Welche Steuersoftware ist die beste?“. */}
+    <RText>
+      Für eine günstige Steuererklärung bei einfachen Steuerfällen, etwa wenn du nur Lohn hast, reichen diese beiden.
+    </RText>
     <RText>
       Wo deine Erträge überhaupt herkommen, klärt der{" "}
       <Link to="/vergleich/depot" className="font-semibold text-primary hover:underline">
@@ -158,6 +165,10 @@ const FAQ = [
     frage: "Wie versteuere ich Krypto?",
     antwort:
       "Gewinne aus Krypto zählen nicht als Kapitalerträge, sondern als private Veräusserungsgeschäfte. Wer länger als ein Jahr hält, zahlt darauf keine Steuer. Wer früher verkauft, gibt den Gewinn an, sobald er über der Freigrenze liegt. Prüfe vor dem Kauf, ob dein Programm diesen Fall annimmt.",
+  },
+  {
+    frage: "Kann ich die Steuererklärung per App machen?",
+    antwort: `Ja. ${zahlwort(MIT_APP.length, true)} der ${zahlwort(ANZAHL)} Programme gibt es auch als Steuer-App fürs Handy${APP_KOSTENLOS.length ? `, darunter kostenlos ${APP_KOSTENLOS.join(" und ")}` : ""}. ${zahlwort(NUR_WINDOWS, true)} laufen nur unter Windows.`,
   },
   {
     frage: "Was heisst erst bei Abgabe zahlen?",

@@ -220,7 +220,8 @@ export const depotFragen = (): Array<{ frage: string; antwort: string }> => {
   }
   f.push({
     frage: "Was ist ein Halal-Broker?",
-    antwort: `Ein Broker ist nicht von sich aus halal. Es zählt unter anderem, ob du das Depot ohne Zinsen nutzen kannst, ob du dort Halal-Anlagen kaufst und ob du einen Kredit des Brokers nutzt. Von den ${depotAnzahl} Depots in unserem Vergleich kannst du ${depotOhneZinsen} ohne Zinsen nutzen.`,
+    /* SEO117 Runde 2, P3 (Antwort im ersten Satz; ChatGPT zitiert uns bei „halal broker“ als erste Quelle): erst, was mit dem Wort gemeint ist, dann der alte Wortlaut. */
+    antwort: `Mit Halal-Broker ist ein Broker gemeint, bei dem dein Depot ohne Zinsen läuft und du Halal-Anlagen kaufen kannst. Ein Broker ist nicht von sich aus halal, es zählt auch, ob du einen Kredit des Brokers nutzt. Von den ${depotAnzahl} Depots in unserem Vergleich kannst du ${depotOhneZinsen} ohne Zinsen nutzen.`,
   });
   // „Ist Trade Republic halal?“ steht seit SEO82 auf der Trade-Republic-Seite (seit B1 Paket 1 /blog/trade-republic-halal), „Ist Scalable Capital halal?“ seit VG22 (SEO99) auf dem Versus-Beitrag
   // /blog/scalable-capital-vs-trade-republic (Kein Doppel, Karte vergleich-depot.seo.json). Hier steht dafür „Ist S Broker halal?“ (Platz 1 im Release, Abschnitt

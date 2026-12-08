@@ -39,12 +39,14 @@ export const ohneKarte = (el: Element): string => {
 /** Titel, Meta, Pfad, Autorzeile: Hauptwort vorn in Title, H1, Meta; Title unter 60; Meta 150 bis 160; genau eine H1 (05-system Regeln 1, 2, 7, 13). */
 export const pruefeKopf = (
   c: HTMLElement,
-  o: { hauptwort: string; titel: string; titleTag: string; meta: string; rubrik: string; aktualisiert: string; veroeffentlicht: string; jahrInH1?: boolean },
+  o: { hauptwort: string; titel: string; titleTag: string; meta: string; rubrik: string; aktualisiert: string; veroeffentlicht: string; jahrInH1?: boolean; titleHauptwort?: string },
 ) => {
   expect(c.querySelectorAll("h1").length).toBe(1);
   expect(c.querySelector("h1")!.textContent).toBe(o.titel);
-  for (const [name, t] of [["H1", o.titel], ["Title", o.titleTag], ["Meta", o.meta]] as const) {
-    expect(t.toLowerCase().startsWith(o.hauptwort.toLowerCase()), `${name} beginnt mit dem Hauptwort: ${t}`).toBe(true);
+  // SEO117 R2 P6: Mit `titleHauptwort` trägt der Title-Tag das Hauptwort der Beitragskarte vorn und ist nicht gleich der H1 (Semrush „Title gleich H1“).
+  if (o.titleHauptwort) expect(o.titleTag, "Title-Tag gleich H1").not.toBe(o.titel);
+  for (const [name, t, wort] of [["H1", o.titel, o.hauptwort], ["Title", o.titleTag, o.titleHauptwort ?? o.hauptwort], ["Meta", o.meta, o.hauptwort]] as const) {
+    expect(t.toLowerCase().startsWith(wort.toLowerCase()), `${name} beginnt mit dem Hauptwort: ${t}`).toBe(true);
   }
   expect(o.titleTag.length, o.titleTag).toBeLessThan(60);
   expect(document.title).toBe(o.titleTag);

@@ -22,6 +22,7 @@ import {
   type RatgeberEintrag, AppBilder } from "./VergleichsRatgeber";
 import { AngebotsKnopf } from "./VergleichsBausteine";
 import { KiFragen, kiEintraege } from "./KiFragen";
+import { ZinsCheckBlock, zinsCheckEintrag } from "./ZinsCheckBlock";
 import { FaqAntwort } from "./FaqAntwort";
 import { giroKiFragen } from "@/data/kiFragen";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
@@ -113,6 +114,7 @@ const KI_FRAGEN = giroKiFragen();
 const EINTRAEGE: RatgeberEintrag[] = [
   { id: "beste-halal-girokonten", titel: "Bestes Girokonto für Muslime im Überblick" },
   ...kiEintraege(KI_FRAGEN),
+  zinsCheckEintrag("Girokonten"),
   { id: "was-ist-ein-girokonto", titel: "Was ist ein Girokonto?" },
   { id: "konten-im-test", titel: "Konten im Test" },
   { id: "fragen-zu-banken", titel: "Was ist mit meiner Bank?" },
@@ -201,6 +203,8 @@ export const GiroRatgeber = ({
 
       {/* B4b: Fragen, wie Leute sie einer KI stellen (ki-fragen-kaufnah.tsv Nr. 4, 43, 44), nach dem Überblick. */}
       <KiFragen fragen={KI_FRAGEN} />
+      {/* SEO117 Runde 2 (messung-runde2.md 5.3): der Zins-Check als Antwort-Block, Zahlen aus src/data/zinsCheck.ts. */}
+      <ZinsCheckBlock name="Girokonten" />
 
       <RH2 id="was-ist-ein-girokonto">Was ist ein Girokonto?</RH2>
       <RText>

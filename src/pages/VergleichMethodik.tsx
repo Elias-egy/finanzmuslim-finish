@@ -3,19 +3,15 @@ import { Fragment, useMemo } from "react";
 import { ChevronRight } from "lucide-react";
 import Seo from "@/components/Seo";
 import { FINANZ_MAX_SUMME, GEWICHT_FINANZ, GEWICHT_HALAL } from "@/lib/bewertung";
-import { AMPEL_GEWICHTE, geschaeftStufe, nurKosten, stufe } from "@/lib/rangfolge";
+import { AMPEL_GEWICHTE, nurKosten } from "@/lib/rangfolge";
+import { DATENSTAND, ZINS_CHECK } from "@/data/zinsCheck";
 import { KOSTEN_GEWICHT, METHODIK_DEPOT_STAND, ORDER_MAX, ORDER_STUFEN, ORDER_UEBER, ZUSATZ_GEWICHT, GEWICHT_ROYAL_MINT_DEPOT } from "@/lib/depotMethodik";
 import { csvText, vergleichTabelle, VERGLEICHE_DE, zahlDe, type AnbieterTabelle, type Quelle } from "@/lib/methodikTabellen";
 import { VL_PUNKTE } from "@/data/vlAngebot";
 import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX } from "@/data/finanzMax";
 import { KRYPTO_ZEILEN } from "@/data/kryptoVergleich";
-import { depotAnzeige } from "@/data/anzeige/depot";
-import { girokontoAnzeige } from "@/data/anzeige/girokonto";
-import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
-import { juengsterStand } from "@/lib/juengsterStand";
 import { UNABHAENGIG_SATZ } from "@/data/reihenfolgeText";
-import { UPDATE_TAG } from "@/data/vergleichUpdate";
-import type { RohAnbieter } from "@/data/vergleichHelfer";
+import StartAnker from "@/components/StartAnker";
 
 /**
  * Offenlegung der Bewertung: Ein Vergleichsportal muss die Hauptkriterien seiner Reihenfolge und ihre Gewichte nennen (UWG § 5b Abs. 2).
@@ -30,25 +26,8 @@ import type { RohAnbieter } from "@/data/vergleichHelfer";
 /** Stand der Methodik, steht klein unter der Einleitung. Bei jeder Änderung der Regeln neu setzen. */
 export const METHODIK_STAND = METHODIK_DEPOT_STAND;
 
-/**
- * Der Zins-Check in Zahlen, gezählt aus denselben Listen wie die Vergleichsseiten und mit denselben Stufen wie die Rangfolge
- * (`stufe`, `geschaeftStufe`): Stufe 0 ohne Zinsen nutzbar (belegt aus oder abschaltbar), Stufe 1 offen, Stufe 2 Zinsen gehen nicht aus.
- */
-const zaehle = (liste: readonly RohAnbieter[], stufeVon: (a: RohAnbieter) => number) => {
-  const je = [0, 1, 2].map((n) => liste.filter((a) => stufeVon(a) === n).length);
-  return { geprueft: liste.length, ohne: je[0], offen: je[1], nichtAus: je[2] };
-};
-export const ZINS_CHECK = [
-  { name: "Girokonten", ...zaehle(girokontoAnzeige, (a) => stufe("girokonto", a)) },
-  { name: "Depots", ...zaehle(depotAnzeige, (a) => stufe("depot", a)) },
-  { name: "Geschäftskonten", ...zaehle(geschaeftskontoAnzeige, geschaeftStufe) },
-];
-
-const datumZahl = (d: string) => Number(d.split(".").reverse().join(""));
-/** Datenstand: der Tag des Updates der Vergleichsseiten oder der jüngste Beleg in den drei Listen, was später liegt (wie `seitenStand` in `VergleichsSeite`). */
-export const DATENSTAND = [girokontoAnzeige, depotAnzeige, geschaeftskontoAnzeige]
-  .map((l) => juengsterStand(l, UPDATE_TAG))
-  .reduce((neu, d) => (datumZahl(d) > datumZahl(neu) ? d : neu), UPDATE_TAG);
+/* Der Zins-Check in Zahlen und der Datenstand stehen seit SEO117 Runde 2 in src/data/zinsCheck.ts (eine Stelle für Methodik und Vergleiche). */
+export { ZINS_CHECK, DATENSTAND };
 
 const prozent = (x: number) => `${Math.round(x * 100)} %`;
 const summe = (m: Record<string, number>) => Object.values(m).reduce((s, x) => s + x, 0);
@@ -271,7 +250,7 @@ const VergleichMethodik = () => (
     />
     <div className="container max-w-[820px] py-10 md:py-14">
       <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
-        <Link to="/" className="hover:text-primary">Start</Link>
+        <Link to="/" className="hover:text-primary"><StartAnker /></Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden />
         <Link to="/vergleiche" className="hover:text-primary">Vergleiche</Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden />

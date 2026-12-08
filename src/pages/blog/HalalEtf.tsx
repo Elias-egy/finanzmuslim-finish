@@ -372,6 +372,19 @@ const FRAGEN: Frage[] = [
       </>,
     ],
   },
+  /* SEO117 Runde 2, P1 (seo116/dm-themen.md Zeile 16: „Muss ich auf meinen Halal-ETF Steuern zahlen?“). Quellen, gelesen 08.12.2026:
+     https://www.gesetze-im-internet.de/estg/__32d.html (§ 32d Abs. 1 EStG, 25 %), https://www.gesetze-im-internet.de/estg/__20.html (§ 20 Abs. 9 EStG, 1.000 €).
+     Kein Halal-Urteil, nur Steuerrecht. */
+  {
+    frage: "Muss ich auf einen Halal ETF Steuern zahlen?",
+    antwort: [
+      "Ja, wie bei jedem ETF. Auf Ausschüttungen und Gewinne beim Verkauf zahlst du 25 % Abgeltungsteuer plus Solidaritätszuschlag, sobald deine Kapitalerträge im Jahr über dem Sparerpauschbetrag von 1.000 € liegen.",
+      <>
+        Ein deutsches Depot zieht die Steuer meist selbst ab, mit einem Freistellungsauftrag bleibt alles bis 1.000 € frei. Liegt dein Depot im Ausland, trägst du die Erträge selbst ein:{" "}
+        <TL to="/vergleich/steuersoftware">Steuersoftware im Vergleich</TL>
+      </>,
+    ],
+  },
   {
     frage: "Muss ich die Erträge eines Halal ETFs reinigen?",
     antwort: [

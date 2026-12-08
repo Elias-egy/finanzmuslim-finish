@@ -36,6 +36,7 @@ describe("/blog/erbe", () => {
       hauptwort: "Islamisches Erbrecht",
       titel: TITEL,
       titleTag: TITLE_TAG,
+      titleHauptwort: "Erbe im Islam",
       meta: META,
       rubrik: "Depot",
       veroeffentlicht: "16.08.2026",

@@ -177,7 +177,7 @@ const Karte = ({
       )}
 
       {/* Kopf: Reiter mit Platz, Name, Auszeichnung. Ohne Platz (alphabetische Vergleiche) kein Reiter. */}
-      <div className="flex items-start gap-3 pr-4">
+      <header className="flex items-start gap-3 pr-4">
         {spalte.platz != null && !(stilKarte && giroFarbe && reiterText) && (
           <span
             className={`flex h-9 min-w-[36px] shrink-0 items-center justify-center rounded-br-lg border-b border-r px-2 text-[15px] font-semibold ${
@@ -195,7 +195,7 @@ const Karte = ({
             {auszeichnung.text}
           </span>
         )}
-      </div>
+      </header>
 
       <div className="flex flex-1 flex-col px-4 pb-1 pt-2">
         {/* Logo und Note in zwei Kästchen nebeneinander wie Finanzfluss. Ohne Note nur das Logo. */}
@@ -278,7 +278,7 @@ const Karte = ({
         {/* Ohne Partnerlink kein Knopf, nur eine Zeile: ein Knopf, den niemand drücken kann,
             kostet auf dem Handy über viele Karten mehrere Bildschirme. */}
         {/* Knopf und Details unten buendig, auch wenn die Karten auf dem Tablet ungleich lang sind. */}
-        <div className="mt-auto">
+        <footer className="mt-auto">
           {spalte.link ? (
             <div className="mt-3">
               {/* RN21: grüne Meldung direkt über dem Knopf statt „Achtung“ oben in der Karte (PH3-02) */}
@@ -311,7 +311,7 @@ const Karte = ({
               aria-hidden
             />
           </button>
-        </div>
+        </footer>
 
         {offen && <ProduktDetails spalte={spalte} zeilen={zeilen} markieren />}
       </div>

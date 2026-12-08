@@ -228,6 +228,15 @@ const FRAGEN: Frage[] = [
       </>,
     ],
   },
+  /* SEO117 Runde 2, P1 (seo116/dm-themen.md Zeile 10: „Sparplan statt ganzer Stücke im Depot“). Bruchteile wie auf /vergleich/etf-sparplan („Reicht er nicht
+     für einen ganzen Anteil, bekommst du einen Bruchteil.“), Zahl aus depotSparplanFrei (Feld etfSparplanKosten). */
+  {
+    frage: "Sparplan oder ganze Stücke: was ist besser für den Start?",
+    antwort: [
+      "Für den Start reicht ein Sparplan. Du legst jeden Monat einen festen Betrag an und bekommst auch Bruchteile eines Anteils, ganze Stücke musst du dafür nicht kaufen.",
+      `Bei ${depotSparplanFrei} der ${depotAnzahl} Depots in unserem Vergleich kostet die Ausführung des ETF-Sparplans 0 €.`,
+    ],
+  },
   {
     frage: "Muss ich die Zinsen spenden, wenn mein Depot welche zahlt?",
     antwort: [`${ZINS_SPENDEN} Lass die Zinsen von Anfang an aus.`],

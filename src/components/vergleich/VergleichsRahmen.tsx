@@ -14,6 +14,7 @@ import { FLATEX_RISIKO, flatexWertHinweis, istFlatexLink } from "@/data/flatexHi
 import { landPfad } from "@/lib/land";
 import { useLand } from "@/lib/useLand";
 import { normalerLink } from "@/lib/anbieterZiel";
+import StartAnker from "@/components/StartAnker";
 
 /**
  * Die Bauteile, die bei Finanzfluss auf jeder Vergleichsseite gleich sind:
@@ -34,7 +35,7 @@ export const VergleichsBrotkrumen = ({ titel, mitLandWahl = false }: { titel: st
   >
     {/* Mit Länderwahl daneben fehlt am Handy der Platz: „Start“ entfällt dort, das Menü oben führt dahin. */}
     <Link to="/" className={`hover:text-primary ${mitLandWahl ? "hidden sm:inline" : ""}`}>
-      Start
+      <StartAnker />
     </Link>
     <ChevronRight className={`h-3.5 w-3.5 ${mitLandWahl ? "hidden sm:block" : ""}`} aria-hidden />
     <Link to={landPfad("/vergleiche", land)} className="hover:text-primary">

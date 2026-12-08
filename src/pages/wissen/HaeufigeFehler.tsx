@@ -59,7 +59,8 @@ export const DATEN_AUSSAGEN = {
 
 /** Kein gemessenes Hauptwort (Bauliste L50): der Titel, der live stand, bleibt. Title und H1 gleich, 44 Zeichen. */
 export const TITEL = "Die häufigsten Fehler beim halal investieren";
-export const TITLE_TAG = TITEL;
+/** Title-Tag (SEO117 R2 P6): beginnt mit dem Hauptwort der Beitragskarte „häufige fehler beim halal investieren“, unterscheidet sich von der H1, 59 Zeichen. */
+export const TITLE_TAG = "Häufige Fehler beim halal investieren: so vermeidest du sie";
 export const META =
   "Die häufigsten Fehler beim halal investieren: Dispo, der Name Islamic, eine einzelne Aktie, Zinsen aufs Verrechnungskonto, unreine Erträge, Zakat und Bonus.";
 

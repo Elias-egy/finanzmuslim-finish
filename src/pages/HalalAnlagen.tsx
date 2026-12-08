@@ -27,6 +27,7 @@ import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 import { inGruppen, type Gruppe } from "@/lib/anlageGruppen";
 import { beitragName } from "@/data/wissenBeitraege";
 import { etfListe } from "@/data/halalEtfListe";
+import StartAnker from "@/components/StartAnker";
 
 const BauartHilfe = () => (
   <Popover>
@@ -246,7 +247,7 @@ const HalalAnlagen = () => {
         <div className="container py-5 md:py-12">
           <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
             <Link to="/" className="hover:text-primary">
-              Start
+              <StartAnker />
             </Link>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden />
             <Link to="/vergleiche" className="hover:text-primary">

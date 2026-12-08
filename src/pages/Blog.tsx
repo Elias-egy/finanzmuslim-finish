@@ -6,6 +6,7 @@ import AdSlot from "@/components/AdSlot";
 import NewsletterBox from "@/components/NewsletterBox";
 import { beitragPfad, themen, wissenBeitraege, type WissenBeitrag, type WissenThema } from "@/data/wissenBeitraege";
 import eliasPortrait from "@/assets/elias-autor.webp";
+import StartAnker from "@/components/StartAnker";
 
 const LINKEDIN = "https://www.linkedin.com/in/elias-el-gendy";
 
@@ -74,7 +75,7 @@ const Blog = () => {
       <div className="container py-10 md:py-14">
         <nav aria-label="Brotkrumen" className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 text-[15px] leading-6 text-foreground/60">
           <Link to="/" className="hover:text-foreground hover:underline">
-            Start
+            <StartAnker />
           </Link>
           <span aria-hidden>/</span>
           <span aria-current="page" className="text-foreground">Blog</span>

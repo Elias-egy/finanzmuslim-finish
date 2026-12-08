@@ -87,6 +87,7 @@ const zaehl = (pruef: (a: (typeof kryptoAnzeige)[number]) => boolean) => kryptoA
 const w = (a: (typeof kryptoAnzeige)[number], k: string) => String(a.werte[k] ?? "");
 const ECHTE_COINS = zaehl((a) => a.werte.echteCoins === "gut");
 const EIGENE_WALLET = zaehl((a) => a.werte.eigeneWallet === "gut");
+const MIT_BROKERN = ["Trade Republic", "Scalable Capital"].every((n) => kryptoAnzeige.some((a) => a.name === n));
 const MICA = zaehl((a) => w(a, "regulierung").startsWith("MiCA-Lizenz"));
 const TOTP = zaehl((a) => w(a, "sicherheit").includes("TOTP"));
 const KOSTEN_SICHTBAR = zaehl((a) => w(a, "transparenteKosten") === "ja");
@@ -136,6 +137,10 @@ const ArtText = () => (
       Manche Broker bieten Krypto neben Aktien und ETFs an. Dann hast du alles in einer App. Schau dort genau hin, ob du
       echte Coins bekommst oder nur ein Wertpapier auf den Kurs.
     </RText>
+    {/* SEO117 Runde 2, P13: „krypto broker vergleich“ (Semrush-Checker /vergleich/krypto). Namen nur, wenn beide in den Daten stehen. */}
+    {MIT_BROKERN && (
+      <RText>Darum stehen in unserem Vergleich auch Broker wie Trade Republic und Scalable Capital. Er ist also zugleich ein Krypto-Broker-Vergleich.</RText>
+    )}
     <RH3 id="krypto-app">Krypto-App</RH3>
     <RText>
       Manche Apps beschränken sich auf wenige Coins. {NUR_EIN_COIN > 0 && `${NUR_EIN_COIN} Angebote in unserem Vergleich führen nur einen einzigen Coin. `}
@@ -156,6 +161,10 @@ const SicherText = () => (
       Mehr Kontrolle hast du mit einer eigenen Wallet. Den Schlüssel dazu hast nur du. Verlierst du ihn, kommst du an deine
       Coins nicht mehr heran.
     </RText>
+    {/* SEO117 Runde 2, P13: Semrush-Checker „not your keys not your coins“. Inhalt wie die Frage „Was heißt Auszahlung auf die eigene Wallet?“. */}
+    <RText>
+      Unter Krypto-Anlegern heißt das „Not your keys, not your coins“: Ohne eigenen Schlüssel hast du nur einen Anspruch gegen die Börse.
+    </RText>
     <RText>
       Bei {EIGENE_WALLET} der {N} Angebote kannst du deine Coins auf eine eigene Wallet übertragen.
     </RText>
@@ -168,7 +177,7 @@ const SicherText = () => (
       dich keine Behörde.
     </RText>
     <RText>
-      Schütze dein Konto mit einer Bestätigung per App. Bei {TOTP} Angeboten geht das mit einer Authenticator-App, das ist
+      Schütze dein Konto mit Zwei-Faktor-Schutz (2FA), also einer Bestätigung per App. Bei {TOTP} Angeboten geht das mit einer Authenticator-App, das ist
       sicherer als ein Code per SMS.
     </RText>
   </>

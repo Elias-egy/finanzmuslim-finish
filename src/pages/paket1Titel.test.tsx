@@ -43,7 +43,8 @@ const SEITEN = [
     h2: [],
   },
   { pfad: "/blog/halal-kredit", Seite: HalalKreditOhneZinsen, title: null, h1: null, h2: ["Kredit ohne Zinsen halal?"] },
-  { pfad: "/vergleich/screening-apps", Seite: VergleichScreener, title: "Halal Check für Aktien: vier Apps im Vergleich", h1: "Halal Check für Aktien: vier Apps im Vergleich", h2: [] },
+  // SEO117 R2 P6: Title beginnt mit dem Hauptwort der Beitragskarte „halal aktien prüfen“, die H1 bleibt „Halal Check für Aktien“ (Title gleich H1 war Semrush-Warnung).
+  { pfad: "/vergleich/screening-apps", Seite: VergleichScreener, title: "Halal Aktien prüfen: vier Apps im Vergleich", h1: "Halal Check für Aktien: vier Apps im Vergleich", h2: [], titelGetrennt: true },
 ];
 
 describe("Paket 1: Titel und Zwischentitel nach den gemessenen Wörtern", () => {
@@ -62,7 +63,7 @@ describe("Paket 1: Titel und Zwischentitel nach den gemessenen Wörtern", () => 
     document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
   });
 
-  for (const { pfad, Seite, title, h1, h2 } of SEITEN) {
+  for (const { pfad, Seite, title, h1, h2, titelGetrennt } of SEITEN) {
     it(`${pfad}: Title, H1 und H2`, () => {
       const c = render(
         <MemoryRouter initialEntries={[pfad]}>
@@ -75,7 +76,8 @@ describe("Paket 1: Titel und Zwischentitel nach den gemessenen Wörtern", () => 
         expect(document.title.length).toBeLessThanOrEqual(60);
       }
       if (h1) expect(c.querySelector("h1")!.textContent).toBe(h1);
-      if (title && h1) {
+      if (title && h1 && titelGetrennt) expect(document.title).not.toBe(h1);
+      if (title && h1 && !titelGetrennt) {
         // Title und H1 beginnen mit demselben Hauptwort (alles vor dem ersten Satzzeichen)
         const wort = (s: string) => s.split(/[?:]/)[0].replace(/ 2026$/, "");
         expect(wort(document.title)).toBe(wort(h1));

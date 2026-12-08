@@ -306,13 +306,14 @@ const PhysischText = () => (
       Gold-ETC im Depot.
     </RText>
     <RH3 id="barren-und-muenzen">Barren und Münzen</RH3>
+    {/* SEO117 Runde 2, P12: „physisches gold kaufen“ 880, „edelmetall sparplan“ 90 (Karte vergleich-edelmetalle). Goldsparplan-Wörter bleiben bei /blog/goldsparplan (D24, Prüfung R1 MUSS 1). */}
     <RText>
-      Du hältst das Gold selbst in der Hand. Dafür zahlst du beim Kauf einen Aufschlag auf den Goldpreis, bei kleinen
+      Physisches Gold kaufen heißt: Du hältst es selbst in der Hand. Dafür zahlst du beim Kauf einen Aufschlag auf den Goldpreis, bei kleinen
       Stücken einen deutlich höheren. Aufbewahren musst du es selbst oder in einem Schließfach.
     </RText>
     <RH3 id="gold-etc-im-depot">Gold-ETC im Depot</RH3>
     <RText>
-      Du startest schon mit einem Anteil, oft unter 100 Euro, und kannst einen Sparplan einrichten. Die Aufbewahrung
+      Du startest schon mit einem Anteil, oft unter 100 Euro, und kannst einen Edelmetall-Sparplan einrichten, wenn dein Depot ihn für den ETC anbietet. Die Aufbewahrung
       übernimmt eine Verwahrstelle, dafür zahlst du laufende Kosten im Jahr.
     </RText>
     {/* SEO117 R1: ein Link auf /blog/goldsparplan (neu, schwach verlinkt). „goldsparplan vergleich“ gehört dem Beitrag, nicht dieser Liste. */}

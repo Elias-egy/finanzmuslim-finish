@@ -3,7 +3,8 @@ import { ArrowRight, ChevronDown, Search, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import eliasAutor from "@/assets/elias-autor.webp";
 import Seo, { vergleichJsonLd } from "@/components/Seo";
-import { AUTOR_KASTEN, AutorName, datumLang } from "@/components/vergleich/AutorZeile";
+import { absaetze } from "@/lib/absaetze";
+import { AUTOR_KASTEN, AutorName, datumLang, isoDatum } from "@/components/vergleich/AutorZeile";
 import { AT_AKTUALISIERT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { beitragPfad, wissenBeitraege } from "@/data/wissenBeitraege";
 import {
@@ -552,7 +553,7 @@ export const VergleichsSeite = ({
         ]}
       />
 
-      <div className={`container flex flex-col py-6 md:py-10 ${RASTER} ${kopfOhneKasten ? "" : kopfFF ? RASTER_KOPF_FF : sieger ? RASTER_KASTEN_BREIT : ""}`}>
+      <article className={`container flex flex-col py-6 md:py-10 ${RASTER} ${kopfOhneKasten ? "" : kopfFF ? RASTER_KOPF_FF : sieger ? RASTER_KASTEN_BREIT : ""}`}>
         <div className={sieger ? KOPF_LINKS : BREIT}>
           {hatLandVersion(pfad) ? (
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -591,7 +592,7 @@ export const VergleichsSeite = ({
               <img src={eliasAutor} alt="Elias El-Gendy" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
               <p className="text-[15px] leading-snug">
                 <AutorName />
-                <span className="text-muted-foreground">Aktualisiert am: {datumLang(seitenStand)}</span>
+                <span className="text-muted-foreground">Aktualisiert am: <time dateTime={isoDatum(seitenStand)}>{datumLang(seitenStand)}</time></span>
               </p>
             </div>
           </header>
@@ -666,7 +667,7 @@ export const VergleichsSeite = ({
                 <img src={eliasAutor} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
                 <p className="text-[16px] leading-snug">
                   <AutorName />
-                  <span className="text-muted-foreground">Aktualisiert am: {datumLang(seitenStand)}</span>
+                  <span className="text-muted-foreground">Aktualisiert am: <time dateTime={isoDatum(seitenStand)}>{datumLang(seitenStand)}</time></span>
                 </p>
               </div>
             </>
@@ -803,7 +804,12 @@ export const VergleichsSeite = ({
                 <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" aria-hidden />
               </span>
             </summary>
-            <p className="mt-1.5 leading-relaxed">{quellenKurz.rest}</p>
+            {/* SEO117 R2 (Semrush „Absätze zu lang“, /at/vergleich/girokonto: 219 Wörter in einem Absatz): der Rest steht in Absätzen zu je rund 45 Wörtern, geteilt an Satzenden. */}
+            {absaetze(quellenKurz.rest).map((a, i) => (
+              <p key={i} className={`${i === 0 ? "mt-1.5" : "mt-2"} leading-relaxed`}>
+                {a}
+              </p>
+            ))}
           </details>
         ) : (
           <p className={`${BREIT} mt-6 text-[13px] text-muted-foreground`}>
@@ -830,10 +836,10 @@ export const VergleichsSeite = ({
             daneben ein Partnerknopf steht (Girokonto, Geschäftskonto, auch Länderseiten), der Warnhinweis in Textgröße. */}
         {(kategorie === "girokonto" || kategorie === "geschaeftskonto") && <KreditWarnung className={`${BREIT} mt-3`} />}
 
-        {zusatz && <div className={`${AM_ENDE} ${BREIT}`}>{zusatz}</div>}
+        {zusatz && <section className={`${AM_ENDE} ${BREIT}`}>{zusatz}</section>}
 
         {ratgeber ? (
-          <div className={`${AM_ENDE} ${BREIT}`}>{ratgeber}</div>
+          <section className={`${AM_ENDE} ${BREIT}`}>{ratgeber}</section>
         ) : faq.length === 0 ? null : (
         <section className={`${AM_ENDE} ${BREIT} mt-14 max-w-3xl`}>
           <h2 className="text-2xl font-bold text-foreground">Häufige Fragen</h2>
@@ -877,7 +883,7 @@ export const VergleichsSeite = ({
         >
           {schluss}
         </p>
-      </div>
+      </article>
     </main>
   );
 };

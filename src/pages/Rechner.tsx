@@ -5,6 +5,7 @@ import Seo from "@/components/Seo";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { beitragName } from "@/data/wissenBeitraege";
 import rechnerRender from "@/assets/rechner-v2.webp";
+import StartAnker from "@/components/StartAnker";
 
 /** `was`: ein Satz, was der Rechner beantwortet, aus den Beschreibungen der Rechner-Seiten (SEO106, Umbau-Karte rechner). */
 type Rechner = { name: string; icon: LucideIcon; to?: string; was?: string };
@@ -76,7 +77,7 @@ const Rechner = () => (
     <div className="container py-4 md:py-5">
       <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
         <Link to="/" className="hover:text-primary">
-          Start
+          <StartAnker />
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden />
         <span className="text-foreground">Rechner</span>

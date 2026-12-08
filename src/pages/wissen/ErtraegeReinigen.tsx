@@ -70,7 +70,8 @@ export const DATEN_AUSSAGEN = {
 
 /** Kein gemessenes Hauptwort (Bauliste L48): Der Name der Seite „Dividenden reinigen“ steht vorn, dahinter die Frage, die sie beantwortet. Title und H1 gleich, 58 Zeichen. */
 export const TITEL = "Dividenden reinigen: was du mit Zinsen und Erträgen machst";
-export const TITLE_TAG = TITEL;
+/** Title-Tag (SEO117 R2 P6): beginnt mit dem Hauptwort der Beitragskarte „erträge reinigen“, unterscheidet sich von der H1, 50 Zeichen. */
+export const TITLE_TAG = "Erträge reinigen: Anteil berechnen und weitergeben";
 export const META =
   "Dividenden reinigen: Zinsen vom Konto und unreine Erträge aus Aktien gibst du weiter. Wohin das Geld nicht geht, wie du den Anteil ausrechnest, was Fonds tun.";
 

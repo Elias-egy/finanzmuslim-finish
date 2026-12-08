@@ -7,6 +7,7 @@ import NaechsterTeil from "@/components/NaechsterTeil";
 import type { LeiterWort } from "@/data/leiter";
 import { motive, type MotivName } from "@/components/motive";
 import type { OptinFreebie } from "@/data/optin";
+import StartAnker from "@/components/StartAnker";
 
 export type VorlagenCta = { titel: string; text: string; buttonLabel: string; to: string };
 
@@ -73,7 +74,7 @@ const VorlagenSeite = ({
     <div className="container py-10 md:py-14">
       <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
         <Link to="/" className="hover:text-primary">
-          Start
+          <StartAnker />
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden />
         <span className="text-foreground">{titel}</span>

@@ -225,6 +225,8 @@ const FAQ = [
  */
 /* SEO112 (Prüfer B 24): „halal check“ (880 Suchen, KD 7) gehört dieser Seite, „halal aktien“ der Seite /blog/halal-aktien; darum „Halal Check für Aktien“ statt „Halal Aktien Check“. */
 export const SCREENER_TITEL = `Halal Check für Aktien: ${zahlwort(screenerAnzeige.length)} Apps im Vergleich`;
+/** Title-Tag (SEO117 R2 P6): beginnt mit dem Hauptwort der Beitragskarte „halal aktien prüfen“ (Title-Entscheid titel.tsv 05.12.2026), unterscheidet sich von der H1 (SCREENER_TITEL), unter 60 Zeichen. */
+export const SCREENER_TITLE_TAG = `Halal Aktien prüfen: ${zahlwort(screenerAnzeige.length)} Apps im Vergleich`;
 
 const VergleichScreener = () => (
   <VergleichsSeite
@@ -232,7 +234,7 @@ const VergleichScreener = () => (
     brotkrumen="Screening-Apps"
     titel={SCREENER_TITEL}
     untertitel={`${zahlwort(screenerAnzeige.length, true)} Werkzeuge, die dir sagen, ob eine Aktie halal ist, und worin sie sich unterscheiden`}
-    seoTitel={SCREENER_TITEL}
+    seoTitel={SCREENER_TITLE_TAG}
     /* K-Korr4 (Prüfung 5, S10): höchstens zwei Sätze je Beschreibung (CLAUDE.md, Sprache Regel 1), Inhalt gleich. */
     seoText="Halal Check für Aktien: Musaffa, Zoya, Islamicly und Finispia im Vergleich, mit Maßstab, Prüfgremium, deutschen Aktien und Preis je App. So prüfst du Aktien."
     einheit="Apps"

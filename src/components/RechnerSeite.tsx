@@ -5,6 +5,7 @@ import AbschnittsNavigation, { type Abschnitt } from "@/components/anlage/Abschn
 import AdSlot from "@/components/AdSlot";
 import NewsletterBox from "@/components/NewsletterBox";
 import FindeDeinAngebot from "@/components/FindeDeinAngebot";
+import StartAnker from "@/components/StartAnker";
 
 export type WeitererRechner = { name: string; desc: string; to: string };
 
@@ -73,7 +74,7 @@ const RechnerSeite = ({
             className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground"
           >
             <Link to="/" className="hover:text-primary">
-              Start
+              <StartAnker />
             </Link>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden />
             <Link to="/rechner" className="hover:text-primary">

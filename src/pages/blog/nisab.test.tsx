@@ -35,6 +35,7 @@ describe("/blog/nisab", () => {
       hauptwort: "Nisab 2026",
       titel: TITEL,
       titleTag: TITLE_TAG,
+      titleHauptwort: "Nisab 2026",
       meta: META,
       rubrik: "Depot",
       veroeffentlicht: "16.08.2026",

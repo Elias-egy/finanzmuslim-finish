@@ -76,7 +76,8 @@ export const DATEN_AUSSAGEN = {
 
 /** H1 und Title-Tag: das Hauptwort „Nisab 2026“ ist mit Jahr gemessen (titel.tsv, Variante 1), darum steht das Jahr auch im Title. Ab Januar auf 2027 drehen. */
 export const TITEL = "Nisab 2026: ab welchem Vermögen Zakat fällig wird";
-export const TITLE_TAG = TITEL;
+/** Title-Tag (SEO117 R2 P6): beginnt mit dem Hauptwort der Beitragskarte „nisab 2026“ (110 Suchen), unterscheidet sich von der H1, 44 Zeichen. Ab Januar auf 2027 drehen. */
+export const TITLE_TAG = "Nisab 2026: Wert in Euro für Gold und Silber";
 export const META = "Nisab 2026: der Wert für 85 Gramm Gold und 595 Gramm Silber in Euro. Ab dieser Grenze zahlst du Zakat, wenn dein Vermögen ein volles Mondjahr darüber bleibt.";
 
 const H = {

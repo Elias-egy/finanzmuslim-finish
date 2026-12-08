@@ -316,7 +316,8 @@ describe("/blog/girokonto-ohne-zinsen", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/girokonto-ohne-zinsen", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(11);
+    // SEO117 Runde 2 (P13): zwei Fragen dazu, Sparbuch auflösen und Google Pay mit kostenlosen Abhebungen.
+    expect(FRAGEN.length).toBe(13);
   });
 
   it("Zahlen: im Fließtext kein Eurobetrag von Hand außer dem Rechenbeispiel der Teuerung und 0 € der Nr. 1 aus den Daten; Länge 1.200 bis 2.000 Wörter", () => {
@@ -326,7 +327,8 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     const t = nb(kopie.textContent);
     const betraege = [...t.matchAll(/\d[\d.,]*\s?€/g)].map((m) => m[0].replace(/\s/g, ""));
     // SEO112 (Prüfer A M4): dazu das Rechenbeispiel Dispo (500 € im Minus, 40 Tage, 12 %), im Code gerechnet
-    const erlaubt = new Set(["10.000€", "8.200€", "0€", "500€", "6,58€", "60,00€"]);
+    // SEO117 Runde 2 (P13): 2.000 € ist die Grenze aus § 21 Abs. 4 Satz 2 RechKredV (Sparbuch ohne Kündigung), kein Preis von Hand.
+    const erlaubt = new Set(["10.000€", "8.200€", "0€", "500€", "6,58€", "60,00€", "2.000€"]);
     for (const b of betraege) expect(erlaubt.has(b), `Betrag von Hand: ${b}`).toBe(true);
     const woerter = nb(text(c).textContent).split(/\s+/).filter(Boolean).length;
     expect(woerter, `Wörter im Text: ${woerter}`).toBeGreaterThanOrEqual(1200);

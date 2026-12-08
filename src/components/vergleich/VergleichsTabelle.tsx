@@ -225,7 +225,7 @@ export const VergleichsTabelle = ({
       {/* `overflow: clip` rundet die Ecken, ohne ein Scroll-Bereich zu werden: Kopf und Leiste kleben am Fenster. */}
       <div className="rounded-lg border border-border bg-card" style={{ overflow: "clip" }}>
         {/* Kopf: Reiter mit Platz und Auszeichnung, darunter das Logo. Klebt unter der Kopfleiste der Website. */}
-        <div className="sticky z-30 border-b border-border bg-card" style={{ top: KOPF }}>
+        <header className="sticky z-30 border-b border-border bg-card" style={{ top: KOPF }}>
           <div ref={kopfLeiste} className="overflow-hidden" style={maske}>
             <div className="grid" style={raster}>
               <div className="sticky left-0 z-10 flex flex-col justify-end border-r border-border bg-card px-3 py-2">
@@ -313,7 +313,7 @@ export const VergleichsTabelle = ({
               </button>
             </>
           )}
-        </div>
+        </header>
 
         <div ref={schieber} onScroll={merkeStelle} className="overflow-x-auto" style={maske}>
           <div className="grid" style={raster}>
@@ -435,7 +435,7 @@ export const VergleichsTabelle = ({
         </div>
 
         {/* Angebotszeile unten, nur Laptop: läuft am unteren Rand mit und endet hier an ihrem Platz. */}
-        <div
+        <footer
           className={`sticky bottom-0 z-30 border-t border-border bg-card transition-[opacity,visibility] duration-200 ${
             leisteZeigen ? "visible opacity-100" : "invisible opacity-0"
           }`}
@@ -452,7 +452,7 @@ export const VergleichsTabelle = ({
               ))}
             </div>
           </div>
-        </div>
+        </footer>
       </div>
 
       <AngebotsDialog

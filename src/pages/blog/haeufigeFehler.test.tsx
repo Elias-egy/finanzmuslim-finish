@@ -36,6 +36,7 @@ describe("/blog/haeufige-fehler", () => {
       hauptwort: "Die häufigsten Fehler beim halal investieren",
       titel: TITEL,
       titleTag: TITLE_TAG,
+      titleHauptwort: "Häufige Fehler beim halal investieren",
       meta: META,
       rubrik: "Depot",
       veroeffentlicht: "16.08.2026",

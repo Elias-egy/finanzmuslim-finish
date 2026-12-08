@@ -22,6 +22,7 @@ import {
   VorNachteile,
   type RatgeberEintrag, AppBilder } from "./VergleichsRatgeber";
 import { zahlwort } from "@/data/anzahlen";
+import { ZinsCheckBlock, zinsCheckEintrag } from "./ZinsCheckBlock";
 import {
   bestFuer,
   fuerWen,
@@ -73,6 +74,7 @@ const KI_ANTWORT = geschaeftKiAntwort();
 const EINTRAEGE: RatgeberEintrag[] = [
   /* B4b (Plan v3 K11, ki-fragen-kaufnah.tsv Nr. 20): die Frage wörtlich statt „Bestes Geschäftskonto für Muslime im Überblick“. */
   { id: "beste-geschaeftskonten", titel: GESCHAEFT_KI_FRAGE },
+  zinsCheckEintrag("Geschäftskonten"),
   { id: "was-ist-ein-geschaeftskonto", titel: "Was ist ein Geschäftskonto?" },
   { id: "fuer-wen-geschaeftskonto", titel: "Für wen ist ein Geschäftskonto für Muslime?" },
   { id: "konten-im-test", titel: "Konten im Test" },
@@ -160,6 +162,9 @@ export const GeschaeftsRatgeber = ({
         eröffnest du nicht. Bei den fünf Konten vorn entsteht ein solches Konto nur, wenn du es selbst eröffnest.
       </RHinweis>
 
+      {/* SEO117 Runde 2 (messung-runde2.md 5.3): der Zins-Check als Antwort-Block, Zahlen aus src/data/zinsCheck.ts. */}
+      <ZinsCheckBlock name="Geschäftskonten" />
+
       {/* H9: wie Finanzfluss „Was ist ein Girokonto?“ / „Was ist ein Depot?“ als erste H2 nach dem Überblick. Zahlen aus den Daten. */}
       <RH2 id="was-ist-ein-geschaeftskonto">Was ist ein Geschäftskonto?</RH2>
       <RText>
@@ -196,7 +201,7 @@ export const GeschaeftsRatgeber = ({
       </RText>
       <RH3 id="freiberufler-einzelunternehmer">Freiberufler und Einzelunternehmer</RH3>
       <RText>
-        Für dich ist ein eigenes Geschäftskonto keine Pflicht. Viele Banken verbieten in ihren Bedingungen aber, ein privates
+        Ein Geschäftskonto für Selbstständige ist keine Pflicht. Viele Banken verbieten in ihren Bedingungen aber, ein privates
         Konto geschäftlich zu nutzen. Lies dort nach, bevor du loslegst.
       </RText>
       <RText>
@@ -215,9 +220,10 @@ export const GeschaeftsRatgeber = ({
         Gründest du mit einem Partner eine GbR, ist ein gemeinsames Konto der GbR sinnvoll. So zahlt keiner von euch Firmengeld
         über sein privates Konto. Eine GbR nehmen {geschaeftsFuerGbr} der {geschaeftsAnzahl} Konten.
       </RText>
-      <RH3 id="gmbh-ug">GmbH und UG</RH3>
+      {/* SEO117 Runde 2, P10: „geschäftskonto gmbh“ 720, „geschäftskonto ug“ 590, „geschäftskonto gründer“ 170 (Karte vergleich-geschaeftskonto). */}
+      <RH3 id="gmbh-ug">Geschäftskonto für GmbH und UG</RH3>
       <RText>
-        Für eine GmbH oder UG brauchst du ein Konto auf den Namen der Gesellschaft. Darauf zahlst du das Stammkapital ein,
+        Als Gründer einer GmbH oder UG brauchst du ein Geschäftskonto auf den Namen der Gesellschaft. Darauf zahlst du das Stammkapital ein,
         noch bevor die Firma im Handelsregister steht.
       </RText>
       <RText>
@@ -302,11 +308,11 @@ export const GeschaeftsRatgeber = ({
         <>
           <RH2 id="kostenloses-geschaeftskonto">Kostenloses Geschäftskonto im Vergleich</RH2>
           <RText>
-            Ein Geschäftskonto kostenlos führen kannst du bei {geschaeftsKostenlos.length} Konten ohne Zinsen. Dazu kommen je nach Konto Kosten für
-            Buchungen, Bargeld und weitere Karten.
+            Ein Geschäftskonto kostenlos führen, also ohne monatliche Kontoführungsgebühr, kannst du bei {geschaeftsKostenlos.length} Konten ohne Zinsen.
+            Zusätzliche Gebühren kommen je nach Konto für Buchungen, Bargeld und weitere Karten dazu.
           </RText>
           <RTabelle
-            unterschrift="Geschäftskonten ohne Zinsen und ohne Kontoführung"
+            unterschrift="Kostenlose Geschäftskonten ohne Zinsen und ohne Kontoführungsgebühr"
             kopf={["Konto", "Buchungen", "Debitkarte", "Unterkonten", "Für"]}
             zeilen={geschaeftsKostenlos.map((a) => [geschaeftsName(a), wert(a, "buchungen"), wert(a, "debitkarte"), wert(a, "unterkonten"), fuerWen(a)])}
           />
@@ -418,10 +424,17 @@ export const GeschaeftsRatgeber = ({
         punkte={[
           { titel: "Schritt 1", text: "Filtere im Vergleich oben nach deiner Rechtsform. Die Zeile „Für wen“ zeigt, wer das Konto eröffnen darf." },
           { titel: "Schritt 2", text: "Wähle das Konto und tippe auf den Knopf zum Anbieter." },
-          { titel: "Schritt 3", text: "Eröffne es online beim Anbieter. Das KT Bank Geschäftskonto eröffnest du nur persönlich in einer Filiale." },
+          { titel: "Schritt 3", text: "Eröffne dein Geschäftskonto online beim Anbieter. Das KT Bank Geschäftskonto eröffnest du nur persönlich in einer Filiale." },
           { titel: "Schritt 4", text: "Ein Tagesgeld, Zinskonto oder einen Geldmarktfonds, der mitkommt, eröffnest du nicht." },
         ]}
       />
+      {/* SEO117 Runde 2, P10: „geschäftskonto ohne schufa“ 1.000 (Karte vergleich-geschaeftskonto). Quelle, gelesen 08.12.2026:
+          https://www.gesetze-im-internet.de/zkg/__31.html (§ 31 Abs. 1 ZKG: „Berechtigter ist jeder Verbraucher mit rechtmäßigem Aufenthalt in der Europäischen Union“). */}
+      <RH3 id="geschaeftskonto-ohne-schufa">Gibt es ein Geschäftskonto ohne Schufa?</RH3>
+      <RText>
+        Ein Recht darauf gibt es nicht. Das Basiskonto, das dir jede Bank auch mit Schufa-Eintrag eröffnen muss, steht nach § 31
+        Zahlungskontengesetz nur Verbrauchern zu, nicht deiner Firma. Ob eine Bank beim Geschäftskonto die Schufa fragt, entscheidet sie selbst.
+      </RText>
 
       {/* H9: Auftrag „Geschäftskonto kündigen oder wechseln“. Quellen, gelesen 01.12.2026: https://www.gesetze-im-internet.de/zkg/__20.html
           (§ 20 ZKG, Kontenwechselhilfe nur für Verbraucher), https://www.gesetze-im-internet.de/bgb/__675e.html (§ 675e Abs. 4 BGB: bei

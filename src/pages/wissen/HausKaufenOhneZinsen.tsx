@@ -66,7 +66,8 @@ const GIRO_NR_EINS_LOGO = GIRO_ENDE.logo;
 /** Titel-Entscheid der Hauptsitzung 06.12.2026: „haus kaufen ohne zinsen“ 70 Suchen, „islamische baufinanzierung“ 20, die Adresse trägt das erste. Hauptwort vorn in Title, H1, Meta und erstem Satz. */
 export const TITEL = "Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026";
 /** Title-Tag gleich der H1, 56 Zeichen, ein Doppelpunkt, Jahr dabei (Entscheid der Hauptsitzung). */
-export const TITLE_TAG = "Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026";
+/** Title-Tag (SEO117 R2 P6): beginnt mit dem Hauptwort der Beitragskarte „haus kaufen ohne zinsen“ (70 Suchen), unterscheidet sich von der H1, 54 Zeichen. */
+export const TITLE_TAG = "Haus kaufen ohne Zinsen: Murabaha und gemeinsamer Kauf";
 export const META =
   "Haus kaufen ohne Zinsen in Deutschland: Was Gelehrte zum normalen Baukredit sagen, wie Murabaha und der gemeinsame Kauf funktionieren und wie du ansparst.";
 

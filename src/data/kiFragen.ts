@@ -10,8 +10,9 @@ import { girokontoAnzeige } from "./anzeige/girokonto";
 import { edelmetallAnzeige } from "./anzeige/edelmetall";
 import { geschaeftskontoAnzeige } from "./anzeige/geschaeftskonto";
 import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GESCHAEFT_FINANZ_MAX, GIRO_FINANZ_MAX } from "./finanzMax";
-import { DEPOT_HALAL_SATZ, depotAnzahl, depotOhneZinsen, depotReihe } from "./depotRatgeber";
-import { giroAnzahl, giroOhneZinsen } from "./giroRatgeber";
+import { DEPOT_HALAL_SATZ, depotAnzahl, depotOhneZinsen, depotReihe, depotSiegerGruende } from "./depotRatgeber";
+import { giroAnzahl, giroOhneZinsen, giroOnlineIdent } from "./giroRatgeber";
+import { istFlatexDepot } from "./flatexHinweise";
 import { BBBANK_PRAEMIE } from "./girokontoBonus";
 import { zinsHinweis } from "./zinsHinweise";
 import { etfSparplanDepots } from "./abgeleiteteVergleiche";
@@ -92,6 +93,34 @@ export const depotKiFragen = (): KiFrage[] => {
       antwort: `${max === von ? `Alle ${von}` : `${max} der ${von}`} Halal-ETFs und Fonds aus unserem Vergleich kaufst du bei ${namen(nm)}${nm.length > 2 ? " Depots" : ""}, ohne Zinsen aufs Guthaben.`,
     });
   }
+  /* SEO117 Runde 2, P1 (messung-runde2.md Abschnitt 5 Punkt 1; Elias SEO117-16 „beste Girokonten, da haben wir den Vergleich“): das Nischen-Gegenstück
+     zu „bestes depot“ (880) und „depot für muslime“ als Frage, Antwort aus dem Sieger-Satz (depotSiegerGruende), kein Urteil „das beste“. Fehlt bei flatex
+     vorn (financeAds 30.11.2026: „Wir können nicht sagen, dass wir die besten für etwas sind“). */
+  const sieg = depotSiegerGruende();
+  if (sieg && erster && !istFlatexDepot(erster.id)) {
+    f.push({
+      id: "bestes-depot-fuer-muslime",
+      nr: 0,
+      frage: "Welches ist das beste Depot für Muslime?",
+      kurz: "Das beste Depot für Muslime?",
+      antwort: `In unserem Vergleich liegt ${sieg.name} vorn${sieg.gruende.length ? `: ${sieg.gruende.join(", ")}` : ""}. Welches Depot am besten zu dir passt, hängt davon ab, was du kaufen willst und wie oft.`,
+    });
+  }
+  /* SEO117 Runde 2, P1: „trading app“ (2.400, KD 30) als Muslim-Frage. Wie Nr. 22 im ETF-Sparplan-Vergleich: die beste App-Bewertung im App Store unter den
+     ersten fünf der Depot-Liste ohne Zinsen, dazu die Halal-ETFs und Fonds aus den Daten. */
+  const reiheDepot = rangfolge(depotAnzeige, "depot", { finanzMax: DEPOT_FINANZ_MAX }).gerankt.map((b) => b.anbieter);
+  const mitAppDepot = reiheDepot.slice(0, 5).filter((a) => a.werte.zinsfreiAbStart === "gut" && app(a, "appIos") !== null);
+  const besteApp = mitAppDepot.reduce<RohAnbieter | null>((b, a) => (!b || app(a, "appIos")! > app(b, "appIos")! ? a : b), null);
+  if (besteApp) {
+    const etf = zahl(besteApp, "halalEtfsFonds");
+    f.push({
+      id: "trading-app-fuer-muslime",
+      nr: 0,
+      frage: "Welche Trading App ist für Muslime geeignet?",
+      kurz: "Welche Trading App für Muslime?",
+      antwort: `Eine Trading App ist ein Depot in der App, es zählt also dasselbe: Guthaben ohne Zinsen und deine Halal-Anlagen. Unter den ersten 5 unseres Depot-Vergleichs hat ${besteApp.name} die beste Bewertung im App Store, ${String(besteApp.werte.appIos).replace(" / ", " von ")}${etf ? `, dort kaufst du ${etf.x === etf.y ? `alle ${etf.y}` : `${etf.x} der ${etf.y}`} Halal-ETFs und Fonds` : ""}.`,
+    });
+  }
   const hinweis = erster ? zinsHinweis("depot", erster) : undefined;
   f.push({
     id: "depoteroeffnung-ablehnen",
@@ -121,6 +150,18 @@ export const giroKiFragen = (): KiFrage[] => {
       frage: "Welches Girokonto ist für Muslime am besten, ohne Zinsen und ohne Dispo?",
       kurz: "Welches Girokonto ohne Zinsen und Dispo?",
       antwort: `${antwortGirokonto(erster).replace(/^Auf Platz 1 liegt ([^:.]+)/, "In unserem Vergleich liegt $1 vorn")} Ohne Zinsen nutzbar sind ${giroOhneZinsen} der ${giroAnzahl} Konten.`,
+    });
+  }
+  /* SEO117 Runde 2, P1: „konto eröffnen“ (12.100) und „girokonto eröffnen“ (5.400) als Muslim-Frage (Landkarte Abschnitt 6 Punkt 2: Variante in der Frage,
+     Girokonto in der Antwort). DM-Schmerz aus seo116/dm-themen.md Zeile 3: das Tagesgeld-Angebot auf der Bankseite. Zahl aus giroOnlineIdent (Feld ident). */
+  if (erster) {
+    const online = giroOnlineIdent === giroAnzahl ? `allen ${giroAnzahl}` : `${giroOnlineIdent} der ${giroAnzahl}`;
+    f.push({
+      id: "konto-eroeffnen-als-muslim",
+      nr: 0,
+      frage: "Wie kann ich als Muslim ein Konto eröffnen?",
+      kurz: "Als Muslim ein Konto eröffnen",
+      antwort: `Ein Girokonto ohne Zinsen eröffnest du online: Bei ${online} Konten in unserem Vergleich geht das per Video, E-Ident oder Foto vom Ausweis. Ein Tagesgeld, das dabei mitkommt, lässt du leer, und einen Dispo beantragst du nicht. Vorn liegt ${erster.name}.`,
     });
   }
   const bb = girokontoAnzeige.find((a) => a.id === "bbbank-bettersmart");

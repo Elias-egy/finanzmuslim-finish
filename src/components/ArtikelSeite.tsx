@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import NewsletterBox from "@/components/NewsletterBox";
+import StartAnker from "@/components/StartAnker";
 
 export type ArtikelAbschnitt = {
   /** Zwischenueberschrift, erzeugt zugleich den Eintrag im Inhaltsverzeichnis. */
@@ -34,7 +35,7 @@ const ArtikelSeite = ({ title, aktualisiert, kuerze, abschnitte, passendDazu, hi
     <div className="container py-10 md:py-14">
       <nav aria-label="Brotkrumen" className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground">
         <Link to="/" className="hover:text-primary">
-          Start
+          <StartAnker />
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden />
         <Link to="/blog" className="hover:text-primary">

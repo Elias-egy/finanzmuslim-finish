@@ -41,6 +41,7 @@ import { regionFuer } from "@/data/anlageRegion";
 import { NACHWEIS } from "@/data/anlagenNachweis";
 import { kursFuerAnlage, kursQuelle, kursStand } from "@/lib/kurse";
 import { beitragName } from "@/data/wissenBeitraege";
+import StartAnker from "@/components/StartAnker";
 
 const erklaerung: Record<string, string> = ERTRAG_ERKLAERUNG;
 
@@ -160,7 +161,7 @@ const AnlageDetail = () => {
             className="flex flex-wrap items-center gap-1 text-[13px] text-muted-foreground"
           >
             <Link to="/" className="hover:text-primary">
-              Start
+              <StartAnker />
             </Link>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden />
             <Link to="/halal-anlagen" className="hover:text-primary">

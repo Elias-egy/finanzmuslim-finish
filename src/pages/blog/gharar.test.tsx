@@ -36,6 +36,7 @@ describe("/blog/gharar", () => {
       hauptwort: "Was ist Gharar?",
       titel: TITEL,
       titleTag: TITLE_TAG,
+      titleHauptwort: "Gharar",
       meta: META,
       rubrik: "Depot",
       veroeffentlicht: "16.08.2026",
