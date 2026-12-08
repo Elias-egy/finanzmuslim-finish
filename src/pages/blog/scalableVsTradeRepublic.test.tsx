@@ -107,8 +107,8 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(TITELBILD_PODEST.map((b) => b.name)).toEqual(["S Broker", "Scalable Capital", "Trade Republic"]);
     expect(TITELBILD_PODEST[0].name).toBe(topDrei()[0].anbieter.name);
     const rang = (id: string) => depotReihe.findIndex((a) => a.id === id) + 1;
-    // Seit Release 2 (08.12.2026, Regel 22) steht Scalable Capital nach der genauen Note auf Platz 5, Trade Republic auf 9; die Plätze kommen aus depotReihe.
-    expect([rang("s-broker-direkt-depot"), rang("scalable-capital-free-broker"), rang("trade-republic-depot")]).toEqual([1, 5, 9]);
+    // Seit Release 2 (08.12.2026, Regel 22) und den Anbieter-Belegen steht Scalable Capital nach der genauen Note auf Platz 4, Trade Republic auf 9; die Plätze kommen aus depotReihe.
+    expect([rang("s-broker-direkt-depot"), rang("scalable-capital-free-broker"), rang("trade-republic-depot")]).toEqual([1, 4, 9]);
     // Die Zahlen im Titelbild stehen in titelbildPlaetze.json (geschrieben von scripts/titelbild-plaetze.ts aus den Daten, gelesen von titelbilder_v5.py und vom Alt-Text).
     // Weicht die Datei von den Daten ab, muss das Bild neu gebaut werden.
     expect(PLAETZE).toEqual({ depots: depotAnzahl, sb: rang("s-broker-direkt-depot"), sc: rang("scalable-capital-free-broker"), tr: rang("trade-republic-depot") });

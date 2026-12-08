@@ -51,7 +51,7 @@ describe("Vermögenswirksame Leistungen (VL)", () => {
     eintragen("s-broker-direkt-depot");
     const nachher = rangfolge(depotAnzeige, "depot", { finanzMax: DEPOT_FINANZ_MAX });
     const neu = (id: string) => nachher.gerankt.find((b) => b.anbieter.id === id)!;
-    // S Broker 4,65 und flatex 4,63 liegen mit +0,5 über 5: angezeigt 5, die Reihenfolge bleibt die der ungekappten Note.
+    // S Broker 4,61 und flatex 4,59 liegen mit +0,5 über 5: angezeigt 5, die Reihenfolge bleibt die der ungekappten Note.
     expect(neu("s-broker-direkt-depot").note).toBe(5);
     expect(neu("flatex-depot").note).toBe(5);
     expect(neu("s-broker-direkt-depot").noteExakt).toBeCloseTo(note("s-broker-direkt-depot").noteExakt + 0.5, 9);
@@ -66,6 +66,7 @@ describe("Vermögenswirksame Leistungen (VL)", () => {
     eintragen("traders-place-depot");
     const dritte = rangfolge(depotAnzeige, "depot", { finanzMax: DEPOT_FINANZ_MAX });
     expect(dritte.gerankt[0].anbieter.id).toBe("traders-place-depot");
-    expect(dritte.gerankt[0].note).toBe(5);
+    // Traders Place 4,43 plus 0,5 (Anbieter-Belege vom 08.12.2026): angezeigt 4,93, genau 4,9299 und damit vor jedem Depot ohne VL.
+    expect(dritte.gerankt[0].note).toBe(4.93);
   });
 });

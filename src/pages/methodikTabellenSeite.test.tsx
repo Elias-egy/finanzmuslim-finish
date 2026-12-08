@@ -71,8 +71,8 @@ describe("Methodik-Seite: Punkte je Anbieter", () => {
     const c = zeige();
     const depot = c.querySelector("#tabelle-depot")!;
     const karten = [...depot.querySelectorAll("details")];
-    expect(nb(karten[0].querySelector("summary")?.textContent)).toBe("Platz 1: S Broker Direkt-Depot, Note 4,65");
-    expect(nb(karten[1].querySelector("summary")?.textContent)).toBe("Platz 2: flatex Depot, Note 4,63");
+    expect(nb(karten[0].querySelector("summary")?.textContent)).toBe("Platz 1: S Broker Direkt-Depot, Note 4,61");
+    expect(nb(karten[1].querySelector("summary")?.textContent)).toBe("Platz 2: flatex Depot, Note 4,59");
     expect(karten.some((k) => /Trading 212/.test(k.textContent ?? ""))).toBe(false);
     // Die Tabelle steht im ausgelieferten HTML, auch zugeklappt (für Google und KI-Suchen lesbar).
     expect(karten[0].hasAttribute("open")).toBe(false);
@@ -82,7 +82,7 @@ describe("Methodik-Seite: Punkte je Anbieter", () => {
     const zellen = (name: string) => [...zeile(name).querySelectorAll("td")].map((td) => nb(td.textContent));
     expect(zellen("Halal-ETF oder Halal-Fonds").slice(0, 2)).toEqual(["11 von 12", "10,25 von 12"]);
     expect(zeile("Order, feste Gebühr")).not.toBeUndefined();
-    expect(zellen("Note")[1]).toBe("4,65 von 5");
+    expect(zellen("Note")[1]).toBe("4,61 von 5");
     const link = tabelle.querySelector("tbody a")!;
     expect(link.getAttribute("href")).toMatch(/^https:\/\//);
     expect(nb(tabelle.textContent)).toMatch(/Stand \d{2}\.\d{2}\.\d{4}/);

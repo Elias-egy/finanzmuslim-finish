@@ -10,6 +10,8 @@
  *   hp_wert, hp_url, hp_stand, hp_anteil_neu, hp_zitat             Handelsplätze
  *   service_wert, service_url, service_stand, service_anteil_neu, service_zitat   Kundenservice
  *   sitz_bank, sitz_ort, sitz_url, sitz_de (ja oder nein), sitz_stand (optional, sonst service_stand), sitz_zitat   Sitz der depotführenden Bank
+ * Die Vault-Tabelle nutzt die Spaltennamen handelsplaetze_* und sitz_in_de_neu (siehe ALIAS) und Zellen in Anführungszeichen wie CSV. Ist der Anteil der Handelsplätze leer,
+ * aber die Zählung je Region steht da, rechnet das Skript die Stufe nach der Regel aus der Zählung (`stufeAusZaehlung`); ohne Zählung bleibt der Wert offen.
  * Stand als 2026-12-08 oder 08.12.2026. Mehrere Adressen in einer Zelle trennt „ ; “, in die Tabelle kommt die erste.
  *
  * Übernommen wird nur, was belegt ist: Adresse und Stand vorhanden, Anteil eine Zahl von 0 bis 1, Wert beginnt nicht mit „offen“. Alles andere bleibt offen und
@@ -26,12 +28,56 @@ if (dateien.length === 0) {
   process.exit(1);
 }
 
+/** Tabulator-getrennt mit Anführungszeichen wie CSV: Eine Zelle in "…" darf Tabulatoren und Zeilenumbrüche enthalten, "" steht für ein Anführungszeichen. */
+const tsvZellen = (text) => {
+  const zeilen = [];
+  let zeile = [];
+  let zelle = "";
+  let inAnf = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inAnf) {
+      if (c === '"' && text[i + 1] === '"') { zelle += '"'; i++; }
+      else if (c === '"') inAnf = false;
+      else zelle += c;
+    } else if (c === '"' && zelle === "") inAnf = true;
+    else if (c === "\t") { zeile.push(zelle); zelle = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      zeile.push(zelle); zelle = "";
+      if (zeile.some((z) => z.trim())) zeilen.push(zeile);
+      zeile = [];
+    } else zelle += c;
+  }
+  zeile.push(zelle);
+  if (zeile.some((z) => z.trim())) zeilen.push(zeile);
+  return zeilen;
+};
+
+/** Spaltennamen der Beleg-Tabelle im Vault (handelsplaetze_*, sitz_in_de_neu) auf die Namen dieses Skripts. */
+const ALIAS = {
+  handelsplaetze_wert: "hp_wert", handelsplaetze_url: "hp_url", handelsplaetze_stand: "hp_stand",
+  handelsplaetze_zitat: "hp_zitat", handelsplaetze_anteil_neu: "hp_anteil_neu", sitz_in_de_neu: "sitz_de",
+};
+
 const zeilenAus = (datei) => {
-  const text = readFileSync(datei, "utf8").replace(/^﻿/, "");
+  const text = readFileSync(datei, "utf8").replace(/^\uFEFF/, "");
   if (datei.endsWith(".jsonl")) return text.split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
-  const [kopf, ...rest] = text.split("\n").filter((l) => l.trim());
-  const spalten = kopf.split("\t").map((s) => s.trim());
-  return rest.map((l) => Object.fromEntries(l.split("\t").map((z, i) => [spalten[i], z.trim()])));
+  const [kopf, ...rest] = tsvZellen(text);
+  const spalten = kopf.map((s) => ALIAS[s.trim()] ?? s.trim());
+  return rest.map((z) => Object.fromEntries(z.map((v, i) => [spalten[i], v.trim()])));
+};
+
+/**
+ * Die Stufe der Handelsplätze aus der Zählung „Deutschland a, Europa b, USA c, Sonstige d“ (Regel aus allen Zahlenwerten von heute, Vault anbieter-belege-hp-service-sitz.md):
+ * 1, wenn Deutschland mindestens 2 und das Ausland (Europa, USA, Sonstige) mindestens 2; 0,5, wenn insgesamt mindestens 2; sonst 0. Ohne Zählung null.
+ */
+const stufeAusZaehlung = (wert) => {
+  const m = String(wert).match(/^Deutschland (\d+)\b.*?Europa (\d+)\b.*?USA (\d+)\b.*?Sonstige (\d+)\b/);
+  if (!m) return null;
+  const [d, e, u, s] = m.slice(1).map(Number);
+  const ausland = e + u + s;
+  return d >= 2 && ausland >= 2 ? 1 : d + ausland >= 2 ? 0.5 : 0;
 };
 
 const zahl = (x) => {
@@ -59,7 +105,7 @@ for (const datei of dateien) {
     if (!id) continue;
     const e = (belege[id] ??= {});
 
-    const hp = { wert: text(r.hp_wert), anteil: zahl(r.hp_anteil_neu), url: url(r.hp_url), stand: stand(r.hp_stand) };
+    const hp = { wert: text(r.hp_wert), anteil: zahl(r.hp_anteil_neu) ?? (text(r.hp_anteil_neu) === "" ? stufeAusZaehlung(r.hp_wert) : null), url: url(r.hp_url), stand: stand(r.hp_stand) };
     if (hp.wert && hp.url && hp.stand && hp.anteil !== null && !/^offen/i.test(hp.wert)) {
       e.handelsplaetze = { ...hp, ...(text(r.hp_zitat) ? { zitat: text(r.hp_zitat) } : {}) };
       nHp++;

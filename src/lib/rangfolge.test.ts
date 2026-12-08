@@ -905,7 +905,8 @@ describe("automatischer Kredit im Depot (Elias, 12.10.2026; ohne Abzug seit 07.1
   const flatex = () => brokerVergleich.find((a) => a.id === "flatex-depot")!;
 
   it("zieht für flatex keinen Abzug mehr ab (Kredit-Faktor 0,9 bleibt für andere Depots mit Kredit ab Start), Platz 1 im Depot ist nie gesperrt (Regel 12, Elias VG5-01: „Flatex … mit dem Dispo 10 Prozent nur runternehmen, dass er ungefähr auf 3 bis 4 kommt“)", () => {
-    const r = rangfolge(brokerVergleich, "depot");
+    // Ohne Trading 212: Das Depot steht nicht mehr im Depot-Vergleich Deutschland (Elias, 08.12.2026, SEO116-05) und trägt keine Anbieter-Belege.
+    const r = rangfolge(brokerVergleich.filter((a) => a.id !== "trading-212-depot"), "depot");
     const mit = r.gerankt.find((b) => b.anbieter.id === "flatex-depot")!;
     // 08.12.2026 (flatex-Mail 03.12.2026, Elias 07.11. „flatex ohne Kredit-Abzug“): flatex richtet keinen Kredit mehr automatisch ein, kreditAbStart „gut“, kein Abzug.
     expect(flatex().werte.kreditAbStart).toBe("gut");
@@ -915,7 +916,7 @@ describe("automatischer Kredit im Depot (Elias, 12.10.2026; ohne Abzug seit 07.1
     expect(mit.halal).toBe(mit.halalVorKredit);
     // Regel 20 (07.12.2026): Der Platz folgt der Formel; ohne Abzug führt flatex.
     nachFormelGeordnet("depot", r);
-    // Release 2: S Broker 4,65 liegt mit der genauen Note vor flatex 4,63, flatex steht auf Platz 2.
+    // Release 2 mit den Anbieter-Belegen: S Broker 4,61 liegt mit der genauen Note vor flatex 4,59, flatex steht auf Platz 2.
     expect(ids(nummerEins(r))).toEqual(["s-broker-direkt-depot"]);
     expect(r.gerankt[1].anbieter.id).toBe("flatex-depot");
   });
