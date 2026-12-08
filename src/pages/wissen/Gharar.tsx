@@ -65,8 +65,8 @@ export const DATEN_AUSSAGEN = {
 
 /** Kein gemessenes Hauptwort (Bauliste L49): Der Name der Seite „Was ist Gharar“ steht vorn, dahinter der Kern der Definition. Title und H1 gleich, 52 Zeichen. */
 export const TITEL = "Was ist Gharar? Die unbekannte Komponente im Vertrag";
-/** Title-Tag (SEO117 R2 P6): beginnt mit dem Hauptwort der Beitragskarte „gharar“, unterscheidet sich von der H1, 54 Zeichen. */
-export const TITLE_TAG = "Gharar: Bedeutung, Beispiele und Unterschied zu Maysir";
+/** Title-Tag (SEO117 R2 P6): beginnt mit dem Hauptwort der Beitragskarte „gharar“, unterscheidet sich von der H1, 40 Zeichen; Prüfung R2: ohne Dreierreihe und ohne „Maysir“ (eigene Seite /blog/maysir), trägt „gharar bedeutung“ und „gharar islam“ (Karte gharar). */
+export const TITLE_TAG = "Gharar: Bedeutung und Beispiele im Islam";
 export const META =
   "Was ist Gharar? Eine unbekannte Komponente im Tauschvertrag, so groß, dass sie den Vertrag berührt. Mit Beispielen: Glücksspiel, Versicherung, Dringlichkeit.";
 

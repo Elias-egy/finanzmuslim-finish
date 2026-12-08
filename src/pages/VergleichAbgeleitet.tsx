@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { zahlwort } from "@/data/anzahlen";
 import { VergleichsSeite, registerKarten } from "@/components/vergleich/VergleichsSeite";
 import { DEPOT_ZEILEN, DEPOT_FINANZ_MAX } from "@/data/brokerVergleich";
 import { reihenfolgeAntwort, sortiertSatz } from "@/data/reihenfolgeText";
@@ -209,8 +210,8 @@ const HalalEtfsText = () => (
       <RText>
         Physisch replizierende ETFs kaufen die Wertpapiere wirklich, statt sie über ein Tauschgeschäft nachzubilden.{" "}
         {SPARPLAN_PHYSISCH === ETF_MIT_SPARPLAN.length ? `Das gilt für alle ${SPARPLAN_PHYSISCH} hier.` : `Das gilt für ${SPARPLAN_PHYSISCH} der ${ETF_MIT_SPARPLAN.length} hier.`}
-        {SPARPLAN_THESAURIEREND > 0 && ` ${SPARPLAN_THESAURIEREND} davon sind thesaurierende ETFs, die übrigen schütten aus.`}
-        {SPARPLAN_ANBIETER.length === 2 && ` Die meisten legen die ETF-Anbieter ${SPARPLAN_ANBIETER[0]} und ${SPARPLAN_ANBIETER[1]} auf.`}
+        {SPARPLAN_THESAURIEREND > 0 && ` ${zahlwort(SPARPLAN_THESAURIEREND, true)} davon ${SPARPLAN_THESAURIEREND === 1 ? "ist ein thesaurierender ETF" : "sind thesaurierende ETFs"}, die übrigen schütten aus.`}
+        {SPARPLAN_ANBIETER.length === 2 && ` Die meisten kommen von den ETF-Anbietern ${SPARPLAN_ANBIETER[0]} und ${SPARPLAN_ANBIETER[1]}.`}
       </RText>
     )}
   </>

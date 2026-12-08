@@ -139,7 +139,7 @@ const ArtText = () => (
     </RText>
     {/* SEO117 Runde 2, P13: „krypto broker vergleich“ (Semrush-Checker /vergleich/krypto). Namen nur, wenn beide in den Daten stehen. */}
     {MIT_BROKERN && (
-      <RText>Darum stehen in unserem Vergleich auch Broker wie Trade Republic und Scalable Capital. Er ist also zugleich ein Krypto-Broker-Vergleich.</RText>
+      <RText>Darum stehen in unserem Krypto-Broker-Vergleich auch Broker wie Trade Republic und Scalable Capital.</RText>
     )}
     <RH3 id="krypto-app">Krypto-App</RH3>
     <RText>

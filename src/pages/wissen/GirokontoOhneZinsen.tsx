@@ -19,12 +19,6 @@ import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl } from "@/data/depotRatgeber";
 import { giroOhneZinsen, giroReihe } from "@/data/giroRatgeber";
-
-/* SEO117 Runde 2, P13 (Semrush-Checker /blog/girokonto-ohne-zinsen: „google pay“, „kostenlose abhebungen“): gezählt unter den Konten, die sich ohne Zinsen
-   nutzen lassen (dieselbe Regel wie anzahlOhneZinsen), aus den Zeilen „Apple Pay oder Google Pay“ und „Kostenlose Abhebungen im Monat“ des Girokonto-Vergleichs. */
-const OHNE_ZINS_KONTEN = girokontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "gut" || a.werte.zinsfreiAbStart === "teils");
-const OHNE_ZINS_PAY = OHNE_ZINS_KONTEN.filter((a) => a.werte.applePay === true).length;
-const OHNE_ZINS_ABHEBEN = OHNE_ZINS_KONTEN.filter((a) => String(a.werte.abhebungen ?? "").trim() === "Unbegrenzt").length;
 import { ZINSEN_ABSCHALTEN_FRAGE, type ZinsZeile, zinsenAbschaltenJeBank } from "@/data/kiFragen";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { zinsHinweis } from "@/data/zinsHinweise";
@@ -35,6 +29,12 @@ import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
 
 const QUELLEN_LISTE = quellenVon("girokonto-ohne-zinsen");
+
+/* SEO117 Runde 2, P13 (Semrush-Checker /blog/girokonto-ohne-zinsen: „google pay“, „kostenlose abhebungen“): gezählt unter den Konten, die sich ohne Zinsen
+   nutzen lassen (dieselbe Regel wie anzahlOhneZinsen), aus den Zeilen „Apple Pay oder Google Pay“ und „Kostenlose Abhebungen im Monat“ des Girokonto-Vergleichs. */
+const OHNE_ZINS_KONTEN = girokontoAnzeige.filter((a) => a.werte.zinsfreiAbStart === "gut" || a.werte.zinsfreiAbStart === "teils");
+const OHNE_ZINS_PAY = OHNE_ZINS_KONTEN.filter((a) => a.werte.applePay === true).length;
+const OHNE_ZINS_ABHEBEN = OHNE_ZINS_KONTEN.filter((a) => String(a.werte.abhebungen ?? "").trim() === "Unbegrenzt").length;
 
 /**
  * /blog/girokonto-ohne-zinsen, SEO108 (06.12.2026, Bau-Helfer A) nach ENDSYSTEM 2.5 Vorlage 2 (Vault data/seo/ENDSYSTEM.md Z. 397; BAUPLAN Abschnitt 4) und Elias' Wortlaut
@@ -280,7 +280,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Wie löse ich mein Sparbuch auf?",
     antwort: [
-      "Ein klassisches Sparbuch hat eine Kündigungsfrist von mindestens drei Monaten. Ohne Kündigung darfst du höchstens 2.000 € im Monat abheben.",
+      "Du kündigst es: Klassische Sparbücher haben mindestens drei Monate Kündigungsfrist. Ohne Kündigung hebst du höchstens 2.000 € im Monat ab.",
       <>
         Danach legst du es auf ein Girokonto ohne Zinsen: <TL to={GIRO}>{ANKER_GIRO}</TL>.
       </>,

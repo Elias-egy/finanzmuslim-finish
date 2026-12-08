@@ -32,12 +32,11 @@ describe("/blog/sind-versicherungen-haram", () => {
   it("Kopf: Hauptwort vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Depot, F-Bild", () => {
     const c = zeige();
     expect(TITEL).toBe("Sind Versicherungen haram? Der komplette Guide 2026");
-    expect(TITLE_TAG).toBe("Sind Versicherungen haram? Pflicht, Takaful und Rechner");
+    expect(TITLE_TAG).toBe(TITEL);
     pruefeKopf(c, {
       hauptwort: "Sind Versicherungen haram",
       titel: TITEL,
       titleTag: TITLE_TAG,
-      titleHauptwort: "Sind Versicherungen haram",
       meta: META,
       rubrik: "Depot",
       veroeffentlicht: "15.08.2026",

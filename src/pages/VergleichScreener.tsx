@@ -225,8 +225,8 @@ const FAQ = [
  */
 /* SEO112 (Prüfer B 24): „halal check“ (880 Suchen, KD 7) gehört dieser Seite, „halal aktien“ der Seite /blog/halal-aktien; darum „Halal Check für Aktien“ statt „Halal Aktien Check“. */
 export const SCREENER_TITEL = `Halal Check für Aktien: ${zahlwort(screenerAnzeige.length)} Apps im Vergleich`;
-/** Title-Tag (SEO117 R2 P6): beginnt mit dem Hauptwort der Beitragskarte „halal aktien prüfen“ (Title-Entscheid titel.tsv 05.12.2026), unterscheidet sich von der H1 (SCREENER_TITEL), unter 60 Zeichen. */
-export const SCREENER_TITLE_TAG = `Halal Aktien prüfen: ${zahlwort(screenerAnzeige.length)} Apps im Vergleich`;
+/** Title-Tag (SEO117 R2 P6): beginnt mit dem Zielwort „halal check“ (880 Suchen, KD 7, SEO112 Prüfer B 24, neuer als titel.tsv 05.12.; Test vergleichTitelZielwort), danach „Aktien prüfen“ aus titel.tsv, unterscheidet sich von der H1 (SCREENER_TITEL), unter 60 Zeichen. */
+export const SCREENER_TITLE_TAG = `Halal Check: Aktien prüfen mit ${zahlwort(screenerAnzeige.length)} Apps im Vergleich`;
 
 const VergleichScreener = () => (
   <VergleichsSeite

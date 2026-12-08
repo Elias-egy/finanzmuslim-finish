@@ -67,8 +67,8 @@ export const DATEN_AUSSAGEN = {
 /** H1 und Title-Tag gleich: Hauptwort „Islamisches Erbrecht“ vorn (Bauliste L40), danach der Gewinn für den Leser. Das Hauptwort ist ohne Jahr gemessen, darum steht kein Jahr im Titel. */
 export const TITEL = "Islamisches Erbrecht: was in Deutschland zählt";
 /** Title-Tag, 46 Zeichen. */
-/** Title-Tag (SEO117 R2 P6): beginnt mit dem Hauptwort der Beitragskarte „erbe im islam“ (20 Suchen), unterscheidet sich von der H1, 54 Zeichen. */
-export const TITLE_TAG = "Erbe im Islam: Wer erbt, Testament und deutsches Recht";
+/** Title-Tag (SEO117 R2 P6): beginnt mit dem Hauptwort der Beitragskarte „erbe im islam“ (20 Suchen), unterscheidet sich von der H1, 58 Zeichen; Prüfung R2: ohne Dreierreihe, mit „erbrecht“ (6.600, Karte erbe). */
+export const TITLE_TAG = "Erbe im Islam: Wer erbt und was das deutsche Erbrecht sagt";
 export const META =
   "Islamisches Erbrecht in Deutschland: erst Bestattung und Schulden, dann das Testament bis 1/3. Wer erbt, was die 2:1-Regel meint und was ein Testament leistet.";
 

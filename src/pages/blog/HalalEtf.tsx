@@ -373,14 +373,15 @@ const FRAGEN: Frage[] = [
     ],
   },
   /* SEO117 Runde 2, P1 (seo116/dm-themen.md Zeile 16: „Muss ich auf meinen Halal-ETF Steuern zahlen?“). Quellen, gelesen 08.12.2026:
-     https://www.gesetze-im-internet.de/estg/__32d.html (§ 32d Abs. 1 EStG, 25 %), https://www.gesetze-im-internet.de/estg/__20.html (§ 20 Abs. 9 EStG, 1.000 €).
-     Kein Halal-Urteil, nur Steuerrecht. */
+     https://www.gesetze-im-internet.de/estg/__32d.html (§ 32d Abs. 1 EStG, 25 %), https://www.gesetze-im-internet.de/estg/__20.html (§ 20 Abs. 9 EStG, 1.000 €),
+     https://www.gesetze-im-internet.de/invstg_2018/__16.html (§ 16 Abs. 1 InvStG: Ausschüttungen, Vorabpauschalen, Veräußerungsgewinne), https://www.gesetze-im-internet.de/invstg_2018/__20.html
+     (§ 20 Abs. 1 InvStG: „Steuerfrei sind bei Aktienfonds 30 Prozent der Erträge“), Prüfung R2 08.12.2026. Kein Halal-Urteil, nur Steuerrecht. */
   {
     frage: "Muss ich auf einen Halal ETF Steuern zahlen?",
     antwort: [
-      "Ja, wie bei jedem ETF. Auf Ausschüttungen und Gewinne beim Verkauf zahlst du 25 % Abgeltungsteuer plus Solidaritätszuschlag, sobald deine Kapitalerträge im Jahr über dem Sparerpauschbetrag von 1.000 € liegen.",
+      "Ja, wie bei jedem ETF. Du zahlst 25 % Abgeltungsteuer plus Solidaritätszuschlag auf Ausschüttungen und Verkaufsgewinne, bei thesaurierenden ETFs auch auf die jährliche Vorabpauschale. Bei einem Aktien-ETF sind 30 % der Erträge steuerfrei.",
       <>
-        Ein deutsches Depot zieht die Steuer meist selbst ab, mit einem Freistellungsauftrag bleibt alles bis 1.000 € frei. Liegt dein Depot im Ausland, trägst du die Erträge selbst ein:{" "}
+        Mit einem Freistellungsauftrag bleiben bis 1.000 € im Jahr frei, darüber zieht ein deutsches Depot die Steuer meist selbst ab. Liegt dein Depot im Ausland, trägst du die Erträge selbst ein:{" "}
         <TL to="/vergleich/steuersoftware">Steuersoftware im Vergleich</TL>
       </>,
     ],

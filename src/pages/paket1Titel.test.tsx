@@ -43,8 +43,8 @@ const SEITEN = [
     h2: [],
   },
   { pfad: "/blog/halal-kredit", Seite: HalalKreditOhneZinsen, title: null, h1: null, h2: ["Kredit ohne Zinsen halal?"] },
-  // SEO117 R2 P6: Title beginnt mit dem Hauptwort der Beitragskarte „halal aktien prüfen“, die H1 bleibt „Halal Check für Aktien“ (Title gleich H1 war Semrush-Warnung).
-  { pfad: "/vergleich/screening-apps", Seite: VergleichScreener, title: "Halal Aktien prüfen: vier Apps im Vergleich", h1: "Halal Check für Aktien: vier Apps im Vergleich", h2: [], titelGetrennt: true },
+  // SEO117 R2 P6 (Prüfung R2): Title beginnt mit dem Zielwort „halal check“ (vergleichTitelZielwort), dann „Aktien prüfen“, die H1 bleibt „Halal Check für Aktien“ (Title gleich H1 war Semrush-Warnung).
+  { pfad: "/vergleich/screening-apps", Seite: VergleichScreener, title: "Halal Check: Aktien prüfen mit vier Apps im Vergleich", h1: "Halal Check für Aktien: vier Apps im Vergleich", h2: [], titelGetrennt: true },
 ];
 
 describe("Paket 1: Titel und Zwischentitel nach den gemessenen Wörtern", () => {

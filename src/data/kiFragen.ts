@@ -161,7 +161,7 @@ export const giroKiFragen = (): KiFrage[] => {
       nr: 0,
       frage: "Wie kann ich als Muslim ein Konto eröffnen?",
       kurz: "Als Muslim ein Konto eröffnen",
-      antwort: `Ein Girokonto ohne Zinsen eröffnest du online: Bei ${online} Konten in unserem Vergleich geht das per Video, E-Ident oder Foto vom Ausweis. Ein Tagesgeld, das dabei mitkommt, lässt du leer, und einen Dispo beantragst du nicht. Vorn liegt ${erster.name}.`,
+      antwort: `Ein Girokonto eröffnest du online: Bei ${online} Konten in unserem Vergleich geht das per Video, E-Ident oder Foto vom Ausweis. Nimm eins ohne Zinsen, vorn liegt ${erster.name}. Ein Tagesgeld, das dabei mitkommt, lässt du leer, und einen Dispo beantragst du nicht.`,
     });
   }
   const bb = girokontoAnzeige.find((a) => a.id === "bbbank-bettersmart");

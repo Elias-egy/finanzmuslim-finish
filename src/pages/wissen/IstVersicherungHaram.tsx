@@ -83,8 +83,8 @@ const TABELLE_KLASSE =
  * Hauptwort steht wortgleich vorn. Das Jahr steht auch im Title-Tag, weil die gemessene Fassung es trägt (05-system Regel 4 wollte es bei Muslim-Themen nur in der H1).
  */
 export const TITEL = "Sind Versicherungen haram? Der komplette Guide 2026";
-/** Title-Tag (SEO117 R2 P6): beginnt mit dem Hauptwort der Beitragskarte „sind versicherungen haram“, unterscheidet sich von der H1, 55 Zeichen. */
-export const TITLE_TAG = "Sind Versicherungen haram? Pflicht, Takaful und Rechner";
+/** Title-Tag gleich der H1 (Prüfung SEO117 R2): Elias' Titelform „Sind Aktien haram? Der komplette Guide 2026“ (Regelbuch seo-und-blog, Titel) und gemessen gehalten (11 Klicks bei 515 Einblendungen); die Semrush-Notiz „Title gleich H1“ bleibt hier bewusst. */
+export const TITLE_TAG = TITEL;
 export const META =
   "Sind Versicherungen haram? Freiwillige sieht die große Mehrheit der Gelehrten als haram, Pflicht ist ausgenommen. Mit Übersicht, Rechner, Takaful und Video.";
 
