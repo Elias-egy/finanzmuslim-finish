@@ -63,9 +63,9 @@ export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "kreditkarte-halal", name: "Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte, was 2026 gilt", motiv: "karteSicher", desc: "Erkenne, welche Karte du unterschreibst.", thema: "Alltag", datum: "6. Dezember 2026" },
   { slug: "dispo-und-schulden", name: "Dispo kündigen 2026: Die zwei Wege aus dem Minus", motiv: "dispo", desc: "Komm in zwei Wegen aus dem Minus.", thema: "Alltag", datum: "6. Dezember 2026" },
   { slug: "ratenzahlung-haram", name: "Ist Ratenzahlung haram? Klarna, PayPal und die eine Frage, die 2026 entscheidet", motiv: "raten", desc: "Prüf an der Kasse, wann Raten zur Zinsfalle werden.", thema: "Alltag", datum: "6. Dezember 2026" },
-  { slug: "auto-kaufen-ohne-zinsen", name: "Auto kaufen ohne Zinsen halal? Der komplette Guide 2026", motiv: "auto", desc: "Finde den Weg, der ohne Bank auskommt.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "auto-kaufen-ohne-zinsen", name: "Auto kaufen ohne Zinsen halal? Der komplette Guide 2026", motiv: "auto", desc: "Finde den Weg, der ohne Bank auskommt.", thema: "Alltag", datum: "8. Dezember 2026" },
   { slug: "ist-leasing-haram", name: "Ist Leasing haram? Wann es 2026 halal ist: 5 Punkte", motiv: "auto", desc: "Prüf deinen Vertrag an fünf Punkten. Rechne, was deine Rate im Depot gebracht hätte.", thema: "Alltag", datum: "6. Dezember 2026" },
-  { slug: "haus-kaufen-ohne-zinsen", name: "Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026", motiv: "haus", desc: "Sieh drei Wege, ein Haus ohne Zinsen zu finanzieren.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "haus-kaufen-ohne-zinsen", name: "Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026", motiv: "haus", desc: "Sieh drei Wege, ein Haus ohne Zinsen zu finanzieren.", thema: "Alltag", datum: "8. Dezember 2026" },
   { slug: "ist-versicherung-haram", name: "Sind Versicherungen haram? Der komplette Guide 2026", motiv: "versicherung", pfad: "/blog/sind-versicherungen-haram", desc: "Sieh, welche Versicherung Pflicht ist und welche nicht. Rechne, was dein Beitrag halal angelegt gebracht hätte.", thema: "Alltag", datum: "6. Dezember 2026" },
 
   { slug: "zinsen-im-islam", name: "Zinsen im Islam 2026: Was ist Riba und warum sind Zinsen haram?", motiv: "zins", desc: "Verstehe, was verboten ist und was ausdrücklich nicht.", thema: "Grundlagen", datum: "7. Dezember 2026" },
@@ -74,10 +74,10 @@ export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "maysir", name: "Sportwetten haram? Was Maysir ist und was im Islam als Glücksspiel gilt", motiv: "maysir", desc: "Sieh, wo Investieren zur Wette wird.", thema: "Grundlagen", datum: "6. Dezember 2026" },
   { slug: "trading-forex-cfd", name: "Ist Trading haram? Daytrading, Forex und CFDs", motiv: "trading", desc: "Sieh, warum Hebel, Swap und Short kein Handel sind.", thema: "Grundlagen", datum: "6. Dezember 2026" },
 
-  { slug: "zakat", name: "Zakat in 2026: was es ist, wer zahlt, wie viel und an wen", motiv: "zakat", desc: "Sieh, wer Zakat zahlt, wie viel es ist und an wen sie geht.", thema: "Pflichten", datum: "7. Dezember 2026" },
-  { slug: "spenden-im-islam", name: "Spenden im Islam 2026: was Sadaqa ist und wie viel du gibst", motiv: "zakat", desc: "Sieh, was Sadaqa ist und wie viel du freiwillig gibst.", thema: "Pflichten", datum: "7. Dezember 2026" },
+  { slug: "zakat", name: "Zakat in 2026: was es ist, wer zahlt, wie viel und an wen", motiv: "zakat", desc: "Sieh, wer Zakat zahlt, wie viel es ist und an wen sie geht.", thema: "Pflichten", datum: "8. Dezember 2026" },
+  { slug: "spenden-im-islam", name: "Spenden im Islam 2026: was Sadaqa ist und wie viel du gibst", motiv: "zakat", desc: "Sieh, was Sadaqa ist und wie viel du freiwillig gibst.", thema: "Pflichten", datum: "8. Dezember 2026" },
   { slug: "zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien, ETFs und Krypto 2026: So rechnest du", motiv: "zakat", desc: "Rechne aus, was dein Depot an Zakat kostet.", thema: "Pflichten", datum: "6. Dezember 2026" },
-  { slug: "nisab", name: "Nisab 2026: ab welchem Vermögen Zakat fällig wird", motiv: "nisab", desc: "Sieh, ab welchem Vermögen Zakat fällig wird.", thema: "Pflichten", datum: "6. Dezember 2026" },
+  { slug: "nisab", name: "Nisab 2026: ab welchem Vermögen Zakat fällig wird", motiv: "nisab", desc: "Sieh, ab welchem Vermögen Zakat fällig wird.", thema: "Pflichten", datum: "8. Dezember 2026" },
   { slug: "erbe", name: "Islamisches Erbrecht: was in Deutschland zählt", motiv: "erbe", desc: "Sieh, was beim Erbe zählt und wie du ein Testament nach deutschem Recht schreibst.", thema: "Pflichten", datum: "6. Dezember 2026" },
 ];
 

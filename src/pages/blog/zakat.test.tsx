@@ -5,7 +5,8 @@ import Zakat, { DATEN_AUSSAGEN, FRAGEN, LINKTEXT, META, TITEL, TITLE_TAG } from 
 import { TITEL as NISAB_TITEL } from "@/pages/wissen/Nisab";
 import nisabDaten from "@/data/nisab.json";
 import { nisabEuro } from "@/lib/nisab";
-import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeKopf, pruefeSchema, routeDa, ohneQuellen, pruefeQuellenGelehrte, quellenText } from "./wissenPruefung";
+import { ENDE_DATEN_AUSSAGEN } from "./aufrufEnde";
+import { nb, ohneKarte, pruefeAntwortZuerst, pruefeBrueckeGiro, pruefeAufbau, pruefeKopf, pruefeSchema, routeDa, ohneQuellen, pruefeQuellenGelehrte, quellenText } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Bau-Helfer N3, Zeile N17: /blog/zakat im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4, Aufruf zum Zakat Rechner. */
 describe("/blog/zakat", () => {
@@ -31,7 +32,7 @@ describe("/blog/zakat", () => {
 
   it("Kopf: Hauptwort „Zakat“ vorn in Title, H1 und Meta, Title unter 60 ohne Jahr, Jahr in der H1, Rubrik Zakat", () => {
     const c = zeige();
-    pruefeKopf(c, { hauptwort: "Zakat", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Zakat", veroeffentlicht: "06.12.2026", aktualisiert: "07.12.2026", jahrInH1: true });
+    pruefeKopf(c, { hauptwort: "Zakat", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Zakat", veroeffentlicht: "06.12.2026", aktualisiert: "08.12.2026", jahrInH1: true });
     expect(TITLE_TAG).not.toMatch(/2026/);
     expect(TITLE_TAG).toBe("Zakat: wer zahlt, wie viel und an wen");
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/einfach erklärt/i);
@@ -57,6 +58,7 @@ describe("/blog/zakat", () => {
         "Kurz gesagt",
         "Was ist Zakat im Islam?",
         "Wer zahlt Zakat?",
+        "Worauf zahle ich Zakat und wie viel?",
         "Wann ist Zakat fällig?",
         "Wie viel Zakat muss man geben?",
         "Zakat spenden in Deutschland, Österreich und der Schweiz: an wen geht sie?",
@@ -77,8 +79,8 @@ describe("/blog/zakat", () => {
 
   it("Eine Tabelle „Zakat auf einen Blick“ (SEO112, Prüfer B 19) und kein Nisab-Abschnitt: der Nisab steht in zwei Sätzen mit Euro aus den Daten, die Einzelheiten trägt /blog/nisab", () => {
     const c = zeige();
-    // SEO115: dazu eine zweite Tabelle „Drei Rechenbeispiele“ (Rangliste Teil B), die erste bleibt „Zakat auf einen Blick“.
-    expect(c.querySelectorAll("table").length).toBe(2);
+    // SEO115: dazu eine Tabelle „Drei Rechenbeispiele“ (Rangliste Teil B), SEO116 die Tabelle „Worauf zahle ich Zakat“; die erste bleibt „Zakat auf einen Blick“.
+    expect(c.querySelectorAll("table").length).toBe(3);
     const zeilen = [...c.querySelectorAll("table")[0].querySelectorAll("tbody tr")].map((r) => nb(r.textContent));
     expect(zeilen).toEqual([
       "Satz2,5 %",
@@ -98,7 +100,7 @@ describe("/blog/zakat", () => {
 
   it("Rechenbeispiele: die Zeile „Unter dem Gold-Nisab“ ist dem Gold-Maßstab zugeschrieben, der Silber-Fall steht mit Betrag in der Quellenzeile, keine Börsen-Quelle", () => {
     const c = zeige();
-    const tabelle = c.querySelectorAll("table")[1];
+    const tabelle = c.querySelectorAll("table")[2];
     const zeilen = [...tabelle.querySelectorAll("tbody tr")].map((r) => nb(r.textContent));
     expect(zeilen[2]).toBe(`Unter dem Gold-Nisab${eur(5000)}0 € nach dem Gold-Nisab`);
     expect(nb(tabelle.closest("div")!.textContent)).not.toContain("keine Zakat");
@@ -110,32 +112,60 @@ describe("/blog/zakat", () => {
     expect([...c.querySelectorAll("a")].map((a) => a.getAttribute("href")).filter((h) => /boersennews/.test(h ?? ""))).toEqual([]);
   });
 
-  it("Aufruf: ein fetter Satz im ersten Drittel zum Zakat Rechner, Karte rechts und Schluss zum Rechner, kein Depot-Block, kein Partner", () => {
+  it("Aufrufe (SEO116-04, SEO116-09): der Zakat Rechner steht in der Mitte als blauer Link in einem Satz, die Brücke zum Girokonto unter „Wer zahlt Zakat?“ mit genau einem Aufruf (Platz 1 der Girokonten), Karte rechts und Schluss zu Platz 1 des Girokonto-Vergleichs", () => {
     const c = zeige();
-    expect(c.querySelectorAll('[data-vorlage="aufruf-block"]').length).toBe(0);
-    expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(0);
-    expect(c.querySelectorAll('a[href^="/out/"]').length).toBe(0);
-    const satz = c.querySelectorAll('[data-vorlage="aufruf-satz"]');
-    expect(satz.length).toBe(1);
-    expect(satz[0].querySelector("a")!.getAttribute("href")).toBe("/zakat-rechner");
+    expect(c.querySelectorAll('[data-vorlage="aufruf-satz"]').length).toBe(0);
+    // Der Rechner steht genau einmal im Text, in einem normalen Satz (Absatz mit Link, kein strong), ungefähr in der Mitte.
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
+    const rechnerLinks = [...text.querySelectorAll('a[href="/zakat-rechner"]')];
+    expect(rechnerLinks.length).toBe(1);
+    expect(rechnerLinks[0].closest("strong")).toBeNull();
+    expect(rechnerLinks[0].closest("aside")).toBeNull();
+    expect(nb(rechnerLinks[0].closest("p")!.textContent)).toBe("Liegst du über dem Nisab? Trag Konto und Gold in den Zakat Rechner ein.");
     const davor = nb(
       (() => {
         const r = document.createRange();
         r.setStart(text, 0);
-        r.setEndBefore(satz[0]);
+        r.setEndBefore(rechnerLinks[0]);
         return r.cloneContents().textContent;
       })(),
     ).length;
-    expect(davor / nb(text.textContent).length).toBeLessThan(0.34);
-    const rechts = c.querySelector('[data-vorlage="aufruf-rechts"]')!;
-    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
-    expect(rechts.getAttribute("data-flaeche")).toBe("blau");
-    for (const k of [rechts.querySelector("a")!, schluss.querySelector("a")!]) {
-      expect(k.textContent).toBe("Ich möchte starten");
-      expect(k.getAttribute("href")).toBe("/zakat-rechner");
-    }
-    expect(schluss.querySelectorAll("img").length).toBe(0);
+    const anteil = davor / nb(text.textContent).length;
+    expect(anteil).toBeGreaterThan(0.2);
+    expect(anteil).toBeLessThan(0.6);
+    // SEO116-09: Brücke im Abschnitt „Wer zahlt Zakat?“, direkt nach dem Satz, dass das Girokonto mitzählt.
+    expect(ENDE_DATEN_AUSSAGEN.giroPlatzEinsMitLink).toBe(true);
+    expect(ENDE_DATEN_AUSSAGEN.giroPlatzEinsZinsfrei).toBe(true);
+    pruefeBrueckeGiro(c, { anteilMin: 0.15, anteilMax: 0.4 });
+    const bruecke = c.querySelector('[data-vorlage="bruecke-girokonto"]')!;
+    expect(bruecke.closest("section")!.querySelector("h2")!.textContent).toBe("Wer zahlt Zakat?");
+    expect(nb(bruecke.textContent)).toContain("Dein Girokonto zählt also zur Zakat");
+  });
+
+  it("Tabelle „Worauf zahle ich Zakat und wie viel?“ (SEO116-04): Antwort im ersten Satz, sieben Vermögensarten, Werte aus den Daten, Verweis auf Zakat auf Aktien, ETFs und Krypto, nur Bekanntes", () => {
+    const c = zeige();
+    const h2 = [...c.querySelectorAll("h2")].find((x) => x.textContent === "Worauf zahle ich Zakat und wie viel?")!;
+    expect(h2).toBeTruthy();
+    const antwort = nb(h2.parentElement!.querySelector("p")!.textContent);
+    expect(antwort.length).toBeLessThan(300);
+    expect(antwort).toMatch(/^Nach einem Gelehrten zahlst du 2,5 Prozent auf Geld, Währungen, Gold und Silber/);
+    const tabelle = h2.parentElement!.querySelector("table")!;
+    expect([...tabelle.querySelectorAll("thead th")].map((t) => nb(t.textContent))).toEqual(["Vermögensart", "Zählt zur Zakat?", "Wie viel, Hinweis"]);
+    const zeilen = [...tabelle.querySelectorAll("tbody tr")].map((r) => nb(r.textContent));
+    expect(zeilen).toEqual([
+      "Bargeld und GirokontoJa2,5 Prozent vom Wert am Stichtag. Das Girokonto zählt mit, weil du darüber verfügst.",
+      `GoldJa2,5 Prozent vom Wert. Nisab nach Gold: ${nisabDaten.nisabGoldGramm} Gramm, rund ${eur(nisabEuro("gold"))}.`,
+      `SilberJa2,5 Prozent vom Wert. Nisab nach Silber: ${nisabDaten.nisabSilberGramm} Gramm, rund ${eur(nisabEuro("silber"))}.`,
+      "Aktien und ETFsJaZum Weiterverkauf gehalten: 2,5 Prozent vom vollen Kurswert. Langfristig gehalten: Der Zakat Rechner setzt ein Viertel des Depotwerts an.",
+      "KryptoJa2,5 Prozent vom Wert am Stichtag.",
+      "SukukJaZählt mit, so führt es der Beitrag zu Aktien, ETFs und Krypto auf.",
+      "Wohnung, Auto, MöbelNeinWas du benutzt statt verkaufst, zählt nicht mit.",
+    ]);
+    expect(nb(tabelle.closest("figure")?.textContent ?? h2.parentElement!.textContent)).toContain("Positionen eines Gelehrten");
+    const verweis = h2.parentElement!.querySelector('a[href="/blog/zakat-auf-aktien-etf-krypto"]')!;
+    expect(nb(verweis.textContent)).toBe(LINKTEXT.aktien);
+    // Alles, was die Tabelle sagt, steht schon im Beitrag zu Aktien, ETFs und Krypto oder hier: dieselben Zahlen, keine neue Aussage.
+    expect(nb(tabelle.textContent)).not.toMatch(/ist haram|ist halal|ist erlaubt|ist verboten|Bitcoin|Zinsgeld/i);
   });
 
   it("Links: Money Page im Text, Rechner, Nisab, Aktien und ETFs, Bereinigung, Halal investieren; Linktexte wie die Titel der Zielseiten", () => {
@@ -193,6 +223,8 @@ describe("/blog/zakat", () => {
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     for (const p of text.querySelectorAll("p, li")) {
       if (p.querySelector("a")) continue;
+      // SEO116-09: die Brücke zum Girokonto ist keine religiöse Aussage (Zinsen im eigenen Girokonto, Sachaussagen wie in /blog/girokonto-ohne-zinsen).
+      if (p.closest('[data-vorlage="bruecke-girokonto"]')) continue;
       const t = nb(p.textContent);
       if (/Pflicht|Gelehrte|islamisch|Mondjahr|Girokont/.test(t) && !/Zakat Rechner nennt|^Das sind Positionen/.test(t) && t.length > 60) {
         expect(t, t).toMatch(/Gelehrt|Hourani|nach ihm|\ber\b|für ihn|\bihm\b|\bsie\b/);

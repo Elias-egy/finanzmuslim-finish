@@ -1,8 +1,7 @@
 import Seo from "@/components/Seo";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
-  Base44Aufruf,
   Base44AufrufRechts,
   Base44Inhalt,
   Base44Kopf,
@@ -10,18 +9,17 @@ import {
   Base44Seite,
   Base44Titelbild,
   PartnerHinweis,
-  SELBSTTEST_TEXT,
   type InhaltEintrag,
-  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
-import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { IlluGold, IlluNisab } from "@/components/illu";
 import nisabDaten from "@/data/nisab.json";
 import { nisabEuro } from "@/lib/nisab";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { GIRO_ENDE } from "@/pages/blog/aufrufEnde";
+import { GiroBruecke } from "@/pages/blog/GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("nisab");
 
@@ -33,13 +31,17 @@ const QUELLEN_LISTE = quellenVon("nisab");
  * kein Eurobetrag steht von Hand im Text. Religiöse Aussagen sind die der alten Fassung (git c9296714) in Wortlaut und Sache, mit Hourani-Quelle,
  * wo es eine gibt (docs/blog/pruefer-seo106/nisab.txt.belege.md); was im alten Text keine Quelle hatte (Maßstab beibehalten, selbst genutzte Wohnung,
  * Schulden, Bereinigung zählt nicht als Zakat), steht wie alt und ist in bau-w5.md unter „Für Elias“ gelistet (Nacharbeit nach P2c).
+ * Aufrufe seit SEO116-09 (Elias, 08.12.2026: „bei sowas wie der Zakat … die Girokonten sind meist immer besser als die Depots bei weit entfernten Themen“): Am Ende von
+ * „Was zählt zum Vermögen für den Nisab?“ führt eine Brücke vom Girokonto, das für den Nisab mitzählt, zum Zinsproblem im eigenen Girokonto, danach der eine Aufruf im Text
+ * (Platz 1 der Girokonten); Karte rechts und Schluss führen zum Platz 1 des Girokonto-Vergleichs (aufrufEnde.ts). Die drei Depot-Blöcke sind weg (SEO116-04: „Weniger Call
+ * to Actions … Vielleicht einmal in der Mitte“); der Weg zum Depot bleibt im Text (Einstieg, Zakat Rechner, Zakat auf Aktien, ETFs und Krypto).
  */
 
 const PFAD = "/blog/nisab";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab.";
 const TABELLE_KLASSE =
@@ -54,20 +56,18 @@ const preis = (n: number) => `${n.toLocaleString("de-DE", { minimumFractionDigit
 const SILBER = eur(nisabEuro("silber"));
 const GOLD = eur(nisabEuro("gold"));
 
-const nr1 = topDrei()[0];
-const NR_EINS = nr1.anbieter;
-const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
+/** Platz 1 des Girokonto-Vergleichs für Karte rechts und Schluss (SEO116-09, aufrufEnde.ts). */
+const NR_EINS = GIRO_ENDE.anbieter;
+const NR_EINS_LOGO = GIRO_ENDE.logo;
 
 /** Aussagen, die fest im Text stehen und nur gelten, solange die Daten sie tragen (Test nisab.test.tsx). */
 export const DATEN_AUSSAGEN = {
-  /** Die Nr. 1 des Depot-Vergleichs hat Partnerlink (Block 3, Karte rechts, Schluss) */
+  /** Platz 1 des Girokonto-Vergleichs hat einen Partnerlink (Aufruf nach der Brücke, Karte rechts, Schluss) */
   nrEinsMitLink: Boolean(NR_EINS.link),
   /** „85 Gramm Gold, 595 Gramm Silber“ steht fest im Text */
   gewichte: nisabDaten.nisabGoldGramm === 85 && nisabDaten.nisabSilberGramm === 595,
   /** „Silber liegt deutlich unter Gold“ (Spalten, Antwortsatz) */
   silberUnterGold: nisabEuro("silber") < nisabEuro("gold"),
-  /** Die Zahl der Depots ohne Zinsen laut Anbieter (Block 3) */
-  depotZahlDa: depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
 };
 
 /* ------------------------------------------------------------------ */
@@ -216,12 +216,8 @@ const graph = () => ({
   ],
 });
 
-const SCHLUSS = {
-  titel: `Dein erstes Halal-Depot ohne Zinsen aufs Guthaben: mein Platz 1 unter ${depotAnzahl} Depots`,
-  knopfText: "Ich möchte starten",
-  ziel: NR_EINS.link!,
-  partner: true,
-};
+/** Karte rechts und Schluss: Platz 1 des Girokonto-Vergleichs (SEO116-09), Name, Logo, Link, Platz und Zahl aus den Daten. */
+const SCHLUSS = GIRO_ENDE.aufruf;
 
 /* ------------------------------------------------------------------ */
 /* Seite                                                               */
@@ -272,8 +268,6 @@ const Nisab = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-vorn" />
 
       <section>
         <H2 id={H.hoch.id}>{H.hoch.text}</H2>
@@ -310,8 +304,6 @@ const Nisab = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 2 (Regel 15 b): Selbsttest, unter der Überblick-Tabelle. */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
@@ -389,7 +381,6 @@ const Nisab = () => (
         <H2 id={H.zaehlt.id}>{H.zaehlt.text}</H2>
         <Fliesstext>
           <p>Verglichen wird der Nisab mit deinem zakatpflichtigen Vermögen, nicht mit deinem Konto allein. Dazu gehören Bargeld und Guthaben, Gold und Silber, Handelsware sowie Aktien, ETFs und Sukuk.</p>
-          <p>Dein Girokonto zählt mit, weil du jederzeit darüber verfügen kannst.</p>
           <p>Nicht dazu zählt, was du selbst nutzt: die eigene Wohnung, das Auto, Möbel, Werkzeug. Kurzfristig fällige Schulden werden nach verbreiteter Auffassung vorher abgezogen.</p>
           <p>
             Bei langfristig gehaltenen Aktien und ETFs setzt unser <TL to="/zakat-rechner">Zakat Rechner</TL> nicht den vollen Wert an, sondern ein Viertel davon. Er nimmt dir diese Rechnung ab und zeigt dir gleich, ob du über der Grenze
@@ -399,7 +390,16 @@ const Nisab = () => (
           <p>
             Wie Aktien, ETFs und Krypto genau zählen und welche Schulden du abziehst, steht unter <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto</TL>.
           </p>
+          {/* SEO116-09: der Satz zum Girokonto steht jetzt am Ende des Abschnitts, direkt vor der Brücke (Wortlaut unverändert). */}
+          <p>Dein Girokonto zählt mit, weil du jederzeit darüber verfügen kannst.</p>
         </Fliesstext>
+        {/* SEO116-09: Brücke vom Girokonto, das für den Nisab zählt, zum Zinsproblem im eigenen Girokonto, danach der eine Aufruf im Text. Sachaussagen wie im Beitrag
+            /blog/girokonto-ohne-zinsen (Dispo, Zinsen aufs Guthaben, „in zehn Minuten“); keine religiöse Aussage. */}
+        <GiroBruecke>
+          <p>Für den Nisab zählt jeder Euro auf deinem Girokonto. Was auf diesem Girokonto jeden Tag passiert, schauen sich die wenigsten an.</p>
+          <p>Dabei arbeiten viele Muslime über ihr eigenes Girokonto tagtäglich mit Zinsen, ohne es zu wissen. Ein eingeräumter Dispo oder Zinsen aufs Guthaben reichen schon.</p>
+          <p>Ändern kannst du das mit einem kurzen Check und zehn Minuten Wechsel.</p>
+        </GiroBruecke>
       </section>
 
       <section>
@@ -418,18 +418,6 @@ const Nisab = () => (
           </p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du ohne Zinsen.`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <PartnerHinweis />
 

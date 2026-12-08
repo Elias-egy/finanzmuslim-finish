@@ -2,10 +2,9 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import AutoKaufenOhneZinsen, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/AutoKaufenOhneZinsen";
-import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
-import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
+import { topDrei } from "@/components/blog/bausteine2";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
-import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
+import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeBrueckeGiro, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W2, Zeile L17: /blog/auto-kaufen-ohne-zinsen als Guide im neuen Design (05-system.md Abschnitt 3.5 und 4). */
 const NR_EINS = topDrei()[0].anbieter;
@@ -36,7 +35,7 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
     const c = zeige();
     expect(TITEL).toBe("Auto kaufen ohne Zinsen halal? Der komplette Guide 2026");
     expect(TITLE_TAG).toBe("Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich");
-    pruefeKopf(c, { hauptwort: "Auto kaufen ohne Zinsen halal", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Depot", veroeffentlicht: "05.09.2026", aktualisiert: "06.12.2026", jahrInH1: true });
+    pruefeKopf(c, { hauptwort: "Auto kaufen ohne Zinsen halal", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Depot", veroeffentlicht: "05.09.2026", aktualisiert: "08.12.2026", jahrInH1: true });
   });
 
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel", () => {
@@ -84,17 +83,11 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
     expect(antwort).not.toContain(NR_EINS.name);
   });
 
-  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe (SEO116-09): Brücke von 0 % beim Autohaus zum Girokonto mit genau einem Aufruf (Platz 1 der Girokonten), keine Depot-Blöcke, Karte rechts und Schluss zu Platz 1 des Girokonto-Vergleichs", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
-      top3Ziel: TOP3_ZIEL,
-      matchTitel: selbsttestTitel("depot", depotAnzahl),
-      matchZiel: MATCH_ZIEL,
-      einsTitel: `Platz 1 von ${depotAnzahl} Depots: ${NR_EINS.name}`,
-      einsZiel: NR_EINS.link!,
-      nr1Ziel: NR_EINS.link!,
-    });
+    pruefeBrueckeGiro(c, { anteilMin: 0.15, anteilMax: 0.45 });
+    const bruecke = c.querySelector('[data-vorlage="bruecke-girokonto"]')!;
+    expect(nb(bruecke.textContent)).toContain("Und 0 % beim Autohaus ist nicht die einzige Stelle");
   });
 
   it("Links: Money Page, Geschwister mit Registernamen, nur Adressen, die es gibt", () => {
@@ -119,8 +112,11 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
     expect(t).toContain("Das Auto kostet 10.000 Euro");
     expect(t).toContain("12.000 Euro bei einem Zinssatz von 0 %");
     expect(t).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
-    // Elias, Rückmeldung 06.12.2026: keine Norisbank in diesem Beitrag, auch nicht als „Konto auf Platz 1“
-    expect(t).not.toContain("Norisbank");
+    // Elias, Rückmeldung 06.12.2026 (SEO111-01): keine Norisbank im Fließtext, auch nicht als „Konto auf Platz 1“. Seit SEO116-09 (08.12.2026: „genau da kannst du
+    // Norris-Punk einbringen“) steht Platz 1 der Girokonten nach der Brücke im Aufruf-Block, rechts und am Schluss, nie im Fließtext.
+    const ohneBloecke = text(c).cloneNode(true) as HTMLElement;
+    ohneBloecke.querySelectorAll('[data-vorlage="aufruf-block"]').forEach((k) => k.remove());
+    expect(nb(ohneBloecke.textContent)).not.toContain("Norisbank");
     const tabellen = [...text(c).querySelectorAll("table")];
     expect(tabellen.length).toBe(2);
     expect(tabellen[0].querySelectorAll("tbody tr").length).toBe(5);
