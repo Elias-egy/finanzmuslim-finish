@@ -593,7 +593,7 @@ export const ANBIETER_BELEGE: Readonly<Record<string, AnbieterBelegeJeDepot>> = 
       "zitat": "\"viele inländische und ausländische Handelsplätze sowie außerbörslicher Handel\""
     },
     "kundenservice": {
-      "wert": "Telefon, E-Mail",
+      "wert": "Telefon, E-Mail, Rückrufwunsch",
       "anteil": 0.8,
       "url": "https://www.gls.de/gls-bank/service/kontakt/",
       "stand": "08.12.2026",
@@ -1087,7 +1087,7 @@ export const ANBIETER_BELEGE: Readonly<Record<string, AnbieterBelegeJeDepot>> = 
       "zitat": "\"Rund 40 Handelsplätze ab € 0,- handelbar\" ; \"Deutsche Börsen gettex Berlin Düsseldorf/Quortix Frankfurt/Main Hamburg Hannover LSX Lang Schwarz Exchange München Stuttgart/Euwax Tradegate XETRA Frankfurt\" ; \"Ausländische Handelsplätze Australien Belgien Dänemark Finnland Frankreich Griechenland Hongkong Italien Irland Japan Kanada Neuseeland Niederlande Norwegen Österreich Portugal Schweden Schweiz Singapur Spanien Südafrika UK USA (NYSE, NYSE Arca, NASDAQ)\""
     },
     "kundenservice": {
-      "wert": "E-Mail, Chat",
+      "wert": "E-Mail, Chat, Rückrufservice (ohne Rufnummer, zählt nicht als Telefon)",
       "anteil": 0.6,
       "url": "https://www.tradersplace.de/service/service-tools/kontakt",
       "stand": "08.12.2026",
