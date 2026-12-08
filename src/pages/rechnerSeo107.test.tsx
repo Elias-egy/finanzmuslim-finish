@@ -17,7 +17,8 @@ import { TITLE_TAG as ZAKAT_AKTIEN_TITEL } from "@/pages/wissen/ZakatAufAktienEt
 import { TITLE_TAG as SUKUK_TITEL } from "@/pages/wissen/Sukuk";
 import { TITLE_TAG as HALAL_INVESTIEREN_TITEL } from "@/pages/blog/HalalInvestieren";
 import { TITLE_TAG as DISPO_TITEL } from "@/pages/wissen/DispoUndSchulden";
-import { TITLE_TAG as HAUS_TITEL } from "@/pages/wissen/HausKaufenOhneZinsen";
+// SEO117 R2: Title-Tag und H1 sind getrennt; Links tragen den Namen der Seite (H1, Register), nicht den Title-Tag.
+import { TITEL as HAUS_TITEL } from "@/pages/wissen/HausKaufenOhneZinsen";
 import { TITLE_TAG as AUTO_TITEL } from "@/pages/wissen/AutoKaufenOhneZinsen";
 import { TITLE_TAG as GIRO_TITEL } from "@/pages/wissen/GirokontoOhneZinsen";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
