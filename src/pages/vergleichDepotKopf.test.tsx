@@ -228,6 +228,23 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
     });
   }
 
+  /* SEO117 (Elias 08.12.2026): Österreich zeigt den 8. Dezember (sichtbar und im Schema dateModified), die Schweiz bleibt beim Tag des Monats-Updates. */
+  for (const { name, Seite, pfad } of [
+    { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot" },
+    { name: "ETF-Sparplan", Seite: VergleichEtfSparplan, pfad: "/vergleich/etf-sparplan" },
+    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto" },
+    { name: "Edelmetalle", Seite: VergleichEdelmetalle, pfad: "/vergleich/edelmetalle" },
+    { name: "Krypto", Seite: VergleichKrypto, pfad: "/vergleich/krypto" },
+  ]) {
+    it(`Österreich ${name}: „Aktualisiert am“ und Schema dateModified tragen den 08.12.2026`, () => {
+      const { container } = zeige(Seite, `/at${pfad}`);
+      const text = (container.textContent ?? "").replace(/\u00a0/g, " ");
+      expect(text).toContain(`Aktualisiert am: ${datumLang("08.12.2026")}`);
+      expect(text).not.toContain(`Aktualisiert am: ${datumLang(UPDATE_TAG)}`);
+      expect(document.head.innerHTML).toContain("2026-12-08");
+    });
+  }
+
   it("Depot: die Unterzeile trägt den Monat des Dezember-Updates (SEO93-04), das Hauptwort steht vorn", () => {
     const { container } = zeige(VergleichDepot, "/vergleich/depot");
     expect(container.textContent).toContain(`Das beste Depot für Muslime ${UPDATE_MONAT}`);

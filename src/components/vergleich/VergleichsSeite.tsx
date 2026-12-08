@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import eliasAutor from "@/assets/elias-autor.webp";
 import Seo, { vergleichJsonLd } from "@/components/Seo";
 import { AUTOR_KASTEN, AutorName, datumLang } from "@/components/vergleich/AutorZeile";
-import { UPDATE_TAG } from "@/data/vergleichUpdate";
+import { AT_AKTUALISIERT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { beitragPfad, wissenBeitraege } from "@/data/wissenBeitraege";
 import {
   Accordion,
@@ -322,8 +322,9 @@ export const VergleichsSeite = ({
      Elias 01.12.2026 „warum November?“). Der ältere Datenstand der Anbieter bleibt ehrlich als eigener Satz sichtbar. */
   const tagZahl = (t: string) => t.split(".").reverse().join("");
   const standOhneEigenes = !/^\d{2}\.\d{2}\.\d{4}$/.test(stand) || tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
+  const aktualisiertLand = land === "de" ? aktualisiertDe : land === "at" ? AT_AKTUALISIERT[pfad] : undefined;
   const seitenStand =
-    land === "de" && aktualisiertDe && /^\d{2}\.\d{2}\.\d{4}$/.test(aktualisiertDe) && tagZahl(aktualisiertDe) > tagZahl(standOhneEigenes) ? aktualisiertDe : standOhneEigenes;
+    aktualisiertLand && /^\d{2}\.\d{2}\.\d{4}$/.test(aktualisiertLand) && tagZahl(aktualisiertLand) > tagZahl(standOhneEigenes) ? aktualisiertLand : standOhneEigenes;
   const datenStandSatz = stand !== seitenStand ? ` Anbieterdaten zuletzt geprüft am ${stand}.` : "";
   const quellenHinweis = land === "de" ? quellenHinweisDe : (eigeneListe?.quellenHinweis ?? "");
   /* Langer Quellenhinweis (Österreich Depot, rund 1.000 Zeichen): erster Satzteil sichtbar, der Rest aufklappbar. */

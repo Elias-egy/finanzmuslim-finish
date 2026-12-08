@@ -12,3 +12,16 @@
 export const UPDATE_TAG = "03.12.2026";
 /** „12/2026“ wie bei Finanzfluss. */
 export const UPDATE_MONAT = UPDATE_TAG.slice(3).replace(".", "/");
+
+/**
+ * SEO117 (Elias 08.12.2026): Tag der letzten inhaltlichen Änderung je Vergleich in Österreich (Pfad ohne Länderpräfix), wie `aktualisiert` bei den deutschen Seiten.
+ * Seit dem Release vom 03.12. haben sich in Österreich Reihenfolge (Methodik, Trading 212 raus) und Inhalt (FAQ „Wie entsteht die Reihenfolge?“) geändert.
+ * Gilt nur, wenn der Tag nach UPDATE_TAG liegt. Die Schweiz hat keinen Eintrag und bleibt unverändert.
+ */
+export const AT_AKTUALISIERT: Record<string, string> = {
+  "/vergleich/depot": "08.12.2026",
+  "/vergleich/etf-sparplan": "08.12.2026",
+  "/vergleich/girokonto": "08.12.2026",
+  "/vergleich/edelmetalle": "08.12.2026",
+  "/vergleich/krypto": "08.12.2026",
+};
