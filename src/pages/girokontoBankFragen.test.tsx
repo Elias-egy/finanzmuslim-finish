@@ -111,7 +111,7 @@ describe("Girokonto-Vergleich: Guthabenkonto und Schufa (SEO116)", () => {
   it("SEO117 R4: Abschnitt Schufa nennt „Konto trotz Schufa“ und „Bankkonto ohne Schufa“ wortgleich vor dem Basiskonto", () => {
     const c = zeige();
     const satz = [...c.querySelectorAll("p")].find((p) => nb(p.textContent).startsWith("Dann suchst du ein Konto trotz Schufa"))!;
-    expect(nb(satz.textContent)).toBe("Dann suchst du ein Konto trotz Schufa oder ein Bankkonto ohne Schufa-Abfrage. Ein Girokonto bekommst du in beiden Fällen.");
+    expect(nb(satz.textContent)).toBe("Dann suchst du ein Konto trotz Schufa, also ein Bankkonto ohne Schufa-Abfrage. Ein Girokonto bekommst du trotzdem.");
     expect(Boolean(c.querySelector("h2#schufa")!.compareDocumentPosition(satz) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
     expect(Boolean(satz.compareDocumentPosition(c.querySelector("h3#basiskonto")!) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
   });

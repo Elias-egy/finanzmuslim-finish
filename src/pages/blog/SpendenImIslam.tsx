@@ -119,9 +119,9 @@ export const FRAGEN: Frage[] = [
     // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Was ist Sadaqa?“ (steht als H2 schon da).
     frage: "Ist Spenden im Islam Pflicht?",
     antwort: [
-      // Fundstellen: (Folge 9, 00:02:00) Sadaqa freiwillig; (Folge 6, 00:01:41) Zakat Pflicht von Allah
-      `Die freiwillige Spende, die Sadaqa, ist nach einem Gelehrten keine Pflicht. Pflicht ist die Zakat.`,
-      // Fundstelle: (Folge 5, 00:00:14)
+      // Fundstellen: (Folge 6, 00:01:41) Zakat Pflicht von Allah; (Folge 9, 00:02:00) Sadaqa freiwillig; (Folge 5, 00:00:14) Gewissheit des Lohns.
+      // SEO117 R4 Prüfung: Reihenfolge gedreht, damit „sie“ im zweiten Satz die Sadaqa meint und nicht die Zakat.
+      `Pflicht ist die Zakat. Die freiwillige Spende, die Sadaqa, ist nach einem Gelehrten keine Pflicht.`,
       `Du gibst sie in der Gewissheit, dass Allah dich dafür vergilt.`,
     ],
   },
@@ -156,8 +156,10 @@ export const FRAGEN: Frage[] = [
     // SEO117 R4: Frage aus Googles „Ähnliche Fragen“ („Wo kann ich Spenden im Islam?“, Funnel-Landkarte Abschnitt 4), Wortstellung gerade gezogen; „moschee spenden“ (110).
     frage: "Wo kann ich im Islam spenden?",
     antwort: [
-      // Fundstellen wie die Tabelle „An wen?“: Sadaqa (Folge 25, Projekte trägt die Spende, nicht die Zakat); Zakat (Folge 6, 00:06:11 bis 00:06:17)
-      `Als Sadaqa darfst du nach einem Gelehrten auch an Projekte spenden, etwa an eine Moschee oder für Koranausgaben. Die Zakat geht an Arme und Bedürftige.`,
+      // Fundstellen: Sadaqa an eine Moschee (Hourani Transkript 27 „Alles, was du über Sadaqah wissen musst“, 00:31:26 „wenn du für eine Meshit etwas spenden möchtest,
+      // dann such dir eine Meshit aus, aus der wirklich was rauskommt“, 01:16:40); Zakat (Folge 6, 00:06:11 bis 00:06:17). SEO117 R4 Prüfung: „Koranausgaben“ hier gestrichen,
+      // dafür liegt für die Sadaqa kein eigener Satz vor (nur der Umkehrschluss aus Ep. 13 zum Zinsgeld).
+      `Als Sadaqa darfst du nach einem Gelehrten auch an Projekte spenden, etwa an eine Moschee, aus der wirklich etwas entsteht. Die Zakat geht an Arme und Bedürftige.`,
     ],
   },
   {

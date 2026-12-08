@@ -116,7 +116,7 @@ const PRODUKTE: { id: string; produkt: string; anbieter: string }[] = [
   { id: "klarna-3", produkt: "Klarna: Bezahle in 3 Raten", anbieter: "Klarna nennt es zinsfrei. Die erste Zahlung beim Versand, dann nach 30 und 60 Tagen. Keine Gebühren bei pünktlicher Zahlung." },
   { id: "klarna-rate", produkt: "Klarna: Ratenkauf", anbieter: "Bis zu 36 Raten. Klarna prüft deine Bonität, der Zinssatz steht in den AGB." },
   { id: "paypal-30", produkt: "PayPal: Bezahlung nach 30 Tagen", anbieter: "In den Bedingungen (Stand August 2025) steht keine Zinsbestimmung. PayPal prüft deine Kreditwürdigkeit." },
-  { id: "paypal-rate", produkt: "PayPal: Ratenzahlung", anbieter: "3, 6, 12 oder 24 Monate. Laut PayPal ist PayPal der Kreditgeber. Einzelne Händler bieten 0 % effektiven Jahreszins an." },
+  { id: "paypal-rate", produkt: "PayPal: Ratenzahlung", anbieter: "3, 6, 12 oder 24 Monate. PayPal ist dabei selbst der Kreditgeber. Einzelne Händler bieten 0 % effektiven Jahreszins an." },
   { id: "paypal-frist", produkt: "PayPal: Frist verlängern", anbieter: "Auf insgesamt 60 oder 84 Tage, gegen Gebühr. Die Höhe zeigt PayPal erst im Konto." },
 ];
 
@@ -469,7 +469,7 @@ const RatenzahlungHaram = () => (
         </div>
         <Fliesstext>
           <p>Bei Klarna kommt es darauf an, welchen Knopf du drückst. Entscheidest du dich für den Ratenkauf, prüft Klarna deine Bonität. Den Zinssatz findest du in den AGB.</p>
-          <p>Laut Klarna-AGB (Stand 16.09.2026) gilt beim Kauf auf Rechnung eine Frist von 30 Tagen ab Versand. Verspätungs- und Mahngebühren stehen in den AGB, prüf sie vorher.</p>
+          <p>Beim Kauf auf Rechnung gibt dir Klarna 30 Tage ab Versand (AGB, Stand 16.09.2026). Verspätungs- und Mahngebühren stehen in den AGB, prüf sie vorher.</p>
         </Fliesstext>
       </section>
 
@@ -477,7 +477,7 @@ const RatenzahlungHaram = () => (
         <H2 id={H.paypal.id}>{H.paypal.text}</H2>
         <Fliesstext>
           <p>
-            PayPal Ratenzahlung ohne Zinsen gibt es laut PayPal nur bei einzelnen Händlern: Sie bieten die Ratenzahlung mit 0 % effektivem Jahreszins an.
+            PayPal Ratenzahlung ohne Zinsen gibt es nur bei einzelnen Händlern: Sie bieten die Ratenzahlung mit 0 % effektivem Jahreszins an.
           </p>
           <p>Du schließt den Vertrag aber mit PayPal ab, und PayPal schreibt selbst, dass es dabei der Kreditgeber ist.</p>
           <p>Bei „Bezahlung nach 30 Tagen“ steht in den Bedingungen keine Zinsbestimmung.</p>

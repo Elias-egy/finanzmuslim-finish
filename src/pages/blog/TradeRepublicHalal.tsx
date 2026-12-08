@@ -367,13 +367,14 @@ const TradeRepublicHalal = () => (
         {/* B1 (Hebel 3, Antwort zuerst): der erste Absatz beantwortet die Zinsfrage mit Hauptwort, Zahl und dem Beleg von Trade Republic. */}
         <p data-antwort-zuerst="">
           {/* SEO117 R4: erster Satz beginnt wortgleich mit dem Hauptwort „Trade Republic halal“, ohne eigenes Halal-Urteil (M15); das Abschalten nur, wo die Zinsseite von Trade Republic es trägt. */}
+          {/* SEO117 R4 Prüfung A: kein „Auf der Zinsseite steht, dass …“ (memory kein-laut-anbieter); die Tatsache steht als Satz, die Zinsseite in Klammern als Quelle. */}
           {DATEN_AUSSAGEN.zinsenNurAufWunsch
-            ? "Trade Republic halal? Die Zinsen kannst du in der App deaktivieren. Auf der "
+            ? "Trade Republic halal? Die Zinsen kannst du in der App deaktivieren, sie laufen erst, wenn du sie selbst einschaltest ("
             : "Trade Republic halal? Wie Trade Republic Zinsen auf dein Guthaben zahlt, steht auf der "}
           <a href={TR_ZINS_QUELLE} target="_blank" rel="noopener noreferrer">
             Zinsseite von Trade Republic
           </a>
-          {DATEN_AUSSAGEN.zinsenNurAufWunsch ? " steht, dass Zinsen erst laufen, wenn du sie selbst einschaltest" : ""}. Dort kaufst du {trE.x} der {trE.y} Halal ETFs und Fonds aus unserem Vergleich.
+          {DATEN_AUSSAGEN.zinsenNurAufWunsch ? ")" : ""}. Dort kaufst du {trE.x} der {trE.y} Halal ETFs und Fonds aus unserem Vergleich.
         </p>
         {/* B3 (Prüfung 8, M2 und H4): gleich nach der Antwort der Weg zum Depot-Vergleich, mit Elias' freigegebenem Satz (Regelbuch seo-und-blog, „CTA-Text“);
             der Satz über den eigenen Text („Hier steht, was das für dich heißt.“) ist gestrichen. */}

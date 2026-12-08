@@ -148,7 +148,7 @@ const UnterDemRechner = () => (
           {nisabDaten.stand}).
         </li>
         <li>Wer unter dem Nisab liegt, zahlt keine Zakat.</li>
-        <li>Der Rechner rechnet in Euro, in Deutschland und Österreich gleich.</li>
+        <li>Der Rechner rechnet in Euro und gilt in Deutschland und Österreich gleich.</li>
       </ul>
     </div>
 
@@ -214,7 +214,7 @@ const UnterDemRechner = () => (
         Trag den Depotwert oben bei „Im Depot angelegt“ ein und wähl unter „Mehr Angaben“, wie du
         hältst. Mehr dazu steht in{" "}
         <TextLink to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto: So rechnest du</TextLink>. Wie du anlegst,
-        steht in <TextLink to="/blog/halal-investieren">Halal investieren 2026: islamkonform Geld anlegen</TextLink>.
+        steht in <TextLink to="/blog/halal-investieren">{beitragName("/blog/halal-investieren")}</TextLink>.
       </p>
       {/* SEO106 Prüfung Fund 1: Hinführung in Elias' freigegebenem Aufruf-Wortlaut (Regelbuch seo-und-blog, Gilt:
           „das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen“, SEO28, 02.11.). Der alte Satz
@@ -301,7 +301,7 @@ const Zakatrechner = () => (
             </p>
             {/* SEO117 R4: Brücke zum Girokonto als Satz mit Link (Funnel-Landkarte Abschnitt 5, memory ferne-themen-bruecke-zum-girokonto); kein zweiter Aufruf-Block. */}
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Auch dein Girokonto zählt mit. Ob es dabei ohne Zinsen arbeitet, prüfen die wenigsten. Konten ohne Zinsen zeigt der{" "}
+              Auch das Guthaben auf deinem Girokonto zählt mit. Ob dein Girokonto dabei ohne Zinsen arbeitet, prüfen die wenigsten. Girokonten ohne Zinsen zeigt der{" "}
               <TextLink to="/vergleich/girokonto">{ANKER_VERGLEICH["/vergleich/girokonto"]}</TextLink>.
             </p>
           </div>

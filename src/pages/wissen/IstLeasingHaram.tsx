@@ -251,8 +251,9 @@ export const FRAGEN: Frage[] = [
     // („Es gibt dieses islamische Leasing-Modell schon. Das nennt sich Auto-Abo.“) und 00:46:26 („ich kann nicht sagen, dass alle Autoabos … halal sind“).
     frage: "Gibt es in Deutschland Halal-Leasing?",
     antwort: [
-      "Nach einem Gelehrten gibt es das islamische Leasing-Modell schon, es heißt Auto-Abo. Der Anbieter zahlt alles rund ums Auto, du nur die Rate und den Sprit.",
-      "Nicht jedes Auto-Abo ist automatisch halal, lies im Vertrag nach, wer bei einem Schaden zahlt.",
+      // SEO117 R4 Prüfung: zweiter Satz nicht mehr wortgleich mit „Ist ein Auto-Abo halal?“, nah an 00:46:26 („weil ich nicht alle Verträge geprüft habe“) und 00:46:44 („die gibt es oft“).
+      "Ja. Das islamische Leasing-Modell heißt nach einem Gelehrten Auto-Abo, und das gibt es oft. Der Anbieter zahlt alles rund ums Auto, du nur die Rate und den Sprit.",
+      "Er hat nicht jeden Vertrag gelesen. Schau darum bei deinem Abo nach, wer bei einem Schaden zahlt.",
     ],
   },
   {

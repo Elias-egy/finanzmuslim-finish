@@ -251,11 +251,12 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
     expect(UPDATE_MONAT).toBe("12/2026");
   });
 
-  // SEO117 R4 (funnel-landkarte Rang 30): „depot eröffnen“ (2.400, KD 27) wortgleich vorn in der H2 des Ratgebers
-  it("Depot: H2 „Depot eröffnen: so gehst du vor“ mit dem Satz „Willst du ein Depot eröffnen …“", () => {
+  // SEO117 R4 Prüfung A: „depot eröffnen“ (2.400) gehört der geplanten Seite /blog/depot-eroeffnen (Writer-Entwurf), hier nur als Satz, nicht als H2 (Kannibalisierung)
+  it("Depot: H2 „So eröffnest du dein Depot“ ohne das Hauptwort der geplanten Seite, Satz „Willst du ein Depot eröffnen …“ bleibt", () => {
     const { container } = zeige(VergleichDepot, "/vergleich/depot");
     const h2 = container.querySelector("h2#depot-eroeffnen")!;
-    expect(h2.textContent).toBe("Depot eröffnen: so gehst du vor");
+    expect(h2.textContent).toBe("So eröffnest du dein Depot");
+    expect([...container.querySelectorAll("h2, h3")].some((h) => /^Depot eröffnen/i.test(h.textContent ?? ""))).toBe(false);
     expect(container.textContent).toContain("Willst du ein Depot eröffnen");
   });
 });

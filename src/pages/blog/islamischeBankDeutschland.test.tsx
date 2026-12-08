@@ -84,7 +84,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     // SEO117 R4 (funnel-landkarte Rang 11): Jahr im Title-Tag, H1 mit „wirklich“ (Title nicht gleich H1)
     expect(TITLE_TAG).toBe("Islamische Bank Deutschland 2026: Muss es die KT Bank sein?");
     expect(TITEL).toBe("Islamische Bank Deutschland 2026: Muss es wirklich die KT Bank sein?");
-    expect(nb(c.textContent)).toContain("Suchst du eine muslimische Bank in Deutschland, ist die KT Bank nach dieser Beschreibung die einzige.");
+    expect(nb(c.textContent)).toContain("Suchst du eine muslimische Bank in Deutschland, ist die KT Bank die einzige.");
     for (const t of [TITEL, TITLE_TAG, META]) {
       expect(t.startsWith("Islamische Bank Deutschland"), t).toBe(true);
       expect(t, t).not.toMatch(ANDERE_BANKEN);

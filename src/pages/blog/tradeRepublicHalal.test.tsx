@@ -121,7 +121,7 @@ describe("/blog/trade-republic-halal", () => {
     // Die Aussage zu den Zinsen im ersten Satz hängt am Link auf die Zinsseite von Trade Republic
     const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
     // SEO117 R4: die Aussage zum Abschalten steht ohne eigenes Halal-Urteil direkt hinter der Titelfrage, belegt durch die Zinsseite
-    expect(erster.textContent).toContain("Die Zinsen kannst du in der App deaktivieren. Auf der Zinsseite von Trade Republic steht, dass Zinsen erst laufen, wenn du sie selbst einschaltest");
+    expect(erster.textContent).toContain("Die Zinsen kannst du in der App deaktivieren, sie laufen erst, wenn du sie selbst einschaltest (Zinsseite von Trade Republic).");
     expect(erster.textContent!.length).toBeLessThan(300);
   });
 

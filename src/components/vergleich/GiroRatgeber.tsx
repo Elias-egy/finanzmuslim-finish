@@ -606,7 +606,7 @@ export const GiroRatgeber = ({
       </RText>
       {/* SEO117 R4 (funnel-landkarte Rang 5): „konto trotz schufa“ 590 und „bankkonto ohne schufa“ 480 wortgleich (Elias SEO117-15: andere Begriffe als Secondary,
           SEO117-20: „keine schlechte Idee mit ohne Schufa“); „girokonto ohne schufa“ steht in der FAQ, „guthabenkonto“ als H3 unten. */}
-      <RText>Dann suchst du ein Konto trotz Schufa oder ein Bankkonto ohne Schufa-Abfrage. Ein Girokonto bekommst du in beiden Fällen.</RText>
+      <RText>Dann suchst du ein Konto trotz Schufa, also ein Bankkonto ohne Schufa-Abfrage. Ein Girokonto bekommst du trotzdem.</RText>
       {/* SEO117 R1: „girokonto ohne schufa“ 1.600, KD 38 (Landkarte P4): steht als Frage in giroFragen (giroRatgeber.ts). */}
       <RH3 id="basiskonto">Dein Recht auf ein Basiskonto</RH3>
       <RText>

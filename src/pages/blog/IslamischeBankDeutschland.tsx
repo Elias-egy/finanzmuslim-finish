@@ -697,8 +697,8 @@ const IslamischeBankDeutschland = () => (
             Die KT Bank AG sitzt in Frankfurt am Main. Sie schreibt über sich: „
             {extern(KT_EINZIGE_QUELLE, "Als erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell")}“.
           </p>
-          {/* SEO117 R4 (funnel-landkarte Rang 11): Nebenwort „muslimische bank“ (70, KD 12), Aussage aus der Selbstbeschreibung oben (KT_EINZIGE_QUELLE), keine andere Bank. */}
-          <p>Suchst du eine muslimische Bank in Deutschland, ist die KT Bank nach dieser Beschreibung die einzige.</p>
+          {/* SEO117 R4 (funnel-landkarte Rang 11): Nebenwort „muslimische bank“ (70, KD 12), Aussage aus der Selbstbeschreibung oben (KT_EINZIGE_QUELLE), keine andere Bank. Prüfung A: ohne „nach dieser Beschreibung“ (memory kein-laut-anbieter, Elias SEO107-01 „Mach sie zur einzigen islamischen Bank“). */}
+          <p>Suchst du eine muslimische Bank in Deutschland, ist die KT Bank die einzige.</p>
           <p>
             {extern(KT_FILIALEN_QUELLE, "Filialen")} hat sie in {nennen([...KT_FILIALEN])}. {extern(KT_GIRO_QUELLE, "Das Girokonto")} kostet {geld(w(kt, "kontofuehrung"))} im Monat
             {DATEN_AUSSAGEN.ktOhneZinsUndDispo ? ", zahlt keine Guthabenzinsen und hat keinen Dispo" : ""}.

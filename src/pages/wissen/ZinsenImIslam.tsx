@@ -134,7 +134,7 @@ export const FRAGEN: Frage[] = [
     frage: "Warum darf man im Islam keine Zinsen zahlen?",
     antwort: [
       <>
-        Weil das Verbot nicht nur den trifft, der Zinsen nimmt. <ExternLink href={HADITH_MUSLIM}>Ein bekannter Bericht</ExternLink> nennt ausdrücklich auch den, der sie zahlt.
+        Weil das Verbot auch den trifft, der Zinsen zahlt. <ExternLink href={HADITH_MUSLIM}>Ein bekannter Bericht</ExternLink> nennt ausdrücklich beide, den, der sie nimmt, und den, der sie zahlt.
       </>,
       "Daraus leiten Gelehrte ab, dass auch das Mitwirken am Zinsvertrag zählt.",
     ],
@@ -160,7 +160,8 @@ export const FRAGEN: Frage[] = [
     // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Darf ich Zinsgeld an die Moschee spenden?“; Sätze wie vorher.
     frage: "Ist es im Islam erlaubt, Zinsen zu spenden?",
     antwort: [
-      "Weitergeben ja, aber nicht als Spende, für die du Lohn erwartest. Ehrenhafte Zwecke wie Moscheebau oder Korankopien werden nach verbreiteter Auffassung ausgeschlossen.",
+      // SEO117 R4 Prüfung: erster Satz nach Hourani Ep. 13, 00:11:02 („Man nimmt das und man gibt das weiter.“) und 00:11:27 („es gilt nicht als Sadaka für die Person“).
+      "Weitergeben ja, aber es zählt nach einem Gelehrten nicht als Sadaqa für dich. Ehrenhafte Zwecke wie Moscheebau oder Korankopien werden nach verbreiteter Auffassung ausgeschlossen.",
       "Üblich ist die Weitergabe an Bedürftige und für Verbrauchsgüter, etwa Essen und Trinken. Wichtig ist auch: Das Geld muss wirklich weitergegeben werden, es beiseitezulegen genügt nicht.",
       <>
         Was Sadaqa ist und wie viel du freiwillig gibst: <TL to="/blog/spenden-im-islam">{beitragName("/blog/spenden-im-islam")}</TL>

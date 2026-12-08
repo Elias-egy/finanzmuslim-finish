@@ -8,7 +8,8 @@ import nisabDaten from "@/data/nisab.json";
 import Zakatrechner from "@/pages/Zakatrechner";
 import { TITEL as NISAB_TITEL } from "@/pages/wissen/Nisab";
 import { TITLE_TAG as ZAKAT_AKTIEN_TITEL } from "@/pages/wissen/ZakatAufAktienEtfKrypto";
-import { TITLE_TAG as HALAL_INVESTIEREN_TITEL } from "@/pages/blog/HalalInvestieren";
+// SEO117 R4 Prüfung: Linktext auf /blog/halal-investieren aus dem Register wie auf Rendite-, Inflations-, Sparziel- und Auswanderungsrechner (rechnerSeo107).
+import { beitragName } from "@/data/wissenBeitraege";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 /* SEO106, Helfer D: /zakat-rechner für „zakat rechner“ (Semrush DE 1.300 Suchen, KD 9) und die ungültigen
@@ -147,7 +148,7 @@ describe("/zakat-rechner: Title, H1, Meta und Text (SEO106)", () => {
     // L35: Linktext gleich Titel der Zielseite (05-system.md Regel 27); die Titel kommen aus den Seiten selbst
     expect(links).toContainEqual(["/blog/nisab", NISAB_TITEL]);
     expect(links).toContainEqual(["/blog/zakat-auf-aktien-etf-krypto", ZAKAT_AKTIEN_TITEL]);
-    expect(links).toContainEqual(["/blog/halal-investieren", HALAL_INVESTIEREN_TITEL]);
+    expect(links).toContainEqual(["/blog/halal-investieren", beitragName("/blog/halal-investieren")]);
     expect(links).toContainEqual(["/vergleich/depot", ANKER_VERGLEICH["/vergleich/depot"]]);
     expect(links).toContainEqual(["/vergleich/depot", "Zum Depot-Vergleich"]);
   });

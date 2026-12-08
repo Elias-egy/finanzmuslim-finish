@@ -84,7 +84,7 @@ export const BANK_ZINS_ZEILEN: { bank: string; wert: string }[] = [
   { bank: "Hamburger Sparkasse", wert: "keine", traegt: /keine Guthabenverzinsung/.test(belegVon("hamburger-sparkasse-haspajoker")) },
   {
     bank: "Berliner Volksbank",
-    wert: "über 30 Jahre keine, von 18 bis 30 nur, wenn du Mitglied wirst",
+    wert: "über 30: keine, von 18 bis 30 nur, wenn du Mitglied wirst",
     traegt: /über 30 Jahre, gibt es keine Guthabenverzinsung/.test(belegVon("berliner-volksbank-girokonto")) && /wenn sie bei uns Mitglied werden/.test(belegVon("berliner-volksbank-girokonto")),
   },
   { bank: "DKB", wert: "0 %", traegt: /Girokonto[^.]*0,00% p\. a\./.test(belegVon("dkb-girokonto")) },
@@ -511,7 +511,7 @@ const GirokontoOhneZinsen = () => (
             <H3 id={H3_BANK_ZINS.id}>{H3_BANK_ZINS.text}</H3>
             <Fliesstext>
               <p>Die Hamburger Sparkasse und die DKB zahlen keine Zinsen aufs Girokonto, die ING nur auf dem Extra-Konto.</p>
-              <p>Bei der Berliner Volksbank gibt es über 30 Jahre keine Guthabenzinsen, von 18 bis 30 nur als Mitglied.</p>
+              <p>Bist du über 30, zahlt die Berliner Volksbank keine Guthabenzinsen, von 18 bis 30 nur Mitgliedern.</p>
             </Fliesstext>
           </>
         )}

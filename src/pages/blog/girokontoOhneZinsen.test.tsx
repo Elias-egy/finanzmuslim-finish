@@ -346,7 +346,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     expect(BANK_ZINS_ZEILEN.map((z) => z.bank)).toEqual(["Hamburger Sparkasse", "Berliner Volksbank", "DKB", "ING", "Trade Republic"]);
     const t = nb(h3.closest("section")!.textContent);
     expect(t).toContain("Die Hamburger Sparkasse und die DKB zahlen keine Zinsen aufs Girokonto, die ING nur auf dem Extra-Konto.");
-    expect(t).toContain("Bei der Berliner Volksbank gibt es über 30 Jahre keine Guthabenzinsen, von 18 bis 30 nur als Mitglied.");
+    expect(t).toContain("Bist du über 30, zahlt die Berliner Volksbank keine Guthabenzinsen, von 18 bis 30 nur Mitgliedern.");
     expect(nb(h3.nextElementSibling!.querySelector("p")!.textContent).length).toBeLessThan(300);
     expect(nb(c.textContent)).not.toMatch(/laut (der |den )?(Bank|Banken|Anbieter)/);
   });
