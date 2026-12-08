@@ -42,6 +42,8 @@ import {
   geschaeftsSieger,
   geschaeftsTop,
   geschaeftsWasPasst,
+  geschaeftsJeSuche,
+  geschaeftsGmbhKostenlos,
   kontoText,
   nachteil,
   siegerMerkmale,
@@ -199,7 +201,8 @@ export const GeschaeftsRatgeber = ({
         Ob du eins brauchst, hängt an deiner Rechtsform, ob als Konto für Selbstständige, als Kleinunternehmer, mit Kleingewerbe, mit
         Nebengewerbe oder als Gründer. So sieht es für die häufigsten aus.
       </RText>
-      <RH3 id="freiberufler-einzelunternehmer">Freiberufler und Einzelunternehmer</RH3>
+      {/* SEO117 R5: „geschäftskonto selbstständige“ (140, Growth Actions) und „selbstständige und freiberufler“ (On Page SEO Checker, Semantik). */}
+      <RH3 id="freiberufler-einzelunternehmer">Geschäftskonto Selbstständige und Freiberufler</RH3>
       <RText>
         Ein Geschäftskonto für Selbstständige ist keine Pflicht. Viele Banken verbieten in ihren Bedingungen aber, ein privates
         Konto geschäftlich zu nutzen. Lies dort nach, bevor du loslegst.
@@ -209,11 +212,23 @@ export const GeschaeftsRatgeber = ({
         wird einfacher.
       </RText>
       <RText>
-        Viele starten mit einem kostenlosen Geschäftskonto und wechseln später, wenn das Geschäft wächst.
+        Viele starten mit einem kostenlosen Geschäftskonto und wechseln später, wenn das Geschäft wächst. Ein kostenloses Konto für
+        Selbstständige ohne Zinsen findest du unten in der Tabelle zum kostenlosen Geschäftskonto.
       </RText>
       <RText>
         In unserem Vergleich nehmen {geschaeftsFuerFreiberufler} Konten Freiberufler und {geschaeftsFuerGewerbe} Konten ein
         Gewerbe.
+      </RText>
+      {/* SEO117 R5: „günstiges geschäftskonto für kleinunternehmer“ (70) und „kostenloses geschäftskonto kleinunternehmer“ (480, Zeile in der Tabelle unten).
+          Quelle Kleinunternehmer: https://www.gesetze-im-internet.de/ustg_1980/__19.html (§ 19 UStG „Besteuerung der Kleinunternehmer“), gelesen 08.12.2026. */}
+      <RH3 id="kleinunternehmer">Günstiges Geschäftskonto für Kleinunternehmer</RH3>
+      <RText>
+        Kleinunternehmer ist keine Rechtsform, sondern eine Regel im Umsatzsteuergesetz für kleine Umsätze (§ 19 UStG). Du bist
+        also Freiberufler oder hast ein Gewerbe, und es gelten dieselben Konten wie oben.
+      </RText>
+      <RText>
+        Bei wenig Umsatz reicht meist ein Konto mit 0 € Kontoführung. Welches vorn liegt, steht in der Tabelle zum kostenlosen
+        Geschäftskonto.
       </RText>
       <RH3 id="gbr">GbR</RH3>
       <RText>
@@ -230,6 +245,13 @@ export const GeschaeftsRatgeber = ({
         Erst danach darf die Gesellschaft zur Eintragung angemeldet werden. Als UG oder GmbH eröffnen kannst du bei{" "}
         {geschaeftsFuerKapital} der {geschaeftsAnzahl} Konten.
       </RText>
+      {/* SEO117 R5: „kostenloses gmbh konto“ (90). Zahl und Name aus den Daten (`geschaeftsGmbhKostenlos`). */}
+      {geschaeftsGmbhKostenlos.length > 0 && (
+        <RText>
+          Ein kostenloses GmbH Konto ohne Zinsen, ohne Dispo ab Start und mit Karte ohne Kredit gibt es bei{" "}
+          {geschaeftsGmbhKostenlos.length} Konten. Vorn liegt {geschaeftsName(geschaeftsGmbhKostenlos[0])}.
+        </RText>
+      )}
 
       <RH2 id="konten-im-test">Konten im Test: Welches Geschäftskonto passt zu Muslimen?</RH2>
       <RText>
@@ -311,11 +333,32 @@ export const GeschaeftsRatgeber = ({
             Ein Geschäftskonto kostenlos führen, also ohne monatliche Kontoführungsgebühr, kannst du bei {geschaeftsKostenlos.length} Konten ohne Zinsen.
             Zusätzliche Gebühren kommen je nach Konto für Buchungen, Bargeld und weitere Karten dazu.
           </RText>
+          {/* SEO117 R5 (Growth Actions): „kostenloses geschäftskonto vergleich“ (210) in der Unterschrift, „geschäftskonto ohne gebühren“ (260),
+              „geschäftskonto kostenfrei“ (110), „kostenloses business konto“ (260) im Text. */}
           <RTabelle
-            unterschrift="Kostenlose Geschäftskonten ohne Zinsen und ohne Kontoführungsgebühr"
+            unterschrift="Kostenloses Geschäftskonto Vergleich: Konten ohne Zinsen und ohne Kontoführungsgebühr"
             kopf={["Konto", "Buchungen", "Debitkarte", "Unterkonten", "Für"]}
             zeilen={geschaeftsKostenlos.map((a) => [geschaeftsName(a), wert(a, "buchungen"), wert(a, "debitkarte"), wert(a, "unterkonten"), fuerWen(a)])}
           />
+          <RText>
+            Suchst du ein Geschäftskonto ohne Gebühren, schau neben der Kontoführung auf Buchungen und Bargeld. Ein Geschäftskonto
+            kostenfrei zu führen klappt, wenn du wenig Bargeld einzahlst und keine Karten für Mitarbeiter brauchst.
+          </RText>
+          <RText>
+            Ob die Bank es kostenloses Business Konto oder Firmenkonto nennt, zählt dasselbe: 0 € im Monat und kein Zins auf dem
+            Guthaben.
+          </RText>
+          {geschaeftsJeSuche.length > 0 && (
+            <>
+              <RH3 id="konto-je-suche">Das Konto vorn je Suche</RH3>
+              <RText>Je Suche steht hier das erste Konto ohne Zinsen, ohne Dispo ab Start und mit Karte ohne Kredit.</RText>
+              <RTabelle
+                unterschrift="Das Geschäftskonto vorn je Suche, nur Konten ohne Zinsen"
+                kopf={["Du suchst", "Vorn im Vergleich", "Kontoführung"]}
+                zeilen={geschaeftsJeSuche.map(({ suche, a }) => [suche, geschaeftsName(a), wert(a, "kontofuehrung")])}
+              />
+            </>
+          )}
         </>
       )}
 
@@ -419,6 +462,10 @@ export const GeschaeftsRatgeber = ({
       <RText>
         Als Freiberufler reicht oft deine Steuernummer, mit Gewerbe die Gewerbeanmeldung. Eine GmbH oder UG zeigt den
         Gesellschaftsvertrag und später den Auszug aus dem Handelsregister. Nicht jedes Konto nimmt jede Rechtsform.
+      </RText>
+      {/* SEO117 R5: „geschäftskonto eröffnen kostenlos“ (590). Der Filter „Kontoführung kostenlos“ steht im Vergleich oben (FILTER in VergleichGeschaeftskonto). */}
+      <RText>
+        Willst du ein Geschäftskonto eröffnen, kostenlos im Monat, wähle oben den Filter „Kontoführung kostenlos“.
       </RText>
       <RListe
         punkte={[

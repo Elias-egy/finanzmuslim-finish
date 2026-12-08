@@ -316,11 +316,12 @@ const SpendenImIslam = () => (
                 // Fundstellen: Sadaqa (Folge 9, 00:02:00); Zakat (Folge 17, 00:55:54 und Folge 7, 00:05:13)
                 werte: ["Keine feste Vorgabe", `${SATZ_TEXT} ab dem Nisab`],
               },
-              // Fundstellen: Zakat (Folge 6, 00:06:11 bis 00:06:17); Sadaqa (Folge 25, Projekte trägt die Spende, nicht die Zakat)
+              // Fundstellen: Zakat (Folge 6, 00:06:11 bis 00:06:17); Sadaqa an eine Moschee (Transkript 27, 00:31:26 und 01:16:40). SEO117 Runde 5 (pruefung-runde4b.md, Offen):
+              // „Koranausgaben“ gestrichen, dafür steht in Transkript 25 kein Satz; für Koranausgaben gibt es nur den Satz zum Zinsgeld (Folge 13), nicht zur Sadaqa.
               {
                 schluessel: "empfaenger",
                 merkmal: "An wen?",
-                werte: ["Auch Projekte wie Moschee und Koranausgaben", "Arme und Bedürftige, wenn kein Staat sie organisiert"],
+                werte: ["Auch Projekte wie eine Moschee", "Arme und Bedürftige, wenn kein Staat sie organisiert"],
               },
             ]}
             quelle={

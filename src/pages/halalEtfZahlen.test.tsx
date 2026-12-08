@@ -11,7 +11,8 @@ import { DEPOT_AUFRUF_ZIEL, SELBSTTEST_TEXT, selbsttestTitel } from "@/component
 import { TOP3_ZIEL } from "@/config/top3Ziel";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
-import { ANTWORT_ZUERST, GESAMT_DE, TITEL, TITLE_TAG, VORN_SATZ, fotoAdresse } from "./blog/HalalEtf";
+import { ANTWORT_ZUERST, GESAMT_DE, MATRIX_DEPOTS, TITEL, TITLE_TAG, VORN_SATZ, fotoAdresse, matrixZelle } from "./blog/HalalEtf";
+import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 
 /** Liegt das Foto wirklich im Ordner public? (D11: ein Eintrag greift nur, wenn die Datei da ist.) */
 const zahlWortTest = (n: number) => ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"][n];
@@ -203,6 +204,8 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
       "welcher-passt",
       // SEO117 Runde 3 (wettbewerb-runde3.md, halal etf Punkte 3 und 4): zwei neue H2.
       "halal-etf-sparplan",
+      // SEO117 Runde 5 (messung-runde3.md, ISIN-Broker-Matrix)
+      "etf-bei-welchem-depot",
       "was-macht-gute-halal-etfs-aus",
       "vorteile-und-nachteile",
       "sind-etfs-halal",
@@ -651,7 +654,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     // die Aussage in der Frage nennt genau die ETFs mit Beleg, und das sind nur iShares-ETFs
     const frage = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((h) => h.textContent === "Muss ich die Erträge eines Halal ETFs reinigen?")!;
     const antwort = frage.nextElementSibling!.textContent ?? "";
-    expect(antwort).toContain("spendet ihn laut Verkaufsprospekt der Fonds.");
+    expect(antwort).toContain("spendet ihn der Fonds selbst, das steht im Verkaufsprospekt.");
     const zahlWort = ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht"][mitBeleg.length];
     expect(antwort).toContain(`Bei den ${zahlWort} iShares-ETFs dieser Liste`);
     expect(mitBeleg.every((e) => e.name.startsWith("iShares"))).toBe(true);
@@ -715,5 +718,37 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
       })
       .find((k) => k["@type"] === "BreadcrumbList")!.itemListElement.map((i: { name: string }) => i.name);
     expect(stufen).toEqual(["Start", "Blog", "Halal ETF", TITEL]);
+  });
+
+  // SEO117 Runde 5 (Vault data/seo/seo117/messung-runde3.md, ChatGPT P1): ISIN-Broker-Matrix nur aus belegten Daten.
+  it("Runde 5: Matrix ETF und Depot mit ISIN, jede Zelle aus anlagenKaufbar.ts oder sparplanBei, Antwort im ersten Satz", () => {
+    const c = zeige();
+    const tabelle = c.querySelector("[data-matrix] table")!;
+    expect(tabelle).not.toBeNull();
+    const kopf = [...tabelle.querySelectorAll("thead th")].map((th) => th.textContent?.trim());
+    expect(kopf.slice(1)).toEqual(MATRIX_DEPOTS);
+    expect(MATRIX_DEPOTS).toContain("Trade Republic");
+    const zeilen = [...tabelle.querySelectorAll("tbody tr")];
+    expect(zeilen.length).toBe(etfListe.length);
+    etfListe.forEach((e, i) => {
+      const zellen = [...zeilen[i].querySelectorAll("td")].map((td) => td.textContent?.trim());
+      expect(zeilen[i].textContent).toContain(e.isin);
+      MATRIX_DEPOTS.forEach((d, j) => {
+        const z = matrixZelle(e, d);
+        expect(zellen[j]).toBe(z);
+        const k = ANLAGEN_KAUFBAR[e.isin];
+        if (z === "Kauf") expect(kaufbarBei(e.isin)).toContain(d);
+        if (z === "nein") expect(k.nichtImAngebot).toContain(d);
+        if (z === "Sparplan") expect(e.sparplanBei.some((s) => s === d || (d === "Scalable Capital" && s.startsWith("Scalable")))).toBe(true);
+        if (z === "offen") {
+          expect(kaufbarBei(e.isin)).not.toContain(d);
+          expect(k?.nichtImAngebot ?? []).not.toContain(d);
+        }
+      });
+    });
+    const antwort = c.querySelector("[data-matrix-antwort]")!.textContent ?? "";
+    expect(antwort).toMatch(/führ(t|en) alle sieben ETFs dieser Liste\./);
+    // memory kein-laut-anbieter (SEO113-01): kein „laut“ im sichtbaren Text dieses Beitrags
+    expect(c.textContent).not.toMatch(/\blaut\b/i);
   });
 });

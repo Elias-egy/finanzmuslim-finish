@@ -1,8 +1,7 @@
 import Seo from "@/components/Seo";
 import { BIO, ExternLink, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
-  Base44Aufruf,
   Base44AufrufRechts,
   Base44Inhalt,
   Base44Kopf,
@@ -10,9 +9,7 @@ import {
   Base44Seite,
   Base44Titelbild,
   PartnerHinweis,
-  SELBSTTEST_TEXT,
   type InhaltEintrag,
-  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
@@ -20,6 +17,8 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { IlluErbeStufen } from "@/components/illu";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { GIRO_ENDE } from "@/pages/blog/aufrufEnde";
+import { GiroBruecke } from "@/pages/blog/GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("erbe");
 
@@ -48,15 +47,11 @@ const TABELLE_KLASSE =
 /* Daten                                                               */
 /* ------------------------------------------------------------------ */
 
-const nr1 = topDrei()[0];
-const NR_EINS = nr1.anbieter;
-const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
-
 /** Aussagen, die fest im Text stehen und nur gelten, solange die Daten sie tragen (Test erbe.test.tsx). */
 export const DATEN_AUSSAGEN = {
-  /** Die Nr. 1 des Depot-Vergleichs hat Partnerlink (Block 3, Karte rechts, Schluss) */
-  nrEinsMitLink: Boolean(NR_EINS.link),
-  /** Absatz zum Depot und Block 3 nennen die Zahl der Depots im Vergleich */
+  /** Platz 1 der Girokonten hat Partnerlink (Block nach der Brücke, Karte rechts, Schluss), SEO117 Runde 5 */
+  giroEinsMitLink: GIRO_ENDE.aufruf.partner,
+  /** Der Absatz zum Depot im Einstieg nennt die Zahl der Depots im Vergleich */
   depotZahlDa: depotAnzahl > 0 && depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
 };
 
@@ -240,12 +235,15 @@ const graph = () => ({
   ],
 });
 
-const SCHLUSS = {
-  titel: `Dein erstes Halal-Depot ohne Zinsen aufs Guthaben: mein Platz 1 unter ${depotAnzahl} Depots`,
-  knopfText: "Ich möchte starten",
-  ziel: NR_EINS.link!,
-  partner: true,
-};
+/**
+ * SEO117 Runde 5 (pruefung-runde4b.md, Offen „Brücken laut Landkarte Abschnitt 5“; memory ferne-themen-bruecke-zum-girokonto, Elias SEO116-09; funnel-landkarte.md
+ * Abschnitt 5: Erbe → Girokonto): Erbe ist fern vom Abschluss. Die Brücke steht im Lesefluss unter „Was regelst du zu Lebzeiten?“, wo der Leser
+ * seine Konten aufschreibt; danach der eine Aufruf im Text (Platz 1 der Girokonten). Karte rechts und Schluss führen zum Platz 1 des Girokonto-Vergleichs (aufrufEnde.ts).
+ * Die drei Depot-Blöcke (Top 3, Selbsttest, Platz 1 Depot) sind weg, höchstens ein Aufruf in der Mitte (SEO116-04); der Depot-Vergleich bleibt als Textlink im Einstieg.
+ */
+const SCHLUSS = GIRO_ENDE.aufruf;
+const GIRO_NR_EINS = GIRO_ENDE.anbieter;
+const GIRO_NR_EINS_LOGO = GIRO_ENDE.logo;
 
 /* ------------------------------------------------------------------ */
 /* Seite                                                               */
@@ -267,8 +265,8 @@ const Erbe = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
-      schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...SCHLUSS} logo={GIRO_NR_EINS_LOGO} />}
+      schluss={<Base44Schluss {...SCHLUSS} anbieter={GIRO_NR_EINS.name} logo={GIRO_NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl, unter 300 Zeichen. */}
@@ -293,9 +291,6 @@ const Erbe = () => (
           </ul>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-vorn" />
 
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
@@ -343,7 +338,7 @@ const Erbe = () => (
           />
         </div>
         <Fliesstext>
-          <p>In diesem Fall hat die Tochter am meisten bekommen. Welcher Anteil in welcher Lage gilt, steht laut diesem Gelehrten in der Weisheit von Allah.</p>
+          <p>In diesem Fall hat die Tochter am meisten bekommen. Welcher Anteil in welcher Lage gilt, steht nach diesem Gelehrten in der Weisheit von Allah.</p>
           <p>Die häufigsten Anteile stehen in der Übersicht darunter.</p>
           <p>Sie deckt den Normalfall ab: eine Familie mit Ehepartner, Kindern und gegebenenfalls lebenden Eltern. Sie ist bewusst vereinfacht und ersetzt keine Einzelfallprüfung.</p>
         </Fliesstext>
@@ -360,9 +355,6 @@ const Erbe = () => (
           <p>Deshalb kommen die meisten Familien mit den Zeilen oben aus, und erst wenn eine der nahen Stellen leer bleibt, wird es kompliziert.</p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 2 (Regel 15 b): Selbsttest, nach der Erklärung der Anteile. */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.doppelt.id}>{H.doppelt.text}</H2>
@@ -393,7 +385,7 @@ const Erbe = () => (
         <Fliesstext>
           <p>Ein wichtiger Hadith: Der Prophet sagte, kein Testament an Haupterben. Haupterben sind vom Testament ausgeschlossen.</p>
           <p>Das Testament betrifft also Menschen oder Einrichtungen, die ohnehin nichts erben würden, und umfasst bis zu einem Drittel der Erbmasse.</p>
-          <p>Im Testament sollte man laut ihm auflisten, ob man Schulden und Forderungen hat und ob noch Zakat offen ist.</p>
+          <p>Im Testament sollte man nach ihm auflisten, ob man Schulden und Forderungen hat und ob noch Zakat offen ist.</p>
           <p>Er schlägt vor, den Stichtag der Zakat zu nennen, damit die Hinterbliebenen nachsehen können, ob sie bezahlt wurde.</p>
           <p>Stirbt jemand krank über den Stichtag hinweg und konnte die Zakat nicht zahlen, sollen die Hinterbliebenen sie zahlen.</p>
           <p>Zur Form: Ein handschriftliches Testament muss vollständig von dir selbst geschrieben und unterschrieben sein. Ort und Datum sollen darin stehen.</p>
@@ -418,19 +410,15 @@ const Erbe = () => (
             Wie Zakat bei einem Depot gerechnet wird, steht unter <TL to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto</TL>. Zur Absicherung der Familie lies <TL to="/blog/sind-versicherungen-haram">Sind Versicherungen haram?</TL>
           </p>
         </Fliesstext>
+        {/* SEO117 Runde 5: Brücke vom Aufräumen der Konten zum Zinsproblem im eigenen Girokonto (Elias SEO116-09), danach der eine Aufruf im Text. */}
+        <GiroBruecke>
+          <p>Ganz oben auf deiner Liste steht fast immer ein Girokonto. Was auf diesem Girokonto jeden Tag passiert, schauen sich die wenigsten an, bevor sie es weitergeben.</p>
+          <p>
+            Dabei arbeiten viele Muslime über ihr eigenes Girokonto tagtäglich mit Zinsen, ohne es zu wissen. Ein eingeräumter Dispo oder Zinsen aufs Guthaben reichen schon. Ändern kannst du das
+            heute, mit einem kurzen Check und zehn Minuten Wechsel.
+          </p>
+        </GiroBruecke>
       </section>
-
-      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du ohne Zinsen.`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <PartnerHinweis />
 

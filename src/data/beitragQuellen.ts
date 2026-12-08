@@ -98,6 +98,28 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },
     { aussage: "Das Guthaben auf dem Verrechnungskonto von tradegate.direct wird nicht verzinst, so teilt es der Support schriftlich mit", quelle: "Dokumente von tradegate.direct", url: "https://tradegate.direct/?showDocuments=true", stand: "21.09.2026" },
   ],
+  // SEO117 R5 (08.12.2026): /blog/depot-eroeffnen, Zinsen je Depot wie auf /blog/trade-republic-alternative.
+  "depot-eroeffnen": [
+    { aussage: "Urteil des Gelehrten zu Zinsen auf dem Guthaben und zu Krediten des Brokers (Margin)", quelle: H },
+    { aussage: "Guthabenzins 0,00 Prozent auf dem Verrechnungskonto bei S Broker", quelle: "Preisübersicht von S Broker", url: "https://www.sbroker.de/handel/preisuebersicht", stand: "19.09.2026" },
+    { aussage: "Guthabenzins 0,00 Prozent im Jahr beim Depot der flatex Bank", quelle: "Formular der flatex Bank zu den Zinsen", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "20.09.2026" },
+    { aussage: "Zinsen gibt es bei Smartbroker+ nur auf dem Zinskonto, das du eigens eröffnen müsstest", quelle: "Konditionen von Smartbroker+", url: "https://www.smartbrokerplus.de/de-de/konditionen/", stand: "20.09.2026" },
+    { aussage: "Guthabenzins 0 Prozent auf den Verrechnungskonten bei Scalable Capital", quelle: "Zinsübersicht von Scalable Capital", url: "https://de.scalable.capital/zinsuebersicht", stand: "28.09.2026" },
+    { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },
+    { aussage: "Bei Trade Republic laufen Zinsen erst nach dem Einschalten", quelle: "Zinsseite von Trade Republic", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
+    { aussage: "Sparer-Pauschbetrag von 1.000 Euro im Jahr", quelle: "§ 20 Absatz 9 Einkommensteuergesetz", url: "https://www.gesetze-im-internet.de/estg/__20.html", stand: "08.12.2026" },
+  ],
+  // SEO117 R5 (08.12.2026): /blog/kinderdepot, Seiten der Anbieter zum Kinderdepot per curl gelesen (Vault data/seo/seo117/writer/belege, r5/belege).
+  "kinderdepot": [
+    { aussage: "Kinderdepot bei flatex: beide Eltern brauchen ein eigenes flatex Depot, Geburtsurkunde, Zustimmung beider Eltern, ein Kinderdepot je Kind, Aktien, ETFs, Fonds und Anleihen", quelle: "Seite von flatex zum Kinderdepot", url: "https://www.flatex.de/kinderdepot/", stand: "08.12.2026" },
+    { aussage: "Guthabenzins 0,00 Prozent auf dem Cash-Konto bei flatex", quelle: "Preis- und Leistungsverzeichnis von flatex, gültig ab 20.11.2026", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "08.12.2026" },
+    { aussage: "Kinderdepot bei Scalable Capital: zuerst ein Konto für alle Sorgeberechtigten, Sparplanausführung 0 Euro, Sparpaten, Tagesgeld und Festgeld als eigene Konten", quelle: "Seite von Scalable Capital zum Kinderdepot", url: "https://de.scalable.capital/kinderkonto", stand: "08.12.2026" },
+    { aussage: "Guthabenzins 0 Prozent auf den Verrechnungskonten bei Scalable Capital", quelle: "Zinsübersicht von Scalable Capital", url: "https://de.scalable.capital/zinsuebersicht", stand: "08.12.2026" },
+    { aussage: "Kinderdepot bei Traders Place: Sorgeberechtigte eröffnen online, Depot 0 Euro, Order bis 500 Euro 0,95 Euro, Kinder sehen ihr Depot und führen eine Watchlist", quelle: "Seite von Traders Place zum Kinderdepot", url: "https://tradersplace.de/angebot/uebersicht/kinderdepot", stand: "08.12.2026" },
+    { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "08.12.2026" },
+    { aussage: "Grundfreibetrag von 12.348 Euro ab dem Jahr 2026 (§ 32a Absatz 1), Sparer-Pauschbetrag von 1.000 Euro im Jahr (§ 20 Absatz 9)", quelle: "Einkommensteuergesetz", url: "https://www.gesetze-im-internet.de/estg/__32a.html", stand: "08.12.2026" },
+    { aussage: "Volljährig mit 18, elterliche Sorge nur für das minderjährige Kind", quelle: "§ 2 und § 1626 Bürgerliches Gesetzbuch", url: "https://www.gesetze-im-internet.de/bgb/__1626.html", stand: "08.12.2026" },
+  ],
   "trade-republic-depotuebertrag": [
     { aussage: "Sparpläne und Limit-Orders im alten Depot beenden, bevor die Wertpapiere übertragen werden", quelle: "Ratgeber von Finanztip zum Depotübertrag von Trade Republic", url: "https://www.finanztip.de/wertpapierdepot/depotwechsel/depotuebertrag-trade-republic/", stand: "15.01.2026" },
     { aussage: "Die meisten Banken und Broker nehmen nur Wertpapiere an, die bei ihnen handelbar sind", quelle: "Ratgeber von Finanztip zum Depotwechsel", url: "https://www.finanztip.de/wertpapierdepot/depotwechsel/", stand: "10.12.2025" },
@@ -152,7 +174,10 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Urteil des Gelehrten zu Gold als Ribaware, Übergabe (Qabd), Online-Kauf und Altgold", quelle: H },
     { aussage: "Shariah-Zertifikat für die Gold-ETCs von Royal Mint und Invesco", quelle: "Shariah-Zertifikat von Amanie Advisors zum Invesco Physical Gold ETC", url: "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/fund/ssb-certificate/invesco-physical-gold-and-silver-etc_ssb-certficate_en_2025.pdf", stand: "06.12.2026" },
     { aussage: "Prüfbericht zu den WisdomTree-Gold-ETCs und zur Abwicklung nach zwei Tagen", quelle: "Prüfbericht des Al-Qalam Shariah Panel vom 22.06.2026", url: "https://www.wisdomtree.eu/-/media/eu-media-files/other-documents/regulatory/sharia-compliant-certificate.pdf", stand: "06.12.2026" },
-    { aussage: "Steuerfreiheit von Gold-Wertpapieren mit Lieferanspruch", quelle: "Bundesfinanzhof, Urteil VIII R 7/17 vom 16.06.2020" },
+    { aussage: "Steuerfreiheit von Gold-Wertpapieren mit Lieferanspruch nach einem Jahr, auch bei einem Gold-ETC mit Wahl auf Geld, im Anschluss an das Xetra-Gold-Urteil VIII R 35/14 vom 12.05.2015", quelle: "Bundesfinanzhof, Urteil VIII R 7/17 vom 16.06.2020", url: "https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE202010206/", stand: "08.12.2026" },
+    /* SEO117 Runde 5: Rechtsform des Gold-ETC (Schuldverschreibung, Emittent) und Sondervermögen beim ETF. */
+    { aussage: "Royal-Mint-ETC: Schuldverschreibung der HANetf ETC Securities plc, Gold den Anlegern zugeordnet, Einlösung in Barren und Münzen bei der Royal Mint", quelle: "Produktseite des Royal Mint Responsibly Sourced Physical Gold ETC bei HANetf", url: "https://hanetf.com/de/fund/rmau-the-royal-mint-responsibly-sourced-physical-gold-etc/", stand: "08.12.2026" },
+    { aussage: "Ein ETF ist Sondervermögen, getrennt vom Vermögen der Fondsgesellschaft", quelle: "§ 92 Kapitalanlagegesetzbuch", url: "https://www.gesetze-im-internet.de/kagb/__92.html", stand: "08.12.2026" },
     { aussage: "Prüfung des Gold- und Silbersparplans nach AAOIFI-Kriterien", quelle: "Seite Gold Dinar von INAIA", url: "https://www.inaia.finance/en/gold-dinar/", stand: "06.12.2026" },
     /* SEO117 Runde 3: Rate ab 25 € in der Tabelle „Wo und wie kann ich halal Gold kaufen?“ und in der Frage „Ab wie viel Euro“. */
     { aussage: "INAIA: Sparpläne auf Gold und Silber ab 25 € im Monat", quelle: "Seite zu den Sparplänen von INAIA", url: "https://www.inaia.finance/de/sparplan/", stand: "08.12.2026" },

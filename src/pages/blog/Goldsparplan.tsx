@@ -469,6 +469,11 @@ const Goldsparplan = () => (
             Ein Beispiel ist der <TL to={`/halal-anlagen/${RM.slug}`}>{RM.name}</TL>. Sein Gold liegt im Tresor der Royal Mint in Wales und nicht bei einer Bank.
           </p>
           <p>Viele sagen Gold-ETF. Die Produkte in meiner Liste sind Gold-ETCs, dahinter stehen nummerierte Barren.</p>
+          {/* SEO117 Runde 5 (semrush-growth-actions.md, Update content 17: „goldsparplan physisches gold“ 70): Tatsache von HANetf (HANETF_QUELLE, Produktseite RMAU), kein Halal-Urteil. */}
+          <p>
+            Willst du einen Goldsparplan auf physisches Gold, das du auch in die Hand bekommen kannst? Beim Royal-Mint-ETC lösen Privatanleger ihre Anteile in Barren und Münzen ein, direkt bei der
+            Royal Mint.
+          </p>
           <p>
             In meiner Datenbank stehen {GOLD.length} Gold-ETCs, die laufenden Kosten liegen zwischen {KOSTEN_VON} und {KOSTEN_BIS} Prozent im Jahr. Der Royal-Mint-ETC kostet {PROZENT(RM.kosten)} Prozent.
           </p>

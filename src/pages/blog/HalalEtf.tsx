@@ -49,7 +49,8 @@ import {
 import { kursFuerIsin } from "@/lib/kurse";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
-import { depotAnzahl, depotOhneZinsen, depotSparplanAb, depotSparplanFrei, depotVorn } from "@/data/depotRatgeber";
+import { depotAnzahl, depotOhneZinsen, depotReihe, depotSparplanAb, depotSparplanFrei, depotVorn } from "@/data/depotRatgeber";
+import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { fotoDa } from "@/lib/blogFotos";
 import { beitragName } from "@/data/wissenBeitraege";
@@ -222,7 +223,7 @@ const spendeZahl = spendeEtfs.length;
 const spendeNurIShares = spendeEtfs.every((e) => e.name.startsWith("iShares"));
 const SPENDE_FONDS_SATZ =
   spendeZahl > 0
-    ? ` Bei ${spendeNurIShares ? `den ${zahlWort(spendeZahl)} iShares-ETFs` : `${zahlWort(spendeZahl)} ETFs`} dieser Liste spendet ihn laut Verkaufsprospekt der Fonds.`
+    ? ` Bei ${spendeNurIShares ? `den ${zahlWort(spendeZahl)} iShares-ETFs` : `${zahlWort(spendeZahl)} ETFs`} dieser Liste spendet ihn der Fonds selbst, das steht im Verkaufsprospekt.`
     : "";
 /** Wie viele ETFs der Liste das vorderste Depot des Depot-Vergleichs führt (N9), aus anlagenKaufbar.ts über etfsBei. */
 /** Die Nr. 1 des Depot-Vergleichs mit Partnerlink (/out/…) für „Entdecke unsere Nr. 1“ und den Schluss (A4); Name und Link aus den Daten. */
@@ -309,6 +310,40 @@ export const SPARPLAN_ZEILEN = depotVorn
   .filter((z): z is { a: (typeof depotVorn)[number]; auf: string; ab: string | null } => z.auf !== null);
 const SPARPLAN_AB = depotSparplanAb();
 
+/**
+ * SEO117 Runde 5 (Vault data/seo/seo117/messung-runde3.md, ChatGPT P1 „ISIN-Broker-Matrix“: jede ISIN mit Einzelkauf und Sparplan bei jedem untersuchten Depot):
+ * Zeilen sind die ETFs dieses Beitrags mit ISIN, Spalten die vorderen Depots des Depot-Vergleichs in seiner Reihenfolge (Namen einmal, Scalable FREE und PRIME+ als
+ * Scalable Capital) und Trade Republic (Google schlägt „halal etf trade republic“ vor, funnel-landkarte.md). Nur Belegtes:
+ * „Kauf“ und „nein“ aus ANLAGEN_KAUFBAR (kaufbar mit Einzelbeleg des Depots, nichtImAngebot), „Sparplan“ aus sparplanBei (Sparplan-Angebot des Depots, dieselbe
+ * Quelle wie die Tabelle „Halal ETF Sparplan je Depot“), sonst „offen“. Traders Place: Elias hat den Sparplan im eigenen Depot gesehen (SEO31), ohne Aufteilung je ETF,
+ * darum dort nur „Kauf“ und ein Satz darunter. Kein Halal-Urteil: ob ein Depot eine Anlage führt, ist ein Anbieter-Fakt.
+ */
+const MATRIX_ZAHL = 6;
+export const MATRIX_DEPOTS: string[] = (() => {
+  const namen = [...new Set(depotReihe.map((a) => a.name))].slice(0, MATRIX_ZAHL);
+  return namen.includes("Trade Republic") ? namen : [...namen, "Trade Republic"];
+})();
+export type MatrixZelle = "Sparplan" | "Kauf" | "nein" | "offen";
+const sparplanBeiDepot = (e: EtfEintrag, depot: string) =>
+  depot === "Scalable Capital" ? e.sparplanBei.some((x) => x.startsWith("Scalable")) : e.sparplanBei.includes(depot);
+export const matrixZelle = (e: EtfEintrag, depot: string): MatrixZelle => {
+  if (sparplanBeiDepot(e, depot)) return "Sparplan";
+  if (kaufbarBei(e.isin).includes(depot)) return "Kauf";
+  if ((ANLAGEN_KAUFBAR[e.isin]?.nichtImAngebot ?? []).includes(depot)) return "nein";
+  return "offen";
+};
+/** Depots der Matrix, die jeden ETF dieses Beitrags führen (Kauf oder Sparplan). */
+const MATRIX_ALLE = MATRIX_DEPOTS.filter((d) => etfListe.every((e) => ["Kauf", "Sparplan"].includes(matrixZelle(e, d))));
+/** Depot der Matrix mit den meisten Sparplänen; bei Gleichstand das vordere im Depot-Vergleich. */
+const MATRIX_SPARPLAN = MATRIX_DEPOTS.map((d) => ({ d, n: etfListe.filter((e) => matrixZelle(e, d) === "Sparplan").length })).reduce((a, b) => (b.n > a.n ? b : a));
+/** Neuester Stand der Kauf-Belege über die ETFs dieses Beitrags. */
+const MATRIX_STAND = etfListe
+  .map((e) => ANLAGEN_KAUFBAR[e.isin]?.stand ?? "")
+  .filter(Boolean)
+  .sort((a, b) => a.split(".").reverse().join("").localeCompare(b.split(".").reverse().join("")))
+  .at(-1)!;
+const TRADERS_PLACE_SPARPLAN = sparplanAuf("Traders Place");
+
 
 /* ------------------------------------------------------------------ */
 /* Überschriften und Inhalt                                             */
@@ -324,6 +359,7 @@ const H = {
   welcher: { id: "welcher-passt", text: "Welcher Halal ETF passt zu dir?" },
   rendite: { id: "rendite", text: "Rendite über 1, 3 und 5 Jahre und je Jahr" },
   sparplan: { id: "halal-etf-sparplan", text: "Halal ETF Sparplan: bei welchem Depot ab wie viel Euro?" },
+  matrix: { id: "etf-bei-welchem-depot", text: "Welchen ETF bekommst du bei welchem Depot?" },
   ausmacht: { id: "was-macht-gute-halal-etfs-aus", text: "Was macht einen guten Halal ETF aus?" },
   merkmale: { id: "darauf-achten", text: "Darauf achten" },
   vorNachteile: { id: "vorteile-und-nachteile", text: "Vorteile und Nachteile von Halal ETFs" },
@@ -348,6 +384,7 @@ const INHALT: InhaltEintrag[] = [
   { id: H.weitere.id, titel: H.weitere.text },
   { id: H.welcher.id, titel: H.welcher.text },
   { id: H.sparplan.id, titel: "Halal ETF Sparplan" },
+  { id: H.matrix.id, titel: H.matrix.text },
   { id: H.ausmacht.id, titel: H.ausmacht.text },
   { id: H.merkmale.id, titel: H.merkmale.text, tief: true },
   { id: H.vorNachteile.id, titel: H.vorNachteile.text },
@@ -387,7 +424,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Bekomme ich diese ETFs bei Trade Republic?",
     antwort: [
-      `Laut Wertpapiersuche von Trade Republic kannst du ${tradeRepublicZahl} der ${etfListe.length} ETFs dieser Liste kaufen, alle außer ${ohneTradeRepublic.join(", ")}. ${ohneTradeRepublic.length === 1 ? "Den" : "Sie"} bekommst du zum Beispiel bei ${beispielDepots}, die alle ${zahlWort(etfListe.length)} führen.`,
+      `Bei Trade Republic kannst du ${tradeRepublicZahl} der ${etfListe.length} ETFs dieser Liste kaufen, alle außer ${ohneTradeRepublic.join(", ")}. ${ohneTradeRepublic.length === 1 ? "Den" : "Sie"} bekommst du zum Beispiel bei ${beispielDepots}, die alle ${zahlWort(etfListe.length)} führen.`,
       <>
         Wie du bei Trade Republic die Zinsen abschaltest: <TL to="/blog/trade-republic-halal">{beitragName("/blog/trade-republic-halal")}</TL> Alle Depots nebeneinander:{" "}
         <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>
@@ -423,14 +460,14 @@ const FRAGEN: Frage[] = [
     frage: "Warum sind Halal ETFs weniger diversifiziert?",
     antwort: [
       `Weil Banken, Versicherungen und Firmen mit zu vielen Schulden auf Zinsen rausfallen. Der ${PLATZ_EINS.name} hält ${zahlDe(PLATZ_EINS.positionen)} Aktien, der ${WELT_OHNE_FILTER.name} ohne Shariah-Prüfung ${zahlDe(WELT_OHNE_FILTER.positionen)}.`,
-      `Dafür wiegt Technologie schwerer: ${WORLD_ISLAMIC_TECHNOLOGIE.anteil} im ${PLATZ_EINS.name}. Im ${WELT_OHNE_FILTER.name} stecken ${WELT_OHNE_FILTER.finanzen} in Finanzen, beides laut justETF, Stand ${WELT_OHNE_FILTER.sektorStand}.`,
+      `Dafür wiegt Technologie schwerer: ${WORLD_ISLAMIC_TECHNOLOGIE.anteil} im ${PLATZ_EINS.name}. Im ${WELT_OHNE_FILTER.name} stecken ${WELT_OHNE_FILTER.finanzen} in Finanzen, beides aus justETF, Stand ${WELT_OHNE_FILTER.sektorStand}.`,
     ],
   },
   {
     frage: "Wie hat sich ein Halal ETF 2022 geschlagen?",
     antwort: [
       `Im Minus, aber weniger als der normale Welt-ETF: 2022 lag der ${PLATZ_EINS.name} bei minus ${RENDITE_JAHR[PLATZ_EINS.isin][2022]!.replace(/^-/, "")}, der ${WELT_OHNE_FILTER.name} bei minus ${WELT_OHNE_FILTER.jahr2022.replace(/^-/, "")}.`,
-      `Beides in Euro mit Ausschüttungen laut justETF. Vergangene Rendite ist kein Versprechen, alle Jahre stehen in der Renditetabelle oben.`,
+      `Beides in Euro mit Ausschüttungen, Quelle justETF. Vergangene Rendite ist kein Versprechen, alle Jahre stehen in der Renditetabelle oben.`,
     ],
   },
   {
@@ -1006,7 +1043,7 @@ const HalalEtf = () => {
                 merkmal: z.a.name,
                 werte: [sparplanGebuehr(String(z.a.werte.etfSparplanKosten ?? "")), z.ab ? `${z.ab}\u00a0€` : "k.\u00a0A.", z.auf],
               }))}
-              quelle={<>Reihenfolge, Gebühr und Rate wie unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>, Sparplan je ETF laut Angebot des Depots, Stand 06.12.2026.</>}
+              quelle={<>Reihenfolge, Gebühr und Rate wie unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>, Sparplan je ETF aus dem Angebot des Depots, Stand 06.12.2026.</>}
             />
           </div>
           <Fliesstext>
@@ -1014,6 +1051,52 @@ const HalalEtf = () => {
               Alle Depots mit ihren Sparplan-Kosten: <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
             </p>
           </Fliesstext>
+        </section>
+
+        {/* SEO117 Runde 5: ETF und Depot als Matrix mit ISIN, Daten und Belege siehe MATRIX_DEPOTS und matrixZelle oben. Antwort im ersten Satz aus den Daten. */}
+        <section>
+          <H2 id={H.matrix.id}>{H.matrix.text}</H2>
+          <Fliesstext>
+            <p data-matrix-antwort>
+              {MATRIX_ALLE.length > 0
+                ? `${aufzaehlung(MATRIX_ALLE)} ${MATRIX_ALLE.length === 1 ? "führt" : "führen"} alle ${zahlWort(etfListe.length)} ETFs dieser Liste. `
+                : ""}
+              {MATRIX_SPARPLAN.n > 0 ? `Einen Sparplan auf die meisten hat ${MATRIX_SPARPLAN.d}, auf ${MATRIX_SPARPLAN.n} von ${etfListe.length}.` : ""}
+            </p>
+            <p>Die Tabelle zeigt jede ISIN mit den vorderen Depots aus unserem Vergleich und Trade Republic. So siehst du auf einen Blick, wo du alles in einem Depot hast.</p>
+          </Fliesstext>
+          <div className={TABELLE_KLASSE} data-matrix>
+            <RuhigeTabelle
+              merkmalTitel="ETF und ISIN"
+              kompakt
+              beschriftung={`Welcher der ${zahlWort(etfListe.length)} ETFs bei welchem Depot als Sparplan oder Einzelkauf zu haben ist, je ISIN`}
+              spalten={MATRIX_DEPOTS}
+              zeilen={etfListe.map((e) => ({
+                schluessel: e.isin,
+                merkmal: (
+                  <>
+                    {e.kurz ?? e.name}
+                    <span className="block text-[13px] font-normal leading-5 text-muted-foreground">{e.isin}</span>
+                  </>
+                ),
+                werte: MATRIX_DEPOTS.map((d) => matrixZelle(e, d)),
+              }))}
+              quelle={
+                <>
+                  Kauf heißt einzeln kaufbar, ein Sparplan ist dort noch nicht belegt. Kauf und nein aus der Wertpapiersuche oder Produktliste jedes Depots, Stand {MATRIX_STAND}.
+                  Sparplan aus dem Sparplan-Angebot des Depots, Stand 06.12.2026. Offen heißt noch nicht nachgesehen.
+                </>
+              }
+            />
+          </div>
+          {TRADERS_PLACE_SPARPLAN !== null && MATRIX_DEPOTS.includes("Traders Place") && (
+            <Fliesstext>
+              <p>
+                Bei Traders Place gibt es den Sparplan auf mindestens {TRADERS_PLACE_SPARPLAN - 1} der {zahlWort(etfListe.length)} ETFs. Ich habe ihn im eigenen Depot gesehen, je ETF
+                aufgeteilt ist das noch nicht, darum steht dort Kauf.
+              </p>
+            </Fliesstext>
+          )}
         </section>
 
         <section>

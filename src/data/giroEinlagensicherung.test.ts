@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { GIRO_EINLAGEN, giroEinlagenZeilen, giroOhneEinlagensicherung } from "./giroEinlagensicherung";
+import { giroReihe } from "./giroRatgeber";
+
+/**
+ * SEO117 Runde 5: Einlagensicherung je Bank im Girokonto-Vergleich. Jeder Wert hat einen Beleg (Adresse, Datum, Wortlaut), ohne Beleg steht `null`.
+ * Kein Wert ist geschätzt, kein Satz sagt „laut“.
+ */
+describe("Girokonto: Einlagensicherung je Bank (SEO117 R5)", () => {
+  it("jede Bank des Vergleichs hat eine Zeile, in der Reihenfolge des Vergleichs", () => {
+    const haeuser = [...new Set(giroReihe.map((a) => a.haus ?? a.id))];
+    expect(giroEinlagenZeilen.map((z) => z.a.haus ?? z.a.id)).toEqual(haeuser);
+    for (const h of haeuser) expect(h in GIRO_EINLAGEN, `${h} fehlt in GIRO_EINLAGEN (Wert oder null)`).toBe(true);
+  });
+
+  it("jeder Wert hat einen Beleg mit https-Adresse, Stand und Wortlaut; kein „laut“, kein Gedankenstrich", () => {
+    for (const [haus, b] of Object.entries(GIRO_EINLAGEN)) {
+      if (!b) continue;
+      expect(b.url, haus).toMatch(/^https:\/\//);
+      expect(b.stand, haus).toMatch(/^\d{2}\.\d{2}\.\d{4}$/);
+      expect(b.hinweis.length, haus).toBeGreaterThan(20);
+      expect(b.wert, haus).toMatch(/^(Deutschland|Frankreich|Litauen|Schweden|Niederlande), bis 100\.000 €|^Keine, /);
+      expect(b.wert, haus).not.toMatch(/\blaut\b| – /);
+    }
+  });
+
+  it("offene Banken stehen leer, nicht geschätzt (Vivid, BBVA)", () => {
+    expect(GIRO_EINLAGEN.vivid).toBeNull();
+    expect(GIRO_EINLAGEN.bbva).toBeNull();
+  });
+
+  it("E-Geld-Konten ohne Einlagensicherung werden genannt", () => {
+    expect(giroOhneEinlagensicherung).toEqual(expect.arrayContaining(["SumUp", "Monese", "Wise"]));
+  });
+});

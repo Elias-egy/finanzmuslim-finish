@@ -155,7 +155,7 @@ describe("/blog/halal-gold-kaufen", () => {
     expect(t).toContain("Hinter den guten liegt echtes Metall im Tresor");
     expect(t).toContain("Das Gold liegt im Tresor der Royal Mint");
     expect(t).not.toMatch(/laut Anbieter/i);
-    expect(t).toContain("Laut INAIA wird der Gold- und Silbersparplan von Minhaj Shari'ah Financial Advisory in Dubai nach den AAOIFI-Kriterien geprüft");
+    expect(t).toContain("Bei INAIA prüft Minhaj Shari'ah Financial Advisory in Dubai den Gold- und Silbersparplan nach den AAOIFI-Kriterien.");
     expect(t).not.toMatch(/INAIA aus Deutschland lässt/);
     for (const h of c.querySelectorAll("h2")) expect(h.textContent, "Hauptwort von /blog/goldsparplan nicht in einer H2").not.toMatch(/goldsparplan/i);
     expect(c.querySelector('a[href="/blog/goldsparplan"]')).not.toBeNull();
@@ -180,5 +180,23 @@ describe("/blog/halal-gold-kaufen", () => {
     const w = nb(c.textContent).split(" ").length;
     expect(w, `Wörter: ${w}`).toBeGreaterThanOrEqual(2400);
     expect(w, `Wörter: ${w}`).toBeLessThanOrEqual(3600);
+  });
+
+  // SEO117 Runde 5 (Vault data/seo/seo117/messung-runde3.md): Rechtsform und Steuer des Gold-ETC mit Aktenzeichen, ohne Halal-Urteil, ohne „meist Abgeltungsteuer“ ohne Beleg.
+  it("Runde 5: Gold-ETC rechtlich (Schuldverschreibung, Emittent, Sondervermögen beim ETF) und Steuer mit beiden BFH-Urteilen", () => {
+    const c = zeige();
+    const recht = c.querySelector("h3#gold-etc-rechtlich")!;
+    expect(recht.textContent).toBe("Was ist ein Gold-ETC rechtlich?");
+    const steuer = c.querySelector("h3#gold-etc-steuer")!;
+    expect(steuer.textContent).toBe("Wann ist der Gewinn aus einem Gold-ETC steuerfrei?");
+    const t = c.textContent ?? "";
+    expect(t).toContain("Ein Gold-ETC ist eine Schuldverschreibung, kein Fonds.");
+    expect(t).toContain("§ 92 KAGB");
+    expect(t).toContain("HANetf ETC Securities plc");
+    expect(t).toMatch(/VIII R 35\/14/);
+    expect(t).toMatch(/VIII R 7\/17/);
+    expect(t).toContain("§ 23 EStG");
+    expect(t).not.toMatch(/meist(en anderen Gold-ETCs greift die)? Abgeltungsteuer/);
+    expect(t).not.toMatch(/\blaut\b/i);
   });
 });

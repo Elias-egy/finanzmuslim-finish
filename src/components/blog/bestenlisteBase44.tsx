@@ -739,6 +739,7 @@ export const Base44Aufruf = ({
   erster = false,
   flaeche,
   art = "depot",
+  hinweis,
 }: {
   form?: AufrufForm;
   titel: string;
@@ -757,6 +758,8 @@ export const Base44Aufruf = ({
   flaeche?: AufrufFlaeche;
   /** Nur „match“: Depot-Karte (Standard) oder Konto-Karte. */
   art?: "depot" | "konto";
+  /** Pflichtsatz direkt unter dem Knopf in Textgröße (SEO117 R5: Risikohinweis von flatex an jedem Knopf zu flatex, financeAds 30.11.2026). */
+  hinweis?: ReactNode;
 }) => {
   const drei = logos ?? standardLogos();
   // R1.43: jeder Top-3-Aufruf führt auf das Top-3-Freebie; die übrigen Formen (Platz 1 übergibt den Partnerlink, „match“ den Check) bringen ihr Ziel mit, sonst der Depot-Vergleich.
@@ -803,6 +806,7 @@ export const Base44Aufruf = ({
         {knopf}
         <Pfeil />
       </AufrufLink>
+      {hinweis && <p className={cn("mx-auto mt-4 max-w-[460px] text-[16px] leading-6", FLAECHE_SATZ[f])}>{hinweis}</p>}
     </aside>
   );
 };
@@ -870,6 +874,7 @@ export const Base44AufrufRechts = ({
   logo,
   partner = false,
   flaeche = "blau",
+  hinweis,
 }: {
   titel: string;
   knopfText: string;
@@ -880,6 +885,8 @@ export const Base44AufrufRechts = ({
   partner?: boolean;
   /** Blau (Elias SEO104-00: Karte rechts A „passt“); Beige als Ausweichfarbe (SEO103-05: „an der Seite entweder blau oder beige“). */
   flaeche?: "blau" | "beige";
+  /** Pflichtsatz unter dem Knopf in Textgröße (SEO117 R5: Risikohinweis von flatex). */
+  hinweis?: ReactNode;
 }) => {
   const versteckt = useTop3ImBild();
   return (
@@ -908,6 +915,7 @@ export const Base44AufrufRechts = ({
       {knopfText}
       <Pfeil />
     </AufrufLink>
+    {hinweis && <p className="mt-3 text-[16px] leading-6">{hinweis}</p>}
   </aside>
   );
 };
@@ -1051,11 +1059,14 @@ export const Base44Schluss = ({
   bild,
   logo,
   anbieter,
+  hinweis,
 }: {
   titel: string;
   knopfText: string;
   ziel: string;
   stelle?: string;
+  /** Pflichtsatz unter dem Knopf in Textgröße (SEO117 R5: Risikohinweis von flatex). */
+  hinweis?: ReactNode;
   /** Die drei Logos im Schluss, wenn kein `bild` da ist; ohne Angabe die drei vorderen Depots des Depot-Vergleichs. */
   logos?: AufrufLogo[];
   /** `ziel` ist ein Partnerlink (/out/<kurzname>): rel sponsored. */
@@ -1109,6 +1120,7 @@ export const Base44Schluss = ({
         {knopfText}
         <ArrowRight aria-hidden strokeWidth={2.6} className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
       </AufrufLink>
+      {hinweis && <p className="mt-4 text-[16px] leading-6">{hinweis}</p>}
     </aside>
   );
 };

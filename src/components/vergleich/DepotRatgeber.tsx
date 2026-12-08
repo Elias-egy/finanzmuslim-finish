@@ -534,6 +534,14 @@ export const DepotRatgeber = ({
           { titel: "Schritt 4", text: "Überweise Geld auf dein Verrechnungskonto und richte deinen Sparplan ein." },
         ]}
       />
+      {/* SEO117 R5: „depot eröffnen“ (2.400) gehört /blog/depot-eroeffnen; hier ein Link mit dem Namen der Seite (beitragName), kein Hauptwort in H2/H3. */}
+      <RText>
+        Alles Schritt für Schritt, mit dem, was du je Depot auslässt:{" "}
+        <Link to="/blog/depot-eroeffnen" className="font-semibold text-primary hover:underline">
+          {beitragName("/blog/depot-eroeffnen")}
+        </Link>
+        .
+      </RText>
 
       <RH2 id="depot-wechseln">Depot wechseln oder kündigen</RH2>
       <RText>

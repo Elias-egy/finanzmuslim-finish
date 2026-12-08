@@ -107,6 +107,9 @@ export const festeRouten: Route[] = [
   { pfad: "/blog/trade-republic-halal", quelle: ["src/pages/blog/TradeRepublicHalal.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO116 (08.12.2026): /blog/trade-republic-alternative wieder eigene Seite (Hauptwort „trade republic alternative“, 1.600 Suchen), vorher Weiterleitung (B1 Paket 1).
   { pfad: "/blog/trade-republic-alternative", quelle: ["src/pages/blog/TradeRepublicAlternative.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // SEO117 R5 (08.12.2026): neue Seiten „depot eröffnen“ (2.400) und „kinderdepot“ (3.600), Elias SEO117-21.
+  { pfad: "/blog/depot-eroeffnen", quelle: ["src/pages/blog/DepotEroeffnen.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  { pfad: "/blog/kinderdepot", quelle: ["src/pages/blog/Kinderdepot.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO107 E3 (06.12.2026): sechs neue Beiträge der Nacht.
   { pfad: "/blog/halal-aktien", quelle: ["src/pages/blog/HalalAktien.tsx", "src/data/top100Aktien.ts", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/goldsparplan", quelle: ["src/pages/blog/Goldsparplan.tsx", "src/data/edelmetallVergleich.ts"], changefreq: "monthly", prioritaet: "0.8" },

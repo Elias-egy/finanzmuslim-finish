@@ -441,8 +441,14 @@ const SchritteText = () => (
  * „Edelmetalle kaufen“ (3.600 Suchen; Regelbuch seo-und-blog, Nie: „Titel und Link nie mit abweichendem Namen“). „Halal Gold kaufen“ gehört dem
  * Blogbeitrag /blog/halal-gold-kaufen (D24, D36). Meta, Anker, Fuß und Menü ziehen mit, damit die Seite einen Namen hat.
  * SEO106 K-Korr2 (Prüfung 4, S9): „im Depot Vergleich“ ist kein deutscher Ausdruck, jetzt „im Depot-Vergleich“ (59 Zeichen).
+ * SEO117 Runde 5 (On Page SEO Checker 08.12.2026, Vault data/seo/seo117/semrush-opsc-ideen.md): Title und H1 trugen keines der drei Zielwörter des Checkers
+ * (gold etc, goldsparplan, goldsparplan vergleich). Übernommen ist nur „gold etc“ (3.600 Suchen, KD 36): Es ist Nebenwort dieser Seite (Karte
+ * vergleich-edelmetalle.seo.json), die Seite rankt Depots für Gold-ETCs und erklärt „Was ist ein Gold-ETC?“. Nicht übernommen sind „goldsparplan“ und
+ * „goldsparplan vergleich“: Beide gehören /blog/goldsparplan (Hauptwort „goldsparplan“ 2.400; „goldsparplan vergleich“ seit Prüfung SEO117 R1 MUSS 1 auf der
+ * Karte goldsparplan.seo.json, der Beitrag ist selbst der Goldsparplan-Vergleich mit Depots). Ein „Goldsparplan“ hier im Title würde mit dem Beitrag um
+ * dasselbe Wort kämpfen. „Edelmetalle kaufen“ bleibt vorn (Adresswort, Test vergleichTitelZielwort). Title 57 Zeichen.
  */
-const SEO_TITEL = "Edelmetalle kaufen 2026: Gold und Silber im Depot-Vergleich";
+const SEO_TITEL = "Edelmetalle kaufen 2026: Gold-ETC und Silber im Vergleich";
 
 const KRITERIEN = [
   {
@@ -488,7 +494,7 @@ const FAQ = [
   {
     frage: "Welcher Gold-ETC lässt sich ausliefern?",
     antwort:
-      "Von den zertifizierten kennen wir einen: den ETC der Royal Mint. Das Gold liegt im Tresor der Royal Mint in Wales statt bei einer Bank, und Privatanleger können sich Barren und Münzen ausliefern lassen. Das ist auch steuerlich der Unterschied: Gibt ein Papier Anspruch auf Lieferung von Gold, ist der Gewinn nach einem Jahr steuerfrei wie bei einem Barren (Bundesfinanzhof, Urteil VIII R 7/17 vom 16.06.2020). Keine Steuerberatung.",
+      "Von den zertifizierten kennen wir einen: den ETC der Royal Mint. Das Gold liegt im Tresor der Royal Mint in Wales statt bei einer Bank, und Privatanleger können sich Barren und Münzen ausliefern lassen. Steuerlich zählt dieser Anspruch: Gibt ein Papier Anspruch auf Lieferung von Gold, ist der Gewinn nach einem Jahr steuerfrei wie bei einem Barren (Bundesfinanzhof, VIII R 35/14 vom 12.05.2015 und VIII R 7/17 vom 16.06.2020). Keine Steuerberatung.",
   },
   {
     frage: "Ist Platin halal?",
@@ -524,7 +530,7 @@ const VergleichEdelmetalle = () => (
   <VergleichsSeite
     pfad="/vergleich/edelmetalle"
     brotkrumen="Edelmetalle"
-    titel="Edelmetalle kaufen 2026: Gold und Silber im Depot"
+    titel="Edelmetalle kaufen 2026: Gold-ETC und Silber im Depot"
     untertitel={`Die besten Depots für Gold und Silber ${UPDATE_MONAT}`}
     seoTitel={SEO_TITEL}
     seoText={`Edelmetalle kaufen 2026: ${edelmetallAnzeige.length} Depots im Vergleich, ohne Zinsen nutzbar, mit geprüften Gold- und Silber-ETCs, dem Gold-ETC der Royal Mint und den Kosten pro Kauf.`}

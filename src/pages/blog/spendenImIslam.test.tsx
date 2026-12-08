@@ -203,4 +203,13 @@ describe("/blog/spenden-im-islam", () => {
       expect(nb(a.previousSibling?.textContent ?? ""), a.textContent ?? "").not.toMatch(/\b(im|in der)\s*$/);
     }
   });
+
+  // SEO117 Runde 5 (pruefung-runde4b.md, Offen): „Koranausgaben“ hatte für die Sadaqa keinen Beleg (Transkript 25 nennt es nicht), belegt ist die Moschee (Transkript 27).
+  it("Runde 5: Tabelle Sadaqa und Zakat nennt bei „An wen?“ nur die Moschee, keine Koranausgaben", () => {
+    const c = zeige();
+    const tabelle = c.querySelector("#sadaqa-und-zakat")!.closest("section")!.querySelector("table")!;
+    const zeile = [...tabelle.querySelectorAll("tbody tr")].find((r) => /An wen\?/.test(r.textContent ?? ""))!;
+    expect(zeile.textContent).toContain("Auch Projekte wie eine Moschee");
+    expect(zeile.textContent).not.toMatch(/Koranausgaben/);
+  });
 });

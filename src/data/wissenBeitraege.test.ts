@@ -33,6 +33,9 @@ const datei = (slug: string) => {
   if (slug === "trade-republic-halal") return "src/pages/blog/TradeRepublicHalal.tsx";
   // SEO116: eigene Seite für „trade republic alternative“.
   if (slug === "trade-republic-alternative") return "src/pages/blog/TradeRepublicAlternative.tsx";
+  // SEO117 R5: zwei neue Seiten unter src/pages/blog.
+  if (slug === "depot-eroeffnen") return "src/pages/blog/DepotEroeffnen.tsx";
+  if (slug === "kinderdepot") return "src/pages/blog/Kinderdepot.tsx";
   // SEO107 E3: die sechs neuen Beiträge der Nacht liegen unter src/pages/blog.
   if (["norisbank-erfahrungen", "traders-place-erfahrungen", "zakat", "spenden-im-islam", "goldsparplan", "halal-aktien"].includes(slug)) return `src/pages/blog/${name}.tsx`;
   return `src/pages/wissen/${name}.tsx`;
@@ -125,6 +128,8 @@ describe("Blog-Register", () => {
     "sukuk": "8. Dezember 2026",
     "trading-forex-cfd": "8. Dezember 2026",
     "zinsen-im-islam": "8. Dezember 2026",
+    // SEO117 Runde 5 (08.12.2026): Brücke zum Girokonto auf Versicherungen.
+    "ist-versicherung-haram": "8. Dezember 2026",
   };
 
   // SEO107 Nacht (E2): auch die 16 umgezogenen Wissensbeiträge tragen als Namen in der Übersicht wortgleich die H1 ihrer Seite.

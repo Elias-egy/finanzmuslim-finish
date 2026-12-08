@@ -23,7 +23,6 @@ import {
   Fliesstext,
   FragenOffen,
   H2,
-  MATCH_ZIEL,
   RuhigeTabelle,
   TOP3_ZIEL,
   brotkrumenSchema,
@@ -42,13 +41,12 @@ import {
   Base44Seite,
   Base44Titelbild,
   PartnerHinweis,
-  SELBSTTEST_TEXT,
   type InhaltEintrag,
-  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl } from "@/data/depotRatgeber";
 import { ANKER_GIRO, GIRO } from "@/pages/blog/bankDaten";
+import { GiroBruecke } from "@/pages/blog/GiroBruecke";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
@@ -70,7 +68,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const ETF_SPARPLAN = "/vergleich/etf-sparplan";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" }; // SEO117 Runde 5: Brücke zum Girokonto
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -717,9 +715,6 @@ const IstVersicherungHaram = () => (
         </div>
       </section>
 
-      {/* Aufruf 2: Selbsttest, führt zum Check der Depots. */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
-
       <section>
         <H2 id={H.warum.id}>{H.warum.text}</H2>
         <Fliesstext>
@@ -738,6 +733,19 @@ const IstVersicherungHaram = () => (
           <p>Ich erkläre es in 30 Minuten im Video. Mit einem Klick auf ein Kapitel springst du an die Stelle, die dich betrifft.</p>
         </Fliesstext>
         <Video id={VIDEO.id} titel={VIDEO.titel} bild="/bilder/blog/ist-versicherung-haram/video-versicherung-vorschau.webp" kapitel={KAPITEL} />
+        {/*
+          SEO117 Runde 5 (pruefung-runde4b.md, Offen „Brücken laut Landkarte Abschnitt 5“; memory ferne-themen-bruecke-zum-girokonto, Elias SEO116-09; funnel-landkarte.md
+          Abschnitt 5: „Versicherungsfrage geklärt, aber das Girokonto, von dem die Beiträge abgehen, zahlt Zinsen“; Regelbuch seo-und-blog 05.11.: Versicherung mit
+          „Girokonten ohne Zinsfalle“): Brücke vom Zins in der Police zum eigenen Girokonto, danach der Block Platz 1 der Girokonten an der Stelle des Selbsttests.
+          Karte rechts und Schluss behalten Elias' Wort „Deine Ersparnisse halal anlegen“ (SEO60, Regelbuch: Erklär-Beiträge wie Versicherung führen zum Anlegen).
+        */}
+        <GiroBruecke>
+          <p>Und Zinsen stecken nicht nur in der Police. Die Beiträge gehen jeden Monat von deinem Girokonto ab, und genau dort schauen die wenigsten hin.</p>
+          <p>
+            Die wenigsten Muslime wissen, dass sie über ihr eigenes Girokonto tagtäglich mit Zinsen arbeiten. Ein eingeräumter Dispo oder Zinsen aufs Guthaben reichen schon. Ändern kannst du das
+            mit einem kurzen Check und zehn Minuten Wechsel.
+          </p>
+        </GiroBruecke>
       </section>
 
       <section>

@@ -72,6 +72,9 @@ const IslamischeBankDeutschland = lazy(() => import("./pages/blog/IslamischeBank
 const HalalInvestieren = lazy(() => import("./pages/blog/HalalInvestieren.tsx"));
 const TradeRepublicHalal = lazy(() => import("./pages/blog/TradeRepublicHalal.tsx"));
 const TradeRepublicAlternative = lazy(() => import("./pages/blog/TradeRepublicAlternative.tsx"));
+// SEO117 R5: zwei neue Seiten (Hauptwörter „depot eröffnen“ 2.400 und „kinderdepot“ 3.600).
+const DepotEroeffnen = lazy(() => import("./pages/blog/DepotEroeffnen.tsx"));
+const Kinderdepot = lazy(() => import("./pages/blog/Kinderdepot.tsx"));
 // SEO106 B7 (Prüfung 10 M3): /blog/scalable-capital-vs-trade-republic und /blog/s-broker-vs-trade-republic sind zurückgestellt (nie live, Plan v3 B6
 // nicht gebaut). Dateien und Tests bleiben; Wiedereinhängen siehe src/data/zurueckgestellt.ts.
 // SEO106 B4a: Bank-Seite und KT-Bank-Seite (Plan v3 B2, B5); die Alternativen-Seiten Revolut, N26, Sparkasse, KT Bank waren nie live und sind weggefallen.
@@ -216,6 +219,8 @@ const App = () => (
             <Route path="/blog/halal-aktien" element={<HalalAktien />} />
             {/* B1 Paket 1: zusammengelegt mit /blog/trade-republic-halal, die alte Adresse leitet dorthin (routen.ts weiterleitungen). */}
             <Route path="/blog/trade-republic-alternative" element={<TradeRepublicAlternative />} />
+            <Route path="/blog/depot-eroeffnen" element={<DepotEroeffnen />} />
+            <Route path="/blog/kinderdepot" element={<Kinderdepot />} />
             <Route path="/blog/halal-investieren" element={<HalalInvestieren />} />
             <Route path="/blog/trade-republic-halal" element={<TradeRepublicHalal />} />
             {/* SEO99: neuer Blog-Aufbau, beide noindex und nicht in der Sitemap (routen.ts, nichtIndexiert). */}

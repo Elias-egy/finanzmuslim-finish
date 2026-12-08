@@ -25,6 +25,7 @@ import { KiFragen, kiEintraege } from "./KiFragen";
 import { ZinsCheckBlock, zinsCheckEintrag } from "./ZinsCheckBlock";
 import { FaqAntwort } from "./FaqAntwort";
 import { giroKiFragen } from "@/data/kiFragen";
+import { giroEinlagenZeilen, giroOhneEinlagensicherung } from "@/data/giroEinlagensicherung";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import {
   altersGrenze,
@@ -812,6 +813,19 @@ export const GiroRatgeber = ({
         Sitzt die Bank in einem anderen EU-Land, greift die Einlagensicherung dieses Landes. Auch dort sind es bis zu 100.000 €
         je Kunde und Bank.
       </RText>
+      {/* SEO117 Runde 5 (ChatGPT-Prüfung Runde 3, „Einlagensicherung je Anbieter“): je Bank der belegte Wert aus src/data/giroEinlagensicherung.ts,
+          Beleg und Abrufdatum in den Daten. Ohne Beleg bleibt die Zelle leer („–“). */}
+      {giroOhneEinlagensicherung.length > 0 && (
+        <RText>
+          Bei {reihe(giroOhneEinlagensicherung)} gibt es keine Einlagensicherung. Dein Geld wird dort getrennt vom Geld des
+          Anbieters verwahrt.
+        </RText>
+      )}
+      <RTabelle
+        unterschrift="Einlagensicherung je Bank im Girokonto-Vergleich"
+        kopf={["Bank", "Einlagensicherung"]}
+        zeilen={giroEinlagenZeilen.map(({ bank, beleg }) => [bank, beleg?.wert ?? "–"])}
+      />
       <RText>
         Die größere Gefahr im Alltag ist Betrug. Gib deine PIN und deine TAN nie am Telefon oder per Mail weiter. Deine Bank
         fragt danach nie.

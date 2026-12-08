@@ -148,6 +148,27 @@ export const geschaeftsWasPasst: { wenn: string; a: RohAnbieter }[] = (
   ] as { wenn: string; a: RohAnbieter | undefined }[]
 ).filter((z): z is { wenn: string; a: RohAnbieter } => Boolean(z.a));
 
+/* SEO117 Runde 5 (Semrush Growth Actions, Update content 13, Vault data/seo/seo117/semrush-growth-actions.md): die Suchen „kostenloses geschäftskonto
+   kleinunternehmer“ (480), „kostenloses geschäftskonto gmbh“ (170), „kostenloses geschäftskonto gbr“ (140), „kostenloses online geschäftskonto“ (90),
+   „kostenloses geschäftskonto freiberufler“ (140), „bestes geschäftskonto für selbstständige“ (110) je als Zeile mit dem ersten passenden Konto der Rangfolge.
+   Nur Konten ohne Guthabenzins, ohne Dispo ab Start und mit Karte ohne Kredit (`geschaeftsErsterFuer`). Fehlt ein Konto, fällt die Zeile weg. */
+const nullEuro = (a: RohAnbieter) => w(a, "kontofuehrung") === "0 €";
+const rechtsform = (a: RohAnbieter, form: string) => String(a.werte.fuerWen ?? "").split(/,\s*/).includes(form);
+export const geschaeftsJeSuche: { suche: string; a: RohAnbieter }[] = (
+  [
+    { suche: "Bestes Geschäftskonto für Selbstständige", a: geschaeftsErsterFuer(freiGewerbe) },
+    { suche: "Kostenloses Geschäftskonto Freiberufler", a: geschaeftsErsterFuer((a) => a.werte.freiberufler === true && nullEuro(a)) },
+    { suche: "Kostenloses Geschäftskonto Kleinunternehmer", a: geschaeftsErsterFuer((a) => freiGewerbe(a) && nullEuro(a)) },
+    { suche: "Kostenloses Geschäftskonto GbR", a: geschaeftsErsterFuer((a) => rechtsform(a, "GbR") && nullEuro(a)) },
+    { suche: "Kostenloses Geschäftskonto GmbH", a: geschaeftsErsterFuer((a) => rechtsform(a, "GmbH") && nullEuro(a)) },
+    // Das KT Bank Geschäftskonto eröffnest du nur in einer Filiale (Antrag, siehe Abschnitt „kt-bank“), darum nicht in der Online-Zeile.
+    { suche: "Kostenloses Online Geschäftskonto", a: geschaeftsErsterFuer((a) => nullEuro(a) && a.haus !== "kt-bank") },
+  ] as { suche: string; a: RohAnbieter | undefined }[]
+).filter((z): z is { suche: string; a: RohAnbieter } => Boolean(z.a));
+
+/** Konten für GmbH ohne Guthabenzins, ohne Dispo ab Start, mit Karte ohne Kredit und 0 € Kontoführung (Satz „kostenloses GmbH Konto“). */
+export const geschaeftsGmbhKostenlos = geschaeftsReihe.filter((a) => gruenFuerAlle(a) && rechtsform(a, "GmbH") && nullEuro(a));
+
 /** Merkmale des Siegers als „ohne Zinsen nutzbar, kein Dispo ab Start, die Karte ohne Kredit“. */
 export const siegerMerkmale = (a: RohAnbieter): string[] =>
   [

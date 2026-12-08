@@ -273,7 +273,7 @@ export const EDELMETALL_WEGE: RohAnbieter[] = [
       einstieg: "ein Anteil, oft unter 100 Euro",
       aufbewahrung: "Tresor der Verwahrstelle, bei RMAU die Royal Mint in Wales",
       sparplan: true,
-      steuer: "Royal Mint steuerfrei, sonst meist Abgeltungsteuer",
+      steuer: "Royal Mint steuerfrei, sonst je nach Bedingungen",
     },
     quellen: {
       uebergabe: {
@@ -297,11 +297,13 @@ export const EDELMETALL_WEGE: RohAnbieter[] = [
       anbieter: { url: "/halal-anlagen", stand, hinweis: "Sieben Gold- und Silberprodukte mit Zertifikat stehen in unserer Anlagen-Datenbank, dazu Platin, Palladium und ein Korb." },
       kosten: { url: "/halal-anlagen", stand, hinweis: "Laufende Kosten zwischen 0,12 und 0,49 Prozent im Jahr, je Produkt in der Datenbank ausgewiesen." },
       aufbewahrung: { url: "https://hanetf.com/de/fund/rmau-the-royal-mint-responsibly-sourced-physical-gold-etc/", stand, hinweis: "Beim Royal-Mint-ETC im eigenen Tresor der Royal Mint in Llantrisant, Wales, und nicht bei einer Bank." },
+      /* SEO117 R5: der frühere Satz „Bei den meisten anderen ETCs geht das nicht, dann greift die Abgeltungsteuer“ hatte keinen Beleg und widersprach
+         VIII R 7/17 (betraf selbst einen anderen Gold-ETC); Urteil am 08.12.2026 auf bundesfinanzhof.de gelesen. */
       steuer: {
         url: "https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE202010206/",
-        stand: "04.11.2026",
+        stand: "08.12.2026",
         hinweis:
-          "Gibt das Papier einen Anspruch auf Lieferung von Gold und ist es voll mit Gold gedeckt, ist der Gewinn nach einem Jahr steuerfrei (Bundesfinanzhof, Urteil VIII R 7/17 vom 16.06.2020). Der Royal-Mint-ETC gibt diesen Anspruch. Bei den meisten anderen ETCs geht das nicht, dann greift die Abgeltungsteuer. Keine Steuerberatung.",
+          "Gibt das Papier einen Anspruch auf Lieferung von Gold und ist es voll mit Gold gedeckt, ist der Gewinn nach einem Jahr steuerfrei (Bundesfinanzhof, VIII R 35/14 vom 12.05.2015 zu Xetra-Gold, VIII R 7/17 vom 16.06.2020 zu Gold Bullion Securities, auch mit Wahl auf Geld). Der Royal-Mint-ETC gibt diesen Anspruch. Für andere ETCs hängt es an ihren Bedingungen. Keine Steuerberatung.",
       },
     },
   },

@@ -195,7 +195,7 @@ const WEGE: { weg: string; marke: string; ton: Ton; wann: string; steuer: string
     marke: "zertifiziert",
     ton: "gruen",
     wann: "Barren im Tresor, bei Royal Mint auch lieferbar",
-    steuer: "Royal Mint steuerfrei nach 1 Jahr, sonst meist Abgeltungsteuer",
+    steuer: "Royal Mint steuerfrei nach 1 Jahr, sonst je nach Bedingungen",
     ziel: H.liste.id,
   },
   { weg: "Goldsparplan", marke: "je nach Vertrag", ton: "gelb", wann: "hängt am Vertrag", steuer: "hängt am Vertrag", ziel: H.sparplan.id },
@@ -241,8 +241,8 @@ export const FRAGEN: Frage[] = [
     frage: "Ist Gold im Depot steuerfrei?",
     antwort: [
       "Ja, wenn das Wertpapier dir einen Anspruch auf Lieferung von Gold gibt und voll mit Gold gedeckt ist. Dann ist der Gewinn nach einem Jahr steuerfrei wie bei einem Barren.",
-      "Das hat der Bundesfinanzhof so entschieden (Urteil VIII R 7/17 vom 16.06.2020). Der Royal-Mint-ETC gibt diesen Anspruch.",
-      "Bei den meisten anderen Gold-ETCs greift die Abgeltungsteuer.",
+      "Das hat der Bundesfinanzhof so entschieden (VIII R 35/14 vom 12.05.2015 zu Xetra-Gold, VIII R 7/17 vom 16.06.2020 zu einem Gold-ETC). Der Royal-Mint-ETC gibt diesen Anspruch.",
+      "Bei anderen Gold-ETCs steht in den Bedingungen, ob du Gold verlangen kannst.",
     ],
   },
   {
@@ -819,7 +819,7 @@ const HalalGoldKaufen = () => (
           />
         </div>
         <Fliesstext>
-          <p>Einen Sparplan mit Prüfung haben wir gefunden. Laut INAIA wird der Gold- und Silbersparplan von Minhaj Shari'ah Financial Advisory in Dubai nach den AAOIFI-Kriterien geprüft.</p>
+          <p>Einen Sparplan mit Prüfung haben wir gefunden. Bei INAIA prüft Minhaj Shari'ah Financial Advisory in Dubai den Gold- und Silbersparplan nach den AAOIFI-Kriterien.</p>
           <p>Für Auvesta und SOLIT haben wir keinen solchen Nachweis gefunden. Das heißt nicht, dass ihre Verträge unzulässig wären, es heißt, dass du sie selbst prüfen musst.</p>
           <p>
             Wie du jeden Monat Gold als Gold-ETC im Depot kaufst, steht in <TL to="/blog/goldsparplan">{beitragName("/blog/goldsparplan")}</TL>.
@@ -890,8 +890,39 @@ const HalalGoldKaufen = () => (
         <H2 id={H.steuer.id}>{H.steuer.text}</H2>
         <Fliesstext>
           <p>Anlagegold ist beim Kauf von der Umsatzsteuer befreit. Verkaufst du physisches Gold nach mehr als einem Jahr, ist der Gewinn nach derzeitiger Rechtslage steuerfrei.</p>
-          <p>Bei Wertpapieren gilt das, wenn sie dir einen Anspruch auf Lieferung von Gold geben und voll mit Gold gedeckt sind (Bundesfinanzhof, Urteil VIII R 7/17 vom 16.06.2020).</p>
-          <p>Der Royal-Mint-ETC gibt diesen Anspruch. Bei den meisten anderen Gold-ETCs geht das nicht, dort greift die Abgeltungsteuer.</p>
+        </Fliesstext>
+        {/*
+          SEO117 Runde 5 (Vault data/seo/seo117/messung-runde3.md, ChatGPT P0: ETC-Rechtsform, Emittent, Steuer produktspezifisch). Quellen, gelesen 08.12.2026:
+          § 92 Abs. 1 KAGB (https://www.gesetze-im-internet.de/kagb/__92.html, Sondervermögen getrennt vom Vermögen der Gesellschaft);
+          HANetf, Produktseite RMAU (https://hanetf.com/de/fund/rmau-the-royal-mint-responsibly-sourced-physical-gold-etc/): „ETC-Wertpapiere sind als Schuldverschreibungen und
+          nicht als Aktien (Eigenkapital) strukturiert“, Emittent HANetf ETC Securities plc, Gold den Anlegern zugeordnet („allocated“), „Anleger können physisches Gold nur bei
+          der Royal Mint einlösen“, Privatanleger lösen Barren und Münzen ein; Bundesfinanzhof VIII R 7/17 vom 16.06.2020 (STRE202010206): Gold Bullion Securities mit Anspruch
+          auf Lieferung von Gold, Gewinn nach der Jahresfrist des § 23 Abs. 1 Satz 1 Nr. 2 EStG nicht steuerpflichtig, auch wenn statt Gold Geld verlangt werden kann,
+          „Anschluss an Senatsurteil vom 12.05.2015 - VIII R 35/14“ (XETRA-Gold Inhaberschuldverschreibungen). Kein Halal-Urteil, keine Steuerberatung im Einzelfall.
+        */}
+        <H3 id="gold-etc-rechtlich">Was ist ein Gold-ETC rechtlich?</H3>
+        <Fliesstext>
+          <p>Ein Gold-ETC ist eine Schuldverschreibung, kein Fonds. Bei einem ETF ist dein Geld Sondervermögen, getrennt vom Vermögen der Fondsgesellschaft (§ 92 KAGB).</p>
+          <p>
+            Beim ETC hast du einen Anspruch gegen den Emittenten, beim Royal-Mint-ETC ist das die HANetf ETC Securities plc. Dahinter liegt Gold, das den Anlegern zugeordnet ist. Das
+            Risiko des Emittenten trägst du trotzdem mit.
+          </p>
+        </Fliesstext>
+        <H3 id="gold-etc-steuer">Wann ist der Gewinn aus einem Gold-ETC steuerfrei?</H3>
+        <Fliesstext>
+          <p>
+            Gibt dir das Papier einen Anspruch auf Lieferung von Gold, ist der Gewinn nach einem Jahr steuerfrei wie bei einem Barren. Die Frist von einem Jahr steht in § 23 EStG.
+          </p>
+          <p>
+            Der Bundesfinanzhof hat das am 12.05.2015 für Xetra-Gold entschieden (VIII R 35/14). Am 16.06.2020 hat er dasselbe für einen Gold-ETC entschieden, auch wenn du
+            statt Gold Geld verlangen kannst (VIII R 7/17).
+          </p>
+          <p>
+            Ob dein ETC diesen Anspruch gibt, steht in seinen Bedingungen. Beim Royal-Mint-ETC lässt du dir Barren und Münzen bei der Royal Mint ausliefern. Bei anderen ETCs prüfst du
+            die Bedingungen oder fragst deinen Steuerberater.
+          </p>
+        </Fliesstext>
+        <Fliesstext>
           <p>Zakat wird fällig, sobald du über dem Nisab liegst und das Gold ein Mondjahr besitzt.</p>
           <p>
             Der Nisab liegt bei 85 Gramm Gold oder 595 Gramm Silber, heute rund {euro(nisabEuro("gold"))} oder {euro(nisabEuro("silber"))}. Drei der vier großen Rechtsschulen nehmen Gold, eine

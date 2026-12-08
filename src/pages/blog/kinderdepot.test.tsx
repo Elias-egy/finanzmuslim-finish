@@ -1,0 +1,125 @@
+import { render } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import Kinderdepot, { DATEN_AUSSAGEN, GRUNDFREIBETRAG, KINDERDEPOTS, META, MIT_KINDERDEPOT, TITEL, TITLE_TAG } from "./Kinderdepot";
+import { nbsp, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
+import { DEPOT_HALAL_SATZ, depotAnzahl, depotReihe } from "@/data/depotRatgeber";
+import { FLATEX_RISIKO, FLATEX_SPARPLAN_KOSTEN, FLATEX_VERWAHR } from "@/data/flatexHinweise";
+import { beitragName } from "@/data/wissenBeitraege";
+import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
+
+/** SEO117 R5 (08.12.2026): /blog/kinderdepot, Hauptwort „kinderdepot“ (Semrush 3.600), nur Depots mit belegtem Kinderdepot. */
+describe("/blog/kinderdepot", () => {
+  beforeAll(() => {
+    const leer = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+    vi.stubGlobal("ResizeObserver", leer);
+    vi.stubGlobal("IntersectionObserver", leer);
+  });
+  afterEach(() => {
+    document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
+  });
+  const zeige = () =>
+    render(
+      <MemoryRouter initialEntries={["/blog/kinderdepot"]}>
+        <Kinderdepot />
+      </MemoryRouter>,
+    ).container;
+  const platz = (id: string) => depotReihe.findIndex((x) => x.id === id) + 1;
+
+  it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
+    for (const [k, v] of Object.entries(DATEN_AUSSAGEN)) expect(v, k).toBe(true);
+  });
+
+  it("Kopf: Title, H1 und erster Satz beginnen mit dem Hauptwort, Jahr, Title unter 60, Meta 150 bis 160, H1 gleich Name im Register", () => {
+    const c = zeige();
+    expect(c.querySelectorAll("h1").length).toBe(1);
+    expect(c.querySelector("h1")!.textContent).toBe(TITEL);
+    expect(TITEL.startsWith("Kinderdepot 2026:")).toBe(true);
+    expect(TITLE_TAG.length).toBeLessThan(60);
+    expect(document.title).toBe(TITLE_TAG);
+    expect(META.length).toBeGreaterThanOrEqual(150);
+    expect(META.length).toBeLessThanOrEqual(160);
+    expect(beitragName("/blog/kinderdepot")).toBe(TITEL);
+    expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Depot / ${TITEL}`);
+    const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
+    expect(erster.textContent!.startsWith("Kinderdepot:")).toBe(true);
+    expect(erster.textContent!.length).toBeLessThan(300);
+  });
+
+  it("nur Depots mit belegtem Kinderdepot, in der Reihenfolge des Vergleichs, je mit Seite des Anbieters und Zins-Quelle", () => {
+    expect(MIT_KINDERDEPOT.map((x) => x.a.id)).toEqual(["flatex-depot", "scalable-capital-free-broker", "traders-place-depot"]);
+    const plaetze = MIT_KINDERDEPOT.map((x) => platz(x.a.id));
+    expect([...plaetze].sort((p, q) => p - q)).toEqual(plaetze);
+    for (const k of KINDERDEPOTS) {
+      expect(k.quelle.kinderdepot).toMatch(/^https:\/\/.*kinder/);
+      expect(k.zinsen).toMatch(/0 % Zinsen/);
+    }
+    const c = zeige();
+    const tab = c.querySelector('[data-liste="kinderdepot-vergleich"]')!;
+    const zeilen = [...tab.querySelectorAll("tbody tr")];
+    expect(zeilen.map((z) => nbsp(z.querySelector("th")!.textContent))).toEqual(MIT_KINDERDEPOT.map((x) => x.a.name));
+    MIT_KINDERDEPOT.forEach((x, i) => expect(nbsp(zeilen[i].textContent)).toContain(`${platz(x.a.id)} von ${depotAnzahl}`));
+    // S Broker (Platz 1) ohne belegtes Kinderdepot steht nicht auf der Seite
+    expect(nbsp(c.querySelector('[data-vorlage="beitragstext"]')!.textContent)).not.toMatch(/S Broker|Trade Republic|DKB|comdirect|Consorsbank/);
+  });
+
+  it("Abschnitte und Zahlen: Grundfreibetrag 2026 aus § 32a EStG, Sparer-Pauschbetrag, Halal nur mit DEPOT_HALAL_SATZ", () => {
+    const c = zeige();
+    expect([...c.querySelectorAll("h2")].map((h) => h.textContent)).toEqual([
+      "Kurz gesagt: Kinderdepot",
+      "Was ist ein Kinderdepot?",
+      "Kinderdepot als Muslim: Worauf achtest du?",
+      "Wie eröffnest du ein Kinderdepot?",
+      "Welche ETFs für ein Kinderdepot?",
+      "Kinderdepot oder eigenes Depot?",
+      "Welche Steuern gelten beim Kinderdepot?",
+      "Was passiert mit dem Kinderdepot, wenn dein Kind 18 wird?",
+      "Fazit",
+      "Häufige Fragen zum Kinderdepot",
+      "Quellen",
+    ]);
+    const t = nbsp(c.textContent);
+    expect(GRUNDFREIBETRAG).toBe("12.348 €");
+    expect(t).toContain("Grundfreibetrag von 12.348 € im Jahr 2026");
+    expect(t).toContain("1.000 € Kapitalerträge im Jahr ohne Steuer");
+    expect(t).toContain(DEPOT_HALAL_SATZ);
+    expect(t).toContain("Junior Depot");
+    expect(t).not.toMatch(/Frühstart/);
+    expect(c.querySelector('a[href="/blog/depot-eroeffnen"]')!.textContent).toBe(beitragName("/blog/depot-eroeffnen"));
+  });
+
+  it("Aufrufe: Kinderdepot-Depots oben zum Vergleich, Selbsttest, erster mit Kinderdepot mit Partnerlink; flatex-Pflichten an jedem Knopf", () => {
+    const c = zeige();
+    const text = c.querySelector('[data-vorlage="beitragstext"]')!;
+    const bloecke = [...text.querySelectorAll('[data-vorlage="aufruf-block"]')];
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
+    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
+    expect(nbsp(bloecke[1].textContent)).toContain(selbsttestTitel("depot", depotAnzahl));
+    const eins = MIT_KINDERDEPOT[0].a;
+    expect(nbsp(bloecke[2].textContent)).toContain(`Platz ${platz(eins.id)} von ${depotAnzahl} Depots: ${eins.name}`);
+    expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(eins.link);
+    for (const k of [c.querySelector('[data-vorlage="aufruf-rechts"]')!, c.querySelector('[data-vorlage="schluss-aufruf"]')!, bloecke[2]]) {
+      const a = k.querySelector("a")!;
+      expect(a.getAttribute("href")).toBe(eins.link);
+      expect(a.getAttribute("rel")).toBe("sponsored nofollow");
+      // financeAds 30.11.2026: Risikohinweis an jedem Knopf zu flatex
+      expect(k.querySelector("[data-flatex-risiko]")?.textContent).toBe(FLATEX_RISIKO);
+    }
+    expect(c.querySelector('[data-vorlage="aufruf-rechts"] a')!.textContent).toBe("Ich möchte starten");
+    const t = nbsp(c.textContent);
+    expect(t).toContain(FLATEX_VERWAHR);
+    expect(t).toContain(FLATEX_SPARPLAN_KOSTEN);
+    expect(t).not.toMatch(/am besten für/i);
+    expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
+  });
+
+  it("Links, Bilder und Text nach der Prüfliste", () => {
+    const c = zeige();
+    pruefeBilderUndLinks(c);
+    pruefeText(c);
+  });
+});
