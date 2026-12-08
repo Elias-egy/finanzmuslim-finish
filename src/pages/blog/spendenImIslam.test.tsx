@@ -32,7 +32,8 @@ describe("/blog/spenden-im-islam", () => {
     const c = zeige();
     pruefeKopf(c, { hauptwort: "Spenden im Islam", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Zakat", veroeffentlicht: "06.12.2026", aktualisiert: "08.12.2026", jahrInH1: true });
     expect(TITLE_TAG).not.toMatch(/2026/);
-    expect(TITLE_TAG).toBe("Spenden im Islam: was Sadaqa ist und wie viel du gibst");
+    // SEO117 R4 (Funnel-Landkarte Rang 17): Schreibweise „Sadaka“ (720) im Title, H1 bleibt bei „Sadaqa“
+    expect(TITLE_TAG).toBe("Spenden im Islam: was Sadaka ist und wie viel du gibst");
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/einfach erklärt|\bBeleg/i);
   });
 
@@ -65,7 +66,7 @@ describe("/blog/spenden-im-islam", () => {
         "Zählt gespendetes Zinsgeld als Sadaqa?",
         "Häufige Fragen zu Spenden im Islam",
       ],
-      fragenWoertlich: ["Was ist Sadaqa?", "Wie viel sollte ich spenden?", "Ist es schlimm, wenn ich nie spende?"],
+      fragenWoertlich: ["Was ist Sadaqa?", "Ist Spenden im Islam Pflicht?", "Wo kann ich im Islam spenden?", "Wie viel sollte ich spenden?", "Ist es schlimm, wenn ich nie spende?"],
     });
   });
 
@@ -145,7 +146,7 @@ describe("/blog/spenden-im-islam", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/spenden-im-islam", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(6);
+    expect(FRAGEN.length).toBe(7);
   });
 
   it("Zahlen: kein Eurobetrag im Text, 2,5 Prozent nur aus dem Wert", () => {

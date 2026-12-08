@@ -11,6 +11,6 @@ describe("ANKER_BEITRAG gleich Titel der Zielseite", () => {
     expect(ANKER_BEITRAG["/blog/halal-etf"]).toBe(TITLE_HALAL_ETF);
     expect(ANKER_BEITRAG["/blog/trade-republic-halal"]).toBe(TITLE_TRADE_REPUBLIC);
     expect(beitragName("/blog/halal-etf").startsWith("Halal ETF")).toBe(true);
-    expect(beitragName("/blog/trade-republic-halal").startsWith("Trade Republic Zinsen deaktivieren")).toBe(true);
+    expect(beitragName("/blog/trade-republic-halal").startsWith("Trade Republic halal")).toBe(true);
   });
 });

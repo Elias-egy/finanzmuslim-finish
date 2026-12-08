@@ -32,7 +32,10 @@ describe("/blog/sind-aktien-haram", () => {
     expect(TITEL.startsWith("Sind Aktien haram?")).toBe(true);
     expect(TITLE_TAG.startsWith("Sind Aktien haram?")).toBe(true);
     expect(TITLE_TAG.length).toBeLessThan(60);
-    expect(TITLE_TAG).not.toMatch(/2026/);
+    // SEO117 R4 (funnel-landkarte Rang 18): Elias' Titel mit Jahr auch im Title-Tag
+    expect(TITLE_TAG).toBe("Sind Aktien haram? Der komplette Guide 2026");
+    expect(c.textContent).toContain("Ob Aktien halal oder haram sind, entscheidet also die einzelne Firma.");
+    expect(c.textContent).toContain("Ob Aktienhandel haram ist, kommt darauf an, was du handelst.");
     expect(document.title).toBe(TITLE_TAG);
     expect(META.length).toBeGreaterThanOrEqual(150);
     expect(META.length).toBeLessThanOrEqual(160);

@@ -56,8 +56,12 @@ const TABELLE_KLASSE =
  * mit Jahr in der H1 (05-system Regel 4, Muslim-Thema: Jahr nur in der H1).
  */
 export const TITEL = "Ist Leasing haram? Wann es 2026 halal ist: 5 Punkte";
-/** Title-Tag: die gemessene Live-Fassung (titel.tsv), 46 Zeichen, ohne Jahr. */
-export const TITLE_TAG = "Ist Leasing haram? Wann es halal ist: 5 Punkte";
+/**
+ * Title-Tag: die gemessene Live-Fassung (titel.tsv, 4,6 % Klickrate) mit einem Wort mehr (SEO117 Runde 4, Funnel-Landkarte Rang 19): „Leasing“ statt „es“ bringt
+ * „leasing halal“ (70, KD 6) wortgleich in den Title, der Haken „5 Punkte“ bleibt, 51 Zeichen. „halal leasing“ (70, KD 7) steht als Google-Frage in der FAQ.
+ * Vorher „Ist Leasing haram? Wann es halal ist: 5 Punkte“.
+ */
+export const TITLE_TAG = "Ist Leasing haram? Wann Leasing halal ist: 5 Punkte";
 export const META =
   "Ist Leasing haram? Fast immer ja, wegen einer Klausel, und auch Leasing ohne Zinsen ist nicht automatisch halal: Mit 5 Punkten prüfst du deinen Vertrag.";
 
@@ -240,6 +244,15 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Vom Aufbau her ja: Der Anbieter zahlt Versicherung, Steuer und Wartung, du die Rate und den Sprit.",
       "Nicht jedes Auto-Abo ist automatisch halal, lies nach, wer bei einem Schaden zahlt.",
+    ],
+  },
+  {
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), „halal leasing“ (70). Fundstellen: Hourani Ep. 20, 00:43:25
+    // („Es gibt dieses islamische Leasing-Modell schon. Das nennt sich Auto-Abo.“) und 00:46:26 („ich kann nicht sagen, dass alle Autoabos … halal sind“).
+    frage: "Gibt es in Deutschland Halal-Leasing?",
+    antwort: [
+      "Nach einem Gelehrten gibt es das islamische Leasing-Modell schon, es heißt Auto-Abo. Der Anbieter zahlt alles rund ums Auto, du nur die Rate und den Sprit.",
+      "Nicht jedes Auto-Abo ist automatisch halal, lies im Vertrag nach, wer bei einem Schaden zahlt.",
     ],
   },
   {

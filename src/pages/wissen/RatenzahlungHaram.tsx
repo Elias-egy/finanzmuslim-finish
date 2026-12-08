@@ -87,7 +87,8 @@ const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   haram: { id: "ist-ratenzahlung-haram", text: "Ist Ratenzahlung haram?" },
   preis: { id: "ratenpreis-hoeher", text: "Darf der Ratenpreis höher sein als der Barpreis?" },
-  null: { id: "null-prozent", text: "Ist eine Null-Prozent-Finanzierung halal?" },
+  // SEO117 R4: H2 wortgleich wie Googles „Ähnliche Fragen“ (in 7 von 44 Suchseiten, Funnel-Landkarte Abschnitt 4); vorher „Ist eine Null-Prozent-Finanzierung halal?“ (bleibt in der FAQ).
+  null: { id: "null-prozent", text: "Ist eine 0% Finanzierung haram?" },
   bank: { id: "bank-erkennen", text: "Woran erkenne ich, ob eine Bank dabei ist?" },
   klarna: { id: "ist-klarna-haram", text: "Ist Klarna haram?" },
   paypal: { id: "paypal-ratenzahlung-ohne-zinsen", text: "Gibt es bei PayPal eine Ratenzahlung ohne Zinsen?" },
@@ -395,8 +396,12 @@ const RatenzahlungHaram = () => (
       <section>
         <H2 id={H.null.id}>{H.null.text}</H2>
         <Fliesstext>
+          {/* Fundstellen: Hourani Ep. 21, 00:32:30 („Und weil da 0% Zinsen steht, denken die Leute, es ist halal. Aber das ist nicht so. Es bleibt trotzdem haram.“),
+              00:33:18 (Händler verkauft direkt in Raten) und 00:35:58 (höherer Ratenpreis vor Vertragsschluss gestattet). */}
+          <p>Läuft sie über eine Bank, ja. Weil da 0 % Zinsen steht, denken die Leute, es sei halal, sagt ein Gelehrter. Es bleibt trotzdem haram.</p>
+          <p>Verkauft dir der Händler die Ware selbst in Raten, ist es Handel und kein Kredit.</p>
           <p>
-            Läuft sie über eine Bank, nach verbreiteter Auffassung nicht. Eine Bank überweist dem Händler sofort den vollen Betrag, und du hast danach einen Vertrag mit dieser Bank. Damit hast du kein Zahlungsziel bekommen, sondern ein
+            Eine Bank überweist dem Händler sofort den vollen Betrag, und du hast danach einen Vertrag mit dieser Bank. Damit hast du kein Zahlungsziel bekommen, sondern ein
             Darlehen.
           </p>
           <p>

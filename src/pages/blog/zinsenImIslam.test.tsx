@@ -3,9 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import ZinsenImIslam, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/ZinsenImIslam";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
-import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
-import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeBrueckeGiro, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W4, Zeile L38: /blog/zinsen-im-islam im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. */
 describe("/blog/zinsen-im-islam", () => {
@@ -21,7 +19,6 @@ describe("/blog/zinsen-im-islam", () => {
   afterEach(() => {
     document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
   });
-  const nr1 = topDrei()[0];
   const zeige = () =>
     render(
       <MemoryRouter initialEntries={["/blog/zinsen-im-islam"]}>
@@ -74,7 +71,7 @@ describe("/blog/zinsen-im-islam", () => {
         "Gibt es in Deutschland eine Alternative zu Zinsen?",
         "Häufige Fragen zu Zinsen im Islam",
       ],
-      fragenWoertlich: ["Was ist Riba?", "Sind Zinsen haram?", "Warum sind Zinsen haram?"],
+      fragenWoertlich: ["Was ist Riba?", "Sind Zinsen haram?", "Warum sind Zinsen haram?", "Was sagt Allah zu Zinsen?", "Warum darf man im Islam keine Zinsen zahlen?", "Sind Zinsen beim Hauskauf im Islam erlaubt?", "Ist es im Islam erlaubt, Zinsen zu spenden?"],
     });
   });
 
@@ -91,23 +88,18 @@ describe("/blog/zinsen-im-islam", () => {
     expect([ja, nein]).toEqual([8, 8]);
   });
 
-  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe (SEO117 R4, SEO116-09): Brücke unter „Warum sind Zinsen haram?“ zum Girokonto mit genau einem Aufruf (Platz 1 der Girokonten), keine Depot-Blöcke, Karte rechts und Schluss zu Platz 1 des Girokonto-Vergleichs", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
-      top3Ziel: TOP3_ZIEL,
-      matchTitel: selbsttestTitel("depot", depotAnzahl),
-      matchZiel: MATCH_ZIEL,
-      einsTitel: `Platz ${nr1.platz} von ${depotAnzahl} Depots: ${nr1.anbieter.name}`,
-      einsZiel: nr1.anbieter.link!,
-      nr1Ziel: nr1.anbieter.link!,
-    });
+    pruefeBrueckeGiro(c);
+    const bruecke = c.querySelector('[data-vorlage="bruecke-girokonto"]')!;
+    expect(bruecke.closest("section")!.querySelector("h2")!.textContent).toBe("Warum sind Zinsen haram?");
+    expect(nb(bruecke.textContent)).toContain("Und Zinsen stecken nicht nur im Kredit.");
   });
 
   it("Links: Money Page, Girokonto-Beitrag, Leasing und Gharar (Linkplan), Geschwister, nur Adressen, die es gibt", () => {
     const c = zeige();
     pruefeLinks(c, {
-      pflicht: ["/vergleich/depot", "/blog/girokonto-ohne-zinsen", "/blog/ist-leasing-haram", "/blog/gharar", "/blog/ratenzahlung-haram", "/blog/halal-investieren", "/blog/halal-etf"],
+      pflicht: ["/vergleich/depot", "/blog/girokonto-ohne-zinsen", "/blog/haus-kaufen-ohne-zinsen", "/blog/ist-leasing-haram", "/blog/gharar", "/blog/ratenzahlung-haram", "/blog/halal-investieren", "/blog/halal-etf"],
       geschwisterMin: 4,
     });
   });
@@ -115,7 +107,7 @@ describe("/blog/zinsen-im-islam", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/zinsen-im-islam", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(6);
+    expect(FRAGEN.length).toBe(9);
   });
 
   it("riba gehört nur dieser Seite: kein weiterer Beitrag mit dem Titel „Was ist Riba“ im Routenplan, die alte Adresse leitet hierher", async () => {

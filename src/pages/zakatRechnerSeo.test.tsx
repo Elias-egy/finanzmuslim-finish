@@ -172,7 +172,7 @@ describe("/zakat-rechner: Title, H1, Meta und Text (SEO106)", () => {
     const { container } = zeige();
     const h2 = [...container.querySelectorAll("h2")].map((h) => h.textContent ?? "");
     for (const frage of [
-      "Wie berechne ich meine Zakat?",
+      "Wie rechnet man Zakat aus?",
       "Wie hoch ist der Nisab heute?",
       "Wer muss Zakat zahlen?",
       "Was zählt zum zakatpflichtigen Vermögen?",

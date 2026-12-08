@@ -29,7 +29,7 @@ const zakatFaq = [
   {
     // L35 (SEO107): „zekat rechner“ (720, KD 15) und „zakat calculator“ (390) als Nebenwörter, hier in der Fragenliste statt in Titel oder H1.
     q: "Ist der Zakat Rechner auch ein Zakat Calculator oder Zekat Rechner?",
-    a: "Ja, das ist dasselbe Werkzeug. Zakat Calculator ist die englische Bezeichnung, Zekat Rechner die türkische Schreibweise von Zakat. Du trägst Geld, Gold und Depot ein und siehst, ob du den Nisab erreichst und wie viel Zakat fällig wird.",
+    a: "Ja, das ist dasselbe Werkzeug, manche schreiben es auch Zakatrechner. Zakat Calculator ist die englische Bezeichnung, Zekat Rechner die türkische Schreibweise von Zakat. Du trägst Geld, Gold und Depot ein und siehst, ob du den Nisab erreichst und wie viel Zakat fällig wird.",
   },
   {
     q: "Muss man Zakat auf Aktien und ETFs zahlen?",
@@ -42,6 +42,11 @@ const zakatFaq = [
   {
     q: "Wie viel Prozent Zakat zahlt man?",
     a: "Auf Geldvermögen, Gold, Silber und Handelsware beträgt die Zakat 2,5 Prozent. Voraussetzung ist, dass das Vermögen ein volles Mondjahr (Hawl) über dem Nisab lag.",
+  },
+  {
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4); Inhalt wie „Wie viel Prozent Zakat zahlt man?“ und „Zählt Gold aus einem ETC mit?“.
+    q: "Wie viel Zakat für Gold?",
+    a: "2,5 Prozent auf den Marktwert am Stichtag, wenn dein Vermögen den Nisab erreicht. Im Zakat Rechner trägst du Gold in Euro bei „Dein Geld“ ein, zusammen mit deinem Guthaben.",
   },
   {
     q: "Werden Schulden abgezogen?",
@@ -143,11 +148,13 @@ const UnterDemRechner = () => (
           {nisabDaten.stand}).
         </li>
         <li>Wer unter dem Nisab liegt, zahlt keine Zakat.</li>
+        <li>Der Rechner rechnet in Euro, in Deutschland und Österreich gleich.</li>
       </ul>
     </div>
 
     <div className="rounded-lg border border-border bg-card p-5 md:p-6">
-      <h2 className="text-[19px] font-bold text-foreground">Wie berechne ich meine Zakat?</h2>
+      {/* SEO117 R4: Frage wortgleich wie Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Wie berechne ich meine Zakat?“. */}
+      <h2 className="text-[19px] font-bold text-foreground">Wie rechnet man Zakat aus?</h2>
       <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
         Du rechnest 2,5 Prozent auf dein zakatpflichtiges Vermögen, wenn es den Nisab erreicht. So sieht die Formel aus.
       </p>
@@ -207,7 +214,7 @@ const UnterDemRechner = () => (
         Trag den Depotwert oben bei „Im Depot angelegt“ ein und wähl unter „Mehr Angaben“, wie du
         hältst. Mehr dazu steht in{" "}
         <TextLink to="/blog/zakat-auf-aktien-etf-krypto">Zakat auf Aktien, ETFs und Krypto: So rechnest du</TextLink>. Wie du anlegst,
-        steht in <TextLink to="/blog/halal-investieren">Halal investieren: der komplette Guide für Anfänger</TextLink>.
+        steht in <TextLink to="/blog/halal-investieren">Halal investieren 2026: islamkonform Geld anlegen</TextLink>.
       </p>
       {/* SEO106 Prüfung Fund 1: Hinführung in Elias' freigegebenem Aufruf-Wortlaut (Regelbuch seo-und-blog, Gilt:
           „das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen“, SEO28, 02.11.). Der alte Satz
@@ -226,7 +233,10 @@ const UnterDemRechner = () => (
 const Zakatrechner = () => (
   <>
     <Seo
-      title="Zakat Rechner 2026: Zakat auf Depot, Aktien und Gold"
+      // SEO117 R4 (Funnel-Landkarte Rang 16): „zakat berechnen“ (140) gehört derselben Absicht wie „zakat rechner“ (1.300, Google zeigt dieselben drei Seiten),
+      // dazu „zakat rechner euro“ (70) und „zakat rechner gold“ (50). Ohne Dreierreihe und ohne „Aktien“ (gehört /blog/zakat-auf-aktien-etf-krypto), 51 Zeichen.
+      // Vorher „Zakat Rechner 2026: Zakat auf Depot, Aktien und Gold“.
+      title="Zakat Rechner 2026: Zakat berechnen in Euro und Gold"
       description="Berechne deine Zakat mit dem Zakat Rechner: Konto, Gold, Aktien und ETFs eintragen und sofort sehen, ob du den Nisab erreichst. Mit aktuellen Nisab-Werten."
       path="/zakat-rechner"
       brotkrumen={[{ name: "Rechner", path: "/rechner" }, { name: "Zakat Rechner", path: "/zakat-rechner" }]}
@@ -288,6 +298,11 @@ const Zakatrechner = () => (
               nutzt: die eigene Wohnung, das eigene Auto, Möbel oder Arbeitsgeräte. Bei langfristig
               gehaltenen Wertpapieren bestehen unterschiedliche Auffassungen zur Bemessungsgrundlage,
               deshalb bietet der Rechner zwei Methoden an.
+            </p>
+            {/* SEO117 R4: Brücke zum Girokonto als Satz mit Link (Funnel-Landkarte Abschnitt 5, memory ferne-themen-bruecke-zum-girokonto); kein zweiter Aufruf-Block. */}
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Auch dein Girokonto zählt mit. Ob es dabei ohne Zinsen arbeitet, prüfen die wenigsten. Konten ohne Zinsen zeigt der{" "}
+              <TextLink to="/vergleich/girokonto">{ANKER_VERGLEICH["/vergleich/girokonto"]}</TextLink>.
             </p>
           </div>
 

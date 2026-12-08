@@ -75,6 +75,8 @@ describe("/blog/goldsparplan", () => {
     expect(META.length).toBeGreaterThanOrEqual(150);
     expect(META.length).toBeLessThanOrEqual(160);
     expect(TITLE_TAG).toMatch(/2026/);
+    // SEO117 R4 (funnel-landkarte Rang 4): Hauptwort vorn, dahinter „sinnvoll und halal?“ (beide Fragen als H2 beantwortet)
+    expect(TITLE_TAG).toBe("Goldsparplan 2026: sinnvoll und halal? 5 Depots");
     expect(TITEL).toMatch(/2026/);
     // „Vergleich“ gehört dem Edelmetalle-Vergleich (Wort „goldsparplan vergleich“), nicht dieser Seite
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/Vergleich/);
@@ -96,7 +98,9 @@ describe("/blog/goldsparplan", () => {
     expect(t.startsWith("Goldsparplan heißt:")).toBe(true);
     expect(t.length).toBeLessThan(300);
     const anzahl = GERANKT.filter((b) => b.anbieter.haus && sparHaeuser.has(b.anbieter.haus)).length;
-    expect(t).toContain(`laut Portalen ${anzahl} von ${edelmetallAnzeige.length} Depots als Sparplan, vorn liegt ${NR1.name}.`);
+    // SEO117 R4: ohne „laut Portalen“ (memory kein-laut-anbieter), die Portale stehen je Depot und unter „Wie habe ich verglichen?“
+    expect(t).toContain(`Den Gold-ETC der Royal Mint führen ${anzahl} von ${edelmetallAnzeige.length} Depots als Sparplan, vorn liegt ${NR1.name}.`);
+    expect(t).not.toMatch(/\blaut\b/);
     // Seit 07.12.2026 (Regel 20) kein fester Name: Platz 1 im Edelmetalle-Vergleich ist, wen die Formel vorn sieht.
     expect(NR1.id).toBe(GERANKT[0].anbieter.id);
     const zweite = text(c).querySelectorAll("p")[1];
@@ -184,7 +188,7 @@ describe("/blog/goldsparplan", () => {
     const eintraege = [...c.querySelectorAll("article[data-vorlage='eintrag']")];
     expect(eintraege.length).toBe(5);
     for (const e of eintraege) {
-      expect(nb(e.textContent)).toMatch(/Sparplan auf den Royal-Mint-ETC laut (Finanzfluss|justETF|extraETF|finanzen\.net|Finanztip), Stand \d\d\.\d\d\.\d{4}/);
+      expect(nb(e.textContent)).toMatch(/Sparplan auf den Royal-Mint-ETC \((Finanzfluss|justETF|extraETF|finanzen\.net|Finanztip), Stand \d\d\.\d\d\.\d{4}\)/);
       const q = [...e.querySelectorAll("a")].find((a) => /finanzfluss|justetf|extraetf/.test(a.getAttribute("href") ?? ""));
       expect(q, e.querySelector("h3")?.textContent ?? "").toBeTruthy();
       expect(q!.getAttribute("rel")).toBe("noopener noreferrer");
@@ -192,14 +196,16 @@ describe("/blog/goldsparplan", () => {
     expect(t).toContain("Platz 1 von " + edelmetallAnzeige.length);
   });
 
-  it("Halal-Abschnitt: nur Sätze mit Quelle in den Daten, kein eigenes Urteil, INAIA und Royal Mint „laut“ Anbieter, Link auf halal-gold-kaufen", () => {
+  // SEO117 R4 (memory kein-laut-anbieter, Elias SEO113-01): Zertifikat und Prüfung als Tatsache, der Beleg steckt im Link und in den Daten, nie „laut HANetf“.
+  it("Halal-Abschnitt: nur Sätze mit Quelle in den Daten, kein eigenes Urteil, INAIA und Royal Mint als Tatsache ohne „laut“, Link auf halal-gold-kaufen", () => {
     const c = zeige();
     const s = abschnitt(c, H.halal.id);
     const t = nb(s.textContent);
     expect(t).not.toContain("Urteil gebe ich nicht ab");
     expect(t).toContain("INAIA lässt seinen Gold- und Silbersparplan von Minhaj Shari'ah Financial Advisory in Dubai nach den AAOIFI-Kriterien prüfen.");
     expect(t).toContain("Für Auvesta und SOLIT haben wir keinen solchen Nachweis gefunden.");
-    expect(t).toContain("Der Gold-ETC der Royal Mint hat laut HANetf jedes Jahr ein Shariah-Zertifikat von Amanie Advisors.");
+    expect(t).toContain("Der Gold-ETC der Royal Mint hat jedes Jahr ein Shariah-Zertifikat von Amanie Advisors.");
+    expect(t).not.toMatch(/\blaut\b/);
     expect(RM.zertifizierer).toMatch(/^Amanie Advisors/);
     const zert = [...s.querySelectorAll("a")].find((a) => a.textContent === "Shariah-Zertifikat")!;
     expect(zert.getAttribute("href")).toBe(RM.zertifikatLink);
@@ -215,7 +221,8 @@ describe("/blog/goldsparplan", () => {
     const c = zeige();
     const h = nb(abschnitt(c, H.haendler.id).textContent);
     expect(h).toContain("Stand 16.09.2026");
-    expect(h).toContain("kostet laut INAIA 1 € im Monat, egal wie viel Gold lagert");
+    expect(h).toContain("kostet bei INAIA 1 € im Monat, egal wie viel Gold lagert");
+    expect(h).not.toMatch(/\blaut\b/);
     expect(h).toContain("Den Aufschlag je Kauf nennt INAIA auf dieser Seite nicht.");
     expect(h).toContain("Frag vor dem Abschluss nach einer Abschlussgebühr.");
     const s = abschnitt(c, H.steuer.id);
@@ -234,7 +241,7 @@ describe("/blog/goldsparplan", () => {
     const c = zeige();
     const faq = nb(c.querySelector('[data-vorlage="fragen-offen"]')!.textContent);
     // SEO112 (Prüfer B 17): die FAQ „Wo kann ich als Muslim Gold kaufen, das halal ist?“ steht nur im Edelmetalle-Vergleich; das Zertifikat der Royal Mint steht hier im Halal-Abschnitt
-    expect(nb(text(c).textContent)).toContain("Der Gold-ETC der Royal Mint hat laut HANetf jedes Jahr ein Shariah-Zertifikat von Amanie Advisors.");
+    expect(nb(text(c).textContent)).toContain("Der Gold-ETC der Royal Mint hat jedes Jahr ein Shariah-Zertifikat von Amanie Advisors.");
     expect(faq).not.toMatch(/philoro|Degussa|pro aurum|Ophirum/);
     expect(nb(text(c).textContent)).not.toMatch(/philoro|Degussa|pro aurum|Ophirum/);
     const passt = abschnitt(c, H.passt.id);
@@ -303,7 +310,7 @@ describe("/blog/goldsparplan", () => {
     const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;
     const antworten = [...faq.querySelectorAll("h3")].map((h) => nb(h.parentElement!.textContent));
     expect(antworten[1]).toContain(`Platz 1 von ${edelmetallAnzeige.length} Depots`);
-    expect(antworten[3]).toContain("laut HANetf Barren und Münzen ausliefern lassen");
+    expect(antworten[3]).toContain("Privatanleger können sich Barren und Münzen ausliefern lassen");
     expect(DATEN_AUSSAGEN.royalMintAusliefern).toBe(true);
     for (const a of faq.querySelectorAll('a[href^="/out/"]')) expect(a.getAttribute("rel")).toBe("sponsored nofollow");
     const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => {

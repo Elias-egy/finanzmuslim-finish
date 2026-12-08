@@ -136,6 +136,8 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Bei Trade Republic laufen Zinsen nur nach eigener Aktivierung in der App", quelle: "Seite von Trade Republic zu Zinsen", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
     { aussage: "Guthabenzinsen 0,00 Prozent im Jahr auf dem Girokonto der DKB", quelle: "Preis- und Leistungsverzeichnis der DKB", url: "https://dok.dkb.de/pdf/plv_pk_konten.pdf", stand: "20.09.2026" },
     { aussage: "Zinsen gibt es bei der ING nur auf dem kostenlosen Extra-Konto, nicht auf dem Girokonto", quelle: "Kundenservice zum Girokonto der ING", url: "https://www.ing.de/girokonto/kundenservice/", stand: "20.09.2026" },
+    /* SEO117 R4: H3 „Zahlt meine Bank Zinsen aufs Girokonto?“, Wortlaut der schriftlichen Antworten im Feld hinweis des Girokonto-Vergleichs. */
+    { aussage: "Guthabenzinsen aufs Girokonto bei Hamburger Sparkasse und Berliner Volksbank", quelle: "Antworten der Banken an uns", stand: "22.09.2026" },
   ],
   "zinsen-im-islam": [
     { aussage: "Handel ist erlaubt und Zins verboten in Sure 2 Vers 275", quelle: "Koran, Sure 2, Vers 275 auf quran.com", url: "https://quran.com/2/275", stand: "07.12.2026" },
@@ -271,6 +273,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Form des handschriftlichen Testaments mit Ort und Datum", quelle: "Bürgerliches Gesetzbuch, § 2247", url: "https://www.gesetze-im-internet.de/bgb/__2247.html", stand: "06.12.2026" },
     { aussage: "Notarielle Beurkundung beim Verzicht auf den Pflichtteil", quelle: "Bürgerliches Gesetzbuch, § 2348", url: "https://www.gesetze-im-internet.de/bgb/__2348.html", stand: "06.12.2026" },
     { aussage: "Anwendbares Erbrecht nach gewöhnlichem Aufenthalt und Möglichkeit der Rechtswahl", quelle: "Verordnung (EU) Nr. 650/2012, Artikel 21 und 22", url: "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32012R0650", stand: "06.12.2026" },
+    { aussage: "Anteil der Ehefrau: ein Viertel ohne Kinder, ein Achtel mit Kindern, in Sure 4 Vers 12", quelle: "Koran, Sure 4, Vers 12 auf quran.com", url: "https://quran.com/4/12", stand: "08.12.2026" },
   ],
   "sukuk": [
     { aussage: "Einordnung des Gelehrten zu Sukuk als Alternative zur Anleihe mit Anteil am Projekt", quelle: H },

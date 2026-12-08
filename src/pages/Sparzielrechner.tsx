@@ -99,7 +99,7 @@ const Sparzielrechner = () => (
               </Link>{" "}
               und{" "}
               <Link to="/blog/auto-kaufen-ohne-zinsen" className="text-primary hover:underline">
-                Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich
+                Auto kaufen ohne Zinsen halal? Halal Auto finanzieren 2026
               </Link>
               .
             </p>

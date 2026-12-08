@@ -112,7 +112,8 @@ const INHALT: InhaltEintrag[] = [
 
 const FRAGEN: Frage[] = [
   {
-    frage: "Ist eine Kreditkarte haram?",
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Ist eine Kreditkarte haram?“ (steht als H2 schon da); Antwort unverändert.
+    frage: "Ist es haram, eine Kreditkarte zu haben?",
     antwort: [
       "Dazu gibt es zwei Meinungen. Die erste sagt haram, weil du mit der Unterschrift zustimmst, dass die Bank in bestimmten Fällen Zinsen nehmen darf.",
       "Gelehrte empfehlen verbreitet, dieser Meinung zu folgen. Die zweite erlaubt die Karte bei einer echten Dringlichkeit und unter der Bedingung, dass du nahezu sicher jede Abrechnung vollständig begleichen kannst.",
@@ -355,9 +356,9 @@ const KreditkarteHalal = () => (
         </figure>
         <Fliesstext>
           <p>
-            Eine Kreditkarte ohne Zinsen gibt es nur, solange du die Rechnung am Stichtag vollständig begleichst. Dann verlangt die Bank meist nichts zusätzlich. Zinsen entstehen erst, wenn du die
-            Abrechnung aufschiebst oder nur einen Teil zahlst.
+            Eine Kreditkarte ohne Zinsen, oft als zinsfreie Kreditkarte beworben, gibt es nur, solange du die Rechnung am Stichtag vollständig begleichst. Dann verlangt die Bank meist nichts zusätzlich.
           </p>
+          <p>Zinsen entstehen erst, wenn du die Abrechnung aufschiebst oder nur einen Teil zahlst.</p>
           <p>Nach der ersten Meinung ändert pünktliches Zahlen nichts an dem, was du unterschrieben hast.</p>
           <p>Genau diese Möglichkeit ist der Kern des Vertrags: Du unterschreibst, dass die Bank Zinsen nehmen darf, falls dieser Fall eintritt.</p>
           <p>

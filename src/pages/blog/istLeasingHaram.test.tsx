@@ -32,7 +32,7 @@ describe("/blog/ist-leasing-haram", () => {
   it("Kopf: Hauptwort vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Depot, F-Bild", () => {
     const c = zeige();
     expect(TITEL).toBe("Ist Leasing haram? Wann es 2026 halal ist: 5 Punkte");
-    expect(TITLE_TAG).toBe("Ist Leasing haram? Wann es halal ist: 5 Punkte");
+    expect(TITLE_TAG).toBe("Ist Leasing haram? Wann Leasing halal ist: 5 Punkte");
     pruefeKopf(c, {
       hauptwort: "Ist Leasing haram",
       titel: TITEL,
@@ -66,7 +66,7 @@ describe("/blog/ist-leasing-haram", () => {
         "Leasingrate oder Depot: Was wäre aus deiner Rate geworden?",
         "Häufige Fragen zu Leasing im Islam",
       ],
-      fragenWoertlich: ["Ist Leasing haram?"],
+      fragenWoertlich: ["Ist Leasing haram?", "Gibt es in Deutschland Halal-Leasing?"],
     });
   });
 

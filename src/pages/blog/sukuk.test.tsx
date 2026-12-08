@@ -34,7 +34,11 @@ describe("/blog/sukuk", () => {
     expect(TITEL.startsWith("Sukuk")).toBe(true);
     expect(TITLE_TAG.startsWith("Sukuk")).toBe(true);
     expect(TITLE_TAG.length).toBeLessThan(60);
-    expect(TITLE_TAG).not.toMatch(/2026/);
+    // SEO117 R4 (funnel-landkarte Rang 21): Jahr, „islamische Anleihen“ und „Sukuk ETF“ im Title-Tag; H1 bleibt
+    expect(TITLE_TAG).toBe("Sukuk 2026: islamische Anleihen und Sukuk ETF");
+    expect(TITLE_TAG).not.toBe(TITEL);
+    expect(c.textContent).toContain("Auf Englisch heißen Sukuk oft Islamic Bonds, auf Deutsch islamische Anleihen.");
+    expect(c.textContent).toMatch(/Als Sukuk ETF steht der iShares USD Sukuk UCITS ETF in der Tabelle\./);
     expect(TITEL).toMatch(/2026/);
     expect(document.title).toBe(TITLE_TAG);
     expect(META.length).toBeGreaterThanOrEqual(150);

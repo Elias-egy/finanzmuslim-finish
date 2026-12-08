@@ -1,8 +1,7 @@
 import Seo from "@/components/Seo";
 import { BIO, ExternLink, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, RuhigeTabelle, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
-  Base44Aufruf,
   Base44AufrufRechts,
   Base44Inhalt,
   Base44Kopf,
@@ -10,9 +9,7 @@ import {
   Base44Seite,
   Base44Titelbild,
   PartnerHinweis,
-  SELBSTTEST_TEXT,
   type InhaltEintrag,
-  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
@@ -20,6 +17,8 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { IlluHandel, IlluZins } from "@/components/illu";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { GIRO_ENDE } from "@/pages/blog/aufrufEnde";
+import { GiroBruecke } from "@/pages/blog/GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("zinsen-im-islam");
 
@@ -32,6 +31,11 @@ const QUELLEN_LISTE = quellenVon("zinsen-im-islam");
  * „riba“ gehört nur dieser Seite: /wissen/was-ist-riba leitet hierher weiter (src/data/routen.ts Z. 316), WasIstRiba.tsx hat keine eigene Route.
  * Religiöse Aussagen sind die des alten Beitrags in der Sache gleich, mit ihrer Quelle (docs/blog/pruefer-seo106/zinsen-im-islam.txt.belege.md);
  * neu ist keine. Notiz: Vault data/seo/nacht-2026-12-06/bau-w4.md.
+ * SEO117 Runde 4 (Funnel-Landkarte Rang 13 und Abschnitt 5, memory ferne-themen-bruecke-zum-girokonto, Elias SEO116-09): Am Ende von „Warum sind Zinsen haram?“ führt eine Brücke
+ * vom Zins im Kredit zum Zins im eigenen Girokonto, danach der eine Aufruf im Text (Platz 1 der Girokonten). Karte rechts und Schluss führen zu Platz 1 des
+ * Girokonto-Vergleichs (aufrufEnde.ts). Die drei Depot-Blöcke (Top 3, Selbsttest, Platz 1) sind weg (SEO116-04: „Weniger Call to Actions“); der Weg zum Depot
+ * bleibt im Text (Antwortsatz, „Gibt es in Deutschland eine Alternative zu Zinsen?“). Drei Fragen aus Googles „Ähnliche Fragen“ wortgleich als FAQ, jede mit Quelle
+ * (Quran Sure 2, Sahih Muslim 1598, Hourani Ep. 22); Title bleibt (Landkarte Variante 2 tauscht „warum sind zinsen haram“ 140 gegen eine Frage ohne Suchzahl).
  */
 
 const PFAD = "/blog/zinsen-im-islam";
@@ -61,12 +65,11 @@ const TABELLE_KLASSE =
 /** Nr. 1 des Depot-Vergleichs (S Broker), Name, Partnerlink und Platz kommen aus den Daten. */
 const nr1 = topDrei()[0];
 const NR_EINS = nr1.anbieter;
-const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 
 /** Aussagen, die fest im Text stehen und nur gelten, solange die Daten sie tragen (Test zinsenImIslam.test.tsx). */
 export const DATEN_AUSSAGEN = {
-  /** Die Nr. 1 des Depot-Vergleichs hat Partnerlink (Block 3, Karte rechts, Schluss) */
-  nrEinsMitLink: Boolean(NR_EINS.link),
+  /** Die Nr. 1 des Depot-Vergleichs steht mit Namen und Platz im Text („Gibt es in Deutschland eine Alternative zu Zinsen?“) */
+  nrEinsMitLink: Boolean(NR_EINS.link) && nr1.platz === 1,
   /** Der Antwortsatz nennt eine Zahl der Depots ohne Zinsen laut Anbieter */
   depotZahlDa: depotOhneZinsen > 0 && depotOhneZinsen <= depotAnzahl,
 };
@@ -117,6 +120,36 @@ const INHALT: InhaltEintrag[] = [
 
 export const FRAGEN: Frage[] = [
   {
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4). Quelle: quran.com/2/275 und 2/278 bis 279 (Quellen oben).
+    frage: "Was sagt Allah zu Zinsen?",
+    antwort: [
+      <>
+        Im Koran erlaubt Allah den Handel und verbietet den Zins, so steht es in <ExternLink href={QURAN_275}>Sure 2, Vers 275</ExternLink>.
+      </>,
+      "In den Versen 278 und 279 fordert er auf, ausstehende Zinsen aufzugeben, und kündigt dem, der nicht davon ablässt, Krieg von Allah und seinem Gesandten an.",
+    ],
+  },
+  {
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“. Quelle: Sahih Muslim 1598 (hadithunlocked.com/muslim:1598, Quellen oben).
+    frage: "Warum darf man im Islam keine Zinsen zahlen?",
+    antwort: [
+      <>
+        Weil das Verbot nicht nur den trifft, der Zinsen nimmt. <ExternLink href={HADITH_MUSLIM}>Ein bekannter Bericht</ExternLink> nennt ausdrücklich auch den, der sie zahlt.
+      </>,
+      "Daraus leiten Gelehrte ab, dass auch das Mitwirken am Zinsvertrag zählt.",
+    ],
+  },
+  {
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“. Fundstellen: Hourani Ep. 22, 00:14:20 („So jetzt aus islamischer Sicht ist das ganz klar haram.“) und 00:14:43.
+    frage: "Sind Zinsen beim Hauskauf im Islam erlaubt?",
+    antwort: [
+      "Nein. Den normalen Baukredit mit Zinsen nennt ein Gelehrter aus islamischer Sicht ganz klar haram.",
+      <>
+        Welche Wege es ohne Zinsen gibt, steht unter <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
+      </>,
+    ],
+  },
+  {
     frage: "Sind auch Zinsen haram, die ich bekomme, ohne sie zu wollen?",
     antwort: [
       "Bei einem Girokonto fallen Gutschriften manchmal ohne dein Zutun an. Sie werden ausgerechnet und weggegeben, und die Verzinsung wird abgestellt.",
@@ -124,9 +157,10 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Darf ich Zinsgeld an die Moschee spenden?",
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Darf ich Zinsgeld an die Moschee spenden?“; Sätze wie vorher.
+    frage: "Ist es im Islam erlaubt, Zinsen zu spenden?",
     antwort: [
-      "Nach verbreiteter Auffassung nicht. Ehrenhafte Zwecke wie Moscheebau oder Korankopien werden ausgeschlossen.",
+      "Weitergeben ja, aber nicht als Spende, für die du Lohn erwartest. Ehrenhafte Zwecke wie Moscheebau oder Korankopien werden nach verbreiteter Auffassung ausgeschlossen.",
       "Üblich ist die Weitergabe an Bedürftige und für Verbrauchsgüter, etwa Essen und Trinken. Wichtig ist auch: Das Geld muss wirklich weitergegeben werden, es beiseitezulegen genügt nicht.",
       <>
         Was Sadaqa ist und wie viel du freiwillig gibst: <TL to="/blog/spenden-im-islam">{beitragName("/blog/spenden-im-islam")}</TL>
@@ -211,12 +245,10 @@ const graph = () => ({
   ],
 });
 
-const SCHLUSS = {
-  titel: `Dein erstes Halal-Depot ohne Zinsen aufs Guthaben: mein Platz 1 unter ${depotAnzahl} Depots`,
-  knopfText: "Ich möchte starten",
-  ziel: NR_EINS.link!,
-  partner: true,
-};
+/** Karte rechts und Schluss: Platz 1 des Girokonto-Vergleichs (Name, Logo, Link, Platz und Zahl aus den Daten, SEO116-09, SEO117 R4). */
+const SCHLUSS = GIRO_ENDE.aufruf;
+const GIRO_NR_EINS = GIRO_ENDE.anbieter;
+const GIRO_NR_EINS_LOGO = GIRO_ENDE.logo;
 
 /* ------------------------------------------------------------------ */
 /* Seite                                                               */
@@ -238,8 +270,8 @@ const ZinsenImIslam = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
-      schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...SCHLUSS} logo={GIRO_NR_EINS_LOGO} />}
+      schluss={<Base44Schluss {...SCHLUSS} anbieter={GIRO_NR_EINS.name} logo={GIRO_NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
@@ -265,9 +297,6 @@ const ZinsenImIslam = () => (
           </ul>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-vorn" />
 
       <section>
         <H2 id={H.riba.id}>{H.riba.text}</H2>
@@ -347,6 +376,12 @@ const ZinsenImIslam = () => (
             </li>
           </ul>
         </Fliesstext>
+        {/* SEO117 R4: Brücke zum Girokonto (memory ferne-themen-bruecke-zum-girokonto). Sachlich wie Tabelle „Welche Verträge …“ (Dispo, Zinsen aufs Guthaben) und FAQ „Sind auch Zinsen haram, die ich bekomme …“. */}
+        <GiroBruecke>
+          <p>Und Zinsen stecken nicht nur im Kredit. Auch dein Girokonto kann Zinsen bringen oder kosten, über Zinsen aufs Guthaben oder einen eingeräumten Dispo.</p>
+          <p>Die wenigsten Muslime wissen, dass sie über ihr eigenes Girokonto tagtäglich mit Zinsen arbeiten.</p>
+          <p>Ändern kannst du das mit einem kurzen Check und zehn Minuten Wechsel.</p>
+        </GiroBruecke>
       </section>
 
       <section>
@@ -479,9 +514,6 @@ const ZinsenImIslam = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 2: Selbsttest der Depots (05-system Regel 15 b). */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
-
       <section>
         <H2 id={H.tun.id}>{H.tun.text}</H2>
         <Fliesstext>
@@ -523,18 +555,6 @@ const ZinsenImIslam = () => (
           </p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du ohne Zinsen.`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <PartnerHinweis />
 

@@ -144,14 +144,19 @@ export const DATEN_AUSSAGEN = {
  * Hauptwort „Goldsparplan“ wortgleich vorn (Bauliste N02); Geld-Wort, darum das Jahr schon im Title-Tag (05-system Regel 4). „Vergleich“ steht nicht im Titel: Das Wort
  * „goldsparplan vergleich“ gehört dem Edelmetalle-Vergleich (Bauliste Z. N02 Befund, Kannibalisierung).
  */
-export const TITEL = `Goldsparplan 2026: Gold-ETC im Sparplan kaufen, ${SPAR_DEPOTS.length} Depots im Überblick`;
-export const TITLE_TAG = `Goldsparplan 2026: Gold-ETC im Sparplan, ${SPAR_DEPOTS.length} Depots`;
+/**
+ * SEO117 R4 (08.12.2026, Vault data/seo/seo117/funnel-landkarte.md Rang 4, Abschnitt 4 Variante 1): „goldsparplan“ 2.400/KD 23 bleibt vorn, dahinter die zwei Fragen aus Googles
+ * Vorschlägen „goldsparplan sinnvoll“ und „Ist ein Goldsparplan halal?“ (beide als H2 beantwortet). Kein Titel-Entscheid von Elias dagegen (Elias SEO107-01 betraf das Thema, nicht den Titel).
+ */
+export const TITEL = `Goldsparplan 2026: sinnvoll und halal? Gold-ETC im Sparplan, ${SPAR_DEPOTS.length} Depots`;
+export const TITLE_TAG = `Goldsparplan 2026: sinnvoll und halal? ${SPAR_DEPOTS.length} Depots`;
 export const META = `Goldsparplan: Gold jeden Monat kaufen, als Gold-ETC im Depot oder beim Händler. ${SPAR_DEPOTS.length} Depots für den Sparplan auf den Royal-Mint-ETC, mit Kosten und Steuer.`;
 
 export const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   was: { id: "was-ist-ein-goldsparplan", text: "Was ist ein Goldsparplan?" },
   etc: { id: "was-ist-ein-gold-etc", text: "Wie funktioniert ein Gold-ETC im Sparplan?" },
+  sinnvoll: { id: "ist-ein-goldsparplan-sinnvoll", text: "Ist ein Goldsparplan sinnvoll?" },
   depots: { id: "welche-depots-fuehren-den-sparplan", text: "Welche Depots führen einen Goldsparplan auf den Royal-Mint-ETC?" },
   passt: { id: "welches-depot-passt", text: "Welches Depot passt für deinen Goldsparplan?" },
   kosten: { id: "was-kostet-ein-goldsparplan", text: "Was kostet ein Goldsparplan?" },
@@ -172,6 +177,7 @@ const INHALT: InhaltEintrag[] = [
   { id: H.kurz.id, titel: H.kurz.text },
   { id: H.was.id, titel: H.was.text },
   { id: H.etc.id, titel: H.etc.text },
+  { id: H.sinnvoll.id, titel: H.sinnvoll.text },
   { id: H.depots.id, titel: H.depots.text },
   { id: H.passt.id, titel: H.passt.text },
   { id: H.kosten.id, titel: H.kosten.text },
@@ -227,7 +233,7 @@ const EINTRAEGE = SPAR_DEPOTS.map((b, i) => {
     passtZu: z?.kauf?.startsWith("0€") ? "Wer ohne Ordergebühr kaufen will." : i === 0 ? "Wer Gold-ETC und ETFs im selben Depot kaufen will." : `Wer schon bei ${a.name} ein Depot hat.`,
     punkte: [
       <>
-        Sparplan auf den Royal-Mint-ETC laut {extern(sp.beleg.url, portalName(sp.beleg.url))}, Stand {sp.beleg.stand}
+        Sparplan auf den Royal-Mint-ETC ({extern(sp.beleg.url, portalName(sp.beleg.url))}, Stand {sp.beleg.stand})
       </>,
       `Order beim Kauf: ${euroZeichen(z?.kauf ?? String(a.werte.orderkosten ?? ""))}`,
       `ETF-Sparplan laut Depot-Vergleich: ${euroZeichen(z?.sparplan)}`,
@@ -273,6 +279,8 @@ const euroGanz = (n: number) => `${Math.round(n).toLocaleString("de-DE")}\u00a0�
 export const GOLD_RATEN_ZEILEN = [1, 3, 5]
   .map((j) => ({ jahre: j, e: goldNach(j) }))
   .filter((z): z is { jahre: number; e: { eingezahlt: number; wert: number } } => z.e !== null);
+/** Längster Zeitraum der Tabelle, für den Satz „Goldsparplan Erfahrungen in Zahlen“ (SEO117 R4). */
+const GOLD_LETZTE = GOLD_RATEN_ZEILEN.length > 0 ? GOLD_RATEN_ZEILEN[GOLD_RATEN_ZEILEN.length - 1] : null;
 
 /* ------------------------------------------------------------------ */
 /* Fragen                                                              */
@@ -301,7 +309,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Kann ich mir das Gold aus dem Sparplan ausliefern lassen?",
     antwort: [
-      "Beim Royal-Mint-ETC ja: Privatanleger können sich laut HANetf Barren und Münzen ausliefern lassen.",
+      "Beim Royal-Mint-ETC ja: Privatanleger können sich Barren und Münzen ausliefern lassen.",
       "Bei den meisten anderen Gold-ETCs geht das nicht.",
     ],
   },
@@ -396,7 +404,7 @@ const Goldsparplan = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen; die Money Page im zweiten Absatz. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Goldsparplan heißt: Du kaufst jeden Monat Gold, als Gold-ETC im Depot oder beim Händler. Ob er halal ist, hängt am Vertrag. Den Gold-ETC der Royal Mint führen laut Portalen {SPAR_ANZAHL} von {ANZAHL_DEPOTS} Depots als
+          Goldsparplan heißt: Du kaufst jeden Monat Gold, als Gold-ETC im Depot oder beim Händler. Ob er halal ist, hängt am Vertrag. Den Gold-ETC der Royal Mint führen {SPAR_ANZAHL} von {ANZAHL_DEPOTS} Depots als
           Sparplan, vorn liegt {NR_EINS.name}.
         </p>
         <p>
@@ -415,7 +423,7 @@ const Goldsparplan = () => (
               <strong>Der Royal-Mint-ETC:</strong> {RM.kostenLabel} im Jahr, bei 10.000&nbsp;€ also {euro(RM.kosten * 100)}. Barren und Münzen kannst du dir ausliefern lassen.
             </li>
             <li>
-              <strong>Die Depots:</strong> {SPAR_ANZAHL} von {ANZAHL_DEPOTS} führen den Sparplan laut Portalen, {NR_EINS.name} liegt im Edelmetalle-Vergleich auf Platz 1.
+              <strong>Die Depots:</strong> {SPAR_ANZAHL} von {ANZAHL_DEPOTS} führen den Sparplan, {NR_EINS.name} liegt im Edelmetalle-Vergleich auf Platz 1.
             </li>
             <li>
               <strong>Steuer:</strong> Für Papiere mit Anspruch auf Lieferung von Gold sieht der Bundesfinanzhof keinen steuerpflichtigen Kapitalertrag, ob das für deinen ETC gilt, klärt dein Steuerberater.
@@ -442,7 +450,7 @@ const Goldsparplan = () => (
             zeilen={WEGE_ZEILEN}
             quelle={
               <>
-                Angaben der Anbieter laut meinem Edelmetalle-Vergleich, Stand {INAIA_STAND}, die Rate von{" "}
+                Angaben der Anbieter aus meinem Edelmetalle-Vergleich, Stand {INAIA_STAND}, die Rate von{" "}
                 <a href={INAIA_SPARPLAN_QUELLE} target="_blank" rel="noopener noreferrer">
                   INAIA
                 </a>{" "}
@@ -458,7 +466,7 @@ const Goldsparplan = () => (
         <Fliesstext>
           <p>Ein Gold-ETC ist ein Wertpapier, das du wie eine Aktie über dein Depot kaufst.</p>
           <p>
-            Ein Beispiel ist der <TL to={`/halal-anlagen/${RM.slug}`}>{RM.name}</TL>. Sein Gold liegt laut HANetf im Tresor der Royal Mint in Wales und nicht bei einer Bank.
+            Ein Beispiel ist der <TL to={`/halal-anlagen/${RM.slug}`}>{RM.name}</TL>. Sein Gold liegt im Tresor der Royal Mint in Wales und nicht bei einer Bank.
           </p>
           <p>Viele sagen Gold-ETF. Die Produkte in meiner Liste sind Gold-ETCs, dahinter stehen nummerierte Barren.</p>
           <p>
@@ -483,11 +491,27 @@ const Goldsparplan = () => (
         )}
       </section>
 
+      {/* SEO117 R4 (funnel-landkarte Rang 4): Googles Vorschläge „goldsparplan sinnvoll“ und „goldsparplan erfahrungen“ als Frage-H2 und Satz. Antwort ohne Rat und ohne
+          Halal-Urteil: Bedingung, dann die Zahlen aus der Tabelle oben (kurse.json, Royal-Mint-ETC). „goldsparplan rechner“ nicht gebaut: auf der Seite steht kein Rechner. */}
+      <section>
+        <H2 id={H.sinnvoll.id}>{H.sinnvoll.text}</H2>
+        <Fliesstext>
+          <p>Ein Goldsparplan ist sinnvoll, wenn du jeden Monat einen festen Betrag in Gold legen willst, ohne den Zeitpunkt zu wählen. Gold zahlt keine Zinsen und keine Dividende.</p>
+          {GOLD_LETZTE && (
+            <p>
+              Wer in den letzten {GOLD_LETZTE.jahre} Jahren jeden Monat {GOLD_RATE}&nbsp;€ in den Royal-Mint-ETC gesteckt hat, hat {euroGanz(GOLD_LETZTE.e.eingezahlt)} eingezahlt und heute{" "}
+              {euroGanz(GOLD_LETZTE.e.wert)}. Das sind die Goldsparplan Erfahrungen in Zahlen, ohne Kosten gerechnet.
+            </p>
+          )}
+          <p>Gold schwankt, und vergangene Rendite ist kein Versprechen.</p>
+        </Fliesstext>
+      </section>
+
       <section>
         <H2 id={H.depots.id}>{H.depots.text}</H2>
         <Fliesstext>
           <p>
-            {SPAR_ANZAHL} von {ANZAHL_DEPOTS} Depots führen den Sparplan laut Portalen. Die Tabelle zeigt die {SPAR_DEPOTS.length}, die im Edelmetalle-Vergleich am weitesten vorn liegen.
+            {SPAR_ANZAHL} von {ANZAHL_DEPOTS} Depots führen den Sparplan. Die Tabelle zeigt die {SPAR_DEPOTS.length}, die im Edelmetalle-Vergleich am weitesten vorn liegen.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
@@ -504,7 +528,7 @@ const Goldsparplan = () => (
                 werte: [euroZeichen(z?.kauf), euroZeichen(z?.sparplan), z ? (z.zinsen === "gut" ? "ja" : zinsWort[z.zinsen]) : "Offen"],
               };
             })}
-            quelle={`Preise laut Depot-Vergleich, Sparplan auf den Royal-Mint-ETC laut Portalen, Stand ${KAUFBAR.stand}. Der Preis im Depot-Vergleich gilt für ETF-Sparpläne.`}
+            quelle={`Preise aus dem Depot-Vergleich, Sparplan auf den Royal-Mint-ETC aus den Portalen unter „Wie habe ich verglichen?“, Stand ${KAUFBAR.stand}. Der Preis im Depot-Vergleich gilt für ETF-Sparpläne.`}
           />
         </div>
       </section>
@@ -546,11 +570,11 @@ const Goldsparplan = () => (
       <section>
         <H2 id={H.haendler.id}>{H.haendler.text}</H2>
         <Fliesstext>
-          <p>Ja. INAIA aus Deutschland bietet Gold und Silber als Sparplan an. Die Angaben unten stammen von der Seite von INAIA, Stand {INAIA_STAND}.</p>
+          <p>Ja. INAIA aus Deutschland bietet Gold und Silber als Sparplan an (Stand {INAIA_STAND}).</p>
           <p>
-            Die {extern(INAIA_QUELLE, "Lagerung")} kostet laut INAIA 1&nbsp;€ im Monat, egal wie viel Gold lagert. Den Aufschlag je Kauf nennt INAIA auf dieser Seite nicht.
+            Die {extern(INAIA_QUELLE, "Lagerung")} kostet bei INAIA 1&nbsp;€ im Monat, egal wie viel Gold lagert. Den Aufschlag je Kauf nennt INAIA auf dieser Seite nicht.
           </p>
-          <p>Das Gold liegt laut INAIA in Tresoren in Deutschland und der Schweiz und wird auf Wunsch zu dir nach Hause geliefert.</p>
+          <p>Bei INAIA liegt das Gold in Tresoren in Deutschland und der Schweiz und wird auf Wunsch zu dir nach Hause geliefert.</p>
           <p>Kein Händler verkauft zum reinen Metallpreis. Der Abstand zwischen Ankaufs- und Verkaufspreis ist der tatsächliche Verlust am ersten Tag.</p>
           <p>Frag vor dem Abschluss nach einer Abschlussgebühr. Lass dir aufschreiben, wie viel Gold du für deine Rate bekommst und was du beim Verkauf zurückbekommst.</p>
         </Fliesstext>
@@ -575,7 +599,7 @@ const Goldsparplan = () => (
         <Fliesstext>
           <p>Das hängt am Vertrag, nicht am Namen der Bank: Sauber ist er, wenn für deine Rate sofort Gold gekauft und dir ein bestimmter Bestand zugeordnet wird.</p>
           <p>
-            Der Gold-ETC der Royal Mint hat laut HANetf jedes Jahr ein {extern(RM.zertifikatLink!, "Shariah-Zertifikat")} von Amanie Advisors.
+            Der Gold-ETC der Royal Mint hat jedes Jahr ein {extern(RM.zertifikatLink!, "Shariah-Zertifikat")} von Amanie Advisors.
           </p>
           <p>
             Zum Vertrag und zur Übergabe: <TL to="/blog/halal-gold-kaufen">{TITEL_HALAL_GOLD}</TL>.
@@ -592,7 +616,7 @@ const Goldsparplan = () => (
           </p>
           <p>Das Urteil habe ich am {STEUER_ABRUF} auf der Seite des Bundesfinanzhofs gelesen.</p>
           <p>
-            Beim Royal-Mint-ETC können Privatanleger laut {extern(HANETF_QUELLE, "HANetf")} physische Barren und Münzen einlösen (Stand {STEUER_ABRUF}).
+            Beim Royal-Mint-ETC können Privatanleger physische {extern(HANETF_QUELLE, "Barren und Münzen einlösen")} (Stand {STEUER_ABRUF}).
           </p>
           <p>Ob das Finanzamt deinen ETC genauso behandelt und wie lange du ihn halten musst, klärt dein Steuerberater.</p>
         </Fliesstext>
@@ -602,7 +626,7 @@ const Goldsparplan = () => (
         <H2 id={H.methode.id}>{H.methode.text}</H2>
         <Fliesstext>
           <p>
-            Aufgenommen sind Depots, die den Gold-ETC der Royal Mint laut einem Portal als Sparplan führen. Sortiert habe ich nach dem Platz im Edelmetalle-Vergleich.
+            Aufgenommen sind Depots, bei denen ein Portal den Sparplan auf den Gold-ETC der Royal Mint nennt. Sortiert habe ich nach dem Platz im Edelmetalle-Vergleich.
           </p>
           <p>
             Die Portale sind {nennen([...new Set(SPAR_DEPOTS.map((b) => portalName(sparEintrag(b.anbieter.haus)!.beleg.url)))])}, die Preise stammen aus dem Depot-Vergleich. Stand: {KAUFBAR.stand}.

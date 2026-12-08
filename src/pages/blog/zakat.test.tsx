@@ -30,11 +30,12 @@ describe("/blog/zakat", () => {
       </MemoryRouter>,
     ).container;
 
-  it("Kopf: Hauptwort „Zakat“ vorn in Title, H1 und Meta, Title unter 60 ohne Jahr, Jahr in der H1, Rubrik Zakat", () => {
+  it("Kopf: Hauptwort „Zakat“ vorn in Title, H1 und Meta, Title unter 60 mit „in Deutschland 2026“, Jahr in der H1, Rubrik Zakat", () => {
     const c = zeige();
     pruefeKopf(c, { hauptwort: "Zakat", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Zakat", veroeffentlicht: "06.12.2026", aktualisiert: "08.12.2026", jahrInH1: true });
-    expect(TITLE_TAG).not.toMatch(/2026/);
-    expect(TITLE_TAG).toBe("Zakat: wer zahlt, wie viel und an wen");
+    // SEO117 R4 (Funnel-Landkarte Rang 12): Jahr als Frische-Zeichen hinter „Zakat in Deutschland“, ohne Rechner-Wörter
+    expect(TITLE_TAG).toBe("Zakat in Deutschland 2026: wie viel Prozent und an wen?");
+    expect(TITLE_TAG).not.toMatch(/rechn/i);
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/einfach erklärt/i);
   });
 
@@ -65,7 +66,7 @@ describe("/blog/zakat", () => {
         "Was ist der Unterschied zwischen Zakat und Sadaqa?",
         "Häufige Fragen zu Zakat",
       ],
-      fragenWoertlich: ["Wann zahle ich meine Zakat?", "Zählt mein Girokonto zur Zakat?"],
+      fragenWoertlich: ["Wann muss man Zakat bezahlen?", "Zählt mein Girokonto zur Zakat?", "Wie hoch ist das Zakat?", "Wen darf man Zakat geben?"],
     });
   });
 

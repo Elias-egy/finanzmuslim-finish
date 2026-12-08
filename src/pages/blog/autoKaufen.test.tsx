@@ -35,7 +35,7 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
   it("Kopf: Hauptwort „Auto kaufen ohne Zinsen halal“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Depot, F-Bild", () => {
     const c = zeige();
     expect(TITEL).toBe("Auto kaufen ohne Zinsen halal? Der komplette Guide 2026");
-    expect(TITLE_TAG).toBe("Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich");
+    expect(TITLE_TAG).toBe("Auto kaufen ohne Zinsen halal? Halal Auto finanzieren 2026");
     pruefeKopf(c, { hauptwort: "Auto kaufen ohne Zinsen halal", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Depot", veroeffentlicht: "05.09.2026", aktualisiert: "06.12.2026", jahrInH1: true });
   });
 
@@ -73,6 +73,7 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
         "Kann ich über die KT Bank ein Auto finanzieren?",
         "Wie kann ich ein Auto ohne Zinsen finanzieren?",
         "Gibt es in Deutschland eine halal Autofinanzierung?",
+        "Ist es möglich, ein Auto halal zu finanzieren?",
       ],
     });
     const t = nb(text(c).textContent);
@@ -126,7 +127,7 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
     expect(tabellen[0].querySelectorAll("tbody tr").length).toBe(5);
     expect(tabellen[1].querySelectorAll("tbody tr").length).toBe(4);
     expect(c.querySelector('button[aria-label^="Video abspielen"]')).not.toBeNull();
-    expect(FRAGEN.length).toBe(9);
+    expect(FRAGEN.length).toBe(10);
   });
 
   it("Hourani sparsam (Elias SEO110-01): keine Folge, keine Zeitangabe, kein ilmCast im Text, der Name höchstens einmal im Text, sonst nur in der Liste Quellen mit Name und Werk (SEO110-03, SEO115-11)", () => {

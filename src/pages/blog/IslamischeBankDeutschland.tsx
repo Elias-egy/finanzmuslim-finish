@@ -170,8 +170,12 @@ export const DATEN_AUSSAGEN = {
  * bringt (Elias SEO108-01: „Und dann musst du jetzt zur KT Bank?“). Keine andere Bank im Titel (Elias SEO100-06). Jahr nur in der H1 (SYSTEM-BEITRAG Regel 4).
  * Wettbewerber (wettbewerber-gliederung.md 1.2 bis 1.4): „Islamic Banking …“, keiner nennt die Frage des Lesers; das ist die Lücke.
  */
-export const TITEL = "Islamische Bank Deutschland 2026: Muss es die KT Bank sein?";
-export const TITLE_TAG = "Islamische Bank Deutschland: Muss es die KT Bank sein?";
+/**
+ * SEO117 R4 (08.12.2026, Vault data/seo/seo117/funnel-landkarte.md Rang 11, Abschnitt 4 Variante 1): das Jahr kommt in den Title-Tag (59 Zeichen), Hauptwort und Frage bleiben.
+ * Die H1 trägt dazu „wirklich“, damit Title und H1 nicht gleich sind (SEO117 R2 P6, Semrush „Title gleich H1“). Kein Titel-Entscheid von Elias dagegen (SEO107-01: „guck ob der gut ist“).
+ */
+export const TITEL = "Islamische Bank Deutschland 2026: Muss es wirklich die KT Bank sein?";
+export const TITLE_TAG = "Islamische Bank Deutschland 2026: Muss es die KT Bank sein?";
 export const META = `Islamische Bank Deutschland: Es gibt nur die KT Bank. Was sie islamisch macht, was ihr im Alltag fehlt und welche Girokonten ohne Zinsen und ohne Dispo gehen.`;
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 /** SEO116 Hebel 3 (08.12.2026): neue Abschnitte zu Islamic Banking, islamischem Kredit und der Alternative zur KT Bank, darum neues Datum. */
@@ -693,6 +697,8 @@ const IslamischeBankDeutschland = () => (
             Die KT Bank AG sitzt in Frankfurt am Main. Sie schreibt über sich: „
             {extern(KT_EINZIGE_QUELLE, "Als erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell")}“.
           </p>
+          {/* SEO117 R4 (funnel-landkarte Rang 11): Nebenwort „muslimische bank“ (70, KD 12), Aussage aus der Selbstbeschreibung oben (KT_EINZIGE_QUELLE), keine andere Bank. */}
+          <p>Suchst du eine muslimische Bank in Deutschland, ist die KT Bank nach dieser Beschreibung die einzige.</p>
           <p>
             {extern(KT_FILIALEN_QUELLE, "Filialen")} hat sie in {nennen([...KT_FILIALEN])}. {extern(KT_GIRO_QUELLE, "Das Girokonto")} kostet {geld(w(kt, "kontofuehrung"))} im Monat
             {DATEN_AUSSAGEN.ktOhneZinsUndDispo ? ", zahlt keine Guthabenzinsen und hat keinen Dispo" : ""}.

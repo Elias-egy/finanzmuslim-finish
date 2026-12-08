@@ -70,7 +70,7 @@ describe("/blog/maysir", () => {
         "Kann Investieren zur Wette werden?",
         "Häufige Fragen zu Maysir",
       ],
-      fragenWoertlich: ["Sind Sportwetten haram?", "Ist Lotto haram?", "Ist Glücksspiel haram und warum?"],
+      fragenWoertlich: ["Sind Sportwetten haram?", "Ist Lotto haram?", "Ist Glücksspiel haram und warum?", "Dürfen Muslime Glücksspiele spielen?"],
     });
   });
 
@@ -125,7 +125,7 @@ describe("/blog/maysir", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/maysir", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(7);
+    expect(FRAGEN.length).toBe(8);
   });
 
   it("Zahlen: kein Eurobetrag von Hand im Text außer dem erfundenen „100 €“ im Erklärbild (der Rechtshinweis sagt es)", () => {

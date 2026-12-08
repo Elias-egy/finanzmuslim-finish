@@ -31,8 +31,10 @@ describe("/blog/ist-bitcoin-halal", () => {
 
   it("Kopf: Hauptwort „Ist Krypto haram?“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Depot, Jahr nur in der H1", () => {
     const c = zeige();
-    expect(TITEL).toBe("Ist Krypto haram? Bitcoin, Ether und Meme-Coins 2026");
-    expect(TITLE_TAG).toBe("Ist Krypto haram? Was Gelehrte zu Bitcoin sagen");
+    // SEO117 R4 (funnel-landkarte Rang 15): „Bitcoin halal oder haram“ wortgleich wie die Titel vorn bei Google, Title gleich H1 mit Jahr
+    expect(TITEL).toBe("Ist Krypto haram? Bitcoin halal oder haram, was 2026 gilt");
+    expect(TITLE_TAG).toBe("Ist Krypto haram? Bitcoin halal oder haram 2026");
+    expect(nb(c.textContent)).toContain("Ob eine Kryptowährung halal oder haram ist");
     // P2b B2: nur eine Frage im Titel, „Ist Bitcoin halal?“ gehört zur Nachbarzeile L26
     expect(TITEL.match(/\?/g)!.length).toBe(1);
     expect(TITLE_TAG.match(/\?/g)!.length).toBe(1);
@@ -46,7 +48,7 @@ describe("/blog/ist-bitcoin-halal", () => {
       aktualisiert: "08.12.2026", // SEO117 Runde 3
       jahrInH1: true,
     });
-    expect(TITLE_TAG).not.toMatch(/2026/);
+    expect(TITLE_TAG.length).toBeLessThan(60);
   });
 
   it("Antwort zuerst: Hauptwort vorn, die Frage wird beantwortet (Stimmen), Depot und Zahl im zweiten Absatz ohne „laut Anbieter“, Money Page im ersten Drittel", () => {

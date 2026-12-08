@@ -155,6 +155,14 @@ const FAELLE: { schluessel: string; fall: string; einordnung: string; warum: str
 
 export const FRAGEN: Frage[] = [
   {
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4). Fundstelle: Hourani Ep. 01, 00:07:29 („Das sind alles Dinge, die der Islam
+    // kategorisch ablehnt und verbietet, beziehungsweise zu einer der großen Sünden macht.“), Ep. 01 auch zu Spielotheken, Wetten und Lotterie als heutigen Formen.
+    frage: "Dürfen Muslime Glücksspiele spielen?",
+    antwort: [
+      "Nein. Glücksspiel lehnt der Islam nach einem Gelehrten kategorisch ab und macht es zu einer der großen Sünden. Dazu zählen heute etwa Wetten und Lotto.",
+    ],
+  },
+  {
     frage: "Was bedeutet Maysir?",
     antwort: [
       "Glücksspiel. Gemeint ist eine Transaktion, bei der eine Person auf Kosten der anderen einen Gewinn erzielt.",

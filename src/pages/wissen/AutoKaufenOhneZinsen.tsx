@@ -69,8 +69,12 @@ const SCHLUSS = {
 
 /** H1 nach titel.tsv Z. 40 (Spalte H1, Empfehlung variante_1): Hauptwort vorn, Jahr in der H1 (05-system Regel 4). */
 export const TITEL = "Auto kaufen ohne Zinsen halal? Der komplette Guide 2026";
-/** Title-Tag nach titel.tsv Z. 40 (Empfehlung variante_1), 53 Zeichen, ohne Jahr. */
-export const TITLE_TAG = "Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich";
+/**
+ * Title-Tag (SEO117 Runde 4, Funnel-Landkarte Rang 20, Variante 1): Hauptwort vorn wie bisher, dazu „halal auto finanzieren“ (140, KD 10; GSC 14 Einblendungen) und
+ * damit „halal auto finanzierung“ (50, GSC 12), Jahr als Frische-Zeichen, 58 Zeichen. Strategie runternischen: die allgemeinen 6.000 Suchen „auto finanzieren ohne zinsen“
+ * zeigen Händler mit 0-%-Angeboten. Vorher „Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich“ (titel.tsv Z. 40).
+ */
+export const TITLE_TAG = "Auto kaufen ohne Zinsen halal? Halal Auto finanzieren 2026";
 export const META =
   "Auto kaufen ohne Zinsen halal? Bankkredit und 0 % über die Bank fallen weg. Ratenkauf beim Händler, Murabaha und der Test für echte Anbieter: so geht es.";
 
@@ -118,6 +122,15 @@ export const DATEN_AUSSAGEN = {
 /* ------------------------------------------------------------------ */
 
 export const FRAGEN: Frage[] = [
+  {
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4). Fundstellen: Hourani Ep. 21, 00:33:18 (Händler verkauft in Raten),
+    // 00:35:58 (höherer Ratenpreis vor Vertragsschluss gestattet), 00:32:30 (0 % über die Bank bleibt haram); Murabaha wie Abschnitt „Zwischenhändler“.
+    frage: "Ist es möglich, ein Auto halal zu finanzieren?",
+    antwort: [
+      "Ja, ohne Bank. Nach einem Gelehrten geht der Ratenkauf direkt beim Händler, auch zu einem höheren Ratenpreis, wenn er vor der Unterschrift feststeht.",
+      "Eine Murabaha geht, wenn der Anbieter das Auto wirklich kauft. Ein Kredit der Bank bleibt nach ihm haram, auch mit 0 %.",
+    ],
+  },
   {
     frage: "Darf ein Auto in Raten teurer sein als bar?",
     antwort: [
@@ -372,7 +385,10 @@ const AutoKaufenOhneZinsen = () => (
           <p>Weil da 0 % Zinsen steht, denken die Leute, es sei halal. Das ist nicht so, es bleibt trotzdem haram, sagt er.</p>
           <p>Der Grund: Es ist egal, ob der Aufschlag als jährlicher Prozentsatz läuft oder gleich im Preis steht. Die Bank gibt Geld und bekommt mehr Geld zurück.</p>
           <p>
-            Ein höherer Preis allein ist es nicht. Beim Ratenkauf direkt beim Händler ist er gestattet. Warum, steht unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
+            Ein höherer Preis allein ist es nicht. Beim Ratenkauf direkt beim Händler ist er gestattet.
+          </p>
+          <p>
+            Ob eine 0 % Finanzierung haram ist, hängt also daran, ob eine Bank dir das Geld gibt. Mehr dazu steht unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -563,7 +579,7 @@ const AutoKaufenOhneZinsen = () => (
             Zur Versicherung steht mehr unter <TL to="/blog/sind-versicherungen-haram">{beitragName("/blog/sind-versicherungen-haram")}</TL>.
           </p>
           <p>Der Preisunterschied zwischen Neu- und Gebrauchtwagen ist extrem. Ein Gebrauchtwagen kostet nach einer Schätzung 10 bis 15 % weniger.</p>
-          <p>Wie du als Anfänger mit dem Anlegen anfängst, steht unter <TL to="/blog/halal-investieren">Halal investieren in 2026: der komplette Guide für Anfänger</TL>.</p>
+          <p>Wie du als Anfänger mit dem Anlegen anfängst, steht unter <TL to="/blog/halal-investieren">{beitragName("/blog/halal-investieren")}</TL>.</p>
         </Fliesstext>
       </section>
 

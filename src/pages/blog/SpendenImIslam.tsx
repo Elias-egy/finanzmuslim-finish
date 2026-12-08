@@ -76,8 +76,12 @@ export const DATEN_AUSSAGEN = {
 
 /** H1: Hauptwort „Spenden im Islam“ vorn, Jahr nur hier (05-system.md Regel 4, Muslim-Thema); Entwurf ohne den gesperrten Zusatz (Regel 32). */
 export const TITEL = "Spenden im Islam 2026: was Sadaqa ist und wie viel du gibst";
-/** Title-Tag nach dem Entwurf: „Spenden im Islam: was Sadaqa ist und wie viel du gibst“, ohne Jahr, unter 60 Zeichen. */
-export const TITLE_TAG = "Spenden im Islam: was Sadaqa ist und wie viel du gibst";
+/**
+ * Title-Tag (SEO117 Runde 4, Funnel-Landkarte Rang 17): die Schreibweise „Sadaka“ (720 Suchen) hat mehr Suchen als „Sadaqa“ (480), darum steht sie im Title
+ * (Guide D4); H1 und Text bleiben bei „Sadaqa“ und nennen „Sadaka“ als Schreibweise. Ohne Dreierreihe und ohne Fidya (gehört der geplanten Seite Zakat ul Fitr), 54 Zeichen.
+ * Vorher „Spenden im Islam: was Sadaqa ist und wie viel du gibst“.
+ */
+export const TITLE_TAG = "Spenden im Islam: was Sadaka ist und wie viel du gibst";
 export const META =
   "Spenden im Islam: was Sadaqa ist, ob Spenden dich wirklich ärmer machen, welche Höhe es gibt und wie es sich mit gespendetem Zinsgeld ganz genau verhält.";
 
@@ -112,10 +116,11 @@ const INHALT: InhaltEintrag[] = [
 
 export const FRAGEN: Frage[] = [
   {
-    frage: "Was ist Sadaqa?",
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Was ist Sadaqa?“ (steht als H2 schon da).
+    frage: "Ist Spenden im Islam Pflicht?",
     antwort: [
-      // Fundstelle: (Folge 9, 00:02:00)
-      `Nach einem Gelehrten eine freiwillige Tat, anders als die Zakat keine Pflicht.`,
+      // Fundstellen: (Folge 9, 00:02:00) Sadaqa freiwillig; (Folge 6, 00:01:41) Zakat Pflicht von Allah
+      `Die freiwillige Spende, die Sadaqa, ist nach einem Gelehrten keine Pflicht. Pflicht ist die Zakat.`,
       // Fundstelle: (Folge 5, 00:00:14)
       `Du gibst sie in der Gewissheit, dass Allah dich dafür vergilt.`,
     ],
@@ -145,6 +150,14 @@ export const FRAGEN: Frage[] = [
       `Nach einem Gelehrten kann man dich nicht komplett geizig nennen, wenn du deine Pflichten wie die Zakat erfüllst und sonst nie spendest.`,
       // Fundstelle: (Folge 9, 00:02:23)
       `Der beste Zustand ist es aber nicht.`,
+    ],
+  },
+  {
+    // SEO117 R4: Frage aus Googles „Ähnliche Fragen“ („Wo kann ich Spenden im Islam?“, Funnel-Landkarte Abschnitt 4), Wortstellung gerade gezogen; „moschee spenden“ (110).
+    frage: "Wo kann ich im Islam spenden?",
+    antwort: [
+      // Fundstellen wie die Tabelle „An wen?“: Sadaqa (Folge 25, Projekte trägt die Spende, nicht die Zakat); Zakat (Folge 6, 00:06:11 bis 00:06:17)
+      `Als Sadaqa darfst du nach einem Gelehrten auch an Projekte spenden, etwa an eine Moschee oder für Koranausgaben. Die Zakat geht an Arme und Bedürftige.`,
     ],
   },
   {

@@ -62,7 +62,7 @@ describe("/blog/erbe", () => {
       h2: [
         "Kurz gesagt",
         "Was ist islamisches Erbrecht?",
-        "Wie funktioniert das Erbe im Islam?",
+        "Wie wird das Erbe im Islam aufgeteilt?",
         "Wer erbt nach dem Erbrecht im Islam?",
         "Erbt ein Mann im Islam immer doppelt so viel wie eine Frau?",
         "Gilt das islamische Erbrecht in Deutschland automatisch?",
@@ -70,7 +70,7 @@ describe("/blog/erbe", () => {
         "Was regelst du zu Lebzeiten?",
         "Häufige Fragen zum islamischen Erbrecht",
       ],
-      fragenWoertlich: ["Was ist islamisches Erbrecht?", "Wie funktioniert das Erbe im Islam?", "Wie schreibe ich ein islamisches Testament?"],
+      fragenWoertlich: ["Was ist islamisches Erbrecht?", "Wie wird das Erbe im Islam aufgeteilt?", "Wie schreibe ich ein islamisches Testament?", "Wie viel erbt die Ehefrau im Islam?"],
     });
   });
 
@@ -119,7 +119,7 @@ describe("/blog/erbe", () => {
     expect(t).not.toContain("ob man irgendwo Schulden hat");
     const h2 = (txt: string) => [...c.querySelectorAll("h2")].find((h) => nb(h.textContent) === txt)!;
     const erster = (txt: string) => nb(h2(txt).closest("section")!.querySelector("p")!.textContent);
-    expect(erster("Wie funktioniert das Erbe im Islam?")).toMatch(/^In vier Stufen: Bestattung, Schulden, Testament bis 1\/3/);
+    expect(erster("Wie wird das Erbe im Islam aufgeteilt?")).toMatch(/^In vier Stufen: Bestattung, Schulden, Testament bis 1\/3/);
     expect(erster("Wer erbt nach dem Erbrecht im Islam?")).toMatch(/^Wer erbt, hängt davon ab, wer da ist/);
   });
 
@@ -148,7 +148,7 @@ describe("/blog/erbe", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/erbe", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(8);
+    expect(FRAGEN.length).toBe(9);
   });
 
   it("Zahlen: kein Eurobetrag im Text, das Erklärbild nennt nur Stufen", () => {

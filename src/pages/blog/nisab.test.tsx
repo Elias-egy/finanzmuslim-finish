@@ -61,7 +61,7 @@ describe("/blog/nisab", () => {
     pruefeAufbau(c, {
       h2: [
         "Kurz gesagt",
-        "Wie hoch ist der Nisab 2026?",
+        "Wie hoch ist der Nisab für 2026?",
         "Was ist Nisab?",
         "Zakat Nisab: Silber oder Gold, welche Grenze gilt?",
         "Wie funktioniert das Mondjahr beim Nisab?",
@@ -108,7 +108,7 @@ describe("/blog/nisab", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/nisab", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(8);
+    expect(FRAGEN.length).toBe(9);
   });
 
   it("Zahlen: der Eurobetrag steht nie von Hand im Text, nur die Werte aus nisab.json", () => {

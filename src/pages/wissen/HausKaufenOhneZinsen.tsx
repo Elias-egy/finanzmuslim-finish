@@ -76,7 +76,9 @@ const H = {
   wege: { id: "haus-kaufen-ohne-zinsen", text: "Wie kann ich als Muslim in Deutschland ein Haus kaufen, ohne Zinsen?" },
   baukredit: { id: "baukredit-problem", text: "Warum ist ein normaler Baukredit ein Problem?" },
   murabaha: { id: "murabaha", text: "Wie funktioniert Murabaha bei einem Haus?" },
-  miete: { id: "miete-mit-kauf", text: "Ist Miete mit Kauf am Ende erlaubt?" },
+  // SEO117 R4 (Funnel-Landkarte Rang 2): H2 wortgleich wie Googles „Ähnliche Fragen“, „mietkauf haus“ (5.400, KD 10) im ersten Satz; vorher „Ist Miete mit Kauf am Ende erlaubt?“.
+  // Eigene Seite zu Mietkauf erst nach gelesener Top 10 und Elias' Wort (Landkarte Abschnitt 6 und 8).
+  miete: { id: "miete-mit-kauf", text: "Ist Mietkauf halal?" },
   musharaka: { id: "gemeinsam-kaufen", text: "Wie funktioniert der gemeinsame Hauskauf mit einem Partner?" },
   fatwa: { id: "fatwa-1999", text: "Gilt die Fatwa von 1999 auch für mich?" },
   deutschland: { id: "baufinanzierung-deutschland", text: "Gibt es eine islamische Baufinanzierung in Deutschland?" },
@@ -123,7 +125,8 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Ist Mietkauf islamisch in Ordnung?",
+    // SEO117 R4: vorher „Ist Mietkauf islamisch in Ordnung?“; die Frage „Ist Mietkauf halal?“ steht jetzt als H2, hier bleibt der Vertragsteil.
+    frage: "Worauf achte ich beim Mietkauf eines Hauses?",
     antwort: [
       "Es kommt auf die Bauart an. Stehen Miete und Kaufverpflichtung in einem Vertrag, sehen Gelehrte das kritisch, weil das islamische Recht keinen Eigentumsvorbehalt kennt: Eigentum geht ganz über oder gar nicht.",
       "Läuft erst ein reiner Mietvertrag und folgt am Ende ein eigener, neuer Kaufvertrag, ist es zulässig.",
@@ -366,7 +369,9 @@ const HausKaufenOhneZinsen = () => (
       <section>
         <H2 id={H.miete.id}>{H.miete.text}</H2>
         <Fliesstext>
-          <p>Es kommt auf die Bauart an. Den Mietkauf, wie er in Deutschland üblich ist, nennt ein Gelehrter islamisch problematisch oder nicht gestattet.</p>
+          {/* Fundstellen: Hourani Ep. 22, 00:46:51 („Mietkauf in Deutschland ist so eine Art von, ich miete etwas und kaufe es gleichzeitig.“), 00:46:58 („Das ist islamisch gesehen
+              problematisch, oder nicht gestattet,“), 00:48:20 (Miete, die im Kauf endet). */}
+          <p>Es kommt auf die Bauart an. Beim Mietkauf eines Hauses mietest du und kaufst zugleich. Diesen Mietkauf, wie er in Deutschland üblich ist, nennt ein Gelehrter islamisch problematisch oder nicht gestattet.</p>
           <p>Der Grund: Bei jedem Kauf gibt es eine sofortige Eigentumsübertragung. Einen Eigentumsvorbehalt gibt es im islamischen Recht nicht.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
@@ -539,7 +544,7 @@ const HausKaufenOhneZinsen = () => (
           <p>Wer zur Miete wohnt, ist nicht schlechter gestellt. Den Druck, unbedingt zu kaufen, nennt er oft familiär und gesellschaftlich.</p>
           <p>
             Die Gebäudeversicherung ist beim Hauskauf die nächste Frage, mehr dazu unter <TL to="/blog/sind-versicherungen-haram">{beitragName("/blog/sind-versicherungen-haram")}</TL>. Wie du als Anfänger anfängst, steht unter{" "}
-            <TL to="/blog/halal-investieren">Halal investieren in 2026: der komplette Guide für Anfänger</TL>.
+            <TL to="/blog/halal-investieren">{beitragName("/blog/halal-investieren")}</TL>.
           </p>
         </Fliesstext>
       </section>

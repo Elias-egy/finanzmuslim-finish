@@ -72,11 +72,16 @@ export const DATEN_AUSSAGEN = {
  * H1: Hauptwort „Ist Krypto haram?“ wortgleich vorn (Bauliste L30), nur eine Frage (P2b B2: „Ist Bitcoin halal?“ greift L26 an), danach das Jahr (05-system Regel 4: Muslim-Thema,
  * Jahr nur in der H1). Das Wort „für Muslime“ hängt nicht an (Regel 3), „Beleg“ und Co. stehen nicht darin (Regel 32).
  */
-export const TITEL = "Ist Krypto haram? Bitcoin, Ether und Meme-Coins 2026";
-/** Title-Tag ohne Jahr, ohne Doppelpunkt. */
-export const TITLE_TAG = "Ist Krypto haram? Was Gelehrte zu Bitcoin sagen";
+/**
+ * SEO117 R4 (08.12.2026, Vault data/seo/seo117/funnel-landkarte.md Rang 15, Abschnitt 4 Variante 1): Title „Ist Krypto haram? Bitcoin halal oder haram 2026“ (47), H1 mit „was 2026 gilt“.
+ * Vorn bei Google stehen Titel mit „halal oder haram“ und „Bitcoin“ wortgleich (zinsfrei.de, inaia); das Hauptwort „Ist Krypto haram?“ (40) bleibt vorn, eine Frage im Titel (P2b B2).
+ * Kein Titel-Entscheid von Elias dagegen. Die alte H1 trug eine Dreierreihe (Bitcoin, Ether und Meme-Coins).
+ */
+export const TITEL = "Ist Krypto haram? Bitcoin halal oder haram, was 2026 gilt";
+/** Title-Tag unter 60 Zeichen, nicht gleich der H1 (SEO117 R2 P6, Semrush „Title gleich H1“). */
+export const TITLE_TAG = "Ist Krypto haram? Bitcoin halal oder haram 2026";
 export const META =
-  "Ist Krypto haram? Für Bitcoin gibt es eine Sharia-Analyse ohne Einwand, doch Gelehrte sind uneins. Sieh, was wegfällt, was offen ist und was du zuerst tust.";
+  "Ist Krypto haram? Ob Bitcoin halal oder haram ist, sehen Gelehrte verschieden. Eine Sharia-Analyse fand keinen Einwand. Sieh, was wegfällt und was offen ist.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -413,7 +418,8 @@ const IstBitcoinHalal = () => (
       <section>
         <H2 id={H.krypto.id}>{H.krypto.text}</H2>
         <Fliesstext>
-          <p>Beides wird vertreten. Manche Gelehrte erlauben Bitcoin, einige Fatwa-Räte verbieten Krypto. Eine Antwort, die für alle gilt, gibt es heute nicht.</p>
+          {/* SEO117 R4: Nebenwort „kryptowährung halal oder haram“ (20) wortgleich, Aussage wie vorher (Stimmen-Tabelle darunter). */}
+          <p>Beides wird vertreten. Ob eine Kryptowährung halal oder haram ist, sehen Gelehrte verschieden: Manche erlauben Bitcoin, einige Fatwa-Räte verbieten Krypto. Eine Antwort, die für alle gilt, gibt es heute nicht.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle

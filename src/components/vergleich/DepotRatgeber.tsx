@@ -93,7 +93,8 @@ const EINTRAEGE: RatgeberEintrag[] = [
   { id: "halal-anlagen-kaufen", titel: "Halal-ETFs, Sukuk und Gold kaufen" },
   { id: "depot-kosten", titel: "Depot-Kosten im Vergleich" },
   { id: "depot-sicher", titel: "Wie sicher ist dein Depot?" },
-  { id: "depot-eroeffnen", titel: "So eröffnest du dein Depot" },
+  // SEO117 R4 (funnel-landkarte Rang 30): Nebenwort „depot eröffnen“ (2.400, KD 27) wortgleich vorn in der H2; „bester etf sparplan“ bleibt bei /vergleich/etf-sparplan (Karte).
+  { id: "depot-eroeffnen", titel: "Depot eröffnen: so gehst du vor" },
   { id: "depot-wechseln", titel: "Depot wechseln oder kündigen" },
   { id: "filialbank-direktbank-neobroker", titel: "Filialbank, Direktbank oder Neobroker?" },
   { id: "nicht-empfohlen", titel: "Diese Depots empfehlen wir nicht" },
@@ -512,7 +513,7 @@ export const DepotRatgeber = ({
       </RText>
 
       {/* PH1 (15.11.2026): wie Finanzfluss „Wie eröffnest du ein Depot?“ und „Wie kündigst und wechselst du deinen Broker?“. */}
-      <RH2 id="depot-eroeffnen">So eröffnest du dein Depot</RH2>
+      <RH2 id="depot-eroeffnen">Depot eröffnen: so gehst du vor</RH2>
       <RText>
         Willst du ein Depot eröffnen, brauchst du deinen Ausweis, deine Steuer-ID und ein Girokonto, von dem das Geld kommt. Hast du noch kein Konto ohne
         Zinsen, findest du eins bei den{" "}

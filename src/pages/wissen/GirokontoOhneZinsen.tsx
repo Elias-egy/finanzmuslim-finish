@@ -69,6 +69,28 @@ const SCHLUSS = {
 /* ------------------------------------------------------------------ */
 
 const ZINS_ZEILEN = zinsenAbschaltenJeBank();
+
+/**
+ * SEO117 R4 (funnel-landkarte Rang 6): H3 „Zahlt meine Bank Zinsen aufs Girokonto?“ für die Bankformen „sparkasse girokonto zinsen“ (590), „zinsen auf girokonto sparkasse“ (320),
+ * „dkb zinsen auf girokonto“ (260), „ing girokonto zinsen“ (170), „volksbank girokonto zinsen“ (110). Jeder Wert steht nur, wenn der Beleg im Girokonto-Vergleich
+ * (quellen.zinsfreiAbStart) ihn trägt; sonst fällt die Zeile weg. Hamburger Sparkasse und Berliner Volksbank haben uns schriftlich geantwortet (Wortlaut im Feld hinweis).
+ */
+const belegVon = (id: string) => {
+  const a = girokontoAnzeige.find((x) => x.id === id);
+  return a && a.werte.zinsfreiAbStart === "gut" ? String(a.quellen?.zinsfreiAbStart?.hinweis ?? "") : "";
+};
+const TR_ZEILE = ZINS_ZEILEN.find((z) => z.bank === "Trade Republic");
+export const BANK_ZINS_ZEILEN: { bank: string; wert: string }[] = [
+  { bank: "Hamburger Sparkasse", wert: "keine", traegt: /keine Guthabenverzinsung/.test(belegVon("hamburger-sparkasse-haspajoker")) },
+  {
+    bank: "Berliner Volksbank",
+    wert: "über 30 Jahre keine, von 18 bis 30 nur, wenn du Mitglied wirst",
+    traegt: /über 30 Jahre, gibt es keine Guthabenverzinsung/.test(belegVon("berliner-volksbank-girokonto")) && /wenn sie bei uns Mitglied werden/.test(belegVon("berliner-volksbank-girokonto")),
+  },
+  { bank: "DKB", wert: "0 %", traegt: /Girokonto[^.]*0,00% p\. a\./.test(belegVon("dkb-girokonto")) },
+  { bank: "ING", wert: "keine, nur auf dem Extra-Konto daneben", traegt: /Extra-Konto wird als separates Konto/.test(belegVon("ing-girokonto")) },
+  { bank: "Trade Republic", wert: "nur, wenn du die Zinsfunktion einschaltest", traegt: Boolean(TR_ZEILE && /erst, wenn du die Zinsfunktion/.test(TR_ZEILE.satz)) },
+].flatMap((z) => (z.traegt ? [{ bank: z.bank, wert: z.wert }] : []));
 const NR_EINS_GRATIS = kontoGratis(NR_EINS.id);
 const NR_EINS_ZINS = zinsHinweis("girokonto", daten(NR_EINS.id)) ?? "";
 const NR_EINS_OHNE_ZINS = NR_EINS.werte.zinsfreiAbStart === "gut";
@@ -150,10 +172,17 @@ export const kostenWerte = (id: string) => [tabellenZeile(id).kosten, zinsKurz(i
  * Hauptwort „girokonto ohne zinsen“ vorn (Bauliste L06, 20 im Monat), keine Zählung (Elias SEO108-01), Islam-Bezug hinter dem Doppelpunkt (03-regeln A22, BAUPLAN 4).
  */
 export const TITEL = "Girokonto ohne Zinsen in 2026: der komplette Guide für Muslime";
-/** Title-Tag: die gemessene Live-Fassung (titel.tsv, Entscheid „so lassen“, BAUPLAN 4), 55 Zeichen. */
-export const TITLE_TAG = "Girokonto ohne Zinsen: Was du in zehn Minuten umstellst";
+/**
+ * Title-Tag SEO117 R4 (08.12.2026, Vault data/seo/seo117/funnel-landkarte.md Rang 6, Abschnitt 4 Variante 1): Hauptwort vorn, dahinter Googles Vorschlag „girokonto haram“ als
+ * Frage des Lesers (MOFU, Elias SEO117-19: „ob Bankkonten halal sind“). Vorher „Girokonto ohne Zinsen: Was du in zehn Minuten umstellst“ (titel.tsv „so lassen“ war Claudes Deutung
+ * einer kleinen Messung, kein Entscheid von Elias). 48 Zeichen.
+ */
+export const TITLE_TAG = "Girokonto ohne Zinsen: Ist dein Girokonto haram?";
 /** Meta ohne Zählung vorn (Elias SEO108-01), beginnt mit dem Hauptwort und der Sorge des Lesers. */
 export const META = `Girokonto ohne Zinsen: Viele Muslime fragen sich, wie das geht. So stellst du Dispo und Tagesgeld ab, mit Tabelle je Bank und Konten, die ${NR_EINS_GRATIS ? "0 € im Monat kosten" : "wenig kosten"}.`;
+
+/** SEO117 R4: H3 unter der Tabelle je Bank (nicht in H, H trägt die H2). */
+export const H3_BANK_ZINS = { id: "zahlt-meine-bank-zinsen", text: "Zahlt meine Bank Zinsen aufs Girokonto?" } as const;
 
 export const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -444,9 +473,8 @@ const GirokontoOhneZinsen = () => (
         <H2 id={H.woran.id}>{H.woran.text}</H2>
         <Fliesstext>
           <p>An fünf Funktionen, nicht am Konto selbst.</p>
-          <p>
-            Ein Girokonto wickelt deinen Alltag ab. Du gibst dein Geld ab, die Bank hält es bereit, du holst es dir wieder. Ohne Konto ist ein Leben in Deutschland nicht möglich.
-          </p>
+          {/* SEO117 R4: Dreierreihe „gibst ab, hält bereit, holst wieder“ gestrichen (stimme.md, Nie), Platz für „Zahlt meine Bank Zinsen aufs Girokonto?“ in der Grenze 2.000 Wörter. */}
+          <p>Ohne Girokonto ist ein Leben in Deutschland nicht möglich.</p>
           <p>Fünf Dinge an einem Girokonto bringen Zinsen ins Spiel: der Dispo, Zinsen aufs Guthaben, die Kreditkarte mit Teilzahlung, Boni für Einlagen und angehängte Verträge.</p>
           {/* SEO117 R1: „bankkonto ohne zinsen“ 20 (Landkarte Abschnitt 6 Punkt 5, nur auf dieser Seite). */}
           <p>Ein Bankkonto ohne Zinsen heißt also: Keins dieser fünf Dinge ist bei dir aktiv.</p>
@@ -477,6 +505,16 @@ const GirokontoOhneZinsen = () => (
             Wie du bei Trade Republic die Zinsen abschaltest, steht hier: <TL to="/blog/trade-republic-halal">{beitragName("/blog/trade-republic-halal")}</TL>
           </p>
         </Fliesstext>
+        {/* SEO117 R4: Bankformen als Frage-H3, Werte aus BANK_ZINS_ZEILEN (Beleg je Bank im Girokonto-Vergleich); ohne zweite Tabelle, die Tabelle oben trägt die Spalte Guthabenzinsen. */}
+        {BANK_ZINS_ZEILEN.length === 5 && (
+          <>
+            <H3 id={H3_BANK_ZINS.id}>{H3_BANK_ZINS.text}</H3>
+            <Fliesstext>
+              <p>Die Hamburger Sparkasse und die DKB zahlen keine Zinsen aufs Girokonto, die ING nur auf dem Extra-Konto.</p>
+              <p>Bei der Berliner Volksbank gibt es über 30 Jahre keine Guthabenzinsen, von 18 bis 30 nur als Mitglied.</p>
+            </Fliesstext>
+          </>
+        )}
       </section>
 
       {/* Aufruf 2: Selbsttest, führt zum Check der Konten. */}
@@ -521,8 +559,8 @@ const GirokontoOhneZinsen = () => (
           <p>
             Ein Beispiel mit 12 % Dispozins: {DISPO_MINUS} € im Minus kosten über {DISPO_TAGE} Tage {DISPO_MINUS} € × {DISPO_SATZ} % ÷ 365 × {DISPO_TAGE} = {euroCent(DISPO_ZINS)}.
           </p>
-          <p>Klingt nach wenig. Bleibst du ein ganzes Jahr so im Minus, sind es {euroCent(DISPO_JAHR)}.</p>
-          <p>Den Dispo nur nicht zu nutzen reicht nicht, solange er eingeräumt ist. Setz den Rahmen aktiv auf null. Rechne damit, dass die Bank abrät, das ist ihr Geschäft. Es ist trotzdem dein Konto.</p>
+          <p>Bleibst du ein ganzes Jahr so im Minus, sind es {euroCent(DISPO_JAHR)}.</p>
+          <p>Den Dispo nur nicht zu nutzen reicht nicht, solange er eingeräumt ist. Setz den Rahmen aktiv auf null.</p>
           <p>
             Hast du Rücklagen, Gold oder Geld auf einem anderen Konto, bist du gehalten, das Minus damit auszugleichen. Jeder neue Gang ins Minus zählt für sich. Wie du wieder herauskommst:{" "}
             <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>.
@@ -566,7 +604,6 @@ const GirokontoOhneZinsen = () => (
             Oft nichts.{NR_EINS_GRATIS ? ` Die ${NR_EINS.name} kostet 0 € im Monat, ohne Bedingung.` : ""} Ein zinsfreies Konto muss nicht teuer sein, die Kontoführung ist der Preis für eine
             Dienstleistung und kein Zins.
           </p>
-          <p>Die ersten drei meines Vergleichs:</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -579,9 +616,7 @@ const GirokontoOhneZinsen = () => (
           />
         </div>
         {/* SEO112 M4 (Prüfer A, Elias SEO112-01): Bilder der Konten genau hier statt einer zweiten Top-3-Liste; keine eigene H2 mit denselben Namen. */}
-        <Fliesstext>
-          <p>So sehen die ersten Konten in der App aus.</p>
-        </Fliesstext>
+        {/* SEO117 R4: Einleitungssätze vor Tabelle und App-Bildern gestrichen (Beschriftung und Alt-Text sagen dasselbe), Platz in der Grenze 2.000 Wörter. */}
         <Base44AppBilder bilder={TOP3_APP_BILDER} />
         <Fliesstext>
           <p>

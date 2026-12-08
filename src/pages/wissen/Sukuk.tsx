@@ -120,8 +120,13 @@ export const DATEN_AUSSAGEN = {
 
 /** H1: Hauptwort „Sukuk“ vorn, Jahr nur hier (05-system.md Regel 4). Der Zusatz folgt Hourani Ep. 18, 01:24:22 („Es gibt eine Alternative für Anleihen, islamisch gesehen“). */
 export const TITEL = "Sukuk 2026: die islamische Alternative zur Anleihe";
-/** Title-Tag ohne Jahr, 45 Zeichen, beginnt mit dem Hauptwort. */
-export const TITLE_TAG = "Sukuk: die islamische Alternative zur Anleihe";
+/**
+ * Title-Tag SEO117 R4 (08.12.2026, Vault data/seo/seo117/funnel-landkarte.md Rang 21, Abschnitt 4 Variante 1): Hauptwort „Sukuk“ (480) vorn, Jahr, „islamische Anleihen“ wie
+ * Wikipedia und die Anbieter vorn bei Google, „Sukuk ETF“ (30) wortgleich. Die H1 bleibt bei der Alternative zur Anleihe. Kein Titel-Entscheid von Elias dagegen. 45 Zeichen.
+ */
+export const TITLE_TAG = "Sukuk 2026: islamische Anleihen und Sukuk ETF";
+/** Der erste Fonds der Datenbank mit „ETF“ im Namen, für den Satz „Als Sukuk ETF …“ (SEO117 R4, Nebenwort „sukuk etf“). */
+const SUKUK_ETF = SUKUK_FONDS.find((a) => /\bETF\b/.test(a.name));
 export const META = `Sukuk sind Anteile an einer Sache, keine Geldforderung. Sieh den Unterschied zur Anleihe, die Kosten der ${zahlWort(SUKUK_FONDS.length)} Sukuk-Fonds in Euro und wo du sie kaufst.`;
 
 const H = {
@@ -333,6 +338,8 @@ const Sukuk = () => (
           <p>
             Bei einer Anleihe leihst du einem Staat oder einer Firma Geld und bekommst dafür Zinsen. Genau das geht im Islam nicht. Sukuk lösen dasselbe Bedürfnis anders.
           </p>
+          {/* SEO117 R4: Nebenwort „islamic bonds“ (260), so heißen Sukuk auf Englisch. */}
+          <p>Auf Englisch heißen Sukuk oft Islamic Bonds, auf Deutsch islamische Anleihen.</p>
           <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
             <IlluSukuk />
             <figcaption className="mt-3 text-[16px] leading-6">Hinter dem Anteil steht ein Gebäude, das vermietet wird. Der Ertrag ist die Miete, nicht ein Zins.</figcaption>
@@ -483,6 +490,7 @@ const Sukuk = () => (
           <p>
             {zahlWort(SUKUK_FONDS.length).replace(/^./, (c) => c.toUpperCase())} Fonds dieser Art stehen in unserer <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>. Die Spalte „bei 10.000&nbsp;€“ zeigt, was eine Anlage von 10.000&nbsp;€ im Jahr kostet.
           </p>
+          {SUKUK_ETF && <p>Als Sukuk ETF steht der {SUKUK_ETF.name} in der Tabelle.</p>}
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle

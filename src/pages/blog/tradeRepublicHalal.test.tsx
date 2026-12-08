@@ -35,14 +35,17 @@ describe("/blog/trade-republic-halal", () => {
     expect(c.querySelector('[data-vorlage="beitragstext"] p')!.textContent).not.toContain(DEPOT_HALAL_SATZ);
   });
 
-  it("SEO107 Z04: Title, H1 und erster Satz beginnen mit dem Hauptwort „Trade Republic Zinsen deaktivieren“, ein H1, Title-Tag unter 60 ohne Jahr, Jahr in der H1, Meta 150 bis 160", () => {
+  // SEO117 R4 (funnel-landkarte Rang 14): Name der Adresse „Trade Republic halal“ vorn (Elias SEO69), „Zinsen deaktivieren“ wortgleich dahinter; kein „Erfahrungen“ (Elias entscheidet noch).
+  it("SEO117 R4: Title, H1 und erster Satz beginnen mit dem Hauptwort „Trade Republic halal“, „Zinsen deaktivieren“ im Title, ein H1, Title-Tag unter 60, Jahr, Meta 150 bis 160", () => {
     const c = zeige();
-    expect(TITEL).toBe("Trade Republic Zinsen deaktivieren: ist Trade Republic 2026 dann halal?");
-    expect(TITLE_TAG).toBe("Trade Republic Zinsen deaktivieren: ist es dann halal?");
-    expect(TITLE_TAG.length).toBeLessThanOrEqual(60);
-    expect(TITLE_TAG).not.toMatch(/2026/);
-    expect(TITEL.startsWith("Trade Republic Zinsen deaktivieren")).toBe(true);
-    expect(c.querySelector('[data-vorlage="beitragstext"] p')!.textContent!.startsWith("Trade Republic Zinsen deaktivieren:")).toBe(true);
+    expect(TITEL).toBe("Trade Republic halal? Zinsen deaktivieren und Halal ETFs 2026");
+    expect(TITLE_TAG).toBe("Trade Republic halal? Zinsen deaktivieren in der App 2026");
+    expect(TITLE_TAG).not.toBe(TITEL);
+    expect(TITLE_TAG.length).toBeLessThan(60);
+    expect(TITLE_TAG).toContain("Zinsen deaktivieren");
+    expect(TITEL).not.toMatch(/Erfahrung/);
+    expect(META.startsWith("Trade Republic halal?")).toBe(true);
+    expect(c.querySelector('[data-vorlage="beitragstext"] p')!.textContent!.startsWith("Trade Republic halal?")).toBe(true);
     pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "08.12.2026" });
     // SEO104: das Erfahrungsbild, EIN Querformat-Bild aus einer Datei (Elias SEO103-04), Teilen-Bild dasselbe
     const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-foto"]')!;
@@ -117,7 +120,8 @@ describe("/blog/trade-republic-halal", () => {
     expect(h3.find((h) => h.textContent === "Ist Trade Republic halal?")).toBeDefined();
     // Die Aussage zu den Zinsen im ersten Satz hängt am Link auf die Zinsseite von Trade Republic
     const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
-    expect(erster.textContent).toContain("Ja, das geht in der App. Auf der Zinsseite von Trade Republic steht, dass Zinsen erst laufen, wenn du sie selbst einschaltest");
+    // SEO117 R4: die Aussage zum Abschalten steht ohne eigenes Halal-Urteil direkt hinter der Titelfrage, belegt durch die Zinsseite
+    expect(erster.textContent).toContain("Die Zinsen kannst du in der App deaktivieren. Auf der Zinsseite von Trade Republic steht, dass Zinsen erst laufen, wenn du sie selbst einschaltest");
     expect(erster.textContent!.length).toBeLessThan(300);
   });
 

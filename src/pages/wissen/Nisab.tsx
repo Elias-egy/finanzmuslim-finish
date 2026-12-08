@@ -77,12 +77,13 @@ export const DATEN_AUSSAGEN = {
 /** H1 und Title-Tag: das Hauptwort „Nisab 2026“ ist mit Jahr gemessen (titel.tsv, Variante 1), darum steht das Jahr auch im Title. Ab Januar auf 2027 drehen. */
 export const TITEL = "Nisab 2026: ab welchem Vermögen Zakat fällig wird";
 /** Title-Tag (SEO117 R2 P6): beginnt mit dem Hauptwort der Beitragskarte „nisab 2026“ (110 Suchen), unterscheidet sich von der H1, 44 Zeichen. Ab Januar auf 2027 drehen. */
-export const TITLE_TAG = "Nisab 2026: Wert in Euro für Gold und Silber";
+/** SEO117 Runde 4 (Funnel-Landkarte Rang 24, Variante 1): „aktueller“ dazu für „aktueller nisab“ (20) und die Google-Frage „Wie hoch ist der aktuelle Nisab-Wert?“, Rest wie R2 P6, 54 Zeichen. */
+export const TITLE_TAG = "Nisab 2026: aktueller Wert in Euro für Gold und Silber";
 export const META = "Nisab 2026: der Wert für 85 Gramm Gold und 595 Gramm Silber in Euro. Ab dieser Grenze zahlst du Zakat, wenn dein Vermögen ein volles Mondjahr darüber bleibt.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
-  hoch: { id: "nisab-2026", text: "Wie hoch ist der Nisab 2026?" },
+  hoch: { id: "nisab-2026", text: "Wie hoch ist der Nisab für 2026?" },
   was: { id: "was-ist-nisab", text: "Was ist Nisab?" },
   welche: { id: "silber-oder-gold", text: "Zakat Nisab: Silber oder Gold, welche Grenze gilt?" },
   mondjahr: { id: "mondjahr", text: "Wie funktioniert das Mondjahr beim Nisab?" },
@@ -110,7 +111,8 @@ const INHALT: InhaltEintrag[] = [
 
 export const FRAGEN: Frage[] = [
   {
-    frage: "Wie hoch ist der Nisab?",
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Wie hoch ist der Nisab?“
+    frage: "Wie hoch ist der aktuelle Nisab-Wert?",
     antwort: [
       `Der Nisab entspricht 85 Gramm Gold oder 595 Gramm Silber. Am ${nisabDaten.stand} sind das ${GOLD} nach Gold und ${SILBER} nach Silber.`,
       "In Euro ist er keine feste Größe, weil er am Tagespreis hängt.",
@@ -149,6 +151,13 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Die selbst genutzte Wohnung zählt nicht, ebenso wenig das eigene Auto, Möbel oder Arbeitsgeräte.",
       "Eine Immobilie, die du gekauft hast, um sie weiterzuverkaufen, gilt dagegen als Handelsware und zählt mit ihrem Marktwert mit.",
+    ],
+  },
+  {
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4). Inhalt wie „Wie funktioniert das Mondjahr beim Nisab?“ und /blog/zakat (Folge 7, 00:05:13).
+    frage: "Ab wann ist man verpflichtet, Zakat zu zahlen?",
+    antwort: [
+      "Wenn dein Vermögen den Nisab erreicht und ein volles Mondjahr darüber bleibt. Wer darunter liegt, zahlt keine Zakat.",
     ],
   },
   {

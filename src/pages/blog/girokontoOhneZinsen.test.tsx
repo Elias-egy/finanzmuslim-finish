@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "fs";
 import path from "path";
-import GirokontoOhneZinsen, { FRAGEN, H, HOURANI, KOSTEN_SPALTEN, KURZ_SPALTEN, META, TITEL, TITLE_TAG, kostenWerte, kurzWerte } from "@/pages/wissen/GirokontoOhneZinsen";
+import GirokontoOhneZinsen, { BANK_ZINS_ZEILEN, FRAGEN, H, H3_BANK_ZINS, HOURANI, KOSTEN_SPALTEN, KURZ_SPALTEN, META, TITEL, TITLE_TAG, kostenWerte, kurzWerte } from "@/pages/wissen/GirokontoOhneZinsen";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { giroOhneZinsen, giroReihe } from "@/data/giroRatgeber";
 import { ZINSEN_ABSCHALTEN_FRAGE, zinsenAbschaltenJeBank } from "@/data/kiFragen";
@@ -52,7 +52,8 @@ describe("/blog/girokonto-ohne-zinsen", () => {
   it("Kopf: Hauptwort vorn in Title, H1 und Meta, H1 nach der Vorlage „der komplette Guide für Muslime“ ohne Zählung, Title-Tag die gemessene Fassung, Meta ohne „51 von 57“", () => {
     const c = zeige();
     expect(TITEL).toBe("Girokonto ohne Zinsen in 2026: der komplette Guide für Muslime");
-    expect(TITLE_TAG).toBe("Girokonto ohne Zinsen: Was du in zehn Minuten umstellst");
+    // SEO117 R4 (funnel-landkarte Rang 6): Title-Tag mit Googles Vorschlag „girokonto haram“ als Frage, H1 bleibt
+    expect(TITLE_TAG).toBe("Girokonto ohne Zinsen: Ist dein Girokonto haram?");
     pruefeKopf(c, {
       hauptwort: "Girokonto ohne Zinsen",
       titel: TITEL,
@@ -333,5 +334,20 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     const woerter = nb(text(c).textContent).split(/\s+/).filter(Boolean).length;
     expect(woerter, `Wörter im Text: ${woerter}`).toBeGreaterThanOrEqual(1200);
     expect(woerter, `Wörter im Text: ${woerter}`).toBeLessThanOrEqual(2000);
+  });
+  // SEO117 R4 (funnel-landkarte Rang 6): Bankformen „sparkasse girokonto zinsen“, „dkb zinsen auf girokonto“, „ing girokonto zinsen“, „volksbank girokonto zinsen“
+  it("SEO117 R4: H3 „Zahlt meine Bank Zinsen aufs Girokonto?“ unter der Tabelle je Bank, jeder Wert vom Beleg im Girokonto-Vergleich getragen, Antwort im ersten Satz", () => {
+    const c = zeige();
+    const h3 = c.querySelector(`#${H3_BANK_ZINS.id}`)!;
+    expect(h3.tagName).toBe("H3");
+    expect(h3.textContent).toBe("Zahlt meine Bank Zinsen aufs Girokonto?");
+    expect(h3.closest("section")!.querySelector("h2")!.id).toBe(H.abschalten.id);
+    // Die Sätze stehen nur, solange alle fünf Belege tragen (Wortlaut der Banken im Feld hinweis)
+    expect(BANK_ZINS_ZEILEN.map((z) => z.bank)).toEqual(["Hamburger Sparkasse", "Berliner Volksbank", "DKB", "ING", "Trade Republic"]);
+    const t = nb(h3.closest("section")!.textContent);
+    expect(t).toContain("Die Hamburger Sparkasse und die DKB zahlen keine Zinsen aufs Girokonto, die ING nur auf dem Extra-Konto.");
+    expect(t).toContain("Bei der Berliner Volksbank gibt es über 30 Jahre keine Guthabenzinsen, von 18 bis 30 nur als Mitglied.");
+    expect(nb(h3.nextElementSibling!.querySelector("p")!.textContent).length).toBeLessThan(300);
+    expect(nb(c.textContent)).not.toMatch(/laut (der |den )?(Bank|Banken|Anbieter)/);
   });
 });

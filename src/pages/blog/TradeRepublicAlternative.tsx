@@ -604,7 +604,8 @@ const TradeRepublicAlternative = () => (
       <section>
         <H2 id={H.wechsel.id}>{H.wechsel.text}</H2>
         <Fliesstext>
-          <p>Du musst Trade Republic nicht kündigen. Du eröffnest das zweite Depot und behältst bei Trade Republic, was du schon hast.</p>
+          {/* SEO117 R4 (funnel-landkarte Rang 1): „alternative trade republic“ 170 im Satz; „alternative zu trade republic“ 390 trägt die H2 „Warum suchen Muslime …“. Title bleibt (keine Titel-Zahl in Rang 1). */}
+          <p>Deine Alternative: Trade Republic behalten und ein zweites Depot dazunehmen. Kündigen musst du nichts, was du bei Trade Republic hast, bleibt dort.</p>
           <p>Neue Sparpläne legst du dann im neuen Depot an. Wie die Eröffnung abläuft, zeige ich dir im Video.</p>
         </Fliesstext>
         <Video id={VIDEO_DEPOT_EROEFFNEN.id} titel={VIDEO_DEPOT_EROEFFNEN.titel} bild={VIDEO_DEPOT_EROEFFNEN.bild} />

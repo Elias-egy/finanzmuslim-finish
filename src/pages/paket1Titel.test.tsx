@@ -17,7 +17,7 @@ const SEITEN = [
   {
     pfad: "/blog/auto-kaufen-ohne-zinsen",
     Seite: AutoKaufenOhneZinsen,
-    title: "Auto kaufen ohne Zinsen halal? Alle Wege im Vergleich",
+    title: "Auto kaufen ohne Zinsen halal? Halal Auto finanzieren 2026", // SEO117 R4 (Funnel-Landkarte Rang 20)
     h1: "Auto kaufen ohne Zinsen halal? Der komplette Guide 2026",
     h2: ["Auto kaufen ohne Zinsen halal: welche Möglichkeiten gibt es?", "Wie kann ich ein Auto ohne Zinsen finanzieren?", "Gibt es in Deutschland eine halal Autofinanzierung?"],
   },

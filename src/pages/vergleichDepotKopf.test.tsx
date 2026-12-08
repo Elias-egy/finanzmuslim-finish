@@ -250,4 +250,12 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
     expect(container.textContent).toContain(`Das beste Depot für Muslime ${UPDATE_MONAT}`);
     expect(UPDATE_MONAT).toBe("12/2026");
   });
+
+  // SEO117 R4 (funnel-landkarte Rang 30): „depot eröffnen“ (2.400, KD 27) wortgleich vorn in der H2 des Ratgebers
+  it("Depot: H2 „Depot eröffnen: so gehst du vor“ mit dem Satz „Willst du ein Depot eröffnen …“", () => {
+    const { container } = zeige(VergleichDepot, "/vergleich/depot");
+    const h2 = container.querySelector("h2#depot-eroeffnen")!;
+    expect(h2.textContent).toBe("Depot eröffnen: so gehst du vor");
+    expect(container.textContent).toContain("Willst du ein Depot eröffnen");
+  });
 });

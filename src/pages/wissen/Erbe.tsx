@@ -1,5 +1,5 @@
 import Seo from "@/components/Seo";
-import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
+import { BIO, ExternLink, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
 import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, topDrei, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
@@ -75,7 +75,8 @@ export const META =
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   was: { id: "was-ist-islamisches-erbrecht", text: "Was ist islamisches Erbrecht?" },
-  funktioniert: { id: "erbe-im-islam", text: "Wie funktioniert das Erbe im Islam?" },
+  // SEO117 R4: H2 wortgleich wie Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Wie funktioniert das Erbe im Islam?“; Hauptwort „erbe im islam“ bleibt drin.
+  funktioniert: { id: "erbe-im-islam", text: "Wie wird das Erbe im Islam aufgeteilt?" },
   wer: { id: "erbrecht-im-islam-wer-erbt", text: "Wer erbt nach dem Erbrecht im Islam?" },
   doppelt: { id: "doppelt-so-viel", text: "Erbt ein Mann im Islam immer doppelt so viel wie eine Frau?" },
   deutschland: { id: "in-deutschland", text: "Gilt das islamische Erbrecht in Deutschland automatisch?" },
@@ -123,6 +124,16 @@ const ANTEILE: { schluessel: string; wer: string; fall: string; anteil: string }
 /* ------------------------------------------------------------------ */
 
 export const FRAGEN: Frage[] = [
+  {
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4). Quelle: Koran Sure 4, Vers 12 (quran.com/4/12, Übersetzung Bubenheim und Elyas,
+    // gelesen am 08.12.2026: „Und ihnen steht ein Viertel von dem zu, was ihr hinterlaßt, wenn ihr keine Kinder habt. Wenn ihr jedoch Kinder habt, dann steht ihnen ein Achtel … zu“).
+    frage: "Wie viel erbt die Ehefrau im Islam?",
+    antwort: [
+      <>
+        Ein Viertel, wenn ihr Mann keine Kinder hinterlässt, und ein Achtel, wenn er Kinder hat. So steht es in <ExternLink href="https://quran.com/4/12">Sure 4, Vers 12</ExternLink>, jeweils nach Testament und Schulden.
+      </>,
+    ],
+  },
   {
     frage: "Gilt islamisches Erbrecht in Deutschland automatisch?",
     antwort: [

@@ -30,7 +30,8 @@ export const HALAL_ETF_ANZAHL = 7;
 
 export const ANKER_BEITRAG = {
   /* SEO107 E3 (Regel 27, Linktext = Titel der Zielseite): der Title-Tag der Seite, der Test ankertexteBeitraege.test.tsx hält beide gleich. */
-  "/blog/trade-republic-halal": "Trade Republic Zinsen deaktivieren: ist es dann halal?",
+  /* SEO117 R4: Title-Tag „Trade Republic halal? …“ (funnel-landkarte Rang 14). */
+  "/blog/trade-republic-halal": "Trade Republic halal? Zinsen deaktivieren in der App 2026",
   /* Title-Tag von /blog/halal-etf, die Zahl HALAL_ETF_ANZAHL wie in HalalEtf.tsx (TITLE_TAG); für Fuß, Menü und Karten mit kurzem Platz. */
   "/blog/halal-etf": `Halal ETF 2026: die ${HALAL_ETF_ANZAHL} besten Islamic ETFs im Vergleich`,
   "/blog/scalable-capital-vs-trade-republic": "Scalable Capital vs Trade Republic",

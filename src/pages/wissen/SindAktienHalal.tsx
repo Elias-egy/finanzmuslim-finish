@@ -163,8 +163,11 @@ export const DATEN_AUSSAGEN = {
 
 /** H1: Elias' eigener Titel (titel.tsv „so lassen“), Hauptwort vorn. */
 export const TITEL = "Sind Aktien haram? Der komplette Guide 2026";
-/** Title-Tag: Hauptwort vorn, ohne Jahr (Regel 4). */
-export const TITLE_TAG = "Sind Aktien haram? Der komplette Guide";
+/**
+ * Title-Tag: Elias' Titel wortgleich mit Jahr (Regelbuch seo-und-blog: „Sind Aktien haram? Der komplette Guide 2026“, Elias SEO61). SEO117 R4 (Vault data/seo/seo117/funnel-landkarte.md
+ * Rang 18): im Title-Tag fehlte „2026“, die H1 hatte es. Title gleich H1 ist hier gewollt, weil es Elias' Wortlaut ist.
+ */
+export const TITLE_TAG = "Sind Aktien haram? Der komplette Guide 2026";
 export const META =
   "Sind Aktien haram? Nein, wenn das Geschäft der Firma halal ist und sie nach den Grenzen der AAOIFI wenig mit Zinsen macht. Mit Rechner und Kosten in Euro.";
 
@@ -642,6 +645,8 @@ const SindAktienHalal = () => {
               normales Geschäft.
             </p>
             <p>Gewinnt die Firma, gewinnst du mit. Verliert sie, verlierst du mit. Dir gehört ein Stück von allem, was sie hat, darum ist das halal.</p>
+            {/* SEO117 R4: Nebenwort „aktien halal oder haram“ (20), Aussage wie die Abschnitte darunter (Geschäft und Zinsen der Firma). */}
+            <p>Ob Aktien halal oder haram sind, entscheidet also die einzelne Firma.</p>
           </Fliesstext>
           <AnteilBild />
           <Fliesstext>
@@ -798,7 +803,8 @@ const SindAktienHalal = () => {
           <H2 id={H.trading.id}>{H.trading.text}</H2>
           <Fliesstext>
             <p>
-              Es kommt darauf an, was du handelst. Kaufst du echte Aktien, gelten dieselben Regeln wie oben. Beim Trading wird aber meist etwas anderes gehandelt, und das fällt weg:
+              {/* SEO117 R4: Nebenwort „aktienhandel haram“ (20). */}
+              Ob Aktienhandel haram ist, kommt darauf an, was du handelst. Kaufst du echte Aktien, gelten dieselben Regeln wie oben. Beim Trading wird aber meist etwas anderes gehandelt, und das fällt weg:
             </p>
             <ul>
               <li>

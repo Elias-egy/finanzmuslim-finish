@@ -62,7 +62,7 @@ describe("/blog/ratenzahlung-haram", () => {
         "Kurz gesagt",
         "Ist Ratenzahlung haram?",
         "Darf der Ratenpreis höher sein als der Barpreis?",
-        "Ist eine Null-Prozent-Finanzierung halal?",
+        "Ist eine 0% Finanzierung haram?",
         "Ist Klarna haram?",
         "Gibt es bei PayPal eine Ratenzahlung ohne Zinsen?",
         "Wie prüfe ich es an der Kasse in dreißig Sekunden?",

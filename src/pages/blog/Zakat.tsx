@@ -110,8 +110,13 @@ export const DATEN_AUSSAGEN = {
 
 /** H1: Hauptwort „Zakat“ vorn, Jahr nur hier (05-system.md Regel 4, Muslim-Thema); titel.tsv Variante 1 ohne den gesperrten Zusatz (Regel 32). */
 export const TITEL = "Zakat in 2026: was es ist, wer zahlt, wie viel und an wen";
-/** Title-Tag nach Plan v3 (Z2, phase2-liste Zeile p2-zakat): „Zakat: wer zahlt, wie viel und an wen“, ohne Jahr, 37 Zeichen. */
-export const TITLE_TAG = "Zakat: wer zahlt, wie viel und an wen";
+/**
+ * Title-Tag (SEO117 Runde 4, Funnel-Landkarte Rang 12 und Abschnitt 4 „Elias' Beispiel Zakat, mit Zahlen“): Hauptwort „Zakat“ (1.900) vorn, dann das stärkste
+ * Zusatzwort „in Deutschland“ (zakat deutschland 170, zakat in deutschland 140, zakat germany 140), das Jahr als Frische-Zeichen, dann die Google-Vorschläge
+ * „zakat wie viel prozent“ und „Wen darf man Zakat geben?“. Ohne Dreierreihe (stimme.md), ohne „berechnen“ und „Rechner“ (gehören /zakat-rechner), 55 Zeichen.
+ * Vorher „Zakat: wer zahlt, wie viel und an wen“ (Plan v3, ohne Jahr).
+ */
+export const TITLE_TAG = "Zakat in Deutschland 2026: wie viel Prozent und an wen?";
 export const META = "Zakat im Islam: wer sie zahlt, wann sie fällig wird und an wen sie in Deutschland gehen darf. Mit Rechenbeispiel, Nisab in Euro und kostenlosem Rechner.";
 
 const H = {
@@ -121,7 +126,7 @@ const H = {
   worauf: { id: "worauf-zakat", text: "Worauf zahle ich Zakat und wie viel?" },
   faellig: { id: "zakat-faellig", text: "Wann ist Zakat fällig?" },
   wieviel: { id: "wie-viel-zakat", text: "Wie viel Zakat muss man geben?" },
-  wann: { id: "wann-zahle-ich-zakat", text: "Wann zahle ich meine Zakat?" },
+  wann: { id: "wann-zahle-ich-zakat", text: "Wann muss man Zakat bezahlen?" },
   wohin: { id: "zakat-spenden", text: "Zakat spenden in Deutschland, Österreich und der Schweiz: an wen geht sie?" },
   sadaqa: { id: "zakat-und-sadaqa", text: "Was ist der Unterschied zwischen Zakat und Sadaqa?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Zakat" },
@@ -154,7 +159,8 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Wie viel Zakat muss ich zahlen?",
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Wie viel Zakat muss ich zahlen?“
+    frage: "Wie hoch ist das Zakat?",
     antwort: [
       // Fundstelle: (Folge 17, 00:55:54)
       `Nach einem Gelehrten ${SATZ_TEXT}. Bei ${BEISPIEL_TEXT} wären das ${BEISPIEL_ZAKAT_TEXT}.`,
@@ -189,7 +195,8 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "An wen gebe ich Zakat in Deutschland?",
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „An wen gebe ich Zakat in Deutschland?“
+    frage: "Wen darf man Zakat geben?",
     antwort: [
       // Fundstelle: (Folge 6, 00:06:11 bis 00:06:17)
       `In Deutschland, Österreich und der Schweiz organisiert kein Staat die Zakat, und gibt es keinen Staat, der das organisiert, bleibst du nach einem Gelehrten bei zwei Empfängergruppen, den Armen und den Bedürftigen.`,

@@ -57,7 +57,7 @@ describe("/blog/haus-kaufen-ohne-zinsen", () => {
         "Wie kann ich als Muslim in Deutschland ein Haus kaufen, ohne Zinsen?",
         "Warum ist ein normaler Baukredit ein Problem?",
         "Wie funktioniert Murabaha bei einem Haus?",
-        "Ist Miete mit Kauf am Ende erlaubt?",
+        "Ist Mietkauf halal?",
         "Wie funktioniert der gemeinsame Hauskauf mit einem Partner?",
         "Gilt die Fatwa von 1999 auch für mich?",
         "Gibt es eine islamische Baufinanzierung in Deutschland?",

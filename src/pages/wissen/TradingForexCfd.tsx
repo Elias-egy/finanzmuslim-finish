@@ -170,10 +170,12 @@ const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Warum ist der Hebel ein Problem?",
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Warum ist der Hebel ein Problem?“ (steht als H2 schon da).
+    // Fundstelle: Hourani Ep. 17, 00:16:02 („Das mit dem Hebel ist mit Einstimmigkeit der Gelehrten haram, den Hebel zu benutzen.“).
+    frage: "Ist Traden mit Hebeln haram?",
     antwort: [
-      "Weil er ein Kredit ist. Der Broker leiht dir Geld, damit du ein Vielfaches deines Einsatzes bewegen kannst, und verdient daran über Gebühren und Finanzierungskosten.",
-      "Gelehrte beschreiben die Nutzung des Hebels als einstimmig unzulässig. Zudem wäre das Geschäft ohne ihn für Privatleute gar nicht rentabel.",
+      "Ja, die Nutzung des Hebels beschreiben Gelehrte als einstimmig unzulässig. Der Hebel ist ein Kredit: Der Broker leiht dir Geld, damit du ein Vielfaches deines Einsatzes bewegen kannst.",
+      "Er verdient daran über Gebühren und Finanzierungskosten. Zudem wäre das Geschäft ohne ihn für Privatleute gar nicht rentabel.",
     ],
   },
   {
@@ -198,9 +200,11 @@ const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Ist Aktienhandel dasselbe wie Trading?",
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Ist Aktienhandel dasselbe wie Trading?“; Sätze wie vorher
+    // (Hourani Ep. 18, 00:27:10: „ich sage nicht, dass es das Urteil von Glücksspiel hat“).
+    frage: "Ist es haram, mit Aktien zu handeln?",
     antwort: [
-      "Nein. Wer Aktien kauft, wird Miteigentümer an einem echten Geschäft. Dieser Kauf bekommt nicht das Urteil des Glücksspiels.",
+      "Aktien zu kaufen nicht. Wer Aktien kauft, wird Miteigentümer an einem echten Geschäft. Dieser Kauf bekommt nicht das Urteil des Glücksspiels.",
       "Gehebelte Produkte auf Aktien, Leerverkäufe und Derivate haben dagegen denselben Baukasten wie Forex. Ob eine einzelne Aktie in Ordnung ist, wird gesondert geprüft.",
     ],
   },

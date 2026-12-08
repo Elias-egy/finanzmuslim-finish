@@ -604,11 +604,13 @@ export const GiroRatgeber = ({
       <RText>
         Viele Banken fragen bei der Eröffnung die Schufa ab. Steht dort ein negativer Eintrag, lehnen sie den Antrag oft ab.
       </RText>
+      {/* SEO117 R4 (funnel-landkarte Rang 5): „konto trotz schufa“ 590 und „bankkonto ohne schufa“ 480 wortgleich (Elias SEO117-15: andere Begriffe als Secondary,
+          SEO117-20: „keine schlechte Idee mit ohne Schufa“); „girokonto ohne schufa“ steht in der FAQ, „guthabenkonto“ als H3 unten. */}
+      <RText>Dann suchst du ein Konto trotz Schufa oder ein Bankkonto ohne Schufa-Abfrage. Ein Girokonto bekommst du in beiden Fällen.</RText>
       {/* SEO117 R1: „girokonto ohne schufa“ 1.600, KD 38 (Landkarte P4): steht als Frage in giroFragen (giroRatgeber.ts). */}
       <RH3 id="basiskonto">Dein Recht auf ein Basiskonto</RH3>
       <RText>
-        Ein Girokonto bekommst du trotzdem. Jede Bank, die Konten für Privatkunden anbietet, muss dir ein Basiskonto
-        eröffnen.
+        Jede Bank, die Konten für Privatkunden anbietet, muss dir ein Basiskonto eröffnen.
       </RText>
       <RText>
         Ablehnen darf sie nur aus wenigen Gründen, die im Zahlungskontengesetz stehen. Ein schlechter Schufa-Eintrag gehört

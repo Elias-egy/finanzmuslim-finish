@@ -174,7 +174,12 @@ export const DATEN_AUSSAGEN = {
 export const TITEL = "Halal investieren in 2026: der komplette Guide für Anfänger";
 /* SEO106 K-Titel (Vault data/seo/quellen/semrush-2026-12/beitragsplan/titel/titel.tsv): Title nach Spalte empfehlung und h1_empfehlung. */
 /* Das Jahr steht in der H1, nicht im Title, wie bei den Gewinnern. */
-export const TITLE_TAG = "Halal investieren: der komplette Guide für Anfänger";
+/**
+ * SEO117 R4 (08.12.2026, Vault data/seo/seo117/funnel-landkarte.md Rang 22, Abschnitt 4 Variante 1): „islamkonform investieren“ hat in der Search Console 173 Einblendungen
+ * in 90 Tagen (Semrush 0), darum „islamkonform“ und „Geld anlegen“ in den Title-Tag, Jahr wie in den Varianten der Landkarte. Die H1 bleibt der komplette Guide (Regelbuch:
+ * „Full Guide“, Elias SEO12), kein Titel-Entscheid von Elias gegen den Title-Tag. 49 Zeichen.
+ */
+export const TITLE_TAG = "Halal investieren 2026: islamkonform Geld anlegen";
 export const META = `Halal investieren als Anfänger in vier Schritten: Depot ohne Zinsen, Halal ETF und Sparplan ab ${start?.ab ?? 1} €. Mit Kosten in Euro, Checkliste und Platz 1 aus ${depotAnzahl} Depots.`;
 
 const H = {
@@ -512,7 +517,8 @@ const HalalInvestieren = () => (
         <H3 id={H.s1.id}>{H.s1.text}</H3>
         <Fliesstext>
           <p>
-            Ein Depot ist dein Konto für Wertpapiere. {depotOhneZinsen} der {depotAnzahl} Depots aus unserem Vergleich kannst du ohne Zinsen nutzen.
+            {/* SEO117 R4: Nebenwort „halal investieren deutschland“ (30), Zahl aus dem Depot-Vergleich (Depots in Deutschland). */}
+            Ein Depot ist dein Konto für Wertpapiere. Zum halal Investieren in Deutschland kannst du {depotOhneZinsen} der {depotAnzahl} Depots aus unserem Vergleich ohne Zinsen nutzen.
           </p>
         </Fliesstext>
         <H3 id={H.s2.id}>{H.s2.text}</H3>

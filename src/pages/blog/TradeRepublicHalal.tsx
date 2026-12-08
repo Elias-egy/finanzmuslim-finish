@@ -183,10 +183,16 @@ export const DATEN_AUSSAGEN = {
  * SEO107 Z04 (Bauliste, Hauptwort „trade republic zinsen deaktivieren“, Semrush 90, KD 25; titel.tsv, Zeile /blog/trade-republic-zinsen-deaktivieren): Hauptwort wortgleich vorn in
  * Title-Tag, H1 und erstem Satz (05-system Regel 1). Das Jahr steht nur in der H1 (Regel 4: Muslim-Thema). Vorher (B1 Paket 1): Hauptwort „trade republic halal“ (20 Suchen).
  */
-export const TITEL = "Trade Republic Zinsen deaktivieren: ist Trade Republic 2026 dann halal?";
-/** Title-Tag unter 60 Zeichen, Hauptwort vorn, ohne Jahr (Regel 4). */
-export const TITLE_TAG = "Trade Republic Zinsen deaktivieren: ist es dann halal?";
-export const META = `Trade Republic Zinsen deaktivieren: So geht es in der App, das kostet es, und ${trE.x} von ${trE.y} Halal ETFs kaufst du dort. Dazu, wo du mehr Halal ETFs bekommst.`;
+/**
+ * SEO117 R4 (08.12.2026, Vault data/seo/seo117/funnel-landkarte.md Rang 14 und Abschnitt 4): Title und H1 beginnen mit dem Namen der Adresse
+ * „trade republic halal“ (Elias SEO69: „Titel und Link … nicht den gleichen Namen. Großer Fehler.“), „Zinsen deaktivieren“ (90) bleibt wortgleich direkt dahinter.
+ * Kein ausdrücklicher Titel-Entscheid von Elias dagegen (SEO107 Z04 war eine Bauliste). „Erfahrungen“ (9.900) steht bewusst nicht im Titel und nicht als Abschnitt:
+ * ob die Seite einen Abschnitt „Trade Republic Erfahrungen“ bekommt, entscheidet Elias noch.
+ */
+export const TITEL = "Trade Republic halal? Zinsen deaktivieren und Halal ETFs 2026";
+/** Title-Tag unter 60 Zeichen, Hauptwort vorn, nicht gleich der H1 (SEO117 R2 P6, Semrush „Title gleich H1“). */
+export const TITLE_TAG = "Trade Republic halal? Zinsen deaktivieren in der App 2026";
+export const META = `Trade Republic halal? Die Zinsen deaktivierst du in der App, dann bekommst du keine. Dazu siehst du, welche ${trE.x} von ${trE.y} Halal ETFs du bei Trade Republic kaufst.`;
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt: Trade Republic für Muslime" },
@@ -360,10 +366,10 @@ const TradeRepublicHalal = () => (
       <Fliesstext>
         {/* B1 (Hebel 3, Antwort zuerst): der erste Absatz beantwortet die Zinsfrage mit Hauptwort, Zahl und dem Beleg von Trade Republic. */}
         <p data-antwort-zuerst="">
-          {/* SEO107 Z04: erster Satz beginnt wortgleich mit dem Hauptwort „Trade Republic Zinsen deaktivieren“. SEO115: „Ja“ vorn, nur wo die Zinsseite von Trade Republic es trägt, und der Satz nennt die Seite. */}
+          {/* SEO117 R4: erster Satz beginnt wortgleich mit dem Hauptwort „Trade Republic halal“, ohne eigenes Halal-Urteil (M15); das Abschalten nur, wo die Zinsseite von Trade Republic es trägt. */}
           {DATEN_AUSSAGEN.zinsenNurAufWunsch
-            ? "Trade Republic Zinsen deaktivieren: Ja, das geht in der App. Auf der "
-            : "Trade Republic Zinsen deaktivieren: Wie Trade Republic Zinsen auf dein Guthaben zahlt, steht auf der "}
+            ? "Trade Republic halal? Die Zinsen kannst du in der App deaktivieren. Auf der "
+            : "Trade Republic halal? Wie Trade Republic Zinsen auf dein Guthaben zahlt, steht auf der "}
           <a href={TR_ZINS_QUELLE} target="_blank" rel="noopener noreferrer">
             Zinsseite von Trade Republic
           </a>
