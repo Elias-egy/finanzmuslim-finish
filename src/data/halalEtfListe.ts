@@ -21,6 +21,43 @@ import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 export const RENDITE_STAND = "30.10.2026";
 export const POSITIONEN_STAND = "03.11.2026";
 
+/**
+ * SEO117 Runde 3 (Vault data/seo/seo117/wettbewerb-runde3.md, halal etf Punkt 2): Rendite je abgeschlossenem Kalenderjahr in Euro mit Ausschüttungen,
+ * aus dem justETF-Profil je ISIN (https://www.justetf.com/de/etf-profile.html?isin=<ISIN>, Abschnitt „Renditen im Überblick“, abgerufen am 08.12.2026).
+ * Abgeschlossene Jahre ändern sich nicht mehr. null heißt: Den Fonds gab es in diesem Jahr noch nicht ganz.
+ */
+export const KALENDERJAHRE = [2025, 2024, 2023, 2022] as const;
+export type Kalenderjahr = (typeof KALENDERJAHRE)[number];
+export const RENDITE_JAHR_ABRUF = "08.12.2026";
+export const RENDITE_JAHR: Record<string, Record<Kalenderjahr, string | null>> = {
+  IE00B27YCN58: { 2025: "+5,69 %", 2024: "+11,95 %", 2023: "+18,66 %", 2022: "-6,30 %" },
+  IE000UOXRAM8: { 2025: "+5,07 %", 2024: "+25,68 %", 2023: "+24,48 %", 2022: null },
+  IE00B296QM64: { 2025: "+2,89 %", 2024: "+15,82 %", 2023: "+20,58 %", 2022: "-6,18 %" },
+  IE00B27YCP72: { 2025: "+32,08 %", 2024: "-2,06 %", 2023: "+9,77 %", 2022: "-17,91 %" },
+  IE000X9FTI22: { 2025: "+7,01 %", 2024: "+12,66 %", 2023: "+21,59 %", 2022: null },
+  IE000LFC57H7: { 2025: null, 2024: null, 2023: null, 2022: null },
+  IE00BMYMHS24: { 2025: "+4,55 %", 2024: "+19,73 %", 2023: "+18,55 %", 2022: "-17,11 %" },
+};
+
+/**
+ * Vergleichswert ohne Shariah-Prüfung für /blog/halal-etf (Vor- und Nachteile, Frage zu 2022): der iShares Core MSCI World (IE00B4L5Y983), justETF-Profil
+ * https://www.justetf.com/de/etf-profile.html?isin=IE00B4L5Y983, abgerufen am 08.12.2026: TER 0,20 % p.a., 1.247 Positionen, Sektor Finanzen 17,62 % (Stand 30.10.2026),
+ * Kalenderjahr 2022 −12,96 %. Dazu der Sektor Technologie des iShares MSCI World Islamic aus seinem justETF-Profil: 41,94 % (Stand 30.10.2026). Kein Halal-Urteil.
+ */
+export const WELT_OHNE_FILTER = {
+  name: "iShares Core MSCI World",
+  isin: "IE00B4L5Y983",
+  kosten: 0.2,
+  kostenLabel: "0,20 %",
+  positionen: 1247,
+  finanzen: "17,62 %",
+  sektorStand: "30.10.2026",
+  jahr2022: "-12,96 %",
+  url: "https://www.justetf.com/de/etf-profile.html?isin=IE00B4L5Y983",
+  abruf: "08.12.2026",
+} as const;
+export const WORLD_ISLAMIC_TECHNOLOGIE = { anteil: "41,94 %", stand: "30.10.2026", url: "https://www.justetf.com/de/etf-profile.html?isin=IE00B27YCN58" } as const;
+
 export type EtfEintrag = {
   platz: number;
   isin: string;

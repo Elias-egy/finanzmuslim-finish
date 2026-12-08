@@ -43,7 +43,7 @@ describe("/blog/ist-bitcoin-halal", () => {
       meta: META,
       rubrik: "Depot",
       veroeffentlicht: "15.08.2026",
-      aktualisiert: "06.12.2026",
+      aktualisiert: "08.12.2026", // SEO117 Runde 3
       jahrInH1: true,
     });
     expect(TITLE_TAG).not.toMatch(/2026/);
@@ -75,6 +75,7 @@ describe("/blog/ist-bitcoin-halal", () => {
         "Ist Krypto haram?",
         "Ist Bitcoin haram?",
         "Welche Arten von Krypto gibt es?",
+        "Welche Coins sind geprüft?", // SEO117 Runde 3
         "Ist Bitcoin eine Währung oder eine Ware?",
         "Ist Bitcoin halal und wo kaufen Muslime Krypto?",
         "Häufige Fragen zu Krypto im Islam",
@@ -86,12 +87,13 @@ describe("/blog/ist-bitcoin-halal", () => {
   it("Tabellen: Stimmen, Was du machst, Arten von Krypto und der Kurs von Bitcoin in Euro", () => {
     const c = zeige();
     const tabellen = [...c.querySelectorAll("table")];
-    expect(tabellen.length).toBe(4);
+    expect(tabellen.length).toBe(5); // SEO117 Runde 3: Coin-Tabelle nach den Arten
     const kopf = (t: Element) => [...t.querySelectorAll("thead th")].map((h) => nb(h.textContent));
     expect(kopf(tabellen[0])).toEqual(["Wer", "Einordnung", "Warum"]);
     expect(kopf(tabellen[1])).toEqual(["Was du machst", "Einordnung", "Warum"]);
     expect(kopf(tabellen[2])).toEqual(["Art", "Einordnung", "Was es ist", "Warum"]);
-    expect(kopf(tabellen[3])).toEqual(["Kurs", "6 Monate", "1 Jahr", "5 Jahre"]);
+    expect(kopf(tabellen[3])).toEqual(["Coin", "Wer geprüft hat", "Was gefunden wurde"]);
+    expect(kopf(tabellen[4])).toEqual(["Kurs", "6 Monate", "1 Jahr", "5 Jahre"]);
     expect(tabellen[0].querySelectorAll("tbody tr").length).toBe(5);
     expect(tabellen[1].querySelectorAll("tbody tr").length).toBe(4);
     expect(tabellen[2].querySelectorAll("tbody tr").length).toBe(3);
@@ -138,7 +140,7 @@ describe("/blog/ist-bitcoin-halal", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/ist-bitcoin-halal", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(8);
+    expect(FRAGEN.length).toBe(11); // SEO117 Runde 3: Staking, Stablecoins, Krypto-Sparplan
     expect(FRAGEN.map((f) => f.frage)).toContain("Ist Krypto halal?");
   });
 

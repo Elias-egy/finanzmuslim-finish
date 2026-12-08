@@ -32,7 +32,7 @@ import {
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { halalAnlagen } from "@/data/halalAnlagen";
-import { etfListe as etfListeAlle, etfsMitSpendeBeleg, anlageVon } from "@/data/halalEtfListe";
+import { etfListe as etfListeAlle, etfsMitSpendeBeleg, anlageVon, sparplanAnzahl } from "@/data/halalEtfListe";
 import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, depotGebuehrFrei, depotOhneZinsen, depotReihe, depotSparplanFrei, sparplanStart } from "@/data/depotRatgeber";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
@@ -42,6 +42,8 @@ import { Base44AppBilder } from "@/components/blog/appBilderPaar";
 import { VIDEO_DEPOT_EROEFFNEN } from "@/data/blogVideos";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { aktien as TOP100 } from "@/data/top100Aktien";
+import { kursFuerIsin, kursQuelle, kursStand } from "@/lib/kurse";
 
 const QUELLEN_LISTE = quellenVon("halal-investieren");
 
@@ -67,7 +69,9 @@ const PFAD = "/blog/halal-investieren";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
-const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
+/** SEO117 Runde 3: neue Zeilen, Raten-Tabelle und Fragen, darum neues Datum. Die Kosten der Anlagen stammen weiter vom 07.12.2026 (KOSTEN_STAND). */
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const KOSTEN_STAND = "07.12.2026";
 const RECHTSHINWEIS =
   "Zahlen und Reihenfolge stammen aus unseren Vergleichen.";
 
@@ -120,6 +124,34 @@ const zinsNrEins = zinsHinweis("depot", NR_EINS) ?? "";
 const start = sparplanStart();
 const platz = (a: RohAnbieter) => depotReihe.findIndex((x) => x.id === a.id) + 1;
 
+/**
+ * SEO117 Runde 3 (Vault data/seo/seo117/wettbewerb-runde3.md, halal investieren Punkt 1): „Auf einen Blick“ von 3 auf 5 Zeilen. Einordnung nur mit den Etiketten, die unsere
+ * Seiten schon mit Beleg führen: Halal ETF „zertifiziert“ und Einzelaktie „geht mit Prüfung“ (/blog/sind-aktien-haram, WEGE), Gold-ETC „zertifiziert“ (/blog/halal-gold-kaufen,
+ * WEGE), Sukuk „zertifiziert“ (alle Sukuk-Fonds der Datenbank mit Zertifikat für das Produkt, zertifikatArt „produkt“), Bitcoin und Ether „je nach Gelehrtem“
+ * (/blog/ist-bitcoin-halal, ARTEN). Immobilien und Tagesgeld fehlen: Für sie führt keine Seite ein Etikett mit Beleg (Bauliste: nicht raten, Zeile weglassen).
+ */
+const AKTIEN_LISTE = TOP100.length;
+const KRYPTO = halalAnlagen.filter((a) => a.kategorie === "krypto");
+const SUKUK_ZERTIFIZIERT = SUKUK.length > 0 && SUKUK.every((a) => a.zertifikatArt === "produkt");
+
+/**
+ * „Halal investieren mit 50, 100 oder 500 € im Monat“ (Bauliste Punkt 2): je Rate dieselbe Rechnung wie im Einstieg von /blog/halal-etf, jeden Monat eine Rate in Platz 1 der
+ * ETF-Liste zu den Monatskursen der letzten fünf Jahre (src/data/kurse.json, Quelle und Stand dort), nur Kursgewinn ohne Ausschüttungen. Vergangene Rendite ist kein Versprechen.
+ */
+const ETF_EINS = ETFS[0];
+const RATEN = [50, 100, 500];
+const nachFuenfJahren = (betrag: number) => {
+  const reihe = kursFuerIsin(ETF_EINS.isin)?.reihe ?? [];
+  if (reihe.length < 60) return null;
+  let anteile = 0;
+  for (const [, kurs] of reihe.slice(-60)) anteile += betrag / kurs;
+  return { eingezahlt: 60 * betrag, wert: anteile * reihe[reihe.length - 1][1] };
+};
+const euroGanz = (n: number) => `${Math.round(n).toLocaleString("de-DE")}\u00a0€`;
+export const RATEN_ZEILEN = RATEN.map((r) => ({ rate: r, ergebnis: nachFuenfJahren(r) })).filter(
+  (z): z is { rate: number; ergebnis: { eingezahlt: number; wert: number } } => z.ergebnis !== null,
+);
+
 /** Aussagen, die fest im Text stehen und nur gelten, solange die Daten sie tragen (Test halalInvestieren.test.tsx). */
 export const DATEN_AUSSAGEN = {
   /** „Bei der Nr. 1 hat dein Guthaben 0 % Zinsen“ (Schritt 2) */
@@ -151,6 +183,7 @@ const H = {
   was: { id: "was-ist-halal-investieren", text: "Was heißt halal oder islamkonform investieren?" },
   start: { id: "so-faengst-du-an", text: "Wie fange ich an, halal zu investieren?" },
   geld: { id: "wie-viel-geld-zum-start", text: "Wie viel Geld brauche ich zum Start?" },
+  raten: { id: "halal-investieren-50-100-500", text: "Halal investieren mit 50, 100 oder 500 € im Monat" },
   s1: { id: "schritt-depot", text: "1. Depot ohne Zinsen eröffnen" },
   s2: { id: "schritt-zinsen", text: "2. Zinsen aufs Guthaben auslassen" },
   s3: { id: "schritt-etf", text: "3. Halal ETF wählen" },
@@ -240,6 +273,22 @@ const FRAGEN: Frage[] = [
   {
     frage: "Muss ich die Zinsen spenden, wenn mein Depot welche zahlt?",
     antwort: [`${ZINS_SPENDEN} Lass die Zinsen von Anfang an aus.`],
+  },
+  /* SEO117 Runde 3 (halal investieren Punkt 3): zwei Fragen, Antwort im ersten Satz. Keine Prozente an einer Anlage (Leser-Skill Regel 24), nur Schritte und Zahlen aus den
+     Daten. „zinsfrei investieren“ nach DEPOT_HALAL_SATZ und dem Satz im Abschnitt „Was heißt halal investieren?“. */
+  {
+    frage: "Wie lege ich 10.000 € halal an?",
+    antwort: [
+      `In drei Schritten: Depot ohne Zinsen eröffnen, das Guthaben ohne Zinsen lassen, dann einen Halal ETF kaufen. Beim ${ETF_EINS.name} kosten 10.000 € im Jahr ${bei10000(anlageVon(ETF_EINS.isin).kosten)}.`,
+      `Du kannst alles auf einmal anlegen oder es über einen Sparplan verteilen. Gold-ETC und Sukuk kommen dazu, wenn du einen Teil ohne Aktien willst.`,
+    ],
+  },
+  {
+    frage: "Was heißt zinsfrei investieren?",
+    antwort: [
+      "Zinsfrei investieren heißt: Dein Depot zahlt dir keine Zinsen aufs Guthaben, und du nimmst keinen Kredit des Brokers.",
+      `Dein Gewinn kommt aus Firmen, Gold oder Sukuk. ${depotOhneZinsen} der ${depotAnzahl} Depots in unserem Vergleich kannst du so nutzen.`,
+    ],
   },
 ];
 
@@ -382,33 +431,47 @@ const HalalInvestieren = () => (
       <section>
         <H2 id={H.blick.id}>{H.blick.text}</H2>
         <Fliesstext>
-          <p>Diese drei Anlagen kaufst du im Depot. Daneben stehen die Kosten im Jahr, bei 10.000&nbsp;€ in Euro.</p>
+          <p>Fast alles davon kaufst du im Depot. Daneben stehen die Kosten im Jahr, bei 10.000&nbsp;€ in Euro, und wie die Anlage eingeordnet ist.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel="Anlage"
-            beschriftung="Halal ETF, islamische Anleihen und Gold im Vergleich: Kosten im Jahr, Auswahl und wozu sie passen"
-            spalten={["Kosten im Jahr", "Zur Auswahl", "Passt zu"]}
+            beschriftung="Halal ETF, einzelne Aktien, islamische Anleihen, Gold und Krypto im Vergleich: Kosten im Jahr, Auswahl, Einordnung und wozu sie passen"
+            spalten={["Kosten im Jahr", "Zur Auswahl", "Einordnung", "Passt zu"]}
             zeilen={[
               {
                 schluessel: "etf",
                 merkmal: "Halal ETF",
-                werte: [`${pz(etfK.min)} bis ${pz(etfK.max)}, ${bei10000(etfK.min)} bis ${bei10000(etfK.max)}`, `${ETFS.length} ETFs`, BEISPIEL_ETF.amBestenFuer],
+                werte: [`${pz(etfK.min)} bis ${pz(etfK.max)}, ${bei10000(etfK.min)} bis ${bei10000(etfK.max)}`, `${ETFS.length} ETFs`, "zertifiziert", BEISPIEL_ETF.amBestenFuer],
               },
               {
-                schluessel: "sukuk",
-                merkmal: "Islamische Anleihen (Sukuk)",
-                werte: [`${pz(sukukK.min)} bis ${pz(sukukK.max)}, ${bei10000(sukukK.min)} bis ${bei10000(sukukK.max)}`, `${SUKUK.length} Fonds`, "einen Teil ohne Aktien"],
+                schluessel: "aktie",
+                merkmal: "Einzelne Aktie",
+                werte: [`keine laufenden, je Kauf die Order, bei ${NR_EINS.name} ${orderNrEins}`, `${AKTIEN_LISTE} in meiner Liste`, "geht mit Prüfung", "wer eine Lieblingsfirma hat"],
               },
+              ...(SUKUK_ZERTIFIZIERT
+                ? [
+                    {
+                      schluessel: "sukuk",
+                      merkmal: "Islamische Anleihen (Sukuk)",
+                      werte: [`${pz(sukukK.min)} bis ${pz(sukukK.max)}, ${bei10000(sukukK.min)} bis ${bei10000(sukukK.max)}`, `${SUKUK.length} Fonds`, "zertifiziert", "einen Teil ohne Aktien"],
+                    },
+                  ]
+                : []),
               {
                 schluessel: "gold",
                 merkmal: "Gold-ETC",
-                werte: [`${pz(goldK.min)} bis ${pz(goldK.max)}, ${bei10000(goldK.min)} bis ${bei10000(goldK.max)}`, `${GOLD.length} ETCs`, "Gold im selben Depot"],
+                werte: [`${pz(goldK.min)} bis ${pz(goldK.max)}, ${bei10000(goldK.min)} bis ${bei10000(goldK.max)}`, `${GOLD.length} ETCs`, "zertifiziert", "Gold im selben Depot"],
+              },
+              {
+                schluessel: "krypto",
+                merkmal: "Krypto (Bitcoin, Ether)",
+                werte: ["keine laufenden, je Kauf die Gebühr der Börse", `${KRYPTO.length} Coins mit Sharia-Analyse`, "je nach Gelehrtem", "einen kleinen Teil, freiwillig und mit Vorsicht"],
               },
             ]}
             quelle={
               <>
-                Kosten nach den Angaben der Anbieter, je Anlage in unserer <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>. Stand {AKTUALISIERT.text}.
+                Kosten nach den Angaben der Anbieter, je Anlage in unserer <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>. Stand {KOSTEN_STAND}.
               </>
             }
           />
@@ -496,6 +559,39 @@ const HalalInvestieren = () => (
           </p>
         </Fliesstext>
       </section>
+
+      {RATEN_ZEILEN.length > 0 && (
+        <section>
+          <H2 id={H.raten.id}>{H.raten.text}</H2>
+          <Fliesstext>
+            <p>
+              Mit 50 € im Monat legst du dein Geld genauso halal an wie mit 500 €: dasselbe Depot ohne Zinsen, derselbe Halal ETF, nur die Rate ist anders.
+            </p>
+            <p>
+              So viel wäre in fünf Jahren aus einem Sparplan auf den {ETF_EINS.name} geworden, jeden Monat eine Rate zum Monatskurs.
+            </p>
+          </Fliesstext>
+          <div className={TABELLE_KLASSE}>
+            <RuhigeTabelle
+              merkmalTitel="Rate im Monat"
+              beschriftung={`Halal investieren mit 50, 100 oder 500 € im Monat: eingezahlt und Wert nach fünf Jahren im ${ETF_EINS.name}`}
+              spalten={["Eingezahlt in 5 Jahren", "Wert heute"]}
+              zeilen={RATEN_ZEILEN.map((z) => ({
+                schluessel: String(z.rate),
+                merkmal: euroGanz(z.rate),
+                werte: [euroGanz(z.ergebnis.eingezahlt), euroGanz(z.ergebnis.wert)],
+              }))}
+              quelle={`Monatskurse von ${kursQuelle}, Stand ${kursStand}, nur Kursgewinn ohne Ausschüttungen und ohne Depotkosten. Vergangene Rendite ist kein Versprechen.`}
+            />
+          </div>
+          <Fliesstext>
+            <p>
+              Einen Sparplan auf diesen ETF bieten {sparplanAnzahl(ETF_EINS)} Depots. Bei {depotSparplanFrei} der {depotAnzahl} Depots in unserem Vergleich kostet die Ausführung
+              0 €.
+            </p>
+          </Fliesstext>
+        </section>
+      )}
 
       <section>
         <H2 id={H.etf.id}>{H.etf.text}</H2>

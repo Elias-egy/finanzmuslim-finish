@@ -49,7 +49,7 @@ import {
 import { kursFuerIsin } from "@/lib/kurse";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
-import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
+import { depotAnzahl, depotOhneZinsen, depotSparplanAb, depotSparplanFrei, depotVorn } from "@/data/depotRatgeber";
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { fotoDa } from "@/lib/blogFotos";
 import { beitragName } from "@/data/wissenBeitraege";
@@ -61,7 +61,14 @@ import {
   etfsMitSpendeBeleg,
   gepruefteDepots,
   kaufbarBei,
+  KALENDERJAHRE,
+  RENDITE_JAHR,
+  RENDITE_JAHR_ABRUF,
+  RENDITE_STAND,
   sparplanAnzahl,
+  sparplanAuf,
+  WELT_OHNE_FILTER,
+  WORLD_ISLAMIC_TECHNOLOGIE,
   type EtfEintrag,
 } from "@/data/halalEtfListe";
 import { quellenVon } from "@/data/beitragQuellen";
@@ -248,6 +255,60 @@ export const VORN_SATZ = vornFuehrt > 0 ? `${vornDepot} führt ${vornFuehrt === 
  */
 const amBestenFuer = (e: EtfEintrag) => e.amBestenFuer;
 
+/**
+ * SEO117 Runde 3 (Vault data/seo/seo117/wettbewerb-runde3.md, halal etf Punkt 1): die Vergleichstabelle bekommt ISIN, Ertrag, Domizil, Sparplan und Shariah-Prüfung.
+ * Ertrag und Domizil aus halalAnlagen.ts (Felder ertrag, domizil, Angaben der Anbieter), Sparplan aus sparplanAnzahl (Eigenbeleg je Depot). Die Prüfung in wenigen Wörtern,
+ * wortgleich zu den Einträgen und den Belegen in halalEtfListe.ts und beitragQuellen.ts: iShares-Gremium mit Fatwa (Verkaufsprospekt iShares II plc), Amanie-Zertifikat für 2023
+ * (Invesco) und 2025 (HANetf), Shariah-Ausschuss bei HSBC (Factsheet 30.09.2026), bei Platz 6 nur die Firmenliste des Index (MSCI-Methodik). Kein eigenes Urteil.
+ */
+const PRUEFUNG_KURZ: Record<string, string> = {
+  IE00B27YCN58: "Gremium bei iShares",
+  IE000UOXRAM8: "Amanie, Zertifikat für 2023",
+  IE00B296QM64: "Gremium bei iShares",
+  IE00B27YCP72: "Gremium bei iShares",
+  IE000X9FTI22: "Ausschuss bei HSBC",
+  IE000LFC57H7: "nur der Index (MSCI)",
+  IE00BMYMHS24: "Amanie, Zertifikat für 2025",
+};
+const pruefungKurz = (e: EtfEintrag) => {
+  const t = PRUEFUNG_KURZ[e.isin];
+  if (!t) throw new Error(`Keine Prüfung für ${e.isin} in PRUEFUNG_KURZ (HalalEtf.tsx)`);
+  return t;
+};
+const ertragKurz = (e: EtfEintrag) => {
+  const t = anlageVon(e.isin).ertrag;
+  if (!t) throw new Error(`Kein Feld ertrag für ${e.isin} in halalAnlagen.ts`);
+  return t === "ausschuettend" ? "ausschüttend" : "thesaurierend";
+};
+/** ETFs, bei denen laut Daten nur der Index zertifiziert ist (Eintrag: „Zertifiziert ist die Firmenliste, der er folgt, nicht der Fonds selbst.“). */
+const NUR_INDEX = etfListe.filter((e) => PRUEFUNG_KURZ[e.isin]?.startsWith("nur der Index"));
+
+/**
+ * „Halal ETF Sparplan“ (wettbewerb-runde3.md, halal etf Punkt 3): die Depots vorn im Depot-Vergleich in seiner Reihenfolge, nur die, bei denen nachgesehen wurde, auf welche
+ * ETFs sie einen Sparplan haben (wie sparplanZeilen in depotRatgeber.ts). Gezählt über die ETFs dieses Beitrags, Scalable PRIME+ zählt als Scalable Capital. Traders Place:
+ * Elias hat im eigenen Depot 6 der 8 ETFs der Datenliste gesehen (sparplanAuf, SEO31), ohne Aufteilung; ohne den Sukuk-ETF sind es also mindestens eins weniger.
+ */
+const sparplanAufListe = (name: string): string | null => {
+  if (name === "Traders Place") {
+    const n = sparplanAuf(name);
+    return n === null ? null : `mind. ${n - 1} von ${etfListe.length}`;
+  }
+  const n = etfListe.filter((e) => (name === "Scalable Capital" ? e.sparplanBei.some((x) => x.startsWith("Scalable")) : e.sparplanBei.includes(name))).length;
+  return n === 0 ? null : `${n} von ${etfListe.length}`;
+};
+/** Sparplan-Gebühr kurz aus dem Feld etfSparplanKosten: „0€“ wird „0 €“; „0€ bei …, iShares …, sonst 0,50€“ wird „0 € bei iShares, sonst 0,50 €“. */
+const sparplanGebuehr = (roh: string) => {
+  const t = roh.replace(/(\d)\s?€/g, "$1\u00a0€");
+  if (/^0\u00a0€$/.test(t)) return t;
+  const sonst = /sonst ([\d,]+\u00a0€)/.exec(t)?.[1];
+  return /^0\u00a0€ bei .*iShares/.test(t) && sonst ? `0\u00a0€ bei iShares, sonst ${sonst}` : t;
+};
+const rateAb = (roh: string) => /^([\d.,]+)\s?€/.exec(roh)?.[1] ?? null;
+export const SPARPLAN_ZEILEN = depotVorn
+  .map((a) => ({ a, auf: sparplanAufListe(a.name), ab: rateAb(String(a.werte.sparrate ?? "")) }))
+  .filter((z): z is { a: (typeof depotVorn)[number]; auf: string; ab: string | null } => z.auf !== null);
+const SPARPLAN_AB = depotSparplanAb();
+
 
 /* ------------------------------------------------------------------ */
 /* Überschriften und Inhalt                                             */
@@ -261,9 +322,11 @@ const H = {
   liste: { id: "die-besten-halal-etfs", text: `Die ${etfListe.length} besten Halal ETFs` },
   weitere: { id: "weitere-halal-etfs", text: "Welche weiteren Halal ETFs gibt es?" },
   welcher: { id: "welcher-passt", text: "Welcher Halal ETF passt zu dir?" },
-  rendite: { id: "rendite", text: "Rendite über 1, 3 und 5 Jahre" },
+  rendite: { id: "rendite", text: "Rendite über 1, 3 und 5 Jahre und je Jahr" },
+  sparplan: { id: "halal-etf-sparplan", text: "Halal ETF Sparplan: bei welchem Depot ab wie viel Euro?" },
   ausmacht: { id: "was-macht-gute-halal-etfs-aus", text: "Was macht einen guten Halal ETF aus?" },
   merkmale: { id: "darauf-achten", text: "Darauf achten" },
+  vorNachteile: { id: "vorteile-und-nachteile", text: "Vorteile und Nachteile von Halal ETFs" },
   sindEtfsHalal: { id: "sind-etfs-halal", text: "Sind ETFs halal?" },
   spus: { id: "spus", text: "SPUS: der ETF mit Shariah-Zertifikat aus den USA" },
   was: { id: "was-ist-ein-halal-etf", text: "Was ist ein Halal ETF?" },
@@ -284,8 +347,10 @@ const INHALT: InhaltEintrag[] = [
   ...etfListe.map((e) => ({ id: anker(e), titel: `${String(e.platz).padStart(2, "0")}. ${e.kurz ?? e.name}`, tief: true })),
   { id: H.weitere.id, titel: H.weitere.text },
   { id: H.welcher.id, titel: H.welcher.text },
+  { id: H.sparplan.id, titel: "Halal ETF Sparplan" },
   { id: H.ausmacht.id, titel: H.ausmacht.text },
   { id: H.merkmale.id, titel: H.merkmale.text, tief: true },
+  { id: H.vorNachteile.id, titel: H.vorNachteile.text },
   { id: H.sindEtfsHalal.id, titel: H.sindEtfsHalal.text },
   { id: H.spus.id, titel: "SPUS aus den USA", tief: true },
   { id: H.was.id, titel: H.was.text },
@@ -343,6 +408,29 @@ const FRAGEN: Frage[] = [
     antwort: [
       `So nennen sich ETFs mit Islamic oder Shariah im Namen. Auf Englisch heißen sie Shariah-compliant. Alle ${zahlWort(etfListe.length)} in dieser Liste kaufen nur, was eine Shariah-Prüfung besteht.`,
       `In unserer Datenbank stehen ${GESAMT_DE} Aktien-ETFs, die du in Deutschland kaufen kannst, ${zahlWort(etfListe.length)} davon stehen hier.`,
+    ],
+  },
+  /* SEO117 Runde 3 (wettbewerb-runde3.md, halal etf Punkt 5): drei Fragen, die extraETF und justETF beantworten, Antwort im ersten Satz, Zahlen aus halalEtfListe.ts
+     (RENDITE_JAHR, WELT_OHNE_FILTER, WORLD_ISLAMIC_TECHNOLOGIE, Quellen dort). Kein Halal-Urteil: nur Kauf, Streuung und Rendite. */
+  {
+    frage: "Können Nicht-Muslime in Halal ETFs investieren?",
+    antwort: [
+      `Ja. Ein Halal ETF ist ein normaler UCITS ETF an der Börse, den jeder in seinem Depot kaufen kann, Platz 1 zum Beispiel bei ${kaufbarBei(PLATZ_EINS.isin).length} Depots.`,
+      "Die Shariah-Prüfung betrifft nur die Firmen im Fonds, nicht dich als Käufer.",
+    ],
+  },
+  {
+    frage: "Warum sind Halal ETFs weniger diversifiziert?",
+    antwort: [
+      `Weil Banken, Versicherungen und Firmen mit zu vielen Schulden auf Zinsen rausfallen. Der ${PLATZ_EINS.name} hält ${zahlDe(PLATZ_EINS.positionen)} Aktien, der ${WELT_OHNE_FILTER.name} ohne Shariah-Prüfung ${zahlDe(WELT_OHNE_FILTER.positionen)}.`,
+      `Dafür wiegt Technologie schwerer: ${WORLD_ISLAMIC_TECHNOLOGIE.anteil} im ${PLATZ_EINS.name}. Im ${WELT_OHNE_FILTER.name} stecken ${WELT_OHNE_FILTER.finanzen} in Finanzen, beides laut justETF, Stand ${WELT_OHNE_FILTER.sektorStand}.`,
+    ],
+  },
+  {
+    frage: "Wie hat sich ein Halal ETF 2022 geschlagen?",
+    antwort: [
+      `Im Minus, aber weniger als der normale Welt-ETF: 2022 lag der ${PLATZ_EINS.name} bei minus ${RENDITE_JAHR[PLATZ_EINS.isin][2022]!.replace(/^-/, "")}, der ${WELT_OHNE_FILTER.name} bei minus ${WELT_OHNE_FILTER.jahr2022.replace(/^-/, "")}.`,
+      `Beides in Euro mit Ausschüttungen laut justETF. Vergangene Rendite ist kein Versprechen, alle Jahre stehen in der Renditetabelle oben.`,
     ],
   },
   {
@@ -746,8 +834,8 @@ const HalalEtf = () => {
             <RuhigeTabelle
               merkmalTitel="Name"
               kompakt
-              beschriftung={`Die ${zahlWort(etfListe.length)} Halal ETFs mit Kosten im Jahr, Größe des Fonds, Zahl der Aktien und wofür sie am besten passen`}
-              spalten={["Kosten¹", "Größe", "Aktien", "Am besten für"]}
+              beschriftung={`Die ${zahlWort(etfListe.length)} Halal ETFs mit Kosten im Jahr, Ertrag, Sparplan, Shariah-Prüfung, Größe, Zahl der Aktien, Domizil, ISIN und wofür sie am besten passen`}
+              spalten={["Kosten¹", "Ertrag", "Sparplan bei²", "Shariah-Prüfung", "Größe", "Aktien", "Domizil", "ISIN", "Am besten für"]}
               zeilen={etfListe.map((e) => ({
                 schluessel: e.isin,
                 merkmal: (
@@ -755,11 +843,24 @@ const HalalEtf = () => {
                     {anbieterName(e)}
                   </a>
                 ),
-                werte: [`${anlageVon(e.isin).kostenLabel} · ${kostenEuro(e)}`.replace(/ /g, "\u00a0"), groesseKurz(e.groesseMio), zahlDe(e.positionen), amBestenFuer(e)],
+                werte: [
+                  `${anlageVon(e.isin).kostenLabel} · ${kostenEuro(e)}`.replace(/ /g, "\u00a0"),
+                  ertragKurz(e),
+                  sparplanAnzahl(e) > 0 ? `${sparplanAnzahl(e)}\u00a0Depots` : "nur Einmalkauf",
+                  pruefungKurz(e),
+                  groesseKurz(e.groesseMio),
+                  zahlDe(e.positionen),
+                  anlageVon(e.isin).domizil ?? "k.\u00a0A.",
+                  <Link key="isin" to={`/halal-anlagen/${anlageVon(e.isin).slug}`} className="hover:text-primary">
+                    {e.isin}
+                  </Link>,
+                  amBestenFuer(e),
+                ],
               }))}
               quelle={
                 <>
-                  ¹ Die Kosten gelten im Jahr, in Prozent und in Euro bei 10.000 €. Angaben der Anbieter, je ETF in unserer <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>, Stand 06.12.2026.
+                  ¹ Die Kosten gelten im Jahr, in Prozent und in Euro bei 10.000 €. ² Bei so vielen Depots gibt es einen Sparplan auf den ETF. Angaben der Anbieter, je ETF in unserer{" "}
+                  <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>, Stand 06.12.2026. Thesaurierend heißt: Gewinne bleiben im Fonds.
                 </>
               }
             />
@@ -844,14 +945,19 @@ const HalalEtf = () => {
               Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
             </p>
             <p>
-              Die Rendite über 1, 3 und 5 Jahre steht in der Tabelle darunter. Sie entscheidet nicht über den Platz.
+              Die Rendite über 1, 3 und 5 Jahre steht in der Tabelle darunter, dazu jedes Jahr seit 2022. Sie entscheidet nicht über den Platz.
+            </p>
+            {/* SEO117 Runde 3 (wettbewerb-runde3.md, halal etf Punkt 2): ein Satz mit Zahl zum Jahr 2022, Werte aus RENDITE_JAHR und WELT_OHNE_FILTER (justETF, abgerufen 08.12.2026). */}
+            <p>
+              2022 lag der {PLATZ_EINS.name} bei minus {RENDITE_JAHR[PLATZ_EINS.isin][2022]!.replace(/^-/, "")}, der {WELT_OHNE_FILTER.name} ohne Shariah-Prüfung bei minus{" "}
+              {WELT_OHNE_FILTER.jahr2022.replace(/^-/, "")}.
             </p>
           </Fliesstext>
           <div id={H.rendite.id} className={cn("scroll-mt-24", TABELLE_KLASSE)}>
             <RuhigeTabelle
               merkmalTitel="Name"
-              beschriftung={`Rendite der ${zahlWort(etfListe.length)} Halal ETFs über 1, 3 und 5 Jahre`}
-              spalten={["1 Jahr", "3 Jahre", "5 Jahre"]}
+              beschriftung={`Rendite der ${zahlWort(etfListe.length)} Halal ETFs über 1, 3 und 5 Jahre und in den Kalenderjahren ${KALENDERJAHRE[KALENDERJAHRE.length - 1]} bis ${KALENDERJAHRE[0]}`}
+              spalten={["1 Jahr", "3 Jahre", "5 Jahre", ...KALENDERJAHRE.map(String)]}
               zeilen={etfListe.map((e) => ({
                 schluessel: e.isin,
                 merkmal: (
@@ -859,18 +965,55 @@ const HalalEtf = () => {
                     {anbieterName(e)}
                   </a>
                 ),
-                werte: [e.rendite1J, e.rendite3J, e.rendite5J].map((r) => r ?? "k. A."),
+                werte: [e.rendite1J, e.rendite3J, e.rendite5J, ...KALENDERJAHRE.map((j) => RENDITE_JAHR[e.isin]?.[j] ?? null)].map((r) => r ?? "k. A."),
               }))}
               quelle={
                 <>
-                  In Euro mit Ausschüttungen, Quelle <ExternLink href="https://www.justetf.com/de/">justETF</ExternLink>, Stand 30.10.2026. k. A. heißt: So lange gibt es den Fonds noch nicht. Vergangene Rendite ist
-                  kein Versprechen.
+                  In Euro mit Ausschüttungen, Quelle <ExternLink href="https://www.justetf.com/de/">justETF</ExternLink>: 1, 3 und 5 Jahre Stand {RENDITE_STAND}, die Kalenderjahre abgerufen am{" "}
+                  {RENDITE_JAHR_ABRUF}. k. A. heißt: So lange gibt es den Fonds noch nicht. Vergangene Rendite ist kein Versprechen.
                 </>
               }
             />
           </div>
           {/* SEO112 M2 (Prüfer A, Leser-Regel 6): der Rechner stand live vor der Liste, hier nach der Renditetabelle, ohne die alte Depot-Liste. */}
           <EtfRechner etfListe={etfListe} />
+        </section>
+
+        {/*
+          SEO117 Runde 3 (wettbewerb-runde3.md, halal etf Punkt 3): „halal etf sparplan“ als H2, Antwort im ersten Satz mit den Zahlen des Depot-Vergleichs (depotSparplanAb,
+          depotSparplanFrei), Tabelle wie „Halal ETFs im Sparplan je Depot“ im Depot-Vergleich, nur gezählt über die ETFs dieses Beitrags.
+        */}
+        <section>
+          <H2 id={H.sparplan.id}>{H.sparplan.text}</H2>
+          <Fliesstext>
+            <p>
+              {SPARPLAN_AB !== null ? `Einen Halal ETF Sparplan startest du ab ${SPARPLAN_AB} € im Monat. ` : ""}Bei {depotSparplanFrei} der {depotAnzahl} Depots in unserem Vergleich
+              kostet die Ausführung des Sparplans 0 €.
+            </p>
+            <p>
+              Auf den {PLATZ_EINS.name} bieten {sparplanAnzahl(PLATZ_EINS)} Depots einen Sparplan. Die Tabelle zeigt die Depots vorn in unserem Vergleich, bei denen ich nachgesehen habe,
+              auf welche dieser {zahlWort(etfListe.length)} ETFs es einen Sparplan gibt.
+            </p>
+          </Fliesstext>
+          <div className={TABELLE_KLASSE}>
+            <RuhigeTabelle
+              merkmalTitel="Depot"
+              kompakt
+              beschriftung={`Halal ETF Sparplan je Depot: Gebühr je Ausführung, kleinste Rate und auf wie viele der ${zahlWort(etfListe.length)} ETFs ein Sparplan geht`}
+              spalten={["Gebühr je Rate", "Rate ab", `Halal ETFs im Sparplan`]}
+              zeilen={SPARPLAN_ZEILEN.map((z) => ({
+                schluessel: z.a.id,
+                merkmal: z.a.name,
+                werte: [sparplanGebuehr(String(z.a.werte.etfSparplanKosten ?? "")), z.ab ? `${z.ab}\u00a0€` : "k.\u00a0A.", z.auf],
+              }))}
+              quelle={<>Reihenfolge, Gebühr und Rate wie unter <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>, Sparplan je ETF laut Angebot des Depots, Stand 06.12.2026.</>}
+            />
+          </div>
+          <Fliesstext>
+            <p>
+              Alle Depots mit ihren Sparplan-Kosten: <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
+            </p>
+          </Fliesstext>
         </section>
 
         <section>
@@ -917,6 +1060,60 @@ const HalalEtf = () => {
           </Fliesstext>
         </section>
 
+        {/*
+          SEO117 Runde 3 (wettbewerb-runde3.md, halal etf Punkt 4): Vorteile und Nachteile mit je einer Zahl. Zahlen aus halalEtfListe.ts (Kosten, Aktien, RENDITE_JAHR,
+          WELT_OHNE_FILTER und WORLD_ISLAMIC_TECHNOLOGIE mit justETF-Quelle), depotRatgeber.ts (Sparplan ab) und halalAnlagen.ts (aktiver Shariah-Fonds). Die Nachteile sagen nur,
+          was die Daten zeigen (Elias SEO102-01: „Jedes hat seine gewissen Vor- und Nachteile“), kein Halal-Urteil.
+        */}
+        <section>
+          <H2 id={H.vorNachteile.id}>{H.vorNachteile.text}</H2>
+          <Fliesstext>
+            <p>Jeder Halal ETF hat Vor- und Nachteile. Hier stehen die wichtigsten, jeweils mit Zahl.</p>
+            <p>
+              <strong>Vorteile</strong>
+            </p>
+            <ul>
+              <li>
+                <strong>Geprüft für dich:</strong> Alle {zahlWort(etfListe.length)} ETFs dieser Liste kaufen nur, was eine Shariah-Prüfung besteht. Du musst keine Firma selbst prüfen.
+              </li>
+              <li>
+                <strong>Viele Firmen auf einmal:</strong> Der {PLATZ_EINS.name} hält {zahlDe(PLATZ_EINS.positionen)} Aktien in einem Kauf.
+              </li>
+              <li>
+                <strong>Günstiger als ein aktiver Fonds:</strong> Platz 1 kostet {kostenEuro(PLATZ_EINS)} im Jahr bei 10.000 €, ein aktiver Shariah-Fonds aus unserer Datenbank{" "}
+                {euro(AKTIV_FONDS.kosten * 100)}.
+              </li>
+              {SPARPLAN_AB !== null && (
+                <li>
+                  <strong>Klein anfangen:</strong> Einen Sparplan startest du ab {SPARPLAN_AB} € im Monat.
+                </li>
+              )}
+            </ul>
+            <p>
+              <strong>Nachteile</strong>
+            </p>
+            <ul>
+              <li>
+                <strong>Etwas teurer:</strong> Die ETFs hier kosten {zahlDe(kostenMin * 100)} bis {kostenEuro(teuerster)} im Jahr bei 10.000 €, der {WELT_OHNE_FILTER.name} ohne
+                Shariah-Prüfung {euro(WELT_OHNE_FILTER.kosten * 100)}.
+              </li>
+              <li>
+                <strong>Weniger Branchen:</strong> Banken und Versicherer fehlen. Im {WELT_OHNE_FILTER.name} macht der Finanzsektor {WELT_OHNE_FILTER.finanzen} aus, im {PLATZ_EINS.name}{" "}
+                stecken dafür {WORLD_ISLAMIC_TECHNOLOGIE.anteil} in Technologie.
+              </li>
+              <li>
+                <strong>Weniger Aktien:</strong> Der {WELT_OHNE_FILTER.name} hält {zahlDe(WELT_OHNE_FILTER.positionen)} Aktien, der {PLATZ_EINS.name} {zahlDe(PLATZ_EINS.positionen)}.
+              </li>
+              {NUR_INDEX.length > 0 && (
+                <li>
+                  <strong>Prüfung nicht überall gleich:</strong> Bei {aufzaehlung(NUR_INDEX.map((e) => `Platz ${e.platz}`))} ist nur die Firmenliste des Index zertifiziert, nicht der
+                  Fonds selbst. Welche Prüfung jeder ETF hat, steht in der Vergleichstabelle oben.
+                </li>
+              )}
+            </ul>
+          </Fliesstext>
+        </section>
+
 
         <section>
           <H2 id={H.sindEtfsHalal.id}>{H.sindEtfsHalal.text}</H2>
@@ -959,9 +1156,11 @@ const HalalEtf = () => {
           <Fliesstext>
             <p>
               {/* SEO106 (Umbau-Karte halal-etf): Sukuk verlinkt; UCITS geprüft am 05.12.2026 für alle sieben (justETF-Profile und halalAnlagen.ts). */}
-              Ein Halal ETF ist ein Fonds, der nur Aktien oder <TL to="/blog/sukuk">Sukuk</TL> kauft, die eine Shariah-Prüfung bestehen. Andere Namen dafür
-              sind islamische ETFs, auf Englisch Islamic ETF. Wie jeder ETF wird er an der Börse gehandelt.
+              {/* SEO117 Runde 3 (halal etf Punkt 6): „Scharia-konforme ETFs“ und „islamkonforme ETFs“ im ersten Satz des Abschnitts. */}
+              Ein Halal ETF, auch Scharia-konformer ETF oder islamkonformer ETF genannt, ist ein Fonds, der nur Aktien oder <TL to="/blog/sukuk">Sukuk</TL> kauft, die eine
+              Shariah-Prüfung bestehen.
             </p>
+            <p>Andere Namen dafür sind islamische ETFs, auf Englisch Islamic ETF. Wie jeder ETF wird er an der Börse gehandelt.</p>
             <p>Manche suchen auch nach ETF halal oder Helal ETF, gemeint ist dasselbe.</p>
             <p>Die ETFs dieser Liste tragen im vollen Namen den Zusatz UCITS ETF, also Fonds nach den Regeln der EU.</p>
             <p>

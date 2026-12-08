@@ -260,9 +260,16 @@ export const giroFragen = (): Array<{ frage: string; antwort: string }> => {
   }
   const kt = girokontoAnzeige.find((x) => x.id === "kt-bank-girokonto");
   if (kt) {
+    /* SEO117 Runde 3 (Vault data/seo/seo117/wettbewerb-runde3.md, Punkt 8.1): unsere Antwort mit Zahl zuerst, danach das Zitat der KT Bank (kt-bank.de, KT_EINZIGE_QUELLE).
+       Kosten und Dispo aus den Daten (Quelle je Feld in girokontoVergleich.ts), die Zahl der übrigen Konten ohne Zinsen gezählt ohne die KT Bank. Höchstens zwei Sätze
+       (doppelteFragenSeo112.test.tsx). Kein eigenes Halal-Urteil: „islamisch“ ist die Selbstbeschreibung der Bank. */
+    const ktGratis = /^0\s?€$/.test(String(kt.werte.kontofuehrung ?? "").trim());
+    const ktOhneDispo = kt.werte.keinDispoAbStart === "gut";
+    const uebrigeOhneZins = giroOhneZinsen - (kt.werte.zinsfreiAbStart === "gut" ? 1 : 0);
+    const ktKurz = [ktGratis ? "0 € Kontoführung" : "", ktOhneDispo ? "kein Dispo" : ""].filter(Boolean).join(", ");
     f.push({
       frage: "Gibt es ein islamisches Girokonto in Deutschland?",
-      antwort: `Die KT Bank schreibt über sich, sie sei die „erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“. In unserem Vergleich ist ihr ${kt.produkt} als Islamic-Konto markiert, das ist nur die Bezeichnung der Kontoart und kein Halal-Urteil von uns, mehr dazu unter [${beitragName("/blog/islamische-bank-deutschland")}](/blog/islamische-bank-deutschland).`,
+      antwort: `Ja, eins: das ${kt.produkt} der KT Bank AG in Frankfurt${ktKurz ? `, ${ktKurz}` : ""}, von der Bank, die über sich schreibt, sie sei die „erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“. Die übrigen ${giroAnzahl - 1} Girokonten in unserem Vergleich sind normale Girokonten, ${uebrigeOhneZins} davon nutzt du ohne Zinsen, mehr dazu unter [${beitragName("/blog/islamische-bank-deutschland")}](/blog/islamische-bank-deutschland).`,
     });
   }
   for (const id of ["norisbank-top-girokonto", "bbbank-bettersmart"]) {

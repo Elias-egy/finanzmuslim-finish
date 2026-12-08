@@ -88,6 +88,19 @@ export const BUNDESBANK_QUELLE = "https://www.bundesbank.de/resource/blob/794132
 /** Hourani, ilmCast Folge 13 „Haram oder Halal? Umgang mit modernen Finanzthematiken!“ (Fundstellen je Satz im Kommentar). Name im Satz, nie in Klammern (Elias w7). */
 export const HOURANI = "Sheikh Ibrahim Hourani";
 const GESCHAEFT = "/vergleich/geschaeftskonto";
+/**
+ * SEO117 Runde 3 (Vault data/seo/seo117/wettbewerb-runde3.md, Punkte 8.3 und 9.1, Belege per curl am 08.12.2026):
+ * BaFin-Unternehmensdatenbank, KT Bank AG (BaFin-ID 10129820): „CRR-Kreditinstitut, Kreditinstitut, SSM-Institut“, Erlaubnis „Einlagengeschäft (§ 1 Abs. 1 Satz 2 Nr. 1 KWG)“
+ * und „Kreditgeschäft (§ 1 Abs. 1 Satz 2 Nr. 2 KWG)“ je seit 16.03.2015. Impressum der KT Bank: „Zuständige Aufsichtsbehörden: Europäische Zentralbank … Bundesanstalt für
+ * Finanzdienstleistungsaufsicht“. Sparen-Seite der KT Bank: „Als Mitglied der Entschädigungseinrichtung deutscher Banken sind Ihre Einlagen bei der KT Bank zudem bis zu einem
+ * Betrag von 100.000 € gesetzlich abgesichert.“ Seite der EdB: „die EdB bis maximal 100.000 Euro pro Kunde und Bank entschädigt“. Über-uns-Seite der KT Bank: „Die KT Bank AG ist
+ * ein Unternehmen der Kuveyt Türk Beteiligungsbank A.Ş., Istanbul“ und „Das Kuwait Finance House ist mit einem Anteil von über 58 Prozent Hauptgesellschafter der Kuveyt Türk“.
+ * Insha (Punkt 8.4) und Österreich/Schweiz (Punkt 9.3) sowie die IFSB-Zahl (Punkt 9.4) sind ohne Primärbeleg weggelassen (Bericht bau-runde3.md).
+ */
+export const BAFIN_KT_QUELLE = "https://portal.mvp.bafin.de/database/InstInfo/institutDetails.do?cmd=loadInstitutAction&institutId=129820";
+export const KT_EINLAGEN_QUELLE = "https://www.kt-bank.de/privatkunden/sparen/";
+export const EDB_QUELLE = "https://www.edb-banken.de/";
+export const KT_UEBER_QUELLE = "https://www.kt-bank.de/ueber-uns/";
 const KT_PLATZ = platzVon(KT_ID);
 /** Halal-Extra der KT Bank, erklärt wie Elias es sagt (VW1-01), aus bankZeilen.ts. */
 const KT_EXTRA = ktExtraSaetze(KT_PLATZ, giroAnzahl);
@@ -182,6 +195,8 @@ export const H = {
   vertraege: { id: "murabaha-musharaka-mudaraba", text: "Was sind Murabaha, Musharaka und Mudaraba?" },
   /** „islamischer kredit“ 90, „islamische bank kredit“ 170, „kredit islamische bank“ 140, „murabaha“ 110 (Keyword Gap). */
   kredit: { id: "islamischer-kredit", text: "Gibt es einen islamischen Kredit?" },
+  /** SEO117 Runde 3 (wettbewerb-runde3.md 8.3): Sicherheit der KT Bank mit Einlagensicherung und Eigentümer, Belege oben. */
+  sicher: { id: "ist-die-kt-bank-sicher", text: "Ist die KT Bank sicher?" },
   top3: { id: "kt-bank-gegen-top-3", text: "KT Bank gegen meine Top 3" },
   muss: { id: "muss-ich-zur-kt-bank", text: "Muss ich als Muslim zur KT Bank?" },
   reicht: { id: "wenn-die-kt-bank-nicht-reicht", text: "Was, wenn die KT Bank nicht reicht?" },
@@ -200,6 +215,7 @@ const INHALT: InhaltEintrag[] = [
   { id: H.kt.id, titel: H.kt.text },
   { id: H.banking.id, titel: H.banking.text, tief: true },
   { id: H.kredit.id, titel: H.kredit.text, tief: true },
+  { id: H.sicher.id, titel: H.sicher.text },
   { id: H.top3.id, titel: H.top3.text },
   { id: H.muss.id, titel: H.muss.text },
   { id: H.reicht.id, titel: H.reicht.text },
@@ -249,11 +265,15 @@ const KT_MEHR = [DATEN_AUSSAGEN.ktOhneEinzahlen ? "Bargeld einzahlen" : "", DATE
  */
 export const STUFEN_SPALTEN = ["Islamische Bank", "Girokonto ohne Zinsen", "Girokonto mit Zinsen oder Dispo"];
 const s = DATEN_AUSSAGEN.stufen;
+const BEISPIEL_MIT_ZINS = giroReihe.find((a) => a.werte.zinsfreiAbStart === "schlecht" && a.name !== NR_EINS.name) ?? null;
 export const STUFEN_ZEILEN: { merkmal: string; werte: string[] }[] = [
   // SEO111 (Elias SEO110-08: „in meinem Vergleich 1 und 57 … Glaubst du, ChatGPT will so eine Tabelle?“): keine Zählungen „X von Y“ in den Zellen, knappe Werte.
   { merkmal: "Zinsen aufs Guthaben", werte: ["nein", "nein", s.mitZins * 2 > s.mit ? "meist ja" : "teils ja"] },
   { merkmal: "Dispo ab Start", werte: ["nein", "nein", s.mitDispo * 2 > s.mit ? "meist ja" : "teils ja"] },
   { merkmal: "Bank verleiht selbst Geld gegen Zins", werte: ["nein", "in der Regel ja", "in der Regel ja"] },
+  /* SEO117 Runde 3 (wettbewerb-runde3.md 8.5): je Stufe ein Beispiel aus den Daten. Ohne Zinsen: die Nr. 1 des Vergleichs; mit Zinsen: das erste Konto der Reihenfolge,
+     bei dem die Zinsen laut Beleg nicht abschaltbar sind (zinsfreiAbStart „schlecht“), nie eines mit offenem Feld. */
+  ...(BEISPIEL_MIT_ZINS && NR_EINS_ZINS_UND_DISPO ? [{ merkmal: "Beispiel", werte: ["KT Bank", NR_EINS.name, BEISPIEL_MIT_ZINS.name] }] : []),
 ];
 
 /**
@@ -281,6 +301,20 @@ export const VERTRAEGE_ZEILEN: { merkmal: string; werte: string[] }[] = [
   { merkmal: "Murabaha", werte: ["Die Bank kauft das Objekt und verkauft es mit Aufschlag weiter", "Finanzierung"] },
   { merkmal: "Mudaraba", werte: ["Die Bank investiert das Geld des Anlegers, beide teilen den Ertrag", "Geldanlage"] },
   { merkmal: "Musharaka", werte: ["Kapitalgeber und Kapitalnehmer beteiligen sich gemeinsam an einem Unternehmen", "Finanzierung mit Eigenkapital"] },
+];
+
+/**
+ * SEO117 Runde 3 (wettbewerb-runde3.md 9.2): islamische Bank gegen normale Bank. Islamische Bank nach KT_QUELLE (Kauf mit Finanzierungsaufschlag; „keine festgelegten Renditen“),
+ * KT_ETHIKRAT_QUELLE (Ethikrat nach AAOIFI), Einlagensicherung nach KT_EINLAGEN_QUELLE und EDB_QUELLE („Die Einlagen sind
+ * in Deutschland bis zu 100.000 Euro gesetzlich geschützt“). Normale Bank nach BUNDESBANK_QUELLE (Kredite gegen Zins) und EDB_QUELLE. Kurze Werte, keine Sätze.
+ */
+export const UNTERSCHIED_SPALTEN = ["Normale Bank", "Islamische Bank"];
+export const UNTERSCHIED_ZEILEN: { merkmal: string; werte: string[] }[] = [
+  { merkmal: "Finanzierung", werte: ["Kredit gegen Zins", "Kauf mit Aufschlag"] },
+  { merkmal: "Ertrag auf Einlagen", werte: ["Zins möglich", "Anteil am Ertrag"] },
+  { merkmal: "Feste Rendite", werte: ["möglich", "keine Zusage"] },
+  { merkmal: "Ethikrat prüft", werte: ["nein", "ja"] },
+  { merkmal: "Einlagensicherung", werte: ["bis 100.000 €", "bis 100.000 €"] },
 ];
 
 /** „Passt zu“ je Konto, zuletzt in der Tabelle (03-regeln B7); Herkunft je Zeile in bankZeilen.ts. */
@@ -493,7 +527,7 @@ const IslamischeBankDeutschland = () => (
       */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          In Deutschland nennt sich genau eine Bank islamisch, die KT Bank in Frankfurt. Viele Muslime suchen ein Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. Die KT Bank{" "}
+          In Deutschland nennt sich genau eine Bank islamisch, die KT Bank in Frankfurt. Viele Muslime suchen ein islamisches Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. Die KT Bank{" "}
           {extern(KT_QUELLE, "verleiht kein Geld gegen Zins")}.
         </p>
         <p>Ob sie dir reicht, hängt an deinem Alltag.</p>
@@ -563,7 +597,25 @@ const IslamischeBankDeutschland = () => (
           <p>
             Wie du ein normales Girokonto ohne Zinsen einrichtest: <TL to="/blog/girokonto-ohne-zinsen">{TITEL_GIRO_OHNE_ZINSEN}</TL>.
           </p>
+          {/* SEO117 Runde 3 (wettbewerb-runde3.md 9.2): islamische Bank gegen normale Bank, Werte und Belege bei UNTERSCHIED_ZEILEN. */}
+          <p>So unterscheidet sich eine islamische Bank von einer normalen Bank in Deutschland.</p>
         </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Merkmal"
+            kompakt
+            beschriftung="Normale Bank und islamische Bank im Vergleich: Finanzierung, Ertrag auf Einlagen, feste Rendite, Ethikrat und Einlagensicherung"
+            spalten={UNTERSCHIED_SPALTEN}
+            hervorgehobeneSpalte={1}
+            zeilen={UNTERSCHIED_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: z.werte }))}
+            quelle={
+              <>
+                Seiten der KT Bank zu {extern(KT_QUELLE, "Islamic Banking")} und {extern(KT_ETHIKRAT_QUELLE, "Ethikrat")}, {extern(BUNDESBANK_QUELLE, "Deutsche Bundesbank")},{" "}
+                {extern(EDB_QUELLE, "Entschädigungseinrichtung deutscher Banken")}, gelesen am 08.12.2026.
+              </>
+            }
+          />
+        </div>
       </section>
 
       {/*
@@ -684,6 +736,23 @@ const IslamischeBankDeutschland = () => (
           <p>
             Wie das beim Hauskauf und beim Autokauf aussieht, steht unter <TL to="/blog/haus-kaufen-ohne-zinsen">Haus kaufen ohne Zinsen</TL> und{" "}
             <TL to="/blog/auto-kaufen-ohne-zinsen">Auto kaufen ohne Zinsen</TL>.
+          </p>
+        </Fliesstext>
+      </section>
+
+      {/* SEO117 Runde 3 (wettbewerb-runde3.md 8.3, 9.1): Antwort im ersten Satz, Belege als Links (Kommentar bei BAFIN_KT_QUELLE). Kein Link auf /blog/kt-bank-erfahrungen: die Seite ist nicht live (zurueckgestellt.ts). */}
+      <section>
+        <H2 id={H.sicher.id}>{H.sicher.text}</H2>
+        <Fliesstext>
+          <p>
+            Dein Guthaben bei der KT Bank ist bis 100.000 € gesetzlich gesichert: Die Bank ist {extern(KT_EINLAGEN_QUELLE, "Mitglied der Entschädigungseinrichtung deutscher Banken")}, die
+            {" "}{extern(EDB_QUELLE, "bis 100.000 € je Kunde und Bank")} entschädigt.
+          </p>
+          {/* Kein Satz zur Aufsicht: Das Wort steht auf dieser Seite seit Elias SEO108-01 w5 („BaFin-Abschnitt raus“) nicht mehr (Test „Regeln“). Der Beleg liegt bei
+              BAFIN_KT_QUELLE; ob er auf die Seite darf, entscheidet Elias (bau-runde3.md). */}
+          <p>
+            Die Bank gehört zur Kuveyt Türk Beteiligungsbank in Istanbul. Deren Hauptgesellschafter ist mit über 58 Prozent das Kuwait Finance House, so steht es auf der{" "}
+            {extern(KT_UEBER_QUELLE, "Seite der KT Bank")}.
           </p>
         </Fliesstext>
       </section>

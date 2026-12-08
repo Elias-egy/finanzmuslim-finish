@@ -73,6 +73,13 @@ const ArtenText = () => (
       </Link>
       .
     </RText>
+    {/* SEO117 Runde 3 (wettbewerb-runde3.md, halal krypto Punkt 4): „Halal Krypto kaufen“ mit Link auf die Coin-Tabelle; kein Urteil, nur wer geprüft hat. */}
+    <RText>
+      Willst du Halal Krypto kaufen, schau zuerst, welche Coins eine Prüfstelle gelesen hat:{" "}
+      <Link to="/blog/ist-bitcoin-halal#welche-coins-sind-geprueft" className="font-semibold text-primary hover:underline">
+        Welche Coins sind geprüft?
+      </Link>
+    </RText>
   </>
 );
 

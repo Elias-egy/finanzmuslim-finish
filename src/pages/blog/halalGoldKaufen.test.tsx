@@ -46,7 +46,7 @@ describe("/blog/halal-gold-kaufen", () => {
       meta: META,
       rubrik: "Gold",
       veroeffentlicht: "16.08.2026",
-      aktualisiert: "06.12.2026",
+      aktualisiert: "08.12.2026", // SEO117 Runde 3
       jahrInH1: true,
     });
   });
@@ -63,6 +63,7 @@ describe("/blog/halal-gold-kaufen", () => {
     pruefeAufbau(c, {
       h2: [
         "Kurz gesagt",
+        "Wo und wie kann ich halal Gold kaufen?", // SEO117 Runde 3
         "Ist Gold haram?",
         "Welche Wege zum Gold gibt es?",
         "Darf ich Gold online kaufen?",
@@ -82,7 +83,10 @@ describe("/blog/halal-gold-kaufen", () => {
 
   it("Tabellen und Einträge: fünf Wege mit Sprung zum Abschnitt, Gold-ETCs mit Zertifikat als Einträge, jeder mit Zertifikat und ISIN", () => {
     const c = zeige();
-    const wege = c.querySelector("table")!;
+    // SEO117 Runde 3: die erste Tabelle ist „Wo und wie kann ich halal Gold kaufen?“ (drei Wege mit Beleg), die Wege-Tabelle steht unter „Welche Wege zum Gold gibt es?“.
+    const kauf = c.querySelector("#wo-halal-gold-kaufen")!.closest("section")!.querySelector("table")!;
+    expect(kauf.querySelectorAll("tbody tr").length).toBe(3);
+    const wege = c.querySelector("#gold-wege")!.closest("section")!.querySelector("table")!;
     expect(wege.querySelectorAll("tbody tr").length).toBe(5);
     for (const a of wege.querySelectorAll("tbody th a")) expect(c.querySelector(`[id="${a.getAttribute("href")!.slice(1)}"]`)).not.toBeNull();
     const eintraege = [...c.querySelectorAll('article[data-vorlage="eintrag"]')];

@@ -3,7 +3,7 @@ import { readFileSync } from "fs";
 import path from "path";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import HalalAktien, { AKTUALISIERT, AUSZUG, AUSZUG_ANZAHL, DATEN_AUSSAGEN, FRAGEN, FREEBIE_SEITE, H, LISTE_ANZAHL, META, TITEL, TITLE_TAG, VEROEFFENTLICHT } from "./HalalAktien";
+import HalalAktien, { AKTUALISIERT, AUSZUG, AUSZUG_ANZAHL, DATEN_AUSSAGEN, FRAGEN, FREEBIE_SEITE, H, LISTE_ANZAHL, META, MUSAFFA_GRENZEN, MUSAFFA_METHODIK, TITEL, TITLE_TAG, VEROEFFENTLICHT } from "./HalalAktien";
 import { topDrei } from "@/components/blog/bausteine2";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
@@ -62,9 +62,9 @@ describe("/blog/halal-aktien", () => {
     expect(c.querySelector("h1")!.textContent).toBe(TITEL);
     expect(document.title).toBe(TITLE_TAG);
     expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Aktien / ${TITEL}`);
-    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 06\.12\.2026/);
+    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 08\.12\.2026/);
     expect(VEROEFFENTLICHT.text).toBe("06.12.2026");
-    expect(AKTUALISIERT.text).toBe("06.12.2026");
+    expect(AKTUALISIERT.text).toBe("08.12.2026"); // SEO117 Runde 3
     // Muster der Art: kein „besten“, kein „Halal ETF“ im Titel (das Wort gehört /blog/halal-etf)
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/beste|Halal ETF|sind aktien haram/i);
   });
@@ -306,5 +306,15 @@ describe("/blog/halal-aktien", () => {
     expect(t).not.toMatch(/Folge \d+|\d\d:\d\d:\d\d|ab Minute|ilmCast/);
     expect(t.split("Hourani").length - 1).toBeLessThanOrEqual(1);
     pruefeQuellenGelehrte(c);
+  });
+
+  // SEO117 Runde 3 (wettbewerb-runde3.md, halal aktien 1 und 2): Grenzzahlen nur als die drei Grenzen des Prüfers Musaffa mit Link auf seine Methodik, sonst keine Grenzwerte.
+  it("SEO117 R3: die drei Grenzen von Musaffa stehen als Tabelle mit Quelle unter „Wie prüfe ich …?“, dazu ein Satz zur Dividende mit Link auf Erträge reinigen", () => {
+    const c = zeige();
+    const ab = abschnitt(c, H.pruefen.id);
+    const tabelle = ab.querySelector("table")!;
+    expect([...tabelle.querySelectorAll("tbody th")].map((th) => nb(th.textContent))).toEqual(MUSAFFA_GRENZEN.map((z) => z.merkmal));
+    expect(tabelle.closest("figure")!.querySelector(`a[href="${MUSAFFA_METHODIK}"]`)).not.toBeNull();
+    expect(ab.querySelector('a[href="/blog/ertraege-reinigen"]')).not.toBeNull();
   });
 });

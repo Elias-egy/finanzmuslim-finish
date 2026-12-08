@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Seo from "@/components/Seo";
 import { normalerLink } from "@/lib/anbieterZiel";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE, euro } from "@/components/blog/bausteine";
-import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
+import { Fliesstext, FragenOffen, H2, H3, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -34,6 +34,7 @@ import { rangfolge } from "@/lib/rangfolge";
 import { TITEL as TITEL_HALAL_GOLD } from "@/pages/wissen/HalalGoldKaufen";
 import { TITEL as TITEL_HALAL_INVESTIEREN } from "./HalalInvestieren";
 import { quellenVon } from "@/data/beitragQuellen";
+import { kursFuerIsin, kursQuelle, kursStand } from "@/lib/kurse";
 
 const QUELLEN_LISTE = quellenVon("goldsparplan");
 
@@ -50,7 +51,8 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const EDELMETALLE = "/vergleich/edelmetalle";
 const ETF_SPARPLAN = "/vergleich/etf-sparplan";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+/** SEO117 Runde 3: Händler-Tabelle, Gold-Rechnung und Halal-Antwort neu, darum neues Datum. */
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
@@ -59,6 +61,11 @@ const BFH_QUELLE = "https://www.bundesfinanzhof.de/de/entscheidung/entscheidunge
 const INAIA_QUELLE = "https://www.inaia.finance/en/gold-dinar/";
 const INAIA_STAND = "16.09.2026";
 const HANETF_QUELLE = "https://hanetf.com/de/fund/rmau-the-royal-mint-responsibly-sourced-physical-gold-etc/";
+/** SEO117 Runde 3 (wettbewerb-runde3.md, goldsparplan Punkt 2): Mindestrate von INAIA, Seite https://www.inaia.finance/de/sparplan/ (gelesen 08.12.2026): „Sparpläne einrichten für den
+ *  langfristigen Vermögensaufbau (ab 25 € monatlich).“ */
+const INAIA_SPARPLAN_QUELLE = "https://www.inaia.finance/de/sparplan/";
+const INAIA_RATE_AB = 25;
+const INAIA_RATE_STAND = "08.12.2026";
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -155,6 +162,12 @@ export const H = {
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen" },
 } as const;
 
+/** SEO117 Runde 3 (wettbewerb-runde3.md, goldsparplan Punkt 4): zwei Fragen als H3 unter „Ist ein Goldsparplan halal?“ (nicht in H, H trägt nur die H2). */
+export const H3_HALAL = {
+  inaia: { id: "goldsparplan-inaia", text: "Ist der Goldsparplan bei INAIA halal?" },
+  bank: { id: "goldsparplan-bank", text: "Ist ein Goldsparplan bei der Bank halal?" },
+} as const;
+
 const INHALT: InhaltEintrag[] = [
   { id: H.kurz.id, titel: H.kurz.text },
   { id: H.was.id, titel: H.was.text },
@@ -232,7 +245,34 @@ const WEGE_ZEILEN = [
     // Royal Mint: Tresor der Royal Mint in Llantrisant, Wales, laut HANetf (Weg „Zertifizierter ETC“, quellen.aufbewahrung); „RMAU“ aus dem Datensatz ist hier nicht erklärt
     werte: [wert(WEG_HAENDLER, "aufbewahrung"), "Tresor der Verwahrstelle, beim Royal-Mint-ETC im Tresor der Royal Mint in Wales"],
   },
+  /* SEO117 Runde 3 (goldsparplan Punkt 2): Rate, Prüfung und Auslieferung. INAIA: Rate von INAIA_SPARPLAN_QUELLE, Prüfung und Auslieferung aus EDELMETALL_WEGE (quellen.nachweis,
+     quellen.ausliefern, Seite von INAIA); Royal Mint: Zertifikat und Auslieferung aus EDELMETALL_WEGE (HANetf). Händler ohne Beleg (Auvesta, SOLIT) nur mit „ohne Nachweis“. */
+  { schluessel: "rate", merkmal: "Rate ab", werte: [`${INAIA_RATE_AB} € im Monat bei INAIA`, "je nach Depot"] },
+  {
+    schluessel: "pruefung",
+    merkmal: "Shariah-Prüfung",
+    werte: ["bei INAIA durch Minhaj Shari'ah Financial Advisory, bei Auvesta und SOLIT kein Nachweis gefunden", "beim Royal-Mint-ETC jedes Jahr ein Zertifikat von Amanie Advisors"],
+  },
+  { schluessel: "ausliefern", merkmal: "Auslieferung", werte: ["bei INAIA auf Wunsch nach Hause", "beim Royal-Mint-ETC Barren und Münzen"] },
 ];
+
+/**
+ * „50 € im Monat in Gold“ (goldsparplan Punkt 3): jeden Monat 50 € in den Royal-Mint-ETC zu den Monatskursen aus src/data/kurse.json (Quelle und Stand dort), über die letzten 1, 3 und
+ * 5 Jahre. 10 Jahre gibt die Kursreihe nicht her (60 Monate), darum fehlt die Zeile. Nur Kurs, ohne Kosten. Vergangene Rendite ist kein Versprechen.
+ */
+const GOLD_RATE = 50;
+const goldNach = (jahre: number) => {
+  const reihe = kursFuerIsin(ROYAL_MINT)?.reihe ?? [];
+  const n = jahre * 12;
+  if (reihe.length < n) return null;
+  let gramm = 0;
+  for (const [, kurs] of reihe.slice(-n)) gramm += GOLD_RATE / kurs;
+  return { eingezahlt: n * GOLD_RATE, wert: gramm * reihe[reihe.length - 1][1] };
+};
+const euroGanz = (n: number) => `${Math.round(n).toLocaleString("de-DE")}\u00a0€`;
+export const GOLD_RATEN_ZEILEN = [1, 3, 5]
+  .map((j) => ({ jahre: j, e: goldNach(j) }))
+  .filter((z): z is { jahre: number; e: { eingezahlt: number; wert: number } } => z.e !== null);
 
 /* ------------------------------------------------------------------ */
 /* Fragen                                                              */
@@ -356,7 +396,7 @@ const Goldsparplan = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen; die Money Page im zweiten Absatz. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Goldsparplan heißt: Du kaufst jeden Monat Gold, als Gold-ETC im Depot oder beim Händler. Den Gold-ETC der Royal Mint führen laut Portalen {SPAR_ANZAHL} von {ANZAHL_DEPOTS} Depots als
+          Goldsparplan heißt: Du kaufst jeden Monat Gold, als Gold-ETC im Depot oder beim Händler. Ob er halal ist, hängt am Vertrag. Den Gold-ETC der Royal Mint führen laut Portalen {SPAR_ANZAHL} von {ANZAHL_DEPOTS} Depots als
           Sparplan, vorn liegt {NR_EINS.name}.
         </p>
         <p>
@@ -400,7 +440,15 @@ const Goldsparplan = () => (
             beschriftung="Goldsparplan beim Händler und als Gold-ETC im Depot: Kosten, Einstieg und Aufbewahrung"
             spalten={["Sparplan beim Händler", "Gold-ETC im Depot"]}
             zeilen={WEGE_ZEILEN}
-            quelle={`Angaben der Anbieter laut meinem Edelmetalle-Vergleich, Stand ${INAIA_STAND}. Die Kosten des ETC gelten für die ${GOLD.length} Gold-ETCs meiner Datenbank.`}
+            quelle={
+              <>
+                Angaben der Anbieter laut meinem Edelmetalle-Vergleich, Stand {INAIA_STAND}, die Rate von{" "}
+                <a href={INAIA_SPARPLAN_QUELLE} target="_blank" rel="noopener noreferrer">
+                  INAIA
+                </a>{" "}
+                gelesen am {INAIA_RATE_STAND}. Die Kosten des ETC gelten für die {GOLD.length} Gold-ETCs meiner Datenbank.
+              </>
+            }
           />
         </div>
       </section>
@@ -416,7 +464,23 @@ const Goldsparplan = () => (
           <p>
             In meiner Datenbank stehen {GOLD.length} Gold-ETCs, die laufenden Kosten liegen zwischen {KOSTEN_VON} und {KOSTEN_BIS} Prozent im Jahr. Der Royal-Mint-ETC kostet {PROZENT(RM.kosten)} Prozent.
           </p>
+          {GOLD_RATEN_ZEILEN.length > 0 && <p>So viel wäre aus {GOLD_RATE} € im Monat im Royal-Mint-ETC geworden, jeden Monat eine Rate zum Monatskurs.</p>}
         </Fliesstext>
+        {GOLD_RATEN_ZEILEN.length > 0 && (
+          <div className={TABELLE_KLASSE}>
+            <RuhigeTabelle
+              merkmalTitel="Zeitraum"
+              beschriftung={`${GOLD_RATE} € im Monat in Gold: eingezahlt und Wert heute im Royal-Mint-ETC nach 1, 3 und 5 Jahren`}
+              spalten={["Eingezahlt", "Wert heute"]}
+              zeilen={GOLD_RATEN_ZEILEN.map((z) => ({
+                schluessel: String(z.jahre),
+                merkmal: z.jahre === 1 ? "1 Jahr" : `${z.jahre} Jahre`,
+                werte: [euroGanz(z.e.eingezahlt), euroGanz(z.e.wert)],
+              }))}
+              quelle={`Monatskurse von ${kursQuelle}, Stand ${kursStand}, ohne Kosten. Vergangene Rendite ist kein Versprechen.`}
+            />
+          </div>
+        )}
       </section>
 
       <section>
@@ -495,10 +559,21 @@ const Goldsparplan = () => (
       <section>
         <H2 id={H.halal.id}>{H.halal.text}</H2>
         <Fliesstext>
+          {/* SEO117 Runde 3 (goldsparplan Punkt 1 und 4): Antwort im ersten Satz, die Regel wortgleich wie auf /blog/halal-gold-kaufen (Frage „Darf ich Gold auf Raten kaufen?“
+              und Abschnitt zum Sparvertrag: „Bei Gold müssen Zahlung und Übergabe zusammenfallen“, „Auf den Vertrag, nicht auf das Wort Sparplan“; Belege dort). Kein eigenes Urteil. */}
+          <p>Ob ein Goldsparplan halal ist, hängt am Vertrag: Bei Gold müssen Zahlung und Übergabe zusammenfallen.</p>
+        </Fliesstext>
+        <H3 id={H3_HALAL.inaia.id}>{H3_HALAL.inaia.text}</H3>
+        <Fliesstext>
           <p>
             INAIA lässt seinen Gold- und Silbersparplan von Minhaj Shari&apos;ah Financial Advisory in Dubai nach den AAOIFI-Kriterien prüfen. Für Auvesta und SOLIT haben wir keinen
             solchen Nachweis gefunden.
           </p>
+        </Fliesstext>
+        {/* Satz 1 nach EDELMETALL_WEGE „goldsparplan-mit-zuteilung“, quellen.uebergabe („Sauber ist er, wenn für deine Einzahlung sofort gekauft und dir ein bestimmter Bestand zugeordnet wird.“). */}
+        <H3 id={H3_HALAL.bank.id}>{H3_HALAL.bank.text}</H3>
+        <Fliesstext>
+          <p>Das hängt am Vertrag, nicht am Namen der Bank: Sauber ist er, wenn für deine Rate sofort Gold gekauft und dir ein bestimmter Bestand zugeordnet wird.</p>
           <p>
             Der Gold-ETC der Royal Mint hat laut HANetf jedes Jahr ein {extern(RM.zertifikatLink!, "Shariah-Zertifikat")} von Amanie Advisors.
           </p>

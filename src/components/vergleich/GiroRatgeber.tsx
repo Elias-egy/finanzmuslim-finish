@@ -69,6 +69,16 @@ import {
 import { beitragName } from "@/data/wissenBeitraege";
 import { giroKurzGesagt, giroPasstZuReihe, giroWasPasst } from "@/data/zitierbar";
 import { normalerLink } from "@/lib/anbieterZiel";
+import { KT_ID } from "@/pages/blog/bankDaten";
+import { zeilenGegen } from "@/pages/blog/bankZeilen";
+import { depotReihe } from "@/data/depotRatgeber";
+
+/**
+ * SEO117 Runde 3 (Vault data/seo/seo117/wettbewerb-runde3.md, Punkt 8.2): „Islamisches Girokonto: KT Bank oder normales Konto ohne Zinsen?“ mit der Tabelle der Bank-Seite,
+ * gekürzt auf fünf Zeilen. Werte aus zeilenGegen (bankZeilen.ts, alle aus girokontoVergleich.ts mit Quelle je Feld); die Nr. 1 ist die erste Zeile der Reihenfolge.
+ * „islamisch“ nur für die KT Bank (Elias SEO100-06), als ihre Selbstbeschreibung.
+ */
+const KT_ZEILEN_MERKMALE = ["Kontoführung", "Zinsen aufs Guthaben", "Dispo", "Apple Pay und Google Pay", "Bargeld einzahlen"];
 
 /** „A, B und C“ */
 const reihe = (namen: string[]) =>
@@ -119,6 +129,7 @@ const EINTRAEGE: RatgeberEintrag[] = [
   { id: "konten-im-test", titel: "Konten im Test" },
   { id: "fragen-zu-banken", titel: "Was ist mit meiner Bank?" },
   ...giroTop3.map((a) => ({ id: `konto-${a.id}`, titel: `${a.name} ${a.produkt}`, tief: true })),
+  { id: "islamisches-girokonto", titel: "Islamisches Girokonto: KT Bank oder normales Konto?" },
   { id: "girokonto-kosten", titel: "Kostenloses Girokonto im Vergleich" },
   { id: "ohne-mindesteingang", titel: "Kostenloses Girokonto ohne Mindesteingang" },
   { id: "zinsen-und-dispo", titel: "Zinsen und Dispo beim Girokonto" },
@@ -273,6 +284,53 @@ export const GiroRatgeber = ({
           {String(sieger.werte.kontofuehrung ?? "").trim().match(/^0\s?€$/) ? ", die Kontoführung kostet 0 € ohne Bedingung" : ""}.
         </RText>
       )}
+
+      {(() => {
+        const nr1 = giroVorn[0];
+        if (!nr1 || nr1.id === KT_ID || nr1.werte.zinsfreiAbStart !== "gut") return null;
+        const zeilen = zeilenGegen(KT_ID, nr1.id).filter((z) => KT_ZEILEN_MERKMALE.includes(z.merkmal));
+        return (
+          <>
+            <RH2 id="islamisches-girokonto">Islamisches Girokonto: KT Bank oder normales Konto ohne Zinsen?</RH2>
+            <RText>
+              Ein islamisches Girokonto führt in Deutschland nur die KT Bank, sie beschreibt sich selbst als Bank mit islamkonformem Geschäftsmodell. Ein normales Girokonto
+              ohne Guthabenzinsen hat zum Beispiel {nr1.name}, vorn in unserem Vergleich.
+            </RText>
+            <RText>Was im Alltag anders ist, zeigt die Tabelle.</RText>
+            <RTabelle
+              unterschrift={`Islamisches Girokonto der KT Bank gegen das Girokonto von ${nr1.name}: Kontoführung, Zinsen, Dispo, Apple Pay und Bargeld einzahlen`}
+              kopf={["Merkmal", "KT Bank", nr1.name]}
+              zeilen={zeilen.map((z) => [z.merkmal, z.werte[0], z.werte[1]])}
+            />
+            {/*
+              SEO117 Runde 3 (wettbewerb-runde3.md, halal konto Punkt 1): „halal konto“ als H3 mit Tabelle der Kontoarten. Jede Zeile aus belegten Sätzen der Seiten: Girokonto wie die FAQ
+              „Was ist ein halal Girokonto?“ (giroRatgeber.ts), Tagesgeld wie der Hinweis „Ein Tagesgeld kommt oft dazu: ignoriere es“ und das Top-Zinskonto der Nr. 1 (Bank-Seite,
+              Preisverzeichnis Norisbank), Depot wie DEPOT_HALAL_SATZ (depotRatgeber.ts), Trading-Konto wie /blog/trading-forex-cfd („Darin fällt die Swap-Gebühr weg … Der Hebel bleibt“).
+            */}
+            <RH3 id="halal-konto">Welche Kontoart ist ein Halal Konto: Girokonto, Tagesgeld, Depot oder Trading-Konto?</RH3>
+            <RText>
+              Ein Halal Konto ist eins, auf dem dein Geld ohne Zinsen liegt und dir kein Kredit eingeräumt wird. Das geht beim Girokonto und beim Depot, ein Tagesgeld lässt du leer.
+            </RText>
+            <RTabelle
+              unterschrift="Welche Kontoart ist ein Halal Konto: Girokonto, Tagesgeld, Depot und Trading-Konto, worauf es ankommt und ein Beispiel aus unseren Vergleichen"
+              kopf={["Konto", "Worauf es ankommt", "Beispiel"]}
+              zeilen={[
+                ["Girokonto", "Guthaben ohne Zinsen, kein Dispo ab Start, Karte ohne Kredit", `${nr1.name}, vorn im Girokonto-Vergleich`],
+                ["Tagesgeld", "zahlt Zinsen, darum leer lassen", nr1.id === "norisbank-top-girokonto" ? "das Top-Zinskonto der Norisbank" : "das Tagesgeld zum Girokonto"],
+                ["Depot", "Guthaben ohne Zinsen, kein Kredit des Brokers", depotReihe[0] ? `${depotReihe[0].name}, vorn im Depot-Vergleich` : "siehe Depot-Vergleich"],
+                ["Trading-Konto", "ein islamisches Konto streicht nur die Swap-Gebühr, der Hebel bleibt", "CFD- und Forex-Broker"],
+              ]}
+            />
+            <RText>
+              Was eine Bank islamisch macht und ob du als Muslim zur KT Bank musst:{" "}
+              <Link to="/blog/islamische-bank-deutschland" className="font-semibold text-primary hover:underline">
+                {beitragName("/blog/islamische-bank-deutschland")}
+              </Link>
+              .
+            </RText>
+          </>
+        );
+      })()}
 
       <RH2 id="girokonto-kosten">Kostenloses Girokonto im Vergleich</RH2>
       <RText>
@@ -671,6 +729,10 @@ export const GiroRatgeber = ({
       </RText>
 
       <RH2 id="girokonto-eroeffnen">So eröffnest du dein Girokonto</RH2>
+      {/* SEO117 Runde 3 (halal konto Punkt 2): „Halal Konto eröffnen“, Schritte wie die KI-Frage „Wie kann ich als Muslim ein Konto eröffnen?“ (giroKiFragen); eine Dauer steht in den Daten nicht. */}
+      <RText>
+        Ein Halal Konto eröffnest du wie jedes Girokonto online. Danach lässt du das Tagesgeld leer und beantragst keinen Dispo.
+      </RText>
       {/* SEO117 R1: „bankkonto online eröffnen“ 1.300, „bankkonto eröffnen“ 2.900 (Landkarte 1a); Zahl wie im Abschnitt „Girokonto für Ausländer“. */}
       <RText>
         Ein Bankkonto online eröffnen geht bei {giroOnlineIdent === giroAnzahl ? `allen ${giroAnzahl}` : `${giroOnlineIdent} der ${giroAnzahl}`} Konten, zum Beispiel per Video in der App. Bei {giroFotoIdent} der {giroAnzahl} reicht sogar ein Foto von Ausweis und Gesicht.

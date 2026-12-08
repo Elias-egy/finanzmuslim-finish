@@ -201,7 +201,10 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
       "die-besten-halal-etfs",
       "weitere-halal-etfs",
       "welcher-passt",
+      // SEO117 Runde 3 (wettbewerb-runde3.md, halal etf Punkte 3 und 4): zwei neue H2.
+      "halal-etf-sparplan",
       "was-macht-gute-halal-etfs-aus",
+      "vorteile-und-nachteile",
       "sind-etfs-halal",
       "was-ist-ein-halal-etf",
       "haeufige-fragen",
@@ -541,13 +544,27 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
   it("M5: Vergleichstabelle mit Kosten, Größe, Aktien und „Am besten für“ aus den Daten", () => {
     const c = zeige();
     const tabelle = c.querySelector("#vergleichstabelle")!.nextElementSibling!;
-    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Name", "Kosten¹", "Größe", "Aktien", "Am besten für"]);
+    // SEO117 Runde 3 (wettbewerb-runde3.md, halal etf Punkt 1): Ertrag, Sparplan, Shariah-Prüfung, Domizil und ISIN dazu.
+    expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual([
+      "Name",
+      "Kosten¹",
+      "Ertrag",
+      "Sparplan bei²",
+      "Shariah-Prüfung",
+      "Größe",
+      "Aktien",
+      "Domizil",
+      "ISIN",
+      "Am besten für",
+    ]);
     const zeilen = [...tabelle.querySelectorAll("tbody tr")];
     expect(zeilen.length).toBe(etfListe.length);
     zeilen.forEach((z, i) => {
       const td = [...z.querySelectorAll("td")].map((x) => x.textContent ?? "");
-      expect(td[2], etfListe[i].name).toBe(etfListe[i].positionen.toLocaleString("de-DE"));
-      expect(td[3], etfListe[i].name).toBe(etfListe[i].amBestenFuer);
+      expect(td[5], etfListe[i].name).toBe(etfListe[i].positionen.toLocaleString("de-DE"));
+      expect(td[7], etfListe[i].name).toBe(etfListe[i].isin);
+      expect(td[8], etfListe[i].name).toBe(etfListe[i].amBestenFuer);
+      expect(td[1], etfListe[i].name).toMatch(/^(ausschüttend|thesaurierend)$/);
     });
     // SEO103 Nacht Schritt 2: am Handy echte Tabelle im eigenen Rahmen (overflow-x), Mindestbreite je Wertespalte 140 px, damit die nächste Spalte rechts angeschnitten beginnt; erste Spalte klebt
     expect(tabelle.querySelector("div")!.className).toContain("overflow-x-auto");
@@ -592,7 +609,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
       const t = (e.textContent ?? "").trim();
       if (t.length > 240) zuLang.push(`${t.length}: ${t.slice(0, 50)}`);
     }
-    expect(zuLang).toEqual([]);
+    expect(zuLang, zuLang.join(" | ")).toEqual([]);
     const t = c.textContent ?? "";
     expect(t).not.toMatch(/Nimm Platz/);
     expect(t).toMatch(/Platz 1 \(iShares MSCI World Islamic\) passt, wenn du mit einem Sparplan anfängst\./);

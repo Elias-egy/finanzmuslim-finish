@@ -38,7 +38,7 @@ describe("/blog/halal-investieren", () => {
     const c = zeige();
     expect(TITEL).toBe("Halal investieren in 2026: der komplette Guide für Anfänger");
     expect(TITLE_TAG.startsWith("Halal investieren")).toBe(true);
-    pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "07.12.2026" });
+    pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "08.12.2026" }); // SEO117 Runde 3
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
@@ -54,6 +54,7 @@ describe("/blog/halal-investieren", () => {
       "Was heißt halal oder islamkonform investieren?",
       "Wie fange ich an, halal zu investieren?",
       "Wie viel Geld brauche ich zum Start?",
+      "Halal investieren mit 50, 100 oder 500 € im Monat", // SEO117 Runde 3 (wettbewerb-runde3.md, halal investieren Punkt 2)
       "ETF für Anfänger: so funktioniert ein Halal ETF",
       "Aktien für Anfänger: einzelne Halal-Aktien",
       "Gold und islamische Anleihen als Beimischung",
@@ -73,9 +74,11 @@ describe("/blog/halal-investieren", () => {
 
   it("Tabelle: Kosten zuerst, mehr als zwei Merkmale, Zahlen aus den Daten", () => {
     const c = zeige();
-    const kopf = [...c.querySelectorAll("table thead th")].map((t) => t.textContent);
-    expect(kopf).toEqual(["Anlage", "Kosten im Jahr", "Zur Auswahl", "Passt zu"]);
-    const zeilen = [...c.querySelectorAll("table tbody tr")].map((r) => nbsp(r.textContent));
+    // SEO117 Runde 3 (halal investieren Punkt 1): Einordnung vor „Passt zu“, die erste Tabelle ist „Auf einen Blick“ (die zweite die Raten-Tabelle).
+    const blick = c.querySelector("table")!;
+    const kopf = [...blick.querySelectorAll("thead th")].map((t) => t.textContent);
+    expect(kopf).toEqual(["Anlage", "Kosten im Jahr", "Zur Auswahl", "Einordnung", "Passt zu"]);
+    const zeilen = [...blick.querySelectorAll("tbody tr")].map((r) => nbsp(r.textContent));
     expect(zeilen[0]).toContain("0,30 % bis 0,75 %, 30 € bis 75 €");
     expect(zeilen[0]).toContain("7 ETFs");
     expect(nbsp(c.textContent)).toContain(`${depotOhneZinsen} der ${depotAnzahl} Depots`);

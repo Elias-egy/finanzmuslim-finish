@@ -108,6 +108,11 @@ describe("Blog-Register", () => {
     "spenden-im-islam": "8. Dezember 2026",
     "haus-kaufen-ohne-zinsen": "8. Dezember 2026",
     "nisab": "8. Dezember 2026",
+    // SEO117 Runde 3 (wettbewerb-runde3.md): Grenzen von Musaffa, Gold-Tabellen und Halal-Antwort neu.
+    "goldsparplan": "8. Dezember 2026",
+    "halal-aktien": "8. Dezember 2026",
+    "halal-gold-kaufen": "8. Dezember 2026",
+    "ist-bitcoin-halal": "8. Dezember 2026",
   };
 
   // SEO107 Nacht (E2): auch die 16 umgezogenen Wissensbeiträge tragen als Namen in der Übersicht wortgleich die H1 ihrer Seite.

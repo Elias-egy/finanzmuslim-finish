@@ -20,6 +20,7 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { kursFuerKrypto, kursStand, renditeText } from "@/lib/kurse";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { halalAnlagen } from "@/data/halalAnlagen";
 
 const QUELLEN_LISTE = quellenVon("ist-bitcoin-halal");
 
@@ -39,7 +40,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const KRYPTO = "/vergleich/krypto";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" }; // SEO117 Runde 3
 
 /* ------------------------------------------------------------------ */
 /* Daten                                                               */
@@ -82,6 +83,8 @@ const H = {
   krypto: { id: "ist-krypto-haram", text: "Ist Krypto haram?" },
   bitcoin: { id: "ist-bitcoin-haram", text: "Ist Bitcoin haram?" },
   arten: { id: "arten-von-krypto", text: "Welche Arten von Krypto gibt es?" },
+  /** SEO117 Runde 3 (wettbewerb-runde3.md, halal krypto Punkt 1): Coin-Tabelle. „halal krypto“ gehört der Karte vergleich-krypto, darum hier ohne das Wort in der H2. */
+  coins: { id: "welche-coins-sind-geprueft", text: "Welche Coins sind geprüft?" },
   waehrung: { id: "waehrung-oder-ware", text: "Ist Bitcoin eine Währung oder eine Ware?" },
   kaufen: { id: "bitcoin-halal-und-kaufen", text: "Ist Bitcoin halal und wo kaufen Muslime Krypto?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Krypto im Islam" },
@@ -92,6 +95,7 @@ const INHALT: InhaltEintrag[] = [
   { id: H.krypto.id, titel: H.krypto.text },
   { id: H.bitcoin.id, titel: H.bitcoin.text },
   { id: H.arten.id, titel: H.arten.text },
+  { id: H.coins.id, titel: H.coins.text },
   { id: H.waehrung.id, titel: H.waehrung.text },
   { id: H.kaufen.id, titel: H.kaufen.text },
   { id: H.fragen.id, titel: H.fragen.text },
@@ -145,6 +149,27 @@ const TUN: { tun: string; wie: string; warum: string }[] = [
   },
   { tun: "CFDs auf den Bitcoin-Kurs", wie: "fällt weg", warum: "Ein CFD ist eine Wette auf den Kurs, ein Coin gehört dir dabei nie." },
   { tun: "Meme-Coins kaufen", wie: "fällt weg", warum: "Kein Projekt dahinter, nur die Hoffnung, dass nach dir jemand mehr zahlt." },
+];
+
+/**
+ * Coins mit Sharia-Analyse (SEO117 Runde 3): Bitcoin, Ether, XRP und Chainlink aus der Datenbank (halalAnlagen.ts, Kategorie krypto, Prüfer und Link dort, Wortlaut gelesen
+ * 19.11.2026). Stellar neu nach der Seite des Shariyah Review Bureau https://shariyah.net/cryptocurrencies/stellar/ (gelesen 08.12.2026): „nothing has come to our attention that
+ * causes us to believe that Lumens are in breach of Sharia principles“, mit dem Satz „non-compliant transactions on Stellar will be deemed as a breach of Sharia guidelines“; wie bei
+ * allen Analysen dort „preliminary Sharia research and is by no means a fatwa“. Meme-Coins: keine Prüfung gefunden (Tabelle der Arten). Kein eigenes Urteil, kein „halal“ in den Zellen.
+ */
+const COIN_ERGEBNIS: Record<string, string> = {
+  bitcoin: "kein Einwand gefunden",
+  ether: "kein Einwand gefunden, dazu ein Shariah White Paper von Amanie Advisors",
+  xrp: "kein Einwand gefunden",
+  chainlink: "kein Einwand, wenn du den Token selbst zulässig einsetzt",
+};
+export const STELLAR_QUELLE = "https://shariyah.net/cryptocurrencies/stellar/";
+export const COIN_ZEILEN: { coin: string; pruefer: string; ergebnis: string }[] = [
+  ...halalAnlagen
+    .filter((a) => a.kategorie === "krypto" && COIN_ERGEBNIS[a.slug])
+    .map((a) => ({ coin: `${a.name} (${a.kuerzel})`, pruefer: a.zertifizierer, ergebnis: COIN_ERGEBNIS[a.slug] })),
+  { coin: "Stellar (XLM)", pruefer: "Shariyah Review Bureau, Bahrain", ergebnis: "kein Einwand, solange keine verbotenen Geschäfte darüber laufen" },
+  { coin: "Meme-Coins", pruefer: "keine Prüfung gefunden", ergebnis: "fällt weg (siehe Arten oben)" },
 ];
 
 /** Drei Arten von Krypto (ilmCast Ep. 17, 00:49:31 bis 00:53:16). */
@@ -209,6 +234,33 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Nein. Hinter ihnen steht kein Projekt, der Preis hängt nur daran, ob nach dir noch jemand kauft.",
       "Ein Gelehrter nennt das eine Wette, bei der die einen durch den Verlust der anderen gewinnen, und damit haram. Nach seinen Worten nennen die Gelehrten Meme-Coins generell haram.",
+    ],
+  },
+  /*
+   * SEO117 Runde 3 (wettbewerb-runde3.md, halal krypto Punkt 2): drei Fragen, Antwort nur aus Belegen. Zu Staking, Stablecoins und Krypto-Sparplan gibt es in der Quellenliste
+   * (Hourani krypto.md, Analysen des Shariyah Review Bureau) kein eigenes Urteil; die Antworten sagen das und nennen nur Belegtes: die Beschreibung des Stakings in der Ether-Analyse
+   * des Büros (https://shariyah.net/cryptocurrencies/ethereum/, gelesen 08.12.2026: „validators earn ETH as a reward“), die Coins der Tabelle oben und den Hebel aus „Was du mit Bitcoin
+   * machst“. Kein eigenes Halal-Urteil.
+   */
+  {
+    frage: "Ist Staking halal?",
+    antwort: [
+      "Ein eigenes Urteil zum Staking habe ich in meinen Quellen nicht gefunden. Beim Staking sperrst du Coins, damit das Netz Zahlungen prüft, und bekommst dafür neue Coins.",
+      "So beschreibt es das Prüfbüro aus Bahrain in seiner Analyse zu Ether, ein Urteil zum Staking selbst gibt es dort nicht.",
+    ],
+  },
+  {
+    frage: "Sind Stablecoins halal?",
+    antwort: [
+      "Eine Prüfung eines Stablecoins habe ich in meinen Quellen nicht gefunden.",
+      "Geprüft sind bisher Bitcoin, Ether, XRP, Chainlink und Stellar, siehe die Tabelle oben.",
+    ],
+  },
+  {
+    frage: "Ist ein Krypto-Sparplan halal?",
+    antwort: [
+      "Der Sparplan kauft nur jeden Monat für einen festen Betrag. Es zählt, welchen Coin du kaufst und dass du ohne Hebel kaufst.",
+      "Welche Coins geprüft sind, zeigt die Tabelle oben, was mit Hebel wegfällt, steht unter „Was du mit Bitcoin machst“.",
     ],
   },
   {
@@ -415,6 +467,34 @@ const IstBitcoinHalal = () => (
             zeilen={ARTEN.map((a) => ({ schluessel: a.art, merkmal: a.art, werte: [a.wie, a.was, a.warum] }))}
           />
         </div>
+      </section>
+
+      <section>
+        <H2 id={H.coins.id}>{H.coins.text}</H2>
+        <Fliesstext>
+          <p>
+            Geprüft hat einzelne Coins vor allem das Shariyah Review Bureau in Bahrain. Es fand bei Bitcoin, Ether, XRP, Chainlink und Stellar keinen Einwand und nennt das selbst eine
+            vorläufige Recherche, keine Fatwa.
+          </p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Coin"
+            beschriftung="Coins mit Sharia-Analyse: wer geprüft hat und was gefunden wurde"
+            spalten={["Wer geprüft hat", "Was gefunden wurde"]}
+            zeilen={COIN_ZEILEN.map((z) => ({ schluessel: z.coin, merkmal: z.coin, werte: [z.pruefer, z.ergebnis] }))}
+            quelle={
+              <>
+                Analysen des Shariyah Review Bureau, je Coin in unserer <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>, Stellar auf der{" "}
+                <a href={STELLAR_QUELLE} target="_blank" rel="noopener noreferrer">
+                  Seite des Büros
+                </a>
+                , gelesen am 08.12.2026.
+              </>
+            }
+          />
+        </div>
+        {/* Kein dritter Link zum Krypto-Vergleich (Test: genau zwei Textlinks); der Weg dorthin steht unter „Ist Bitcoin halal und wo kaufen Muslime Krypto?“. */}
       </section>
 
       {/* Aufruf 2: Selbsttest der Depots (05-system Regel 15 b). */}

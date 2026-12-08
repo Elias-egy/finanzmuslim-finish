@@ -105,7 +105,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     const erste = text(c).querySelector("p")!;
     expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
     expect(nb(erste.textContent)).toBe(
-      "In Deutschland nennt sich genau eine Bank islamisch, die KT Bank in Frankfurt. Viele Muslime suchen ein Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. Die KT Bank verleiht kein Geld gegen Zins.",
+      "In Deutschland nennt sich genau eine Bank islamisch, die KT Bank in Frankfurt. Viele Muslime suchen ein islamisches Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. Die KT Bank verleiht kein Geld gegen Zins.",
     );
     expect(nb(erste.textContent).length).toBeLessThan(240);
     expect(nb(erste.nextElementSibling!.textContent)).toBe("Ob sie dir reicht, hängt an deinem Alltag.");
@@ -158,6 +158,8 @@ describe("/blog/islamische-bank-deutschland", () => {
       "Was ist Islamic Banking?",
       "Wie verdienen islamische Banken Geld?",
       "Die KT Bank: die einzige islamische Bank in Deutschland",
+      // SEO117 Runde 3 (wettbewerb-runde3.md 8.3)
+      "Ist die KT Bank sicher?",
       "KT Bank gegen meine Top 3",
       "Muss ich als Muslim zur KT Bank?",
       "Was, wenn die KT Bank nicht reicht?",

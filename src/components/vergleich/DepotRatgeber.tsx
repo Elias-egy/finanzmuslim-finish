@@ -88,6 +88,7 @@ const EINTRAEGE: RatgeberEintrag[] = [
   { id: "worauf-achten", titel: "Worauf achtest du als Muslim beim Depot?" },
   { id: "broker-vergleich", titel: "Welcher Broker passt?" },
   ...depotVorn.slice(0, 3).map((a) => ({ id: `broker-${a.id}`, titel: `${a.name} ${a.produkt}`, tief: true })),
+  { id: "halal-broker", titel: "Halal Broker: Depot oder CFD-Konto?" },
   { id: "passendes-depot", titel: "Welches Depot passt zu dir?" },
   { id: "halal-anlagen-kaufen", titel: "Halal-ETFs, Sukuk und Gold kaufen" },
   { id: "depot-kosten", titel: "Depot-Kosten im Vergleich" },
@@ -268,6 +269,47 @@ export const DepotRatgeber = ({
         </Link>
         .
       </RText>
+
+      {/*
+        SEO117 Runde 3 (Vault data/seo/seo117/wettbewerb-runde3.md, halal broker Punkte 1 bis 4): „halal broker“ als H2. Satz 1 nach der FAQ „Was ist ein Halal-Broker?“ (depotRatgeber.ts),
+        Satz 2 nach der FAQ „Gibt es beim Broker ein islamisches Konto?“ und /blog/trading-forex-cfd, Abschnitt „Was ist ein islamisches Trading-Konto?“ („Darin fällt die Swap-Gebühr weg.
+        Sonst ändert sich nichts.“, „Der Hebel bleibt“); Hebelgrenze 30:1 nach ESMA (Quelle dort). Zinsen der Nr. 1 aus den Daten (zinsfreiAbStart). Neue religiöse Sätze: keine.
+      */}
+      {(() => {
+        const nr1 = depotVorn.find((a) => a.id === depotSiegerId) ?? depotVorn[0];
+        if (!nr1) return null;
+        const ohneZins = nr1.werte.zinsfreiAbStart === "gut";
+        return (
+          <>
+            <RH2 id="halal-broker">Halal Broker: Depot-Broker oder CFD-Broker mit islamischem Konto?</RH2>
+            <RText>
+              Mit Halal Broker ist ein Broker gemeint, bei dem dein Depot ohne Zinsen läuft und du Aktien, ETFs und Gold kaufst. Ein islamisches Konto bei einem CFD-Broker streicht nur die
+              Swap-Gebühr, der Hebel bleibt.
+            </RText>
+            <RH3 id="was-ist-ein-islamischer-broker">Was ist ein islamischer Broker?</RH3>
+            <RText>
+              So nennen manche Forex- und CFD-Broker ihr swapfreies Konto. Für ein Depot mit Halal ETFs brauchst du es nicht, dort zählt, ob dein Guthaben ohne Zinsen liegt.
+            </RText>
+            <RTabelle
+              unterschrift={`Depot-Broker wie ${nr1.name} und CFD-Broker mit islamischem Konto im Vergleich: Besitz, Hebel, Swap-Gebühr und Zinsen aufs Guthaben`}
+              kopf={["Merkmal", `Depot-Broker (${nr1.name})`, "CFD-Broker mit islamischem Konto"]}
+              zeilen={[
+                ["Das Wertpapier gehört dir", "ja", "nein"],
+                ["Hebel", "nein, ohne Kredit des Brokers", "ja, bei Währungen bis 30:1"],
+                ["Swap-Gebühr über Nacht", "keine", "fällt weg"],
+                ...(ohneZins ? [["Zinsen aufs Guthaben", "keine", "je nach Broker"]] : []),
+              ]}
+            />
+            <RText>
+              Warum CFDs und der Hebel für Muslime das Problem sind:{" "}
+              <Link to="/blog/trading-forex-cfd#islamisches-konto" className="font-semibold text-primary hover:underline">
+                {beitragName("/blog/trading-forex-cfd")}
+              </Link>
+              .
+            </RText>
+          </>
+        );
+      })()}
 
       {/* H9: wie Finanzfluss „Wie findest du das passende Depot?“. Die zwei Lesertypen nach Elias (Regelbuch vergleiche-und-rangfolge, Gilt, 07.11.:
           „Und es gibt halt entweder will einer einen simplen Broker haben.“). Zahlen aus den Daten, kein Platz, kein „das beste für dich“. */}

@@ -45,7 +45,9 @@ const PFAD = "/blog/halal-aktien";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+/** SEO117 Runde 3: neue Tabelle der Grenzen von Musaffa, darum neues Datum. Die Zahlen der Depots stammen weiter vom 06.12.2026 (DEPOT_STAND). */
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const DEPOT_STAND = "06.12.2026";
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
@@ -76,6 +78,21 @@ const ORDER_NR_EINS = euroZeichen(String(NR_EINS.werte.orderkosten ?? ""));
 const ZINS_NR_EINS = zinsHinweis("depot", NR_EINS) ?? "";
 const NR_EINS_HALAL_ETF = anzahl(NR_EINS, "halalEtfsFonds");
 const START = sparplanStart();
+
+/**
+ * SEO117 Runde 3 (Vault data/seo/seo117/wettbewerb-runde3.md, halal aktien Punkte 1 und 2): die Grenzen, mit denen Musaffa (Prüfer meiner Liste) prüft, wörtlich aus
+ * seiner Methodik https://musaffa.com/shariah-compliance (gelesen 08.12.2026): „If non-permissible income exceeds 5 percent of total revenue …“, „If interest-bearing assets
+ * exceed 30 percent of market cap …“, „If interest-bearing debt exceeds 30 percent of market cap …“ (je „÷ Trailing 36-Month Avg Market Value“), „A stock or ETF must pass all
+ * three AAOIFI financial screening criteria“; Reinigung: „Any income the investor receives from this non-permissible portion must be purified by donating it to charity, as
+ * required by AAOIFI.“ Die AAOIFI-Norm selbst (Shari'ah Standard 21) ist auf aaoifi.com nicht frei lesbar, darum steht sie als Bezug von Musaffa da, nicht als eigene Quelle.
+ * Die Grenzen der AAOIFI erklärt /blog/sind-aktien-haram ausführlich; hier nur die drei Zahlen des Prüfers dieser Liste. Kein eigenes Urteil.
+ */
+export const MUSAFFA_METHODIK = "https://musaffa.com/shariah-compliance";
+export const MUSAFFA_GRENZEN: { merkmal: string; werte: string[] }[] = [
+  { merkmal: "Einnahmen aus verbotenen Geschäften und Zinsen", werte: ["höchstens 5 % des Umsatzes"] },
+  { merkmal: "Geldanlagen mit Zinsen", werte: ["höchstens 30 % des Börsenwerts"] },
+  { merkmal: "Schulden mit Zinsen", werte: ["höchstens 30 % des Börsenwerts"] },
+];
 /** Quelle der Aussagen zu halal und haram (ilmCast, ~/hourani/positionen/aktien.md). Folge und Zeit stehen als Kommentar über dem jeweiligen Satz, nicht im sichtbaren Text (Elias SEO110-01). */
 const nennen = (l: string[]) => (l.length <= 1 ? (l[0] ?? "") : `${l.slice(0, -1).join(", ")} und ${l[l.length - 1]}`);
 
@@ -305,8 +322,9 @@ const HalalAktien = () => (
       <section>
         <H2 id={H.liste.id}>{H.liste.text}</H2>
         <Fliesstext>
+          {/* SEO117 Runde 3 (halal aktien Punkt 5): Nebenwort „halal aktien liste“ (50) im ersten Satz des Abschnitts. */}
           <p>
-            Meine Liste hat {LISTE_ANZAHL} bekannte Aktien, einzeln geprüft von Musaffa. Hier siehst du einen Auszug, die Ränge 1 bis {AUSZUG_ANZAHL}.
+            Meine Halal Aktien Liste hat {LISTE_ANZAHL} bekannte Aktien, einzeln geprüft von Musaffa. Hier siehst du einen Auszug, die Ränge 1 bis {AUSZUG_ANZAHL}.
           </p>
           <p>
             Meine Liste führt einzelne Aktien. Die Fonds mit Nachweis stehen auf einer eigenen Seite: <TL to="/halal-anlagen">Halal Anlagen Datenbank</TL>.
@@ -337,6 +355,31 @@ const HalalAktien = () => (
         <H2 id={H.pruefen.id}>{H.pruefen.text}</H2>
         <Fliesstext>
           <p>Du prüfst zwei Dinge: erst das Geschäft der Firma, dann wie sie mit Geld umgeht.</p>
+          <p>
+            Musaffa, der Prüfer meiner Liste, setzt dafür drei Grenzen nach dem Standard der AAOIFI. Reißt eine Firma eine davon, besteht ihre Aktie die Prüfung dort nicht.
+          </p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Prüfpunkt"
+            beschriftung="Die drei Grenzen, mit denen Musaffa jede Aktie prüft: Einnahmen aus verbotenen Geschäften, Geldanlagen mit Zinsen und Schulden mit Zinsen"
+            spalten={["Grenze bei Musaffa"]}
+            zeilen={MUSAFFA_GRENZEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: z.werte }))}
+            quelle={
+              <>
+                <a href={MUSAFFA_METHODIK} target="_blank" rel="noopener noreferrer">
+                  Methodik von Musaffa
+                </a>
+                , Börsenwert als Schnitt über 36 Monate, gelesen am 08.12.2026.
+              </>
+            }
+          />
+        </div>
+        <Fliesstext>
+          <p>
+            Kommt ein kleiner Teil der Einnahmen aus Zinsen, spendest du nach diesem Standard denselben Anteil deiner Dividende. Wie das geht:{" "}
+            <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>.
+          </p>
           <p>Selbst prüfen musst du nicht. Ein zertifizierter Halal ETF macht das für dich, bei einzelnen Aktien hilft eine App.</p>
           <p>Der Status einer Aktie kann sich ändern, darum steht bei meiner Liste der Stand der Prüfung dabei.</p>
         </Fliesstext>
@@ -363,7 +406,7 @@ const HalalAktien = () => (
                 werte: [euroZeichen(String(anbieter.werte.orderkosten ?? "")), z ? `${z.x} von ${z.y}` : "offen"],
               };
             })}
-            quelle={`Preise und Zählung laut Depot-Vergleich, Stand ${AKTUALISIERT.text}.`}
+            quelle={`Preise und Zählung laut Depot-Vergleich, Stand ${DEPOT_STAND}.`}
           />
         </div>
         <Fliesstext>

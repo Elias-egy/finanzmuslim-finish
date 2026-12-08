@@ -21,7 +21,9 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Shariah-Zertifikat des Saturna Al Kawthar ETF gilt für das Geschäftsjahr 2025", quelle: "Shariah-Zertifikat von Amanie Advisors zum Saturna Al Kawthar Global Focused Equity UCITS ETF", url: "https://hanetf.com/wp-content/assets/Saturna%20Al%20Kawthar%20-%20Shariah%20Compliance%20Cert%20FYE%20-%202025%20(Final%20&%20Executed).pdf", stand: "06.12.2026" },
     { aussage: "Ein Shariah-Ausschuss bei HSBC überwacht den ETF und bescheinigt jährlich die Einhaltung", quelle: "Factsheet des HSBC MSCI World Islamic Screened UCITS ETF vom 30.09.2026", url: "https://www.assetmanagement.hsbc.co.uk/api/v1/download/document/ie000x9fti22/gb/en/factsheet", stand: "06.12.2026" },
     { aussage: "Die MSCI Islamic Indizes filtern Firmen nach Geschäftsfeldern und nach Verschuldung", quelle: "Methodik der MSCI Islamic Index Series", url: "https://www.msci.com/index/methodology/latest/Islamic", stand: "06.12.2026" },
-    { aussage: "Rendite der Halal ETFs über 1, 3 und 5 Jahre in Euro mit Ausschüttungen", quelle: "Kursdaten von justETF", url: "https://www.justetf.com/de/", stand: "30.10.2026" },
+    /* SEO117 Runde 3: eine Zeile für alle justETF-Werte (Test quellenAbschnitt: höchstens 8 Zeilen). 1, 3 und 5 Jahre Stand 30.10.2026; Kalenderjahre 2022 bis 2025, Sektoren und
+       der iShares Core MSCI World (IE00B4L5Y983: 0,20 % Kosten, 1.247 Aktien, Finanzen 17,62 %, 2022 −12,96 %) aus den Profilen je ISIN, abgerufen 08.12.2026. */
+    { aussage: "Rendite der Halal ETFs über 1, 3 und 5 Jahre und je Kalenderjahr, Sektoren und Vergleichswerte des iShares Core MSCI World, in Euro mit Ausschüttungen", quelle: "Kursdaten und ETF-Profile von justETF", url: "https://www.justetf.com/de/", stand: "08.12.2026" },
     { aussage: "SPUS: Name, rund 200 Aktien aus dem S&P 500, Kosten 0,45 Prozent im Jahr, Richtlinien der AAOIFI, Zertifikat und Prüfbericht von Raqaba LLC", quelle: "Fondsseite von SP Funds zu SPUS", url: "https://www.sp-funds.com/spus/", stand: "08.12.2026" },
   ],
   "islamische-bank-deutschland": [
@@ -72,6 +74,9 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Die MSCI Islamic Indizes schließen Banken, Versicherungen und Alkohol aus", quelle: "Methodik der MSCI Islamic Index Series", url: "https://www.msci.com/index/methodology/latest/Islamic", stand: "03.11.2026" },
     { aussage: "Guthabenzins 0,00 Prozent im Jahr beim Depot der flatex Bank", quelle: "Formular der flatex Bank zu den Zinsen", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "06.12.2026" },
     { aussage: "Bei den iShares Islamic ETFs spendet der Fonds den kleinen unreinen Anteil selbst", quelle: "Verkaufsprospekt der iShares II plc vom 21.09.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf" },
+    /* SEO117 Runde 3: Raten-Tabelle (Monatskurse) und Krypto-Zeile der Tabelle „Auf einen Blick“. */
+    { aussage: "Wert eines Sparplans mit 50, 100 oder 500 Euro im Monat über fünf Jahre im iShares MSCI World Islamic, nur Kursgewinn", quelle: "Monatskurse von Yahoo Finance, in Euro umgerechnet", url: "https://finance.yahoo.com/", stand: "08.12.2026" },
+    { aussage: "Bitcoin und Ether: Sharia-Analyse ohne Einwand, ausdrücklich eine vorläufige Recherche und keine Fatwa", quelle: "Shariyah Review Bureau, Analyse zu Bitcoin", url: "https://shariyah.net/cryptocurrencies/bitcoin/", stand: "08.12.2026" },
   ],
   "trade-republic-halal": [
     { aussage: "Bei Trade Republic laufen Zinsen erst nach dem Einschalten und lassen sich in der App deaktivieren", quelle: "Zinsseite von Trade Republic", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
@@ -108,6 +113,9 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "INAIA lässt den Sparplan von Minhaj Shari'ah Financial Advisory nach AAOIFI-Kriterien prüfen", quelle: "Seite zum Gold Dinar von INAIA", url: "https://www.inaia.finance/en/gold-dinar/", stand: "16.09.2026" },
     { aussage: "Bundesfinanzhof entschied 2020 zur Steuer auf Papiere mit Anspruch auf Lieferung physischen Goldes", quelle: "Entscheidung des Bundesfinanzhofs vom 16.06.2020 (VIII R 7/17)", url: "https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE202010206/", stand: "06.12.2026" },
     { aussage: "Einordnung von Sparplan-Verträgen und Abschlussgebühren bei Gold, Position des Gelehrten", quelle: H },
+    /* SEO117 Runde 3: Mindestrate von INAIA und die Rechnung „50 € im Monat in Gold“. */
+    { aussage: "INAIA: Sparpläne auf Gold und Silber ab 25 € im Monat", quelle: "Seite zu den Sparplänen von INAIA", url: "https://www.inaia.finance/de/sparplan/", stand: "08.12.2026" },
+    { aussage: "Wert von 50 € im Monat im Royal-Mint-ETC nach 1, 3 und 5 Jahren", quelle: "Monatskurse von Yahoo Finance, in Euro umgerechnet", url: "https://finance.yahoo.com/", stand: "08.12.2026" },
   ],
   "halal-aktien": [
     { aussage: "Zwei Schritte je Aktie, erst Geschäftszweck der Firma, dann Umgang mit Geld, Position des Gelehrten", quelle: H },
@@ -116,6 +124,8 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Urteil des Gelehrten zu Optionen, Futures und Swaps", quelle: H },
     { aussage: "Einzelprüfung der Aktien meiner Liste durch Musaffa nach Kriterien auf Basis von AAOIFI", quelle: "Halal-Screening von Musaffa, Einzelprüfung der Aktien", stand: "01.11.2026" },
     { aussage: "Guthabenzins 0,00 Prozent auf dem Verrechnungskonto bei S Broker", quelle: "Preisübersicht von S Broker", url: "https://www.sbroker.de/handel/preisuebersicht", stand: "19.09.2026" },
+    /* SEO117 Runde 3: die drei Grenzen und die Reinigung der Dividende nach der Methodik von Musaffa (Zitate in HalalAktien.tsx bei MUSAFFA_GRENZEN). */
+    { aussage: "Grenzen der Prüfung: höchstens 5 Prozent verbotene Einnahmen, je höchstens 30 Prozent Geldanlagen und Schulden mit Zinsen vom Börsenwert; Reinigung der Dividende", quelle: "Methodik von Musaffa nach dem Standard der AAOIFI", url: "https://musaffa.com/shariah-compliance", stand: "08.12.2026" },
   ],
   "girokonto-ohne-zinsen": [
     { aussage: "Urteil des Gelehrten zu Tagesgeld, Festgeld und Sparbuch mit festem Zinssatz", quelle: H },

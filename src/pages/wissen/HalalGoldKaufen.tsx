@@ -34,6 +34,7 @@ import { depotAnzahl } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { EDELMETALL_WEGE } from "@/data/edelmetallVergleich";
 
 const QUELLEN_LISTE = quellenVon("halal-gold-kaufen");
 
@@ -50,7 +51,7 @@ const PFAD = "/blog/halal-gold-kaufen";
 const URL_VOLL = `${SITE}${PFAD}`;
 const EDELMETALLE = "/vergleich/edelmetalle";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" }; // SEO117 Runde 3
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -68,8 +69,32 @@ export const TITLE_TAG = "Ist Gold haram? Halal Gold kaufen: 5 Wege im Vergleich
 export const META =
   "Ist Gold haram? Gold kaufen ist erlaubt, wenn Zahlung und Übergabe zusammenfallen. Die 5 Wege im Vergleich, von Barren bis Gold-ETC, mit Zertifikat und Kosten.";
 
+/**
+ * „Wo kaufst du halal Gold?“ (SEO117 Runde 3): je Weg nur Werte mit Beleg in den Daten. Royal-Mint-ETC: Kurs aus kurse.json (Quelle, Stand dort), Lagerung, Zertifikat und Auslieferung
+ * aus EDELMETALL_WEGE „zertifizierter-etc“ (HANetf); INAIA: Rate ab 25 € von https://www.inaia.finance/de/sparplan/ (gelesen 08.12.2026), Lagerung, Prüfung und Auslieferung aus
+ * EDELMETALL_WEGE „goldsparplan-mit-zuteilung“ (Seite von INAIA); Barren beim Händler: einstieg und aufbewahrung aus „barren-beim-haendler“. Ein Aufschlag in Prozent steht in den
+ * Daten bei keinem Händler, darum keine Spalte „Aufschlag“.
+ */
+const KAUF_WEGE = (() => {
+  const w = (id: string, k: string) => String(EDELMETALL_WEGE.find((x) => x.id === id)?.werte[k] ?? "");
+  const rmKurs = kursFuerIsin(ROYAL_MINT)?.kurs ?? null;
+  return [
+    {
+      weg: "Gold-ETC der Royal Mint im Depot",
+      ab: rmKurs ? `ein Anteil, am ${kursStand} rund ${Math.round(rmKurs)}\u00a0€` : "ein Anteil",
+      lager: "Tresor der Royal Mint in Wales",
+      pruefung: "jährliches Zertifikat von Amanie Advisors",
+      liefern: "Barren und Münzen",
+    },
+    { weg: "Gold Dinar bei INAIA", ab: "Sparplan ab 25\u00a0€ im Monat", lager: "1\u00a0€ im Monat, Tresor in Deutschland oder der Schweiz", pruefung: "Minhaj Shari'ah Financial Advisory", liefern: "auf Wunsch" },
+    { weg: "Barren oder Münzen beim Händler", ab: w("barren-beim-haendler", "einstieg"), lager: w("barren-beim-haendler", "aufbewahrung"), pruefung: "bei sofortiger Zahlung kein Zertifikat nötig", liefern: "sofort, in deiner Hand" },
+  ];
+})();
+
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
+  /** SEO117 Runde 3 (wettbewerb-runde3.md, halal gold kaufen Punkte 1 und 3): „Wo kaufst du halal Gold?“ mit Tabelle je Weg und vier Schritten, als Frage (jede H2 eine Frage). */
+  kaufen: { id: "wo-halal-gold-kaufen", text: "Wo und wie kann ich halal Gold kaufen?" },
   regel: { id: "die-regel", text: "Ist Gold haram?" },
   wege: { id: "gold-wege", text: "Welche Wege zum Gold gibt es?" },
   online: { id: "online-kaufen", text: "Darf ich Gold online kaufen?" },
@@ -86,6 +111,7 @@ const H = {
 
 const INHALT: InhaltEintrag[] = [
   { id: H.kurz.id, titel: H.kurz.text },
+  { id: H.kaufen.id, titel: H.kaufen.text },
   { id: H.regel.id, titel: H.regel.text },
   { id: H.wege.id, titel: H.wege.text },
   { id: H.online.id, titel: H.online.text },
@@ -235,6 +261,14 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Weißgold und Roségold sind Gold, für sie gilt dieselbe Regel.",
       "Platin und Palladium gehören nicht zu den Waren, für die diese Sonderregel gilt, und werden wie normale Waren behandelt.",
+    ],
+  },
+  /* SEO117 Runde 3 (halal gold kaufen Punkt 2): Zahl je Weg aus KAUF_WEGE. „Wie viel Aufschlag?“ fehlt: kein Aufschlag in Prozent mit Beleg in den Daten. */
+  {
+    frage: "Ab wie viel Euro kann ich halal Gold kaufen?",
+    antwort: [
+      `Im Depot schon ab einem Anteil eines Gold-ETC: ${KAUF_WEGE[0].ab.replace(/^ein Anteil, /, "beim Royal-Mint-ETC ")}. Beim Händler gibt es Barren ${KAUF_WEGE[2].ab}.`,
+      "Einen Sparplan mit zugeordnetem Gold bietet INAIA ab 25 € im Monat.",
     ],
   },
   {
@@ -524,6 +558,32 @@ const HalalGoldKaufen = () => (
 
       {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
       <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-frueh" />
+
+      <section>
+        <H2 id={H.kaufen.id}>{H.kaufen.text}</H2>
+        <Fliesstext>
+          <p>Halal Gold kaufen kannst du im Depot, bei einem Anbieter mit Sparplan oder beim Händler. Die Tabelle zeigt je Weg, ab wann es geht und wer prüft.</p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Weg"
+            kompakt
+            beschriftung="Wo du halal Gold kaufst: Gold-ETC der Royal Mint, Gold Dinar bei INAIA und Barren beim Händler, mit Einstieg, Lagerung, Prüfung und Auslieferung"
+            spalten={["Ab", "Lagerung", "Prüfung", "Auslieferung"]}
+            zeilen={KAUF_WEGE.map((k) => ({ schluessel: k.weg, merkmal: k.weg, werte: [k.ab, k.lager, k.pruefung, k.liefern] }))}
+            quelle="Angaben von HANetf, INAIA und aus meinem Edelmetalle-Vergleich, INAIA-Rate gelesen am 08.12.2026."
+          />
+        </div>
+        <Fliesstext>
+          <p>So gehst du vor:</p>
+          <ol>
+            <li>Wähle den Weg: Gold-ETC im Depot, Sparplan oder Barren.</li>
+            <li>Eröffne das Depot ohne Zinsen oder such einen Händler, der das Gold schon hat.</li>
+            <li>Prüf die Kaufbestätigung: Zahlung und Übergabe fallen zusammen.</li>
+            <li>Lass das Gold lagern oder ausliefern.</li>
+          </ol>
+        </Fliesstext>
+      </section>
 
       <section>
         <H2 id={H.regel.id}>{H.regel.text}</H2>
