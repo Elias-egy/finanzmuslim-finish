@@ -55,6 +55,9 @@ describe("SEO115 Muss und Soll", () => {
       "/vorlagen/halal-anlagen": "/blog/halal-aktien",
       "/vorlagen/aktien-check": "/blog/halal-aktien",
       "/vorlagen/auto-abo-check": "/blog/auto-kaufen-ohne-zinsen",
+      // SEO116 Hebel 2: beide Adressen sprangen auf die Startseite mit noindex
+      "/vorlagen/top-100-halal-aktien": "/blog/halal-aktien",
+      "/vorlagen/gold-check": "/blog/goldsparplan",
       "/wissen/halal-kredit-ohne-zinsen": "/blog/haus-kaufen-ohne-zinsen",
       "/blog/halal-kredit-ohne-zinsen": "/blog/haus-kaufen-ohne-zinsen",
     };

@@ -133,8 +133,10 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         for (const a of namen) expect(a.textContent?.trim()).toBe("Elias El-Gendy");
         expect(container.querySelector('img[src*="elias-autor"]')).not.toBeNull();
         // Der Seitenstand ist UPDATE_TAG, außer ein Beleg der Daten ist jünger (Krypto: Finst-Sicherheitsdaten vom 07.12.2026; VergleichsSeite seitenStand).
+        // SEO116: Krypto trägt zusätzlich den Tag der inhaltlichen Änderung (`aktualisiert`, 08.12.2026: Kurz gesagt, Tabellen), wenn er jünger ist.
         const tagZahl = (t: string) => t.split(".").reverse().join("");
-        const stand = name === "Krypto" ? juengsterStand(kryptoAnzeige, "16.09.2026") : UPDATE_TAG;
+        const datenStand = juengsterStand(kryptoAnzeige, "16.09.2026");
+        const stand = name === "Krypto" ? (tagZahl("08.12.2026") > tagZahl(datenStand) ? "08.12.2026" : datenStand) : UPDATE_TAG;
         const erwartet = tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
         expect(text).toContain(`Aktualisiert am: ${datumLang(erwartet)}`);
       });

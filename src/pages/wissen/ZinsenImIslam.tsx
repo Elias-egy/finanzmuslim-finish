@@ -464,6 +464,9 @@ const ZinsenImIslam = () => (
             Mit solchen Verträgen arbeitet das islamische Finanzwesen, auf Englisch Islamic Banking, etwa mit dem Kauf mit offenem Aufschlag (Murabaha) oder der Miete (Idschara).
           </p>
           <p>
+            Wie sich das in Deutschland umsetzen lässt, steht unter <TL to="/blog/islamische-bank-deutschland">Islamic Banking in Deutschland</TL>.
+          </p>
+          <p>
             Wie das beim Leasing aussieht, steht in <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
           </p>
           <p>

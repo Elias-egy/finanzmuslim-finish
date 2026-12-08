@@ -161,6 +161,11 @@ export type VergleichsSeiteProps = {
   stand: string;
   standHinweis?: string;
   /**
+   * SEO116: Tag der letzten inhaltlichen Änderung dieser Seite („TT.MM.JJJJ“). Gilt nur, wenn er nach dem Tag des Monats-Updates (`UPDATE_TAG`) liegt; so ändert sich das
+   * Datum nur auf der Seite, deren Inhalt sich ändert, nicht auf allen Vergleichen.
+   */
+  aktualisiert?: string;
+  /**
    * Mit Kategorie und Höchstpunkten steht oben die Nummer 1. Sie entsteht aus
    * derselben Ordnung wie im geführten Vergleich: nur Belegtes zählt, ein Partnerlink
    * ändert keine Note (Regel 2 in `rangfolge.ts`). Die übrige Liste folgt der Rangfolge, sobald jeder
@@ -252,6 +257,7 @@ export const VergleichsSeite = ({
   filter: filterDe,
   stand: standDe,
   standHinweis: standHinweisDe,
+  aktualisiert: aktualisiertDe,
   kategorie,
   finanzMax: finanzMaxDe,
   rangListe,
@@ -315,7 +321,9 @@ export const VergleichsSeite = ({
   /* Seitenstand ist der Tag des Monats-Updates (SEO94, frischer Prüfer h8 M1: oben „12/2026“, unten „Stand: 23.11.2026“ widersprach sich;
      Elias 01.12.2026 „warum November?“). Der ältere Datenstand der Anbieter bleibt ehrlich als eigener Satz sichtbar. */
   const tagZahl = (t: string) => t.split(".").reverse().join("");
-  const seitenStand = !/^\d{2}\.\d{2}\.\d{4}$/.test(stand) || tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
+  const standOhneEigenes = !/^\d{2}\.\d{2}\.\d{4}$/.test(stand) || tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
+  const seitenStand =
+    land === "de" && aktualisiertDe && /^\d{2}\.\d{2}\.\d{4}$/.test(aktualisiertDe) && tagZahl(aktualisiertDe) > tagZahl(standOhneEigenes) ? aktualisiertDe : standOhneEigenes;
   const datenStandSatz = stand !== seitenStand ? ` Anbieterdaten zuletzt geprüft am ${stand}.` : "";
   const quellenHinweis = land === "de" ? quellenHinweisDe : (eigeneListe?.quellenHinweis ?? "");
   /* Langer Quellenhinweis (Österreich Depot, rund 1.000 Zeichen): erster Satzteil sichtbar, der Rest aufklappbar. */
