@@ -91,7 +91,8 @@ describe("Broker-Freebie: Seite und Messung", () => {
       expect(kopf[i]).toContain(t.anbieter.name);
       expect(kopf[i]).toContain(`Nr. ${i + 1}`);
     });
-    expect(plaetze[0].anbieter.name).toBe("S Broker");
+    // Methodik 2 (Regel 21, 07.12.2026): Platz 1 nach Formel ist Trading 212.
+    expect(plaetze[0].anbieter.name).toBe("Trading 212");
     const karten = [...container.querySelectorAll("[data-broker-karte]")].map((k) => k.getAttribute("data-broker-karte"));
     expect(karten).toEqual(plaetze.map((t) => (t.anbieter.link ? t.anbieter.link.replace("/out/", "") : t.anbieter.id)));
     const ganz = container.querySelector("[data-broker-ganzer-vergleich] a")!;

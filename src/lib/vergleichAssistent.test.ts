@@ -498,7 +498,8 @@ describe("Depot mit automatischem Kredit im geführten Test (Elias, 12.10.2026)"
     const viele = werteAus(d().anbieter, d().kategorie, d().finanzMax, auswahl);
     expect(viele.passt[0].anbieter.id).toBe("flatex-depot");
     const normal = werteAus(d().anbieter, d().kategorie, d().finanzMax, leer);
-    expect(normal.passt[0].anbieter.id).toBe("s-broker-direkt-depot");
+    // Methodik 2 (Regel 21, 07.12.2026): nach der Formel steht Trading 212 vorn (0 € Order, Kosten 5 von 5).
+    expect(normal.passt[0].anbieter.id).toBe("trading-212-depot");
     // Regel 20: Kein fester Platz 3 mehr; flatex steht, wo die Formel ihn hinstellt, und nicht an erster Stelle.
     const platz = ids(normal.passt).indexOf("flatex-depot");
     expect(platz).toBeGreaterThan(0);
@@ -617,7 +618,8 @@ describe("Wer sagt, was er kaufen will, bekommt danach sortiert (Elias, 13.10.20
     expect(ANTEIL_NOTE).toBe(0.25);
     for (const t of mit(["halalEtfsFonds"]).passt) {
       const eigen = 0.5 * depotHalal(t.anbieter, { halalEtfsFonds: 12 }).halal + 0.5 * t.note!.finanz!;
-      expect(t.sortWert).toBeCloseTo(0.25 * t.note!.gesamt + 0.75 * eigen, 2);
+      // sortWert ist auf zwei Stellen gerundet (`runde`); verglichen wird mit demselben Runden, sonst kippt ein halber Hundertstel.
+      expect(t.sortWert).toBeCloseTo(Math.round((0.25 * t.note!.gesamt + 0.75 * eigen) * 100) / 100, 5);
     }
     /* Wer im Vergleich vorn liegt, rückt mit dem Viertel näher an den Besten der gewählten Anlage. */
     const [erster, zweiter] = mit(["halalEtfsFonds"]).passt;

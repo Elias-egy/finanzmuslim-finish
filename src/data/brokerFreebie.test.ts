@@ -23,9 +23,9 @@ describe("Broker-Freebie /vorlagen/broker-vergleich (BT1, 13.11.2026)", () => {
     const ersteDrei = rang.filter((t) => !t.kredit).slice(0, 3);
     expect(BROKER_PLAETZE.map((k) => k.id)).toEqual(ersteDrei.map((t) => t.anbieter.id));
     expect(BROKER_PLAETZE.map((k) => k.id)).toEqual(TOP3.map((t) => t.id));
-    // Platz 1 ist die Nummer 1 des Depot-Vergleichs nach Formel (S Broker, Beleg Vault data/seo/seo115/rangfolge-vorher-nachher.md).
-    expect(rang.filter((t) => t.anbieter.link)[0].anbieter.id).toBe(rang.filter((t) => !t.kredit)[0].anbieter.id);
-    expect(BROKER_PLAETZE[0].id).toBe("s-broker-direkt-depot");
+    // Platz 1 ist die Nummer 1 des Depot-Vergleichs nach Formel, mit oder ohne Partnerlink (Methodik 2, 07.12.2026: Trading 212,
+    // Beleg Vault data/seo/seo115/methodik-2.md).
+    expect(BROKER_PLAETZE[0].id).toBe("trading-212-depot");
   });
 
   it("Regel 20: Die Top 3 hängen nicht am Partnerlink. Mit allen Links, ohne jeden Link und im Ist-Zustand sind es dieselben drei wie die ersten drei der Formel", () => {
@@ -54,8 +54,10 @@ describe("Broker-Freebie /vorlagen/broker-vergleich (BT1, 13.11.2026)", () => {
   });
 
   it("jede der drei Karten hat eine eigene Kennung und denselben Partnerweg wie der Depot-Vergleich; Scalable steht nicht darunter", () => {
-    expect(new Set(BROKER_PLAETZE.map((k) => k.src)).size).toBe(3);
-    // Ein Depot ohne eigene Karte (Trading 212 ohne Partnerlink) trägt die Sammel-Kennung; alle mit Karte tragen ihre eigene.
+    // Ein Depot ohne eigene Karte (ohne Partnerlink, etwa Trading 212) trägt die Sammel-Kennung; alle mit Karte tragen ihre eigene, verschiedene.
+    const mitKarte = BROKER_PLAETZE.filter((k) => BROKER_KARTEN.some((b) => b.id === k.id));
+    expect(new Set(mitKarte.map((k) => k.src)).size).toBe(mitKarte.length);
+    for (const k of BROKER_PLAETZE) if (!BROKER_KARTEN.some((b) => b.id === k.id)) expect(k.src).toBe(BROKER_SRC.vergleich);
     for (const k of BROKER_PLAETZE) if (BROKER_KARTEN.some((b) => b.id === k.id)) expect(k.src).not.toBe(BROKER_SRC.vergleich);
     for (const k of BROKER_PLAETZE) {
       if (k.out) expect(vergleich(k.id).link, k.id).toBe(`/out/${k.out}`);

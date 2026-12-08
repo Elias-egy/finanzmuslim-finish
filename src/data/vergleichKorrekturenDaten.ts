@@ -110,9 +110,20 @@ export const PUNKTE_KORREKTUREN: Record<string, Record<string, number>> = {
   // Bargeldeinzahlung „Dienst nicht verfügbar“; Apple Pay und Google Pay beide belegt.
   "meine-bank-mein-girokonto": { einzahlen: 0, mobilesBezahlen: 8 },
   // Factsheet 09/2026 (Quelle `orderkosten` unten): ETF-Kauf ab 250 € bei Amundi, iShares, Vanguard und Xtrackers 0 €,
-  // jeder Verkauf und alle anderen Käufe 0,99 €. Halb zwischen 0 € (6) und bis 1 € (4), weil die 0 € nur für Käufe
-  // dieser vier Anbieter gelten (A12, 08.11.2026: vorher 4 aus der ersten Zahl „0,99€“).
-  "scalable-capital-free-broker": { orderPauschal: 5 },
+  // jeder Verkauf und alle anderen Käufe 0,99 €. Bis 1 € gibt 4 (Regel von bauen.py `depot_punkte`). Vom 08.11. bis 07.12.2026 stand hier 5
+  // (halb zwischen 0 € und 1 €, A12); seit Methodik 2 (SEO115-14, 07.12.2026) zählt, was eine kleine Order kostet: 0,99 €.
+  "scalable-capital-free-broker": { orderPauschal: 4 },
+  // Methodik 2 (SEO115-14, 07.12.2026, Datenfehler aus data/seo/seo115/kriterien-fair-runde2.md im Vault): Die Punkte stammten aus dem alten
+  // Finanzfluss-Rohwert „0 €“, der Wortlaut wurde später nach dem Anbieter berichtigt, die Punkte nicht. Ein Zuschlag unter 500 € (250 €) von
+  // bis zu 1 € gibt nach der Regel von bauen.py 4 statt 6. Belege: Quellen `orderkosten` in `DEPOT_QUELLEN` unten.
+  // Smartbroker+ Konditionen: „1 EUR (bis 499,99 EUR Ordervolumen)“.
+  "smartbroker-plus-depot": { orderPauschal: 4 },
+  // Traders Place Konditionen: „Gebühr bei Orders unter € 500,- Kurswert“ „€ 0,95“.
+  "traders-place-depot": { orderPauschal: 4 },
+  // Finanzen invest Preis- und Leistungsverzeichnis V12: „Mindermengenzuschlag bei Orders unter einem Kurswert von 500 €“ „1 €“.
+  "finanzen-net-zero-depot": { orderPauschal: 4 },
+  // Scalable Factsheet 09/2026: „PRIME+: … ab einem Volumen von 250 € pro Order unlimitiert handeln, darunter kostet ein Trade 0,99 €.“
+  "scalable-capital-prime-plus-broker": { orderPauschal: 4 },
   // SEO115, 07.12.2026: Sicherheit nach dem Beleg des Anbieters statt „2FA per SMS“ aus dem Finanzfluss-Vergleich. Regel von bauen.py
   // unverändert: Bestätigung über App oder gekoppeltes Smartphone gibt 50 von 50 (Quellen `sicherheit` unten).
   "finst-standard": { sicherheit: 50 },

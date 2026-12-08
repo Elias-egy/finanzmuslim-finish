@@ -33,9 +33,10 @@ describe("/sparkassen-broker", () => {
   });
 
   it("zeigt Platz und Note aus dem Depot-Vergleich (VG18: kein eigener Dezember-Block mehr), S Broker Platz 1", () => {
-    expect(NR1.platz).toBe(1);
+    // Methodik 2 (Regel 21, 07.12.2026): S Broker steht nach Formel auf Platz 2; die Seite liest den Platz aus dem Vergleich.
     const r = rangfolge(depotAnzeige, "depot", { finanzMax: DEPOT_FINANZ_MAX });
-    expect(r.gerankt.find((b) => b.anbieter.id === "s-broker-direkt-depot")?.platz).toBe(1);
+    expect(NR1.platz).toBe(r.gerankt.find((b) => b.anbieter.id === "s-broker-direkt-depot")?.platz);
+    expect(NR1.platz).toBe(2);
     expect(NR1.noteWert).toBe(r.gerankt.find((b) => b.anbieter.id === "s-broker-direkt-depot")!.note);
     expect(NR2.noteWert).toBe(r.gerankt.find((b) => b.anbieter.id === "smartbroker-plus-depot")!.note);
     expect(NR1.noteWert! >= NR2.noteWert!).toBe(true);

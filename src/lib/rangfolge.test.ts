@@ -17,7 +17,7 @@ import { screenerVergleich } from "@/data/screenerVergleich";
 import { edelmetallVergleich, EDELMETALL_FINANZ_MAX } from "@/data/edelmetallVergleich";
 import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 import { ROYAL_MINT, ROYAL_MINT_HAEUSER } from "@/data/royalMint";
-import { GEWICHT_ROYAL_MINT, HALAL_GEWICHT, halalPunkte } from "@/lib/rangfolge";
+import { GEWICHT_ROYAL_MINT, HALAL_GEWICHT, halalPunkte, KOSTEN_MERKMALE_DEPOT, kostenPunkteDepot, mindestGebuehr, nurKosten } from "@/lib/rangfolge";
 import { etfSparplanDepots } from "@/data/abgeleiteteVergleiche";
 import { edelmetallAnzeige } from "@/data/anzeige/edelmetall";
 import { kryptoAnzeige } from "@/data/anzeige/krypto";
@@ -31,7 +31,7 @@ import { nachHaus } from "@/lib/hausGruppen";
  * Jede erwartete Zahl ist von Hand gerechnet und steht als Rechnung daneben.
  */
 
-const MAX_DEPOT = { depotgebuehr: 10, app: 10 };
+const MAX_DEPOT = { depotgebuehr: 10, orderPauschal: 10 };
 const MAX_GIRO = { kontofuehrung: 10 };
 const MAX_KRYPTO = { gebuehren: 100 };
 
@@ -43,7 +43,7 @@ const depot = (id: string, werte: RohAnbieter["werte"] = {}, extra: Partial<RohA
   haus: "flatex",
   werte: { zinsfreiAbStart: "gut", halalEtfsFonds: "12 von 12", halalSukuk: "3 von 3", halalEdelmetalle: "7 von 7", ...werte },
   halalAnlagenPunkte: { halalEtfsFonds: 12, halalSukuk: 3, halalEdelmetalle: 7 },
-  finanzPunkte: { depotgebuehr: 10, app: 10 },
+  finanzPunkte: { depotgebuehr: 10, orderPauschal: 10 },
   ...extra,
 });
 
@@ -271,7 +271,7 @@ describe("rangfolge: Depot", () => {
     // Halal 5 × (2 × 10,5 + 2,5 + 7 + 2) / 36 = 4,5138…, Kosten 5 × 15 / 20 = 3,75, Note 4,1319…
     const a = depot("fonds", {}, {
       halalAnlagenPunkte: { halalEtfsFonds: 10.5, halalSukuk: 2.5, halalEdelmetalle: 7 },
-      finanzPunkte: { depotgebuehr: 5, app: 10 },
+      finanzPunkte: { depotgebuehr: 5, orderPauschal: 10 },
     });
     expect(einzig(rDepot([a]))).toMatchObject({ halal: 4.51, kosten: 3.75, note: 4.13 });
   });
@@ -362,17 +362,48 @@ describe("rangfolge: Kosten wie finanzNote", () => {
   const kosten = (finanzPunkte: Record<string, number>) => einzig(rDepot([depot("k", {}, { finanzPunkte })])).kosten;
 
   it("zählt nur Kriterien aus den Höchstpunkten und ignoriert einen positiven Abzug", () => {
-    expect(kosten({ depotgebuehr: 10, app: 10, fremd: 50, abzug: 3 })).toBe(5);
+    expect(kosten({ depotgebuehr: 10, orderPauschal: 10, fremd: 50, abzug: 3 })).toBe(5);
   });
 
   it("zieht einen negativen Abzug voll ab", () => {
     // 5 × (20 − 4) / 20 = 4
-    expect(kosten({ depotgebuehr: 10, app: 10, abzug: -4 })).toBe(4);
+    expect(kosten({ depotgebuehr: 10, orderPauschal: 10, abzug: -4 })).toBe(4);
   });
 
   it("begrenzt auf 0 bis 5, auch bei negativem Einzelwert", () => {
-    expect(kosten({ depotgebuehr: -1, app: 0 })).toBe(0);
-    expect(kosten({ depotgebuehr: 10, app: 5 })).toBe(3.75);
+    expect(kosten({ depotgebuehr: -1, orderPauschal: 0 })).toBe(0);
+    expect(kosten({ depotgebuehr: 10, orderPauschal: 5 })).toBe(3.75);
+  });
+});
+
+describe("Regel 21, Methodik 2: Depot zählt nur, was Geld kostet (Elias, 07.12.2026, SEO115-14)", () => {
+  const max = { depotgebuehr: 16, orderPauschal: 6, app: 5, handelsplaetze: 2, kundenservice: 5 };
+  const r = (liste: RohAnbieter[], kategorie: RangKategorie = "depot") => rangfolge(liste, kategorie, { finanzMax: max });
+
+  it("rechnet App-Bewertung, Handelsplätze und Service nicht in die Kosten", () => {
+    expect(Object.keys(nurKosten(DEPOT_FINANZ_MAX)).sort()).toEqual([...KOSTEN_MERKMALE_DEPOT].sort());
+    const ohneApp = depot("ohne-app", {}, { finanzPunkte: { depotgebuehr: 16, orderPauschal: 6, app: 0, handelsplaetze: 0, kundenservice: 0 } });
+    expect(einzig(r([ohneApp])).kosten).toBe(5);
+    expect(einzig(r([ohneApp], "edelmetall")).kosten).toBe(5);
+  });
+
+  it("zählt eine Mindestgebühr bei kleinen Orders wie eine feste Gebühr und hebt nie", () => {
+    expect(mindestGebuehr("0,25% (min. 9,90€, max. 49,90€)")).toBe(9.9);
+    expect(mindestGebuehr("0,40 % (mindestens 19 €) plus 3 € Orderleitgebühr")).toBe(19);
+    expect(mindestGebuehr("0€")).toBeNull();
+    const teuer = depot("teuer", { orderkosten: "0,25% (min. 9,90€)" }, { finanzPunkte: { depotgebuehr: 16, orderPauschal: 6 } });
+    const klein = depot("klein", { orderkosten: "0,25% (min. 1€)", etfSparplanKosten: "1% (min. 1,30€)" }, { finanzPunkte: { depotgebuehr: 16, orderPauschal: 6, etfSparplanPauschal: 4 } });
+    const billig = depot("billig", { orderkosten: "4,90€ + 0,25% (min. 0€)" }, { finanzPunkte: { depotgebuehr: 16, orderPauschal: 2 } });
+    expect(kostenPunkteDepot(teuer)?.orderPauschal).toBe(0);
+    expect(kostenPunkteDepot(klein)).toMatchObject({ orderPauschal: 4, etfSparplanPauschal: 4 / 3 });
+    expect(kostenPunkteDepot(billig)?.orderPauschal).toBe(2);
+  });
+
+  it("entscheidet bei Gleichstand nie nach App-Bewertung oder Service-Wegen", () => {
+    const a = depot("a", { appIos: "1,0 / 5", appAndroid: "1,0 / 5", kundenservice: "Telefon" });
+    const b = depot("b", { appIos: "5 / 5", appAndroid: "5 / 5", kundenservice: "Telefon, E-Mail, Chat" });
+    expect(r([b, a]).gerankt.map((x) => x.anbieter.id)).toEqual(["a", "b"]);
+    expect(r([b, a]).gerankt.map((x) => x.platz)).toEqual([1, 1]);
   });
 });
 
@@ -541,7 +572,7 @@ describe("rangfolge: Edelmetalle", () => {
 
   it("rechnet den Anteil der belegten Papiere und teilt mit den Kosten", () => {
     // Metalle 5 × (5 + 2) / 9 = 3,8888…, alle 5 × (24 + 3 + 5 + 2) / 36 = 4,7222…, Halal 4,3055…, Kosten 5 × 10/20 = 2,5, Note 3,4027…
-    const a = depot("teil", { halalEdelmetalle: "5 von 7" }, { halalAnlagenPunkte: { halalEtfsFonds: 12, halalSukuk: 3, halalEdelmetalle: 5 }, finanzPunkte: { depotgebuehr: 10, app: 0 } });
+    const a = depot("teil", { halalEdelmetalle: "5 von 7" }, { halalAnlagenPunkte: { halalEtfsFonds: 12, halalSukuk: 3, halalEdelmetalle: 5 }, finanzPunkte: { depotgebuehr: 10, orderPauschal: 0 } });
     expect(einzig(r([a]))).toMatchObject({ halal: 4.31, kosten: 2.5, note: 3.4 });
   });
 
@@ -695,10 +726,10 @@ describe("rangfolge: Der Partnerlink zählt nicht für den Platz (Regel 20, Elia
   it("gilt in Depot, Girokonto, Edelmetall, Steuer und Screener gleich: die Note entscheidet allein", () => {
     const mitLink = { link: "/out/x" };
     // Depot: zweiter Kosten 5 × 19 / 20 = 4,75, Note 4,88, 5 Sterne.
-    expect(ids(rDepot([depot("a"), depot("b", {}, { ...mitLink, finanzPunkte: { depotgebuehr: 10, app: 9 } })]).gerankt)).toEqual(["a", "b"]);
+    expect(ids(rDepot([depot("a"), depot("b", {}, { ...mitLink, finanzPunkte: { depotgebuehr: 10, orderPauschal: 9 } })]).gerankt)).toEqual(["a", "b"]);
     // Girokonto: zweiter Kosten 4,5, Note 4,75, 5 Sterne.
     expect(ids(rGiro([giro("a"), giro("b", {}, { ...mitLink, finanzPunkte: { kontofuehrung: 9 } })]).gerankt)).toEqual(["a", "b"]);
-    const metall = rangfolge([depot("a"), depot("b", {}, { ...mitLink, finanzPunkte: { depotgebuehr: 10, app: 9 } })], "edelmetall", { finanzMax: MAX_DEPOT });
+    const metall = rangfolge([depot("a"), depot("b", {}, { ...mitLink, finanzPunkte: { depotgebuehr: 10, orderPauschal: 9 } })], "edelmetall", { finanzMax: MAX_DEPOT });
     expect(ids(metall.gerankt)).toEqual(["a", "b"]);
     expect(ids(rangfolge([steuer("a"), { ...steuer("b", {}, 3), ...mitLink }], "steuer").gerankt)).toEqual(["a", "b"]);
     expect(ids(rangfolge([screener("a"), { ...screener("b"), ...mitLink }], "screener").gerankt)).toEqual(["a", "b"]);
@@ -706,8 +737,9 @@ describe("rangfolge: Der Partnerlink zählt nicht für den Platz (Regel 20, Elia
 
   it("echte Daten: Die Nummer 1 in Depot, Girokonto und Krypto kommt aus der Formel, mit oder ohne Partnerlink", () => {
     const eins = (liste: RohAnbieter[], kategorie: RangKategorie) => nummerEins(rangfolge(liste, kategorie));
-    // Nach Formel bleiben S Broker (Depot) und norisbank (Girokonto) vorn, Krypto steht Finst vorn (Sicherheit nach Anbieter-Beleg: App-Bestätigung, 50 statt 25 Punkte, 07.12.2026), vorher Bitvavo: Vault data/seo/seo115/rangfolge-vorher-nachher.md.
-    expect(ids(eins(brokerVergleich, "depot"))).toEqual(["s-broker-direkt-depot"]);
+    // Nach Formel stehen Trading 212 (Depot, seit Methodik 2) und norisbank (Girokonto) vorn, Krypto steht Finst vorn (Sicherheit nach Anbieter-Beleg: App-Bestätigung, 50 statt 25 Punkte, 07.12.2026), vorher Bitvavo: Vault data/seo/seo115/rangfolge-vorher-nachher.md.
+    // Methodik 2 (Regel 21, 07.12.2026): Kosten nur aus Gebühren und Steuer, danach Trading 212 vorn (Vault data/seo/seo115/methodik-2.md).
+    expect(ids(eins(brokerVergleich, "depot"))).toEqual(["trading-212-depot"]);
     expect(ids(eins(girokontoVergleich, "girokonto"))).toEqual(["norisbank-top-girokonto"]);
     expect(ids(eins(kryptoVergleich, "krypto"))).toEqual(["finst-standard"]);
     for (const [liste, kategorie] of [[brokerVergleich, "depot"], [girokontoVergleich, "girokonto"], [kryptoVergleich, "krypto"]] as const) {
@@ -874,7 +906,7 @@ describe("automatischer Kredit im Depot (Elias, 12.10.2026; ohne Abzug seit 07.1
     expect(mit.halal).toBeCloseTo(mit.halalVorKredit * 0.9, 1);
     // Regel 20 (07.12.2026): Der Platz folgt der Formel, kein fester Platz 3 mehr.
     nachFormelGeordnet("depot", r);
-    expect(ids(nummerEins(r))).toEqual(["s-broker-direkt-depot"]);
+    expect(ids(nummerEins(r))).toEqual(["trading-212-depot"]);
   });
 
   it("sperrt Platz 1 nur noch im Edelmetall-Vergleich", () => {
@@ -1017,7 +1049,7 @@ describe("Regel 7 und 8: angezeigte Note, Halal und Kosten je zur Hälfte, kein 
   it("eine Nummer 1 im Depot: kein zweiter Kasten, weil flatex und BBBank mit 22 von 22 gleichauf die meisten Halal-Anlagen haben", () => {
     const sieger = siegerDerSeite(depotAnzeige, "depot", DEPOT_FINANZ_MAX);
     const r = rangfolge(depotAnzeige, "depot", { finanzMax: DEPOT_FINANZ_MAX });
-    expect(sieger?.id).toBe("s-broker-direkt-depot");
+    expect(sieger?.id).toBe("trading-212-depot");
     expect(meisteHalalVon(depotAnzeige, DEPOT_ZEILEN, new Set(r.gerankt.map((b) => b.anbieter.id)), sieger?.id)).toBeNull();
   });
 });
