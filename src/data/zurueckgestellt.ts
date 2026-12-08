@@ -57,7 +57,7 @@ export const ERFAHRUNG_NICHT_LIVE = ["/blog/kt-bank-erfahrungen", "/blog/norisba
 export const RATGEBER_NICHT_LIVE = ["/blog/halal-kredit"] as const;
 
 const RATGEBER_BEITRAEGE_NICHT_LIVE: WissenBeitrag[] = [
-  { slug: "halal-kredit-ohne-zinsen", name: "Halal Kredit in 2026: Gibt es ihn und wie funktioniert er?", motiv: "kredit", pfad: "/blog/halal-kredit", desc: "Sieh, wie Murabaha und Musharaka ohne Zinsen funktionieren und was die KT Bank anbietet.", thema: "Alltag", datum: "6. Dezember 2026" },
+  { slug: "halal-kredit-ohne-zinsen", name: "Halal Kredit 2026: Wo du Geld ohne Zinsen leihen kannst", motiv: "kredit", pfad: "/blog/halal-kredit", desc: "Sieh, wo du fürs Studium oder eine große Ausgabe Geld ohne Zinsen leihst und was die KT Bank anbietet.", thema: "Alltag", datum: "6. Dezember 2026" },
 ];
 
 export const BEITRAEGE_NICHT_LIVE: WissenBeitrag[] = [

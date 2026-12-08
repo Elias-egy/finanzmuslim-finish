@@ -1,14 +1,14 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import HalalKreditOhneZinsen, { DATEN_AUSSAGEN, FRAGEN, KT_PRODUKTE, META, MODELLE, TITEL, TITLE_TAG } from "@/pages/wissen/HalalKreditOhneZinsen";
+import HalalKreditOhneZinsen, { DATEN_AUSSAGEN, FRAGEN, KT_VERBRAUCHER, META, TITEL, TITLE_TAG, WEGE } from "@/pages/wissen/HalalKreditOhneZinsen";
 import { GIRO, NR_EINS, giroAnzahl } from "./bankDaten";
 import { nb, ohneQuellen, pruefeAntwortZuerst, pruefeAufbau, pruefeKopf, pruefeLinks, pruefeQuellenGelehrte, pruefeSchema } from "./wissenPruefung";
 
 /**
- * SEO117 (08.12.2026): /blog/halal-kredit grundlegend neu nach Elias SEO117-06 (Vault raw/2026-12-08-elias-seo117-06-halal-kredit-intern-weiter-satz-ueber-uns.md):
- * Fragen der Leser in ihrer Reihenfolge, Modelle mit Beispiel, ehrliche Kritik am Aufschlag, KT Bank mit Produkten und Gutachten, keine „drei Wege Geld lagern“.
- * Aufrufe nach SEO116-04 und SEO116-09: eine Brücke zum Girokonto mit genau einem Aufruf danach, Karte rechts und Schluss zu Platz 1 der Girokonten.
+ * SEO117 (08.12.2026), zweiter Neubau nach Elias SEO117-12 (Vault raw/2026-12-08-elias-seo117-12-halal-kredit-nur-geld-leihen.md): „Bei Kredit geht es rein
+ * um grundlegend Geld leihen“ (Studium, Uni, große Ausgaben). Auto und Haus nur je ein Satz mit Link, keine Abschnitte zu Ijara, Musharaka und Co.,
+ * KT Bank ehrlich: kein Bargeld, nur gegen Rechnung. Aufrufe nach SEO116-04 und SEO116-09 wie zuvor.
  */
 describe("/blog/halal-kredit", () => {
   beforeAll(() => {
@@ -34,23 +34,24 @@ describe("/blog/halal-kredit", () => {
 
   it("Kopf: Hauptwort „Halal Kredit“ vorn in Title, H1 und Meta, Title unter 60, Meta 150 bis 160, Rubrik Girokonto, F-Bild", () => {
     const c = zeige();
-    expect(TITEL).toBe("Halal Kredit in 2026: Gibt es ihn und wie funktioniert er?");
+    expect(TITEL).toBe("Halal Kredit 2026: Wo du Geld ohne Zinsen leihen kannst");
     pruefeKopf(c, { hauptwort: "Halal Kredit", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Girokonto", veroeffentlicht: "16.08.2026", aktualisiert: "08.12.2026", jahrInH1: true });
   });
 
-  it("Antwort zuerst: Hauptwort vorn, Antwort auf „geht das?“ mit dem Anbieter, Money Page im ersten Drittel", () => {
+  it("Antwort zuerst: Hauptwort vorn, Antwort auf „gibt es das?“ fürs Geld leihen, Wege und KT Bank ehrlich, Money Page im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Halal Kredit", namen: [], moneyPage: GIRO });
     const t = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
-    expect(t).toContain("Halal kann nur ein Kauf sein");
-    expect(t).toContain("KT Bank");
+    expect(t).toMatch(/^Halal Kredit: Ja, wenn du dir Geld leihst und genau diesen Betrag zurückzahlst/);
+    expect(t).toContain("BAföG");
+    expect(t).toContain("Die KT Bank zahlt kein Bargeld aus");
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
     for (const [k, v] of Object.entries(DATEN_AUSSAGEN)) expect(v, k).toBe(true);
   });
 
-  it("Überschriften in der Reihenfolge der Leserfragen, jede H2 eine Frage, Absätze kurz, keine Verbotswörter, „islamische Bank“ nur mit der KT Bank", () => {
+  it("Überschriften in der Reihenfolge der Leserfragen, nur Geld leihen, keine Blöcke zu Vertragsarten, Auto und Haus nur verlinkt", () => {
     const c = zeige();
     pruefeAufbau(c, {
       h2: [
@@ -58,41 +59,43 @@ describe("/blog/halal-kredit", () => {
         "Gibt es einen Halal Kredit?",
         "Warum ist ein normaler Kredit nicht halal?",
         "Wie funktioniert ein Kredit ohne Zinsen?",
-        "Ist der Aufschlag nicht auch nur ein Zins?",
-        "Welche Anbieter gibt es in Deutschland?",
-        "Was passt für Auto, Haus oder Anschaffung?",
-        "Was tun, wenn kein Anbieter zu dir passt?",
+        "Gibt die KT Bank einen Halal Kredit?",
+        "Und wenn ich ein Auto oder ein Haus kaufen will?",
         "Häufige Fragen",
       ],
       fragenWoertlich: [
         "Gibt es einen Halal Kredit?",
         "Ist ein Kredit mit 0 Prozent halal?",
-        "Was ist Murabaha?",
-        "Was ist Musharaka?",
-        "Was ist Ijara?",
-        "Was ist Tawarruq?",
-        "Was bietet die KT Bank an?",
-        "Ist die Finanzierung der KT Bank halal?",
+        "Wie finanziere ich mein Studium ohne Zinsen?",
+        "Wo leihe ich mir Geld für eine große Ausgabe?",
+        "Wie funktioniert die Finanzierung der KT Bank?",
+        "Ist der Aufschlag nicht auch nur ein Zins?",
       ],
     });
-    // Elias SEO117-06: keine Füllung „Geld investieren oder Geld lagern“, kein Rechner Kredit oder Sparplan, keine Liste „sieben Wege“.
-    expect(c.querySelector('[data-vorlage="rechner-kredit-sparplan"]')).toBeNull();
-    expect(nb(text(c).textContent)).not.toMatch(/Sieben Wege|Sparplan|Halal ETF|Depot-Vergleich/);
+    const ueberschriften = [...c.querySelectorAll("h2, h3")].map((h) => nb(h.textContent)).join(" | ");
+    // Elias SEO117-12: „auf einmal mit Ijara, Musharaka und so angefangen. Macht doch keinen Sinn.“
+    expect(ueberschriften).not.toMatch(/Ijara|Musharaka|Murabaha|Tawarruq|Baufinanzierung|Autofinanzierung/);
+    expect(nb(text(c).textContent)).not.toMatch(/Ijara|Musharaka|Sieben Wege|Sparplan|Halal ETF|Depot-Vergleich/);
+    // Auto und Haus: je ein Satz mit Link auf die eigene Seite, nichts weiter
+    const autoHaus = [...c.querySelectorAll("h2")].find((h) => h.textContent === "Und wenn ich ein Auto oder ein Haus kaufen will?")!.parentElement!;
+    expect(autoHaus.querySelectorAll("p").length).toBe(2);
+    expect([...autoHaus.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/blog/auto-kaufen-ohne-zinsen", "/blog/haus-kaufen-ohne-zinsen"]);
   });
 
-  it("Tabellen: Modelle mit Ablauf und Eigentum ohne Urteil, Beispiel deutlich als Beispiel, KT-Produkte mit Stand", () => {
+  it("Tabellen: Wege zum Geld ohne Halal-Urteil, KT VerbraucherFinanzierung ehrlich mit Stand, kein Rechenbeispiel mit erfundenem Aufschlag", () => {
     const c = zeige();
     const tabellen = [...text(c).querySelectorAll("table")];
-    const modelle = tabellen.find((t) => /Wem gehört die Sache\?/.test(t.textContent ?? ""))!;
-    expect([...modelle.querySelectorAll("tbody tr")].length).toBe(MODELLE.length);
-    expect(nb(modelle.textContent)).not.toMatch(/\bhalal\b|\bharam\b|erlaubt|verboten/i);
-    const beispiel = tabellen.find((t) => /Du zahlst zurück/.test(t.textContent ?? ""))!;
-    expect(nb(beispiel.closest("figure")!.textContent)).toMatch(/Beispielzahlen/);
-    expect(nb(beispiel.closest("figure")!.textContent)).toMatch(/kein Angebot einer Bank/);
-    const kt = tabellen.find((t) => /FahrzeugFinanzierung/.test(t.textContent ?? ""))!;
-    expect([...kt.querySelectorAll("tbody tr")].length).toBe(KT_PRODUKTE.length);
+    expect(tabellen.length).toBe(2);
+    const wege = tabellen.find((t) => /Was du wissen musst/.test(t.textContent ?? ""))!;
+    expect([...wege.querySelectorAll("tbody tr")].length).toBe(WEGE.length);
+    expect(nb(wege.textContent)).not.toMatch(/\bhalal\b|\bharam\b|erlaubt|verboten/i);
+    expect(nb(wege.textContent)).toContain("BAföG");
+    const kt = tabellen.find((t) => /5\.000 bis 80\.000 €/.test(t.textContent ?? ""))!;
+    expect([...kt.querySelectorAll("tbody tr")].length).toBe(KT_VERBRAUCHER.length);
+    expect(nb(kt.textContent)).toContain("Bargeld");
     expect(nb(kt.closest("figure")!.textContent)).toContain("Stand 08.12.2026");
     expect(nb(c.textContent)).not.toContain("laut Anbieter");
+    expect(nb(c.textContent)).not.toMatch(/ausgedacht|kein Angebot einer Bank/);
   });
 
   it("Aufrufe (SEO116-04, SEO116-09): genau eine Brücke zum Girokonto, direkt danach genau ein Aufruf Platz 1, Karte rechts und Schluss zur Nr. 1", () => {
@@ -138,8 +141,11 @@ describe("/blog/halal-kredit", () => {
     });
     const hrefs = [...c.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")!);
     for (const p of [
-      "https://www.kt-bank.de/privatkunden/finanzierung/fahrzeugfinanzierung/",
+      "https://www.kt-bank.de/privatkunden/finanzierung/verbraucherfinanzierung/",
+      "https://www.kt-bank.de/kundenservice/faq/verbraucherfinanzierung/",
       "https://www.kt-bank.de/kundenservice/zertifikate/",
+      "https://www.gesetze-im-internet.de/baf_g/__18.html",
+      "https://daka-darlehensantrag.de/",
       "https://www.verbraucherzentrale-berlin.de/sites/default/files/migration_files/media236385A.pdf",
       "https://iifa-aifi.org/en/2302.html",
     ])
@@ -151,7 +157,7 @@ describe("/blog/halal-kredit", () => {
     const c = zeige();
     expect(ohneQuellen(c)).not.toMatch(/Hourani|ilmCast/);
     pruefeQuellenGelehrte(c);
-    const kt = nb([...c.querySelectorAll("h3")].find((h) => h.textContent === "Ist die Finanzierung der KT Bank halal?")!.parentElement!.textContent);
+    const kt = nb([...c.querySelectorAll("h3")].find((h) => h.textContent === "Ist der Aufschlag nicht auch nur ein Zins?")!.parentElement!.textContent);
     expect(kt).toContain("Gutachten");
     expect(kt).toContain("Gelehrte sehen das nicht alle so");
   });

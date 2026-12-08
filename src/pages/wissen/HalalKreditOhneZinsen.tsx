@@ -13,32 +13,29 @@ import { quellenVon } from "@/data/beitragQuellen";
 const QUELLEN_LISTE = quellenVon("halal-kredit");
 
 /**
- * /blog/halal-kredit, grundlegend neu geschrieben in SEO117 (08.12.2026) nach Elias' Wortlaut
- * (Vault raw/2026-12-08-elias-seo117-06-halal-kredit-intern-weiter-satz-ueber-uns.md): „die Leute kommen mit der Frage, wo kann ich einen Halal-Kredit machen oder
- * geht das? … KT-Bank als Anbieter, ist das überhaupt möglich? Wie sollte sowas aufgebaut sein? Ein Kredit besteht ja daraus, Geld gegen mehr Geld zu tauschen oder zu
- * leihen. Wie könnte das also halal? Also nicht, dass du irgendwie sagst, 3 Wege, Geld investieren oder Geld lagern.“
+ * /blog/halal-kredit, zum zweiten Mal neu in SEO117 (08.12.2026) nach Elias' Urteil SEO117-12
+ * (Vault raw/2026-12-08-elias-seo117-12-halal-kredit-nur-geld-leihen.md): „Bei Kredit geht es rein um grundlegend Geld leihen. Leute wollen das für ein
+ * Studium oder für die Uni oder weil sie kurzfristig große Ausgaben haben. … Unabhängig, ob du irgendwas finanzieren willst. Dann gibt es Autofinanzierung,
+ * Baufinanzierung. Das sind aber andere Sachen.“ Darum: nur Geld leihen; Auto und Haus je ein Satz mit Link auf ihre eigene Seite; keine Abschnitte zu
+ * Ijara, Musharaka und Co.; Titel nach der Frage, mit der die Leute kommen („wo kann ich einen Halal-Kredit machen“, SEO117-06).
  *
- * Aufbau: Antwort zuerst, dann die Fragen in der Reihenfolge, in der sich ein Leser sie stellt (gibt es das, warum ist ein Kredit nicht halal, wie geht es ohne Zinsen,
- * ist der Aufschlag nicht auch Zins, welche Anbieter, was passt wofür, was tun ohne Anbieter). Der Rechner „Kredit oder Sparplan“, die Liste „sieben Wege“ und das
- * Video vom alten Stand sind raus (Elias: kein „Geld investieren oder Geld lagern“ als Antwort).
- *
- * Quellen je Aussage (Vault data/seo/seo117/bau-halal-kredit.md, Begleitdatei docs/blog/pruefer-seo117/halal-kredit.txt.belege.md):
- *  - KT Bank: Seiten zur Finanzierung (KT_FIN_*), Gutachten des Ethikrats (KT_GUTACHTEN, je Produkt ein PDF auf der Seite Zertifikate), Ethikrat (KT_ETHIKRAT), alle
- *    gelesen per curl am 08.12.2026. Die Zahlen der Tabelle (Beträge, Laufzeiten, Bedingungen) stehen wortgleich auf diesen Seiten.
- *  - Verbraucherzentrale Berlin, „Verbraucherinformation: Islamic Finance“ (VZ_QUELLE): Riba-Verbot aller Rechtsschulen, Murabaha-Modell, Kritik „nur gerade noch tolerabel“.
- *  - Internationale Islamische Fiqh-Akademie (OIC), Beschluss 179 (19/5) vom 30.04.2009 (IIFA_QUELLE): organisiertes Tawarruq verboten.
- *  - Sheikh Ibrahim Hourani, ilmCast (~/hourani/positionen/riba.md, autofinanzierung.md, immobilienfinanzierung.md, schulden.md): im Text nur „Gelehrte“ oder „ein
- *    Gelehrter“, kein Zitat, Name nur unten in den Quellen (Elias SEO110-03).
- * Kein eigenes Halal-Urteil: Wo Gelehrte und der Ethikrat der Bank verschieden urteilen, stehen beide Seiten da, die Entscheidung bleibt beim Leser und seinem Gelehrten.
- * Aufrufe nach SEO116-04 und SEO116-09 (Elias 08.12.2026): eine Brücke vom Zinsproblem des Kredits zum eigenen Girokonto mit genau einem Aufruf danach, Karte rechts
- * und Schluss zu Platz 1 des Girokonto-Vergleichs. Name, Link und Zahl aus den Daten (bankDaten), nie von Hand.
+ * Fakten zur KT Bank (per curl gelesen am 08.12.2026, Kopien in Vault data/seo/seo117/quellen-halal-kredit/): Sie leiht kein Geld zum freien Gebrauch.
+ * Ihre VerbraucherFinanzierung (5.000 bis 80.000 €, 12 bis 84 Monate) schließt Barauszahlungen und Umfinanzierungen aus, der Kunde lädt Angebot oder
+ * Rechnung hoch; bei Ware Direkterwerb (Murabaha), bei Dienst- oder Werkvertrag (Studium, Reise) Commodity Murabaha (Tawarruq) nach dem Gutachten des
+ * Ethikrats vom 04.04.2025. Eine Aufschlagshöhe nennt die Bank nicht öffentlich, darum kein Rechenbeispiel mit KT-Zahlen.
+ * Andere Wege mit Quelle: BAföG (§ 17 Abs. 2, § 18 BAföG), Darlehenskassen der Studierendenwerke (Hamburg, Daka NRW), KfW-Studienkredit (variabler Zins).
+ * Einen Verein, der in Deutschland Qard Hasan an Muslime vergibt, hat die Suche nicht gefunden; darum steht keiner im Text.
+ * Gelehrte: im Text nur „Gelehrte“ oder „ein Gelehrter“, kein Zitat, Name nur unten in den Quellen (Elias SEO110-03). Kein eigenes Halal-Urteil: zur
+ * KT Bank stehen Gutachten und Gegenstimmen mit Quelle nebeneinander.
+ * Aufrufe nach SEO116-04 und SEO116-09: eine Brücke vom Zins im Kredit zum Zins im eigenen Girokonto mit genau einem Aufruf danach, Karte rechts und
+ * Schluss zu Platz 1 des Girokonto-Vergleichs. Name, Link und Zahl aus den Daten (bankDaten), nie von Hand.
  */
 
 const PFAD = "/blog/halal-kredit";
 const URL_VOLL = `${SITE}${PFAD}`;
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
-const STAND_KT = "08.12.2026";
+const STAND = "08.12.2026";
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -46,21 +43,27 @@ const TABELLE_KLASSE =
 /* Quellen im Text (gelesen per curl am 08.12.2026)                    */
 /* ------------------------------------------------------------------ */
 
-/** Übersicht der Finanzierungen für Privatkunden: Immobilie, Fahrzeug, Verbraucher. */
-export const KT_FIN = "https://www.kt-bank.de/privatkunden/finanzierung/";
-/** Fahrzeug: „5.000 € bis 80.000 €“, „6 bis 100 Monate“, „Wir finanzieren ausschließlich Fahrzeuge, die von Unternehmen oder Händlern verkauft werden.“, FAQ zu Aufschlag und Zins, vorzeitiges Ende „mit einer zusätzlichen Gebühr“. */
-export const KT_FIN_AUTO = "https://www.kt-bank.de/privatkunden/finanzierung/fahrzeugfinanzierung/";
-/** Verbraucher: „Bis zu 80.000 €“, „Ab 5.000 €“, „12 bis 84 Monate“, „Nicht finanziert werden Barauszahlungen und die Umfinanzierung bestehender Finanzierungen.“ */
+/** VerbraucherFinanzierung: „Bis zu 80.000 €“, „Ab 5.000 €“, „12 bis 84 Monate“, „Nicht finanziert werden Barauszahlungen und die Umfinanzierung bestehender Finanzierungen.“, „Angebot oder Rechnung Ihres Wunschprodukts einfach hochladen“. */
 export const KT_FIN_KONSUM = "https://www.kt-bank.de/privatkunden/finanzierung/verbraucherfinanzierung/";
-/** Immobilie: „Bis zu 30 Jahre“ in Etappen von 10 Jahren, „Bestandsimmobilie, keine Bau- oder Neubaufinanzierung“, unbefristeter Arbeitsvertrag, „Positive Bonität ohne negative SCHUFA-Einträge“, Nebenkosten trägt der Kunde. */
-export const KT_FIN_HAUS = "https://www.kt-bank.de/privatkunden/finanzierung/immobilienfinanzierung/";
-/** Seite Zertifikate mit den Gutachten des Ethikrats je Produkt (Fahrzeug, Fahrzeug Tawarruq, Ratenkredit, Verbraucher Tawarruq, Immobilie bis und über 10 Jahre, Immobilie Tawarruq). */
+/** FAQ VerbraucherFinanzierung: Studium („Ja, die KT Bank unterstützt auch Bildungsfinanzierungen“), 5 bis 7 Werktage, keine Schönheitsoperationen, Aufschlag statt Zins. */
+export const KT_FAQ_KONSUM = "https://www.kt-bank.de/kundenservice/faq/verbraucherfinanzierung/";
+/** Seite Zertifikate mit den Gutachten des Ethikrats je Produkt, darunter „Verbraucherfinanzierung Direkterwerb / Commodity Murabaha“. */
 export const KT_GUTACHTEN = "https://www.kt-bank.de/kundenservice/zertifikate/";
 /** Ethikrat: „orientiert sich an den international anerkannten AAOIFI-Standards“. */
 export const KT_ETHIKRAT = "https://www.kt-bank.de/ueber-uns/ethikrat/";
+/** BAföG § 17 Abs. 2: an Hochschulen zur Hälfte als Darlehen. */
+export const BAFOEG_17 = "https://www.gesetze-im-internet.de/baf_g/__17.html";
+/** BAföG § 18: „Die Darlehen sind nicht zu verzinsen.“, mehr als 45 Tage Verzug 6 %, Raten ab 130 €, erste Rate fünf Jahre nach der Förderungshöchstdauer, Erlass nach 77 Raten. */
+export const BAFOEG_18 = "https://www.gesetze-im-internet.de/baf_g/__18.html";
+/** Studierendenwerk Hamburg: zinslose Darlehen, einmalig 1 % Bearbeitungsgebühr, Einzeldarlehen bis 1.000 €, meist mit Bürgschaft. */
+export const STW_HH = "https://www.stwhh.de/studienfinanzierung/darlehen-fuer-studierende-in-finanziellen-notlagen";
+/** Daka, Darlehenskasse der Studierendenwerke in NRW: bis 12.000 €, zinsfrei, einmalig 5 % Verwaltungskosten, Bürge. */
+export const DAKA = "https://daka-darlehensantrag.de/";
+/** KfW-Studienkredit: „Der Zinssatz ist variabel“, 100 bis 650 € im Monat. */
+export const KFW_STUDIENKREDIT = "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Studieren-Qualifizieren/Finanzierungsangebote/KfW-Studienkredit-(174)/";
 /** Verbraucherzentrale Berlin, Verbraucherinformation Islamic Finance (Stand 16.06.2015). */
 export const VZ_QUELLE = "https://www.verbraucherzentrale-berlin.de/sites/default/files/migration_files/media236385A.pdf";
-/** Internationale Islamische Fiqh-Akademie, Beschluss 179 (19/5), 2009: „Structured and inverse tawaruq are prohibited …“. */
+/** Internationale Islamische Fiqh-Akademie, Beschluss 179 (19/5), 2009: organisiertes Tawarruq verboten, Empfehlung zinsloser Darlehen (qard hasan). */
 export const IIFA_QUELLE = "https://iifa-aifi.org/en/2302.html";
 
 const extern = (href: string, text: ReactNode) => (
@@ -70,7 +73,7 @@ const extern = (href: string, text: ReactNode) => (
 );
 
 /* ------------------------------------------------------------------ */
-/* Beispiel mit Zahlen (Beispielzahlen, keine Daten eines Anbieters)  */
+/* Beispiel Zinskredit (Beispielbetrag, Zins der Bundesbank)           */
 /* ------------------------------------------------------------------ */
 
 /** Monatsrate eines Kredits zum Effektivzins: Monatszins aus (1 + Jahreszins)^(1/12), Annuität wie im Kreditkostenrechner. */
@@ -79,13 +82,9 @@ const kreditRate = (betrag: number, zinsProzent: number, monate: number) => {
   return i === 0 ? betrag / monate : (betrag * i) / (1 - Math.pow(1 + i, -monate));
 };
 
-/** Ein Auto für 20.000 € über vier Jahre. Der Zinskredit rechnet mit dem Durchschnitt der Bundesbank für Privatkredite, der Aufschlag ist eine Beispielzahl. */
-const BEISPIEL = { preis: 20_000, monate: 48, aufschlag: 3_200 };
-const ZINS_RATE = kreditRate(BEISPIEL.preis, konsumzins.prozent, BEISPIEL.monate);
-const ZINS_GESAMT = ZINS_RATE * BEISPIEL.monate;
-const MURABAHA_GESAMT = BEISPIEL.preis + BEISPIEL.aufschlag;
-const MURABAHA_RATE = MURABAHA_GESAMT / BEISPIEL.monate;
-const ABSTAND = Math.abs(ZINS_GESAMT - MURABAHA_GESAMT);
+/** 10.000 € für eine große Ausgabe, vier Jahre Ratenkredit zum Durchschnitt der Bundesbank für Privatkredite. */
+const BEISPIEL = { betrag: 10_000, monate: 48 };
+const ZINS_GESAMT = kreditRate(BEISPIEL.betrag, konsumzins.prozent, BEISPIEL.monate) * BEISPIEL.monate;
 const PROZENT = konsumzins.prozent.toLocaleString("de-DE");
 
 /** Platz 1 des Girokonto-Vergleichs für die Brücke und die Aufrufe (Elias SEO116-09: „Keine Zinsen, kein Dispo, für jeden kostenlos“, nur was die Daten tragen). */
@@ -105,8 +104,7 @@ const SCHLUSS = {
 
 /** Muster der Daten: jede fest geschriebene Aussage des Beitrags wird von den Daten getragen (Test). */
 export const DATEN_AUSSAGEN = {
-  "Im Beispiel kostet der Zinskredit mehr, als er bringt": ZINS_GESAMT > BEISPIEL.preis,
-  "Im Beispiel liegen Zinskredit und Kauf mit Aufschlag weniger als 10 Prozent auseinander (Satz „fast gleich“)": ABSTAND < BEISPIEL.preis * 0.1,
+  "Im Beispiel kostet der Ratenkredit mehr, als er bringt": ZINS_GESAMT > BEISPIEL.betrag,
   "Platz 1 der Girokonten ist Platz 1 und hat einen Partnerlink": Boolean(NR_EINS.link) && platzVon(NR_EINS.id) === 1,
   "„zinsfreies Girokonto“ im Aufruf trägt nur, solange Platz 1 keine Zinsen aufs Guthaben zahlt": NR_EINS.werte.zinsfreiAbStart === "gut",
 };
@@ -115,12 +113,15 @@ export const DATEN_AUSSAGEN = {
 /* Titel, Meta                                                         */
 /* ------------------------------------------------------------------ */
 
-/** H1: Hauptwort „Halal Kredit“ vorn (Semrush 260, KD 44, Runde 2 vom 08.12.2026), dann die Frage, mit der die Leute kommen (Elias SEO117-06). */
-export const TITEL = "Halal Kredit in 2026: Gibt es ihn und wie funktioniert er?";
-/** Title-Tag, 50 Zeichen, ohne Jahr. */
-export const TITLE_TAG = "Halal Kredit: Gibt es ihn und wie funktioniert er?";
+/**
+ * H1 und Title gleich: Hauptwort „Halal Kredit“ vorn wie die Adresse (Semrush 260, KD 44, Runde 2 vom 08.12.2026), Jahr, dann die Frage, mit der die Leute
+ * kommen (Elias SEO117-06: „wo kann ich einen Halal-Kredit machen oder geht das?“), als Antwort auf Geld leihen (SEO117-12). Nebenwort „kredit ohne zinsen“
+ * (1.300) steckt als „Geld ohne Zinsen“ im Titel und wortgleich in der H2.
+ */
+export const TITEL = "Halal Kredit 2026: Wo du Geld ohne Zinsen leihen kannst";
+export const TITLE_TAG = TITEL;
 export const META =
-  "Halal Kredit: Ein Kredit mit Zinsen ist Riba. So funktionieren Murabaha und Musharaka ohne Zinsen, das bietet die KT Bank, und das sehen Gelehrte kritisch.";
+  "Halal Kredit: Ein Ratenkredit kostet Zinsen. So leihst du dir Geld ohne Zinsen, fürs Studium oder eine große Ausgabe, und das bietet die KT Bank wirklich an.";
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -128,19 +129,12 @@ const H = {
   warum: { id: "warum-kein-kredit", text: "Warum ist ein normaler Kredit nicht halal?" },
   null: { id: "null-prozent", text: "Ist ein Kredit mit 0 Prozent halal?" },
   wie: { id: "kredit-ohne-zinsen", text: "Wie funktioniert ein Kredit ohne Zinsen?" },
-  murabaha: { id: "murabaha", text: "Was ist Murabaha?" },
-  musharaka: { id: "musharaka", text: "Was ist Musharaka?" },
-  ijara: { id: "ijara", text: "Was ist Ijara?" },
-  tawarruq: { id: "tawarruq", text: "Was ist Tawarruq?" },
-  beispiel: { id: "beispiel", text: "Wie sieht das mit Zahlen aus?" },
+  studium: { id: "studium-ohne-zinsen", text: "Wie finanziere ich mein Studium ohne Zinsen?" },
+  ausgabe: { id: "grosse-ausgabe", text: "Wo leihe ich mir Geld für eine große Ausgabe?" },
+  kt: { id: "kt-bank", text: "Gibt die KT Bank einen Halal Kredit?" },
+  ktWie: { id: "kt-bank-ablauf", text: "Wie funktioniert die Finanzierung der KT Bank?" },
   aufschlag: { id: "aufschlag-oder-zins", text: "Ist der Aufschlag nicht auch nur ein Zins?" },
-  erkennen: { id: "kauf-oder-kredit", text: "Woran erkenne ich, ob es ein Kauf oder ein Kredit ist?" },
-  anbieter: { id: "anbieter-deutschland", text: "Welche Anbieter gibt es in Deutschland?" },
-  kt: { id: "kt-bank", text: "Was bietet die KT Bank an?" },
-  ktHalal: { id: "kt-bank-halal", text: "Ist die Finanzierung der KT Bank halal?" },
-  weitere: { id: "weitere-anbieter", text: "Gibt es weitere Anbieter?" },
-  passt: { id: "auto-haus-anschaffung", text: "Was passt für Auto, Haus oder Anschaffung?" },
-  keiner: { id: "kein-anbieter", text: "Was tun, wenn kein Anbieter zu dir passt?" },
+  autoHaus: { id: "auto-und-haus", text: "Und wenn ich ein Auto oder ein Haus kaufen will?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen" },
 } as const;
 
@@ -149,13 +143,11 @@ const INHALT: InhaltEintrag[] = [
   { id: H.gibt.id, titel: H.gibt.text },
   { id: H.warum.id, titel: H.warum.text },
   { id: H.wie.id, titel: H.wie.text },
-  { id: H.beispiel.id, titel: H.beispiel.text, tief: true },
-  { id: H.aufschlag.id, titel: H.aufschlag.text },
-  { id: H.anbieter.id, titel: H.anbieter.text },
-  { id: H.kt.id, titel: H.kt.text, tief: true },
-  { id: H.ktHalal.id, titel: H.ktHalal.text, tief: true },
-  { id: H.passt.id, titel: H.passt.text },
-  { id: H.keiner.id, titel: H.keiner.text },
+  { id: H.studium.id, titel: H.studium.text, tief: true },
+  { id: H.ausgabe.id, titel: H.ausgabe.text, tief: true },
+  { id: H.kt.id, titel: H.kt.text },
+  { id: H.aufschlag.id, titel: H.aufschlag.text, tief: true },
+  { id: H.autoHaus.id, titel: H.autoHaus.text },
   { id: H.fragen.id, titel: H.fragen.text },
 ];
 
@@ -163,46 +155,24 @@ const INHALT: InhaltEintrag[] = [
 /* Tabellen                                                            */
 /* ------------------------------------------------------------------ */
 
-/** Die Modelle auf einen Blick: wie es läuft, wem die Sache gehört, wo es das in Deutschland gibt. Kein Urteil in der Tabelle, das steht im Text mit Quelle. */
-export const MODELLE: { modell: string; ablauf: string; eigentum: string; deutschland: string }[] = [
-  { modell: "Zinskredit", ablauf: "Die Bank leiht dir Geld, du zahlst mehr zurück", eigentum: "Dir, von Anfang an", deutschland: "Bei fast jeder Bank" },
-  { modell: "Ratenkauf beim Verkäufer", ablauf: "Der Verkäufer verkauft dir die Sache in Raten zu einem festen Preis", eigentum: "Erst dem Verkäufer, dann dir", deutschland: "Wenn Händler oder Eigentümer mitmachen" },
-  { modell: "Murabaha", ablauf: "Die Bank kauft die Sache und verkauft sie dir mit festem Aufschlag in Raten", eigentum: "Erst der Bank, dann dir", deutschland: "KT Bank für Auto und Anschaffungen" },
-  { modell: "Musharaka", ablauf: "Ihr kauft gemeinsam, danach kaufst du der Bank ihren Anteil ab", eigentum: "Euch beiden, am Ende dir", deutschland: "KT Bank für Wohnung und Haus" },
-  { modell: "Tawarruq", ablauf: "Die Bank verkauft dir Metall in Raten, es wird gleich weiterverkauft, du bekommst das Geld", eigentum: "Das Metall nur kurz dir", deutschland: "KT Bank, wo Murabaha nicht geht" },
-  { modell: "Ijara", ablauf: "Die Bank kauft die Sache und vermietet sie dir, am Ende gehört sie dir", eigentum: "Der Bank bis zum Ende", deutschland: "Bei der KT Bank nicht für Privatkunden" },
+/** Wege, an Geld zu kommen, mit Zweck, Zinsen und Haken. Kein Halal-Urteil in der Tabelle, nur Tatsachen mit Quelle. */
+export const WEGE: { weg: string; wofuer: string; zinsen: string; haken: string }[] = [
+  { weg: "Ratenkredit einer Bank", wofuer: "Für alles", zinsen: `Ja, im Schnitt ${PROZENT} % im Jahr`, haken: "Jeder Monat kostet Zinsen" },
+  { weg: "KfW-Studienkredit", wofuer: "Studium, 100 bis 650 € im Monat", zinsen: "Ja, variabel", haken: "Ein normaler Kredit mit Zinsen" },
+  { weg: "BAföG", wofuer: "Studium, die Hälfte ist geschenkt", zinsen: "Nein", haken: "6 % Zinsen, wenn du über 45 Tage zu spät zahlst" },
+  { weg: "Darlehenskasse des Studierendenwerks", wofuer: "Studium, Notlage, Abschluss", zinsen: "Nein", haken: "Einmalig 1 bis 5 % Gebühr, meist mit Bürgen" },
+  { weg: "Familie und Freunde", wofuer: "Für alles", zinsen: "Nein", haken: "Du musst jemanden fragen" },
+  { weg: "KT VerbraucherFinanzierung", wofuer: "Anschaffung, Bildung, Reise ab 5.000 €", zinsen: "Nein, fester Aufschlag", haken: "Kein Bargeld, nur gegen Rechnung" },
 ];
 
-/** Die drei Finanzierungen der KT Bank für Privatkunden, Werte wortgleich von ihren Seiten und aus den Gutachten (Stand STAND_KT). */
-export const KT_PRODUKTE: { name: string; wofuer: string; betrag: string; laufzeit: string; vertrag: string }[] = [
-  {
-    name: "FahrzeugFinanzierung",
-    wofuer: "Neu- und Gebrauchtwagen, auch Motorrad, nur vom Händler",
-    betrag: "5.000 bis 80.000 €",
-    laufzeit: "6 bis 100 Monate",
-    vertrag: "Murabaha, die Bank kauft auf ihren Namen. Geht das nicht, Tawarruq",
-  },
-  {
-    name: "VerbraucherFinanzierung",
-    wofuer: "Möbel, Küche, Reise, Studium, Hadsch und Umra, Solaranlage",
-    betrag: "5.000 bis 80.000 €",
-    laufzeit: "12 bis 84 Monate",
-    vertrag: "Murabaha, bei Dienstleistungen Tawarruq",
-  },
-  {
-    name: "ImmobilienFinanzierung",
-    wofuer: "Bestehende Wohnung oder Haus in Deutschland, kein Neubau",
-    betrag: "Kaufpreis ohne Nebenkosten",
-    laufzeit: "Bis 30 Jahre, in Etappen von 10 Jahren",
-    vertrag: "Musharaka über eine GbR, danach Anschluss mit Murabaha oder Tawarruq",
-  },
-];
-
-/** Was passt wofür: Wege mit Abschnitt und Beitrag dazu. */
-export const WOFUER: { fall: string; wege: string; ziel: string }[] = [
-  { fall: "Auto", wege: "Ratenkauf beim Händler ohne Bank, Murabaha der KT Bank, vorher ansparen", ziel: "/blog/auto-kaufen-ohne-zinsen" },
-  { fall: "Wohnung oder Haus", wege: "Musharaka der KT Bank, gemeinsamer Kauf mit einem Partner, Ratenkauf vom Eigentümer, Miete", ziel: "/blog/haus-kaufen-ohne-zinsen" },
-  { fall: "Möbel, Handy, Reise", wege: "Ratenkauf beim Händler ohne Bank, Murabaha der KT Bank ab 5.000 €, vorher ansparen", ziel: "/blog/ratenzahlung-haram" },
+/** Die VerbraucherFinanzierung der KT Bank auf einen Blick, Werte wortgleich von Seite und FAQ der Bank (Stand STAND). */
+export const KT_VERBRAUCHER: { merkmal: string; wert: string }[] = [
+  { merkmal: "Betrag", wert: "5.000 bis 80.000 €" },
+  { merkmal: "Laufzeit", wert: "12 bis 84 Monate" },
+  { merkmal: "Wofür", wert: "Möbel, Küche, Reise, Studium, Hadsch und Umra, Solaranlage, Führerschein" },
+  { merkmal: "Nicht dabei", wert: "Bargeld, Ablösen eines Kredits, Schönheitsoperationen" },
+  { merkmal: "Kosten", wert: "Fester Aufschlag, über die ganze Laufzeit gleich" },
+  { merkmal: "Dauer", wert: "Meist 5 bis 7 Werktage" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -213,30 +183,25 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Was ist ein islamischer Kredit?",
     antwort:
-      "So nennen viele eine Finanzierung ohne Zinskredit. Meist ist es Murabaha: Die Bank kauft die Sache und verkauft sie dir mit festem Aufschlag in Raten. Geld gegen mehr Geld leiht auch eine islamische Bank wie die KT Bank nicht.",
+      "So nennen viele eine Finanzierung ohne Zinsen. Bei der KT Bank ist das ein Kauf mit festem Aufschlag, kein Darlehen. Geld ohne jeden Aufschlag bekommst du eher vom Staat beim BAföG oder aus der Familie.",
   },
   {
-    frage: "Gibt die KT Bank einen Kredit ohne Zinsen?",
+    frage: "Welchen Kredit gibt die KT Bank als islamische Bank?",
     antwort: [
-      "Sie gibt keinen Zinskredit. Sie finanziert Auto, Anschaffungen und bestehende Immobilien über Kauf mit Aufschlag oder über eine gemeinsame Gesellschaft. Für jede Finanzierung gibt es ein Gutachten ihres Ethikrats.",
+      "Bargeld leiht sie nicht. Sie finanziert eine bestimmte Anschaffung, ein Fahrzeug oder eine Immobilie, den Antrag stellst du online.",
       <>
         Mehr zur Bank unter <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>.
       </>,
     ],
   },
   {
-    frage: "Bekomme ich einen Halal Kredit trotz Schufa?",
-    antwort:
-      "Für die Immobilie verlangt die KT Bank eine positive Bonität ohne negative SCHUFA-Einträge. Auch Auto und Anschaffungen finanziert sie erst nach Prüfung der Bonität.",
+    frage: "Hat das BAföG Zinsen?",
+    antwort: "Nein, der Teil, den du zurückzahlst, ist zinslos. Zahlst du eine Rate mehr als 45 Tage zu spät, verlangt der Staat 6 % im Jahr auf den offenen Betrag.",
   },
   {
-    frage: "Ist eine 0-Prozent-Finanzierung halal?",
-    antwort: [
-      "Nicht, wenn eine Bank dazwischen ist. Dann bleibt es ein Kredit, auch mit 0 %. Zahlst du direkt beim Verkäufer in Raten und der Preis steht vorher fest, ist es ein Kauf.",
-      <>
-        Auch zu Klarna und PayPal steht mehr unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
-      </>,
-    ],
+    frage: "Bekomme ich einen Halal Kredit trotz Schufa?",
+    antwort:
+      "Bei der KT Bank entscheidet eine Prüfung deiner Bonität. Die Darlehenskassen der Studierendenwerke wollen meist einen Bürgen, der für dich einsteht.",
   },
   {
     frage: "Darf ich Geld von meiner Familie leihen?",
@@ -244,8 +209,7 @@ export const FRAGEN: Frage[] = [
   },
   {
     frage: "Darf ich in einer Notlage einen Kredit nehmen?",
-    antwort:
-      "Der Kredit bleibt haram. Beim Haus kennen Gelehrte eine Ausnahme für echte Not, etwa für eine Familie ohne Wohnung. Ob du in einer bist, klärst du mit einem Gelehrten. Ein Wunsch reicht nicht.",
+    antwort: "Der Kredit mit Zinsen bleibt haram. Ob deine Lage eine echte Not ist, die etwas anderes erlaubt, klärst du mit einem Gelehrten. Ein Wunsch reicht nicht.",
   },
   {
     frage: "Ich habe schon einen Kredit. Was jetzt?",
@@ -274,14 +238,14 @@ export const FRAGEN: Frage[] = [
 
 const ROT = "hsl(var(--loss))";
 
-/** Die Bank gibt 20.000 €, zurück gehen mehr: das Mehr ist der Zins, rot markiert. Zahlen wie im Beispiel unten. */
+/** Die Bank gibt 10.000 €, zurück gehen mehr: das Mehr ist der Zins, rot markiert. */
 const Geldbild = () => (
   <figure className="mt-7 max-w-[460px]">
     <svg
       viewBox="0 0 360 114"
       className="h-auto w-full text-foreground"
       role="img"
-      aria-label={`Kredit: Die Bank gibt dir heute ${euro(BEISPIEL.preis)}. Zurück zahlst du in vier Jahren ${euro(ZINS_GESAMT)}. Das Mehr ist der Zins.`}
+      aria-label={`Kredit: Die Bank gibt dir heute ${euro(BEISPIEL.betrag)}. Zurück zahlst du in vier Jahren ${euro(ZINS_GESAMT)}. Das Mehr ist der Zins.`}
     >
       <Person x={44} />
       <Person x={316} />
@@ -292,7 +256,7 @@ const Geldbild = () => (
         Du
       </text>
       <text x={180} y={21} textAnchor="middle" className="fill-muted-foreground text-[14px]">
-        {euro(BEISPIEL.preis)} heute
+        {euro(BEISPIEL.betrag)} heute
       </text>
       <Pfeil von={72} bis={288} y={30} />
       <g stroke={ROT} strokeWidth={1.4} fill="none">
@@ -304,8 +268,8 @@ const Geldbild = () => (
       </text>
     </svg>
     <figcaption className="mt-2 text-[14px] leading-snug">
-      <span className="block font-semibold text-loss">{euro(ZINS_GESAMT - BEISPIEL.preis)} mehr: das ist der Zins</span>
-      <span className="block text-muted-foreground">bei {PROZENT} % im Jahr, dem Durchschnitt der Bundesbank für Privatkredite</span>
+      <span className="block font-semibold text-loss">{euro(ZINS_GESAMT - BEISPIEL.betrag)} mehr: das ist der Zins</span>
+      <span className="block text-muted-foreground">Beispiel mit {PROZENT} % im Jahr, dem Durchschnitt der Bundesbank für Privatkredite</span>
     </figcaption>
   </figure>
 );
@@ -381,15 +345,14 @@ const HalalKreditOhneZinsen = () => (
       rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, die Antwort auf „geht das?“ in drei Sätzen, unter 300 Zeichen. */}
+      {/* Antwort zuerst (SEO117-12): Geld leihen, Antwort auf „gibt es das?“ im ersten Satz, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Halal Kredit: Geld leihen und mehr zurückzahlen ist Zins und damit haram. Halal kann nur ein Kauf sein: Die Bank kauft die Sache und verkauft sie dir mit festem Aufschlag in
-          Raten. In Deutschland bietet das die KT Bank an.
+          Halal Kredit: Ja, wenn du dir Geld leihst und genau diesen Betrag zurückzahlst. Ohne Zinsen leiht dir etwa der Staat beim BAföG oder
+          jemand aus deiner Familie. Die KT Bank zahlt kein Bargeld aus, sie bezahlt nur eine Rechnung.
         </p>
-        <p>
-          Das Auto macht es nicht mehr lange, oder ihr braucht eine größere Wohnung. Die Bank bietet dir einen Kredit an. Und du fragst dich, ob das als Muslim irgendwie halal geht.
-        </p>
+        <p>Das Studium kostet mehr als gedacht, oder eine große Ausgabe kommt früher als geplant. Die Bank bietet dir sofort einen Ratenkredit an.</p>
+        <p>Und du fragst dich, ob du als Muslim irgendwo Geld leihen kannst, ohne Zinsen zu zahlen.</p>
       </Fliesstext>
 
       <section>
@@ -397,16 +360,16 @@ const HalalKreditOhneZinsen = () => (
         <Fliesstext>
           <ul>
             <li>
-              <strong>Ein Kredit ist Geld gegen mehr Geld.</strong> Dieses Mehr ist Riba, also Zins. Das Verbot erkennen alle islamischen Rechtsschulen an.
+              <strong>Ein Kredit mit Zinsen ist haram.</strong> Jedes Mehr, das du für geliehenes Geld zahlst, ist Riba, auch ein Cent.
             </li>
             <li>
-              <strong>Halal geht nur über eine echte Sache.</strong> Die Bank kauft sie und verkauft sie dir weiter, oder ihr kauft gemeinsam.
+              <strong>Geld ohne Zinsen leihen ist erlaubt.</strong> Du gibst genau zurück, was du bekommen hast.
             </li>
             <li>
-              <strong>Die KT Bank finanziert Auto, Wohnung und Anschaffungen so.</strong> Für jede Finanzierung gibt es ein Gutachten ihres Ethikrats.
+              <strong>Fürs Studium gibt es Geld ohne Zinsen.</strong> Beim BAföG und bei den Darlehenskassen der Studierendenwerke.
             </li>
             <li>
-              <strong>Ehrlich gesagt kann der Aufschlag so viel kosten wie ein Zins.</strong> Manche Gelehrte sehen einzelne Modelle darum kritisch.
+              <strong>Die KT Bank leiht dir kein Bargeld.</strong> Sie bezahlt eine Rechnung, und du zahlst ihr den Preis mit festem Aufschlag in Raten.
             </li>
             <li>
               <strong>Auch der Dispo ist ein Kredit.</strong> Welche Girokonten ohne Zinsen und ohne Dispo auskommen, siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
@@ -418,20 +381,22 @@ const HalalKreditOhneZinsen = () => (
       <section>
         <H2 id={H.gibt.id}>{H.gibt.text}</H2>
         <Fliesstext>
+          <p>Ja, wenn du genau den Betrag zurückzahlst, den du geliehen hast. Ein Darlehen ohne jeden Aufschlag ist im Islam erlaubt.</p>
+          <p>Gelehrte sind sich in einer Regel einig: Jedes Darlehen, das dem Geldgeber einen Vorteil bringt, ist Riba. Das Leihen ist also erlaubt, verboten ist das Mehr.</p>
           <p>
-            Einen Kredit, bei dem die Bank dir Geld leiht und mehr zurückbekommt, gibt es halal nicht. Es gibt aber Finanzierungen, die als Handel aufgebaut sind.
+            Die {extern(IIFA_QUELLE, "Internationale Islamische Fiqh-Akademie")} rät islamischen Geldhäusern sogar, Kassen für Darlehen ohne Zinsen einzurichten,
+            damit niemand für Bargeld zu verbotenen Wegen greifen muss.
           </p>
-          <p>Am Ende hast du das Auto oder die Wohnung und zahlst in Raten. Der Unterschied liegt im Weg dahin: Die Bank verdient am Verkauf einer Sache, nicht am Verleihen von Geld.</p>
-          <p>Die Tabelle zeigt die Modelle und wo du sie in Deutschland findest.</p>
+          <p>Die Tabelle zeigt, wo du in Deutschland Geld leihen kannst und wo Zinsen anfallen.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
-            merkmalTitel="Modell"
+            merkmalTitel="Weg"
             kompakt
-            beschriftung="Zinskredit, Ratenkauf, Murabaha, Musharaka, Tawarruq und Ijara: wie es läuft, wem die Sache gehört und wo es das in Deutschland gibt"
-            spalten={["So läuft es", "Wem gehört die Sache?", "In Deutschland"]}
-            zeilen={MODELLE.map((m) => ({ schluessel: m.modell, merkmal: m.modell, werte: [m.ablauf, m.eigentum, m.deutschland] }))}
-            quelle={`Gutachten des Ethikrats und Seiten der KT Bank zur Finanzierung, Verbraucherzentrale Berlin, Stand ${STAND_KT}.`}
+            beschriftung="Wege, Geld zu leihen: wofür, ob Zinsen anfallen und was du wissen musst"
+            spalten={["Wofür", "Zinsen?", "Was du wissen musst"]}
+            zeilen={WEGE.map((w) => ({ schluessel: w.weg, merkmal: w.weg, werte: [w.wofuer, w.zinsen, w.haken] }))}
+            quelle={`Bundesbank (${konsumzins.monat}), KfW, BAföG § 17 und § 18, Studierendenwerk Hamburg, Daka NRW, KT Bank, Stand ${STAND}.`}
           />
         </div>
       </section>
@@ -443,24 +408,18 @@ const HalalKreditOhneZinsen = () => (
         </Fliesstext>
         <Geldbild />
         <Fliesstext>
-          <p>Nach Gelehrten ist jedes Darlehen Riba, das dem Geldgeber einen Vorteil bringt. Eine Grenze nach unten gibt es nicht, auch ein Cent zählt.</p>
+          <p>Nach Gelehrten gibt es dabei keine Grenze nach unten. Auch ein Cent zählt.</p>
           <p>
-            Das Verbot der Riba erkennen alle islamischen Rechtsschulen an, schreibt die {extern(VZ_QUELLE, "Verbraucherzentrale Berlin")}. Darum hilft auch ein anderer Name nichts.
-          </p>
-          <p>
-            <strong>Ein Kredit bleibt Geld gegen mehr Geld.</strong>
-          </p>
-          <p>
-            Wie das Verbot begründet wird, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.
+            Das Verbot der Riba erkennen alle islamischen Rechtsschulen an, schreibt die {extern(VZ_QUELLE, "Verbraucherzentrale Berlin")}. Wie es begründet wird, steht unter{" "}
+            <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.
           </p>
         </Fliesstext>
 
         <H3 id={H.null.id}>{H.null.text}</H3>
         <Fliesstext>
-          <p>Nicht, wenn eine Bank dazwischen ist. Das Autohaus schreibt 0 % drauf, bezahlt wird aber oft über eine Bank. Der Händler bekommt dafür von ihr eine Provision.</p>
-          <p>Die Bank gibt Geld und bekommt mehr zurück, nur auf einem Umweg. Darum bleibt es ein Kredit, und der ist haram.</p>
+          <p>Nicht, wenn eine Bank dazwischen ist. Die Bank gibt Geld und bekommt mehr zurück, auch wenn 0 % draufsteht. Darum bleibt es ein Kredit, und der ist haram.</p>
           <p>
-            Ohne Bank sieht es anders aus. Zahlst du direkt beim Verkäufer in Raten und der Preis steht vor der Unterschrift fest, ist es ein Kauf. Mehr dazu unter{" "}
+            Zahlst du direkt beim Verkäufer in Raten und der Preis steht vorher fest, ist es ein Kauf. Mehr dazu unter{" "}
             <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
           </p>
         </Fliesstext>
@@ -487,217 +446,119 @@ const HalalKreditOhneZinsen = () => (
       <section>
         <H2 id={H.wie.id}>{H.wie.text}</H2>
         <Fliesstext>
-          <p>Indem die Bank kein Geld verleiht, sondern handelt. Sie kauft die Sache und verkauft sie dir weiter, oder sie kauft sie gemeinsam mit dir.</p>
-          <p>Ihr Gewinn ist dann ein Aufschlag auf den Preis. Er steht beim Kauf fest und wächst nicht mit der Zeit.</p>
-        </Fliesstext>
-
-        <H3 id={H.murabaha.id}>{H.murabaha.text}</H3>
-        <Fliesstext>
-          <p>Murabaha heißt Verkauf mit Gewinnaufschlag. So läuft es bei einem Auto:</p>
-          <ol>
-            <li>Du suchst das Auto beim Händler aus.</li>
-            <li>Die Bank kauft es, die Rechnung läuft auf die Bank.</li>
-            <li>Die Bank verkauft dir das Auto mit einem festen Aufschlag.</li>
-            <li>Du zahlst den Gesamtpreis in festen Raten ab.</li>
-          </ol>
-          <p>Damit es ein echter Kauf ist, nennen Gelehrte Bedingungen. Die Bank wird wirklich Eigentümerin, bevor sie verkauft. Sie haftet für Mängel. Und die Schuld wächst nicht, wenn du zu spät zahlst.</p>
-        </Fliesstext>
-
-        <H3 id={H.musharaka.id}>{H.musharaka.text}</H3>
-        <Fliesstext>
-          <p>Musharaka heißt Partnerschaft. Du und die Bank kaufen die Wohnung gemeinsam. Danach gehen ihre Anteile Stück für Stück an dich.</p>
-          <p>Gelehrte beschreiben dafür die abnehmende Musharaka. Du zahlst Miete für den Teil, der noch dem Partner gehört, und kaufst ihm Anteile ab. Je mehr dir gehört, desto weniger Miete.</p>
-          <p>Eine Bedingung betonen sie dabei: Der Partner darf dir seinen Anteil nicht teurer verkaufen, als er ihn bezahlt hat. Sein Gewinn ist die Miete.</p>
-        </Fliesstext>
-
-        <H3 id={H.ijara.id}>{H.ijara.text}</H3>
-        <Fliesstext>
-          <p>Ijara heißt Miete. Bei der Miete, die im Kauf endet, kauft die Bank die Sache ganz, vermietet sie dir und verkauft sie dir am Ende.</p>
-          <p>Gelehrte nennen das einen erlaubten Weg, wenn die Bank vorher wirklich Eigentümerin ist. Bei der KT Bank steht Ijara nicht unter den Finanzierungen für Privatkunden.</p>
-        </Fliesstext>
-
-        <H3 id={H.tawarruq.id}>{H.tawarruq.text}</H3>
-        <Fliesstext>
-          <p>Bei Tawarruq geht es um Bargeld. Die Bank kauft Metall und verkauft es dir in Raten mit Aufschlag. Das Metall wird sofort weiterverkauft, und du bekommst das Geld.</p>
-          <p>
-            Die {extern(IIFA_QUELLE, "Internationale Islamische Fiqh-Akademie")} hat 2009 das organisierte Tawarruq verboten. Gemeint ist der Fall, in dem der Geldgeber auch den Weiterverkauf
-            selbst erledigt.
-          </p>
-          <p>Denn am Ende steht Geld heute gegen mehr Geld später. Die Akademie nennt das einen Trick, um an Riba zu kommen.</p>
-        </Fliesstext>
-
-        <H3 id={H.beispiel.id}>{H.beispiel.text}</H3>
-        <Fliesstext>
-          <p>
-            <strong>Ein Beispiel mit ausgedachten Zahlen.</strong> Du willst ein Auto für {euro(BEISPIEL.preis)} und zahlst über vier Jahre ab. Links ein Kredit zum Durchschnittszins, rechts
-            ein Kauf mit Aufschlag.
-          </p>
-        </Fliesstext>
-        <div className={TABELLE_KLASSE}>
-          <RuhigeTabelle
-            merkmalTitel="Im Beispiel"
-            kompakt
-            beschriftung="Beispiel: Auto für 20.000 € über vier Jahre, als Zinskredit und als Kauf mit Aufschlag"
-            spalten={["Zinskredit", "Murabaha"]}
-            zeilen={[
-              { schluessel: "was", merkmal: "Was passiert", werte: [`Die Bank leiht dir ${euro(BEISPIEL.preis)}`, `Die Bank kauft das Auto für ${euro(BEISPIEL.preis)}`] },
-              { schluessel: "plus", merkmal: "Was dazukommt", werte: [`${PROZENT} % Zins im Jahr`, `${euro(BEISPIEL.aufschlag)} Aufschlag, einmal festgelegt`] },
-              { schluessel: "rate", merkmal: "Rate im Monat", werte: [euro(ZINS_RATE), euro(MURABAHA_RATE)] },
-              { schluessel: "summe", merkmal: "Du zahlst zurück", werte: [euro(ZINS_GESAMT), euro(MURABAHA_GESAMT)] },
-              { schluessel: "spaet", merkmal: "Zahlst du später", werte: ["Die Schuld wächst weiter", "Der Preis bleibt gleich"] },
-            ]}
-            quelle={`Beispielzahlen. Zins: Durchschnitt der Bundesbank für Privatkredite, ${konsumzins.monat}. Der Aufschlag ist ausgedacht, kein Angebot einer Bank.`}
-          />
-        </div>
-        <Fliesstext>
-          <p>Am Ende liegen beide nur {euro(ABSTAND)} auseinander. Der Unterschied steckt im Vertrag: Beim Kauf steht der Preis fest, und die Bank hat eine Sache verkauft statt Geld verliehen.</p>
-        </Fliesstext>
-      </section>
-
-      <section>
-        <H2 id={H.aufschlag.id}>{H.aufschlag.text}</H2>
-        <Fliesstext>
-          <p>Vom Betrag her kann er fast gleich aussehen, das zeigt das Beispiel. Darum ist diese Frage berechtigt, und Gelehrte stellen sie auch.</p>
-          <p>
-            Die {extern(VZ_QUELLE, "Verbraucherzentrale Berlin")} schreibt: Viele Rechtsgelehrte sehen eine Murabaha, die sich an westlichen Zinssätzen orientiert, nur als gerade noch tolerabel.
-            Sie vermeide das Zinsprinzip nicht im Grundsatz.
-          </p>
-          <p>
-            Die KT Bank sieht den Unterschied im Handel. {extern(KT_FIN_AUTO, "Auf ihrer Seite")} steht: Der Aufschlag ist Gewinn aus einem Handelsgeschäft mit einem realen Gegenwert. Beim
-            Zins wird Geld gegen mehr Geld verliehen.
-          </p>
-          <p>Für dich zählt darum, wie der Vertrag gebaut ist, nicht wie er heißt.</p>
-        </Fliesstext>
-
-        <H3 id={H.erkennen.id}>{H.erkennen.text}</H3>
-        <Fliesstext>
-          <p>Stell dir bei jedem Angebot vier Fragen.</p>
+          <p>Du leihst dir Geld und gibst genau diesen Betrag zurück. Wann und in welchen Raten, macht ihr vorher aus.</p>
           <ul>
             <li>
-              <strong>Wem gehört die Sache, bevor du sie kaufst?</strong> Kauft die Bank sie wirklich, ist es ein Kauf. Überweist sie nur den Preis an den Händler, ist sie Geldgeber.
+              <strong>Nichts obendrauf.</strong> Kein Zins, kein Bonus, auch kein Geschenk, das der Geldgeber nur wegen des Darlehens bekommt.
             </li>
             <li>
-              <strong>Wer haftet für einen Mangel?</strong> Bei Murabaha die Bank. Ist sie es nicht, war sie nur Geldgeber.
-            </li>
-            <li>
-              <strong>Was passiert, wenn du zu spät zahlst?</strong> Wächst die Schuld, ist es Zins.
-            </li>
-            <li>
-              <strong>Gibt es ein Gutachten?</strong> Es sollte von einer anerkannten Stelle kommen, hinter der vertrauenswürdige Gelehrte stehen. Fehlt es, lass die Finger davon.
+              <strong>Nichts für Verspätung.</strong> Zahlst du zu spät, darf die Schuld nicht wachsen. Ein Aufschlag dafür ist auch Riba.
             </li>
           </ul>
-          <p>Auf das Schild kommt es nicht an. Das Wort halal ist in Deutschland nicht geschützt.</p>
+        </Fliesstext>
+
+        <H3 id={H.studium.id}>{H.studium.text}</H3>
+        <Fliesstext>
+          <p>
+            Zuerst mit dem {extern(BAFOEG_17, "BAföG")}. An der Hochschule bekommst du die Hälfte geschenkt, die andere Hälfte leiht dir der Staat ohne Zinsen.
+          </p>
+          <p>
+            Zurück zahlst du erst {extern(BAFOEG_18, "fünf Jahre nach dem Ende der Höchstdauer deiner Förderung")}, mindestens 130 € im Monat. Nach 77 Raten ist der Rest erlassen.
+          </p>
+          <p>
+            <strong>Ein Haken:</strong> Zahlst du eine Rate mehr als 45 Tage zu spät, verlangt der Staat 6 % Zinsen im Jahr. Zahl darum pünktlich.
+          </p>
+          <p>
+            Reicht das nicht, helfen die Darlehenskassen der Studierendenwerke. Die {extern(DAKA, "Daka in NRW")} leiht bis zu 12.000 € ohne Zinsen, behält aber einmalig 5 % für die
+            Verwaltung ein.
+          </p>
+          <p>Das {extern(STW_HH, "Studierendenwerk Hamburg")} nimmt einmalig 1 %. Meist brauchst du einen Bürgen, und Geld gibt es erst, wenn andere Wege nicht reichen.</p>
+          <p>Nach Gelehrten darf der Geldgeber keinen Cent mehr bekommen, als er gegeben hat. Ob eine Gebühr für die Verwaltung darunter fällt, klärst du vorher mit einem Gelehrten.</p>
+          <p>
+            Der {extern(KFW_STUDIENKREDIT, "KfW-Studienkredit")} klingt nach Förderung, hat aber einen variablen Zins. Er ist ein ganz normaler Kredit.
+          </p>
+        </Fliesstext>
+
+        <H3 id={H.ausgabe.id}>{H.ausgabe.text}</H3>
+        <Fliesstext>
+          <p>Am ehesten in der Familie oder bei Freunden. Ein Gelehrter nennt das zinslose Darlehen von Bekannten die bessere Version, etwa um aus dem Dispo zu kommen.</p>
+          <p>Schreibt auf, wie viel du bekommst und wann du was zurückzahlst. So steht es auch im Koran, in Sure 2, Vers 282.</p>
+          <p>Eine muslimische Kasse, die in Deutschland jedem Geld ohne Zinsen leiht, haben wir nicht gefunden.</p>
+          <p>
+            Geht es um eine bestimmte Sache, frag den Händler nach Raten ohne Bank zu festem Preis. Ab 5.000 € kommt auch die KT Bank in Frage.
+          </p>
         </Fliesstext>
       </section>
 
       <section>
-        <H2 id={H.anbieter.id}>{H.anbieter.text}</H2>
+        <H2 id={H.kt.id}>{H.kt.text}</H2>
         <Fliesstext>
+          <p>Einen Kredit, bei dem du Geld aufs Konto bekommst, gibt sie nicht. Ihre {extern(KT_FIN_KONSUM, "VerbraucherFinanzierung")} schließt Barauszahlungen aus.</p>
           <p>
-            Für Privatkunden finanziert in Deutschland die KT Bank ohne Zinskredit. Sie nennt sich die einzige Bank in Deutschland mit islamkonformem Geschäftsmodell.
-          </p>
-          <p>
-            Mehr zur Bank selbst steht unter <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>.
-          </p>
-        </Fliesstext>
-
-        <H3 id={H.kt.id}>{H.kt.text}</H3>
-        <Fliesstext>
-          <p>
-            Die KT Bank hat {extern(KT_FIN, "drei Finanzierungen für Privatkunden")}: für Fahrzeuge, für Anschaffungen und für Immobilien. Die Tabelle zeigt, was sie abdecken.
+            Sie bezahlt eine bestimmte Anschaffung. Auch ein Studium zählt dazu, steht in ihren {extern(KT_FAQ_KONSUM, "Fragen und Antworten")}. Du lädst das Angebot oder die Rechnung hoch.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
-            merkmalTitel="Finanzierung"
+            merkmalTitel="KT VerbraucherFinanzierung"
             kompakt
-            beschriftung="Die drei Finanzierungen der KT Bank für Privatkunden: wofür, Betrag, Laufzeit und Vertrag"
-            spalten={["Wofür", "Betrag", "Laufzeit", "Vertrag"]}
-            zeilen={KT_PRODUKTE.map((p) => ({ schluessel: p.name, merkmal: p.name, werte: [p.wofuer, p.betrag, p.laufzeit, p.vertrag] }))}
-            quelle={`Seiten der KT Bank zu Fahrzeug, Verbraucher und Immobilie und Gutachten des Ethikrats, Stand ${STAND_KT}.`}
+            beschriftung="Die VerbraucherFinanzierung der KT Bank: Betrag, Laufzeit, wofür, was nicht dabei ist, Kosten und Dauer"
+            spalten={["Das gilt"]}
+            zeilen={KT_VERBRAUCHER.map((k) => ({ schluessel: k.merkmal, merkmal: k.merkmal, werte: [k.wert] }))}
+            quelle={`Seite und Fragen der KT Bank zur VerbraucherFinanzierung, Stand ${STAND}. Die Bank prüft vorher deine Bonität.`}
           />
         </div>
+
+        <H3 id={H.ktWie.id}>{H.ktWie.text}</H3>
         <Fliesstext>
-          <p>Drei Punkte entscheiden oft, ob es für dich passt.</p>
+          <p>Über einen Kauf statt eines Darlehens. Das {extern(KT_GUTACHTEN, "Gutachten ihres Ethikrats")} beschreibt zwei Wege.</p>
           <ul>
             <li>
-              <strong>Das Auto muss vom Händler kommen.</strong> {extern(KT_FIN_AUTO, "Privatverkäufe finanziert die Bank nicht")}.
+              <strong>Bei einer Sache wie einer Küche</strong> kann die Bank deinen Kaufvertrag übernehmen und den Händler bezahlen. Dann verkauft sie dir die Küche mit einem vereinbarten
+              Aufschlag. Das heißt Murabaha.
             </li>
             <li>
-              <strong>Die Immobilie muss schon stehen.</strong> {extern(KT_FIN_HAUS, "Neubau finanziert sie nicht")}, und Notar und Makler zahlst du selbst.
-            </li>
-            <li>
-              <strong>Einen laufenden Kredit löst sie nicht ab.</strong> {extern(KT_FIN_KONSUM, "Umfinanzierungen und Bargeld sind ausgeschlossen")}.
+              <strong>Bei einer Dienstleistung wie Studium oder Reise</strong>, oder wenn der Händler die Übernahme ausschließt, kauft die Bank Handelsware und verkauft sie dir mit Aufschlag in Raten. In deinem Auftrag verkauft sie die Ware
+              danach weiter, und mit dem Erlös wird die Rechnung bezahlt. Das heißt Tawarruq.
             </li>
           </ul>
-          <p>Was die Finanzierung kostet, hängt von Betrag und Laufzeit ab. Die Bank rechnet es dir auf ihrer Seite aus.</p>
+          <p>Der Aufschlag steht beim Abschluss fest und bleibt über die ganze Laufzeit gleich. Wie hoch er ist, hängt von Betrag und Laufzeit ab, die Bank rechnet es dir auf ihrer Seite aus.</p>
         </Fliesstext>
 
-        <H3 id={H.ktHalal.id}>{H.ktHalal.text}</H3>
+        <H3 id={H.aufschlag.id}>{H.aufschlag.text}</H3>
         <Fliesstext>
+          <p>Vom Betrag her kann er ähnlich hoch sein. Den Unterschied sieht die KT Bank im Handel: Sie verkauft eine Sache, statt Geld gegen mehr Geld zu verleihen.</p>
           <p>
-            Ihr Ethikrat hat für jede Finanzierung ein {extern(KT_GUTACHTEN, "islamrechtliches Gutachten")} geschrieben und hält sie für erlaubt. Er orientiert sich an den{" "}
-            {extern(KT_ETHIKRAT, "AAOIFI-Standards")}, den Regeln einer internationalen Organisation für islamische Finanzen.
+            Ihr Ethikrat hält beide Wege für erlaubt und orientiert sich an den {extern(KT_ETHIKRAT, "AAOIFI-Standards")}, den Regeln einer internationalen Organisation für islamische
+            Finanzen.
           </p>
-          <p>Gelehrte sehen das nicht alle so. Ein Gelehrter, der in Deutschland zu Finanzen lehrt, sah die Immobilienfinanzierung der Bank im September 2025 nicht als halale Lösung.</p>
-          <p>
-            Beim Auto sagte er Ende 2025, aktuell sei keine Bank Eigentümerin der Autos, die sie finanziert. Sein Test ist die Haftung: Gehst du bei einem Mangel zur Bank oder zum Händler?
-          </p>
-          <p>
-            Das Gutachten zur Verbraucherfinanzierung sagt selbst: Nach deutschem Recht hat die Bank beim Direkterwerb nur einen Anspruch auf das Eigentum. Islamrechtlich sieht der Ethikrat
-            sie trotzdem als Eigentümerin.
-          </p>
-          <p>Bei der Immobilie verkauft die Bank dir ihre Anteile an der GbR mit einem Aufschlag. Gelehrte nennen für den gemeinsamen Kauf die Bedingung, dass der Partner seinen Anteil nicht teurer verkauft.</p>
-          <p>Ob dir das Gutachten reicht, klärst du am besten mit einem Gelehrten, dem du vertraust. Nimm die Fragen von oben mit.</p>
-        </Fliesstext>
-
-        <H3 id={H.weitere.id}>{H.weitere.text}</H3>
-        <Fliesstext>
-          <p>Eine zweite Bank mit Finanzierungen ohne Zinskredit für Privatkunden haben wir in Deutschland nicht gefunden. Im Netz versprechen Vermittler eine halal Autofinanzierung.</p>
-          <p>Frag dort, wer das Auto kauft, wer für Mängel haftet und welche Gelehrten das Gutachten unterschrieben haben.</p>
+          <p>Gelehrte sehen das nicht alle so.</p>
+          <ul>
+            <li>
+              <strong>Zum Aufschlag:</strong> Viele Rechtsgelehrte sehen eine Murabaha, die sich an Zinssätzen orientiert, nur als gerade noch tolerabel, schreibt die{" "}
+              {extern(VZ_QUELLE, "Verbraucherzentrale Berlin")}.
+            </li>
+            <li>
+              <strong>Zum Tawarruq:</strong> Die Fiqh-Akademie hat 2009 das organisierte Tawarruq verboten, bei dem der Geldgeber den Weiterverkauf übernimmt. Bei der KT Bank beauftragst du
+              die Bank mit dem Weiterverkauf.
+            </li>
+            <li>
+              <strong>Zum Eigentum:</strong> Das Gutachten sagt selbst, dass die Bank beim Kauf nach deutschem Recht nur einen Anspruch auf das Eigentum hat. Islamrechtlich sieht der
+              Ethikrat sie trotzdem als Eigentümerin.
+            </li>
+          </ul>
+          <p>Ein Gelehrter rät, die Bank weder zu verteufeln noch alles blind zu übernehmen. Ob dir das Gutachten reicht, klärst du mit einem Gelehrten, dem du vertraust.</p>
         </Fliesstext>
       </section>
 
       <section>
-        <H2 id={H.passt.id}>{H.passt.text}</H2>
-        <Fliesstext>
-          <p>Das hängt davon ab, was du kaufen willst. Beim Auto gibt es die meisten Wege, beim Haus die wenigsten.</p>
-        </Fliesstext>
-        <div className={TABELLE_KLASSE}>
-          <RuhigeTabelle
-            merkmalTitel="Wofür"
-            kompakt
-            beschriftung="Was es für Auto, Wohnung oder Haus und Anschaffungen gibt, mit dem Beitrag dazu"
-            spalten={["Was es gibt", "Mehr dazu"]}
-            zeilen={WOFUER.map((x) => ({
-              schluessel: x.fall,
-              merkmal: x.fall,
-              werte: [x.wege, <TL key={x.ziel} to={x.ziel}>{beitragName(x.ziel)}</TL>],
-            }))}
-          />
-        </div>
+        <H2 id={H.autoHaus.id}>{H.autoHaus.text}</H2>
         <Fliesstext>
           <p>
-            <strong>Beim Auto</strong> fragst du zuerst den Händler nach einem Ratenkauf ohne Bank zu festem Preis. Viele machen das nicht, fragen lohnt sich trotzdem. Zum Leasing steht mehr unter{" "}
-            <TL to="/blog/ist-leasing-haram">{beitragName("/blog/ist-leasing-haram")}</TL>.
+            Für ein Auto gibt es eigene Wege, alles dazu steht unter <TL to="/blog/auto-kaufen-ohne-zinsen">{beitragName("/blog/auto-kaufen-ohne-zinsen")}</TL>.
           </p>
           <p>
-            <strong>Beim Haus</strong> ist ein Ratenkauf direkt vom Eigentümer halal, weil er nur zwischen zwei Personen stattfindet. Das ist selten. Miete ist keine Schande, auch nicht für ein ganzes Leben.
-          </p>
-          <p>
-            <strong>Bei Anschaffungen</strong> beginnt die KT Bank erst ab 5.000 €. Darunter bleibt der Ratenkauf beim Händler, wenn keine Bank dahintersteht.
-          </p>
-        </Fliesstext>
-      </section>
-
-      <section>
-        <H2 id={H.keiner.id}>{H.keiner.text}</H2>
-        <Fliesstext>
-          <p>Dann spar die Rate an, bevor du kaufst. So brauchst du keinen Vertrag, den jemand prüfen muss, und die Sache gehört dir sofort.</p>
-          <p>Oder du leihst dir Geld von Familie oder Freunden. Kommt genau der Betrag zurück, den du bekommen hast, steckt kein Zins drin.</p>
-          <p>
-            Leg die Rate jeden Monat auf ein Girokonto ohne Zinsen und ohne Dispo. Welche das sind, siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>. Wie der Wechsel geht, steht unter{" "}
-            <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
+            Für Wohnung und Haus findest du alles unter <TL to="/blog/haus-kaufen-ohne-zinsen">{beitragName("/blog/haus-kaufen-ohne-zinsen")}</TL>.
           </p>
         </Fliesstext>
       </section>
