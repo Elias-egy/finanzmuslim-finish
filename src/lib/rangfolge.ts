@@ -4,6 +4,7 @@ import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GESCHAEFT_FINANZ_MAX, GIRO_FIN
 import { finanzNote, kostenlosReicht } from "@/lib/vergleichLeser";
 import { anzeigeNote, sterne } from "@/lib/anzeigeNote";
 import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
+import { depotRechenweg } from "@/lib/depotMethodik";
 
 /**
  * Rechenkern der Rangfolge für alle sechs Vergleiche (P3, 26.09.2026).
@@ -120,6 +121,14 @@ import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
  *    Steuerabführung und versteckte Gebühren, mit den Finanzfluss-Punkten; eine Mindestgebühr zählt wie eine feste Gebühr (kleine Orders). App-Bewertung,
  *    Handelsplätze, Service, Sparraten und Intervalle zählen dort nicht, auch nicht im `feinwert`. Halal-Gewichte (Regel 12) und Zins-Check bleiben.
  *    Siehe `KOSTEN_MERKMALE_DEPOT`, `kostenPunkteDepot`, `depotKosten`.
+ * 22. Methodik Dezember 2026 (Release 2, Elias, 08.12.2026, SEO115-16, wörtlich: „Die Note genau. Ist dann S-Broker auf der 1. Dann Flatex auf der 2.“, Vault
+ *    raw/2026-12-08-elias-seo115-16-methodik-entscheidung-sbroker-flatex-vl.md): Depot-Vergleich Deutschland und ETF-Sparplan (kategorie "depot" ohne `anteilN`)
+ *    rechnen nach den Gewichten aus Elias' Methodik-Rechner (`src/lib/depotMethodik.ts`): jede kaufbare Halal-Anlage 1 Punkt, Royal Mint 1,75, Kosten mit
+ *    Order-Stufen, Handelsplätzen, Kundenservice und Sitz. Die Reihenfolge ist Stufe (Regel 10), dann die genaue, ungerundete und ungekappte Note (`noteExakt`),
+ *    dann der Name; kein Halal-Teil, keine Zahl der Halal-ETFs, kein Partnerlink entscheidet. Vermögenswirksame Leistungen: +0,5 auf die Note je Depot mit
+ *    belegtem Angebot (`src/data/vlAngebot.ts`), angezeigt höchstens 5,0, geordnet nach der ungekappten Note. Österreich, Schweiz, Edelmetall, Girokonto,
+ *    Geschäftskonto und Krypto rechnen weiter nach Regel 8 bis 12 und 21 (`RangOptionen.alterKern` rechnet den Kern von vor Release 2, nur für Tests).
+ *    Trading 212 steht nicht mehr im Depot-Vergleich Deutschland und im ETF-Sparplan (`AUS_DEM_DEPOT_VERGLEICH` in `src/data/anzeige/depot.ts`).
  */
 
 /**
@@ -150,6 +159,10 @@ export type Bewertet = {
   halalVorKredit: number;
   /** Regel 19: Punkte aus dem Halal-Extra, die in `note` stecken (0,5), sonst nicht gesetzt. */
   halalExtra?: number;
+  /** Regel 22: Punkte für belegte vermögenswirksame Leistungen, die in `note` stecken (0,5), sonst nicht gesetzt. */
+  vl?: number;
+  /** Regel 22: Die Note ungerundet und ungekappt (mit Halal-Extra und VL). Danach ordnet die Liste im Depot-Vergleich Deutschland. */
+  noteExakt: number;
 };
 export type NichtBewertet = { anbieter: RohAnbieter; grund: "noch nicht geprüft" | "Anfrage läuft"; fehlt: string[] };
 export type Abgeraten = { anbieter: RohAnbieter; grund: string };
@@ -168,6 +181,11 @@ export type RangOptionen = {
   anteilN?: Record<string, number>;
   /** Benennt die Liste (ETF-Sparplan rechnet als Depot). Seit 07.12.2026 ohne Wirkung auf die Reihenfolge (Regel 20). */
   liste?: RangListe;
+  /**
+   * Rechnet den Depot-Kern von vor Release 2 (Regel 12 und 21: ein Halal-ETF zählt 2, Kosten nur Gebühren, Gleichstand nach Halal-Teil) statt der Methodik
+   * Dezember 2026 (Regel 22). Nur die Tests des Kerns setzen das; kein Vergleich auf der Seite tut es.
+   */
+  alterKern?: boolean;
 };
 
 /** Faktor auf den Halal-Teil, wenn Zinsen ab Start laufen und erst abgeschaltet werden müssen. */
@@ -353,6 +371,9 @@ type Urteil =
       uneingeschraenkt: boolean;
       kredit?: boolean;
       halalVorKredit?: number;
+      /** Regel 22: ungerundete Note ohne Halal-Extra, nur im Depot-Vergleich Deutschland gesetzt. */
+      noteExakt?: number;
+      vl?: number;
     };
 
 const runde = (x: number) => Math.round(x * 100) / 100;
@@ -497,12 +518,28 @@ const depotUrteil = (
   finanzMax: Record<string, number>,
   kategorie: RangKategorie,
   zeilen: Record<string, number> = ANTEIL_N,
+  neueMethodik = false,
 ): Urteil => {
   const tuer = a.werte[TOR];
   // Regel 10: Im Depot-Vergleich steht auch ein Depot mit belegtem Zins auf der Liste (Stufe 2, ganz hinten).
   const alleRein = kategorie === "depot";
   if (alleRein ? a.abgeraten && tuer !== "schlecht" : tuer === "schlecht" || a.abgeraten) return { art: "abgeraten", grund: "Zinsen nicht abschaltbar" };
 
+  // Regel 22 (Methodik Dezember 2026): Depot-Vergleich Deutschland und ETF-Sparplan rechnen nach Elias' Gewichten, siehe `src/lib/depotMethodik.ts`.
+  if (neueMethodik) {
+    const w = depotRechenweg(a);
+    return {
+      art: "bewertet",
+      halal: w.halal.teil,
+      kosten: w.kosten.teil,
+      note: w.note,
+      uneingeschraenkt: tuer === "gut",
+      kredit: w.kredit,
+      halalVorKredit: w.halal.vorFaktor * w.halal.zinsFaktor,
+      noteExakt: w.noteExakt,
+      vl: w.vl,
+    };
+  }
   // Regel 21 (Methodik 2): nur Kostenmerkmale, kleine Orders mit Mindestgebühr.
   const kosten = depotKosten(a, finanzMax) ?? 0;
   const { halal, halalVorKredit, kredit } = depotHalal(a, zeilen, alleRein);
@@ -600,7 +637,13 @@ const screenerUrteil = (a: RohAnbieter): Urteil => {
   return { art: "bewertet", halal: transparenz, kosten: nutzen, note: halbe(transparenz, nutzen), uneingeschraenkt: true };
 };
 
-const urteil = (a: RohAnbieter, kategorie: RangKategorie, finanzMax: Record<string, number>, anteilN: Record<string, number> = ANTEIL_N): Urteil => {
+const urteil = (
+  a: RohAnbieter,
+  kategorie: RangKategorie,
+  finanzMax: Record<string, number>,
+  anteilN: Record<string, number> = ANTEIL_N,
+  neueMethodik = false,
+): Urteil => {
   switch (kategorie) {
     case "steuer":
       return steuerUrteil(a);
@@ -609,7 +652,7 @@ const urteil = (a: RohAnbieter, kategorie: RangKategorie, finanzMax: Record<stri
     case "edelmetall":
       return edelmetallUrteil(a, finanzMax, anteilN);
     case "depot":
-      return depotUrteil(a, finanzMax, kategorie, anteilN);
+      return depotUrteil(a, finanzMax, kategorie, anteilN, neueMethodik);
     default:
       return zinsUrteil(a, kategorie, finanzMax);
   }
@@ -680,8 +723,10 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
   const nichtBewertet: NichtBewertet[] = [];
   const abgeraten: Abgeraten[] = [];
 
+  // Regel 22: Depot-Vergleich Deutschland und ETF-Sparplan (ohne eigene Zahl der Anlagen) rechnen nach der Methodik Dezember 2026.
+  const nachGenauerNote = kategorie === "depot" && !opt.anteilN && !opt.alterKern;
   for (const anbieter of liste) {
-    const u = urteil(anbieter, kategorie, finanzMax, anteilN);
+    const u = urteil(anbieter, kategorie, finanzMax, anteilN, nachGenauerNote);
     if (u.art === "abgeraten") abgeraten.push({ anbieter, grund: u.grund });
     else if (u.art === "offen") {
       const angefragt = opt.offeneAnfragen?.has(anbieter.haus ?? anbieter.id) ?? false;
@@ -690,12 +735,16 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
       // Regel 8: Halal-Teil und Kosten je zur Hälfte (seit 25.11.2026). Regel 19: dazu das Halal-Extra (VL1, 06.12.2026, `src/data/halalExtra.ts`),
       // nur im Vergleich selbst, nicht im geführten Test (`opt.anteilN`), der nach den Anlagen des Besuchers rechnet.
       const extra = opt.anteilN ? 0 : halalExtraFuer(kategorie, anbieter.id);
-      const gerechnet = runde(Math.min(5, u.note + extra));
+      // Regel 22: Im Depot-Vergleich Deutschland steckt die vermögenswirksame Leistung (VL) schon in `u.noteExakt`. Angezeigt wird höchstens 5, geordnet wird nach der ungekappten Note.
+      const noteExakt = (u.noteExakt ?? u.note) + extra;
+      const gerechnet = runde(Math.min(5, noteExakt));
       // Regel 20 (07.12.2026): Die Note ist immer die gerechnete, nie eine von Hand gesetzte oder gedeckelte.
       bewertet.push({
         anbieter,
         note: gerechnet,
+        noteExakt,
         ...(extra > 0 ? { halalExtra: extra } : {}),
+        ...(u.vl ? { vl: u.vl } : {}),
         halal: runde(u.halal),
         kosten: u.kosten === null ? null : runde(u.kosten),
         uneingeschraenkt: u.uneingeschraenkt,
@@ -705,8 +754,11 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
     }
   }
 
+  // Regel 22: Depot Deutschland und ETF-Sparplan ordnen nach Stufe, dann nach der genauen, ungekappten Note. Sonst nichts entscheidet, auch kein Partnerlink.
   const gleichauf = (p: Omit<Bewertet, "platz">, q: Omit<Bewertet, "platz">) =>
-    vorrang(kategorie, p, q) ||
+    nachGenauerNote
+      ? stufe(kategorie, p.anbieter) - stufe(kategorie, q.anbieter) || (Math.abs(q.noteExakt - p.noteExakt) < 1e-9 ? 0 : q.noteExakt - p.noteExakt)
+      : vorrang(kategorie, p, q) ||
     depotGleichstand(kategorie, p, q) ||
     q.note - p.note || (q.kosten ?? 0) - (p.kosten ?? 0) || q.halal - p.halal ||
     // Regel 21: In Depot, ETF-Sparplan und Edelmetall entscheiden App-Bewertung und Service-Wege nie, auch nicht bei Gleichstand.

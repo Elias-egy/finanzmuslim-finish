@@ -191,7 +191,9 @@ describe("flatex-Pflichten: übrige Knöpfe", () => {
         expect(a.textContent).toBe(`Zu ${t.name}`);
       }
     }
-    expect(TOP3.some((t) => !t.partner)).toBe(true);
+    // Seit Release 2 (08.12.2026) steht Trading 212, das Depot ohne Partnerlink, nicht mehr im Vergleich: Die Top 3 haben alle einen Partnerlink. Der Weg ohne
+    // Partnerlink ist in normalerLink.test.tsx und unabhaengig.test.ts geprüft; hier gilt die Prüfung oben für jede Karte.
+    expect(TOP3.every((t) => typeof t.partner === "boolean")).toBe(true);
   });
 });
 

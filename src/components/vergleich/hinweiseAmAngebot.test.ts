@@ -13,11 +13,12 @@ const giro = baueSpalten(girokontoVergleich, GIROKONTO_ZEILEN, "girokonto");
 const krypto = baueSpalten(kryptoVergleich, KRYPTO_ZEILEN, "krypto");
 
 describe("Hinweis am Angebot (Zeichen „!“)", () => {
-  it("flatex trägt die Achtung beim Kredit", () => {
+  // VG27 (flatex-Mail 03.12.2026, Elias VG26-02): flatex richtet keinen Kredit mehr automatisch ein.
+  it("flatex trägt keine Achtung beim Kredit mehr", () => {
     const flatex = depot.find((s) => s.id.startsWith("flatex") && s.produkt.toLowerCase().includes("depot"));
     expect(flatex).toBeDefined();
     const h = hinweiseAmAngebot(flatex!, DEPOT_ZEILEN);
-    expect(h.map((x) => x.art)).toContain("achtung");
+    expect(h.map((x) => x.art)).not.toContain("achtung");
   });
 
   it("Scalable Prime+ trägt den Tarif-Hinweis mit belegtem Satz und Elias' Ton", () => {
@@ -57,13 +58,13 @@ describe("Hinweis am Angebot (Zeichen „!“)", () => {
     expect(unterschiede).toBeGreaterThan(40);
     /* Mit Zeichen bleiben sechs Angebote von über hundert. */
     const mit = (l: typeof depot, z: typeof DEPOT_ZEILEN) => l.filter((s) => hinweiseAmAngebot(s, z).some(hatZeichen)).length;
-    expect(mit(depot, DEPOT_ZEILEN) + mit(giro, GIROKONTO_ZEILEN) + mit(krypto, KRYPTO_ZEILEN)).toBe(7); // PH3-02: norisbank Top-Girokonto dazu (Landeseite wirbt mit Zins)
+    expect(mit(depot, DEPOT_ZEILEN) + mit(giro, GIROKONTO_ZEILEN) + mit(krypto, KRYPTO_ZEILEN)).toBe(6); // VG27: flatex ohne Kredit-Achtung. PH3-02: norisbank Top-Girokonto dazu (Landeseite wirbt mit Zins)
   });
 
-  it("zählt die Warnungen und Tarife: Depot 2, Girokonto 2, Krypto 3 (Sichtung, damit das Zeichen „!“ selten bleibt)", () => {
+  it("zählt die Warnungen und Tarife: Depot 1, Girokonto 2, Krypto 3 (Sichtung, damit das Zeichen „!“ selten bleibt; VG27 flatex ohne Kredit)", () => {
     const n = (l: typeof depot, z: typeof DEPOT_ZEILEN) =>
       l.filter((s) => hinweiseAmAngebot(s, z).some((h) => h.art !== "unterschied")).length;
-    expect([n(depot, DEPOT_ZEILEN), n(giro, GIROKONTO_ZEILEN), n(krypto, KRYPTO_ZEILEN)]).toEqual([2, 2, 3]);
+    expect([n(depot, DEPOT_ZEILEN), n(giro, GIROKONTO_ZEILEN), n(krypto, KRYPTO_ZEILEN)]).toEqual([1, 2, 3]);
   });
 });
 

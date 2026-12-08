@@ -106,9 +106,10 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(TITELBILD_PODEST.map((b) => b.name)).toEqual(["S Broker", "Scalable Capital", "Trade Republic"]);
     expect(TITELBILD_PODEST[0].name).toBe(topDrei()[0].anbieter.name);
     const rang = (id: string) => depotReihe.findIndex((a) => a.id === id) + 1;
-    // Seit 07.12.2026 (Regel 20) steht Scalable Capital nach Formel auf Platz 8 statt der festen 6; die Plätze kommen aus depotReihe.
-    expect([rang("s-broker-direkt-depot"), rang("scalable-capital-free-broker"), rang("trade-republic-depot")]).toEqual([1, 8, 11]);
-    // 07.12.2026: Zahl im Titelbild auf Nr. 8 geändert (Scalable nach Formel); Alt-Text beschreibt das Bild.
+    // Seit Release 2 (08.12.2026, Regel 22) steht Scalable Capital nach der genauen Note auf Platz 5, Trade Republic auf 9; die Plätze kommen aus depotReihe.
+    expect([rang("s-broker-direkt-depot"), rang("scalable-capital-free-broker"), rang("trade-republic-depot")]).toEqual([1, 5, 9]);
+    // OFFEN (Release 2, 08.12.2026): Das Titelbild (Datei) zeigt noch Nr. 8 und Nr. 11, der Vergleich steht jetzt bei Nr. 5 und Nr. 9. Das Bild und sein Alt-Text
+    // (`src/data/titelbilder.ts`) müssen mit titelbilder_v5.py neu gebaut werden; bis dahin beschreibt der Alt-Text das Bild, wie es ist.
     expect(bild.getAttribute("alt")).toContain("S Broker (Nr. 1), Scalable Capital (Nr. 8) und Trade Republic (Nr. 11)");
     expect(c.querySelector('[data-vorlage="muslim-bezug"]')).toBeNull();
     // R1: nichts mehr von der zite-Fassung
@@ -126,7 +127,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(woerter).toBeLessThanOrEqual(110);
     // SEO107 Z05 (05-system Regel 5, 3.2): der erste Absatz ist die Antwort mit dem Hauptwort vorn, Name und Zahl, unter 300 Zeichen
     expect(hookAbsaetze[0].textContent).toBe(ANTWORT_ZUERST);
-    expect(ANTWORT_ZUERST).toMatch(/^Scalable Capital vs Trade Republic: Für mehr Halal ETFs passt eher Scalable Capital \(8 von 12\), für einen Sparplan jede Woche Trade Republic\. Vor beiden liegt S Broker auf Platz 1 von 70 Depots\.$/);
+    expect(ANTWORT_ZUERST).toMatch(/^Scalable Capital vs Trade Republic: Für mehr Halal ETFs passt eher Scalable Capital \(8 von 12\), für einen Sparplan jede Woche Trade Republic\. Vor beiden liegt S Broker auf Platz 1 von 69 Depots\.$/);
     expect(ANTWORT_ZUERST.length).toBeLessThan(300);
     expect(hookAbsaetze[1].textContent).toMatch(/^Jeder vergleicht Kosten\. Als Muslim/);
     // V4: „Halal ETFs“ wird im Einstieg erklärt
@@ -158,7 +159,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     // V1: Platz hinter jedem Namen, aus depotReihe; V4/V5: Börsen als Kriterium, Sukuk nur als letzte Zeile
     expect(zeilen).toEqual(["Platz bei uns", "Am besten für", "Ohne Zinsen nutzbar", "Halal ETFs und Fonds", "Börsen", "Order", "ETF-Sparplan", "Islamische Anleihen, Gold"]);
     const platzZeile = [...abschnitt.querySelectorAll("tbody tr:first-child td")].map((td) => td.textContent);
-    expect(platzZeile).toEqual(["Scalable Capital", "Trade Republic", "S Broker"].map((n) => `${depotReihe.findIndex((a) => a.name === n && ["scalable-capital-free-broker", "trade-republic-depot", "s-broker-direkt-depot"].includes(a.id)) + 1}\u00a0von\u00a070`));
+    expect(platzZeile).toEqual(["Scalable Capital", "Trade Republic", "S Broker"].map((n) => `${depotReihe.findIndex((a) => a.name === n && ["scalable-capital-free-broker", "trade-republic-depot", "s-broker-direkt-depot"].includes(a.id)) + 1}\u00a0von\u00a069`));
     const boersen = [...abschnitt.querySelectorAll("tbody tr:nth-child(5) td")].map((td) => td.textContent);
     expect(boersen[0]).toBe("nur DE");
     // M7 (Nacharbeit): kein langes Wort in der Zelle, sonst ist die Tabelle am Handy breiter als der Rahmen und die Spalte der Nr. 1 angeschnitten
@@ -219,9 +220,9 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     // V1: Platz im Depot-Vergleich hinter jedem Namen, aus depotReihe
     const platz = (id: string) => depotReihe.findIndex((a) => a.id === id) + 1;
     const text = abschnitt.textContent ?? "";
-    expect(text).toContain(`In unserem Depot-Vergleich liegt es auf Platz ${platz("scalable-capital-free-broker")} von 70.`);
-    expect(text).toContain(`In unserem Depot-Vergleich liegt es auf Platz ${platz("trade-republic-depot")} von 70.`);
-    expect(text).toContain(`steht er auf Platz ${platz("s-broker-direkt-depot")} von 70`);
+    expect(text).toContain(`In unserem Depot-Vergleich liegt es auf Platz ${platz("scalable-capital-free-broker")} von 69.`);
+    expect(text).toContain(`In unserem Depot-Vergleich liegt es auf Platz ${platz("trade-republic-depot")} von 69.`);
+    expect(text).toContain(`steht er auf Platz ${platz("s-broker-direkt-depot")} von 69`);
     // V5: Scalable ehrlich mit Minus, Zahl und Börsen-Minus aus den Daten; V7: nichts Persönliches
     expect(text).toContain("kaufst du 8 von 12 Halal ETFs und Fonds aus unserem Vergleich, dazu 3 islamische Anleihen (Sukuk), Gold und Silber.");
     expect(text).toContain("Ein Minus hat es: Du handelst nur an deutschen Börsen, darum ist die Auswahl an internationalen Anlagen kleiner.");
@@ -259,7 +260,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
       "Du hast die App von Scalable Capital schon:",
       "Du hast die App von Trade Republic schon:",
     ]);
-    expect(passt.querySelector("ul")!.textContent).toMatch(/^Dann nimm S Broker, bei uns Platz 1 von 70\./);
+    expect(passt.querySelector("ul")!.textContent).toMatch(/^Dann nimm S Broker, bei uns Platz 1 von 69\./);
     // V3: Scalable nur für den, der die App schon hat, kein „alle Sukuk“ als Grund
     expect(passt.querySelectorAll("ul")[1].textContent).toMatch(/^Dann bleib dabei\. Du kaufst dort 8 von 12 Halal ETFs und Fonds/);
     expect(passt.querySelectorAll("ul")[1].textContent).not.toMatch(/alle 3 Sukuk/);
@@ -271,7 +272,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     const fazitAbsaetze = c.querySelector("#fazit")!.closest("section")!.querySelectorAll(":scope > div:first-of-type p");
     // N4: drei kurze Absätze, S Broker zuerst als unsere Nr. 1 (Platz aus den Daten), dann Scalable, dann Trade Republic ehrlich, keine Wiederholung
     expect(fazitAbsaetze.length).toBe(3);
-    expect(fazitAbsaetze[0].textContent).toMatch(/^S Broker liegt in unserem Vergleich auf Platz 1 von 70 Depots: Du kaufst dort 11 von 12 Halal ETFs und Fonds und zahlst mit 0,95 € bei Orders unter 250\u00a0€ die günstigste Order der drei\.$/);
+    expect(fazitAbsaetze[0].textContent).toMatch(/^S Broker liegt in unserem Vergleich auf Platz 1 von 69 Depots: Du kaufst dort 11 von 12 Halal ETFs und Fonds und zahlst mit 0,95 € bei Orders unter 250\u00a0€ die günstigste Order der drei\.$/);
     expect(fazitAbsaetze[1].textContent).toMatch(/^Zwischen den zwei bekannten Apps liegt Scalable Capital .*Trade Republic passt nur, wenn du die App schon hast/);
     expect((c.querySelector("#fazit")!.closest("section")!.textContent ?? "").match(/S Broker/g)!.length).toBe(1);
     // Fund 10: kein Prüf-Jargon, keine Methodik-Absätze

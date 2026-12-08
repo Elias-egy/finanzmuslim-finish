@@ -12,6 +12,11 @@
  * Europe S (IE00B4ZJ4634). Ob VL in diesen Fonds ein Extra bekommt, entscheidet Elias.
  *
  * Jeder Eintrag nennt, was das Angebot ist, und den Beleg. Ohne Beleg kein Eintrag.
+ *
+ * Seit Release 2 (08.12.2026) gibt es für Depots eine eigene Regel: +0,5 für belegte vermögenswirksame Leistungen (`src/data/vlAngebot.ts`, Regel 22). Sie
+ * ersetzt diese Liste nicht und rechnet getrennt; ein Depot darf in beiden Listen nicht stehen, sonst bekäme es 1,0 (Test `vlAngebot.test.ts`). Die Aussage der
+ * FNZ Bank oben (kein Halal-ETF VL-fähig) bleibt ein Beleg über die Papiere, nicht über das Depot: ob comdirect oder finvesto ein VL-Angebot haben, entscheidet
+ * der Beleg in `vlAngebot.ts`.
  */
 export const HALAL_EXTRA_PUNKTE = 0.5;
 

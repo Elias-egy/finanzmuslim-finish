@@ -1,5 +1,5 @@
 import type { RohAnbieter } from "@/data/vergleichHelfer";
-import { ANTEIL_N, BASIS, depotGleichstand, depotHalal, rangfolge, vorrang, type Bewertet, type RangKategorie, type RangListe } from "@/lib/rangfolge";
+import { ANTEIL_N, BASIS, depotHalal, rangfolge, vorrang, type Bewertet, type RangKategorie, type RangListe } from "@/lib/rangfolge";
 import { finanzNote } from "@/lib/vergleichLeser";
 
 export { ANTEIL_N, BASIS, finanzNote };
@@ -242,7 +242,7 @@ export const werteAus = (
 
   const ordnung = (p: Treffer, q: Treffer) =>
     vorrang(kategorie, { note: p.sortWert, anbieter: p.anbieter }, { note: q.sortWert, anbieter: q.anbieter }) ||
-    depotGleichstand(kategorie, { halal: p.note?.halal ?? 0, anbieter: p.anbieter }, { halal: q.note?.halal ?? 0, anbieter: q.anbieter }) ||
+    // Regel 22: Im Depot-Vergleich Deutschland entscheidet bei gleicher angezeigter Note die genaue Note, kein Halal-Teil mehr.
     q.sortWert - p.sortWert ||
     position.get(p.anbieter.id)! - position.get(q.anbieter.id)!;
   passt.sort(ordnung);

@@ -40,7 +40,7 @@ export type BrokerKarte = {
   sparplanKosten: string;
   /** Guthabenzins 0 % laut Anbieter-Beleg im Depot-Vergleich (zinsfreiAbStart „gut“). */
   zinsfrei: boolean;
-  /** flatex richtet den Wertpapierkredit bei Eröffnung automatisch ein; Verzicht in Textform. */
+  /** Seit der flatex-Mail vom 03.12.2026 richtet flatex keinen Kredit mehr automatisch ein, darum für alle Karten false (VG27). */
   kreditAutomatisch: boolean;
 };
 

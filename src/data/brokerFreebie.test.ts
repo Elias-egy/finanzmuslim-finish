@@ -23,9 +23,9 @@ describe("Broker-Freebie /vorlagen/broker-vergleich (BT1, 13.11.2026)", () => {
     const ersteDrei = rang.filter((t) => !t.kredit).slice(0, 3);
     expect(BROKER_PLAETZE.map((k) => k.id)).toEqual(ersteDrei.map((t) => t.anbieter.id));
     expect(BROKER_PLAETZE.map((k) => k.id)).toEqual(TOP3.map((t) => t.id));
-    // Platz 1 ist die Nummer 1 des Depot-Vergleichs nach Formel, mit oder ohne Partnerlink (Methodik 2, 07.12.2026: Trading 212,
-    // Beleg Vault data/seo/seo115/methodik-2.md).
-    expect(BROKER_PLAETZE[0].id).toBe("trading-212-depot");
+    // Platz 1 ist die Nummer 1 des Depot-Vergleichs nach Formel (S Broker seit Release 2, 08.12.2026: genaue Note 4,65 vor flatex 4,63).
+    expect(rang.filter((t) => t.anbieter.link)[0].anbieter.id).toBe(rang.filter((t) => !t.kredit)[0].anbieter.id);
+    expect(BROKER_PLAETZE[0].id).toBe("s-broker-direkt-depot");
   });
 
   it("Regel 20: Die Top 3 hängen nicht am Partnerlink. Mit allen Links, ohne jeden Link und im Ist-Zustand sind es dieselben drei wie die ersten drei der Formel", () => {
@@ -107,12 +107,12 @@ describe("Broker-Freebie /vorlagen/broker-vergleich (BT1, 13.11.2026)", () => {
       }
   });
 
-  it("flatex: Kreditrahmen ist belegt und steht auf der Karte, bei den anderen nicht", () => {
-    const fx = BROKER_KARTEN.find((k) => k.id === "flatex-depot")!;
-    expect(fx.kreditAutomatisch).toBe(true);
-    expect(BROKER_KARTEN.filter((k) => k.kreditAutomatisch).map((k) => k.id)).toEqual(["flatex-depot"]);
-    const b = (roh("flatex-depot").quellen as Record<string, { hinweis: string } | null>).kreditAbStart;
-    expect(b?.hinweis).toContain("Kreditvergabe: Für Neukunden mit Kontoeröffnung automatisch");
+  // VG27 (flatex-Mail 03.12.2026, Elias VG26-02): flatex richtet keinen Kredit mehr automatisch ein.
+  it("flatex: kein automatischer Kredit mehr, belegt mit der Mail vom 03.12.2026, keine Karte nennt einen Kredit", () => {
+    expect(BROKER_KARTEN.filter((k) => k.kreditAutomatisch).map((k) => k.id)).toEqual([]);
+    const b = (roh("flatex-depot").quellen as Record<string, { hinweis: string; stand: string } | null>).kreditAbStart;
+    expect(b?.stand).toBe("03.12.2026");
+    expect(b?.hinweis).toContain("no longer automatically set up");
   });
 
   it("flatex-Sparplan ab 1 € hat einen eigenen Beleg mit Datum", () => {

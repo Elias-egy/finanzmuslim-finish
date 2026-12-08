@@ -41,7 +41,7 @@ export const depotAnzahl = depotAnzeige.length;
 export const depotOhneZinsen = anzahlOhneZinsen(depotAnzeige);
 export const tradeRepublic = depotAnzeige.find((a) => a.id === "trade-republic-depot");
 
-/** „39 der 70 Depots kannst du ohne Zinsen nutzen. Bei 11 zahlt der Anbieter Zinsen, …“: ein Satz für den Ratgeber. */
+/** „38 der 69 Depots kannst du ohne Zinsen nutzen. Bei 11 zahlt der Anbieter Zinsen, …“: ein Satz für den Ratgeber. */
 export const depotOhneZinsenSatz = (): string =>
   `${depotOhneZinsen} der ${depotAnzahl} Depots kannst du ohne Zinsen nutzen.` +
   (depotAbgeraten.length > 0

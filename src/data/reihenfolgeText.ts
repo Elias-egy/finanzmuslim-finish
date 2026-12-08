@@ -31,14 +31,16 @@ export const reihenfolgeAntwort = (was: "Depot" | "Konto" | "Sparplan"): string 
     `Jedes Halal-Merkmal prüfen wir beim Anbieter.`,
     HALAL_EXTRA_SATZ,
     depot
-      ? "Ein Halal-ETF zählt doppelt so viel wie ein Sukuk oder ein Edelmetall, Royal Mint Gold zählt wie ein ETF. Räumt dir ein Depot ab Start einen Kredit ein, zählen die Halal-Merkmale 10 % weniger."
+      ? "Jede kaufbare Halal-Anlage zählt einen Punkt, Royal Mint Gold 1,75 Punkte. Räumt dir ein Depot ab Start einen Kredit ein, zählen die Halal-Merkmale 10 % weniger."
       : "Räumt dir ein Girokonto ab Start einen Dispo ein, den du abschalten kannst, zählen die Halal-Merkmale 10 % weniger.",
-    `Die Liste steht in drei Gruppen: zuerst alle ${depot ? "Depots" : "Konten"}, bei denen wir beim Anbieter geprüft haben, dass dein Guthaben ohne Zinsen liegt oder sich der Zins abschalten lässt, danach alle, bei denen der Anbieter dazu nichts schreibt („Offen“), ganz hinten, wer Zinsen zahlt, die sich nicht abschalten lassen. In jeder Gruppe zählt die Note, die du siehst.`,
-    depot ? "Bei gleicher angezeigter Note steht zuerst das Depot mit dem größeren Halal-Teil." : "Bei gleicher angezeigter Note entscheidet die genaue Note.",
+    `Die Liste steht in drei Gruppen: zuerst alle ${depot ? "Depots" : "Konten"}, bei denen wir beim Anbieter geprüft haben, dass dein Guthaben ohne Zinsen liegt oder sich der Zins abschalten lässt, danach alle, bei denen der Anbieter dazu nichts schreibt („Offen“), ganz hinten, wer Zinsen zahlt, die sich nicht abschalten lassen. In jeder Gruppe zählt ${depot ? "die genaue Note" : "die Note, die du siehst"}.`,
+    depot ? "" : "Bei gleicher angezeigter Note entscheidet die genaue Note.",
     "Was nicht beim Anbieter geprüft ist, zählt 0 Punkte und wird nie geschätzt.",
     depot ? "Platz 1 bekommt nur ein Depot ohne Zinsen ab Start." : "Platz 1 bekommt nur ein Girokonto, das ohne Zinsen, ohne Dispo und ohne Kartenkredit startet.",
     UNABHAENGIG_SATZ,
-  ].join(" ");
+  ]
+    .filter(Boolean)
+    .join(" ");
 };
 
 /**

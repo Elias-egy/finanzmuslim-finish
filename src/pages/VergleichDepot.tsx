@@ -35,7 +35,7 @@ const SEO_TEXT = `Halal Depot Vergleich 2026: ${depotAnzeige.length} Depots gepr
 const ReihenfolgeSatz = () => (
   <>
     {sortiertSatz("Depot")}{" "}
-    <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
+    <Link to="/vergleiche/methodik#tabelle-depot" className="font-semibold text-primary hover:underline">
       So bewerten wir
     </Link>
   </>

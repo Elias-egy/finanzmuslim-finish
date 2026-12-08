@@ -52,7 +52,8 @@ export const WECHSEL_UNTERLAGEN: Record<string, WechselUnterlagen> = {
         url: "https://konto.flatex.de/formularcenter/public/1300002.pdf",
       },
     ],
-    kreditVerzicht: true,
+    // VG27: flatex richtet seit der Mail vom 03.12.2026 keinen Kredit mehr automatisch ein, darum kein Verzichtstext mehr (Elias VG26-02).
+    kreditVerzicht: false,
   },
   "smartbroker-plus-depot": {
     kurzname: "smartbroker",

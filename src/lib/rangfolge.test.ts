@@ -90,8 +90,10 @@ const screener = (id: string, werte: RohAnbieter["werte"] = {}): RohAnbieter => 
 });
 
 // Die Rechnungen von Hand prüfen Halal- und Kosten-Teil; Regel 8 (kein Kriterium „beliebt“ mehr, seit 25.11.2026) prüft ein eigener Block unten.
+// Rechenkern von vor Release 2 (`alterKern`): Elias' Gewichte aus Release 2 (08.12.2026, SEO115-16) gelten im Depot-Vergleich Deutschland und stehen in
+// `src/lib/depotMethodik.test.ts`. Länderlisten und Edelmetall rechnen weiter mit diesem Kern.
 const rDepot = (liste: RohAnbieter[], offeneAnfragen?: ReadonlySet<string>) =>
-  rangfolge(liste, "depot", { finanzMax: MAX_DEPOT, offeneAnfragen });
+  rangfolge(liste, "depot", { finanzMax: MAX_DEPOT, offeneAnfragen, alterKern: true });
 const rGiro = (liste: RohAnbieter[], offeneAnfragen?: ReadonlySet<string>) =>
   rangfolge(liste, "girokonto", { finanzMax: MAX_GIRO, offeneAnfragen });
 const rKrypto = (liste: RohAnbieter[], offeneAnfragen?: ReadonlySet<string>) =>
@@ -115,7 +117,7 @@ const stufenAufsteigend = (kategorie: RangKategorie, r: Rangliste) =>
   r.gerankt.slice(1).forEach((x, i) => expect(stufe(kategorie, x.anbieter), x.anbieter.id).toBeGreaterThanOrEqual(stufe(kategorie, r.gerankt[i].anbieter)));
 
 /**
- * Regel 20 (07.12.2026): Die Reihenfolge ist die der Formel. Jedes Paar hintereinander steht in der Ordnung von `vorrang` (Stufe, angezeigte Note),
+ * Regel 20 (07.12.2026): Die Reihenfolge ist die der Formel. Außer im Depot-Vergleich (Regel 22) steht jedes Paar hintereinander in der Ordnung von `vorrang` (Stufe, angezeigte Note),
  * dann `depotGleichstand` (Halal-Teil, Zahl der Halal-ETFs), dann der genauen Note. Platz 1 darf vorgezogen sein (Regel 6), darum beginnt der Vergleich
  * hinter Platz 1. Kein Anbietername steht hier, nur die Rechnung.
  */
@@ -123,6 +125,13 @@ const nachFormelGeordnet = (kategorie: RangKategorie, r: Rangliste) =>
   r.gerankt.slice(1).forEach((x, i) => {
     if (i === 0) return;
     const p = r.gerankt[i];
+    // Release 2 (08.12.2026, Regel 22): Im Depot-Vergleich Deutschland und im ETF-Sparplan steht erst die Stufe, dann die genaue, ungekappte Note; sonst nichts entscheidet.
+    if (kategorie === "depot") {
+      const s = stufe(kategorie, p.anbieter) - stufe(kategorie, x.anbieter);
+      expect(s, `${p.anbieter.id} vor ${x.anbieter.id}: Stufe`).toBeLessThanOrEqual(0);
+      if (s === 0) expect(x.noteExakt, `${p.anbieter.id} vor ${x.anbieter.id}: genaue Note`).toBeLessThanOrEqual(p.noteExakt + 1e-9);
+      return;
+    }
     const v = vorrang(kategorie, p, x);
     expect(v, `${p.anbieter.id} vor ${x.anbieter.id}: Stufe und angezeigte Note`).toBeLessThanOrEqual(0);
     if (v !== 0) return;
@@ -378,7 +387,7 @@ describe("rangfolge: Kosten wie finanzNote", () => {
 
 describe("Regel 21, Methodik 2: Depot zählt nur, was Geld kostet (Elias, 07.12.2026, SEO115-14)", () => {
   const max = { depotgebuehr: 16, orderPauschal: 6, app: 5, handelsplaetze: 2, kundenservice: 5 };
-  const r = (liste: RohAnbieter[], kategorie: RangKategorie = "depot") => rangfolge(liste, kategorie, { finanzMax: max });
+  const r = (liste: RohAnbieter[], kategorie: RangKategorie = "depot") => rangfolge(liste, kategorie, { finanzMax: max, alterKern: true });
 
   it("rechnet App-Bewertung, Handelsplätze und Service nicht in die Kosten", () => {
     expect(Object.keys(nurKosten(DEPOT_FINANZ_MAX)).sort()).toEqual([...KOSTEN_MERKMALE_DEPOT].sort());
@@ -737,9 +746,8 @@ describe("rangfolge: Der Partnerlink zählt nicht für den Platz (Regel 20, Elia
 
   it("echte Daten: Die Nummer 1 in Depot, Girokonto und Krypto kommt aus der Formel, mit oder ohne Partnerlink", () => {
     const eins = (liste: RohAnbieter[], kategorie: RangKategorie) => nummerEins(rangfolge(liste, kategorie));
-    // Nach Formel stehen Trading 212 (Depot, seit Methodik 2) und norisbank (Girokonto) vorn, Krypto steht Finst vorn (Sicherheit nach Anbieter-Beleg: App-Bestätigung, 50 statt 25 Punkte, 07.12.2026), vorher Bitvavo: Vault data/seo/seo115/rangfolge-vorher-nachher.md.
-    // Methodik 2 (Regel 21, 07.12.2026): Kosten nur aus Gebühren und Steuer, danach Trading 212 vorn (Vault data/seo/seo115/methodik-2.md).
-    expect(ids(eins(brokerVergleich, "depot"))).toEqual(["trading-212-depot"]);
+    // Nach Formel bleiben S Broker (Depot) und norisbank (Girokonto) vorn, Krypto steht Finst vorn (Sicherheit nach Anbieter-Beleg: App-Bestätigung, 50 statt 25 Punkte, 07.12.2026), vorher Bitvavo: Vault data/seo/seo115/rangfolge-vorher-nachher.md.
+    expect(ids(eins(brokerVergleich, "depot"))).toEqual(["s-broker-direkt-depot"]); // 08.12.2026: genaue Note nach Elias' Gewichten (Release 2), S Broker 4,65 vor flatex 4,63
     expect(ids(eins(girokontoVergleich, "girokonto"))).toEqual(["norisbank-top-girokonto"]);
     expect(ids(eins(kryptoVergleich, "krypto"))).toEqual(["finst-standard"]);
     for (const [liste, kategorie] of [[brokerVergleich, "depot"], [girokontoVergleich, "girokonto"], [kryptoVergleich, "krypto"]] as const) {
@@ -896,17 +904,20 @@ describe("rangfolge: echte Daten", () => {
 describe("automatischer Kredit im Depot (Elias, 12.10.2026; ohne Abzug seit 07.11.2026; Platz 1 frei seit 15.11.2026)", () => {
   const flatex = () => brokerVergleich.find((a) => a.id === "flatex-depot")!;
 
-  it("zieht seit 24.11.2026 ein Zehntel vom Halal-Teil ab und sperrt Platz 1 im Depot weiter nicht (Regel 12, Elias VG5-01: „Flatex … mit dem Dispo 10 Prozent nur runternehmen, dass er ungefähr auf 3 bis 4 kommt“)", () => {
+  it("zieht für flatex keinen Abzug mehr ab (Kredit-Faktor 0,9 bleibt für andere Depots mit Kredit ab Start), Platz 1 im Depot ist nie gesperrt (Regel 12, Elias VG5-01: „Flatex … mit dem Dispo 10 Prozent nur runternehmen, dass er ungefähr auf 3 bis 4 kommt“)", () => {
     const r = rangfolge(brokerVergleich, "depot");
     const mit = r.gerankt.find((b) => b.anbieter.id === "flatex-depot")!;
-    expect(flatex().werte.kreditAbStart).toBe("teils");
+    // 08.12.2026 (flatex-Mail 03.12.2026, Elias 07.11. „flatex ohne Kredit-Abzug“): flatex richtet keinen Kredit mehr automatisch ein, kreditAbStart „gut“, kein Abzug.
+    expect(flatex().werte.kreditAbStart).toBe("gut");
     expect(FAKTOR_KREDIT).toBe(0.9);
-    expect(mit.kredit).toBe(true);
+    expect(mit.kredit).toBe(false);
     expect(mit.uneingeschraenkt).toBe(true);
-    expect(mit.halal).toBeCloseTo(mit.halalVorKredit * 0.9, 1);
-    // Regel 20 (07.12.2026): Der Platz folgt der Formel, kein fester Platz 3 mehr.
+    expect(mit.halal).toBe(mit.halalVorKredit);
+    // Regel 20 (07.12.2026): Der Platz folgt der Formel; ohne Abzug führt flatex.
     nachFormelGeordnet("depot", r);
-    expect(ids(nummerEins(r))).toEqual(["trading-212-depot"]);
+    // Release 2: S Broker 4,65 liegt mit der genauen Note vor flatex 4,63, flatex steht auf Platz 2.
+    expect(ids(nummerEins(r))).toEqual(["s-broker-direkt-depot"]);
+    expect(r.gerankt[1].anbieter.id).toBe("flatex-depot");
   });
 
   it("sperrt Platz 1 nur noch im Edelmetall-Vergleich", () => {
@@ -1009,8 +1020,8 @@ describe("Regel 7 und 8: angezeigte Note, Halal und Kosten je zur Hälfte, kein 
     const mitLink = depot("mit-link", {}, { link: "/out/smartbroker" });
     const ohneLink = depot("ohne-link");
     for (const kategorie of ["depot", "edelmetall"] as const) {
-      const a = rangfolge([mitLink], kategorie, { finanzMax: MAX_DEPOT }).gerankt[0];
-      const b = rangfolge([ohneLink], kategorie, { finanzMax: MAX_DEPOT }).gerankt[0];
+      const a = rangfolge([mitLink], kategorie, { finanzMax: MAX_DEPOT, alterKern: true }).gerankt[0];
+      const b = rangfolge([ohneLink], kategorie, { finanzMax: MAX_DEPOT, alterKern: true }).gerankt[0];
       expect(a.note, kategorie).toBe(b.note);
       // Regel 20: kein Deckel mehr im Edelmetall, die angezeigte Note ist die gerechnete.
       expect(a.note, kategorie).toBe(5);
@@ -1049,7 +1060,7 @@ describe("Regel 7 und 8: angezeigte Note, Halal und Kosten je zur Hälfte, kein 
   it("eine Nummer 1 im Depot: kein zweiter Kasten, weil flatex und BBBank mit 22 von 22 gleichauf die meisten Halal-Anlagen haben", () => {
     const sieger = siegerDerSeite(depotAnzeige, "depot", DEPOT_FINANZ_MAX);
     const r = rangfolge(depotAnzeige, "depot", { finanzMax: DEPOT_FINANZ_MAX });
-    expect(sieger?.id).toBe("trading-212-depot");
+    expect(sieger?.id).toBe("s-broker-direkt-depot"); // 08.12.2026: genaue Note nach Elias' Gewichten (Release 2)
     expect(meisteHalalVon(depotAnzeige, DEPOT_ZEILEN, new Set(r.gerankt.map((b) => b.anbieter.id)), sieger?.id)).toBeNull();
   });
 });

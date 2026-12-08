@@ -28,7 +28,7 @@ import { euroText, orderText, sparplanPasstZuReihe, sparplanWasPasst, sparrateAb
 const ReihenfolgeSatz = ({ was }: { was?: "Depot" | "Girokonto" | "Sparplan" }) => (
   <>
     {sortiertSatz(was)}{" "}
-    <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
+    <Link to={`/vergleiche/methodik#tabelle-${was === "Sparplan" ? "etf-sparplan" : was === "Girokonto" ? "girokonto" : "depot"}`} className="font-semibold text-primary hover:underline">
       So bewerten wir
     </Link>
   </>

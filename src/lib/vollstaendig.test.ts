@@ -16,6 +16,7 @@ import {
   steuerAnzeige,
 } from "@/data/vergleichAnzeige";
 import { rangfolge, STUFEN_ALLE_REIN, unbelegteWerte, type RangKategorie } from "@/lib/rangfolge";
+import { AUS_DEM_DEPOT_VERGLEICH } from "@/data/anzeige/depot";
 import { luecken, NUR_VOLLSTAENDIG, zeigbar } from "@/lib/vollstaendig";
 
 /**
@@ -24,7 +25,8 @@ import { luecken, NUR_VOLLSTAENDIG, zeigbar } from "@/lib/vollstaendig";
  * wer belegt wird, steht von selbst wieder da.
  */
 const VERGLEICHE: Array<[string, RangKategorie, RohAnbieter[], RohAnbieter[], VergleichsZeile[]]> = [
-  ["Depot", "depot", brokerVergleich, depotAnzeige, DEPOT_ZEILEN],
+  // Trading 212 steht nicht mehr im Depot-Vergleich Deutschland (Release 2, 08.12.2026), die Daten bleiben.
+  ["Depot", "depot", brokerVergleich.filter((a) => !AUS_DEM_DEPOT_VERGLEICH.includes(a.id)), depotAnzeige, DEPOT_ZEILEN],
   ["Edelmetalle", "edelmetall", edelmetallVergleich, edelmetallAnzeige, EDELMETALL_ZEILEN],
   ["Girokonto", "girokonto", girokontoVergleich, girokontoAnzeige, GIRO_ZEILEN],
   ["Krypto", "krypto", kryptoVergleich, kryptoAnzeige, KRYPTO_ZEILEN],
@@ -91,8 +93,8 @@ describe("Nur vollständig Belegtes steht im Vergleich", () => {
     const sp = baueSpalten([tp], DEPOT_ZEILEN, "depot")[0];
     for (const key of ["zinsfreiAbStart", "halalEtfsFonds", "halalSukuk", "halalEdelmetalle"]) expect(sp.werte[key].text, key).toBe(OFFEN);
     expect(sp.werte.zinsfreiAbStart.status).toBe("unbekannt");
-    // Kein Urteil: Kosten stehen weiter da, der Halal-Teil der Anlagen zählt nichts. Belegt bleibt nur Royal Mint Gold (Regel 12): 5 × 2 / 36 = 0,28.
-    expect(rangfolge([tp], "depot").gerankt[0]).toMatchObject({ halal: 0.28, uneingeschraenkt: false });
+    // Kein Urteil: Kosten stehen weiter da, der Halal-Teil der Anlagen zählt nichts. Belegt bleibt nur Royal Mint Gold (Release 2, Regel 22): 5 × 1,75 / 23,75 = 0,37.
+    expect(rangfolge([tp], "depot").gerankt[0]).toMatchObject({ halal: 0.37, uneingeschraenkt: false });
   });
 
   it("Krypto: wer belegt wird, erscheint von selbst wieder", () => {

@@ -48,7 +48,7 @@ const MIT_PARTNER = geschaeftskontoAnzeige.some((a) => a.link);
 const ReihenfolgeSatz = () => (
   <>
     {sortiertSatzGeschaeft()}{" "}
-    <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
+    <Link to="/vergleiche/methodik#tabelle-geschaeftskonto" className="font-semibold text-primary hover:underline">
       So bewerten wir
     </Link>
   </>
@@ -66,7 +66,7 @@ const Reihenfolge = () => (
       das noch offen ist, ganz hinten, wer Zinsen zahlt. In jeder Gruppe zählen Halal-Merkmale (Zinsen, Dispo, Karte ohne Kredit) und Kosten
       (Kontoführung, Buchungen, Bargeld, Karte, Unterkonten, Buchhaltung, Einlagensicherung) je zur Hälfte. Dazu kommen 0,5 Punkte Halal-Extra
       für ein Halal-Angebot, das es höchstens bei zwei Anbietern gibt, heute die KT Bank mit Islamic Banking.{" "}
-      <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
+      <Link to="/vergleiche/methodik#tabelle-geschaeftskonto" className="font-semibold text-primary hover:underline">
         So bewerten wir
       </Link>
     </p>

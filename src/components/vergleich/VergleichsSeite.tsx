@@ -78,6 +78,17 @@ export const registerKarten = (...pfade: string[]): Array<{ to: string; name: st
 
 const MIT_ASSISTENT = ["/vergleich/krypto"];
 
+/** Jeder Vergleich verlinkt auf seine Punkte-Tabelle in der Methodik (Release 2, 08.12.2026): Adresse der Methodik-Seite mit dem Anker der Tabelle. */
+const METHODIK_TABELLE: Record<string, string> = {
+  "/vergleich/depot": "#tabelle-depot",
+  "/vergleich/etf-sparplan": "#tabelle-etf-sparplan",
+  "/vergleich/edelmetalle": "#tabelle-edelmetalle",
+  "/vergleich/girokonto": "#tabelle-girokonto",
+  "/vergleich/geschaeftskonto": "#tabelle-geschaeftskonto",
+  "/vergleich/krypto": "#tabelle-krypto",
+};
+const methodikLink = (pfad: string): string => `/vergleiche/methodik${METHODIK_TABELLE[pfad] ?? ""}`;
+
 /**
  * Die gemeinsame Vorlage aller Vergleichsseiten.
  *
@@ -722,7 +733,7 @@ export const VergleichsSeite = ({
           {land === "de" && (
           <p className="mt-5 text-[15px]">
             <Link
-              to="/vergleiche/methodik"
+              to={methodikLink(pfad)}
               className="font-semibold text-primary hover:underline"
             >
               So entsteht die Bewertung
@@ -799,7 +810,7 @@ export const VergleichsSeite = ({
           {land === "de" && (
             <>
               {" "}
-              <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
+              <Link to={methodikLink(pfad)} className="font-semibold text-primary hover:underline">
                 So bewerten wir
               </Link>
             </>
