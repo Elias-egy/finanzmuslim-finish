@@ -92,7 +92,6 @@ const Erbe = lazy(() => import("./pages/wissen/Erbe.tsx"));
 const Inflationsrechner = lazy(() => import("./pages/Inflationsrechner.tsx"));
 const Bereinigungsrechner = lazy(() => import("./pages/Bereinigungsrechner.tsx"));
 const Auswanderungsrechner = lazy(() => import("./pages/Auswanderungsrechner.tsx"));
-const Kreditkostenrechner = lazy(() => import("./pages/Kreditkostenrechner.tsx"));
 const Budgetrechner = lazy(() => import("./pages/Budgetrechner.tsx"));
 const Sparzielrechner = lazy(() => import("./pages/Sparzielrechner.tsx"));
 const RatenzahlungHaram = lazy(() => import("./pages/wissen/RatenzahlungHaram.tsx"));
@@ -194,7 +193,8 @@ const App = () => (
             <Route path="/inflationsrechner" element={<Inflationsrechner />} />
             <Route path="/bereinigungsrechner" element={<Bereinigungsrechner />} />
             <Route path="/auswanderungsrechner" element={<Auswanderungsrechner />} />
-            <Route path="/kreditkostenrechner" element={<Kreditkostenrechner />} />
+            {/* SEO117 R4 (08.12.2026, Elias: nichts bauen, was Haram voraussetzt): der Kreditkostenrechner ist weg, die Adresse leitet auf /sparzielrechner. */}
+            <Route path="/kreditkostenrechner" element={<AlteAdresse />} />
             <Route path="/budgetrechner" element={<Budgetrechner />} />
             <Route path="/sparzielrechner" element={<Sparzielrechner />} />
             <Route path="/zakat-rechner" element={<Zakatrechner />} />

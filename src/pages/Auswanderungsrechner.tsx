@@ -4,6 +4,7 @@ import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import { Link } from "react-router-dom";
 import { alleQuellen } from "@/data/auswandern";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /auswanderungsrechner
@@ -177,11 +178,11 @@ const Auswanderungsrechner = () => (
               </Link>
               , und wie die Zakat auf ein Depot gerechnet wird, in{" "}
               <Link to="/blog/zakat-auf-aktien-etf-krypto" className="text-primary hover:underline">
-                Zakat auf Aktien, ETFs und Krypto: So rechnest du
+                {beitragName("/blog/zakat-auf-aktien-etf-krypto")}
               </Link>
               . Wie du neu anlegst, steht in{" "}
               <Link to="/blog/halal-investieren" className="text-primary hover:underline">
-                Halal investieren: der komplette Guide für Anfänger
+                {beitragName("/blog/halal-investieren")}
               </Link>
               .{" "}
               {/* SEO106 (Linkplan): Zubringer für den Depot- und den Girokonto-Vergleich. K-Korr4 (Prüfung 5, S8): Grammatik („findest du unter Die besten …“). */}

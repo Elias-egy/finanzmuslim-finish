@@ -3,6 +3,7 @@ import RechnerSeite from "@/components/RechnerSeite";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import { Link } from "react-router-dom";
 import { sparquote } from "@/data/rechnerQuellen";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /budgetrechner
@@ -114,9 +115,7 @@ const Budgetrechner = () => (
                 Halal Girokonto Vergleich
               </Link>
               . Wer Schulden hat, findet die Reihenfolge in{" "}
-              <Link to="/blog/dispo-und-schulden" className="text-primary hover:underline">
-                Dispo kündigen: Die zwei Wege aus dem Minus
-              </Link>
+              <Link to="/blog/dispo-und-schulden" className="text-primary hover:underline">{beitragName("/blog/dispo-und-schulden")}</Link>
               .
             </p>
           </div>

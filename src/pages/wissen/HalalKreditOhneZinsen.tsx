@@ -656,12 +656,6 @@ const HalalKreditOhneZinsen = () => (
           <p>Das ist ein zertifizierter Halal ETF, also ein Fonds, der viele Firmen auf einmal kauft.</p>
         </Fliesstext>
         <Rechner />
-        <Fliesstext>
-          <p>
-            Läuft bei dir schon ein Kredit? Der <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> nimmt deinen eigenen Zins und deine Laufzeit und zeigt, was dich der Kredit bis zur letzten Rate
-            kostet.
-          </p>
-        </Fliesstext>
       </section>
 
       <section>
@@ -776,8 +770,8 @@ const HalalKreditOhneZinsen = () => (
         <H2 id={H.schon.id}>{H.schon.text}</H2>
         <Fliesstext>
           <p>
-            Nimm keinen neuen dazu, und sprich mit einem Gelehrten über deinen Weg raus. Jeder Euro, den du früher zurückzahlst, spart dir Zinsen. Was dich dein Kredit kostet, rechnet der{" "}
-            <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> aus.
+            Nimm keinen neuen dazu, und sprich mit einem Gelehrten über deinen Weg raus. Jeder Euro, den du früher zurückzahlst, spart dir Zinsen. Wie schnell du das Geld für die Rückzahlung zusammen hast, rechnet der{" "}
+            <TL to="/sparzielrechner">Sparrechner</TL> aus.
           </p>
           <p>
             Wie du aus dem Minus am Konto kommst, steht unter <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>. Wie du aus Schulden rauskommst, zeige ich dir im Video.

@@ -331,7 +331,6 @@ const rechnerKarten: DokKarte[] = (
     ["rendite", "Renditerechner", "/renditerechner", "So wächst dein Vermögen mit Aktien, Sukuk, Gold und Silber."],
     ["auswandern", "Auswanderungsrechner", "/auswanderungsrechner", "Sieh, wie weit dein Netto in der Türkei, in Dubai oder in Saudi-Arabien reicht."],
     ["budget", "Budgetrechner", "/budgetrechner", "Sieh, wohin dein Netto geht und was übrig bleibt."],
-    ["zinskosten", "Kreditkostenrechner", "/kreditkostenrechner", "Sieh, was ein Kredit über die Laufzeit an Zinsen kostet."],
     ["sparziel", "Sparzielrechner", "/sparzielrechner", "Rechne aus, wann du dein Sparziel erreichst."],
     ["inflation", "Inflationsrechner", "/inflationsrechner", "Sieh, wie viel Kaufkraft dein Geld verliert."],
   ] as const

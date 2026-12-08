@@ -2,6 +2,7 @@ import SparzielRechner from "@/components/SparzielRechner";
 import RechnerSeite from "@/components/RechnerSeite";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import { Link } from "react-router-dom";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /sparzielrechner
@@ -95,11 +96,11 @@ const Sparzielrechner = () => (
               {/* SEO106 (Linkplan): Zubringer für Haus und Auto, die der Rechner im Title nennt. */}
               Wie du ohne Kredit ans Ziel kommst, steht in den Beiträgen{" "}
               <Link to="/blog/haus-kaufen-ohne-zinsen" className="text-primary hover:underline">
-                Haus kaufen ohne Zinsen: Islamische Baufinanzierung 2026
+                {beitragName("/blog/haus-kaufen-ohne-zinsen")}
               </Link>{" "}
               und{" "}
               <Link to="/blog/auto-kaufen-ohne-zinsen" className="text-primary hover:underline">
-                Auto kaufen ohne Zinsen halal? Halal Auto finanzieren 2026
+                {beitragName("/blog/auto-kaufen-ohne-zinsen")}
               </Link>
               .
             </p>
@@ -118,7 +119,7 @@ const Sparzielrechner = () => (
               </Link>
               , wie ein Konto ohne Zinsen geht, in{" "}
               <Link to="/blog/girokonto-ohne-zinsen" className="text-primary hover:underline">
-                Girokonto ohne Zinsen: Was du in zehn Minuten umstellst
+                {beitragName("/blog/girokonto-ohne-zinsen")}
               </Link>
               .{" "}
               {/* SEO106 (Linkplan): Zubringer für den Girokonto- und den ETF-Sparplan-Vergleich. K-Korr4 (Prüfung 5, S8): Grammatik („findest du unter Girokonten …“). */}
@@ -178,7 +179,6 @@ const Sparzielrechner = () => (
       }
       weitereRechner={[
         { name: "Budgetrechner", desc: "wie viel im Monat wirklich frei ist.", to: "/budgetrechner" },
-        { name: "Kreditkostenrechner", desc: "was der Kredit statt des Sparens kosten würde.", to: "/kreditkostenrechner" },
         { name: "Zakat Rechner", desc: "was einmal im Jahr auf das Ersparte fällt.", to: "/zakat-rechner" },
       ]}
     >

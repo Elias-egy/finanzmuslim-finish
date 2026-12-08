@@ -568,8 +568,7 @@ const AutoKaufenOhneZinsen = () => (
           </ol>
           <p>Keine Bankfinanzierung, auch nicht mit 0 % über die Bank. Keine Halal-Finanzierung ohne Zertifikat einer anerkannten Stelle.</p>
           <p>
-            Wann du den Kaufpreis zusammen hast, zeigt dir der <TL to="/sparzielrechner">Sparrechner</TL>. Was ein Autokredit an Zinsen kostet, rechnet der{" "}
-            <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> aus.
+            Wann du den Kaufpreis ohne Kredit bar zahlen kannst, rechnet dir der <TL to="/sparzielrechner">Sparrechner</TL> aus.
           </p>
           <p>
             Prüf auch den Vertrag, den du im Autohaus bekommst: Der <TL to="/vorlagen/vertrags-ampel/voll-6kd2">Halal Vertrags-Check</TL> ordnet Kredit, Ratenkauf und Leasing ein.

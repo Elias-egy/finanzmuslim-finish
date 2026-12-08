@@ -31,7 +31,6 @@ import Renditerechner from "./Renditerechner";
 import Inflationsrechner from "./Inflationsrechner";
 import Bereinigungsrechner from "./Bereinigungsrechner";
 import Auswanderungsrechner from "./Auswanderungsrechner";
-import Kreditkostenrechner from "./Kreditkostenrechner";
 import Budgetrechner from "./Budgetrechner";
 import Sparzielrechner from "./Sparzielrechner";
 import NorisbankErfahrungen from "./blog/NorisbankErfahrungen";
@@ -70,7 +69,6 @@ const UNBERUEHRT = new Set([
   "/blog/s-broker-vs-trade-republic",
   "/zakat-rechner",
   "/inflationsrechner",
-  "/kreditkostenrechner",
   // SEO106 K4: Zinsen im Islam und Sukuk tragen jetzt die Ersatzvariante aus titel-bau.md und werden mitgeprüft.
 ]);
 
@@ -112,7 +110,6 @@ const SEITEN: [string, () => JSX.Element][] = [
   ["/inflationsrechner", Inflationsrechner],
   ["/bereinigungsrechner", Bereinigungsrechner],
   ["/auswanderungsrechner", Auswanderungsrechner],
-  ["/kreditkostenrechner", Kreditkostenrechner],
   ["/budgetrechner", Budgetrechner],
   ["/sparzielrechner", Sparzielrechner],
 ];
@@ -136,8 +133,8 @@ describe("Titel ohne festen Zusatz „für Muslime“ (SEO106 K-Titel, titel.tsv
     document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
   });
 
-  it("39 Seiten aus titel.tsv, Plan v3 und den sechs neuen Beiträgen der Nacht sind geprüft, die Ausnahmen stehen alle in der Liste", () => {
-    expect(SEITEN.length).toBe(39);
+  it("38 Seiten aus titel.tsv, Plan v3 und den sechs neuen Beiträgen der Nacht sind geprüft, die Ausnahmen stehen alle in der Liste", () => {
+    expect(SEITEN.length).toBe(38);
     for (const pfad of BEHAELT_FUER_MUSLIME) expect(SEITEN.some(([p]) => p === pfad), pfad).toBe(true);
   });
 

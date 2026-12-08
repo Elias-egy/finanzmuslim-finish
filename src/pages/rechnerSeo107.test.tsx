@@ -5,22 +5,11 @@ import Sparzielrechner from "@/pages/Sparzielrechner";
 import Budgetrechner from "@/pages/Budgetrechner";
 import Renditerechner from "@/pages/Renditerechner";
 import Inflationsrechner from "@/pages/Inflationsrechner";
-import Kreditkostenrechner from "@/pages/Kreditkostenrechner";
 import Bereinigungsrechner from "@/pages/Bereinigungsrechner";
 import Rechner from "@/pages/Rechner";
-import { TITEL as REINIGEN_TITEL } from "@/pages/wissen/ErtraegeReinigen";
-import { TITLE_TAG as ZINSEN_TITEL } from "@/pages/wissen/ZinsenImIslam";
-import { TITEL as NISAB_TITEL } from "@/pages/wissen/Nisab";
-import { TITLE_TAG as GOLD_TITEL } from "@/pages/wissen/HalalGoldKaufen";
 import Auswanderungsrechner from "@/pages/Auswanderungsrechner";
-import { TITLE_TAG as ZAKAT_AKTIEN_TITEL } from "@/pages/wissen/ZakatAufAktienEtfKrypto";
-import { TITLE_TAG as SUKUK_TITEL } from "@/pages/wissen/Sukuk";
-import { TITLE_TAG as HALAL_INVESTIEREN_TITEL } from "@/pages/blog/HalalInvestieren";
-import { TITLE_TAG as DISPO_TITEL } from "@/pages/wissen/DispoUndSchulden";
-// SEO117 R2: Title-Tag und H1 sind getrennt; Links tragen den Namen der Seite (H1, Register), nicht den Title-Tag.
-import { TITEL as HAUS_TITEL } from "@/pages/wissen/HausKaufenOhneZinsen";
-import { TITLE_TAG as AUTO_TITEL } from "@/pages/wissen/AutoKaufenOhneZinsen";
-import { TITLE_TAG as GIRO_TITEL } from "@/pages/wissen/GirokontoOhneZinsen";
+// SEO117 R2/R4: Title-Tag und H1 sind getrennt; Links tragen den Namen der Seite aus dem Register (beitragName), nicht den Title-Tag und keinen festen Text.
+import { beitragName } from "@/data/wissenBeitraege";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 /* SEO107 (R1, 06.12.2026): Suchteil der Rechner-Seiten. Je Seite: Title (Hauptwort vorn, höchstens 60 Zeichen), eine H1, Meta 150 bis 160 Zeichen,
@@ -57,9 +46,9 @@ const FAELLE: Fall[] = [
     links: [
       ["/vergleich/etf-sparplan", ANKER_VERGLEICH["/vergleich/etf-sparplan"]],
       ["/vergleich/girokonto", ANKER_VERGLEICH["/vergleich/girokonto"]],
-      ["/blog/haus-kaufen-ohne-zinsen", HAUS_TITEL],
-      ["/blog/auto-kaufen-ohne-zinsen", AUTO_TITEL],
-      ["/blog/girokonto-ohne-zinsen", GIRO_TITEL],
+      ["/blog/haus-kaufen-ohne-zinsen", beitragName("/blog/haus-kaufen-ohne-zinsen")],
+      ["/blog/auto-kaufen-ohne-zinsen", beitragName("/blog/auto-kaufen-ohne-zinsen")],
+      ["/blog/girokonto-ohne-zinsen", beitragName("/blog/girokonto-ohne-zinsen")],
     ],
     faq: true,
   },
@@ -76,7 +65,7 @@ const FAELLE: Fall[] = [
     ],
     links: [
       ["/vergleich/girokonto", ANKER_VERGLEICH["/vergleich/girokonto"]],
-      ["/blog/dispo-und-schulden", DISPO_TITEL],
+      ["/blog/dispo-und-schulden", beitragName("/blog/dispo-und-schulden")],
       ["/sparzielrechner", "Sparzielrechner"],
     ],
     faq: true,
@@ -94,8 +83,8 @@ const FAELLE: Fall[] = [
     ],
     links: [
       ["/vergleich/etf-sparplan", ANKER_VERGLEICH["/vergleich/etf-sparplan"]],
-      ["/blog/halal-investieren", HALAL_INVESTIEREN_TITEL],
-      ["/blog/sukuk", SUKUK_TITEL],
+      ["/blog/halal-investieren", beitragName("/blog/halal-investieren")],
+      ["/blog/sukuk", beitragName("/blog/sukuk")],
       ["/vergleich/depot", "Depot-Vergleich"],
     ],
     faq: true,
@@ -114,8 +103,8 @@ const FAELLE: Fall[] = [
     links: [
       ["/vergleich/depot", ANKER_VERGLEICH["/vergleich/depot"]],
       ["/vergleich/girokonto", ANKER_VERGLEICH["/vergleich/girokonto"]],
-      ["/blog/zakat-auf-aktien-etf-krypto", ZAKAT_AKTIEN_TITEL],
-      ["/blog/halal-investieren", HALAL_INVESTIEREN_TITEL],
+      ["/blog/zakat-auf-aktien-etf-krypto", beitragName("/blog/zakat-auf-aktien-etf-krypto")],
+      ["/blog/halal-investieren", beitragName("/blog/halal-investieren")],
     ],
     faq: true,
   },
@@ -129,23 +118,8 @@ const FAELLE: Fall[] = [
     links: [
       ["/vergleich/edelmetalle", ANKER_VERGLEICH["/vergleich/edelmetalle"]],
       ["/vergleich/depot", ANKER_VERGLEICH["/vergleich/depot"]],
-      ["/blog/halal-gold-kaufen", GOLD_TITEL],
-      ["/blog/sukuk", SUKUK_TITEL],
-    ],
-    faq: true,
-  },
-  {
-    pfad: "/kreditkostenrechner",
-    Seite: Kreditkostenrechner,
-    titleBeginn: "Kreditkostenrechner 2026",
-    h1: "Kreditkostenrechner",
-    imAntwortAbsatz: ["Kreditkostenrechner", "Zinsen"],
-    frageH2: [],
-    links: [
-      ["/vergleich/girokonto", ANKER_VERGLEICH["/vergleich/girokonto"]],
-      ["/blog/zinsen-im-islam", ZINSEN_TITEL],
-      ["/blog/haus-kaufen-ohne-zinsen", HAUS_TITEL],
-      ["/blog/auto-kaufen-ohne-zinsen", AUTO_TITEL],
+      ["/blog/halal-gold-kaufen", beitragName("/blog/halal-gold-kaufen")],
+      ["/blog/sukuk", beitragName("/blog/sukuk")],
     ],
     faq: true,
   },
@@ -159,7 +133,7 @@ const FAELLE: Fall[] = [
     links: [
       ["/vergleich/depot", ANKER_VERGLEICH["/vergleich/depot"]],
       ["/zakat-rechner", "Zakat Rechner"],
-      ["/blog/ertraege-reinigen", REINIGEN_TITEL],
+      ["/blog/ertraege-reinigen", beitragName("/blog/ertraege-reinigen")],
     ],
     faq: true,
   },
@@ -171,9 +145,9 @@ const FAELLE: Fall[] = [
     imAntwortAbsatz: ["Rechner", "Finanzen", "ohne Anmeldung"],
     frageH2: [],
     links: [
-      ["/blog/nisab", NISAB_TITEL],
+      ["/blog/nisab", beitragName("/blog/nisab")],
       ["/vergleich/depot", ANKER_VERGLEICH["/vergleich/depot"]],
-      ["/blog/halal-investieren", HALAL_INVESTIEREN_TITEL],
+      ["/blog/halal-investieren", beitragName("/blog/halal-investieren")],
     ],
     faq: false,
   },

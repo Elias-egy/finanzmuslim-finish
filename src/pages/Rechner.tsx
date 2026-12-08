@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Calculator, ChevronRight, Globe, Percent, PiggyBank, Sparkles, Target, TrendingDown, TrendingUp } from "lucide-react";
+import { Calculator, ChevronRight, Globe, PiggyBank, Sparkles, Target, TrendingDown, TrendingUp } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Seo from "@/components/Seo";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
@@ -10,14 +10,13 @@ import StartAnker from "@/components/StartAnker";
 /** `was`: ein Satz, was der Rechner beantwortet, aus den Beschreibungen der Rechner-Seiten (SEO106, Umbau-Karte rechner). */
 type Rechner = { name: string; icon: LucideIcon; to?: string; was?: string };
 
-/** Acht Rechner, flache Reihe. Ohne Etikett „Neu“ (VG24-02, Elias 03.12.2026: „Dieses ist neu, weil Rechner, lass dieses Neue weg“). */
+/** Sieben Rechner, flache Reihe. Ohne Etikett „Neu“ (VG24-02, Elias 03.12.2026: „Dieses ist neu, weil Rechner, lass dieses Neue weg“). */
 export const rechnerListe: Rechner[] = [
   { name: "Zakat Rechner", icon: Calculator, to: "/zakat-rechner", was: "Wie viel Zakat auf dein Vermögen fällt." },
   { name: "Bereinigungsrechner", icon: Sparkles, to: "/bereinigungsrechner", was: "Welchen Anteil deiner Erträge du weitergibst." },
   { name: "Renditerechner", icon: TrendingUp, to: "/renditerechner", was: "Wie dein Vermögen mit geprüften Anlagen wachsen kann." },
   { name: "Auswanderungsrechner", icon: Globe, to: "/auswanderungsrechner", was: "Wie weit dein Netto im Ausland reicht." },
   { name: "Budgetrechner", icon: PiggyBank, to: "/budgetrechner", was: "Wie viel im Monat wirklich frei ist." },
-  { name: "Kreditkostenrechner", icon: Percent, to: "/kreditkostenrechner", was: "Was ein Kredit über die Laufzeit an Zinsen kostet." },
   { name: "Sparzielrechner", icon: Target, to: "/sparzielrechner", was: "Wann du dein Ziel ohne Kredit erreichst." },
   { name: "Inflationsrechner", icon: TrendingDown, to: "/inflationsrechner", was: "Was dein Geld auf dem Konto in ein paar Jahren noch wert ist." },
 ];
@@ -29,7 +28,7 @@ const anzahl = rechnerListe.filter((r) => r.to).length;
    Kannibalisierung); die Übersicht verlinkt den Zakat Rechner in der ersten Kachel. */
 const ZAHL = ZAHLWORT[anzahl] ?? String(anzahl);
 const TITLE_TAG = `Rechner für deine Finanzen 2026: ${ZAHL.toLowerCase()} kostenlose Werkzeuge`;
-const META = `Rechner für deine Finanzen: ${ZAHL} kostenlose Rechner für Sparziel, Budget, Rendite, Kredit und Auswandern, gebaut für Muslime und ohne Anmeldung nutzbar.`;
+const META = `Rechner für deine Finanzen: ${ZAHL} kostenlose Rechner für Sparziel, Budget, Rendite und Auswandern, gebaut für Muslime und ohne Anmeldung sofort nutzbar.`;
 
 const Kachel = ({ name, icon: Icon, to, was }: Rechner) => {
   const inhalt = (
@@ -89,7 +88,7 @@ const Rechner = () => (
             Rechner für deine Finanzen
           </h1>
           <p className="mt-1 text-[15px] text-muted-foreground">
-            {ZAHL} kostenlose Rechner für deine Finanzen: vom Sparziel bis zur Rendite, vom Budget bis zum Kredit. Du trägst
+            {ZAHL} kostenlose Rechner für deine Finanzen: vom Sparziel bis zur Rendite, vom Budget bis zur Zakat. Du trägst
             deine Zahlen ein und siehst das Ergebnis sofort, ohne Anmeldung.
           </p>
         </header>
@@ -112,7 +111,7 @@ const Rechner = () => (
       <p className="mt-6 text-[16px] leading-relaxed text-foreground">
         Die Grenze für die Zakat steht in{" "}
         <Link to="/blog/nisab" className="font-semibold text-primary hover:underline">
-          Nisab 2026: ab welchem Vermögen Zakat fällig wird
+          {beitragName("/blog/nisab")}
         </Link>
         . Wer Zakat zahlt und an wen sie geht, steht in{" "}
         <Link to="/blog/zakat" className="font-semibold text-primary hover:underline">
@@ -124,7 +123,7 @@ const Rechner = () => (
         </Link>
         , wie du startest, steht in{" "}
         <Link to="/blog/halal-investieren" className="font-semibold text-primary hover:underline">
-          Halal investieren: der komplette Guide für Anfänger
+          {beitragName("/blog/halal-investieren")}
         </Link>
         .
       </p>

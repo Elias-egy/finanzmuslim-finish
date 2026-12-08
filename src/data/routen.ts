@@ -94,7 +94,6 @@ export const festeRouten: Route[] = [
   rechner("/inflationsrechner", "Inflationsrechner.tsx"),
   rechner("/bereinigungsrechner", "Bereinigungsrechner.tsx"),
   rechner("/auswanderungsrechner", "Auswanderungsrechner.tsx"),
-  rechner("/kreditkostenrechner", "Kreditkostenrechner.tsx"),
   rechner("/budgetrechner", "Budgetrechner.tsx"),
   rechner("/sparzielrechner", "Sparzielrechner.tsx"),
 
@@ -338,6 +337,8 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   { von: "/halal-anlagen/invesco-physical-gold-ii", nach: "/halal-anlagen/invesco-physical-gold-etc", seo: true },
   { von: "/wissen/was-ist-riba", nach: "/blog/zinsen-im-islam" },
   { von: "/reinigungsrechner", nach: "/bereinigungsrechner" },
+  // SEO117 R4 (08.12.2026, Elias: nichts bauen, was Haram voraussetzt): der Kreditkostenrechner ist weg, ohne noindex (seo: true) an den Halal-Gegenpart.
+  { von: "/kreditkostenrechner", nach: "/sparzielrechner", seo: true },
   // RN6 (15.11.2026, Elias: „Check ersetzt Quiz“): das alte Quiz führt in den Halal-Finanz-Check.
   { von: "/vergleich/start", nach: "/check?quelle=quiz" },
   // VG8-02 (25.11.2026, Elias VG8-01: „Ja, beide sollen raus, Studenten.“): Studenten- und Umrah-Konto-Vergleich sind weg,
@@ -429,6 +430,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/blog/trade-republic-depotuebertrag", grund: "Wechsel-Anleitung im Entwurf, setzt noindex (SEO99)" },
   { pfad: "/check", grund: "Halal-Finanz-Check mit Verkaufsseite vor den Fragen (RN5, RN7), setzt noindex" },
   { pfad: GESCHAEFT_CHECK_PFAD, grund: "Geschäftskonto-Check, eigene Fragerunde nur für Geschäftskonten (SEO89), setzt noindex" },
+  { pfad: "/kreditkostenrechner", grund: "Weiterleitung auf /sparzielrechner (SEO117 R4), ohne noindex" },
   { pfad: "/vergleich/girokonto/studenten", grund: "Weiterleitung auf /vergleich/girokonto (VG8-02), ohne noindex" },
   { pfad: "/vergleich/girokonto/umrah-und-urlaub", grund: "Weiterleitung auf /vergleich/girokonto (VG8-02), ohne noindex" },
   { pfad: "/vergleich/start", grund: "Weiterleitung auf /check?quelle=quiz (RN6), gehört nicht in den Index" },

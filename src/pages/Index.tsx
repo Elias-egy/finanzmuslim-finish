@@ -9,7 +9,6 @@ import {
   Coins,
   Globe,
   LineChart,
-  Percent,
   PiggyBank,
   Repeat,
   Sparkles,
@@ -61,7 +60,7 @@ const categories = [
   { label: "Krypto-Börsen", icon: Bitcoin, to: "/vergleich/krypto", handy: "max-md:hidden" },
 ];
 
-/** Acht Rechner, jeder mit eigener Seite. Kein Etikett „Neu“ (VG24-02, Elias 03.12.2026: „Sakat Rechner neu … dieses Neu kann weg“). */
+/** Sieben Rechner, jeder mit eigener Seite. Kein Etikett „Neu“ (VG24-02, Elias 03.12.2026: „Sakat Rechner neu … dieses Neu kann weg“). */
 const calculators = [
   { title: "Zakat Rechner", to: "/zakat-rechner", icon: Calculator },
   { title: "Renditerechner", to: "/renditerechner", icon: TrendingUp },
@@ -69,7 +68,6 @@ const calculators = [
   // K-Korr4 (Prüfung 5, S9): ein Name je Seite, wie Menü, H1 und /rechner; „Dividenden reinigen“ ist der Beitrag /blog/ertraege-reinigen.
   { title: "Bereinigungsrechner", to: "/bereinigungsrechner", icon: Sparkles },
   { title: "Budgetrechner", to: "/budgetrechner", icon: PiggyBank },
-  { title: "Kreditkosten\u00ADrechner", to: "/kreditkostenrechner", icon: Percent },
   { title: "Sparzielrechner", to: "/sparzielrechner", icon: Target },
   { title: "Inflationsrechner", to: "/inflationsrechner", icon: TrendingDown },
 ];

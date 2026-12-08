@@ -3,6 +3,7 @@ import RechnerSeite from "@/components/RechnerSeite";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import { Link } from "react-router-dom";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { beitragName } from "@/data/wissenBeitraege";
 
 const reinigungFaq = [
   {
@@ -98,9 +99,7 @@ const Bereinigungsrechner = () => (
             </p>
             <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
               Welcher Fonds welchen Satz nennt und welcher seit 2026 selbst im Fonds reinigt, steht in{" "}
-              <Link to="/blog/ertraege-reinigen" className="text-primary hover:underline">
-                Dividenden reinigen: was du mit Zinsen und Erträgen machst
-              </Link>
+              <Link to="/blog/ertraege-reinigen" className="text-primary hover:underline">{beitragName("/blog/ertraege-reinigen")}</Link>
               .
             </p>
           </div>

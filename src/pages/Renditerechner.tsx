@@ -3,6 +3,7 @@ import RechnerSeite from "@/components/RechnerSeite";
 import { Link } from "react-router-dom";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /**
  * /renditerechner — nutzt jetzt das einheitliche Rechner-Muster (RechnerSeite).
@@ -27,7 +28,7 @@ const rechnerFaq: { q: string; a: string; link?: { to: string; text: string } }[
     // SEO106 (Umbau-Karte renditerechner, Widerspruch): angeglichen an /blog/sukuk FAQ „Deshalb gilt der Sukuk als islamkonforme Alternative zur Anleihe.“ Satz zu Bauform und Prüfstelle gestrichen (Prüfung 4, M2: kein Gelehrtenbeleg, gegen Elias' Regel „Sukuk ist in sich Halal“, vergleiche-und-rangfolge.md Z. 87).
     a: "Sukuk gelten als islamkonforme Alternative zur Anleihe. Anders als eine Anleihe verbriefen sie keinen verzinsten Kredit, sondern einen Anteil an einem realen Vermögenswert und dessen Erträgen.",
     // Linktext gleich Titel der Zielseite (05-system.md Regel 27, TITLE_TAG in src/pages/wissen/Sukuk.tsx).
-    link: { to: "/blog/sukuk", text: "Sukuk: die islamische Alternative zur Anleihe" },
+    link: { to: "/blog/sukuk", text: beitragName("/blog/sukuk") },
   },
   {
     q: "Mit welcher Rendite rechnet der Rechner?",
@@ -83,7 +84,7 @@ const Renditerechner = () => (
               </Link>
               . Wie du startest, steht in{" "}
               <Link to="/blog/halal-investieren" className="text-primary hover:underline">
-                Halal investieren: der komplette Guide für Anfänger
+                {beitragName("/blog/halal-investieren")}
               </Link>
               .
             </p>

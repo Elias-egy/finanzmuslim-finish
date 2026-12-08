@@ -417,7 +417,7 @@ const RatenzahlungHaram = () => (
             <strong>Null Prozent macht einen Kreditvertrag nicht zu einem Kaufvertrag. Es macht ihn nur billiger.</strong>
           </p>
           <p>
-            Was so ein Kredit dich mit Zins kostet, rechnet der <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> aus.
+            Wann du das Geld für den Kauf ohne Kredit zusammen hast, rechnet der <TL to="/sparzielrechner">Sparrechner</TL> aus.
           </p>
           <p>
             Wie du ein Auto ohne Zinsen kaufst: <TL to="/blog/auto-kaufen-ohne-zinsen">{beitragName("/blog/auto-kaufen-ohne-zinsen")}</TL>

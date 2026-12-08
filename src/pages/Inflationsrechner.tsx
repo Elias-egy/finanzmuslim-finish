@@ -3,6 +3,7 @@ import RechnerSeite from "@/components/RechnerSeite";
 import Seo, { calculatorJsonLd, faqJsonLd } from "@/components/Seo";
 import { Link } from "react-router-dom";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { beitragName } from "@/data/wissenBeitraege";
 
 const inflationFaq = [
   {
@@ -116,11 +117,11 @@ const Inflationsrechner = () => (
               </Link>
               . Mehr zu Gold steht in{" "}
               <Link to="/blog/halal-gold-kaufen" className="text-primary hover:underline">
-                Ist Gold haram? Halal Gold kaufen: 5 Wege im Vergleich
+                {beitragName("/blog/halal-gold-kaufen")}
               </Link>
               , mehr zu Sukuk in{" "}
               <Link to="/blog/sukuk" className="text-primary hover:underline">
-                Sukuk: die islamische Alternative zur Anleihe
+                {beitragName("/blog/sukuk")}
               </Link>
               .
             </p>

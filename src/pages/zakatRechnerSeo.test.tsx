@@ -12,7 +12,7 @@ import { TITLE_TAG as HALAL_INVESTIEREN_TITEL } from "@/pages/blog/HalalInvestie
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 
 /* SEO106, Helfer D: /zakat-rechner für „zakat rechner“ (Semrush DE 1.300 Suchen, KD 9) und die ungültigen
-   Datenblöcke der 8 Rechner. Googles „Software App“ verlangt aggregateRating oder review; die haben wir nicht,
+   Datenblöcke der 7 Rechner. Googles „Software App“ verlangt aggregateRating oder review; die haben wir nicht,
    darum sind Rechnerseiten jetzt eine WebPage ohne erfundene Angaben. */
 
 const ldKnoten = () =>
@@ -42,7 +42,7 @@ describe("calculatorJsonLd: gültig ohne Bewertungen (SEO106)", () => {
     }
   });
 
-  it("kein Quelltext unter src setzt noch WebApplication oder SoftwareApplication (alle 8 Rechner nutzen calculatorJsonLd)", () => {
+  it("kein Quelltext unter src setzt noch WebApplication oder SoftwareApplication (alle 7 Rechner nutzen calculatorJsonLd)", () => {
     const dateien: string[] = [];
     const laufe = (ordner: string) => {
       for (const name of readdirSync(ordner)) {
@@ -55,7 +55,7 @@ describe("calculatorJsonLd: gültig ohne Bewertungen (SEO106)", () => {
     const treffer = dateien.filter((d) => /"(WebApplication|SoftwareApplication)"/.test(readFileSync(d, "utf8")));
     expect(treffer).toEqual([]);
     const rechner = dateien.filter((d) => readFileSync(d, "utf8").includes("calculatorJsonLd({"));
-    expect(rechner.length).toBe(8);
+    expect(rechner.length).toBe(7);
   });
 });
 

@@ -38,7 +38,7 @@ geprüft".
 
 ## Rechner
 
-- [Alle Rechner](/rechner): Übersicht der acht Rechner.
+- [Alle Rechner](/rechner): Übersicht der sieben Rechner.
 - [Zakat Rechner](/zakat-rechner): Zakat auf Geld und Depot, mit Nisab nach Gold
   oder Silber, Formel und durchgerechnetem Beispiel.
 - [Renditerechner](/renditerechner): Modellrechnung mit Aktien, Sukuk, Gold und
@@ -47,7 +47,6 @@ geprüft".
   Konto über die Jahre.
 - [Bereinigungsrechner](/bereinigungsrechner): Welchen Anteil deiner Erträge du weitergibst.
 - [Auswanderungsrechner](/auswanderungsrechner): Wie weit dein Netto in der Türkei, in Dubai oder in Saudi-Arabien reicht.
-- [Kreditkostenrechner](/kreditkostenrechner): Was ein Kredit an Zinsen kostet und was dieselbe Rate gespart bringt.
 - [Budgetrechner](/budgetrechner): Wohin dein Netto geht und was im Monat frei bleibt.
 - [Sparzielrechner](/sparzielrechner): Wann du dein Sparziel erreichst, etwa Hajj oder Eigenkapital.
 

@@ -530,8 +530,7 @@ const HausKaufenOhneZinsen = () => (
             Wer statt zu tilgen jeden Monat anlegt, findet Depots mit kostenlosem Sparplan unter <TL to={ETF_SPARPLAN}>{ANKER_VERGLEICH[ETF_SPARPLAN]}</TL>.
           </p>
           <p>
-            Wann du deinen Eigenanteil zusammen hast, zeigt dir der <TL to="/sparzielrechner">Sparrechner</TL>. Was ein Hauskredit an Zinsen kostet, rechnet der{" "}
-            <TL to="/kreditkostenrechner">Kreditkostenrechner</TL> aus.
+            Wann du deinen Eigenanteil zusammen hast, zeigt dir der <TL to="/sparzielrechner">Sparrechner</TL>.
           </p>
           <p>Der sicherste Weg braucht keinen Vertrag mit Zinsen: länger mieten und konsequent ansparen, bis ein größerer Teil oder alles bar bezahlt werden kann.</p>
           <p>

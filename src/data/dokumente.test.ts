@@ -110,7 +110,7 @@ describe("Dokumente: interne Adressen", () => {
     const rechner = alleRouten()
       .filter((r) => r.quelle?.includes("src/components/RechnerSeite.tsx"))
       .map((r) => r.pfad);
-    expect(rechner.length).toBeGreaterThanOrEqual(8);
+    expect(rechner.length).toBeGreaterThanOrEqual(7);
     for (const p of rechner) expect(aufSeite.has(p), p).toBe(true);
   });
 });
