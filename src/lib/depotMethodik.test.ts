@@ -61,6 +61,41 @@ describe("Methodik Dezember 2026: jede Note gleich der Rechner-Note", () => {
     expect(ids.indexOf("scalable-capital-free-broker")).toBeLessThan(ids.indexOf("consorsbank-depot"));
   });
 
+  it("gleiche genaue Note: Reihenfolge nach Name, die Plätze laufen fortlaufend (Smartbroker+ 3, Traders Place 4), nie geteilt", () => {
+    const r = rangfolge(depotAnzeige, "depot", { finanzMax: DEPOT_FINANZ_MAX }).gerankt;
+    const sb = r.find((b) => b.anbieter.id === "smartbroker-plus-depot")!;
+    const tp = r.find((b) => b.anbieter.id === "traders-place-depot")!;
+    expect(Math.abs(sb.noteExakt - tp.noteExakt)).toBeLessThan(1e-9);
+    expect([sb.platz, tp.platz]).toEqual([3, 4]);
+    r.forEach((b, i) => expect(b.platz, b.anbieter.id).toBe(i + 1));
+  });
+
+  it("Handelsplätze, Service und Sitz: ohne Anbieter-Beleg bleibt die Quelle-Spalte leer oder nennt den Anbieter, nie Finanzfluss", () => {
+    for (const a of depotAnzeige) {
+      for (const z of depotRechenweg(a).zeilen.filter((x) => ["Handelsplätze", "Kundenservice-Wege", "Sitz der depotführenden Bank in Deutschland"].includes(x.kriterium))) {
+        expect(JSON.stringify(z.quelle), `${a.id} ${z.kriterium}`).not.toMatch(/Finanzfluss|finanzfluss/);
+        expect(z.quelle?.url, `${a.id} ${z.kriterium}`).toBeUndefined();
+      }
+    }
+  });
+
+  it("Weg für die Anbieter-Belege: Wert, Anteil, Adresse und Stand des Anbieters ersetzen den alten Wert, Note und Quelle folgen", () => {
+    const a = depotAnzeige.find((x) => x.id === "bison-broker")!;
+    const vorher = depotRechenweg(a);
+    const mit = depotRechenweg(a, {
+      "bison-broker": {
+        handelsplaetze: { wert: "Deutschland 5, Europa 0, USA 0, Sonstige 0", anteil: 0.5, url: "https://example.org/handelsplaetze ; https://example.org/zwei", stand: "08.12.2026" },
+        kundenservice: { wert: "Telefon, E-Mail", anteil: 0.8, url: "https://example.org/kontakt", stand: "08.12.2026" },
+      },
+    });
+    const zeile = (w: typeof vorher, k: string) => w.zeilen.find((z) => z.kriterium === k)!;
+    expect(zeile(mit, "Handelsplätze")).toMatchObject({ wert: "Deutschland 5, Europa 0, USA 0, Sonstige 0", punkte: 1.5, quelle: { url: "https://example.org/handelsplaetze", stand: "08.12.2026" } });
+    expect(zeile(mit, "Kundenservice-Wege")).toMatchObject({ wert: "Telefon, E-Mail", punkte: 4, quelle: { url: "https://example.org/kontakt", stand: "08.12.2026" } });
+    expect(zeile(mit, "Sitz der depotführenden Bank in Deutschland")).toEqual(zeile(vorher, "Sitz der depotführenden Bank in Deutschland"));
+    const delta = (1.5 - zeile(vorher, "Handelsplätze").punkte + (4 - zeile(vorher, "Kundenservice-Wege").punkte)) / mit.kosten.max;
+    expect(mit.kosten.teil - vorher.kosten.teil).toBeCloseTo(5 * delta, 9);
+  });
+
   it("die Gewichte sind die aus dem Rechner", () => {
     expect(KOSTEN_GEWICHT).toEqual({ depotgebuehr: 16, orderPauschal: 7.5, orderProzent: 3, etfSparplanPauschal: 4, etfSparplanProzent: 6, kapest: 9 });
     expect(ZUSATZ_GEWICHT).toEqual({ handelsplaetze: 3, kundenservice: 5, sitz: 1 });

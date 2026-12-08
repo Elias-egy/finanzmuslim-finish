@@ -6,11 +6,19 @@
  * - `order`: feste Gebühr je Order in Euro, ohne Prozentanteil und ohne Mindestgebühr (die kommt aus dem Wortlaut `werte.orderkosten`).
  *   `orderKlein`: feste Gebühr bei kleinen Orders (zum Beispiel „1 € unter 500 €“). null: nicht belegt, dann zählen die Punkte aus `finanzPunkte`.
  * - `handelsplaetze`, `kundenservice`, `sitz`: Wert, Anteil der möglichen Punkte (0 bis 1, null = nicht belegt, zählt 0 Punkte) und, wo es eine
- *   eigene Quelle gibt, diese. Ohne eigene Quelle gilt der Depot-Vergleich von Finanzfluss (`ZUSATZ_QUELLE`), Datenstand 07.12.2026.
+ *   eigene Quelle gibt, diese. Ohne eigene Quelle bleibt die Quelle-Spalte leer (offen, bis der Beleg vom Anbieter da ist, `ANBIETER_BELEGE`).
  *
  * Die Rechnung steht in `src/lib/depotMethodik.ts`, der Test `src/lib/depotMethodik.test.ts` hält sie gegen die Rechner-Tabelle.
  */
 export type PunktWert = { wert: string; anteil: number | null; quelle?: string };
+
+/**
+ * Wert von einer Seite des Anbieters selbst (Elias, 08.12.2026, SEO116-05: Handelsplätze und Service „Anbieter-Seiten“). Steht für ein Depot und ein Merkmal ein
+ * Eintrag in `ANBIETER_BELEGE` (`src/data/anbieterBelege.ts`, erzeugt aus der Beleg-Tabelle mit `scripts/anbieter-belege-uebernehmen.mjs`), gilt er statt des Werts
+ * unten und die Quelle-Spalte zeigt Adresse und Stand. `anteil` wie bei `PunktWert` (0 bis 1, null = nicht belegt).
+ */
+export type AnbieterBeleg = { wert: string; anteil: number | null; url: string; stand: string; zitat?: string };
+export type AnbieterBelegeJeDepot = Partial<Record<"handelsplaetze" | "kundenservice" | "sitz", AnbieterBeleg>>;
 
 export type DepotZusatz = {
   order: number | null;
@@ -36,13 +44,13 @@ export const DEPOT_ZUSATZ: Readonly<Record<string, DepotZusatz>> = {
   "bbbank-depot": {
     order: 0, orderKlein: null,
     handelsplaetze: { wert: "Deutschland 10, Europa 19, USA 2, Sonstige 15", anteil: 1 },
-    kundenservice: { wert: "Telefon, E-Mail (Nachricht im E-Postfach)", anteil: 0.8, quelle: "bbbank.de/services/kontakt/bbbank-kontakt.html, geprüft 07.12.2026 (Runde 2); Finanzfluss nennt zusätzlich Chat" },
+    kundenservice: { wert: "Telefon, E-Mail (Nachricht im E-Postfach)", anteil: 0.8, quelle: "bbbank.de/services/kontakt/bbbank-kontakt.html, geprüft 07.12.2026" },
     sitz: { wert: "ja, depotführende Bank BBBank eG", anteil: 1 },
   },
   "bbbank-depot-neo": {
     order: 0.9, orderKlein: null,
     handelsplaetze: { wert: "Deutschland 10, Europa 19, USA 2, Sonstige 15", anteil: 1 },
-    kundenservice: { wert: "Telefon, E-Mail (Nachricht im E-Postfach)", anteil: 0.8, quelle: "bbbank.de/services/kontakt/bbbank-kontakt.html, geprüft 07.12.2026 (Runde 2); Finanzfluss nennt zusätzlich Chat" },
+    kundenservice: { wert: "Telefon, E-Mail (Nachricht im E-Postfach)", anteil: 0.8, quelle: "bbbank.de/services/kontakt/bbbank-kontakt.html, geprüft 07.12.2026" },
     sitz: { wert: "ja, depotführende Bank BBBank eG", anteil: 1 },
   },
   "bison-broker": {
@@ -281,8 +289,8 @@ export const DEPOT_ZUSATZ: Readonly<Record<string, DepotZusatz>> = {
   },
   "maxblue-wertpapier-sparplan": {
     order: null, orderKlein: null,
-    handelsplaetze: { wert: "Deutschland, Europa, USA, Sonstige (nur Regionen, keine Zahl)", anteil: 1, quelle: "Finanzfluss-Tabelle vom 14.09.2026 (nicht in den Daten vom 07.12.)" },
-    kundenservice: { wert: "Telefon, E-Mail", anteil: 0.8, quelle: "Finanzfluss-Tabelle vom 14.09.2026 (nicht in den Daten vom 07.12.)" },
+    handelsplaetze: { wert: "Deutschland, Europa, USA, Sonstige (nur Regionen, keine Zahl)", anteil: 1 },
+    kundenservice: { wert: "Telefon, E-Mail", anteil: 0.8 },
     sitz: { wert: "ja, depotführende Bank Deutsche Bank", anteil: 1 },
   },
   "mintos-depot": {
@@ -401,9 +409,9 @@ export const DEPOT_ZUSATZ: Readonly<Record<string, DepotZusatz>> = {
   },
   "tradegate-direct-depot": {
     order: 0, orderKlein: null,
-    handelsplaetze: { wert: "nur Deutschland, Börse Tradegate BSX (AGB Anhang 1)", anteil: 0.5, quelle: "Finanzfluss 08.12.2026: 1 von 2 Punkten. tradegate-direct-pruefung.md, Anbieter-Dokumente und Finanzfluss, geprüft 08.12.2026" },
-    kundenservice: { wert: "E-Mail", anteil: 0.4, quelle: "tradegate-direct-pruefung.md, Anbieter-Dokumente und Finanzfluss, geprüft 08.12.2026" },
-    sitz: { wert: "ja, Tradegate AG ist eine Vollbank in Berlin, Entschädigungseinrichtung deutscher Banken bis 100.000 € je Einleger", anteil: 1, quelle: "Infobogen Einlagensicherung Stand 08/2024, tradegate-direct-pruefung.md, Anbieter-Dokumente und Finanzfluss, geprüft 08.12.2026" },
+    handelsplaetze: { wert: "nur Deutschland, Börse Tradegate BSX (AGB Anhang 1)", anteil: 0.5, quelle: "AGB Anhang 1 der Tradegate AG, geprüft 08.12.2026" },
+    kundenservice: { wert: "E-Mail", anteil: 0.4, quelle: "Anbieter-Dokumente von tradegate.direct, geprüft 08.12.2026" },
+    sitz: { wert: "ja, Tradegate AG ist eine Vollbank in Berlin, Entschädigungseinrichtung deutscher Banken bis 100.000 € je Einleger", anteil: 1, quelle: "Infobogen Einlagensicherung der Tradegate AG, Stand 08/2024" },
   },
   "traders-place-depot": {
     order: 0, orderKlein: 0.95,
@@ -415,7 +423,7 @@ export const DEPOT_ZUSATZ: Readonly<Record<string, DepotZusatz>> = {
     order: 0, orderKlein: null,
     handelsplaetze: { wert: "Deutschland 2, Europa 9, USA 2, Sonstige 3", anteil: 1 },
     kundenservice: { wert: "E-Mail, Chat", anteil: 0.6 },
-    sitz: { wert: "ja, depotführende Bank Trading 212 EU GmbH", anteil: 1, quelle: "Trading 212 EU GmbH, Deutschland, BaFin (Runde 1, kriterien-fair-vorschlag.md)" },
+    sitz: { wert: "ja, depotführende Bank Trading 212 EU GmbH", anteil: 1, quelle: "Trading 212 EU GmbH, Deutschland, BaFin" },
   },
   "vivid-plus-depot": {
     order: 1, orderKlein: null,

@@ -11,6 +11,9 @@ import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
 import { giroOhneZinsen } from "@/data/giroRatgeber";
 import { depotOhneZinsen } from "@/data/depotRatgeber";
 
+// Die Seite führt rund 270 Punkte-Tabellen im HTML (für Google lesbar); jedes Rendern in jsdom dauert dadurch rund eine halbe Sekunde, unter Last länger.
+vi.setConfig({ testTimeout: 20000 });
+
 /**
  * SEO115-09, 07.12.2026 (Elias: Methodik kurz und ruhig, keine Stelle sagt, dass die Reihenfolge von der Note abweicht, ein Satz zur Provision): Der Test prüft
  * die Kernsätze, die Tabelle mit caption und Stand und die Wörter, die auf der Seite nicht stehen dürfen.

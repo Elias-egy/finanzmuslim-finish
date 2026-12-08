@@ -125,10 +125,12 @@ import { depotRechenweg } from "@/lib/depotMethodik";
  *    raw/2026-12-08-elias-seo115-16-methodik-entscheidung-sbroker-flatex-vl.md): Depot-Vergleich Deutschland und ETF-Sparplan (kategorie "depot" ohne `anteilN`)
  *    rechnen nach den Gewichten aus Elias' Methodik-Rechner (`src/lib/depotMethodik.ts`): jede kaufbare Halal-Anlage 1 Punkt, Royal Mint 1,75, Kosten mit
  *    Order-Stufen, Handelsplätzen, Kundenservice und Sitz. Die Reihenfolge ist Stufe (Regel 10), dann die genaue, ungerundete und ungekappte Note (`noteExakt`),
- *    dann der Name; kein Halal-Teil, keine Zahl der Halal-ETFs, kein Partnerlink entscheidet. Vermögenswirksame Leistungen: +0,5 auf die Note je Depot mit
+ *    dann der Name; bei genau gleicher Note laufen die Plätze fortlaufend (3 und 4), nicht geteilt (Elias, 08.12.2026, SEO116); kein Halal-Teil, keine Zahl der
+ *    Halal-ETFs, kein Partnerlink entscheidet. Vermögenswirksame Leistungen: +0,5 auf die Note je Depot mit
  *    belegtem Angebot (`src/data/vlAngebot.ts`), angezeigt höchstens 5,0, geordnet nach der ungekappten Note. Österreich, Schweiz, Edelmetall, Girokonto,
  *    Geschäftskonto und Krypto rechnen weiter nach Regel 8 bis 12 und 21 (`RangOptionen.alterKern` rechnet den Kern von vor Release 2, nur für Tests).
- *    Trading 212 steht nicht mehr im Depot-Vergleich Deutschland und im ETF-Sparplan (`AUS_DEM_DEPOT_VERGLEICH` in `src/data/anzeige/depot.ts`).
+ *    Trading 212 steht nicht mehr im Depot-Vergleich Deutschland, im ETF-Sparplan (`AUS_DEM_DEPOT_VERGLEICH` in `src/data/anzeige/depot.ts`) und im Edelmetall-Vergleich
+ *    Deutschland (`AUS_DEM_EDELMETALL_VERGLEICH` in `src/data/edelmetallVergleich.ts`, Elias SEO116-05).
  */
 
 /**
@@ -773,7 +775,8 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
   const gerankt: Bewertet[] = [];
   bewertet.forEach((b, i) => {
     const vorher = gerankt[i - 1];
-    const platz = vorher && !(vorgezogen && i === 1) && gleichauf(vorher, b) === 0 ? vorher.platz : i + 1;
+    // Regel 22 (Elias, 08.12.2026, SEO116): Bei genau gleicher Note im Depot-Vergleich Deutschland entscheidet der Name, die Plätze laufen fortlaufend (3 und 4), nicht geteilt.
+    const platz = vorher && !nachGenauerNote && !(vorgezogen && i === 1) && gleichauf(vorher, b) === 0 ? vorher.platz : i + 1;
     gerankt.push({ ...b, platz });
   });
 

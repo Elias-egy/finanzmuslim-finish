@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import Seo from "@/components/Seo";
+import { normalerLink } from "@/lib/anbieterZiel";
 import { kursFuerIsin, kursStand } from "@/lib/kurse";
 import { nisabEuro } from "@/lib/nisab";
 import { rangfolge } from "@/lib/rangfolge";
@@ -108,12 +109,15 @@ const NR_EINS = rangfolge(edelmetallAnzeige, "edelmetall", { finanzMax: EDELMETA
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 const ANZAHL_DEPOTS = edelmetallAnzeige.length;
 const NR_EINS_RM = String(NR_EINS.werte.royalMint ?? "").startsWith("ja");
+/** Mit Partnerlink der Partnerweg, sonst der normale Link zur Seite des Anbieters (Regel 20: Platz 1 braucht keinen Partnerlink), sonst der Vergleich. */
+const NR_EINS_ZIEL = NR_EINS.link ?? normalerLink({ name: NR_EINS.name, domain: NR_EINS.domain })?.href ?? EDELMETALLE;
+const NR_EINS_PARTNER = Boolean(NR_EINS.link);
 
 const SCHLUSS = {
   titel: "Gold im Depot kaufen",
   knopfText: "Ich möchte starten",
-  ziel: NR_EINS.link!,
-  partner: true,
+  ziel: NR_EINS_ZIEL,
+  partner: NR_EINS_PARTNER,
 };
 
 /**
@@ -863,8 +867,8 @@ const HalalGoldKaufen = () => (
         form="eins"
         titel={`Platz 1 von ${ANZAHL_DEPOTS} Depots für Gold: ${NR_EINS.name}`}
         knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
+        ziel={NR_EINS_ZIEL}
+        partner={NR_EINS_PARTNER}
         logos={[NR_EINS_LOGO]}
         stelle="text-nr1"
       />

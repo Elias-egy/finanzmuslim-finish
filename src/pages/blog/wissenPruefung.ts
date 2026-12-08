@@ -129,7 +129,7 @@ export const pruefeAufbau = (c: HTMLElement, o: { h2: string[]; fragenWoertlich:
 /** Drei Blöcke top3, match, eins in dieser Ordnung, danach kein Aufruf; Knopftexte höchstens vier Wörter; Schluss und Karte rechts „Ich möchte starten“ zur Nr. 1; ein PartnerHinweis. */
 export const pruefeAufrufe = (
   c: HTMLElement,
-  o: { top3Titel: string; top3Ziel: string; matchTitel: string; matchZiel: string; einsTitel: string; einsZiel: string; nr1Ziel: string; keinZwang?: boolean },
+  o: { top3Titel: string; top3Ziel: string; matchTitel: string; matchZiel: string; einsTitel: string; einsZiel: string; nr1Ziel: string; keinZwang?: boolean; ohnePartnerLink?: boolean },
 ) => {
   const t = text(c);
   const bloecke = [...t.querySelectorAll('[data-vorlage="aufruf-block"]')];
@@ -161,7 +161,7 @@ export const pruefeAufrufe = (
   expect(c.querySelector('[data-vorlage="aufruf-rechts"]')!.getAttribute("data-flaeche")).toBe("blau");
   expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
   const partner = [...c.querySelectorAll('a[href^="/out/"]')];
-  expect(partner.length).toBeGreaterThan(0);
+  if (!o.ohnePartnerLink) expect(partner.length).toBeGreaterThan(0);
   for (const a of partner) expect(a.getAttribute("rel")).toBe("sponsored nofollow");
   for (const img of c.querySelectorAll("img")) {
     const deko = img.getAttribute("aria-hidden") === "true" || img.closest("[aria-hidden='true']");

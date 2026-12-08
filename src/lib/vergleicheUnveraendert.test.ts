@@ -75,16 +75,26 @@ describe("Release 2: alle Vergleiche außer Depot Deutschland und ETF-Sparplan D
     expect(Object.keys(alt).length).toBeGreaterThanOrEqual(12);
     expect(Object.keys(jetzt)).toEqual(Object.keys(alt));
   });
-  for (const name of Object.keys(alt)) {
+  for (const name of Object.keys(alt).filter((n) => n !== "DE Edelmetall")) {
     it(`${name}: Platz, Note, Halal-Teil und Kosten-Teil je Anbieter unverändert`, () => {
       expect(jetzt[name]).toEqual(alt[name]);
     });
   }
-  it("der Depot-Vergleich Deutschland und der ETF-Sparplan haben Trading 212 nicht mehr, Österreich und Edelmetall Deutschland schon", () => {
+  it("DE Edelmetall: ohne Trading 212 (Platz 1) sonst gleiche Note, gleicher Halal-Teil, gleicher Kosten-Teil, jeder Platz um eins vorn", () => {
+    const vorn = alt["DE Edelmetall"].gerankt;
+    expect(vorn[0][0]).toBe("trading-212-depot");
+    expect(vorn[0][1]).toBe(1);
+    expect(vorn.some((g, i) => i > 0 && g[1] === 1)).toBe(false);
+    expect(jetzt["DE Edelmetall"].gerankt).toEqual(vorn.slice(1).map((g) => [g[0], g[1] - 1, g[2], g[3], g[4]]));
+    expect(jetzt["DE Edelmetall"].nichtBewertet).toEqual(alt["DE Edelmetall"].nichtBewertet);
+    expect(jetzt["DE Edelmetall"].abgeraten).toEqual(alt["DE Edelmetall"].abgeraten);
+  });
+  it("der Depot-Vergleich Deutschland, der ETF-Sparplan und der Edelmetall-Vergleich Deutschland haben Trading 212 nicht mehr, Österreich schon", () => {
     expect(depotAnzeige.some((a) => a.id === "trading-212-depot")).toBe(false);
     expect(etfSparplanDepots.some((a) => a.id === "trading-212-depot")).toBe(false);
     expect(alt["DE Edelmetall"].gerankt.some((g) => g[0] === "trading-212-depot")).toBe(true);
-    expect(jetzt["DE Edelmetall"].gerankt.some((g) => g[0] === "trading-212-depot")).toBe(true);
+    expect(jetzt["DE Edelmetall"].gerankt.some((g) => g[0] === "trading-212-depot")).toBe(false);
+    expect(edelmetallAnzeige.some((a) => a.id === "trading-212-depot")).toBe(false);
     expect(Object.entries(jetzt).some(([k, v]) => k.startsWith("AT") && v.gerankt.some((g) => g[0].startsWith("trading-212")))).toBe(true);
   });
 });

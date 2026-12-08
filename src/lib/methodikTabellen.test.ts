@@ -42,6 +42,11 @@ describe("Methodik-Tabellen: jede Tabelle rechnet auf die Note der Rangfolge", (
       for (const a of t.anbieter)
         for (const z of a.zeilen) {
           if (z.quelle && (z.quelle.url || z.quelle.text)) continue;
+          // Offen: Der Wert zählt, der Beleg vom Anbieter fehlt noch (Handelsplätze und Kundenservice im Depot); die Quelle-Spalte bleibt leer.
+          if (z.quelle?.offen) {
+            expect(["Handelsplätze", "Kundenservice-Wege"], `${v.id} ${a.id}: ${z.kriterium}`).toContain(z.kriterium);
+            continue;
+          }
           expect(z.wert, `${v.id} ${a.id}: ${z.kriterium}`).toBe("nicht belegt");
           expect(z.punkte, `${v.id} ${a.id}: ${z.kriterium}`).toBe(0);
         }

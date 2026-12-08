@@ -6,7 +6,7 @@ import { screenerVergleich, SCREENER_ZEILEN } from "./screenerVergleich";
 import { ANLAGE_ZEILE, ANLAGEN_KAUFBAR } from "./anlagenKaufbar";
 import { kaufstatus } from "./kaufstatus";
 import { korrigiereAnbieter } from "./vergleichKorrekturen";
-import { edelmetallVergleich, EDELMETALL_FINANZ_MAX, EDELMETALL_WEGE, EDELMETALL_ZEILEN, GOLD_ISINS, ROYAL_MINT, SILBER_ISINS, WEGE_ZEILEN } from "./edelmetallVergleich";
+import { AUS_DEM_EDELMETALL_VERGLEICH, edelmetallVergleich, EDELMETALL_FINANZ_MAX, EDELMETALL_WEGE, EDELMETALL_ZEILEN, GOLD_ISINS, ROYAL_MINT, SILBER_ISINS, WEGE_ZEILEN } from "./edelmetallVergleich";
 import { steuersoftwareVergleich } from "./steuersoftwareVergleich";
 import { FINANZ_MAX_SUMME } from "@/lib/bewertung";
 import { AMPEL_GEWICHTE, ANTEIL_N, rangfolge } from "@/lib/rangfolge";
@@ -162,8 +162,9 @@ describe("Vergleichsdaten edelmetalle", () => {
   it("nimmt nur Depots des Depot-Vergleichs auf, ohne rotes Zins-Tor und mit belegtem Papier", () => {
     expect(new Set(edelmetallVergleich.map((a) => a.id)).size).toBe(edelmetallVergleich.length);
     const erwartet = brokerVergleich
-      .filter((a) => !a.abgeraten && a.werte.zinsfreiAbStart !== "schlecht" && (a.halalAnlagenPunkte?.halalEdelmetalle ?? 0) > 0)
+      .filter((a) => !AUS_DEM_EDELMETALL_VERGLEICH.includes(a.id) && !a.abgeraten && a.werte.zinsfreiAbStart !== "schlecht" && (a.halalAnlagenPunkte?.halalEdelmetalle ?? 0) > 0)
       .map((a) => a.id);
+    expect(AUS_DEM_EDELMETALL_VERGLEICH).toEqual(["trading-212-depot"]);
     expect(edelmetallVergleich.map((a) => a.id)).toEqual(erwartet);
     expect(erwartet.length).toBeGreaterThanOrEqual(10);
   });

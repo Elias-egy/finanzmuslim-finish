@@ -11,6 +11,7 @@ import { depotAnzahl, depotOhneZinsen, depotReihe } from "@/data/depotRatgeber";
 import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA } from "@/data/halalDepotSaetze";
 import ScalableVsTradeRepublic, { ANTWORT_ZUERST, DATEN_AUSSAGEN, H1_TITEL, META, scalableVorn, TITEL, TITELBILD_PODEST, TITLE_TAG } from "./ScalableVsTradeRepublic";
 import { beitragName } from "@/data/wissenBeitraege";
+import PLAETZE from "@/data/titelbildPlaetze.json";
 
 /**
  * SEO86: Die Paarseite sagt „Scalable Capital liegt vorn“ im ersten Satz. Das stimmt nur, solange die Daten des Depot-Vergleichs es
@@ -108,9 +109,10 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     const rang = (id: string) => depotReihe.findIndex((a) => a.id === id) + 1;
     // Seit Release 2 (08.12.2026, Regel 22) steht Scalable Capital nach der genauen Note auf Platz 5, Trade Republic auf 9; die Plätze kommen aus depotReihe.
     expect([rang("s-broker-direkt-depot"), rang("scalable-capital-free-broker"), rang("trade-republic-depot")]).toEqual([1, 5, 9]);
-    // OFFEN (Release 2, 08.12.2026): Das Titelbild (Datei) zeigt noch Nr. 8 und Nr. 11, der Vergleich steht jetzt bei Nr. 5 und Nr. 9. Das Bild und sein Alt-Text
-    // (`src/data/titelbilder.ts`) müssen mit titelbilder_v5.py neu gebaut werden; bis dahin beschreibt der Alt-Text das Bild, wie es ist.
-    expect(bild.getAttribute("alt")).toContain("S Broker (Nr. 1), Scalable Capital (Nr. 8) und Trade Republic (Nr. 11)");
+    // Die Zahlen im Titelbild stehen in titelbildPlaetze.json (geschrieben von scripts/titelbild-plaetze.ts aus den Daten, gelesen von titelbilder_v5.py und vom Alt-Text).
+    // Weicht die Datei von den Daten ab, muss das Bild neu gebaut werden.
+    expect(PLAETZE).toEqual({ depots: depotAnzahl, sb: rang("s-broker-direkt-depot"), sc: rang("scalable-capital-free-broker"), tr: rang("trade-republic-depot") });
+    expect(bild.getAttribute("alt")).toContain(`S Broker (Nr. ${PLAETZE.sb}), Scalable Capital (Nr. ${PLAETZE.sc}) und Trade Republic (Nr. ${PLAETZE.tr})`);
     expect(c.querySelector('[data-vorlage="muslim-bezug"]')).toBeNull();
     // R1: nichts mehr von der zite-Fassung
     expect(c.querySelector('[data-vorlage="zite-kopf"], [data-vorlage="zite-handy-pille"], [data-vorlage="zite-textkarte"], [data-vorlage="zite-inhalt"]')).toBeNull();

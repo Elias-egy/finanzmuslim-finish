@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useMemo } from "react";
 import { ChevronRight } from "lucide-react";
 import Seo from "@/components/Seo";
 import { FINANZ_MAX_SUMME, GEWICHT_FINANZ, GEWICHT_HALAL } from "@/lib/bewertung";
@@ -113,13 +113,12 @@ const host = (url: string) => {
 };
 
 const QuelleZelle = ({ q }: { q: Quelle | null }) => {
+  if (q?.offen) return null;
   if (!q || (!q.url && !q.text)) return <>kein Beleg, zählt 0 Punkte</>;
   const stand = q.stand ? `, Stand ${q.stand}` : "";
   return q.url ? (
     <>
-      <a href={q.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-all">
-        {host(q.url)}
-      </a>
+      <a href={q.url} target="_blank" rel="noopener noreferrer">{host(q.url)}</a>
       {stand}
     </>
   ) : (
@@ -135,8 +134,7 @@ const kurz = (x: number) => zahlDe(x).replace(/,00$/, "").replace(/(,\d)0$/, "$1
 const punkteText = (punkte: number, max: number) => (max > 0 ? `${kurz(punkte)} von ${kurz(max)}` : kurz(punkte));
 
 const AnbieterKarte = ({ a, vergleich }: { a: AnbieterTabelle; vergleich: string }) => {
-  // Die Tabelle entsteht erst beim Öffnen: Die Seite führt rund 250 Anbieter und bleibt so leicht.
-  const [offen, setOffen] = useState(false);
+  // Die Tabelle steht immer im HTML (für Google und KI-Suchen lesbar); <details> klappt sie nur optisch zu.
   const gruppen = [
     { id: "halal", titel: "Halal-Teil" },
     { id: "kosten", titel: "Kosten-Teil" },
@@ -145,24 +143,19 @@ const AnbieterKarte = ({ a, vergleich }: { a: AnbieterTabelle; vergleich: string
     <details
       id={`${vergleich}-${a.id}`}
       className="rounded-lg border border-border bg-background px-4 py-3"
-      onToggle={(e) => setOffen((e.currentTarget as HTMLDetailsElement).open)}
     >
       <summary className="cursor-pointer text-[15px] font-semibold text-foreground">
         Platz {a.platz}: {rein(`${a.name} ${a.produkt}`)}, Note {zahlDe(a.note)}
       </summary>
-      {offen && (
-      <>
       <div className="mt-3 overflow-x-auto">
-        <table className="w-full min-w-[640px] border-collapse text-left text-[14px]">
-          <caption className="pb-2 text-left text-[13px] text-muted-foreground">
-            Punkte von {rein(`${a.name} ${a.produkt}`)}
-          </caption>
+        <table className="mtab">
+          <caption>Punkte von {rein(`${a.name} ${a.produkt}`)}</caption>
           <thead>
-            <tr className="border-b border-border">
-              <th scope="col" className="py-2 pr-3 font-semibold text-foreground">Kriterium</th>
-              <th scope="col" className="py-2 pr-3 font-semibold text-foreground">Wert</th>
-              <th scope="col" className="py-2 pr-3 font-semibold text-foreground">Punkte</th>
-              <th scope="col" className="py-2 font-semibold text-foreground">Quelle</th>
+            <tr>
+              <th scope="col">Kriterium</th>
+              <th scope="col">Wert</th>
+              <th scope="col">Punkte</th>
+              <th scope="col">Quelle</th>
             </tr>
           </thead>
           <tbody>
@@ -170,39 +163,39 @@ const AnbieterKarte = ({ a, vergleich }: { a: AnbieterTabelle; vergleich: string
               const zeilen = a.zeilen.filter((z) => z.gruppe === g.id);
               return zeilen.length === 0 ? null : (
                 <Fragment key={g.id}>
-                  <tr className="bg-accent/40">
-                    <th scope="colgroup" colSpan={4} className="py-1.5 pr-3 text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  <tr className="mtab-gruppe">
+                    <th scope="colgroup" colSpan={4}>
                       {g.titel}
                     </th>
                   </tr>
                   {zeilen.map((z) => (
-                    <tr key={`${g.id}-${z.kriterium}`} className="border-b border-border align-top">
-                      <th scope="row" className="py-1.5 pr-3 font-normal text-foreground">{z.kriterium}</th>
-                      <td className="py-1.5 pr-3">{rein(z.wert)}</td>
-                      <td className="py-1.5 pr-3 whitespace-nowrap">{punkteText(z.punkte, z.max)}</td>
-                      <td className="py-1.5"><QuelleZelle q={z.quelle} /></td>
+                    <tr key={`${g.id}-${z.kriterium}`}>
+                      <th scope="row">{z.kriterium}</th>
+                      <td>{rein(z.wert)}</td>
+                      <td>{punkteText(z.punkte, z.max)}</td>
+                      <td><QuelleZelle q={z.quelle} /></td>
                     </tr>
                   ))}
                 </Fragment>
               );
             })}
-            <tr className="border-b border-border">
-              <th scope="row" className="py-1.5 pr-3 font-semibold text-foreground">Halal-Teil</th>
-              <td className="py-1.5 pr-3" />
-              <td className="py-1.5 pr-3 whitespace-nowrap font-semibold">{punkteText(a.halal, 5)}</td>
-              <td className="py-1.5" />
+            <tr className="mtab-summe">
+              <th scope="row">Halal-Teil</th>
+              <td />
+              <td>{punkteText(a.halal, 5)}</td>
+              <td />
             </tr>
-            <tr className="border-b border-border">
-              <th scope="row" className="py-1.5 pr-3 font-semibold text-foreground">Kosten-Teil</th>
-              <td className="py-1.5 pr-3" />
-              <td className="py-1.5 pr-3 whitespace-nowrap font-semibold">{punkteText(a.kosten, 5)}</td>
-              <td className="py-1.5" />
+            <tr className="mtab-summe">
+              <th scope="row">Kosten-Teil</th>
+              <td />
+              <td>{punkteText(a.kosten, 5)}</td>
+              <td />
             </tr>
-            <tr>
-              <th scope="row" className="py-1.5 pr-3 font-semibold text-foreground">Note</th>
-              <td className="py-1.5 pr-3" />
-              <td className="py-1.5 pr-3 whitespace-nowrap font-semibold">{punkteText(a.note, 5)}</td>
-              <td className="py-1.5" />
+            <tr className="mtab-summe">
+              <th scope="row">Note</th>
+              <td />
+              <td>{punkteText(a.note, 5)}</td>
+              <td />
             </tr>
           </tbody>
         </table>
@@ -212,8 +205,6 @@ const AnbieterKarte = ({ a, vergleich }: { a: AnbieterTabelle; vergleich: string
           <li key={s}>{rein(s)}</li>
         ))}
       </ol>
-      </>
-      )}
     </details>
   );
 };

@@ -462,8 +462,8 @@ const TABELLE_KLASSE =
 
 /**
  * Plätze der drei Anbieter im Titelbild (D4, Elias SEO100-09: „das mit den Podest, wo S Broker auf eins war“): in der Reihenfolge der Plätze im Depot-Vergleich (platz()), Platz 1 in der Mitte.
- * Seit SEO104 steht das Titelbild als EIN Bild in einer Datei (TITELBILD.dreierScalable, Elias SEO103-04); diese Liste hält die Plätze fest, die im Bild stehen (Nr. 1, 6, 11), und der Test
- * prüft sie gegen die Daten. Ändert sich ein Platz im Vergleich, muss das Bild neu gebaut werden (titelbilder_v5.py, PLATZ).
+ * Seit SEO104 steht das Titelbild als EIN Bild in einer Datei (TITELBILD.dreierScalable, Elias SEO103-04); diese Liste hält die Plätze fest, die im Bild stehen (titelbildPlaetze.json), und der Test
+ * prüft sie gegen die Daten. Ändert sich ein Platz im Vergleich, muss das Bild neu gebaut werden (scripts/titelbild-plaetze.ts, dann titelbilder_v5.py dreier).
  */
 const PODEST_FOTO = {
   [sc.id]: { src: STARTSEITE.sc.src, name: sc.name, domain: sc.domain, ausschnitt: "54%", platz: platz(sc) },
@@ -574,7 +574,7 @@ const ScalableVsTradeRepublic = () => (
           rubrikZiel={RUBRIK.ziel}
           bild={
             // SEO104 (Elias SEO103-04: „der Dreiervergleich … als ein Bild“, SEO103-05: S Broker in die Mitte, Scalable links; SEO103-10: Gesichter kleiner, Kinn sichtbar): EIN Bild aus einer Datei.
-            // Die Plätze im Bild (Nr. 1, 6, 11) stammen aus dem Depot-Vergleich vom 04.12.2026; der Test prüft sie gegen die Daten.
+            // Die Plätze im Bild stehen in src/data/titelbildPlaetze.json (aus den Daten, scripts/titelbild-plaetze.ts); der Test prüft sie gegen die Daten.
             <Base44TitelbildFoto {...TITELBILD.dreierScalable} />
           }
           veroeffentlicht={VEROEFFENTLICHT}

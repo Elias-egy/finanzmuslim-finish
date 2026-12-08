@@ -1,5 +1,6 @@
 import type { RohAnbieter, RohWert } from "@/data/vergleichHelfer";
-import { DEPOT_ZUSATZ, ZUSATZ_QUELLE, type PunktWert } from "@/data/depotMethodikDaten";
+import { DEPOT_ZUSATZ, ZUSATZ_QUELLE, type AnbieterBelegeJeDepot, type PunktWert } from "@/data/depotMethodikDaten";
+import { ANBIETER_BELEGE } from "@/data/anbieterBelege";
 import { vlAngebotFuer } from "@/data/vlAngebot";
 import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
 
@@ -89,7 +90,8 @@ const royalMintBelegt = (a: RohAnbieter): boolean =>
 
 const runde2 = (x: number) => Math.round(x * 100) / 100;
 
-export type QuelleRef = { text?: string; url?: string; stand?: string };
+/** `offen`: Der Wert zählt, der Beleg vom Anbieter fehlt noch; die Quelle-Spalte bleibt dann leer. */
+export type QuelleRef = { text?: string; url?: string; stand?: string; offen?: boolean };
 
 export type Zeile = {
   gruppe: "halal" | "kosten";
@@ -171,8 +173,9 @@ const ZUSATZ_ZEILEN: ReadonlyArray<{ key: "handelsplaetze" | "kundenservice" | "
 const OHNE_ZUSATZ: PunktWert = { wert: "keine Angabe", anteil: null };
 
 /** Der volle Rechenweg einer Note: jede Zeile mit Wert, Punkten und Quelle, dann Halal-Teil, Kosten-Teil und Note. */
-export const depotRechenweg = (a: RohAnbieter): Rechenweg => {
+export const depotRechenweg = (a: RohAnbieter, anbieterBelege: Readonly<Record<string, AnbieterBelegeJeDepot>> = ANBIETER_BELEGE): Rechenweg => {
   const zusatz = DEPOT_ZUSATZ[a.id];
+  const beleg = anbieterBelege[a.id];
   const zeilen: Zeile[] = [];
 
   // Halal-Teil
@@ -237,17 +240,26 @@ export const depotRechenweg = (a: RohAnbieter): Rechenweg => {
     quelle: finanzfluss(),
   });
   for (const z of ZUSATZ_ZEILEN) {
-    const e = zusatz?.[z.key] ?? OHNE_ZUSATZ;
+    // Ein Beleg von der Seite des Anbieters (`ANBIETER_BELEGE`) geht vor: sein Wert, sein Anteil, Adresse und Stand in der Quelle-Spalte.
+    const b = beleg?.[z.key];
+    const e: PunktWert = b ? { wert: b.wert, anteil: b.anteil } : (zusatz?.[z.key] ?? OHNE_ZUSATZ);
     const gw = ZUSATZ_GEWICHT[z.key];
     kMax += gw;
     kSumme += (e.anteil ?? 0) * gw;
+    const quelle: QuelleRef = b
+      ? { url: b.url.split(/\s*;\s*/)[0], stand: b.stand }
+      : e.quelle
+        ? { text: e.quelle }
+        : z.key === "sitz"
+          ? { text: "Rechtsname der depotführenden Bank" }
+          : { offen: true };
     zeilen.push({
       gruppe: "kosten",
       kriterium: z.label,
       wert: e.wert,
       punkte: (e.anteil ?? 0) * gw,
       max: gw,
-      quelle: z.key === "sitz" ? { text: e.quelle ?? "Rechtsname der depotführenden Bank" } : e.quelle ? { text: e.quelle } : finanzfluss(),
+      quelle,
     });
   }
   const kostenTeil = kMax === 0 ? 0 : 5 * Math.min(1, Math.max(0, kSumme / kMax));

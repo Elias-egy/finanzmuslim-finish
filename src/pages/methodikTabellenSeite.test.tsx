@@ -1,4 +1,4 @@
-import { fireEvent, render } from "@testing-library/react";
+import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import VergleichMethodik, { METHODIK_STAND } from "./VergleichMethodik";
@@ -11,6 +11,9 @@ import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
 import { VERGLEICHE_DE } from "@/lib/methodikTabellen";
 import { rangfolge } from "@/lib/rangfolge";
 import { VL_PUNKTE } from "@/data/vlAngebot";
+
+// Die Seite führt rund 270 Punkte-Tabellen im HTML (für Google lesbar); jedes Rendern in jsdom dauert dadurch rund eine halbe Sekunde, unter Last länger.
+vi.setConfig({ testTimeout: 20000 });
 
 /**
  * Release 2 (08.12.2026, SEO115-16): Die Methodik-Seite führt je Vergleich und je Anbieter eine Punkte-Tabelle mit Kriterium, Wert, Punkten und Quelle (mit Link und
@@ -71,10 +74,8 @@ describe("Methodik-Seite: Punkte je Anbieter", () => {
     expect(nb(karten[0].querySelector("summary")?.textContent)).toBe("Platz 1: S Broker Direkt-Depot, Note 4,65");
     expect(nb(karten[1].querySelector("summary")?.textContent)).toBe("Platz 2: flatex Depot, Note 4,63");
     expect(karten.some((k) => /Trading 212/.test(k.textContent ?? ""))).toBe(false);
-    // Die Tabelle entsteht beim Öffnen.
-    expect(karten[0].querySelector("table")).toBeNull();
-    karten[0].setAttribute("open", "");
-    fireEvent(karten[0], new Event("toggle"));
+    // Die Tabelle steht im ausgelieferten HTML, auch zugeklappt (für Google und KI-Suchen lesbar).
+    expect(karten[0].hasAttribute("open")).toBe(false);
     const tabelle = karten[0].querySelector("table")!;
     expect([...tabelle.querySelectorAll('th[scope="col"]')].map((t) => nb(t.textContent))).toEqual(["Kriterium", "Wert", "Punkte", "Quelle"]);
     const zeile = (name: string) => [...tabelle.querySelectorAll("tbody tr")].find((r) => nb(r.querySelector("th")?.textContent) === name)!;
@@ -89,6 +90,17 @@ describe("Methodik-Seite: Punkte je Anbieter", () => {
     expect(schritte[0]).toMatch(/^Halal-Teil = 5 × /);
     expect(schritte[1]).toMatch(/^Kosten-Teil = 5 × /);
     expect(schritte[2]).toMatch(/^Note = \(.+\) ÷ 2 = 4,6/);
+  });
+
+  it("jeder Anbieter jedes Vergleichs hat seine Tabelle und seinen Rechenweg ohne Klick im HTML", () => {
+    const c = zeige();
+    const karten = [...c.querySelectorAll("#punkte-je-anbieter details")];
+    expect(karten.length).toBeGreaterThan(200);
+    for (const k of karten) {
+      expect(k.hasAttribute("open"), k.id).toBe(false);
+      expect(k.querySelectorAll("table tbody tr").length, k.id).toBeGreaterThan(3);
+      expect(k.querySelectorAll("ol li").length, k.id).toBeGreaterThan(0);
+    }
   });
 
   it("die Seite sagt nirgends, dass die Reihenfolge von der Note abweicht, und führt keine Gedankenstriche", () => {

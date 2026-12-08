@@ -12,6 +12,13 @@ export const ROYAL_MINT = "XS2115336336";
 export const ROYAL_MINT_SPARPLAN: readonly string[] = ["Scalable Capital", "Trade Republic"];
 
 /**
+ * Quelle des Sparplans auf den Royal-Mint-ETC, wo der Kaufbeleg des Hauses kein Portal ist (Trade Republic: Kaufbeleg ist das Instrument-Verzeichnis des Anbieters,
+ * der Sparplan steht bei Finanzfluss). Finanzfluss, wörtlich: „Den HANetf The Royal Mint Physical Gold ETC Securities kannst du bei … Scalable Capital, Trade Republic …
+ * mit einem Sparplan besparen.“ (gelesen 04.11.2026, Vault raw/2026-11-04-seo50-royal-mint-sparplan-je-depot.md).
+ */
+export const ROYAL_MINT_SPARPLAN_QUELLE = { url: "https://www.finanzfluss.de/informer/etf/xs2115336336/", stand: "04.11.2026" } as const;
+
+/**
  * Häuser (und Finanzfluss-Produkte), bei denen der Royal Mint Gold-ETC belegt kaufbar ist, aus `ANLAGEN_KAUFBAR[ROYAL_MINT]`
  * (`kaufbar[].haus` und `haeuser`). Hier klein abgeschrieben, damit die Rangfolge ihn zählen kann, ohne die ganze Kaufbar-Liste
  * zu laden (UP6, 10.11.2026). `rangfolge.test.ts` prüft, dass beide Listen gleich sind. Stand der Belege: 26.11.2026 (justTRADE 25.11. und Finanzen invest 26.11. schriftlich, Mailrunde VG10).

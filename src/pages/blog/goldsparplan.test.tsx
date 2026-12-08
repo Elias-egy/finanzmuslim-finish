@@ -15,6 +15,7 @@ import { halalAnlagen } from "@/data/halalAnlagen";
 import { findPartnerLink } from "@/data/partnerLinks";
 import { ROYAL_MINT, ROYAL_MINT_SPARPLAN } from "@/data/royalMint";
 import { rangfolge } from "@/lib/rangfolge";
+import { normalerLink } from "@/lib/anbieterZiel";
 import { TITEL as TITEL_HALAL_GOLD } from "@/pages/wissen/HalalGoldKaufen";
 import { nbsp, ohneKarte, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
 import { ohneQuellen } from "./wissenPruefung";
@@ -23,6 +24,8 @@ const nb = nbsp;
 const ROUTEN = new Set([...readFileSync(path.resolve(__dirname, "../../App.tsx"), "utf8").matchAll(/path="([^"]+)"/g)].map((m) => m[1]));
 const GERANKT = rangfolge(edelmetallAnzeige, "edelmetall", { finanzMax: EDELMETALL_FINANZ_MAX }).gerankt;
 const NR1 = GERANKT[0].anbieter;
+/** Platz 1 führt mit Partnerlink auf den Partnerweg, ohne Partnerlink normal auf die Seite des Anbieters (Regel 20). */
+const NR1_ZIEL = NR1.link ?? normalerLink({ name: NR1.name, domain: NR1.domain })?.href ?? "/vergleich/edelmetalle";
 const RM = halalAnlagen.find((a) => a.isin === ROYAL_MINT)!;
 const GOLD = halalAnlagen.filter((a) => a.kategorie === "gold");
 const sparHaeuser = new Set(
@@ -109,14 +112,14 @@ describe("/blog/goldsparplan", () => {
     expect(nb(bloecke[1].textContent)).toContain(selbsttestTitel("depot", depotAnzahl));
     expect(folgt(c.querySelector(`#${H.depots.id}`)!, bloecke[1])).toBe(true);
     expect(nb(bloecke[2].textContent)).toContain(`Platz 1 von ${edelmetallAnzeige.length} Depots für Gold: ${NR1.name}`);
-    expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(NR1.link);
-    expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
+    expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(NR1_ZIEL);
+    expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe(NR1.link ? "sponsored nofollow" : "nofollow noopener noreferrer");
     for (let i = 0; i < 2; i++) expect([...text(c).querySelectorAll("h2")].filter((h) => folgt(bloecke[i], h) && folgt(h, bloecke[i + 1])).length).toBeGreaterThan(0);
     expect([...text(c).querySelectorAll('aside, [data-vorlage="aufruf-satz"]')].filter((x) => folgt(bloecke[2], x))).toEqual([]);
     for (const a of c.querySelectorAll('[data-vorlage="aufruf-block"] a, [data-vorlage="aufruf-rechts"] a, [data-vorlage="schluss-aufruf"] a')) expect((a.textContent ?? "").trim().split(/\s+/).length).toBeLessThanOrEqual(4);
     for (const k of [c.querySelector('[data-vorlage="aufruf-rechts"] a')!, c.querySelector('[data-vorlage="schluss-aufruf"] a')!]) {
       expect(k.textContent).toBe("Ich möchte starten");
-      expect(k.getAttribute("href")).toBe(NR1.link);
+      expect(k.getAttribute("href")).toBe(NR1_ZIEL);
     }
     const hinweis = c.querySelectorAll('[data-vorlage="partner-hinweis"]');
     expect(hinweis.length).toBe(1);
@@ -232,7 +235,8 @@ describe("/blog/goldsparplan", () => {
       const s = nb(p.textContent);
       if (/Zinsen|verzinst/.test(s) && !/was der Anbieter zu den Zinsen/.test(s)) expect(s, s).not.toMatch(/laut Anbieter/i);
     }
-    expect(passt.textContent).toContain("Wer Gold-ETC und ETFs im selben Depot kaufen will.");
+    // Der erste Eintrag folgt der Rangfolge: 0 € Order gibt „ohne Ordergebühr“, sonst „Gold-ETC und ETFs im selben Depot“.
+    expect(passt.textContent).toContain(String(NR1.werte.orderkosten).startsWith("0€") ? "Wer ohne Ordergebühr kaufen will." : "Wer Gold-ETC und ETFs im selben Depot kaufen will.");
   });
 
   it("Regeln: kein Wortverbot, kein Gedankenstrich, keine „beste“-Aussage außer in Linktexten, Absätze höchstens 240 Zeichen, Länge", () => {
