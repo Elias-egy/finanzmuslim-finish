@@ -393,7 +393,8 @@ describe("Regel 21, Methodik 2: Depot zählt nur, was Geld kostet (Elias, 07.12.
     expect(Object.keys(nurKosten(DEPOT_FINANZ_MAX)).sort()).toEqual([...KOSTEN_MERKMALE_DEPOT].sort());
     const ohneApp = depot("ohne-app", {}, { finanzPunkte: { depotgebuehr: 16, orderPauschal: 6, app: 0, handelsplaetze: 0, kundenservice: 0 } });
     expect(einzig(r([ohneApp])).kosten).toBe(5);
-    expect(einzig(r([ohneApp], "edelmetall")).kosten).toBe(5);
+    // Regel 24 (SEO117): Im Edelmetall zählen Handelsplätze, Service und Sitz mit Anbieter-Beleg; ohne Beleg 0 Punkte, Höchstpunkte 3 + 5 + 1 = 9: 5 × 22 ÷ (22 + 9).
+    expect(einzig(r([ohneApp], "edelmetall")).kosten).toBe(3.55);
   });
 
   it("zählt eine Mindestgebühr bei kleinen Orders wie eine feste Gebühr und hebt nie", () => {
@@ -571,18 +572,18 @@ describe("rangfolge: Edelmetalle", () => {
   const r = (liste: RohAnbieter[]) => rangfolge(liste, "edelmetall", { finanzMax: MAX_DEPOT });
 
   it("zählt im Halal-Teil halb Gold und Silber, halb alle Halal-Anlagen des Depots", () => {
-    // Regel 12: Metalle (7 + Royal Mint 2) von 9 = 5, alle 5 × (7 + 2) / 36 = 1,25, Halal 3,125, Kosten 5, Note 4,0625
+    // Regel 12: Metalle (7 + Royal Mint 2) von 9 = 5, alle 5 × (7 + 2) / 36 = 1,25, Halal 3,125; Regel 24: Kosten 5 × 20 ÷ (20 + 9) = 3,448 (Zusatzkriterien ohne Beleg 0 Punkte), Note 3,2865
     const ohneRest = depot("metall", { halalEtfsFonds: "0 von 12", halalSukuk: "0 von 3" }, { halalAnlagenPunkte: { halalEtfsFonds: 0, halalSukuk: 0, halalEdelmetalle: 7 } });
-    expect(einzig(r([ohneRest]))).toMatchObject({ note: 4.06, halal: 3.13, kosten: 5, uneingeschraenkt: true });
+    expect(einzig(r([ohneRest]))).toMatchObject({ note: 3.29, halal: 3.13, kosten: 3.45, uneingeschraenkt: true });
     const voll = depot("voll", {}, { halalAnlagenPunkte: { halalEtfsFonds: 12, halalSukuk: 3, halalEdelmetalle: 7 } });
     // Regel 20 (07.12.2026): Es gibt keinen Deckel mehr, die angezeigte Note ist die gerechnete.
-    expect(einzig(r([voll]))).toMatchObject({ note: 5, halal: 5, kosten: 5 });
+    expect(einzig(r([voll]))).toMatchObject({ note: 4.22, halal: 5, kosten: 3.45 });
   });
 
   it("rechnet den Anteil der belegten Papiere und teilt mit den Kosten", () => {
-    // Metalle 5 × (5 + 2) / 9 = 3,8888…, alle 5 × (24 + 3 + 5 + 2) / 36 = 4,7222…, Halal 4,3055…, Kosten 5 × 10/20 = 2,5, Note 3,4027…
+    // Metalle 5 × (5 + 2) / 9 = 3,8888…, alle 5 × (24 + 3 + 5 + 2) / 36 = 4,7222…, Halal 4,3055…, Kosten (Regel 24) 5 × 10 ÷ (20 + 9) = 1,7241, Note 3,0148…
     const a = depot("teil", { halalEdelmetalle: "5 von 7" }, { halalAnlagenPunkte: { halalEtfsFonds: 12, halalSukuk: 3, halalEdelmetalle: 5 }, finanzPunkte: { depotgebuehr: 10, orderPauschal: 0 } });
-    expect(einzig(r([a]))).toMatchObject({ halal: 4.31, kosten: 2.5, note: 3.4 });
+    expect(einzig(r([a]))).toMatchObject({ halal: 4.31, kosten: 1.72, note: 3.01 });
   });
 
   it("zählt bei „mind. x von 7“ nur die belegten Papiere und Unbelegtes als 0", () => {
@@ -1024,8 +1025,8 @@ describe("Regel 7 und 8: angezeigte Note, Halal und Kosten je zur Hälfte, kein 
       const a = rangfolge([mitLink], kategorie, { finanzMax: MAX_DEPOT, alterKern: true }).gerankt[0];
       const b = rangfolge([ohneLink], kategorie, { finanzMax: MAX_DEPOT, alterKern: true }).gerankt[0];
       expect(a.note, kategorie).toBe(b.note);
-      // Regel 20: kein Deckel mehr im Edelmetall, die angezeigte Note ist die gerechnete.
-      expect(a.note, kategorie).toBe(5);
+      // Regel 20: kein Deckel mehr im Edelmetall, die angezeigte Note ist die gerechnete (Edelmetall seit Regel 24 mit 9 Zusatzpunkten ohne Beleg: (5 + 3,448) ÷ 2).
+      expect(a.note, kategorie).toBe(kategorie === "depot" ? 5 : 4.22);
       expect("noteGerechnet" in a, kategorie).toBe(false);
       expect("beliebt" in a, kategorie).toBe(false);
     }

@@ -15,7 +15,7 @@ import type { LucideIcon } from "lucide-react";
 import Seo from "@/components/Seo";
 import { LandWahl } from "@/components/land/LandWahl";
 import { hatLandVersion, landFreigegeben, landHatFreigegebenes } from "@/data/land";
-import { dienstMeta, dienstSatz } from "@/data/dienstleistung";
+import { dienstMeta } from "@/data/dienstleistung";
 import { LAENDER, landPfad, type Land } from "@/lib/land";
 import { useLand } from "@/lib/useLand";
 import { ANZAHL_APPS, ANZAHL_HALAL_ANLAGEN, ANZAHL_STEUERPROGRAMME, zahlwort } from "@/data/anzahlen";
@@ -209,8 +209,10 @@ const Vergleiche = () => {
 
       <header className="mt-6 max-w-3xl">
         <h1 className="text-3xl font-bold leading-tight text-foreground md:text-4xl">Anbieter im Vergleich</h1>
-        {/* SEO116 S1 und S4: erster Absatz ist der Definitionssatz, in Österreich mit „in Österreich“. */}
-        <p className="mt-3 text-[17px] text-muted-foreground">{dienstSatz(land)}</p>
+        <p className="mt-3 text-[17px] text-muted-foreground">
+          Wir prüfen Anbieter nach Kriterien, die in normalen Vergleichen fehlen. Was zählt, ist nicht
+          nur der Preis, sondern ob das Produkt zu deinem Glauben passt.
+        </p>
         {land === "de" && (
         <Link
           to="/check?quelle=quiz"

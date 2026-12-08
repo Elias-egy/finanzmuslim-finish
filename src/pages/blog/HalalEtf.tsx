@@ -265,7 +265,7 @@ const H = {
   ausmacht: { id: "was-macht-gute-halal-etfs-aus", text: "Was macht einen guten Halal ETF aus?" },
   merkmale: { id: "darauf-achten", text: "Darauf achten" },
   sindEtfsHalal: { id: "sind-etfs-halal", text: "Sind ETFs halal?" },
-  spus: { id: "spus", text: "SPUS: der scharia-konforme ETF aus den USA" },
+  spus: { id: "spus", text: "SPUS: der ETF mit Shariah-Zertifikat aus den USA" },
   was: { id: "was-ist-ein-halal-etf", text: "Was ist ein Halal ETF?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Halal ETFs" },
 } as const;

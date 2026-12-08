@@ -274,6 +274,13 @@ export const ANBIETER_BELEGE: Readonly<Record<string, AnbieterBelegeJeDepot>> = 
       "stand": "08.12.2026",
       "zitat": "\"An den folgenden deutschen Börsenplätzen können Sie handeln: Tradegate Exchange XETRA Frankfurt Lang & Schwarz Exchange Stuttgart München gettex Düsseldorf Hamburg Hannover Quotrix\" ; International: \"Australien – Sydney* Belgien – Brüssel China – Hongkong* Dänemark – Kopenhagen Finnland – Helsinki Frankreich – Paris Großbritanien – London Irland – Dublin Italien – Mailand Japan – Tokio* Kanada – Canada Smart Order Neuseeland – Wellington* Niederlande – Amsterdam Norwegen – Oslo Österreich – Wien Portugal – Lissabon Schweden – Stockholm Schweiz – Zürich, Bern Singapur – Singapur* Spanien – Madrid USA – USA Smart Order\""
     },
+    "kundenservice": {
+      "wert": "Telefon, E-Mail",
+      "anteil": 0.8,
+      "url": "https://www.consorsbank.de/web/Service/Beschwerden ; https://www.consorsbank.de/ev/Service-Beratung/Sicherheit",
+      "stand": "08.12.2026",
+      "zitat": "\"Kontaktwege bei Beschwerden ganz einfach über unser Kontaktformular oder per E-Mail an kundenbetreuung@consorsbank.de oder per Brief an Consorsbank – Bahnhofstraße 55, 90402 Nürnberg oder Sie rufen uns an unter 0911 / 369–30 00 (Mo. – So.: 07:30 Uhr – 22:00 Uhr)\" ; Sicherheit: \"Sie erreichen uns unter 0911 / 369–30 00: Mo. – Fr.: 08:00 Uhr – 22:00 Uhr Sa. – So.: 09:00 Uhr – 20:00 Uhr\""
+    },
     "sitz": {
       "wert": "nein, depotführende Bank BNP Paribas S.A. Niederlassung Deutschland (Consorsbank), Nürnberg (Standort/Niederlassung); Hauptniederlassung Paris, Frankreich",
       "anteil": 0,

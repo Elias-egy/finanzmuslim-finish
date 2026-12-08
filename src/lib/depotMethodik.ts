@@ -172,36 +172,95 @@ const ZUSATZ_ZEILEN: ReadonlyArray<{ key: "handelsplaetze" | "kundenservice" | "
 const OHNE_ZUSATZ: PunktWert = { wert: "keine Angabe", anteil: null };
 const OHNE_BELEG: PunktWert = { wert: "nicht belegt", anteil: 0 };
 
+/**
+ * Rechnet eine Länderliste (Österreich) nach derselben Methodik wie Deutschland (Elias, 08.12.2026, SEO117-02: Österreich nach den vier Kriterien wie Deutschland):
+ * `anteilN` ist die Zahl der Papiere je Halal-Zeile im Land (Österreich 6, 1, 8; der Royal Mint Gold-ETC steckt dort in den 8 und zählt wie jeder Gold-ETC einen Punkt),
+ * `belegId` das deutsche Depot derselben Bank, dessen Anbieter-Beleg (Handelsplätze, Kundenservice, Sitz) gilt. Ohne Beleg zählt ein Zusatzkriterium 0 Punkte.
+ */
+export type LandOptionen = { anteilN?: Record<string, number>; belegId?: string };
+
+/** Das deutsche Depot derselben Bank zu einer Österreich-ID („flatex-depot-at“, „flatex-depot-gold-at“, „smartbroker-plus-sparplan-at“), sonst die ID selbst. */
+const BELEG_ALIAS: Readonly<Record<string, string>> = { "scalable-capital-depot": "scalable-capital-free-broker" };
+export const belegIdFuerOesterreich = (id: string): string => {
+  const m = id.match(/^(.*?)-(?:depot|sparplan)(?:-gold)?-at$/);
+  const de = m ? `${m[1]}-depot` : id;
+  return BELEG_ALIAS[de] ?? de;
+};
+
+/**
+ * Handelsplätze, Kundenservice und Sitz mit Beleg von der Seite des Anbieters (`ANBIETER_BELEGE`): Wert, Anteil, Adresse und Stand in der Quelle-Spalte. Ohne Beleg
+ * zählen Handelsplätze und Kundenservice-Wege 0 Punkte und werden nie geschätzt (Elias, 08.12.2026, SEO116-05: „Anbieter-Seiten“; Methodik-Seite: „Was nicht beim
+ * Anbieter geprüft ist, zählt 0 Punkte“). Auch der alte Wert aus der Punktetabelle von Finanzfluss zählt dann nicht. Gilt für Depot, ETF-Sparplan und Edelmetall.
+ */
+export const zusatzZeilen = (
+  beleg: AnbieterBelegeJeDepot | undefined,
+  zusatz: (typeof DEPOT_ZUSATZ)[string] | undefined,
+): { zeilen: Zeile[]; punkte: number; max: number } => {
+  const zeilen: Zeile[] = [];
+  let punkte = 0;
+  let max = 0;
+  for (const z of ZUSATZ_ZEILEN) {
+    const b = beleg?.[z.key];
+    const zeigt = zusatz?.[z.key];
+    const ohneBeleg = !b && !zeigt?.quelle && z.key !== "sitz";
+    const e: PunktWert = b ? { wert: b.wert, anteil: b.anteil } : ohneBeleg ? OHNE_BELEG : (zeigt ?? OHNE_ZUSATZ);
+    const gw = ZUSATZ_GEWICHT[z.key];
+    max += gw;
+    punkte += (e.anteil ?? 0) * gw;
+    const quelle: QuelleRef | null = b
+      ? { url: b.url.split(/\s*;\s*/)[0], stand: b.stand }
+      : e.quelle
+        ? { text: e.quelle }
+        : z.key === "sitz"
+          ? { text: "Rechtsname der depotführenden Bank" }
+          : null;
+    zeilen.push({ gruppe: "kosten", kriterium: z.label, wert: e.wert, punkte: (e.anteil ?? 0) * gw, max: gw, quelle });
+  }
+  return { zeilen, punkte, max };
+};
+
 /** Der volle Rechenweg einer Note: jede Zeile mit Wert, Punkten und Quelle, dann Halal-Teil, Kosten-Teil und Note. */
-export const depotRechenweg = (a: RohAnbieter, anbieterBelege: Readonly<Record<string, AnbieterBelegeJeDepot>> = ANBIETER_BELEGE): Rechenweg => {
-  const zusatz = DEPOT_ZUSATZ[a.id];
-  const beleg = anbieterBelege[a.id];
+export const depotRechenweg = (
+  a: RohAnbieter,
+  anbieterBelege: Readonly<Record<string, AnbieterBelegeJeDepot>> = ANBIETER_BELEGE,
+  land: LandOptionen = {},
+): Rechenweg => {
+  const schluessel = land.belegId ?? a.id;
+  // Die Banken, die Kunden in Österreich vom deutschen Depot nehmen (flatex, Smartbroker+, Traders Place, Trade Republic), haben dort dieselben Orderpreise
+  // wie in Deutschland; ohne Eintrag in der Tabelle zählen die Punkte der Länderliste.
+  const zusatz = DEPOT_ZUSATZ[schluessel];
+  const beleg = anbieterBelege[schluessel];
   const zeilen: Zeile[] = [];
 
   // Halal-Teil
   let hPunkte = 0;
   let hMax = 0;
   for (const h of HALAL_ZEILEN) {
+    const n = land.anteilN ? (land.anteilN[h.key] ?? 0) : h.n;
+    if (n <= 0) continue;
     const roh = a.werte[h.key];
     const m = typeof roh === "string" ? roh.match(/^\s*(?:mind\.\s+)?(\d+)\s+von\s+(\d+)(?:\s+bestätigt)?\s*$/) : null;
     const gewichtet = a.halalAnlagenPunkte?.[h.key];
-    const belegt = m !== null && Number(m[2]) === h.n && Number(m[1]) <= h.n && typeof gewichtet === "number" && gewichtet >= 0 && gewichtet <= h.n;
+    const belegt = m !== null && Number(m[2]) === n && Number(m[1]) <= n && typeof gewichtet === "number" && gewichtet >= 0 && gewichtet <= n;
     const punkte = belegt ? (gewichtet as number) * h.gewicht : 0;
     hPunkte += punkte;
-    hMax += h.n * h.gewicht;
-    zeilen.push({ gruppe: "halal", kriterium: h.label, wert: wertText(roh), punkte, max: h.n * h.gewicht, quelle: quelleAus(a, h.key) });
+    hMax += n * h.gewicht;
+    zeilen.push({ gruppe: "halal", kriterium: h.label, wert: wertText(roh), punkte, max: n * h.gewicht, quelle: quelleAus(a, h.key) });
   }
-  const rm = royalMintBelegt(a);
-  hPunkte += rm ? GEWICHT_ROYAL_MINT_DEPOT : 0;
-  hMax += GEWICHT_ROYAL_MINT_DEPOT;
-  zeilen.push({
-    gruppe: "halal",
-    kriterium: "Royal Mint Gold-ETC",
-    wert: rm ? "kaufbar" : "nicht belegt",
-    punkte: rm ? GEWICHT_ROYAL_MINT_DEPOT : 0,
-    max: GEWICHT_ROYAL_MINT_DEPOT,
-    quelle: quelleAus(a, "royalMint", "halalEdelmetalle"),
-  });
+  // In Österreich steckt der Royal Mint Gold-ETC in den acht Gold- und Silber-ETCs; eine eigene Zeile gibt es dort nicht.
+  if (!land.anteilN) {
+    const rm = royalMintBelegt(a);
+    hPunkte += rm ? GEWICHT_ROYAL_MINT_DEPOT : 0;
+    hMax += GEWICHT_ROYAL_MINT_DEPOT;
+    zeilen.push({
+      gruppe: "halal",
+      kriterium: "Royal Mint Gold-ETC",
+      wert: rm ? "kaufbar" : "nicht belegt",
+      punkte: rm ? GEWICHT_ROYAL_MINT_DEPOT : 0,
+      max: GEWICHT_ROYAL_MINT_DEPOT,
+      quelle: quelleAus(a, "royalMint", "halalEdelmetalle"),
+    });
+  }
 
   const tuer = a.werte.zinsfreiAbStart;
   const zinsFaktor = tuer === "gut" ? 1 : tuer === "teils" ? FAKTOR_ABSCHALTBAR_DEPOT : tuer === "schlecht" ? 0 : 1;
@@ -239,33 +298,10 @@ export const depotRechenweg = (a: RohAnbieter, anbieterBelege: Readonly<Record<s
     max: 0,
     quelle: finanzfluss(),
   });
-  for (const z of ZUSATZ_ZEILEN) {
-    // Ein Beleg von der Seite des Anbieters (`ANBIETER_BELEGE`) geht vor: sein Wert, sein Anteil, Adresse und Stand in der Quelle-Spalte.
-    // Handelsplätze und Kundenservice-Wege ohne Beleg vom Anbieter zählen 0 Punkte und werden nie geschätzt (Elias, 08.12.2026, SEO116-05: „Anbieter-Seiten“;
-    // Methodik-Seite: „Was nicht beim Anbieter geprüft ist, zählt 0 Punkte“). Auch der alte Wert aus der Punktetabelle von Finanzfluss zählt dann nicht.
-    const b = beleg?.[z.key];
-    const zeigt = zusatz?.[z.key];
-    const ohneBeleg = !b && !zeigt?.quelle && z.key !== "sitz";
-    const e: PunktWert = b ? { wert: b.wert, anteil: b.anteil } : ohneBeleg ? OHNE_BELEG : (zeigt ?? OHNE_ZUSATZ);
-    const gw = ZUSATZ_GEWICHT[z.key];
-    kMax += gw;
-    kSumme += (e.anteil ?? 0) * gw;
-    const quelle: QuelleRef | null = b
-      ? { url: b.url.split(/\s*;\s*/)[0], stand: b.stand }
-      : e.quelle
-        ? { text: e.quelle }
-        : z.key === "sitz"
-          ? { text: "Rechtsname der depotführenden Bank" }
-          : null;
-    zeilen.push({
-      gruppe: "kosten",
-      kriterium: z.label,
-      wert: e.wert,
-      punkte: (e.anteil ?? 0) * gw,
-      max: gw,
-      quelle,
-    });
-  }
+  const zus = zusatzZeilen(beleg, zusatz);
+  zeilen.push(...zus.zeilen);
+  kMax += zus.max;
+  kSumme += zus.punkte;
   const kostenTeil = kMax === 0 ? 0 : 5 * Math.min(1, Math.max(0, kSumme / kMax));
 
   const note = 0.5 * halalTeil + 0.5 * kostenTeil;

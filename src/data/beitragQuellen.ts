@@ -87,8 +87,11 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Welche Halal ETFs, Fonds und Sukuk bei Trade Republic kaufbar sind und welche fehlen", quelle: "Wertpapierliste von Trade Republic", url: "https://assets.traderepublic.com/assets/files/DE/Instrument_Universe_DE_de.pdf", stand: "15.09.2026" },
     { aussage: "Bei Trade Republic laufen Zinsen erst nach dem Einschalten", quelle: "Zinsseite von Trade Republic", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
     { aussage: "Guthabenzins 0,00 Prozent auf dem Verrechnungskonto bei S Broker", quelle: "Preisübersicht von S Broker", url: "https://www.sbroker.de/handel/preisuebersicht", stand: "19.09.2026" },
-    { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },
     { aussage: "Guthabenzins 0,00 Prozent im Jahr beim Depot der flatex Bank", quelle: "Formular der flatex Bank zu den Zinsen", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "20.09.2026" },
+    { aussage: "Zinsen gibt es bei Smartbroker+ nur auf dem Zinskonto, das du eigens eröffnen müsstest", quelle: "Konditionen von Smartbroker+", url: "https://www.smartbrokerplus.de/de-de/konditionen/", stand: "20.09.2026" },
+    { aussage: "Guthabenzins 0 Prozent auf den Verrechnungskonten bei Scalable Capital", quelle: "Zinsübersicht von Scalable Capital", url: "https://de.scalable.capital/zinsuebersicht", stand: "28.09.2026" },
+    { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },
+    { aussage: "Das Guthaben auf dem Verrechnungskonto von tradegate.direct wird nicht verzinst, so teilt es der Support schriftlich mit", quelle: "Dokumente von tradegate.direct", url: "https://tradegate.direct/?showDocuments=true", stand: "21.09.2026" },
   ],
   "trade-republic-depotuebertrag": [
     { aussage: "Sparpläne und Limit-Orders im alten Depot beenden, bevor die Wertpapiere übertragen werden", quelle: "Ratgeber von Finanztip zum Depotübertrag von Trade Republic", url: "https://www.finanztip.de/wertpapierdepot/depotwechsel/depotuebertrag-trade-republic/", stand: "15.01.2026" },

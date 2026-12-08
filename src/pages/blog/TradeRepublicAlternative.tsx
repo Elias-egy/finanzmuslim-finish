@@ -131,8 +131,10 @@ const nachOrder = [...ALTERNATIVEN].filter((a) => Number.isFinite(orderZahl(a)))
 const guenstigste = nachOrder.filter((a) => orderZahl(a) === orderZahl(nachOrder[0]));
 const wocheDepots = ALTERNATIVEN.filter(istWoechentlich);
 const alleSukukDepots = ALTERNATIVEN.filter((a) => sukukVon(a).x === sukukVon(a).y);
-const mitNull = ALTERNATIVEN.filter((a) => /0 % Zinsen/.test(zinsHinweis("depot", a) ?? ""));
-const ohneNull = ALTERNATIVEN.filter((a) => !/0 % Zinsen/.test(zinsHinweis("depot", a) ?? ""));
+/** Guthaben ohne Zins: „0 % Zinsen“ oder „nicht verzinst“ (tradegate.direct), dort gibt es nichts auszulassen. */
+const OHNE_ZINS = /0 % Zinsen|nicht verzinst/;
+const mitNull = ALTERNATIVEN.filter((a) => OHNE_ZINS.test(zinsHinweis("depot", a) ?? ""));
+const ohneNull = ALTERNATIVEN.filter((a) => !OHNE_ZINS.test(zinsHinweis("depot", a) ?? ""));
 const bestIos = Math.max(...ALTERNATIVEN.map(iosZahl));
 const iosBest = ALTERNATIVEN.filter((a) => iosZahl(a) === bestIos);
 const iosTr = iosZahl(tr);
@@ -584,7 +586,7 @@ const TradeRepublicAlternative = () => (
         <H3 id={H.apps.id}>{H.apps.text}</H3>
         <Fliesstext>
           <p>
-            Alle {zahlWort(N)} haben eine App. Bei iOS bekommen {reihe(iosBest.map((a) => a.name))} {zahlDe(bestIos)} von 5 Sternen
+            Alle {zahlWort(N)} haben eine App. Bei iOS {iosBest.length === 1 ? "bekommt" : "bekommen"} {reihe(iosBest.map((a) => a.name))} {zahlDe(bestIos)} von 5 Sternen
             {bestIos === iosTr ? ", so viel wie Trade Republic" : `, Trade Republic ${zahlDe(iosTr)}`}.
           </p>
           {einsEuroSparplan.length > 0 && <p>Wie bei Trade Republic startet der Sparplan bei {reihe(einsEuroSparplan.map((a) => a.name))} schon mit 1&nbsp;€.</p>}

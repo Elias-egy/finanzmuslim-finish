@@ -3,9 +3,11 @@ import tabelle from "@/lib/fixtures/rechnerTabelle20261208.json";
 import { brokerVergleich } from "@/data/brokerVergleich";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { etfSparplanDepots } from "@/data/abgeleiteteVergleiche";
-import { DEPOT_FINANZ_MAX } from "@/data/finanzMax";
-import { depotRechenweg, KOSTEN_GEWICHT, ORDER_STUFEN, ZUSATZ_GEWICHT } from "@/lib/depotMethodik";
-import { rangfolge } from "@/lib/rangfolge";
+import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX } from "@/data/finanzMax";
+import { edelmetallAnzeige } from "@/data/anzeige/edelmetall";
+import { belegIdFuerOesterreich, depotRechenweg, KOSTEN_GEWICHT, ORDER_STUFEN, ZUSATZ_GEWICHT } from "@/lib/depotMethodik";
+import { landVergleich } from "@/data/land";
+import { edelmetallKosten, rangfolge } from "@/lib/rangfolge";
 import { DEPOT_ZUSATZ } from "@/data/depotMethodikDaten";
 import { ANBIETER_BELEGE } from "@/data/anbieterBelege";
 
@@ -50,7 +52,7 @@ const NEUE_NOTE: Readonly<Record<string, number>> = {
   "commerzbank-direktdepot": 1.089450,
   "commerzbank-klassikdepot": 1.089450,
   "commerzbank-premiumdepot": 1.720183,
-  "consorsbank-depot": 4.211371,
+  "consorsbank-depot": 4.394858, // SEO117: Service mit Telefon und E-Mail belegt (0,8), vorher ohne Beleg 4,211371
   "degiro-depot": 2.520521,
   "dkb-depot": 3.387197,
   "fidelity-fondsdepot": 2.152100,
@@ -171,22 +173,23 @@ describe("Methodik Dezember 2026: jede Note gleich der Rechner-Note", () => {
     expect(r.gerankt.map((b) => b.anbieter.id)).toEqual(erwartet);
   });
 
-  it("neue Rangfolge ohne Punkte für unbelegte Werte: S Broker 4,61 vor flatex 4,59, Smartbroker+ 4,48 auf 3, Scalable Capital auf 4, Traders Place (4,43) auf 5, tradegate.direct auf 6, Consorsbank (4,21) auf 8", () => {
+  it("neue Rangfolge ohne Punkte für unbelegte Werte: S Broker 4,61 vor flatex 4,59, Smartbroker+ 4,48 auf 3, Scalable Capital auf 4, Traders Place (4,43) auf 5, Consorsbank (4,39, Service seit 08.12.2026 belegt) auf 6, tradegate.direct auf 7", () => {
     const r = rangfolge(depotAnzeige, "depot", { finanzMax: DEPOT_FINANZ_MAX }).gerankt;
     const b = (id: string) => r.find((x) => x.anbieter.id === id)!;
-    expect(r.slice(0, 6).map((x) => x.anbieter.id)).toEqual([
+    expect(r.slice(0, 7).map((x) => x.anbieter.id)).toEqual([
       "s-broker-direkt-depot",
       "flatex-depot",
       "smartbroker-plus-depot",
       "scalable-capital-free-broker",
       "traders-place-depot",
+      "consorsbank-depot",
       "tradegate-direct-depot",
     ]);
-    expect(r.slice(0, 6).map((x) => x.note)).toEqual([4.61, 4.59, 4.48, 4.45, 4.43, 4.3]);
+    expect(r.slice(0, 7).map((x) => x.note)).toEqual([4.61, 4.59, 4.48, 4.45, 4.43, 4.39, 4.3]);
     expect(b("smartbroker-plus-depot").platz).toBe(3);
     expect(b("traders-place-depot").platz).toBe(5);
-    expect([b("bbbank-depot").platz, b("bbbank-depot").note]).toEqual([7, 4.24]);
-    expect([b("consorsbank-depot").platz, b("consorsbank-depot").note]).toEqual([8, 4.21]);
+    expect([b("bbbank-depot").platz, b("bbbank-depot").note]).toEqual([8, 4.24]);
+    expect([b("consorsbank-depot").platz, b("consorsbank-depot").note]).toEqual([6, 4.39]);
     expect([b("trade-republic-depot").platz, b("trade-republic-depot").note]).toEqual([9, 3.87]);
     expect([b("comdirect-depot").platz, b("comdirect-depot").note]).toEqual([13, 3.53]);
   });
@@ -217,7 +220,7 @@ describe("Methodik Dezember 2026: jede Note gleich der Rechner-Note", () => {
   it("Übernahme der Anbieter-Belege: nur Werte mit Beleg, offene Werte bleiben ohne Eintrag (zählen 0 Punkte), Consorsbank-Sitz bleibt nein", () => {
     const eintraege = Object.entries(ANBIETER_BELEGE);
     const zahl = (k: (typeof MERKMALE)[number]) => eintraege.filter(([, e]) => e[k]).length;
-    expect([zahl("handelsplaetze"), zahl("kundenservice"), zahl("sitz")]).toEqual([38, 57, 63]);
+    expect([zahl("handelsplaetze"), zahl("kundenservice"), zahl("sitz")]).toEqual([38, 58, 63]);
     for (const [id, e] of eintraege) {
       expect(brokerVergleich.some((a) => a.id === id), id).toBe(true);
       for (const k of MERKMALE) {
@@ -273,12 +276,13 @@ describe("Methodik Dezember 2026: jede Note gleich der Rechner-Note", () => {
     expect(ohne).toBeGreaterThan(30);
   });
 
-  it("Prüfung SEO116 M2: Consorsbank (Service ohne Beleg) liegt hinter Traders Place, tradegate.direct und BBBank", () => {
+  it("Prüfung SEO116 M2, SEO117: Consorsbank liegt hinter Traders Place; mit belegtem Service (Telefon, E-Mail, 08.12.2026) steht sie vor tradegate.direct und BBBank", () => {
     const r = rangfolge(depotAnzeige, "depot", { finanzMax: DEPOT_FINANZ_MAX }).gerankt;
     const platz = (id: string) => r.find((b) => b.anbieter.id === id)!.platz;
     expect(platz("consorsbank-depot")).toBeGreaterThan(platz("traders-place-depot"));
-    expect(platz("consorsbank-depot")).toBeGreaterThan(platz("tradegate-direct-depot"));
-    expect(platz("consorsbank-depot")).toBeGreaterThan(platz("bbbank-depot"));
+    expect(platz("consorsbank-depot")).toBeLessThan(platz("tradegate-direct-depot"));
+    expect(platz("consorsbank-depot")).toBeLessThan(platz("bbbank-depot"));
+    expect(ANBIETER_BELEGE["consorsbank-depot"]?.kundenservice).toMatchObject({ wert: "Telefon, E-Mail", anteil: 0.8, stand: "08.12.2026" });
   });
 
   it("die Gewichte sind die aus dem Rechner", () => {
@@ -289,5 +293,38 @@ describe("Methodik Dezember 2026: jede Note gleich der Rechner-Note", () => {
 
   it("jedes Depot der Daten hat Zusatzwerte", () => {
     for (const a of brokerVergleich) expect(DEPOT_ZUSATZ[a.id], a.id).toBeDefined();
+  });
+
+  it("Regel 24 (SEO117-05): Edelmetall zählt Handelsplätze, Kundenservice-Wege und Sitz wie das Depot, nur mit Anbieter-Beleg; tradegate.direct verliert dadurch 6 der 9 Zusatzpunkte", () => {
+    const a = (id: string) => edelmetallAnzeige.find((x) => x.id === id)!;
+    const k = (id: string) => edelmetallKosten(a(id), EDELMETALL_FINANZ_MAX)!;
+    // Dieselben Zeilen und Gewichte wie im Depot (3, 5, 1), der Anteil kommt aus ANBIETER_BELEGE.
+    for (const id of ["tradegate-direct-depot", "s-broker-direkt-depot", "flatex-depot"]) {
+      const w = depotRechenweg(a(id));
+      for (const z of k(id).zusatz.zeilen) expect(z, id).toEqual(w.zeilen.find((x) => x.kriterium === z.kriterium));
+    }
+    const t = k("tradegate-direct-depot");
+    expect(t.zusatz.max).toBe(9);
+    expect(t.zusatz.punkte).toBe(3); // Handelsplätze 0, Service (E-Mail) 2, Sitz 1
+    expect(Math.round(t.teil * 100) / 100).toBe(4.3);
+    // Ohne Beleg zählt 0: ein Depot ohne Eintrag in ANBIETER_BELEGE bekommt keine Zusatzpunkte.
+    const ohne = edelmetallKosten({ ...a("flatex-depot"), id: "ohne-beleg" }, EDELMETALL_FINANZ_MAX)!;
+    expect(ohne.zusatz.zeilen.filter((z) => z.kriterium !== "Sitz der depotführenden Bank in Deutschland").every((z) => z.punkte === 0)).toBe(true);
+    const r = rangfolge(edelmetallAnzeige, "edelmetall", { finanzMax: EDELMETALL_FINANZ_MAX }).gerankt;
+    expect(r.findIndex((b) => b.anbieter.id === "tradegate-direct-depot")).toBeGreaterThan(3);
+    expect(r[0].anbieter.id).toBe("s-broker-direkt-depot");
+  });
+
+  it("Österreich rechnet wie Deutschland: das deutsche Depot derselben Bank liefert den Anbieter-Beleg, die eigenen Papiere des Landes den Halal-Teil", () => {
+    expect(belegIdFuerOesterreich("flatex-depot-at")).toBe("flatex-depot");
+    expect(belegIdFuerOesterreich("flatex-depot-gold-at")).toBe("flatex-depot");
+    expect(belegIdFuerOesterreich("smartbroker-plus-sparplan-at")).toBe("smartbroker-plus-depot");
+    expect(belegIdFuerOesterreich("scalable-capital-depot-at")).toBe("scalable-capital-free-broker");
+    const at = landVergleich("at", "/vergleich/depot")!;
+    const sb = at.anbieter.find((x) => x.id === "smartbroker-plus-depot-at")!;
+    const w = depotRechenweg(sb, ANBIETER_BELEGE, { anteilN: at.anteilN, belegId: belegIdFuerOesterreich(sb.id) });
+    expect(w.halal.max).toBe(15); // 6 ETFs und Fonds, 1 Sukuk, 8 Edelmetalle (Royal Mint steckt darin)
+    expect(w.halal.punkte).toBe(15);
+    expect(w.zeilen.find((z) => z.kriterium === "Kundenservice-Wege")?.punkte).toBe(4);
   });
 });

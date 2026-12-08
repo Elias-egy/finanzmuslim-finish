@@ -28,7 +28,7 @@ import {
   type InhaltEintrag,
   selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
-import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { TITELBILD } from "@/data/titelbilder";
 import { depotAnzeige } from "@/data/anzeige/depot";
 import { kostenKurz } from "@/data/kostenKurz";
@@ -552,7 +552,7 @@ const PASST_FAELLE: Record<string, { id: string; knoten: ReactNode }> = {
           <li>Reichen dir {trE.x} Halal ETFs, bleib dabei und lass die Zinsfunktion aus.</li>
           <li>
             Für die fehlenden Halal ETFs nimmst du ein zweites Depot dazu. Was dafür passt, steht unter{" "}
-            <Base44Link href="/blog/trade-republic-halal">{ANKER_BEITRAG["/blog/trade-republic-halal"]}</Base44Link>.
+            <Base44Link href="/blog/trade-republic-alternative">{beitragName("/blog/trade-republic-alternative")}</Base44Link>.
           </li>
         </ul>
       </>

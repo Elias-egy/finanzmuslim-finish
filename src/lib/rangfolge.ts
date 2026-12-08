@@ -4,7 +4,9 @@ import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GESCHAEFT_FINANZ_MAX, GIRO_FIN
 import { finanzNote, kostenlosReicht } from "@/lib/vergleichLeser";
 import { anzeigeNote, sterne } from "@/lib/anzeigeNote";
 import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
-import { depotRechenweg } from "@/lib/depotMethodik";
+import { belegIdFuerOesterreich, depotRechenweg, zusatzZeilen, type LandOptionen } from "@/lib/depotMethodik";
+import { ANBIETER_BELEGE } from "@/data/anbieterBelege";
+import { DEPOT_ZUSATZ } from "@/data/depotMethodikDaten";
 
 /**
  * Rechenkern der Rangfolge für alle sechs Vergleiche (P3, 26.09.2026).
@@ -131,9 +133,13 @@ import { depotRechenweg } from "@/lib/depotMethodik";
  *    Geschäftskonto und Krypto rechnen weiter nach Regel 8 bis 12 und 21 (`RangOptionen.alterKern` rechnet den Kern von vor Release 2, nur für Tests).
  *    Trading 212 steht nicht mehr im Depot-Vergleich Deutschland, im ETF-Sparplan (`AUS_DEM_DEPOT_VERGLEICH` in `src/data/anzeige/depot.ts`) und im Edelmetall-Vergleich
  *    Deutschland (`AUS_DEM_EDELMETALL_VERGLEICH` in `src/data/edelmetallVergleich.ts`, Elias SEO116-05).
- * 23. Länderlisten (Prüfung des Release-Kandidaten SEO116, 08.12.2026: Österreich bleibt wie live): Wer eine eigene Zahl der Anlagen führt (`opt.anteilN`, nur die Listen in
+ * 23. Länderlisten (Prüfung des Release-Kandidaten SEO116, 08.12.2026): Wer eine eigene Zahl der Anlagen führt (`opt.anteilN`, nur die Listen in
  *    `src/data/land/`), rechnet den Kern, der live steht, ohne Regel 21 und 22 (alle Kostenmerkmale mit den Finanzfluss-Punkten, App und Service entscheiden bei Gleichstand).
- *    `src/lib/landUnveraendert.test.ts` hält Platz und Note jeder Österreich-Liste gegen die Werte von origin/main.
+ *    Aufgehoben für Österreich (Elias, 08.12.2026, SEO117-02: „Smart Broker muss auf 1 anhand der 4 Kriterien, Flatex auf 2, Trader Space auf 3. Das muss auch geändert
+ *    werden“, dazu Trading 212 raus): Mit `opt.land = "at"` rechnen Depot und ETF-Sparplan nach Regel 22 und Edelmetalle nach Regel 24, mit den Papieren des Landes (6, 1, 8)
+ *    und den Anbieter-Belegen des deutschen Depots derselben Bank. Die Schweiz bleibt wie live; `src/lib/landUnveraendert.test.ts` hält sie gegen origin/main.
+ * 24. Edelmetall (Elias, 08.12.2026, SEO117-05, „Irgendwelche Kriterien ziehst du da nicht ein“): Der Kosten-Teil zählt zu den Kosten eines Kaufs dieselben Zusatzkriterien wie
+ *    der Depot-Vergleich, Handelsplätze, Kundenservice-Wege und Sitz, nur mit Anbieter-Beleg, sonst 0 Punkte (`edelmetallKosten`). Die App-Bewertung zählt nicht.
  */
 
 /**
@@ -191,6 +197,11 @@ export type RangOptionen = {
    * Dezember 2026 (Regel 22). Nur die Tests des Kerns setzen das; kein Vergleich auf der Seite tut es.
    */
   alterKern?: boolean;
+  /**
+   * Österreich (Elias, 08.12.2026, SEO117-02: Österreich rechnet nach der Methodik Dezember wie Deutschland): Depot und ETF-Sparplan nach Regel 22, Edelmetalle nach Regel 24.
+   * Die Schweiz setzt das nicht und rechnet weiter wie live (Regel 23).
+   */
+  land?: "at";
 };
 
 /** Faktor auf den Halal-Teil, wenn Zinsen ab Start laufen und erst abgeschaltet werden müssen. */
@@ -463,6 +474,36 @@ export const depotKosten = (a: RohAnbieter, finanzMax: Record<string, number>): 
   kostenAus({ ...a, finanzPunkte: kostenPunkteDepot(a) }, nurKosten(finanzMax));
 
 /**
+ * Regel 24 (Elias SEO117-05, 08.12.2026: tradegate.direct steht im Gold-Vergleich zu weit oben, „Irgendwelche Kriterien ziehst du da nicht ein“): Der Kosten-Teil im
+ * Edelmetall-Vergleich zählt die Kosten eines Kaufs (Depotgebühr, Order, Steuer, Abzug für versteckte Gebühren, Punkte wie `depotKosten`) und dazu dieselben
+ * Zusatzkriterien wie der Depot-Vergleich: Handelsplätze (Gewicht 3), Kundenservice-Wege (5) und Sitz (1), jeweils nur mit Beleg von der Seite des Anbieters
+ * (`ANBIETER_BELEGE`), sonst 0 Punkte. Die App-Bewertung zählt wie im Depot nicht. Liefert null, wenn der Anbieter keine Kosten-Punkte hat.
+ */
+export type EdelmetallKosten = {
+  /** Punkte der Kostenmerkmale (ohne Abzug) und ihre Höchstpunkte. */
+  kosten: { punkte: number; max: number };
+  abzug: number;
+  zusatz: ReturnType<typeof zusatzZeilen>;
+  teil: number;
+};
+export const edelmetallKosten = (a: RohAnbieter, finanzMax: Record<string, number>, land?: LandOptionen): EdelmetallKosten | null => {
+  if (!a.finanzPunkte || Object.keys(a.finanzPunkte).length === 0) return null;
+  const kp = kostenPunkteDepot(a) ?? {};
+  let punkte = 0;
+  let max = 0;
+  for (const [k, m] of Object.entries(nurKosten(finanzMax))) {
+    punkte += kp[k] ?? 0;
+    max += m;
+  }
+  const abzug = Math.min(0, a.finanzPunkte.abzug ?? 0);
+  const schluessel = land?.belegId ?? a.id;
+  const zusatz = zusatzZeilen(ANBIETER_BELEGE[schluessel], DEPOT_ZUSATZ[schluessel]);
+  const gesamt = max + zusatz.max;
+  const teil = gesamt === 0 ? 0 : 5 * Math.min(1, Math.max(0, (punkte + abzug + zusatz.punkte) / gesamt));
+  return { kosten: { punkte, max }, abzug, zusatz, teil };
+};
+
+/**
  * "x von N", "mind. x von N" und "x von N bestätigt": x ist die Zahl der belegten Treffer. Alles andere ist kein Beleg.
  * „bestätigt“ schreiben die Länderlisten statt „mind.“ (DACH1, Regelbuch Nie: keine „mindestens“-Angaben auf der Seite).
  */
@@ -525,6 +566,7 @@ const depotUrteil = (
   zeilen: Record<string, number> = ANTEIL_N,
   neueMethodik = false,
   liveKern = false,
+  land?: LandOptionen,
 ): Urteil => {
   const tuer = a.werte[TOR];
   // Regel 10: Im Depot-Vergleich steht auch ein Depot mit belegtem Zins auf der Liste (Stufe 2, ganz hinten).
@@ -533,7 +575,7 @@ const depotUrteil = (
 
   // Regel 22 (Methodik Dezember 2026): Depot-Vergleich Deutschland und ETF-Sparplan rechnen nach Elias' Gewichten, siehe `src/lib/depotMethodik.ts`.
   if (neueMethodik) {
-    const w = depotRechenweg(a);
+    const w = depotRechenweg(a, ANBIETER_BELEGE, land);
     return {
       art: "bewertet",
       halal: w.halal.teil,
@@ -561,17 +603,26 @@ const depotUrteil = (
  * Gold- und Silber-ETCs und zur Hälfte alle Halal-Anlagen des Depots, wie im Depot-Vergleich. Kosten bleiben die Kosten
  * eines Kaufs (`EDELMETALL_FINANZ_MAX`). Fast alle Depots haben jedes Metall, so entschied vorher allein der Orderpreis.
  */
-const edelmetallUrteil = (a: RohAnbieter, finanzMax: Record<string, number>, anteilN: Record<string, number> = ANTEIL_N, liveKern = false): Urteil => {
+const edelmetallUrteil = (
+  a: RohAnbieter,
+  finanzMax: Record<string, number>,
+  anteilN: Record<string, number> = ANTEIL_N,
+  liveKern = false,
+  land?: LandOptionen,
+): Urteil => {
   const metalle = anteilN === ANTEIL_N ? NUR_METALLE : { halalEdelmetalle: anteilN.halalEdelmetalle ?? 0 };
   const u = depotUrteil(a, finanzMax, "edelmetall", metalle, false, liveKern);
   if (u.art !== "bewertet") return u;
   const alle = depotHalal(a, anteilN);
   const halal = (u.halal + alle.halal) / 2;
+  // Regel 24: Der Kosten-Teil im Edelmetall-Vergleich Deutschland (und Österreich) zählt auch Handelsplätze, Kundenservice-Wege und Sitz mit Anbieter-Beleg wie im Depot.
+  const kosten = liveKern ? (u.kosten ?? 0) : (edelmetallKosten(a, finanzMax, land)?.teil ?? 0);
   return {
     ...u,
     halal,
+    kosten,
     halalVorKredit: ((u.halalVorKredit ?? u.halal) + alle.halalVorKredit) / 2,
-    note: halbe(halal, u.kosten ?? 0),
+    note: halbe(halal, kosten),
   };
 };
 
@@ -651,6 +702,7 @@ const urteil = (
   anteilN: Record<string, number> = ANTEIL_N,
   neueMethodik = false,
   liveKern = false,
+  land?: LandOptionen,
 ): Urteil => {
   switch (kategorie) {
     case "steuer":
@@ -658,9 +710,9 @@ const urteil = (
     case "screener":
       return screenerUrteil(a);
     case "edelmetall":
-      return edelmetallUrteil(a, finanzMax, anteilN, liveKern);
+      return edelmetallUrteil(a, finanzMax, anteilN, liveKern, land);
     case "depot":
-      return depotUrteil(a, finanzMax, kategorie, anteilN, neueMethodik, liveKern);
+      return depotUrteil(a, finanzMax, kategorie, anteilN, neueMethodik, liveKern, land);
     default:
       return zinsUrteil(a, kategorie, finanzMax);
   }
@@ -732,11 +784,13 @@ export const rangfolge = (liste: readonly RohAnbieter[], kategorie: RangKategori
   const abgeraten: Abgeraten[] = [];
 
   // Regel 22: Depot-Vergleich Deutschland und ETF-Sparplan (ohne eigene Zahl der Anlagen) rechnen nach der Methodik Dezember 2026.
-  const nachGenauerNote = kategorie === "depot" && !opt.anteilN && !opt.alterKern;
-  // Regel 23: Die Länderlisten (Österreich, Schweiz) führen ihre eigene Zahl der Anlagen (`opt.anteilN`) und rechnen weiter wie live, ohne Regel 21 und 22.
-  const liveKern = Boolean(opt.anteilN) && !opt.alterKern;
+  // Österreich (`opt.land`, Regel 23 aufgehoben) rechnet ebenso, mit den eigenen Papieren des Landes.
+  const nachGenauerNote = kategorie === "depot" && (!opt.anteilN || opt.land === "at") && !opt.alterKern;
+  // Regel 23: Die Schweiz führt ihre eigene Zahl der Anlagen (`opt.anteilN`) und rechnet weiter wie live, ohne Regel 21 und 22.
+  const liveKern = Boolean(opt.anteilN) && opt.land !== "at" && !opt.alterKern;
   for (const anbieter of liste) {
-    const u = urteil(anbieter, kategorie, finanzMax, anteilN, nachGenauerNote, liveKern);
+    const land: LandOptionen | undefined = opt.land === "at" ? { anteilN, belegId: belegIdFuerOesterreich(anbieter.id) } : undefined;
+    const u = urteil(anbieter, kategorie, finanzMax, anteilN, nachGenauerNote, liveKern, land);
     if (u.art === "abgeraten") abgeraten.push({ anbieter, grund: u.grund });
     else if (u.art === "offen") {
       const angefragt = opt.offeneAnfragen?.has(anbieter.haus ?? anbieter.id) ?? false;

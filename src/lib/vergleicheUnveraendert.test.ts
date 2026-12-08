@@ -56,7 +56,7 @@ const aufnehmen = (): Aufnahme => {
     for (const [pfad, kategorie, max] of LAENDER) {
       const l = landVergleich(land, pfad);
       if (!l || l.anbieter.length === 0) continue;
-      a[`${land.toUpperCase()} ${pfad}`] = bild(l.anbieter, kategorie, { finanzMax: finanzMaxFuerLand(max, land), anteilN: l.anteilN });
+      a[`${land.toUpperCase()} ${pfad}`] = bild(l.anbieter, kategorie, { finanzMax: finanzMaxFuerLand(max, land), anteilN: l.anteilN, ...(land === "at" ? { land: "at" as const } : {}) });
     }
   }
   return a;
@@ -82,21 +82,23 @@ describe("Release 2: alle Vergleiche außer Depot Deutschland und ETF-Sparplan D
       expect(jetzt[name]).toEqual(alt[name]);
     });
   }
-  it("DE Edelmetall: ohne Trading 212 (Platz 1) sonst gleiche Note, gleicher Halal-Teil, gleicher Kosten-Teil, jeder Platz um eins vorn", () => {
+  it("DE Edelmetall: ohne Trading 212 (vorher Platz 1), gleicher Halal-Teil je Anbieter; den Kosten-Teil ändert Regel 24 (Handelsplätze, Service und Sitz mit Anbieter-Beleg, SEO117-05)", () => {
     const vorn = alt["DE Edelmetall"].gerankt;
     expect(vorn[0][0]).toBe("trading-212-depot");
     expect(vorn[0][1]).toBe(1);
-    expect(vorn.some((g, i) => i > 0 && g[1] === 1)).toBe(false);
-    expect(jetzt["DE Edelmetall"].gerankt).toEqual(vorn.slice(1).map((g) => [g[0], g[1] - 1, g[2], g[3], g[4]]));
+    const jetztIds = jetzt["DE Edelmetall"].gerankt.map((g) => g[0]).sort();
+    expect(jetztIds).toEqual(vorn.slice(1).map((g) => g[0]).sort());
+    for (const g of jetzt["DE Edelmetall"].gerankt) expect(g[3], `${g[0]} Halal-Teil`).toBe(vorn.find((v) => v[0] === g[0])![3]);
     expect(jetzt["DE Edelmetall"].nichtBewertet).toEqual(alt["DE Edelmetall"].nichtBewertet);
     expect(jetzt["DE Edelmetall"].abgeraten).toEqual(alt["DE Edelmetall"].abgeraten);
   });
-  it("der Depot-Vergleich Deutschland, der ETF-Sparplan und der Edelmetall-Vergleich Deutschland haben Trading 212 nicht mehr, Österreich schon", () => {
+  it("der Depot-Vergleich Deutschland, der ETF-Sparplan und der Edelmetall-Vergleich Deutschland haben Trading 212 nicht mehr, Österreich seit SEO117 auch nicht, die Schweiz schon", () => {
     expect(depotAnzeige.some((a) => a.id === "trading-212-depot")).toBe(false);
     expect(etfSparplanDepots.some((a) => a.id === "trading-212-depot")).toBe(false);
     expect(alt["DE Edelmetall"].gerankt.some((g) => g[0] === "trading-212-depot")).toBe(true);
     expect(jetzt["DE Edelmetall"].gerankt.some((g) => g[0] === "trading-212-depot")).toBe(false);
     expect(edelmetallAnzeige.some((a) => a.id === "trading-212-depot")).toBe(false);
-    expect(Object.entries(jetzt).some(([k, v]) => k.startsWith("AT") && v.gerankt.some((g) => g[0].startsWith("trading-212")))).toBe(true);
+    expect(Object.entries(jetzt).some(([k, v]) => k.startsWith("AT") && v.gerankt.some((g) => g[0].startsWith("trading-212")))).toBe(false);
+    expect(Object.entries(jetzt).some(([k, v]) => k.startsWith("CH") && v.gerankt.some((g) => g[0].startsWith("trading-212")))).toBe(true);
   });
 });

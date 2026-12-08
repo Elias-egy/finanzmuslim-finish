@@ -43,7 +43,7 @@ const zeige = () =>
 describe("Methodik-Seite: Punkte je Anbieter", () => {
   it("sagt den Kernsatz und nennt den Stand der Methodik: Dezember 2026", () => {
     const text = nb(zeige().textContent);
-    expect(text).toContain("Alle Anbieter bewerten wir nach denselben festen Kriterien, jede Zahl mit Quelle, nachrechenbar.");
+    expect(text).toContain("Alle Anbieter bewerten wir nach denselben festen Kriterien. Die Tabellen nennen zu jedem Wert die Quelle, und jede Note lässt sich nachrechnen.");
     expect(METHODIK_STAND).toBe("Dezember 2026");
     expect(text).toContain("Stand der Methodik: Dezember 2026");
   });

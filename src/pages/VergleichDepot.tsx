@@ -137,6 +137,7 @@ const VergleichDepot = () => (
     finanzMax={DEPOT_FINANZ_MAX}
     filter={FILTER}
     stand={STAND}
+    aktualisiert="08.12.2026"
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026, die 19 neuen Tarife Stand 23.11.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={KRITERIEN}
     faq={FAQ}

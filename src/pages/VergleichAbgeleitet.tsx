@@ -386,6 +386,7 @@ export const VergleichEtfSparplan = () => (
     finanzMax={DEPOT_FINANZ_MAX}
     filter={[]}
     stand={juengsterStand(etfSparplanDepots, "14.09.2026")}
+    aktualisiert="08.12.2026"
     standHinweis="Halal-Merkmale geprüft, Konditionen vom 14.09.2026"
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={SPARPLAN_KRITERIEN}

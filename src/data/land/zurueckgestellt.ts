@@ -32,6 +32,8 @@ export const ZURUECKGESTELLT: Zurueckgestellt[] = [
   { ids: [], kurznamen: ["smartbroker-at"], grund: "Deutscher financeAds-Textlink 55636, für Österreich nicht belegt (Programm 2968, Produkt „Kurzantrag AT“, AT-Tracking offen); Scalable verbot am 26.11.2026 deutsche Textlinks für Österreich; Lauf 2 am 30.11.2026: alle vier Textlinks (55636, 117306, 122832, 124479) führen auf get.smartbrokerplus.de, ein AT-Werbemittel gibt es nicht", offen: "Frage an die financeAds-Betreuung (E5), ob der Link für Neukunden mit Wohnsitz Österreich zählt" },
   /* VG18 (01.12.2026, Elias: „Raus“): Bitpanda Krypto Österreich. Passive Earn läuft automatisch, Abschalten nur über den Kundenservice. */
   { ids: ["bitpanda-standard-at"], kurznamen: [], grund: "Passive Earn läuft automatisch, Abschalten nur über den Kundenservice (Elias 01.12.2026: raus)", offen: "nichts, Entscheidung von Elias; kommt nur zurück, wenn Passive Earn belegt aus ist" },
+  /* SEO117 (Elias 08.12.2026, SEO117-02: „Trade 2 und 2 muss ja auch raus“, wie in Deutschland, dort schon seit SEO116-05): Trading 212 steht auch in Österreich nicht mehr in Depot, ETF-Sparplan und Edelmetallen. Die Schweiz bleibt wie live. */
+  { ids: ["trading-212-depot-at", "trading-212-sparplan-at", "trading-212-depot-gold-at"], kurznamen: [], grund: "Trading 212 ist wie in Deutschland aus den Vergleichen raus (Elias SEO117-02)", offen: "nichts, Entscheidung von Elias" },
   { ids: ["trade-republic-krypto-at"], kurznamen: [], grund: "Echte Coins, Auszahlung auf eigene Wallet und Bezahlmodell für Österreich ohne Beleg", offen: "Mail 2 an Trade Republic offen, die Krypto-Fragen dort ergänzen" },
 ];
 

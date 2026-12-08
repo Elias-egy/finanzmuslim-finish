@@ -352,7 +352,7 @@ export const giroBankFragen = (): BankFrage[] =>
             produkte.length > 1
               ? `Nein. Bei den Konten ${produkte.slice(0, -1).join(", ")} und ${produkte[produkte.length - 1]} von ${a.name} bekommst du Zinsen auf dein Guthaben und kannst sie nicht abschalten.`
               : `Nein. ${bei.charAt(0).toUpperCase()}${bei.slice(1)} bekommst du Zinsen auf dein Guthaben und kannst sie nicht abschalten.`,
-            `Darum ${konten.length > 1 ? "stehen diese Konten" : "steht das Konto"} in unserem Vergleich ganz hinten, unter „Diese Girokonten empfehlen wir nicht“.`,
+            `Darum ${konten.length > 1 ? "stehen diese Girokonten" : "steht das Girokonto"} in unserem Vergleich ganz hinten, unter „Diese Girokonten empfehlen wir nicht“.`,
           ],
         },
       ];
@@ -405,7 +405,7 @@ export const giroSchufaFragen = (): { id: string; frage: string; antwort: string
     antwort: [
       "Ein Guthabenkonto ist ein Girokonto ohne Dispo: Du gibst nur aus, was auf dem Konto liegt.",
       "So ein Konto ist das Basiskonto, das Gesetz beschreibt es als Konto ohne Kreditgeschäft. Auch ein Pfändungsschutzkonto läuft nur auf Guthabenbasis.",
-      `Willst du von Anfang an keinen Dispo: Bei ${giroOhneDispo} der ${giroAnzahl} Konten in unserem Vergleich wird dir nach der Eröffnung keiner eingeräumt.`,
+      `Willst du von Anfang an keinen Dispo: Bei ${giroOhneDispo} der ${giroAnzahl} Girokonten in unserem Vergleich wird dir nach der Eröffnung keiner eingeräumt.`,
     ],
   },
 ];

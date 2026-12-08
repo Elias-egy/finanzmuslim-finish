@@ -53,9 +53,9 @@ export const DATENSTAND = [girokontoAnzeige, depotAnzeige, geschaeftskontoAnzeig
 const prozent = (x: number) => `${Math.round(x * 100)} %`;
 const summe = (m: Record<string, number>) => Object.values(m).reduce((s, x) => s + x, 0);
 
-/** Depot Deutschland (Release 2, Regel 22): Gewichte der Kostenmerkmale plus Handelsplätze, Kundenservice und Sitz. Edelmetalle zählen nur Kostenmerkmale (Regel 21). */
+/** Depot Deutschland (Release 2, Regel 22): Gewichte der Kostenmerkmale plus Handelsplätze, Kundenservice und Sitz. Edelmetalle zählen die Kosten eines Kaufs plus dieselben drei Zusatzkriterien (Regel 24). */
 export const KOSTEN_MAX_DEPOT = summe(KOSTEN_GEWICHT) + summe(ZUSATZ_GEWICHT);
-export const KOSTEN_MAX_EDELMETALL = summe(nurKosten(EDELMETALL_FINANZ_MAX));
+export const KOSTEN_MAX_EDELMETALL = summe(nurKosten(EDELMETALL_FINANZ_MAX)) + summe(ZUSATZ_GEWICHT);
 
 const kategorien = [
   {
@@ -74,7 +74,7 @@ const kategorien = [
       "Gold und Silber: wie viele der 7 Gold- und Silber-ETCs aus unserem Halal-Anlagen-Vergleich kaufbar sind, 50 %",
       "Alle Halal-Anlagen im selben Depot: wie viele der 22 Anlagen kaufbar sind, wie im Depot-Vergleich, 50 %",
     ],
-    finanz: "Depotgebühr 16, Orderkosten 9 (feste Gebühr 6, Prozent 3, kleine Orders wie im Depot), Steuer wird abgeführt 9",
+    finanz: `Depotgebühr 16, Orderkosten 9 (feste Gebühr 6, Prozent 3, kleine Orders wie im Depot), Steuer wird abgeführt 9, Handelsplätze ${ZUSATZ_GEWICHT.handelsplaetze}, Kundenservice-Wege ${ZUSATZ_GEWICHT.kundenservice}, Sitz der depotführenden Bank in Deutschland ${ZUSATZ_GEWICHT.sitz}`,
     max: KOSTEN_MAX_EDELMETALL,
   },
   {
@@ -282,7 +282,7 @@ const VergleichMethodik = () => (
         <h1 className="text-3xl font-bold leading-tight text-foreground md:text-4xl">So bewerten wir</h1>
         <p className="mt-3 text-[17px] text-muted-foreground">
           Prüfe selbst, wie eine Note entsteht: erst die Zinsen, dann Halal-Merkmale und Kosten
-          nach festen Regeln. Alle Anbieter bewerten wir nach denselben festen Kriterien, jede Zahl mit Quelle, nachrechenbar.
+          nach festen Regeln. Alle Anbieter bewerten wir nach denselben festen Kriterien. Die Tabellen nennen zu jedem Wert die Quelle, und jede Note lässt sich nachrechnen.
           Die Note wird gerechnet, die Liste ordnet nach der Note. {UNABHAENGIG_SATZ}{" "}
           <Link to="/wie-ich-geld-verdiene" className="font-semibold text-primary hover:underline">
             Wie ich Geld verdiene
@@ -309,7 +309,7 @@ const VergleichMethodik = () => (
         <p>
           <strong>Drittens: feste Gewichte.</strong> Im Depot-Vergleich zählt jede kaufbare Anlage einen Punkt, ein Fonds mit Ausgabeaufschlag weniger
           (mit Rabatt 0,75 Punkte, voller oder unbekannter Aufschlag 0,5 Punkte), der Royal Mint
-          Gold-ETC {zahlDe(GEWICHT_ROYAL_MINT_DEPOT)} Punkte. Im Edelmetall-Vergleich und in den Listen für Österreich und die Schweiz
+          Gold-ETC {zahlDe(GEWICHT_ROYAL_MINT_DEPOT)} Punkte. Im Edelmetall-Vergleich und in der Liste für die Schweiz
           zählt ein Halal-ETF oder Fonds doppelt so viel wie ein Sukuk oder ein Edelmetall, der Royal Mint Gold-ETC wie ein ETF.
           Räumt dir ein Depot ab Start einen Kredit ein oder ein Girokonto einen Dispo, den du abschalten kannst, zählen die
           Halal-Merkmale 10 % weniger.
@@ -389,9 +389,9 @@ const VergleichMethodik = () => (
         <p>
           Kosten und Konditionen übernehmen wir aus dem öffentlichen Vergleich von Finanzfluss (Daten:
           Biallo) und vergeben Punkte nach deren veröffentlichter Punktetabelle. Kriterien, die nur
-          für Zinssparer zählen, etwa die Höhe des Guthabenzinses, haben wir gestrichen. Im Edelmetall-Vergleich zählt nur, was dich
-          Geld kostet: Depotgebühr, Orderkosten und die Steuer, die der Anbieter abführt. Im Depot-Vergleich und im ETF-Sparplan-Vergleich
-          kommen zu diesen Kosten die Handelsplätze, die Kundenservice-Wege und der Sitz der depotführenden Bank dazu, jeweils mit Beleg vom
+          für Zinssparer zählen, etwa die Höhe des Guthabenzinses, haben wir gestrichen. Im Edelmetall-Vergleich zählen die Kosten
+          eines Kaufs: Depotgebühr, Orderkosten und die Steuer, die der Anbieter abführt. Im Depot-Vergleich, im ETF-Sparplan-Vergleich und im
+          Edelmetall-Vergleich kommen zu diesen Kosten die Handelsplätze, die Kundenservice-Wege und der Sitz der depotführenden Bank dazu, jeweils mit Beleg vom
           Anbieter; was dort nicht belegt ist, zählt 0 Punkte. Die App-Bewertung zählt in diesen drei Vergleichen nicht.
         </p>
         <p>

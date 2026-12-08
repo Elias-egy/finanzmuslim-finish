@@ -29,7 +29,7 @@ import OsWelt, { OS_GRUND } from "@/components/OsWelt";
 import guideVorschau from "@/assets/halal-starter-guide-vorschau.webp";
 import { MIT_OS } from "@/config/phase";
 import { ANZAHL_HALAL_ANLAGEN } from "@/data/anzahlen";
-import { DIENST_META, DIENST_SATZ } from "@/data/dienstleistung";
+import { DIENST_META } from "@/data/dienstleistung";
 
 import eliasCutout from "@/assets/elias-freigestellt.webp";
 import rechnerRender from "@/assets/rechner-v2.webp";
@@ -216,8 +216,7 @@ const Index = () => {
                 <br className="hidden sm:block" /> Glauben zu riskieren
               </h1>
               <p className="max-md:order-2 mt-3 kurz:mt-2 max-w-[680px] text-[17px] [text-wrap:balance] leading-[26px] text-muted-foreground md:mt-6 md:text-[22px] md:leading-[32px]">
-                {/* SEO116 S1: der Definitionssatz steht sichtbar im ersten Schirm, an der Stelle der bisherigen Unterzeile. */}
-                {DIENST_SATZ}
+                Lerne, wie du dein Geld islamkonform anlegst und Zinsen erkennst.
                 {/* Am Handy sagt der Knopf direkt darunter dasselbe. */}
                 <span className="hidden md:inline"> Finde die passenden Produkte in wenigen Schritten.</span>
               </p>
@@ -234,7 +233,6 @@ const Index = () => {
                     Selbsttest starten
                     <ArrowRight className="h-5 w-5" aria-hidden />
                   </Aufruf>
-                  <p className="text-[15px] font-medium text-muted-foreground max-sm:w-full max-sm:text-center">Finde in 3 Fragen, was zu dir passt. 60 Sekunden, kostenlos.</p>
                 </div>
               )}
             </div>

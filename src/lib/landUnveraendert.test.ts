@@ -6,9 +6,10 @@ import { finanzMaxFuerLand } from "@/data/land/landTexte";
 import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, GIRO_FINANZ_MAX, KRYPTO_FINANZ_MAX } from "@/data/finanzMax";
 
 /**
- * Prüfung des Release-Kandidaten SEO116 (08.12.2026): Rangfolge und Noten aller Österreich-Vergleiche (und der Schweiz) sind genau die, die live auf
- * finanzmuslim.com stehen. `vergleicheLiveLaender.json` ist die Ausgabe von `rangfolge()` auf dem Stand origin/main (93cbf8ab, vor Methodik 2 und Release 2):
- * je Anbieter [id, Platz, Note, Halal-Teil, Kosten-Teil]. Die Methodik Dezember 2026 gilt nur für Deutschland (Regel 23 in `src/lib/rangfolge.ts`).
+ * Prüfung des Release-Kandidaten SEO116 (08.12.2026): Rangfolge und Noten der Schweiz sind genau die, die live auf finanzmuslim.com stehen.
+ * `vergleicheLiveLaender.json` ist die Ausgabe von `rangfolge()` auf dem Stand origin/main (93cbf8ab, vor Methodik 2 und Release 2):
+ * je Anbieter [id, Platz, Note, Halal-Teil, Kosten-Teil]. Österreich rechnet seit SEO117-02 (Elias, 08.12.2026) nach der Methodik Dezember wie Deutschland (Regel 23
+ * aufgehoben, `opt.land = "at"`), ohne Trading 212; die Österreich-Werte der Datei sind der Stand live davor und stehen unten als Gegenüberstellung.
  */
 type Bild = Array<[string, number, number, number, number | null]>;
 type Aufnahme = Record<string, { gerankt: Bild; nichtBewertet: string[]; abgeraten: string[] }>;
@@ -27,7 +28,7 @@ const jetzt = (): Aufnahme => {
     for (const [pfad, kategorie, max] of LAENDER) {
       const l = landVergleich(land, pfad);
       if (!l || l.anbieter.length === 0) continue;
-      const r = rangfolge(l.anbieter, kategorie, { finanzMax: finanzMaxFuerLand(max, land), anteilN: l.anteilN });
+      const r = rangfolge(l.anbieter, kategorie, { finanzMax: finanzMaxFuerLand(max, land), anteilN: l.anteilN, ...(land === "at" ? { land: "at" as const } : {}) });
       a[`${land} ${pfad}`] = {
         gerankt: r.gerankt.map((b) => [b.anbieter.id, b.platz, b.note, b.halal, b.kosten] as Bild[number]),
         nichtBewertet: r.nichtBewertet.map((n) => n.anbieter.id),
@@ -37,23 +38,45 @@ const jetzt = (): Aufnahme => {
   return a;
 };
 
-describe("Österreich und Schweiz: Rangfolge und Noten wie live (origin/main)", () => {
+describe("Schweiz: Rangfolge und Noten wie live (origin/main)", () => {
   const alt = live as unknown as Aufnahme;
   const neu = jetzt();
-  it("die Aufnahme deckt alle Österreich-Vergleiche ab (Depot, ETF-Sparplan, Girokonto, Edelmetalle, Krypto)", () => {
+  it("die Aufnahme deckt alle Österreich- und Schweiz-Vergleiche ab (Depot, ETF-Sparplan, Girokonto, Edelmetalle, Krypto)", () => {
     for (const p of ["depot", "etf-sparplan", "girokonto", "edelmetalle", "krypto"]) expect(Object.keys(alt), p).toContain(`at /vergleich/${p}`);
     expect(Object.keys(neu)).toEqual(Object.keys(alt));
   });
-  for (const name of Object.keys(alt)) {
+  for (const name of Object.keys(alt).filter((n) => n.startsWith("ch "))) {
     it(`${name}: Platz, Note, Halal-Teil und Kosten-Teil je Anbieter wie live`, () => {
       expect(neu[name]).toEqual(alt[name]);
     });
   }
-  it("Österreich Depot live: Smartbroker+ 4,63 auf 1, Traders Place 4,39 auf 2", () => {
+  it("Österreich Depot live (vor SEO117): Smartbroker+ 4,63 auf 1, Traders Place 4,39 auf 2", () => {
     const g = alt["at /vergleich/depot"].gerankt;
     expect(g.slice(0, 2).map((x) => [x[0], x[1], x[2]])).toEqual([
       ["smartbroker-plus-depot-at", 1, 4.63],
       ["traders-place-depot-at", 2, 4.39],
     ]);
+  });
+});
+
+describe("Österreich nach der Methodik Dezember wie Deutschland (Elias SEO117-02), ohne Trading 212", () => {
+  const neu = jetzt();
+  const ids = (name: string) => neu[name].gerankt.map((g) => g[0]);
+  it("Trading 212 steht in Depot, ETF-Sparplan und Edelmetalle Österreich nicht mehr, in der Schweiz bleibt es", () => {
+    for (const p of ["depot", "etf-sparplan", "edelmetalle"]) expect(ids(`at /vergleich/${p}`).some((i) => i.startsWith("trading-212")), p).toBe(false);
+    expect(ids("ch /vergleich/depot").some((i) => i.startsWith("trading-212"))).toBe(true);
+  });
+  it("Depot Österreich: Reihenfolge ist Stufe, dann genaue Note, dann Name; Smartbroker+ vorn", () => {
+    const g = neu["at /vergleich/depot"].gerankt;
+    expect(g.slice(0, 5).map((x) => [x[0], x[1], x[2]])).toEqual([
+      ["smartbroker-plus-depot-at", 1, 4.48],
+      ["trade-republic-depot-at", 2, 4.38],
+      ["flatex-depot-at", 3, 4.38],
+      ["scalable-capital-depot-at", 4, 4.37],
+      ["traders-place-depot-at", 5, 4.27],
+    ]);
+  });
+  it("Edelmetalle Österreich rechnet wie Deutschland (Regel 24)", () => {
+    expect(ids("at /vergleich/edelmetalle").slice(0, 3)).toEqual(["flatex-depot-gold-at", "scalable-capital-depot-gold-at", "smartbroker-plus-depot-gold-at"]);
   });
 });

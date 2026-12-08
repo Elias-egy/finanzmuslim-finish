@@ -98,10 +98,11 @@ describe("Check in Österreich (VG21)", () => {
     await lade();
     expect(titel()).toMatch(/^Dein Ergebnis: ein Depot bei /);
     // Regel 20 (Variante A): Smartbroker+ ist in Österreich Nummer 1 der Formel, hat dort aber keinen Partnerlink. Es bleibt Match und bekommt den normalen Link
-    // zur Website (kein /out/, kein Stern); der Partner (Traders Place) steht darunter über /out/ mit Kennung.
+    // zur Website (kein /out/, kein Stern).
     const alle = screen.getAllByRole("link");
     const out = alle.map((a) => a.getAttribute("href") ?? "").filter((h) => h.startsWith("/out/"));
-    expect(out.length).toBeGreaterThanOrEqual(1);
+    // SEO117 (Österreich nach der Methodik Dezember, ohne Trading 212): Platz 1 Smartbroker+ und Platz 2 Trade Republic haben in Österreich beide keinen aktiven Partnerlink,
+    // darum stehen beide mit normalem Link; ein /out/-Link kommt nur vor, wenn der zweite Eintrag einen aktiven hat.
     for (const h of out) expect(h).toMatch(/^\/out\/[a-z0-9-]+-at\?src=fchpat(z)?a$/);
     const normal = alle.filter((a) => a.hasAttribute("data-normaler-link"));
     expect(normal.length).toBeGreaterThanOrEqual(2);

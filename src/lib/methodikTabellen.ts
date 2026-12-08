@@ -25,6 +25,7 @@ import {
   FAKTOR_KREDIT,
   FAKTOR_ZINS_OFFEN,
   depotHalal,
+  edelmetallKosten,
   halalPunkte,
   kostenPunkteDepot,
   nurKosten,
@@ -172,6 +173,7 @@ const edelmetallTabelle = (a: RohAnbieter, platz: number, stand: string, note: n
   });
   const kp = kostenPunkteDepot(a) ?? {};
   const max = nurKosten(EDELMETALL_FINANZ_MAX);
+  const ek = edelmetallKosten(a, EDELMETALL_FINANZ_MAX);
   let summe = 0;
   let hoechst = 0;
   for (const [k, m] of Object.entries(max)) {
@@ -184,6 +186,11 @@ const edelmetallTabelle = (a: RohAnbieter, platz: number, stand: string, note: n
   const abzug = Math.min(0, a.finanzPunkte?.abzug ?? 0);
   summe += abzug;
   zeilen.push({ gruppe: "kosten", kriterium: "Abzug für versteckte Gebühren", wert: abzug < 0 ? `minus ${String(-abzug).replace(".", ",")} Punkte` : "keiner", punkte: abzug, max: 0, quelle: quelleAus(a, [], "depot", stand) });
+  // Regel 24: Handelsplätze, Kundenservice-Wege und Sitz zählen wie im Depot-Vergleich, nur mit Beleg vom Anbieter, sonst 0 Punkte.
+  const zusatz = ek?.zusatz ?? { zeilen: [], punkte: 0, max: 0 };
+  zeilen.push(...zusatz.zeilen);
+  summe += zusatz.punkte;
+  hoechst += zusatz.max;
   const schritte = [
     `Halal-Teil = (${de(metalle.halal)} + ${de(alle.halal)}) ÷ 2 = ${de(halalTeil)}; Gold und Silber: 5 × ${de(mp.punkte)} ÷ ${de(mp.max)}, alle Anlagen: 5 × ${de(ap.punkte)} ÷ ${de(ap.max)}${faktor !== 1 ? `, jeweils × ${de(faktor)} (Zins-Check und Kredit)` : ""}`,
     `Kosten-Teil = 5 × ${de(summe)} ÷ ${de(hoechst)} = ${de(kostenTeil)}`,

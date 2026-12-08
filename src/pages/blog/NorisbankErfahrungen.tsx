@@ -519,7 +519,7 @@ const NorisbankErfahrungen = () => (
                 Ja, das Top-Girokonto kostet seit dem 1. Dezember 2026 für jeden 0 € Kontoführung, ohne Bedingung. So steht es im {extern(NB_QUELLEN.preisaushang, "Preisaushang der Norisbank")} vom
                 1. Dezember 2026.
               </p>
-              <p>Girocard, Mastercard und Überweisungen kosten laut meinem Vergleich ebenfalls 0 €.</p>
+              <p>Die Mastercard und Überweisungen kosten in meinem Vergleich ebenfalls 0 €.</p>
             </Fliesstext>
             <H3 id={H.geldeingang.id}>{H.geldeingang.text}</H3>
             <Fliesstext>

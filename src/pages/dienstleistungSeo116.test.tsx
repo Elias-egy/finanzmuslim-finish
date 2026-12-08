@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import Index from "./Index";
 import Vergleiche from "./Vergleiche";
+import UeberMich from "./UeberMich";
 import VergleichDepot from "./VergleichDepot";
 import VergleichGirokonto from "./VergleichGirokonto";
 import VergleichGeschaeftskonto from "./VergleichGeschaeftskonto";
@@ -78,13 +79,16 @@ describe("SEO116: finanzmuslim als Dienstleister (Vergleichsportal für Muslime)
     expect(DIENST_META_AT.length).toBeLessThanOrEqual(160);
   });
 
-  it("Startseite: Title höchstens 60 Zeichen, Meta ist der Satz, der Satz steht sichtbar im ersten Schirm-Text unter der H1", () => {
+  it("Startseite: Title höchstens 60 Zeichen, Meta ist der Satz, unter der H1 steht der Satz nicht (Elias SEO117-02), die Unterzeile ist wie auf main", () => {
     const { container } = zeige("/", Index);
     expect(document.title.length).toBeLessThanOrEqual(60);
     expect(document.title).toMatch(/Finanzvergleich/);
     expect(meta()).toBe(DIENST_META);
     const h1 = container.querySelector("h1")!;
-    expect(h1.nextElementSibling?.textContent).toContain(DIENST_SATZ);
+    expect(h1.nextElementSibling?.textContent).not.toContain("Vergleichsportal");
+    expect(h1.nextElementSibling?.textContent).toContain("Lerne, wie du dein Geld islamkonform anlegst und Zinsen erkennst.");
+    expect(container.textContent).not.toContain("Finde in 3 Fragen");
+    expect(container.textContent).not.toContain(DIENST_SATZ);
   });
 
   it("Organization-Schema der Startseite: description ist der Satz, areaServed Deutschland und Österreich, Katalog mit allen Vergleichen, keine Bewertung", () => {
@@ -97,9 +101,10 @@ describe("SEO116: finanzmuslim als Dienstleister (Vergleichsportal für Muslime)
     expect(JSON.stringify(organizationJsonLd)).not.toMatch(/aggregateRating|Review|ratingValue/);
   });
 
-  it("/vergleiche: Satz als erster Absatz, Meta ist der Satz, hreflang de-DE, de-AT und x-default", () => {
+  it("/vergleiche: der erste Absatz ist wie auf main (Elias SEO117-06: der Satz steht nicht blind auf der Seite), Meta ist der Satz, hreflang de-DE, de-AT und x-default", () => {
     const { container } = zeige("/vergleiche", Vergleiche);
-    expect(container.querySelector("h1")?.nextElementSibling?.textContent).toBe(DIENST_SATZ);
+    expect(container.querySelector("h1")?.nextElementSibling?.textContent).toMatch(/^Wir prüfen Anbieter nach Kriterien, die in normalen Vergleichen fehlen\./);
+    expect(container.textContent).not.toContain(DIENST_SATZ);
     expect(meta()).toBe(DIENST_META);
     expect(hreflang()).toEqual([
       "de-DE https://finanzmuslim.com/vergleiche",
@@ -108,9 +113,10 @@ describe("SEO116: finanzmuslim als Dienstleister (Vergleichsportal für Muslime)
     ]);
   });
 
-  it("/at/vergleiche: Satz mit „in Österreich“, Titel mit Österreich, hreflang wie in Deutschland", () => {
+  it("/at/vergleiche: erster Absatz wie auf main, Meta mit „in Österreich“, Titel mit Österreich, hreflang wie in Deutschland", () => {
     const { container } = zeige("/at/vergleiche", Vergleiche);
-    expect(container.querySelector("h1")?.nextElementSibling?.textContent).toBe(DIENST_SATZ_AT);
+    expect(container.querySelector("h1")?.nextElementSibling?.textContent).toMatch(/^Wir prüfen Anbieter nach Kriterien, die in normalen Vergleichen fehlen\./);
+    expect(container.textContent).not.toContain(DIENST_SATZ_AT);
     expect(meta()).toBe(DIENST_META_AT);
     expect(document.title).toContain("Österreich");
     expect(hreflang()).toContain("de-AT https://finanzmuslim.com/at/vergleiche");
@@ -144,6 +150,14 @@ describe("SEO116: finanzmuslim als Dienstleister (Vergleichsportal für Muslime)
       expect(hreflang()).toContain(`de-DE https://finanzmuslim.com${pfad}`);
     });
   }
+
+  it("/ueber-mich: die Leistung steht sichtbar im Fließtext (Elias SEO117-06: nur dort, eingebettet), mit den Vergleichen und ohne Anzahl", () => {
+    const { container } = zeige("/ueber-mich", UeberMich);
+    const text = (container.textContent ?? "").replace(/\u00a0/g, " ").replace(/\s+/g, " ");
+    expect(text).toContain("Ich vergleiche Girokonten, Depots, Geschäftskonten, Gold und Krypto-Börsen danach, ob du sie ohne Zinsen nutzen kannst");
+    expect(text).toMatch(/Vergleichsportal für Muslime/);
+    expect(text).not.toMatch(/\d+ (Anbieter|Depots|Girokonten) (verglichen|im Vergleich)/);
+  });
 
   it("llms.txt beginnt mit dem Satz und nennt /at/vergleiche", () => {
     const text = readFileSync(path.join(WURZEL, "public/llms.txt"), "utf8").replace(/\n> /g, " ");

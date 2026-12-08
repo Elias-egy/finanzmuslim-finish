@@ -41,7 +41,7 @@ describe("Vergleiche zitierbar (SEO115 U1, M10 bis M12)", () => {
   afterEach(cleanup);
 
   // SEO116 (Hebel 6, Punkt 5): Krypto und Screening ändern sich inhaltlich und zeigen den 8. Dezember; die Seiten ohne neuen Inhalt bleiben beim Tag des Monats-Updates.
-  it("Aktualisiert am: nur Krypto und Screening tragen den 8. Dezember, Depot und Steuersoftware bleiben beim Update-Tag", () => {
+  it("Aktualisiert am: Krypto, Screening, Depot, ETF-Sparplan, Edelmetalle und Girokonto tragen den 8. Dezember (neue Reihenfolge oder neuer Inhalt), Steuersoftware bleibt beim Update-Tag", () => {
     const datum = (pfad: string, Seite: () => JSX.Element) => {
       const { container } = render(
         <MemoryRouter initialEntries={[pfad]}>
@@ -52,12 +52,19 @@ describe("Vergleiche zitierbar (SEO115 U1, M10 bis M12)", () => {
       cleanup();
       return [...t.matchAll(/Aktualisiert am: (\d{1,2}\. \p{L}+ \d{4})/gu)].map((m) => m[1]);
     };
-    for (const [pfad, Seite] of [["/vergleich/krypto", VergleichKrypto], ["/vergleich/screening-apps", VergleichScreener]] as const) {
+    for (const [pfad, Seite] of [
+      ["/vergleich/krypto", VergleichKrypto],
+      ["/vergleich/screening-apps", VergleichScreener],
+      ["/vergleich/depot", VergleichDepot],
+      ["/vergleich/etf-sparplan", VergleichEtfSparplan],
+      ["/vergleich/edelmetalle", VergleichEdelmetalle],
+      ["/vergleich/girokonto", VergleichGirokonto],
+    ] as const) {
       const d = datum(pfad, Seite);
       expect(d.length, pfad).toBeGreaterThan(0);
       for (const x of d) expect(x, pfad).toBe("8. Dezember 2026");
     }
-    for (const [pfad, Seite] of [["/vergleich/depot", VergleichDepot], ["/vergleich/steuersoftware", VergleichSteuersoftware]] as const) {
+    for (const [pfad, Seite] of [["/vergleich/steuersoftware", VergleichSteuersoftware]] as const) {
       const d = datum(pfad, Seite);
       expect(d.length, pfad).toBeGreaterThan(0);
       for (const x of d) expect(x, pfad).toBe("3. Dezember 2026");

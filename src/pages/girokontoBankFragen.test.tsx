@@ -102,7 +102,7 @@ describe("Girokonto-Vergleich: Guthabenkonto und Schufa (SEO116)", () => {
     }
     expect(fragen[0].antwort[0].startsWith("Ja, ein Basiskonto.")).toBe(true);
     expect(fragen[1].antwort[0].startsWith("Ein Guthabenkonto ist")).toBe(true);
-    expect(fragen[1].antwort.join(" ")).toContain(`Bei ${giroOhneDispo} der ${giroAnzahl} Konten`);
+    expect(fragen[1].antwort.join(" ")).toContain(`Bei ${giroOhneDispo} der ${giroAnzahl} Girokonten`);
     const auslaender = c.querySelector("h2#auslaender")!;
     for (const f of fragen) expect(Boolean(c.querySelector(`h3#${f.id}`)!.compareDocumentPosition(auslaender) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
   });

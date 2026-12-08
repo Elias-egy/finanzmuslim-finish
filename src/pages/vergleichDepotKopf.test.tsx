@@ -134,9 +134,10 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         expect(container.querySelector('img[src*="elias-autor"]')).not.toBeNull();
         // Der Seitenstand ist UPDATE_TAG, außer ein Beleg der Daten ist jünger (Krypto: Finst-Sicherheitsdaten vom 07.12.2026; VergleichsSeite seitenStand).
         // SEO116: Krypto trägt zusätzlich den Tag der inhaltlichen Änderung (`aktualisiert`, 08.12.2026: Kurz gesagt, Tabellen), wenn er jünger ist.
+        // SEO117 (Prüfung Release 2, M-B): Depot, ETF-Sparplan, Edelmetalle und Girokonto haben im Release neue Plätze oder neue Abschnitte und tragen ebenfalls den 08.12.2026.
         const tagZahl = (t: string) => t.split(".").reverse().join("");
         const datenStand = juengsterStand(kryptoAnzeige, "16.09.2026");
-        const stand = name === "Krypto" ? (tagZahl("08.12.2026") > tagZahl(datenStand) ? "08.12.2026" : datenStand) : UPDATE_TAG;
+        const stand = name === "Krypto" ? (tagZahl("08.12.2026") > tagZahl(datenStand) ? "08.12.2026" : datenStand) : ["Depot", "ETF-Sparplan", "Edelmetalle", "Girokonto"].includes(name) ? "08.12.2026" : UPDATE_TAG;
         const erwartet = tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
         expect(text).toContain(`Aktualisiert am: ${datumLang(erwartet)}`);
       });
