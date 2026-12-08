@@ -202,6 +202,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
       "weitere-halal-etfs",
       "welcher-passt",
       "was-macht-gute-halal-etfs-aus",
+      "sind-etfs-halal",
       "was-ist-ein-halal-etf",
       "haeufige-fragen",
       "quellen-liste",
@@ -452,7 +453,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(c.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Halal ETF");
     // B4/B5: Autor, Veröffentlicht … Aktualisiert, Teilen nur LinkedIn, WhatsApp, Link kopieren
     const kopf = c.querySelector('[data-vorlage="beitragskopf"]')!;
-    expect(kopf.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 16\.08\.2026.*Aktualisiert 07\.12\.2026/);
+    expect(kopf.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 16\.08\.2026.*Aktualisiert 08\.12\.2026/);
     const teilen = c.querySelector('[data-vorlage="teilen"]')!;
     expect([...teilen.querySelectorAll("a, button")].map((x) => x.getAttribute("aria-label"))).toEqual(["Auf LinkedIn teilen", "Auf WhatsApp teilen", "Auf Facebook teilen", "Link kopieren"]);
     expect(c.textContent).not.toMatch(/Folgen/);
@@ -467,7 +468,8 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(inhalt.querySelector('[data-vorlage="toc-kasten"]')!.className).toContain("max-h-[calc(100vh-116px)]");
     for (const h of c.querySelectorAll("h2[id]")) expect(inhalt.querySelector(`a[href="#${h.id}"]`), h.id).not.toBeNull();
     etfListe.forEach((e) => expect(inhalt.querySelector(`a[href="#${anker(e)}"]`), e.name).not.toBeNull());
-    expect(inhalt.querySelectorAll("li").length).toBe(c.querySelectorAll("h2[id]").length + 2 + etfListe.length);
+    // SEO116: dazu die H3 „SPUS aus den USA“ eingerückt
+    expect(inhalt.querySelectorAll("li").length).toBe(c.querySelectorAll("h2[id]").length + 3 + etfListe.length);
     etfListe.forEach((e) => expect(c.querySelector(`[data-liste="nummeriert"] a[href="#${anker(e)}"]`)).not.toBeNull());
     expect(c.querySelector('[data-vorlage="lese-ring"]')).toBeNull();
     // B21: H2 „Häufige Fragen zu Halal ETFs“, offen

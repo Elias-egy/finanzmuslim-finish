@@ -31,6 +31,8 @@ const datei = (slug: string) => {
   // SEO103 Nacht: Muster Guide (D7) und Erfahrung (C5).
   if (slug === "halal-investieren") return "src/pages/blog/HalalInvestieren.tsx";
   if (slug === "trade-republic-halal") return "src/pages/blog/TradeRepublicHalal.tsx";
+  // SEO116: eigene Seite für „trade republic alternative“.
+  if (slug === "trade-republic-alternative") return "src/pages/blog/TradeRepublicAlternative.tsx";
   // SEO107 E3: die sechs neuen Beiträge der Nacht liegen unter src/pages/blog.
   if (["norisbank-erfahrungen", "traders-place-erfahrungen", "zakat", "spenden-im-islam", "goldsparplan", "halal-aktien"].includes(slug)) return `src/pages/blog/${name}.tsx`;
   return `src/pages/wissen/${name}.tsx`;
@@ -134,7 +136,8 @@ describe("Blog-Register", () => {
       const b = [...wissenBeitraege, ...BEITRAEGE_NICHT_LIVE].find((x) => x.slug === slug)!;
       expect(b.name, slug).toBe(h1);
       // SEO115: zakat und spenden-im-islam am 7. Dezember 2026 zitierbar gemacht, die vier anderen blieben am 6.
-      expect(b.datum, slug).toBe(["zakat", "spenden-im-islam"].includes(slug) ? "7. Dezember 2026" : "6. Dezember 2026");
+      // SEO116: norisbank-erfahrungen am 8. Dezember 2026 um die DM-Fragen ergänzt (kostenlos, Geldeingang, Tagesgeld-Angebot).
+      expect(b.datum, slug).toBe(["zakat", "spenden-im-islam"].includes(slug) ? "7. Dezember 2026" : slug === "norisbank-erfahrungen" ? "8. Dezember 2026" : "6. Dezember 2026");
     }
   });
 

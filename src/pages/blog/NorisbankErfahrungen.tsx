@@ -59,6 +59,8 @@ export const NB_QUELLEN = {
   kritischeAnleger: "https://www.kritische-anleger.de/norisbank/erfahrungen/",
   startseite: "https://www.norisbank.de/",
   sicherheit: "https://www.norisbank.de/service/kontakt-und-wissen/haeufige-fragen/faq-sicherheit.html",
+  /** SEO116: Preisaushang vom 01.12.2026 („Monatliche Grundgebühr (Kontoführung) 0,00 EUR“, Fußnote „Ab 18 Jahren, Bonität vorausgesetzt“), gelesen 04.12.2026 (Vault raw/2026-12-04-dm3-recherche-schweiz-sparda-norisbank.md Abschnitt 4). */
+  preisaushang: "https://www.norisbank.de/dam/norisbank/de/shared/pdf/nb_Preisaushang.pdf",
 } as const;
 
 /** Zahlen aus den gelesenen Seiten (Abruf 06.12.2026), fest im Text; der Test hält sie gegen den Text. */
@@ -75,7 +77,7 @@ export const TITEL = "Norisbank Erfahrungen 2026: was Kunden über Girokonto, Ap
 export const TITLE_TAG = "Norisbank Erfahrungen 2026: Kosten, Zinsen, App und Kritik";
 export const META = `Norisbank Erfahrungen: Was Kunden im App Store und bei Trustpilot sagen, was das Girokonto kostet und welchen Platz es in meinem Vergleich von ${giroAnzahl} Konten hat.`;
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT };
 const RECHTSHINWEIS =
   `Bewertungen und Angaben der Bank wie am ${STAND} gelesen.`;
@@ -92,6 +94,8 @@ const SCHLUSS = { titel: `Keine Zinsen, kein Dispo, für jeden kostenlos: mein P
 const sterne = (s: unknown) => String(s ?? "").replace(" / 5", "");
 /** Kontoführung im Monat aus den Daten („0 €“). */
 const KONTO_PREIS = geld(w(noris, "kontofuehrung"));
+/** SEO116: „0 € ohne Bedingung“ nur, solange die Daten des Vergleichs 0 € ohne Bedingung führen (Beleg kontopreise.ts: Startseite und Preisaushang 01.12.2026). */
+export const OHNE_BEDINGUNG = istNull(KONTO_PREIS) && /^0\s?€$/.test(w(noris, "kontofuehrung").trim());
 const ZINS_SATZ = zinsHinweis("girokonto", noris) ?? "";
 /** Tabelle „Was kostet das Girokonto?“: dieselben Zeilen wie auf der Bank-Seite, nur die Norisbank, ohne App-Bewertung (die Zahl steht oben aus dem App Store) und ohne Filialen. */
 const KOSTEN_ZEILEN = zeilenGegen(NORIS_ID, NORIS_ID).filter((z) => !z.merkmal.startsWith("App-Bewertung") && z.merkmal !== "Filialen" && z.merkmal !== "Platz im Vergleich");
@@ -107,6 +111,10 @@ export const H = {
   app: { id: "wie-gut-ist-die-app", text: "Wie gut ist die Norisbank App?" },
   service: { id: "wie-gut-ist-der-kundenservice", text: "Wie gut ist der Kundenservice der Norisbank?" },
   kosten: { id: "was-kostet-das-girokonto", text: "Was kostet das Girokonto der Norisbank?" },
+  /* SEO116 (Lücke 3 aus Vault data/seo/seo116/dm-themen.md, ca. 29 Gespräche): die Fragen der Leute wörtlich als H3, erster Satz die Antwort. */
+  kostenlos: { id: "ist-die-norisbank-wirklich-kostenlos", text: "Ist die Norisbank wirklich kostenlos?" },
+  geldeingang: { id: "muss-geld-eingehen", text: "Muss bei der Norisbank Geld eingehen?" },
+  tagesgeld: { id: "tagesgeld-angebot", text: "Was ist mit dem Tagesgeld-Angebot der Norisbank?" },
   finanzfluss: { id: "finanzfluss-note", text: "Wie schneidet die Norisbank bei Finanzfluss ab?" },
   zinsen: { id: "zinsen-aufs-guthaben", text: "Zahlt die Norisbank Zinsen aufs Guthaben?" },
   eroeffnen: { id: "konto-eroeffnen", text: "Wie eröffne ich ein Girokonto bei der Norisbank?" },
@@ -126,8 +134,11 @@ const INHALT: InhaltEintrag[] = [
   { id: H.app.id, titel: H.app.text },
   { id: H.service.id, titel: H.service.text },
   { id: H.kosten.id, titel: H.kosten.text },
+  { id: H.kostenlos.id, titel: H.kostenlos.text, tief: true },
+  { id: H.geldeingang.id, titel: H.geldeingang.text, tief: true },
   { id: H.finanzfluss.id, titel: H.finanzfluss.text },
   { id: H.zinsen.id, titel: H.zinsen.text },
+  { id: H.tagesgeld.id, titel: "Das Tagesgeld-Angebot", tief: true },
   { id: H.eroeffnen.id, titel: H.eroeffnen.text },
   { id: H.wechsel.id, titel: H.wechsel.text },
   { id: H.sicher.id, titel: H.sicher.text },
@@ -310,7 +321,10 @@ const NorisbankErfahrungen = () => (
               {BEWERTUNGEN.finanztip.berichte} Berichte positiv, {BEWERTUNGEN.finanztip.negativ} % negativ.
             </li>
             <li>
-              <strong>Lob:</strong> Kunden loben die App und den Kontowechselservice. Das Konto kostet {KONTO_PREIS} im Monat.
+              <strong>Lob:</strong> Kunden loben die App und den Kontowechselservice.
+            </li>
+            <li>
+              <strong>Kosten:</strong> Das Top-Girokonto kostet {KONTO_PREIS} im Monat{OHNE_BEDINGUNG ? ", seit dem 1. Dezember 2026 ohne Bedingung und auch ohne Geldeingang" : ""}.
             </li>
             <li>
               <strong>Kritik:</strong> Kunden klagen über die Eröffnung per Post, über die Hotline und über Probleme beim Login.
@@ -474,7 +488,7 @@ const NorisbankErfahrungen = () => (
         <H2 id={H.kosten.id}>{H.kosten.text}</H2>
         <Fliesstext>
           <p>
-            Das Top-Girokonto kostet {KONTO_PREIS} im Monat. Die Bank schreibt auf ihrer {extern(NB_QUELLEN.startseite, "Startseite")}, das Konto gebe es ohne Mindestaltersgrenze und Geldeingang.
+            Das Top-Girokonto kostet {KONTO_PREIS} im Monat. Die Bank schreibt auf ihrer {extern(NB_QUELLEN.startseite, "Startseite")}, das Konto gebe es ohne Geldeingang.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
@@ -484,7 +498,7 @@ const NorisbankErfahrungen = () => (
             beschriftung="Das Top-Girokonto der Norisbank: Kontoführung, Zinsen, Dispo, Karten, Apple Pay und Bargeld"
             spalten={["Norisbank"]}
             zeilen={KOSTEN_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: [z.werte[0]] }))}
-            quelle={`Angaben der Anbieter laut meinem Girokonto-Vergleich, Stand ${AKTUALISIERT.text}.`}
+            quelle={`Angaben der Anbieter laut meinem Girokonto-Vergleich, Stand ${STAND}.`}
           />
         </div>
         <Fliesstext>
@@ -497,6 +511,25 @@ const NorisbankErfahrungen = () => (
             {KOSTENLOS_EINZAHLEN ? " Einzahlen kannst du kostenlos an Geldautomaten der Deutschen Bank mit Einzahlfunktion." : ""}
           </p>
         </Fliesstext>
+        {OHNE_BEDINGUNG && (
+          <>
+            <H3 id={H.kostenlos.id}>{H.kostenlos.text}</H3>
+            <Fliesstext>
+              <p>
+                Ja, das Top-Girokonto kostet seit dem 1. Dezember 2026 für jeden 0 € Kontoführung, ohne Bedingung. So steht es im {extern(NB_QUELLEN.preisaushang, "Preisaushang der Norisbank")} vom
+                1. Dezember 2026.
+              </p>
+              <p>Girocard, Mastercard und Überweisungen kosten laut meinem Vergleich ebenfalls 0 €.</p>
+            </Fliesstext>
+            <H3 id={H.geldeingang.id}>{H.geldeingang.text}</H3>
+            <Fliesstext>
+              <p>
+                Nein, die Kontoführung kostet auch ohne Mindestgeldeingang 0 €. Das schreibt die Bank auf ihrer {extern(NB_QUELLEN.startseite, "Startseite")}.
+              </p>
+              <p>Eröffnen kannst du das Top-Girokonto ab 18 Jahren, die Bank prüft dabei deine Bonität.</p>
+            </Fliesstext>
+          </>
+        )}
       </section>
 
       <Base44Aufruf form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
@@ -521,6 +554,15 @@ const NorisbankErfahrungen = () => (
         <Fliesstext>
           <p>Das Top-Girokonto zahlt keine Zinsen aufs Guthaben. Du musst dafür nichts extra abstellen.</p>
           <p>{ZINS_SATZ}</p>
+        </Fliesstext>
+        <H3 id={H.tagesgeld.id}>{H.tagesgeld.text}</H3>
+        <Fliesstext>
+          <p>
+            Das Tagesgeld-Angebot, das die Norisbank auf ihrer Seite zeigt, gehört zum Top-Zinskonto, einem eigenen Konto. Das kannst du ignorieren: Zahle dort nichts ein, dann fallen keine Zinsen
+            an, und dein Girokonto bleibt ohne Zinsen.
+          </p>
+        </Fliesstext>
+        <Fliesstext>
           <p>
             {extern(NB_QUELLEN.finanzfluss, "Finanzfluss")} führt das Top-Zinskonto als kostenloses Unterkonto mit Zinsen. Zinsen auf dem Girokonto selbst nennt es „nicht enthalten“.
           </p>

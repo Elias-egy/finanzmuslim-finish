@@ -39,6 +39,7 @@ describe("RSS-Feed für /blog (B19)", () => {
       const pfad = b.pfad ?? `/blog/${b.slug}`;
       expect(links, pfad).toContain(`https://finanzmuslim.com${pfad}`);
     }
-    expect(xml).not.toContain("trade-republic-alternative");
+    // SEO116: /blog/trade-republic-alternative ist wieder eine eigene Seite und steht im Feed.
+    expect(xml).toContain("https://finanzmuslim.com/blog/trade-republic-alternative");
   });
 });

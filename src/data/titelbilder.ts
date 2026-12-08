@@ -20,6 +20,11 @@ export const TITELBILD = {
     "/bilder/blog/trade-republic-halal/titelbild.jpg",
     "Trade Republic: das Logo in der Mitte, rundherum vier Fotos von der Startseite des Anbieters",
   ),
+  /** SEO116: eigene Seite /blog/trade-republic-alternative wieder da, das Bild der alten Seite (Logos S Broker, Smartbroker+, flatex, Traders Place). */
+  alternativeTradeRepublic: bild(
+    "/bilder/blog/trade-republic-alternative/titelbild.jpg",
+    "Trade Republic groß, darunter Alternativen mit den Logos von S Broker, Smartbroker+, flatex und Traders Place",
+  ),
   dreierScalable: bild(
     "/bilder/blog/scalable-capital-vs-trade-republic/titelbild.jpg",
     "Die Startseiten von S Broker (Nr. 1), Scalable Capital (Nr. 8) und Trade Republic (Nr. 11) nebeneinander in einem Bild",
