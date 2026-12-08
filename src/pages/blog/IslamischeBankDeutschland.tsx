@@ -751,8 +751,8 @@ const IslamischeBankDeutschland = () => (
           {/* Kein Satz zur Aufsicht: Das Wort steht auf dieser Seite seit Elias SEO108-01 w5 („BaFin-Abschnitt raus“) nicht mehr (Test „Regeln“). Der Beleg liegt bei
               BAFIN_KT_QUELLE; ob er auf die Seite darf, entscheidet Elias (bau-runde3.md). */}
           <p>
-            Die Bank gehört zur Kuveyt Türk Beteiligungsbank in Istanbul. Deren Hauptgesellschafter ist mit über 58 Prozent das Kuwait Finance House, so steht es auf der{" "}
-            {extern(KT_UEBER_QUELLE, "Seite der KT Bank")}.
+            {/* Prüfung R3a: ohne „so steht es auf der Seite der KT Bank“ (memory kein-laut-anbieter), der Beleg steckt im Link. */}
+            Die Bank gehört zur {extern(KT_UEBER_QUELLE, "Kuveyt Türk Beteiligungsbank")} in Istanbul. Deren Hauptgesellschafter ist mit über 58 Prozent das Kuwait Finance House.
           </p>
         </Fliesstext>
       </section>

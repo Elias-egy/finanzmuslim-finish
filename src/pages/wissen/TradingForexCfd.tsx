@@ -496,12 +496,12 @@ const TradingForexCfd = () => (
           </p>
           <p>Ein Bruchteil eines Geschäfts zu ändern macht das Geschäft nicht islamisch. Alles andere bleibt, wie es war.</p>
           <p>Der Hebel bleibt, die Shorts bleiben, die CFDs bleiben, und die Wettstruktur bleibt.</p>
+          <p>
+            Absicherungen wie Verlustbegrenzungen oder garantierte Stopps sind sinnvoller Verbraucherschutz. Sie machen aus einer Wette keinen Handel.</p>
           {/* SEO117 Runde 3 (wettbewerb-runde3.md, halal broker Punkt 4): Rückweg zum Abschnitt „Halal Broker“ im Depot-Vergleich. */}
           <p>
             Depot-Broker und CFD-Broker mit islamischem Konto nebeneinander: <TL to="/vergleich/depot#halal-broker">Halal Broker im Depot-Vergleich</TL>.
           </p>
-          <p>
-            Absicherungen wie Verlustbegrenzungen oder garantierte Stopps sind sinnvoller Verbraucherschutz. Sie machen aus einer Wette keinen Handel.</p>
         </Fliesstext>
       </section>
 

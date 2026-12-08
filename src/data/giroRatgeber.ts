@@ -266,10 +266,10 @@ export const giroFragen = (): Array<{ frage: string; antwort: string }> => {
     const ktGratis = /^0\s?€$/.test(String(kt.werte.kontofuehrung ?? "").trim());
     const ktOhneDispo = kt.werte.keinDispoAbStart === "gut";
     const uebrigeOhneZins = giroOhneZinsen - (kt.werte.zinsfreiAbStart === "gut" ? 1 : 0);
-    const ktKurz = [ktGratis ? "0 € Kontoführung" : "", ktOhneDispo ? "kein Dispo" : ""].filter(Boolean).join(", ");
+    const ktKurz = [ktGratis ? "mit 0 € Kontoführung" : "", ktOhneDispo ? "ohne Dispo" : ""].filter(Boolean).join(" und ");
     f.push({
       frage: "Gibt es ein islamisches Girokonto in Deutschland?",
-      antwort: `Ja, eins: das ${kt.produkt} der KT Bank AG in Frankfurt${ktKurz ? `, ${ktKurz}` : ""}, von der Bank, die über sich schreibt, sie sei die „erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“. Die übrigen ${giroAnzahl - 1} Girokonten in unserem Vergleich sind normale Girokonten, ${uebrigeOhneZins} davon nutzt du ohne Zinsen, mehr dazu unter [${beitragName("/blog/islamische-bank-deutschland")}](/blog/islamische-bank-deutschland).`,
+      antwort: `Ja, eins: das ${kt.produkt} der KT Bank in Frankfurt${ktKurz ? ` ${ktKurz}` : ""}, von der Bank, die sich als „erste und einzige Bank in Deutschland und in der Eurozone mit islamkonformem Geschäftsmodell“ beschreibt. Die übrigen ${giroAnzahl - 1} Girokonten in unserem Vergleich sind normale Girokonten, ${uebrigeOhneZins} davon nutzt du ohne Zinsen, mehr dazu unter [${beitragName("/blog/islamische-bank-deutschland")}](/blog/islamische-bank-deutschland).`,
     });
   }
   for (const id of ["norisbank-top-girokonto", "bbbank-bettersmart"]) {

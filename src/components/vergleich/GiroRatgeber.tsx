@@ -129,7 +129,7 @@ const EINTRAEGE: RatgeberEintrag[] = [
   { id: "konten-im-test", titel: "Konten im Test" },
   { id: "fragen-zu-banken", titel: "Was ist mit meiner Bank?" },
   ...giroTop3.map((a) => ({ id: `konto-${a.id}`, titel: `${a.name} ${a.produkt}`, tief: true })),
-  { id: "islamisches-girokonto", titel: "Islamisches Girokonto: KT Bank oder normales Konto?" },
+  { id: "islamisches-girokonto", titel: "Islamisches Girokonto: KT Bank oder normales Girokonto?" },
   { id: "girokonto-kosten", titel: "Kostenloses Girokonto im Vergleich" },
   { id: "ohne-mindesteingang", titel: "Kostenloses Girokonto ohne Mindesteingang" },
   { id: "zinsen-und-dispo", titel: "Zinsen und Dispo beim Girokonto" },
@@ -291,7 +291,7 @@ export const GiroRatgeber = ({
         const zeilen = zeilenGegen(KT_ID, nr1.id).filter((z) => KT_ZEILEN_MERKMALE.includes(z.merkmal));
         return (
           <>
-            <RH2 id="islamisches-girokonto">Islamisches Girokonto: KT Bank oder normales Konto ohne Zinsen?</RH2>
+            <RH2 id="islamisches-girokonto">Islamisches Girokonto: KT Bank oder normales Girokonto ohne Zinsen?</RH2>
             <RText>
               Ein islamisches Girokonto führt in Deutschland nur die KT Bank, sie beschreibt sich selbst als Bank mit islamkonformem Geschäftsmodell. Ein normales Girokonto
               ohne Guthabenzinsen hat zum Beispiel {nr1.name}, vorn in unserem Vergleich.

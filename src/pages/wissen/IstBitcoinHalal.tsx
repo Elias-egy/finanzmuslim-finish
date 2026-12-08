@@ -245,7 +245,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ist Staking halal?",
     antwort: [
-      "Ein eigenes Urteil zum Staking habe ich in meinen Quellen nicht gefunden. Beim Staking sperrst du Coins, damit das Netz Zahlungen prüft, und bekommst dafür neue Coins.",
+      "Ein Urteil zum Staking habe ich in meinen Quellen nicht gefunden. Beim Staking sperrst du Coins, damit das Netz Zahlungen prüft, und bekommst dafür neue Coins.",
       "So beschreibt es das Prüfbüro aus Bahrain in seiner Analyse zu Ether, ein Urteil zum Staking selbst gibt es dort nicht.",
     ],
   },
@@ -253,14 +253,14 @@ export const FRAGEN: Frage[] = [
     frage: "Sind Stablecoins halal?",
     antwort: [
       "Eine Prüfung eines Stablecoins habe ich in meinen Quellen nicht gefunden.",
-      "Geprüft sind bisher Bitcoin, Ether, XRP, Chainlink und Stellar, siehe die Tabelle oben.",
+      "In der Tabelle oben stehen die Coins mit Prüfung: Bitcoin, Ether, XRP, Chainlink und Stellar.",
     ],
   },
   {
     frage: "Ist ein Krypto-Sparplan halal?",
     antwort: [
-      "Der Sparplan kauft nur jeden Monat für einen festen Betrag. Es zählt, welchen Coin du kaufst und dass du ohne Hebel kaufst.",
-      "Welche Coins geprüft sind, zeigt die Tabelle oben, was mit Hebel wegfällt, steht unter „Was du mit Bitcoin machst“.",
+      "Ein Urteil zum Krypto-Sparplan selbst habe ich in meinen Quellen nicht gefunden. Der Sparplan kauft jeden Monat für einen festen Betrag den Coin, den du wählst.",
+      "Welche Coins geprüft sind, zeigt die Tabelle oben. Was mit Hebel wegfällt, steht unter „Ist Bitcoin haram?“.",
     ],
   },
   {
@@ -473,9 +473,10 @@ const IstBitcoinHalal = () => (
         <H2 id={H.coins.id}>{H.coins.text}</H2>
         <Fliesstext>
           <p>
-            Geprüft hat einzelne Coins vor allem das Shariyah Review Bureau in Bahrain. Es fand bei Bitcoin, Ether, XRP, Chainlink und Stellar keinen Einwand und nennt das selbst eine
-            vorläufige Recherche, keine Fatwa.
+            Geprüft hat einzelne Coins vor allem das Shariyah Review Bureau in Bahrain. Es fand bei Bitcoin, Ether, XRP, Chainlink und Stellar keinen Einwand, bei Chainlink und Stellar
+            mit einer Bedingung.
           </p>
+          <p>Das Büro nennt das selbst eine vorläufige Recherche, keine Fatwa.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle

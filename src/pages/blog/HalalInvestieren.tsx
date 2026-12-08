@@ -279,7 +279,8 @@ const FRAGEN: Frage[] = [
   {
     frage: "Wie lege ich 10.000 € halal an?",
     antwort: [
-      `In drei Schritten: Depot ohne Zinsen eröffnen, das Guthaben ohne Zinsen lassen, dann einen Halal ETF kaufen. Beim ${ETF_EINS.name} kosten 10.000 € im Jahr ${bei10000(anlageVon(ETF_EINS.isin).kosten)}.`,
+      /* Prüfung R3a: ohne Dreierreihe „In drei Schritten: …“ (stimme.md), die Schritte stehen oben unter „Wie fange ich an?“. */
+      `Du eröffnest ein Depot ohne Zinsen und kaufst dort einen Halal ETF. Beim ${ETF_EINS.name} zahlst du für 10.000 € im Jahr ${bei10000(anlageVon(ETF_EINS.isin).kosten)} Kosten.`,
       `Du kannst alles auf einmal anlegen oder es über einen Sparplan verteilen. Gold-ETC und Sukuk kommen dazu, wenn du einen Teil ohne Aktien willst.`,
     ],
   },
@@ -287,7 +288,7 @@ const FRAGEN: Frage[] = [
     frage: "Was heißt zinsfrei investieren?",
     antwort: [
       "Zinsfrei investieren heißt: Dein Depot zahlt dir keine Zinsen aufs Guthaben, und du nimmst keinen Kredit des Brokers.",
-      `Dein Gewinn kommt aus Firmen, Gold oder Sukuk. ${depotOhneZinsen} der ${depotAnzahl} Depots in unserem Vergleich kannst du so nutzen.`,
+      `Dein Gewinn kommt aus dem, was du kaufst, etwa Anteilen an Firmen oder Gold. ${depotOhneZinsen} der ${depotAnzahl} Depots in unserem Vergleich kannst du so nutzen.`,
     ],
   },
 ];
@@ -466,7 +467,7 @@ const HalalInvestieren = () => (
               {
                 schluessel: "krypto",
                 merkmal: "Krypto (Bitcoin, Ether)",
-                werte: ["keine laufenden, je Kauf die Gebühr der Börse", `${KRYPTO.length} Coins mit Sharia-Analyse`, "je nach Gelehrtem", "einen kleinen Teil, freiwillig und mit Vorsicht"],
+                werte: ["keine laufenden, je Kauf eine Gebühr", `${KRYPTO.length} Coins mit Sharia-Analyse`, "je nach Gelehrtem", "einen kleinen Teil, freiwillig und mit Vorsicht"],
               },
             ]}
             quelle={
@@ -565,7 +566,7 @@ const HalalInvestieren = () => (
           <H2 id={H.raten.id}>{H.raten.text}</H2>
           <Fliesstext>
             <p>
-              Mit 50 € im Monat legst du dein Geld genauso halal an wie mit 500 €: dasselbe Depot ohne Zinsen, derselbe Halal ETF, nur die Rate ist anders.
+              Mit 50 € im Monat legst du dein Geld genauso halal an wie mit 500 €. Depot und ETF bleiben gleich, nur die Rate ändert sich.
             </p>
             <p>
               So viel wäre in fünf Jahren aus einem Sparplan auf den {ETF_EINS.name} geworden, jeden Monat eine Rate zum Monatskurs.

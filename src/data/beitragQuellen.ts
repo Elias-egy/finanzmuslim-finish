@@ -76,7 +76,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Bei den iShares Islamic ETFs spendet der Fonds den kleinen unreinen Anteil selbst", quelle: "Verkaufsprospekt der iShares II plc vom 21.09.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf" },
     /* SEO117 Runde 3: Raten-Tabelle (Monatskurse) und Krypto-Zeile der Tabelle „Auf einen Blick“. */
     { aussage: "Wert eines Sparplans mit 50, 100 oder 500 Euro im Monat über fünf Jahre im iShares MSCI World Islamic, nur Kursgewinn", quelle: "Monatskurse von Yahoo Finance, in Euro umgerechnet", url: "https://finance.yahoo.com/", stand: "08.12.2026" },
-    { aussage: "Bitcoin und Ether: Sharia-Analyse ohne Einwand, ausdrücklich eine vorläufige Recherche und keine Fatwa", quelle: "Shariyah Review Bureau, Analyse zu Bitcoin", url: "https://shariyah.net/cryptocurrencies/bitcoin/", stand: "08.12.2026" },
+    { aussage: "Bitcoin und Ether: Sharia-Analyse ohne Einwand, ausdrücklich eine vorläufige Recherche und keine Fatwa", quelle: "Shariyah Review Bureau, Analysen zu Bitcoin und Ether", url: "https://shariyah.net/cryptocurrencies/bitcoin/", stand: "08.12.2026" },
   ],
   "trade-republic-halal": [
     { aussage: "Bei Trade Republic laufen Zinsen erst nach dem Einschalten und lassen sich in der App deaktivieren", quelle: "Zinsseite von Trade Republic", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
@@ -152,6 +152,8 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Prüfbericht zu den WisdomTree-Gold-ETCs und zur Abwicklung nach zwei Tagen", quelle: "Prüfbericht des Al-Qalam Shariah Panel vom 22.06.2026", url: "https://www.wisdomtree.eu/-/media/eu-media-files/other-documents/regulatory/sharia-compliant-certificate.pdf", stand: "06.12.2026" },
     { aussage: "Steuerfreiheit von Gold-Wertpapieren mit Lieferanspruch", quelle: "Bundesfinanzhof, Urteil VIII R 7/17 vom 16.06.2020" },
     { aussage: "Prüfung des Gold- und Silbersparplans nach AAOIFI-Kriterien", quelle: "Seite Gold Dinar von INAIA", url: "https://www.inaia.finance/en/gold-dinar/", stand: "06.12.2026" },
+    /* SEO117 Runde 3: Rate ab 25 € in der Tabelle „Wo und wie kann ich halal Gold kaufen?“ und in der Frage „Ab wie viel Euro“. */
+    { aussage: "INAIA: Sparpläne auf Gold und Silber ab 25 € im Monat", quelle: "Seite zu den Sparplänen von INAIA", url: "https://www.inaia.finance/de/sparplan/", stand: "08.12.2026" },
     { aussage: "Position des Gelehrten zu Goldsparplänen und zur Abschlussgebühr", quelle: H },
     { aussage: "Position des Gelehrten zu Zakat auf Gold, 2,5 Prozent und Nisab von 85 Gramm", quelle: H },
   ],
@@ -216,7 +218,9 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
   ],
   "ist-bitcoin-halal": [
     { aussage: "Vorläufige Sharia-Analyse zu Bitcoin durch drei Gelehrte, keine Fatwa", quelle: "Sharia-Analyse zu Bitcoin des Shariyah Review Bureau", url: "https://shariyah.net/cryptocurrencies/bitcoin/", stand: "01.12.2026" },
-    { aussage: "Sharia-Analyse zu Ethereum des Prüfbüros aus Bahrain", quelle: "Sharia-Analyse zu Ethereum des Shariyah Review Bureau", url: "https://shariyah.net/cryptocurrencies/ethereum/", stand: "01.12.2026" },
+    { aussage: "Sharia-Analyse zu Ethereum des Prüfbüros aus Bahrain, mit der Beschreibung des Stakings", quelle: "Sharia-Analyse zu Ethereum des Shariyah Review Bureau", url: "https://shariyah.net/cryptocurrencies/ethereum/", stand: "08.12.2026" },
+    /* SEO117 Runde 3: Stellar-Zeile der Coin-Tabelle (Wortlaut im Kommentar bei COIN_ZEILEN in IstBitcoinHalal.tsx). */
+    { aussage: "Sharia-Analyse zu Stellar: kein Einwand, solange keine verbotenen Geschäfte darüber laufen, keine Fatwa", quelle: "Sharia-Analyse zu Stellar des Shariyah Review Bureau", url: "https://shariyah.net/cryptocurrencies/stellar/", stand: "08.12.2026" },
     { aussage: "Einordnung des Gelehrten zu Bitcoin und zu Fatwa-Räten in Ägypten und der Türkei", quelle: H },
     { aussage: "Urteil des Gelehrten zu Hebel, Margin und Devisenhandel", quelle: H },
     { aussage: "Urteil des Gelehrten zu Meme-Coins", quelle: H },

@@ -562,7 +562,7 @@ const HalalGoldKaufen = () => (
       <section>
         <H2 id={H.kaufen.id}>{H.kaufen.text}</H2>
         <Fliesstext>
-          <p>Halal Gold kaufen kannst du im Depot, bei einem Anbieter mit Sparplan oder beim Händler. Die Tabelle zeigt je Weg, ab wann es geht und wer prüft.</p>
+          <p>Halal Gold kaufen geht auf drei Wegen. Die Tabelle zeigt je Weg, ab wann es geht und wer prüft.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -577,7 +577,7 @@ const HalalGoldKaufen = () => (
         <Fliesstext>
           <p>So gehst du vor:</p>
           <ol>
-            <li>Wähle den Weg: Gold-ETC im Depot, Sparplan oder Barren.</li>
+            <li>Wähle einen Weg aus der Tabelle.</li>
             <li>Eröffne das Depot ohne Zinsen oder such einen Händler, der das Gold schon hat.</li>
             <li>Prüf die Kaufbestätigung: Zahlung und Übergabe fallen zusammen.</li>
             <li>Lass das Gold lagern oder ausliefern.</li>

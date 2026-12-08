@@ -846,7 +846,7 @@ const HalalEtf = () => {
                 werte: [
                   `${anlageVon(e.isin).kostenLabel} · ${kostenEuro(e)}`.replace(/ /g, "\u00a0"),
                   ertragKurz(e),
-                  sparplanAnzahl(e) > 0 ? `${sparplanAnzahl(e)}\u00a0Depots` : "nur Einmalkauf",
+                  sparplanAnzahl(e) > 1 ? `${sparplanAnzahl(e)}\u00a0Depots` : sparplanAnzahl(e) === 1 ? "1\u00a0Depot" : "nur Einmalkauf",
                   pruefungKurz(e),
                   groesseKurz(e.groesseMio),
                   zahlDe(e.positionen),
@@ -1094,8 +1094,9 @@ const HalalEtf = () => {
             </p>
             <ul>
               <li>
-                <strong>Etwas teurer:</strong> Die ETFs hier kosten {zahlDe(kostenMin * 100)} bis {kostenEuro(teuerster)} im Jahr bei 10.000 €, der {WELT_OHNE_FILTER.name} ohne
-                Shariah-Prüfung {euro(WELT_OHNE_FILTER.kosten * 100)}.
+                {/* Prüfung R3a: Platz 1 statt Spanne bis zum aktiven Fonds (memory eigene-produkte-nie-schlechtreden: keine Zahl, die eine Halal-Anlage schlechter aussehen lässt, als sie ist). */}
+                <strong>Etwas teurer:</strong> Platz 1 kostet {kostenEuro(PLATZ_EINS)} im Jahr bei 10.000 €, der {WELT_OHNE_FILTER.name} ohne Shariah-Prüfung{" "}
+                {euro(WELT_OHNE_FILTER.kosten * 100)}.
               </li>
               <li>
                 <strong>Weniger Branchen:</strong> Banken und Versicherer fehlen. Im {WELT_OHNE_FILTER.name} macht der Finanzsektor {WELT_OHNE_FILTER.finanzen} aus, im {PLATZ_EINS.name}{" "}

@@ -283,7 +283,7 @@ export const DepotRatgeber = ({
           <>
             <RH2 id="halal-broker">Halal Broker: Depot-Broker oder CFD-Broker mit islamischem Konto?</RH2>
             <RText>
-              Mit Halal Broker ist ein Broker gemeint, bei dem dein Depot ohne Zinsen läuft und du Aktien, ETFs und Gold kaufst. Ein islamisches Konto bei einem CFD-Broker streicht nur die
+              Mit Halal Broker ist ein Broker gemeint, bei dem dein Depot ohne Zinsen läuft und du Halal ETFs oder Gold kaufst. Ein islamisches Konto bei einem CFD-Broker streicht nur die
               Swap-Gebühr, der Hebel bleibt.
             </RText>
             <RH3 id="was-ist-ein-islamischer-broker">Was ist ein islamischer Broker?</RH3>
@@ -301,7 +301,7 @@ export const DepotRatgeber = ({
               ]}
             />
             <RText>
-              Warum CFDs und der Hebel für Muslime das Problem sind:{" "}
+              Was Gelehrte zu CFDs und zum Hebel sagen:{" "}
               <Link to="/blog/trading-forex-cfd#islamisches-konto" className="font-semibold text-primary hover:underline">
                 {beitragName("/blog/trading-forex-cfd")}
               </Link>

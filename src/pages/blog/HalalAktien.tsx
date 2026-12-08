@@ -377,7 +377,7 @@ const HalalAktien = () => (
         </div>
         <Fliesstext>
           <p>
-            Kommt ein kleiner Teil der Einnahmen aus Zinsen, spendest du nach diesem Standard denselben Anteil deiner Dividende. Wie das geht:{" "}
+            Kommt ein kleiner Teil der Einnahmen aus Zinsen oder verbotenen Geschäften, spendest du nach diesem Standard denselben Anteil deiner Dividende. Wie das geht:{" "}
             <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>.
           </p>
           <p>Selbst prüfen musst du nicht. Ein zertifizierter Halal ETF macht das für dich, bei einzelnen Aktien hilft eine App.</p>
