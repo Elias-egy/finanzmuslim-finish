@@ -35,14 +35,14 @@ describe("Geführter Check: Reihenfolge nur nach Passung (Regel 20)", () => {
     expect(c.textContent).toContain("hat keinen Einfluss auf Note oder Platz");
   });
 
-  it("Fall mit Nr. 1 ohne Partnerlink: Trading 212 vorn, BBBank dahinter, S Broker (Partner) dritte Stelle; der Partner rückt nicht als eigene Karte vor", () => {
+  it("Fall mit Kosten-Wunsch: die Karten folgen der Passung, ein Partner rückt nicht als eigene Karte vor", () => {
     sessionStorage.setItem("fm-vergleich-start-4", JSON.stringify({ ort: "ergebnis", antworten: { vorhaben: ["anlegen"], wichtig: ["kosten"] } }));
     const depot = bausteine.find((b) => b.id === "depot")!;
     const e = werteAus(depot.anbieter, depot.kategorie, depot.finanzMax, auswahlAus("depot", { vorhaben: ["anlegen"], wichtig: ["kosten"] } as never));
-    // Voraussetzung des früheren Fehlers: Nr. 1 ohne Link, Nr. 2 ohne Link, ein Partner weiter hinten.
-    expect(e.passt[0].anbieter.link).toBeFalsy();
-    expect(e.passt[1].anbieter.link).toBeFalsy();
-    expect(e.passt.slice(2).some((t) => t.anbieter.link)).toBe(true);
+    // Bis Release 2 (08.12.2026) hatten hier Nr. 1 und Nr. 2 (Trading 212, BBBank) keinen Partnerlink. Trading 212 steht nicht mehr im Vergleich; die Passung ordnet allein
+    // nach Formel und Wunsch, ein Partnerlink zählt nicht (Regel 20, `unabhaengig.test.ts`).
+    expect(e.passt.length).toBeGreaterThan(3);
+    expect(e.passt.some((t) => !t.anbieter.link)).toBe(true);
     const c = render(
       <HelmetProvider>
         <MemoryRouter initialEntries={["/vergleich/start"]}>
@@ -55,10 +55,8 @@ describe("Geführter Check: Reihenfolge nur nach Passung (Regel 20)", () => {
     const abschnitt = [...c.querySelectorAll("section")].find((x) => x.textContent?.includes(depot.titel))!;
     const a = abschnitt.textContent ?? "";
     expect(a).toContain(e.passt[0].anbieter.name);
-    // Der erste Partner der Formel (dritte Stelle) steht nicht sichtbar neben der Empfehlung, sondern wartet in der Klappe wie jeder andere.
-    const ersterPartner = e.passt.find((t) => t.anbieter.link)!;
-    expect(e.passt.indexOf(ersterPartner)).toBeGreaterThan(1);
-    expect(a).not.toContain(ersterPartner.anbieter.name);
+    // Alle weiteren Treffer warten in der Klappe, auch die Partner; der Partner an dritter Stelle steht nicht sichtbar neben der Empfehlung.
     expect(a).toMatch(/\d+ weitere passen auch/);
+    expect(a).not.toContain(e.passt[3].anbieter.name);
   });
 });

@@ -21,7 +21,7 @@ import {
   type RatgeberEintrag,
 } from "./VergleichsRatgeber";
 import { AngebotsKnopf } from "./VergleichsBausteine";
-import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
+import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { kostenKurz } from "@/data/kostenKurz";
 import { APP_BILD_QUELLE, APP_BILDER_ERWARTET, DEPOT_APP_BILDER, EIGENE_APP_BILDER } from "@/data/depotAppBilder";
 import {
@@ -251,7 +251,7 @@ export const DepotRatgeber = ({
         );
       })}
 
-      {/* SEO82/SEO85: Das Wort „trade republic alternative“ und der Kern gehören der Kaufseite /blog/trade-republic-halal (Kein Doppel; B1 Paket 1 hat die Alternative dorthin zusammengelegt). Hier nur der Depotübertrag und ein Link. */}
+      {/* SEO117 S1: Das Wort „trade republic alternative“ gehört der eigenen Seite /blog/trade-republic-alternative (Abgrenzung zur Halal-Seite, SEO116). Hier nur der Depotübertrag und ein Link darauf. */}
       <RH3 id="schon-trade-republic">Hast du schon Trade Republic?</RH3>
       <RHinweis titel="Der Depotübertrag ist kostenlos">
         Wechselst du innerhalb Deutschlands, ziehen deine Anlagen kostenlos ins neue Depot um. Du musst dafür nichts
@@ -259,8 +259,8 @@ export const DepotRatgeber = ({
       </RHinweis>
       <RText>
         Was bei Trade Republic fehlt und welche Depots du stattdessen eröffnest, steht auf der Seite{" "}
-        <Link to="/blog/trade-republic-halal" className="font-semibold text-primary hover:underline">
-          {ANKER_BEITRAG["/blog/trade-republic-halal"]}
+        <Link to="/blog/trade-republic-alternative" className="font-semibold text-primary hover:underline">
+          {beitragName("/blog/trade-republic-alternative")}
         </Link>
         .
       </RText>
@@ -580,7 +580,7 @@ export const DepotRatgeber = ({
           ...kriterien,
           {
             titel: "Kosten",
-            text: "Depotgebühr, Order und Sparplan, dazu Sparrate, Handelsplätze, Steuer, Service und App. Halal und Kosten zählen je zur Hälfte.",
+            text: "Depotgebühr, Order- und Sparplankosten, Steuerabführung, Handelsplätze, Kundenservice-Wege und Sitz der depotführenden Bank, die letzten drei nur mit Beleg vom Anbieter. Halal und Kosten zählen je zur Hälfte.",
           },
         ]}
       />

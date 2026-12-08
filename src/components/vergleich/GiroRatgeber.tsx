@@ -32,6 +32,8 @@ import {
   giroAbgeraten,
   giroOffen,
   giroAuslandListe,
+  giroBankFragen,
+  giroSchufaFragen,
   giroAnzahl,
   giroAlterSpanne,
   giroApplePay,
@@ -112,6 +114,7 @@ const EINTRAEGE: RatgeberEintrag[] = [
   ...kiEintraege(KI_FRAGEN),
   { id: "was-ist-ein-girokonto", titel: "Was ist ein Girokonto?" },
   { id: "konten-im-test", titel: "Konten im Test" },
+  { id: "fragen-zu-banken", titel: "Was ist mit meiner Bank?" },
   ...giroTop3.map((a) => ({ id: `konto-${a.id}`, titel: `${a.name} ${a.produkt}`, tief: true })),
   { id: "girokonto-kosten", titel: "Kostenloses Girokonto im Vergleich" },
   { id: "ohne-mindesteingang", titel: "Kostenloses Girokonto ohne Mindesteingang" },
@@ -245,6 +248,25 @@ export const GiroRatgeber = ({
         );
       })}
 
+      {/* SEO116 (Lücke 1 aus Vault data/seo/seo116/dm-themen.md): je Bank eine Frage, wie Leute sie in DMs und bei der KI stellen; erster Satz die Antwort, alles aus den Daten (giroBankFragen). */}
+      <RH2 id="fragen-zu-banken">Was ist mit meiner Bank?</RH2>
+      <RText>Diese Banken nennen mir Leute am häufigsten, wenn sie fragen, ob ihr Girokonto ohne Zinsen geht.</RText>
+      {giroBankFragen().map((f) => (
+        <section key={f.id} aria-labelledby={f.id} data-bank-frage={f.id}>
+          <RH3 id={f.id}>{f.frage}</RH3>
+          {f.antwort.map((satz) => (
+            <RText key={satz}>{satz}</RText>
+          ))}
+        </section>
+      ))}
+      {sieger && (
+        <RText>
+          Vorn in unserem Vergleich liegt <Nimm a={sieger} />
+          {giroMerkmale(sieger).length ? `: ${reihe(giroMerkmale(sieger))}` : ""}
+          {String(sieger.werte.kontofuehrung ?? "").trim().match(/^0\s?€$/) ? ", die Kontoführung kostet 0 € ohne Bedingung" : ""}.
+        </RText>
+      )}
+
       <RH2 id="girokonto-kosten">Kostenloses Girokonto im Vergleich</RH2>
       <RText>
         Kostenlos heißt bei den meisten Banken: 0 € Kontoführung, wenn jeden Monat genug Geld eingeht oder du jung bist.
@@ -336,6 +358,13 @@ export const GiroRatgeber = ({
       <RText>
         Wirbt eine Bank mit Zinsen, gilt der Zins meist für ein Tagesgeld daneben und nicht für das Girokonto selbst. Schau
         darum in unserer Tabelle nach, was beim Konto gilt.
+      </RText>
+      <RText>
+        Eine Bank mit islamischem Geschäftsmodell gibt es in Deutschland einmal. Was sie im Alltag kann, steht unter{" "}
+        <Link to="/blog/islamische-bank-deutschland" className="font-semibold text-primary hover:underline">
+          islamische Bank: was die KT Bank im Alltag kann
+        </Link>
+        .
       </RText>
       <RText>
         Kommt ein Tagesgeld mit dem Konto, zahle dort nichts ein. Wie du dein Konto in zehn Minuten umstellst, steht im
@@ -540,6 +569,15 @@ export const GiroRatgeber = ({
       <RText>
         Läuft dein Basiskonto eine Weile ohne Probleme, frag die Bank, ob sie es in ein normales Girokonto umwandelt.
       </RText>
+      {/* SEO116 (Auftrag Punkt 5): die zwei Fragen der Leute wörtlich als H3, erster Satz die Antwort (giroSchufaFragen, Quellen dort). */}
+      {giroSchufaFragen().map((f) => (
+        <section key={f.id} aria-labelledby={f.id}>
+          <RH3 id={f.id}>{f.frage}</RH3>
+          {f.antwort.map((satz) => (
+            <RText key={satz}>{satz}</RText>
+          ))}
+        </section>
+      ))}
 
       {/* H9: wie Finanzfluss „Girokonto für Ausländer“. Quelle Basiskonto für alle mit rechtmäßigem Aufenthalt in der EU, auch Asylsuchende:
           https://www.gesetze-im-internet.de/zkg/__31.html (§ 31 Abs. 1 ZKG), gelesen 01.12.2026. Ident-Zahlen aus der Zeile „Ident-Verfahren“. */}

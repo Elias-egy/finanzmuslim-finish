@@ -31,6 +31,8 @@ const datei = (slug: string) => {
   // SEO103 Nacht: Muster Guide (D7) und Erfahrung (C5).
   if (slug === "halal-investieren") return "src/pages/blog/HalalInvestieren.tsx";
   if (slug === "trade-republic-halal") return "src/pages/blog/TradeRepublicHalal.tsx";
+  // SEO116: eigene Seite für „trade republic alternative“.
+  if (slug === "trade-republic-alternative") return "src/pages/blog/TradeRepublicAlternative.tsx";
   // SEO107 E3: die sechs neuen Beiträge der Nacht liegen unter src/pages/blog.
   if (["norisbank-erfahrungen", "traders-place-erfahrungen", "zakat", "spenden-im-islam", "goldsparplan", "halal-aktien"].includes(slug)) return `src/pages/blog/${name}.tsx`;
   return `src/pages/wissen/${name}.tsx`;
@@ -101,6 +103,13 @@ describe("Blog-Register", () => {
     expect(name("trade-republic-halal")).toBe(TITEL_TRADE_REPUBLIC);
   });
 
+  // SEO116-09 (08.12.2026): Beiträge fern vom Abschluss bekamen die Brücke zum Girokonto, ihr Datum ist der 8. Dezember 2026.
+  const BRUECKE_SEO116: Record<string, string> = {
+    "spenden-im-islam": "8. Dezember 2026",
+    "haus-kaufen-ohne-zinsen": "8. Dezember 2026",
+    "nisab": "8. Dezember 2026",
+  };
+
   // SEO107 Nacht (E2): auch die 16 umgezogenen Wissensbeiträge tragen als Namen in der Übersicht wortgleich die H1 ihrer Seite.
   it("der Name der 22 umgezogenen Wissensbeiträge ist wortgleich die H1 der Seite und das Datum der 6. Dezember 2026", () => {
     const umgezogen = [
@@ -116,7 +125,7 @@ describe("Blog-Register", () => {
       const h1 = readFileSync(datei(slug), "utf8").match(/export const TITEL = "([^"]*)"/)?.[1];
       expect(b.name, slug).toBe(h1);
       // SEO115: zinsen-im-islam wurde am 7. Dezember 2026 zitierbar gemacht (Quellen, „Ja“ vorn), die anderen blieben am 6.
-      expect(b.datum, slug).toBe(slug === "zinsen-im-islam" ? "7. Dezember 2026" : "6. Dezember 2026");
+      expect(b.datum, slug).toBe(BRUECKE_SEO116[slug] ?? (slug === "zinsen-im-islam" ? "7. Dezember 2026" : "6. Dezember 2026"));
     }
   });
 
@@ -134,7 +143,8 @@ describe("Blog-Register", () => {
       const b = [...wissenBeitraege, ...BEITRAEGE_NICHT_LIVE].find((x) => x.slug === slug)!;
       expect(b.name, slug).toBe(h1);
       // SEO115: zakat und spenden-im-islam am 7. Dezember 2026 zitierbar gemacht, die vier anderen blieben am 6.
-      expect(b.datum, slug).toBe(["zakat", "spenden-im-islam"].includes(slug) ? "7. Dezember 2026" : "6. Dezember 2026");
+      // SEO116: zakat bekam am 8. Dezember 2026 die Tabelle „Worauf zahle ich Zakat und wie viel?“; norisbank-erfahrungen am 8. Dezember 2026 um die DM-Fragen ergänzt.
+      expect(b.datum, slug).toBe(BRUECKE_SEO116[slug] ?? (slug === "zakat" || slug === "norisbank-erfahrungen" ? "8. Dezember 2026" : slug === "spenden-im-islam" ? "7. Dezember 2026" : "6. Dezember 2026"));
     }
   });
 

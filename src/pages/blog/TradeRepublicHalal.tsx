@@ -60,6 +60,12 @@ const QUELLEN_LISTE = quellenVon("trade-republic-halal");
  * einstellst), dem Kredit-Satz aus `kreditSache` und den flatex-Auflagen (financeAds: kein „am besten für“, Fußnoten, Risikohinweis am Link); dazu
  * „Welche Trade Republic Alternative passt zu dir?“, „Apps wie Trade Republic“, zwei Fragen und die ItemList. Der Depot-Vergleich ist nach der Antwort
  * im Einstieg, in der Mitte der Liste, in der Antwort auf die KI-Frage und im Fazit verlinkt. Kein eigenes Urteil, ob Trade Republic halal ist.
+ *
+ * SEO116 (08.12.2026, Bauauftrag 1 aus Vault data/seo/seo116/semrush-runde2.md): „trade republic alternative“ (1.600 Suchen, KD 18) bekommt wieder eine eigene Seite,
+ * /blog/trade-republic-alternative. Damit sich beide nicht kannibalisieren, sind die Liste der Alternativen, „Welche passt zu dir?“, „Apps wie Trade Republic“,
+ * die KI-Frage zur Alternative, die ItemList und die zwei Fragen zur Alternative („Zahlt eine Trade Republic Alternative Zinsen?“, „Kann ich Trade Republic
+ * behalten und ein zweites Depot eröffnen?“) dorthin umgezogen. Hier bleiben Hauptwort „trade republic zinsen deaktivieren“ und „Ist Trade Republic halal?“
+ * (wer Trade Republic behalten will) und ein Abschnitt „Wo bekommst du mehr Halal ETFs?“ mit dem Link auf die neue Seite.
  */
 
 const PFAD = "/blog/trade-republic-halal";
@@ -68,7 +74,7 @@ const DEPOT = "/vergleich/depot";
 /** SEO107 Regel 7: Rubrik über die Props an den Kopf, dieselbe Stufe im Schema der Brotkrumen. */
 const RUBRIK = { rubrik: "Depot", ziel: DEPOT };
 const VEROEFFENTLICHT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
-const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 /** Stand der Vergleichsdaten in den Tabellen (Daten zuletzt am 06.12.2026 gesammelt, am 07.12.2026 nicht neu erhoben); AKTUALISIERT ist das Datum der Textänderung. */
 const DATEN_STAND = "06.12.2026";
 const RECHTSHINWEIS =
@@ -115,10 +121,11 @@ const NR_EINS = nr1.anbieter;
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 const nrEinsE = must(anzahl(NR_EINS, "halalEtfsFonds"), "Halal ETFs der Nr. 1");
 const VORAN = depotReihe.slice(0, TR_PLATZ - 1);
-/** B1: die sechs Depots vor Trade Republic als „Trade Republic Alternative“ (wie bisher /blog/trade-republic-alternative, MAX_LISTE 6). */
-export const MAX_LISTE = 6;
-export const ALTERNATIVEN: RohAnbieter[] = VORAN.slice(0, MAX_LISTE);
-const N = ALTERNATIVEN.length;
+/**
+ * SEO116 (08.12.2026): Die Liste der Alternativen steht auf der eigenen Seite /blog/trade-republic-alternative (Hauptwort „trade republic alternative“, 1.600 Suchen).
+ * Hier bleibt ein Absatz mit dem Weg dorthin; die Namen sind die Top 3 des Depot-Vergleichs (topDrei, nur mit Partnerlink).
+ */
+const TOP3_NAMEN = topDrei().map((t) => t.anbieter.name);
 const platzIm = (a: RohAnbieter) => depotReihe.findIndex((x) => x.id === a.id) + 1;
 const etfVon = (a: RohAnbieter) => must(anzahl(a, "halalEtfsFonds"), `Halal ETFs ${a.name}`);
 const sukukVon = (a: RohAnbieter) => must(anzahl(a, "halalSukuk"), `Sukuk ${a.name}`);
@@ -163,141 +170,10 @@ export const DATEN_AUSSAGEN = {
   nrEinsMehrEtfs: nrEinsE.x > trE.x && Boolean(NR_EINS.link),
   /** Trade Republic liegt nicht auf Platz 1 (sonst kein Abschnitt „Alternativen“) */
   nichtPlatzEins: TR_PLATZ > 1,
-  /** B1: sechs Alternativen vor Trade Republic, alle mit mehr Halal ETFs und ohne Zinsen nutzbar */
-  sechsAlternativen: N === 6 && ALTERNATIVEN.every((a) => etfVon(a).x > trE.x && a.werte.zinsfreiAbStart === "gut"),
-  /** B3 (Prüfung 8, M2): bei allen Alternativen hat jede einen Zins-Satz aus den Daten (was dort mit Zinsen ist und was du einstellst) */
-  alleMitZinsSatz: ALTERNATIVEN.every((a) => Boolean(zinsHinweis("depot", a))),
+  /** SEO116: die Top 3 des Depot-Vergleichs haben alle mehr Halal ETFs als Trade Republic */
+  topDreiMehrEtfs: topDrei().every((t) => (anzahl(t.anbieter, "halalEtfsFonds")?.x ?? 0) > trE.x),
 };
 
-/* ------------------------------------------------------------------ */
-/* Einträge „Trade Republic Alternative“ (B3, Prüfung 8 M2)            */
-/* ------------------------------------------------------------------ */
-
-/**
- * „Am besten für“ je Depot wie auf der alten Seite (Seiten-Prüfer SEO82 MUSS 1; Elias SEO102-01: „nicht Best …, sondern am besten für“). Jede Zeile hat
- * eine Bedingung aus den Daten; trifft sie nicht mehr zu, steht die Zahl der Halal ETFs. Nie „du solltest“.
- */
-const amBestenFuer = (a: RohAnbieter): string => {
-  const e = etfVon(a);
-  const bedingt: Record<string, () => string | null> = {
-    "s-broker-direkt-depot": () => (e.x / e.y >= 0.9 && orderZahl(a) <= 1 ? "viele Halal ETFs und eine kleine Order" : null),
-    // Prüfung 9 S3: ohne Dreierreihe, die Zahl aus den Daten.
-    "smartbroker-plus-depot": () => (sukukVon(a).x === sukukVon(a).y && etcVon(a).x === etcVon(a).y ? `alle ${sukukVon(a).y} Sukuk und alle Gold-ETCs in einer App` : null),
-    "traders-place-depot": () => (istWoechentlich(a) ? "einen Sparplan jede Woche" : null),
-    "trading-212-depot": () => (orderZahl(a) === 0 ? "viele kleine Orders ohne Gebühr" : null),
-    "scalable-capital-free-broker": () => (/ETF-Kauf ab [\d.]+\s?€: 0/.test(kostenKurz(a.id, "orderkosten") ?? "") ? "große ETF-Käufe ohne Ordergebühr" : null),
-  };
-  return bedingt[a.id]?.() ?? `${etfPhrase(a)} Halal ETFs`;
-};
-
-/** flatex (financeAds, Mail 30.11.2026, Vault data/vergleiche-ausbau/vg17/flatex-compliance/LIESMICH.md): kein „am besten für“, nur das Merkmal ohne Wertung. */
-const merkmalFlatex = (a: RohAnbieter) => `${etfPhrase(a)} Halal ETFs und Fonds`;
-const passtText = (a: RohAnbieter) => (istFlatexDepot(a.id) ? merkmalFlatex(a) : amBestenFuer(a));
-const passtLabelVon = (a: RohAnbieter) => (istFlatexDepot(a.id) ? "Was Muslime an flatex mögen könnten:" : "Am besten für:");
-
-/** Ein Foto greift nur, wenn die Datei unter public/blog liegt (D11); sonst bleibt die Stelle leer. Bildschirmfotos wie auf der alten Seite. */
-const foto = (src: string, alt: string, breite = 1600, hoehe = 816): EintragFoto | null => (fotoDa(src) ? { src, alt, breite, hoehe } : null);
-const FOTOS: Record<string, EintragFoto | null> = {
-  "s-broker-direkt-depot": foto(
-    "/blog/versus/s-broker-startseite.jpg",
-    "Startseite von S Broker: Logo oben links, darunter „Neue Konditionen: Jetzt noch günstiger handeln!“ und „Ab 0,95 € pro Trade“",
-  ),
-  "smartbroker-plus-depot": foto("/blog/versus/smartbroker-plus-startseite.jpg", "Bildschirmfoto der Startseite von Smartbroker+"),
-  "flatex-depot": foto("/blog/depot/flatex-startseite.jpg", "Bildschirmfoto der Startseite von flatex"),
-  "traders-place-depot": foto("/blog/depot/traders-place-startseite.jpg", "Bildschirmfoto der Startseite von Traders Place"),
-  "trading-212-depot": foto("/blog/depot/trading-212-startseite.jpg", "Bildschirmfoto der Startseite von Trading 212"),
-  /*
-   * SEO112 (Prüfer A M5): Das Scalable-Bild zeigt Altersvorsorge-Werbung („Der neue Ruhestandard“), ENDSYSTEM B6 verbietet sie (Elias SEO99-11: „ohne jetzt dieses Altersvorsorge“).
-   * Bis ein neuer Screenshot der Broker-Seite von Scalable vorliegt, bleibt der Eintrag ohne Bild (siehe data/seo/seo108/seo112-bau-a.md).
-   */
-};
-
-/** Name im Text als Link: Partnerlink aus den Daten mit Sternchen, sonst (Trading 212) der Depot-Vergleich. */
-const NameLink = ({ a }: { a: RohAnbieter }) =>
-  a.link ? (
-    <Base44Link href={a.link} partner>
-      {a.name}*
-    </Base44Link>
-  ) : (
-    <Base44Link href={DEPOT}>{a.name}</Base44Link>
-  );
-const Anker = ({ a }: { a: RohAnbieter }) => (
-  <a href={`#${kurzId(a)}`} className="font-semibold text-foreground hover:text-primary">
-    {a.name}
-  </a>
-);
-
-/** Was bei einem Depot fehlt, aus dem Beleg der Halal-ETF-Zeile („Nicht im Angebot: …“). */
-const fehlt = (a: RohAnbieter): string[] => {
-  const m = /Nicht im Angebot: (.*?)\.?$/.exec(String(a.quellen?.halalEtfsFonds?.hinweis ?? ""));
-  return m ? m[1].split(/, /).map((s) => s.replace(/ \(.*\)$/, "")) : [];
-};
-
-const eintragsText = (a: RohAnbieter): { absaetze: ReactNode[]; punkte: string[]; kosten: string } => {
-  /** Pflicht-Fußnoten von flatex (financeAds) hinter „Depot 0 €“ und „ETF-Sparplan 0 €“, Wortlaut wie im Depot-Vergleich; bei anderen Depots leer. */
-  const fussnote = (key: string) => {
-    const h = flatexWertHinweis(a.id, key);
-    return h ? ` (${h})` : "";
-  };
-  const zins = zinsHinweis("depot", a) ?? "";
-  const kredit = kreditSache(a);
-  const f = fehlt(a);
-  const spar = sparrateMin(a);
-  const sparText = `Sparplan schon mit ${spar} €${istWoechentlich(a) ? `, auch jede Woche${istTaeglich(a) ? " und jeden Tag" : ""}` : ""}`;
-  const hsbcAlle = f.length > 0 && f.every((x) => /^HSBC/.test(x));
-  const dritter =
-    a.id === "scalable-capital-free-broker" && a.werte.handelsplaetze === "DE"
-      ? "Du kaufst nur an deutschen Börsen."
-      : hsbcAlle
-        ? `Es fehlen die ${zahlWort(f.length)} Halal ETFs von HSBC.`
-        : f.length === 1
-          ? `Es fehlt nur der ${f[0]}.`
-          : f.length === 2
-            ? `Es fehlen ${f[0]} und ${f[1]}.`
-            : f.length > 2
-              ? `Es fehlen ${f.length} der ${etfVon(a).y} Halal ETFs und Fonds.`
-              : `Alle ${etcVon(a).y} Gold- und Silber-ETCs.`;
-  const kosten = [
-    `Depot ${euroWert(a.werte.depotgebuehr)}${fussnote("depotgebuehr")}`,
-    /^0\s?€$/.test(String(a.werte.etfSparplanKosten)) ? `ETF-Sparplan ${euroWert(a.werte.etfSparplanKosten)}${fussnote("etfSparplanKosten")}` : "",
-    `Order ${order(a)}`,
-  ]
-    .filter(Boolean)
-    .join(", ");
-  return {
-    absaetze: [
-      <>
-        <NameLink a={a} /> liegt in unserem Vergleich auf Platz {platzIm(a)} von {depotAnzahl}. Dort kaufst du {etfPhrase(a)} Halal ETFs und Fonds, bei Trade Republic {trE.x}.
-        {/* flatex (financeAds): am Link zu flatex steht der Risikohinweis, in der Größe des Textes. */}
-        {istFlatexLink(a.link) && (
-          <>
-            {" "}
-            <span data-flatex-risiko>{FLATEX_RISIKO}</span>
-          </>
-        )}
-      </>,
-      // Zins- und Kredit-Satz stehen so in den Daten (zinsHinweise.ts, Beleg je Anbieter in quellen.zinsfreiAbStart); bei flatex hängt der Kredit-Satz an.
-      kredit && a.werte.kreditAbStart === "teils" ? `${zins} ${kredit}` : zins,
-    ].filter(Boolean),
-    punkte: [`${gross(sukukPhrase(a))} Sukuk, bei Trade Republic ${trS.x}`, sparText, dritter],
-    kosten: `${kosten}.`,
-  };
-};
-
-/* „Welche passt zu dir?“, alles aus den Daten */
-const nachEtf = [...ALTERNATIVEN].sort((p, q) => etfVon(q).x - etfVon(p).x || platzIm(p) - platzIm(q));
-const nachOrder = [...ALTERNATIVEN].filter((a) => Number.isFinite(orderZahl(a))).sort((p, q) => orderZahl(p) - orderZahl(q) || platzIm(p) - platzIm(q));
-const guenstigste = nachOrder.filter((a) => orderZahl(a) === orderZahl(nachOrder[0]));
-const naechstTeurer = nachOrder.find((x) => orderZahl(x) > orderZahl(nachOrder[0]));
-const zweitguenstigste = naechstTeurer ? nachOrder.filter((a) => orderZahl(a) === orderZahl(naechstTeurer)) : [];
-const wocheDepots = ALTERNATIVEN.filter(istWoechentlich);
-const alleSukukDepots = ALTERNATIVEN.filter((a) => sukukVon(a).x === sukukVon(a).y);
-const mitNull = ALTERNATIVEN.filter((a) => /0 % Zinsen/.test(zinsHinweis("depot", a) ?? ""));
-const ohneNull = ALTERNATIVEN.filter((a) => !/0 % Zinsen/.test(zinsHinweis("depot", a) ?? ""));
-const bestIos = Math.max(...ALTERNATIVEN.map(iosZahl));
-const iosBest = ALTERNATIVEN.filter((a) => iosZahl(a) === bestIos);
-const iosTr = iosZahl(tr);
-const einsEuroSparplan = ALTERNATIVEN.filter((a) => sparrateMin(a) === "1");
 
 /* ------------------------------------------------------------------ */
 /* Titel, Meta                                                         */
@@ -310,7 +186,7 @@ const einsEuroSparplan = ALTERNATIVEN.filter((a) => sparrateMin(a) === "1");
 export const TITEL = "Trade Republic Zinsen deaktivieren: ist Trade Republic 2026 dann halal?";
 /** Title-Tag unter 60 Zeichen, Hauptwort vorn, ohne Jahr (Regel 4). */
 export const TITLE_TAG = "Trade Republic Zinsen deaktivieren: ist es dann halal?";
-export const META = `Trade Republic Zinsen deaktivieren: So geht es in der App, das kostet es, und ${trE.x} von ${trE.y} Halal ETFs kaufst du dort. Dazu ${N} Alternativen aus unserem Vergleich.`;
+export const META = `Trade Republic Zinsen deaktivieren: So geht es in der App, das kostet es, und ${trE.x} von ${trE.y} Halal ETFs kaufst du dort. Dazu, wo du mehr Halal ETFs bekommst.`;
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt: Trade Republic für Muslime" },
@@ -324,13 +200,7 @@ const H = {
   passt: { id: "ist-trade-republic-halal", text: "Ist Trade Republic halal?" },
   kredit: { id: "kredit-und-derivate", text: "Kredit und Derivate" },
   auswahl: { id: "halal-auswahl", text: "Die Halal-Auswahl" },
-  alternativen: {
-    id: "trade-republic-alternative",
-    text: DATEN_AUSSAGEN.sechsAlternativen ? "Gibt es eine Trade Republic Alternative mit mehr Halal ETFs?" : "Welche Trade Republic Alternative gibt es?",
-  },
-  welche: { id: "welche-alternative-passt", text: "Welche Trade Republic Alternative passt zu dir?" },
-  apps: { id: "apps-wie-trade-republic", text: "Apps wie Trade Republic" },
-  kiFrage: { id: "gute-trade-republic-alternative", text: "Was ist eine gute Trade Republic Alternative für Muslime?" },
+  mehr: { id: "mehr-halal-etfs", text: "Wo bekommst du mehr Halal ETFs?" },
   fazit: { id: "fazit", text: "Fazit" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Trade Republic und halal" },
 };
@@ -347,15 +217,7 @@ const INHALT: InhaltEintrag[] = [
   { id: H.passt.id, titel: H.passt.text },
   { id: H.kredit.id, titel: H.kredit.text, tief: true },
   { id: H.auswahl.id, titel: H.auswahl.text, tief: true },
-  ...(DATEN_AUSSAGEN.nichtPlatzEins
-    ? [
-        { id: H.alternativen.id, titel: H.alternativen.text },
-        ...ALTERNATIVEN.map((a, i) => ({ id: kurzId(a), titel: `${String(i + 1).padStart(2, "0")}. ${a.name}`, tief: true })),
-        { id: H.welche.id, titel: H.welche.text },
-        { id: H.apps.id, titel: H.apps.text, tief: true },
-        { id: H.kiFrage.id, titel: H.kiFrage.text },
-      ]
-    : []),
+  ...(DATEN_AUSSAGEN.nichtPlatzEins ? [{ id: H.mehr.id, titel: H.mehr.text }] : []),
   { id: H.fazit.id, titel: H.fazit.text },
   { id: H.fragen.id, titel: H.fragen.text },
 ];
@@ -401,21 +263,6 @@ const FRAGEN: Frage[] = [
     frage: "Reicht es, die Zinsen von Trade Republic zu spenden?",
     antwort: [`${ZINS_SPENDEN} Lass die Zinsfunktion aus.`],
   },
-  // B3 (Prüfung 8, M2): die zwei Fragen der alten Seite /blog/trade-republic-alternative, Zahlen und Namen aus den Daten.
-  ...(DATEN_AUSSAGEN.nichtPlatzEins && DATEN_AUSSAGEN.alleMitZinsSatz && mitNull.length > 0 && ohneNull.length > 0
-    ? [
-        {
-          frage: "Zahlt eine Trade Republic Alternative Zinsen?",
-          antwort: [
-            `Bei ${reihe(mitNull.map((a) => a.name))} hat dein Guthaben 0 % Zinsen. Bei ${reihe(ohneNull.map((a) => a.name))} lässt du die Zinsen aus. Was du dafür tust, steht oben bei jedem Depot.`,
-          ],
-        },
-      ]
-    : []),
-  {
-    frage: "Kann ich Trade Republic behalten und ein zweites Depot eröffnen?",
-    antwort: ["Ja. Du eröffnest das zweite Depot und behältst bei Trade Republic, was du schon hast."],
-  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -444,19 +291,6 @@ const graph = () => ({
       inLanguage: "de",
       citation: quellenZitate(QUELLEN_LISTE),
     },
-    // B3 (Prüfung 8, M2): die Alternativen als Liste in der Reihenfolge des Depot-Vergleichs, wie auf der alten Seite.
-    ...(DATEN_AUSSAGEN.nichtPlatzEins
-      ? [
-          {
-            "@type": "ItemList",
-            "@id": `${URL_VOLL}#liste`,
-            name: `Trade Republic Alternative: ${N} Depots aus unserem Vergleich`,
-            numberOfItems: N,
-            itemListOrder: "https://schema.org/ItemListOrderAscending",
-            itemListElement: ALTERNATIVEN.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.name, url: `${URL_VOLL}#${kurzId(a)}` })),
-          },
-        ]
-      : []),
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: RUBRIK.rubrik, rubrikZiel: RUBRIK.ziel, titel: TITEL, url: URL_VOLL, pfadName: "Blog" }),
     {
@@ -684,116 +518,18 @@ const TradeRepublicHalal = () => (
         </Fliesstext>
       </section>
 
+      {/* SEO116: die Liste der Alternativen steht auf /blog/trade-republic-alternative (eigenes Hauptwort); hier nur der Weg dorthin, Namen aus den Daten. */}
       {DATEN_AUSSAGEN.nichtPlatzEins && (
         <section>
-          <H2 id={H.alternativen.id}>{H.alternativen.text}</H2>
+          <H2 id={H.mehr.id}>{H.mehr.text}</H2>
           <Fliesstext>
             <p>
-              Vor Trade Republic liegen in unserem Vergleich {VORAN.length} Depots.{" "}
-              {DATEN_AUSSAGEN.sechsAlternativen
-                ? `Bei den ersten ${N} kaufst du mehr Halal ETFs und Fonds als bei Trade Republic.`
-                : `Die ersten ${N} stehen hier.`}
+              Vor Trade Republic liegen in unserem Vergleich {VORAN.length} Depots. Meine Top 3 laut <TL to={DEPOT}>Halal Depot Vergleich</TL> sind {reihe(TOP3_NAMEN)}
+              {DATEN_AUSSAGEN.topDreiMehrEtfs ? ", bei allen kaufst du mehr Halal ETFs als bei Trade Republic" : ""}.
             </p>
-            {/* B3 (Prüfung 8, M2): statt des Sammelsatzes „dein Guthaben bleibt ohne Zinsen“ steht bei jedem Depot der Zins-Satz aus den Daten. */}
-            {DATEN_AUSSAGEN.sechsAlternativen && DATEN_AUSSAGEN.alleMitZinsSatz && (
-              <p>Bei allen {zahlWort(N)} kannst du dein Guthaben ohne Zinsen lassen. Was du dafür tust, steht bei jedem Depot.</p>
-            )}
-          </Fliesstext>
-          <div className={TABELLE_KLASSE} data-liste="tr-alternativen">
-            <RuhigeTabelle
-              merkmalTitel="Depot"
-              beschriftung={`Trade Republic Alternative: die ${N} Depots vor Trade Republic in unserem Vergleich in seiner Reihenfolge: Halal ETFs und Fonds und Kosten je Order`}
-              spalten={["Halal ETFs und Fonds", "Order"]}
-              zeilen={ALTERNATIVEN.map((a) => ({
-                schluessel: a.id,
-                merkmal: (
-                  <a href={`#${kurzId(a)}`} className="block hover:text-primary">
-                    {a.name}
-                  </a>
-                ),
-                werte: [`${etfVon(a).x} von ${etfVon(a).y}`, order(a)],
-              }))}
-              quelle={`Angaben der Anbieter laut Depot-Vergleich, Stand ${DATEN_STAND}.`}
-            />
-          </div>
-          {ALTERNATIVEN.map((a, i) => {
-            const e = eintragsText(a);
-            return (
-              <Fragment key={a.id}>
-                <Base44Eintrag
-                  id={kurzId(a)}
-                  nummer={i + 1}
-                  name={a.name}
-                  foto={FOTOS[a.id] ?? null}
-                  absaetze={e.absaetze}
-                  passtZu={passtText(a)}
-                  passtLabel={passtLabelVon(a)}
-                  punkte={e.punkte}
-                  kosten={e.kosten}
-                />
-                {/* Mitte der Liste: ein fetter Satz mit Link zum Depot-Vergleich, kein Block (wie auf der alten Seite, VG24-08). */}
-                {i === 2 && (
-                  <Base44SatzAufruf
-                    frage={`Willst du alle ${depotAnzahl} Depots nebeneinander sehen?`}
-                    linkText={ANKER_VERGLEICH[DEPOT]}
-                    ziel={DEPOT}
-                    stelle="text-mitte"
-                  />
-                )}
-              </Fragment>
-            );
-          })}
-        </section>
-      )}
-
-      {DATEN_AUSSAGEN.nichtPlatzEins && (
-        <section>
-          <H2 id={H.welche.id}>{H.welche.text}</H2>
-          <Fliesstext>
             <p>
-              <strong>Du willst möglichst viele Halal ETFs:</strong> <Anker a={nachEtf[0]} /> hat {etfPhrase(nachEtf[0])}, <Anker a={nachEtf[1]} /> {etfPhrase(nachEtf[1])}.
-            </p>
-            {guenstigste.length > 0 && (
-              <p>
-                <strong>Du willst die kleinste Order:</strong> Bei {reihe(guenstigste.map((a) => a.name))} kostet sie {euroZahl(orderZahl(guenstigste[0]))}
-                {zweitguenstigste.length > 0 ? `, bei ${reihe(zweitguenstigste.map((a) => a.name))} ${euroZahl(orderZahl(zweitguenstigste[0]))}` : ""}. Bei Trade Republic sind
-                es {order(tr)}.
-              </p>
-            )}
-            {wocheDepots.length > 0 && (
-              <p>
-                <strong>Du willst jede Woche sparen:</strong> Das geht bei {reihe(wocheDepots.map((a) => a.name))}
-                {DATEN_AUSSAGEN.woechentlich ? ", wie bei Trade Republic" : ""}.
-              </p>
-            )}
-            {alleSukukDepots.length > 0 && (
-              <p>
-                <strong>Du willst auch Sukuk:</strong> Alle {sukukVon(alleSukukDepots[0]).y} gibt es bei {reihe(alleSukukDepots.map((a) => a.name))}.
-              </p>
-            )}
-          </Fliesstext>
-          <H3 id={H.apps.id}>{H.apps.text}</H3>
-          <Fliesstext>
-            <p>
-              Alle {zahlWort(N)} haben eine App. Bei iOS bekommen {reihe(iosBest.map((a) => a.name))} {zahlDe(bestIos)} von 5 Sternen
-              {bestIos === iosTr ? ", so viel wie Trade Republic" : `, Trade Republic ${zahlDe(iosTr)}`}.
-            </p>
-            {einsEuroSparplan.length > 0 && <p>Wie bei Trade Republic startet der Sparplan bei {reihe(einsEuroSparplan.map((a) => a.name))} schon mit 1&nbsp;€.</p>}
-          </Fliesstext>
-        </section>
-      )}
-
-      {DATEN_AUSSAGEN.nichtPlatzEins && (
-        <section>
-          <H2 id={H.kiFrage.id}>{H.kiFrage.text}</H2>
-          <Fliesstext>
-            <p>
-              Eine gute Trade Republic Alternative ist {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} in unserem Vergleich, mit {nrEinsE.x} der {nrEinsE.y} Halal ETFs und
-              Fonds, bei Trade Republic {trE.x}.
-            </p>
-            {/* B3 (Prüfung 8, M2, H5): die Antwort führt in den Depot-Vergleich. */}
-            <p>
-              Die ersten drei laut <TL to={DEPOT}>Halal Depot Vergleich</TL> sind {reihe(VORAN.slice(0, 3).map((a) => a.name))}.
+              Welche Depots mehr Halal ETFs haben, was eine Order dort kostet und was du bei den Zinsen einstellst:{" "}
+              <TL to="/blog/trade-republic-alternative">{beitragName("/blog/trade-republic-alternative")}</TL>.
             </p>
           </Fliesstext>
         </section>

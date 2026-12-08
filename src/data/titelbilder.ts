@@ -5,6 +5,8 @@
  * Das F-Bild im Kopf ist die Vektor-Illustration (Base44Titelbild); als Teilen-Bild liegt es einmal als JPG vor.
  * Hinweis Erfahrung Trade Republic: Die Gesichter sind Fotos von der Startseite von Trade Republic (fremde Gesichter), bis Elias' eigene App-Bilder da sind (ENDSYSTEM B8).
  */
+import plaetze from "./titelbildPlaetze.json";
+
 export const TITELBILD_BREITE = 1434;
 export const TITELBILD_HOEHE = 858;
 
@@ -20,9 +22,14 @@ export const TITELBILD = {
     "/bilder/blog/trade-republic-halal/titelbild.jpg",
     "Trade Republic: das Logo in der Mitte, rundherum vier Fotos von der Startseite des Anbieters",
   ),
+  /** SEO116: eigene Seite /blog/trade-republic-alternative wieder da, das Bild der alten Seite (Logos S Broker, Smartbroker+, flatex, Traders Place). */
+  alternativeTradeRepublic: bild(
+    "/bilder/blog/trade-republic-alternative/titelbild.jpg",
+    "Trade Republic groß, darunter Alternativen mit den Logos von S Broker, Smartbroker+, flatex und Traders Place",
+  ),
   dreierScalable: bild(
     "/bilder/blog/scalable-capital-vs-trade-republic/titelbild.jpg",
-    "Die Startseiten von S Broker (Nr. 1), Scalable Capital (Nr. 8) und Trade Republic (Nr. 11) nebeneinander in einem Bild",
+    `Die Startseiten von S Broker (Nr. ${plaetze.sb}), Scalable Capital (Nr. ${plaetze.sc}) und Trade Republic (Nr. ${plaetze.tr}) nebeneinander in einem Bild`,
   ),
   /** Für den Beitrag KT Bank vs Norisbank (entsteht in einem anderen Arbeitsbaum, die Hauptsitzung verbindet ihn). */
   versusKtNorisbank: bild("/bilder/blog/kt-bank-vs-norisbank/titelbild.jpg", "KT Bank und Norisbank nebeneinander mit ihren Startseiten, in der Mitte vs"),

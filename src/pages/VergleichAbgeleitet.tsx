@@ -28,7 +28,7 @@ import { euroText, orderText, sparplanPasstZuReihe, sparplanWasPasst, sparrateAb
 const ReihenfolgeSatz = ({ was }: { was?: "Depot" | "Girokonto" | "Sparplan" }) => (
   <>
     {sortiertSatz(was)}{" "}
-    <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
+    <Link to={`/vergleiche/methodik#tabelle-${was === "Sparplan" ? "etf-sparplan" : was === "Girokonto" ? "girokonto" : "depot"}`} className="font-semibold text-primary hover:underline">
       So bewerten wir
     </Link>
   </>
@@ -358,7 +358,7 @@ const SPARPLAN_FAQ = [
 const SPARPLAN_KRITERIEN = [
   { titel: "Sparplan kostenlos", text: "Die Ausführung des ETF-Sparplans kostet 0 €, ganz oder bei den großen Fondsgesellschaften. Nur solche Depots stehen hier." },
   { titel: "Ohne Zinsen nutzbar", text: "Liegt dein Guthaben ohne Zins, oder lassen sich die Zinsen abschalten? Geht beides nicht, gibt es keine Note." },
-  { titel: "Halal-Anlagen", text: "Wie viele Halal-ETFs und Fonds, Sukuk und Edelmetalle aus unserem Halal-Anlagen-Vergleich kannst du dort kaufen? Ein Halal-ETF zählt doppelt, Royal Mint Gold wie ein ETF." },
+  { titel: "Halal-Anlagen", text: "Wie viele Halal-ETFs und Fonds, Sukuk und Edelmetalle aus unserem Halal-Anlagen-Vergleich kannst du dort kaufen? Jede Anlage zählt einen Punkt, Royal Mint Gold 1,75 Punkte." },
   { titel: "Kein Kredit ab Start", text: "Räumt dir das Depot ab der Eröffnung einen Kredit ein, zählen die Halal-Merkmale 10 % weniger." },
 ];
 
@@ -386,6 +386,7 @@ export const VergleichEtfSparplan = () => (
     finanzMax={DEPOT_FINANZ_MAX}
     filter={[]}
     stand={juengsterStand(etfSparplanDepots, "14.09.2026")}
+    aktualisiert="08.12.2026"
     standHinweis="Halal-Merkmale geprüft, Konditionen vom 14.09.2026"
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={SPARPLAN_KRITERIEN}

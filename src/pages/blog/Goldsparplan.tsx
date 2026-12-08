@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Seo from "@/components/Seo";
+import { normalerLink } from "@/lib/anbieterZiel";
 import { BIO, INSTAGRAM, LINKEDIN_FIRMA, PROFILE, SITE, TL, YOUTUBE, euro } from "@/components/blog/bausteine";
 import { Fliesstext, FragenOffen, H2, MATCH_ZIEL, RuhigeTabelle, TOP3_ZIEL, brotkrumenSchema, faqSchema, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
 import {
@@ -72,15 +73,10 @@ const NR_EINS = GERANKT[0].anbieter;
 const NR_ZWEI = GERANKT[1].anbieter;
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 const NR_EINS_RM = String(NR_EINS.werte.royalMint ?? "").startsWith("ja");
+/** Mit Partnerlink der Partnerweg, sonst der normale Link zur Seite des Anbieters (Regel 20: Platz 1 braucht keinen Partnerlink), sonst der Vergleich. */
+const NR_EINS_ZIEL = NR_EINS.link ?? normalerLink({ name: NR_EINS.name, domain: NR_EINS.domain })?.href ?? EDELMETALLE;
+const NR_EINS_PARTNER = Boolean(NR_EINS.link);
 
-/** Der Eintrag der Kaufbar-Liste, der den Sparplan auf den Royal-Mint-ETC belegt: ein Portal (belegart portal, seit 07.11.2026) oder die Liste ROYAL_MINT_SPARPLAN (Finanzfluss, justETF). */
-const sparEintrag = (haus: string | undefined) =>
-  haus ? KAUFBAR.kaufbar.find((k) => [k.haus, ...(k.haeuser ?? [])].includes(haus) && (k.beleg.belegart === "portal" || ROYAL_MINT_SPARPLAN.includes(k.anbieter))) : undefined;
-const SPAR_ALLE = GERANKT.filter((b) => sparEintrag(b.anbieter.haus));
-const SPAR_ANZAHL = SPAR_ALLE.length;
-/** Die vorderen Depots des Edelmetalle-Vergleichs mit Sparplan, je Anbietername einmal (Scalable Capital führt zwei Tarife). */
-const SPAR_DEPOTS = SPAR_ALLE.filter((b, i, l) => l.findIndex((x) => x.anbieter.name === b.anbieter.name) === i).slice(0, 5);
-const kaufZeile = (name: string) => KAUF_TABELLE.zeilen.find((z) => z.anbieter === name);
 const PORTALE: [RegExp, string][] = [
   [/finanzfluss/, "Finanzfluss"],
   [/justetf/, "justETF"],
@@ -89,6 +85,22 @@ const PORTALE: [RegExp, string][] = [
   [/finanztip/, "Finanztip"],
 ];
 const portalName = (url: string) => PORTALE.find(([r]) => r.test(url))?.[1] ?? "einem Portal";
+/** Der Eintrag der Kaufbar-Liste, der den Sparplan auf den Royal-Mint-ETC belegt: ein Portal (belegart portal, seit 07.11.2026) oder die Liste ROYAL_MINT_SPARPLAN (Finanzfluss, justETF). */
+const sparEintragRoh = (haus: string | undefined) =>
+  haus ? KAUFBAR.kaufbar.find((k) => [k.haus, ...(k.haeuser ?? [])].includes(haus) && (k.beleg.belegart === "portal" || ROYAL_MINT_SPARPLAN.includes(k.anbieter))) : undefined;
+/**
+ * Der Sparplan steht nur dort, wo die Quelle ihn selbst nennt (Portal-Seite des Eintrags). Trade Republic: Der Kaufbeleg ist das Instrument-Verzeichnis des Anbieters und
+ * nennt keinen Sparplan, einen Anbieter-Beleg dafür haben wir nicht; das Haus steht deshalb nicht in der Sparplan-Liste (Prüfung SEO116 M1).
+ */
+const sparEintrag = (haus: string | undefined) => {
+  const k = sparEintragRoh(haus);
+  return k && PORTALE.some(([r]) => r.test(k.beleg.url)) ? k : undefined;
+};
+const SPAR_ALLE = GERANKT.filter((b) => sparEintrag(b.anbieter.haus));
+const SPAR_ANZAHL = SPAR_ALLE.length;
+/** Die vorderen Depots des Edelmetalle-Vergleichs mit Sparplan, je Anbietername einmal (Scalable Capital führt zwei Tarife). */
+const SPAR_DEPOTS = SPAR_ALLE.filter((b, i, l) => l.findIndex((x) => x.anbieter.name === b.anbieter.name) === i).slice(0, 5);
+const kaufZeile = (name: string) => KAUF_TABELLE.zeilen.find((z) => z.anbieter === name);
 /** „a, b und c“ */
 const nennen = (l: string[]) => (l.length <= 1 ? (l[0] ?? "") : `${l.slice(0, -1).join(", ")} und ${l[l.length - 1]}`);
 const euroZeichen = (s: string | undefined) => (s ?? "").replace(/(\d)€/g, "$1 €");
@@ -107,8 +119,8 @@ const wert = (w: (typeof EDELMETALL_WEGE)[number], k: string) => String(w.werte[
 export const DATEN_AUSSAGEN = {
   /** Der Gold-ETC der Royal Mint ist in den Daten ein Gold-ETC mit Zertifikat und 0,25 % im Jahr */
   royalMintGold: RM.kategorie === "gold" && RM.kosten === 0.25 && Boolean(RM.zertifikatLink),
-  /** Platz 1 des Edelmetalle-Vergleichs führt den Royal-Mint-ETC und hat einen Partnerlink */
-  nrEinsRoyalMint: NR_EINS_RM && Boolean(NR_EINS.link),
+  /** Platz 1 des Edelmetalle-Vergleichs führt den Royal-Mint-ETC und hat ein Ziel für den Knopf (Partnerlink oder die Seite des Anbieters) */
+  nrEinsRoyalMint: NR_EINS_RM && Boolean(NR_EINS_ZIEL),
   /** Der Weg „Sparplan mit Zuteilung“ nennt INAIA, die Lagerung für 1 Euro im Monat und die Prüfung durch Minhaj Shari'ah Financial Advisory */
   inaia: /INAIA/.test(wert(WEG_HAENDLER, "anbieter")) && /1 Euro im Monat/.test(wert(WEG_HAENDLER, "kosten")),
   /** Beim Royal-Mint-ETC können sich Privatanleger Barren und Münzen ausliefern lassen (HANetf, Weg „Zertifizierter ETC“) */
@@ -160,8 +172,8 @@ const INHALT: InhaltEintrag[] = [
 const SCHLUSS = {
   titel: "Gold im Depot als Sparplan kaufen",
   knopfText: "Ich möchte starten",
-  ziel: NR_EINS.link!,
-  partner: true,
+  ziel: NR_EINS_ZIEL,
+  partner: NR_EINS_PARTNER,
 };
 
 /* ------------------------------------------------------------------ */
@@ -532,8 +544,8 @@ const Goldsparplan = () => (
         form="eins"
         titel={`Platz 1 von ${ANZAHL_DEPOTS} Depots für Gold: ${NR_EINS.name}`}
         knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
+        ziel={NR_EINS_ZIEL}
+        partner={NR_EINS_PARTNER}
         logos={[NR_EINS_LOGO]}
         stelle="text-nr1"
       />

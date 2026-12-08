@@ -449,7 +449,7 @@ const KRITERIEN = [
   },
   {
     titel: "Kosten pro Kauf",
-    text: "Was kostet dich ein Kauf? Es zählen Depotgebühr, Orderkosten, Handelsplätze, Steuerabführung, Service und App.",
+    text: "Was kostet dich ein Kauf? Es zählen Depotgebühr, Orderkosten, Steuerabführung, Handelsplätze, Kundenservice-Wege und der Sitz der depotführenden Bank, die letzten drei nur mit Beleg vom Anbieter.",
   },
 ];
 
@@ -532,6 +532,7 @@ const VergleichEdelmetalle = () => (
     filter={EDELMETALL_FILTER}
     stand={juengsterStand(edelmetallAnzeige, "14.09.2026")}
     standHinweis="Gold- und Silberpapiere geprüft, Konditionen vom 14.09.2026"
+    aktualisiert="08.12.2026"
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026. Gold- und Silberpapiere: je Papier beim Anbieter geprüft, Shariah-Zertifikate in der Anlagen-Datenbank."
     kriterien={KRITERIEN}
     kriterienTitel="Worauf wir achten"

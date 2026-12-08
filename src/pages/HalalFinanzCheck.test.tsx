@@ -1,8 +1,10 @@
+import { ROYAL_MINT_HAEUSER } from "@/data/royalMint";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import HalalFinanzCheck from "@/pages/HalalFinanzCheck";
+import { depotAnzeige } from "@/data/anzeige/depot";
 
 /**
  * Halal-Finanz-Check RN7 und RN8: zuerst die Verkaufsseite, dann die Fragen als Chat auf derselben Route, zwei Arten (?art=konto, ?art=depot). Fassung per Speicher gesetzt
@@ -321,28 +323,21 @@ describe("Depot-Check", () => {
     await tippeText("Einzelne Aktien");
     expect(titel()).toBe("Was ist dir wichtiger?");
     await tippeText("Möglichst niedrige Kosten");
-    // Regel 20 (Variante A): Das Match kommt aus der Formel-Reihenfolge und den Antworten, auch ohne Partnerlink: hier Trading 212, dazu Smartbroker+ als „Passt auch gut“.
-    expect(titel()).toBe("Dein Ergebnis: ein Depot bei Trading 212");
+    // Regel 20 (Variante A): Das Match kommt aus der Formel-Reihenfolge und den Antworten, nicht aus einem Partnerlink. Seit Release 2 (08.12.2026) steht Trading 212 nicht
+    // mehr im Vergleich: hier Smartbroker+, dazu Scalable Capital als „Passt auch gut“.
+    expect(titel()).toBe("Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+");
     expect(container.querySelector(".hc-erg-ring")?.getAttribute("aria-label")).toMatch(/^Passt zu \d+ Prozent zu dir$/);
     expect(container.textContent).toContain("Übereinstimmung mit deinen Antworten");
-    // Karte, „Passt auch gut“ und der offene Aufruf unten (Elias RN15-01): drei Links. Trading 212 hat keinen Partnerlink: normaler Link zur Website, ohne Stern, ohne /out/.
+    // Karte, „Passt auch gut“ und der offene Aufruf unten (Elias RN15-01): drei Links, alle mit Partnerlink, Stern und /out/.
     expect(screen.getAllByRole("link")).toHaveLength(3);
-    const normal = screen.getAllByRole("link", { name: /^Zu Trading 212$/ });
-    expect(normal).toHaveLength(2);
-    for (const a of normal) {
-      expect(a.getAttribute("href")).toBe("https://trading212.com");
-      expect(a.getAttribute("rel")).toBe("nofollow noopener");
-      expect(a.getAttribute("target")).toBe("_blank");
-      expect(a.textContent).not.toContain("*");
-    }
-    expect(container.querySelector(".hc-wb-werbung")).toBeNull();
+    expect(screen.getByRole("link", { name: /^Depot eröffnen\*$/ }).getAttribute("href")).toMatch(/^\/out\/smartbroker\?src=fchps[a-z]+a$/);
     expect(container.querySelector(".hc-erg-match-satz")!.textContent).toBe("Du hast noch kein Depot. Du willst einzelne Aktien kaufen und legst Wert auf niedrige Kosten.");
-    // „Passt auch gut“ (Elias RN11-03): Smartbroker+ mit eigener gerechneter Übereinstimmung und eigenem Partnerknopf mit Kennung Zusatz z; der Werbehinweis steht, weil ein Partnerlink im Bild ist.
+    // „Passt auch gut“ (Elias RN11-03): Scalable Capital mit eigener gerechneter Übereinstimmung und eigenem Partnerknopf; der Werbehinweis steht, weil ein Partnerlink im Bild ist.
     const auch = container.querySelector(".hc-auch")!;
     expect(auch.querySelector(".hc-auch-h")!.textContent).toBe("Passt auch gut");
     expect(auch.querySelector(".hc-auch-fit")!.textContent).toMatch(/^\d+% Übereinstimmung$/);
-    expect(auch.textContent).toContain("Smartbroker+");
-    expect(screen.getByRole("link", { name: /Depot ansehen\*/ }).getAttribute("href")).toBe("/out/smartbroker?src=fchpsbza");
+    expect(auch.textContent).toContain("Scalable Capital");
+    expect(screen.getByRole("link", { name: /Depot ansehen\*/ }).getAttribute("href")).toMatch(/^\/out\/scalable\?src=fchps[a-z]+za$/);
     expect(container.querySelector(".hc-werbung")).not.toBeNull();
     expect(container.textContent).not.toMatch(/Alternative|Girokonto|norisbank|Zweitdepot/);
     // Ohne heutiges Depot kein Vergleich der beiden; seit RN15 ohne Antwort-Pillen und ohne Satz im Kopf (Elias RN14-02 „Das kann weg“).
@@ -361,11 +356,12 @@ describe("Depot-Check", () => {
     await tippeText("Mehrere Edelmetalle");
     expect(titel()).toBe("Wie viel möchtest du im Monat anlegen?");
     await tippeText("50 bis 200 €");
-    expect(titel()).toBe("Dein Ergebnis: ein Depot bei Trading 212");
+    // Release 2 (08.12.2026): Trading 212 steht nicht mehr im Vergleich, das Match ist Smartbroker+.
+    expect(titel()).toBe("Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+");
     // Die Anlage steht seit RN15 nicht mehr als Pille, aber in den Vorteilen vorn.
     expect(document.querySelector(".hc-erg-haken")!.textContent).toMatch(/Gold und Silber/);
-    // Ohne Partnerlink: normaler Link zur Website, kein /out/, kein Stern.
-    expect(screen.getAllByRole("link", { name: /^Zu Trading 212$/ })[0].getAttribute("href")).toBe("https://trading212.com");
+    // Mit Partnerlink: /out/ mit Kennung, Stern am Knopf.
+    expect(screen.getAllByRole("link", { name: /^Depot eröffnen\*$/ })[0].getAttribute("href")).toBe("/out/smartbroker?src=fchpsbb");
   });
 
   it("Ja fragt „Wo hast du dein Depot?“ (DepotSuche) und führt dann über „Was ist dir wichtiger?“ und „Worin willst du investieren?“ (Elias RN9-03, RN10-07)", async () => {
@@ -406,8 +402,8 @@ describe("Depot-Check", () => {
     });
     await tippeText("Einzelne Aktien");
     await tippeText("Möglichst niedrige Kosten");
-    expect(titel()).toBe("Dein Ergebnis: ein Depot bei Trading 212");
-    expect(container.textContent).toContain("Dein Depot und Trading 212 im Vergleich");
+    expect(titel()).toBe("Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+");
+    expect(container.textContent).toContain("Dein Depot und Smartbroker+ im Vergleich");
     expect(container.textContent).toContain("Phantasiedepot");
     const vs = container.querySelector(".hc-gg") as HTMLElement;
     expect(vs.textContent).toContain("–");
@@ -424,12 +420,15 @@ describe("Depot-Check", () => {
     expect(container.textContent).not.toMatch(/im Vergleich/);
   });
 
-  it("Gold: Royal Mint (zertifiziert, auslieferbar) steht als erster Vorteil, nur mit Beleg aus den Daten", async () => {
+  it("Gold: Royal Mint (zertifiziert, auslieferbar) steht als Vorteil nur mit Beleg aus den Daten", async () => {
     const { container } = zeige("/check?art=depot&schritt=fragen", "a");
     await tippeText("Depot zum Investieren");
     await tippeText("Nein, noch nicht");
     await tippeText("Gold und Silber");
     await tippeText("Mehrere Edelmetalle");
+    // Release 2 (08.12.2026): Das Match ist Smartbroker+, dort ist der Royal Mint Gold-ETC belegt kaufbar, darum steht der Satz; ohne Beleg stünde er nicht.
+    expect(titel()).toBe("Dein Ergebnis: ein günstiges Halal-Depot bei Smartbroker+");
+    expect(ROYAL_MINT_HAEUSER).toContain(depotAnzeige.find((a) => a.id === "smartbroker-plus-depot")!.haus);
     expect(container.textContent).toContain("Royal Mint Gold-ETC hier kaufbar, zertifiziert und auslieferbar");
   });
 
@@ -552,7 +551,7 @@ describe("Ladescreen und Endbildschirm (RN11)", () => {
     expect(container.querySelector(".hc-erg--bereit")).toBeTruthy();
   });
 
-  it("Depot-Ladescreen nennt die gewählte Anlage und zählt bis 35 Depots", async () => {
+  it("Depot-Ladescreen nennt die gewählte Anlage und zählt bis zur Zahl der Depots im Depot-Vergleich (aus den Daten)", async () => {
     const { container } = zeige("/check?art=depot&schritt=fragen", "a");
     await tippeText("Depot zum Investieren");
     await tippeText("Nein, noch nicht");
@@ -561,7 +560,7 @@ describe("Ladescreen und Endbildschirm (RN11)", () => {
     const laden = container.querySelector(".hc-laden")!;
     expect(laden.textContent).toContain("Dein passendes Halal-Depot wird gesucht");
     expect(laden.textContent).toContain("Gold und Silber je Depot prüfen");
-    expect(laden.textContent).toContain("von 35 Depots verglichen");
+    expect(laden.textContent).toContain(`von ${depotAnzeige.length} Depots verglichen`);
   });
 
   it("Ergebnis (nur Fassung A, Elias RN15-01): Ring, Sätze unter „Dein Ergebnis“, Karte mit Logo, Liste Sparkasse gegen norisbank, 30.000, zwei Konto-Stimmen, Überzug, offener Aufruf, zwei Links", async () => {

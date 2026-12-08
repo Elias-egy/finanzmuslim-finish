@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import eliasAutor from "@/assets/elias-autor.webp";
 import Seo, { vergleichJsonLd } from "@/components/Seo";
 import { AUTOR_KASTEN, AutorName, datumLang } from "@/components/vergleich/AutorZeile";
-import { UPDATE_TAG } from "@/data/vergleichUpdate";
+import { AT_AKTUALISIERT, UPDATE_TAG } from "@/data/vergleichUpdate";
 import { beitragPfad, wissenBeitraege } from "@/data/wissenBeitraege";
 import {
   Accordion,
@@ -78,6 +78,17 @@ export const registerKarten = (...pfade: string[]): Array<{ to: string; name: st
 
 const MIT_ASSISTENT = ["/vergleich/krypto"];
 
+/** Jeder Vergleich verlinkt auf seine Punkte-Tabelle in der Methodik (Release 2, 08.12.2026): Adresse der Methodik-Seite mit dem Anker der Tabelle. */
+const METHODIK_TABELLE: Record<string, string> = {
+  "/vergleich/depot": "#tabelle-depot",
+  "/vergleich/etf-sparplan": "#tabelle-etf-sparplan",
+  "/vergleich/edelmetalle": "#tabelle-edelmetalle",
+  "/vergleich/girokonto": "#tabelle-girokonto",
+  "/vergleich/geschaeftskonto": "#tabelle-geschaeftskonto",
+  "/vergleich/krypto": "#tabelle-krypto",
+};
+const methodikLink = (pfad: string): string => `/vergleiche/methodik${METHODIK_TABELLE[pfad] ?? ""}`;
+
 /**
  * Die gemeinsame Vorlage aller Vergleichsseiten.
  *
@@ -149,6 +160,11 @@ export type VergleichsSeiteProps = {
   filter: Array<{ key: string; label: string; erlaubt?: string[] }>;
   stand: string;
   standHinweis?: string;
+  /**
+   * SEO116: Tag der letzten inhaltlichen Änderung dieser Seite („TT.MM.JJJJ“). Gilt nur, wenn er nach dem Tag des Monats-Updates (`UPDATE_TAG`) liegt; so ändert sich das
+   * Datum nur auf der Seite, deren Inhalt sich ändert, nicht auf allen Vergleichen.
+   */
+  aktualisiert?: string;
   /**
    * Mit Kategorie und Höchstpunkten steht oben die Nummer 1. Sie entsteht aus
    * derselben Ordnung wie im geführten Vergleich: nur Belegtes zählt, ein Partnerlink
@@ -241,6 +257,7 @@ export const VergleichsSeite = ({
   filter: filterDe,
   stand: standDe,
   standHinweis: standHinweisDe,
+  aktualisiert: aktualisiertDe,
   kategorie,
   finanzMax: finanzMaxDe,
   rangListe,
@@ -304,7 +321,10 @@ export const VergleichsSeite = ({
   /* Seitenstand ist der Tag des Monats-Updates (SEO94, frischer Prüfer h8 M1: oben „12/2026“, unten „Stand: 23.11.2026“ widersprach sich;
      Elias 01.12.2026 „warum November?“). Der ältere Datenstand der Anbieter bleibt ehrlich als eigener Satz sichtbar. */
   const tagZahl = (t: string) => t.split(".").reverse().join("");
-  const seitenStand = !/^\d{2}\.\d{2}\.\d{4}$/.test(stand) || tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
+  const standOhneEigenes = !/^\d{2}\.\d{2}\.\d{4}$/.test(stand) || tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
+  const aktualisiertLand = land === "de" ? aktualisiertDe : land === "at" ? AT_AKTUALISIERT[pfad] : undefined;
+  const seitenStand =
+    aktualisiertLand && /^\d{2}\.\d{2}\.\d{4}$/.test(aktualisiertLand) && tagZahl(aktualisiertLand) > tagZahl(standOhneEigenes) ? aktualisiertLand : standOhneEigenes;
   const datenStandSatz = stand !== seitenStand ? ` Anbieterdaten zuletzt geprüft am ${stand}.` : "";
   const quellenHinweis = land === "de" ? quellenHinweisDe : (eigeneListe?.quellenHinweis ?? "");
   /* Langer Quellenhinweis (Österreich Depot, rund 1.000 Zeichen): erster Satzteil sichtbar, der Rest aufklappbar. */
@@ -378,7 +398,7 @@ export const VergleichsSeite = ({
   /* Ist jeder Anbieter ohne rotes Zins-Merkmal gerankt, steht die Liste in der Reihenfolge der
      Rangfolge und jede Spalte trägt ihren Platz. Sonst bleibt es alphabetisch. */
   const rang =
-    kategorie && finanzMax ? rangfolge(anbieter, kategorie, { finanzMax, anteilN: beispiel ? undefined : eigeneListe?.anteilN, liste: rangListe }) : null;
+    kategorie && finanzMax ? rangfolge(anbieter, kategorie, { finanzMax, anteilN: beispiel ? undefined : eigeneListe?.anteilN, liste: rangListe, ...(eigeneListe && !beispiel && land === "at" ? { land: "at" as const } : {}) }) : null;
   /* Länderlisten (Österreich, Schweiz): Platz und Nummer 1 kommen aus `festeOrdnung`, das seit 07.12.2026 die Reihenfolge der Formel nimmt
      (Regel 20, kein Wert von Hand, kein Partnerlink), die Note nur, wenn sie in dieser Reihenfolge absteigt. `reihenfolge` in src/data/land/ wird nicht mehr gelesen. */
   const fest = !beispiel && eigeneListe && kategorie ? festeOrdnung(anbieter, kategorie, rang) : null;
@@ -722,7 +742,7 @@ export const VergleichsSeite = ({
           {land === "de" && (
           <p className="mt-5 text-[15px]">
             <Link
-              to="/vergleiche/methodik"
+              to={methodikLink(pfad)}
               className="font-semibold text-primary hover:underline"
             >
               So entsteht die Bewertung
@@ -799,7 +819,7 @@ export const VergleichsSeite = ({
           {land === "de" && (
             <>
               {" "}
-              <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
+              <Link to={methodikLink(pfad)} className="font-semibold text-primary hover:underline">
                 So bewerten wir
               </Link>
             </>

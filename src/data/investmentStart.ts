@@ -2401,8 +2401,9 @@ export const startPartner: StartPartner[] = [
     checklisteTitel: ["3 Regeln halten dein flatex-Depot", "riba-frei"],
     checkliste: [
       {
-        titel: "Den flex-Kredit nicht nutzen.",
-        text: "flatex räumt Neukunden mit der Kontoeröffnung automatisch einen Wertpapierkredit ein. Zinsen fallen nur an, wenn du ihn nutzt. Halte dein Konto im Plus. Abwählen kannst du den Kredit mit einer kurzen Nachricht an flatex.",
+        // VG27 (flatex-Mail 03.12.2026, Elias VG26-02): kein automatischer Kredit mehr bei Eröffnung.
+        titel: "Keinen Wertpapierkredit beantragen.",
+        text: "flatex richtet bei der Kontoeröffnung keinen Kredit mehr ein. Einen Wertpapierkredit gibt es nur, wenn du ihn später extra beantragst. Das lässt du einfach weg.",
       },
       {
         titel: "Keine Zinsangebote annehmen.",
@@ -2417,8 +2418,8 @@ export const startPartner: StartPartner[] = [
         a: "Das Video zeigt die Einrichtung am Beispiel Scalable. Kontoeröffnung, Ausweis bestätigen, Geld einzahlen und erste Anlage wählen laufen bei flatex genauso ab, nur die Menüs heißen anders.",
       },
       {
-        q: "Wie werde ich den flex-Kredit los?",
-        a: "Laut flatex reicht eine Mitteilung in Textform, dass du auf den Kreditrahmen verzichtest. Bis dahin gilt: Solange dein Konto im Plus bleibt, zahlst du keine Zinsen.",
+        q: "Richtet flatex einen Kredit ein?",
+        a: "Nein. flatex richtet bei der Kontoeröffnung keinen Wertpapierkredit mehr ein, er kommt nur auf deinen Antrag. Hast du aus früherer Zeit noch einen flex-Kredit, teilst du flatex in Textform mit, dass du darauf verzichtest.",
       },
       boerseFaq,
     ],
@@ -2460,8 +2461,9 @@ export const startPartner: StartPartner[] = [
     checklisteTitel: ["2 Regeln halten dein flatex-Konto", "riba-frei"],
     checkliste: [
       {
-        titel: "Den flex-Kredit nicht nutzen.",
-        text: "flatex räumt Neukunden mit der Kontoeröffnung automatisch einen Wertpapierkredit ein. Zinsen fallen nur an, wenn du ihn nutzt. Halte dein Konto im Plus. Abwählen kannst du den Kredit mit einer kurzen Nachricht an flatex.",
+        // VG27 (flatex-Mail 03.12.2026, Elias VG26-02): kein automatischer Kredit mehr bei Eröffnung.
+        titel: "Keinen Wertpapierkredit beantragen.",
+        text: "flatex richtet bei der Kontoeröffnung keinen Kredit mehr ein. Einen Wertpapierkredit gibt es nur, wenn du ihn später extra beantragst. Das lässt du einfach weg.",
       },
       derivate,
     ],

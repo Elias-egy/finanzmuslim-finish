@@ -4,10 +4,12 @@ import { KRYPTO_ZEILEN, KRYPTO_FILTER, KRYPTO_FINANZ_MAX } from "@/data/kryptoVe
 import { kryptoAnzeige } from "@/data/anzeige/krypto";
 import { juengsterStand } from "@/lib/juengsterStand";
 import { BeschreibungsBlock } from "@/components/vergleich/BeschreibungsBlock";
-import { RH3, RListe, RText } from "@/components/vergleich/VergleichsRatgeber";
+import { RH3, RKurzGesagt, RListe, RTabelle, RText } from "@/components/vergleich/VergleichsRatgeber";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { UNABHAENGIG_SATZ } from "@/data/reihenfolgeText";
 import { beitragName } from "@/data/wissenBeitraege";
+import { zahlwort } from "@/data/anzahlen";
+import { KRYPTO_REIHE, KRYPTO_VORN, euroKurz, kryptoName, kryptoPasstZuReihe, kryptoWasPasst } from "@/data/zitierbarKryptoScreener";
 
 /**
  * Krypto-Vergleich.
@@ -198,6 +200,62 @@ const KostenText = () => (
 );
 
 /**
+ * SEO116 Hebel 6 (Vault data/seo/seo116/maximum-urteil.md): dieselben Bausteine wie bei Depot, Girokonto, ETF-Sparplan und Edelmetallen seit Release 1:
+ * Tabelle der fünf Börsen vorn mit der Spalte „Passt zu“, „Kurz gesagt“ mit je einer Zahl, Tabelle „Wenn du …, nimm …“. Alle Werte aus den Daten der
+ * Seite (`kryptoAnzeige`, Helfer in `zitierbarKryptoScreener.ts`). Keine Werbung für Krypto (Regelbuch seo-und-blog, Nie): kein Partnerlink, kein Aufruf,
+ * nur Namen im Text.
+ */
+const AnbieterTabelle = () => (
+  <>
+    <RText>Die {zahlwort(KRYPTO_VORN.length)} Börsen vorn im Vergleich, mit dem, was beim Krypto-Kauf zählt.</RText>
+    <RTabelle
+      unterschrift="Die Krypto-Börsen vorn im Vergleich: echte Coins, Auszahlung auf die eigene Wallet, Kosten je 500 €"
+      kopf={["Börse", "Echte Coins", "Eigene Wallet", "Kosten je 500 €", "Passt zu"]}
+      zeilen={KRYPTO_VORN.map((a, i) => [
+        kryptoName(a),
+        a.werte.echteCoins === "gut" ? "ja" : "nein",
+        a.werte.eigeneWallet === "gut" ? "ja" : "nein",
+        euroKurz(w(a, "gesamtkosten")),
+        kryptoPasstZuReihe(KRYPTO_VORN)[i],
+      ])}
+    />
+  </>
+);
+
+const kurzGesagt = () => {
+  const s = KRYPTO_REIHE[0];
+  const gruende = s
+    ? [s.werte.zinsfreiAbStart === "gut" ? "ohne Zinsen nutzbar" : "", s.werte.echteCoins === "gut" ? "echte Coins" : "", s.werte.eigeneWallet === "gut" ? "Auszahlung auf die eigene Wallet" : ""].filter(Boolean)
+    : [];
+  return [
+    ...(s ? [{ titel: "Vorn", text: `${kryptoName(s)}.${gruende.length ? ` ${gruende.join(", ").replace(/^./, (c) => c.toUpperCase())}.` : ""}` }] : []),
+    { titel: "Echte Coins", text: `Bei ${ECHTE_COINS} von ${N} Angeboten kaufst du echte Coins statt eines Zertifikats.` },
+    { titel: "Eigene Wallet", text: `Bei ${EIGENE_WALLET} von ${N} Angeboten kannst du deine Coins auf eine eigene Wallet übertragen.` },
+    ...(KOSTEN_500 ? [{ titel: "Kosten", text: `Ein Kauf über 500 € kostet zwischen ${KOSTEN_500.von} und ${KOSTEN_500.bis}.` }] : []),
+    { titel: "Zulassung", text: `${MICA} von ${N} Angeboten haben eine Zulassung nach der EU-Regel MiCA.` },
+  ];
+};
+
+const WasPasstText = () => {
+  const zeilen = kryptoWasPasst();
+  return (
+    <>
+      <RText>
+        Welche Börse passt, hängt davon ab, was dir wichtig ist. Je Lage steht hier die erste Börse der Liste, die ab Start ohne Zinsen läuft, echte Coins verkauft
+        und kein zinsgebundenes Bezahlmodell hat, dazu passt und in keiner Zeile darüber steht.
+      </RText>
+      {zeilen.length > 0 && (
+        <RTabelle
+          unterschrift="Die Krypto-Börse ohne Zinsen ab Start, die je Lage vorn liegt, mit den Kosten je 500 €"
+          kopf={["Wenn du …", "Nimm", "Kosten je 500 €"]}
+          zeilen={zeilen.map(({ wenn, a, kosten }) => [wenn, kryptoName(a), kosten])}
+        />
+      )}
+    </>
+  );
+};
+
+/**
  * SEO93-04 (Elias 01.12.2026, „wie bei Finanzfluss“): H1 mit Jahr, darunter die Unterzeile mit dem Monat des Updates. Keine Krypto-Werbung
  * (Regelbuch seo-und-blog, Nie: keine Werbung für Krypto), darum kein Kasten der Nummer 1 im Beschreibungsblock.
  * SEO106: Der Beitragsplan schlug „halal krypto“ vorn vor. Zurückgenommen (Hauptsitzung SEO106, Frage an Elias): Die FAQ sagt selbst, dass
@@ -283,16 +341,28 @@ const VergleichKrypto = () => (
     filter={KRYPTO_FILTER}
     stand={juengsterStand(kryptoAnzeige, "16.09.2026")}
     standHinweis="Halal-Merkmale geprüft, Konditionen vom 14.09.2026"
+    aktualisiert="08.12.2026"
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={KRITERIEN}
     faq={FAQ}
     ratgeber={
       <BeschreibungsBlock
         abschnitte={[
-          { id: "was-ist-eine-krypto-boerse", titel: "Was ist eine Krypto-Börse?", inhalt: <BoerseText /> },
+          {
+            id: "was-ist-eine-krypto-boerse",
+            titel: "Was ist eine Krypto-Börse?",
+            inhalt: (
+              <>
+                <BoerseText />
+                <AnbieterTabelle />
+                <RKurzGesagt punkte={kurzGesagt()} />
+              </>
+            ),
+          },
           { id: "boerse-broker-app", titel: "Börse, Broker oder App?", inhalt: <ArtText /> },
           { id: "coins-sicher", titel: "Wie sicher sind deine Coins?", inhalt: <SicherText /> },
           { id: "krypto-kosten", titel: "Kosten", ueberschrift: "Kosten beim Krypto-Kauf", inhalt: <KostenText /> },
+          { id: "welche-boerse-passt", titel: "Welche Börse passt?", ueberschrift: "Welche Krypto-Börse passt zu dir?", inhalt: <WasPasstText /> },
           { id: "krypto-arten", titel: "Welche Arten von Krypto ausfallen", inhalt: <ArtenText /> },
         ]}
         kriterienTitel="So vergleichen wir die Krypto-Börsen"

@@ -94,14 +94,14 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         if (k?.headline) expect(k.headline).toBe(container.querySelector("h1")?.textContent);
       });
 
-      it("jede FAQ-Antwort steht im Quelltext (nicht nur im Schema), höchstens 10 Fragen", () => {
+      it("jede FAQ-Antwort steht im Quelltext (nicht nur im Schema)", () => {
         const { container } = zeige(Seite, pfad);
         const faq = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
           .flatMap((s) => JSON.parse(s.textContent ?? "[]"))
           .find((k) => k["@type"] === "FAQPage");
         const fragen = faq.mainEntity as { name: string; acceptedAnswer: { text: string } }[];
         expect(fragen.length).toBeGreaterThan(0);
-        expect(fragen.length).toBeLessThanOrEqual(10);
+        // SEO117 (Elias 08.12.2026: keine eigenen Mengengrenzen): keine Obergrenze für Fragen.
         const sichtbar = (container.textContent ?? "").replace(/\s+/g, " ");
         for (const f of fragen) expect(sichtbar, f.name).toContain(f.acceptedAnswer.text.replace(/\s+/g, " "));
       });
@@ -133,8 +133,11 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         for (const a of namen) expect(a.textContent?.trim()).toBe("Elias El-Gendy");
         expect(container.querySelector('img[src*="elias-autor"]')).not.toBeNull();
         // Der Seitenstand ist UPDATE_TAG, außer ein Beleg der Daten ist jünger (Krypto: Finst-Sicherheitsdaten vom 07.12.2026; VergleichsSeite seitenStand).
+        // SEO116: Krypto trägt zusätzlich den Tag der inhaltlichen Änderung (`aktualisiert`, 08.12.2026: Kurz gesagt, Tabellen), wenn er jünger ist.
+        // SEO117 (Prüfung Release 2, M-B): Depot, ETF-Sparplan, Edelmetalle und Girokonto haben im Release neue Plätze oder neue Abschnitte und tragen ebenfalls den 08.12.2026.
         const tagZahl = (t: string) => t.split(".").reverse().join("");
-        const stand = name === "Krypto" ? juengsterStand(kryptoAnzeige, "16.09.2026") : UPDATE_TAG;
+        const datenStand = juengsterStand(kryptoAnzeige, "16.09.2026");
+        const stand = name === "Krypto" ? (tagZahl("08.12.2026") > tagZahl(datenStand) ? "08.12.2026" : datenStand) : ["Depot", "ETF-Sparplan", "Edelmetalle", "Girokonto"].includes(name) ? "08.12.2026" : UPDATE_TAG;
         const erwartet = tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
         expect(text).toContain(`Aktualisiert am: ${datumLang(erwartet)}`);
       });
@@ -222,6 +225,23 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
       expect(m.length).toBeLessThanOrEqual(160);
       expect(m).toMatch(/: \d+ (Broker|Konten) geprüft/);
       expect(m).not.toMatch(/[–—]/);
+    });
+  }
+
+  /* SEO117 (Elias 08.12.2026): Österreich zeigt den 8. Dezember (sichtbar und im Schema dateModified), die Schweiz bleibt beim Tag des Monats-Updates. */
+  for (const { name, Seite, pfad } of [
+    { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot" },
+    { name: "ETF-Sparplan", Seite: VergleichEtfSparplan, pfad: "/vergleich/etf-sparplan" },
+    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto" },
+    { name: "Edelmetalle", Seite: VergleichEdelmetalle, pfad: "/vergleich/edelmetalle" },
+    { name: "Krypto", Seite: VergleichKrypto, pfad: "/vergleich/krypto" },
+  ]) {
+    it(`Österreich ${name}: „Aktualisiert am“ und Schema dateModified tragen den 08.12.2026`, () => {
+      const { container } = zeige(Seite, `/at${pfad}`);
+      const text = (container.textContent ?? "").replace(/\u00a0/g, " ");
+      expect(text).toContain(`Aktualisiert am: ${datumLang("08.12.2026")}`);
+      expect(text).not.toContain(`Aktualisiert am: ${datumLang(UPDATE_TAG)}`);
+      expect(document.head.innerHTML).toContain("2026-12-08");
     });
   }
 

@@ -15,6 +15,7 @@ import type { LucideIcon } from "lucide-react";
 import Seo from "@/components/Seo";
 import { LandWahl } from "@/components/land/LandWahl";
 import { hatLandVersion, landFreigegeben, landHatFreigegebenes } from "@/data/land";
+import { vergleicheMeta } from "@/data/dienstleistung";
 import { LAENDER, landPfad, type Land } from "@/lib/land";
 import { useLand } from "@/lib/useLand";
 import { ANZAHL_APPS, ANZAHL_HALAL_ANLAGEN, ANZAHL_STEUERPROGRAMME, zahlwort } from "@/data/anzahlen";
@@ -176,13 +177,21 @@ const Vergleiche = () => {
     <Seo
       /* SEO115 M9 und Soll 8 (80-20-upgrades.md): kein „Halal Depot“ vorn, das Wort gehört /vergleich/depot; Länder unter 60 Zeichen. */
       title={land === "de" ? "Alle Vergleiche: Depot, Girokonto, Gold | finanzmuslim" : `Alle Vergleiche für ${LAENDER[land].mitArtikel} | finanzmuslim`}
-      description={
-        land === "de"
-          ? "Vergleiche Depots, Girokonten, Krypto-Börsen, Edelmetalle und Screening-Apps nach Halal-Merkmalen: ohne Zinsen nutzbar, geprüfte Anlagen und Kosten."
-          : `Vergleiche Depots, Girokonten, Krypto-Börsen und Edelmetalle für ${LAENDER[land].mitArtikel} nach Halal-Merkmalen: ohne Zinsen nutzbar, geprüfte Anlagen und Kosten.`
-      }
+      /* SEO116 S1 und S4: Die Beschreibung sagt, was wir anbieten (Semrush: Dienstleister-Seiten werden am häufigsten zitiert). */
+      description={vergleicheMeta(land)}
       path={landPfad("/vergleiche", land)}
       noindex={leer}
+      /* SEO116 S4: hreflang de-DE und de-AT, wo es die Gegenstücke gibt (Deutschland und Österreich); jede Seite nennt sich selbst, x-default ist Deutschland.
+         Die Schweiz hat keinen fertigen Vergleich und steht nicht darin. */
+      alternates={
+        land !== "ch" && landHatFreigegebenes("at")
+          ? [
+              { hreflang: LAENDER.de.hreflang, path: landPfad("/vergleiche", "de") },
+              { hreflang: LAENDER.at.hreflang, path: landPfad("/vergleiche", "at") },
+              { hreflang: "x-default", path: landPfad("/vergleiche", "de") },
+            ]
+          : undefined
+      }
       locale={LAENDER[land].hreflang.replace("-", "_")}
       brotkrumen={[{ name: "Vergleiche", path: landPfad("/vergleiche", land) }]}
     />

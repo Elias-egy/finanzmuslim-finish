@@ -12,11 +12,15 @@ import IslamischeBankDeutschland, {
   KT_QUELLE,
   META,
   PASST_ZU,
+  PRINZIPIEN_ZEILEN,
   STUFEN_SPALTEN,
   STUFEN_ZEILEN,
   TITEL,
   TITLE_TAG,
   VERGLEICH_ZEILEN,
+  VERTRAEGE_ZEILEN,
+  VZ_QUELLE,
+  WIKI_QUELLE,
 } from "./IslamischeBankDeutschland";
 import { existsSync, readFileSync } from "fs";
 import path from "path";
@@ -93,7 +97,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(document.title).toBe(TITLE_TAG);
     expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Girokonto / ${TITEL}`);
     expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe("https://finanzmuslim.com/bilder/blog/titelbild-f-bild.jpg");
-    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 07\.12\.2026/);
+    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 08\.12\.2026/);
   });
 
   it("Hook: der Muslim und seine Sorge zuerst, dann die eine islamische Bank mit Namen und Link auf ihre Selbstaussage, unter 300 Zeichen", () => {
@@ -113,14 +117,14 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(saetze.filter((s) => /islamisch\w* Bank/.test(s)).join(" ")).not.toMatch(ANDERE_BANKEN);
   });
 
-  it("drei Blöcke top3, match, eins; „Meine Top 3 Konten für Muslime“; Block 1 nach „Kurz gesagt“, zwischen den Blöcken eine H2, danach kein Aufruf, ein PartnerHinweis vor der FAQ", () => {
+  it("drei Blöcke top3, match, eins; „Meine Top 3 Girokonten für Muslime“; Block 1 nach „Kurz gesagt“, zwischen den Blöcken eine H2, danach kein Aufruf, ein PartnerHinweis vor der FAQ", () => {
     const c = zeige();
     const bloecke = [...text(c).querySelectorAll('[data-vorlage="aufruf-block"]')];
     expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
     expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
     expect(folgt(c.querySelector(`#${H.kurz.id}`)!, bloecke[0])).toBe(true);
     expect(folgt(bloecke[0], c.querySelector(`#${H.stufen.id}`)!)).toBe(true);
-    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`);
+    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Girokonten für Muslime aus ${giroAnzahl}`);
     expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
     expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe("/vorlagen/girokonto-bonus");
     expect(bloecke[0].querySelectorAll("p").length, "Top 3 ohne Zeile (Elias SEO103-05)").toBe(1);
@@ -128,7 +132,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     for (const a of giroTop3) expect(namen).toContain(a.name);
     expect(bloecke[1].querySelector('a[href="/check?art=konto"]')!.textContent).toBe(SELBSTTEST_TEXT);
     expect(nb(bloecke[1].textContent)).toContain(selbsttestTitel("konto", giroAnzahl));
-    expect(nb(bloecke[2].textContent)).toContain(`Platz 1 von ${giroAnzahl} Konten: Norisbank`);
+    expect(nb(bloecke[2].textContent)).toContain(`Platz 1 von ${giroAnzahl} Girokonten: Norisbank`);
     expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(giroReihe[0].link);
     expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
     // Block 2 steht unter der Tabelle „KT Bank gegen meine Top 3“, zwischen je zwei Blöcken liegt eine H2 (R1.41)
@@ -151,6 +155,8 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(h2).toEqual([
       "Kurz gesagt",
       "Was macht eine Bank islamisch?",
+      "Was ist Islamic Banking?",
+      "Wie verdienen islamische Banken Geld?",
       "Die KT Bank: die einzige islamische Bank in Deutschland",
       "KT Bank gegen meine Top 3",
       "Muss ich als Muslim zur KT Bank?",
@@ -159,8 +165,11 @@ describe("/blog/islamische-bank-deutschland", () => {
       "Quellen",
     ]);
     expect(new Set(h2).size).toBe(h2.length);
-    // die eine H3 im Text trägt das Nebenwort „islamic banking deutschland“ (110)
+    // die H3 im Text tragen die Nebenwörter „islamic banking deutschland“ (110), „islamischer kredit“ (90) und „KT Bank Alternative“ (SEO116 Hebel 3)
     expect(c.querySelector(`#${H.banking.id}`)!.textContent).toBe("Wie funktioniert Islamic Banking in Deutschland?");
+    expect(c.querySelector(`#${H.vertraege.id}`)!.textContent).toBe("Was sind Murabaha, Musharaka und Mudaraba?");
+    expect(c.querySelector(`#${H.kredit.id}`)!.textContent).toBe("Gibt es einen islamischen Kredit?");
+    expect(c.querySelector(`#${H.alternative.id}`)!.textContent).toBe("Welche Alternative gibt es zur KT Bank?");
     // Elias SEO108-01: diese Überschriften der alten Fassung sind weg
     for (const alt of ["Gibt es in Deutschland eine islamische Bank?", "Was macht die KT Bank zur islamischen Bank?", "Wie unterscheiden sich KT Bank und Norisbank?", "Muslimische Bank: nur für Muslime?"]) {
       expect([...text(c).querySelectorAll("h2, section > h3, h3[id]")].map((h) => h.textContent), alt).not.toContain(alt);
@@ -178,6 +187,8 @@ describe("/blog/islamische-bank-deutschland", () => {
       "Welche Bank ist halal in Deutschland?",
       "Kann ich die KT Bank als Hauptkonto nutzen?",
       "Wo lege ich Geld an, wenn mein Girokonto keine Zinsen bringt?",
+      "Gibt es Halal Banking oder Sharia Banking in Deutschland?",
+      "Was ist der Unterschied zwischen Islamic Banking und Islamic Finance?",
       "Gibt es islamische Banken in Frankfurt und Köln?",
     ]);
     // Elias SEO108-01: „KT Bank verleiht kein Geld gegen Zins. Das hast du jetzt schon dreimal gesagt.“
@@ -314,6 +325,65 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(t).not.toMatch(/mau|schwach|schlecht|enttäusch|Wucher|Sünde|halal|haram/i);
   });
 
+  /**
+   * SEO116 Hebel 3 und Semrush Runde 2 (Vault data/seo/seo116/maximum-urteil.md, semrush-runde2.md): Islamic Banking als Frage, „Wie verdienen islamische Banken Geld?“ mit den drei
+   * Vertragsarten, „Gibt es einen islamischen Kredit?“, „Welche Alternative gibt es zur KT Bank?“. Antwort im ersten Satz, jede Sachaussage mit Quelle im Abschnitt „Quellen“,
+   * keine eigene religiöse Aussage, kein Gelehrter, „laut Anbieter“ nirgends.
+   */
+  it("neue Abschnitte: Antwort im ersten Satz, Quellen mit Link, Tabellen aus der Verbraucherzentrale, keine religiöse Eigenaussage, kein Gelehrter", () => {
+    const c = zeige();
+    const links = (el: Element) => [...el.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    // Was ist Islamic Banking?
+    const ib = abschnitt(c, H.islamic.id);
+    expect(nb(ib.querySelector("p")!.textContent)).toBe(
+      "Islamic Banking heißt islamkonformes Bankwesen: Bank- und Finanzgeschäfte, die im Einklang mit den Regeln des Islam geführt werden. So beschreibt es die KT Bank auf ihrer Seite zum Islamic Banking.",
+    );
+    expect(links(ib)).toEqual([KT_QUELLE, VZ_QUELLE, "/blog/zinsen-im-islam"]);
+    const prinzipien = tabelleZeilen(ib.querySelector("table")!);
+    expect([...prinzipien.keys()]).toEqual(["Riba", "Gharar", "Maysir", "Haram"]);
+    expect([...prinzipien.keys()]).toEqual(PRINZIPIEN_ZEILEN.map((z) => z.merkmal));
+    expect(ib.querySelector("table caption")!.textContent!.length).toBeGreaterThan(20);
+    expect(nb(ib.textContent)).toContain("Sie weist darauf hin, dass es zum Teil unterschiedliche Auslegungen gibt.");
+    // Wie verdienen islamische Banken Geld? (mit H3 zu den Vertragsarten)
+    const vd = abschnitt(c, H.verdienen.id);
+    expect(nb(vd.querySelector("p")!.textContent)).toBe(
+      "Islamische Banken verdienen am Aufschlag beim Verkauf von Gütern und am Anteil am Ertrag, nicht an Zinsen. Das beschreibt die Verbraucherzentrale Berlin, die KT Bank nennt dieselben zwei Wege.",
+    );
+    expect(links(vd)).toEqual([VZ_QUELLE, KT_QUELLE]);
+    expect(nb(vd.textContent)).toContain("85 Prozent des Überschusses nach Abzug der Produktkosten gehen an den Kunden, 15 Prozent an die Bank.");
+    expect(vd.querySelector(`#${H.vertraege.id}`)!.tagName).toBe("H3");
+    const vertraege = tabelleZeilen(vd.querySelector("table")!);
+    expect([...vertraege.keys()]).toEqual(["Murabaha", "Mudaraba", "Musharaka"]);
+    expect([...vertraege.keys()]).toEqual(VERTRAEGE_ZEILEN.map((z) => z.merkmal));
+    expect(nb(vd.textContent)).toContain("Bei Mudaraba können für den Anleger Verluste entstehen, schreibt die Verbraucherzentrale Berlin.");
+    // Gibt es einen islamischen Kredit? (H3 unter der KT Bank, eigener Abschnitt)
+    const kr = c.querySelector(`#${H.kredit.id}`)!.closest("section")!;
+    expect(nb(kr.querySelector("p")!.textContent)).toBe(
+      "Die KT Bank vergibt keinen Kredit gegen Zins. Sie kauft das Gut vom Händler und verkauft es dir mit einem vereinbarten Aufschlag weiter, den du in Raten zahlst.",
+    );
+    expect(links(kr)).toEqual([KT_QUELLE, `#${H.vertraege.id}`, "/blog/haus-kaufen-ohne-zinsen", "/blog/auto-kaufen-ohne-zinsen"]);
+    // Welche Alternative gibt es zur KT Bank? (Weg in den Girokonto-Vergleich)
+    const alt = c.querySelector(`#${H.alternative.id}`)!;
+    expect(alt.tagName).toBe("H3");
+    const altAbsatz = nb(alt.parentElement!.querySelector("p")!.textContent);
+    expect(altAbsatz.startsWith("Als Alternative zur KT Bank passt ein normales Girokonto ohne Guthabenzinsen und ohne Dispo ab Start.")).toBe(true);
+    expect(altAbsatz).toContain(`Davon gibt es ${OHNE_ZINS_UND_DISPO - 1} unter den ${giroAnzahl} Girokonten im Halal Girokonto Vergleich.`);
+    expect(alt.parentElement!.querySelector("p a")!.getAttribute("href")).toBe("/vergleich/girokonto");
+    // FAQ: die zwei neuen Fragen mit Quelle, ohne Gelehrten
+    const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;
+    const antwort = (frage: string) => nb([...faq.querySelectorAll("h3")].find((h) => h.textContent === frage)!.parentElement!.textContent).replace(frage, "");
+    expect(antwort("Gibt es Halal Banking oder Sharia Banking in Deutschland?")).toContain("Als Bank mit islamischem Geschäftsmodell gibt es in Deutschland nur die KT Bank.");
+    const finance = [...faq.querySelectorAll("h3")].find((h) => h.textContent === "Was ist der Unterschied zwischen Islamic Banking und Islamic Finance?")!.parentElement!;
+    expect(links(finance)).toEqual([VZ_QUELLE, WIKI_QUELLE, "/blog/sukuk"]);
+    // Quellen: jede neue Quelle steht in der Liste, mit Link
+    const quellen = [...c.querySelectorAll('[data-vorlage="quellen"] a')].map((a) => a.getAttribute("href"));
+    for (const u of [KT_QUELLE, VZ_QUELLE, WIKI_QUELLE]) expect(quellen, u).toContain(u);
+    // Regeln für alles Neue
+    const neu = [ib, vd, kr, alt.parentElement!].map((e) => nb(e.textContent)).join(" ");
+    expect(neu).not.toMatch(/laut Anbieter|Hourani|Fatwa|Gelehrte|ist halal|ist haram|sind halal|sind haram|BaFin/);
+    expect(neu).not.toMatch(/[–—]/);
+  });
+
   it("„Muss ich als Muslim zur KT Bank?“: Frage, Antwort, Houranis KT-Sätze wörtlich, was wenn nicht für mich, Lösung (Elias SEO110-01)", () => {
     const c = zeige();
     const s = abschnitt(c, H.muss.id);
@@ -430,7 +500,8 @@ describe("/blog/islamische-bank-deutschland", () => {
   it("Regeln: keine Finanzierungsprodukte, keine Wortverbote, kein Gedankenstrich, kein „beste“, kein „laut Anbieter“ in Aufrufen, Länge 1.200 bis 2.000 Wörter (03-regeln B15, Wissen)", () => {
     const c = zeige();
     const t = nb(c.textContent);
-    expect(t).not.toMatch(/Immobilie|Baufinanzierung|Autofinanzierung|Kredit ohne|Murabaha|Festgeld|Goldkonto/);
+    // SEO116 Hebel 3 und Semrush Runde 2: „Murabaha“ steht als Name einer Vertragsart nach der Verbraucherzentrale Berlin (Abschnitt „Wie verdienen islamische Banken Geld?“); die Produkte der KT Bank bleiben draußen.
+    expect(t).not.toMatch(/Immobilie|Baufinanzierung|Autofinanzierung|Kredit ohne|Festgeld|Goldkonto/);
     expect(t).not.toMatch(/Bußgeld|Geldwäsche|Mängel|Sonderbeauftragt|BaFin/);
     expect(t).not.toMatch(/findest du unter|findest du im Beitrag|zeigt der Vergleich|zeigt dir|einfach erklärt|getestet|meine Erfahrung/);
     expect(t).not.toMatch(/[–—]/);

@@ -35,7 +35,7 @@ const SEO_TEXT = `Halal Depot Vergleich 2026: ${depotAnzeige.length} Depots gepr
 const ReihenfolgeSatz = () => (
   <>
     {sortiertSatz("Depot")}{" "}
-    <Link to="/vergleiche/methodik" className="font-semibold text-primary hover:underline">
+    <Link to="/vergleiche/methodik#tabelle-depot" className="font-semibold text-primary hover:underline">
       So bewerten wir
     </Link>
   </>
@@ -65,11 +65,11 @@ const KRITERIEN = [
     // SEO92, Plan 3.4: die Anlage, die hier als Beispiel steht, ist mit Namen verlinkt (Text unverändert).
     text: (
       <>
-        Wie viele Halal-ETFs und Fonds, Sukuk und Edelmetalle aus unserem Halal-Anlagen-Vergleich kannst du dort kaufen? Ein Halal-ETF zählt doppelt,{" "}
+        Wie viele Halal-ETFs und Fonds, Sukuk und Edelmetalle aus unserem Halal-Anlagen-Vergleich kannst du dort kaufen? Jede Anlage zählt einen Punkt,{" "}
         <Link to="/halal-anlagen/royal-mint-responsibly-sourced-physical-gold" className="font-semibold text-primary hover:underline">
           Royal Mint Gold
         </Link>{" "}
-        wie ein ETF.
+        1,75 Punkte.
       </>
     ),
   },
@@ -137,6 +137,7 @@ const VergleichDepot = () => (
     finanzMax={DEPOT_FINANZ_MAX}
     filter={FILTER}
     stand={STAND}
+    aktualisiert="08.12.2026"
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026, die 19 neuen Tarife Stand 23.11.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={KRITERIEN}
     faq={FAQ}

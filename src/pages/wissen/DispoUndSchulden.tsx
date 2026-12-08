@@ -463,6 +463,9 @@ const DispoUndSchulden = () => (
             Welche Punkte bei einem Konto ohne Zinsen zählen, steht unter <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
           </p>
           <p>
+            Wie die KT Bank als einzige islamische Bank in Deutschland arbeitet, steht unter <TL to="/blog/islamische-bank-deutschland">die KT Bank als islamische Bank</TL>.
+          </p>
+          <p>
             <strong>Wer den Rahmen kündigt, muss nicht jeden Monat neu diszipliniert sein.</strong> Er hat die Entscheidung einmal getroffen.
           </p>
         </Fliesstext>

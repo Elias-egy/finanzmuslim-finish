@@ -86,10 +86,10 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     });
   });
 
-  it("Plätze aus depotReihe, nie von Hand: S Broker 1, danach Smartbroker+, dann Trade Republic 11 von 70 (Stand 07.12.2026 nach Formel, Regel 20)", () => {
-    expect(depotAnzahl).toBe(70);
-    // Seit 07.12.2026 steht Smartbroker+ nach Formel auf Platz 6, nicht mehr auf der festen 2 (Regeln 13 und 14 aufgehoben).
-    expect([rang(SB), rang(SM), rang(TR)]).toEqual([1, 6, 11]);
+  it("Plätze aus depotReihe, nie von Hand: S Broker 1, danach Smartbroker+, dann Trade Republic 9 von 69 (Stand 08.12.2026 nach Release 2, Regel 22)", () => {
+    expect(depotAnzahl).toBe(69);
+    // Seit Release 2 (08.12.2026, Regel 22) steht Smartbroker+ mit der genauen Note 4,52 auf Platz 3 (gleichauf mit Traders Place), Trade Republic auf 9; Trading 212 ist raus.
+    expect([rang(SB), rang(SM), rang(TR)]).toEqual([1, 3, 9]);
     expect(topDrei()[0].anbieter.id).toBe(SB);
   });
 
@@ -163,7 +163,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     // SEO107 Z08 (05-system Regel 1, 5): erster Absatz mit dem Hauptwort vorn, Name und Zahl, unter 300 Zeichen
     expect(absaetze[0].textContent).toBe(ANTWORT_ZUERST);
     expect(ANTWORT_ZUERST).toBe(
-      `S Broker vs Trade Republic: S Broker liegt in unserem Vergleich von 70 Depots auf Platz 1 und hat mit 11 von 12 die meisten Halal ETFs, Smartbroker+ folgt auf Platz ${rang(SM)} und Trade Republic auf Platz 11.`,
+      `S Broker vs Trade Republic: S Broker liegt in unserem Vergleich von 69 Depots auf Platz 1 und hat mit 11 von 12 die meisten Halal ETFs, Smartbroker+ folgt auf Platz ${rang(SM)} und Trade Republic auf Platz ${rang(TR)}.`,
     );
     expect(ANTWORT_ZUERST.length).toBeLessThan(300);
     expect(absaetze[1].textContent).toMatch(/^Jeder vergleicht Kosten\. Als Muslim/);
@@ -282,7 +282,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
       "Islamische Anleihen, Gold",
     ]);
     const zeile = (n: number) => [...abschnitt.querySelectorAll(`tbody tr:nth-child(${n}) td`)].map((td) => (td.textContent ?? "").replace(/\u00a0/g, " "));
-    expect(zeile(1)).toEqual([`${rang(SB)} von 70`, `${rang(TR)} von 70`, `${rang(SM)} von 70`]);
+    expect(zeile(1)).toEqual([`${rang(SB)} von 69`, `${rang(TR)} von 69`, `${rang(SM)} von 69`]);
     expect(zeile(2)).toEqual(["11 von 12 Halal ETFs, unsere Nr. 1", "nur, wenn du die App hast", `8 von 12 Halal ETFs, Platz ${rang(SM)}`]);
     expect(zeile(3)).toEqual(["ja, KontoPlus nicht beantragen", "ja, Zinsfunktion aus lassen", "ja, Zinskonto nicht eröffnen"]);
     expect(zeile(4)).toEqual([von(SB, "halalEtfsFonds"), von(TR, "halalEtfsFonds"), von(SM, "halalEtfsFonds")]);
@@ -329,10 +329,10 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     expect(abschnitt.querySelectorAll("figcaption").length).toBe(0);
     const text = abschnitt.textContent ?? "";
     expect(text).toContain("S Broker* ist der Sparkassen-Broker. Du kaufst dort 11 von 12 Halal ETFs und Fonds aus unserem Vergleich, dazu 2 von 3 islamischen Anleihen (Sukuk), Gold und Silber.");
-    expect(text).toContain(`In unserem Depot-Vergleich steht er auf Platz ${rang(SB)} von 70 und trägt dort die Auszeichnung „Bestes Halal-Depot“.`);
-    expect(text).toContain(`Bei Trade Republic kaufst du 6 von 12 Halal ETFs und Fonds, 1 von 3 islamischen Anleihen und alle 7 Gold- und Silberprodukte. In unserem Depot-Vergleich liegt es auf Platz ${rang(TR)} von 70.`);
+    expect(text).toContain(`In unserem Depot-Vergleich steht er auf Platz ${rang(SB)} von 69 und trägt dort die Auszeichnung „Bestes Halal-Depot“.`);
+    expect(text).toContain(`Bei Trade Republic kaufst du 6 von 12 Halal ETFs und Fonds, 1 von 3 islamischen Anleihen und alle 7 Gold- und Silberprodukte. In unserem Depot-Vergleich liegt es auf Platz ${rang(TR)} von 69.`);
     expect(text).toContain(
-      `Bei Smartbroker+* kaufst du 8 von 12 Halal ETFs und Fonds aus unserem Vergleich, alle 3 islamischen Anleihen (Sukuk) und alle 7 Gold- und Silberprodukte. In unserem Depot-Vergleich liegt es auf Platz ${rang(SM)} von 70.`,
+      `Bei Smartbroker+* kaufst du 8 von 12 Halal ETFs und Fonds aus unserem Vergleich, alle 3 islamischen Anleihen (Sukuk) und alle 7 Gold- und Silberprodukte. In unserem Depot-Vergleich liegt es auf Platz ${rang(SM)} von 69.`,
     );
   });
 
@@ -393,16 +393,16 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     ]);
     expect(passt.querySelectorAll("ul").length).toBe(3);
     const t = (passt.textContent ?? "").replace(/ /g, " ");
-    expect(t).toContain("Dann nimm S Broker, bei uns Platz 1 von 70. Du kaufst dort 11 von 12 Halal ETFs und Fonds, auch die vier Halal ETFs von HSBC, und eine Order kostet 0,95 €.");
+    expect(t).toContain("Dann nimm S Broker, bei uns Platz 1 von 69. Du kaufst dort 11 von 12 Halal ETFs und Fonds, auch die vier Halal ETFs von HSBC, und eine Order kostet 0,95 €.");
     expect(t).toContain(
-      `Dann nimm Smartbroker+, bei uns Platz ${rang(SM)} von 70. Du kaufst dort 8 von 12 Halal ETFs und Fonds, alle 3 islamischen Anleihen (Sukuk), Gold und Silber, und Orders von 500 € an kosten nichts.`,
+      `Dann nimm Smartbroker+, bei uns Platz ${rang(SM)} von 69. Du kaufst dort 8 von 12 Halal ETFs und Fonds, alle 3 islamischen Anleihen (Sukuk), Gold und Silber, und Orders von 500 € an kosten nichts.`,
     );
     expect(c.querySelector('p[data-vorlage="aufruf-satz"]')).toBeNull();
     const fazit = c.querySelector("#fazit")!.closest("section")!;
     expect(c.querySelector("#fazit")!.textContent).toBe("Mein Fazit");
     const absaetze = [...fazit.querySelectorAll(":scope > div:first-of-type p")].map((p) => (p.textContent ?? "").replace(/ /g, " "));
-    expect(absaetze[0]).toBe("S Broker liegt in unserem Vergleich auf Platz 1 von 70 Depots: Du kaufst dort 11 von 12 Halal ETFs und Fonds und zahlst 0,95 € je Order.");
-    expect(absaetze[1]).toBe(`Smartbroker oder Trade Republic? Smartbroker+ liegt bei uns auf Platz ${rang(SM)} von 70 und hat 8 von 12 Halal ETFs, Trade Republic liegt auf Platz 11 mit 6.`);
+    expect(absaetze[0]).toBe("S Broker liegt in unserem Vergleich auf Platz 1 von 69 Depots: Du kaufst dort 11 von 12 Halal ETFs und Fonds und zahlst 0,95 € je Order.");
+    expect(absaetze[1]).toBe(`Smartbroker oder Trade Republic? Smartbroker+ liegt bei uns auf Platz ${rang(SM)} von 69 und hat 8 von 12 Halal ETFs, Trade Republic liegt auf Platz ${rang(TR)} mit 6.`);
     expect(absaetze[2]).toBe("Trade Republic passt nur, wenn du die App schon hast und dir die 6 Halal ETFs reichen.");
     expect(fazit.querySelector("a[href='/vergleich/depot']")!.textContent).toBe(ANKER_DEPOT);
     expect(fazit.textContent).not.toMatch(/nachgesehen|nach denselben Punkten/);

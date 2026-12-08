@@ -51,6 +51,7 @@ import {
 } from "./bankDaten";
 import { KT_FILIALEN, KT_FILIALEN_QUELLE, OHNE_ZINS_UND_DISPO, PASST_ZU_KONTO, abhebenKurz, dispoKurz, ktExtraSaetze } from "./bankZeilen";
 import { quellenVon } from "@/data/beitragQuellen";
+import { beitragName } from "@/data/wissenBeitraege";
 
 const QUELLEN_LISTE = quellenVon("islamische-bank-deutschland");
 
@@ -78,6 +79,10 @@ export const KT_QUELLE = "https://www.kt-bank.de/ueber-uns/islamic-banking/";
 export const KT_GIRO_QUELLE = "https://www.kt-bank.de/privatkunden/konten-karten/girokonto/";
 /** Seite des Ethikrats der KT Bank (gelesen 06.12.2026): „Das überprüft und überwacht der Ethikrat, welcher sich an den international anerkannten AAOIFI-Standards orientiert.“ */
 export const KT_ETHIKRAT_QUELLE = "https://www.kt-bank.de/ueber-uns/ethikrat/";
+/** Verbraucherzentrale Berlin, „Verbraucherinformation: Islamic Finance“, Stand 16.06.2015 (gelesen 08.12.2026): Zinsverbot, Spekulation, Glücksspiel, unethische Geschäfte; Murabaha-Modell; „unterschiedliche Auslegungen“. */
+export const VZ_QUELLE = "https://www.verbraucherzentrale-berlin.de/sites/default/files/migration_files/media236385A.pdf";
+/** Wikipedia „Islamisches Bankwesen“ (gelesen 08.12.2026): Teilbereich des islamischen Finanzwesens. */
+export const WIKI_QUELLE = "https://de.wikipedia.org/wiki/Islamisches_Bankwesen";
 /** Deutsche Bundesbank, Monatsbericht April 2019, „Zinsweitergabe im Niedrigzinsumfeld“, S. 48 (Abruf 06.12.2026). */
 export const BUNDESBANK_QUELLE = "https://www.bundesbank.de/resource/blob/794132/adf33ddb2ee5562b097d1725637f213d/mL/2019-04-niedrigzinsumfeld-data.pdf";
 /** Hourani, ilmCast Folge 13 „Haram oder Halal? Umgang mit modernen Finanzthematiken!“ (Fundstellen je Satz im Kommentar). Name im Satz, nie in Klammern (Elias w7). */
@@ -156,7 +161,8 @@ export const TITEL = "Islamische Bank Deutschland 2026: Muss es die KT Bank sein
 export const TITLE_TAG = "Islamische Bank Deutschland: Muss es die KT Bank sein?";
 export const META = `Islamische Bank Deutschland: Es gibt nur die KT Bank. Was sie islamisch macht, was ihr im Alltag fehlt und welche Girokonten ohne Zinsen und ohne Dispo gehen.`;
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
+/** SEO116 Hebel 3 (08.12.2026): neue Abschnitte zu Islamic Banking, islamischem Kredit und der Alternative zur KT Bank, darum neues Datum. */
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 /** Stand der Vergleichsdaten in den Tabellen (Daten zuletzt am 06.12.2026 gesammelt, am 07.12.2026 nicht neu erhoben); AKTUALISIERT ist das Datum der Textänderung. */
 const DATEN_STAND = "06.12.2026";
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
@@ -167,11 +173,20 @@ const RECHTSHINWEIS =
 export const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   stufen: { id: "was-macht-eine-bank-islamisch", text: "Was macht eine Bank islamisch?" },
+  /** SEO116 Hebel 3: Keyword Gap „islamic banking“ 390, „sharia banking“ 320, „halal banking“ 210 (Vault data/seo/seo116/google-semrush-tag1.md, 3b). */
+  islamic: { id: "was-ist-islamic-banking", text: "Was ist Islamic Banking?" },
   kt: { id: "kt-bank", text: "Die KT Bank: die einzige islamische Bank in Deutschland" },
   banking: { id: "islamic-banking-deutschland", text: "Wie funktioniert Islamic Banking in Deutschland?" },
+  /** Semrush Runde 2 (data/seo/seo116/semrush-runde2.md, Abschnitt 5): „wie funktionieren islamische banken“ (je 20), „how do islamic banks make money without interest“; „murabaha“ 110, KD 26. */
+  verdienen: { id: "wie-verdienen-islamische-banken-geld", text: "Wie verdienen islamische Banken Geld?" },
+  vertraege: { id: "murabaha-musharaka-mudaraba", text: "Was sind Murabaha, Musharaka und Mudaraba?" },
+  /** „islamischer kredit“ 90, „islamische bank kredit“ 170, „kredit islamische bank“ 140, „murabaha“ 110 (Keyword Gap). */
+  kredit: { id: "islamischer-kredit", text: "Gibt es einen islamischen Kredit?" },
   top3: { id: "kt-bank-gegen-top-3", text: "KT Bank gegen meine Top 3" },
   muss: { id: "muss-ich-zur-kt-bank", text: "Muss ich als Muslim zur KT Bank?" },
   reicht: { id: "wenn-die-kt-bank-nicht-reicht", text: "Was, wenn die KT Bank nicht reicht?" },
+  /** „KT Bank Alternative“ (Hebel 3): eigene Frage mit dem Weg in den Girokonto-Vergleich, als H3 unter „Was, wenn die KT Bank nicht reicht?“. */
+  alternative: { id: "alternative-zur-kt-bank", text: "Welche Alternative gibt es zur KT Bank?" },
   noris: { id: "norisbank", text: "Norisbank" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zur islamischen Bank" },
 } as const;
@@ -179,11 +194,16 @@ export const H = {
 const INHALT: InhaltEintrag[] = [
   { id: H.kurz.id, titel: H.kurz.text },
   { id: H.stufen.id, titel: H.stufen.text },
+  { id: H.islamic.id, titel: H.islamic.text },
+  { id: H.verdienen.id, titel: H.verdienen.text },
+  { id: H.vertraege.id, titel: H.vertraege.text, tief: true },
   { id: H.kt.id, titel: H.kt.text },
   { id: H.banking.id, titel: H.banking.text, tief: true },
+  { id: H.kredit.id, titel: H.kredit.text, tief: true },
   { id: H.top3.id, titel: H.top3.text },
   { id: H.muss.id, titel: H.muss.text },
   { id: H.reicht.id, titel: H.reicht.text },
+  { id: H.alternative.id, titel: H.alternative.text, tief: true },
   { id: H.fragen.id, titel: H.fragen.text },
 ];
 
@@ -234,6 +254,33 @@ export const STUFEN_ZEILEN: { merkmal: string; werte: string[] }[] = [
   { merkmal: "Zinsen aufs Guthaben", werte: ["nein", "nein", s.mitZins * 2 > s.mit ? "meist ja" : "teils ja"] },
   { merkmal: "Dispo ab Start", werte: ["nein", "nein", s.mitDispo * 2 > s.mit ? "meist ja" : "teils ja"] },
   { merkmal: "Bank verleiht selbst Geld gegen Zins", werte: ["nein", "in der Regel ja", "in der Regel ja"] },
+];
+
+/**
+ * Grundsätze des Islamic Banking als kurze Tabelle (SEO116 Hebel 3). Die vier Begriffe und ihre Übersetzung stehen in der Verbraucherinformation „Islamic Finance“
+ * der Verbraucherzentrale Berlin (VZ_QUELLE, Stand 16.06.2015): „Zinsverbot“ („Riba“), „Gharar“ („übersetzbar mit ‚Unsicherheit‘ und interpretierbar als ‚Spekulation‘“),
+ * „Maysir“ („Glücksspiel“), „Unrein (‚Haram‘)“ für Produktion und Handel von Alkohol, Tabak, Schweinefleisch, Glücksspiel, Pornografie und Prostitution. Keine eigene
+ * Aussage der Seite über das, was erlaubt ist: Die Tabelle gibt die Quelle wieder.
+ */
+export const PRINZIPIEN_SPALTEN = ["Bedeutung"];
+export const PRINZIPIEN_ZEILEN: { merkmal: string; werte: string[] }[] = [
+  { merkmal: "Riba", werte: ["Zinsen"] },
+  { merkmal: "Gharar", werte: ["Unsicherheit und Spekulation"] },
+  { merkmal: "Maysir", werte: ["Glücksspiel und Wetten"] },
+  { merkmal: "Haram", werte: ["Geschäftsfelder wie Alkohol, Tabak, Glücksspiel"] },
+];
+
+/**
+ * Vertragsarten (Semrush Runde 2): Murabaha nach VZ_QUELLE („Die Bank kauft das Objekt, der Kreditnehmer kauft es der Bank mit einem Aufschlag ab und bezahlt später und/oder in Raten“),
+ * Mudaraba nach VZ_QUELLE („investiert die Bank als Vermögensverwalter … die Einlagen in schariakonforme Unternehmungen“, Anleger erhält „einen vorher fixierten Anteil am
+ * erwirtschafteten Ertrag“, „Bei diesen Konten können für den Anleger Verluste entstehen“), Musharaka nach VZ_QUELLE („Kapitalgeber und Kapitalnehmer beteiligen sich in einer Art Joint
+ * Venture gemeinsam an Unternehmungen … und haften“). Die Verbraucherzentrale schreibt „Mudarabah“ und „Musharakah“, die Seite die Suchschreibweise der Keywords.
+ */
+export const VERTRAEGE_SPALTEN = ["So läuft es", "Wofür"];
+export const VERTRAEGE_ZEILEN: { merkmal: string; werte: string[] }[] = [
+  { merkmal: "Murabaha", werte: ["Die Bank kauft das Objekt und verkauft es mit Aufschlag weiter", "Finanzierung"] },
+  { merkmal: "Mudaraba", werte: ["Die Bank investiert das Geld des Anlegers, beide teilen den Ertrag", "Geldanlage"] },
+  { merkmal: "Musharaka", werte: ["Kapitalgeber und Kapitalnehmer beteiligen sich gemeinsam an einem Unternehmen", "Finanzierung mit Eigenkapital"] },
 ];
 
 /** „Passt zu“ je Konto, zuletzt in der Tabelle (03-regeln B7); Herkunft je Zeile in bankZeilen.ts. */
@@ -333,6 +380,22 @@ export const FRAGEN: Frage[] = [
       </>,
       <>
         Das Depot dafür: <TL to="/vergleich/depot">{ANKER_VERGLEICH["/vergleich/depot"]}</TL>.
+      </>,
+    ],
+  },
+  {
+    frage: "Gibt es Halal Banking oder Sharia Banking in Deutschland?",
+    antwort: `Als Bank mit islamischem Geschäftsmodell gibt es in Deutschland nur die KT Bank. Dazu kommen ${OHNE_ZINS_NORMAL} normale Girokonten in meinem Vergleich, die ohne Guthabenzinsen und ohne Dispo ab Start laufen.`,
+  },
+  {
+    frage: "Was ist der Unterschied zwischen Islamic Banking und Islamic Finance?",
+    antwort: [
+      <>
+        Islamic Finance ist das islam- und schariakonforme Finanzwesen, so schreibt es die {extern(VZ_QUELLE, "Verbraucherzentrale Berlin")}. Islamic Banking ist laut{" "}
+        {extern(WIKI_QUELLE, "Wikipedia")} ein Teilbereich davon: die Bankgeschäfte.
+      </>,
+      <>
+        Wie islamische Anleihen funktionieren, liest du unter <TL to="/blog/sukuk">Sukuk, die islamische Alternative zur Anleihe</TL>.
       </>,
     ],
   },
@@ -444,15 +507,18 @@ const IslamischeBankDeutschland = () => (
               <strong>Nur eine:</strong> Die KT Bank ist die einzige islamische Bank in Deutschland.
             </li>
             <li>
-              <strong>Ohne Zinsen geht auch woanders:</strong> Bei {OHNE_ZINS_NORMAL} der {giroAnzahl} Konten in meinem Vergleich gibt es keine
+              <strong>Ohne Zinsen geht auch woanders:</strong> Bei {OHNE_ZINS_NORMAL} der {giroAnzahl} Girokonten in meinem Vergleich gibt es keine
               Guthabenzinsen und ab Start keinen Dispo. Für dein Alltagskonto musst du also nicht zur KT Bank wechseln.
             </li>
             <li>
               <strong>Im Alltag fehlt der KT Bank einiges:</strong> {nennen(KT_MINUS)}. In meinem Vergleich liegt sie auf Platz {KT_PLATZ} von {giroAnzahl}.
             </li>
+            <li>
+              <strong>Islamic Banking:</strong> Bankgeschäfte nach den Regeln des Islam. Die <a href={`#${H.islamic.id}`}>Grundsätze dahinter</a> stehen weiter unten.
+            </li>
           </ul>
           <p>
-            Alle {giroAnzahl} Konten nebeneinander: <TL to={GIRO}>{ANKER_GIRO}</TL>.
+            Alle {giroAnzahl} Girokonten nebeneinander: <TL to={GIRO}>{ANKER_GIRO}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -461,7 +527,7 @@ const IslamischeBankDeutschland = () => (
       <Base44Aufruf
         erster
         form="top3"
-        titel={`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`}
+        titel={`Meine Top 3 Girokonten für Muslime aus ${giroAnzahl}`}
         knopfText="Zu meiner Top 3"
         ziel={TOP3_ZIEL_KONTO}
         logos={GIRO_LOGOS}
@@ -500,6 +566,73 @@ const IslamischeBankDeutschland = () => (
         </Fliesstext>
       </section>
 
+      {/*
+        SEO116 Hebel 3 (maximum-urteil.md, Keyword Gap): „Islamic Banking“ als Frage mit der Antwort im ersten Satz. Der erste Satz folgt der Beschreibung der KT Bank
+        auf ihrer Seite (KT_QUELLE: „Als ‚islamisches / islamkonformes Bankwesen / Islamic Banking‘ wird die Führung von Bank- und Finanzgeschäften bezeichnet, die im
+        Einklang mit den Regeln … des Islam … stehen“). Die vier Grundsätze und „zum Teil unterschiedliche Auslegungen“ nach der Verbraucherzentrale Berlin (VZ_QUELLE).
+        Keine eigene religiöse Aussage, kein Halal-Urteil, kein Gelehrter, keine andere Bank im selben Satz wie „islamisch“.
+      */}
+      <section>
+        <H2 id={H.islamic.id}>{H.islamic.text}</H2>
+        <Fliesstext>
+          <p>
+            Islamic Banking heißt islamkonformes Bankwesen: Bank- und Finanzgeschäfte, die im Einklang mit den Regeln des Islam geführt werden. So beschreibt es die{" "}
+            {extern(KT_QUELLE, "KT Bank auf ihrer Seite zum Islamic Banking")}.
+          </p>
+          <p>
+            Die {extern(VZ_QUELLE, "Verbraucherzentrale Berlin")} nennt vier Grundsätze. Sie weist darauf hin, dass es zum Teil unterschiedliche Auslegungen gibt.
+          </p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Grundsatz"
+            beschriftung="Vier Grundsätze des Islamic Banking: Riba, Gharar, Maysir und Haram mit ihrer Bedeutung"
+            spalten={PRINZIPIEN_SPALTEN}
+            zeilen={PRINZIPIEN_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: z.werte }))}
+            quelle="Verbraucherzentrale Berlin, Verbraucherinformation Islamic Finance, Stand 16.06.2015."
+          />
+        </div>
+        <Fliesstext>
+          <p>
+            Zum Zinsverbot lies <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.
+          </p>
+        </Fliesstext>
+      </section>
+
+      {/*
+        Semrush Runde 2 (semrush-runde2.md, Bauauftrag 3): „Wie verdienen islamische Banken Geld?“ mit der Antwort im ersten Satz, dazu die drei Vertragsarten als H3 mit kurzer Tabelle.
+        Alles nach KT_QUELLE (Kreditgeschäft: Finanzierungsaufschlag; Einlagengeschäft: Erfolgsbeteiligung, Partizipationssatz „beispielsweise 85%“) und VZ_QUELLE. Keine eigene
+        religiöse Aussage, kein Halal-Urteil, keine Werbung für ein Produkt.
+      */}
+      <section>
+        <H2 id={H.verdienen.id}>{H.verdienen.text}</H2>
+        <Fliesstext>
+          <p>
+            Islamische Banken verdienen am Aufschlag beim Verkauf von Gütern und am Anteil am Ertrag, nicht an Zinsen. Das beschreibt die {extern(VZ_QUELLE, "Verbraucherzentrale Berlin")}, die
+            KT Bank nennt dieselben zwei Wege.
+          </p>
+          <p>
+            Beim Beteiligungskonto steht {extern(KT_QUELLE, "im Beispiel der KT Bank")}: 85 Prozent des Überschusses nach Abzug der Produktkosten gehen an den Kunden, 15 Prozent an die Bank.
+          </p>
+        </Fliesstext>
+        <H3 id={H.vertraege.id}>{H.vertraege.text}</H3>
+        <Fliesstext>
+          <p>Murabaha, Musharaka und Mudaraba sind drei Vertragsarten des Islamic Banking. Die Tabelle zeigt, wie sie laufen.</p>
+        </Fliesstext>
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Vertrag"
+            beschriftung="Murabaha, Mudaraba und Musharaka: so läuft der Vertrag und wofür er dient"
+            spalten={VERTRAEGE_SPALTEN}
+            zeilen={VERTRAEGE_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: z.werte }))}
+            quelle="Verbraucherzentrale Berlin, Verbraucherinformation Islamic Finance, Stand 16.06.2015."
+          />
+        </div>
+        <Fliesstext>
+          <p>Bei Mudaraba können für den Anleger Verluste entstehen, schreibt die Verbraucherzentrale Berlin.</p>
+        </Fliesstext>
+      </section>
+
       <section>
         <H2 id={H.kt.id}>{H.kt.text}</H2>
         {KT_FOTO ? <Base44Foto foto={KT_FOTO} /> : null}
@@ -533,6 +666,29 @@ const IslamischeBankDeutschland = () => (
       </section>
 
       <section>
+        {/*
+          SEO116 Hebel 3: „islamischer Kredit“ als Frage. Satz 1 nach KT_QUELLE („Die KT Bank AG verleiht kein Geld gegen Zins, sondern finanziert … Dazu kauft die KT Bank AG das
+          entsprechende Gut direkt vom Händler und verkauft es mit einem individuell vereinbarten Finanzierungsaufschlag an den Kunden weiter. Der Kunde zahlt den Rechnungsbetrag in
+          mehreren Ratenzahlungen“). „Murabaha“ nach VZ_QUELLE („Bei der Vergabe der Gelder hat im islamischen Bankwesen das einer Fremdfinanzierung nahe ‚Murabaha‘-Modell die
+          größte Bedeutung … die Bank kauft … der Kreditnehmer kauft das Objekt der Bank mit einem Aufschlag ab und bezahlt später und/oder in Raten“), bewusst als ähnliches Modell
+          beschrieben, nicht als Name des Produkts der KT Bank.
+        */}
+        <H3 id={H.kredit.id}>{H.kredit.text}</H3>
+        <Fliesstext>
+          <p>
+            Die KT Bank {extern(KT_QUELLE, "vergibt keinen Kredit gegen Zins")}. Sie kauft das Gut vom Händler und verkauft es dir mit einem vereinbarten Aufschlag weiter, den du in Raten zahlst.
+          </p>
+          <p>
+            Der Name für ein ähnliches Modell steht unter <a href={`#${H.vertraege.id}`}>Murabaha, Musharaka und Mudaraba</a>.
+          </p>
+          <p>
+            Wie das beim Hauskauf und beim Autokauf aussieht, steht unter <TL to="/blog/haus-kaufen-ohne-zinsen">Haus kaufen ohne Zinsen</TL> und{" "}
+            <TL to="/blog/auto-kaufen-ohne-zinsen">Auto kaufen ohne Zinsen</TL>.
+          </p>
+        </Fliesstext>
+      </section>
+
+      <section>
         <H2 id={H.top3.id}>{H.top3.text}</H2>
         <Fliesstext>
           {KT_EXTRA ? (
@@ -550,7 +706,7 @@ const IslamischeBankDeutschland = () => (
           <RuhigeTabelle
             merkmalTitel="Merkmal"
             kompakt
-            beschriftung={`KT Bank gegen ${VERGLEICH_SPALTEN.slice(1).join(", ")}, die ersten drei Konten des Halal Girokonto Vergleichs: Kosten im Monat, Zinsen, Dispo, Apple Pay, Abheben, Einzahlen, Filialen, passt zu`}
+            beschriftung={`KT Bank gegen ${VERGLEICH_SPALTEN.slice(1).join(", ")}, die ersten drei Girokonten des Halal Girokonto Vergleichs: Kosten im Monat, Zinsen, Dispo, Apple Pay, Abheben, Einzahlen, Filialen, passt zu`}
             spalten={VERGLEICH_SPALTEN}
             hervorgehobeneSpalte={1}
             zeilen={VERGLEICH_ZEILEN.map((z) => ({ schluessel: z.merkmal, merkmal: z.merkmal, werte: z.werte }))}
@@ -603,10 +759,18 @@ const IslamischeBankDeutschland = () => (
 
       <section>
         <H2 id={H.reicht.id}>{H.reicht.text}</H2>
+        {/* SEO116 Hebel 3: „KT Bank Alternative“ als eigene Frage, Antwort im ersten Satz, danach der Weg in den Girokonto-Vergleich (Zahlen aus den Daten wie in „Kurz gesagt“). */}
+        <H3 id={H.alternative.id}>{H.alternative.text}</H3>
+        <Fliesstext>
+          <p>
+            Als Alternative zur KT Bank passt ein normales Girokonto ohne Guthabenzinsen und ohne Dispo ab Start. Davon gibt es {OHNE_ZINS_NORMAL} unter den {giroAnzahl} Girokonten im{" "}
+            <TL to={GIRO}>{ANKER_GIRO}</TL>.
+          </p>
+        </Fliesstext>
         <Fliesstext>
           {/* Elias SEO108-01: „Und was wenn die reicht die KT Bank nicht? Genau dafür haben wir einen realistischen Vergleich gemacht von Bankkonten mit muslimischer Nutzung.“ */}
           <p>
-            Genau dafür habe ich {giroAnzahl} Konten verglichen, mit dem, was für Muslime zählt: Zinsen aufs Guthaben, Dispo, Kosten, Karte und Bargeld.
+            Genau dafür habe ich {giroAnzahl} Girokonten verglichen, mit dem, was für Muslime zählt: Zinsen aufs Guthaben, Dispo, Kosten, Karte und Bargeld.
           </p>
           <p>Das sind die ersten drei meines Girokonto-Vergleichs, in dieser Reihenfolge.</p>
         </Fliesstext>
@@ -623,13 +787,13 @@ const IslamischeBankDeutschland = () => (
             kosten={eintragKosten(a.id)}
           />
         ))}
-        <Base44SatzAufruf frage={`Willst du alle ${giroAnzahl} Konten nebeneinander sehen?`} linkText={ANKER_GIRO} ziel={GIRO} stelle="text-mitte" />
+        <Base44SatzAufruf frage={`Willst du alle ${giroAnzahl} Girokonten nebeneinander sehen?`} linkText={ANKER_GIRO} ziel={GIRO} stelle="text-mitte" />
       </section>
 
       {/* Block 3: Platz 1 direkt zum Partner; danach kein Aufruf mehr. */}
       <Base44Aufruf
         form="eins"
-        titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
+        titel={`Platz 1 von ${giroAnzahl} Girokonten: ${NR_EINS.name}`}
         satz={NR_EINS_ZINS_UND_DISPO ? "Ohne Guthabenzinsen und ohne Dispo ab Start." : undefined}
         knopfText={`Zur ${NR_EINS.name}`}
         ziel={NR_EINS.link!}

@@ -2,6 +2,8 @@ import { expect } from "vitest";
 import { readFileSync } from "fs";
 import path from "path";
 import { TOP3_ZIEL } from "@/components/blog/bausteine2";
+import { giroAnzahl, giroReihe } from "@/data/giroRatgeber";
+import { GIRO_ENDE, GIRO_EINS_AUFRUF } from "./aufrufEnde";
 
 /**
  * Gemeinsame Prüfungen der vier umgebauten alten Wissensbeiträge der Gruppe W1 (SEO107 Nacht, 06.12.2026): girokonto-ohne-zinsen, sind-versicherungen-haram,
@@ -129,7 +131,7 @@ export const pruefeAufbau = (c: HTMLElement, o: { h2: string[]; fragenWoertlich:
 /** Drei Blöcke top3, match, eins in dieser Ordnung, danach kein Aufruf; Knopftexte höchstens vier Wörter; Schluss und Karte rechts „Ich möchte starten“ zur Nr. 1; ein PartnerHinweis. */
 export const pruefeAufrufe = (
   c: HTMLElement,
-  o: { top3Titel: string; top3Ziel: string; matchTitel: string; matchZiel: string; einsTitel: string; einsZiel: string; nr1Ziel: string; keinZwang?: boolean },
+  o: { top3Titel: string; top3Ziel: string; matchTitel: string; matchZiel: string; einsTitel: string; einsZiel: string; nr1Ziel: string; keinZwang?: boolean; ohnePartnerLink?: boolean },
 ) => {
   const t = text(c);
   const bloecke = [...t.querySelectorAll('[data-vorlage="aufruf-block"]')];
@@ -161,7 +163,7 @@ export const pruefeAufrufe = (
   expect(c.querySelector('[data-vorlage="aufruf-rechts"]')!.getAttribute("data-flaeche")).toBe("blau");
   expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
   const partner = [...c.querySelectorAll('a[href^="/out/"]')];
-  expect(partner.length).toBeGreaterThan(0);
+  if (!o.ohnePartnerLink) expect(partner.length).toBeGreaterThan(0);
   for (const a of partner) expect(a.getAttribute("rel")).toBe("sponsored nofollow");
   for (const img of c.querySelectorAll("img")) {
     const deko = img.getAttribute("aria-hidden") === "true" || img.closest("[aria-hidden='true']");
@@ -222,6 +224,60 @@ export const pruefeQuellenGelehrte = (c: HTMLElement) => {
     expect(t.slice(Math.max(0, m.index! - 15), m.index! + 16), "Name mit Titel und Werk").toBe("Sheikh Ibrahim Hourani, ilmCast");
   }
   for (const a of k.querySelectorAll("a")) expect(a.textContent ?? "", "Gelehrter ohne Link").not.toMatch(/Hourani|ilmCast|Sheikh/);
+};
+
+/**
+ * Brücke zum Girokonto (SEO116-09, Elias 08.12.2026): Beiträge fern vom Abschluss bauen im Text eine Brücke vom Zinsproblem ihres Themas zum eigenen Girokonto
+ * (Kern „tagtäglich mit Zinsen“, „kurzen Check und zehn Minuten Wechsel“), danach genau ein Aufruf im Text: Platz 1 der Girokonten (Form „eins“) aus den Daten.
+ * Kein Bank-Name in der Brücke (SEO111-01), kein Top-3- und kein Selbsttest-Block, Karte rechts und Schluss „Ich möchte starten“ zum Platz 1 der Girokonten,
+ * ein Partner-Hinweis, nie „Bankkonto“ (GK1) und nie „laut Anbieter“ (SEO113-01).
+ */
+export const pruefeBrueckeGiro = (c: HTMLElement, o: { anteilMin?: number; anteilMax?: number } = {}) => {
+  const t = text(c);
+  const nr1 = giroReihe[0];
+  const bruecken = [...t.querySelectorAll('[data-vorlage="bruecke-girokonto"]')];
+  expect(bruecken.length, "genau eine Brücke").toBe(1);
+  const b = nb(bruecken[0].textContent);
+  expect(b).toMatch(/tagtäglich mit Zinsen/);
+  expect(b).toMatch(/Girokonto/);
+  expect(b).toMatch(/kurzen Check und zehn Minuten Wechsel/);
+  expect(b, "kein Bank-Name in der Brücke").not.toContain(nr1.name);
+  expect(b).not.toMatch(/es gibt ja auch/i);
+  for (const p of bruecken[0].querySelectorAll("p")) expect(nb(p.textContent).length, nb(p.textContent)).toBeLessThanOrEqual(240);
+  const bloecke = [...t.querySelectorAll('[data-vorlage="aufruf-block"]')];
+  expect(bloecke.map((k) => k.getAttribute("data-form")), "genau ein Aufruf im Text").toEqual(["eins"]);
+  expect(t.querySelectorAll('[data-form="match"], [data-vorlage="aufruf-satz"]').length).toBe(0);
+  expect(bruecken[0].nextElementSibling, "der Aufruf folgt direkt auf die Brücke").toBe(bloecke[0]);
+  expect(nb(bloecke[0].textContent)).toContain(`Platz 1 von ${giroAnzahl} Girokonten: ${nr1.name}`);
+  if (GIRO_EINS_AUFRUF.satz) expect(nb(bloecke[0].textContent)).toContain(GIRO_EINS_AUFRUF.satz);
+  const knopf = bloecke[0].querySelector("a")!;
+  expect(knopf.getAttribute("href")).toBe(GIRO_EINS_AUFRUF.ziel);
+  if (GIRO_EINS_AUFRUF.partner) expect(knopf.getAttribute("rel")).toBe("sponsored nofollow");
+  // Lage der Brücke im Text (Elias SEO67: erste Werbung ungefähr zwischen einem Viertel und einem Drittel; der Beitrag bestimmt die Stelle, wo es inhaltlich passt).
+  const davor = nb(
+    (() => {
+      const r = document.createRange();
+      r.setStart(t, 0);
+      r.setEndBefore(bruecken[0]);
+      return r.cloneContents().textContent;
+    })(),
+  ).length;
+  const anteil = davor / nb(t.textContent).length;
+  expect(anteil, `Brücke bei ${Math.round(anteil * 100)} %`).toBeGreaterThanOrEqual(o.anteilMin ?? 0.15);
+  expect(anteil, `Brücke bei ${Math.round(anteil * 100)} %`).toBeLessThanOrEqual(o.anteilMax ?? 0.9);
+  for (const k of [c.querySelector('[data-vorlage="aufruf-rechts"]')!, c.querySelector('[data-vorlage="schluss-aufruf"]')!]) {
+    expect(nb(k.textContent)).toContain(GIRO_ENDE.aufruf.titel);
+    const a = k.querySelector("a")!;
+    expect(a.textContent).toBe("Ich möchte starten");
+    expect(a.getAttribute("href")).toBe(GIRO_ENDE.aufruf.ziel);
+    if (GIRO_ENDE.aufruf.partner) {
+      expect(a.getAttribute("rel")).toBe("sponsored nofollow");
+      expect(a.getAttribute("aria-label")).toContain(nr1.name);
+    }
+  }
+  expect(c.querySelector('[data-vorlage="aufruf-rechts"]')!.getAttribute("data-flaeche")).toBe("blau");
+  expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
+  expect(nb(c.textContent)).not.toMatch(/laut\sAnbieter|Bankkont/i);
 };
 
 /** Der Abschnitt „Quellen“ einer Seite (Text). */

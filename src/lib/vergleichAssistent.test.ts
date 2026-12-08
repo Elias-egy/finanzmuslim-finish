@@ -498,10 +498,11 @@ describe("Depot mit automatischem Kredit im geführten Test (Elias, 12.10.2026)"
     const viele = werteAus(d().anbieter, d().kategorie, d().finanzMax, auswahl);
     expect(viele.passt[0].anbieter.id).toBe("flatex-depot");
     const normal = werteAus(d().anbieter, d().kategorie, d().finanzMax, leer);
+    // Regel 20: Kein fester Platz mehr. Seit 08.12.2026 (flatex-Mail 03.12.2026: kein automatischer Kredit, Abzug 10 % fällt weg; Release 2, Regel 22: genaue Note)
+    // steht S Broker mit 4,65 vor flatex mit 4,63.
     expect(normal.passt[0].anbieter.id).toBe("s-broker-direkt-depot");
-    // Regel 20: Kein fester Platz 3 mehr; flatex steht, wo die Formel ihn hinstellt, und nicht an erster Stelle.
     const platz = ids(normal.passt).indexOf("flatex-depot");
-    expect(platz).toBeGreaterThan(0);
+    expect(platz).toBe(1);
     expect(normal.passt[platz].kredit).toBe(false);
     expect(ids(normal.passt)).toEqual(rangfolge(d().anbieter, d().kategorie, { finanzMax: d().finanzMax }).gerankt.map((b) => b.anbieter.id).filter((id) => ids(normal.passt).includes(id)));
   });
@@ -547,7 +548,7 @@ describe("Depot mit automatischem Kredit: nie im Kasten, nie ohne Hinweis (Elias
     }
   });
 
-  it("jeder Treffer mit Kredit ab Start trägt im geführten Test die Achtung, wie man ihn ablehnt", () => {
+  it("kein Depot trägt mehr Kredit ab Start, flatex seit der Mail vom 03.12.2026 nicht mehr; sollte ein Treffer ihn wieder haben, trägt er die Achtung", () => {
     let gesehen = 0;
     for (const auswahl of [leer, ...alleAuswahlen]) {
       const e = werteAus(depot.anbieter, depot.kategorie, depot.finanzMax, { ...auswahl, wuensche: [] });
@@ -558,15 +559,15 @@ describe("Depot mit automatischem Kredit: nie im Kasten, nie ohne Hinweis (Elias
         expect(achtung?.text, t.anbieter.id).toMatch(/Textform/);
       }
     }
-    expect(gesehen).toBeGreaterThan(0);
+    expect(gesehen).toBe(0); // VG27: flatex war das einzige Depot mit „teils“ und richtet seit 03.12.2026 keinen Kredit mehr automatisch ein.
   });
 
-  it("flatex als Empfehlung bei großer Halal-Auswahl steht mit der Achtung da", () => {
+  it("flatex als Empfehlung bei großer Halal-Auswahl steht ohne Kredit-Achtung da (Mail 03.12.2026)", () => {
     const auswahl = { ...auswahlAus("depot", { vorhaben: ["anlegen"], wichtig: ["auswahl"] }), wuensche: [] };
     const erster = werteAus(depot.anbieter, depot.kategorie, depot.finanzMax, auswahl).passt[0];
     expect(erster.anbieter.id).toBe("flatex-depot");
-    expect(erster.anbieter.werte.kreditAbStart).toBe("teils");
-    expect(angebotsHinweise(erster.anbieter, depot.zeilen, depot.kategorie).map((h) => h.art)).toContain("achtung");
+    expect(erster.anbieter.werte.kreditAbStart).toBe("gut");
+    expect(angebotsHinweise(erster.anbieter, depot.zeilen, depot.kategorie).map((h) => h.art)).not.toContain("achtung");
   });
 
   it("kein Depot trägt den Kredit-Abzug ohne Achtung-Text", () => {
@@ -617,7 +618,8 @@ describe("Wer sagt, was er kaufen will, bekommt danach sortiert (Elias, 13.10.20
     expect(ANTEIL_NOTE).toBe(0.25);
     for (const t of mit(["halalEtfsFonds"]).passt) {
       const eigen = 0.5 * depotHalal(t.anbieter, { halalEtfsFonds: 12 }).halal + 0.5 * t.note!.finanz!;
-      expect(t.sortWert).toBeCloseTo(0.25 * t.note!.gesamt + 0.75 * eigen, 2);
+      // sortWert ist auf zwei Stellen gerundet (`runde`); verglichen wird mit demselben Runden, sonst kippt ein halber Hundertstel.
+      expect(t.sortWert).toBeCloseTo(Math.round((0.25 * t.note!.gesamt + 0.75 * eigen) * 100) / 100, 5);
     }
     /* Wer im Vergleich vorn liegt, rückt mit dem Viertel näher an den Besten der gewählten Anlage. */
     const [erster, zweiter] = mit(["halalEtfsFonds"]).passt;

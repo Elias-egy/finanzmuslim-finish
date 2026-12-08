@@ -112,7 +112,6 @@ export const GOLD_GESAMT_CHECK = [
 /** Bekannte Depots für den Aufruf, alle empfehlbar und mit allen 4 Gold-ETCs (der Test prüft beides). */
 export const GOLD_DEPOT_LOGOS = [
   { id: "scalable-capital-free-broker", name: "Scalable Capital", domain: "scalable.capital" },
-  { id: "trading-212-depot", name: "Trading 212", domain: "trading212.com" },
   { id: "traders-place-depot", name: "Traders Place", domain: "tradersplace.de" },
   { id: "comdirect-depot", name: "comdirect", domain: "comdirect.de" },
   { id: "consorsbank-depot", name: "Consorsbank", domain: "consorsbank.de" },

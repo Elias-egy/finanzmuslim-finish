@@ -1,11 +1,13 @@
 # finanzmuslim
 
-> Islamkonform investieren in Deutschland: geprüfte Anlagen, Rechner und
-> Anbietervergleiche. Für Muslime, die in Aktien, ETFs, Sukuk, Gold und Silber
-> anlegen wollen, ohne dass ein Zinsgeschäft mitläuft.
+> finanzmuslim ist ein Vergleichsportal für Muslime: Wir vergleichen Girokonten,
+> Depots, Geschäftskonten, Gold und Krypto-Börsen danach, ob sie sich ohne Zinsen
+> nutzen lassen. Die Vergleiche gelten für Deutschland; für Österreich gibt es
+> Girokonten, Depots, Gold und Krypto-Börsen. Dazu kommen geprüfte Anlagen und
+> Rechner für Muslime, die in Aktien, ETFs, Sukuk, Gold und Silber anlegen wollen.
 
 finanzmuslim wird von Elias El-Gendy in Hamburg betrieben. Die Seite bildet und
-vergleicht, sie berät nicht und führt keine Order aus. Wo Gelehrte uneins sind,
+vergleicht. Wo Gelehrte uneins sind,
 werden beide Auffassungen genannt. Ungeprüftes heißt wörtlich „noch nicht
 geprüft".
 
@@ -22,11 +24,12 @@ geprüft".
 - [Ist iShares MSCI World Islamic halal?](/halal-anlagen/ishares-msci-world-islamic): Muster einer
   Einzelseite. Jede Anlage hat eine Seite „Ist <Name> halal?“ mit dem Nachweis der Prüfstelle, Kosten,
   Kursverlauf und häufigen Fragen. Kurse sind Schlusskurse, keine Echtzeitkurse.
-- [Alle Vergleiche](/vergleiche): Übersicht aller Anbietervergleiche.
-- [Depot-Vergleich](/vergleich/depot): Broker nach vier Kriterien, die in
-  normalen Vergleichen fehlen: Guthabenzins, Wertpapierkredit, Hebelprodukte,
-  sharia-konforme ETFs.
+- [Alle Vergleiche](/vergleiche): Übersicht aller Anbietervergleiche für Deutschland.
+- [Alle Vergleiche für Österreich](/at/vergleiche): Girokonten, Depots, Gold und Krypto-Börsen für Muslime in Österreich.
+- [Depot-Vergleich](/vergleich/depot): Depots für Muslime. Erst der Zins-Check beim Anbieter, dann
+  Halal-Anlagen (Halal-ETFs, Sukuk, Gold) und Kosten mit offener Punktetabelle.
 - [Girokonto-Vergleich](/vergleich/girokonto): Girokonten für Muslime, die sich ohne Zinsen nutzen lassen.
+- [Geschäftskonto-Vergleich](/vergleich/geschaeftskonto): Geschäftskonten für Muslime, die sich ohne Zinsen nutzen lassen.
 - [Krypto-Börsen](/vergleich/krypto): Börsen, bei denen du echte Coins zinsfrei kaufst.
 - [Edelmetalle](/vergleich/edelmetalle): Welcher Broker passt, wenn du Gold und Silber islamkonform kaufen willst.
 - [Screening-Apps](/vergleich/screening-apps): Werkzeuge, die dir sagen, ob eine Aktie halal ist, und worin sie sich unterscheiden.
@@ -62,7 +65,8 @@ geprüft".
 - [Sind Aktien haram? Der komplette Guide 2026](/blog/sind-aktien-haram): Die Grenzen der AAOIFI für Aktien, mit Rechner und Kosten in Euro.
 - [Halal ETF: die 7 besten Islamic ETFs in 2026, der komplette Vergleich](/blog/halal-etf): Sieben Halal ETFs mit Kosten in Euro, Fondsgröße, Rendite und Depots, die sie führen.
 - [Halal investieren in 2026: der komplette Guide für Anfänger](/blog/halal-investieren): Depot ohne Zinsen, Halal ETF und Sparplan in vier Schritten, mit Kosten in Euro.
-- [Trade Republic Zinsen deaktivieren: ist Trade Republic 2026 dann halal?](/blog/trade-republic-halal): Zinsen abschalten, Kosten, die Halal ETFs bei Trade Republic und sechs Alternativen.
+- [Trade Republic Zinsen deaktivieren: ist Trade Republic 2026 dann halal?](/blog/trade-republic-halal): Zinsen abschalten, Kosten und die Halal ETFs bei Trade Republic.
+- [Trade Republic Alternative 2026: 6 Depots mit mehr Halal ETFs](/blog/trade-republic-alternative): Depots aus dem Vergleich mit mehr Halal ETFs als Trade Republic, Kosten je Order und was du bei den Zinsen einstellst.
 - [Sukuk 2026: die islamische Alternative zur Anleihe](/blog/sukuk): Anteil an einer Sache statt Geldforderung, vier Bauformen.
 - [Ist Gold haram? Halal Gold kaufen 2026: 5 Wege im Vergleich](/blog/halal-gold-kaufen): Fünf Wege von Barren bis Gold-ETC im Vergleich, mit Zertifikat und Kosten.
 - [Goldsparplan 2026: Gold-ETC im Sparplan kaufen, 5 Depots im Überblick](/blog/goldsparplan): Gold jeden Monat als Gold-ETC im Depot oder beim Händler sparen, mit Kosten und Steuer.

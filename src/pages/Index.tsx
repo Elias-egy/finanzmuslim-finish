@@ -29,6 +29,7 @@ import OsWelt, { OS_GRUND } from "@/components/OsWelt";
 import guideVorschau from "@/assets/halal-starter-guide-vorschau.webp";
 import { MIT_OS } from "@/config/phase";
 import { ANZAHL_HALAL_ANLAGEN } from "@/data/anzahlen";
+import { DIENST_META } from "@/data/dienstleistung";
 
 import eliasCutout from "@/assets/elias-freigestellt.webp";
 import rechnerRender from "@/assets/rechner-v2.webp";
@@ -186,8 +187,9 @@ const Index = () => {
     <Seo
       /* SEO108 (Bericht data/seo/seo108/bericht-livegang.md Abschnitt 3 Zeile 3 und 5c): „halal investieren“ trägt nur noch /blog/halal-investieren.
          Die Startseite holt ihre Klicks über die Marke („finanzmuslim“ 360 Einblendungen, Platz 1; November 41 von 87 Klicks), darum Marke vorn. */
-      title="finanzmuslim: Vergleiche, Rechner und Guides"
-      description="finanzmuslim: geprüfte Anlagen, Rechner und Vergleiche für Muslime in Deutschland. Finde heraus, welches Depot und welches Konto ohne Zinsgeschäft arbeitet."
+      /* SEO116 S1 (Elias 08.12.2026: „ganz klar definieren, was wir anbieten“): Title und Meta sagen, dass finanzmuslim ein Vergleichsportal ist; Semrush: Dienstleister-Seiten werden am häufigsten zitiert. */
+      title="finanzmuslim: Finanzvergleich für Muslime (Depot, Girokonto)"
+      description={DIENST_META}
       path="/"
       jsonLd={startseiteJsonLd}
     />
@@ -231,7 +233,6 @@ const Index = () => {
                     Selbsttest starten
                     <ArrowRight className="h-5 w-5" aria-hidden />
                   </Aufruf>
-                  <p className="text-[15px] font-medium text-muted-foreground max-sm:w-full max-sm:text-center">Finde in 3 Fragen, was zu dir passt. 60 Sekunden, kostenlos.</p>
                 </div>
               )}
             </div>

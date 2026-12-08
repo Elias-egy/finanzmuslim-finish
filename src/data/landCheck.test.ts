@@ -29,7 +29,7 @@ describe("Österreich-Match (VG21)", () => {
       const e = landErgebnis(a, "homepage", "a", "at")!;
       expect(e, pfad).not.toBeNull();
       const liste = landVergleich("at", pfad)!;
-      const fest = festeOrdnung(liste.anbieter, kat, rangfolge(liste.anbieter, kat, { anteilN: liste.anteilN }));
+      const fest = festeOrdnung(liste.anbieter, kat, rangfolge(liste.anbieter, kat, { anteilN: liste.anteilN, land: "at" }));
       // Der Check nennt den ersten Eintrag der Reihenfolge der Seite (Formel, Regel 20), mit oder ohne Partnerlink; Platz 1 der Seite geht vor, wenn er geeignet ist
       // (Zins belegt, nicht abgeraten). Ohne aktiven Partnerlink (Smartbroker+ in Österreich) führt der Knopf als normaler Link auf die Website.
       const geeignet = [...liste.anbieter]

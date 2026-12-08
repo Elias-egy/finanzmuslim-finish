@@ -8,10 +8,13 @@ import { depotAnzahl } from "@/data/depotRatgeber";
 import { edelmetallAnzeige } from "@/data/anzeige/edelmetall";
 import { EDELMETALL_FINANZ_MAX } from "@/data/finanzMax";
 import { rangfolge } from "@/lib/rangfolge";
+import { normalerLink } from "@/lib/anbieterZiel";
 import { nb, ohneQuellen, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W1, Zeile L12: /blog/halal-gold-kaufen im Muster Bestenliste und Vergleich nach 05-system.md Abschnitt 3.1 und 4. */
 const NR1 = rangfolge(edelmetallAnzeige, "edelmetall", { finanzMax: EDELMETALL_FINANZ_MAX }).gerankt[0].anbieter;
+/** Platz 1 führt mit Partnerlink auf den Partnerweg, ohne Partnerlink normal auf die Seite des Anbieters (Regel 20). */
+const NR1_ZIEL = NR1.link ?? normalerLink({ name: NR1.name, domain: NR1.domain })?.href ?? "/vergleich/edelmetalle";
 describe("/blog/halal-gold-kaufen", () => {
   beforeAll(() => {
     const leer = class {
@@ -101,8 +104,10 @@ describe("/blog/halal-gold-kaufen", () => {
       matchTitel: selbsttestTitel("depot", depotAnzahl),
       matchZiel: MATCH_ZIEL,
       einsTitel: `Platz 1 von ${edelmetallAnzeige.length} Depots für Gold: ${NR1.name}`,
-      einsZiel: NR1.link!,
-      nr1Ziel: NR1.link!,
+      einsZiel: NR1_ZIEL,
+      nr1Ziel: NR1_ZIEL,
+      // Platz 1 ohne Partnerlink (Regel 20): dann führt die Seite sonst keinen /out/-Link.
+      ohnePartnerLink: !NR1.link,
     });
   });
 

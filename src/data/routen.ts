@@ -106,6 +106,8 @@ export const festeRouten: Route[] = [
   // SEO103 Nacht: erste Muster der Arten „Kompletter Guide“ (D7) und „Erfahrung“ (C5), ENDSYSTEM 2.5 und 2.4. Noch nicht live.
   { pfad: "/blog/halal-investieren", quelle: ["src/pages/blog/HalalInvestieren.tsx", "src/data/depotRatgeber.ts", "src/data/halalEtfListe.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/trade-republic-halal", quelle: ["src/pages/blog/TradeRepublicHalal.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // SEO116 (08.12.2026): /blog/trade-republic-alternative wieder eigene Seite (Hauptwort „trade republic alternative“, 1.600 Suchen), vorher Weiterleitung (B1 Paket 1).
+  { pfad: "/blog/trade-republic-alternative", quelle: ["src/pages/blog/TradeRepublicAlternative.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO107 E3 (06.12.2026): sechs neue Beiträge der Nacht.
   { pfad: "/blog/halal-aktien", quelle: ["src/pages/blog/HalalAktien.tsx", "src/data/top100Aktien.ts", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/goldsparplan", quelle: ["src/pages/blog/Goldsparplan.tsx", "src/data/edelmetallVergleich.ts"], changefreq: "monthly", prioritaet: "0.8" },
@@ -316,11 +318,14 @@ export const wissenUmzug: [string, string][] = [
   ["/wissen/auto-kaufen-ohne-zinsen", "/blog/auto-kaufen-ohne-zinsen"],
 ];
 
-/** Entfernte Freebie-Adressen, die auf einen indexierten Beitrag statt auf die Startseite führen (SEO115 M5, M6). */
+/** Entfernte Freebie-Adressen, die auf einen indexierten Beitrag statt auf die Startseite führen (SEO115 M5, M6; SEO116 Hebel 2). */
 const ENTFERNTE_ZIELE: Record<string, string> = {
   "/vorlagen/halal-anlagen": "/blog/halal-aktien",
   "/vorlagen/aktien-check": "/blog/halal-aktien",
   "/vorlagen/auto-abo-check": "/blog/auto-kaufen-ohne-zinsen",
+  // SEO116 Hebel 2 (maximum-urteil.md): beide sprangen auf die Startseite mit noindex, Perplexity zitierte sie noch bei „halal aktien liste“ und „gold kaufen“.
+  "/vorlagen/top-100-halal-aktien": "/blog/halal-aktien",
+  "/vorlagen/gold-check": "/blog/goldsparplan",
 };
 
 export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
@@ -347,9 +352,7 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   // Alte Blog-Adresse der Versicherung (SEO69, Titel und Adresse nach „sind versicherungen haram“), ohne noindex wie oben.
   { von: "/blog/ist-versicherung-haram", nach: "/blog/sind-versicherungen-haram", seo: true },
   { von: "/blog/halal-kredit-ohne-zinsen", nach: "/blog/haus-kaufen-ohne-zinsen", seo: true },
-  // B1 Paket 1 (Top-Level-Plan v2): Trade Republic Alternative ist mit /blog/trade-republic-halal zusammengelegt. Die Adresse war am 25.11.2026
-  // rund sechs Stunden live (78709385, zurück mit 3dae87d2), darum eine Zwischenseite mit Canonical aufs Ziel, ohne noindex wie die Umzüge oben.
-  { von: "/blog/trade-republic-alternative", nach: "/blog/trade-republic-halal", seo: true },
+  // SEO116 (08.12.2026): die Weiterleitung /blog/trade-republic-alternative auf /blog/trade-republic-halal (B1 Paket 1) ist weg, die Adresse ist wieder eine eigene Seite (festeRouten).
   // AG4 (23.11.2026, Elias: „bei der Anmeldung zum Guide kriegt man jetzt nur noch einen … finanzmuslim.com/guide“):
   // Es gibt einen Guide, den Halal Starter Guide. Jede alte Guide-Adresse führt auf /guide. Die alten PDF-Dateien
   // bleiben liegen (ein statischer Hoster kann ein PDF nicht umleiten) und enthalten jetzt denselben Guide.
@@ -415,7 +418,6 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/wissen/was-ist-riba", grund: "Weiterleitung auf /blog/zinsen-im-islam" },
   { pfad: "/blog/ist-versicherung-haram", grund: "Weiterleitung auf /blog/sind-versicherungen-haram (SEO69), ohne noindex" },
   { pfad: "/blog/halal-kredit-ohne-zinsen", grund: "Weiterleitung auf /blog/haus-kaufen-ohne-zinsen (SEO69, SEO115 M8), ohne noindex" },
-  { pfad: "/blog/trade-republic-alternative", grund: "Weiterleitung auf /blog/trade-republic-halal (B1 Paket 1, zusammengelegt), ohne noindex" },
   { pfad: "/wissen/halal-etfs", grund: "Weiterleitung auf /blog/halal-etf (SEO24), ohne noindex" },
   { pfad: "/reinigungsrechner", grund: "Weiterleitung auf /bereinigungsrechner, seit 05.09.2026 umbenannt" },
   { pfad: "/out/:kurzname", grund: "Partner-Weiterleitung, gehört nicht in den Index" },

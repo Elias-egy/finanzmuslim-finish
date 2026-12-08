@@ -82,7 +82,8 @@ export const BROKER_START: Record<string, BrokerStart> = {
     // Übertrag zu flatex): ausfüllen, unterschreiben, an die alte Bank. „Unsererseits werden für die Übertragung keine
     // Gebühren erhoben“ (flatex FAQ Depotübertrag).
     wechselUrl: "https://konto.flatex.de/formularcenter/public/1300002.pdf",
-    kreditVerzicht: true,
+    // VG27: flatex richtet seit der Mail vom 03.12.2026 keinen Kredit mehr automatisch ein, darum kein Verzichtstext mehr (Elias VG26-02).
+    kreditVerzicht: false,
     // flatex-Vorgaben für Partner (~/rebrand/data/vergleiche/belege/flatex/2026-10-12-info-flatex-disclaimers.txt):
     // Risikohinweis „deutlich sichtbar und in der gleichen Schriftgröße wie der Text“; bei 0 € Orderentgelt für ETFs der
     // Kostenhinweis (ohne Vorgabe zur Größe). Elias 08.11.2026: keine grauen Kleinzeilen oben, darum in der Fußnote.

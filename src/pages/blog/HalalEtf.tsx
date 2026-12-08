@@ -112,7 +112,7 @@ const META = `Halal ETF Vergleich 2026: ${etfListe.length} Islamic ETFs mit Kost
 const TITELBILD = TITELBILD_F_JPG;
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 // VG24-08: am 03.12. geändert (Aufrufe, Kopf am Handy). SEO106: am 05.12. Meta, UCITS, Shariah-compliant, Ankertexte.
-const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 /** SEO107 Regel 7: Rubrik über die Props an den Kopf, nicht über RUBRIK_JE_BEITRAG; dieselbe Stufe im Schema der Brotkrumen. */
 const RUBRIK = { rubrik: "Halal ETF", ziel: "/vergleich/etf-sparplan" };
 
@@ -180,6 +180,26 @@ const WEITERE = [
   { slug: "hsbc-msci-emerging-markets-islamic-screened-capped", name: "HSBC MSCI Emerging Markets Islamic Screened" },
 ];
 export const GESAMT_DE = etfListe.length + WEITERE.length;
+
+/**
+ * SEO116 (08.12.2026, Bauauftrag 5 aus Vault data/seo/seo116/semrush-runde2.md): SPUS („spus etf halal“ 30, „etf spus halal“ 20 Suchen; KI-Thema „SPUS und scharia-konforme
+ * ETFs“ 27.300 KI-Volumen, wir 0 Erwähnungen) und die Frage „Sind ETFs halal?“ (40). Nur Tatsachen der Quellen, kein eigenes Halal-Urteil:
+ * Name, Index, Kosten, AAOIFI-Satz und Zertifikat von der Fondsseite https://www.sp-funds.com/spus/ (gelesen 08.12.2026), Prüfer aus dem Prüfbericht von Raqaba LLC vom
+ * 15.09.2026 („The Independent Shari'a Auditor's Report on SPUS“, Zeitraum 01.07.2025 bis 31.07.2026, gelesen 08.12.2026); Kauf in Deutschland: ohne
+ * Basisinformationsblatt dürfen Privatkunden ETFs nicht kaufen (LYNX, Seite Basisinformationsblatt, gelesen 08.12.2026; PRIIPs-Verordnung). Ein UCITS ETF mit US-Aktien aus der Liste: iShares MSCI USA Islamic.
+ */
+export const SPUS = {
+  name: "SP Funds S&P 500 Sharia Industry Exclusions ETF",
+  kosten: "0,45 %",
+  aktien: "rund 200",
+  pruefer: "Raqaba LLC",
+  seite: "https://www.sp-funds.com/spus/",
+  bericht: "https://www.sp-funds.com/wp-content/uploads/SPUS-Shariah-Auditors-Report-2026-SP-Funds.pdf",
+  berichtDatum: "15. September 2026",
+  bib: "https://www.lynxbroker.de/service/produkte-und-regularien/regularien/basisinformationsblatt/",
+} as const;
+/** UCITS ETF mit US-Aktien aus der Liste dieses Beitrags (Daten halalEtfListe.ts), sonst null. */
+const USA_UCITS = etfListe.find((e) => e.isin === "IE00B296QM64") ?? null;
 const hsbcKosten = WEITERE.map((w) => anlageNachSlug(w.slug).kosten);
 /** „0,30 bis 0,35 %“ der drei HSBC-ETFs unter „Weitere“, aus den Daten. */
 const hsbcSpanne = `${prozentZahl(Math.min(...hsbcKosten))} bis ${prozentZahl(Math.max(...hsbcKosten))}\u00a0%`;
@@ -244,6 +264,8 @@ const H = {
   rendite: { id: "rendite", text: "Rendite über 1, 3 und 5 Jahre" },
   ausmacht: { id: "was-macht-gute-halal-etfs-aus", text: "Was macht einen guten Halal ETF aus?" },
   merkmale: { id: "darauf-achten", text: "Darauf achten" },
+  sindEtfsHalal: { id: "sind-etfs-halal", text: "Sind ETFs halal?" },
+  spus: { id: "spus", text: "SPUS: der ETF mit Shariah-Zertifikat aus den USA" },
   was: { id: "was-ist-ein-halal-etf", text: "Was ist ein Halal ETF?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Halal ETFs" },
 } as const;
@@ -264,6 +286,8 @@ const INHALT: InhaltEintrag[] = [
   { id: H.welcher.id, titel: H.welcher.text },
   { id: H.ausmacht.id, titel: H.ausmacht.text },
   { id: H.merkmale.id, titel: H.merkmale.text, tief: true },
+  { id: H.sindEtfsHalal.id, titel: H.sindEtfsHalal.text },
+  { id: H.spus.id, titel: "SPUS aus den USA", tief: true },
   { id: H.was.id, titel: H.was.text },
   { id: H.fragen.id, titel: H.fragen.text },
   { id: "quellen-liste", titel: "Quellen" },
@@ -879,6 +903,42 @@ const HalalEtf = () => {
           </Fliesstext>
         </section>
 
+
+        <section>
+          <H2 id={H.sindEtfsHalal.id}>{H.sindEtfsHalal.text}</H2>
+          <Fliesstext>
+            {/* Sätze wortgleich aus den Fragen dieses Beitrags (Halal-Sätze der Fassung a4bf845), kein neues Urteil. */}
+            <p>
+              Sind ETFs halal? Das hängt vom ETF ab: Ein normaler ETF kauft auch Banken und Versicherungen. Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen.
+            </p>
+            <p>
+              Alle {zahlWort(etfListe.length)} ETFs dieser Liste sind solche Islamic ETFs. Wer sie prüft, steht bei jedem ETF in unserer <TL to="/halal-anlagen">Datenbank der Halal-Anlagen</TL>.
+            </p>
+          </Fliesstext>
+          <H3 id={H.spus.id}>{H.spus.text}</H3>
+          <Fliesstext>
+            <p>
+              SPUS ist der {SPUS.name}. Er kauft {SPUS.aktien} Aktien aus dem S&amp;P 500, die die Shariah-Prüfung seines Index bestehen, und kostet {SPUS.kosten} im Jahr.
+            </p>
+            <p>
+              Der Fonds folgt den Richtlinien der AAOIFI, der Organisation für islamische Finanzstandards. Auf der <ExternLink href={SPUS.seite}>Seite von SP Funds</ExternLink> steht
+              dazu das Zertifikat „Certificate of Sharia Accreditation“.
+            </p>
+            <p>
+              Geprüft wird SPUS von {SPUS.pruefer}, einem unabhängigen Shariah-Prüfer. Sein letzter <ExternLink href={SPUS.bericht}>Prüfbericht</ExternLink> ist vom {SPUS.berichtDatum}.
+            </p>
+            <p>
+              SPUS ist ein ETF aus den USA, kein UCITS ETF. Ohne ein Basisinformationsblatt des Anbieters dürfen Privatkunden in der EU so einen ETF nicht kaufen, siehe die{" "}
+              <ExternLink href={SPUS.bib}>Erklärung von LYNX</ExternLink>.
+            </p>
+            {USA_UCITS && (
+              <p>
+                US-Aktien mit Shariah-Prüfung kaufst du in Deutschland zum Beispiel mit dem <a href={`#${anker(USA_UCITS)}`}>{USA_UCITS.name}</a>, Platz {USA_UCITS.platz} dieser Liste, bei{" "}
+                {kaufbarBei(USA_UCITS.isin).length} Depots zu haben.
+              </p>
+            )}
+          </Fliesstext>
+        </section>
 
         <section>
           <H2 id={H.was.id}>{H.was.text}</H2>

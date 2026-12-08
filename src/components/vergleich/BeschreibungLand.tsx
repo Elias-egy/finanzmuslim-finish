@@ -5,6 +5,7 @@ import { RH3, RHinweis, RListe, RTabelle, RText } from "./VergleichsRatgeber";
 import { landFreigegeben, landSchluessel, landVergleich, type LandSchluessel, type LandVergleich } from "@/data/land";
 import { anzahlOhneZinsen, type RohAnbieter } from "@/data/vergleichHelfer";
 import { landPfad, type Land } from "@/lib/land";
+import { reihenfolgeAntwort, UNABHAENGIG_SATZ } from "@/data/reihenfolgeText";
 import { DERIVATE, KAUF_FINANZEN, KAUF_GESCHAEFT, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
 
 /**
@@ -84,7 +85,13 @@ const RIBA_SATZ = "Manche Banken zahlen Zinsen auf das Guthaben, und Zinsen sind
 
 /* ------------------------------------------------------------------ Helfer */
 
-type Frage = { frage: string; antwort: string };
+type Frage = { frage: string; antwort: string; weiter?: { to: string; text: string } };
+
+/* SEO117 (M4): „Wie entsteht die Reihenfolge?“ auf den Österreich-Seiten, Link auf die Methodik. Sitz und Handelsplatz wortnah zu `VergleichMethodik.tsx`. */
+const AT_RECHNUNG_SATZ =
+  "Für Österreich zählt beim Sitz eine depotführende Bank in Deutschland oder Österreich, und bei den Handelsplätzen reicht ein Handelsplatz im Inland, weil es dort nur die Wiener Börse gibt. Gezählt werden nur Anlagen, die in Österreich zugelassen sind.";
+const METHODIK_WEITER = { to: "/vergleiche/methodik", text: "So bewerten wir" };
+const reihenfolgeFrageAt = (antwort: string): Frage => ({ frage: "Wie entsteht die Reihenfolge?", antwort, weiter: METHODIK_WEITER });
 type Block = {
   abschnitte: BeschreibungsAbschnitt[];
   kriterienTitel: string;
@@ -574,6 +581,7 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
       antwort:
         "Ohne Meldung zählt der Übertrag zu einer anderen Bank wie ein Verkauf. Kommst du von einer Bank in Österreich, gibt sie die Daten weiter, wenn du sie beauftragst. Ziehst du von einem ausländischen Depot um, meldest du den Übertrag selbst innerhalb eines Monats beim Finanzamt.",
     },
+    reihenfolgeFrageAt(reihenfolgeAntwort("Depot", { at: true, zusatz: AT_RECHNUNG_SATZ })),
   ];
 
   return {
@@ -848,6 +856,7 @@ const girokontoAt = (liste: LandVergleich, land: Land): Block => {
       frage: "Kann ich in Österreich ein Konto einer deutschen Bank nutzen?",
       antwort: `Ja. Alle Konten in diesem Vergleich kannst du mit Wohnsitz in Österreich eröffnen. Für Banken aus einem anderen EU-Land gilt die Einlagensicherung ihres Heimatlandes, im Euroraum bis ${EINLAGEN}.`,
     },
+    reihenfolgeFrageAt(reihenfolgeAntwort("Konto", { at: true })),
   ];
 
   return {
@@ -1122,6 +1131,7 @@ const kryptoAt = (liste: LandVergleich, land: Land): Block => {
           },
         ]
       : []),
+    reihenfolgeFrageAt(`Halal-Merkmale und Kosten zählen je zur Hälfte zur Note. Jedes Halal-Merkmal belegen wir beim Anbieter. Es zählt die Note, die du siehst; bei gleicher angezeigter Note entscheidet die genaue Note. Platz 1 bekommt nur eine Börse ohne Zinsen ab Start und ohne zinsgebundenes Bezahlmodell. ${UNABHAENGIG_SATZ}`),
   ];
 
   return {
@@ -1283,6 +1293,7 @@ const edelmetalleAt = (liste: LandVergleich, land: Land): Block => {
       antwort:
         "Dazu geben wir keine Empfehlung ab, das wäre Anlageberatung. Was sich sagen lässt: Gold wirft nichts ab, es zahlt keine Miete und keinen Gewinn. Es ist ein Wertspeicher, kein Einkommen. Und auf den Bestand fällt jedes Jahr Zakat an.",
     },
+    reihenfolgeFrageAt(`Zuerst stehen die Depots, bei denen du unsere Nummer 1 bei Gold kaufen kannst. Dann besteht die Note je zur Hälfte aus Halal-Anlagen und aus den Kosten pro Kauf. Im Halal-Teil zählt zur Hälfte, wie viele der Gold-ETCs wir beim Anbieter einzeln belegt haben, und zur Hälfte, wie viele Halal-ETFs und Sukuk du im selben Depot bekommst. Platz 1 bekommt kein Depot, das dir ab Start einen Kredit einräumt. ${AT_RECHNUNG_SATZ} ${UNABHAENGIG_SATZ}`),
   ];
 
   return {
@@ -1460,6 +1471,7 @@ const sparplanAt = (liste: LandVergleich, land: Land): Block => {
       frage: "Liegt mein Geld bis zur Ausführung ohne Zinsen?",
       antwort: `Von den ${n} Depots in diesem Vergleich kannst du ${oz} ohne Zinsen nutzen. ${RIBA_SATZ}`,
     },
+    reihenfolgeFrageAt(reihenfolgeAntwort("Sparplan", { at: true, zusatz: AT_RECHNUNG_SATZ })),
   ];
 
   return {

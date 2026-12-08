@@ -110,9 +110,20 @@ export const PUNKTE_KORREKTUREN: Record<string, Record<string, number>> = {
   // Bargeldeinzahlung „Dienst nicht verfügbar“; Apple Pay und Google Pay beide belegt.
   "meine-bank-mein-girokonto": { einzahlen: 0, mobilesBezahlen: 8 },
   // Factsheet 09/2026 (Quelle `orderkosten` unten): ETF-Kauf ab 250 € bei Amundi, iShares, Vanguard und Xtrackers 0 €,
-  // jeder Verkauf und alle anderen Käufe 0,99 €. Halb zwischen 0 € (6) und bis 1 € (4), weil die 0 € nur für Käufe
-  // dieser vier Anbieter gelten (A12, 08.11.2026: vorher 4 aus der ersten Zahl „0,99€“).
-  "scalable-capital-free-broker": { orderPauschal: 5 },
+  // jeder Verkauf und alle anderen Käufe 0,99 €. Bis 1 € gibt 4 (Regel von bauen.py `depot_punkte`). Vom 08.11. bis 07.12.2026 stand hier 5
+  // (halb zwischen 0 € und 1 €, A12); seit Methodik 2 (SEO115-14, 07.12.2026) zählt, was eine kleine Order kostet: 0,99 €.
+  "scalable-capital-free-broker": { orderPauschal: 4 },
+  // Methodik 2 (SEO115-14, 07.12.2026, Datenfehler aus data/seo/seo115/kriterien-fair-runde2.md im Vault): Die Punkte stammten aus dem alten
+  // Finanzfluss-Rohwert „0 €“, der Wortlaut wurde später nach dem Anbieter berichtigt, die Punkte nicht. Ein Zuschlag unter 500 € (250 €) von
+  // bis zu 1 € gibt nach der Regel von bauen.py 4 statt 6. Belege: Quellen `orderkosten` in `DEPOT_QUELLEN` unten.
+  // Smartbroker+ Konditionen: „1 EUR (bis 499,99 EUR Ordervolumen)“.
+  "smartbroker-plus-depot": { orderPauschal: 4 },
+  // Traders Place Konditionen: „Gebühr bei Orders unter € 500,- Kurswert“ „€ 0,95“.
+  "traders-place-depot": { orderPauschal: 4 },
+  // Finanzen invest Preis- und Leistungsverzeichnis V12: „Mindermengenzuschlag bei Orders unter einem Kurswert von 500 €“ „1 €“.
+  "finanzen-net-zero-depot": { orderPauschal: 4 },
+  // Scalable Factsheet 09/2026: „PRIME+: … ab einem Volumen von 250 € pro Order unlimitiert handeln, darunter kostet ein Trade 0,99 €.“
+  "scalable-capital-prime-plus-broker": { orderPauschal: 4 },
   // SEO115, 07.12.2026: Sicherheit nach dem Beleg des Anbieters statt „2FA per SMS“ aus dem Finanzfluss-Vergleich. Regel von bauen.py
   // unverändert: Bestätigung über App oder gekoppeltes Smartphone gibt 50 von 50 (Quellen `sicherheit` unten).
   "finst-standard": { sicherheit: 50 },
@@ -120,7 +131,8 @@ export const PUNKTE_KORREKTUREN: Record<string, Record<string, number>> = {
 };
 
 export const DEPOT_WERTE: Werte = {
-  // flatex räumt Neukunden automatisch einen Kredit ein (Elias, 12.10.2026: eigene Achtung-Meldung, zählt ins Zins-Kriterium).
+  // flatex räumte Neukunden bis Ende 2026 automatisch einen Kredit ein (Elias, 12.10.2026: eigene Achtung-Meldung). Seit der Mail von flatex vom
+  // 03.12.2026 nicht mehr: „A securities loan is no longer automatically set up when opening an account with flatex DE or flatex AT.“ (VG27, Elias VG26-02).
   // justTRADE-Teilnahmebedingungen (financeAds, 04.10.2026): Orderkosten nur mit dem Zusatz zu Spreads nennen.
   "justtrade-depot": { orderkosten: "1€ zzgl. marktüblicher Spreads" },
   "maxblue-wertpapier-sparplan": {
@@ -248,7 +260,7 @@ export const DEPOT_WERTE: Werte = {
     etfSparplanKosten: "0€ bei Amundi, DWS, DJE, Xtrackers, iShares und Vanguard, sonst 0,50€",
   },
   "finanzen-net-zero-depot": { orderkosten: "1€ je Order unter 500€, ab 500€: 0€" },
-  "flatex-depot": { orderkosten: "5,90€ + 2€ Fremdkostenpauschale", kreditAbStart: "teils" },
+  "flatex-depot": { orderkosten: "5,90€ + 2€ Fremdkostenpauschale", kreditAbStart: "gut" },
   "degiro-depot": { orderkosten: "2€ + 1€ Bearbeitungsgebühr. ETFs der Kernauswahl: 1€" },
   "gls-bank-depot": {
     orderkosten: "0,5% (min. 15€, max. 500€) bei ETFs über die Börse, Aktien 1% (min. 20€)",
@@ -331,7 +343,7 @@ export const DEPOT_QUELLEN: Quellen = {
     orderkosten: preisseite("Finanzen invest", "https://www.finanzen.net/zero/wp-content/uploads/2026/08/Preis-Leistungsverzeichnis-V12_Wertpapiere.pdf", "Preis- und Leistungsverzeichnis, Stand Juli 2026 (V12): „Kauf oder Verkauf von Aktien, ETFs und Fonds über den Handelsplatz gettex oder im außerbörslichen Handel mit der Bank“ „0 €“, „Mindermengenzuschlag bei Orders unter einem Kurswert von 500 € in Aktien, Fonds, ETFs und Bezugsrechten“ „1 €“."),
   },
   "flatex-depot": {
-    kreditAbStart: { url: "https://www.flatex.de/produkte-handel/produkte/wertpapierkredite/", stand: "12.10.2026", hinweis: "flatex.de, Wertpapierkredite, gelesen 12.10.2026: „Kreditvergabe: Für Neukunden mit Kontoeröffnung automatisch; eine Antragstellung ist nicht notwendig.“ „Zinsberechnung: quartalsweise nachträglich auf die Inanspruchnahme“. „Ablehnung: Wenn Sie auf die Vorteile des problemlosen und sofort frei verfügbaren Dispositionsrahmens verzichten möchten, teilen Sie uns dies bitte in Textform mit.“" },
+    kreditAbStart: { url: "https://www.flatex.de/produkte-handel/produkte/wertpapierkredite/", stand: "03.12.2026", hinweis: "Mail von flatexDEGIRO Affiliates (Thomas Meier) vom 03.12.2026, Server vervollstaendiger/ausgang/runde/belege/flatexdegiro/2026-12-03-964a4aea.txt: „It is possible to open an account or securities account with flatex from Switzerland. A securities loan is no longer automatically set up when opening an account with flatex DE or flatex AT. If needed, it can be requested at a later date.“ Bis dahin flatex.de, Wertpapierkredite (gelesen 12.10.2026): „Kreditvergabe: Für Neukunden mit Kontoeröffnung automatisch“." },
     orderkosten: preisseite("flatex", "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", "Preis- und Leistungsverzeichnis, gültig ab 24.08.2026: „Deutschland 5,90 EUR“. „Bei den folgenden Handelsplätzen beträgt die Fremdkostenpauschale 2,00 EUR pro Order: Tradegate Exchange, Quotrix, Lang & Schwarz, Lang & Schwarz Exchange, Baader Bank, gettex, Société Générale.“"),
   },
   "degiro-depot": {

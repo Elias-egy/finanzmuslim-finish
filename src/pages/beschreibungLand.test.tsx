@@ -100,7 +100,7 @@ describe("Länderseiten: Beschreibungsblock wie Finanzfluss", () => {
         const { container } = zeige(Seite, pfad);
         const fragen = beschreibungLandFragen("at", grund);
         expect(fragen.length).toBeGreaterThanOrEqual(6);
-        expect(fragen.length).toBeLessThanOrEqual(8);
+        // SEO117 (Elias 08.12.2026: keine eigenen Mengengrenzen): keine Obergrenze für Fragen.
         const text = block(container)?.textContent ?? "";
         for (const f of fragen) {
           expect(text).toContain(f.frage);
@@ -120,7 +120,8 @@ describe("Länderseiten: Beschreibungsblock wie Finanzfluss", () => {
           .filter((a) => !a.closest("aside"))
           .map((a) => a.getAttribute("href") ?? "")
           .filter((h) => !h.startsWith("#"));
-        for (const z of ziele) {
+        // SEO117 M4: die Frage „Wie entsteht die Reihenfolge?“ verlinkt die Methodik, sie gilt jetzt auch für Österreich.
+        for (const z of ziele.filter((h) => h !== "/vergleiche/methodik")) {
           expect(z.startsWith("/out/")).toBe(false);
           expect(z.startsWith("/at/")).toBe(true);
         }
@@ -141,8 +142,9 @@ describe("Länderseiten: Beschreibungsblock wie Finanzfluss", () => {
     for (const a of liste.anbieter.filter((x) => x.werte.kapest === true)) expect(text).toContain(a.name);
     // Kein Kasten der Nummer 1 im Block (keine neue Werbung).
     expect(b.querySelector('aside[aria-label="Unsere Nummer 1"]')).toBeNull();
-    // Kein Methodik-Link auf Länderseiten (deutsche Zählung, DACH1 S-7).
-    expect(b.querySelector('a[href="/vergleiche/methodik"]')).toBeNull();
+    // SEO117 M4: genau ein Methodik-Link, in der Frage „Wie entsteht die Reihenfolge?“; kein zusätzlicher Link unter den Kriterien.
+    expect(b.querySelectorAll('a[href="/vergleiche/methodik"]')).toHaveLength(1);
+    expect(b.querySelector('a[href="/vergleiche/methodik"]')?.closest("[data-state]")?.textContent).toContain("Ob ein Anbieter uns eine Provision zahlt");
   });
 
   it("Deutschland unverändert: kein Länderblock, der deutsche Ratgeber bleibt", () => {

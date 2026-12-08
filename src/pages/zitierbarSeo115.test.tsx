@@ -11,6 +11,7 @@ import VergleichScreener from "./VergleichScreener";
 import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
 
 /*
+ * SEO116 Hebel 6: Krypto- und Screening-Vergleich tragen dieselben Bausteine (neu: true).
  * SEO115 (07.12.2026), Upgrade 1 und M10 bis M12 (Vault data/seo/seo115/80-20-upgrades.md): Depot, Girokonto, ETF-Sparplan und Edelmetalle sind nach dem Vorbild
  * des Geschäftskonto-Vergleichs zitierbar gebaut: „Kurz gesagt“ mit Zahlen, Spalte „Passt zu“, Tabelle „Wenn du …, nimm …“. Jede Tabelle der Vergleiche trägt eine
  * echte <caption>. Die Texte entstehen aus den Daten; hier steht nur, dass die Bausteine da sind und nichts Verbotenes enthalten.
@@ -21,9 +22,9 @@ const SEITEN = [
   { pfad: "/vergleich/etf-sparplan", Seite: VergleichEtfSparplan, neu: true },
   { pfad: "/vergleich/edelmetalle", Seite: VergleichEdelmetalle, neu: true },
   { pfad: "/vergleich/geschaeftskonto", Seite: VergleichGeschaeftskonto, neu: false },
-  { pfad: "/vergleich/krypto", Seite: VergleichKrypto, neu: false },
+  { pfad: "/vergleich/krypto", Seite: VergleichKrypto, neu: true },
   { pfad: "/vergleich/steuersoftware", Seite: VergleichSteuersoftware, neu: false },
-  { pfad: "/vergleich/screening-apps", Seite: VergleichScreener, neu: false },
+  { pfad: "/vergleich/screening-apps", Seite: VergleichScreener, neu: true },
 ];
 
 describe("Vergleiche zitierbar (SEO115 U1, M10 bis M12)", () => {
@@ -38,6 +39,37 @@ describe("Vergleiche zitierbar (SEO115 U1, M10 bis M12)", () => {
     window.scrollTo = vi.fn();
   });
   afterEach(cleanup);
+
+  // SEO116 (Hebel 6, Punkt 5): Krypto und Screening ändern sich inhaltlich und zeigen den 8. Dezember; die Seiten ohne neuen Inhalt bleiben beim Tag des Monats-Updates.
+  it("Aktualisiert am: Krypto, Screening, Depot, ETF-Sparplan, Edelmetalle und Girokonto tragen den 8. Dezember (neue Reihenfolge oder neuer Inhalt), Steuersoftware bleibt beim Update-Tag", () => {
+    const datum = (pfad: string, Seite: () => JSX.Element) => {
+      const { container } = render(
+        <MemoryRouter initialEntries={[pfad]}>
+          <Seite />
+        </MemoryRouter>,
+      );
+      const t = (container.textContent ?? "").replace(/\u00a0/g, " ");
+      cleanup();
+      return [...t.matchAll(/Aktualisiert am: (\d{1,2}\. \p{L}+ \d{4})/gu)].map((m) => m[1]);
+    };
+    for (const [pfad, Seite] of [
+      ["/vergleich/krypto", VergleichKrypto],
+      ["/vergleich/screening-apps", VergleichScreener],
+      ["/vergleich/depot", VergleichDepot],
+      ["/vergleich/etf-sparplan", VergleichEtfSparplan],
+      ["/vergleich/edelmetalle", VergleichEdelmetalle],
+      ["/vergleich/girokonto", VergleichGirokonto],
+    ] as const) {
+      const d = datum(pfad, Seite);
+      expect(d.length, pfad).toBeGreaterThan(0);
+      for (const x of d) expect(x, pfad).toBe("8. Dezember 2026");
+    }
+    for (const [pfad, Seite] of [["/vergleich/steuersoftware", VergleichSteuersoftware]] as const) {
+      const d = datum(pfad, Seite);
+      expect(d.length, pfad).toBeGreaterThan(0);
+      for (const x of d) expect(x, pfad).toBe("3. Dezember 2026");
+    }
+  });
 
   for (const { pfad, Seite, neu } of SEITEN) {
     it(`${pfad}: jede Tabelle hat eine <caption>${neu ? ", dazu Kurz gesagt, Passt zu und Wenn du … nimm" : ""}`, () => {

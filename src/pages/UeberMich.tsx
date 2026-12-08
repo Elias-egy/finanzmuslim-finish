@@ -118,7 +118,8 @@ const UeberMich = () => (
           <h1 className="headline mt-5 text-4xl leading-[1.05] md:text-[52px]">Assalamu alaikum, ich bin Elias</h1>
           <p className="mt-5 text-base font-medium leading-relaxed text-foreground md:text-[17px]">{ENTITAETSSATZ}</p>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-[17px]">
-            Ich habe finanzmuslim gegründet und betreibe es unabhängig. Hier erkläre ich, wie Muslime in
+            Ich habe finanzmuslim gegründet und betreibe es unabhängig. Ich vergleiche Girokonten, Depots, Geschäftskonten,
+            Gold und Krypto-Börsen danach, ob du sie ohne Zinsen nutzen kannst, und erkläre dir dazu, wie Muslime in
             Deutschland ihr Geld anlegen können, ohne Zinsen und ohne sich etwas schönzureden.
           </p>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-[17px]">

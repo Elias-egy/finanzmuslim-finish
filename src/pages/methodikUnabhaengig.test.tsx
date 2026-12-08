@@ -11,6 +11,9 @@ import { geschaeftskontoAnzeige } from "@/data/anzeige/geschaeftskonto";
 import { giroOhneZinsen } from "@/data/giroRatgeber";
 import { depotOhneZinsen } from "@/data/depotRatgeber";
 
+// Die Seite führt rund 270 Punkte-Tabellen im HTML (für Google lesbar); jedes Rendern in jsdom dauert dadurch rund eine halbe Sekunde, unter Last länger.
+vi.setConfig({ testTimeout: 20000 });
+
 /**
  * SEO115-09, 07.12.2026 (Elias: Methodik kurz und ruhig, keine Stelle sagt, dass die Reihenfolge von der Note abweicht, ein Satz zur Provision): Der Test prüft
  * die Kernsätze, die Tabelle mit caption und Stand und die Wörter, die auf der Seite nicht stehen dürfen.
@@ -64,7 +67,7 @@ describe("Methodik-Seite: unabhängig (Regel 20)", () => {
     const text = nb(zeige().textContent);
     expect(text).toContain("Die Note wird gerechnet, die Liste ordnet nach der Note.");
     expect(text).toContain("eine Stelle nach dem Komma, abgerundet");
-    expect(text).toContain("Bei gleicher angezeigter Note entscheidet die genaue Note, im Depot zuerst der größere Halal-Teil.");
+    expect(text).toContain("Im Depot-Vergleich und im ETF-Sparplan-Vergleich entscheidet die genaue Note mit allen Nachkommastellen.");
     expect(text).toContain("Im Edelmetall-Vergleich stehen Depots mit Royal Mint Gold-ETC vorn.");
     expect(text).toContain("Platz 1 bekommt nur ein Angebot ohne Zinsen ab Start.");
   });
@@ -80,12 +83,13 @@ describe("Methodik-Seite: unabhängig (Regel 20)", () => {
     expect(text).toContain("Zweitens: Halal und Kosten zählen gleich.");
     expect(text).toContain("Drittens: feste Gewichte.");
     expect(text).toContain("Dazu das Halal-Extra (seit 06.12.2026).");
-    expect(text).toContain("Ein weiteres Kriterium gibt es nicht.");
+    // Release 2 (08.12.2026): die Regel zu vermögenswirksamen Leistungen in einem Satz, aus denselben Konstanten wie die Rechnung.
+    expect(text).toContain("Vermögenswirksame Leistungen. Hat ein Depot belegt vermögenswirksame Leistungen, steht seine Note 0,5 Punkte höher, angezeigt höchstens 5,0.");
   });
 
   it("zeigt die Tabelle des Zins-Checks mit caption, Spaltenköpfen und Zahlen aus den Daten, im Stand der Vergleichsseiten", () => {
     const c = zeige();
-    const tabelle = c.querySelector("table")!;
+    const tabelle = [...c.querySelectorAll("table")].find((x) => nb(x.querySelector("caption")?.textContent).startsWith("Konten und Depots in Deutschland"))!;
     expect(tabelle).not.toBeNull();
     expect(nb(tabelle.querySelector("caption")?.textContent)).toBe(`Konten und Depots in Deutschland, die sich ohne Zinsen nutzen lassen, Stand ${DATENSTAND}`);
     expect([...tabelle.querySelectorAll('th[scope="col"]')].map((t) => nb(t.textContent))).toEqual(["Vergleich", "Geprüft", "Ohne Zinsen nutzbar", "Offen", "Zinsen gehen nicht aus"]);
@@ -106,9 +110,9 @@ describe("Methodik-Seite: unabhängig (Regel 20)", () => {
     expect(geschaeft.geprueft).toBe(geschaeftskontoAnzeige.length);
     expect(geschaeft.ohne).toBe(anzahlOhneZinsen(geschaeftskontoAnzeige));
     for (const z of ZINS_CHECK) expect(z.ohne + z.offen + z.nichtAus, z.name).toBe(z.geprueft);
-    // Die Seiten sagen am 07.12.2026: 51 von 57 Girokonten und 39 von 70 Depots ohne Zinsen nutzbar, bei 11 Depots gehen die Zinsen nicht aus.
+    // Die Seiten sagen seit Release 2 (08.12.2026, ohne Trading 212): 51 von 57 Girokonten und 38 von 69 Depots ohne Zinsen nutzbar, bei 11 Depots gehen die Zinsen nicht aus.
     expect([giro.ohne, giro.geprueft]).toEqual([51, 57]);
-    expect([depot.ohne, depot.geprueft, depot.nichtAus]).toEqual([39, 70, 11]);
+    expect([depot.ohne, depot.geprueft, depot.nichtAus]).toEqual([38, 69, 11]);
   });
 
   it("zeigt den Stand der Methodik", () => {

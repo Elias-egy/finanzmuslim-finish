@@ -692,10 +692,12 @@ describe("Ergebnis Depot", () => {
     expect(e.vergleichTitel).toBeUndefined();
   });
 
-  it("flatex nennt den Kreditrahmen, Smartbroker+ hat keine Pflicht, auch auf dem Depot-Weg", () => {
-    expect(depot(ohne("halal")).pflicht).toMatch(/Kreditrahmen/);
+  // VG27 (flatex-Mail 03.12.2026, Elias VG26-02): flatex richtet keinen Kredit mehr automatisch ein; die Pflicht nennt nur noch Depotgebühr und Risikohinweis.
+  it("flatex nennt Depotgebühr und Risiko, keinen Kreditrahmen mehr, Smartbroker+ hat keine Pflicht, auch auf dem Depot-Weg", () => {
+    expect(depot(ohne("halal")).pflicht).toMatch(/^Depotgebühr .*Verlustrisiken/);
+    expect(depot(ohne("halal")).pflicht).not.toMatch(/Kreditrahmen/);
     expect(depot(ohne("kosten")).pflicht).toBeUndefined();
-    expect(depot(mit("trade-republic-depot", "halal")).pflicht).toMatch(/Kreditrahmen/);
+    expect(depot(mit("trade-republic-depot", "halal")).pflicht).not.toMatch(/Kreditrahmen/);
   });
 
   it("vorteile: das gewählte Thema steht zuerst, höchstens vier, keine Doppelten, nur Werte aus dem Vergleich (RN10-07)", () => {
@@ -976,13 +978,13 @@ describe("Depot-Vergleich bei bestehendem Depot wie beim Konto (RN17, Elias RN16
   });
 });
 
-describe("Trading 212 und Scalable: Depot passt schon, das Match daneben (RN18-05, seit Regel 20 aus Formel und Antworten statt fest flatex)", () => {
+describe("Scalable: Depot passt schon, das Match daneben (RN18-05, seit Regel 20 aus Formel und Antworten statt fest flatex); Trading 212 nicht mehr (Release 2)", () => {
   const eingabe = (id: string, praef: "halal" | "kosten", anlage: Antworten["anlage"]): Antworten => ({ art: "depot", hatDepot: "ja", depotHeute: heuteDepot(id), praef, anlage, betrag: "50bis200" });
   const mit = (id: string, praef: "halal" | "kosten", anlage: Antworten["anlage"]) => depot(eingabe(id, praef, anlage));
 
   it("oben „passt schon“ mit der eigenen Passung: entweder ist das Depot schon das Match, oder das Match steht mit der Order als Preis daneben, kein „Passt auch gut“", () => {
     let bleiben = 0;
-    for (const id of ["trading-212-depot", "scalable-capital-free-broker"])
+    for (const id of ["scalable-capital-free-broker"])
       for (const praef of ["halal", "kosten"] as const)
         for (const anlage of ["etf", "aktien", "gold"] as const) {
           const e = mit(id, praef, anlage);
@@ -1014,8 +1016,23 @@ describe("Trading 212 und Scalable: Depot passt schon, das Match daneben (RN18-0
     expect(matchSatz(depot(eingabe("scalable-capital-free-broker", "halal", "etf")), {})).toMatch(/^Du kannst bleiben\./);
   });
 
-  it("der Ladescreen sucht keinen Ersatz, er vergleicht", () => {
-    expect(ladenTexte({ art: "depot", hatDepot: "ja", depotHeute: heuteDepot("trading-212-depot") }).titel).toBe("Trading 212 wird mit 35 Depots verglichen");
+  it("Trading 212 steht nicht im Depot-Vergleich Deutschland: kein „passt schon“, es wird wie jedes andere Depot behandelt (Prüfung SEO116 S5)", () => {
+    expect(depotAnzeige.some((a) => a.id === "trading-212-depot")).toBe(false);
+    for (const praef of ["halal", "kosten"] as const)
+      for (const anlage of ["etf", "aktien", "gold"] as const) {
+        const e = mit("trading-212-depot", praef, anlage);
+        expect(e.bleiben, `${praef} ${anlage}`).toBeUndefined();
+        expect(e.ueberschrift, `${praef} ${anlage}`).not.toMatch(/passt schon/);
+      }
+    expect(ladenTexte({ art: "depot", hatDepot: "ja", depotHeute: heuteDepot("trading-212-depot") }).titel).toBe("Passender Ersatz für Trading 212 wird gesucht");
+  });
+
+  it("der Ladescreen sucht keinen Ersatz, er vergleicht, mit der Zahl der Depots aus dem Depot-Vergleich", () => {
+    const n = depotAnzeige.length;
+    expect(n).toBe(69);
+    const l = ladenTexte({ art: "depot", hatDepot: "ja", depotHeute: heuteDepot("scalable-capital-free-broker") });
+    expect(l.titel).toBe(`Scalable Capital wird mit ${n} Depots verglichen`);
+    expect(l.zaehlerMax).toBe(n);
     expect(ladenTexte({ art: "depot", hatDepot: "ja", depotHeute: heuteDepot("comdirect-depot") }).titel).toBe("Passender Ersatz für comdirect wird gesucht");
   });
 
@@ -1038,8 +1055,9 @@ describe("Regel 20 (Variante A): Der Check wählt nicht nach Partnerlink", () =>
   });
 
   it("ein Depot ohne Partnerlink kann Match sein und bekommt den normalen Link zur Website, kein /out/", () => {
+    // Seit Release 2 (08.12.2026) steht Trading 212 nicht mehr im Vergleich; die ersten sieben der Formel haben dann alle einen Partnerlink, die Schleife läuft
+    // leer. Der Weg ohne Partnerlink ist in normalerLink.test.tsx und unabhaengig.test.ts geprüft.
     const ohneLink = alle.filter((a) => !depotPaar(a)[0].partner);
-    expect(ohneLink.length).toBeGreaterThan(0);
     for (const a of ohneLink) {
       const o = depotPaar(a)[0];
       expect(depotAnzeige.find((x) => x.id === o.karte.id)?.link).toBeFalsy();
@@ -1064,6 +1082,6 @@ describe("Regel 20 (Variante A): Der Check wählt nicht nach Partnerlink", () =>
       expect(depotPaar({ ...a, betrag: "unter50" })[0].karte.id).toBe(depotPaar({ ...a, betrag: "ueber200" })[0].karte.id);
       expect(depotPaar({ ...a, hatDepot: "ja" })[0].karte.id).toBe(depotPaar(a)[0].karte.id);
     }
-    expect(formel[0]).toBe("s-broker-direkt-depot");
+    expect(formel[0]).toBe("s-broker-direkt-depot"); // seit Release 2 (08.12.2026): genaue Note nach Elias' Gewichten
   });
 });

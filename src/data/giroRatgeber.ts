@@ -295,3 +295,117 @@ export const giroFragen = (): Array<{ frage: string; antwort: string }> => {
   // Girokonto?“ (stehen als Abschnitte im Ratgeber) fielen weg.
   return f;
 };
+
+/* ------------------------------------------------------------------------------------------------ Fragen zu einzelnen Banken (SEO116) */
+
+/**
+ * SEO116 (08.12.2026), Lücke 1 aus Vault data/seo/seo116/dm-themen.md (ca. 88 Gespräche in DMs und Kommentaren: „Was ist mit Targobank, Volksbank, ING, C24 …?“).
+ * Je Bank eine Frage als H3 im Girokonto-Vergleich, der erste Satz ist die Antwort. Alles aus denselben Daten wie die Tabelle (Platz, Zins-Satz, Dispo, Kontoführung);
+ * Banken ohne Konto im Vergleich (Sparda, andere Volksbanken und Sparkassen) stehen nicht da (fakten.md „Darf der Lauf nie behaupten“). Die KT Bank fehlt bewusst: Ihre Frage
+ * hat eine eigene Seite (/blog/islamische-bank-deutschland); Trade Republic auch: „Trade Republic Zinsen deaktivieren“ ist das Hauptwort von /blog/trade-republic-halal.
+ * Kein Halal-Urteil: „ohne Zinsen nutzbar“ ist das Merkmal des Vergleichs.
+ */
+export type BankFrage = { id: string; bank: string; frage: string; antwort: string[]; konto: RohAnbieter };
+
+/** Bank, wie Leute sie nennen, und wie sie im Vergleich heißt (Muster auf `name`). */
+const BANKEN: { id: string; bank: string; muster: RegExp; artikel: "die" | ""; dativ?: string }[] = [
+  { id: "targobank", bank: "Targobank", muster: /^Targobank$/, artikel: "die" },
+  { id: "volksbank", bank: "Volksbank", muster: /Volksbank/, artikel: "die" },
+  { id: "sparkasse", bank: "Sparkasse", muster: /Sparkasse/, artikel: "die" },
+  { id: "ing", bank: "ING", muster: /^ING$/, artikel: "die" },
+  { id: "commerzbank", bank: "Commerzbank", muster: /^Commerzbank$/, artikel: "die" },
+  { id: "deutsche-bank", bank: "Deutsche Bank", muster: /^Deutsche Bank$/, artikel: "die", dativ: "Deutschen Bank" },
+  { id: "revolut", bank: "Revolut", muster: /^Revolut$/, artikel: "" },
+  { id: "c24", bank: "C24", muster: /^C24$/, artikel: "" },
+  { id: "openbank", bank: "Openbank", muster: /^Openbank$/, artikel: "die" },
+];
+
+const PREIS = /^(\d+(?:,\d+)?) ?€$/;
+/** „4,90 €“ im Monat wird „58,80 €“ im Jahr; nur bei einem festen Preis ohne Bedingung. */
+const jahrespreis = (a: RohAnbieter): string | null => {
+  const m = PREIS.exec(kontofuehrung(a).trim());
+  if (!m) return null;
+  const n = Number(m[1].replace(",", ".")) * 12;
+  return `${n.toFixed(2).replace(".", ",").replace(",00", "")} €`;
+};
+const platzIn = (a: RohAnbieter) => giroReihe.findIndex((x) => x.id === a.id) + 1;
+const abgeratenIds = new Set(giroAbgeraten.map((x) => x.anbieter.id));
+
+export const giroBankFragen = (): BankFrage[] =>
+  BANKEN.flatMap((b): BankFrage[] => {
+    const konten = giroReihe.filter((a) => b.muster.test(a.name));
+    if (konten.length === 0) return [];
+    const a = konten[0];
+    const frage = `Kann ich ${b.artikel ? `${b.artikel} ${b.bank}` : b.bank} als Muslim ohne Zinsen nutzen?`;
+    /** „bei der Targobank“, „bei Revolut“, „bei der Berliner Volksbank“ */
+    const bei = `bei ${b.artikel === "die" ? "der " : ""}${b.dativ && a.name === b.bank ? b.dativ : a.name}`;
+    const kontoText = (k: RohAnbieter) => (/konto$/i.test(k.produkt ?? "") ? `das ${k.produkt}` : `das Konto ${k.produkt}`);
+    if (abgeratenIds.has(a.id) || a.werte.zinsfreiAbStart === "schlecht") {
+      const produkte = konten.map((k) => k.produkt).filter(Boolean);
+      return [
+        {
+          id: `bank-${b.id}`,
+          bank: b.bank,
+          frage,
+          konto: a,
+          antwort: [
+            produkte.length > 1
+              ? `Nein. Bei den Konten ${produkte.slice(0, -1).join(", ")} und ${produkte[produkte.length - 1]} von ${a.name} bekommst du Zinsen auf dein Guthaben und kannst sie nicht abschalten.`
+              : `Nein. ${bei.charAt(0).toUpperCase()}${bei.slice(1)} bekommst du Zinsen auf dein Guthaben und kannst sie nicht abschalten.`,
+            `Darum ${konten.length > 1 ? "stehen diese Girokonten" : "steht das Girokonto"} in unserem Vergleich ganz hinten, unter „Diese Girokonten empfehlen wir nicht“.`,
+          ],
+        },
+      ];
+    }
+    const zins = zinsHinweis("girokonto", a);
+    if (a.werte.zinsfreiAbStart !== "gut" || !zins) return [];
+    const preis = kontofuehrung(a);
+    const jahr = jahrespreis(a);
+    const dispo =
+      a.werte.keinDispoAbStart === "gut"
+        ? "Ein Dispo wird dir nach der Eröffnung nicht eingeräumt."
+        : a.werte.keinDispoAbStart === "teils"
+          ? "Den Dispo räumt dir die Bank ab Start ein, du kannst ihn abschalten."
+          : "";
+    const einzige = a.name !== b.bank ? ` Von den ${b.bank === "Volksbank" ? "Volksbanken" : "Sparkassen"} steht nur sie in unserem Vergleich.` : "";
+    return [
+      {
+        id: `bank-${b.id}`,
+        bank: b.bank,
+        frage,
+        konto: a,
+        antwort: [
+          `Ja, ${bei} kannst du ${kontoText(a)} ohne Zinsen nutzen. In unserem Vergleich liegt es auf Platz ${platzIn(a)} von ${giroAnzahl}.${einzige}`,
+          zins,
+          [dispo, preis ? (jahr ? `Die Kontoführung kostet ${preis} im Monat${/^0/.test(preis) ? "" : `, also ${jahr} im Jahr`}.` : `Die Kontoführung kostet ${preis.replace(/ ab /, " im Monat ab ")}.`) : ""].filter(Boolean).join(" "),
+        ].filter(Boolean),
+      },
+    ];
+  });
+
+/**
+ * SEO116 (08.12.2026, Lücke 10 aus Vault data/seo/seo116/dm-themen.md: „guthabenkonto“ 720, „konto trotz schufa“ 590 Suchen; Auftrag SEO116 Punkt 5).
+ * Als Frage-H3 im Abschnitt „Girokonto trotz Schufa-Eintrag“, nicht in der FAQ: Die FAQ der Vergleiche hat höchstens 10 Fragen (SEO86/VG22, Tests
+ * doppelteFragenSeo112, beschreibungsBlock, vergleichTitelZielwort), und die Girokonto-Seite hat genau 10. Antworten nur aus den Gesetzen, die der Abschnitt schon nennt
+ * (gelesen 01.12.2026): https://www.gesetze-im-internet.de/zkg/__31.html (Pflicht zum Basiskonto, Angebot spätestens zehn Geschäftstage nach dem Antrag),
+ * https://www.gesetze-im-internet.de/zkg/__34.html (Ablehnung nur aus den Gründen der §§ 35 bis 37, dort kein Schufa-Grund), https://www.gesetze-im-internet.de/zkg/__38.html
+ * („Zahlungsdienste ohne Kreditgeschäft“), https://www.gesetze-im-internet.de/zpo/__850k.html (Pfändungsschutzkonto nur auf Guthabenbasis). Die Zahl ohne Dispo aus den Daten.
+ */
+export const giroSchufaFragen = (): { id: string; frage: string; antwort: string[] }[] => [
+  {
+    id: "girokonto-trotz-schufa",
+    frage: "Bekomme ich ein Girokonto trotz Schufa-Eintrag?",
+    antwort: [
+      "Ja, ein Basiskonto. Jede Bank, die Girokonten für Privatkunden anbietet, muss es dir eröffnen, und ein schlechter Schufa-Eintrag ist nach dem Zahlungskontengesetz kein Grund, es abzulehnen.",
+    ],
+  },
+  {
+    id: "guthabenkonto",
+    frage: "Was ist ein Guthabenkonto?",
+    antwort: [
+      "Ein Guthabenkonto ist ein Girokonto ohne Dispo: Du gibst nur aus, was auf dem Konto liegt.",
+      "So ein Konto ist das Basiskonto, das Gesetz beschreibt es als Konto ohne Kreditgeschäft. Auch ein Pfändungsschutzkonto läuft nur auf Guthabenbasis.",
+      `Willst du von Anfang an keinen Dispo: Bei ${giroOhneDispo} der ${giroAnzahl} Girokonten in unserem Vergleich wird dir nach der Eröffnung keiner eingeräumt.`,
+    ],
+  },
+];

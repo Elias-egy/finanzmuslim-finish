@@ -123,9 +123,9 @@ describe("Länderseite ohne Liste (DACH1)", () => {
     zeige("/at/vergleich/depot", <VergleichDepot />);
     const beschreibung = document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
     // VG7 (25.11.2026): Scalable ist mit dem Zinsbeleg für Österreich wieder im Depot, also 6. VG8-01 (25.11.2026): dazu Trading 212, Bitpanda, N26, Erste Bank, Bank Direkt und Börse Live (offen ist nicht draußen), also 12.
-    // VG16 (30.11.2026): DADAT zurück, also 13.
+    // VG16 (30.11.2026): DADAT zurück, also 13; seit SEO117 ohne Trading 212, also 12.
     // VG22 (SEO99): Die Beschreibung beginnt mit dem Hauptwort „Depot Vergleich Österreich 2026 für Muslime“ und zählt die Broker der Länderliste.
-    expect(beschreibung).toContain("Depot Vergleich Österreich 2026 für Muslime: 13 Broker geprüft");
+    expect(beschreibung).toContain("Depot Vergleich Österreich 2026 für Muslime: 12 Broker geprüft");
     expect(beschreibung).not.toContain("38");
     expect(beschreibung).not.toContain("Kredit ab Start");
   });
@@ -245,7 +245,8 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
         .filter((a) => !a.closest('nav[aria-label="Land wählen"]') && !a.closest("[data-land-zeile]"))
         .map((a) => a.getAttribute("href") ?? "");
       for (const l of links) {
-        expect(l, pfad).not.toMatch(/^\/(blog|halal-anlagen|check|vergleiche\/methodik)/);
+        // SEO117-11 (Elias 08.12.2026: „Methodik … klar angegeben bei jedem Vergleich“): der Link auf /vergleiche/methodik ist erlaubt.
+        expect(l, pfad).not.toMatch(/^\/(blog|halal-anlagen|check)/);
         expect(l, pfad).not.toMatch(/^\/vergleich\//);
       }
       expect(container.textContent, pfad).not.toContain("Dispo");

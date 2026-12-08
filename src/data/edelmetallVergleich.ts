@@ -90,8 +90,16 @@ const anzahl = (a: RohAnbieter, isins: string[]) => {
   return `${mindestens ? "mind. " : ""}${n} von ${isins.length}`;
 };
 
+/**
+ * Nicht im Edelmetall-Vergleich Deutschland (Elias, 08.12.2026, SEO116-05, wörtlich: „Auch dort raus (Empfohlen)“, Vault
+ * raw/2026-12-08-elias-seo116-05-edelmetall-raus-quellen-anbieter.md; Grund wie im Depot-Vergleich: „Die haben mir voll oft nicht geantwortet zu Infos
+ * und so … dann bewerte ich die einfach gar nicht.“, raw/2026-12-08-elias-seo115-16-methodik-entscheidung-sbroker-flatex-vl.md).
+ * Österreich und die Daten selbst bleiben unverändert.
+ */
+export const AUS_DEM_EDELMETALL_VERGLEICH: readonly string[] = ["trading-212-depot"];
+
 export const edelmetallVergleich: RohAnbieter[] = brokerVergleich
-  .filter((a) => !a.abgeraten && a.werte.zinsfreiAbStart !== "schlecht" && (a.halalAnlagenPunkte?.halalEdelmetalle ?? 0) > 0)
+  .filter((a) => !AUS_DEM_EDELMETALL_VERGLEICH.includes(a.id) && !a.abgeraten && a.werte.zinsfreiAbStart !== "schlecht" && (a.halalAnlagenPunkte?.halalEdelmetalle ?? 0) > 0)
   .map((a) => ({
     ...a,
     werte: { ...a.werte, royalMint: belegt(a, ROYAL_MINT) ? "ja" : "noch nicht geprüft", gold: anzahl(a, GOLD_ISINS), silber: anzahl(a, SILBER_ISINS) },

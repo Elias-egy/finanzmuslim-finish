@@ -114,6 +114,23 @@ const AufrufLink = ({
       </a>
     );
   }
+  // Regel 20 (07.12.2026): Platz 1 ohne Partnerlink führt normal auf die Seite des Anbieters, ohne Stern, ohne „sponsored“, im neuen Tab.
+  if (/^https?:\/\//i.test(ziel)) {
+    return (
+      <a
+        href={ziel}
+        target="_blank"
+        rel="nofollow noopener noreferrer"
+        aria-label={ariaLabel}
+        className={className}
+        data-aufruf-fassung={mess.fassung}
+        data-aufruf-platz={mess.platz}
+        onClick={() => ereignis("blog_aufruf_klick", { fassung: mess.fassung, beitrag: pathname, platz: mess.platz, ziel })}
+      >
+        {children}
+      </a>
+    );
+  }
   return (
     <Link
       to={ziel}

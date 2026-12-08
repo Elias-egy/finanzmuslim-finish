@@ -1,10 +1,10 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import TradeRepublicHalal, { ALTERNATIVEN, DATEN_AUSSAGEN, META, TITEL, TITLE_TAG, TR_ETFS, TR_PLATZ, TR_ZINS_QUELLE } from "./TradeRepublicHalal";
+import TradeRepublicHalal, { DATEN_AUSSAGEN, META, TITEL, TITLE_TAG, TR_ETFS, TR_PLATZ, TR_ZINS_QUELLE } from "./TradeRepublicHalal";
 import { nbsp, pruefeAufrufe, pruefeBilderUndLinks, pruefeKopf, pruefeText } from "./musterPruefung";
-import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, depotReihe, tradeRepublic } from "@/data/depotRatgeber";
-import { kreditSache, zinsHinweis } from "@/data/zinsHinweise";
+import { DEPOT_HALAL_SATZ, anzahl, tradeRepublic } from "@/data/depotRatgeber";
+import { beitragName } from "@/data/wissenBeitraege";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 
 /** SEO103 Nacht: Muster „Erfahrung“ C5 nach ENDSYSTEM.md 2.4. */
@@ -43,7 +43,7 @@ describe("/blog/trade-republic-halal", () => {
     expect(TITLE_TAG).not.toMatch(/2026/);
     expect(TITEL.startsWith("Trade Republic Zinsen deaktivieren")).toBe(true);
     expect(c.querySelector('[data-vorlage="beitragstext"] p')!.textContent!.startsWith("Trade Republic Zinsen deaktivieren:")).toBe(true);
-    pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "07.12.2026" });
+    pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "08.12.2026" });
     // SEO104: das Erfahrungsbild, EIN Querformat-Bild aus einer Datei (Elias SEO103-04), Teilen-Bild dasselbe
     const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-foto"]')!;
     expect(bild.getAttribute("src")).toBe("/bilder/blog/trade-republic-halal/titelbild.jpg");
@@ -74,9 +74,7 @@ describe("/blog/trade-republic-halal", () => {
       "Was bekommst du bei Trade Republic?",
       "Wie kannst du bei Trade Republic die Zinsen deaktivieren?",
       "Ist Trade Republic halal?",
-      "Gibt es eine Trade Republic Alternative mit mehr Halal ETFs?",
-      "Welche Trade Republic Alternative passt zu dir?",
-      "Was ist eine gute Trade Republic Alternative für Muslime?",
+      "Wo bekommst du mehr Halal ETFs?",
       "Fazit",
       "Häufige Fragen zu Trade Republic und halal",
       "Quellen",
@@ -93,8 +91,8 @@ describe("/blog/trade-republic-halal", () => {
     expect(c.querySelector('[data-vorlage="aufruf-block"]')!.textContent).not.toContain("steht bei uns auf Platz");
     expect(c.querySelector('[data-vorlage="beitragstext"]')!.textContent).toContain(`liegt Trade Republic auf Platz ${TR_PLATZ} von`);
     for (const href of ["/blog/halal-etf", "/blog/halal-investieren", "/vergleich/depot"]) expect(c.querySelector(`a[href="${href}"]`), href).not.toBeNull();
-    // B1: die zusammengelegte Seite verlinkt die alte Adresse nicht mehr
-    expect(c.querySelector('a[href="/blog/trade-republic-alternative"]')).toBeNull();
+    // SEO116: die Alternativen stehen auf der eigenen Seite, von hier verlinkt
+    expect(c.querySelector('a[href="/blog/trade-republic-alternative"]')).not.toBeNull();
   });
 
   it("B1 Antwort zuerst: der erste Absatz nennt Trade Republic, eine Zahl und verlinkt den Beleg der Zinsseite von Trade Republic", () => {
@@ -104,22 +102,6 @@ describe("/blog/trade-republic-halal", () => {
     expect(p.textContent).toMatch(/\d/);
     expect(TR_ZINS_QUELLE).toMatch(/^https:\/\/traderepublic\.com\//);
     expect(p.querySelector("a")!.getAttribute("href")).toBe(TR_ZINS_QUELLE);
-  });
-
-  it("B1 Trade Republic Alternative: Tabelle der sechs Depots vor Trade Republic, die KI-Frage endet mit „?“ und der erste Satz danach ist kürzer als 300 Zeichen", () => {
-    const c = zeige();
-    expect(ALTERNATIVEN.length).toBe(6);
-    const zeilen = [...c.querySelectorAll('[data-liste="tr-alternativen"] tbody tr')];
-    expect(zeilen.map((z) => z.querySelector("th")!.textContent)).toEqual(ALTERNATIVEN.map((a) => a.name));
-    const alt = c.querySelector('[data-liste="tr-alternativen"]')!;
-    expect([...alt.querySelectorAll("thead th")].map((th) => nbsp(th.textContent))).toEqual(["Depot", "Halal ETFs und Fonds", "Order"]);
-    expect([...alt.querySelectorAll("th, td")].filter((x) => /Platz/.test(nbsp(x.textContent)))).toEqual([]);
-    expect(nbsp(alt.querySelector("figure")!.textContent)).toContain("Stand 06.12.2026");
-    const ki = c.querySelector("h2#gute-trade-republic-alternative")!;
-    expect(ki.textContent!.endsWith("?")).toBe(true);
-    const satz = ki.closest("section")!.querySelector("p")!.textContent!.split(/(?<=\.)\s/)[0];
-    expect(satz.length).toBeLessThan(300);
-    expect(satz).toContain("Trade Republic Alternative");
   });
 
   // SEO107 Z04: ki_fragen der Bauliste als Frage, Antwort im ersten Satz unter 300 Zeichen, Anfang der Seite wortgleich das Hauptwort
@@ -138,84 +120,32 @@ describe("/blog/trade-republic-halal", () => {
     expect(erster.textContent!.length).toBeLessThan(300);
   });
 
-  // B3 (Prüfung 8, M2): was die alte Seite /blog/trade-republic-alternative hatte, zurück in der Bauart der Bestenlisten, alles aus den Daten
-  it("B3 M2: je Alternative ein Eintrag mit Partnerlink aus den Daten (Trading 212 ohne Partner zum Depot-Vergleich), dem Zins-Satz aus den Daten und den flatex-Auflagen", () => {
+  // SEO116: Abgrenzung zu /blog/trade-republic-alternative (Hauptwort „trade republic alternative“, 1.600 Suchen): hier keine Liste, keine H2 mit dem Hauptwort der anderen Seite
+  it("SEO116: keine Liste der Alternativen und keine H2 mit „Trade Republic Alternative“, der Abschnitt „Wo bekommst du mehr Halal ETFs?“ führt mit dem Titel der Seite dorthin", () => {
     const c = zeige();
-    const artikel = [...c.querySelectorAll('[data-vorlage="beitragstext"] article[data-vorlage="eintrag"]')];
-    expect(artikel.length).toBe(ALTERNATIVEN.length);
-    ALTERNATIVEN.forEach((a, i) => {
-      const t = nbsp(artikel[i].textContent);
-      expect(artikel[i].querySelector("h3")!.textContent).toBe(`${String(i + 1).padStart(2, "0")}. ${a.name}`);
-      // was dort mit Zinsen ist und was du einstellst: der Satz aus den Daten (zinsHinweise.ts, Beleg des Anbieters in quellen.zinsfreiAbStart)
-      const zins = zinsHinweis("depot", a);
-      expect(zins, a.id).toBeTruthy();
-      expect(t, a.id).toContain(zins!);
-      if (a.werte.kreditAbStart === "teils" && kreditSache(a)) expect(t, a.id).toContain(kreditSache(a)!);
-      expect(t, a.id).toContain(`Platz ${depotReihe.findIndex((x) => x.id === a.id) + 1} von ${depotAnzahl}`);
-      const name = artikel[i].querySelector("p a")!;
-      if (a.link) {
-        expect(name.getAttribute("href"), a.id).toBe(a.link);
-        expect(name.getAttribute("rel"), a.id).toBe("sponsored nofollow");
-        expect(name.textContent, a.id).toBe(`${a.name}*`);
-      } else {
-        expect(name.getAttribute("href"), a.id).toBe("/vergleich/depot");
-      }
-    });
-    // flatex (financeAds, 30.11.2026): kein „am besten für“, Pflicht-Fußnoten, Risikohinweis am Link in Textgröße, nur einmal
-    const flatex = artikel.find((a) => a.querySelector("h3")!.textContent!.includes("flatex"));
-    if (flatex) {
-      const f = nbsp(flatex.textContent);
-      expect(f).toMatch(/Was Muslime an flatex mögen könnten:/);
-      expect(f).not.toMatch(/Am besten für/);
-      expect(f).toContain("exkl. Verwahrgebühr für Xetra-Gold, ADRs, GDRs");
-      expect(f).toContain("zzgl. marktüblicher Spreads, Zuwendungen und Produktkosten");
-      const link = flatex.querySelector('a[href="/out/flatex"]')!;
-      expect(link.closest("p")!.querySelector("[data-flatex-risiko]")!.textContent).toBe("Investieren birgt Verlustrisiken.");
-      expect(c.querySelectorAll("[data-flatex-risiko]").length).toBe(1);
-    }
-    // die Tabelle springt zu den Einträgen
-    const zeilen = [...c.querySelectorAll('[data-liste="tr-alternativen"] tbody tr th a')];
-    expect(zeilen.map((z) => z.getAttribute("href"))).toEqual(artikel.map((a) => `#${a.id}`));
-    // kein Kleingedrucktes „ab 500 €: 0 €“ in Tabelle und Einträgen
-    expect(nbsp(c.querySelector('[data-vorlage="beitragstext"]')!.textContent)).not.toMatch(/ab [\d.]+ ?€: ?0/);
+    expect(c.querySelectorAll('article[data-vorlage="eintrag"]').length).toBe(0);
+    expect(c.querySelector('[data-liste="tr-alternativen"]')).toBeNull();
+    for (const h of c.querySelectorAll("h2, h3")) expect(h.textContent, h.textContent ?? "").not.toMatch(/Trade Republic Alternative|Apps wie Trade Republic/);
+    const mehr = c.querySelector("h2#mehr-halal-etfs")!.closest("section")!;
+    const link = mehr.querySelector('a[href="/blog/trade-republic-alternative"]')!;
+    expect(link.textContent).toBe(beitragName("/blog/trade-republic-alternative"));
+    expect(mehr.querySelector('a[href="/vergleich/depot"]')).not.toBeNull();
+    expect(nbsp(mehr.textContent)).not.toMatch(/Trading 212/);
+    const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
+      .flatMap((x) => [JSON.parse(x.textContent ?? "null")].flat())
+      .flatMap((x) => (x && x["@graph"] ? x["@graph"] : [x]));
+    expect(knoten.find((x: { "@type": string }) => x?.["@type"] === "ItemList")).toBeUndefined();
+    const fragen = [...c.querySelectorAll("h3")].map((h) => h.textContent);
+    expect(fragen).not.toContain("Zahlt eine Trade Republic Alternative Zinsen?");
+    expect(fragen).not.toContain("Kann ich Trade Republic behalten und ein zweites Depot eröffnen?");
   });
 
-  it("B3 M2: der Depot-Vergleich ist nach der Antwort im Einstieg, in der Mitte der Liste, in der Antwort auf die KI-Frage und im Fazit verlinkt", () => {
+  it("Einstieg und Fazit führen in den Depot-Vergleich", () => {
     const c = zeige();
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     const absaetze = [...text.querySelectorAll(":scope p")];
-    // Einstieg: der zweite Absatz mit Elias' freigegebenem Satz
     expect(nbsp(absaetze[1].textContent)).toContain("Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im Halal Depot Vergleich.");
     expect(absaetze[1].querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
-    expect(nbsp(absaetze[1].textContent)).not.toContain("Hier steht, was das für dich heißt");
-    // Mitte: Satz-Aufruf nach dem dritten Eintrag
-    const satz = text.querySelector('[data-vorlage="aufruf-satz"]')!;
-    expect(satz.querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
-    expect(satz.closest("section")!.querySelector("h2")!.id).toBe("trade-republic-alternative");
-    // KI-Frage und Fazit
-    for (const id of ["gute-trade-republic-alternative", "fazit"]) {
-      expect(c.querySelector(`h2#${id}`)!.closest("section")!.querySelector('a[href="/vergleich/depot"]'), id).not.toBeNull();
-    }
-    // keine gestrichene Aufruf-Bauart
-    expect(nbsp(text.textContent)).not.toMatch(/Den ganzen Vergleich findest du|zeigt der Vergleich|findest du unter/);
-  });
-
-  it("B3 M2: „Welche Trade Republic Alternative passt zu dir?“, Apps und zwei Fragen der alten Seite, Aussagen aus den Daten, ItemList im Schema", () => {
-    const c = zeige();
-    const welche = nbsp(c.querySelector("h2#welche-alternative-passt")!.closest("section")!.textContent);
-    expect(welche).toMatch(/Du willst möglichst viele Halal ETFs: \S/);
-    expect(welche).toMatch(/Du willst die kleinste Order: Bei .* kostet sie [\d,]+ €/);
-    expect(welche).toContain("Du willst auch Sukuk:");
-    expect(c.querySelector("h3#apps-wie-trade-republic")).not.toBeNull();
-    const fragen = [...c.querySelectorAll("h3")].map((h) => h.textContent);
-    expect(fragen).toContain("Zahlt eine Trade Republic Alternative Zinsen?");
-    expect(fragen).toContain("Kann ich Trade Republic behalten und ein zweites Depot eröffnen?");
-    expect(nbsp(c.textContent)).not.toMatch(/Depotübertrag/);
-    // Seo.tsx schreibt das Schema als Liste mit einem @graph-Objekt (Skill seo-beitrag, SEO68)
-    const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
-      .flatMap((s) => [JSON.parse(s.textContent ?? "null")].flat())
-      .flatMap((x) => (x && x["@graph"] ? x["@graph"] : [x]));
-    const liste = knoten.find((x: { "@type": string }) => x?.["@type"] === "ItemList");
-    expect(liste.itemListElement.map((x: { name: string }) => x.name)).toEqual(ALTERNATIVEN.map((a) => a.name));
+    expect(c.querySelector("h2#fazit")!.closest("section")!.querySelector('a[href="/vergleich/depot"]')).not.toBeNull();
   });
 });
