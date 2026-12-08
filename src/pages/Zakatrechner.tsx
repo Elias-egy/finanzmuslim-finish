@@ -132,6 +132,8 @@ const NisabWerte = () => (
  */
 const QUELLE_GOLD = "https://finance.yahoo.com/quote/GC%3DF/";
 const QUELLE_SILBER = "https://finance.yahoo.com/quote/SI%3DF/";
+/* Prüfung R6 Teil B: Quelle der Schätzung „ein Viertel“ (National Zakat Foundation, „Zakat on shares“, gelesen 08.12.2026: „we recommend 25% of the market value as a suitable proxy“). */
+const QUELLE_NZF = "https://nzf.org.uk/knowledge/zakat-on-shares/";
 
 const UnterDemRechner = () => (
   <>
@@ -166,7 +168,8 @@ const UnterDemRechner = () => (
       </p>
       <p className="mt-3 text-[15px] leading-[24px] text-muted-foreground">
         0,025 sind die 2,5 Prozent. Der Depotanteil ist bei langfristig gehaltenen Anteilen ein Viertel
-        des Depotwerts, beim Handel der volle Wert. Das Viertel ist eine Schätzung der National Zakat Foundation aus Großbritannien.
+        des Depotwerts, beim Handel der volle Wert. Das Viertel ist eine Schätzung der{" "}
+        <ExternLink href={QUELLE_NZF}>National Zakat Foundation</ExternLink> aus Großbritannien.
       </p>
 
       <h3 className="mt-6 text-[17px] font-bold text-foreground">Ein Beispiel</h3>

@@ -204,6 +204,11 @@ const depotZeile = (isin: string) => {
 const MIT_DEPOT = GOLD.filter((a) => depots(a.isin) !== null);
 
 type Ton = "gruen" | "gelb" | "rot";
+/*
+ * Prüfung R6 Teil B (08.12.2026): Royal Mint „nach einem Jahr steuerfrei“ an allen Stellen mit der Bedingung der Urteile (Lieferanspruch und volle Deckung mit Gold,
+ * BFH VIII R 35/14 vom 12.05.2015, VIII R 7/17 vom 16.06.2020). Deckung: HANetf, Produktseite RMAU, gelesen 08.12.2026 per curl: „RMAU ist zu 100 % physisch durch
+ * LBMA-Barren (post-2019 good delivery) gedeckt. Anleger können physisches Gold nur bei der Royal Mint einlösen.“, „Privatanleger physische Barren und Münzen einlösen können“.
+ */
 const WEGE: { weg: string; marke: string; ton: Ton; wann: string; steuer: string; ziel: string }[] = [
   { weg: "Barren oder Münzen beim Händler", marke: "klar erlaubt", ton: "gruen", wann: "sofort, in deiner Hand", steuer: "steuerfrei nach 1 Jahr", ziel: H.regel.id },
   { weg: "Online beim Händler mit eigenem Bestand", marke: "geht mit Prüfung", ton: "gruen", wann: "bei Zahlung zugeordnet", steuer: "steuerfrei nach 1 Jahr", ziel: H.online.id },
@@ -212,7 +217,7 @@ const WEGE: { weg: string; marke: string; ton: Ton; wann: string; steuer: string
     marke: "zertifiziert",
     ton: "gruen",
     wann: "Barren im Tresor, bei Royal Mint auch lieferbar",
-    steuer: "Royal Mint steuerfrei nach 1 Jahr, sonst je nach Bedingungen",
+    steuer: "Royal Mint steuerfrei nach 1 Jahr (lieferbar, voll mit Gold gedeckt), sonst je nach Bedingungen",
     ziel: H.liste.id,
   },
   { weg: "Goldsparplan", marke: "je nach Vertrag", ton: "gelb", wann: "hängt am Vertrag", steuer: "hängt am Vertrag", ziel: H.sparplan.id },
@@ -243,7 +248,7 @@ export const FRAGEN: Frage[] = [
     frage: "Welcher Gold-ETC führt die Liste an?",
     antwort: [
       `Der Gold-ETC der Royal Mint von HANetf (ISIN ${ROYAL_MINT}) steht vorn. Ein Shariah-Zertifikat haben Royal Mint und Invesco, einen Prüfbericht des Al-Qalam-Panels die drei WisdomTree-ETCs.`,
-      "Vorn steht er, weil du dir das Gold als Barren oder Münzen ausliefern lassen kannst. Der Gewinn ist nach einem Jahr steuerfrei.",
+      "Vorn steht er, weil du dir das Gold als Barren oder Münzen ausliefern lassen kannst. Dieser Anspruch auf Lieferung und die volle Deckung mit Gold machen den Gewinn nach einem Jahr steuerfrei (Bundesfinanzhof, VIII R 35/14 und VIII R 7/17).",
       `Kaufen kannst du ihn unter anderem bei ${kaufbarBei(ROYAL_MINT).slice(0, 3).join(", ").replace(/, ([^,]*)$/, " und $1")}.`,
     ],
   },
@@ -560,7 +565,7 @@ const HalalGoldKaufen = () => (
               Warnsignal.
             </li>
             <li>
-              <strong>Der Gold-ETC der Royal Mint steht vorn.</strong> Du lässt dir Barren und Münzen ausliefern, er ist zertifiziert, und der Gewinn ist nach einem Jahr steuerfrei.
+              <strong>Der Gold-ETC der Royal Mint steht vorn.</strong> Du lässt dir Barren und Münzen ausliefern, er ist zertifiziert und voll mit Gold gedeckt. Mit diesem Lieferanspruch ist der Gewinn nach einem Jahr steuerfrei.
             </li>
             <li>
               <strong>Gold auf Raten fällt weg.</strong> Ebenso Gold-CFDs, Hebelprodukte und Altgold plus Zuzahlung gegen neues Gold.
@@ -787,7 +792,7 @@ const HalalGoldKaufen = () => (
               </Link>,
               `${a.kostenLabel} im Jahr, also ${euro(a.kosten * 100)} bei 10.000 €.${depots(a.isin) ? ` Bei ${depots(a.isin)} Depots zu haben.` : ""}`,
               a.isin === ROYAL_MINT
-                ? "Das Gold liegt im Tresor der Royal Mint in Wales und nicht bei einer Bank, Privatanleger können sich Barren und Münzen ausliefern lassen. Darum ist der Gewinn nach einem Jahr steuerfrei."
+                ? "Das Gold liegt im Tresor der Royal Mint in Wales, nicht bei einer Bank. Privatanleger lassen sich Barren und Münzen ausliefern. Mit diesem Lieferanspruch und voller Deckung in Gold ist der Gewinn nach einem Jahr steuerfrei."
                 : `Geprüft von ${pruefer(a.zertifizierer)}.`,
             ]}
             passtZu={PASST_ZU[a.isin] ?? "Wer einen Gold-ETC mit Zertifikat sucht."}

@@ -66,7 +66,6 @@ import {
   RENDITE_JAHR,
   RENDITE_JAHR_ABRUF,
   RENDITE_STAND,
-  scalableNurPrimeSatz,
   sparplanAnzahl,
   sparplanAuf,
   WELT_OHNE_FILTER,
@@ -344,8 +343,7 @@ const MATRIX_STAND = etfListe
   .sort((a, b) => a.split(".").reverse().join("").localeCompare(b.split(".").reverse().join("")))
   .at(-1)!;
 const TRADERS_PLACE_SPARPLAN = sparplanAuf("Traders Place");
-/** SEO117 Runde 6: Sparplan bei Scalable Capital nur für PRIME+ belegt, kenntlich unter Sparplan-Tabelle und Matrix (halalEtfListe.ts). */
-const SCALABLE_PRIME = scalableNurPrimeSatz(etfListe);
+/* Prüfung R6: kein Satz „Sparplan bei Scalable nur für PRIME+“ (Elias SEO42, 03.11.2026: „Das macht alles gar keinen Sinn. Das stimmt ja gar nicht.“; halalEtfListe.ts, Prüfung 6a). */
 
 
 /* ------------------------------------------------------------------ */
@@ -1050,7 +1048,6 @@ const HalalEtf = () => {
             />
           </div>
           <Fliesstext>
-            {SCALABLE_PRIME && SPARPLAN_ZEILEN.some((z) => z.a.name === "Scalable Capital") && <p data-scalable-prime>{SCALABLE_PRIME}</p>}
             <p>
               Alle Depots mit ihren Sparplan-Kosten: <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
             </p>
@@ -1099,11 +1096,6 @@ const HalalEtf = () => {
                 Bei Traders Place gibt es den Sparplan auf mindestens {TRADERS_PLACE_SPARPLAN - 1} der {zahlWort(etfListe.length)} ETFs, das habe ich im eigenen Depot gesehen. In der
                 Tabelle steht dort Kauf, bis jeder ETF einzeln belegt ist.
               </p>
-            </Fliesstext>
-          )}
-          {SCALABLE_PRIME && MATRIX_DEPOTS.includes("Scalable Capital") && (
-            <Fliesstext>
-              <p>{SCALABLE_PRIME}</p>
             </Fliesstext>
           )}
         </section>

@@ -352,14 +352,12 @@ export const anlageVon = (isin: string) => {
 };
 
 /**
- * SEO117 Runde 6 (Prüfung Runde 5 B, offener Punkt): Für Scalable Capital ist der Sparplan bei den meisten ETFs nur für den Tarif PRIME+ belegt
- * (Eintrag „Scalable PRIME+“ in `sparplanBei`), die Tabellen zählen ihn als Scalable Capital. Wer FREE nutzt, soll das sehen. PRIME+ kostet 4,99 € im Monat
- * (TARIF_MARKEN in vergleichKorrekturenDaten.ts, de.scalable.capital/prime-plus-broker). Der Satz steht nur, solange ein ETF der Liste den Sparplan nur bei PRIME+ hat.
+ * SEO117 Runde 6, Prüfung 6a: Der Satz „Sparplan bei Scalable nur für PRIME+“ steht nicht auf der Seite. Elias am 03.11.2026 (SEO42,
+ * raw/2026-11-03-elias-seo42-leser-profil-skill-tabelle-langweilig.md) zu „Sparplan bei. Nur Scalable Prime und sowas“: „Das macht alles gar keinen Sinn.
+ * Das stimmt ja gar nicht.“ Der Eintrag „Scalable PRIME+“ in `sparplanBei` ist der Name des Angebots bei justETF, kein Beleg, dass FREE den Sparplan nicht hat;
+ * Scalable nennt für alle Broker-Modelle 0 € je Sparplanausführung ab 1 € (de.scalable.capital/trading-gebuehren, 08.12.2026). Darum immer null.
  */
-export const scalableNurPrimeSatz = (liste: EtfEintrag[]): string | null =>
-  liste.some((e) => e.sparplanBei.includes("Scalable PRIME+") && !e.sparplanBei.includes("Scalable"))
-    ? "Bei Scalable Capital steht der Sparplan auf diese ETFs in unserer Quelle nur für PRIME+, den Tarif für 4,99 € im Monat. Für den kostenlosen FREE Broker haben wir ihn noch nicht je ETF gefunden."
-    : null;
+export const scalableNurPrimeSatz = (_liste: EtfEintrag[]): string | null => null;
 
 /** Sparplan-Depots ohne Doppelzählung: Scalable PRIME+ ist ein Tarif von Scalable und zählt nur, wenn Scalable selbst fehlt. */
 export const sparplanDepots = (e: EtfEintrag) =>

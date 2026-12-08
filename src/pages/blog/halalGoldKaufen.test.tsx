@@ -199,4 +199,20 @@ describe("/blog/halal-gold-kaufen", () => {
     expect(t).not.toMatch(/meist(en anderen Gold-ETCs greift die)? Abgeltungsteuer/);
     expect(t).not.toMatch(/\blaut\b/i);
   });
+
+  // Prüfung R6 Teil B (08.12.2026): Tabelle je Gold-ETC (Emittent, Lieferung nur bei Royal Mint belegt) und „steuerfrei“ beim Royal-Mint-ETC nie ohne die Bedingung der Urteile.
+  it("Runde 6: Gold-ETC-Tabelle je Produkt und Royal Mint steuerfrei nur mit Lieferanspruch und Deckung", () => {
+    const c = zeige();
+    const zeilen = [...c.querySelectorAll("[data-gold-steuer] tbody tr")].map((r) => nb(r.textContent));
+    expect(zeilen.length).toBe(5);
+    expect(zeilen.filter((z) => z.includes("HANetf ETC Securities plc") && z.startsWith("Royal Mint") && z.includes("ja, Barren und Münzen")).length).toBe(1);
+    expect(zeilen.filter((z) => z.includes("keine Angabe gefunden")).length).toBe(4);
+    for (const z of zeilen) expect(z).not.toMatch(/k\. A\./);
+    const t = nb(c.textContent);
+    expect(t).toContain("Ein Urteil zu genau diesem ETC gibt es nicht");
+    const stellen = [...c.querySelectorAll("p, li, td")].filter((e) => !e.querySelector("p, li, td")).map((e) => nb(e.textContent));
+    const royalSteuer = stellen.filter((s) => /Royal Mint/.test(s) && /steuerfrei/.test(s));
+    expect(royalSteuer.length).toBeGreaterThanOrEqual(3);
+    for (const s of royalSteuer) expect(s, s).toMatch(/gedeckt|Deckung/);
+  });
 });

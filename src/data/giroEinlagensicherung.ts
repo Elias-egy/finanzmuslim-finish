@@ -101,11 +101,11 @@ export const GIRO_EINLAGEN: Record<string, EinlagenBeleg | null> = {
   // (§ 7 Abs. 3 EinSiG, gesetze-im-internet.de/einsig/__7.html, gelesen 08.12.2026: „Die Deckungssumme nach § 8 bezieht sich auf die Gesamtforderung des Einlegers gegen
   // das CRR-Kreditinstitut …, unabhängig von der Zahl der Konten“).
   tomorrow: {
-    wert: "Deutschland, bis 100.000 € bei Solaris SE, zusammen mit anderen Konten dort",
+    wert: "Deutschland, bis 100.000 €, zusammen mit deinen anderen Konten bei der Solaris SE",
     url: "https://www.tomorrow.one/de-DE/sicherheit/",
     stand: STAND,
     hinweis:
-      "„Hinter Tomorrow steht die Solaris SE aus Berlin“, „Dein Geld auf dem Tomorrow Konto ist bis zu 100.000 € geschützt. Dafür sorgt die nationale Einlagensicherung“. Solaris SE in der Liste der EdB zugeordneten Banken. § 7 Abs. 3 EinSiG: „Die Deckungssumme nach § 8 bezieht sich auf die Gesamtforderung des Einlegers gegen das CRR-Kreditinstitut …, unabhängig von der Zahl der Konten“.",
+      "„Hinter Tomorrow steht die Solaris SE aus Berlin“, „Dein Geld auf dem Tomorrow Konto ist bis zu 100.000 € geschützt. Dafür sorgt die nationale Einlagensicherung“. „Die Einlagensicherung gilt pro Kund*in / pro Bank - in diesem Fall also der Solaris SE. Solltest du also mehrere Konten bei der Solaris SE führen, gilt die Einlagensicherung für alle deine Konten insgesamt.“ Solaris SE in der Liste der EdB zugeordneten Banken. § 7 Abs. 3 EinSiG: „Die Deckungssumme nach § 8 bezieht sich auf die Gesamtforderung des Einlegers gegen das CRR-Kreditinstitut …, unabhängig von der Zahl der Konten“.",
   },
   "berliner-volksbank": bvr("Berliner Volksbank eG"),
   commerzbank: edbMitEsf("COMMERZBANK Aktiengesellschaft"),

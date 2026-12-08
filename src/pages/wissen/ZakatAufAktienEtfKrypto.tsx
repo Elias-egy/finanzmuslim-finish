@@ -290,11 +290,12 @@ const ZakatAufAktienEtfKrypto = () => (
           <p>Derselbe Depotwert, zwei Bemessungen. Die Absicht entscheidet, nicht die Höhe.</p>
           {/* SEO117 Runde 6 (ChatGPT-Messung Runde 5: 25-Prozent-Ansatz als Schätzmethode mit Quelle): National Zakat Foundation (UK), „Zakat on shares“,
               nzf.org.uk/knowledge/zakat-on-shares/, gelesen 08.12.2026: „we recommend 25% of the market value as a suitable proxy … established by reviewing the
-              balance sheets of the FTSE 100 companies. 66 out of 100 had net Zakatable assets below 25%“, „Approved by Mufti Amjad 8th August 2023“. */}
+              balance sheets of the FTSE 100 companies. 66 out of 100 had net Zakatable assets below 25%. The other 34 were non-compliant companies.“, „Approved by Mufti Amjad 8th August 2023“.
+              Prüfung R6 Teil B: die 34 übrigen waren nicht Shariah-konform, darum „bei allen 66“, sonst liest es sich, als läge ein Drittel über dem Viertel. */}
           <p>Das Viertel ist eine Näherung, kein feststehender Wert. Wer es genauer will, liest die Bilanz der Firma und rechnet den Anteil selbst aus.</p>
           <p>
-            Die Schätzung kommt von der National Zakat Foundation in Großbritannien. Sie hat die Bilanzen der 100 größten britischen Firmen geprüft, bei 66 lag der zakatpflichtige
-            Anteil unter 25 Prozent.
+            Die Schätzung kommt von der National Zakat Foundation in Großbritannien. Sie hat die Bilanzen der 100 größten Firmen der Londoner Börse geprüft. Bei allen 66 mit
+            bestandener Shariah-Prüfung lag der zakatpflichtige Anteil unter 25 Prozent.
           </p>
           <p>Bei einem breiten ETF mit hunderten Positionen ist das nicht machbar, deshalb rechnet unser Zakat Rechner dort mit der Näherung.</p>
           <p>Im Zweifel nimmst du die höhere Bemessung. Zu viel gegeben zu haben ist der kleinere Fehler.</p>

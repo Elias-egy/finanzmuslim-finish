@@ -1294,12 +1294,12 @@ const edelmetalleAt = (liste: LandVergleich, land: Land): Block => {
       antwort:
         "Dazu geben wir keine Empfehlung ab, das wäre Anlageberatung. Was sich sagen lässt: Gold wirft nichts ab, es zahlt keine Miete und keinen Gewinn. Es ist ein Wertspeicher, kein Einkommen. Und auf den Bestand fällt jedes Jahr Zakat an.",
     },
-    /* SEO117 Runde 6: „als deutscher gold in österreich kaufen“ 90 (KD 22, Growth Actions Update content 23). Antwort nur, was wir geprüft haben:
+    /* SEO117 Runde 6: „als deutscher gold in österreich kaufen“ 90 (KD 22, Growth Actions Update content 23). Antwort im ersten Satz (Prüfung 6a), nur was wir geprüft haben:
        diese Liste gilt für Wohnsitz in Österreich, die deutsche Liste steht unter /vergleich/edelmetalle. */
     {
       frage: "Kann ich als Deutscher Gold in Österreich kaufen?",
       antwort:
-        "Die Depots auf dieser Seite haben wir für einen Wohnsitz in Österreich geprüft. Wohnst du in Deutschland, stehen deine Depots für Gold-ETCs im deutschen Edelmetall-Vergleich, mit derselben Nummer 1, dem Gold-ETC der Royal Mint.",
+        "Als Deutscher findest du deine Depots für Gold im deutschen Edelmetall-Vergleich, mit derselben Nummer 1: dem Gold-ETC der Royal Mint. Die Depots auf dieser Seite haben wir für einen Wohnsitz in Österreich geprüft.",
     },
     reihenfolgeFrageAt(`Zuerst stehen die Depots, bei denen du unsere Nummer 1 bei Gold kaufen kannst. Dann besteht die Note je zur Hälfte aus Halal-Anlagen und aus den Kosten pro Kauf. Im Halal-Teil zählt zur Hälfte, wie viele der Gold-ETCs wir beim Anbieter einzeln belegt haben, und zur Hälfte, wie viele Halal-ETFs und Sukuk du im selben Depot bekommst. Platz 1 bekommt kein Depot, das dir ab Start einen Kredit einräumt. ${AT_RECHNUNG_SATZ} ${UNABHAENGIG_SATZ}`),
   ];
