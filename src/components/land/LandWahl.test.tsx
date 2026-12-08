@@ -245,7 +245,8 @@ describe("Österreich nach Prüfung 2 (DACH1, 23.11.2026)", () => {
         .filter((a) => !a.closest('nav[aria-label="Land wählen"]') && !a.closest("[data-land-zeile]"))
         .map((a) => a.getAttribute("href") ?? "");
       for (const l of links) {
-        expect(l, pfad).not.toMatch(/^\/(blog|halal-anlagen|check|vergleiche\/methodik)/);
+        // SEO117-11 (Elias 08.12.2026: „Methodik … klar angegeben bei jedem Vergleich“): der Link auf /vergleiche/methodik ist erlaubt.
+        expect(l, pfad).not.toMatch(/^\/(blog|halal-anlagen|check)/);
         expect(l, pfad).not.toMatch(/^\/vergleich\//);
       }
       expect(container.textContent, pfad).not.toContain("Dispo");
