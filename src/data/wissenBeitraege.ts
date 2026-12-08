@@ -74,7 +74,7 @@ export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "maysir", name: "Sportwetten haram? Was Maysir ist und was im Islam als Glücksspiel gilt", motiv: "maysir", desc: "Sieh, wo Investieren zur Wette wird.", thema: "Grundlagen", datum: "6. Dezember 2026" },
   { slug: "trading-forex-cfd", name: "Ist Trading haram? Daytrading, Forex und CFDs", motiv: "trading", desc: "Sieh, warum Hebel, Swap und Short kein Handel sind.", thema: "Grundlagen", datum: "6. Dezember 2026" },
 
-  { slug: "zakat", name: "Zakat in 2026: was es ist, wer zahlt, wie viel und an wen", motiv: "zakat", desc: "Sieh, wer Zakat zahlt, wie viel es ist und an wen sie geht.", thema: "Pflichten", datum: "7. Dezember 2026" },
+  { slug: "zakat", name: "Zakat in 2026: was es ist, wer zahlt, wie viel und an wen", motiv: "zakat", desc: "Sieh, wer Zakat zahlt, wie viel es ist und an wen sie geht.", thema: "Pflichten", datum: "8. Dezember 2026" },
   { slug: "spenden-im-islam", name: "Spenden im Islam 2026: was Sadaqa ist und wie viel du gibst", motiv: "zakat", desc: "Sieh, was Sadaqa ist und wie viel du freiwillig gibst.", thema: "Pflichten", datum: "7. Dezember 2026" },
   { slug: "zakat-auf-aktien-etf-krypto", name: "Zakat auf Aktien, ETFs und Krypto 2026: So rechnest du", motiv: "zakat", desc: "Rechne aus, was dein Depot an Zakat kostet.", thema: "Pflichten", datum: "6. Dezember 2026" },
   { slug: "nisab", name: "Nisab 2026: ab welchem Vermögen Zakat fällig wird", motiv: "nisab", desc: "Sieh, ab welchem Vermögen Zakat fällig wird.", thema: "Pflichten", datum: "6. Dezember 2026" },

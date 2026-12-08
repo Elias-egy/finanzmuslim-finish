@@ -5,10 +5,10 @@ import {
   Base44AufrufRechts,
   Base44Inhalt,
   Base44Kopf,
-  Base44SatzAufruf,
   Base44Schluss,
   Base44Seite,
   Base44Titelbild,
+  PartnerHinweis,
   type InhaltEintrag,
 } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
@@ -17,6 +17,7 @@ import nisabDaten from "@/data/nisab.json";
 import { nisabEuro } from "@/lib/nisab";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DEPOT_ENDE } from "./aufrufEnde";
 
 const QUELLEN_LISTE = quellenVon("zakat");
 
@@ -28,8 +29,11 @@ const QUELLEN_LISTE = quellenVon("zakat");
  * Nacharbeit nach P3 (06.12.2026), SEO110-01 (Elias: Hourani sparsam): Jede religiöse Aussage bleibt zugeschrieben („ein Gelehrter“, „er“, „nach ihm“), keine in der Stimme der
  * Seite. Der Name steht nur unten als Gelehrtenquelle (Elias SEO110-03, Regel 46a), im Text „Gelehrte“ oder „nach einer Gelehrtenquelle“. Folge und Zeit stehen nur als Kommentar über dem Satz. Ohne Rechtsschul-Zuordnung, ohne Reingehalt und Unterschreiten (das trägt /blog/nisab), ohne Krypto, Aktien und Zinsgeld (tragen die Geschwisterseiten).
  * Belege je Satz: docs/blog/pruefer-seo106/zakat.txt.belege.md.
- * Der Aufruf führt zum Zakat Rechner (Spalte aufruf_ziel der Bauliste, kein Partner): fetter Satz im ersten Drittel, Karte rechts und Schluss. Den Weg in den
- * Depot-Vergleich nehmen der Textlink im zweiten Absatz und der Beitrag zu Aktien und ETFs.
+ * Aufrufe seit SEO116 (Elias SEO116-04, 08.12.2026): Es gibt keinen Vergleich zum Thema, darum steht der Zakat Rechner in der Mitte als blauer Link in einem Satz (kein
+ * Aufruf-Block, kein fetter Satz), die Karte rechts und der Schluss führen zu Geld: zum Platz 1 des Depot-Vergleichs („Bau dein Vermögen halal auf“, Name, Platz und Zahl
+ * aus den Daten, aufrufEnde.ts). Den Weg in den Depot-Vergleich nehmen außerdem der Textlink im zweiten Absatz und der Beitrag zu Aktien und ETFs.
+ * Neuer Abschnitt „Worauf zahle ich Zakat und wie viel?“ mit Tabelle (Elias SEO116-04: „worauf zahle ich Zakat … Gold oder was“): nur Aussagen, die in diesem Beitrag oder in
+ * /blog/zakat-auf-aktien-etf-krypto schon mit ihrer Quelle stehen.
  * Euro-Werte und Datum kommen aus src/data/nisab.json über src/lib/nisab.ts, das Rechenbeispiel aus dem Code.
  */
 
@@ -38,7 +42,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const RECHNER = "/zakat-rechner";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const AKTUALISIERT = { text: "07.12.2026", iso: "2026-12-07T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab.";
 
@@ -110,6 +114,7 @@ const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   was: { id: "was-ist-zakat", text: "Was ist Zakat im Islam?" },
   wer: { id: "wer-zahlt-zakat", text: "Wer zahlt Zakat?" },
+  worauf: { id: "worauf-zakat", text: "Worauf zahle ich Zakat und wie viel?" },
   faellig: { id: "zakat-faellig", text: "Wann ist Zakat fällig?" },
   wieviel: { id: "wie-viel-zakat", text: "Wie viel Zakat muss man geben?" },
   wann: { id: "wann-zahle-ich-zakat", text: "Wann zahle ich meine Zakat?" },
@@ -122,6 +127,7 @@ const INHALT: InhaltEintrag[] = [
   { id: H.kurz.id, titel: H.kurz.text },
   { id: H.was.id, titel: H.was.text },
   { id: H.wer.id, titel: H.wer.text },
+  { id: H.worauf.id, titel: H.worauf.text },
   { id: H.faellig.id, titel: H.faellig.text },
   { id: H.wieviel.id, titel: H.wieviel.text },
   { id: H.wann.id, titel: H.wann.text, tief: true },
@@ -237,11 +243,10 @@ const graph = () => ({
   ],
 });
 
-const SCHLUSS = {
-  titel: "Rechne deine Zakat aus",
-  knopfText: "Ich möchte starten",
-  ziel: RECHNER,
-};
+/** Karte rechts und Schluss: Platz 1 des Depot-Vergleichs (Name, Logo, Link, Platz und Zahl aus den Daten). */
+const SCHLUSS = DEPOT_ENDE.aufruf;
+const NR_EINS = DEPOT_ENDE.anbieter;
+const NR_EINS_LOGO = DEPOT_ENDE.logo;
 
 /** Grafik zum Rechenbeispiel (Entwurf, Bilder): ein Block mit dem Stichtagswert, davon ein schmaler Streifen als Zakat. Maße aus dem Satz, keine feste Zahl. */
 const BeispielGrafik = () => {
@@ -289,8 +294,8 @@ const Zakat = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} />}
-      schluss={<Base44Schluss {...SCHLUSS} logos={[]} anbieter="Zakat Rechner" />}
+      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       {/* Antwort zuerst: Hauptwort vorn, Zuschreibung, Nisab in Euro aus den Daten, 2,5 Prozent, unter 300 Zeichen. */}
@@ -300,8 +305,7 @@ const Zakat = () => (
           Zakat ist die dritte Säule des Islams. Nach den Gelehrten wird sie über dem Nisab nach einem Mondjahr fällig, nach Gold ab rund {GOLD}. Es sind {SATZ_TEXT}.
         </p>
         <p>
-          Ob du über dem Nisab liegst, rechnet dir dieses Werkzeug aus: <TL to={RECHNER}>{LINKTEXT.rechner}</TL>. Willst du dein Geld danach anlegen, hilft dir dieser Vergleich:{" "}
-          <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+          Willst du dein Geld anlegen, hilft dir dieser Vergleich: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
       </Fliesstext>
 
@@ -345,9 +349,6 @@ const Zakat = () => (
         />
       </section>
 
-      {/* Aufruf (aufruf_ziel N17): fetter Satz im ersten Drittel (SEO112: direkt nach der Tabelle „Zakat auf einen Blick“) zum Zakat Rechner. Kein Partner, kein Depot-Block. */}
-      <Base44SatzAufruf frage="Liegst du über dem Nisab? Trag Konto und Gold ein." linkText="Zum Zakat Rechner" ziel={RECHNER} stelle="text-drittel" />
-
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
@@ -378,8 +379,48 @@ const Zakat = () => (
             Girokonten sind nach ihm theoretisch in deinem Eigentum, aber nicht in deinem Besitz. Du hast die Verfügung darüber und kannst jederzeit überweisen, bezahlen und abheben. Deshalb
             zählen sie mit.
           </p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        <H2 id={H.worauf.id}>{H.worauf.text}</H2>
+        <Fliesstext>
+          {/* Fundstellen: (Folge 7, 00:00:00) Geld, Währungen, Gold und Silber, Gesamtwert; (Folge 17, 00:55:54) 2,5 Prozent; (Folge 7, 00:05:13) Mondjahr über dem Nisab */}
           <p>
-            Wie Aktien, ETFs und Krypto in die Rechnung eingehen, steht in einem eigenen Beitrag: <TL to="/blog/zakat-auf-aktien-etf-krypto">{LINKTEXT.aktien}</TL>.
+            Nach einem Gelehrten zahlst du {SATZ_TEXT} auf Geld, Währungen, Gold und Silber, und zwar auf ihren Gesamtwert, wenn dein Vermögen ein Mondjahr über dem Nisab liegt.
+          </p>
+        </Fliesstext>
+        {/* SEO116 (Elias SEO116-04): Tabelle „Worauf zahle ich Zakat“. Jede Zeile steht in diesem Beitrag oder in /blog/zakat-auf-aktien-etf-krypto (Tabelle „Was in die Zakat-Rechnung geht und was nicht“, Fragen „Wie viel Zakat zahlt man auf Krypto?“ und „Muss man Zakat auf Aktien und ETFs zahlen?“). */}
+        <div>
+          <RuhigeTabelle
+            merkmalTitel="Vermögensart"
+            beschriftung="Worauf Zakat fällt und wie viel: Bargeld und Girokonto, Gold, Silber, Aktien und ETFs, Krypto, Sukuk und was nicht zählt, jeweils mit Satz oder Hinweis"
+            spalten={["Zählt zur Zakat?", "Wie viel, Hinweis"]}
+            zeilen={[
+              { schluessel: "konto", merkmal: "Bargeld und Girokonto", werte: ["Ja", `${SATZ_TEXT} vom Wert am Stichtag. Das Girokonto zählt mit, weil du darüber verfügst.`] },
+              { schluessel: "gold", merkmal: "Gold", werte: ["Ja", `${SATZ_TEXT} vom Wert. Nisab nach Gold: ${GOLD_GRAMM} Gramm, rund ${GOLD}.`] },
+              { schluessel: "silber", merkmal: "Silber", werte: ["Ja", `${SATZ_TEXT} vom Wert. Nisab nach Silber: ${SILBER_GRAMM} Gramm, rund ${SILBER}.`] },
+              {
+                schluessel: "aktien",
+                merkmal: "Aktien und ETFs",
+                werte: ["Ja", `Zum Weiterverkauf gehalten: ${SATZ_TEXT} vom vollen Kurswert. Langfristig gehalten: Der Zakat Rechner setzt ein Viertel des Depotwerts an.`],
+              },
+              { schluessel: "krypto", merkmal: "Krypto", werte: ["Ja", `${SATZ_TEXT} vom Wert am Stichtag.`] },
+              { schluessel: "sukuk", merkmal: "Sukuk", werte: ["Ja", "Zählt mit, so führt es der Beitrag zu Aktien, ETFs und Krypto auf."] },
+              { schluessel: "benutzt", merkmal: "Wohnung, Auto, Möbel", werte: ["Nein", "Was du benutzt statt verkaufst, zählt nicht mit."] },
+            ]}
+            quelle={
+              <>
+                Stand {AKTUALISIERT.text}. Satz, Nisab und Girokonto sind Positionen eines Gelehrten. Aktien, ETFs, Krypto und Sukuk stehen ausführlich im Beitrag{" "}
+                <TL to="/blog/zakat-auf-aktien-etf-krypto">{LINKTEXT.aktien}</TL>.
+              </>
+            }
+          />
+        </div>
+        <Fliesstext>
+          {/* Mitte der Seite: das Werkzeug als blauer Link in einem Satz (Elias SEO116-04: „nicht als Call to Action, sondern einfach so als blauer Link, Unterlinkung“). */}
+          <p>
+            Liegst du über dem Nisab? Trag Konto und Gold in den <TL to={RECHNER}>{LINKTEXT.rechner}</TL> ein.
           </p>
         </Fliesstext>
       </section>
@@ -489,6 +530,8 @@ const Zakat = () => (
           </p>
         </Fliesstext>
       </section>
+
+      <PartnerHinweis />
 
       <section>
         <H2 id={H.fragen.id}>{H.fragen.text}</H2>

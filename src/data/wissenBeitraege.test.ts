@@ -134,7 +134,8 @@ describe("Blog-Register", () => {
       const b = [...wissenBeitraege, ...BEITRAEGE_NICHT_LIVE].find((x) => x.slug === slug)!;
       expect(b.name, slug).toBe(h1);
       // SEO115: zakat und spenden-im-islam am 7. Dezember 2026 zitierbar gemacht, die vier anderen blieben am 6.
-      expect(b.datum, slug).toBe(["zakat", "spenden-im-islam"].includes(slug) ? "7. Dezember 2026" : "6. Dezember 2026");
+      // SEO116: zakat bekam am 8. Dezember 2026 die Tabelle „Worauf zahle ich Zakat und wie viel?“.
+      expect(b.datum, slug).toBe(slug === "zakat" ? "8. Dezember 2026" : slug === "spenden-im-islam" ? "7. Dezember 2026" : "6. Dezember 2026");
     }
   });
 
