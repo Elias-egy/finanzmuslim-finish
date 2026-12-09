@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import IstVersicherungHaram, { FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/IstVersicherungHaram";
-import { GIRO_EINS_AUFRUF } from "@/pages/blog/aufrufEnde";
+import { GIRO_TOP3_AUFRUF } from "@/pages/blog/aufrufEnde";
 import { giroReihe } from "@/pages/blog/bankDaten";
 import { TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
 import { depotAnzahl } from "@/data/depotRatgeber";
@@ -93,7 +93,8 @@ describe("/blog/sind-versicherungen-haram", () => {
     const c = zeige();
     const t = c.querySelector('[data-vorlage="beitragstext"]') ?? c;
     const bloecke = [...t.querySelectorAll('[data-vorlage="aufruf-block"]')];
-    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "eins", "eins"]);
+    // SEO118-09: nach der Brücke Top 3 der Girokonten statt Platz 1.
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "top3", "eins"]);
     expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Halal-Depots aus ${depotAnzahl}`);
     expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL);
     const bruecken = [...t.querySelectorAll('[data-vorlage="bruecke-girokonto"]')];
@@ -104,8 +105,8 @@ describe("/blog/sind-versicherungen-haram", () => {
     expect(b).not.toContain(giroReihe[0].name);
     expect(bruecken[0].closest("section")!.querySelector("h2")!.id).toBe("warum");
     expect(bruecken[0].nextElementSibling).toBe(bloecke[1]);
-    expect(nb(bloecke[1].textContent)).toContain(GIRO_EINS_AUFRUF.titel);
-    expect(bloecke[1].querySelector("a")!.getAttribute("href")).toBe(GIRO_EINS_AUFRUF.ziel);
+    expect(nb(bloecke[1].textContent)).toContain(GIRO_TOP3_AUFRUF.titel);
+    expect(bloecke[1].querySelector("a")!.getAttribute("href")).toBe(GIRO_TOP3_AUFRUF.ziel);
     expect(nb(bloecke[2].textContent)).toContain(`Platz ${NR1.platz} von ${depotAnzahl} Depots: ${NR1.anbieter.name}`);
     expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(NR1.anbieter.link!);
     for (const k of [c.querySelector('[data-vorlage="aufruf-rechts"]')!, c.querySelector('[data-vorlage="schluss-aufruf"]')!]) {
