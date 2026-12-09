@@ -10,6 +10,8 @@ import { faqText } from "@/lib/faqText";
 import { NACHWEIS } from "./anlagenNachweis";
 import { ANLAGEN_KAUFBAR } from "./anlagenKaufbar";
 import { depotAnzeige } from "./anzeige/depot";
+import { sparplanBei } from "./anlageKaufTabelle";
+import { ROYAL_MINT, ROYAL_MINT_SPARPLAN } from "./royalMint";
 import { fuehrenZurDatenbank, verwandteBeitraege, wissenBeitraege } from "./wissenBeitraege";
 
 /* RN19: Jede Detailseite der Halal-Datenbank trägt „Ist <Name> halal?“ in Title, H1 und Meta, mit den Längen der
@@ -217,7 +219,27 @@ describe("Anlage-Detailseiten, Produktname und Kaufen (SEO117 Runde 8)", () => {
       for (const f of faq) {
         if (f.q.startsWith("Wo ")) expect(f.a, `${a.slug}: ${f.q}`).not.toMatch(/\blaut\b/i);
       }
+      // Prüfung 8a: nennt die Sparplan-Antwort ein Depot, das bei „ohne Zinsen nutzbar“ nicht grün steht, sagt sie, welche grün sind.
+      const spar = faq.find((f) => f.q.startsWith("Wo gibt es einen Sparplan"))?.a;
+      const genannt = kaufbar ? [...new Set([...sparplanBei(kaufbar), ...(a.isin === ROYAL_MINT ? ROYAL_MINT_SPARPLAN : [])])] : [];
+      if (kaufbar && spar && genannt.length > 0) {
+        const gruen = new Set(kaufbarOhneZinsenRot(kaufbar).map((k) => k.anbieter));
+        const nichtGruen = genannt.filter((n) => !gruen.has(n));
+        if (nichtGruen.length > 0) {
+          expect(spar, a.slug).toMatch(/grün: [^.]+\.|Bei keinem davon steht „ohne Zinsen nutzbar“|Bei [^.]+ steht „ohne Zinsen nutzbar“ im Depot-Vergleich nicht grün\./);
+          const nicht = / Bei (.+?) steht „ohne Zinsen nutzbar“ im Depot-Vergleich nicht grün\./.exec(spar)?.[1];
+          if (nicht) expect(nicht.split(/, | und /), a.slug).toEqual(nichtGruen);
+        }
+      }
     }
+    const royal = halalAnlagen.find((x) => x.slug === "royal-mint-responsibly-sourced-physical-gold")!;
+    expect(faqFuer(royal).find((f) => f.q.startsWith("Wo gibt es einen Sparplan"))!.a).toMatch(
+      /Bei [^.]*Trading 212 steht „ohne Zinsen nutzbar“ im Depot-Vergleich nicht grün\./,
+    );
+    const gold = halalAnlagen.find((x) => x.slug === "invesco-physical-gold-etc")!;
+    expect(faqFuer(gold).find((f) => f.q.startsWith("Wo gibt es einen Sparplan"))!.a).toContain(
+      "bei 1822direkt, Bux Plus und Bux Prime. Bei keinem davon steht „ohne Zinsen nutzbar“ im Depot-Vergleich grün.",
+    );
   });
 });
 

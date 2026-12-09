@@ -705,7 +705,7 @@ const girokontoAt = (liste: LandVergleich, land: Land): Block => {
             ]}
           />
           {/* SEO117 Runde 8: „gratis konto österreich“ 720 (Semrush AT) als natürliches Wort im bestehenden Satz, keine eigene Überschrift. */}
-          {gratis.length > 0 && <RText>Ein Gratis-Konto ohne jede Bedingung, also 0 € Kontoführung, bekommst du bei {reihe(gratis)}.</RText>}
+          {gratis.length > 0 && <RText>Ein Gratis-Konto ohne jede Bedingung bekommst du bei {reihe(gratis)}: Die Kontoführung kostet dort 0 €.</RText>}
           {mitBedingung.length > 0 && (
             <RText>
               Bei {reihe(mitBedingung)} gilt 0 € nur unter einer Bedingung, etwa einem Geldeingang im Monat. Was genau gilt, steht in der

@@ -40,7 +40,7 @@ describe("/blog/zakat-auf-aktien-etf-krypto", () => {
       meta: META,
       rubrik: "Depot",
       veroeffentlicht: "05.09.2026",
-      aktualisiert: "09.12.2026", // SEO117 Runde 6: Viertel als Schätzung mit Quelle; Runde 8: Link auf den Goldsparplan
+      aktualisiert: "08.12.2026", // SEO117 Runde 6: Viertel als Schätzung mit Quelle
       jahrInH1: true,
     });
     expect(TITLE_TAG).not.toMatch(/2026/);

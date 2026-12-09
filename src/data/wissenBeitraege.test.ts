@@ -132,7 +132,7 @@ describe("Blog-Register", () => {
     // SEO117 Runde 5 (08.12.2026): Brücke zum Girokonto auf Versicherungen.
     "ist-versicherung-haram": "8. Dezember 2026",
     // SEO117 Runde 6 (08.12.2026): Viertel als Schätzung mit Quelle (National Zakat Foundation).
-    "zakat-auf-aktien-etf-krypto": "9. Dezember 2026",
+    "zakat-auf-aktien-etf-krypto": "8. Dezember 2026",
   };
 
   // SEO107 Nacht (E2): auch die 16 umgezogenen Wissensbeiträge tragen als Namen in der Übersicht wortgleich die H1 ihrer Seite.

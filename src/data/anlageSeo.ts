@@ -456,11 +456,25 @@ export const ERTRAG_ERKLAERUNG = {
  * Antwort auf „Wo gibt es einen Sparplan auf …?“. Nennt nur Anbieter, bei denen ein Portal (Finanzfluss, justETF, finanzen.net, Finanztip) den
  * Sparplan auf genau diese Anlage nennt (Kaufbar-Liste, belegart „portal“; beim Royal Mint dazu `ROYAL_MINT_SPARPLAN`). Wo keine solche Angabe
  * vorliegt, steht das als offen da, nicht als „gibt es nicht“ (Leser-Skill: eine Lücke erscheint nie als Tatsache).
+ * SEO117 Runde 8 (Prüfung 8a): Wie die Kaufen-Frage sagt die Antwort, welche davon im Depot-Vergleich bei „ohne Zinsen nutzbar“ grün stehen,
+ * damit kein Depot mit Zinsen ohne diesen Hinweis als Sparplan-Weg dasteht (Regelbuch seo-und-blog Z. 40: nur Anbieter mit Halal-Beleg empfehlen).
  */
+const aufzaehlung = (n: string[]) => (n.length <= 1 ? n.join("") : `${n.slice(0, -1).join(", ")} und ${n[n.length - 1]}`);
 const sparplanAntwort = (a: Anlage, kaufbar: AnlageKaufbar): string => {
   const namen = sparplanNamen(a, kaufbar);
   if (namen.length > 0) {
-    return `Einen Sparplan auf den ${suchnameVon(a)} nennen große Vergleichsportale bei ${namen.join(", ")}. Bei den übrigen Anbietern haben wir den Sparplan nicht einzeln geprüft. Alle Anbieter stehen im Abschnitt Kaufen.`;
+    const gruen = sparplanGruen(a, kaufbar);
+    const rest = namen.filter((x) => !gruen.includes(x));
+    // Die kürzere Liste wird genannt: wenige nicht grüne (Royal Mint) oder wenige grüne (World: DKB).
+    const zinsen =
+      rest.length === 0
+        ? ""
+        : gruen.length === 0
+          ? " Bei keinem davon steht „ohne Zinsen nutzbar“ im Depot-Vergleich grün."
+          : rest.length < gruen.length
+            ? ` Bei ${aufzaehlung(rest)} steht „ohne Zinsen nutzbar“ im Depot-Vergleich nicht grün.`
+            : ` Davon ${gruen.length === 1 ? "steht" : "stehen"} im Depot-Vergleich bei „ohne Zinsen nutzbar“ grün: ${aufzaehlung(gruen)}.`;
+    return `Einen Sparplan auf den ${suchnameVon(a)} nennen große Vergleichsportale bei ${aufzaehlung(namen)}.${zinsen} Bei den übrigen Anbietern haben wir den Sparplan nicht einzeln geprüft. Alle Anbieter stehen im Abschnitt Kaufen.`;
   }
   const n = kaufbar.kaufbar.length;
   return `Eine Angabe zum Sparplan auf den ${suchnameVon(a)} haben wir noch nicht. Kaufen kannst du ihn bei ${n} ${n === 1 ? "Anbieter" : "Anbietern"}, die Liste steht im Abschnitt Kaufen.`;

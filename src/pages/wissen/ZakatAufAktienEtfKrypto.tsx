@@ -39,7 +39,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const EDELMETALLE = "/vergleich/edelmetalle";
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
-const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
+const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Der Wert von einem Viertel für langfristig gehaltene Anteile ist eine Näherung, kein feststehender Wert. Die Zahlen in den Beispielen sind erfunden.";
 const TABELLE_KLASSE =
@@ -417,10 +417,6 @@ const ZakatAufAktienEtfKrypto = () => (
           <p>
             Was ein Sukuk ist, steht unter <TL to="/blog/sukuk">{beitragName("/blog/sukuk")}</TL>. Wie du Gold als Wertpapier im Depot hältst, siehst du unter{" "}
             <TL to={EDELMETALLE}>{ANKER_VERGLEICH[EDELMETALLE]}</TL>.
-          </p>
-          {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
-          <p>
-            Wie du jeden Monat Gold sparst, steht unter <TL to="/blog/goldsparplan">{beitragName("/blog/goldsparplan")}</TL>.
           </p>
         </Fliesstext>
       </section>

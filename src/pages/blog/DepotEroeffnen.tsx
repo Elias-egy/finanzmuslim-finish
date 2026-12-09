@@ -402,10 +402,6 @@ const DepotEroeffnen = () => (
             Hast du noch kein Girokonto ohne Zinsen, findest du eins im <TL to={GIROKONTO}>{ANKER_VERGLEICH[GIROKONTO]}</TL>. Für dein Kind eröffnest du ein{" "}
             <TL to={KINDERDEPOT}>Kinderdepot</TL>.
           </p>
-          {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
-          <p>
-            Was dein Girokonto ohne Zinsen ausmacht: <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
-          </p>
         </Fliesstext>
       </section>
 
@@ -530,7 +526,7 @@ const DepotEroeffnen = () => (
           </p>
           {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
           <p>
-            Welche Depots mehr Halal ETFs haben als Trade Republic: <TL to="/blog/trade-republic-alternative">{beitragName("/blog/trade-republic-alternative")}</TL>.
+            Mehr Auswahl als bei Trade Republic: <TL to="/blog/trade-republic-alternative">{beitragName("/blog/trade-republic-alternative")}</TL>.
           </p>
         </Fliesstext>
       </section>

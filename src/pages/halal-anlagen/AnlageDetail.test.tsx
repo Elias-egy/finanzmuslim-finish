@@ -193,7 +193,10 @@ describe("Anlage-Detailseite, Finanzfluss-Niveau (SEO92)", () => {
     const antwort = (frage: string) => faq.find((f) => f.name === frage)!.acceptedAnswer.text;
     expect(antwort("Schüttet iShares MSCI World Islamic aus?")).toBe("Ja, ausschüttend, halbjährlich. Gewinne werden dir aufs Konto ausgezahlt.");
     expect(antwort("Wie hoch ist das Fondsvolumen von iShares MSCI World Islamic?")).toBe("Das Fondsvolumen beträgt 1.577 Mio. € (justETF, 30.10.2026).");
-    expect(antwort("Wo gibt es einen Sparplan auf den iShares MSCI World Islamic UCITS ETF?")).toContain("DKB, Santander");
+    // Prüfung 8a: Santander steht im Depot-Vergleich nicht grün, die Antwort sagt, welcher Sparplan-Weg grün ist.
+    expect(antwort("Wo gibt es einen Sparplan auf den iShares MSCI World Islamic UCITS ETF?")).toContain(
+      "nennen große Vergleichsportale bei DKB und Santander. Davon steht im Depot-Vergleich bei „ohne Zinsen nutzbar“ grün: DKB.",
+    );
     expect(antwort("Welche ISIN und WKN hat iShares MSCI World Islamic?")).toBe("Die ISIN lautet IE00B27YCN58, die WKN A0NA46.");
     for (const f of faq) expect(container.textContent).toContain(f.acceptedAnswer.text);
   });

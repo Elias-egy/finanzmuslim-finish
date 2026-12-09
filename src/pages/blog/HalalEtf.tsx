@@ -1051,10 +1051,8 @@ const HalalEtf = () => {
             <p>
               Alle Depots mit ihren Sparplan-Kosten: <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
             </p>
-            {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
-            <p>
-              Wie du das Depot dafür eröffnest: <TL to="/blog/depot-eroeffnen">{beitragName("/blog/depot-eroeffnen")}</TL>.
-            </p>
+            {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName).
+                Prüfung 8b: der zweite neue Link (Depot eröffnen) ist raus, drei Link-Absätze hintereinander waren eine Häufung. */}
             <p>
               Für dein Kind sparst du im eigenen Depot auf seinen Namen: <TL to="/blog/kinderdepot">{beitragName("/blog/kinderdepot")}</TL>.
             </p>

@@ -612,7 +612,7 @@ const TradeRepublicAlternative = () => (
         <Fliesstext>
           {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
           <p>
-            Zum Nachlesen, Schritt für Schritt: <TL to="/blog/depot-eroeffnen">{beitragName("/blog/depot-eroeffnen")}</TL>.
+            Zum Nachlesen: <TL to="/blog/depot-eroeffnen">{beitragName("/blog/depot-eroeffnen")}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -652,7 +652,7 @@ const TradeRepublicAlternative = () => (
           </p>
           {/* SEO117 Runde 8: „trade republic österreich“ 6.600 (Semrush AT). Wer in Österreich wohnt, braucht die Liste für Österreich; Linktext = Titel der Seite (oesterreich.ts). */}
           <p>
-            Wohnst du in Österreich, findest du deine Depots im <TL to="/at/vergleich/depot">Depot Vergleich Österreich 2026</TL>.
+            Wohnst du in Österreich, findest du deine Depots hier: <TL to="/at/vergleich/depot">Depot Vergleich Österreich 2026</TL>.
           </p>
         </Fliesstext>
       </section>

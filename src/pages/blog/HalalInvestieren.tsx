@@ -526,7 +526,7 @@ const HalalInvestieren = () => (
           </p>
           {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
           <p>
-            Zum Nachlesen, Schritt für Schritt: <TL to="/blog/depot-eroeffnen">{beitragName("/blog/depot-eroeffnen")}</TL>.
+            Zum Nachlesen: <TL to="/blog/depot-eroeffnen">{beitragName("/blog/depot-eroeffnen")}</TL>.
           </p>
         </Fliesstext>
         <H3 id={H.s2.id}>{H.s2.text}</H3>
@@ -689,7 +689,7 @@ const HalalInvestieren = () => (
           </p>
           {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
           <p>
-            Du bist schon bei Trade Republic? Welche Depots mehr Halal ETFs haben, steht unter{" "}
+            Du bist schon bei Trade Republic? Dann lies auch{" "}
             <TL to="/blog/trade-republic-alternative">{beitragName("/blog/trade-republic-alternative")}</TL>.
           </p>
         </Fliesstext>
