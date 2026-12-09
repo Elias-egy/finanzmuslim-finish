@@ -273,8 +273,9 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ist ein Girokonto bei einer normalen Bank haram?",
     antwort: [
-      "Nach der Auffassung der Mehrheit ist dein Guthaben rechtlich ein Darlehen an die Bank.",
-      "Solange es keine ernsthafte Alternative gibt, die kann, was du brauchst, gilt das Konto nach dieser Sicht als nicht verboten, aber auch nicht als guter Zustand. Gibt es eine gleichwertige Alternative, fällt nach dieser Sicht der Grund weg.",
+      "Nach der Auffassung der Mehrheit ist dein Guthaben rechtlich ein Darlehen an die Bank, also Geld, das du ihr leihst.",
+      "Solange es keine ernsthafte Alternative gibt, die alles kann, was du brauchst, gilt das Konto nach dieser Sicht nicht als verboten. Ein guter Zustand ist es aber auch nicht.",
+      "Gibt es eine gleichwertige Alternative, fällt nach dieser Sicht der Grund weg.",
       "Was du selbst unterschreibst, etwa einen Dispo oder ein Festgeld, verantwortest du in jedem Fall selbst.",
     ],
   },
@@ -282,7 +283,7 @@ export const FRAGEN: Frage[] = [
     frage: "Ist der Dispo schon Zins, wenn ich nur zwei Tage im Minus bin?",
     antwort: [
       <>
-        Ja. Dispozinsen werden tagesgenau berechnet, es gibt keine Kulanzfrist. Mehr dazu unter <TL to={`${PFAD}#${H.dispo.id}`}>{H.dispo.text}</TL>.
+        Ja. Dispozinsen werden tagesgenau berechnet, es gibt keine Schonfrist von ein paar Tagen. Mehr dazu unter <TL to={`${PFAD}#${H.dispo.id}`}>{H.dispo.text}</TL>.
       </>,
     ],
   },
@@ -551,7 +552,7 @@ const GirokontoOhneZinsen = () => (
               <strong>Dispo auf null setzen.</strong> Du findest ihn unter Dispositionskredit oder Überziehungsrahmen.
             </li>
             <li>
-              <strong>Verzinste Konten auflösen.</strong> Kündige Tagesgeld, Festgeld und Sparbuch und wähle die Verzinsung am Girokonto ab. Kommen trotzdem Zinsen, gib sie weg, ohne
+              <strong>Verzinste Konten auflösen.</strong> Kündige Tagesgeld, Festgeld und Sparbuch und schalte die Zinsen am Girokonto ab. Kommen trotzdem Zinsen, gib sie weg, ohne
               eine Belohnung zu erwarten.
             </li>
             <li>
@@ -561,7 +562,7 @@ const GirokontoOhneZinsen = () => (
               <strong>Keine Bonusaktion für Einlagen mitnehmen.</strong> Mehr dazu weiter unten.
             </li>
             <li>
-              <strong>Freistellungsauftrag prüfen.</strong> Er kostet nichts, ist nicht verboten und wird wichtig, sobald du ein Depot hast.
+              <strong>Freistellungsauftrag prüfen.</strong> Damit bleibt ein Teil deiner Erträge steuerfrei. Er kostet nichts, ist nicht verboten und wird wichtig, sobald du ein Depot hast.
             </li>
             <li>
               <strong>Angehängte Verträge durchsehen.</strong> Bausparvertrag, Lebensversicherung und Riester ordnet der{" "}
@@ -581,7 +582,7 @@ const GirokontoOhneZinsen = () => (
             Ein Beispiel mit 12 % Dispozins: {DISPO_MINUS} € im Minus kosten über {DISPO_TAGE} Tage {DISPO_MINUS} € × {DISPO_SATZ} % ÷ 365 × {DISPO_TAGE} = {euroCent(DISPO_ZINS)}.
           </p>
           <p>Bleibst du ein ganzes Jahr so im Minus, sind es {euroCent(DISPO_JAHR)}.</p>
-          <p>Den Dispo nur nicht zu nutzen reicht nicht, solange er eingeräumt ist. Setz den Rahmen aktiv auf null.</p>
+          <p>Den Dispo nur nicht zu nutzen reicht nicht, solange er an deinem Konto freigeschaltet ist. Setz den Rahmen aktiv auf null.</p>
           <p>
             Hast du Rücklagen, Gold oder Geld auf einem anderen Konto, bist du gehalten, das Minus damit auszugleichen. Jeder neue Gang ins Minus zählt für sich. Wie du wieder herauskommst:{" "}
             <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>.
@@ -596,9 +597,9 @@ const GirokontoOhneZinsen = () => (
             „Tagesgeld, Festgeld, Sparbuch kündigen“, „hier hört es auf“. Kein Anbieter in diesem Absatz (Regel 46).
           */}
           <p>Gelehrte nennen Tagesgeld, Festgeld und Sparbuch klar haram, weil sie dir einen festen Zins auf dein Geld zahlen.</p>
-          <p>Tagesgeld, Festgeld und Sparbuch löst du darum auf. Beim Girokonto lässt sich mit der Unvermeidbarkeit argumentieren, bei diesen Konten nicht.</p>
+          <p>Tagesgeld, Festgeld und Sparbuch löst du darum auf. Beim Girokonto kann man sagen, dass du nicht ohne auskommst. Bei diesen Konten kann man das nicht.</p>
           <p>Diese Konten haben genau einen Zweck, und der steht in ihrem Namen: Geld hinlegen, damit es mehr wird.</p>
-          <p>Reicht es nicht, die Zinsen einfach wegzugeben? Nein. Die Zinsen wegzugeben heilt nicht den Vertrag, den du unterschrieben hast.</p>
+          <p>Reicht es nicht, die Zinsen einfach wegzugeben? Nein. Die Zinsen wegzugeben macht den Vertrag, den du unterschrieben hast, nicht in Ordnung.</p>
           <p>Beim Girokonto fallen Zinsen an, ohne dass du sie wolltest. Ein Tagesgeldkonto eröffnest du dagegen genau dafür.</p>
           {/* SEO117 R1: „sparkonto ohne zinsen“ 70 (Karte girokonto-ohne-zinsen, live 0 Mal). */}
           <p>Suchst du ein Sparkonto ohne Zinsen, damit dein Geld trotzdem wächst, brauchst du ein Depot, kein weiteres Konto.</p>
@@ -686,7 +687,7 @@ const GirokontoOhneZinsen = () => (
           <p>
             Brauchst du ein Konto für dein Gewerbe, schau unter <TL to="/vergleich/geschaeftskonto">{ANKER_VERGLEICH["/vergleich/geschaeftskonto"]}</TL>.
           </p>
-          <p>Beide Seiten sind sich in einem Punkt einig: Was du selbst unterschreibst, verantwortest du. Da hört jede Notwendigkeit auf.</p>
+          <p>Ob man das Girokonto strenger sieht oder milder, in einem Punkt sind sich beide Seiten einig: Was du selbst unterschreibst, verantwortest du. Dafür gilt keine Ausnahme wegen Notwendigkeit.</p>
         </Fliesstext>
 
         {/* SEO112 (Prüfer B 1): war H2 „Gibt es eine Bank, die nach islamischen Grundsätzen arbeitet?“, jetzt H3 unter der normalen Bank; Alte Fassung c9296714 Z. 257 bis 289 ohne BaFin-Absatz (Elias w5). */}

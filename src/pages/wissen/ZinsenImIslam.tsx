@@ -152,7 +152,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Sind auch Zinsen haram, die ich bekomme, ohne sie zu wollen?",
     antwort: [
-      "Bei einem Girokonto fallen Gutschriften manchmal ohne dein Zutun an. Sie werden ausgerechnet und weggegeben, und die Verzinsung wird abgestellt.",
+      "Auf einem Girokonto bekommst du manchmal Zinsen, ohne dass du es wolltest. Dann rechnest du den Betrag aus, gibst ihn weg und stellst die Zinsen ab.",
       "Anders liegt es bei Tagesgeld, Festgeld und Sparbuch. Dort ist das Konto selbst das Problem, denn du hast es genau für die Zinsen eröffnet. Die Zinsen wegzugeben macht ein solches Konto nicht in Ordnung.",
     ],
   },
@@ -161,7 +161,7 @@ export const FRAGEN: Frage[] = [
     frage: "Ist es im Islam erlaubt, Zinsen zu spenden?",
     antwort: [
       // SEO117 R4 Prüfung: erster Satz nach Hourani Ep. 13, 00:11:02 („Man nimmt das und man gibt das weiter.“) und 00:11:27 („es gilt nicht als Sadaka für die Person“).
-      "Weitergeben ja, aber es zählt nach einem Gelehrten nicht als Sadaqa für dich. Ehrenhafte Zwecke wie Moscheebau oder Korankopien werden nach verbreiteter Auffassung ausgeschlossen.",
+      "Weitergeben ja, aber es zählt nach einem Gelehrten nicht als Sadaqa für dich. Für ehrenhafte Zwecke wie den Bau einer Moschee oder Koranausgaben nimmt man das Geld nach verbreiteter Auffassung nicht.",
       "Üblich ist die Weitergabe an Bedürftige und für Verbrauchsgüter, etwa Essen und Trinken. Wichtig ist auch: Das Geld muss wirklich weitergegeben werden, es beiseitezulegen genügt nicht.",
       <>
         Was Sadaqa ist und wie viel du freiwillig gibst: <TL to="/blog/spenden-im-islam">{beitragName("/blog/spenden-im-islam")}</TL>
@@ -178,14 +178,14 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Was ist mit Zinsen, die ich in Deutschland zahlen muss, etwa Verzugszinsen vom Amt?",
     antwort: [
-      "Was der Staat oder ein Gläubiger einseitig auferlegt, hast du nicht vereinbart. Viele Gelehrte behandeln das anders als einen freiwillig geschlossenen Zinsvertrag.",
+      "Was dir der Staat oder jemand, dem du Geld schuldest, einseitig auferlegt, hast du nicht vereinbart. Viele Gelehrte behandeln das anders als einen freiwillig geschlossenen Zinsvertrag.",
       "Sicher ist: vermeiden, wo es geht.",
     ],
   },
   {
     frage: "Ist die Inflation nicht auch eine Art Zins?",
     antwort: [
-      "Nein. Inflation ist ein Kaufkraftverlust, kein vereinbarter Zuwachs zwischen zwei Vertragsparteien.",
+      "Nein. Inflation heißt, dass du für dieselben 100 Euro beim Einkauf weniger bekommst als früher. Das hat niemand mit dir in einem Vertrag vereinbart, einen Zins dagegen schon.",
       "Sie ist ein Grund, sein Geld anzulegen, aber keine Rechtfertigung für Zinsen.",
     ],
   },
@@ -294,7 +294,7 @@ const ZinsenImIslam = () => (
             <li>Nicht die Zeit ist das Problem, sondern der Aufschlag auf geliehenes Geld. Ein Ratenkauf beim Händler ist Handel.</li>
             <li>Handel, Miete, Lohn und Gewinnbeteiligung sind ausdrücklich erlaubt.</li>
             <li>Betroffen sind Kredit, Dispo, Tagesgeld, Festgeld, Bausparvertrag und auch Verzugszinsen.</li>
-            <li>Wer schon Zinsen hat: erst abstellen, dann den Betrag weitergeben, aber nicht an Moschee oder Koran. Wer mitbürgt, steht mit im Vertrag.</li>
+            <li>Wer schon Zinsen hat: erst abstellen, dann den Betrag weitergeben, aber nicht für eine Moschee oder Koranausgaben. Wer mitbürgt, steht mit im Vertrag.</li>
           </ul>
         </Fliesstext>
       </section>
@@ -337,7 +337,7 @@ const ZinsenImIslam = () => (
             In den Versen 278 und 279 wird es deutlicher. Wer nicht davon ablässt, dem wird Krieg von Gott und seinem Gesandten angekündigt. Diese Schärfe findet sich im Quran bei
             kaum einem anderen Thema im Bereich des Geldes.
           </p>
-          <p>Zugleich steht dort, dass man sein eingesetztes Kapital behalten darf. Man soll niemanden ausbeuten und selbst nicht ausgebeutet werden.</p>
+          <p>Zugleich steht dort, dass man das verliehene Geld selbst zurückbekommen darf, ohne Aufschlag. Man soll niemanden ausbeuten und selbst nicht ausgebeutet werden.</p>
           <p>
             In der Überlieferung des Propheten Muhammad ﷺ wird das ausgeweitet. <ExternLink href={HADITH_MUSLIM}>Ein bekannter Bericht</ExternLink> nennt nicht nur den, der Zinsen nimmt, sondern auch den, der sie zahlt, den,
             der den Vertrag aufschreibt, und die Zeugen.
@@ -366,7 +366,7 @@ const ZinsenImIslam = () => (
               allein. Bei einer Gewinnbeteiligung tragen beide.
             </li>
             <li>
-              <strong>Geld arbeitet nicht.</strong> Geld ist ein Tauschmittel, kein Produktionsmittel. Wer aus Geld allein mehr Geld macht, hat nichts geschaffen, was vorher nicht
+              <strong>Geld arbeitet nicht.</strong> Geld ist zum Tauschen da, es stellt selbst nichts her. Wer aus Geld allein mehr Geld macht, hat nichts geschaffen, was vorher nicht
               da war. Was er bekommt, kommt von jemand anderem.
             </li>
             <li>
@@ -379,7 +379,7 @@ const ZinsenImIslam = () => (
         </Fliesstext>
         {/* SEO117 R4: Brücke zum Girokonto (memory ferne-themen-bruecke-zum-girokonto). Sachlich wie Tabelle „Welche Verträge …“ (Dispo, Zinsen aufs Guthaben) und FAQ „Sind auch Zinsen haram, die ich bekomme …“. */}
         <GiroBruecke>
-          <p>Und Zinsen stecken nicht nur im Kredit. Auch dein Girokonto kann Zinsen bringen oder kosten, über Zinsen aufs Guthaben oder einen eingeräumten Dispo.</p>
+          <p>Und Zinsen stecken nicht nur im Kredit. Auch dein Girokonto kann Zinsen bringen oder kosten, über Zinsen aufs Guthaben oder einen Dispo, also einen Rahmen fürs Minus.</p>
           <p>Die wenigsten Muslime wissen, dass sie über ihr eigenes Girokonto tagtäglich mit Zinsen arbeiten.</p>
           <p>Ändern kannst du das mit einem kurzen Check und zehn Minuten Wechsel.</p>
         </GiroBruecke>
@@ -389,7 +389,7 @@ const ZinsenImIslam = () => (
         <H2 id={H.zeit.id}>{H.zeit.text}</H2>
         <Fliesstext>
           <p>
-            Nein. Dieses Missverständnis richtet mehr Schaden an als fast jedes andere. Nicht die Zeit an sich ist das Problem, sondern Zeit gegen Geld im Darlehen.
+            Nein. Dieses Missverständnis richtet mehr Schaden an als fast jedes andere. Nicht die Zeit an sich ist das Problem, sondern ein Aufschlag für Zeit, wenn Geld verliehen wird.
           </p>
           <p>
             Wer Geld verleiht und mehr Geld zurückverlangt, macht Riba. Wer eine Ware verkauft und für die Ratenzahlung einen höheren Preis nimmt, macht Handel.
@@ -417,7 +417,7 @@ const ZinsenImIslam = () => (
           />
         </div>
         <Fliesstext>
-          <p>Beim Ratenkauf muss der Preis vor Vertragsschluss feststehen und darf danach nicht mehr steigen.</p>
+          <p>Beim Ratenkauf muss der Preis vor der Unterschrift feststehen und darf danach nicht mehr steigen.</p>
           <p>
             <strong>Nicht die Zeit ist verboten, sondern der Aufschlag auf geliehenes Geld.</strong> Ob Raten zur Falle werden, steht unter{" "}
             <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
@@ -436,7 +436,7 @@ const ZinsenImIslam = () => (
             </li>
             <li>
               <strong>Ungleicher Tausch (Riba al-Fadl).</strong> Betrifft bestimmte Waren, vor allem Gold, Silber und einige Grundnahrungsmittel. Tauscht man Gleiches gegen Gleiches,
-              muss die Menge gleich sein und die Übergabe sofort erfolgen.
+              muss die Menge gleich sein und die Übergabe sofort erfolgen. Also nicht 100 Gramm Gold heute gegen 110 Gramm Gold im nächsten Monat.
             </li>
           </ul>
           <p>
@@ -519,12 +519,12 @@ const ZinsenImIslam = () => (
         <H2 id={H.tun.id}>{H.tun.text}</H2>
         <Fliesstext>
           {/* SEO112 (Prüfer B 5): die Frage gehört /blog/ertraege-reinigen; hier zwei Sätze und der Link. Dort stehen Schritte, Betrag und Moscheebau-Regel. */}
-          <p>Hör auf, neue Zinsen entstehen zu lassen, und gib den Betrag, der dir nicht zusteht, ohne Lohn zu erwarten weiter. Das ist keine Spende und zählt nicht als Zakat.</p>
+          <p>Stell zuerst ab, dass neue Zinsen dazukommen. Den Betrag, der dir nicht zusteht, gibst du weiter, ohne dafür einen Lohn zu erwarten. Das ist keine Spende und zählt nicht als Zakat.</p>
           <p>
             Wie du den Betrag ausrechnest und wohin er geht: <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>
           </p>
           <p>
-            Beim Kredit wird es schwieriger. Wer in einem laufenden Vertrag steckt, sollte prüfen, ob eine vorzeitige Ablösung möglich ist und was sie kostet. Wo das nicht geht, zahlt
+            Beim Kredit wird es schwieriger. Wer in einem laufenden Vertrag steckt, sollte prüfen, ob er den Kredit früher auf einmal zurückzahlen kann und was das kostet. Wo das nicht geht, zahlt
             man wie vereinbart weiter.
           </p>
           <p>Einen Vertrag zu brechen und in noch größere Not zu geraten, ist keine Lösung. Das Ziel ist der Ausstieg, nicht der Zusammenbruch.</p>

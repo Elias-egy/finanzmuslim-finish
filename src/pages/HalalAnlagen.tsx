@@ -261,7 +261,7 @@ const HalalAnlagen = () => {
             Halal Anlagen Datenbank
           </h1>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground md:mt-3 md:text-[17px]">
-            {halalAnlagen.length} Anlagen mit ISIN, Kosten und dem Nachweis, den wir dazu gefunden haben: Islamic ETFs, Sukuk, Gold, Silber und Krypto.
+            {halalAnlagen.length} Anlagen mit ISIN (der Kennnummer, mit der du sie im Depot findest), Kosten und dem Nachweis, den wir dazu gefunden haben: Islamic ETFs, Sukuk, Gold, Silber und Krypto.
           </p>
           {/* Wer nach "halal Aktien" sucht, meint oft Einzelaktien und landet
               hier bei Fonds. Eine Zeile spart ihm den Rücksprung. */}
@@ -497,7 +497,7 @@ const HalalAnlagen = () => {
           <h2 className="text-xl font-bold text-foreground">Woher die Renditen kommen</h2>
           <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
             Kursdaten von Yahoo Finance, Stand {kursStand}. Alle Renditen sind in Euro umgerechnet. So kannst du sie
-            vergleichen, auch wenn eine Anlage in Dollar oder Pfund notiert. Die Werte kommen jede Nacht neu. Vergangene
+            vergleichen, auch wenn eine Anlage in Dollar oder Pfund gehandelt wird. Die Werte kommen jede Nacht neu. Vergangene
             Renditen sagen nichts über die Zukunft.
           </p>
         </section>
@@ -506,7 +506,7 @@ const HalalAnlagen = () => {
         <section className="card-surface mt-10 p-6 md:p-8">
           <h2 className="text-xl font-bold text-foreground md:text-2xl">Wo kannst du das kaufen?</h2>
           <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
-            Nicht jeder Broker führt diese Anlagen. Welcher Broker Islamic ETFs, Sukuk und physisch hinterlegtes Gold
+            Nicht jeder Broker führt diese Anlagen. Welcher Broker Islamic ETFs, Sukuk und Gold mit echten Barren dahinter
             hat und was er kostet, steht im Depot-Vergleich.
           </p>
           {/* SEO106 (Linkplan): die Datenbank verlinkte nur den Depot-Vergleich; ETF-Sparplan und Gold bekommen hier je einen Textlink.
@@ -538,8 +538,8 @@ const HalalAnlagen = () => {
             in Bahrain. Den Link findest du auf der Seite der Münze.
           </p>
           <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
-            Krypto schwankt deutlich stärker als alles andere in dieser Übersicht. Es gilt als kleine
-            Beimischung, nicht als Grundlage eines Depots.
+            Krypto schwankt deutlich stärker als alles andere in dieser Übersicht. Es gilt als kleiner
+            Zusatz im Depot, nicht als seine Grundlage.
           </p>
         </section>
 

@@ -29,7 +29,11 @@ import { giroEinlagenZeilen, giroOhneEinlagensicherung, giroTeilweiseGesichert }
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import {
   altersGrenze,
+  auslandKurz,
   auslandSatz,
+  einzahlenKurz,
+  girocardKurz,
+  giroNoteText,
   auslandZeilen,
   giroAbgeraten,
   giroOffen,
@@ -85,9 +89,9 @@ const KT_ZEILEN_MERKMALE = ["Kontoführung", "Zinsen aufs Guthaben", "Dispo", "A
 const reihe = (namen: string[]) =>
   namen.length < 2 ? (namen[0] ?? "") : `${namen.slice(0, -1).join(", ")} und ${namen[namen.length - 1]}`;
 
-/** Ein Halal-Merkmal aus den Daten als Wort für die Tabelle: „gut“ ist Ja, „unbekannt“ ist Offen (der Anbieter schreibt nichts Ausdrückliches). */
-const merkmal = (a: RohAnbieter, k: string) =>
-  a.werte[k] === "gut" ? "Ja" : a.werte[k] === "unbekannt" ? "Offen" : a.werte[k] === "teils" ? "Teils" : "Nein";
+/** Die drei Halal-Merkmale des Girokonto-Vergleichs (GIRO_ZEILEN, gruppe „halal“). */
+const HALAL_KEYS = ["zinsfreiAbStart", "keinDispoAbStart", "karteOhneKredit"] as const;
+
 
 /**
  * Kontoname als Partnerlink mit Stern, wo es einen Link gibt und die Zinsen nicht „schlecht“ stehen (SEO86 MUSS 7, Muster wie `Nimm` auf
@@ -193,18 +197,26 @@ export const GiroRatgeber = ({
       {/* VG22 (SEO99, vg22/seo-vergleiche.md 2.3): Tabelle „Halal Girokonto: die drei Merkmale“ im ersten Abschnitt. Konten: `giroVorn` (höchstens fünf), Werte nur
           aus den Daten (zinsfreiAbStart, keinDispoAbStart, karteOhneKredit, Kontoführung), gleiche Spalten wie beim Geschäftskonto. */}
       <RH3 id="halal-girokonto">Halal Girokonto: die drei Merkmale</RH3>
+      {/* SEO118 Runde 13 (Elias SEO118-03, 09.12.2026: „dass die Tabelle direkt auch das Endergebnis klar macht … warum ist Trade Republic 4. Platz? …
+          Bargeld einzahlen … Ausland“): Die drei Halal-Merkmale stehen als Zähler in einer Spalte, dazu die Note und die Kosten im Alltag, die in der Note
+          zählen (Girocard, Bargeld einzahlen, Ausland, Kontoführung ohne Bedingung; GIRO_FINANZ_MAX). Nur Anzeige aus den Daten, Note und Reihenfolge unverändert. */}
       <RText>
         Die {["", "ein", "zwei", "drei", "vier", "fünf"][giroVorn.length] ?? giroVorn.length} Konten vorn im Vergleich, mit den drei Merkmalen, auf die wir bei jedem Konto achten.
+        {giroVorn.every((a) => HALAL_KEYS.every((k) => a.werte[k] === "gut"))
+          ? " Alle erfüllen die drei Merkmale. Wo sie sich unterscheiden, zeigen die Spalten zu den Kosten im Alltag."
+          : ""}
       </RText>
       <RTabelle
-        unterschrift="Die drei Halal-Merkmale und die Kontoführung der Girokonten vorn im Vergleich"
-        kopf={["Konto", "Ohne Guthabenzins", "Kein Dispo ab Start", "Karte ohne Kredit", "Kontoführung im Monat"]}
+        unterschrift="Note, Halal-Merkmale und Kosten im Alltag der Girokonten vorn im Vergleich: Kontoführung, Girocard, Bargeld einzahlen und Gebühren im Ausland"
+        kopf={["Konto", "Note", "Halal-Merkmale", "Kontoführung im Monat", "Girocard", "Bargeld einzahlen", "Im Ausland"]}
         zeilen={giroVorn.map((a) => [
           <Nimm key={a.id} a={a} text={`${a.name} ${a.produkt}`.trim()} />,
-          merkmal(a, "zinsfreiAbStart"),
-          merkmal(a, "keinDispoAbStart"),
-          merkmal(a, "karteOhneKredit"),
+          giroNoteText(a),
+          `${HALAL_KEYS.filter((k) => a.werte[k] === "gut").length} von 3`,
           kontofuehrung(a) || "–",
+          girocardKurz(a),
+          einzahlenKurz(a),
+          auslandKurz(a),
         ])}
       />
       <RHinweis titel="Ein Tagesgeld kommt oft dazu: ignoriere es">

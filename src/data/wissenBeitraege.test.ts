@@ -130,8 +130,8 @@ describe("Blog-Register", () => {
     "sukuk": "9. Dezember 2026",
     "trading-forex-cfd": "9. Dezember 2026",
     "zinsen-im-islam": "9. Dezember 2026",
-    // SEO117 Runde 5 (08.12.2026): Brücke zum Girokonto auf Versicherungen.
-    "ist-versicherung-haram": "8. Dezember 2026",
+    // SEO117 Runde 5 (08.12.2026): Brücke zum Girokonto auf Versicherungen. SEO118 Runde 13 (09.12.2026): Sätze verständlicher.
+    "ist-versicherung-haram": "9. Dezember 2026",
     // SEO117 Runde 6 (08.12.2026): Viertel als Schätzung mit Quelle (National Zakat Foundation).
     "zakat-auf-aktien-etf-krypto": "9. Dezember 2026",
     // SEO117 Runde 9 (09.12.2026): Semrush-Ideen umgesetzt (Nebenwörter, Lesbarkeit, Stopfen); alle oben auf 9. Dezember gestellt, dazu diese drei.

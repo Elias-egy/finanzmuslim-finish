@@ -761,7 +761,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(a.startsWith("Daran, dass er regelmäßig neu geprüft wird.")).toBe(true);
     expect(BLEIBT_HALAL_DATEN.MSCI_VIERTELJAEHRLICH).toBe(true);
     expect(etfListe.some((e) => /vierteljährlich bescheinigt/.test(anlageVon(e.isin).zertifizierer))).toBe(true);
-    expect(a).toContain("Die Werte der MSCI Islamic Indizes werden vierteljährlich bescheinigt");
+    expect(a).toContain("Die Firmenlisten der MSCI Islamic Indizes werden vierteljährlich bescheinigt");
     expect(a).toContain(`bei den drei iShares-ETFs und beim HSBC-ETF prüft ein Shariah-Gremium den Fonds selbst jedes Jahr.`);
     expect(BLEIBT_HALAL_DATEN.BEISPIEL).not.toBeNull();
     const bsp = BLEIBT_HALAL_DATEN.BEISPIEL!;

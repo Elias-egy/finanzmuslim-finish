@@ -321,6 +321,13 @@ const GoldEtcText = () => (
       (ISIN {RM.isin}). Bei ihm kannst du dir das Gold als Barren oder Münzen ausliefern lassen.
     </RText>
     <RText>Mit einem ETF hat der ETC nur gemeinsam, dass beide an der Börse gehandelt werden.</RText>
+    {/* SEO118 Runde 13: Treuhänder und Verwahrer aus den Basisprospekten (HANetf 08.09.2026: Trustee und Security Trustee The Law Debenture Trust Corporation p.l.c.,
+        Custodian The Royal Mint Limited; Invesco 04.06.2026: Intertrust Trustees Limited, JPMorgan Chase Bank N.A.; WisdomTree 06.03.2026: Law Debenture, HSBC Bank plc
+        und JPMorgan Chase Bank N.A.) und der HANetf-FAQ RMAU („enforcing the security interest over the gold in the unlikely case of an Issuer bankruptcy“). */}
+    <RText>
+      Fällt der Herausgeber aus, setzt ein Treuhänder die Rechte der Anleger am Gold durch. Beim Royal-Mint-ETC liegt das Gold bei der Royal Mint in Wales, bei den
+      anderen bei HSBC oder JPMorgan.
+    </RText>
     <RText>
       Ein Gold-ETC passt zu dir, wenn du Gold im selben Depot wie deine Halal-ETFs halten willst und dich nicht um die
       Lagerung kümmern möchtest.
@@ -441,8 +448,11 @@ const SchritteText = () => (
         { titel: "Schritt 5", text: "Kaufe einmal oder richte einen Sparplan ein, wenn dein Depot das für den ETC anbietet." },
       ]}
     />
+    {/* SEO118 Runde 13: Auslieferung aus dem Basisprospekt der HANetf ETC Securities plc vom 08.09.2026 (schriftlicher Antrag, Gebühr in Höhe der Kosten „not greater
+        than €600“, Lieferung auf ein Goldkonto loco London) und dem HANetf-Artikel vom 18.02.2024 (Barren oder Münzen nach Hause), gelesen 09.12.2026. */}
     <RText>
-      Willst du später das echte Gold, beantragst du die Auslieferung beim Herausgeber. Wie das geht, steht auf der Seite zum{" "}
+      Willst du später das echte Gold, stellst du beim Herausgeber HANetf einen schriftlichen Antrag. Die Gebühr liegt bei höchstens 600&nbsp;€, kleinere Anleger lassen sich
+      Barren oder Münzen nach Hause liefern. Alle Daten stehen auf der Seite zum{" "}
       <Link to={RM_PFAD} className="font-semibold text-primary hover:underline">
         Royal-Mint-ETC
       </Link>
@@ -523,7 +533,7 @@ const FAQ = [
   {
     frage: "Welcher Gold-ETC lässt sich ausliefern?",
     antwort:
-      "Von den zertifizierten kennen wir einen: den ETC der Royal Mint. Das Gold liegt im Tresor der Royal Mint in Wales statt bei einer Bank, und Privatanleger können sich Barren und Münzen ausliefern lassen. Dieser Anspruch zählt auch für die Steuer. Gibt ein Papier Anspruch auf Lieferung von Gold und ist es voll mit Gold gedeckt, ist der Gewinn nach einem Jahr steuerfrei wie bei einem Barren (Bundesfinanzhof, VIII R 35/14 vom 12.05.2015 und VIII R 7/17 vom 16.06.2020). Keine Steuerberatung.",
+      "Bis zu dir nach Hause nur einer: der ETC der Royal Mint. Das Gold liegt im Tresor der Royal Mint in Wales statt bei einer Bank, und Privatanleger können sich Barren und Münzen ausliefern lassen. Bei Invesco geht das Gold nur auf ein Goldkonto in London, bei WisdomTree Core und Swiss Gold erst ab 1 Kilogramm an eine Bank. Der Anspruch zählt auch für die Steuer: Gibt ein Papier Anspruch auf Lieferung von Gold und ist es voll mit Gold gedeckt, ist der Gewinn nach einem Jahr steuerfrei wie bei einem Barren (Bundesfinanzhof, VIII R 35/14 vom 12.05.2015 und VIII R 7/17 vom 16.06.2020). Der Verkaufsprospekt des Royal-Mint-ETC rechnet für Anleger in Deutschland genau damit. Keine Steuerberatung.",
   },
   {
     frage: "Ist Platin halal?",

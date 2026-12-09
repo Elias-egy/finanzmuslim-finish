@@ -206,13 +206,31 @@ describe("/blog/halal-gold-kaufen", () => {
     const zeilen = [...c.querySelectorAll("[data-gold-steuer] tbody tr")].map((r) => nb(r.textContent));
     expect(zeilen.length).toBe(5);
     expect(zeilen.filter((z) => z.includes("HANetf ETC Securities plc") && z.startsWith("Royal Mint") && z.includes("ja, Barren und Münzen")).length).toBe(1);
-    expect(zeilen.filter((z) => z.includes("keine Angabe gefunden")).length).toBe(4);
+    // SEO118 Runde 13: Lieferung je ETC aus den Prospekten (Invesco 04.06.2026, WisdomTree 06.03.2026), Steuer für Deutschland nur im Prospekt von HANetf.
+    expect(zeilen.filter((z) => z.includes("keine Angabe gefunden")).length).toBe(0);
+    expect(zeilen.filter((z) => z.includes("ab 1 kg")).length).toBe(2);
+    expect(zeilen.filter((z) => z.includes("Law Debenture Trust")).length).toBe(4);
+    expect(zeilen.filter((z) => z.includes("Intertrust Trustees")).length).toBe(1);
     for (const z of zeilen) expect(z).not.toMatch(/k\. A\./);
     const t = nb(c.textContent);
     expect(t).toContain("Ein Urteil zu genau diesem ETC gibt es nicht");
     const stellen = [...c.querySelectorAll("p, li, td")].filter((e) => !e.querySelector("p, li, td")).map((e) => nb(e.textContent));
     const royalSteuer = stellen.filter((s) => /Royal Mint/.test(s) && /steuerfrei/.test(s));
     expect(royalSteuer.length).toBeGreaterThanOrEqual(3);
-    for (const s of royalSteuer) expect(s, s).toMatch(/gedeckt|Deckung/);
+    for (const s of royalSteuer) expect(s, s).toMatch(/gedeckt|Deckung|Prospekt/);
+  });
+
+  // SEO118 Runde 13 (ChatGPT-Chat 1): Auslieferung mit Gebühr, Treuhänder je ETC in der Steuertabelle, Datum des Shariah-Nachweises je ETC, Prospekt als Steuerquelle verlinkt.
+  it("Runde 13: Auslieferung, Sicherung und Zertifikatsdatum je Gold-ETC", () => {
+    const c = zeige();
+    expect(c.querySelector("h3#royal-mint-liefern")!.textContent).toBe("Wie lässt du dir Gold vom Royal-Mint-ETC liefern?");
+    const t = nb(c.textContent);
+    expect(t).toContain("höchstens 600 €");
+    expect(t).toMatch(/rund 102 Anteile/);
+    expect(t).toContain("Fällt er aus, setzt ein Treuhänder deine Rechte am Gold durch.");
+    expect(t).toContain("Shariah-Zertifikat von Amanie Advisors vom 17.06.2026 für 2025");
+    expect(t).toContain("Prüfbericht von Al-Qalam vom 22.06.2026: ansehen");
+    expect(c.querySelector('a[href*="Base%20Prospectus%20Final%2008.09.2026"]')).not.toBeNull();
+    expect(t).not.toMatch(/\blaut\b/i);
   });
 });

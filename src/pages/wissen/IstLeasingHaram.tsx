@@ -290,7 +290,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ich habe schon einen Leasingvertrag. Was jetzt?",
     antwort: [
-      "Geh die fünf Punkte in deinem Vertrag durch und frag nach einer vorzeitigen Rückgabe.",
+      "Geh die fünf Punkte in deinem Vertrag durch und frag, ob du das Auto früher zurückgeben kannst.",
       "Was das für dich heißt, klärst du mit einem Gelehrten, dem du vertraust.",
     ],
   },
@@ -541,7 +541,7 @@ const IstLeasingHaram = () => (
         <H2 id={H.warum.id}>{H.warum.text}</H2>
         <Fliesstext>
           <p>Beim üblichen Leasing aus dem Autohaus fast immer ja. Leasing heißt Miete: Jemandem gehört das Auto, du zahlst dafür, es zu nutzen.</p>
-          <p>Weil das Auto ihm gehört, haftet der Vermieter dafür und darf die Haftung nicht auf dich schieben.</p>
+          <p>Weil das Auto ihm gehört, haftet der Vermieter dafür und darf die Haftung nicht auf dich schieben. Haftung heißt hier: Wer zahlt, wenn das Auto kaputtgeht oder gestohlen wird?</p>
           <Tauschbild
             anbieter="Leasingfirma"
             beiDir
@@ -552,7 +552,7 @@ const IstLeasingHaram = () => (
             Genau hier fallen die deutschen Verträge durch. Ein Gelehrter hat acht oder neun Leasingverträge gelesen, unter anderem von Mercedes, BMW, Audi, VW und Sixt, und keinen ohne die Klausel gefunden, dass du für das Auto
             haftest.
           </p>
-          <p>Wer die Haftung abgibt, verliert sein Recht auf die Rate.</p>
+          <p>Schiebt die Leasingfirma die Haftung auf dich ab, verliert sie ihr Recht auf die Rate.</p>
           <p>Der Zins ist dabei nicht der Kern. Hat die Leasingfirma das Auto auf Kredit gekauft, ist das ihr Vertrag, nicht deiner.</p>
           <p>Die Verträge der Hersteller sind oft fairer als die der Leasingfirmen, die Klausel zur Haftung steht trotzdem drin.</p>
         </Fliesstext>
@@ -629,7 +629,7 @@ const IstLeasingHaram = () => (
             pflichten={["Haftung bei Schaden", "Versicherung", "Steuer und Wartung"]}
             notiz="In deiner Rate schon drin"
           />
-          <p>Du zahlst nur, was du selbst verbrauchst oder verursachst: Sprit oder Strom und einen Schaden, den du mit Absicht oder grob fahrlässig baust.</p>
+          <p>Du zahlst nur, was du selbst verbrauchst oder verursachst: Sprit oder Strom und einen Schaden, den du mit Absicht oder grob fahrlässig baust, also sehr leichtsinnig.</p>
           <p>
             Nicht jedes Auto-Abo ist automatisch halal. Geh vor der Unterschrift die fünf Punkte von oben durch, vor allem: Wer zahlt bei einem Schaden, den du nicht verursacht hast, und was kostet es,
             wenn du zu spät zahlst?
@@ -655,7 +655,7 @@ const IstLeasingHaram = () => (
             <strong>Nachzahlung für den Restwert.</strong> Steht so eine Klausel drin, fällt der Vertrag durch, siehe Punkt 5 oben.
           </p>
           <p>
-            <strong>Ballonfinanzierung.</strong> Anzahlung, kleine Raten, am Ende eine große Ablösesumme. Das ist kein Leasing, sondern ein Kredit.
+            <strong>Ballonfinanzierung.</strong> Anzahlung, kleine Raten, am Ende eine große Schlussrate. Das ist kein Leasing, sondern ein Kredit.
           </p>
           <p>Ein Auto über eine Bank zu finanzieren, ob über deine Bank oder die Bank des Herstellers, ist haram.</p>
           <p>

@@ -190,11 +190,11 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     // alte Fassung (git c9296714), wörtlich oder wie in W1 nach Prüfung P4
     for (const alt of [
       "Gibt es keine ernsthafte Alternative für das, was du brauchst, gilt das Konto nicht als verboten, aber auch nicht als guter Zustand.",
-      "Beide Seiten sind sich in einem Punkt einig: Was du selbst unterschreibst, verantwortest du. Da hört jede Notwendigkeit auf.",
-      "Die Zinsen wegzugeben heilt nicht den Vertrag, den du unterschrieben hast.",
+      "Ob man das Girokonto strenger sieht oder milder, in einem Punkt sind sich beide Seiten einig: Was du selbst unterschreibst, verantwortest du. Dafür gilt keine Ausnahme wegen Notwendigkeit.",
+      "Die Zinsen wegzugeben macht den Vertrag, den du unterschrieben hast, nicht in Ordnung.",
       "Hast du Rücklagen, Gold oder Geld auf einem anderen Konto, bist du gehalten, das Minus damit auszugleichen. Jeder neue Gang ins Minus zählt für sich.",
       "Eine Weiterempfehlungsprämie ist etwas anderes. Du bekommst sie dafür, dass du jemanden vermittelt hast, also für eine Leistung.",
-      "Beim Girokonto lässt sich mit der Unvermeidbarkeit argumentieren, bei diesen Konten nicht.",
+      "Beim Girokonto kann man sagen, dass du nicht ohne auskommst. Bei diesen Konten kann man das nicht.",
     ])
       expect(t, alt).toContain(alt);
     // Elias SEO110-01: Hourani mit Namen nur bei klaren Urteilen (Tagesgeld, normale Bank, Kreditkarte), keine Folge und keine Minuten im Text

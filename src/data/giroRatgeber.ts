@@ -7,6 +7,7 @@ import { zinsHinweis } from "@/data/zinsHinweise";
 import { auslandWerte } from "@/data/girokontoAusland";
 import { beitragName } from "@/data/wissenBeitraege";
 import { rangfolge } from "@/lib/rangfolge";
+import { anzeigeNote } from "@/lib/anzeigeNote";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 
 /**
@@ -119,6 +120,43 @@ export const auslandZeilen = (
     const w = auslandWerte(a);
     return w ? [[name(a), w[0], w[1], w[2]]] : [];
   });
+
+/**
+ * SEO118 Runde 13 (Elias SEO118-03, 09.12.2026, raw/2026-12-09-elias-seo118-03-plan-komplett-chatgpt-zwei-chats-gameplan.md im Vault: „dass die Tabelle
+ * direkt auch das Endergebnis klar macht … warum ist Trade Republic 4. Platz? … Bargeld einzahlen … Ausland“): kurze Zellen für die Tabelle im Überblick.
+ * Nur Anzeige: Jeder Wert steht schon in den Daten des Vergleichs (Finanzfluss-Vergleich mit Quelle je Feld) und zählt schon heute in der Note
+ * (GIRO_FINANZ_MAX: girocard, einzahlen, ohneBedingung, ausland). Note, Gewichte und Reihenfolge bleiben unverändert.
+ */
+const giroNoten = new Map(rang.gerankt.map((b) => [b.anbieter.id, b.note]));
+/** Die Note, wie sie im Vergleich steht (abgerundet, mit Komma), oder ein Strich. */
+export const giroNoteText = (a: RohAnbieter): string => {
+  const n = giroNoten.get(a.id);
+  return n === undefined ? "–" : anzeigeNote(n).toFixed(1).replace(".", ",");
+};
+/** Girocard: „0 €“, ein Preis im Monat oder „keine“. */
+export const girocardKurz = (a: RohAnbieter): string => {
+  const gc = text(a, "girocard");
+  if (keineAngabe(gc)) return "–";
+  if (/^keine/i.test(gc)) return "keine";
+  return gc.replace(/\s?€$/, " €");
+};
+/** Bargeld einzahlen in wenigen Wörtern, aus dem Wert des Vergleichs. */
+export const einzahlenKurz = (a: RohAnbieter): string => {
+  const e = text(a, "bargeldEinzahlen");
+  if (keineAngabe(e)) return "–";
+  if (/nicht möglich/i.test(e)) return "nicht möglich";
+  if (/^kostenlos/i.test(e) && /automat/i.test(e)) return "kostenlos am Automaten";
+  if (/^kostenlos/i.test(e) && /filiale/i.test(e)) return "kostenlos in der Filiale";
+  if (/^kostenlos/i.test(e) && /schalter/i.test(e)) return "kostenlos am Schalter";
+  return e.replace(/\.$/, "");
+};
+/** Im Ausland: „0 €“, wenn Abheben und Bezahlen auch in Fremdwährung nichts kosten, sonst „kostet“ mit dem ersten Preis. */
+export const auslandKurz = (a: RohAnbieter): string => {
+  const w = auslandWerte(a);
+  if (!w) return "–";
+  if (w.every((x) => /^0\s*[€%]$/.test(x))) return "0 €";
+  return `ab ${w.find((x) => !/^0\s*[€%]$/.test(x))}`;
+};
 
 /** Konten mit Kontoführung ohne Bedingung kostenlos, in der Reihenfolge der Rangfolge. */
 const gratisKonten = giroReihe.filter(kontofuehrungGratis);

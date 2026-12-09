@@ -68,7 +68,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const ETF_SPARPLAN = "/vergleich/etf-sparplan";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" }; // SEO117 Runde 5: Brücke zum Girokonto
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" }; // SEO117 Runde 5: Brücke zum Girokonto; SEO118 Runde 13: verständlicher
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -269,7 +269,7 @@ export const FRAGEN: Frage[] = [
     frage: "Sind Versicherungen haram?",
     antwort: [
       "Freiwillige Versicherungen sieht die große Mehrheit der Gelehrten als haram, außer in einer Notlage. Pflicht ist ausgenommen.",
-      "Eine Versicherung auf Gegenseitigkeit mit richtigem Aufbau nennt ein Gelehrter „im erlaubten Rahmen“.",
+      "Eine Versicherung auf Gegenseitigkeit, bei der alle in einen gemeinsamen Topf zahlen, nennt ein Gelehrter bei richtigem Aufbau „im erlaubten Rahmen“.",
     ],
   },
   {
@@ -293,7 +293,7 @@ export const FRAGEN: Frage[] = [
   },
   {
     frage: "Ist Vollkasko haram?",
-    antwort: ["Die Vollkasko ist freiwillig und nie durch eine Notlage gedeckt. Darum zählt bei ihr auch die Ausnahme für Notlagen nicht."],
+    antwort: ["Die Vollkasko ist freiwillig und zählt nie als Notlage. Darum gilt die Ausnahme für Notlagen bei ihr nicht."],
   },
   {
     frage: "Ist eine private Haftpflichtversicherung haram?",
@@ -742,9 +742,10 @@ const IstVersicherungHaram = () => (
         <GiroBruecke>
           <p>Und Zinsen stecken nicht nur in der Police. Die Beiträge gehen jeden Monat von deinem Girokonto ab, und dort schaut kaum jemand hin.</p>
           <p>
-            Die wenigsten Muslime wissen, dass sie über ihr eigenes Girokonto tagtäglich mit Zinsen arbeiten. Ein eingeräumter Dispo oder Zinsen aufs Guthaben reichen schon. Ändern kannst du das
-            mit einem kurzen Check und zehn Minuten Wechsel.
+            Die wenigsten Muslime wissen, dass sie über ihr eigenes Girokonto tagtäglich mit Zinsen arbeiten. Dafür reicht schon ein Dispo, also der Rahmen, mit dem die Bank dich ins Minus
+            lässt, oder Zinsen aufs Guthaben.
           </p>
+          <p>Ändern kannst du das mit einem kurzen Check und zehn Minuten Wechsel.</p>
         </GiroBruecke>
       </section>
 
@@ -808,15 +809,16 @@ const IstVersicherungHaram = () => (
         <Fliesstext>
           <p>Nur in einer Notlage, und ob eine vorliegt, sagt dir ein Gelehrter. Fragen solltest du ihn, wenn ein Schaden absehbar ist, den du selbst nicht tragen könntest.</p>
           <p>
-            <strong>Vollkasko.</strong> Nie durch eine Notlage gedeckt.
+            <strong>Vollkasko.</strong> Sie zählt nie als Notlage.
           </p>
           <p>
             <strong>Teilkasko.</strong> Kann eine Notlage sein, weil sie Diebstahl, Vandalismus und Hagel abdeckt. Etwa wenn du ein gestohlenes Auto nicht einfach ersetzen könntest und dann keins
             mehr hättest.
           </p>
+          <p>Wie eng die Ausnahme ist, hängt vom Grund des Verbots ab.</p>
           <p>
-            Gelehrte, die darin Geld gegen mehr Geld sehen, erlauben sie nur in echter Not. Wer sie als Vertrag voller Unbekannter sieht, lässt schon eine Dringlichkeit gelten, also eine Lage wie bei
-            der Teilkasko oben.
+            Gelehrte, die darin Geld gegen mehr Geld sehen, erlauben sie nur in echter Not. Wer sie als Vertrag voller Unbekannter sieht, lässt schon eine dringende Lage gelten, etwa die bei der
+            Teilkasko oben.
           </p>
         </Fliesstext>
       </section>
@@ -842,7 +844,7 @@ const IstVersicherungHaram = () => (
         <Fliesstext>
           <p>Sie ist freiwillig und folgt demselben System wie jede andere Versicherung. Für Makler bringt sie die höchste Provision.</p>
           <p>
-            Gerade in Berufen, die den Körper verschleißen, lehnt die Versicherung die Leistung oft ab, obwohl ein Grund da ist. Eigene Ersparnisse gehören dir dagegen in jedem Fall.
+            Gerade in Berufen, die den Körper verschleißen, zahlt die Versicherung oft nicht, obwohl du wirklich nicht mehr arbeiten kannst. Eigene Ersparnisse gehören dir dagegen in jedem Fall.
           </p>
         </Fliesstext>
       </section>
@@ -851,7 +853,8 @@ const IstVersicherungHaram = () => (
         <H2 id={H.beigabe.id}>{H.beigabe.text}</H2>
         <Fliesstext>
           <p>
-            Ja, wenn du wegen der Sache beitrittst. Im Mieterbund steckt oft ein Rechtsschutz, in der Gewerkschaft auch. Beim Paket gilt dasselbe, solange dein Ziel nicht die Versicherung ist.
+            Ja, wenn du wegen der Sache beitrittst. Im Mieterbund steckt oft ein Rechtsschutz, in der Gewerkschaft auch. Steckt eine Versicherung in einem Paket mit drin, gilt dasselbe, solange dein
+            Ziel nicht die Versicherung ist.
           </p>
           <p>Trittst du bei, um an die Versicherung zu kommen, ist es dieselbe Sünde wie ein Abschluss.</p>
         </Fliesstext>
@@ -865,7 +868,7 @@ const IstVersicherungHaram = () => (
             <strong>Depot wählen.</strong> Im Vergleich siehst du {depotAnzahl} Depots. Platz {nr1.platz} ist {NR_EINS.name}, mit {NR_EINS_ETFS} Halal-ETFs und Fonds.
           </p>
           <p>
-            <strong>Sparplan einrichten.</strong> Wähle einen Halal ETF und trag den Betrag ein, den du sonst als Beitrag zahlst. Der Sparplan zieht ihn danach jeden Monat vom Konto.
+            <strong>Sparplan einrichten.</strong> Wähle einen Halal ETF und trag den Betrag ein, den du sonst als Beitrag zahlst. Der Sparplan zieht ihn danach jeden Monat von deinem Girokonto ab.
           </p>
           <p>
             Welche Fonds es gibt, steht unter <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>. Die Grundlagen findest du unter <TL to="/blog/halal-investieren">{beitragName("/blog/halal-investieren")}</TL>.
@@ -883,7 +886,7 @@ const IstVersicherungHaram = () => (
             Die Takaful-Versicherung ist eine Versicherung auf Gegenseitigkeit. Ein Gelehrter nennt sie bei richtigem Aufbau „im erlaubten Rahmen“.
           </p>
           <p>
-            Erlaubt heißt nach ihm: Du kannst sie nehmen, wenn es unbedingt sein muss, bei einem Schaden, der die Kraft jedes Einzelnen übersteigt, und mäßig. Der Islam drängt nicht dazu.
+            Erlaubt heißt nach ihm: Du kannst sie nehmen, wenn es unbedingt sein muss, also bei einem Schaden, den keiner allein tragen könnte, und nur in Maßen. Der Islam drängt nicht dazu.
           </p>
           <p>Alle zahlen in einen gemeinsamen Topf, und wer einen Schaden hat, bekommt daraus etwas. Es geht um Hilfe untereinander, nicht um Gewinn.</p>
         </Fliesstext>

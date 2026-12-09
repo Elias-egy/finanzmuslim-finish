@@ -162,7 +162,7 @@ export const DepotRatgeber = ({
         du kaufst. Dorthin kommt es zurück, wenn du verkaufst.
       </RText>
       <RText>
-        Auf dieses Verrechnungskonto schaust du als Muslim genau. Worauf noch, steht im nächsten Abschnitt.
+        Auf dieses Verrechnungskonto schaust du als Muslim genau, denn dort zahlen viele Broker Zinsen. Worauf noch, steht im nächsten Abschnitt.
       </RText>
       <RHinweis titel="Depot und Broker meinen hier dasselbe">
         Der Broker führt deine Käufe aus, im Depot liegen deine Anlagen. Fast jeder Broker bietet beides an, darum
@@ -287,11 +287,11 @@ export const DepotRatgeber = ({
             <RH2 id="halal-broker">Halal Broker: Depot-Broker oder CFD-Broker mit islamischem Konto?</RH2>
             <RText>
               Mit Halal Broker ist ein Broker gemeint, bei dem dein Depot ohne Zinsen läuft und du Halal ETFs oder Gold kaufst. Ein islamisches Konto bei einem CFD-Broker streicht nur die
-              Swap-Gebühr, der Hebel bleibt.
+              Swap-Gebühr, die über Nacht anfällt. Der Hebel bleibt, du handelst dort also weiter mit Geld vom Broker.
             </RText>
             <RH3 id="was-ist-ein-islamischer-broker">Was ist ein islamischer Broker?</RH3>
             <RText>
-              So nennen manche Forex- und CFD-Broker ihr swapfreies Konto. Für ein Depot mit Halal ETFs brauchst du es nicht, dort zählt, ob dein Guthaben ohne Zinsen liegt.
+              So nennen manche Forex- und CFD-Broker ihr Konto ohne Swap-Gebühr. Für ein Depot mit Halal ETFs brauchst du es nicht, dort zählt, ob dein Guthaben ohne Zinsen liegt.
             </RText>
             <RTabelle
               unterschrift={`Depot-Broker wie ${nr1.name} und CFD-Broker mit islamischem Konto im Vergleich: Besitz, Hebel, Swap-Gebühr und Zinsen aufs Guthaben`}
@@ -452,7 +452,7 @@ export const DepotRatgeber = ({
           },
           {
             titel: "Sparplan",
-            text: `Was eine Ausführung im Sparplan kostet. Bei ${depotSparplanFrei} Depots ist sie kostenlos.`,
+            text: `Was eine einzelne Sparplan-Rate kostet. Bei ${depotSparplanFrei} Depots ist sie kostenlos.`,
           },
           {
             titel: "Fremdkosten",
@@ -498,7 +498,7 @@ export const DepotRatgeber = ({
           Kapitalverwaltungsgesellschaft), gelesen 01.12.2026. */}
       <RText>
         Bei einem ETF gibt es eine zweite Trennung. Das Geld im Fonds ist Sondervermögen und liegt getrennt vom Vermögen der
-        Fondsgesellschaft.
+        Fondsgesellschaft. Geht die Fondsgesellschaft pleite, gehört dein Anteil also nicht zu ihrem Vermögen.
       </RText>
       {/* Quelle: https://www.gesetze-im-internet.de/eaeg/__4.html (§ 4 Abs. 2 EAEG: „90 Prozent … und den Gegenwert von 20 000 Euro“),
           gelesen 01.12.2026. */}
@@ -577,7 +577,7 @@ export const DepotRatgeber = ({
         verkaufst sie.
       </RText>
       <RText>
-        Beende vorher deine Sparpläne, damit keine Ausführung mehr ansteht. Dann kündigst du schriftlich oder im
+        Beende vorher deine Sparpläne, damit keine Rate mehr abgebucht wird. Dann kündigst du schriftlich oder im
         Online-Banking.
       </RText>
       <RText>

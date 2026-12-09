@@ -119,7 +119,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Gilt die Fatwa von 1999 auch für mich?",
     antwort: [
-      "Nicht automatisch. Der Europäische Rat für Fatwa und Forschung hat 1999 mit Mehrheit entschieden, dass eine konventionelle Hypothek unter bestimmten Umständen zulässig sein kann.",
+      "Nicht automatisch. Der Europäische Rat für Fatwa und Forschung hat 1999 mit Mehrheit entschieden, dass ein Baukredit mit Zinsen unter bestimmten Umständen zulässig sein kann.",
       "Die Entscheidung hält fest, dass Zins verboten ist, und stützt sich auf eine Härte im Einzelfall.",
       "Ob diese Härte bei dir vorliegt, prüft ein Gelehrter mit Rückfragen zu deiner Lage. Wer sich ungeprüft darauf beruft, hat nur einen Zinsvertrag.",
     ],
@@ -128,7 +128,8 @@ export const FRAGEN: Frage[] = [
     // SEO117 R4: vorher „Ist Mietkauf islamisch in Ordnung?“; die Frage „Ist Mietkauf halal?“ steht jetzt als H2, hier bleibt der Vertragsteil.
     frage: "Worauf achte ich beim Mietkauf eines Hauses?",
     antwort: [
-      "Es kommt auf die Bauart an. Stehen Miete und Kaufverpflichtung in einem Vertrag, sehen Gelehrte das kritisch, weil das islamische Recht keinen Eigentumsvorbehalt kennt: Eigentum geht ganz über oder gar nicht.",
+      "Es kommt auf die Bauart an. Stehen Miete und Kaufverpflichtung in einem Vertrag, sehen Gelehrte das kritisch.",
+      "Der Grund: Das islamische Recht kennt kein „gehört dir erst, wenn alles bezahlt ist“ (Eigentumsvorbehalt). Eigentum geht ganz über oder gar nicht.",
       "Läuft erst ein reiner Mietvertrag und folgt am Ende ein eigener, neuer Kaufvertrag, ist es zulässig.",
     ],
   },
@@ -156,7 +157,8 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ich habe schon einen Zinskredit laufen. Was jetzt?",
     antwort: [
-      "Die verbreitete Empfehlung ist, nicht in Panik zu verfallen, sondern so schnell wie möglich herauszukommen. Also Sondertilgungen nutzen, wo sie erlaubt sind, und prüfen, ob eine Umschuldung auf ein zulässiges Modell möglich ist.",
+      "Die verbreitete Empfehlung ist, nicht in Panik zu verfallen, sondern so schnell wie möglich herauszukommen.",
+      "Also extra Beträge auf den Kredit zahlen (Sondertilgungen), wo der Vertrag das erlaubt, und prüfen, ob du den Kredit durch ein zulässiges Modell ablösen kannst.",
       "Bevor du eine bestehende Finanzierung kündigst, sprich mit jemandem, der dein konkretes Risiko einschätzen kann.",
     ],
   },
@@ -185,7 +187,7 @@ export const FRAGEN: Frage[] = [
     frage: "Gilt Miete als rausgeworfenes Geld?",
     antwort: [
       "Nein. Du bezahlst dafür, irgendwo zu wohnen, und bekommst dafür eine Gegenleistung.",
-      "Miete überlässt dir die Nutzung gegen Entgelt, das ist im Islam ein erlaubter Vertrag. Welche Rechte du als Mieter in Deutschland hast, steht im Mietvertrag und im Mietrecht.",
+      "Bei der Miete zahlst du dafür, etwas zu nutzen, und das ist im Islam ein erlaubter Vertrag. Welche Rechte du als Mieter in Deutschland hast, steht im Mietvertrag und im Mietrecht.",
     ],
   },
 ];
@@ -265,9 +267,9 @@ const HausKaufenOhneZinsen = () => (
       {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 240 Zeichen. */}
       <Fliesstext>
         <p data-antwort-zuerst="">
-          Haus kaufen ohne Zinsen: Der normale Baukredit ist nach einer Gelehrtenquelle klar nicht zulässig. Es gibt Alternativen aus dem islamischen Finanzwesen.
+          Haus kaufen ohne Zinsen: Der normale Baukredit ist nach einem Gelehrten klar nicht zulässig. Es gibt Alternativen aus dem islamischen Finanzwesen.
         </p>
-        <p>Eine Gelehrtenquelle kennt Stand September 2025 keine halale Immobilienfinanzierung in Deutschland. Ein Ratenkauf direkt vom privaten Eigentümer ist der unstrittigste Weg von allen.</p>
+        <p>Ein Gelehrter kannte im September 2025 keine halale Immobilienfinanzierung in Deutschland. Ein Ratenkauf direkt vom privaten Eigentümer ist der unstrittigste Weg von allen.</p>
         <p>
           Alle {depotAnzahl} Depots mit Kosten siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
         </p>
@@ -284,7 +286,7 @@ const HausKaufenOhneZinsen = () => (
               <strong>Modelle:</strong> Es gibt drei anerkannte Alternativen: Murabaha, Miete mit Kaufende und die abnehmende Musharaka. Bei allen kauft der Anbieter das Haus zuerst selbst. Bei der Miete mit Kaufende entscheidet, ob es ein Vertrag ist oder zwei getrennte. Einen fertigen Anbieter in Deutschland kennt ein Gelehrter nicht.
             </li>
             <li>
-              <strong>Fatwa von 1999:</strong> Die Fatwa von 1999 hebt das Zinsverbot nicht auf. Sie ist eine Härtefallregel, die geprüft werden muss.
+              <strong>Fatwa von 1999:</strong> Die Fatwa von 1999 hebt das Zinsverbot nicht auf. Sie gilt nur in einem echten Härtefall, und den muss ein Gelehrter für dich prüfen.
             </li>
             <li>
               <strong>Ratenkauf vom Eigentümer:</strong> Ein Ratenkauf direkt vom privaten Eigentümer ist der unstrittigste Weg von allen.
@@ -322,7 +324,7 @@ const HausKaufenOhneZinsen = () => (
             zeilen={[
               { schluessel: "baukredit", merkmal: "Normaler Baukredit", werte: ["Nicht zulässig.", "Üblich, aber keine Lösung."] },
               { schluessel: "ratenkauf", merkmal: "Ratenkauf vom Eigentümer", werte: ["Zulässig, weil nur zwei Personen beteiligt sind.", "Möglich, aber selten."] },
-              { schluessel: "murabaha", merkmal: "Murabaha", werte: ["Handelsgewinn, wenn der Aufschlag vorher feststeht.", "Für Immobilien nicht praxisrelevant."] },
+              { schluessel: "murabaha", merkmal: "Murabaha", werte: ["Handelsgewinn, wenn der Aufschlag vorher feststeht.", "Für Häuser in der Praxis kein Thema."] },
               { schluessel: "ijara", merkmal: "Miete mit Kaufende", werte: ["Erlaubt, wenn es zwei Verträge sind.", "Für Banken keine wirkliche Alternative."] },
               { schluessel: "musharaka", merkmal: "Abnehmende Musharaka", werte: ["Von vielen Gelehrten bevorzugt.", "Keine klassische Art, ein Haus zu finanzieren. Projekte laufen in England."] },
             ]}
@@ -336,11 +338,11 @@ const HausKaufenOhneZinsen = () => (
         <Fliesstext>
           <p>Bei einem Baukredit leiht dir die Bank Geld. Nach der Laufzeit hast du deutlich mehr zurückgezahlt, als du bekommen hast.</p>
           <p>Eine Gelehrtenquelle sagt, aus islamischer Sicht sei das ganz klar haram. Es gebe keinen Zweifel daran, dass diese Immobilienfinanzierung haram ist.</p>
-          <p>So läuft ein normaler Baukredit nach seiner Beschreibung ab: Es ist ein Annuitätendarlehen, das an einen jährlichen Zinssatz geknüpft ist.</p>
+          <p>So läuft ein normaler Baukredit nach seiner Beschreibung ab: Es ist ein Kredit mit gleich hoher Monatsrate (Annuitätendarlehen), an einen jährlichen Zinssatz geknüpft.</p>
           <p>Normale Banken verlangen von normalen Leuten etwa 20 % Eigenkapital. Den Zinssatz legt die Bank in der Regel für zehn Jahre fest.</p>
-          <p>Danach bleibt eine offene Restschuld. Am Anfang tilgst du meist nur fünf bis zehn Prozent, der Standard sind 32 bis 35 Jahre Laufzeit.</p>
+          <p>Danach ist noch ein Rest des Kredits offen. Am Anfang zahlst du vom geliehenen Betrag meist nur fünf bis zehn Prozent zurück, der Standard sind 32 bis 35 Jahre Laufzeit.</p>
           <p>Du bist damit 30 bis 35 Jahre deines Lebens verschuldet. Die Immobilie, die dich schützen sollte, wird nach seinen Worten zum Gefängnis.</p>
-          <p>Er erzählt von einem Mann, der nach zehn Jahren noch rund 620.000 Euro Restschuld hatte. Für die Anschlussfinanzierung bekam er 4,5 % statt früher 2,8 %.</p>
+          <p>Er erzählt von einem Mann, der nach zehn Jahren noch rund 620.000 Euro Restschuld hatte. Für den Kredit danach (Anschlussfinanzierung) bekam er 4,5 % statt früher 2,8 %.</p>
           <p>Die Bank trägt dabei kein nennenswertes Risiko, sagt er, weil sie sich extrem absichert. Am Ende zahlt man krasse Summen obendrauf, wodurch das Haus für dich viel teurer wird.</p>
           <p>Der Kern des Zinsverbots ist genau das: Gewinn ohne Risiko und ohne Gegenleistung. Wer etwas verdienen will, soll dafür ein Risiko tragen oder eine Leistung erbringen.</p>
         </Fliesstext>
@@ -348,7 +350,7 @@ const HausKaufenOhneZinsen = () => (
             (Dispo, Zinsen aufs Guthaben, „in zehn Minuten“), die 30 Jahre aus dem Absatz oben („30 bis 35 Jahre deines Lebens verschuldet“); keine religiöse Aussage. */}
         <GiroBruecke>
           <p>Und Zinsen stecken nicht nur im Baukredit. Die wenigsten Muslime wissen, dass sie über ihr eigenes Girokonto tagtäglich mit Zinsen arbeiten, lange bevor sie an ein Haus denken.</p>
-          <p>Ein eingeräumter Dispo oder Zinsen aufs Guthaben reichen schon. Aus dem Baukredit kommst du 30 Jahre nicht raus, aus diesen Zinsen mit einem kurzen Check und zehn Minuten Wechsel.</p>
+          <p>Dafür reicht schon ein Dispo, also der Rahmen, mit dem die Bank dich ins Minus lässt, oder Zinsen aufs Guthaben. Aus dem Baukredit kommst du 30 Jahre nicht raus, aus diesen Zinsen mit einem kurzen Check und zehn Minuten Wechsel.</p>
         </GiroBruecke>
       </section>
 
@@ -357,10 +359,11 @@ const HausKaufenOhneZinsen = () => (
         <Fliesstext>
           <p>Bei Murabaha kauft die Bank das Haus selbst und verkauft es mit einem Gewinnaufschlag an dich weiter. Diesen Preis zahlst du in Raten.</p>
           <p>Der Aufschlag ist ein Handelsgewinn, kein Zins. Er steht am Anfang fest und ändert sich nicht mehr, egal wie lange du brauchst. Es gibt keine Verzugszinsen, die die Summe wachsen lassen.</p>
-          <p>Bei einer echten Murabaha sind es zwei eigenständige Kaufverträge, die nicht miteinander gekoppelt sind. Dein Wunsch, das Haus zu kaufen, ist der einzige Grund, warum die Bank es kauft.</p>
+          <p>Bei einer echten Murabaha sind es zwei eigenständige Kaufverträge: Erst kauft die Bank vom Verkäufer, dann kaufst du von der Bank.</p>
+          <p>Die beiden hängen nicht aneinander. Dein Wunsch, das Haus zu kaufen, ist der einzige Grund, warum die Bank es kauft.</p>
           <p>Du musst den Einkaufspreis der Bank kennen, nicht nur den Endpreis. Genau das unterscheidet diesen Vertrag von einem normalen Verkauf: Der Verkäufer legt offen, was er selbst gezahlt hat, und nennt seinen Aufschlag.</p>
-          <p>Und du darfst nach dem Ankauf nicht gezwungen werden, der Bank das Haus abzukaufen. Dein Versprechen im Vorfeld bindet dich religiös, aber es ist kein Vertrag.</p>
-          <p>Für Immobilien in Deutschland ist Murabaha trotzdem nicht praxisrelevant. Der erste Grund sind die Steuern.</p>
+          <p>Hat die Bank das Haus gekauft, darf sie dich nicht zwingen, es ihr abzukaufen. Dein Versprechen vorher bindet dich religiös, aber es ist kein Vertrag.</p>
+          <p>Bei Häusern in Deutschland spielt Murabaha in der Praxis trotzdem keine Rolle. Der erste Grund sind die Steuern.</p>
           <p>Kauft die Bank das Haus, fällt Grunderwerbsteuer an. Verkauft sie es innerhalb von zehn Jahren weiter, kommt Spekulationssteuer dazu, und beim Kunden fällt Grunderwerbsteuer noch einmal an.</p>
           <p>Du zahlst damit Steuern über Steuern, nur damit diese Art der Finanzierung möglich wird.</p>
         </Fliesstext>
@@ -372,7 +375,7 @@ const HausKaufenOhneZinsen = () => (
           {/* Fundstellen: Hourani Ep. 22, 00:46:51 („Mietkauf in Deutschland ist so eine Art von, ich miete etwas und kaufe es gleichzeitig.“), 00:46:58 („Das ist islamisch gesehen
               problematisch, oder nicht gestattet,“), 00:48:20 (Miete, die im Kauf endet). */}
           <p>Es kommt auf die Bauart an. Beim Mietkauf eines Hauses mietest du und kaufst zugleich. Diesen Mietkauf, wie er in Deutschland üblich ist, nennt ein Gelehrter islamisch problematisch oder nicht gestattet.</p>
-          <p>Der Grund: Bei jedem Kauf gibt es eine sofortige Eigentumsübertragung. Einen Eigentumsvorbehalt gibt es im islamischen Recht nicht.</p>
+          <p>Der Grund: Bei jedem Kauf gehört dir die Sache sofort. Ein „gehört dir erst, wenn alles bezahlt ist“ (Eigentumsvorbehalt) gibt es im islamischen Recht nicht.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -426,7 +429,7 @@ const HausKaufenOhneZinsen = () => (
             <li>Ja: Du zahlst Miete nur für den Anteil, der dem Geldgeber gehört.</li>
             <li>Nein: Kein Aufschlag auf den Anteil, den du bereits selbst bezahlt hast. Für dein eigenes Eigentum zahlst du keine Miete.</li>
             <li>Nein: Der Geldgeber darf dich nicht drängen oder zwingen, Anteile abzukaufen.</li>
-            <li>Ja: Es ist auch der Bedeutung nach eine Partnerschaft, ihr teilt Gewinn und Verlust.</li>
+            <li>Ja: Es ist wirklich eine Partnerschaft, nicht nur dem Namen nach, ihr teilt Gewinn und Verlust.</li>
           </ul>
           <p>Als weitere mögliche Art nennt ein Gelehrter eine Genossenschaft. Auch die deutsche Baugenossenschaft ist ein verwandter Gedanke, wenn auch ohne islamische Prüfung.</p>
           <p>Wirst du zahlungsunfähig, landest du nach seinen Worten nicht auf der Straße, weil Partner Gewinn und Verlust teilen.</p>        </Fliesstext>
@@ -435,23 +438,23 @@ const HausKaufenOhneZinsen = () => (
       <section>
         <H2 id={H.fatwa.id}>{H.fatwa.text}</H2>
         <Fliesstext>
-          <p>Nicht automatisch. Der Europäische Rat für Fatwa und Forschung hat 1999 beschlossen, dass Muslime in westlichen Ländern unter bestimmten Umständen eine konventionelle Hypothek aufnehmen dürfen, um eine Wohnung für ihre Familie zu erwerben.</p>
+          <p>Nicht automatisch. Der Europäische Rat für Fatwa und Forschung hat 1999 beschlossen, dass Muslime in westlichen Ländern unter bestimmten Umständen einen Baukredit mit Zinsen aufnehmen dürfen, um eine Wohnung für ihre Familie zu kaufen.</p>
           <p>Diese vier Punkte solltest du kennen, bevor du dich darauf berufst:</p>
           <ol>
             <li>
-              <strong>Sie hält selbst fest, dass Zins verboten ist.</strong> Sie stützt sich darauf, dass eine Härte vorliegt, und Härte macht etwas Verbotenes ausnahmsweise zulässig, sie macht es nicht erlaubt.
+              <strong>Sie hält selbst fest, dass Zins verboten ist.</strong> Sie stützt sich darauf, dass eine Härte vorliegt. Eine Härte lässt etwas Verbotenes im Einzelfall ausnahmsweise zu, erlaubt wird es dadurch nicht.
             </li>
             <li>
               <strong>Sie war eine Mehrheitsentscheidung.</strong> Sie war im Rat selbst umstritten und ist bis heute nicht Konsens. Andere Gremien sind ihr ausdrücklich nicht gefolgt.
             </li>
             <li>
-              <strong>Sie ist über fünfundzwanzig Jahre alt.</strong> Sie erging in einer Lage, in der es im Westen praktisch keine Alternativen gab. Seitdem hat sich der Markt bewegt, wenn auch langsam. Wo es eine geprüfte Alternative gibt, fällt die Begründung weg.
+              <strong>Sie ist über fünfundzwanzig Jahre alt.</strong> Sie kam in einer Zeit, in der es im Westen praktisch keine Alternativen gab. Seitdem hat sich der Markt bewegt, wenn auch langsam. Wo es eine geprüfte Alternative gibt, fällt die Begründung weg.
             </li>
             <li>
-              <strong>Sie wurde nicht dir gegeben.</strong> Es ist eine allgemeine Fatwa. Ob sie für dich gilt, ist personenabhängig und muss geprüft werden.
+              <strong>Sie wurde nicht dir gegeben.</strong> Es ist eine allgemeine Fatwa. Ob sie für dich gilt, hängt von deiner Lage ab und muss geprüft werden.
             </li>
           </ol>
-          <p>Sie erlaubt höchstens eine Immobilie für den eigenen Gebrauch. Die Notwendigkeit muss abgeschätzt werden und verhältnismäßig sein.</p>
+          <p>Sie erlaubt höchstens eine Wohnung oder ein Haus, in dem du selbst wohnst. Wie groß die Not ist, muss geprüft werden, und der Kauf muss zu dieser Not passen.</p>
           <p>Ein Gelehrter nennt sie ein Werkzeug für eine Person, die sich wirklich in einer Notlage befindet. Ein qualifizierter Gelehrter muss dafür Gegenfragen stellen.</p>
           <p>Ein Beispiel aus der Praxis: In Frankfurt kündigte ein Vermieter den Mietvertrag, weil die Familie das fünfte Kind bekommen hatte. Der Gelehrte, der den Fall prüfte, hielt die Härte für gegeben.</p>
           <p>Die Auflage lautete, so schnell wie möglich abzubezahlen. Das ist der Unterschied zwischen einer geprüften Ausnahme und einem Freibrief.</p>
@@ -463,8 +466,8 @@ const HausKaufenOhneZinsen = () => (
       <section>
         <H2 id={H.deutschland.id}>{H.deutschland.text}</H2>
         <Fliesstext>
-          <p>Nicht als fertige halale Lösung. Ein Gelehrter kennt Stand September 2025 keine Halal-Alternative für eine Immobilienfinanzierung in Deutschland.</p>
-          <p>Auch von einem Kreditinstitut wie einer Bank kenne er keine, ein Haus halal zu finanzieren. Er nennt es eine Aussage nach seinem Wissensstand.</p>
+          <p>Nicht als fertige halale Lösung. Ein Gelehrter kannte im September 2025 keine Halal-Alternative für eine Immobilienfinanzierung in Deutschland.</p>
+          <p>Auch von einer Bank kenne er kein Angebot, ein Haus halal zu finanzieren. Das sagt er nach seinem Wissensstand.</p>
           <p>Wir haben zu den Anbietern, die sich islamisch nennen, noch keine geprüften Konditionen. Sobald wir sie haben, findest du sie hier im Vergleich.</p>
         </Fliesstext>
 
@@ -485,7 +488,7 @@ const HausKaufenOhneZinsen = () => (
           <p>Ja. Ein Ratenkauf zwischen zwei Privatpersonen ist nach einem Gelehrten halal, weil es Geld gegen Ware ist und nur zwei Personen beteiligt sind.</p>
           <p>Er berichtet von einem kleinen Reihenhaus in Gelsenkirchen für 260.000 Euro. Käufer und Verkäufer einigten sich auf Raten über fünf Jahre.</p>
           <p>Er sagt aber auch: Das ist eine Möglichkeit, die selten ist. Wie viele Hausbesitzer kennst du, die gerade ihr Haus verkaufen wollen?</p>
-          <p>Oft verkaufen Großimmobilieninvestoren über Maklerbüros, und die haben keine Lust, jahrelang auf ihr Geld zu warten. Auch im Erbfall wollen viele das Geld sofort haben.</p>
+          <p>Oft verkaufen große Immobilien-Investoren über Makler, und die haben keine Lust, jahrelang auf ihr Geld zu warten. Auch im Erbfall wollen viele das Geld sofort haben.</p>
           <p>Auch einen Mietkauf mit einem privaten Eigentümer hält er für möglich, eher bei kleineren Wohnungen.</p>
           <p>
             Wie ein Ratenkauf ohne Bank aufgebaut ist, steht unter <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
@@ -499,7 +502,7 @@ const HausKaufenOhneZinsen = () => (
           <p>Vier Fragen entscheiden darüber, ob ein Angebot hält, was der Name verspricht.</p>
           <ul>
             <li>
-              <strong>Kauft der Anbieter das Haus wirklich?</strong> Wenn er nur Geld überweist und ein Formular anders beschriftet, ist es ein Kredit mit anderem Namen. Frag nach dem Grundbucheintrag.
+              <strong>Kauft der Anbieter das Haus wirklich?</strong> Wenn er nur Geld überweist und ein Formular anders beschriftet, ist es ein Kredit mit anderem Namen. Frag nach dem Grundbucheintrag, dort steht, wem das Haus gehört.
             </li>
             <li>
               <strong>Was passiert bei Zahlungsverzug?</strong> Ein zulässiger Vertrag kennt keine Verzugszinsen. Der Preis steht fest und darf nicht wachsen, weil du später zahlst.
@@ -521,13 +524,13 @@ const HausKaufenOhneZinsen = () => (
         <H2 id={H.sparen.id}>{H.sparen.text}</H2>
         <Fliesstext>
           <p>
-            Du legst den Eigenanteil in ein Depot oder Konto, auf dem dein Guthaben keine Zinsen bekommt. In unserem Vergleich liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
+            Du legst den Eigenanteil in ein Depot oder Girokonto, auf dem dein Guthaben keine Zinsen bekommt. In unserem Vergleich liegt {NR_EINS.name} auf Platz {nr1.platz} von {depotAnzahl} Depots.
           </p>
           <p>
             {depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen auf dem Guthaben.
           </p>
           <p>
-            Wer statt zu tilgen jeden Monat anlegt, findet Depots mit kostenlosem Sparplan unter <TL to={ETF_SPARPLAN}>{ANKER_VERGLEICH[ETF_SPARPLAN]}</TL>.
+            Wer, statt einen Kredit abzuzahlen, jeden Monat anlegt, findet Depots mit kostenlosem Sparplan unter <TL to={ETF_SPARPLAN}>{ANKER_VERGLEICH[ETF_SPARPLAN]}</TL>.
           </p>
           <p>
             Wann du deinen Eigenanteil zusammen hast, zeigt dir der <TL to="/sparzielrechner">Sparrechner</TL>.

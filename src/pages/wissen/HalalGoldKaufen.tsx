@@ -180,6 +180,7 @@ const groesseKurz = (a: (typeof GOLD)[number]) => {
  * Emittent HANetf ETC Securities plc, gelesen 08.12.2026 in Runde 5); Invesco: Prospekt der Invesco Physical Markets plc vom 04.06.2026 (oesterreich.ts);
  * WisdomTree: Prüfbericht des Al-Qalam-Panels an den Vorstand von WisdomTree Metal Securities (halalAnlagen.ts). Eine Lieferung an Privatanleger ist für
  * Invesco und WisdomTree bei uns nicht belegt (Emittenten-Seiten per curl gesperrt, HTTP 403 und 406 am 08.12.2026). Kein Urteil betrifft eins dieser Produkte selbst.
+ * Runde 13 (09.12.2026): Prospekte von Invesco und WisdomTree jetzt gelesen, Lieferung je ETC daraus (Kommentar unten).
  */
 const EMITTENT: Record<string, string> = {
   [ROYAL_MINT]: "HANetf ETC Securities plc",
@@ -188,8 +189,55 @@ const EMITTENT: Record<string, string> = {
   JE00BN2CJ301: "WisdomTree Metal Securities",
   JE00B588CD74: "WisdomTree Metal Securities",
 };
+/*
+ * SEO118 Runde 13 (ChatGPT-Chat 1, Lücke „Gold-ETC je Produkt“: Steuernachweis, Mindestmenge und Kosten der Auslieferung, Besicherung, Zertifikatsdatum;
+ * Vault data/seo/seo118/r13/bau-gold.md, Kopien in r13/belege/). Alle Dokumente am 09.12.2026 per curl gelesen:
+ * Royal Mint: Basisprospekt der HANetf ETC Securities plc vom 08.09.2026 (PROSPEKT_RM unten). S. 17: „Each Metal Security carries a right on Redemption to delivery
+ *   in Metal … Any Securityholder may Redeem Metal Securities directly with the Issuer“; Rücknahme schriftlich (Condition 7.4), KYC, Gebühr vorab, für Anleger ohne
+ *   AP-Status „equal to the Issuer’s costs of complying with the Redemption Form … will not be greater than €600“ (S. 19 f.); Abwicklung „on the second business day
+ *   following the Trade Date“ (S. 18) auf ein „unallocated bullion account loco London with a member of the LBMA“ (Begriff „Securityholder Metal Account“);
+ *   „secured limited recourse debt obligation“; Trustee und Security Trustee „The Law Debenture Trust Corporation p.l.c.“; Custodian „The Royal Mint Limited …
+ *   wholly owned by His Majesty’s Treasury“, Gold „allocated“ und „segregated“. Section 14 D „Taxation – Germany“ (S. 213 ff.): BFH VIII R 35/14, VIII R 7/17, BMF
+ *   14.05.2025, „A sale after the end of the 12-month holding period should not be a taxable transaction and profits therefore will be tax free“; „the delivery of gold
+ *   in case of redemption … does not qualify as a taxable disposition“ (BFH IX R 33/17). Ein Schreiben der Finanzverwaltung zu genau diesem ETC gibt es nicht.
+ *   Final Terms vom 03.12.2026 (Tranche 371): „Metal Entitlement per Security 0.009838944 fine troy ounce of gold“ (Trade Date 02.12.2026), daraus UNZE_ANTEILE.
+ *   HANetf-Artikel „physische Auslieferung“ vom 18.02.2024: „kleinere Anleger auf Wunsch physische Goldbarren oder Münzen direkt nach Hause geliefert bekommen können“.
+ *   HANetf-FAQ RMAU: der Trustee „would be in charge of enforcing the security interest over the gold in the unlikely case of an Issuer bankruptcy“, „any outstanding
+ *   claims would be extinguished“. Eine Mindestmenge für die Auslieferung nennt keins dieser Dokumente (darum steht auf der Seite keine).
+ * Invesco Physical Gold: Basisprospekt der Invesco Physical Markets plc vom 04.06.2026: auf Wunsch „Physical Settlement“ auf ein „unallocated account in London with a
+ *   member of the LBMA or the LPPM“; Trustee und Security Trustee „Intertrust Trustees Limited“; Custodian „JPMorgan Chase Bank, N.A.“; Steuerteil nur Irland und UK.
+ * WisdomTree: Basisprospekt der WisdomTree Metal Securities Limited vom 06.03.2026: Rücknahme nur durch Authorised Participants; Anleger ohne diesen Status bei Core
+ *   Physical und Physical Swiss Gold „by way of physical delivery … for at least 1 kilogram of gold“ an eine Bank (Swiss Gold: „a credit institution authorised in
+ *   Germany“); Custodian HSBC Bank plc (London), beim Swiss Gold JPMorgan Chase Bank N.A. (Zürich); Trustee „The Law Debenture Trust Corporation p.l.c.“, „all the Bullion
+ *   … is held at each Custodian in the name of the Trustee“; Steuerteil nur UK, Irland, Jersey. Produktseiten von WisdomTree per curl gesperrt (HTTP 403).
+ */
+const PROSPEKT_RM = "https://hanetf.com/wp-content/docs/HANetf%20Metals%20Programme%20Base%20Prospectus%20Final%2008.09.2026.pdf";
+/** Anteile für eine Feinunze aus den Final Terms (0,009838944 Unzen je Anteil am 02.12.2026); die Menge je Anteil sinkt täglich um die Kosten. */
+const UNZE_ANTEILE = Math.round(1 / 0.009838944);
+const RM_KURS = kursFuerIsin(ROYAL_MINT)?.kurs ?? null;
+const UNZE_EURO = RM_KURS ? Math.round((RM_KURS * UNZE_ANTEILE) / 10) * 10 : null;
 const LIEFERUNG_BELEGT: Record<string, string> = {
-  [ROYAL_MINT]: "ja, Barren und Münzen bei der Royal Mint, Gold den Anlegern zugeordnet",
+  [ROYAL_MINT]: "ja, Barren und Münzen, auch nach Hause",
+  IE00B579F325: "auf Antrag auf ein Goldkonto in London",
+  JE00B1VS3770: "nein, nur für Handelsbanken",
+  JE00BN2CJ301: "ab 1 kg an eine Bank",
+  JE00B588CD74: "ab 1 kg an eine Bank in Deutschland",
+};
+/** Treuhänder je Gold-ETC aus den drei Prospekten (Kommentar oben). Verwahrer: Royal Mint (Wales), Invesco JPMorgan Chase Bank, WisdomTree HSBC (London) und beim Swiss Gold JPMorgan (Zürich). */
+const TREUHAENDER: Record<string, string> = {
+  [ROYAL_MINT]: "Law Debenture Trust",
+  IE00B579F325: "Intertrust Trustees",
+  JE00B1VS3770: "Law Debenture Trust",
+  JE00BN2CJ301: "Law Debenture Trust",
+  JE00B588CD74: "Law Debenture Trust",
+};
+/** Datum der aktuellen Shariah-Nachweise aus den Dokumenten selbst (r13/belege: Amanie 17.06.2026 und 01.06.2026, Al-Qalam 22.06.2026). */
+const NACHWEIS_STAND: Record<string, { text: string; link: string }> = {
+  [ROYAL_MINT]: { text: "Shariah-Zertifikat von Amanie Advisors vom 17.06.2026 für 2025", link: "ansehen" },
+  IE00B579F325: { text: "Shariah-Zertifikat von Amanie Advisors vom 01.06.2026 für 2025", link: "ansehen" },
+  JE00B1VS3770: { text: "Prüfbericht von Al-Qalam vom 22.06.2026", link: "ansehen" },
+  JE00BN2CJ301: { text: "Prüfbericht von Al-Qalam vom 22.06.2026", link: "ansehen" },
+  JE00B588CD74: { text: "Prüfbericht von Al-Qalam vom 22.06.2026", link: "ansehen" },
 };
 const depots = (isin: string) => (ANLAGEN_KAUFBAR[isin]?.kaufbar.length ? kaufbarBei(isin).length : null);
 const pruefer = (z: string | undefined) => (z ?? "").split(",")[0];
@@ -801,9 +849,9 @@ const HalalGoldKaufen = () => (
               depotZeile(a.isin),
               `Kurs: 1 Jahr ${prozentText(kursFuerIsin(a.isin)?.r1j)}, 5 Jahre ${prozentText(kursFuerIsin(a.isin)?.r5j)}`,
               <>
-                Geprüft von {pruefer(a.zertifizierer)}:{" "}
+                {NACHWEIS_STAND[a.isin]?.text ?? `Geprüft von ${pruefer(a.zertifizierer)}`}:{" "}
                 <a href={a.zertifikatLink} target="_blank" rel="noopener noreferrer">
-                  Zertifikat ansehen
+                  {NACHWEIS_STAND[a.isin]?.link ?? "Zertifikat ansehen"}
                 </a>
               </>,
             ]}
@@ -817,6 +865,16 @@ const HalalGoldKaufen = () => (
             }
           />
         ))}
+        {/* SEO118 Runde 13: Auslieferung beim Royal-Mint-ETC, Belege im Kommentar über LIEFERUNG_BELEGT (Prospekt 08.09.2026, Final Terms 03.12.2026, HANetf-Artikel 18.02.2024). */}
+        <H3 id="royal-mint-liefern">Wie lässt du dir Gold vom Royal-Mint-ETC liefern?</H3>
+        <Fliesstext>
+          <p>
+            Ein Anteil ist knapp ein Hundertstel Unze Gold. Für eine Unze (31 Gramm) brauchst du rund {UNZE_ANTEILE} Anteile
+            {UNZE_EURO ? `, am ${kursStand} rund ${UNZE_EURO.toLocaleString("de-DE")} €` : ""}.
+          </p>
+          <p>Du stellst bei HANetf einen schriftlichen Antrag, zahlst vorab die Gebühr von höchstens 600&nbsp;€ und überträgst die Anteile.</p>
+          <p>Das Gold geht auf ein Goldkonto in London. Kleinere Anleger lassen sich Barren oder Münzen nach Hause liefern.</p>
+        </Fliesstext>
       </section>
 
       <section>
@@ -929,6 +987,9 @@ const HalalGoldKaufen = () => (
             Beim ETC hast du einen Anspruch gegen den Emittenten, beim Royal-Mint-ETC ist das die HANetf ETC Securities plc. Dahinter liegt Gold, das den Anlegern zugeordnet ist. Das
             Risiko des Emittenten trägst du trotzdem mit.
           </p>
+          {/* SEO118 Runde 13: Besicherung und Treuhänder aus den drei Basisprospekten und der HANetf-FAQ RMAU (Kommentar über LIEFERUNG_BELEGT); alle fünf sind
+              „secured limited recourse“: nur das Gold der Klasse haftet, der Rest der Forderung verfällt. Treuhänder je ETC in der Tabelle unter der Steuer. */}
+          <p>Fällt er aus, setzt ein Treuhänder deine Rechte am Gold durch. Mehr als dieses Gold steht dir nicht zu.</p>
         </Fliesstext>
         <H3 id="gold-etc-steuer">Wann ist der Gewinn aus einem Gold-ETC steuerfrei?</H3>
         <Fliesstext>
@@ -963,16 +1024,21 @@ const HalalGoldKaufen = () => (
             </a>
             ).
           </p>
+          {/* SEO118 Runde 13: produktspezifischer Steuerteil im Basisprospekt von HANetf (Section 14 D „Taxation – Germany“, Kommentar über LIEFERUNG_BELEGT). */}
           <p>
-            Ob dein ETC einen Anspruch auf Lieferung von Gold gibt, steht in seinen Bedingungen. Die Tabelle zeigt je Gold-ETC dieser Liste, was wir dazu beim Emittenten gefunden haben.
+            Der{" "}
+            <a href={PROSPEKT_RM} target="_blank" rel="noopener noreferrer">
+              Verkaufsprospekt des Royal-Mint-ETC
+            </a>{" "}
+            sagt: Jeder Anteil gibt ein Recht auf Lieferung von Gold, und für Anleger in Deutschland rechnet er mit steuerfreiem Gewinn nach zwölf Monaten.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE} data-gold-steuer>
           <RuhigeTabelle
             kompakt
             merkmalTitel="Gold-ETC"
-            beschriftung="Gold-ETCs dieser Liste: Emittent und ob Privatanleger sich das Gold liefern lassen können"
-            spalten={["Emittent", "Gold an dich lieferbar?"]}
+            beschriftung="Gold-ETCs dieser Liste: Emittent, Lieferung an dich und Treuhänder"
+            spalten={["Emittent", "Gold an dich lieferbar?", "Treuhänder"]}
             zeilen={GOLD.map((a) => ({
               schluessel: a.isin,
               merkmal: (
@@ -981,15 +1047,15 @@ const HalalGoldKaufen = () => (
                   <span className="block text-[13px] font-normal leading-5 text-muted-foreground">{a.isin}</span>
                 </>
               ),
-              werte: [EMITTENT[a.isin] ?? "k.\u00a0A.", LIEFERUNG_BELEGT[a.isin] ?? "keine Angabe gefunden"],
+              werte: [EMITTENT[a.isin] ?? "k.\u00a0A.", LIEFERUNG_BELEGT[a.isin] ?? "keine Angabe gefunden", TREUHAENDER[a.isin] ?? "keine Angabe"],
             }))}
-            quelle="Royal Mint: Produktseite von HANetf, Stand 08.12.2026. Invesco: Prospekt der Invesco Physical Markets plc vom 04.06.2026. WisdomTree: Prüfbericht des Al-Qalam-Panels vom 22.06.2026."
+            quelle="Verkaufsprospekte von HANetf (08.09.2026), Invesco (04.06.2026) und WisdomTree (06.03.2026)."
           />
         </div>
         <Fliesstext>
           <p>
-            Nur beim Royal-Mint-ETC haben wir gefunden, dass Privatanleger sich das Gold liefern lassen. Ein Urteil zu genau diesem ETC gibt es nicht, die Urteile betrafen Xetra-Gold und
-            Gold Bullion Securities.
+            Nur beim Royal-Mint-ETC kommt das Gold bis nach Hause, und nur sein Prospekt ordnet die deutsche Steuer ein. Ein Urteil zu genau diesem ETC
+            gibt es nicht, die Urteile betrafen Xetra-Gold und Gold Bullion Securities.
           </p>
           <p>Bei den anderen ETCs prüfst du die Bedingungen oder fragst deinen Steuerberater.</p>
         </Fliesstext>

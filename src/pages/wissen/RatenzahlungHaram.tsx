@@ -112,7 +112,7 @@ const INHALT: InhaltEintrag[] = [
 
 /** Produkte laut Anbieter, Stand der Seiten 16.09.2026 (Rohablage raw/2026-09-16-paypal-klarna-bedingungen.md). Keine Zinssätze, nur was der Anbieter zum Vertrag schreibt. */
 const PRODUKTE: { id: string; produkt: string; anbieter: string }[] = [
-  { id: "klarna-30", produkt: "Klarna: Bezahle in 30 Tagen", anbieter: "30 Tage ab Versand. In den AGB vom 10.07.2026 sind keine Zinsen erwähnt. Die Forderung geht vom Shop an die Klarna Bank AB." },
+  { id: "klarna-30", produkt: "Klarna: Bezahle in 30 Tagen", anbieter: "30 Tage ab Versand. In den AGB vom 10.07.2026 sind keine Zinsen erwähnt. Deine Schuld geht vom Shop an die Klarna Bank AB über." },
   { id: "klarna-3", produkt: "Klarna: Bezahle in 3 Raten", anbieter: "Klarna nennt es zinsfrei. Die erste Zahlung beim Versand, dann nach 30 und 60 Tagen. Keine Gebühren bei pünktlicher Zahlung." },
   { id: "klarna-rate", produkt: "Klarna: Ratenkauf", anbieter: "Bis zu 36 Raten. Klarna prüft deine Bonität, der Zinssatz steht in den AGB." },
   { id: "paypal-30", produkt: "PayPal: Bezahlung nach 30 Tagen", anbieter: "In den Bedingungen (Stand August 2025) steht keine Zinsbestimmung. PayPal prüft deine Kreditwürdigkeit." },
@@ -126,7 +126,7 @@ const FAELLE: { id: string; fall: string; wort: string; warum: string }[] = [
     id: "spaeter-summe",
     fall: "Später zahlen, in einer Summe",
     wort: "meist unproblematisch",
-    warum: "Du zahlst in 14 oder 30 Tagen denselben Betrag. Ein reiner Zahlungsaufschub des Händlers, kein Kredit. Achte nur darauf, was bei Verzug passiert.",
+    warum: "Du zahlst in 14 oder 30 Tagen denselben Betrag. Der Händler lässt dir nur mehr Zeit, das ist kein Kredit. Achte nur darauf, was bei Verzug passiert.",
   },
   { id: "raten-gleich", fall: "Raten beim Händler, Preis unverändert", wort: "in Ordnung", warum: "Die Summe aller Raten entspricht dem Preis, und es steht kein Kreditvertrag dahinter." },
   {
@@ -141,7 +141,7 @@ const FAELLE: { id: string; fall: string; wort: string; warum: string }[] = [
     wort: "Kreditvertrag",
     warum: "Erkennbar an Bonitätsprüfung, Einkommensangaben und einem Bankennamen im Kleingedruckten. Mit einer Bank dazwischen bleibt es ein Kredit, auch wenn 0 % draufsteht.",
   },
-  { id: "verzug", fall: "Verzugszinsen in den Bedingungen", wort: "fällt weg", warum: "Wächst die Schuld, wenn du zu spät zahlst, ist die Zinsklausel schon vereinbart. Für viele Gelehrte ist die Vereinbarung das Problem, nicht erst der Fall, dass sie greift." },
+  { id: "verzug", fall: "Verzugszinsen in den Bedingungen", wort: "fällt weg", warum: "Wächst die Schuld, wenn du zu spät zahlst, ist die Zinsklausel schon vereinbart. Für viele Gelehrte ist schon die Unterschrift unter diese Klausel das Problem, auch wenn du nie zu spät zahlst." },
 ];
 
 /** Muster der Daten: jede fest geschriebene Aussage des Beitrags wird von den Daten getragen (Test). */
@@ -174,7 +174,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Ist eine Null-Prozent-Finanzierung halal?",
     antwort: [
-      "Läuft sie über eine Bank, nach verbreiteter Auffassung nicht. Du unterschreibst einen Kreditvertrag, auch wenn der Zins bei null steht. Der Zinsbetrag ist dabei nicht verschwunden, sondern in der Marge des Händlers eingerechnet.",
+      "Läuft sie über eine Bank, nach verbreiteter Auffassung nicht. Du unterschreibst einen Kreditvertrag, auch wenn der Zins bei null steht. Der Zinsbetrag ist dabei nicht verschwunden: Der Händler zahlt ihn der Bank von seinem Gewinn.",
       "Ein Ratenkauf direkt beim Händler ohne Bank ist der saubere Weg.",
     ],
   },
@@ -189,14 +189,14 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Was ist mit dem Handyvertrag, bei dem das Gerät dabei ist?",
     antwort: [
-      "Vergleiche den Tarif mit Gerät und denselben Tarif ohne Gerät. Die Differenz mal Laufzeit ist das, was du für das Gerät zahlst.",
+      "Vergleiche den Tarif mit Gerät und denselben Tarif ohne Gerät. Der Unterschied mal die Zahl der Monate ist das, was du für das Gerät zahlst. Ein Beispiel: 40 € mit Gerät, 15 € ohne, 24 Monate, dann zahlst du 600 € für das Gerät.",
       "Solange das ein Vertrag mit dem Anbieter ist und der Preis feststeht, ist es ein Ratenkauf. Wird das Gerät über eine Bank finanziert, gilt das Gleiche wie im Laden.",
     ],
   },
   {
     frage: "Darf ich eine Kreditkarte für Ratenzahlung nutzen?",
     antwort: [
-      "Die Teilzahlungsfunktion, oft Revolving genannt, arbeitet mit Zinsen und gehört zu den klarsten Fällen.",
+      "Bei der Teilzahlung, oft Revolving genannt, zahlst du die Rechnung in Teilen ab, und auf den Rest kommen Zinsen. Das ist einer der klarsten Fälle.",
       "Bei der Karte selbst gibt es zwei Auffassungen: Manche halten sie für unproblematisch, solange der volle Betrag jeden Monat ausgeglichen wird, andere sehen schon in der Unterschrift unter einen Vertrag mit Zinsklausel das Problem.",
       <>
         Mehr dazu unter <TL to="/blog/kreditkarte-halal">{beitragName("/blog/kreditkarte-halal")}</TL>.
@@ -207,7 +207,7 @@ export const FRAGEN: Frage[] = [
     frage: "Ich habe schon etwas auf Raten gekauft. Was mache ich jetzt?",
     antwort: [
       "Prüf zuerst, mit wem du den Vertrag hast: mit dem Händler oder mit einer Bank. Zinsen und Aufschläge stehen im Vertrag.",
-      "Die verbreitete Empfehlung ist, den Restbetrag so schnell wie möglich abzulösen, wenn Zinsen oder Aufschläge anfallen. Wo das nicht geht, zahlt man wie vereinbart weiter und vermeidet solche Verträge künftig. Rückabwickeln muss man nichts.",
+      "Die verbreitete Empfehlung ist, den Rest so schnell wie möglich ganz zu zahlen, wenn Zinsen oder Aufschläge anfallen. Wo das nicht geht, zahlt man wie vereinbart weiter und vermeidet solche Verträge künftig. Rückabwickeln muss man nichts.",
       <>
         Wie du aus dem Minus kommst, steht unter <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>. Wie du deinen Fall einordnest, klärst du mit einem Gelehrten.
       </>,
@@ -293,7 +293,7 @@ const RatenzahlungHaram = () => (
           Ist Ratenzahlung haram? Beim Händler nicht, wenn der Preis vor der Unterschrift feststeht. Über eine Bank ist sie ein Kredit, auch bei 0 %. Bei Klarna und PayPal zählt das einzelne Produkt.
         </p>
         <p>
-          Wer statt Raten spart, legt das Geld auf ein Konto ohne Zinsen. Alle {giroAnzahl} Konten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
+          Wer spart, statt in Raten zu zahlen, legt das Geld auf ein Girokonto ohne Zinsen. Alle {giroAnzahl} Konten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
         </p>
       </Fliesstext>
 
@@ -368,7 +368,7 @@ const RatenzahlungHaram = () => (
         <H2 id={H.preis.id}>{H.preis.text}</H2>
         <Fliesstext>
           <p>
-            Ja, solange die Wahl vor dem Vertrag bestand. Ein Verkäufer darf für dieselbe Ware zwei Preise nennen, einen für sofort und einen für später.
+            Ja, solange du vor dem Vertrag wählen konntest. Ein Verkäufer darf für dieselbe Ware zwei Preise nennen, einen für sofort und einen für später.
           </p>
           <p>Du entscheidest dich für einen davon, und damit ist der Preis fest. Was du kaufst, ist eine Ware, kein Geld.</p>
           <p>
@@ -414,14 +414,14 @@ const RatenzahlungHaram = () => (
           <p>Läuft sie über eine Bank, ja. Weil da 0 % Zinsen steht, denken die Leute, es sei halal, sagt ein Gelehrter. Es bleibt trotzdem haram.</p>
           <p>Verkauft dir der Händler die Ware selbst in Raten, ist es Handel und kein Kredit.</p>
           <p>
-            Eine Bank überweist dem Händler sofort den vollen Betrag, und du hast danach einen Vertrag mit dieser Bank. Damit hast du kein Zahlungsziel bekommen, sondern ein
-            Darlehen.
+            Eine Bank überweist dem Händler sofort den vollen Betrag, und du hast danach einen Vertrag mit dieser Bank. Damit hat dir nicht der Händler Zeit zum Zahlen gegeben, sondern die Bank
+            hat dir Geld geliehen.
           </p>
           <p>
-            Ob die Bank mehr zurückbekommt oder gleich viel, ändert an der Art des Vertrags nichts.
+            Es bleibt ein Kreditvertrag, egal ob die Bank mehr zurückbekommt oder gleich viel.
           </p>
           <p>
-            Bei einer Null-Prozent-Finanzierung ist der Zinsbetrag nicht verschwunden, er ist im Preis eingerechnet: Der Händler zahlt ihn der Bank aus seiner Marge, damit die Aktion beworben werden kann.
+            Bei einer Null-Prozent-Finanzierung ist der Zinsbetrag nicht verschwunden, er ist im Preis eingerechnet: Der Händler zahlt ihn der Bank von seinem Gewinn, damit er mit 0 % werben kann.
           </p>
           <p>
             Hier hören die meisten Erklärungen im Internet auf. Du unterschreibst einen Kreditvertrag mit einer Bank, und darauf kommt es an, nicht auf die Zahl, die auf dem Werbeschild steht.
@@ -444,7 +444,7 @@ const RatenzahlungHaram = () => (
             <li>Du musst Angaben zu deinem Einkommen machen.</li>
             <li>Es wird eine Bonitätsprüfung erwähnt.</li>
             <li>Im Kleingedruckten steht der Name einer Bank, den du nicht erwartet hast.</li>
-            <li>Es gibt ein Widerrufsrecht für Verbraucherdarlehen.</li>
+            <li>In den Unterlagen steht „Widerrufsrecht für Verbraucherdarlehen“. Darlehen heißt Kredit.</li>
           </ul>
           <p>Jedes dieser Zeichen heißt: Das ist ein Kreditvertrag.</p>
         </Fliesstext>
@@ -493,7 +493,7 @@ const RatenzahlungHaram = () => (
             PayPal Ratenzahlung ohne Zinsen gibt es nur bei einzelnen Händlern: Sie bieten die Ratenzahlung mit 0 % effektivem Jahreszins an.
           </p>
           <p>Du schließt den Vertrag aber mit PayPal ab, und PayPal schreibt selbst, dass es dabei der Kreditgeber ist.</p>
-          <p>Bei „Bezahlung nach 30 Tagen“ steht in den Bedingungen keine Zinsbestimmung.</p>
+          <p>Bei „Bezahlung nach 30 Tagen“ steht in den Bedingungen nichts von Zinsen.</p>
           <p>
             Verlängerst du die Frist, verlangt PayPal dafür eine Gebühr. Welche, siehst du erst im Konto. Was beim Zins verboten ist, erklärt <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.
           </p>
@@ -537,7 +537,7 @@ const RatenzahlungHaram = () => (
         <Fliesstext>
           <p>
             Du legst die Rate auf ein Konto ohne Zinsen und kaufst später bar. {giroOhneZinsen} von {giroAnzahl} Konten in unserem Vergleich nutzt du ohne Zinsen auf dem Guthaben, bei{" "}
-            {giroOhneDispo} wird dir nach der Eröffnung kein Dispo eingeräumt.
+            {giroOhneDispo} wird dir nach der Eröffnung kein Dispo eingeräumt, also kein Rahmen fürs Minus.
           </p>
           <p>
             Alle Konten und ihre Preise siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.

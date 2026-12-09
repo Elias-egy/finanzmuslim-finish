@@ -41,7 +41,7 @@ describe("/blog/sind-versicherungen-haram", () => {
       meta: META,
       rubrik: "Depot",
       veroeffentlicht: "15.08.2026",
-      aktualisiert: "08.12.2026",
+      aktualisiert: "09.12.2026",
       jahrInH1: true,
     });
   });

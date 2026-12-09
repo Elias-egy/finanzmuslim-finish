@@ -493,7 +493,7 @@ const TradeRepublicHalal = () => (
         <Fliesstext>
           <p>
             Sukuk sind islamische Anleihen. Von den {trS.y} aus unserem Vergleich gibt es {trS.x === 1 ? `nur den ${TR_SUKUK[0]}` : `${trS.x}`}. Gold und Silber bekommst du mit{" "}
-            {trG.x === trG.y ? `allen ${trG.y}` : `${trG.x} von ${trG.y}`} ETCs aus unserem Vergleich.
+            {trG.x === trG.y ? `allen ${trG.y}` : `${trG.x} von ${trG.y}`} ETCs aus unserem Vergleich. Ein ETC ist ein Wertpapier, hinter dem echte Barren im Tresor liegen.
           </p>
           {/* SEO106 (Linkplan): der Abschnitt nennt Gold, schlichter Textlink zum Gold-Vergleich. K-Korr4 (Prüfung 5, S8): ohne die Schablone „Welche … siehst du unter …“. */}
           <p>
@@ -564,7 +564,7 @@ const TradeRepublicHalal = () => (
           <H2 id={H.mehr.id}>{H.mehr.text}</H2>
           <Fliesstext>
             <p>
-              Vor Trade Republic liegen in unserem Vergleich {VORAN.length} Depots. Meine Top 3 laut <TL to={DEPOT}>Halal Depot Vergleich</TL> sind {reihe(TOP3_NAMEN)}
+              Vor Trade Republic liegen in unserem Vergleich {VORAN.length} Depots. Meine Top 3 im <TL to={DEPOT}>Halal Depot Vergleich</TL> sind {reihe(TOP3_NAMEN)}
               {DATEN_AUSSAGEN.topDreiMehrEtfs ? ", bei allen kaufst du mehr Halal ETFs als bei Trade Republic" : ""}.
             </p>
             <p>

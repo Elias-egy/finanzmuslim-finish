@@ -473,7 +473,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Können Nicht-Muslime in Halal ETFs investieren?",
     antwort: [
-      `Ja. Das sind normale UCITS ETFs an der Börse, die jeder in seinem Depot kaufen kann, Platz 1 zum Beispiel bei ${kaufbarBei(PLATZ_EINS.isin).length} Depots.`,
+      `Ja. Das sind normale ETFs nach EU-Regeln (UCITS) an der Börse, die jeder in seinem Depot kaufen kann, Platz 1 zum Beispiel bei ${kaufbarBei(PLATZ_EINS.isin).length} Depots.`,
       "Die Shariah-Prüfung betrifft nur die Firmen im Fonds, nicht dich als Käufer.",
     ],
   },
@@ -505,7 +505,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Woher weiß ich, ob ein Halal-ETF auch halal bleibt?",
     antwort: [
-      `Daran, dass er regelmäßig neu geprüft wird.${MSCI_VIERTELJAEHRLICH ? " Die Werte der MSCI Islamic Indizes werden vierteljährlich bescheinigt" : ""}${jaehrlichWer.length ? `${MSCI_VIERTELJAEHRLICH ? `, ${jaehrlichWer.join(" und ")}` : ` B${jaehrlichWer.join(" und ").slice(1)}`} prüft ein Shariah-Gremium den Fonds selbst jedes Jahr` : ""}.`,
+      `Daran, dass er regelmäßig neu geprüft wird.${MSCI_VIERTELJAEHRLICH ? " Die Firmenlisten der MSCI Islamic Indizes werden vierteljährlich bescheinigt" : ""}${jaehrlichWer.length ? `${MSCI_VIERTELJAEHRLICH ? `, ${jaehrlichWer.join(" und ")}` : ` B${jaehrlichWer.join(" und ").slice(1)}`} prüft ein Shariah-Gremium den Fonds selbst jedes Jahr` : ""}.`,
       ZERTIFIKAT_BEISPIEL
         ? `Für welches Jahr ein Zertifikat gilt, steht oben in der Tabelle unter Shariah-Prüfung. Beim ${ZERTIFIKAT_BEISPIEL.name} gilt es für ${ZERTIFIKAT_BEISPIEL.jahr} und wurde am ${ZERTIFIKAT_BEISPIEL.am} ausgestellt.`
         : "Für welches Jahr ein Zertifikat gilt, steht oben in der Tabelle unter Shariah-Prüfung.",
@@ -1056,7 +1056,7 @@ const HalalEtf = () => {
           <Fliesstext>
             <p>
               {SPARPLAN_AB !== null ? `Einen Halal ETF Sparplan startest du ab ${SPARPLAN_AB} € im Monat. ` : ""}Bei {depotSparplanFrei} der {depotAnzahl} Depots in unserem Vergleich
-              kostet die Ausführung des Sparplans 0 €.
+              kostet jede Sparplan-Rate 0 € Gebühr.
             </p>
             <p>
               Auf den {PLATZ_EINS.name} bieten {sparplanAnzahl(PLATZ_EINS)} Depots einen Sparplan. Die Tabelle zeigt die Depots vorn in unserem Vergleich, bei denen ich nachgesehen habe,
@@ -1122,7 +1122,7 @@ const HalalEtf = () => {
               }))}
               quelle={
                 <>
-                  Kauf heißt einzeln kaufbar, ein Sparplan ist dort noch nicht belegt. Kauf und nein aus der Wertpapiersuche oder Produktliste jedes Depots, Stand {MATRIX_STAND}.
+                  Kauf heißt: einzeln kaufbar, einen Sparplan haben wir dort noch nicht gesehen. Kauf und nein aus der Wertpapiersuche oder Produktliste jedes Depots, Stand {MATRIX_STAND}.
                   Sparplan aus dem Sparplan-Angebot des Depots, Stand 06.12.2026. Offen heißt noch nicht nachgesehen.
                 </>
               }
@@ -1132,7 +1132,7 @@ const HalalEtf = () => {
             <Fliesstext>
               <p>
                 Bei Traders Place gibt es den Sparplan auf mindestens {TRADERS_PLACE_SPARPLAN - 1} der {zahlWort(etfListe.length)} ETFs, das habe ich im eigenen Depot gesehen. In der
-                Tabelle steht dort Kauf, bis jeder ETF einzeln belegt ist.
+                Tabelle steht dort Kauf, bis ich jeden ETF einzeln nachgesehen habe.
               </p>
             </Fliesstext>
           )}
@@ -1158,7 +1158,7 @@ const HalalEtf = () => {
                 </li>
               )}
               <li>
-                <strong>Verlust möglich:</strong> Ein Halal ETF ist nicht sicher. Halal heißt erlaubt. Er schwankt wie jeder Aktienfonds, ein Verlust ist
+                <strong>Verlust möglich:</strong> Ein Halal ETF ist nicht sicher, denn halal heißt erlaubt, nicht ohne Risiko. Er schwankt wie jeder Aktienfonds, ein Verlust ist
                 jederzeit möglich.
               </li>
               <li>
@@ -1262,7 +1262,7 @@ const HalalEtf = () => {
               Geprüft wird SPUS von {SPUS.pruefer}, einem unabhängigen Shariah-Prüfer. Sein letzter <ExternLink href={SPUS.bericht}>Prüfbericht</ExternLink> ist vom {SPUS.berichtDatum}.
             </p>
             <p>
-              SPUS ist ein ETF aus den USA, kein UCITS ETF. Ohne ein Basisinformationsblatt des Anbieters dürfen Privatkunden in der EU so einen ETF nicht kaufen, siehe die{" "}
+              SPUS ist ein ETF aus den USA, kein UCITS ETF. Ohne ein Basisinformationsblatt des Anbieters, also das Pflicht-Infoblatt der EU, dürfen Privatkunden in der EU so einen ETF nicht kaufen, siehe die{" "}
               <ExternLink href={SPUS.bib}>Erklärung von LYNX</ExternLink>.
             </p>
             {USA_UCITS && (
