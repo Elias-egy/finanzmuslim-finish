@@ -22,6 +22,8 @@ import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, 
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { GIRO_TOP3_RECHTS, PLATZ_EINS_GRUND_GIRO } from "@/pages/blog/aufrufEnde";
+import { GiroBruecke } from "@/pages/blog/GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("kreditkarte-halal");
 
@@ -226,6 +228,7 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  grund: PLATZ_EINS_GRUND_GIRO,
 };
 
 /* ------------------------------------------------------------------ */
@@ -248,14 +251,17 @@ const KreditkarteHalal = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...GIRO_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
+      {/* Hook (Elias SEO118-09), dann die Antwort mit dem Hauptwort, Name und Zahl aus den Daten, unter 300 Zeichen. */}
       <Fliesstext>
+        <p data-hook="">
+          Auf Reisen wäre eine Kreditkarte praktisch, etwa beim Mietwagen, aber du fragst dich, ob sie für dich als Muslim erlaubt ist. Hier siehst du, wann die Debitkarte reicht.
+        </p>
         <p data-antwort-zuerst="">
-          Kreditkarte halal? Dazu gibt es zwei Meinungen. Die Debitkarte reicht in den allermeisten Fällen: Bei vielen Konten kostet sie {DEBIT_KOSTEN} im Monat.
+          Zur Frage „Kreditkarte halal?“ gibt es zwei Meinungen. Die Debitkarte reicht in den allermeisten Fällen: Bei vielen Konten kostet sie {DEBIT_KOSTEN} im Monat.
         </p>
         <p>
           Welche Konten ohne Zinsen und mit Debitkarte laufen, zeigt dir der Vergleich: <TL to={GIRO}>{ANKER_GIRO}</TL>.
@@ -284,8 +290,6 @@ const KreditkarteHalal = () => (
           </ul>
         </Fliesstext>
       </section>
-
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL_KONTO} logos={GIRO_LOGOS} stelle="text-frueh" />
 
       <section>
         <H2 id={H.unterschied.id}>{H.unterschied.text}</H2>
@@ -341,8 +345,6 @@ const KreditkarteHalal = () => (
           <p>Nicht jedes Girokonto bietet überhaupt eine Debitkarte an, manche haben nur die reine Girocard.</p>
         </Fliesstext>
       </section>
-
-      <Base44Aufruf form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
 
       <section>
         <H2 id={H.kredit.id}>{H.kredit.text}</H2>
@@ -419,6 +421,12 @@ const KreditkarteHalal = () => (
           </p>
           <p>Wer sich in einer Dringlichkeitslage sieht, fragt einen Gelehrten, dem er vertraut. Niemand gibt sich seine eigene Fatwa.</p>
         </Fliesstext>
+
+        {/* Brücke zum Girokonto (Elias SEO118-09: bei fernen Themen vom Zinsproblem des Themas zum eigenen Girokonto, danach „Entdecke meine Top 3“). Kein Name von Platz 1 in den Absätzen. */}
+        <GiroBruecke>
+          <p>Zinsen stecken nicht nur in der Teilzahlung einer Kreditkarte, sondern oft auch im eigenen Girokonto.</p>
+          <p>Die wenigsten Muslime wissen, dass sie tagtäglich mit Zinsen arbeiten, obwohl sie es mit einem kurzen Check und zehn Minuten Wechsel schon ändern können.</p>
+        </GiroBruecke>
       </section>
 
       <section>
@@ -554,17 +562,6 @@ const KreditkarteHalal = () => (
           </p>
         </Fliesstext>
       </section>
-
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_GRATIS ? `${NR_EINS.name}: Kontoführung ${geld(NR_EINS.werte.kontofuehrung)}, Debitkarte ohne Kredit.` : undefined}
-        knopfText={`Zur ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <PartnerHinweis />
 
