@@ -29,8 +29,9 @@ const zakatFaq = [
   {
     // SEO118 R11 B2: KI-Frage wortgleich (Prompt Tracking 08.12., „Wie berechne ich meine Zakat?“ nannte uns nicht; in R4 war sie zur Google-Frage der H2 geworden).
     // Die H2 „Wie rechnet man Zakat aus?“ nennt die Formel, diese Antwort die Schritte im Rechner; der Nisab in Euro kommt wie im Kasten aus nisab.json.
+    // Prüfung R11: „sobald es den Nisab erreicht“ ließ das Mondjahr (Hawl) weg; Bedingung wie FAQ „Wie viel Prozent Zakat zahlt man?“ und Kasten (Hourani Ep. 07 00:05:13).
     q: "Wie berechne ich meine Zakat?",
-    a: `Du zahlst 2,5 Prozent auf dein zakatpflichtiges Vermögen, sobald es den Nisab erreicht: ${eur(nisabEuro("gold"))} beim Gold-Maßstab, ${eur(nisabEuro("silber"))} beim Silber-Maßstab (Preise vom ${nisabDaten.stand}). Im Zakat Rechner trägst du Geld und Gold bei „Dein Geld“ ein, den Depotwert bei „Im Depot angelegt“ und wählst unter „Grenze“ Gold oder Silber. Das Ergebnis zeigt, ob du den Nisab erreichst und wie viel Zakat fällig wird.`,
+    a: `Du zahlst 2,5 Prozent auf dein zakatpflichtiges Vermögen, wenn es ein volles Mondjahr über dem Nisab liegt: ${eur(nisabEuro("gold"))} beim Gold-Maßstab, ${eur(nisabEuro("silber"))} beim Silber-Maßstab (Preise vom ${nisabDaten.stand}). Im Zakat Rechner trägst du Geld und Gold bei „Dein Geld“ ein, den Depotwert bei „Im Depot angelegt“ und wählst unter „Grenze“ Gold oder Silber. Das Ergebnis zeigt, ob du den Nisab erreichst und wie viel Zakat fällig wird.`,
   },
   {
     // L35 (SEO107): „zekat rechner“ (720, KD 15) und „zakat calculator“ (390) als Nebenwörter, hier in der Fragenliste statt in Titel oder H1.

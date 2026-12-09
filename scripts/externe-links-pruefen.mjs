@@ -7,7 +7,7 @@
  * Seiten, Daten-URLs der Vergleiche), fragt sie mit `curl -sIL --max-time 15` und schreibt eine Liste (Adresse, Status, Datei, Zeile).
  *
  * Aufruf (am Mac erlaubt, kein Build, nur Lesen und curl):
- *   node scripts/externe-links-pruefen.mjs [--aus <tsv>] [--nur-kaputt] [--ausgabe <tsv>] [--parallel <n>]
+ *   node scripts/externe-links-pruefen.mjs [--nur-kaputt] [--ausgabe <tsv>] [--parallel <n>]
  *
  *   --ausgabe   Zieldatei, Standard: <Vault>/data/seo/seo118/r11c/externe-links.tsv (Vault = $AGENTICOS oder ~/Desktop/0_ABLAGE/AgenticOS/AgenticOS)
  *   --nur-kaputt  schreibt nur 404, 410, 5xx und Verbindungsfehler und „403“ (als Hinweis) in die Liste

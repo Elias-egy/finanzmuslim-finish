@@ -767,7 +767,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     const bsp = BLEIBT_HALAL_DATEN.BEISPIEL!;
     const hinweis = etfListe.map((e) => anlageVon(e.isin)).find((x) => x.name === bsp.name)!.zertifikatHinweis!;
     expect(hinweis).toContain(`Geschäftsjahr ${bsp.jahr}, ausgestellt am ${bsp.am}`);
-    expect(b).toContain(`Beim ${bsp.name} ist es das für ${bsp.jahr}, ausgestellt am ${bsp.am}.`);
+    expect(b).toContain(`Beim ${bsp.name} gilt es für ${bsp.jahr} und wurde am ${bsp.am} ausgestellt.`);
     expect(`${a} ${b}`).not.toMatch(/bleibt immer|ist halal|sind halal|Halal ETF|\blaut\b/i);
     expect(c.querySelector("table")!.textContent).toContain("Shariah-Prüfung");
   });

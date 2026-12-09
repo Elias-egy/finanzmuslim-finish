@@ -202,7 +202,7 @@ const FRAGEN: Frage[] = [
     antwort: [
       "Das Geld gehört deinem Kind, du verwaltest es als Elternteil bis zum 18. Geburtstag. Zur elterlichen Sorge gehört nach § 1626 BGB auch die Sorge für das Vermögen des Kindes.",
       <>
-        Anlegen müssen die Eltern das Geld nach den Grundsätzen einer wirtschaftlichen Vermögensverwaltung, so steht es in{" "}
+        Geld, das nicht für Ausgaben bereitliegen muss, legen die Eltern nach den Grundsätzen einer wirtschaftlichen Vermögensverwaltung an, so steht es in{" "}
         <a href={BGB_1642} target="_blank" rel="noopener noreferrer">
           § 1642 BGB
         </a>

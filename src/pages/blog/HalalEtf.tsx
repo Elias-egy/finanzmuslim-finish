@@ -507,7 +507,7 @@ const FRAGEN: Frage[] = [
     antwort: [
       `Daran, dass er regelmäßig neu geprüft wird.${MSCI_VIERTELJAEHRLICH ? " Die Werte der MSCI Islamic Indizes werden vierteljährlich bescheinigt" : ""}${jaehrlichWer.length ? `${MSCI_VIERTELJAEHRLICH ? `, ${jaehrlichWer.join(" und ")}` : ` B${jaehrlichWer.join(" und ").slice(1)}`} prüft ein Shariah-Gremium den Fonds selbst jedes Jahr` : ""}.`,
       ZERTIFIKAT_BEISPIEL
-        ? `Für welches Jahr ein Zertifikat gilt, steht oben in der Tabelle unter Shariah-Prüfung. Beim ${ZERTIFIKAT_BEISPIEL.name} ist es das für ${ZERTIFIKAT_BEISPIEL.jahr}, ausgestellt am ${ZERTIFIKAT_BEISPIEL.am}.`
+        ? `Für welches Jahr ein Zertifikat gilt, steht oben in der Tabelle unter Shariah-Prüfung. Beim ${ZERTIFIKAT_BEISPIEL.name} gilt es für ${ZERTIFIKAT_BEISPIEL.jahr} und wurde am ${ZERTIFIKAT_BEISPIEL.am} ausgestellt.`
         : "Für welches Jahr ein Zertifikat gilt, steht oben in der Tabelle unter Shariah-Prüfung.",
     ],
   },

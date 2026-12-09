@@ -253,7 +253,7 @@ const FRAGEN: Frage[] = [
   },
   /*
    * SEO118 R11 A5: KI-Frage „welche broker bieten scharia-konforme konten auch für gold und indizes an?“ (ai-visibility.md Abschnitt 4), Wortlaut nah, Großschreibung frei.
-   * Fundstellen: islamisches Konto streicht nur den Swap, Ep. 17 00:22:13 (forex-trading.md „ich mache diese Swap-Gebühren weg“); CFDs Ep. 17 00:18:13 bis 00:18:27,
+   * Fundstellen: islamisches Konto streicht nur den Swap, Ep. 17 00:22:13 (forex-trading.md „ich mache diese Swap-Gebühren weg“); CFDs Ep. 17 00:18:13 bis 00:18:35 („Und die sind auch haram, ganz klar.“ bei 00:18:32),
    * Hebel Ep. 17 00:16:02 (wie Tabellenzeile „CFDs und Hebelprodukte“, Begleitdatei r10t); Goldpapiere nur mit Zertifikat Ep. 15 01:39:21 bis 01:40:15. Weg ins Depot mit
    * Platz 1 aus topDrei() (wie „Darf man als Muslim traden?“). Kein CFD- oder Forex-Broker genannt oder verlinkt (memory nichts-bauen-was-haram-voraussetzt).
    */
