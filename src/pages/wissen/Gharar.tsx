@@ -20,6 +20,8 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { IlluGharar } from "@/components/illu";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DepotBruecke } from "@/pages/blog/GiroBruecke";
+import { DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
 
 const QUELLEN_LISTE = quellenVon("gharar");
 
@@ -248,6 +250,8 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  // SEO118-09: der Schluss erklärt, warum Platz 1 Platz 1 ist, bevor der Knopf zu ihm führt.
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 
 /* ------------------------------------------------------------------ */
@@ -270,14 +274,17 @@ const Gharar = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst: Name der Seite vorn, Name und Zahl, unter 300 Zeichen. */}
+      {/* Hook (Elias SEO118-09), dann Antwort zuerst: Hauptwort im Satz, Name und Zahl, unter 300 Zeichen. */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime wissen nicht, wann Unklarheit in einem Vertrag zum Problem wird. Hier siehst du, was Gharar bedeutet und wie du einen Vertrag mit vier Fragen prüfst.
+        </p>
         <p data-antwort-zuerst="">
-          Was ist Gharar? Eine unbekannte Komponente in einem Tauschvertrag, so groß, dass sie den Vertrag direkt berührt, so erklären es Gelehrte. Glücksspiel ist die extremste Form. Wer lieber anlegt, vergleicht {depotAnzahl} Depots.
+          Gharar ist eine unbekannte Komponente in einem Tauschvertrag, so groß, dass sie den Vertrag direkt berührt, so erklären es Gelehrte. Glücksspiel ist die extremste Form. Wer lieber anlegt, vergleicht {depotAnzahl} Depots.
         </p>
         <p>
           Wer Anteile an Firmen kaufen statt wetten will, findet Depots unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
@@ -421,17 +428,11 @@ const Gharar = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du ohne Zinsen.`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
+      {/* Brücke zum Depot (SEO118-09, Elias: bei fernen Themen vom Zinsproblem des Themas zum eigenen Depot, danach der Top-3-Block). Kein Name von Platz 1 im Text. Der Grund für Platz 1 steht im Schluss. */}
+      <DepotBruecke>
+        <p>Gharar und Riba stecken oft im selben Vertrag. Auch beim Anlegen kommt es auf die Zinsen an: Auf dem Guthaben im Depot können sie laufen.</p>
+        <p>{depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen.</p>
+      </DepotBruecke>
 
       <PartnerHinweis />
 
