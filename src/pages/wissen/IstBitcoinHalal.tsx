@@ -20,6 +20,8 @@ import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { kursFuerKrypto, kursStand, renditeText } from "@/lib/kurse";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DepotBruecke } from "@/pages/blog/GiroBruecke";
+import { DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
 import { halalAnlagen } from "@/data/halalAnlagen";
 
 const QUELLEN_LISTE = quellenVon("ist-bitcoin-halal");
@@ -351,6 +353,8 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  // SEO118-09: der Schluss erklärt, warum Platz 1 Platz 1 ist, bevor der Knopf zu ihm führt.
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 
 /* ------------------------------------------------------------------ */
@@ -373,11 +377,15 @@ const IstBitcoinHalal = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
     >
       {/* Antwort zuerst (P2b B3): die Frage des Hauptworts wird beantwortet, mit den alten Aussagen der Stimmen-Tabelle. Name des Prüfbüros und Zahl stehen im ersten Absatz; Depot und Zahl der Depots im zweiten. */}
       <Fliesstext>
+        {/* Hook (Elias SEO118-09): der Pain Point der Leser, kein Link, danach „Hier siehst du …“. */}
+        <p data-hook="">
+          Viele Muslime fragen sich, ob sie Bitcoin kaufen dürfen, und hören von jedem etwas anderes. Hier siehst du, was die Gelehrten sagen und worauf du beim Kauf achtest.
+        </p>
         <p data-antwort-zuerst="">
           Ist Krypto haram? Die Gelehrten sind uneins. 3 Gelehrte des Shariyah Review Bureau fanden bei Bitcoin keinen Einwand. Fatwa-Räte in Ägypten und der Türkei verbieten Krypto. Hebel und
           Meme-Coins fallen sicher weg.
@@ -553,17 +561,11 @@ const IstBitcoinHalal = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du ohne Zinsen.`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
+      {/* Brücke zum Depot (SEO118-09, Elias: bei fernen Themen vom Zinsproblem des Themas zum eigenen Depot, danach der Top-3-Block). Kein Name von Platz 1 im Text. Der Grund für Platz 1 steht im Schluss. */}
+      <DepotBruecke>
+        <p>Der Hebel zeigt, wo bei Krypto Zinsen stecken: Er ist ein Darlehen vom Broker, und ein Darlehen kostet Zinsen.</p>
+        <p>Auch auf dem Guthaben im Depot können Zinsen laufen. {depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen.</p>
+      </DepotBruecke>
 
       <PartnerHinweis />
 

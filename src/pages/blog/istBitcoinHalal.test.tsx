@@ -5,7 +5,8 @@ import IstBitcoinHalal, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from 
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { pruefeAufrufeSeo118, pruefeBrueckeDepot } from "./aufrufeSeo118";
+import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W4, Zeile L30: /blog/ist-bitcoin-halal im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. */
 describe("/blog/ist-bitcoin-halal", () => {
@@ -54,6 +55,8 @@ describe("/blog/ist-bitcoin-halal", () => {
   it("Antwort zuerst: Hauptwort vorn, die Frage wird beantwortet (Stimmen), Depot und Zahl im zweiten Absatz ohne „laut Anbieter“, Money Page im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Ist Krypto haram?", namen: ["Shariyah Review Bureau"], moneyPage: "/vergleich/depot" });
+    // SEO118-09: die Hook davor spricht den Pain Point an
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toMatch(/^Viele Muslime fragen sich, ob sie Bitcoin kaufen dürfen, und hören von jedem etwas anderes\. Hier siehst du/);
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
     expect(erste).toContain("Die Gelehrten sind uneins");
     expect(erste).toContain("Fatwa-Räte in Ägypten und der Türkei verbieten Krypto");
@@ -101,17 +104,19 @@ describe("/blog/ist-bitcoin-halal", () => {
     expect(tabellen[2].querySelectorAll("tbody tr").length).toBe(3);
   });
 
-  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1 (nie Krypto als Aufruf)", () => {
+  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, danach die Brücke vom Hebel zum Depot mit dem Top-3-Block (SEO118-09), Karte rechts Top 3, im Schluss der Grund und der Knopf zur Nr. 1 (nie Krypto als Aufruf)", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
+    pruefeAufrufeSeo118(c, {
       top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
       top3Ziel: TOP3_ZIEL,
       matchTitel: selbsttestTitel("depot", depotAnzahl),
       matchZiel: MATCH_ZIEL,
-      einsTitel: `Platz ${nr1.platz} von ${depotAnzahl} Depots: ${nr1.anbieter.name}`,
-      einsZiel: nr1.anbieter.link!,
       nr1Ziel: nr1.anbieter.link!,
     });
+    pruefeBrueckeDepot(c, { nr1Name: nr1.anbieter.name });
+    // Die Brücke steht dort, wo der Hebel als Darlehen vom Broker erklärt ist (Abschnitt „Ist Bitcoin halal und wo kaufen Muslime Krypto?“), nicht am Anfang
+    const text = c.querySelector('[data-vorlage="beitragstext"]')!;
+    expect(text.querySelector('[data-vorlage="bruecke-depot"]')!.textContent).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du ohne Zinsen`);
     for (const a of c.querySelectorAll('[data-vorlage="aufruf-block"] a, [data-vorlage="aufruf-rechts"] a, [data-vorlage="schluss-aufruf"] a')) {
       expect(a.getAttribute("href")).not.toMatch(/krypto/);
     }
