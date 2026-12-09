@@ -11,7 +11,7 @@ import { DEPOT_AUFRUF_ZIEL, SELBSTTEST_TEXT, selbsttestTitel } from "@/component
 import { TOP3_ZIEL } from "@/config/top3Ziel";
 import { ANKER_OESTERREICH, ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
-import { ANTWORT_ZUERST, GESAMT_DE, MATRIX_DEPOTS, TITEL, TITLE_TAG, VORN_SATZ, fotoAdresse, matrixZelle } from "./blog/HalalEtf";
+import { ANTWORT_ZUERST, BLEIBT_HALAL_DATEN, GESAMT_DE, MATRIX_DEPOTS, TITEL, TITLE_TAG, VORN_SATZ, fotoAdresse, matrixZelle } from "./blog/HalalEtf";
 import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 
 /** Liegt das Foto wirklich im Ordner public? (D11: ein Eintrag greift nur, wenn die Datei da ist.) */
@@ -750,6 +750,26 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(antwort).toMatch(/führ(t|en) alle sieben ETFs dieser Liste\./);
     // memory kein-laut-anbieter (SEO113-01): kein „laut“ im sichtbaren Text dieses Beitrags
     expect(c.textContent).not.toMatch(/\blaut\b/i);
+  });
+
+  // SEO118 R11 A2: KI-Frage „Woher weiß ich, ob ein Halal-ETF auch halal bleibt?“ (ai-visibility.md Abschnitt 4) wortgleich, Antwort zuerst, nur aus den Datenfeldern
+  it("SEO118 R11 A2: FAQ „halal bleibt“ wortgleich, erster Satz die Antwort, Prüfrhythmus aus zertifizierer, Datum aus zertifikatHinweis, kein eigenes Urteil, kein Halal ETF mehr", () => {
+    const c = zeige();
+    const h = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((x) => x.textContent === "Woher weiß ich, ob ein Halal-ETF auch halal bleibt?")!;
+    expect(h).toBeDefined();
+    const [a, b] = [...h.nextElementSibling!.querySelectorAll("p")].map((p) => p.textContent ?? "");
+    expect(a.startsWith("Daran, dass er regelmäßig neu geprüft wird.")).toBe(true);
+    expect(BLEIBT_HALAL_DATEN.MSCI_VIERTELJAEHRLICH).toBe(true);
+    expect(etfListe.some((e) => /vierteljährlich bescheinigt/.test(anlageVon(e.isin).zertifizierer))).toBe(true);
+    expect(a).toContain("Die Werte der MSCI Islamic Indizes werden vierteljährlich bescheinigt");
+    expect(a).toContain(`bei den drei iShares-ETFs und beim HSBC-ETF prüft ein Shariah-Gremium den Fonds selbst jedes Jahr.`);
+    expect(BLEIBT_HALAL_DATEN.BEISPIEL).not.toBeNull();
+    const bsp = BLEIBT_HALAL_DATEN.BEISPIEL!;
+    const hinweis = etfListe.map((e) => anlageVon(e.isin)).find((x) => x.name === bsp.name)!.zertifikatHinweis!;
+    expect(hinweis).toContain(`Geschäftsjahr ${bsp.jahr}, ausgestellt am ${bsp.am}`);
+    expect(b).toContain(`Beim ${bsp.name} ist es das für ${bsp.jahr}, ausgestellt am ${bsp.am}.`);
+    expect(`${a} ${b}`).not.toMatch(/bleibt immer|ist halal|sind halal|Halal ETF|\blaut\b/i);
+    expect(c.querySelector("table")!.textContent).toContain("Shariah-Prüfung");
   });
 
   // SEO118 R10 B5: Sparplan-Abschnitt führt nach Österreich, im selben Absatz wie der ETF-Sparplan-Vergleich (kein eigener Link-Absatz, Prüfung 8b)

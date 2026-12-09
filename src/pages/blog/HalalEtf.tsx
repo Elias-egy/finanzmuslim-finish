@@ -285,6 +285,26 @@ const ertragKurz = (e: EtfEintrag) => {
 const NUR_INDEX = etfListe.filter((e) => PRUEFUNG_KURZ[e.isin]?.startsWith("nur der Index"));
 
 /**
+ * SEO118 R11 A2: Antwort auf die KI-Frage „Woher weiß ich, ob ein Halal-ETF auch halal bleibt?“ nur aus den Daten. Vierteljährlich: Feld `zertifizierer` der MSCI-Islamic-Einträge
+ * in halalAnlagen.ts („Indexwerte vierteljährlich bescheinigt“, Methodik der MSCI Islamic Index Series). Jährlich: iShares-Gremium (Verkaufsprospekt iShares II plc, beitragQuellen
+ * „prüft jährlich“; ein ausgestelltes Zertifikat ist nicht gefunden, darum „prüft“, nicht „bescheinigt“) und Ausschuss bei HSBC (Factsheet 30.09.2026, „bescheinigt jährlich“). Datum: `zertifikatHinweis` des HANetf-ETF (Zertifikat für 2025, ausgestellt am 22.05.2026).
+ * Kein eigenes Urteil, kein „bleibt immer halal“.
+ */
+const MSCI_VIERTELJAEHRLICH = etfListe.some((e) => /vierteljährlich bescheinigt/.test(anlageVon(e.isin).zertifizierer));
+const ISHARES_JAEHRLICH = etfListe.filter((e) => PRUEFUNG_KURZ[e.isin] === "Gremium bei iShares");
+const HSBC_JAEHRLICH = etfListe.find((e) => PRUEFUNG_KURZ[e.isin] === "Ausschuss bei HSBC");
+const ZERTIFIKAT_BEISPIEL = (() => {
+  for (const e of etfListe) {
+    const h = anlageVon(e.isin).zertifikatHinweis ?? "";
+    const jahr = /Geschäftsjahr (\d{4}), ausgestellt am (\d{2}\.\d{2}\.\d{4})/.exec(h);
+    if (anlageVon(e.isin).zertifikatArt === "produkt" && jahr) return { name: anlageVon(e.isin).name, jahr: jahr[1], am: jahr[2] };
+  }
+  return null;
+})();
+export const BLEIBT_HALAL_DATEN = { MSCI_VIERTELJAEHRLICH, ISHARES: ISHARES_JAEHRLICH.length, HSBC: Boolean(HSBC_JAEHRLICH), BEISPIEL: ZERTIFIKAT_BEISPIEL };
+const jaehrlichWer = [ISHARES_JAEHRLICH.length > 0 ? `bei den ${zahlWort(ISHARES_JAEHRLICH.length)} iShares-ETFs` : "", HSBC_JAEHRLICH ? "beim HSBC-ETF" : ""].filter(Boolean);
+
+/**
  * „Halal ETF Sparplan“ (wettbewerb-runde3.md, halal etf Punkt 3): die Depots vorn im Depot-Vergleich in seiner Reihenfolge, nur die, bei denen nachgesehen wurde, auf welche
  * ETFs sie einen Sparplan haben (wie sparplanZeilen in depotRatgeber.ts). Gezählt über die ETFs dieses Beitrags, Scalable PRIME+ zählt als Scalable Capital. Traders Place:
  * Elias hat im eigenen Depot 6 der 8 ETFs der Datenliste gesehen (sparplanAuf, SEO31), ohne Aufteilung; ohne den Sukuk-ETF sind es also mindestens eins weniger.
@@ -479,6 +499,16 @@ const FRAGEN: Frage[] = [
         <TL to="/halal-anlagen">Zur Datenbank der Halal-Anlagen</TL>
       </>,
       `Bei Platz 1 ist das ${PLATZ_EINS.isin}.`,
+    ],
+  },
+  /* SEO118 R11 A2a: KI-Frage wortgleich (ai-visibility.md Abschnitt 4, 0 Treffer vorher). Zwei Absätze unter 240 Zeichen (N12), Zahlen und Namen aus BLEIBT_HALAL_DATEN. */
+  {
+    frage: "Woher weiß ich, ob ein Halal-ETF auch halal bleibt?",
+    antwort: [
+      `Daran, dass er regelmäßig neu geprüft wird.${MSCI_VIERTELJAEHRLICH ? " Die Werte der MSCI Islamic Indizes werden vierteljährlich bescheinigt" : ""}${jaehrlichWer.length ? `${MSCI_VIERTELJAEHRLICH ? `, ${jaehrlichWer.join(" und ")}` : ` B${jaehrlichWer.join(" und ").slice(1)}`} prüft ein Shariah-Gremium den Fonds selbst jedes Jahr` : ""}.`,
+      ZERTIFIKAT_BEISPIEL
+        ? `Für welches Jahr ein Zertifikat gilt, steht oben in der Tabelle unter Shariah-Prüfung. Beim ${ZERTIFIKAT_BEISPIEL.name} ist es das für ${ZERTIFIKAT_BEISPIEL.jahr}, ausgestellt am ${ZERTIFIKAT_BEISPIEL.am}.`
+        : "Für welches Jahr ein Zertifikat gilt, steht oben in der Tabelle unter Shariah-Prüfung.",
     ],
   },
   {

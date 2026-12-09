@@ -445,7 +445,8 @@ const Goldsparplan = () => (
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
-          <p>Bei einem Goldsparplan kaufst du jeden Monat für einen festen Betrag Gold.</p>
+          {/* SEO118 R11 A3: die Schreibweise „Gold Sparplan“ (Karte goldsparplan, Semrush 1.000, KD 29) einmal wortgleich im ersten Satz, nur hier (SEO117-15 Nebenwort, SEO117-10 kein Stopfen). */}
+          <p>Bei einem Goldsparplan, oft auch Gold Sparplan geschrieben, kaufst du jeden Monat für einen festen Betrag Gold.</p>
           <p>Es gibt zwei Wege: Beim Händler wird dir das Gold zugeteilt. Im Depot kaufst du einen Gold-ETC als Sparplan.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>

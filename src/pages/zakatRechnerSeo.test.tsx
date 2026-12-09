@@ -196,4 +196,30 @@ describe("/zakat-rechner: Title, H1, Meta und Text (SEO106)", () => {
     expect(eintrag?.name).toContain("Zakat Calculator");
     expect(eintrag!.acceptedAnswer.text.length).toBeGreaterThan(40);
   });
+
+  /* SEO118 R11 B2: KI-Frage „Wie berechne ich meine Zakat?“ wortgleich unter „Häufige Fragen zur Zakat“, Antwort im ersten Satz mit dem Nisab in Euro aus nisab.json.
+     Die H2 „Wie rechnet man Zakat aus?“ bleibt (Google-Frage, R4) und nennt die Formel; die FAQ nennt die Schritte im Rechner (doppelteFragenSeo112: keine zweite Antwort derselben Art). */
+  it("R11 B2: „Wie berechne ich meine Zakat?“ steht in der Fragenliste und im FAQ-Datenblock, erster Satz mit 2,5 Prozent und Nisab in Euro, anders als die H2-Antwort", () => {
+    const { container } = zeige();
+    const frage = [...container.querySelectorAll("h3")].find((h) => h.textContent === "Wie berechne ich meine Zakat?");
+    expect(frage).toBeDefined();
+    const antwort = frage!.nextElementSibling!.textContent ?? "";
+    const eur = (n: number) => n.toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+    const gold = eur(nisabDaten.goldPreisJeGramm * nisabDaten.nisabGoldGramm);
+    const silber = eur(nisabDaten.silberPreisJeGramm * nisabDaten.nisabSilberGramm);
+    const ersterSatz = antwort.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ])/)[0];
+    expect(ersterSatz).toContain("2,5 Prozent");
+    expect(ersterSatz).toContain("Nisab");
+    expect(ersterSatz).toContain(gold);
+    expect(ersterSatz).toContain(silber);
+    expect(ersterSatz).toContain(nisabDaten.stand);
+    expect(ersterSatz.length).toBeLessThanOrEqual(300);
+    // die H2-Antwort bleibt die Formel; die FAQ-Antwort wiederholt sie nicht
+    const h2 = [...container.querySelectorAll("h2")].find((x) => x.textContent === "Wie rechnet man Zakat aus?")!;
+    expect(h2.nextElementSibling!.textContent).not.toBe(antwort);
+    expect(antwort).not.toContain("× 0,025");
+    expect(antwort).not.toMatch(/[–—]/);
+    const faq = ldKnoten().find((k) => k["@type"] === "FAQPage") as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(faq.mainEntity.map((e) => e.name)).toContain("Wie berechne ich meine Zakat?");
+  });
 });

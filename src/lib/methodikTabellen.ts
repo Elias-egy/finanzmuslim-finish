@@ -77,7 +77,7 @@ const FINANZFLUSS: Record<string, string> = {
   depot: "https://www.finanzfluss.de/vergleich/depot/",
   girokonto: "https://www.finanzfluss.de/vergleich/girokonto/",
   geschaeftskonto: "https://www.finanzfluss.de/vergleich/geschaeftskonto/",
-  krypto: "https://www.finanzfluss.de/vergleich/krypto/",
+  krypto: "https://www.finanzfluss.de/vergleich/krypto-boersen/",
 };
 
 const quelleAus = (a: RohAnbieter, keys: string[], kategorie: string, stand: string): QuelleRef => {

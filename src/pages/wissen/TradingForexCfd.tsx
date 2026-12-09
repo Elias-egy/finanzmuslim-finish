@@ -251,6 +251,22 @@ const FRAGEN: Frage[] = [
       "Alles andere bleibt: Hebel, Leerverkäufe, CFDs und die Wettstruktur. Einen kleinen Teil zu ändern macht das Geschäft nicht islamisch.",
     ],
   },
+  /*
+   * SEO118 R11 A5: KI-Frage „welche broker bieten scharia-konforme konten auch für gold und indizes an?“ (ai-visibility.md Abschnitt 4), Wortlaut nah, Großschreibung frei.
+   * Fundstellen: islamisches Konto streicht nur den Swap, Ep. 17 00:22:13 (forex-trading.md „ich mache diese Swap-Gebühren weg“); CFDs Ep. 17 00:18:13 bis 00:18:27,
+   * Hebel Ep. 17 00:16:02 (wie Tabellenzeile „CFDs und Hebelprodukte“, Begleitdatei r10t); Goldpapiere nur mit Zertifikat Ep. 15 01:39:21 bis 01:40:15. Weg ins Depot mit
+   * Platz 1 aus topDrei() (wie „Darf man als Muslim traden?“). Kein CFD- oder Forex-Broker genannt oder verlinkt (memory nichts-bauen-was-haram-voraussetzt).
+   */
+  {
+    frage: "Welche Broker bieten scharia-konforme Konten für Gold und Indizes an?",
+    antwort: [
+      "Ein islamisches Konto beim CFD- oder Forex-Broker streicht nur die Swap-Gebühr, das Geschäft bleibt gleich. Gold und Indizes handelst du dort als CFD mit Hebel, und beides nennen Gelehrte haram.",
+      `Gold-ETCs mit Shariah-Zertifikat und Halal ETFs auf islamische Indizes kaufst du ohne Hebel im Depot. Mein Platz 1 dafür unter ${depotAnzahl} Depots ist ${NR_EINS.name}.`,
+      <>
+        Alle Depots stehen in <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>, die Gold-ETCs in <TL to={EDELMETALLE}>{ANKER_VERGLEICH[EDELMETALLE]}</TL>.
+      </>,
+    ],
+  },
   {
     frage: "Macht eine gute Strategie das Trading erlaubt?",
     antwort: [

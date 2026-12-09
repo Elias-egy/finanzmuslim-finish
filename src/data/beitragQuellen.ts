@@ -124,7 +124,8 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "08.12.2026" },
     // SEO117 Runde 9, Prüfung A (09.12.2026): NV-Bescheinigung (§ 44a, gelesen 09.12.2026) in dieselbe Zeile, die Liste trägt höchstens 8 Zeilen.
     { aussage: "Grundfreibetrag von 12.348 Euro ab dem Jahr 2026 (§ 32a Absatz 1), Sparer-Pauschbetrag von 1.000 Euro im Jahr (§ 20 Absatz 9), mit einer Nichtveranlagungsbescheinigung vom Finanzamt zieht der Broker keine Steuer ab (§ 44a Absatz 1 Satz 4 und Absatz 2 Satz 1 Nummer 2)", quelle: "Einkommensteuergesetz", url: "https://www.gesetze-im-internet.de/estg/__32a.html", stand: "09.12.2026" },
-    { aussage: "Volljährig mit 18, elterliche Sorge nur für das minderjährige Kind", quelle: "§ 2 und § 1626 Bürgerliches Gesetzbuch", url: "https://www.gesetze-im-internet.de/bgb/__1626.html", stand: "08.12.2026" },
+    // SEO118 R11 A1b (09.12.2026): § 1642 in dieselbe Zeile (Höchstzahl 8), Wortlaut per curl gelesen; § 1642 ist zusätzlich im Satz der Frage verlinkt.
+    { aussage: "Volljährig mit 18, elterliche Sorge mit der Sorge für das Vermögen des Kindes nur für das minderjährige Kind, die Eltern legen sein Geld nach den Grundsätzen einer wirtschaftlichen Vermögensverwaltung an", quelle: "§ 2, § 1626 und § 1642 Bürgerliches Gesetzbuch", url: "https://www.gesetze-im-internet.de/bgb/__1626.html", stand: "09.12.2026" },
   ],
   "trade-republic-depotuebertrag": [
     { aussage: "Sparpläne und Limit-Orders im alten Depot beenden, bevor die Wertpapiere übertragen werden", quelle: "Ratgeber von Finanztip zum Depotübertrag von Trade Republic", url: "https://www.finanztip.de/wertpapierdepot/depotwechsel/depotuebertrag-trade-republic/", stand: "15.01.2026" },

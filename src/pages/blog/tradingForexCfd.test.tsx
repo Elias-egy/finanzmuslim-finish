@@ -171,14 +171,32 @@ describe("/blog/ist-trading-haram", () => {
     for (const k of [TITEL, TITLE_TAG, META]) expect(k).not.toMatch(/Hourani|Sheikh|Ibrahim/);
   });
 
+  // SEO118 R11 A5: KI-Frage zu scharia-konformen Konten für Gold und Indizes, zugeschrieben, Weg ins Depot mit Platz 1 aus den Daten, kein CFD- oder Forex-Broker
+  it("SEO118 R11 A5: FAQ „Welche Broker bieten scharia-konforme Konten für Gold und Indizes an?“, Antwort zuerst, Urteil nur nach Gelehrten, Links mit Seitennamen", () => {
+    const c = zeige();
+    const h = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((x) => x.textContent === "Welche Broker bieten scharia-konforme Konten für Gold und Indizes an?")!;
+    expect(h).toBeDefined();
+    const div = h.nextElementSibling!;
+    const [a, b, c3] = [...div.querySelectorAll("p")].map((p) => (p.textContent ?? "").replace(/\s+/g, " ").trim());
+    expect(c3).toBe("Alle Depots stehen in Die besten Halal-Depots im Vergleich, die Gold-ETCs in Edelmetalle kaufen: Depots im Vergleich.");
+    expect(a.startsWith("Ein islamisches Konto beim CFD- oder Forex-Broker streicht nur die Swap-Gebühr, das Geschäft bleibt gleich.")).toBe(true);
+    expect(a).toContain("beides nennen Gelehrte haram");
+    expect(b).toContain(`Mein Platz 1 dafür unter ${depotAnzahl} Depots ist ${topDrei()[0].anbieter.name}`);
+    expect(div.querySelector('a[href="/vergleich/depot"]')!.textContent).toBe("Die besten Halal-Depots im Vergleich");
+    expect(div.querySelector('a[href="/vergleich/edelmetalle"]')!.textContent).toBe("Edelmetalle kaufen: Depots im Vergleich");
+    expect(div.querySelector('a[href^="http"]')).toBeNull();
+    expect(`${a} ${b}`).not.toMatch(/Hourani|\blaut\b|eToro|Plus500|IG\b|XTB|Capital\.com|Admiral|Pepperstone/);
+  });
+
   // Prüfung SEO118 R10 A: neun Fragen, „Ist es haram, mit Aktien zu handeln?“ ist weg (D36, gehört /blog/sind-aktien-haram als H2 „Ist Aktienhandel haram?“).
-  it("FAQ-Schema, Brotkrumen und BlogPosting stehen im JSON-LD, neun Fragen", () => {
+  // SEO118 R11 A5: zehnte Frage „Welche Broker bieten scharia-konforme Konten für Gold und Indizes an?“.
+  it("FAQ-Schema, Brotkrumen und BlogPosting stehen im JSON-LD, zehn Fragen", () => {
     zeige();
     const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
       .flatMap((s) => [JSON.parse(s.textContent ?? "null")].flat())
       .flatMap((x) => (x && x["@graph"] ? x["@graph"] : [x]));
     const typen = knoten.map((n: { "@type": string }) => n["@type"]);
     for (const t of ["BlogPosting", "FAQPage", "BreadcrumbList", "Person", "Organization"]) expect(typen).toContain(t);
-    expect(knoten.find((n: { "@type": string }) => n["@type"] === "FAQPage").mainEntity.length).toBe(9);
+    expect(knoten.find((n: { "@type": string }) => n["@type"] === "FAQPage").mainEntity.length).toBe(10);
   });
 });

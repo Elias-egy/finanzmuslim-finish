@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import Kinderdepot, { DATEN_AUSSAGEN, GRUNDFREIBETRAG, KINDERDEPOTS, META, MIT_KINDERDEPOT, TITEL, TITLE_TAG } from "./Kinderdepot";
+import Kinderdepot, { BGB_1642, DATEN_AUSSAGEN, GRUNDFREIBETRAG, KINDERDEPOTS, META, MIT_KINDERDEPOT, TITEL, TITLE_TAG } from "./Kinderdepot";
 import { nbsp, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
 import { DEPOT_HALAL_SATZ, depotAnzahl, depotReihe } from "@/data/depotRatgeber";
 import { FLATEX_RISIKO, FLATEX_SPARPLAN_KOSTEN, FLATEX_VERWAHR } from "@/data/flatexHinweise";
@@ -115,6 +115,30 @@ describe("/blog/kinderdepot", () => {
     expect(t).toContain(FLATEX_SPARPLAN_KOSTEN);
     expect(t).not.toMatch(/am besten für/i);
     expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
+  });
+
+  it("SEO118 R11 A1: KI-Frage für die Kinder und Eigentum nach §§ 1626, 1642 BGB als FAQ, Antwort zuerst aus den Daten, flatex nie vorn, Kinderdepot höchstens einmal je Antwort", () => {
+    const c = zeige();
+    const h3 = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')];
+    const antwort = (frage: string) => {
+      const h = h3.find((x) => x.textContent === frage);
+      expect(h, frage).toBeDefined();
+      return nbsp(h!.nextElementSibling!.textContent);
+    };
+    const kinder = antwort("Wie kann ich als Muslim für meine Kinder Geld anlegen?");
+    const eins = MIT_KINDERDEPOT[0].a;
+    expect(kinder.startsWith("Du legst es in einem Kinderdepot auf den Namen deines Kindes an, ohne Zinsen aufs Guthaben.")).toBe(true);
+    expect(kinder).toContain(`${MIT_KINDERDEPOT.length} Depots aus unserem Vergleich bieten das, ${eins.name} auf Platz ${platz(eins.id)} von ${depotAnzahl}.`);
+    expect(kinder).not.toMatch(/vorn|beste|Nummer 1|Testsieger|halal ist|ist halal/i);
+    expect((kinder.match(/Kinderdepot/g) ?? []).length).toBe(1);
+    const geld = antwort("Wem gehört das Geld im Kinderdepot?");
+    expect(geld.startsWith("Das Geld gehört deinem Kind")).toBe(true);
+    expect(geld).toContain("§ 1626 BGB");
+    expect(geld).toContain("Grundsätzen einer wirtschaftlichen Vermögensverwaltung");
+    expect(geld).not.toMatch(/Kinderdepot/);
+    expect(c.querySelector(`a[href="${BGB_1642}"]`)!.textContent).toBe("§ 1642 BGB");
+    // „Ist ein Kinderdepot halal?“ bleibt die eine Halal-Frage.
+    expect(h3.filter((h) => /halal/i.test(h.textContent ?? "")).map((h) => h.textContent)).toEqual(["Ist ein Kinderdepot halal?"]);
   });
 
   it("Links, Bilder und Text nach der Prüfliste", () => {

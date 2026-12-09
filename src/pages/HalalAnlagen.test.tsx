@@ -6,6 +6,7 @@ import { halalAnlagen } from "@/data/halalAnlagen";
 import { inGruppen } from "@/lib/anlageGruppen";
 import { suchname } from "@/data/anlageSuchname";
 import { seoTitel, h1Text } from "@/data/anlageSeo";
+import { beitragName } from "@/data/wissenBeitraege";
 
 /* SEO92, Plan 2026-11-30-seo89-anlagen-seiten-strategie.md Abschnitt 5 Schritt 3. */
 describe("Hub /halal-anlagen", () => {
@@ -57,6 +58,23 @@ describe("Hub /halal-anlagen", () => {
       expect(seoTitel(a).startsWith(suchname(a)), a.slug).toBe(true);
       expect(h1Text(a).length, a.slug).toBeGreaterThan(0);
     }
+  });
+
+  /* SEO118 R11 B1 (Guide D29, D30): Die Datenbank ist Zubringer, nicht Konkurrent. Oben unter der H1 steht je ein Link auf die Beiträge,
+     die „halal etf“ und „halal investieren“ tragen; Linktext ist der Name der Zielseite (Regel 27). */
+  it("oben unter der H1 führen Links auf /blog/halal-etf und /blog/halal-investieren, Linktext ist der Name der Zielseite", () => {
+    const { container } = zeige();
+    const h1 = container.querySelector("h1")!;
+    const kopf = h1.closest("section")!;
+    for (const pfad of ["/blog/halal-etf", "/blog/halal-investieren"]) {
+      const link = kopf.querySelector(`a[href="${pfad}"]`);
+      expect(link, pfad).not.toBeNull();
+      expect(link!.textContent).toBe(beitragName(pfad));
+    }
+    // Der Link steht nach der H1 (oben), nicht erst unten in der Liste
+    const alle = [...container.querySelectorAll("h1, a[href='/blog/halal-etf']")];
+    expect(alle[0]).toBe(h1);
+    expect(alle[1].closest("section")).toBe(kopf);
   });
 
   it("jedes Bild trägt width und height", () => {

@@ -139,6 +139,13 @@ const bestIos = Math.max(...ALTERNATIVEN.map(iosZahl));
 const iosBest = ALTERNATIVEN.filter((a) => iosZahl(a) === bestIos);
 const iosTr = iosZahl(tr);
 const einsEuroSparplan = ALTERNATIVEN.filter((a) => sparrateMin(a) === "1");
+/**
+ * SEO118 R11 A4 (Guide D21: „kostenlose“ Alternative als Frage): Depots der Liste mit Depotführung 0 € aus dem Feld depotgebuehr, in der Reihenfolge der Liste.
+ * Pflicht-Fußnote von flatex (financeAds 30.11.2026) hinter „0 €“, sobald flatex mitgezählt wird. Keine Kosten von Hand.
+ */
+const ohneDepotgebuehr = ALTERNATIVEN.filter((a) => /^0\s?€$/.test(String(a.werte.depotgebuehr ?? "").trim()));
+const orderKostetUeberall = [...ALTERNATIVEN, tr].every((a) => Number.isFinite(orderZahl(a)) && orderZahl(a) > 0);
+export const KOSTENLOS_DATEN = { anzahl: ohneDepotgebuehr.length, erster: ohneDepotgebuehr[0]?.id ?? null, orderKostetUeberall };
 /** Für „Wenn du …, nimm …“ nur Depots ohne Kredit-Hinweis (Zitierbar-Fundament: nie ein Depot mit Kredit-Hinweis unter „nimm“). */
 const ohneKredit = ALTERNATIVEN.filter((a) => !kreditKurz("depot", a));
 
@@ -329,6 +336,18 @@ const FRAGEN: Frage[] = [
           frage: "Wo ist die Order günstiger als bei Trade Republic?",
           antwort: [
             `Unter den ${zahlWort(N)} hier kostet eine Order bei ${reihe(guenstigste.map((a) => a.name))} ${euroZahl(orderZahl(guenstigste[0]))}. Bei Trade Republic sind es ${order(tr)}.`,
+          ],
+        },
+      ]
+    : []),
+  /* SEO118 R11 A4a: „kostenlose“ Alternative (D21), erster Satz mit der Zahl aus depotgebuehr, dann das erste dieser Depots mit Platz in der Liste und im Vergleich (flatex nie „vorn“). */
+  ...(ohneDepotgebuehr.length > 0
+    ? [
+        {
+          frage: "Gibt es eine kostenlose Trade Republic Alternative?",
+          antwort: [
+            `Ja, bei ${ohneDepotgebuehr.length === N ? `allen ${zahlWort(N)}` : `${zahlWort(ohneDepotgebuehr.length)} der ${zahlWort(N)}`} Depots dieser Liste kostet die Depotführung 0 €${ohneDepotgebuehr.some((a) => istFlatexDepot(a.id)) ? ` (bei flatex ${flatexWertHinweis("flatex-depot", "depotgebuehr")})` : ""}. ${ohneDepotgebuehr[0].name} steht auf Platz ${ALTERNATIVEN.indexOf(ohneDepotgebuehr[0]) + 1} der Liste und auf Platz ${platzIm(ohneDepotgebuehr[0])} von ${depotAnzahl} in unserem Vergleich.`,
+            ...(orderKostetUeberall ? ["Für eine Order zahlst du bei allen etwas, so wie bei Trade Republic. Was sie kostet, steht oben bei jedem Depot."] : []),
           ],
         },
       ]

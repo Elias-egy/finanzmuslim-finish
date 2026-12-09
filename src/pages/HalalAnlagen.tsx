@@ -276,6 +276,19 @@ const HalalAnlagen = () => {
             </Link>
             .
           </p>
+          {/* SEO118 R11 B1 (Guide D29, D30): Google zeigt für „halal etf“, „islamische etfs“ und „halal investment“ diese Datenbank statt des
+              Beitrags, der das Wort trägt. Die Datenbank schickt darum oben auf die Hauptseiten (Linktext = Name der Zielseite, Regel 27). */}
+          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
+            Welche Halal ETFs am besten abschneiden:{" "}
+            <Link to="/blog/halal-etf" className="font-semibold text-primary hover:underline">
+              {beitragName("/blog/halal-etf")}
+            </Link>
+            . Du fängst gerade an?{" "}
+            <Link to="/blog/halal-investieren" className="font-semibold text-primary hover:underline">
+              {beitragName("/blog/halal-investieren")}
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import TradeRepublicAlternative, { ALTERNATIVEN, DATEN_AUSSAGEN, META, NICHT_EMPFOHLEN, TITEL, TITLE_TAG, TR_PLATZ, WENN_NIMM } from "./TradeRepublicAlternative";
+import TradeRepublicAlternative, { ALTERNATIVEN, DATEN_AUSSAGEN, KOSTENLOS_DATEN, META, NICHT_EMPFOHLEN, TITEL, TITLE_TAG, TR_PLATZ, WENN_NIMM } from "./TradeRepublicAlternative";
 import { nbsp, pruefeAufrufe, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
 import { anzahl, depotAnzahl, depotReihe, tradeRepublic } from "@/data/depotRatgeber";
 import { kreditKurz, kreditSache, zinsHinweis } from "@/data/zinsHinweise";
@@ -132,6 +132,26 @@ describe("/blog/trade-republic-alternative", () => {
       expect(c.querySelectorAll("[data-flatex-risiko]").length).toBe(1);
     }
     expect(nbsp(c.querySelector('[data-vorlage="beitragstext"]')!.textContent)).not.toMatch(/ab [\d.]+ ?€: ?0/);
+  });
+
+  // SEO118 R11 A4 (Guide D21): „kostenlose“ Alternative als FAQ, Zahl aus depotgebuehr, erstes Depot mit Platz in Liste und Vergleich, flatex nie vorn
+  it("SEO118 R11 A4: FAQ „Gibt es eine kostenlose Trade Republic Alternative?“, erster Satz mit der Zahl aus den Daten, Platz der Liste und des Vergleichs, kein vorn", () => {
+    const c = zeige();
+    const h = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((x) => x.textContent === "Gibt es eine kostenlose Trade Republic Alternative?")!;
+    expect(h).toBeDefined();
+    const antwort = nbsp(h.nextElementSibling!.textContent);
+    const nullEuro = ALTERNATIVEN.filter((a) => /^0\s?€$/.test(String(a.werte.depotgebuehr ?? "").trim()));
+    expect(KOSTENLOS_DATEN.anzahl).toBe(nullEuro.length);
+    expect(nullEuro.length).toBeGreaterThan(0);
+    expect(antwort.startsWith("Ja, bei ")).toBe(true);
+    expect(antwort).toMatch(/Depots dieser Liste kostet die Depotführung 0 €/);
+    const erster = nullEuro[0];
+    expect(antwort).toContain(`${erster.name} steht auf Platz ${ALTERNATIVEN.indexOf(erster) + 1} der Liste und auf Platz ${depotReihe.findIndex((x) => x.id === erster.id) + 1} von ${depotAnzahl} in unserem Vergleich.`);
+    if (nullEuro.some((a) => a.id === "flatex-depot")) expect(antwort).toContain("bei flatex exkl. Verwahrgebühr für Xetra-Gold, ADRs, GDRs");
+    expect(antwort).not.toMatch(/vorn|Testsieger|Nummer 1|beste/i);
+    if (KOSTENLOS_DATEN.orderKostetUeberall) expect(antwort).toContain("Für eine Order zahlst du bei allen etwas, so wie bei Trade Republic.");
+    // „Alternative zu Trade Republic“ (Karte, Einzahl) steht wortgleich in der H2
+    expect([...c.querySelectorAll("h2")].some((x) => /Alternative zu Trade Republic/.test(x.textContent ?? ""))).toBe(true);
   });
 
   it("Aufrufe, Links, Bilder und Text nach der Prüfliste; Abgrenzung: Link auf die Halal-Seite mit ihrem Titel, keine Frage „Ist Trade Republic halal?“", () => {

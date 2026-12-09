@@ -181,7 +181,35 @@ const INHALT: InhaltEintrag[] = Object.values(H).map((h) => ({ id: h.id, titel: 
 
 const scalable = MIT_KINDERDEPOT.find((x) => x.a.id === "scalable-capital-free-broker");
 
+/** § 1642 BGB, gelesen per curl am 09.12.2026 (Vault data/seo/seo118/r11a/bgb-1642.html). */
+export const BGB_1642 = "https://www.gesetze-im-internet.de/bgb/__1642.html";
+
 const FRAGEN: Frage[] = [
+  /*
+   * SEO118 R11 A1a: KI-Frage wortgleich (ai-visibility.md Abschnitt 4, ChatGPT nannte uns nicht). Antwort aus den Daten: Zahl der Depots mit Kinderdepot, das erste
+   * in der Reihenfolge des Vergleichs mit Platz k von n (flatex nie „vorn“, flatexHinweise), Halal ETFs mit etfPhrase. Kein Halal-Urteil, „Kinderdepot“ einmal je Antwort (STUFFING).
+   */
+  {
+    frage: "Wie kann ich als Muslim für meine Kinder Geld anlegen?",
+    antwort: [
+      `Du legst es in einem Kinderdepot auf den Namen deines Kindes an, ohne Zinsen aufs Guthaben. ${N} Depots aus unserem Vergleich bieten das, ${EINS.name} auf Platz ${EINS_PLATZ} von ${depotAnzahl}.`,
+      `Ein Sparplan legt dort jeden Monat einen festen Betrag an. Bei ${NACH_ETF[0].a.name} kaufst du ${etfPhrase(NACH_ETF[0].a)} Halal ETFs und Fonds aus unserem Vergleich.`,
+    ],
+  },
+  /* SEO118 R11 A1b: ChatGPT-Prüfung messung-runde5 Abschnitt 3 (Eigentum, §§ 1626 und 1642 BGB, Wortlaut per curl 09.12.2026, Vault data/seo/seo118/r11a/). */
+  {
+    frage: "Wem gehört das Geld im Kinderdepot?",
+    antwort: [
+      "Das Geld gehört deinem Kind, du verwaltest es als Elternteil bis zum 18. Geburtstag. Zur elterlichen Sorge gehört nach § 1626 BGB auch die Sorge für das Vermögen des Kindes.",
+      <>
+        Anlegen müssen die Eltern das Geld nach den Grundsätzen einer wirtschaftlichen Vermögensverwaltung, so steht es in{" "}
+        <a href={BGB_1642} target="_blank" rel="noopener noreferrer">
+          § 1642 BGB
+        </a>
+        .
+      </>,
+    ],
+  },
   {
     frage: "Können Großeltern ein Kinderdepot eröffnen?",
     antwort: [

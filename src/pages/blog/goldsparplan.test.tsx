@@ -339,4 +339,15 @@ describe("/blog/goldsparplan", () => {
     // H2 und H3 tragen keine neuen Wörter (Vergleichswörter gehören dem Edelmetalle-Vergleich, edelmetalleTitelSeo117)
     for (const h of c.querySelectorAll("h2, section > h3")) expect(h.textContent ?? "", h.textContent ?? "").not.toMatch(/Testsieger|im Vergleich/);
   });
+
+  // SEO118 R11 A3 (bauliste-runde11.md): Schreibweise „Gold Sparplan“ (Karte goldsparplan, 1.000 Suchen) genau einmal, im ersten Satz unter „Was ist ein Goldsparplan?“
+  it("SEO118 R11 A3: „Gold Sparplan“ genau einmal, im ersten Satz der Antwort auf „Was ist ein Goldsparplan?“, nicht in Title, H1 oder Überschriften", () => {
+    const c = zeige();
+    const h = c.querySelector("h2#was-ist-ein-goldsparplan")!;
+    const erster = nb(h.parentElement!.querySelector("p")!.textContent);
+    expect(erster).toBe("Bei einem Goldsparplan, oft auch Gold Sparplan geschrieben, kaufst du jeden Monat für einen festen Betrag Gold.");
+    expect((nb(c.textContent).match(/Gold Sparplan/g) ?? []).length).toBe(1);
+    expect(TITLE_TAG).not.toContain("Gold Sparplan");
+    for (const x of c.querySelectorAll("h1, h2, h3")) expect(x.textContent ?? "").not.toContain("Gold Sparplan");
+  });
 });

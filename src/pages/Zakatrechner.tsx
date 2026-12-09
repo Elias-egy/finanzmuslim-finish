@@ -27,6 +27,12 @@ const TextLink = ({ to, children }: { to: string; children: string }) => (
 
 const zakatFaq = [
   {
+    // SEO118 R11 B2: KI-Frage wortgleich (Prompt Tracking 08.12., „Wie berechne ich meine Zakat?“ nannte uns nicht; in R4 war sie zur Google-Frage der H2 geworden).
+    // Die H2 „Wie rechnet man Zakat aus?“ nennt die Formel, diese Antwort die Schritte im Rechner; der Nisab in Euro kommt wie im Kasten aus nisab.json.
+    q: "Wie berechne ich meine Zakat?",
+    a: `Du zahlst 2,5 Prozent auf dein zakatpflichtiges Vermögen, sobald es den Nisab erreicht: ${eur(nisabEuro("gold"))} beim Gold-Maßstab, ${eur(nisabEuro("silber"))} beim Silber-Maßstab (Preise vom ${nisabDaten.stand}). Im Zakat Rechner trägst du Geld und Gold bei „Dein Geld“ ein, den Depotwert bei „Im Depot angelegt“ und wählst unter „Grenze“ Gold oder Silber. Das Ergebnis zeigt, ob du den Nisab erreichst und wie viel Zakat fällig wird.`,
+  },
+  {
     // L35 (SEO107): „zekat rechner“ (720, KD 15) und „zakat calculator“ (390) als Nebenwörter, hier in der Fragenliste statt in Titel oder H1.
     q: "Ist der Zakat Rechner auch ein Zakat Calculator oder Zekat Rechner?",
     a: "Ja, das ist dasselbe Werkzeug, manche schreiben es auch Zakatrechner. Zakat Calculator ist die englische Bezeichnung, Zekat Rechner die türkische Schreibweise von Zakat. Du trägst Geld, Gold und Depot ein und siehst, ob du den Nisab erreichst und wie viel Zakat fällig wird.",
