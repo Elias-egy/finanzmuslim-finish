@@ -19,6 +19,8 @@ import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
+import { DepotBruecke } from "@/pages/blog/GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("zakat-auf-aktien-etf-krypto");
 
@@ -214,6 +216,7 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 
 /* ------------------------------------------------------------------ */
@@ -236,14 +239,18 @@ const ZakatAufAktienEtfKrypto = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl, unter 300 Zeichen. */}
+      {/* Hook (Elias SEO118-09), dann die Antwort mit dem Hauptwort, Name und Zahl, unter 300 Zeichen. */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime haben ein Depot und wissen nicht, ob sie darauf Zakat zahlen müssen. Hier siehst du, wie du Zakat auf Aktien, ETFs und Krypto rechnest.
+        </p>
         <p data-antwort-zuerst="">
-          Zakat auf Aktien: 2,5 Prozent, wenn dein Vermögen ein volles Mondjahr über dem Nisab liegt. Zum Handel zählt der volle Depotwert, bei langfristigem Halten rechnet unser Zakat Rechner mit einem Viertel.
+          Zakat auf Aktien sind 2,5 Prozent, wenn dein Vermögen ein volles Mondjahr über dem Nisab liegt. Zum Handel zählt der volle Depotwert, bei langfristigem Halten rechnet unser Zakat Rechner mit
+          einem Viertel.
         </p>
         <p>
           Für dein Depot: {depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen. Welche das sind, steht unter{" "}
@@ -263,9 +270,6 @@ const ZakatAufAktienEtfKrypto = () => (
           </ul>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-vorn" />
 
       <section>
         <H2 id={H.berechnen.id}>{H.berechnen.text}</H2>
@@ -313,6 +317,12 @@ const ZakatAufAktienEtfKrypto = () => (
           <p>Im Zweifel nimmst du die höhere Bemessung. Zu viel gegeben zu haben ist der kleinere Fehler.</p>
           <p>Und wer wechselt, sollte es nicht jedes Jahr neu tun: eine Absicht, ein Weg, dabei bleiben.</p>
         </Fliesstext>
+
+        {/* Brücke zum Depot (Elias SEO118-09: bei fernen Themen vom Zinsproblem zum eigenen Depot, danach „Entdecke meine Top 3“). Kein Name von Platz 1 in den Absätzen. */}
+        <DepotBruecke>
+          <p>Bei der Zakat zählt dein ganzes Depot mit, auch das Guthaben darin.</p>
+          <p>Zahlt dein Depot Zinsen aufs Guthaben, bekommst du Zinsen, die du später bereinigst. Besser ist ein Depot, das gar keine zahlt.</p>
+        </DepotBruecke>
       </section>
 
       <section>
@@ -348,9 +358,6 @@ const ZakatAufAktienEtfKrypto = () => (
           />
         </div>
       </section>
-
-      {/* Aufruf 2: Selbsttest der Depots (05-system Regel 15 b). */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.stichtag.id}>{H.stichtag.text}</H2>
@@ -519,18 +526,6 @@ const ZakatAufAktienEtfKrypto = () => (
           <p>Danach fängst du mit einem festen Stichtag sauber an. Mehr zum Depot steht unter <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.</p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du ohne Zinsen.`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <PartnerHinweis />
 

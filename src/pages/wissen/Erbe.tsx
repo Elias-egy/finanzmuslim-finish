@@ -269,10 +269,14 @@ const Erbe = () => (
       schluss={<Base44Schluss {...SCHLUSS} anbieter={GIRO_NR_EINS.name} logo={GIRO_NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl, unter 300 Zeichen. */}
+      {/* Hook (Elias SEO118-09), dann die Antwort mit dem Hauptwort, Name und Zahl, unter 300 Zeichen. */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime wissen nicht, dass ohne Testament in Deutschland deutsches Recht gilt, auch für ihren Nachlass. Hier siehst du, wie das islamische Erbrecht den Nachlass verteilt.
+        </p>
         <p data-antwort-zuerst="">
-          Islamisches Erbrecht, wie Gelehrte es erklären: Erst Bestattung und Schulden, dann ein Testament bis höchstens 1/3, den Rest erben die Haupterben. Ohne Testament gilt in Deutschland deutsches Recht.
+          Islamisches Erbrecht ist eine feste Reihenfolge, wie Gelehrte es erklären: Erst Bestattung und Schulden, dann ein Testament bis höchstens 1/3, den Rest erben die Haupterben. Ohne Testament gilt in
+          Deutschland deutsches Recht.
         </p>
         <p>
           Zu einem Nachlass gehört oft ein Depot. Wer eines eröffnen will, vergleicht {depotAnzahl} Depots unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.

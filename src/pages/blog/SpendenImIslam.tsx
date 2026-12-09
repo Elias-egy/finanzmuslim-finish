@@ -256,8 +256,11 @@ const SpendenImIslam = () => (
       rechts={<Base44AufrufRechts {...GIRO_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
     >
-      {/* Antwort zuerst: Hauptwort vorn, Zuschreibung, Name „Sadaqa“, die Zahl 2,5 Prozent, unter 300 Zeichen. */}
+      {/* Hook (Elias SEO118-09), dann die Antwort mit dem Hauptwort, Zuschreibung, Name „Sadaqa“, die Zahl 2,5 Prozent, unter 300 Zeichen. */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime wollen spenden und fragen sich, wie viel sie geben sollen. Hier siehst du den Unterschied zwischen Zakat und Sadaqa.
+        </p>
         {/* Fundstellen: (Folge 9, 00:02:00) Sadaqa ist freiwillig; (Folge 17, 00:55:54) 2,5 Prozent ab dem Nisab */}
         <p data-antwort-zuerst="">
           Spenden im Islam heißen nach den Gelehrten Sadaqa und sind freiwillig. Bei der Zakat sind es {SATZ_TEXT} ab dem Nisab, für die Sadaqa gibt es keine feste Höhe.

@@ -22,6 +22,8 @@ import { beitragName } from "@/data/wissenBeitraege";
 import { Bild } from "@/components/beitrag";
 import { IlluRaten } from "@/components/illu";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
+import { DepotBruecke } from "@/pages/blog/GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("auto-kaufen-ohne-zinsen");
 
@@ -61,6 +63,7 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 
 /* ------------------------------------------------------------------ */
@@ -280,14 +283,17 @@ const AutoKaufenOhneZinsen = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 240 Zeichen. */}
+      {/* Hook (Elias SEO118-09), dann die Antwort mit dem Hauptwort, Name und Zahl aus den Daten, unter 240 Zeichen. */}
       <Fliesstext>
+        <p data-hook="">
+          Du brauchst ein Auto, und die Bank oder der Hersteller bietet dir sofort eine Finanzierung an. Hier siehst du, welche Wege zum Auto ohne Zinsen für dich als Muslim gehen.
+        </p>
         <p data-antwort-zuerst="">
-          Auto kaufen ohne Zinsen halal? Über einen Bankkredit nach einer Gelehrtenquelle nicht, auch nicht mit 0 %.
+          Auf die Frage „Auto kaufen ohne Zinsen halal?“ lautet die Antwort: Über einen Bankkredit nach einer Gelehrtenquelle nicht, auch nicht mit 0 %.
         </p>
         <p>Bar bezahlen, der Ratenkauf direkt beim Händler und Murabaha gehen, wenn der Anbieter das Auto wirklich besitzt.</p>
         <p>
@@ -317,9 +323,6 @@ const AutoKaufenOhneZinsen = () => (
           </ul>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-frueh" />
 
       <section>
         <H2 id={H.wege.id}>{H.wege.text}</H2>
@@ -392,9 +395,6 @@ const AutoKaufenOhneZinsen = () => (
           </p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 2: Selbsttest, führt zum Check der Depots. */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.finanzieren.id}>{H.finanzieren.text}</H2>
@@ -585,19 +585,13 @@ const AutoKaufenOhneZinsen = () => (
           <p>Der Preisunterschied zwischen Neu- und Gebrauchtwagen ist extrem. Ein Gebrauchtwagen kostet nach einer Schätzung 10 bis 15 % weniger.</p>
           <p>Wie du als Anfänger mit dem Anlegen anfängst, steht unter <TL to="/blog/halal-investieren">{beitragName("/blog/halal-investieren")}</TL>.</p>
         </Fliesstext>
-      </section>
 
-      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={nrEinsEtf ? `${nrEinsEtf.x} von ${nrEinsEtf.y} Halal ETFs und Fonds, Order ab ${orderNrEins}.` : undefined}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
+        {/* Brücke zum Depot (Elias SEO118-09: bei fernen Themen vom Zinsproblem zum eigenen Depot, danach „Entdecke meine Top 3“). Kein Name von Platz 1 in den Absätzen. */}
+        <DepotBruecke>
+          <p>Ein Auto auf Kredit kostet Zinsen. Legst du die Rate stattdessen jeden Monat zur Seite, kaufst du später bar und baust dabei Vermögen auf.</p>
+          <p>Achte dabei darauf, ob dein Depot Zinsen aufs Guthaben zahlt, denn auch das wären Zinsen.</p>
+        </DepotBruecke>
+      </section>
 
       <PartnerHinweis />
 

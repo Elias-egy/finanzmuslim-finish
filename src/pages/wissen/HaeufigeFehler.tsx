@@ -19,6 +19,8 @@ import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
+import { DepotBruecke } from "@/pages/blog/GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("haeufige-fehler");
 
@@ -193,6 +195,7 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 
 /* ------------------------------------------------------------------ */
@@ -215,11 +218,14 @@ const HaeufigeFehler = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
     >
-      {/* Antwort zuerst: Titel der Seite vorn, Name und Zahl, unter 300 Zeichen. */}
+      {/* Hook (Elias SEO118-09), dann die Antwort mit dem Titel der Seite vorn, Name und Zahl, unter 300 Zeichen. */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime wollen halal investieren und verlieren am Anfang Jahre durch Warten oder einen offenen Dispo. Hier siehst du die zwölf häufigsten Fehler, damit dir das nicht passiert.
+        </p>
         <p data-antwort-zuerst="">
           Die häufigsten Fehler beim halal investieren sind Warten und ein offener Dispo. Wer startet, vergleicht {depotAnzahl} Depots.
         </p>
@@ -240,9 +246,6 @@ const HaeufigeFehler = () => (
           </ul>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-vorn" />
 
       <section>
         <H2 id={H.vorher.id}>{H.vorher.text}</H2>
@@ -268,10 +271,13 @@ const HaeufigeFehler = () => (
           <p>Der Fehler: Wer alles anlegt, muss bei der ersten kaputten Waschmaschine wieder verkaufen. Oft genau dann, wenn die Kurse gerade unten sind.</p>
           <p>Besser: Drei bis sechs Monatsausgaben bleiben erreichbar auf dem Konto. Erst was darüber liegt, wird angelegt.</p>
         </Fliesstext>
-      </section>
 
-      {/* Aufruf 2 (Regel 15 b): Selbsttest, nach den ersten Fehlern. */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
+        {/* Brücke zum Depot (Elias SEO118-09: bei fernen Themen vom Zinsproblem zum eigenen Depot, danach „Entdecke meine Top 3“). Kein Name von Platz 1 in den Absätzen. */}
+        <DepotBruecke>
+          <p>Liegt deine Rücklage bereit, legst du den Rest an, statt ihn still an Kaufkraft verlieren zu lassen.</p>
+          <p>Achte dabei darauf, ob dein Depot Zinsen aufs Guthaben zahlt, denn auch das wären Zinsen.</p>
+        </DepotBruecke>
+      </section>
 
       <section>
         <H2 id={H.auswahl.id}>{H.auswahl.text}</H2>
@@ -361,18 +367,6 @@ const HaeufigeFehler = () => (
           <p>Danach das Verrechnungskonto einstellen und einmal im Jahr Zakat und Bereinigung erledigen. Fertig.</p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du ohne Zinsen.`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <PartnerHinweis />
 

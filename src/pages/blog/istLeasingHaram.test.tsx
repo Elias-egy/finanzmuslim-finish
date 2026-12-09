@@ -2,10 +2,11 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import IstLeasingHaram, { FRAGEN, IONIQ, META, TITEL, TITLE_TAG, polster } from "@/pages/wissen/IstLeasingHaram";
-import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
-import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
+import { DEPOT_TOP3_AUFRUF, PLATZ_EINS_GRUND_DEPOT } from "./aufrufEnde";
+import { DESWEGEN_DEPOT } from "./GiroBruecke";
+import { TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
 import { depotAnzahl } from "@/data/depotRatgeber";
-import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen } from "./wissenPruefung";
+import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeTop3Rechts, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W1, Zeile L08: /blog/ist-leasing-haram im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. */
 const NR1 = topDrei()[0];
@@ -45,10 +46,15 @@ describe("/blog/ist-leasing-haram", () => {
     });
   });
 
-  it("Antwort zuerst: Hauptwort vorn, Zahl aus den Daten, Depot-Vergleich im ersten Drittel", () => {
+  it("Hook (SEO118-09), dann die Antwort mit dem Hauptwort, Zahl aus den Daten, Depot-Vergleich im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Ist Leasing haram", namen: ["Auto-Abo"], moneyPage: "/vergleich/depot" });
-    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain("3 von 5 Wegen zum Auto gehen");
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toBe(
+      "Du brauchst ein Auto, und das Autohaus bietet dir Leasing an. Hier siehst du, ob das für dich als Muslim geht und welche Wege zum Auto bleiben.",
+    );
+    const t = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
+    expect(t).toMatch(/^Beim üblichen Leasing aus dem Autohaus lautet die Antwort auf „Ist Leasing haram\?“ fast immer ja/);
+    expect(t).toContain("3 von 5 Wegen zum Auto gehen");
   });
 
   it("Überschriften: jede H2 eine Frage, die Frage der Zeile wörtlich als H2, Absätze kurz, keine Verbotswörter, keine Gedankenstriche", () => {
@@ -82,17 +88,27 @@ describe("/blog/ist-leasing-haram", () => {
     expect([...tabellen[1].querySelectorAll("tbody tr")].filter((r) => /fällt weg/.test(r.textContent ?? "")).length).toBe(2);
   });
 
-  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest Depot, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe (SEO118-09): Brücke zum Depot nach dem Rechner mit genau einem Aufruf (Top 3 der Depots), kein Aufruf direkt zu Platz 1, rechts derselbe Satz, Schluss mit Platz 1 und Grund", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
-      top3Ziel: TOP3_ZIEL,
-      matchTitel: selbsttestTitel("depot", depotAnzahl),
-      matchZiel: MATCH_ZIEL,
-      einsTitel: `Platz ${NR1.platz} von ${depotAnzahl} Depots: ${NR1.anbieter.name}`,
-      einsZiel: NR1.anbieter.link!,
-      nr1Ziel: NR1.anbieter.link!,
-    });
+    const t = c.querySelector('[data-vorlage="beitragstext"]')!;
+    const bruecke = t.querySelector('[data-vorlage="bruecke-depot"]')!;
+    expect(bruecke).not.toBeNull();
+    expect(bruecke.closest("section")!.querySelector("h2")!.textContent).toBe("Leasingrate oder Depot: Was wäre aus deiner Rate geworden?");
+    expect(nb(bruecke.textContent)).toContain(DESWEGEN_DEPOT);
+    expect(nb(bruecke.textContent), "kein Name von Platz 1 in der Brücke").not.toContain(NR1.anbieter.name);
+    for (const p of bruecke.querySelectorAll("p")) expect(nb(p.textContent).length, nb(p.textContent)).toBeLessThanOrEqual(240);
+    const bloecke = [...t.querySelectorAll('[data-vorlage="aufruf-block"]')];
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3"]);
+    expect(bruecke.nextElementSibling).toBe(bloecke[0]);
+    expect(nb(bloecke[0].textContent)).toContain(DEPOT_TOP3_AUFRUF.titel);
+    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL);
+    expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
+    pruefeTop3Rechts(c, "depot");
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent)).toBe(nb(PLATZ_EINS_GRUND_DEPOT));
+    expect(schluss.querySelector("a")!.textContent).toBe("Ich möchte starten");
+    expect(schluss.querySelector("a")!.getAttribute("href")).toBe(NR1.anbieter.link!);
+    expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
   });
 
   it("Links: Depot-Vergleich, ETF-Sparplan-Vergleich (Linkplan) nach dem Rechner, Geschwister, nur Adressen, die es gibt", () => {

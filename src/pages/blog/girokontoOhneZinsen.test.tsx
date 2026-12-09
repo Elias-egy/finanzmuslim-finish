@@ -9,11 +9,11 @@ import { giroOhneZinsen, giroReihe } from "@/data/giroRatgeber";
 import { ZINSEN_ABSCHALTEN_FRAGE, zinsenAbschaltenJeBank } from "@/data/kiFragen";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { beitragName } from "@/data/wissenBeitraege";
-import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
-import { GIRO, MATCH_ZIEL_KONTO, NR_EINS, giroAnzahl, tabellenZeile, zinsKurz } from "@/pages/blog/bankDaten";
+import { GIRO, NR_EINS, giroAnzahl, tabellenZeile, zinsKurz } from "@/pages/blog/bankDaten";
 import { PASST_ZU_KONTO } from "@/pages/blog/bankZeilen";
-import { nb, ohneQuellen, pruefeQuellenGelehrte, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { nb, ohneQuellen, pruefeQuellenGelehrte, pruefeAntwortZuerst, pruefeAufbau, pruefeTop3Rechts, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { GIRO_TOP3_AUFRUF, PLATZ_EINS_GRUND_GIRO } from "./aufrufEnde";
 import { OESTERREICH } from "@/data/land/oesterreich";
 
 const ANDERE_BANKEN = /KT Bank|Norisbank|BBBank|Consorsbank|Trade Republic|DKB|Revolut|N26|Sparkasse|ING|Commerzbank|S Broker|Scalable/;
@@ -69,13 +69,16 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     expect(META).toContain("Viele Muslime fragen sich");
   });
 
-  it("Hook: „Viele Muslime fragen sich …“ mit dem Hauptwort im ersten Satz, dann die Antwort mit Name und Zahl, keine Zählung, Money Page im ersten Drittel", () => {
+  it("Hook (SEO118-09): „Viele Muslime fragen sich …“, dann die Antwort mit Hauptwort im ersten Satz, Name und Zahl, keine Zählung, Money Page im ersten Drittel", () => {
     const c = zeige();
-    const erste = text(c).querySelector("p")!;
-    expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
+    pruefeAntwortZuerst(c, { hauptwort: "Girokonto ohne Zinsen", namen: [NR_EINS.name], moneyPage: GIRO });
+    expect(nb(text(c).querySelector("p[data-hook]")!.textContent)).toBe(
+      "Viele Muslime fragen sich, ob ihr Girokonto Zinsen zahlt und was der Dispo damit zu tun hat. Hier siehst du Bank für Bank, wie du die Zinsen abschaltest.",
+    );
+    const erste = text(c).querySelector("p[data-antwort-zuerst]")!;
     const t = nb(erste.textContent);
     expect(t).toBe(
-      `Viele Muslime fragen sich, ob sie ein Girokonto ohne Zinsen führen können. Ja: Du kündigst den Dispo und löst Tagesgeld, Festgeld und Sparbuch auf. Bei der ${NR_EINS.name} zahlt das Konto keine Zinsen und kostet 0 € im Monat.`,
+      `Ein Girokonto ohne Zinsen führst du, wenn du den Dispo kündigst und Tagesgeld, Festgeld und Sparbuch auflöst. Bei der ${NR_EINS.name} zahlt das Konto keine Zinsen und kostet 0 € im Monat.`,
     );
     expect(t.split(/(?<=[.!?])\s+/)[0]).toContain("Girokonto ohne Zinsen");
     expect(t.length).toBeLessThan(240);
@@ -148,7 +151,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     const quellen = c.querySelector("#quellen-zinsen-je-bank")!;
     for (const x of zeilen) expect(quellen.textContent).toContain(`${x.quelle.titel}, ${x.quelle.stand}`);
     expect(c.querySelector("#faq")!.compareDocumentPosition(quellen) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(nb(abschnitt(c, H.abschalten.id).textContent)).toContain(`${giroOhneZinsen} der ${giroAnzahl} Konten in meinem Vergleich nutzt du ohne Zinsen.`);
+    expect(nb(abschnitt(c, H.abschalten.id).textContent)).toContain(`${giroOhneZinsen} der ${giroAnzahl} Konten in meinem Vergleich für Muslime nutzt du ohne Zinsen.`);
   });
 
   it("Tabelle „Was kostet ein Girokonto ohne Zinsen?“: Platz 1 bis 3 aus den Daten, „Passt zu“ zuletzt, Nebenwort „zinsfreies Konto“ im Text", () => {
@@ -295,18 +298,23 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     expect(t).toContain("Ein Girokonto ohne Zinsen nimmt die Zinsen vom Konto.");
   });
 
-  it("Aufrufe: „Meine Top 3 Konten für Muslime“ zum Freebie, Selbsttest der Konten, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe (SEO118-09): ein Aufruf im Text, Top 3 der Girokonten nach „Kurz gesagt“, kein Aufruf direkt zu Platz 1, Karte rechts mit demselben Satz, Schluss mit Platz 1 und dem Grund darüber", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Konten für Muslime aus ${giroAnzahl}`,
-      top3Ziel: TOP3_ZIEL_KONTO,
-      matchTitel: selbsttestTitel("konto", giroAnzahl),
-      matchZiel: MATCH_ZIEL_KONTO,
-      einsTitel: `Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`,
-      einsZiel: NR_EINS.link!,
-      nr1Ziel: NR_EINS.link!,
-    });
-    for (const sel of ['[data-vorlage="schluss-aufruf"]', '[data-vorlage="aufruf-rechts"]']) expect(nb(c.querySelector(sel)!.textContent), sel).toMatch(/Keine\ Zinsen,\ kein\ Dispo,\ für\ jeden\ kostenlos:\ mein\ Platz\ 1\ unter \d+ Girokonten/);
+    const bloecke = [...text(c).querySelectorAll('[data-vorlage="aufruf-block"]')];
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3"]);
+    expect(nb(bloecke[0].textContent)).toContain(GIRO_TOP3_AUFRUF.titel);
+    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL_KONTO);
+    expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
+    const h2 = [...text(c).querySelectorAll("h2")];
+    expect(h2[0].compareDocumentPosition(bloecke[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(bloecke[0].compareDocumentPosition(h2[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    pruefeTop3Rechts(c, "giro");
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(nb(schluss.textContent)).toMatch(/Keine\ Zinsen,\ kein\ Dispo,\ für\ jeden\ kostenlos:\ mein\ Platz\ 1\ unter \d+ Girokonten/);
+    expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent)).toBe(PLATZ_EINS_GRUND_GIRO);
+    expect(schluss.querySelector("a")!.textContent).toBe("Ich möchte starten");
+    expect(schluss.querySelector("a")!.getAttribute("href")).toBe(NR_EINS.link!);
+    expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
     expect(nb(c.textContent)).not.toContain("laut Anbieter");
   });
 

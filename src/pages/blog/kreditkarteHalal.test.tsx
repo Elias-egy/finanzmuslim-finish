@@ -2,9 +2,10 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import KreditkarteHalal, { DATEN_AUSSAGEN, META, TITEL, TITLE_TAG } from "../wissen/KreditkarteHalal";
-import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
+import { GIRO_TOP3_AUFRUF, PLATZ_EINS_GRUND_GIRO } from "./aufrufEnde";
+import { pruefeTop3Rechts } from "./wissenPruefung";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
-import { GIRO, MATCH_ZIEL_KONTO, NR_EINS, giroAnzahl } from "./bankDaten";
+import { GIRO, NR_EINS, giroAnzahl } from "./bankDaten";
 
 /** SEO107 Nacht, Bau-Helfer W3 (L28): Erklärer „Kreditkarte halal?“ im neuen Design, Art 3.4 nach 05-system.md, Konto-Bündel. */
 const nb = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
@@ -45,12 +46,20 @@ describe("/blog/kreditkarte-halal", () => {
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 05\.09\.2026.*Aktualisiert 09\.12\.2026/);
   });
 
-  it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, unter 300 Zeichen, ohne Link", () => {
+  it("Hook (SEO118-09), dann die Antwort mit dem Hauptwort, Name und Zahl aus den Daten, unter 300 Zeichen, ohne Link", () => {
     const c = zeige();
+    const hook = c.querySelector("p[data-hook]")!;
+    expect(c.querySelector('[data-vorlage="beitragstext"] p')).toBe(hook);
+    expect(nb(hook.textContent)).toBe(
+      "Auf Reisen wäre eine Kreditkarte praktisch, etwa beim Mietwagen, aber du fragst dich, ob sie für dich als Muslim erlaubt ist. Hier siehst du, wann die Debitkarte reicht.",
+    );
+    expect(nb(hook.textContent).length).toBeLessThanOrEqual(240);
+    expect(hook.querySelector("a")).toBeNull();
     const p = c.querySelector("[data-antwort-zuerst]")!;
+    expect(hook.nextElementSibling).toBe(p);
     const t = nb(p.textContent);
-    expect(c.querySelector('[data-vorlage="beitragstext"] p')).toBe(p);
-    expect(t.startsWith("Kreditkarte halal?")).toBe(true);
+    expect(t.startsWith("Kreditkarte halal"), "kein „Hauptwort:“ als Einstieg").toBe(false);
+    expect(t).toContain("Kreditkarte halal?");
     expect(t.length).toBeLessThan(300);
     // SEO112 (Elias): kein Anbieter im ersten Satz
     expect(t).not.toContain(NR_EINS.name);
@@ -76,31 +85,32 @@ describe("/blog/kreditkarte-halal", () => {
     expect(nb(text.textContent)).not.toMatch(/[–—]|Beleg|belegt|bestätigt|du solltest|Werbung|einfach erklärt|islamische Bank/i);
   });
 
-  it("drei Aufrufe mit den Konto-Zielen in der Ordnung Top 3, Selbsttest, Platz 1; Karte rechts und Schluss zur Nr. 1; ein PartnerHinweis", () => {
+  it("Aufrufe (SEO118-09): Brücke zum Girokonto nach der Kreditkarten-Frage mit genau einem Aufruf (Top 3), kein Aufruf direkt zu Platz 1, rechts derselbe Satz, Schluss mit Platz 1 und Grund; ein PartnerHinweis", () => {
     const c = zeige();
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     const bloecke = [...text.querySelectorAll('[data-vorlage="aufruf-block"]')];
-    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
-    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`);
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3"]);
+    const bruecken = [...text.querySelectorAll('[data-vorlage="bruecke-girokonto"]')];
+    expect(bruecken.length).toBe(1);
+    const br = nb(bruecken[0].textContent);
+    expect(br).toMatch(/tagtäglich mit Zinsen/);
+    expect(br).toMatch(/kurzen Check und zehn Minuten Wechsel/);
+    expect(br).toMatch(/Girokonto/);
+    expect(br, "kein Name von Platz 1 in der Brücke").not.toContain(NR_EINS.name);
+    expect(bruecken[0].closest("section")!.querySelector("h2")!.id).toBe("kreditkarte-haram");
+    expect(bruecken[0].nextElementSibling).toBe(bloecke[0]);
+    expect(nb(bloecke[0].textContent)).toContain(GIRO_TOP3_AUFRUF.titel);
     expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL_KONTO);
-    expect(nb(bloecke[1].textContent)).toContain(selbsttestTitel("konto", giroAnzahl));
-    expect(bloecke[1].querySelector("a")!.getAttribute("href")).toBe(MATCH_ZIEL_KONTO);
-    expect(nb(bloecke[2].textContent)).toContain(`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`);
-    expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(NR_EINS.link);
-    expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
-    for (let i = 0; i < 2; i++) {
-      const zwischen = [...text.querySelectorAll("h2")].filter((h) => folgt(bloecke[i], h) && folgt(h, bloecke[i + 1]));
-      expect(zwischen.length, `zwischen Block ${i + 1} und ${i + 2}`).toBeGreaterThan(0);
-    }
-    expect([...text.querySelectorAll('aside, [data-vorlage="aufruf-satz"]')].filter((x) => folgt(bloecke[2], x))).toEqual([]);
+    expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
     for (const a of c.querySelectorAll('[data-vorlage="aufruf-block"] a, [data-vorlage="aufruf-rechts"] a, [data-vorlage="schluss-aufruf"] a')) {
       expect((a.textContent ?? "").trim().split(/\s+/).length).toBeLessThanOrEqual(4);
     }
-    for (const k of [c.querySelector('[data-vorlage="aufruf-rechts"] a')!, c.querySelector('[data-vorlage="schluss-aufruf"] a')!]) {
-      expect(k.textContent).toBe("Ich möchte starten");
-      expect(k.getAttribute("href")).toBe(NR_EINS.link);
-    }
-    for (const sel of ['[data-vorlage="schluss-aufruf"]', '[data-vorlage="aufruf-rechts"]']) expect(nb(c.querySelector(sel)!.textContent), sel).toMatch(/Keine\ Zinsen,\ kein\ Dispo,\ für\ jeden\ kostenlos:\ mein\ Platz\ 1\ unter \d+ Girokonten/);
+    pruefeTop3Rechts(c, "giro");
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(nb(schluss.textContent)).toMatch(/Keine\ Zinsen,\ kein\ Dispo,\ für\ jeden\ kostenlos:\ mein\ Platz\ 1\ unter \d+ Girokonten/);
+    expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent)).toBe(PLATZ_EINS_GRUND_GIRO);
+    expect(schluss.querySelector("a")!.textContent).toBe("Ich möchte starten");
+    expect(schluss.querySelector("a")!.getAttribute("href")).toBe(NR_EINS.link);
     expect(nb(c.textContent)).not.toContain("laut Anbieter");
     expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
     for (const a of c.querySelectorAll('a[href^="/out/"]')) expect(a.getAttribute("rel")).toBe("sponsored nofollow");

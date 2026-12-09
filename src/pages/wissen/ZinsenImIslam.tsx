@@ -275,10 +275,13 @@ const ZinsenImIslam = () => (
       schluss={<Base44Schluss {...SCHLUSS} anbieter={GIRO_NR_EINS.name} logo={GIRO_NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
+      {/* Hook (Elias SEO118-09), dann die Antwort mit dem Hauptwort, Name und Zahl aus den Daten, unter 300 Zeichen. */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime wissen, dass Zinsen verboten sind, aber nicht, wo sie im Alltag stecken. Hier siehst du, warum Zinsen haram sind und welche Verträge betroffen sind.
+        </p>
         <p data-antwort-zuerst="">
-          Zinsen im Islam: Ja, Zinsen sind haram. Verboten ist Geld, das nur mehr wird, weil Zeit vergeht. Das Verbot heißt Riba. {depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen.
+          Ja, Zinsen im Islam sind haram. Verboten ist Geld, das nur mehr wird, weil Zeit vergeht. Das Verbot heißt Riba. {depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen.
         </p>
         <p>
           Welche Depots das sind, steht unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Für dein Girokonto lies{" "}

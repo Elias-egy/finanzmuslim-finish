@@ -24,6 +24,8 @@ import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, daten, giroAnzahl, platzVon } from "@/pages/blog/bankDaten";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { GIRO_TOP3_RECHTS, PLATZ_EINS_GRUND_GIRO } from "@/pages/blog/aufrufEnde";
+import { GiroBruecke } from "@/pages/blog/GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("ratenzahlung-haram");
 
@@ -65,6 +67,7 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  grund: PLATZ_EINS_GRUND_GIRO,
 };
 
 /** Beispiel Sofa (Beispielzahlen, keine Daten eines Anbieters): bar, in zwölf Raten, Rate. */
@@ -283,14 +286,17 @@ const RatenzahlungHaram = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...GIRO_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, unter 300 Zeichen. Name aus der H1 (Klarna, PayPal), kein Bank-Name im Fließtext (SEO112, Elias SEO111-02). */}
+      {/* Hook (Elias SEO118-09), dann die Antwort mit dem Hauptwort, unter 300 Zeichen. Name aus der H1 (Klarna, PayPal), kein Bank-Name im Fließtext (SEO112, Elias SEO111-02). */}
       <Fliesstext>
+        <p data-hook="">
+          Das Sofa gefällt dir, und an der Kasse werden dir sofort Raten angeboten. Du fragst dich, ob Ratenzahlung für dich als Muslim erlaubt ist. Hier siehst du, wann sie geht.
+        </p>
         <p data-antwort-zuerst="">
-          Ist Ratenzahlung haram? Beim Händler nicht, wenn der Preis vor der Unterschrift feststeht. Über eine Bank ist sie ein Kredit, auch bei 0 %. Bei Klarna und PayPal zählt das einzelne Produkt.
+          Auf die Frage „Ist Ratenzahlung haram?“ lautet die Antwort: Beim Händler nicht, wenn der Preis vor der Unterschrift feststeht. Über eine Bank ist sie ein Kredit, auch bei 0 %. Bei Klarna und PayPal zählt das einzelne Produkt.
         </p>
         <p>
           Wer spart, statt in Raten zu zahlen, legt das Geld auf ein Girokonto ohne Zinsen. Alle {giroAnzahl} Konten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
@@ -319,9 +325,6 @@ const RatenzahlungHaram = () => (
           </ul>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Konten, führt zum Freebie (Elias SEO111-02: „Top 3 Konten für Muslime“ als Block). */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL_KONTO} logos={GIRO_LOGOS} stelle="text-frueh" />
 
       <section>
         <H2 id={H.haram.id}>{H.haram.text}</H2>
@@ -360,9 +363,6 @@ const RatenzahlungHaram = () => (
           <IlluHandel />
         </Bild>
       </section>
-
-      {/* Aufruf 2: Selbsttest, führt zum Check der Konten. */}
-      <Base44Aufruf form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
 
       <section>
         <H2 id={H.preis.id}>{H.preis.text}</H2>
@@ -436,6 +436,12 @@ const RatenzahlungHaram = () => (
             Wie du ein Auto ohne Zinsen kaufst: <TL to="/blog/auto-kaufen-ohne-zinsen">{beitragName("/blog/auto-kaufen-ohne-zinsen")}</TL>
           </p>
         </Fliesstext>
+
+        {/* Brücke zum Girokonto (Elias SEO118-09: bei fernen Themen vom Zinsproblem des Themas zum eigenen Girokonto, danach „Entdecke meine Top 3“). Kein Name von Platz 1 in den Absätzen. */}
+        <GiroBruecke>
+          <p>Ein Kredit versteckt sich nicht nur hinter der Ratenzahlung, sondern oft im eigenen Girokonto, etwa als Dispo.</p>
+          <p>Die wenigsten Muslime wissen, dass sie tagtäglich mit Zinsen arbeiten, obwohl sie es mit einem kurzen Check und zehn Minuten Wechsel schon ändern können.</p>
+        </GiroBruecke>
 
         <H3 id={H.bank.id}>{H.bank.text}</H3>
         <Fliesstext>
@@ -560,18 +566,6 @@ const RatenzahlungHaram = () => (
           </p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 3: Platz 1 des Girokonto-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_ZINS ? NR_EINS_ZINS : undefined}
-        knopfText={`Zur ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <PartnerHinweis />
 

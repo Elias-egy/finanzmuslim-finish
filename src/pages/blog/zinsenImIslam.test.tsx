@@ -43,10 +43,12 @@ describe("/blog/zinsen-im-islam", () => {
     expect(TITLE_TAG).not.toMatch(/2026/);
   });
 
-  it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel", () => {
+  it("Hook (SEO118-09), Antwort mit Hauptwort, Name und Zahl aus den Daten, Money Page im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Zinsen im Islam", namen: [], moneyPage: "/vergleich/depot" });
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toBe("Viele Muslime wissen, dass Zinsen verboten sind, aber nicht, wo sie im Alltag stecken. Hier siehst du, warum Zinsen haram sind und welche Verträge betroffen sind.");
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
+    expect(erste).toMatch(/^Ja, Zinsen im Islam sind haram\./);
     expect(erste).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
     expect(erste).not.toMatch(/laut Anbieter/i);
     expect(erste).toContain("Riba");

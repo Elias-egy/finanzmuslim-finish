@@ -4,9 +4,10 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import ZakatAufAktienEtfKrypto, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/ZakatAufAktienEtfKrypto";
 import { beitragName } from "@/data/wissenBeitraege";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
-import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
-import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { DEPOT_TOP3_AUFRUF, PLATZ_EINS_GRUND_DEPOT } from "./aufrufEnde";
+import { DESWEGEN_DEPOT } from "./GiroBruecke";
+import { TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
+import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeTop3Rechts, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W4, Zeile L32: /blog/zakat-auf-aktien-etf-krypto im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. */
 describe("/blog/zakat-auf-aktien-etf-krypto", () => {
@@ -50,8 +51,11 @@ describe("/blog/zakat-auf-aktien-etf-krypto", () => {
   it("Antwort zuerst: Hauptwort vorn, Zakat Rechner und 2,5 Prozent, Money Page im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Zakat auf Aktien", namen: ["Zakat Rechner"], moneyPage: "/vergleich/depot" });
+    // SEO118-09: Hook zuerst, Antwort ohne „Hauptwort“-Vorsatz
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toBe("Viele Muslime haben ein Depot und wissen nicht, ob sie darauf Zakat zahlen müssen. Hier siehst du, wie du Zakat auf Aktien, ETFs und Krypto rechnest.");
+    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toMatch(/^Zakat auf Aktien sind 2,5 Prozent, wenn/);
     expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain("2,5 Prozent");
-    expect(nb(c.querySelector('[data-vorlage="beitragstext"]')!.querySelectorAll("p")[1].textContent)).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
+    expect(nb(c.querySelector('[data-vorlage="beitragstext"]')!.querySelectorAll("p")[2].textContent)).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
@@ -102,17 +106,26 @@ describe("/blog/zakat-auf-aktien-etf-krypto", () => {
     expect(kopf(tabellen[2])).toEqual(["Was", "Wie es zählt", "Was gilt"]);
   });
 
-  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe (SEO118-09): Brücke zum Depot am Ende von „Wie berechne ich …“ mit genau einem Aufruf (Top 3 der Depots), kein Aufruf direkt zu Platz 1, rechts derselbe Satz, Schluss mit Platz 1 und Grund", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
-      top3Ziel: TOP3_ZIEL,
-      matchTitel: selbsttestTitel("depot", depotAnzahl),
-      matchZiel: MATCH_ZIEL,
-      einsTitel: `Platz ${nr1.platz} von ${depotAnzahl} Depots: ${nr1.anbieter.name}`,
-      einsZiel: nr1.anbieter.link!,
-      nr1Ziel: nr1.anbieter.link!,
-    });
+    const t = c.querySelector('[data-vorlage="beitragstext"]')!;
+    const bruecke = t.querySelector('[data-vorlage="bruecke-depot"]')!;
+    expect(bruecke).not.toBeNull();
+    expect(nb(bruecke.textContent)).toContain(DESWEGEN_DEPOT);
+    expect(nb(bruecke.textContent), "kein Name von Platz 1 in der Brücke").not.toContain(nr1.anbieter.name);
+    for (const p of bruecke.querySelectorAll("p")) expect(nb(p.textContent).length, nb(p.textContent)).toBeLessThanOrEqual(240);
+    const bloecke = [...t.querySelectorAll('[data-vorlage="aufruf-block"]')];
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3"]);
+    expect(bruecke.nextElementSibling).toBe(bloecke[0]);
+    expect(nb(bloecke[0].textContent)).toContain(DEPOT_TOP3_AUFRUF.titel);
+    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL);
+    expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
+    pruefeTop3Rechts(c, "depot");
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent)).toBe(nb(PLATZ_EINS_GRUND_DEPOT));
+    expect(schluss.querySelector("a")!.textContent).toBe("Ich möchte starten");
+    expect(schluss.querySelector("a")!.getAttribute("href")).toBe(nr1.anbieter.link!);
+    expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
   });
 
   it("Links: Money Page, Edelmetalle (Linkplan), Zakat Rechner, Nisab einmal, kein Krypto-Vergleich (gehört zu L30), Geschwister, nur Adressen, die es gibt", () => {

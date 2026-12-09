@@ -47,6 +47,7 @@ import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl } from "@/data/depotRatgeber";
 import { ANKER_GIRO, GIRO } from "@/pages/blog/bankDaten";
 import { GiroBruecke } from "@/pages/blog/GiroBruecke";
+import { GIRO_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
@@ -229,6 +230,7 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 
 const VIDEO = { id: "6omtkXGP9tk", titel: "Sind Versicherungen als Muslim erlaubt? (Die einzige Erklärung, die du brauchst)", hochgeladen: "2026-04-13", dauer: 1838 };
@@ -651,14 +653,17 @@ const IstVersicherungHaram = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...GIRO_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl, unter 300 Zeichen; die Money Page (Depot-Vergleich) im zweiten Absatz. */}
+      {/* Hook (Elias SEO118-09), dann die Antwort mit dem Hauptwort, Name und Zahl, unter 300 Zeichen; die Money Page (Depot-Vergleich) im dritten Absatz. */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime zahlen jeden Monat Beiträge für Versicherungen und fragen sich, ob das erlaubt ist. Hier siehst du, welche Versicherungen Pflicht sind und was du mit dem Rest machst.
+        </p>
         <p data-antwort-zuerst="">
-          Sind Versicherungen haram? Eine freiwillige Versicherung sieht die große Mehrheit der Gelehrten als haram. {PFLICHT_ANZAHL} der {ARTEN.length} gängigen Arten sind Pflicht und
-          ausgenommen, etwa die Krankenversicherung.
+          Auf die Frage „Sind Versicherungen haram?“ lautet die Antwort: Eine freiwillige Versicherung sieht die große Mehrheit der Gelehrten als haram. {PFLICHT_ANZAHL} der {ARTEN.length} gängigen
+          Arten sind Pflicht und ausgenommen, etwa die Krankenversicherung.
         </p>
         <p>Eine islamische Versicherung gab es in Deutschland im April 2026 nicht zu kaufen. Was du sonst als Beitrag zahlst, legst du halal an.</p>
         <p>
@@ -689,9 +694,6 @@ const IstVersicherungHaram = () => (
           </ul>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-frueh" />
 
       <section>
         <H2 id={H.uebersicht.id}>{H.uebersicht.text}</H2>
@@ -941,18 +943,6 @@ const IstVersicherungHaram = () => (
           </p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={NR_EINS_ETFS ? `${NR_EINS_ETFS} Halal-ETFs und Fonds.` : undefined}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <PartnerHinweis />
 

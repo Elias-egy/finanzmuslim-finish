@@ -25,6 +25,8 @@ import { depotAnzahl } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
+import { DepotBruecke } from "@/pages/blog/GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("ist-leasing-haram");
 
@@ -207,6 +209,7 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 
 const VIDEO = VIDEO_LEASING;
@@ -491,7 +494,7 @@ const IstLeasingHaram = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={
         <div className="max-w-[760px] space-y-4 text-[13px] leading-relaxed text-muted-foreground">
@@ -499,11 +502,14 @@ const IstLeasingHaram = () => (
         </div>
       }
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, Zahl und Name aus den Daten, unter 300 Zeichen; die Money Page (Depot-Vergleich) im zweiten Absatz. */}
+      {/* Hook (Elias SEO118-09), dann die Antwort mit dem Hauptwort, Zahl und Name aus den Daten, unter 300 Zeichen; die Money Page (Depot-Vergleich) im dritten Absatz. */}
       <Fliesstext>
+        <p data-hook="">
+          Du brauchst ein Auto, und das Autohaus bietet dir Leasing an. Hier siehst du, ob das für dich als Muslim geht und welche Wege zum Auto bleiben.
+        </p>
         <p data-antwort-zuerst="">
-          Ist Leasing haram? Beim üblichen Leasing aus dem Autohaus fast immer ja, denn du haftest für ein Auto, das dir nicht gehört. {GEHT} von {WEGE.length} Wegen zum Auto gehen, wenn der
-          Vertrag stimmt, etwa das Auto-Abo.
+          Beim üblichen Leasing aus dem Autohaus lautet die Antwort auf „Ist Leasing haram?“ fast immer ja, denn du haftest für ein Auto, das dir nicht gehört. {GEHT} von {WEGE.length} Wegen
+          zum Auto gehen, wenn der Vertrag stimmt, etwa das Auto-Abo.
         </p>
         <p>Auch Leasing ohne Zinsen ist nicht automatisch halal.</p>
         <p>
@@ -533,9 +539,6 @@ const IstLeasingHaram = () => (
           </ul>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-frueh" />
 
       <section>
         <H2 id={H.warum.id}>{H.warum.text}</H2>
@@ -578,9 +581,6 @@ const IstLeasingHaram = () => (
           </p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 2: Selbsttest, führt zum Check der Depots. */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.ohneZins.id}>{H.ohneZins.text}</H2>
@@ -706,19 +706,13 @@ const IstLeasingHaram = () => (
             Die Rate, die du nicht ans Autohaus zahlst, legst du jeden Monat an. Welche Depots einen Sparplan ohne Kosten bieten, siehst du unter <TL to={ETF_SPARPLAN}>{ANKER_VERGLEICH[ETF_SPARPLAN]}</TL>.
           </p>
         </Fliesstext>
-      </section>
 
-      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={NR_EINS_ETFS ? `${NR_EINS_ETFS} Halal-ETFs und Fonds.` : undefined}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
+        {/* Brücke zum Depot (Elias SEO118-09: bei fernen Themen der Weg vom Zinsproblem zum eigenen Depot, danach „Entdecke meine Top 3“). Kein Name von Platz 1 in den Absätzen. */}
+        <DepotBruecke>
+          <p>Beim Leasing zahlst du Rate um Rate, und am Ende gehört dir nichts. Legst du dieselbe Rate in ein Halal ETF Depot, baust du Vermögen auf.</p>
+          <p>Achte dabei darauf, ob dein Depot Zinsen aufs Guthaben zahlt, denn auch das wären Zinsen.</p>
+        </DepotBruecke>
+      </section>
 
       <PartnerHinweis />
 

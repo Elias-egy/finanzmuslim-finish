@@ -253,10 +253,13 @@ const Nisab = () => (
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
+      {/* Hook (Elias SEO118-09), dann die Antwort mit dem Hauptwort, Name und Zahl aus den Daten, unter 300 Zeichen. */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime fragen sich, ob ihr Vermögen schon über der Grenze für Zakat liegt. Hier siehst du den aktuellen Nisab in Euro, nach Silber und nach Gold.
+        </p>
         <p data-antwort-zuerst="">
-          Nisab 2026: Die Grenze für Zakat liegt nach Silber bei {SILBER}, nach Gold bei {GOLD} (Stand {nisabDaten.stand}). Fällig wird Zakat, wenn dein Vermögen ein volles Mondjahr darüber bleibt.
+          Die Grenze für Zakat, der Nisab 2026, liegt nach Silber bei {SILBER}, nach Gold bei {GOLD} (Stand {nisabDaten.stand}). Fällig wird Zakat, wenn dein Vermögen ein volles Mondjahr darüber bleibt.
         </p>
         <p>
           Wie dein Depot in die Rechnung eingeht, zeigt der <TL to="/zakat-rechner">Zakat Rechner</TL>. Depots mit Halal-ETFs vergleichst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.

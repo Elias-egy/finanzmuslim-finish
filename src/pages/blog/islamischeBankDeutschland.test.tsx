@@ -29,12 +29,12 @@ import { giroAnzahl, giroReihe, giroTop3 } from "@/data/giroRatgeber";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { KONTOPREISE } from "@/data/kontopreise";
 import { findPartnerLink } from "@/data/partnerLinks";
-import { SELBSTTEST_TEXT, selbsttestTitel } from "@/components/blog/bestenlisteBase44";
+import { GIRO_TOP3_AUFRUF, PLATZ_EINS_GRUND_GIRO } from "./aufrufEnde";
 import { norisMitBedingung } from "@/data/norisbankBedingung";
 import { KT_EINZIGE_QUELLE, NR_EINS, tabellenZeile, zinsKurz } from "./bankDaten";
 import { KT_FILIALEN, KT_FILIALEN_QUELLE, OHNE_ZINS_UND_DISPO } from "./bankZeilen";
 import { pruefeBilderUndLinks, nbsp } from "./musterPruefung";
-import { ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
+import { ohneQuellen, pruefeAntwortZuerst, pruefeQuellenGelehrte, pruefeTop3Rechts } from "./wissenPruefung";
 
 const dateiDa = (src: string) => existsSync(path.resolve(__dirname, "../../../public", src.replace(/^\//, "")));
 const nb = nbsp;
@@ -103,13 +103,15 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 09\.12\.2026/);
   });
 
-  it("Hook: der Muslim und seine Sorge zuerst, dann die eine islamische Bank mit Namen und Link auf ihre Selbstaussage, unter 300 Zeichen", () => {
+  it("Hook (SEO118-09): zuerst die Sorge des Muslims, dann die Antwort mit Namen und Link auf die Selbstaussage der KT Bank, unter 300 Zeichen", () => {
     const c = zeige();
-    const erste = text(c).querySelector("p")!;
-    expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
-    expect(nb(erste.textContent)).toBe(
-      "In Deutschland nennt sich genau eine Bank islamisch, die KT Bank in Frankfurt. Viele Muslime suchen ein islamisches Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. Die KT Bank verleiht kein Geld gegen Zins.",
+    pruefeAntwortZuerst(c, { hauptwort: "islamisch", namen: [], moneyPage: "/vergleich/girokonto" });
+    const hook = text(c).querySelector("p[data-hook]")!;
+    expect(nb(hook.textContent)).toBe(
+      "Viele Muslime suchen ein islamisches Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet, und fragen sich, ob sie dafür zur KT Bank müssen. Hier siehst du, wann sie reicht und was sonst ohne Zinsen läuft.",
     );
+    const erste = text(c).querySelector("p[data-antwort-zuerst]")!;
+    expect(nb(erste.textContent)).toBe("In Deutschland nennt sich genau eine Bank islamisch, die KT Bank in Frankfurt. Sie verleiht kein Geld gegen Zins.");
     expect(nb(erste.textContent).length).toBeLessThan(240);
     expect(nb(erste.nextElementSibling!.textContent)).toBe("Ob sie dir reicht, hängt an deinem Alltag.");
     expect(nb(erste.textContent)).not.toMatch(/\d+ von \d+/);
@@ -120,33 +122,26 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(saetze.filter((s) => /islamisch\w* Bank/.test(s)).join(" ")).not.toMatch(ANDERE_BANKEN);
   });
 
-  it("drei Blöcke top3, match, eins; „Meine Top 3 Girokonten für Muslime“; Block 1 nach „Kurz gesagt“, zwischen den Blöcken eine H2, danach kein Aufruf, ein PartnerHinweis vor der FAQ", () => {
+  it("Aufrufe (SEO118-09): ein Block im Text, die Top 3 unter der Tabelle „KT Bank gegen meine Top 3“, kein Aufruf direkt zu Platz 1, rechts derselbe Satz, Schluss mit Platz 1 und Grund, ein PartnerHinweis vor der FAQ", () => {
     const c = zeige();
     const bloecke = [...text(c).querySelectorAll('[data-vorlage="aufruf-block"]')];
-    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
-    expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3"]);
     expect(folgt(c.querySelector(`#${H.kurz.id}`)!, bloecke[0])).toBe(true);
-    expect(folgt(bloecke[0], c.querySelector(`#${H.stufen.id}`)!)).toBe(true);
-    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Girokonten für Muslime aus ${giroAnzahl}`);
+    expect(nb(bloecke[0].textContent)).toContain(GIRO_TOP3_AUFRUF.titel);
     expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
-    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe("/vorlagen/girokonto-bonus");
+    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(GIRO_TOP3_AUFRUF.ziel);
     expect(bloecke[0].querySelectorAll("p").length, "Top 3 ohne Zeile (Elias SEO103-05)").toBe(1);
     const namen = [...bloecke[0].querySelectorAll("ol img, ol [title]")].map((x) => x.getAttribute("alt") ?? x.getAttribute("title") ?? "").join(" | ");
     for (const a of giroTop3) expect(namen).toContain(a.name);
-    expect(bloecke[1].querySelector('a[href="/check?art=konto"]')!.textContent).toBe(SELBSTTEST_TEXT);
-    expect(nb(bloecke[1].textContent)).toContain(selbsttestTitel("konto", giroAnzahl));
-    expect(nb(bloecke[2].textContent)).toContain(`Platz 1 von ${giroAnzahl} Girokonten: Norisbank`);
-    expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(giroReihe[0].link);
-    expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
-    // Block 2 steht unter der Tabelle „KT Bank gegen meine Top 3“, zwischen je zwei Blöcken liegt eine H2 (R1.41)
-    expect(folgt(abschnitt(c, H.top3.id).querySelector("table")!, bloecke[1])).toBe(true);
-    for (let i = 0; i < 2; i++) expect([...text(c).querySelectorAll("h2")].filter((h) => folgt(bloecke[i], h) && folgt(h, bloecke[i + 1])).length).toBeGreaterThan(0);
-    expect([...text(c).querySelectorAll('aside, [data-vorlage="aufruf-satz"]')].filter((x) => folgt(bloecke[2], x))).toEqual([]);
+    // Der Block steht unter der Tabelle „KT Bank gegen meine Top 3“
+    expect(folgt(abschnitt(c, H.top3.id).querySelector("table")!, bloecke[0])).toBe(true);
+    expect(text(c).querySelectorAll('[data-form="eins"], [data-form="match"]').length).toBe(0);
     for (const a of c.querySelectorAll('[data-vorlage="aufruf-block"] a, [data-vorlage="aufruf-rechts"] a, [data-vorlage="schluss-aufruf"] a')) expect((a.textContent ?? "").trim().split(/\s+/).length).toBeLessThanOrEqual(4);
-    for (const k of [c.querySelector('[data-vorlage="aufruf-rechts"] a')!, c.querySelector('[data-vorlage="schluss-aufruf"] a')!]) {
-      expect(k.textContent).toBe("Ich möchte starten");
-      expect(k.getAttribute("href")).toBe(giroReihe[0].link);
-    }
+    pruefeTop3Rechts(c, "giro");
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent)).toBe(PLATZ_EINS_GRUND_GIRO);
+    expect(schluss.querySelector("a")!.textContent).toBe("Ich möchte starten");
+    expect(schluss.querySelector("a")!.getAttribute("href")).toBe(giroReihe[0].link);
     const hinweis = c.querySelectorAll('[data-vorlage="partner-hinweis"]');
     expect(hinweis.length).toBe(1);
     expect(folgt(hinweis[0], c.querySelector(`#${H.fragen.id}`)!)).toBe(true);
@@ -520,9 +515,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(t).not.toMatch(/Bußgeld|Geldwäsche|Mängel|Sonderbeauftragt|BaFin/);
     expect(t).not.toMatch(/findest du unter|findest du im Beitrag|zeigt der Vergleich|zeigt dir|einfach erklärt|getestet|meine Erfahrung/);
     expect(t).not.toMatch(/[–—]/);
-    expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain("Ohne Guthabenzinsen und ohne Dispo ab Start.");
     expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toMatch(/Keine\ Zinsen,\ kein\ Dispo,\ für\ jeden\ kostenlos:\ mein\ Platz\ 1\ unter \d+ Girokonten/);
-    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toMatch(/Keine\ Zinsen,\ kein\ Dispo,\ für\ jeden\ kostenlos:\ mein\ Platz\ 1\ unter \d+ Girokonten/);
     expect(nb(c.textContent)).not.toContain("laut Anbieter");
     const beitrag = nb(text(c).textContent);
     expect(beitrag).not.toMatch(/\bBeleg|belegt|bestätigt|du solltest|unsere Nummer 1|Unsere Nr\. 1|der beste ETF|das beste für dich|Werbung|bevorzugte Quelle|Polster/i);
