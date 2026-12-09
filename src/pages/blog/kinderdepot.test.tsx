@@ -1,12 +1,14 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import Kinderdepot, { BGB_1642, DATEN_AUSSAGEN, GRUNDFREIBETRAG, KINDERDEPOTS, META, MIT_KINDERDEPOT, TITEL, TITLE_TAG } from "./Kinderdepot";
+import Kinderdepot, { BGB_1642, DATEN_AUSSAGEN, GRUNDFREIBETRAG, KINDERDEPOTS, META, MIT_KINDERDEPOT, SCHLUSS_GRUND, TITEL, TITLE_TAG } from "./Kinderdepot";
 import { nbsp, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
 import { DEPOT_HALAL_SATZ, depotAnzahl, depotReihe } from "@/data/depotRatgeber";
 import { FLATEX_RISIKO, FLATEX_SPARPLAN_KOSTEN, FLATEX_VERWAHR } from "@/data/flatexHinweise";
 import { beitragName } from "@/data/wissenBeitraege";
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
+import { DEPOT_TOP3_AUFRUF } from "./aufrufEnde";
+import { pruefeAntwortZuerst, pruefeTop3Rechts } from "./wissenPruefung";
 
 /** SEO117 R5 (08.12.2026): /blog/kinderdepot, Hauptwort „kinderdepot“ (Semrush 3.600), nur Depots mit belegtem Kinderdepot. */
 describe("/blog/kinderdepot", () => {
@@ -45,9 +47,10 @@ describe("/blog/kinderdepot", () => {
     expect(META.length).toBeLessThanOrEqual(160);
     expect(beitragName("/blog/kinderdepot")).toBe(TITEL);
     expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Depot / ${TITEL}`);
-    const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
-    expect(erster.textContent!.startsWith("Kinderdepot:")).toBe(true);
-    expect(erster.textContent!.length).toBeLessThan(300);
+    // SEO118-09: erst die Hook (Pain Point der Eltern), dann die Antwort mit dem Hauptwort, ohne „Kinderdepot:“ vorn.
+    pruefeAntwortZuerst(c, { hauptwort: "Kinderdepot", namen: MIT_KINDERDEPOT.map((x) => x.a.name), moneyPage: "/vergleich/depot" });
+    expect(nbsp(c.querySelector("p[data-hook]")!.textContent)).toMatch(/^Viele muslimische Eltern wollen für ihr Kind sparen, aber ohne Zinsen\. Hier siehst du/);
+    expect(nbsp(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toMatch(/^Ein Kinderdepot ist ein Depot auf den Namen deines Kindes/);
   });
 
   it("nur Depots mit belegtem Kinderdepot, in der Reihenfolge des Vergleichs, je mit Seite des Anbieters und Zins-Quelle", () => {
@@ -92,24 +95,30 @@ describe("/blog/kinderdepot", () => {
     expect(c.querySelector('a[href="/blog/depot-eroeffnen"]')!.textContent).toBe(beitragName("/blog/depot-eroeffnen"));
   });
 
-  it("Aufrufe: Kinderdepot-Depots oben zum Vergleich, Selbsttest, erster mit Kinderdepot mit Partnerlink; flatex-Pflichten an jedem Knopf", () => {
+  it("Aufrufe: Kinderdepot-Depots oben zum Vergleich, Selbsttest, dann der Top-3-Block; rechts Top 3, im Schluss der Grund für das erste Depot mit Kinderdepot; flatex-Pflichten am Knopf zu flatex", () => {
     const c = zeige();
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     const bloecke = [...text.querySelectorAll('[data-vorlage="aufruf-block"]')];
-    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
+    // SEO118-09: kein Aufruf im Text direkt zu einem Anbieter, der Top-3-Block ersetzt den alten Platz-1-Block.
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "top3"]);
     expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
     expect(nbsp(bloecke[1].textContent)).toContain(selbsttestTitel("depot", depotAnzahl));
+    expect(nbsp(bloecke[2].textContent)).toContain(DEPOT_TOP3_AUFRUF.titel);
+    expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(DEPOT_TOP3_AUFRUF.ziel);
+    expect(text.querySelectorAll('[data-form="eins"]').length).toBe(0);
+    pruefeTop3Rechts(c, "depot");
     const eins = MIT_KINDERDEPOT[0].a;
-    expect(nbsp(bloecke[2].textContent)).toContain(`Platz ${platz(eins.id)} von ${depotAnzahl} Depots: ${eins.name}`);
-    expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(eins.link);
-    for (const k of [c.querySelector('[data-vorlage="aufruf-rechts"]')!, c.querySelector('[data-vorlage="schluss-aufruf"]')!, bloecke[2]]) {
-      const a = k.querySelector("a")!;
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(nbsp(schluss.textContent)).toContain(`Platz ${platz(eins.id)} unter ${depotAnzahl} Depots`);
+    expect(nbsp(schluss.querySelector('[data-vorlage="platz-eins-grund"]')!.textContent)).toBe(SCHLUSS_GRUND);
+    {
+      const a = schluss.querySelector("a")!;
       expect(a.getAttribute("href")).toBe(eins.link);
       expect(a.getAttribute("rel")).toBe("sponsored nofollow");
       // financeAds 30.11.2026: Risikohinweis an jedem Knopf zu flatex
-      expect(k.querySelector("[data-flatex-risiko]")?.textContent).toBe(FLATEX_RISIKO);
+      expect(schluss.querySelector("[data-flatex-risiko]")?.textContent).toBe(FLATEX_RISIKO);
     }
-    expect(c.querySelector('[data-vorlage="aufruf-rechts"] a')!.textContent).toBe("Ich möchte starten");
+    expect(schluss.querySelector("a")!.textContent).toBe("Ich möchte starten");
     const t = nbsp(c.textContent);
     expect(t).toContain(FLATEX_VERWAHR);
     expect(t).toContain(FLATEX_SPARPLAN_KOSTEN);

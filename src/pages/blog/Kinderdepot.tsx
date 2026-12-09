@@ -22,6 +22,7 @@ import { FLATEX_RISIKO, FLATEX_SPARPLAN_KOSTEN, FLATEX_VERWAHR, istFlatexDepot, 
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DEPOT_TOP3_AUFRUF, DEPOT_TOP3_RECHTS } from "@/pages/blog/aufrufEnde";
 
 const QUELLEN_LISTE = quellenVon("kinderdepot");
 
@@ -282,11 +283,18 @@ const graph = () => ({
 /* Schluss                                                             */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Warum der Knopf zu diesem Depot führt (Elias SEO118-09: Platz 1 direkt nur mit Begründung). Der Knopf führt zum ersten Depot mit belegtem Kinderdepot (nicht zu Platz 1 des
+ * Vergleichs, S Broker hat kein belegtes Kinderdepot), darum steht hier nicht PLATZ_EINS_GRUND_DEPOT, sondern der Grund aus den Daten dieser Seite.
+ */
+export const SCHLUSS_GRUND = `Von den ${N} Depots mit Kinderdepot liegt ${EINS.name} in meinem Vergleich für Muslime vorn. Das Verrechnungskonto zahlt 0 % Zinsen, und du kaufst ${etfPhrase(EINS)} Halal ETFs und Fonds.`;
+
 const SCHLUSS = {
   titel: `Kinderdepot ohne Zinsen: ${EINS.name}, Platz ${EINS_PLATZ} unter ${depotAnzahl} Depots`,
   knopfText: "Ich möchte starten",
   ziel: EINS.link!,
   partner: true,
+  grund: SCHLUSS_GRUND,
 };
 
 const NameLink = ({ a }: { a: RohAnbieter }) =>
@@ -318,14 +326,17 @@ const Kinderdepot = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={EINS_LOGO} hinweis={RISIKO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={EINS.name} logo={EINS_LOGO} hinweis={RISIKO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       <Fliesstext>
-        {/* Antwort zuerst: Hauptwort vorn, was es ist, und wo ein muslimisches Kind ohne Zinsen spart (Depots aus dem Vergleich mit Kinderdepot). */}
+        {/* Hook (Elias SEO118-09: erst der Pain Point der Eltern, dann „Hier siehst du …“), danach die Antwort mit dem Hauptwort (Depots aus dem Vergleich mit Kinderdepot). */}
+        <p data-hook="">
+          Viele muslimische Eltern wollen für ihr Kind sparen, aber ohne Zinsen. Hier siehst du, bei welchen Depots dein Kind ohne Zinsen aufs Guthaben spart.
+        </p>
         <p data-antwort-zuerst="">
-          Kinderdepot: Ein Kinderdepot ist ein Depot auf den Namen deines Kindes, das du als Elternteil eröffnest und führst. Bei {reihe(NAMEN)} hat es 0 % Zinsen aufs
+          Ein Kinderdepot ist ein Depot auf den Namen deines Kindes, das du als Elternteil eröffnest und führst. Bei {reihe(NAMEN)} hat es 0 % Zinsen aufs
           Verrechnungskonto.
         </p>
         <p>
@@ -516,17 +527,8 @@ const Kinderdepot = () => (
         </Fliesstext>
       </section>
 
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${EINS_PLATZ} von ${depotAnzahl} Depots: ${EINS.name}`}
-        satz={`Kinderdepot ohne Zinsen aufs Guthaben. Im Depot kaufst du ${etfPhrase(EINS)} Halal ETFs und Fonds.`}
-        knopfText={`Zu ${EINS.name}`}
-        ziel={EINS.link!}
-        partner
-        logos={[EINS_LOGO]}
-        stelle="text-nr1"
-        hinweis={RISIKO}
-      />
+      {/* SEO118-09: kein Aufruf direkt zu Platz 1 im Text; der Top-3-Block steht hier, der Grund für das erste Depot mit Kinderdepot im Schluss. */}
+      <Base44Aufruf {...DEPOT_TOP3_AUFRUF} />
 
       <section>
         <H2 id={H.fazit.id}>{H.fazit.text}</H2>
