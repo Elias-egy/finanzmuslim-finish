@@ -42,7 +42,7 @@ const QUELLEN_LISTE = quellenVon("ratenzahlung-haram");
 const PFAD = "/blog/ratenzahlung-haram";
 const URL_VOLL = `${SITE}${PFAD}`;
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" }; // SEO118 R12: Beschluss 51 der Fiqh-Akademie
 const RECHTSHINWEIS =
   "Angaben zu Zahlungsdiensten stammen von deren eigenen Seiten, Stand 16.09.2026. Die Zahlen in den Beispielen sind erfunden.";
 const TABELLE_KLASSE =
@@ -390,6 +390,19 @@ const RatenzahlungHaram = () => (
               die älteste Form des verbotenen Zinses.
             </li>
           </ol>
+          {/* SEO118 R12 (ChatGPT-Messung Runde 5, Abschnitt 3: IIFA 51 verlinken): Beschluss Nr. 51 (2/6) „Installment Sales“, iifa-aifi.org/en/32398.html, am 09.12.2026 gelesen:
+              First „It is permissible to fix an increased price for a commodity sold on deferred payment … But the sale cannot take place until the parties agree to contract a
+              particular mode of payment“; Third „it is not permissible to charge any amount in addition to his principal liability … because it is Ribā“.
+              Prüfung R12: „Punkt 1 und 3 so“ statt „das so“, weil Beschluss 51 den Rabatt bei früherer Zahlung (Punkt 2 der Liste) nicht entscheidet, sondern vertagt
+              („Recommendation … Payment of the debt before its due date in exchange for a rebate“). */}
+          <p>
+            Die{" "}
+            <a href="https://iifa-aifi.org/en/32398.html" target="_blank" rel="noopener noreferrer">
+              Internationale Islamische Fiqh-Akademie
+            </a>{" "}
+            hat Punkt 1 und 3 so beschlossen (Beschluss 51): Ein höherer Ratenpreis ist erlaubt, wenn vor dem Kauf feststeht, ob du bar oder in Raten zahlst. Jeder Aufschlag bei
+            Verzug ist für sie Riba.
+          </p>
         </Fliesstext>
       </section>
 

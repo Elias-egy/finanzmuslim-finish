@@ -126,13 +126,13 @@ export const SPENDE_BELEG_ISHARES: SpendeBeleg = {
 export const etfsMitSpendeBeleg = (liste: EtfEintrag[] = etfListe): EtfEintrag[] => liste.filter((e) => e.spendeBeleg);
 
 const PANEL_ISHARES =
-  "Laut Verkaufsprospekt von iShares II plc hat dieser Fonds ein eigenes Gremium, das Shari'ah Equity Funds Panel mit Dr. Mohamed Elgari, Scheich Nizam Yaquby und Dr. Mohd Daud Bakar. Es hat eine Fatwa erteilt und soll jedes Jahr ein Zertifikat ausstellen.";
+  "Der Verkaufsprospekt von iShares II plc nennt für diesen Fonds ein eigenes Gremium, das Shari'ah Equity Funds Panel mit Dr. Mohamed Elgari, Scheich Nizam Yaquby und Dr. Mohd Daud Bakar. Es hat eine Fatwa erteilt und soll jedes Jahr ein Zertifikat ausstellen.";
 
 const PANEL_WIE_PLATZ_1 =
-  "Laut Verkaufsprospekt von iShares II plc prüft ihn dasselbe Gremium wie Platz 1, das Shari'ah Equity Funds Panel. Es hat eine Fatwa erteilt und soll jedes Jahr ein Zertifikat ausstellen.";
+  "Der Verkaufsprospekt von iShares II plc nennt für ihn dasselbe Gremium wie bei Platz 1, das Shari'ah Equity Funds Panel. Es hat eine Fatwa erteilt und soll jedes Jahr ein Zertifikat ausstellen.";
 
 const AUSSCHUSS_HSBC =
-  "Laut Factsheet von HSBC (30.09.2026) überwacht ein Shariah-Ausschuss den Fonds regelmäßig und stellt jedes Jahr ein Shariah-Zertifikat für den Fonds aus. Die Methodik des Index hat MSCI von einem Ausschuss islamischer Gelehrter freigeben lassen.";
+  "Das Factsheet von HSBC (31.10.2026) nennt einen Shariah-Ausschuss, der den Fonds regelmäßig überwacht und jedes Jahr ein Shariah-Zertifikat für ihn ausstellt. Die Methodik des Index hat MSCI von einem Ausschuss islamischer Gelehrter freigeben lassen.";
 
 const NUR_INDEX_MSCI =
   "Das Zertifikat gilt für den Index, dem der Fonds folgt: MSCI lässt die Methodik seiner Islamic-Indizes von einem Ausschuss islamischer Gelehrter freigeben.";
@@ -340,7 +340,7 @@ const ETF_ROH: EtfEintrag[] = [
     dafuer: ["Eigenes Sukuk-Gremium mit Fatwa.", "Zahlt dir jedes Quartal Erträge aus."],
     dagegen: ["Der Dollarkurs schwankt mit.", "Teurer als Platz 1."],
     geprueftText:
-      "Laut Verkaufsprospekt von iShares II plc hat dieser Fonds ein eigenes Sukuk Fund Panel, besetzt mit dem Shariah-Board von Amanie Advisors. Es hat eine Fatwa erteilt und soll jedes Jahr ein Zertifikat ausstellen.",
+      "Der Verkaufsprospekt von iShares II plc nennt für diesen Fonds ein eigenes Sukuk Fund Panel, besetzt mit dem Shariah-Board von Amanie Advisors. Es hat eine Fatwa erteilt und soll jedes Jahr ein Zertifikat ausstellen.",
   },
 ];
 

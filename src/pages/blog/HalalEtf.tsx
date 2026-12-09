@@ -260,7 +260,7 @@ const amBestenFuer = (e: EtfEintrag) => e.amBestenFuer;
  * SEO117 Runde 3 (Vault data/seo/seo117/wettbewerb-runde3.md, halal etf Punkt 1): die Vergleichstabelle bekommt ISIN, Ertrag, Domizil, Sparplan und Shariah-Prüfung.
  * Ertrag und Domizil aus halalAnlagen.ts (Felder ertrag, domizil, Angaben der Anbieter), Sparplan aus sparplanAnzahl (Eigenbeleg je Depot). Die Prüfung in wenigen Wörtern,
  * wortgleich zu den Einträgen und den Belegen in halalEtfListe.ts und beitragQuellen.ts: iShares-Gremium mit Fatwa (Verkaufsprospekt iShares II plc), Amanie-Zertifikat für 2023
- * (Invesco) und 2025 (HANetf), Shariah-Ausschuss bei HSBC (Factsheet 30.09.2026), bei Platz 6 nur die Firmenliste des Index (MSCI-Methodik). Kein eigenes Urteil.
+ * (Invesco) und 2025 (HANetf), Shariah-Ausschuss bei HSBC (Factsheet 31.10.2026), bei Platz 6 nur die Firmenliste des Index (MSCI-Methodik). Kein eigenes Urteil.
  */
 const PRUEFUNG_KURZ: Record<string, string> = {
   IE00B27YCN58: "Gremium bei iShares",
@@ -287,7 +287,7 @@ const NUR_INDEX = etfListe.filter((e) => PRUEFUNG_KURZ[e.isin]?.startsWith("nur 
 /**
  * SEO118 R11 A2: Antwort auf die KI-Frage „Woher weiß ich, ob ein Halal-ETF auch halal bleibt?“ nur aus den Daten. Vierteljährlich: Feld `zertifizierer` der MSCI-Islamic-Einträge
  * in halalAnlagen.ts („Indexwerte vierteljährlich bescheinigt“, Methodik der MSCI Islamic Index Series). Jährlich: iShares-Gremium (Verkaufsprospekt iShares II plc, beitragQuellen
- * „prüft jährlich“; ein ausgestelltes Zertifikat ist nicht gefunden, darum „prüft“, nicht „bescheinigt“) und Ausschuss bei HSBC (Factsheet 30.09.2026, „bescheinigt jährlich“). Datum: `zertifikatHinweis` des HANetf-ETF (Zertifikat für 2025, ausgestellt am 22.05.2026).
+ * „prüft jährlich“; ein ausgestelltes Zertifikat ist nicht gefunden, darum „prüft“, nicht „bescheinigt“) und Ausschuss bei HSBC (Factsheet 31.10.2026, „bescheinigt jährlich“). Datum: `zertifikatHinweis` des HANetf-ETF (Zertifikat für 2025, ausgestellt am 22.05.2026).
  * Kein eigenes Urteil, kein „bleibt immer halal“.
  */
 const MSCI_VIERTELJAEHRLICH = etfListe.some((e) => /vierteljährlich bescheinigt/.test(anlageVon(e.isin).zertifizierer));

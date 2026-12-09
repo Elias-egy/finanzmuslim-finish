@@ -84,7 +84,7 @@ type Kinderdepot = {
  *   Verrechnungskonten gemäß Zinsübersicht“, dazu Festgeld 3,25 %; Zinsübersicht de.scalable.capital/zinsuebersicht „Verrechnungskonten 0 % p.a.“ (mit und ohne PRIME+).
  * Traders Place: tradersplace.de/angebot/uebersicht/kinderdepot „Die Sorgeberechtigten eröffnen online ein Kinderdepot auf den Namen des Kindes.“, „Depotführung: 0 € –
  *   keine Depotgebühren für das Kinderdepot“, „Kleinstorders bis 500 € Volumen: Mindermengenzuschlag 0,95 € pro Order“, „Mehr als 2.000 ETFs, über 100 Fonds und über 1.300
- *   Aktien“; Zins: tradersplace.de/konditionen „EUR-Verrechnungskonto Guthabenzinssatz 0% p.a.“ (Konditionen für alle Depots, keine eigene Zeile für Kinder).
+ *   Aktien“; Zins: tradersplace.de/konditionen (abgerufen 09.12.2026) „EUR-Verrechnungskonto Guthabenzinssatz 0% p.a.“ (Konditionen für alle Depots, keine eigene Zeile für Kinder).
  */
 export const KINDERDEPOTS: Kinderdepot[] = [
   {
@@ -109,7 +109,7 @@ export const KINDERDEPOTS: Kinderdepot[] = [
     zinsen: "Verrechnungskonto 0 % Zinsen. Das Zinskonto eröffnest du nicht.",
     kosten: "Depot 0 €, Order 0 €, bis 500 € Ordervolumen 0,95 €",
     angebot: "mehr als 2.000 ETFs, über 100 Fonds und über 1.300 Aktien",
-    quelle: { kinderdepot: "https://tradersplace.de/angebot/uebersicht/kinderdepot", zinsen: "https://tradersplace.de/konditionen/deine-konditionen" },
+    quelle: { kinderdepot: "https://tradersplace.de/angebot/uebersicht/kinderdepot", zinsen: "https://tradersplace.de/konditionen" },
   },
 ];
 

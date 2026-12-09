@@ -15,11 +15,11 @@ const H = GELEHRTER_QUELLE;
 
 export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
   "halal-etf": [
-    { aussage: "Für die iShares Islamic ETFs hat ein eigenes Gremium eine Fatwa erteilt und prüft jährlich", quelle: "Verkaufsprospekt der iShares II plc vom 21.09.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf", stand: "06.12.2026" },
-    { aussage: "Bei den iShares Islamic ETFs spendet der Fonds den kleinen unreinen Anteil selbst", quelle: "Verkaufsprospekt der iShares II plc vom 21.09.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf", stand: "06.12.2026" },
+    { aussage: "Für die iShares Islamic ETFs hat ein eigenes Gremium eine Fatwa erteilt und prüft jährlich", quelle: "Verkaufsprospekt der iShares II plc vom 30.11.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf", stand: "09.12.2026" },
+    { aussage: "Bei den iShares Islamic ETFs spendet der Fonds den kleinen unreinen Anteil selbst", quelle: "Verkaufsprospekt der iShares II plc vom 30.11.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf", stand: "09.12.2026" },
     { aussage: "Shariah-Zertifikat des Invesco Dow Jones Islamic ETF gilt für das Geschäftsjahr 2023", quelle: "Shariah-Zertifikat von Amanie Advisors zum Invesco Dow Jones Islamic Global Developed Markets UCITS ETF", url: "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/fund/ssb-certificate/invesco-dow-jones-islamic-global-developed-markets-ucits-etf_ssb-certficate_en_2023.pdf", stand: "06.12.2026" },
     { aussage: "Shariah-Zertifikat des Saturna Al Kawthar ETF gilt für das Geschäftsjahr 2025", quelle: "Shariah-Zertifikat von Amanie Advisors zum Saturna Al Kawthar Global Focused Equity UCITS ETF", url: "https://hanetf.com/wp-content/assets/Saturna%20Al%20Kawthar%20-%20Shariah%20Compliance%20Cert%20FYE%20-%202025%20(Final%20&%20Executed).pdf", stand: "06.12.2026" },
-    { aussage: "Ein Shariah-Ausschuss bei HSBC überwacht den ETF und bescheinigt jährlich die Einhaltung", quelle: "Factsheet des HSBC MSCI World Islamic Screened UCITS ETF vom 30.09.2026", url: "https://www.assetmanagement.hsbc.co.uk/api/v1/download/document/ie000x9fti22/gb/en/factsheet", stand: "06.12.2026" },
+    { aussage: "Ein Shariah-Ausschuss bei HSBC überwacht den ETF und bescheinigt jährlich die Einhaltung", quelle: "Factsheet des HSBC MSCI World Islamic Screened UCITS ETF vom 31.10.2026", url: "https://www.assetmanagement.hsbc.co.uk/api/v1/download/document/ie000x9fti22/gb/en/factsheet", stand: "09.12.2026" },
     { aussage: "Die MSCI Islamic Indizes filtern Firmen nach Geschäftsfeldern und nach Verschuldung", quelle: "Methodik der MSCI Islamic Index Series", url: "https://www.msci.com/index/methodology/latest/Islamic", stand: "06.12.2026" },
     /* SEO117 Runde 3: eine Zeile für alle justETF-Werte (Test quellenAbschnitt: höchstens 8 Zeilen). 1, 3 und 5 Jahre Stand 30.10.2026; Kalenderjahre 2022 bis 2025, Sektoren und
        der iShares Core MSCI World (IE00B4L5Y983: 0,20 % Kosten, 1.247 Aktien, Finanzen 17,62 %, 2022 −12,96 %) aus den Profilen je ISIN, abgerufen 08.12.2026. */
@@ -58,7 +58,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Kundenberichte zur Norisbank bei Finanztip zu App, Service und Online-Umzug", quelle: "Erfahrungsseite zur Norisbank bei Finanztip", url: "https://www.finanztip.de/erfahrungen/norisbank/", stand: "06.12.2026" },
   ],
   "traders-place-erfahrungen": [
-    { aussage: "Verrechnungskonto bei Traders Place mit 0 Prozent Guthabenzins, Zinsen nur auf dem Zinskonto", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },
+    { aussage: "Verrechnungskonto bei Traders Place mit 0 Prozent Guthabenzins, Zinsen nur auf dem Zinskonto", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen", stand: "09.12.2026" },
     { aussage: "Welche Halal ETFs, Sukuk und Edelmetalle bei Traders Place kaufbar sind", quelle: "Wertpapiersuche von Traders Place", url: "https://www.tradersplace.de/wertpapiersuche", stand: "16.10.2026" },
     { aussage: "Finanzfluss führt Traders Place im Depot-Vergleich auf Platz 1 mit der Note sehr gut", quelle: "Depot-Vergleich von Finanzfluss", url: "https://www.finanzfluss.de/vergleich/depot/", stand: "06.12.2026" },
     { aussage: "Finanzfluss nennt kostenlose Depotführung und ETF-Sparpläne ab 1 € ohne Gebühr bei Traders Place", quelle: "Depot-Vergleich von Finanzfluss", url: "https://www.finanzfluss.de/vergleich/depot/", stand: "06.12.2026" },
@@ -73,7 +73,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Urteil des Gelehrten zu Broker-Kredit (Margin) sowie zu Optionen, Futures und Swaps", quelle: H },
     { aussage: "Die MSCI Islamic Indizes schließen Banken, Versicherungen, Alkohol und Glücksspiel aus", quelle: "Methodik der MSCI Islamic Index Series", url: "https://www.msci.com/index/methodology/latest/Islamic", stand: "08.12.2026" },
     { aussage: "Guthabenzins 0,00 Prozent im Jahr beim Depot der flatex Bank", quelle: "Formular der flatex Bank zu den Zinsen", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "06.12.2026" },
-    { aussage: "Bei den iShares Islamic ETFs spendet der Fonds den kleinen unreinen Anteil selbst", quelle: "Verkaufsprospekt der iShares II plc vom 21.09.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf" },
+    { aussage: "Bei den iShares Islamic ETFs spendet der Fonds den kleinen unreinen Anteil selbst", quelle: "Verkaufsprospekt der iShares II plc vom 30.11.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf" },
     /* SEO117 Runde 3: Raten-Tabelle (Monatskurse) und Krypto-Zeile der Tabelle „Auf einen Blick“. */
     { aussage: "Wert eines Sparplans mit 50, 100 oder 500 Euro im Monat über fünf Jahre im iShares MSCI World Islamic, nur Kursgewinn", quelle: "Monatskurse von Yahoo Finance, in Euro umgerechnet", url: "https://finance.yahoo.com/", stand: "08.12.2026" },
     { aussage: "Bitcoin und Ether: Sharia-Analyse ohne Einwand, ausdrücklich eine vorläufige Recherche und keine Fatwa", quelle: "Shariyah Review Bureau, Analysen zu Bitcoin und Ether", url: "https://shariyah.net/cryptocurrencies/bitcoin/", stand: "08.12.2026" },
@@ -86,7 +86,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Guthabenzins 0,00 Prozent auf dem Verrechnungskonto bei S Broker", quelle: "Preisübersicht von S Broker", url: "https://www.sbroker.de/handel/preisuebersicht", stand: "19.09.2026" },
     { aussage: "Guthabenzins 0,00 Prozent im Jahr beim Depot der flatex Bank", quelle: "Formular der flatex Bank zu den Zinsen", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "20.09.2026" },
     { aussage: "Guthabenzins 0 Prozent auf den Verrechnungskonten bei Scalable Capital", quelle: "Zinsübersicht von Scalable Capital", url: "https://de.scalable.capital/zinsuebersicht", stand: "28.09.2026" },
-    { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },
+    { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen", stand: "09.12.2026" },
     /* SEO118 R10 B1: Frage zum Girokonto; Wortlaut „Eingeräumte Kontoüberziehung: Dienst nicht verfügbar / Geduldete Kontoüberziehung: Dienst nicht verfügbar“ und
        „Ausgabe einer Debitkarte“ (vergleichKorrekturenDaten.ts, gelesen 23.09. und 27.09.2026). */
     { aussage: "Beim Girokonto von Trade Republic gibt es keine eingeräumte und keine geduldete Überziehung", quelle: "Entgeltinformation zum Girokonto von Trade Republic", url: "https://assets.traderepublic.com/assets/files/FeeInformation_PaymentAccount_de.pdf", stand: "27.09.2026" },
@@ -98,7 +98,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Guthabenzins 0,00 Prozent im Jahr beim Depot der flatex Bank", quelle: "Formular der flatex Bank zu den Zinsen", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "20.09.2026" },
     { aussage: "Zinsen gibt es bei Smartbroker+ nur auf dem Zinskonto, das du eigens eröffnen müsstest", quelle: "Konditionen von Smartbroker+", url: "https://www.smartbrokerplus.de/de-de/konditionen/", stand: "20.09.2026" },
     { aussage: "Guthabenzins 0 Prozent auf den Verrechnungskonten bei Scalable Capital", quelle: "Zinsübersicht von Scalable Capital", url: "https://de.scalable.capital/zinsuebersicht", stand: "28.09.2026" },
-    { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },
+    { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen", stand: "09.12.2026" },
     { aussage: "Das Guthaben auf dem Verrechnungskonto von tradegate.direct wird nicht verzinst, so teilt es der Support schriftlich mit", quelle: "Dokumente von tradegate.direct", url: "https://tradegate.direct/?showDocuments=true", stand: "21.09.2026" },
   ],
   // SEO117 R5 (08.12.2026): /blog/depot-eroeffnen, Zinsen je Depot wie auf /blog/trade-republic-alternative.
@@ -108,7 +108,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Guthabenzins 0,00 Prozent auf dem Cash-Konto bei flatex, Order ab 5,90 Euro zuzüglich Fremdkostenpauschale je nach Handelsplatz", quelle: "Preis- und Leistungsverzeichnis von flatex, gültig ab 20.11.2026", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "08.12.2026" },
     { aussage: "Zinsen gibt es bei Smartbroker+ nur auf dem Zinskonto, das du eigens eröffnen müsstest", quelle: "Konditionen von Smartbroker+", url: "https://www.smartbrokerplus.de/de-de/konditionen/", stand: "20.09.2026" },
     { aussage: "Guthabenzins 0 Prozent auf den Verrechnungskonten bei Scalable Capital", quelle: "Zinsübersicht von Scalable Capital", url: "https://de.scalable.capital/zinsuebersicht", stand: "28.09.2026" },
-    { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },
+    { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen", stand: "09.12.2026" },
     { aussage: "Bei Trade Republic laufen Zinsen erst nach dem Einschalten", quelle: "Zinsseite von Trade Republic", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
     // SEO117 Runde 9, Prüfung A (09.12.2026): FAQ „Ist mein Geld im Depot sicher?“ (§ 8 Abs. 1 EinSiG, gelesen 09.12.2026: Deckungssumme 100 000 Euro)
     // in die Gesetzeszeile, die Liste trägt höchstens 8 Zeilen; § 20 Abs. 9 EStG gelesen 08.12.2026.
@@ -121,7 +121,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Kinderdepot bei Scalable Capital: zuerst ein Konto für alle Sorgeberechtigten, Sparplanausführung 0 Euro, Sparpaten, Tagesgeld und Festgeld als eigene Konten", quelle: "Seite von Scalable Capital zum Kinderdepot", url: "https://de.scalable.capital/kinderkonto", stand: "08.12.2026" },
     { aussage: "Guthabenzins 0 Prozent auf den Verrechnungskonten bei Scalable Capital", quelle: "Zinsübersicht von Scalable Capital", url: "https://de.scalable.capital/zinsuebersicht", stand: "08.12.2026" },
     { aussage: "Kinderdepot bei Traders Place: Sorgeberechtigte eröffnen online, Depot 0 Euro, Order bis 500 Euro 0,95 Euro, Kinder sehen ihr Depot und führen eine Watchlist", quelle: "Seite von Traders Place zum Kinderdepot", url: "https://tradersplace.de/angebot/uebersicht/kinderdepot", stand: "08.12.2026" },
-    { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "08.12.2026" },
+    { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen", stand: "09.12.2026" },
     // SEO117 Runde 9, Prüfung A (09.12.2026): NV-Bescheinigung (§ 44a, gelesen 09.12.2026) in dieselbe Zeile, die Liste trägt höchstens 8 Zeilen.
     { aussage: "Grundfreibetrag von 12.348 Euro ab dem Jahr 2026 (§ 32a Absatz 1), Sparer-Pauschbetrag von 1.000 Euro im Jahr (§ 20 Absatz 9), mit einer Nichtveranlagungsbescheinigung vom Finanzamt zieht der Broker keine Steuer ab (§ 44a Absatz 1 Satz 4 und Absatz 2 Satz 1 Nummer 2)", quelle: "Einkommensteuergesetz", url: "https://www.gesetze-im-internet.de/estg/__32a.html", stand: "09.12.2026" },
     // SEO118 R11 A1b (09.12.2026): § 1642 in dieselbe Zeile (Höchstzahl 8), Wortlaut per curl gelesen; § 1642 ist zusätzlich im Satz der Frage verlinkt.
@@ -247,6 +247,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Urteil des Gelehrten zu Ratenkauf mit festem Preis und zur Finanzierung mit 0 Prozent", quelle: H },
     { aussage: "Position des Gelehrten zu Aufschlag bei Verzug und zum zinslosen Darlehen von Bekannten", quelle: H },
     { aussage: "Position des Gelehrten zur Kreditkarte in Raten", quelle: H },
+    { aussage: "Höherer Preis bei Ratenzahlung erlaubt, wenn die Zahlungsart vor dem Kauf feststeht; Aufschlag bei Verzug ist Riba", quelle: "Internationale Islamische Fiqh-Akademie, Beschluss Nr. 51 (2/6) Installment Sales", url: "https://iifa-aifi.org/en/32398.html", stand: "09.12.2026" },
     { aussage: "Frist von 30 Tagen beim Kauf auf Rechnung", quelle: "AGB Kauf auf Rechnung von Klarna, Version 3.3.0", stand: "16.09.2026" },
     { aussage: "Bonitätsprüfung und Ratenkauf bei Klarna", quelle: "Hilfeseite Ratenkauf von Klarna", stand: "16.09.2026" },
     { aussage: "PayPal als Kreditgeber bei der Ratenzahlung", quelle: "Hilfeseite Ratenzahlung von PayPal", stand: "16.09.2026" },
@@ -336,7 +337,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Position des Gelehrten zu Zinsen auf dem Konto und zur Verwendung des weitergegebenen Geldes", quelle: H },
     { aussage: "Position des Gelehrten zu Haram-Einkünften der Firma und zur Berechnung je Aktie", quelle: H },
     { aussage: "Grenzen des AAOIFI-Standards von 2006 für unreine Einnahmen, wie der Gelehrte sie nennt", quelle: H },
-    { aussage: "Spende nicht erlaubter Ertragsanteile bei den vier iShares ETFs der Liste", quelle: "Verkaufsprospekt der iShares II plc vom 21.09.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf", stand: "06.12.2026" },
+    { aussage: "Spende nicht erlaubter Ertragsanteile bei den vier iShares ETFs der Liste", quelle: "Verkaufsprospekt der iShares II plc vom 30.11.2026", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf", stand: "09.12.2026" },
     { aussage: "Rechner für die Reinigung in der Preistabelle von Musaffa", quelle: "Preistabelle von Musaffa", url: "https://musaffa.com/pricing", stand: "27.09.2026" },
     { aussage: "Ausweis des Anteils nicht konformer Einnahmen in der App Zoya", quelle: "Zoya, Leitfaden zur Reinigung von Aktien", url: "https://blog.zoya.finance/stock-purification-guide/", stand: "26.09.2026" },
   ],

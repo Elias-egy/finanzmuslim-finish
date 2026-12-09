@@ -75,7 +75,7 @@ export const halalAnlagen: Anlage[] = [
     zertifikatLink:
       "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf",
     zertifikatHinweis:
-      "Der Verkaufsprospekt von iShares II plc nennt ein eigenes Gremium für die Islamic-Aktienfonds, das Shari'ah Equity Funds Panel. Ihm gehören Dr. Mohamed Elgari, Scheich Nizam Yaquby und Dr. Mohd Daud Bakar an. Das Panel hat eine Fatwa für diese Fonds erteilt. Laut Prospekt wird es jedes Jahr ein Shariah-Zertifikat ausstellen, wenn die Fonds die Vorgaben einhalten; ein ausgestelltes Zertifikat haben wir nicht gefunden. Welche Aktien überhaupt in Frage kommen, entscheidet davon getrennt der MSCI Shari'ah Board.",
+      "Der Verkaufsprospekt von iShares II plc nennt ein eigenes Gremium für die Islamic-Aktienfonds, das Shari'ah Equity Funds Panel. Ihm gehören Dr. Mohamed Elgari, Scheich Nizam Yaquby und Dr. Mohd Daud Bakar an. Das Panel hat eine Fatwa für diese Fonds erteilt. Der Prospekt sieht vor, dass es jedes Jahr ein Shariah-Zertifikat ausstellt, wenn die Fonds die Vorgaben einhalten; ein ausgestelltes Zertifikat haben wir nicht gefunden. Welche Aktien überhaupt in Frage kommen, entscheidet davon getrennt der MSCI Shari'ah Board.",
     zweiterBeleg: {
       titel: "Methodik der MSCI Islamic Index Series",
       url: "https://www.msci.com/index/methodology/latest/Islamic",
@@ -103,7 +103,7 @@ export const halalAnlagen: Anlage[] = [
     zertifikatLink:
       "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf",
     zertifikatHinweis:
-      "Der Verkaufsprospekt von iShares II plc nennt ein eigenes Gremium für die Islamic-Aktienfonds, das Shari'ah Equity Funds Panel. Ihm gehören Dr. Mohamed Elgari, Scheich Nizam Yaquby und Dr. Mohd Daud Bakar an. Das Panel hat eine Fatwa für diese Fonds erteilt. Laut Prospekt wird es jedes Jahr ein Shariah-Zertifikat ausstellen, wenn die Fonds die Vorgaben einhalten; ein ausgestelltes Zertifikat haben wir nicht gefunden. Welche Aktien überhaupt in Frage kommen, entscheidet davon getrennt der MSCI Shari'ah Board.",
+      "Der Verkaufsprospekt von iShares II plc nennt ein eigenes Gremium für die Islamic-Aktienfonds, das Shari'ah Equity Funds Panel. Ihm gehören Dr. Mohamed Elgari, Scheich Nizam Yaquby und Dr. Mohd Daud Bakar an. Das Panel hat eine Fatwa für diese Fonds erteilt. Der Prospekt sieht vor, dass es jedes Jahr ein Shariah-Zertifikat ausstellt, wenn die Fonds die Vorgaben einhalten; ein ausgestelltes Zertifikat haben wir nicht gefunden. Welche Aktien überhaupt in Frage kommen, entscheidet davon getrennt der MSCI Shari'ah Board.",
     zweiterBeleg: {
       titel: "Methodik der MSCI Islamic Index Series",
       url: "https://www.msci.com/index/methodology/latest/Islamic",
@@ -131,7 +131,7 @@ export const halalAnlagen: Anlage[] = [
     zertifikatLink:
       "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf",
     zertifikatHinweis:
-      "Der Verkaufsprospekt von iShares II plc nennt ein eigenes Gremium für die Islamic-Aktienfonds, das Shari'ah Equity Funds Panel. Ihm gehören Dr. Mohamed Elgari, Scheich Nizam Yaquby und Dr. Mohd Daud Bakar an. Das Panel hat eine Fatwa für diese Fonds erteilt. Laut Prospekt wird es jedes Jahr ein Shariah-Zertifikat ausstellen, wenn die Fonds die Vorgaben einhalten; ein ausgestelltes Zertifikat haben wir nicht gefunden. Welche Aktien überhaupt in Frage kommen, entscheidet davon getrennt der MSCI Shari'ah Board.",
+      "Der Verkaufsprospekt von iShares II plc nennt ein eigenes Gremium für die Islamic-Aktienfonds, das Shari'ah Equity Funds Panel. Ihm gehören Dr. Mohamed Elgari, Scheich Nizam Yaquby und Dr. Mohd Daud Bakar an. Das Panel hat eine Fatwa für diese Fonds erteilt. Der Prospekt sieht vor, dass es jedes Jahr ein Shariah-Zertifikat ausstellt, wenn die Fonds die Vorgaben einhalten; ein ausgestelltes Zertifikat haben wir nicht gefunden. Welche Aktien überhaupt in Frage kommen, entscheidet davon getrennt der MSCI Shari'ah Board.",
     zweiterBeleg: {
       titel: "Methodik der MSCI Islamic Index Series",
       url: "https://www.msci.com/index/methodology/latest/Islamic",
@@ -337,7 +337,7 @@ export const halalAnlagen: Anlage[] = [
     zertifikatLink:
       "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf",
     zertifikatHinweis:
-      "Der Verkaufsprospekt von iShares II plc führt für diesen Fonds ein eigenes Sukuk Fund Panel. Es ist mit dem Shariah Supervisory Board von Amanie Advisors besetzt: Dr. Mohamed Ali Elgari als Vorsitzender, Dr. Mohd Daud Bakar, Dr. Muhammad Amin Ali Qattan und Dr. Osama Al Dereai. Das Panel hat eine Fatwa für den Fonds erteilt. Laut Prospekt wird es jedes Jahr ein Shariah-Zertifikat ausstellen, wenn der Fonds die Vorgaben einhält; ein ausgestelltes Zertifikat haben wir nicht gefunden.",
+      "Der Verkaufsprospekt von iShares II plc führt für diesen Fonds ein eigenes Sukuk Fund Panel. Es ist mit dem Shariah Supervisory Board von Amanie Advisors besetzt: Dr. Mohamed Ali Elgari als Vorsitzender, Dr. Mohd Daud Bakar, Dr. Muhammad Amin Ali Qattan und Dr. Osama Al Dereai. Das Panel hat eine Fatwa für den Fonds erteilt. Der Prospekt sieht vor, dass es jedes Jahr ein Shariah-Zertifikat ausstellt, wenn der Fonds die Vorgaben einhält; ein ausgestelltes Zertifikat haben wir nicht gefunden.",
   },
   {
     slug: "xtrackers-ii-salam-usd-global-aggregate-sukuk",

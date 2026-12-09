@@ -75,7 +75,8 @@ describe("Geschäftskonto: Daten", () => {
         expect(q?.url, `${a.id} ${k}`).toMatch(/^https:\/\//);
         // VG12 (25.11.2026): Antworten aus der Mailrunde tragen ihr Datum.
         // VG17: Commerzbank-Mitteilung an Partner vom 20.11.2026.
-        expect(["20.11.2026", "23.11.2026", "25.11.2026", "26.11.2026", "27.11.2026", "30.11.2026"], `${a.id} ${k}`).toContain(q?.stand);
+        // SEO118 R12: GLS-Preisaushang gültig ab 01.12.2026, gelesen 09.12.2026.
+        expect(["20.11.2026", "23.11.2026", "25.11.2026", "26.11.2026", "27.11.2026", "30.11.2026", "09.12.2026"], `${a.id} ${k}`).toContain(q?.stand);
         // Ein gesetzter Wert (grün, rot) trägt ein wörtliches Zitat. Ein offener Wert nur, wo es etwas Wörtliches gibt.
         if (a.werte[k] !== "unbekannt") expect(q?.hinweis, `${a.id} ${k}`).toContain("„");
       }

@@ -217,18 +217,18 @@ export const OESTERREICH: LandDaten = {
         },
         "quellen": {
           "zinsfreiAbStart": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "19.09.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: Reiter Kontokonditionen, „Zinssätze Verrechnungskonto … EUR-Verrechnungskonto Guthabenzinssatz 0% p.a. … Fremdwährungs-Verrechnungskonto (USD, CHF, GBP) Guthabenzinssatz 0% p.a.“ / Zinskonto (tradersplace.de/angebot/uebersicht/zinskonto): „Um das Zinskonto zu eröffnen, benötigst du ein Traders Place Depot. Einzahlungen auf das Zinskonto können nur von deinem bestehenden Traders Place Verrechnungskonto erfolgen“"
           },
           "orderkosten": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "06.10.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: Handelsplatz gettex: „Gebühr je Order bei Aktien, ETFs, Fonds und Anleihen“ „€ 0,00“, „Gebühr bei Orders unter € 500,- Kurswert“ „€ 0,95“."
           },
           "etfSparplanKosten": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "06.10.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: „Sparpläne in ETFs und Fonds unserer Premium Partner Amundi, DWS, DJE, DWS xtrackers, iShares und Vanguard“ „€ 0,00“, „Sonstige Sparpläne in ETFs und Fonds“ „€ 0,50“."
           },
           "kapest": {
@@ -4808,18 +4808,18 @@ export const OESTERREICH: LandDaten = {
         },
         "quellen": {
           "zinsfreiAbStart": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "19.09.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: Reiter Kontokonditionen, „Zinssätze Verrechnungskonto … EUR-Verrechnungskonto Guthabenzinssatz 0% p.a. … Fremdwährungs-Verrechnungskonto (USD, CHF, GBP) Guthabenzinssatz 0% p.a.“ / Zinskonto (tradersplace.de/angebot/uebersicht/zinskonto): „Um das Zinskonto zu eröffnen, benötigst du ein Traders Place Depot. Einzahlungen auf das Zinskonto können nur von deinem bestehenden Traders Place Verrechnungskonto erfolgen“"
           },
           "orderkosten": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "06.10.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: Handelsplatz gettex: „Gebühr je Order bei Aktien, ETFs, Fonds und Anleihen“ „€ 0,00“, „Gebühr bei Orders unter € 500,- Kurswert“ „€ 0,95“."
           },
           "etfSparplanKosten": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "06.10.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: „Sparpläne in ETFs und Fonds unserer Premium Partner Amundi, DWS, DJE, DWS xtrackers, iShares und Vanguard“ „€ 0,00“, „Sonstige Sparpläne in ETFs und Fonds“ „€ 0,50“."
           },
           "kapest": {
@@ -5777,18 +5777,18 @@ export const OESTERREICH: LandDaten = {
         },
         "quellen": {
           "zinsfreiAbStart": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "19.09.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: Reiter Kontokonditionen, „Zinssätze Verrechnungskonto … EUR-Verrechnungskonto Guthabenzinssatz 0% p.a. … Fremdwährungs-Verrechnungskonto (USD, CHF, GBP) Guthabenzinssatz 0% p.a.“ / Zinskonto (tradersplace.de/angebot/uebersicht/zinskonto): „Um das Zinskonto zu eröffnen, benötigst du ein Traders Place Depot. Einzahlungen auf das Zinskonto können nur von deinem bestehenden Traders Place Verrechnungskonto erfolgen“"
           },
           "orderkosten": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "06.10.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: Handelsplatz gettex: „Gebühr je Order bei Aktien, ETFs, Fonds und Anleihen“ „€ 0,00“, „Gebühr bei Orders unter € 500,- Kurswert“ „€ 0,95“."
           },
           "etfSparplanKosten": {
-            "url": "https://tradersplace.de/konditionen/deine-konditionen",
-            "stand": "06.10.2026",
+            "url": "https://tradersplace.de/konditionen",
+            "stand": "09.12.2026",
             "hinweis": "Beleg aus dem deutschen Vergleich, dasselbe Produkt für Kunden in Österreich: „Sparpläne in ETFs und Fonds unserer Premium Partner Amundi, DWS, DJE, DWS xtrackers, iShares und Vanguard“ „€ 0,00“, „Sonstige Sparpläne in ETFs und Fonds“ „€ 0,50“."
           },
           "kapest": {

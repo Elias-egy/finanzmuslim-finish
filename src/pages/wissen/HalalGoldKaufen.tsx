@@ -940,8 +940,31 @@ const HalalGoldKaufen = () => (
             Der Bundesfinanzhof hat das am 12.05.2015 für Xetra-Gold entschieden (VIII R 35/14). Am 16.06.2020 hat er dasselbe für einen Gold-ETC entschieden, auch wenn du
             statt Gold Geld verlangen kannst (VIII R 7/17).
           </p>
+          {/* SEO118 R12 (ChatGPT-Messung Runde 5, Abschnitt 3: Platin, Palladium, Freigrenze): BMF-Schreiben „Einzelfragen zur Abgeltungsteuer“ vom 14.05.2025, Rn. 57,
+              „Gold oder einen anderen Rohstoff … nahezu vollständig … ausschließlich ein Anspruch auf Auslieferung des hinterlegten Rohstoffs oder … Auszahlung des Erlöses …
+              keine Kapitalforderung …, sondern ein Sachleistungsanspruch“; § 23 Abs. 3 Satz 5 EStG „weniger als 1 000 Euro“, beide am 09.12.2026 gelesen.
+              Prüfung R12: „bei 1.000 Euro oder mehr“ statt „darüber“, weil genau 1.000 Euro schon steuerpflichtig sind; „einen Anspruch auf Lieferung von Gold“ statt
+              „diesen Anspruch“, weil der Bezug nach den neuen Absätzen zu weit oben steht. */}
+          <p>Für Silber und die anderen Edelmetalle wie Platin gilt dieselbe Regel.</p>
           <p>
-            Ob dein ETC diesen Anspruch gibt, steht in seinen Bedingungen. Die Tabelle zeigt je Gold-ETC dieser Liste, was wir dazu beim Emittenten gefunden haben.
+            Das{" "}
+            <a href="https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Abgeltungsteuer/2025-05-14-einzelfragen-zur-abgeltungsteuer.pdf" target="_blank" rel="noopener noreferrer">
+              Bundesfinanzministerium
+            </a>{" "}
+            behandelt ein Papier, das fast ganz mit einem Rohstoff gedeckt ist und nur Lieferung oder den Erlös daraus verspricht, wie die Gold-Papiere aus beiden Urteilen.
+          </p>
+          <p>
+            Verkaufst du vor Ablauf eines Jahres, bleibt der Gewinn trotzdem steuerfrei, wenn deine privaten Veräußerungsgewinne im Jahr zusammen unter 1.000 Euro liegen.
+          </p>
+          <p>
+            Das ist eine Freigrenze: Liegen sie bei 1.000 Euro oder mehr, zahlst du auf den ganzen Gewinn Steuern (
+            <a href="https://www.gesetze-im-internet.de/estg/__23.html" target="_blank" rel="noopener noreferrer">
+              § 23 Abs. 3 EStG
+            </a>
+            ).
+          </p>
+          <p>
+            Ob dein ETC einen Anspruch auf Lieferung von Gold gibt, steht in seinen Bedingungen. Die Tabelle zeigt je Gold-ETC dieser Liste, was wir dazu beim Emittenten gefunden haben.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE} data-gold-steuer>

@@ -164,8 +164,9 @@ const UnterDemRechner = () => (
     <div className="rounded-lg border border-border bg-card p-5 md:p-6">
       {/* SEO117 R4: Frage wortgleich wie Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Wie berechne ich meine Zakat?“. */}
       <h2 className="text-[19px] font-bold text-foreground">Wie rechnet man Zakat aus?</h2>
+      {/* SEO118 R12: Mondjahr (Hawl) ergänzt wie FAQ, Kasten und Fließtext (Hourani Ep. 07 00:05:13 „und ein Mondjahr vergeht, dann ist die Zakat Pflicht.“). */}
       <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
-        Zakat berechnen geht so: Du rechnest 2,5 Prozent auf dein zakatpflichtiges Vermögen, wenn es den Nisab erreicht. Das ist die Formel.
+        Zakat berechnen geht so: Du rechnest 2,5 Prozent auf dein zakatpflichtiges Vermögen, wenn es den Nisab erreicht und ein volles Mondjahr darüber bleibt. Das ist die Formel.
       </p>
       {/* Auf dem Handy zweizeilig statt in einem Scrollkasten. Eine Formel,
           von der man die Hälfte wegschieben muss, liest niemand. */}

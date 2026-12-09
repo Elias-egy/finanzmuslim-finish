@@ -293,7 +293,7 @@ export const PRODUKT_UNTERSCHIEDE: Record<UnterschiedKategorie, Record<string, P
     },
     "commerzbank-klassikgeschaeftskonto": {
       titel: "Die vier Konten von Commerzbank",
-      satz: "Kostet 15,90 € im Monat, im ersten Jahr 0 €, 10 Buchungen im Monat sind frei, danach 0,20 €. Dazu: die Debitkarte kostet 5,90 €. Das Guthaben verzinst die Commerzbank laut ihrer Mitteilung vom 20.11.2026 mit 3,75 % p.a., deshalb steht das Konto ganz hinten.",
+      satz: "Kostet 15,90 € im Monat, im ersten Jahr 0 €, 10 Buchungen im Monat sind frei, danach 0,20 €. Dazu: die Debitkarte kostet 5,90 €. Das Guthaben verzinst die Commerzbank mit 3,75 % p.a., deshalb steht das Konto ganz hinten.",
       beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Commerzbank KlassikGeschäftskonto“, Stand 11.11.2026; Verzinsung: Commerzbank-Mitteilung an Partner (financeAds) vom 20.11.2026",
     },
     "commerzbank-gruenderangebot": {
@@ -303,7 +303,7 @@ export const PRODUKT_UNTERSCHIEDE: Record<UnterschiedKategorie, Record<string, P
     },
     "commerzbank-premiumgeschaeftskonto": {
       titel: "Die vier Konten von Commerzbank",
-      satz: "Kostet 34,90 € im Monat, in den ersten 2 Jahren 8,90 €, 50 Buchungen im Monat sind frei, danach 0,15 €. Sonst gleich wie GründerAngebot. Das Guthaben verzinst die Commerzbank laut ihrer Mitteilung vom 20.11.2026 mit 3,75 % p.a., deshalb steht das Konto ganz hinten.",
+      satz: "Kostet 34,90 € im Monat, in den ersten 2 Jahren 8,90 €, 50 Buchungen im Monat sind frei, danach 0,15 €. Sonst gleich wie GründerAngebot. Das Guthaben verzinst die Commerzbank mit 3,75 % p.a., deshalb steht das Konto ganz hinten.",
       beleg: "Finanzfluss-Vergleich Geschäftskonto, Zeile „Commerzbank PremiumGeschäftskonto“, Stand 11.11.2026; Verzinsung: Commerzbank-Mitteilung an Partner (financeAds) vom 20.11.2026",
     },
     "commerzbank-premiumgeschaeftskonto-plus": {

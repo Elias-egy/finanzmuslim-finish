@@ -397,11 +397,15 @@ const HVB: Halal = {
 };
 
 const GLS: Halal = {
-  zinsfreiAbStart: offen(
-    "https://www.gls.de/media/PDF/uncached/134020_PAH_11.26_20261103.pdf",
-    "GLS Preisaushang",
-    "Preisaushang (gültig ab 1. November 2026): „Zinssatz für Guthaben (Sichteinlagen) pro Jahr 0,00 %“, aber unter der Überschrift Privatkonten. Für das GLS Konto Geschäft steht im Preis- und Leistungsverzeichnis nur ein Einlagenentgelt von 0,00 %.",
-  ),
+  // SEO118 R12 Prüfung: neuer Preisaushang (gültig ab 01.12.2026) am 09.12.2026 gelesen; Stand 23.11.2026 läge vor seiner Gültigkeit. Wert unverändert (offen).
+  zinsfreiAbStart: {
+    ...offen(
+      "https://www.gls.de/media/PDF/uncached/134020_PAH_12.26_20261203.pdf",
+      "GLS Preisaushang",
+      "Preisaushang (gültig ab 01.12.2026): „Zinssatz für Guthaben (Sichteinlagen) pro Jahr 0,00 %“, aber unter der Überschrift Privatkonten. Für das GLS Konto Geschäft steht im Preis- und Leistungsverzeichnis nur ein Einlagenentgelt von 0,00 %.",
+    ),
+    stand: "09.12.2026",
+  },
   keinDispoAbStart: beleg(
     "https://www.gls.de/konten-karten/konten/firmenkonto/",
     "GLS Firmenkonto",
