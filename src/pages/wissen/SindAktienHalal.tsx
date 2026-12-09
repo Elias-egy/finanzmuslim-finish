@@ -41,6 +41,7 @@ import { kursStand } from "@/lib/kurse";
 import { PLATZ1, polster, zahlAus } from "@/lib/polster";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DEPOT_TOP3_AUFRUF, DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
 
 const QUELLEN_LISTE = quellenVon("sind-aktien-haram");
 
@@ -345,6 +346,8 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  // SEO118-09: der Schluss erklärt, warum Platz 1 Platz 1 ist, bevor der Knopf zu ihm führt.
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 
 /* ------------------------------------------------------------------ */
@@ -560,16 +563,19 @@ const SindAktienHalal = () => {
           />
         }
         inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-        rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+        rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
         schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
         fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
       >
         <Fliesstext>
+          {/* Hook (Elias SEO118-09): der Pain Point der Leser, kein Link, danach „Hier siehst du …“. Die ersten zwei Sätze standen vorher als zweiter Absatz. */}
+          <p data-hook="">
+            Dein Kollege schwärmt von seinen Aktien. Du hast jeden Monat 100 € übrig und fragst dich, ob du das als Muslim überhaupt darfst. Hier siehst du, wie Gelehrte die Wege an der Börse einordnen.
+          </p>
           <p data-antwort-zuerst="">
             Sind Aktien haram? Nein, wenn das Geschäft der Firma halal ist und sie nach den Grenzen der AAOIFI wenig mit Zinsen macht. Ein Halal ETF nimmt dir das ganz ab: Der{" "}
             {guenstigster.name} kostet {pz(guenstigsterKosten)} im Jahr.
           </p>
-          <p>Dein Kollege schwärmt von seinen Aktien. Du hast jeden Monat 100 € übrig und fragst dich: Darf ich das als Muslim überhaupt?</p>
           <p>
             Welche Depots Halal ETFs führen und ohne Zinsen aufs Guthaben nutzbar sind, zeigt dir der Vergleich: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
           </p>
@@ -860,16 +866,8 @@ const SindAktienHalal = () => {
           </Fliesstext>
         </section>
 
-        <Base44Aufruf
-          form="eins"
-          titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-          satz={`${nrEinsEtf.x} von ${nrEinsEtf.y} Halal-ETFs und Fonds, ohne Zinsen aufs Guthaben.`}
-          knopfText={`Zu ${NR_EINS.name}`}
-          ziel={NR_EINS.link!}
-          partner
-          logos={[NR_EINS_LOGO]}
-          stelle="text-nr1"
-        />
+        {/* SEO118-09 (Elias: der Aufruf direkt zu Platz 1 in der Mitte ist „kein guter Call to Action“): Top-3-Block statt Platz 1. Der Grund für Platz 1 steht im Schluss. */}
+        <Base44Aufruf {...DEPOT_TOP3_AUFRUF} />
 
         <PartnerHinweis />
 
