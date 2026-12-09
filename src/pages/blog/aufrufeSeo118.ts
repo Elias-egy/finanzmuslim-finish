@@ -27,6 +27,8 @@ export const pruefeAufrufeSeo118 = (
     nr1Ziel: string;
     /** Schluss mit Link zu Platz 1 ist ein Partnerlink */
     nr1Partner?: boolean;
+    /** Grund über dem Knopf im Schluss; Standard PLATZ_EINS_GRUND_DEPOT, bei Gold der Grund aus dem Edelmetalle-Vergleich */
+    grund?: string;
   },
 ) => {
   const t = c.querySelector('[data-vorlage="beitragstext"]')!;
@@ -57,7 +59,7 @@ export const pruefeAufrufeSeo118 = (
   // rechts derselbe Top-3-Satz, Schluss: Grund vor dem Knopf, Knopf zu Platz 1
   pruefeTop3Rechts(c, "depot");
   const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
-  expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent), "Grund vor dem Knopf zu Platz 1").toBe(nb(PLATZ_EINS_GRUND_DEPOT));
+  expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent), "Grund vor dem Knopf zu Platz 1").toBe(nb(o.grund ?? PLATZ_EINS_GRUND_DEPOT));
   const a = schluss.querySelector("a")!;
   expect(a.textContent).toBe("Ich möchte starten");
   expect(a.getAttribute("href")).toBe(o.nr1Ziel);

@@ -34,6 +34,9 @@ import { depotAnzahl } from "@/data/depotRatgeber";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DEPOT_TOP3_AUFRUF, DEPOT_TOP3_RECHTS } from "@/pages/blog/aufrufEnde";
+import { vornEdelmetalle } from "@/data/antwortZuerst";
+import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { EDELMETALL_WEGE } from "@/data/edelmetallVergleich";
 
 const QUELLEN_LISTE = quellenVon("halal-gold-kaufen");
@@ -139,11 +142,18 @@ const NR_EINS_RM = String(NR_EINS.werte.royalMint ?? "").startsWith("ja");
 const NR_EINS_ZIEL = NR_EINS.link ?? normalerLink({ name: NR_EINS.name, domain: NR_EINS.domain })?.href ?? EDELMETALLE;
 const NR_EINS_PARTNER = Boolean(NR_EINS.link);
 
+/**
+ * Der Knopf führt zu Platz 1 des Edelmetalle-Vergleichs, nicht des Depot-Vergleichs; darum steht hier nicht PLATZ_EINS_GRUND_DEPOT, sondern der Grund aus denselben Daten wie die Antwort
+ * auf /vergleich/edelmetalle (`vornEdelmetalle`: Gold-ETCs, Order, Guthaben ohne Zinsen).
+ */
+export const SCHLUSS_GRUND = `In meinem Vergleich für Muslime: ${vornEdelmetalle(NR_EINS as unknown as RohAnbieter).replace(/^Vorn liegt [^:]*: /, "")}`;
+
 const SCHLUSS = {
   titel: "Gold im Depot kaufen",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS_ZIEL,
   partner: NR_EINS_PARTNER,
+  grund: SCHLUSS_GRUND,
 };
 
 /**
@@ -587,14 +597,17 @@ const HalalGoldKaufen = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, Zahl und Name aus den Daten, unter 300 Zeichen; die Money Page (Edelmetall-Vergleich) im zweiten Absatz. */}
+      {/* Hook (Elias SEO118-09), dann Antwort zuerst: Hauptwort wortgleich vorn, Zahl und Name aus den Daten, unter 300 Zeichen; die Money Page (Edelmetall-Vergleich) im dritten Absatz. */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime wollen Gold kaufen und wissen nicht, ab wann es erlaubt ist. Hier siehst du, wann ein Kauf passt und welche Gold-ETCs ein Zertifikat haben.
+        </p>
         <p data-antwort-zuerst="">
-          Ist Gold haram? Gold kaufen ist erlaubt, wenn Zahlung und Übergabe zusammenfallen. {GOLD.length} Gold-ETCs haben ein Shariah-Zertifikat oder einen Prüfbericht, im Depot-Vergleich
-          für Gold liegt {NR_EINS.name} vorn.
+          Ist Gold haram? Gold kaufen ist erlaubt, wenn Zahlung und Übergabe zusammenfallen. {GOLD.length} Gold-ETCs haben ein Shariah-Zertifikat oder einen Prüfbericht, in meinem Gold-Vergleich für
+          Muslime liegt {NR_EINS.name} vorn.
         </p>
         <p>
           Welche {ANZAHL_DEPOTS} Depots Gold führen und was ein Kauf dort kostet, siehst du unter <TL to={EDELMETALLE}>{ANKER_VERGLEICH[EDELMETALLE]}</TL>.
@@ -684,9 +697,6 @@ const HalalGoldKaufen = () => (
             quelle="Steuer nach derzeitiger Rechtslage. Einordnung nach den Positionen weiter unten im Beitrag."
           />
         </div>
-        <Fliesstext>
-          <p>Geld und Gold müssen im selben Moment den Besitzer wechseln. Daran hängt jeder dieser Wege.</p>
-        </Fliesstext>
       </section>
 
       {/* Aufruf 2: Selbsttest, führt zum Check der Depots. */}
@@ -1094,16 +1104,8 @@ const HalalGoldKaufen = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 3: Platz 1 des Edelmetall-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz 1 von ${ANZAHL_DEPOTS} Depots für Gold: ${NR_EINS.name}`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS_ZIEL}
-        partner={NR_EINS_PARTNER}
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
+      {/* SEO118-09 (Elias: der Aufruf direkt zu Platz 1 in der Mitte ist „kein guter Call to Action“): Top-3-Block statt Platz 1. Der Grund für Platz 1 steht im Schluss. Danach kein Aufruf mehr. */}
+      <Base44Aufruf {...DEPOT_TOP3_AUFRUF} />
 
       <PartnerHinweis />
 

@@ -1,7 +1,8 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import HalalGoldKaufen, { FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/HalalGoldKaufen";
+import HalalGoldKaufen, { FRAGEN, META, SCHLUSS_GRUND, TITEL, TITLE_TAG } from "@/pages/wissen/HalalGoldKaufen";
+import { pruefeAufrufeSeo118 } from "./aufrufeSeo118";
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { MATCH_ZIEL, TOP3_ZIEL } from "@/components/blog/bausteine2";
 import { depotAnzahl } from "@/data/depotRatgeber";
@@ -9,7 +10,7 @@ import { edelmetallAnzeige } from "@/data/anzeige/edelmetall";
 import { EDELMETALL_FINANZ_MAX } from "@/data/finanzMax";
 import { rangfolge } from "@/lib/rangfolge";
 import { normalerLink } from "@/lib/anbieterZiel";
-import { nb, ohneQuellen, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { nb, ohneQuellen, pruefeAntwortZuerst, pruefeAufbau, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W1, Zeile L12: /blog/halal-gold-kaufen im Muster Bestenliste und Vergleich nach 05-system.md Abschnitt 3.1 und 4. */
 const NR1 = rangfolge(edelmetallAnzeige, "edelmetall", { finanzMax: EDELMETALL_FINANZ_MAX }).gerankt[0].anbieter;
@@ -56,6 +57,9 @@ describe("/blog/halal-gold-kaufen", () => {
     pruefeAntwortZuerst(c, { hauptwort: "Ist Gold haram", namen: [NR1.name], moneyPage: "/vergleich/edelmetalle" });
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
     expect(erste).toMatch(/\d Gold-ETCs haben ein Shariah-Zertifikat/);
+    // SEO118-09: die Hook davor spricht den Pain Point an, Platz 1 steht „in meinem Gold-Vergleich für Muslime“
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toMatch(/^Viele Muslime wollen Gold kaufen und wissen nicht, ab wann es erlaubt ist\. Hier siehst du/);
+    expect(erste).toContain(`in meinem Gold-Vergleich für Muslime liegt ${NR1.name} vorn.`);
   });
 
   it("Überschriften: jede H2 eine Frage, die Frage der Zeile wörtlich, Absätze kurz, keine Verbotswörter, keine Gedankenstriche", () => {
@@ -100,19 +104,18 @@ describe("/blog/halal-gold-kaufen", () => {
     expect(eintraege[0].textContent).toContain("Royal Mint");
   });
 
-  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest Depot, Platz 1 für Gold direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest Depot, dann der Top-3-Block (SEO118-09), Karte rechts Top 3, im Schluss der Grund und der Knopf zur Nr. 1 für Gold", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
+    pruefeAufrufeSeo118(c, {
       top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
       top3Ziel: TOP3_ZIEL,
       matchTitel: selbsttestTitel("depot", depotAnzahl),
       matchZiel: MATCH_ZIEL,
-      einsTitel: `Platz 1 von ${edelmetallAnzeige.length} Depots für Gold: ${NR1.name}`,
-      einsZiel: NR1_ZIEL,
       nr1Ziel: NR1_ZIEL,
-      // Platz 1 ohne Partnerlink (Regel 20): dann führt die Seite sonst keinen /out/-Link.
-      ohnePartnerLink: !NR1.link,
+      nr1Partner: Boolean(NR1.link),
+      grund: SCHLUSS_GRUND,
     });
+    expect(SCHLUSS_GRUND).toContain("Gold-ETC");
   });
 
   it("Links: Edelmetall-Vergleich (Linkplan), Zakat-Rechner, Zakat auf Aktien, ETF und Krypto, Nisab, nur Adressen, die es gibt", () => {
@@ -175,11 +178,12 @@ describe("/blog/halal-gold-kaufen", () => {
     expect(hinweis).not.toContain("Er ist keine Fatwa");
   });
 
-  it("Länge: Bestenliste 2.400 bis 3.600 Wörter (Zählung wie der Prüftext)", () => {
+  it("Länge: Bestenliste 2.400 bis 3.650 Wörter (Zählung wie der Prüftext)", () => {
     const c = zeige();
     const w = nb(c.textContent).split(" ").length;
     expect(w, `Wörter: ${w}`).toBeGreaterThanOrEqual(2400);
-    expect(w, `Wörter: ${w}`).toBeLessThanOrEqual(3600);
+    // SEO118-09: Hook (rund 25 Wörter) und der Grund für Platz 1 im Schluss (rund 30 Wörter) kommen dazu, darum bis 3.650 statt 3.600.
+    expect(w, `Wörter: ${w}`).toBeLessThanOrEqual(3650);
   });
 
   // SEO117 Runde 5 (Vault data/seo/seo117/messung-runde3.md): Rechtsform und Steuer des Gold-ETC mit Aktenzeichen, ohne Halal-Urteil, ohne „meist Abgeltungsteuer“ ohne Beleg.
