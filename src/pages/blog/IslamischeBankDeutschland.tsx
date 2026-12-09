@@ -25,7 +25,7 @@ import { fotoDa } from "@/lib/blogFotos";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
-import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
+import { GIRO_TOP3_AUFRUF, GIRO_TOP3_RECHTS, PLATZ_EINS_GRUND_GIRO } from "@/pages/blog/aufrufEnde";
 import { TITEL as TITEL_GIRO_OHNE_ZINSEN } from "@/pages/wissen/GirokontoOhneZinsen";
 import {
   ANKER_GIRO,
@@ -120,6 +120,7 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  grund: PLATZ_EINS_GRUND_GIRO,
 };
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
@@ -282,7 +283,7 @@ export const STUFEN_SPALTEN = ["Islamische Bank", "Girokonto ohne Zinsen", "Giro
 const s = DATEN_AUSSAGEN.stufen;
 const BEISPIEL_MIT_ZINS = giroReihe.find((a) => a.werte.zinsfreiAbStart === "schlecht" && a.name !== NR_EINS.name) ?? null;
 export const STUFEN_ZEILEN: { merkmal: string; werte: string[] }[] = [
-  // SEO111 (Elias SEO110-08: „in meinem Vergleich 1 und 57 … Glaubst du, ChatGPT will so eine Tabelle?“): keine Zählungen „X von Y“ in den Zellen, knappe Werte.
+  // SEO111 (Elias SEO110-08: „in meinem Vergleich für Muslime 1 und 57 … Glaubst du, ChatGPT will so eine Tabelle?“): keine Zählungen „X von Y“ in den Zellen, knappe Werte.
   { merkmal: "Zinsen aufs Guthaben", werte: ["nein", "nein", s.mitZins * 2 > s.mit ? "meist ja" : "teils ja"] },
   { merkmal: "Dispo ab Start", werte: ["nein", "nein", s.mitDispo * 2 > s.mit ? "meist ja" : "teils ja"] },
   { merkmal: "Bank verleiht selbst Geld gegen Zins", werte: ["nein", "in der Regel ja", "in der Regel ja"] },
@@ -450,7 +451,7 @@ export const FRAGEN: Frage[] = [
   },
   {
     frage: "Gibt es Halal Banking oder Sharia Banking in Deutschland?",
-    antwort: `Als Bank mit islamischem Geschäftsmodell gibt es in Deutschland nur die KT Bank. Dazu kommen ${OHNE_ZINS_NORMAL} normale Girokonten in meinem Vergleich, die ohne Guthabenzinsen und ohne Dispo ab Start laufen.`,
+    antwort: `Als Bank mit islamischem Geschäftsmodell gibt es in Deutschland nur die KT Bank. Dazu kommen ${OHNE_ZINS_NORMAL} normale Girokonten in meinem Vergleich für Muslime, die ohne Guthabenzinsen und ohne Dispo ab Start laufen.`,
   },
   {
     frage: "Was ist der Unterschied zwischen Islamic Banking und Islamic Finance?",
@@ -547,7 +548,7 @@ const IslamischeBankDeutschland = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...GIRO_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
@@ -557,9 +558,12 @@ const IslamischeBankDeutschland = () => (
         (Problem, dann Lösung); Lücke laut wettbewerber-gliederung.md: kein Hook nennt den Leser bei seiner Sorge.
       */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime suchen ein islamisches Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet, und fragen sich, ob sie dafür zur KT Bank müssen. Hier siehst du, wann sie reicht und was
+          sonst ohne Zinsen läuft.
+        </p>
         <p data-antwort-zuerst="">
-          In Deutschland nennt sich genau eine Bank islamisch, die KT Bank in Frankfurt. Viele Muslime suchen ein islamisches Girokonto, bei dem ihr Geld nicht im Zinssystem arbeitet. Die KT Bank{" "}
-          {extern(KT_QUELLE, "verleiht kein Geld gegen Zins")}.
+          In Deutschland nennt sich genau eine Bank islamisch, die KT Bank in Frankfurt. Sie {extern(KT_QUELLE, "verleiht kein Geld gegen Zins")}.
         </p>
         <p>Ob sie dir reicht, hängt an deinem Alltag.</p>
       </Fliesstext>
@@ -572,7 +576,7 @@ const IslamischeBankDeutschland = () => (
               <strong>Nur eine:</strong> Die KT Bank ist die einzige islamische Bank in Deutschland.
             </li>
             <li>
-              <strong>Ohne Zinsen geht auch woanders:</strong> Bei {OHNE_ZINS_NORMAL} der {giroAnzahl} Girokonten in meinem Vergleich gibt es keine
+              <strong>Ohne Zinsen geht auch woanders:</strong> Bei {OHNE_ZINS_NORMAL} der {giroAnzahl} Girokonten in meinem Vergleich für Muslime gibt es keine
               Guthabenzinsen und ab Start keinen Dispo. Für dein Alltagskonto musst du also nicht zur KT Bank wechseln.
             </li>
             <li>
@@ -587,17 +591,6 @@ const IslamischeBankDeutschland = () => (
           </p>
         </Fliesstext>
       </section>
-
-      {/* Block 1: Top 3 der Konten, zum Freebie (Elias SEO108-01: „Meine Top 3 Konten für Muslime“; ENDSYSTEM R1.45: Zahl aus den Daten). */}
-      <Base44Aufruf
-        erster
-        form="top3"
-        titel={`Meine Top 3 Girokonten für Muslime aus ${giroAnzahl}`}
-        knopfText="Zu meiner Top 3"
-        ziel={TOP3_ZIEL_KONTO}
-        logos={GIRO_LOGOS}
-        stelle="text-frueh"
-      />
 
       <section>
         <H2 id={H.stufen.id}>{H.stufen.text}</H2>
@@ -800,7 +793,7 @@ const IslamischeBankDeutschland = () => (
             </>
           ) : (
             <p>
-              Die KT Bank liegt in meinem Vergleich auf Platz {KT_PLATZ} von {giroAnzahl}. Für die Top 3 reicht das nicht.
+              Die KT Bank liegt in meinem Vergleich für Muslime auf Platz {KT_PLATZ} von {giroAnzahl}. Für die Top 3 reicht das nicht.
             </p>
           )}
         </Fliesstext>
@@ -817,8 +810,8 @@ const IslamischeBankDeutschland = () => (
         </div>
       </section>
 
-      {/* Block 2: Selbsttest zum Check, unter der Tabelle. */}
-      <Base44Aufruf form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
+      {/* SEO118-09: Top 3 der Girokonten unter der Tabelle „KT Bank gegen meine Top 3“ (Elias: „Deswegen habe ich auch verglichen, welche Banken auch ohne Zinsen gut nutzbar sind“). */}
+      <Base44Aufruf {...GIRO_TOP3_AUFRUF} stelle="text-nach-tabelle" />
 
       {/*
         Elias SEO110-01 (raw/2026-12-06-elias-seo110-01-antworten-w9-w15-hourani-sparsam.md): „muss ich als Muslim zur KT-Bank, musst du nicht“; Houranis eigene Sätze
@@ -900,23 +893,11 @@ const IslamischeBankDeutschland = () => (
             noch Geld, holst du es über ihr Hilfe-Center zurück.
           </p>
           <p>
-            Ohne Guthabenzinsen und ohne Dispo ab Start laufen {OHNE_ZINS_NORMAL} der {giroAnzahl} Girokonten in meinem Vergleich
+            Ohne Guthabenzinsen und ohne Dispo ab Start laufen {OHNE_ZINS_NORMAL} der {giroAnzahl} Girokonten in meinem Vergleich für Muslime
             {NR_EINS_ZINS_UND_DISPO ? `, vorn liegt ${artikel(NR_EINS.name)}` : ""}.
           </p>
         </Fliesstext>
       </section>
-
-      {/* Block 3: Platz 1 direkt zum Partner; danach kein Aufruf mehr. */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz 1 von ${giroAnzahl} Girokonten: ${NR_EINS.name}`}
-        satz={NR_EINS_ZINS_UND_DISPO ? "Ohne Guthabenzinsen und ohne Dispo ab Start." : undefined}
-        knopfText={`Zur ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <PartnerHinweis />
 
