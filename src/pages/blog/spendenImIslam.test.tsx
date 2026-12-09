@@ -108,12 +108,12 @@ describe("/blog/spenden-im-islam", () => {
       })(),
     ).length;
     const anteil = davor / nb(text.textContent).length;
-    expect(anteil).toBeGreaterThan(0.2);
+    // SEO118-09: die Brücke ist länger geworden (Dispo und Top 3), der Rechner steht weiter im ersten Drittel bis zur Mitte des Textes.
+    expect(anteil).toBeGreaterThan(0.17);
     expect(anteil).toBeLessThan(0.6);
     // Rechts, Schluss und der Aufruf nach der Brücke: Platz 1 der Girokonten aus den Daten, nie von Hand.
     expect(ENDE_DATEN_AUSSAGEN.giroPlatzEinsMitLink).toBe(true);
     expect(ENDE_DATEN_AUSSAGEN.giroPlatzEinsZinsfrei).toBe(true);
-    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toContain(`Finde dein zinsfreies Girokonto: mein Platz 1 unter ${giroAnzahl} Girokonten`);
     pruefeBrueckeGiro(c, { anteilMin: 0.5, anteilMax: 0.95 });
     // SEO116-09: die Brücke steht im Abschnitt über Zinsgeld und ersetzt den angehängten Satz „Wer gar keine Zinsen bekommen will …“.
     const bruecke = c.querySelector('[data-vorlage="bruecke-girokonto"]')!;
@@ -121,7 +121,8 @@ describe("/blog/spenden-im-islam", () => {
     expect(nb(c.textContent)).not.toMatch(/Wer gar keine Zinsen bekommen will/);
     const externe = [...c.querySelectorAll("a[href^='http']")].map((a) => a.getAttribute("href")!).filter((h) => !h.includes("finanzmuslim.com"));
     // SEO115: Quellen mit Link (quran.com für Sure 3, Vers 92), keine Hilfswerke.
-    expect(externe.filter((h) => !/instagram|tiktok|youtube|linkedin|quran\.com\/3\/92/.test(h))).toEqual([]);
+    // SEO118-09: in der Brücke die Primärquellen der Dispo-Zinssätze (Commerzbank, Targobank).
+    expect(externe.filter((h) => !/instagram|tiktok|youtube|linkedin|quran\.com\/3\/92|commerzbank\.de|targobank\.de/.test(h))).toEqual([]);
     expect(nb(c.textContent)).not.toMatch(/Islamic Relief|Help Dunya|Hasene|Muslim Aid|Spendenkonto|IBAN/i);
   });
 

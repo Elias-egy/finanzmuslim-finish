@@ -27,6 +27,8 @@ import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { ANKER_GIRO, GIRO, GIRO_LOGOS, KT_ID, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, daten, giroAnzahl, istNull, geld, nennen, noteVon, ohneHalalExtra, platzVon, w } from "./bankDaten";
 import { KT_FILIALEN, KT_FILIALEN_QUELLE, OHNE_ZINS_UND_DISPO, zeilenGegen } from "./bankZeilen";
 import { type QuellenEintrag, quellenVon } from "@/data/beitragQuellen";
+import { GIRO_TOP3_AUFRUF, GIRO_TOP3_RECHTS, PLATZ_EINS_GRUND_GIRO } from "./aufrufEnde";
+import { giroReihe } from "@/data/giroRatgeber";
 
 /**
  * /blog/kt-bank-erfahrungen (Datei und Export heißen weiter KtBankHalal), Art Anbieter-Beitrag Erfahrungen (05-system.md 3.3), Hauptwort „kt bank erfahrungen“ (210, KD 10).
@@ -98,7 +100,10 @@ const VEROEFFENTLICHT = { text: "05.12.2026", iso: "2026-12-05T09:00:00+01:00" }
 const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT };
 const RECHTSHINWEIS = `Bewertungen und Angaben der Bank wie am ${STAND} gelesen.`;
-const SCHLUSS = { titel: `Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter ${giroAnzahl} Girokonten`, knopfText: "Ich möchte starten", ziel: NR_EINS.link!, partner: true };
+const SCHLUSS = { titel: `Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter ${giroAnzahl} Girokonten`, knopfText: "Ich möchte starten", ziel: NR_EINS.link!, partner: true, grund: PLATZ_EINS_GRUND_GIRO };
+/** Platz 2 und 3 der Girokonten (SEO118-09: „zu wenig Alternativen“), aus den Daten. */
+const PLATZ_ZWEI_DREI = [giroReihe[1], giroReihe[2]];
+const ZWEI_DREI_OHNE_ZINS = PLATZ_ZWEI_DREI.every((a) => a.werte.zinsfreiAbStart === "gut" && a.werte.keinDispoAbStart === "gut");
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -347,14 +352,18 @@ const KtBankHalal = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...GIRO_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst (Fundament SEO115): unsere Note und der Platz, dann Redaktion und App Store, dann der Zins. */}
+      {/* Hook zuerst, dann die Antwort (Elias SEO118-09: „ist der erste Satz auch KT Bank Erfahrung Doppelpunkt? Ich dachte, der erste Satz sollte immer eine Hook sein“). */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime glauben, ihr Girokonto müsse bei der KT Bank sein, weil sie sich als einzige Bank in Deutschland islamisch nennt. Hier siehst du, was Kunden über sie sagen und welche Girokonten
+          im Alltag besser passen.
+        </p>
         <p data-antwort-zuerst="">
-          KT Bank Erfahrungen: In meinem Vergleich von {giroAnzahl} Girokonten hat die KT Bank die Note {KT_NOTE} und Platz {KT_PLATZ}. {extern(KT_QUELLEN.finanzfluss, "Finanzfluss")} gibt{" "}
+          In meinem Vergleich von {giroAnzahl} Girokonten für Muslime hat die KT Bank die Note {KT_NOTE} und Platz {KT_PLATZ}. {extern(KT_QUELLEN.finanzfluss, "Finanzfluss")} gibt{" "}
           {BEWERTUNGEN.finanzfluss.note}, die App hat im {extern(KT_QUELLEN.appStore, "App Store")} {BEWERTUNGEN.appStore.note} von 5 Sternen (Stand {STAND}). Zinsen aufs Guthaben zahlt sie nicht.
         </p>
       </Fliesstext>
@@ -385,8 +394,6 @@ const KtBankHalal = () => (
         </Fliesstext>
       </section>
 
-      {/* Block 1 (05-system Regel 15 a): Top 3 der Konten, zum Freebie, vor der ersten H2 der Antworten. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL_KONTO} logos={GIRO_LOGOS} stelle="text-frueh" />
 
       <section>
         <H2 id={H.kunden.id}>{H.kunden.text}</H2>
@@ -530,7 +537,7 @@ const KtBankHalal = () => (
         </Fliesstext>
       </section>
 
-      <Base44Aufruf form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
+      <Base44Aufruf erster form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
 
       <section>
         <H2 id={H.eroeffnen.id}>{H.eroeffnen.text}</H2>
@@ -614,7 +621,13 @@ const KtBankHalal = () => (
       <section>
         <H2 id={H.reicht.id}>{H.reicht.text}</H2>
         <Fliesstext>
-          <p>Für ein Konto zum Geld lagern ja. Für den Alltag reicht es vielen Muslimen nicht, denn da zählen auch Karte und App.</p>
+          {/* Elias SEO118-09: „muss ich benutzen als Muslim? … in meinem Vergleich extra für Muslime ist es trotzdem unten“. Die Frage selbst ist Überschrift auf /blog/islamische-bank-deutschland (kein Kannibalisieren), hier steht nur die Logik. */}
+          <p>
+            Für ein Konto zum Geld lagern ja. Musst du als Muslim zur KT Bank? Gelehrte sagen, dass sich ein Girokonto bei einer normalen Bank schwer als haram bezeichnen lässt, vor allem, solange es
+            keine echte Alternative gibt.
+          </p>
+          <p>Entscheidend ist, dass du keine Zinsen bekommst und keinen Dispo nutzt.</p>
+          <p>Zum Geld lagern ist die KT Bank gut. Für den Alltag ist sie für viele Muslime nicht nutzbar, denn da zählen auch Karte, Bargeld und App.</p>
           <p>
             Ohne Zinsen nutzen kannst du auch normale Girokonten. Bei {OHNE_ZINS_NORMAL} der {giroAnzahl} Girokonten in meinem Vergleich gibt es keine Guthabenzinsen und ab Start keinen Dispo.
           </p>
@@ -623,7 +636,8 @@ const KtBankHalal = () => (
             {giroAnzahl}.
           </p>
           <p>
-            Ohne das Extra hätte sie die Note {KT_OHNE.note} und läge auf Platz {KT_OHNE.platz}. Der Punkt schiebt sie also {KT_OHNE.platz - KT_PLATZ} Plätze nach vorn, für die Spitze reicht es nicht.
+            Ohne das Extra hätte sie die Note {KT_OHNE.note} und läge auf Platz {KT_OHNE.platz}. Der Punkt schiebt sie also {KT_OHNE.platz - KT_PLATZ} Plätze nach vorn, in meinem Vergleich für Muslime
+            steht sie trotzdem weiter unten.
           </p>
         </Fliesstext>
         <H3 id={H.alltag.id}>{H.alltag.text}</H3>
@@ -643,6 +657,12 @@ const KtBankHalal = () => (
             <strong>Die App:</strong> {BEWERTUNGEN.appStore.note} im App Store und {BEWERTUNGEN.googlePlay.note} bei Google Play. Seit dem Update im Oktober 2026 melden Kunden, dass sie hängt.
           </p>
         </Fliesstext>
+        <Fliesstext>
+          <p>
+            Deswegen habe ich {giroAnzahl} Girokonten für Muslime verglichen: Welche sind ohne Zinsen im Alltag gut nutzbar, mit Apple Pay, Bargeld und einer App, die läuft?
+          </p>
+        </Fliesstext>
+        <Base44Aufruf {...GIRO_TOP3_AUFRUF} stelle="text-mitte" />
       </section>
 
       <section>
@@ -658,6 +678,12 @@ const KtBankHalal = () => (
             {istNull(geld(w(NR_EINS, "kontofuehrung"))) ? "0 €" : geld(w(NR_EINS, "kontofuehrung"))} im Monat.
             {NR_EINS_ZINS_UND_DISPO ? " Sie zahlt keine Guthabenzinsen, und nach der Eröffnung wird dir kein Dispo eingeräumt." : ""}
           </p>
+          {ZWEI_DREI_OHNE_ZINS && (
+            <p>
+              Auf Platz 2 und 3 folgen <NameLink datenId={PLATZ_ZWEI_DREI[0].id} /> und <NameLink datenId={PLATZ_ZWEI_DREI[1].id} />. Auch dort bekommst du keine Guthabenzinsen und ab Start keinen
+              Dispo.
+            </p>
+          )}
           <p>
             Anders als bei der KT Bank hebst du dort ohne Grenze kostenlos Bargeld ab. Du zahlst mit Apple Pay oder Google Pay, und einzahlen kannst du kostenlos an Automaten der Deutschen Bank.
           </p>

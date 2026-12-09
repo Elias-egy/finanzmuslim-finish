@@ -17,7 +17,7 @@ import nisabDaten from "@/data/nisab.json";
 import { nisabEuro } from "@/lib/nisab";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
-import { GIRO_ENDE } from "./aufrufEnde";
+import { GIRO_ENDE, GIRO_TOP3_RECHTS } from "./aufrufEnde";
 import { GiroBruecke } from "./GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("zakat");
@@ -305,7 +305,7 @@ const Zakat = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...GIRO_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >

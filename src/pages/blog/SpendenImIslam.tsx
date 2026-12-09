@@ -14,7 +14,7 @@ import {
 } from "@/components/blog/bestenlisteBase44";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { quellenVon } from "@/data/beitragQuellen";
-import { GIRO_ENDE } from "./aufrufEnde";
+import { GIRO_ENDE, GIRO_TOP3_RECHTS } from "./aufrufEnde";
 import { GiroBruecke } from "./GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("spenden-im-islam");
@@ -253,7 +253,7 @@ const SpendenImIslam = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...GIRO_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
     >
       {/* Antwort zuerst: Hauptwort vorn, Zuschreibung, Name „Sadaqa“, die Zahl 2,5 Prozent, unter 300 Zeichen. */}

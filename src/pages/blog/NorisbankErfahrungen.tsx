@@ -27,6 +27,8 @@ import { ANKER_GIRO, GIRO, GIRO_LOGOS, KT_ID, MATCH_ZIEL_KONTO, daten, geld, gir
 import { OHNE_ZINS_UND_DISPO, zeilenGegen } from "./bankZeilen";
 import { TITLE_TAG as KT_SEITE_ANKER } from "./KtBankHalal";
 import { type QuellenEintrag, quellenVon } from "@/data/beitragQuellen";
+import { NORIS_BEWERTUNGEN } from "@/data/norisbankBewertungen";
+import { GIRO_TOP3_RECHTS, GIRO_TOP3_TITEL, PLATZ_EINS_GRUND_GIRO } from "./aufrufEnde";
 
 /**
  * /blog/norisbank-erfahrungen (SEO107 Nacht, Bau-Helfer N1, 06.12.2026), Zeile N04 der Bauliste, Art „Anbieter-Beitrag: Erfahrungen“ (05-system.md 3.3).
@@ -67,23 +69,12 @@ export const NB_QUELLEN = {
   preisaushang: "https://www.norisbank.de/dam/norisbank/de/shared/pdf/nb_Preisaushang.pdf",
 } as const;
 
-/**
- * Zahlen aus den gelesenen Seiten (09.12.2026), fest im Text; der Test hält sie gegen den Text. App Store über die Apple-Schnittstelle (lookup id 425156857:
- * averageUserRating 4,647, userRatingCount 35.945), Google Play wie auf der Seite angezeigt („4,4 star 30.600 Rezensionen“), Bankingcheck („Gesamtbewertung 4.7“,
- * „Bewertungsanzahl 880“, „Weiterempfehlung: 96 %“), Finanzfluss („Bestes Girokonto 1 norisbank Top-Girokonto Sehr gut (4,8)“, „58 Überprüfte Produkte“,
- * „Aktualisiert am: 1. Dezember 2026“), Finanztip („32% Positiv (101) 3% Neutral (11) 65% Negativ (207) Erfahrungsberichte (319)“).
- */
-export const BEWERTUNGEN = {
-  appStore: { note: "4,6", anzahl: "35.945" },
-  googlePlay: { note: "4,4", anzahl: "30.600" },
-  bankingcheck: { note: "4,7", anzahl: "880", empfehlung: "96" },
-  finanzfluss: { note: "4,8", wort: "sehr gut", platz: "1", produkte: "58", stand: "01.12.2026" },
-  finanztip: { berichte: "319", positiv: "32", negativ: "65" },
-} as const;
+/** Zahlen aus den gelesenen Seiten (09.12.2026), Belege in src/data/norisbankBewertungen.ts; der Platz-1-Grund im Schluss aller Beiträge liest dieselben. */
+export const BEWERTUNGEN = NORIS_BEWERTUNGEN;
 
 export const TITEL = "Norisbank Erfahrungen 2026: was Kunden über Girokonto, App und Service sagen";
 export const TITLE_TAG = "Norisbank Erfahrungen 2026: Kosten, Zinsen, App und Kritik";
-export const META = `Norisbank Erfahrungen: Was Kunden und Finanzfluss über Girokonto und App sagen, was das Konto kostet und warum es Platz 1 unter meinen ${giroAnzahl} Girokonten ist.`;
+export const META = `Norisbank Erfahrungen für Muslime: warum das Girokonto Platz 1 unter meinen ${giroAnzahl} Girokonten ist, was Kunden über App und Service sagen und was du auslässt.`;
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT };
@@ -99,7 +90,7 @@ export const NORIS_NOTE = noteVon(NORIS_ID);
 const NORIS_LOGO = { id: noris.id, name: noris.name, domain: noris.domain };
 const NORIS_ZINS_UND_DISPO = noris.werte.zinsfreiAbStart === "gut" && noris.werte.keinDispoAbStart === "gut";
 const KT_PLATZ = platzVon(KT_ID);
-const SCHLUSS = { titel: `Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter ${giroAnzahl} Girokonten`, knopfText: "Ich möchte starten", ziel: noris.link!, partner: true };
+const SCHLUSS = { titel: `Keine Zinsen, kein Dispo, für jeden kostenlos: mein Platz 1 unter ${giroAnzahl} Girokonten`, knopfText: "Ich möchte starten", ziel: noris.link!, partner: true, grund: PLATZ_EINS_GRUND_GIRO };
 /** Kontoführung im Monat aus den Daten („0 €“). */
 const KONTO_PREIS = geld(w(noris, "kontofuehrung"));
 /** SEO116: „0 € ohne Bedingung“ nur, solange die Daten des Vergleichs 0 € ohne Bedingung führen (Beleg kontopreise.ts: Startseite und Preisaushang 01.12.2026). */
@@ -112,19 +103,14 @@ const ALTERNATIVEN_OHNE_ZINS = ALTERNATIVEN.every((id) => daten(id).werte.zinsfr
 const KOSTENLOS_EINZAHLEN = /Kostenlos an Geldautomaten der Deutschen Bank/.test(w(noris, "bargeldEinzahlen"));
 
 /** Echte Bildschirmfotos aus Elias' Chrome (09.12.2026, Skill chrome-arbeit), Zuschnitt 16 : 9 wie public/blog/versus/*.jpg; das dritte Bild liegt seit SEO112 im Repo. */
-export const FOTOS: Record<"startseite" | "app" | "girokonto", EintragFoto> = {
+export const FOTOS: Record<"startseite" | "girokonto", EintragFoto> = {
   startseite: {
     src: "/blog/norisbank/norisbank-startseite-girokonto.jpg",
     alt: "Startseite der Norisbank: Dein Girokonto. 0 € Kontoführung. Du zahlst 0 € im Monat für die Kontoführung, auch ohne Mindestgeldeingang",
     breite: 1456,
     hoehe: 819,
   },
-  app: {
-    src: "/blog/norisbank/norisbank-app-apple-pay.jpg",
-    alt: "Girokonto-Seite der Norisbank zur App: Login per Biometrie, Ausgaben-Analyse und Karten mit einem Klick für Apple Pay und Google Pay freischalten",
-    breite: 1392,
-    hoehe: 784,
-  },
+
   girokonto: {
     src: "/blog/islamische-bank/norisbank-girokonto.jpg",
     alt: "Girokonto-Seite der Norisbank mit dem Satz Mehr Freiheit im Alltag, Girokonto inklusive",
@@ -142,6 +128,7 @@ const QUELLEN_LISTE: QuellenEintrag[] = REGISTER;
 
 export const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
+  note: { id: "warum-note-fuer-muslime", text: `Warum hat die Norisbank für Muslime die Note ${NORIS_NOTE}?` },
   kunden: { id: "was-sagen-kunden", text: "Was sagen Kunden über die Norisbank?" },
   lob: { id: "was-kunden-loben", text: "Was Kunden loben" },
   kritik: { id: "was-kunden-kritisieren", text: "Was Kunden kritisieren" },
@@ -165,6 +152,7 @@ export const H = {
 
 const INHALT: InhaltEintrag[] = [
   { id: H.kurz.id, titel: H.kurz.text },
+  { id: H.note.id, titel: H.note.text },
   { id: H.kunden.id, titel: H.kunden.text },
   { id: H.lob.id, titel: H.lob.text, tief: true },
   { id: H.kritik.id, titel: H.kritik.text, tief: true },
@@ -337,16 +325,18 @@ const NorisbankErfahrungen = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NORIS_LOGO} />}
+      rechts={<Base44AufrufRechts {...GIRO_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={noris.name} logo={NORIS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst (Fundament SEO115): unsere Note und der Platz, dann die Redaktion und der App Store, dann der Zins. */}
+      {/* Hook zuerst, dann die Antwort (Elias SEO118-09: „der allererste Satz ist: Viele Muslime …“, „Finanzmuslim extra für Muslime getestet“; Muster Abschnitt 1 und 4). */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime suchen ein Girokonto, das keine Zinsen zahlt und keinen Dispo einräumt. Hier siehst du, warum die Norisbank dafür in meinem Vergleich vorn liegt und was du dort auslässt.
+        </p>
         <p data-antwort-zuerst="">
-          Norisbank Erfahrungen: In meinem Vergleich von {giroAnzahl} Girokonten hat die Norisbank die Note {NORIS_NOTE} und Platz {NORIS_PLATZ}.{" "}
-          {extern(NB_QUELLEN.finanzfluss, "Finanzfluss")} gibt {BEWERTUNGEN.finanzfluss.note}, die App hat im {extern(NB_QUELLEN.appStore, "App Store")} {BEWERTUNGEN.appStore.note} von 5 Sternen
-          (Stand {STAND}). Zinsen aufs Guthaben zahlt das Konto nicht.
+          In meinem Vergleich von {giroAnzahl} Girokonten für Muslime hat die Norisbank die Note {NORIS_NOTE} und Platz {NORIS_PLATZ}: keine Zinsen aufs Guthaben, {KONTO_PREIS} Kontoführung. Allgemein
+          bewertet gibt ihr {extern(NB_QUELLEN.finanzfluss, "Finanzfluss")} {BEWERTUNGEN.finanzfluss.note}, die App hat im {extern(NB_QUELLEN.appStore, "App Store")} {BEWERTUNGEN.appStore.note} Sterne (Stand {STAND}).
         </p>
       </Fliesstext>
 
@@ -355,20 +345,21 @@ const NorisbankErfahrungen = () => (
         <Fliesstext>
           <ul>
             <li>
-              <strong>Note:</strong> {NORIS_NOTE} in meinem Vergleich, Platz {NORIS_PLATZ} von {giroAnzahl}. Finanzfluss gibt {BEWERTUNGEN.finanzfluss.note}, Bankingcheck {BEWERTUNGEN.bankingcheck.note}.
+              <strong>Note für Muslime:</strong> {NORIS_NOTE} in meinem Vergleich, Platz {NORIS_PLATZ} von {giroAnzahl}. Allgemein bewertet: Finanzfluss {BEWERTUNGEN.finanzfluss.note}, Bankingcheck{" "}
+              {BEWERTUNGEN.bankingcheck.note}.
             </li>
             <li>
               <strong>Kosten:</strong> Das Top-Girokonto kostet {KONTO_PREIS} im Monat
               {OHNE_BEDINGUNG ? ", für jeden und ohne Bedingung. Wer schon Kunde ist, zahlt ab dem 1. Januar 2027 ebenfalls nichts" : ""}.
             </li>
             <li>
-              <strong>Zinsen:</strong> Auf dem Girokonto gibt es keine. Das Tagesgeld, das automatisch dazukommt, lässt du leer.
+              <strong>Zinsen:</strong> Auf dem Girokonto gibt es keine. Das Tagesgeld, das automatisch dazukommt, lässt du als Muslim leer.
             </li>
             <li>
               <strong>Lob:</strong> Kunden loben vor allem die App und den Kontowechselservice.
             </li>
             <li>
-              <strong>Kritik:</strong> Kunden klagen über die Hotline und über viele Briefe bei der Eröffnung.
+              <strong>Kritik:</strong> Wartezeit an der Hotline und viele Briefe bei der Eröffnung.
             </li>
             <li>
               <strong>Für Muslime:</strong> ein Hauptkonto ohne Zinsen, mit dem du im Alltag mit Karte und Handy gut auskommst.
@@ -381,13 +372,31 @@ const NorisbankErfahrungen = () => (
       </section>
 
       {/* Block 1 (05-system Regel 15 a): Top 3 der Konten, zum Freebie, vor der ersten H2 der Antworten. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL_KONTO} logos={GIRO_LOGOS} stelle="text-frueh" />
+      <Base44Aufruf erster form="top3" titel={GIRO_TOP3_TITEL} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL_KONTO} logos={GIRO_LOGOS} stelle="text-frueh" />
+
+      {/* Elias SEO118-09: „Dann können wir auch besser erklären, warum die 5,0 zustande kommt. Und halt sagen bei anderen Redaktionen, die nicht Muslim … allgemein so und so gut“. */}
+      <section>
+        <H2 id={H.note.id}>{H.note.text}</H2>
+        <Fliesstext>
+          <p>
+            Weil sie im Alltag ohne Zinsen funktioniert. Meine Note kommt aus denselben Kriterien wie der ganze Vergleich: Zinsen aufs Guthaben, Dispo, Kosten, Karten, Bargeld und Service.
+          </p>
+          <p>Zinsen und Dispo zählen bei mir, weil du sie als Muslim meidest. Ein Konto mit Zinsen aufs Guthaben oder einem Dispo ab Start rutscht in meinem Vergleich nach hinten.</p>
+          <p>
+            Die Norisbank zahlt auf dem Girokonto keine Zinsen{NORIS_ZINS_UND_DISPO ? " und räumt dir ab Start keinen Dispo ein" : ""}. Die Kontoführung kostet {KONTO_PREIS}
+            {OHNE_BEDINGUNG ? ", für jeden und ohne Bedingung" : ""}. Das reicht für Platz {NORIS_PLATZ} von {giroAnzahl}.
+          </p>
+          <p>
+            Finanzfluss, Bankingcheck und der App Store bewerten allgemein, für jeden Kunden. Für dich als Muslim zählt dazu: Das Tagesgeld, das zum Konto kommt, lässt du leer.
+          </p>
+        </Fliesstext>
+      </section>
 
       <section>
         <H2 id={H.kunden.id}>{H.kunden.text}</H2>
         <Fliesstext>
           <p>
-            Kunden und Redaktionen bewerten die Norisbank gut. Die Tabelle zeigt je Quelle die Note, worauf sie beruht und wann ich sie gelesen habe.
+            Allgemein bewerten Kunden und Redaktionen die Norisbank gut. Die Tabelle zeigt je Quelle die Note, worauf sie beruht und wann ich sie gelesen habe.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
@@ -400,36 +409,34 @@ const NorisbankErfahrungen = () => (
               {
                 schluessel: "finanzmuslim",
                 merkmal: <TL to={GIRO}>finanzmuslim</TL>,
-                werte: [`${NORIS_NOTE} von 5`, `Platz ${NORIS_PLATZ} von ${giroAnzahl} Girokonten`, STAND],
+                werte: [`${NORIS_NOTE} von 5`, `Für Muslime verglichen: Platz ${NORIS_PLATZ} von ${giroAnzahl} Girokonten`, STAND],
               },
               {
                 schluessel: "finanzfluss",
                 merkmal: extern(NB_QUELLEN.finanzfluss, "Finanzfluss"),
-                werte: [`${BEWERTUNGEN.finanzfluss.note} von 5, ${BEWERTUNGEN.finanzfluss.wort}`, `Platz ${BEWERTUNGEN.finanzfluss.platz} von ${BEWERTUNGEN.finanzfluss.produkte} Produkten im Girokonto-Vergleich`, BEWERTUNGEN.finanzfluss.stand],
+                werte: [`${BEWERTUNGEN.finanzfluss.note} von 5, ${BEWERTUNGEN.finanzfluss.wort}`, `Allgemein bewertet: Platz ${BEWERTUNGEN.finanzfluss.platz} von ${BEWERTUNGEN.finanzfluss.produkte} Produkten`, BEWERTUNGEN.finanzfluss.stand],
               },
               {
                 schluessel: "bankingcheck",
                 merkmal: extern(NB_QUELLEN.bankingcheck, "Bankingcheck"),
-                werte: [`${BEWERTUNGEN.bankingcheck.note} von 5`, `${BEWERTUNGEN.bankingcheck.anzahl} Kundenbewertungen, ${BEWERTUNGEN.bankingcheck.empfehlung} % empfehlen weiter`, STAND],
+                werte: [`${BEWERTUNGEN.bankingcheck.note} von 5`, `Allgemein: ${BEWERTUNGEN.bankingcheck.anzahl} Kundenbewertungen, ${BEWERTUNGEN.bankingcheck.empfehlung} % empfehlen weiter`, STAND],
               },
               {
                 schluessel: "app-store",
                 merkmal: extern(NB_QUELLEN.appStore, "App Store"),
-                werte: [`${BEWERTUNGEN.appStore.note} von 5`, `${BEWERTUNGEN.appStore.anzahl} Bewertungen der App`, STAND],
+                werte: [`${BEWERTUNGEN.appStore.note} von 5`, `Allgemein: ${BEWERTUNGEN.appStore.anzahl} Bewertungen der App`, STAND],
               },
               {
                 schluessel: "google-play",
                 merkmal: extern(NB_QUELLEN.googlePlay, "Google Play"),
-                werte: [`${BEWERTUNGEN.googlePlay.note} von 5`, `${BEWERTUNGEN.googlePlay.anzahl} Rezensionen der App`, STAND],
+                werte: [`${BEWERTUNGEN.googlePlay.note} von 5`, `Allgemein: ${BEWERTUNGEN.googlePlay.anzahl} Rezensionen der App`, STAND],
               },
             ]}
-            quelle="Die Note von finanzmuslim kommt aus meinem Girokonto-Vergleich. Die anderen Noten stehen so auf den verlinkten Seiten."
+            quelle="Die Note von finanzmuslim kommt aus meinem Girokonto-Vergleich für Muslime. Die anderen Noten bewerten allgemein und stehen so auf den verlinkten Seiten."
           />
         </div>
         <Fliesstext>
-          <p>
-            Meine Note {NORIS_NOTE} kommt aus denselben Kriterien wie der ganze Vergleich: Zinsen, Dispo, Kosten, Karten, Bargeld und Service. Finanzfluss setzt das Konto ebenfalls auf Platz 1.
-          </p>
+          <p>Finanzfluss setzt das Konto allgemein ebenfalls auf Platz 1.</p>
           <p>
             Bei {extern(NB_QUELLEN.finanztip, "Finanztip")} sind {BEWERTUNGEN.finanztip.positiv} % der {BEWERTUNGEN.finanztip.berichte} Kundenberichte positiv und {BEWERTUNGEN.finanztip.negativ} % negativ.
             Eine Gesamtnote gibt Finanztip nicht, darum steht es nicht in der Tabelle.
@@ -452,25 +459,17 @@ const NorisbankErfahrungen = () => (
         <H3 id={H.kritik.id}>{H.kritik.text}</H3>
         <Fliesstext>
           <p>
-            Am häufigsten klagen Kunden über die Eröffnung. Bei Finanztip schreibt ein Kunde am 19.08.2026: „Komplizierter kann man ein Konto einfach nicht eröffnen.“
+            Am häufigsten die Eröffnung. Bei {extern(NB_QUELLEN.finanztip, "Finanztip")} berichten Kunden von etwa zehn Briefen mit Zugangsdaten über zwei bis drei Wochen (27.07.2026) und von Wartezeiten
+            an der Hotline über 20 Minuten (03.08.2026).
           </p>
-          <p>
-            Mehrere Berichte nennen viele einzelne Briefe mit Zugangsdaten. Am 27.07.2026 sind es etwa zehn Briefe über zwei bis drei Wochen. Am 24.11.2026 fehlt nach 19 Tagen noch die PIN für die App.
-          </p>
-          <p>
-            Zum Service schreibt ein Kunde bei Finanztip am 03.08.2026: „Kundenhotline hat Wartezeiten von über 20 Minuten!“ Ein anderer berichtet am 27.07.2026 das Gegenteil: höchstens zwei Minuten in
-            der Warteschleife.
-          </p>
-          <p>
-            Weitere Themen sind Probleme beim Login und beim Laden der Konten (Finanztip 24.08.2026) sowie das Gemeinschaftskonto, bei dem manche Schritte nur schriftlich gehen (Finanztip 31.10.2026 und
-            11.11.2026).
-          </p>
+          <p>Bei Gemeinschaftskonten gehen manche Schritte nur schriftlich (31.10.2026 und 11.11.2026).</p>
         </Fliesstext>
       </section>
 
       <section>
         <H2 id={H.app.id}>{H.app.text}</H2>
-        <Base44Foto foto={FOTOS.app} />
+        {/* Elias SEO118-09: „das Bild ist auch nicht so geil geworden … Da kann man eher das Startseite-Bild nehmen“. */}
+        <Base44Foto foto={FOTOS.startseite} />
         <Fliesstext>
           <p>
             Gut. Im {extern(NB_QUELLEN.appStore, "App Store")} hat die App {BEWERTUNGEN.appStore.note} von 5 Sternen aus {BEWERTUNGEN.appStore.anzahl} Bewertungen, bei{" "}
@@ -512,7 +511,6 @@ const NorisbankErfahrungen = () => (
             Das Top-Girokonto kostet {KONTO_PREIS} im Monat. Die Bank schreibt auf ihrer {extern(NB_QUELLEN.startseite, "Startseite")}, das gelte auch ohne Mindestgeldeingang.
           </p>
         </Fliesstext>
-        <Base44Foto foto={FOTOS.startseite} />
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel="Merkmal"
@@ -666,7 +664,7 @@ const NorisbankErfahrungen = () => (
         <Base44Foto foto={FOTOS.girokonto} />
         <Fliesstext>
           <p>
-            Die Norisbank passt als Hauptkonto für den Alltag. Karte und Bargeld kosten nichts, und du zahlst mit Apple Pay oder Google Pay.
+            Die Norisbank passt zu dir, wenn du als Muslim ein Hauptkonto für den Alltag ohne Zinsen willst. Karte und Bargeld kosten nichts, und du zahlst mit Apple Pay oder Google Pay.
           </p>
           <p>Hast du bisher ein Konto mit Zinsen oder Dispo, ist der Wechsel kurz: Den Umzug der Daueraufträge übernimmt der Kontowechselservice, das Tagesgeld lässt du leer.</p>
           <p>Weniger passt sie, wenn du Beratung vor Ort willst. Eine eigene Filiale hat sie nicht.</p>

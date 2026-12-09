@@ -317,7 +317,14 @@ describe("/blog/s-broker-vs-trade-republic", () => {
       `Trade Republic, Nr. ${rang(TR)} bei uns: der Sparplan jede Woche`,
       `Smartbroker+, Nr. ${rang(SM)} bei uns: alle Sukuk, Orders von 500 € an gratis`,
     ]);
-    const bilder = [...abschnitt.querySelectorAll("img")];
+    // Elias SEO118-09 („bei Smart Broker hast du nicht mal ein Bild vorne“): ohne Foto der Startseite stehen bei Smartbroker+ die zwei App-Bilder aus dem App Store.
+    const app = [...abschnitt.querySelectorAll('[data-vorlage="app-bilder"] img')];
+    if (!fotoDa(SM_FOTO)) {
+      expect(app.map((b) => b.getAttribute("src"))).toEqual(["/vergleich/depot-app/smartbroker-1.webp", "/vergleich/depot-app/smartbroker-2.webp"]);
+      expect(Boolean(abschnitt.querySelector("#smartbroker-plus")!.compareDocumentPosition(app[0]) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+      for (const b of app) expect(b.getAttribute("alt")).toMatch(/^Smartbroker\+ App: /);
+    }
+    const bilder = [...abschnitt.querySelectorAll("img")].filter((b) => !b.closest('[data-vorlage="app-bilder"]'));
     expect(bilder.map((b) => b.getAttribute("src"))).toEqual(
       ["/blog/versus/s-broker-startseite.jpg", "/blog/versus/trade-republic-startseite.jpg", ...(fotoDa(SM_FOTO) ? [SM_FOTO] : [])],
     );

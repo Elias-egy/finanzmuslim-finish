@@ -3,7 +3,7 @@ import { readFileSync } from "fs";
 import path from "path";
 import { TOP3_ZIEL } from "@/components/blog/bausteine2";
 import { giroAnzahl, giroReihe } from "@/data/giroRatgeber";
-import { GIRO_ENDE, GIRO_EINS_AUFRUF } from "./aufrufEnde";
+import { DEPOT_TOP3_RECHTS, GIRO_ENDE, GIRO_TOP3_AUFRUF, GIRO_TOP3_RECHTS, PLATZ_EINS_GRUND_GIRO } from "./aufrufEnde";
 
 /**
  * Gemeinsame Prüfungen der vier umgebauten alten Wissensbeiträge der Gruppe W1 (SEO107 Nacht, 06.12.2026): girokonto-ohne-zinsen, sind-versicherungen-haram,
@@ -64,12 +64,34 @@ export const pruefeKopf = (
   expect(c.querySelector('[data-vorlage="titelbild-illustration"]')).not.toBeNull();
 };
 
-/** Antwort zuerst: der erste Absatz nennt das Hauptwort wortgleich vorn, Name und Zahl, unter 300 Zeichen; die Money Page steht im ersten Drittel. */
+/**
+ * Hook zuerst (Elias SEO118-09, 09.12.2026: „Ich dachte, der erste Satz sollte immer eine Hook sein … Den Pain Point … der Zielgruppe und dann halt sagen, dafür ist in diesem
+ * Blog die Lösung“; Muster Vault data/seo/seo118/muster-hook-bruecke.md Abschnitt 1): der erste Absatz nach Autorzeile ist `p[data-hook]`, spricht den Leser an, beginnt nie mit
+ * „Hauptwort:“, ohne Link, höchstens 240 Zeichen. Der zweite Absatz ist die Antwort (`p[data-antwort-zuerst]`).
+ */
+export const pruefeHook = (c: HTMLElement) => {
+  const absaetze = [...text(c).querySelectorAll("p")];
+  const hook = absaetze[0];
+  expect(hook.hasAttribute("data-hook"), "erster Absatz ist die Hook").toBe(true);
+  const h = nb(hook.textContent);
+  expect(h, "kein „Hauptwort:“ als Einstieg").not.toMatch(/^[^.?!:]{1,60}:\s/);
+  expect(h).toMatch(/\b(du|dich|dir|dein\w*|Viele|Muslime?)\b/);
+  expect(h.length, h).toBeLessThanOrEqual(240);
+  expect(hook.querySelector("a")).toBeNull();
+  expect(absaetze[1].hasAttribute("data-antwort-zuerst"), "zweiter Absatz ist die Antwort").toBe(true);
+};
+
+/** Antwort zuerst: mit Hook (SEO118-09) die Antwort im zweiten Absatz mit dem Hauptwort, sonst der erste Absatz vorn mit dem Hauptwort; Name und Zahl, unter 300 Zeichen; die Money Page steht im ersten Drittel. */
 export const pruefeAntwortZuerst = (c: HTMLElement, o: { hauptwort: string; namen: string[]; moneyPage: string }) => {
-  const erste = text(c).querySelector("p")!;
+  const mitHook = text(c).querySelector("p")!.hasAttribute("data-hook");
+  if (mitHook) pruefeHook(c);
+  const erste = mitHook ? text(c).querySelectorAll("p")[1] : text(c).querySelector("p")!;
   expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
   const t = nb(erste.textContent);
-  expect(t.toLowerCase().startsWith(o.hauptwort.toLowerCase()), t).toBe(true);
+  if (mitHook) {
+    expect(t.toLowerCase().includes(o.hauptwort.toLowerCase()), t).toBe(true);
+    expect(t.toLowerCase().startsWith(`${o.hauptwort.toLowerCase()}:`), "kein „Hauptwort:“ als Einstieg").toBe(false);
+  } else expect(t.toLowerCase().startsWith(o.hauptwort.toLowerCase()), t).toBe(true);
   expect(t.length, t).toBeLessThan(300);
   // SEO112 (Elias: „Die Norris Bank musst du nicht jedes Mal einbringen, wenn sie einfach keinen Sinn macht“): `namen: []` heißt, im ersten Absatz steht kein Anbieter und keine Zahl muss stehen.
   if (o.namen.length > 0) {
@@ -229,10 +251,11 @@ export const pruefeQuellenGelehrte = (c: HTMLElement) => {
 };
 
 /**
- * Brücke zum Girokonto (SEO116-09, Elias 08.12.2026): Beiträge fern vom Abschluss bauen im Text eine Brücke vom Zinsproblem ihres Themas zum eigenen Girokonto
- * (Kern „tagtäglich mit Zinsen“, „kurzen Check und zehn Minuten Wechsel“), danach genau ein Aufruf im Text: Platz 1 der Girokonten (Form „eins“) aus den Daten.
- * Kein Bank-Name in der Brücke (SEO111-01), kein Top-3- und kein Selbsttest-Block, Karte rechts und Schluss „Ich möchte starten“ zum Platz 1 der Girokonten,
- * ein Partner-Hinweis, nie „Bankkonto“ (GK1) und nie „laut Anbieter“ (SEO113-01).
+ * Brücke zum Girokonto (SEO116-09, Elias 08.12.2026; SEO118-09, 09.12.2026, Muster Abschnitt 2 und 3): Beiträge fern vom Abschluss bauen im Text eine Brücke vom Zinsproblem
+ * ihres Themas zum eigenen Girokonto (Kern „tagtäglich mit Zinsen“, „kurzen Check und zehn Minuten Wechsel“), dann der Dispo mit belegten Zinssätzen, „Deswegen habe ich …
+ * verglichen“ und genau ein Aufruf im Text: „Entdecke meine Top 3 zinsfreien Girokonten für Muslime“ (Form top3), nie direkt Platz 1. Rechts derselbe Top-3-Satz, im Schluss
+ * Platz 1 mit dem Grund über dem Knopf. Kein Bank-Name von Platz 1 in der Brücke (SEO111-01), kein Selbsttest-Block, ein Partner-Hinweis, nie „Bankkonto“ (GK1) und nie
+ * „laut Anbieter“ (SEO113-01).
  */
 export const pruefeBrueckeGiro = (c: HTMLElement, o: { anteilMin?: number; anteilMax?: number } = {}) => {
   const t = text(c);
@@ -243,18 +266,20 @@ export const pruefeBrueckeGiro = (c: HTMLElement, o: { anteilMin?: number; antei
   expect(b).toMatch(/tagtäglich mit Zinsen/);
   expect(b).toMatch(/Girokonto/);
   expect(b).toMatch(/kurzen Check und zehn Minuten Wechsel/);
-  expect(b, "kein Bank-Name in der Brücke").not.toContain(nr1.name);
+  expect(b).toMatch(/Ein Dispo ist ein Kredit mit Zinsen/);
+  expect(b).toMatch(/\d+,\d+ %/);
+  expect(b).toMatch(new RegExp(`Deswegen habe ich ${giroAnzahl} Girokonten für Muslime verglichen`));
+  expect(b, "kein Bank-Name von Platz 1 in der Brücke").not.toContain(nr1.name);
   expect(b).not.toMatch(/es gibt ja auch/i);
   for (const p of bruecken[0].querySelectorAll("p")) expect(nb(p.textContent).length, nb(p.textContent)).toBeLessThanOrEqual(240);
   const bloecke = [...t.querySelectorAll('[data-vorlage="aufruf-block"]')];
-  expect(bloecke.map((k) => k.getAttribute("data-form")), "genau ein Aufruf im Text").toEqual(["eins"]);
-  expect(t.querySelectorAll('[data-form="match"], [data-vorlage="aufruf-satz"]').length).toBe(0);
+  expect(bloecke.map((k) => k.getAttribute("data-form")), "genau ein Aufruf im Text, Top 3").toEqual(["top3"]);
+  expect(t.querySelectorAll('[data-form="match"], [data-form="eins"], [data-vorlage="aufruf-satz"]').length).toBe(0);
   expect(bruecken[0].nextElementSibling, "der Aufruf folgt direkt auf die Brücke").toBe(bloecke[0]);
-  expect(nb(bloecke[0].textContent)).toContain(`Platz 1 von ${giroAnzahl} Girokonten: ${nr1.name}`);
-  if (GIRO_EINS_AUFRUF.satz) expect(nb(bloecke[0].textContent)).toContain(GIRO_EINS_AUFRUF.satz);
+  expect(nb(bloecke[0].textContent)).toContain(GIRO_TOP3_AUFRUF.titel);
   const knopf = bloecke[0].querySelector("a")!;
-  expect(knopf.getAttribute("href")).toBe(GIRO_EINS_AUFRUF.ziel);
-  if (GIRO_EINS_AUFRUF.partner) expect(knopf.getAttribute("rel")).toBe("sponsored nofollow");
+  expect(knopf.getAttribute("href")).toBe(GIRO_TOP3_AUFRUF.ziel);
+  expect(knopf.textContent).toBe("Zu meiner Top 3");
   // Lage der Brücke im Text (Elias SEO67: erste Werbung ungefähr zwischen einem Viertel und einem Drittel; der Beitrag bestimmt die Stelle, wo es inhaltlich passt).
   const davor = nb(
     (() => {
@@ -267,19 +292,30 @@ export const pruefeBrueckeGiro = (c: HTMLElement, o: { anteilMin?: number; antei
   const anteil = davor / nb(t.textContent).length;
   expect(anteil, `Brücke bei ${Math.round(anteil * 100)} %`).toBeGreaterThanOrEqual(o.anteilMin ?? 0.15);
   expect(anteil, `Brücke bei ${Math.round(anteil * 100)} %`).toBeLessThanOrEqual(o.anteilMax ?? 0.9);
-  for (const k of [c.querySelector('[data-vorlage="aufruf-rechts"]')!, c.querySelector('[data-vorlage="schluss-aufruf"]')!]) {
-    expect(nb(k.textContent)).toContain(GIRO_ENDE.aufruf.titel);
-    const a = k.querySelector("a")!;
-    expect(a.textContent).toBe("Ich möchte starten");
-    expect(a.getAttribute("href")).toBe(GIRO_ENDE.aufruf.ziel);
-    if (GIRO_ENDE.aufruf.partner) {
-      expect(a.getAttribute("rel")).toBe("sponsored nofollow");
-      expect(a.getAttribute("aria-label")).toContain(nr1.name);
-    }
+  pruefeTop3Rechts(c, "giro");
+  const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+  expect(nb(schluss.textContent)).toContain(GIRO_ENDE.aufruf.titel);
+  expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent), "Grund vor dem Knopf zu Platz 1").toBe(PLATZ_EINS_GRUND_GIRO);
+  const a = schluss.querySelector("a")!;
+  expect(a.textContent).toBe("Ich möchte starten");
+  expect(a.getAttribute("href")).toBe(GIRO_ENDE.aufruf.ziel);
+  if (GIRO_ENDE.aufruf.partner) {
+    expect(a.getAttribute("rel")).toBe("sponsored nofollow");
+    expect(a.getAttribute("aria-label")).toContain(nr1.name);
   }
-  expect(c.querySelector('[data-vorlage="aufruf-rechts"]')!.getAttribute("data-flaeche")).toBe("blau");
   expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
   expect(nb(c.textContent)).not.toMatch(/laut\sAnbieter|Bankkont/i);
+};
+
+/** Karte rechts mit dem Top-3-Satz (SEO118-09): „Entdecke meine Top 3 …“, Knopf „Zu meiner Top 3“ auf die Top-3-Seite, blau. */
+export const pruefeTop3Rechts = (c: HTMLElement, art: "giro" | "depot") => {
+  const k = c.querySelector('[data-vorlage="aufruf-rechts"]')!;
+  const soll = art === "giro" ? GIRO_TOP3_RECHTS : DEPOT_TOP3_RECHTS;
+  expect(nb(k.textContent)).toContain(soll.titel);
+  const a = k.querySelector("a")!;
+  expect(a.textContent).toBe("Zu meiner Top 3");
+  expect(a.getAttribute("href")).toBe(soll.ziel);
+  expect(k.getAttribute("data-flaeche")).toBe("blau");
 };
 
 /** Der Abschnitt „Quellen“ einer Seite (Text). */

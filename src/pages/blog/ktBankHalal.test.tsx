@@ -16,6 +16,7 @@ import { rangfolge } from "@/lib/rangfolge";
 import { GIRO_FINANZ_MAX } from "@/data/finanzMax";
 import { KT_FILIALEN, KT_FILIALEN_QUELLE, OHNE_ZINS_UND_DISPO } from "./bankZeilen";
 import { nbsp, pruefeBilderUndLinks } from "./musterPruefung";
+import { pruefeHook, pruefeTop3Rechts } from "./wissenPruefung";
 
 const nb = nbsp;
 const werte = (id: string) => girokontoAnzeige.find((a) => a.id === id)!.werte as Record<string, unknown>;
@@ -73,15 +74,17 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/getestet|meine Erfahrung|Hourani/);
   });
 
-  it("Antwort zuerst: erster Absatz mit unserer Note und dem Platz aus den Daten, Finanzfluss und App Store mit Stand, Zins; Links auf die Quellen", () => {
+  it("Hook zuerst (SEO118-09), dann die Antwort: unsere Note für Muslime und der Platz aus den Daten, Finanzfluss und App Store mit Stand, Zins; Links auf die Quellen", () => {
     const c = zeige();
-    const erste = text(c).querySelector("p")!;
+    pruefeHook(c);
+    expect(nb(text(c).querySelector("p")!.textContent)).toMatch(/^Viele Muslime /);
+    const erste = text(c).querySelectorAll("p")[1];
     expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
     const platz = giroReihe.findIndex((a) => a.id === "kt-bank-girokonto") + 1;
     expect(KT_PLATZ).toBe(platz);
     expect(KT_NOTE).toBe(noteVon("kt-bank-girokonto"));
     expect(nb(erste.textContent)).toBe(
-      `KT Bank Erfahrungen: In meinem Vergleich von ${giroAnzahl} Girokonten hat die KT Bank die Note ${KT_NOTE} und Platz ${platz}. Finanzfluss gibt 2,7, die App hat im App Store 3,7 von 5 Sternen (Stand 09.12.2026). Zinsen aufs Guthaben zahlt sie nicht.`,
+      `In meinem Vergleich von ${giroAnzahl} Girokonten für Muslime hat die KT Bank die Note ${KT_NOTE} und Platz ${platz}. Finanzfluss gibt 2,7, die App hat im App Store 3,7 von 5 Sternen (Stand 09.12.2026). Zinsen aufs Guthaben zahlt sie nicht.`,
     );
     expect(nb(erste.textContent).length).toBeLessThan(300);
     expect(BEWERTUNGEN.appStore).toEqual({ note: "3,7", anzahl: "219" });
@@ -90,22 +93,22 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(werte("kt-bank-girokonto").zinsfreiAbStart).toBe("gut");
   });
 
-  it("drei Blöcke top3, match, eins; Block 1 nach „Kurz gesagt“ und vor der ersten Antwort-H2; zwischen je zwei Blöcken eine H2; danach kein Aufruf; ein PartnerHinweis vor der FAQ", () => {
+  it("drei Blöcke match, top3, eins (SEO118-09): Selbsttest nach den Kosten, Top 3 nach „Deswegen habe ich … verglichen“ in „Reicht es …“, Platz 1 erst nach „Für wen“; danach kein Aufruf; ein PartnerHinweis vor der FAQ", () => {
     const c = zeige();
     const bloecke = [...text(c).querySelectorAll('[data-vorlage="aufruf-block"]')];
-    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["match", "top3", "eins"]);
     expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
-    expect(folgt(c.querySelector(`#${H.kurz.id}`)!, bloecke[0])).toBe(true);
-    expect(folgt(bloecke[0], c.querySelector(`#${H.kunden.id}`)!)).toBe(true);
-    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`);
-    expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
-    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe("/vorlagen/girokonto-bonus");
-    expect(bloecke[0].querySelectorAll("p").length, "Top 3 ohne Zeile (Elias SEO103-05)").toBe(1);
-    const namen = [...bloecke[0].querySelectorAll("ol img, ol [title]")].map((x) => x.getAttribute("alt") ?? x.getAttribute("title") ?? "").join(" | ");
+    expect(bloecke[0].querySelector('a[href="/check?art=konto"]')!.textContent).toBe(SELBSTTEST_TEXT);
+    expect(nb(bloecke[0].textContent)).toContain(selbsttestTitel("konto", giroAnzahl));
+    expect(nb(bloecke[1].textContent)).toContain("Entdecke meine Top 3 zinsfreien Girokonten für Muslime");
+    expect(bloecke[1].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
+    expect(bloecke[1].querySelector("a")!.getAttribute("href")).toBe("/vorlagen/girokonto-bonus");
+    expect(abschnitt(c, H.reicht.id).contains(bloecke[1])).toBe(true);
+    expect(nb(bloecke[1].previousElementSibling!.textContent)).toMatch(new RegExp(`^Deswegen habe ich ${giroAnzahl} Girokonten für Muslime verglichen`));
+    const namen = [...bloecke[1].querySelectorAll("ol img, ol [title]")].map((x) => x.getAttribute("alt") ?? x.getAttribute("title") ?? "").join(" | ");
     for (const a of giroTop3) expect(namen).toContain(a.name);
-    expect(bloecke[1].querySelector('a[href="/check?art=konto"]')!.textContent).toBe(SELBSTTEST_TEXT);
-    expect(nb(bloecke[1].textContent)).toContain(selbsttestTitel("konto", giroAnzahl));
     expect(nb(bloecke[2].textContent)).toContain(`Platz 1 von ${giroAnzahl} Konten: Norisbank`);
+    expect(folgt(c.querySelector(`#${H.fuerWen.id}`)!, bloecke[2])).toBe(true);
     expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(giroReihe[0].link);
     expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
     for (let i = 0; i < 2; i++) expect([...text(c).querySelectorAll("h2")].filter((h) => folgt(bloecke[i], h) && folgt(h, bloecke[i + 1])).length).toBeGreaterThan(0);
@@ -114,10 +117,10 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(girokontoAnzeige.find((a) => a.id === "kt-bank-girokonto")!.link).toBeUndefined();
     for (const a of c.querySelectorAll('a[rel~="sponsored"]')) expect(a.getAttribute("href")).not.toMatch(/kt-bank/);
     for (const a of c.querySelectorAll('[data-vorlage="aufruf-block"] a, [data-vorlage="aufruf-rechts"] a, [data-vorlage="schluss-aufruf"] a')) expect((a.textContent ?? "").trim().split(/\s+/).length).toBeLessThanOrEqual(4);
-    for (const k of [c.querySelector('[data-vorlage="aufruf-rechts"] a')!, c.querySelector('[data-vorlage="schluss-aufruf"] a')!]) {
-      expect(k.textContent).toBe("Ich möchte starten");
-      expect(k.getAttribute("href")).toBe(giroReihe[0].link);
-    }
+    pruefeTop3Rechts(c, "giro");
+    const k = c.querySelector('[data-vorlage="schluss-aufruf"] a')!;
+    expect(k.textContent).toBe("Ich möchte starten");
+    expect(k.getAttribute("href")).toBe(giroReihe[0].link);
     const hinweis = c.querySelectorAll('[data-vorlage="partner-hinweis"]');
     expect(hinweis.length).toBe(1);
     expect(folgt(hinweis[0], c.querySelector(`#${H.fragen.id}`)!)).toBe(true);
@@ -378,7 +381,7 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(nb(ohneLinks.textContent)).not.toMatch(/\bbeste[nrs]?\b/i);
     expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain("Ohne Guthabenzinsen und ohne Dispo ab Start.");
     expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toMatch(/Keine\ Zinsen,\ kein\ Dispo,\ für\ jeden\ kostenlos:\ mein\ Platz\ 1\ unter \d+ Girokonten/);
-    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toMatch(/Keine\ Zinsen,\ kein\ Dispo,\ für\ jeden\ kostenlos:\ mein\ Platz\ 1\ unter \d+ Girokonten/);
+    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toContain("Entdecke meine Top 3 zinsfreien Girokonten für Muslime");
     const woerter = beitrag.split(/\s+/).filter(Boolean).length;
     expect(woerter, `Wörter im Text: ${woerter}`).toBeGreaterThanOrEqual(1800);
     expect(woerter, `Wörter im Text: ${woerter}`).toBeLessThanOrEqual(2800);

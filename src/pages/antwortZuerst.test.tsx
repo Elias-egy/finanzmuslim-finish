@@ -195,7 +195,8 @@ const ersterAbsatz = (c: HTMLElement): HTMLParagraphElement | null => {
   const h1 = c.querySelector("h1");
   if (!h1) return null;
   for (const p of c.querySelectorAll("p")) {
-    if (h1.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING && !istAutorzeile(p) && !p.closest("nav, aside")) return p as HTMLParagraphElement;
+    // SEO118-09: die Hook (p[data-hook]) steht vor der Antwort und ist kein Absatz der Antwort.
+    if (h1.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING && !istAutorzeile(p) && !p.closest("nav, aside") && !p.hasAttribute("data-hook")) return p as HTMLParagraphElement;
   }
   return null;
 };

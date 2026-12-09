@@ -15,6 +15,7 @@ import { existsSync } from "fs";
 import { OHNE_ZINS_UND_DISPO } from "./bankZeilen";
 import { TITLE_TAG as KT_TITLE_TAG } from "./KtBankHalal";
 import { nbsp, pruefeBilderUndLinks } from "./musterPruefung";
+import { pruefeHook, pruefeTop3Rechts } from "./wissenPruefung";
 
 const nb = nbsp;
 const werte = (id: string) => girokontoAnzeige.find((a) => a.id === id)!.werte as Record<string, unknown>;
@@ -74,14 +75,16 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/getestet|meine Erfahrung/);
   });
 
-  it("Antwort zuerst: erster Absatz mit unserer Note und dem Platz aus den Daten, Finanzfluss und App Store mit Stand, Zins; Links auf die Quellen", () => {
+  it("Hook zuerst (SEO118-09: „Viele Muslime …“), dann die Antwort: unsere Note für Muslime und der Platz aus den Daten, allgemein Finanzfluss und App Store mit Stand, Zins; Links auf die Quellen", () => {
     const c = zeige();
-    const erste = text(c).querySelector("p")!;
+    pruefeHook(c);
+    expect(nb(text(c).querySelector("p")!.textContent)).toMatch(/^Viele Muslime /);
+    const erste = text(c).querySelectorAll("p")[1];
     expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
     const platz = giroReihe.findIndex((a) => a.id === NORIS_ID) + 1;
     expect(NORIS_NOTE).toBe(noteVon(NORIS_ID));
     expect(nb(erste.textContent)).toBe(
-      `Norisbank Erfahrungen: In meinem Vergleich von ${giroAnzahl} Girokonten hat die Norisbank die Note ${NORIS_NOTE} und Platz ${platz}. Finanzfluss gibt 4,8, die App hat im App Store 4,6 von 5 Sternen (Stand 09.12.2026). Zinsen aufs Guthaben zahlt das Konto nicht.`,
+      `In meinem Vergleich von ${giroAnzahl} Girokonten für Muslime hat die Norisbank die Note ${NORIS_NOTE} und Platz ${platz}: keine Zinsen aufs Guthaben, 0 € Kontoführung. Allgemein bewertet gibt ihr Finanzfluss 4,8, die App hat im App Store 4,6 Sterne (Stand 09.12.2026).`,
     );
     expect(nb(erste.textContent).length).toBeLessThan(300);
     expect(BEWERTUNGEN.appStore).toEqual({ note: "4,6", anzahl: "35.945" });
@@ -99,8 +102,8 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
     expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
     expect(folgt(c.querySelector(`#${H.kurz.id}`)!, bloecke[0])).toBe(true);
-    expect(folgt(bloecke[0], c.querySelector(`#${H.kunden.id}`)!)).toBe(true);
-    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`);
+    expect(folgt(bloecke[0], c.querySelector(`#${H.note.id}`)!)).toBe(true);
+    expect(nb(bloecke[0].textContent)).toContain("Entdecke meine Top 3 zinsfreien Girokonten für Muslime");
     expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
     expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe("/vorlagen/girokonto-bonus");
     expect(bloecke[0].querySelectorAll("p").length, "Top 3 ohne Zeile (Elias SEO103-05)").toBe(1);
@@ -119,11 +122,13 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     for (let i = 0; i < 2; i++) expect([...text(c).querySelectorAll("h2")].filter((h) => folgt(bloecke[i], h) && folgt(h, bloecke[i + 1])).length).toBeGreaterThan(0);
     expect([...text(c).querySelectorAll('aside, [data-vorlage="aufruf-satz"]')].filter((x) => folgt(bloecke[2], x))).toEqual([]);
     for (const a of c.querySelectorAll('[data-vorlage="aufruf-block"] a, [data-vorlage="aufruf-rechts"] a, [data-vorlage="schluss-aufruf"] a')) expect((a.textContent ?? "").trim().split(/\s+/).length).toBeLessThanOrEqual(4);
-    for (const k of [c.querySelector('[data-vorlage="aufruf-rechts"] a')!, c.querySelector('[data-vorlage="schluss-aufruf"] a')!]) {
-      expect(k.textContent).toBe("Ich möchte starten");
-      expect(k.getAttribute("href")).toBe("/out/norisbank");
-      expect(k.getAttribute("rel")).toBe("sponsored nofollow");
-    }
+    // SEO118-09: rechts der Top-3-Satz, im Schluss Platz 1 erst nach dem Grund
+    pruefeTop3Rechts(c, "giro");
+    const k = c.querySelector('[data-vorlage="schluss-aufruf"] a')!;
+    expect(k.textContent).toBe("Ich möchte starten");
+    expect(k.getAttribute("href")).toBe("/out/norisbank");
+    expect(k.getAttribute("rel")).toBe("sponsored nofollow");
+    expect(nb(c.querySelector('[data-vorlage="platz-eins-grund"]')!.textContent)).toMatch(/^In meinem Vergleich für Muslime: keine Zinsen, kein Dispo, für jeden kostenlos\. Die App hat im App Store 4,6 von 5 Sternen aus 35\.945 Bewertungen, und per Video bist du in rund 5 Minuten legitimiert\.$/);
     const hinweis = c.querySelectorAll('[data-vorlage="partner-hinweis"]');
     expect(hinweis.length).toBe(1);
     expect(folgt(hinweis[0], c.querySelector(`#${H.fragen.id}`)!)).toBe(true);
@@ -134,6 +139,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     const h2 = [...text(c).querySelectorAll("h2")].map((h) => h.textContent);
     expect(h2).toEqual([
       "Kurz gesagt",
+      `Warum hat die Norisbank für Muslime die Note ${NORIS_NOTE}?`,
       "Was sagen Kunden über die Norisbank?",
       "Wie gut ist die Norisbank App?",
       "Wie gut ist der Kundenservice der Norisbank?",
@@ -182,11 +188,12 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect([...tabelle.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Quelle", "Note", "Grundlage", "Stand"]);
     const zeilen = new Map([...tabelle.querySelectorAll("tbody tr")].map((r) => [nb(r.querySelector("th, td")!.textContent), [...r.querySelectorAll("td")].map((td) => nb(td.textContent))]));
     expect([...zeilen.keys()]).toEqual(["finanzmuslim", "Finanzfluss", "Bankingcheck", "App Store", "Google Play"]);
-    expect(zeilen.get("finanzmuslim")).toEqual([`${NORIS_NOTE} von 5`, `Platz 1 von ${giroAnzahl} Girokonten`, "09.12.2026"]);
-    expect(zeilen.get("Finanzfluss")).toEqual(["4,8 von 5, sehr gut", "Platz 1 von 58 Produkten im Girokonto-Vergleich", "01.12.2026"]);
-    expect(zeilen.get("Bankingcheck")).toEqual(["4,7 von 5", "880 Kundenbewertungen, 96 % empfehlen weiter", "09.12.2026"]);
-    expect(zeilen.get("App Store")).toEqual(["4,6 von 5", "35.945 Bewertungen der App", "09.12.2026"]);
-    expect(zeilen.get("Google Play")).toEqual(["4,4 von 5", "30.600 Rezensionen der App", "09.12.2026"]);
+    // SEO118-09: unsere Note „für Muslime verglichen“, die anderen „allgemein“
+    expect(zeilen.get("finanzmuslim")).toEqual([`${NORIS_NOTE} von 5`, `Für Muslime verglichen: Platz 1 von ${giroAnzahl} Girokonten`, "09.12.2026"]);
+    expect(zeilen.get("Finanzfluss")).toEqual(["4,8 von 5, sehr gut", "Allgemein bewertet: Platz 1 von 58 Produkten", "01.12.2026"]);
+    expect(zeilen.get("Bankingcheck")).toEqual(["4,7 von 5", "Allgemein: 880 Kundenbewertungen, 96 % empfehlen weiter", "09.12.2026"]);
+    expect(zeilen.get("App Store")).toEqual(["4,6 von 5", "Allgemein: 35.945 Bewertungen der App", "09.12.2026"]);
+    expect(zeilen.get("Google Play")).toEqual(["4,4 von 5", "Allgemein: 30.600 Rezensionen der App", "09.12.2026"]);
     for (const [q, w] of zeilen) {
       expect(w.length, q).toBe(3);
       for (const z of w) expect(z, q).not.toMatch(/^$|keine Gesamtnote|–|nicht abrufbar/);
@@ -205,9 +212,10 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(zitate).toEqual([
       "Die App ist bedienerfreundlich, die Funktionen übersichtlich dargestellt.",
       "Von Kontoeröffnung bis Online-Banking alles top. Sehr empfehlenswert!",
-      "Komplizierter kann man ein Konto einfach nicht eröffnen.",
-      "Kundenhotline hat Wartezeiten von über 20 Minuten!",
     ]);
+    // SEO118-09 (Elias: „die Kritik muss auch gar nicht so lang sein“): Kritik in zwei kurzen Absätzen ohne Zitat, mit Datum
+    const kritik = [...s.querySelectorAll("p")].filter((p) => p.compareDocumentPosition(c.querySelector(`#${H.kritik.id}`)!) & Node.DOCUMENT_POSITION_PRECEDING);
+    expect(kritik.length).toBeLessThanOrEqual(2);
     for (const z of zitate) expect(z.split(/\s+/).length, z).toBeLessThan(25);
     for (const p of s.querySelectorAll("p")) {
       if (!/„/.test(p.textContent ?? "")) continue;
@@ -228,10 +236,11 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     expect(t).toContain("13.11.2026");
     expect(s.querySelector(`a[href="${NB_QUELLEN.appStore}"]`)).not.toBeNull();
     expect(s.querySelector(`a[href="${NB_QUELLEN.googlePlay}"]`)).not.toBeNull();
-    expect(s.querySelector(`img[src="${FOTOS.app.src}"]`)).not.toBeNull();
+    // Elias SEO118-09: in der App-Antwort das Startseiten-Bild statt des misslungenen App-Bildes
+    expect(s.querySelector(`img[src="${FOTOS.startseite.src}"]`)).not.toBeNull();
   });
 
-  it("Bildschirmfotos: echte Dateien unter public/, Alt-Text mit dem sichtbaren Satz, 16 : 9, je eins bei App, Kosten und Für wen", () => {
+  it("Bildschirmfotos: echte Dateien unter public/, Alt-Text mit dem sichtbaren Satz, 16 : 9, je eins bei App (Startseite) und Für wen", () => {
     const c = zeige();
     for (const f of Object.values(FOTOS)) {
       expect(existsSync(path.resolve(__dirname, "../../../public", f.src.slice(1))), f.src).toBe(true);
@@ -239,7 +248,7 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
       expect(Math.abs(f.breite / f.hoehe - 16 / 9)).toBeLessThan(0.02);
       expect(c.querySelector(`img[src="${f.src}"]`)!.getAttribute("alt")).toBe(f.alt);
     }
-    expect(abschnitt(c, H.kosten.id).querySelector(`img[src="${FOTOS.startseite.src}"]`)).not.toBeNull();
+    expect(abschnitt(c, H.app.id).querySelector(`img[src="${FOTOS.startseite.src}"]`)).not.toBeNull();
     expect(abschnitt(c, H.fuerWen.id).querySelector(`img[src="${FOTOS.girokonto.src}"]`)).not.toBeNull();
     // kein Bild mit Zins oder Prämie (Alt-Texte)
     for (const f of Object.values(FOTOS)) expect(f.alt).not.toMatch(/Zins|%|Prämie/);

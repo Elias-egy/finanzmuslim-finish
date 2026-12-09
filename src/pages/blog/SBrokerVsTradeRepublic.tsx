@@ -44,6 +44,8 @@ import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { DEPOT_HALAL_SATZ, anzahl, depotAnzahl, depotOhneZinsen, depotReihe, depotSiegerId, tradeRepublic } from "@/data/depotRatgeber";
 import { DERIVATE, KREDIT_MARGIN, ZINS_RIBA, ZINS_SPENDEN } from "@/data/halalDepotSaetze";
 import { fotoDa } from "@/lib/blogFotos";
+import { Base44AppBilder } from "@/components/blog/appBilderPaar";
+import { DEPOT_APP_BILDER } from "@/data/depotAppBilder";
 import { beitragName } from "@/data/wissenBeitraege";
 
 /**
@@ -661,7 +663,9 @@ const SBrokerVsTradeRepublic = () => (
         </Fliesstext>
 
         <H3 id="smartbroker-plus">{`Smartbroker+, Nr. ${platz(sm)} bei uns: ${[DATEN_AUSSAGEN.smAlleSukuk ? "alle Sukuk" : "", DATEN_AUSSAGEN.smOrderGratisAb ? `Orders von ${smGrenze} € an gratis` : ""].filter(Boolean).join(", ") || "viele Halal ETFs"}`}</H3>
-        {SM_FOTO_DA && <Base44Foto foto={foto("sm")} />}
+        {/* Elias SEO118-09: „bei Smart Broker hast du nicht mal ein Bild vorne“. Die Startseite von Smartbroker+ lässt sich in Elias' Chrome nicht öffnen (Domain für die
+            Erweiterung gesperrt); bis das Foto da ist, stehen hier die zwei Bilder der App aus dem App Store (depotAppBilder.ts), wie bei der KT Bank. */}
+        {SM_FOTO_DA ? <Base44Foto foto={foto("sm")} /> : <Base44AppBilder bilder={DEPOT_APP_BILDER.smartbroker} />}
         <Fliesstext>
           <p>
             Bei <Base44Link href={sm.link ?? "/vergleich/depot"} partner={!!sm.link}>Smartbroker+{sm.link ? "*" : ""}</Base44Link> kaufst du {zahl(smE)} Halal ETFs und Fonds aus

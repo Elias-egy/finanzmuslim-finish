@@ -3,12 +3,13 @@ import Seo from "@/components/Seo";
 import { konsumzins } from "@/data/rechnerQuellen";
 import { BIO, euro, INSTAGRAM, LINKEDIN_FIRMA, Person, Pfeil, PROFILE, SITE, TL, YOUTUBE } from "@/components/blog/bausteine";
 import { Fliesstext, FragenOffen, H2, H3, RuhigeTabelle, brotkrumenSchema, faqSchema, type Frage, Quellen, quellenZitate } from "@/components/blog/bausteine2";
-import { Base44Aufruf, Base44AufrufRechts, Base44Inhalt, Base44Kopf, Base44Schluss, Base44Seite, Base44Titelbild, PartnerHinweis, type InhaltEintrag } from "@/components/blog/bestenlisteBase44";
-import { kontofuehrungGratis } from "@/data/giroRatgeber";
+import { Base44AufrufRechts, Base44Inhalt, Base44Kopf, Base44Schluss, Base44Seite, Base44Titelbild, PartnerHinweis, type InhaltEintrag } from "@/components/blog/bestenlisteBase44";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { ANKER_GIRO, GIRO, NR_EINS, NR_EINS_LOGO, giroAnzahl, platzVon } from "@/pages/blog/bankDaten";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { GIRO_TOP3_RECHTS, PLATZ_EINS_GRUND_GIRO } from "@/pages/blog/aufrufEnde";
+import { GiroBruecke } from "@/pages/blog/GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("halal-kredit");
 
@@ -101,18 +102,13 @@ const ZINS_GESAMT = kreditRate(BEISPIEL.betrag, konsumzins.prozent, BEISPIEL.mon
 const PROZENT = konsumzins.prozent.toLocaleString("de-DE");
 
 /** Platz 1 des Girokonto-Vergleichs für die Brücke und die Aufrufe (Elias SEO116-09: „Keine Zinsen, kein Dispo, für jeden kostenlos“, nur was die Daten tragen). */
-const EINS_TEILE = [
-  NR_EINS.werte.zinsfreiAbStart === "gut" ? "keine Zinsen" : "",
-  NR_EINS.werte.keinDispoAbStart === "gut" ? "kein Dispo" : "",
-  kontofuehrungGratis(NR_EINS) ? "für jeden kostenlos" : "",
-].filter(Boolean);
-const EINS_SATZ = EINS_TEILE.length > 0 ? `${EINS_TEILE.join(", ").replace(/^./, (b) => b.toUpperCase())}.` : undefined;
 
 const SCHLUSS = {
   titel: `Finde dein zinsfreies Girokonto: mein Platz 1 unter ${giroAnzahl} Girokonten`,
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link ?? GIRO,
   partner: Boolean(NR_EINS.link),
+  grund: PLATZ_EINS_GRUND_GIRO,
 };
 
 /** Muster der Daten: jede fest geschriebene Aussage des Beitrags wird von den Daten getragen (Test). */
@@ -197,14 +193,17 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Was ist ein islamischer Kredit?",
     antwort:
-      "So nennen viele eine Finanzierung ohne Zinsen. Die KT Bank bietet einen Kauf mit festem Aufschlag an, islamkonform nur nach ihrem eigenen Ethikrat. Ohne Zinsen leiht dir eher die Familie, fürs Studium auch der Staat beim BAföG.",
+      [
+        "So nennen viele eine Finanzierung ohne Zinsen. Die KT Bank bietet einen Kauf mit festem Aufschlag an. Die einzige Halal-Bestätigung dafür kommt bisher von ihrem eigenen Ethikrat.",
+        "Ohne Zinsen leiht dir eher die Familie, fürs Studium auch der Staat beim BAföG.",
+      ],
   },
   {
     frage: "Welchen Kredit gibt die KT Bank als islamische Bank?",
     antwort: [
       // Prüfung SEO118 Runde 14 (Elias SEO118-07 „Da will ich nicht auf jeden Fall das bewerben“): kein Satz zum Antrag, dafür zugeschrieben, wer die Produkte islamkonform nennt.
       // Baufinanzierung: ilmCast Folge 22, 00:37:38 „ich habe den Vertrag gelesen“, 00:39:44 „Das ist leider auch nicht halal, was diese Bank macht.“
-      "Bargeld leiht sie nicht. Sie finanziert eine bestimmte Anschaffung, ein Fahrzeug oder eine Immobilie. Als islamkonform sieht das ihr eigener Ethikrat, zur Baufinanzierung sagt ein Gelehrter, sie sei nicht halal.",
+      "Bargeld leiht sie nicht. Sie finanziert eine bestimmte Anschaffung, ein Fahrzeug oder eine Immobilie. Die einzige Halal-Bestätigung kommt bisher von ihrem eigenen Ethikrat, zur Baufinanzierung sagt ein Gelehrter, sie sei nicht halal.",
       <>
         Mehr zur Bank unter <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>.
       </>,
@@ -389,17 +388,19 @@ const HalalKreditOhneZinsen = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...GIRO_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
     >
-      {/* Antwort zuerst (SEO117-12): Geld leihen, Antwort auf „gibt es das?“ im ersten Satz, unter 300 Zeichen. */}
+      {/* Hook zuerst (Elias SEO118-09: „Das Studium kostet mehr als gedacht. Eine große Ausgabe kommt früher als geplant“), dann die Antwort unter 300 Zeichen (SEO117-12). */}
       <Fliesstext>
-        <p data-antwort-zuerst="">
-          Halal Kredit: Ja, wenn du dir Geld leihst und genau diesen Betrag zurückzahlst. Ohne Zinsen leiht dir etwa die Familie. Beim BAföG kostet nur
-          Verspätung Zinsen. Die KT Bank zahlt kein Bargeld aus, sie bezahlt nur eine Rechnung.
+        <p data-hook="">
+          Das Studium kostet mehr als gedacht. Eine große Ausgabe kommt früher als geplant. Die Bank bietet dir sofort einen Ratenkredit an, und du fragst dich, ob du als Muslim irgendwo Geld ohne
+          Zinsen leihen kannst.
         </p>
-        <p>Das Studium kostet mehr als gedacht, oder eine große Ausgabe kommt früher als geplant. Die Bank bietet dir sofort einen Ratenkredit an.</p>
-        <p>Und du fragst dich, ob du als Muslim irgendwo Geld leihen kannst, ohne Zinsen zu zahlen.</p>
+        <p data-antwort-zuerst="">
+          Ein Halal Kredit geht, wenn du dir Geld leihst und genau diesen Betrag zurückzahlst. Ohne Zinsen leiht dir etwa die Familie, beim BAföG kostet nur Verspätung Zinsen. Die KT Bank zahlt kein
+          Bargeld aus, sie bezahlt nur eine Rechnung.
+        </p>
       </Fliesstext>
 
       <section>
@@ -417,8 +418,8 @@ const HalalKreditOhneZinsen = () => (
               nehmen eine Gebühr. Klär das vorher mit einem Gelehrten.
             </li>
             <li>
-              <strong>Die KT Bank leiht dir kein Bargeld.</strong> Sie bezahlt eine Rechnung, und du zahlst ihr den Preis mit festem Aufschlag in Raten. Als islamkonform
-              sieht das bisher nur ihr eigener Ethikrat.
+              <strong>Die KT Bank leiht dir kein Bargeld.</strong> Sie bezahlt eine Rechnung, und du zahlst ihr den Preis mit festem Aufschlag in Raten. Die einzige
+              Halal-Bestätigung kommt bisher von ihrem eigenen Ethikrat.
             </li>
             <li>
               <strong>Auch der Dispo ist ein Kredit.</strong> Welche Girokonten ohne Zinsen und ohne Dispo auskommen, siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
@@ -464,32 +465,30 @@ const HalalKreditOhneZinsen = () => (
           </p>
         </Fliesstext>
 
+        {/*
+          Elias SEO118-09: „Ist ein Kredit mit null Prozent halal? … wer an dem Vertrag beteiligt ist … konventionelle Bank … ein Zitat von Hurani … Ein deutscher Islamgelehrter sagt dazu Folgendes“.
+          Zitat wörtlich: Sheikh Ibrahim Hourani, ilmCast Folge 21 „Islamische Autofinanzierung leicht erklärt“, 00:32:30 (~/hourani/transkripte/21_…txt Z. 357 bis 358); das Beispiel
+          10.000 € plus 2.000 € Aufschlag Z. 347 bis 357. Grundregel Bank als dritte Partei: Folge 22, 00:32:26 („Sobald eine dritte Person reinkommt und das eine Bank ist, ist Haram.“).
+          Name nur unten in den Quellen (SEO110-03), höchstens ein Zitat je Seite.
+        */}
         <H3 id={H.null.id}>{H.null.text}</H3>
         <Fliesstext>
-          <p>Nach Gelehrten nicht, sobald eine Bank dazwischen ist. Auch wenn 0 % draufsteht, bleibt es ein Geschäft Geld gegen Geld, an dem die Bank verdient.</p>
+          <p>Nach Gelehrten nicht, sobald eine Bank dazwischen ist. Es kommt darauf an, wer am Vertrag beteiligt ist, nicht auf die Zahl auf dem Werbeschild.</p>
           <p>
             Zahlst du direkt beim Verkäufer in Raten und der Preis steht vorher fest, ist es ein Kauf. Mehr dazu unter{" "}
             <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
           </p>
+          <p>
+            Steht eine normale Bank im Vertrag, leiht sie dir Geld. Und 0 % heißt nicht immer 0 %: Ein Gelehrter beschreibt, wie der Händler den Gewinn der Bank vorher auf den Preis schlägt.
+          </p>
+          <p>Ein deutscher Islamgelehrter sagt dazu: „Und weil da 0% Zinsen steht, denken die Leute, es ist halal. Aber das ist nicht so. Es bleibt trotzdem haram.“</p>
         </Fliesstext>
 
-        {/* Brücke zum Girokonto (Elias SEO116-09): das Zinsproblem des Kredits springt hier auf das eigene Girokonto über, danach genau ein Aufruf. Kein Bank-Name in der Brücke. */}
-        <div data-vorlage="bruecke-girokonto">
-          <Fliesstext>
-            <p>Zinsen stecken auch dort, wo du sie nicht erwartest. Die wenigsten Muslime wissen, dass sie tagtäglich mit Zinsen arbeiten, obwohl sie es mit einem kurzen Check und zehn Minuten Wechsel schon ändern können.</p>
-            <p>Dein Girokonto zahlt vielleicht Zinsen aufs Guthaben oder räumt dir einen Dispo ein. Rutschst du ins Minus, ist das ein Kredit, und die Bank verlangt Zinsen.</p>
-          </Fliesstext>
-        </div>
-        <Base44Aufruf
-          form="eins"
-          titel={`Platz 1 von ${giroAnzahl} Girokonten: ${NR_EINS.name}`}
-          satz={EINS_SATZ}
-          knopfText={`Zur ${NR_EINS.name}`}
-          ziel={SCHLUSS.ziel}
-          partner={SCHLUSS.partner}
-          logos={[NR_EINS_LOGO]}
-          stelle="text-bruecke"
-        />
+        {/* Brücke zum Girokonto (Elias SEO116-09, SEO118-09: „Kredite findest du aber nicht nur, wenn du sie willst, sondern auch unbewusst in deinem Girokonto … Dispo“). */}
+        <GiroBruecke>
+          <p>Kredite findest du aber nicht nur, wenn du sie willst, sondern auch unbewusst in deinem Girokonto.</p>
+          <p>Die wenigsten Muslime wissen, dass sie tagtäglich mit Zinsen arbeiten, obwohl sie es mit einem kurzen Check und zehn Minuten Wechsel schon ändern können.</p>
+        </GiroBruecke>
       </section>
 
       <section>

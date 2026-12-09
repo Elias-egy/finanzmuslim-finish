@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Check, Link2 } from "lucide-react";
 import eliasPortrait from "@/assets/elias-autor.webp";
@@ -888,20 +888,19 @@ export const Base44AufrufRechts = ({
   /** Pflichtsatz unter dem Knopf in Textgröße (SEO117 R5: Risikohinweis von flatex). */
   hinweis?: ReactNode;
 }) => {
-  const versteckt = useTop3ImBild();
+  const karte = useRef<HTMLElement>(null);
+  const { versatz, weg } = useTop3Kante(karte);
   return (
   <aside
+    ref={karte}
     data-vorlage="aufruf-rechts"
     data-flaeche={flaeche}
-    data-versteckt={versteckt ? "ja" : undefined}
+    data-versteckt={weg ? "ja" : undefined}
+    data-versatz={versatz !== 0 ? String(Math.round(versatz)) : undefined}
     aria-label={titel}
-    aria-hidden={versteckt || undefined}
-    className={cn(
-      "sticky top-[100px] rounded-[16px] px-5 pb-6 pt-5 transition-opacity duration-200",
-      versteckt && "pointer-events-none opacity-0",
-      FLAECHE_SCHRIFT[flaeche],
-    )}
-    style={AUFRUF_FLAECHE_STIL[flaeche]}
+    aria-hidden={weg || undefined}
+    className={cn("sticky top-[100px] rounded-[16px] px-5 pb-6 pt-5", weg && "pointer-events-none", FLAECHE_SCHRIFT[flaeche])}
+    style={{ ...AUFRUF_FLAECHE_STIL[flaeche], transform: versatz !== 0 ? `translateY(${Math.round(versatz)}px)` : undefined }}
   >
     <AufrufTitel dunkel={flaeche !== "blau"} className="text-[22px] leading-[27px] [text-wrap:balance]">{titel}</AufrufTitel>
     {logo && <EinLogo logo={logo} hoehe="h-[64px]" className={cn("my-5", kachelStil(flaeche, false))} />}
@@ -920,26 +919,61 @@ export const Base44AufrufRechts = ({
   );
 };
 
-/** true, solange ein Block „Meine Top 3“ (`aufruf-block` mit Form top3 oder Variante c3) im Bild ist; ohne IntersectionObserver (Tests, alte Browser) immer false. */
-function useTop3ImBild(): boolean {
-  const [imBild, setImBild] = useState(false);
+/** Klebe-Höhe der Karte (top-[100px]) und Luft zwischen Karte und Top-3-Block. */
+const KARTE_OBEN = 100;
+const KARTE_LUFT = 24;
+
+/**
+ * Versatz der Karte rechts an einem Block „Meine Top 3“ (Elias SEO118-09, 09.12.2026: „läuft mit … hält genau an der Oberkante von meiner Halal Top 3 … und kommt
+ * … darunter wieder“). Rein aus der Lage, ohne Zeitverzug: Kommt der Block von unten, bleibt die Karte genau über seiner Oberkante stehen und scrollt mit ihr weg;
+ * ist die Oberkante oben vorbei, sitzt die Karte genau unter seiner Unterkante und läuft mit ihr hoch, bis sie wieder an ihrer Klebe-Höhe ist. So überdeckt sie
+ * den Block nie und verschwindet nicht schon, wenn der Block erst unten ins Bild kommt (vorher IntersectionObserver: zu früh weg, zu spät zurück).
+ * `weg`: die Karte steht ganz außerhalb des Bildes. Rechnet bei Scroll und Größenänderung, je Bild einmal.
+ */
+export const top3Versatz = (bloecke: { top: number; bottom: number }[], hoehe: number, oben = KARTE_OBEN): number => {
+  for (const r of bloecke) {
+    if (r.bottom + KARTE_LUFT <= oben) continue;
+    if (r.top >= oben) return Math.min(0, r.top - KARTE_LUFT - hoehe - oben);
+    return Math.max(0, r.bottom + KARTE_LUFT - oben);
+  }
+  return 0;
+};
+
+function useTop3Kante(karte: { current: HTMLElement | null }): { versatz: number; weg: boolean } {
+  const [lage, setLage] = useState({ versatz: 0, weg: false });
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    const bloecke = Array.from(document.querySelectorAll('[data-vorlage="aufruf-block"][data-form="top3"], [data-vorlage="aufruf-block"][data-variante="c3"]'));
-    if (bloecke.length === 0) return;
-    const sichtbar = new Set<Element>();
-    const beobachter = new IntersectionObserver((eintraege) => {
-      for (const e of eintraege) {
-        if (e.isIntersecting) sichtbar.add(e.target);
-        else sichtbar.delete(e.target);
-      }
-      setImBild(sichtbar.size > 0);
-    });
-    bloecke.forEach((b) => beobachter.observe(b));
-    return () => beobachter.disconnect();
-  }, []);
-  return imBild;
+    if (typeof window === "undefined") return;
+    let rahmen = 0;
+    const rechnen = () => {
+      cancelAnimationFrame(rahmen);
+      rahmen = requestAnimationFrame(() => {
+        const el = karte.current;
+        if (!el) return;
+        const bloecke = Array.from(document.querySelectorAll('[data-vorlage="aufruf-block"][data-form="top3"], [data-vorlage="aufruf-block"][data-variante="c3"]')).map((b) =>
+          b.getBoundingClientRect(),
+        );
+        const h = el.offsetHeight;
+        // Lage ohne den eigenen Versatz: oben auf der Seite klebt die Karte noch nicht und steht tiefer als 100 px.
+        // Der gezeichnete Versatz steht in data-versatz (gerundet wie im transform).
+        const natuerlich = el.getBoundingClientRect().top - Number(el.dataset.versatz ?? 0);
+        const versatz = Math.round(top3Versatz(bloecke, h, natuerlich));
+        const oben = natuerlich + versatz;
+        const weg = versatz !== 0 && (oben + h <= 0 || oben >= window.innerHeight);
+        setLage((alt) => (alt.versatz === versatz && alt.weg === weg ? alt : { versatz, weg }));
+      });
+    };
+    rechnen();
+    window.addEventListener("scroll", rechnen, { passive: true });
+    window.addEventListener("resize", rechnen);
+    return () => {
+      cancelAnimationFrame(rahmen);
+      window.removeEventListener("scroll", rechnen);
+      window.removeEventListener("resize", rechnen);
+    };
+  }, [karte]);
+  return lage;
 }
+
 
 /* ------------------------------------------------------------------ */
 /* Foto, Link, Eintrag (B13 bis B15, R8, R9)                           */
@@ -1060,6 +1094,7 @@ export const Base44Schluss = ({
   logo,
   anbieter,
   hinweis,
+  grund,
 }: {
   titel: string;
   knopfText: string;
@@ -1067,6 +1102,8 @@ export const Base44Schluss = ({
   stelle?: string;
   /** Pflichtsatz unter dem Knopf in Textgröße (SEO117 R5: Risikohinweis von flatex). */
   hinweis?: ReactNode;
+  /** Warum der Anbieter Platz 1 ist, direkt unter dem Titel (Elias SEO118-09: der Aufruf zu Platz 1 kommt nur nach der Erklärung, warum er Platz 1 ist). */
+  grund?: string;
   /** Die drei Logos im Schluss, wenn kein `bild` da ist; ohne Angabe die drei vorderen Depots des Depot-Vergleichs. */
   logos?: AufrufLogo[];
   /** `ziel` ist ein Partnerlink (/out/<kurzname>): rel sponsored. */
@@ -1089,6 +1126,11 @@ export const Base44Schluss = ({
       <p className="mx-auto max-w-[980px] font-grotesk font-bold leading-[1.02] tracking-[-0.045em] [text-wrap:balance]" style={{ fontSize: "clamp(34px, 4.4vw, 62px)" }}>
         {titel}
       </p>
+      {grund && (
+        <p data-vorlage="platz-eins-grund" className="mx-auto mt-5 max-w-[640px] text-[18px] leading-7 text-white/90 [text-wrap:pretty] md:mt-6 md:text-[20px] md:leading-8">
+          {grund}
+        </p>
+      )}
       {bild ? (
         <img
           src={bild.src}

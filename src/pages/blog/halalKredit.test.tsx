@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import HalalKreditOhneZinsen, { DATEN_AUSSAGEN, FRAGEN, KT_VERBRAUCHER, META, TITEL, TITLE_TAG, WEGE } from "@/pages/wissen/HalalKreditOhneZinsen";
 import { GIRO, NR_EINS, giroAnzahl } from "./bankDaten";
-import { nb, ohneQuellen, pruefeAntwortZuerst, pruefeAufbau, pruefeKopf, pruefeLinks, pruefeQuellenGelehrte, pruefeSchema } from "./wissenPruefung";
+import { nb, ohneQuellen, pruefeAntwortZuerst, pruefeAufbau, pruefeBrueckeGiro, pruefeKopf, pruefeLinks, pruefeQuellenGelehrte, pruefeSchema } from "./wissenPruefung";
 
 /**
  * SEO117 (08.12.2026), zweiter Neubau nach Elias SEO117-12 (Vault raw/2026-12-08-elias-seo117-12-halal-kredit-nur-geld-leihen.md): „Bei Kredit geht es rein
@@ -38,13 +38,15 @@ describe("/blog/halal-kredit", () => {
     pruefeKopf(c, { hauptwort: "Halal Kredit", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Girokonto", veroeffentlicht: "16.08.2026", aktualisiert: "09.12.2026", jahrInH1: true });
   });
 
-  it("Antwort zuerst: Hauptwort vorn, Antwort auf „gibt es das?“ fürs Geld leihen, Wege und KT Bank ehrlich, Money Page im ersten Drittel", () => {
+  it("Hook zuerst (Elias SEO118-09: „Das Studium kostet mehr als gedacht. Eine große Ausgabe kommt früher als geplant“), dann die Antwort mit dem Hauptwort, Wege und KT Bank ehrlich, Money Page im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Halal Kredit", namen: [], moneyPage: GIRO });
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toMatch(/^Das Studium kostet mehr als gedacht\. Eine große Ausgabe kommt früher als geplant\./);
     const t = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
-    expect(t).toMatch(/^Halal Kredit: Ja, wenn du dir Geld leihst und genau diesen Betrag zurückzahlst/);
+    expect(t).toMatch(/^Ein Halal Kredit geht, wenn du dir Geld leihst und genau diesen Betrag zurückzahlst/);
     expect(t).toContain("BAföG");
     expect(t).toContain("Die KT Bank zahlt kein Bargeld aus");
+
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
@@ -108,14 +110,9 @@ describe("/blog/halal-kredit", () => {
     expect(b).toMatch(/kurzen Check und zehn Minuten Wechsel/);
     expect(b).toMatch(/Girokonto/);
     expect(b, "kein Bank-Name in der Brücke").not.toContain(NR_EINS.name);
-    const bloecke = [...t.querySelectorAll('[data-vorlage="aufruf-block"]')];
-    expect(bloecke.map((k) => k.getAttribute("data-form"))).toEqual(["eins"]);
-    expect(t.querySelectorAll('[data-form="match"], [data-vorlage="aufruf-satz"]').length).toBe(0);
-    expect(bruecken[0].nextElementSibling).toBe(bloecke[0]);
-    expect(nb(bloecke[0].textContent)).toContain(`Platz 1 von ${giroAnzahl} Girokonten: ${NR_EINS.name}`);
-    const knopf = bloecke[0].querySelector("a")!;
-    expect(knopf.getAttribute("href")).toBe(NR_EINS.link);
-    expect(knopf.getAttribute("rel")).toBe("sponsored nofollow");
+    // SEO118-09: nach der Brücke der Dispo mit Zinssatz, „Deswegen habe ich … verglichen“ und die Top 3, rechts derselbe Satz, Platz 1 erst im Schluss nach dem Grund.
+    pruefeBrueckeGiro(c, { anteilMin: 0.15, anteilMax: 0.5 });
+    expect(b).toMatch(/Kredite findest du aber nicht nur, wenn du sie willst, sondern auch unbewusst in deinem Girokonto/);
     // Die Brücke steht dort, wo der Leser gerade gelernt hat, dass ein Kredit Zins ist (Abschnitt „Warum ist ein normaler Kredit nicht halal?“), im ersten Drittel bis zur Hälfte.
     expect(bruecken[0].closest("section")!.querySelector("h2")!.textContent).toBe("Warum ist ein normaler Kredit nicht halal?");
     const r = document.createRange();
@@ -124,12 +121,7 @@ describe("/blog/halal-kredit", () => {
     const anteil = nb(r.cloneContents().textContent).length / nb(t.textContent).length;
     expect(anteil).toBeGreaterThan(0.15);
     expect(anteil).toBeLessThan(0.5);
-    for (const sel of ['[data-vorlage="schluss-aufruf"]', '[data-vorlage="aufruf-rechts"]']) {
-      expect(nb(c.querySelector(sel)!.textContent), sel).toContain(`Finde dein zinsfreies Girokonto: mein Platz 1 unter ${giroAnzahl} Girokonten`);
-      const a = c.querySelector(`${sel} a`)!;
-      expect(a.textContent).toBe("Ich möchte starten");
-      expect(a.getAttribute("href")).toBe(NR_EINS.link);
-    }
+    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain(`Finde dein zinsfreies Girokonto: mein Platz 1 unter ${giroAnzahl} Girokonten`);
     expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
   });
 
@@ -158,6 +150,10 @@ describe("/blog/halal-kredit", () => {
   it("Gelehrte: kein Name im Text außer in den Quellen, kein Zitat mit Folge oder Minute, KT-Urteil nur mit Gutachten und Gegenstimme", () => {
     const c = zeige();
     expect(ohneQuellen(c)).not.toMatch(/Hourani|ilmCast/);
+    // SEO118-09: genau ein wörtliches Zitat des Gelehrten, bei der Kernfrage 0 Prozent, ohne Namen (Quelle unten)
+    const zitate = [...ohneQuellen(c).matchAll(/Ein deutscher Islamgelehrter sagt dazu: „([^“]+)“/g)];
+    expect(zitate.length).toBe(1);
+    expect(zitate[0][1]).toBe("Und weil da 0% Zinsen steht, denken die Leute, es ist halal. Aber das ist nicht so. Es bleibt trotzdem haram.");
     pruefeQuellenGelehrte(c);
     const kt = nb([...c.querySelectorAll("h3")].find((h) => h.textContent === "Ist der Aufschlag nicht auch nur ein Zins?")!.parentElement!.textContent);
     expect(kt).toContain("Gutachten");
@@ -168,11 +164,11 @@ describe("/blog/halal-kredit", () => {
     const c = zeige();
     const t = nb(text(c).textContent);
     expect(t).not.toContain("kommt auch die KT Bank in Frage");
-    expect(t).toMatch(/bisher nur ihr eigener Ethikrat/);
+    expect(t).toMatch(/einzige Halal-Bestätigung kommt bisher von ihrem eigenen Ethikrat/);
     expect(t).toMatch(/außerhalb der Bank haben wir nicht gefunden/);
     expect(t).toMatch(/Baufinanzierung, die es in Deutschland gibt, sagt ein Gelehrter/);
     const kurz = nb([...c.querySelectorAll("h2")].find((h) => h.textContent === "Kurz gesagt")!.parentElement!.textContent);
-    expect(kurz).toContain("Als islamkonform sieht das bisher nur ihr eigener Ethikrat");
+    expect(kurz).toContain("Die einzige Halal-Bestätigung kommt bisher von ihrem eigenen Ethikrat");
     const bilder = [...text(c).querySelectorAll('[data-vorlage="bildschirmfoto"] img')].map((i) => i.getAttribute("src"));
     expect(bilder).toEqual(["/blog/halal-kredit/kt-verbraucherfinanzierung.jpg", "/blog/halal-kredit/kt-gutachten-ethikrat.jpg"]);
     for (const i of text(c).querySelectorAll('[data-vorlage="bildschirmfoto"] img')) expect(i.getAttribute("alt")!.length).toBeGreaterThan(40);

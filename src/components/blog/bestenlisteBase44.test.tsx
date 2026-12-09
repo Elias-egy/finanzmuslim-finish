@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { topDrei } from "@/components/blog/bausteine2";
 import { DEPOTS_GETESTET, FRAGEN, KONTEN_GETESTET, naechsteFrage } from "@/data/halalFinanzCheckKern";
-import { Base44Aufruf, Base44AufrufRechts, Base44Eintrag, Base44Foto, Base44Inhalt, Base44Kopf, Base44Link, Base44Liste, Base44SatzAufruf, Base44Schluss, Base44Seite, Base44Titelbild, Base44TitelbildLogos, DEPOT_AUFRUF_ZIEL, FLAECHE_JE_FORM, PartnerHinweis, SELBSTTEST_TEXT, selbsttestTitel } from "./bestenlisteBase44";
+import { Base44Aufruf, Base44AufrufRechts, Base44Eintrag, Base44Foto, Base44Inhalt, Base44Kopf, Base44Link, Base44Liste, Base44SatzAufruf, Base44Schluss, Base44Seite, Base44Titelbild, Base44TitelbildLogos, DEPOT_AUFRUF_ZIEL, FLAECHE_JE_FORM, PartnerHinweis, SELBSTTEST_TEXT, selbsttestTitel, top3Versatz } from "./bestenlisteBase44";
 
 // Prüfliste Bestenliste nach Base44 (SEO100, ~/.claude/handoffs/seo100-setup/pruefliste-bestenliste-base44.md), Bausteine in bestenlisteBase44.tsx.
 const zeige = (ui: JSX.Element) => render(<MemoryRouter initialEntries={["/blog/x"]}>{ui}</MemoryRouter>).container;
@@ -583,16 +583,8 @@ describe("bestenlisteBase44: Bausteine der Bestenliste", () => {
   });
 });
 
-describe("Karte rechts: ab oben sichtbar, weg nur beim Block „Meine Top 3“ (Elias SEO113-02)", () => {
-  it("Seitenspalte ohne Abstand oben; Karte blendet sich aus, solange der Top-3-Block im Bild ist, und kommt danach wieder", async () => {
-    const { act } = await import("@testing-library/react");
-    let melde: ((e: { target: Element; isIntersecting: boolean }[]) => void) | undefined;
-    const alt = globalThis.IntersectionObserver;
-    globalThis.IntersectionObserver = class {
-      constructor(cb: (e: { target: Element; isIntersecting: boolean }[]) => void) { melde = cb; }
-      observe() {}
-      disconnect() {}
-    } as unknown as typeof IntersectionObserver;
+describe("Karte rechts: läuft mit, hält an der Oberkante des Blocks „Meine Top 3“ und setzt an seiner Unterkante wieder ein (Elias SEO113-02, SEO118-09)", () => {
+  it("Seitenspalte ohne Abstand oben; Karte ohne Versatz, solange kein Top-3-Block in der Nähe ist", () => {
     const c = zeige(
       <Base44Seite kopf={<div />} rechts={<Base44AufrufRechts titel="T" knopfText="Los" ziel="/x" />}>
         <aside data-vorlage="aufruf-block" data-form="top3">Top 3</aside>
@@ -601,12 +593,26 @@ describe("Karte rechts: ab oben sichtbar, weg nur beim Block „Meine Top 3“ (
     const karte = c.querySelector('[data-vorlage="aufruf-rechts"]')!;
     expect(karte.parentElement!.className).not.toMatch(/pt-\[/);
     expect(karte.getAttribute("data-versteckt")).toBeNull();
-    const block = c.querySelector('[data-form="top3"]')!;
-    act(() => melde!([{ target: block, isIntersecting: true }]));
-    expect(karte.getAttribute("data-versteckt")).toBe("ja");
-    act(() => melde!([{ target: block, isIntersecting: false }]));
-    expect(karte.getAttribute("data-versteckt")).toBeNull();
-    globalThis.IntersectionObserver = alt;
     cleanup();
   });
+  it("Versatz aus der Lage: über der Oberkante stehen bleiben, dann unter der Unterkante mitlaufen, danach wieder kleben", () => {
+    const h = 300;
+    // Block weit unten: kein Versatz
+    expect(top3Versatz([{ top: 900, bottom: 1300 }], h)).toBe(0);
+    // Block kommt hoch, Oberkante 424 px: Karte (100 bis 400) + 24 px Luft passt genau, noch kein Versatz
+    expect(top3Versatz([{ top: 424, bottom: 824 }], h)).toBe(0);
+    // Oberkante 300 px: Karte geht mit, ihre Unterkante steht 24 px über dem Block
+    expect(top3Versatz([{ top: 300, bottom: 700 }], h)).toBe(-124);
+    expect(100 + top3Versatz([{ top: 300, bottom: 700 }], h) + h).toBe(300 - 24);
+    // Oberkante oben vorbei: Karte sitzt 24 px unter der Unterkante
+    expect(top3Versatz([{ top: 50, bottom: 450 }], h)).toBe(374);
+    expect(100 + top3Versatz([{ top: 50, bottom: 450 }], h)).toBe(450 + 24);
+    // Unterkante oben vorbei: wieder an der Klebe-Höhe
+    expect(top3Versatz([{ top: -400, bottom: 70 }], h)).toBe(0);
+    // Erster Block vorbei, zweiter weit unten: kein Versatz
+    expect(top3Versatz([{ top: -900, bottom: -500 }, { top: 1500, bottom: 1900 }], h)).toBe(0);
+    // Karte klebt noch nicht (steht bei 600 px): misst ab ihrer eigenen Lage
+    expect(top3Versatz([{ top: 700, bottom: 1100 }], h, 600)).toBe(-224);
+  });
 });
+
