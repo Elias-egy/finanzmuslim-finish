@@ -36,3 +36,14 @@ export const ANKER_BEITRAG = {
   "/blog/halal-etf": `Halal ETF 2026: die ${HALAL_ETF_ANZAHL} besten Islamic ETFs im Vergleich`,
   "/blog/scalable-capital-vs-trade-republic": "Scalable Capital vs Trade Republic",
 } as const;
+
+/**
+ * SEO118 R10 (09.12.2026, bauliste-runde10.md B4c und B5): Ankertexte auf die Vergleiche für Österreich, wortgleich mit dem Namen der Zielseite (Regel 27), wie Runde 8
+ * auf /blog/trade-republic-alternative („Depot Vergleich Österreich 2026“). Girokonto und Depot: H1 aus src/data/land/oesterreich.ts (`titel`, Test ankertexteBeitraege);
+ * ETF-Sparplan: die Seite erbt die H1 des deutschen Vergleichs („ETF Sparplan Vergleich 2026“), darum der Title-Tag „ETF Sparplan Vergleich 2026 (Österreich)“ (live per curl 09.12.2026).
+ */
+export const ANKER_OESTERREICH = {
+  "/at/vergleich/girokonto": "Girokonto Vergleich Österreich 2026",
+  "/at/vergleich/depot": "Depot Vergleich Österreich 2026",
+  "/at/vergleich/etf-sparplan": "ETF Sparplan Vergleich 2026 (Österreich)",
+} as const;

@@ -455,7 +455,7 @@ const IstBitcoinHalal = () => (
           </p>
           <p>
             Warum Wetten wegfallen, steht unter <TL to="/blog/maysir">{beitragName("/blog/maysir")}</TL>. Wie es bei Hebel, Swap und Short aussieht, steht unter{" "}
-            <TL to="/blog/trading-forex-cfd">{beitragName("/blog/trading-forex-cfd")}</TL>.
+            <TL to="/blog/ist-trading-haram">{beitragName("/blog/ist-trading-haram")}</TL>.
           </p>
         </Fliesstext>
       </section>

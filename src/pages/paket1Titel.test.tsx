@@ -36,7 +36,7 @@ const SEITEN = [
     h2: ["Was ist Riba?", "Warum sind Zinsen haram?"],
   },
   {
-    pfad: "/blog/trading-forex-cfd",
+    pfad: "/blog/ist-trading-haram", // SEO118 R10: Adresse wortgleich mit dem Hauptwort, Title und H1 unverändert
     Seite: TradingForexCfd,
     title: "Ist Trading haram? Daytrading, Forex und CFDs im Islam",
     h1: "Ist Trading haram? Daytrading, Forex und CFDs",

@@ -47,7 +47,7 @@ import {
   selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { kursFuerIsin } from "@/lib/kurse";
-import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { ANKER_OESTERREICH, ANKER_VERGLEICH } from "@/data/ankertexte";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { depotAnzahl, depotOhneZinsen, depotReihe, depotSparplanAb, depotSparplanFrei, depotVorn } from "@/data/depotRatgeber";
 import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
@@ -1050,6 +1050,9 @@ const HalalEtf = () => {
           <Fliesstext>
             <p>
               Alle Depots mit ihren Sparplan-Kosten: <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
+              {/* SEO118 R10 B5: Weg nach Österreich im selben Absatz (kein dritter Link-Absatz, Prüfung 8b), Linktext gleich Title der Seite. */}
+              {" "}Wohnst du in Österreich, findest du deinen Sparplan hier:{" "}
+              <TL to="/at/vergleich/etf-sparplan">{ANKER_OESTERREICH["/at/vergleich/etf-sparplan"]}</TL>.
             </p>
             {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName).
                 Prüfung 8b: der zweite neue Link (Depot eröffnen) ist raus, drei Link-Absätze hintereinander waren eine Häufung. */}

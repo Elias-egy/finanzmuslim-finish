@@ -1,7 +1,8 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import TradeRepublicHalal, { DATEN_AUSSAGEN, META, TITEL, TITLE_TAG, TR_ETFS, TR_PLATZ, TR_ZINS_QUELLE } from "./TradeRepublicHalal";
+import TradeRepublicHalal, { DATEN_AUSSAGEN, META, TITEL, TITLE_TAG, TR_ETFS, TR_GIRO_PLATZ, TR_PLATZ, TR_ZINS_QUELLE } from "./TradeRepublicHalal";
+import { NR_EINS as GIRO_NR_EINS, giroAnzahl } from "./bankDaten";
 import { nbsp, pruefeAufrufe, pruefeBilderUndLinks, pruefeKopf, pruefeText } from "./musterPruefung";
 import { DEPOT_HALAL_SATZ, anzahl, tradeRepublic } from "@/data/depotRatgeber";
 import { beitragName } from "@/data/wissenBeitraege";
@@ -46,7 +47,7 @@ describe("/blog/trade-republic-halal", () => {
     expect(TITEL).not.toMatch(/Erfahrung/);
     expect(META.startsWith("Trade Republic halal?")).toBe(true);
     expect(c.querySelector('[data-vorlage="beitragstext"] p')!.textContent!.startsWith("Trade Republic halal?")).toBe(true);
-    pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "08.12.2026" });
+    pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "09.12.2026" });
     // SEO104: das Erfahrungsbild, EIN Querformat-Bild aus einer Datei (Elias SEO103-04), Teilen-Bild dasselbe
     const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-foto"]')!;
     expect(bild.getAttribute("src")).toBe("/bilder/blog/trade-republic-halal/titelbild.jpg");
@@ -152,5 +153,26 @@ describe("/blog/trade-republic-halal", () => {
     expect(nbsp(absaetze[1].textContent)).toContain("Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im Halal Depot Vergleich.");
     expect(absaetze[1].querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
     expect(c.querySelector("h2#fazit")!.closest("section")!.querySelector('a[href="/vergleich/depot"]')).not.toBeNull();
+  });
+
+  // SEO118 R10 B1 (bauliste-runde10.md): die Frage zum Girokonto, erster Satz aus den Daten, Platz und Platz 1 aus dem Girokonto-Vergleich, Link mit dem Seitennamen.
+  it("SEO118 R10 B1: „Ist das Trade Republic Girokonto halal?“ antwortet aus dem Girokonto-Vergleich und führt mit dem Seitennamen dorthin", () => {
+    const c = zeige();
+    const h3 = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((h) => h.textContent === "Ist das Trade Republic Girokonto halal?")!;
+    expect(h3).toBeDefined();
+    const antwort = nbsp(h3.parentElement!.textContent).replace(h3.textContent!, "");
+    expect(antwort.startsWith("Beim Trade Republic Girokonto bekommst du keine Zinsen, solange die Zinsfunktion in der App aus ist")).toBe(true);
+    expect(nbsp(h3.parentElement!.querySelector("p")!.textContent).split(/(?<=\.)\s/)[0].length).toBeLessThan(300);
+    expect(antwort).toContain(`Platz ${TR_GIRO_PLATZ} von ${giroAnzahl}`);
+    expect(antwort).toContain(GIRO_NR_EINS.name);
+    expect(antwort).not.toMatch(/laut Anbieter|Bankkonto|ist halal|ist haram/);
+    const link = h3.parentElement!.querySelector('a[href="/vergleich/girokonto"]')!;
+    expect(link.textContent).toBe("Halal Girokonto Vergleich");
+    // Schema: die Frage steht auch im FAQPage
+    const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
+      .flatMap((x) => [JSON.parse(x.textContent ?? "null")].flat())
+      .flatMap((x) => (x && x["@graph"] ? x["@graph"] : [x]));
+    const faq = knoten.find((x: { "@type": string }) => x?.["@type"] === "FAQPage");
+    expect(faq.mainEntity.map((q: { name: string }) => q.name)).toContain("Ist das Trade Republic Girokonto halal?");
   });
 });

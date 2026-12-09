@@ -16,7 +16,7 @@ import {
   selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
-import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { ANKER_OESTERREICH, ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl } from "@/data/depotRatgeber";
 import { giroOhneZinsen, giroReihe } from "@/data/giroRatgeber";
 import { ZINSEN_ABSCHALTEN_FRAGE, type ZinsZeile, zinsenAbschaltenJeBank } from "@/data/kiFragen";
@@ -51,7 +51,8 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const BANK_SEITE = "/blog/islamische-bank-deutschland";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+/** SEO118 R10 B4 (09.12.2026): Frage „Sind Bankkonten halal?“, Sparkonto in der Tagesgeld-Frage, Weg nach Österreich, darum neues Datum. */
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 /** Stand der Anbieterdaten in den Tabellen (zuletzt am 06.12.2026 gesammelt); AKTUALISIERT ist das Datum der Textänderung (SEO117 Runde 4). */
 const DATEN_STAND = "06.12.2026";
 const TABELLE_KLASSE =
@@ -192,7 +193,8 @@ export const H = {
   abschalten: { id: "zinsen-abschalten-je-bank", text: ZINSEN_ABSCHALTEN_FRAGE },
   umstellen: { id: "in-zehn-minuten-umstellen", text: "Wie stelle ich mein Girokonto in zehn Minuten um?" },
   dispo: { id: "dispo-auf-null", text: "Warum ist der Dispo der wichtigste Handgriff?" },
-  tagesgeld: { id: "ist-tagesgeld-haram", text: "Ist Tagesgeld haram und was ist die Alternative?" },
+  /* SEO118 R10 B4b: „ist ein sparkonto haram“ (Google-Vorschlag 09.12.2026, Ähnliche Fragen in funnel-landkarte Abschnitt 2) in derselben Frage; die Antwort darunter bleibt, Id bleibt. */
+  tagesgeld: { id: "ist-tagesgeld-haram", text: "Ist Tagesgeld oder ein Sparkonto haram, und was ist die Alternative?" },
   bonus: { id: "neukundenbonus", text: "Was ist mit dem Neukundenbonus?" },
   kosten: { id: "was-kostet-ein-girokonto-ohne-zinsen", text: "Was kostet ein Girokonto ohne Zinsen?" },
   normal: { id: "normale-bank", text: "Darf ich bei einer normalen Bank bleiben?" },
@@ -251,6 +253,23 @@ export const FRAGEN: Frage[] = [
   bankFrage("N26", "N26"),
   bankFrage("Revolut", "Revolut"),
   bankFrage("Hamburger Sparkasse", "die Sparkasse", "die Hamburger Sparkasse"),
+  /*
+   * SEO118 R10 B4a (bauliste-runde10.md; Elias SEO117-19 wörtlich als Beispiel: „ob Bankkonten halal sind“; SEO117-15: „Bankkonto“ als Nebenwort, eine Variante je Satz):
+   * Frage nach dem Konto selbst, nicht nach der Bank (die steht in der nächsten Frage, doppelteFragenSeo112). Erster Satz ohne eigenes Halal-Urteil, nur was das Konto ohne Zinsen macht;
+   * die Zahl aus den Daten (giroOhneZinsen), das Urteil der Gelehrten zur normalen Bank steht unter H.normal und wird nur verlinkt.
+   */
+  {
+    frage: "Sind Bankkonten halal?",
+    antwort: [
+      "Dein Bankkonto nutzt du ohne Zinsen, wenn dein Guthaben keine Zinsen bekommt und dein Dispo auf null steht.",
+      <>
+        So nutzt du {giroOhneZinsen} der {giroAnzahl} Girokonten in meinem Vergleich: <TL to={GIRO}>{ANKER_GIRO}</TL>.
+      </>,
+      <>
+        Was Gelehrte zum Girokonto bei einer normalen Bank sagen, steht unter <TL to={`${PFAD}#${H.normal.id}`}>{H.normal.text}</TL>
+      </>,
+    ],
+  },
   {
     frage: "Ist ein Girokonto bei einer normalen Bank haram?",
     antwort: [
@@ -623,6 +642,10 @@ const GirokontoOhneZinsen = () => (
         <Fliesstext>
           <p>
             Alle {giroAnzahl} Konten mit Kosten, Karten und Bargeld nebeneinander: <TL to={GIRO}>{ANKER_GIRO}</TL>.
+          </p>
+          {/* SEO118 R10 B4c (Muster Runde 8, /blog/trade-republic-alternative): Weg nach Österreich, Linktext gleich H1 der Seite (ANKER_OESTERREICH, ankertexte.ts). */}
+          <p>
+            Wohnst du in Österreich, findest du dein Girokonto hier: <TL to="/at/vergleich/girokonto">{ANKER_OESTERREICH["/at/vergleich/girokonto"]}</TL>.
           </p>
         </Fliesstext>
       </section>

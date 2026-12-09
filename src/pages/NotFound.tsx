@@ -12,7 +12,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-6">
+    <main className="flex min-h-screen items-center justify-center bg-background px-6">
       {/* Eigener Titel, sonst behaelt der Reiter den Titel der zuletzt
           besuchten Seite und die Fehlerseite sieht aus wie ein Treffer.
           noindex, weil es diese Adresse nicht gibt. */}
@@ -38,7 +38,7 @@ const NotFound = () => {
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

@@ -519,7 +519,7 @@ const KtBankHalal = () => (
         <H3 id={H.kuveyt.id}>{H.kuveyt.text}</H3>
         <Fliesstext>
           <p>
-            Die KT Bank AG ist laut ihrer Seite {extern(KT_QUELLEN.ueberUns, "Über uns")} ein Unternehmen der Kuveyt Türk Beteiligungsbank A.Ş. Deren Hauptgesellschafter ist mit über 58 Prozent das Kuwait
+            Die KT Bank AG ist ein Unternehmen der Kuveyt Türk Beteiligungsbank A.Ş. ({extern(KT_QUELLEN.ueberUns, "Über uns")}). Deren Hauptgesellschafter ist mit über 58 Prozent das Kuwait
             Finance House.
           </p>
           <p>

@@ -135,7 +135,8 @@ export const festeRouten: Route[] = [
   wissenBeitrag("auto-kaufen-ohne-zinsen", "AutoKaufenOhneZinsen.tsx"),
   wissenBeitrag("kreditkarte-halal", "KreditkarteHalal.tsx"),
   wissenBeitrag("dispo-und-schulden", "DispoUndSchulden.tsx"),
-  wissenBeitrag("trading-forex-cfd", "TradingForexCfd.tsx"),
+  // SEO118 R10 (09.12.2026): Adresse wortgleich mit dem Hauptwort „ist trading haram“ (Skill seo-beitrag Schritt 4, J7, D49), die alte /blog/trading-forex-cfd leitet hierher.
+  wissenBeitrag("ist-trading-haram", "TradingForexCfd.tsx"),
   wissenBeitrag("zakat-auf-aktien-etf-krypto", "ZakatAufAktienEtfKrypto.tsx"),
 
   // VG24-05 (Elias 03.12.2026: „Diese Vorlagen, Slash Vorlagen. Das kann alles weg“): Aktien-Check und Top 100 sind raus aus der
@@ -305,7 +306,7 @@ export const wissenUmzug: [string, string][] = [
     "zinsen-im-islam", "halal-gold-kaufen", "sukuk", "ist-bitcoin-halal", "nisab", "ertraege-reinigen", "gharar",
     "maysir", "haeufige-fehler", "erbe", "haus-kaufen-ohne-zinsen", "girokonto-ohne-zinsen",
     "ist-leasing-haram", "ratenzahlung-haram", "kreditkarte-halal",
-    "dispo-und-schulden", "trading-forex-cfd", "zakat-auf-aktien-etf-krypto",
+    "dispo-und-schulden", "zakat-auf-aktien-etf-krypto",
   ].map((s): [string, string] => [`/wissen/${s}`, `/blog/${s}`]),
   // Adresse wortgleich mit dem Hauptbegriff „sind aktien haram“ (ADRESSEN.md, D49)
   ["/wissen/sind-aktien-halal", "/blog/sind-aktien-haram"],
@@ -318,6 +319,8 @@ export const wissenUmzug: [string, string][] = [
   ["/wissen/halal-kredit-ohne-zinsen", "/blog/haus-kaufen-ohne-zinsen"],
   // B7 Paket 1 (Top-Level-Plan v2): der Umzug nach -halal (SEO86) ist zurückgenommen, die live Adresse bleibt wie auf main.
   ["/wissen/auto-kaufen-ohne-zinsen", "/blog/auto-kaufen-ohne-zinsen"],
+  // SEO118 R10: Titel und Adresse nach dem Hauptwort „ist trading haram“ (140 Suchen), die alte /wissen-Adresse direkt aufs Endziel, keine Doppel-Weiterleitung.
+  ["/wissen/trading-forex-cfd", "/blog/ist-trading-haram"],
 ];
 
 /** Entfernte Freebie-Adressen, die auf einen indexierten Beitrag statt auf die Startseite führen (SEO115 M5, M6; SEO116 Hebel 2). */
@@ -356,6 +359,8 @@ export const weiterleitungen: { von: string; nach: string; seo?: boolean }[] = [
   // Alte Blog-Adresse der Versicherung (SEO69, Titel und Adresse nach „sind versicherungen haram“), ohne noindex wie oben.
   { von: "/blog/ist-versicherung-haram", nach: "/blog/sind-versicherungen-haram", seo: true },
   { von: "/blog/halal-kredit-ohne-zinsen", nach: "/blog/haus-kaufen-ohne-zinsen", seo: true },
+  // SEO118 R10 (09.12.2026): alte Blog-Adresse des Trading-Beitrags, ohne noindex wie oben (Adresse nach dem Hauptwort „ist trading haram“, J7).
+  { von: "/blog/trading-forex-cfd", nach: "/blog/ist-trading-haram", seo: true },
   // SEO116 (08.12.2026): die Weiterleitung /blog/trade-republic-alternative auf /blog/trade-republic-halal (B1 Paket 1) ist weg, die Adresse ist wieder eine eigene Seite (festeRouten).
   // AG4 (23.11.2026, Elias: „bei der Anmeldung zum Guide kriegt man jetzt nur noch einen … finanzmuslim.com/guide“):
   // Es gibt einen Guide, den Halal Starter Guide. Jede alte Guide-Adresse führt auf /guide. Die alten PDF-Dateien
@@ -422,6 +427,7 @@ export const bewusstDraussen: { pfad: string; grund: string }[] = [
   { pfad: "/wissen/was-ist-riba", grund: "Weiterleitung auf /blog/zinsen-im-islam" },
   { pfad: "/blog/ist-versicherung-haram", grund: "Weiterleitung auf /blog/sind-versicherungen-haram (SEO69), ohne noindex" },
   { pfad: "/blog/halal-kredit-ohne-zinsen", grund: "Weiterleitung auf /blog/haus-kaufen-ohne-zinsen (SEO69, SEO115 M8), ohne noindex" },
+  { pfad: "/blog/trading-forex-cfd", grund: "Weiterleitung auf /blog/ist-trading-haram (SEO118), ohne noindex" },
   { pfad: "/wissen/halal-etfs", grund: "Weiterleitung auf /blog/halal-etf (SEO24), ohne noindex" },
   { pfad: "/reinigungsrechner", grund: "Weiterleitung auf /bereinigungsrechner, seit 05.09.2026 umbenannt" },
   { pfad: "/out/:kurzname", grund: "Partner-Weiterleitung, gehört nicht in den Index" },

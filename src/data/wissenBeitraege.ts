@@ -45,11 +45,11 @@ export const beitragName = (pfad: string): string => {
 export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "halal-etfs", name: "Halal ETF: die 7 besten Islamic ETFs in 2026, der komplette Vergleich", motiv: "etf", desc: "Sieh, was in sieben Halal ETFs steckt, was sie gebracht haben und was sie in Euro kosten.", thema: "Investieren", pfad: "/blog/halal-etf", datum: "9. Dezember 2026" },
   // SEO106 B7 (Prüfung 10 M3): „scalable-capital-vs-trade-republic“ zurückgestellt, Eintrag in src/data/zurueckgestellt.ts (BEITRAEGE_ZURUECK).
-  { slug: "islamische-bank-deutschland", name: "Islamische Bank Deutschland 2026: Muss es wirklich die KT Bank sein?", motiv: "karte", desc: "Sieh, welche Bank sich in Deutschland islamisch nennt und was ihr Girokonto kostet.", thema: "Alltag", datum: "8. Dezember 2026" },
+  { slug: "islamische-bank-deutschland", name: "Islamische Bank Deutschland 2026: Muss es wirklich die KT Bank sein?", motiv: "karte", desc: "Sieh, welche Bank sich in Deutschland islamisch nennt und was ihr Girokonto kostet.", thema: "Alltag", datum: "9. Dezember 2026" },
   // SEO108: „kt-bank-erfahrungen“, „norisbank-erfahrungen“, „traders-place-erfahrungen“ gehen nicht live (Elias SEO108-01), Einträge in src/data/zurueckgestellt.ts (BEITRAEGE_NICHT_LIVE).
   // 06.12.2026: „halal-kredit-ohne-zinsen“ (/blog/halal-kredit) geht mit dem ersten Release nicht live, Eintrag ebenda (RATGEBER_NICHT_LIVE).
   { slug: "halal-investieren", name: "Halal investieren in 2026: der komplette Guide für Anfänger", motiv: "etf", desc: "Sieh in vier Schritten, wie du als Muslim ohne Zinsen anfängst: Depot, Halal ETF und Sparplan, mit Kosten in Euro.", thema: "Investieren", datum: "9. Dezember 2026" },
-  { slug: "trade-republic-halal", name: "Trade Republic halal? Zinsen deaktivieren und Halal ETFs 2026", motiv: "handy", desc: "Sieh, wie du bei Trade Republic die Zinsen ausschaltest und welche Halal ETFs du dort kaufst.", thema: "Investieren", datum: "8. Dezember 2026" },
+  { slug: "trade-republic-halal", name: "Trade Republic halal? Zinsen deaktivieren und Halal ETFs 2026", motiv: "handy", desc: "Sieh, wie du bei Trade Republic die Zinsen ausschaltest und welche Halal ETFs du dort kaufst.", thema: "Investieren", datum: "9. Dezember 2026" },
   // SEO116 (08.12.2026): eigene Seite für „trade republic alternative“ (1.600 Suchen), Abgrenzung zur Halal-Seite oben in TradeRepublicAlternative.tsx.
   { slug: "trade-republic-alternative", name: "Trade Republic Alternative 2026: 6 Depots mit mehr Halal ETFs", motiv: "handy", desc: "Sieh, bei welchen Depots du mehr Halal ETFs kaufst als bei Trade Republic, mit Kosten je Order.", thema: "Investieren", datum: "9. Dezember 2026" },
   // SEO117 R5 (08.12.2026): zwei neue Seiten, Name = H1 (Test wissenBeitraege).
@@ -64,7 +64,7 @@ export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "ist-bitcoin-halal", name: "Ist Krypto haram? Bitcoin halal oder haram, was 2026 gilt", motiv: "krypto", desc: "Verstehe die drei Kategorien und den echten Streitpunkt.", thema: "Investieren", datum: "8. Dezember 2026" },
   { slug: "ertraege-reinigen", name: "Dividenden reinigen: was du mit Zinsen und Erträgen machst", motiv: "reinigen", desc: "Rechne aus, welchen Anteil du weitergibst, und wer es für dich macht.", thema: "Investieren", datum: "9. Dezember 2026" },
 
-  { slug: "girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen in 2026: der komplette Guide für Muslime", motiv: "karte", desc: "Stell dein Girokonto in zehn Minuten um.", thema: "Alltag", datum: "8. Dezember 2026" },
+  { slug: "girokonto-ohne-zinsen", name: "Girokonto ohne Zinsen in 2026: der komplette Guide für Muslime", motiv: "karte", desc: "Stell dein Girokonto in zehn Minuten um.", thema: "Alltag", datum: "9. Dezember 2026" },
   { slug: "kreditkarte-halal", name: "Kreditkarte halal? Kreditkarte ohne Zinsen oder Debitkarte, was 2026 gilt", motiv: "karteSicher", desc: "Erkenne, welche Karte du unterschreibst.", thema: "Alltag", datum: "9. Dezember 2026" },
   { slug: "dispo-und-schulden", name: "Dispo kündigen 2026: Die zwei Wege aus dem Minus", motiv: "dispo", desc: "Komm in zwei Wegen aus dem Minus.", thema: "Alltag", datum: "9. Dezember 2026" },
   { slug: "ratenzahlung-haram", name: "Ist Ratenzahlung haram? Klarna, PayPal und die eine Frage, die 2026 entscheidet", motiv: "raten", desc: "Prüf an der Kasse, wann Raten zur Zinsfalle werden.", thema: "Alltag", datum: "8. Dezember 2026" },
@@ -77,7 +77,7 @@ export const wissenBeitraege: WissenBeitrag[] = [
   { slug: "haeufige-fehler", name: "Die häufigsten Fehler beim halal investieren", motiv: "fehler", desc: "Sieh, welche Fehler am Anfang Geld kosten, vom Dispo bis zum Neukundenbonus.", thema: "Grundlagen", datum: "6. Dezember 2026" },
   { slug: "gharar", name: "Was ist Gharar? Die unbekannte Komponente im Vertrag", motiv: "gharar", desc: "Sieh, was Gharar im Vertrag bedeutet und wie es sich von Maysir unterscheidet.", thema: "Grundlagen", datum: "9. Dezember 2026" },
   { slug: "maysir", name: "Sportwetten haram? Was Maysir ist und was im Islam als Glücksspiel gilt", motiv: "maysir", desc: "Sieh, wo Investieren zur Wette wird.", thema: "Grundlagen", datum: "9. Dezember 2026" },
-  { slug: "trading-forex-cfd", name: "Ist Trading haram? Daytrading, Forex und CFDs", motiv: "trading", desc: "Sieh, warum Hebel, Swap und Short kein Handel sind.", thema: "Grundlagen", datum: "8. Dezember 2026" },
+  { slug: "trading-forex-cfd", name: "Ist Trading haram? Daytrading, Forex und CFDs", motiv: "trading", pfad: "/blog/ist-trading-haram", desc: "Sieh, warum Hebel, Swap und Short kein Handel sind.", thema: "Grundlagen", datum: "9. Dezember 2026" },
 
   { slug: "zakat", name: "Zakat in 2026: was es ist, wer zahlt, wie viel und an wen", motiv: "zakat", desc: "Sieh, wer Zakat zahlt, wie viel es ist und an wen sie geht.", thema: "Pflichten", datum: "8. Dezember 2026" },
   { slug: "spenden-im-islam", name: "Spenden im Islam 2026: was Sadaqa ist und wie viel du gibst", motiv: "zakat", desc: "Sieh, was Sadaqa ist und wie viel du freiwillig gibst.", thema: "Pflichten", datum: "9. Dezember 2026" },

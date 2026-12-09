@@ -35,6 +35,7 @@ import {
   geschaeftsFuerKapital,
   geschaeftsOhneEinzahlen,
   geschaeftsKostenlos,
+  geschaeftsKarteOhneKredit,
   geschaeftsKt,
   geschaeftsName,
   geschaeftsOffen,
@@ -323,6 +324,16 @@ export const GeschaeftsRatgeber = ({
         Eine Kreditkarte ist ein Kredit, den du später zurückzahlst. Mit einer Debitkarte zahlst du nur von deinem Guthaben.
         Alle {zahlwort(geschaeftsTop.length)} Konten vorn haben eine Debitkarte.
       </RText>
+      {/* SEO118 Runde 10, A5b: „geschäftskonto mit kreditkarte“ 320 (Karte vergleich-geschaeftskonto, Platz Text), Zahl aus der Zeile „Karte ohne Kredit“,
+          Link auf den Beitrag mit seinem Namen aus dem Register (Linktext = Titel der Zielseite). */}
+      <RText>
+        Ein Geschäftskonto mit Kreditkarte brauchst du nicht: Bei {geschaeftsKarteOhneKredit} von {geschaeftsAnzahl} Konten in unserem Vergleich
+        kommt die Karte ohne Kredit. Was bei Karten islamisch gilt, steht im Beitrag{" "}
+        <Link to="/blog/kreditkarte-halal" className="font-semibold text-primary hover:underline">
+          {beitragName("/blog/kreditkarte-halal")}
+        </Link>
+        .
+      </RText>
 
       {/* SEO90 K4: „kostenloses geschäftskonto“ (2.400 Suchen) als eigener Abschnitt, gleicher Aufbau wie „Kostenloses Girokonto im Vergleich“.
           Der zweite Satz steht wortgleich in der Antwort auf „Was kostet ein Geschäftskonto?“. Zwischen den beiden Tabellen steht Text. */}
@@ -415,7 +426,7 @@ export const GeschaeftsRatgeber = ({
           <RText>
             Die KT Bank schreibt über sich, sie sei die „erste und einzige Bank in Deutschland und in der Eurozone mit
             islamkonformem Geschäftsmodell“. In unserem Vergleich ist ihr Geschäftskonto als Islamic-Konto markiert. Es läuft
-            laut Antrag unverzinslich, und im Antrag steht auch: „Ein Dispositionskredit wird nicht eingeräumt.“
+            unverzinslich, und im Antrag steht: „Ein Dispositionskredit wird nicht eingeräumt.“
           </RText>
           <RText>
             Die Kontoführung kostet {String(kt.werte.kontofuehrung ?? "")}, beleglose Buchungen sind frei. Die Debitkarte:{" "}

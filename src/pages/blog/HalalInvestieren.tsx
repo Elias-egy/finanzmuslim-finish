@@ -29,7 +29,7 @@ import {
   type InhaltEintrag,
   selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
-import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { ANKER_OESTERREICH, ANKER_VERGLEICH } from "@/data/ankertexte";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { etfListe as etfListeAlle, etfsMitSpendeBeleg, anlageVon, sparplanAnzahl } from "@/data/halalEtfListe";
@@ -660,6 +660,8 @@ const HalalInvestieren = () => (
           </p>
           <p>
             Gold kaufst du im Depot als ETC. ETCs sind Wertpapiere auf Gold oder Silber, die du wie ETFs kaufst. Die {zahlWort(GOLD.length)} Gold-ETCs unserer Datenbank kosten {pz(goldK.min)} bis {pz(goldK.max)} im Jahr.
+            {/* SEO118 R10 B5: Gold-ETC-Satz führt in den Edelmetalle-Vergleich (Geldseite), Linktext gleich Seitenname. */}
+            {" "}Welche Depots sie führen: <TL to="/vergleich/edelmetalle">{ANKER_VERGLEICH["/vergleich/edelmetalle"]}</TL>.
           </p>
           <p>
             Mehr dazu unter <TL to="/blog/halal-gold-kaufen">{beitragName("/blog/halal-gold-kaufen")}</TL>.
@@ -684,8 +686,10 @@ const HalalInvestieren = () => (
             {NR_EINS.name} liegt in unserem Vergleich auf Platz {platz(NR_EINS)} von {depotAnzahl}. Dort kaufst du {nrEinsEtf.x} der {nrEinsEtf.y} Halal ETFs und Fonds, eine Order
             kostet {orderNrEins}.
           </p>
+          {/* SEO118 R10 B5 (Muster Runde 8, /blog/trade-republic-alternative): Weg nach Österreich im selben Absatz, Linktext gleich H1 der Seite. */}
           <p>
-            Alle Depots nebeneinander siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+            Alle Depots nebeneinander siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>. Wohnst du in Österreich, findest du deine Depots hier:{" "}
+            <TL to="/at/vergleich/depot">{ANKER_OESTERREICH["/at/vergleich/depot"]}</TL>.
           </p>
           {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
           <p>

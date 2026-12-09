@@ -130,7 +130,7 @@ const CheckVerkaufsseite = ({ onStart, art }: { onStart: (stelle: string) => voi
         </div>
       </header>
 
-      <main>
+      <div>
         <section className="hc-hero hc-wrap">
           <div className="hc-hero-gitter">
             <div>
@@ -290,7 +290,7 @@ const CheckVerkaufsseite = ({ onStart, art }: { onStart: (stelle: string) => voi
             </div>
           </div>
         </section>
-      </main>
+      </div>
 
       <footer className="hc-fuss hc-wrap">
         <div className="hc-fuss-karte">

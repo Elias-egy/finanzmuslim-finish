@@ -275,7 +275,7 @@ export const DepotRatgeber = ({
 
       {/*
         SEO117 Runde 3 (Vault data/seo/seo117/wettbewerb-runde3.md, halal broker Punkte 1 bis 4): „halal broker“ als H2. Satz 1 nach der FAQ „Was ist ein Halal-Broker?“ (depotRatgeber.ts),
-        Satz 2 nach der FAQ „Gibt es beim Broker ein islamisches Konto?“ und /blog/trading-forex-cfd, Abschnitt „Was ist ein islamisches Trading-Konto?“ („Darin fällt die Swap-Gebühr weg.
+        Satz 2 nach der FAQ „Gibt es beim Broker ein islamisches Konto?“ und /blog/ist-trading-haram, Abschnitt „Was ist ein islamisches Trading-Konto?“ („Darin fällt die Swap-Gebühr weg.
         Sonst ändert sich nichts.“, „Der Hebel bleibt“); Hebelgrenze 30:1 nach ESMA (Quelle dort). Zinsen der Nr. 1 aus den Daten (zinsfreiAbStart). Neue religiöse Sätze: keine.
       */}
       {(() => {
@@ -305,8 +305,8 @@ export const DepotRatgeber = ({
             />
             <RText>
               Was Gelehrte zu CFDs und zum Hebel sagen:{" "}
-              <Link to="/blog/trading-forex-cfd#islamisches-konto" className="font-semibold text-primary hover:underline">
-                {beitragName("/blog/trading-forex-cfd")}
+              <Link to="/blog/ist-trading-haram#islamisches-konto" className="font-semibold text-primary hover:underline">
+                {beitragName("/blog/ist-trading-haram")}
               </Link>
               .
             </RText>

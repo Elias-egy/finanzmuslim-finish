@@ -68,6 +68,10 @@ const pruefeSeite = (pfad, html) => {
   const h1Text = h1 ? h1.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : null;
   if (!h1Text) maengel.push("keine H1");
 
+  // SEO118 R10 C1: HTML erlaubt ein sichtbares <main> je Seite (Test src/components/site/einMain.test.tsx prüft dasselbe an der gerenderten App).
+  const anzahlMain = (html.match(/<main[\s>]/gi) ?? []).length;
+  if (anzahlMain !== 1) maengel.push(`${anzahlMain} <main> statt genau eines`);
+
   const text = sichtbarerText(html);
   if (text.length < 600) maengel.push(`zu wenig sichtbarer Text (${text.length} Zeichen)`);
 

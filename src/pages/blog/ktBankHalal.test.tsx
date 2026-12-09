@@ -267,7 +267,8 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(t).toContain("„Das KT BeteiligungsKonto unterliegt nicht der gesetzlichen Einlagensicherung.“");
     // Prüfung P1 Fund 1 und 17: nur, was die Seiten der Bank selbst sagen (Über uns, Islamic Banking); Verivox nur noch in der FAQ
     expect([...sicher.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual([KT_QUELLEN.informationsbogen, KT_QUELLEN.beteiligungskonto, KT_QUELLEN.ueberUns, KT_QUELLEN.islamicBanking]);
-    expect(t).toContain("ein Unternehmen der Kuveyt Türk Beteiligungsbank A.Ş. Deren Hauptgesellschafter ist mit über 58 Prozent das Kuwait Finance House.");
+    // SEO118 R10: „laut ihrer Seite“ raus (Elias SEO113-01), die Quelle steht als Link „Über uns“ in Klammern.
+    expect(t).toContain("ein Unternehmen der Kuveyt Türk Beteiligungsbank A.Ş. (Über uns). Deren Hauptgesellschafter ist mit über 58 Prozent das Kuwait Finance House.");
     expect(t).toContain("nennt die Bank das Kuwait Finance House ihre Muttergesellschaft, seit 1977 am Markt.");
     expect(nb(c.textContent)).not.toMatch(/hundertprozentig|1\. Juli 2015|Katılım Bankası aus Istanbul/);
     expect([...KT_FILIALEN]).toEqual(["Berlin", "Frankfurt", "Köln", "München"]);

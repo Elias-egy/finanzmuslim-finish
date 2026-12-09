@@ -33,7 +33,7 @@ const DankeGuide = ({ vorname }: { vorname?: string }) => {
         </Link>
       </header>
 
-      <main className="container pb-12 pt-4 md:pb-20 md:pt-10">
+      <div className="container pb-12 pt-4 md:pb-20 md:pt-10">
         <div className="mx-auto flex max-w-[560px] flex-col items-center text-center">
           <span
             className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-gain text-white dark:text-[#0B0D12]"
@@ -99,7 +99,7 @@ const DankeGuide = ({ vorname }: { vorname?: string }) => {
             </Aufruf>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 };

@@ -138,7 +138,8 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         const tagZahl = (t: string) => t.split(".").reverse().join("");
         const datenStand = juengsterStand(kryptoAnzeige, "16.09.2026");
         // SEO117 Runde 8: Depot und ETF-Sparplan bekamen am 09.12.2026 neue Karten unter „Mehr dazu im Blog“.
-        const stand = name === "Krypto" ? (tagZahl("09.12.2026") > tagZahl(datenStand) ? "09.12.2026" : datenStand) : ["Depot", "ETF-Sparplan"].includes(name) ? "09.12.2026" : ["Edelmetalle", "Girokonto", "Geschäftskonto"].includes(name) ? "08.12.2026" : UPDATE_TAG;
+        // SEO118 Runde 10 (Paket A): Edelmetalle, Girokonto und Geschäftskonto bekamen am 09.12.2026 neue Fragen und Sätze.
+        const stand = name === "Krypto" ? (tagZahl("09.12.2026") > tagZahl(datenStand) ? "09.12.2026" : datenStand) : ["Depot", "ETF-Sparplan", "Edelmetalle", "Girokonto", "Geschäftskonto"].includes(name) ? "09.12.2026" : UPDATE_TAG;
         const erwartet = tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
         expect(text).toContain(`Aktualisiert am: ${datumLang(erwartet)}`);
       });

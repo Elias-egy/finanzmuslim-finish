@@ -299,7 +299,8 @@ const App = () => (
             <Route path="/blog/auto-kaufen-ohne-zinsen" element={<AutoKaufenOhneZinsen />} />
             <Route path="/blog/kreditkarte-halal" element={<KreditkarteHalal />} />
             <Route path="/blog/dispo-und-schulden" element={<DispoUndSchulden />} />
-            <Route path="/blog/trading-forex-cfd" element={<TradingForexCfd />} />
+            <Route path="/blog/ist-trading-haram" element={<TradingForexCfd />} />
+            <Route path="/blog/trading-forex-cfd" element={<AlteAdresse />} />
             <Route path="/blog/zakat-auf-aktien-etf-krypto" element={<ZakatAufAktienEtfKrypto />} />
             <Route path="/dokumente" element={<Dokumente />} />
             {/* VG24-02 (Elias 03.12.2026: „Übersicht aller Freebies … Mach das mal komplett raus.“): die alte Übersicht leitet auf die Startseite. */}

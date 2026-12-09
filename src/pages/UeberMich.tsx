@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Aufruf from "@/components/Aufruf";
-import Seo, { GRUENDER_TITEL, LINKEDIN_ELIAS, ORGANISATION_ID, PERSON_ID, organizationJsonLd } from "@/components/Seo";
+import Seo, { GRUENDER_TITEL, LINKEDIN_ELIAS, ORGANISATION_ID, PERSON_ID, PERSON_PRUEFUNGEN, organizationJsonLd } from "@/components/Seo";
 import { INSTAGRAM, LINKEDIN_FIRMA, PROFILE, TL } from "@/components/blog/bausteine";
 import { Tabelle } from "@/components/beitrag";
 import { ANZAHL_DEPOTS, ANZAHL_HALAL_ANLAGEN, ANZAHL_KONTEN, ANZAHL_KRYPTO } from "@/data/anzahlen";
@@ -27,8 +27,6 @@ const SITE = "https://finanzmuslim.com";
  * Prüfungstitel nach VersVermV Anlage 2 und FinVermV Anlage 2, „vor der Industrie- und Handelskammer“ nach § 34d Abs. 5 und § 34f Abs. 2 Nr. 4 GewO.
  * SEO115-12 (Elias 07.12.2026): nur sagen, was er hat. Die Prüfungen stehen als abgeschlossen mit amtlichem Titel und Kammer da, Verneinungen fehlen in Text und Schema.
  */
-const IHK_OSTBRANDENBURG = { "@type": "Organization", name: "IHK Ostbrandenburg", url: "https://www.ihk.de/ostbrandenburg" };
-const HANDELSKAMMER_HAMBURG = { "@type": "Organization", name: "Handelskammer Hamburg", url: "https://www.handelskammer-hamburg.de" };
 const person = [
   {
     "@context": "https://schema.org",
@@ -45,28 +43,7 @@ const person = [
       worksFor: { "@id": ORGANISATION_ID },
       address: { "@type": "PostalAddress", addressLocality: "Hamburg", addressCountry: "DE" },
       sameAs: PROFILE,
-      hasCredential: [
-        {
-          "@type": "EducationalOccupationalCredential",
-          name: "Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)",
-          alternateName: "Geprüfter Fachmann für Versicherungsvermittlung IHK",
-          description:
-            "Sachkundeprüfung nach § 34d Abs. 5 GewO vor der IHK Ostbrandenburg abgeschlossen.",
-          credentialCategory: "certificate",
-          recognizedBy: IHK_OSTBRANDENBURG,
-          dateCreated: "2025-10",
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          name: "Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)",
-          alternateName: "Geprüfter Finanzanlagenfachmann IHK",
-          description:
-            "Sachkundeprüfung nach § 34f Abs. 2 Nr. 4 GewO vor der Handelskammer Hamburg abgeschlossen.",
-          credentialCategory: "certificate",
-          recognizedBy: HANDELSKAMMER_HAMBURG,
-          dateCreated: "2026-03",
-        },
-      ],
+      hasCredential: PERSON_PRUEFUNGEN,
     },
   },
   organizationJsonLd,

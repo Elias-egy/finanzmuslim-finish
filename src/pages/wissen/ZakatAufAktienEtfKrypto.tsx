@@ -112,6 +112,11 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Zakat auf Gold sind 2,5 Prozent vom Marktwert am Stichtag, nicht vom Kaufpreis. Das gilt für Barren, Münzen und physisch hinterlegte Wertpapiere.",
       "Bei getragenem Schmuck gehen die Auffassungen auseinander: Die hanafitische Schule zählt ihn mit, andere Schulen nehmen ihn aus.",
+      /* SEO118 R10 B5 (bauliste-runde10.md; Runde 8b nahm den Link aus dem Absatz mit dem Edelmetall-Vergleich, weil er dort der vierte war): hier in der Gold-Frage allein.
+         Inhalt aus der Frage „Braucht jedes neue Geld ein eigenes Zakat-Jahr?“ (ein Stichtag für das gesamte Vermögen) und der Gold-Zeile (Marktwert am Stichtag). */
+      <>
+        Kaufst du jeden Monat Gold dazu, rechnest du am Stichtag mit dem ganzen Bestand. Wie so ein Sparplan läuft: <TL to="/blog/goldsparplan">{beitragName("/blog/goldsparplan")}</TL>.
+      </>,
     ],
   },
   {

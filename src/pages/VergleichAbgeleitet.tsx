@@ -11,13 +11,16 @@ import { vornEtfSparplan, einleitungAbsaetze } from "@/data/antwortZuerst";
 import { einleitungEtfSparplan } from "@/data/vergleichEinleitung";
 import { sparplanKiFragen } from "@/data/kiFragen";
 import { RKurzGesagt, RListe, RTabelle, RText } from "@/components/vergleich/VergleichsRatgeber";
-import { anlageVon, etfListe, sparplanAnzahl } from "@/data/halalEtfListe";
+import { anlageVon, etfListe, sparplanAnzahl, sparplanDepots } from "@/data/halalEtfListe";
 import { siegerDerSeite } from "@/lib/vergleichAssistent";
 import { UPDATE_MONAT } from "@/data/vergleichUpdate";
 import { beitragName } from "@/data/wissenBeitraege";
 import { rangfolge } from "@/lib/rangfolge";
 import { anzahl } from "@/data/depotRatgeber";
 import { euroText, orderText, sparplanPasstZuReihe, sparplanWasPasst, sparrateAbZahl } from "@/data/zitierbar";
+import { kreditKurz, zinsHinweis } from "@/data/zinsHinweise";
+import { istFlatexDepot } from "@/data/flatexHinweise";
+import { ZINS_RIBA } from "@/data/halalDepotSaetze";
 
 /**
  * Der ETF-Sparplan-Vergleich aus den Daten des Depot-Vergleichs (Elias, 23.11.2026, VG1, Auswahl in
@@ -102,6 +105,37 @@ const SPARPLAN_REIHE = [
     .filter((a) => a.id !== SPARPLAN_SIEGER?.id),
 ];
 const SPARPLAN_VORN = SPARPLAN_REIHE.slice(0, 5);
+
+/* SEO118 Runde 10, A2 (Bauliste data/seo/seo118/bauliste-runde10.md): Zahlen für die neuen Fragen und das Rechenbeispiel, alle aus den Daten der Liste.
+   Nicht alle Depots der Liste sind ohne Zinsen nutzbar (Zeile „Ohne Zinsen nutzbar“, `zinsfreiAbStart`): Die Antwort zählt, statt „bei allen“ zu sagen. */
+const SPARPLAN_OHNE_ZINSEN = etfSparplanDepots.filter((a) => a.werte.zinsfreiAbStart === "gut").length;
+const SPARPLAN_MIT_ZINS = SPARPLAN_REIHE.filter((a) => a.werte.zinsfreiAbStart === "schlecht");
+/** „Sie stehen ganz hinten“ nur, wenn die Depots mit nicht abschaltbarem Zins wirklich die letzten Plätze der Liste sind. */
+const MIT_ZINS_HINTEN =
+  SPARPLAN_MIT_ZINS.length > 0 && SPARPLAN_REIHE.slice(-SPARPLAN_MIT_ZINS.length).every((a) => a.werte.zinsfreiAbStart === "schlecht");
+/** „0€“ wird „0 €“. */
+const euroLeer = (t: string) => t.replace(/(\d)€/g, "$1 €");
+/**
+ * ETF-Sparplan Beispiel: das erste Depot der Liste (Reihenfolge der Seite) mit belegtem Sparplan auf den ersten Halal-ETF aus /blog/halal-etf
+ * (`sparplanBei` in halalEtfListe.ts, Name genau wie in der Liste), ohne Zinsen, ohne Kredit ab Start, Ausführung glatt 0 €. flatex nie
+ * (financeAds-Auflagen, flatexHinweise.ts: Fußnote zu „0 €“). Heute ist das nicht Platz 1: Für S Broker nennt `sparplanBei` keinen Halal-ETF.
+ */
+const SPARPLAN_BEISPIEL = (() => {
+  const e = etfListe[0];
+  if (!e) return null;
+  const p = Number(/([\d,]+)\s?%/.exec(anlageVon(e.isin).kostenLabel)?.[1]?.replace(",", ".") ?? NaN);
+  const d = SPARPLAN_REIHE.find(
+    (a) =>
+      !istFlatexDepot(a.id) &&
+      a.werte.zinsfreiAbStart === "gut" &&
+      !kreditKurz("depot", a) &&
+      wert(a, "etfSparplanKosten") === "0€" &&
+      sparplanDepots(e).includes(a.name),
+  );
+  if (!d || !Number.isFinite(p)) return null;
+  const jahr = (rate: number) => `${((rate * 12 * p) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+  return { depot: d.name, etf: e.kurz ?? e.name, kosten: anlageVon(e.isin).kostenLabel, fuenfzig: jahr(50), hundert: jahr(100) };
+})();
 const sparrateText = (a: (typeof etfSparplanDepots)[number]) => (sparrateAbZahl(a) !== null ? euroText(sparrateAbZahl(a) as number) : "–");
 
 const KurzTabelle = () => (
@@ -227,11 +261,21 @@ const KostenText = () => (
     <RText>
       Die laufenden Kosten des ETFs zahlst du trotzdem. Sie stecken im Kurs, eine eigene Rechnung bekommst du dafür nicht.
     </RText>
-    {BEISPIEL && (
+    {/* SEO118 Runde 10, A2d: Wortlaut „ETF-Sparplan Beispiel“ (110 Suchen, KD 37, Growth Actions B #3; Google schlägt „50 euro etf sparplan beispiel“ vor).
+        Nur Einzahlung und laufende Kosten, keine Rendite, kein Versprechen. Ohne passendes Depot bleibt das alte Beispiel mit 100 €. */}
+    {SPARPLAN_BEISPIEL ? (
       <RText>
-        Ein Beispiel: Du sparst 100 € im Monat in den {BEISPIEL.name}. Nach einem Jahr hast du 1.200 € eingezahlt. Bei{" "}
-        {BEISPIEL.kosten} im Jahr kostet dich das höchstens {BEISPIEL.euro}.
+        Ein ETF-Sparplan Beispiel mit 50 € im Monat: Du besparst bei {SPARPLAN_BEISPIEL.depot} den {SPARPLAN_BEISPIEL.etf}, die Ausführung kostet
+        dort 0 €. Nach einem Jahr hast du 600 € eingezahlt. Die laufenden Kosten von {SPARPLAN_BEISPIEL.kosten} im Jahr machen dafür höchstens{" "}
+        {SPARPLAN_BEISPIEL.fuenfzig} aus, bei 100 € im Monat höchstens {SPARPLAN_BEISPIEL.hundert}.
       </RText>
+    ) : (
+      BEISPIEL && (
+        <RText>
+          Ein Beispiel: Du sparst 100 € im Monat in den {BEISPIEL.name}. Nach einem Jahr hast du 1.200 € eingezahlt. Bei{" "}
+          {BEISPIEL.kosten} im Jahr kostet dich das höchstens {BEISPIEL.euro}.
+        </RText>
+      )
     )}
     <RListe
       punkte={[
@@ -340,7 +384,67 @@ const AendernText = () => (
   </>
 );
 
+/* SEO118 Runde 10, A2b: „bester etf sparplan“ 1.300 (KD 25) und „etf sparplan anbieter“ wortgleich (Karte vergleich-etf-sparplan, Landkarte P6). Antwort aus den
+   Daten: Platz 1, Sparrate ab, Ausführungskosten, „Passt zu“ wie in der Kurztabelle. flatex nie „vorn“ (financeAds-Auflagen): dann keine Frage. */
+const BESTER_SPARPLAN = (() => {
+  const s = SPARPLAN_SIEGER;
+  if (!s || istFlatexDepot(s.id)) return null;
+  const passt = sparplanPasstZuReihe(SPARPLAN_VORN)[SPARPLAN_VORN.findIndex((a) => a.id === s.id)];
+  const rate = sparrateAbZahl(s);
+  const kosten = wert(s, "etfSparplanKosten");
+  return {
+    frage: "Bester ETF-Sparplan: welcher Anbieter liegt vorn?",
+    antwort: [
+      `Vorn in unserem ETF-Sparplan-Vergleich liegt ${s.name}.`,
+      rate !== null || kosten ? `Dein Sparplan startet dort${rate !== null ? ` ab ${euroText(rate)} im Monat` : ""}${kosten ? `, die Ausführung kostet ${euroLeer(kosten)}` : ""}.` : "",
+      passt ? `${s.name} passt besonders, ${passt.replace(/^wer /, "wenn du ").replace(/ will$/, " willst")}.` : "",
+      `Alle ${etfSparplanDepots.length} ETF-Sparplan-Anbieter dieser Liste stehen mit ihren Kosten in der Tabelle oben.`,
+    ]
+      .filter(Boolean)
+      .join(" "),
+  };
+})();
+
+/* SEO118 Runde 10, A2a: dieselbe Frage wie auf /at/vergleich/etf-sparplan (BeschreibungLand.tsx), hier mit den deutschen Daten. Erster Satz zählt aus der Zeile
+   „Ohne Zinsen nutzbar“; der Riba-Satz ist ZINS_RIBA (Hourani, halalDepotSaetze.ts); dazu, was du bei Platz 1 nicht eröffnest (zinsHinweis). */
+const ZINS_BIS_AUSFUEHRUNG = (() => {
+  const n = etfSparplanDepots.length;
+  const s = SPARPLAN_SIEGER;
+  const hinweis = s ? zinsHinweis("depot", s) : null;
+  return {
+    frage: "Liegt mein Geld bis zur Ausführung ohne Zinsen?",
+    antwort: [
+      SPARPLAN_OHNE_ZINSEN === n
+        ? `Ja, bei allen ${n} Depots dieser Liste liegt dein Geld bis zur Ausführung ohne Zinsen.`
+        : `Bei ${SPARPLAN_OHNE_ZINSEN} der ${n} Depots dieser Liste liegt dein Geld bis zur Ausführung ohne Zinsen.`,
+      SPARPLAN_MIT_ZINS.length > 0
+        ? `Bei ${SPARPLAN_MIT_ZINS.length} zahlt der Anbieter Zinsen, die sich nicht abschalten lassen${MIT_ZINS_HINTEN ? ": Sie stehen ganz hinten" : ""}.`
+        : "",
+      ZINS_RIBA,
+      s && hinweis ? `${istFlatexDepot(s.id) ? `Bei ${s.name}` : `Bei ${s.name}, vorn in diesem Vergleich`}, gilt: ${hinweis}` : "",
+    ]
+      .filter(Boolean)
+      .join(" "),
+  };
+})();
+
+/* SEO118 Runde 10, A2c: „etf sparplan sinnvoll“ 260 (KD 35, Growth Actions B #3, Google-Vorschlag). Sachlich wie „Ist ein Goldsparplan sinnvoll?“ auf
+   /blog/goldsparplan: die Bedingung (Wortlaut wie „Für wen passt ein ETF-Sparplan?“), dann Zahlen der Liste, kein Rat, keine Rendite. */
+const SINNVOLL = {
+  frage: "Ist ein ETF-Sparplan sinnvoll?",
+  antwort: [
+    "Ein ETF-Sparplan ist sinnvoll, wenn du jeden Monat einen festen Betrag übrig hast und das Geld einige Jahre nicht brauchst.",
+    ab ? `In dieser Liste startest du schon ab ${ab} im Monat.` : "",
+    `Bei ${SPARPLAN_GANZ_FREI} von ${etfSparplanDepots.length} Depots kostet die Ausführung immer 0 €, und Betrag oder Rhythmus änderst du jederzeit in der App.`,
+    "Aktien-ETFs schwanken, und vergangene Rendite ist kein Versprechen.",
+  ]
+    .filter(Boolean)
+    .join(" "),
+};
+
 const SPARPLAN_FAQ = [
+  ...(BESTER_SPARPLAN ? [BESTER_SPARPLAN] : []),
+  SINNVOLL,
   ...(ab
     ? [
         {
@@ -352,8 +456,10 @@ const SPARPLAN_FAQ = [
   {
     frage: "Brauche ich für einen ETF-Sparplan ein Depot?",
     antwort:
-      "Ja. Der Sparplan läuft immer in einem Depot, dort liegen auch deine Anteile. Die Depots in dieser Liste kosten für den Sparplan nichts und lassen sich ohne Zinsen nutzen.",
+      /* SEO118 Runde 10: „und lassen sich ohne Zinsen nutzen“ galt nicht für alle (4 der 19 mit nicht abschaltbarem Zins), jetzt gezählt aus den Daten. */
+      `Ja. Der Sparplan läuft immer in einem Depot, dort liegen auch deine Anteile. Die Depots in dieser Liste kosten für den Sparplan nichts, ${SPARPLAN_OHNE_ZINSEN === etfSparplanDepots.length ? "und alle" : `${SPARPLAN_OHNE_ZINSEN} der ${etfSparplanDepots.length}`} lassen sich ohne Zinsen nutzen.`,
   },
+  ZINS_BIS_AUSFUEHRUNG,
   {
     frage: "Kann ich meinen Sparplan jederzeit ändern?",
     antwort:
@@ -395,7 +501,9 @@ export const VergleichEtfSparplan = () => (
     untertitel={`Die besten Sparplan-Depots für Muslime ${UPDATE_MONAT}`}
     seoTitel="ETF Sparplan Vergleich 2026: Depots für Halal ETFs"
     auszeichnungen={{ nummerEins: "Bestes Sparplan-Depot" }}
-    seoText={`ETF Sparplan Vergleich 2026: ${etfSparplanDepots.length} Depots mit kostenlosem ETF-Sparplan, in denen du Halal-ETFs ohne Zinsen kaufen kannst, schon ab 1 € Sparrate jeden Monat.`}
+    /* SEO118 Runde 10: Die Meta sagte „in denen du Halal-ETFs ohne Zinsen kaufen kannst“ für alle; 4 der 19 haben einen Zins, der sich nicht abschalten lässt.
+       Jetzt gezählt aus der Zeile „Ohne Zinsen nutzbar“. Title und H1 unverändert (Elias SEO117-10). */
+    seoText={`ETF Sparplan Vergleich 2026: ${etfSparplanDepots.length} Depots mit kostenlosem ETF-Sparplan, ${SPARPLAN_OHNE_ZINSEN === etfSparplanDepots.length ? "alle" : `${SPARPLAN_OHNE_ZINSEN} davon`} ohne Zinsen nutzbar. Halal-ETFs besparst du dort schon ab ${ab ?? "1 €"} jeden Monat.`}
     einheit="Depots"
     vorn={vornEtfSparplan}
     einleitung={(vorn) => <>{einleitungAbsaetze(einleitungEtfSparplan(), vorn).map((t) => <p key={t}>{t}</p>)}</>}

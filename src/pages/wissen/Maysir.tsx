@@ -170,10 +170,13 @@ export const FRAGEN: Frage[] = [
     ],
   },
   {
-    frage: "Ist Forex-Trading haram?",
+    // SEO118 R10 (D36, Plan trading-halal-pruefung.md Schritt 6): Frage im Maysir-Winkel statt „Ist Forex-Trading haram?“, das gehört /blog/ist-trading-haram.
+    // Fundstelle wie die Tabellenzeile „Forex und Daytrading“: Hourani Ep. 17 00:15:37 (haram), 00:16:37 („das ist ein Casino, in das du reingehst, weil du wettest“).
+    frage: "Gilt Forex als Glücksspiel?",
     antwort: [
       <>
-        Nach einer Gelehrtenquelle ist es haram. Alles zu Forex steht unter <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
+        Nach einer Gelehrtenquelle ja: Forex ist ein Casino, in das du zum Wetten gehst, und damit haram. Alles zu Forex steht unter{" "}
+        <TL to="/blog/ist-trading-haram">Ist Trading haram?</TL>
       </>,
     ],
   },
@@ -188,7 +191,8 @@ export const FRAGEN: Frage[] = [
     frage: "Sind Optionen, Futures und CFDs Maysir?",
     antwort: [
       <>
-        Ein Gelehrter nennt Optionen, Futures und CFDs haram, CFDs dazu eine Spekulation in einer Wette. Mehr dazu unter <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
+        Ein Gelehrter nennt Optionen, Futures und CFDs haram, CFDs dazu eine Spekulation in einer Wette. Mehr dazu unter{" "}
+        <TL to="/blog/ist-trading-haram">Ist Trading haram?</TL>
       </>,
     ],
   },
@@ -377,7 +381,7 @@ const Maysir = () => (
         </div>
         <Fliesstext>
           <p>
-            Zu den Einzelfällen lies <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>, <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL> und <TL to="/blog/sind-versicherungen-haram">Sind Versicherungen haram?</TL>
+            Zu den Einzelfällen lies <TL to="/blog/ist-trading-haram">Ist Trading haram?</TL>, <TL to="/blog/sind-aktien-haram">Sind Aktien haram?</TL> und <TL to="/blog/sind-versicherungen-haram">Sind Versicherungen haram?</TL>
           </p>
         </Fliesstext>
       </section>

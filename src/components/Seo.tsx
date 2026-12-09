@@ -33,6 +33,36 @@ export const ORGANISATION_ID = `${SITE}/#organization`;
 export const LINKEDIN_ELIAS = "https://www.linkedin.com/in/elias-el-gendy";
 
 /**
+ * SEO118 Runde 10, C2 (Growth Actions A5 und A13 „Add the author's name and credentials“, Elias SEO115-08 „Ja, es darf stehen, dass ich bestanden habe“,
+ * SEO115-12 „sag, was ich habe“): die abgeschlossenen Sachkundeprüfungen stehen als `hasCredential` an der Person, nicht nur auf /ueber-mich, sondern auch
+ * bei der Person im Schema der Vergleiche und beim Gründer der Organisation (gleiche @id, Google führt die Knoten zusammen). Wortlaut und Datum wie auf
+ * /ueber-mich (Elias 03.11.2026: „Finanzanlagenfachmann … 25.3.26 in Hamburg und 34D … 10.10.2025 Frankfurt an der Oder“); /ueber-mich liest diese Konstante.
+ * Nur abgeschlossene Prüfungen, keine Verneinung, kein „Berater“ oder „Vermittler“. Die sichtbare Autorzeile bleibt unverändert (Elias VG19-01).
+ */
+const IHK_OSTBRANDENBURG = { "@type": "Organization", name: "IHK Ostbrandenburg", url: "https://www.ihk.de/ostbrandenburg" } as const;
+const HANDELSKAMMER_HAMBURG = { "@type": "Organization", name: "Handelskammer Hamburg", url: "https://www.handelskammer-hamburg.de" } as const;
+export const PERSON_PRUEFUNGEN = [
+  {
+    "@type": "EducationalOccupationalCredential",
+    name: "Sachkundeprüfung Versicherungsvermittlung (§ 34d GewO)",
+    alternateName: "Geprüfter Fachmann für Versicherungsvermittlung IHK",
+    description: "Sachkundeprüfung nach § 34d Abs. 5 GewO vor der IHK Ostbrandenburg abgeschlossen.",
+    credentialCategory: "certificate",
+    recognizedBy: IHK_OSTBRANDENBURG,
+    dateCreated: "2025-10",
+  },
+  {
+    "@type": "EducationalOccupationalCredential",
+    name: "Sachkundeprüfung Finanzanlagenvermittlung (§ 34f GewO)",
+    alternateName: "Geprüfter Finanzanlagenfachmann IHK",
+    description: "Sachkundeprüfung nach § 34f Abs. 2 Nr. 4 GewO vor der Handelskammer Hamburg abgeschlossen.",
+    credentialCategory: "certificate",
+    recognizedBy: HANDELSKAMMER_HAMBURG,
+    dateCreated: "2026-03",
+  },
+] as const;
+
+/**
  * SEO115 M14 (Vault data/seo/seo115/80-20-upgrades.md): ein gemeinsamer Organization-Block für alle Seiten. Vorher trugen Beiträge, Vergleiche und die
  * Startseite drei verschiedene Fassungen (mit und ohne sameAs und founder, „Gruender“ ohne ü neben „Gründer von finanzmuslim“). Jetzt stehen überall
  * dieselbe @id, dieselben Profile und derselbe Gründer; die Startseite ergänzt Logo, Beschreibung und Fachgebiete (`organizationJsonLd`).
@@ -272,6 +302,7 @@ export const vergleichJsonLd = (opts: {
             name: "Elias El-Gendy",
             url: `${SITE}/ueber-mich`,
             sameAs: [LINKEDIN_ELIAS],
+            hasCredential: PERSON_PRUEFUNGEN,
           },
         }
       : {}),
@@ -410,6 +441,7 @@ export const organizationJsonLd = {
     jobTitle: GRUENDER_TITEL,
     knowsAbout: ["Halal Investieren", "Islamic Finance", "ETF", "Sukuk", "Riba"],
     sameAs: [LINKEDIN_ELIAS],
+    hasCredential: PERSON_PRUEFUNGEN,
   },
   sameAs: ORGANISATION_SAMEAS,
 };

@@ -431,7 +431,7 @@ const HalalAktien = () => (
           {/* (Folge 18, 01:15:04) */}
           <p>Optionen, Futures und Swaps sind nach ihm haram, nach seiner Aussage einstimmig. Das gilt auch, wenn dein Broker sie anbietet.</p>
           <p>
-            Mehr zu Forex, CFDs und Daytrading: <TL to="/blog/trading-forex-cfd">{beitragName("/blog/trading-forex-cfd")}</TL>
+            Mehr zu Forex, CFDs und Daytrading: <TL to="/blog/ist-trading-haram">{beitragName("/blog/ist-trading-haram")}</TL>
           </p>
         </Fliesstext>
       </section>

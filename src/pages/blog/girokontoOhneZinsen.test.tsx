@@ -14,6 +14,7 @@ import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { GIRO, MATCH_ZIEL_KONTO, NR_EINS, giroAnzahl, tabellenZeile, zinsKurz } from "@/pages/blog/bankDaten";
 import { PASST_ZU_KONTO } from "@/pages/blog/bankZeilen";
 import { nb, ohneQuellen, pruefeQuellenGelehrte, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { OESTERREICH } from "@/data/land/oesterreich";
 
 const ANDERE_BANKEN = /KT Bank|Norisbank|BBBank|Consorsbank|Trade Republic|DKB|Revolut|N26|Sparkasse|ING|Commerzbank|S Broker|Scalable/;
 /** Seiten, die erst mit Elias' eigenem Test live gehen (KT Bank, Norisbank) oder nie (Traders Place): Elias SEO108-01, w4. */
@@ -61,7 +62,7 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       meta: META,
       rubrik: "Girokonto",
       veroeffentlicht: "16.08.2026",
-      aktualisiert: "08.12.2026",
+      aktualisiert: "09.12.2026",
       jahrInH1: true,
     });
     for (const t of [TITEL, TITLE_TAG, META]) expect(t, t).not.toMatch(/\d+ von \d+/);
@@ -106,12 +107,12 @@ describe("/blog/girokonto-ohne-zinsen", () => {
       fragenWoertlich: [
         "Wie kann ich bei meinem Girokonto die Zinsen abschalten?",
         "Ich bin bei der Sparkasse. Ist mein Konto haram und wie mache ich es halal?",
-        "Ist Tagesgeld haram und was ist die Alternative?",
+        "Ist Tagesgeld oder ein Sparkonto haram, und was ist die Alternative?",
       ],
     });
     // je Weg eine H3 (Vorlage 2)
     const h3 = [...abschnitt(c, H.umstellen.id).querySelectorAll("h3")].map((h) => h.textContent);
-    expect(h3).toEqual(["Warum ist der Dispo der wichtigste Handgriff?", "Ist Tagesgeld haram und was ist die Alternative?", "Was ist mit dem Neukundenbonus?"]);
+    expect(h3).toEqual(["Warum ist der Dispo der wichtigste Handgriff?", "Ist Tagesgeld oder ein Sparkonto haram, und was ist die Alternative?", "Was ist mit dem Neukundenbonus?"]);
     const alle = [...c.querySelectorAll("h2, h3")].map((h) => nb(h.textContent));
     expect(new Set(alle).size).toBe(alle.length);
   });
@@ -318,7 +319,8 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/girokonto-ohne-zinsen", faqFragen: FRAGEN.map((f) => f.frage) });
     // SEO117 Runde 2 (P13): zwei Fragen dazu, Sparbuch auflösen und Google Pay mit kostenlosen Abhebungen.
-    expect(FRAGEN.length).toBe(13);
+    // SEO118 R10 B4a: „Sind Bankkonten halal?“ dazu (Elias SEO117-19).
+    expect(FRAGEN.length).toBe(14);
   });
 
   it("Zahlen: im Fließtext kein Eurobetrag von Hand außer dem Rechenbeispiel der Teuerung und 0 € der Nr. 1 aus den Daten; Länge 1.200 bis 2.000 Wörter", () => {
@@ -333,8 +335,28 @@ describe("/blog/girokonto-ohne-zinsen", () => {
     for (const b of betraege) expect(erlaubt.has(b), `Betrag von Hand: ${b}`).toBe(true);
     const woerter = nb(text(c).textContent).split(/\s+/).filter(Boolean).length;
     expect(woerter, `Wörter im Text: ${woerter}`).toBeGreaterThanOrEqual(1200);
-    expect(woerter, `Wörter im Text: ${woerter}`).toBeLessThanOrEqual(2000);
+    // SEO118 R10 B4d (bauliste-runde10.md): die Obergrenze 2.000 stammt aus VORLAGEN.md Z. 239 (Claudes Vorlage), nicht von Elias. Mit der belegten Frage
+    // „Sind Bankkonten halal?“, dem Sparkonto in der Tagesgeld-Frage und dem Weg nach Österreich liegt die Seite bei rund 2.060 Wörtern, ohne Füllsätze.
+    // Elias SEO117-11: „Nichts sollte mich limitieren“ (memory keine-selbstgesetzten-grenzen-endziel-zuerst); Hauptsitzung SEO118-02 „Tor auf für alles“: Grenze 2.300.
+    expect(woerter, `Wörter im Text: ${woerter}`).toBeLessThanOrEqual(2300);
   });
+  // SEO118 R10 B4: Frage „Sind Bankkonten halal?“ (Konto, nicht Bank), Sparkonto in der Tagesgeld-Frage, Weg nach Österreich mit dem Namen der Zielseite
+  it("SEO118 R10 B4: „Sind Bankkonten halal?“ mit Zahl aus den Daten und Link, ohne eigenes Halal-Urteil; Österreich-Link mit Seitennamen", () => {
+    const c = zeige();
+    const h3 = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((h) => h.textContent === "Sind Bankkonten halal?")!;
+    expect(h3).toBeDefined();
+    const antwort = nb(h3.parentElement!.textContent).replace("Sind Bankkonten halal?", "");
+    expect(antwort.startsWith("Dein Bankkonto nutzt du ohne Zinsen, wenn dein Guthaben keine Zinsen bekommt und dein Dispo auf null steht.")).toBe(true);
+    expect(antwort).toContain(`So nutzt du ${giroOhneZinsen} der ${giroAnzahl} Girokonten in meinem Vergleich`);
+    expect(antwort).not.toMatch(/ist halal|ist haram|sind halal|sind haram|laut Anbieter/);
+    expect(h3.parentElement!.querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Halal Girokonto Vergleich");
+    // eine Variante je Satz (SEO117-15): kein Satz mit Bankkonto und Girokonto zugleich
+    const saetze = [...h3.parentElement!.querySelectorAll("p")].flatMap((p) => nb(p.textContent).split(/(?<=[.?])\s+/));
+    for (const satz of saetze) expect(/Bankkonto/.test(satz) && /Girokont/.test(satz), satz).toBe(false);
+    const at = text(c).querySelector('a[href="/at/vergleich/girokonto"]')!;
+    expect(at.textContent).toBe(OESTERREICH.girokonto!.titel);
+  });
+
   // SEO117 R4 (funnel-landkarte Rang 6): Bankformen „sparkasse girokonto zinsen“, „dkb zinsen auf girokonto“, „ing girokonto zinsen“, „volksbank girokonto zinsen“
   it("SEO117 R4: H3 „Zahlt meine Bank Zinsen aufs Girokonto?“ unter der Tabelle je Bank, jeder Wert vom Beleg im Girokonto-Vergleich getragen, Antwort im ersten Satz", () => {
     const c = zeige();

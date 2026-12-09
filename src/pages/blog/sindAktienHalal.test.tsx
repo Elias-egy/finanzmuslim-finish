@@ -75,7 +75,7 @@ describe("/blog/sind-aktien-haram", () => {
     const hrefs = [...text.querySelectorAll("a")].map((a) => a.getAttribute("href"));
     expect(hrefs.indexOf("/vergleich/depot")).toBeGreaterThanOrEqual(0);
     expect(hrefs.indexOf("/vergleich/depot")).toBeLessThanOrEqual(1);
-    for (const h of ["/blog/halal-etf", "/bereinigungsrechner", "/halal-anlagen", "/blog/halal-investieren", "/blog/trading-forex-cfd", "/vergleich/etf-sparplan"]) expect(hrefs, h).toContain(h);
+    for (const h of ["/blog/halal-etf", "/bereinigungsrechner", "/halal-anlagen", "/blog/halal-investieren", "/blog/ist-trading-haram", "/vergleich/etf-sparplan"]) expect(hrefs, h).toContain(h);
     const zoya = text.querySelector('a[href="/out/zoya"]')!;
     expect(zoya.getAttribute("rel")).toMatch(/sponsored/);
   });
@@ -117,6 +117,7 @@ describe("/blog/sind-aktien-haram", () => {
     const typen = knoten.map((n: { "@type": string }) => n["@type"]);
     for (const t of ["BlogPosting", "FAQPage", "BreadcrumbList", "Person", "Organization"]) expect(typen).toContain(t);
     const faq = knoten.find((n: { "@type": string }) => n["@type"] === "FAQPage");
-    expect(faq.mainEntity.length).toBe(11);
+    // SEO118 R10: FAQ „Sind Hebel, CFDs und Forex haram?“ weg (D36, gehört /blog/ist-trading-haram), ihr Inhalt steht im Abschnitt „Ist Aktienhandel haram?“.
+    expect(faq.mainEntity.length).toBe(10);
   });
 });

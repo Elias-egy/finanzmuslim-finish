@@ -150,4 +150,11 @@ describe("/blog/ist-leasing-haram", () => {
     expect(w, `Wörter: ${w}`).toBeGreaterThanOrEqual(1200);
     expect(w, `Wörter: ${w}`).toBeLessThanOrEqual(2200);
   });
+
+  // SEO118 R10 B5: Weg in den Geschäftskonto-Vergleich aus der Frage zu Selbstständigen, Linktext gleich Seitenname
+  it("SEO118 R10 B5: die Frage zu Selbstständigen und Firmen verlinkt den Geschäftskonto Vergleich", () => {
+    const c = zeige();
+    const h3 = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((h) => h.textContent === "Ist Leasing für Selbstständige und Firmen erlaubt?")!;
+    expect(h3.parentElement!.querySelector('a[href="/vergleich/geschaeftskonto"]')!.textContent).toBe("Geschäftskonto Vergleich");
+  });
 });

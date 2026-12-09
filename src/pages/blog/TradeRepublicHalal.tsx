@@ -30,6 +30,7 @@ import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { fotoDa } from "@/lib/blogFotos";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { ANKER_GIRO, GIRO, NR_EINS as GIRO_NR_EINS, artikel, daten as giroDaten, giroAnzahl, platzVon as giroPlatzVon } from "./bankDaten";
 
 const QUELLEN_LISTE = quellenVon("trade-republic-halal");
 
@@ -74,7 +75,8 @@ const DEPOT = "/vergleich/depot";
 /** SEO107 Regel 7: Rubrik über die Props an den Kopf, dieselbe Stufe im Schema der Brotkrumen. */
 const RUBRIK = { rubrik: "Depot", ziel: DEPOT };
 const VEROEFFENTLICHT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+/** SEO118 R10 B1 (09.12.2026): neue Frage „Ist das Trade Republic Girokonto halal?“ mit dem Weg in den Girokonto-Vergleich, darum neues Datum. */
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 /** Stand der Vergleichsdaten in den Tabellen (Daten zuletzt am 06.12.2026 gesammelt, am 07.12.2026 nicht neu erhoben); AKTUALISIERT ist das Datum der Textänderung. */
 const DATEN_STAND = "06.12.2026";
 const RECHTSHINWEIS =
@@ -152,6 +154,15 @@ export const TR_ZINS_QUELLE = String(tr.quellen?.zinsfreiAbStart?.url ?? "");
 /** Wertpapierliste von Trade Republic (Instrument Universe), Quelle der Halal-ETF-, Sukuk- und Gold-Zahlen im Depot-Vergleich. */
 export const TR_LISTE_QUELLE = String(tr.quellen?.halalEtfsFonds?.url ?? "");
 
+/**
+ * SEO118 R10 B1 (Vault data/seo/seo118/bauliste-runde10.md, B1): das Girokonto von Trade Republic aus dem Girokonto-Vergleich (girokontoVergleich.ts mit
+ * vergleichKorrekturenDaten.ts): zinsfreiAbStart „gut“ (Zinsseite von Trade Republic: „Aktiviere Zinsen in der App …“, „Ja, du kannst die Zinsen in der App
+ * deaktivieren.“), keinDispoAbStart „gut“ (Entgeltinformation zum Zahlungskonto: „Eingeräumte Kontoüberziehung: Dienst nicht verfügbar / Geduldete
+ * Kontoüberziehung: Dienst nicht verfügbar“). Platz und Platz 1 aus der Reihenfolge des Vergleichs (giroReihe), nie von Hand.
+ */
+const TR_GIRO = giroDaten("trade-republic-girokonto");
+export const TR_GIRO_PLATZ = giroPlatzVon(TR_GIRO.id);
+
 /** Aussagen, die fest im Text stehen und nur gelten, solange die Daten sie tragen (Test tradeRepublicHalal.test.tsx). */
 export const DATEN_AUSSAGEN = {
   /** „Ohne Zinsen nutzbar“: Zins-Ampel grün im Depot-Vergleich */
@@ -172,6 +183,10 @@ export const DATEN_AUSSAGEN = {
   nichtPlatzEins: TR_PLATZ > 1,
   /** SEO116: die Top 3 des Depot-Vergleichs haben alle mehr Halal ETFs als Trade Republic */
   topDreiMehrEtfs: topDrei().every((t) => (anzahl(t.anbieter, "halalEtfsFonds")?.x ?? 0) > trE.x),
+  /** SEO118 R10 B1: das Girokonto von Trade Republic steht im Girokonto-Vergleich, Zinsen nur nach Einschalten (Beleg Zinsseite), keine Überschreitung (Beleg Entgeltinformation) */
+  giroOhneZinsUndDispo: TR_GIRO.werte.zinsfreiAbStart === "gut" && TR_GIRO.werte.keinDispoAbStart === "gut",
+  /** SEO118 R10 B1: Trade Republic liegt im Girokonto-Vergleich nicht auf Platz 1, vorn liegt ein anderes Konto ohne Zinsen und ohne Dispo, mit Partnerlink */
+  giroNichtPlatzEins: TR_GIRO_PLATZ > 1 && GIRO_NR_EINS.werte.zinsfreiAbStart === "gut" && GIRO_NR_EINS.werte.keinDispoAbStart === "gut" && Boolean(GIRO_NR_EINS.link),
 };
 
 
@@ -265,6 +280,24 @@ const FRAGEN: Frage[] = [
         : `Das Depot kostet ${euroWert(tr.werte.depotgebuehr)}, eine Order ${euroWert(tr.werte.orderkosten)}.`,
     ],
   },
+  /*
+   * SEO118 R10 B1: Frage nach dem Konto, nicht nach dem Depot (Elias SEO117-19: MOFU „ob Bankkonten halal sind“; Linkzählung: bisher kein Link von hier in den
+   * Girokonto-Vergleich). Erster Satz aus den Daten der Zeile Trade Republic Girokonto, kein eigenes Halal-Urteil; dann Platz und Platz 1 aus dem Vergleich.
+   */
+  ...(DATEN_AUSSAGEN.giroOhneZinsUndDispo && DATEN_AUSSAGEN.giroNichtPlatzEins
+    ? [
+        {
+          frage: "Ist das Trade Republic Girokonto halal?",
+          antwort: [
+            "Beim Trade Republic Girokonto bekommst du keine Zinsen, solange die Zinsfunktion in der App aus ist, und ins Minus gehen kannst du dort nicht.",
+            `Im Girokonto-Vergleich liegt es auf Platz ${TR_GIRO_PLATZ} von ${giroAnzahl}, vorn liegt ${artikel(GIRO_NR_EINS.name)}, ebenfalls ohne Zinsen und ohne Dispo.`,
+            <>
+              Alle Girokonten nebeneinander: <TL to={GIRO}>{ANKER_GIRO}</TL>.
+            </>,
+          ],
+        } satisfies Frage,
+      ]
+    : []),
   {
     frage: "Reicht es, die Zinsen von Trade Republic zu spenden?",
     antwort: [`${ZINS_SPENDEN} Lass die Zinsfunktion aus.`],
@@ -509,7 +542,7 @@ const TradeRepublicHalal = () => (
           <p>{DERIVATE}</p>
           {/* SEO106 (Linkplan): der Abschnitt behandelt Derivate, Zubringer für den Trading-Beitrag. */}
           <p>
-            Warum Hebel und Wetten auf Kurse wegfallen, steht in <TL to="/blog/trading-forex-cfd">{beitragName("/blog/trading-forex-cfd")}</TL>.
+            Warum Hebel und Wetten auf Kurse wegfallen, steht in <TL to="/blog/ist-trading-haram">{beitragName("/blog/ist-trading-haram")}</TL>.
           </p>
         </Fliesstext>
         <H3 id={H.auswahl.id}>{H.auswahl.text}</H3>

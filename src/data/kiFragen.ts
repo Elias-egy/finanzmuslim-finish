@@ -161,7 +161,9 @@ export const giroKiFragen = (): KiFrage[] => {
       nr: 0,
       frage: "Wie kann ich als Muslim ein Konto eröffnen?",
       kurz: "Als Muslim ein Konto eröffnen",
-      antwort: `Ein Girokonto eröffnest du online: Bei ${online} Konten in unserem Vergleich geht das per Video, E-Ident oder Foto vom Ausweis. Nimm eins ohne Zinsen, vorn liegt ${erster.name}. Ein Tagesgeld, das dabei mitkommt, lässt du leer, und einen Dispo beantragst du nicht.`,
+      /* SEO118 Runde 10, A4a: „bankkonto eröffnen“ 2.900 (Karte vergleich-girokonto, Platz Text) im ersten Satz, Girokonto bleibt Hauptwort (Elias SEO117-15:
+         „Bankkonto“ als Secondary-Wort im Text erlaubt, Vault raw/2026-12-08-elias-seo117-15-girokonto-hauptwort-bankkonto-secondary.md). */
+      antwort: `Ein Bankkonto eröffnen, hier ein Girokonto, geht bei ${online} in unserem Vergleich online: per Video, E-Ident oder Foto vom Ausweis. Nimm eins ohne Zinsen, vorn liegt ${erster.name}. Ein Tagesgeld, das dabei mitkommt, lässt du leer, und einen Dispo beantragst du nicht.`,
     });
   }
   const bb = girokontoAnzeige.find((a) => a.id === "bbbank-bettersmart");
@@ -172,7 +174,8 @@ export const giroKiFragen = (): KiFrage[] => {
       nr: 43,
       frage: "Welches Girokonto ohne Zinsen hat gerade einen Neukundenbonus?",
       kurz: "Girokonto ohne Zinsen mit Neukundenbonus",
-      antwort: `Die BBBank zahlt Neukunden laut ihrer Seite ${BBBANK_PRAEMIE.betrag} € Startprämie zum ${bb.produkt} Konto, das ohne Zinsen aufs Guthaben läuft${p ? `. Im Vergleich steht es auf Platz ${p}` : ""}.`,
+      /* SEO118 Runde 10: „laut ihrer Seite“ raus (Elias SEO113-01, kein „laut Anbieter“, auch nicht versteckt; Beleg in BBBANK_PRAEMIE). */
+      antwort: `Die BBBank zahlt Neukunden ${BBBANK_PRAEMIE.betrag} € Startprämie zum ${bb.produkt} Konto, das ohne Zinsen aufs Guthaben läuft${p ? `. Im Vergleich steht es auf Platz ${p}` : ""}.`,
     });
   }
   const noris = girokontoAnzeige.find((a) => a.id === "norisbank-top-girokonto");

@@ -7,6 +7,7 @@ import IslamischeBankDeutschland, {
   FRAGEN,
   H,
   HOURANI,
+  INSHA_QUELLE,
   KT_ETHIKRAT_QUELLE,
   KT_GIRO_QUELLE,
   KT_QUELLE,
@@ -30,7 +31,7 @@ import { KONTOPREISE } from "@/data/kontopreise";
 import { findPartnerLink } from "@/data/partnerLinks";
 import { SELBSTTEST_TEXT, selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { norisMitBedingung } from "@/data/norisbankBedingung";
-import { KT_EINZIGE_QUELLE, tabellenZeile, zinsKurz } from "./bankDaten";
+import { KT_EINZIGE_QUELLE, NR_EINS, tabellenZeile, zinsKurz } from "./bankDaten";
 import { KT_FILIALEN, KT_FILIALEN_QUELLE, OHNE_ZINS_UND_DISPO } from "./bankZeilen";
 import { pruefeBilderUndLinks, nbsp } from "./musterPruefung";
 import { ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
@@ -99,7 +100,7 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(document.title).toBe(TITLE_TAG);
     expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Girokonto / ${TITEL}`);
     expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe("https://finanzmuslim.com/bilder/blog/titelbild-f-bild.jpg");
-    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 08\.12\.2026/);
+    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 09\.12\.2026/);
   });
 
   it("Hook: der Muslim und seine Sorge zuerst, dann die eine islamische Bank mit Namen und Link auf ihre Selbstaussage, unter 300 Zeichen", () => {
@@ -189,6 +190,8 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(fragen).toEqual([
       "Gibt es in Deutschland eine islamische Bank?",
       "Welche Bank ist halal in Deutschland?",
+      // SEO118 R10 B2a: Wortlaut der Suche „beste bank für muslime“ (Google Platz 5, suchen-runde2.md Muster 4)
+      "Welche ist die beste Bank für Muslime?",
       "Kann ich die KT Bank als Hauptkonto nutzen?",
       "Wo lege ich Geld an, wenn mein Girokonto keine Zinsen bringt?",
       "Gibt es Halal Banking oder Sharia Banking in Deutschland?",
@@ -484,7 +487,14 @@ describe("/blog/islamische-bank-deutschland", () => {
     const c = zeige();
     const faq = c.querySelector('[data-vorlage="fragen-offen"]')!;
     const antwort = (frage: string) => nb([...faq.querySelectorAll("h3")].find((h) => h.textContent === frage)!.parentElement!.textContent).replace(frage, "");
-    expect(antwort("Gibt es in Deutschland eine islamische Bank?")).toContain("Ja, eine: die KT Bank AG in Frankfurt am Main.");
+    // SEO118 R10 B2b: „islamische Banken in Deutschland“ (140, Karte FAQ) im ersten Satz
+    expect(antwort("Gibt es in Deutschland eine islamische Bank?")).toContain("Ja, eine: Wer islamische Banken in Deutschland sucht, findet nur die KT Bank AG in Frankfurt am Main.");
+    // SEO118 R10 B2a: die eine islamische Bank, dann Platz 1 des Girokonto-Vergleichs aus den Daten und der Link mit dem Seitennamen; kein eigenes „die beste“
+    const beste = antwort("Welche ist die beste Bank für Muslime?");
+    expect(beste.startsWith("Die einzige islamische Bank in Deutschland ist die KT Bank.")).toBe(true);
+    expect(beste).toContain(`liegt in meinem Girokonto-Vergleich die ${NR_EINS.name} vorn`);
+    expect(beste).not.toMatch(/\bbeste[nrs]?\b|laut Anbieter|ist halal|ist haram/i);
+    expect([...faq.querySelectorAll("h3")].find((h) => h.textContent === "Welche ist die beste Bank für Muslime?")!.parentElement!.querySelector('a[href="/vergleich/girokonto"]')!.textContent).toBe("Halal Girokonto Vergleich");
     expect(antwort("Gibt es in Deutschland eine islamische Bank?")).toContain("erste und einzige Bank in Deutschland mit islamkonformem Geschäftsmodell");
     expect(antwort("Gibt es in Deutschland eine islamische Bank?")).toContain("Eine muslimische Bank nur für Muslime ist sie nicht");
     expect(antwort("Welche Bank ist halal in Deutschland?")).toBe(
@@ -518,11 +528,19 @@ describe("/blog/islamische-bank-deutschland", () => {
     expect(beitrag).not.toMatch(/\bBeleg|belegt|bestätigt|du solltest|unsere Nummer 1|Unsere Nr\. 1|der beste ETF|das beste für dich|Werbung|bevorzugte Quelle|Polster/i);
     const ohneLinks = text(c).cloneNode(true) as Element;
     ohneLinks.querySelectorAll("a").forEach((a) => a.remove());
+    // SEO118 R10 B2a: einzige Ausnahme ist die Frage im Wortlaut der Suche „beste bank für muslime“ (Elias SEO107-01 zu Suchwörtern: „Wenn das wirklich gesucht wird, dann gerne“);
+    // die Antwort sagt kein „die beste“ (Regelbuch woerter-und-ton, Nie).
+    ohneLinks.querySelectorAll('[data-vorlage="fragen-offen"] h3').forEach((h) => {
+      if (h.textContent === "Welche ist die beste Bank für Muslime?") h.remove();
+    });
     expect(nb(ohneLinks.textContent)).not.toMatch(/\bbeste[nrs]?\b/i);
     expect(TITLE_TAG.endsWith("für Muslime")).toBe(false);
     const woerter = beitrag.split(/\s+/).filter(Boolean).length;
     expect(woerter, `Wörter im Text: ${woerter}`).toBeGreaterThanOrEqual(1200);
-    expect(woerter, `Wörter im Text: ${woerter}`).toBeLessThanOrEqual(2000);
+    // SEO118 R10 (09.12.2026): Obergrenze 2.000 stammt aus 03-regeln B15 (Claudes Vorlage, „Google hat keine bevorzugte Wortzahl“), nicht von Elias.
+    // Mit der Frage „beste Bank für Muslime“ und dem belegten Abschnitt zu Insha liegt die Seite bei rund 2.040 Wörtern; Grenze angehoben,
+    // Elias SEO117-11: „Nichts sollte mich limitieren“ (memory keine-selbstgesetzten-grenzen-endziel-zuerst), Hauptsitzung „Tor auf für alles“ (SEO118-02).
+    expect(woerter, `Wörter im Text: ${woerter}`).toBeLessThanOrEqual(2300);
   });
 
   it("Links: jedes Ziel steht in den Routen, keiner auf eine Seite, die nicht live geht, Partnerlinks sponsored nofollow, Money Page im ersten Drittel, Bilder mit Alt-Text", () => {
@@ -571,5 +589,19 @@ describe("/blog/islamische-bank-deutschland", () => {
     const sichtbar = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].map((h) => h.textContent);
     expect(typ("FAQPage").mainEntity.map((q: { name: string }) => q.name)).toEqual(sichtbar);
     expect(typ("BreadcrumbList").itemListElement.map((e: { name: string }) => e.name)).toEqual(["Start", "Blog", TITEL]);
+  });
+  // SEO118 R10 B2c: Insha nur mit Primärquelle (getinsha.com, Ende 31.12.2023), Insha nie „islamische Bank“, danach Platz 1 aus den Daten und Block 3
+  it("SEO118 R10 B2c: H3 „Insha eingestellt: welches Girokonto jetzt?“ mit Datum aus der Primärquelle, Insha nie islamische Bank, danach der Platz-1-Kasten", () => {
+    const c = zeige();
+    const h3 = c.querySelector(`#${H.insha.id}`)!;
+    expect(h3.textContent).toBe("Insha eingestellt: welches Girokonto jetzt?");
+    const absaetze: string[] = [];
+    for (let e = h3.nextElementSibling; e && e.tagName !== "H2" && e.tagName !== "H3" && !e.matches('[data-vorlage="aufruf-block"]'); e = e.nextElementSibling) absaetze.push(nb(e.textContent));
+    const t = absaetze.join(" ");
+    expect(t).toContain("Am 31. Dezember 2023 wurden Konto und Karte gekündigt");
+    expect(t).not.toMatch(/islamisch\w*\s+Bank|laut|Albaraka/);
+    expect(t).toContain(`vorn liegt die ${NR_EINS.name}`);
+    expect(h3.parentElement!.querySelector(`a[href="${INSHA_QUELLE}"]`)).not.toBeNull();
+    expect(INSHA_QUELLE).toBe("https://www.getinsha.com/");
   });
 });

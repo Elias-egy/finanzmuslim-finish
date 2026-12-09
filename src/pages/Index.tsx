@@ -181,7 +181,7 @@ const Index = () => {
     return () => window.clearTimeout(t);
   }, []);
   return (
-  <>
+  <main>
     <Seo
       /* SEO108 (Bericht data/seo/seo108/bericht-livegang.md Abschnitt 3 Zeile 3 und 5c): „halal investieren“ trägt nur noch /blog/halal-investieren.
          Die Startseite holt ihre Klicks über die Marke („finanzmuslim“ 360 Einblendungen, Platz 1; November 41 von 87 Klicks), darum Marke vorn. */
@@ -519,7 +519,7 @@ const Index = () => {
         </div>
       </section>
     </div>
-  </>
+  </main>
   );
 };
 

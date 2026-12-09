@@ -325,4 +325,18 @@ describe("/blog/goldsparplan", () => {
     expect(typ("Person")).toBeTruthy();
     expect(typ("Organization")).toBeTruthy();
   });
+
+  // SEO118 R10 B3 (bauliste-runde10.md): „Goldsparplan Vergleich“, „Goldsparplan Testsieger“, „Goldsparpläne im Vergleich“, „Goldsparplan mit physischem Gold“ wortgleich an ihrem Platz
+  it("SEO118 R10 B3: Nebenwörter wortgleich in Unterschrift, FAQ, Satz vor der Depotliste und Händler-Abschnitt; Testsieger nie bei flatex", () => {
+    const c = zeige();
+    const t = nb(text(c).textContent);
+    const unterschriften = [...c.querySelectorAll("figcaption, caption")].map((x) => nb(x.textContent));
+    expect(unterschriften.some((u) => u.startsWith("Goldsparplan Vergleich der Depots mit Sparplan auf den Gold-ETC der Royal Mint"))).toBe(true);
+    expect(t).toContain("Hier stehen die Goldsparpläne im Vergleich:");
+    expect(t).toContain("Ja. Einen Goldsparplan mit physischem Gold bietet zum Beispiel INAIA aus Deutschland an");
+    const fragen = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].map((h) => h.textContent);
+    expect(fragen).toContain(NR1.id === "flatex-depot" || /flatex/i.test(NR1.name) ? "Welches Depot liegt beim Goldsparplan vorn?" : "Goldsparplan Testsieger: welches Depot liegt vorn?");
+    // H2 und H3 tragen keine neuen Wörter (Vergleichswörter gehören dem Edelmetalle-Vergleich, edelmetalleTitelSeo117)
+    for (const h of c.querySelectorAll("h2, section > h3")) expect(h.textContent ?? "", h.textContent ?? "").not.toMatch(/Testsieger|im Vergleich/);
+  });
 });

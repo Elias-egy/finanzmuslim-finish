@@ -101,8 +101,36 @@ const WegeText = () => (
   </>
 );
 
+/* SEO118 Runde 10, A3a: „silber kaufen“ (Karte vergleich-edelmetalle), „silber kaufen vergleich“ 110 und „silber kaufen deutschland“ 210 (KD 29). Zahl der
+   Silber-ETCs beim Depot vorn aus der Zeile „Silber-ETCs“ (edelmetallVergleich.ts), Nachweis je Papier aus halalAnlagen.ts (zertifikatArt „produkt“,
+   zertifizierer: WisdomTree Physical Silver und Core Physical Silver Al-Qalam Shariah Panel, Prüfbericht 22.06.2026; Invesco Physical Silver Amanie,
+   Jahreszertifikat 2025). Kein „günstig“ (Regelbuch woerter-und-ton, Nie: „das billigste Gold … scammy“). */
+const SILBER = SILBER_ISINS.map((isin) => halalAnlagen.find((a) => a.isin === isin)).filter((a): a is (typeof halalAnlagen)[number] => !!a);
+const SILBER_PRODUKT_NACHWEIS = SILBER.filter((a) => a.zertifikatArt === "produkt");
+const SILBER_PRUEFER = [...new Set(SILBER_PRODUKT_NACHWEIS.map((a) => (a.zertifizierer ?? "").split(",")[0].trim()).filter(Boolean))].map((n) =>
+  /Panel|Board/.test(n) ? `dem ${n}` : n,
+);
+const silberSatz = (): string | null => {
+  const s = SIEGER_DER_SEITE;
+  const m = s ? /^(\d+) von (\d+)$/.exec(String(s.werte.silber ?? "")) : null;
+  if (!s || !m || Number(m[1]) === 0) return null;
+  const zahl = m[1] === m[2] ? `alle ${m[2]} Silber-ETCs` : `${m[1]} der ${m[2]} Silber-ETCs`;
+  return `Silber kaufen geht im selben Depot wie Gold. Beim Depot vorn in diesem Vergleich, ${s.name}, bekommst du ${zahl} aus unserem Halal-Anlagen-Vergleich.`;
+};
+const silberNachweis = (): string | null =>
+  SILBER.length > 0 && SILBER_PRODUKT_NACHWEIS.length === SILBER.length && SILBER_PRUEFER.length > 0
+    ? `Für jeden dieser ${SILBER.length} Silber-ETCs gibt es ein Shariah-Zertifikat oder einen Prüfbericht für genau dieses Papier, ${
+        SILBER_PRUEFER.length === 1 ? `von ${SILBER_PRUEFER[0]}` : `von ${SILBER_PRUEFER.slice(0, -1).join(", ")} oder ${SILBER_PRUEFER[SILBER_PRUEFER.length - 1]}`
+      }.`
+    : null;
+
 const RohstoffeText = () => (
   <>
+    {silberSatz() && (
+      <RText>
+        {silberSatz()} {silberNachweis()}
+      </RText>
+    )}
     <RText>
       Für{" "}
       <strong className="font-semibold">
@@ -223,7 +251,8 @@ const AnbieterTabelle = () => (
   <>
     <RText>Die {zahlwort(EDELMETALL_VORN.length)} Depots vorn im Vergleich, mit dem, was beim Kauf von Gold und Silber zählt.</RText>
     <RTabelle
-      unterschrift="Die Depots für Edelmetalle vorn im Vergleich: Royal-Mint-ETC, Gold- und Silber-ETCs, Order"
+      /* SEO118 Runde 10, A3a: „silber kaufen vergleich“ 110 (KD 29) wortgleich in der Unterschrift. */
+      unterschrift="Gold und Silber kaufen im Vergleich: die Depots vorn mit Royal-Mint-ETC, Gold- und Silber-ETCs und Order"
       kopf={["Depot", "Royal-Mint-ETC", "Gold- und Silber-ETCs", "Order", "Passt zu"]}
       zeilen={EDELMETALL_VORN.map((a, i) => [
         a.name,
@@ -501,6 +530,24 @@ const FAQ = [
     antwort:
       "Für Platin und Palladium gilt die Sonderregel von Gold und Silber nicht. Sie werden wie gewöhnliche Waren behandelt, eine spätere Lieferung ist also kein Problem. Physisch hinterlegte Platin- und Palladium-Produkte mit Prüfbericht stehen in unserer Anlagen-Datenbank.",
   },
+  /* SEO118 Runde 10, A3b: „in edelmetalle investieren“ 260 (KD 23, Growth Actions B #6), Google schlägt es vor. Erster Satz nennt die zwei Wege dieser Seite
+     (Abschnitt „Physisches Gold oder Gold im Depot?“), die Bedingung steht wortgleich dort, der Name vorn kommt aus den Daten. Kein Link auf den Anker
+     #drei-wege: Die Seite scrollt bei einem Link auf denselben Pfad nicht zum Anker (App.tsx), darum der Abschnitt mit Namen. */
+  ...(SIEGER_DER_SEITE
+    ? [
+        {
+          frage: "Wie kann ich als Muslim in Edelmetalle investieren?",
+          antwort: `In Edelmetalle investieren kannst du als Muslim auf zwei Arten: als ETC im Depot oder als Barren und Münzen beim Händler. Für Muslime gilt bei beiden dieselbe Bedingung: Zahlung und Übergabe müssen zusammenfallen. Was das je Weg heißt, steht oben unter „Drei Wege zu Gold und Silber“. Im Depot liegt in diesem Vergleich ${SIEGER_DER_SEITE.name} vorn.`,
+        },
+      ]
+    : []),
+  /* SEO118 Runde 10, A3c: „edelmetalldepot vergleich“ 90 (KD 16, Growth Actions A 11), Google schlägt „edelmetalldepot“ mit „vergleich“ und „sinnvoll“ vor.
+     Erster Satz trennt das Edelmetalldepot beim Händler vom Wertpapierdepot mit ETC; die Bedingung wie oben. */
+  {
+    frage: "Was ist ein Edelmetalldepot?",
+    antwort:
+      "Ein Edelmetalldepot ist ein Lager für echtes Metall: Du kaufst Barren bei einem Händler oder einer Bank, und sie verwahren sie für dich im Tresor. Ein Wertpapierdepot mit Gold- und Silber-ETCs ist etwas anderes, dort kaufst du Wertpapiere, hinter denen Metall im Tresor liegt. Dieser Vergleich zeigt die Wertpapierdepots.",
+  },
   {
     frage: "Sind Rohstoff-ETFs halal?",
     antwort:
@@ -548,7 +595,7 @@ const VergleichEdelmetalle = () => (
     filter={EDELMETALL_FILTER}
     stand={juengsterStand(edelmetallAnzeige, "14.09.2026")}
     standHinweis="Gold- und Silberpapiere geprüft, Konditionen vom 14.09.2026"
-    aktualisiert="08.12.2026"
+    aktualisiert="09.12.2026"
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026. Gold- und Silberpapiere: je Papier beim Anbieter geprüft, Shariah-Zertifikate in der Anlagen-Datenbank."
     kriterien={KRITERIEN}
     kriterienTitel="Worauf wir achten"

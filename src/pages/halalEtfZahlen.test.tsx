@@ -9,7 +9,7 @@ import path from "path";
 import { MATCH_ZIEL, topDrei } from "@/components/blog/bausteine2";
 import { DEPOT_AUFRUF_ZIEL, SELBSTTEST_TEXT, selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { TOP3_ZIEL } from "@/config/top3Ziel";
-import { ANKER_VERGLEICH } from "@/data/ankertexte";
+import { ANKER_OESTERREICH, ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { ANTWORT_ZUERST, GESAMT_DE, MATRIX_DEPOTS, TITEL, TITLE_TAG, VORN_SATZ, fotoAdresse, matrixZelle } from "./blog/HalalEtf";
 import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
@@ -750,5 +750,13 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(antwort).toMatch(/führ(t|en) alle sieben ETFs dieser Liste\./);
     // memory kein-laut-anbieter (SEO113-01): kein „laut“ im sichtbaren Text dieses Beitrags
     expect(c.textContent).not.toMatch(/\blaut\b/i);
+  });
+
+  // SEO118 R10 B5: Sparplan-Abschnitt führt nach Österreich, im selben Absatz wie der ETF-Sparplan-Vergleich (kein eigener Link-Absatz, Prüfung 8b)
+  it("SEO118 R10 B5: Link auf den ETF-Sparplan-Vergleich Österreich mit dem Namen der Seite, im Absatz des deutschen Vergleichs", () => {
+    const c = zeige();
+    const a = c.querySelector('a[href="/at/vergleich/etf-sparplan"]')!;
+    expect(a.textContent).toBe(ANKER_OESTERREICH["/at/vergleich/etf-sparplan"]);
+    expect(a.closest("p")!.querySelector('a[href="/vergleich/etf-sparplan"]')).not.toBeNull();
   });
 });

@@ -2,6 +2,7 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import ZakatAufAktienEtfKrypto, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/ZakatAufAktienEtfKrypto";
+import { beitragName } from "@/data/wissenBeitraege";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
@@ -138,5 +139,14 @@ describe("/blog/zakat-auf-aktien-etf-krypto", () => {
     const t = ohneKarte(c.querySelector('[data-vorlage="beitragstext"]')!);
     const erlaubt = new Set(["8.000€", "2.000€", "50€", "200€"]);
     for (const b of [...t.matchAll(/\d[\d.,]*\s?(?:€|Euro)/g)].map((m) => m[0].replace(/\s/g, ""))) expect(erlaubt.has(b), `Betrag von Hand: ${b}`).toBe(true);
+  });
+
+  // SEO118 R10 B5: der Link auf /blog/goldsparplan steht allein in der Gold-Frage, nicht im Absatz mit dem Edelmetall-Vergleich (Prüfung 8b)
+  it("SEO118 R10 B5: die Frage „Wie viel Zakat zahlt man auf Gold?“ verlinkt den Goldsparplan mit dem Namen aus dem Register", () => {
+    const c = zeige();
+    const h3 = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((h) => h.textContent === "Wie viel Zakat zahlt man auf Gold?")!;
+    const a = h3.parentElement!.querySelector('a[href="/blog/goldsparplan"]')!;
+    expect(a.textContent).toBe(beitragName("/blog/goldsparplan"));
+    expect(c.querySelectorAll('a[href="/blog/goldsparplan"]').length).toBe(1);
   });
 });

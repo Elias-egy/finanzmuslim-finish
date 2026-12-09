@@ -268,6 +268,10 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Für Gewerbetreibende kann es je nach Lage eine Möglichkeit geben.",
       "Das klärst du aber nur mit einem qualifizierten Gelehrten, der deine Situation und deinen Vertrag kennt.",
+      // SEO118 R10 B5 (bauliste-runde10.md): Weg in den Geschäftskonto-Vergleich (bisher 2 Beitrags-Links), Linktext gleich Seitenname (ANKER_VERGLEICH).
+      <>
+        Das Geld deiner Firma liegt am besten auf einem Geschäftskonto ohne Zinsen: <TL to="/vergleich/geschaeftskonto">{ANKER_VERGLEICH["/vergleich/geschaeftskonto"]}</TL>.
+      </>,
     ],
   },
   {

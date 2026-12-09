@@ -14,3 +14,14 @@ describe("ANKER_BEITRAG gleich Titel der Zielseite", () => {
     expect(beitragName("/blog/trade-republic-halal").startsWith("Trade Republic halal")).toBe(true);
   });
 });
+
+/* SEO118 R10 (09.12.2026): die Ankertexte auf die Österreich-Vergleiche sind der Name der Zielseite (Regel 27); Girokonto und Depot wortgleich mit der H1 aus den Daten. */
+describe("ANKER_OESTERREICH gleich Name der Zielseite", () => {
+  it("Girokonto und Depot: Anker gleich `titel` der Länderdaten; ETF-Sparplan nennt Österreich", async () => {
+    const { ANKER_OESTERREICH } = await import("./ankertexte");
+    const { OESTERREICH } = await import("./land/oesterreich");
+    expect(ANKER_OESTERREICH["/at/vergleich/girokonto"]).toBe(OESTERREICH.girokonto!.titel);
+    expect(ANKER_OESTERREICH["/at/vergleich/depot"]).toBe(OESTERREICH.depot!.titel);
+    expect(ANKER_OESTERREICH["/at/vergleich/etf-sparplan"]).toMatch(/^ETF Sparplan Vergleich 2026 .*Österreich/);
+  });
+});

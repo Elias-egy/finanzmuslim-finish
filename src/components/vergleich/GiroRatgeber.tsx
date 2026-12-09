@@ -307,7 +307,7 @@ export const GiroRatgeber = ({
             {/*
               SEO117 Runde 3 (wettbewerb-runde3.md, halal konto Punkt 1): „halal konto“ als H3 mit Tabelle der Kontoarten. Jede Zeile aus belegten Sätzen der Seiten: Girokonto wie die FAQ
               „Was ist ein halal Girokonto?“ (giroRatgeber.ts), Tagesgeld wie der Hinweis „Ein Tagesgeld kommt oft dazu: ignoriere es“ und das Top-Zinskonto der Nr. 1 (Bank-Seite,
-              Preisverzeichnis Norisbank), Depot wie DEPOT_HALAL_SATZ (depotRatgeber.ts), Trading-Konto wie /blog/trading-forex-cfd („Darin fällt die Swap-Gebühr weg … Der Hebel bleibt“).
+              Preisverzeichnis Norisbank), Depot wie DEPOT_HALAL_SATZ (depotRatgeber.ts), Trading-Konto wie /blog/ist-trading-haram („Darin fällt die Swap-Gebühr weg … Der Hebel bleibt“).
             */}
             <RH3 id="halal-konto">Welche Kontoart ist ein Halal Konto: Girokonto, Tagesgeld, Depot oder Trading-Konto?</RH3>
             <RText>

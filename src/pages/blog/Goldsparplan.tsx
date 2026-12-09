@@ -34,6 +34,7 @@ import { rangfolge } from "@/lib/rangfolge";
 import { TITEL as TITEL_HALAL_GOLD } from "@/pages/wissen/HalalGoldKaufen";
 import { TITEL as TITEL_HALAL_INVESTIEREN } from "./HalalInvestieren";
 import { quellenVon } from "@/data/beitragQuellen";
+import { istFlatexDepot } from "@/data/flatexHinweise";
 import { beitragName } from "@/data/wissenBeitraege";
 import { kursFuerIsin, kursQuelle, kursStand } from "@/lib/kurse";
 
@@ -293,8 +294,12 @@ export const FRAGEN: Frage[] = [
     frage: "Gibt es einen Goldsparplan als Gold-ETF?",
     antwort: "Als Gold-ETC, ja. Die Produkte in meiner Liste sind Gold-ETCs, du besparst sie über dein Depot.",
   },
+  /*
+   * SEO118 R10 B3b (bauliste-runde10.md; Growth Actions B #2: „goldsparplan testsieger“ 390, KD 23; Google-Vorschlag „goldsparplan testsieger 2025“): „Testsieger“ ist Elias' eigenes
+   * Wort für die Nummer 1 (Regelbuch vergleiche-und-rangfolge). Antwort bleibt aus den Daten. Nie für flatex (financeAds-Auflagen, flatexHinweise.ts): dann die alte Frage.
+   */
   {
-    frage: "Welches Depot liegt beim Goldsparplan vorn?",
+    frage: istFlatexDepot(NR_EINS.id) ? "Welches Depot liegt beim Goldsparplan vorn?" : "Goldsparplan Testsieger: welches Depot liegt vorn?",
     antwort: [
       `Im Edelmetalle-Vergleich liegt ${NR_EINS.name} auf Platz 1 von ${ANZAHL_DEPOTS} Depots.${NR_EINS_RM ? " Du kaufst dort den Royal-Mint-ETC." : ""}`,
       `Eine Order kostet dort ${euroZeichen(String(NR_EINS.werte.orderkosten))}.`,
@@ -517,14 +522,17 @@ const Goldsparplan = () => (
         <H2 id={H.depots.id}>{H.depots.text}</H2>
         <Fliesstext>
           <p>
-            {SPAR_ANZAHL} von {ANZAHL_DEPOTS} Depots führen den Sparplan. Die Tabelle zeigt die {SPAR_DEPOTS.length}, die im Edelmetalle-Vergleich am weitesten vorn liegen.
+            {/* SEO118 R10 B3c: „goldsparpläne im vergleich“ (210, KD 30, Growth Actions B #9) als ganzer Satz vor der Depotliste. */}
+            {SPAR_ANZAHL} von {ANZAHL_DEPOTS} Depots führen den Sparplan. Hier stehen die Goldsparpläne im Vergleich: die {SPAR_DEPOTS.length} Depots, die im Edelmetalle-Vergleich am weitesten vorn
+            liegen.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel="Depot"
             kompakt
-            beschriftung="Depots mit Sparplan auf den Gold-ETC der Royal Mint in der Reihenfolge des Edelmetalle-Vergleichs: Order, Sparplan-Gebühr für ETF-Sparpläne und ob das Depot ohne Zinsen nutzbar ist"
+            // SEO118 R10 B3a: „goldsparplan vergleich“ (260, Karte goldsparplan MUSS 1) wortgleich in der Unterschrift.
+            beschriftung="Goldsparplan Vergleich der Depots mit Sparplan auf den Gold-ETC der Royal Mint, in der Reihenfolge des Edelmetalle-Vergleichs: Order, Sparplan-Gebühr für ETF-Sparpläne und ob das Depot ohne Zinsen nutzbar ist"
             spalten={["Order", "Sparplan-Gebühr laut Depot-Vergleich (ETF)", "Ohne Zinsen nutzbar"]}
             zeilen={SPAR_DEPOTS.map((b) => {
               const z = kaufZeile(b.anbieter.name);
@@ -580,7 +588,8 @@ const Goldsparplan = () => (
       <section>
         <H2 id={H.haendler.id}>{H.haendler.text}</H2>
         <Fliesstext>
-          <p>Ja. INAIA aus Deutschland bietet Gold und Silber als Sparplan an (Stand {INAIA_STAND}).</p>
+          {/* SEO118 R10 B3d: „goldsparplan physisches gold“ (70, Growth Actions A 17) als „Goldsparplan mit physischem Gold“; Tatsachen wie die Absätze darunter (Tresor, Lieferung, Seite von INAIA). */}
+          <p>Ja. Einen Goldsparplan mit physischem Gold bietet zum Beispiel INAIA aus Deutschland an, für Gold und Silber (Stand {INAIA_STAND}).</p>
           <p>
             Die {extern(INAIA_QUELLE, "Lagerung")} kostet bei INAIA 1&nbsp;€ im Monat, egal wie viel Gold lagert. Den Aufschlag je Kauf nennt INAIA auf dieser Seite nicht.
           </p>

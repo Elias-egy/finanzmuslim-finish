@@ -31,30 +31,46 @@ import {
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { anlageVon, etfListe } from "@/data/halalEtfListe";
-import { anzahl, depotAnzahl } from "@/data/depotRatgeber";
+import { anzahl, depotAnzahl, vorteile } from "@/data/depotRatgeber";
 import { IlluHebel } from "@/components/illu";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
 
-const QUELLEN_LISTE = quellenVon("trading-forex-cfd");
+/**
+ * Quellen unter der Adresse (beitragQuellen.ts ist nach dem Adress-Slug geschlüsselt, quellenAbschnitt.test). Der Schlüssel im Register wissenBeitraege.ts
+ * und in werbung.ts bleibt „trading-forex-cfd“ mit `pfad` /blog/ist-trading-haram (wie die Versicherung, SEO69).
+ */
+const QUELLEN_LISTE = quellenVon("ist-trading-haram");
 
 /**
- * /blog/trading-forex-cfd, Erklärer „Ist Trading haram?“ im neuen Design (Nacht SEO107, 06.12.2026, Bau-Helfer W3, Bauliste L27).
- * Art 3.4 nach data/seo/nacht-2026-12-06/05-system.md (Abschnitt 3.4 und 4): Antwort zuerst, Kurz gesagt, drei Blöcke (Top 3, Selbsttest, Platz 1),
- * Frage-H2 in der Denkordnung des Lesers, Tabellen, FAQ, Karte rechts, Schluss zur Nr. 1.
+ * /blog/ist-trading-haram, Erklärer „Ist Trading haram?“ im neuen Design (Nacht SEO107, 06.12.2026, Bau-Helfer W3, Bauliste L27),
+ * Ausbau SEO118 Runde 10 Paket T (09.12.2026, Plan Vault data/seo/seo118/trading-halal-pruefung.md Abschnitt 5).
+ * Art 3.4 nach data/seo/nacht-2026-12-06/05-system.md (Abschnitt 3.4 und 4): Antwort zuerst, Kurz gesagt mit der ersten Tabelle, drei Blöcke
+ * (Top 3, Selbsttest, Platz 1), Frage-H2 in der Denkordnung des Lesers, FAQ, Karte rechts, Schluss zur Nr. 1.
  *
- * Title-Tag und H1 sind durch paket1Titel.test gesetzt (Hauptwort „ist trading haram“ 140, KD 19, „Daytrading“ aus Plan S3) und bleiben so; die Adresse
- * bleibt /blog/trading-forex-cfd, weil „Forex und CFDs“ im Titel steht. Kein Partnerausbau (Bauliste: Trader-Fragen führen zu CFD-Brokern, kein
- * Partnerweg); der Weg des Lesers geht zum Depot ohne Hebel (/vergleich/depot).
- * Die Aussagen zu halal und haram stehen in der Sache wie im alten Beitrag und tragen Sheikh Ibrahim Hourani, ilmCast Folge 17 (Positionen forex-trading.md,
- * Fundstellen in docs/blog/pruefer-seo106/trading-forex-cfd.txt.belege.md). Hebelgrenze und Verlustquote: ESMA und IG, siehe QUELLEN.
+ * Adresse: Hauptwort „ist trading haram“ (Semrush 140, Ahrefs 200) in Adresse, Title und H1 wortgleich (Skill seo-beitrag Schritt 4, Register J7,
+ * Guide D49, SEITENKARTE Z. 106). Die alte Adresse /blog/trading-forex-cfd und /wissen/trading-forex-cfd leiten direkt hierher (routen.ts).
+ * Title-Tag und H1 bleiben (paket1Titel.test). Kein Partnerausbau für Trading (Bauliste: Trader-Fragen führen zu CFD-Brokern, kein Partnerweg); der
+ * Weg des Lesers geht zum Depot ohne Hebel (/vergleich/depot), Platz 1 aus topDrei(). Kein CFD- oder Forex-Broker genannt oder verlinkt
+ * (memory nichts-bauen-was-haram-voraussetzt). Krypto-Trading gehört /blog/ist-bitcoin-halal (nur Link).
+ *
+ * Halal-Aussagen nur mit Fundstelle im Code (Sheikh Ibrahim Hourani, ilmCast; im sichtbaren Text nur „Gelehrte“, Name unten in den Quellen,
+ * memory hourani-sparsam-keine-folgen-minuten): Ep. 17 (forex-trading.md) 00:10:10 Hebel als Darlehen, 00:15:37 Forex haram, 00:16:02 Hebel
+ * einstimmig haram, 00:18:13 bis 00:18:27 CFDs haram, 00:18:36 Short-Sales haram, 00:18:39 Futures haram (Geld ist Riba-Ware, keine Übergabe),
+ * 00:22:13 islamisches Konto, 00:25:01 Geldwechsel von Hand zu Hand; Ep. 18 (aktien.md, maisir-gluecksspiel.md) 00:26:26 Suchtverhalten wie im
+ * Casino, 00:27:10 Aktienkauf nicht das Urteil von Glücksspiel, 01:15:04 Derivate einstimmig haram, 01:15:26 Options als Recht zu kaufen,
+ * 01:18:56 Margin haram, 01:19:12 bis 01:20:07 Wetten auf fallende Kurse; Ep. 15 (gold-silber.md) 00:58:04 Handel mit Gold erlaubt, 01:02:15 bis
+ * 01:02:19 von Hand zu Hand ohne Zeitverzögerung, 01:39:21 bis 01:40:15 Goldpapiere nur mit Zertifikat. Gremium: International Islamic Fiqh Academy,
+ * Resolution No. 63 (1/7), Jeddah 1992 (QUELLEN.iifa). Begleitdatei: Vault data/seo/seo118/r10t/trading-neu.txt.belege.md.
+ * Hebelgrenze und Verlustquote: ESMA und IG, siehe QUELLEN.
  */
 
-const PFAD = "/blog/trading-forex-cfd";
+const PFAD = "/blog/ist-trading-haram";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
+const EDELMETALLE = "/vergleich/edelmetalle";
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Angaben zu Hebelgrenzen und Veröffentlichungspflichten beziehen sich auf die Regulierung für Privatanleger in der EU und können sich ändern.";
 
@@ -71,7 +87,7 @@ const must = <T,>(x: T | null | undefined, was: string): T => {
 };
 const pz = (n: number) => `${n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`;
 
-/** Günstigster Halal ETF auf Aktien der Liste von /blog/halal-etf: der Weg ohne Hebel im Antwortsatz. */
+/** Günstigster Halal ETF auf Aktien der Liste von /blog/halal-etf: das Beispiel im Abschnitt „Halal Trading“. */
 const ETFS = etfListe.filter((e) => anlageVon(e.isin).kategorie === "aktien").sort((a, b) => anlageVon(a.isin).kosten - anlageVon(b.isin).kosten);
 const guenstigster = ETFS[0];
 const guenstigsterKosten = anlageVon(guenstigster.isin).kosten;
@@ -80,22 +96,41 @@ const nr1 = topDrei()[0];
 const NR_EINS = nr1.anbieter;
 const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 const nrEinsEtf = must(anzahl(NR_EINS, "halalEtfsFonds"), "Halal ETFs der Nr. 1");
+/** „ETF-Sparplan ab 5€, kostenlos“ aus dem Depot-Vergleich wird „5 €“. Ohne Sparrate in den Daten kein Satz. */
+const nrEinsSparplanAb = (() => {
+  const t = vorteile(NR_EINS).find((v) => v.text.startsWith("ETF-Sparplan ab"))?.text ?? "";
+  const m = /ab ([\d.,]+)\s?€/.exec(t);
+  return m ? `${m[1]} €` : null;
+})();
 
-/** Fremde Zahlen mit Fundstelle (abgerufen am 06.12.2026). */
+/** Fremde Zahlen und Gremien mit Fundstelle. */
 const QUELLEN = {
-  /** ESMA, Pressemitteilung vom 27.03.2018: Hebelgrenze 30:1 für große Währungspaare, Risikohinweis mit dem Anteil verlustreicher Privatkonten */
+  /** ESMA, Pressemitteilung vom 27.03.2018: Hebelgrenze 30:1 für große Währungspaare, Risikohinweis mit dem Anteil verlustreicher Privatkonten (abgerufen 06.12.2026) */
   esma: "https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors",
   hebelGrenze: "30:1",
-  /** IG Österreich, Risikohinweis: „74 % der Privatkundenkonten verlieren Geld beim CFD-Handel mit diesem Anbieter.“ */
+  /** IG Österreich, Risikohinweis: „74 % der Privatkundenkonten verlieren Geld beim CFD-Handel mit diesem Anbieter.“ (abgerufen 06.12.2026) */
   ig: "https://www.ig.com/at/risikohinweis",
   igVerlust: "74 %",
+  /**
+   * International Islamic Fiqh Academy, Resolution No. 63 (1/7) „Financial Markets (Shares, Options, Commodities, and Credit Cards)“, 7. Sitzung,
+   * Jeddah, 9. bis 14. Mai 1992 (abgerufen 09.12.2026). First 7.1: „It is not permissible to purchase a share with an interest-based loan offered to
+   * the purchaser by the broker …“; First 7.2: „It is also not permissible to sell a share that the seller does not possess …“; Second 2 und 3
+   * (Optionen): „… the contract is not permissible, according to Shariah.“ und „Since these contracts are initially not permissible, neither is their
+   * trading.“; Third 1 (Termingeschäfte mit späterer Lieferung und Zahlung): „This type of contract is the most prevalent in the commodity markets and
+   * it is essentially not permissible by Shariah.“; Third 2: „Purchase and sale of currencies are not permissible through the third and fourth modes.“
+   */
+  iifa: "https://iifa-aifi.org/en/32438.html",
 };
 
 /** Aussagen, die fest im Text stehen und nur gelten, solange die Daten sie tragen (Test tradingForexCfd.test.tsx). */
 export const DATEN_AUSSAGEN = {
   /** Die Nr. 1 des Depot-Vergleichs hat Partnerlink (Block 3, Karte rechts, Schluss) */
   nrEinsMitLink: Boolean(NR_EINS.link),
-  /** Der günstigste Halal ETF steht im Antwortsatz mit seinen Kosten */
+  /** Antwortsatz, Halal Trading und Block 3: „ohne Zinsen aufs Guthaben“ nur, wenn der Depot-Vergleich das für die Nr. 1 so führt */
+  nrEinsOhneZinsen: NR_EINS.werte.zinsfreiAbStart === "gut",
+  /** Halal Trading: Sparplan der Nr. 1 ab einem Betrag aus den Daten */
+  nrEinsSparplan: nrEinsSparplanAb !== null,
+  /** Der günstigste Halal ETF steht im Abschnitt „Halal Trading“ mit seinen Kosten */
   etfMitKosten: ETFS.length > 0 && guenstigsterKosten > 0,
 };
 
@@ -103,24 +138,33 @@ export const DATEN_AUSSAGEN = {
 /* Titel, Meta                                                         */
 /* ------------------------------------------------------------------ */
 
-/** Title-Tag und H1: Hauptwort „ist trading haram“ vorn (B14 Paket 1, paket1Titel.test). */
+/** Title-Tag und H1: Hauptwort „ist trading haram“ vorn, wortgleich mit der Adresse (B14 Paket 1, paket1Titel.test, J7). */
 export const TITLE_TAG = "Ist Trading haram? Daytrading, Forex und CFDs im Islam";
 export const TITEL = "Ist Trading haram? Daytrading, Forex und CFDs";
 export const META =
   "Ist Trading haram? Warum Forex und CFDs wie eine Wette funktionieren und nicht wie Handel, was ein islamisches Konto ändert und was du stattdessen tun kannst.";
 
+/*
+ * Überschriften: Fragen der Leute wortgleich (Plan Schritt 5, Secondary-Box): „ist hebel trading haram“, „ist futures trading haram“,
+ * „sind optionen haram“ (halal optionen), „ist gold trading haram“ (Google-Vorschläge 09.12.2026), „halal trading“ (Semrush 30), „leerverkauf haram“.
+ * Ids der alten Überschriften bleiben, damit Anker von außen weiter treffen.
+ */
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
   haram: { id: "ist-trading-haram", text: "Ist Trading haram?" },
+  leerverkauf: { id: "leerverkauf", text: "Sind Leerverkäufe haram?" },
   forex: { id: "forex-halal", text: "Ist Forex halal?" },
   wechsel: { id: "geldwechsel", text: "Ist Geldwechseln auch verboten?" },
-  hebel: { id: "hebel", text: "Warum ist der Hebel ein Problem?" },
+  hebel: { id: "hebel", text: "Ist Hebel-Trading haram?" },
   cfd: { id: "cfd-haram", text: "Sind CFDs haram?" },
+  futures: { id: "futures", text: "Ist Futures-Trading haram?" },
+  optionen: { id: "optionen", text: "Sind Optionen haram?" },
+  gold: { id: "gold-trading", text: "Ist Gold-Trading haram?" },
   wette: { id: "wette", text: "Warum ist Trading eine Wette und kein Handel?" },
   konto: { id: "islamisches-konto", text: "Was ist ein islamisches Trading-Konto?" },
   zahlen: { id: "verlierer", text: "Wie viele Trader verlieren Geld?" },
   daytrading: { id: "daytrading", text: "Ist Daytrading haram?" },
-  traden: { id: "wo-traden", text: "Wo kann ich als Muslim traden?" },
+  traden: { id: "wo-traden", text: "Halal Trading: Wo kann ich als Muslim traden?" },
   besser: { id: "stattdessen", text: "Was kannst du stattdessen tun?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Trading im Islam" },
 } as const;
@@ -128,10 +172,14 @@ const H = {
 const INHALT: InhaltEintrag[] = [
   { id: H.kurz.id, titel: H.kurz.text },
   { id: H.haram.id, titel: H.haram.text },
+  { id: H.leerverkauf.id, titel: H.leerverkauf.text, tief: true },
   { id: H.forex.id, titel: H.forex.text },
   { id: H.wechsel.id, titel: H.wechsel.text, tief: true },
   { id: H.hebel.id, titel: H.hebel.text },
   { id: H.cfd.id, titel: H.cfd.text },
+  { id: H.futures.id, titel: H.futures.text },
+  { id: H.optionen.id, titel: H.optionen.text, tief: true },
+  { id: H.gold.id, titel: H.gold.text },
   { id: H.wette.id, titel: H.wette.text },
   { id: H.konto.id, titel: H.konto.text },
   { id: H.zahlen.id, titel: H.zahlen.text },
@@ -147,18 +195,30 @@ const INHALT: InhaltEintrag[] = [
 
 const FRAGEN: Frage[] = [
   {
-    frage: "Ist Trading haram?",
+    // SEO118 R10: Google-Vorschlag „ist trading halal oder haram“, Nebenwort „ist trading halal“ (Ahrefs 20); ersetzt die FAQ „Ist Trading haram?“, die als H2 steht.
+    // Fundstellen: Ep. 17 00:15:37, 00:16:02, 00:18:13 bis 00:18:39; Ep. 18 01:15:04 (Derivate); Ep. 18 00:27:10 (Aktienkauf kein Glücksspiel).
+    frage: "Ist Trading halal oder haram?",
     antwort: [
-      "Nach verbreiteter Auffassung ja, bei Hebel, Leerverkäufen, Futures, CFDs und Forex.",
+      "Haram, sobald Hebel, Leerverkäufe, Futures, Optionen, CFDs oder Forex dabei sind. So sehen es Gelehrte.",
       <>
-        Kaufen und halten von Aktien ist eine eigene Frage. Sie steht unter <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.
+        Ist Trading halal, wenn du nur echte Aktien ohne Hebel kaufst? Der Kauf selbst ist nach Gelehrten kein Glücksspiel. Ob die einzelne Firma passt, steht unter{" "}
+        <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.
       </>,
     ],
   },
   {
-    frage: "Ist Forex-Trading halal?",
+    // SEO118 R10: KI-Frage „darf man als Muslim traden“ (Plan Box Nr. 16), Antwort wie der Abschnitt „Halal Trading“.
+    frage: "Darf man als Muslim traden?",
     antwort: [
-      "Nach verbreiteter Auffassung nicht. Es werden keine Währungen übergeben, sondern Kursverhältnisse gehandelt, und rentabel wird das erst durch den Hebel, also ein Darlehen des Brokers.",
+      "Mit Hebel, CFDs, Futures, Optionen, Leerverkäufen oder Forex nach Gelehrten nicht.",
+      `Was bleibt, ist der Kauf echter Aktien und Halal ETFs ohne Hebel, in einem Depot ohne Zinsen aufs Guthaben. Mein Platz 1 dafür unter ${depotAnzahl} Depots ist ${NR_EINS.name}.`,
+    ],
+  },
+  {
+    // SEO118 R10: Wortlaut gedreht auf den Google-Vorschlag „ist forex trading haram“ (vorher „Ist Forex-Trading halal?“). Fundstelle Ep. 17 00:15:37.
+    frage: "Ist Forex-Trading haram?",
+    antwort: [
+      "Ja, nach verbreiteter Auffassung. Es werden keine Währungen übergeben, sondern Kursverhältnisse gehandelt, und rentabel wird das erst durch den Hebel, also ein Darlehen des Brokers.",
       "Dazu kommen Leerverkäufe, Termingeschäfte und CFDs, die jeweils eigene Probleme haben. Gelehrte, die sich damit befasst haben, beschreiben das gesamte Konstrukt als Wette, nicht als Handel.",
     ],
   },
@@ -170,7 +230,7 @@ const FRAGEN: Frage[] = [
     ],
   },
   {
-    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Warum ist der Hebel ein Problem?“ (steht als H2 schon da).
+    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Warum ist der Hebel ein Problem?“.
     // Fundstelle: Hourani Ep. 17, 00:16:02 („Das mit dem Hebel ist mit Einstimmigkeit der Gelehrten haram, den Hebel zu benutzen.“).
     frage: "Ist Traden mit Hebeln haram?",
     antwort: [
@@ -278,6 +338,12 @@ const SCHLUSS = {
   partner: true,
 };
 
+const IIFA_LINK = (
+  <a href={QUELLEN.iifa} rel="noopener">
+    Internationale Islamische Fiqh-Akademie
+  </a>
+);
+
 /* ------------------------------------------------------------------ */
 /* Seite                                                               */
 /* ------------------------------------------------------------------ */
@@ -303,9 +369,10 @@ const TradingForexCfd = () => (
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       <Fliesstext>
+        {/* SEO118 R10: Satz 2 nennt den Weg mit Namen aus den Daten (Elias SEO117-27: „ganz klar auf S-Broker führt“), Platz 1 aus topDrei(). */}
         <p data-antwort-zuerst="">
-          Ist Trading haram? Nach verbreiteter Auffassung ja, mit Hebel, CFDs, Leerverkäufen und Forex: Gelehrte nennen das eine Wette, keinen Handel. Echte Anteile ohne Hebel kaufst du im Depot, der {guenstigster.name} kostet{" "}
-          {pz(guenstigsterKosten)} im Jahr.
+          Ist Trading haram? Mit Hebel, CFDs, Leerverkäufen, Futures und Forex ja, Gelehrte nennen das eine Wette. Echte Aktien und ETFs ohne Hebel kaufst du
+          im Depot: Mein Platz 1 unter {depotAnzahl} Depots ist {NR_EINS.name}, ohne Zinsen aufs Guthaben.
         </p>
         <p>
           Es sieht aus wie Handel, funktioniert aber wie eine Wette. Welche Depots Aktien und ETFs ohne Hebel führen und ohne Zinsen aufs Guthaben nutzbar sind, zeigt dir der Vergleich:{" "}
@@ -332,8 +399,44 @@ const TradingForexCfd = () => (
             <li>
               <strong>Ein islamisches Konto streicht nur die Swap-Gebühr.</strong> Alles andere bleibt, wie es war.
             </li>
+            {/* SEO118 R10: Ep. 18 00:27:10 „ich sage nicht, dass es das Urteil von Glücksspiel hat“ (Aktienkauf). */}
+            <li>
+              <strong>Echte Aktien ohne Hebel zu kaufen ist nach Gelehrten kein Glücksspiel.</strong> Ob die einzelne Firma passt, ist eine eigene Frage.
+            </li>
           </ul>
+          <p>So ordnen sich die Fälle ein:</p>
         </Fliesstext>
+        {/*
+         * SEO118 R10: erste echte Tabelle direkt nach Kurz gesagt (Guide D50, D58, STATION Schritt 10), Etiketten nach STATION SEO48-04. Fundstelle je Zeile:
+         * wechsel Ep. 17 00:25:01 („ein von Hand zu Hand Geschäft.“); aktien Ep. 18 00:27:10; gold Ep. 15 00:58:04 („Handeln mit Gold ist erlaubt.“) und
+         * 01:02:15 bis 01:02:19 („von Hand zu Hand ohne Zeitverzögerung“); daytrading Ep. 18 00:26:26 („krasses Suchtverhalten, als ob sie ins Casino gehen“)
+         * und 00:27:10 („sehr, sehr fragwürdig“); hebel Ep. 17 00:16:02, Ep. 18 01:18:56, IIFA 63 First 7.1; cfd Ep. 17 00:18:13 bis 00:18:27; forex
+         * Ep. 17 00:15:37, IIFA 63 Third 2; futures Ep. 17 00:18:39, IIFA 63 Third 1; optionen Ep. 18 01:15:04, IIFA 63 Second 2 und 3; leerverkauf
+         * Ep. 17 00:18:36, Ep. 18 01:20:07, IIFA 63 First 7.2. Keine Blog-Links über dem ersten Anbieter-Kasten (Regelbuch, SEO54).
+         */}
+        <div className={TABELLE_KLASSE}>
+          <RuhigeTabelle
+            merkmalTitel="Fall"
+            beschriftung="Was beim Trading erlaubt ist und was wegfällt, mit Einordnung und Grund"
+            spalten={["Einordnung", "Warum"]}
+            zeilen={[
+              { schluessel: "wechsel", merkmal: "Geld wechseln im Urlaub oder bei der Bank", werte: ["klar erlaubt", "Ein Tausch von Hand zu Hand, beide Seiten sofort. Das ist Sarf."] },
+              { schluessel: "aktien", merkmal: "Aktien und Halal ETFs kaufen und halten", werte: ["geht mit Prüfung", "Du wirst Miteigentümer. Ob die einzelne Firma passt, wird gesondert geprüft."] },
+              { schluessel: "gold", merkmal: "Gold kaufen und verkaufen", werte: ["geht mit Prüfung", "Erlaubt, wenn beide Seiten sofort übergeben, von Hand zu Hand."] },
+              {
+                schluessel: "daytrading",
+                merkmal: "Daytrading mit echten Aktien, ohne Hebel",
+                werte: ["Gelehrte warnen", "Der Kauf selbst ist nach Gelehrten kein Glücksspiel, das Verhalten am Chart nennen sie aber sehr fragwürdig."],
+              },
+              { schluessel: "hebel", merkmal: "Hebel und Margin", werte: ["fällt weg", "Ein Darlehen des Brokers. Gelehrte nennen es einstimmig haram."] },
+              { schluessel: "cfd", merkmal: "CFDs und Hebelprodukte auf Aktien, Gold oder Krypto", werte: ["fällt weg", "Eine Wette auf die Kursdifferenz, gekauft wird nichts."] },
+              { schluessel: "forex", merkmal: "Forex-Trading", werte: ["fällt weg", "Gehandelt werden Kursverhältnisse mit Hebel, keine Währung wechselt den Besitzer."] },
+              { schluessel: "futures", merkmal: "Futures", werte: ["fällt weg", "Kauf auf später: Bei Geld fehlt die sofortige Übergabe."] },
+              { schluessel: "optionen", merkmal: "Optionen", werte: ["fällt weg", "Du kaufst nur ein Recht, keine Ware."] },
+              { schluessel: "leerverkauf", merkmal: "Leerverkauf, Wetten auf fallende Kurse", werte: ["fällt weg", "Du verkaufst Aktien, die dir nicht gehören."] },
+            ]}
+          />
+        </div>
       </section>
 
       <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-vorn" />
@@ -375,6 +478,17 @@ const TradingForexCfd = () => (
           </p>
           <p>Ein Vertrag, der einen Währungskauf in die Zukunft verschiebt, ist deshalb auch dann problematisch, wenn niemand einen Zins nennt.</p>
         </Fliesstext>
+        {/*
+         * SEO118 R10, H3 neu (Nebenwort „leerverkauf haram“). Fundstellen: Ep. 17 00:18:36 „ja, die Short-Sales sind haram“, Begründung „du leihst dir etwas und
+         * musst für das Leihen etwas zurückgeben“; Ep. 18 01:19:12 bis 01:20:07 (Wetten auf den Fall, „die eigentlichen Aktionäre haben alles verloren“,
+         * „einfach nur Glücksspiel“); IIFA 63 First 7.2.
+         */}
+        <H3 id={H.leerverkauf.id}>{H.leerverkauf.text}</H3>
+        <Fliesstext>
+          <p>Ja, nach Gelehrten. Beim Leerverkauf leihst du dir Aktien gegen eine Gebühr, verkaufst sie und hoffst, sie später billiger zurückzukaufen.</p>
+          <p>Du verkaufst also etwas, das dir nicht gehört. Auch die {IIFA_LINK} hält in ihrem Beschluss Nr. 63 fest: Eine Aktie, die du nicht besitzt, darfst du nicht verkaufen.</p>
+          <p>Gelehrte nennen die Wette auf fallende Kurse Glücksspiel. Du verdienst daran, dass die Aktie fällt und die eigentlichen Aktionäre verlieren.</p>
+        </Fliesstext>
       </section>
 
       <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
@@ -408,9 +522,10 @@ const TradingForexCfd = () => (
       </section>
 
       <section>
+        {/* SEO118 R10: H2 auf den Google-Vorschlag „ist hebel trading haram“ (vorher „Warum ist der Hebel ein Problem?“). Ep. 17 00:10:10, 00:16:02; IIFA 63 First 7.1. */}
         <H2 id={H.hebel.id}>{H.hebel.text}</H2>
         <Fliesstext>
-          <p>Weil der Hebel ein Kredit des Brokers ist. Er leiht dir Geld, damit du eine größere Position eröffnen kannst, als dein Guthaben hergibt.</p>
+          <p>Ja, Gelehrte nennen den Hebel einstimmig unzulässig. Der Hebel ist ein Kredit des Brokers: Er leiht dir Geld, damit du eine größere Position eröffnen kannst, als dein Guthaben hergibt.</p>
         </Fliesstext>
         <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
           <IlluHebel />
@@ -419,11 +534,11 @@ const TradingForexCfd = () => (
           </figcaption>
         </figure>
         <Fliesstext>
-          <p>Gelehrte beschreiben den Hebel als einstimmig unzulässig.</p>
           <p>
             Der Grund ist nicht die Größe der Position, sondern die Struktur: Der Broker gibt Geld und bekommt mehr zurück, in Form von Gebühren und Finanzierungskosten.
           </p>
           <p>Und ohne diesen Kredit wäre das ganze Geschäft für dich gar nicht rentabel. Ein Geschäft, das sich nur mit einem Kredit lohnt, ist kein Handel. Es ist ein Kredit mit Kursrisiko.</p>
+          <p>Auch die Fiqh-Akademie schließt aus, Aktien mit einem verzinsten Kredit des Brokers zu kaufen. Das nennt man Margin.</p>
           <p>
             Wie hoch der Hebel sein darf: Für Privatanleger in der EU gilt bei den großen Währungspaaren {QUELLEN.hebelGrenze}, bei volatileren Werten ist er niedriger. Das hat die{" "}
             <a href={QUELLEN.esma} rel="noopener">
@@ -445,6 +560,48 @@ const TradingForexCfd = () => (
           <p>
             Hebelprodukte auf Aktien, Gold oder Krypto sind dasselbe. Knock-outs, Optionsscheine, gehebelte ETPs und Perpetual Futures haben denselben Baukasten wie Forex. Der Basiswert ändert daran
             nichts.
+          </p>
+          {/* SEO118 R10: Krypto ohne Hebel gehört /blog/ist-bitcoin-halal (Nebenwort „ist krypto trading haram“ dort, funnel-landkarte Z. 111). */}
+          <p>
+            Ob Krypto ohne Hebel erlaubt ist, ist eine eigene Frage. Sie steht in <TL to="/blog/ist-bitcoin-halal">{beitragName("/blog/ist-bitcoin-halal")}</TL>.
+          </p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        {/*
+         * SEO118 R10, H2 neu (Google-Vorschlag „ist futures trading haram“). Fundstellen: Ep. 17 00:18:39 „die Futures sind haram“, Begründung „Geld
+         * Rieberware ist [Riba-Ware]. Das heißt, in Zukunft handelst du etwas, wo beides nicht übertragen wird“; Ep. 18 01:15:04 (Derivate einstimmig haram)
+         * und 01:15:26 (Future Sales: an einem bestimmten Tag eine bestimmte Ware zu einem bestimmten Preis kaufen); IIFA 63 Third 1.
+         */}
+        <H2 id={H.futures.id}>{H.futures.text}</H2>
+        <Fliesstext>
+          <p>Ja, nach Gelehrten. Mit einem Future legst du heute einen Preis fest und kaufst oder verkaufst erst an einem späteren Tag.</p>
+          <p>Bei Geld muss beides sofort übergeben werden. Beim Future wird beides in die Zukunft geschoben, deshalb fällt es weg.</p>
+          <p>Auch bei Rohstoffen hält die Fiqh-Akademie solche Verträge, bei denen Ware und Zahlung erst später kommen, im Kern nicht für erlaubt.</p>
+        </Fliesstext>
+        {/* SEO118 R10, H3 neu (Google-Vorschlag „halal optionen“). Ep. 18 01:15:04 („In Einstimmigkeit. Ich kenne keinen Gelehrten, der das erlaubt hat.“), 01:15:26 (Options); IIFA 63 Second 2 und 3. */}
+        <H3 id={H.optionen.id}>{H.optionen.text}</H3>
+        <Fliesstext>
+          <p>Ja, Gelehrte nennen Optionen einstimmig haram. Mit einer Option kaufst du nur das Recht, später zu kaufen oder zu verkaufen.</p>
+          <p>Eine Ware bekommst du dafür nicht. Die {IIFA_LINK} schreibt in Beschluss Nr. 63: Solche Verträge sind nicht erlaubt, und damit auch nicht der Handel mit ihnen.</p>
+        </Fliesstext>
+      </section>
+
+      <section>
+        {/*
+         * SEO118 R10, H2 neu (Google-Vorschläge „ist gold trading haram“, „ist gold traden haram“). Fundstellen: Ep. 15 00:58:04 „Handeln mit Gold ist erlaubt.“;
+         * 01:02:15 „sondern dann gilt nur noch das von Hand zu Hand.“ und 01:02:19 „Das heißt von Hand zu Hand ohne Zeitverzögerung.“ (Gold gegen Geld);
+         * 01:39:21 „diese Papiere nicht wirklich“, 01:39:50 bis 01:40:15 „Zertifikat fragen und schauen … wenn das halal ist, ist es okay.“ Gold-CFD fällt
+         * unter CFD (Ep. 17 00:18:13). Keine Anleitung zum Gold-Trading, nur Kauf; Brücke zum Edelmetall-Vergleich (Hauptsitzung SEO118).
+         */}
+        <H2 id={H.gold.id}>{H.gold.text}</H2>
+        <Fliesstext>
+          <p>Gold kaufen und verkaufen ist nach Gelehrten erlaubt, wenn beide Seiten sofort übergeben: du das Geld, der Händler das Gold. Das heißt von Hand zu Hand, ohne Aufschub.</p>
+          <p>Ein Gold-CFD oder Gold mit Hebel fällt dagegen weg, wie jeder andere CFD. Bei Goldpapieren frag vorher nach einem Shariah-Zertifikat.</p>
+          <p>
+            Wie das beim Online-Kauf geht, steht in <TL to="/blog/halal-gold-kaufen">{beitragName("/blog/halal-gold-kaufen")}</TL>. Wo du Gold ohne Hebel kaufst, siehst du unter{" "}
+            <TL to={EDELMETALLE}>{ANKER_VERGLEICH[EDELMETALLE]}</TL>.
           </p>
         </Fliesstext>
       </section>
@@ -534,75 +691,48 @@ const TradingForexCfd = () => (
       </section>
 
       <section>
+        {/*
+         * SEO118 R10: nur, was die Fundstellen tragen, kein eigenes Urteil zum Daytrading ohne Hebel (Hauptsitzung SEO118). Ep. 18 00:27:10 „ich sage nicht,
+         * dass es das Urteil von Glücksspiel hat, aber“ / „Aber die Art und Weise, wie die Menschen sich verhalten, ist sehr, sehr fragwürdig.“; 00:26:26
+         * „haben die so ein krasses Suchtverhalten, als ob sie ins Casino gehen.“
+         */}
         <H2 id={H.daytrading.id}>{H.daytrading.text}</H2>
         <Fliesstext>
           <p>
             Ohne Hebel und ohne Leerverkauf kaufst du echte Anteile, das bleibt ein Kauf. Daytrading ist das kurzfristige Kaufen und Verkaufen von Aktien.
           </p>
           <p>
-            Wer aber im Minutentakt handelt, tut es nicht mehr wegen der Firma, sondern wegen der Bewegung. Gelehrte bewerten das Verhalten kritisch, auch wenn das Geschäft selbst nicht das Urteil des
-            Glücksspiels bekommt.
+            Den Aktienkauf selbst nennen Gelehrte kein Glücksspiel. Sie warnen aber vor dem, was dabei mit vielen passiert: ein Suchtverhalten am Chart, als ginge man ins Casino.
           </p>
           <p>Mit Hebel oder Leerverkauf gilt dagegen alles, was oben steht: Dann ist es keine Frage des Tempos mehr.</p>
         </Fliesstext>
       </section>
 
       <section>
+        {/* SEO117 R1: „halal trading“ 30 (Landkarte 1c); SEO118 R10: als Zusatz in der H2 (Plan Box Nr. 2), Brücke zur Nr. 1 aus den Daten direkt vor Block 3. */}
         <H2 id={H.traden.id}>{H.traden.text}</H2>
         <Fliesstext>
           <p>Mit Hebel, CFDs, Leerverkäufen oder Forex gar nicht. Was bleibt, ist, echte Anteile ohne Hebel zu kaufen. Dafür brauchst du ein Depot.</p>
-          {/* SEO117 R1: „halal trading“ 30, „halal trading app“ 20 (Landkarte 1c, live 0 Mal). */}
-          <p>Halal Trading heißt also: echte Anteile ohne Hebel in einer App mit Depot kaufen. So ordnen sich die Fälle ein:</p>
+          <p>Halal Trading heißt also: echte Anteile ohne Hebel in einer App mit Depot kaufen.</p>
+          <p>
+            In meinem Vergleich von {depotAnzahl} Depots liegt dafür {NR_EINS.name} vorn, ohne Zinsen aufs Guthaben. Ein ETF-Sparplan geht dort ab {nrEinsSparplanAb}.
+          </p>
+          <p>
+            Ein Halal ETF wie der {guenstigster.name} kostet {pz(guenstigsterKosten)} im Jahr.
+          </p>
         </Fliesstext>
-        <div className={TABELLE_KLASSE}>
-          <RuhigeTabelle
-            merkmalTitel="Fall"
-            beschriftung="Was vom Trading-Verbot betroffen ist und was nicht, mit Einordnung und Grund"
-            spalten={["Einordnung", "Grund"]}
-            zeilen={[
-              {
-                schluessel: "wechsel",
-                merkmal: "Geld wechseln im Urlaub oder bei der Bank",
-                werte: ["erlaubt", "Ein Tausch von Hand zu Hand, beide Seiten sofort. Das ist Sarf und hat mit Trading nichts zu tun."],
-              },
-              {
-                schluessel: "aktien",
-                merkmal: "Aktien oder ETFs kaufen und halten",
-                werte: [
-                  "eigene Frage",
-                  <>
-                    Du wirst Miteigentümer an einem echten Geschäft. Ob die einzelne Firma in Ordnung ist, steht in <TL to="/blog/sind-aktien-haram">{beitragName("/blog/sind-aktien-haram")}</TL>.
-                  </>,
-                ],
-              },
-              {
-                schluessel: "daytrading",
-                merkmal: "Daytrading mit echten Aktien",
-                werte: ["fragwürdig", "Ohne Hebel bleibt es ein Kauf, Gelehrte bewerten das Verhalten aber kritisch."],
-              },
-              {
-                schluessel: "hebelprodukte",
-                merkmal: "Hebelprodukte auf Aktien, Gold oder Krypto",
-                werte: ["nein", "Knock-outs, Optionsscheine, gehebelte ETPs und Perpetual Futures haben denselben Baukasten wie Forex."],
-              },
-              {
-                schluessel: "leerverkauf",
-                merkmal: "Wetten auf fallende Kurse",
-                werte: ["nein", "Beim Leerverkauf verkaufst du etwas, das dir nicht gehört, und verdienst daran, dass es anderen schlechter geht. Gelehrte beurteilen das als besonders schwere Form der Wette."],
-              },
-              {
-                schluessel: "krypto",
-                merkmal: "Krypto kaufen und halten",
-                werte: [
-                  "eigene Frage",
-                  <>
-                    Das ist eine andere Debatte als das Trading damit. Sie steht in <TL to="/blog/ist-bitcoin-halal">{beitragName("/blog/ist-bitcoin-halal")}</TL>. Mit Hebel gilt dasselbe wie bei Forex.
-                  </>,
-                ],
-              },
-            ]}
-          />
-        </div>
+
+        <Base44Aufruf
+          form="eins"
+          titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
+          satz={`${nrEinsEtf.x} von ${nrEinsEtf.y} Halal-ETFs und Fonds, ohne Zinsen aufs Guthaben.`}
+          knopfText={`Zu ${NR_EINS.name}`}
+          ziel={NR_EINS.link!}
+          partner
+          logos={[NR_EINS_LOGO]}
+          stelle="text-nr1"
+        />
+
         <H3 id={H.besser.id}>{H.besser.text}</H3>
         <Fliesstext>
           <p>
@@ -631,17 +761,6 @@ const TradingForexCfd = () => (
           <p>Aufhören ist an der Stelle keine Niederlage, es ist der einzige Zug, der noch etwas rettet.</p>
         </Fliesstext>
       </section>
-
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${nrEinsEtf.x} von ${nrEinsEtf.y} Halal-ETFs und Fonds, ohne Zinsen aufs Guthaben.`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <PartnerHinweis />
 

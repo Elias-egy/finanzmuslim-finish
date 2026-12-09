@@ -397,7 +397,7 @@ const VergleichKrypto = () => (
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
       // SEO106 (Linkplan): Zubringer für Maysir und Trading, Sätze aus dem Beitragsregister (wissenBeitraege).
       { to: "/blog/maysir", name: beitragName("/blog/maysir"), text: "Sieh, wo Investieren zur Wette wird." },
-      { to: "/blog/trading-forex-cfd", name: beitragName("/blog/trading-forex-cfd"), text: "Sieh, warum Hebel, Swap und Short kein Handel sind." },
+      { to: "/blog/ist-trading-haram", name: beitragName("/blog/ist-trading-haram"), text: "Sieh, warum Hebel, Swap und Short kein Handel sind." },
     ]}
     schluss="Diese Seite ist keine Anlageberatung und keine Empfehlung für eine bestimmte Börse. Kryptowährungen schwanken stark, ein Totalverlust ist möglich."
   />

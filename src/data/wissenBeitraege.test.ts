@@ -120,14 +120,15 @@ describe("Blog-Register", () => {
     // SEO117 Runde 4 (08.12.2026): sichtbarer Inhalt geändert (Titel, Fragen, Nebenwörter, Rechnerlinks, Brücken), Datum 8. Dezember 2026.
     "auto-kaufen-ohne-zinsen": "9. Dezember 2026",
     "erbe": "9. Dezember 2026",
-    "girokonto-ohne-zinsen": "8. Dezember 2026",
+    // SEO118 Runde 10 (09.12.2026): Frage „Sind Bankkonten halal?“, Sparkonto, Weg nach Österreich.
+    "girokonto-ohne-zinsen": "9. Dezember 2026",
     "ist-leasing-haram": "9. Dezember 2026",
     "kreditkarte-halal": "9. Dezember 2026",
     "maysir": "9. Dezember 2026",
     "ratenzahlung-haram": "8. Dezember 2026",
     "sind-aktien-halal": "9. Dezember 2026",
     "sukuk": "9. Dezember 2026",
-    "trading-forex-cfd": "8. Dezember 2026",
+    "trading-forex-cfd": "9. Dezember 2026",
     "zinsen-im-islam": "9. Dezember 2026",
     // SEO117 Runde 5 (08.12.2026): Brücke zum Girokonto auf Versicherungen.
     "ist-versicherung-haram": "8. Dezember 2026",

@@ -114,8 +114,8 @@ const HAUS: Record<string, Eintrag> = {
   monese: gut(`Monese zahlt keine Zinsen auf dein Guthaben. ${NICHTS}`),
   "kt-bank": {
     ...dreiKategorien(gut(`Bei der KT Bank gibt es keine Zinsen. ${NICHTS}`)),
-    // VG3 KT Bank (23.11.2026): Antrag Geschäftskonto Nr. 5, wörtlich „Die Kontoführung erfolgt unverzinslich.“
-    geschaeftskonto: gut(`Die KT Bank führt das Geschäftskonto laut Antrag unverzinslich. ${NICHTS}`),
+    // VG3 KT Bank (23.11.2026): Beleg ist der Antrag Geschäftskonto Nr. 5, wörtlich „Die Kontoführung erfolgt unverzinslich.“ Im Satz steht die Tatsache ohne „laut“ (Elias SEO113-01, SEO118 R10).
+    geschaeftskonto: gut(`Die KT Bank führt das Geschäftskonto unverzinslich. ${NICHTS}`),
   },
   "psd-nuernberg": ohneZins("Girokonto"),
   umweltbank: ohneZins("Girokonto"),

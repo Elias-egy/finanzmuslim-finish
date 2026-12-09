@@ -31,6 +31,9 @@ const QUELLEN_LISTE = quellenVon("gharar");
  * Nacharbeit nach P2c: Die alte Fassung (c9296714) ist das Maß. Zurück sind die Beispiele der Überlieferung (Fisch, ungeborenes Tier, Steinwurf, Wassermelone),
  * „Verboten ist nicht das Risiko“, die vier Prüffragen und die Pflichtversicherung. Hourani Ep. 01, 18, 19; Begleitdatei docs/blog/pruefer-seo106/gharar.txt.belege.md.
  * Neu und so gelassen, weil genauer als alt: Derivate (Hourani Ep. 18) mit dem Zusatz, dass er den Grund Gharar dort nicht nennt.
+ * SEO118 R10 (D36, Plan data/seo/seo118/trading-halal-pruefung.md Schritt 6): Die H2 „Was sagt ein Gelehrter zu Optionen, Futures und CFDs?“ ist in die FAQ
+ * „Sind Optionen und CFDs wegen Gharar verboten?“ eingegangen (Sätze unverändert), die Fragen „Ist Futures-Trading haram?“ und „Sind Optionen haram?“
+ * stehen als Überschrift nur auf /blog/ist-trading-haram.
  */
 
 const PFAD = "/blog/gharar";
@@ -80,7 +83,6 @@ const H = {
   erkennen: { id: "unbekanntes-erkennen", text: "Woran erkennst du, was in einem Vertrag unbekannt ist?" },
   pruefen: { id: "vier-fragen", text: "Welche vier Fragen helfen bei jedem Vertrag?" },
   ausnahme: { id: "ausnahme", text: "Wann kann ein Gharar-Vertrag erlaubt werden?" },
-  derivate: { id: "optionen-futures", text: "Was sagt ein Gelehrter zu Optionen, Futures und CFDs?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Gharar" },
 } as const;
 
@@ -94,7 +96,6 @@ const INHALT: InhaltEintrag[] = [
   { id: H.erkennen.id, titel: H.erkennen.text },
   { id: H.pruefen.id, titel: H.pruefen.text },
   { id: H.ausnahme.id, titel: H.ausnahme.text },
-  { id: H.derivate.id, titel: H.derivate.text },
   { id: H.fragen.id, titel: H.fragen.text },
 ];
 
@@ -185,8 +186,10 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Nach verbreiteter Auffassung ja, häufig kommt der Glücksspielcharakter hinzu.",
       "Ein Gelehrter nennt Derivate wie Futures, Options und Swaps haram, in Einstimmigkeit; den Grund Gharar nennt er an dieser Stelle nicht.",
+      // SEO118 R10: Satz aus der früheren H2 „Was sagt ein Gelehrter zu Optionen, Futures und CFDs?“ (Hourani Ep. 18 01:14:51, Derivate mit Bezugswert).
+      "Derivate haben keinen eigenen Wert, sondern beziehen sich in ihrem Wert auf etwas anderes.",
       <>
-        Mehr dazu steht unter <TL to="/blog/trading-forex-cfd">{beitragName("/blog/trading-forex-cfd")}</TL>
+        Was er zu Forex und CFDs sagt, steht unter <TL to="/blog/ist-trading-haram">{beitragName("/blog/ist-trading-haram")}</TL>
       </>,
     ],
   },
@@ -414,17 +417,6 @@ const Gharar = () => (
           <p>Ob du in einer Dringlichkeit oder Notwendigkeit bist, kann nur ein Gelehrter einschätzen. Er rät, das mit einem Gelehrten zu besprechen.</p>
           <p>
             Zu Riba lies <TL to="/blog/zinsen-im-islam">Zinsen im Islam</TL>.
-          </p>
-        </Fliesstext>
-      </section>
-
-      <section>
-        <H2 id={H.derivate.id}>{H.derivate.text}</H2>
-        <Fliesstext>
-          <p>Derivate nennen Gelehrte haram, nach der Gelehrtenquelle unten einstimmig.</p>
-          <p>Derivate haben keinen eigenen Wert, sondern beziehen sich in ihrem Wert auf etwas anderes. Beispiele sind Futures, Options und Swaps.</p>
-          <p>
-            Ob er den Grund in Gharar sieht, sagt er an dieser Stelle nicht. Was er zu Forex und CFDs sagt, steht unter <TL to="/blog/trading-forex-cfd">Ist Trading haram?</TL>
           </p>
         </Fliesstext>
       </section>

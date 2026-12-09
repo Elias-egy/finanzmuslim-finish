@@ -73,7 +73,8 @@ export const Layout = ({ children }: { children: ReactNode }) => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SiteHeader />
-      <main className={istFreebieSeite(pathname) ? "freebie-weiss flex-1" : "flex-1"}>{children}</main>
+      {/* SEO118 R10 C1: genau ein <main> je Seite. Die Seite bringt ihr eigenes mit (VergleichsSeite, BeitragSeite, Index, ...), darum hier ein div. */}
+      <div className={istFreebieSeite(pathname) ? "freebie-weiss flex-1" : "flex-1"}>{children}</div>
       <SiteFooter />
     </div>
   );

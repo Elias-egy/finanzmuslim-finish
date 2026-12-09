@@ -124,7 +124,7 @@ describe("/blog/ist-bitcoin-halal", () => {
         "/vergleich/depot",
         "/vergleich/krypto",
         "/zakat-rechner",
-        "/blog/trading-forex-cfd",
+        "/blog/ist-trading-haram",
         "/blog/maysir",
         "/blog/sind-aktien-haram",
         "/blog/zakat-auf-aktien-etf-krypto",
@@ -136,7 +136,7 @@ describe("/blog/ist-bitcoin-halal", () => {
     expect(krypto.length).toBe(2);
     expect(krypto.every((a) => nb(a.textContent) === "Krypto Börsen Vergleich")).toBe(true);
     expect(nb(c.querySelector('a[href="/zakat-rechner"]')!.textContent)).toBe("Zakat Rechner");
-    expect(nb(c.querySelector('a[href="/blog/trading-forex-cfd"]')!.textContent)).toBe("Ist Trading haram? Daytrading, Forex und CFDs");
+    expect(nb(c.querySelector('a[href="/blog/ist-trading-haram"]')!.textContent)).toBe("Ist Trading haram? Daytrading, Forex und CFDs");
   });
 
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {

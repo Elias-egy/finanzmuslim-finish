@@ -5,6 +5,7 @@ import HalalInvestieren, { DATEN_AUSSAGEN, ETFS, META, TITEL, TITLE_TAG } from "
 import { nbsp, pruefeAufrufe, pruefeBilderUndLinks, pruefeKopf, pruefeText } from "./musterPruefung";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { beitragName } from "@/data/wissenBeitraege";
+import { ANKER_OESTERREICH, ANKER_VERGLEICH } from "@/data/ankertexte";
 import { pruefeAntwortZuerst } from "./wissenPruefung";
 
 /** SEO103 Nacht: Muster „Kompletter Guide“ D7 nach ENDSYSTEM.md 2.5 Vorlage 1. */
@@ -108,5 +109,12 @@ describe("/blog/halal-investieren", () => {
     expect(erster).toContain("Du legst dein Geld in einem Depot ohne Zinsen in geprüfte Anlagen wie einen Halal ETF ab 0,30 % im Jahr an.");
     expect([...c.querySelectorAll("h2")].map((h) => h.textContent).some((h) => /islamkonform investieren/.test(h ?? ""))).toBe(true);
     expect(c.querySelector('a[href="/blog/halal-aktien"]')!.textContent).toBe(beitragName("/blog/halal-aktien"));
+  });
+
+  // SEO118 R10 B5: Gold-ETC-Satz führt in den Edelmetalle-Vergleich, der Depot-Abschnitt nach Österreich, Linktexte gleich Seitenname
+  it("SEO118 R10 B5: Links in den Edelmetalle-Vergleich und in den Depot-Vergleich Österreich", () => {
+    const c = zeige();
+    expect(c.querySelector('a[href="/vergleich/edelmetalle"]')!.textContent).toBe(ANKER_VERGLEICH["/vergleich/edelmetalle"]);
+    expect(c.querySelector('a[href="/at/vergleich/depot"]')!.textContent).toBe(ANKER_OESTERREICH["/at/vergleich/depot"]);
   });
 });

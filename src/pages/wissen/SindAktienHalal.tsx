@@ -53,7 +53,9 @@ const QUELLEN_LISTE = quellenVon("sind-aktien-haram");
  * (titel.tsv: „so lassen“, Regelbuch seo-und-blog: „Elias' eigener Titel“); der Title-Tag trägt das Jahr nicht (Regel 4, Guide: Title-Tag ohne Jahr).
  * Die Aussagen zu halal und haram stehen wortgleich wie im alten Beitrag; ihre Belege (Hourani Ep. 17 und 18, Verkaufsprospekt Comgest) stehen in
  * docs/blog/pruefer-seo106/sind-aktien-haram.txt.belege.md, ältere in docs/blog/pruefer-seo62/. Firmenlogos und Beispiele sind kein Urteil über Firmen.
- * Kein Abschnitt trägt „Ist Trading haram?“ als Überschrift: Das Wort gehört /blog/trading-forex-cfd (Bauliste L27).
+ * Kein Abschnitt trägt „Ist Trading haram?“ als Überschrift: Das Wort gehört /blog/ist-trading-haram (Bauliste L27). Seit SEO118 R10 (D36, Plan
+ * data/seo/seo118/trading-halal-pruefung.md Schritt 6) auch keine Trading-Frage mehr als H2 oder FAQ: H2 „Ist Aktienhandel haram?“ (Nebenwort „aktienhandel
+ * haram“ dieser Seite) statt „Welche Arten von Trading fallen weg?“, die FAQ „Sind Hebel, CFDs und Forex haram?“ ist weg (ihr Inhalt steht im Abschnitt mit Link).
  */
 
 const PFAD = "/blog/sind-aktien-haram";
@@ -188,7 +190,7 @@ const H = {
   etf: { id: "halal-etf", text: "Halal ETF" },
   app: { id: "pruef-app", text: "Prüf-App" },
   vergleich: { id: "etf-oder-aktie", text: "Halal ETF oder einzelne Aktie?" },
-  trading: { id: "trading", text: "Welche Arten von Trading fallen weg?" },
+  trading: { id: "trading", text: "Ist Aktienhandel haram?" },
   depot: { id: "depot", text: "Welches Depot passt für Halal ETFs und einzelne Aktien?" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Aktien im Islam" },
 } as const;
@@ -227,15 +229,6 @@ const FRAGEN: Frage[] = [
     antwort: [
       "Nein, wenn das Geschäft der Firma halal ist und sie nach den Grenzen der AAOIFI wenig mit Zinsen macht.",
       "Die meisten Gelehrten sind bei Zinsen strenger. Am einfachsten geht das mit einem zertifizierten Halal ETF.",
-    ],
-  },
-  {
-    frage: "Sind Hebel, CFDs und Forex haram?",
-    antwort: [
-      "Hebel, CFDs, Optionen, Futures, Leerverkäufe und Forex sind haram. Kaufst du echte Aktien, gelten dieselben Regeln wie bei jeder Aktie.",
-      <>
-        Mehr dazu steht unter <TL to="/blog/trading-forex-cfd">{beitragName("/blog/trading-forex-cfd")}</TL>.
-      </>,
     ],
   },
   {
@@ -654,7 +647,7 @@ const SindAktienHalal = () => {
           <Fliesstext>
             <p>
               Haram wird es, wenn du nichts besitzt und nur auf den Preis wettest. Genau das passiert beim Trading mit CFDs und Optionen. Beim Hebel kommt ein Darlehen mit Zins dazu.
-              Mehr dazu steht weiter unten bei <a href={`#${H.trading.id}`}>Trading</a>.
+              Mehr dazu steht weiter unten bei <a href={`#${H.trading.id}`}>Aktienhandel</a>.
             </p>
             <p>
               <strong>Nicht die Aktie ist das Problem, sondern was die Firma macht.</strong>
@@ -823,7 +816,8 @@ const SindAktienHalal = () => {
               </li>
             </ul>
             <p>
-              Bei Derivaten und beim Hebel sind sich die Gelehrten einig: Das ist haram. Mehr dazu: <TL to="/blog/trading-forex-cfd">{beitragName("/blog/trading-forex-cfd")}</TL>.
+              Hebel, CFDs, Optionen, Futures, Leerverkäufe und Forex sind haram, bei Derivaten und beim Hebel sind sich die Gelehrten einig. Mehr dazu:{" "}
+              <TL to="/blog/ist-trading-haram">{beitragName("/blog/ist-trading-haram")}</TL>.
             </p>
           </Fliesstext>
         </section>

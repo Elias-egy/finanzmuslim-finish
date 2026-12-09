@@ -247,7 +247,9 @@ export const giroFragen = (): Array<{ frage: string; antwort: string }> => {
   });
   f.push({
     frage: "Was ist ein halal Girokonto?",
-    antwort: `Ein Girokonto ist nicht von sich aus ein halal Konto oder halal Bankkonto. Es zählt, ob dein Guthaben ohne Zinsen liegt, ob dir kein Dispo ab Start eingeräumt wird und ob die Karte ohne Kredit kommt. Von den ${giroAnzahl} Konten in unserem Vergleich kannst du ${giroOhneZinsen} ohne Zinsen nutzen.`,
+    /* SEO118 Runde 10, A4b: einmal „Konto für Muslime“ (Elias SEO117-14: „dominieren für muslime/halal überall egal welche schreibweise“, Landkarte Abschnitt 6
+       Punkt 1). Nicht mehr: jede weitere Variante wäre Stopfen (SEO117-10). */
+    antwort: `Ein Girokonto ist nicht von sich aus ein halal Konto oder halal Bankkonto. Es zählt, ob dein Guthaben ohne Zinsen liegt, ob dir kein Dispo ab Start eingeräumt wird und ob die Karte ohne Kredit kommt. Genau darauf achtest du, wenn du ein Konto für Muslime suchst. Von den ${giroAnzahl} Konten in unserem Vergleich kannst du ${giroOhneZinsen} ohne Zinsen nutzen.`,
   });
   /* VG22 (SEO99, vg22/seo-vergleiche.md 2.3): „Welches Bankkonto ist halal?“ und „Gibt es ein islamisches Girokonto in Deutschland?“. Antworten nur aus den
      Vergleichsdaten, kein eigenes Halal-Urteil. KT Bank so, wie das Repo sie beschreibt: ihre eigene Aussage über sich (wörtlich wie im Abschnitt

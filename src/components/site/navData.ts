@@ -15,7 +15,7 @@ export const navGroups: NavGroup[] = [
           { label: "Zinsen im Islam", to: "/blog/zinsen-im-islam" },
           { label: "Was ist Gharar", to: "/blog/gharar" },
           { label: "Sportwetten haram?", to: "/blog/maysir" },
-          { label: "Ist Trading haram?", to: "/blog/trading-forex-cfd" },
+          { label: "Ist Trading haram?", to: "/blog/ist-trading-haram" },
           { label: "Halal Starter Guide", to: "/guide" },
           { label: "Die häufigsten Fehler beim halal investieren", to: "/blog/haeufige-fehler" },
         ],

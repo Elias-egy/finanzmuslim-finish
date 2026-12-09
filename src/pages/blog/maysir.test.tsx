@@ -119,7 +119,7 @@ describe("/blog/maysir", () => {
 
   it("Links: Money Page, Gharar, Trading, Aktien und Versicherungen, nur Adressen, die es gibt", () => {
     const c = zeige();
-    pruefeLinks(c, { pflicht: ["/vergleich/depot", "/blog/gharar", "/blog/trading-forex-cfd", "/blog/sind-aktien-haram", "/blog/sind-versicherungen-haram"], geschwisterMin: 4 });
+    pruefeLinks(c, { pflicht: ["/vergleich/depot", "/blog/gharar", "/blog/ist-trading-haram", "/blog/sind-aktien-haram", "/blog/sind-versicherungen-haram"], geschwisterMin: 4 });
   });
 
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {

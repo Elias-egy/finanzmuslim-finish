@@ -232,17 +232,44 @@ export const depotFragen = (): Array<{ frage: string; antwort: string }> => {
     const q = a.quellen?.zinsfreiAbStart;
     const preis =
       a.werte.zinsfreiAbStart === "gut" && q && /preisuebersicht/.test(q.url) && /0,00 ?%/.test(q.hinweis)
-        ? `Laut Preisübersicht von ${name} liegt der Zins auf dem Euro-Guthaben bei 0,00 %.`
+        ? `${name} kannst du ohne Zinsen nutzen: Der Zins auf dem Euro-Guthaben liegt bei 0,00 %.`
         : "";
     // Der erste Satz des Zinshinweises sagt dasselbe wie die Preisübersicht, es bleibt der Rest (das KontoPlus).
     const zinsRest = zinsHinweis("depot", a);
+    /* SEO118 Runde 10: Antwort im ersten Satz (wie die drei Fragen unten) und ohne „Laut Preisübersicht von …“ (Elias SEO113-01: kein „laut
+       Anbieter“, auch nicht versteckt; der Beleg steht in quellen.zinsfreiAbStart). */
     f.push({
       frage: `Ist ${name} halal?`,
       antwort: [
-        DEPOT_HALAL_SATZ,
-        halalSatz(a, `Bei ${name}`),
         preis,
         preis && zinsRest ? zinsRest.split(". ").slice(1).join(". ") : zinsRest,
+        DEPOT_HALAL_SATZ,
+        halalSatz(a, `Bei ${name}`),
+      ]
+        .filter(Boolean)
+        .join(" "),
+    });
+  }
+  /* SEO118 Runde 10, A1: Marke plus halal für die Depots auf Platz 3 bis 5 (Elias SEO117-14: „dominieren für muslime/halal überall egal welche
+     schreibweise“, Vault raw/2026-12-08-elias-seo117-14-*; memory seo-kaufnaehe-vor-suchzahl: Marke plus halal ist kaufbereit; Karte
+     vergleich-depot.seo.json Nebenwort „scalable capital halal“, FAQ). „smartbroker halal“ und „traders place halal“ stehen auf keiner Karte,
+     „Ist Scalable Capital halal?“ stand nur auf dem zurückgestellten Versus-Beitrag (nie live, App.tsx SEO106 B7): kein Doppel.
+     Antwort im ersten Satz nur aus den Feldern des Datensatzes: „ohne Zinsen nutzbar“ (zinsfreiAbStart „gut“ mit Quelle der Zeile), was du nicht
+     eröffnest (zinsHinweis), Halal-Anlagen n von y, Platz k von N. Kein eigenes Halal-Urteil: der zweite Satz ist DEPOT_HALAL_SATZ (Hourani, oben).
+     flatex nie (financeAds-Auflagen, flatexHinweise.test: keine Frage „Ist flatex halal?“); ohne „gut“ keine Frage. Kein PRIME+-Satz zu Scalable
+     (Prüfung Runde 6a: Elias SEO42 „Nur Scalable Prime und sowas. Das macht alles gar keinen Sinn“). */
+  for (const id of ["smartbroker-plus-depot", "scalable-capital-free-broker", "traders-place-depot"]) {
+    const platz = depotReihe.findIndex((x) => x.id === id);
+    const a = depotReihe[platz];
+    if (!a || istFlatexDepot(a.id) || a.werte.zinsfreiAbStart !== "gut" || !a.quellen?.zinsfreiAbStart) continue;
+    f.push({
+      frage: `Ist ${a.name} halal?`,
+      antwort: [
+        `${a.name} kannst du ohne Zinsen nutzen. ${zinsHinweis("depot", a) ?? ""}`.trim(),
+        DEPOT_HALAL_SATZ,
+        halalSatz(a, `Bei ${a.name}`),
+        kreditSache(a) ?? "",
+        `In unserem Depot-Vergleich steht ${a.name} auf Platz ${platz + 1} von ${depotReihe.length}.`,
       ]
         .filter(Boolean)
         .join(" "),

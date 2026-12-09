@@ -43,6 +43,7 @@ import {
   giroReihe,
   istNull,
   nennen,
+  artikel,
   hatGirocard,
   platzVon,
   tabellenZeile,
@@ -101,6 +102,13 @@ export const BAFIN_KT_QUELLE = "https://portal.mvp.bafin.de/database/InstInfo/in
 export const KT_EINLAGEN_QUELLE = "https://www.kt-bank.de/privatkunden/sparen/";
 export const EDB_QUELLE = "https://www.edb-banken.de/";
 export const KT_UEBER_QUELLE = "https://www.kt-bank.de/ueber-uns/";
+/**
+ * SEO118 R10 B2c (bauliste-runde10.md; wettbewerb-runde3.md 8.4; suchen-runde2.md Muster 5: Gemini nennt „App Insha eingestellt“). Primärquelle, per curl gelesen am 09.12.2026:
+ * getinsha.com „Unfortunately, getinsha had to be discontinued as of December 31, 2023. Your account and card were terminated on this date.“; „Solaris maintained your getinsha
+ * account and issued the debit cards“; „You will not lose your funds, and can submit a withdrawal request to our Solaris Help Center“. Google-Vorschläge 09.12.2026: „insha bank“,
+ * „insha bank konto eröffnen“, „insha bank app“ (Leute suchen das Konto noch). Insha heißt hier nie „islamische Bank“ (Elias SEO100-06).
+ */
+export const INSHA_QUELLE = "https://www.getinsha.com/";
 const KT_PLATZ = platzVon(KT_ID);
 /** Halal-Extra der KT Bank, erklärt wie Elias es sagt (VW1-01), aus bankZeilen.ts. */
 const KT_EXTRA = ktExtraSaetze(KT_PLATZ, giroAnzahl);
@@ -178,8 +186,8 @@ export const TITEL = "Islamische Bank Deutschland 2026: Muss es wirklich die KT 
 export const TITLE_TAG = "Islamische Bank Deutschland 2026: Muss es die KT Bank sein?";
 export const META = `Islamische Bank Deutschland: Es gibt nur die KT Bank. Was sie islamisch macht, was ihr im Alltag fehlt und welche Girokonten ohne Zinsen und ohne Dispo gehen.`;
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-/** SEO116 Hebel 3 (08.12.2026): neue Abschnitte zu Islamic Banking, islamischem Kredit und der Alternative zur KT Bank, darum neues Datum. */
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+/** SEO116 Hebel 3 (08.12.2026): neue Abschnitte zu Islamic Banking, islamischem Kredit und der Alternative zur KT Bank. SEO118 R10 B2 (09.12.2026): Frage „beste Bank für Muslime“, Insha. */
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 /** Stand der Vergleichsdaten in den Tabellen (Daten zuletzt am 06.12.2026 gesammelt, am 07.12.2026 nicht neu erhoben); AKTUALISIERT ist das Datum der Textänderung. */
 const DATEN_STAND = "06.12.2026";
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
@@ -206,6 +214,8 @@ export const H = {
   reicht: { id: "wenn-die-kt-bank-nicht-reicht", text: "Was, wenn die KT Bank nicht reicht?" },
   /** „KT Bank Alternative“ (Hebel 3): eigene Frage mit dem Weg in den Girokonto-Vergleich, als H3 unter „Was, wenn die KT Bank nicht reicht?“. */
   alternative: { id: "alternative-zur-kt-bank", text: "Welche Alternative gibt es zur KT Bank?" },
+  /** SEO118 R10 B2c: Insha mit Datum des Endes (INSHA_QUELLE). */
+  insha: { id: "insha-eingestellt", text: "Insha eingestellt: welches Girokonto jetzt?" },
   noris: { id: "norisbank", text: "Norisbank" },
   fragen: { id: "haeufige-fragen", text: "Häufige Fragen zur islamischen Bank" },
 } as const;
@@ -224,6 +234,7 @@ const INHALT: InhaltEintrag[] = [
   { id: H.muss.id, titel: H.muss.text },
   { id: H.reicht.id, titel: H.reicht.text },
   { id: H.alternative.id, titel: H.alternative.text, tief: true },
+  { id: H.insha.id, titel: H.insha.text, tief: true },
   { id: H.fragen.id, titel: H.fragen.text },
 ];
 
@@ -394,7 +405,8 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Gibt es in Deutschland eine islamische Bank?",
     antwort: [
-      "Ja, eine: die KT Bank AG in Frankfurt am Main. Sie schreibt über sich, sie sei die erste und einzige Bank in Deutschland mit islamkonformem Geschäftsmodell. Weitere islamische Banken in Deutschland gibt es danach nicht.",
+      // SEO118 R10 B2b: „islamische banken deutschland“ (140, Karte FAQ) wortgleich im ersten Satz; der alte dritte Satz („Weitere islamische Banken in Deutschland …“) ist darin aufgegangen.
+      "Ja, eine: Wer islamische Banken in Deutschland sucht, findet nur die KT Bank AG in Frankfurt am Main. Sie schreibt über sich, sie sei die erste und einzige Bank in Deutschland mit islamkonformem Geschäftsmodell.",
       "Eine muslimische Bank nur für Muslime ist sie nicht: Die KT Bank schreibt, sie sei offen für alle Kunden, unabhängig von Nationalität oder Religionszugehörigkeit.",
     ],
   },
@@ -402,6 +414,21 @@ export const FRAGEN: Frage[] = [
     frage: "Welche Bank ist halal in Deutschland?",
     antwort:
       "Suchst du eine Halal Bank, zeige ich dir hier, was der Anbieter zu Zinsen und Dispo sagt, jeweils mit Quelle und Stand. Eine islamische Bank ist in Deutschland nur die KT Bank.",
+  },
+  /*
+   * SEO118 R10 B2a (bauliste-runde10.md; suchen-runde2.md Muster 4: Google Platz 5 bei „beste bank für muslime“): die Frage im Wortlaut der Suche, die Antwort sagt kein
+   * eigenes „die beste“, sondern nennt die eine islamische Bank und Platz 1 des Girokonto-Vergleichs aus den Daten (Regelbuch woerter-und-ton, Nie: „auch bei den besten nur zum
+   * Vergleich schicken“). Normale Banken heißen nie „islamische Bank“ (nurEineIslamischeBank.test.ts).
+   */
+  {
+    frage: "Welche ist die beste Bank für Muslime?",
+    antwort: [
+      `Die einzige islamische Bank in Deutschland ist die KT Bank. Fürs Alltagskonto liegt in meinem Girokonto-Vergleich ${artikel(NR_EINS.name)} vorn${NR_EINS_ZINS_UND_DISPO ? ", ohne Guthabenzinsen und ohne Dispo ab Start" : ""}.`,
+      ...(KT_MEHR.length ? [`Welche zu dir passt, hängt an deinem Alltag: ${KT_MEHR.join(" und ")} ${KT_MEHR.length > 1 ? "gehen" : "geht"} bei der KT Bank nicht.`] : []),
+      <>
+        Alle {giroAnzahl} Girokonten nebeneinander: <TL to={GIRO}>{ANKER_GIRO}</TL>.
+      </>,
+    ],
   },
   {
     frage: "Kann ich die KT Bank als Hauptkonto nutzen?",
@@ -865,6 +892,18 @@ const IslamischeBankDeutschland = () => (
           />
         ))}
         <Base44SatzAufruf frage={`Willst du alle ${giroAnzahl} Girokonten nebeneinander sehen?`} linkText={ANKER_GIRO} ziel={GIRO} stelle="text-mitte" />
+        {/* SEO118 R10 B2c: Ende von Insha mit Datum aus der Primärquelle (INSHA_QUELLE), danach Block 3 mit Platz 1. Kein „laut“, der Link trägt die Quelle. */}
+        <H3 id={H.insha.id}>{H.insha.text}</H3>
+        <Fliesstext>
+          <p>
+            Die Banking-App Insha gibt es nicht mehr: {extern(INSHA_QUELLE, "Am 31. Dezember 2023 wurden Konto und Karte gekündigt")}. Geführt hat die Konten die Solaris SE. Liegt dort
+            noch Geld, holst du es über ihr Hilfe-Center zurück.
+          </p>
+          <p>
+            Ohne Guthabenzinsen und ohne Dispo ab Start laufen {OHNE_ZINS_NORMAL} der {giroAnzahl} Girokonten in meinem Vergleich
+            {NR_EINS_ZINS_UND_DISPO ? `, vorn liegt ${artikel(NR_EINS.name)}` : ""}.
+          </p>
+        </Fliesstext>
       </section>
 
       {/* Block 3: Platz 1 direkt zum Partner; danach kein Aufruf mehr. */}

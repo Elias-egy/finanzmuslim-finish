@@ -67,7 +67,6 @@ describe("/blog/gharar", () => {
         "Woran erkennst du, was in einem Vertrag unbekannt ist?",
         "Welche vier Fragen helfen bei jedem Vertrag?",
         "Wann kann ein Gharar-Vertrag erlaubt werden?",
-        "Was sagt ein Gelehrter zu Optionen, Futures und CFDs?",
         "Häufige Fragen zu Gharar",
       ],
       fragenWoertlich: ["Was ist Gharar?"],
@@ -99,7 +98,7 @@ describe("/blog/gharar", () => {
   it("Links: Money Page, Maysir, Zinsen, Versicherungen, Trading, nur Adressen, die es gibt", () => {
     const c = zeige();
     pruefeLinks(c, {
-      pflicht: ["/vergleich/depot", "/blog/maysir", "/blog/zinsen-im-islam", "/blog/sind-versicherungen-haram", "/blog/trading-forex-cfd"],
+      pflicht: ["/vergleich/depot", "/blog/maysir", "/blog/zinsen-im-islam", "/blog/sind-versicherungen-haram", "/blog/ist-trading-haram"],
       geschwisterMin: 4,
     });
   });

@@ -87,6 +87,9 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Guthabenzins 0,00 Prozent im Jahr beim Depot der flatex Bank", quelle: "Formular der flatex Bank zu den Zinsen", url: "https://konto.flatex.de/formularcenter_bank/public/1300100.pdf", stand: "20.09.2026" },
     { aussage: "Guthabenzins 0 Prozent auf den Verrechnungskonten bei Scalable Capital", quelle: "Zinsübersicht von Scalable Capital", url: "https://de.scalable.capital/zinsuebersicht", stand: "28.09.2026" },
     { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },
+    /* SEO118 R10 B1: Frage zum Girokonto; Wortlaut „Eingeräumte Kontoüberziehung: Dienst nicht verfügbar / Geduldete Kontoüberziehung: Dienst nicht verfügbar“ und
+       „Ausgabe einer Debitkarte“ (vergleichKorrekturenDaten.ts, gelesen 23.09. und 27.09.2026). */
+    { aussage: "Beim Girokonto von Trade Republic gibt es keine eingeräumte und keine geduldete Überziehung", quelle: "Entgeltinformation zum Girokonto von Trade Republic", url: "https://assets.traderepublic.com/assets/files/FeeInformation_PaymentAccount_de.pdf", stand: "27.09.2026" },
   ],
   "trade-republic-alternative": [
     { aussage: "Welche Halal ETFs, Fonds und Sukuk bei Trade Republic kaufbar sind und welche fehlen", quelle: "Wertpapierliste von Trade Republic", url: "https://assets.traderepublic.com/assets/files/DE/Instrument_Universe_DE_de.pdf", stand: "15.09.2026" },
@@ -258,13 +261,15 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Urteil des Gelehrten zu Meme-Coins", quelle: H },
     { aussage: "Position des Gelehrten zu Bitcoin als Währung oder Ware und zur Zakat auf Krypto", quelle: H },
   ],
-  "trading-forex-cfd": [
+  "ist-trading-haram": [
     { aussage: "Begrenzung des Hebels für Privatanleger bei großen Währungspaaren in der EU", quelle: "Pressemitteilung der ESMA vom 27.03.2018", url: "https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors", stand: "06.12.2026" },
     { aussage: "Anteil der Privatkundenkonten mit Verlust beim CFD Handel von IG", quelle: "Risikohinweis von IG Österreich", url: "https://www.ig.com/at/risikohinweis", stand: "06.12.2026" },
     { aussage: "Urteil des Gelehrten zum Hebel als Darlehen des Brokers", quelle: H },
     { aussage: "Urteil des Gelehrten zu CFDs, Leerverkäufen, Futures und Forex als Wette", quelle: H },
     { aussage: "Einordnung des Gelehrten zu Swap-Gebühr und islamischem Konto", quelle: H },
     { aussage: "Einordnung des Gelehrten zu Daytrading und Suchtverhalten beim Anlegen", quelle: H },
+    { aussage: "Position des Gelehrten zum Handel mit Gold von Hand zu Hand und zu Goldpapieren", quelle: H },
+    { aussage: "Beschluss zu Margin, Leerverkauf, Optionen, Termingeschäften und Devisenhandel", quelle: "International Islamic Fiqh Academy, Resolution No. 63 (1/7), Jeddah 1992", url: "https://iifa-aifi.org/en/32438.html", stand: "09.12.2026" },
   ],
   "zakat": [
     { aussage: "Einordnung des Gelehrten zu Zakat als dritter Säule und als Pflicht im Unterschied zur Sadaqa", quelle: H },
