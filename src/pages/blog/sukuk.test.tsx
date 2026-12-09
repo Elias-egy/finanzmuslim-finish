@@ -3,7 +3,9 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import Sukuk, { DATEN_AUSSAGEN, META, SUKUK_FONDS, TITEL, TITLE_TAG } from "../wissen/Sukuk";
 import { MERKSATZ } from "@/data/sukukPlan";
-import { pruefeAufrufe, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
+import { pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
+import { pruefeAufrufeDepotStandard } from "./aufrufeSeo118";
+import { pruefeAntwortZuerst } from "./wissenPruefung";
 import { depotAnzahl } from "@/data/depotRatgeber";
 
 /** SEO107 Nacht, Bau-Helfer W3 (L29): Wissensbeitrag Sukuk im neuen Design, Art 3.4 nach 05-system.md. */
@@ -51,7 +53,10 @@ describe("/blog/sukuk", () => {
     const c = zeige();
     const p = c.querySelector("[data-antwort-zuerst]")!;
     const t = (p.textContent ?? "").replace(/ /g, " ");
-    expect(c.querySelector('[data-vorlage="beitragstext"] p')).toBe(p);
+    // SEO118-09: erst die Hook (Pain Point), dann die Antwort mit dem Hauptwort
+    pruefeAntwortZuerst(c, { hauptwort: "Sukuk", namen: [SUKUK_FONDS[0].name], moneyPage: "/vergleich/depot" });
+    expect(c.querySelector('[data-vorlage="beitragstext"] p[data-hook]')!.nextElementSibling).toBe(p);
+    expect(c.querySelector("p[data-hook]")!.textContent).toMatch(/^Viele Muslime suchen eine Anlage ohne Zinsen und lesen von Sukuk, wissen aber nicht, was dahintersteckt\. Hier siehst du/);
     expect(t.startsWith("Sukuk")).toBe(true);
     expect(t.length).toBeLessThan(300);
     expect(t).toContain(SUKUK_FONDS[0].name);
@@ -74,7 +79,8 @@ describe("/blog/sukuk", () => {
   it("Merksatz wortgleich, drei Aufrufe in Ordnung, Money Page im ersten Drittel, Links nur auf vorhandene Seiten", () => {
     const c = zeige();
     expect(c.textContent).toContain(MERKSATZ);
-    pruefeAufrufe(c);
+    // SEO118-09: Top 3, Selbsttest, Top 3 („Entdecke …“) statt Platz 1 im Text; rechts Top 3, im Schluss der Grund für Platz 1
+    pruefeAufrufeDepotStandard(c);
     pruefeBilderUndLinks(c);
     pruefeText(c);
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;

@@ -37,6 +37,7 @@ import { IlluSukuk } from "@/components/illu";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DEPOT_TOP3_AUFRUF, DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
 
 const QUELLEN_LISTE = quellenVon("sukuk");
 
@@ -277,6 +278,8 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  // SEO118-09: der Schluss erklärt, warum Platz 1 Platz 1 ist, bevor der Knopf zu ihm führt.
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 
 /* ------------------------------------------------------------------ */
@@ -299,10 +302,14 @@ const Sukuk = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
     >
       <Fliesstext>
+        {/* Hook (Elias SEO118-09): der Pain Point der Leser, kein Link, danach „Hier siehst du …“. */}
+        <p data-hook="">
+          Viele Muslime suchen eine Anlage ohne Zinsen und lesen von Sukuk, wissen aber nicht, was dahintersteckt. Hier siehst du, was ein Sukuk ist, woher der Ertrag kommt und was die Kritik daran ist.
+        </p>
         <p data-antwort-zuerst="">
           Sukuk sind Anteile an einer Sache, keine Geldforderung wie eine Anleihe. Der Ertrag kommt aus Miete oder Gewinn, nicht aus Zins. Der {guenstigster.name} kostet{" "}
           {pz(guenstigster.kosten)} im Jahr, bei 10.000&nbsp;€ sind das {bei10000(guenstigster.kosten)}.
@@ -562,16 +569,8 @@ const Sukuk = () => (
         </Fliesstext>
       </section>
 
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${sukukNrEins.x} von ${sukukNrEins.y} Sukuk-Fonds und ${String(NR_EINS.werte.halalEtfsFonds ?? "")} Halal-ETFs und Fonds.`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
+      {/* SEO118-09 (Elias: der Aufruf direkt zu Platz 1 in der Mitte ist „kein guter Call to Action“): Top-3-Block statt Platz 1. Der Grund für Platz 1 steht im Schluss. */}
+      <Base44Aufruf {...DEPOT_TOP3_AUFRUF} />
 
       <PartnerHinweis />
 
