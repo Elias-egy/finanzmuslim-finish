@@ -5,7 +5,8 @@ import Maysir, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
+import { pruefeAufrufeSeo118, pruefeBrueckeDepot } from "./aufrufeSeo118";
+import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W5, Zeile L39: /blog/maysir im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. */
 describe("/blog/maysir", () => {
@@ -48,7 +49,10 @@ describe("/blog/maysir", () => {
 
   it("Antwort zuerst: Hauptwort vorn, Name Maysir und Zahl der Depots aus den Daten, Money Page im ersten Drittel", () => {
     const c = zeige();
-    pruefeAntwortZuerst(c, { hauptwort: "Sportwetten haram?", namen: ["Maysir"], moneyPage: "/vergleich/depot" });
+    // SEO118-09: erst die Hook (Pain Point), dann die Antwort; „Sportwetten haram?“ steht als H1-Wort, die Antwort sagt es als Satz nach den Gelehrten
+    pruefeAntwortZuerst(c, { hauptwort: "Sportwetten", namen: ["Maysir"], moneyPage: "/vergleich/depot" });
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toMatch(/^Viele Muslime wissen nicht, ob Lotto, Sportwetten oder ein Aktienkauf schon als Glücksspiel zählen\. Hier siehst du/);
+    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toMatch(/^Sportwetten sind nach den Gelehrten haram: /);
     expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain(`${depotAnzahl} Depots`);
   });
 
@@ -103,19 +107,19 @@ describe("/blog/maysir", () => {
     expect(t).toContain("Nach verbreiteter Auffassung fallen sie unter Maysir.");
   });
 
-  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, am Ende die Brücke vom Wetten zum Depot mit dem Top-3-Block (SEO118-09), Karte rechts Top 3, im Schluss der Grund und der Knopf zur Nr. 1", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
+    pruefeAufrufeSeo118(c, {
       top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
       top3Ziel: TOP3_ZIEL,
       matchTitel: selbsttestTitel("depot", depotAnzahl),
       matchZiel: MATCH_ZIEL,
-      einsTitel: `Platz ${nr1.platz} von ${depotAnzahl} Depots: ${nr1.anbieter.name}`,
-      einsZiel: nr1.anbieter.link!,
       nr1Ziel: nr1.anbieter.link!,
     });
-    expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
+    pruefeBrueckeDepot(c, { nr1Name: nr1.anbieter.name, anteilMin: 0.5 });
+    expect(nb(c.querySelector('[data-vorlage="bruecke-depot"]')!.textContent)).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
   });
+
 
   it("Links: Money Page, Gharar, Trading, Aktien und Versicherungen, nur Adressen, die es gibt", () => {
     const c = zeige();
