@@ -84,7 +84,7 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     expect(KT_PLATZ).toBe(platz);
     expect(KT_NOTE).toBe(noteVon("kt-bank-girokonto"));
     expect(nb(erste.textContent)).toBe(
-      `In meinem Vergleich von ${giroAnzahl} Girokonten für Muslime hat die KT Bank die Note ${KT_NOTE} und Platz ${platz}. Finanzfluss gibt 2,7, die App hat im App Store 3,7 von 5 Sternen (Stand 09.12.2026). Zinsen aufs Guthaben zahlt sie nicht.`,
+      `In meinem Vergleich von ${giroAnzahl} Girokonten für Muslime hat die KT Bank die Note ${KT_NOTE} und Platz ${platz}. Allgemein bewertet gibt ihr Finanzfluss 2,7, die App hat im App Store 3,7 von 5 Sternen (Stand 09.12.2026). Zinsen aufs Guthaben zahlt sie nicht.`,
     );
     expect(nb(erste.textContent).length).toBeLessThan(300);
     expect(BEWERTUNGEN.appStore).toEqual({ note: "3,7", anzahl: "219" });

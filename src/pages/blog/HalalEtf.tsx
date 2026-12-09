@@ -832,7 +832,7 @@ const HalalEtf = () => {
         <Fliesstext>
           {/* SEO107 Regel 5 (Antwort zuerst, Hauptwort „Halal ETF“ vorn im ersten Satz, Name und Zahl aus den Daten, unter 300 Zeichen); die Zeile mit dem Sprung zur Liste folgt (ENDSYSTEM 4: erste Zeile fett mit Link). */}
           <p data-hook="">
-            Viele Muslime wollen mit 100 € im Monat anfangen und wissen nicht, in welchen ETF. Hier siehst du die {zahlWort(etfListe.length)} Halal ETFs, die eine Shariah-Prüfung bestehen.
+            Viele Muslime wollen mit 100 € im Monat anfangen und wissen nicht, in welchen ETF. Hier siehst du {zahlWort(etfListe.length)} Halal ETFs mit Shariah-Prüfung und was sie dich kosten.
           </p>
           <p data-antwort-zuerst="">{ANTWORT_ZUERST}</p>
           {/* H2 (Elias SEO102-02: „Top 3 Depots macht keinen Sinn, wenn man oben eigentlich um die Anlagen geht … dann musst du es irgendwie anders überspringen“): wer überspringen will, springt zur Liste der ETFs, gleiches Thema. */}

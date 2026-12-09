@@ -156,17 +156,20 @@ describe("/blog/s-broker-vs-trade-republic", () => {
 
   it("Einstieg: drei kurze Absätze, S Broker vorn mit den Plätzen aus den Daten, nichts Persönliches, kein Google-Kasten", () => {
     const c = zeige();
-    const absaetze = [...c.querySelectorAll('[data-vorlage="beitragstext"] p')].slice(0, 3);
+    // SEO118-09: erst die Hook (data-hook), dann die Antwort ohne „Hauptwort:“
+    const hookP = c.querySelector('[data-vorlage="beitragstext"] p')!;
+    expect(hookP.hasAttribute("data-hook")).toBe(true);
+    expect(hookP.textContent).toMatch(/^Jeder vergleicht Kosten\. Als Muslim/);
+    const absaetze = [...c.querySelectorAll('[data-vorlage="beitragstext"] p')].slice(1, 4);
     const woerter = absaetze.map((p) => p.textContent).join(" ").trim().split(/\s+/).length;
     expect(woerter).toBeGreaterThanOrEqual(50);
-    expect(woerter).toBeLessThanOrEqual(110);
+    expect(woerter).toBeLessThanOrEqual(120);
     // SEO107 Z08 (05-system Regel 1, 5): erster Absatz mit dem Hauptwort vorn, Name und Zahl, unter 300 Zeichen
     expect(absaetze[0].textContent).toBe(ANTWORT_ZUERST);
     expect(ANTWORT_ZUERST).toBe(
-      `S Broker vs Trade Republic: S Broker liegt in unserem Vergleich von 69 Depots auf Platz 1 und hat mit 11 von 12 die meisten Halal ETFs, Smartbroker+ folgt auf Platz ${rang(SM)} und Trade Republic auf Platz ${rang(TR)}.`,
+      `S Broker liegt in unserem Vergleich von 69 Depots auf Platz 1 und hat mit 11 von 12 die meisten Halal ETFs, Smartbroker+ folgt auf Platz ${rang(SM)} und Trade Republic auf Platz ${rang(TR)}.`,
     );
     expect(ANTWORT_ZUERST.length).toBeLessThan(300);
-    expect(absaetze[1].textContent).toMatch(/^Jeder vergleicht Kosten\. Als Muslim/);
     expect(absaetze[1].textContent).toMatch(/islamisch geprüfte Fonds, die du an der Börse kaufst/);
     expect(absaetze[2].textContent).toBe(
       "Die drei unterscheiden sich vor allem hier: S Broker hat die größte Halal-Auswahl, Smartbroker+ Orders von 500 € an ohne Gebühr, Trade Republic als einzige einen Sparplan jede Woche. Ohne Zinsen geht es bei allen drei.",

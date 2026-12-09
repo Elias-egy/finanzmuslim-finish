@@ -283,11 +283,13 @@ const hookSbVorn =
  * SEO107 Z08 (05-system Regel 1, 5): Der erste Absatz beginnt wortgleich mit dem Hauptwort „S Broker vs Trade Republic“ (Bauliste Z08, 110 Suchen) und beantwortet
  * mit Name und Zahl, unter 300 Zeichen. Danach der Widerspruch („Jeder vergleicht Kosten“), dann worin sich die drei unterscheiden.
  */
-export const ANTWORT_ZUERST = `S Broker vs Trade Republic: ${hookSbVorn}`;
+export const ANTWORT_ZUERST = hookSbVorn;
 
+/** SEO118-09 (Elias: „der erste Satz sollte immer eine Hook sein“): die Hook vor der Antwort, ohne „Hauptwort:“. */
+export const HOOK_SATZ = "Jeder vergleicht Kosten. Als Muslim brauchst du eine andere Frage: Liegt dein Geld ohne Zinsen, und kannst du dort deine Halal ETFs kaufen?";
 const HOOK = [
   ANTWORT_ZUERST,
-  "Jeder vergleicht Kosten. Als Muslim brauchst du eine andere Frage: Liegt dein Geld ohne Zinsen, und kannst du dort deine Halal ETFs kaufen? Das sind islamisch geprüfte Fonds, die du an der Börse kaufst.",
+  "Halal ETFs sind islamisch geprüfte Fonds, die du an der Börse kaufst.",
   ...(unterschiedSatz ? [`${unterschiedSatz} Ohne Zinsen geht es bei allen drei.`] : []),
 ];
 
@@ -568,8 +570,11 @@ const SBrokerVsTradeRepublic = () => (
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       <Fliesstext>
-        {HOOK.map((absatz) => (
-          <p key={absatz}>{absatz}</p>
+        <p data-hook="">{HOOK_SATZ}</p>
+        {HOOK.map((absatz, i) => (
+          <p key={absatz} data-antwort-zuerst={i === 0 ? "" : undefined}>
+            {absatz}
+          </p>
         ))}
         {/* SEO107 Z08 (Regel 25): die Money Page im ersten Drittel, noch vor dem ersten Aufruf. */}
         <p>

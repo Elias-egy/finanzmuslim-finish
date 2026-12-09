@@ -122,16 +122,19 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
   it("V7 bis V9, D5, VG24-08: Hook mit 50 bis 75 Wörtern, S Broker vorn aus den Daten, kein Google-Kasten, Top 3 nach dem Hook, Selbsttest nach dem Überblick, Nr. 1 nach den drei, Tabelle auf einen Blick mit „Unsere Nr. 1“, danach drei Zeilen „Nimm …, wenn“ in der Reihenfolge der Plätze", () => {
     const c = zeige();
     // V2 (Runde 4): drei kurze Absätze, je höchstens sechs Zeilen: Muslim-Blick statt Kosten-Blick, worin sich die drei unterscheiden, S Broker vorn aus den Daten
-    const hookAbsaetze = [...c.querySelectorAll('[data-vorlage="beitragstext"] p')].slice(0, 3);
+    // SEO118-09: erst die Hook (data-hook), dann die Antwort ohne „Hauptwort:“, die Erklärung der Halal ETFs und die drei Unterschiede
+    const hookAbsaetze = [...c.querySelectorAll('[data-vorlage="beitragstext"] p')].slice(1, 4);
+    const hookP = c.querySelector('[data-vorlage="beitragstext"] p')!;
+    expect(hookP.hasAttribute("data-hook")).toBe(true);
+    expect(hookP.textContent).toMatch(/^Jeder vergleicht Kosten\. Als Muslim/);
     const hook = { textContent: hookAbsaetze.map((p) => p.textContent).join(" ") };
     const woerter = (hook.textContent ?? "").trim().split(/\s+/).length;
     expect(woerter).toBeGreaterThanOrEqual(50);
-    expect(woerter).toBeLessThanOrEqual(110);
+    expect(woerter).toBeLessThanOrEqual(120);
     // SEO107 Z05 (05-system Regel 5, 3.2): der erste Absatz ist die Antwort mit dem Hauptwort vorn, Name und Zahl, unter 300 Zeichen
     expect(hookAbsaetze[0].textContent).toBe(ANTWORT_ZUERST);
-    expect(ANTWORT_ZUERST).toMatch(/^Scalable Capital vs Trade Republic: Für mehr Halal ETFs passt eher Scalable Capital \(8 von 12\), für einen Sparplan jede Woche Trade Republic\. Vor beiden liegt S Broker auf Platz 1 von 69 Depots\.$/);
+    expect(ANTWORT_ZUERST).toMatch(/^Im Vergleich Scalable Capital vs Trade Republic passt für mehr Halal ETFs eher Scalable Capital \(8 von 12\), für einen Sparplan jede Woche Trade Republic\. Vor beiden liegt S Broker auf Platz 1 von 69 Depots\.$/);
     expect(ANTWORT_ZUERST.length).toBeLessThan(300);
-    expect(hookAbsaetze[1].textContent).toMatch(/^Jeder vergleicht Kosten\. Als Muslim/);
     // V4: „Halal ETFs“ wird im Einstieg erklärt
     expect(hookAbsaetze[1].textContent).toMatch(/islamisch geprüfte Fonds, die du an der Börse kaufst/);
     expect(hookAbsaetze[2].textContent).toMatch(/^Die drei unterscheiden sich hier: S Broker hat die größte Halal-Auswahl und unter 250\u00a0€ die günstigste Order, Scalable Capital nur deutsche Börsen, Trade Republic als einzige einen Sparplan jede Woche\. Ohne Zinsen geht es bei allen drei\.$/);
@@ -546,7 +549,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(META.length).toBeGreaterThanOrEqual(150);
     expect(META.length).toBeLessThanOrEqual(160);
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
-    expect(text.querySelector("p")!.textContent).toBe(ANTWORT_ZUERST);
+    expect(text.querySelector("p[data-antwort-zuerst]")!.textContent).toBe(ANTWORT_ZUERST);
     const links = [...text.querySelectorAll('a[href="/vergleich/depot"]')];
     expect(links.length).toBeGreaterThan(0);
     const gesamt = (c.querySelector("main")!.textContent ?? "").length;

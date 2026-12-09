@@ -363,7 +363,7 @@ const KtBankHalal = () => (
           im Alltag besser passen.
         </p>
         <p data-antwort-zuerst="">
-          In meinem Vergleich von {giroAnzahl} Girokonten für Muslime hat die KT Bank die Note {KT_NOTE} und Platz {KT_PLATZ}. {extern(KT_QUELLEN.finanzfluss, "Finanzfluss")} gibt{" "}
+          In meinem Vergleich von {giroAnzahl} Girokonten für Muslime hat die KT Bank die Note {KT_NOTE} und Platz {KT_PLATZ}. Allgemein bewertet gibt ihr {extern(KT_QUELLEN.finanzfluss, "Finanzfluss")}{" "}
           {BEWERTUNGEN.finanzfluss.note}, die App hat im {extern(KT_QUELLEN.appStore, "App Store")} {BEWERTUNGEN.appStore.note} von 5 Sternen (Stand {STAND}). Zinsen aufs Guthaben zahlt sie nicht.
         </p>
       </Fliesstext>
@@ -626,7 +626,7 @@ const KtBankHalal = () => (
             Für ein Konto zum Geld lagern ja. Musst du als Muslim zur KT Bank? Gelehrte sagen, dass sich ein Girokonto bei einer normalen Bank schwer als haram bezeichnen lässt, vor allem, solange es
             keine echte Alternative gibt.
           </p>
-          <p>Entscheidend ist, dass du keine Zinsen bekommst und keinen Dispo nutzt.</p>
+          <p>Wichtig ist nach ihnen, dass du keine Zinsen bekommst und keinen Dispo nutzt.</p>
           <p>Zum Geld lagern ist die KT Bank gut. Für den Alltag ist sie für viele Muslime nicht nutzbar, denn da zählen auch Karte, Bargeld und App.</p>
           <p>
             Ohne Zinsen nutzen kannst du auch normale Girokonten. Bei {OHNE_ZINS_NORMAL} der {giroAnzahl} Girokonten in meinem Vergleich gibt es keine Guthabenzinsen und ab Start keinen Dispo.

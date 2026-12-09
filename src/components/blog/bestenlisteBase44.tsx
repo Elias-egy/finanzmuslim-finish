@@ -948,7 +948,8 @@ function useTop3Kante(karte: { current: HTMLElement | null }): { versatz: number
       cancelAnimationFrame(rahmen);
       rahmen = requestAnimationFrame(() => {
         const el = karte.current;
-        if (!el) return;
+        // Am Handy ist die Spalte ausgeblendet: nichts rechnen.
+        if (!el || el.offsetParent === null) return;
         const bloecke = Array.from(document.querySelectorAll('[data-vorlage="aufruf-block"][data-form="top3"], [data-vorlage="aufruf-block"][data-variante="c3"]')).map((b) =>
           b.getBoundingClientRect(),
         );

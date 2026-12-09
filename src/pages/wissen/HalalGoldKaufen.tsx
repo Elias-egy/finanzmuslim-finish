@@ -146,7 +146,7 @@ const NR_EINS_PARTNER = Boolean(NR_EINS.link);
  * Der Knopf führt zu Platz 1 des Edelmetalle-Vergleichs, nicht des Depot-Vergleichs; darum steht hier nicht PLATZ_EINS_GRUND_DEPOT, sondern der Grund aus denselben Daten wie die Antwort
  * auf /vergleich/edelmetalle (`vornEdelmetalle`: Gold-ETCs, Order, Guthaben ohne Zinsen).
  */
-export const SCHLUSS_GRUND = `In meinem Vergleich für Muslime: ${vornEdelmetalle(NR_EINS as unknown as RohAnbieter).replace(/^Vorn liegt [^:]*: /, "")}`;
+export const SCHLUSS_GRUND = `In meinem Vergleich für Muslime liegt ${NR_EINS.name} vorn. ${vornEdelmetalle(NR_EINS as unknown as RohAnbieter).replace(/^Vorn liegt [^:]*: /, "")}`;
 
 const SCHLUSS = {
   titel: "Gold im Depot kaufen",

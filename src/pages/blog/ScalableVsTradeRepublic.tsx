@@ -337,12 +337,14 @@ const unterschiedSatz = (() => {
  */
 export const ANTWORT_ZUERST =
   DATEN_AUSSAGEN.scEtfZwischen && DATEN_AUSSAGEN.nurTrWoechentlich && platz(sb) === 1 && sbE.x > scE.x
-    ? `Scalable Capital vs Trade Republic: Für mehr Halal ETFs passt eher Scalable Capital (${zahl(scE)}), für einen Sparplan jede Woche Trade Republic. Vor beiden liegt S Broker auf Platz 1 von ${depotAnzahl} Depots.`
-    : `Scalable Capital vs Trade Republic: ${hookSbVorn}`;
+    ? `Im Vergleich Scalable Capital vs Trade Republic passt für mehr Halal ETFs eher Scalable Capital (${zahl(scE)}), für einen Sparplan jede Woche Trade Republic. Vor beiden liegt S Broker auf Platz 1 von ${depotAnzahl} Depots.`
+    : hookSbVorn;
 
+/** SEO118-09 (Elias: „der erste Satz sollte immer eine Hook sein“): die Hook vor der Antwort, ohne „Hauptwort:“. */
+export const HOOK_SATZ = "Jeder vergleicht Kosten. Als Muslim brauchst du eine andere Frage: Liegt dein Geld ohne Zinsen, und kannst du dort deine Halal ETFs kaufen?";
 const HOOK = [
   ANTWORT_ZUERST,
-  "Jeder vergleicht Kosten. Als Muslim brauchst du eine andere Frage: Liegt dein Geld ohne Zinsen, und kannst du dort deine Halal ETFs kaufen? Das sind islamisch geprüfte Fonds, die du an der Börse kaufst.",
+  "Halal ETFs sind islamisch geprüfte Fonds, die du an der Börse kaufst.",
   ...(unterschiedSatz ? [`${unterschiedSatz} Ohne Zinsen geht es bei allen drei.`] : []),
 ];
 
@@ -615,8 +617,11 @@ const ScalableVsTradeRepublic = () => (
     >
       {/* VG24-08 (Elias: „nimm dieses bevorzugte Quelle raus. Ist egal jetzt“): kein Google-Kasten mehr. */}
       <Fliesstext>
-        {HOOK.map((absatz) => (
-          <p key={absatz}>{absatz}</p>
+        <p data-hook="">{HOOK_SATZ}</p>
+        {HOOK.map((absatz, i) => (
+          <p key={absatz} data-antwort-zuerst={i === 0 ? "" : undefined}>
+            {absatz}
+          </p>
         ))}
         {/* SEO107 Z05 (Regel 25): die Money Page im ersten Drittel, noch vor dem ersten Aufruf. */}
         <p>

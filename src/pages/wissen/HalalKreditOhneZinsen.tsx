@@ -479,7 +479,7 @@ const HalalKreditOhneZinsen = () => (
             <TL to="/blog/ratenzahlung-haram">{beitragName("/blog/ratenzahlung-haram")}</TL>.
           </p>
           <p>
-            Steht eine normale Bank im Vertrag, leiht sie dir Geld. Und 0 % heißt nicht immer 0 %: Ein Gelehrter beschreibt, wie der Händler den Gewinn der Bank vorher auf den Preis schlägt.
+            Steht eine normale Bank im Vertrag, leiht sie dir Geld. Und 0 % heißt nicht immer 0 %: Oft schlägt der Händler den Gewinn der Bank vorher auf den Preis.
           </p>
           <p>Ein deutscher Islamgelehrter sagt dazu: „Und weil da 0% Zinsen steht, denken die Leute, es ist halal. Aber das ist nicht so. Es bleibt trotzdem haram.“</p>
         </Fliesstext>

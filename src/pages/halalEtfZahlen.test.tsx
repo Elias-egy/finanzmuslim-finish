@@ -691,7 +691,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     // SEO118-09: erst die Hook (Pain Point), dann die Antwort ohne „Halal ETF:“ vorn
     const hook = c.querySelector('[data-vorlage="beitragstext"] p')!;
     expect(hook.hasAttribute("data-hook")).toBe(true);
-    expect(hook.textContent).toMatch(/^Viele Muslime wollen mit 100 € im Monat anfangen und wissen nicht, in welchen ETF\. Hier siehst du die \w+ Halal ETFs/);
+    expect(hook.textContent).toMatch(/^Viele Muslime wollen mit 100 € im Monat anfangen und wissen nicht, in welchen ETF\. Hier siehst du \w+ Halal ETFs mit Shariah-Prüfung/);
     expect(hook.textContent!.length).toBeLessThanOrEqual(240);
     const erster = c.querySelector('[data-vorlage="beitragstext"] p[data-antwort-zuerst]')!;
     expect(hook.nextElementSibling).toBe(erster);
