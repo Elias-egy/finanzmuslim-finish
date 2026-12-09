@@ -2,11 +2,11 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import IstVersicherungHaram, { FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/IstVersicherungHaram";
-import { GIRO_TOP3_AUFRUF } from "@/pages/blog/aufrufEnde";
+import { GIRO_TOP3_AUFRUF, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
 import { giroReihe } from "@/pages/blog/bankDaten";
 import { TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
 import { depotAnzahl } from "@/data/depotRatgeber";
-import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
+import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeKopf, pruefeTop3Rechts, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W1, Zeile L07: /blog/sind-versicherungen-haram im Muster Guide und Wissensbeitrag nach 05-system.md Abschnitt 3.4, 3.5 und 4. */
 const NR1 = topDrei()[0];
@@ -46,10 +46,14 @@ describe("/blog/sind-versicherungen-haram", () => {
     });
   });
 
-  it("Antwort zuerst: Hauptwort vorn, Zahl und Art aus den Daten, Depot-Vergleich im ersten Drittel", () => {
+  it("Hook (SEO118-09), dann die Antwort mit dem Hauptwort, Zahl und Art aus den Daten, Depot-Vergleich im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Sind Versicherungen haram", namen: ["Krankenversicherung"], moneyPage: "/vergleich/depot" });
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toBe(
+      "Viele Muslime zahlen jeden Monat Beiträge für Versicherungen und fragen sich, ob das erlaubt ist. Hier siehst du, welche Versicherungen Pflicht sind und was du mit dem Rest machst.",
+    );
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
+    expect(erste).toMatch(/^Auf die Frage „Sind Versicherungen haram\?“ lautet die Antwort: Eine freiwillige Versicherung/);
     expect(erste).toContain("3 der 10 gängigen Arten sind Pflicht");
     expect(nb(c.textContent)).toContain("Eine islamische Versicherung gab es in Deutschland im April 2026 nicht zu kaufen");
   });
@@ -89,14 +93,11 @@ describe("/blog/sind-versicherungen-haram", () => {
 
   // SEO117 Runde 5 (Elias SEO116-09, Regelbuch 05.11. „Girokonten ohne Zinsfalle“): der Selbsttest ist der Brücke zum Girokonto mit Platz 1 der Girokonten gewichen;
   // Top 3 der Depots, Platz 1 der Depots und Karte rechts und Schluss mit Elias' Wort „Deine Ersparnisse halal anlegen“ bleiben.
-  it("Aufrufe: Top 3 der Depots, Brücke zum Girokonto mit Platz 1 der Girokonten, Platz 1 der Depots, Karte und Schluss zur Nr. 1 der Depots", () => {
+  it("Aufrufe (SEO118-09): ein Aufruf im Text, die Brücke zum Girokonto mit Top 3 der Girokonten, kein Aufruf direkt zu Platz 1, Karte rechts mit demselben Satz, Schluss „Deine Ersparnisse halal anlegen“ mit Platz 1 der Depots und Grund", () => {
     const c = zeige();
     const t = c.querySelector('[data-vorlage="beitragstext"]') ?? c;
     const bloecke = [...t.querySelectorAll('[data-vorlage="aufruf-block"]')];
-    // SEO118-09: nach der Brücke Top 3 der Girokonten statt Platz 1.
-    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "top3", "eins"]);
-    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Halal-Depots aus ${depotAnzahl}`);
-    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL);
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3"]);
     const bruecken = [...t.querySelectorAll('[data-vorlage="bruecke-girokonto"]')];
     expect(bruecken.length).toBe(1);
     const b = nb(bruecken[0].textContent);
@@ -104,17 +105,16 @@ describe("/blog/sind-versicherungen-haram", () => {
     expect(b).toMatch(/kurzen Check und zehn Minuten Wechsel/);
     expect(b).not.toContain(giroReihe[0].name);
     expect(bruecken[0].closest("section")!.querySelector("h2")!.id).toBe("warum");
-    expect(bruecken[0].nextElementSibling).toBe(bloecke[1]);
-    expect(nb(bloecke[1].textContent)).toContain(GIRO_TOP3_AUFRUF.titel);
-    expect(bloecke[1].querySelector("a")!.getAttribute("href")).toBe(GIRO_TOP3_AUFRUF.ziel);
-    expect(nb(bloecke[2].textContent)).toContain(`Platz ${NR1.platz} von ${depotAnzahl} Depots: ${NR1.anbieter.name}`);
-    expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(NR1.anbieter.link!);
-    for (const k of [c.querySelector('[data-vorlage="aufruf-rechts"]')!, c.querySelector('[data-vorlage="schluss-aufruf"]')!]) {
-      expect(nb(k.textContent)).toContain("Deine Ersparnisse halal anlegen");
-      expect(k.querySelector("a")!.textContent).toBe("Ich möchte starten");
-      expect(k.querySelector("a")!.getAttribute("href")).toBe(NR1.anbieter.link!);
-    }
-    expect(c.querySelectorAll('[data-form="match"]').length).toBe(0);
+    expect(bruecken[0].nextElementSibling).toBe(bloecke[0]);
+    expect(nb(bloecke[0].textContent)).toContain(GIRO_TOP3_AUFRUF.titel);
+    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(GIRO_TOP3_AUFRUF.ziel);
+    pruefeTop3Rechts(c, "giro");
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(nb(schluss.textContent)).toContain("Deine Ersparnisse halal anlegen");
+    expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent)).toBe(nb(PLATZ_EINS_GRUND_DEPOT));
+    expect(schluss.querySelector("a")!.textContent).toBe("Ich möchte starten");
+    expect(schluss.querySelector("a")!.getAttribute("href")).toBe(NR1.anbieter.link!);
+    expect(c.querySelectorAll('[data-form="match"], [data-form="eins"]').length).toBe(0);
     expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
     expect(nb(c.textContent)).not.toMatch(/laut\sAnbieter|Bankkont/i);
   });
