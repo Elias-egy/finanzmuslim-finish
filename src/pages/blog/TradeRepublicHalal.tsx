@@ -471,7 +471,7 @@ const TradeRepublicHalal = () => (
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
           <p>
-            Trade Republic ist eine Depot-App. Hinter ihr steht die {String(tr.werte.bank)}. Bei iOS hat die App {sterne(tr.werte.appIos)} von 5 Sternen, bei Android{" "}
+            Trade Republic ist eine Depot-App. Hinter ihr steht die {String(tr.werte.bank)}. Allgemein bewertet hat die App bei iOS {sterne(tr.werte.appIos)} von 5 Sternen, bei Android{" "}
             {sterne(tr.werte.appAndroid)}.
           </p>
           <p>
