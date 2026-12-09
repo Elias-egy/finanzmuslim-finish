@@ -553,7 +553,8 @@ const HalalKreditOhneZinsen = () => (
         <Bildschirmfoto {...BILD_KT_SEITE} />
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
-            merkmalTitel="KT VerbraucherFinanzierung"
+            // Sichtkontrolle SEO118 Runde 14: der lange Kopf schob die Tabelle bei 390 px quer, die Beschriftung (caption) nennt die Finanzierung.
+            merkmalTitel="Merkmal"
             kompakt
             beschriftung="Die VerbraucherFinanzierung der KT Bank: Betrag, Laufzeit, wofür, was nicht dabei ist, Kosten und Dauer"
             spalten={["Das gilt"]}
