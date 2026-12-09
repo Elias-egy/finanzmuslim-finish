@@ -76,6 +76,19 @@ describe("Österreich nach der Methodik Dezember wie Deutschland (Elias SEO117-0
       ["traders-place-depot-at", 5, 4.27],
     ]);
   });
+  it("ETF-Sparplan Österreich: Top 5 ohne Trading 212, Smartbroker+ 4,48 vorn", () => {
+    const g = neu["at /vergleich/etf-sparplan"].gerankt;
+    expect(g.slice(0, 5).map((x) => [x[0], x[1], x[2]])).toEqual([
+      ["smartbroker-plus-sparplan-at", 1, 4.48],
+      ["trade-republic-sparplan-at", 2, 4.38],
+      ["scalable-capital-sparplan-at", 3, 4.37],
+      ["traders-place-sparplan-at", 4, 4.27],
+      ["bitpanda-sparplan-at", 5, 4.05],
+    ]);
+  });
+  it("kein Quellenhinweis einer Österreich-Liste nennt Trading 212", () => {
+    for (const p of ["/vergleich/depot", "/vergleich/etf-sparplan", "/vergleich/edelmetalle"]) expect(landVergleich("at", p)!.quellenHinweis, p).not.toMatch(/trading[ -]?212/i);
+  });
   it("Edelmetalle Österreich rechnet wie Deutschland (Regel 24)", () => {
     expect(ids("at /vergleich/edelmetalle").slice(0, 3)).toEqual(["flatex-depot-gold-at", "scalable-capital-depot-gold-at", "smartbroker-plus-depot-gold-at"]);
   });
