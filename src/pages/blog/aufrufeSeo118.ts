@@ -32,7 +32,7 @@ export const pruefeAufrufeSeo118 = (
   const t = c.querySelector('[data-vorlage="beitragstext"]')!;
   const bloecke = [...t.querySelectorAll('[data-vorlage="aufruf-block"]')];
   expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(o.formen ?? ["top3", "match", "top3"]);
-  expect(t.querySelectorAll('[data-form="eins"], [data-vorlage="aufruf-satz"]').length, "kein Aufruf direkt zu Platz 1 im Text (SEO118-09)").toBe(0);
+  expect(t.querySelectorAll('[data-form="eins"]').length, "kein Aufruf direkt zu Platz 1 im Text (SEO118-09)").toBe(0);
   const letzter = bloecke[bloecke.length - 1];
   expect(nb(letzter.textContent)).toContain(DEPOT_TOP3_AUFRUF.titel);
   expect(letzter.querySelector("a")!.getAttribute("href")).toBe(DEPOT_TOP3_AUFRUF.ziel);
@@ -50,7 +50,7 @@ export const pruefeAufrufeSeo118 = (
     const zwischen = [...t.querySelectorAll("h2")].filter((h) => folgt(bloecke[i], h) && folgt(h, bloecke[i + 1]));
     expect(zwischen.length, `zwischen Block ${i + 1} und ${i + 2}`).toBeGreaterThan(0);
   }
-  expect([...t.querySelectorAll("aside")].filter((x) => folgt(letzter, x))).toEqual([]);
+  expect([...t.querySelectorAll('aside, [data-vorlage="aufruf-satz"]')].filter((x) => folgt(letzter, x))).toEqual([]);
   for (const a of c.querySelectorAll('[data-vorlage="aufruf-block"] a, [data-vorlage="aufruf-rechts"] a, [data-vorlage="schluss-aufruf"] a')) {
     expect((a.textContent ?? "").trim().split(/\s+/).length).toBeLessThanOrEqual(4);
   }

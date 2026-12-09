@@ -30,6 +30,7 @@ import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { fotoDa } from "@/lib/blogFotos";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DEPOT_TOP3_AUFRUF, DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
 
 const QUELLEN_LISTE = quellenVon("trade-republic-alternative");
 
@@ -440,6 +441,8 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  // SEO118-09: der Schluss erklärt, warum Platz 1 Platz 1 ist, bevor der Knopf zu ihm führt.
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 const SCHLUSS_BILD =
   NR_EINS.id === "s-broker-direkt-depot" && fotoDa("/blog/versus/s-broker-startseite.jpg")
@@ -466,15 +469,19 @@ const TradeRepublicAlternative = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} bild={SCHLUSS_BILD} logo={SCHLUSS_BILD ? undefined : NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       <Fliesstext>
-        {/* Antwort zuerst: Hauptwort vorn, Name und Zahl der Nr. 1 aus dem Depot-Vergleich, die Zahl von Trade Republic aus der Wertpapierliste. */}
+        {/* Hook (Elias SEO118-09): der Pain Point der Leser, kein Link, danach „Hier siehst du …“. */}
+        <p data-hook="">
+          Viele Muslime sind bei Trade Republic und finden dort nur {trE.x} von {trE.y} Halal ETFs. Hier siehst du Depots, bei denen du mehr davon kaufst.
+        </p>
+        {/* Antwort zuerst: Hauptwort „Trade Republic Alternative“ im Satz, Name und Zahl der Nr. 1 aus dem Depot-Vergleich, die Zahl von Trade Republic aus der Wertpapierliste. */}
         <p data-antwort-zuerst="">
-          Trade Republic Alternative: Bei {NR_EINS.name}, Platz {nr1.platz} von {depotAnzahl} in unserem Depot-Vergleich, kaufst du {nrEinsE.x} der {nrEinsE.y} Halal ETFs und Fonds, bei
-          Trade Republic {trE.x}.
+          Als Trade Republic Alternative liegt {NR_EINS.name} in meinem Vergleich für Muslime auf Platz {nr1.platz} von {depotAnzahl}: Du kaufst dort {nrEinsE.x} der {nrEinsE.y} Halal ETFs und
+          Fonds, bei Trade Republic {trE.x}.
         </p>
         <p>
           {DATEN_AUSSAGEN.trOhneZinsen ? "Trade Republic kannst du ohne Zinsen nutzen, wenn die Zinsfunktion in der App aus ist. Der Haken ist die Auswahl. " : ""}Das beste Depot, um als
@@ -608,7 +615,7 @@ const TradeRepublicAlternative = () => (
         <H3 id={H.apps.id}>{H.apps.text}</H3>
         <Fliesstext>
           <p>
-            Wie Trade Republic sind alle {zahlWort(N)} Online-Broker mit eigener App. Den Kauf und Verkauf deiner Aktien und ETFs erledigst du per App. Bei iOS {iosBest.length === 1 ? "bekommt" : "bekommen"} {reihe(iosBest.map((a) => a.name))} {zahlDe(bestIos)} von 5 Sternen
+            Wie Trade Republic sind alle {zahlWort(N)} Online-Broker mit eigener App. Den Kauf und Verkauf deiner Aktien und ETFs erledigst du per App. Allgemein bewertet {iosBest.length === 1 ? "bekommt" : "bekommen"} {reihe(iosBest.map((a) => a.name))} bei iOS {zahlDe(bestIos)} von 5 Sternen
             {bestIos === iosTr ? ", so viel wie Trade Republic" : `, Trade Republic ${zahlDe(iosTr)}`}.
           </p>
           {einsEuroSparplan.length > 0 && <p>Wie bei Trade Republic startet der Sparplan bei {reihe(einsEuroSparplan.map((a) => a.name))} schon mit 1&nbsp;€.</p>}
@@ -650,16 +657,8 @@ const TradeRepublicAlternative = () => (
         </Fliesstext>
       </section>
 
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`Dort kaufst du ${nrEinsE.x} der ${nrEinsE.y} Halal ETFs und Fonds, bei Trade Republic ${trE.x}.`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
+      {/* SEO118-09 (Elias: der Aufruf direkt zu Platz 1 in der Mitte ist „kein guter Call to Action“): Top-3-Block statt Platz 1. Der Grund für Platz 1 steht im Schluss. */}
+      <Base44Aufruf {...DEPOT_TOP3_AUFRUF} />
 
       <section>
         <H2 id={H.fazit.id}>{H.fazit.text}</H2>

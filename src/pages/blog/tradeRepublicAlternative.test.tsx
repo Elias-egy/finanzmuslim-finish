@@ -2,7 +2,9 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import TradeRepublicAlternative, { ALTERNATIVEN, DATEN_AUSSAGEN, KOSTENLOS_DATEN, META, NICHT_EMPFOHLEN, TITEL, TITLE_TAG, TR_PLATZ, WENN_NIMM } from "./TradeRepublicAlternative";
-import { nbsp, pruefeAufrufe, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
+import { nbsp, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
+import { pruefeAufrufeDepotStandard } from "./aufrufeSeo118";
+import { pruefeAntwortZuerst } from "./wissenPruefung";
 import { anzahl, depotAnzahl, depotReihe, tradeRepublic } from "@/data/depotRatgeber";
 import { kreditKurz, kreditSache, zinsHinweis } from "@/data/zinsHinweise";
 import { topDrei } from "@/components/blog/bausteine2";
@@ -52,12 +54,15 @@ describe("/blog/trade-republic-alternative", () => {
     expect(META.startsWith("Trade Republic Alternative")).toBe(true);
     expect(beitragName("/blog/trade-republic-alternative")).toBe(TITEL);
     expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Depot / ${TITEL}`);
-    const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
-    expect(erster.textContent!.startsWith("Trade Republic Alternative:")).toBe(true);
-    expect(erster.textContent!.length).toBeLessThan(300);
-    // Antwort im ersten Satz: Name und Platz der Nr. 1 aus den Daten, Zahl von Trade Republic
+    // SEO118-09: erst die Hook (Pain Point), dann die Antwort mit dem Hauptwort, ohne „Trade Republic Alternative:“ vorn
+    pruefeAntwortZuerst(c, { hauptwort: "Trade Republic Alternative", namen: [topDrei()[0].anbieter.name], moneyPage: "/vergleich/depot" });
+    const hook = c.querySelector("p[data-hook]")!;
+    expect(nbsp(hook.textContent)).toMatch(/^Viele Muslime sind bei Trade Republic und finden dort nur \d+ von \d+ Halal ETFs\. Hier siehst du Depots, bei denen du mehr davon kaufst\.$/);
+    const erster = c.querySelector("p[data-antwort-zuerst]")!;
+    expect(erster.textContent!.startsWith("Als Trade Republic Alternative liegt ")).toBe(true);
+    // Antwort im ersten Satz: Name und Platz der Nr. 1 aus den Daten (in meinem Vergleich für Muslime), Zahl von Trade Republic
     const nr1 = topDrei()[0];
-    expect(erster.textContent).toContain(`${nr1.anbieter.name}, Platz ${nr1.platz} von ${depotAnzahl}`);
+    expect(erster.textContent).toContain(`${nr1.anbieter.name} in meinem Vergleich für Muslime auf Platz ${nr1.platz} von ${depotAnzahl}`);
     expect(erster.textContent).toContain(`bei Trade Republic ${anzahl(tr, "halalEtfsFonds")!.x}`);
   });
 
@@ -156,7 +161,8 @@ describe("/blog/trade-republic-alternative", () => {
 
   it("Aufrufe, Links, Bilder und Text nach der Prüfliste; Abgrenzung: Link auf die Halal-Seite mit ihrem Titel, keine Frage „Ist Trade Republic halal?“", () => {
     const c = zeige();
-    pruefeAufrufe(c);
+    // SEO118-09: Top 3, Selbsttest, Top 3 („Entdecke …“) statt Platz 1 im Text; rechts Top 3, im Schluss der Grund für Platz 1
+    pruefeAufrufeDepotStandard(c);
     pruefeBilderUndLinks(c);
     pruefeText(c);
     const halal = c.querySelector('a[href="/blog/trade-republic-halal"]')!;
