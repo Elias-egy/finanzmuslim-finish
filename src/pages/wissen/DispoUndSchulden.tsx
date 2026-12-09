@@ -21,6 +21,8 @@ import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, daten, giroAnzahl, platzVon, w } from "@/pages/blog/bankDaten";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { GIRO_TOP3_RECHTS, PLATZ_EINS_GRUND_GIRO } from "@/pages/blog/aufrufEnde";
+import { GiroBruecke } from "@/pages/blog/GiroBruecke";
 
 const QUELLEN_LISTE = quellenVon("dispo-und-schulden");
 
@@ -48,6 +50,7 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  grund: PLATZ_EINS_GRUND_GIRO,
 };
 
 /* ------------------------------------------------------------------ */
@@ -232,7 +235,7 @@ const DispoUndSchulden = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...GIRO_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={
         <div className="max-w-[760px] space-y-4 text-[13px] leading-relaxed text-muted-foreground">
@@ -240,10 +243,13 @@ const DispoUndSchulden = () => (
         </div>
       }
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen. */}
+      {/* Hook (Elias SEO118-09), dann die Antwort mit dem Hauptwort, Name und Zahl aus den Daten, unter 300 Zeichen. */}
       <Fliesstext>
+        <p data-hook="">
+          Dein Konto rutscht ins Minus, und der Dispo kostet dich jeden Tag Zinsen. Hier siehst du, wie du ihn als Muslim kündigst und wieder auf null kommst.
+        </p>
         <p data-antwort-zuerst="">
-          Dispo kündigen: Auf null zu kommen reicht nicht, du kündigst den Rahmen. {giroOhneDispo} von {giroAnzahl} Konten räumen dir ab Start keinen Dispo ein.
+          Beim Dispo kündigen reicht es nicht, auf null zu kommen, du kündigst den Rahmen. {giroOhneDispo} von {giroAnzahl} Konten räumen dir ab Start keinen Dispo ein.
         </p>
         <p>
           Alle {giroAnzahl} Konten mit Kosten und Karten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.
@@ -273,17 +279,6 @@ const DispoUndSchulden = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Konten, führt zum Freebie. */}
-      <Base44Aufruf
-        erster
-        form="top3"
-        titel={`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`}
-        knopfText="Zu meiner Top 3"
-        ziel={TOP3_ZIEL_KONTO}
-        logos={GIRO_LOGOS}
-        stelle="text-frueh"
-      />
-
       <section>
         <H2 id={H.null.id}>{H.null.text}</H2>
         <Fliesstext>
@@ -297,6 +292,12 @@ const DispoUndSchulden = () => (
           </p>
           <p>Der Weg heraus: vom Kontokorrentkonto auf ein Girokonto wechseln. Ohne Dispo kommst du kaum ins Minus.</p>
         </Fliesstext>
+
+        {/* Brücke zum Girokonto (Elias SEO118-09: vom Zinsproblem des Themas zum eigenen Girokonto, danach „Entdecke meine Top 3“). Kein Name von Platz 1 in den Absätzen. */}
+        <GiroBruecke>
+          <p>Der Dispo steckt im eigenen Girokonto, oft ohne dass du ihn je bewusst aufgenommen hast.</p>
+          <p>Die wenigsten Muslime wissen, dass sie tagtäglich mit Zinsen arbeiten, obwohl sie es mit einem kurzen Check und zehn Minuten Wechsel schon ändern können.</p>
+        </GiroBruecke>
       </section>
 
       <section>
@@ -343,9 +344,6 @@ const DispoUndSchulden = () => (
           <p>Nur auf null zu kommen reicht nicht. Solange der Rahmen steht, ist die Tür offen, und irgendwann geht jemand hindurch.</p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 2: Selbsttest, führt zum Check der Konten. */}
-      <Base44Aufruf form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
 
       <section>
         <H2 id={H.berater.id}>{H.berater.text}</H2>
@@ -471,18 +469,6 @@ const DispoUndSchulden = () => (
           </p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 3: Platz 1 des Girokonto-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${platzVon(NR_EINS.id)} von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_OHNE_DISPO ? `${NR_EINS.name}: kein Dispo ab Start.` : undefined}
-        knopfText={`Zur ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <PartnerHinweis />
 

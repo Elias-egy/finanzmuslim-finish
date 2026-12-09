@@ -3,10 +3,10 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import DispoUndSchulden, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/DispoUndSchulden";
 import { giroOhneDispo } from "@/data/giroRatgeber";
-import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
+import { GIRO_TOP3_AUFRUF, PLATZ_EINS_GRUND_GIRO } from "./aufrufEnde";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
-import { GIRO, MATCH_ZIEL_KONTO, NR_EINS, giroAnzahl } from "@/pages/blog/bankDaten";
-import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { GIRO, NR_EINS, giroAnzahl } from "@/pages/blog/bankDaten";
+import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeTop3Rechts, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W4, Zeile L31: /blog/dispo-und-schulden im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. */
 describe("/blog/dispo-und-schulden", () => {
@@ -49,7 +49,9 @@ describe("/blog/dispo-und-schulden", () => {
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Dispo kündigen", namen: [], moneyPage: GIRO });
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toBe("Dein Konto rutscht ins Minus, und der Dispo kostet dich jeden Tag Zinsen. Hier siehst du, wie du ihn als Muslim kündigst und wieder auf null kommst.");
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
+    expect(erste).toMatch(/^Beim Dispo kündigen reicht es nicht, auf null zu kommen, du kündigst den Rahmen\./);
     expect(erste).toContain(`${giroOhneDispo} von ${giroAnzahl} Konten`);
     expect(erste).not.toContain("laut Anbieter");
     expect(erste).toContain("ab Start");
@@ -90,17 +92,29 @@ describe("/blog/dispo-und-schulden", () => {
     expect(tabellen[0].querySelectorAll("a").length).toBe(0);
   });
 
-  it("Aufrufe: Top 3 der Konten zum Freebie, Selbsttest der Konten, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe (SEO118-09): Brücke zum Girokonto in „Warum reicht Null nicht?“ mit genau einem Aufruf (Top 3), kein Aufruf direkt zu Platz 1, rechts derselbe Satz, Schluss mit Platz 1 und Grund", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Konten für Muslime aus ${giroAnzahl}`,
-      top3Ziel: TOP3_ZIEL_KONTO,
-      matchTitel: selbsttestTitel("konto", giroAnzahl),
-      matchZiel: MATCH_ZIEL_KONTO,
-      einsTitel: `Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`,
-      einsZiel: NR_EINS.link!,
-      nr1Ziel: NR_EINS.link!,
-    });
+    const text = c.querySelector('[data-vorlage="beitragstext"]')!;
+    const bloecke = [...text.querySelectorAll('[data-vorlage="aufruf-block"]')];
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3"]);
+    const bruecken = [...text.querySelectorAll('[data-vorlage="bruecke-girokonto"]')];
+    expect(bruecken.length).toBe(1);
+    const br = nb(bruecken[0].textContent);
+    expect(br).toMatch(/tagtäglich mit Zinsen/);
+    expect(br).toMatch(/kurzen Check und zehn Minuten Wechsel/);
+    expect(br).toMatch(/Girokonto/);
+    expect(br, "kein Name von Platz 1 in der Brücke").not.toContain(NR_EINS.name);
+    expect(bruecken[0].nextElementSibling).toBe(bloecke[0]);
+    expect(nb(bloecke[0].textContent)).toContain(GIRO_TOP3_AUFRUF.titel);
+    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL_KONTO);
+    expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
+    pruefeTop3Rechts(c, "giro");
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent)).toBe(PLATZ_EINS_GRUND_GIRO);
+    expect(schluss.querySelector("a")!.textContent).toBe("Ich möchte starten");
+    expect(schluss.querySelector("a")!.getAttribute("href")).toBe(NR_EINS.link!);
+    expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
+    expect(nb(c.textContent)).not.toContain("laut Anbieter");
   });
 
   it("Links: Money Page, Haushaltsrechner (Linkplan), Geschwister, nur Adressen, die es gibt", () => {
@@ -126,7 +140,8 @@ describe("/blog/dispo-und-schulden", () => {
     expect(t).toContain("Wer später wieder kann, sollte deshalb nachzahlen.");
     expect(t).toContain("Gelehrte sagen deutlich: Wer Vermögen hat und im Dispo bleibt, ist verpflichtet, es einzusetzen.");
     for (const h of c.querySelectorAll("h2")) expect(nb(h.textContent)).not.toMatch(/Gold verkaufen/);
-    expect([...c.querySelectorAll("a")].filter((a) => nb(a.textContent) === "Ich möchte starten").length).toBeGreaterThanOrEqual(2);
+    // SEO118-09: die Karte rechts führt zur Top 3, „Ich möchte starten“ steht nur noch im Schluss
+    expect([...c.querySelectorAll("a")].filter((a) => nb(a.textContent) === "Ich möchte starten").length).toBe(1);
   });
 
   it("Zahlen: kein Eurobetrag von Hand außer dem erfundenen Rechenbeispiel und den Schritten, die Hourani nennt", () => {
