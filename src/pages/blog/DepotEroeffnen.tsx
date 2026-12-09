@@ -39,6 +39,7 @@ import { FLATEX_RISIKO, istFlatexDepot, istFlatexLink } from "@/data/flatexHinwe
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DEPOT_TOP3_AUFRUF, DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
 
 const QUELLEN_LISTE = quellenVon("depot-eroeffnen");
 
@@ -301,6 +302,8 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  // SEO118-09: der Schluss erklärt, warum Platz 1 Platz 1 ist, bevor der Knopf zu ihm führt.
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 const NR_EINS_FLATEX = istFlatexLink(NR_EINS.link);
 const RISIKO = NR_EINS_FLATEX ? <span data-flatex-risiko>{FLATEX_RISIKO}</span> : undefined;
@@ -335,14 +338,18 @@ const DepotEroeffnen = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} hinweis={RISIKO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} hinweis={RISIKO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       <Fliesstext>
-        {/* Antwort zuerst: Hauptwort vorn, was du tust, und was ein Muslim dabei auslässt; Zahlen aus dem Depot-Vergleich. */}
+        {/* Hook (Elias SEO118-09): der Pain Point der Leser, kein Link, danach „Hier siehst du …“. */}
+        <p data-hook="">
+          Viele Muslime wollen ein Depot eröffnen und fürchten, dass beim Antrag etwas Zinsen bringt. Hier siehst du die Schritte und welche Häkchen du nicht setzt.
+        </p>
+        {/* Antwort zuerst: Hauptwort im Satz, was du tust, und was ein Muslim dabei auslässt; Zahlen aus dem Depot-Vergleich. */}
         <p data-antwort-zuerst="">
-          Depot eröffnen: Du füllst online einen Antrag aus, bestätigst deinen Ausweis per Video oder online und überweist Geld. Als Muslim lässt du dabei alles aus, was Zinsen bringt.
+          Ein Depot eröffnen geht online: Du füllst einen Antrag aus, bestätigst deinen Ausweis per Video oder online und überweist Geld. Als Muslim lässt du dabei alles aus, was Zinsen bringt.
         </p>
         <p>
           {depotOhneZinsen} der {depotAnzahl} Depots in unserem Vergleich kannst du ohne Zinsen nutzen, vorn liegt {NR_EINS.name}. Das beste Depot, um als Muslim langfristig ein
@@ -506,17 +513,8 @@ const DepotEroeffnen = () => (
         </Fliesstext>
       </section>
 
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${erster(zinsHinweis("depot", NR_EINS))} Dort kaufst du ${nrEinsE.x} der ${nrEinsE.y} Halal ETFs und Fonds.`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-        hinweis={RISIKO}
-      />
+      {/* SEO118-09 (Elias: der Aufruf direkt zu Platz 1 in der Mitte ist „kein guter Call to Action“): Top-3-Block statt Platz 1. Der Grund für Platz 1 steht im Schluss. */}
+      <Base44Aufruf {...DEPOT_TOP3_AUFRUF} />
 
       <section>
         <H2 id={H.fazit.id}>{H.fazit.text}</H2>

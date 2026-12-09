@@ -3,7 +3,9 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import DepotEroeffnen, { DATEN_AUSSAGEN, META, SCHRITTE, TITEL, TITLE_TAG, VORN } from "./DepotEroeffnen";
 import VergleichDepot from "../VergleichDepot";
-import { nbsp, pruefeAufrufe, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
+import { nbsp, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
+import { pruefeAufrufeDepotStandard } from "./aufrufeSeo118";
+import { pruefeAntwortZuerst } from "./wissenPruefung";
 import { DEPOT_HALAL_SATZ, depotAnzahl, depotOhneZinsen, depotReihe } from "@/data/depotRatgeber";
 import { zinsHinweis } from "@/data/zinsHinweise";
 import { FLATEX_RISIKO } from "@/data/flatexHinweise";
@@ -51,9 +53,10 @@ describe("/blog/depot-eroeffnen", () => {
     expect(META.startsWith("Depot eröffnen")).toBe(true);
     expect(beitragName("/blog/depot-eroeffnen")).toBe(TITEL);
     expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Depot / ${TITEL}`);
-    const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
-    expect(erster.textContent!.startsWith("Depot eröffnen:")).toBe(true);
-    expect(erster.textContent!.length).toBeLessThan(300);
+    // SEO118-09: erst die Hook (Pain Point), dann die Antwort mit dem Hauptwort, ohne „Depot eröffnen:“ vorn
+    pruefeAntwortZuerst(c, { hauptwort: "Depot eröffnen", namen: [], moneyPage: "/vergleich/depot" });
+    expect(nbsp(c.querySelector("p[data-hook]")!.textContent)).toMatch(/^Viele Muslime wollen ein Depot eröffnen und fürchten, dass beim Antrag etwas Zinsen bringt\. Hier siehst du/);
+    expect(c.querySelector("p[data-antwort-zuerst]")!.textContent).toMatch(/^Ein Depot eröffnen geht online: /);
     // Muslim-Antwort gleich danach mit Zahl und Nr. 1 aus den Daten
     expect(nbsp(c.textContent)).toContain(`${depotOhneZinsen} der ${depotAnzahl} Depots in unserem Vergleich kannst du ohne Zinsen nutzen, vorn liegt ${topDrei()[0].anbieter.name}.`);
   });
@@ -98,7 +101,8 @@ describe("/blog/depot-eroeffnen", () => {
 
   it("Aufrufe, Links, Bilder und Text nach der Prüfliste; Links zum Kinderdepot und zur Halal-Seite mit Namen", () => {
     const c = zeige();
-    pruefeAufrufe(c);
+    // SEO118-09: Top 3, Selbsttest, Top 3 („Entdecke …“) statt Platz 1 im Text; rechts Top 3, im Schluss der Grund für Platz 1
+    pruefeAufrufeDepotStandard(c);
     pruefeBilderUndLinks(c);
     pruefeText(c);
     expect([...c.querySelectorAll('a[href="/blog/kinderdepot"]')].some((a) => a.textContent === beitragName("/blog/kinderdepot"))).toBe(true);
