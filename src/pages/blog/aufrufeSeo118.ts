@@ -1,6 +1,9 @@
 import { expect } from "vitest";
 import { DEPOT_TOP3_AUFRUF, PLATZ_EINS_GRUND_DEPOT } from "./aufrufEnde";
 import { pruefeTop3Rechts } from "./wissenPruefung";
+import { TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
+import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
+import { depotAnzahl } from "@/data/depotRatgeber";
 
 /**
  * Aufrufe der Depot-Beiträge nach SEO118-09 (09.12.2026, Muster Vault data/seo/seo118/muster-hook-bruecke.md Abschnitt 3): kein Aufruf im Text direkt zu Platz 1. Im Text steht der
@@ -35,7 +38,10 @@ export const pruefeAufrufeSeo118 = (
   expect(letzter.querySelector("a")!.getAttribute("href")).toBe(DEPOT_TOP3_AUFRUF.ziel);
   expect(letzter.querySelector("a")!.textContent).toBe("Zu meiner Top 3");
   const erster = bloecke.find((b) => b.getAttribute("data-form") === "top3")!;
-  if (o.top3Titel) expect(nb(erster.textContent)).toContain(o.top3Titel);
+  if (o.top3Titel) {
+    expect(nb(erster.textContent)).toContain(o.top3Titel);
+    expect(erster.querySelectorAll("p").length, "Top 3 ohne Zeile").toBe(1);
+  }
   if (o.top3Ziel) expect(erster.querySelector("a")!.getAttribute("href")).toBe(o.top3Ziel);
   const match = bloecke.find((b) => b.getAttribute("data-form") === "match");
   if (match && o.matchTitel) expect(nb(match.textContent)).toContain(o.matchTitel);
@@ -51,7 +57,7 @@ export const pruefeAufrufeSeo118 = (
   // rechts derselbe Top-3-Satz, Schluss: Grund vor dem Knopf, Knopf zu Platz 1
   pruefeTop3Rechts(c, "depot");
   const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
-  expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent), "Grund vor dem Knopf zu Platz 1").toBe(PLATZ_EINS_GRUND_DEPOT);
+  expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent), "Grund vor dem Knopf zu Platz 1").toBe(nb(PLATZ_EINS_GRUND_DEPOT));
   const a = schluss.querySelector("a")!;
   expect(a.textContent).toBe("Ich möchte starten");
   expect(a.getAttribute("href")).toBe(o.nr1Ziel);
@@ -88,3 +94,13 @@ export const pruefeBrueckeDepot = (c: HTMLElement, o: { nr1Name: string; anteilM
     if (o.anteilMax !== undefined) expect(anteil, `Brücke nach ${Math.round(anteil * 100)} % des Textes`).toBeLessThan(o.anteilMax);
   }
 };
+
+/** Die Standard-Prüfung der Depot-Beiträge mit den Blöcken Top 3 (Meine Top 3 Halal-Depots), Selbsttest, Top 3 (Entdecke …) und Schluss zu Platz 1 des Depot-Vergleichs. */
+export const pruefeAufrufeDepotStandard = (c: HTMLElement) =>
+  pruefeAufrufeSeo118(c, {
+    top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
+    top3Ziel: TOP3_ZIEL,
+    matchTitel: selbsttestTitel("depot", depotAnzahl),
+    matchZiel: "/check?art=depot",
+    nr1Ziel: topDrei()[0].anbieter.link!,
+  });

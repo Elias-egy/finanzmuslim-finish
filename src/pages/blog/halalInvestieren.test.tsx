@@ -2,7 +2,8 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import HalalInvestieren, { DATEN_AUSSAGEN, ETFS, META, TITEL, TITLE_TAG } from "./HalalInvestieren";
-import { nbsp, pruefeAufrufe, pruefeBilderUndLinks, pruefeKopf, pruefeText } from "./musterPruefung";
+import { nbsp, pruefeBilderUndLinks, pruefeKopf, pruefeText } from "./musterPruefung";
+import { pruefeAufrufeDepotStandard } from "./aufrufeSeo118";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { beitragName } from "@/data/wissenBeitraege";
 import { ANKER_OESTERREICH, ANKER_VERGLEICH } from "@/data/ankertexte";
@@ -90,7 +91,8 @@ describe("/blog/halal-investieren", () => {
 
   it("Aufrufe, Links, Bilder und Text nach der Prüfliste", () => {
     const c = zeige();
-    pruefeAufrufe(c);
+    // SEO118-09: Top 3, Selbsttest, Top 3 („Entdecke …“) statt Platz 1 im Text; rechts Top 3, im Schluss der Grund für Platz 1
+    pruefeAufrufeDepotStandard(c);
     pruefeBilderUndLinks(c);
     pruefeText(c);
     // Titelbild (SEO104, Elias SEO103-01): ein Guide hat das F-Bild, nie die drei Einzelbilder; Teilen-Bild ist das F-Bild als JPG
@@ -106,7 +108,9 @@ describe("/blog/halal-investieren", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Halal investieren heißt", namen: [], moneyPage: "/vergleich/depot" });
     const erster = nbsp(c.querySelector('[data-antwort-zuerst]')!.textContent);
-    expect(erster).toContain("Du legst dein Geld in einem Depot ohne Zinsen in geprüfte Anlagen wie einen Halal ETF ab 0,30 % im Jahr an.");
+    expect(erster).toContain("Halal investieren heißt, dein Geld in einem Depot ohne Zinsen anzulegen, in geprüfte Anlagen wie einen Halal ETF ab 0,30 % im Jahr.");
+    // SEO118-09: die Hook davor spricht den Pain Point an
+    expect(nbsp(c.querySelector("p[data-hook]")!.textContent)).toMatch(/^Viele Muslime wollen mit dem Investieren anfangen und wissen nicht, wo sie ohne Zinsen starten\. Hier siehst du/);
     expect([...c.querySelectorAll("h2")].map((h) => h.textContent).some((h) => /islamkonform investieren/.test(h ?? ""))).toBe(true);
     expect(c.querySelector('a[href="/blog/halal-aktien"]')!.textContent).toBe(beitragName("/blog/halal-aktien"));
   });

@@ -41,6 +41,7 @@ import { fotoDa } from "@/lib/blogFotos";
 import { Base44AppBilder } from "@/components/blog/appBilderPaar";
 import { VIDEO_DEPOT_EROEFFNEN } from "@/data/blogVideos";
 import { beitragName } from "@/data/wissenBeitraege";
+import { DEPOT_TOP3_AUFRUF, DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
 import { quellenVon } from "@/data/beitragQuellen";
 import { aktien as TOP100 } from "@/data/top100Aktien";
 import { kursFuerIsin, kursQuelle, kursStand } from "@/lib/kurse";
@@ -366,6 +367,7 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 const SCHLUSS_BILD =
   NR_EINS.id === "s-broker-direkt-depot" && fotoDa("/blog/versus/s-broker-startseite.jpg")
@@ -393,17 +395,18 @@ const HalalInvestieren = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} bild={SCHLUSS_BILD} logo={SCHLUSS_BILD ? undefined : NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime wollen mit dem Investieren anfangen und wissen nicht, wo sie ohne Zinsen starten. Hier siehst du die drei Dinge, die du für den Anfang brauchst, mit Kosten in Euro.
+        </p>
         <p data-antwort-zuerst>
-          Halal investieren heißt: Du legst dein Geld in einem Depot ohne Zinsen in geprüfte Anlagen wie einen Halal ETF ab {pz(etfK.min)} im Jahr an. {depotOhneZinsen} von {depotAnzahl} Depots kannst du ohne Zinsen nutzen.
+          Halal investieren heißt, dein Geld in einem Depot ohne Zinsen anzulegen, in geprüfte Anlagen wie einen Halal ETF ab {pz(etfK.min)} im Jahr. {depotOhneZinsen} von {depotAnzahl} Depots kannst du ohne Zinsen nutzen.
         </p>
-        <p>
-          Für den Anfang reichen drei Dinge: ein Depot ohne Zinsen, eine geprüfte Anlage und ein Sparplan. Hier steht alles der Reihe nach, mit Kosten in Euro.
-        </p>
+        <p>Für den Anfang reichen drei Dinge: ein Depot ohne Zinsen, eine geprüfte Anlage und ein Sparplan.</p>
       </Fliesstext>
 
       <section>
@@ -699,17 +702,8 @@ const HalalInvestieren = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 3 (2.5 c Nr. 10): Platz 1 des Depot-Vergleichs, Partnerlink direkt (R1.44). Danach bis zum Schluss kein Aufruf (P25). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${nrEinsEtf.x} von ${nrEinsEtf.y} Halal ETFs und Fonds, die Order für ${orderNrEins}.`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
+      {/* Aufruf 3 (SEO118-09, Elias: der Aufruf direkt zu Platz 1 in der Mitte ist „kein guter Call to Action“): Top-3-Block statt Platz 1. Der Grund für Platz 1 steht im Schluss. Danach bis zum Schluss kein Aufruf (P25). */}
+      <Base44Aufruf {...DEPOT_TOP3_AUFRUF} />
 
       <section>
         <H2 id={H.check.id}>{H.check.text}</H2>
