@@ -43,7 +43,10 @@ describe("/blog/erbe", () => {
   it("Antwort zuerst: Hauptwort vorn, Name Hourani und Zahl, Money Page im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Islamisches Erbrecht", namen: ["Gelehrt"], moneyPage: "/vergleich/depot" });
+    // SEO118-09: Hook zuerst, Antwort ohne „Hauptwort:“-Vorsatz
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toBe("Viele Muslime wissen nicht, dass ohne Testament in Deutschland deutsches Recht gilt, auch für ihren Nachlass. Hier siehst du, wie das islamische Erbrecht den Nachlass verteilt.");
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
+    expect(erste).toMatch(/^Islamisches Erbrecht ist eine feste Reihenfolge, wie Gelehrte es erklären: Erst Bestattung/);
     expect(erste).toContain("1/3");
     expect(erste).toContain("Deutschland");
   });
