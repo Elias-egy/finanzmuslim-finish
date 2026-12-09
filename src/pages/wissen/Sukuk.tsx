@@ -308,7 +308,7 @@ const Sukuk = () => (
       <Fliesstext>
         {/* Hook (Elias SEO118-09): der Pain Point der Leser, kein Link, danach „Hier siehst du …“. */}
         <p data-hook="">
-          Viele Muslime suchen eine Anlage ohne Zinsen und lesen von Sukuk, wissen aber nicht, was dahintersteckt. Hier siehst du, was ein Sukuk ist, woher der Ertrag kommt und was die Kritik daran ist.
+          Viele Muslime suchen eine Anlage ohne Zinsen und lesen von Sukuk, wissen aber nicht, was dahintersteckt. Hier siehst du, was ein Sukuk ist und was die Kritik daran ist.
         </p>
         <p data-antwort-zuerst="">
           Sukuk sind Anteile an einer Sache, keine Geldforderung wie eine Anleihe. Der Ertrag kommt aus Miete oder Gewinn, nicht aus Zins. Der {guenstigster.name} kostet{" "}
