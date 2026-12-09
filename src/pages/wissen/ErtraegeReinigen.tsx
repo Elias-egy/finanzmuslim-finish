@@ -282,7 +282,7 @@ const ErtraegeReinigen = () => (
       {/* Hook (Elias SEO118-09), dann Antwort zuerst: Hauptwort im Satz, Zahl, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-hook="">
-          Viele Muslime bekommen Zinsen oder Dividenden und wissen nicht, wohin der unreine Anteil gehört. Hier siehst du, was du weitergibst, wie du es ausrechnest und wann du es tust.
+          Viele Muslime bekommen Zinsen oder Dividenden und wissen nicht, wohin der unreine Anteil gehört. Hier siehst du, wie du den Betrag ausrechnest und wann du ihn weitergibst.
         </p>
         <p data-antwort-zuerst="">
           Dividenden reinigen heißt, den unreinen Anteil deiner Erträge weiterzugeben. Zu Zinsen auf dem Konto sagen Gelehrte: Man nimmt das und gibt das weiter. Bei Aktien gilt nach AAOIFI eine Grenze von 5 %.
