@@ -309,8 +309,11 @@ const Zakat = () => (
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst: Hauptwort vorn, Zuschreibung, Nisab in Euro aus den Daten, 2,5 Prozent, unter 300 Zeichen. */}
+      {/* Hook (Elias SEO118-09), dann die Antwort mit dem Hauptwort, Zuschreibung, Nisab in Euro aus den Daten, 2,5 Prozent, unter 300 Zeichen. */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime wissen, dass sie Zakat zahlen müssen, aber nicht ab wann und wie viel. Hier siehst du, wann Zakat fällig wird und wie du sie berechnest.
+        </p>
         {/* Fundstellen: (Folge 8, 00:00:02) dritte Säule; (Folge 7, 00:05:13) fällig nach einem Mondjahr über dem Nisab; (Folge 17, 00:55:54) 2,5 Prozent */}
         <p data-antwort-zuerst="">
           Zakat ist die dritte Säule des Islams. Nach den Gelehrten wird sie über dem Nisab nach einem Mondjahr fällig, nach Gold ab rund {GOLD}. Es sind {SATZ_TEXT}.

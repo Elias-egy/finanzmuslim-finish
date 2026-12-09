@@ -42,6 +42,8 @@ describe("/blog/zakat", () => {
   it("Antwort zuerst: Hauptwort vorn, Nisab in Euro aus den Daten, unter 300 Zeichen, Money Page im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Zakat", namen: ["Nisab"], moneyPage: "/vergleich/depot" });
+    // SEO118-09: Hook zuerst
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toBe("Viele Muslime wissen, dass sie Zakat zahlen müssen, aber nicht ab wann und wie viel. Hier siehst du, wann Zakat fällig wird und wie du sie berechnest.");
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
     expect(erste).toContain(eur(nisabEuro("gold")));
     expect(erste).toContain("2,5 Prozent");
