@@ -30,6 +30,7 @@ import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { fotoDa } from "@/lib/blogFotos";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DEPOT_TOP3_AUFRUF, DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
 import { ANKER_GIRO, GIRO, NR_EINS as GIRO_NR_EINS, artikel, daten as giroDaten, giroAnzahl, platzVon as giroPlatzVon } from "./bankDaten";
 
 const QUELLEN_LISTE = quellenVon("trade-republic-halal");
@@ -364,6 +365,8 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  // SEO118-09: der Schluss erklärt, warum Platz 1 Platz 1 ist, bevor der Knopf zu ihm führt.
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 const SCHLUSS_BILD =
   NR_EINS.id === "s-broker-direkt-depot" && fotoDa("/blog/versus/s-broker-startseite.jpg")
@@ -392,18 +395,22 @@ const TradeRepublicHalal = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} bild={SCHLUSS_BILD} logo={SCHLUSS_BILD ? undefined : NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       <Fliesstext>
-        {/* B1 (Hebel 3, Antwort zuerst): der erste Absatz beantwortet die Zinsfrage mit Hauptwort, Zahl und dem Beleg von Trade Republic. */}
+        {/* Hook (Elias SEO118-09): der Pain Point der Leser, kein Link, danach „Hier siehst du …“. Der Satz stand vorher als zweiter Absatz. */}
+        <p data-hook="">
+          Du hast Trade Republic auf dem Handy und fragst dich, ob du das als Muslim nutzen darfst. Hier siehst du, was du bei den Zinsen einstellst und wie viele Halal ETFs du dort kaufst.
+        </p>
+        {/* B1 (Hebel 3, Antwort zuerst): der zweite Absatz beantwortet die Zinsfrage mit Hauptwort, Zahl und dem Beleg von Trade Republic. */}
         <p data-antwort-zuerst="">
           {/* SEO117 R4: erster Satz beginnt wortgleich mit dem Hauptwort „Trade Republic halal“, ohne eigenes Halal-Urteil (M15); das Abschalten nur, wo die Zinsseite von Trade Republic es trägt. */}
           {/* SEO117 R4 Prüfung A: kein „Auf der Zinsseite steht, dass …“ (memory kein-laut-anbieter); die Tatsache steht als Satz, die Zinsseite in Klammern als Quelle. */}
           {DATEN_AUSSAGEN.zinsenNurAufWunsch
-            ? "Trade Republic halal? Die Zinsen kannst du in der App deaktivieren, sie laufen erst, wenn du sie selbst einschaltest ("
-            : "Trade Republic halal? Wie Trade Republic Zinsen auf dein Guthaben zahlt, steht auf der "}
+            ? "Ob Trade Republic halal ist, hängt an den Zinsen. Die Zinsen deaktivierst du in der App, sie laufen erst, wenn du sie selbst einschaltest ("
+            : "Ob Trade Republic halal ist, hängt an den Zinsen. Wie Trade Republic Zinsen auf dein Guthaben zahlt, steht auf der "}
           <a href={TR_ZINS_QUELLE} target="_blank" rel="noopener noreferrer">
             Zinsseite von Trade Republic
           </a>
@@ -412,8 +419,7 @@ const TradeRepublicHalal = () => (
         {/* B3 (Prüfung 8, M2 und H4): gleich nach der Antwort der Weg zum Depot-Vergleich, mit Elias' freigegebenem Satz (Regelbuch seo-und-blog, „CTA-Text“);
             der Satz über den eigenen Text („Hier steht, was das für dich heißt.“) ist gestrichen. */}
         <p>
-          Du hast Trade Republic auf dem Handy und fragst dich, ob du das als Muslim nutzen darfst. Das beste Depot, um als Muslim langfristig ein gutes Portfolio
-          aufzubauen, findest du im <TL to={DEPOT}>Halal Depot Vergleich</TL>.
+          Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im <TL to={DEPOT}>Halal Depot Vergleich</TL>.
         </p>
       </Fliesstext>
 
@@ -577,17 +583,8 @@ const TradeRepublicHalal = () => (
         </section>
       )}
 
-      {/* Aufruf 3 (2.4 c Nr. 11): „Platz 1 von N: Name“, Partnerlink direkt (R1.44). Danach bis zum Schluss kein Aufruf (P25). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`Dort kaufst du ${nrEinsE.x} der ${nrEinsE.y} Halal ETFs und Fonds, bei Trade Republic ${trE.x}.`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
+      {/* Aufruf 3 (SEO118-09, Elias: der Aufruf direkt zu Platz 1 in der Mitte ist „kein guter Call to Action“): Top-3-Block statt Platz 1. Der Grund für Platz 1 steht im Schluss. Danach bis zum Schluss kein Aufruf (P25). */}
+      <Base44Aufruf {...DEPOT_TOP3_AUFRUF} />
 
       <section>
         <H2 id={H.fazit.id}>{H.fazit.text}</H2>

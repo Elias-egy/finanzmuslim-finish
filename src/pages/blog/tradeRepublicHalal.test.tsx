@@ -3,7 +3,9 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import TradeRepublicHalal, { DATEN_AUSSAGEN, META, TITEL, TITLE_TAG, TR_ETFS, TR_GIRO_PLATZ, TR_PLATZ, TR_ZINS_QUELLE } from "./TradeRepublicHalal";
 import { NR_EINS as GIRO_NR_EINS, giroAnzahl } from "./bankDaten";
-import { nbsp, pruefeAufrufe, pruefeBilderUndLinks, pruefeKopf, pruefeText } from "./musterPruefung";
+import { nbsp, pruefeBilderUndLinks, pruefeKopf, pruefeText } from "./musterPruefung";
+import { pruefeAufrufeDepotStandard } from "./aufrufeSeo118";
+import { pruefeAntwortZuerst } from "./wissenPruefung";
 import { DEPOT_HALAL_SATZ, anzahl, tradeRepublic } from "@/data/depotRatgeber";
 import { beitragName } from "@/data/wissenBeitraege";
 import type { RohAnbieter } from "@/data/vergleichHelfer";
@@ -33,7 +35,7 @@ describe("/blog/trade-republic-halal", () => {
   it("M15: kein eigenes Halal-Urteil im Einstieg, der belegte Satz aus den Daten steht erst unter „Kurz gesagt“", () => {
     const c = zeige();
     expect(c.textContent).not.toMatch(/hängt nicht an der App/);
-    expect(c.querySelector('[data-vorlage="beitragstext"] p')!.textContent).not.toContain(DEPOT_HALAL_SATZ);
+    expect(c.querySelector('[data-vorlage="beitragstext"] p[data-antwort-zuerst]')!.textContent).not.toContain(DEPOT_HALAL_SATZ);
   });
 
   // SEO117 R4 (funnel-landkarte Rang 14): Name der Adresse „Trade Republic halal“ vorn (Elias SEO69), „Zinsen deaktivieren“ wortgleich dahinter; kein „Erfahrungen“ (Elias entscheidet noch).
@@ -46,7 +48,10 @@ describe("/blog/trade-republic-halal", () => {
     expect(TITLE_TAG).toContain("Zinsen deaktivieren");
     expect(TITEL).not.toMatch(/Erfahrung/);
     expect(META.startsWith("Trade Republic halal?")).toBe(true);
-    expect(c.querySelector('[data-vorlage="beitragstext"] p')!.textContent!.startsWith("Trade Republic halal?")).toBe(true);
+    // SEO118-09: erst die Hook (Pain Point), dann die Antwort mit dem Hauptwort „Trade Republic halal“, nicht mehr als Einstieg „Trade Republic halal?“
+    pruefeAntwortZuerst(c, { hauptwort: "Trade Republic halal", namen: ["Trade Republic"], moneyPage: "/vergleich/depot" });
+    expect(nbsp(c.querySelector("p[data-hook]")!.textContent)).toMatch(/^Du hast Trade Republic auf dem Handy und fragst dich, ob du das als Muslim nutzen darfst\. Hier siehst du/);
+    expect(c.querySelector("p[data-antwort-zuerst]")!.textContent).toMatch(/^Ob Trade Republic halal ist, hängt an den Zinsen\./);
     pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "09.12.2026" });
     // SEO104: das Erfahrungsbild, EIN Querformat-Bild aus einer Datei (Elias SEO103-04), Teilen-Bild dasselbe
     const bild = c.querySelector('[data-vorlage="beitragskopf"] [data-vorlage="titelbild-foto"]')!;
@@ -88,7 +93,8 @@ describe("/blog/trade-republic-halal", () => {
 
   it("Aufrufe, Links, Bilder und Text nach der Prüfliste", () => {
     const c = zeige();
-    pruefeAufrufe(c);
+    // SEO118-09: Top 3, Selbsttest, Top 3 („Entdecke …“) statt Platz 1 im Text; rechts Top 3, im Schluss der Grund für Platz 1
+    pruefeAufrufeDepotStandard(c);
     pruefeBilderUndLinks(c);
     pruefeText(c);
     // Elias SEO103-05: Top 3 ohne Zeile; der Platz von Trade Republic steht im Text
@@ -101,7 +107,7 @@ describe("/blog/trade-republic-halal", () => {
 
   it("B1 Antwort zuerst: der erste Absatz nennt Trade Republic, eine Zahl und verlinkt den Beleg der Zinsseite von Trade Republic", () => {
     const c = zeige();
-    const p = c.querySelector('[data-vorlage="beitragstext"] p')!;
+    const p = c.querySelector('[data-vorlage="beitragstext"] p[data-antwort-zuerst]')!;
     expect(p.textContent).toContain("Trade Republic");
     expect(p.textContent).toMatch(/\d/);
     expect(TR_ZINS_QUELLE).toMatch(/^https:\/\/traderepublic\.com\//);
@@ -120,9 +126,9 @@ describe("/blog/trade-republic-halal", () => {
     expect(antwort.startsWith("Ja, du kannst die Zinsen in der App abschalten.")).toBe(DATEN_AUSSAGEN.zinsenNurAufWunsch);
     expect(h3.find((h) => h.textContent === "Ist Trade Republic halal?")).toBeDefined();
     // Die Aussage zu den Zinsen im ersten Satz hängt am Link auf die Zinsseite von Trade Republic
-    const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
+    const erster = c.querySelector('[data-vorlage="beitragstext"] p[data-antwort-zuerst]')!;
     // SEO117 R4: die Aussage zum Abschalten steht ohne eigenes Halal-Urteil direkt hinter der Titelfrage, belegt durch die Zinsseite
-    expect(erster.textContent).toContain("Die Zinsen kannst du in der App deaktivieren, sie laufen erst, wenn du sie selbst einschaltest (Zinsseite von Trade Republic).");
+    expect(erster.textContent).toContain("Die Zinsen deaktivierst du in der App, sie laufen erst, wenn du sie selbst einschaltest (Zinsseite von Trade Republic).");
     expect(erster.textContent!.length).toBeLessThan(300);
   });
 
@@ -150,8 +156,9 @@ describe("/blog/trade-republic-halal", () => {
     const c = zeige();
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     const absaetze = [...text.querySelectorAll(":scope p")];
-    expect(nbsp(absaetze[1].textContent)).toContain("Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im Halal Depot Vergleich.");
-    expect(absaetze[1].querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
+    // SEO118-09: absaetze[0] ist die Hook, [1] die Antwort, [2] der Satz zum Depot-Vergleich
+    expect(nbsp(absaetze[2].textContent)).toContain("Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im Halal Depot Vergleich.");
+    expect(absaetze[2].querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
     expect(c.querySelector("h2#fazit")!.closest("section")!.querySelector('a[href="/vergleich/depot"]')).not.toBeNull();
   });
 
