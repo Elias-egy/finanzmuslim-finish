@@ -423,15 +423,7 @@ const TradeRepublicHalal = () => (
         </p>
       </Fliesstext>
 
-      {/* Aufruf 1 (ENDSYSTEM 2.4 c Nr. 3): Platz der Marke im Vergleich und die Top 3; Ziel das Top-3-Freebie (R1.43). */}
-      <Base44Aufruf
-        erster
-        form="top3"
-        titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`}
-        knopfText="Zu meiner Top 3"
-        ziel={TOP3_ZIEL}
-        stelle="text-vorn"
-      />
+      {/* SEO118-09: der frühe Block „Meine Top 3“ fällt weg, die Top 3 stehen einmal nach der Erklärung („Entdecke meine Top 3 …“). */}
 
       <section>
         <H2 id={H.kurz.id}>{H.kurz.text}</H2>
@@ -465,7 +457,7 @@ const TradeRepublicHalal = () => (
       </section>
 
       {/* Aufruf 2 (2.4 c Nr. 5): Selbsttest. */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
+      <Base44Aufruf erster form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>

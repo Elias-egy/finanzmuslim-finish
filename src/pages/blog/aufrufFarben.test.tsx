@@ -59,7 +59,8 @@ describe("Farbfolge der Aufrufe in den elf Beiträgen", () => {
     ).container;
     const bloecke = [...c.querySelectorAll('[data-vorlage="beitragstext"] [data-vorlage="aufruf-block"], [data-vorlage="schluss-aufruf"]')];
     const folge = bloecke.map((b) => b.getAttribute("data-flaeche"));
-    expect(folge.length).toBeGreaterThanOrEqual(3);
+    // SEO118-09: weniger Aufrufe im Text (Top 3 einmal, Platz 1 erst im Schluss), darum mindestens zwei Flächen statt drei.
+    expect(folge.length).toBeGreaterThanOrEqual(2);
     for (let i = 1; i < folge.length; i++) {
       expect(folge[i], `${folge.join(" > ")}: Block ${i + 1} gleich wie Block ${i}`).not.toBe(folge[i - 1]);
       expect(new Set([folge[i], folge[i - 1]]), `${folge.join(" > ")}: Grau neben Beige`).not.toEqual(new Set(["grau", "beige"]));

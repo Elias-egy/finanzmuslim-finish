@@ -22,7 +22,7 @@ import { FLATEX_RISIKO, FLATEX_SPARPLAN_KOSTEN, FLATEX_VERWAHR, istFlatexDepot, 
 import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
-import { DEPOT_TOP3_AUFRUF, DEPOT_TOP3_RECHTS } from "@/pages/blog/aufrufEnde";
+import { DEPOT_TOP3_RECHTS } from "@/pages/blog/aufrufEnde";
 
 const QUELLEN_LISTE = quellenVon("kinderdepot");
 
@@ -345,6 +345,7 @@ const Kinderdepot = () => (
         </p>
       </Fliesstext>
 
+      {/* SEO118-09: Hier bleibt der frühe Block, weil er nur die Depots mit Kinderdepot zeigt; der allgemeine Block „Entdecke meine Top 3 …“ entfällt, damit die Top 3 nur einmal stehen. */}
       <Base44Aufruf
         erster
         form="top3"
@@ -528,7 +529,6 @@ const Kinderdepot = () => (
       </section>
 
       {/* SEO118-09: kein Aufruf direkt zu Platz 1 im Text; der Top-3-Block steht hier, der Grund für das erste Depot mit Kinderdepot im Schluss. */}
-      <Base44Aufruf {...DEPOT_TOP3_AUFRUF} />
 
       <section>
         <H2 id={H.fazit.id}>{H.fazit.text}</H2>

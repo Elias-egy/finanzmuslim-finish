@@ -452,8 +452,7 @@ const Goldsparplan = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 1 (05-system Regel 15 a): Top 3 der Depots, führt zum Freebie. */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-frueh" />
+      {/* SEO118-09: der frühe Block „Meine Top 3“ fällt weg, die Top 3 stehen einmal nach der Erklärung („Entdecke meine Top 3 …“). */}
 
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
@@ -563,7 +562,7 @@ const Goldsparplan = () => (
       </section>
 
       {/* Aufruf 2 (Regel 15 b): Selbsttest zum Check, unter der Überblick-Tabelle. */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
+      <Base44Aufruf erster form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.passt.id}>{H.passt.text}</H2>

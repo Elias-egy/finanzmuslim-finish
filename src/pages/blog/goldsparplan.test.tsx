@@ -111,29 +111,26 @@ describe("/blog/goldsparplan", () => {
     expect(nb(zweite.textContent)).toContain(`Hier geht es um den Sparplan. Gold kaufen im Ganzen und alle ${edelmetallAnzeige.length} Depots für Gold: `);
   });
 
-  it("drei Blöcke top3, match, top3 in dieser Ordnung (SEO118-09: der Top-3-Block ersetzt den Aufruf zu Platz 1); Ziele, Knopftexte, zwischen den Blöcken eine H2, danach kein Aufruf, genau ein PartnerHinweis vor der FAQ", () => {
+  it("zwei Blöcke match, top3 in dieser Ordnung (SEO118-09: der Top-3-Block ersetzt den Aufruf zu Platz 1); Ziele, Knopftexte, zwischen den Blöcken eine H2, danach kein Aufruf, genau ein PartnerHinweis vor der FAQ", () => {
     const c = zeige();
     const bloecke = [...text(c).querySelectorAll('[data-vorlage="aufruf-block"]')];
-    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "top3"]);
-    expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
-    expect(folgt(c.querySelector(`#${H.kurz.id}`)!, bloecke[0])).toBe(true);
-    expect(folgt(bloecke[0], c.querySelector(`#${H.was.id}`)!)).toBe(true);
-    expect(nb(bloecke[0].textContent)).toContain(`Meine Top 3 Halal-Depots aus ${depotAnzahl}`);
-    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL);
-    expect(bloecke[0].querySelectorAll("p").length).toBe(1);
-    expect(bloecke[1].querySelector("a")!.getAttribute("href")).toBe(MATCH_ZIEL);
-    expect(bloecke[1].querySelector("a")!.textContent).toBe(SELBSTTEST_TEXT);
-    expect(nb(bloecke[1].textContent)).toContain(selbsttestTitel("depot", depotAnzahl));
-    expect(folgt(c.querySelector(`#${H.depots.id}`)!, bloecke[1])).toBe(true);
+    // SEO118-09: die Top 3 stehen einmal, nach dem Selbsttest (der frühe Block „Meine Top 3“ ist weg)
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["match", "top3"]);
+    const [m, t3] = bloecke;
+    expect(m.getAttribute("data-erster")).toBe("ja");
+    expect(m.querySelector("a")!.getAttribute("href")).toBe(MATCH_ZIEL);
+    expect(m.querySelector("a")!.textContent).toBe(SELBSTTEST_TEXT);
+    expect(nb(m.textContent)).toContain(selbsttestTitel("depot", depotAnzahl));
+    expect(folgt(c.querySelector(`#${H.depots.id}`)!, m)).toBe(true);
     // SEO118-09: der letzte Block ist der Top-3-Block der Depots, nicht mehr der Aufruf zu Platz 1; der Grund für Platz 1 steht im Schluss
-    expect(nb(bloecke[2].textContent)).toContain(DEPOT_TOP3_AUFRUF.titel);
-    expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(DEPOT_TOP3_AUFRUF.ziel);
+    expect(nb(t3.textContent)).toContain(DEPOT_TOP3_AUFRUF.titel);
+    expect(t3.querySelector("a")!.getAttribute("href")).toBe(DEPOT_TOP3_AUFRUF.ziel);
     expect(text(c).querySelectorAll('[data-form="eins"]').length).toBe(0);
     pruefeTop3Rechts(c, "depot");
     expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"] [data-vorlage="platz-eins-grund"]')!.textContent)).toBe(nb(SCHLUSS_GRUND));
     expect(SCHLUSS_GRUND).toContain("Gold-ETC");
-    for (let i = 0; i < 2; i++) expect([...text(c).querySelectorAll("h2")].filter((h) => folgt(bloecke[i], h) && folgt(h, bloecke[i + 1])).length).toBeGreaterThan(0);
-    expect([...text(c).querySelectorAll('aside, [data-vorlage="aufruf-satz"]')].filter((x) => folgt(bloecke[2], x))).toEqual([]);
+    expect([...text(c).querySelectorAll("h2")].filter((h) => folgt(m, h) && folgt(h, t3)).length).toBeGreaterThan(0);
+    expect([...text(c).querySelectorAll('aside, [data-vorlage="aufruf-satz"]')].filter((x) => folgt(t3, x))).toEqual([]);
     for (const a of c.querySelectorAll('[data-vorlage="aufruf-block"] a, [data-vorlage="aufruf-rechts"] a, [data-vorlage="schluss-aufruf"] a')) expect((a.textContent ?? "").trim().split(/\s+/).length).toBeLessThanOrEqual(4);
     {
       const k = c.querySelector('[data-vorlage="schluss-aufruf"] a')!;

@@ -107,8 +107,6 @@ describe("/blog/halal-gold-kaufen", () => {
   it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest Depot, dann der Top-3-Block (SEO118-09), Karte rechts Top 3, im Schluss der Grund und der Knopf zur Nr. 1 für Gold", () => {
     const c = zeige();
     pruefeAufrufeSeo118(c, {
-      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
-      top3Ziel: TOP3_ZIEL,
       matchTitel: selbsttestTitel("depot", depotAnzahl),
       matchZiel: MATCH_ZIEL,
       nr1Ziel: NR1_ZIEL,

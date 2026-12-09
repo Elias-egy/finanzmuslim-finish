@@ -106,11 +106,9 @@ describe("/blog/ist-bitcoin-halal", () => {
 
   it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, danach die Brücke vom Hebel zum Depot mit dem Top-3-Block (SEO118-09), Karte rechts Top 3, im Schluss der Grund und der Knopf zur Nr. 1 (nie Krypto als Aufruf)", () => {
     const c = zeige();
+    // SEO118-09: ferne Themen haben im Text genau einen Aufruf, die Brücke mit den Top 3.
     pruefeAufrufeSeo118(c, {
-      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
-      top3Ziel: TOP3_ZIEL,
-      matchTitel: selbsttestTitel("depot", depotAnzahl),
-      matchZiel: MATCH_ZIEL,
+      formen: ["top3"],
       nr1Ziel: nr1.anbieter.link!,
     });
     pruefeBrueckeDepot(c, { nr1Name: nr1.anbieter.name });

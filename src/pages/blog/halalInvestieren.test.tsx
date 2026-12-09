@@ -69,12 +69,12 @@ describe("/blog/halal-investieren", () => {
       "Häufige Fragen zu halal investieren",
       "Quellen",
     ]);
-    // Aufruf 1 nach „Kurz gesagt“, Aufruf 2 nach „Auf einen Blick“, Aufruf 3 nach dem Depot-Abschnitt
+    // SEO118-09: Aufruf 1 (Selbsttest) nach „Auf einen Blick“, Aufruf 2 (Top 3) nach dem Depot-Abschnitt; der frühe Block „Meine Top 3“ ist weg
     const bloecke = [...c.querySelectorAll('[data-vorlage="aufruf-block"]')];
+    expect(bloecke.length).toBe(2);
     const vor = (h: string, b: Element) => Boolean(c.querySelector(`#${h}`)!.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-    expect(vor("kurz-gesagt", bloecke[0]) && !vor("auf-einen-blick", bloecke[0])).toBe(true);
-    expect(vor("auf-einen-blick", bloecke[1]) && !vor("was-ist-halal-investieren", bloecke[1])).toBe(true);
-    expect(vor("depot-fuer-anfaenger", bloecke[2]) && !vor("checkliste", bloecke[2])).toBe(true);
+    expect(vor("auf-einen-blick", bloecke[0]) && !vor("was-ist-halal-investieren", bloecke[0])).toBe(true);
+    expect(vor("depot-fuer-anfaenger", bloecke[1]) && !vor("checkliste", bloecke[1])).toBe(true);
   });
 
   it("Tabelle: Kosten zuerst, mehr als zwei Merkmale, Zahlen aus den Daten", () => {

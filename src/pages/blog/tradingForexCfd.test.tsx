@@ -9,7 +9,7 @@ import { topDrei } from "@/components/blog/bausteine2";
 import { depotAnzahl } from "@/data/depotRatgeber";
 import { weiterleitungen, festeRouten, bewusstDraussen } from "@/data/routen";
 import { pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
-import { pruefeAufrufeDepotStandard, pruefeBrueckeDepot } from "./aufrufeSeo118";
+import { pruefeAufrufeSeo118, pruefeBrueckeDepot } from "./aufrufeSeo118";
 import { pruefeAntwortZuerst } from "./wissenPruefung";
 
 /**
@@ -124,7 +124,8 @@ describe("/blog/ist-trading-haram", () => {
 
   it("drei Aufrufe in Ordnung (SEO118-09: der letzte ist der Top-3-Block nach der Brücke), Money Page im ersten Drittel, Geschwister verlinkt, kein Partnerausbau", () => {
     const c = zeige();
-    pruefeAufrufeDepotStandard(c);
+    // SEO118-09: ferne Themen haben im Text genau einen Aufruf, die Brücke mit den Top 3.
+    pruefeAufrufeSeo118(c, { formen: ["top3"], nr1Ziel: topDrei()[0].anbieter.link! });
     pruefeBrueckeDepot(c, { nr1Name: topDrei()[0].anbieter.name });
     pruefeBilderUndLinks(c);
     pruefeText(c);
@@ -133,8 +134,8 @@ describe("/blog/ist-trading-haram", () => {
     expect(hrefs.indexOf("/vergleich/depot")).toBeGreaterThanOrEqual(0);
     expect(hrefs.indexOf("/vergleich/depot")).toBeLessThanOrEqual(1);
     for (const h of ["/blog/maysir", "/blog/gharar", "/blog/sind-aktien-haram", "/blog/ist-bitcoin-halal", "/blog/halal-gold-kaufen", "/vergleich/edelmetalle", "/halal-anlagen"]) expect(hrefs, h).toContain(h);
-    // Bis zum ersten Anbieter-Kasten nur Links zu Vergleichen (Regelbuch SEO54, Skill Schritt 12)
-    const block1 = text.querySelector('[data-vorlage="aufruf-block"]')!;
+    // Bis zur ersten H2 nur Links zu Vergleichen (Regelbuch SEO54, Skill Schritt 12); SEO118-09: der frühe Anbieter-Kasten ist weg, darum zählt die Einleitung
+    const block1 = text.querySelector("h2")!;
     const vorher = [...text.querySelectorAll("a")].filter((a) => Boolean(a.compareDocumentPosition(block1) & Node.DOCUMENT_POSITION_FOLLOWING));
     for (const a of vorher) expect(a.getAttribute("href") ?? "", a.textContent ?? "").toMatch(/^\/vergleich\//);
     // SEO118-09: die Brücke mit dem Top-3-Block steht dort, wo vorher der Aufruf zu Platz 1 stand: im Abschnitt „Halal Trading“, vor „Was kannst du stattdessen tun?“

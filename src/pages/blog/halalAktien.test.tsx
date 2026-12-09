@@ -93,7 +93,7 @@ describe("/blog/halal-aktien", () => {
     pruefeAufrufeDepotStandard(c);
     const bloecke = [...text(c).querySelectorAll('[data-vorlage="aufruf-block"]')];
     expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
-    expect(Boolean(bloecke[0].compareDocumentPosition(c.querySelector(`#${H.was.id}`)!) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+    // SEO118-09: der frühe Block „Meine Top 3“ ist weg, der erste Block ist der Selbsttest nach „Kurz gesagt“
     expect(Boolean(c.querySelector(`#${H.kurz.id}`)!.compareDocumentPosition(bloecke[0]) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
     // der Partnerlink steht erst ab Block 3 und im Schluss: im Text vor Block 1 kein /out/-Link
     const vorBlock1 = [...text(c).querySelectorAll('a[href^="/out/"]')].filter((a) => Boolean(a.compareDocumentPosition(bloecke[0]) & Node.DOCUMENT_POSITION_FOLLOWING));

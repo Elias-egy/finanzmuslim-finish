@@ -7,7 +7,6 @@ import { DEPOT_HALAL_SATZ, depotAnzahl, depotReihe } from "@/data/depotRatgeber"
 import { FLATEX_RISIKO, FLATEX_SPARPLAN_KOSTEN, FLATEX_VERWAHR } from "@/data/flatexHinweise";
 import { beitragName } from "@/data/wissenBeitraege";
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
-import { DEPOT_TOP3_AUFRUF } from "./aufrufEnde";
 import { pruefeAntwortZuerst, pruefeTop3Rechts } from "./wissenPruefung";
 
 /** SEO117 R5 (08.12.2026): /blog/kinderdepot, Hauptwort „kinderdepot“ (Semrush 3.600), nur Depots mit belegtem Kinderdepot. */
@@ -100,11 +99,10 @@ describe("/blog/kinderdepot", () => {
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
     const bloecke = [...text.querySelectorAll('[data-vorlage="aufruf-block"]')];
     // SEO118-09: kein Aufruf im Text direkt zu einem Anbieter, der Top-3-Block ersetzt den alten Platz-1-Block.
-    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "top3"]);
+    // Die Top 3 stehen einmal: der frühe Block mit den Depots, die ein Kinderdepot haben (passender als die allgemeine Top 3).
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match"]);
     expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe("/vergleich/depot");
     expect(nbsp(bloecke[1].textContent)).toContain(selbsttestTitel("depot", depotAnzahl));
-    expect(nbsp(bloecke[2].textContent)).toContain(DEPOT_TOP3_AUFRUF.titel);
-    expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(DEPOT_TOP3_AUFRUF.ziel);
     expect(text.querySelectorAll('[data-form="eins"]').length).toBe(0);
     pruefeTop3Rechts(c, "depot");
     const eins = MIT_KINDERDEPOT[0].a;

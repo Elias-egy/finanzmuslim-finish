@@ -1,7 +1,7 @@
 import { expect } from "vitest";
 import { DEPOT_TOP3_AUFRUF, PLATZ_EINS_GRUND_DEPOT } from "./aufrufEnde";
 import { pruefeTop3Rechts } from "./wissenPruefung";
-import { TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
+import { topDrei } from "@/components/blog/bausteine2";
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { depotAnzahl } from "@/data/depotRatgeber";
 
@@ -16,7 +16,7 @@ const folgt = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) &
 export const pruefeAufrufeSeo118 = (
   c: HTMLElement,
   o: {
-    /** Ordnung der Blöcke im Text; Standard top3, match, top3 (der letzte ist der Top-3-Block nach SEO118-09) */
+    /** Ordnung der Blöcke im Text; Standard match, top3 (der letzte ist der Top-3-Block nach SEO118-09; der frühe Block „Meine Top 3“ ist weg, damit die Top 3 nur einmal stehen) */
     formen?: string[];
     /** Titel und Ziel des ersten Top-3-Blocks, falls der Beitrag einen eigenen vorn hat */
     top3Titel?: string;
@@ -33,7 +33,7 @@ export const pruefeAufrufeSeo118 = (
 ) => {
   const t = c.querySelector('[data-vorlage="beitragstext"]')!;
   const bloecke = [...t.querySelectorAll('[data-vorlage="aufruf-block"]')];
-  expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(o.formen ?? ["top3", "match", "top3"]);
+  expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(o.formen ?? ["match", "top3"]);
   expect(t.querySelectorAll('[data-form="eins"]').length, "kein Aufruf direkt zu Platz 1 im Text (SEO118-09)").toBe(0);
   const letzter = bloecke[bloecke.length - 1];
   expect(nb(letzter.textContent)).toContain(DEPOT_TOP3_AUFRUF.titel);
@@ -97,11 +97,9 @@ export const pruefeBrueckeDepot = (c: HTMLElement, o: { nr1Name: string; anteilM
   }
 };
 
-/** Die Standard-Prüfung der Depot-Beiträge mit den Blöcken Top 3 (Meine Top 3 Halal-Depots), Selbsttest, Top 3 (Entdecke …) und Schluss zu Platz 1 des Depot-Vergleichs. */
+/** Die Standard-Prüfung der Depot-Beiträge mit den Blöcken Selbsttest, Top 3 (Entdecke …) und Schluss zu Platz 1 des Depot-Vergleichs. */
 export const pruefeAufrufeDepotStandard = (c: HTMLElement) =>
   pruefeAufrufeSeo118(c, {
-    top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
-    top3Ziel: TOP3_ZIEL,
     matchTitel: selbsttestTitel("depot", depotAnzahl),
     matchZiel: "/check?art=depot",
     nr1Ziel: topDrei()[0].anbieter.link!,

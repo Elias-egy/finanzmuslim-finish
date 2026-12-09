@@ -434,8 +434,7 @@ const HalalInvestieren = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 1 (ENDSYSTEM 2.5 c Nr. 4, R1.51: beim Investieren die Top 3 Depots; R1.43: Top 3 führen zum Top-3-Freebie). */}
-      <Base44Aufruf erster form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" ziel={TOP3_ZIEL} stelle="text-vorn" />
+      {/* SEO118-09: der frühe Block „Meine Top 3“ fällt weg, die Top 3 stehen einmal nach der Erklärung („Entdecke meine Top 3 …“). */}
 
       <section>
         <H2 id={H.blick.id}>{H.blick.text}</H2>
@@ -493,7 +492,7 @@ const HalalInvestieren = () => (
       </section>
 
       {/* Aufruf 2 (2.5 c Nr. 6): Selbsttest. */}
-      <Base44Aufruf form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
+      <Base44Aufruf erster form="match" titel={selbsttestTitel("depot", depotAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL} stelle="text-kurz" />
 
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
