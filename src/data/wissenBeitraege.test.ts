@@ -138,6 +138,10 @@ describe("Blog-Register", () => {
     "gharar": "9. Dezember 2026",
     "ertraege-reinigen": "9. Dezember 2026",
     "dispo-und-schulden": "9. Dezember 2026",
+    // SEO118 Runde 14 (09.12.2026): Halal-Kredit freigegeben (Elias SEO118-07), KT Bank ohne Werbung, zwei echte Bilder.
+    "halal-kredit-ohne-zinsen": "9. Dezember 2026",
+    // SEO118 Runde 14 (09.12.2026): Norisbank Erfahrungen ohne Trustpilot, Tabelle zitierbar, Bilder (Helfer A, runde14a.md).
+    "norisbank-erfahrungen": "9. Dezember 2026",
   };
 
   // SEO107 Nacht (E2): auch die 16 umgezogenen Wissensbeiträge tragen als Namen in der Übersicht wortgleich die H1 ihrer Seite.
@@ -202,7 +206,14 @@ describe("Blog-Register", () => {
     const app = readFileSync("src/App.tsx", "utf8");
     const oeffentlich = ["public/sitemap.xml", "public/llms.txt", "public/rss.xml"].map((d) => readFileSync(d, "utf8"));
     const menue = readFileSync("src/components/site/navData.ts", "utf8");
-    expect([...ERFAHRUNG_NICHT_LIVE]).toEqual(["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen", "/blog/traders-place-erfahrungen"]);
+    // SEO118 Runde 14 (09.12.2026, Elias SEO118-07): KT Bank und Norisbank Erfahrungen sind frei, nur Traders Place bleibt draußen.
+    expect([...ERFAHRUNG_NICHT_LIVE]).toEqual(["/blog/traders-place-erfahrungen"]);
+    for (const pfad of ["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen"]) {
+      expect(pfade, pfad).toContain(pfad);
+      expect(nichtIndexiert, pfad).not.toContain(pfad);
+      expect(wissenBeitraege.map(beitragPfad), pfad).toContain(pfad);
+      for (const d of oeffentlich) expect(d, pfad).toContain(pfad);
+    }
     expect(BEITRAEGE_NICHT_LIVE.map(beitragPfad)).toEqual([...ERFAHRUNG_NICHT_LIVE, ...RATGEBER_NICHT_LIVE]);
     for (const pfad of [...ERFAHRUNG_NICHT_LIVE, ...RATGEBER_NICHT_LIVE]) {
       expect(app, pfad).toContain(`path="${pfad}"`);

@@ -75,8 +75,9 @@ const TradeRepublicAlternative = lazy(() => import("./pages/blog/TradeRepublicAl
 // SEO117 R5: zwei neue Seiten (Hauptwörter „depot eröffnen“ 2.400 und „kinderdepot“ 3.600).
 const DepotEroeffnen = lazy(() => import("./pages/blog/DepotEroeffnen.tsx"));
 const Kinderdepot = lazy(() => import("./pages/blog/Kinderdepot.tsx"));
-// SEO106 B7 (Prüfung 10 M3): /blog/scalable-capital-vs-trade-republic und /blog/s-broker-vs-trade-republic sind zurückgestellt (nie live, Plan v3 B6
-// nicht gebaut). Dateien und Tests bleiben; Wiedereinhängen siehe src/data/zurueckgestellt.ts.
+// SEO118 Runde 14 (09.12.2026, Elias SEO118-07: Freigabe nach Umsetzung, S Broker als Erstes): die zwei Versus-Seiten wieder eingehängt (vorher SEO106 B7 zurückgestellt).
+const ScalableVsTradeRepublic = lazy(() => import("./pages/blog/ScalableVsTradeRepublic.tsx"));
+const SBrokerVsTradeRepublic = lazy(() => import("./pages/blog/SBrokerVsTradeRepublic.tsx"));
 // SEO106 B4a: Bank-Seite und KT-Bank-Seite (Plan v3 B2, B5); die Alternativen-Seiten Revolut, N26, Sparkasse, KT Bank waren nie live und sind weggefallen.
 const KtBankHalal = lazy(() => import("./pages/blog/KtBankHalal.tsx"));
 // SEO107 E3 (06.12.2026): sechs neue Beiträge der Nacht (Bau-Helfer N1 bis N3).
@@ -223,6 +224,8 @@ const App = () => (
             <Route path="/blog/kinderdepot" element={<Kinderdepot />} />
             <Route path="/blog/halal-investieren" element={<HalalInvestieren />} />
             <Route path="/blog/trade-republic-halal" element={<TradeRepublicHalal />} />
+            <Route path="/blog/scalable-capital-vs-trade-republic" element={<ScalableVsTradeRepublic />} />
+            <Route path="/blog/s-broker-vs-trade-republic" element={<SBrokerVsTradeRepublic />} />
             {/* SEO99: neuer Blog-Aufbau, beide noindex und nicht in der Sitemap (routen.ts, nichtIndexiert). */}
             <Route path="/blog/trade-republic-depotuebertrag" element={<TradeRepublicDepotuebertrag />} />
             {/* RN6: Check ersetzt das alte Quiz (VergleichAssistent bleibt im Code, rückholbar). */}

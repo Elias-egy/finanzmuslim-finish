@@ -56,12 +56,14 @@ import { beitragName } from "@/data/wissenBeitraege";
  * Karte: ~/.claude/handoffs/seo100-setup/karten-acht/s-broker-vs-trade-republic.seo.json. Hauptwort „s broker vs trade republic“ (Ahrefs 03.12.2026: 200 Suchen).
  * Kein Doppel: „trade republic alternative“ gehört /blog/trade-republic-halal (B1 Paket 1), „depot vergleich“ gehört /vergleich/depot, „scalable capital vs trade republic“
  * gehört /blog/scalable-capital-vs-trade-republic. Partnerlinks: S Broker und Smartbroker+ über ihren /out-Link aus den Daten, Trade Republic hat kein Partnerprogramm.
+ * SEO118 Runde 14 (09.12.2026), Elias SEO118-07: „Ich auch immer S Broker als allererstes … So ist sogar besser, dass Trade Republic in der Mitte ist.“ Darum stehen alle
+ * Tabellen und Listen in der Reihenfolge S Broker, Trade Republic, Smartbroker+ (S Broker ist Platz 1 aus den Daten, Test). Die Bilder bleiben. Freigegeben am selben Tag.
  */
 
 const PFAD = "/blog/s-broker-vs-trade-republic";
 const URL_VOLL = `${SITE}${PFAD}`;
 const VEROEFFENTLICHT = { text: "03.12.2026", iso: "2026-12-03T09:00:00+01:00" };
-const AKTUALISIERT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich.";
 
@@ -732,10 +734,10 @@ const SBrokerVsTradeRepublic = () => (
               <strong>S Broker:</strong> {zahl(sbS)}.
             </li>
             <li>
-              <strong>Smartbroker+:</strong> alle {smS.y}.
+              <strong>Trade Republic:</strong> nur der iShares USD Sukuk.
             </li>
             <li>
-              <strong>Trade Republic:</strong> nur der iShares USD Sukuk.
+              <strong>Smartbroker+:</strong> alle {smS.y}.
             </li>
           </ul>
           <p>
@@ -751,14 +753,15 @@ const SBrokerVsTradeRepublic = () => (
         <Fliesstext>
           <ul>
             <li>
+              <strong>S Broker:</strong> startet mit {sparrateAb(sb)} € und läuft {rhythmus(sb)}.
+            </li>
+            <li>
               <strong>Trade Republic:</strong> startet mit {sparrateAb(tr)} € und läuft {rhythmus(tr)}.
             </li>
             <li>
-              <strong>Smartbroker+:</strong> startet {DATEN_AUSSAGEN.smTrGleicheSparrate ? "auch " : ""}mit {sparrateAb(sm)} € und läuft {rhythmus(sm)}.
-            </li>
-            <li>
-              <strong>S Broker:</strong> startet mit {sparrateAb(sb)} € und läuft {DATEN_AUSSAGEN.sbSmGleicherRhythmus ? "ebenfalls " : ""}
-              {rhythmus(sb)}.
+              <strong>Smartbroker+:</strong> startet {DATEN_AUSSAGEN.smTrGleicheSparrate ? "auch " : ""}mit {sparrateAb(sm)} € und läuft{" "}
+              {DATEN_AUSSAGEN.sbSmGleicherRhythmus ? "wie S Broker " : ""}
+              {rhythmus(sm)}.
             </li>
           </ul>
           <p>

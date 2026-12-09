@@ -23,17 +23,17 @@ import type { WissenBeitrag } from "./wissenBeitraege";
  * (Rubrik über dem Titel der Seite selbst), `titelbilder.ts`, `ankertexte.ts`. Der Link auf /blog/scalable-capital-vs-trade-republic in
  * `HalalInvestieren.tsx` bleibt, weil diese Seite in B7 nicht geändert werden durfte (Notiz pruefung10-bau.md).
  */
-export const ZURUECKGESTELLT = ["/blog/scalable-capital-vs-trade-republic", "/blog/s-broker-vs-trade-republic"] as const;
+/*
+ * SEO118 Runde 14 (09.12.2026), Elias SEO118-07 (Vault raw/2026-12-09-elias-seo118-07-freigabe-feedback-fuenf-beitraege.md): „Ich würde unsere Nummer eins S Broker auf eins
+ * packen … So ist sogar besser, dass Trade Republic in der Mitte ist.“ Nach dem Umbau (S Broker in jeder Tabelle und Übersicht zuerst) sind beide Seiten wieder eingehängt:
+ * Route in App.tsx, routen.ts, Register wissenBeitraege, llms.txt, Sitemap und Feed (Schritte 1 bis 3, 6 und 8 oben). Menü, Startseite und Link auf der Bank-Seite
+ * (Schritte 4, 5, 7) sind nicht zurückgestellt worden, sie bleiben eine eigene Entscheidung. Die Listen bleiben als leere Hülle für die Tests.
+ */
+export const ZURUECKGESTELLT: readonly string[] = [];
 
-export const ROUTEN_ZURUECK = [
-  { pfad: "/blog/scalable-capital-vs-trade-republic", quelle: ["src/pages/blog/ScalableVsTradeRepublic.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
-  { pfad: "/blog/s-broker-vs-trade-republic", quelle: ["src/pages/blog/SBrokerVsTradeRepublic.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
-] as const;
+export const ROUTEN_ZURUECK: readonly { pfad: string; quelle: string[]; changefreq: string; prioritaet: string }[] = [];
 
-export const BEITRAEGE_ZURUECK: WissenBeitrag[] = [
-  { slug: "scalable-capital-vs-trade-republic", name: "Scalable Capital vs Trade Republic vs S Broker: Welches Depot ist das beste für Muslime in 2026?", motiv: "handy", desc: "Sieh, wo du als Muslim die meisten Halal ETFs ohne Zinsen kaufst und was die Order kostet.", thema: "Investieren", datum: "4. Dezember 2026" },
-  { slug: "s-broker-vs-trade-republic", name: "S Broker vs Trade Republic vs Smartbroker+: Welches Depot ist das beste für Muslime in 2026?", motiv: "handy", desc: "Sieh, wo du als Muslim die meisten Halal ETFs ohne Zinsen kaufst und was die Order bei den drei kostet.", thema: "Investieren", datum: "4. Dezember 2026" },
-];
+export const BEITRAEGE_ZURUECK: WissenBeitrag[] = [];
 
 /**
  * SEO108 (06.12.2026), Elias (raw/2026-12-06-elias-seo108-01-struktur-wie-andere-bank-seite-hooks-antworten-semrush-behalten.md Z. 7): „Erfahrung aber noch nicht
@@ -44,7 +44,8 @@ export const BEITRAEGE_ZURUECK: WissenBeitrag[] = [
  * Wiedereinhängen: Einträge unten zurück ins Register, die Adressen aus nichtIndexiert zurück in festeRouten (routen.ts), llms.txt, dann node scripts/rss.mjs und
  * node scripts/sitemap.mjs.
  */
-export const ERFAHRUNG_NICHT_LIVE = ["/blog/kt-bank-erfahrungen", "/blog/norisbank-erfahrungen", "/blog/traders-place-erfahrungen"] as const;
+/* SEO118 Runde 14 (09.12.2026), Elias SEO118-07 (Freigabe nach Umsetzung): KT Bank und Norisbank Erfahrungen sind frei (Liste Vault data/seo/seo118/runde14a.md), Traders Place bleibt draußen. */
+export const ERFAHRUNG_NICHT_LIVE: readonly string[] = ["/blog/traders-place-erfahrungen"];
 
 /**
  * Elias, Rückmeldung zum ersten Release (06.12.2026): Der Halal-Kredit-Guide (/blog/halal-kredit, Datei src/pages/wissen/HalalKreditOhneZinsen.tsx) geht nicht
@@ -54,15 +55,12 @@ export const ERFAHRUNG_NICHT_LIVE = ["/blog/kt-bank-erfahrungen", "/blog/norisba
  * zurück in festeRouten (routen.ts, `wissenBeitrag("halal-kredit", "HalalKreditOhneZinsen.tsx")`), die Links zurück (git log dieser Änderung), llms.txt, dann
  * node scripts/rss.mjs und node scripts/sitemap.mjs.
  */
-export const RATGEBER_NICHT_LIVE = ["/blog/halal-kredit"] as const;
+/* SEO118 Runde 14 (09.12.2026): /blog/halal-kredit ist frei (Elias SEO118-07), Eintrag zurück im Register nach „dispo-und-schulden“, Adresse in festeRouten. */
+export const RATGEBER_NICHT_LIVE: readonly string[] = [];
 
-const RATGEBER_BEITRAEGE_NICHT_LIVE: WissenBeitrag[] = [
-  { slug: "halal-kredit-ohne-zinsen", name: "Halal Kredit in 2026: der komplette Guide zum Kredit ohne Zinsen", motiv: "kredit", pfad: "/blog/halal-kredit", desc: "Sieh, was statt Kredit erlaubt ist, und rechne, was Sparen bringt.", thema: "Alltag", datum: "6. Dezember 2026" },
-];
+const RATGEBER_BEITRAEGE_NICHT_LIVE: WissenBeitrag[] = [];
 
 export const BEITRAEGE_NICHT_LIVE: WissenBeitrag[] = [
-  { slug: "kt-bank-erfahrungen", name: "KT Bank Erfahrungen 2026: was Kunden über Girokonto, App und Kosten sagen", motiv: "karte", desc: "Sieh, was Kunden über das Girokonto der KT Bank sagen und was es kostet.", thema: "Alltag", datum: "6. Dezember 2026" },
-  { slug: "norisbank-erfahrungen", name: "Norisbank Erfahrungen 2026: was Kunden über Girokonto, App und Service sagen", motiv: "karte", desc: "Sieh, was Kunden über das Girokonto der Norisbank sagen und was es kostet.", thema: "Alltag", datum: "8. Dezember 2026" },
   { slug: "traders-place-erfahrungen", name: "Traders Place Erfahrungen 2026: was Kunden über Depot, App und Service sagen", motiv: "handy", desc: "Sieh, was Kunden über Traders Place sagen, was das Depot kostet und welchen Platz es im Vergleich hat.", thema: "Investieren", datum: "6. Dezember 2026" },
   ...RATGEBER_BEITRAEGE_NICHT_LIVE,
 ];

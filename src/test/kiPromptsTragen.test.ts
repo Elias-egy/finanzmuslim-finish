@@ -120,8 +120,9 @@ const PROMPTS: Prompt[] = [
   {
     frage: "Ist ein Kredit haram und welche halal Alternativen gibt es?",
     seite: "/blog/halal-kredit",
-    art: "todo",
-    grund: "Seite zurückgestellt, wartet auf Elias (Übergabe SEO118 Abschnitt 5, Bauliste Runde 11 Abschnitt 7)",
+    // SEO118 Runde 14 (09.12.2026): Seite freigegeben (Elias SEO118-07), die Frage steht als H2 „Warum ist ein normaler Kredit nicht halal?“.
+    art: "frage",
+    fassungen: ["Warum ist ein normaler Kredit nicht halal?", "Gibt es einen Halal Kredit?"],
   },
   { frage: "Ist Leasing haram?", seite: "/blog/ist-leasing-haram", art: "frage" },
   { frage: "Ist Ratenzahlung haram?", seite: "/blog/ratenzahlung-haram", art: "frage" },

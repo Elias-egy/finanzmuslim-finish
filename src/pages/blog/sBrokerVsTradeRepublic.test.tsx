@@ -122,7 +122,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     expect(kopf.querySelector('[data-vorlage="rubrik"]')!.textContent).toBe("Depot");
     const autor = kopf.querySelector('[data-vorlage="autorzeile"]')!;
     expect([...autor.children].map((k) => k.tagName)).toEqual(["IMG", "DIV"]);
-    expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 04\.12\.2026/);
+    expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 03\.12\.2026.*Aktualisiert 09\.12\.2026/);
     // Podest: Platz 1 aus den Daten (S Broker) in der Mitte, Platz 2 (Smartbroker+) links, Platz 3 (Trade Republic) rechts
     expect(TITELBILD_PODEST.map((b) => b.name)).toEqual(["S Broker", "Smartbroker+", "Trade Republic"]);
     expect(TITELBILD_PODEST.map((b) => b.platz)).toEqual([rang(SB), rang(SM), rang(TR)]);
@@ -354,9 +354,14 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     expect(t).toContain("Smartbroker+: alle 3.");
     expect(t).toContain("Trade Republic: nur der iShares USD Sukuk.");
     expect(t).toContain("Alle drei führen die 7 Gold- und Silberprodukte aus unserem Vergleich, du kaufst sie im selben Depot wie deinen ETF.");
+    // SEO118 Runde 14 (Elias SEO118-07: „S Broker als allererstes … Trade Republic in der Mitte“): Listen in der Reihenfolge der Tabelle.
+    expect(t).toContain("S Broker: startet mit 5 € und läuft jeden Monat, alle 2 Monate, jedes Quartal, jedes Halbjahr oder einmal im Jahr.");
     expect(t).toContain("Trade Republic: startet mit 1 € und läuft jede Woche, alle 2 Wochen, jeden Monat oder jedes Quartal.");
-    expect(t).toContain("Smartbroker+: startet auch mit 1 € und läuft jeden Monat, alle 2 Monate, jedes Quartal, jedes Halbjahr oder einmal im Jahr.");
-    expect(t).toContain("S Broker: startet mit 5 € und läuft ebenfalls jeden Monat, alle 2 Monate, jedes Quartal, jedes Halbjahr oder einmal im Jahr.");
+    expect(t).toContain("Smartbroker+: startet auch mit 1 € und läuft wie S Broker jeden Monat, alle 2 Monate, jedes Quartal, jedes Halbjahr oder einmal im Jahr.");
+    expect(t.indexOf("S Broker: startet")).toBeLessThan(t.indexOf("Trade Republic: startet"));
+    expect(t.indexOf("Trade Republic: startet")).toBeLessThan(t.indexOf("Smartbroker+: startet"));
+    expect(t.indexOf("S Broker: 2 von 3.")).toBeLessThan(t.indexOf("Trade Republic: nur der iShares USD Sukuk."));
+    expect(t.indexOf("Trade Republic: nur der iShares USD Sukuk.")).toBeLessThan(t.indexOf("Smartbroker+: alle 3."));
     expect(t).toContain("Jede Woche einen kleinen Betrag in deinen Halal ETF zu legen, geht nur bei Trade Republic.");
     expect(merkmale.textContent).not.toMatch(/Wertpapierkredit|Optionen, Futures/);
     const halalFrage = [...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((h) => h.textContent === "Worauf achte ich als Muslim bei diesen drei Depots?")!;
@@ -519,7 +524,7 @@ describe("/blog/s-broker-vs-trade-republic", () => {
     const post = graph.find((k: { "@type": string }) => k["@type"] === "BlogPosting");
     expect(post.headline).toBe(H1_TITEL);
     expect(post.url).toBe("https://finanzmuslim.com/blog/s-broker-vs-trade-republic");
-    expect(post.dateModified).toMatch(/^2026-12-04/);
+    expect(post.dateModified).toMatch(/^2026-12-09/);
   });
 
   it("geschützte Leerzeichen: „8 von 12“, „Platz N“ und „500 €“ in den schmalen Zellen brechen nie mitten in der Angabe", () => {

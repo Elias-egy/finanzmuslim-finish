@@ -58,8 +58,9 @@ describe("SEO115 Muss und Soll", () => {
       // SEO116 Hebel 2: beide Adressen sprangen auf die Startseite mit noindex
       "/vorlagen/top-100-halal-aktien": "/blog/halal-aktien",
       "/vorlagen/gold-check": "/blog/goldsparplan",
-      "/wissen/halal-kredit-ohne-zinsen": "/blog/haus-kaufen-ohne-zinsen",
-      "/blog/halal-kredit-ohne-zinsen": "/blog/haus-kaufen-ohne-zinsen",
+      // SEO118 Runde 14 (09.12.2026): /blog/halal-kredit ist frei, die alten Adressen gehen wieder dorthin (routen.ts wissenUmzug).
+      "/wissen/halal-kredit-ohne-zinsen": "/blog/halal-kredit",
+      "/blog/halal-kredit-ohne-zinsen": "/blog/halal-kredit",
     };
     for (const [von, nach] of Object.entries(soll)) {
       const w = weiterleitungen.find((x) => x.von === von);

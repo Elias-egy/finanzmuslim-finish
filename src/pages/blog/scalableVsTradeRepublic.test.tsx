@@ -94,7 +94,7 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     const autor = kopf.querySelector('[data-vorlage="autorzeile"]')!;
     // Durchgang 2 (R2): Foto, daneben Name und Datum (am Handy nebeneinander, ab md gestapelt)
     expect([...autor.children].map((k) => k.tagName)).toEqual(["IMG", "DIV"]);
-    expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 26\.11\.2026.*Aktualisiert 04\.12\.2026/);
+    expect(autor.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 26\.11\.2026.*Aktualisiert 09\.12\.2026/);
     // SEO104 (Elias SEO103-04/-05/-10): die drei Anbieter als EIN Querformat-Bild aus einer Datei, S Broker (Nr. 1) in der Mitte, Scalable links, Trade Republic rechts; kein Band, kein „vs“
     const bild = kopf.querySelector('[data-vorlage="titelbild-foto"]')!;
     expect(bild.getAttribute("src")).toBe("/bilder/blog/scalable-capital-vs-trade-republic/titelbild.jpg");
@@ -156,31 +156,32 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     expect(ueberblick.textContent).toBe("Scalable Capital vs Trade Republic vs S Broker auf einen Blick");
     const abschnitt = ueberblick.closest("section")!;
     const kopf = [...abschnitt.querySelectorAll("table thead th")].map((th) => th.textContent ?? "");
-    expect(kopf.slice(-3)).toEqual(["Scalable Capital", "Trade Republic", "Unsere Nr. 1 S Broker"]);
+    // SEO118 Runde 14 (Elias SEO118-07: „S Broker auf eins packen. Also als Erstes, dann Scalable, dann Trade Republic“): Spalten in der Reihenfolge der Plätze.
+    expect(kopf.slice(-3)).toEqual(["Unsere Nr. 1 S Broker", "Scalable Capital", "Trade Republic"]);
     const zeilen = [...abschnitt.querySelectorAll("tbody th")].map((th) => th.textContent);
     // V1: Platz hinter jedem Namen, aus depotReihe; V4/V5: Börsen als Kriterium, Sukuk nur als letzte Zeile
     expect(zeilen).toEqual(["Platz bei uns", "Am besten für", "Ohne Zinsen nutzbar", "Halal ETFs und Fonds", "Börsen", "Order", "ETF-Sparplan", "Islamische Anleihen, Gold"]);
     const platzZeile = [...abschnitt.querySelectorAll("tbody tr:first-child td")].map((td) => td.textContent);
-    expect(platzZeile).toEqual(["Scalable Capital", "Trade Republic", "S Broker"].map((n) => `${depotReihe.findIndex((a) => a.name === n && ["scalable-capital-free-broker", "trade-republic-depot", "s-broker-direkt-depot"].includes(a.id)) + 1}\u00a0von\u00a069`));
+    expect(platzZeile).toEqual(["S Broker", "Scalable Capital", "Trade Republic"].map((n) => `${depotReihe.findIndex((a) => a.name === n && ["scalable-capital-free-broker", "trade-republic-depot", "s-broker-direkt-depot"].includes(a.id)) + 1}\u00a0von\u00a069`));
     const boersen = [...abschnitt.querySelectorAll("tbody tr:nth-child(5) td")].map((td) => td.textContent);
-    expect(boersen[0]).toBe("nur DE");
+    expect(boersen[1]).toBe("nur DE");
     // M7 (Nacharbeit): kein langes Wort in der Zelle, sonst ist die Tabelle am Handy breiter als der Rahmen und die Spalte der Nr. 1 angeschnitten
     for (const b of boersen) expect(b).not.toMatch(/Deutschland/);
-    expect(boersen[1]).toMatch(/^DE, Europa, USA/);
+    expect(boersen[2]).toMatch(/^DE, Europa, USA/);
     // D5: „Am besten für“ ehrlich, Zahlen aus den Daten; die Spalte S Broker ist als „Unsere Nr. 1“ markiert und leicht getönt
     const fuer = [...abschnitt.querySelectorAll("tbody tr:nth-child(2) td")].map((td) => td.textContent);
     expect(fuer).toEqual([
+      `11\u00a0von\u00a012 Halal ETFs, ${depotReihe.findIndex((a) => a.id === "s-broker-direkt-depot") === 0 ? "unsere Nr.\u00a01" : `Platz\u00a0${depotReihe.findIndex((a) => a.id === "s-broker-direkt-depot") + 1}`}`,
       "die App, wenn du sie hast",
       "nur, wenn du die App hast",
-      `11\u00a0von\u00a012 Halal ETFs, ${depotReihe.findIndex((a) => a.id === "s-broker-direkt-depot") === 0 ? "unsere Nr.\u00a01" : `Platz\u00a0${depotReihe.findIndex((a) => a.id === "s-broker-direkt-depot") + 1}`}`,
     ]);
     // N5: kurz (Zelle höchstens zwei Zeilen am Handy), Zahlen mit geschützten Leerzeichen
-    expect(fuer[2]).toBe("11\u00a0von\u00a012 Halal ETFs, unsere Nr.\u00a01");
-    expect(fuer[2].length).toBeLessThan(40);
+    expect(fuer[0]).toBe("11\u00a0von\u00a012 Halal ETFs, unsere Nr.\u00a01");
+    expect(fuer[0].length).toBeLessThan(40);
     const nr1 = abschnitt.querySelectorAll("th[data-nr-eins]");
     expect(nr1.length).toBe(1);
     expect(nr1[0].textContent).toBe("Unsere Nr. 1 S Broker");
-    expect(abschnitt.querySelectorAll("tbody tr:first-child td")[2].className).toContain("--blog-akzent");
+    expect(abschnitt.querySelectorAll("tbody tr:first-child td")[0].className).toContain("--blog-akzent");
     const nimm = [...abschnitt.querySelectorAll("p")].map((p) => p.textContent ?? "").filter((t) => t.startsWith("Nimm "));
     expect(nimm.map((t) => /^Nimm (.+?)(?: \(Nr\.\u00a0\d+(?: bei uns)?\))?(?: nur)?, wenn/.exec(t)![1])).toEqual(["S Broker", "Scalable Capital", "Trade Republic"]);
     // V3 (Runde 4): S Broker mit der kompletten Auswahl zu den günstigsten Konditionen, kein Satz lässt einen anderen besser als S Broker wirken
@@ -202,16 +203,18 @@ describe("/blog/scalable-capital-vs-trade-republic", () => {
     const h3 = [...abschnitt.querySelectorAll("h3")].map((h) => h.textContent ?? "");
     // VG24-08: der Platz aus depotReihe in jeder Überschrift
     const rangH3 = (id: string) => depotReihe.findIndex((a) => a.id === id) + 1;
+    // SEO118 Runde 14: S Broker zuerst, dann in der Reihenfolge der Plätze.
     expect(h3).toEqual([
+      "S Broker, Nr.\u00a01 bei uns: fast alle Halal ETFs",
       `Scalable Capital, Nr.\u00a0${rangH3("scalable-capital-free-broker")} bei uns: viele Halal ETFs, nur deutsche Börsen`,
       `Trade Republic, Nr.\u00a0${rangH3("trade-republic-depot")} bei uns: der Sparplan jede Woche`,
-      "S Broker, Nr.\u00a01 bei uns: fast alle Halal ETFs",
     ]);
+    expect(rangH3("scalable-capital-free-broker")).toBeLessThan(rangH3("trade-republic-depot"));
     const bilder = [...abschnitt.querySelectorAll("img")];
     expect(bilder.map((b) => b.getAttribute("src"))).toEqual([
+      "/blog/versus/s-broker-startseite.jpg",
       "/blog/versus/scalable-capital-startseite.jpg",
       "/blog/versus/trade-republic-startseite.jpg",
-      "/blog/versus/s-broker-startseite.jpg",
     ]);
     for (const b of bilder) {
       expect(b.getAttribute("alt")?.length).toBeGreaterThan(20);

@@ -1,6 +1,9 @@
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { giroAnzahl, giroReihe, giroTop3, kontofuehrung } from "@/data/giroRatgeber";
+import { GIRO_FINANZ_MAX } from "@/data/finanzMax";
+import { rangfolge } from "@/lib/rangfolge";
+import { anzeigeNote } from "@/lib/anzeigeNote";
 
 /**
  * Gemeinsame Daten der Bank-Seite (/blog/islamische-bank-deutschland) und der KT-Bank-Seite (/blog/kt-bank-erfahrungen), SEO106 B4a (05.12.2026).
@@ -27,6 +30,32 @@ export const geld = (s: unknown) => String(s ?? "").replace(/\s?€/g, "\u00a0�
 export const istNull = (s: unknown) => /^0\s?€$/.test(String(s ?? "").replace(/\u00a0/g, " "));
 export const kontoGratis = (id: string) => istNull(w(daten(id), "kontofuehrung"));
 export const platzVon = (id: string) => giroReihe.findIndex((a) => a.id === id) + 1;
+
+/**
+ * SEO118 R14a (09.12.2026, Elias SEO118-07: „Keine Gesamtnote“, „0,5 Prozentpunkte Extras … schiebt das KT Bank nur vom Platz … auf Platz …“):
+ * unsere Note und unser Platz aus derselben Rangfolge wie der Girokonto-Vergleich (`rangfolge`, `GIRO_FINANZ_MAX`), angezeigt wie dort (`anzeigeNote`,
+ * abgerundet). `ohneHalalExtra` rechnet dieselbe Note ohne das Halal-Extra (Regel 19, `src/data/halalExtra.ts`) und zählt, wie viele Konten dann davor stünden.
+ */
+const GIRO_RANG = rangfolge(girokontoAnzeige, "girokonto", { finanzMax: GIRO_FINANZ_MAX });
+const komma = (n: number) => n.toFixed(1).replace(".", ",");
+const bewertetVon = (id: string) => {
+  const b = GIRO_RANG.gerankt.find((x) => x.anbieter.id === id);
+  if (!b) throw new Error(`${id} ist im Girokonto-Vergleich nicht bewertet`);
+  return b;
+};
+/** Note wie im Girokonto-Vergleich, etwa „5,0“. */
+export const noteVon = (id: string) => komma(anzeigeNote(bewertetVon(id).note));
+/** Note und Platz ohne das Halal-Extra; `extra` ist 0, wenn das Konto keins hat. */
+export const ohneHalalExtra = (id: string) => {
+  const b = bewertetVon(id);
+  const extra = b.halalExtra ?? 0;
+  const exakt = b.noteExakt - extra;
+  return {
+    extra,
+    note: komma(anzeigeNote(Math.round(exakt * 100) / 100)),
+    platz: 1 + GIRO_RANG.gerankt.filter((x) => x.anbieter.id !== id && x.noteExakt > exakt).length,
+  };
+};
 
 export const KT_ID = "kt-bank-girokonto";
 export const NR_EINS = giroReihe[0];
