@@ -296,7 +296,7 @@ const RatenzahlungHaram = () => (
           Das Sofa gefällt dir, und an der Kasse werden dir sofort Raten angeboten. Du fragst dich, ob Ratenzahlung für dich als Muslim erlaubt ist. Hier siehst du, wann sie geht.
         </p>
         <p data-antwort-zuerst="">
-          Auf die Frage „Ist Ratenzahlung haram?“ lautet die Antwort: Beim Händler nicht, wenn der Preis vor der Unterschrift feststeht. Über eine Bank ist sie ein Kredit, auch bei 0 %. Bei Klarna und PayPal zählt das einzelne Produkt.
+          Ist Ratenzahlung haram? Beim Händler nicht, wenn der Preis vor der Unterschrift feststeht. Über eine Bank ist sie ein Kredit, auch bei 0 %. Bei Klarna und PayPal zählt das einzelne Produkt.
         </p>
         <p>
           Wer spart, statt in Raten zu zahlen, legt das Geld auf ein Girokonto ohne Zinsen. Alle {giroAnzahl} Konten siehst du unter <TL to={GIRO}>{ANKER_GIRO}</TL>.

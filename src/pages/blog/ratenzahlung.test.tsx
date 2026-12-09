@@ -46,7 +46,7 @@ describe("/blog/ratenzahlung-haram", () => {
     expect(nb(text(c).querySelector("p[data-hook]")!.textContent)).toBe(
       "Das Sofa gefällt dir, und an der Kasse werden dir sofort Raten angeboten. Du fragst dich, ob Ratenzahlung für dich als Muslim erlaubt ist. Hier siehst du, wann sie geht.",
     );
-    expect(nb(text(c).querySelector("p[data-antwort-zuerst]")!.textContent)).toMatch(/^Auf die Frage „Ist Ratenzahlung haram\?“ lautet die Antwort: Beim Händler nicht/);
+    expect(nb(text(c).querySelector("p[data-antwort-zuerst]")!.textContent)).toMatch(/^Ist Ratenzahlung haram\? Beim Händler nicht/);
     expect(text(c).querySelector(`a[href="${GIRO}"]`)!.textContent).toBe(ANKER_GIRO);
     const fliesstext = [...text(c).querySelectorAll("p, li")]
       .filter((e) => !e.closest('[data-vorlage="aufruf-block"], [data-vorlage="aufruf-rechts"], [data-vorlage="schluss-aufruf"], [data-vorlage="partner-hinweis"]'))

@@ -47,7 +47,7 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
     expect(nb(c.querySelector("p[data-hook]")!.textContent)).toBe(
       "Du brauchst ein Auto, und die Bank oder der Hersteller bietet dir sofort eine Finanzierung an. Hier siehst du, welche Wege zum Auto ohne Zinsen für dich als Muslim gehen.",
     );
-    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toMatch(/^Auf die Frage „Auto kaufen ohne Zinsen halal\?“ lautet die Antwort: Über einen Bankkredit/);
+    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toMatch(/^Auto kaufen ohne Zinsen halal\? Über einen Bankkredit/);
     // SEO112: kein Anbieter und kein Platz im ersten Absatz (Elias)
     expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).not.toMatch(/Platz 1 von/);
   });

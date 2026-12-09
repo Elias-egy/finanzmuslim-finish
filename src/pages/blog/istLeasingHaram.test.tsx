@@ -53,7 +53,7 @@ describe("/blog/ist-leasing-haram", () => {
       "Du brauchst ein Auto, und das Autohaus bietet dir Leasing an. Hier siehst du, ob das für dich als Muslim geht und welche Wege zum Auto bleiben.",
     );
     const t = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
-    expect(t).toMatch(/^Beim üblichen Leasing aus dem Autohaus lautet die Antwort auf „Ist Leasing haram\?“ fast immer ja/);
+    expect(t).toMatch(/^Ist Leasing haram\? Beim üblichen Leasing aus dem Autohaus fast immer ja/);
     expect(t).toContain("3 von 5 Wegen zum Auto gehen");
   });
 

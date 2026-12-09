@@ -293,7 +293,7 @@ const AutoKaufenOhneZinsen = () => (
           Du brauchst ein Auto, und die Bank oder der Hersteller bietet dir sofort eine Finanzierung an. Hier siehst du, welche Wege zum Auto ohne Zinsen für dich als Muslim gehen.
         </p>
         <p data-antwort-zuerst="">
-          Auf die Frage „Auto kaufen ohne Zinsen halal?“ lautet die Antwort: Über einen Bankkredit nach einer Gelehrtenquelle nicht, auch nicht mit 0 %.
+          Auto kaufen ohne Zinsen halal? Über einen Bankkredit nach einer Gelehrtenquelle nicht, auch nicht mit 0 %.
         </p>
         <p>Bar bezahlen, der Ratenkauf direkt beim Händler und Murabaha gehen, wenn der Anbieter das Auto wirklich besitzt.</p>
         <p>

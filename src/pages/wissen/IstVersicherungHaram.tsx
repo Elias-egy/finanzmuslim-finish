@@ -662,7 +662,7 @@ const IstVersicherungHaram = () => (
           Viele Muslime zahlen jeden Monat Beiträge für Versicherungen und fragen sich, ob das erlaubt ist. Hier siehst du, welche Versicherungen Pflicht sind und was du mit dem Rest machst.
         </p>
         <p data-antwort-zuerst="">
-          Auf die Frage „Sind Versicherungen haram?“ lautet die Antwort: Eine freiwillige Versicherung sieht die große Mehrheit der Gelehrten als haram. {PFLICHT_ANZAHL} der {ARTEN.length} gängigen
+          Sind Versicherungen haram? Eine freiwillige Versicherung sieht die große Mehrheit der Gelehrten als haram. {PFLICHT_ANZAHL} der {ARTEN.length} gängigen
           Arten sind Pflicht und ausgenommen, etwa die Krankenversicherung.
         </p>
         <p>Eine islamische Versicherung gab es in Deutschland im April 2026 nicht zu kaufen. Was du sonst als Beitrag zahlst, legst du halal an.</p>

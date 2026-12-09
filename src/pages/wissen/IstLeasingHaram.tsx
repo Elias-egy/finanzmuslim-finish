@@ -508,7 +508,7 @@ const IstLeasingHaram = () => (
           Du brauchst ein Auto, und das Autohaus bietet dir Leasing an. Hier siehst du, ob das für dich als Muslim geht und welche Wege zum Auto bleiben.
         </p>
         <p data-antwort-zuerst="">
-          Beim üblichen Leasing aus dem Autohaus lautet die Antwort auf „Ist Leasing haram?“ fast immer ja, denn du haftest für ein Auto, das dir nicht gehört. {GEHT} von {WEGE.length} Wegen
+          Ist Leasing haram? Beim üblichen Leasing aus dem Autohaus fast immer ja, denn du haftest für ein Auto, das dir nicht gehört. {GEHT} von {WEGE.length} Wegen
           zum Auto gehen, wenn der Vertrag stimmt, etwa das Auto-Abo.
         </p>
         <p>Auch Leasing ohne Zinsen ist nicht automatisch halal.</p>
