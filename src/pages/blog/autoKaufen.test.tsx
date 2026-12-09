@@ -2,10 +2,11 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import AutoKaufenOhneZinsen, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/AutoKaufenOhneZinsen";
-import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
-import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
+import { DEPOT_TOP3_AUFRUF, PLATZ_EINS_GRUND_DEPOT } from "./aufrufEnde";
+import { DESWEGEN_DEPOT } from "./GiroBruecke";
+import { TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
-import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
+import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeTop3Rechts, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W2, Zeile L17: /blog/auto-kaufen-ohne-zinsen als Guide im neuen Design (05-system.md Abschnitt 3.5 und 4). */
 const NR_EINS = topDrei()[0].anbieter;
@@ -42,6 +43,11 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Auto kaufen ohne Zinsen halal", namen: [], moneyPage: DEPOT });
+    // SEO118-09: Hook zuerst, Antwort ohne „Hauptwort“-Vorsatz
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toBe(
+      "Du brauchst ein Auto, und die Bank oder der Hersteller bietet dir sofort eine Finanzierung an. Hier siehst du, welche Wege zum Auto ohne Zinsen für dich als Muslim gehen.",
+    );
+    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toMatch(/^Auf die Frage „Auto kaufen ohne Zinsen halal\?“ lautet die Antwort: Über einen Bankkredit/);
     // SEO112: kein Anbieter und kein Platz im ersten Absatz (Elias)
     expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).not.toMatch(/Platz 1 von/);
   });
@@ -85,17 +91,26 @@ describe("/blog/auto-kaufen-ohne-zinsen", () => {
     expect(antwort).not.toContain(NR_EINS.name);
   });
 
-  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe (SEO118-09): Brücke zum Depot am Ende von „Wie spare ich …“ mit genau einem Aufruf (Top 3 der Depots), kein Aufruf direkt zu Platz 1, rechts derselbe Satz, Schluss mit Platz 1 und Grund", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
-      top3Ziel: TOP3_ZIEL,
-      matchTitel: selbsttestTitel("depot", depotAnzahl),
-      matchZiel: MATCH_ZIEL,
-      einsTitel: `Platz 1 von ${depotAnzahl} Depots: ${NR_EINS.name}`,
-      einsZiel: NR_EINS.link!,
-      nr1Ziel: NR_EINS.link!,
-    });
+    const t = c.querySelector('[data-vorlage="beitragstext"]')!;
+    const bruecke = t.querySelector('[data-vorlage="bruecke-depot"]')!;
+    expect(bruecke).not.toBeNull();
+    expect(nb(bruecke.textContent)).toContain(DESWEGEN_DEPOT);
+    expect(nb(bruecke.textContent), "kein Name von Platz 1 in der Brücke").not.toContain(NR_EINS.name);
+    for (const p of bruecke.querySelectorAll("p")) expect(nb(p.textContent).length, nb(p.textContent)).toBeLessThanOrEqual(240);
+    const bloecke = [...t.querySelectorAll('[data-vorlage="aufruf-block"]')];
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3"]);
+    expect(bruecke.nextElementSibling).toBe(bloecke[0]);
+    expect(nb(bloecke[0].textContent)).toContain(DEPOT_TOP3_AUFRUF.titel);
+    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL);
+    expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
+    pruefeTop3Rechts(c, "depot");
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent)).toBe(nb(PLATZ_EINS_GRUND_DEPOT));
+    expect(schluss.querySelector("a")!.textContent).toBe("Ich möchte starten");
+    expect(schluss.querySelector("a")!.getAttribute("href")).toBe(NR_EINS.link!);
+    expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
   });
 
   it("Links: Money Page, Geschwister mit Registernamen, nur Adressen, die es gibt", () => {
