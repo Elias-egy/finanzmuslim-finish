@@ -21,6 +21,8 @@ import { etfsMitSpendeBeleg } from "@/data/halalEtfListe";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { IlluReinigung } from "@/components/illu";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DepotBruecke } from "@/pages/blog/GiroBruecke";
+import { DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
 
 const QUELLEN_LISTE = quellenVon("ertraege-reinigen");
 
@@ -249,6 +251,8 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  // SEO118-09: der Schluss erklärt, warum Platz 1 Platz 1 ist, bevor der Knopf zu ihm führt.
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 
 /* ------------------------------------------------------------------ */
@@ -271,14 +275,17 @@ const ErtraegeReinigen = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst: Name der Seite vorn, Name und Zahl, unter 300 Zeichen. */}
+      {/* Hook (Elias SEO118-09), dann Antwort zuerst: Hauptwort im Satz, Zahl, unter 300 Zeichen. */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime bekommen Zinsen oder Dividenden und wissen nicht, wohin der unreine Anteil gehört. Hier siehst du, was du weitergibst, wie du es ausrechnest und wann du es tust.
+        </p>
         <p data-antwort-zuerst="">
-          Dividenden reinigen heißt: den unreinen Anteil deiner Erträge weitergeben. Zu Zinsen auf dem Konto sagen Gelehrte: Man nimmt das und gibt das weiter. Bei Aktien gilt nach AAOIFI eine Grenze von 5 %.
+          Dividenden reinigen heißt, den unreinen Anteil deiner Erträge weiterzugeben. Zu Zinsen auf dem Konto sagen Gelehrte: Man nimmt das und gibt das weiter. Bei Aktien gilt nach AAOIFI eine Grenze von 5 %.
         </p>
         <p>
           Wer künftig keine Zinsen aufs Guthaben bekommen will, vergleicht {depotAnzahl} Depots unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
@@ -406,17 +413,11 @@ const ErtraegeReinigen = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 3: Platz 1 des Depot-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (05-system Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={`${depotOhneZinsen} von ${depotAnzahl} Depots nutzt du ohne Zinsen.`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
+      {/* Brücke zum Depot (SEO118-09, Elias: bei fernen Themen vom Zinsproblem des Themas zum eigenen Depot, danach der Top-3-Block). Kein Name von Platz 1 im Text. Der Grund für Platz 1 steht im Schluss. */}
+      <DepotBruecke>
+        <p>Zinsen und unreine Anteile gibst du im Nachhinein weiter. Besser ist ein Depot, auf dessen Guthaben gar keine Zinsen anfallen.</p>
+        <p>{depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen.</p>
+      </DepotBruecke>
 
       <PartnerHinweis />
 

@@ -5,7 +5,8 @@ import ErtraegeReinigen, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
 import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
+import { pruefeAufrufeSeo118, pruefeBrueckeDepot } from "./aufrufeSeo118";
+import { nb, ohneKarte, pruefeAntwortZuerst, pruefeAufbau, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W5, Zeile L48: /blog/ertraege-reinigen im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. */
 describe("/blog/ertraege-reinigen", () => {
@@ -47,6 +48,9 @@ describe("/blog/ertraege-reinigen", () => {
   it("Antwort zuerst: Name vorn, Hourani und Zahl, Money Page im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Dividenden reinigen", namen: ["Gelehrt"], moneyPage: "/vergleich/depot" });
+    // SEO118-09: die Hook davor spricht den Pain Point an
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toMatch(/^Viele Muslime bekommen Zinsen oder Dividenden und wissen nicht, wohin der unreine Anteil gehört\. Hier siehst du/);
+    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toMatch(/^Dividenden reinigen heißt, den unreinen Anteil deiner Erträge weiterzugeben\./);
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
@@ -83,18 +87,17 @@ describe("/blog/ertraege-reinigen", () => {
     expect(nb(c.textContent)).toContain("Die Zahlen im Beispiel und im Bild sind erfunden.");
   });
 
-  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, am Ende die Brücke vom Zinsproblem zum Depot mit dem Top-3-Block (SEO118-09), Karte rechts Top 3, im Schluss der Grund und der Knopf zur Nr. 1", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
+    pruefeAufrufeSeo118(c, {
       top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
       top3Ziel: TOP3_ZIEL,
       matchTitel: selbsttestTitel("depot", depotAnzahl),
       matchZiel: MATCH_ZIEL,
-      einsTitel: `Platz ${nr1.platz} von ${depotAnzahl} Depots: ${nr1.anbieter.name}`,
-      einsZiel: nr1.anbieter.link!,
       nr1Ziel: nr1.anbieter.link!,
     });
-    expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
+    pruefeBrueckeDepot(c, { nr1Name: nr1.anbieter.name, anteilMin: 0.5 });
+    expect(nb(c.querySelector('[data-vorlage="bruecke-depot"]')!.textContent)).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
   });
 
   it("Links: Money Page, Geschwister (Zinsen im Islam, Girokonto, Aktien, ETF), Bereinigungsrechner und Screening-Apps, nur Adressen, die es gibt", () => {
