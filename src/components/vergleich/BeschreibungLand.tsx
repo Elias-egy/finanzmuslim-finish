@@ -818,7 +818,7 @@ const girokontoAt = (liste: LandVergleich, land: Land): Block => {
       inhalt: (
         <>
           <RText>
-            Willst du dein Girokonto wechseln und eröffnest das neue bei einer Bank mit Sitz in Österreich, muss sie dir einen
+            Willst du dein Girokonto wechseln, eröffnest du zuerst das neue. Hat die neue Bank ihren Sitz in Österreich, muss sie dir einen
             Kontowechsel-Service anbieten. Du gibst ihr dafür schriftlich den Auftrag.
           </RText>
           <RText>
@@ -963,7 +963,7 @@ const kryptoAt = (liste: LandVergleich, land: Land): Block => {
           <RText>Hier stehen {n} Börsen, die du mit Wohnsitz in Österreich nutzen kannst.</RText>
           {mica > 0 && (
             <RText>
-              {mica === n ? `Alle ${n}` : `${mica} der ${n}`} haben eine Zulassung nach MiCA, der EU-Verordnung für Krypto-Anbieter. Damit stehen sie unter der
+              {mica === n ? (n === 2 ? "Beide" : `Alle ${n}`) : `${mica} der ${n}`} haben eine Zulassung nach MiCA, der EU-Verordnung für Krypto-Anbieter. Damit stehen sie unter der
               Aufsicht einer Behörde in der EU.
             </RText>
           )}

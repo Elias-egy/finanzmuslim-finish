@@ -107,7 +107,9 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Guthabenzins 0 Prozent auf den Verrechnungskonten bei Scalable Capital", quelle: "Zinsübersicht von Scalable Capital", url: "https://de.scalable.capital/zinsuebersicht", stand: "28.09.2026" },
     { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "19.09.2026" },
     { aussage: "Bei Trade Republic laufen Zinsen erst nach dem Einschalten", quelle: "Zinsseite von Trade Republic", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
-    { aussage: "Sparer-Pauschbetrag von 1.000 Euro im Jahr", quelle: "§ 20 Absatz 9 Einkommensteuergesetz", url: "https://www.gesetze-im-internet.de/estg/__20.html", stand: "08.12.2026" },
+    // SEO117 Runde 9, Prüfung A (09.12.2026): FAQ „Ist mein Geld im Depot sicher?“ (§ 8 Abs. 1 EinSiG, gelesen 09.12.2026: Deckungssumme 100 000 Euro)
+    // in die Gesetzeszeile, die Liste trägt höchstens 8 Zeilen; § 20 Abs. 9 EStG gelesen 08.12.2026.
+    { aussage: "Sparer-Pauschbetrag von 1.000 Euro im Jahr (§ 20 Absatz 9 Einkommensteuergesetz), gesetzliche Einlagensicherung für das Geld auf dem Verrechnungskonto bis 100.000 Euro (§ 8 Absatz 1 Einlagensicherungsgesetz)", quelle: "Einkommensteuergesetz und Einlagensicherungsgesetz", url: "https://www.gesetze-im-internet.de/einsig/__8.html", stand: "09.12.2026" },
   ],
   // SEO117 R5 (08.12.2026): /blog/kinderdepot, Seiten der Anbieter zum Kinderdepot per curl gelesen (Vault data/seo/seo117/writer/belege, r5/belege).
   "kinderdepot": [
@@ -117,7 +119,8 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Guthabenzins 0 Prozent auf den Verrechnungskonten bei Scalable Capital", quelle: "Zinsübersicht von Scalable Capital", url: "https://de.scalable.capital/zinsuebersicht", stand: "08.12.2026" },
     { aussage: "Kinderdepot bei Traders Place: Sorgeberechtigte eröffnen online, Depot 0 Euro, Order bis 500 Euro 0,95 Euro, Kinder sehen ihr Depot und führen eine Watchlist", quelle: "Seite von Traders Place zum Kinderdepot", url: "https://tradersplace.de/angebot/uebersicht/kinderdepot", stand: "08.12.2026" },
     { aussage: "Guthabenzins 0 Prozent auf dem EUR-Verrechnungskonto bei Traders Place", quelle: "Konditionen von Traders Place", url: "https://tradersplace.de/konditionen/deine-konditionen", stand: "08.12.2026" },
-    { aussage: "Grundfreibetrag von 12.348 Euro ab dem Jahr 2026 (§ 32a Absatz 1), Sparer-Pauschbetrag von 1.000 Euro im Jahr (§ 20 Absatz 9)", quelle: "Einkommensteuergesetz", url: "https://www.gesetze-im-internet.de/estg/__32a.html", stand: "08.12.2026" },
+    // SEO117 Runde 9, Prüfung A (09.12.2026): NV-Bescheinigung (§ 44a, gelesen 09.12.2026) in dieselbe Zeile, die Liste trägt höchstens 8 Zeilen.
+    { aussage: "Grundfreibetrag von 12.348 Euro ab dem Jahr 2026 (§ 32a Absatz 1), Sparer-Pauschbetrag von 1.000 Euro im Jahr (§ 20 Absatz 9), mit einer Nichtveranlagungsbescheinigung vom Finanzamt zieht der Broker keine Steuer ab (§ 44a Absatz 1 Satz 4 und Absatz 2 Satz 1 Nummer 2)", quelle: "Einkommensteuergesetz", url: "https://www.gesetze-im-internet.de/estg/__32a.html", stand: "09.12.2026" },
     { aussage: "Volljährig mit 18, elterliche Sorge nur für das minderjährige Kind", quelle: "§ 2 und § 1626 Bürgerliches Gesetzbuch", url: "https://www.gesetze-im-internet.de/bgb/__1626.html", stand: "08.12.2026" },
   ],
   "trade-republic-depotuebertrag": [
@@ -233,6 +236,8 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Position des Gelehrten zum Dispo als tägliche Zinsschuld und zum Kündigen des Rahmens", quelle: H },
     { aussage: "Position des Gelehrten zur Ablösung aus eigenem Vermögen und zu festen Abbauschritten", quelle: H },
     { aussage: "Einordnung des Gelehrten zu Schulden als verpönt und zur Restschuldbefreiung", quelle: H },
+    // SEO117 Runde 9, Prüfung A (09.12.2026): eingeräumte und geduldete Überziehung.
+    { aussage: "Eingeräumte Überziehungsmöglichkeit (Dispo) und geduldete Überziehung über den vereinbarten Rahmen hinaus", quelle: "§ 504 und § 505 Bürgerliches Gesetzbuch", url: "https://www.gesetze-im-internet.de/bgb/__505.html", stand: "09.12.2026" },
   ],
   "ratenzahlung-haram": [
     { aussage: "Urteil des Gelehrten zu Ratenkauf mit festem Preis und zur Finanzierung mit 0 Prozent", quelle: H },

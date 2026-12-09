@@ -473,9 +473,10 @@ const Kinderdepot = () => (
             {SPARER_PAUSCHBETRAG} Kapitalerträge im Jahr ohne Steuer.
           </p>
           <p>
-            Bleibt das Einkommen deines Kindes unter dem Grundfreibetrag von {GRUNDFREIBETRAG} im Jahr 2026, beantragst du beim Finanzamt eine Nichtveranlagungsbescheinigung (NV-Bescheinigung).
-            Die schickst du an den Broker, dann führt er keine Steuer ab.
+            Der zweite ist der Grundfreibetrag von {GRUNDFREIBETRAG} im Jahr 2026. Bleibt das Einkommen deines Kindes darunter, beantragst du beim Finanzamt eine
+            Nichtveranlagungsbescheinigung (NV-Bescheinigung).
           </p>
+          <p>Die schickst du an den Broker, dann führt er keine Steuer ab.</p>
         </Fliesstext>
       </section>
 

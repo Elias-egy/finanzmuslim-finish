@@ -510,7 +510,7 @@ const KreditkarteHalal = () => (
             Teilzahlung, und dort beginnen die Zinsen.
           </p>
           <p>
-            Folgst du der zweiten Meinung und führst eine Karte, geh so mit ihr um: Bei jedem Einkauf leihst du dir Geld bei der Bank. Denn genau das passiert.
+            Folgst du der zweiten Meinung und führst eine Karte, dann denk bei jedem Einkauf daran: Du leihst dir gerade Geld bei der Bank.
           </p>
           <p>
             Wie du aus dem Minus wieder herauskommst, steht in <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>. Dieselbe Frage für Käufe an der Kasse beantwortet{" "}
@@ -546,7 +546,7 @@ const KreditkarteHalal = () => (
             </li>
           </ul>
           <p>
-            Du hast schon eine Kreditkarte und willst sie kündigen? Gleich erst die offene Abrechnung vollständig aus und kündige dann schriftlich. Prüf danach, ob am Girokonto noch ein Dispo hängt.
+            Du hast schon eine Kreditkarte und willst sie kündigen? Zahl erst die offene Abrechnung vollständig und kündige dann schriftlich. Prüf danach, ob am Girokonto noch ein Dispo hängt.
             Der wird beim Kündigen der Karte oft übersehen.
           </p>
           <p>

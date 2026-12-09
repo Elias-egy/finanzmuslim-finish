@@ -205,7 +205,7 @@ const KostenText = () => (
     {/* SEO117 Runde 9 (Semrush On Page SEO Checker: „limit order“, „taker gebühr“): wie eine Börse mit Orderbuch abrechnet, ohne Anbieter. */}
     <RText>
       An Börsen mit Orderbuch legst du mit einer Limit-Order deinen Preis selbst fest. Die Gebühr heißt dort oft Maker- oder Taker-Gebühr: Wartet deine Order
-      im Orderbuch, zahlst du die Maker-Gebühr, wird sie sofort ausgeführt, die Taker-Gebühr.
+      im Orderbuch, zahlst du die Maker-Gebühr. Wird sie sofort ausgeführt, zahlst du die Taker-Gebühr.
     </RText>
     <RText>
       Nur bei {KOSTEN_SICHTBAR} der {N} Angebote siehst du die Kosten schon vor der Anmeldung.

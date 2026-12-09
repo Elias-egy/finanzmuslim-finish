@@ -243,6 +243,28 @@ describe("Anlage-Detailseiten, Produktname und Kaufen (SEO117 Runde 8)", () => {
   });
 });
 
+describe("Anlage-Detailseiten, Kosten und Kassapreis (SEO117 Runde 9)", () => {
+  const antwort = (slug: string, start: string) =>
+    faqFuer(halalAnlagen.find((a) => a.slug === slug)!).find((f) => f.q.startsWith(start))?.a ?? "";
+
+  it("ETF und ETC nennen die TER, aktive Fonds die laufenden Kosten und einen möglichen Ausgabeaufschlag", () => {
+    expect(antwort("ishares-msci-world-islamic", "Was kostet")).toContain("(Gesamtkostenquote, TER) betragen 0,30 %");
+    expect(antwort("wisdomtree-physical-gold", "Was kostet")).toContain("von der Metallmenge je Wertpapier abgezogen");
+    for (const slug of ["franklin-shariah-technology-fund-a-acc-usd", "comgest-growth-europe-s-eur-acc", "bnp-paribas-islamic-fund-hilal-income-classic-c"]) {
+      const a = antwort(slug, "Was kostet");
+      expect(a, slug).not.toContain("TER");
+      expect(a, slug).toContain("bei manchen Depots auch ein Ausgabeaufschlag");
+    }
+  });
+
+  it("nur Metall-ETCs mit einem einzelnen Metall nennen den Kassapreis", () => {
+    expect(antwort("invesco-physical-gold-etc", "Was ist der")).toContain("Sein Kurs folgt dem Gold-Kassapreis, abzüglich der laufenden Kosten.");
+    expect(antwort("wisdomtree-physical-platinum", "Was ist der")).toContain("Platin-Kassapreis");
+    expect(antwort("wisdomtree-physical-precious-metals", "Was ist der")).not.toContain("Kassapreis");
+    expect(antwort("ishares-msci-world-islamic", "Was ist der")).not.toContain("Kassapreis");
+  });
+});
+
 describe("Blog-Ketten", () => {
   const schluessel = new Set(wissenBeitraege.map((b) => b.slug));
 

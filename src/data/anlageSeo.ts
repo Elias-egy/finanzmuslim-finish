@@ -479,10 +479,16 @@ const KASSAPREIS: Partial<Record<Anlage["kategorie"], string>> = { gold: "Gold",
  */
 const kostenAntwort = (a: Anlage): string => {
   const etc = a.kategorie === "gold" || a.kategorie === "silber" || a.kategorie === "rohstoffe";
+  // Prüfung Runde 9b: Aktive Fonds (Comgest, Franklin, BNP) tragen die laufenden Kosten aus dem Basisinformationsblatt, nicht die TER eines ETF, und
+  // können einen Ausgabeaufschlag haben (Franklin 5,54 % direkt bei der Fondsgesellschaft, Comgest „Ausgabeaufschlag mit Rabatt“ bei flatex).
+  const fonds = !etc && !istEtf(a);
   const wie = etc
     ? "Du zahlst sie nicht extra: Sie werden fortlaufend anteilig von der Metallmenge je Wertpapier abgezogen und stecken schon im Kurs."
     : "Du zahlst sie nicht extra: Sie werden fortlaufend anteilig aus dem Fondsvermögen entnommen und sind in der Wertentwicklung schon berücksichtigt.";
-  return `Die laufenden Kosten (Gesamtkostenquote, TER) betragen ${a.kostenLabel} pro Jahr. ${wie} Beim Kauf kommen die Orderkosten deines Online-Brokers dazu.`;
+  const kauf = fonds
+    ? "Beim Kauf kommen die Orderkosten deines Online-Brokers dazu, bei manchen Depots auch ein Ausgabeaufschlag. Was jedes Depot verlangt, steht im Abschnitt Kaufen."
+    : "Beim Kauf kommen die Orderkosten deines Online-Brokers dazu.";
+  return `Die laufenden Kosten${fonds ? "" : " (Gesamtkostenquote, TER)"} betragen ${a.kostenLabel} pro Jahr. ${wie} ${kauf}`;
 };
 
 /** Was die Ertragsverwendung bedeutet, ein Satz je Art. Steht auf der Anlage-Seite bei den Basisinfos und in der FAQ. */

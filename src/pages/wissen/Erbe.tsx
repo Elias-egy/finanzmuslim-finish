@@ -295,7 +295,7 @@ const Erbe = () => (
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
-          <p>Es regelt, wer nach einem Todesfall wie viel bekommt. Ein Gelehrter sagt: Allah hat jeder Person ihren Anteil fest zugeschrieben.</p>
+          <p>Das Erbrecht im Islam regelt, wer nach einem Todesfall wie viel bekommt. Ein Gelehrter sagt: Allah hat jeder Person ihren Anteil fest zugeschrieben.</p>
           <p>Die Quelle sind drei Verse in der Sure an-Nisa: Vers 11 und 12 und der letzte Vers der Sure.</p>
           <p>Die Anteile stehen weitgehend fest und sind nicht Verhandlungssache. Allah gibt nach seinen Worten keinen großen Freiraum für Interpretationen.</p>
           <p>Er sieht darin ein Zeichen, wie hoch beim Erbe das Streitpotenzial unter den Menschen ist.</p>

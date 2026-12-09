@@ -212,7 +212,8 @@ const FRAGEN: Frage[] = [
   {
     frage: "Ist mein Geld im Depot sicher?",
     antwort: [
-      "Deine ETFs und Aktien gehören dir, nicht dem Broker. Geht er pleite, ziehst du sie in ein anderes Depot um. Für das Geld auf deinem Verrechnungskonto gilt die gesetzliche Einlagensicherung: bis 100.000 € wie bei jeder Bank in der EU.",
+      "Deine ETFs und Aktien gehören dir, nicht dem Broker. Geht er pleite, ziehst du sie in ein anderes Depot um.",
+      "Für das Geld auf deinem Verrechnungskonto gilt die gesetzliche Einlagensicherung: bis 100.000 € wie bei jeder Bank in der EU. Vor fallenden Kursen schützt dich das nicht.",
     ],
   },
 ];

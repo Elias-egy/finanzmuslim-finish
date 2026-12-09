@@ -322,7 +322,8 @@ const FRAGEN: Frage[] = [
       `${reihe(meisteEtf.map((a) => a.name))} ${meisteEtf.length > 1 ? "führen" : "führt"} ${etfPhrase(meisteEtf[0])} Halal ETFs und Fonds aus unserem Vergleich, Trade Republic ${trE.x}.`,
     ],
   },
-  ...(guenstigste.length > 0
+  /* Prüfung A Runde 9: Die Frage „günstiger als bei Trade Republic“ steht nur, wenn die Daten das tragen. */
+  ...(guenstigste.length > 0 && orderZahl(guenstigste[0]) < orderZahl(tr)
     ? [
         {
           frage: "Wo ist die Order günstiger als bei Trade Republic?",
