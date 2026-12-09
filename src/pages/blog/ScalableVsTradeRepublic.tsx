@@ -568,7 +568,7 @@ const PASST_FAELLE: Record<string, { id: string; knoten: ReactNode }> = {
 const PASST = reiheNachPlatz().map((a) => PASST_FAELLE[a.id]);
 
 /** SEO118 Runde 14: Reihenfolge der Spalten und Listen (S Broker zuerst, aus den Plätzen). */
-const REIHE = reiheNachPlatz();
+const REIHE = reiheNachPlatz(); // auch die Tabellen-Beschriftung folgt ihr (Prüfung SEO118 Runde 14)
 const ZAHL: Record<string, { e: { x: number; y: number }; s: { x: number; y: number }; g: { x: number; y: number } }> = {
   [sc.id]: { e: scE, s: scS, g: scG },
   [tr.id]: { e: trE, s: trS, g: trG },
@@ -624,7 +624,7 @@ const ScalableVsTradeRepublic = () => (
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel=""
-            beschriftung="Scalable Capital, Trade Republic und S Broker im Vergleich: Zinsen, Halal ETFs, Order, Sparplan, Sukuk und Gold"
+            beschriftung={`${REIHE[0].name}, ${REIHE[1].name} und ${REIHE[2].name} im Vergleich: Zinsen, Halal ETFs, Order, Sparplan, Sukuk und Gold`}
             spalten={REIHE.map((a) => a.name)}
             nrEinsSpalte={platz(sb) === 1 ? REIHE.indexOf(sb) : undefined}
             zeilen={[
@@ -808,7 +808,7 @@ const ScalableVsTradeRepublic = () => (
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
             merkmalTitel=""
-            beschriftung="Scalable Capital, Trade Republic und S Broker im Vergleich: Depot, ETF-Sparplan, Order und zehn Orders im Jahr"
+            beschriftung={`${REIHE[0].name}, ${REIHE[1].name} und ${REIHE[2].name} im Vergleich: Depot, ETF-Sparplan, Order und zehn Orders im Jahr`}
             spalten={REIHE.map((a) => a.name)}
             nrEinsSpalte={platz(sb) === 1 ? REIHE.indexOf(sb) : undefined}
             zeilen={[

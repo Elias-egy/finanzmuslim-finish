@@ -202,7 +202,9 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Welchen Kredit gibt die KT Bank als islamische Bank?",
     antwort: [
-      "Bargeld leiht sie nicht. Sie finanziert eine bestimmte Anschaffung, ein Fahrzeug oder eine Immobilie, den Antrag stellst du online.",
+      // Prüfung SEO118 Runde 14 (Elias SEO118-07 „Da will ich nicht auf jeden Fall das bewerben“): kein Satz zum Antrag, dafür zugeschrieben, wer die Produkte islamkonform nennt.
+      // Baufinanzierung: ilmCast Folge 22, 00:37:38 „ich habe den Vertrag gelesen“, 00:39:44 „Das ist leider auch nicht halal, was diese Bank macht.“
+      "Bargeld leiht sie nicht. Sie finanziert eine bestimmte Anschaffung, ein Fahrzeug oder eine Immobilie. Als islamkonform sieht das ihr eigener Ethikrat, zur Baufinanzierung sagt ein Gelehrter, sie sei nicht halal.",
       <>
         Mehr zur Bank unter <TL to="/blog/islamische-bank-deutschland">{beitragName("/blog/islamische-bank-deutschland")}</TL>.
       </>,
@@ -573,7 +575,8 @@ const HalalKreditOhneZinsen = () => (
               danach weiter, und mit dem Erlös wird die Rechnung bezahlt. Das heißt Tawarruq.
             </li>
           </ul>
-          <p>Der Aufschlag steht beim Abschluss fest und bleibt über die ganze Laufzeit gleich. Wie hoch er ist, hängt von der Sache und der Laufzeit ab. Deine Finanzierung rechnet dir der Rechner auf ihrer Seite unverbindlich aus.</p>
+          {/* Prüfung SEO118 Runde 14: der Hinweis auf den Finanzierungsrechner der Bank ist raus (Elias SEO118-07: KT-Finanzierung nicht bewerben). */}
+          <p>Der Aufschlag steht beim Abschluss fest und bleibt über die ganze Laufzeit gleich. Wie hoch er ist, hängt von der Sache und der Laufzeit ab.</p>
         </Fliesstext>
 
         <H3 id={H.aufschlag.id}>{H.aufschlag.text}</H3>
