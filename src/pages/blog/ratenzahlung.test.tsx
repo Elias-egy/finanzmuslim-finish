@@ -2,11 +2,11 @@ import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import RatenzahlungHaram, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/RatenzahlungHaram";
-import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
+import { GIRO_TOP3_AUFRUF, PLATZ_EINS_GRUND_GIRO } from "./aufrufEnde";
 import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
 import { giroOhneDispo, giroOhneZinsen } from "@/data/giroRatgeber";
-import { ANKER_GIRO, GIRO, MATCH_ZIEL_KONTO, NR_EINS, giroAnzahl } from "./bankDaten";
-import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
+import { ANKER_GIRO, GIRO, NR_EINS, giroAnzahl } from "./bankDaten";
+import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeTop3Rechts, pruefeKopf, pruefeLinks, pruefeSchema } from "./wissenPruefung";
 
 /** SEO112, Elias SEO111-02: Aufruf-Blöcke „Top 3 Konten für Muslime“ ja, Bank-Name nie im Fließtext. Sparen statt Raten ist kurzfristig, darum Konto statt Depot. */
 
@@ -42,6 +42,11 @@ describe("/blog/ratenzahlung-haram", () => {
   it("Antwort zuerst: Hauptwort vorn, Name aus der H1 und Zahl, Money Page im ersten Drittel; kein Bank-Name im Fließtext, nur in den Aufruf-Blöcken", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Ist Ratenzahlung haram?", namen: ["Klarna", "PayPal"], moneyPage: GIRO });
+    // SEO118-09: Hook zuerst, Antwort ohne „Hauptwort“-Vorsatz
+    expect(nb(text(c).querySelector("p[data-hook]")!.textContent)).toBe(
+      "Das Sofa gefällt dir, und an der Kasse werden dir sofort Raten angeboten. Du fragst dich, ob Ratenzahlung für dich als Muslim erlaubt ist. Hier siehst du, wann sie geht.",
+    );
+    expect(nb(text(c).querySelector("p[data-antwort-zuerst]")!.textContent)).toMatch(/^Auf die Frage „Ist Ratenzahlung haram\?“ lautet die Antwort: Beim Händler nicht/);
     expect(text(c).querySelector(`a[href="${GIRO}"]`)!.textContent).toBe(ANKER_GIRO);
     const fliesstext = [...text(c).querySelectorAll("p, li")]
       .filter((e) => !e.closest('[data-vorlage="aufruf-block"], [data-vorlage="aufruf-rechts"], [data-vorlage="schluss-aufruf"], [data-vorlage="partner-hinweis"]'))
@@ -78,20 +83,29 @@ describe("/blog/ratenzahlung-haram", () => {
     expect(antwort).toMatch(/^Ratenzahlung ist nicht automatisch verboten\./);
   });
 
-  it("Aufrufe: Top 3 der Konten zum Freebie, Selbsttest der Konten, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe (SEO118-09): Brücke zum Girokonto in der Frage zur 0% Finanzierung mit genau einem Aufruf (Top 3), kein Aufruf direkt zu Platz 1, rechts derselbe Satz, Schluss mit Platz 1 und Grund", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Konten für Muslime aus ${giroAnzahl}`,
-      top3Ziel: TOP3_ZIEL_KONTO,
-      matchTitel: selbsttestTitel("konto", giroAnzahl),
-      matchZiel: MATCH_ZIEL_KONTO,
-      einsTitel: `Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`,
-      einsZiel: NR_EINS.link!,
-      nr1Ziel: NR_EINS.link!,
-    });
-    for (const sel of ['[data-vorlage="schluss-aufruf"]', '[data-vorlage="aufruf-rechts"]']) {
-      expect(nb(c.querySelector(sel)!.textContent), sel).toContain("Spar statt in Raten: keine Zinsen, kein Dispo, für jeden kostenlos");
-    }
+    const bloecke = [...text(c).querySelectorAll('[data-vorlage="aufruf-block"]')];
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3"]);
+    const bruecken = [...text(c).querySelectorAll('[data-vorlage="bruecke-girokonto"]')];
+    expect(bruecken.length).toBe(1);
+    const br = nb(bruecken[0].textContent);
+    expect(br).toMatch(/tagtäglich mit Zinsen/);
+    expect(br).toMatch(/kurzen Check und zehn Minuten Wechsel/);
+    expect(br).toMatch(/Girokonto/);
+    expect(br, "kein Name von Platz 1 in der Brücke").not.toContain(NR_EINS.name);
+    expect(bruecken[0].closest("section")!.querySelector("h2")!.textContent).toBe("Ist eine 0% Finanzierung haram?");
+    expect(bruecken[0].nextElementSibling).toBe(bloecke[0]);
+    expect(nb(bloecke[0].textContent)).toContain(GIRO_TOP3_AUFRUF.titel);
+    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL_KONTO);
+    expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
+    pruefeTop3Rechts(c, "giro");
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(nb(schluss.textContent)).toContain("Spar statt in Raten: keine Zinsen, kein Dispo, für jeden kostenlos");
+    expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent)).toBe(PLATZ_EINS_GRUND_GIRO);
+    expect(schluss.querySelector("a")!.textContent).toBe("Ich möchte starten");
+    expect(schluss.querySelector("a")!.getAttribute("href")).toBe(NR_EINS.link!);
+    expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
     expect(nb(c.textContent)).not.toContain("laut Anbieter");
     expect(folgt(c.querySelector('[data-vorlage="partner-hinweis"]')!, c.querySelector('[data-vorlage="fragen-offen"]')!)).toBe(true);
   });
