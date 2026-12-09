@@ -264,10 +264,13 @@ const HausKaufenOhneZinsen = () => (
       schluss={<Base44Schluss {...SCHLUSS} anbieter={GIRO_NR_EINS.name} logo={GIRO_NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 240 Zeichen. */}
+      {/* Hook (Elias SEO118-09), dann die Antwort mit dem Hauptwort, unter 240 Zeichen. */}
       <Fliesstext>
+        <p data-hook="">
+          Ein Haus ist die größte Anschaffung deines Lebens, und die Bank bietet dir sofort den Baukredit an. Hier siehst du, welche Wege es als Muslim ohne Zinsen gibt.
+        </p>
         <p data-antwort-zuerst="">
-          Haus kaufen ohne Zinsen: Der normale Baukredit ist nach einem Gelehrten klar nicht zulässig. Es gibt Alternativen aus dem islamischen Finanzwesen.
+          Beim Haus kaufen ohne Zinsen ist der normale Baukredit nach einem Gelehrten klar nicht zulässig. Es gibt Alternativen aus dem islamischen Finanzwesen.
         </p>
         <p>Ein Gelehrter kannte im September 2025 keine halale Immobilienfinanzierung in Deutschland. Ein Ratenkauf direkt vom privaten Eigentümer ist der unstrittigste Weg von allen.</p>
         <p>

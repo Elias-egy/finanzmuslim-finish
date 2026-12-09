@@ -41,6 +41,11 @@ describe("/blog/haus-kaufen-ohne-zinsen", () => {
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, Money Page im ersten Drittel, Länge des Guides", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Haus kaufen ohne Zinsen", namen: [], moneyPage: DEPOT });
+    // SEO118-09: Hook zuerst, Antwort ohne „Hauptwort“-Vorsatz
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toBe(
+      "Ein Haus ist die größte Anschaffung deines Lebens, und die Bank bietet dir sofort den Baukredit an. Hier siehst du, welche Wege es als Muslim ohne Zinsen gibt.",
+    );
+    expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toMatch(/^Beim Haus kaufen ohne Zinsen ist der normale Baukredit/);
     // SEO112: kein Anbieter und kein Platz im ersten Absatz (Elias)
     expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).not.toMatch(/Platz 1 von/);
   });
