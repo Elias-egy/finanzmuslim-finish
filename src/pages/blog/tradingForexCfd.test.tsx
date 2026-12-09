@@ -148,7 +148,7 @@ describe("/blog/ist-trading-haram", () => {
     const c = zeige();
     const hrefs = [...c.querySelectorAll("a")].map((a) => a.getAttribute("href"));
     expect(hrefs.some((h) => h?.startsWith("https://www.esma.europa.eu/"))).toBe(true);
-    expect(hrefs).toContain("https://www.ig.com/at/risikohinweis");
+    expect(hrefs.some((h) => h.includes("ig.com"))).toBe(false);
     expect(hrefs).toContain("https://iifa-aifi.org/en/32438.html");
     const tabellen = [...c.querySelectorAll("table")];
     const koepfe = tabellen.map((t) => [...t.querySelectorAll("thead th")].map((h) => (h.textContent ?? "").replace(/ /g, " ")));
@@ -171,13 +171,14 @@ describe("/blog/ist-trading-haram", () => {
     for (const k of [TITEL, TITLE_TAG, META]) expect(k).not.toMatch(/Hourani|Sheikh|Ibrahim/);
   });
 
-  it("FAQ-Schema, Brotkrumen und BlogPosting stehen im JSON-LD, zehn Fragen", () => {
+  // Prüfung SEO118 R10 A: neun Fragen, „Ist es haram, mit Aktien zu handeln?“ ist weg (D36, gehört /blog/sind-aktien-haram als H2 „Ist Aktienhandel haram?“).
+  it("FAQ-Schema, Brotkrumen und BlogPosting stehen im JSON-LD, neun Fragen", () => {
     zeige();
     const knoten = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
       .flatMap((s) => [JSON.parse(s.textContent ?? "null")].flat())
       .flatMap((x) => (x && x["@graph"] ? x["@graph"] : [x]));
     const typen = knoten.map((n: { "@type": string }) => n["@type"]);
     for (const t of ["BlogPosting", "FAQPage", "BreadcrumbList", "Person", "Organization"]) expect(typen).toContain(t);
-    expect(knoten.find((n: { "@type": string }) => n["@type"] === "FAQPage").mainEntity.length).toBe(10);
+    expect(knoten.find((n: { "@type": string }) => n["@type"] === "FAQPage").mainEntity.length).toBe(9);
   });
 });

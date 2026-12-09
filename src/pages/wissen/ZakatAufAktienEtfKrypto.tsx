@@ -115,7 +115,7 @@ export const FRAGEN: Frage[] = [
       /* SEO118 R10 B5 (bauliste-runde10.md; Runde 8b nahm den Link aus dem Absatz mit dem Edelmetall-Vergleich, weil er dort der vierte war): hier in der Gold-Frage allein.
          Inhalt aus der Frage „Braucht jedes neue Geld ein eigenes Zakat-Jahr?“ (ein Stichtag für das gesamte Vermögen) und der Gold-Zeile (Marktwert am Stichtag). */
       <>
-        Kaufst du jeden Monat Gold dazu, rechnest du am Stichtag mit dem ganzen Bestand. Wie so ein Sparplan läuft: <TL to="/blog/goldsparplan">{beitragName("/blog/goldsparplan")}</TL>.
+        Kaufst du jeden Monat Gold dazu, gilt auch dafür der eine Stichtag, den Gelehrte für das gesamte Vermögen nehmen. Wie so ein Sparplan läuft, steht unter <TL to="/blog/goldsparplan">{beitragName("/blog/goldsparplan")}</TL>.
       </>,
     ],
   },

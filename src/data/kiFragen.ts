@@ -163,7 +163,9 @@ export const giroKiFragen = (): KiFrage[] => {
       kurz: "Als Muslim ein Konto eröffnen",
       /* SEO118 Runde 10, A4a: „bankkonto eröffnen“ 2.900 (Karte vergleich-girokonto, Platz Text) im ersten Satz, Girokonto bleibt Hauptwort (Elias SEO117-15:
          „Bankkonto“ als Secondary-Wort im Text erlaubt, Vault raw/2026-12-08-elias-seo117-15-girokonto-hauptwort-bankkonto-secondary.md). */
-      antwort: `Ein Bankkonto eröffnen, hier ein Girokonto, geht bei ${online} in unserem Vergleich online: per Video, E-Ident oder Foto vom Ausweis. Nimm eins ohne Zinsen, vorn liegt ${erster.name}. Ein Tagesgeld, das dabei mitkommt, lässt du leer, und einen Dispo beantragst du nicht.`,
+      /* Prüfung SEO118 R10 A: „Ein Bankkonto eröffnen, hier ein Girokonto, geht bei 57 in unserem Vergleich“ las sich gestopft und ohne Hauptwort; jetzt „Bankkonto eröffnen“
+         wortgleich vorn, Girokonten als Hauptwort. */
+      antwort: `Bankkonto eröffnen geht bei ${online} Girokonten in unserem Vergleich online: per Video, E-Ident oder Foto vom Ausweis. Nimm eins ohne Zinsen, vorn liegt ${erster.name}. Ein Tagesgeld, das dabei mitkommt, lässt du leer, und einen Dispo beantragst du nicht.`,
     });
   }
   const bb = girokontoAnzeige.find((a) => a.id === "bbbank-bettersmart");

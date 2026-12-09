@@ -144,7 +144,8 @@ export const DATEN_AUSSAGEN = {
 
 /**
  * Hauptwort „Goldsparplan“ wortgleich vorn (Bauliste N02); Geld-Wort, darum das Jahr schon im Title-Tag (05-system Regel 4). „Vergleich“ steht nicht im Titel: Das Wort
- * „goldsparplan vergleich“ gehört dem Edelmetalle-Vergleich (Bauliste Z. N02 Befund, Kannibalisierung).
+ * „goldsparplan vergleich“ gehörte nach Bauliste Z. N02 dem Edelmetalle-Vergleich; seit Prüfung SEO117 R1 (MUSS 1, Karte goldsparplan) gehört es diesem Beitrag
+ * und steht seit SEO118 R10 B3a in der Unterschrift der Depot-Tabelle, nicht im Titel.
  */
 /**
  * SEO117 R4 (08.12.2026, Vault data/seo/seo117/funnel-landkarte.md Rang 4, Abschnitt 4 Variante 1): „goldsparplan“ 2.400/KD 23 bleibt vorn, dahinter die zwei Fragen aus Googles

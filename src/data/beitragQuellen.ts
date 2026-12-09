@@ -263,7 +263,7 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
   ],
   "ist-trading-haram": [
     { aussage: "Begrenzung des Hebels für Privatanleger bei großen Währungspaaren in der EU", quelle: "Pressemitteilung der ESMA vom 27.03.2018", url: "https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors", stand: "06.12.2026" },
-    { aussage: "Anteil der Privatkundenkonten mit Verlust beim CFD Handel von IG", quelle: "Risikohinweis von IG Österreich", url: "https://www.ig.com/at/risikohinweis", stand: "06.12.2026" },
+    { aussage: "Anteil der Privatkundenkonten mit Verlust beim CFD Handel (74 bis 89 Prozent)", quelle: "ESMA, Pressemitteilung vom 27.03.2018", url: "https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors", stand: "09.12.2026" },
     { aussage: "Urteil des Gelehrten zum Hebel als Darlehen des Brokers", quelle: H },
     { aussage: "Urteil des Gelehrten zu CFDs, Leerverkäufen, Futures und Forex als Wette", quelle: H },
     { aussage: "Einordnung des Gelehrten zu Swap-Gebühr und islamischem Konto", quelle: H },

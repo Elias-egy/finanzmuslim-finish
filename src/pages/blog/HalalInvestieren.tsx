@@ -731,7 +731,7 @@ const HalalInvestieren = () => (
         <Fliesstext>
           <p>
             Den kleinen unreinen Anteil gibst du als Spende weiter, wenn der Fonds es nicht selbst tut.
-            {DATEN_AUSSAGEN.spendeIShares ? ` Bei den ${zahlWort(spendeEtfs.length)} iShares-ETFs unserer Liste spendet ihn laut Verkaufsprospekt der Fonds.` : ""}
+            {DATEN_AUSSAGEN.spendeIShares ? ` Bei den ${zahlWort(spendeEtfs.length)} iShares-ETFs unserer Liste spendet ihn der Fonds selbst, das steht im Verkaufsprospekt.` : ""}
           </p>
           <p>
             Wie du rechnest, steht unter <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>.

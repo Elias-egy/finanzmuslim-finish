@@ -62,7 +62,7 @@ const QUELLEN_LISTE = quellenVon("ist-trading-haram");
  * 01:18:56 Margin haram, 01:19:12 bis 01:20:07 Wetten auf fallende Kurse; Ep. 15 (gold-silber.md) 00:58:04 Handel mit Gold erlaubt, 01:02:15 bis
  * 01:02:19 von Hand zu Hand ohne Zeitverzögerung, 01:39:21 bis 01:40:15 Goldpapiere nur mit Zertifikat. Gremium: International Islamic Fiqh Academy,
  * Resolution No. 63 (1/7), Jeddah 1992 (QUELLEN.iifa). Begleitdatei: Vault data/seo/seo118/r10t/trading-neu.txt.belege.md.
- * Hebelgrenze und Verlustquote: ESMA und IG, siehe QUELLEN.
+ * Hebelgrenze und Verlustquote: ESMA, siehe QUELLEN.
  */
 
 const PFAD = "/blog/ist-trading-haram";
@@ -108,9 +108,8 @@ const QUELLEN = {
   /** ESMA, Pressemitteilung vom 27.03.2018: Hebelgrenze 30:1 für große Währungspaare, Risikohinweis mit dem Anteil verlustreicher Privatkonten (abgerufen 06.12.2026) */
   esma: "https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors",
   hebelGrenze: "30:1",
-  /** IG Österreich, Risikohinweis: „74 % der Privatkundenkonten verlieren Geld beim CFD-Handel mit diesem Anbieter.“ (abgerufen 06.12.2026) */
-  ig: "https://www.ig.com/at/risikohinweis",
-  igVerlust: "74 %",
+  /** ESMA, gleiche Pressemitteilung: „74-89% of retail accounts typically lose money on their investments“ (abgerufen 09.12.2026, SEO118: kein CFD-Broker als Quelle) */
+  esmaVerlust: "74 bis 89 Prozent",
   /**
    * International Islamic Fiqh Academy, Resolution No. 63 (1/7) „Financial Markets (Shares, Options, Commodities, and Credit Cards)“, 7. Sitzung,
    * Jeddah, 9. bis 14. Mai 1992 (abgerufen 09.12.2026). First 7.1: „It is not permissible to purchase a share with an interest-based loan offered to
@@ -259,26 +258,21 @@ const FRAGEN: Frage[] = [
       "Eine Strategie verbessert nur die Chancen innerhalb der Wette, sie ändert nicht die Struktur: Es entsteht kein neues Geld, dein Gewinn ist der Verlust eines anderen.",
     ],
   },
-  {
-    // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Ist Aktienhandel dasselbe wie Trading?“; Sätze wie vorher
-    // (Hourani Ep. 18, 00:27:10: „ich sage nicht, dass es das Urteil von Glücksspiel hat“).
-    frage: "Ist es haram, mit Aktien zu handeln?",
-    antwort: [
-      "Aktien zu kaufen nicht. Wer Aktien kauft, wird Miteigentümer an einem echten Geschäft. Dieser Kauf bekommt nicht das Urteil des Glücksspiels.",
-      "Gehebelte Produkte auf Aktien, Leerverkäufe und Derivate haben dagegen denselben Baukasten wie Forex. Ob eine einzelne Aktie in Ordnung ist, wird gesondert geprüft.",
-    ],
-  },
+  /*
+   * Prüfung SEO118 R10 A (D36): Die FAQ „Ist es haram, mit Aktien zu handeln?“ (SEO117 R4) ist weg. Dieselbe Frage steht seit R10 als H2
+   * „Ist Aktienhandel haram?“ auf /blog/sind-aktien-haram (Nebenwort „aktienhandel haram“ jener Karte); der Satz „kein Glücksspiel“ steht hier
+   * schon in „Ist Trading halal oder haram?“.
+   */
   {
     frage: "Wie viele Trader verlieren tatsächlich Geld?",
     antwort: [
       <>
-        Anbieter von CFDs müssen in der EU veröffentlichen, welcher Anteil ihrer Privatkundenkonten mit Verlust handelt. Bei IG sind es laut{" "}
-        <a href={QUELLEN.ig} rel="noopener">
-          Risikohinweis
-        </a>{" "}
-        {QUELLEN.igVerlust}.
+        Die europäische Wertpapieraufsicht hat die Konten von Privatanlegern in mehreren EU-Ländern ausgewertet: {QUELLEN.esmaVerlust} der Konten verlieren beim CFD-Handel typischerweise Geld, nachzulesen bei der{" "}
+        <a href={QUELLEN.esma} rel="noopener">
+          ESMA
+        </a>
+        .
       </>,
-      "Diese Angabe steht auf denselben Seiten, auf denen mit finanzieller Freiheit geworben wird.",
     ],
   },
 ];
@@ -580,7 +574,7 @@ const TradingForexCfd = () => (
           <p>Bei Geld muss beides sofort übergeben werden. Beim Future wird beides in die Zukunft geschoben, deshalb fällt es weg.</p>
           <p>Auch bei Rohstoffen hält die Fiqh-Akademie solche Verträge, bei denen Ware und Zahlung erst später kommen, im Kern nicht für erlaubt.</p>
         </Fliesstext>
-        {/* SEO118 R10, H3 neu (Google-Vorschlag „halal optionen“). Ep. 18 01:15:04 („In Einstimmigkeit. Ich kenne keinen Gelehrten, der das erlaubt hat.“), 01:15:26 (Options); IIFA 63 Second 2 und 3. */}
+        {/* SEO118 R10, H3 neu (Google-Vorschlag „halal optionen“). Ep. 18 01:15:04 (Derivate haram), 01:16:24 („alle diese Dinge sind Haram. In Einstimmigkeit. Ich kenne keinen Gelehrten, der das erlaubt hat.“, Prüfung R10 A), 01:15:51 (Options); IIFA 63 Second 2 und 3. */}
         <H3 id={H.optionen.id}>{H.optionen.text}</H3>
         <Fliesstext>
           <p>Ja, Gelehrte nennen Optionen einstimmig haram. Mit einer Option kaufst du nur das Recht, später zu kaufen oder zu verkaufen.</p>
@@ -670,15 +664,15 @@ const TradingForexCfd = () => (
         <H2 id={H.zahlen.id}>{H.zahlen.text}</H2>
         <Fliesstext>
           <p>
-            Bei IG verlieren laut{" "}
-            <a href={QUELLEN.ig} rel="noopener">
-              Risikohinweis
+            {QUELLEN.esmaVerlust} der Privatkundenkonten verlieren typischerweise Geld mit CFDs. Das hat die europäische Wertpapieraufsicht{" "}
+            <a href={QUELLEN.esma} rel="noopener">
+              ESMA
             </a>{" "}
-            {QUELLEN.igVerlust} der Privatkundenkonten Geld mit CFDs.
+            ausgewertet.
           </p>
           <p>Es gibt bei diesem Thema eine Besonderheit: Die Anbieter müssen selbst veröffentlichen, wie es ihren Kunden ergeht.</p>
           <p>
-            Wer in der EU CFDs anbietet, muss laut{" "}
+            Wer in der EU CFDs anbietet, muss nach einer Vorgabe der{" "}
             <a href={QUELLEN.esma} rel="noopener">
               ESMA
             </a>{" "}

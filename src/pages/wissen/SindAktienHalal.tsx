@@ -816,7 +816,7 @@ const SindAktienHalal = () => {
               </li>
             </ul>
             <p>
-              Hebel, CFDs, Optionen, Futures, Leerverkäufe und Forex sind haram, bei Derivaten und beim Hebel sind sich die Gelehrten einig. Mehr dazu:{" "}
+              Nach Gelehrten sind Hebel, CFDs, Optionen, Futures, Leerverkäufe und Forex haram, bei Derivaten und beim Hebel sind sie sich einig. Mehr dazu:{" "}
               <TL to="/blog/ist-trading-haram">{beitragName("/blog/ist-trading-haram")}</TL>.
             </p>
           </Fliesstext>

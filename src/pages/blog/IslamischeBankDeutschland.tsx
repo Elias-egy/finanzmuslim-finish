@@ -424,7 +424,7 @@ export const FRAGEN: Frage[] = [
     frage: "Welche ist die beste Bank für Muslime?",
     antwort: [
       `Die einzige islamische Bank in Deutschland ist die KT Bank. Fürs Alltagskonto liegt in meinem Girokonto-Vergleich ${artikel(NR_EINS.name)} vorn${NR_EINS_ZINS_UND_DISPO ? ", ohne Guthabenzinsen und ohne Dispo ab Start" : ""}.`,
-      ...(KT_MEHR.length ? [`Welche zu dir passt, hängt an deinem Alltag: ${KT_MEHR.join(" und ")} ${KT_MEHR.length > 1 ? "gehen" : "geht"} bei der KT Bank nicht.`] : []),
+      ...(KT_MEHR.length ? [`${KT_MEHR.join(" und ")} ${KT_MEHR.length > 1 ? "gehen" : "geht"} bei der KT Bank nicht.`] : []),
       <>
         Alle {giroAnzahl} Girokonten nebeneinander: <TL to={GIRO}>{ANKER_GIRO}</TL>.
       </>,
@@ -469,7 +469,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Ja, die KT Bank AG ist die islamische Bank in Frankfurt am Main. Sie sitzt am Platz der Einheit 2 und hat dort eine Filiale.",
       <>
-        Eine {extern(KT_FILIALEN_QUELLE, "Filiale in Köln")} gibt es laut ihrer Seite auch, dazu in {nennen(KT_FILIALEN.filter((x) => x !== "Köln" && x !== "Frankfurt"))}.
+        Eine {extern(KT_FILIALEN_QUELLE, "Filiale in Köln")} gibt es auch, dazu in {nennen(KT_FILIALEN.filter((x) => x !== "Köln" && x !== "Frankfurt"))}.
       </>,
     ],
   },
