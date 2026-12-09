@@ -15,8 +15,9 @@ import { SCREENER_TITEL } from "@/pages/VergleichScreener";
 import { TITEL as TITEL_SIND_AKTIEN_HARAM } from "@/pages/wissen/SindAktienHalal";
 import { TITEL as TITEL_HALAL_ETF } from "./HalalEtf";
 import { TITEL as TITEL_HALAL_INVESTIEREN } from "./HalalInvestieren";
-import { nbsp, ohneKarte, pruefeAufrufe, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
-import { ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
+import { nbsp, ohneKarte, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
+import { pruefeAufrufeDepotStandard } from "./aufrufeSeo118";
+import { ohneQuellen, pruefeAntwortZuerst, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 const nb = nbsp;
 const ROUTEN = new Set([...readFileSync(path.resolve(__dirname, "../../App.tsx"), "utf8").matchAll(/path="([^"]+)"/g)].map((m) => m[1]));
@@ -71,22 +72,25 @@ describe("/blog/halal-aktien", () => {
 
   it("Antwort zuerst: Hauptwort vorn, Zahl, Prüfer, Stand und Name der Nr. 1 aus den Daten, unter 300 Zeichen; Money Page im zweiten Absatz", () => {
     const c = zeige();
-    const erste = text(c).querySelector("p")!;
-    expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
+    // SEO118-09: erst die Hook (Pain Point), dann die Antwort mit dem Hauptwort
+    pruefeAntwortZuerst(c, { hauptwort: "Halal Aktien", namen: [topDrei()[0].anbieter.name], moneyPage: "/vergleich/depot" });
+    expect(nb(text(c).querySelector("p[data-hook]")!.textContent)).toMatch(/^Viele Muslime kaufen Aktien und wissen nicht, ob die Firma halal ist\. Hier siehst du/);
+    const erste = text(c).querySelector("p[data-antwort-zuerst]")!;
     const t = nb(erste.textContent);
     expect(t.startsWith("Halal Aktien sind Aktien von Firmen")).toBe(true);
     expect(t).toContain(`Meine Liste nennt ${aktien.length} davon, geprüft von Musaffa, Stand ${PRUEFSTAND}.`);
     expect(t).toContain(`vorn liegt ${NR1.name}.`);
     expect(t.length).toBeLessThan(300);
     expect(NR1.name).toBe("S Broker");
-    const zweite = text(c).querySelectorAll("p")[1];
+    const zweite = text(c).querySelectorAll("p")[2];
     expect(zweite.querySelector('a[href="/vergleich/depot"]')!.textContent).toBe(ANKER_VERGLEICH["/vergleich/depot"]);
     expect(nb(zweite.textContent)).toContain(`Alle ${depotAnzahl} Depots`);
   });
 
   it("drei Blöcke top3, match, eins nach dem Muster der Depot-Seiten (pruefeAufrufe): Ordnung, Ziele, Knopftexte, Nr. 1 aus den Daten, danach kein Aufruf, genau ein PartnerHinweis", () => {
     const c = zeige();
-    pruefeAufrufe(c);
+    // SEO118-09: Top 3, Selbsttest, Top 3 („Entdecke …“) statt Platz 1 im Text; rechts Top 3, im Schluss der Grund für Platz 1
+    pruefeAufrufeDepotStandard(c);
     const bloecke = [...text(c).querySelectorAll('[data-vorlage="aufruf-block"]')];
     expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
     expect(Boolean(bloecke[0].compareDocumentPosition(c.querySelector(`#${H.was.id}`)!) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
@@ -207,7 +211,8 @@ describe("/blog/halal-aktien", () => {
         expect(s, s).not.toMatch(/laut Anbieter/i);
       }
     }
-    expect(nb(c.querySelector('[data-vorlage="aufruf-rechts"]')!.textContent)).toMatch(/Halal\ Aktien\ kaufen\ ohne\ Zinsen\ aufs\ Guthaben:\ mein\ Platz\ 1\ unter \d+ Depots/);
+    // SEO118-09: der Schluss trägt den Titel, die Karte rechts den Top-3-Satz
+    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toMatch(/Halal\ Aktien\ kaufen\ ohne\ Zinsen\ aufs\ Guthaben:\ mein\ Platz\ 1\ unter \d+ Depots/);
     expect(nb(c.textContent)).not.toMatch(/laut Anbieter/i);
   });
 

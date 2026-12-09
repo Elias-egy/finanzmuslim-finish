@@ -28,6 +28,7 @@ import { TITEL as TITEL_SIND_AKTIEN_HARAM } from "@/pages/wissen/SindAktienHalal
 import { TITEL as TITEL_HALAL_ETF } from "./HalalEtf";
 import { TITEL as TITEL_HALAL_INVESTIEREN } from "./HalalInvestieren";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DEPOT_TOP3_AUFRUF, DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
 
 const QUELLEN_LISTE = quellenVon("halal-aktien");
 
@@ -143,6 +144,8 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  // SEO118-09: der Schluss erklärt, warum Platz 1 Platz 1 ist, bevor der Knopf zu ihm führt.
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 
 /* ------------------------------------------------------------------ */
@@ -262,11 +265,14 @@ const HalalAktien = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, Zahl und Name aus den Daten, unter 300 Zeichen; die Money Page (Depot-Vergleich) im zweiten Absatz. */}
+      {/* Hook (Elias SEO118-09), dann Antwort zuerst: Hauptwort wortgleich vorn, Zahl und Name aus den Daten, unter 300 Zeichen; die Money Page (Depot-Vergleich) im dritten Absatz. */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime kaufen Aktien und wissen nicht, ob die Firma halal ist. Hier siehst du, welche Aktien ein Prüfer als halal einstuft und in welchem Depot du sie ohne Zinsen kaufst.
+        </p>
         <p data-antwort-zuerst="">
           Halal Aktien sind Aktien von Firmen, die ein Prüfer als halal einstuft. Meine Liste nennt {LISTE_ANZAHL} davon, geprüft von Musaffa, Stand {PRUEFSTAND}. Kaufen kannst du sie in einem Depot,
           das ohne Zinsen läuft, vorn liegt {NR_EINS.name}.
@@ -470,17 +476,8 @@ const HalalAktien = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 3 (Regel 15 c): Platz 1 des Depot-Vergleichs, Partnerlink direkt. Danach kein Aufruf mehr. */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-        satz={NR_EINS_HALAL_ETF ? `${NR_EINS_HALAL_ETF.x} von ${NR_EINS_HALAL_ETF.y} Halal ETFs und Fonds, die Order für ${ORDER_NR_EINS}.` : undefined}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
+      {/* Aufruf 3 (SEO118-09, Elias: der Aufruf direkt zu Platz 1 in der Mitte ist „kein guter Call to Action“): Top-3-Block statt Platz 1. Der Grund für Platz 1 steht im Schluss. Danach kein Aufruf mehr. */}
+      <Base44Aufruf {...DEPOT_TOP3_AUFRUF} />
 
       <PartnerHinweis />
 
