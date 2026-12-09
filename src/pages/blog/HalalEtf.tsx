@@ -54,6 +54,7 @@ import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { fotoDa } from "@/lib/blogFotos";
 import { beitragName } from "@/data/wissenBeitraege";
+import { DEPOT_TOP3_AUFRUF, DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
 import {
   anker,
   anlageVon,
@@ -232,9 +233,8 @@ const NR_EINS = topDrei()[0].anbieter;
  * Antwort zuerst (SEO107, 05-system Regel 5): erster Satz mit dem Hauptwort „Halal ETF“ wortgleich vorn, dann der erste Eintrag der Liste mit Kosten in Prozent und Euro
  * aus den Daten. Kein „der beste“: die Liste ordnet nach „am besten für“ (Elias SEO102-01).
  */
-export const ANTWORT_ZUERST = `Halal ETF: Ein Islamic ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen. Vorn in unserer Liste von ${zahlWort(etfListe.length)} Islamic ETFs steht der ${PLATZ_EINS.name}. Er kostet ${anlageVon(PLATZ_EINS.isin).kostenLabel.replace(" %", "\u00a0%")} im Jahr, bei 10.000 € also ${kostenEuro(PLATZ_EINS)}.`;
+export const ANTWORT_ZUERST = `Ein Halal ETF kauft nur Aktien oder Sukuk, die eine Shariah-Prüfung bestehen. Vorn in unserer Liste von ${zahlWort(etfListe.length)} Islamic ETFs steht der ${PLATZ_EINS.name}. Er kostet ${anlageVon(PLATZ_EINS.isin).kostenLabel.replace(" %", "\u00a0%")} im Jahr, bei 10.000 € also ${kostenEuro(PLATZ_EINS)}.`;
 const vornDepot = NR_EINS.name;
-const NR_EINS_LOGO = { id: NR_EINS.id, name: NR_EINS.name, domain: NR_EINS.domain };
 /** Schluss (A3, A4, H5): Titel aus Elias' Wortlaut, Knopf mit dem Namen der Nr. 1 aus den Daten. Die Karte rechts wiederholt ihn wie bei Base44 (Runde 5). */
 const SCHLUSS = {
   // R1.46, R1.64 (kein „das beste“ als Urteil): der Platz aus den Daten, neutral.
@@ -243,6 +243,8 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  // SEO118-09: der Schluss erklärt, warum Platz 1 Platz 1 ist, bevor der Knopf zu ihm führt.
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 /** Bild im Schluss (Runde 5, wie die Produktbilder bei Base44): die Seite der Nr. 1, zu der der Knopf führt. Gilt nur, solange die Nr. 1 S Broker ist (Test). */
 export const SCHLUSS_BILD = NR_EINS.id === "s-broker-direkt-depot" ? { src: "/blog/versus/s-broker-startseite.jpg", alt: "Bildschirmfoto der Startseite von S Broker", breite: 1600, hoehe: 816 } : undefined;
@@ -823,12 +825,15 @@ const HalalEtf = () => {
           />
         }
         inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-        rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+        rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
         schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} bild={SCHLUSS_BILD} />}
       >
         {/* VG24-08 (Elias: „nimm dieses bevorzugte Quelle raus. Ist egal jetzt“): kein Google-Kasten, in allen drei Beiträgen gleich. */}
         <Fliesstext>
           {/* SEO107 Regel 5 (Antwort zuerst, Hauptwort „Halal ETF“ vorn im ersten Satz, Name und Zahl aus den Daten, unter 300 Zeichen); die Zeile mit dem Sprung zur Liste folgt (ENDSYSTEM 4: erste Zeile fett mit Link). */}
+          <p data-hook="">
+            Viele Muslime wollen mit 100 € im Monat anfangen und wissen nicht, in welchen ETF. Hier siehst du die {zahlWort(etfListe.length)} Halal ETFs, die eine Shariah-Prüfung bestehen.
+          </p>
           <p data-antwort-zuerst="">{ANTWORT_ZUERST}</p>
           {/* H2 (Elias SEO102-02: „Top 3 Depots macht keinen Sinn, wenn man oben eigentlich um die Anlagen geht … dann musst du es irgendwie anders überspringen“): wer überspringen will, springt zur Liste der ETFs, gleiches Thema. */}
           <p>
@@ -839,7 +844,6 @@ const HalalEtf = () => {
               </a>
             </strong>
           </p>
-          <p>Jeder legt gerade Geld an, auch mit nur 100 € im Monat. Die Frage ist, in welchen Halal ETF.</p>
           <p>
             {startwert ? (
               <>
@@ -935,9 +939,6 @@ const HalalEtf = () => {
           </div>
         </section>
 
-        {/* Block 2 (SEO102-09: „unter kurz gesagt, mindestens“): wer die Kurzliste gesehen hat, fragt, wo er kauft. W13 (Elias VG24-09: „Meine Top 3 aus über 70 Depots … Zu meiner Top 3“), die Zahl aus den Daten, Ziel das Top-3-Freebie. */}
-        <Base44Aufruf form="top3" titel={`Meine Top 3 Halal-Depots aus ${depotAnzahl}`} knopfText="Zu meiner Top 3" stelle="text-kurz" />
-
         <section>
           <H2 id={H.liste.id}>{H.liste.text}</H2>
           {/*
@@ -976,18 +977,14 @@ const HalalEtf = () => {
           ))}
         </section>
 
-        {/* Block 3 (wie beim Versus nach den Kandidaten, VG24-08: „Platz 1 von 70. Doch das ist gut … komm für eine Zeit nichts und dann noch einer ganz unten“): die Nr. 1 des
-            Depot-Vergleichs mit Platz und Zahl aus den Daten, Partnerlink. Danach bis zum Schluss kein Aufruf mehr. */}
-        <Base44Aufruf
-          form="eins"
-          titel={`Platz ${topDrei()[0].platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-          satz={VORN_SATZ ?? undefined}
-          knopfText={`Zu ${NR_EINS.name}`}
-          ziel={SCHLUSS.ziel}
-          partner
-          logos={[NR_EINS_LOGO]}
-          stelle="text-nr1"
-        />
+        {/* Block 3 (SEO118-09, Elias: „nur so ein Call to Action in der Mitte, der direkt zur Nummer 1 führt. Das ist kein guter Call to Action“): nach der Liste steht, welche Depots die ETFs führen (aus den Daten),
+            danach der Top-3-Block. Der Grund, warum Platz 1 Platz 1 ist, steht im Schluss. Der Aufruf direkt zu Platz 1 ist weg. */}
+        {VORN_SATZ && (
+          <Fliesstext>
+            <p>Wo du sie kaufst: {VORN_SATZ}</p>
+          </Fliesstext>
+        )}
+        <Base44Aufruf {...DEPOT_TOP3_AUFRUF} />
 
         <section>
           <H2 id={H.weitere.id}>{H.weitere.text}</H2>

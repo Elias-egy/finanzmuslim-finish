@@ -13,6 +13,10 @@ import { ANKER_OESTERREICH, ANKER_VERGLEICH } from "@/data/ankertexte";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
 import { ANTWORT_ZUERST, BLEIBT_HALAL_DATEN, GESAMT_DE, MATRIX_DEPOTS, TITEL, TITLE_TAG, VORN_SATZ, fotoAdresse, matrixZelle } from "./blog/HalalEtf";
 import { ANLAGEN_KAUFBAR } from "@/data/anlagenKaufbar";
+import { DEPOT_TOP3_AUFRUF, DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "./blog/aufrufEnde";
+import { pruefeTop3Rechts } from "./blog/wissenPruefung";
+
+const nb = (s: string | null | undefined) => (s ?? "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
 
 /** Liegt das Foto wirklich im Ordner public? (D11: ein Eintrag greift nur, wenn die Datei da ist.) */
 const zahlWortTest = (n: number) => ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"][n];
@@ -146,13 +150,12 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
   it("D1: der Top-3-Block zeigt die drei vorderen Depots des Depot-Vergleichs (S Broker vorn), Karte rechts und Schluss nur die Nr. 1 ohne Ziffer, Vergleichs-Links ohne Etikett", () => {
     const c = zeige();
     const logos = (stelle: string) => [...c.querySelectorAll(`${stelle} ol li`)].map((li) => (li.querySelector("img")?.getAttribute("alt") ?? li.querySelector("[title]")?.getAttribute("title") ?? "").replace(/ Logo$/, ""));
-    const block = logos('[data-form="top3"]').map((n) => n.replace(/^\d/, ""));
+    const block = logos('[data-vorlage="beitragstext"] [data-form="top3"]').map((n) => n.replace(/^\d/, ""));
     expect(block.length).toBe(3);
     expect(block).toEqual(topDrei().map((t) => t.anbieter.name));
     expect(block[0]).toBe(topDrei()[0].anbieter.name);
-    // Runde 5: Karte rechts zeigt nur das Logo der Nr. 1 (ohne Ziffer), der Schluss statt der Logos das Bildschirmfoto der Nr. 1; die Form „top3-zwei“ gibt es nicht mehr
-    const einLogo = [...c.querySelectorAll('[data-vorlage="aufruf-rechts"] [data-ein-logo] [title]')].map((l) => l.getAttribute("title"));
-    expect(einLogo).toEqual([block[0]]);
+    // Runde 5: der Schluss zeigt statt der Logos das Bildschirmfoto der Nr. 1; die Form „top3-zwei“ gibt es nicht mehr. SEO118-09: die Karte rechts trägt den Top-3-Satz, kein Logo einer Nr. 1.
+    expect(c.querySelectorAll('[data-vorlage="aufruf-rechts"] [data-ein-logo]').length).toBe(0);
     expect(c.querySelectorAll('[data-vorlage="aufruf-rechts"] ol, [data-vorlage="aufruf-rechts"] b').length).toBe(0);
     expect(c.querySelector('[data-form="top3-zwei"]')).toBeNull();
     const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
@@ -221,7 +224,9 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     // R6, D9, VG24-08: drei blaue Blöcke im Text (Selbsttest nach dem Einstieg, „Wo kaufst du diese ETFs?“ unter „Kurz gesagt“, die Nr. 1 nach dem letzten Eintrag) und ein Satz-Aufruf, der gelbe C3 ist weg
     const folgt = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     const bloecke = [...c.querySelectorAll('[data-vorlage="aufruf-block"]')];
-    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["match", "top3", "eins"]);
+    // SEO118-09: der Aufruf direkt zu Platz 1 ist ein Top-3-Block („Entdecke meine Top 3 Depots ohne Zinsen für Muslime“); der Grund für Platz 1 steht im Schluss. Der frühe Block „Meine Top 3 Halal-Depots“ unter „Kurz gesagt“
+    // fällt weg: zwei gelbe Blöcke hintereinander gibt es nicht (aufrufFarben.test.tsx, SEO103-04), und Elias SEO102-02 wollte oben keine Top 3 Depots in einem Beitrag über ETFs.
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["match", "top3"]);
     expect(c.querySelector('[data-variante="c3"]')).toBeNull();
     expect(c.querySelector('[data-form="top3-zwei"]')).toBeNull();
     // VG24-08 (Reihenfolge wie beim Versus): der Selbsttest steht nach dem Einstieg vor „So haben wir verglichen“, goldene Pille mit Text und Unterzeile
@@ -239,20 +244,16 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     for (const k of ["bg-spark", "text-spark-foreground", "rounded-full"]) expect(test.className).toContain(k);
     expect(bloecke[0].textContent).not.toContain("60 Sekunden");
     expect(bloecke[0].textContent).not.toMatch(/Finde dein Match|Welches Depot passt zu dir\?/);
-    // M4, Runde 5, W13: „Meine Top 3 aus 70 Depots“ steht direkt hinter dem Abschnitt „Kurz gesagt“, vor der Überschrift der Liste
     const aufruf = bloecke[1];
-    expect(aufruf.previousElementSibling!.tagName).toBe("SECTION");
-    expect(aufruf.previousElementSibling!.querySelector("h2")!.id).toBe("kurz-gesagt");
-    expect(aufruf.nextElementSibling!.querySelector("h2")!.id).toBe("die-besten-halal-etfs");
-    // VG24-08: nach der Liste die Nr. 1 des Depot-Vergleichs mit Platz und Zahl aus den Daten, Partnerlink, ein Logo, vor „Weitere Halal ETFs“
-    const nr1 = bloecke[2];
-    expect(nr1.previousElementSibling!.querySelector("h2")!.id).toBe("die-besten-halal-etfs");
+    // VG24-08, SEO118-09: nach der Liste ein Satz, welches Depot die ETFs führt, dann der Top-3-Block (Ziel Top-3-Seite), vor „Weitere Halal ETFs“
+    const nr1 = bloecke[1];
+    expect(nr1.previousElementSibling!.textContent).toContain(VORN_SATZ);
     expect(nr1.nextElementSibling!.querySelector("h2")!.id).toBe("weitere-halal-etfs");
-    expect(nr1.textContent).toContain(`Platz ${topDrei()[0].platz} von ${depotAnzahl} Depots: ${topDrei()[0].anbieter.name}`);
-    expect(nr1.querySelector("a")!.getAttribute("href")).toBe(topDrei()[0].anbieter.link);
-    expect(nr1.querySelector("a")!.textContent).toBe(`Zu ${topDrei()[0].anbieter.name}`);
+    expect(nr1.textContent).toContain(DEPOT_TOP3_AUFRUF.titel);
+    expect(nr1.querySelector("a")!.getAttribute("href")).toBe(DEPOT_TOP3_AUFRUF.ziel);
+    expect(nr1.querySelector("a")!.textContent).toBe("Zu meiner Top 3");
     expect(aufruf.textContent).not.toContain("Öffnet unseren");
-    expect(aufruf.textContent).toContain(`Meine Top 3 Halal-Depots aus ${depotAnzahl}`);
+    expect(aufruf.textContent).toContain(DEPOT_TOP3_AUFRUF.titel);
     expect(aufruf.querySelector("a")?.textContent).toBe("Zu meiner Top 3");
     expect(aufruf.querySelector("a")?.getAttribute("href")).toBe(TOP3_ZIEL);
     expect(bloecke[0].textContent).not.toContain(`Warum ${topDrei()[0].anbieter.name} vorn liegt`);
@@ -269,7 +270,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(folgt(c.querySelector(`article#${anker(etfListe[3])}`)!, saetze[0])).toBe(true);
     expect(folgt(saetze[0], c.querySelector(`article#${anker(etfListe[4])}`)!)).toBe(true);
 
-    // Runde 5: die Karte rechts gibt es genau einmal und wiederholt den Schluss (Titel, kurzer Knopf, Logo der Nr. 1); Durchgang 2 (R1): sie klebt und läuft mit
+    // Runde 5: die Karte rechts gibt es genau einmal; SEO118-09: sie trägt den Top-3-Satz wie der Block im Text (Knopf „Zu meiner Top 3“); Durchgang 2 (R1): sie klebt und läuft mit
     const rechtsAlle = c.querySelectorAll('[data-vorlage="aufruf-rechts"]');
     expect(rechtsAlle.length).toBe(1);
     expect(c.querySelector("[data-im-fluss]")).toBeNull();
@@ -277,12 +278,14 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
     expect(karte.className).toContain("sticky");
     expect(karte.textContent).not.toMatch(/Unsere Nr\./);
-    expect(karte.getAttribute("aria-label")).toBe(schluss.querySelector("p")!.textContent);
-    // A4: Karte rechts und Schluss führen zur Nr. 1 des Depot-Vergleichs (Partnerlink aus den Daten, rel sponsored nofollow, ohne Sternchen), nicht in den ganzen Vergleich
-    expect(karte.querySelector("a")!.textContent).toBe("Ich möchte starten");
-    expect(karte.querySelector("a")!.getAttribute("href")).toBe(topDrei()[0].anbieter.link);
-    expect(karte.querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
-    expect(karte.querySelector("a")!.getAttribute("aria-label")).toBe(`Ich möchte starten bei ${topDrei()[0].anbieter.name}`);
+    pruefeTop3Rechts(c, "depot");
+    expect(karte.getAttribute("aria-label")).toBe(DEPOT_TOP3_RECHTS.titel);
+    // A4: der Schluss führt zur Nr. 1 des Depot-Vergleichs (Partnerlink aus den Daten, rel sponsored nofollow, ohne Sternchen), davor steht der Grund (SEO118-09)
+    expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')!.textContent)).toBe(nb(PLATZ_EINS_GRUND_DEPOT));
+    expect(schluss.querySelector("a")!.textContent).toBe("Ich möchte starten");
+    expect(schluss.querySelector("a")!.getAttribute("href")).toBe(topDrei()[0].anbieter.link);
+    expect(schluss.querySelector("a")!.getAttribute("rel")).toBe("sponsored nofollow");
+    expect(schluss.querySelector("a")!.getAttribute("aria-label")).toBe(`Ich möchte starten bei ${topDrei()[0].anbieter.name}`);
     // Runde 5: keine Platz-Ziffern in Block, Karte rechts und Schluss (das Podest im Titelbild ist etwas anderes)
     expect(c.querySelectorAll('[data-vorlage="aufruf-block"] [data-platz], [data-vorlage="aufruf-rechts"] [data-platz], [data-vorlage="schluss-aufruf"] [data-platz]').length).toBe(0);
     // D9: kein Block wiederholt den Knopftext eines anderen Blocks
@@ -290,11 +293,9 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(new Set(knoepfe).size).toBe(knoepfe.length);
     // Kein Link je Eintrag zum Depot-Vergleich mehr (Base44 hat ihn nicht), keine Partnerlinks
     expect(c.querySelectorAll('[data-aufruf="eintrag-depot-vergleich"]').length).toBe(0);
-    // Partnerlinks nur in den zwei Knöpfen zur Nr. 1 (Karte rechts und Schluss; A4), weder im Text noch in den Einträgen
-    // VG24-08: dazu der Block der Nr. 1 nach der Liste; sonst kein Partnerlink im Text oder in den Einträgen
-    expect([...c.querySelectorAll('a[href^="/out/"]')].map((a) => a.getAttribute("href"))).toEqual(Array(3).fill(topDrei()[0].anbieter.link));
-    expect([...c.querySelectorAll('[data-vorlage="beitragstext"] a[href^="/out/"]')].every((a) => a.closest('[data-form="eins"]'))).toBe(true);
-    expect(c.querySelectorAll('[data-vorlage="beitragstext"] a[href^="/out/"]').length).toBe(1);
+    // SEO118-09: Partnerlink nur im Knopf des Schlusses zur Nr. 1 (A4), weder im Text noch in den Einträgen noch rechts
+    expect([...c.querySelectorAll('a[href^="/out/"]')].map((a) => a.getAttribute("href"))).toEqual([topDrei()[0].anbieter.link]);
+    expect(c.querySelectorAll('[data-vorlage="beitragstext"] a[href^="/out/"]').length).toBe(0);
     // B22: kein Autorkasten, kein „Passt dazu“; kein Google-Kasten (VG24-08)
     expect(c.querySelector('[data-vorlage="autorkasten"]')).toBeNull();
     // VG24-08 (Elias: „nimm dieses bevorzugte Quelle raus“): kein Google-Kasten
@@ -336,7 +337,7 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     kurz.forEach((t, i) => expect(t.startsWith(`${etfListe[i].kurz ?? etfListe[i].name}: am besten für ${etfListe[i].amBestenFuer}`), t).toBe(true));
     // B9: Oberzeile gibt es nicht, der Titel nennt die Zahl der Depots aus dem Depot-Vergleich
     const aufruf = c.querySelector('[data-vorlage="aufruf-block"][data-form="top3"]')!.textContent ?? "";
-    expect(aufruf).toContain(`Meine Top 3 Halal-Depots aus ${depotAnzahl}`);
+    expect(aufruf).toContain(DEPOT_TOP3_AUFRUF.titel);
     // B14, R8, D11: Hauptseiten der Anbieter, unverändert im Zuschnitt 16:9. Ein Foto steht nur, wenn die Datei in public/blog/halal-etf liegt
     // (Invesco, HANetf und HSBC legt ein zweiter Helfer unter festen Namen ab); die justETF-Fotos sind raus.
     const NAMEN: Record<string, string> = {
@@ -426,7 +427,11 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     expect(erster.querySelector("strong")?.textContent).toBe("Willst du gleich die sieben Halal ETFs sehen? Zur Liste der besten Halal ETFs →");
     expect(erster.querySelector("a")?.getAttribute("href")).toBe("#die-besten-halal-etfs");
     expect(c.querySelector("#die-besten-halal-etfs")).not.toBeNull();
-    expect(c.textContent).not.toMatch(/Top 3 Depots/);
+    // SEO118-09: „Entdecke meine Top 3 Depots …“ steht erst nach der Liste (Block, Karte rechts, Schluss), oben im Beitrag über ETFs nicht
+    const vorListe = document.createRange();
+    vorListe.setStart(c.querySelector('[data-vorlage="beitragstext"]')!, 0);
+    vorListe.setEndBefore(c.querySelector("#die-besten-halal-etfs")!);
+    expect(vorListe.toString()).not.toMatch(/Top 3 Depots/);
     expect(c.querySelector('[data-vorlage="google-quelle-ruhig"]')).toBeNull();
     // VG24-08, SEO103-04: der Einstieg steht zuerst, danach „So haben wir verglichen“, danach der Selbsttest (eine Stelle später wie bei Base44)
     const einstieg = c.querySelector('[data-vorlage="beitragstext"]')!.firstElementChild!;
@@ -526,12 +531,12 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     const n = etfsBei(vorn, etfListe);
     expect(n).toBeGreaterThan(0);
     expect(VORN_SATZ).toBe(`${vorn} führt ${n === etfListe.length ? `alle ${n}` : `${n} der ${etfListe.length}`} ETFs dieser Liste.`);
-    // Elias SEO103-05: „S Broker führt 6 der 7 ETFs“ nur hier im Halal-ETF-Beitrag, und zwar bei Platz 1; der Top-3-Block bleibt ohne Zeile
-    const aufruf = c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!;
-    expect(aufruf.querySelector("p:not(:first-child)")!.textContent).toBe(VORN_SATZ);
+    // Elias SEO103-05: „S Broker führt 6 der 7 ETFs“ nur hier im Halal-ETF-Beitrag; SEO118-09: als Satz vor dem Top-3-Block nach der Liste, nicht mehr im Block zu Platz 1; der Top-3-Block bleibt ohne Zeile
+    const aufruf = c.querySelector('[data-vorlage="aufruf-block"][data-form="top3"]')!;
+    expect(aufruf.previousElementSibling!.textContent).toBe(`Wo du sie kaufst: ${VORN_SATZ}`);
     const top3 = c.querySelector('[data-vorlage="aufruf-block"][data-form="top3"]')!;
     expect(top3.querySelectorAll("p").length).toBe(1);
-    expect(top3.textContent).toContain(`Meine Top 3 Halal-Depots aus ${depotAnzahl}`);
+    expect(top3.textContent).toContain(DEPOT_TOP3_AUFRUF.titel);
   });
 
   // N11: die Fußnote unter der Tabelle ist „¹“, kein Sternchen, damit sie nicht wie ein Partnerlink wirkt
@@ -683,9 +688,15 @@ describe("/blog/halal-etf: Zahlen in Text und Tabelle gleich", () => {
     const text = (c.textContent ?? "").replace(/\u00a0/g, " ");
     for (const m of text.matchAll(/\b(\d+) besten/g)) expect(Number(m[1]), m[0]).toBe(n);
     // Antwort zuerst (Regel 5): erster Absatz, Hauptwort vorn, Name und Zahl aus den Daten, unter 300 Zeichen
-    const erster = c.querySelector('[data-vorlage="beitragstext"] p')!;
+    // SEO118-09: erst die Hook (Pain Point), dann die Antwort ohne „Halal ETF:“ vorn
+    const hook = c.querySelector('[data-vorlage="beitragstext"] p')!;
+    expect(hook.hasAttribute("data-hook")).toBe(true);
+    expect(hook.textContent).toMatch(/^Viele Muslime wollen mit 100 € im Monat anfangen und wissen nicht, in welchen ETF\. Hier siehst du die \w+ Halal ETFs/);
+    expect(hook.textContent!.length).toBeLessThanOrEqual(240);
+    const erster = c.querySelector('[data-vorlage="beitragstext"] p[data-antwort-zuerst]')!;
+    expect(hook.nextElementSibling).toBe(erster);
     expect(erster.textContent).toBe(ANTWORT_ZUERST.replace(/\u00a0/g, "\u00a0"));
-    expect(ANTWORT_ZUERST.startsWith("Halal ETF:")).toBe(true);
+    expect(ANTWORT_ZUERST.startsWith("Ein Halal ETF kauft nur")).toBe(true);
     expect(ANTWORT_ZUERST).toContain(etfListe[0].name);
     expect(ANTWORT_ZUERST).toContain(zahlWortTest(n));
     expect(ANTWORT_ZUERST.length).toBeLessThan(300);
