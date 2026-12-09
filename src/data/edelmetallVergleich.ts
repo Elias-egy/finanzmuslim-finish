@@ -308,7 +308,7 @@ export const EDELMETALL_WEGE: RohAnbieter[] = [
         url: "https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/STRE202010206/",
         stand: "08.12.2026",
         hinweis:
-          "Gibt das Papier einen Anspruch auf Lieferung von Gold und ist es voll mit Gold gedeckt, ist der Gewinn nach einem Jahr steuerfrei (Bundesfinanzhof, VIII R 35/14 vom 12.05.2015 zu Xetra-Gold, VIII R 7/17 vom 16.06.2020 zu Gold Bullion Securities, auch mit Wahl auf Geld). Der Royal-Mint-ETC gibt diesen Anspruch, und sein Verkaufsprospekt von HANetf (08.09.2026) rechnet für Anleger in Deutschland mit steuerfreiem Gewinn nach zwölf Monaten. Für andere ETCs hängt es an ihren Bedingungen. Keine Steuerberatung.",
+          "Gibt das Papier einen Anspruch auf Lieferung von Gold und ist es voll mit Gold gedeckt, ist der Gewinn nach einem Jahr steuerfrei (Bundesfinanzhof, VIII R 35/14 vom 12.05.2015 zu Xetra-Gold, VIII R 7/17 vom 16.06.2020 zu Gold Bullion Securities, auch mit Wahl auf Geld). Der Royal-Mint-ETC gibt diesen Anspruch, und sein Verkaufsprospekt von HANetf (08.09.2026) rechnet für Privatanleger in Deutschland mit steuerfreiem Gewinn nach zwölf Monaten. Für andere ETCs hängt es an ihren Bedingungen. Keine Steuerberatung.",
       },
     },
   },

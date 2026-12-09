@@ -219,7 +219,7 @@ const UNZE_EURO = RM_KURS ? Math.round((RM_KURS * UNZE_ANTEILE) / 10) * 10 : nul
 const LIEFERUNG_BELEGT: Record<string, string> = {
   [ROYAL_MINT]: "ja, Barren und Münzen, auch nach Hause",
   IE00B579F325: "auf Antrag auf ein Goldkonto in London",
-  JE00B1VS3770: "nein, nur für Handelsbanken",
+  JE00B1VS3770: "nein, nur für Finanzinstitute",
   JE00BN2CJ301: "ab 1 kg an eine Bank",
   JE00B588CD74: "ab 1 kg an eine Bank in Deutschland",
 };
@@ -873,7 +873,7 @@ const HalalGoldKaufen = () => (
             {UNZE_EURO ? `, am ${kursStand} rund ${UNZE_EURO.toLocaleString("de-DE")} €` : ""}.
           </p>
           <p>Du stellst bei HANetf einen schriftlichen Antrag, zahlst vorab die Gebühr von höchstens 600&nbsp;€ und überträgst die Anteile.</p>
-          <p>Das Gold geht auf ein Goldkonto in London. Kleinere Anleger lassen sich Barren oder Münzen nach Hause liefern.</p>
+          <p>Das Gold geht auf ein Goldkonto in London. Kleinere Anleger können sich Barren oder Münzen auch nach Hause liefern lassen.</p>
         </Fliesstext>
       </section>
 
@@ -1030,7 +1030,7 @@ const HalalGoldKaufen = () => (
             <a href={PROSPEKT_RM} target="_blank" rel="noopener noreferrer">
               Verkaufsprospekt des Royal-Mint-ETC
             </a>{" "}
-            sagt: Jeder Anteil gibt ein Recht auf Lieferung von Gold, und für Anleger in Deutschland rechnet er mit steuerfreiem Gewinn nach zwölf Monaten.
+            sagt: Jeder Anteil gibt ein Recht auf Lieferung von Gold, und für Privatanleger in Deutschland rechnet er mit steuerfreiem Gewinn nach zwölf Monaten.
           </p>
         </Fliesstext>
         <div className={TABELLE_KLASSE} data-gold-steuer>
@@ -1054,7 +1054,7 @@ const HalalGoldKaufen = () => (
         </div>
         <Fliesstext>
           <p>
-            Nur beim Royal-Mint-ETC kommt das Gold bis nach Hause, und nur sein Prospekt ordnet die deutsche Steuer ein. Ein Urteil zu genau diesem ETC
+            Nur beim Royal-Mint-ETC dieser Liste kommt das Gold bis nach Hause, und nur sein Prospekt ordnet die deutsche Steuer ein. Ein Urteil zu genau diesem ETC
             gibt es nicht, die Urteile betrafen Xetra-Gold und Gold Bullion Securities.
           </p>
           <p>Bei den anderen ETCs prüfst du die Bedingungen oder fragst deinen Steuerberater.</p>

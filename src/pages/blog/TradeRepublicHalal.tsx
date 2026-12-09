@@ -493,8 +493,10 @@ const TradeRepublicHalal = () => (
         <Fliesstext>
           <p>
             Sukuk sind islamische Anleihen. Von den {trS.y} aus unserem Vergleich gibt es {trS.x === 1 ? `nur den ${TR_SUKUK[0]}` : `${trS.x}`}. Gold und Silber bekommst du mit{" "}
-            {trG.x === trG.y ? `allen ${trG.y}` : `${trG.x} von ${trG.y}`} ETCs aus unserem Vergleich. Ein ETC ist ein Wertpapier, hinter dem echte Barren im Tresor liegen.
+            {trG.x === trG.y ? `allen ${trG.y}` : `${trG.x} von ${trG.y}`} ETCs aus unserem Vergleich.
           </p>
+          {/* SEO118 R13 Prüfer B: „dieser ETCs“, weil der Vergleich nur physisch hinterlegte ETCs zählt (edelmetallVergleich.ts: „Hinter jedem liegen Barren im Tresor.“); nicht jeder ETC am Markt ist so gedeckt. */}
+          <p>Ein ETC ist ein Wertpapier. Hinter jedem dieser ETCs liegen echte Barren im Tresor.</p>
           {/* SEO106 (Linkplan): der Abschnitt nennt Gold, schlichter Textlink zum Gold-Vergleich. K-Korr4 (Prüfung 5, S8): ohne die Schablone „Welche … siehst du unter …“. */}
           <p>
             Gold-ETCs führen auch andere Depots: <TL to="/vergleich/edelmetalle">Depots für Gold-ETCs im Vergleich</TL>.

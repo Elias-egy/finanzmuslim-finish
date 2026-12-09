@@ -112,7 +112,7 @@ const INHALT: InhaltEintrag[] = [
 
 /** Produkte laut Anbieter, Stand der Seiten 16.09.2026 (Rohablage raw/2026-09-16-paypal-klarna-bedingungen.md). Keine Zinssätze, nur was der Anbieter zum Vertrag schreibt. */
 const PRODUKTE: { id: string; produkt: string; anbieter: string }[] = [
-  { id: "klarna-30", produkt: "Klarna: Bezahle in 30 Tagen", anbieter: "30 Tage ab Versand. In den AGB vom 10.07.2026 sind keine Zinsen erwähnt. Deine Schuld geht vom Shop an die Klarna Bank AB über." },
+  { id: "klarna-30", produkt: "Klarna: Bezahle in 30 Tagen", anbieter: "30 Tage ab Versand. In den AGB vom 10.07.2026 sind keine Zinsen erwähnt. Das Geld schuldest du danach der Klarna Bank AB, nicht mehr dem Shop." },
   { id: "klarna-3", produkt: "Klarna: Bezahle in 3 Raten", anbieter: "Klarna nennt es zinsfrei. Die erste Zahlung beim Versand, dann nach 30 und 60 Tagen. Keine Gebühren bei pünktlicher Zahlung." },
   { id: "klarna-rate", produkt: "Klarna: Ratenkauf", anbieter: "Bis zu 36 Raten. Klarna prüft deine Bonität, der Zinssatz steht in den AGB." },
   { id: "paypal-30", produkt: "PayPal: Bezahlung nach 30 Tagen", anbieter: "In den Bedingungen (Stand August 2025) steht keine Zinsbestimmung. PayPal prüft deine Kreditwürdigkeit." },

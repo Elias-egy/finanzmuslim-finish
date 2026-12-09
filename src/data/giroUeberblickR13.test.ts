@@ -32,8 +32,20 @@ describe("Girokonto-Überblick: Spalten, die die Note tragen", () => {
     expect(zeile("bbbank-bettersmart").einzahlen).toBe("kostenlos in der Filiale");
     expect(zeile("consorsbank-girokonto").einzahlen).toBe("nicht möglich");
   });
+  it("Girocard mit Preis nennt den Monat (Prüfer A Runde 13)", () => {
+    for (const a of giroVorn) {
+      const g = girocardKurz(a);
+      if (!["0 €", "keine", "–"].includes(g)) expect(g).toMatch(/ im Monat$/);
+    }
+  });
   it("Noten steigen in der Reihe nie", () => {
     const n = giroVorn.map((a) => Number(giroNoteText(a).replace(",", ".")));
     n.slice(1).forEach((x, i) => expect(x).toBeLessThanOrEqual(n[i]));
+  });
+});
+
+describe("Girokonto-Überblick: DKB lesbar", () => {
+  it("DKB: „1,5 % im Shop“", () => {
+    expect(zeile("dkb-girokonto").einzahlen).toBe("1,5 % im Shop");
   });
 });

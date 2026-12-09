@@ -212,7 +212,11 @@ export const GiroRatgeber = ({
         zeilen={giroVorn.map((a) => [
           <Nimm key={a.id} a={a} text={`${a.name} ${a.produkt}`.trim()} />,
           giroNoteText(a),
-          `${HALAL_KEYS.filter((k) => a.werte[k] === "gut").length} von 3`,
+          // „unbekannt“ bleibt sichtbar als „offen“ (Offen ist nicht draußen, VG2-04), nie still als fehlendes Merkmal gezählt.
+          `${HALAL_KEYS.filter((k) => a.werte[k] === "gut").length} von 3` +
+            (HALAL_KEYS.some((k) => a.werte[k] === "unbekannt")
+              ? `, ${HALAL_KEYS.filter((k) => a.werte[k] === "unbekannt").length} offen`
+              : ""),
           kontofuehrung(a) || "–",
           girocardKurz(a),
           einzahlenKurz(a),

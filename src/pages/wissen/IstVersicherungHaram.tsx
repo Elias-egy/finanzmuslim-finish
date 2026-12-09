@@ -844,7 +844,7 @@ const IstVersicherungHaram = () => (
         <Fliesstext>
           <p>Sie ist freiwillig und folgt demselben System wie jede andere Versicherung. Für Makler bringt sie die höchste Provision.</p>
           <p>
-            Gerade in Berufen, die den Körper verschleißen, zahlt die Versicherung oft nicht, obwohl du wirklich nicht mehr arbeiten kannst. Eigene Ersparnisse gehören dir dagegen in jedem Fall.
+            Gerade in Berufen, die den Körper verschleißen, zahlt die Versicherung oft nicht, obwohl du einen Grund für die Berufsunfähigkeit hast. Eigene Ersparnisse gehören dir dagegen in jedem Fall.
           </p>
         </Fliesstext>
       </section>

@@ -429,7 +429,7 @@ const HausKaufenOhneZinsen = () => (
             <li>Ja: Du zahlst Miete nur für den Anteil, der dem Geldgeber gehört.</li>
             <li>Nein: Kein Aufschlag auf den Anteil, den du bereits selbst bezahlt hast. Für dein eigenes Eigentum zahlst du keine Miete.</li>
             <li>Nein: Der Geldgeber darf dich nicht drängen oder zwingen, Anteile abzukaufen.</li>
-            <li>Ja: Es ist wirklich eine Partnerschaft, nicht nur dem Namen nach, ihr teilt Gewinn und Verlust.</li>
+            <li>Ja: Es ist eine echte Partnerschaft, ihr teilt Gewinn und Verlust.</li>
           </ul>
           <p>Als weitere mögliche Art nennt ein Gelehrter eine Genossenschaft. Auch die deutsche Baugenossenschaft ist ein verwandter Gedanke, wenn auch ohne islamische Prüfung.</p>
           <p>Wirst du zahlungsunfähig, landest du nach seinen Worten nicht auf der Straße, weil Partner Gewinn und Verlust teilen.</p>        </Fliesstext>

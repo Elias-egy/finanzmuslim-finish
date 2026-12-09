@@ -519,7 +519,7 @@ const ZinsenImIslam = () => (
         <H2 id={H.tun.id}>{H.tun.text}</H2>
         <Fliesstext>
           {/* SEO112 (Prüfer B 5): die Frage gehört /blog/ertraege-reinigen; hier zwei Sätze und der Link. Dort stehen Schritte, Betrag und Moscheebau-Regel. */}
-          <p>Stell zuerst ab, dass neue Zinsen dazukommen. Den Betrag, der dir nicht zusteht, gibst du weiter, ohne dafür einen Lohn zu erwarten. Das ist keine Spende und zählt nicht als Zakat.</p>
+          <p>Sorg zuerst dafür, dass keine neuen Zinsen dazukommen. Den Betrag, der dir nicht zusteht, gibst du weiter, ohne dafür einen Lohn zu erwarten. Das ist keine Spende und zählt nicht als Zakat.</p>
           <p>
             Wie du den Betrag ausrechnest und wohin er geht: <TL to="/blog/ertraege-reinigen">{beitragName("/blog/ertraege-reinigen")}</TL>
           </p>

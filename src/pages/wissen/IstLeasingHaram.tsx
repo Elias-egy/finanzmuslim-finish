@@ -541,7 +541,7 @@ const IstLeasingHaram = () => (
         <H2 id={H.warum.id}>{H.warum.text}</H2>
         <Fliesstext>
           <p>Beim üblichen Leasing aus dem Autohaus fast immer ja. Leasing heißt Miete: Jemandem gehört das Auto, du zahlst dafür, es zu nutzen.</p>
-          <p>Weil das Auto ihm gehört, haftet der Vermieter dafür und darf die Haftung nicht auf dich schieben. Haftung heißt hier: Wer zahlt, wenn das Auto kaputtgeht oder gestohlen wird?</p>
+          <p>Weil das Auto ihm gehört, haftet der Vermieter dafür und darf die Haftung nicht auf dich schieben. Haftung heißt hier: Wer zahlt, wenn das Auto ohne deine Schuld kaputtgeht oder gestohlen wird?</p>
           <Tauschbild
             anbieter="Leasingfirma"
             beiDir

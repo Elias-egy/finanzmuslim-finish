@@ -138,7 +138,8 @@ export const girocardKurz = (a: RohAnbieter): string => {
   const gc = text(a, "girocard");
   if (keineAngabe(gc)) return "–";
   if (/^keine/i.test(gc)) return "keine";
-  return gc.replace(/\s?€$/, " €");
+  const preis = gc.replace(/\s?€$/, " €");
+  return gratis(gc) ? preis : `${preis} im Monat`;
 };
 /** Bargeld einzahlen in wenigen Wörtern, aus dem Wert des Vergleichs. */
 export const einzahlenKurz = (a: RohAnbieter): string => {
@@ -148,7 +149,8 @@ export const einzahlenKurz = (a: RohAnbieter): string => {
   if (/^kostenlos/i.test(e) && /automat/i.test(e)) return "kostenlos am Automaten";
   if (/^kostenlos/i.test(e) && /filiale/i.test(e)) return "kostenlos in der Filiale";
   if (/^kostenlos/i.test(e) && /schalter/i.test(e)) return "kostenlos am Schalter";
-  return e.replace(/\.$/, "");
+  // DKB: „1,5% per Cash im Shop“ → „1,5 % im Shop“ (Prüfer A Runde 13: Rohwert liest sich schwer).
+  return e.replace(/\.$/, "").replace(/(\d)%/, "$1 %").replace(/per Cash im Shop/i, "im Shop");
 };
 /** Im Ausland: „0 €“, wenn Abheben und Bezahlen auch in Fremdwährung nichts kosten, sonst „kostet“ mit dem ersten Preis. */
 export const auslandKurz = (a: RohAnbieter): string => {

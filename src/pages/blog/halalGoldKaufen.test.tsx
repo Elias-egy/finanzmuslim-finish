@@ -232,5 +232,8 @@ describe("/blog/halal-gold-kaufen", () => {
     expect(t).toContain("Prüfbericht von Al-Qalam vom 22.06.2026: ansehen");
     expect(c.querySelector('a[href*="Base%20Prospectus%20Final%2008.09.2026"]')).not.toBeNull();
     expect(t).not.toMatch(/\blaut\b/i);
+    // Prüfer A Runde 13: der Steuerteil des Prospekts gilt für Privatanleger (Privatvermögen), nicht für Betriebsvermögen.
+    expect(t).toContain("für Privatanleger in Deutschland rechnet er mit steuerfreiem Gewinn");
+    expect(t).not.toContain("Handelsbanken");
   });
 });
