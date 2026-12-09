@@ -421,7 +421,7 @@ const Goldsparplan = () => (
       {/* Hook (Elias SEO118-09), dann Antwort zuerst: Hauptwort im Satz, Name und Zahl aus den Daten, unter 300 Zeichen; die Money Page im dritten Absatz. */}
       <Fliesstext>
         <p data-hook="">
-          Viele Muslime wollen jeden Monat Gold sparen und wissen nicht, ob ein Goldsparplan halal ist. Hier siehst du, wie er geht, was am Vertrag hängt und wo du ihn kaufst.
+          Viele Muslime wollen jeden Monat Gold sparen und wissen nicht, ob ein Goldsparplan halal ist. Hier siehst du, was am Vertrag hängt und wo du ihn kaufst.
         </p>
         <p data-antwort-zuerst="">
           Beim Goldsparplan kaufst du jeden Monat Gold, als Gold-ETC im Depot oder beim Händler. Ob er halal ist, hängt am Vertrag. Den Gold-ETC der Royal Mint führen {SPAR_ANZAHL} von {ANZAHL_DEPOTS} Depots als
