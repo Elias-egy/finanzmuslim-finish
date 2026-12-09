@@ -3,9 +3,10 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import HaeufigeFehler, { DATEN_AUSSAGEN, FRAGEN, META, TITEL, TITLE_TAG } from "@/pages/wissen/HaeufigeFehler";
 import { depotAnzahl, depotOhneZinsen } from "@/data/depotRatgeber";
-import { selbsttestTitel } from "@/components/blog/bestenlisteBase44";
-import { MATCH_ZIEL, TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
-import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeAufrufe, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
+import { DEPOT_TOP3_AUFRUF, PLATZ_EINS_GRUND_DEPOT } from "./aufrufEnde";
+import { DESWEGEN_DEPOT } from "./GiroBruecke";
+import { TOP3_ZIEL, topDrei } from "@/components/blog/bausteine2";
+import { nb, pruefeAntwortZuerst, pruefeAufbau, pruefeTop3Rechts, pruefeKopf, pruefeLinks, pruefeSchema, ohneQuellen, pruefeQuellenGelehrte } from "./wissenPruefung";
 
 /** SEO107 Nacht (06.12.2026), Helfer W5, Zeile L50: /blog/haeufige-fehler im Muster Wissensbeitrag nach 05-system.md Abschnitt 3.4 und 4. Kein gemessenes Hauptwort. */
 describe("/blog/haeufige-fehler", () => {
@@ -47,6 +48,10 @@ describe("/blog/haeufige-fehler", () => {
   it("Antwort zuerst: Titel vorn, Name Hourani und Zahl der Depots aus den Daten, Money Page im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Die häufigsten Fehler beim halal investieren", namen: ["Dispo"], moneyPage: "/vergleich/depot" });
+    // SEO118-09: Hook zuerst
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toBe(
+      "Viele Muslime wollen halal investieren und verlieren am Anfang Jahre durch Warten oder einen offenen Dispo. Hier siehst du die zwölf häufigsten Fehler, damit dir das nicht passiert.",
+    );
     expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain(`${depotAnzahl} Depots`);
   });
 
@@ -71,18 +76,26 @@ describe("/blog/haeufige-fehler", () => {
     expect([...c.querySelectorAll('h3[id^="fehler-"]')].length).toBe(12);
   });
 
-  it("Aufrufe: Top 3 der Depots zum Freebie, Selbsttest der Depots, Platz 1 direkt zum Partner, Karte und Schluss zur Nr. 1", () => {
+  it("Aufrufe (SEO118-09): Brücke zum Depot nach den ersten drei Fehlern mit genau einem Aufruf (Top 3 der Depots), kein Aufruf direkt zu Platz 1, rechts derselbe Satz, Schluss mit Platz 1 und Grund", () => {
     const c = zeige();
-    pruefeAufrufe(c, {
-      top3Titel: `Meine Top 3 Halal-Depots aus ${depotAnzahl}`,
-      top3Ziel: TOP3_ZIEL,
-      matchTitel: selbsttestTitel("depot", depotAnzahl),
-      matchZiel: MATCH_ZIEL,
-      einsTitel: `Platz ${nr1.platz} von ${depotAnzahl} Depots: ${nr1.anbieter.name}`,
-      einsZiel: nr1.anbieter.link!,
-      nr1Ziel: nr1.anbieter.link!,
-    });
-    expect(nb(c.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!.textContent)).toContain(`${depotOhneZinsen} von ${depotAnzahl} Depots`);
+    const t = c.querySelector('[data-vorlage="beitragstext"]')!;
+    const bruecke = t.querySelector('[data-vorlage="bruecke-depot"]')!;
+    expect(bruecke).not.toBeNull();
+    expect(nb(bruecke.textContent)).toContain(DESWEGEN_DEPOT);
+    expect(nb(bruecke.textContent), "kein Name von Platz 1 in der Brücke").not.toContain(nr1.anbieter.name);
+    for (const p of bruecke.querySelectorAll("p")) expect(nb(p.textContent).length, nb(p.textContent)).toBeLessThanOrEqual(240);
+    const bloecke = [...t.querySelectorAll('[data-vorlage="aufruf-block"]')];
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3"]);
+    expect(bruecke.nextElementSibling).toBe(bloecke[0]);
+    expect(nb(bloecke[0].textContent)).toContain(DEPOT_TOP3_AUFRUF.titel);
+    expect(bloecke[0].querySelector("a")!.getAttribute("href")).toBe(TOP3_ZIEL);
+    expect(bloecke[0].querySelector("a")!.textContent).toBe("Zu meiner Top 3");
+    pruefeTop3Rechts(c, "depot");
+    const schluss = c.querySelector('[data-vorlage="schluss-aufruf"]')!;
+    expect(nb(schluss.querySelector('[data-vorlage="platz-eins-grund"]')?.textContent)).toBe(nb(PLATZ_EINS_GRUND_DEPOT));
+    expect(schluss.querySelector("a")!.textContent).toBe("Ich möchte starten");
+    expect(schluss.querySelector("a")!.getAttribute("href")).toBe(nr1.anbieter.link!);
+    expect(c.querySelectorAll('[data-vorlage="partner-hinweis"]').length).toBe(1);
   });
 
   it("Links: Money Page, Dispo, ETF, Aktien, Girokonto, Reinigen, Rechner, Nisab, nur Adressen, die es gibt", () => {
