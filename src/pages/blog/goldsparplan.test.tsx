@@ -3,7 +3,7 @@ import { readFileSync } from "fs";
 import path from "path";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import Goldsparplan, { AKTUALISIERT, DATEN_AUSSAGEN, FRAGEN, H, META, TITEL, TITLE_TAG, VEROEFFENTLICHT } from "./Goldsparplan";
+import Goldsparplan, { AKTUALISIERT, DATEN_AUSSAGEN, FRAGEN, H, META, SCHLUSS_GRUND, TITEL, TITLE_TAG, VEROEFFENTLICHT } from "./Goldsparplan";
 import { MATCH_ZIEL, TOP3_ZIEL } from "@/components/blog/bausteine2";
 import { selbsttestTitel, SELBSTTEST_TEXT } from "@/components/blog/bestenlisteBase44";
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
@@ -18,7 +18,8 @@ import { rangfolge } from "@/lib/rangfolge";
 import { normalerLink } from "@/lib/anbieterZiel";
 import { TITEL as TITEL_HALAL_GOLD } from "@/pages/wissen/HalalGoldKaufen";
 import { nbsp, ohneKarte, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
-import { ohneQuellen } from "./wissenPruefung";
+import { ohneQuellen, pruefeAntwortZuerst, pruefeTop3Rechts } from "./wissenPruefung";
+import { DEPOT_TOP3_AUFRUF } from "./aufrufEnde";
 
 const nb = nbsp;
 const ROUTEN = new Set([...readFileSync(path.resolve(__dirname, "../../App.tsx"), "utf8").matchAll(/path="([^"]+)"/g)].map((m) => m[1]));
@@ -92,10 +93,12 @@ describe("/blog/goldsparplan", () => {
 
   it("Antwort zuerst: Hauptwort vorn, Name und Zahl aus den Daten, unter 300 Zeichen; Money Page im zweiten Absatz", () => {
     const c = zeige();
-    const erste = text(c).querySelector("p")!;
-    expect(erste.hasAttribute("data-antwort-zuerst")).toBe(true);
+    // SEO118-09: erst die Hook (Pain Point), dann die Antwort mit dem Hauptwort, ohne „Goldsparplan heißt:“ vorn
+    pruefeAntwortZuerst(c, { hauptwort: "Goldsparplan", namen: [], moneyPage: "/vergleich/edelmetalle" });
+    expect(nb(text(c).querySelector("p[data-hook]")!.textContent)).toMatch(/^Viele Muslime wollen jeden Monat Gold sparen und wissen nicht, ob ein Goldsparplan halal ist\. Hier siehst du/);
+    const erste = text(c).querySelector("p[data-antwort-zuerst]")!;
     const t = nb(erste.textContent);
-    expect(t.startsWith("Goldsparplan heißt:")).toBe(true);
+    expect(t.startsWith("Beim Goldsparplan kaufst du jeden Monat Gold")).toBe(true);
     expect(t.length).toBeLessThan(300);
     const anzahl = GERANKT.filter((b) => b.anbieter.haus && sparHaeuser.has(b.anbieter.haus)).length;
     // SEO117 R4: ohne „laut Portalen“ (memory kein-laut-anbieter), die Portale stehen je Depot und unter „Wie habe ich verglichen?“
@@ -103,15 +106,15 @@ describe("/blog/goldsparplan", () => {
     expect(t).not.toMatch(/\blaut\b/);
     // Seit 07.12.2026 (Regel 20) kein fester Name: Platz 1 im Edelmetalle-Vergleich ist, wen die Formel vorn sieht.
     expect(NR1.id).toBe(GERANKT[0].anbieter.id);
-    const zweite = text(c).querySelectorAll("p")[1];
+    const zweite = text(c).querySelectorAll("p")[2];
     expect(zweite.querySelector(`a[href="/vergleich/edelmetalle"]`)!.textContent).toBe(ANKER_VERGLEICH["/vergleich/edelmetalle"]);
     expect(nb(zweite.textContent)).toContain(`Hier geht es um den Sparplan. Gold kaufen im Ganzen und alle ${edelmetallAnzeige.length} Depots für Gold: `);
   });
 
-  it("drei Blöcke top3, match, eins in dieser Ordnung; Ziele, Knopftexte, zwischen den Blöcken eine H2, danach kein Aufruf, genau ein PartnerHinweis vor der FAQ", () => {
+  it("drei Blöcke top3, match, top3 in dieser Ordnung (SEO118-09: der Top-3-Block ersetzt den Aufruf zu Platz 1); Ziele, Knopftexte, zwischen den Blöcken eine H2, danach kein Aufruf, genau ein PartnerHinweis vor der FAQ", () => {
     const c = zeige();
     const bloecke = [...text(c).querySelectorAll('[data-vorlage="aufruf-block"]')];
-    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "eins"]);
+    expect(bloecke.map((b) => b.getAttribute("data-form"))).toEqual(["top3", "match", "top3"]);
     expect(bloecke[0].getAttribute("data-erster")).toBe("ja");
     expect(folgt(c.querySelector(`#${H.kurz.id}`)!, bloecke[0])).toBe(true);
     expect(folgt(bloecke[0], c.querySelector(`#${H.was.id}`)!)).toBe(true);
@@ -122,13 +125,18 @@ describe("/blog/goldsparplan", () => {
     expect(bloecke[1].querySelector("a")!.textContent).toBe(SELBSTTEST_TEXT);
     expect(nb(bloecke[1].textContent)).toContain(selbsttestTitel("depot", depotAnzahl));
     expect(folgt(c.querySelector(`#${H.depots.id}`)!, bloecke[1])).toBe(true);
-    expect(nb(bloecke[2].textContent)).toContain(`Platz 1 von ${edelmetallAnzeige.length} Depots für Gold: ${NR1.name}`);
-    expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(NR1_ZIEL);
-    expect(bloecke[2].querySelector("a")!.getAttribute("rel")).toBe(NR1.link ? "sponsored nofollow" : "nofollow noopener noreferrer");
+    // SEO118-09: der letzte Block ist der Top-3-Block der Depots, nicht mehr der Aufruf zu Platz 1; der Grund für Platz 1 steht im Schluss
+    expect(nb(bloecke[2].textContent)).toContain(DEPOT_TOP3_AUFRUF.titel);
+    expect(bloecke[2].querySelector("a")!.getAttribute("href")).toBe(DEPOT_TOP3_AUFRUF.ziel);
+    expect(text(c).querySelectorAll('[data-form="eins"]').length).toBe(0);
+    pruefeTop3Rechts(c, "depot");
+    expect(nb(c.querySelector('[data-vorlage="schluss-aufruf"] [data-vorlage="platz-eins-grund"]')!.textContent)).toBe(nb(SCHLUSS_GRUND));
+    expect(SCHLUSS_GRUND).toContain("Gold-ETC");
     for (let i = 0; i < 2; i++) expect([...text(c).querySelectorAll("h2")].filter((h) => folgt(bloecke[i], h) && folgt(h, bloecke[i + 1])).length).toBeGreaterThan(0);
     expect([...text(c).querySelectorAll('aside, [data-vorlage="aufruf-satz"]')].filter((x) => folgt(bloecke[2], x))).toEqual([]);
     for (const a of c.querySelectorAll('[data-vorlage="aufruf-block"] a, [data-vorlage="aufruf-rechts"] a, [data-vorlage="schluss-aufruf"] a')) expect((a.textContent ?? "").trim().split(/\s+/).length).toBeLessThanOrEqual(4);
-    for (const k of [c.querySelector('[data-vorlage="aufruf-rechts"] a')!, c.querySelector('[data-vorlage="schluss-aufruf"] a')!]) {
+    {
+      const k = c.querySelector('[data-vorlage="schluss-aufruf"] a')!;
       expect(k.textContent).toBe("Ich möchte starten");
       expect(k.getAttribute("href")).toBe(NR1_ZIEL);
     }

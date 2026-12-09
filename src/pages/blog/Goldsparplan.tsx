@@ -34,6 +34,9 @@ import { rangfolge } from "@/lib/rangfolge";
 import { TITEL as TITEL_HALAL_GOLD } from "@/pages/wissen/HalalGoldKaufen";
 import { TITEL as TITEL_HALAL_INVESTIEREN } from "./HalalInvestieren";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DEPOT_TOP3_AUFRUF, DEPOT_TOP3_RECHTS } from "@/pages/blog/aufrufEnde";
+import { vornEdelmetalle } from "@/data/antwortZuerst";
+import type { RohAnbieter } from "@/data/vergleichHelfer";
 import { istFlatexDepot } from "@/data/flatexHinweise";
 import { beitragName } from "@/data/wissenBeitraege";
 import { kursFuerIsin, kursQuelle, kursStand } from "@/lib/kurse";
@@ -191,11 +194,18 @@ const INHALT: InhaltEintrag[] = [
   { id: H.fragen.id, titel: H.fragen.text },
 ];
 
+/**
+ * Der Knopf führt zu Platz 1 des Edelmetalle-Vergleichs, nicht des Depot-Vergleichs; darum steht hier nicht PLATZ_EINS_GRUND_DEPOT, sondern der Grund aus denselben Daten wie die Antwort
+ * auf /vergleich/edelmetalle (`vornEdelmetalle`: Gold-ETCs, Order, Guthaben ohne Zinsen).
+ */
+export const SCHLUSS_GRUND = `In meinem Vergleich für Muslime: ${vornEdelmetalle(NR_EINS as unknown as RohAnbieter).replace(/^Vorn liegt [^:]*: /, "")}`;
+
 const SCHLUSS = {
   titel: "Gold im Depot als Sparplan kaufen",
   knopfText: "Ich möchte starten",
   ziel: NR_EINS_ZIEL,
   partner: NR_EINS_PARTNER,
+  grund: SCHLUSS_GRUND,
 };
 
 /* ------------------------------------------------------------------ */
@@ -405,13 +415,16 @@ const Goldsparplan = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
     >
-      {/* Antwort zuerst: Hauptwort wortgleich vorn, Name und Zahl aus den Daten, unter 300 Zeichen; die Money Page im zweiten Absatz. */}
+      {/* Hook (Elias SEO118-09), dann Antwort zuerst: Hauptwort im Satz, Name und Zahl aus den Daten, unter 300 Zeichen; die Money Page im dritten Absatz. */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime wollen jeden Monat Gold sparen und wissen nicht, ob ein Goldsparplan halal ist. Hier siehst du, wie er geht, was am Vertrag hängt und wo du ihn kaufst.
+        </p>
         <p data-antwort-zuerst="">
-          Goldsparplan heißt: Du kaufst jeden Monat Gold, als Gold-ETC im Depot oder beim Händler. Ob er halal ist, hängt am Vertrag. Den Gold-ETC der Royal Mint führen {SPAR_ANZAHL} von {ANZAHL_DEPOTS} Depots als
+          Beim Goldsparplan kaufst du jeden Monat Gold, als Gold-ETC im Depot oder beim Händler. Ob er halal ist, hängt am Vertrag. Den Gold-ETC der Royal Mint führen {SPAR_ANZAHL} von {ANZAHL_DEPOTS} Depots als
           Sparplan, vorn liegt {NR_EINS.name}.
         </p>
         <p>
@@ -659,16 +672,8 @@ const Goldsparplan = () => (
         </Fliesstext>
       </section>
 
-      {/* Aufruf 3 (Regel 15 c): Platz 1 des Edelmetalle-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr. */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz 1 von ${ANZAHL_DEPOTS} Depots für Gold: ${NR_EINS.name}`}
-        knopfText={`Zu ${NR_EINS.name}`}
-        ziel={NR_EINS_ZIEL}
-        partner={NR_EINS_PARTNER}
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
+      {/* Aufruf 3 (SEO118-09, Elias: der Aufruf direkt zu Platz 1 in der Mitte ist „kein guter Call to Action“): Top-3-Block statt Platz 1. Der Grund für Platz 1 steht im Schluss. Danach kein Aufruf mehr. */}
+      <Base44Aufruf {...DEPOT_TOP3_AUFRUF} />
 
       <PartnerHinweis />
 
