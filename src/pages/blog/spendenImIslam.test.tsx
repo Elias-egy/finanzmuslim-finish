@@ -30,7 +30,7 @@ describe("/blog/spenden-im-islam", () => {
 
   it("Kopf: Hauptwort „Spenden im Islam“ vorn in Title, H1 und Meta, Title unter 60 ohne Jahr, Jahr in der H1, Rubrik Zakat", () => {
     const c = zeige();
-    pruefeKopf(c, { hauptwort: "Spenden im Islam", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Zakat", veroeffentlicht: "06.12.2026", aktualisiert: "08.12.2026", jahrInH1: true });
+    pruefeKopf(c, { hauptwort: "Spenden im Islam", titel: TITEL, titleTag: TITLE_TAG, meta: META, rubrik: "Zakat", veroeffentlicht: "06.12.2026", aktualisiert: "09.12.2026", jahrInH1: true });
     expect(TITLE_TAG).not.toMatch(/2026/);
     // SEO117 R4 (Funnel-Landkarte Rang 17): Schreibweise „Sadaka“ (720) im Title, H1 bleibt bei „Sadaqa“
     expect(TITLE_TAG).toBe("Spenden im Islam: was Sadaka ist und wie viel du gibst");
@@ -64,7 +64,7 @@ describe("/blog/spenden-im-islam", () => {
         "Wie gibst du, ohne nachzurechnen?",
         "Welche zwei Challenges kannst du ausprobieren?",
         "Zählt gespendetes Zinsgeld als Sadaqa?",
-        "Häufige Fragen zu Spenden im Islam",
+        "Häufige Fragen zur Sadaqa",
       ],
       fragenWoertlich: ["Was ist Sadaqa?", "Ist Spenden im Islam Pflicht?", "Wo kann ich im Islam spenden?", "Wie viel sollte ich spenden?", "Ist es schlimm, wenn ich nie spende?"],
     });

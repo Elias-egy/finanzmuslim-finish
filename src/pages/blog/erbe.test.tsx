@@ -36,7 +36,7 @@ describe("/blog/erbe", () => {
       meta: META,
       rubrik: "Depot",
       veroeffentlicht: "16.08.2026",
-      aktualisiert: "08.12.2026",
+      aktualisiert: "09.12.2026",
     });
   });
 
@@ -64,7 +64,7 @@ describe("/blog/erbe", () => {
         "Gilt das islamische Erbrecht in Deutschland automatisch?",
         "Wie schreibe ich ein islamisches Testament?",
         "Was regelst du zu Lebzeiten?",
-        "Häufige Fragen zum islamischen Erbrecht",
+        "Häufige Fragen zum Erbe im Islam",
       ],
       fragenWoertlich: ["Was ist islamisches Erbrecht?", "Wie wird das Erbe im Islam aufgeteilt?", "Wie schreibe ich ein islamisches Testament?", "Wie viel erbt die Ehefrau im Islam?"],
     });

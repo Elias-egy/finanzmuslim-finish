@@ -41,7 +41,7 @@ const PFAD = "/blog/nisab";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Die Eurobeträge beruhen auf Terminkursen für Gold und Silber und weichen meist ein bis zwei Prozent vom Spotpreis ab.";
 const TABELLE_KLASSE =
@@ -114,7 +114,7 @@ export const FRAGEN: Frage[] = [
     // SEO117 R4: Frage wortgleich aus Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Wie hoch ist der Nisab?“
     frage: "Wie hoch ist der aktuelle Nisab-Wert?",
     antwort: [
-      `Der Nisab entspricht 85 Gramm Gold oder 595 Gramm Silber. Am ${nisabDaten.stand} sind das ${GOLD} nach Gold und ${SILBER} nach Silber.`,
+      `Der Nisab entspricht 85 Gramm Gold oder 595 Gramm Silber. Am ${nisabDaten.stand} liegt der Wert für 85 Gramm Gold bei ${GOLD}, nach Silber sind es ${SILBER}.`,
       "In Euro ist er keine feste Größe, weil er am Tagespreis hängt.",
     ],
   },

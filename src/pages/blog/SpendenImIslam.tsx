@@ -42,7 +42,7 @@ const RECHNER = "/zakat-rechner";
  */
 const QURAN_92 = "https://quran.com/3/92";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -94,7 +94,7 @@ const H = {
   nachrechnen: { id: "ohne-nachzurechnen", text: "Wie gibst du, ohne nachzurechnen?" },
   challenges: { id: "zwei-challenges", text: "Welche zwei Challenges kannst du ausprobieren?" },
   zinsgeld: { id: "zinsgeld-sadaqa", text: "Zählt gespendetes Zinsgeld als Sadaqa?" },
-  fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Spenden im Islam" },
+  fragen: { id: "haeufige-fragen", text: "Häufige Fragen zur Sadaqa" },
 } as const;
 
 const INHALT: InhaltEintrag[] = [

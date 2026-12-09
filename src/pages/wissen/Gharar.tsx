@@ -37,7 +37,7 @@ const PFAD = "/blog/gharar";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "";
 const TABELLE_KLASSE =
@@ -306,7 +306,7 @@ const Gharar = () => (
             <figcaption className="mt-3 text-[16px] leading-6">Links steht fest, was du bekommst und was du zahlst. Rechts steht ein Fragezeichen. Der Betrag im Bild ist ein erfundenes Beispiel.</figcaption>
           </figure>
           <p>Frühere Gelehrte haben es einfacher gesagt: Das, was den Kauf so gestaltet, dass die Konsequenz nicht abschätzbar oder unbekannt ist.</p>
-          <p>Heute ist es genauer definiert, weil es verschiedene Arten von Gharar gibt. Sie beziehen sich auf den Vertragsschluss selbst oder auf den Vertragsinhalt und den Vertragsgegenstand.</p>
+          <p>Heute ist es genauer definiert, weil es verschiedene Arten davon gibt. Sie beziehen sich auf den Vertragsschluss selbst oder auf den Vertragsinhalt und den Vertragsgegenstand.</p>
           {/* Hourani fasst es so zusammen: */}
           <p>Zusammengefasst: Etwas macht die Konsequenz unbekannt, eine unbekannte Komponente im Vertrag. Sie ist so groß, dass sie den Vertrag direkt berührt.</p>
         </Fliesstext>
@@ -341,7 +341,7 @@ const Gharar = () => (
           <p>Das Muster: Eine Seite zahlt sicher, die andere liefert unsicher. Der Gewinn hängt nicht an Arbeit oder Ware, sondern am Zufall.</p>
           <p>Genau das steckt auch in modernen Verträgen, nur besser formuliert.</p>
           <p>Kleines Gharar stört nicht. Wer eine Wassermelone kauft, weiß auch nicht, wie sie innen aussieht. Wer eine Wohnung mietet, weiß nicht, wie viel Wasser er verbrauchen wird.</p>
-          <p>Solche Reste sind unvermeidbar und werden hingenommen. Zum Problem wird Gharar erst, wenn er wesentlich ist, also wenn er den Kern des Geschäfts betrifft.</p>
+          <p>Solche Reste sind unvermeidbar und werden hingenommen. Zum Problem wird die Unklarheit erst, wenn sie wesentlich ist, also den Kern des Geschäfts betrifft.</p>
         </Fliesstext>
       </section>
 
@@ -391,7 +391,7 @@ const Gharar = () => (
       <section>
         <H2 id={H.pruefen.id}>{H.pruefen.text}</H2>
         <Fliesstext>
-          <p>Vier Fragen reichen für fast alles, und die vierte ist die schärfste. Wer einen Vertrag auf Gharar prüfen will, braucht kein Fachwissen.</p>
+          <p>Vier Fragen reichen für fast alles, und die vierte ist die schärfste. Wer einen Vertrag so prüfen will, braucht kein Fachwissen.</p>
           <ul>
             <li>Was genau bekomme ich? Ist die Sache oder Leistung bestimmt, oder steht dort eine Möglichkeit? Ein Gegenstand, den niemand beschreiben kann, ist das erste Warnzeichen.</li>
             <li>Was genau zahle ich? Steht der Gesamtpreis fest, oder kann er sich später ändern? Ein Preis, den eine Seite einseitig bestimmt, ist kein vereinbarter Preis.</li>

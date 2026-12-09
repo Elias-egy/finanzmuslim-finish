@@ -41,7 +41,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const ETF_SPARPLAN = "/vergleich/etf-sparplan";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Die Darstellung der Entscheidung des Europäischen Rats für Fatwa und Forschung von 1999 ist eine Zusammenfassung ihres Inhalts und ihrer Voraussetzungen, keine Anwendung auf einen Einzelfall. Genannte Anbieter sind Beispiele für den deutschen Markt. Die Zahlen in den Beispielen sind erfunden.";
 const TABELLE_KLASSE =
@@ -178,7 +178,7 @@ export const FRAGEN: Frage[] = [
     frage: "Wie viel Eigenkapital braucht man für ein Haus?",
     antwort: [
       "Normale Banken verlangen von normalen Leuten etwa 20 % Eigenkapital. Es gibt auch Banken, die in gewissen Fällen alles oder sogar mehr finanzieren.",
-      "Beides setzt einen Zinskredit voraus. Kaufst du ohne Kredit, bestimmt allein dein Erspartes, was du kaufen kannst.",
+      "Beides setzt einen Zinskredit voraus. Kaufst du ohne Kredit, bestimmt allein dein Erspartes, was du kaufen kannst. Dafür trägst du danach keine finanzielle Belastung durch eine Rate über viele Jahre.",
     ],
   },
   {

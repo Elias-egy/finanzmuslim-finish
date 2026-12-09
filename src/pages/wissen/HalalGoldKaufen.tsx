@@ -296,7 +296,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Wie viel Gold sollte man haben?",
     antwort: [
-      "Was sich sagen lässt: Gold wirft nichts ab, es zahlt keine Miete und keinen Gewinn. Es ist ein Wertspeicher, kein Einkommen.",
+      "Was sich sagen lässt: Gold bringt keine laufenden Erträge, es zahlt keine Miete und keinen Gewinn. Du verdienst nur, wenn sich der Goldpreis gut entwickelt. Es ist ein Wertspeicher, kein Einkommen.",
     ],
   },
 ];
@@ -624,7 +624,7 @@ const HalalGoldKaufen = () => (
       <section>
         <H2 id={H.wege.id}>{H.wege.text}</H2>
         <Fliesstext>
-          <p>Es gibt in Deutschland im Wesentlichen fünf Wege. Sie unterscheiden sich genau an einer Frage: Ab wann gehört das Gold dir?</p>
+          <p>Es gibt in Deutschland im Wesentlichen fünf Wege, von Goldbarren und Goldmünzen beim Händler bis zum Gold-ETC im Depot. Sie unterscheiden sich genau an einer Frage: Ab wann gehört das Gold dir?</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -911,7 +911,7 @@ const HalalGoldKaufen = () => (
       <section>
         <H2 id={H.steuer.id}>{H.steuer.text}</H2>
         <Fliesstext>
-          <p>Anlagegold ist beim Kauf von der Umsatzsteuer befreit. Verkaufst du physisches Gold nach mehr als einem Jahr, ist der Gewinn nach derzeitiger Rechtslage steuerfrei.</p>
+          <p>Willst du physisches Gold kaufen, ist Anlagegold beim Kauf von der Umsatzsteuer befreit. Verkaufst du es nach mehr als einem Jahr, ist der Gewinn nach derzeitiger Rechtslage steuerfrei.</p>
         </Fliesstext>
         {/*
           SEO117 Runde 5 (Vault data/seo/seo117/messung-runde3.md, ChatGPT P0: ETC-Rechtsform, Emittent, Steuer produktspezifisch). Quellen, gelesen 08.12.2026:

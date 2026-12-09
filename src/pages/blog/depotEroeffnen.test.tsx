@@ -69,7 +69,7 @@ describe("/blog/depot-eroeffnen", () => {
       "Was kostet es, ein Depot zu eröffnen?",
       "Nach der Eröffnung: dein erster Sparplan",
       "Fazit",
-      "Häufige Fragen zum Depot eröffnen",
+      "Häufige Fragen zur Depoteröffnung",
       "Quellen",
     ]);
     for (const li of c.querySelectorAll('[data-liste="kurz-gesagt"] li')) expect(li.textContent).toMatch(/\d/);

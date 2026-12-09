@@ -57,7 +57,7 @@ const DEPOT = "/vergleich/depot";
 /** Quelle zu Usmani und dem Gremium der AAOIFI (Gulf News, Juni 2008, abgerufen 06.12.2026). */
 const USMANI_QUELLE = "https://gulfnews.com/business/markets/sukuk-should-be-equity-instruments-1.110624";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 /** Stand der Anbieterdaten in den Tabellen (zuletzt am 06.12.2026 gesammelt); AKTUALISIERT ist das Datum der Textänderung (SEO117 Runde 4). */
 const DATEN_STAND = "06.12.2026";
 
@@ -126,10 +126,11 @@ export const TITEL = "Sukuk 2026: die islamische Alternative zur Anleihe";
  * Title-Tag SEO117 R4 (08.12.2026, Vault data/seo/seo117/funnel-landkarte.md Rang 21, Abschnitt 4 Variante 1): Hauptwort „Sukuk“ (480) vorn, Jahr, „islamische Anleihen“ wie
  * Wikipedia und die Anbieter vorn bei Google, „Sukuk ETF“ (30) wortgleich. Die H1 bleibt bei der Alternative zur Anleihe. Kein Titel-Entscheid von Elias dagegen. 45 Zeichen.
  */
-export const TITLE_TAG = "Sukuk 2026: islamische Anleihen und Sukuk ETF";
+/* SEO117 Runde 9 (Semrush OPSC 09.12.: „sukuk“ im Title zweimal, Stopfen): „Sukuk ETF“ raus, das Wort trägt die Anlage-Seite /halal-anlagen/ishares-usd-sukuk-ucits-etf. */
+export const TITLE_TAG = "Sukuk 2026: islamische Anleihen einfach erklärt";
 /** Der erste Fonds der Datenbank mit „ETF“ im Namen, für den Satz „Als Sukuk ETF …“ (SEO117 R4, Nebenwort „sukuk etf“). */
 const SUKUK_ETF = SUKUK_FONDS.find((a) => /\bETF\b/.test(a.name));
-export const META = `Sukuk sind Anteile an einer Sache, keine Geldforderung. Sieh den Unterschied zur Anleihe, die Kosten der ${zahlWort(SUKUK_FONDS.length)} Sukuk-Fonds in Euro und wo du sie kaufst.`;
+export const META = `Sukuk sind Anteile an einer Sache, keine Geldforderung. Sieh den Unterschied zur Anleihe, die Kosten der ${zahlWort(SUKUK_FONDS.length)} Fonds dafür in Euro und wo du sie kaufst.`;
 
 const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },
@@ -195,7 +196,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Kann ich als Privatanleger einzelne Sukuk kaufen?",
     antwort: [
-      "In der Regel nicht. Einzelne Sukuk werden in großen Stückelungen gehandelt und sind über deutsche Broker kaum verfügbar. Der übliche Weg für Privatanleger sind Fonds, die viele Sukuk bündeln.",
+      "In der Regel nicht. Einzelne Sukuk werden in großen Stückelungen gehandelt und sind über deutsche Broker kaum verfügbar. Der übliche Weg für Privatanleger sind Fonds, die viele davon bündeln.",
     ],
   },
   {
@@ -483,8 +484,11 @@ const Sukuk = () => (
         <H2 id={H.kaufen.id}>{H.kaufen.text}</H2>
         <Fliesstext>
           <p>
-            Einzelne Sukuk werden in großen Stückelungen gehandelt und sind für Privatanleger in Deutschland praktisch nicht erreichbar. Der Zugang läuft über Fonds, die viele Sukuk
+            Einzelne Sukuk werden in großen Stückelungen gehandelt und sind für Privatanleger in Deutschland praktisch nicht erreichbar. Der Zugang läuft über Fonds, die viele davon
             bündeln, und die kaufst du in einem Depot.
+          </p>
+          <p>
+            Hast du noch keins, lies zuerst: <TL to="/blog/depot-eroeffnen">{beitragName("/blog/depot-eroeffnen")}</TL>.
           </p>
         </Fliesstext>
         <H3 id={H.fonds.id}>{H.fonds.text}</H3>

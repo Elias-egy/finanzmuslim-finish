@@ -400,9 +400,10 @@ const AutoKaufenOhneZinsen = () => (
         <H2 id={H.finanzieren.id}>{H.finanzieren.text}</H2>
         <Fliesstext>
           <p>
-            Am einfachsten ohne Bank: Du kaufst direkt beim Händler. Er macht den Vertrag mit dir und verkauft dir das Auto in Ratenzahlung.
+            Ein Auto finanzieren ohne Zinsen geht am einfachsten ohne Bank: Du kaufst direkt beim Händler. Er macht den Vertrag mit dir und verkauft dir das Auto in Ratenzahlung.
           </p>
           <p>Der Preis in Raten darf höher sein als der Barpreis. Das Auto kostet zum Beispiel 10.000 Euro bar oder 12.000 Euro, wenn du in Raten zahlst.</p>
+          <p>Der wesentliche Unterschied zum Kredit: Die 12.000 Euro sind der Kaufpreis des Autos selbst. Sie bleiben über die gesamte Laufzeit gleich.</p>
           <p>Zeit darf in einem Kaufvertrag Geld kosten, weil der Händler länger auf sein Geld wartet und in der Zwischenzeit das Auto nicht mehr hat.</p>
           <p>Drei Punkte müssen stimmen:</p>
           <ol>
@@ -572,7 +573,7 @@ const AutoKaufenOhneZinsen = () => (
           </ol>
           <p>Keine Bankfinanzierung, auch nicht mit 0 % über die Bank. Keine Halal-Finanzierung ohne Zertifikat einer anerkannten Stelle.</p>
           <p>
-            Wann du den Kaufpreis ohne Kredit bar zahlen kannst, rechnet dir der <TL to="/sparzielrechner">Sparrechner</TL> aus.
+            Wann du den gesamten Kaufpreis ohne Kredit bar zahlen kannst, rechnet dir der <TL to="/sparzielrechner">Sparrechner</TL> aus.
           </p>
           <p>
             Prüf auch den Vertrag, den du im Autohaus bekommst: Der <TL to="/vorlagen/vertrags-ampel/voll-6kd2">Halal Vertrags-Check</TL> ordnet Kredit, Ratenkauf und Leasing ein.

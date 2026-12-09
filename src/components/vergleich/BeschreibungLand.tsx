@@ -338,6 +338,7 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
   const gold = a.filter((x) => hat(x, "halalEdelmetalle")).length;
   const ohneGebuehr = a.filter((x) => nullEuro(x.werte.depotgebuehr)).length;
   const rate = kleinsteRate(a);
+  const mitRate = a.filter((x) => ersterEuro(x.werte.sparrate) !== null).length;
   const einfach = namenVon(steuereinfachVon(a));
   const sparplanGratis = namenVon(a.filter((x) => nullEuro(x.werte.etfSparplanKosten)));
   const alleDrei = namenVon(a.filter((x) => hat(x, "halalEtfsFonds") && hat(x, "halalSukuk") && hat(x, "halalEdelmetalle")));
@@ -362,8 +363,8 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
             du etwas, landet das Geld wieder dort.
           </RText>
           <RHinweis titel="Depot und Broker meinen hier dasselbe">
-            Der Broker führt deine Käufe aus, im Depot liegen deine Anlagen. Fast jeder Broker bietet beides an, darum vergleichen wir sie
-            zusammen.
+            Der Broker führt deine Käufe aus, im Depot liegen deine Anlagen. Fast alle Online-Broker bieten beides an, darum vergleichen wir
+            sie zusammen.
           </RHinweis>
           <RText>
             Ein ETF ist wie ein Korb mit vielen Aktien. Mit einem einzigen Kauf bist du an vielen Firmen beteiligt. Ein Halal-ETF ist so ein
@@ -378,6 +379,8 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
             Am einfachsten legst du mit einem Sparplan an. Dann kauft dein Depot jeden Monat automatisch für einen festen Betrag, zum
             Beispiel 100 €.
             {rate ? ` Bei ${reihe(rate.namen)} startest du schon ab ${euro(rate.betrag)} im Monat.` : ""}
+            {/* SEO117 Runde 9 (Semrush AT: „sparpläne angeboten“): nur wenn jede Zeile eine Sparrate nennt. */}
+            {mitRate === n ? ` Sparpläne werden bei allen ${n} Brokern hier angeboten.` : ""}
           </RText>
           <RText>
             Welche Depots den Sparplan kostenlos ausführen, steht im{" "}
@@ -728,7 +731,8 @@ const girokontoAt = (liste: LandVergleich, land: Land): Block => {
           />
           {ohneFiliale > 0 && (
             <RText>
-              {ohneFiliale === n ? `Alle ${n}` : `${ohneFiliale} der ${n}`} Konten haben keine Filiale. Du erledigst alles in der App.
+              {ohneFiliale === n ? `Alle ${n}` : `${ohneFiliale} der ${n}`} Konten haben keine Filiale. Du erledigst alles in der App oder im
+              Online-Banking.
             </RText>
           )}
         </>
@@ -814,8 +818,8 @@ const girokontoAt = (liste: LandVergleich, land: Land): Block => {
       inhalt: (
         <>
           <RText>
-            Eröffnest du dein neues Konto bei einer Bank mit Sitz in Österreich, muss sie dir einen Kontowechsel-Service anbieten. Du gibst
-            ihr dafür schriftlich den Auftrag.
+            Willst du dein Girokonto wechseln und eröffnest das neue bei einer Bank mit Sitz in Österreich, muss sie dir einen
+            Kontowechsel-Service anbieten. Du gibst ihr dafür schriftlich den Auftrag.
           </RText>
           <RText>
             Die neue Bank holt dann deine Daueraufträge und Lastschriften von der alten Bank. Für diese Angaben darf die alte Bank nichts
@@ -937,6 +941,8 @@ const kryptoAt = (liste: LandVergleich, land: Land): Block => {
   const wallet = a.filter((x) => x.werte.eigeneWallet === "gut").length;
   const abStart = a.filter((x) => x.werte.zinsfreiAbStart === "gut").length;
   const abschalten = namenVon(a.filter((x) => x.werte.zinsfreiAbStart === "teils"));
+  /* SEO117 Runde 9 (Semrush On Page SEO Checker /at/vergleich/krypto: „eu verordnung“): Zahl aus der Zeile „Regulierung“ der Daten (MiCA-Lizenz je Land). */
+  const mica = a.filter((x) => String(x.werte.regulierung ?? "").startsWith("MiCA-Lizenz")).length;
   const minimum = a
     .map((x) => ({ x, v: ersterEuro(x.werte.mindestbetrag) }))
     .filter((y): y is { x: RohAnbieter; v: number } => y.v !== null);
@@ -955,6 +961,12 @@ const kryptoAt = (liste: LandVergleich, land: Land): Block => {
           {/* Regelbuch woerter-und-ton, Gilt (28.10.): „schwankt am stärksten, deswegen freiwillig und mit Vorsicht.“ */}
           <RText>Krypto schwankt am stärksten. Deswegen freiwillig und mit Vorsicht.</RText>
           <RText>Hier stehen {n} Börsen, die du mit Wohnsitz in Österreich nutzen kannst.</RText>
+          {mica > 0 && (
+            <RText>
+              {mica === n ? `Alle ${n}` : `${mica} der ${n}`} haben eine Zulassung nach MiCA, der EU-Verordnung für Krypto-Anbieter. Damit stehen sie unter der
+              Aufsicht einer Behörde in der EU.
+            </RText>
+          )}
           <RText>
             Halal-ETFs und Gold kaufst du im Depot. Die Depots für Österreich stehen im{" "}
             <LandVergleichLink land={land} pfad="/vergleich/depot">

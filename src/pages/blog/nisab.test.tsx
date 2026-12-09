@@ -39,7 +39,7 @@ describe("/blog/nisab", () => {
       meta: META,
       rubrik: "Depot",
       veroeffentlicht: "16.08.2026",
-      aktualisiert: "08.12.2026",
+      aktualisiert: "09.12.2026",
     });
   });
 

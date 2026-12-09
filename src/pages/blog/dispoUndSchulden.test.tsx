@@ -40,7 +40,7 @@ describe("/blog/dispo-und-schulden", () => {
       meta: META,
       rubrik: "Girokonto",
       veroeffentlicht: "05.09.2026",
-      aktualisiert: "06.12.2026",
+      aktualisiert: "09.12.2026",
       jahrInH1: true,
     });
     expect(TITLE_TAG).not.toMatch(/2026/);

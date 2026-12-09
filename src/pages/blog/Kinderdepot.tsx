@@ -43,7 +43,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const RUBRIK = { rubrik: "Depot", ziel: DEPOT };
 const VEROEFFENTLICHT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const DATEN_STAND = "06.12.2026";
 const ABRUF = "08.12.2026";
 const RECHTSHINWEIS = "Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich. Keine Steuerberatung.";
@@ -190,7 +190,7 @@ const FRAGEN: Frage[] = [
   },
   {
     frage: "Wer entscheidet im Kinderdepot, was gekauft wird?",
-    antwort: ["Nur die Eltern. Bei flatex und Traders Place kann dein Kind sein Depot mit eigenem Zugang ansehen, aber nichts kaufen oder verkaufen."],
+    antwort: ["Bis zum 18. Geburtstag verwalten die Eltern das Depot. Bei flatex und Traders Place kann dein Kind es mit eigenem Zugang ansehen, aber nichts kaufen oder verkaufen."],
   },
   {
     frage: "Wie viele Kinderdepots kann ich eröffnen?",
@@ -340,7 +340,7 @@ const Kinderdepot = () => (
         <div className={TABELLE_KLASSE} data-liste="kinderdepot-vergleich">
           <RuhigeTabelle
             merkmalTitel="Depot"
-            beschriftung={`Kinderdepot im Vergleich: ${N} Depots aus unserem Vergleich mit Kinderdepot, mit Platz, Halal ETFs und Fonds und Zinsen aufs Guthaben`}
+            beschriftung={`${N} Depots aus unserem Vergleich mit Kinderdepot, mit Platz, Halal ETFs und Fonds und Zinsen aufs Guthaben`}
             spalten={["Platz", "Halal ETFs und Fonds", "Zinsen aufs Guthaben"]}
             zeilen={MIT_KINDERDEPOT.map(({ a, k }) => ({
               schluessel: a.id,
@@ -407,7 +407,7 @@ const Kinderdepot = () => (
         <div className={TABELLE_KLASSE} data-liste="kinderdepot-eroeffnen">
           <RuhigeTabelle
             merkmalTitel="Depot"
-            beschriftung="Kinderdepot eröffnen: was die Eltern je Depot brauchen und was das Kinderdepot kostet"
+            beschriftung="Was die Eltern zur Eröffnung je Depot brauchen und was das Depot fürs Kind kostet"
             spalten={["Was du brauchst", "Kosten im Kinderdepot"]}
             zeilen={MIT_KINDERDEPOT.map(({ a, k }) => ({ schluessel: a.id, merkmal: <NameLink a={a} />, werte: [k.brauchst, k.kosten] }))}
             quelle={`Seiten der Anbieter zum Kinderdepot, gelesen am ${ABRUF}.`}
@@ -425,19 +425,20 @@ const Kinderdepot = () => (
       <section>
         <H2 id={H.etf.id}>{H.etf.text}</H2>
         <Fliesstext>
-          <p>Bis dein Kind 18 ist, hast du viele Jahre Zeit. Wie bei deinem eigenen Depot fragst du zuerst: Wo kann ich meine Halal ETFs überhaupt kaufen?</p>
+          <p>Bis dein Kind 18 ist, hast du viele Jahre Zeit. Darum passt ein Sparplan für Kinder, der jeden Monat einen festen Betrag in einen Halal ETF legt.</p>
+          <p>Wie bei deinem eigenen Depot fragst du zuerst: Wo kann ich meine Halal ETFs überhaupt kaufen?</p>
           <p>
             Im Depot der Anbieter kaufst du {reihe(NACH_ETF.map((x) => `bei ${x.a.name} ${etfVon(x.a).x}`))} der {etfVon(EINS).y} Halal ETFs und Fonds aus unserem Vergleich.
           </p>
           <ul data-liste="angebot-kinderdepot">
             {MIT_KINDERDEPOT.map(({ a, k }) => (
               <li key={a.id}>
-                <strong>Im Kinderdepot bei {a.name}:</strong> {k.angebot}.
+                <strong>Bei {a.name}:</strong> {k.angebot}.
               </li>
             ))}
           </ul>
           <p>
-            Such deinen Halal ETF vor dem Sparplan im Kinderdepot über die ISIN. Welche Halal ETFs es gibt und was sie kosten, steht in{" "}
+            Such deinen Halal ETF vor dem Sparplan über die ISIN. Welche Halal ETFs es gibt und was sie kosten, steht in{" "}
             <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
           </p>
         </Fliesstext>
@@ -468,11 +469,11 @@ const Kinderdepot = () => (
         <H2 id={H.steuer.id}>{H.steuer.text}</H2>
         <Fliesstext>
           <p>
-            Dein Kind hat einen eigenen Sparer-Pauschbetrag. Stellst du im Kinderdepot einen Freistellungsauftrag, bleiben {SPARER_PAUSCHBETRAG} Kapitalerträge im Jahr ohne
-            Steuer.
+            Dein Kind hat eigene steuerliche Freibeträge. Der erste ist der Sparer-Pauschbetrag: Stellst du für dein Kind einen Freistellungsauftrag, bleiben{" "}
+            {SPARER_PAUSCHBETRAG} Kapitalerträge im Jahr ohne Steuer.
           </p>
           <p>
-            Bleibt das Einkommen deines Kindes unter dem Grundfreibetrag von {GRUNDFREIBETRAG} im Jahr 2026, beantragst du beim Finanzamt eine Nichtveranlagungs-Bescheinigung.
+            Bleibt das Einkommen deines Kindes unter dem Grundfreibetrag von {GRUNDFREIBETRAG} im Jahr 2026, beantragst du beim Finanzamt eine Nichtveranlagungsbescheinigung (NV-Bescheinigung).
             Die schickst du an den Broker, dann führt er keine Steuer ab.
           </p>
         </Fliesstext>

@@ -60,7 +60,7 @@ const PFAD = "/blog/sind-aktien-haram";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "15.08.2026", iso: "2026-08-15T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 /** Stand der Anbieterdaten in den Tabellen (zuletzt am 06.12.2026 gesammelt); AKTUALISIERT ist das Datum der Textänderung (SEO117 Runde 4). */
 const DATEN_STAND = "06.12.2026";
 const RECHTSHINWEIS =
@@ -190,7 +190,7 @@ const H = {
   vergleich: { id: "etf-oder-aktie", text: "Halal ETF oder einzelne Aktie?" },
   trading: { id: "trading", text: "Welche Arten von Trading fallen weg?" },
   depot: { id: "depot", text: "Welches Depot passt für Halal ETFs und einzelne Aktien?" },
-  fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Aktien und haram" },
+  fragen: { id: "haeufige-fragen", text: "Häufige Fragen zu Aktien im Islam" },
 } as const;
 
 const INHALT: InhaltEintrag[] = [

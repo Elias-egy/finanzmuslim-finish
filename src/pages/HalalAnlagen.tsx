@@ -44,9 +44,9 @@ const BauartHilfe = () => (
         Halal-Test bestanden haben. Da entscheidet niemand mit, deshalb ist er günstig.
       </p>
       <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
-        Bei einem aktiven Fonds sucht ein Team von Menschen die Firmen selbst aus. Die können auf Nachrichten
-        reagieren und Sachen aussortieren, die ihnen nicht gefallen. Diese Menschen werden aber bezahlt, und
-        dieses Gehalt zahlst du über die laufenden Kosten mit.
+        Bei einem aktiven Fonds sucht ein Team von Menschen die Firmen selbst aus. Das Team kann auf Nachrichten
+        reagieren und Firmen aussortieren. Es wird aber bezahlt, und sein Gehalt zahlst du über die laufenden
+        Kosten mit.
       </p>
       <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
         Deshalb kosten aktive Fonds hier bis zu 2,16 % im Jahr, passive ab 0,12 %. Ob sich das lohnt,
@@ -463,7 +463,8 @@ const HalalAnlagen = () => {
             Welche Anlagen kann ich als Muslim kaufen?
           </h2>
           <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
-            Hier stehen {halalAnlagen.length} Anlagen, zu denen wir einen Nachweis gefunden haben. Nach Art sortiert:
+            Hier stehen {halalAnlagen.length} Anlagen, zu denen wir einen Nachweis gefunden haben. Jedes Halal Investment hat eine eigene Seite mit Kurs und
+            Kosten. Nach Art sortiert:
           </p>
           <ul className="mt-3 grid max-w-3xl gap-2 sm:grid-cols-2" data-testid="anlagen-je-gruppe">
             {inGruppen(halalAnlagen).map(({ gruppe, anlagen }) => (
@@ -482,9 +483,8 @@ const HalalAnlagen = () => {
         <section className="mt-8 rounded-lg border border-border bg-card p-6 md:p-8">
           <h2 className="text-xl font-bold text-foreground">Woher die Renditen kommen</h2>
           <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
-            Kursdaten von Yahoo Finance, Stand {kursStand}. Alle Renditen sind in Euro umgerechnet, damit sie
-            untereinander vergleichbar sind. Sonst würde bei Anlagen, die in Dollar oder Pfund notieren, der
-            Wechselkurs das Ergebnis verzerren. Die Werte werden jede Nacht automatisch aktualisiert. Vergangene
+            Kursdaten von Yahoo Finance, Stand {kursStand}. Alle Renditen sind in Euro umgerechnet. So kannst du sie
+            vergleichen, auch wenn eine Anlage in Dollar oder Pfund notiert. Die Werte kommen jede Nacht neu. Vergangene
             Renditen sagen nichts über die Zukunft.
           </p>
         </section>
@@ -493,8 +493,8 @@ const HalalAnlagen = () => {
         <section className="card-surface mt-10 p-6 md:p-8">
           <h2 className="text-xl font-bold text-foreground md:text-2xl">Wo kannst du das kaufen?</h2>
           <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-muted-foreground">
-            Nicht jeder Broker führt diese Anlagen. Welcher Islamic-ETFs, Sukuk und physisch hinterlegtes Gold
-            im Angebot hat und was er kostet, steht im Depot-Vergleich.
+            Nicht jeder Broker führt diese Anlagen. Welcher Broker Islamic ETFs, Sukuk und physisch hinterlegtes Gold
+            hat und was er kostet, steht im Depot-Vergleich.
           </p>
           {/* SEO106 (Linkplan): die Datenbank verlinkte nur den Depot-Vergleich; ETF-Sparplan und Gold bekommen hier je einen Textlink.
               K-Korr4 Runde 5 (Prüfung 6, M1): Elias' freigegebener Wortlaut (SEO28) statt „Sparpläne auf Halal-ETFs findest du unter …“.
@@ -520,9 +520,9 @@ const HalalAnlagen = () => {
         <section className="mt-10 rounded-lg border border-border bg-card p-6 md:p-8">
           <h2 className="text-xl font-bold text-foreground">Krypto in dieser Liste</h2>
           <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
-            Vier Münzen stehen unter denselben Zeilen wie alles andere, sie haben nur keine ISIN und
-            keine laufenden Kosten. Zu jeder liegt eine Sharia-Analyse vor, drei davon vom Shariyah
-            Review Bureau in Bahrain, verlinkt auf der jeweiligen Seite.
+            Vier Münzen stehen in derselben Liste wie alles andere. Sie haben nur keine ISIN und keine
+            laufenden Kosten. Zu jeder liegt eine Sharia-Analyse vor, drei davon vom Shariyah Review Bureau
+            in Bahrain. Den Link findest du auf der Seite der Münze.
           </p>
           <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-muted-foreground">
             Krypto schwankt deutlich stärker als alles andere in dieser Übersicht. Es gilt als kleine

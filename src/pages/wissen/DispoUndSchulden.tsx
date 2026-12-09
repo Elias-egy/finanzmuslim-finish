@@ -37,7 +37,7 @@ const QUELLEN_LISTE = quellenVon("dispo-und-schulden");
 const PFAD = "/blog/dispo-und-schulden";
 const URL_VOLL = `${SITE}${PFAD}`;
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Die genannten monatlichen Beträge sind grobe Einschätzungen. Wer überschuldet ist, sucht zusätzlich eine anerkannte Schuldnerberatung auf.";
 const TABELLE_KLASSE =
@@ -288,9 +288,10 @@ const DispoUndSchulden = () => (
         <H2 id={H.null.id}>{H.null.text}</H2>
         <Fliesstext>
           <p>Weil der Rahmen bleibt. Solange er eingeräumt ist, kannst du jederzeit wieder ins Minus gehen, und jedes erneute Ins-Minus-Gehen ist eine neue Zinsschuld.</p>
-          <p>Der Dispo wird tagesgenau verzinst. Für jeden Tag, an dem dein Konto im Minus steht, entsteht ein neuer Zinsbetrag.</p>
+          <p>Der Dispo wird tagesgenau verzinst. Für jeden Tag, an dem dein Girokonto im Minus steht, entsteht ein neuer Zinsbetrag.</p>
+          <p>Bei der Bank heißt der Dispo eingeräumte Kontoüberziehung. Gehst du über den vereinbarten Rahmen hinaus, ist das eine geduldete Überziehung. Auch dafür fallen Zinsen an.</p>
           <p>Es gibt keinen Freibetrag, keine Karenzzeit und keine Untergrenze.</p>
-          <p>Wer dauerhaft im Dispo lebt, macht damit nicht eine Zinsschuld, sondern jeden Tag eine neue. Was am Zins genau das Problem ist, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.</p>
+          <p>Wer dauerhaft im Minus lebt, macht damit nicht eine Zinsschuld, sondern jeden Tag eine neue. Was am Zins genau das Problem ist, steht unter <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.</p>
           <p>
             Welche Fehler am Anfang Geld kosten, steht unter <TL to="/blog/haeufige-fehler">{beitragName("/blog/haeufige-fehler")}</TL>.
           </p>
@@ -303,7 +304,7 @@ const DispoUndSchulden = () => (
         <Fliesstext>
           <p>Es gibt zwei Wege aus dem Dispo. Beide enden im selben Schritt: Du kündigst den Dispo aktiv bei deiner Bank.</p>
           <p>
-            Ob deine Bank dir das Sperren im Online-Banking anbietet, siehst du dort. Ein Dispo, den du nur nicht nutzt, bleibt eingeräumt. Es reicht nicht, ihn auf null zu
+            Ob du den Dispo sperren kannst, etwa im Online-Banking, siehst du bei deiner Bank. Ein Dispo, den du nur nicht nutzt, bleibt eingeräumt. Es reicht nicht, ihn auf null zu
             lassen und dann mal zu schauen.
           </p>
         </Fliesstext>
@@ -316,7 +317,7 @@ const DispoUndSchulden = () => (
               { schluessel: "wann", merkmal: "Wann passt er?", werte: ["Du hast Vermögen oder Bekannte, die dir zinslos leihen", "Du hast beides nicht und es gibt keine andere Möglichkeit"] },
               { schluessel: "tun", merkmal: "Was tust du?", werte: ["Du löst den Dispo in einem Schritt ab", "Du senkst Ausgaben und baust das Minus in festen Beträgen ab"] },
               { schluessel: "zeit", merkmal: "Wie lange dauert es?", werte: ["Die Zinsuhr stoppt sofort", "Es dauert länger, auf null kommst du nicht in einem Monat"] },
-              { schluessel: "ende", merkmal: "Was ist der letzte Schritt?", werte: ["Den Dispo kündigen", "Bei null den Dispo kündigen"] },
+              { schluessel: "ende", merkmal: "Was ist der letzte Schritt?", werte: ["Den Rahmen kündigen", "Bei null den Rahmen kündigen"] },
             ]}
           />
         </div>

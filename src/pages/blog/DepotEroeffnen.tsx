@@ -154,7 +154,7 @@ const H = {
   kosten: { id: "depot-eroeffnen-kosten", text: "Was kostet es, ein Depot zu eröffnen?" },
   danach: { id: "erster-sparplan", text: "Nach der Eröffnung: dein erster Sparplan" },
   fazit: { id: "fazit", text: "Fazit" },
-  fragen: { id: "haeufige-fragen", text: "Häufige Fragen zum Depot eröffnen" },
+  fragen: { id: "haeufige-fragen", text: "Häufige Fragen zur Depoteröffnung" },
 };
 
 const INHALT: InhaltEintrag[] = [
@@ -192,6 +192,12 @@ const FRAGEN: Frage[] = [
     ],
   },
   {
+    frage: "Was ist ein Depot?",
+    antwort: [
+      "Ein Depot ist dein Konto für Wertpapiere wie Aktien und Fonds. Über das Depot kannst du sie kaufen und verkaufen. Auch dein Halal ETF ist ein Fonds und liegt dort.",
+    ],
+  },
+  {
     frage: "Kann ich ein Depot für mein Kind eröffnen?",
     antwort: ["Ja, als Kinderdepot auf den Namen deines Kindes. Eröffnen dürfen es nur die Eltern mit Sorgerecht. Wie das geht, steht im Beitrag zum Kinderdepot."],
   },
@@ -199,6 +205,14 @@ const FRAGEN: Frage[] = [
     frage: "Was ist ein Verrechnungskonto?",
     antwort: [
       `Das Verrechnungskonto gehört zu deinem Depot. Dorthin überweist du Geld, von dort gehen deine Käufe ab. Bei ${NR_EINS.name} hat es 0 % Zinsen.`,
+    ],
+  },
+  /* SEO117 Runde 9 (Semrush On Page SEO Checker: „gesetzliche einlagensicherung“): Wortlaut wie „Wie sicher ist dein Depot?“ in DepotRatgeber.tsx,
+     Quelle dort (Finanzfluss Depot-Ratgeber, § 92 KAGB). Die Einlagensicherung gilt fürs Geld, nicht für die Wertpapiere. */
+  {
+    frage: "Ist mein Geld im Depot sicher?",
+    antwort: [
+      "Deine ETFs und Aktien gehören dir, nicht dem Broker. Geht er pleite, ziehst du sie in ein anderes Depot um. Für das Geld auf deinem Verrechnungskonto gilt die gesetzliche Einlagensicherung: bis 100.000 € wie bei jeder Bank in der EU.",
     ],
   },
 ];
@@ -274,7 +288,7 @@ export const SCHRITTE: { titel: string; text: string }[] = [
   { titel: "Antrag ausfüllen", text: "Name, Adresse, Steuer-ID und dein Girokonto. Dazu Fragen zu deiner Erfahrung mit Aktien und ETFs. Anfänger ist kein Problem." },
   { titel: "Zinsen und Kredit auslassen", text: "Lehne Zinsen und Kredit ab, wo der Broker sie anbietet. Was das je Depot heißt, zeigt die Tabelle unten." },
   { titel: "Ausweis bestätigen", text: "Bestätige deinen Ausweis per Video oder online." },
-  { titel: "Geld überweisen", text: "Überweise Geld auf dein Verrechnungskonto, stell den Freistellungsauftrag und richte deinen Sparplan ein." },
+  { titel: "Geld überweisen", text: "Überweise per Online-Banking Geld von deinem Girokonto auf dein Verrechnungskonto, stell den Freistellungsauftrag und richte deinen Sparplan ein." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -361,7 +375,7 @@ const DepotEroeffnen = () => (
         <div className={TABELLE_KLASSE} data-liste="depot-eroeffnen-vorn">
           <RuhigeTabelle
             merkmalTitel="Depot"
-            beschriftung="Depot eröffnen: die ersten 5 Depots aus unserem Vergleich mit Halal ETFs und Fonds, Kosten je Order und dem, was du bei der Eröffnung auslässt"
+            beschriftung="Die ersten 5 Depots aus unserem Vergleich mit Halal ETFs und Fonds, Kosten je Order und dem, was du bei der Eröffnung auslässt"
             spalten={["Halal ETFs und Fonds", "Order", "Zinsen aufs Guthaben"]}
             zeilen={VORN.map((a) => ({
               schluessel: a.id,
@@ -415,7 +429,7 @@ const DepotEroeffnen = () => (
               </li>
             ))}
           </ol>
-          <p>Wie die Eröffnung abläuft, zeige ich dir im Video.</p>
+          <p>{NR_EINS.name} und die anderen Online-Depots eröffnest du in der App oder im Browser, eine Filiale brauchst du nicht. Wie das abläuft, zeige ich dir im Video.</p>
         </Fliesstext>
         <Video id={VIDEO_DEPOT_EROEFFNEN.id} titel={VIDEO_DEPOT_EROEFFNEN.titel} bild={VIDEO_DEPOT_EROEFFNEN.bild} />
       </section>

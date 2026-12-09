@@ -42,7 +42,7 @@ const PFAD = "/blog/zinsen-im-islam";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 /**
  * SEO115 (zitierbar, 07.12.2026): Quellen mit Adresse, gelesen am 07.12.2026. quran.com/2/275 (Sure 2, Vers 275: „But Allah has permitted trading and forbidden interest.“),
  * quran.com/2/278 („O believers! Fear Allah, and give up outstanding interest if you are ˹true˺ believers.“), quran.com/2/279 („If you do not, then beware of a war with Allah and His
@@ -126,7 +126,7 @@ export const FRAGEN: Frage[] = [
       <>
         Im Koran erlaubt Allah den Handel und verbietet den Zins, so steht es in <ExternLink href={QURAN_275}>Sure 2, Vers 275</ExternLink>.
       </>,
-      "In den Versen 278 und 279 fordert er auf, ausstehende Zinsen aufzugeben, und kündigt dem, der nicht davon ablässt, Krieg von Allah und seinem Gesandten an.",
+      "In den Versen 278 und 279 fordert er auf, ausstehende Zinsen aufzugeben. Wer nicht davon ablässt, dem kündigt er Krieg von Allah und seinem Gesandten an.",
     ],
   },
   {
@@ -153,7 +153,7 @@ export const FRAGEN: Frage[] = [
     frage: "Sind auch Zinsen haram, die ich bekomme, ohne sie zu wollen?",
     antwort: [
       "Bei einem Girokonto fallen Gutschriften manchmal ohne dein Zutun an. Sie werden ausgerechnet und weggegeben, und die Verzinsung wird abgestellt.",
-      "Anders liegt es bei Tagesgeld, Festgeld und Sparbuch: Dort ist nicht nur der Ertrag das Problem, sondern das Konto selbst, denn du hast es genau dafür eröffnet. Die Zinsen wegzugeben macht ein solches Konto nicht in Ordnung.",
+      "Anders liegt es bei Tagesgeld, Festgeld und Sparbuch. Dort ist das Konto selbst das Problem, denn du hast es genau für die Zinsen eröffnet. Die Zinsen wegzugeben macht ein solches Konto nicht in Ordnung.",
     ],
   },
   {
@@ -171,7 +171,7 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Darf ich für einen Zinskredit bürgen?",
     antwort: [
-      "Wer mitunterschreibt, steht mit im Zinsvertrag. Aus dem bekannten Bericht, der neben dem Zinsnehmer auch den Zahler, den Schreiber und die Zeugen nennt, leiten Gelehrte ab, dass auch das Mitwirken zählt.",
+      "Wer mitunterschreibt, steht mit im Zinsvertrag. Der bekannte Bericht nennt neben dem Zinsnehmer auch den Zahler, den Schreiber und die Zeugen. Daraus leiten Gelehrte ab, dass auch das Mitwirken zählt.",
       "Das trifft besonders Eltern, die für ihre Kinder unterschreiben sollen.",
     ],
   },
@@ -193,7 +193,7 @@ export const FRAGEN: Frage[] = [
     frage: "Verliere ich ohne Zinsen nicht Geld durch die Inflation?",
     antwort: [
       "Das ist ein echtes Problem, aber kein Argument für Zinsen. Es ist ein Argument dagegen, Geld auf dem Konto liegen zu lassen.",
-      "Wer sein Geld in Sachwerte legt, also in Anteile an Firmen, in Gold oder in Immobilien, hält gegen die Inflation, ohne dass er Geld verleiht.",
+      "Wer sein Geld in Sachwerte legt, hält gegen die Inflation, ohne Geld zu verleihen. Sachwerte sind zum Beispiel Anteile an Firmen oder Gold.",
     ],
   },
 ];
@@ -316,7 +316,7 @@ const ZinsenImIslam = () => (
           <figure data-vorlage="erklaerbild" className="my-8 max-w-[520px]">
             <IlluZins />
             <figcaption className="mt-3 text-[16px] leading-6">
-              Links und rechts steht dasselbe Geld. Der einzige Unterschied ist die Zeit dazwischen. Genau das meint das Zinsverbot. Der arabische Begriff dafür ist Riba.
+              Links und rechts steht dasselbe Geld. Der einzige Unterschied ist die Zeit dazwischen. Genau das meint das Riba-Verbot.
             </figcaption>
           </figure>
         </Fliesstext>

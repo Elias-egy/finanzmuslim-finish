@@ -39,7 +39,7 @@ const QUELLEN_LISTE = quellenVon("kreditkarte-halal");
 const PFAD = "/blog/kreditkarte-halal";
 const URL_VOLL = `${SITE}${PFAD}`;
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 /** Stand der Anbieterdaten in den Tabellen (zuletzt am 06.12.2026 gesammelt); AKTUALISIERT ist das Datum der Textänderung (SEO117 Runde 4). */
 const DATEN_STAND = "06.12.2026";
 const RECHTSHINWEIS =
@@ -118,7 +118,7 @@ const FRAGEN: Frage[] = [
     frage: "Ist es haram, eine Kreditkarte zu haben?",
     antwort: [
       "Dazu gibt es zwei Meinungen. Die erste sagt haram, weil du mit der Unterschrift zustimmst, dass die Bank in bestimmten Fällen Zinsen nehmen darf.",
-      "Gelehrte empfehlen verbreitet, dieser Meinung zu folgen. Die zweite erlaubt die Karte bei einer echten Dringlichkeit und unter der Bedingung, dass du nahezu sicher jede Abrechnung vollständig begleichen kannst.",
+      "Gelehrte empfehlen verbreitet, dieser Meinung zu folgen. Die zweite erlaubt die Karte bei einer echten Dringlichkeit. Bedingung ist, dass du nahezu sicher jede Abrechnung vollständig begleichen kannst.",
     ],
   },
   {
@@ -132,14 +132,14 @@ const FRAGEN: Frage[] = [
     frage: "Woran erkenne ich, ob ich eine Debit- oder eine Kreditkarte habe?",
     antwort: [
       "Nicht am Visa- oder Mastercard-Logo, denn beide Anbieter geben beide Kartenarten heraus. Auf der Karte selbst steht meist klein Debit oder Credit.",
-      "Der zweite Test: Wird der Betrag sofort vom Konto abgebucht, ist es eine Debitkarte. Kommt eine gesammelte Abrechnung im Folgemonat, ist es eine Kreditkarte.",
+      "Der zweite Test: Wird der Betrag sofort vom Girokonto abgebucht, ist es eine Debitkarte. Kommt eine gesammelte Abrechnung im Folgemonat, ist es eine Kreditkarte.",
     ],
   },
   {
     frage: "Sind Zinsen auch dann ein Problem, wenn ich nie welche zahle?",
     antwort: [
       "Für die erste Meinung ja, weil der Vertrag die Zinsen erlaubt und damit als ungültig gilt.",
-      "Für die zweite Meinung ist genau die vollständige und pünktliche Zahlung die Bedingung, unter der die Karte in einer Dringlichkeitslage in Frage kommt.",
+      "Für die zweite Meinung ist genau die vollständige und pünktliche Zahlung die Bedingung. Nur dann kommt die Karte in einer Dringlichkeitslage in Frage.",
       "Wer diese Bedingung nicht sicher erfüllen kann, für den bleibt sie auch nach der zweiten Meinung nicht erlaubt.",
     ],
   },
@@ -292,7 +292,7 @@ const KreditkarteHalal = () => (
         <Fliesstext>
           <p>Mit der Debitkarte zahlst du von deinem Geld, mit der Kreditkarte von dem der Bank.</p>
           <p>Im Portemonnaie liegt eine Karte mit Visa-Logo. Ist das eine Kreditkarte? Vermutlich nicht.</p>
-          <p>Was im Alltag alles „Kreditkarte“ genannt wird, sind zwei völlig verschiedene Produkte, und der Unterschied entscheidet über das islamische Urteil.</p>
+          <p>Was im Alltag alles „Kreditkarte“ genannt wird, sind zwei völlig verschiedene Produkte. Der Unterschied entscheidet über das islamische Urteil.</p>
         </Fliesstext>
         <div className={TABELLE_KLASSE}>
           <RuhigeTabelle
@@ -348,7 +348,7 @@ const KreditkarteHalal = () => (
         <H2 id={H.kredit.id}>{H.kredit.text}</H2>
         <Fliesstext>
           <p>
-            Dazu gibt es zwei Meinungen. Vorweg: Bei einer Kreditkarte wird von deinem Konto zunächst nichts abgebucht. Die Bank streckt vor, was du ausgibst, und stellt dir die Summe später in Rechnung.
+            Dazu gibt es zwei Meinungen. Vorweg: Bei einer Kreditkarte wird von deinem Girokonto zunächst nichts abgebucht. Die Bank streckt vor, was du ausgibst, und stellt dir die Summe später in Rechnung.
           </p>
           <p>Bis zu diesem Tag läufst du bei der Bank in der Kreide, jeden Tag ein Stück mehr.</p>
         </Fliesstext>
@@ -428,7 +428,7 @@ const KreditkarteHalal = () => (
             In den allermeisten Fällen reicht die Debitkarte und ersetzt die Kreditkarte vollständig.
           </p>
           <p>
-            Sie nimmt am Visa- oder Mastercard-System teil, funktioniert zum Bezahlen und Geld abheben im Ausland, auch in fremden Währungen, am Geldautomaten und bei den meisten Online-Buchungen.
+            Sie nimmt am Visa- oder Mastercard-System teil. Damit kannst du im Ausland mit der Karte bezahlen und Bargeld abheben, auch in fremden Währungen. Auch Online-Einkäufe und die meisten Buchungen gehen damit.
           </p>
           <p>Es gibt aber echte Lücken, und die soll man kennen, statt sie zu bestreiten.</p>
         </Fliesstext>
@@ -510,7 +510,7 @@ const KreditkarteHalal = () => (
             Teilzahlung, und dort beginnen die Zinsen.
           </p>
           <p>
-            Wer sich für die zweite Meinung entscheidet und eine Karte führt, sollte deshalb so mit ihr umgehen, als leihe er sich bei jedem Einkauf Geld bei der Bank. Denn genau das tut er.
+            Folgst du der zweiten Meinung und führst eine Karte, geh so mit ihr um: Bei jedem Einkauf leihst du dir Geld bei der Bank. Denn genau das passiert.
           </p>
           <p>
             Wie du aus dem Minus wieder herauskommst, steht in <TL to="/blog/dispo-und-schulden">{beitragName("/blog/dispo-und-schulden")}</TL>. Dieselbe Frage für Käufe an der Kasse beantwortet{" "}
@@ -542,11 +542,11 @@ const KreditkarteHalal = () => (
               <strong>Keine Karte wegen Meilen, Punkten oder Versicherungen.</strong> Das ist Bequemlichkeit, keine Dringlichkeit.
             </li>
             <li>
-              <strong>Wenn du wirklich in einer Lage bist, in der es ohne Kreditkarte nicht geht:</strong> einen Gelehrten fragen, dem du vertraust, statt selbst zu entscheiden.
+              <strong>Wenn es in deiner Lage wirklich nicht ohne Kreditkarte geht:</strong> Frag einen Gelehrten, dem du vertraust. Entscheide es nicht allein.
             </li>
           </ul>
           <p>
-            Wenn du schon eine Kreditkarte hast und sie kündigen willst: Erst die offene Abrechnung vollständig ausgleichen, dann schriftlich kündigen, dann prüfen, ob am Konto noch ein Dispo hängt.
+            Du hast schon eine Kreditkarte und willst sie kündigen? Gleich erst die offene Abrechnung vollständig aus und kündige dann schriftlich. Prüf danach, ob am Girokonto noch ein Dispo hängt.
             Der wird beim Kündigen der Karte oft übersehen.
           </p>
           <p>

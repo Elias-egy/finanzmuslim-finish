@@ -35,7 +35,7 @@ const PFAD = "/blog/maysir";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Der Betrag im Bild ist ein erfundenes Beispiel.";
 const TABELLE_KLASSE =
@@ -181,7 +181,7 @@ export const FRAGEN: Frage[] = [
     frage: "Ist Aktienhandel Glücksspiel?",
     antwort: [
       "Der Kauf von Anteilen an einer geprüften Firma ist kein Glücksspiel, weil du Miteigentümer wirst.",
-      "Ein Gelehrter sagt ausdrücklich, dass der Aktienkauf nicht das Urteil von Glücksspiel hat; sehr fragwürdig nennt er, wie manche Anleger sich dabei verhalten.",
+      "Ein Gelehrter sagt ausdrücklich, dass der Aktienkauf nicht das Urteil von Glücksspiel hat. Sehr fragwürdig nennt er, wie manche Anleger sich dabei verhalten.",
     ],
   },
   {
@@ -336,8 +336,8 @@ const Maysir = () => (
             <IlluNullsumme />
             <figcaption className="mt-3 text-[16px] leading-6">Ein Topf, zwei Hände, und am Ende geht einer leer aus.</figcaption>
           </figure>
-          <p>Das Grundmuster: Es wird ein Einsatz gegeben, der Zufall entscheidet, und eine Person geht komplett leer aus, die andere komplett als Gewinner.</p>
-          <p>Bei den Schafiiten gilt das Kriterium: Immer wenn es mit Einsatz ist und der Gewinner alles bekommt, zählt es dazu.</p>
+          <p>Das Grundmuster: Es wird ein Einsatz gegeben, und der Zufall entscheidet. Eine Person geht komplett leer aus, die andere gewinnt alles.</p>
+          <p>Bei den Schafiiten gilt: Gibt es einen Einsatz und bekommt der Gewinner alles, zählt es dazu.</p>
           <p>
             Maysir und <TL to="/blog/gharar">Gharar</TL> treten oft zusammen auf. Gharar ist Unklarheit im Vertrag, Maysir ist der Wettcharakter. Glücksspiel ist die höchste Form von Gharar.
           </p>
@@ -389,7 +389,7 @@ const Maysir = () => (
         <H2 id={H.sucht.id}>{H.sucht.text}</H2>
         <Fliesstext>
           <p>Beim Glücksspiel wird nicht nur der Vertrag kritisiert, sondern auch das, was es mit Menschen macht.</p>
-          <p>Ein Gelehrter sagt, man sieht Leute, die ihr komplettes Geld verloren haben, ihre Familie und ihren Verstand durch diese Sucht.</p>
+          <p>Ein Gelehrter sagt, man sieht Leute, die durch diese Sucht ihr komplettes Geld verloren haben. Manche verlieren dabei auch ihre Familie und ihren Verstand.</p>
           <p>Auch bei neuen Anlegern sieht er ein krasses Suchtverhalten, als ob sie ins Casino gehen.</p>
         </Fliesstext>
       </section>

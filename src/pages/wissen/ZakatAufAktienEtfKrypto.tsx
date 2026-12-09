@@ -39,7 +39,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const EDELMETALLE = "/vergleich/edelmetalle";
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Der Wert von einem Viertel für langfristig gehaltene Anteile ist eine Näherung, kein feststehender Wert. Die Zahlen in den Beispielen sind erfunden.";
 const TABELLE_KLASSE =
@@ -105,6 +105,13 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "2,5 Prozent vom Wert am Stichtag. Unter Gelehrten wird diskutiert, ob Krypto eine Währung oder eine Handelsware ist.",
       "Für die Zakat macht das keinen Unterschied, weil beide Einordnungen zakatpflichtig sind.",
+    ],
+  },
+  {
+    frage: "Wie viel Zakat zahlt man auf Gold?",
+    antwort: [
+      "Zakat auf Gold sind 2,5 Prozent vom Marktwert am Stichtag, nicht vom Kaufpreis. Das gilt für Barren, Münzen und physisch hinterlegte Wertpapiere.",
+      "Bei getragenem Schmuck gehen die Auffassungen auseinander: Die hanafitische Schule zählt ihn mit, andere Schulen nehmen ihn aus.",
     ],
   },
   {

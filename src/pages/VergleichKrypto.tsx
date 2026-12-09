@@ -165,7 +165,7 @@ const SicherText = () => (
       Kaufst du bei einer Börse, verwahrt sie deine Coins für dich. Das ist bequem, aber du vertraust ihr dein Geld an.
     </RText>
     <RText>
-      Mehr Kontrolle hast du mit einer eigenen Wallet. Den Schlüssel dazu hast nur du. Verlierst du ihn, kommst du an deine
+      Mehr Kontrolle hast du mit einer eigenen Wallet, etwa einer Hardware-Wallet. Den Schlüssel dazu hast nur du. Verlierst du ihn, kommst du an deine
       Coins nicht mehr heran.
     </RText>
     {/* SEO117 Runde 2, P13: Semrush-Checker „not your keys not your coins“. Inhalt wie die Frage „Was heißt Auszahlung auf die eigene Wallet?“. */}
@@ -176,15 +176,15 @@ const SicherText = () => (
       Bei {EIGENE_WALLET} der {N} Angebote kannst du deine Coins auf eine eigene Wallet übertragen.
     </RText>
     <RText>
-      Eine Zulassung nach der EU-Regel MiCA haben {MICA} Anbieter. Damit steht der Anbieter unter der Aufsicht einer Behörde
-      in der EU.
+      Eine Zulassung nach der MiCA-Verordnung der EU haben {MICA} Anbieter. Damit steht der Anbieter unter der Aufsicht einer
+      Behörde in der EU.
     </RText>
     <RText>
-      Die gesetzliche Einlagensicherung bis 100.000 € gilt für Geld auf Bankkonten, nicht für Coins. Fällt der Kurs, schützt
-      dich keine Behörde.
+      Die gesetzliche Einlagensicherung bis 100.000 € gilt für Euro-Guthaben auf dem Konto einer Bank, nicht für Coins. Fällt
+      der Kurs, schützt dich keine Behörde.
     </RText>
     <RText>
-      Schütze dein Konto mit Zwei-Faktor-Schutz (2FA), also einer Bestätigung per App. Bei {TOTP} Angeboten geht das mit einer Authenticator-App, das ist
+      Schütze dein Konto mit Zwei-Faktor-Authentifizierung (2FA), also einer Bestätigung per App. Bei {TOTP} Angeboten geht das mit einer Authenticator-App, das ist
       sicherer als ein Code per SMS.
     </RText>
   </>
@@ -201,6 +201,11 @@ const KostenText = () => (
     <RText>
       Dazu zählen Gebühren und der Spread, also der Unterschied zwischen Kauf- und Verkaufskurs. Bei manchen Apps steckt der
       größte Teil der Kosten im Spread.
+    </RText>
+    {/* SEO117 Runde 9 (Semrush On Page SEO Checker: „limit order“, „taker gebühr“): wie eine Börse mit Orderbuch abrechnet, ohne Anbieter. */}
+    <RText>
+      An Börsen mit Orderbuch legst du mit einer Limit-Order deinen Preis selbst fest. Die Gebühr heißt dort oft Maker- oder Taker-Gebühr: Wartet deine Order
+      im Orderbuch, zahlst du die Maker-Gebühr, wird sie sofort ausgeführt, die Taker-Gebühr.
     </RText>
     <RText>
       Nur bei {KOSTEN_SICHTBAR} der {N} Angebote siehst du die Kosten schon vor der Anmeldung.
@@ -248,7 +253,7 @@ const kurzGesagt = () => {
     { titel: "Echte Coins", text: `Bei ${ECHTE_COINS} von ${N} Angeboten kaufst du echte Coins statt eines Zertifikats.` },
     { titel: "Eigene Wallet", text: `Bei ${EIGENE_WALLET} von ${N} Angeboten kannst du deine Coins auf eine eigene Wallet übertragen.` },
     ...(KOSTEN_500 ? [{ titel: "Kosten", text: `Ein Kauf über 500 € kostet zwischen ${KOSTEN_500.von} und ${KOSTEN_500.bis}.` }] : []),
-    { titel: "Zulassung", text: `${MICA} von ${N} Angeboten haben eine Zulassung nach der EU-Regel MiCA.` },
+    { titel: "Zulassung", text: `${MICA} von ${N} Angeboten haben eine Zulassung nach der MiCA-Verordnung der EU.` },
   ];
 };
 
@@ -344,7 +349,7 @@ const VergleichKrypto = () => (
     einheit="Börsen"
     einleitung={
       <p>
-        Eine Krypto-Börse ist der Ort, an dem du Bitcoin und andere Coins kaufst. Ich habe {kryptoAnzeige.length} Börsen
+        Eine Krypto-Börse ist der Ort, an dem du Kryptowährungen wie Bitcoin kaufst. Ich habe {kryptoAnzeige.length} Börsen
         verglichen, vor allem danach, ob du ab dem ersten Tag zinsfrei kaufst, ob du echte Coins statt eines Zertifikats
         bekommst und ob du sie auf deine eigene Wallet holen kannst.
       </p>
@@ -357,7 +362,7 @@ const VergleichKrypto = () => (
     filter={KRYPTO_FILTER}
     stand={juengsterStand(kryptoAnzeige, "16.09.2026")}
     standHinweis="Halal-Merkmale geprüft, Konditionen vom 14.09.2026"
-    aktualisiert="08.12.2026"
+    aktualisiert="09.12.2026"
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={KRITERIEN}
     faq={FAQ}

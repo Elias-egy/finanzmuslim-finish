@@ -215,6 +215,8 @@ const H1NAME: Record<string, string> = {
   "ishares-msci-world-islamic": "iShares MSCI World Islamic UCITS ETF",
   "ishares-msci-usa-islamic": "iShares MSCI USA Islamic ETF",
   "royal-mint-responsibly-sourced-physical-gold": "Royal Mint Responsibly Sourced Physical Gold",
+  // SEO117 Runde 9 (Semrush: H1 ohne „sukuk etf“): H1 mit dem Suchnamen wie der Title; „sukuk etf“ gehört dieser Seite, nicht /blog/sukuk.
+  "ishares-usd-sukuk-ucits-etf": "iShares USD Sukuk ETF",
 };
 
 /** Name vorn, „halal?“ dahinter: alle Anlagen mit Frage außer Krypto. */
@@ -344,6 +346,23 @@ export const anlageZusatz = (a: Anlage): AnlageZusatz | null => {
       geschwister: [],
     };
   }
+  /* SEO117 Runde 9 (Semrush On Page SEO Checker, Vault data/seo/seo117/semrush-opsc-ideen-2.md): Index und voller Name, die Leser suchen und die auf
+     der Seite fehlten („msci usa islamic index“, „ishares msci em“, „ucits etf usd acc“, „developed markets“, „jp morgan em aggregate sukuk index“).
+     Belege, abgerufen 09.12.2026: justETF-Profil IE00B296QM64 „bildet den MSCI USA Islamic Index nach“; justETF-Profil IE00B27YCP72 „bildet den MSCI
+     Emerging Markets Islamic Index nach“, Kurzname „iShares MSCI EM Islamic“ in den Instrumentenlisten (anlagenKaufbar.ts); HSBC-Factsheet IE000X9FTI22
+     vom 31.10.2026 „HSBC MSCI World Islamic Screened UCITS ETF … USD (Acc)“, „MSCI World Islamic Universal Screened Select Index“, „large and mid-cap
+     companies across 23 developed markets countries“; justETF-Profil IE000929U2U9 „Der iShares USD Sukuk UCITS ETF USD (Dist) bildet den J.P. Morgan
+     EM Aggregate Sukuk Index nach … Sukuk-Wertpapieren aus Schwellenländern, die in US-Dollar emittiert wurden“. Kein Halal-Urteil, nur Index und Name. */
+  const INDEX_SATZ: Record<string, string> = {
+    "ishares-msci-usa-islamic": "Der iShares MSCI USA Islamic UCITS ETF bildet den MSCI USA Islamic Index nach, mit großen Unternehmen aus den USA.",
+    "ishares-msci-emerging-markets-islamic":
+      "Der iShares MSCI Emerging Markets Islamic UCITS ETF bildet den MSCI Emerging Markets Islamic Index nach, mit Aktien aus Schwellenländern. Bei vielen Brokern heißt er kurz iShares MSCI EM Islamic.",
+    "hsbc-msci-world-islamic-screened":
+      "Der HSBC MSCI World Islamic Screened UCITS ETF USD (Acc) bildet den MSCI World Islamic Universal Screened Select Index nach. Darin stecken große und mittlere Unternehmen aus 23 Industrieländern (Developed Markets).",
+    "ishares-usd-sukuk-ucits-etf":
+      "Der iShares USD Sukuk UCITS ETF USD (Dist) bildet den J.P. Morgan EM Aggregate Sukuk Index nach. Darin stecken Sukuk aus Schwellenländern, die in US-Dollar ausgegeben wurden.",
+  };
+  if (INDEX_SATZ[a.slug]) return { satz: INDEX_SATZ[a.slug], geschwister: [] };
   if (a.slug === "wisdomtree-physical-gold") {
     const gold = halalAnlagen.filter((x) => x.anbieter === "WisdomTree" && x.kategorie === "gold" && x.zertifizierer.startsWith("Al-Qalam"));
     if (gold.length < 2) return null;
@@ -377,9 +396,13 @@ export const faqFuer = (a: Anlage): FaqEintrag[] => {
   }
   // SEO117 Runde 8: die Frage nach dem Namen selbst („ishares msci world islamic ucits etf“), Antwort nur aus den Daten.
   if (!istKrypto(a)) {
+    // SEO117 Runde 9: „Er“ statt des Namens (Semrush: Name zu oft im Text); bei Metall-ETCs der Kassapreis („gold kassapreis“).
+    const metall = KASSAPREIS[a.kategorie] ?? (/platinum/.test(a.slug) ? "Platin" : /palladium/.test(a.slug) ? "Palladium" : null);
     faq.push({
       q: `Was ist der ${suchnameVon(a)}?`,
-      a: `Der ${suchnameVon(a)} ist ein ${anlageTyp(a)} von ${a.anbieter}${a.isin ? ` mit der ISIN ${a.isin}` : ""}.${a.auflage ? ` Aufgelegt wurde er am ${a.auflage}.` : ""}`,
+      a: `Er ist ein ${anlageTyp(a)} von ${a.anbieter}${a.isin ? ` mit der ISIN ${a.isin}` : ""}.${a.auflage ? ` Aufgelegt wurde er am ${a.auflage}.` : ""}${
+        metall ? ` Sein Kurs folgt dem ${metall}-Kassapreis, abzüglich der laufenden Kosten.` : ""
+      }`,
     });
   }
   const n = NACHWEIS[a.slug];
@@ -398,7 +421,7 @@ export const faqFuer = (a: Anlage): FaqEintrag[] => {
       a: "Nein. Nach eigenen Worten ist die Sharia-Analyse eine vorläufige Einschätzung, keine Fatwa.",
     });
   } else {
-    faq.push({ q: `Was kostet ${a.name} im Jahr?`, a: `Die laufenden Kosten betragen ${a.kostenLabel} pro Jahr.` });
+    faq.push({ q: `Was kostet ${a.name} im Jahr?`, a: kostenAntwort(a) });
   }
   if (a.isin) {
     // SEO92: Die WKN steht neben der ISIN, nur wo die Daten sie haben (anlageKennungen.ts); Finanzfluss beantwortet beides in einer Frage.
@@ -446,6 +469,22 @@ export const faqFuer = (a: Anlage): FaqEintrag[] => {
   return faq;
 };
 
+/** Metall der ETCs, deren Kurs dem Kassapreis folgt (physisch besicherte ETCs); der Edelmetall-Korb hat keinen einzelnen Kassapreis. */
+const KASSAPREIS: Partial<Record<Anlage["kategorie"], string>> = { gold: "Gold", silber: "Silber" };
+
+/**
+ * SEO117 Runde 9 (Semrush On Page SEO Checker zu WisdomTree Physical Gold: „gesamtkostenquote ter“, „kosten werden fortlaufend anteilig“, „anteilig aus dem
+ * fondsvermögen“, „online broker“): Wie die laufenden Kosten bezahlt werden. Beim ETF und Fonds aus dem Fondsvermögen, beim ETC über die Metallmenge je
+ * Wertpapier; beides zieht der Anbieter selbst ab, der Leser zahlt sie nicht extra. Dazu die Orderkosten beim Kauf.
+ */
+const kostenAntwort = (a: Anlage): string => {
+  const etc = a.kategorie === "gold" || a.kategorie === "silber" || a.kategorie === "rohstoffe";
+  const wie = etc
+    ? "Du zahlst sie nicht extra: Sie werden fortlaufend anteilig von der Metallmenge je Wertpapier abgezogen und stecken schon im Kurs."
+    : "Du zahlst sie nicht extra: Sie werden fortlaufend anteilig aus dem Fondsvermögen entnommen und sind in der Wertentwicklung schon berücksichtigt.";
+  return `Die laufenden Kosten (Gesamtkostenquote, TER) betragen ${a.kostenLabel} pro Jahr. ${wie} Beim Kauf kommen die Orderkosten deines Online-Brokers dazu.`;
+};
+
 /** Was die Ertragsverwendung bedeutet, ein Satz je Art. Steht auf der Anlage-Seite bei den Basisinfos und in der FAQ. */
 export const ERTRAG_ERKLAERUNG = {
   thesaurierend: "Gewinne bleiben im Fonds und werden wieder angelegt",
@@ -474,10 +513,10 @@ const sparplanAntwort = (a: Anlage, kaufbar: AnlageKaufbar): string => {
           : rest.length < gruen.length
             ? ` Bei ${aufzaehlung(rest)} steht „ohne Zinsen nutzbar“ im Depot-Vergleich nicht grün.`
             : ` Davon ${gruen.length === 1 ? "steht" : "stehen"} im Depot-Vergleich bei „ohne Zinsen nutzbar“ grün: ${aufzaehlung(gruen)}.`;
-    return `Einen Sparplan auf den ${suchnameVon(a)} nennen große Vergleichsportale bei ${aufzaehlung(namen)}.${zinsen} Bei den übrigen Anbietern haben wir den Sparplan nicht einzeln geprüft. Alle Anbieter stehen im Abschnitt Kaufen.`;
+    return `Einen Sparplan darauf nennen große Vergleichsportale bei ${aufzaehlung(namen)}.${zinsen} Bei den übrigen Anbietern haben wir den Sparplan nicht einzeln geprüft. Alle Anbieter stehen im Abschnitt Kaufen.`;
   }
   const n = kaufbar.kaufbar.length;
-  return `Eine Angabe zum Sparplan auf den ${suchnameVon(a)} haben wir noch nicht. Kaufen kannst du ihn bei ${n} ${n === 1 ? "Anbieter" : "Anbietern"}, die Liste steht im Abschnitt Kaufen.`;
+  return `Eine Angabe zum Sparplan darauf haben wir noch nicht. Kaufen kannst du ihn bei ${n} ${n === 1 ? "Anbieter" : "Anbietern"}, die Liste steht im Abschnitt Kaufen.`;
 };
 
 /**

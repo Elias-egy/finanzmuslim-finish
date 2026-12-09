@@ -40,7 +40,7 @@ describe("/blog/zakat-auf-aktien-etf-krypto", () => {
       meta: META,
       rubrik: "Depot",
       veroeffentlicht: "05.09.2026",
-      aktualisiert: "08.12.2026", // SEO117 Runde 6: Viertel als Schätzung mit Quelle
+      aktualisiert: "09.12.2026", // SEO117 Runde 9: Frage Zakat auf Gold
       jahrInH1: true,
     });
     expect(TITLE_TAG).not.toMatch(/2026/);
@@ -130,7 +130,7 @@ describe("/blog/zakat-auf-aktien-etf-krypto", () => {
   it("Schema und FAQ: BlogPosting, FAQPage, BreadcrumbList, Person, Organization; Fragen wie im Text", () => {
     const c = zeige();
     pruefeSchema(c, { url: "https://finanzmuslim.com/blog/zakat-auf-aktien-etf-krypto", faqFragen: FRAGEN.map((f) => f.frage) });
-    expect(FRAGEN.length).toBe(7);
+    expect(FRAGEN.length).toBe(8);
   });
 
   it("Zahlen: kein Eurobetrag von Hand außer den erfundenen Beispielen des alten Beitrags", () => {

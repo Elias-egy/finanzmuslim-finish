@@ -43,7 +43,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const ETF_SPARPLAN = "/vergleich/etf-sparplan";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -637,9 +637,9 @@ const IstLeasingHaram = () => (
           <p>
             Die Abo-Rate ist höher. Beim Hyundai IONIQ 5 sind es {euro(IONIQ.abo)} im Monat im Abo gegen {euro(IONIQ.leasing)} Leasingrate.
           </p>
-          <p>Beim Leasing kommen aber noch {euro(IONIQ.anzahlung)} Anzahlung, Versicherung, Steuer und Werkstatt dazu, im Abo ist das schon drin.</p>
+          <p>Beim Leasing kommen aber zusätzliche Kosten dazu: {euro(IONIQ.anzahlung)} Anzahlung, Versicherung, Steuer und Werkstatt. Im Abo ist das schon drin.</p>
           <p>
-            Rechnest du alles zusammen, kostet das Abo in diesem Beispiel im Jahr rund {euro(ABO_GUENSTIGER)} weniger als Leasing (Stand 05.11.2026). Dazu trägst du kein Risiko für ein Auto, das dir nicht gehört.
+            Rechnest du alles zusammen, ist deine monatliche Belastung im Abo am Ende kleiner. In diesem Beispiel kostet das Abo im Jahr rund {euro(ABO_GUENSTIGER)} weniger als Leasing (Stand 05.11.2026). Dazu trägst du kein Risiko für ein Auto, das dir nicht gehört.
           </p>
         </Fliesstext>
       </section>

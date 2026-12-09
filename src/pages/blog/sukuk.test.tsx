@@ -35,7 +35,7 @@ describe("/blog/sukuk", () => {
     expect(TITLE_TAG.startsWith("Sukuk")).toBe(true);
     expect(TITLE_TAG.length).toBeLessThan(60);
     // SEO117 R4 (funnel-landkarte Rang 21): Jahr, „islamische Anleihen“ und „Sukuk ETF“ im Title-Tag; H1 bleibt
-    expect(TITLE_TAG).toBe("Sukuk 2026: islamische Anleihen und Sukuk ETF");
+    expect(TITLE_TAG).toBe("Sukuk 2026: islamische Anleihen einfach erklärt");
     expect(TITLE_TAG).not.toBe(TITEL);
     expect(c.textContent).toContain("Auf Englisch heißen Sukuk oft Islamic Bonds, auf Deutsch islamische Anleihen.");
     expect(c.textContent).toMatch(/Als Sukuk ETF steht der iShares USD Sukuk UCITS ETF in der Tabelle\./);
@@ -44,7 +44,7 @@ describe("/blog/sukuk", () => {
     expect(META.length).toBeGreaterThanOrEqual(150);
     expect(META.length).toBeLessThanOrEqual(160);
     expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Depot / ${TITEL}`);
-    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 16\.08\.2026.*Aktualisiert 08\.12\.2026/);
+    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 16\.08\.2026.*Aktualisiert 09\.12\.2026/);
   });
 
   it("Antwort zuerst: erster Absatz nennt Sukuk, einen Fonds mit Zahl, unter 300 Zeichen, ohne Link", () => {

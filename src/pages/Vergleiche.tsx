@@ -218,6 +218,14 @@ const Vergleiche = () => {
           Wir prüfen Anbieter nach Kriterien, die in normalen Vergleichen fehlen. Was zählt, ist nicht
           nur der Preis, sondern ob das Produkt zu deinem Glauben passt.
         </p>
+        {/* SEO117 Runde 9 (Semrush On Page SEO Checker /at/vergleiche: „konto österreich eröffnen“, „konto eröffnen“, „online eröffnen“): Aussage wie in den
+            Vergleichen für Österreich („die du mit Wohnsitz in Österreich eröffnen kannst“, „mit einem gültigen Ausweis und einer Adresse in Österreich“). */}
+        {land === "at" && (
+          <p className="mt-3 text-[17px] text-muted-foreground">
+            Ein Konto in Österreich eröffnen: Jedes Girokonto und Depot hier kannst du mit Wohnsitz in Österreich eröffnen. Du brauchst einen gültigen
+            Ausweis, die Bestätigung läuft meist online über die Kamera deines Smartphones.
+          </p>
+        )}
         {land === "de" && (
         <Link
           to="/check?quelle=quiz"

@@ -158,7 +158,7 @@ const UnterDemRechner = () => (
       {/* SEO117 R4: Frage wortgleich wie Googles „Ähnliche Fragen“ (Funnel-Landkarte Abschnitt 4), vorher „Wie berechne ich meine Zakat?“. */}
       <h2 className="text-[19px] font-bold text-foreground">Wie rechnet man Zakat aus?</h2>
       <p className="mt-2 text-[15px] leading-[24px] text-muted-foreground">
-        Du rechnest 2,5 Prozent auf dein zakatpflichtiges Vermögen, wenn es den Nisab erreicht. So sieht die Formel aus.
+        Zakat berechnen geht so: Du rechnest 2,5 Prozent auf dein zakatpflichtiges Vermögen, wenn es den Nisab erreicht. Das ist die Formel.
       </p>
       {/* Auf dem Handy zweizeilig statt in einem Scrollkasten. Eine Formel,
           von der man die Hälfte wegschieben muss, liest niemand. */}

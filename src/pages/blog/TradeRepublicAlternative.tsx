@@ -325,7 +325,7 @@ const FRAGEN: Frage[] = [
   ...(guenstigste.length > 0
     ? [
         {
-          frage: "Welche Trade Republic Alternative hat die günstigste Order?",
+          frage: "Wo ist die Order günstiger als bei Trade Republic?",
           antwort: [
             `Unter den ${zahlWort(N)} hier kostet eine Order bei ${reihe(guenstigste.map((a) => a.name))} ${euroZahl(orderZahl(guenstigste[0]))}. Bei Trade Republic sind es ${order(tr)}.`,
           ],
@@ -494,7 +494,7 @@ const TradeRepublicAlternative = () => (
         <div className={TABELLE_KLASSE} data-liste="tr-alternativen">
           <RuhigeTabelle
             merkmalTitel="Depot"
-            beschriftung={`Trade Republic Alternative: ${N} Depots aus unserem Vergleich und Trade Republic, mit Halal ETFs und Fonds, Sukuk und Kosten je Order`}
+            beschriftung={`${N} Depots aus unserem Vergleich und Trade Republic, mit Halal ETFs und Fonds, Sukuk und Kosten je Order`}
             spalten={["Halal ETFs und Fonds", "Sukuk", "Order"]}
             zeilen={[
               ...ALTERNATIVEN.map((a) => ({
@@ -510,7 +510,7 @@ const TradeRepublicAlternative = () => (
             ]}
             quelle={
               <>
-                Angaben der Anbieter laut Depot-Vergleich, Stand {DATEN_STAND}. Trade Republic: <ExternLink href={TR_LISTE_QUELLE}>Wertpapierliste von Trade Republic</ExternLink>.
+                Angaben der Anbieter aus dem Depot-Vergleich, Stand {DATEN_STAND}. Trade Republic: <ExternLink href={TR_LISTE_QUELLE}>Wertpapierliste von Trade Republic</ExternLink>.
               </>
             }
           />
@@ -527,14 +527,14 @@ const TradeRepublicAlternative = () => (
         <div className={TABELLE_KLASSE} data-liste="wenn-nimm">
           <RuhigeTabelle
             merkmalTitel="Wenn du …"
-            beschriftung="Welche Trade Republic Alternative passt zu dir: je Wunsch ein Depot aus der Liste, mit Halal ETFs und Fonds und Kosten je Order"
+            beschriftung="Je Wunsch ein Depot aus der Liste, mit Halal ETFs und Fonds und Kosten je Order"
             spalten={["nimm", "Halal ETFs und Fonds", "Order"]}
             zeilen={WENN_NIMM.map((l) => ({
               schluessel: l.wenn,
               merkmal: `… ${l.wenn}`,
               werte: [<NameLink key={l.a.id} a={l.a} />, `${etfVon(l.a).x} von ${etfVon(l.a).y}`, order(l.a)],
             }))}
-            quelle={`Angaben der Anbieter laut Depot-Vergleich, Stand ${DATEN_STAND}.`}
+            quelle={`Angaben der Anbieter aus dem Depot-Vergleich, Stand ${DATEN_STAND}.`}
           />
         </div>
       </section>
@@ -588,7 +588,7 @@ const TradeRepublicAlternative = () => (
         <H3 id={H.apps.id}>{H.apps.text}</H3>
         <Fliesstext>
           <p>
-            Alle {zahlWort(N)} haben eine App. Bei iOS {iosBest.length === 1 ? "bekommt" : "bekommen"} {reihe(iosBest.map((a) => a.name))} {zahlDe(bestIos)} von 5 Sternen
+            Wie Trade Republic sind alle {zahlWort(N)} Online-Broker mit eigener App. Den Kauf und Verkauf deiner Aktien und ETFs erledigst du per App. Bei iOS {iosBest.length === 1 ? "bekommt" : "bekommen"} {reihe(iosBest.map((a) => a.name))} {zahlDe(bestIos)} von 5 Sternen
             {bestIos === iosTr ? ", so viel wie Trade Republic" : `, Trade Republic ${zahlDe(iosTr)}`}.
           </p>
           {einsEuroSparplan.length > 0 && <p>Wie bei Trade Republic startet der Sparplan bei {reihe(einsEuroSparplan.map((a) => a.name))} schon mit 1&nbsp;€.</p>}
@@ -625,7 +625,7 @@ const TradeRepublicAlternative = () => (
             Trade Republic {trE.x}.
           </p>
           <p>
-            Meine Top 3 laut <TL to={DEPOT}>Halal Depot Vergleich</TL> sind {reihe(TOP3_NAMEN)}.
+            Meine Top 3 im <TL to={DEPOT}>Halal Depot Vergleich</TL> sind {reihe(TOP3_NAMEN)}.
           </p>
         </Fliesstext>
       </section>

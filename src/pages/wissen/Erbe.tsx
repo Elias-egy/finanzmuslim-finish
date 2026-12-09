@@ -37,7 +37,7 @@ const PFAD = "/blog/erbe";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Dieser Beitrag ist eine stark vereinfachte Übersicht. Die genannten Anteile gelten für einfache Standardfälle; bei Enkeln, Halbgeschwistern, vorverstorbenen Kindern, mehreren Ehen oder Auslandsvermögen gelten abweichende Regeln. Angaben zum deutschen Recht und zur Rechtswahl beruhen auf dem Stand Dezember 2026 und können sich ändern.";
 const TABELLE_KLASSE =
@@ -77,7 +77,7 @@ const H = {
   deutschland: { id: "in-deutschland", text: "Gilt das islamische Erbrecht in Deutschland automatisch?" },
   testament: { id: "islamisches-testament", text: "Wie schreibe ich ein islamisches Testament?" },
   leben: { id: "zu-lebzeiten", text: "Was regelst du zu Lebzeiten?" },
-  fragen: { id: "haeufige-fragen", text: "Häufige Fragen zum islamischen Erbrecht" },
+  fragen: { id: "haeufige-fragen", text: "Häufige Fragen zum Erbe im Islam" },
 } as const;
 
 const INHALT: InhaltEintrag[] = [
@@ -295,7 +295,7 @@ const Erbe = () => (
       <section>
         <H2 id={H.was.id}>{H.was.text}</H2>
         <Fliesstext>
-          <p>Islamisches Erbrecht regelt, wer nach einem Todesfall wie viel bekommt. Ein Gelehrter sagt: Allah hat jeder Person ihren Anteil fest zugeschrieben.</p>
+          <p>Es regelt, wer nach einem Todesfall wie viel bekommt. Ein Gelehrter sagt: Allah hat jeder Person ihren Anteil fest zugeschrieben.</p>
           <p>Die Quelle sind drei Verse in der Sure an-Nisa: Vers 11 und 12 und der letzte Vers der Sure.</p>
           <p>Die Anteile stehen weitgehend fest und sind nicht Verhandlungssache. Allah gibt nach seinen Worten keinen großen Freiraum für Interpretationen.</p>
           <p>Er sieht darin ein Zeichen, wie hoch beim Erbe das Streitpotenzial unter den Menschen ist.</p>

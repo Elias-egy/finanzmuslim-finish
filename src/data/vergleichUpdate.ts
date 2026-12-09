@@ -24,5 +24,6 @@ export const AT_AKTUALISIERT: Record<string, string> = {
   "/vergleich/etf-sparplan": "09.12.2026",
   "/vergleich/girokonto": "09.12.2026",
   "/vergleich/edelmetalle": "08.12.2026",
-  "/vergleich/krypto": "08.12.2026",
+  /* SEO117 Runde 9: MiCA-Satz (Semrush „eu verordnung“). */
+  "/vergleich/krypto": "09.12.2026",
 };

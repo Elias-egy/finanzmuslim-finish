@@ -39,7 +39,7 @@ const PFAD = "/blog/ertraege-reinigen";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Angaben zu Anbietern und Apps beruhen auf deren öffentlichen Seiten, Stand September 2026. Die Zahlen im Beispiel und im Bild sind erfunden.";
 const TABELLE_KLASSE =
@@ -292,7 +292,7 @@ const ErtraegeReinigen = () => (
             <li>Zinsen sind Geld, das dir nicht zusteht. Du gibst es weiter.</li>
             <li>Es geht nicht in den Bau einer Moschee und nicht in Korankopien. Es zählt weder als Zakat noch als Sadaqa.</li>
             <li>Bei Aktien muss der Aktionär das Haram-Geld abführen, wenn die Firma es nicht tut.</li>
-            <li>Bei Fonds, die den unreinen Anteil selbst weitergeben, musst du nichts mehr tun. Bei allen anderen bleibt es bei dir.</li>
+            <li>Bei Fonds, die den unreinen Anteil selbst weitergeben, musst du nichts mehr tun. Bei allen anderen musst du deine Erträge reinigen.</li>
             <li>Den Betrag rechnest du je Aktie aus: unreine Einnahmen geteilt durch alle Aktien, mal deine Aktien.</li>
           </ul>
         </Fliesstext>
