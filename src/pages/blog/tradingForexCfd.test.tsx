@@ -8,7 +8,9 @@ import Gharar from "../wissen/Gharar";
 import { topDrei } from "@/components/blog/bausteine2";
 import { depotAnzahl } from "@/data/depotRatgeber";
 import { weiterleitungen, festeRouten, bewusstDraussen } from "@/data/routen";
-import { pruefeAufrufe, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
+import { pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
+import { pruefeAufrufeDepotStandard, pruefeBrueckeDepot } from "./aufrufeSeo118";
+import { pruefeAntwortZuerst } from "./wissenPruefung";
 
 /**
  * SEO107 Nacht, Bau-Helfer W3 (L27): Erklärer „Ist Trading haram?“ im neuen Design, Art 3.4 nach 05-system.md.
@@ -54,7 +56,10 @@ describe("/blog/ist-trading-haram", () => {
     const c = zeige();
     const p = c.querySelector("[data-antwort-zuerst]")!;
     const t = (p.textContent ?? "").replace(/ /g, " ");
-    expect(c.querySelector('[data-vorlage="beitragstext"] p')).toBe(p);
+    // SEO118-09: erst die Hook (Pain Point), dann die Antwort mit dem Hauptwort
+    pruefeAntwortZuerst(c, { hauptwort: "Ist Trading haram", namen: [topDrei()[0].anbieter.name], moneyPage: "/vergleich/depot" });
+    expect(c.querySelector('[data-vorlage="beitragstext"] p[data-hook]')!.nextElementSibling).toBe(p);
+    expect(c.querySelector("p[data-hook]")!.textContent).toMatch(/^Viele Muslime wollen aus wenig Geld mehr machen und fragen sich, ob Trading dafür erlaubt ist\. Hier siehst du/);
     expect(t.startsWith("Ist Trading haram?")).toBe(true);
     expect(t.length).toBeLessThan(300);
     expect(t).toMatch(/\d/);
@@ -117,9 +122,10 @@ describe("/blog/ist-trading-haram", () => {
     expect(h.length).toBeGreaterThan(15);
   });
 
-  it("drei Aufrufe in Ordnung, Money Page im ersten Drittel, Geschwister verlinkt, kein Partnerausbau", () => {
+  it("drei Aufrufe in Ordnung (SEO118-09: der letzte ist der Top-3-Block nach der Brücke), Money Page im ersten Drittel, Geschwister verlinkt, kein Partnerausbau", () => {
     const c = zeige();
-    pruefeAufrufe(c);
+    pruefeAufrufeDepotStandard(c);
+    pruefeBrueckeDepot(c, { nr1Name: topDrei()[0].anbieter.name });
     pruefeBilderUndLinks(c);
     pruefeText(c);
     const text = c.querySelector('[data-vorlage="beitragstext"]')!;
@@ -131,11 +137,11 @@ describe("/blog/ist-trading-haram", () => {
     const block1 = text.querySelector('[data-vorlage="aufruf-block"]')!;
     const vorher = [...text.querySelectorAll("a")].filter((a) => Boolean(a.compareDocumentPosition(block1) & Node.DOCUMENT_POSITION_FOLLOWING));
     for (const a of vorher) expect(a.getAttribute("href") ?? "", a.textContent ?? "").toMatch(/^\/vergleich\//);
-    // Platz 1 steht direkt im Abschnitt „Halal Trading“, vor „Was kannst du stattdessen tun?“
-    const eins = text.querySelector('[data-vorlage="aufruf-block"][data-form="eins"]')!;
+    // SEO118-09: die Brücke mit dem Top-3-Block steht dort, wo vorher der Aufruf zu Platz 1 stand: im Abschnitt „Halal Trading“, vor „Was kannst du stattdessen tun?“
+    const bruecke = text.querySelector('[data-vorlage="bruecke-depot"]')!;
     const stattdessen = text.querySelector("#stattdessen")!;
-    expect(Boolean(eins.compareDocumentPosition(stattdessen) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
-    expect(eins.closest("section")?.querySelector("h2")?.textContent).toBe("Halal Trading: Wo kann ich als Muslim traden?");
+    expect(Boolean(bruecke.compareDocumentPosition(stattdessen) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+    expect(bruecke.closest("section")?.querySelector("h2")?.textContent).toBe("Halal Trading: Wo kann ich als Muslim traden?");
     // Kein CFD- oder Forex-Broker verlinkt: außer der Nr. 1 kein Link nach außen außer den Quellen (ESMA, IG-Risikohinweis, Fiqh-Akademie)
     const aussen = hrefs.filter((h): h is string => Boolean(h && /^https?:/.test(h)));
     for (const h of aussen) expect(h).toMatch(/^https:\/\/(www\.esma\.europa\.eu\/|www\.ig\.com\/at\/risikohinweis$|iifa-aifi\.org\/)/);

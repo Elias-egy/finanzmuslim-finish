@@ -31,10 +31,12 @@ import {
 import { ANKER_VERGLEICH } from "@/data/ankertexte";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { anlageVon, etfListe } from "@/data/halalEtfListe";
-import { anzahl, depotAnzahl, vorteile } from "@/data/depotRatgeber";
+import { anzahl, depotAnzahl, depotOhneZinsen, vorteile } from "@/data/depotRatgeber";
 import { IlluHebel } from "@/components/illu";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { DepotBruecke } from "@/pages/blog/GiroBruecke";
+import { DEPOT_TOP3_RECHTS, PLATZ_EINS_GRUND_DEPOT } from "@/pages/blog/aufrufEnde";
 
 /**
  * Quellen unter der Adresse (beitragQuellen.ts ist nach dem Adress-Slug geschlüsselt, quellenAbschnitt.test). Der Schlüssel im Register wissenBeitraege.ts
@@ -346,6 +348,8 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  // SEO118-09: der Schluss erklärt, warum Platz 1 Platz 1 ist, bevor der Knopf zu ihm führt.
+  grund: PLATZ_EINS_GRUND_DEPOT,
 };
 
 const IIFA_LINK = (
@@ -374,11 +378,15 @@ const TradingForexCfd = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...DEPOT_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={<p className="max-w-[760px] text-[13px] leading-relaxed text-muted-foreground">{RECHTSHINWEIS}</p>}
     >
       <Fliesstext>
+        {/* Hook (Elias SEO118-09): der Pain Point der Leser, kein Link, danach „Hier siehst du …“. */}
+        <p data-hook="">
+          Viele Muslime wollen aus wenig Geld mehr machen und fragen sich, ob Trading dafür erlaubt ist. Hier siehst du, was beim Trading wegfällt und welcher Weg bleibt.
+        </p>
         {/* SEO118 R10: Satz 2 nennt den Weg mit Namen aus den Daten (Elias SEO117-27: „ganz klar auf S-Broker führt“), Platz 1 aus topDrei(). */}
         <p data-antwort-zuerst="">
           Ist Trading haram? Mit Hebel, CFDs, Leerverkäufen, Futures und Forex ja, Gelehrte nennen das eine Wette. Echte Aktien und ETFs ohne Hebel kaufst du
@@ -732,16 +740,11 @@ const TradingForexCfd = () => (
           </p>
         </Fliesstext>
 
-        <Base44Aufruf
-          form="eins"
-          titel={`Platz ${nr1.platz} von ${depotAnzahl} Depots: ${NR_EINS.name}`}
-          satz={`${nrEinsEtf.x} von ${nrEinsEtf.y} Halal-ETFs und Fonds, ohne Zinsen aufs Guthaben.`}
-          knopfText={`Zu ${NR_EINS.name}`}
-          ziel={NR_EINS.link!}
-          partner
-          logos={[NR_EINS_LOGO]}
-          stelle="text-nr1"
-        />
+        {/* Brücke zum Depot (SEO118-09, Elias: bei fernen Themen vom Zinsproblem des Themas zum eigenen Depot, danach der Top-3-Block). Kein Name von Platz 1 in der Brücke. Der Grund für Platz 1 steht im Schluss. */}
+        <DepotBruecke>
+          <p>Beim Trading steckt das Zinsproblem im Hebel: Er ist ein Darlehen des Brokers, und ein Darlehen kostet Zinsen.</p>
+          <p>Auch auf dem Guthaben im Depot können Zinsen laufen. {depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen.</p>
+        </DepotBruecke>
 
         <H3 id={H.besser.id}>{H.besser.text}</H3>
         <Fliesstext>
