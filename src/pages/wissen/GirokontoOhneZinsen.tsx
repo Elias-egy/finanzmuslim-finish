@@ -11,9 +11,7 @@ import {
   Base44Seite,
   Base44Titelbild,
   PartnerHinweis,
-  SELBSTTEST_TEXT,
   type InhaltEintrag,
-  selbsttestTitel,
 } from "@/components/blog/bestenlisteBase44";
 import { girokontoAnzeige } from "@/data/anzeige/girokonto";
 import { ANKER_OESTERREICH, ANKER_VERGLEICH } from "@/data/ankertexte";
@@ -22,11 +20,11 @@ import { giroOhneZinsen, giroReihe } from "@/data/giroRatgeber";
 import { ZINSEN_ABSCHALTEN_FRAGE, type ZinsZeile, zinsenAbschaltenJeBank } from "@/data/kiFragen";
 import { TITELBILD_F_JPG } from "@/data/titelbilder";
 import { zinsHinweis } from "@/data/zinsHinweise";
-import { TOP3_ZIEL_KONTO } from "@/config/top3Ziel";
-import { ANKER_GIRO, GIRO, GIRO_LOGOS, MATCH_ZIEL_KONTO, NR_EINS, NR_EINS_LOGO, daten, giroAnzahl, kontoGratis, platzVon, tabellenZeile, zinsKurz } from "@/pages/blog/bankDaten";
+import { ANKER_GIRO, GIRO, NR_EINS, NR_EINS_LOGO, daten, giroAnzahl, kontoGratis, platzVon, tabellenZeile, zinsKurz } from "@/pages/blog/bankDaten";
 import { PASST_ZU_KONTO, dispoKurz } from "@/pages/blog/bankZeilen";
 import { beitragName } from "@/data/wissenBeitraege";
 import { quellenVon } from "@/data/beitragQuellen";
+import { GIRO_TOP3_AUFRUF, GIRO_TOP3_RECHTS, PLATZ_EINS_GRUND_GIRO } from "@/pages/blog/aufrufEnde";
 
 const QUELLEN_LISTE = quellenVon("girokonto-ohne-zinsen");
 
@@ -65,6 +63,7 @@ const SCHLUSS = {
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
+  grund: PLATZ_EINS_GRUND_GIRO,
 };
 
 /* ------------------------------------------------------------------ */
@@ -263,7 +262,7 @@ export const FRAGEN: Frage[] = [
     antwort: [
       "Dein Bankkonto nutzt du ohne Zinsen, wenn dein Guthaben keine Zinsen bekommt und dein Dispo auf null steht.",
       <>
-        So nutzt du {giroOhneZinsen} der {giroAnzahl} Girokonten in meinem Vergleich: <TL to={GIRO}>{ANKER_GIRO}</TL>.
+        So nutzt du {giroOhneZinsen} der {giroAnzahl} Girokonten in meinem Vergleich für Muslime: <TL to={GIRO}>{ANKER_GIRO}</TL>.
       </>,
       <>
         Was Gelehrte zum Girokonto bei einer normalen Bank sagen, steht unter <TL to={`${PFAD}#${H.normal.id}`}>{H.normal.text}</TL>
@@ -419,7 +418,7 @@ const GirokontoOhneZinsen = () => (
         />
       }
       inhalt={<Base44Inhalt eintraege={INHALT} immerKleben />}
-      rechts={<Base44AufrufRechts {...SCHLUSS} logo={NR_EINS_LOGO} />}
+      rechts={<Base44AufrufRechts {...GIRO_TOP3_RECHTS} />}
       schluss={<Base44Schluss {...SCHLUSS} anbieter={NR_EINS.name} logo={NR_EINS_LOGO} />}
       fuss={
         <div className="max-w-[760px] space-y-4 text-[13px] leading-relaxed text-muted-foreground">
@@ -447,8 +446,11 @@ const GirokontoOhneZinsen = () => (
         dann die Antwort in einem Satz mit Name und Zahl aus den Daten (03-regeln B4, C3; ENDSYSTEM Vorlage 2 „Einstieg mit der Antwort“).
       */}
       <Fliesstext>
+        <p data-hook="">
+          Viele Muslime fragen sich, ob ihr Girokonto Zinsen zahlt und was der Dispo damit zu tun hat. Hier siehst du Bank für Bank, wie du die Zinsen abschaltest.
+        </p>
         <p data-antwort-zuerst="">
-          Viele Muslime fragen sich, ob sie ein Girokonto ohne Zinsen führen können. Ja: Du kündigst den Dispo und löst Tagesgeld, Festgeld und Sparbuch auf.
+          Ein Girokonto ohne Zinsen führst du, wenn du den Dispo kündigst und Tagesgeld, Festgeld und Sparbuch auflöst.
           {NR_EINS_OHNE_ZINS ? ` Bei der ${NR_EINS.name} zahlt das Konto keine Zinsen${NR_EINS_GRATIS ? " und kostet 0 € im Monat" : ""}.` : ""}
         </p>
         <p>
@@ -480,15 +482,7 @@ const GirokontoOhneZinsen = () => (
       </section>
 
       {/* Aufruf 1: Top 3 der Konten, führt zum Freebie (Elias SEO108-01: „meine Top 3 Konten für Muslime. Ein Muslim, der das liest, muss sagen, ah okay, das ist für mich“). */}
-      <Base44Aufruf
-        erster
-        form="top3"
-        titel={`Meine Top 3 Konten für Muslime aus ${giroAnzahl}`}
-        knopfText="Zu meiner Top 3"
-        ziel={TOP3_ZIEL_KONTO}
-        logos={GIRO_LOGOS}
-        stelle="text-frueh"
-      />
+      <Base44Aufruf {...GIRO_TOP3_AUFRUF} erster stelle="text-frueh" />
 
       {/* Vorlage 2 „Woran es hängt“; Sätze der alten Fassung (c9296714 Z. 40 bis 100). */}
       <section>
@@ -507,7 +501,7 @@ const GirokontoOhneZinsen = () => (
         <H2 id={H.abschalten.id}>{H.abschalten.text}</H2>
         <Fliesstext>
           <p>
-            Bei den meisten Banken mit wenigen Handgriffen. {giroOhneZinsen} der {giroAnzahl} Konten in meinem Vergleich nutzt du ohne Zinsen.
+            Bei den meisten Banken mit wenigen Handgriffen. {giroOhneZinsen} der {giroAnzahl} Konten in meinem Vergleich für Muslime nutzt du ohne Zinsen.
           </p>
           <p>Oft laufen Zinsen nur auf einem eigenen Tagesgeld- oder Extra-Konto. Das eröffnest du nicht oder lässt es leer. So geht es bei jeder Bank:</p>
         </Fliesstext>
@@ -538,9 +532,6 @@ const GirokontoOhneZinsen = () => (
           </>
         )}
       </section>
-
-      {/* Aufruf 2: Selbsttest, führt zum Check der Konten. */}
-      <Base44Aufruf form="match" art="konto" titel={selbsttestTitel("konto", giroAnzahl)} knopfText={SELBSTTEST_TEXT} ziel={MATCH_ZIEL_KONTO} stelle="text-kurz" />
 
       {/* Vorlage 2 „je Weg eine H3“: die Handgriffe der alten Fassung (c9296714 Z. 141 bis 195). */}
       <section>
@@ -713,7 +704,7 @@ const GirokontoOhneZinsen = () => (
           </p>
           <p>Der Ausweg führt über Sachwerte wie Anteile an Firmen, Gold oder Immobilien, nicht über Zinsen. Dafür brauchst du ein Depot, und das ist etwas anderes als ein Konto.</p>
           <p>
-            In meinem Vergleich liegt {DEPOT_EINS.anbieter.name} auf Platz {DEPOT_EINS.platz} von {depotAnzahl} Depots. Welche Anlagen du dort kaufst:{" "}
+            In meinem Vergleich für Muslime liegt {DEPOT_EINS.anbieter.name} auf Platz {DEPOT_EINS.platz} von {depotAnzahl} Depots. Welche Anlagen du dort kaufst:{" "}
             <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.
           </p>
           <p>
@@ -722,18 +713,6 @@ const GirokontoOhneZinsen = () => (
           </p>
         </Fliesstext>
       </section>
-
-      {/* Aufruf 3: Platz 1 des Girokonto-Vergleichs, direkt zum Partner. Danach kein Aufruf mehr (SYSTEM-BEITRAG Regel 15 c). */}
-      <Base44Aufruf
-        form="eins"
-        titel={`Platz 1 von ${giroAnzahl} Konten: ${NR_EINS.name}`}
-        satz={NR_EINS_GRATIS ? NR_EINS_ZINS : undefined}
-        knopfText={`Zur ${NR_EINS.name}`}
-        ziel={NR_EINS.link!}
-        partner
-        logos={[NR_EINS_LOGO]}
-        stelle="text-nr1"
-      />
 
       <PartnerHinweis />
 
