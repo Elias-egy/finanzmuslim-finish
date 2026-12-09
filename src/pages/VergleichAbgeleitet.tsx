@@ -408,7 +408,7 @@ export const VergleichEtfSparplan = () => (
     finanzMax={DEPOT_FINANZ_MAX}
     filter={[]}
     stand={juengsterStand(etfSparplanDepots, "14.09.2026")}
-    aktualisiert="08.12.2026"
+    aktualisiert="09.12.2026"
     standHinweis="Halal-Merkmale geprüft, Konditionen vom 14.09.2026"
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={SPARPLAN_KRITERIEN}
@@ -474,6 +474,8 @@ export const VergleichEtfSparplan = () => (
       { to: "/vergleich/depot", name: "Halal Depot Vergleich", text: "Alle Depots im Vergleich." },
       /* SEO107 (05-system.md Regel 26): die wichtigsten Beiträge des Bündels „Depot“, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite). */
       ...registerKarten("/blog/halal-etf", "/blog/halal-investieren"),
+      /* SEO117 Runde 8 (interne Links): schwach verlinkte Beiträge zum Sparplan (Depot eröffnen, Kinderdepot, Goldsparplan), Name und Satz aus dem Register. */
+      ...registerKarten("/blog/depot-eroeffnen", "/blog/kinderdepot", "/blog/goldsparplan"),
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },
       { to: "/renditerechner", name: "Renditerechner", text: "So wächst dein Vermögen mit Aktien, Sukuk, Gold und Silber." },
     ]}

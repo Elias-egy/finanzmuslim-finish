@@ -46,7 +46,7 @@ describe("/blog/halal-gold-kaufen", () => {
       meta: META,
       rubrik: "Gold",
       veroeffentlicht: "16.08.2026",
-      aktualisiert: "08.12.2026", // SEO117 Runde 3
+      aktualisiert: "09.12.2026", // SEO117 Runde 3, Runde 8
       jahrInH1: true,
     });
   });

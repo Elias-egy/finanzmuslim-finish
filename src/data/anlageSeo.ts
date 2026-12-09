@@ -9,6 +9,13 @@ import { sparplanBei } from "@/data/anlageKaufTabelle";
 import { ROYAL_MINT, ROYAL_MINT_SPARPLAN } from "@/data/royalMint";
 import { beitragName } from "@/data/wissenBeitraege";
 import { etfListe } from "@/data/halalEtfListe";
+import { edelmetallAnzeige } from "@/data/anzeige/edelmetall";
+import { kryptoAnzeige } from "@/data/anzeige/krypto";
+import { DEPOT_FINANZ_MAX, EDELMETALL_FINANZ_MAX, KRYPTO_FINANZ_MAX } from "@/data/finanzMax";
+import type { RohAnbieter } from "@/data/vergleichHelfer";
+import { rangfolge, type RangKategorie } from "@/lib/rangfolge";
+import { siegerDerSeite } from "@/lib/vergleichAssistent";
+import { faqText } from "@/lib/faqText";
 
 export { suchname } from "@/data/anlageSuchname";
 
@@ -64,6 +71,125 @@ export const antwortSatz = (a: Anlage): string => {
   return `Der Nachweis, den wir gefunden haben: ${nachweisKurz(a)}.${bedingung} ${schluss}`;
 };
 
+/**
+ * SEO117 Runde 8 (Vault data/seo/seo117/bau-runde8a.md): Die 32 Detailseiten sollen bei der Suche nach dem Produktnamen gefunden
+ * werden („ishares msci world islamic ucits etf“ 210, „invesco msci acwi islamic“ 390, „msci world islamic“ 320, ISIN „ie00b27ycn58“ 90,
+ * f17-rohdaten/alle2.json). Muster aus Runde 6 (anlageZusatz), jetzt für alle Anlagen aus den Daten:
+ * - `kurzAntwort`: der erste Satz unter „Ist … halal?“ sagt, was die Anlage ist, von wem, was sie kostet und welchen Nachweis wir haben.
+ * - `kaufKurz`: wo kaufbar (Zahl aus anlagenKaufbar.ts), Sparplan nur wo ein Portal ihn nennt und das Depot grün ist, Platz 1 des passenden Vergleichs.
+ * Kein Halal-Urteil: der Nachweis ist dieselbe Zeile wie überall (`nachweisKurz`), die Rangfolge dieselbe Rechnung wie im Vergleich.
+ */
+
+/** Name für Fließtext und Fragen: der Suchname (anlageSuchname.ts), sonst der Name aus den Daten. */
+const suchnameVon = (a: Anlage) => SUCHNAME[a.slug] ?? a.name;
+
+/** Ist die Anlage ein ETF? Passive Aktien- und Sukuk-Anlagen sind ETFs, aktive nur, wo der Suchname „ETF“ trägt (HANetf). */
+const istEtf = (a: Anlage) => a.bauart === "passiv" || /\bETF\b/.test(suchnameVon(a));
+
+/** Was die Anlage ist, immer maskulin (der ETF, der ETC, der Fonds), im Nominativ oder nach „einen“ im Akkusativ. Krypto: null. */
+export const anlageTyp = (a: Anlage, fall: "nom" | "akk" = "nom"): string | null => {
+  if (istKrypto(a)) return null;
+  const aktiv = fall === "akk" ? "aktiv verwalteten" : "aktiv verwalteter";
+  if (a.kategorie === "aktien") return istEtf(a) ? `${a.bauart === "aktiv" ? `${aktiv} ` : ""}Aktien-ETF` : `${aktiv} Aktienfonds`;
+  if (a.kategorie === "sukuk") return istEtf(a) ? "Sukuk-ETF" : `${aktiv} Fonds mit Sukuk`;
+  if (a.kategorie === "gold") return "Gold-ETC";
+  if (a.kategorie === "silber") return "Silber-ETC";
+  if (/platinum/.test(a.slug)) return "Platin-ETC";
+  if (/palladium/.test(a.slug)) return "Palladium-ETC";
+  return "Edelmetall-ETC";
+};
+
+/** Erster Satz unter der Frage: was die Anlage ist, von wem, Kosten, und der Nachweis aus den Daten. */
+export const ersterSatz = (a: Anlage): string => {
+  const wer = istKrypto(a)
+    ? `${a.name}, ${a.anbieter !== a.name ? `die Kryptowährung im Netzwerk ${a.anbieter}` : "eine Kryptowährung"}`
+    : `den ${H1NAME[a.slug] ?? a.name}, einen ${anlageTyp(a, "akk")} von ${a.anbieter} mit ${a.kostenLabel} laufenden Kosten im Jahr`;
+  return `Für ${wer}, haben wir diesen Nachweis gefunden: ${nachweisKurz(a)}.`;
+};
+
+/** Die Antwort oben auf der Seite: erster Satz, Vorbehalt der Quelle, Schluss wie im Antwortsatz. */
+export const kurzAntwort = (a: Anlage): string => {
+  const bedingung = a.hinweis ? ` ${a.hinweis}.` : "";
+  const schluss = NACHWEIS[a.slug]?.ohnePruefstelle ? SCHLUSS_OHNE_STELLE : SCHLUSS;
+  return `${ersterSatz(a)}${bedingung} ${schluss}`;
+};
+
+type Vergleich = { to: string; name: string; liste: readonly RohAnbieter[]; kategorie: RangKategorie; max: Record<string, number> };
+
+/** Der Vergleich, in dem man die Anlage kauft: Depot für Aktien und Sukuk, Edelmetalle für Metalle, Krypto für Coins. */
+const vergleichFuer = (a: Anlage): Vergleich => {
+  const g = gruppeVon(a);
+  if (g === "metalle") return { to: "/vergleich/edelmetalle", name: "Edelmetall-Vergleich", liste: edelmetallAnzeige, kategorie: "edelmetall", max: EDELMETALL_FINANZ_MAX };
+  if (g === "krypto") return { to: "/vergleich/krypto", name: "Krypto-Vergleich", liste: kryptoAnzeige, kategorie: "krypto", max: KRYPTO_FINANZ_MAX };
+  return { to: "/vergleich/depot", name: "Halal Depot Vergleich", liste: depotAnzeige, kategorie: "depot", max: DEPOT_FINANZ_MAX };
+};
+
+const reiheCache = new Map<string, RohAnbieter[]>();
+/** Reihenfolge wie in der Tabelle des Vergleichs: die Nummer 1 des Kastens zuerst, dann nach Platz (wie depotReihe, kiFragen ersterPlatz). */
+const reiheVon = (v: Vergleich): RohAnbieter[] => {
+  const da = reiheCache.get(v.to);
+  if (da) return da;
+  const sieger = siegerDerSeite(v.liste, v.kategorie, v.max);
+  const gerankt = rangfolge(v.liste, v.kategorie, { finanzMax: v.max }).gerankt.map((b) => b.anbieter);
+  const reihe = [...(sieger ? [sieger] : []), ...gerankt.filter((x) => x.id !== sieger?.id)];
+  reiheCache.set(v.to, reihe);
+  return reihe;
+};
+
+/** Führt ein Anbieter des Vergleichs die Anlage? Gleiches Haus oder Finanzfluss-Produkt wie in der Kauf-Tabelle. */
+const fuehrt = (kaufbar: AnlageKaufbar, x: RohAnbieter) =>
+  kaufbar.kaufbar.some((k) => [k.haus, ...(k.haeuser ?? [])].some((h) => h === x.haus || h === x.finanzfluss?.produkt));
+
+/** „A“, „A und B“, „A, B und 3 weiteren“: höchstens zwei Namen (wie kiFragen.ts). */
+const namenKurz = (n: string[]) => (n.length <= 2 ? n.join(" und ") : `${n.slice(0, 2).join(", ")} und ${n.length - 2} weiteren`);
+
+/** Anbieter mit Sparplan auf diese Anlage, wo ein Portal ihn nennt (Kaufbar-Liste, beim Royal Mint dazu ROYAL_MINT_SPARPLAN). */
+const sparplanNamen = (a: Anlage, kaufbar: AnlageKaufbar | undefined): string[] =>
+  kaufbar ? [...new Set([...sparplanBei(kaufbar), ...(a.isin === ROYAL_MINT ? ROYAL_MINT_SPARPLAN : [])])] : [];
+
+/** Der Satz zu Platz 1 des passenden Vergleichs, mit Link als „[Name](/pfad)“ (faqTeile). */
+const platzSatz = (a: Anlage, kaufbar: AnlageKaufbar | undefined): string | null => {
+  const v = vergleichFuer(a);
+  const reihe = reiheVon(v);
+  const erster = reihe[0];
+  if (!erster) return null;
+  const kopf = `Platz 1 in unserem [${v.name}](${v.to}) ist ${erster.name}`;
+  if (!kaufbar || kaufbar.kaufbar.length === 0) return `${kopf}.`;
+  if (fuehrt(kaufbar, erster)) return `${kopf}, dort bekommst du ihn auch.`;
+  const gruen = (x: RohAnbieter) => !x.abgeraten && x.werte.zinsfreiAbStart === "gut";
+  const bester = reihe.find((x) => gruen(x) && fuehrt(kaufbar, x));
+  return bester ? `${kopf}. Von den Depots, die ihn führen, steht ${bester.name} dort am weitesten vorn.` : `${kopf}.`;
+};
+
+/**
+ * Wo kaufen, Sparplan und Platz 1 in zwei, drei kurzen Sätzen unter der Antwort. Sparplan nur, wo ein Portal ihn nennt und das Depot bei
+ * „ohne Zinsen nutzbar“ grün steht (wie die Kaufen-Frage); ohne solche Angabe fällt der Teil weg statt ein Fehlen zu behaupten.
+ */
+export const kaufKurz = (a: Anlage): string | null => {
+  const kaufbar = a.isin ? ANLAGEN_KAUFBAR[a.isin] : undefined;
+  const teile: string[] = [];
+  if (kaufbar && kaufbar.kaufbar.length > 0) {
+    const n = kaufbar.kaufbar.length;
+    const spar = sparplanGruen(a, kaufbar);
+    teile.push(
+      `Kaufen kannst du den ${suchnameVon(a)} bei ${n} ${n === 1 ? "Depot" : "Depots"}${spar.length > 0 ? `, einen Sparplan darauf gibt es bei ${namenKurz(spar)}` : ""}.`,
+    );
+  }
+  const platz = platzSatz(a, kaufbar);
+  if (platz) teile.push(platz);
+  return teile.length > 0 ? teile.join(" ") : null;
+};
+
+/** Sparplan mit Beleg bei einem Depot, das bei „ohne Zinsen nutzbar“ grün steht (dieselbe Auswahl wie im Satz `kaufKurz`). */
+const sparplanGruen = (a: Anlage, kaufbar: AnlageKaufbar | undefined): string[] => {
+  if (!kaufbar) return [];
+  const gruenNamen = new Set(kaufbarOhneZinsenRot(kaufbar).map((k) => k.anbieter));
+  return sparplanNamen(a, kaufbar).filter((x) => gruenNamen.has(x));
+};
+
+/** Gibt es so einen Sparplan? Dann trägt der Title das Wort „Sparplan“. */
+const hatSparplan = (a: Anlage) => sparplanGruen(a, a.isin ? ANLAGEN_KAUFBAR[a.isin] : undefined).length > 0;
+
 const kostenText = (a: Anlage) => `${a.kostenLabel} Kosten pro Jahr`;
 
 const kuerzen = (kandidaten: string[], min: number, max: number): string => {
@@ -105,8 +231,12 @@ export const seoTitel = (a: Anlage): string => {
   }
   if (nameVorn(a)) {
     const s = SUCHNAME[a.slug] ?? n;
+    // SEO117 Runde 8: wo ein Portal einen Sparplan nennt, steht „Sparplan“ im Title (Suchen „<Name> sparplan“), sonst wie bisher.
+    const spar = hatSparplan(a);
     const kandidaten = [
+      ...(spar ? [`${s} halal? Kurs, Sparplan, Kosten`] : []),
       `${s} halal? Kurs, Kosten, Nachweis`,
+      ...(spar ? [`${s} halal? Kurs, Sparplan`] : []),
       `${s} halal? Kurs und Nachweis`,
       `${s} halal? Kurs, Kosten`,
       `${s} halal? Nachweis`,
@@ -245,6 +375,13 @@ export const faqFuer = (a: Anlage): FaqEintrag[] => {
   } else if (!hatEigenenBeitrag(a)) {
     faq.push({ q: `Welchen Nachweis gibt es für ${a.name}?`, a: `${antwortSatz(a)} Die Quelle steht im Abschnitt Halal dieser Seite.` });
   }
+  // SEO117 Runde 8: die Frage nach dem Namen selbst („ishares msci world islamic ucits etf“), Antwort nur aus den Daten.
+  if (!istKrypto(a)) {
+    faq.push({
+      q: `Was ist der ${suchnameVon(a)}?`,
+      a: `Der ${suchnameVon(a)} ist ein ${anlageTyp(a)} von ${a.anbieter}${a.isin ? ` mit der ISIN ${a.isin}` : ""}.${a.auflage ? ` Aufgelegt wurde er am ${a.auflage}.` : ""}`,
+    });
+  }
   const n = NACHWEIS[a.slug];
   if (n?.faqFrage && n.faqAntwort) {
     // Index, Board oder Berater statt „geprüft“ (Halal-Prüfer RN19, A7 bis A9): die Frage nennt, was die Quelle wirklich sagt.
@@ -280,9 +417,11 @@ export const faqFuer = (a: Anlage): FaqEintrag[] => {
       gezeigt.length > 0
         ? ` Im Depot-Vergleich stehen davon bei „ohne Zinsen nutzbar“ grün: ${gezeigt.join(", ")}${rest > 0 ? ` und ${rest} weitere` : ""}. Bei den übrigen Anbietern steht „ohne Zinsen nutzbar“ im Depot-Vergleich nicht grün, oder sie fehlen dort.`
         : " Bei keinem dieser Anbieter steht „ohne Zinsen nutzbar“ im Depot-Vergleich grün.";
+    // SEO117 Runde 8: Suchname mit Artikel („… kaufen“), Platz 1 des passenden Vergleichs, kein „laut“ (Elias SEO113-01).
+    const platz = platzSatz(a, kaufbar);
     faq.push({
-      q: `Wo kann ich ${a.name} kaufen?`,
-      a: `Laut Wertpapiersuche oder Produktliste ist sie bei ${kaufbar.kaufbar.length} ${kaufbar.kaufbar.length === 1 ? "Anbieter" : "Anbietern"} kaufbar.${zinsen} Die ganze Liste steht im Abschnitt Kaufen. Nicht bei jedem Anbieter haben wir die Kaufbarkeit geprüft.`,
+      q: `Wo kann ich den ${suchnameVon(a)} kaufen?`,
+      a: `In der Wertpapiersuche oder Produktliste von ${kaufbar.kaufbar.length} ${kaufbar.kaufbar.length === 1 ? "Anbieter" : "Anbietern"} haben wir ihn als kaufbar gefunden.${platz ? ` ${faqText(platz)}` : ""}${zinsen} Die ganze Liste steht im Abschnitt Kaufen. Nicht bei jedem Anbieter haben wir die Kaufbarkeit geprüft.`,
     });
   }
   // SEO92, Plan 3.3 Punkt 8: die drei Fragen, die Finanzfluss je Anlage beantwortet, Antworten nur aus den Daten der Anlage.
@@ -302,7 +441,7 @@ export const faqFuer = (a: Anlage): FaqEintrag[] => {
     });
   }
   if (kaufbar && kaufbar.kaufbar.length > 0) {
-    faq.push({ q: `Wo gibt es einen Sparplan auf ${a.name}?`, a: sparplanAntwort(a, kaufbar) });
+    faq.push({ q: `Wo gibt es einen Sparplan auf den ${suchnameVon(a)}?`, a: sparplanAntwort(a, kaufbar) });
   }
   return faq;
 };
@@ -319,12 +458,12 @@ export const ERTRAG_ERKLAERUNG = {
  * vorliegt, steht das als offen da, nicht als „gibt es nicht“ (Leser-Skill: eine Lücke erscheint nie als Tatsache).
  */
 const sparplanAntwort = (a: Anlage, kaufbar: AnlageKaufbar): string => {
-  const namen = [...new Set([...sparplanBei(kaufbar), ...(a.isin === ROYAL_MINT ? ROYAL_MINT_SPARPLAN : [])])];
+  const namen = sparplanNamen(a, kaufbar);
   if (namen.length > 0) {
-    return `Einen Sparplan auf ${a.name} gibt es laut großen Vergleichsportalen bei ${namen.join(", ")}. Bei den übrigen Anbietern haben wir den Sparplan nicht einzeln geprüft. Alle Anbieter stehen im Abschnitt Kaufen.`;
+    return `Einen Sparplan auf den ${suchnameVon(a)} nennen große Vergleichsportale bei ${namen.join(", ")}. Bei den übrigen Anbietern haben wir den Sparplan nicht einzeln geprüft. Alle Anbieter stehen im Abschnitt Kaufen.`;
   }
   const n = kaufbar.kaufbar.length;
-  return `Eine Angabe zum Sparplan auf ${a.name} haben wir noch nicht. Kaufen kannst du sie bei ${n} ${n === 1 ? "Anbieter" : "Anbietern"}, die Liste steht im Abschnitt Kaufen.`;
+  return `Eine Angabe zum Sparplan auf den ${suchnameVon(a)} haben wir noch nicht. Kaufen kannst du ihn bei ${n} ${n === 1 ? "Anbieter" : "Anbietern"}, die Liste steht im Abschnitt Kaufen.`;
 };
 
 /**

@@ -46,7 +46,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 /** SEO117 Runde 3: neue Tabelle der Grenzen von Musaffa, darum neues Datum. Die Zahlen der Depots stammen weiter vom 06.12.2026 (DEPOT_STAND). */
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const DEPOT_STAND = "06.12.2026";
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
 const TABELLE_KLASSE =
@@ -417,6 +417,10 @@ const HalalAktien = () => (
           )}
           <p>
             Alle Depots nebeneinander: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+          </p>
+          {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
+          <p>
+            Wie du dein Depot eröffnest: <TL to="/blog/depot-eroeffnen">{beitragName("/blog/depot-eroeffnen")}</TL>.
           </p>
           <p>Meinst du mit Traden den Kauf von Aktien, gehst du so vor: im selben Depot, das ohne Zinsen läuft, nur ohne Hebel und ohne Kredit des Brokers.</p>
           <p>Bei CFDs und Optionen besitzt du nichts. Beim Hebel leiht dir der Broker Geld gegen Zins.</p>

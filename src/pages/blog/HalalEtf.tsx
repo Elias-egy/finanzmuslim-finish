@@ -120,7 +120,7 @@ const META = `Halal ETF Vergleich 2026: ${etfListe.length} Islamic ETFs mit Kost
 const TITELBILD = TITELBILD_F_JPG;
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
 // VG24-08: am 03.12. geändert (Aufrufe, Kopf am Handy). SEO106: am 05.12. Meta, UCITS, Shariah-compliant, Ankertexte.
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 /** SEO107 Regel 7: Rubrik über die Props an den Kopf, nicht über RUBRIK_JE_BEITRAG; dieselbe Stufe im Schema der Brotkrumen. */
 const RUBRIK = { rubrik: "Halal ETF", ziel: "/vergleich/etf-sparplan" };
 
@@ -1050,6 +1050,13 @@ const HalalEtf = () => {
           <Fliesstext>
             <p>
               Alle Depots mit ihren Sparplan-Kosten: <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
+            </p>
+            {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
+            <p>
+              Wie du das Depot dafür eröffnest: <TL to="/blog/depot-eroeffnen">{beitragName("/blog/depot-eroeffnen")}</TL>.
+            </p>
+            <p>
+              Für dein Kind sparst du im eigenen Depot auf seinen Namen: <TL to="/blog/kinderdepot">{beitragName("/blog/kinderdepot")}</TL>.
             </p>
           </Fliesstext>
         </section>

@@ -19,9 +19,10 @@ export const UPDATE_MONAT = UPDATE_TAG.slice(3).replace(".", "/");
  * Gilt nur, wenn der Tag nach UPDATE_TAG liegt. Die Schweiz hat keinen Eintrag und bleibt unverändert.
  */
 export const AT_AKTUALISIERT: Record<string, string> = {
-  "/vergleich/depot": "08.12.2026",
-  "/vergleich/etf-sparplan": "08.12.2026",
-  "/vergleich/girokonto": "08.12.2026",
+  /* SEO117 Runde 8: Nebenwörter der österreichischen Suche in Text und Fragen (Depot, ETF-Sparplan, Girokonto). */
+  "/vergleich/depot": "09.12.2026",
+  "/vergleich/etf-sparplan": "09.12.2026",
+  "/vergleich/girokonto": "09.12.2026",
   "/vergleich/edelmetalle": "08.12.2026",
   "/vergleich/krypto": "08.12.2026",
 };

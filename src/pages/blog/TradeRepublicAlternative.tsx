@@ -57,7 +57,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const RUBRIK = { rubrik: "Depot", ziel: DEPOT };
 const VEROEFFENTLICHT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 /** Stand der Vergleichsdaten in den Tabellen (zuletzt am 06.12.2026 gesammelt). */
 const DATEN_STAND = "06.12.2026";
 const RECHTSHINWEIS = "Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich.";
@@ -609,6 +609,12 @@ const TradeRepublicAlternative = () => (
           <p>Neue Sparpläne legst du dann im neuen Depot an. Wie die Eröffnung abläuft, zeige ich dir im Video.</p>
         </Fliesstext>
         <Video id={VIDEO_DEPOT_EROEFFNEN.id} titel={VIDEO_DEPOT_EROEFFNEN.titel} bild={VIDEO_DEPOT_EROEFFNEN.bild} />
+        <Fliesstext>
+          {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
+          <p>
+            Zum Nachlesen, Schritt für Schritt: <TL to="/blog/depot-eroeffnen">{beitragName("/blog/depot-eroeffnen")}</TL>.
+          </p>
+        </Fliesstext>
       </section>
 
       <section>
@@ -643,6 +649,10 @@ const TradeRepublicAlternative = () => (
           </p>
           <p>
             Alle {depotAnzahl} Depots nebeneinander: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+          </p>
+          {/* SEO117 Runde 8: „trade republic österreich“ 6.600 (Semrush AT). Wer in Österreich wohnt, braucht die Liste für Österreich; Linktext = Titel der Seite (oesterreich.ts). */}
+          <p>
+            Wohnst du in Österreich, findest du deine Depots im <TL to="/at/vergleich/depot">Depot Vergleich Österreich 2026</TL>.
           </p>
         </Fliesstext>
       </section>

@@ -137,7 +137,7 @@ const VergleichDepot = () => (
     finanzMax={DEPOT_FINANZ_MAX}
     filter={FILTER}
     stand={STAND}
-    aktualisiert="08.12.2026"
+    aktualisiert="09.12.2026"
     quellenHinweis="Kosten und Konditionen: Finanzfluss-Vergleich (Daten: Biallo), Stand 14.09.2026, die 19 neuen Tarife Stand 23.11.2026. Halal-Merkmale: beim Anbieter geprüft."
     kriterien={KRITERIEN}
     faq={FAQ}
@@ -145,6 +145,8 @@ const VergleichDepot = () => (
       /* SEO107 (05-system.md Regel 26): die wichtigsten Beiträge des Bündels „Depot“ zuerst, Name und Satz aus dem Beitragsregister (Linktext = Titel der Zielseite).
          SEO108: /blog/traders-place-erfahrungen geht nicht live (Elias SEO108-01, w4), darum keine Karte dorthin. */
       ...registerKarten("/blog/halal-investieren", "/blog/halal-etf", "/blog/trade-republic-halal", "/blog/halal-aktien"),
+      /* SEO117 Runde 8 (interne Links): Kinderdepot, bisher nur von zwei Seiten verlinkt. */
+      ...registerKarten("/blog/kinderdepot"),
       { to: "/blog/sind-aktien-haram", name: beitragName("/blog/sind-aktien-haram"), text: "Wann eine Aktie halal ist und wer das prüft." },
       { to: "/blog/sukuk", name: beitragName("/blog/sukuk"), text: "Was hinter islamischen Anleihen steckt." },
       { to: "/halal-anlagen", name: "Halal-Anlagen-Datenbank", text: "Jede Anlage mit ISIN, Kosten und dem Nachweis der Prüfstelle." },

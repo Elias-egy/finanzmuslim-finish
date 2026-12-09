@@ -326,6 +326,9 @@ const kleinsteRate = (anbieter: RohAnbieter[]) => {
 
 /* ------------------------------------------------------------------ Österreich: Depot */
 
+/** Die drei Broker, nach denen in Österreich am meisten gesucht wird (Semrush AT, 08.12.2026), in der Reihenfolge der Frage. */
+const BEKANNTE_AT = ["Trade Republic", "flatex", "Scalable Capital"] as const;
+
 const depotAt = (liste: LandVergleich, land: Land): Block => {
   const a = liste.anbieter;
   const n = a.length;
@@ -338,6 +341,12 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
   const einfach = namenVon(steuereinfachVon(a));
   const sparplanGratis = namenVon(a.filter((x) => nullEuro(x.werte.etfSparplanKosten)));
   const alleDrei = namenVon(a.filter((x) => hat(x, "halalEtfsFonds") && hat(x, "halalSukuk") && hat(x, "halalEdelmetalle")));
+  /* SEO117 Runde 8: „trade republic österreich“ 6.600, „flatex österreich“ 1.000, „scalable capital österreich“ 720 (Semrush AT, sichtbarkeit-landkarte 1d).
+     Die Frage steht nur, wenn alle drei in der Liste stehen und ohne Zinsen nutzbar sind. Belege in oesterreich.ts (zinsfreiAbStart): flatex „Guthabenzins 0,00 % p.a.“
+     (Niederlassung Österreich), Scalable „Verrechnungskonten: 0,00 % p.a.“ (Zweigniederlassung Österreich), Trade Republic „Aktiviere die Zinsfunktion in der App“ und
+     „Ja, du kannst die Zinsen in der App deaktivieren“ (Branch Austria). Zins nur nach eigener Aktivierung ist kein Minuspunkt (Regelbuch vergleiche-und-rangfolge, 30.11.). */
+  const bekannte = a.filter((x) => (BEKANNTE_AT as readonly string[]).includes(x.name) && x.werte.zinsfreiAbStart === "gut");
+  const bekannteEinfach = namenVon(steuereinfachVon(bekannte));
 
   const abschnitte: BeschreibungsAbschnitt[] = [
     {
@@ -361,7 +370,8 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
             Korb, der zertifiziert ist.
           </RText>
           <RText>
-            In diesem Vergleich stehen {n} Depots, die du mit Wohnsitz in Österreich eröffnen kannst.{" "}
+            {/* SEO117 Runde 8: „broker vergleich österreich“ 590 (KD 28, Semrush AT, sichtbarkeit-landkarte 1d) im bestehenden Satz. */}
+            In diesem Broker-Vergleich stehen {n} Depots, die du mit Wohnsitz in Österreich eröffnen kannst.{" "}
             {oz === n ? `Alle ${n} kannst du ohne Zinsen nutzen.` : `${oz} davon kannst du ohne Zinsen nutzen.`}
           </RText>
           <RText>
@@ -571,6 +581,14 @@ const depotAt = (liste: LandVergleich, land: Land): Block => {
           },
         ]
       : []),
+    ...(bekannte.length === BEKANNTE_AT.length
+      ? [
+          {
+            frage: "Gibt es Trade Republic, flatex und Scalable Capital in Österreich?",
+            antwort: `Ja, alle drei haben eine Niederlassung in Österreich, und du eröffnest das Depot mit Wohnsitz in Österreich. Ohne Zinsen nutzen kannst du alle drei: Bei flatex und Scalable Capital liegt dein Guthaben ohne Zinsen, bei Trade Republic gibt es Zinsen nur, wenn du die Zinsfunktion in der App selbst einschaltest. Lass sie aus.${bekannteEinfach.length ? ` Steuereinfach ${bekannteEinfach.length === 1 ? "ist" : "sind"} davon ${bekannteEinfach.length === bekannte.length ? "alle drei" : reihe(bekannteEinfach)}.` : ""}`,
+          },
+        ]
+      : []),
     {
       frage: "Gibt es beim Broker ein islamisches Konto?",
       antwort:
@@ -686,7 +704,8 @@ const girokontoAt = (liste: LandVergleich, land: Land): Block => {
               },
             ]}
           />
-          {gratis.length > 0 && <RText>Ohne jede Bedingung kostet die Kontoführung bei {reihe(gratis)} 0 €.</RText>}
+          {/* SEO117 Runde 8: „gratis konto österreich“ 720 (Semrush AT) als natürliches Wort im bestehenden Satz, keine eigene Überschrift. */}
+          {gratis.length > 0 && <RText>Ein Gratis-Konto ohne jede Bedingung, also 0 € Kontoführung, bekommst du bei {reihe(gratis)}.</RText>}
           {mitBedingung.length > 0 && (
             <RText>
               Bei {reihe(mitBedingung)} gilt 0 € nur unter einer Bedingung, etwa einem Geldeingang im Monat. Was genau gilt, steht in der
@@ -781,7 +800,8 @@ const girokontoAt = (liste: LandVergleich, land: Land): Block => {
             ]}
           />
           <RText>
-            Für die Eröffnung brauchst du einen gültigen Ausweis und eine Adresse in Österreich. Halte dein Smartphone bereit, die
+            {/* SEO117 Runde 8: „konto eröffnen“ 880 (Semrush AT) im bestehenden Satz. */}
+            Ein Konto eröffnen kannst du mit einem gültigen Ausweis und einer Adresse in Österreich. Halte dein Smartphone bereit, die
             Bestätigung läuft meist über die Kamera.
           </RText>
         </>
@@ -1455,7 +1475,8 @@ const sparplanAt = (liste: LandVergleich, land: Land): Block => {
         "Nicht überall. Gezählt werden nur Halal-ETFs, bei denen der Herausgeber Österreich als zugelassenes Land nennt. Ob ein bestimmter ETF auch als Sparplan geht, zeigt dir der Anbieter beim Anlegen des Sparplans.",
     },
     {
-      frage: "Was kostet ein ETF-Sparplan?",
+      /* SEO117 Runde 8: „etf sparplan österreich“ 170 (KD 19, Semrush AT) in der bestehenden Frage. */
+      frage: "Was kostet ein ETF-Sparplan in Österreich?",
       antwort:
         "In dieser Liste nichts für die Ausführung, ganz oder bei den großen Fondsgesellschaften. Dazu kommen die laufenden Kosten des ETFs selbst.",
     },

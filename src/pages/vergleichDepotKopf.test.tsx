@@ -137,7 +137,8 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
         // SEO117 (Prüfung Release 2, M-B): Depot, ETF-Sparplan, Edelmetalle und Girokonto haben im Release neue Plätze oder neue Abschnitte und tragen ebenfalls den 08.12.2026.
         const tagZahl = (t: string) => t.split(".").reverse().join("");
         const datenStand = juengsterStand(kryptoAnzeige, "16.09.2026");
-        const stand = name === "Krypto" ? (tagZahl("08.12.2026") > tagZahl(datenStand) ? "08.12.2026" : datenStand) : ["Depot", "ETF-Sparplan", "Edelmetalle", "Girokonto", "Geschäftskonto"].includes(name) ? "08.12.2026" : UPDATE_TAG;
+        // SEO117 Runde 8: Depot und ETF-Sparplan bekamen am 09.12.2026 neue Karten unter „Mehr dazu im Blog“.
+        const stand = name === "Krypto" ? (tagZahl("08.12.2026") > tagZahl(datenStand) ? "08.12.2026" : datenStand) : ["Depot", "ETF-Sparplan"].includes(name) ? "09.12.2026" : ["Edelmetalle", "Girokonto", "Geschäftskonto"].includes(name) ? "08.12.2026" : UPDATE_TAG;
         const erwartet = tagZahl(stand) > tagZahl(UPDATE_TAG) ? stand : UPDATE_TAG;
         expect(text).toContain(`Aktualisiert am: ${datumLang(erwartet)}`);
       });
@@ -229,19 +230,20 @@ describe("Vergleiche: Kopf wie Finanzfluss, Meta, kein Blog-Baustein, Schema, Be
   }
 
   /* SEO117 (Elias 08.12.2026): Österreich zeigt den 8. Dezember (sichtbar und im Schema dateModified), die Schweiz bleibt beim Tag des Monats-Updates. */
-  for (const { name, Seite, pfad } of [
-    { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot" },
-    { name: "ETF-Sparplan", Seite: VergleichEtfSparplan, pfad: "/vergleich/etf-sparplan" },
-    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto" },
-    { name: "Edelmetalle", Seite: VergleichEdelmetalle, pfad: "/vergleich/edelmetalle" },
-    { name: "Krypto", Seite: VergleichKrypto, pfad: "/vergleich/krypto" },
+  /* SEO117 Runde 8: Depot, ETF-Sparplan und Girokonto bekamen am 09.12.2026 Nebenwörter der österreichischen Suche (AT_AKTUALISIERT). */
+  for (const { name, Seite, pfad, tag } of [
+    { name: "Depot", Seite: VergleichDepot, pfad: "/vergleich/depot", tag: "09.12.2026" },
+    { name: "ETF-Sparplan", Seite: VergleichEtfSparplan, pfad: "/vergleich/etf-sparplan", tag: "09.12.2026" },
+    { name: "Girokonto", Seite: VergleichGirokonto, pfad: "/vergleich/girokonto", tag: "09.12.2026" },
+    { name: "Edelmetalle", Seite: VergleichEdelmetalle, pfad: "/vergleich/edelmetalle", tag: "08.12.2026" },
+    { name: "Krypto", Seite: VergleichKrypto, pfad: "/vergleich/krypto", tag: "08.12.2026" },
   ]) {
-    it(`Österreich ${name}: „Aktualisiert am“ und Schema dateModified tragen den 08.12.2026`, () => {
+    it(`Österreich ${name}: „Aktualisiert am“ und Schema dateModified tragen den ${tag}`, () => {
       const { container } = zeige(Seite, `/at${pfad}`);
       const text = (container.textContent ?? "").replace(/\u00a0/g, " ");
-      expect(text).toContain(`Aktualisiert am: ${datumLang("08.12.2026")}`);
+      expect(text).toContain(`Aktualisiert am: ${datumLang(tag)}`);
       expect(text).not.toContain(`Aktualisiert am: ${datumLang(UPDATE_TAG)}`);
-      expect(document.head.innerHTML).toContain("2026-12-08");
+      expect(document.head.innerHTML).toContain(tag.split(".").reverse().join("-"));
     });
   }
 

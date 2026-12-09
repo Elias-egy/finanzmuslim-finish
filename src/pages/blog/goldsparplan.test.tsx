@@ -84,9 +84,9 @@ describe("/blog/goldsparplan", () => {
     expect(c.querySelector("h1")!.textContent).toBe(TITEL);
     expect(document.title).toBe(TITLE_TAG);
     expect(c.querySelector('nav[aria-label="Brotkrumen"]')!.textContent).toBe(`Blog / Gold / ${TITEL}`);
-    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 08\.12\.2026/);
+    expect(c.querySelector('[data-vorlage="autorzeile"]')!.textContent).toMatch(/Elias El-Gendy.*Veröffentlicht 06\.12\.2026.*Aktualisiert 09\.12\.2026/);
     expect(VEROEFFENTLICHT.text).toBe("06.12.2026");
-    expect(AKTUALISIERT.text).toBe("08.12.2026"); // SEO117 Runde 3
+    expect(AKTUALISIERT.text).toBe("09.12.2026"); // SEO117 Runde 3, Runde 8
     expect(document.querySelector('meta[property="og:image"]')!.getAttribute("content")).toBe("https://finanzmuslim.com/bilder/blog/titelbild-f-bild.jpg");
   });
 

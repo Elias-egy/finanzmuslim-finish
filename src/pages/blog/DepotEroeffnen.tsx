@@ -63,7 +63,7 @@ const GIROKONTO = "/vergleich/girokonto";
 const KINDERDEPOT = "/blog/kinderdepot";
 const RUBRIK = { rubrik: "Depot", ziel: DEPOT };
 const VEROEFFENTLICHT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 /** Stand der Vergleichsdaten in den Tabellen. */
 const DATEN_STAND = "06.12.2026";
 const RECHTSHINWEIS = "Zahlen und Reihenfolge stammen aus unserem Depot-Vergleich.";
@@ -402,6 +402,10 @@ const DepotEroeffnen = () => (
             Hast du noch kein Girokonto ohne Zinsen, findest du eins im <TL to={GIROKONTO}>{ANKER_VERGLEICH[GIROKONTO]}</TL>. Für dein Kind eröffnest du ein{" "}
             <TL to={KINDERDEPOT}>Kinderdepot</TL>.
           </p>
+          {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
+          <p>
+            Was dein Girokonto ohne Zinsen ausmacht: <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
+          </p>
         </Fliesstext>
       </section>
 
@@ -523,6 +527,10 @@ const DepotEroeffnen = () => (
           <p>
             Mehr zum Kinderdepot: <TL to={KINDERDEPOT}>{beitragName(KINDERDEPOT)}</TL>. Wie du bei Trade Republic die Zinsen ausschaltest:{" "}
             <TL to="/blog/trade-republic-halal">{beitragName("/blog/trade-republic-halal")}</TL>.
+          </p>
+          {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
+          <p>
+            Welche Depots mehr Halal ETFs haben als Trade Republic: <TL to="/blog/trade-republic-alternative">{beitragName("/blog/trade-republic-alternative")}</TL>.
           </p>
         </Fliesstext>
       </section>

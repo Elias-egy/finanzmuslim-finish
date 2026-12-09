@@ -41,7 +41,7 @@ describe("/blog/halal-investieren", () => {
     // SEO117 R4 (funnel-landkarte Rang 22): „islamkonform“ (GSC 173) und „Geld anlegen“ im Title-Tag; „halal investieren deutschland“ im Text
     expect(TITLE_TAG).toBe("Halal investieren 2026: islamkonform Geld anlegen");
     expect(c.textContent).toContain("Zum halal Investieren in Deutschland kannst du");
-    pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "08.12.2026" }); // SEO117 Runde 3
+    pruefeKopf(c, TITEL, TITLE_TAG, META, { aktualisiert: "09.12.2026" }); // SEO117 Runde 3, Runde 8
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {

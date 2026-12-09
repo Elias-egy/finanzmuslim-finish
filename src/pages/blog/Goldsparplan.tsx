@@ -34,6 +34,7 @@ import { rangfolge } from "@/lib/rangfolge";
 import { TITEL as TITEL_HALAL_GOLD } from "@/pages/wissen/HalalGoldKaufen";
 import { TITEL as TITEL_HALAL_INVESTIEREN } from "./HalalInvestieren";
 import { quellenVon } from "@/data/beitragQuellen";
+import { beitragName } from "@/data/wissenBeitraege";
 import { kursFuerIsin, kursQuelle, kursStand } from "@/lib/kurse";
 
 const QUELLEN_LISTE = quellenVon("goldsparplan");
@@ -52,7 +53,7 @@ const EDELMETALLE = "/vergleich/edelmetalle";
 const ETF_SPARPLAN = "/vergleich/etf-sparplan";
 const VEROEFFENTLICHT = { text: "06.12.2026", iso: "2026-12-06T09:00:00+01:00" };
 /** SEO117 Runde 3: Händler-Tabelle, Gold-Rechnung und Halal-Antwort neu, darum neues Datum. */
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 export { VEROEFFENTLICHT, AKTUALISIERT, PFAD };
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
@@ -568,6 +569,10 @@ const Goldsparplan = () => (
           </p>
           <p>
             Wer mehr als Gold besparen will, findet die Preise im <TL to={ETF_SPARPLAN}>{ANKER_VERGLEICH[ETF_SPARPLAN]}</TL>.
+          </p>
+          {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
+          <p>
+            Wie du das Depot für deinen Goldsparplan eröffnest: <TL to="/blog/depot-eroeffnen">{beitragName("/blog/depot-eroeffnen")}</TL>.
           </p>
         </Fliesstext>
       </section>

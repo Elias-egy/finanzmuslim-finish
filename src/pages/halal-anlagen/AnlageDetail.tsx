@@ -20,7 +20,8 @@ import { anlageBySlug } from "@/data/halalAnlagen";
 import { suchname } from "@/data/anlageSuchname";
 import {
   ERTRAG_ERKLAERUNG,
-  antwortSatz,
+  kurzAntwort,
+  kaufKurz,
   anlageZusatz,
   faqFuer,
   fragtHalal,
@@ -43,6 +44,7 @@ import { NACHWEIS } from "@/data/anlagenNachweis";
 import { kursFuerAnlage, kursQuelle, kursStand } from "@/lib/kurse";
 import { beitragName } from "@/data/wissenBeitraege";
 import StartAnker from "@/components/StartAnker";
+import { faqTeile } from "@/lib/faqText";
 
 const erklaerung: Record<string, string> = ERTRAG_ERKLAERUNG;
 
@@ -109,6 +111,7 @@ const AnlageDetail = () => {
   const kaufDaten = kaufbar ? kaufTabelleFuer(anlage, kaufbar) : undefined;
   const bestFuer = amBestenFuer(anlage);
   const zusatz = anlageZusatz(anlage);
+  const kaufSatz = kaufKurz(anlage);
   const hatZusammensetzung =
     !!zus && ((zus.positionen?.length ?? 0) > 0 || (zus.laender?.length ?? 0) > 0 || (zus.branchen?.length ?? 0) > 0);
 
@@ -204,9 +207,10 @@ const AnlageDetail = () => {
           {frageH2(anlage) && (
             <h2 className="mt-6 text-[20px] font-bold leading-[1.2] text-foreground md:text-[24px]">{frageH2(anlage)}</h2>
           )}
-          {/* Kurze, belegte Antwort gleich unter der Frage (RN19): nur der Nachweis aus den Daten, kein eigenes Urteil. */}
-          <p className={`${frageH2(anlage) ? "mt-2" : "mt-4"} max-w-2xl text-[17px] leading-[1.5] text-foreground`}>
-            {antwortSatz(anlage)}
+          {/* Kurze, belegte Antwort gleich unter der Frage (RN19): was die Anlage ist und der Nachweis aus den Daten, kein eigenes Urteil
+              (SEO117 Runde 8: erster Satz mit Art, Anbieter, Kosten und Nachweis, kurzAntwort in anlageSeo.ts). */}
+          <p className={`${frageH2(anlage) ? "mt-2" : "mt-4"} max-w-2xl text-[17px] leading-[1.5] text-foreground`} data-testid="anlage-antwort">
+            {kurzAntwort(anlage)}
           </p>
           {/* SEO117 Runde 6: Wörter, mit denen Leser suchen, als Satz aus den Daten (anlageZusatz in anlageSeo.ts). */}
           {zusatz && (
@@ -225,6 +229,20 @@ const AnlageDetail = () => {
                 </span>
               ))}
               {zusatz.geschwister.length > 0 ? "." : ""}
+            </p>
+          )}
+          {/* SEO117 Runde 8: wo kaufbar (Zahl aus anlagenKaufbar.ts), Sparplan mit Beleg, Platz 1 des passenden Vergleichs (kaufKurz). */}
+          {kaufSatz && (
+            <p className="mt-3 max-w-2xl text-[16px] leading-[1.5] text-foreground" data-testid="anlage-kauf-kurz">
+              {faqTeile(kaufSatz).map((t, i) =>
+                t.to ? (
+                  <Link key={i} to={t.to} className="font-semibold text-primary hover:underline">
+                    {t.text}
+                  </Link>
+                ) : (
+                  <span key={i}>{t.text}</span>
+                ),
+              )}
             </p>
           )}
           {hatEigenenBeitrag(anlage) && (

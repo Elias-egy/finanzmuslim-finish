@@ -40,7 +40,7 @@ export const PFAD = "/blog/auto-kaufen-ohne-zinsen";
 const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "05.09.2026", iso: "2026-09-05T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const RECHTSHINWEIS =
   "Angaben zum Anbietermarkt beziehen sich auf den Stand Ende 2025.";
 const TABELLE_KLASSE =
@@ -558,6 +558,10 @@ const AutoKaufenOhneZinsen = () => (
             {depotOhneZinsen} von {depotAnzahl} Depots nutzt du ohne Zinsen auf dem Guthaben.
           </p>
           <p>Brauchst du das Geld in den nächsten ein, zwei Jahren, liegt es auf einem Girokonto ohne Zinsen sicher. Hast du mehr Zeit, kann es im Depot arbeiten.</p>
+          {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
+          <p>
+            Was ein Girokonto ohne Zinsen ausmacht: <TL to="/blog/girokonto-ohne-zinsen">{beitragName("/blog/girokonto-ohne-zinsen")}</TL>.
+          </p>
           <p>Praktisch gehen die meisten diese Wege, in dieser Reihenfolge:</p>
           <ol>
             <li>Ein günstigeres Auto bar kaufen. Das ist der Weg ohne Kleingedrucktes.</li>

@@ -51,7 +51,7 @@ const PFAD = "/blog/halal-gold-kaufen";
 const URL_VOLL = `${SITE}${PFAD}`;
 const EDELMETALLE = "/vergleich/edelmetalle";
 const VEROEFFENTLICHT = { text: "16.08.2026", iso: "2026-08-16T09:00:00+02:00" };
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" }; // SEO117 Runde 3
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" }; // SEO117 Runde 3, Runde 8
 const TABELLE_KLASSE =
   "[&_tbody_th]:font-medium [&_tbody_th]:text-[hsl(var(--blog-dunkel))] dark:[&_tbody_th]:text-foreground [&_figcaption]:mt-3 [&_figcaption]:text-[16px] [&_figcaption]:leading-6 [&_figcaption]:text-[hsl(var(--blog-text))]";
 
@@ -994,6 +994,10 @@ const HalalGoldKaufen = () => (
           <p>Kosten und Größe kommen vom Anbieter, die Depots aus meiner Prüfung je Depot. Wie die Depots für Gold geordnet sind, steht im Vergleich.</p>
           <p>
             Dort liegt {NR_EINS.name} vorn{NR_EINS_RM ? ", und du kaufst dort den Gold-ETC der Royal Mint" : ""}. Alle Depots findest du unter <TL to={EDELMETALLE}>{ANKER_VERGLEICH[EDELMETALLE]}</TL>.
+          </p>
+          {/* SEO117 Runde 8: „gold kaufen österreich“ 2.900 (Semrush AT). Wer in Österreich wohnt, braucht die Liste für Österreich; Linktext wie in BeschreibungLand.tsx. */}
+          <p>
+            Wohnst du in Österreich, gilt der <TL to="/at/vergleich/edelmetalle">Gold-Vergleich für Österreich</TL>.
           </p>
           <p>
             Mehr zu den Anlagen steht in <TL to="/blog/halal-etf">{beitragName("/blog/halal-etf")}</TL>.

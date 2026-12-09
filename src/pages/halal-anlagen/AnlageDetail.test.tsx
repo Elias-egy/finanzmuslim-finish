@@ -188,12 +188,12 @@ describe("Anlage-Detailseite, Finanzfluss-Niveau (SEO92)", () => {
     const fragen = faq.map((f) => f.name);
     expect(fragen).toContain("Schüttet iShares MSCI World Islamic aus?");
     expect(fragen).toContain("Wie hoch ist das Fondsvolumen von iShares MSCI World Islamic?");
-    expect(fragen).toContain("Wo gibt es einen Sparplan auf iShares MSCI World Islamic?");
+    expect(fragen).toContain("Wo gibt es einen Sparplan auf den iShares MSCI World Islamic UCITS ETF?");
     expect(fragen).toContain("Welche ISIN und WKN hat iShares MSCI World Islamic?");
     const antwort = (frage: string) => faq.find((f) => f.name === frage)!.acceptedAnswer.text;
     expect(antwort("Schüttet iShares MSCI World Islamic aus?")).toBe("Ja, ausschüttend, halbjährlich. Gewinne werden dir aufs Konto ausgezahlt.");
     expect(antwort("Wie hoch ist das Fondsvolumen von iShares MSCI World Islamic?")).toBe("Das Fondsvolumen beträgt 1.577 Mio. € (justETF, 30.10.2026).");
-    expect(antwort("Wo gibt es einen Sparplan auf iShares MSCI World Islamic?")).toContain("DKB, Santander");
+    expect(antwort("Wo gibt es einen Sparplan auf den iShares MSCI World Islamic UCITS ETF?")).toContain("DKB, Santander");
     expect(antwort("Welche ISIN und WKN hat iShares MSCI World Islamic?")).toBe("Die ISIN lautet IE00B27YCN58, die WKN A0NA46.");
     for (const f of faq) expect(container.textContent).toContain(f.acceptedAnswer.text);
   });
@@ -209,6 +209,32 @@ describe("Anlage-Detailseite, Finanzfluss-Niveau (SEO92)", () => {
     zeige("bitcoin");
     const q = (schema().find((k) => k["@type"] === "FAQPage").mainEntity as { name: string }[]).map((f) => f.name);
     expect(q.some((n) => /Schüttet|Fondsvolumen|Sparplan/.test(n))).toBe(false);
+  });
+
+  it("SEO117 Runde 8: Antwort mit Art, Kosten und Nachweis, darunter Kaufen mit Zahl und Platz 1 als Link auf den passenden Vergleich", () => {
+    const faelle: [string, string, RegExp][] = [
+      [WORLD, "/vergleich/depot", /^Für den iShares MSCI World Islamic UCITS ETF, einen Aktien-ETF von iShares mit 0,30 % laufenden Kosten im Jahr, haben wir diesen Nachweis gefunden: /],
+      ["wisdomtree-physical-gold", "/vergleich/edelmetalle", /^Für den WisdomTree Physical Gold, einen Gold-ETC von WisdomTree mit 0,39 % laufenden Kosten im Jahr, haben wir diesen Nachweis gefunden: Prüfbericht 2026, Al-Qalam\./],
+      ["xtrackers-ii-salam-usd-global-aggregate-sukuk", "/vergleich/depot", /^Für den Xtrackers II Salam USD Global Aggregate Sukuk, einen Sukuk-ETF von Xtrackers .* weder Zertifikat noch Fatwa gefunden\. Eine Stelle, die den Fonds eingestuft hat, haben wir nicht gefunden\./],
+      ["chainlink", "/vergleich/krypto", /^Für Chainlink, eine Kryptowährung, haben wir diesen Nachweis gefunden: .* Bedingung/],
+    ];
+    for (const [slug, pfad, antwort] of faelle) {
+      const { container, unmount } = zeige(slug);
+      const a = container.querySelector('[data-testid="anlage-antwort"]')!;
+      expect(a.textContent, slug).toMatch(antwort);
+      const kauf = container.querySelector('[data-testid="anlage-kauf-kurz"]')!;
+      expect(kauf.textContent, slug).toContain("Platz 1 in unserem ");
+      expect(kauf.textContent, slug).not.toContain("](");
+      expect(kauf.querySelector(`a[href="${pfad}"]`), slug).not.toBeNull();
+      // Reihenfolge im Kopf: H1, Antwort, Kaufen, danach erst die ISIN
+      const kopf = container.querySelector("section")!.textContent ?? "";
+      expect(kopf.indexOf(a.textContent!), slug).toBeLessThan(kopf.indexOf(kauf.textContent!));
+      unmount();
+    }
+    const w = zeige(WORLD);
+    expect(w.container.querySelector('[data-testid="anlage-kauf-kurz"]')!.textContent).toMatch(/^Kaufen kannst du den iShares MSCI World Islamic UCITS ETF bei \d+ Depots, einen Sparplan darauf gibt es bei DKB\./);
+    expect(w.container.textContent).toContain("Was ist der iShares MSCI World Islamic UCITS ETF?");
+    expect(w.container.textContent).toContain("Wo kann ich den iShares MSCI World Islamic UCITS ETF kaufen?");
   });
 
   it("keine Gedankenstriche und keine Doppelpunkte in den neuen Überschriften", () => {

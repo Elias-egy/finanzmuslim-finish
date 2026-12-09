@@ -117,10 +117,14 @@ const bewertung = [
  * DACH1 Prüfung 2 (S-8, S-9): In Österreich zählt im Edelmetall-Vergleich nur Gold, und „Dispo“ heißt dort Überziehung.
  * Kacheltexte, die im Land anders lauten, nach Name der Kachel.
  */
+/* SEO117 Runde 8: Nebenwörter der österreichischen Suche im Kacheltext (Semrush AT, sichtbarkeit-landkarte 1d): „broker vergleich österreich“ 590,
+   „etf sparplan österreich“ 170, „gold kaufen österreich“ 2.900, „girokonto österreich“ 140. Kachelname bleibt (Linkplan SEO106). */
 const DESC_LAND: Partial<Record<Land, Record<string, string>>> = {
   at: {
-    "Edelmetalle kaufen im Depot": "Finde das Depot, in dem du Gold zinsfrei kaufst.",
-    "Halal Girokonto Vergleich": "Finde das Konto ohne Zins, ohne Überziehung und mit Karte ohne Kredit.",
+    "Halal Depot Vergleich": "Broker-Vergleich für Österreich: finde das Depot, bei dem du zinsfrei in Halal-Anlagen investierst.",
+    "ETF Sparplan Vergleich": "ETF-Sparplan in Österreich: jeden Monat automatisch in Halal-ETFs anlegen, ohne Kosten für den Sparplan.",
+    "Edelmetalle kaufen im Depot": "Finde das Depot, in dem du in Österreich Gold zinsfrei kaufst.",
+    "Halal Girokonto Vergleich": "Finde das Girokonto in Österreich ohne Zins, ohne Überziehung und mit Karte ohne Kredit.",
   },
 };
 

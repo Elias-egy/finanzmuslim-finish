@@ -64,7 +64,9 @@ describe("Vergleiche zitierbar (SEO115 U1, M10 bis M12)", () => {
     ] as const) {
       const d = datum(pfad, Seite);
       expect(d.length, pfad).toBeGreaterThan(0);
-      for (const x of d) expect(x, pfad).toBe("8. Dezember 2026");
+      // SEO117 Runde 8: Depot und ETF-Sparplan bekamen am 9. Dezember 2026 neue Karten unter „Mehr dazu im Blog“.
+      const soll = pfad === "/vergleich/depot" || pfad === "/vergleich/etf-sparplan" ? "9. Dezember 2026" : "8. Dezember 2026";
+      for (const x of d) expect(x, pfad).toBe(soll);
     }
     for (const [pfad, Seite] of [["/vergleich/steuersoftware", VergleichSteuersoftware]] as const) {
       const d = datum(pfad, Seite);

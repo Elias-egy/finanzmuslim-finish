@@ -70,7 +70,7 @@ const URL_VOLL = `${SITE}${PFAD}`;
 const DEPOT = "/vergleich/depot";
 const VEROEFFENTLICHT = { text: "04.12.2026", iso: "2026-12-04T09:00:00+01:00" };
 /** SEO117 Runde 3: neue Zeilen, Raten-Tabelle und Fragen, darum neues Datum. Die Kosten der Anlagen stammen weiter vom 07.12.2026 (KOSTEN_STAND). */
-const AKTUALISIERT = { text: "08.12.2026", iso: "2026-12-08T09:00:00+01:00" };
+const AKTUALISIERT = { text: "09.12.2026", iso: "2026-12-09T09:00:00+01:00" };
 const KOSTEN_STAND = "07.12.2026";
 const RECHTSHINWEIS =
   "Zahlen und Reihenfolge stammen aus unseren Vergleichen.";
@@ -524,6 +524,10 @@ const HalalInvestieren = () => (
             {/* SEO117 R4: Nebenwort „halal investieren deutschland“ (30), Zahl aus dem Depot-Vergleich (Depots in Deutschland). */}
             Ein Depot ist dein Konto für Wertpapiere. Zum halal Investieren in Deutschland kannst du {depotOhneZinsen} der {depotAnzahl} Depots aus unserem Vergleich ohne Zinsen nutzen.
           </p>
+          {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
+          <p>
+            Zum Nachlesen, Schritt für Schritt: <TL to="/blog/depot-eroeffnen">{beitragName("/blog/depot-eroeffnen")}</TL>.
+          </p>
         </Fliesstext>
         <H3 id={H.s2.id}>{H.s2.text}</H3>
         <Fliesstext>
@@ -553,6 +557,10 @@ const HalalInvestieren = () => (
               K-Korr4 (Prüfung 5, M1): Elias' freigegebener Wortlaut statt „Welches Depot … siehst du im …“ (Nie: CTA „Welches Depot hat deine Halal ETFs ohne Zinsen?“, SEO28). */}
           <p>
             Das beste Depot, um als Muslim langfristig ein gutes Portfolio aufzubauen, findest du im <TL to="/vergleich/etf-sparplan">{ANKER_VERGLEICH["/vergleich/etf-sparplan"]}</TL>.
+          </p>
+          {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
+          <p>
+            Für dein Kind läuft der Sparplan in einem eigenen Depot auf seinen Namen: <TL to="/blog/kinderdepot">{beitragName("/blog/kinderdepot")}</TL>.
           </p>
         </Fliesstext>
         {/* M7: Elias' eigenes App-Bild von Scalable mit „Jetzt einrichten Sparplan“ (zeigt den iShares Sukuk ETF). */}
@@ -678,6 +686,11 @@ const HalalInvestieren = () => (
           </p>
           <p>
             Alle Depots nebeneinander siehst du unter <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
+          </p>
+          {/* SEO117 Runde 8 (interne Links): Kontextlink auf eine schwach verlinkte Geldseite, Linktext = Name aus dem Register (beitragName). */}
+          <p>
+            Du bist schon bei Trade Republic? Welche Depots mehr Halal ETFs haben, steht unter{" "}
+            <TL to="/blog/trade-republic-alternative">{beitragName("/blog/trade-republic-alternative")}</TL>.
           </p>
         </Fliesstext>
       </section>
