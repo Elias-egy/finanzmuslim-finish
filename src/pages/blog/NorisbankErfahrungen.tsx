@@ -26,7 +26,7 @@ import { TITEL as GIROKONTO_OHNE_ZINSEN_TITEL } from "@/pages/wissen/GirokontoOh
 import { ANKER_GIRO, GIRO, GIRO_LOGOS, KT_ID, MATCH_ZIEL_KONTO, daten, geld, giroAnzahl, giroReihe, istNull, noteVon, platzVon, w } from "./bankDaten";
 import { OHNE_ZINS_UND_DISPO, zeilenGegen } from "./bankZeilen";
 import { TITLE_TAG as KT_SEITE_ANKER } from "./KtBankHalal";
-import { GELEHRTER_QUELLE, type QuellenEintrag, quellenVon } from "@/data/beitragQuellen";
+import { type QuellenEintrag, quellenVon } from "@/data/beitragQuellen";
 
 /**
  * /blog/norisbank-erfahrungen (SEO107 Nacht, Bau-Helfer N1, 06.12.2026), Zeile N04 der Bauliste, Art „Anbieter-Beitrag: Erfahrungen“ (05-system.md 3.3).
@@ -137,14 +137,8 @@ export const FOTOS: Record<"startseite" | "app" | "girokonto", EintragFoto> = {
  * Quellen unten: das Register in beitragQuellen.ts ohne Trustpilot (Elias SEO118-07: „Trustpilot raus“), dazu die Quellen dieser Runde, sofern das Register
  * sie noch nicht führt (die Liste für beitragQuellen.ts steht im Bericht data/seo/seo118/runde14a.md).
  */
-const LOKALE_QUELLEN: QuellenEintrag[] = [
-  { aussage: "Kontoführung 0 € ohne Mindestgeldeingang für Neukunden ab 01.12.2026, für Bestandskunden ab 01.01.2027", quelle: "Pressemitteilung der Norisbank vom 01.12.2026", url: NB_QUELLEN.presse, stand: STAND },
-  { aussage: "Note der Norisbank bei Bankingcheck aus 880 Kundenbewertungen", quelle: "Bankingcheck-Seite der Norisbank", url: NB_QUELLEN.bankingcheck, stand: STAND },
-  { aussage: "Bewertung der App norisbank bei Google Play", quelle: "Google-Play-Seite der App norisbank", url: NB_QUELLEN.googlePlay, stand: STAND },
-  { aussage: "Urteil zum Girokonto bei einer normalen Bank, wenn es keine echte Alternative gibt", quelle: GELEHRTER_QUELLE },
-];
 const REGISTER = quellenVon("norisbank-erfahrungen").filter((q) => !/trustpilot/i.test(`${q.url ?? ""} ${q.quelle}`));
-const QUELLEN_LISTE: QuellenEintrag[] = [...REGISTER, ...LOKALE_QUELLEN.filter((l) => !REGISTER.some((r) => (l.url && r.url === l.url) || r.aussage === l.aussage))];
+const QUELLEN_LISTE: QuellenEintrag[] = REGISTER;
 
 export const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },

@@ -145,14 +145,8 @@ export const FOTOS: Record<"startseite" | "vorteile" | "girokonto", EintragFoto>
 const KT_APP_BILDER = KONTO_APP_BILDER["kt-bank"] ?? [];
 
 /** Quellen unten: das Register in beitragQuellen.ts ohne Trustpilot (Elias SEO118-07), dazu die Quellen dieser Runde, sofern das Register sie noch nicht führt. */
-const LOKALE_QUELLEN: QuellenEintrag[] = [
-  { aussage: "Geld auf das KT Girokonto kommt nur per Überweisung von einem anderen Konto", quelle: "Fragen zum GiroKonto der KT Bank AG", url: KT_QUELLEN.faqGirokonto, stand: STAND },
-  { aussage: "Note der KT Bank bei Bankingcheck aus 24 Kundenbewertungen", quelle: "Bankingcheck-Seite der KT Bank", url: KT_QUELLEN.bankingcheck, stand: STAND },
-  { aussage: "Bewertung der App KT Bank Mobile Banking bei Google Play", quelle: "Google-Play-Seite der App KT Bank Mobile Banking", url: KT_QUELLEN.googlePlay, stand: STAND },
-  { aussage: "Note 2,7 und Platz 13 im Vergleich kostenloser Girokonten ohne Mindesteingang", quelle: "Girokonto-Vergleich ohne Mindesteingang von Finanzfluss", url: KT_QUELLEN.finanzfluss, stand: "01.12.2026" },
-];
 const REGISTER = quellenVon("kt-bank-erfahrungen").filter((q) => !/trustpilot/i.test(`${q.url ?? ""} ${q.quelle}`));
-const QUELLEN_LISTE: QuellenEintrag[] = [...REGISTER, ...LOKALE_QUELLEN.filter((l) => !REGISTER.some((r) => (l.url && r.url === l.url) || r.aussage === l.aussage))];
+const QUELLEN_LISTE: QuellenEintrag[] = REGISTER;
 
 export const H = {
   kurz: { id: "kurz-gesagt", text: "Kurz gesagt" },

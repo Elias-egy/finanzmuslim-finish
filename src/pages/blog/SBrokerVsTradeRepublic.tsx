@@ -13,7 +13,13 @@ import {
   faqSchema,
   topDrei,
   type Frage,
+  Quellen,
+  quellenZitate,
 } from "@/components/blog/bausteine2";
+import { quellenVon } from "@/data/beitragQuellen";
+
+/** SEO118 Runde 14: Quellen am Ende (SEO115-11), Liste in beitragQuellen.ts. */
+const QUELLEN_LISTE = quellenVon("s-broker-vs-trade-republic");
 import {
   Base44Aufruf,
   Base44AufrufRechts,
@@ -302,6 +308,7 @@ const EINTRAEGE: InhaltEintrag[] = [
   { id: "was-passt", titel: "Welches Depot passt?" },
   { id: "fazit", titel: "Mein Fazit" },
   { id: "haeufige-fragen", titel: "Häufige Fragen" },
+  { id: "quellen-liste", titel: "Quellen" },
 ];
 
 const FRAGEN: Frage[] = [
@@ -387,6 +394,7 @@ const graph = () => ({
       dateModified: AKTUALISIERT.iso,
       inLanguage: "de",
       image: SM_FOTO_DA ? `${SITE}/og/blog--s-broker-vs-trade-republic.jpg` : `${SITE}${TITELBILD_F_JPG}`,
+      citation: quellenZitate(QUELLEN_LISTE),
     },
     faqSchema(FRAGEN, URL_VOLL),
     brotkrumenSchema({ rubrik: RUBRIK.rubrik, rubrikZiel: RUBRIK.ziel, titel: H1_TITEL, url: URL_VOLL }),
@@ -838,6 +846,7 @@ const SBrokerVsTradeRepublic = () => (
         <H2 id="haeufige-fragen">Häufige Fragen</H2>
         <FragenOffen fragen={FRAGEN} />
       </section>
+      <Quellen eintraege={QUELLEN_LISTE} />
     </Base44Seite>
   </main>
 );
