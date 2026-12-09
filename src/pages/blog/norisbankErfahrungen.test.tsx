@@ -272,12 +272,12 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
   });
 
   // Auftrag R14: Pressemitteilung 01.12.2026 „Ab dem 1. Dezember 2026 entfällt für Neukunden das Kontoführungsentgelt … Ab dem 1. Januar 2027 profitieren auch Bestandskunden.“
-  it("kostenlos: Neukunden seit 01.12.2026, Bestandskunden ab 01.01.2027, Pressemitteilung und Preisaushang verlinkt, ab 18, kein Bonus", () => {
+  it("kostenlos für jeden (Elias SEO118-08), Bestandskunden ab 01.01.2027 als Zusatz, Pressemitteilung und Preisaushang verlinkt, ab 18, kein Bonus", () => {
     const c = zeige();
     const satz = (id: string) => nb(c.querySelector(`h3#${id}`)!.nextElementSibling!.textContent);
     const k = satz("ist-die-norisbank-wirklich-kostenlos");
-    expect(k.startsWith("Ja, das Top-Girokonto kostet 0 € Kontoführung, ohne Bedingung. Für Neukunden gilt das seit dem 1. Dezember 2026, für Bestandskunden ab dem 1. Januar 2027.")).toBe(true);
-    expect(nb(abschnitt(c, H.kurz.id).textContent)).toContain("Ohne Bedingung gilt das für Neukunden seit dem 1. Dezember 2026, für Bestandskunden ab dem 1. Januar 2027.");
+    expect(k.startsWith("Ja, das Top-Girokonto kostet für jeden 0 € Kontoführung, ohne Bedingung. Wer schon Kunde ist, zahlt ab dem 1. Januar 2027 ebenfalls nichts.")).toBe(true);
+    expect(nb(abschnitt(c, H.kurz.id).textContent)).toContain("für jeden und ohne Bedingung. Wer schon Kunde ist, zahlt ab dem 1. Januar 2027 ebenfalls nichts.");
     expect(satz("muss-geld-eingehen").startsWith("Nein, die Kontoführung kostet auch ohne Mindestgeldeingang 0 €.")).toBe(true);
     expect(satz("tagesgeld-angebot")).toContain("gehört zum Top-Zinskonto, einem eigenen Konto");
     expect(c.querySelector(`a[href="${NB_QUELLEN.presse}"]`)).not.toBeNull();
@@ -285,8 +285,8 @@ describe("/blog/norisbank-erfahrungen (NorisbankErfahrungen)", () => {
     const beitrag = nb(text(c).textContent);
     expect(beitrag).toContain("ab 18 Jahren");
     expect(beitrag).not.toMatch(/Prämie von|Bonus von|Mindestaltersgrenze/);
-    // nirgends „für jeden seit dem 1. Dezember“ ohne die Bestandskunden
-    expect(beitrag).not.toMatch(/seit dem 1\. Dezember 2026 für jeden/);
+    // Elias SEO118-08: Hauptaussage „für jeden“, kein „für Neukunden“
+    expect(beitrag).not.toMatch(/für Neukunden seit/);
   });
 
   it("Zinsen, Eröffnen, Sicherheit: Zins mit dem Satz des Vergleichs, Eröffnung nach den Daten, Einlagensicherung nach der Bank", () => {

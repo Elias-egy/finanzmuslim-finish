@@ -37,7 +37,7 @@ import { GELEHRTER_QUELLE, type QuellenEintrag, quellenVon } from "@/data/beitra
  * „lieber schon mit den anderen Redaktionen gehen“, „noch mehr Muslimenkontext“, „Es kommt ganz gut an, wenn du Screenshots hast“.
  * Darum: Trustpilot und Kritische Anleger ganz raus; die Tabelle nennt je Quelle Note, Grundlage und Stand, ganz oben unsere eigene Note aus dem
  * Girokonto-Vergleich (`noteVon`); Finanztip hat keine Gesamtnote und steht deshalb nur im Text. Echte Bildschirmfotos aus Elias' Chrome (09.12.2026) unter
- * public/blog/norisbank/. Neukunden und Bestandskunden genau nach der Pressemitteilung vom 01.12.2026. Kein „laut“ (memory kein-laut-anbieter), die Quelle steckt im Link.
+ * public/blog/norisbank/. Kostenlos für jeden (Elias SEO118-08: „lass es auch für jeden“), Bestandskunden ab 01.01.2027 als kurzer Zusatz nach der Pressemitteilung vom 01.12.2026. Kein „laut“ (memory kein-laut-anbieter), die Quelle steckt im Link.
  * Nie „getestet“, nie „meine Erfahrung“: Ob Elias ein Konto hat, steht hier nicht (memory sag-was-elias-hat-nie-was-nicht).
  * Belege der Zahlen: Vault data/seo/seo118/r14a/belege.md.
  */
@@ -365,7 +365,7 @@ const NorisbankErfahrungen = () => (
             </li>
             <li>
               <strong>Kosten:</strong> Das Top-Girokonto kostet {KONTO_PREIS} im Monat
-              {OHNE_BEDINGUNG ? ". Ohne Bedingung gilt das für Neukunden seit dem 1. Dezember 2026, für Bestandskunden ab dem 1. Januar 2027" : ""}.
+              {OHNE_BEDINGUNG ? ", für jeden und ohne Bedingung. Wer schon Kunde ist, zahlt ab dem 1. Januar 2027 ebenfalls nichts" : ""}.
             </li>
             <li>
               <strong>Zinsen:</strong> Auf dem Girokonto gibt es keine. Das Tagesgeld, das automatisch dazukommt, lässt du leer.
@@ -544,7 +544,7 @@ const NorisbankErfahrungen = () => (
             <H3 id={H.kostenlos.id}>{H.kostenlos.text}</H3>
             <Fliesstext>
               <p>
-                Ja, das Top-Girokonto kostet 0 € Kontoführung, ohne Bedingung. Für Neukunden gilt das seit dem 1. Dezember 2026, für Bestandskunden ab dem 1. Januar 2027. So steht es in der{" "}
+                Ja, das Top-Girokonto kostet für jeden 0 € Kontoführung, ohne Bedingung. Wer schon Kunde ist, zahlt ab dem 1. Januar 2027 ebenfalls nichts. So steht es in der{" "}
                 {extern(NB_QUELLEN.presse, "Pressemitteilung der Norisbank")} vom 1. Dezember 2026.
               </p>
               <p>
