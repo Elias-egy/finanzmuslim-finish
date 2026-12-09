@@ -37,15 +37,18 @@ describe("/blog/spenden-im-islam", () => {
     expect(`${TITEL} ${TITLE_TAG} ${META}`).not.toMatch(/einfach erklärt|\bBeleg/i);
   });
 
-  it("Antwort zuerst: Hauptwort vorn, Sadaqa und 2,5 Prozent, unter 300 Zeichen, ohne Link", () => {
+  it("Hook (SEO118-09), dann die Antwort mit Hauptwort, Sadaqa und 2,5 Prozent, unter 300 Zeichen, ohne Link", () => {
     const c = zeige();
+    // SEO118-09: Hook zuerst
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toBe("Viele Muslime wollen spenden und fragen sich, wie viel sie geben sollen. Hier siehst du den Unterschied zwischen Zakat und Sadaqa.");
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
     expect(erste.startsWith("Spenden im Islam")).toBe(true);
     expect(erste.length).toBeLessThan(300);
     expect(erste).toContain("Sadaqa");
     expect(erste).toContain("2,5 Prozent");
     expect(c.querySelector("p[data-antwort-zuerst] a")).toBeNull();
-    expect(c.querySelector('[data-vorlage="beitragstext"] p')).toBe(c.querySelector("p[data-antwort-zuerst]"));
+    expect(c.querySelector('[data-vorlage="beitragstext"] p')).toBe(c.querySelector("p[data-hook]"));
+    expect(c.querySelector("p[data-hook]")!.nextElementSibling).toBe(c.querySelector("p[data-antwort-zuerst]"));
   });
 
   it("Daten: jede fest geschriebene Aussage wird von den Daten getragen", () => {
