@@ -125,7 +125,7 @@ describe("Blog-Register", () => {
     "ist-leasing-haram": "9. Dezember 2026",
     "kreditkarte-halal": "9. Dezember 2026",
     "maysir": "9. Dezember 2026",
-    "ratenzahlung-haram": "8. Dezember 2026",
+    "ratenzahlung-haram": "9. Dezember 2026",
     "sind-aktien-halal": "9. Dezember 2026",
     "sukuk": "9. Dezember 2026",
     "trading-forex-cfd": "9. Dezember 2026",
