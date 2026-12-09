@@ -46,7 +46,10 @@ describe("/blog/nisab", () => {
   it("Antwort zuerst: Hauptwort vorn, beide Grenzen in Euro aus nisab.json, Money Page im ersten Drittel", () => {
     const c = zeige();
     pruefeAntwortZuerst(c, { hauptwort: "Nisab 2026", namen: ["Silber"], moneyPage: "/vergleich/depot" });
+    // SEO118-09: Hook zuerst, Antwort ohne „Hauptwort“-Vorsatz
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toBe("Viele Muslime fragen sich, ob ihr Vermögen schon über der Grenze für Zakat liegt. Hier siehst du den aktuellen Nisab in Euro, nach Silber und nach Gold.");
     const erste = nb(c.querySelector("p[data-antwort-zuerst]")!.textContent);
+    expect(erste).toMatch(/^Die Grenze für Zakat, der Nisab 2026, liegt nach Silber bei/);
     expect(erste).toContain(eur(nisabEuro("silber")));
     expect(erste).toContain(eur(nisabEuro("gold")));
     expect(erste).toContain("Zakat");
