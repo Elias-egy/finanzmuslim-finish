@@ -51,7 +51,7 @@ describe("/blog/maysir", () => {
     const c = zeige();
     // SEO118-09: erst die Hook (Pain Point), dann die Antwort; „Sportwetten haram?“ steht als H1-Wort, die Antwort sagt es als Satz nach den Gelehrten
     pruefeAntwortZuerst(c, { hauptwort: "Sportwetten", namen: ["Maysir"], moneyPage: "/vergleich/depot" });
-    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toMatch(/^Viele Muslime wissen nicht, ob Lotto, Sportwetten oder ein Aktienkauf schon als Glücksspiel zählen\. Hier siehst du/);
+    expect(nb(c.querySelector("p[data-hook]")!.textContent)).toMatch(/^Viele Muslime wissen nicht, ob Sportwetten oder ein Aktienkauf schon als Glücksspiel zählen\. Hier siehst du/);
     expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toMatch(/^Sportwetten sind nach den Gelehrten haram: /);
     expect(nb(c.querySelector("p[data-antwort-zuerst]")!.textContent)).toContain(`${depotAnzahl} Depots`);
   });

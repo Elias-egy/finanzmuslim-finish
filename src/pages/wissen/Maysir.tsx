@@ -305,7 +305,7 @@ const Maysir = () => (
       {/* Hook (Elias SEO118-09), dann Antwort zuerst: Hauptwort im Satz, Name und Zahl, unter 300 Zeichen. */}
       <Fliesstext>
         <p data-hook="">
-          Viele Muslime wissen nicht, ob Lotto, Sportwetten oder ein Aktienkauf schon als Glücksspiel zählen. Hier siehst du, welche Fälle Maysir sind und welche nicht.
+          Viele Muslime wissen nicht, ob Sportwetten oder ein Aktienkauf schon als Glücksspiel zählen. Hier siehst du, welche Fälle Maysir sind und welche nicht.
         </p>
         <p data-antwort-zuerst="">
           Sportwetten sind nach den Gelehrten haram: Wetten zählen als Glücksspiel, auf Arabisch Maysir, und der Islam lehnt es kategorisch ab. Wer lieber anlegt als wettet, vergleicht {depotAnzahl} Depots.
