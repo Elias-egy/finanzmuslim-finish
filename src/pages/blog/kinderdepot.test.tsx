@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import Kinderdepot, { BGB_1642, DATEN_AUSSAGEN, GRUNDFREIBETRAG, KINDERDEPOTS, META, MIT_KINDERDEPOT, SCHLUSS_GRUND, TITEL, TITLE_TAG } from "./Kinderdepot";
+import Kinderdepot, { BGB_1626, BGB_1642, BMF_FRUEHSTART, DATEN_AUSSAGEN, GRUNDFREIBETRAG, KINDERDEPOTS, META, MIT_KINDERDEPOT, SCHLUSS_GRUND, TITEL, TITLE_TAG } from "./Kinderdepot";
 import { nbsp, pruefeBilderUndLinks, pruefeText } from "./musterPruefung";
 import { DEPOT_HALAL_SATZ, depotAnzahl, depotReihe } from "@/data/depotRatgeber";
 import { FLATEX_RISIKO, FLATEX_SPARPLAN_KOSTEN, FLATEX_VERWAHR } from "@/data/flatexHinweise";
@@ -75,8 +75,9 @@ describe("/blog/kinderdepot", () => {
       "Kurz gesagt: Kinderdepot",
       "Was ist ein Kinderdepot?",
       "Kinderdepot als Muslim: Worauf achtest du?",
+      "Frühstart-Rente: Ist sie halal?",
       "Wie eröffnest du ein Kinderdepot?",
-      "Welche ETFs für ein Kinderdepot?",
+      "ETF Sparplan für Kinder: Welche Halal ETFs?",
       "Kinderdepot oder eigenes Depot?",
       "Welche Steuern gelten beim Kinderdepot?",
       "Was passiert mit dem Kinderdepot, wenn dein Kind 18 wird?",
@@ -90,7 +91,17 @@ describe("/blog/kinderdepot", () => {
     expect(t).toContain("1.000 € Kapitalerträge im Jahr ohne Steuer");
     expect(t).toContain(DEPOT_HALAL_SATZ);
     expect(t).toContain("Junior Depot");
-    expect(t).not.toMatch(/Frühstart/);
+    // GS1 Nr. 9: Gesetz seit 16.10.2026 beschlossen (BMF), Abschnitt zur Frühstart-Rente mit Gelehrten-Aussage nur zugeschrieben (IIFA 60), kein eigenes Urteil.
+    const fr = c.querySelector(`#${"fruehstart-rente-halal"}`)!.closest("section")!;
+    const frT = nbsp(fr.textContent);
+    expect(frT).toContain("am 16. Oktober 2026 beschlossen");
+    expect(frT).toContain("1. Januar 2027");
+    expect(frT).toContain("10 € im Monat");
+    expect(frT).toContain("Ein bestehendes Kinderdepot kann die Zahlung nicht aufnehmen");
+    expect(frT).toContain("Internationale Islamische Fiqh-Akademie nennt verzinste Anleihen");
+    expect(frT).not.toMatch(/ist halal|ist haram|ist erlaubt|ist verboten/);
+    expect(fr.querySelector(`a[href="${BMF_FRUEHSTART}"]`)).not.toBeNull();
+    expect(fr.querySelector('a[href="/blog/altersvorsorge-halal"]')).not.toBeNull();
     expect(c.querySelector('a[href="/blog/depot-eroeffnen"]')!.textContent).toBe(beitragName("/blog/depot-eroeffnen"));
   });
 
@@ -144,6 +155,11 @@ describe("/blog/kinderdepot", () => {
     expect(geld).toContain("Grundsätzen einer wirtschaftlichen Vermögensverwaltung");
     expect(geld).not.toMatch(/Kinderdepot/);
     expect(c.querySelector(`a[href="${BGB_1642}"]`)!.textContent).toBe("§ 1642 BGB");
+    expect(c.querySelector(`a[href="${BGB_1626}"]`)!.textContent).toBe("§ 1626 BGB");
+    // GS1 Nr. 9: Frage zur Frühstart-Rente, Antwort zuerst; Satz-Aufruf zum Vergleich im ersten Drittel
+    expect(antwort("Bekommt mein Kind die Frühstart-Rente im Kinderdepot?").startsWith("Nein.")).toBe(true);
+    expect(antwort("Wie läuft das Kinderdepot bei Scalable Capital?")).toContain("0 % Zinsen");
+    expect(c.querySelector('[data-vorlage="aufruf-satz"] a')!.getAttribute("href")).toBe("/vergleich/depot");
     // „Ist ein Kinderdepot halal?“ bleibt die eine Halal-Frage.
     expect(h3.filter((h) => /halal/i.test(h.textContent ?? "")).map((h) => h.textContent)).toEqual(["Ist ein Kinderdepot halal?"]);
   });
