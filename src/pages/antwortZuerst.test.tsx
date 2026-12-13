@@ -8,6 +8,7 @@ import VergleichEdelmetalle from "./VergleichEdelmetalle";
 import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
 import IslamischeBankDeutschland from "./blog/IslamischeBankDeutschland";
 import KtBankHalal from "./blog/KtBankHalal";
+import N26Halal from "./blog/N26Halal";
 import TradeRepublicHalal from "./blog/TradeRepublicHalal";
 import TradeRepublicAlternative from "./blog/TradeRepublicAlternative";
 import NorisbankErfahrungen from "./blog/NorisbankErfahrungen";
@@ -125,6 +126,14 @@ const FRAGE_SEITEN: Seite[] = [
     pfad: "/blog/kt-bank-erfahrungen",
     kern: ["KT Bank", "Zins"],
     fragen: ["Ist die KT Bank halal?"],
+  },
+  // GS1 Nr. 5 (13.12.2026): N26 halal, Antwort im ersten Absatz, Frage steht wörtlich als H3 der FAQ.
+  {
+    name: "N26 halal",
+    Seite: N26Halal,
+    pfad: "/blog/n26-halal",
+    kern: ["N26", "Zinsen"],
+    fragen: ["Ist N26 halal?"],
   },
   // SEO107 E3: Erfahrungsseiten der Nacht (Bau-Helfer N1), Frage steht wörtlich als H2.
   {
