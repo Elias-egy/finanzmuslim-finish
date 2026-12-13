@@ -592,8 +592,10 @@ const GirokontoOhneZinsen = () => (
           <p>Diese Konten haben genau einen Zweck, und der steht in ihrem Namen: Geld hinlegen, damit es mehr wird.</p>
           <p>Reicht es nicht, die Zinsen einfach wegzugeben? Nein. Die Zinsen wegzugeben macht den Vertrag, den du unterschrieben hast, nicht in Ordnung.</p>
           <p>Beim Girokonto fallen Zinsen an, ohne dass du sie wolltest. Ein Tagesgeldkonto eröffnest du dagegen genau dafür.</p>
-          {/* SEO117 R1: „sparkonto ohne zinsen“ 70 (Karte girokonto-ohne-zinsen, live 0 Mal). */}
-          <p>Suchst du ein Sparkonto ohne Zinsen, damit dein Geld trotzdem wächst, brauchst du ein Depot, kein weiteres Konto.</p>
+          {/* GS1 Nr. 8 (13.12.2026): „sparkonto ohne zinsen“ (70) und „sparen ohne zinsen“ (20) sind auf /blog/halal-sparen umgezogen (D36), hier nur der Weg dorthin. */}
+          <p>
+            Willst du Geld zur Seite legen, ohne dass es auf einem Konto mit Zinsen liegt, brauchst du kein weiteres Konto: <TL to="/blog/halal-sparen">{beitragName("/blog/halal-sparen")}</TL>.
+          </p>
           <p>
             Legt deine Bank ein Tagesgeld nur mit an, zahl dort nichts ein. Wo du statt Tagesgeld anlegst: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
           </p>

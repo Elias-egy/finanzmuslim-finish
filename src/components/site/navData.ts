@@ -39,6 +39,7 @@ export const navGroups: NavGroup[] = [
         title: "Alltag",
         items: [
           { label: "Girokonto ohne Zinsen", to: "/blog/girokonto-ohne-zinsen" },
+          { label: "Halal sparen", to: "/blog/halal-sparen" },
           { label: "Kreditkarte halal?", to: "/blog/kreditkarte-halal" },
           { label: "Dispo kündigen", to: "/blog/dispo-und-schulden" },
           { label: "Ist Ratenzahlung haram?", to: "/blog/ratenzahlung-haram" },

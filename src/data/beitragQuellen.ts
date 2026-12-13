@@ -194,6 +194,15 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     /* SEO117 R4: H3 „Zahlt meine Bank Zinsen aufs Girokonto?“, Wortlaut der schriftlichen Antworten im Feld hinweis des Girokonto-Vergleichs. */
     { aussage: "Guthabenzinsen aufs Girokonto bei Hamburger Sparkasse und Berliner Volksbank", quelle: "Antworten der Banken an uns", stand: "22.09.2026" },
   ],
+  "halal-sparen": [
+    { aussage: "Urteil des Gelehrten zu Tagesgeld, Festgeld und Sparbuch mit festem Zinssatz", quelle: H },
+    { aussage: "Das Top-Girokonto der Norisbank zahlt keine Guthabenzinsen, Zinsen gibt es auf dem Top-Zinskonto", quelle: "Preis- und Leistungsverzeichnis der Norisbank", url: "https://www.norisbank.de/dam/norisbank/de/shared/pdf/Preis_und_Leistungsverzeichnis.pdf", stand: "05.11.2026" },
+    { aussage: "Zinsen gibt es bei der ING nur auf dem kostenlosen Extra-Konto, nicht auf dem Girokonto", quelle: "Kundenservice zum Girokonto der ING", url: "https://www.ing.de/girokonto/kundenservice/", stand: "20.09.2026" },
+    { aussage: "Bei Trade Republic laufen Zinsen nur nach eigener Aktivierung in der App", quelle: "Seite von Trade Republic zu Zinsen", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
+    { aussage: "KT BeteiligungsKonto: islamrechtlich geprüft und zertifiziert, Anteil am Gewinn, Rendite nicht garantiert, nicht gesetzlich gesichert, ab 200 €", quelle: "Produktseite des KT BeteiligungsKontos der KT Bank", url: "https://www.kt-bank.de/privatkunden/sparen/beteiligungskonto/", stand: "13.12.2026" },
+    { aussage: "Geldmarkt-ETFs bestehen aus sehr kurz laufenden Staatsanleihen oder anderen festverzinslichen Papieren, Zinsen sind im Kurs enthalten", quelle: "Ratgeber zum Tagesgeld-ETF von justETF vom 13.04.2026", url: "https://www.justetf.com/de/academy/tagesgeld-etf.html", stand: "13.12.2026" },
+    { aussage: "Gremien für den iShares USD Sukuk und den iShares MSCI World Islamic", quelle: "Verkaufsprospekt der iShares II plc", url: "https://www.blackrock.com/ch/individual/en/literature/prospectus/ishares-ii-plc-prospectus-en.pdf", stand: "13.12.2026" },
+  ],
   "zinsen-im-islam": [
     { aussage: "Handel ist erlaubt und Zins verboten in Sure 2 Vers 275", quelle: "Koran, Sure 2, Vers 275 auf quran.com", url: "https://quran.com/2/275", stand: "07.12.2026" },
     { aussage: "Aufforderung, übrig gebliebenen Zins aufzugeben, in Vers 278", quelle: "Koran, Sure 2, Vers 278 auf quran.com", url: "https://quran.com/2/278", stand: "07.12.2026" },

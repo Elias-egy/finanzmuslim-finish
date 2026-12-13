@@ -100,6 +100,7 @@ const Budgetrechner = lazy(() => import("./pages/Budgetrechner.tsx"));
 const Sparzielrechner = lazy(() => import("./pages/Sparzielrechner.tsx"));
 const RatenzahlungHaram = lazy(() => import("./pages/wissen/RatenzahlungHaram.tsx"));
 const IstBitcoinHalal = lazy(() => import("./pages/wissen/IstBitcoinHalal.tsx"));
+const HalalSparen = lazy(() => import("./pages/wissen/HalalSparen.tsx"));
 const AutoKaufenOhneZinsen = lazy(() => import("./pages/wissen/AutoKaufenOhneZinsen.tsx"));
 const KreditkarteHalal = lazy(() => import("./pages/wissen/KreditkarteHalal.tsx"));
 const DispoUndSchulden = lazy(() => import("./pages/wissen/DispoUndSchulden.tsx"));
@@ -283,6 +284,7 @@ const App = () => (
             <Route path="/blog/halal-gold-kaufen" element={<HalalGoldKaufen />} />
             <Route path="/blog/ist-leasing-haram" element={<IstLeasingHaram />} />
             <Route path="/blog/girokonto-ohne-zinsen" element={<GirokontoOhneZinsen />} />
+            <Route path="/blog/halal-sparen" element={<HalalSparen />} />
             <Route path="/blog/sind-versicherungen-haram" element={<IstVersicherungHaram />} />
             <Route path="/blog/ist-versicherung-haram" element={<AlteAdresse />} />
             <Route path="/blog/sind-aktien-haram" element={<SindAktienHalal />} />
