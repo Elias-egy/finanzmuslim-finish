@@ -543,6 +543,14 @@ export const DepotRatgeber = ({
         </Link>
         .
       </RText>
+      {/* GS1 Nr. 6 (13.12.2026): Altersvorsorge für Muslime gehört /blog/altersvorsorge-halal; hier nur der Link mit dem Namen der Seite (beitragName). */}
+      <RText>
+        Fürs Alter vorsorgen, mit Zulage vom Staat:{" "}
+        <Link to="/blog/altersvorsorge-halal" className="font-semibold text-primary hover:underline">
+          {beitragName("/blog/altersvorsorge-halal")}
+        </Link>
+        .
+      </RText>
 
       <RH2 id="depot-wechseln">Depot wechseln oder kündigen</RH2>
       <RText>

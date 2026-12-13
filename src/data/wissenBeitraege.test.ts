@@ -36,6 +36,8 @@ const datei = (slug: string) => {
   // SEO117 R5: zwei neue Seiten unter src/pages/blog.
   if (slug === "depot-eroeffnen") return "src/pages/blog/DepotEroeffnen.tsx";
   if (slug === "kinderdepot") return "src/pages/blog/Kinderdepot.tsx";
+  // GS1 Nr. 6: neue Seite unter src/pages/blog.
+  if (slug === "altersvorsorge-halal") return "src/pages/blog/AltersvorsorgeHalal.tsx";
   // SEO107 E3: die sechs neuen Beiträge der Nacht liegen unter src/pages/blog.
   if (["norisbank-erfahrungen", "traders-place-erfahrungen", "zakat", "spenden-im-islam", "goldsparplan", "halal-aktien"].includes(slug)) return `src/pages/blog/${name}.tsx`;
   return `src/pages/wissen/${name}.tsx`;
