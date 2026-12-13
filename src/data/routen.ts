@@ -101,6 +101,8 @@ export const festeRouten: Route[] = [
   { pfad: "/blog/halal-etf", quelle: ["src/pages/blog/HalalEtf.tsx", "src/data/halalEtfListe.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO118 Runde 14 (09.12.2026): die zwei Versus-Seiten freigegeben (Elias SEO118-07), vorher SEO106 B7 zurückgestellt.
   { pfad: "/blog/scalable-capital-vs-trade-republic", quelle: ["src/pages/blog/ScalableVsTradeRepublic.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // GS1 (13.12.2026): S Broker Erfahrungen, Gameplan Nr. 2.
+  { pfad: "/blog/s-broker-erfahrungen", quelle: ["src/pages/blog/SBrokerErfahrungen.tsx", "src/data/depotRatgeber.ts", "src/data/halalAnlagen.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/s-broker-vs-trade-republic", quelle: ["src/pages/blog/SBrokerVsTradeRepublic.tsx", "src/data/depotRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO106 B4a: Bank-Seite (Plan v3 B2) und KT-Bank-Seite (B5); /blog/bestes-bankkonto-fuer-muslime und die vier Alternativen-Seiten waren nie live und sind ohne Rest weg.
   { pfad: "/blog/islamische-bank-deutschland", quelle: ["src/pages/blog/IslamischeBankDeutschland.tsx", "src/pages/blog/bankDaten.ts", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },

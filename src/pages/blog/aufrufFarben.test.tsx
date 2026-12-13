@@ -11,6 +11,7 @@ import ScalableVsTradeRepublic from "./ScalableVsTradeRepublic";
 import TradeRepublicHalal from "./TradeRepublicHalal";
 import IslamischeBankDeutschland from "./IslamischeBankDeutschland";
 import NorisbankErfahrungen from "./NorisbankErfahrungen";
+import SBrokerErfahrungen from "./SBrokerErfahrungen";
 import TradersPlaceErfahrungen from "./TradersPlaceErfahrungen";
 import Goldsparplan from "./Goldsparplan";
 import HalalAktien from "./HalalAktien";
@@ -31,6 +32,8 @@ const SEITEN: [string, string, ComponentType][] = [
   ["/blog/kt-bank-erfahrungen", "KT Bank Erfahrungen", KtBankHalal],
   // SEO107 E3: vier neue Beiträge der Nacht mit den drei Blöcken (Zakat und Spenden haben keinen Depot-Aufruf).
   ["/blog/norisbank-erfahrungen", "Norisbank Erfahrungen", NorisbankErfahrungen],
+  // GS1 (13.12.2026): S Broker Erfahrungen.
+  ["/blog/s-broker-erfahrungen", "S Broker Erfahrungen", SBrokerErfahrungen],
   ["/blog/traders-place-erfahrungen", "Traders Place Erfahrungen", TradersPlaceErfahrungen],
   ["/blog/goldsparplan", "Goldsparplan", Goldsparplan],
   ["/blog/halal-aktien", "Halal Aktien", HalalAktien],
