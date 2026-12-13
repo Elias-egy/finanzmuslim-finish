@@ -6,6 +6,7 @@ import { FLAECHE_JE_FORM } from "@/components/blog/bestenlisteBase44";
 import HalalEtf from "./HalalEtf";
 import HalalInvestieren from "./HalalInvestieren";
 import KtBankHalal from "./KtBankHalal";
+import RevolutHalal from "./RevolutHalal";
 import SBrokerVsTradeRepublic from "./SBrokerVsTradeRepublic";
 import ScalableVsTradeRepublic from "./ScalableVsTradeRepublic";
 import TradeRepublicHalal from "./TradeRepublicHalal";
@@ -29,6 +30,7 @@ const SEITEN: [string, string, ComponentType][] = [
   // SEO106 B4a: Bank-Seite und KT-Bank-Seite statt Bestes Bankkonto und der vier Alternativen-Seiten (nie live, weggefallen).
   ["/blog/islamische-bank-deutschland", "Islamische Bank Deutschland", IslamischeBankDeutschland],
   ["/blog/kt-bank-erfahrungen", "KT Bank Erfahrungen", KtBankHalal],
+  ["/blog/revolut-halal", "Revolut halal", RevolutHalal],
   // SEO107 E3: vier neue Beiträge der Nacht mit den drei Blöcken (Zakat und Spenden haben keinen Depot-Aufruf).
   ["/blog/norisbank-erfahrungen", "Norisbank Erfahrungen", NorisbankErfahrungen],
   ["/blog/traders-place-erfahrungen", "Traders Place Erfahrungen", TradersPlaceErfahrungen],

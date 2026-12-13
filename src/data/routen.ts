@@ -106,6 +106,8 @@ export const festeRouten: Route[] = [
   { pfad: "/blog/islamische-bank-deutschland", quelle: ["src/pages/blog/IslamischeBankDeutschland.tsx", "src/pages/blog/bankDaten.ts", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO118 Runde 14 (09.12.2026): die zwei Erfahrungsseiten freigegeben (Elias SEO118-07, Liste runde14a.md), vorher SEO108 noindex.
   { pfad: "/blog/kt-bank-erfahrungen", quelle: ["src/pages/blog/KtBankHalal.tsx", "src/pages/blog/bankDaten.ts", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
+  // GS1 Nr. 4 (13.12.2026): neue Seite „Revolut halal“, Bauart der Bank-Seiten.
+  { pfad: "/blog/revolut-halal", quelle: ["src/pages/blog/RevolutHalal.tsx", "src/pages/blog/bankDaten.ts", "src/data/zinsHinweise.ts"], changefreq: "monthly", prioritaet: "0.8" },
   { pfad: "/blog/norisbank-erfahrungen", quelle: ["src/pages/blog/NorisbankErfahrungen.tsx", "src/pages/blog/bankDaten.ts", "src/data/giroRatgeber.ts"], changefreq: "monthly", prioritaet: "0.8" },
   // SEO103 Nacht: erste Muster der Arten „Kompletter Guide“ (D7) und „Erfahrung“ (C5), ENDSYSTEM 2.5 und 2.4. Noch nicht live.
   { pfad: "/blog/halal-investieren", quelle: ["src/pages/blog/HalalInvestieren.tsx", "src/data/depotRatgeber.ts", "src/data/halalEtfListe.ts"], changefreq: "monthly", prioritaet: "0.8" },

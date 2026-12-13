@@ -104,6 +104,15 @@ export const BEITRAG_QUELLEN: Record<string, QuellenEintrag[]> = {
     { aussage: "Welche Halal ETFs, Fonds und islamischen Anleihen bei Trade Republic kaufbar sind", quelle: "Wertpapierliste von Trade Republic", url: "https://assets.traderepublic.com/assets/files/DE/Instrument_Universe_DE_de.pdf", stand: "15.09.2026" },
     { aussage: "Das Depot bei Trade Republic kostet keine Depotgebühr", quelle: "Hilfeseite von Trade Republic zu den Gebühren", url: "https://traderepublic.com/de-de/support", stand: "06.10.2026" },
   ],
+  "revolut-halal": [
+    { aussage: "Revolut zahlt keine Zinsen auf die Einlagen auf dem Girokonto, Zinsen gibt es in eigenen zinstragenden Produkten", quelle: "AGB für Privatkunden von Revolut, Abschnitt 2", url: "https://www.revolut.com/de-DE/legal/terms/", stand: "23.09.2026" },
+    { aussage: "Kontoführung 0 € im Standard-Konto, eingeräumte und geduldete Kontoüberziehung nicht verfügbar", quelle: "Entgeltinformation Girokonto der Revolut Bank UAB, Zweigniederlassung Deutschland, gültig ab 05.11.2025", url: "https://cdn.revolut.com/terms_and_conditions/pdf/entgeltinformation_revolut_bank_uab_zweigniederlassung_deutschland_6d6dd2df_1.1.1_1762355972_de.pdf", stand: "13.12.2026" },
+    { aussage: "Das Tagesgeld ist ein selbst eröffnetes Unterkonto mit Zinsen, kündbar jederzeit, bei Schließung gehen Guthaben und Zinsen aufs Hauptkonto", quelle: "Bedingungen für Tagesgeldkonten der Revolut Bank UAB", url: "https://cdn.revolut.com/terms_and_conditions/pdf/bedingungen_f_r_tagesgeldkonten_429da2d7_1.0.0_1748330745_de.pdf", stand: "13.12.2026" },
+    { aussage: "Revolut bietet CFDs an, gehebelte Verträge mit hohem Verlustrisiko", quelle: "Trading-Bedingungen für Differenzkontrakte von Revolut, gültig ab 29.12.2025", url: "https://cdn.revolut.com/terms_and_conditions/pdf/trading_bedingungen_f_r_differenzkontrakte_f530a9c3_1.1.0_1766044704_de.pdf", stand: "13.12.2026" },
+    { aussage: "Krypto-Staking läuft automatisch und lässt sich mit dem Schalter Auto-earn abschalten", quelle: "Hilfeseite von Revolut zum Auto-Staking", url: "https://help.revolut.com/en-DE/help/wealth/cryptocurrencies/crypto-staking/auto-staking/", stand: "21.09.2026" },
+    { aussage: "Order bei Revolut: 0,25 % des Orderbetrags, mindestens 1 €, eine Order im Monat ohne Gebühr im Standard-Konto", quelle: "Hilfeseite von Revolut zu den Handelsgebühren", url: "https://help.revolut.com/de-DE/help/wealth/stocks/trading-stocks/trading-fees/what-fees-will-i-be-charged-for-my-trading/", stand: "06.10.2026" },
+    { aussage: "Zinsen sind Riba, Zinsen zu spenden macht ein verzinstes Konto nicht erlaubt", quelle: H },
+  ],
   "trade-republic-halal": [
     { aussage: "Bei Trade Republic laufen Zinsen erst nach dem Einschalten und lassen sich in der App deaktivieren", quelle: "Zinsseite von Trade Republic", url: "https://traderepublic.com/de-de/zinsen", stand: "19.09.2026" },
     { aussage: "Welche Halal ETFs und Fonds bei Trade Republic kaufbar sind", quelle: "Wertpapierliste von Trade Republic", url: "https://assets.traderepublic.com/assets/files/DE/Instrument_Universe_DE_de.pdf", stand: "15.09.2026" },

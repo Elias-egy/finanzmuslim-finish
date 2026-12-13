@@ -8,6 +8,7 @@ import VergleichEdelmetalle from "./VergleichEdelmetalle";
 import { VergleichEtfSparplan } from "./VergleichAbgeleitet";
 import IslamischeBankDeutschland from "./blog/IslamischeBankDeutschland";
 import KtBankHalal from "./blog/KtBankHalal";
+import RevolutHalal from "./blog/RevolutHalal";
 import TradeRepublicHalal from "./blog/TradeRepublicHalal";
 import TradeRepublicAlternative from "./blog/TradeRepublicAlternative";
 import NorisbankErfahrungen from "./blog/NorisbankErfahrungen";
@@ -125,6 +126,14 @@ const FRAGE_SEITEN: Seite[] = [
     pfad: "/blog/kt-bank-erfahrungen",
     kern: ["KT Bank", "Zins"],
     fragen: ["Ist die KT Bank halal?"],
+  },
+  // GS1 Nr. 4 (13.12.2026): Revolut halal, Antwort im ersten Absatz, Frage steht wörtlich als H3 der FAQ.
+  {
+    name: "Revolut halal",
+    Seite: RevolutHalal,
+    pfad: "/blog/revolut-halal",
+    kern: ["Revolut", "Zinsen"],
+    fragen: ["Ist Revolut halal?"],
   },
   // SEO107 E3: Erfahrungsseiten der Nacht (Bau-Helfer N1), Frage steht wörtlich als H2.
   {
