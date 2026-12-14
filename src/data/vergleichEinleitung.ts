@@ -13,8 +13,12 @@ import { etfSparplanDepots } from "./abgeleiteteVergleiche";
 
 export const einleitungGirokonto = (): string[] => [
   "Über dein Girokonto kommt das Gehalt und geht die Miete.",
-  `Ich habe ${girokontoAnzeige.length} Konten nach ${GIRO_ZEILEN.length - 1} Kriterien verglichen.`,
+  // GS2 A5: „für Muslime“ im ersten Absatz (Titel und H1 bleiben ohne, Regel SEO106-15).
+  `Ich habe ${girokontoAnzeige.length} Girokonten für Muslime nach ${GIRO_ZEILEN.length - 1} Kriterien verglichen.`,
   "Dabei zählt vor allem, was in normalen Vergleichen fehlt: ob dein Geld ab Start ohne Zinsen liegt, ob dir kein Dispo eingeräumt wird und ob die Karte ohne Kreditrahmen kommt.",
+  // GS2 A5: die zwei Wege getrennt. Die KT Bank steht mit Beleg im Vergleich (KT GiroKonto, zinsfreiAbStart und keinDispoAbStart mit Quelle auf kt-bank.de)
+  // und ist die einzige Bank, die „islamische Bank“ heißt (Elias SEO100-06); alle anderen Konten sind Girokonten bei normalen Banken.
+  "Du hast zwei Wege: eine islamische Bank, das ist die KT Bank mit ihrem Girokonto in der Liste, oder ein Girokonto ohne Zinsen bei einer normalen Bank.",
 ];
 
 export const einleitungDepot = (): string[] => [
