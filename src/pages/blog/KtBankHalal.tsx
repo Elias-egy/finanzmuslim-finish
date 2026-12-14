@@ -126,7 +126,7 @@ const KT_MINUS = {
 const KOSTEN_ZEILEN = zeilenGegen(KT_ID, KT_ID).filter((z) => z.merkmal !== "App-Bewertung (App Store)" && z.merkmal !== "Filialen" && z.merkmal !== "Platz im Vergleich");
 
 /** Echte Bildschirmfotos aus Elias' Chrome (09.12.2026, Skill chrome-arbeit), Zuschnitt 16 : 9; kt-bank.jpg liegt seit SEO112 im Repo, die App-Bilder aus dem App Store. */
-export const FOTOS: Record<"startseite" | "vorteile" | "girokonto", EintragFoto> = {
+export const FOTOS: Record<"startseite" | "vorteile", EintragFoto> = {
   startseite: {
     src: "/blog/islamische-bank/kt-bank.jpg",
     alt: "Startseite der KT Bank: Hallo, neues Banking. Unsere neue Mobile Banking App ist da",
