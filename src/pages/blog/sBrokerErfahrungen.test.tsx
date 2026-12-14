@@ -77,7 +77,7 @@ describe("/blog/s-broker-erfahrungen (SBrokerErfahrungen)", () => {
     const erste = text(c).querySelectorAll("p")[1];
     const e = anzahl(sb, "halalEtfsFonds")!;
     expect(nb(erste.textContent)).toBe(
-      `S Broker Erfahrungen für Muslime: Er liegt in meinem Vergleich von ${depotAnzahl} Depots auf Platz 1, du kaufst dort ${e.x} von ${e.y} Halal ETFs und die Depotführung kostet 0 €.`,
+      `Beim S Broker kaufst du ${e.x} von ${e.y} Halal ETFs, die Depotführung kostet 0 €, und in meinem Vergleich von ${depotAnzahl} Depots liegt er auf Platz 1.`,
     );
     expect(nb(erste.textContent).length).toBeLessThan(300);
     expect(erste.querySelector("a")).toBeNull();

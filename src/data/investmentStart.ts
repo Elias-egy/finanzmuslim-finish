@@ -1429,7 +1429,7 @@ export const startPartner: StartPartner[] = [
     checkliste: [
       {
         titel: "Nur das Verrechnungskonto nutzen.",
-        text: "Das Verrechnungskonto hat laut S Broker 0,00 % Zins. Zusatzkonten wie das KontoPlus musst du eigens beauftragen, das Depot funktioniert ohne.",
+        text: "Das Verrechnungskonto hat 0,00 % Zins. Zinsen gibt es nur auf dem Tagesgeldkonto KontoPlus: Zahl dort nichts ein, das Depot funktioniert ohne.",
       },
       derivate,
     ],

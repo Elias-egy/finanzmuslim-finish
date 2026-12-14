@@ -328,7 +328,8 @@ const graph = () => ({
  * Warum der Knopf zu diesem Depot führt (Elias SEO118-09: Platz 1 direkt nur mit Begründung). Der Knopf führt zum ersten Depot mit belegtem Kinderdepot (nicht zu Platz 1 des
  * Vergleichs, S Broker hat kein belegtes Kinderdepot), darum steht hier nicht PLATZ_EINS_GRUND_DEPOT, sondern der Grund aus den Daten dieser Seite.
  */
-export const SCHLUSS_GRUND = `Von den ${N} Kinderdepots ohne Zinsen in meinem Vergleich für Muslime liegt ${EINS.name} vorn. Das Verrechnungskonto zahlt 0 % Zinsen, und du kaufst ${etfPhrase(EINS)} Halal ETFs und Fonds.`;
+/* GS2 (14.12.2026): Prüfer-Fund, flatex untersagt „liegt vorn“ (financeAds 30.11.2026, flatex-compliance/LIESMICH.md Z. 11). */
+export const SCHLUSS_GRUND = `Unter den ${N} Kinderdepots ohne Zinsen in meinem Vergleich für Muslime steht ${EINS.name} im Depot-Vergleich auf Platz ${EINS_PLATZ} von ${depotAnzahl}. Das Verrechnungskonto zahlt 0 % Zinsen, und du kaufst ${etfPhrase(EINS)} Halal ETFs und Fonds.`;
 
 const SCHLUSS = {
   titel: `Kinderdepot ohne Zinsen: ${EINS.name}, Platz ${EINS_PLATZ} unter ${depotAnzahl} Depots`,

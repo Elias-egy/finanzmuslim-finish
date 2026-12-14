@@ -174,14 +174,14 @@ describe("/blog/kt-bank-erfahrungen (KtBankHalal)", () => {
     const zeilen = new Map([...tabelle.querySelectorAll("tbody tr")].map((r) => [nb(r.querySelector("th, td")!.textContent), [...r.querySelectorAll("td")].map((td) => nb(td.textContent))]));
     expect([...zeilen.keys()]).toEqual(["finanzmuslim", "Finanzfluss", "Bankingcheck", "App Store", "Google Play"]);
     expect(zeilen.get("finanzmuslim")).toEqual([`${KT_NOTE} von 5`, `Platz ${KT_PLATZ} von ${giroAnzahl} Girokonten, mit 0,5 Punkten Halal-Extra`, "09.12.2026"]);
-    expect(zeilen.get("Finanzfluss")).toEqual(["2,7 von 5, befriedigend", "Platz 13 von 14 Produkten ohne Mindestgeldeingang", "01.12.2026"]);
+    expect(zeilen.get("Finanzfluss")).toEqual(["Schulnote 2,7, befriedigend", "Platz 13 von 14 Produkten ohne Mindestgeldeingang", "01.12.2026"]);
     expect(zeilen.get("Bankingcheck")).toEqual(["3,2 von 5", "24 Kundenbewertungen, 54 % empfehlen weiter", "09.12.2026"]);
     expect(zeilen.get("App Store")).toEqual(["3,7 von 5", "219 Bewertungen der App", "09.12.2026"]);
     expect(zeilen.get("Google Play")).toEqual(["3,0 von 5", "652 Rezensionen der App", "09.12.2026"]);
     for (const [q, w] of zeilen) {
       expect(w.length, q).toBe(3);
       for (const z of w) expect(z, q).not.toMatch(/^$|keine Gesamtnote|–|nicht abrufbar/);
-      expect(w[0], q).toMatch(/^\d,\d von 5/);
+      expect(w[0], q).toMatch(q === "Finanzfluss" ? /^Schulnote \d,\d/ : /^\d,\d von 5/); // GS2: Finanzfluss vergibt eine Schulnote
       expect(w[2], q).toMatch(/^\d\d\.\d\d\.\d{4}$/);
     }
     expect([...tabelle.querySelectorAll("tbody a")].map((a) => a.getAttribute("href"))).toEqual(["/vergleich/girokonto", KT_QUELLEN.finanzfluss, KT_QUELLEN.bankingcheck, KT_QUELLEN.appStore, KT_QUELLEN.googlePlay]);

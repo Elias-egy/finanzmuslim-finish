@@ -310,7 +310,8 @@ const graph = () => ({
  * Warum der Knopf zu diesem Depot führt (Elias SEO118-09: Platz 1 direkt nur mit Begründung). Der Knopf führt zum ersten Depot mit Altersvorsorgedepot (nicht zu Platz 1 des
  * Vergleichs, S Broker zeigt kein Altersvorsorgedepot), darum steht hier der Grund aus den Daten dieser Seite.
  */
-export const SCHLUSS_GRUND = `Von den ${N} Depots mit Altersvorsorgedepot in meinem Vergleich für Muslime liegt ${EINS.name} vorn. Du kaufst ${etfPhrase(EINS)} Halal ETFs und Fonds aus meinem Vergleich, und im freien Depot Flex wählst du aus über 800 ETFs selbst.`;
+/* GS2 (14.12.2026): Prüfer-Fund, flatex untersagt „liegt vorn“ (financeAds 30.11.2026, flatex-compliance/LIESMICH.md Z. 11); Halal ETFs nur fürs normale Depot belegt. */
+export const SCHLUSS_GRUND = `Unter den ${N} Depots mit Altersvorsorgedepot in meinem Vergleich für Muslime steht ${EINS.name} im Depot-Vergleich auf Platz ${EINS_PLATZ} von ${depotAnzahl}. Im normalen Depot kaufst du ${etfPhrase(EINS)} Halal ETFs und Fonds aus meinem Vergleich; ob dein Halal ETF im freien Altersvorsorgedepot Flex dabei ist, siehst du ab 01.01.2027 über die ISIN.`;
 
 const SCHLUSS = {
   titel: `Altersvorsorgedepot ohne Garantie: ${EINS.name}, Platz ${EINS_PLATZ} unter ${depotAnzahl} Depots`,

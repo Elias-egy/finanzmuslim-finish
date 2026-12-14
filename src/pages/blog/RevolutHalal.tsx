@@ -174,7 +174,7 @@ const FRAGEN: Frage[] = [
     frage: "Ist Revolut halal?",
     antwort: [
       `Das hängt an dem, was du bei Revolut einschaltest. ${DATEN_AUSSAGEN.hauptkontoOhneZinsen ? "Das Hauptkonto zahlt keine Zinsen. " : ""}${TAGESGELD_SATZ}`,
-      "Dazu kommen Krypto-Staking und CFDs mit Hebel, die du ebenfalls auslässt.",
+      "Dazu kommen CFDs mit Hebel, die du auslässt. Zum Krypto-Staking liegt mir kein Urteil vor; willst du sicher gehen, schaltest du das automatische Staking aus.", // GS2: Prüfer-Fund, kein eigenes Urteil zu Staking
     ],
   },
   {
@@ -187,7 +187,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Ist Revolut haram?",
     antwort: [
-      "Haram sind Zinsen, ein Kredit mit Zinsen und Wetten auf Kurse mit Hebel. Bei Revolut stecken sie im Tagesgeld, im Staking und bei den CFDs.",
+      "Haram sind Zinsen, ein Kredit mit Zinsen und Wetten auf Kurse mit Hebel. Bei Revolut stecken sie im Tagesgeld und bei den CFDs.",
       `${DATEN_AUSSAGEN.hauptkontoOhneZinsen ? "Das Hauptkonto zahlt keine Zinsen" : "Wie das Hauptkonto bei Zinsen steht, siehst du im Vergleich"}${DATEN_AUSSAGEN.keinDispo ? " und räumt keinen Dispo ein." : "."}`,
     ],
   },
@@ -203,7 +203,7 @@ const FRAGEN: Frage[] = [
   {
     frage: "Ist es halal, Revolut zu benutzen?",
     antwort: [
-      "Du nutzt Revolut ohne Zinsen, wenn du das Tagesgeld nicht eröffnest, das automatische Staking ausschaltest und keine CFDs handelst.",
+      "Du nutzt Revolut ohne Zinsen, wenn du das Tagesgeld nicht eröffnest und keine CFDs handelst. Zum Staking liegt mir kein Urteil vor; wer sicher gehen will, schaltet das automatische Staking aus.",
       `Das Hauptkonto kostet ${KONTO_PREIS} und zahlt keine Zinsen.`,
     ],
   },

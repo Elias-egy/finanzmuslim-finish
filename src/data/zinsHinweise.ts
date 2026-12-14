@@ -174,7 +174,7 @@ const HAUS: Record<string, Eintrag> = {
     "Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen. Zinsen gibt es nur auf dem Zinskonto: Eröffne es nicht.",
   ),
   sbroker: gut(
-    "Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen. Das KontoPlus ist ein eigenes Konto: Beantrage es nicht.",
+    "Dein Guthaben auf dem Verrechnungskonto hat 0 % Zinsen. Zinsen gibt es nur auf dem Tagesgeldkonto KontoPlus: Zahl dort nichts ein.",
   ),
   finvesto: gut(
     "Dein Guthaben auf dem Konto flex wird nicht verzinst. Tagesgeld und Festgeld sind eigene Konten: Eröffne sie nicht.",

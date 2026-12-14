@@ -409,7 +409,7 @@ const FRAGEN: Frage[] = [
     frage: "Worauf achte ich als Muslim bei diesen drei Depots?",
     antwort: [
       DEPOT_HALAL_SATZ,
-      "Alle drei kannst du ohne Zinsen nutzen. Bei S Broker beantragst du das KontoPlus nicht, bei Scalable Capital aktivierst du das Tagesgeld nicht, bei Trade Republic lässt du die Zinsfunktion aus.",
+      "Alle drei kannst du ohne Zinsen nutzen. Bei S Broker lässt du das KontoPlus leer, bei Scalable Capital aktivierst du das Tagesgeld nicht, bei Trade Republic lässt du die Zinsfunktion aus.",
       `${KREDIT_MARGIN} ${DERIVATE}`,
     ],
   },
@@ -585,7 +585,7 @@ const ZAHL: Record<string, { e: { x: number; y: number }; s: { x: number; y: num
   [sb.id]: { e: sbE, s: sbS, g: sbG },
 };
 const AM_BESTEN_FUER: Record<string, ReactNode> = { [sc.id]: "die App, wenn du sie hast", [tr.id]: "nur, wenn du die App hast", [sb.id]: sbAmBestenFuer };
-const ZINS_ZELLE: Record<string, string> = { [sc.id]: "ja, Tagesgeld nicht aktivieren", [tr.id]: "ja, Zinsfunktion aus lassen", [sb.id]: "ja, KontoPlus nicht beantragen" };
+const ZINS_ZELLE: Record<string, string> = { [sc.id]: "ja, Tagesgeld nicht aktivieren", [tr.id]: "ja, Zinsfunktion aus lassen", [sb.id]: "ja, KontoPlus leer lassen" };
 
 const foto = (k: keyof typeof STARTSEITE) => ({ src: STARTSEITE[k].src, alt: STARTSEITE[k].alt, breite: BILD_BREITE, hoehe: BILD_HOEHE });
 

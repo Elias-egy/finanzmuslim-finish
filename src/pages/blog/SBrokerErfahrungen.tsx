@@ -371,8 +371,9 @@ const SBrokerErfahrungen = () => (
           Viele Muslime haben ihr Girokonto bei der Sparkasse und fragen sich, ob der Broker der Sparkasse ohne Zinsen geht. Hier siehst du, was Kunden über den S Broker sagen und welche Halal ETFs du dort kaufst.
         </p>
         <p data-antwort-zuerst="">
-          S Broker Erfahrungen für Muslime: Er liegt in meinem Vergleich von {depotAnzahl} Depots auf Platz {SB_PLATZ}, du kaufst dort {sbE.x} von {sbE.y} Halal ETFs und die Depotführung kostet{" "}
-          {euroWert(sb, "depotgebuehr")}.
+          {/* GS2 (14.12.2026): Prüfer-Fund, nie „Hauptwort:“ am Satzanfang (Elias SEO118-09). */}
+          Beim S Broker kaufst du {sbE.x} von {sbE.y} Halal ETFs, die Depotführung kostet {euroWert(sb, "depotgebuehr")}, und in meinem Vergleich von {depotAnzahl} Depots liegt er auf
+          Platz {SB_PLATZ}.
         </p>
       </Fliesstext>
 

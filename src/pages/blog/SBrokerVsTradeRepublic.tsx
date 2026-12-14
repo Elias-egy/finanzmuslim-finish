@@ -364,7 +364,7 @@ const FRAGEN: Frage[] = [
     frage: "Worauf achte ich als Muslim bei diesen drei Depots?",
     antwort: [
       DEPOT_HALAL_SATZ,
-      "Alle drei kannst du ohne Zinsen nutzen. Bei S Broker beantragst du das KontoPlus nicht, bei Smartbroker+ eröffnest du das Zinskonto nicht, bei Trade Republic lässt du die Zinsfunktion aus.",
+      "Alle drei kannst du ohne Zinsen nutzen. Bei S Broker lässt du das KontoPlus leer, bei Smartbroker+ eröffnest du das Zinskonto nicht, bei Trade Republic lässt du die Zinsfunktion aus.",
       `${KREDIT_MARGIN} ${DERIVATE}`,
     ],
   },
@@ -604,7 +604,7 @@ const SBrokerVsTradeRepublic = () => (
                 schluessel: "zinsen",
                 merkmal: "Ohne Zinsen nutzbar",
                 werte: [
-                  ohneZinsen(sb) ? "ja, KontoPlus nicht beantragen" : "offen",
+                  ohneZinsen(sb) ? "ja, KontoPlus leer lassen" : "offen",
                   ohneZinsen(tr) ? "ja, Zinsfunktion aus lassen" : "offen",
                   ohneZinsen(sm) ? "ja, Zinskonto nicht eröffnen" : "offen",
                 ],
