@@ -151,7 +151,7 @@ const FRAGE_SEITEN: Seite[] = [
     name: "Vermögenswirksame Leistungen halal",
     Seite: VermoegenswirksameLeistungenHalal,
     pfad: "/blog/vermoegenswirksame-leistungen-halal",
-    kern: ["Vermögenswirksame Leistungen halal", "Zinsen"],
+    kern: ["vermögenswirksame Leistungen halal sind", "Zinsen"],
     fragen: ["Sind vermögenswirksame Leistungen halal?", "Wo kann ich vermögenswirksame Leistungen anlegen?"],
   },
   // SEO107 E3: Erfahrungsseiten der Nacht (Bau-Helfer N1), Frage steht wörtlich als H2.

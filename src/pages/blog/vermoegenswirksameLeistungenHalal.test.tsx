@@ -12,6 +12,9 @@ import VermoegenswirksameLeistungenHalal, {
   FNZ_COMGEST,
   FNZ_VL_FAEHIG,
   KORAN_ZINS,
+  COMGEST_PROSPEKT,
+  GESETZ_VERMBG_PARAGRAF2,
+  VERBRAUCHERZENTRALE,
   META,
   SCALABLE_VL,
   SMARTBROKER_FAQ,
@@ -28,7 +31,7 @@ import { topDrei } from "@/components/blog/bausteine2";
 import { depotAnzahl, depotOhneZinsen, depotReihe } from "@/data/depotRatgeber";
 import { halalAnlagen } from "@/data/halalAnlagen";
 import { beitragName } from "@/data/wissenBeitraege";
-import { BEITRAG_QUELLEN } from "@/data/beitragQuellen";
+import { BEITRAG_QUELLEN, quellenZeilen } from "@/data/beitragQuellen";
 import { ANKER_BEITRAG, ANKER_VERGLEICH } from "@/data/ankertexte";
 
 /**
@@ -82,7 +85,7 @@ describe("/blog/vermoegenswirksame-leistungen-halal", () => {
     pruefeAntwortZuerst(c, { hauptwort: "Vermögenswirksame Leistungen halal", namen: ["finvesto"], moneyPage: "/vergleich/depot" });
     expect(nbsp(c.querySelector("p[data-hook]")!.textContent)).toMatch(/^Viele Muslime bekommen vermögenswirksame Leistungen/);
     const antwort = nbsp(c.querySelector("p[data-antwort-zuerst]")!.textContent);
-    expect(antwort).toMatch(/^Vermögenswirksame Leistungen halal hängt am Vertrag\./);
+    expect(antwort).toMatch(/^Ob vermögenswirksame Leistungen halal sind, hängt am Vertrag: Bausparvertrag und Banksparplan tragen Zinsen, der Fondssparplan kauft Fondsanteile\./);
     expect(antwort).toContain("1 von 12");
   });
 
@@ -115,8 +118,10 @@ describe("/blog/vermoegenswirksame-leistungen-halal", () => {
     }
     const t = nbsp(ohneKarte(text));
     expect(t).toContain("Zins nennt der Koran in Sure 2, Vers 275 verboten");
-    expect(t).toContain("Wir empfehlen ihn für deine VL nicht");
-    expect(t).toContain("klärst du mit deinem Gelehrten");
+    expect(t).toContain("Ein Bausparvertrag beruht auf Zinsen: In der Sparphase bekommst du Guthabenzinsen");
+    expect(t).toContain("Wir empfehlen den Bausparvertrag für deine VL nicht");
+    expect(t).not.toMatch(/Ausnahme/);
+    expect(text.querySelector(`a[href="${VERBRAUCHERZENTRALE}"]`)).not.toBeNull();
     // kein eigenes Halal- oder Haram-Urteil im Fließtext (die Frage in der Überschrift und im FAQ-Titel sind erlaubt)
     for (const p of [...text.querySelectorAll("p, li")].filter((x) => !x.closest('[data-vorlage="quellen"]'))) expect(nbsp(p.textContent), nbsp(p.textContent)).not.toMatch(/\b(ist|sind) (eindeutig |ganz )?(haram|halal|verboten|erlaubt)\b/i);
     expect(nbsp(ohneKarte(c))).not.toMatch(/\blaut\b|Bankkonto|getestet|Hourani|ich habe|Elias hat/i);
@@ -131,7 +136,12 @@ describe("/blog/vermoegenswirksame-leistungen-halal", () => {
     const t = nbsp(c.textContent);
     expect(t).toContain("Bei 11 der 12 Halal ETFs und Fonds aus unserer Liste steht dort Nein.");
     expect(t).toContain("Er ist ein aktiver Fonds, kein ETF, und kostet 2,16 % im Jahr.");
-    expect(t).toContain("Ein Zertifikat haben wir nicht gefunden.");
+    expect(t).toContain("Ein Halal-Zertifikat haben wir nicht gefunden.");
+    // Vorbehalt auch im Fazit, Prospekt der Anbieterseite verlinkt
+    const fazit = nbsp([...c.querySelectorAll("section")].find((s) => s.querySelector("h2")?.textContent === "Was bleibt für deine VL?")!.textContent);
+    expect(fazit).toContain("den sein Prospekt Shariah Fund nennt. Ein Halal-Zertifikat haben wir nicht gefunden.");
+    expect(c.querySelector(`a[href="${COMGEST_PROSPEKT}"]`)!.textContent).toBe("Verkaufsprospekt");
+    expect(COMGEST_PROSPEKT).toMatch(/^https:\/\/www\.comgest\.com\//);
     expect(t).toContain("kaufst du im normalen ETF-Sparplan, neben dem VL-Vertrag");
     const comgest = halalAnlagen.find((a) => a.isin === "IE00B4ZJ4634")!;
     expect(c.querySelector(`a[href="/halal-anlagen/${comgest.slug}"]`)).not.toBeNull();
@@ -193,8 +203,9 @@ describe("/blog/vermoegenswirksame-leistungen-halal", () => {
     expect(c.querySelector(`[data-vorlage="bruecke-depot"] a[href="/vergleich/girokonto"]`)!.textContent).toBe(ANKER_VERGLEICH["/vergleich/girokonto"]);
     const schluss = nbsp(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent);
     expect(schluss).toContain(`mein Platz 1 unter ${depotAnzahl} Depots`);
-    // der Aufruf sagt nirgends, dass Platz 1 VL annimmt
-    expect(schluss).not.toMatch(/VL|vermögenswirksam/i);
+    // der Aufruf sagt nirgends, dass Platz 1 VL annimmt: VL kommt nur als „neben dem VL-Vertrag“ vor (kein VL-Depot bei Platz 1)
+    expect(schluss).toContain("Halal-Depot neben dem VL-Vertrag");
+    expect(schluss.replace("neben dem VL-Vertrag", "")).not.toMatch(/VL|vermögenswirksam/i);
     // ein flatex-Risikohinweis ist nur nötig, wenn flatex das Ziel ist
     expect(nr1.id).not.toBe("flatex-depot");
   });
@@ -204,9 +215,10 @@ describe("/blog/vermoegenswirksame-leistungen-halal", () => {
     expect(liste.length).toBeGreaterThanOrEqual(8);
     expect(liste.every((q) => q.stand === "14.12.2026" || q.url === KORAN_ZINS)).toBe(true);
     expect(liste.map((q) => q.url).filter(Boolean)).toEqual(
-      expect.arrayContaining([BMF_VERMBG, KORAN_ZINS, WUESTENROT, FINVESTO_VL, FNZ_COMGEST, COMDIRECT_VL, COMMERZBANK_VL]),
+      expect.arrayContaining([BMF_VERMBG, KORAN_ZINS, WUESTENROT, "https://www.finvesto.de/fonds-etfs/fonds-vl/", FNZ_COMGEST, VERBRAUCHERZENTRALE, GESETZ_VERMBG_PARAGRAF2]),
     );
     expect(JSON.stringify(liste)).not.toMatch(/Hourani|ilmCast/);
+    expect(quellenZeilen(liste).length).toBeLessThanOrEqual(8);
   });
 
   it("FAQ: sechs Fragen, die Antworten stehen im Gesetz oder in den Daten der Anbieter, Frage zu Halal ETFs nennt 1 von 12", () => {
@@ -223,6 +235,17 @@ describe("/blog/vermoegenswirksame-leistungen-halal", () => {
     const antwort = (f: string) => nbsp([...c.querySelectorAll('[data-vorlage="fragen-offen"] h3')].find((h) => h.textContent === f)!.nextElementSibling!.textContent);
     expect(antwort("Kann ich mit VL einen Halal ETF besparen?")).toContain("1 von 12");
     expect(antwort("Muss mein Arbeitgeber vermögenswirksame Leistungen zahlen?")).toContain("§ 10");
+    // VL sind steuer- und sozialversicherungspflichtiger Lohn (§ 2 Abs. 6), steuerfrei ist nur die Arbeitnehmersparzulage (§ 13)
+    const steuer = antwort("Sind vermögenswirksame Leistungen steuerfrei?");
+    expect(steuer).toMatch(/^Nein\. Die VL selbst sind steuer- und sozialversicherungspflichtiger Lohn, so § 2 Abs\. 6/);
+    expect(steuer).toContain("Steuerfrei ist nur die Arbeitnehmersparzulage");
+    // 40 € ist keine Obergrenze des Gesetzes, sondern was Arbeitgeber meist zahlen; Ruhezeit bei finvesto kommt nach den sechs Jahren Einzahlung
+    const text = nbsp(c.textContent);
+    expect(text).toContain("Arbeitgeber zahlen meist zwischen 6,65 € und 40 € im Monat, das sind bis zu 480 € im Jahr.");
+    expect(text).not.toContain("Du kannst bis zu 40 €");
+    expect(antwort("Was passiert nach sieben Jahren?")).toContain("Bei finvesto zahlt dein Arbeitgeber 6 Jahre ein, nach höchstens einem Jahr Ruhezeit");
+    // der Schluss führt zu Platz 1: ausdrücklich für alles neben dem VL-Vertrag
+    expect(nbsp(c.querySelector('[data-vorlage="schluss-aufruf"]')!.textContent)).toContain("neben dem VL-Vertrag");
   });
 
   it("Links, Bilder und Text nach der Prüfliste", () => {

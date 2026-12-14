@@ -84,9 +84,12 @@ export const ZULAGE_BAU_HOECHSTENS = String(((ZULAGE_BAU.prozent / 100) * ZULAGE
 /** Sperrfrist und Einzahlungszeit (§ 4 Absatz 1 und 2). */
 export const SPERRFRIST_JAHRE = 7;
 export const EINZAHLUNG_JAHRE = 6;
-/** Der Arbeitgeber legt bis zu 40 € im Monat an (Seiten von Commerzbank und finvesto: 40 € im Monat, 480 € im Jahr). */
+/** Arbeitgeber zahlen meist zwischen 6,65 und 40 Euro im Monat (Seite von finvesto: „zwischen 6,65 Euro und 40 Euro monatlich“, bis zu 480 Euro im Jahr); das Gesetz kennt keine Obergrenze. */
+export const VL_MIN_TEXT = "6,65";
 export const VL_MONAT = 40;
 export const VL_JAHR = VL_MONAT * 12;
+export const VERBRAUCHERZENTRALE = "https://www.verbraucherzentrale-berlin.de/sites/default/files/migration_files/media236385A.pdf";
+export const GESETZ_VERMBG_PARAGRAF2 = "https://ao.bundesfinanzministerium.de/lsth/2026/B-Anhaenge/Anhang-30/I/anhang-30-I.html";
 
 /* ------------------------------------------------------------------ */
 /* Halal ETFs und Fonds bei finvesto (FNZ Bank), gelesen am 14.12.2026  */
@@ -115,6 +118,8 @@ const FAEHIG = AKTIEN.filter((a) => FNZ_VL_FAEHIG[a.isin]);
 const NICHT_FAEHIG = AKTIEN.filter((a) => FNZ_VL_FAEHIG[a.isin] === false);
 const COMGEST = halalAnlagen.find((a) => a.isin === "IE00B4ZJ4634")!;
 const COMGEST_PFAD = `/halal-anlagen/${COMGEST.slug}`;
+/** Verkaufsprospekt von Comgest Growth plc auf der Seite des Anbieters (derselbe Link wie auf /halal-anlagen/<Comgest>). */
+export const COMGEST_PROSPEKT = COMGEST.zertifikatLink!;
 
 /* ------------------------------------------------------------------ */
 /* Daten aus dem Depot-Vergleich                                       */
@@ -281,13 +286,14 @@ export const FRAGEN: Frage[] = [
   {
     frage: "Sind vermögenswirksame Leistungen steuerfrei?",
     antwort: [
-      "Die Arbeitnehmersparzulage gilt nicht als steuerpflichtige Einnahme und nicht als Arbeitsentgelt in der Sozialversicherung, so § 13 des Vermögensbildungsgesetzes.",
+      "Nein. Die VL selbst sind steuer- und sozialversicherungspflichtiger Lohn, so § 2 Abs. 6 des Vermögensbildungsgesetzes.",
+      "Steuerfrei ist nur die Arbeitnehmersparzulage, sie gilt nicht als steuerpflichtige Einnahme, so § 13 des Vermögensbildungsgesetzes.",
     ],
   },
   {
     frage: "Was passiert nach sieben Jahren?",
     antwort: [
-      `Die Sperrfrist von ${SPERRFRIST_JAHRE} Jahren endet, du kannst dir das Angesparte auszahlen lassen. Bei finvesto geht das nach höchstens einem Jahr Ruhezeit, oder du baust weiter Vermögen auf.`,
+      `Die Sperrfrist von ${SPERRFRIST_JAHRE} Jahren endet, und du kannst dir das Angesparte auszahlen lassen. Bei finvesto zahlt dein Arbeitgeber ${EINZAHLUNG_JAHRE} Jahre ein, nach höchstens einem Jahr Ruhezeit kannst du dir das Geld auszahlen lassen oder weiter Vermögen aufbauen.`,
     ],
   },
 ];
@@ -345,7 +351,7 @@ const graph = () => ({
 /* ------------------------------------------------------------------ */
 
 const SCHLUSS = {
-  titel: `Dein erstes Halal-Depot ohne Zinsen aufs Guthaben: mein Platz 1 unter ${depotAnzahl} Depots`,
+  titel: `Dein erstes Halal-Depot neben dem VL-Vertrag, ohne Zinsen aufs Guthaben: mein Platz 1 unter ${depotAnzahl} Depots`,
   knopfText: "Ich möchte starten",
   ziel: NR_EINS.link!,
   partner: true,
@@ -383,8 +389,8 @@ const VermoegenswirksameLeistungenHalal = () => (
           Viele Muslime bekommen vermögenswirksame Leistungen vom Arbeitgeber und fragen sich, ob der Bausparvertrag dafür in Ordnung ist. Hier siehst du, welcher Weg ohne Zinsen geht.
         </p>
         <p data-antwort-zuerst="">
-          Vermögenswirksame Leistungen halal hängt am Vertrag. Bausparvertrag und Banksparplan tragen Zinsen, der Fondssparplan nicht. Bei {FINVESTO.name} ist {FAEHIG.length} von {AKTIEN.length} Halal ETFs und
-          Fonds dafür freigegeben.
+          Ob vermögenswirksame Leistungen halal sind, hängt am Vertrag: Bausparvertrag und Banksparplan tragen Zinsen, der Fondssparplan kauft Fondsanteile. Bei {FINVESTO.name} ist {FAEHIG.length} von{" "}
+          {AKTIEN.length} Halal ETFs und Fonds aus unserer Liste dafür freigegeben.
         </p>
         <p>
           Welche Depots VL annehmen, steht unten. Alle {depotAnzahl} Depots mit Halal ETFs, Kosten und Zinsen siehst du im <TL to={DEPOT}>Halal Depot Vergleich</TL>.
@@ -396,7 +402,7 @@ const VermoegenswirksameLeistungenHalal = () => (
         <Fliesstext>
           <ul data-liste="kurz-gesagt">
             <li>
-              <strong>VL:</strong> Dein Arbeitgeber legt bis zu {VL_MONAT} € im Monat in einen Vertrag an, den du wählst.
+              <strong>VL:</strong> Dein Arbeitgeber zahlt meist zwischen {VL_MIN_TEXT} € und {VL_MONAT} € im Monat in einen Vertrag ein, den du wählst.
             </li>
             <li>
               <strong>Bausparvertrag:</strong> Die Bausparkasse nennt Guthabenzinsen und Darlehenszinsen. Zins nennt der Koran verboten.
@@ -419,11 +425,11 @@ const VermoegenswirksameLeistungenHalal = () => (
         <Fliesstext>
           <p>Vermögenswirksame Leistungen, kurz VL, zahlt dein Arbeitgeber in einen Vertrag, den du wählst. Er überweist das Geld direkt an den Anbieter.</p>
           <p>
-            Du kannst bis zu {VL_MONAT} € im Monat so anlegen, das sind {VL_JAHR} € im Jahr. Wie viel dein Arbeitgeber davon zahlt, steht in Tarifvertrag, Arbeitsvertrag oder
-            Betriebsvereinbarung.
+            Arbeitgeber zahlen meist zwischen {VL_MIN_TEXT} € und {VL_MONAT} € im Monat, das sind bis zu {VL_JAHR} € im Jahr. Wie viel dein Arbeitgeber zahlt, steht in Tarifvertrag,
+            Arbeitsvertrag oder Betriebsvereinbarung.
           </p>
           <p>
-            Zahlt er nichts dazu, kannst du verlangen, dass er Teile deines Gehalts so anlegt. Dafür gilt ein Mindestbetrag von 13 € im Monat, so steht es im{" "}
+            Du kannst auch verlangen, dass er Teile deines Gehalts so anlegt. Dafür gilt ein Mindestbetrag von 13 € im Monat, so steht es im{" "}
             <Extern href={BMF_VERMBG}>Vermögensbildungsgesetz</Extern>.
           </p>
           <p>Dir stehen drei Wege offen: der Bausparvertrag, der Banksparplan und der Fondssparplan.</p>
@@ -447,14 +453,17 @@ const VermoegenswirksameLeistungenHalal = () => (
         <H2 id={H.bauspar.id}>{H.bauspar.text}</H2>
         <Fliesstext>
           <p>
-            Ein Bausparvertrag hat zwei Teile. In der Sparphase bekommst du Guthabenzinsen, später zahlst du Darlehenszinsen. Beides schreibt <Extern href={WUESTENROT}>Wüstenrot</Extern> auf
+            Ein Bausparvertrag beruht auf Zinsen: In der Sparphase bekommst du Guthabenzinsen, später zahlst du Darlehenszinsen. Beides schreibt <Extern href={WUESTENROT}>Wüstenrot</Extern> auf
             seiner Seite.
           </p>
           <p>
             Zins nennt der Koran in <Extern href={KORAN_ZINS}>Sure 2, Vers 275</Extern> verboten. Mehr dazu liest du in{" "}
             <TL to="/blog/zinsen-im-islam">{beitragName("/blog/zinsen-im-islam")}</TL>.
           </p>
-          <p>Ein Bausparvertrag beruht damit auf Zinsen. Wir empfehlen ihn für deine VL nicht. Ob für dich eine Ausnahme gilt, klärst du mit deinem Gelehrten.</p>
+          <p>
+            Die <Extern href={VERBRAUCHERZENTRALE}>Verbraucherzentrale Berlin</Extern> schreibt, dass alle islamischen Rechtsschulen das Zinsverbot anerkennen und dass es beim Sparen und bei der
+            Kreditaufnahme gilt. Wir empfehlen den Bausparvertrag für deine VL nicht.
+          </p>
         </Fliesstext>
       </section>
 
@@ -486,8 +495,8 @@ const VermoegenswirksameLeistungenHalal = () => (
             Ja steht beim <TL to={COMGEST_PFAD}>Comgest Growth Europe S</TL>. Er ist ein aktiver Fonds, kein ETF, und kostet {COMGEST.kostenLabel} im Jahr.
           </p>
           <p>
-            Sein Verkaufsprospekt nennt ihn Shariah Fund, ein Gremium von Amanie Advisors überwacht ihn. Ein Zertifikat haben wir nicht gefunden. Ob er für dich passt, klärst du mit deinem
-            Gelehrten.
+            Sein <Extern href={COMGEST_PROSPEKT}>Verkaufsprospekt</Extern> nennt ihn Shariah Fund, ein Gremium von Amanie Advisors überwacht ihn. Ein Halal-Zertifikat haben wir nicht gefunden. Ob er
+            für dich passt, klärst du mit deinem Gelehrten.
           </p>
           <p>
             Die iShares MSCI World Islamic und die anderen Islamic ETFs kaufst du im normalen ETF-Sparplan, neben dem VL-Vertrag. Welche es gibt, steht in{" "}
@@ -524,7 +533,7 @@ const VermoegenswirksameLeistungenHalal = () => (
 
       {/* Brücke zum Depot (SEO118-09) mit dem Girokonto ohne Zinsen; kein Name von Platz 1 im Text, der Grund steht im Schluss. */}
       <DepotBruecke>
-        <p>VL gehen bis {VL_MONAT} € im Monat. Wer mehr in Halal ETFs spart, braucht dafür ein eigenes Depot neben dem VL-Vertrag.</p>
+        <p>Arbeitgeber zahlen meist höchstens {VL_MONAT} € im Monat. Wer mehr in Halal ETFs spart, braucht dafür ein eigenes Depot neben dem VL-Vertrag.</p>
         <p>
           Zinsen stecken nicht nur im Bausparvertrag. Sie laufen oft auch auf dem Verrechnungskonto eines Depots und im Girokonto, auf das dein Gehalt kommt. Ein Girokonto ohne Zinsen findest du im{" "}
           <TL to={GIRO}>{ANKER_VERGLEICH[GIRO]}</TL>.
@@ -568,7 +577,11 @@ const VermoegenswirksameLeistungenHalal = () => (
       <section>
         <H2 id={H.fazit.id}>{H.fazit.text}</H2>
         <Fliesstext>
-          <p>Bausparvertrag und Banksparplan tragen Zinsen. Der Fondssparplan geht ohne, bei {FINVESTO.name} mit dem Comgest Growth Europe S. Dazu zahlt der Staat bis zu {ZULAGE_HOECHSTENS} € im Jahr.</p>
+          <p>
+            Bausparvertrag und Banksparplan tragen Zinsen. Der Fondssparplan geht ohne, bei {FINVESTO.name} mit dem Comgest Growth Europe S, den sein Prospekt Shariah Fund nennt. Ein Halal-Zertifikat
+            haben wir nicht gefunden.
+          </p>
+          <p>Dazu zahlt der Staat beim Fondssparplan bis zu {ZULAGE_HOECHSTENS} € im Jahr.</p>
           <p>
             Alle {depotAnzahl} Depots nebeneinander: <TL to={DEPOT}>{ANKER_VERGLEICH[DEPOT]}</TL>.
           </p>
